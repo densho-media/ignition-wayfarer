@@ -86,7 +86,9 @@ WSI then published its own snapshot (9c94eaf, source 79cfa4e) with the ring-stru
 production bodies (about 394 t, the ring payloads and the refuge shielding) were generated in the promoted, centred production
 frame (X −26.217 m) while the rest of the snapshot stays in the WSI research frame. A frame check now guards rotor bodies; the
 record is `results/p3_handoff/WSI-1.0@9c94eaf_rejected.json`. WSI is asked to regenerate from its pinned pre-promotion spec and
-to add `frame` and `production_spec_sha` to the schema.
+to add `frame` and `production_spec_sha` to the schema. WSI did so (90b3dfd, frame wsi-research, spec pinned at 6b863dd); PSA
+accepts that snapshot and all five checks pass on five states (CG 8–26 mm, J 0.03 %, λ 2.07–2.25, f1 0.098 Hz, 1,337.0 t;
+`results/p3_handoff/WSI10K_it0@9c94eaf.json`). psa-input/1 now requires both fields.
 
 ## 4. Thrust deck (III.1, TD-A..F on the WSI point, strength-sized)
 
