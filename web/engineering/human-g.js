@@ -1,148 +1,12 @@
 // Engineering · Human limits (engineering/human-g/): the acceleration envelope of the natural human and of the Burn Stack.
-// This script mirrors lab/studies/human-acceleration/model.py (params, step, hold, duty). Every parameter comes from human_g.json,
-// which also carries check points; tools/web_check.py compares the two. Drawn on one 2D canvas: no model file, no WebGL.
+// The model is human-model.js, a mirror of lab/studies/human-acceleration/model.py; every parameter comes from human_g.json,
+// which also carries check points (tools/web_check.py compares the two). Drawn on one 2D canvas: no model file, no WebGL.
+import { init, params, newState, column, step, hold, envelope, longestG, duty, profG, runProfile } from './human-model.js';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
-const KEEP_MAX = ['motor_g0', 'motor_g1', 'acute_g'];
 const DATA = 'human_g.json';                        // written by tools/story_human.py next to the page (engineering/human-g/)
 let D, K;
-
-// ---- the model (mirror of model.py) ----
-function params(mods = [], health = {}) {
-  const body = { ...D.body }, ch = {};
-  for (const k of D.order) ch[k] = { ...D.channels[k] };
-  mods = D.mod_order.filter(m => mods.includes(m));
-  for (const m of mods) {
-    const h = clamp(health[m] ?? 1), M = D.mods[m];
-    for (const [k, v] of Object.entries(M.set))
-      body[k] = KEEP_MAX.includes(k) ? Math.max(body[k], D.body[k] + (v - D.body[k]) * h) : body[k] + (v - body[k]) * h;
-    const c = ch[M.channel];
-    for (const [k, v] of Object.entries(M.ch))
-      c[k] = k === 'A' ? Math.exp(Math.log(c[k]) + (Math.log(v) - Math.log(c[k])) * h) : c[k] + (v - c[k]) * h;
-  }
-  const gain = {};
-  for (const k of D.order) gain[k] = 1;
-  for (const cp of D.couplings) if (mods.includes(cp.has) && !mods.includes(cp.lacks)) gain[cp.channel] *= cp.gain;
-  const extra = D.metabolic_load * mods.filter(m => m !== 'metabolic').length * (mods.includes('metabolic') ? 0.25 : 1);
-  return { body, ch, gain, meta_extra: extra, mods };
-}
-function newState() {
-  const F = {};
-  for (const k of D.order) F[k] = 0;
-  return { t: 0, baro: 0, pool: 0, reserve: 1, sat: D.body.sat_rest, effort: 0, conscious: true, alive: true, F };
-}
-function column(body, g, thetaDeg) {
-  const th = thetaDeg * Math.PI / 180;
-  return K.RHO_BLOOD * K.G0 * g * (body.h_heart_eye_m * Math.cos(th) + body.h_heart_eye_ap_m * Math.sin(th)) / K.MMHG;
-}
-function step(p, s, g, thetaDeg, dt, equipment = 'none') {
-  const b = p.body, eq = D.equipment[equipment], th = thetaDeg * Math.PI / 180;
-  const gz = g * Math.cos(th), gx = g * Math.sin(th);
-  const col = column(b, g, thetaDeg), need = Math.max(0, col - column(b, 1, 0));
-  const poolK = b.pool_k > (eq.pool_k ?? 0) ? (eq.pool_k ?? b.pool_k) : b.pool_k;
-  s.baro += (Math.min(b.baro_max, need) - s.baro) * Math.min(1, dt / b.baro_tau_s);
-  s.pool += (poolK * Math.max(0, gz - 1) - s.pool) * Math.min(1, dt / b.pool_tau_s);
-  const passive = (eq.passive ?? 0) * clamp(gz - 1);
-  let strain = 0;
-  if (eq.strain_max !== undefined) {
-    const want = Math.max(0, need - s.baro - passive + 10);
-    const u = Math.min(1, want / eq.strain_max) * (1 - s.effort);
-    strain = u * eq.strain_max;
-    s.effort = clamp(s.effort + (Math.pow(u, 2.5) / eq.strain_s - (1 - u) * s.effort / eq.strain_recover_s) * dt);
-  }
-  const fp = 1 / (1 + s.pool);
-  const mapH = (b.map_rest + s.baro) * fp + passive + strain;
-  const pVis = mapH + b.pulse_half * fp - col;
-  const cpp = mapH - col + Math.min(col, b.siphon_max);
-  const flow = clamp(cpp / b.cpp_full);
-  const gCh = Math.hypot(gx, 0.5 * gz);
-  const vc = clamp(1 - (gCh - 1) / b.vc_k);
-  const satSS = vc > 0.02 ? Math.max(20, b.sat_rest - b.sat_a * p.gain.breath * Math.pow(Math.max(0, gCh - 1), b.sat_n)) : 20;
-  s.sat += (satSS - s.sat) * Math.min(1, dt / b.sat_tau_s);
-  const supply = flow * Math.min(1, s.sat / 90);
-  if (supply >= b.q_crit) s.reserve = Math.min(1, s.reserve + dt / b.reserve_recover_s);
-  else s.reserve -= (b.q_crit - supply) / b.q_crit * dt / b.reserve_s;
-  let worst = 0, worstK = null;
-  for (const k of D.order) {
-    const c = p.ch[k];
-    let ge = g > 1 ? 1 + (g - 1) * (c.wx * Math.sin(th) + c.wz * Math.cos(th)) : g;
-    ge = (ge > 1 ? 1 + (ge - 1) * p.gain[k] : ge) + (k === 'metabolic' ? p.meta_extra : 0);
-    if (ge > c.g0) s.F[k] += dt * Math.pow(ge - c.g0, c.n) / c.A;
-    else s.F[k] = Math.max(0, s.F[k] - dt / c.recover_s * (1 - ge / c.g0));
-    if (s.F[k] > worst) { worst = s.F[k]; worstK = k; }
-  }
-  const vision = clamp((pVis - b.p_blackout) / (b.p_greyout - b.p_blackout));
-  const think = clamp(s.reserve * 2) * clamp((s.sat - b.sat_loc) / (b.sat_cog - b.sat_loc));
-  const motor = clamp(1 - (g - b.motor_g0) / (b.motor_g1 - b.motor_g0));
-  const capability = Math.min(vision, think, 0.35 + 0.65 * motor) * Math.max(0, 1 - 0.5 * worst);
-  const drive = Math.max(s.baro / b.baro_max, Math.min(1, s.pool * 4), Math.min(1, (b.sat_rest - s.sat) / 25), Math.min(1, worst), strain / 90);
-  let cause = null;
-  if (s.conscious && (s.reserve <= 0 || s.sat <= b.sat_loc || worst >= 1)) {
-    s.conscious = false;
-    cause = s.reserve <= 0 ? 'brain' : s.sat <= b.sat_loc ? 'breath' : worstK;
-  }
-  if (s.alive && (worst >= K.SURVIVAL_F || g > b.acute_g * 1.5)) s.alive = false;
-  s.t += dt;
-  return { gz, gx, column: col, map: mapH, p_eye: pVis, cpp, flow, sat: s.sat, vc,
-    hr: g > 1 ? b.hr_rest + (b.hr_max - b.hr_rest) * Math.min(1, 0.15 * (g - 1) / 2 + 0.85 * drive) : b.hr_rest,
-    rr: b.rr_rest + 3.2 * Math.max(0, gCh - 1) * (vc > 0.02 ? 1 : 0), vision, think, motor, capability, reserve: Math.max(0, s.reserve),
-    worst, worst_channel: worstK, cause, injury: g > b.acute_g };
-}
-function hold(p, g, thetaDeg, equipment = 'none', onset = 1) {
-  const s = newState();
-  let tOp = null, tLoc = null, tDie = null, cause = null, r = null;
-  const n = Math.round(K.FAST_S / K.FAST_DT);
-  for (let i = 0; i < n; i++) {
-    r = step(p, s, Math.min(g, 1 + onset * i * K.FAST_DT), thetaDeg, K.FAST_DT, equipment);
-    if (tOp === null && r.capability < K.OPERATE_CAP) tOp = s.t;
-    if (tLoc === null && !s.conscious) { tLoc = s.t; cause = r.cause; if (tOp === null) tOp = tLoc; }
-    if (tDie === null && !s.alive) tDie = s.t;
-    if (tLoc !== null && tDie !== null) break;
-  }
-  if (r.injury && tOp === null) tOp = 0;
-  if (tLoc === null || tDie === null || tOp === null) {
-    const F0 = { ...s.F };
-    step(p, s, g, thetaDeg, K.FAST_DT, equipment);
-    const base = Math.min(r.vision, r.think, 0.35 + 0.65 * r.motor);
-    const reach = level => {
-      let best = null;
-      for (const k of D.order) {
-        const rate = (s.F[k] - F0[k]) / K.FAST_DT;
-        if (rate > 1e-15) { const t = s.t + Math.max(0, level - s.F[k]) / rate; if (!best || t < best[0]) best = [t, k]; }
-      }
-      return best;
-    };
-    if (tLoc === null && reach(1)) [tLoc, cause] = reach(1);
-    if (tDie === null && reach(K.SURVIVAL_F)) tDie = reach(K.SURVIVAL_F)[0];
-    if (tOp === null && base > K.OPERATE_CAP && reach(2 * (1 - K.OPERATE_CAP / base))) tOp = reach(2 * (1 - K.OPERATE_CAP / base))[0];
-  }
-  const lim = 60 * 86400, cut = t => (t === null || t > lim ? null : Math.round(t * 100) / 100);
-  return { g, operate: cut(tOp), conscious: cut(tLoc), survive: cut(tDie), cause: cut(tLoc) !== null ? cause : null };
-}
-const envelope = (mods, posture, equipment = 'none') => { const p = params(mods); return D.g_grid.map(g => hold(p, g, D.postures[posture].theta_deg, equipment)); };
-function longestG(env, key, seconds) {
-  let best = null;
-  for (let i = 0; i + 1 < env.length; i++) {
-    const a = env[i], b = env[i + 1], ta = a[key] ?? 1e12, tb = b[key] ?? 1e12;
-    if (ta >= seconds) {
-      best = a.g;
-      if (tb < seconds && tb > 0) best = a.g * Math.pow(b.g / a.g, (Math.log(ta) - Math.log(seconds)) / (Math.log(ta) - Math.log(tb)));
-    }
-  }
-  return best;
-}
-function duty(mods, g, uprightH, days, dt = 60) {
-  const p = params(mods), s = newState();
-  let peak = 0, peakK = null;
-  const n = Math.floor(days * 86400 / dt);
-  for (let i = 0; i < n; i++) {
-    const r = step(p, s, g, (i * dt) % 86400 < uprightH * 3600 ? 0 : 90, dt);
-    if (r.worst > peak) { peak = r.worst; peakK = r.worst_channel; }
-    if (!s.conscious) return { ends_day: s.t / 86400, peak, channel: peakK };
-  }
-  return { ends_day: null, peak, channel: peakK };
-}
 
 // ---- the page ----
 const ui = { mode: 'envelope', posture: 'couch', mods: new Set(), equipment: 'none', calm: matchMedia('(prefers-reduced-motion: reduce)').matches,
@@ -238,7 +102,7 @@ function draw() {
   const c = cv.getContext('2d'), w = box.width, h = box.height;
   c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, h);
   if (ui.mode === 'envelope') return chart(c, 0, w, h);
-  if (ui.mode === 'ride') return drawRide(c, w, h);
+  if (ui.mode === 'ride' || ui.mode === 'ship') return drawRide(c, w, h);
   drawLive(c, w, h);
 }
 
@@ -247,30 +111,52 @@ function startRide() {
   const g = +$('#r-g').value, p = params(modList()), th = D.postures[ui.posture].theta_deg;
   const cap = 4 * 3600, h = hold(p, g, th, equip()), end = Math.min(h.conscious ?? cap, cap);
   // the first seconds run in real time (onset, reflex, vision); a long hold is then compressed so that every run ends within half a minute
-  ui.ride = { p, s: newState(), g, r: null, over: null, last: performance.now(), end, cap, fast: Math.max(1, (end - 14) / 14), gNow: 1 };
+  ui.ride = { mode: 'ride', th, eq: equip(), p, s: newState(), g, r: null, over: null, last: performance.now(), end, cap, fast: Math.max(1, (end - 14) / 14), gNow: 1 };
   $('#r-card').hidden = true; $('#r-go').textContent = 'Restart'; scenario(`${short()} · ${g} G`);
-  requestAnimationFrame(tick);
+  loop();
+}
+// one animation loop at a time: a restart replaces the running one, and a change of body or posture ends the run it would falsify
+function loop() { cancelAnimationFrame(ui.raf); ui.raf = requestAnimationFrame(tick); }
+function stopRun() {
+  if (!ui.ride) return;
+  cancelAnimationFrame(ui.raf); ui.ride = null;
+  $('#r-go').textContent = 'Start the burn'; $('#s-go').textContent = 'Start the manoeuvre'; $('#r-tm').innerHTML = ''; $('#s-tm').innerHTML = ''; $('#r-card').hidden = true; $('#s-card').hidden = true;
 }
 function scenario(label) { if (window.wos && window.wos.scenario) window.wos.scenario({ label, class: 'SIM' }); }
 function tick(now) {
-  const R = ui.ride; if (!R || R.over || ui.mode !== 'ride') return;
-  const real = Math.min(0.1, (now - R.last) / 1000); R.last = now;
-  R.speed = R.s.t < 14 ? 1 : R.fast;
+  const R = ui.ride; if (!R || R.over || ui.mode !== R.mode) return;
+  const th = R.th, real = Math.min(0.1, (now - R.last) / 1000); R.last = now;
+  R.speed = R.s.t < (R.prof ? 6 : 14) ? 1 : R.fast;
   let dt = real * R.speed;
-  const th = D.postures[ui.posture].theta_deg, sub = Math.max(0.1, dt / 40);
+  const sub = Math.max(0.1, dt / 40);
   while (dt > 1e-6 && !R.over) {
     const d = Math.min(sub, dt); dt -= d;
-    R.gNow = Math.min(R.g, 1 + R.s.t);                     // one G per second onto the load
-    R.r = step(R.p, R.s, R.gNow, th, d, equip());
-    if (!R.s.conscious) R.over = { cause: R.r.cause, t: R.s.t };
+    R.gNow = R.prof ? profG(R.prof, R.s.t) : Math.min(R.g, 1 + R.s.t);      // a flown profile, or one G per second onto the load
+    R.r = step(R.p, R.s, R.gNow, th, d, R.eq);
+    if (R.prof) {                                          // the ship flies on whatever happens to the crew
+      const S = D.ship, F = R.gNow * K.G0 * S.mass_kg, a = (R.gNow - S.base_g) * K.G0;
+      R.ship.v += a * d; R.ship.x += R.ship.v * d; R.ship.prop += Math.max(F / S.ve, F * F / (2 * S.jet_power_W)) * d; R.ship.F = F;
+      R.minCap = Math.min(R.minCap, R.r.capability); if (!R.s.conscious && R.lost === null) R.lost = { t: R.s.t, cause: R.r.cause };
+      if (R.s.t >= R.end) R.over = { cause: null, t: R.s.t };
+    } else if (!R.s.conscious) R.over = { cause: R.r.cause, t: R.s.t };
     else if (R.s.t >= R.cap) R.over = { cause: null, t: R.s.t };
   }
-  telemetry(); draw();
-  if (R.over) endRide(); else requestAnimationFrame(tick);
+  if (R.r) { telemetry(); draw(); }
+  if (R.over) (R.prof ? endShip : endRide)(); else ui.raf = requestAnimationFrame(tick);
 }
 function telemetry() {
   const R = ui.ride, r = R.r, b = R.p.body;
   const row = (l, v, u, bad) => `<div class="tm${bad ? ' bad' : ''}"><span>${l}</span><b>${v}</b><i>${u}</i></div>`;
+  if (R.prof) {
+    const S = D.ship, x = R.ship, km = v => (Math.abs(v) >= 1e4 ? Math.round(v / 1e3).toLocaleString('en') : (v / 1e3).toFixed(1));
+    const over = x.F / S.design_thrust_N;
+    $('#s-tm').innerHTML = row('Load', R.gNow.toFixed(1), 'G') + row('Time', fmtT(R.s.t), R.speed > 1.5 ? `×${Math.round(R.speed)}` : '') + row('Phase', phase(R), '')
+      + row('Speed gained', km(x.v), 'km/s') + row('Moved', km(x.x), 'km') + row('Reaction mass', (x.prop / 1e3).toFixed(x.prop < 1e5 ? 1 : 0), 't')
+      + row("Today's thrust structure", over.toFixed(1), '× proof', over > 1) + row('Fortress keel', Math.round(100 * R.gNow / S.proof_g), '% of proof')
+      + row('Heart rate', Math.round(r.hr), 'per min', r.hr > 0.9 * b.hr_max) + row('Blood oxygen', Math.round(r.sat), '%', r.sat < b.sat_cog)
+      + row('Pressure at the eye', Math.round(r.p_eye), 'mmHg', r.p_eye < b.p_greyout) + row('Can work', R.s.conscious ? Math.round(r.capability * 100) : 0, '%', !R.s.conscious || r.capability < K.OPERATE_CAP);
+    return;
+  }
   $('#r-tm').innerHTML = row('Load', R.gNow.toFixed(1), 'G') + row('Time', fmtT(R.s.t), R.speed > 1.5 ? `×${Math.round(R.speed)}` : '') + row('Heart rate', Math.round(r.hr), 'per min', r.hr > 0.9 * b.hr_max)
     + row('Breathing', Math.round(r.rr), 'per min', r.vc < 0.4) + row('Pressure at the eye', Math.round(r.p_eye), 'mmHg', r.p_eye < b.p_greyout)
     + row('Blood oxygen', Math.round(r.sat), '%', r.sat < b.sat_cog) + row('Brain reserve', Math.round(r.reserve * 100), '%', r.reserve < 0.5)
@@ -282,16 +168,44 @@ function endRide() {
   if (!k) {
     card.innerHTML = `<h3>Held ${R.g} G for ${fmtT(R.over.t)}</h3><p>No body system reached its limit in this run. Raise the load, or open <b>Living under load</b> for the days-long case.</p>`;
   } else {
-    const ch = k === 'brain' ? (ui.mods.has('heart') ? (ui.mods.has('vascular') ? 'metabolic' : 'vascular') : 'heart') : k, M = D.mods[ch], have = ui.mods.has(ch);
-    const what = k === 'brain' ? `The blood column between heart and eye costs ${column(R.p.body, 1, 0).toFixed(0)} mmHg for every G. At ${R.g} G upright the heart could not lift blood to the head, the retina went dark first, and the brain used up its ${R.p.body.reserve_s.toFixed(0)} seconds of stored oxygen.`
-      : `${D.channels[k].limit}. ${D.channels[k].basis}`;
-    card.innerHTML = `<p class="eyebrow">${who()} · unconscious after ${fmtT(R.over.t)} at ${R.g} G</p><h3>${k === 'brain' ? 'The brain ran out of blood' : D.channels[k].limit}</h3><p>${what}</p>`
+    const ch0 = k === 'brain' ? (R.r.flow < R.p.body.q_crit ? (ui.mods.has('heart') ? (ui.mods.has('vascular') ? 'metabolic' : 'vascular') : 'heart') : (ui.mods.has('breath') ? 'metabolic' : 'breath')) : k, ch = ch0, M = D.mods[ch], have = ui.mods.has(ch);
+    const lying = R.th > 45, perG = column(R.p.body, 1, R.th).toFixed(0), r = R.r, b = R.p.body;
+    const starved = r.flow < b.q_crit ? 'flow' : r.sat < 90 ? 'oxygen' : 'both';      // which term of the brain's oxygen supply fell: blood flow, or the oxygen in it
+    const what = k !== 'brain' ? `${D.channels[k].limit}. ${D.channels[k].basis}`
+      : starved === 'flow' ? `${lying ? 'Lying down' : 'Upright'}, the blood column between heart and eye costs ${perG} mmHg for every G. At ${R.g} G that is ${Math.round(r.column)} mmHg, more than the heart could add: flow to the head fell to ${Math.round(r.flow * 100)} % and the brain used up its few seconds of stored oxygen.${lying ? '' : ' The retina, at the top of the column, went dark first.'}`
+      : `${lying ? 'Lying down the blood still reached the head' : 'Blood still reached the head'} (flow ${Math.round(r.flow * 100)} %), but it carried too little oxygen: under ${R.g} G the weight of the chest closed part of the lungs and blood oxygen fell to ${Math.round(r.sat)} %. The brain's supply dropped below what it needs and its stored oxygen ran out.`;
+    const title = k !== 'brain' ? D.channels[k].limit : starved === 'flow' ? 'The heart could not lift blood to the brain' : 'The blood reaching the brain carried too little oxygen';
+    card.innerHTML = `<p class="eyebrow">${who()} · unconscious after ${fmtT(R.over.t)} at ${R.g} G</p><h3>${title}</h3><p>${what}</p>`
       + (have ? `<p><b>${M.name}</b> is already fitted and has reached its own limit here. This is the edge of the Burn Stack in this posture.</p>`
         : `<p class="eyebrow">What IGNITION builds · fiction</p><p><b>${M.name}</b> (${M.source}, about Y${M.year}). ${M.how}</p><p class="meta">Leans on: ${M.analogue} Price: ${M.cost}</p>
            <p><button class="button" id="r-fit" data-mod="${ch}">Fit ${M.name} and fly again</button></p>`);
   }
   card.hidden = false;
   const fit = $('#r-fit'); if (fit) fit.onclick = () => { setMod(fit.dataset.mod, true); startRide(); };
+}
+// ---- fly the ship: a manoeuvre of the FORTRESS doctrine, the ship's numbers beside the body's ----
+const phase = R => R.man.phases.find(q => R.s.t < q[0])[1];
+function startShip() {
+  const M = D.ship.manoeuvres[+$('#s-man').value], end = M.profile[M.profile.length - 1][0];
+  ui.ride = { mode: 'ship', th: D.postures[ui.posture].theta_deg, eq: equip(), p: params(modList()), s: newState(), g: M.g, prof: M.profile, man: M, r: null, over: null, last: performance.now(), end, cap: end,
+    fast: Math.max(1, (end - 6) / 20), gNow: M.profile[0][1], ship: { v: 0, x: 0, prop: 0, F: 0 }, minCap: 1, lost: null };
+  $('#s-card').hidden = true; $('#s-go').textContent = 'Restart'; scenario(`${short()} · ${M.g} G`);
+  loop();
+}
+function endShip() {
+  const R = ui.ride, M = R.man, x = R.ship, card = $('#s-card'), lying = ui.posture === 'couch', full = ui.mods.size === D.mod_order.length;
+  const flown = `The ship gained ${(x.v / 1e3).toFixed(1)} km/s, moved ${Math.round(x.x / 1e3).toLocaleString('en')} km off its cruise track and spent ${Math.round(x.prop / 1e3)} t of reaction mass. ${M.note}`;
+  let head, text;
+  if (R.lost) { head = 'The ship flew the manoeuvre without its crew'; text = `${who()}, ${lying ? 'on the couch' : 'upright'}: unconscious ${fmtT(R.lost.t)} into the run. Nobody was in control when the load peaked.`; }
+  else if (R.minCap < K.OPERATE_CAP) { head = 'Awake, but unable to act'; text = `${who()}, ${lying ? 'on the couch' : 'upright'}: conscious throughout, but the ability to work fell to ${Math.round(R.minCap * 100)} %. The crew were passengers at the moment that mattered.`; }
+  else { head = 'The crew stayed in control'; text = `${who()}, ${lying ? 'on the couch' : 'upright'}: the ability to work never fell below ${Math.round(R.minCap * 100)} %.`; }
+  const ok = !R.lost && R.minCap >= K.OPERATE_CAP;
+  card.innerHTML = `<p class="eyebrow">${M.name}</p><h3>${head}</h3><p>${text}</p><p>${flown}</p>`
+    + (ok ? '' : `<p>${!lying ? '<button class="button" id="s-couch">Take the couch and fly again</button> ' : ''}${full ? '' : '<button class="button" id="s-fit">Fit the full Burn Stack and fly again</button>'}</p>`)
+    + (ok && !full ? '<p class="meta">Try the 10 G emergency, or fly this one standing.</p>' : '');
+  card.hidden = false; $('#s-go').textContent = 'Fly again';
+  const f = $('#s-fit'); if (f) f.onclick = () => { $('#stack-all').click(); startShip(); };
+  const c = $('#s-couch'); if (c) c.onclick = () => { $('[data-posture="couch"]').click(); startShip(); };
 }
 function drawRide(c, w, h) {
   const R = ui.ride, r = R && R.r, lying = ui.posture === 'couch';
@@ -302,7 +216,7 @@ function drawRide(c, w, h) {
   for (let i = 0; i < 9; i++) { const x = vw * (i + 0.5) / 9; c.strokeRect(x - vw / 22, h * 0.62, vw / 11, h * 0.2); }
   c.fillStyle = css('--info'); c.font = `600 ${Math.max(28, h * 0.16)}px ${css('--mono')}`; c.textAlign = 'center'; c.textBaseline = 'middle';
   c.fillText(R ? R.gNow.toFixed(1) + ' G' : '1.0 G', cx, h * 0.34);
-  c.font = '13px ' + css('--font'); c.fillStyle = css('--muted'); c.fillText(R ? (R.over ? (R.over.cause ? 'Unconscious' : 'Run complete') : 'Hold the load') : 'Choose a load and start', cx, h * 0.34 + Math.max(28, h * 0.16) * 0.8);
+  c.font = '13px ' + css('--font'); c.fillStyle = css('--muted'); c.fillText(R ? (R.over ? (R.over.cause ? 'Unconscious' : 'Run complete') : !R.s.conscious ? 'Unconscious' : R.prof ? phase(R) : 'Hold the load') : ui.mode === 'ship' ? 'Choose a manoeuvre and start' : 'Choose a load and start', cx, h * 0.34 + Math.max(28, h * 0.16) * 0.8);
   if (r) {
     const vis = ui.calm ? 1 : r.vision, dim = R.s.conscious ? 1 - clamp(r.think * 1.4) : 1;
     if (vis < 1) {                                          // the field closes from the edge inward: the retina's rim loses its blood first
@@ -358,12 +272,12 @@ function drawLive(c, w, h) {
 }
 
 function setMod(m, on) {
-  on ? ui.mods.add(m) : ui.mods.delete(m);
+  stopRun(); on ? ui.mods.add(m) : ui.mods.delete(m);
   $$('#mods input').forEach(i => { i.checked = ui.mods.has(i.value); });
   $('#stack-n').textContent = who(); recompute(); if (ui.mode === 'live') live();
 }
 function setMode(m) {
-  ui.mode = m;
+  if (ui.ride && ui.ride.mode !== m) stopRun(); ui.mode = m;
   $('.ign').dataset.mode = m;
   $$('.ign-modes button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.mode === m)));
   if (m === 'live') live(); else if (m === 'envelope') scenario(who());
@@ -371,24 +285,24 @@ function setMode(m) {
 }
 
 async function boot() {
-  D = await (await fetch(DATA)).json(); K = D.const;
+  D = init(await (await fetch(DATA)).json()); K = D.const;
   $('#stage').classList.add('live');
   $$('.ign-modes button').forEach(b => { b.onclick = () => setMode(b.dataset.mode); });
   $$('#mods input').forEach(i => { i.onchange = () => setMod(i.value, i.checked); });
-  $$('[data-posture]').forEach(b => { b.onclick = () => { ui.posture = b.dataset.posture; $$('[data-posture]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  $$('[data-posture]').forEach(b => { b.onclick = () => { stopRun(); ui.posture = b.dataset.posture; $$('[data-posture]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
     $('#equip-row').hidden = ui.posture !== 'upright'; recompute(); if (ui.mode === 'live') live(); }; });
-  $('#equip').onchange = e => { ui.equipment = e.target.checked ? 'gsuit' : 'none'; recompute(); };
+  $('#equip').onchange = e => { stopRun(); ui.equipment = e.target.checked ? 'gsuit' : 'none'; recompute(); };
   $('#calm').checked = ui.calm; $('#calm').onchange = e => { ui.calm = e.target.checked; draw(); };
   $('#stack-all').onclick = () => { D.mod_order.forEach(m => ui.mods.add(m)); setMod(D.mod_order[0], true); };
   $('#stack-none').onclick = () => { ui.mods.clear(); setMod(D.mod_order[0], false); };
   $('#stack-next').onclick = () => { const m = D.mod_order.find(x => !ui.mods.has(x)); if (m) setMod(m, true); };
   $('#r-g').oninput = e => { $('#r-g-o').textContent = (+e.target.value).toFixed(1) + ' G'; };
-  $('#r-go').onclick = startRide;
+  $('#r-go').onclick = startRide; $('#s-go').onclick = startShip;
   $('#l-g').oninput = live; $('#l-up').oninput = live;
   addEventListener('resize', draw);
   $('#r-g-o').textContent = (+$('#r-g').value).toFixed(1) + ' G';
   recompute();
-  window.__humang = { ready: true, data: D, params, hold, step, newState, duty, envelope, longestG, ui, setMod, setMode, startRide };
+  window.__humang = { ready: true, data: D, params, hold, step, newState, duty, envelope, longestG, ui, setMod, setMode, startRide, startShip, runProfile };
   if (location.hash === '#stack') $('#stack-all').click();
 }
 boot();

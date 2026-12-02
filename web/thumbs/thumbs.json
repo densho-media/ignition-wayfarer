@@ -1,6 +1,6 @@
 {
  "contract": "WF_WOS_THUMBS",
- "git_revision": "4125c94",
+ "git_revision": "aebc3d6",
  "thumbs": {
   "ship-side": {
    "class": "MODEL",
@@ -345,6 +345,33 @@
     },
     "sim-human-g-960.webp": {
      "bytes": 11678,
+     "quality": 78,
+     "size": [
+      960,
+      540
+     ]
+    }
+   }
+  },
+  "sim-burn": {
+   "class": "ILLUSTRATIVE",
+   "alt": "The Burn: a chest lying on a burn couch at 6 G in 3D, ribs, lungs with air and blood, heart and vessels",
+   "method": "Chrome: engineering/burn/, the chest at 6 G, side view",
+   "source_size": [
+    680,
+    382
+   ],
+   "files": {
+    "sim-burn-480.webp": {
+     "bytes": 8254,
+     "quality": 78,
+     "size": [
+      480,
+      270
+     ]
+    },
+    "sim-burn-960.webp": {
+     "bytes": 17158,
      "quality": 78,
      "size": [
       960,

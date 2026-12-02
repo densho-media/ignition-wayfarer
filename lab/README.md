@@ -39,6 +39,7 @@ Status: ACTIVE, PARKED, SUPERSEDED (by which entry) or PROMOTED (into which `mai
 | [fortress-architecture](studies/fortress-architecture/NOTES.md) | Study | ACTIVE | Project FORTRESS: what does a Wayfarer built for 10 G cost, load path by load path, and which layout carries it? | d6357e9 | none blocking |
 | [fortress-propulsion](studies/fortress-propulsion/NOTES.md) | Study | ACTIVE | Project FORTRESS: what must the drive and the radiators do for cruise, for short high-G surges and for 3 G held for days, and can the crew fly each? | d6357e9 | none blocking |
 | [fortress-manoeuvre](studies/fortress-manoeuvre/NOTES.md) | Study | ACTIVE | Project FORTRESS: how does a 290 m ship manoeuvre at 0.016 c, what does an emergency 10 G push buy, and does the crew stay in control of it? | d6357e9 | none blocking |
+| [human-sensitivity](studies/human-sensitivity/NOTES.md) | Study | ACTIVE | Project FORTRESS: which limits and statements of the human acceleration model survive when every estimated number is moved, and is the model's arithmetic sound? | b5384f2 | none blocking |
 
 Each entry's `NOTES.md` opens with the same table: kind, status, question, model base, the branch it came from, open owner
 questions and where its review file is.
@@ -51,7 +52,7 @@ questions and where its review file is.
   Lab code may read `data/` and `src/`.
 - Run lab scripts from the repository root (`python3 lab/variants/fdp1/run.py`). Their tests are not part of the pipeline:
   `python3 lab/variants/fdp1/tests/test_fdp1.py`, `python3 lab/studies/four-burn-mission/tests/test_fourburn.py`,
-  `python3 lab/studies/breakthrough-lab/tests/test_breakthrough_lab.py`, `python3 lab/studies/ignition-failures/tests/test_model.py`, `python3 lab/studies/dust-impacts/tests/test_model.py`, `python3 lab/studies/external-pulse/tests/test_ext01.py`, `python3 lab/studies/fusion-ignition/tests/test_model.py`, `python3 lab/studies/human-acceleration/tests/test_model.py`, `python3 lab/studies/fortress-envelopes/tests/test_model.py`, `python3 lab/studies/fortress-architecture/tests/test_model.py`, `python3 lab/studies/fortress-propulsion/tests/test_model.py`, `python3 lab/studies/fortress-manoeuvre/tests/test_model.py`.
+  `python3 lab/studies/breakthrough-lab/tests/test_breakthrough_lab.py`, `python3 lab/studies/ignition-failures/tests/test_model.py`, `python3 lab/studies/dust-impacts/tests/test_model.py`, `python3 lab/studies/external-pulse/tests/test_ext01.py`, `python3 lab/studies/fusion-ignition/tests/test_model.py`, `python3 lab/studies/human-acceleration/tests/test_model.py`, `python3 lab/studies/human-sensitivity/tests/test_model.py`, `python3 lab/studies/fortress-envelopes/tests/test_model.py`, `python3 lab/studies/fortress-architecture/tests/test_model.py`, `python3 lab/studies/fortress-propulsion/tests/test_model.py`, `python3 lab/studies/fortress-manoeuvre/tests/test_model.py`.
 - A lab number reaches canon only through its Drive owner workbook and the normal loop (AGENTS.md).
 - `.blend` files and renders stay out of Git; the entry's script rebuilds them, and the review copy sits in the project files
   `review/` folder or on GitHub Pages.

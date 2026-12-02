@@ -2697,6 +2697,9 @@ def build(root, site, revision=None, built=None, play=True):
             import story_human
             story_human.build(e, data, out / 'human-g', revision, built, page)
             pages.append('engineering/human-g/index.html')
+            import story_burn
+            story_burn.build(data, out / 'burn', revision, built, page)
+            pages.append('engineering/burn/index.html')
         if data and data.get('contract') == 'WF_SELECTIVE_FUSION' and not fusion:
             fusion = fusion_page(e, data, out / 'fusion', revision, built)
             pages.append('engineering/fusion/index.html')

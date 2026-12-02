@@ -5,6 +5,68 @@ The natural human's acceleration envelope beside the Burn Stack's. Every number 
 """
 import json
 from html import escape as esc
+from pathlib import Path
+
+LAB = Path(__file__).resolve().parents[1] / 'lab' / 'studies'
+
+
+def sensitivity_html():
+    """The uncertainty bands of lab/studies/human-sensitivity (read only): each headline with the range it kept when every
+    estimated number was moved at once, and the statements of the page with the share of cases in which they held."""
+    f = LAB / 'human-sensitivity' / 'results' / 'sensitivity.json'
+    if not f.exists():
+        return ''
+    r = json.loads(f.read_text()); b, base, n = r['bands'], r['base'], r['assume']['samples']
+    rows = ''
+    for key, label in (('natural_couch', 'Natural, lying'), ('natural_upright', 'Natural, upright'), ('stack_couch', 'Full Burn Stack, lying'), ('stack_upright', 'Full Burn Stack, upright')):
+        cells = ''
+        for t in ('60s', '1h', '7d'):
+            v = b[f'{key}.op_{t}']; lo = 'below 1.25' if v['none'] > 0.05 * n else f"{v['p05']:.1f}"
+            cells += f"<td><b>{base[f'{key}.op_{t}']:.1f} G</b><br><span class=\"meta\">{lo} to {v['p95']:.1f}</span></td>"
+        rows += f'<tr><td>{label}</td>{cells}</tr>'
+    names = (('natural_works_through_10g_60s', 'A natural crew can keep working through a 10 G emergency minute'),
+             ('natural_awake_through_10g_60s', 'A natural crew stays conscious through it, lying down'),
+             ('stack_works_through_10g_60s', 'A full Burn Stack crew keeps working through it'),
+             ('natural_works_1p5g_days_lying', 'A natural crew can lie through a week at 1.5 G'),
+             ('stack_works_3g_days_lying', 'A full Burn Stack crew can lie through a week at 3 G'),
+             ('breathing_fails_first_at_6g', 'At 6 G lying down, breathing is the first thing to fail'),
+             ('breath_mod_moves_the_limit_at_6g', 'The Breath Mod moves that limit to another body system'))
+    claims = ''.join(f"<tr><td>{txt}</td><td>{'yes' if r['claims']['claim.' + k]['base'] else 'no'}</td><td>{round(100 * (r['claims']['claim.' + k]['share_true'] if r['claims']['claim.' + k]['base'] else 1 - r['claims']['claim.' + k]['share_true']))} %</td></tr>" for k, txt in names)
+    a = r['audit']
+    return f'''<details open><summary>How wide the uncertainty is</summary>
+<p>Every estimated number in the model was moved at once, {n} times, inside ranges we judged plausible (the six unmeasured body clocks by a factor of three either way). The table gives the reference value and the range that 90 % of those cases stayed in. The ranges are our judgment, not measured error bars.</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Can keep working</th><th>for 1 minute</th><th>for 1 hour</th><th>for 7 days</th></tr></thead><tbody>{rows}</tbody></table></div>
+<p>The short limits depend mostly on what counts as "able to work"; the week-long limits depend on the unmeasured clocks. Whether an unmodified person can spend a week on their feet above 1.25 G is not settled by this model.</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Statement on this site</th><th>Reference model</th><th>Same answer in</th></tr></thead><tbody>{claims}</tbody></table></div>
+<p class="meta">Arithmetic check: the page's model and the reference model agree on {a['javascript'].get('values_compared', 0)} compared values (largest difference {a['javascript'].get('worst_relative', 0):.1%}); a four times finer time step changes a limit by at most {a['timestep']['0.1']:.0%}. This checks the arithmetic, not the physiology.</p></details>'''
+
+
+def ship_data():
+    """The flight chapter's numbers, from the FORTRESS ship studies' committed results (read only, like every lab result)."""
+    env = json.loads((LAB / 'fortress-envelopes' / 'results' / 'envelopes.json').read_text())
+    man = json.loads((LAB / 'fortress-manoeuvre' / 'results' / 'manoeuvre.json').read_text())
+    pro = json.loads((LAB / 'fortress-propulsion' / 'results' / 'propulsion.json').read_text())
+    r, b, lead = man['ramp_s'], man['assume']['cruise_g'], 8.0
+
+    def prof(g, hold):
+        return [[0, b], [lead, b], [lead + r, g], [lead + r + hold, g], [lead + 2 * r + hold, b], [lead + 2 * r + hold + 20, b]]
+
+    def phases(hold):
+        return [[lead, 'Cruise burn'], [lead + r, 'Thrust ramps up'], [lead + r + hold, 'Holding the load'], [lead + 2 * r + hold, 'Thrust ramps down'], [1e9, 'Cruise burn']]
+    d = man['dodge']
+    mans = [
+        {'id': 'emergency', 'name': 'Emergency: 10 G for one minute', 'g': 10.0, 'hold_s': 60.0,
+         'note': f'With the quarter turn before it, the side-step takes {d["total_s"]:.0f} s. At cruise speed the ship covers {d["warning_km"]:,.0f} km in that time, so this is a manoeuvre for the ends of the journey.'},
+        {'id': 'surge5', 'name': 'Surge: 5 G for ten minutes', 'g': 5.0, 'hold_s': 600.0, 'note': 'A hard course change near a station or a planet.'},
+        {'id': 'surge3', 'name': 'Surge: 3 G for one hour', 'g': 3.0, 'hold_s': 3600.0, 'note': 'The longest surge of the doctrine: it turns the course at cruise speed by 1.3 degrees.'},
+    ]
+    for m in mans:
+        m['profile'] = prof(m['g'], m['hold_s']); m['phases'] = phases(m['hold_s'])
+    return {'mass_kg': env['masses_kg']['main_departure'], 've': env['ship']['ve'], 'jet_power_W': env['drive']['jet_power_W'],
+            'design_thrust_N': env['ship']['design_thrust_N'], 'proof_g': 10.0, 'base_g': b, 'manoeuvres': mans,
+            'check': {'profile': man['crew'], 'lead_s': 10.0, 'ramp_s': r, 'hold_s': man['emergency']['hold_s'], 'g': man['emergency']['g']},
+            'cruise': [{k: c[k] for k in ('burn', 'days', 'g_start', 'g_end', 'limit_natural_8h', 'limit_stack_8h')} for c in pro['cruise']],
+            'gap': env['gaps']['main_departure'], 'envelopes': env['envelopes']['main_departure'], 'turn_s': d['turn_s']}
 
 HEAD = '''
 <link rel="stylesheet" href="../ignition.css">
@@ -22,6 +84,7 @@ def build(e, d, out_dir, revision, built, page):
     out_dir.mkdir(parents=True, exist_ok=True)
     keep = {k: d[k] for k in KEEP}
     keep['envelopes'] = {k: v for k, v in d['envelopes'].items() if k.endswith(':0')}      # the natural reference; the rest is computed live
+    S = keep['ship'] = ship_data()
     (out_dir / 'human_g.json').write_text(json.dumps(keep, separators=(',', ':')))
     H, T, B = d['headline'], d['targets'], d['body']
     g = lambda v: 'below 1.25' if v is None else f'{v:.1f}'
@@ -36,24 +99,30 @@ def build(e, d, out_dir, revision, built, page):
                    for r in d['duty']['rows'] if r['who'] == 'natural')
     modrows = ''.join(f'<tr><td><b>{esc(M["name"])}</b><br><span class="meta">{esc(M["canon"])} · {esc(M["source"])} · about Y{M["year"]}</span></td><td>{esc(M["solves"])}</td>'
                       f'<td>{esc(M["how"])}</td><td>{esc(M["analogue"])}</td><td>{esc(M["cost"])}</td></tr>' for M in (d['mods'][m] for m in d['mod_order']))
+    sens = sensitivity_html()
     chan = ''.join(f'<tr><td>{esc(c["limit"])}</td><td>{cls(c["cls"])}</td><td>{esc(c["basis"])}</td></tr>' for c in d['channels'].values())
     anchors = ''.join(f'<tr><td>{esc(a["axis"])}</td><td class="num">{a["g"]:g} G</td><td class="num">{"" if a["t_s"] is None else (f"{a['t_s']:g} s" if a["t_s"] < 600 else f"{a['t_s'] / 3600:g} h")}</td>'
-                      f'<td>{esc(a["what"])}</td><td>{esc(a["source"])}</td><td>{"re-read 2026-12-02" if a["checked"] == "search" else "from the literature, source to re-read"}</td></tr>' for a in d['anchors'])
+                      f'<td>{esc(a["what"])}</td><td>{esc(a["source"])}</td><td>{"search excerpt inspected 2026-12-02" if a["checked"] == "search" else "historical reference, awaiting verification"}</td></tr>' for a in d['anchors'])
     deltas = ''.join(f'<tr><td><code>{x["id"]}</code> {esc(d["mods"][x["mod"]]["name"])}</td><td>{esc(x["quantity"])}</td><td>{esc(x["baseline"])}</td><td>{esc(x["required"])}</td>'
                      f'<td>{esc(x["adopted"])}</td></tr><tr><td></td><td colspan="4" class="meta">{esc(x["note"])}</td></tr>' for x in d['deltas'])
+    mans = ''.join(f'<option value="{i}">{esc(m["name"])}</option>' for i, m in enumerate(S['manoeuvres']))
+    cruise = ''.join(f'<tr><td>{c["burn"]}</td><td class="num">{c["days"]:.1f}</td><td class="num">{c["g_start"]:.2f} to {c["g_end"]:.2f} G</td><td class="num">{c["limit_natural_8h"]:.2f} G</td><td class="num">{c["limit_stack_8h"]:.2f} G</td></tr>' for c in S['cruise'])
+    E3 = S['gap']['sustained_3g']; E10 = S['gap']['emergency_10g_60s']
     coup = ''.join(f'<li><b>{esc(d["mods"][c["has"]]["name"])}</b> without <b>{esc(d["mods"][c["lacks"]]["name"])}</b>: {esc(c["why"].lower())}.</li>' for c in d['couplings'])
     body = f'''<header><p class="eyebrow">Project FORTRESS · the human · science baseline and fiction delta</p><h1>Human limits: who can fly this ship</h1>
 <p class="lead">Lying on a couch, an unmodified person can work at about {g(nc["op_60s"])} G for a minute. Centrifuges showed that sixty years ago. What nobody can
 do is live under load: the model gives {g(nc["op_7d"])} G for a week lying still and {g(nu["op_7d"])} G on your feet. Wayfarer's First Ignition burn rises to
-1.5 G over {T["sustained_days"]} days, and the ship is now being designed for {T["sustained_g"]:.0f} G burns and {T["emergency_g"]:.0f} G emergencies. In IGNITION the answer is
+1.5 G over {T["sustained_days"]} days, and the ship is being redesigned for 3 G surges and {T["emergency_g"]:.0f} G emergencies. In IGNITION the answer is
 the Burn Stack, seven modifications of the body. With all seven the same model gives {g(sc["op_60s"])} G for a minute and {g(sc["op_7d"])} G for a week lying down,
 and {g(su["op_7d"])} G for a week upright.</p>
+<p><a class="button secondary" href="../burn/">Feel it first: The Burn</a> <span class="meta">Lie on a burn couch, reach the limit, look inside your own chest. Same model, as an experience.</span></p>
 <p>{cls("MEASURED")} human experiments · {cls("ESTIMATE")} reasoned beyond the data · {cls("FICTION")} the Burn Stack, which does not exist</p></header>
 <section class="ign hg" data-mode="envelope">
   <div class="ign-modes" role="tablist" aria-label="View">
     <button role="tab" data-mode="envelope" aria-selected="true"><b>The envelope</b><span>How much load, for how long</span></button>
     <button role="tab" data-mode="ride" aria-selected="false"><b>Fly a burn</b><span>Hold a load and see what fails first</span></button>
-    <button role="tab" data-mode="live" aria-selected="false"><b>Living under load</b><span>{T["sustained_days"]} days, working and sleeping</span></button></div>
+    <button role="tab" data-mode="live" aria-selected="false"><b>Living under load</b><span>{T["sustained_days"]} days, working and sleeping</span></button>
+    <button role="tab" data-mode="ship" aria-selected="false"><b>Fly the ship</b><span>A high-G manoeuvre, ship and body together</span></button></div>
   <div class="stage" id="stage"><canvas id="hg-view" aria-label="Chart of tolerable acceleration against duration, or the view from the burn station"></canvas></div>
   <div class="ign-side" role="region" aria-label="Controls and results">
     <p class="who"><b id="stack-n">Natural human</b>
@@ -71,6 +140,12 @@ and {g(su["op_7d"])} G for a week upright.</p>
       <p class="presets"><button class="button" id="r-go">Start the burn</button> <label><input type="checkbox" id="calm"> Calm display (no tunnel vision or dimming)</label></p>
       <div id="r-tm" aria-live="off"></div>
       <div id="r-card" hidden aria-live="polite"></div></div>
+    <div data-for="ship">
+      <div class="lever"><label for="s-man">Manoeuvre</label><select id="s-man">{mans}</select></div>
+      <p class="presets"><button class="button" id="s-go">Start the manoeuvre</button></p>
+      <div id="s-tm" aria-live="off"></div>
+      <div id="s-card" hidden aria-live="polite"></div>
+      <p class="meta">{cls("ESTIMATE")} ship numbers from the FORTRESS studies; the surge regime (same jet power into more reaction mass) is {cls("FICTION")}. Thrust ramps over {S["check"]["ramp_s"]:.0f} s so the long hull is not shocked.</p></div>
     <div data-for="live">
       <div class="lever"><label for="l-g">Steady load <output id="l-g-o"></output></label><input type="range" id="l-g" min="1" max="6" step="0.1" value="{T["sustained_g"]}"></div>
       <div class="lever"><label for="l-up">Hours a day on your feet <output id="l-up-o"></output></label><input type="range" id="l-up" min="0" max="18" step="1" value="10"></div>
@@ -90,8 +165,21 @@ whichever system is still natural ends the burn.</p>
 <th>First limit at 3 G lying</th></tr></thead><tbody>{ladder}</tbody></table></div>
 <p><b>Living at 3 G means lying down half the day.</b> Highest steady load lived through for {T["sustained_days"]} days, by hours spent upright each day:</p>
 <div class="scroll" tabindex="0"><table><thead><tr><th>Upright each day</th><th>Natural human</th><th>Full Burn Stack</th></tr></thead><tbody>{duty}</tbody></table></div>
-<p class="meta">Resulting envelope proposed for the ship's design, not yet canon: {T["sustained_g"]:.0f} G sustained with the crew upright up to 16 h a day, and {T["emergency_g"]:.0f} G emergency burns
-flown on couches for up to about an hour ({g(sc["op_1h"])} G for one hour in the model).</p></section>
+<p class="meta">What these tables evaluate: whether any of the model's body systems reaches its endpoint. They do not evaluate sleep, the quality of work, nutrition or slow injury,
+so "lived through" is a necessary condition for living and working under load, not a demonstration of it. Envelope proposed for the ship's design, not yet canon: cruise up to 1.5 G for days,
+surges of 3 G for up to an hour, {T["emergency_g"]:.0f} G emergencies for one minute, all high loads on couches. In the model a Burn Stack crew on couches can still work at {g(sc["op_60s"])} G for a minute
+and {g(sc["op_1h"])} G for an hour; both numbers rest on the estimated endurance clocks described below.</p></section>
+<section id="ship"><h2>The ship against the same limits</h2>
+<p><b>Today the ship limits before the crew does.</b> At departure the approved Wayfarer can push itself at {S["envelopes"]["propulsion_g"]:.2f} G, and its thrust structure is proven
+for {S["envelopes"]["structural_force_g"]:.2f} G at that mass. Holding 3 G there would take {E3["power_factor"]:.1f} times the drive power and heat rejection. A 10 G push would load the
+thrust structure {E10["structure_force_factor"]:.0f} times beyond its proof.</p>
+<p><b>The canon mission fits a natural crew, with no margin.</b> The drive pushes with constant force, so the load rises as the tanks empty:</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Burn</th><th>Days</th><th>Load</th><th>Natural crew limit, 8 h a day upright</th><th>Burn Stack limit</th></tr></thead><tbody>{cruise}</tbody></table></div>
+<p><b>What FORTRESS changes.</b> A ship laid out for 10 G along its axis (propellant on the thrust frame, a wide core, rings and blades held in tension) costs about a tenth of
+its dry mass. A surge regime puts the same jet power into more reaction mass: one minute at 10 G costs about {E10["augmented"]["propellant_t"]:.0f} t. Three G for days stays out of reach of
+this drive. Every manoeuvre is flown by pointing the ship first and then pushing along the axis, so the crew always takes the load through the chest.
+<a href="../studies/fortress-envelopes/">Envelopes</a> · <a href="../studies/fortress-architecture/">structure</a> · <a href="../studies/fortress-propulsion/">drive regimes</a> ·
+<a href="../studies/fortress-manoeuvre/">manoeuvring</a></p></section>
 <section><h2>The seven Burnmods</h2>
 <p>{cls("FICTION")} Names, order, source Wild Zones and dates are IGNITION canon. The mechanisms, analogues and prices below are this study's proposal.</p>
 <div class="scroll" tabindex="0"><table><thead><tr><th>Burnmod</th><th>Natural limit it answers</th><th>What it changes</th><th>Real biology it leans on</th><th>Price</th></tr></thead><tbody>{modrows}</tbody></table></div>
@@ -103,10 +191,11 @@ flown on couches for up to about an hour ({g(sc["op_1h"])} G for one hour in the
 body system. Only the first of those clocks is fitted to people in centrifuges. The other six are estimates, because no one has kept a person above 2 G for more than a
 day, and they decide the week-long numbers. The Burn Stack values are fiction chosen to stay inside what some animal already does. A page simulation that runs is not
 evidence that such a body can be built.</p>
+{sens}
 <details><summary>Body systems and what each natural limit rests on</summary>
 <div class="scroll" tabindex="0"><table><thead><tr><th>Limit</th><th>Class</th><th>Basis</th></tr></thead><tbody>{chan}</tbody></table></div></details>
 <details><summary>Measured human points</summary>
-<div class="scroll" tabindex="0"><table><thead><tr><th>Axis</th><th>Load</th><th>Time</th><th>Result</th><th>Source</th><th>Checked</th></tr></thead><tbody>{anchors}</tbody></table></div>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Axis</th><th>Load</th><th>Time</th><th>Result</th><th>Source</th><th>How it was checked</th></tr></thead><tbody>{anchors}</tbody></table></div>
 <p class="meta">+Gz: load down the spine, upright. +Gx: load through the chest, lying on the back.</p></details>
 <p class="meta"><a href="../{e["kind_dir"]}/{e["folder"].name}/">The study behind this page</a> · the page script mirrors its <code>model.py</code>, and the site check compares the two.</p></section>'''
     (out_dir / 'index.html').write_text(page('Human limits · Wayfarer engineering',
