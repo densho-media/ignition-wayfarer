@@ -2693,6 +2693,10 @@ def build(root, site, revision=None, built=None, play=True):
             import story_ignite
             story_ignite.build(e, data, out / 'fusion-ignition', revision, built, page)
             pages.append('engineering/fusion-ignition/index.html')
+        if data and data.get('contract') == 'WF_HUMAN_G':
+            import story_human
+            story_human.build(e, data, out / 'human-g', revision, built, page)
+            pages.append('engineering/human-g/index.html')
         if data and data.get('contract') == 'WF_SELECTIVE_FUSION' and not fusion:
             fusion = fusion_page(e, data, out / 'fusion', revision, built)
             pages.append('engineering/fusion/index.html')

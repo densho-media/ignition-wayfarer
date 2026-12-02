@@ -166,6 +166,51 @@ close-up, regression check, MODEL/TODO and Model Status update.
   flange per unit. Left: the ECLSS units' masses, volumes and powers beyond electrolysis; repair stations beyond the benches wait for G03's
   equipment release (no machine list is selected, so a station would be a guess).
 
+## X — Project FORTRESS: engineering the spacecraft and the human (owner mandate 2026-12-02)
+
+Fusion → Fiji Drive → spacecraft → human limits → Burn Stack → high-G flight → First Ignition, as one interactive journey:
+experience the problem, understand it, engineer the solution, experience the improvement. Method: AGENTS.md "Science Baseline and
+Fiction Delta"; register: `references/fiction_deltas.toml`. Decisions inside this program need no owner gate; milestone reports are
+informational. Done so far (not listed below): the human acceleration model and the Burn Stack (`lab/studies/human-acceleration`),
+the page Human limits (`engineering/human-g/`), the ship's five acceleration envelopes
+(`lab/studies/fortress-envelopes`: the ship, not the crew, is the first limit; 3 G needs 5.6 times the power and heat rejection). Each package names what it depends on; independent ones may run in parallel.
+
+**H — the human**
+- [ ] **FX-H2 Source re-read.** Re-read Chambers 1963, Bondurant 1958 (WADC TR 58-156), Clarke 1959, Stapp and NASA-STD-3001 Vol. 2
+      against the originals (the cloud session can search but not open DTIC, NTRS, FAA or PMC; use the owner's machine or allow the
+      hosts), then set `checked` in `model.ANCHORS` and refit the breath channel if they differ.
+- [ ] **FX-H3 Beyond the median adult.** Onset rate and jerk, repeated exposure and recovery, individual spread, off-axis loads; the
+      six ESTIMATE channels each get a short evidence note or a sensitivity band on the chart.
+- [ ] **FX-H4 Burnmod depth.** One page section per Burnmod: natural failure, baseline science, mechanism, anatomy, envelope,
+      failure and degraded modes (`params(health=)` exists), maintenance, cost. Reconcile Neural Cradle's open Wild source.
+- [ ] **FX-H5 Canon write-back.** Burnmod mechanisms to Technology `30_BIOTECH_BIOMODS`, the crew acceleration envelope to S&E, the
+      Laisa-guided treatment to Tale. The Drive connector reports these workbooks as not editable from the cloud session: first try
+      the Sheets tools, otherwise leave exact rows for the owner (ship numbers: `lab/studies/fortress-envelopes`).
+- [ ] **FX-H6 Anatomy in 3D.** A licensed or generated anatomical model with the seven systems as layers (transparent body, organs
+      selectable, blood flow and breathing animated from the model state), replacing the 2D figure (needs FX-H4).
+
+**S — the ship (Fortress Principle: build for the maximum load first)**
+- [ ] **FX-S2 High-G architecture study.** What a 3 G sustained / 10 G structural ship is from the load path down: compression
+      column versus tension (puller) layouts, tank and radiator loads, buckling, equipment mounts, rings stopped and locked,
+      couches aligned with thrust at every burn station (REQ-S1). Material gap as a calculated delta. Start from `lab/studies/fortress-envelopes`: 10 G axial is 14 times today's proven thrust-structure force, lateral cases are OPEN.
+- [ ] **FX-S3 Propulsion and thermal deltas.** Thrust-to-weight for 3 G at the reconverged mass: jet power, waste heat, radiator
+      area and the Fiji / Vertex deltas that would close them; reuse the Vertex negatives as the quantified gaps. Carry two regimes: cruise (canon exhaust velocity) and surge (FD-S1, same
+      jet power into more reaction mass).
+- [ ] **FX-S4 Manoeuvring and mission.** Attitude change versus velocity change at 0.016 c; emergency manoeuvres with mass, heat,
+      load direction and crew limits; acceleration profiles, burn times, braking and return (needs FX-S2, FX-S3).
+- [ ] **FX-S5 Geometry.** The chosen architecture as a `lab/variants/fortress` variant, then generators, couches and cutaways
+      through the normal pipeline (needs FX-S2).
+
+**E — the experience**
+- [ ] **FX-E1 Journey spine.** One guided path through Fusion Engineering, the Fiji Drive, the ship, Human limits and the flight,
+      with the class chips (measured, estimate, fiction) on every stage; Laisa Tawake as the medical guide of the human chapters.
+- [ ] **FX-E2 First-person burn.** The Human limits ride with sound (heartbeat, breathing), ship telemetry beside the body's, and
+      the anatomical cut-in when a limit is reached (needs FX-H6); calm display kept for every effect.
+- [ ] **FX-E3 High-G flight.** Fly the Fortress ship: sustained burn and emergency manoeuvre with engine, structure, propellant,
+      heat and crew limits coupled (needs FX-S4, FX-E2).
+- [ ] **FX-E4 First Ignition.** Connect the journey to the Y155 narrative; mark history, training simulation, research
+      demonstration and story scenario apart (needs FX-E3; Tale 13_FIRST_IGNITION).
+
 ## O — Wayfarer Operating System track (owner brief 2026-11-21)
 
 The website as the ship's interface: one ship, one operating system, multiple devices. Rules: AGENTS.md "Wayfarer Operating

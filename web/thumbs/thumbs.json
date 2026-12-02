@@ -325,6 +325,33 @@
      ]
     }
    }
+  },
+  "sim-human-g": {
+   "class": "SIM",
+   "alt": "The Human limits chart: tolerable acceleration against duration for a natural human and the full Burn Stack",
+   "method": "Chrome: engineering/human-g/#stack, the envelope chart",
+   "source_size": [
+    1122,
+    667
+   ],
+   "files": {
+    "sim-human-g-480.webp": {
+     "bytes": 4372,
+     "quality": 78,
+     "size": [
+      480,
+      270
+     ]
+    },
+    "sim-human-g-960.webp": {
+     "bytes": 11678,
+     "quality": 78,
+     "size": [
+      960,
+      540
+     ]
+    }
+   }
   }
  }
 }

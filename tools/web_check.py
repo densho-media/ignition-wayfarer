@@ -1462,6 +1462,22 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                     page.screenshot(out / 'phone_dust.png')
                 else:
                     record_check('dust: the 3D view starts', False)
+            # Engineering · Human limits, on the phone: the page model reproduces the study's hold check points
+            # (lab/studies/human-acceleration, written into human_g.json), the full stack lives through the 3 G burn, nothing overflows
+            if 'engineering/human-g/index.html' in release.get('files', {}):
+                page.send('Page.navigate', {'url': url + 'engineering/human-g/'})
+                if page.wait('!!(window.__humang && window.__humang.ready)', 120):
+                    mirror = page.js("(() => { const H = window.__humang; return H.data.checks.holds.map(c => { const r = H.hold(H.params(c.mods), c.g, "
+                                     "H.data.postures[c.posture].theta_deg); return [c.mods.length + ' mods ' + c.posture + ' ' + c.g + ' G', "
+                                     "r.cause === c.cause && Math.abs((r.conscious ?? 0) - (c.conscious ?? 0)) < 0.02]; }); })()")
+                    record_check('human limits: the page model reproduces the study check points', bool(mirror) and all(ok for _, ok in mirror), points=mirror)
+                    st = page.js("(() => { const H = window.__humang; H.setMode('live'); return {natural: H.duty([], 3, 10, 7.55).ends_day, "
+                                 "stack: H.duty(H.data.mod_order, 3, 10, 7.55).ends_day, overflow: document.documentElement.scrollWidth > innerWidth}; })()")
+                    record_check('human limits: a natural human does not live through the 3 G burn, the full Burn Stack does, no horizontal overflow',
+                                 st['natural'] is not None and st['stack'] is None and not st['overflow'], **st)
+                    page.screenshot(out / 'phone_human_g.png')
+                else:
+                    record_check('human limits: the page starts', False)
             # Engineering · Fusion engine, on the phone: the page ledger reproduces the study's check points
             # (lab/studies/selective-fusion, written into fusion.json), nothing overflows in the narrow budget view
             if 'engineering/fusion/index.html' in release.get('files', {}):
