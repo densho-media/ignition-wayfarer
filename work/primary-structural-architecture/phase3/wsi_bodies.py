@@ -129,8 +129,17 @@ def load_body_snapshot(path, ref=None):
             bodies.append(q)
         cfg = dict(name=S['config_id'], id=f"{S['config_id']} (WSI {S['source_sha'][:7]})", bodies=bodies, parts=bodies, thrust=S['thrust_N'],
                    farm=tuple(S['farm_x']), brow=tuple(S['brow_x']), left=st['left'], ship_length_m=S.get('ship_length_m'),
-                   snapshot=dict(wsi_sha=S['source_sha'], wsi_config_id=S['config_id'], body_snapshot=str(path), read_from=ref))
+                   snapshot=dict(wsi_sha=S['source_sha'], wsi_config_id=S['config_id'], body_snapshot=str(path), read_from=ref, deck_shift_m=S.get('deck_shift_m')))
         M = sum(b['m'] for b in bodies); hs.append(dict(left=st['left'], M_kg=M, a=S['thrust_N']/M, cfg=cfg))
+    # frame check: rotor bodies hang on a ring key, so their centre must sit on that ring station of the structure PSA analyses
+    # (a body in another frame, e.g. the centred production frame, would be silently moved by the FE attach)
+    import model3
+    ring_x = dict(zip('AB', model3.RING_X))
+    for h in hs:
+        for q in h['cfg']['bodies']:
+            if q.get('kind') == 'rotor' and q.get('ring') in ring_x and abs(float(q['c'][0]) - ring_x[q['ring']]) > 0.5:
+                raise InterfaceError(f"{path}: rotor body {q['name']!r} centre X {float(q['c'][0]):.2f} is not on ring {q['ring']} "
+                                     f"(X {ring_x[q['ring']]:.2f}): mixed reference frames in one snapshot")
     full = [h for h in hs if h['left'] == 1.0]
     if not full:
         raise InterfaceError(f'{path}: no departure state (left = 1.0)')

@@ -41,9 +41,9 @@ OUT = H.parent / 'results' / 'p3_handoff'; OUT.mkdir(parents=True, exist_ok=True
 ZONES = [('drive/aft thrust', -150, -110), ('cage aft', -110, -40), ('cage mid', -40, 40), ('cage fwd', 40, 94), ('farm', 94, 190), ('Brow', 190, 200)]
 
 
-def build(path, ref, bodies=None, deck_shift=0.0):
+def build(path, ref, bodies=None, deck_shift=0.0, bodies_ref=None):
     d = json.loads(Path(path).read_text())
-    hs = wb.load_body_snapshot(bodies) if bodies else wb.history(3, ref=ref)
+    hs = wb.load_body_snapshot(bodies, bodies_ref) if bodies else wb.history(3, ref=ref)
     d['deck_shift'] = deck_shift
     for s in hs:
         s['cfg'].setdefault('parts', s['cfg']['bodies'])
@@ -208,11 +208,11 @@ def constraints(d):
     ]
 
 
-def main(path, ref=None, bodies=None, deck_shift=0.0):
-    d, b, hs = build(path, ref, bodies, deck_shift); b.attach(hs[0]['cfg']['bodies'])
+def main(path, ref=None, bodies=None, deck_shift=0.0, bodies_ref=None):
+    d, b, hs = build(path, ref, bodies, deck_shift, bodies_ref); b.attach(hs[0]['cfg']['bodies'])
     if bodies:
         sn = hs[0]['cfg']['snapshot']; st = dict(wb.stamp(None), wsi_sha=sn['wsi_sha'], wsi_config_id=sn['wsi_config_id'], wsi_sources=None,
-                                                 body_snapshot=sn['body_snapshot'], interface=wb.BODY_SCHEMA, deck_shift=deck_shift)
+                                                 body_snapshot=sn['body_snapshot'], body_snapshot_commit=(wb.resolve(bodies_ref) if bodies_ref else None), interface=wb.BODY_SCHEMA, deck_shift=deck_shift)
     else:
         st = wb.stamp(ref)
     V, env, u = verify(b, hs, d)
@@ -244,5 +244,6 @@ def main(path, ref=None, bodies=None, deck_shift=0.0):
 if __name__ == '__main__':
     p = argparse.ArgumentParser(); p.add_argument('closure'); p.add_argument('--wsi', default=None)
     p.add_argument('--bodies', default=None, help='psa-input/1 body snapshot (WSI-placed bodies) instead of PSA placement')
-    p.add_argument('--deck-shift', type=float, default=0.0); a = p.parse_args()
-    main(a.closure, a.wsi, a.bodies, a.deck_shift)
+    p.add_argument('--deck-shift', type=float, default=0.0)
+    p.add_argument('--bodies-ref', default=None, help='WSI commit to read the snapshot from (immutable)'); a = p.parse_args()
+    main(a.closure, a.wsi, a.bodies, a.deck_shift, a.bodies_ref)

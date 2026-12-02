@@ -1,0 +1,6 @@
+{"snapshot": "work/wayfarer-systems-integration/results/final/psa_input_WSI-1.0.json", "commit": "9c94eafaa27f6d8f4d7f8a344472a50a738015da",
+ "source_sha": "79cfa4eae8711625dca4da73c9330d8f47ad3b21", "status": "REJECTED (InterfaceError: mixed reference frames)",
+ "finding": "Nine production bodies (about 394 t) are in the centred production frame (X -26.217 m) while farm_x, brow_x, the ring-structure bodies and the rest stay in the WSI research frame: the four @ring_A bodies at X 71.08 (ring A 97.30), the four @ring_B at 77.08 (103.30), water_radiation_shielding@refuge at 81.58 (was 107.80). Cause: production dry parts are read live from the production spec (c11 mm.dry_parts(cf2.S())), which the WSI branch promoted.",
+ "effect_if_used": "FE attaches rotor bodies by ring key, so mass-placement fails (CG 0.71 m departure .. 2.37 m dry); the refuge line body would move 26 m silently.",
+ "diagnostic_run": "handoff3 ran before the frame check existed: results/p3_handoff/WSI10K_it0@79cfa4e.json (verification mass_placement false); not a valid result.",
+ "request": "Regenerate with the pinned pre-promotion production spec (6b863dd) and add 'frame' and 'production_spec_sha' to psa-input/1."}
