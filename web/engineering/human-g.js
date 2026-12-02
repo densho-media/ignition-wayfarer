@@ -112,6 +112,14 @@ function single() {
     + S.one.map(([m, r]) => tr(D.mods[m].name, r, S.nat)).join('') + tr('All seven', S.all, S.nat)
     + '</tbody></table><p class="meta">The load that can still be worked through, each Burnmod fitted alone. A Burnmod alone often changes little, and some make another system work harder. The stack is worth more than the sum because each one removes the limit the last one exposed.</p>';
 }
+// the free load of this tab is a research centrifuge: say where it stands against what the ship is flown to
+function rideWhat() {
+  const g = +$('#r-g').value, R = D.regimes || [], cruise = R.length ? Math.ceil(R[R.length - 1].g * 10) / 10 : 1.5, top = R.length ? R[0].g : 10;
+  const m = R.slice(0, -1).filter(r => r.g >= g).pop();
+  $('#r-what').textContent = 'Research load, as in a centrifuge: not a Wayfarer flight. ' + (g <= cruise + 0.05 ? `The ship's cruise burns reach ${cruise.toFixed(1)} G.`
+    : g > top ? `No Wayfarer configuration flies ${g.toFixed(1)} G: the doctrine ends at ${top} G for ${fmtT(R[0].t_s)}, and the cruise drive peaks at ${cruise.toFixed(1)} G.`
+    : `The cruise drive peaks at ${cruise.toFixed(1)} G. The doctrine allows a load this high for at most ${fmtT(m.t_s)} (its ${m.g} G regime), and only in the surge regime (more reaction mass at the same jet power), a declared Fiction Delta. "Fly the ship" flies that.`);
+}
 const crossCache = new Map();
 function crossAt(ev) {
   const G = ui.geo; if (ui.mode !== 'envelope' || !G) return;
@@ -347,13 +355,13 @@ async function boot() {
   $('#stack-all').onclick = () => { D.mod_order.forEach(m => ui.mods.add(m)); setMod(D.mod_order[0], true); };
   $('#stack-none').onclick = () => { ui.mods.clear(); setMod(D.mod_order[0], false); };
   $('#stack-next').onclick = () => { const m = D.mod_order.find(x => !ui.mods.has(x)); if (m) setMod(m, true); };
-  $('#r-g').oninput = e => { $('#r-g-o').textContent = (+e.target.value).toFixed(1) + ' G'; };
+  $('#r-g').oninput = e => { $('#r-g-o').textContent = (+e.target.value).toFixed(1) + ' G'; rideWhat(); };
   $('#r-go').onclick = startRide; $('#s-go').onclick = startShip;
   $('#l-g').oninput = live; $('#l-up').oninput = live;
   addEventListener('resize', draw);
   $('#e-single').addEventListener('toggle', () => { if ($('#e-single').open) single(); });
   const cv = $('#hg-view'); cv.addEventListener('pointermove', crossAt); cv.addEventListener('pointerdown', crossAt); cv.addEventListener('pointerleave', () => { if (ui.cross) { ui.cross = null; draw(); } });
-  $('#r-g-o').textContent = (+$('#r-g').value).toFixed(1) + ' G';
+  $('#r-g-o').textContent = (+$('#r-g').value).toFixed(1) + ' G'; rideWhat();
   recompute();
   window.__humang = { ready: true, data: D, params, hold, step, newState, duty, envelope, longestG, ui, setMod, setMode, startRide, startShip, runProfile };
   if (location.hash === '#stack') $('#stack-all').click();

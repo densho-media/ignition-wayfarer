@@ -342,6 +342,11 @@ function drawScreen(S, R) {
   c.fillStyle = '#7F93AA'; c.font = '500 24px ui-monospace, monospace'; c.fillText(R ? `T+ ${mmss(R.s.t)}   clock ×${R.speed}` : 'T+ 00:00', 36, 378);
   if (r && r.capability < 0.62) { c.fillStyle = '#FF6B5E'; c.font = '700 30px system-ui, sans-serif'; c.fillText('CREW CAPABILITY LOW', 600, 330); }
   c.fillStyle = '#5B6E84'; c.font = '500 20px system-ui, sans-serif'; c.fillText('TRAINING SIMULATION · research load', 600, 378);
+  const SH = D.ship, mn = v => (v / 1e6).toFixed(v < 1e8 ? 1 : 0), need = SH.mass_kg * G0 * g, t = R ? (R.prop || 0) / 1e3 : 0;
+  c.fillStyle = need > 2 * SH.jet_power_W / SH.ve * 1.02 ? '#FFB14A' : '#7F93AA'; c.font = '600 27px ui-monospace, monospace';
+  c.fillText(`SHIP needs ${mn(need)} MN · has ${mn(2 * SH.jet_power_W / SH.ve)} MN · burned ${t < 100 ? t.toFixed(1) : Math.round(t).toLocaleString('en')} t`, 36, 408);
+  const tag = `TRAINING SIMULATION · research load · the ship would need ${mn(need)} MN and has ${mn(2 * SH.jet_power_W / SH.ve)} MN`, el = $('.b-tag');
+  if (el && el.textContent !== tag) el.textContent = tag;                  // the same statement where it can be read at any size
   S.tex.needsUpdate = true;
 }
 function updateStation(S, R, P, dt) {
@@ -429,6 +434,9 @@ function startRun(second) {
   setStage(second ? 'burn2' : 'burn1'); show('station');
   say(second ? C.again : C.start, [['Skip ahead', skip, 'quiet']]);
 }
+const G0 = 9.80665;
+// the ship beside the body: thrust for this load on the departure mass, and the reaction mass it burns (jet power fixed, exhaust slowed in a surge)
+function shipStep(R, d) { const S = D.ship, F = S.mass_kg * G0 * R.gNow; R.thrust = F; R.prop = (R.prop || 0) + Math.max(F / S.ve, F * F / (2 * S.jet_power_W)) * d; }
 function gAt(t) { return t < RUN.lead ? RUN.base : Math.min(RUN.g, RUN.base + (t - RUN.lead) * RUN.onset); }
 const done = R => { if (C.until === 'conscious') return !R.s.conscious || R.s.t >= 3600;
   if (R.r.capability < K.OPERATE_CAP && R.lostAt == null) R.lostAt = R.s.t;     // the limit is the moment the work stops; a chapter may show a few seconds more
@@ -439,18 +447,18 @@ function advance(dtReal) {
   R.speed = held < 6 ? 1 : R.second && R.prev && R.s.t > R.prev + 20 ? (C.posture === 'upright' ? 16 : 96) : (C.posture === 'upright' ? 4 : 16);   // real time through the onset, then a compressed clock, always shown
   let dt = dtReal * R.speed; const sub = Math.max(0.1, dt / 30);
   while (dt > 1e-6 && !R.over) {
-    const d = Math.min(sub, dt); dt -= d; R.gNow = gAt(R.s.t); R.r = step(R.p, R.s, R.gNow, RUN.theta, d);
+    const d = Math.min(sub, dt); dt -= d; R.gNow = gAt(R.s.t); R.r = step(R.p, R.s, R.gNow, RUN.theta, d); shipStep(R, d);
     if (done(R)) R.over = { t: R.lostAt ?? R.s.t, why: R.r.worst_channel, conscious: R.s.conscious };
   }
   C.lines(R, held, R.r, R.gNow);
   if (R.over) endRun();
 }
 function endRun() {
-  const R = ui.run; sound.quiet(); ui.results[R.second ? 'second' : 'first'] = { t: R.over.t, why: R.over.why, sat: R.r.sat, hr: R.r.hr, vision: R.r.vision };
+  const R = ui.run; sound.quiet(); ui.results[R.second ? 'second' : 'first'] = { prop: R.prop || 0, t: R.over.t, why: R.over.why, sat: R.r.sat, hr: R.r.hr, vision: R.r.vision };
   if (!R.second) { setStage('limit'); say(C.limit(R.over), [['Look inside', toAnatomy]]); }
   else { setStage('compare'); compare(); }
 }
-function skip() { const R = ui.run; if (!R || R.over) return; let n = 0; while (!R.over && n++ < 400000) { R.gNow = gAt(R.s.t); R.r = step(R.p, R.s, R.gNow, RUN.theta, R.s.t < 40 ? 0.1 : 0.5); if (done(R)) R.over = { t: R.lostAt ?? R.s.t, why: R.r.worst_channel, conscious: R.s.conscious }; } endRun(); }
+function skip() { const R = ui.run; if (!R || R.over) return; let n = 0; while (!R.over && n++ < 400000) { R.gNow = gAt(R.s.t); const d = R.s.t < 40 ? 0.1 : 0.5; R.r = step(R.p, R.s, R.gNow, RUN.theta, d); shipStep(R, d); if (done(R)) R.over = { t: R.lostAt ?? R.s.t, why: R.r.worst_channel, conscious: R.s.conscious }; } endRun(); }
 
 // ---- understand, engineer ----
 const workCache = new Map();
@@ -507,6 +515,7 @@ function compare() {
   $('#b-compare').innerHTML = `<h3>The same ${RUN.g} G burn, twice</h3>
 <div class="cmp"><div><span>${C.before}</span><b>${mmss(a.t)}</b><i style="width:${Math.max(4, 100 * a.t / b.t)}%"></i><small>${C.stopBefore} · oxygen ${Math.round(a.sat)} %</small></div>
 <div><span>${C.after}</span><b>${capped ? 'over 60:00' : mmss(b.t)}</b><i class="mod" style="width:100%"></i><small>${capped ? 'no limit inside the hour' : C.stopAfter || `stopped by ${stopped(b.why)}`} · oxygen ${Math.round(b.sat)} %</small></div></div>
+<p class="meta">The ship: holding ${RUN.g} G on the departure mass takes ${Math.round(D.ship.mass_kg * G0 * RUN.g / 1e6).toLocaleString('en')} MN, and today's drive gives ${(2 * D.ship.jet_power_W / D.ship.ve / 1e6).toFixed(1)} MN at its full exhaust velocity. The second run would have burned ${Math.round(b.prop / 1e3).toLocaleString('en')} t of reaction mass. This is a research load, not a Wayfarer flight.</p>
 <p class="meta">${C.trust(RUN.g)} Price of the Mod: ${M.cost.toLowerCase()}</p>
 <canvas id="b-env" aria-label="Chart: load against the time a person can keep working, before and after the Burnmod"></canvas>
 <p>${C.next ? `<button id="b-next">Next chapter: ${CH[C.next].title}</button> ` : ''}<a class="button${C.next ? ' secondary' : ''}" href="${ENG}">Open the engineering view</a> <button class="secondary" id="b-again">Start this chapter over</button></p>`;

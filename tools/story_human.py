@@ -144,6 +144,7 @@ and {g(su["op_7d"])} G for a week upright.</p>
       <details id="e-single"><summary>What each Burnmod does alone</summary><div id="e-single-t"></div></details></div>
     <div data-for="ride">
       <div class="lever"><label for="r-g">Load to hold <output id="r-g-o"></output></label><input type="range" id="r-g" min="2" max="24" step="0.5" value="6"></div>
+      <p class="meta" id="r-what" aria-live="polite"></p>
       <p class="presets"><button class="button" id="r-go">Start the burn</button> <label><input type="checkbox" id="calm"> Calm display (no tunnel vision or dimming)</label></p>
       <div id="r-tm" aria-live="off"></div>
       <div id="r-card" hidden aria-live="polite"></div></div>

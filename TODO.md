@@ -205,8 +205,7 @@ immersive, guided, cinematic experience on the same models. Principle: Experienc
 Two layers on one model: an **experience layer** for visitors and an **engineering layer** for inspection; both inside WOS.)
 - [ ] **FX-E0 Vertical slice, remaining polish.** The loop exists and is live as The Burn (`engineering/burn/`, chapter 1: the lung
       and the Breath Mod): couch station, sensory layer, limit, 3D anatomy, discovery, fit, second run, comparison with the envelope.
-      Open: the station is generated geometry, not the Wayfarer interior assets; the sound has not been reviewed by ear (the cloud
-      container has no audio); a recorded voice instead of the browser's speech; a human review on a real phone and desktop.
+      Open: the station is generated geometry, not the Wayfarer interior assets; sound: accepted by the owner as good enough for now (2026-12-02); a recorded voice instead of the browser's speech; a human review on a real phone and desktop.
 - [ ] **FX-E2 First-person burn station.** three.js scene from the Wayfarer interior assets or a generated couch bay; the
       acceleration vector, the body's orientation and the ship's response visible; engine sound only as structure-borne sound
       (no sound through vacuum), vibration, no arbitrary camera motion.
@@ -229,8 +228,10 @@ Two layers on one model: an **experience layer** for visitors and an **engineeri
       and survival boundaries; measured points drawn by outcome with inspectable sources; each Burnmod's own gain against the
       stack's; crosshair, comparison, animated transitions; the ship's cruise, surge and emergency regimes on the same axes.
 - [ ] **FX-E3 Coupled flight.** First version is live work in progress ("Fly the ship" tab: the manoeuvre's acceleration comes
-      from the ship studies, the body responds). Next: propellant, heat and structure state in the 3D station; the research
-      centrifuge (free load up to 24 G) clearly apart from what a Wayfarer configuration can fly.
+      from the ship studies, the body responds). The free load of "One burn" now says it is a research
+      load and where it stands against the doctrine. The Burn's station shows what each research load would ask of the ship (thrust
+      needed against the drive's, reaction mass burned) on the display, the tag and the comparison. Next: heat and structure state,
+      and a doctrine manoeuvre flown in the 3D station.
 - [ ] **FX-E1 Journey spine, remainder.** Built: the journey strip of the shell (`JOURNEY` in `tools/wos.py`, six steps from Fusion
       to Ignition, visited steps kept per browser, start on the Simulations page). Open: a Fiji Drive step once it has a page, the
       scenario carried from step to step (the body built in The Burn offered on Human limits), First Ignition as the last step (FX-E4).
