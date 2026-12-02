@@ -152,8 +152,9 @@ def struct_record(clo):
 def ring_stations():
     """Ring A and ring B rotor planes in the WSI frame (production layout: WF.STATION.ROTOR_A / ROTOR_B)."""
     import spec, layout
-    sp = spec.load(common.ROOT)[0]; st = {q['id']: q for q in sp['layout']['stations']}
-    return tuple(layout.at(sp, st[k]['x']) for k in ('WF.STATION.ROTOR_A', 'WF.STATION.ROTOR_B'))
+    sp = spec.load()[0]; st = {q['id']: q for q in sp['layout']['stations']}
+    aft = layout.origin(sp, 'AFT')                       # WSI frame: drive end at -144.75 whatever the production length
+    return tuple(layout.at(sp, st[k]['x'])-aft-144.75 for k in ('WF.STATION.ROTOR_A', 'WF.STATION.ROTOR_B'))
 
 
 def extra_bodies(left, rows):

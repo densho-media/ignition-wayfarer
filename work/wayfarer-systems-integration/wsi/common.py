@@ -9,6 +9,8 @@ import math
 import sys
 from pathlib import Path
 
+import pin  # noqa: F401,E402  (research pin: production modules and data from the pre-promotion baseline)
+
 HERE = Path(__file__).resolve().parent
 W = HERE.parent
 ROOT = W.parents[1]

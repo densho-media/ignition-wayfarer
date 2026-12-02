@@ -138,7 +138,7 @@
   }
  },
  "closure_tag": "WSI10K_it0",
- "written": "2026-12-02T21:53Z",
+ "written": "2026-12-02T21:58Z",
  "converged": true,
  "convergence": [
   {
@@ -413,38 +413,38 @@
   },
   "mass_properties": {
    "left 1.0": {
-    "mass_t": 13790.91399190942,
+    "mass_t": 13790.913991909421,
     "cg_m": [
-     111.984329885959,
-     -0.04826745389405344,
-     -0.014212660198976748
+     111.94531869349446,
+     -0.048267453894053444,
+     -0.014212660198976747
     ],
     "inertia_kg_m2": [
      6659407233.182144,
-     92692195023.05069,
-     91897934624.27356
+     92711309973.98645,
+     91917049575.20929
     ],
     "products_kg_m2": [
-     14977262.12408392,
-     -8031341.304824086,
+     15003230.01427865,
+     -8023694.89363688,
      317001025.1876012
     ]
    },
    "left 0.0": {
-    "mass_t": 5016.935352223012,
+    "mass_t": 5016.935352223014,
     "cg_m": [
-     47.773471680127194,
-     -0.04340501238514131,
-     -0.020400600621772208
+     47.66623489866027,
+     -0.04340501238514132,
+     -0.020400600621772198
     ],
     "inertia_kg_m2": [
      1666976500.6628036,
-     52985877399.019264,
-     52890806347.91174
+     52935864761.158646,
+     52840793710.05114
     ],
     "products_kg_m2": [
-     12027177.260983337,
-     -4930271.445382405,
+     12050529.157646518,
+     -4919295.922247779,
      56330437.771725886
     ]
    }
@@ -649,17 +649,17 @@
   "max_utilisation": 0.9355432169594199,
   "deflection_departure": {
    "check": "DEFLECTION",
-   "axial_span_mm": 415.0186987623473,
-   "max_radial_mm": 33.93385793021844,
-   "max_lateral_mm": 111.36598590404196,
+   "axial_span_mm": 414.8986911498357,
+   "max_radial_mm": 33.9292683431692,
+   "max_lateral_mm": 111.29550214556893,
    "verdict": "radial within the 50 mm clearance rule; axial shortening is taken by the vessel guide slides and the MRU rail expansion joints"
   },
   "checks": [
    {
     "check": "DEFLECTION",
-    "axial_span_mm": 415.0186987623473,
-    "max_radial_mm": 33.93385793021844,
-    "max_lateral_mm": 111.36598590404196,
+    "axial_span_mm": 414.8986911498357,
+    "max_radial_mm": 33.9292683431692,
+    "max_lateral_mm": 111.29550214556893,
     "verdict": "radial within the 50 mm clearance rule; axial shortening is taken by the vessel guide slides and the MRU rail expansion joints"
    },
    {
@@ -669,7 +669,7 @@
      "x": 107.65,
      "r": 35.0,
      "gap_m": 2.735845792542264,
-     "allowance_m": 0.1543311064069624
+     "allowance_m": 0.1543271903345623
     },
     "verdict": "CLEAR"
    },
@@ -681,7 +681,7 @@
      "x": 107.65,
      "r": 30.47623381238313,
      "gap_m": 0.23077174318104776,
-     "allowance_m": 0.16396062669999237
+     "allowance_m": 0.1638726304091314
     },
     "n": 1254,
     "verdict": "CLEAR"
@@ -730,13 +730,13 @@
    },
    {
     "check": "SPINE vs COLLAR axial (ring bearing float)",
-    "rel_axial_mm": 93.30752894647286,
+    "rel_axial_mm": 93.26949289428046,
     "verdict": "bearing / transfer-drum axial float must cover it"
    },
    {
     "check": "I-05 H6a slide travel",
     "verdict": "INFO",
-    "structural_shortening_mm": 43.122972785559696,
+    "structural_shortening_mm": 43.122697422955156,
     "note": "trunks are anchored once and slide elsewhere; the travel per slide station is the shortening between stations plus the hot-trunk growth (taken by bellows, ISSA); the structure share is below"
    }
   ],
@@ -2078,8 +2078,8 @@
     "0.0": 0.1405211543804524
    },
    "closed": true,
-   "radial_mm": 33.93385793021844,
-   "lateral_mm": 111.36598590404196,
+   "radial_mm": 33.9292683431692,
+   "lateral_mm": 111.29550214556893,
    "checks": {
     "COLLAR-RING radial": "CLEAR",
     "SPOKES-RING axial": "CLEAR",

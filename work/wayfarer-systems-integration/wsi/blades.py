@@ -27,6 +27,7 @@ import re
 import sys
 import tomllib
 
+import pin  # noqa: E402
 from common import ROOT, R, ISSA
 
 OLD_BLADES = (90.0, 210.0, 330.0)          # the ISSA literal (wrong)
@@ -68,7 +69,7 @@ def casing_envelope_r(s):
                 if e:
                     return e
         return None
-    e = find(tomllib.loads((ROOT/'data/detail/spine_casing.toml').read_text()))
+    e = find(tomllib.loads((pin.CACHE/'data/detail/spine_casing.toml').read_text()))
     return max(abs(e[1]), abs(e[2]))
 
 
