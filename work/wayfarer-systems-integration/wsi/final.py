@@ -149,13 +149,20 @@ def struct_record(clo):
                 by_family_t=clo.get('by_family_t', {}), delta_vs_line_t=tot-STRUCT_LINE_T, status='closure run on this configuration')
 
 
+def ring_stations():
+    """Ring A and ring B rotor planes in the WSI frame (production layout: WF.STATION.ROTOR_A / ROTOR_B)."""
+    import spec, layout
+    sp = spec.load(common.ROOT)[0]; st = {q['id']: q for q in sp['layout']['stations']}
+    return tuple(layout.at(sp, st[k]['x']) for k in ('WF.STATION.ROTOR_A', 'WF.STATION.ROTOR_B'))
+
+
 def extra_bodies(left, rows):
     """Masses not in the WSI-0.1 body set: PSA non-FE structure (casing, rotating ring structure) and the WSI hardware rows."""
     B = pc11.body; out = []
     m = NONFE['protective casing (secondary)']*1e3; out.append(B('PSA protective casing', m, (0, 0, 0), pc11.cyl_I(m, 6.0, 184.0, shell=True), 'line', 'PSA', 'WSI', x=(-92.0, 92.0), r=6.0))
     m = NONFE['rotating ring structure (2 rings)']*1e3/2
-    for ring in 'AB':
-        out.append(B(f'PSA rotating ring structure {ring}', m, (0, 0, 0), (m*900.0, m*450.0, m*450.0), 'rotor', 'PSA', 'WSI', ring=ring))
+    for ring, xr in zip('AB', ring_stations()):          # at the ring planes (PSA handoff 2026-12-02 item 3: was the origin)
+        out.append(B(f'PSA rotating ring structure {ring}', m, (xr, 0, 0), (m*900.0, m*450.0, m*450.0), 'rotor', 'PSA', 'WSI', ring=ring))
     place = [((-92.0, -80.0), 3.0), ((93.4, 106.4), 3.0), None, ((93.4, 106.45), 34.2)]
     for row, pl in zip(rows, place):
         mm = row['t']*1e3
