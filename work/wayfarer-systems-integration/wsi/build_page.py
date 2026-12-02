@@ -113,10 +113,10 @@ def closeout_register(co):
         ('D6', 'CONDITIONAL', f'H1 at 3.0 K, 61.6 kg/m3, 8 % ullage, destratification pumps. EOS check: {he["status"]} The control band is cut to +-0.15 K (the +0.3 K of the earlier H1 is invalid near the critical point). Volume unchanged.'),
         ('D7', 'APPROVED', f'Dedicated store {st["mass_t"]:.2f} t (usable {st["usable_J"]/1e6:.0f} MJ for a {st["bridge_worst_J"]/1e6:.0f} MJ worst bridge, nameplate {st["nameplate_J"]/1e6:.0f} MJ at DoD 0.8 and SOH 0.8, '
                            f'{st["discharge_power_W"]/1e6:.1f} MW at <= 60 C); defense buffer {st["defense_buffer_J"]/1e6:.0f} MJ untouched. 2.4 t grew to {st["mass_t"]:.2f} t because the pulse C-rate governs. C-01 transient OPEN.'),
-        ('D8', 'APPROVED (+ WSI-D9)', f'LOW grows {low["planform_m2"]:.0f} m2 planform '
+        ('D8', 'APPROVED (+ WSI-D9 A)', f'LOW grows {low["planform_m2"]:.0f} m2 planform '
                            f'(= {low["growth_area_m2"]:,.0f} m2 radiating faces; the 351 m2 starting figure was planform at the ideal flux) so one lost loop carries nominal; recovery at the reduced rate; no 332 K. '
                            f'It fits inside the Brow shadow (r <= 37 m) and stays aft of the ring sweep (forward end x 93.4 unchanged) by moving the LOW/WARM boundary {low["placement"]["shift_m"]:.1f} m aft, '
-                           f'which raises WARM from {low["placement"]["T_warm_K"][0]:.0f} to {low["placement"]["T_warm_K"][1]:.0f} K: above the adopted FT-09 451 K, so WSI-D9.')]
+                           f'which raises WARM from {low["placement"]["T_warm_K"][0]:.0f} to {low["placement"]["T_warm_K"][1]:.0f} K: above the FT-09 451 K baseline; owner chose WSI-D9 option A (489 K) on 2026-12-02.')]
     problems = [
         ('WSI-P01', 'CLOSED', f'Global stability: min lambda {lam:.2f} (nozzle-pickup thrust, follower and static, 5 depletion states).'),
         ('WSI-P02 / I-08', 'CLOSED (stiffness)', f'f1 {f1["1.0"]:.4f} / {f1["0.5"]:.4f} / {f1["0.0"]:.4f} Hz at left 1 / 0.5 / 0, above the 0.0667 Hz 1x spin and the 0.095 Hz rule.'),
@@ -144,19 +144,19 @@ def closeout_register(co):
         ('I-08', 'CLOSED', 'See WSI-P02.'),
         ('RAD-R', 'OPEN (Track R)', 'Radiation dose: no crew-safety claim.')]
     d9 = ('WSI-D9', 'WARM loop temperature for the LOW growth (D8 consequence)', [
-        ('A: one-loop-lost growth, WARM 488 K (recommended)', 'Implements D8 as approved; WARM water at about 2.1 MPa saturation, design 2.5 MPa; FT-09 junction 523 K keeps 35 K margin.'),
+        ('A: one-loop-lost growth, WARM 489 K (CHOSEN by the owner 2026-12-02)', 'Implements D8 as approved; WARM water at about 2.1 MPa saturation, design 2.5 MPa; FT-09 junction 523 K keeps 35 K margin.'),
         ('B: nominal +10 % only, WARM about 476 K', 'Smaller shift; one lost LOW loop needs a cooler derate.'),
         ('C: nominal only, WARM about 463 K', 'Closest to FT-09; one lost loop needs the surge cap and a longer re-cool.')])
     six = [('Numerical convergence', 'REACHED', f'coupled loop structure -> propellant -> tanks -> cryo -> radiators -> loads -> structure; last change {co["convergence"][-1].get("delta_t", 0):+.1f} t'),
            ('Structural calculation closure', 'REACHED (screening FE)', f'lambda {lam:.2f}, f1 {f1min:.4f} Hz, max utilisation {S["max_utilisation"]:.2f}; linear buckling and beam FE, no nonlinear or test data'),
            ('Spatial integration', 'REACHED with notes' if not any(c['verdict'] == 'CLASH' for c in S['checks']) else 'OPEN (clash)', 'bypass vs rings, hub bore, MRU lanes, LOW tabs, deck vs sweep; see C5'),
-           ('Fictional acceptance (Track F)', 'READY FOR OWNER REVIEW', 'D1-D8 implemented; WSI-D9 needs a choice; technology register FT-09 revision proposed, not adopted'),
+           ('Fictional acceptance (Track F)', 'READY FOR OWNER REVIEW', 'D1-D8 implemented; WSI-D9 decided (A, WARM 489 K); FT-09 revision approved for WSI-1.0, applied at promotion'),
            ('Remaining science', 'OPEN', 'C-01 shutdown transient, WSI-P09 He-3 EOS, WSI-P08/P10 hardware GNC and damping, RAD-R dose, CFRP-HM radiation qualification'),
            ('Production readiness', 'NOT STARTED (next task)', 'promotion into data/ and the generators after owner review; production geometry unchanged here')]
     prod = ['Parameters: structure families, sections and materials (wsi_config.json structure/structural_materials) into data/wayfarer_3d.toml with PROTOTYPE status',
             'Generators: bypass collar, TD-D deck (x 107.65), Ti fittings and the guide ring into src/wayfarer/components/ (structure system 11_STRUCTURE)',
             'Farm stretch and Brow translation (ship 340.8 m), LOW/WARM boundary, shutdown store and He-3 pumps',
-            'Technology register: FT-09 revision only after WSI-D9; FT-10 stays sensitivity',
+            'Technology register: apply the approved FT-09 revision (WSI-D9 A, WARM 489 K) to its adopted values; FT-10 stays sensitivity',
             'Baseline: full pipeline, accept a new geometry baseline, runtime export (Godot), then Pages through main']
     return dict(implementation=impl, problems=problems, decision_d9=d9, readiness_six=six, production=prod)
 
@@ -212,7 +212,7 @@ def closeout_html(co, creg):
     fig = ''.join(f'<figure><img src="{i}" alt="{E(c)}" loading="lazy"><figcaption>{E(c)}</figcaption></figure>' for i, c in imgs)
     return f"""<section id="c0" class="close"><h2>Closeout · WSI-1.0 structural acceptance and final integration</h2>
 <p>WSI-1.0 replaces WSI-0.1 as the one joint configuration. The ship departs at <b>{L['departure_t']:,.0f} t</b> and is <b>{L['dimensions']['ship_length_m']:.1f} m</b> long. Its bypass primary structure, with CFRP-HM longerons, Al-Li frames and Ti fittings, closes min λ <b>{S['lam_min']:.2f}</b> and f1 <b>{min(S['f1_Hz'].values()):.3f} Hz</b> at every depletion state with thrust at the four nozzle pickups. Closure means a converged screening calculation. It is not physical validation.</p>
-<p class="mut">The owner choice still open is WSI-D9: the WARM temperature that the approved LOW growth implies. Everything else in D1–D8 is implemented.</p>
+<p class="mut">WSI-D9, the WARM temperature that the approved LOW growth implies, was decided by the owner on 2 December 2026: option A, 489 K. D1–D8 are implemented.</p>
 <section class="figs">{fig}</section>
 <h3>C1 · D1–D8 implementation</h3>{table(['Decision', 'State', 'Implementation'], imp)}
 <h3>C2 · Convergence history (coupled loop on PSA closure3, nozzle thrust)</h3>{table(['Run', 'Sized for t', 'FE t', 'Stiffening t', 'min λ', 'min f1 Hz', 'Closed', 'Departure t', 'Δ t', 'Note'], conv)}

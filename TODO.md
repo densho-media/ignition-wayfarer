@@ -394,7 +394,7 @@ packet (Q_src, T_src; H2 mdot, p, T, phase, enthalpy in/out; field/plume/dose ke
   3D Systems Integration brief (2026-11-28 07:03Z) on the same branch.
 - [ ] **WSI Phase I closeout — WSI-1.0 for owner review (brief 2026-12-02).** Branch `claude/cloud/wayfarer-systems-integration`,
   `work/wayfarer-systems-integration/` (NOTES run order and "Closeout"). D1-D8 implemented; converged 13,855 t / 341.8 m, structure 1,384 t,
-  lambda 2.10, f1 0.095 Hz, all member clearances clear. Open: owner WSI-D9 (WARM 489 K vs FT-09 451 K), WSI-P08/P10 GNC, WSI-P09 He-3 EOS,
+  lambda 2.10, f1 0.095 Hz, all member clearances clear. WSI-D9 decided (A, WARM 489 K). Open: WSI-P08/P10 GNC, WSI-P09 He-3 EOS,
   C-01 transient, RAD-R. Next after review: promotion into data/ and the generators. No squash, production, canon or Drive change.
 - [ ] **ISSA Phase V — owner review (2026-11-27).** Thermal network and convergence on the ISSA page (`work/ship-systems-architecture/`,
   NOTES "Phase V"): config N2-R4a-P5.0, corrections C5-01..10, H6 network (walls dominate; material is the lever), R5-A 750 K

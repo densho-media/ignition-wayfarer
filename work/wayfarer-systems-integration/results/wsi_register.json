@@ -262,8 +262,8 @@
    ],
    [
     "D8",
-    "APPROVED (+ WSI-D9)",
-    "LOW grows 581 m2 planform (= 1,161 m2 radiating faces; the 351 m2 starting figure was planform at the ideal flux) so one lost loop carries nominal; recovery at the reduced rate; no 332 K. It fits inside the Brow shadow (r <= 37 m) and stays aft of the ring sweep (forward end x 93.4 unchanged) by moving the LOW/WARM boundary 6.3 m aft, which raises WARM from 451 to 489 K: above the adopted FT-09 451 K, so WSI-D9."
+    "APPROVED (+ WSI-D9 A)",
+    "LOW grows 581 m2 planform (= 1,161 m2 radiating faces; the 351 m2 starting figure was planform at the ideal flux) so one lost loop carries nominal; recovery at the reduced rate; no 332 K. It fits inside the Brow shadow (r <= 37 m) and stays aft of the ring sweep (forward end x 93.4 unchanged) by moving the LOW/WARM boundary 6.3 m aft, which raises WARM from 451 to 489 K: above the FT-09 451 K baseline; owner chose WSI-D9 option A (489 K) on 2026-12-02."
    ]
   ],
   "problems": [
@@ -363,7 +363,7 @@
    "WARM loop temperature for the LOW growth (D8 consequence)",
    [
     [
-     "A: one-loop-lost growth, WARM 488 K (recommended)",
+     "A: one-loop-lost growth, WARM 489 K (CHOSEN by the owner 2026-12-02)",
      "Implements D8 as approved; WARM water at about 2.1 MPa saturation, design 2.5 MPa; FT-09 junction 523 K keeps 35 K margin."
     ],
     [
@@ -395,7 +395,7 @@
    [
     "Fictional acceptance (Track F)",
     "READY FOR OWNER REVIEW",
-    "D1-D8 implemented; WSI-D9 needs a choice; technology register FT-09 revision proposed, not adopted"
+    "D1-D8 implemented; WSI-D9 decided (A, WARM 489 K); FT-09 revision approved for WSI-1.0, applied at promotion"
    ],
    [
     "Remaining science",
@@ -412,7 +412,7 @@
    "Parameters: structure families, sections and materials (wsi_config.json structure/structural_materials) into data/wayfarer_3d.toml with PROTOTYPE status",
    "Generators: bypass collar, TD-D deck (x 107.65), Ti fittings and the guide ring into src/wayfarer/components/ (structure system 11_STRUCTURE)",
    "Farm stretch and Brow translation (ship 340.8 m), LOW/WARM boundary, shutdown store and He-3 pumps",
-   "Technology register: FT-09 revision only after WSI-D9; FT-10 stays sensitivity",
+   "Technology register: apply the approved FT-09 revision (WSI-D9 A, WARM 489 K) to its adopted values; FT-10 stays sensitivity",
    "Baseline: full pipeline, accept a new geometry baseline, runtime export (Godot), then Pages through main"
   ]
  }

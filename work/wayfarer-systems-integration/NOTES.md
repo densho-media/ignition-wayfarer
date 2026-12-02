@@ -89,6 +89,6 @@ Owner decisions D1 (bypass TD-F), D2 (CFRP-HM / Al-Li / Ti), D3 (T-A, T-B altern
   holds; reference EOS check WSI-P09 open (no EOS library in the container).
 - Store (D7): 2.96 t (pulse C-rate governs), 120 MJ usable, 7.4 MW; defense buffer untouched; C-01 transient open.
 - LOW (D8): one-loop-lost growth is 1,161 m2 of faces (580 m2 planform; the 351 m2 start was planform at the ideal flux), placed by moving the
-  LOW/WARM boundary 6.3 m aft; WARM rises to 489 K, above FT-09 451 K: owner decision WSI-D9 (register FT-09 proposed_revision, not adopted).
-- Open after the closeout: WSI-D9, WSI-P08/P10 (GNC hardware, 2x ring-spin crossing), WSI-P09 (He-3 EOS), C-01 transient, RAD-R.
+  LOW/WARM boundary 6.3 m aft; WARM rises to 489 K, above FT-09 451 K: owner chose WSI-D9 option A (489 K) 2026-12-02 20:06Z (register FT-09 revision).
+- Open after the closeout: WSI-P08/P10 (GNC hardware, 2x ring-spin crossing), WSI-P09 (He-3 EOS), C-01 transient, RAD-R.
 - Next task after owner review: promotion into data/ and the generators (production readiness list in wsi_closeout / the page).
