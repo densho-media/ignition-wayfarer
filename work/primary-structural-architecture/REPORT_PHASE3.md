@@ -1,15 +1,20 @@
 # PSA Phase III report: owner review gate
 
 Study, not canon, not approved. Branch `claude/cloud/primary-structural-architecture`. Integration point and coupled mass come
-from WSI (`claude/cloud/wayfarer-systems-integration`, WSI-0.1 config, reconverged in WSI 2bc640a). Review file:
+from WSI (`claude/cloud/wayfarer-systems-integration`). PSA consumes pinned WSI snapshots (owner 2026-12-02): the lead at WSI-0.1
+(2bc640a), and the current WSI-1.0 (e7871cd) through a placed-body snapshot (§3a). Every result carries its WSI sha, config id
+and PSA code revision. Review file:
 `REVIEW_PSA_PHASE3.blend`. Code is in `phase3/`, results in `results/p3_*`. No production geometry, canon, Drive or deploy changes.
 
 ## 1. Answer in brief
 
 - **A lead structure closes the passive criteria.** It uses the TD-D deck (longitudinally integrated tank supports), the bypass
-  rotor interface (TD-F), a farm tie ring, CFRP-HM rails and Al/Ti elsewhere (`D_byp_ring_HM_lead`). It weighs **1,283.0 t**
-  (members 1,192.5, fittings 90.5). Static and follower λ are 1.99 / 2.04 / 2.15 at propellant left 1.0 / 0.5 / 0.0, against the
-  1.95 target. f1 is 0.098 / 0.125 / 0.145 Hz, which meets WSI I-08 (≥ 0.095). No member is strength-short.
+  rotor interface (TD-F), a farm tie ring, CFRP-HM rails and Al/Ti elsewhere (`D_byp_ring_HM_lead`). It weighs **1,281.1 t**
+  (members 1,192.5, fittings 88.6) after the III.0 mass-placement fix. Static and follower λ are 1.99 / 2.04 / 2.16 at propellant
+  left 1.0 / 0.5 / 0.0, against the 1.95 target. f1 is 0.100 / 0.131 / 0.155 Hz, which meets WSI I-08 (≥ 0.095). No member is
+  strength-short (max utilisation 0.96, frame:14). All five III.0 verification checks pass.
+- **WSI-1.0 (e7871cd) reproduced independently:** λ 2.08 / 2.07 / 2.25, f1 0.098 Hz, 1,335 t, but WSI's ring-structure bodies sit
+  at the origin, so WSI's own CG is 0.19–0.64 m too far aft (reported to WSI, §3a).
 - **Coupled point (WSI):** 13,641.9 t departure, 8,620 t propellant, 340.7 m, 5,022 t end mass. That is +3.3 % over the sizing
   point. Re-checked at that point: λ does not change (uniform mass scaling leaves the inertia-relief force field unchanged), f1 is
   0.0964 Hz, and the maximum ultimate utilisation is 0.98. It holds.
@@ -47,6 +52,34 @@ from WSI (`claude/cloud/wayfarer-systems-integration`, WSI-0.1 config, reconverg
   the actual pickups. λ is normalised to operating thrust, 21.77 MN.
 - **Flutter:** growth counts only above structural damping. Degenerate pairs split by the follower load were the Phase II artefact.
 
+## 3a. Verification and WSI interface (owner 2026-12-02)
+
+Return package per configuration: `results/p3_handoff/<tag>@<wsi sha7>.json` (provenance, verification, structure by family and
+zone, stability per state, 8 modes with effective mass and mount shapes, beam-equivalent EA/EI/GJ per station, steady / engine-out
+/ thermal deformation by zone, constraints SC-01..SC-10).
+
+| Check | Lead @ WSI-0.1 2bc640a | WSI-1.0 @ e7871cd (body snapshot) |
+| --- | --- | --- |
+| Mass placement (mass 0.05 t, CG 0.10 m, J 1 %) | pass: CG 6 / 9 / 19 mm, J 0.02 % | **fail**: CG 0.19 / 0.30 / 0.64 m (ring-structure bodies at origin, WSI defect) |
+| Thrust resultant at the four pickups, inertia-relief residual | pass (0) | pass (0) |
+| Attachment reactions = m·a per vessel (2 %) | pass | pass |
+| Member utilisation ≤ 1 | pass (0.96, frame:14) | pass (0.91, rail:02) |
+| λ normalisation (λ(2T) = λ/2) | pass (ratio 2.000) | pass (2.000) |
+| Structure | 1,281.1 t | 1,335.0 t (WSI 1,337.6) |
+| λ static at 1.0 / 0.5 / 0.0 | 1.99 / 2.04 / 2.16 | 2.08 / 2.07 / 2.25 |
+| f1 at departure | 0.100 Hz | 0.098 Hz |
+| Brow steady axial deflection | 189 mm | 412 mm (OPEN) |
+
+The III.0 fix: a partly filled propellant slice now puts its mass on its own centroid by the lever rule, and vessel shells carry
+the inertia of their own slice rather than a share of the whole vessel's. CG error fell from 0.08–0.18 m to 6–19 mm, inertia error
+from 0.9–1.6 % to 0.02–0.11 %.
+
+**Interface.** `phase3/wsi_bodies.py` resolves a WSI revision to its full sha, validates required keys, ledger categories and
+equipment ids, reproduces WSI's mass (0.5 t) and raises `InterfaceError` otherwise. WSI-1.0 is rejected by PSA's own placement rules
+(its 'NEW (WSI)' rows have no placement path), so PSA proposes schema psa-input/1: WSI publishes placed bodies per depletion state
+and PSA consumes them unchanged. WSI's runtime patches became PSA options (`deck_shift`, Al-Li 2195 in `phase3/matlib3.py`).
+Handoff: `HANDOFF_WSI_2026-12-02.md`.
+
 ## 4. Thrust deck (III.1, TD-A..F on the WSI point, strength-sized)
 
 | Deck | t | deck t | λ static/follower at departure | note |
@@ -66,7 +99,8 @@ from WSI (`claude/cloud/wayfarer-systems-integration`, WSI-0.1 config, reconverg
 | D bypass ring, HM rails (ring thrust) | 1,104 | 0.72 at nozzles | 0.091 | no |
 | D bypass ring HM, nozzle thrust | 1,275.9 | 1.95 | 0.091 | no (f1) |
 | D bypass ring HM, nozzle + f1 | 1,284.9 | 1.95 | 0.095 | yes |
-| **D bypass ring HM lead (end fitting)** | **1,283.0** | **1.99** | **0.098** | **yes** |
+| **D bypass ring HM lead (end fitting, III.0-corrected)** | **1,281.1** | **1.99** | **0.100** | **yes** |
+| WSI-1.0 structure (WSI10K_it0, PSA reproduction) | 1,335.0 | 2.07 | 0.098 | yes |
 | D hub ring HM, nozzle thrust | 1,413.5 | 1.95 | 0.084 | no (f1) |
 | D bypass, CFRP-HM deck/collar/keel/rails | see §8 | | | |
 
@@ -100,7 +134,34 @@ Hierarchy (P2-D5), from best to worst:
 
 Results are in `results/p3_failsafe/D_byp_ring_HM_lead.json`.
 
-FAILSAFE_TABLE
+| Case | Whole node | Split fitting (one half-lug) |
+| --- | --- | --- |
+| Nozzle pickup n903 (X −136, az 270) | REDUCED (f 0.71, λ 1.73) | REDUCED (f 0.86) |
+| Nozzle pickup n902 (az 180) | REDUCED (f 0.87) | REDUCED (f 0.99) |
+| Rail joints n391 / n421 (X −35 / −27) | NOMINAL | NOMINAL |
+| **Spine/deck junction n954 (X +107)** | **CATASTROPHIC** (λ 0.02, spine severed, collar mode) | REDUCED (f 0.88, λ 1.99) |
+| Deck joint n955 (X +109) | NOMINAL | NOMINAL |
+| Keel joint n1113 / n1116 (X +113) | REDUCED (f 0.68) / NOMINAL | REDUCED / NOMINAL |
+| Farm guide joint n1230 (X +187, az 159) | REDUCED (f 0.995) | COAST (f 0.28)¹ |
+| Farm guide joint n1232 (az 279) | NOMINAL | NOMINAL |
+| Collar joints n1329 / n1333 (X +94) | REDUCED (λ 1.54 / 1.47) | REDUCED (same) |
+| One nozzle pickup strut | NOMINAL | — |
+
+¹ The half-lug case is worse than the whole node at n1230: losing the whole node lets the failover spring re-seat the vessel, but one
+remaining half-lug carries the full guide load and overloads progressively. The guide fitting needs a two-path design whose halves
+are each sized for the full load (+~1 t), not a load-sharing split.
+
+**Local damage (sphere R 2.5 m, both rails of a sector inside it):**
+
+| Station | Paired rails 1.5 m apart | Rails > 2.5 m apart (partner kept) |
+| --- | --- | --- |
+| X −111 | COAST (λ_res 1.48, f 0.02) | REDUCED (f 0.997) |
+| X −55 | **CATASTROPHIC** (λ_res 0.93) | NOMINAL |
+| X +1 | **CATASTROPHIC** (λ_res 0.75) | NOMINAL |
+| X +57 | SHUTDOWN-ONLY (λ_res 1.07) | NOMINAL |
+
+The paired-rail common mode is a geometry problem, not a mass problem: separating the attachment planes of the two rails of a sector
+by more than the damage radius turns every station into REDUCED or NOMINAL with no added mass. It is handed to WSI as SC-06.
 
 **Fail-safe joint concept** (Phase IV detail):
 
@@ -151,7 +212,7 @@ MATERIAL_ROW
 
 | # | Metric | Value |
 | --- | --- | --- |
-| 1 | Primary structural mass | 1,283.0 t (FE members and fittings) |
+| 1 | Primary structural mass | 1,281.1 t (FE members and fittings; 1,335.0 t on WSI-1.0) |
 | 2 | Total structural mass across budgets | 1,334.7 t (WSI: plus 47.2 t casing and rotating, plus 4.5 t WSI hardware) |
 | 3 | Tank thrust support | about 442 t deck share at TD-D strength sizing; final by family in `D_byp_ring_HM_lead.json` |
 | 4 | Dry / departure mass | 5,022 t end mass / 13,641.9 t departure (WSI 2bc640a) |
@@ -165,7 +226,23 @@ MATERIAL_ROW
 
 ## 10. Problem register (Phase III)
 
-REGISTER
+| ID | Problem | Status | Owner / next |
+| --- | --- | --- | --- |
+| PSA-III-01 | Thrust convention: ring-node λ unconservative (0.72–0.80 at the nozzles) | CLOSED by nozzle-pickup thrust; P3-D2 | PSA |
+| PSA-III-02 | III.0 mass placement: CG 0.08–0.18 m, inertia 0.9–1.6 % (vessel slices) | CLOSED (lever-rule slices, slice shell inertia: CG ≤ 19 mm, J ≤ 0.11 %) | PSA |
+| PSA-III-03 | WSI-1.0 not readable by PSA placement rules ('NEW (WSI)' rows) | INTERFACE: psa-input/1 body snapshot proposed; PSA export reconciles to 0.3 t | WSI publishes |
+| PSA-III-04 | WSI ring-structure bodies at the origin (CG 0.19–0.64 m aft in WSI mass properties) | OPEN (WSI defect) | WSI |
+| PSA-III-05 | Spine/deck junction X +107 catastrophic when lost whole | MITIGATED (split fitting + spine shear path, SC-07) | PSA Phase IV detail |
+| PSA-III-06 | Paired-rail local damage catastrophic at 2 of 4 stations | MITIGATED by geometry (rail planes > 2.5 m apart, SC-06) | WSI placement + PSA |
+| PSA-III-07 | Farm guide half-lug worse than whole-node loss | OPEN: two full-capacity paths | PSA |
+| PSA-III-08 | CFRP rail / Al deck CTE mismatch, soak utilisation 1.89 | OPEN (flexure/slide or matched-CTE deck, SC-08) | PSA |
+| PSA-III-09 | TVC robustness (ζ 0.002, aft IMU, 3× delay) | OPEN; no mass credit (SC-10) | PSA + GNC |
+| PSA-III-10 | 2× ring spin within 6–28 % of the second bending pair | OPEN | WSI (I-08 extension) |
+| PSA-III-11 | Hub-path rotor interface f1 0.084 Hz | OPEN; owner P3-D1 | Owner |
+| PSA-III-12 | Brow axial deflection 412 mm at departure on WSI-1.0 (189 mm lead) | OPEN: Brow mount stiffness | WSI + PSA |
+| PSA-III-13 | Forward end frame strength-short at rmax 0.35 m | CLOSED (load-introduction ring, rmax 0.6, SC-09) | PSA |
+| PSA-III-14 | Heavy nose (CG 16.5 m forward, WSI correction) | Not compensated by structural mass (owner); mass-placement merit to WSI | WSI + PSA Phase IV |
+| PSA-III-15 | Slosh, nonlinear post-buckling, transient shutdown with damage | OPEN | PSA Phase IV |
 
 ## 11. Owner decisions requested
 
