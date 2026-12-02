@@ -65,8 +65,10 @@ def main():
                  c_rate_limit=c_max, sizing_note='power and C-rate govern (a 30 s, 7 MW pulse), not energy: the nameplate is set by the 60 C pulse limit',
                  status='ALLOCATED and sized; C-01 NOT resolved: EM-pump part-flow curve, drive decay heat, HOT loop at part flow and Li freeze margins remain OPEN')
     thermal = dict(cryo_input_W=P['C']['operating_input_W'], cryo_reject_W=RP['cryo_reject_at_T_W'], low=low['after'], T_low_K=RP['T_low_K'], T_warm_K=T_w_new,
-                   hot_reserve_nominal_W=P['RAD']['budget']['reserve_nominal_W'] if 'budget' in P['RAD'] else None,
-                   hot_reserve_reactive_W=P['RAD']['budget']['reserve_reactive_W'] if 'budget' in P['RAD'] else None)
+                   hot_reserve_nominal_issa_W=P['RAD']['budget']['reserve_nominal_W'], hot_reserve_reactive_issa_W=P['RAD']['budget']['reserve_reactive_W'])
+    import blades                                                       # radiator correction: the one place the corrected reserve is computed
+    hr = blades.hot_reserve(blades.layout(placement=low['placement']), thermal['hot_reserve_nominal_issa_W'], thermal['hot_reserve_reactive_issa_W'])
+    thermal.update(hot_reserve_nominal_W=hr['nominal_after_W'], hot_reserve_reactive_W=hr['reactive_after_W'], hot_reserve_items=hr['items'])
     out = dict(point=pt, low=low, store=store, c01_cases=c01['cases'], thermal_ledger=thermal,
                electrical=dict(units='3 x 3.5 MWe L2 (FT-03), services bus, L1 pickups (FT-04 conditional)', cryo_input_W=P['C']['operating_input_W'],
                                surplus_EOL_W=c01['surplus_EOL_W'], store=store['mass_t']))

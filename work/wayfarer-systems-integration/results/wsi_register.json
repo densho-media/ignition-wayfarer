@@ -325,7 +325,7 @@
    [
     "WSI-P15",
     "CLOSED",
-    "H6a trunks vs blade truss: ISSA trunks overlapped the 3 m production truss root chords by 0.37 m. Four-trunk column on the -z face (2.17 m off the plane), clearances casing / truss 0.15 m, access panels 2.1 deg; root shading costs 107.8 MW of HOT reserve (reactive 91.6 MW left)."
+    "H6a trunks vs blade truss: ISSA trunks overlapped the 3 m production truss root chords by 0.37 m. Four-trunk column on the -z face (2.17 m off the plane), 0.15 m clear of the root chords and of the claimed casing envelope (r 6.12, spine_casing pack: built minimum 0.215 m), access panels 2.5 deg; root shading costs 123.0 MW of HOT reserve (reactive 76.3 MW left; 91.6 MW when the clearance was taken to the bare casing skin r 6.0, which left 95 mm to the built module bands)."
    ],
    [
     "WSI-P16",
@@ -431,7 +431,7 @@
   "production": [
    "Parameters: structure families, sections and materials (wsi_config.json structure/structural_materials) into data/wayfarer_3d.toml with PROTOTYPE status",
    "Generators: bypass collar, TD-D deck (x 107.65), Ti fittings and the guide ring into src/wayfarer/components/ (structure system 11_STRUCTURE)",
-   "Farm stretch and Brow translation (ship 340.8 m), LOW/WARM boundary, shutdown store and He-3 pumps",
+   "Farm stretch and Brow translation (ship 341.9 m), LOW/WARM boundary, shutdown store and He-3 pumps",
    "Technology register: apply the approved FT-09 revision (WSI-D9 A, WARM 489 K) to its adopted values; FT-10 stays sensitivity",
    "Baseline: full pipeline, accept a new geometry baseline, runtime export (Godot), then Pages through main"
   ]

@@ -53,6 +53,25 @@ def _spec():
     return spec.load()[0]
 
 
+def casing_envelope_r(s):
+    """Radius the built casing claims (spine_casing detail pack envelope: casing skin, module bands, rail beds, lettering), not the bare
+    casing skin: clearances to the casing are taken to the claimed envelope."""
+    import tomllib
+    def find(v):
+        if isinstance(v, dict):
+            if 'envelope_max' in v:
+                return v['envelope_max']
+            v = list(v.values())
+        if isinstance(v, list):
+            for w in v:
+                e = find(w)
+                if e:
+                    return e
+        return None
+    e = find(tomllib.loads((ROOT/'data/detail/spine_casing.toml').read_text()))
+    return max(abs(e[1]), abs(e[2]))
+
+
 def layout(placement=None):
     """WSI-1.0 radiator layout along X (front of each band; all on the three production blade planes, root r 6.5, outer r 37).
     HOT: production aft edge; its front moves 0.5 m aft of the ISSA front so the L2/WARM expansion joint fits without shrinking a sized
@@ -79,14 +98,16 @@ def layout(placement=None):
                 hot_length_m=hot_front-blade['aft_x_m'], hot_length_issa_m=issa_front-blade['aft_x_m'], hot_length_prod_m=blade['blade_length_m'],
                 hot_front_shift_m=hot_front-issa_front, per_m_hot_W=per_m_hot, l2_length_m=L2, joint_m=JOINT_M,
                 width_m=blade['net_width_m'], physical_area_m2=(hot_front-blade['aft_x_m'])*blade['net_width_m'],
-                manifold_x=(-111.6, hot_front), manifold_pitch_m=1.47, manifolds_per_blade=math.ceil((hot_front+111.6)/1.47)+1)
+                manifold_x=(-111.6, hot_front), manifold_pitch_m=1.47, manifolds_per_blade=math.ceil((hot_front+111.6)/1.47),
+                manifolds_issa_count=math.ceil((hot_front+111.6)/1.47)+1, inactive_hot_x=(blade['aft_x_m'], -111.6),
+                casing_envelope_r=casing_envelope_r(s))
 
 
 H6A_NOTE = ('ISSA placed the four H6a trunks of each blade (two supply/return pairs, D 0.75 m) at the blade root, 0.75 and 1.65 m either side '
             'of the blade plane, assuming a 0.45 m thick blade. The production blade is a 3 m deep truss (root chords at +-1.5 m, r 0.14): '
             'the return trunks overlap the root chords on both faces. On the +z face the SP-51 crawler rail runs on the casing 2.3 m off the '
             'blade plane, and access panels sit 30 deg off each blade on the -z side. WSI-1.0 puts the four trunks in one column on the -z '
-            'face, just outside the truss (2.12 m off the plane) between the truss and the access panels, stacked radially from the casing '
+            'face, just outside the truss (trunk centres 2.17 m off the plane, 0.15 m clear of the root chords) between the truss and the access panels, stacked radially from the casing '
             '(supply A, return A, supply B, return B, 0.95 m pitch), on the shared saddles ISSA specified. The +z face stays clear for the crawler. '
             'Branches feed the blade root headers (the production blade coolant trunks, which are the H6a section headers) at the six section anchors.')
 
@@ -100,7 +121,7 @@ def h6a_layout(lay=None):
     a = n['D_trunk']/2+n['t_trunk']; gap = 0.15
     truss_half = s['radiators']['geometry']['truss_depth_m']/2; chord_r = 0.14
     t_col = -(truss_half+chord_r+gap+a)                                       # -2.15: outside the truss on the -z face
-    casing = lay['casing_r']; u0 = math.sqrt((casing+gap+a)**2-t_col**2)      # lowest trunk just clear of the casing
+    casing = lay['casing_envelope_r']; u0 = math.sqrt((casing+gap+a)**2-t_col**2)   # lowest trunk 0.15 m clear of the claimed casing envelope
     pitch = 2*a+gap+0.04
     trunks = [dict(id=f'{p}_{leg}', pair=p, leg=leg, u=u0+k*pitch, t=t_col) for k, (p, leg) in
               enumerate((('A', 'Supply'), ('A', 'Return'), ('B', 'Supply'), ('B', 'Return')))]
@@ -286,6 +307,18 @@ def invariant(planes, ref=None, tol=0.5):
     return errs
 
 
+def hot_reserve(lay, nominal_issa_W, reactive_issa_W):
+    """HOT reserve after the correction: the ISSA C1.1 reserve less the L2/WARM joint (HOT front 0.5 m aft, the section with the reserve)
+    and the H6a column's root shading. systems.py writes the result into the thermal ledger; this is the one place it is computed."""
+    dW = lay['hot_front_shift_m']*lay['per_m_hot_W']; dT = h6a_layout(lay)['trunk_shading_W']['change']
+    return dict(shift_m=lay['hot_front_shift_m'], per_m_hot_W=lay['per_m_hot_W'], change_W=dW, trunk_shading_change_W=dT,
+                nominal_before_W=nominal_issa_W, nominal_after_W=nominal_issa_W+dW+dT, reactive_before_W=reactive_issa_W, reactive_after_W=reactive_issa_W+dW+dT,
+                items=[('L2/WARM joint: HOT front 0.5 m aft', dW), ('H6a trunk column clear of the blade truss (root shading bound)', dT)],
+                note='the L2/WARM expansion joint (0.5 m, non-emitting) is taken from the HOT front, the section with the reserve; L2, WARM and LOW keep '
+                     'their sized lengths. Active HOT is the manifold span (ISSA H6a header x_hot0 -111.6 to the HOT front); the aft sheet from the '
+                     'blade aft edge to -111.6 has no manifolds and is not counted (ISSA Phase V/VI capacity = (162 - L2) m x per-metre rejection)')
+
+
 def recalc(lay=None):
     """What the correction changes in the calculations."""
     lay = lay or layout(); sys.path.insert(0, str(ISSA/'phase4')); import viewfactor as vf
@@ -305,18 +338,9 @@ def recalc(lay=None):
                                'the 1800 K region of the other two; with and without bulkhead layer 1 as an opaque disk to r 37',
                                finding='identical at both angular references: blade-to-blade view factors depend only on the 120 deg spacing, and the '
                                        'casing, rings and Brow are axisymmetric. Heat rejection and mutual heating are unaffected by the rotation.')
-    # HOT reserve: HOT front 0.5 m aft (the L2/WARM joint)
     sysd = json.loads((R/'final/systems.json').read_text())['thermal_ledger']
-    dW = lay['hot_front_shift_m']*lay['per_m_hot_W']
-    out['hot_reserve'] = dict(shift_m=lay['hot_front_shift_m'], per_m_hot_W=lay['per_m_hot_W'], change_W=dW,
-                              nominal_before_W=sysd['hot_reserve_nominal_W'], nominal_after_W=sysd['hot_reserve_nominal_W']+dW,
-                              reactive_before_W=sysd['hot_reserve_reactive_W'], reactive_after_W=sysd['hot_reserve_reactive_W']+dW,
-                              note='the L2/WARM expansion joint (0.5 m, non-emitting) is taken from the HOT front, the section with the reserve; L2, WARM '
-                                   'and LOW keep their sized lengths')
-    h6 = h6a_layout(lay); dT = h6['trunk_shading_W']['change']
-    out['hot_reserve'].update(trunk_shading_change_W=dT, nominal_after_W=out['hot_reserve']['nominal_after_W']+dT,
-                              reactive_after_W=out['hot_reserve']['reactive_after_W']+dT,
-                              items=[('L2/WARM joint: HOT front 0.5 m aft', dW), ('H6a trunk column clear of the blade truss (root shading bound)', dT)])
+    out['hot_reserve'] = hot_reserve(lay, sysd['hot_reserve_nominal_issa_W'], sysd['hot_reserve_reactive_issa_W'])
+    h6 = h6a_layout(lay)
     out['h6a'] = h6
     out['hot_length'] = dict(production_m=lay['hot_length_prod_m'], issa_m=lay['hot_length_issa_m'], wsi_m=lay['hot_length_m'],
                              planform_per_blade_m2=lay['physical_area_m2'])

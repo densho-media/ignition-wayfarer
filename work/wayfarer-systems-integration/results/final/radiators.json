@@ -44,14 +44,14 @@
   ],
   "warm_x": [
    50.4,
-   66.55539524959885
+   66.51032490325213
   ],
   "warm_low_boundary_x": [
-   66.55539524959885,
-   67.05539524959885
+   66.51032490325213,
+   67.01032490325213
   ],
   "low_x": [
-   67.05539524959885,
+   67.01032490325213,
    93.4
   ],
   "low_tabs_x": [
@@ -73,7 +73,7 @@
   "T_K": {
    "HOT": 1800.0,
    "L2": 896.0,
-   "WARM": 489.4376133615742,
+   "WARM": 489.7795682615865,
    "LOW": 320.0
   },
   "hot_length_m": 172.27056207739443,
@@ -90,7 +90,13 @@
    39.02056207739442
   ],
   "manifold_pitch_m": 1.47,
-  "manifolds_per_blade": 104
+  "manifolds_per_blade": 103,
+  "manifolds_issa_count": 104,
+  "inactive_hot_x": [
+   -133.25,
+   -111.6
+  ],
+  "casing_envelope_r": 6.12
  },
  "bulkhead": "The production V-groove stack leans its forward layers 5 and 10 deg so its cold face vents to space and runs near 490 K in front of a 440 K WARM sheet. In WSI-1.0 the section in front of the bulkhead is L2 at 896 K, and the production study gives a flat stack a cold face near 900 K: matched to L2, so the stack needs no venting lean. Leaning layers would overhang the 9.38 m L2 sheet (layer 3 reaches 5.3 m forward at the rim) and remove about a third of its mean length. WSI-1.0 keeps the three layers, their materials, gores, gates, trusses, hub and rim, flat at offsets 0.5 / 0.8 / 1.1 m from the HOT front, from the casing gap (r 6.1) to r 37 m. Its layer temperatures with L2 forward are bounded, not solved (WSI-P13).",
  "az_map": {
@@ -118,18 +124,18 @@
      "section": "WARM",
      "x": [
       50.4,
-      66.55539524959885
+      66.51032490325213
      ],
      "issa_literal": 0.0,
-     "issa_literal_no_bulkhead": 0.0157,
+     "issa_literal_no_bulkhead": 0.01575,
      "production": 0.0,
-     "production_no_bulkhead": 0.0157,
+     "production_no_bulkhead": 0.01575,
      "identical": true
     },
     {
      "section": "LOW",
      "x": [
-      67.05539524959885,
+      67.01032490325213,
       93.4
      ],
      "issa_literal": 0.0,
@@ -146,12 +152,11 @@
    "shift_m": -0.49936247723133675,
    "per_m_hot_W": 89124487.53220582,
    "change_W": -44505424.87605569,
+   "trunk_shading_change_W": -123027308.41109031,
    "nominal_before_W": 388250832.18047684,
-   "nominal_after_W": 235983310.2109372,
+   "nominal_after_W": 220718098.89333087,
    "reactive_before_W": 243872919.4467692,
-   "reactive_after_W": 91605397.47722954,
-   "note": "the L2/WARM expansion joint (0.5 m, non-emitting) is taken from the HOT front, the section with the reserve; L2, WARM and LOW keep their sized lengths",
-   "trunk_shading_change_W": -107762097.09348398,
+   "reactive_after_W": 76340186.1596232,
    "items": [
     [
      "L2/WARM joint: HOT front 0.5 m aft",
@@ -159,9 +164,10 @@
     ],
     [
      "H6a trunk column clear of the blade truss (root shading bound)",
-     -107762097.09348398
+     -123027308.41109031
     ]
-   ]
+   ],
+   "note": "the L2/WARM expansion joint (0.5 m, non-emitting) is taken from the HOT front, the section with the reserve; L2, WARM and LOW keep their sized lengths. Active HOT is the manifold span (ISSA H6a header x_hot0 -111.6 to the HOT front); the aft sheet from the blade aft edge to -111.6 has no manifolds and is not counted (ISSA Phase V/VI capacity = (162 - L2) m x per-metre rejection)"
   },
   "h6a": {
    "trunks": [
@@ -169,28 +175,28 @@
      "id": "A_Supply",
      "pair": "A",
      "leg": "Supply",
-     "u": 6.159025391146011,
+     "u": 6.286114669171816,
      "t": -2.1701827716492286
     },
     {
      "id": "A_Return",
      "pair": "A",
      "leg": "Return",
-     "u": 7.109390934444468,
+     "u": 7.236480212470273,
      "t": -2.1701827716492286
     },
     {
      "id": "B_Supply",
      "pair": "B",
      "leg": "Supply",
-     "u": 8.059756477742926,
+     "u": 8.18684575576873,
      "t": -2.1701827716492286
     },
     {
      "id": "B_Return",
      "pair": "B",
      "leg": "Return",
-     "u": 9.010122021041383,
+     "u": 9.137211299067188,
      "t": -2.1701827716492286
     }
    ],
@@ -213,51 +219,51 @@
      "trunk": "A_Supply",
      "casing_clear_m": 0.15000000000000036,
      "truss_clear_m": 0.15000000000000002,
-     "panel_clear_deg": 2.095446990102367,
+     "panel_clear_deg": 2.5196306848056054,
      "crawler_side": "opposite (-t)",
-     "az_deg": -19.410324506040894
+     "az_deg": -19.046433050805007
     },
     {
      "trunk": "A_Return",
-     "casing_clear_m": 1.0530623286501228,
+     "casing_clear_m": 1.0547056542533628,
      "truss_clear_m": 0.15000000000000002,
-     "panel_clear_deg": 4.936521700324576,
+     "panel_clear_deg": 5.265166124502905,
      "crawler_side": "opposite (-t)",
-     "az_deg": -16.975113491076037
+     "az_deg": -16.693714138284218
     },
     {
      "trunk": "B_Supply",
-     "casing_clear_m": 1.9666350497053378,
+     "casing_clear_m": 1.969417968120717,
      "truss_clear_m": 0.15000000000000002,
-     "panel_clear_deg": 7.162621112055795,
+     "panel_clear_deg": 7.424027477496171,
      "crawler_side": "opposite (-t)",
-     "az_deg": -15.070134215313791
+     "az_deg": -14.846599445375688
     },
     {
      "trunk": "B_Return",
-     "casing_clear_m": 2.8876104984026014,
+     "casing_clear_m": 2.891213481633039,
      "truss_clear_m": 0.15000000000000002,
-     "panel_clear_deg": 8.949992991013504,
+     "panel_clear_deg": 9.162513608947338,
      "crawler_side": "opposite (-t)",
-     "az_deg": -13.54234366278177
+     "az_deg": -13.360782865877386
     }
    ],
    "crawler_lane": {
-    "az_offset_deg": 21.427689899201514,
+    "az_offset_deg": 21.01759057098713,
     "half_width_m": 0.3,
     "height_m": 0.6,
     "side": "+t"
    },
    "shade_equiv_m": {
     "issa": 1.0134573166290355,
-    "wsi": 1.2451899098014074
+    "wsi": 1.278016358983112
    },
    "trunk_shading_W": {
     "issa": -471285822.41965145,
-    "wsi": -579047919.5131354,
-    "change": -107762097.09348398
+    "wsi": -594313130.8307418,
+    "change": -123027308.41109031
    },
-   "note": "ISSA placed the four H6a trunks of each blade (two supply/return pairs, D 0.75 m) at the blade root, 0.75 and 1.65 m either side of the blade plane, assuming a 0.45 m thick blade. The production blade is a 3 m deep truss (root chords at +-1.5 m, r 0.14): the return trunks overlap the root chords on both faces. On the +z face the SP-51 crawler rail runs on the casing 2.3 m off the blade plane, and access panels sit 30 deg off each blade on the -z side. WSI-1.0 puts the four trunks in one column on the -z face, just outside the truss (2.12 m off the plane) between the truss and the access panels, stacked radially from the casing (supply A, return A, supply B, return B, 0.95 m pitch), on the shared saddles ISSA specified. The +z face stays clear for the crawler. Branches feed the blade root headers (the production blade coolant trunks, which are the H6a section headers) at the six section anchors.",
+   "note": "ISSA placed the four H6a trunks of each blade (two supply/return pairs, D 0.75 m) at the blade root, 0.75 and 1.65 m either side of the blade plane, assuming a 0.45 m thick blade. The production blade is a 3 m deep truss (root chords at +-1.5 m, r 0.14): the return trunks overlap the root chords on both faces. On the +z face the SP-51 crawler rail runs on the casing 2.3 m off the blade plane, and access panels sit 30 deg off each blade on the -z side. WSI-1.0 puts the four trunks in one column on the -z face, just outside the truss (trunk centres 2.17 m off the plane, 0.15 m clear of the root chords) between the truss and the access panels, stacked radially from the casing (supply A, return A, supply B, return B, 0.95 m pitch), on the shared saddles ISSA specified. The +z face stays clear for the crawler. Branches feed the blade root headers (the production blade coolant trunks, which are the H6a section headers) at the six section anchors.",
    "issa_clash": {
     "return_trunk_to_root_chord_m": -0.3719996668037553
    }

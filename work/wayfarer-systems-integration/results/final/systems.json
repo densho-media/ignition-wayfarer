@@ -169,8 +169,20 @@
   },
   "T_low_K": 320.00000000000455,
   "T_warm_K": 489.7795682615865,
-  "hot_reserve_nominal_W": 388250832.18047684,
-  "hot_reserve_reactive_W": 243872919.4467692
+  "hot_reserve_nominal_issa_W": 388250832.18047684,
+  "hot_reserve_reactive_issa_W": 243872919.4467692,
+  "hot_reserve_nominal_W": 220718098.89333087,
+  "hot_reserve_reactive_W": 76340186.1596232,
+  "hot_reserve_items": [
+   [
+    "L2/WARM joint: HOT front 0.5 m aft",
+    -44505424.87605569
+   ],
+   [
+    "H6a trunk column clear of the blade truss (root shading bound)",
+    -123027308.41109031
+   ]
+  ]
  },
  "electrical": {
   "units": "3 x 3.5 MWe L2 (FT-03), services bus, L1 pickups (FT-04 conditional)",

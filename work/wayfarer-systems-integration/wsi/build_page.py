@@ -139,7 +139,8 @@ def closeout_register(co):
         ('WSI-P14', 'CLOSED', 'Radiator angular reference: ISSA wrote the blade planes as (90, 210, 330), the storage sectors; the production blades are at 30 / 150 / 270. '
                     'All WSI/PSA blade-attached items, the review model and the view factors now read blades.py (production phase + 120 k); 3 planes, invariant automated.'),
         ('WSI-P15', 'CLOSED', 'H6a trunks vs blade truss: ISSA trunks overlapped the 3 m production truss root chords by 0.37 m. Four-trunk column on the -z face (2.17 m off the plane), '
-                    'clearances casing / truss 0.15 m, access panels 2.1 deg; root shading costs 107.8 MW of HOT reserve (reactive 91.6 MW left).'),
+                    '0.15 m clear of the root chords and of the claimed casing envelope (r 6.12, spine_casing pack: built minimum 0.215 m), access panels 2.5 deg; root shading costs 123.0 MW of HOT reserve '
+                    '(reactive 76.3 MW left; 91.6 MW when the clearance was taken to the bare casing skin r 6.0, which left 95 mm to the built module bands).'),
         ('WSI-P16', 'CLOSED', 'LOW tabs vs bypass collar truss: on the real planes the in-plane tab ran through the collar (gap -0.96 m). Split into two single-face panels at +-1.0 m, same face area, +7.16 t.'),
         ('C-01', 'PARTLY RESOLVED', 'Store sized (D7); the shutdown transient (decay heat, Li freeze) stays OPEN for Track R.'),
         ('C-11', 'CONDITIONAL', 'D6 with the corrected band; WSI-P09 open.'),
@@ -162,7 +163,7 @@ def closeout_register(co):
            ('Production readiness', 'NOT STARTED (next task)', 'promotion into data/ and the generators after owner review; production geometry unchanged here')]
     prod = ['Parameters: structure families, sections and materials (wsi_config.json structure/structural_materials) into data/wayfarer_3d.toml with PROTOTYPE status',
             'Generators: bypass collar, TD-D deck (x 107.65), Ti fittings and the guide ring into src/wayfarer/components/ (structure system 11_STRUCTURE)',
-            'Farm stretch and Brow translation (ship 340.8 m), LOW/WARM boundary, shutdown store and He-3 pumps',
+            f'Farm stretch and Brow translation (ship {co["ledger"]["dimensions"]["ship_length_m"]:.1f} m), LOW/WARM boundary, shutdown store and He-3 pumps',
             'Technology register: apply the approved FT-09 revision (WSI-D9 A, WARM 489 K) to its adopted values; FT-10 stays sensitivity',
             'Baseline: full pipeline, accept a new geometry baseline, runtime export (Godot), then Pages through main']
     return dict(implementation=impl, problems=problems, decision_d9=d9, readiness_six=six, production=prod)
@@ -253,7 +254,7 @@ def closeout_html(co, creg):
     sy = co['systems']; tl = sy['thermal_ledger']; st = sy['store']
     th = [('Cryo input / reject kW', f'{tl["cryo_input_W"]/1e3:,.0f} / {tl["cryo_reject_W"]/1e3:,.0f}'), ('LOW capacity kW (320 K)', f0(tl['low']['capacity_W']/1e3)),
           ('LOW margin nominal / one loop lost / recovery kW', f'{tl["low"]["nominal_margin_W"]/1e3:+,.0f} / {tl["low"]["one_loop_margin_W"]/1e3:+,.0f} / {tl["low"]["recovery_both_loops_margin_W"]/1e3:+,.0f}'),
-          ('WARM K (FT-09 adopted 451)', f'{tl["T_warm_K"]:.0f}'), ('HOT reactive reserve MW', f0(tl['hot_reserve_reactive_W']/1e6)),
+          ('WARM K required (FT-09 revision WSI-D9 A, adopted 490)', f'{tl["T_warm_K"]:.1f}'), ('HOT reactive reserve MW', f0(tl['hot_reserve_reactive_W']/1e6)),
           ('Store usable / nameplate MJ', f'{st["usable_J"]/1e6:.0f} / {st["nameplate_J"]/1e6:.0f}'), ('Store power MW, mass t', f'{st["discharge_power_W"]/1e6:.1f}, {st["mass_t"]:.2f}'),
           ('Store heat (30 s)', f'{st["heat_W"]/1e3:.0f} kW, ~3.8 K rise'), ('Defense buffer MJ (untouched)', f0(st['defense_buffer_J']/1e6)),
           ('L2 surplus at end of life kW', f0(sy['electrical']['surplus_EOL_W']/1e3))]
