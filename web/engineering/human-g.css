@@ -31,3 +31,7 @@
 .hg .ign-modes { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .hg #s-man { font: inherit; width: 100%; min-height: 40px; color: var(--ink); background: var(--surface-1); border: 1px solid var(--line-strong); border-radius: 6px; padding: 4px 8px; }
 @media (max-width: 720px) { .hg .ign-modes { grid-template-columns: 1fr 1fr; } }
+
+/* the chart answers a touch: sideways drags move the crosshair, up and down still scrolls the page */
+#hg-view { touch-action: pan-y; }
+#e-single-t { overflow-x: auto; } #e-single-t td, #e-single-t th { padding-right: 8px; }

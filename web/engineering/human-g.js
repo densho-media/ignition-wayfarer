@@ -31,6 +31,7 @@ function recompute() {
   const lost = D.couplings.filter(c => ui.mods.has(c.has) && !ui.mods.has(c.lacks));
   $('#e-warn').innerHTML = lost.map(c => `<li><b>${D.mods[c.has].name}</b> without <b>${D.mods[c.lacks].name}</b>: ${c.why.toLowerCase()}.</li>`).join('');
   $('#e-warn').hidden = !lost.length;
+  if ($('#e-single').open) single();
   draw();
 }
 
@@ -98,6 +99,19 @@ function chart(c, x, w, h) {
   }
 }
 
+// each Burnmod fitted alone against the natural human and the full stack: the load that can be worked through for a minute and an hour
+const singleCache = new Map();
+function single() {
+  const key = ui.posture; if (!singleCache.has(key)) {
+    const row = mods => { const e = envelope(mods, ui.posture); return [longestG(e, 'operate', 60), longestG(e, 'operate', 3600)]; };
+    singleCache.set(key, { nat: row([]), all: row(D.mod_order), one: D.mod_order.map(m => [m, row([m])]) });
+  }
+  const S = singleCache.get(key), d = (v, n) => v === null || n === null ? '' : Math.abs(v - n) < 0.05 ? ' <span class="meta">no change</span>' : ` <span class="meta">${v > n ? '+' : '−'}${Math.abs(v - n).toFixed(1)}</span>`;
+  const tr = (l, r, ref) => `<tr><td>${l}</td><td class="num">${fmtG(r[0])} G${ref ? d(r[0], ref[0]) : ''}</td><td class="num">${fmtG(r[1])} G${ref ? d(r[1], ref[1]) : ''}</td></tr>`;
+  $('#e-single-t').innerHTML = `<table><thead><tr><th>${ui.posture === 'couch' ? 'Lying down' : 'Upright'}</th><th>A minute</th><th>An hour</th></tr></thead><tbody>${tr('Natural human', S.nat)}`
+    + S.one.map(([m, r]) => tr(D.mods[m].name, r, S.nat)).join('') + tr('All seven', S.all, S.nat)
+    + '</tbody></table><p class="meta">The load that can still be worked through, each Burnmod fitted alone. A Burnmod alone often changes little, and some make another system work harder. The stack is worth more than the sum because each one removes the limit the last one exposed.</p>';
+}
 const crossCache = new Map();
 function crossAt(ev) {
   const G = ui.geo; if (ui.mode !== 'envelope' || !G) return;
@@ -107,7 +121,12 @@ function crossAt(ev) {
   if (!crossCache.has(key)) crossCache.set(key, hold(params(modList()), g, D.postures[ui.posture].theta_deg, equip()));
   const h = crossCache.get(key), within = v => v === null || t <= v;
   const verdict = within(h.operate) ? 'can work' : within(h.conscious) ? 'awake, cannot work' : within(h.survive) ? 'unconscious, survives' : 'not survivable';
-  ui.cross = { g, t, text: `${g.toFixed(1)} G for ${fmtT(t)}: ${verdict}` }; $('#e-cross').textContent = `${short()}, ${ui.posture === 'couch' ? 'lying down' : 'upright'}. ${ui.cross.text}.`; draw();
+  // a measured human point under the pointer answers with its own record
+  const axis = ui.posture === 'couch' ? '+Gx' : '+Gz', px = fx * G.pw, py = fy * G.ph;
+  const near = D.anchors.find(m => m.axis === axis && m.t_s && Math.hypot(G.pw * Math.log(m.t_s / T0) / Math.log(T1 / T0) - px, G.ph * (1 - Math.log(m.g / GA) / Math.log(GB / GA)) - py) < 14);
+  ui.cross = { g, t, text: `${g.toFixed(1)} G for ${fmtT(t)}: ${verdict}` };
+  $('#e-cross').textContent = near ? `Measured in people, ${near.g} G for ${fmtT(near.t_s)}: ${near.what}. Source: ${near.source}${near.checked === 'search' ? ' (taken from a search excerpt, not yet re-read in full)' : ''}.`
+    : `${short()}, ${ui.posture === 'couch' ? 'lying down' : 'upright'}. ${ui.cross.text}.`; draw();
 }
 
 // the body: seven systems, coloured by how close each is to its limit
@@ -332,6 +351,7 @@ async function boot() {
   $('#r-go').onclick = startRide; $('#s-go').onclick = startShip;
   $('#l-g').oninput = live; $('#l-up').oninput = live;
   addEventListener('resize', draw);
+  $('#e-single').addEventListener('toggle', () => { if ($('#e-single').open) single(); });
   const cv = $('#hg-view'); cv.addEventListener('pointermove', crossAt); cv.addEventListener('pointerdown', crossAt); cv.addEventListener('pointerleave', () => { if (ui.cross) { ui.cross = null; draw(); } });
   $('#r-g-o').textContent = (+$('#r-g').value).toFixed(1) + ' G';
   recompute();

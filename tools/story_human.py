@@ -140,7 +140,8 @@ and {g(su["op_7d"])} G for a week upright.</p>
       <p class="key"><span><i></i>can still work</span><span class="k-c"><i></i>stays conscious</span><span class="k-s"><i></i>survives (estimate)</span>
         <span class="k-n"><i></i>natural human, for comparison</span><span class="k-m"><i></i>measured in people</span><span class="k-t"><i></i>the First Ignition burn, and what the ship is flown to (dashed)</span></p>
       <p class="meta" id="e-cross">Point at the chart to ask what this body does at any load and duration. The short bars on the green line show how far the answer moves when every uncertain input of the model is varied (natural human and full stack only).</p>
-      <div class="readouts" id="e-read" aria-live="polite"></div></div>
+      <div class="readouts" id="e-read" aria-live="polite"></div>
+      <details id="e-single"><summary>What each Burnmod does alone</summary><div id="e-single-t"></div></details></div>
     <div data-for="ride">
       <div class="lever"><label for="r-g">Load to hold <output id="r-g-o"></output></label><input type="range" id="r-g" min="2" max="24" step="0.5" value="6"></div>
       <p class="presets"><button class="button" id="r-go">Start the burn</button> <label><input type="checkbox" id="calm"> Calm display (no tunnel vision or dimming)</label></p>

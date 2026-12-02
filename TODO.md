@@ -223,7 +223,8 @@ Two layers on one model: an **experience layer** for visitors and an **engineeri
       blood cloud a clearer settled/leaked contrast, and a closing page that shows all seven on one body.
 - [ ] **FX-E8 Envelope 2.0.** Built on the Human limits chart: the crosshair (any load and duration answers can work / awake /
       survives for the chosen body), the 5-95 % bars of the sensitivity study for the natural human and the full stack, and the
-      ship's doctrine as a staircase on the same axes. Still open from the signature chart: natural, natural with today's equipment, single Burnmods, partial, full and
+      ship's doctrine as a staircase on the same axes, measured points that answer the pointer with their record and source
+      state, and each Burnmod alone against the stack (table). Still open from the signature chart: natural, natural with today's equipment, single Burnmods, partial, full and
       degraded stacks, postures, duty cycles, repeated exposure, recovery, uncertainty bands; operational, consciousness, injury
       and survival boundaries; measured points drawn by outcome with inspectable sources; each Burnmod's own gain against the
       stack's; crosshair, comparison, animated transitions; the ship's cruise, surge and emergency regimes on the same axes.
