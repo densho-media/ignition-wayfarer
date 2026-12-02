@@ -646,6 +646,9 @@ def validate(s, source_map):
     display_poses(s)
     # FUT-004 First Ignition timeline: phase order, key segments, thrust-with-locked-rings and the 07!A39 radiator order.
     flight_timeline.validate(s, source_map)
+    # WSI-1.0 ship architecture (owner 2026-12-02): the architecture data agree with the spec (length, blades, ledger closure, owners).
+    import architecture
+    require(not architecture.check(s), f'Architecture: {architecture.check(s)}')
     # OWN-002 (F1) owner answers of 2026-10-03b: mass basis, Q35 timing, WORKING targets and the pending checks owned by FWD-001 / HAB-001.
     for label, failures in (('Owner targets provenance', owner_targets.source_failures(s, source_map)), ('Owner targets', owner_targets.failures(s))):
         require(not failures, f'{label}: {failures}')

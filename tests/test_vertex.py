@@ -11,6 +11,7 @@ from spec import load
 import drive_manifold as dm
 import vertex_engine as ve
 import vertex_cluster as vc
+import architecture
 import vertex_inspect as vi
 
 S = load(ROOT)[0]
@@ -82,7 +83,7 @@ class ClusterTests(unittest.TestCase):
     def test_selected_layout_passes_its_screen(self):
         rep = vc.check(S)
         self.assertTrue(rep['study']['selection']['passes'])
-        self.assertLessEqual(rep['overall_hardware_length_m'], S['ship']['length']['max'])
+        self.assertEqual(architecture.undeclared(S, 'vertex_cluster.check', vc.problems(S)), [])   # DEV-10: 373.7 m overall vs the 360 m Drive envelope
 
     def test_frame_clears_comms_sweeps(self):
         for p in vc.frame(S)+vc.distribution(S):

@@ -546,14 +546,14 @@
    "anchors": {
     "WF-RING-A.DRUM.1": {
      "family": "drum_frame",
-     "hash": "ddf48a16b492e5cf",
+     "hash": "da8bc69187889d56",
      "host": "HABITAT_A",
      "matrix": [
       [
        1.0,
        0.0,
        0.0,
-       97.299362477231
+       71.082112477231
       ],
       [
        0.0,
@@ -616,14 +616,14 @@
     },
     "WF-RING-A.ROTOR.1": {
      "family": "rotor_frame",
-     "hash": "ecf17cf4ef48e3c7",
+     "hash": "1ae229774f767cd3",
      "host": "HABITAT_A",
      "matrix": [
       [
        1.0,
        0.0,
        0.0,
-       97.299362477231
+       71.082112477231
       ],
       [
        0.0,
@@ -756,20 +756,20 @@
      "parent": "Rotor_1"
     }
    },
-   "hash": "665e43b8d7e54a3c"
+   "hash": "59ddbb452b469fd2"
   },
   "WF-RING-B": {
    "anchors": {
     "WF-RING-B.DRUM.2": {
      "family": "drum_frame",
-     "hash": "cb3db58212eeb0d0",
+     "hash": "e4f82e11a0c0e563",
      "host": "HABITAT_B",
      "matrix": [
       [
        1.0,
        0.0,
        0.0,
-       103.299362477231
+       77.082112477231
       ],
       [
        0.0,
@@ -832,14 +832,14 @@
     },
     "WF-RING-B.ROTOR.2": {
      "family": "rotor_frame",
-     "hash": "453eebc27a0f25c6",
+     "hash": "d1eafa558ea96176",
      "host": "HABITAT_B",
      "matrix": [
       [
        1.0,
        0.0,
        0.0,
-       103.299362477231
+       77.082112477231
       ],
       [
        0.0,
@@ -972,7 +972,7 @@
      "parent": "Rotor_2"
     }
    },
-   "hash": "521bf99aab18c8c3"
+   "hash": "b8467af1185e419e"
   },
   "WF-SPINE": {
    "anchors": {

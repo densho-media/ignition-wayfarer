@@ -1,6 +1,6 @@
 {
  "version": "1.5.0",
- "input_hash": "5fc35359ca2c8e73",
+ "input_hash": "972898a30b883aeb",
  "audit": {
   "yield_J": 1567464833.1328669,
   "pulse_Hz": 5697.064655767655,
@@ -1176,7 +1176,7 @@
      }
     },
     "stat_error": 0.015152184983415203,
-    "wall_s": 0.4640841484069824
+    "wall_s": 0.43149852752685547
    },
    "4096": {
     "rays": 4096,
@@ -1312,7 +1312,7 @@
      }
     },
     "stat_error": 0.0075722346075218225,
-    "wall_s": 0.5197629928588867
+    "wall_s": 0.6290709972381592
    },
    "16384": {
     "rays": 16384,
@@ -1448,7 +1448,7 @@
      }
     },
     "stat_error": 0.00379790568169117,
-    "wall_s": 1.1799225807189941
+    "wall_s": 1.1628139019012451
    },
    "65536": {
     "rays": 65536,
@@ -1584,7 +1584,7 @@
      }
     },
     "stat_error": 0.0018966626359368164,
-    "wall_s": 3.5908219814300537
+    "wall_s": 3.597946882247925
    }
   },
   "legacy_sky": {
@@ -1665,7 +1665,7 @@
     "OTHER_ENGINE": 0.00189208984375
    }
   },
-  "cpu_s": 3.209553345,
+  "cpu_s": 3.084671619,
   "closed_parts": 261
  },
  "transport": {
@@ -2447,7 +2447,7 @@
   "rays": 16384,
   "triangles": 107780,
   "source": [
-   -153.388547547959,
+   -179.605797547959,
    17.43450295910986,
    17.434502959109857
   ],
@@ -2460,12 +2460,12 @@
    "DISTRIBUTION": 0.00030517578125
   },
   "behind_first": {
-   "RADIATORS": 0.03546142578125,
-   "CLUSTER_FRAME": 0.12921142578125,
+   "RADIATORS": 0.03533935546875,
+   "CLUSTER_FRAME": 0.129150390625,
    "DISTRIBUTION": 0.00506591796875,
    "NEIGHBOUR_ENGINES": 0.03253173828125
   },
-  "wall_s": 3.464794397354126,
+  "wall_s": 3.5099403858184814,
   "note": "First hit from engine N1 (the four engines are symmetric); behind_first: the next owner a ray meets after leaving its first one (what transmitted photons and neutrons can reach). Hull and habitat beyond the radiator roots are not in the scene."
  },
  "thermal": {
@@ -2602,12 +2602,16 @@
   },
   "warm_low_W": {
    "LOW": {
-    "T_K": 300.0,
-    "load_W": 1000000.0
+    "T_K": 320.0,
+    "load_W": 1585974.0
    },
    "WARM": {
-    "T_K": 440.0,
-    "load_W": 5000000.0
+    "T_K": 489.7795682615865,
+    "load_W": 5496468.0
+   },
+   "L2": {
+    "T_K": 895.7966704780663,
+    "load_W": 46145450.0
    }
   },
   "note": "Capacity: radiators.effective_area (both faces, view factor 0.9) at 1800 K and emissivity 0.9, the whole hot radiator, with nothing reserved for the ship's other hot loads (a favourable assumption). The WARM and LOW sections carry the ship's own loads and cannot take engine heat at these powers. Storage is not closure (T3)."
@@ -3462,15 +3466,15 @@
  "verdict": "PROPULSION_FEASIBILITY_BLOCKED",
  "thermal_verdict": "THERMAL_CLOSURE_FAILED",
  "cost": {
-  "wall_s": 24.400370597839355,
-  "cpu_s_main": 15.166236910999999,
+  "wall_s": 24.556798934936523,
+  "cpu_s_main": 15.025512355000002,
   "workers": 4,
-  "peak_rss_MB": 121.1171875,
+  "peak_rss_MB": 121.73828125,
   "python": "3.13.18",
   "commands": [
    "python3 src/wayfarer/vertex_radiation.py --evidence",
    "python3 -m unittest discover -s tests -k vertex_radiation"
   ]
  },
- "wall_s": 24.400370597839355
+ "wall_s": 24.556798934936523
 }

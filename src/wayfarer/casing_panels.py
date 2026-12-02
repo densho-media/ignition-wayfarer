@@ -7,13 +7,17 @@ keel lane. Parts are strips and plates in the hull's own frame; screen() checks 
     python3 src/wayfarer/casing_panels.py        # counts and screen (JSON)
 """
 import math
+import layout
 from pathlib import Path
 
 import hull_geometry as hg
 
 
 def table(s):
-    return s['casing_panels']
+    """The casing panel table with x_range_m resolved to ship X (its ends are layout datum references)."""
+    q = dict(s['casing_panels']); xr = q['x_range_m']
+    q['x_range_m'] = [layout.at(s, v) if isinstance(v, dict) else v for v in xr]
+    return q
 
 
 def keels(s):

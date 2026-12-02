@@ -205,6 +205,10 @@ def structure(c,s):
     # Frames also exist at every root boom and bay stay station (thermal_geometry.stations), shared with the hull cage points.
     at=blade_stations(s,blade_of(s))
     xs=sorted(set(xs+at['roots']+at['stays']))
+    import architecture as arch_data
+    if arch_data.enabled(s):                 # WSI-1.0: the PSA-sized cage replaces the production frames, rails and braces (one owner)
+        import architecture_parts
+        architecture_parts.structure(c,s);architecture_parts.sector_interfaces(c,s,sorted(at['roots']+at['stays']),st['sector_radius_m']);xs=[]
     for n,xx in enumerate(xs):
         rr=node_r if n==0 else st['sector_radius_m']
         # Transverse ring avoids routing a solid triangular chord through machinery.

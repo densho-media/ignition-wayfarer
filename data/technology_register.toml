@@ -165,7 +165,7 @@ source = "data/wayfarer_3d.toml; data/materials/catalogue.toml"
 
 [[technology]]
 id = "FT-09"
-name = "High-temperature power electronics and machinery for the 451 K WARM loop"
+name = "High-temperature power electronics and machinery for the 490 K WARM loop"
 status = "APPROVED"
 level = "B"
 decision = "DR-C-01 (owner 2026-11-28 10:51Z): WARM operates at 451 K on its existing radiator area; advanced high-temperature components where appropriate; separate thermal interfaces for temperature-sensitive machinery"
@@ -173,11 +173,11 @@ principle = "Wide-bandgap semiconductors keep their junctions working at high te
 precedent = "SiC MOSFETs rated to 448-473 K junction today, SiC devices demonstrated near 773 K in research; ceramic- and mica-insulated motor windings (class C, > 493 K); magnetic bearings in turbomachinery."
 limitation = "Commercial SiC power modules are packaged for <= 448-473 K junction; packaging, gate drivers and capacitors limit continuous high-temperature life."
 advance = "SiC/GaN-HT power stages and their packaging, gate drives and capacitors run continuously at <= 523 K junction on 440-451 K coolant; WARM-loop pump and fan motors use ceramic-insulated windings (>= 523 K) and magnetic or gas bearings."
-adopted = { warm_T_K = 451.0, coolant_supply_return_K = [440.0, 451.0], junction_max_K = 523.0, winding_class_K = 523.0, sensitive_items = "control electronics, sensors, lubricated mechanisms, batteries and capacitors on the LOW loop (316-320 K) through cold plates" }
+adopted = { warm_T_K = 490.0, coolant_supply_return_K = [479.0, 490.0], junction_max_K = 523.0, junction_margin_K = 33.0, winding_class_K = 523.0, water_design_pressure_MPa = 2.6, warm_T_computed_K = 489.78, sensitive_items = "control electronics, sensors, lubricated mechanisms, batteries and capacitors on the LOW loop (316-320 K) through cold plates" }
 dependents = ["WARM radiator sections", "HVDC converters on the WARM loop", "WARM pumps", "ride-through stores (on LOW)"]
-consequence = "WARM must reject at <= 440 K: the 496 kW shortfall needs new WARM area that the envelope does not have, or HOT heat-pump duty returns (0.39 GW HOT reserve shrinks)."
+consequence = "Pre-WSI-1.0 (451 K) basis: WARM must reject at <= 440 K: the 496 kW shortfall needs new WARM area that the envelope does not have, or HOT heat-pump duty returns (0.39 GW HOT reserve shrinks)."
 source = "work/ship-systems-architecture/integration3d/consolidate.py warm_machinery()"
-revision = { id = "WSI-D9", status = "APPROVED by the owner 2026-12-02 20:06Z (option A) for the WSI-1.0 working configuration; the adopted values above stay the pre-WSI-1.0 baseline until promotion", reason = "WSI-1.0 D8 LOW growth moves the LOW/WARM boundary 6.1 m aft on the blades; WARM keeps its load on less area", warm_T_K = 488.0, coolant_supply_return_K = [477.0, 488.0], junction_max_K = 523.0, junction_margin_K = 35.0, water_design_pressure_MPa = 2.5, alternatives = "B: nominal +10 % LOW growth, WARM ~476 K; C: nominal-only growth, WARM ~463 K", source = "work/wayfarer-systems-integration/wsi/systems.py main() (low.placement)" }
+revision = { id = "WSI-D9", status = "APPROVED by the owner 2026-12-02 20:06Z (option A); PROMOTED 2026-12-02 (owner production-integration brief 21:43Z): adopted above. The 488 K quoted at approval was the estimate; the WSI-1.0 placement gives 489.78 K (WARM 16.11 m, systems.py), adopted as 490 K (radiators.zones WARM T_K carries the computed value)"; pre_wsi = { warm_T_K = 451.0, coolant_supply_return_K = [440.0, 451.0] }, reason = "WSI-1.0 D8 LOW growth moves the LOW/WARM boundary 6.1 m aft on the blades; WARM keeps its load on less area", warm_T_K = 488.0, coolant_supply_return_K = [477.0, 488.0], junction_max_K = 523.0, junction_margin_K = 35.0, water_design_pressure_MPa = 2.5, alternatives = "B: nominal +10 % LOW growth, WARM ~476 K; C: nominal-only growth, WARM ~463 K", source = "work/wayfarer-systems-integration/wsi/systems.py main() (low.placement)" }
 
 [[technology]]
 id = "FT-10"

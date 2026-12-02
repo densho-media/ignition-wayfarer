@@ -16,6 +16,7 @@ service stay OPEN in the owner rows; nothing here feeds a budget. Pure standard 
     python3 src/wayfarer/survival_fit.py
 """
 import math
+import layout
 import crew_transfer
 import human_entry as he
 import hull_geometry
@@ -102,17 +103,17 @@ def exterior(s):
         out.append(dict(name=f'{name}_Mast', sp=sp, role=f'{role} mast', shape='rod', radius=q['mast_radius_m'],
                         points=[crew_transfer.radial(x, rh-.05, a), crew_transfer.radial(x, top, a)], source_ref=source, geometry_status='PROTOTYPE'))
         return a, top
-    a, top = mast('Survival_Lasercom', 'SP-53', q['lasercom_deg'], q['terminal_x_m'], 'steerable lasercom terminal (Eye A25)', 'eye_survival_interface')
+    a, top = mast('Survival_Lasercom', 'SP-53', q['lasercom_deg'], (q['terminal_x_m']+layout.legacy_shift(s)), 'steerable lasercom terminal (Eye A25)', 'eye_survival_interface')
     L, W, D = q['lasercom_head_m']
-    out.append(env('Survival_Lasercom_Head', 'SP-53', 'steerable lasercom terminal on its own pointing and supply (Eye A25)', crew_transfer.radial(q['terminal_x_m'], top+D/2, a),
+    out.append(env('Survival_Lasercom_Head', 'SP-53', 'steerable lasercom terminal on its own pointing and supply (Eye A25)', crew_transfer.radial((q['terminal_x_m']+layout.legacy_shift(s)), top+D/2, a),
                    he.axes_at(a), (L, W, D), source='eye_survival_interface', boresight=crew_transfer.radial(0.0, 1.0, a)))
-    a, top = mast('Survival_RF', 'SP-53', q['rf_deg'], q['terminal_x_m'], 'low-rate RF fallback antenna (Eye A26)', 'eye_survival_interface')
+    a, top = mast('Survival_RF', 'SP-53', q['rf_deg'], (q['terminal_x_m']+layout.legacy_shift(s)), 'low-rate RF fallback antenna (Eye A26)', 'eye_survival_interface')
     R = q['rf_dish_radius_m']
     out.append(dict(name='Survival_RF_Dish', sp='SP-53', role='low-rate RF dish and emergency transponder (Eye A26)', shape='tube', r0=0.0, r1=R,
-                    a=crew_transfer.radial(q['terminal_x_m'], top, a), b=crew_transfer.radial(q['terminal_x_m'], top+.06, a), volume_m3=math.pi*R*R*.06,
+                    a=crew_transfer.radial((q['terminal_x_m']+layout.legacy_shift(s)), top, a), b=crew_transfer.radial((q['terminal_x_m']+layout.legacy_shift(s)), top+.06, a), volume_m3=math.pi*R*R*.06,
                     source_ref='eye_survival_interface', geometry_status='PROTOTYPE', boresight=crew_transfer.radial(0.0, 1.0, a)))
     a = math.radians(q['tracker_deg']); L, W, D = q['tracker_m']
-    for k, x in enumerate(q['tracker_x_m'], 1):
+    for k, x in enumerate([v+layout.legacy_shift(s) for v in q['tracker_x_m']], 1):
         rh = hull_geometry.radius_at(s, x)
         out.append(env(f'Survival_Star_Tracker_{k}', 'A29', 'independent star tracker (Eye A29)', crew_transfer.radial(x, rh+.05+D/2, a), he.axes_at(a), (L, W, D),
                        source='eye_survival_interface', boresight=crew_transfer.radial(0.0, 1.0, a)))

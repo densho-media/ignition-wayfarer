@@ -188,7 +188,7 @@ def unit(v):
 def comms(s):
     """Two gimballed Ka-band dishes and one optical terminal on radial booms at X comms_x_m, COAST pose: boresight aft (-X), Earth during
     outbound coast. Each part carries its gimbal centre and sweep radius for the screen."""
-    q = table(s); x = q['comms_x_m']; xm, rm = thrust_ring(s)      # each boom stands on the thrust-ring node at its azimuth
+    q = table(s); x = q['comms_x_m']+layout.legacy_shift(s); xm, rm = thrust_ring(s)      # each boom stands on the thrust-ring node at its azimuth
     br = q['boom_radius_m']; g = q['hga_gimbal_m']; out = []
     D = q['hga_dish_diameter_m']; f = q['hga_focal_ratio']*D; depth = D*D/(16*f)
     for k, deg in enumerate(q['hga_deg'], 1):
@@ -260,7 +260,7 @@ def rcs_rim(s):
 def nav_sensors(s):
     """Slice 3: per bisector azimuth a pedestal on the hull at nav_tracker_x_m, a star-tracker head with its sun baffle on a radial
     boresight, and a coarse sun sensor on the pedestal's forward face looking forward and out."""
-    q = table(s); x = q['nav_tracker_x_m']; L, W, D = q['nav_pedestal_m']; br, bl = q['nav_baffle_m']; cr, ch = q['nav_css_m']; out = []
+    q = table(s); x = q['nav_tracker_x_m']+layout.legacy_shift(s); L, W, D = q['nav_pedestal_m']; br, bl = q['nav_baffle_m']; cr, ch = q['nav_css_m']; out = []
     for k, deg in enumerate(q['nav_tracker_deg'], 1):
         a = math.radians(deg); rh = hg.radius_at(s, x); u = (0.0, math.cos(a), math.sin(a)); tag = dict(tracker=k, boresight=u)
         out.append(box(f'Ext_Nav_Tracker_{k}_Pedestal', 'exterior_hardware', 'star-tracker pedestal: thermally stable mount on the hull frame',

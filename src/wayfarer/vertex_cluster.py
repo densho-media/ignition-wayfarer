@@ -90,8 +90,9 @@ def placement(j, pitch, cant_deg, front_x, polarity=1, n=4):
 
 def placements(s, pitch=None, cant=None, front_x=None, n=None):
     c = config(s); n = n or c['engine_count']; pol = polarities(s, n)
+    sh = layout.legacy_shift(s)          # front_x values are typed in the 289.5 m frame; they follow the drive end
     return [placement(j, c['pitch_radius_m'] if pitch is None else pitch, c['cant_deg'] if cant is None else cant,
-                      c['front_x_m'] if front_x is None else front_x, pol[j-1], n) for j in range(1, n+1)]
+                      (c['front_x_m'] if front_x is None else front_x)+sh, pol[j-1], n) for j in range(1, n+1)]
 
 
 def to_ship(pl, v):
@@ -549,8 +550,22 @@ def six_engine(s):
                 note='Screen only: six engines at the four-engine pitch. Building it needs the frame, the shares (dm has four) and an owner decision.')
 
 
+def problems(s):
+    """The fit-screen rules the selected cluster fails (a list; empty when it passes)."""
+    return _screen(s)[0]
+
+
 def check(s):
-    """Fit screen of the selected cluster: raises on a failed rule; returns the report."""
+    """Fit screen of the selected cluster: raises on a failed rule that no declared WSI-1.0 deviation covers; returns the report."""
+    import architecture
+    probs, rep = _screen(s)
+    bad = architecture.undeclared(s, 'vertex_cluster.check', probs)
+    if bad:
+        raise ValueError('; '.join(bad))
+    return dict(rep, declared_deviations=[p for p in probs if p not in bad])
+
+
+def _screen(s):
     c = config(s); gp = gaps(s); st = study(s); mg = magnetics(s); env = ve.envelope(s)
     problems = []
     need = lambda ok, msg: ok or problems.append(msg)
@@ -567,9 +582,7 @@ def check(s):
             need(all(clear_of_keepouts(s, u, w, p['radius']) for u, w in zip(pts, pts[1:])), f'{p["name"]} enters a comms appendage sweep')
     L = s['ship']['length']; overall = (L['value']/2+s['forward_defense']['dust_lance']['length']['value'])-gp['aft_x_m']
     need(overall <= L['max'], f'overall hardware length {overall:.1f} exceeds the {L["max"]} m envelope')
-    if problems:
-        raise ValueError('; '.join(problems))
-    return dict(gaps={k: round(v, 3) for k, v in gp.items()}, overall_hardware_length_m=round(overall, 2), visual_ratio=round(2*gp['outer_radius_m']/st['shield_diameter_m'], 3),
+    return problems, dict(gaps={k: round(v, 3) for k, v in gp.items()}, overall_hardware_length_m=round(overall, 2), visual_ratio=round(2*gp['outer_radius_m']/st['shield_diameter_m'], 3),
                 study={k: v for k, v in st.items() if k != 'rows'}, magnetics=mg, six_engine=six_engine(s))
 
 

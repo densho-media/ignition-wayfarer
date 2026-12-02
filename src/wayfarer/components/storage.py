@@ -97,7 +97,9 @@ def farm(c, s):
         lk = fst.forward_links(s, t)
         obj = mesh(c, f"Fuel_Fwd_Link_{t['id']}", *merge([cylinder_mesh(k['a'], k['b'], k['radius'], 8) for k in lk]), guide_mat, kind='fuel_support')
         stamp(obj, s, 'none', f"forward lateral guide of {t['name']}: sliding V-link (axial travel for cold contraction)"); obj['tank_number'] = t['id']
-    dk = fst.deck(s)
+    import architecture                      # WSI-1.0: deck, keels, collar ties and forward guides are PSA members (architecture_parts.structure)
+    own = not architecture.enabled(s)
+    dk = fst.deck(s) if own else dict(trusses=[], hoops=[])
     for tr in dk['trusses']:
         obj = mesh(c, tr['name'], *merge([cylinder_mesh(a, b, tr['radius'] if i < 2 else tr['radius']*0.6, 8) for i, (a, b) in enumerate(tr['members'])]),
                    deck_mat, kind='fuel_support')
@@ -105,20 +107,21 @@ def farm(c, s):
     for hp in dk['hoops']:
         obj = mesh(c, hp['name'], *hoop_mesh(hp['x'], 0.0, 0.0, hp['r'], hp['radius']), deck_mat, kind='fuel_support')
         stamp(obj, s, 'none', 'aft thrust deck hoop tying the radial trusses')
-    for ct in fst.collar_ties(s):
+    for ct in (fst.collar_ties(s) if own else []):
         obj = mesh(c, ct['name'], *merge([cylinder_mesh(a, b, ct['radius'], 12) for a, b in ct['members']]), deck_mat, kind='fuel_support')
         stamp(obj, s, 'none', f"tip ties of {ct['truss']} to the bypass collar's forward hoop (the outer truss spans collar -> collar hoop)")
-    lac = fst.ring_lacing(s)
-    obj = mesh(c, lac['name'], *merge([cylinder_mesh(a, b, lac['radius'], 12) for a, b in lac['members']]), deck_mat, kind='fuel_support')
-    stamp(obj, s, 'none', "lacing between the bypass collar's mid and forward hoops: a 5.6 m deep ring girder carrying the deck tips to the bypass girders")
-    for r in fst.keel_rails(s):
-        obj = mesh(c, r['name'], *cylinder_mesh(r['a'], r['b'], r['radius'], 12), guide_mat, kind='fuel_support')
-        stamp(obj, s, 'none', f"keel rail on the inboard side of {r['tank']}: carries its forward link")
-    fh = fst.forward_hoop(s)
-    obj = mesh(c, fh['name'], *hoop_mesh(fh['x'], 0.0, 0.0, fh['r'], fh['radius']), guide_mat, kind='fuel_support')
-    stamp(obj, s, 'none', 'forward hoop tying the keel rails')
-    obj = mesh(c, 'Fuel_Forward_Ties', *merge([cylinder_mesh(k['a'], k['b'], k['radius'], 12) for k in fh['ties']]), guide_mat, kind='fuel_support')
-    stamp(obj, s, 'none', 'forward hoop ties to the collar')
+    if own:
+        lac = fst.ring_lacing(s)
+        obj = mesh(c, lac['name'], *merge([cylinder_mesh(a, b, lac['radius'], 12) for a, b in lac['members']]), deck_mat, kind='fuel_support')
+        stamp(obj, s, 'none', "lacing between the bypass collar's mid and forward hoops: a 5.6 m deep ring girder carrying the deck tips to the bypass girders")
+        for r in fst.keel_rails(s):
+            obj = mesh(c, r['name'], *cylinder_mesh(r['a'], r['b'], r['radius'], 12), guide_mat, kind='fuel_support')
+            stamp(obj, s, 'none', f"keel rail on the inboard side of {r['tank']}: carries its forward link")
+        fh = fst.forward_hoop(s)
+        obj = mesh(c, fh['name'], *hoop_mesh(fh['x'], 0.0, 0.0, fh['r'], fh['radius']), guide_mat, kind='fuel_support')
+        stamp(obj, s, 'none', 'forward hoop tying the keel rails')
+        obj = mesh(c, 'Fuel_Forward_Ties', *merge([cylinder_mesh(k['a'], k['b'], k['radius'], 12) for k in fh['ties']]), guide_mat, kind='fuel_support')
+        stamp(obj, s, 'none', 'forward hoop ties to the collar')
     for rm in fst.ring_mains(s):
         obj = mesh(c, rm['name'], *hoop_mesh(rm['x'], 0.0, 0.0, rm['r'], rm['radius'], 128, 6), lmat[rm['species']], kind='fuel_transfer_line')
         stamp(obj, s, rm['species'], f"{tag[rm['species']]} ring main on the deck ({rm['ring']} ring): joins the vessel outlets, two-way fed")

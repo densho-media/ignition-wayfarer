@@ -404,8 +404,9 @@ def check(s):
     if any(a >= b for a, b in zip(ts, ts[1:])):
         errs.append('radiator zone temperatures must rise from front to aft')
     for sec in placed(s):
-        if sec['capacity_W'] < sec['load_W']*(1+z['min_margin']):
-            errs.append(f"radiator zone {sec['id']} capacity below its load plus the {z['min_margin']:.0%} design margin")
+        mm = sec.get('min_margin', z['min_margin'])
+        if sec['capacity_W'] < sec['load_W']*(1+mm)*(1-1e-9):
+            errs.append(f"radiator zone {sec['id']} capacity below its load plus the {mm:.0%} design margin")
     L = layers(s)
     if len(L) < 2:
         errs.append('the thermal bulkhead needs at least two layers')
