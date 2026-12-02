@@ -1,6 +1,6 @@
 """WSI integrated review file: the approved ship + the joint WSI configuration (PSA structure, ISSA machinery, propellant, thermal,
 electrical, logistics, interfaces, envelopes, alternatives, Track F references, sections) in WORK_WSI_* collections, one view layer per
-review mode, framed cameras, packed. Regenerated entirely from results/wsi_config.json, wsi_members.json and wsi_cp2.json.
+review mode, framed cameras, packed. Regenerated entirely from results/wsi_config.json (WSI-1.0), wsi_members.json (final FE members) and wsi_cp2.json (via closeout.py).
 
     /snap/bin/blender -b assets/wayfarer/WF_WAYFARER_001.blend --python work/wayfarer-systems-integration/wsi/make_review_wsi.py [-- --render]
 
@@ -20,7 +20,9 @@ ROOT = Path(bpy.data.filepath).resolve().parents[2]
 W = ROOT/'work'/'wayfarer-systems-integration'; RES = W/'results'
 CFG = json.loads((RES/'wsi_config.json').read_text()); MEM = json.loads((RES/'wsi_members.json').read_text())
 CP2 = json.loads((RES/'wsi_cp2.json').read_text())
-OUT = W/'REVIEW_WSI_CP3.blend'
+OUT = W/'REVIEW_WSI_FINAL.blend'
+HUB = json.loads((RES/'final'/'wsi_members_hub.json').read_text()) if (RES/'final'/'wsi_members_hub.json').exists() else None
+SYS = json.loads((RES/'final'/'systems.json').read_text()) if (RES/'final'/'systems.json').exists() else None
 PINK = 'COLOR_06'
 SPC = {'helium-3': (0.56, 0.30, 0.88), 'hydrogen': (0.14, 0.32, 0.92), 'deuterium': (0.02, 0.56, 0.52)}
 FAM = {'rail': (0.85, 0.35, 0.2), 'trans': (0.75, 0.15, 0.1), 'ring': (0.6, 0.1, 0.1), 'pickup': (0.6, 0.1, 0.1), 'frame': (0.55, 0.55, 0.6),
@@ -143,6 +145,43 @@ def structure(c):
               source=MEM['source'], structure_t=MEM['structure_t']))
 
 
+def fittings(c):
+    """Node fittings (explicit Ti-6Al-4V joints): a block at every node where three or more primary members meet, sized by the largest member."""
+    X = MEM['nodes']; deg = {}; rmax = {}
+    for m in MEM['members']:
+        if not m['primary']:
+            continue
+        for n in (m['a'], m['b']):
+            deg[n] = deg.get(n, 0)+1; rmax[n] = max(rmax.get(n, 0.0), m['r'])
+    bm = bmesh.new(); k = 0
+    for n, d in deg.items():
+        if d >= 3:
+            sphere(bm, X[n], max(0.12, min(1.3*rmax[n], 1.4))); k += 1
+    obj('WSI_STR_FITTINGS_TI', bm, c, mat('fit', (0.75, 0.78, 0.82)), dict(meaning='explicit node fittings, Ti-6Al-4V (PSA joints)', nodes=k))
+
+
+def habitat_interface(c):
+    """TD-F bypass at the rotor bay: collar highlighted, the hub bore kept free for crew transfer, rotary utility couplings and ECLSS."""
+    ko = {k['id']: k for k in CFG['keepouts']}; kr = ko['K-RING']; X = MEM['nodes']
+    segs = [(X[m['a']], X[m['b']], max(0.08, min(m['r'], 1.2))) for m in MEM['members'] if m['fam'] == 'collar']
+    tubes('WSI_BYPASS_COLLAR', segs, c, mat('bypass', (0.75, 0.35, 1.0), 1, 1.2), props=dict(meaning='TD-F bypass collar: the thrust path round the habitat rotor bay'))
+    cyl_x('WSI_HUB_BORE_CREW_TRANSFER', kr['x'][0]-2.0, kr['x'][1]+2.0, 2.0, 0, 0, c, mat('bore', (0.2, 0.95, 0.4), 0.35),
+          dict(meaning='stationary hub bore: crew transfer, rotary utility couplings, ECLSS ducts; no primary thrust structure (bypass)'))
+    for nm, x in (('A', kr['x'][0]+1.0), ('B', kr['x'][1]-1.0)):
+        shell_x(f'WSI_ROTARY_COUPLING_{nm}', x-0.3, x+0.3, 1.0, 1.45, c, mat('coupl', (0.95, 0.85, 0.2)), dict(meaning='rotary utility coupling / transfer drum'))
+    shell_x('WSI_RING_SWEEP', kr['x'][0], kr['x'][1], 29.0, kr['r_max_m'], c, mat('sweep', (0.9, 0.2, 0.2), 0.15), dict(meaning='habitat ring sweep (dynamic envelope)'))
+    box('WSI_HUB_ECLSS', (100.3, 0, 1.2), (1.0, 1.1, 0.7), c, mat('eclss', (0.3, 0.8, 0.9)), dict(meaning='hub ECLSS (8 ORUs)'))
+
+
+def hub_alternative(c):
+    if not HUB:
+        return
+    X = HUB['nodes']; segs = [(X[m['a']], X[m['b']], max(0.06, min(m['r'], 1.2))) for m in HUB['members'] if m['fam'] in ('hubcone', 'collar', 'spine', 'hub')
+                              and min(X[m['a']][0], X[m['b']][0]) > 80.0]
+    tubes('WSI_ALT_HUB_PATH', segs, c, mat('alt_hub', (0.9, 0.2, 0.6), 0.45), props=dict(candidate='hub path (research alternative)', source=HUB['source'],
+                                                                                      structure_t=HUB['structure_t']))
+
+
 def loadpath(c):
     """Members coloured by steady axial force at departure: compression red, tension blue, scaled by |N|."""
     X = MEM['nodes']; Nmax = max(abs(m['N_MN']) for m in MEM['members'] if m['primary']) or 1.0; bins = {}
@@ -182,7 +221,7 @@ def machinery(c):
 def thermal(c):
     env = CFG['dimensions']['radiator_envelope']
     for key, tid, (x0, x1), (r0, r1) in (('HOT', 'TI-HOT', env['hot_x'], (6.5, 37.0)), ('L2', 'TI-L2', env['l2_x'], (6.5, 36.1)),
-                                          ('WARM', 'TI-WARM', env['warm_x'], (6.5, 37.0)), ('LOW', 'TI-LOW', env['low_x'], (6.5, 31.5)),
+                                          ('WARM', 'TI-WARM', env['warm_x'], (6.5, 37.0)), ('LOW', 'TI-LOW', env['low_x'], (6.5, 37.0)),
                                           ('LOWTAB', 'TI-LOW', env['low_tabs_x'], (31.5, 37.0))):
         for a in env['blades']:
             plate(f'WSI_RAD_{key}_{a:.0f}', x0, x1, r0, r1, a, c, mat('loop_'+tid, LOOP[tid], 0.7, 0.4), dict(loop=tid, x=(x0, x1)))
@@ -256,7 +295,7 @@ def alternatives(c):
 def fiction(c):
     for t, loc in (('FT-03 Brayton 1500 K (L2 units)', (-86.0, 0, 12.0)), ('FT-06 HOT forward fins', (-46.0, 0, 40.0)), ('FT-07 MRU / EXT-TA', (-10.0, 0, -10.0)),
                    ('FT-09 451 K WARM machinery', (61.0, 0, 40.0)), ('FT-01 refractory boundary (H6a)', (-80.0, 0, 9.5)),
-                   ('WSI-0.1 Track F working configuration (noncanon)', (40.0, 0, 55.0))):
+                   ('WSI-1.0 Track F working configuration (noncanon)', (40.0, 0, 55.0))):
         label(t, loc, c, 2.2)
 
 
@@ -299,8 +338,9 @@ def main():
     sc = bpy.context.scene; top = bpy.data.collections.new('WORK_WSI_WAYFARER_SYSTEMS_INTEGRATION'); sc.collection.children.link(top); top.color_tag = PINK
     C = {k: coll(f'WORK_WSI_{k}', top) for k in ('PRIMARY_STRUCTURE', 'LOAD_PATHS', 'ISSA_MACHINERY', 'PROPELLANT', 'THERMAL', 'ELECTRICAL', 'LOGISTICS_MAINTENANCE',
                                                  'STRUCTURAL_INTERFACES', 'CLEARANCE_REMOVAL_ENVELOPES', 'RESEARCH_ALTERNATIVES', 'FICTIONAL_REFERENCE',
-                                                 'SECTION_LONGITUDINAL', 'SECTION_TRANSVERSE', 'TRANSLATED_BROW', 'CAMERAS')}
-    structure(C['PRIMARY_STRUCTURE']); loadpath(C['LOAD_PATHS']); machinery(C['ISSA_MACHINERY']); propellant(C['PROPELLANT']); thermal(C['THERMAL'])
+                                                 'SECTION_LONGITUDINAL', 'SECTION_TRANSVERSE', 'TRANSLATED_BROW', 'HABITAT_INTERFACE', 'CAMERAS')}
+    structure(C['PRIMARY_STRUCTURE']); fittings(C['PRIMARY_STRUCTURE']); habitat_interface(C['HABITAT_INTERFACE']); hub_alternative(C['RESEARCH_ALTERNATIVES'])
+    loadpath(C['LOAD_PATHS']); machinery(C['ISSA_MACHINERY']); propellant(C['PROPELLANT']); thermal(C['THERMAL'])
     electrical(C['ELECTRICAL']); logistics(C['LOGISTICS_MAINTENANCE']); interfaces(C['STRUCTURAL_INTERFACES']); envelopes(C['CLEARANCE_REMOVAL_ENVELOPES'])
     alternatives(C['RESEARCH_ALTERNATIVES']); fiction(C['FICTIONAL_REFERENCE']); sections(C['SECTION_LONGITUDINAL'], C['SECTION_TRANSVERSE'])
     inst, hide, d = production_replacements()
@@ -314,7 +354,12 @@ def main():
         HUB=cam(C['CAMERAS'], 'CAM_WSI_HUB_DECK', (125.0, -48.0, 22.0), (100.0, 0, 0), 26),
         FARM=cam(C['CAMERAS'], 'CAM_WSI_FARM', (230.0, -110.0, 70.0), (150.0, 0, 0), 30),
         LONG=cam(C['CAMERAS'], 'CAM_WSI_SECTION_LONG', (30.0, -500.0, 0.0), (30.0, 0, 0), 30, ortho=360.0),
-        TRANS=cam(C['CAMERAS'], 'CAM_WSI_SECTION_X0', (60.0, 0.0, 0.0), (-200.0, 0, 0), 30, ortho=90.0))
+        TRANS=cam(C['CAMERAS'], 'CAM_WSI_SECTION_X0', (60.0, 0.0, 0.0), (-200.0, 0, 0), 30, ortho=90.0),
+        HABCUT=cam(C['CAMERAS'], 'CAM_WSI_HABITAT_CUTAWAY_Y0', (100.0, -80.0, 0.0), (100.0, 0.0, 0.0), 30, ortho=95.0),
+        HABX=cam(C['CAMERAS'], 'CAM_WSI_HABITAT_CUTAWAY_X100', (180.0, 0.0, 0.0), (0.0, 0.0, 0.0), 30, ortho=90.0),
+        BYPASS=cam(C['CAMERAS'], 'CAM_WSI_BYPASS', (128.0, -62.0, 40.0), (97.0, 0, 0), 30))
+    cams['HABCUT'].data.clip_start = 80.0; cams['HABCUT'].data.clip_end = 400.0     # cutaway: everything at y < 0 is clipped (section at y = 0)
+    cams['HABX'].data.clip_start = 80.0; cams['HABX'].data.clip_end = 400.0         # cutaway at x 100 through the ring bay, looking aft
     sc.camera = cams['COMPLETE']
     # view layers: one per review mode (collections excluded per mode)
     modes = {
@@ -333,7 +378,9 @@ def main():
         'WSI_13_RESEARCH_ALTERNATIVES': ['RESEARCH_ALTERNATIVES', 'PROPELLANT', 'THERMAL', 'CAMERAS'],
         'WSI_14_FICTIONAL_REFERENCE': ['FICTIONAL_REFERENCE', 'ISSA_MACHINERY', 'THERMAL', 'CAMERAS'],
         'WSI_15_SECTION_LONGITUDINAL': ['SECTION_LONGITUDINAL', 'CAMERAS'],
-        'WSI_16_SECTION_TRANSVERSE': ['SECTION_TRANSVERSE', 'CAMERAS']}
+        'WSI_16_SECTION_TRANSVERSE': ['SECTION_TRANSVERSE', 'CAMERAS'],
+        'WSI_17_HABITAT_INTERFACE': ['HABITAT_INTERFACE', 'PRIMARY_STRUCTURE', 'LOGISTICS_MAINTENANCE', 'THERMAL', 'CAMERAS'],
+        'WSI_18_BYPASS_VS_HUB': ['HABITAT_INTERFACE', 'RESEARCH_ALTERNATIVES', 'PRIMARY_STRUCTURE', 'CAMERAS']}
     base = sc.view_layers[0]
     for name, keep in modes.items():
         vl = sc.view_layers.new(name)
@@ -342,7 +389,7 @@ def main():
                 for ch in lc.children:
                     ch.exclude = ch.collection.name.replace('WORK_WSI_', '') not in keep
             elif lc.collection.name == 'WF_WAYFARER_001':
-                lc.exclude = name not in ('WSI_01_COMPLETE', 'WSI_02_EXTERIOR', 'WSI_09_HABITATS')   # production context only where it explains
+                lc.exclude = name not in ('WSI_01_COMPLETE', 'WSI_02_EXTERIOR', 'WSI_09_HABITATS', 'WSI_17_HABITAT_INTERFACE')   # production context only where it explains
     # the default layer shows the complete joint ship
     for lc in base.layer_collection.children:
         if lc.collection == top:
@@ -358,10 +405,11 @@ def main():
         sc.render.use_single_layer = True
         for vl_name, cname in (('WSI_01_COMPLETE', 'COMPLETE'), ('WSI_03_PRIMARY_STRUCTURE', 'AFT'), ('WSI_03_PRIMARY_STRUCTURE', 'HUB'), ('WSI_06_PROPELLANT', 'FARM'),
                                ('WSI_15_SECTION_LONGITUDINAL', 'LONG'), ('WSI_16_SECTION_TRANSVERSE', 'TRANS'), ('WSI_12_CLEARANCE_ENVELOPES', 'HUB'),
-                               ('WSI_13_RESEARCH_ALTERNATIVES', 'AFT')):
+                               ('WSI_13_RESEARCH_ALTERNATIVES', 'AFT'), ('WSI_17_HABITAT_INTERFACE', 'HABCUT'), ('WSI_17_HABITAT_INTERFACE', 'HABX'),
+                               ('WSI_17_HABITAT_INTERFACE', 'BYPASS'), ('WSI_18_BYPASS_VS_HUB', 'BYPASS'), ('WSI_02_EXTERIOR', 'COMPLETE'), ('WSI_07_THERMAL', 'COMPLETE')):
             for v in sc.view_layers:
                 v.use = v.name == vl_name
-            sc.camera = cams[cname]; sc.render.filepath = str(RES/f'cam_wsi_{vl_name.lower()}_{cname.lower()}.jpg'); bpy.ops.render.render(write_still=True)
+            sc.camera = cams[cname]; sc.render.filepath = str(RES/'final'/f'cam_wsi_{vl_name.lower()}_{cname.lower()}.jpg'); bpy.ops.render.render(write_still=True)
         for v in sc.view_layers:
             v.use = True
         sc.camera = cams['COMPLETE']

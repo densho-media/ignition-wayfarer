@@ -94,9 +94,155 @@ def register(cp2, cp4, rem, mem):
     return dict(problems=problems, decisions=decisions, ssi_1_2=ssi12, readiness=readiness)
 
 
+def closeout_register(co):
+    """WSI-1.0 closeout: D1-D8 implementation, problem states, six-state readiness, production readiness, WSI-D9."""
+    L = co['ledger']; S = co['structure']; D = co['dynamics']; sy = co['systems']; he = co['he3']; itf = co['interfaces']
+    f1 = S['f1_Hz']; f1min = min(f1.values()); lam = S['lam_min']; low = sy['low']; st = sy['store']; tl = sy['thermal_ledger']
+    sc = D.get('spin_scan') or []; band = D.get('band15_2x_left') or []
+    chk = {c['check']: c for c in S['checks']}
+    impl = [
+        ('D1', 'APPROVED', f'Bypass TD-F is the preferred fictional configuration: collar around the rotor bay, ring bearings and couplings on the stationary spine; '
+                           f'hub path kept as a research alternative (it does not close: f1 {min(co["compare"][1]["f1_Hz"].values()):.3f} Hz, radial deflection '
+                           f'{co["compare"][1]["radial_mm"]:.0f} mm, hub bore REVIEW). Both rings, walkability, stationary-hub access, crew transfer, ECLSS and dynamic clearance checked (section C5).'),
+        ('D2', 'APPROVED', 'CFRP-HM longerons (laminate 0-deg tube, Fc 450 MPa with notch knockdown), Al-Li 2195-class frames, diagonals, module frames, deck and collar, '
+                           'Ti-6Al-4V pickups, thrust ring, transitions and explicit joints. Material, laminate and assembled (joint factor, K) properties are separate; '
+                           'temperature and radiation limits listed per material. No CNT; FT-10 stays a sensitivity.'),
+        ('D3', 'APPROVED', 'T-A is the reference propellant arrangement, T-B the modular alternative; G closed negative; no T-C.'),
+        ('D4', 'APPROVED', '0.016 c is the maximum sizing velocity. Profiles recomputed from the final ship, split into FLOWN (same ship, less propellant) and DESIGN (a smaller ship sized for the lower velocity, ESTIMATE).'),
+        ('D5', 'APPROVED', f'I-08 closed by stiffness: min lambda {lam:.2f} (>= 1.95) and f1 {f1min:.4f} Hz (>= 0.095) at every depletion state; spin-down only as contingency.'),
+        ('D6', 'CONDITIONAL', f'H1 at 3.0 K, 61.6 kg/m3, 8 % ullage, destratification pumps. EOS check: {he["status"]} The control band is cut to +-0.15 K (the +0.3 K of the earlier H1 is invalid near the critical point). Volume unchanged.'),
+        ('D7', 'APPROVED', f'Dedicated store {st["mass_t"]:.2f} t (usable {st["usable_J"]/1e6:.0f} MJ for a {st["bridge_worst_J"]/1e6:.0f} MJ worst bridge, nameplate {st["nameplate_J"]/1e6:.0f} MJ at DoD 0.8 and SOH 0.8, '
+                           f'{st["discharge_power_W"]/1e6:.1f} MW at <= 60 C); defense buffer {st["defense_buffer_J"]/1e6:.0f} MJ untouched. 2.4 t grew to {st["mass_t"]:.2f} t because the pulse C-rate governs. C-01 transient OPEN.'),
+        ('D8', 'APPROVED (+ WSI-D9)', f'LOW grows {low["planform_m2"]:.0f} m2 planform '
+                           f'(= {low["growth_area_m2"]:,.0f} m2 radiating faces; the 351 m2 starting figure was planform at the ideal flux) so one lost loop carries nominal; recovery at the reduced rate; no 332 K. '
+                           f'It fits inside the Brow shadow (r <= 37 m) and stays aft of the ring sweep (forward end x 93.4 unchanged) by moving the LOW/WARM boundary {low["placement"]["shift_m"]:.1f} m aft, '
+                           f'which raises WARM from {low["placement"]["T_warm_K"][0]:.0f} to {low["placement"]["T_warm_K"][1]:.0f} K: above the adopted FT-09 451 K, so WSI-D9.')]
+    problems = [
+        ('WSI-P01', 'CLOSED', f'Global stability: min lambda {lam:.2f} (nozzle-pickup thrust, follower and static, 5 depletion states).'),
+        ('WSI-P02 / I-08', 'CLOSED (stiffness)', f'f1 {f1["1.0"]:.4f} / {f1["0.5"]:.4f} / {f1["0.0"]:.4f} Hz at left 1 / 0.5 / 0, above the 0.0667 Hz 1x spin and the 0.095 Hz rule.'),
+        ('WSI-P03', 'CLOSED', f'Mass spiral converged: departure {L["departure_t"]:,.0f} t, last structure change {co["convergence"][-1].get("delta_t", 0):+.1f} t (< 2 t).'),
+        ('WSI-P07', 'CLOSED', 'Thrust convention: all results at the 4 nozzle pickups; ring-node values historical.'),
+        ('WSI-P08', 'BOUNDED (PSA/GNC)', 'Closed-loop TVC on the final structure: an IMU at the bending node (x ' + f"{D['states'][0]['node_imu_x']:.0f}" + ') with the slow attitude loop passes every criterion at '
+                     + ', '.join(f"left {k}" for k, v in D['node_imu_summary'].items() if not v) + '; failing: '
+                     + ('; '.join(f"left {k}: {', '.join(v)}" for k, v in D['node_imu_summary'].items() if v) or 'none')
+                     + '. Requirement: total loop latency <= 2x nominal (delay margin x3 at departure). The scheduled notch (zz 0.02, zp 0.40) as drawn costs phase and does not pass at departure; '
+                     'the forward IMU (x 40) and the aft IMU fail with baseline damping 0.002. Hardware-in-the-loop, measured damping and a tuned notch remain PSA/GNC items.'),
+        ('WSI-P09', 'OPEN (Track R)', 'He-3 reference EOS check (HEPAK/REFPROP-class) of the 3.0 K density and the +-0.15 K band; bounded here by two independent representations.'),
+        ('WSI-P10', 'OPEN (PSA/GNC)', f'2x ring-spin crossing: f1 sweeps {sc[0]["f1_Hz"]:.3f} -> {sc[-1]["f1_Hz"]:.3f} Hz and passes 0.1333 Hz near left {", ".join(f"{a:.1f}-{b:.1f}" for a, b in (c["between_left"] for c in D.get("crossing_2x") or []))}; '
+                     f'within +-15 % at left {", ".join(f"{x:.1f}" for x in band)}. Excitation is ring imbalance (2x per rev); requirement: ring balance spec, structural damping >= 0.5 %, '
+                     'transit the band once per burn; spin-down only as contingency (D5).' if sc else 'spin scan pending'),
+        ('WSI-P11', 'CLOSED', 'TD-D aft deck layer moved 0.65 m forward (x 107.65) to clear the ring sweep (was -0.42 m); re-closed.'),
+        ('WSI-P12', 'CLOSED', 'MRU yard lane (r 3.6 +- 0.85 at az 255/285): diag:14 and collar:14 tubes reached 0.10 m into it and five module frames and three rails sat inside the 0.05 m clearance; '
+                    'these groups keep their area (mass, axial stiffness) with a smaller radius and thicker wall (final.py LANE caps), re-closed. MRU forward end x 92.0 unchanged.'),
+        ('C-01', 'PARTLY RESOLVED', 'Store sized (D7); the shutdown transient (decay heat, Li freeze) stays OPEN for Track R.'),
+        ('C-11', 'CONDITIONAL', 'D6 with the corrected band; WSI-P09 open.'),
+        ('C-14', 'RESOLVED', f'LOW growth; nominal margin {tl["low"]["nominal_margin_W"]/1e3:+.0f} kW, one loop lost {tl["low"]["one_loop_margin_W"]/1e3:+.0f} kW, recovery both loops {tl["low"]["recovery_both_loops_margin_W"]/1e3:+.0f} kW (partial 125 % re-cool).'),
+        ('I-03', 'CLOSED', 'LOW tabs unchanged (growth is a boundary shift on the blades); two clevis lugs, first mode >= 1 Hz kept.'),
+        ('I-04', 'CLOSED', itf['I-04 EXT-TA lugs']['verdict']),
+        ('I-05', 'CLOSED', f'Structural shortening {chk.get("I-05 H6a slide travel", {}).get("structural_shortening_mm", 0):.0f} mm of the H6a trunk span; within slide travel; hot growth in bellows.'),
+        ('I-07', 'CLOSED (requirement)', ' / '.join(f'{k}: {v["verdict"]}' for k, v in itf.items() if k.startswith(('L2', 'cryo')))),
+        ('I-08', 'CLOSED', 'See WSI-P02.'),
+        ('RAD-R', 'OPEN (Track R)', 'Radiation dose: no crew-safety claim.')]
+    d9 = ('WSI-D9', 'WARM loop temperature for the LOW growth (D8 consequence)', [
+        ('A: one-loop-lost growth, WARM 488 K (recommended)', 'Implements D8 as approved; WARM water at about 2.1 MPa saturation, design 2.5 MPa; FT-09 junction 523 K keeps 35 K margin.'),
+        ('B: nominal +10 % only, WARM about 476 K', 'Smaller shift; one lost LOW loop needs a cooler derate.'),
+        ('C: nominal only, WARM about 463 K', 'Closest to FT-09; one lost loop needs the surge cap and a longer re-cool.')])
+    six = [('Numerical convergence', 'REACHED', f'coupled loop structure -> propellant -> tanks -> cryo -> radiators -> loads -> structure; last change {co["convergence"][-1].get("delta_t", 0):+.1f} t'),
+           ('Structural calculation closure', 'REACHED (screening FE)', f'lambda {lam:.2f}, f1 {f1min:.4f} Hz, max utilisation {S["max_utilisation"]:.2f}; linear buckling and beam FE, no nonlinear or test data'),
+           ('Spatial integration', 'REACHED with notes' if not any(c['verdict'] == 'CLASH' for c in S['checks']) else 'OPEN (clash)', 'bypass vs rings, hub bore, MRU lanes, LOW tabs, deck vs sweep; see C5'),
+           ('Fictional acceptance (Track F)', 'READY FOR OWNER REVIEW', 'D1-D8 implemented; WSI-D9 needs a choice; technology register FT-09 revision proposed, not adopted'),
+           ('Remaining science', 'OPEN', 'C-01 shutdown transient, WSI-P09 He-3 EOS, WSI-P08/P10 hardware GNC and damping, RAD-R dose, CFRP-HM radiation qualification'),
+           ('Production readiness', 'NOT STARTED (next task)', 'promotion into data/ and the generators after owner review; production geometry unchanged here')]
+    prod = ['Parameters: structure families, sections and materials (wsi_config.json structure/structural_materials) into data/wayfarer_3d.toml with PROTOTYPE status',
+            'Generators: bypass collar, TD-D deck (x 107.65), Ti fittings and the guide ring into src/wayfarer/components/ (structure system 11_STRUCTURE)',
+            'Farm stretch and Brow translation (ship 340.8 m), LOW/WARM boundary, shutdown store and He-3 pumps',
+            'Technology register: FT-09 revision only after WSI-D9; FT-10 stays sensitivity',
+            'Baseline: full pipeline, accept a new geometry baseline, runtime export (Godot), then Pages through main']
+    return dict(implementation=impl, problems=problems, decision_d9=d9, readiness_six=six, production=prod)
+
+
+def closeout_html(co, creg):
+    L = co['ledger']; S = co['structure']; D = co['dynamics']; P = co['profiles']; itf = co['interfaces']
+    conv = [(E(r['tag']), f1(r.get('sized_for_structure_t')), f1(r['structure_fe_t']), f1(r.get('stiffening_t')), f2(r['lam_min']),
+             f'{min(r["f1_Hz"].values()):.4f}', 'yes' if r['closed'] else 'no', f0(r.get('departure_t')), f1(r.get('delta_t')), E(r['note'])) for r in co['convergence']]
+    mp = L['mass_properties']
+    mpr = [(E(k), f0(v['mass_t']), ' / '.join(f'{x:.2f}' for x in v['cg_m']), ' / '.join(f'{x:.3e}' for x in v['inertia_kg_m2'])) for k, v in mp.items()]
+    led = [('Departure', f0(L['departure_t'])), ('Dry (departure minus loaded propellant)', f0(L['dry_t'])), ('End of mission (dry + residual)', f0(L['end_of_mission_t'])),
+           ('Installed structure (FE + casing + ring structure)', f1(L['structure_installed_t'])), ('  of which FE members and joints', f1(L['structure_fe_t'])),
+           ('Tankage', f0(L['tankage_t'])), ('Usable propellant', f0(L['propellant_usable_t'])), ('Loaded propellant', f0(L['propellant_loaded_t'])),
+           ('Residual and boil-off reserve', f1(L['residual_reserve_t'])), ('Payload category (ECLSS CO2 reserve)', f2(L['payload_t'])), ('WSI rows (store, LOW growth, He-3 pumps)', f2(L['wsi_rows_t'])),
+           ('Ship length m', f1(L['dimensions']['ship_length_m'])), ('Acceleration g (departure / end)', f'{L["acceleration_g"]["departure"]:.3f} / {L["acceleration_g"]["end"]:.3f}')]
+    fam = [(E(k), f1(v)) for k, v in sorted(S['by_family_t'].items(), key=lambda kv: -kv[1])]
+    stab = [(f'{s["left"]:.2f}', E(s['case']), f2(s['lam']), f'{s["f1"]:.4f}') for s in S['stability_5_states']]
+    dfl = S['deflection_departure'] or {}
+    dyn = [(f'{s["left"]:.2f}', ' / '.join(f'{x:.3f}' for x in s['f_elastic_Hz']), f0(s['node_imu_x']), 'yes' if s['baseline_zeta0002'] else 'no',
+            'yes' if s['baseline_aft_imu'] else 'no', 'yes' if s['notch_imu40'] else 'no', 'yes' if s['node_imu'] else 'no', 'yes' if s['notch_node_imu'] else 'no',
+            'yes' if s['notch_aft_imu'] else 'no') for s in D['states']]
+    scan = ' · '.join(f'{x["left"]:.1f}: {x["f1_Hz"]:.4f}' for x in D.get('spin_scan') or [])
+    chk = [(E(c['check']), E(json.dumps(c.get('worst') or {k: v for k, v in c.items() if k not in ('check', 'verdict', 'note')}, default=lambda o: round(o, 3))[:160]), E(c['verdict'])) for c in S['checks']]
+    i07 = [(E(k), str(v['members']), E(f'{v["band_Hz"][0]:.0f}-{v["band_Hz"][1]:.0f}'), E(v['verdict'])) for k, v in itf.items() if 'band_Hz' in v]
+    cmp_ = [(E(c['name']), f1(c['structure_fe_t']), f1(c['stiffening_t']), f2(c['lam_min']), f'{min(c["f1_Hz"].values()):.4f}', 'yes' if c['closed'] else 'no',
+             f0(c['radial_mm']), f0(c['lateral_mm']), E(' · '.join(f'{k.split(" (")[0]}: {v}' for k, v in c['checks'].items()))) for c in co['compare']]
+    prof = []
+    for r in P['rows']:
+        b = r.get('burns') or []
+        prof.append((E(r['kind']), f'{r["v_c"]:.3f} c', f0(r['departure_t']), f0(r.get('propellant_t')), f1(r.get('ship_length_m')),
+                     E(' · '.join(f'{x["a_start_g"]:.2f}-{x["a_end_g"]:.2f} g {x["days"]:.0f} d' for x in b)) if b else '—'))
+    sy = co['systems']; tl = sy['thermal_ledger']; st = sy['store']
+    th = [('Cryo input / reject kW', f'{tl["cryo_input_W"]/1e3:,.0f} / {tl["cryo_reject_W"]/1e3:,.0f}'), ('LOW capacity kW (320 K)', f0(tl['low']['capacity_W']/1e3)),
+          ('LOW margin nominal / one loop lost / recovery kW', f'{tl["low"]["nominal_margin_W"]/1e3:+,.0f} / {tl["low"]["one_loop_margin_W"]/1e3:+,.0f} / {tl["low"]["recovery_both_loops_margin_W"]/1e3:+,.0f}'),
+          ('WARM K (FT-09 adopted 451)', f'{tl["T_warm_K"]:.0f}'), ('HOT reactive reserve MW', f0(tl['hot_reserve_reactive_W']/1e6)),
+          ('Store usable / nameplate MJ', f'{st["usable_J"]/1e6:.0f} / {st["nameplate_J"]/1e6:.0f}'), ('Store power MW, mass t', f'{st["discharge_power_W"]/1e6:.1f}, {st["mass_t"]:.2f}'),
+          ('Store heat (30 s)', f'{st["heat_W"]/1e3:.0f} kW, ~3.8 K rise'), ('Defense buffer MJ (untouched)', f0(st['defense_buffer_J']/1e6)),
+          ('L2 surplus at end of life kW', f0(sy['electrical']['surplus_EOL_W']/1e3))]
+    he = co['he3']; ad = he['adopted']
+    he3 = [('T, band', f'{ad["T_K"]} K ± {ad["control_band_K"]} K'), ('Density table / scaling kg/m³', f'{ad["rho_table"]:.1f} / {ad["rho_scaling"]:.1f} (spread {ad["rho_spread_pct"]:.1f} %)'),
+           ('Expansion in band (table / scaling)', f'{ad["expansion_table_pct"]:.1f} % / {ad["expansion_scaling_pct"]:.1f} %'), ('Ullage needed / held', f'{100*ad["needed_ullage"]:.1f} % / 8 %'),
+           ('Vapour pressure kPa', f'{ad["P_kPa"]:.0f}-{ad["P_top_kPa"]:.0f}'), ('Status', he['status'])]
+    imp = [(E(a), E(b), E(c)) for a, b, c in creg['implementation']]
+    pr = [(E(a), E(b), E(c)) for a, b, c in creg['problems']]
+    six = [(E(a), E(b), E(c)) for a, b, c in creg['readiness_six']]
+    d9 = creg['decision_d9']
+    imgs = [('final/cam_wsi_wsi_01_complete_complete.jpg', 'WSI-1.0 complete ship: bypass structure, stretched farm, grown LOW'),
+            ('final/cam_wsi_wsi_17_habitat_interface_habcut.jpg', 'Habitat cutaway at the rotor bay: bypass collar, ring sweep, stationary hub bore, couplings'),
+            ('final/cam_wsi_wsi_17_habitat_interface_habx.jpg', 'Transverse section at x 100: collar outside the ring sweep, crew-transfer bore free'),
+            ('final/cam_wsi_wsi_18_bypass_vs_hub_bypass.jpg', 'Bypass (WSI-1.0) against the hub research alternative'),
+            ('final/cam_wsi_wsi_03_primary_structure_aft.jpg', 'Aft thrust structure: nozzle pickups, Ti transitions, CFRP-HM rails, Al-Li frames'),
+            ('final/cam_wsi_wsi_15_section_longitudinal_long.jpg', 'Longitudinal section, departure load paths')]
+    fig = ''.join(f'<figure><img src="{i}" alt="{E(c)}" loading="lazy"><figcaption>{E(c)}</figcaption></figure>' for i, c in imgs)
+    return f"""<section id="c0" class="close"><h2>Closeout · WSI-1.0 structural acceptance and final integration</h2>
+<p>WSI-1.0 replaces WSI-0.1 as the one joint configuration. The ship departs at <b>{L['departure_t']:,.0f} t</b> and is <b>{L['dimensions']['ship_length_m']:.1f} m</b> long. Its bypass primary structure, with CFRP-HM longerons, Al-Li frames and Ti fittings, closes min λ <b>{S['lam_min']:.2f}</b> and f1 <b>{min(S['f1_Hz'].values()):.3f} Hz</b> at every depletion state with thrust at the four nozzle pickups. Closure means a converged screening calculation. It is not physical validation.</p>
+<p class="mut">The owner choice still open is WSI-D9: the WARM temperature that the approved LOW growth implies. Everything else in D1–D8 is implemented.</p>
+<section class="figs">{fig}</section>
+<h3>C1 · D1–D8 implementation</h3>{table(['Decision', 'State', 'Implementation'], imp)}
+<h3>C2 · Convergence history (coupled loop on PSA closure3, nozzle thrust)</h3>{table(['Run', 'Sized for t', 'FE t', 'Stiffening t', 'min λ', 'min f1 Hz', 'Closed', 'Departure t', 'Δ t', 'Note'], conv)}
+<h3>C3 · Ledger, dimensions and mass properties</h3>{table(['Quantity', 't'], led)}{table(['State', 'FE mass t', 'CG x / y / z m', 'Ixx / Iyy / Izz kg m²'], mpr)}
+<p class="mut">{E(L['mass_properties_note'])}. {E(L['payload_note'])}. Ledger {E(L['check'])}, {L['rows']} rows, one owner each.</p>
+<details><summary>Structure by family (FE, t)</summary>{table(['Family', 't'], fam)}</details>
+<h3>C4 · Structural and dynamic assessment</h3>{table(['Propellant left', 'Case', 'λ', 'f1 Hz'], stab)}
+<p>Maximum utilisation {S['max_utilisation']:.2f}. Departure deflection {dfl.get('max_radial_mm', 0):.0f} mm radial, {dfl.get('max_lateral_mm', 0):.0f} mm lateral and {dfl.get('axial_span_mm', 0):.0f} mm axial (the axial part is taken by the vessel slides and the MRU rail joints). Ring spin is 4.0 rpm: 1× 0.0667 Hz, 2× 0.1333 Hz.</p>
+{table(['Left', 'Elastic Hz', 'Node IMU x', 'PSA ζ 0.002', 'PSA aft IMU', 'Notch, IMU x 40', 'Node IMU', 'Notch + node IMU', 'Notch, aft IMU'], dyn)}
+<p class="mut">The 2× spin scan gives f1 at each propellant fraction left: {E(scan)}. Criteria (PROTOTYPE): stable nominal, gain ×2, delay ×2, k ±15 %, m ±10 %, ζ 0.002, gimbal out, gain ×0.5, delay ×3.</p>
+<h3>C5 · Spatial integration (bypass, final FE members)</h3>{table(['Check', 'Worst', 'Verdict'], chk)}
+{table(['Machinery (I-07)', 'Members near', 'Band Hz', 'Verdict'], i07)}
+<h3>C6 · Bypass vs hub</h3>{table(['Variant', 'FE t', 'Stiffening t', 'min λ', 'min f1 Hz', 'Closed', 'Radial mm', 'Lateral mm', 'Checks'], cmp_)}
+<h3>C7 · Thermal, electrical and He-3</h3>{table(['Quantity', 'Value'], th)}{table(['He-3 (D6)', 'Value'], he3)}
+<ul>{''.join(f'<li>{E(x)}</li>' for x in he['findings'])}</ul>
+<h3>C8 · Profiles (0.016 c maximum)</h3>{table(['Kind', 'Cruise', 'Departure t', 'Propellant t', 'Length m', 'Burns (accel., days)'], prof)}
+<p class="mut">{E(P['rule'])}</p>
+<h3>C9 · Problem and interface register</h3>{table(['Id', 'State', 'What'], pr)}
+<h3>C10 · {E(d9[0])}: {E(d9[1])}</h3>{table(['Option', 'Consequence'], [(E(a), E(b)) for a, b in d9[2]])}
+<h3>C11 · Readiness in six states</h3>{table(['State', 'Verdict', 'Basis'], six)}
+<h3>C12 · Production readiness (next task: promotion)</h3><ol>{''.join(f'<li>{E(x)}</li>' for x in creg['production'])}</ol>
+</section>
+<h2 id="hist" style="margin-top:12px">Phase I record (WSI-0.1, historical and superseded)</h2>"""
+
+
 def main():
-    cfg = J(R/'wsi_config.json'); cp1 = J(R/'wsi_cp1.json'); cp2 = J(R/'wsi_cp2.json'); cp4 = J(R/'wsi_cp4.json'); rem = J(R/'wsi_remaining.json')
-    mem = J(R/'wsi_members.json'); reg = register(cp2, cp4, rem, mem)
+    H = R/'history'
+    cfg = J(H/'wsi_config_WSI-0.1.json'); cp1 = J(H/'wsi_cp1_WSI-0.1.json'); cp2 = J(R/'wsi_cp2.json'); cp4 = J(R/'wsi_cp4.json'); rem = J(R/'wsi_remaining.json')
+    mem = J(H/'wsi_members_WSI-0.1.json'); reg = register(cp2, cp4, rem, mem)
+    co = J(R/'wsi_closeout.json'); creg = closeout_register(co); reg['closeout'] = creg
     (R/'wsi_register.json').write_text(json.dumps(reg, indent=1))
     pref = cp4['preferred']; pr = pref['reconverged'] if pref else {}
     sp = cp1['starting_points']
@@ -144,8 +290,10 @@ def main():
             ('cam_wsi_wsi_15_section_longitudinal_long.jpg', 'Longitudinal half-section, load paths: red compression, blue tension'),
             ('cam_wsi_wsi_13_research_alternatives_aft.jpg', 'Research alternatives: G-HULL (blue ghost) and the rejected G-ANNULAR sectors (red)')]
     fig = ''.join(f'<figure><img src="{i}" alt="{E(c)}" loading="lazy"><figcaption>{E(c)}</figcaption></figure>' for i, c in imgs)
-    head_kpi = [('Joint departure (S-COMB)', f'{sp[2]["departure_t"]:,.0f} t'), ('Ship length', f'{sp[2]["ship_length_m"]:.1f} m'),
-                ('Stability, nozzle thrust (bypass HM)', 'λ 1.99, f1 0.098 Hz: closed'), ('Lead closure (round 1)', f'{pref["tag"] if pref else "—"}')]
+    cL = co['ledger']; cS = co['structure']
+    head_kpi = [('WSI-1.0 departure', f'{cL["departure_t"]:,.0f} t'), ('Ship length', f'{cL["dimensions"]["ship_length_m"]:.1f} m'),
+                ('Installed structure', f'{cL["structure_installed_t"]:,.0f} t'), ('min λ · min f1', f'{cS["lam_min"]:.2f} · {min(cS["f1_Hz"].values()):.3f} Hz'),
+                ('Max utilisation', f'{cS["max_utilisation"]:.2f}'), ('Dry mass', f'{cL["dry_t"]:,.0f} t')]
     kpi = ''.join(f'<div class="k"><span>{E(a)}</span><b>{E(b)}</b></div>' for a, b in head_kpi)
     page = f'''<title>Wayfarer Systems Integration</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -173,12 +321,13 @@ nav{{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.85rem}} nav a{{color:va
 code{{font-family:"IBM Plex Mono",monospace;font-size:.85em;overflow-wrap:anywhere}}
 </style>
 <main>
-<header><div class="eyebrow">WSI Phase I · joint ISSA–PSA · Track F working configuration · noncanon</div>
+<header><div class="eyebrow">WSI Phase I closeout · WSI-1.0 · joint ISSA–PSA · Track F working configuration · noncanon</div>
 <h1>Wayfarer Systems Integration</h1>
-<p>One authoritative joint configuration (WSI-0.1) now drives both the ISSA machinery and the PSA primary structure. The coupled loop converges numerically; physical closure is not yet reached, because the structure must be stiffened from λ 0.63 to 1.95 and lifted above the 0.068 Hz ring spin, and every tonne of that costs about 3.9 t at departure. Track R high-modulus CFRP rails carry the closure without fictional materials.</p>
-<p class="mut">Branch <code>claude/cloud/wayfarer-systems-integration</code> · ISSA {REFS["issa"]} · PSA {REFS["psa_phase2"]}/{REFS["psa_phase3"]}+ · production main {REFS["main"]} unchanged · review file <code>REVIEW_WSI_CP3.blend</code></p></header>
+<p>WSI-1.0 is the one joint configuration that drives both the ISSA machinery and the PSA primary structure. It implements the owner decisions D1–D8 of 2 December 2026 and converges structurally at the final point. The closeout comes first below. The Phase I record that led to it follows as history.</p>
+<p class="mut">Branch <code>claude/cloud/wayfarer-systems-integration</code> · ISSA {REFS["issa"]} · PSA {REFS["psa_phase2"]}/{REFS["psa_phase3"]}+ · production main {REFS["main"]} unchanged · review file <code>REVIEW_WSI_FINAL_2026-12-02.blend</code> (Phase I record: <code>REVIEW_WSI_CP3.blend</code>)</p></header>
 <div class="kpis">{kpi}</div>
-<nav><a href="#s1">Config</a><a href="#s2">Starting points</a><a href="#s3">Convergence</a><a href="#s4">Propellant</a><a href="#s5">Structure</a><a href="#s6">Materials</a><a href="#s7">Ledger</a><a href="#s8">Stability</a><a href="#s9">SSI-1.2</a><a href="#s10">Thermal & electrical</a><a href="#s11">3D model</a><a href="#s14">Profiles</a><a href="#s15">Problems</a><a href="#s16">Decisions</a><a href="#s17">Readiness</a></nav>
+<nav><a href="#c0">Closeout</a><a href="#hist">Phase I record</a><a href="#s1">Config</a><a href="#s2">Starting points</a><a href="#s3">Convergence</a><a href="#s4">Propellant</a><a href="#s5">Structure</a><a href="#s6">Materials</a><a href="#s7">Ledger</a><a href="#s8">Stability</a><a href="#s9">SSI-1.2</a><a href="#s10">Thermal & electrical</a><a href="#s11">3D model</a><a href="#s14">Profiles</a><a href="#s15">Problems</a><a href="#s16">Decisions</a><a href="#s17">Readiness</a></nav>
+{closeout_html(co, creg)}
 <section class="figs">{fig}</section>
 <section id="s1"><h2>1 · Shared configuration</h2><p><code>results/wsi_config.json</code> ({E(cfg["id"])}) holds coordinates, dimensions, topology (PSA H, six paired rails, stationary hub), materials, propellant and the 13 T-A vessels, SSI-1.1 equipment and mounts, load cases, thermal interfaces, utility routes, maintenance envelopes, keep-outs and technology dependencies, each once. Both teams read it; PSA's <code>wsi_bodies.py</code> reproduces 11,989.1 t without structure exactly.</p></section>
 <section id="s2"><h2>2 · Starting points and 14 · historical vs integrated</h2>{table(['Point', 'Departure t', 'Length m', 'Structure t', 'End accel. g'], hist_rows)}

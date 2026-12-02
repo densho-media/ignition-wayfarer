@@ -1,0 +1,9 @@
+{'members': 5468, 'interferences': 2, 'intended': 4, 'review': 1}
+{"check": "DEFLECTION", "axial_span_mm": 301.5481736405737, "max_radial_mm": 135.33460459069173, "max_lateral_mm": 137.33214510040105, "verdict": "RADIAL EXCEEDS 50 mm; axial shortening is taken by the vessel guide slides and the MRU rail expansion joints"}
+{"check": "COLLAR-RING radial", "worst": {"member": 3057, "x": 107.0, "r": 35.0, "gap_m": 3.4282552742272827, "allowance_m": 0.22954251547563667}, "verdict": "CLEAR"}
+{"check": "SPOKES-RING axial", "worst": {"member": 3961, "fam": "deck", "x": 107.0, "r": 30.334857666412827, "gap_m": -0.4192282568189579, "allowance_m": 0.19165303053646557}, "n": 1254, "verdict": "CLASH"}
+{"check": "MRU swept tubes", "worst": {"lane": "K-MRU-Y", "az": 285.0, "member": 3129, "fam": "hubcone", "gap_m": -0.3478846041321083, "allowance_m": 0.12262527333425213}, "verdict": "CLASH"}
+{"check": "COLLAR-LOW tabs", "worst": null, "verdict": "CLEAR"}
+{"check": "HUB bore free (crew transfer, rotary couplings, ECLSS)", "members": [2201, 2202, 2203, 2204], "verdict": "REVIEW"}
+{"check": "SPINE vs COLLAR axial (ring bearing float)", "rel_axial_mm": 79.97820470534461, "verdict": "bearing / transfer-drum axial float must cover it"}
+{"check": "I-05 H6a slide travel", "verdict": "INFO", "structural_shortening_mm": 48.70063170447732, "note": "trunks are anchored once and slide elsewhere; the travel per slide station is the shortening between stations plus the hot-trunk growth (taken by bellows, ISSA); the structure share is below"}

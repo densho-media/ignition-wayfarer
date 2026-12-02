@@ -222,5 +222,198 @@
    "Canon / Drive / production",
    "UNCHANGED (not authorised)"
   ]
- ]
+ ],
+ "closeout": {
+  "implementation": [
+   [
+    "D1",
+    "APPROVED",
+    "Bypass TD-F is the preferred fictional configuration: collar around the rotor bay, ring bearings and couplings on the stationary spine; hub path kept as a research alternative (it does not close: f1 0.084 Hz, radial deflection 135 mm, hub bore REVIEW). Both rings, walkability, stationary-hub access, crew transfer, ECLSS and dynamic clearance checked (section C5)."
+   ],
+   [
+    "D2",
+    "APPROVED",
+    "CFRP-HM longerons (laminate 0-deg tube, Fc 450 MPa with notch knockdown), Al-Li 2195-class frames, diagonals, module frames, deck and collar, Ti-6Al-4V pickups, thrust ring, transitions and explicit joints. Material, laminate and assembled (joint factor, K) properties are separate; temperature and radiation limits listed per material. No CNT; FT-10 stays a sensitivity."
+   ],
+   [
+    "D3",
+    "APPROVED",
+    "T-A is the reference propellant arrangement, T-B the modular alternative; G closed negative; no T-C."
+   ],
+   [
+    "D4",
+    "APPROVED",
+    "0.016 c is the maximum sizing velocity. Profiles recomputed from the final ship, split into FLOWN (same ship, less propellant) and DESIGN (a smaller ship sized for the lower velocity, ESTIMATE)."
+   ],
+   [
+    "D5",
+    "APPROVED",
+    "I-08 closed by stiffness: min lambda 2.10 (>= 1.95) and f1 0.0950 Hz (>= 0.095) at every depletion state; spin-down only as contingency."
+   ],
+   [
+    "D6",
+    "CONDITIONAL",
+    "H1 at 3.0 K, 61.6 kg/m3, 8 % ullage, destratification pumps. EOS check: BOUNDED (two independent representations); verification against a reference He-3 EOS remains OPEN (WSI-P09). The control band is cut to +-0.15 K (the +0.3 K of the earlier H1 is invalid near the critical point). Volume unchanged."
+   ],
+   [
+    "D7",
+    "APPROVED",
+    "Dedicated store 2.96 t (usable 120 MJ for a 96 MJ worst bridge, nameplate 444 MJ at DoD 0.8 and SOH 0.8, 7.4 MW at <= 60 C); defense buffer 209 MJ untouched. 2.4 t grew to 2.96 t because the pulse C-rate governs. C-01 transient OPEN."
+   ],
+   [
+    "D8",
+    "APPROVED (+ WSI-D9)",
+    "LOW grows 581 m2 planform (= 1,161 m2 radiating faces; the 351 m2 starting figure was planform at the ideal flux) so one lost loop carries nominal; recovery at the reduced rate; no 332 K. It fits inside the Brow shadow (r <= 37 m) and stays aft of the ring sweep (forward end x 93.4 unchanged) by moving the LOW/WARM boundary 6.3 m aft, which raises WARM from 451 to 489 K: above the adopted FT-09 451 K, so WSI-D9."
+   ]
+  ],
+  "problems": [
+   [
+    "WSI-P01",
+    "CLOSED",
+    "Global stability: min lambda 2.10 (nozzle-pickup thrust, follower and static, 5 depletion states)."
+   ],
+   [
+    "WSI-P02 / I-08",
+    "CLOSED (stiffness)",
+    "f1 0.0950 / 0.1214 / 0.1405 Hz at left 1 / 0.5 / 0, above the 0.0667 Hz 1x spin and the 0.095 Hz rule."
+   ],
+   [
+    "WSI-P03",
+    "CLOSED",
+    "Mass spiral converged: departure 13,855 t, last structure change +1.8 t (< 2 t)."
+   ],
+   [
+    "WSI-P07",
+    "CLOSED",
+    "Thrust convention: all results at the 4 nozzle pickups; ring-node values historical."
+   ],
+   [
+    "WSI-P08",
+    "BOUNDED (PSA/GNC)",
+    "Closed-loop TVC on the final structure: an IMU at the bending node (x 89) with the slow attitude loop passes every criterion at left 0.75, left 0.50, left 0.25, left 0.00; failing: left 1.00: delay_x3. Requirement: total loop latency <= 2x nominal (delay margin x3 at departure). The scheduled notch (zz 0.02, zp 0.40) as drawn costs phase and does not pass at departure; the forward IMU (x 40) and the aft IMU fail with baseline damping 0.002. Hardware-in-the-loop, measured damping and a tuned notch remain PSA/GNC items."
+   ],
+   [
+    "WSI-P09",
+    "OPEN (Track R)",
+    "He-3 reference EOS check (HEPAK/REFPROP-class) of the 3.0 K density and the +-0.15 K band; bounded here by two independent representations."
+   ],
+   [
+    "WSI-P10",
+    "OPEN (PSA/GNC)",
+    "2x ring-spin crossing: f1 sweeps 0.095 -> 0.140 Hz and passes 0.1333 Hz near left 0.2-0.1; within +-15 % at left 0.6, 0.5, 0.4, 0.3, 0.2, 0.1, 0.0. Excitation is ring imbalance (2x per rev); requirement: ring balance spec, structural damping >= 0.5 %, transit the band once per burn; spin-down only as contingency (D5)."
+   ],
+   [
+    "WSI-P11",
+    "CLOSED",
+    "TD-D aft deck layer moved 0.65 m forward (x 107.65) to clear the ring sweep (was -0.42 m); re-closed."
+   ],
+   [
+    "WSI-P12",
+    "CLOSED",
+    "MRU yard lane (r 3.6 +- 0.85 at az 255/285): diag:14 and collar:14 tubes reached 0.10 m into it and five module frames and three rails sat inside the 0.05 m clearance; these groups keep their area (mass, axial stiffness) with a smaller radius and thicker wall (final.py LANE caps), re-closed. MRU forward end x 92.0 unchanged."
+   ],
+   [
+    "C-01",
+    "PARTLY RESOLVED",
+    "Store sized (D7); the shutdown transient (decay heat, Li freeze) stays OPEN for Track R."
+   ],
+   [
+    "C-11",
+    "CONDITIONAL",
+    "D6 with the corrected band; WSI-P09 open."
+   ],
+   [
+    "C-14",
+    "RESOLVED",
+    "LOW growth; nominal margin +259 kW, one loop lost +0 kW, recovery both loops -62 kW (partial 125 % re-cool)."
+   ],
+   [
+    "I-03",
+    "CLOSED",
+    "LOW tabs unchanged (growth is a boundary shift on the blades); two clevis lugs, first mode >= 1 Hz kept."
+   ],
+   [
+    "I-04",
+    "CLOSED",
+    "CARRIED: each lug sits 1.2-1.6 m outboard of the nearest transition / rail node; a Ti-6Al-4V stub bracket per lug (tube r 0.10 m, t 10 mm, ~45 kg each, ~0.2 t total, inside the explicit-joint allowance) takes it to the primary node; the rail is not drilled (CFRP: bonded/bolted Ti collar at the node)"
+   ],
+   [
+    "I-05",
+    "CLOSED",
+    "Structural shortening 43 mm of the H6a trunk span; within slide travel; hot growth in bellows."
+   ],
+   [
+    "I-07",
+    "CLOSED (requirement)",
+    "L2 units (EM pumps 50-400 Hz): isolated mounts required (mount mode 5-10 Hz, transmissibility < 4 % at 50 Hz); local member modes 57-1115 Hz, 113 members within +-20 % of the band / cryo stations (TAC 600-800 Hz): isolated mounts required (mount mode 5-10 Hz, transmissibility < 4 % at 600 Hz); local member modes 5-6 Hz, 0 members within +-20 % of the band"
+   ],
+   [
+    "I-08",
+    "CLOSED",
+    "See WSI-P02."
+   ],
+   [
+    "RAD-R",
+    "OPEN (Track R)",
+    "Radiation dose: no crew-safety claim."
+   ]
+  ],
+  "decision_d9": [
+   "WSI-D9",
+   "WARM loop temperature for the LOW growth (D8 consequence)",
+   [
+    [
+     "A: one-loop-lost growth, WARM 488 K (recommended)",
+     "Implements D8 as approved; WARM water at about 2.1 MPa saturation, design 2.5 MPa; FT-09 junction 523 K keeps 35 K margin."
+    ],
+    [
+     "B: nominal +10 % only, WARM about 476 K",
+     "Smaller shift; one lost LOW loop needs a cooler derate."
+    ],
+    [
+     "C: nominal only, WARM about 463 K",
+     "Closest to FT-09; one lost loop needs the surge cap and a longer re-cool."
+    ]
+   ]
+  ],
+  "readiness_six": [
+   [
+    "Numerical convergence",
+    "REACHED",
+    "coupled loop structure -> propellant -> tanks -> cryo -> radiators -> loads -> structure; last change +1.8 t"
+   ],
+   [
+    "Structural calculation closure",
+    "REACHED (screening FE)",
+    "lambda 2.10, f1 0.0950 Hz, max utilisation 0.99; linear buckling and beam FE, no nonlinear or test data"
+   ],
+   [
+    "Spatial integration",
+    "REACHED with notes",
+    "bypass vs rings, hub bore, MRU lanes, LOW tabs, deck vs sweep; see C5"
+   ],
+   [
+    "Fictional acceptance (Track F)",
+    "READY FOR OWNER REVIEW",
+    "D1-D8 implemented; WSI-D9 needs a choice; technology register FT-09 revision proposed, not adopted"
+   ],
+   [
+    "Remaining science",
+    "OPEN",
+    "C-01 shutdown transient, WSI-P09 He-3 EOS, WSI-P08/P10 hardware GNC and damping, RAD-R dose, CFRP-HM radiation qualification"
+   ],
+   [
+    "Production readiness",
+    "NOT STARTED (next task)",
+    "promotion into data/ and the generators after owner review; production geometry unchanged here"
+   ]
+  ],
+  "production": [
+   "Parameters: structure families, sections and materials (wsi_config.json structure/structural_materials) into data/wayfarer_3d.toml with PROTOTYPE status",
+   "Generators: bypass collar, TD-D deck (x 107.65), Ti fittings and the guide ring into src/wayfarer/components/ (structure system 11_STRUCTURE)",
+   "Farm stretch and Brow translation (ship 340.8 m), LOW/WARM boundary, shutdown store and He-3 pumps",
+   "Technology register: FT-09 revision only after WSI-D9; FT-10 stays sensitivity",
+   "Baseline: full pipeline, accept a new geometry baseline, runtime export (Godot), then Pages through main"
+  ]
+ }
 }

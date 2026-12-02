@@ -128,13 +128,15 @@ def ledger_rows(P, struct):
     return rows, dup, overlap
 
 
-def main():
+def build(struct=None, config_id=CONFIG_ID, topo=None, mats=None, extra_rows=()):
+    """The joint configuration for a structure record (items_t, total_t, delta_vs_line_t). Default: WSI-0.1 (PSA Phase II H:hub:F1).
+    extra_rows: WSI hardware rows (dict item, t, owner, cat) added to the ledger and to the coupled point. Returns (cfg, cp1-like record)."""
     C, SSI = issa_c11()
     # starting point A: ISSA C1.1 reproduced with consolidate.py (150 t line inside the production protected mass)
     A = issa_point(0.0)
-    struct = psa_structure_h_hub()
+    struct = struct or psa_structure_h_hub()
     # starting point C: C1.1 + PSA Phase II structure (delta over the 150 t line)
-    Cc = issa_point(struct['delta_vs_line_t'])
+    Cc = issa_point(struct['delta_vs_line_t']+sum(r['t'] for r in extra_rows))
     p2 = psa_p2()['variants']['H:hub:F1']
     starts = [dict(id='S-ISSA', name='ISSA WF-F1-C1.1 (150 t structure line, no sized structure)', departure_t=A['L']['departure_t'], propellant_t=A['L']['propellant_t'],
                    loaded_t=A['T']['loaded_t'], tankage_t=A['L']['tankage_t'], end_t=A['L']['end_t'], farm_added_m=A['T']['added_length_m'], ship_length_m=A['T']['ship_length_m'],
@@ -148,19 +150,20 @@ def main():
                    reproduces=C['combined']['departure_t'], iterations=len(Cc['history']),
                    note='C1.1 combined() kept cryo and radiators at the C1.1 farm area (13,193 t); WSI re-iterates them for the longer farm (+19 t)')]
     rows, dup, overlap = ledger_rows(Cc, struct)
+    rows += [dict(r) for r in extra_rows]
     by_cat = {}
     for r in rows:
         by_cat[r['cat']] = by_cat.get(r['cat'], 0.0)+r['t']
     total = sum(r['t'] for r in rows)
     T = Cc['T']
-    cfg = dict(id=CONFIG_ID, status='STUDY / PROTOTYPE, Track F working configuration; noncanon; production geometry unchanged',
+    cfg = dict(id=config_id, status='STUDY / PROTOTYPE, Track F working configuration; noncanon; production geometry unchanged',
                sources=dict(issa=f'claude/cloud/ship-systems-architecture {REFS["issa"]} (WF-F1-C1.1, SSI-1.1, register v1.2)',
                             psa=f'claude/cloud/primary-structural-architecture {REFS["psa_phase3"]} (Phase II {REFS["psa_phase2"]}, Phase III.0 WIP)',
                             production=f'main {REFS["main"]} (read only)'),
                ownership=SSI['ownership_rule'], coordinate_system=SSI['shared']['coordinate_system'],
                dimensions=dict(ship_length_m=T['ship_length_m'], farm_x=T['farm_x'], brow_x=T['brow_x'], body_radius_m=6.5, rail_radius_m=5.0,
                                radiator_envelope=SSI['shared']['dimensions']['radiator_envelope'], ring_radius_m=30.0, brow_radius_m=45.0),
-               structural_topology=topology(), structural_materials=materials(),
+               structural_topology=topo or topology(), structural_materials=mats or materials(),
                propellant=dict(species_t=T['mission_t'], mission_t=T['propellant_t'], loaded_t=T['loaded_t'], carried_t=T['carried_t'], allowances=T['allowances'],
                                fill=T['fill'], usable_m3=T['usable_m3'], capacity_m3=T['capacity_m3']),
                tanks=dict(arrangement='T-A (13 vessels, stretched forward farm)', added_length_m=T['added_length_m'],
@@ -178,7 +181,13 @@ def main():
                mass=dict(departure_t=Cc['L']['departure_t'], ledger_total_t=total, by_category_t=by_cat, duplicates=dup))
     out = dict(config=cfg, starting_points=starts, ledger=dict(rows=rows, by_category_t=by_cat, total_t=total, duplicates=dup, overlap_checks=overlap,
                                                                  check=f'ledger total {total:,.1f} t vs coupled departure {Cc["L"]["departure_t"]:,.1f} t'),
-               history=dict(S_ISSA=A['history'], S_COMB=Cc['history']))
+               history=dict(S_ISSA=A['history'], S_COMB=Cc['history']), point=Cc)
+    return cfg, out
+
+
+def main():
+    cfg, out = build(); starts = out['starting_points']; total = out['ledger']['total_t']; dup = out['ledger']['duplicates']
+    by_cat = out['ledger']['by_category_t']; Cc = out.pop('point')
     R.mkdir(parents=True, exist_ok=True)
     (R/'wsi_config.json').write_text(json.dumps(cfg, indent=1, default=float))
     (R/'wsi_cp1.json').write_text(json.dumps(out, indent=1, default=float))

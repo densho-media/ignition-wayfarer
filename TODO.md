@@ -392,10 +392,10 @@ packet (Q_src, T_src; H2 mdot, p, T, phase, enthalpy in/out; field/plume/dose ke
   WF-F0-P6.0, WF-F1-P6.0 (F1 = Track F reference with FT-03 1500 K), technology register `data/technology_register.toml`, Phase V
   reconciliation C6-01..09, direct conversion ledger (FT-04 conditional), ECLSS 7 units, OpenMC Track R step. Owner: DR6-01..06. Then the
   3D Systems Integration brief (2026-11-28 07:03Z) on the same branch.
-- [ ] **WSI Phase I — joint ISSA–PSA integration (Track F1), owner review.** Branch `claude/cloud/wayfarer-systems-integration`,
-  `work/wayfarer-systems-integration/` (NOTES run order). Joint config WSI-0.1, combined point 13,212 t / 338.3 m; with nozzle-pickup thrust the bypass HM
-  closure (PSA lead dd6b3dd) reaches lambda 1.99 and f1 0.098 Hz, 13,642 t reconverged; open: re-size at the new point, TVC robustness (Phase IV); C-01 store, C-11 He-3 ullage, C-14 LOW growth proposed;
-  owner WSI-D1..D8 open; register FT-10 sensitivity only. No squash, production, canon or Drive change.
+- [ ] **WSI Phase I closeout — WSI-1.0 for owner review (brief 2026-12-02).** Branch `claude/cloud/wayfarer-systems-integration`,
+  `work/wayfarer-systems-integration/` (NOTES run order and "Closeout"). D1-D8 implemented; converged 13,855 t / 341.8 m, structure 1,384 t,
+  lambda 2.10, f1 0.095 Hz, all member clearances clear. Open: owner WSI-D9 (WARM 489 K vs FT-09 451 K), WSI-P08/P10 GNC, WSI-P09 He-3 EOS,
+  C-01 transient, RAD-R. Next after review: promotion into data/ and the generators. No squash, production, canon or Drive change.
 - [ ] **ISSA Phase V — owner review (2026-11-27).** Thermal network and convergence on the ISSA page (`work/ship-systems-architecture/`,
   NOTES "Phase V"): config N2-R4a-P5.0, corrections C5-01..10, H6 network (walls dominate; material is the lever), R5-A 750 K
   cross-strapped L2, 3-D OpenMC (frame verified; scatter ~19 % of bare tank heating), coupled mass via `operating_point.mission(extra_end_kg)`,

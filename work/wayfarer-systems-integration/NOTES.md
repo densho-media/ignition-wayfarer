@@ -3,7 +3,7 @@
 | Field | Value |
 | --- | --- |
 | Kind | integration study (work in progress) |
-| Status | ACTIVE — CP1 shared foundation |
+| Status | ACTIVE — WSI-1.0 closeout, owner review (owner brief 2026-12-02 15:31Z) |
 | Question | Does one coupled ISSA + PSA spacecraft (Track F1) converge, and which structure and propellant layout close it? |
 | Model base | ISSA WF-F1-C1.1 (8b30b71, SSI-1.1, register v1.2) + PSA Phase II c3138d8 / Phase III.0 1beb693; main 11f1e94 read only |
 | Owner questions | collected in CP4 |
@@ -17,6 +17,16 @@ are merged here. No other session edits shared geometry, configuration or mass.
 
 ## Run order
     python3 work/wayfarer-systems-integration/wsi/foundation.py     # CP1: wsi_config.json (WSI-0.1), wsi_cp1.json
+Closeout (WSI-1.0; the PSA closure runs land in work/primary-structural-architecture/results/p3_closure/WSI10*.json):
+    python3 work/wayfarer-systems-integration/wsi/reproduce.py                  # the 2bc640a lead rebuilt (exact)
+    python3 work/wayfarer-systems-integration/wsi/final.py [start.json] [prefix]  # coupled resize -> results/final/final_loop.json, final_point.json
+    python3 work/wayfarer-systems-integration/wsi/members.py --final <tag> wsi_members_final.json   # bypass members + checks
+    python3 work/wayfarer-systems-integration/wsi/dynamics.py <tag>             # WSI-P08 / I-08 / spin scan -> results/final/dynamics.json
+    python3 work/wayfarer-systems-integration/wsi/systems.py; he3.py; profiles.py   # D7/D8, D6, D4 at the final point
+    python3 work/wayfarer-systems-integration/wsi/closeout.py                   # WSI-1.0 wsi_config.json, wsi_cp1.json, wsi_closeout.json
+    /snap/bin/blender -b assets/wayfarer/WF_WAYFARER_001.blend --python work/wayfarer-systems-integration/wsi/make_review_wsi.py -- --render
+    python3 work/wayfarer-systems-integration/wsi/build_page.py                 # wsi.html (closeout section first) + wsi_register.json
+Final tag WSI10J_it1 (loops: WSI10 from the lead, WSI10F + D6-D8 rows, WSI10G deck clear of the ring sweep, WSI10H MRU lane caps, WSI10J to 2 t).
 
 ## CP1 — shared foundation
 - Config WSI-0.1 holds every §5 category once: coordinates, dimensions, topology (PSA H hub, 6 paired rails), materials, propellant
@@ -65,3 +75,20 @@ are merged here. No other session edits shared geometry, configuration or mass.
   a re-size at the new point, and TVC robustness (unstable with an aft IMU, 3x delay or damping 0.002).
 - PSA lead D_byp_ring_HM_lead (dd6b3dd) closes the end fitting: 1,283.0 t FE, lambda >= 1.99, f1 >= 0.098 Hz, and no member is strength-short.
   The reconverged point is 13,642 t / 340.7 m. Still open: one re-size at the new point, and TVC robustness (notch or node IMU in Phase IV).
+
+## Closeout — WSI-1.0 (owner brief 2026-12-02 15:31Z)
+Owner decisions D1 (bypass TD-F), D2 (CFRP-HM / Al-Li / Ti), D3 (T-A, T-B alternative, G negative), D4 (0.016 c maximum), D5 (stiffness), D6
+(conditional He-3 H1), D7 (dedicated store) and D8 (LOW growth) are implemented. WSI-0.1 is kept in results/history/.
+- Reproduction: the 2bc640a lead D_byp_ring_HM_lead rebuilds exactly (1,283.03 t, lambda 1.99/2.04/2.15, f1 0.098/0.125/0.145 Hz).
+- Converged point WSI10J_it1: departure 13,855 t, 341.8 m, installed structure 1,384 t (FE 1,336.5 t), dry 4,926 t, propellant 8,754 t usable
+  / 8,929 t loaded, min lambda 2.10, f1 0.095 Hz at departure (governs), max utilisation 0.99, radial deflection 34 mm. Last change +1.8 t.
+- Two member clashes found and fixed in the loop: the TD-D aft deck layer reached 0.42 m into the ring sweep (moved 0.65 m forward), and
+  diag:14 / collar:14 reached 0.10 m into the MRU yard lane (constant-area radius caps on 14 groups). Together they cost about 47 t of
+  structure and 180 t of departure, and f1 governs again.
+- He-3 (D6): the +0.3 K band of the earlier H1 is invalid near the critical point (39 % / 28 % expansion); band cut to +-0.15 K, 8 % ullage
+  holds; reference EOS check WSI-P09 open (no EOS library in the container).
+- Store (D7): 2.96 t (pulse C-rate governs), 120 MJ usable, 7.4 MW; defense buffer untouched; C-01 transient open.
+- LOW (D8): one-loop-lost growth is 1,161 m2 of faces (580 m2 planform; the 351 m2 start was planform at the ideal flux), placed by moving the
+  LOW/WARM boundary 6.3 m aft; WARM rises to 489 K, above FT-09 451 K: owner decision WSI-D9 (register FT-09 proposed_revision, not adopted).
+- Open after the closeout: WSI-D9, WSI-P08/P10 (GNC hardware, 2x ring-spin crossing), WSI-P09 (He-3 EOS), C-01 transient, RAD-R.
+- Next task after owner review: promotion into data/ and the generators (production readiness list in wsi_closeout / the page).
