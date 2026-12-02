@@ -326,7 +326,39 @@ def sims_cards(prefix):
     return f'<ul class="wos-cards">{cards}</ul>'
 
 
-def bar(prefix, module, st, local=False, sub=None):
+# The journey (TODO FX-E1): one guided path through existing pages, from the fusion burn to first ignition. It is a guidance strip
+# under the section row (docs/WOS.md section 6), never a navigation of its own: every step is a page of the Simulations module.
+JOURNEY = [
+    ('engineering/fusion-ignition/', 'Fusion', 'how a fusion burn becomes thrust'),
+    ('engineering/fusion/', 'The engine', 'where the energy of the burn goes'),
+    ('engineering/build/', 'The ship', 'how Wayfarer is put together around the engine'),
+    ('engineering/burn/', 'The Burn', 'feel a hard burn, then change the body'),
+    ('engineering/human-g/', 'Human limits', 'the whole envelope, and the ship flown against it'),
+    ('engineering/ignition/', 'Ignition', 'what breaks when the drive is lit'),
+]
+
+
+def journey(prefix, rel):
+    """The journey strip of a page: its step, the step before and after, progress dots (wos.js remembers the visited steps)."""
+    here = rel[:-len('index.html')] if rel.endswith('index.html') else rel
+    n = len(JOURNEY)
+    if here == 'simulations/':
+        return (f'<aside class="wos-guide wos-journey" data-guide="journey" aria-label="Journey"><p><b>New here?</b> Follow the journey: '
+                f'{n} steps from the fusion burn to first ignition. <a class="jn" href="{prefix}{JOURNEY[0][0]}">Start with {esc(JOURNEY[0][1])} {icon("arrow")}</a></p>'
+                '<button type="button" class="secondary" data-wos-dismiss>Hide</button></aside>')
+    i = next((k for k, x in enumerate(JOURNEY) if x[0] == here), None)
+    if i is None:
+        return ''
+    dots = ''.join(f'<i data-j="{k}"{" class=cur" if k == i else ""}></i>' for k in range(n))
+    prev = f'<a class="jp" href="{prefix}{JOURNEY[i - 1][0]}" aria-label="Previous step: {esc(JOURNEY[i - 1][1])}">{icon("arrow")}</a> ' if i else ''
+    nxt = (f'<a class="jn" href="{prefix}{JOURNEY[i + 1][0]}">Next: {esc(JOURNEY[i + 1][1])} {icon("arrow")}</a>' if i + 1 < n
+           else f'<a class="jn" href="{prefix}simulations/">End of the journey: all simulations {icon("arrow")}</a>')
+    return (f'<aside class="wos-guide wos-journey" data-guide="journey" data-step="{i}" aria-label="Journey"><p>{prev}<b>Journey {i + 1} of {n}</b> '
+            f'<span class="dots" aria-hidden="true">{dots}</span> <span class="jl">{esc(JOURNEY[i][1])}: {esc(JOURNEY[i][2])}.</span> {nxt}</p>'
+            '<button type="button" class="secondary" data-wos-dismiss>Hide</button></aside>')
+
+
+def bar(prefix, module, st, local=False, sub=None, rel=''):
     """The ship line (vessel mark, modules, ship state, help) and the module's section row."""
     it = st['items']
     nav = []
@@ -374,7 +406,7 @@ def bar(prefix, module, st, local=False, sub=None):
             f'<details class="wos-state"><summary aria-label="Ship state and advisories" title="Ship state and advisories">{chips}</summary>'
             f'<div class="wos-sheet" role="group" aria-label="Ship state">{detail}</div></details>'
             f'<details class="wos-util"><summary aria-label="Help and system" title="Help and system">{icon("help")}</summary>{help_sheet}</details>'
-            f'</header>{subnav}')
+            f'</header>{subnav}{journey(prefix, rel)}')
 
 
 def bake(site, st, skip=('play/',)):
@@ -392,7 +424,7 @@ def bake(site, st, skip=('play/',)):
         module = module_for(rel)
         sub = sub_for(module, rel)
         local = '<!--wos:state-->' in text
-        out = MARK.sub(lambda m: {'bar': lambda: bar(prefix, module, st, local, sub), 'state': lambda: state_table(st),
+        out = MARK.sub(lambda m: {'bar': lambda: bar(prefix, module, st, local, sub, rel), 'state': lambda: state_table(st),
                                   'advisories': lambda: advisories_list(st, prefix), 'facts': lambda: facts(st, prefix),
                                   'sims': lambda: sims_cards(prefix), 'thumb': lambda: _thumb_mark(prefix, m.group(2))}[m.group(1)](), text)
         if out.count('class="wos-bar"') != 1:

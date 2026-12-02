@@ -230,8 +230,9 @@ Two layers on one model: an **experience layer** for visitors and an **engineeri
 - [ ] **FX-E3 Coupled flight.** First version is live work in progress ("Fly the ship" tab: the manoeuvre's acceleration comes
       from the ship studies, the body responds). Next: propellant, heat and structure state in the 3D station; the research
       centrifuge (free load up to 24 G) clearly apart from what a Wayfarer configuration can fly.
-- [ ] **FX-E1 Journey spine.** Fusion → Fiji Drive → construction → human limits → Burn Stack → high-G flight → First Ignition
-      as one guided path through the existing pages, progress and scenario kept, free exploration always possible.
+- [ ] **FX-E1 Journey spine, remainder.** Built: the journey strip of the shell (`JOURNEY` in `tools/wos.py`, six steps from Fusion
+      to Ignition, visited steps kept per browser, start on the Simulations page). Open: a Fiji Drive step once it has a page, the
+      scenario carried from step to step (the body built in The Burn offered on Human limits), First Ignition as the last step (FX-E4).
 - [ ] **FX-E4 First Ignition.** Connect the journey to the Y155 narrative; mark history, training simulation, research
       demonstration and story scenario apart (Tale 13_FIRST_IGNITION).
 - [ ] **FX-E9 Visual system.** One visual language for mechanisms, engineering systems, anatomy, measured evidence, uncertainty
