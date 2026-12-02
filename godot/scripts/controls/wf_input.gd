@@ -11,6 +11,7 @@ extends Node
 const SCHEMA := 4                       # 2: ACI-10 scene actions and the [access] settings; 3: MOB-001 [touch] settings;
 										# 4: CTRL-001 [setup] confirmed (the essential actions the player chose) and shared bindings
 const PROFILE := "user://wayfarer_controls.cfg"
+const BROWSER_KEY := "wayfarer_controls"
 const PREFS := ["PERSONAL", "SUGGESTED", "EXPERIENCED"]
 const DEADZONE := 0.5
 const CAPTURE_AXIS := 0.6               # an analog stick counts as a capture only past this (drift filter)
@@ -1077,6 +1078,13 @@ func load_profile() -> void:
 	var cf := ConfigFile.new()
 	var exists := FileAccess.file_exists(profile_path)
 	var err := cf.load(profile_path) if exists else ERR_FILE_NOT_FOUND
+	var kept := browser_copy()                  # the newest save, even when the page closed before IndexedDB had it
+	if kept != "":
+		var cb := ConfigFile.new()
+		if cb.parse(kept) == OK and cb.has_section("bindings"):
+			cf = cb
+			exists = true
+			err = OK
 	had_profile = err == OK
 	profile_note = "" if had_profile else ("corrupt" if exists else "new")
 	if exists and not had_profile:
@@ -1207,12 +1215,30 @@ func save_profile() -> bool:
 	cf.set_value("touch", "controls", touch_controls)
 	cf.set_value("touch", "intro_done", touch_intro_done)
 	var ok := cf.save(profile_path) == OK
+	ok = keep_browser_copy(cf.encode_to_text()) or ok
 	if not ok and storage_ok and overlay != null:
 		overlay.toast("Your controls could not be saved here; they work for this visit. " + ("" if persistent() else storage_text()))
 	storage_ok = ok
 	had_profile = had_profile or ok
 	publish_state()
 	return ok
+
+## The same profile text in the page's localStorage, written in the same call as the save. Godot copies user:// to IndexedDB later
+## and asynchronously; a copy that had not finished when the page closed lost the last change (seen in the browser check as a rebind
+## that never reached storage). The synchronous copy is read first on the next visit. Only the standard profile, only in the browser.
+func _mirrors() -> bool:
+	return profile_path == PROFILE and OS.has_feature("web") and Engine.has_singleton("JavaScriptBridge")
+
+func keep_browser_copy(text: String) -> bool:
+	if not _mirrors():
+		return false
+	return JavaScriptBridge.eval("(()=>{try{localStorage.setItem('%s',%s);return 1}catch(e){return 0}})()" % [BROWSER_KEY, JSON.stringify(text)], true) == 1
+
+func browser_copy() -> String:
+	if not _mirrors():
+		return ""
+	var v = JavaScriptBridge.eval("(()=>{try{return localStorage.getItem('%s')||''}catch(e){return ''}})()" % BROWSER_KEY, true)
+	return String(v) if v != null else ""
 
 ## CTRL-001: the controls state for the page (window.wayfarerControls; the browser check reads it, nothing in the page acts on it).
 func publish_state() -> void:

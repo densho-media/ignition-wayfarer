@@ -1,0 +1,206 @@
+# Science Baseline / Fiction Delta register (AGENTS.md "Science Baseline and Fiction Delta"; Project FORTRESS, owner mandate 2026-12-02).
+# One row per claim. It links evidence, baseline, gap, delta, model, check and page; it holds no numbers of its own: `where` names the
+# single place a value lives (file:symbol), so nothing is maintained twice.
+#
+# kind      BASELINE (contemporary science, stands without IGNITION) | GAP (what the baseline cannot do, quantified in `where`) |
+#           DELTA (adopted fiction that closes a gap) | REQUIREMENT (what the ship or crew must do)
+# evidence  MEASURED (human or hardware experiment) | THEORY (established physics) | FITTED (model fitted to MEASURED) |
+#           ESTIMATE (engineering estimate beyond the data) | EXTRAPOLATION | SPECULATIVE (fiction with a named real analogue) |
+#           CANON (IGNITION lore, with its workbook range)
+# maturity  M0 named | M1 mechanism stated | M2 modelled | M3 modelled and checked against its baseline | M4 built into the ship or experience
+# status    PROPOSED (this program's decision, not yet in the Drive owner workbook) | CANON | SUPERSEDED
+
+[[row]]
+id = "REQ-H1"
+kind = "REQUIREMENT"
+title = "Crew live and work through sustained 3 G burns and stay operational in 10 G emergencies"
+evidence = "CANON"
+source = "Owner mandate 2026-12-02 (starting targets); Tale 04_TECH_LINEAGE row 9 LOCKED: crew exploit strong acceleration without inertia disappearing"
+where = "lab/studies/human-acceleration/model.py:TARGETS"
+status = "PROPOSED"
+
+[[row]]
+id = "SB-H1"
+kind = "BASELINE"
+title = "Blood column between heart and eye: rho g h per G, by posture"
+evidence = "THEORY"
+where = "lab/studies/human-acceleration/model.py:column_mmhg"
+check = "tests/test_model.py:test_column_is_rho_g_h"
+maturity = "M3"
+
+[[row]]
+id = "SB-H2"
+kind = "BASELINE"
+title = "Upright (+Gz) vision and consciousness limits, relaxed and with anti-G suit and straining"
+evidence = "FITTED"
+source = "Whinnery and Forster 2013; FAA/CAMI tolerance table; 9 Gz for 15 s centrifuge standard"
+where = "lab/studies/human-acceleration/model.py:BODY, EQUIPMENT, ANCHORS A1-A3"
+check = "tests/test_model.py:test_upright_relaxed, test_suit_and_straining_reach_9_gz"
+maturity = "M3"
+
+[[row]]
+id = "SB-H3"
+kind = "BASELINE"
+title = "Lying (+Gx) voluntary endurance from 1 min at 12 G to 24 h at 2 G; lung desaturation under chest load"
+evidence = "FITTED"
+source = "Pollock et al. 2021 (re-read); Chambers 1963, Bondurant 1958, Clarke 1959 (recalled, to re-read: TODO X, FX-H2)"
+where = "lab/studies/human-acceleration/model.py:CHANNELS.breath, ANCHORS A4-A10"
+check = "tests/test_model.py:test_lying_endpoints_follow_the_centrifuge_curve, test_saturation_at_6_gx"
+maturity = "M3"
+
+[[row]]
+id = "SB-H4"
+kind = "BASELINE"
+title = "Heart, vessels, organs and skin, skeleton, metabolism and brain under load for hours to days"
+evidence = "ESTIMATE"
+source = "No human exposure above 2 G beyond one day; scaled from endurance exercise, pressure injury and animal centrifuge work"
+where = "lab/studies/human-acceleration/model.py:CHANNELS (all but breath)"
+maturity = "M2"
+
+[[row]]
+id = "GAP-H1"
+kind = "GAP"
+title = "A natural human cannot live under 3 G: about 1.8 G for 7.55 days lying, 1.3 G upright; 10 G for a minute only on a couch"
+evidence = "EXTRAPOLATION"
+where = "lab/studies/human-acceleration/results/human_g.json:headline, duty"
+closes = ["REQ-H1"]
+closed_by = ["FD-B01", "FD-B02", "FD-B03", "FD-B04", "FD-B05", "FD-B06", "FD-B07"]
+
+[[row]]
+id = "FD-B01"
+kind = "DELTA"
+title = "Breath (Breath / Lung Mod): compartmented, separately perfused lung and a second diaphragm layer"
+evidence = "SPECULATIVE"
+canon = "Wild Zones 08_BURN_SOURCE_MAP A5:G5 (Arnhem, ~Y25, ESTABLISHED); mechanism is this program's"
+where = "lab/studies/human-acceleration/model.py:MODS.breath, deltas FD-B01"
+maturity = "M2"
+status = "PROPOSED"
+
+[[row]]
+id = "FD-B02"
+kind = "DELTA"
+title = "Burn Heart: pressure-adaptive ventricle, about twice natural pressure for minutes"
+evidence = "SPECULATIVE"
+canon = "Wild Zones 08_BURN_SOURCE_MAP A6:G6 (East Africa, ~Y35, ESTABLISHED)"
+where = "lab/studies/human-acceleration/model.py:MODS.heart, deltas FD-B02"
+needs = ["FD-B03"]
+maturity = "M2"
+status = "PROPOSED"
+
+[[row]]
+id = "FD-B03"
+kind = "DELTA"
+title = "Vascular Flow (Vascular Lattice / Flow): muscular vein lattice, sleeved capillaries, pressure-levelling neck network"
+evidence = "SPECULATIVE"
+canon = "Wild Zones 08_BURN_SOURCE_MAP A7:G7 (Azores, ~Y45, ESTABLISHED)"
+where = "lab/studies/human-acceleration/model.py:MODS.vascular"
+maturity = "M2"
+status = "PROPOSED"
+
+[[row]]
+id = "FD-B04"
+kind = "DELTA"
+title = "The Web: organ-suspending, load-spreading, energy-returning connective net; carries standing load (the stack has no muscle mod)"
+evidence = "SPECULATIVE"
+canon = "Wild Zones 08_BURN_SOURCE_MAP A8:G8 (Guiana, ~Y60, ESTABLISHED)"
+where = "lab/studies/human-acceleration/model.py:MODS.web"
+maturity = "M2"
+status = "PROPOSED"
+
+[[row]]
+id = "FD-B05"
+kind = "DELTA"
+title = "Bone (Bone Mod): fibre-wound dense bone, thicker discs, pressure-wet cartilage"
+evidence = "SPECULATIVE"
+canon = "Wild Zones 08_BURN_SOURCE_MAP A9:G9 (Gobi, ~Y75, ESTABLISHED)"
+where = "lab/studies/human-acceleration/model.py:MODS.bone, deltas FD-B05"
+needs = ["FD-B04"]
+maturity = "M2"
+status = "PROPOSED"
+
+[[row]]
+id = "FD-B06"
+kind = "DELTA"
+title = "Deep Blood (Blood / Metabolic Mod): tissue globins, buffering, commanded low-power rest"
+evidence = "SPECULATIVE"
+canon = "Wild Zones 08_BURN_SOURCE_MAP A10:G10 (Mariana, ~Y95, ESTABLISHED); 'Deep Blood' is a working short name"
+where = "lab/studies/human-acceleration/model.py:MODS.metabolic, deltas FD-B06"
+maturity = "M2"
+status = "PROPOSED"
+
+[[row]]
+id = "FD-B07"
+kind = "DELTA"
+title = "Neural Cradle: baffled brain cushion, self-regulating eye pressure, low-flow-tolerant neurons"
+evidence = "SPECULATIVE"
+canon = "Wild Zones 08_BURN_SOURCE_MAP A11:G11 (~Y120; source OPEN in canon)"
+where = "lab/studies/human-acceleration/model.py:MODS.neural"
+maturity = "M2"
+status = "PROPOSED"
+
+[[row]]
+id = "REQ-S1"
+kind = "REQUIREMENT"
+title = "Every burn station is a couch aligned with thrust: 10 G is flown lying down, because no heart pressure lifts blood 0.3 m at 10 G"
+evidence = "THEORY"
+where = "lab/studies/human-acceleration/model.py:deltas FD-B02"
+status = "PROPOSED"
+
+[[row]]
+id = "SB-S1"
+kind = "BASELINE"
+title = "The ship's five acceleration envelopes today: structure, drive power, heat rejection, crew and direction, never merged into one number"
+evidence = "CANON"
+where = "lab/studies/fortress-envelopes/results/envelopes.json:envelopes"
+status = "ADOPTED"
+
+[[row]]
+id = "GAP-S1"
+kind = "GAP"
+title = "3 G sustained at the canon exhaust velocity needs several times the jet power, the radiator capacity and the thrust-structure force; 10 G needs a structure the ship does not have"
+evidence = "THEORY"
+where = "lab/studies/fortress-envelopes/results/envelopes.json:gaps"
+status = "OPEN"
+
+[[row]]
+id = "FD-S1"
+kind = "DELTA"
+title = "Surge regime: the same jet power pushed into more reaction mass (thrust up, exhaust velocity down) for short high-G manoeuvres"
+evidence = "EXTRAPOLATION"
+maturity = "M2"
+where = "lab/studies/fortress-propulsion/NOTES.md:Decisions (model: lab/studies/fortress-envelopes/model.py:augmented)"
+status = "ADOPTED"
+
+[[row]]
+id = "SB-S2"
+kind = "BASELINE"
+title = "A 10 G primary structure needs no new material: with propellant on the thrust frame, a wide stiffened core and tension stays it costs about a tenth of the dry ship"
+evidence = "THEORY"
+where = "lab/studies/fortress-architecture/results/architecture.json:budget"
+status = "ADOPTED"
+
+[[row]]
+id = "REQ-S2"
+kind = "REQUIREMENT"
+title = "Fortress keel: proof loads axial, lateral for core and equipment, lateral for blades and rings; rings held by burn stays when locked; manoeuvres point first, then push"
+evidence = "THEORY"
+where = "lab/studies/fortress-architecture/NOTES.md:Decisions"
+status = "PROPOSED"
+
+[[row]]
+id = "REQ-S3"
+kind = "REQUIREMENT"
+title = "Acceleration doctrine: cruise for days at canon thrust, surge for up to an hour, emergency for a minute, structure proofed above all three"
+evidence = "THEORY"
+where = "lab/studies/fortress-propulsion/NOTES.md:Decisions"
+status = "ADOPTED"
+
+[[row]]
+id = "FD-S2"
+kind = "DELTA"
+title = "Sprint drive: several times the canon jet power and heat rejection, for multi-day high-G burns at the canon exhaust velocity"
+evidence = "SPECULATIVE"
+maturity = "M1"
+where = "lab/studies/fortress-propulsion/results/propulsion.json:sprint"
+status = "DECLARED, NOT ADOPTED"
+

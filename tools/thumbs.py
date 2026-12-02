@@ -5,7 +5,7 @@ needs neither Blender nor a browser; run this again when the ship or a simulatio
 
   python3 tools/thumbs.py render                     # Blender stills from the saved assets (existing preview scripts) -> runs/wos-thumbs
   python3 tools/thumbs.py capture runs/<site>        # headless Chrome frames of a built site (viewer, simulations, elevation)
-  python3 tools/thumbs.py pack                       # crop, resize and encode into web/thumbs/, with web/thumbs/thumbs.json
+  python3 tools/thumbs.py pack [--only <names>]      # crop, resize and encode into web/thumbs/, with web/thumbs/thumbs.json
 
 Each picture keeps its representation class (wos.THUMBS: model, simulation, schematic, illustrative), shown on its chip."""
 
@@ -42,6 +42,8 @@ PACK = {
     'exterior': ('hero/hero_brow.png', (100, 30, 900, 460), CARD, 'Blender: hero_preview.py brow, COAST (bow shield and forward structure)'),
     'sim-fusion-ignition': ('capture/sim-fusion-ignition.png', None, CARD, 'Chrome: engineering/fusion-ignition/?autostart, Thrust stage, stage'),
     'sim-dust': ('capture/sim-dust.png', None, CARD, 'Chrome: engineering/dust/#autostart, stage'),
+    'sim-human-g': ('capture/sim-human-g.png', None, CARD, 'Chrome: engineering/human-g/#stack, the envelope chart'),
+    'sim-burn': ('capture/sim-burn.png', None, CARD, 'Chrome: engineering/burn/, the chest at 6 G, side view'),
     'sim-fusion': ('capture/sim-fusion.png', None, CARD, 'Chrome: engineering/fusion/#budget, stage'),
     'sim-ignition': ('capture/sim-ignition.png', None, CARD, 'Chrome: engineering/ignition/#autostart, overload, stage'),
     'sim-build': ('../../web/engineering/build_preview.jpg', (0, 40, 443, 290), CARD, 'existing build_preview.jpg, left panel (Build sequence page)'),
@@ -104,6 +106,9 @@ def capture(site, chrome_bin, only=()):
         shot('sim-fusion-ignition', 'engineering/fusion-ignition/?autostart', 1600, 900, '!!(window.__fi && window.__fi.ready)',
              "document.getElementById('t-nozzle').click(); document.querySelectorAll('.fi-scale, .fi .hud').forEach(e => e.style.display = 'none')", '#fi .stage', 12)
         shot('sim-dust', 'engineering/dust/#autostart', 1600, 900, '!!(window.__dust && window.__dust.ready)', '', '#stage', 8)
+        shot('sim-human-g', 'engineering/human-g/#stack', 1600, 900, '!!(window.__humang && window.__humang.ready)', '', '#stage', 2)
+        shot('sim-burn', 'engineering/burn/', 1600, 900, '!!(window.__burn && window.__burn.ready)',
+             "window.__burn.toAnatomy(); window.__burn.ui.anat.load = 6; window.__burn.ui.anat.goal = undefined; document.querySelectorAll('.b-tag').forEach(e => e.style.display = 'none')", '#b-stage', 40)
         shot('sim-fusion', 'engineering/fusion/#budget', 1600, 900, '!!(window.__fusion && window.__fusion.ready)', '', '#stage', 4)
         shot('sim-ignition', 'engineering/ignition/#autostart', 1600, 900, '!!(window.__ign && window.__ign.ready)',
              'window.__ign.mode("overload"); window.__ign.seek(window.__ign.run.V + 3)', '#stage', 8)
@@ -112,12 +117,14 @@ def capture(site, chrome_bin, only=()):
     server.shutdown()
 
 
-def pack():
+def pack(only=()):
     from PIL import Image
     import wos
     OUT.mkdir(parents=True, exist_ok=True)
-    record = {}
+    record = json.loads((OUT / 'thumbs.json').read_text())['thumbs'] if only else {}     # --only: the other pictures stay as packed
     for name, (src, crop, sizes, method) in PACK.items():
+        if only and name not in only:
+            continue
         im = Image.open(SRC / src).convert('RGB')
         if crop:
             im = im.crop(crop)
@@ -153,9 +160,9 @@ def main():
     sub = ap.add_subparsers(dest='cmd', required=True)
     sub.add_parser('render')
     c = sub.add_parser('capture'); c.add_argument('site', type=Path); c.add_argument('--chrome', default=os.environ.get('CHROME', 'google-chrome')); c.add_argument('--only', nargs='*', default=())
-    sub.add_parser('pack')
+    k = sub.add_parser('pack'); k.add_argument('--only', nargs='*', default=())
     a = ap.parse_args()
-    {'render': render, 'pack': pack}.get(a.cmd, lambda: capture(a.site, a.chrome, a.only))()
+    {'render': render, 'pack': lambda: pack(a.only)}.get(a.cmd, lambda: capture(a.site, a.chrome, a.only))()
 
 
 if __name__ == '__main__':

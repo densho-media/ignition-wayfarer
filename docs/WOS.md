@@ -44,7 +44,7 @@ Primary navigation follows what a visitor wants to do, not how the files are org
 | --- | --- | --- | --- |
 | Overview | discover: what is this, what can I do | — | `/` |
 | Explore | explore the spacecraft | Ship 3D, Interior, Exterior | `viewer/`, `interior/`, `exterior/`, `play/` |
-| Simulations | run something and see what breaks | All, Fusion Ignition, Fusion engine, Ignition, Dust, Build sequence, Compare, Breakthrough Lab | `simulations/`, `engineering/fusion-ignition/`, `fusion/`, `ignition/`, `dust/`, `build/`, `compare/`, `breakthrough-lab/` |
+| Simulations | run something and see what breaks | All, Fusion Ignition, Fusion engine, Ignition, Dust, The Burn, Human limits, Build sequence, Compare, Breakthrough Lab | `simulations/`, `engineering/fusion-ignition/`, `fusion/`, `ignition/`, `dust/`, `human-g/`, `build/`, `compare/`, `breakthrough-lab/` |
 | Engineering | understand the design and its sources | Summary, Baseline, Weakest links, Ship evolution, Vertex drive, Open problems, Lab records | `engineering/` and its study pages, `studies/`, `variants/` |
 | Status | check the ship state, advisories and this release | Ship state, Advisories, System | `status/` |
 
@@ -69,7 +69,7 @@ Coarse pointers get 44 px targets in the shell on every profile. `body.wos[data-
 - `overview` (Overview, Simulations, Status): an identity band and card grids that use the width; the page scrolls; one column of
   horizontal cards on a terminal.
 - `launch` (Interior, Exterior): the picture, one line, a "Try this" strip, the start panel; Controls and About behind disclosures.
-- `sim` (Fusion Ignition, Ignition, Dust): on a workstation the width limit goes, the stage takes the remaining height and the side panel docks right;
+- `sim` (Fusion Ignition, Ignition, Dust, The Burn, Human limits): on a workstation the width limit goes, the stage takes the remaining height and the side panel docks right;
   on a terminal the stage is sticky (about 46 % of the height) and every control scrolls beneath it. No control is hidden at any size.
 - `record`: long reading pages keep a reading width and scroll.
 
@@ -124,6 +124,9 @@ technical user; nothing is gated by experience level.
   with "Got it" and come back from the `?` sheet; the 3D viewer shows its controls ("Drag to orbit · scroll to zoom · click a part", or
   the touch form) until the first touch. No wizard, modal tour or mandatory tutorial. An experience missing from a build says so on its
   card and its launch page.
+- **The journey** is the one guided path (`JOURNEY` in `tools/wos.py`): a one-line strip under the section row on each of its pages
+  with the step, the step before and after and the visited steps, closed with "Hide" like any guidance and never a second
+  navigation. A new step is an existing module page added to that list.
 - **Section row**: when tabs do not fit, the hidden side fades out and an arrow button scrolls the row (mouse users have no sideways
   wheel); the current tab is centred. Anchor jumps land below the sticky ship line and row (`scroll-padding`), and nothing in the
   workspace sits under the bottom bar or side rail on a terminal.

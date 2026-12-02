@@ -40,6 +40,9 @@
     if (guides[g.dataset.guide]) g.hidden = true;
     g.querySelector('[data-wos-dismiss]')?.addEventListener('click', () => { g.hidden = true; guides[g.dataset.guide] = 1; save(); });
   }
+  // The journey strip: the steps already visited in this browser are marked on its dots.
+  const jr = document.querySelector('.wos-journey[data-step]');
+  if (jr) { const seen = prefs.journey ||= {}; seen[jr.dataset.step] = 1; save(); for (const d of jr.querySelectorAll('[data-j]')) if (seen[d.dataset.j]) d.classList.add('seen'); }
   document.querySelector('[data-wos-reset-guides]')?.addEventListener('click', () => {
     prefs.guides = {}; save();
     for (const g of document.querySelectorAll('[data-guide]')) g.hidden = false;

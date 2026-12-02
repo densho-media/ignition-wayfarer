@@ -58,6 +58,9 @@ IDB_LINE = """new Promise(r => { const q = indexedDB.open('/userfs'); q.onerror 
     g.onsuccess = () => { const v = g.result; const t = v && v.contents ? new TextDecoder().decode(v.contents) : '';
       const m = t.match(/^{key}=[\\s\\S]*?\\]$/m); r(m ? m[0].slice(0, 300) : ''); }; g.onerror = () => r(''); } catch (e) { r(''); } }; })"""
 
+LS_LINE = """Promise.resolve((() => { let t = ''; try { t = localStorage.getItem('wayfarer_controls') || ''; } catch (e) { }
+  const m = t.match(/^{key}=[\\s\\S]*?\\]$/m); return m ? m[0].slice(0, 300) : ''; })())"""
+
 class Site(http.server.SimpleHTTPRequestHandler):
     extensions_map = {**http.server.SimpleHTTPRequestHandler.extensions_map,
                       '.js': 'text/javascript', '.wasm': 'application/wasm', '.glb': 'model/gltf-binary', '.json': 'application/json'}
@@ -1287,11 +1290,13 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                              bool(opened and picked and listening and changed and closed and moved_w), opened=opened, picked=picked, listening=listening,
                              changed=changed, closed=closed, walked=moved_w, state=page.js(CTL))
                 # The same browser profile after a reload: the choices are restored and no setup is asked again.
-                # Godot copies user:// to IndexedDB on its own schedule after a save (tens of seconds with software
-                # rendering on a CI runner); reload only once the stored profile holds W (KEY_W = 87), as a player would.
-                stored = page.wait(IDB_LINE.replace('{key}', 'player.move_forward') + ".then(l => /\"k\": 87,/.test(l.split('}')[0]))", 180)
-                record_check('controls: the changed key reaches the browser storage (IndexedDB)', bool(stored),
-                             line=page.js(IDB_LINE.replace('{key}', 'player.move_forward')))
+                # Every save also writes the profile into localStorage in the same call (wf_input.keep_browser_copy), so the change is
+                # stored the moment it is made. Godot's own copy of user:// to IndexedDB follows later and asynchronously; it is
+                # recorded here (it stalled in two CI runs) but the player's change no longer depends on it.
+                stored = page.wait(LS_LINE.replace('{key}', 'player.move_forward') + ".then(l => /\"k\": 87,/.test(l.split('}')[0]))", 20)
+                record_check('controls: the changed key is in the browser storage at once', bool(stored),
+                             line=page.js(LS_LINE.replace('{key}', 'player.move_forward')),
+                             indexeddb_line=page.js(IDB_LINE.replace('{key}', 'player.move_forward')))
                 mark_r = traffic.mark()
                 page.send('Page.reload', {})
                 reloaded = traffic.wait_console('WF_EXCURSION ready', mark_r, 300)
@@ -1462,6 +1467,65 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                     page.screenshot(out / 'phone_dust.png')
                 else:
                     record_check('dust: the 3D view starts', False)
+            # Engineering · Human limits, on the phone: the page model reproduces the study's hold check points
+            # (lab/studies/human-acceleration, written into human_g.json), the full stack lives through the 3 G burn, nothing overflows
+            if 'engineering/human-g/index.html' in release.get('files', {}):
+                page.send('Page.navigate', {'url': url + 'engineering/human-g/'})
+                if page.wait('!!(window.__humang && window.__humang.ready)', 120):
+                    mirror = page.js("(() => { const H = window.__humang; return H.data.checks.holds.map(c => { const r = H.hold(H.params(c.mods), c.g, "
+                                     "H.data.postures[c.posture].theta_deg); return [c.mods.length + ' mods ' + c.posture + ' ' + c.g + ' G', "
+                                     "r.cause === c.cause && Math.abs((r.conscious ?? 0) - (c.conscious ?? 0)) < 0.02]; }); })()")
+                    record_check('human limits: the page model reproduces the study check points', bool(mirror) and all(ok for _, ok in mirror), points=mirror)
+                    st = page.js("(() => { const H = window.__humang; H.setMode('live'); return {natural: H.duty([], 3, 10, 7.55).ends_day, "
+                                 "stack: H.duty(H.data.mod_order, 3, 10, 7.55).ends_day, overflow: document.documentElement.scrollWidth > innerWidth}; })()")
+                    record_check('human limits: a natural human does not live through the 3 G burn, the full Burn Stack does, no horizontal overflow',
+                                 st['natural'] is not None and st['stack'] is None and not st['overflow'], **st)
+                    # Fly the ship: the emergency profile of lab/studies/fortress-manoeuvre flown by the page model gives the study's crew outcome
+                    fl = page.js("(() => { const H = window.__humang, S = H.data.ship, c = S.check, r = c.ramp_s, l = c.lead_s, b = S.base_g; "
+                                 "const prof = [[0, b], [l, b], [l + r, c.g], [l + r + c.hold_s, c.g], [l + 2 * r + c.hold_s, b], [l + 2 * r + c.hold_s + 60, b]]; "
+                                 "return [['natural_couch', [], 'couch'], ['stack_couch', H.data.mod_order, 'couch'], ['natural_upright', [], 'upright']].map(([k, m, p]) => { "
+                                 "const x = H.runProfile(m, p, prof), y = c.profile[k]; return [k, Math.abs(x.min_capability - y.min_capability) < 0.03 && x.stays_conscious === y.stays_conscious]; }); })()")
+                    record_check('human limits: the emergency manoeuvre flown on the page gives the ship study\'s crew outcome', bool(fl) and all(ok for _, ok in fl), points=fl)
+                    page.screenshot(out / 'phone_human_g.png')
+                else:
+                    record_check('human limits: the page starts', False)
+            # Experience · The Burn: the chapter runs end to end on the phone (station, limit, anatomy, Breath Mod, second run), the
+            # Breath Mod moves the limit from breathing to another system, nothing overflows; screenshots are kept as visual evidence
+            if 'engineering/burn/index.html' in release.get('files', {}):
+                page.send('Page.navigate', {'url': url + 'engineering/burn/'})
+                if page.wait('!!(window.__burn && window.__burn.ready)', 120) and not page.js('window.__burn.failed || null'):
+                    page.js("window.__burn.startRun(false)"); time.sleep(6); page.screenshot(out / 'burn_1_station.png')
+                    page.js("window.__burn.skip()"); time.sleep(1); page.screenshot(out / 'burn_2_limit.png')
+                    page.js("window.__burn.toAnatomy(); window.__burn.ui.anat.goal = 6"); time.sleep(5); page.screenshot(out / 'burn_3_anatomy.png')
+                    page.js("document.querySelector('#a-views button[value=slice]').click()"); time.sleep(3); page.screenshot(out / 'burn_3b_slice.png')
+                    page.js("document.querySelector('#a-views button[value=side]').click()"); time.sleep(2)
+                    page.js("window.__burn.toDiscovery(); window.__burn.fit()"); time.sleep(3); page.screenshot(out / 'burn_4_breath_mod.png')
+                    page.js("window.__burn.startRun(true)"); time.sleep(2); page.js("window.__burn.skip()"); time.sleep(1); page.screenshot(out / 'burn_5_compare.png')
+                    st = page.js("(() => { const r = window.__burn.ui.results; return {natural_s: r.first && r.first.t, natural_why: r.first && r.first.why, "
+                                 "breath_s: r.second && r.second.t, breath_why: r.second && r.second.why, overflow: document.documentElement.scrollWidth > innerWidth}; })()")
+                    record_check('the burn: a natural human stops on breathing, the Breath Mod moves the limit to another system, no horizontal overflow',
+                                 bool(st) and st['natural_why'] == 'breath' and st['breath_why'] != 'breath' and st['breath_s'] > 3 * st['natural_s'] and not st['overflow'], **(st or {}))
+                    # chapter 2: sitting up at 4.5 G sight closes within seconds while the crew member stays conscious; the Burn Heart keeps it
+                    page.js("window.__burn.chapter('heart'); window.__burn.startRun(false)"); time.sleep(1); page.js("window.__burn.skip()"); time.sleep(1)
+                    page.js("window.__burn.toAnatomy(); window.__burn.ui.anat.goal = 4.5"); time.sleep(5); page.screenshot(out / 'burn_6_heart_column.png')
+                    page.js("window.__burn.toDiscovery(); window.__burn.fit()"); time.sleep(3); page.screenshot(out / 'burn_7_burn_heart.png')
+                    page.js("window.__burn.startRun(true)"); time.sleep(2); page.js("window.__burn.skip()"); time.sleep(1); page.screenshot(out / 'burn_8_heart_compare.png')
+                    h2 = page.js("(() => { const r = window.__burn.ui.results; return {first_s: r.first && r.first.t, first_vision: r.first && r.first.vision, second_s: r.second && r.second.t, "
+                                 "second_vision: r.second && r.second.vision, second_why: r.second && r.second.why, overflow: document.documentElement.scrollWidth > innerWidth}; })()")
+                    record_check('the burn, chapter 2: sitting up at 4.5 G sight closes within seconds, the Burn Heart keeps it, no horizontal overflow',
+                                 bool(h2) and h2['first_s'] < 30 and h2['first_vision'] < 0.5 and h2['second_vision'] > 0.9 and h2['second_s'] > 5 * h2['first_s'] and not h2['overflow'], **(h2 or {}))
+                    # chapters 3 to 7: the run before each Burnmod stops on the limit that Burnmod then moves (3 to 5 by their own body system)
+                    for ch, shot, own, gain in (('vascular', 'burn_9_vascular.png', True, 1.3), ('web', 'burn_10_web.png', True, 1.3), ('bone', 'burn_11_bone.png', True, 1.3),
+                                                ('metabolic', 'burn_12_deep_blood.png', False, 2.5), ('neural', 'burn_13_cradle.png', False, 5)):
+                        page.js(f"window.__burn.chapter('{ch}'); window.__burn.startRun(false)"); time.sleep(1); page.js("window.__burn.skip()"); time.sleep(1)
+                        page.js("window.__burn.toAnatomy(); window.__burn.toDiscovery(); window.__burn.fit()"); time.sleep(3); page.screenshot(out / shot)
+                        page.js("window.__burn.startRun(true)"); time.sleep(1); page.js("window.__burn.skip()"); time.sleep(1)
+                        hc = page.js("(() => { const r = window.__burn.ui.results; return {first_s: r.first && r.first.t, first_why: r.first && r.first.why, second_s: r.second && r.second.t, "
+                                     "second_why: r.second && r.second.why, overflow: document.documentElement.scrollWidth > innerWidth}; })()")
+                        record_check(f'the burn, chapter {ch}: the Burnmod moves the limit of the run before it, no horizontal overflow',
+                                     bool(hc) and (not own or (hc['first_why'] == ch and hc['second_why'] != ch)) and hc['second_s'] > gain * hc['first_s'] and not hc['overflow'], **(hc or {}))
+                else:
+                    record_check('the burn: the 3D chapter starts', False)
             # Engineering · Fusion engine, on the phone: the page ledger reproduces the study's check points
             # (lab/studies/selective-fusion, written into fusion.json), nothing overflows in the narrow budget view
             if 'engineering/fusion/index.html' in release.get('files', {}):

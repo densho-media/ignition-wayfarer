@@ -30,13 +30,15 @@ MODULES = [
              {'label': 'Interior', 'icon': 'interior', 'href': 'interior/', 'paths': ['interior/']},
              {'label': 'Exterior', 'icon': 'eva', 'href': 'exterior/', 'paths': ['exterior/']}]},
     {'id': 'sims', 'label': 'Simulations', 'icon': 'sim', 'key': 'm', 'href': 'simulations/', 'station': 'Simulation Workstation',
-     'paths': ['simulations/', 'engineering/fusion-ignition/', 'engineering/fusion/', 'engineering/ignition/', 'engineering/dust/', 'engineering/build/', 'engineering/compare/',
+     'paths': ['simulations/', 'engineering/fusion-ignition/', 'engineering/fusion/', 'engineering/ignition/', 'engineering/dust/', 'engineering/human-g/', 'engineering/burn/', 'engineering/build/', 'engineering/compare/',
                'engineering/breakthrough-lab/'],
      'sub': [{'label': 'All', 'href': 'simulations/', 'paths': ['simulations/']},
              {'label': 'Fusion Ignition', 'href': 'engineering/fusion-ignition/', 'paths': ['engineering/fusion-ignition/']},
              {'label': 'Fusion engine', 'href': 'engineering/fusion/', 'paths': ['engineering/fusion/']},
              {'label': 'Ignition', 'href': 'engineering/ignition/', 'paths': ['engineering/ignition/']},
              {'label': 'Dust', 'href': 'engineering/dust/', 'paths': ['engineering/dust/']},
+             {'label': 'The Burn', 'href': 'engineering/burn/', 'paths': ['engineering/burn/']},
+             {'label': 'Human limits', 'href': 'engineering/human-g/', 'paths': ['engineering/human-g/']},
              {'label': 'Build sequence', 'href': 'engineering/build/', 'paths': ['engineering/build/']},
              {'label': 'Compare', 'href': 'engineering/compare/', 'paths': ['engineering/compare/']},
              {'label': 'Breakthrough Lab', 'href': 'engineering/breakthrough-lab/', 'paths': ['engineering/breakthrough-lab/']}]},
@@ -66,6 +68,10 @@ SIMS = [
      'line': 'Switch the drive on and see what breaks first.', 'meta': 'Engine parts in 3D · about 0.4 MB'},
     {'href': 'engineering/dust/', 'thumb': 'sim-dust', 'title': 'Dust', 'icon': 'alert',
      'line': 'One grain of dust at 0.016 c, and the shield that has to stop it.', 'meta': 'Drawn live · no model download'},
+    {'href': 'engineering/burn/', 'thumb': 'sim-burn', 'title': 'The Burn', 'icon': 'habitat',
+     'line': 'Take a hard burn on a Wayfarer couch, look inside your chest, and fly it again with the first Burnmod.', 'meta': 'First person · 3D · sound optional'},
+    {'href': 'engineering/human-g/', 'thumb': 'sim-human-g', 'title': 'Human limits', 'icon': 'habitat',
+     'line': 'How much acceleration a body can take, and what the seven Burnmods change.', 'meta': 'Drawn live · no model download'},
     {'href': 'engineering/build/', 'thumb': 'sim-build', 'title': 'Build sequence', 'icon': 'ship',
      'line': 'How the ship would be assembled in orbit, step by step.', 'meta': 'Ship model in 3D'},
     {'href': 'engineering/compare/', 'thumb': 'sim-compare', 'title': 'Compare', 'icon': 'engineering',
@@ -258,6 +264,8 @@ THUMBS = {
     'sim-fusion': ('SIM', 'The Fusion engine explainer: the energy budget of a D-3He burn, from fusion power to thrust and heat'),
     'sim-ignition': ('SIM', 'The Ignition simulation: the engine cluster at the moment of overload'),
     'sim-dust': ('SIM', 'The Dust simulation: one grain hitting the shield layer at test speed and at cruise speed'),
+    'sim-burn': ('ILLUSTRATIVE', 'The Burn: a chest lying on a burn couch at 6 G in 3D, ribs, lungs with air and blood, heart and vessels'),
+    'sim-human-g': ('SIM', 'The Human limits chart: tolerable acceleration against duration for a natural human and the full Burn Stack'),
     'sim-build': ('MODEL', 'The Build sequence: the ship partly assembled'),
     'sim-compare': ('MODEL', 'The Compare view: the ship next to what one problem needs, at one scale'),
     'sim-lab': ('ILLUSTRATIVE', 'The Breakthrough Lab: assumed breakthroughs switched on against the design gaps'),
@@ -318,7 +326,39 @@ def sims_cards(prefix):
     return f'<ul class="wos-cards">{cards}</ul>'
 
 
-def bar(prefix, module, st, local=False, sub=None):
+# The journey (TODO FX-E1): one guided path through existing pages, from the fusion burn to first ignition. It is a guidance strip
+# under the section row (docs/WOS.md section 6), never a navigation of its own: every step is a page of the Simulations module.
+JOURNEY = [
+    ('engineering/fusion-ignition/', 'Fusion', 'how a fusion burn becomes thrust'),
+    ('engineering/fusion/', 'The engine', 'where the energy of the burn goes'),
+    ('engineering/build/', 'The ship', 'how Wayfarer is put together around the engine'),
+    ('engineering/burn/', 'The Burn', 'feel a hard burn, then change the body'),
+    ('engineering/human-g/', 'Human limits', 'the whole envelope, and the ship flown against it'),
+    ('engineering/ignition/', 'Ignition', 'what breaks when the drive is lit'),
+]
+
+
+def journey(prefix, rel):
+    """The journey strip of a page: its step, the step before and after, progress dots (wos.js remembers the visited steps)."""
+    here = rel[:-len('index.html')] if rel.endswith('index.html') else rel
+    n = len(JOURNEY)
+    if here == 'simulations/':
+        return (f'<aside class="wos-guide wos-journey" data-guide="journey" aria-label="Journey"><p><b>New here?</b> Follow the journey: '
+                f'{n} steps from the fusion burn to first ignition. <a class="jn" href="{prefix}{JOURNEY[0][0]}">Start with {esc(JOURNEY[0][1])} {icon("arrow")}</a></p>'
+                '<button type="button" class="secondary" data-wos-dismiss>Hide</button></aside>')
+    i = next((k for k, x in enumerate(JOURNEY) if x[0] == here), None)
+    if i is None:
+        return ''
+    dots = ''.join(f'<i data-j="{k}"{" class=cur" if k == i else ""}></i>' for k in range(n))
+    prev = f'<a class="jp" href="{prefix}{JOURNEY[i - 1][0]}" aria-label="Previous step: {esc(JOURNEY[i - 1][1])}">{icon("arrow")}</a> ' if i else ''
+    nxt = (f'<a class="jn" href="{prefix}{JOURNEY[i + 1][0]}">Next: {esc(JOURNEY[i + 1][1])} {icon("arrow")}</a>' if i + 1 < n
+           else f'<a class="jn" href="{prefix}simulations/">End of the journey: all simulations {icon("arrow")}</a>')
+    return (f'<aside class="wos-guide wos-journey" data-guide="journey" data-step="{i}" aria-label="Journey"><p>{prev}<b>Journey {i + 1} of {n}</b> '
+            f'<span class="dots" aria-hidden="true">{dots}</span> <span class="jl">{esc(JOURNEY[i][1])}: {esc(JOURNEY[i][2])}.</span> {nxt}</p>'
+            '<button type="button" class="secondary" data-wos-dismiss>Hide</button></aside>')
+
+
+def bar(prefix, module, st, local=False, sub=None, rel=''):
     """The ship line (vessel mark, modules, ship state, help) and the module's section row."""
     it = st['items']
     nav = []
@@ -366,7 +406,7 @@ def bar(prefix, module, st, local=False, sub=None):
             f'<details class="wos-state"><summary aria-label="Ship state and advisories" title="Ship state and advisories">{chips}</summary>'
             f'<div class="wos-sheet" role="group" aria-label="Ship state">{detail}</div></details>'
             f'<details class="wos-util"><summary aria-label="Help and system" title="Help and system">{icon("help")}</summary>{help_sheet}</details>'
-            f'</header>{subnav}')
+            f'</header>{subnav}{journey(prefix, rel)}')
 
 
 def bake(site, st, skip=('play/',)):
@@ -384,7 +424,7 @@ def bake(site, st, skip=('play/',)):
         module = module_for(rel)
         sub = sub_for(module, rel)
         local = '<!--wos:state-->' in text
-        out = MARK.sub(lambda m: {'bar': lambda: bar(prefix, module, st, local, sub), 'state': lambda: state_table(st),
+        out = MARK.sub(lambda m: {'bar': lambda: bar(prefix, module, st, local, sub, rel), 'state': lambda: state_table(st),
                                   'advisories': lambda: advisories_list(st, prefix), 'facts': lambda: facts(st, prefix),
                                   'sims': lambda: sims_cards(prefix), 'thumb': lambda: _thumb_mark(prefix, m.group(2))}[m.group(1)](), text)
         if out.count('class="wos-bar"') != 1:

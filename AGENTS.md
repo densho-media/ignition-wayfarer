@@ -20,7 +20,7 @@ Each purpose and development stage has one place. Add no top-level folder withou
 | `assets/` | the built `.blend` libraries of the approved ship (generated, not in Git) |
 | `tests/`, `tools/` | owner-number and invariant tests; the workflow commands |
 | `godot/`, `web/` | the walk and its runtime checks; the website (the WOS modules: Overview, Explore, Simulations, Engineering, Status) |
-| `references/` | the geometry baseline, `p1_*.json` reports the code writes, `evidence/` (kept study results); local-only captures and notes |
+| `references/` | the Science Baseline / Fiction Delta register (`fiction_deltas.toml`), the geometry baseline, `p1_*.json` reports the code writes, `evidence/` (kept study results); local-only captures and notes |
 | `runs/` | every run directory and `runs/renders/`; disposable, pruned per step 6 |
 | `lab/` | kept work that is not approved: `variants/` (alternative forms), `studies/` (numbers), `problems/` (engineering-problem maps); index in `lab/README.md` |
 | `work/<task>/` | the task in progress, one folder per task, named like its branch; on `main` only `README.md` |
@@ -359,6 +359,29 @@ The website is the ship's interface, not a site about the ship: one ship, one op
   96 kB raw, owner 2026-11-21) needs a measured investigation and a justification first.
 - **Owner-approved baseline (2026-11-21).** The navigation, hierarchy, Overview, mobile presentation and identity are approved: extend
   them, never redesign them. Remaining WOS work is tracked in TODO O.
+
+## Science Baseline and Fiction Delta
+
+Permanent method for every significant engineering question (owner mandate 2026-12-02, Project FORTRESS). IGNITION is hard science
+fiction: Wayfarer need not be buildable today, but it stays physically grounded and internally coherent.
+
+- **Two linked models.** The Science Baseline is what contemporary science and technology give (laws, experiments, materials,
+  physiology, justified extrapolation) and must stand without IGNITION lore. The Fiction Delta is the declared advance beyond it:
+  a mechanism, an operating envelope, what it needs, how it fails and what it costs.
+- **A negative result is a finding, not a stop.** When today's technology falls short: state the baseline, name the limiting
+  mechanism, quantify the gap, look for solutions, introduce the smallest scientifically motivated delta that closes it (calculated
+  where physics allows, never an arbitrary performance number), recalculate what depends on it, check consistency, continue.
+- **Physics stays.** No delta suspends conservation of energy, momentum or mass-energy, thermodynamics, relativity, inertia,
+  reaction mass, heat rejection, radiation, biological and material limits or light-speed communication. No inertial dampers,
+  reactionless drives or free artificial gravity. An approach that needs one is redesigned or rejected, not relabelled.
+- **Traceable.** `references/fiction_deltas.toml` links requirement, baseline, gap, delta, model, check and page, with an evidence
+  class (MEASURED, THEORY, FITTED, ESTIMATE, EXTRAPOLATION, SPECULATIVE, CANON) and a maturity (M0 to M4). It holds no numbers: each
+  row names the one place its values live. Public pages show the same classes; conditional fictional feasibility is never presented
+  as experimental validation, and a passing simulation is not evidence that a fictional technology can be built.
+- **Four verdicts, kept apart:** contemporary feasibility, conditional IGNITION feasibility, implementation validity (the model and
+  code do what they claim) and experiential validity (a visitor can understand the problem, the solution and the improvement).
+- Inside Project FORTRESS (TODO section X) ordinary scientific, engineering, creative and implementation decisions are made, recorded
+  and executed without an owner gate; reports are informational. Outside it the earlier approval rules stand.
 
 ## Incremental optimization
 

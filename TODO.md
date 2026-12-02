@@ -166,6 +166,103 @@ close-up, regression check, MODEL/TODO and Model Status update.
   flange per unit. Left: the ECLSS units' masses, volumes and powers beyond electrolysis; repair stations beyond the benches wait for G03's
   equipment release (no machine list is selected, so a station would be a guess).
 
+## X — Project FORTRESS: engineering the spacecraft and the human (owner mandate 2026-12-02)
+
+Fusion → Fiji Drive → spacecraft → human limits → Burn Stack → high-G flight → First Ignition, as one interactive journey:
+experience the problem, understand it, engineer the solution, experience the improvement. Method: AGENTS.md "Science Baseline and
+Fiction Delta"; register: `references/fiction_deltas.toml`. Decisions inside this program need no owner gate; milestone reports are
+informational. Done so far (not listed below): the human acceleration model and the Burn Stack (`lab/studies/human-acceleration`),
+the page Human limits (`engineering/human-g/`), the ship's five acceleration envelopes
+(`lab/studies/fortress-envelopes`: the ship, not the crew, is the first limit; 3 G needs 5.6 times the power and heat rejection),
+the 10 G load paths (`lab/studies/fortress-architecture`: the Fortress keel layout, about a tenth of the dry mass, no material delta),
+the three drive regimes (`lab/studies/fortress-propulsion`: cruise to 1.5 G, surge 3 G for an hour, emergency 10 G for a minute; 3 G for
+days stays the open delta FD-S2), manoeuvring (`lab/studies/fortress-manoeuvre`). Each package names what it depends on; independent ones may run in parallel.
+
+**H — the human**
+- [ ] **FX-H2 Source re-read.** Re-read Chambers 1963, Bondurant 1958 (WADC TR 58-156), Clarke 1959, Stapp and NASA-STD-3001 Vol. 2
+      against the originals (the cloud session can search but not open DTIC, NTRS, FAA or PMC; use the owner's machine or allow the
+      hosts), then set `checked` in `model.ANCHORS` and refit the breath channel if they differ.
+- [ ] **FX-H3 Beyond the median adult.** Onset rate and jerk, repeated exposure and recovery, individual spread, off-axis loads; the
+      six ESTIMATE channels each get a short evidence note or a sensitivity band on the chart.
+- [ ] **FX-H4 Burnmod depth.** One page section per Burnmod: natural failure, baseline science, mechanism, anatomy, envelope,
+      failure and degraded modes (`params(health=)` exists), maintenance, cost. Reconcile Neural Cradle's open Wild source.
+- [ ] **FX-H5 Canon write-back.** Burnmod mechanisms to Technology `30_BIOTECH_BIOMODS`, the crew acceleration envelope to S&E, the
+      Laisa-guided treatment to Tale. The Drive connector reports these workbooks as not editable from the cloud session: first try
+      the Sheets tools, otherwise leave exact rows for the owner (ship numbers: `lab/studies/fortress-envelopes`).
+- [ ] **FX-H6 Anatomy in 3D.** A licensed or generated anatomical model with the seven systems as layers (transparent body, organs
+      selectable, blood flow and breathing animated from the model state), replacing the 2D figure (needs FX-H4).
+
+**S — the ship (Fortress Principle: build for the maximum load first)**
+- [ ] **FX-S4b Mission consequences.** With the doctrine fixed (`lab/studies/fortress-manoeuvre`: point, then push; the emergency
+      side-step is 530 km in 150 s): arrival and departure operations near a station, abort and capture cases, surge reserve mass
+      (300 to 500 t) in the four-burn budget, braking and return margins.
+- [ ] **FX-S5 Geometry.** The chosen architecture as a `lab/variants/fortress` variant, then generators, couches and cutaways
+      through the normal pipeline. Layout and proof loads: `lab/studies/fortress-architecture/NOTES.md` (Fortress keel, burn stays,
+      10 m core radius or three outboard keels, propellant on the thrust frame). Still to size: dynamics and the thrust ramp, joints, slosh.
+
+**E — the experience** (owner continuation mandate 2026-12-02 11:24Z: the Human limits page is a research prototype; build an
+immersive, guided, cinematic experience on the same models. Principle: Experience → Understand → Engineer → Repeat → Improve.
+Two layers on one model: an **experience layer** for visitors and an **engineering layer** for inspection; both inside WOS.)
+- [ ] **FX-E0 Vertical slice, remaining polish.** The loop exists and is live as The Burn (`engineering/burn/`, chapter 1: the lung
+      and the Breath Mod): couch station, sensory layer, limit, 3D anatomy, discovery, fit, second run, comparison with the envelope.
+      Open: the station is generated geometry, not the Wayfarer interior assets; sound: accepted by the owner as good enough for now (2026-12-02); a recorded voice instead of the browser's speech; a human review on a real phone and desktop.
+- [ ] **FX-E2 First-person burn station.** three.js scene from the Wayfarer interior assets or a generated couch bay; the
+      acceleration vector, the body's orientation and the ship's response visible; engine sound only as structure-borne sound
+      (no sound through vacuum), vibration, no arbitrary camera motion.
+- [ ] **FX-E5 Sensory layer.** One reusable module driven by the model state: heartbeat and breathing (WebAudio, from heart
+      rate and breathing rate), greyout, tunnel vision, blur, blackout, motor and cognitive impairment of the controls, fatigue,
+      recovery. Each effect names its mechanism. Independent switches: sound, visual impairment, camera motion, reduced motion.
+      Essential controls stay outside the impairment. Simulated time shown apart from real time.
+- [ ] **FX-E6 Medical instrumentation.** Living instruments instead of number tiles (pulse trace tied to the audible beat,
+      breathing, pressure at heart and eye, perfusion, saturation, workloads, capability, fatigue). Physical measurements and
+      model indices labelled apart; the trace is synthetic and says so.
+- [ ] **FX-E7 Burn Cascade, remainder.** All seven chapters are built as data in `web/engineering/burn.js` (`CH`) with their
+      pictures in `anatomy.js`: Breath (6 G lying), Burn Heart (4.5 G sitting, sight), Vascular Flow (6 G lying), the Web (8 G lying),
+      Bone (4.5 G sitting), Deep Blood (12 G sitting, measured by time awake), Neural Cradle (10 G sitting, sight). Open: give the
+      blood cloud a clearer settled/leaked contrast, and a closing page that shows all seven on one body.
+- [ ] **FX-E8 Envelope 2.0.** Built on the Human limits chart: the crosshair (any load and duration answers can work / awake /
+      survives for the chosen body), the 5-95 % bars of the sensitivity study for the natural human and the full stack, and the
+      ship's doctrine as a staircase on the same axes, measured points that answer the pointer with their record and source
+      state, and each Burnmod alone against the stack (table). Still open from the signature chart: natural, natural with today's equipment, single Burnmods, partial, full and
+      degraded stacks, postures, duty cycles, repeated exposure, recovery, uncertainty bands; operational, consciousness, injury
+      and survival boundaries; measured points drawn by outcome with inspectable sources; each Burnmod's own gain against the
+      stack's; crosshair, comparison, animated transitions; the ship's cruise, surge and emergency regimes on the same axes.
+- [ ] **FX-E3 Coupled flight.** First version is live work in progress ("Fly the ship" tab: the manoeuvre's acceleration comes
+      from the ship studies, the body responds). The free load of "One burn" now says it is a research
+      load and where it stands against the doctrine. The Burn's station shows what each research load would ask of the ship (thrust
+      needed against the drive's, reaction mass burned) on the display, the tag and the comparison. Next: heat and structure state,
+      and a doctrine manoeuvre flown in the 3D station.
+- [ ] **FX-E1 Journey spine, remainder.** Built: the journey strip of the shell (`JOURNEY` in `tools/wos.py`, six steps from Fusion
+      to Ignition, visited steps kept per browser, start on the Simulations page). Open: a Fiji Drive step once it has a page, the
+      scenario carried from step to step (the body built in The Burn offered on Human limits), First Ignition as the last step (FX-E4).
+- [ ] **FX-E4 First Ignition.** Connect the journey to the Y155 narrative; mark history, training simulation, research
+      demonstration and story scenario apart (Tale 13_FIRST_IGNITION).
+- [ ] **FX-E9 Visual system.** One visual language for mechanisms, engineering systems, anatomy, measured evidence, uncertainty
+      and fiction (Art Style Bible, WEB_IDENTITY); desktop, mobile and low-power paths; assets loaded on demand.
+- [ ] **FX-V1 Experiential verification.** Acceptance scenarios in the browser check that record screenshots and a short
+      recording of the deployed experience as GitHub Actions artifacts (the cloud session cannot open github.io); review them by
+      eye. Six qualities: scientific, visual, interaction, educational, narrative, technical.
+- [ ] **FX-V2 Godot controls timing, remainder.** The profile is now also saved synchronously (localStorage), so a change no longer
+      depends on Godot's IndexedDB copy. Why that copy stalled for minutes in runs 340 and 383 is not known; the check records the
+      IndexedDB line beside the stored one. Read it over the next runs and close this once the pattern is clear.
+
+**M — model hardening (same mandate, section 10)**
+- [ ] **FX-M1 Evidence ledger.** Per source: original, abstract, secondary, search excerpt or awaiting verification; posture,
+      axis, onset, equipment, sample size, duration, endpoint; conflicting evidence. (Extends FX-H2; labels on the page already
+      say "search excerpt inspected", not "re-read".)
+- [ ] **FX-M2 Sensitivity, remainder.** Bands and the audit exist (`lab/studies/human-sensitivity`, shown on Human limits).
+      Open: alternative formulations of the clocks, and the bands drawn on the envelope chart (FX-E8).
+- [ ] **FX-M3 Operational capability.** Separate consciousness, operational capability, physical and cognitive performance,
+      injury accumulation, fatigue, sleep, recovery, maintenance and nutrition in the duty-cycle model; correct page claims.
+- [ ] **FX-M4 Numerical audit, remainder.** Done in `lab/studies/human-sensitivity`: time step, closed form against stepping,
+      flown profile, page model against reference. Open: time compression in the page runs, onset and jerk, changing orientation
+      in a run, repeated exposure, degraded Burnmods, simultaneous failures, interpolation at the grid edges.
+
+**S+ — ship, continued (section 11)**: reference configurations versioned and compared (main, ISSA 8b30b71, PSA dd6b3dd, WSI
+2bc640a, Fortress keel); proof and ultimate factors above the operating 10 G; compression, tension and hybrid layouts beyond the
+first-order study; surge nozzle feasibility, propellant, heat and duration limits (FD-S1 is adopted but not shown feasible);
+short-duration thermal storage; propellant management; equipment protection; crew restraints; habitat architecture.
+
 ## O — Wayfarer Operating System track (owner brief 2026-11-21)
 
 The website as the ship's interface: one ship, one operating system, multiple devices. Rules: AGENTS.md "Wayfarer Operating

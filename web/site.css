@@ -348,6 +348,17 @@ html.wos-focus .wos-subw { display: none; }
 .wos-guide > .wos-i { color: var(--info); }
 .wos-guide p { margin: 0; flex: 1 1 260px; }
 .wos-guide button { padding: 6px 12px; }
+.wos-journey { border-width: 0 0 1px; border-left: 3px solid var(--accent); border-radius: 0; padding: 4px 14px; font-size: 14px; flex: none; }
+.wos-journey button { padding: 3px 10px; font-size: 13px; }
+.wos-journey > p { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; }
+.wos-journey .dots { display: inline-flex; gap: 4px; }
+.wos-journey .dots i { width: 8px; height: 8px; border-radius: 50%; border: 1px solid var(--line-strong); }
+.wos-journey .dots i.seen { background: var(--muted); border-color: var(--muted); }
+.wos-journey .dots i.cur { background: var(--accent); border-color: var(--accent); }
+.wos-journey .jn { margin-left: auto; font-weight: 600; white-space: nowrap; }
+.wos-journey .jp .wos-i { transform: rotate(180deg); }
+.wos-journey .wos-i { width: 14px; height: 14px; vertical-align: -2px; }
+@media (max-width: 699px) { .wos-journey .jl, .wos-journey .dots { display: none; } .wos-journey button { padding: 4px 10px; } }
 
 /* Module pages (Overview, Simulations, Status): an OS workspace, full width, a reading width for prose only. */
 .wos-page, .wos-ov { display: flex; flex-direction: column; gap: 24px; padding: 20px max(16px, env(safe-area-inset-right, 0px)) 28px max(16px, env(safe-area-inset-left, 0px)); }
