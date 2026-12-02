@@ -173,7 +173,10 @@ experience the problem, understand it, engineer the solution, experience the imp
 Fiction Delta"; register: `references/fiction_deltas.toml`. Decisions inside this program need no owner gate; milestone reports are
 informational. Done so far (not listed below): the human acceleration model and the Burn Stack (`lab/studies/human-acceleration`),
 the page Human limits (`engineering/human-g/`), the ship's five acceleration envelopes
-(`lab/studies/fortress-envelopes`: the ship, not the crew, is the first limit; 3 G needs 5.6 times the power and heat rejection). Each package names what it depends on; independent ones may run in parallel.
+(`lab/studies/fortress-envelopes`: the ship, not the crew, is the first limit; 3 G needs 5.6 times the power and heat rejection),
+the 10 G load paths (`lab/studies/fortress-architecture`: the Fortress keel layout, about a tenth of the dry mass, no material delta),
+the three drive regimes (`lab/studies/fortress-propulsion`: cruise to 1.5 G, surge 3 G for an hour, emergency 10 G for a minute; 3 G for
+days stays the open delta FD-S2), manoeuvring (`lab/studies/fortress-manoeuvre`). Each package names what it depends on; independent ones may run in parallel.
 
 **H — the human**
 - [ ] **FX-H2 Source re-read.** Re-read Chambers 1963, Bondurant 1958 (WADC TR 58-156), Clarke 1959, Stapp and NASA-STD-3001 Vol. 2
@@ -190,16 +193,12 @@ the page Human limits (`engineering/human-g/`), the ship's five acceleration env
       selectable, blood flow and breathing animated from the model state), replacing the 2D figure (needs FX-H4).
 
 **S — the ship (Fortress Principle: build for the maximum load first)**
-- [ ] **FX-S2 High-G architecture study.** What a 3 G sustained / 10 G structural ship is from the load path down: compression
-      column versus tension (puller) layouts, tank and radiator loads, buckling, equipment mounts, rings stopped and locked,
-      couches aligned with thrust at every burn station (REQ-S1). Material gap as a calculated delta. Start from `lab/studies/fortress-envelopes`: 10 G axial is 14 times today's proven thrust-structure force, lateral cases are OPEN.
-- [ ] **FX-S3 Propulsion and thermal deltas.** Thrust-to-weight for 3 G at the reconverged mass: jet power, waste heat, radiator
-      area and the Fiji / Vertex deltas that would close them; reuse the Vertex negatives as the quantified gaps. Carry two regimes: cruise (canon exhaust velocity) and surge (FD-S1, same
-      jet power into more reaction mass).
-- [ ] **FX-S4 Manoeuvring and mission.** Attitude change versus velocity change at 0.016 c; emergency manoeuvres with mass, heat,
-      load direction and crew limits; acceleration profiles, burn times, braking and return (needs FX-S2, FX-S3).
+- [ ] **FX-S4b Mission consequences.** With the doctrine fixed (`lab/studies/fortress-manoeuvre`: point, then push; the emergency
+      side-step is 530 km in 150 s): arrival and departure operations near a station, abort and capture cases, surge reserve mass
+      (300 to 500 t) in the four-burn budget, braking and return margins.
 - [ ] **FX-S5 Geometry.** The chosen architecture as a `lab/variants/fortress` variant, then generators, couches and cutaways
-      through the normal pipeline (needs FX-S2).
+      through the normal pipeline. Layout and proof loads: `lab/studies/fortress-architecture/NOTES.md` (Fortress keel, burn stays,
+      10 m core radius or three outboard keels, propellant on the thrust frame). Still to size: dynamics and the thrust ramp, joints, slosh.
 
 **E — the experience**
 - [ ] **FX-E1 Journey spine.** One guided path through Fusion Engineering, the Fiji Drive, the ship, Human limits and the flight,

@@ -1,0 +1,735 @@
+{
+ "study": "fortress-architecture",
+ "version": 1,
+ "ship": {
+  "length_m": 289.5,
+  "departure_kg": 4300000.0,
+  "dry_kg": 1100000.0,
+  "ring_kg": 330000.0,
+  "ring_radius_m": 30.0,
+  "spokes": 6,
+  "spoke_depth_m": 1.5,
+  "blade_length_m": 182.1494,
+  "blade_span_m": 30.5,
+  "blades": 3,
+  "design_g": 1.5,
+  "mission_mass_ratio": 2.7162362581652943
+ },
+ "materials": {
+  "cfrp_ud": {
+   "name": "Carbon fibre, unidirectional (IM7 class)",
+   "rho": 1580,
+   "E": 165000000000.0,
+   "strength_t": 2700000000.0,
+   "strength_c": 1600000000.0,
+   "class": "MEASURED",
+   "checked": "recalled"
+  },
+  "cfrp_qi": {
+   "name": "Carbon fibre, quasi-isotropic laminate",
+   "rho": 1580,
+   "E": 60000000000.0,
+   "strength_t": 800000000.0,
+   "strength_c": 600000000.0,
+   "class": "MEASURED",
+   "checked": "recalled"
+  },
+  "ti64": {
+   "name": "Titanium Ti-6Al-4V",
+   "rho": 4430,
+   "E": 114000000000.0,
+   "strength_t": 880000000.0,
+   "strength_c": 880000000.0,
+   "class": "MEASURED",
+   "checked": "recalled"
+  },
+  "alli2195": {
+   "name": "Aluminium-lithium 2195",
+   "rho": 2700,
+   "E": 76000000000.0,
+   "strength_t": 500000000.0,
+   "strength_c": 500000000.0,
+   "class": "MEASURED",
+   "checked": "recalled"
+  }
+ },
+ "assume": {
+  "safety_factor": 1.5,
+  "shell_knockdown": 0.35,
+  "shell_classical": 0.605,
+  "spine_radius_m": 6.0,
+  "thrust_frame_m": 40.0,
+  "stay_angle_deg": 45.0,
+  "blade_areal_kg_m2": 10.0,
+  "blade_spar_depth_m": 0.5,
+  "tank_head_m": 40.0,
+  "spoke_chords": 2
+ },
+ "g_cases": [
+  1.5,
+  3.0,
+  5.0,
+  10.0
+ ],
+ "launch_anchors": [
+  {
+   "id": "L1",
+   "what": "Satellite primary structure, quasi-static design load on a medium launcher",
+   "g": "5 to 6 axial, about 2 lateral",
+   "class": "MEASURED",
+   "checked": "recalled"
+  },
+  {
+   "id": "L2",
+   "what": "Crewed capsule, nominal ascent and entry",
+   "g": "3 to 4.5",
+   "class": "MEASURED",
+   "checked": "recalled"
+  },
+  {
+   "id": "L3",
+   "what": "Crewed capsule, ballistic entry or launch abort",
+   "g": "8 to 15 for seconds",
+   "class": "MEASURED",
+   "checked": "recalled"
+  },
+  {
+   "id": "L4",
+   "what": "Equipment mounting brackets, typical unit design factors",
+   "g": "10 to 25",
+   "class": "MEASURED",
+   "checked": "recalled"
+  }
+ ],
+ "spine": {
+  "1.5": {
+   "t:cfrp_ud:stacked": {
+    "g": 1.5,
+    "material": "cfrp_ud",
+    "mode": "t",
+    "layout": "stacked",
+    "root_force_N": 16180972.5,
+    "root_wall_mm": 0.23845201457490958,
+    "mass_t": 1.7718614358958333,
+    "share_of_carried": 0.0016107831235416667
+   },
+   "t:cfrp_ud:uniform": {
+    "g": 1.5,
+    "material": "cfrp_ud",
+    "mode": "t",
+    "layout": "uniform",
+    "root_force_N": 63252892.5,
+    "root_wall_mm": 0.932130602429192,
+    "mass_t": 8.0368070995625,
+    "share_of_carried": 0.0018690249068750002
+   },
+   "c_stiffened:cfrp_qi:stacked": {
+    "g": 1.5,
+    "material": "cfrp_qi",
+    "mode": "c_stiffened",
+    "layout": "stacked",
+    "root_force_N": 16180972.5,
+    "root_wall_mm": 1.0730340655870931,
+    "mass_t": 7.973376461531251,
+    "share_of_carried": 0.0072485240559375
+   },
+   "c_stiffened:cfrp_qi:uniform": {
+    "g": 1.5,
+    "material": "cfrp_qi",
+    "mode": "c_stiffened",
+    "layout": "uniform",
+    "root_force_N": 63252892.5,
+    "root_wall_mm": 4.194587710931364,
+    "mass_t": 36.165631948031255,
+    "share_of_carried": 0.008410612080937501
+   },
+   "c_monocoque:cfrp_qi:stacked": {
+    "g": 1.5,
+    "material": "cfrp_qi",
+    "mode": "c_monocoque",
+    "layout": "stacked",
+    "root_force_N": 16180972.5,
+    "root_wall_mm": 17.436955955328852,
+    "mass_t": 172.75993837606535,
+    "share_of_carried": 0.1570544894327867
+   },
+   "c_monocoque:cfrp_qi:uniform": {
+    "g": 1.5,
+    "material": "cfrp_qi",
+    "mode": "c_monocoque",
+    "layout": "uniform",
+    "root_force_N": 63252892.5,
+    "root_wall_mm": 34.475339827565506,
+    "mass_t": 396.3318219730582,
+    "share_of_carried": 0.09217019115652517
+   },
+   "c_stiffened:ti64:stacked": {
+    "g": 1.5,
+    "material": "ti64",
+    "mode": "c_stiffened",
+    "layout": "stacked",
+    "root_force_N": 16180972.5,
+    "root_wall_mm": 0.7316141356275635,
+    "mass_t": 15.242545048007814,
+    "share_of_carried": 0.01385685913455256
+   },
+   "c_stiffened:ti64:uniform": {
+    "g": 1.5,
+    "material": "ti64",
+    "mode": "c_stiffened",
+    "layout": "uniform",
+    "root_force_N": 63252892.5,
+    "root_wall_mm": 2.859946166544112,
+    "mass_t": 69.13711861181463,
+    "share_of_carried": 0.01607839967716619
+   },
+   "c_monocoque:alli2195:stacked": {
+    "g": 1.5,
+    "material": "alli2195",
+    "mode": "c_monocoque",
+    "layout": "stacked",
+    "root_force_N": 16180972.5,
+    "root_wall_mm": 15.493141937510652,
+    "mass_t": 262.31223433930916,
+    "share_of_carried": 0.23846566758119014
+   },
+   "c_monocoque:alli2195:uniform": {
+    "g": 1.5,
+    "material": "alli2195",
+    "mode": "c_monocoque",
+    "layout": "uniform",
+    "root_force_N": 63252892.5,
+    "root_wall_mm": 30.63214328583265,
+    "mass_t": 601.7754274443847,
+    "share_of_carried": 0.1399477738242755
+   }
+  },
+  "3": {
+   "t:cfrp_ud:stacked": {
+    "g": 3.0,
+    "material": "cfrp_ud",
+    "mode": "t",
+    "layout": "stacked",
+    "root_force_N": 32361945.0,
+    "root_wall_mm": 0.47690402914981916,
+    "mass_t": 3.5437228717916667,
+    "share_of_carried": 0.0032215662470833333
+   },
+   "t:cfrp_ud:uniform": {
+    "g": 3.0,
+    "material": "cfrp_ud",
+    "mode": "t",
+    "layout": "uniform",
+    "root_force_N": 126505785.0,
+    "root_wall_mm": 1.864261204858384,
+    "mass_t": 16.073614199125,
+    "share_of_carried": 0.0037380498137500003
+   },
+   "c_stiffened:cfrp_qi:stacked": {
+    "g": 3.0,
+    "material": "cfrp_qi",
+    "mode": "c_stiffened",
+    "layout": "stacked",
+    "root_force_N": 32361945.0,
+    "root_wall_mm": 2.1460681311741863,
+    "mass_t": 15.946752923062501,
+    "share_of_carried": 0.014497048111875
+   },
+   "c_stiffened:cfrp_qi:uniform": {
+    "g": 3.0,
+    "material": "cfrp_qi",
+    "mode": "c_stiffened",
+    "layout": "uniform",
+    "root_force_N": 126505785.0,
+    "root_wall_mm": 8.389175421862728,
+    "mass_t": 72.33126389606251,
+    "share_of_carried": 0.016821224161875002
+   },
+   "c_monocoque:cfrp_qi:stacked": {
+    "g": 3.0,
+    "material": "cfrp_qi",
+    "mode": "c_monocoque",
+    "layout": "stacked",
+    "root_force_N": 32361945.0,
+    "root_wall_mm": 24.65957959852837,
+    "mass_t": 244.31944788617164,
+    "share_of_carried": 0.22210858898742875
+   },
+   "c_monocoque:cfrp_qi:uniform": {
+    "g": 3.0,
+    "material": "cfrp_qi",
+    "mode": "c_monocoque",
+    "layout": "uniform",
+    "root_force_N": 126505785.0,
+    "root_wall_mm": 48.75549315156446,
+    "mass_t": 560.4978378343378,
+    "share_of_carried": 0.13034833438007856
+   },
+   "c_stiffened:ti64:stacked": {
+    "g": 3.0,
+    "material": "ti64",
+    "mode": "c_stiffened",
+    "layout": "stacked",
+    "root_force_N": 32361945.0,
+    "root_wall_mm": 1.463228271255127,
+    "mass_t": 30.48509009601563,
+    "share_of_carried": 0.02771371826910512
+   },
+   "c_stiffened:ti64:uniform": {
+    "g": 3.0,
+    "material": "ti64",
+    "mode": "c_stiffened",
+    "layout": "uniform",
+    "root_force_N": 126505785.0,
+    "root_wall_mm": 5.719892333088224,
+    "mass_t": 138.27423722362926,
+    "share_of_carried": 0.03215679935433238
+   },
+   "c_monocoque:alli2195:stacked": {
+    "g": 3.0,
+    "material": "alli2195",
+    "mode": "c_monocoque",
+    "layout": "stacked",
+    "root_force_N": 32361945.0,
+    "root_wall_mm": 21.910611451798935,
+    "mass_t": 370.96551937903996,
+    "share_of_carried": 0.33724138125367265
+   },
+   "c_monocoque:alli2195:uniform": {
+    "g": 3.0,
+    "material": "alli2195",
+    "mode": "c_monocoque",
+    "layout": "uniform",
+    "root_force_N": 126505785.0,
+    "root_wall_mm": 43.32039247938048,
+    "mass_t": 851.0389709947154,
+    "share_of_carried": 0.1979160397662129
+   }
+  },
+  "5": {
+   "t:cfrp_ud:stacked": {
+    "g": 5.0,
+    "material": "cfrp_ud",
+    "mode": "t",
+    "layout": "stacked",
+    "root_force_N": 53936574.99999999,
+    "root_wall_mm": 0.7948400485830319,
+    "mass_t": 5.906204786319443,
+    "share_of_carried": 0.0053692770784722205
+   },
+   "t:cfrp_ud:uniform": {
+    "g": 5.0,
+    "material": "cfrp_ud",
+    "mode": "t",
+    "layout": "uniform",
+    "root_force_N": 210842974.99999997,
+    "root_wall_mm": 3.107102008097306,
+    "mass_t": 26.789356998541663,
+    "share_of_carried": 0.006230083022916665
+   },
+   "c_stiffened:cfrp_qi:stacked": {
+    "g": 5.0,
+    "material": "cfrp_qi",
+    "mode": "c_stiffened",
+    "layout": "stacked",
+    "root_force_N": 53936574.99999999,
+    "root_wall_mm": 3.5767802186236435,
+    "mass_t": 26.577921538437494,
+    "share_of_carried": 0.024161746853124996
+   },
+   "c_stiffened:cfrp_qi:uniform": {
+    "g": 5.0,
+    "material": "cfrp_qi",
+    "mode": "c_stiffened",
+    "layout": "uniform",
+    "root_force_N": 210842974.99999997,
+    "root_wall_mm": 13.981959036437878,
+    "mass_t": 120.55210649343748,
+    "share_of_carried": 0.028035373603124993
+   },
+   "c_monocoque:cfrp_qi:stacked": {
+    "g": 5.0,
+    "material": "cfrp_qi",
+    "mode": "c_monocoque",
+    "layout": "stacked",
+    "root_force_N": 53936574.99999999,
+    "root_wall_mm": 31.835380369858854,
+    "mass_t": 315.4150509392446,
+    "share_of_carried": 0.28674095539931327
+   },
+   "c_monocoque:cfrp_qi:uniform": {
+    "g": 5.0,
+    "material": "cfrp_qi",
+    "mode": "c_monocoque",
+    "layout": "uniform",
+    "root_force_N": 210842974.99999997,
+    "root_wall_mm": 62.943071004046296,
+    "mass_t": 723.5995971725529,
+    "share_of_carried": 0.1682789760866402
+   },
+   "c_stiffened:ti64:stacked": {
+    "g": 5.0,
+    "material": "ti64",
+    "mode": "c_stiffened",
+    "layout": "stacked",
+    "root_force_N": 53936574.99999999,
+    "root_wall_mm": 2.438713785425212,
+    "mass_t": 50.808483493359375,
+    "share_of_carried": 0.04618953044850852
+   },
+   "c_stiffened:ti64:uniform": {
+    "g": 5.0,
+    "material": "ti64",
+    "mode": "c_stiffened",
+    "layout": "uniform",
+    "root_force_N": 210842974.99999997,
+    "root_wall_mm": 9.533153888480374,
+    "mass_t": 230.4570620393821,
+    "share_of_carried": 0.05359466559055397
+   },
+   "c_monocoque:alli2195:stacked": {
+    "g": 5.0,
+    "material": "alli2195",
+    "mode": "c_monocoque",
+    "layout": "stacked",
+    "root_force_N": 53936574.99999999,
+    "root_wall_mm": 28.286477752679595,
+    "mass_t": 478.91442619073587,
+    "share_of_carried": 0.4353767510824872
+   },
+   "c_monocoque:alli2195:uniform": {
+    "g": 5.0,
+    "material": "alli2195",
+    "mode": "c_monocoque",
+    "layout": "uniform",
+    "root_force_N": 210842974.99999997,
+    "root_wall_mm": 55.92638620793654,
+    "mass_t": 1098.68658721201,
+    "share_of_carried": 0.2555085086539558
+   }
+  },
+  "10": {
+   "t:cfrp_ud:stacked": {
+    "g": 10.0,
+    "material": "cfrp_ud",
+    "mode": "t",
+    "layout": "stacked",
+    "root_force_N": 107873149.99999999,
+    "root_wall_mm": 1.5896800971660638,
+    "mass_t": 11.812409572638886,
+    "share_of_carried": 0.010738554156944441
+   },
+   "t:cfrp_ud:uniform": {
+    "g": 10.0,
+    "material": "cfrp_ud",
+    "mode": "t",
+    "layout": "uniform",
+    "root_force_N": 421685949.99999994,
+    "root_wall_mm": 6.214204016194612,
+    "mass_t": 53.57871399708333,
+    "share_of_carried": 0.01246016604583333
+   },
+   "c_stiffened:cfrp_qi:stacked": {
+    "g": 10.0,
+    "material": "cfrp_qi",
+    "mode": "c_stiffened",
+    "layout": "stacked",
+    "root_force_N": 107873149.99999999,
+    "root_wall_mm": 7.153560437247287,
+    "mass_t": 53.15584307687499,
+    "share_of_carried": 0.04832349370624999
+   },
+   "c_stiffened:cfrp_qi:uniform": {
+    "g": 10.0,
+    "material": "cfrp_qi",
+    "mode": "c_stiffened",
+    "layout": "uniform",
+    "root_force_N": 421685949.99999994,
+    "root_wall_mm": 27.963918072875757,
+    "mass_t": 241.10421298687496,
+    "share_of_carried": 0.056070747206249986
+   },
+   "c_monocoque:cfrp_qi:stacked": {
+    "g": 10.0,
+    "material": "cfrp_qi",
+    "mode": "c_monocoque",
+    "layout": "stacked",
+    "root_force_N": 107873149.99999999,
+    "root_wall_mm": 45.02202668236059,
+    "mass_t": 446.0642428148798,
+    "share_of_carried": 0.40551294801352705
+   },
+   "c_monocoque:cfrp_qi:uniform": {
+    "g": 10.0,
+    "material": "cfrp_qi",
+    "mode": "c_monocoque",
+    "layout": "uniform",
+    "root_force_N": 421685949.99999994,
+    "root_wall_mm": 89.01494467133497,
+    "mass_t": 1023.3243640491315,
+    "share_of_carried": 0.23798241024398406
+   },
+   "c_stiffened:ti64:stacked": {
+    "g": 10.0,
+    "material": "ti64",
+    "mode": "c_stiffened",
+    "layout": "stacked",
+    "root_force_N": 107873149.99999999,
+    "root_wall_mm": 4.877427570850424,
+    "mass_t": 101.61696698671875,
+    "share_of_carried": 0.09237906089701704
+   },
+   "c_stiffened:ti64:uniform": {
+    "g": 10.0,
+    "material": "ti64",
+    "mode": "c_stiffened",
+    "layout": "uniform",
+    "root_force_N": 421685949.99999994,
+    "root_wall_mm": 19.06630777696075,
+    "mass_t": 460.9141240787642,
+    "share_of_carried": 0.10718933118110795
+   },
+   "c_monocoque:alli2195:stacked": {
+    "g": 10.0,
+    "material": "alli2195",
+    "mode": "c_monocoque",
+    "layout": "stacked",
+    "root_force_N": 107873149.99999999,
+    "root_wall_mm": 40.00312046960431,
+    "mass_t": 677.2872767350676,
+    "share_of_carried": 0.6157157061227887
+   },
+   "c_monocoque:alli2195:uniform": {
+    "g": 10.0,
+    "material": "alli2195",
+    "mode": "c_monocoque",
+    "layout": "uniform",
+    "root_force_N": 421685949.99999994,
+    "root_wall_mm": 79.09185386977946,
+    "mass_t": 1553.777472432634,
+    "share_of_carried": 0.36134359824014745
+   }
+  }
+ },
+ "stability": {
+  "cfrp_qi:stacked": {
+   "material": "cfrp_qi",
+   "layout": "stacked",
+   "length_m": 249.5,
+   "radius_m": 10.289206583057974,
+   "radius_over_length": 0.041239304942116126
+  },
+  "cfrp_qi:uniform": {
+   "material": "cfrp_qi",
+   "layout": "uniform",
+   "length_m": 289.5,
+   "radius_m": 11.938778780742618,
+   "radius_over_length": 0.041239304942116126
+  },
+  "ti64:stacked": {
+   "material": "ti64",
+   "layout": "stacked",
+   "length_m": 249.5,
+   "radius_m": 9.040049267049724,
+   "radius_over_length": 0.036232662392984866
+  },
+  "ti64:uniform": {
+   "material": "ti64",
+   "layout": "uniform",
+   "length_m": 289.5,
+   "radius_m": 10.489355762769119,
+   "radius_over_length": 0.036232662392984866
+  }
+ },
+ "ring": {
+  "1.5": {
+   "g": 1.5,
+   "spoke_root_moment_MNm": 24.27145875,
+   "chord_force_MN": 16.1809725,
+   "bending_spokes_t": 15.33956193,
+   "stay_tension_MN": 1.1441675380943046,
+   "stays_t": 0.2556593655,
+   "spoke_compression_from_stay_MN": 0.8090486250000001,
+   "spine_axial_at_stay_anchor_MN": 4.85429175
+  },
+  "3": {
+   "g": 3.0,
+   "spoke_root_moment_MNm": 48.5429175,
+   "chord_force_MN": 32.361945,
+   "bending_spokes_t": 30.67912386,
+   "stay_tension_MN": 2.288335076188609,
+   "stays_t": 0.511318731,
+   "spoke_compression_from_stay_MN": 1.6180972500000002,
+   "spine_axial_at_stay_anchor_MN": 9.7085835
+  },
+  "5": {
+   "g": 5.0,
+   "spoke_root_moment_MNm": 80.90486249999998,
+   "chord_force_MN": 53.93657499999999,
+   "bending_spokes_t": 51.1318731,
+   "stay_tension_MN": 3.8138917936476804,
+   "stays_t": 0.8521978849999997,
+   "spoke_compression_from_stay_MN": 2.69682875,
+   "spine_axial_at_stay_anchor_MN": 16.180972499999996
+  },
+  "10": {
+   "g": 10.0,
+   "spoke_root_moment_MNm": 161.80972499999996,
+   "chord_force_MN": 107.87314999999998,
+   "bending_spokes_t": 102.2637462,
+   "stay_tension_MN": 7.627783587295361,
+   "stays_t": 1.7043957699999994,
+   "spoke_compression_from_stay_MN": 5.3936575,
+   "spine_axial_at_stay_anchor_MN": 32.36194499999999
+  }
+ },
+ "blades": {
+  "axial": {
+   "1.5": {
+    "g_axial": 1.5,
+    "g_lateral": 0.0,
+    "blade_t": 55.555567,
+    "root_shear_kN_m": 4.486542375,
+    "root_moment_kNm_m": 0.0,
+    "spar_areal_kg_m2": 0.0,
+    "spar_share_of_blade": 0.0
+   },
+   "3": {
+    "g_axial": 3.0,
+    "g_lateral": 0.0,
+    "blade_t": 55.555567,
+    "root_shear_kN_m": 8.97308475,
+    "root_moment_kNm_m": 0.0,
+    "spar_areal_kg_m2": 0.0,
+    "spar_share_of_blade": 0.0
+   },
+   "5": {
+    "g_axial": 5.0,
+    "g_lateral": 0.0,
+    "blade_t": 55.555567,
+    "root_shear_kN_m": 14.955141249999999,
+    "root_moment_kNm_m": 0.0,
+    "spar_areal_kg_m2": 0.0,
+    "spar_share_of_blade": 0.0
+   },
+   "10": {
+    "g_axial": 10.0,
+    "g_lateral": 0.0,
+    "blade_t": 55.555567,
+    "root_shear_kN_m": 29.910282499999997,
+    "root_moment_kNm_m": 0.0,
+    "spar_areal_kg_m2": 0.0,
+    "spar_share_of_blade": 0.0
+   }
+  },
+  "lateral": {
+   "0.05": {
+    "g_axial": 0.0,
+    "g_lateral": 0.05,
+    "blade_t": 55.555567,
+    "root_shear_kN_m": 0.0,
+    "root_moment_kNm_m": 2.280659040625,
+    "spar_areal_kg_m2": 0.02402294189458333,
+    "spar_share_of_blade": 0.002402294189458333
+   },
+   "0.1": {
+    "g_axial": 0.0,
+    "g_lateral": 0.1,
+    "blade_t": 55.555567,
+    "root_shear_kN_m": 0.0,
+    "root_moment_kNm_m": 4.56131808125,
+    "spar_areal_kg_m2": 0.04804588378916666,
+    "spar_share_of_blade": 0.004804588378916666
+   },
+   "0.5": {
+    "g_axial": 0.0,
+    "g_lateral": 0.5,
+    "blade_t": 55.555567,
+    "root_shear_kN_m": 0.0,
+    "root_moment_kNm_m": 22.80659040625,
+    "spar_areal_kg_m2": 0.2402294189458333,
+    "spar_share_of_blade": 0.02402294189458333
+   },
+   "1": {
+    "g_axial": 0.0,
+    "g_lateral": 1.0,
+    "blade_t": 55.555567,
+    "root_shear_kN_m": 0.0,
+    "root_moment_kNm_m": 45.6131808125,
+    "spar_areal_kg_m2": 0.4804588378916666,
+    "spar_share_of_blade": 0.04804588378916666
+   },
+   "3": {
+    "g_axial": 0.0,
+    "g_lateral": 3.0,
+    "blade_t": 55.555567,
+    "root_shear_kN_m": 0.0,
+    "root_moment_kNm_m": 136.8395424375,
+    "spar_areal_kg_m2": 1.4413765136749999,
+    "spar_share_of_blade": 0.14413765136749998
+   }
+  }
+ },
+ "tank": {
+  "1.5": {
+   "g": 1.5,
+   "head_m": 40.0,
+   "wall_over_propellant_bottom": 0.0034862640750000003,
+   "wall_over_propellant_mean": 0.0017431320375000002
+  },
+  "3": {
+   "g": 3.0,
+   "head_m": 40.0,
+   "wall_over_propellant_bottom": 0.006972528150000001,
+   "wall_over_propellant_mean": 0.0034862640750000003
+  },
+  "5": {
+   "g": 5.0,
+   "head_m": 40.0,
+   "wall_over_propellant_bottom": 0.01162088025,
+   "wall_over_propellant_mean": 0.005810440125
+  },
+  "10": {
+   "g": 10.0,
+   "head_m": 40.0,
+   "wall_over_propellant_bottom": 0.0232417605,
+   "wall_over_propellant_mean": 0.01162088025
+  }
+ },
+ "budget": {
+  "1.5": {
+   "low_t": 14.06271771253125,
+   "high_t": 214.59510727606536,
+   "low_share_of_dry": 0.012784288829573864,
+   "high_share_of_dry": 0.19508646116005943,
+   "departure_cost_low_t": 38.197663739120685,
+   "departure_cost_high_t": 582.8910112081197
+  },
+  "3": {
+   "low_t": 28.1254354250625,
+   "high_t": 327.9897856861717,
+   "low_share_of_dry": 0.025568577659147728,
+   "high_share_of_dry": 0.2981725324419742,
+   "departure_cost_low_t": 76.39532747824137,
+   "departure_cost_high_t": 890.8977481886437
+  },
+  "5": {
+   "low_t": 46.87572570843749,
+   "high_t": 454.86561393924467,
+   "low_share_of_dry": 0.04261429609857954,
+   "high_share_of_dry": 0.4135141944902224,
+   "departure_cost_low_t": 127.32554579706894,
+   "departure_cost_high_t": 1235.5224731743933
+  },
+  "10": {
+   "low_t": 93.75145141687499,
+   "high_t": 724.9653688148799,
+   "low_share_of_dry": 0.08522859219715909,
+   "high_share_of_dry": 0.6590594261953454,
+   "departure_cost_low_t": 254.65109159413788,
+   "departure_cost_high_t": 1969.177220689152
+  }
+ },
+ "departure_per_dry": 2.7162362581652943,
+ "inputs_hash": "a65c4972751cdb55"
+}

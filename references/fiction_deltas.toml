@@ -168,6 +168,39 @@ kind = "DELTA"
 title = "Surge regime: the same jet power pushed into more reaction mass (thrust up, exhaust velocity down) for short high-G manoeuvres"
 evidence = "EXTRAPOLATION"
 maturity = "M2"
-where = "lab/studies/fortress-envelopes/model.py:augmented"
+where = "lab/studies/fortress-propulsion/NOTES.md:Decisions (model: lab/studies/fortress-envelopes/model.py:augmented)"
+status = "ADOPTED"
+
+[[row]]
+id = "SB-S2"
+kind = "BASELINE"
+title = "A 10 G primary structure needs no new material: with propellant on the thrust frame, a wide stiffened core and tension stays it costs about a tenth of the dry ship"
+evidence = "THEORY"
+where = "lab/studies/fortress-architecture/results/architecture.json:budget"
+status = "ADOPTED"
+
+[[row]]
+id = "REQ-S2"
+kind = "REQUIREMENT"
+title = "Fortress keel: proof loads axial, lateral for core and equipment, lateral for blades and rings; rings held by burn stays when locked; manoeuvres point first, then push"
+evidence = "THEORY"
+where = "lab/studies/fortress-architecture/NOTES.md:Decisions"
 status = "PROPOSED"
+
+[[row]]
+id = "REQ-S3"
+kind = "REQUIREMENT"
+title = "Acceleration doctrine: cruise for days at canon thrust, surge for up to an hour, emergency for a minute, structure proofed above all three"
+evidence = "THEORY"
+where = "lab/studies/fortress-propulsion/NOTES.md:Decisions"
+status = "ADOPTED"
+
+[[row]]
+id = "FD-S2"
+kind = "DELTA"
+title = "Sprint drive: several times the canon jet power and heat rejection, for multi-day high-G burns at the canon exhaust velocity"
+evidence = "SPECULATIVE"
+maturity = "M1"
+where = "lab/studies/fortress-propulsion/results/propulsion.json:sprint"
+status = "DECLARED, NOT ADOPTED"
 
