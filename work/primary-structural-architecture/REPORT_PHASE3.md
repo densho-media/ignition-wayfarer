@@ -209,8 +209,7 @@ degraded cases first. Seraph cannot substitute for actuator authority or sensor 
 after the end-fitting pass (frame:14, guide and tie groups resized, −9.3 t net), λ 1.97 / 2.02 / 2.23 and f1 0.123 / 0.153 /
 0.172 Hz. That is **168 t lighter** than the lead and stiffer (f1 +23 %). It also removes the CFRP/Al CTE mismatch at the deck
 (SC-08) because deck and rails share CTE ~0. Cost: more imported carbon (Track R) and composite node fittings in the hot aft deck
-zone to qualify. It runs on the pre-fix mass placement envelope only through the end fitting; its return package and fail-safe set
-are Phase IV work. Recommended as the Phase IV lead candidate.
+zone to qualify. Its return package and fail-safe set are Phase IV work. Recommended as the Phase IV lead candidate.
 
 **Thermal deformation (lead):**
 
