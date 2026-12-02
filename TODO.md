@@ -219,10 +219,11 @@ Two layers on one model: an **experience layer** for visitors and an **engineeri
       model indices labelled apart; the trace is synthetic and says so.
 - [ ] **FX-E7 Burn Cascade, remainder.** All seven chapters are built as data in `web/engineering/burn.js` (`CH`) with their
       pictures in `anatomy.js`: Breath (6 G lying), Burn Heart (4.5 G sitting, sight), Vascular Flow (6 G lying), the Web (8 G lying),
-      Bone (4.5 G sitting), Deep Blood (12 G sitting, measured by time awake), Neural Cradle (10 G sitting, sight). Open: say where
-      the failure order differs from the canon discovery order (one line per chapter), place the abdominal organs under the lower
-      ribs, give the blood cloud a clearer settled/leaked contrast, and a closing page that shows all seven on one body.
-- [ ] **FX-E8 Envelope 2.0.** The signature chart: natural, natural with today's equipment, single Burnmods, partial, full and
+      Bone (4.5 G sitting), Deep Blood (12 G sitting, measured by time awake), Neural Cradle (10 G sitting, sight). Open: give the
+      blood cloud a clearer settled/leaked contrast, and a closing page that shows all seven on one body.
+- [ ] **FX-E8 Envelope 2.0.** Built on the Human limits chart: the crosshair (any load and duration answers can work / awake /
+      survives for the chosen body), the 5-95 % bars of the sensitivity study for the natural human and the full stack, and the
+      ship's doctrine as a staircase on the same axes. Still open from the signature chart: natural, natural with today's equipment, single Burnmods, partial, full and
       degraded stacks, postures, duty cycles, repeated exposure, recovery, uncertainty bands; operational, consciousness, injury
       and survival boundaries; measured points drawn by outcome with inspectable sources; each Burnmod's own gain against the
       stack's; crosshair, comparison, animated transitions; the ship's cruise, surge and emergency regimes on the same axes.

@@ -171,10 +171,10 @@ export function buildAnatomy(THREE, accentColor = '#8C83C5') {
   A.mm = { vascular: acc(), web: new THREE.LineBasicMaterial({ color: accentColor, transparent: true, opacity: 0, clippingPlanes: planes }), bone: acc(), metabolic: xray(accentColor, 0.1, 0.9, 1.2), neural: new THREE.LineBasicMaterial({ color: accentColor, transparent: true, opacity: 0, clippingPlanes: planes }), neuralSolid: acc() };
   A.organs = [];
   const organ = (color, c, r, anchors) => { const m = blob(26, (x, y, z) => [x * r[0], y * r[1] * (1 - 0.18 * x * x), z * r[2]], std(color, { roughness: 0.5, transparent: true, opacity: 0.9 })); m.position.set(...c); organs.add(m); A.organs.push({ m, c, r, anchors }); };
-  organ('#7C3A2C', [-0.068, 0.012, 0.012], [0.082, 0.052, 0.058], [[-0.13, 0.05, -0.04], [-0.02, -0.07, -0.03], [-0.14, -0.03, 0.02]]);       // liver
-  organ('#CF927E', [0.066, 0.004, 0.035], [0.05, 0.04, 0.055], [[0.02, 0.0, -0.04], [0.12, 0.03, -0.02]]);                                    // stomach
-  organ('#8B3636', [-0.058, -0.052, 0.1], [0.022, 0.02, 0.04], [[-0.02, -0.075, 0.08]]); organ('#8B3636', [0.058, -0.052, 0.09], [0.022, 0.02, 0.04], [[0.02, -0.075, 0.07]]);   // kidneys
-  organ('#DDAE98', [0.0, 0.012, 0.19], [0.118, 0.058, 0.1], [[0, -0.072, 0.12], [0, -0.072, 0.24], [-0.12, 0.0, 0.3], [0.12, 0.0, 0.3]]);     // gut
+  organ('#7C3A2C', [-0.068, 0.012, -0.058], [0.082, 0.052, 0.058], [[-0.13, 0.05, -0.11], [-0.02, -0.07, -0.1], [-0.14, -0.03, -0.05]]);       // liver
+  organ('#CF927E', [0.066, 0.004, -0.035], [0.05, 0.04, 0.055], [[0.02, 0.0, -0.11], [0.12, 0.03, -0.09]]);                                    // stomach
+  organ('#8B3636', [-0.058, -0.052, 0.03], [0.022, 0.02, 0.04], [[-0.02, -0.075, 0.01]]); organ('#8B3636', [0.058, -0.052, 0.02], [0.022, 0.02, 0.04], [[0.02, -0.075, 0.0]]);   // kidneys
+  organ('#DDAE98', [0.0, 0.012, 0.12], [0.118, 0.058, 0.1], [[0.0, -0.072, 0.05], [0.0, -0.072, 0.17], [-0.12, 0.0, 0.23], [0.12, 0.0, 0.23]]);     // gut
   // The Web: slings from every organ to the skeleton, and a net round the gut
   const sl = []; for (const o of A.organs) for (const a of o.anchors) for (const k of [-1, 0, 1]) sl.push(a[0], a[1], a[2], k * 0.5 * o.r[0], 0, k * 0.4 * o.r[2]);
   A.slingGeo = new THREE.BufferGeometry(); A.slingGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(sl.length), 3)); A.slingSeed = sl; A.slings = new THREE.LineSegments(A.slingGeo, A.mm.web); A.slings.frustumCulled = false; organs.add(A.slings);

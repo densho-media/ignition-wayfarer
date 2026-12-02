@@ -85,6 +85,11 @@ def build(e, d, out_dir, revision, built, page):
     keep = {k: d[k] for k in KEEP}
     keep['envelopes'] = {k: v for k, v in d['envelopes'].items() if k.endswith(':0')}      # the natural reference; the rest is computed live
     S = keep['ship'] = ship_data()
+    sens = LAB / 'human-sensitivity' / 'results' / 'sensitivity.json'
+    if sens.exists():
+        keep['bands'] = {k: {'p05': v['p05'], 'p95': v['p95']} for k, v in json.loads(sens.read_text())['bands'].items() if '.op_' in k}
+    # the doctrine as a staircase: emergency, the two surges (the manoeuvres flown on this page), then the cruise burns of the propulsion study
+    keep['regimes'] = [{'g': m['g'], 't_s': m['hold_s']} for m in S['manoeuvres']] + [{'g': max(c['g_end'] for c in S['cruise']), 't_s': 86400.0 * sum(c['days'] for c in S['cruise'])}]
     (out_dir / 'human_g.json').write_text(json.dumps(keep, separators=(',', ':')))
     H, T, B = d['headline'], d['targets'], d['body']
     g = lambda v: 'below 1.25' if v is None else f'{v:.1f}'
@@ -133,7 +138,8 @@ and {g(su["op_7d"])} G for a week upright.</p>
     <ul id="e-warn" hidden></ul>
     <div data-for="envelope">
       <p class="key"><span><i></i>can still work</span><span class="k-c"><i></i>stays conscious</span><span class="k-s"><i></i>survives (estimate)</span>
-        <span class="k-n"><i></i>natural human, for comparison</span><span class="k-m"><i></i>measured in people</span><span class="k-t"><i></i>Wayfarer design targets</span></p>
+        <span class="k-n"><i></i>natural human, for comparison</span><span class="k-m"><i></i>measured in people</span><span class="k-t"><i></i>the First Ignition burn, and what the ship is flown to (dashed)</span></p>
+      <p class="meta" id="e-cross">Point at the chart to ask what this body does at any load and duration. The short bars on the green line show how far the answer moves when every uncertain input of the model is varied (natural human and full stack only).</p>
       <div class="readouts" id="e-read" aria-live="polite"></div></div>
     <div data-for="ride">
       <div class="lever"><label for="r-g">Load to hold <output id="r-g-o"></output></label><input type="range" id="r-g" min="2" max="24" step="0.5" value="6"></div>

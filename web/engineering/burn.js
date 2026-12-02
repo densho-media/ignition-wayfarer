@@ -49,7 +49,7 @@ const CH = {
     next: 'heart' },
   heart: { n: 2, mod: 'heart', base: ['breath'], g: 4.5, posture: 'upright', anat: 'column', views: 'head', title: 'sitting up, your eyes go before you do',
     before: 'Natural heart', after: 'With the Burn Heart', chipBefore: 'Breath', chipAfter: 'Heart', stopBefore: 'stopped by loss of sight', linger: 7, load: 'load: head to feet', lever: 'Load down the spine', leverMax: 8,
-    intro: 'Couch 4 again, but I have raised it: you are sitting up, the way every pilot before you flew. The bow is now over your head and the load will run from your head to your feet. Keep your eyes on the display.',
+    intro: 'Couch 4 again, but I have raised it: you are sitting up, the way every pilot before you flew. The bow is now over your head and the load will run from your head to your feet. Keep your eyes on the display. Lying down, the model says your heart would tire next, after about fifty minutes. History did not wait for that: crews had to sit up and work, and sitting up, something else goes first.',
     start: 'Drive is lit. Watch the edges of the display.', again: 'Sitting up again, same burn. This time your heart is built for the climb.',
     tile: (R, r) => { const v = r ? r.vision : 1; return ['Field of view', Math.round(100 * v), 'index', v < 0.6, v]; },
     lines(R, held, r, g) {

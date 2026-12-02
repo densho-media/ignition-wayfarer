@@ -71,11 +71,43 @@ function chart(c, x, w, h) {
     c.fillStyle = css('--ink-strong'); c.beginPath(); c.arc(X(a.t_s), Y(a.g), a.checked === 'search' ? 4 : 3, 0, 7); c.fill();
     if (a.checked !== 'search') { c.fillStyle = css('--bg'); c.beginPath(); c.arc(X(a.t_s), Y(a.g), 1.5, 0, 7); c.fill(); }
   }
-  for (const [g, t, l] of [[D.targets.sustained_g, D.targets.sustained_days * 86400, '3 G burn'], [D.targets.emergency_g, D.targets.emergency_s, '10 G emergency']]) {
+  // how wide the answer is: the 5th to 95th percentile of lab/studies/human-sensitivity, for the two bodies it sampled
+  const who = ui.mods.size === 0 && equip() === 'none' ? 'natural' : ui.mods.size === 7 ? 'stack' : null;
+  if (who && D.bands) for (const [k, t] of [['60s', 60], ['10min', 600], ['1h', 3600], ['7d', 7 * 86400]]) {
+    const b = D.bands[`${who}_${ui.posture}.op_${k}`]; if (!b) continue;
+    const px = X(t); c.strokeStyle = css('--good'); c.lineWidth = 1.5; c.beginPath(); c.moveTo(px, Y(b.p05)); c.lineTo(px, Y(b.p95));
+    c.moveTo(px - 5, Y(b.p05)); c.lineTo(px + 5, Y(b.p05)); c.moveTo(px - 5, Y(b.p95)); c.lineTo(px + 5, Y(b.p95)); c.stroke();
+  }
+  // what the ship is flown to: the doctrine of the FORTRESS ship studies as a staircase on the same axes
+  if (D.regimes) {
+    c.strokeStyle = css('--action'); c.lineWidth = 1.5; c.setLineDash([5, 3]); c.beginPath(); let t0 = T0;
+    D.regimes.forEach((r, i) => { i ? c.lineTo(X(t0), Y(r.g)) : c.moveTo(X(t0), Y(r.g)); c.lineTo(X(r.t_s), Y(r.g)); t0 = r.t_s; }); c.stroke(); c.setLineDash([]);
+    c.fillStyle = css('--action'); c.textAlign = 'left'; const r0 = D.regimes[0]; c.fillText(w > 520 ? 'what the ship is flown to' : 'ship', X(T0) + 6, Y(r0.g) - 9);
+  }
+  ui.geo = { L, T, pw, ph };
+  if (ui.cross) {
+    const { g, t, text } = ui.cross, px = X(t), py = Y(g);
+    c.strokeStyle = css('--ink-strong'); c.lineWidth = 1; c.globalAlpha = 0.5; c.beginPath(); c.moveTo(px, T); c.lineTo(px, T + ph); c.moveTo(L, py); c.lineTo(L + pw, py); c.stroke(); c.globalAlpha = 1;
+    c.font = '12px ' + css('--font'); const tw = c.measureText(text).width + 12, bx = clamp(px + 10, L, L + pw - tw), by = py < T + 30 ? py + 10 : py - 28;
+    c.fillStyle = css('--bg'); c.globalAlpha = 0.92; c.fillRect(bx, by, tw, 20); c.globalAlpha = 1; c.fillStyle = css('--ink-strong'); c.textAlign = 'left'; c.fillText(text, bx + 6, by + 10);
+  }
+  for (const [g, t, l] of [[D.targets.sustained_g, D.targets.sustained_days * 86400, '3 G burn']]) {
     c.strokeStyle = css('--action'); c.lineWidth = 2; const px = X(t), py = Y(g);
     c.beginPath(); c.moveTo(px - 6, py); c.lineTo(px + 6, py); c.moveTo(px, py - 6); c.lineTo(px, py + 6); c.stroke();
     c.fillStyle = css('--action'); c.textAlign = px > L + pw - 90 ? 'right' : 'left'; c.fillText(l, px + (px > L + pw - 90 ? -10 : 10), py - 10);
   }
+}
+
+const crossCache = new Map();
+function crossAt(ev) {
+  const G = ui.geo; if (ui.mode !== 'envelope' || !G) return;
+  const box = $('#hg-view').getBoundingClientRect(), fx = (ev.clientX - box.left - G.L) / G.pw, fy = (ev.clientY - box.top - G.T) / G.ph;
+  if (fx < 0 || fx > 1 || fy < 0 || fy > 1) { if (ui.cross) { ui.cross = null; draw(); } return; }
+  const t = T0 * Math.pow(T1 / T0, fx), g = Math.round(10 * GA * Math.pow(GB / GA, 1 - fy)) / 10, key = `${modList().join()}|${ui.posture}|${equip()}|${g}`;
+  if (!crossCache.has(key)) crossCache.set(key, hold(params(modList()), g, D.postures[ui.posture].theta_deg, equip()));
+  const h = crossCache.get(key), within = v => v === null || t <= v;
+  const verdict = within(h.operate) ? 'can work' : within(h.conscious) ? 'awake, cannot work' : within(h.survive) ? 'unconscious, survives' : 'not survivable';
+  ui.cross = { g, t, text: `${g.toFixed(1)} G for ${fmtT(t)}: ${verdict}` }; $('#e-cross').textContent = `${short()}, ${ui.posture === 'couch' ? 'lying down' : 'upright'}. ${ui.cross.text}.`; draw();
 }
 
 // the body: seven systems, coloured by how close each is to its limit
@@ -300,6 +332,7 @@ async function boot() {
   $('#r-go').onclick = startRide; $('#s-go').onclick = startShip;
   $('#l-g').oninput = live; $('#l-up').oninput = live;
   addEventListener('resize', draw);
+  const cv = $('#hg-view'); cv.addEventListener('pointermove', crossAt); cv.addEventListener('pointerdown', crossAt); cv.addEventListener('pointerleave', () => { if (ui.cross) { ui.cross = null; draw(); } });
   $('#r-g-o').textContent = (+$('#r-g').value).toFixed(1) + ' G';
   recompute();
   window.__humang = { ready: true, data: D, params, hold, step, newState, duty, envelope, longestG, ui, setMod, setMode, startRide, startShip, runProfile };
