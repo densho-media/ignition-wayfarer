@@ -44,3 +44,19 @@ if not any(isinstance(f, type) and f is _Finder for f in sys.meta_path):
 for p in PINNED:
     if str(p) not in sys.path:
         sys.path.append(str(p))
+
+
+# Workspace code that passes the live repository root (PSA configs.S: spec.load(ROOT)) must also read the pinned data, not the promoted
+# data/wayfarer_3d.toml (PSA rejected snapshot 9c94eaf: nine production bodies came out in the promoted frame).
+import spec as _spec                # the pinned spec (the finder above loads it from CACHE)
+_load = _spec.load
+
+
+def _pinned_load(root=None):
+    if root is None or Path(root).resolve() == ROOT:
+        root = CACHE
+    return _load(root)
+
+
+_spec.load = _pinned_load
+SPEC_SHA = subprocess.run(['git', 'rev-parse', f'{PIN}:data/wayfarer_3d.toml'], cwd=ROOT, check=True, capture_output=True, text=True).stdout.strip()

@@ -10,6 +10,7 @@ import sys
 import numpy as np
 
 import final
+import pin
 from common import R, ROOT
 
 SCHEMA = 'psa-input/1'
@@ -24,7 +25,7 @@ def main(sha=None):
     def ser(q):
         return {k: (v.tolist() if isinstance(v, np.ndarray) else list(v) if isinstance(v, tuple) else v) for k, v in q.items()}
     c0 = hs[0]['cfg']; L = json.loads((R/'wsi_closeout.json').read_text())['ledger']
-    S = dict(schema=SCHEMA, config_id=final.CONFIG_ID, source_sha=sha, thrust_N=c0['thrust'], farm_x=list(c0['farm']), brow_x=list(c0['brow']),
+    S = dict(schema=SCHEMA, config_id=final.CONFIG_ID, source_sha=sha, frame='wsi-research', production_spec_sha=pin.SPEC_SHA, production_pin=pin.PIN, thrust_N=c0['thrust'], farm_x=list(c0['farm']), brow_x=list(c0['brow']),
              ship_length_m=L['dimensions']['ship_length_m'], departure_t=L['departure_t'],
              structure_line_t=L['by_category_t']['STRUCTURE (provisional)'], deck_shift_m=0.65,
              states=[dict(left=h['left'], bodies=[ser(q) for q in h['cfg']['bodies']]) for h in hs])
