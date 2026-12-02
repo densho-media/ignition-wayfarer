@@ -107,5 +107,5 @@
  ],
  "hold": "Halving the band halves the one-head-lost hold time of the earlier H1 (about 1 year -> about 6 months, bulk); stratification shortens it further unless the destratification pumps run (pump heat is inside the 3 K stage budget, PROTOTYPE).",
  "status": "BOUNDED (two independent representations); verification against a reference He-3 EOS remains OPEN (WSI-P09).",
- "he3_loaded_t": 3493.5127488489293
+ "he3_loaded_t": 3501.49259228177
 }

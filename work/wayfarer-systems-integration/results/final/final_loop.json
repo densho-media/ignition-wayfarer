@@ -1,138 +1,86 @@
 {
- "start": "../../primary-structural-architecture/results/p3_closure/WSI10H_it3.json",
+ "start": "../../primary-structural-architecture/results/p3_closure/WSI10J_it1.json",
  "history": [
   {
    "it": 0,
-   "sized_for_structure_t": 1379.4397250554505,
+   "sized_for_structure_t": 1383.7529586377493,
    "point": {
-    "structure_total_t": 1379.4397250554505,
-    "departure_t": 13838.084854144166,
-    "propellant_t": 8743.504140649375,
-    "loaded_t": 8918.353184940464,
-    "carried_t": 174.8696702929501,
-    "tankage_t": 1221.5256210974062,
-    "end_t": 5094.580713494794,
-    "ship_length_m": 341.6623976183309,
-    "farm_added_m": 52.16239761833087,
+    "structure_total_t": 1383.7529586377493,
+    "departure_t": 13882.286597832323,
+    "propellant_t": 8771.43272564035,
+    "loaded_t": 8946.840165251471,
+    "carried_t": 175.4282385343431,
+    "tankage_t": 1225.7149088460526,
+    "end_t": 5110.853872191972,
+    "ship_length_m": 341.9115846138314,
+    "farm_added_m": 52.41158461383139,
     "farm_x": [
      109.25,
-     190.01239761833085
+     190.2615846138314
     ],
     "loaded_by_species_t": {
-     "helium-3": 3489.3226909394743,
-     "deuterium": 2330.071584595134,
-     "hydrogen": 3098.9589094058565
+     "helium-3": 3500.46827631093,
+     "deuterium": 2337.5142931285523,
+     "hydrogen": 3108.8575958119895
     },
-    "a_start_g": 0.1604268237600229,
-    "a_end_g": 0.4357571554792675,
-    "wsi_rows_t": 6.033,
-    "cryo_input_W": 1271819.4459375965
+    "a_start_g": 0.15991601847628437,
+    "a_end_g": 0.4343696876467145,
+    "wsi_rows_t": 13.193,
+    "cryo_input_W": 1275290.7209269365
    },
    "closure": {
-    "tag": "WSI10J_it0",
-    "structure_fe_t": 1334.7007251567854,
-    "members_t": 1238.9511815786416,
-    "joints_t": 95.74954357814377,
-    "stiffening_t": 2.4747954404069787,
+    "tag": "WSI10K_it0",
+    "structure_fe_t": 1337.5790651093907,
+    "members_t": 1242.4225238345275,
+    "joints_t": 95.15654127486314,
+    "stiffening_t": 1.5778050682201865,
     "closed": true,
-    "lam_min": 2.100664482777938,
+    "lam_min": 2.066433281963691,
     "f1_Hz": {
-     "1.0": 0.09500000000336598,
-     "0.5": 0.12145758294324512,
-     "0.0": 0.14055514418142812
+     "1.0": 0.0950000000118024,
+     "0.5": 0.1214515204156568,
+     "0.0": 0.1405211543804524
     },
     "strength_refix": {
      "thickness": [],
      "radius": [],
-     "max_util_after": 0.9766644203841751,
+     "max_util_after": 0.9355432169594199,
      "failing_after": []
     },
-    "start_max_util": 0.9766644203793636,
+    "start_max_util": 0.9355432169146105,
     "passes": 8
    },
-   "structure_new_t": 1381.9290466047057,
-   "delta_t": 2.489321549255237
-  },
-  {
-   "it": 1,
-   "sized_for_structure_t": 1381.9290466047057,
-   "point": {
-    "structure_total_t": 1381.9290466047057,
-    "departure_t": 13847.6752065316,
-    "propellant_t": 8749.563742588054,
-    "loaded_t": 8924.533940649197,
-    "carried_t": 174.9908615813565,
-    "tankage_t": 1222.434561388208,
-    "end_t": 5098.111463943545,
-    "ship_length_m": 341.71646315733034,
-    "farm_added_m": 52.21646315733035,
-    "farm_x": [
-     109.25,
-     190.06646315733036
-    ],
-    "loaded_by_species_t": {
-     "helium-3": 3491.74092339724,
-     "deuterium": 2331.686412237592,
-     "hydrogen": 3101.106605014366
-    },
-    "a_start_g": 0.16031571848427745,
-    "a_end_g": 0.4354553673008143,
-    "wsi_rows_t": 6.033,
-    "cryo_input_W": 1272572.6006234463
-   },
-   "closure": {
-    "tag": "WSI10J_it1",
-    "structure_fe_t": 1336.524637189829,
-    "members_t": 1240.8132902134166,
-    "joints_t": 95.71134697641249,
-    "stiffening_t": 1.91198153173832,
-    "closed": true,
-    "lam_min": 2.100991243729368,
-    "f1_Hz": {
-     "1.0": 0.09500000000827742,
-     "0.5": 0.12143742337192698,
-     "0.0": 0.14054636830607806
-    },
-    "strength_refix": {
-     "thickness": [],
-     "radius": [],
-     "max_util_after": 0.9932545247864214,
-     "failing_after": []
-    },
-    "start_max_util": 0.993254524793698,
-    "passes": 9
-   },
-   "structure_new_t": 1383.7529586377493,
-   "delta_t": 1.823912033043598
+   "structure_new_t": 1384.807386557311,
+   "delta_t": 1.0544279195617037
   }
  ],
  "final": {
-  "closure_tag": "WSI10J_it1",
+  "closure_tag": "WSI10K_it0",
   "point": {
-   "structure_total_t": 1383.7529586377493,
-   "departure_t": 13854.702004305393,
-   "propellant_t": 8754.003579175145,
-   "loaded_t": 8929.062545928748,
-   "carried_t": 175.0796577633082,
-   "tankage_t": 1223.1005368762717,
-   "end_t": 5100.698425130249,
-   "ship_length_m": 341.7560766765977,
-   "farm_added_m": 52.256076676597694,
+   "structure_total_t": 1384.807386557311,
+   "departure_t": 13886.348883525703,
+   "propellant_t": 8773.999454501674,
+   "loaded_t": 8949.458212480138,
+   "carried_t": 175.47957279373077,
+   "tankage_t": 1226.0999181752509,
+   "end_t": 5112.349429024029,
+   "ship_length_m": 341.93448571868237,
+   "farm_added_m": 52.43448571868235,
    "farm_x": [
     109.25,
-    190.1060766765977
+    190.28448571868233
    ],
    "loaded_by_species_t": {
-    "helium-3": 3493.5127488489293,
-    "deuterium": 2332.8695874562572,
-    "hydrogen": 3102.6802096235606
+    "helium-3": 3501.49259228177,
+    "deuterium": 2338.198302533444,
+    "hydrogen": 3109.767317664923
    },
-   "a_start_g": 0.16023440990518284,
-   "a_end_g": 0.43523451399017765,
-   "wsi_rows_t": 6.033,
-   "cryo_input_W": 1273124.4328665226
+   "a_start_g": 0.15986923695297342,
+   "a_end_g": 0.43424261797688524,
+   "wsi_rows_t": 13.193,
+   "cryo_input_W": 1275609.7425208914
   },
   "converged": true
  },
- "seconds": 1472.2424986362457
+ "seconds": 1227.9262490272522
 }

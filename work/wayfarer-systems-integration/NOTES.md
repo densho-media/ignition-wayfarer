@@ -26,7 +26,8 @@ Closeout (WSI-1.0; the PSA closure runs land in work/primary-structural-architec
     python3 work/wayfarer-systems-integration/wsi/closeout.py                   # WSI-1.0 wsi_config.json, wsi_cp1.json, wsi_closeout.json
     /snap/bin/blender -b assets/wayfarer/WF_WAYFARER_001.blend --python work/wayfarer-systems-integration/wsi/make_review_wsi.py -- --render
     python3 work/wayfarer-systems-integration/wsi/build_page.py                 # wsi.html (closeout section first) + wsi_register.json
-Final tag WSI10J_it1 (loops: WSI10 from the lead, WSI10F + D6-D8 rows, WSI10G deck clear of the ring sweep, WSI10H MRU lane caps, WSI10J to 2 t).
+Final tag WSI10K_it0 (loops: WSI10 from the lead, WSI10F + D6-D8 rows, WSI10G deck clear of the ring sweep, WSI10H MRU lane caps, WSI10J to 2 t, WSI10K radiator correction).
+    python3 work/wayfarer-systems-integration/wsi/blades.py    # radiator angular reference, layout and re-verification -> results/final/radiators.json
 
 ## CP1 — shared foundation
 - Config WSI-0.1 holds every §5 category once: coordinates, dimensions, topology (PSA H hub, 6 paired rails), materials, propellant
@@ -92,3 +93,20 @@ Owner decisions D1 (bypass TD-F), D2 (CFRP-HM / Al-Li / Ti), D3 (T-A, T-B altern
   LOW/WARM boundary 6.3 m aft; WARM rises to 489 K, above FT-09 451 K: owner chose WSI-D9 option A (489 K) 2026-12-02 20:06Z (register FT-09 revision).
 - Open after the closeout: WSI-P08/P10 (GNC hardware, 2x ring-spin crossing), WSI-P09 (He-3 EOS), C-01 transient, RAD-R.
 - Next task after owner review: promotion into data/ and the generators (production readiness list in wsi_closeout / the page).
+
+## Radiator geometry correction (owner brief 2026-12-02 20:18Z)
+- Root cause: ISSA wrote the blade planes as the literal (90, 210, 330), the storage sectors; production blades sit at
+  prototype.radiator_phase_deg + 120 k = 30 / 150 / 270. WSI and PSA (c11) inherited it; the review blend drew 6 planes.
+- Rule: one physical component, one authoritative geometry. `wsi/blades.py` is the one angular reference (reads data/wayfarer_3d.toml);
+  final, closeout, members, make_review_wsi and PSA c11 read it. The review draws radiators with the production generators
+  (revision.radiator / radiator_zones_geometry, extended for an L2 section); simplified WSI plates only in WSI_07B_THERMAL_ENGINEERING.
+- Production code (backward compatible, geometry diff 0): radiator_zones.placed() accepts extra forward sections with expansion joints;
+  revision.radiator_zones_geometry draws L2; inspect WF_THERMAL asserts blade rotation = plane angle, WF.RADIATOR count, zone cells on planes;
+  tests RadiatorPlanes.
+- Found while correcting: H6a return trunks inside the 3 m blade truss (-0.37 m) -> four-trunk column on the -z face (WSI-P15, -107.8 MW
+  HOT reserve from root shading); LOW tabs through the bypass collar truss (-0.96 m) -> two single-face panels at +-1.0 m (WSI-P16, +7.16 t);
+  EXT-TA moved from az 270 (blade root) to 210. HOT front 0.5 m aft for the L2/WARM joint (-44.5 MW). Reactive reserve 243.9 -> 91.6 MW.
+- View factors are identical at both angular references (120 deg spacing; casing, rings, Brow axisymmetric).
+- Bulkhead stays flat (L2 at 896 K forward); layer temperatures bounded, not solved (WSI-P13).
+- Re-closure WSI10K_it0 from WSI10J_it1 (loop 6): departure 13,886 t (+31 t), structure 1,384.8 t, min lambda 2.07, f1 0.095 Hz, util 0.94;
+  members 0 interferences (collar/split-tab gap 0.24 m, bulkhead stations clear); dynamics unchanged in kind (2x crossing at 10-20 % left).

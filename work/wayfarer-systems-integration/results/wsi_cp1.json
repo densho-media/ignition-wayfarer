@@ -10,50 +10,74 @@
   "ownership": "ISSA owns machinery, its supports (saddles, slides, rack brackets, rail chairs) and utilities; PSA owns primary load-bearing structure (frames, longerons, decks, hoops, bearings) and the loads they carry; a mount id is the boundary between them",
   "coordinate_system": "ship axes: +X bow, +Z dorsal, azimuth from +Y toward +Z; metres, tonnes, kN; X datum = production layout (aft end of the drive unchanged)",
   "dimensions": {
-   "ship_length_m": 341.7560766765977,
+   "ship_length_m": 341.93448571868237,
    "farm_x": [
     109.25,
-    190.1060766765977
+    190.28448571868233
    ],
    "brow_x": [
-    194.0060766765977,
-    197.0060766765977
+    194.18448571868237,
+    197.18448571868237
    ],
    "body_radius_m": 6.5,
    "rail_radius_m": 5.0,
    "radiator_envelope": {
     "blades": [
-     90.0,
-     210.0,
-     330.0
+     30.0,
+     150.0,
+     270.0
     ],
     "r_max_m": 37.0,
     "hot_x": [
      -133.25,
-     41.02
+     39.02056207739442
     ],
     "l2_x": [
-     41.02,
-     50.4
+     40.52056207739442,
+     49.9
     ],
     "warm_x": [
      50.4,
-     66.55539524959885
+     66.51032490325213
     ],
     "low_x": [
-     67.05539524959885,
+     67.01032490325213,
      93.4
     ],
     "low_tabs_x": [
      93.4,
      106.45
     ],
-    "warm_low_boundary_x": [
-     66.55539524959885,
-     67.05539524959885
+    "phase_deg": 30.0,
+    "angular_reference": "production",
+    "angular_source": "data/wayfarer_3d.toml prototype.radiator_phase_deg + 360 k / radiators.count (production thermal_geometry / radiator_zones.plates)",
+    "bulkhead_x": [
+     39.02056207739442,
+     40.52056207739442
     ],
-    "T_warm_K": 489.4376133615742,
-    "note": "WSI-D8 (O6): LOW/WARM boundary moved aft; WARM at the higher temperature is PROPOSED revision WSI-D9 of FT-09 (adopted 451 K)"
+    "bulkhead_layers_x": [
+     39.52056207739442,
+     39.82056207739442,
+     40.120562077394425
+    ],
+    "l2_warm_joint_x": [
+     49.9,
+     50.4
+    ],
+    "warm_low_boundary_x": [
+     66.51032490325213,
+     67.01032490325213
+    ],
+    "T_K": {
+     "HOT": 1800.0,
+     "L2": 896.0,
+     "WARM": 489.4376133615742,
+     "LOW": 320.0
+    },
+    "bulkhead": "flat three-layer stack (WSI-P13); The production V-groove stack leans its forward layers 5 and 10 deg so its cold face vents to space and runs near 490 K  ...",
+    "correction": "WSI radiator geometry correction 2026-12-02: blades on the production planes (was the ISSA literal 90/210/330)",
+    "T_warm_K": 489.7795682615865,
+    "note": "WSI-D8 (O6): LOW/WARM boundary moved aft; WARM at 489 K is revision WSI-D9 of FT-09 (owner option A, 2026-12-02); blade planes and stations from blades.py (radiator geometry correction)"
    },
    "ring_radius_m": 30.0,
    "brow_radius_m": 45.0
@@ -225,13 +249,13 @@
   ],
   "propellant": {
    "species_t": {
-    "helium-3": 3425.0124988714997,
-    "deuterium": 2287.1270465257426,
-    "hydrogen": 3041.843342768197
+    "helium-3": 3432.835874786049,
+    "deuterium": 2292.3512769935724,
+    "hydrogen": 3048.791487906787
    },
-   "mission_t": 8753.98288816544,
-   "loaded_t": 8929.062545928748,
-   "carried_t": 175.0796577633082,
+   "mission_t": 8773.978639686407,
+   "loaded_t": 8949.458212480138,
+   "carried_t": 175.47957279373077,
    "allowances": {
     "ullage": 0.03,
     "residual": 0.015,
@@ -245,212 +269,212 @@
    },
    "fill": {
     "helium-3": 0.9708737864077668,
-    "deuterium": 0.9095973120408429,
-    "hydrogen": 0.9681723548771222
+    "deuterium": 0.909606121291342,
+    "hydrogen": 0.9681753873416852
    },
    "usable_m3": {
-    "helium-3": 58299.92275219423,
-    "deuterium": 13054.37811943917,
-    "hydrogen": 42963.88902214968
+    "helium-3": 58433.0907951225,
+    "deuterium": 13084.196786492994,
+    "hydrogen": 43062.0266653501
    },
    "capacity_m3": {
-    "helium-3": 61249.89884345526,
-    "hydrogen": 45263.80719490238,
-    "deuterium": 14638.857773174748
+    "helium-3": 61389.8051893557,
+    "hydrogen": 45367.05618933054,
+    "deuterium": 14672.153594652687
    }
   },
   "tanks": {
    "arrangement": "T-A (13 vessels, stretched forward farm)",
-   "added_length_m": 52.256076676597694,
+   "added_length_m": 52.43448571868235,
    "vessels": [
     {
      "id": "O1",
      "species": "helium-3",
      "x": [
       109.25,
-      190.1060766765977
+      190.28448571868233
      ],
      "R": 27.75,
      "az": 6.2,
      "a": 6.45,
-     "volume_m3": 10208.31647390921,
-     "loaded_t": 582.2521248081549,
-     "fill": 0.9708737864077667
+     "volume_m3": 10231.634198225951,
+     "loaded_t": 583.5820987136283,
+     "fill": 0.9708737864077669
     },
     {
      "id": "O2",
      "species": "helium-3",
      "x": [
       109.25,
-      190.1060766765977
+      190.28448571868233
      ],
      "R": 27.75,
      "az": 70.9,
      "a": 6.45,
-     "volume_m3": 10208.31647390921,
-     "loaded_t": 582.2521248081549,
-     "fill": 0.9708737864077667
+     "volume_m3": 10231.634198225951,
+     "loaded_t": 583.5820987136283,
+     "fill": 0.9708737864077669
     },
     {
      "id": "O3",
      "species": "hydrogen",
      "x": [
       109.25,
-      190.1060766765977
+      190.28448571868233
      ],
      "R": 27.75,
      "az": 101.2,
      "a": 6.45,
-     "volume_m3": 10208.31647390921,
-     "loaded_t": 699.7454138311926,
-     "fill": 0.9681723548771223
+     "volume_m3": 10231.634198225951,
+     "loaded_t": 701.3459613328138,
+     "fill": 0.9681753873416852
     },
     {
      "id": "O4",
      "species": "helium-3",
      "x": [
       109.25,
-      190.1060766765977
+      190.28448571868233
      ],
      "R": 27.75,
      "az": 131.5,
      "a": 6.45,
-     "volume_m3": 10208.31647390921,
-     "loaded_t": 582.2521248081549,
-     "fill": 0.9708737864077667
+     "volume_m3": 10231.634198225951,
+     "loaded_t": 583.5820987136283,
+     "fill": 0.9708737864077669
     },
     {
      "id": "O5",
      "species": "helium-3",
      "x": [
       109.25,
-      190.1060766765977
+      190.28448571868233
      ],
      "R": 27.75,
      "az": 174.1,
      "a": 6.45,
-     "volume_m3": 10208.31647390921,
-     "loaded_t": 582.2521248081549,
-     "fill": 0.9708737864077667
+     "volume_m3": 10231.634198225951,
+     "loaded_t": 583.5820987136283,
+     "fill": 0.9708737864077669
     },
     {
      "id": "O6",
      "species": "hydrogen",
      "x": [
       109.25,
-      190.1060766765977
+      190.28448571868233
      ],
      "R": 27.75,
      "az": 227.65,
      "a": 6.45,
-     "volume_m3": 10208.31647390921,
-     "loaded_t": 699.7454138311926,
-     "fill": 0.9681723548771223
+     "volume_m3": 10231.634198225951,
+     "loaded_t": 701.3459613328138,
+     "fill": 0.9681753873416852
     },
     {
      "id": "O7",
      "species": "helium-3",
      "x": [
       109.25,
-      190.1060766765977
+      190.28448571868233
      ],
      "R": 27.75,
      "az": 257.95,
      "a": 6.45,
-     "volume_m3": 10208.31647390921,
-     "loaded_t": 582.2521248081549,
-     "fill": 0.9708737864077667
+     "volume_m3": 10231.634198225951,
+     "loaded_t": 583.5820987136283,
+     "fill": 0.9708737864077669
     },
     {
      "id": "O8",
      "species": "helium-3",
      "x": [
       109.25,
-      190.1060766765977
+      190.28448571868233
      ],
      "R": 27.75,
      "az": 294.1,
      "a": 6.45,
-     "volume_m3": 10208.31647390921,
-     "loaded_t": 582.2521248081549,
-     "fill": 0.9708737864077667
+     "volume_m3": 10231.634198225951,
+     "loaded_t": 583.5820987136283,
+     "fill": 0.9708737864077669
     },
     {
      "id": "O9",
      "species": "hydrogen",
      "x": [
       109.25,
-      190.1060766765977
+      190.28448571868233
      ],
      "R": 27.75,
      "az": 335.9,
      "a": 6.45,
-     "volume_m3": 10208.31647390921,
-     "loaded_t": 699.7454138311926,
-     "fill": 0.9681723548771223
+     "volume_m3": 10231.634198225951,
+     "loaded_t": 701.3459613328138,
+     "fill": 0.9681753873416852
     },
     {
      "id": "I1",
      "species": "deuterium",
      "x": [
       109.25,
-      190.1060766765977
+      190.28448571868233
      ],
      "R": 13.5,
      "az": 93.72,
      "a": 5.45,
-     "volume_m3": 7319.428886587374,
-     "loaded_t": 1166.4347937281286,
-     "fill": 0.9095973120408429
+     "volume_m3": 7336.076797326344,
+     "loaded_t": 1169.099151266722,
+     "fill": 0.909606121291342
     },
     {
      "id": "I2",
      "species": "hydrogen",
      "x": [
       109.25,
-      190.1060766765977
+      190.28448571868233
      ],
      "R": 13.5,
      "az": 150.3,
      "a": 5.45,
-     "volume_m3": 7319.428886587374,
-     "loaded_t": 501.72198406499155,
-     "fill": 0.968172354877122
+     "volume_m3": 7336.076797326344,
+     "loaded_t": 502.86471683324066,
+     "fill": 0.9681753873416851
     },
     {
      "id": "I3",
      "species": "deuterium",
      "x": [
       109.25,
-      190.1060766765977
+      190.28448571868233
      ],
      "R": 13.5,
      "az": 273.72,
      "a": 5.45,
-     "volume_m3": 7319.428886587374,
-     "loaded_t": 1166.4347937281286,
-     "fill": 0.9095973120408429
+     "volume_m3": 7336.076797326344,
+     "loaded_t": 1169.099151266722,
+     "fill": 0.909606121291342
     },
     {
      "id": "I4",
      "species": "hydrogen",
      "x": [
       109.25,
-      190.1060766765977
+      190.28448571868233
      ],
      "R": 13.5,
      "az": 356.24,
      "a": 5.45,
-     "volume_m3": 7319.428886587374,
-     "loaded_t": 501.72198406499155,
-     "fill": 0.968172354877122
+     "volume_m3": 7336.076797326344,
+     "loaded_t": 502.86471683324066,
+     "fill": 0.9681753873416851
     }
    ],
    "supports": {
     "aft": "each vessel on its aft skirt at the thrust deck (axial burn load, anchor)",
     "forward": "forward guide ring on the forward hoop (radial only, axial slide for contraction: 120 mm on the historical length, 340 mm on the stretched barrel)",
     "keel": "keel rails lengthen with the barrel",
-    "burn_axial_kN_total": 64459.00122074675
+    "burn_axial_kN_total": 64606.23776303455
    }
   },
   "equipment": [
@@ -545,57 +569,68 @@
     "envelope": {
      "x": [
       -111.6,
-      41.02056207739442
+      39.02056207739442
      ],
      "r": [
-      6.0,
-      8.2
-     ]
+      6.1301827716492285,
+      9.66779327005183
+     ],
+     "column": {
+      "az_offset_deg": -16.249478968803125,
+      "per_blade": 4,
+      "blades": [
+       30.0,
+       150.0,
+       270.0
+      ]
+     }
     },
     "register": "FT-01/FT-02",
     "maturity": "M2",
-    "shifted_with_farm_m": 0.0
+    "shifted_with_farm_m": 0.0,
+    "note": "trunks end at the HOT front (aft of bulkhead layer 1): no trunk crosses the bulkhead; L2 is fed by the NaK loops inside the casing"
    },
    {
-    "id": "RAD-HOT-MAN-90",
+    "id": "RAD-HOT-MAN-30",
     "name": "HOT forward-fin manifolds, blade 90",
     "owner": "ISSA",
     "mass_t": 5.9597361978198515,
     "cg": [
      -46.0,
-     1.3471114790620886e-15,
-     22.0
+     19.05255888325765,
+     11.0
     ],
     "envelope": {
      "x": [
       -111.6,
-      41.02056207739442
+      39.02056207739442
      ],
      "r": [
       6.5,
       37.0
      ],
      "pitch_m": 1.47,
-     "count": 105
+     "count": 104
     },
     "register": "FT-06",
     "maturity": "M2",
-    "shifted_with_farm_m": 0.0
+    "shifted_with_farm_m": 0.0,
+    "angular_reference": "production"
    },
    {
-    "id": "RAD-L2-90",
+    "id": "RAD-L2-30",
     "name": "L2 radiator section, blade 90",
     "owner": "ISSA",
     "mass_t": 28.84666102115054,
     "cg": [
-     45.71028103869721,
-     1.3471114790620886e-15,
-     22.0
+     45.21028103869721,
+     19.05255888325765,
+     11.0
     ],
     "envelope": {
      "x": [
-      41.02056207739442,
-      50.4
+      40.52056207739442,
+      49.9
      ],
      "r": [
       6.5,
@@ -604,17 +639,18 @@
     },
     "register": "",
     "maturity": "M2",
-    "shifted_with_farm_m": 0.0
+    "shifted_with_farm_m": 0.0,
+    "angular_reference": "production"
    },
    {
-    "id": "RAD-LOWTAB-90",
+    "id": "RAD-LOWTAB-30",
     "name": "LOW forward tip extension, blade 90",
     "owner": "ISSA (panel, spar) / PSA (root frame lugs)",
     "mass_t": 2.3881499999999996,
     "cg": [
      99.92500000000001,
-     2.097207643539842e-15,
-     34.25
+     29.661370079617022,
+     17.125
     ],
     "envelope": {
      "x": [
@@ -623,53 +659,61 @@
      ],
      "r": [
       31.5,
-      37.0
-     ]
+      36.98648401781386
+     ],
+     "t_offset_m": [
+      -1.0,
+      1.0
+     ],
+     "panels": 2,
+     "note": "The bypass collar (TD-F) is a planar truss in each blade plane at r 35-37 m from x 93.6 forward (chords r 0.76 m at the rotor bay). ISSA drew the LOW forward tabs as one double-faced sheet in the blade plane, r 31.5-37 m, x 93.4-106.45: on the real planes that sheet runs through the collar truss (it cleared it only at the wrong azimuths). WSI-1.0 splits each tab into two single-face panels 1.0 m either side of the plane (outer face white, inner face low-emissivity toward the truss), hung from the collar truss nodes on sliding clevises: the same radiating face area (two faces per blade), the collar unchanged, +1 panel structure per blade (+7.2 t, ledger row)."
     },
     "register": "",
     "maturity": "M2 (DR-C-02 APPROVED)",
-    "shifted_with_farm_m": 0.0
+    "shifted_with_farm_m": 0.0,
+    "angular_reference": "production"
    },
    {
-    "id": "RAD-HOT-MAN-210",
+    "id": "RAD-HOT-MAN-150",
     "name": "HOT forward-fin manifolds, blade 210",
     "owner": "ISSA",
     "mass_t": 5.9597361978198515,
     "cg": [
      -46.0,
-     -19.05255888325765,
-     -11.000000000000002
+     -19.052558883257653,
+     10.999999999999998
     ],
     "envelope": {
      "x": [
       -111.6,
-      41.02056207739442
+      39.02056207739442
      ],
      "r": [
       6.5,
       37.0
      ],
      "pitch_m": 1.47,
-     "count": 105
+     "count": 104
     },
     "register": "FT-06",
     "maturity": "M2",
-    "shifted_with_farm_m": 0.0
+    "shifted_with_farm_m": 0.0,
+    "angular_reference": "production"
    },
    {
-    "id": "RAD-L2-210",
+    "id": "RAD-L2-150",
     "name": "L2 radiator section, blade 210",
     "owner": "ISSA",
     "mass_t": 28.84666102115054,
     "cg": [
-     45.71028103869721,
-     -19.05255888325765,
-     -11.000000000000002
+     45.21028103869721,
+     -19.052558883257653,
+     10.999999999999998
     ],
     "envelope": {
      "x": [
-      41.02056207739442,
-      50.4
+      40.52056207739442,
+      49.9
      ],
      "r": [
       6.5,
@@ -678,17 +722,18 @@
     },
     "register": "",
     "maturity": "M2",
-    "shifted_with_farm_m": 0.0
+    "shifted_with_farm_m": 0.0,
+    "angular_reference": "production"
    },
    {
-    "id": "RAD-LOWTAB-210",
+    "id": "RAD-LOWTAB-150",
     "name": "LOW forward tip extension, blade 210",
     "owner": "ISSA (panel, spar) / PSA (root frame lugs)",
     "mass_t": 2.3881499999999996,
     "cg": [
      99.92500000000001,
-     -29.661370079617022,
-     -17.125000000000004
+     -29.66137007961703,
+     17.124999999999993
     ],
     "envelope": {
      "x": [
@@ -697,53 +742,61 @@
      ],
      "r": [
       31.5,
-      37.0
-     ]
+      36.98648401781386
+     ],
+     "t_offset_m": [
+      -1.0,
+      1.0
+     ],
+     "panels": 2,
+     "note": "The bypass collar (TD-F) is a planar truss in each blade plane at r 35-37 m from x 93.6 forward (chords r 0.76 m at the rotor bay). ISSA drew the LOW forward tabs as one double-faced sheet in the blade plane, r 31.5-37 m, x 93.4-106.45: on the real planes that sheet runs through the collar truss (it cleared it only at the wrong azimuths). WSI-1.0 splits each tab into two single-face panels 1.0 m either side of the plane (outer face white, inner face low-emissivity toward the truss), hung from the collar truss nodes on sliding clevises: the same radiating face area (two faces per blade), the collar unchanged, +1 panel structure per blade (+7.2 t, ledger row)."
     },
     "register": "",
     "maturity": "M2 (DR-C-02 APPROVED)",
-    "shifted_with_farm_m": 0.0
+    "shifted_with_farm_m": 0.0,
+    "angular_reference": "production"
    },
    {
-    "id": "RAD-HOT-MAN-330",
+    "id": "RAD-HOT-MAN-270",
     "name": "HOT forward-fin manifolds, blade 330",
     "owner": "ISSA",
     "mass_t": 5.9597361978198515,
     "cg": [
      -46.0,
-     19.052558883257646,
-     -11.00000000000001
+     -8.881784197001252e-15,
+     -22.000000000000004
     ],
     "envelope": {
      "x": [
       -111.6,
-      41.02056207739442
+      39.02056207739442
      ],
      "r": [
       6.5,
       37.0
      ],
      "pitch_m": 1.47,
-     "count": 105
+     "count": 104
     },
     "register": "FT-06",
     "maturity": "M2",
-    "shifted_with_farm_m": 0.0
+    "shifted_with_farm_m": 0.0,
+    "angular_reference": "production"
    },
    {
-    "id": "RAD-L2-330",
+    "id": "RAD-L2-270",
     "name": "L2 radiator section, blade 330",
     "owner": "ISSA",
     "mass_t": 28.84666102115054,
     "cg": [
-     45.71028103869721,
-     19.052558883257646,
-     -11.00000000000001
+     45.21028103869721,
+     -8.881784197001252e-15,
+     -22.000000000000004
     ],
     "envelope": {
      "x": [
-      41.02056207739442,
-      50.4
+      40.52056207739442,
+      49.9
      ],
      "r": [
       6.5,
@@ -752,17 +805,18 @@
     },
     "register": "",
     "maturity": "M2",
-    "shifted_with_farm_m": 0.0
+    "shifted_with_farm_m": 0.0,
+    "angular_reference": "production"
    },
    {
-    "id": "RAD-LOWTAB-330",
+    "id": "RAD-LOWTAB-270",
     "name": "LOW forward tip extension, blade 330",
     "owner": "ISSA (panel, spar) / PSA (root frame lugs)",
     "mass_t": 2.3881499999999996,
     "cg": [
      99.92500000000001,
-     29.661370079617015,
-     -17.125000000000014
+     -1.2434497875801753e-14,
+     -34.25
     ],
     "envelope": {
      "x": [
@@ -771,298 +825,305 @@
      ],
      "r": [
       31.5,
-      37.0
-     ]
+      36.98648401781386
+     ],
+     "t_offset_m": [
+      -1.0,
+      1.0
+     ],
+     "panels": 2,
+     "note": "The bypass collar (TD-F) is a planar truss in each blade plane at r 35-37 m from x 93.6 forward (chords r 0.76 m at the rotor bay). ISSA drew the LOW forward tabs as one double-faced sheet in the blade plane, r 31.5-37 m, x 93.4-106.45: on the real planes that sheet runs through the collar truss (it cleared it only at the wrong azimuths). WSI-1.0 splits each tab into two single-face panels 1.0 m either side of the plane (outer face white, inner face low-emissivity toward the truss), hung from the collar truss nodes on sliding clevises: the same radiating face area (two faces per blade), the collar unchanged, +1 panel structure per blade (+7.2 t, ledger row)."
     },
     "register": "",
     "maturity": "M2 (DR-C-02 APPROVED)",
-    "shifted_with_farm_m": 0.0
+    "shifted_with_farm_m": 0.0,
+    "angular_reference": "production"
    },
    {
     "id": "FARM-O1",
     "name": "Propellant vessel O1 (helium-3)",
     "owner": "ISSA (vessel, contents) / PSA (deck, hoop, keel)",
-    "mass_t": 582.2521248081549,
+    "mass_t": 583.5820987136283,
     "cg": [
-     149.67803833829882,
+     149.76724285934117,
      27.58768925023175,
      2.9969821208421337
     ],
     "envelope": {
      "x": [
       109.25,
-      190.1060766765977
+      190.28448571868236
      ],
      "R": 27.75,
      "a": 6.45
     },
     "register": "",
     "maturity": "M2",
-    "shifted_with_farm_m": 26.806066492661866
+    "shifted_with_farm_m": 26.984475534746526
    },
    {
     "id": "FARM-O2",
     "name": "Propellant vessel O2 (helium-3)",
     "owner": "ISSA (vessel, contents) / PSA (deck, hoop, keel)",
-    "mass_t": 582.2521248081549,
+    "mass_t": 583.5820987136283,
     "cg": [
-     149.67803833829882,
+     149.76724285934117,
      9.080296696670132,
      26.22233231237148
     ],
     "envelope": {
      "x": [
       109.25,
-      190.1060766765977
+      190.28448571868236
      ],
      "R": 27.75,
      "a": 6.45
     },
     "register": "",
     "maturity": "M2",
-    "shifted_with_farm_m": 26.806066492661866
+    "shifted_with_farm_m": 26.984475534746526
    },
    {
     "id": "FARM-O3",
     "name": "Propellant vessel O3 (hydrogen)",
     "owner": "ISSA (vessel, contents) / PSA (deck, hoop, keel)",
-    "mass_t": 699.7454138311926,
+    "mass_t": 701.3459613328138,
     "cg": [
-     149.67803833829882,
+     149.76724285934117,
      -5.390003246354222,
      27.221505560940066
     ],
     "envelope": {
      "x": [
       109.25,
-      190.1060766765977
+      190.28448571868236
      ],
      "R": 27.75,
      "a": 6.45
     },
     "register": "",
     "maturity": "M2",
-    "shifted_with_farm_m": 26.806066492661866
+    "shifted_with_farm_m": 26.984475534746526
    },
    {
     "id": "FARM-O4",
     "name": "Propellant vessel O4 (helium-3)",
     "owner": "ISSA (vessel, contents) / PSA (deck, hoop, keel)",
-    "mass_t": 582.2521248081549,
+    "mass_t": 583.5820987136283,
     "cg": [
-     149.67803833829882,
+     149.76724285934117,
      -18.387706337986717,
      20.783521251894808
     ],
     "envelope": {
      "x": [
       109.25,
-      190.1060766765977
+      190.28448571868236
      ],
      "R": 27.75,
      "a": 6.45
     },
     "register": "",
     "maturity": "M2",
-    "shifted_with_farm_m": 26.806066492661866
+    "shifted_with_farm_m": 26.984475534746526
    },
    {
     "id": "FARM-O5",
     "name": "Propellant vessel O5 (helium-3)",
     "owner": "ISSA (vessel, contents) / PSA (deck, hoop, keel)",
-    "mass_t": 582.2521248081549,
+    "mass_t": 583.5820987136283,
     "cg": [
-     149.67803833829882,
+     149.76724285934117,
      -27.603003175001586,
      2.852492895846097
     ],
     "envelope": {
      "x": [
       109.25,
-      190.1060766765977
+      190.28448571868236
      ],
      "R": 27.75,
      "a": 6.45
     },
     "register": "",
     "maturity": "M2",
-    "shifted_with_farm_m": 26.806066492661866
+    "shifted_with_farm_m": 26.984475534746526
    },
    {
     "id": "FARM-O6",
     "name": "Propellant vessel O6 (hydrogen)",
     "owner": "ISSA (vessel, contents) / PSA (deck, hoop, keel)",
-    "mass_t": 699.7454138311926,
+    "mass_t": 701.3459613328138,
     "cg": [
-     149.67803833829882,
+     149.76724285934117,
      -18.69400137081989,
      -20.50845710305346
     ],
     "envelope": {
      "x": [
       109.25,
-      190.1060766765977
+      190.28448571868236
      ],
      "R": 27.75,
      "a": 6.45
     },
     "register": "",
     "maturity": "M2",
-    "shifted_with_farm_m": 26.806066492661866
+    "shifted_with_farm_m": 26.984475534746526
    },
    {
     "id": "FARM-O7",
     "name": "Propellant vessel O7 (helium-3)",
     "owner": "ISSA (vessel, contents) / PSA (deck, hoop, keel)",
-    "mass_t": 582.2521248081549,
+    "mass_t": 583.5820987136283,
     "cg": [
-     149.67803833829882,
+     149.76724285934117,
      -5.793234476286982,
      -27.13855070380067
     ],
     "envelope": {
      "x": [
       109.25,
-      190.1060766765977
+      190.28448571868236
      ],
      "R": 27.75,
      "a": 6.45
     },
     "register": "",
     "maturity": "M2",
-    "shifted_with_farm_m": 26.806066492661866
+    "shifted_with_farm_m": 26.984475534746526
    },
    {
     "id": "FARM-O8",
     "name": "Propellant vessel O8 (helium-3)",
     "owner": "ISSA (vessel, contents) / PSA (deck, hoop, keel)",
-    "mass_t": 582.2521248081549,
+    "mass_t": 583.5820987136283,
     "cg": [
-     149.67803833829882,
+     149.76724285934117,
      11.331170275583437,
      -25.331148418216934
     ],
     "envelope": {
      "x": [
       109.25,
-      190.1060766765977
+      190.28448571868236
      ],
      "R": 27.75,
      "a": 6.45
     },
     "register": "",
     "maturity": "M2",
-    "shifted_with_farm_m": 26.806066492661866
+    "shifted_with_farm_m": 26.984475534746526
    },
    {
     "id": "FARM-O9",
     "name": "Propellant vessel O9 (hydrogen)",
     "owner": "ISSA (vessel, contents) / PSA (deck, hoop, keel)",
-    "mass_t": 699.7454138311926,
+    "mass_t": 701.3459613328138,
     "cg": [
-     149.67803833829882,
+     149.76724285934117,
      25.33114841821693,
      -11.33117027558345
     ],
     "envelope": {
      "x": [
       109.25,
-      190.1060766765977
+      190.28448571868236
      ],
      "R": 27.75,
      "a": 6.45
     },
     "register": "",
     "maturity": "M2",
-    "shifted_with_farm_m": 26.806066492661866
+    "shifted_with_farm_m": 26.984475534746526
    },
    {
     "id": "FARM-I1",
     "name": "Propellant vessel I1 (deuterium)",
     "owner": "ISSA (vessel, contents) / PSA (deck, hoop, keel)",
-    "mass_t": 1166.4347937281286,
+    "mass_t": 1169.099151266722,
     "cg": [
-     149.67803833829882,
+     149.76724285934117,
      -0.8758886748066362,
      13.47155592458961
     ],
     "envelope": {
      "x": [
       109.25,
-      190.1060766765977
+      190.28448571868236
      ],
      "R": 13.5,
      "a": 5.45
     },
     "register": "",
     "maturity": "M2",
-    "shifted_with_farm_m": 26.806066492661866
+    "shifted_with_farm_m": 26.984475534746526
    },
    {
     "id": "FARM-I2",
     "name": "Propellant vessel I2 (hydrogen)",
     "owner": "ISSA (vessel, contents) / PSA (deck, hoop, keel)",
-    "mass_t": 501.72198406499155,
+    "mass_t": 502.86471683324066,
     "cg": [
-     149.67803833829882,
+     149.76724285934117,
      -11.726525444915582,
      6.6886920238375
     ],
     "envelope": {
      "x": [
       109.25,
-      190.1060766765977
+      190.28448571868236
      ],
      "R": 13.5,
      "a": 5.45
     },
     "register": "",
     "maturity": "M2",
-    "shifted_with_farm_m": 26.806066492661866
+    "shifted_with_farm_m": 26.984475534746526
    },
    {
     "id": "FARM-I3",
     "name": "Propellant vessel I3 (deuterium)",
     "owner": "ISSA (vessel, contents) / PSA (deck, hoop, keel)",
-    "mass_t": 1166.4347937281286,
+    "mass_t": 1169.099151266722,
     "cg": [
-     149.67803833829882,
+     149.76724285934117,
      0.8758886748066406,
      -13.47155592458961
     ],
     "envelope": {
      "x": [
       109.25,
-      190.1060766765977
+      190.28448571868236
      ],
      "R": 13.5,
      "a": 5.45
     },
     "register": "",
     "maturity": "M2",
-    "shifted_with_farm_m": 26.806066492661866
+    "shifted_with_farm_m": 26.984475534746526
    },
    {
     "id": "FARM-I4",
     "name": "Propellant vessel I4 (hydrogen)",
     "owner": "ISSA (vessel, contents) / PSA (deck, hoop, keel)",
-    "mass_t": 501.72198406499155,
+    "mass_t": 502.86471683324066,
     "cg": [
-     149.67803833829882,
+     149.76724285934117,
      13.47094115605268,
      -0.8852933808439356
     ],
     "envelope": {
      "x": [
       109.25,
-      190.1060766765977
+      190.28448571868236
      ],
      "R": 13.5,
      "a": 5.45
     },
     "register": "",
     "maturity": "M2",
-    "shifted_with_farm_m": 26.806066492661866
+    "shifted_with_farm_m": 26.984475534746526
    },
    {
     "id": "BROW-TRANSLATION",
@@ -1070,24 +1131,24 @@
     "owner": "PSA (structure) / ISSA (interfaces)",
     "mass_t": null,
     "cg": [
-     195.5060766765977,
+     195.68448571868237,
      0.0,
      0.0
     ],
     "envelope": {
      "x": [
-      194.0060766765977,
-      197.0060766765977
+      194.18448571868237,
+      197.18448571868237
      ],
      "r": [
       0.0,
       45.0
      ],
-     "translation_m": 52.256076676597694
+     "translation_m": 52.43448571868235
     },
     "register": "",
     "maturity": "M1",
-    "shifted_with_farm_m": 26.806066492661866
+    "shifted_with_farm_m": 26.984475534746526
    },
    {
     "id": "MRU-RAIL",
@@ -1208,7 +1269,7 @@
     "owner": "ISSA",
     "mass_t": 1.0381213314650906,
     "cg": [
-     191.1060766765977,
+     191.28448571868236,
      27.58768925023175,
      2.9969821208421337
     ],
@@ -1221,7 +1282,7 @@
     },
     "register": "",
     "maturity": "M2",
-    "shifted_with_farm_m": 26.806066492661866
+    "shifted_with_farm_m": 26.984475534746526
    },
    {
     "id": "CRYO-O2",
@@ -1229,7 +1290,7 @@
     "owner": "ISSA",
     "mass_t": 1.0381213314650906,
     "cg": [
-     191.1060766765977,
+     191.28448571868236,
      9.080296696670132,
      26.22233231237148
     ],
@@ -1242,7 +1303,7 @@
     },
     "register": "",
     "maturity": "M2",
-    "shifted_with_farm_m": 26.806066492661866
+    "shifted_with_farm_m": 26.984475534746526
    },
    {
     "id": "CRYO-O3",
@@ -1250,7 +1311,7 @@
     "owner": "ISSA",
     "mass_t": 1.0381213314650906,
     "cg": [
-     191.1060766765977,
+     191.28448571868236,
      -5.390003246354222,
      27.221505560940066
     ],
@@ -1263,7 +1324,7 @@
     },
     "register": "",
     "maturity": "M2",
-    "shifted_with_farm_m": 26.806066492661866
+    "shifted_with_farm_m": 26.984475534746526
    },
    {
     "id": "CRYO-O4",
@@ -1271,7 +1332,7 @@
     "owner": "ISSA",
     "mass_t": 1.0381213314650906,
     "cg": [
-     191.1060766765977,
+     191.28448571868236,
      -18.387706337986717,
      20.783521251894808
     ],
@@ -1284,7 +1345,7 @@
     },
     "register": "",
     "maturity": "M2",
-    "shifted_with_farm_m": 26.806066492661866
+    "shifted_with_farm_m": 26.984475534746526
    },
    {
     "id": "CRYO-O5",
@@ -1292,7 +1353,7 @@
     "owner": "ISSA",
     "mass_t": 1.0381213314650906,
     "cg": [
-     191.1060766765977,
+     191.28448571868236,
      -27.603003175001586,
      2.852492895846097
     ],
@@ -1305,7 +1366,7 @@
     },
     "register": "",
     "maturity": "M2",
-    "shifted_with_farm_m": 26.806066492661866
+    "shifted_with_farm_m": 26.984475534746526
    },
    {
     "id": "CRYO-O6",
@@ -1313,7 +1374,7 @@
     "owner": "ISSA",
     "mass_t": 1.0381213314650906,
     "cg": [
-     191.1060766765977,
+     191.28448571868236,
      -18.69400137081989,
      -20.50845710305346
     ],
@@ -1326,7 +1387,7 @@
     },
     "register": "",
     "maturity": "M2",
-    "shifted_with_farm_m": 26.806066492661866
+    "shifted_with_farm_m": 26.984475534746526
    },
    {
     "id": "CRYO-O7",
@@ -1334,7 +1395,7 @@
     "owner": "ISSA",
     "mass_t": 1.0381213314650906,
     "cg": [
-     191.1060766765977,
+     191.28448571868236,
      -5.793234476286982,
      -27.13855070380067
     ],
@@ -1347,7 +1408,7 @@
     },
     "register": "",
     "maturity": "M2",
-    "shifted_with_farm_m": 26.806066492661866
+    "shifted_with_farm_m": 26.984475534746526
    },
    {
     "id": "CRYO-O8",
@@ -1355,7 +1416,7 @@
     "owner": "ISSA",
     "mass_t": 1.0381213314650906,
     "cg": [
-     191.1060766765977,
+     191.28448571868236,
      11.331170275583437,
      -25.331148418216934
     ],
@@ -1368,7 +1429,7 @@
     },
     "register": "",
     "maturity": "M2",
-    "shifted_with_farm_m": 26.806066492661866
+    "shifted_with_farm_m": 26.984475534746526
    },
    {
     "id": "CRYO-O9",
@@ -1376,7 +1437,7 @@
     "owner": "ISSA",
     "mass_t": 1.0381213314650906,
     "cg": [
-     191.1060766765977,
+     191.28448571868236,
      25.33114841821693,
      -11.33117027558345
     ],
@@ -1389,7 +1450,7 @@
     },
     "register": "",
     "maturity": "M2",
-    "shifted_with_farm_m": 26.806066492661866
+    "shifted_with_farm_m": 26.984475534746526
    },
    {
     "id": "CRYO-I1",
@@ -1397,7 +1458,7 @@
     "owner": "ISSA",
     "mass_t": 1.0381213314650906,
     "cg": [
-     191.1060766765977,
+     191.28448571868236,
      -0.8758886748066362,
      13.47155592458961
     ],
@@ -1410,7 +1471,7 @@
     },
     "register": "",
     "maturity": "M2",
-    "shifted_with_farm_m": 26.806066492661866
+    "shifted_with_farm_m": 26.984475534746526
    },
    {
     "id": "CRYO-I2",
@@ -1418,7 +1479,7 @@
     "owner": "ISSA",
     "mass_t": 1.0381213314650906,
     "cg": [
-     191.1060766765977,
+     191.28448571868236,
      -11.726525444915582,
      6.6886920238375
     ],
@@ -1431,7 +1492,7 @@
     },
     "register": "",
     "maturity": "M2",
-    "shifted_with_farm_m": 26.806066492661866
+    "shifted_with_farm_m": 26.984475534746526
    },
    {
     "id": "CRYO-I3",
@@ -1439,7 +1500,7 @@
     "owner": "ISSA",
     "mass_t": 1.0381213314650906,
     "cg": [
-     191.1060766765977,
+     191.28448571868236,
      0.8758886748066406,
      -13.47155592458961
     ],
@@ -1452,7 +1513,7 @@
     },
     "register": "",
     "maturity": "M2",
-    "shifted_with_farm_m": 26.806066492661866
+    "shifted_with_farm_m": 26.984475534746526
    },
    {
     "id": "CRYO-I4",
@@ -1460,7 +1521,7 @@
     "owner": "ISSA",
     "mass_t": 1.0381213314650906,
     "cg": [
-     191.1060766765977,
+     191.28448571868236,
      13.47094115605268,
      -0.8852933808439356
     ],
@@ -1473,7 +1534,7 @@
     },
     "register": "",
     "maturity": "M2",
-    "shifted_with_farm_m": 26.806066492661866
+    "shifted_with_farm_m": 26.984475534746526
    },
    {
     "id": "EXT-TA",
@@ -1482,15 +1543,15 @@
     "mass_t": 2.5,
     "cg": [
      -129.0,
-     -1.3226185430791415e-15,
-     -7.2
+     -6.235382907247959,
+     -3.5999999999999996
     ],
     "envelope": {
      "x": [
       -133.5,
       -125.0
      ],
-     "az": 270.0,
+     "az": 210.0,
      "r": [
       6.5,
       13.0
@@ -1499,7 +1560,8 @@
     },
     "register": "FT-07 (PROVISIONAL)",
     "maturity": "M2",
-    "shifted_with_farm_m": 0.0
+    "shifted_with_farm_m": 0.0,
+    "note": "moved from az 270 (inside the 270 deg blade plane, r 6.5-13) to az 210, mid-wedge between the 150 and 270 deg blades"
    }
   ],
   "mounts": [
@@ -1559,777 +1621,933 @@
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-90-S0",
+    "id": "H6A-30-S0",
     "type": "slide",
     "x": -111.6,
-    "az": 90.0,
-    "r": 6.523755521358693,
-    "dof": "radial/lateral"
+    "az": 10.589675493959106,
+    "r": 6.530182771649229,
+    "dof": "radial/lateral",
+    "blade_az": 30.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-90-S1",
+    "id": "H6A-30-S1",
     "type": "slide",
-    "x": -105.2408099134419,
-    "az": 90.0,
-    "r": 6.523755521358693,
-    "dof": "radial/lateral"
+    "x": -105.32414324677522,
+    "az": 10.589675493959106,
+    "r": 6.530182771649229,
+    "dof": "radial/lateral",
+    "blade_az": 30.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-90-S2",
+    "id": "H6A-30-S2",
     "type": "anchor",
-    "x": -98.88161982688379,
-    "az": 90.0,
-    "r": 6.523755521358693,
-    "dof": "axial anchor"
+    "x": -99.04828649355046,
+    "az": 10.589675493959106,
+    "r": 6.530182771649229,
+    "dof": "axial anchor",
+    "blade_az": 30.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-90-S3",
+    "id": "H6A-30-S3",
     "type": "slide",
-    "x": -92.52242974032569,
-    "az": 90.0,
-    "r": 6.523755521358693,
-    "dof": "radial/lateral"
+    "x": -92.77242974032569,
+    "az": 10.589675493959106,
+    "r": 6.530182771649229,
+    "dof": "radial/lateral",
+    "blade_az": 30.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-90-S4",
+    "id": "H6A-30-S4",
     "type": "slide",
-    "x": -86.16323965376759,
-    "az": 90.0,
-    "r": 6.523755521358693,
-    "dof": "radial/lateral"
+    "x": -86.49657298710092,
+    "az": 10.589675493959106,
+    "r": 6.530182771649229,
+    "dof": "radial/lateral",
+    "blade_az": 30.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-90-S5",
+    "id": "H6A-30-S5",
     "type": "slide",
-    "x": -79.80404956720949,
-    "az": 90.0,
-    "r": 6.523755521358693,
-    "dof": "radial/lateral"
+    "x": -80.22071623387616,
+    "az": 10.589675493959106,
+    "r": 6.530182771649229,
+    "dof": "radial/lateral",
+    "blade_az": 30.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-90-S6",
+    "id": "H6A-30-S6",
     "type": "anchor",
-    "x": -73.44485948065139,
-    "az": 90.0,
-    "r": 6.523755521358693,
-    "dof": "axial anchor"
+    "x": -73.94485948065139,
+    "az": 10.589675493959106,
+    "r": 6.530182771649229,
+    "dof": "axial anchor",
+    "blade_az": 30.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-90-S7",
+    "id": "H6A-30-S7",
     "type": "slide",
-    "x": -67.08566939409329,
-    "az": 90.0,
-    "r": 6.523755521358693,
-    "dof": "radial/lateral"
+    "x": -67.66900272742663,
+    "az": 10.589675493959106,
+    "r": 6.530182771649229,
+    "dof": "radial/lateral",
+    "blade_az": 30.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-90-S8",
+    "id": "H6A-30-S8",
     "type": "slide",
-    "x": -60.726479307535186,
-    "az": 90.0,
-    "r": 6.523755521358693,
-    "dof": "radial/lateral"
+    "x": -61.39314597420185,
+    "az": 10.589675493959106,
+    "r": 6.530182771649229,
+    "dof": "radial/lateral",
+    "blade_az": 30.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-90-S9",
+    "id": "H6A-30-S9",
     "type": "slide",
-    "x": -54.367289220977085,
-    "az": 90.0,
-    "r": 6.523755521358693,
-    "dof": "radial/lateral"
+    "x": -55.117289220977085,
+    "az": 10.589675493959106,
+    "r": 6.530182771649229,
+    "dof": "radial/lateral",
+    "blade_az": 30.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-90-S10",
+    "id": "H6A-30-S10",
     "type": "anchor",
-    "x": -48.008099134418984,
-    "az": 90.0,
-    "r": 6.523755521358693,
-    "dof": "axial anchor"
+    "x": -48.84143246775232,
+    "az": 10.589675493959106,
+    "r": 6.530182771649229,
+    "dof": "axial anchor",
+    "blade_az": 30.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-90-S11",
+    "id": "H6A-30-S11",
     "type": "slide",
-    "x": -41.64890904786088,
-    "az": 90.0,
-    "r": 6.523755521358693,
-    "dof": "radial/lateral"
+    "x": -42.565575714527554,
+    "az": 10.589675493959106,
+    "r": 6.530182771649229,
+    "dof": "radial/lateral",
+    "blade_az": 30.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-90-S12",
+    "id": "H6A-30-S12",
     "type": "slide",
-    "x": -35.28971896130278,
-    "az": 90.0,
-    "r": 6.523755521358693,
-    "dof": "radial/lateral"
+    "x": -36.28971896130278,
+    "az": 10.589675493959106,
+    "r": 6.530182771649229,
+    "dof": "radial/lateral",
+    "blade_az": 30.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-90-S13",
+    "id": "H6A-30-S13",
     "type": "slide",
-    "x": -28.93052887474468,
-    "az": 90.0,
-    "r": 6.523755521358693,
-    "dof": "radial/lateral"
+    "x": -30.01386220807801,
+    "az": 10.589675493959106,
+    "r": 6.530182771649229,
+    "dof": "radial/lateral",
+    "blade_az": 30.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-90-S14",
+    "id": "H6A-30-S14",
     "type": "anchor",
-    "x": -22.57133878818658,
-    "az": 90.0,
-    "r": 6.523755521358693,
-    "dof": "axial anchor"
+    "x": -23.73800545485325,
+    "az": 10.589675493959106,
+    "r": 6.530182771649229,
+    "dof": "axial anchor",
+    "blade_az": 30.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-90-S15",
+    "id": "H6A-30-S15",
     "type": "slide",
-    "x": -16.21214870162848,
-    "az": 90.0,
-    "r": 6.523755521358693,
-    "dof": "radial/lateral"
+    "x": -17.46214870162848,
+    "az": 10.589675493959106,
+    "r": 6.530182771649229,
+    "dof": "radial/lateral",
+    "blade_az": 30.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-90-S16",
+    "id": "H6A-30-S16",
     "type": "slide",
-    "x": -9.852958615070378,
-    "az": 90.0,
-    "r": 6.523755521358693,
-    "dof": "radial/lateral"
+    "x": -11.186291948403706,
+    "az": 10.589675493959106,
+    "r": 6.530182771649229,
+    "dof": "radial/lateral",
+    "blade_az": 30.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-90-S17",
+    "id": "H6A-30-S17",
     "type": "slide",
-    "x": -3.493768528512277,
-    "az": 90.0,
-    "r": 6.523755521358693,
-    "dof": "radial/lateral"
+    "x": -4.910435195178948,
+    "az": 10.589675493959106,
+    "r": 6.530182771649229,
+    "dof": "radial/lateral",
+    "blade_az": 30.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-90-S18",
+    "id": "H6A-30-S18",
     "type": "anchor",
-    "x": 2.865421558045824,
-    "az": 90.0,
-    "r": 6.523755521358693,
-    "dof": "axial anchor"
+    "x": 1.3654215580458242,
+    "az": 10.589675493959106,
+    "r": 6.530182771649229,
+    "dof": "axial anchor",
+    "blade_az": 30.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-90-S19",
+    "id": "H6A-30-S19",
     "type": "slide",
-    "x": 9.224611644603925,
-    "az": 90.0,
-    "r": 6.523755521358693,
-    "dof": "radial/lateral"
+    "x": 7.641278311270597,
+    "az": 10.589675493959106,
+    "r": 6.530182771649229,
+    "dof": "radial/lateral",
+    "blade_az": 30.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-90-S20",
+    "id": "H6A-30-S20",
     "type": "slide",
-    "x": 15.583801731162026,
-    "az": 90.0,
-    "r": 6.523755521358693,
-    "dof": "radial/lateral"
+    "x": 13.917135064495355,
+    "az": 10.589675493959106,
+    "r": 6.530182771649229,
+    "dof": "radial/lateral",
+    "blade_az": 30.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-90-S21",
+    "id": "H6A-30-S21",
     "type": "slide",
-    "x": 21.942991817720127,
-    "az": 90.0,
-    "r": 6.523755521358693,
-    "dof": "radial/lateral"
+    "x": 20.192991817720127,
+    "az": 10.589675493959106,
+    "r": 6.530182771649229,
+    "dof": "radial/lateral",
+    "blade_az": 30.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-90-S22",
+    "id": "H6A-30-S22",
     "type": "anchor",
-    "x": 28.30218190427823,
-    "az": 90.0,
-    "r": 6.523755521358693,
-    "dof": "axial anchor"
+    "x": 26.468848570944886,
+    "az": 10.589675493959106,
+    "r": 6.530182771649229,
+    "dof": "axial anchor",
+    "blade_az": 30.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-90-S23",
+    "id": "H6A-30-S23",
     "type": "slide",
-    "x": 34.66137199083633,
-    "az": 90.0,
-    "r": 6.523755521358693,
-    "dof": "radial/lateral"
+    "x": 32.74470532416967,
+    "az": 10.589675493959106,
+    "r": 6.530182771649229,
+    "dof": "radial/lateral",
+    "blade_az": 30.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-90-S24",
+    "id": "H6A-30-S24",
     "type": "slide",
-    "x": 41.02056207739443,
-    "az": 90.0,
-    "r": 6.523755521358693,
-    "dof": "radial/lateral"
+    "x": 39.02056207739443,
+    "az": 10.589675493959106,
+    "r": 6.530182771649229,
+    "dof": "radial/lateral",
+    "blade_az": 30.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-210-S0",
+    "id": "H6A-150-S0",
     "type": "slide",
     "x": -111.6,
-    "az": 210.0,
-    "r": 6.523755521358693,
-    "dof": "radial/lateral"
+    "az": 130.5896754939591,
+    "r": 6.530182771649229,
+    "dof": "radial/lateral",
+    "blade_az": 150.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-210-S1",
+    "id": "H6A-150-S1",
     "type": "slide",
-    "x": -105.2408099134419,
-    "az": 210.0,
-    "r": 6.523755521358693,
-    "dof": "radial/lateral"
+    "x": -105.32414324677522,
+    "az": 130.5896754939591,
+    "r": 6.530182771649229,
+    "dof": "radial/lateral",
+    "blade_az": 150.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-210-S2",
+    "id": "H6A-150-S2",
     "type": "anchor",
-    "x": -98.88161982688379,
-    "az": 210.0,
-    "r": 6.523755521358693,
-    "dof": "axial anchor"
+    "x": -99.04828649355046,
+    "az": 130.5896754939591,
+    "r": 6.530182771649229,
+    "dof": "axial anchor",
+    "blade_az": 150.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-210-S3",
+    "id": "H6A-150-S3",
     "type": "slide",
-    "x": -92.52242974032569,
-    "az": 210.0,
-    "r": 6.523755521358693,
-    "dof": "radial/lateral"
+    "x": -92.77242974032569,
+    "az": 130.5896754939591,
+    "r": 6.530182771649229,
+    "dof": "radial/lateral",
+    "blade_az": 150.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-210-S4",
+    "id": "H6A-150-S4",
     "type": "slide",
-    "x": -86.16323965376759,
-    "az": 210.0,
-    "r": 6.523755521358693,
-    "dof": "radial/lateral"
+    "x": -86.49657298710092,
+    "az": 130.5896754939591,
+    "r": 6.530182771649229,
+    "dof": "radial/lateral",
+    "blade_az": 150.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-210-S5",
+    "id": "H6A-150-S5",
     "type": "slide",
-    "x": -79.80404956720949,
-    "az": 210.0,
-    "r": 6.523755521358693,
-    "dof": "radial/lateral"
+    "x": -80.22071623387616,
+    "az": 130.5896754939591,
+    "r": 6.530182771649229,
+    "dof": "radial/lateral",
+    "blade_az": 150.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-210-S6",
+    "id": "H6A-150-S6",
     "type": "anchor",
-    "x": -73.44485948065139,
-    "az": 210.0,
-    "r": 6.523755521358693,
-    "dof": "axial anchor"
+    "x": -73.94485948065139,
+    "az": 130.5896754939591,
+    "r": 6.530182771649229,
+    "dof": "axial anchor",
+    "blade_az": 150.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-210-S7",
+    "id": "H6A-150-S7",
     "type": "slide",
-    "x": -67.08566939409329,
-    "az": 210.0,
-    "r": 6.523755521358693,
-    "dof": "radial/lateral"
+    "x": -67.66900272742663,
+    "az": 130.5896754939591,
+    "r": 6.530182771649229,
+    "dof": "radial/lateral",
+    "blade_az": 150.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-210-S8",
+    "id": "H6A-150-S8",
     "type": "slide",
-    "x": -60.726479307535186,
-    "az": 210.0,
-    "r": 6.523755521358693,
-    "dof": "radial/lateral"
+    "x": -61.39314597420185,
+    "az": 130.5896754939591,
+    "r": 6.530182771649229,
+    "dof": "radial/lateral",
+    "blade_az": 150.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-210-S9",
+    "id": "H6A-150-S9",
     "type": "slide",
-    "x": -54.367289220977085,
-    "az": 210.0,
-    "r": 6.523755521358693,
-    "dof": "radial/lateral"
+    "x": -55.117289220977085,
+    "az": 130.5896754939591,
+    "r": 6.530182771649229,
+    "dof": "radial/lateral",
+    "blade_az": 150.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-210-S10",
+    "id": "H6A-150-S10",
     "type": "anchor",
-    "x": -48.008099134418984,
-    "az": 210.0,
-    "r": 6.523755521358693,
-    "dof": "axial anchor"
+    "x": -48.84143246775232,
+    "az": 130.5896754939591,
+    "r": 6.530182771649229,
+    "dof": "axial anchor",
+    "blade_az": 150.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-210-S11",
+    "id": "H6A-150-S11",
     "type": "slide",
-    "x": -41.64890904786088,
-    "az": 210.0,
-    "r": 6.523755521358693,
-    "dof": "radial/lateral"
+    "x": -42.565575714527554,
+    "az": 130.5896754939591,
+    "r": 6.530182771649229,
+    "dof": "radial/lateral",
+    "blade_az": 150.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-210-S12",
+    "id": "H6A-150-S12",
     "type": "slide",
-    "x": -35.28971896130278,
-    "az": 210.0,
-    "r": 6.523755521358693,
-    "dof": "radial/lateral"
+    "x": -36.28971896130278,
+    "az": 130.5896754939591,
+    "r": 6.530182771649229,
+    "dof": "radial/lateral",
+    "blade_az": 150.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-210-S13",
+    "id": "H6A-150-S13",
     "type": "slide",
-    "x": -28.93052887474468,
-    "az": 210.0,
-    "r": 6.523755521358693,
-    "dof": "radial/lateral"
+    "x": -30.01386220807801,
+    "az": 130.5896754939591,
+    "r": 6.530182771649229,
+    "dof": "radial/lateral",
+    "blade_az": 150.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-210-S14",
+    "id": "H6A-150-S14",
     "type": "anchor",
-    "x": -22.57133878818658,
-    "az": 210.0,
-    "r": 6.523755521358693,
-    "dof": "axial anchor"
+    "x": -23.73800545485325,
+    "az": 130.5896754939591,
+    "r": 6.530182771649229,
+    "dof": "axial anchor",
+    "blade_az": 150.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-210-S15",
+    "id": "H6A-150-S15",
     "type": "slide",
-    "x": -16.21214870162848,
-    "az": 210.0,
-    "r": 6.523755521358693,
-    "dof": "radial/lateral"
+    "x": -17.46214870162848,
+    "az": 130.5896754939591,
+    "r": 6.530182771649229,
+    "dof": "radial/lateral",
+    "blade_az": 150.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-210-S16",
+    "id": "H6A-150-S16",
     "type": "slide",
-    "x": -9.852958615070378,
-    "az": 210.0,
-    "r": 6.523755521358693,
-    "dof": "radial/lateral"
+    "x": -11.186291948403706,
+    "az": 130.5896754939591,
+    "r": 6.530182771649229,
+    "dof": "radial/lateral",
+    "blade_az": 150.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-210-S17",
+    "id": "H6A-150-S17",
     "type": "slide",
-    "x": -3.493768528512277,
-    "az": 210.0,
-    "r": 6.523755521358693,
-    "dof": "radial/lateral"
+    "x": -4.910435195178948,
+    "az": 130.5896754939591,
+    "r": 6.530182771649229,
+    "dof": "radial/lateral",
+    "blade_az": 150.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-210-S18",
+    "id": "H6A-150-S18",
     "type": "anchor",
-    "x": 2.865421558045824,
-    "az": 210.0,
-    "r": 6.523755521358693,
-    "dof": "axial anchor"
+    "x": 1.3654215580458242,
+    "az": 130.5896754939591,
+    "r": 6.530182771649229,
+    "dof": "axial anchor",
+    "blade_az": 150.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-210-S19",
+    "id": "H6A-150-S19",
     "type": "slide",
-    "x": 9.224611644603925,
-    "az": 210.0,
-    "r": 6.523755521358693,
-    "dof": "radial/lateral"
+    "x": 7.641278311270597,
+    "az": 130.5896754939591,
+    "r": 6.530182771649229,
+    "dof": "radial/lateral",
+    "blade_az": 150.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-210-S20",
+    "id": "H6A-150-S20",
     "type": "slide",
-    "x": 15.583801731162026,
-    "az": 210.0,
-    "r": 6.523755521358693,
-    "dof": "radial/lateral"
+    "x": 13.917135064495355,
+    "az": 130.5896754939591,
+    "r": 6.530182771649229,
+    "dof": "radial/lateral",
+    "blade_az": 150.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-210-S21",
+    "id": "H6A-150-S21",
     "type": "slide",
-    "x": 21.942991817720127,
-    "az": 210.0,
-    "r": 6.523755521358693,
-    "dof": "radial/lateral"
+    "x": 20.192991817720127,
+    "az": 130.5896754939591,
+    "r": 6.530182771649229,
+    "dof": "radial/lateral",
+    "blade_az": 150.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-210-S22",
+    "id": "H6A-150-S22",
     "type": "anchor",
-    "x": 28.30218190427823,
-    "az": 210.0,
-    "r": 6.523755521358693,
-    "dof": "axial anchor"
+    "x": 26.468848570944886,
+    "az": 130.5896754939591,
+    "r": 6.530182771649229,
+    "dof": "axial anchor",
+    "blade_az": 150.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-210-S23",
+    "id": "H6A-150-S23",
     "type": "slide",
-    "x": 34.66137199083633,
-    "az": 210.0,
-    "r": 6.523755521358693,
-    "dof": "radial/lateral"
+    "x": 32.74470532416967,
+    "az": 130.5896754939591,
+    "r": 6.530182771649229,
+    "dof": "radial/lateral",
+    "blade_az": 150.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-210-S24",
+    "id": "H6A-150-S24",
     "type": "slide",
-    "x": 41.02056207739443,
-    "az": 210.0,
-    "r": 6.523755521358693,
-    "dof": "radial/lateral"
+    "x": 39.02056207739443,
+    "az": 130.5896754939591,
+    "r": 6.530182771649229,
+    "dof": "radial/lateral",
+    "blade_az": 150.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-330-S0",
+    "id": "H6A-270-S0",
     "type": "slide",
     "x": -111.6,
-    "az": 330.0,
-    "r": 6.523755521358693,
-    "dof": "radial/lateral"
+    "az": 250.5896754939591,
+    "r": 6.530182771649229,
+    "dof": "radial/lateral",
+    "blade_az": 270.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-330-S1",
+    "id": "H6A-270-S1",
     "type": "slide",
-    "x": -105.2408099134419,
-    "az": 330.0,
-    "r": 6.523755521358693,
-    "dof": "radial/lateral"
+    "x": -105.32414324677522,
+    "az": 250.5896754939591,
+    "r": 6.530182771649229,
+    "dof": "radial/lateral",
+    "blade_az": 270.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-330-S2",
+    "id": "H6A-270-S2",
     "type": "anchor",
-    "x": -98.88161982688379,
-    "az": 330.0,
-    "r": 6.523755521358693,
-    "dof": "axial anchor"
+    "x": -99.04828649355046,
+    "az": 250.5896754939591,
+    "r": 6.530182771649229,
+    "dof": "axial anchor",
+    "blade_az": 270.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-330-S3",
+    "id": "H6A-270-S3",
     "type": "slide",
-    "x": -92.52242974032569,
-    "az": 330.0,
-    "r": 6.523755521358693,
-    "dof": "radial/lateral"
+    "x": -92.77242974032569,
+    "az": 250.5896754939591,
+    "r": 6.530182771649229,
+    "dof": "radial/lateral",
+    "blade_az": 270.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-330-S4",
+    "id": "H6A-270-S4",
     "type": "slide",
-    "x": -86.16323965376759,
-    "az": 330.0,
-    "r": 6.523755521358693,
-    "dof": "radial/lateral"
+    "x": -86.49657298710092,
+    "az": 250.5896754939591,
+    "r": 6.530182771649229,
+    "dof": "radial/lateral",
+    "blade_az": 270.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-330-S5",
+    "id": "H6A-270-S5",
     "type": "slide",
-    "x": -79.80404956720949,
-    "az": 330.0,
-    "r": 6.523755521358693,
-    "dof": "radial/lateral"
+    "x": -80.22071623387616,
+    "az": 250.5896754939591,
+    "r": 6.530182771649229,
+    "dof": "radial/lateral",
+    "blade_az": 270.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-330-S6",
+    "id": "H6A-270-S6",
     "type": "anchor",
-    "x": -73.44485948065139,
-    "az": 330.0,
-    "r": 6.523755521358693,
-    "dof": "axial anchor"
+    "x": -73.94485948065139,
+    "az": 250.5896754939591,
+    "r": 6.530182771649229,
+    "dof": "axial anchor",
+    "blade_az": 270.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-330-S7",
+    "id": "H6A-270-S7",
     "type": "slide",
-    "x": -67.08566939409329,
-    "az": 330.0,
-    "r": 6.523755521358693,
-    "dof": "radial/lateral"
+    "x": -67.66900272742663,
+    "az": 250.5896754939591,
+    "r": 6.530182771649229,
+    "dof": "radial/lateral",
+    "blade_az": 270.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-330-S8",
+    "id": "H6A-270-S8",
     "type": "slide",
-    "x": -60.726479307535186,
-    "az": 330.0,
-    "r": 6.523755521358693,
-    "dof": "radial/lateral"
+    "x": -61.39314597420185,
+    "az": 250.5896754939591,
+    "r": 6.530182771649229,
+    "dof": "radial/lateral",
+    "blade_az": 270.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-330-S9",
+    "id": "H6A-270-S9",
     "type": "slide",
-    "x": -54.367289220977085,
-    "az": 330.0,
-    "r": 6.523755521358693,
-    "dof": "radial/lateral"
+    "x": -55.117289220977085,
+    "az": 250.5896754939591,
+    "r": 6.530182771649229,
+    "dof": "radial/lateral",
+    "blade_az": 270.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-330-S10",
+    "id": "H6A-270-S10",
     "type": "anchor",
-    "x": -48.008099134418984,
-    "az": 330.0,
-    "r": 6.523755521358693,
-    "dof": "axial anchor"
+    "x": -48.84143246775232,
+    "az": 250.5896754939591,
+    "r": 6.530182771649229,
+    "dof": "axial anchor",
+    "blade_az": 270.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-330-S11",
+    "id": "H6A-270-S11",
     "type": "slide",
-    "x": -41.64890904786088,
-    "az": 330.0,
-    "r": 6.523755521358693,
-    "dof": "radial/lateral"
+    "x": -42.565575714527554,
+    "az": 250.5896754939591,
+    "r": 6.530182771649229,
+    "dof": "radial/lateral",
+    "blade_az": 270.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-330-S12",
+    "id": "H6A-270-S12",
     "type": "slide",
-    "x": -35.28971896130278,
-    "az": 330.0,
-    "r": 6.523755521358693,
-    "dof": "radial/lateral"
+    "x": -36.28971896130278,
+    "az": 250.5896754939591,
+    "r": 6.530182771649229,
+    "dof": "radial/lateral",
+    "blade_az": 270.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-330-S13",
+    "id": "H6A-270-S13",
     "type": "slide",
-    "x": -28.93052887474468,
-    "az": 330.0,
-    "r": 6.523755521358693,
-    "dof": "radial/lateral"
+    "x": -30.01386220807801,
+    "az": 250.5896754939591,
+    "r": 6.530182771649229,
+    "dof": "radial/lateral",
+    "blade_az": 270.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-330-S14",
+    "id": "H6A-270-S14",
     "type": "anchor",
-    "x": -22.57133878818658,
-    "az": 330.0,
-    "r": 6.523755521358693,
-    "dof": "axial anchor"
+    "x": -23.73800545485325,
+    "az": 250.5896754939591,
+    "r": 6.530182771649229,
+    "dof": "axial anchor",
+    "blade_az": 270.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-330-S15",
+    "id": "H6A-270-S15",
     "type": "slide",
-    "x": -16.21214870162848,
-    "az": 330.0,
-    "r": 6.523755521358693,
-    "dof": "radial/lateral"
+    "x": -17.46214870162848,
+    "az": 250.5896754939591,
+    "r": 6.530182771649229,
+    "dof": "radial/lateral",
+    "blade_az": 270.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-330-S16",
+    "id": "H6A-270-S16",
     "type": "slide",
-    "x": -9.852958615070378,
-    "az": 330.0,
-    "r": 6.523755521358693,
-    "dof": "radial/lateral"
+    "x": -11.186291948403706,
+    "az": 250.5896754939591,
+    "r": 6.530182771649229,
+    "dof": "radial/lateral",
+    "blade_az": 270.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-330-S17",
+    "id": "H6A-270-S17",
     "type": "slide",
-    "x": -3.493768528512277,
-    "az": 330.0,
-    "r": 6.523755521358693,
-    "dof": "radial/lateral"
+    "x": -4.910435195178948,
+    "az": 250.5896754939591,
+    "r": 6.530182771649229,
+    "dof": "radial/lateral",
+    "blade_az": 270.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-330-S18",
+    "id": "H6A-270-S18",
     "type": "anchor",
-    "x": 2.865421558045824,
-    "az": 330.0,
-    "r": 6.523755521358693,
-    "dof": "axial anchor"
+    "x": 1.3654215580458242,
+    "az": 250.5896754939591,
+    "r": 6.530182771649229,
+    "dof": "axial anchor",
+    "blade_az": 270.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-330-S19",
+    "id": "H6A-270-S19",
     "type": "slide",
-    "x": 9.224611644603925,
-    "az": 330.0,
-    "r": 6.523755521358693,
-    "dof": "radial/lateral"
+    "x": 7.641278311270597,
+    "az": 250.5896754939591,
+    "r": 6.530182771649229,
+    "dof": "radial/lateral",
+    "blade_az": 270.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-330-S20",
+    "id": "H6A-270-S20",
     "type": "slide",
-    "x": 15.583801731162026,
-    "az": 330.0,
-    "r": 6.523755521358693,
-    "dof": "radial/lateral"
+    "x": 13.917135064495355,
+    "az": 250.5896754939591,
+    "r": 6.530182771649229,
+    "dof": "radial/lateral",
+    "blade_az": 270.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-330-S21",
+    "id": "H6A-270-S21",
     "type": "slide",
-    "x": 21.942991817720127,
-    "az": 330.0,
-    "r": 6.523755521358693,
-    "dof": "radial/lateral"
+    "x": 20.192991817720127,
+    "az": 250.5896754939591,
+    "r": 6.530182771649229,
+    "dof": "radial/lateral",
+    "blade_az": 270.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-330-S22",
+    "id": "H6A-270-S22",
     "type": "anchor",
-    "x": 28.30218190427823,
-    "az": 330.0,
-    "r": 6.523755521358693,
-    "dof": "axial anchor"
+    "x": 26.468848570944886,
+    "az": 250.5896754939591,
+    "r": 6.530182771649229,
+    "dof": "axial anchor",
+    "blade_az": 270.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-330-S23",
+    "id": "H6A-270-S23",
     "type": "slide",
-    "x": 34.66137199083633,
-    "az": 330.0,
-    "r": 6.523755521358693,
-    "dof": "radial/lateral"
+    "x": 32.74470532416967,
+    "az": 250.5896754939591,
+    "r": 6.530182771649229,
+    "dof": "radial/lateral",
+    "blade_az": 270.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
     "item": "TH-H6A-TRUNKS",
-    "id": "H6A-330-S24",
+    "id": "H6A-270-S24",
     "type": "slide",
-    "x": 41.02056207739443,
-    "az": 330.0,
-    "r": 6.523755521358693,
-    "dof": "radial/lateral"
+    "x": 39.02056207739443,
+    "az": 250.5896754939591,
+    "r": 6.530182771649229,
+    "dof": "radial/lateral",
+    "blade_az": 270.0,
+    "note": "shared saddle of the four-trunk column (ISSA saddle concept), on a PSA casing frame"
    },
    {
-    "item": "RAD-HOT-MAN-90",
-    "id": "HOT-90-ROOT",
+    "item": "RAD-HOT-MAN-30",
+    "id": "HOT-30-ROOT",
     "type": "slide",
     "note": "every manifold root on the trunk saddle line, radial slide; the blade root frame (PSA) carries the shear"
    },
    {
-    "item": "RAD-L2-90",
-    "id": "L2-90-A",
+    "item": "RAD-L2-30",
+    "id": "L2-30-A",
     "type": "anchor",
-    "x": 41.0,
-    "note": "structural interface station x 41.0 (owner SSI-D3); PSA verifies"
+    "x": 40.52056207739442,
+    "note": "L2 aft anchor at the section root, forward of bulkhead layer 3 (was x 41.0)"
    },
    {
-    "item": "RAD-L2-90",
-    "id": "L2-90-S",
+    "item": "RAD-L2-30",
+    "id": "L2-30-S",
     "type": "slide",
-    "x": 50.4
+    "x": 49.9
    },
    {
-    "item": "RAD-LOWTAB-90",
-    "id": "LT-90-C0",
+    "item": "RAD-LOWTAB-30",
+    "id": "LT-30-C0",
     "type": "clevis",
     "x": 93.4,
-    "r": 31.5
+    "r": 31.5,
+    "note": "clevis to the bypass collar truss node (x 93.6), one per split panel; the panels slide on the forward clevis"
    },
    {
-    "item": "RAD-LOWTAB-90",
-    "id": "LT-90-C1",
+    "item": "RAD-LOWTAB-30",
+    "id": "LT-30-C1",
     "type": "clevis",
     "x": 93.4,
-    "r": 37.0
+    "r": 37.0,
+    "note": "clevis to the bypass collar truss node (x 93.6), one per split panel; the panels slide on the forward clevis"
    },
    {
-    "item": "RAD-HOT-MAN-210",
-    "id": "HOT-210-ROOT",
+    "item": "RAD-HOT-MAN-150",
+    "id": "HOT-150-ROOT",
     "type": "slide",
     "note": "every manifold root on the trunk saddle line, radial slide; the blade root frame (PSA) carries the shear"
    },
    {
-    "item": "RAD-L2-210",
-    "id": "L2-210-A",
+    "item": "RAD-L2-150",
+    "id": "L2-150-A",
     "type": "anchor",
-    "x": 41.0,
-    "note": "structural interface station x 41.0 (owner SSI-D3); PSA verifies"
+    "x": 40.52056207739442,
+    "note": "L2 aft anchor at the section root, forward of bulkhead layer 3 (was x 41.0)"
    },
    {
-    "item": "RAD-L2-210",
-    "id": "L2-210-S",
+    "item": "RAD-L2-150",
+    "id": "L2-150-S",
     "type": "slide",
-    "x": 50.4
+    "x": 49.9
    },
    {
-    "item": "RAD-LOWTAB-210",
-    "id": "LT-210-C0",
+    "item": "RAD-LOWTAB-150",
+    "id": "LT-150-C0",
     "type": "clevis",
     "x": 93.4,
-    "r": 31.5
+    "r": 31.5,
+    "note": "clevis to the bypass collar truss node (x 93.6), one per split panel; the panels slide on the forward clevis"
    },
    {
-    "item": "RAD-LOWTAB-210",
-    "id": "LT-210-C1",
+    "item": "RAD-LOWTAB-150",
+    "id": "LT-150-C1",
     "type": "clevis",
     "x": 93.4,
-    "r": 37.0
+    "r": 37.0,
+    "note": "clevis to the bypass collar truss node (x 93.6), one per split panel; the panels slide on the forward clevis"
    },
    {
-    "item": "RAD-HOT-MAN-330",
-    "id": "HOT-330-ROOT",
+    "item": "RAD-HOT-MAN-270",
+    "id": "HOT-270-ROOT",
     "type": "slide",
     "note": "every manifold root on the trunk saddle line, radial slide; the blade root frame (PSA) carries the shear"
    },
    {
-    "item": "RAD-L2-330",
-    "id": "L2-330-A",
+    "item": "RAD-L2-270",
+    "id": "L2-270-A",
     "type": "anchor",
-    "x": 41.0,
-    "note": "structural interface station x 41.0 (owner SSI-D3); PSA verifies"
+    "x": 40.52056207739442,
+    "note": "L2 aft anchor at the section root, forward of bulkhead layer 3 (was x 41.0)"
    },
    {
-    "item": "RAD-L2-330",
-    "id": "L2-330-S",
+    "item": "RAD-L2-270",
+    "id": "L2-270-S",
     "type": "slide",
-    "x": 50.4
+    "x": 49.9
    },
    {
-    "item": "RAD-LOWTAB-330",
-    "id": "LT-330-C0",
+    "item": "RAD-LOWTAB-270",
+    "id": "LT-270-C0",
     "type": "clevis",
     "x": 93.4,
-    "r": 31.5
+    "r": 31.5,
+    "note": "clevis to the bypass collar truss node (x 93.6), one per split panel; the panels slide on the forward clevis"
    },
    {
-    "item": "RAD-LOWTAB-330",
-    "id": "LT-330-C1",
+    "item": "RAD-LOWTAB-270",
+    "id": "LT-270-C1",
     "type": "clevis",
     "x": 93.4,
-    "r": 37.0
+    "r": 37.0,
+    "note": "clevis to the bypass collar truss node (x 93.6), one per split panel; the panels slide on the forward clevis"
    },
    {
     "item": "FARM-O1",
@@ -2651,7 +2869,7 @@
     "id": "EXT-L1",
     "type": "anchor",
     "x": -133.0,
-    "az": 262.0,
+    "az": 202.0,
     "r": 6.6
    },
    {
@@ -2659,7 +2877,7 @@
     "id": "EXT-L2",
     "type": "anchor",
     "x": -133.0,
-    "az": 278.0,
+    "az": 218.0,
     "r": 6.6
    },
    {
@@ -2667,7 +2885,7 @@
     "id": "EXT-L3",
     "type": "slide",
     "x": -125.5,
-    "az": 262.0,
+    "az": 202.0,
     "r": 6.6
    },
    {
@@ -2675,7 +2893,7 @@
     "id": "EXT-L4",
     "type": "slide",
     "x": -125.5,
-    "az": 278.0,
+    "az": 218.0,
     "r": 6.6
    }
   ],
@@ -2762,14 +2980,14 @@
     "loop": "L2 NaK / K heat pipes",
     "T_K": 896.0,
     "carries": "L2 Brayton reject",
-    "interfaces": "L2 section x 41.02-50.4; structural station x 41.0"
+    "interfaces": "L2 section x 40.52-49.90; aft anchor at the section root (x 40.52)"
    },
    {
     "id": "TI-WARM",
     "loop": "WARM water",
     "T_K": 450.5,
     "carries": "converter and pump losses, insulation leak (FT-09 machinery)",
-    "interfaces": "WARM section x 50.4-72.9"
+    "interfaces": "WARM section x 50.40-66.56"
    },
    {
     "id": "TI-LOW",
@@ -3104,32 +3322,32 @@
    }
   ],
   "structure": {
-   "variant": "H:bypass:TD-D:CFRP-HM (WSI10J_it1)",
-   "source": "WSI final loop on PSA closure3 (WSI10J_it1)",
+   "variant": "H:bypass:TD-D:CFRP-HM (WSI10K_it0)",
+   "source": "WSI final loop on PSA closure3 (WSI10K_it0)",
    "items_t": {
-    "FE members (bypass HM, by family)": 1240.8132902134166,
-    "explicit joints and fittings (Ti-6Al-4V)": 95.71134697641249,
+    "FE members (bypass HM, by family)": 1242.4225238345275,
+    "explicit joints and fittings (Ti-6Al-4V)": 95.15654127486314,
     "protective casing (secondary)": 22.446051191368355,
     "rotating ring structure (2 rings)": 24.782270256551865
    },
-   "total_t": 1383.752958637749,
+   "total_t": 1384.8073865573108,
    "by_family_t": {
     "ring": 5.114689441743042,
-    "frame": 112.71977864270163,
+    "frame": 112.72651406076265,
     "trans": 22.094038251115936,
     "modframe": 126.05057023334459,
-    "diag": 108.55455732910606,
-    "rail": 129.60510208169222,
+    "diag": 108.56550221771833,
+    "rail": 129.8960075688531,
     "pickup": 14.052891162279247,
     "spine": 125.2188892737934,
     "tie": 9.721601535581566,
     "cone": 12.985369162448793,
-    "keel": 34.581950368627794,
-    "collar": 128.59501719410505,
-    "deck": 398.8446927938208,
-    "guide": 12.674142743054933
+    "keel": 34.62090134619014,
+    "collar": 129.7104714627263,
+    "deck": 398.9612535284217,
+    "guide": 12.703824589545011
    },
-   "delta_vs_line_t": 1233.752958637749,
+   "delta_vs_line_t": 1234.8073865573108,
    "status": "closure run on this configuration"
   },
   "mission": {
@@ -3141,43 +3359,43 @@
     {
      "kind": "FLOWN (same ship)",
      "v_c": 0.016,
-     "departure_t": 13854.702004305393,
-     "propellant_t": 8754.003579175145,
+     "departure_t": 13886.348883525703,
+     "propellant_t": 8773.999454501674,
      "fill": 1.0,
-     "end_t": 5100.698425130249,
-     "ship_length_m": 341.7560766765977,
+     "end_t": 5112.349429024029,
+     "ship_length_m": 341.93448571868237,
      "burns": [
       {
        "burn": 1,
-       "m_start_t": 13854.702004305393,
-       "m_end_t": 10792.083666861723,
-       "a_start_g": 0.16023440990518284,
-       "a_end_g": 0.20570633703376318,
-       "days": 31.26318537524526
+       "m_start_t": 13886.348883525703,
+       "m_end_t": 10816.734920149922,
+       "a_start_g": 0.15986923695297342,
+       "a_end_g": 0.20523753391945548,
+       "days": 31.334596673106812
       },
       {
        "burn": 2,
-       "m_start_t": 10792.083666861723,
-       "m_end_t": 8406.465172354514,
-       "a_start_g": 0.20570633703376318,
-       "a_end_g": 0.26408245969693855,
-       "days": 24.352375977296955
+       "m_start_t": 10816.734920149922,
+       "m_end_t": 8425.667201232262,
+       "a_start_g": 0.20523753391945548,
+       "a_end_g": 0.2634806178610225,
+       "days": 24.408001619843546
       },
       {
        "burn": 3,
-       "m_start_t": 8406.465172354514,
-       "m_end_t": 6548.193923941238,
-       "a_start_g": 0.26408245969693855,
-       "a_end_g": 0.3390247793296645,
-       "days": 18.96921918293099
+       "m_start_t": 8425.667201232262,
+       "m_end_t": 6563.151293804391,
+       "a_start_g": 0.2634806178610225,
+       "a_end_g": 0.3382521445403379,
+       "days": 19.012548630810794
       },
       {
        "burn": 4,
-       "m_start_t": 6548.193923941238,
-       "m_end_t": 5100.698425130248,
-       "a_start_g": 0.3390247793296645,
-       "a_end_g": 0.43523451399017776,
-       "days": 14.776023364025656
+       "m_start_t": 6563.151293804391,
+       "m_end_t": 5112.34942902403,
+       "a_start_g": 0.3382521445403379,
+       "a_end_g": 0.4342426179768851,
+       "days": 14.809774723427862
       }
      ],
      "dv_per_burn_km_s": 4796.679327999997
@@ -3185,43 +3403,43 @@
     {
      "kind": "FLOWN (same ship)",
      "v_c": 0.014,
-     "departure_t": 12227.88220461338,
-     "propellant_t": 7127.183779483129,
+     "departure_t": 12255.81310569875,
+     "propellant_t": 7143.463676674722,
      "fill": 0.8141627673580065,
-     "end_t": 5100.698425130249,
-     "ship_length_m": 341.7560766765977,
+     "end_t": 5112.349429024029,
+     "ship_length_m": 341.93448571868237,
      "burns": [
       {
        "burn": 1,
-       "m_start_t": 12227.88220461338,
-       "m_end_t": 9826.997521463889,
-       "a_start_g": 0.18155228868940682,
-       "a_end_g": 0.22590826905401756,
-       "days": 24.50821311823677
+       "m_start_t": 12255.81310569875,
+       "m_end_t": 9849.444327144976,
+       "a_start_g": 0.1811385324601405,
+       "a_end_g": 0.2253934258964974,
+       "days": 24.56419472363092
       },
       {
        "burn": 2,
-       "m_start_t": 9826.997521463889,
-       "m_end_t": 7897.514767555022,
-       "a_start_g": 0.22590826905401756,
-       "a_end_g": 0.28110108881243845,
-       "days": 19.69614570522734
+       "m_start_t": 9849.444327144976,
+       "m_end_t": 7915.554253060501,
+       "a_start_g": 0.2253934258964974,
+       "a_end_g": 0.28046046165543986,
+       "days": 19.74113559703773
       },
       {
        "burn": 3,
-       "m_start_t": 7897.514767555022,
-       "m_end_t": 6346.876486690977,
-       "a_start_g": 0.28110108881243845,
-       "a_end_g": 0.3497783523481569,
-       "days": 15.828904121650428
+       "m_start_t": 7915.554253060501,
+       "m_end_t": 6361.374007715831,
+       "a_start_g": 0.28046046165543986,
+       "a_end_g": 0.3489812102510163,
+       "days": 15.865060468915926
       },
       {
        "burn": 4,
-       "m_start_t": 6346.876486690977,
-       "m_end_t": 5100.69842513025,
-       "a_start_g": 0.3497783523481569,
-       "a_end_g": 0.43523451399017754,
-       "days": 12.720976451037581
+       "m_start_t": 6361.374007715831,
+       "m_end_t": 5112.349429024028,
+       "a_start_g": 0.3489812102510163,
+       "a_end_g": 0.4342426179768853,
+       "days": 12.750033676893848
       }
      ],
      "dv_per_burn_km_s": 4197.094411999999
@@ -3229,43 +3447,43 @@
     {
      "kind": "FLOWN (same ship)",
      "v_c": 0.012,
-     "departure_t": 10792.083666861721,
-     "propellant_t": 5691.385241731471,
+     "departure_t": 10816.734920149918,
+     "propellant_t": 5704.38549112589,
      "fill": 0.6501465518326586,
-     "end_t": 5100.698425130249,
-     "ship_length_m": 341.7560766765977,
+     "end_t": 5112.349429024029,
+     "ship_length_m": 341.93448571868237,
      "burns": [
       {
        "burn": 1,
-       "m_start_t": 10792.083666861721,
-       "m_end_t": 8948.214567997267,
-       "a_start_g": 0.20570633703376323,
-       "a_end_g": 0.2480941849574909,
-       "days": 18.8222021466774
+       "m_start_t": 10816.734920149918,
+       "m_end_t": 8968.654059628543,
+       "a_start_g": 0.20523753391945557,
+       "a_end_g": 0.24752878027318792,
+       "days": 18.86519577857299
       },
       {
        "burn": 2,
-       "m_start_t": 8948.214567997267,
-       "m_end_t": 7419.37761294271,
-       "a_start_g": 0.2480941849574909,
-       "a_end_g": 0.29921647284798614,
-       "days": 15.60635634876109
+       "m_start_t": 8968.654059628543,
+       "m_end_t": 7436.32493863284,
+       "a_start_g": 0.24752878027318792,
+       "a_end_g": 0.29853456087412084,
+       "days": 15.642004352903278
       },
       {
        "burn": 3,
-       "m_start_t": 7419.37761294271,
-       "m_end_t": 6151.748345452982,
-       "a_start_g": 0.29921647284798614,
-       "a_end_g": 0.360873019409665,
-       "days": 12.93995020277208
+       "m_start_t": 7436.32493863284,
+       "m_end_t": 6165.800155215601,
+       "a_start_g": 0.29853456087412084,
+       "a_end_g": 0.3600505926540853,
+       "days": 12.969507607980557
       },
       {
        "burn": 4,
-       "m_start_t": 6151.748345452982,
-       "m_end_t": 5100.698425130249,
-       "a_start_g": 0.360873019409665,
-       "a_end_g": 0.43523451399017765,
-       "days": 10.729109826043
+       "m_start_t": 6165.800155215601,
+       "m_end_t": 5112.349429024028,
+       "a_start_g": 0.3600505926540853,
+       "a_end_g": 0.4342426179768853,
+       "days": 10.753617234625356
       }
      ],
      "dv_per_burn_km_s": 3597.5094959999983
@@ -3273,43 +3491,43 @@
     {
      "kind": "FLOWN (same ship)",
      "v_c": 0.01,
-     "departure_t": 9524.87666495525,
-     "propellant_t": 4424.178239825001,
+     "departure_t": 9546.633366854034,
+     "propellant_t": 4434.283937830007,
      "fill": 0.5053891285068305,
-     "end_t": 5100.698425130249,
-     "ship_length_m": 341.7560766765977,
+     "end_t": 5112.349429024029,
+     "ship_length_m": 341.93448571868237,
      "burns": [
       {
        "burn": 1,
-       "m_start_t": 9524.87666495525,
-       "m_end_t": 8148.0171110281035,
-       "a_start_g": 0.23307388412073032,
-       "a_end_g": 0.2724589271010886,
-       "days": 14.054972160204287
+       "m_start_t": 9546.633366854034,
+       "m_end_t": 8166.628793424272,
+       "a_start_g": 0.23254271058317594,
+       "a_end_g": 0.2718379953622431,
+       "days": 14.08707649606517
       },
       {
        "burn": 2,
-       "m_start_t": 8148.0171110281035,
-       "m_end_t": 6970.18819003455,
-       "a_start_g": 0.2724589271010886,
-       "a_end_g": 0.31849929148914763,
-       "days": 12.023268928795746
+       "m_start_t": 8166.628793424272,
+       "m_end_t": 6986.109478253111,
+       "a_start_g": 0.2718379953622431,
+       "a_end_g": 0.31777343412418774,
+       "days": 12.050732452695764
       },
       {
        "burn": 3,
-       "m_start_t": 6970.18819003455,
-       "m_end_t": 5962.619216734429,
-       "a_start_g": 0.31849929148914763,
-       "a_end_g": 0.372319599722463,
-       "days": 10.285256639885375
+       "m_start_t": 6986.109478253111,
+       "m_end_t": 5976.239018165743,
+       "a_start_g": 0.31777343412418774,
+       "a_end_g": 0.37147108630092945,
+       "days": 10.308750200016167
       },
       {
        "burn": 4,
-       "m_start_t": 5962.619216734429,
-       "m_end_t": 5100.69842513025,
-       "a_start_g": 0.372319599722463,
-       "a_end_g": 0.43523451399017754,
-       "days": 8.7984810765521
+       "m_start_t": 5976.239018165743,
+       "m_end_t": 5112.349429024028,
+       "a_start_g": 0.37147108630092945,
+       "a_end_g": 0.4342426179768853,
+       "days": 8.81857854727831
       }
      ],
      "dv_per_burn_km_s": 2997.9245799999985
@@ -3317,107 +3535,107 @@
     {
      "kind": "DESIGN (lower maximum, ESTIMATE)",
      "v_c": 0.014,
-     "departure_t": 11006.354557143566,
-     "propellant_t": 6415.200143269134,
-     "end_t": 4591.154413874431,
-     "structure_t": 1276.1655404724806,
-     "ship_length_m": 320.88862527328274,
-     "farm_added_m": 31.388625273282763,
+     "departure_t": 11032.03398136456,
+     "propellant_t": 6430.167737224635,
+     "end_t": 4601.8662441399265,
+     "structure_t": 1277.144975210692,
+     "ship_length_m": 321.02217106010454,
+     "farm_added_m": 31.522171060104547,
      "burns": [
       {
        "burn": 1,
-       "m_start_t": 11006.354557143566,
-       "m_end_t": 8845.310834986278,
-       "a_start_g": 0.2017016613944314,
-       "a_end_g": 0.25098043940877207,
-       "days": 22.059918359336194
+       "m_start_t": 11032.03398136456,
+       "m_end_t": 8865.948230239981,
+       "a_start_g": 0.20123215753523582,
+       "a_end_g": 0.25039622862899774,
+       "days": 22.1113873538056
       },
       {
        "burn": 2,
-       "m_start_t": 8845.310834986278,
-       "m_end_t": 7108.577445994145,
-       "a_start_g": 0.25098043940877207,
-       "a_end_g": 0.31229877101825093,
-       "days": 17.728561611356053
+       "m_start_t": 8865.948230239981,
+       "m_end_t": 7125.162789933026,
+       "a_start_g": 0.25039622862899774,
+       "a_end_g": 0.3115718286757762,
+       "days": 17.769924921258745
       },
       {
        "burn": 3,
-       "m_start_t": 7108.577445994145,
-       "m_end_t": 5712.843137838134,
-       "a_start_g": 0.31229877101825093,
-       "a_end_g": 0.388598101944757,
-       "days": 14.247645512007468
+       "m_start_t": 7125.162789933026,
+       "m_end_t": 5726.172030859242,
+       "a_start_g": 0.3115718286757762,
+       "a_end_g": 0.38769355655193366,
+       "days": 14.280887338931509
       },
       {
        "burn": 4,
-       "m_start_t": 5712.843137838134,
-       "m_end_t": 4591.154413874431,
-       "a_start_g": 0.388598101944757,
-       "a_end_g": 0.4835385177556229,
-       "days": 11.450190212036016
+       "m_start_t": 5726.172030859242,
+       "m_end_t": 4601.8662441399265,
+       "a_start_g": 0.38769355655193366,
+       "a_end_g": 0.48241297819096846,
+       "days": 11.476905169321777
       }
      ]
     },
     {
      "kind": "DESIGN (lower maximum, ESTIMATE)",
      "v_c": 0.012,
-     "departure_t": 8811.763615185322,
-     "propellant_t": 4647.030447612882,
-     "end_t": 4164.73316757244,
-     "structure_t": 1154.0218822274348,
-     "ship_length_m": 305.11259355573895,
-     "farm_added_m": 15.61259355573895,
+     "departure_t": 8832.8586686671,
+     "propellant_t": 4658.1552757522695,
+     "end_t": 4174.703392914831,
+     "structure_t": 1154.9171559035215,
+     "ship_length_m": 305.21185071400447,
+     "farm_added_m": 15.711850714004452,
      "burns": [
       {
        "burn": 1,
-       "m_start_t": 8811.763615185322,
-       "m_end_t": 7306.23983144847,
-       "a_start_g": 0.251935945744879,
-       "a_end_g": 0.3038498668653628,
-       "days": 15.368375668086838
+       "m_start_t": 8832.8586686671,
+       "m_end_t": 7323.7307137196985,
+       "a_start_g": 0.2513342603280928,
+       "a_end_g": 0.3031241981512586,
+       "days": 15.405167021192097
       },
       {
        "burn": 2,
-       "m_start_t": 7306.23983144847,
-       "m_end_t": 6057.940590082601,
-       "a_start_g": 0.3038498668653628,
-       "a_end_g": 0.36646117060084243,
-       "days": 12.742629438826366
+       "m_start_t": 7323.7307137196985,
+       "m_end_t": 6072.443087688984,
+       "a_start_g": 0.3031241981512586,
+       "a_end_g": 0.3655859705911058,
+       "days": 12.773134847419858
       },
       {
        "burn": 3,
-       "m_start_t": 6057.940590082601,
-       "m_end_t": 5022.918086401606,
-       "a_start_g": 0.36646117060084243,
-       "a_end_g": 0.44197415961892095,
-       "days": 10.565502075305389
+       "m_start_t": 6072.443087688984,
+       "m_end_t": 5034.942776383601,
+       "a_start_g": 0.3655859705911058,
+       "a_end_g": 0.4409186158946907,
+       "days": 10.5907955172398
       },
       {
        "burn": 4,
-       "m_start_t": 5022.918086401606,
-       "m_end_t": 4164.73316757244,
-       "a_start_g": 0.44197415961892095,
-       "a_end_g": 0.5330473551961152,
-       "days": 8.760345314849237
+       "m_start_t": 5034.942776383601,
+       "m_end_t": 4174.70339291483,
+       "a_start_g": 0.4409186158946907,
+       "a_end_g": 0.5317743061314822,
+       "days": 8.781317274720825
       }
      ]
     }
    ]
   },
   "mass": {
-   "departure_t": 13854.702004305393,
-   "ledger_total_t": 13854.735875557362,
+   "departure_t": 13886.348883525703,
+   "ledger_total_t": 13886.382754777671,
    "by_category_t": {
     "HISTORICAL": 1190.2338712519677,
     "NEW": 1107.2040131040137,
     "HISTORICAL (moved)": 2.0,
-    "REPLACEMENT": 13.168258748906673,
-    "STRUCTURE (provisional)": 1383.752958637749,
-    "TANKAGE": 1223.1005368762717,
+    "REPLACEMENT": 13.205538393722204,
+    "STRUCTURE (provisional)": 1384.8073865573108,
+    "TANKAGE": 1226.0999181752509,
     "PAYLOAD": 0.16,
-    "CARRIED": 175.0796577633082,
-    "PROPELLANT": 8754.003579175145,
-    "NEW (WSI)": 6.033
+    "CARRIED": 175.47957279373077,
+    "PROPELLANT": 8773.999454501674,
+    "NEW (WSI)": 13.193000000000001
    },
    "duplicates": []
   },
@@ -3445,32 +3663,32 @@
    "commit": "2bc640a"
   },
   "closure": {
-   "psa_run": "WSI10J_it1",
-   "structure_fe_t": 1336.524637189829,
-   "lam_min": 2.100991243729368,
+   "psa_run": "WSI10K_it0",
+   "structure_fe_t": 1337.5790651093907,
+   "lam_min": 2.066433281963691,
    "f1_Hz": {
-    "1.0": 0.09500000000827742,
-    "0.5": 0.12143742337192698,
-    "0.0": 0.14054636830607806
+    "1.0": 0.0950000000118024,
+    "0.5": 0.1214515204156568,
+    "0.0": 0.1405211543804524
    },
    "thrust_at": "4 nozzle pickups (ring-node results historical and superseded)",
    "criteria": "lambda >= 1.95 and f1 >= 0.095 Hz at all depletion states (WSI-D5)",
    "deck_shift_m": 0.65
   },
   "shutdown_store": {
-   "bridge_worst_J": 95904187.2676481,
+   "bridge_worst_J": 95968728.49868186,
    "model": "linear (C1.1)",
-   "usable_J": 119880234.08456013,
-   "nameplate_J": 443535132.3401819,
+   "usable_J": 119960910.62335232,
+   "nameplate_J": 443684250.91944396,
    "depth_of_discharge": 0.8,
    "end_of_life_soh": 0.8,
-   "discharge_power_W": 7392252.205669697,
+   "discharge_power_W": 7394737.515324066,
    "c_rate": 60.0,
-   "mass_t": 2.9569008822678793,
-   "energy_limited_mass_t": 2.9569008822678793,
-   "power_limited_mass_t": 2.464084068556566,
+   "mass_t": 2.9578950061296263,
+   "energy_limited_mass_t": 2.9578950061296263,
+   "power_limited_mass_t": 2.464912505108022,
    "transfer": "services bus -> L2 tie + store within 50 ms (static transfer switch); store carries the ramp (30 s) and the gap until the L2 surplus covers",
-   "heat_W": 369612.6102834849,
+   "heat_W": 369736.87576620333,
    "thermal": "5 % of the discharge power (370 kW) for 30 s = 11 MJ, absorbed by the pack (about 3.8 K rise at 1 kJ/kg K) and rejected to LOW afterwards; cell limit 330 K with LOW at 320 K; trickle charge from the L2 surplus",
    "defense_buffer_J": 208800000.0,
    "defense_buffer_untouched": true,
@@ -3483,74 +3701,74 @@
    "before": [
     {
      "case": "nominal (coolers at the operating point)",
-     "load_W": 1583466.725614584,
+     "load_W": 1585974.1390327585,
      "capacity_W": 1431626.6912771505,
-     "margin_W": -151840.03433743352,
+     "margin_W": -154347.447755608,
      "ok": false,
-     "T_needed_K": 328.16689433346716
+     "T_needed_K": 328.29673001209795
     },
     {
      "case": "maximum cryogenic recovery (all heads at the installed 125 %, re-cool after a fault, hours)",
-     "load_W": 1904333.40701823,
+     "load_W": 1907467.6737909482,
      "capacity_W": 1431626.6912771505,
-     "margin_W": -472706.71574107953,
+     "margin_W": -475840.9825137977,
      "ok": false,
-     "T_needed_K": 343.65944007215666
+     "T_needed_K": 343.80075673992087
     },
     {
      "case": "one LOW loop lost, nominal",
-     "load_W": 1583466.725614584,
+     "load_W": 1585974.1390327585,
      "capacity_W": 1230495.2405101424,
-     "margin_W": -352971.48510444164,
+     "margin_W": -355478.89852261613,
      "ok": false,
-     "T_needed_K": 340.82561668614966
+     "T_needed_K": 340.9604606512214
     },
     {
      "case": "one LOW loop lost, recovery",
-     "load_W": 1904333.40701823,
+     "load_W": 1907467.6737909482,
      "capacity_W": 1230495.2405101424,
-     "margin_W": -673838.1665080877,
+     "margin_W": -676972.4332808058,
      "ok": false,
-     "T_needed_K": 356.91577247761626
+     "T_needed_K": 357.06254029993596
     }
    ],
-   "growth_W": 410666.6833800636,
-   "growth_area_m2": 1161.0626693234135,
+   "growth_W": 413583.9477930791,
+   "growth_area_m2": 1169.3105427048615,
    "area_convention": "panel area counted on both faces (ISSA convention: 6 faces x 30.5 m span per metre of blade length); view factor of the blade section 1.0 to space except the 10 % tab penalty already in the capacity",
    "after": {
-    "capacity_W": 1842293.3746572142,
-    "one_loop_W": 1583466.725614584,
-    "nominal_margin_W": 258826.6490426301,
+    "capacity_W": 1845210.6390702296,
+    "one_loop_W": 1585974.1390327585,
+    "nominal_margin_W": 259236.50003747107,
     "one_loop_margin_W": 0.0,
-    "recovery_load_W": 1904333.40701823,
-    "recovery_both_loops_margin_W": -62040.03236101591,
+    "recovery_load_W": 1907467.6737909482,
+    "recovery_both_loops_margin_W": -62257.03472071863,
     "recovery_rule": "both loops: the 125 % re-cool fits only partly; one loop lost: coolers capped at 100 % (no surge), re-cool at the operating rate"
    },
    "rule": "one LOW loop lost: coolers capped at 100 % of the operating input; re-cool at the reduced rate; LOW never floats to 332 K",
-   "planform_m2": 580.5313346617068,
-   "mass_t": 2.9026566733085337,
+   "planform_m2": 584.6552713524308,
+   "mass_t": 2.9232763567621536,
    "mass_note": "5 kg/m2 planform allowance in the ledger (LOW growth row); the panels replace WARM panels, the allowance covers the WARM pressure upgrade",
    "convention_reconciliation": "the 351 m2 starting value was a planform area at the ideal two-sided flux 2 x 0.85 sigma T^4; the ISSA LOW design flux (fin efficiency, both faces counted) is lower, so the same heat needs about 557 m2 planform (1,113 m2 of faces)",
    "placement": {
     "option": "O6: LOW/WARM boundary moves aft on the three blades",
     "boundary_x": [
-     66.55539524959885,
-     67.05539524959885
+     66.51032490325213,
+     67.01032490325213
     ],
     "low_x": [
-     67.05539524959885,
+     67.01032490325213,
      93.4
     ],
-    "shift_m": 6.3446047504011664,
+    "shift_m": 6.389675096747877,
     "warm_x": [
      50.4,
-     66.55539524959885
+     66.51032490325213
     ],
     "T_warm_K": [
      450.5376706016776,
-     489.4376133615742
+     489.7795682615865
     ],
-    "water_pressure_note": "WARM water rises 451 -> 489 K: saturation pressure ~0.95 -> ~2.17 MPa, so the WARM loop design pressure goes from 1.1 to 2.6 MPa (PROTOTYPE; Track R pressurised-water practice) and the WARM machinery reject limit of FT-09 moves up with it",
+    "water_pressure_note": "WARM water rises 451 -> 490 K: saturation pressure ~0.95 -> ~2.19 MPa, so the WARM loop design pressure goes from 1.1 to 2.6 MPa (PROTOTYPE; Track R pressurised-water practice) and the WARM machinery reject limit of FT-09 moves up with it",
     "brow": "inside the blade envelope (r <= 37 m), so inside the Brow shadow (r 45 - 8 m)",
     "habitat": "the LOW forward end stays at x 93.4 (0.25 m aft of the ring sweep, unchanged) and the tabs are unchanged; the growth is at the aft end, 26 m from the sweep"
    }
@@ -3590,15 +3808,15 @@
   {
    "id": "S-COMB",
    "name": "C1.1 + PSA Phase II structure (provisional combined point)",
-   "departure_t": 13854.702004305393,
-   "propellant_t": 8754.003579175145,
-   "loaded_t": 8929.062545928748,
-   "tankage_t": 1223.1005368762717,
-   "end_t": 5100.698425130249,
-   "farm_added_m": 52.256076676597694,
-   "ship_length_m": 341.7560766765977,
-   "structure_t": 1383.752958637749,
-   "a_end_g": 0.43523451399017765,
+   "departure_t": 13886.348883525703,
+   "propellant_t": 8773.999454501674,
+   "loaded_t": 8949.458212480138,
+   "tankage_t": 1226.0999181752509,
+   "end_t": 5112.349429024029,
+   "farm_added_m": 52.43448571868235,
+   "ship_length_m": 341.93448571868237,
+   "structure_t": 1384.8073865573108,
+   "a_end_g": 0.43424261797688524,
    "reproduces": 13193.180887156595,
    "iterations": 5,
    "note": "C1.1 combined() kept cryo and radiators at the C1.1 farm area (13,193 t); WSI re-iterates them for the longer farm (+19 t)"
@@ -3812,7 +4030,7 @@
    },
    {
     "item": "cryocooler stations (final T-A, increment over the existing coolers)",
-    "t": 13.168258748906673,
+    "t": 13.205538393722204,
     "owner": "ISSA cryo",
     "cat": "REPLACEMENT"
    },
@@ -3866,13 +4084,13 @@
    },
    {
     "item": "PSA: FE members (bypass HM, by family)",
-    "t": 1240.8132902134166,
+    "t": 1242.4225238345275,
     "owner": "PSA",
     "cat": "STRUCTURE (provisional)"
    },
    {
     "item": "PSA: explicit joints and fittings (Ti-6Al-4V)",
-    "t": 95.71134697641249,
+    "t": 95.15654127486314,
     "owner": "PSA",
     "cat": "STRUCTURE (provisional)"
    },
@@ -3890,7 +4108,7 @@
    },
    {
     "item": "tankage (all vessels: shells, insulation, supports; re-solved for this propellant)",
-    "t": 1223.1005368762717,
+    "t": 1226.0999181752509,
     "owner": "tankage",
     "cat": "TANKAGE"
    },
@@ -3902,13 +4120,13 @@
    },
    {
     "item": "propellant residual + boil-off reserve (carried)",
-    "t": 175.0796577633082,
+    "t": 175.47957279373077,
     "owner": "propellant",
     "cat": "CARRIED"
    },
    {
     "item": "mission propellant",
-    "t": 8754.003579175145,
+    "t": 8773.999454501674,
     "owner": "propellant",
     "cat": "PROPELLANT"
    },
@@ -3929,21 +4147,27 @@
     "t": 0.3,
     "owner": "ISSA cryo",
     "cat": "NEW (WSI)"
+   },
+   {
+    "item": "LOW tab split panels (radiator correction): second single-face panel per blade straddling the bypass collar truss",
+    "t": 7.16,
+    "owner": "ISSA thermal",
+    "cat": "NEW (WSI)"
    }
   ],
   "by_category_t": {
    "HISTORICAL": 1190.2338712519677,
    "NEW": 1107.2040131040137,
    "HISTORICAL (moved)": 2.0,
-   "REPLACEMENT": 13.168258748906673,
-   "STRUCTURE (provisional)": 1383.752958637749,
-   "TANKAGE": 1223.1005368762717,
+   "REPLACEMENT": 13.205538393722204,
+   "STRUCTURE (provisional)": 1384.8073865573108,
+   "TANKAGE": 1226.0999181752509,
    "PAYLOAD": 0.16,
-   "CARRIED": 175.0796577633082,
-   "PROPELLANT": 8754.003579175145,
-   "NEW (WSI)": 6.033
+   "CARRIED": 175.47957279373077,
+   "PROPELLANT": 8773.999454501674,
+   "NEW (WSI)": 13.193000000000001
   },
-  "total_t": 13854.735875557362,
+  "total_t": 13886.382754777671,
   "duplicates": [],
   "overlap_checks": [
    {
@@ -3982,7 +4206,7 @@
     "verdict": "replaced: the 150 t line leaves the ledger, PSA total enters"
    }
   ],
-  "check": "ledger total 13,854.7 t vs coupled departure 13,854.7 t"
+  "check": "ledger total 13,886.4 t vs coupled departure 13,886.3 t"
  },
  "history": {
   "S_ISSA": [
@@ -4014,33 +4238,33 @@
   "S_COMB": [
    {
     "it": 1,
-    "propellant_t": 8585.13094467667,
-    "departure_t": 13587.432290911147,
+    "propellant_t": 8604.11636327977,
+    "departure_t": 13617.479950224277,
     "farm_m": 22.478606418616064
    },
    {
     "it": 2,
-    "propellant_t": 8745.470887549021,
-    "departure_t": 13841.197566169707,
-    "farm_m": 50.74952097348386
+    "propellant_t": 8765.415707145596,
+    "departure_t": 13872.76364099946,
+    "farm_m": 50.918915474260885
    },
    {
     "it": 3,
-    "propellant_t": 8753.5734373901,
-    "departure_t": 13854.021231651202,
-    "farm_m": 52.18012964982022
+    "propellant_t": 8773.566738944615,
+    "departure_t": 13885.66403743883,
+    "farm_m": 52.35808425958042
    },
    {
     "it": 4,
-    "propellant_t": 8753.98288816544,
-    "departure_t": 13854.669257257596,
-    "farm_m": 52.25242341452687
+    "propellant_t": 8773.978639686407,
+    "departure_t": 13886.315940534514,
+    "farm_m": 52.430810597159635
    },
    {
     "it": 5,
-    "propellant_t": 8754.003579175145,
-    "departure_t": 13854.702004305393,
-    "farm_m": 52.256076676597694
+    "propellant_t": 8773.999454501674,
+    "departure_t": 13886.348883525703,
+    "farm_m": 52.43448571868235
    }
   ],
   "WSI-1.0": [
@@ -4239,6 +4463,24 @@
     },
     "closed": true,
     "delta_t": 1.823912033043598
+   },
+   {
+    "tag": "WSI10K_it0",
+    "note": "loop 6: radiator geometry correction (blades on the production planes 30/150/270, H6a column, LOW tab split panels +7.16 t, EXT-TA az 210), from WSI10J_it1",
+    "sized_for_structure_t": 1383.7529586377493,
+    "departure_t": 13882.286597832323,
+    "propellant_t": 8771.43272564035,
+    "ship_length_m": 341.9115846138314,
+    "structure_fe_t": 1337.5790651093907,
+    "stiffening_t": 1.5778050682201865,
+    "lam_min": 2.066433281963691,
+    "f1_Hz": {
+     "1.0": 0.0950000000118024,
+     "0.5": 0.1214515204156568,
+     "0.0": 0.1405211543804524
+    },
+    "closed": true,
+    "delta_t": 1.0544279195617037
    }
   ]
  }

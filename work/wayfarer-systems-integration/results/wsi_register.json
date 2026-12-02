@@ -248,7 +248,7 @@
    [
     "D5",
     "APPROVED",
-    "I-08 closed by stiffness: min lambda 2.10 (>= 1.95) and f1 0.0950 Hz (>= 0.095) at every depletion state; spin-down only as contingency."
+    "I-08 closed by stiffness: min lambda 2.07 (>= 1.95) and f1 0.0950 Hz (>= 0.095) at every depletion state; spin-down only as contingency."
    ],
    [
     "D6",
@@ -263,24 +263,24 @@
    [
     "D8",
     "APPROVED (+ WSI-D9 A)",
-    "LOW grows 581 m2 planform (= 1,161 m2 radiating faces; the 351 m2 starting figure was planform at the ideal flux) so one lost loop carries nominal; recovery at the reduced rate; no 332 K. It fits inside the Brow shadow (r <= 37 m) and stays aft of the ring sweep (forward end x 93.4 unchanged) by moving the LOW/WARM boundary 6.3 m aft, which raises WARM from 451 to 489 K: above the FT-09 451 K baseline; owner chose WSI-D9 option A (489 K) on 2026-12-02."
+    "LOW grows 585 m2 planform (= 1,169 m2 radiating faces; the 351 m2 starting figure was planform at the ideal flux) so one lost loop carries nominal; recovery at the reduced rate; no 332 K. It fits inside the Brow shadow (r <= 37 m) and stays aft of the ring sweep (forward end x 93.4 unchanged) by moving the LOW/WARM boundary 6.4 m aft, which raises WARM from 451 to 490 K: above the FT-09 451 K baseline; owner chose WSI-D9 option A (489 K) on 2026-12-02."
    ]
   ],
   "problems": [
    [
     "WSI-P01",
     "CLOSED",
-    "Global stability: min lambda 2.10 (nozzle-pickup thrust, follower and static, 5 depletion states)."
+    "Global stability: min lambda 2.07 (nozzle-pickup thrust, follower and static, 5 depletion states)."
    ],
    [
     "WSI-P02 / I-08",
     "CLOSED (stiffness)",
-    "f1 0.0950 / 0.1214 / 0.1405 Hz at left 1 / 0.5 / 0, above the 0.0667 Hz 1x spin and the 0.095 Hz rule."
+    "f1 0.0950 / 0.1215 / 0.1405 Hz at left 1 / 0.5 / 0, above the 0.0667 Hz 1x spin and the 0.095 Hz rule."
    ],
    [
     "WSI-P03",
     "CLOSED",
-    "Mass spiral converged: departure 13,855 t, last structure change +1.8 t (< 2 t)."
+    "Mass spiral converged: departure 13,886 t, last structure change +1.1 t (< 2 t)."
    ],
    [
     "WSI-P07",
@@ -313,6 +313,26 @@
     "MRU yard lane (r 3.6 +- 0.85 at az 255/285): diag:14 and collar:14 tubes reached 0.10 m into it and five module frames and three rails sat inside the 0.05 m clearance; these groups keep their area (mass, axial stiffness) with a smaller radius and thicker wall (final.py LANE caps), re-closed. MRU forward end x 92.0 unchanged."
    ],
    [
+    "WSI-P13",
+    "BOUNDED (Track R)",
+    "Thermal bulkhead with L2 forward: the flat three-layer stack faces the 896 K L2 sheet, and the production study gives a flat stack a cold face near 900 K, so no venting lean; the layer temperatures with L2 in front are bounded, not solved. A coupled bulkhead / L2 radiative model is the open item."
+   ],
+   [
+    "WSI-P14",
+    "CLOSED",
+    "Radiator angular reference: ISSA wrote the blade planes as (90, 210, 330), the storage sectors; the production blades are at 30 / 150 / 270. All WSI/PSA blade-attached items, the review model and the view factors now read blades.py (production phase + 120 k); 3 planes, invariant automated."
+   ],
+   [
+    "WSI-P15",
+    "CLOSED",
+    "H6a trunks vs blade truss: ISSA trunks overlapped the 3 m production truss root chords by 0.37 m. Four-trunk column on the -z face (2.17 m off the plane), clearances casing / truss 0.15 m, access panels 2.1 deg; root shading costs 107.8 MW of HOT reserve (reactive 91.6 MW left)."
+   ],
+   [
+    "WSI-P16",
+    "CLOSED",
+    "LOW tabs vs bypass collar truss: on the real planes the in-plane tab ran through the collar (gap -0.96 m). Split into two single-face panels at +-1.0 m, same face area, +7.16 t."
+   ],
+   [
     "C-01",
     "PARTLY RESOLVED",
     "Store sized (D7); the shutdown transient (decay heat, Li freeze) stays OPEN for Track R."
@@ -330,12 +350,12 @@
    [
     "I-03",
     "CLOSED",
-    "LOW tabs unchanged (growth is a boundary shift on the blades); two clevis lugs, first mode >= 1 Hz kept."
+    "LOW tabs split into two single-face panels straddling the collar truss (WSI-P16); one clevis lug per panel on the collar nodes, first mode >= 1 Hz kept."
    ],
    [
     "I-04",
     "CLOSED",
-    "CARRIED: each lug sits 1.2-1.6 m outboard of the nearest transition / rail node; a Ti-6Al-4V stub bracket per lug (tube r 0.10 m, t 10 mm, ~45 kg each, ~0.2 t total, inside the explicit-joint allowance) takes it to the primary node; the rail is not drilled (CFRP: bonded/bolted Ti collar at the node)"
+    "CARRIED: each lug sits 1.4-2.5 m outboard of the nearest transition / rail node; a Ti-6Al-4V stub bracket per lug (tube r 0.10 m, t 10 mm, ~45 kg each, ~0.2 t total, inside the explicit-joint allowance) takes it to the primary node; the rail is not drilled (CFRP: bonded/bolted Ti collar at the node)"
    ],
    [
     "I-05",
@@ -380,12 +400,12 @@
    [
     "Numerical convergence",
     "REACHED",
-    "coupled loop structure -> propellant -> tanks -> cryo -> radiators -> loads -> structure; last change +1.8 t"
+    "coupled loop structure -> propellant -> tanks -> cryo -> radiators -> loads -> structure; last change +1.1 t"
    ],
    [
     "Structural calculation closure",
     "REACHED (screening FE)",
-    "lambda 2.10, f1 0.0950 Hz, max utilisation 0.99; linear buckling and beam FE, no nonlinear or test data"
+    "lambda 2.07, f1 0.0950 Hz, max utilisation 0.94; linear buckling and beam FE, no nonlinear or test data"
    ],
    [
     "Spatial integration",

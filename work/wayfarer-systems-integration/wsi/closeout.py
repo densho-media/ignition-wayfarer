@@ -16,6 +16,7 @@ import json
 import time
 
 from common import R, PSA, J
+import blades
 
 FN = R/'final'
 CONFIG_ID = 'WSI-1.0'
@@ -47,8 +48,9 @@ def convergence():
     add(J(FN/'final_loop_WSI10G.json'), 'loop 3: TD-D aft deck layer 0.65 m forward, clear of the ring sweep (member check SPOKES-RING)')
     add(J(FN/'final_loop_WSI10H.json'), 'loop 4: MRU lane caps (constant area, smaller radius) on module frames, rails, diag:14, collar:14 (member check MRU); '
                                         'f1 governs again; it3 f1 0.0949999999993 Hz = target within 1e-6 (closure3 exact comparison)')
+    add(J(FN/'final_loop_WSI10J.json'), 'loop 5: continuation from WSI10H_it3 to the 2 t tolerance')
     loop = J(FN/'final_loop.json')
-    add(loop, 'loop 5: continuation from WSI10H_it3 to the 2 t tolerance')
+    add(loop, 'loop 6: radiator geometry correction (blades on the production planes 30/150/270, H6a column, LOW tab split panels +7.16 t, EXT-TA az 210), from WSI10J_it1')
     return rows, loop
 
 
@@ -95,8 +97,9 @@ def interfaces(mem, cfg):
                                   f'{near[0]["f1_pinned_Hz"]:.0f}-{near[-1]["f1_pinned_Hz"]:.0f} Hz, {len(inband)} members within +-20 % of the band') if near else 'no members')
     ext = eq.get('EXT-TA'); lugs = []
     if ext:
-        for x in (-133.0, -125.5):
-            for az in (262.0, 278.0):
+        for q in [q for q in cfg['mounts'] if q['item'] == 'EXT-TA']:
+            x, az = q['x'], q['az']
+            if True:
                 p = np.array([x, 6.6*math.cos(math.radians(az)), 6.6*math.sin(math.radians(az))])
                 best = min(((seg(p, X[m['a']], X[m['b']]), m) for m in mem['members'] if m['fam'] in ('frame', 'rail', 'modframe', 'trans', 'ring', 'pickup', 'deck')),
                            key=lambda t: t[0])
@@ -118,8 +121,10 @@ def main():
 
     # ---- configuration WSI-1.0 -------------------------------------------------------------------------------------------------
     pl = sysd['low']['placement']; env = cfg['dimensions']['radiator_envelope']
+    blades.apply(cfg)
     env.update(warm_x=pl['warm_x'], low_x=pl['low_x'], warm_low_boundary_x=pl['boundary_x'], T_warm_K=pl['T_warm_K'][1],
-               note='WSI-D8 (O6): LOW/WARM boundary moved aft; WARM at the higher temperature is PROPOSED revision WSI-D9 of FT-09 (adopted 451 K)')
+               note='WSI-D8 (O6): LOW/WARM boundary moved aft; WARM at 489 K is revision WSI-D9 of FT-09 (owner option A, 2026-12-02); blade planes and '
+                    'stations from blades.py (radiator geometry correction)')
     cfg['id'] = CONFIG_ID
     cfg['status'] = ('STUDY / PROTOTYPE, Track F working configuration, structurally accepted candidate for owner review; noncanon; '
                      'production geometry, canon and Drive unchanged')

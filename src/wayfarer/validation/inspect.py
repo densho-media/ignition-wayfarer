@@ -985,6 +985,14 @@ def inspect(root=ROOT, output=None, scope=None):
                 assert blade.parent is None,'Radiator blade must be unparented and static'
                 assert blade['operating_state']=='FIXED' and {blade['operating_state']}==spec_module.RADIATOR_STATES,'Blade operating_state must come from RADIATOR_STATES'
                 assert (blade.matrix_world.translation-Vector((d['center_x_m'],d['center_radius_m']*math.cos(a),d['center_radius_m']*math.sin(a)))).length<1e-6,blade.name
+                assert abs((blade.rotation_euler.x-a+math.pi)%(2*math.pi)-math.pi)<1e-6,('Blade plane angle',blade.name)
+            # One physical component, one angular reference (WSI radiator correction 2026-12-02): exactly radiators.count blade assemblies, and
+            # every zone sheet cell sits in one of their planes (phase + 360 k / count); no radiator sheet between the planes.
+            planes=[math.radians(s['prototype']['radiator_phase_deg']+360.0*j/s['radiators']['count']) for j in range(s['radiators']['count'])]
+            assert len([o for o in objects if o.instance_type=='COLLECTION' and o.get('component_id','').startswith('WF.RADIATOR.0')])==s['radiators']['count']
+            for o in (o for o in objects if o.get('kind')=='radiator_zone_cell'):
+                cc=sum((o.matrix_world@Vector(v.co) for v in o.data.vertices),Vector())/len(o.data.vertices)
+                assert min(abs((math.atan2(cc.z,cc.y)-q+math.pi)%(2*math.pi)-math.pi) for q in planes)<1e-3,('Zone cell off the blade planes',o.name)
         if path.name=='WF_HULL.blend':
             shells=[o for o in objects if o.get('kind')=='hull_shell']
             assert len(shells)==len(hull_geometry.intervals(s)),'Hull span count'

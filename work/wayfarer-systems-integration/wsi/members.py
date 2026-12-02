@@ -19,6 +19,7 @@ from common import PSA, R
 import analysis as an
 import model3 as m3
 import wsi_bodies
+import blades
 
 RUN = PSA/'results/p3_runs/H_hub_TD-A_full_wsi.json'
 PRIMARY = {'rail', 'trans', 'ring', 'pickup', 'spine', 'hub', 'collar', 'keel', 'deck', 'cone', 'hubcone', 'modframe', 'guide'}
@@ -176,17 +177,32 @@ def final_checks(b, nodes, mem, cfg, u_dep, u_end):
                     worst = dict(lane=kid, az=azl, member=m['i'], fam=m['fam'], x=float(0.5*(a[0]+bb[0])), gap_m=d, allowance_m=TOL_MFG+5.0*23e-6*DT_STRUCT,
                                  note='thrust off when the MRU moves; burn deflection applies only to the parked carriage')
     out.append(dict(check='MRU swept tubes', worst=worst, verdict='CLEAR' if worst['gap_m'] > worst['allowance_m'] else 'CLASH'))
-    # 4 collar vs LOW tabs (blade planes 90/210/330, x 93.4-106.45, r 31.5-37): angular distance of collar members from the planes
-    tabs = []
+    # 4 collar vs LOW tabs (on the blade planes from blades.py, x 93.4-106.45, r 31.5-37): angular distance of collar members from the planes
+    planes = blades.reference()['blades']; tabs = []
     for m in mem:
         if m['fam'] != 'collar':
             continue
         p = 0.5*(X[m['a']]+X[m['b']])
         if 93.4 <= p[0] <= 106.45 and radial(p) > 31.0:
-            dang = min(abs(((az(p)-q+180) % 360)-180) for q in (90.0, 210.0, 330.0))
-            tabs.append(dict(member=m['i'], x=float(p[0]), r=radial(p), arc_gap_m=math.radians(dang)*radial(p)-m['r']-0.2))
-    t = min(tabs, key=lambda q: q['arc_gap_m']) if tabs else None
-    out.append(dict(check='COLLAR-LOW tabs', worst=t, verdict='CLEAR' if (t is None or t['arc_gap_m'] > 1.0) else 'CLASH'))
+            # the split tab panels stand t_offset either side of the plane: clearance = t_offset - (|arc offset of the member| + its radius)
+            dang = min(abs(((az(p)-q+180) % 360)-180) for q in planes); arc = math.radians(dang)*radial(p)
+            tabs.append(dict(member=m['i'], x=float(p[0]), r=radial(p), r_member=m['r'], arc_offset_m=arc, panel_gap_m=blades.LOWTAB_T-arc-m['r']))
+    t = min(tabs, key=lambda q: q['panel_gap_m']) if tabs else None
+    out.append(dict(check='COLLAR-LOW tabs (split panels at +-%.1f m)' % blades.LOWTAB_T, worst=t, verdict='CLEAR' if (t is None or t['panel_gap_m'] > 0.1) else 'CLASH'))
+    # 4b thermal bulkhead (WSI-1.0 stations): no primary member crosses the three layers outside the casing gap (r > inner edge), so the
+    # foil stack stays continuous; members inside the casing pass under the layers' inner edge
+    lay = blades.layout(); bx0, bx1 = lay['bulkhead_layers_x'][0]-0.05, lay['bulkhead_layers_x'][-1]+0.05; hit = []
+    for m in mem:
+        a_, b_ = X[m['a']], X[m['b']]
+        if m['fam'] == 'iface':                 # FE attachment links of body masses, not hardware
+            continue
+        if max(a_[0], b_[0]) < bx0 or min(a_[0], b_[0]) > bx1:
+            continue
+        rr = max(radial(a_), radial(b_))+m['r']
+        if rr > lay['r_bulkhead_inner']:
+            hit.append(dict(member=m['i'], fam=m['fam'], r_out=rr))
+    out.append(dict(check='BULKHEAD layers vs primary members', stations=(bx0, bx1), r_inner=lay['r_bulkhead_inner'], members=hit[:10], count=len(hit),
+                    verdict='CLEAR' if not hit else 'CLASH'))
     # 5 hub bore: no primary member inside r 2.0 over the ring x band except the spine (crew transfer, couplings, ECLSS at the hub)
     bore = [m['i'] for m in mem if m['fam'] not in ('spine', 'tie', 'iface', 'mount') and any(kr['x'][0] < X[n][0] < kr['x'][1] and radial(X[n]) < 2.0 for n in (m['a'], m['b']))]
     out.append(dict(check='HUB bore free (crew transfer, rotary couplings, ECLSS)', members=bore, verdict='CLEAR' if not bore else 'REVIEW'))
@@ -198,7 +214,7 @@ def final_checks(b, nodes, mem, cfg, u_dep, u_end):
         rel = float(max(abs(np.mean(u[sp, 0])-np.mean(u[ce, 0])) for u in (u_dep, u_end)))
     out.append(dict(check='SPINE vs COLLAR axial (ring bearing float)', rel_axial_mm=None if rel is None else rel*1e3,
                     verdict='bearing / transfer-drum axial float must cover it' if rel is not None else 'n/a'))
-    # 7 I-05 H6a slide travel: structural shortening of the trunk span x -111.6..41.0 plus differential thermal growth (Li trunk hot vs cold cage)
+    # 7 I-05 H6a slide travel: structural shortening of the trunk span x -111.6..HOT front plus differential thermal growth (Li trunk hot vs cold cage)
     span = [i for i, x in enumerate(X) if -112 < x[0] < 41.5 and abs(radial(x)-5.0) < 0.6]
     sh = float(max((u[span, 0].max()-u[span, 0].min()) for u in (u_dep, u_end))) if span else None
     out.append(dict(check='I-05 H6a slide travel', verdict='INFO', structural_shortening_mm=None if sh is None else sh*1e3,

@@ -106,39 +106,39 @@
   "I-04 EXT-TA lugs": {
    "lugs": [
     {
-     "lug": "x -133.0 az 262",
-     "nearest_member": 81,
-     "fam": "trans",
-     "mat": "TI64",
-     "distance_m": 1.2397757444961717
+     "lug": "x -133.0 az 202",
+     "nearest_member": 23,
+     "fam": "frame",
+     "mat": "ALLI2195",
+     "distance_m": 1.3817575871085752
     },
     {
-     "lug": "x -133.0 az 278",
-     "nearest_member": 83,
-     "fam": "trans",
-     "mat": "TI64",
-     "distance_m": 1.2397757444961726
+     "lug": "x -133.0 az 218",
+     "nearest_member": 24,
+     "fam": "frame",
+     "mat": "ALLI2195",
+     "distance_m": 1.3817575871085748
     },
     {
-     "lug": "x -125.5 az 262",
-     "nearest_member": 153,
-     "fam": "rail",
-     "mat": "CFRPHM",
-     "distance_m": 1.6011304824642492
+     "lug": "x -125.5 az 202",
+     "nearest_member": 95,
+     "fam": "modframe",
+     "mat": "ALLI2195",
+     "distance_m": 2.4545763374604754
     },
     {
-     "lug": "x -125.5 az 278",
-     "nearest_member": 155,
-     "fam": "rail",
-     "mat": "CFRPHM",
-     "distance_m": 1.6011304824642498
+     "lug": "x -125.5 az 218",
+     "nearest_member": 96,
+     "fam": "modframe",
+     "mat": "ALLI2195",
+     "distance_m": 2.454576337460475
     }
    ],
-   "verdict": "CARRIED: each lug sits 1.2-1.6 m outboard of the nearest transition / rail node; a Ti-6Al-4V stub bracket per lug (tube r 0.10 m, t 10 mm, ~45 kg each, ~0.2 t total, inside the explicit-joint allowance) takes it to the primary node; the rail is not drilled (CFRP: bonded/bolted Ti collar at the node)"
+   "verdict": "CARRIED: each lug sits 1.4-2.5 m outboard of the nearest transition / rail node; a Ti-6Al-4V stub bracket per lug (tube r 0.10 m, t 10 mm, ~45 kg each, ~0.2 t total, inside the explicit-joint allowance) takes it to the primary node; the rail is not drilled (CFRP: bonded/bolted Ti collar at the node)"
   }
  },
- "closure_tag": "WSI10J_it1",
- "written": "2026-12-02T17:30Z",
+ "closure_tag": "WSI10K_it0",
+ "written": "2026-12-02T21:28Z",
  "converged": true,
  "convergence": [
   {
@@ -336,58 +336,76 @@
    },
    "closed": true,
    "delta_t": 1.823912033043598
+  },
+  {
+   "tag": "WSI10K_it0",
+   "note": "loop 6: radiator geometry correction (blades on the production planes 30/150/270, H6a column, LOW tab split panels +7.16 t, EXT-TA az 210), from WSI10J_it1",
+   "sized_for_structure_t": 1383.7529586377493,
+   "departure_t": 13882.286597832323,
+   "propellant_t": 8771.43272564035,
+   "ship_length_m": 341.9115846138314,
+   "structure_fe_t": 1337.5790651093907,
+   "stiffening_t": 1.5778050682201865,
+   "lam_min": 2.066433281963691,
+   "f1_Hz": {
+    "1.0": 0.0950000000118024,
+    "0.5": 0.1214515204156568,
+    "0.0": 0.1405211543804524
+   },
+   "closed": true,
+   "delta_t": 1.0544279195617037
   }
  ],
  "ledger": {
-  "departure_t": 13854.702004305393,
-  "ledger_total_t": 13854.735875557362,
-  "dry_t": 4925.639458376645,
+  "departure_t": 13886.348883525703,
+  "ledger_total_t": 13886.382754777671,
+  "dry_t": 4936.890671045565,
   "dry_definition": "departure minus all loaded propellant (usable + residual/reserve); includes structure, tankage, machinery, habitats, payload",
-  "end_of_mission_t": 5100.698425130249,
+  "end_of_mission_t": 5112.349429024029,
   "payload_t": 0.16,
   "payload_note": "the ledger payload category is the ECLSS CO2 reserve only; crew, habitats and science are ship systems (HISTORICAL rows)",
-  "structure_installed_t": 1383.7529586377493,
-  "structure_fe_t": 1336.524637189829,
+  "structure_installed_t": 1384.807386557311,
+  "structure_fe_t": 1337.5790651093907,
   "structure_items": {
-   "FE members (bypass HM, by family)": 1240.8132902134166,
-   "explicit joints and fittings (Ti-6Al-4V)": 95.71134697641249,
+   "FE members (bypass HM, by family)": 1242.4225238345275,
+   "explicit joints and fittings (Ti-6Al-4V)": 95.15654127486314,
    "protective casing (secondary)": 22.446051191368355,
    "rotating ring structure (2 rings)": 24.782270256551865
   },
-  "propellant_usable_t": 8754.003579175145,
-  "propellant_loaded_t": 8929.062545928748,
-  "residual_reserve_t": 175.0796577633082,
+  "propellant_usable_t": 8773.999454501674,
+  "propellant_loaded_t": 8949.458212480138,
+  "residual_reserve_t": 175.47957279373077,
   "loaded_by_species_t": {
-   "helium-3": 3493.5127488489293,
-   "deuterium": 2332.8695874562572,
-   "hydrogen": 3102.6802096235606
+   "helium-3": 3501.49259228177,
+   "deuterium": 2338.198302533444,
+   "hydrogen": 3109.767317664923
   },
-  "tankage_t": 1223.1005368762717,
+  "tankage_t": 1226.0999181752509,
   "by_category_t": {
    "HISTORICAL": 1190.2338712519677,
    "NEW": 1107.2040131040137,
    "HISTORICAL (moved)": 2.0,
-   "REPLACEMENT": 13.168258748906673,
-   "STRUCTURE (provisional)": 1383.752958637749,
-   "TANKAGE": 1223.1005368762717,
+   "REPLACEMENT": 13.205538393722204,
+   "STRUCTURE (provisional)": 1384.8073865573108,
+   "TANKAGE": 1226.0999181752509,
    "PAYLOAD": 0.16,
-   "CARRIED": 175.0796577633082,
-   "PROPELLANT": 8754.003579175145,
-   "NEW (WSI)": 6.033
+   "CARRIED": 175.47957279373077,
+   "PROPELLANT": 8773.999454501674,
+   "NEW (WSI)": 13.193000000000001
   },
-  "rows": 54,
+  "rows": 55,
   "duplicates": [],
-  "check": "ledger total 13,854.7 t vs coupled departure 13,854.7 t",
-  "wsi_rows_t": 6.033,
+  "check": "ledger total 13,886.4 t vs coupled departure 13,886.3 t",
+  "wsi_rows_t": 13.193,
   "dimensions": {
-   "ship_length_m": 341.7560766765977,
+   "ship_length_m": 341.93448571868237,
    "farm_x": [
     109.25,
-    190.1060766765977
+    190.28448571868233
    ],
    "brow_x": [
-    194.0060766765977,
-    197.0060766765977
+    194.18448571868237,
+    197.18448571868237
    ],
    "body_radius_m": 6.5,
    "ring_radius_m": 30.0,
@@ -395,263 +413,263 @@
   },
   "mass_properties": {
    "left 1.0": {
-    "mass_t": 13758.718493758734,
+    "mass_t": 13790.91399190942,
     "cg_m": [
-     111.90931716053392,
-     -0.0471471872443972,
-     -0.014898759406989651
+     111.984329885959,
+     -0.04826745389405339,
+     -0.014212660198976778
     ],
     "inertia_kg_m2": [
-     6632561597.701461,
-     92392098895.70549,
-     91599460603.83223
+     6658310038.413824,
+     92691646425.66653,
+     91897386026.88937
     ],
     "products_kg_m2": [
-     18690746.251243517,
-     -10193514.34786824,
-     316340804.44908065
+     14977262.124084037,
+     -8031341.3048241045,
+     317001025.1876012
     ]
    },
    "left 0.0": {
-    "mass_t": 5004.735605593295,
+    "mass_t": 5016.935352223012,
     "cg_m": [
-     47.709587824763354,
-     -0.04032508613024514,
-     -0.0222934509330012
+     47.773471680127194,
+     -0.04340501238514117,
+     -0.02040060062177229
     ],
     "inertia_kg_m2": [
-     1651512049.5235145,
-     52813394456.79497,
-     52718350559.64864
+     1665879305.894483,
+     52985328801.6351,
+     52890257750.52758
     ],
     "products_kg_m2": [
-     14759516.498818215,
-     -6491192.590034969,
-     56263939.36051453
+     12027177.260983426,
+     -4930271.445382439,
+     56330437.77172588
     ]
    }
   },
   "mass_properties_note": "FE assembled mass (structure + attached bodies) about its own CG; the FE body set lumps the ledger, so totals differ from the ledger by the unattached rows",
   "acceleration_g": {
-   "departure": 0.16023440990518284,
-   "end": 0.43523451399017765
+   "departure": 0.15986923695297342,
+   "end": 0.43424261797688524
   },
   "burns": [
    {
     "burn": 1,
-    "m_start_t": 13854.702004305393,
-    "m_end_t": 10792.083666861723,
-    "a_start_g": 0.16023440990518284,
-    "a_end_g": 0.20570633703376318,
-    "days": 31.26318537524526
+    "m_start_t": 13886.348883525703,
+    "m_end_t": 10816.734920149922,
+    "a_start_g": 0.15986923695297342,
+    "a_end_g": 0.20523753391945548,
+    "days": 31.334596673106812
    },
    {
     "burn": 2,
-    "m_start_t": 10792.083666861723,
-    "m_end_t": 8406.465172354514,
-    "a_start_g": 0.20570633703376318,
-    "a_end_g": 0.26408245969693855,
-    "days": 24.352375977296955
+    "m_start_t": 10816.734920149922,
+    "m_end_t": 8425.667201232262,
+    "a_start_g": 0.20523753391945548,
+    "a_end_g": 0.2634806178610225,
+    "days": 24.408001619843546
    },
    {
     "burn": 3,
-    "m_start_t": 8406.465172354514,
-    "m_end_t": 6548.193923941238,
-    "a_start_g": 0.26408245969693855,
-    "a_end_g": 0.3390247793296645,
-    "days": 18.96921918293099
+    "m_start_t": 8425.667201232262,
+    "m_end_t": 6563.151293804391,
+    "a_start_g": 0.2634806178610225,
+    "a_end_g": 0.3382521445403379,
+    "days": 19.012548630810794
    },
    {
     "burn": 4,
-    "m_start_t": 6548.193923941238,
-    "m_end_t": 5100.698425130248,
-    "a_start_g": 0.3390247793296645,
-    "a_end_g": 0.43523451399017776,
-    "days": 14.776023364025656
+    "m_start_t": 6563.151293804391,
+    "m_end_t": 5112.34942902403,
+    "a_start_g": 0.3382521445403379,
+    "a_end_g": 0.4342426179768851,
+    "days": 14.809774723427862
    }
   ]
  },
  "structure": {
-  "variant": "H:bypass(TD-F):TD-D deck:CFRP-HM rails/Al-Li 2195 frames/Ti-6Al-4V fittings (WSI10J_it1)",
+  "variant": "H:bypass(TD-F):TD-D deck:CFRP-HM rails/Al-Li 2195 frames/Ti-6Al-4V fittings (WSI10K_it0)",
   "by_family_t": {
    "ring": 5.114689441743042,
-   "frame": 112.71977864270163,
+   "frame": 112.72651406076265,
    "trans": 22.094038251115936,
    "modframe": 126.05057023334459,
-   "diag": 108.55455732910606,
-   "rail": 129.60510208169222,
+   "diag": 108.56550221771833,
+   "rail": 129.8960075688531,
    "pickup": 14.052891162279247,
    "spine": 125.2188892737934,
    "tie": 9.721601535581566,
    "cone": 12.985369162448793,
-   "keel": 34.581950368627794,
-   "collar": 128.59501719410505,
-   "deck": 398.8446927938208,
-   "guide": 12.674142743054933
+   "keel": 34.62090134619014,
+   "collar": 129.7104714627263,
+   "deck": 398.9612535284217,
+   "guide": 12.703824589545011
   },
-  "members": 5436,
+  "members": 5433,
   "stability": [
    {
     "left": 1.0,
     "case": "static",
     "partial": 0.0,
-    "lam": 2.101920705847443,
+    "lam": 2.084498576866463,
     "kind": "divergence",
-    "f1": 0.0950000000093087
+    "f1": 0.09500000001363693
    },
    {
     "left": 1.0,
     "case": "follower",
     "partial": 1.0,
-    "lam": 2.100991243729368,
+    "lam": 2.083530210005119,
     "kind": "divergence",
-    "f1": 0.09500000000922026
+    "f1": 0.0950000000125559
    },
    {
     "left": 0.5,
     "case": "static",
     "partial": 0.0,
-    "lam": 2.1515261004678905,
+    "lam": 2.0679827093146743,
     "kind": "divergence",
-    "f1": 0.12143742337055113
+    "f1": 0.12145152042201665
    },
    {
     "left": 0.5,
     "case": "follower",
     "partial": 1.0,
-    "lam": 2.150429271999746,
+    "lam": 2.066433281963691,
     "kind": "divergence",
-    "f1": 0.12143742337041573
+    "f1": 0.12145152041786923
    },
    {
     "left": 0.0,
     "case": "static",
     "partial": 0.0,
-    "lam": 2.26641344265081,
+    "lam": 2.248695153649897,
     "kind": "divergence",
-    "f1": 0.14054636830428374
+    "f1": 0.1405211543845832
    },
    {
     "left": 0.0,
     "case": "follower",
     "partial": 1.0,
-    "lam": 2.2645477609243243,
+    "lam": 2.2468739993870255,
     "kind": "divergence",
-    "f1": 0.1405463683057422
+    "f1": 0.1405211543856991
    }
   ],
-  "lam_min": 2.100991243729368,
+  "lam_min": 2.066433281963691,
   "f1_Hz": {
-   "1.0": 0.09500000000827742,
-   "0.5": 0.12143742337192698,
-   "0.0": 0.14054636830607806
+   "1.0": 0.0950000000118024,
+   "0.5": 0.1214515204156568,
+   "0.0": 0.1405211543804524
   },
   "stability_5_states": [
    {
     "left": 1.0,
     "case": "static",
     "partial": 0.0,
-    "lam": 2.101880410127342,
+    "lam": 2.08447736101225,
     "kind": "divergence",
-    "f1": 0.09496156389512748
+    "f1": 0.09497784718689772
    },
    {
     "left": 1.0,
     "case": "follower",
     "partial": 1.0,
-    "lam": 2.100951498281211,
+    "lam": 2.083509286120533,
     "kind": "divergence",
-    "f1": 0.09496156389392243
+    "f1": 0.09497784718807552
    },
    {
     "left": 0.75,
     "case": "static",
     "partial": 0.0,
-    "lam": 2.1213163845241074,
+    "lam": 2.1023670677561315,
     "kind": "divergence",
-    "f1": 0.10884155963973158
+    "f1": 0.10886927456174551
    },
    {
     "left": 0.75,
     "case": "follower",
     "partial": 1.0,
-    "lam": 2.12027632961981,
+    "lam": 2.1012945102062086,
     "kind": "divergence",
-    "f1": 0.10884155963957584
+    "f1": 0.1088692745650725
    },
    {
     "left": 0.5,
     "case": "static",
     "partial": 0.0,
-    "lam": 2.1514711407478893,
+    "lam": 2.0679532670415934,
     "kind": "divergence",
-    "f1": 0.12138931024398657
+    "f1": 0.12142376194813667
    },
    {
     "left": 0.5,
     "case": "follower",
     "partial": 1.0,
-    "lam": 2.1503744167741385,
+    "lam": 2.0664038972463463,
     "kind": "divergence",
-    "f1": 0.1213893102483909
+    "f1": 0.12142376194562231
    },
    {
     "left": 0.25,
     "case": "static",
     "partial": 0.0,
-    "lam": 2.206346853403375,
+    "lam": 2.117948245396838,
     "kind": "divergence",
-    "f1": 0.12951270765920453
+    "f1": 0.12953343349770005
    },
    {
     "left": 0.25,
     "case": "follower",
     "partial": 1.0,
-    "lam": 2.2051842251792553,
+    "lam": 2.116321105090901,
     "kind": "divergence",
-    "f1": 0.12951270765463427
+    "f1": 0.1295334334921616
    },
    {
     "left": 0.0,
     "case": "static",
     "partial": 0.0,
-    "lam": 2.266311817942187,
+    "lam": 2.2486386389471598,
     "kind": "divergence",
-    "f1": 0.14048760999981394
+    "f1": 0.1404872916245518
    },
    {
     "left": 0.0,
     "case": "follower",
     "partial": 1.0,
-    "lam": 2.2644463153090326,
+    "lam": 2.246817587781697,
     "kind": "divergence",
-    "f1": 0.1404876100017232
+    "f1": 0.140487291624957
    }
   ],
-  "max_utilisation": 0.9932545247864214,
+  "max_utilisation": 0.9355432169594199,
   "deflection_departure": {
    "check": "DEFLECTION",
-   "axial_span_mm": 415.0526139034802,
-   "max_radial_mm": 33.878452846699126,
-   "max_lateral_mm": 112.37490130128839,
+   "axial_span_mm": 415.01865785136044,
+   "max_radial_mm": 33.93431037153205,
+   "max_lateral_mm": 111.36348512798827,
    "verdict": "radial within the 50 mm clearance rule; axial shortening is taken by the vessel guide slides and the MRU rail expansion joints"
   },
   "checks": [
    {
     "check": "DEFLECTION",
-    "axial_span_mm": 415.0526139034802,
-    "max_radial_mm": 33.878452846699126,
-    "max_lateral_mm": 112.37490130128839,
+    "axial_span_mm": 415.01865785136044,
+    "max_radial_mm": 33.93431037153205,
+    "max_lateral_mm": 111.36348512798827,
     "verdict": "radial within the 50 mm clearance rule; axial shortening is taken by the vessel guide slides and the MRU rail expansion joints"
    },
    {
     "check": "COLLAR-RING radial",
     "worst": {
-     "member": 3100,
+     "member": 3112,
      "x": 107.65,
      "r": 35.0,
-     "gap_m": 2.7358238991945854,
-     "allowance_m": 0.17753035414921128
+     "gap_m": 2.735845792542264,
+     "allowance_m": 0.15441766849674532
     },
     "verdict": "CLEAR"
    },
@@ -663,7 +681,7 @@
      "x": 107.65,
      "r": 30.47623381238313,
      "gap_m": 0.23077174318104776,
-     "allowance_m": 0.16334420060935176
+     "allowance_m": 0.16396086402657276
     },
     "n": 1254,
     "verdict": "CLEAR"
@@ -676,20 +694,33 @@
      "member": 3130,
      "fam": "collar",
      "x": 93.17468,
-     "gap_m": 0.04318774283862448,
+     "gap_m": 0.0432096361863018,
      "allowance_m": 0.0296,
      "note": "thrust off when the MRU moves; burn deflection applies only to the parked carriage"
     },
     "verdict": "CLEAR"
    },
    {
-    "check": "COLLAR-LOW tabs",
+    "check": "COLLAR-LOW tabs (split panels at +-1.0 m)",
     "worst": {
-     "member": 3097,
-     "x": 97.11218,
-     "r": 35.0,
-     "arc_gap_m": 35.687738191075496
+     "member": 3095,
+     "x": 93.59936,
+     "r": 36.0,
+     "r_member": 0.7641542074577385,
+     "arc_offset_m": 0.0,
+     "panel_gap_m": 0.23584579254226146
     },
+    "verdict": "CLEAR"
+   },
+   {
+    "check": "BULKHEAD layers vs primary members",
+    "stations": [
+     39.470562077394426,
+     40.17056207739442
+    ],
+    "r_inner": 6.1,
+    "members": [],
+    "count": 0,
     "verdict": "CLEAR"
    },
    {
@@ -699,13 +730,13 @@
    },
    {
     "check": "SPINE vs COLLAR axial (ring bearing float)",
-    "rel_axial_mm": 93.2967997236824,
+    "rel_axial_mm": 93.3075291877047,
     "verdict": "bearing / transfer-drum axial float must cover it"
    },
    {
     "check": "I-05 H6a slide travel",
     "verdict": "INFO",
-    "structural_shortening_mm": 43.21244623333201,
+    "structural_shortening_mm": 43.12308926373245,
     "note": "trunks are anchored once and slide elsewhere; the travel per slide station is the shortening between stations plus the hot-trunk growth (taken by bellows, ISSA); the structure share is below"
    }
   ],
@@ -728,76 +759,76 @@
   }
  },
  "dynamics": {
-  "tag": "WSI10J_it1",
+  "tag": "WSI10K_it0",
   "ring_rpm": 4.0,
   "f_spin_1x": 0.06666666666666667,
   "f_spin_2x": 0.13333333333333333,
   "spin_scan": [
    {
     "left": 1.0,
-    "f1_Hz": 0.09496156389719813,
-    "sep_2x": -0.287788270771014,
-    "sep_1x": 0.424423458457972
+    "f1_Hz": 0.09497784719088871,
+    "sep_2x": -0.2876661460683346,
+    "sep_1x": 0.42466770786333075
    },
    {
     "left": 0.9,
-    "f1_Hz": 0.10063402586006863,
-    "sep_2x": -0.2452448060494853,
-    "sep_1x": 0.5095103879010294
+    "f1_Hz": 0.10065451508708562,
+    "sep_2x": -0.2450911368468579,
+    "sep_1x": 0.5098177263062842
    },
    {
     "left": 0.8,
-    "f1_Hz": 0.10602755703472942,
-    "sep_2x": -0.20479332223952929,
-    "sep_1x": 0.5904133555209414
+    "f1_Hz": 0.10605261777935449,
+    "sep_2x": -0.2046053666548413,
+    "sep_1x": 0.5907892666903174
    },
    {
     "left": 0.7,
-    "f1_Hz": 0.11141246191356459,
-    "sep_2x": -0.16440653564826557,
-    "sep_1x": 0.6711869287034689
+    "f1_Hz": 0.11144221145133236,
+    "sep_2x": -0.16418341411500725,
+    "sep_1x": 0.6716331717699855
    },
    {
     "left": 0.6,
-    "f1_Hz": 0.11659406868826695,
-    "sep_2x": -0.12554448483799785,
-    "sep_1x": 0.7489110303240043
+    "f1_Hz": 0.11662738937515169,
+    "sep_2x": -0.12529457968636237,
+    "sep_1x": 0.7494108406272753
    },
    {
     "left": 0.5,
-    "f1_Hz": 0.12138931024267062,
-    "sep_2x": -0.08958017317997036,
-    "sep_1x": 0.8208396536400593
+    "f1_Hz": 0.12142376194730087,
+    "sep_2x": -0.08932178539524349,
+    "sep_1x": 0.821356429209513
    },
    {
     "left": 0.4,
-    "f1_Hz": 0.1250979531195717,
-    "sep_2x": -0.06176535160321228,
-    "sep_1x": 0.8764692967935754
+    "f1_Hz": 0.12512870701120138,
+    "sep_2x": -0.0615346974159896,
+    "sep_1x": 0.8769306051680208
    },
    {
     "left": 0.30000000000000004,
-    "f1_Hz": 0.12811742196838907,
-    "sep_2x": -0.039119335237082,
-    "sep_1x": 0.921761329525836
+    "f1_Hz": 0.12814159063546743,
+    "sep_2x": -0.038938070233994315,
+    "sep_1x": 0.9221238595320114
    },
    {
     "left": 0.19999999999999996,
-    "f1_Hz": 0.130948127822209,
-    "sep_2x": -0.017889041333432498,
-    "sep_1x": 0.964221917333135
+    "f1_Hz": 0.13096490204641303,
+    "sep_2x": -0.017763234651902216,
+    "sep_1x": 0.9644735306961956
    },
    {
     "left": 0.09999999999999998,
-    "f1_Hz": 0.13414588915207823,
-    "sep_2x": 0.00609416864058665,
-    "sep_1x": 1.0121883372811733
+    "f1_Hz": 0.13415434378778704,
+    "sep_2x": 0.0061575784084029195,
+    "sep_1x": 1.0123151568168058
    },
    {
     "left": 0.0,
-    "f1_Hz": 0.14048760999796245,
-    "sep_2x": 0.05365707498471828,
-    "sep_1x": 1.1073141499694366
+    "f1_Hz": 0.14048729162555978,
+    "sep_2x": 0.0536546871916983,
+    "sep_1x": 1.1073093743833966
    }
   ],
   "crossing_2x": [
@@ -821,10 +852,10 @@
    {
     "left": 1.0,
     "f_elastic_Hz": [
-     0.09496156389490656,
-     0.096615914867611,
-     0.2203344619667011,
-     0.2828245918713934
+     0.09497784719035708,
+     0.09665145501943219,
+     0.2094512082021013,
+     0.2830528821669548
     ],
     "node_imu_x": 88.75,
     "baseline_zeta0002": false,
@@ -834,108 +865,108 @@
     "notch_node_imu": false,
     "notch_node_detail": {
      "nominal": {
-      "max_real": 0.0002883238777148765,
+      "max_real": 0.00027907710443360843,
       "stable": false,
-      "min_damping": -0.0005499910568435897
+      "min_damping": -0.000531987053526738
      },
      "gain_margin_x": 1.5,
      "delay_margin_x": 1.5,
      "uncertainty": {
       "k0.85": {
-       "max_real": 0.002713696377406212,
+       "max_real": 0.0027079867066627343,
        "stable": false,
-       "min_damping": -0.005740228683101117
+       "min_damping": -0.005723655472423659
       },
       "k1.15": {
-       "max_real": -0.002128914268041869,
+       "max_real": -0.002139306516096109,
        "stable": true,
-       "min_damping": 0.0032110289281599303
+       "min_damping": 0.00321078473982922
       },
       "m0.9": {
-       "max_real": -0.0011242271145944474,
+       "max_real": -0.0011361357939345534,
        "stable": true,
-       "min_damping": 0.002037298782766985
+       "min_damping": 0.0020574505824038102
       },
       "m1.1": {
-       "max_real": 0.0014184752892472188,
+       "max_real": 0.0014123136301253635,
        "stable": false,
-       "min_damping": -0.0028324255665461194
+       "min_damping": -0.0028182036375687856
       },
       "zeta0.002": {
-       "max_real": 0.002026281845552126,
+       "max_real": 0.002017521467980366,
        "stable": false,
-       "min_damping": -0.0038646317295613
+       "min_damping": -0.003845282177387308
       }
      },
      "degradation": {
       "gimbal_out": {
-       "max_real": -0.0005140337721382393,
+       "max_real": -0.0005211933824788538,
        "stable": true,
-       "min_damping": 0.0009811931074667987
+       "min_damping": 0.0009941724762273757
       },
       "gain_x0_5": {
-       "max_real": -0.0013266118453740166,
+       "max_real": -0.0013316161123046455,
        "stable": true,
-       "min_damping": 0.002533907509463127
+       "min_damping": 0.002541698787766977
       },
       "delay_x3": {
-       "max_real": 0.0005097096468541923,
+       "max_real": 0.0004991356590754482,
        "stable": false,
-       "min_damping": -0.0009735706829821243
+       "min_damping": -0.0009527161862413406
       }
      },
      "all_pass": false
     },
     "node_detail": {
      "nominal": {
-      "max_real": -0.002027359627470535,
+      "max_real": -0.00202038615801264,
       "stable": true,
-      "min_damping": 0.003123206428284608
+      "min_damping": 0.0031219659326884417
      },
      "gain_margin_x": 3.0,
      "delay_margin_x": 3.0,
      "uncertainty": {
       "k0.85": {
-       "max_real": -0.0025094454725949657,
+       "max_real": -0.002501917670863005,
        "stable": true,
-       "min_damping": 0.0030851318874423063
+       "min_damping": 0.003080533857567261
       },
       "k1.15": {
-       "max_real": -0.001800974752961558,
+       "max_real": -0.0017943509583475735,
        "stable": true,
-       "min_damping": 0.003013510966538538
+       "min_damping": 0.0030000280403521345
       },
       "m0.9": {
-       "max_real": -0.00188927945675961,
+       "max_real": -0.0018824634151554664,
        "stable": true,
-       "min_damping": 0.0031232042745901896
+       "min_damping": 0.0031219639096985107
       },
       "m1.1": {
-       "max_real": -0.0021957341007345253,
+       "max_real": -0.0021887278437236067,
        "stable": true,
-       "min_damping": 0.0031232085685362295
+       "min_damping": 0.003121967943580999
       },
       "zeta0.002": {
-       "max_real": -0.0002279060728002727,
+       "max_real": -0.00022014767322133845,
        "stable": true,
-       "min_damping": 0.0004144743219882486
+       "min_damping": 0.00040001825560710425
       }
      },
      "degradation": {
       "gimbal_out": {
-       "max_real": -0.0023359087576208526,
+       "max_real": -0.002331483399122626,
        "stable": true,
-       "min_damping": 0.003123202236314084
+       "min_damping": 0.00312196199809426
       },
       "gain_x0_5": {
-       "max_real": -0.0026042485094751096,
+       "max_real": -0.002601990859722021,
        "stable": true,
-       "min_damping": 0.0031231980385106268
+       "min_damping": 0.00312195805827538
       },
       "delay_x3": {
-       "max_real": 0.0005562577170788105,
+       "max_real": 0.0005669858099099229,
        "stable": false,
-       "min_damping": -0.001040816929981347
+       "min_damping": -0.0010601485029159987
       }
      },
      "all_pass": false
@@ -948,10 +979,10 @@
    {
     "left": 0.75,
     "f_elastic_Hz": [
-     0.10884155963820205,
-     0.11041600961729062,
-     0.22089870642632883,
-     0.2828395424032703
+     0.10886927456556846,
+     0.11046050971798242,
+     0.21002696196394324,
+     0.28306762232926286
     ],
     "node_imu_x": 88.75,
     "baseline_zeta0002": false,
@@ -961,108 +992,108 @@
     "notch_node_imu": false,
     "notch_node_detail": {
      "nominal": {
-      "max_real": -0.0016588999316000871,
+      "max_real": -0.0016655893740386792,
       "stable": true,
-      "min_damping": 0.0027075882721584667
+      "min_damping": 0.0027166415521236056
      },
      "gain_margin_x": 2.0,
      "delay_margin_x": ">5",
      "uncertainty": {
       "k0.85": {
-       "max_real": 0.00014136867344233034,
+       "max_real": 0.00013487687518825425,
        "stable": false,
-       "min_damping": -0.00025544297083199795
+       "min_damping": -0.00024352118412256937
       },
       "k1.15": {
-       "max_real": -0.0032673594854169957,
+       "max_real": -0.0032732683072187237,
        "stable": true,
-       "min_damping": 0.003278867427020547
+       "min_damping": 0.0032786072424390795
       },
       "m0.9": {
-       "max_real": -0.0026751019231988915,
+       "max_real": -0.002682431440846726,
        "stable": true,
-       "min_damping": 0.003178221370457101
+       "min_damping": 0.0031774179643983312
       },
       "m1.1": {
-       "max_real": -0.0007955667946005773,
+       "max_real": -0.0008010734745278161,
        "stable": true,
-       "min_damping": 0.001360818583007619
+       "min_damping": 0.001369302856747386
       },
       "zeta0.002": {
-       "max_real": 0.00037156598044087163,
+       "max_real": 0.0003654525129889929,
        "stable": false,
-       "min_damping": -0.000606401491049394
+       "min_damping": -0.0005960150772013531
       }
      },
      "degradation": {
       "gimbal_out": {
-       "max_real": -0.0020971242157996617,
+       "max_real": -0.002102358398266625,
        "stable": true,
-       "min_damping": 0.0031782205020735787
+       "min_damping": 0.003177417069244029
       },
       "gain_x0_5": {
-       "max_real": -0.0025370419622213793,
+       "max_real": -0.0025407982861934573,
        "stable": true,
-       "min_damping": 0.003178218921176554
+       "min_damping": 0.003177415433620441
       },
       "delay_x3": {
-       "max_real": -0.0015952904048372601,
+       "max_real": -0.0016026311136689772,
        "stable": true,
-       "min_damping": 0.0026056045742097193
+       "min_damping": 0.0026157921561818457
       }
      },
      "all_pass": false
     },
     "node_detail": {
      "nominal": {
-      "max_real": -0.00220911972061354,
+      "max_real": -0.002205649291896275,
       "stable": true,
-      "min_damping": 0.003178222497261192
+      "min_damping": 0.0031774191225867952
      },
      "gain_margin_x": 3.0,
      "delay_margin_x": 5.0,
      "uncertainty": {
       "k0.85": {
-       "max_real": -0.002296801504048516,
+       "max_real": -0.002291142458111478,
        "stable": true,
-       "min_damping": 0.003098711092658216
+       "min_damping": 0.0030956983305142423
       },
       "k1.15": {
-       "max_real": -0.002242085548143877,
+       "max_real": -0.00223877305319662,
        "stable": true,
-       "min_damping": 0.0032788679250839773
+       "min_damping": 0.003278607713037507
       },
       "m0.9": {
-       "max_real": -0.0022348497617176027,
+       "max_real": -0.002231639947376178,
        "stable": true,
-       "min_damping": 0.0031782216469784133
+       "min_damping": 0.003177418241359532
       },
       "m1.1": {
-       "max_real": -0.002215868338091805,
+       "max_real": -0.002212189704982875,
        "stable": true,
-       "min_damping": 0.00317822333942754
+       "min_damping": 0.00317741999609086
       },
       "zeta0.002": {
-       "max_real": -0.00017090677106295108,
+       "max_real": -0.0001669580119822607,
        "stable": true,
-       "min_damping": 0.00027598457551248967
+       "min_damping": 0.00026942282329122725
       }
      },
      "degradation": {
       "gimbal_out": {
-       "max_real": -0.002551119021010448,
+       "max_real": -0.002548990373560614,
        "stable": true,
-       "min_damping": 0.0031782208120716966
+       "min_damping": 0.003177417381719895
       },
       "gain_x0_5": {
-       "max_real": -0.0028661907044966115,
+       "max_real": -0.002865191150858197,
        "stable": true,
-       "min_damping": 0.003178219123674436
+       "min_damping": 0.0031774156377933423
       },
       "delay_x3": {
-       "max_real": -0.0004715993378060432,
+       "max_real": -0.00046625499361503675,
        "stable": true,
-       "min_damping": 0.0007622606746949525
+       "min_damping": 0.0007531070227157009
       }
      },
      "all_pass": true
@@ -1073,10 +1104,10 @@
    {
     "left": 0.5,
     "f_elastic_Hz": [
-     0.12138931024332325,
-     0.1230146967538122,
-     0.22175248744002804,
-     0.2828564874236091
+     0.12142376194503458,
+     0.12306655776600713,
+     0.21090529870176508,
+     0.2830841115399589
     ],
     "node_imu_x": 88.75,
     "baseline_zeta0002": false,
@@ -1086,108 +1117,108 @@
     "notch_node_imu": true,
     "notch_node_detail": {
      "nominal": {
-      "max_real": -0.002966990067128779,
+      "max_real": -0.00297042710807692,
       "stable": true,
-      "min_damping": 0.003288988293005442
+      "min_damping": 0.0032883805435283296
      },
      "gain_margin_x": 6.0,
      "delay_margin_x": ">5",
      "uncertainty": {
       "k0.85": {
-       "max_real": -0.0017121716054250072,
+       "max_real": -0.0017155308600506885,
        "stable": true,
-       "min_damping": 0.0027069776859389326
+       "min_damping": 0.0027103818685094167
       },
       "k1.15": {
-       "max_real": -0.004002687577119135,
+       "max_real": -0.004005952901300479,
        "stable": true,
-       "min_damping": 0.0033998858744518187
+       "min_damping": 0.0033994345981947912
       },
       "m0.9": {
-       "max_real": -0.003668966752090906,
+       "max_real": -0.003672769589034503,
        "stable": true,
-       "min_damping": 0.0032889873016152702
+       "min_damping": 0.003288379788998123
       },
       "m1.1": {
-       "max_real": -0.002341483609465428,
+       "max_real": -0.0023442669177359265,
        "stable": true,
-       "min_damping": 0.0032889892141130376
+       "min_damping": 0.0032883812441673937
       },
       "zeta0.002": {
-       "max_real": -0.000684931874366964,
+       "max_real": -0.0006877181048231817,
        "stable": true,
-       "min_damping": 0.000981522344931323
+       "min_damping": 0.0009849003659917208
       }
      },
      "degradation": {
       "gimbal_out": {
-       "max_real": -0.003179021540811469,
+       "max_real": -0.003181848408924687,
        "stable": true,
-       "min_damping": 0.0032889859045261084
+       "min_damping": 0.003288378720881436
       },
       "gain_x0_5": {
-       "max_real": -0.0033912067978849533,
+       "max_real": -0.00339342072654709,
        "stable": true,
-       "min_damping": 0.003288983501231806
+       "min_damping": 0.0032883768871149106
       },
       "delay_x3": {
-       "max_real": -0.0029638754210673246,
+       "max_real": -0.0029674796239319012,
        "stable": true,
-       "min_damping": 0.003288988279927524
+       "min_damping": 0.0032883805600393036
       }
      },
      "all_pass": true
     },
     "node_detail": {
      "nominal": {
-      "max_real": -0.002788019828768966,
+      "max_real": -0.0027862867156343563,
       "stable": true,
-      "min_damping": 0.003288989279268778
+      "min_damping": 0.003288381303682608
      },
      "gain_margin_x": 3.0,
      "delay_margin_x": ">5",
      "uncertainty": {
       "k0.85": {
-       "max_real": -0.0026293154840542968,
+       "max_real": -0.002627486090556387,
        "stable": true,
-       "min_damping": 0.0031738556751498173
+       "min_damping": 0.0031724855036897107
       },
       "k1.15": {
-       "max_real": -0.002987669522829403,
+       "max_real": -0.0029859255275940175,
        "stable": true,
-       "min_damping": 0.0033998873760030597
+       "min_damping": 0.003399435825878905
       },
       "m0.9": {
-       "max_real": -0.002924355400612467,
+       "max_real": -0.002922777237540551,
        "stable": true,
-       "min_damping": 0.003288987982505685
+       "min_damping": 0.0032883803149385805
       },
       "m1.1": {
-       "max_real": -0.002685407377147453,
+       "max_real": -0.0026835451923687137,
        "stable": true,
-       "min_damping": 0.0032889905564945227
+       "min_damping": 0.0032883822773080856
       },
       "zeta0.002": {
-       "max_real": -0.0005082822084548615,
+       "max_real": -0.0005059470420997886,
        "stable": true,
-       "min_damping": 0.000724482331544841
+       "min_damping": 0.0007207030524198189
       }
      },
      "degradation": {
       "gimbal_out": {
-       "max_real": -0.003067974277400942,
+       "max_real": -0.0030670563184742577,
        "stable": true,
-       "min_damping": 0.0032889866332665987
+       "min_damping": 0.0032883792828101452
       },
       "gain_x0_5": {
-       "max_real": -0.003332107610957884,
+       "max_real": -0.003331907705825983,
        "stable": true,
-       "min_damping": 0.003288983979661667
+       "min_damping": 0.003288377256211692
       },
       "delay_x3": {
-       "max_real": -0.001731764089319708,
+       "max_real": -0.0017287554663435317,
        "stable": true,
-       "min_damping": 0.00247004869012377
+       "min_damping": 0.0024642201198231003
       }
      },
      "all_pass": true
@@ -1198,10 +1229,10 @@
    {
     "left": 0.25,
     "f_elastic_Hz": [
-     0.1295127076599711,
-     0.13155269806765565,
-     0.22334389718880654,
-     0.2828832958059051
+     0.12953343349609564,
+     0.13159858968562274,
+     0.21255077495404964,
+     0.28310987759283857
     ],
     "node_imu_x": 88.75,
     "baseline_zeta0002": false,
@@ -1211,108 +1242,108 @@
     "notch_node_imu": true,
     "notch_node_detail": {
      "nominal": {
-      "max_real": -0.0036163483913084077,
+      "max_real": -0.0036178407522465747,
       "stable": true,
-      "min_damping": 0.003546785017801504
+      "min_damping": 0.0035455097829417527
      },
      "gain_margin_x": 6.0,
      "delay_margin_x": ">5",
      "uncertainty": {
       "k0.85": {
-       "max_real": -0.0026661298500823827,
+       "max_real": -0.0026669461198186237,
        "stable": true,
-       "min_damping": 0.0034147714376172927
+       "min_damping": 0.003413489904100053
       },
       "k1.15": {
-       "max_real": -0.004375382950366158,
+       "max_real": -0.004377352475169023,
        "stable": true,
-       "min_damping": 0.003659378664367628
+       "min_damping": 0.0036580926888542236
       },
       "m0.9": {
-       "max_real": -0.004154576433346824,
+       "max_real": -0.0041566385893905475,
        "stable": true,
-       "min_damping": 0.0035467834480267723
+       "min_damping": 0.0035455079446208224
       },
       "m1.1": {
-       "max_real": -0.003124955745999025,
+       "max_real": -0.0031257102676857107,
        "stable": true,
-       "min_damping": 0.0035467863944172733
+       "min_damping": 0.0035455114006390956
       },
       "zeta0.002": {
-       "max_real": -0.0011769825125022438,
+       "max_real": -0.001178065301320766,
        "stable": true,
-       "min_damping": 0.0014187253342482415
+       "min_damping": 0.0014182168153609232
       }
      },
      "degradation": {
       "gimbal_out": {
-       "max_real": -0.0037295460987081253,
+       "max_real": -0.003730822847937909,
        "stable": true,
-       "min_damping": 0.003546780540704261
+       "min_damping": 0.0035455046161807337
       },
       "gain_x0_5": {
-       "max_real": -0.0038427405355715427,
+       "max_real": -0.0038438009442133894,
        "stable": true,
-       "min_damping": 0.0035467760108932366
+       "min_damping": 0.003545499382892562
       },
       "delay_x3": {
-       "max_real": -0.0036244198219423374,
+       "max_real": -0.0036259356585676555,
        "stable": true,
-       "min_damping": 0.0035467879963284148
+       "min_damping": 0.0035455129163906992
       }
      },
      "all_pass": true
     },
     "node_detail": {
      "nominal": {
-      "max_real": -0.003271731111414416,
+      "max_real": -0.003269611979310124,
       "stable": true,
-      "min_damping": 0.003546788208979
+      "min_damping": 0.0035455133496274903
      },
      "gain_margin_x": 4.0,
      "delay_margin_x": ">5",
      "uncertainty": {
       "k0.85": {
-       "max_real": -0.003014635963790542,
+       "max_real": -0.003012710141906884,
        "stable": true,
-       "min_damping": 0.003414773450508793
+       "min_damping": 0.0034134918463763165
       },
       "k1.15": {
-       "max_real": -0.003536695359800654,
+       "max_real": -0.0035344196825215224,
        "stable": true,
-       "min_damping": 0.003659384723091014
+       "min_damping": 0.0036580989594588134
       },
       "m0.9": {
-       "max_real": -0.003455605436643319,
+       "max_real": -0.003453536123550746,
        "stable": true,
-       "min_damping": 0.0035467857738636283
+       "min_damping": 0.0035455105322308765
       },
       "m1.1": {
-       "max_real": -0.0031222591937009603,
+       "max_real": -0.0031201112097722916,
        "stable": true,
-       "min_damping": 0.0035467905733307077
+       "min_damping": 0.0035455160859979777
       },
       "zeta0.002": {
-       "max_real": -0.0008372775060826801,
+       "max_real": -0.0008347784639268774,
        "stable": true,
-       "min_damping": 0.0011022282775717714
+       "min_damping": 0.0010984240480227476
       }
      },
      "degradation": {
       "gimbal_out": {
-       "max_real": -0.0034858787657386994,
+       "max_real": -0.003484566454280323,
        "stable": true,
-       "min_damping": 0.003546782907012756
+       "min_damping": 0.0035455072549950236
       },
       "gain_x0_5": {
-       "max_real": -0.0036898593092055372,
+       "max_real": -0.0036892691966242536,
        "stable": true,
-       "min_damping": 0.0035467775698531582
+       "min_damping": 0.0035455011172075886
       },
       "delay_x3": {
-       "max_real": -0.0025692038039066348,
+       "max_real": -0.002565336047267164,
        "stable": true,
-       "min_damping": 0.0033838752242664515
+       "min_damping": 0.00337720540572079
       }
      },
      "all_pass": true
@@ -1323,10 +1354,10 @@
    {
     "left": 0.0,
     "f_elastic_Hz": [
-     0.14048760999529433,
-     0.144287279073976,
-     0.22771430301926276,
-     0.28295334815623396
+     0.14048729162593934,
+     0.14430753380575506,
+     0.21708893812637997,
+     0.2831759519364657
     ],
     "node_imu_x": 88.75,
     "baseline_zeta0002": false,
@@ -1336,114 +1367,114 @@
     "notch_node_imu": true,
     "notch_node_detail": {
      "nominal": {
-      "max_real": -0.003966498839110835,
+      "max_real": -0.003966580171311643,
       "stable": true,
-      "min_damping": 0.004411876484716441
+      "min_damping": 0.004406538298680626
      },
      "gain_margin_x": 6.0,
      "delay_margin_x": ">5",
      "uncertainty": {
       "k0.85": {
-       "max_real": -0.0029544761735098984,
+       "max_real": -0.002952992688455223,
        "stable": true,
-       "min_damping": 0.003935011013532161
+       "min_damping": 0.003931647148476079
       },
       "k1.15": {
-       "max_real": -0.004757261693047888,
+       "max_real": -0.004758591029413796,
        "stable": true,
-       "min_damping": 0.004475948416254216
+       "min_damping": 0.00447105997108343
       },
       "m0.9": {
-       "max_real": -0.00453317578829085,
+       "max_real": -0.004534352242406725,
        "stable": true,
-       "min_damping": 0.004411872358223437
+       "min_damping": 0.004406534013377155
       },
       "m1.1": {
-       "max_real": -0.0034415596955348696,
+       "max_real": -0.003440375037284126,
        "stable": true,
-       "min_damping": 0.0043752843189838915
+       "min_damping": 0.004343107620068945
       },
       "zeta0.002": {
-       "max_real": -0.001319054139427317,
+       "max_real": -0.0013191154941489952,
        "stable": true,
-       "min_damping": 0.0014005877876254573
+       "min_damping": 0.0013718432247103276
       }
      },
      "degradation": {
       "gimbal_out": {
-       "max_real": -0.004078232408604776,
+       "max_real": -0.004078288606426325,
        "stable": true,
-       "min_damping": 0.004411856565655754
+       "min_damping": 0.004406517974041178
       },
       "gain_x0_5": {
-       "max_real": -0.004189964241729981,
+       "max_real": -0.004189994513805154,
        "stable": true,
-       "min_damping": 0.004411837184611862
+       "min_damping": 0.004406498207632554
       },
       "delay_x3": {
-       "max_real": -0.003984738756811351,
+       "max_real": -0.003984825186537561,
        "stable": true,
-       "min_damping": 0.004411906437480602
+       "min_damping": 0.004406568295861546
       }
      },
      "all_pass": true
     },
     "node_detail": {
      "nominal": {
-      "max_real": -0.0034388576675031257,
+      "max_real": -0.003434114136760513,
       "stable": true,
-      "min_damping": 0.0041567006836895634
+      "min_damping": 0.004149712353704793
      },
      "gain_margin_x": 4.0,
      "delay_margin_x": ">5",
      "uncertainty": {
       "k0.85": {
-       "max_real": -0.00313119847602681,
+       "max_real": -0.003127003986083246,
        "stable": true,
-       "min_damping": 0.004155146854915746
+       "min_damping": 0.0041480649361805766
       },
       "k1.15": {
-       "max_real": -0.0037463964328776495,
+       "max_real": -0.003741254709430944,
        "stable": true,
-       "min_damping": 0.004185833939858215
+       "min_damping": 0.004179012943328759
       },
       "m0.9": {
-       "max_real": -0.003650073948931576,
+       "max_real": -0.0036453166503378487,
        "stable": true,
-       "min_damping": 0.004187144684995943
+       "min_damping": 0.004180429674853682
       },
       "m1.1": {
-       "max_real": -0.003265353378395938,
+       "max_real": -0.0032606479068578026,
        "stable": true,
-       "min_damping": 0.004138085809201198
+       "min_damping": 0.004130867518180876
       },
       "zeta0.002": {
-       "max_real": -0.0007980716034642066,
+       "max_real": -0.0007933447004648403,
        "stable": true,
-       "min_damping": 0.0009646654080891486
+       "min_damping": 0.0009586619575925917
       }
      },
      "degradation": {
       "gimbal_out": {
-       "max_real": -0.0036973775326377693,
+       "max_real": -0.0036939867115609593,
        "stable": true,
-       "min_damping": 0.004411880183431657
+       "min_damping": 0.00440654173016908
       },
       "gain_x0_5": {
-       "max_real": -0.0039457401331786796,
+       "max_real": -0.003943582054949282,
        "stable": true,
-       "min_damping": 0.004411853002249935
+       "min_damping": 0.0044065141237002
       },
       "delay_x3": {
-       "max_real": -0.0026903662853042243,
+       "max_real": -0.0026824945964887895,
        "stable": true,
-       "min_damping": 0.0032538145193249037
+       "min_damping": 0.0032433231144220662
       }
      },
      "all_pass": true
     },
     "node_fails": [],
-    "notch_aft_imu": true
+    "notch_aft_imu": false
    }
   ],
   "node_imu_summary": {
@@ -1459,120 +1490,120 @@
  "notch_node_all_states": false,
  "systems": {
   "point": {
-   "structure_total_t": 1383.7529586377493,
-   "departure_t": 13854.702004305393,
-   "propellant_t": 8754.003579175145,
-   "loaded_t": 8929.062545928748,
-   "carried_t": 175.0796577633082,
-   "tankage_t": 1223.1005368762717,
-   "end_t": 5100.698425130249,
-   "ship_length_m": 341.7560766765977,
-   "farm_added_m": 52.256076676597694,
+   "structure_total_t": 1384.807386557311,
+   "departure_t": 13886.348883525703,
+   "propellant_t": 8773.999454501674,
+   "loaded_t": 8949.458212480138,
+   "carried_t": 175.47957279373077,
+   "tankage_t": 1226.0999181752509,
+   "end_t": 5112.349429024029,
+   "ship_length_m": 341.93448571868237,
+   "farm_added_m": 52.43448571868235,
    "farm_x": [
     109.25,
-    190.1060766765977
+    190.28448571868233
    ],
    "loaded_by_species_t": {
-    "helium-3": 3493.5127488489293,
-    "deuterium": 2332.8695874562572,
-    "hydrogen": 3102.6802096235606
+    "helium-3": 3501.49259228177,
+    "deuterium": 2338.198302533444,
+    "hydrogen": 3109.767317664923
    },
-   "a_start_g": 0.16023440990518284,
-   "a_end_g": 0.43523451399017765,
-   "wsi_rows_t": 6.033,
-   "cryo_input_W": 1273124.4328665226
+   "a_start_g": 0.15986923695297342,
+   "a_end_g": 0.43424261797688524,
+   "wsi_rows_t": 13.193,
+   "cryo_input_W": 1275609.7425208914
   },
   "low": {
    "T_low_K": 320.00000000000455,
    "before": [
     {
      "case": "nominal (coolers at the operating point)",
-     "load_W": 1583466.725614584,
+     "load_W": 1585974.1390327585,
      "capacity_W": 1431626.6912771505,
-     "margin_W": -151840.03433743352,
+     "margin_W": -154347.447755608,
      "ok": false,
-     "T_needed_K": 328.16689433346716
+     "T_needed_K": 328.29673001209795
     },
     {
      "case": "maximum cryogenic recovery (all heads at the installed 125 %, re-cool after a fault, hours)",
-     "load_W": 1904333.40701823,
+     "load_W": 1907467.6737909482,
      "capacity_W": 1431626.6912771505,
-     "margin_W": -472706.71574107953,
+     "margin_W": -475840.9825137977,
      "ok": false,
-     "T_needed_K": 343.65944007215666
+     "T_needed_K": 343.80075673992087
     },
     {
      "case": "one LOW loop lost, nominal",
-     "load_W": 1583466.725614584,
+     "load_W": 1585974.1390327585,
      "capacity_W": 1230495.2405101424,
-     "margin_W": -352971.48510444164,
+     "margin_W": -355478.89852261613,
      "ok": false,
-     "T_needed_K": 340.82561668614966
+     "T_needed_K": 340.9604606512214
     },
     {
      "case": "one LOW loop lost, recovery",
-     "load_W": 1904333.40701823,
+     "load_W": 1907467.6737909482,
      "capacity_W": 1230495.2405101424,
-     "margin_W": -673838.1665080877,
+     "margin_W": -676972.4332808058,
      "ok": false,
-     "T_needed_K": 356.91577247761626
+     "T_needed_K": 357.06254029993596
     }
    ],
-   "growth_W": 410666.6833800636,
-   "growth_area_m2": 1161.0626693234135,
+   "growth_W": 413583.9477930791,
+   "growth_area_m2": 1169.3105427048615,
    "area_convention": "panel area counted on both faces (ISSA convention: 6 faces x 30.5 m span per metre of blade length); view factor of the blade section 1.0 to space except the 10 % tab penalty already in the capacity",
    "placement": {
     "option": "O6: LOW/WARM boundary moves aft on the three blades",
     "boundary_x": [
-     66.55539524959885,
-     67.05539524959885
+     66.51032490325213,
+     67.01032490325213
     ],
     "low_x": [
-     67.05539524959885,
+     67.01032490325213,
      93.4
     ],
-    "shift_m": 6.3446047504011664,
+    "shift_m": 6.389675096747877,
     "warm_x": [
      50.4,
-     66.55539524959885
+     66.51032490325213
     ],
     "T_warm_K": [
      450.5376706016776,
-     489.4376133615742
+     489.7795682615865
     ],
-    "water_pressure_note": "WARM water rises 451 -> 489 K: saturation pressure ~0.95 -> ~2.17 MPa, so the WARM loop design pressure goes from 1.1 to 2.6 MPa (PROTOTYPE; Track R pressurised-water practice) and the WARM machinery reject limit of FT-09 moves up with it",
+    "water_pressure_note": "WARM water rises 451 -> 490 K: saturation pressure ~0.95 -> ~2.19 MPa, so the WARM loop design pressure goes from 1.1 to 2.6 MPa (PROTOTYPE; Track R pressurised-water practice) and the WARM machinery reject limit of FT-09 moves up with it",
     "brow": "inside the blade envelope (r <= 37 m), so inside the Brow shadow (r 45 - 8 m)",
     "habitat": "the LOW forward end stays at x 93.4 (0.25 m aft of the ring sweep, unchanged) and the tabs are unchanged; the growth is at the aft end, 26 m from the sweep"
    },
    "after": {
-    "capacity_W": 1842293.3746572142,
-    "one_loop_W": 1583466.725614584,
-    "nominal_margin_W": 258826.6490426301,
+    "capacity_W": 1845210.6390702296,
+    "one_loop_W": 1585974.1390327585,
+    "nominal_margin_W": 259236.50003747107,
     "one_loop_margin_W": 0.0,
-    "recovery_load_W": 1904333.40701823,
-    "recovery_both_loops_margin_W": -62040.03236101591,
+    "recovery_load_W": 1907467.6737909482,
+    "recovery_both_loops_margin_W": -62257.03472071863,
     "recovery_rule": "both loops: the 125 % re-cool fits only partly; one loop lost: coolers capped at 100 % (no surge), re-cool at the operating rate"
    },
    "rule": "one LOW loop lost: coolers capped at 100 % of the operating input; re-cool at the reduced rate; LOW never floats to 332 K",
-   "planform_m2": 580.5313346617068,
-   "mass_t": 2.9026566733085337,
+   "planform_m2": 584.6552713524308,
+   "mass_t": 2.9232763567621536,
    "mass_note": "5 kg/m2 planform allowance in the ledger (LOW growth row); the panels replace WARM panels, the allowance covers the WARM pressure upgrade",
    "convention_reconciliation": "the 351 m2 starting value was a planform area at the ideal two-sided flux 2 x 0.85 sigma T^4; the ISSA LOW design flux (fin efficiency, both faces counted) is lower, so the same heat needs about 557 m2 planform (1,113 m2 of faces)"
   },
   "store": {
-   "bridge_worst_J": 95904187.2676481,
+   "bridge_worst_J": 95968728.49868186,
    "model": "linear (C1.1)",
-   "usable_J": 119880234.08456013,
-   "nameplate_J": 443535132.3401819,
+   "usable_J": 119960910.62335232,
+   "nameplate_J": 443684250.91944396,
    "depth_of_discharge": 0.8,
    "end_of_life_soh": 0.8,
-   "discharge_power_W": 7392252.205669697,
+   "discharge_power_W": 7394737.515324066,
    "c_rate": 60.0,
-   "mass_t": 2.9569008822678793,
-   "energy_limited_mass_t": 2.9569008822678793,
-   "power_limited_mass_t": 2.464084068556566,
+   "mass_t": 2.9578950061296263,
+   "energy_limited_mass_t": 2.9578950061296263,
+   "power_limited_mass_t": 2.464912505108022,
    "transfer": "services bus -> L2 tie + store within 50 ms (static transfer switch); store carries the ramp (30 s) and the gap until the L2 surplus covers",
-   "heat_W": 369612.6102834849,
+   "heat_W": 369736.87576620333,
    "thermal": "5 % of the discharge power (370 kW) for 30 s = 11 MJ, absorbed by the pack (about 3.8 K rise at 1 kJ/kg K) and rejected to LOW afterwards; cell limit 330 K with LOW at 320 K; trickle charge from the L2 surplus",
    "defense_buffer_J": 208800000.0,
    "defense_buffer_untouched": true,
@@ -1585,7 +1616,7 @@
     "fixed_share": 0.0,
     "model": "linear (C1.1)",
     "part_flow_power_W": 1508266.6587150972,
-    "bridge_J": 95904187.2676481,
+    "bridge_J": 95968728.49868186,
     "steady_deficit_W": 0.0,
     "closes": true
    },
@@ -1593,7 +1624,7 @@
     "fixed_share": 0.1,
     "model": "q^3 hydraulic + 10% fixed",
     "part_flow_power_W": 1036053.5056490456,
-    "bridge_J": 46267995.21782283,
+    "bridge_J": 46306020.45553474,
     "steady_deficit_W": 0.0,
     "closes": true
    },
@@ -1601,7 +1632,7 @@
     "fixed_share": 0.2,
     "model": "q^3 hydraulic + 20% fixed",
     "part_flow_power_W": 2038171.0114770015,
-    "bridge_J": 55437597.26850928,
+    "bridge_J": 55487303.461596675,
     "steady_deficit_W": 0.0,
     "closes": true
    },
@@ -1609,33 +1640,33 @@
     "fixed_share": 0.3,
     "model": "q^3 hydraulic + 30% fixed",
     "part_flow_power_W": 3040288.517304957,
-    "bridge_J": 72683647.28196381,
-    "steady_deficit_W": 377429.6648740056,
+    "bridge_J": 72758206.57159497,
+    "steady_deficit_W": 379914.9745283751,
     "closes": false
    }
   ],
   "thermal_ledger": {
-   "cryo_input_W": 1273124.432866522,
-   "cryo_reject_W": 1283466.725614584,
+   "cryo_input_W": 1275609.7425208916,
+   "cryo_reject_W": 1285974.1390327585,
    "low": {
-    "capacity_W": 1842293.3746572142,
-    "one_loop_W": 1583466.725614584,
-    "nominal_margin_W": 258826.6490426301,
+    "capacity_W": 1845210.6390702296,
+    "one_loop_W": 1585974.1390327585,
+    "nominal_margin_W": 259236.50003747107,
     "one_loop_margin_W": 0.0,
-    "recovery_load_W": 1904333.40701823,
-    "recovery_both_loops_margin_W": -62040.03236101591,
+    "recovery_load_W": 1907467.6737909482,
+    "recovery_both_loops_margin_W": -62257.03472071863,
     "recovery_rule": "both loops: the 125 % re-cool fits only partly; one loop lost: coolers capped at 100 % (no surge), re-cool at the operating rate"
    },
    "T_low_K": 320.00000000000455,
-   "T_warm_K": 489.4376133615742,
+   "T_warm_K": 489.7795682615865,
    "hot_reserve_nominal_W": 388250832.18047684,
    "hot_reserve_reactive_W": 243872919.4467692
   },
   "electrical": {
    "units": "3 x 3.5 MWe L2 (FT-03), services bus, L1 pickups (FT-04 conditional)",
-   "cryo_input_W": 1273124.432866522,
-   "surplus_EOL_W": 2662858.8524309513,
-   "store": 2.9569008822678793
+   "cryo_input_W": 1275609.7425208916,
+   "surplus_EOL_W": 2660373.542776582,
+   "store": 2.9578950061296263
   }
  },
  "he3": {
@@ -1747,7 +1778,7 @@
   ],
   "hold": "Halving the band halves the one-head-lost hold time of the earlier H1 (about 1 year -> about 6 months, bulk); stratification shortens it further unless the destratification pumps run (pump heat is inside the 3 K stage budget, PROTOTYPE).",
   "status": "BOUNDED (two independent representations); verification against a reference He-3 EOS remains OPEN (WSI-P09).",
-  "he3_loaded_t": 3493.5127488489293
+  "he3_loaded_t": 3501.49259228177
  },
  "profiles": {
   "max_reference_c": 0.016,
@@ -1759,43 +1790,43 @@
    {
     "kind": "FLOWN (same ship)",
     "v_c": 0.016,
-    "departure_t": 13854.702004305393,
-    "propellant_t": 8754.003579175145,
+    "departure_t": 13886.348883525703,
+    "propellant_t": 8773.999454501674,
     "fill": 1.0,
-    "end_t": 5100.698425130249,
-    "ship_length_m": 341.7560766765977,
+    "end_t": 5112.349429024029,
+    "ship_length_m": 341.93448571868237,
     "burns": [
      {
       "burn": 1,
-      "m_start_t": 13854.702004305393,
-      "m_end_t": 10792.083666861723,
-      "a_start_g": 0.16023440990518284,
-      "a_end_g": 0.20570633703376318,
-      "days": 31.26318537524526
+      "m_start_t": 13886.348883525703,
+      "m_end_t": 10816.734920149922,
+      "a_start_g": 0.15986923695297342,
+      "a_end_g": 0.20523753391945548,
+      "days": 31.334596673106812
      },
      {
       "burn": 2,
-      "m_start_t": 10792.083666861723,
-      "m_end_t": 8406.465172354514,
-      "a_start_g": 0.20570633703376318,
-      "a_end_g": 0.26408245969693855,
-      "days": 24.352375977296955
+      "m_start_t": 10816.734920149922,
+      "m_end_t": 8425.667201232262,
+      "a_start_g": 0.20523753391945548,
+      "a_end_g": 0.2634806178610225,
+      "days": 24.408001619843546
      },
      {
       "burn": 3,
-      "m_start_t": 8406.465172354514,
-      "m_end_t": 6548.193923941238,
-      "a_start_g": 0.26408245969693855,
-      "a_end_g": 0.3390247793296645,
-      "days": 18.96921918293099
+      "m_start_t": 8425.667201232262,
+      "m_end_t": 6563.151293804391,
+      "a_start_g": 0.2634806178610225,
+      "a_end_g": 0.3382521445403379,
+      "days": 19.012548630810794
      },
      {
       "burn": 4,
-      "m_start_t": 6548.193923941238,
-      "m_end_t": 5100.698425130248,
-      "a_start_g": 0.3390247793296645,
-      "a_end_g": 0.43523451399017776,
-      "days": 14.776023364025656
+      "m_start_t": 6563.151293804391,
+      "m_end_t": 5112.34942902403,
+      "a_start_g": 0.3382521445403379,
+      "a_end_g": 0.4342426179768851,
+      "days": 14.809774723427862
      }
     ],
     "dv_per_burn_km_s": 4796.679327999997
@@ -1803,43 +1834,43 @@
    {
     "kind": "FLOWN (same ship)",
     "v_c": 0.014,
-    "departure_t": 12227.88220461338,
-    "propellant_t": 7127.183779483129,
+    "departure_t": 12255.81310569875,
+    "propellant_t": 7143.463676674722,
     "fill": 0.8141627673580065,
-    "end_t": 5100.698425130249,
-    "ship_length_m": 341.7560766765977,
+    "end_t": 5112.349429024029,
+    "ship_length_m": 341.93448571868237,
     "burns": [
      {
       "burn": 1,
-      "m_start_t": 12227.88220461338,
-      "m_end_t": 9826.997521463889,
-      "a_start_g": 0.18155228868940682,
-      "a_end_g": 0.22590826905401756,
-      "days": 24.50821311823677
+      "m_start_t": 12255.81310569875,
+      "m_end_t": 9849.444327144976,
+      "a_start_g": 0.1811385324601405,
+      "a_end_g": 0.2253934258964974,
+      "days": 24.56419472363092
      },
      {
       "burn": 2,
-      "m_start_t": 9826.997521463889,
-      "m_end_t": 7897.514767555022,
-      "a_start_g": 0.22590826905401756,
-      "a_end_g": 0.28110108881243845,
-      "days": 19.69614570522734
+      "m_start_t": 9849.444327144976,
+      "m_end_t": 7915.554253060501,
+      "a_start_g": 0.2253934258964974,
+      "a_end_g": 0.28046046165543986,
+      "days": 19.74113559703773
      },
      {
       "burn": 3,
-      "m_start_t": 7897.514767555022,
-      "m_end_t": 6346.876486690977,
-      "a_start_g": 0.28110108881243845,
-      "a_end_g": 0.3497783523481569,
-      "days": 15.828904121650428
+      "m_start_t": 7915.554253060501,
+      "m_end_t": 6361.374007715831,
+      "a_start_g": 0.28046046165543986,
+      "a_end_g": 0.3489812102510163,
+      "days": 15.865060468915926
      },
      {
       "burn": 4,
-      "m_start_t": 6346.876486690977,
-      "m_end_t": 5100.69842513025,
-      "a_start_g": 0.3497783523481569,
-      "a_end_g": 0.43523451399017754,
-      "days": 12.720976451037581
+      "m_start_t": 6361.374007715831,
+      "m_end_t": 5112.349429024028,
+      "a_start_g": 0.3489812102510163,
+      "a_end_g": 0.4342426179768853,
+      "days": 12.750033676893848
      }
     ],
     "dv_per_burn_km_s": 4197.094411999999
@@ -1847,43 +1878,43 @@
    {
     "kind": "FLOWN (same ship)",
     "v_c": 0.012,
-    "departure_t": 10792.083666861721,
-    "propellant_t": 5691.385241731471,
+    "departure_t": 10816.734920149918,
+    "propellant_t": 5704.38549112589,
     "fill": 0.6501465518326586,
-    "end_t": 5100.698425130249,
-    "ship_length_m": 341.7560766765977,
+    "end_t": 5112.349429024029,
+    "ship_length_m": 341.93448571868237,
     "burns": [
      {
       "burn": 1,
-      "m_start_t": 10792.083666861721,
-      "m_end_t": 8948.214567997267,
-      "a_start_g": 0.20570633703376323,
-      "a_end_g": 0.2480941849574909,
-      "days": 18.8222021466774
+      "m_start_t": 10816.734920149918,
+      "m_end_t": 8968.654059628543,
+      "a_start_g": 0.20523753391945557,
+      "a_end_g": 0.24752878027318792,
+      "days": 18.86519577857299
      },
      {
       "burn": 2,
-      "m_start_t": 8948.214567997267,
-      "m_end_t": 7419.37761294271,
-      "a_start_g": 0.2480941849574909,
-      "a_end_g": 0.29921647284798614,
-      "days": 15.60635634876109
+      "m_start_t": 8968.654059628543,
+      "m_end_t": 7436.32493863284,
+      "a_start_g": 0.24752878027318792,
+      "a_end_g": 0.29853456087412084,
+      "days": 15.642004352903278
      },
      {
       "burn": 3,
-      "m_start_t": 7419.37761294271,
-      "m_end_t": 6151.748345452982,
-      "a_start_g": 0.29921647284798614,
-      "a_end_g": 0.360873019409665,
-      "days": 12.93995020277208
+      "m_start_t": 7436.32493863284,
+      "m_end_t": 6165.800155215601,
+      "a_start_g": 0.29853456087412084,
+      "a_end_g": 0.3600505926540853,
+      "days": 12.969507607980557
      },
      {
       "burn": 4,
-      "m_start_t": 6151.748345452982,
-      "m_end_t": 5100.698425130249,
-      "a_start_g": 0.360873019409665,
-      "a_end_g": 0.43523451399017765,
-      "days": 10.729109826043
+      "m_start_t": 6165.800155215601,
+      "m_end_t": 5112.349429024028,
+      "a_start_g": 0.3600505926540853,
+      "a_end_g": 0.4342426179768853,
+      "days": 10.753617234625356
      }
     ],
     "dv_per_burn_km_s": 3597.5094959999983
@@ -1891,43 +1922,43 @@
    {
     "kind": "FLOWN (same ship)",
     "v_c": 0.01,
-    "departure_t": 9524.87666495525,
-    "propellant_t": 4424.178239825001,
+    "departure_t": 9546.633366854034,
+    "propellant_t": 4434.283937830007,
     "fill": 0.5053891285068305,
-    "end_t": 5100.698425130249,
-    "ship_length_m": 341.7560766765977,
+    "end_t": 5112.349429024029,
+    "ship_length_m": 341.93448571868237,
     "burns": [
      {
       "burn": 1,
-      "m_start_t": 9524.87666495525,
-      "m_end_t": 8148.0171110281035,
-      "a_start_g": 0.23307388412073032,
-      "a_end_g": 0.2724589271010886,
-      "days": 14.054972160204287
+      "m_start_t": 9546.633366854034,
+      "m_end_t": 8166.628793424272,
+      "a_start_g": 0.23254271058317594,
+      "a_end_g": 0.2718379953622431,
+      "days": 14.08707649606517
      },
      {
       "burn": 2,
-      "m_start_t": 8148.0171110281035,
-      "m_end_t": 6970.18819003455,
-      "a_start_g": 0.2724589271010886,
-      "a_end_g": 0.31849929148914763,
-      "days": 12.023268928795746
+      "m_start_t": 8166.628793424272,
+      "m_end_t": 6986.109478253111,
+      "a_start_g": 0.2718379953622431,
+      "a_end_g": 0.31777343412418774,
+      "days": 12.050732452695764
      },
      {
       "burn": 3,
-      "m_start_t": 6970.18819003455,
-      "m_end_t": 5962.619216734429,
-      "a_start_g": 0.31849929148914763,
-      "a_end_g": 0.372319599722463,
-      "days": 10.285256639885375
+      "m_start_t": 6986.109478253111,
+      "m_end_t": 5976.239018165743,
+      "a_start_g": 0.31777343412418774,
+      "a_end_g": 0.37147108630092945,
+      "days": 10.308750200016167
      },
      {
       "burn": 4,
-      "m_start_t": 5962.619216734429,
-      "m_end_t": 5100.69842513025,
-      "a_start_g": 0.372319599722463,
-      "a_end_g": 0.43523451399017754,
-      "days": 8.7984810765521
+      "m_start_t": 5976.239018165743,
+      "m_end_t": 5112.349429024028,
+      "a_start_g": 0.37147108630092945,
+      "a_end_g": 0.4342426179768853,
+      "days": 8.81857854727831
      }
     ],
     "dv_per_burn_km_s": 2997.9245799999985
@@ -1935,88 +1966,88 @@
    {
     "kind": "DESIGN (lower maximum, ESTIMATE)",
     "v_c": 0.014,
-    "departure_t": 11006.354557143566,
-    "propellant_t": 6415.200143269134,
-    "end_t": 4591.154413874431,
-    "structure_t": 1276.1655404724806,
-    "ship_length_m": 320.88862527328274,
-    "farm_added_m": 31.388625273282763,
+    "departure_t": 11032.03398136456,
+    "propellant_t": 6430.167737224635,
+    "end_t": 4601.8662441399265,
+    "structure_t": 1277.144975210692,
+    "ship_length_m": 321.02217106010454,
+    "farm_added_m": 31.522171060104547,
     "burns": [
      {
       "burn": 1,
-      "m_start_t": 11006.354557143566,
-      "m_end_t": 8845.310834986278,
-      "a_start_g": 0.2017016613944314,
-      "a_end_g": 0.25098043940877207,
-      "days": 22.059918359336194
+      "m_start_t": 11032.03398136456,
+      "m_end_t": 8865.948230239981,
+      "a_start_g": 0.20123215753523582,
+      "a_end_g": 0.25039622862899774,
+      "days": 22.1113873538056
      },
      {
       "burn": 2,
-      "m_start_t": 8845.310834986278,
-      "m_end_t": 7108.577445994145,
-      "a_start_g": 0.25098043940877207,
-      "a_end_g": 0.31229877101825093,
-      "days": 17.728561611356053
+      "m_start_t": 8865.948230239981,
+      "m_end_t": 7125.162789933026,
+      "a_start_g": 0.25039622862899774,
+      "a_end_g": 0.3115718286757762,
+      "days": 17.769924921258745
      },
      {
       "burn": 3,
-      "m_start_t": 7108.577445994145,
-      "m_end_t": 5712.843137838134,
-      "a_start_g": 0.31229877101825093,
-      "a_end_g": 0.388598101944757,
-      "days": 14.247645512007468
+      "m_start_t": 7125.162789933026,
+      "m_end_t": 5726.172030859242,
+      "a_start_g": 0.3115718286757762,
+      "a_end_g": 0.38769355655193366,
+      "days": 14.280887338931509
      },
      {
       "burn": 4,
-      "m_start_t": 5712.843137838134,
-      "m_end_t": 4591.154413874431,
-      "a_start_g": 0.388598101944757,
-      "a_end_g": 0.4835385177556229,
-      "days": 11.450190212036016
+      "m_start_t": 5726.172030859242,
+      "m_end_t": 4601.8662441399265,
+      "a_start_g": 0.38769355655193366,
+      "a_end_g": 0.48241297819096846,
+      "days": 11.476905169321777
      }
     ]
    },
    {
     "kind": "DESIGN (lower maximum, ESTIMATE)",
     "v_c": 0.012,
-    "departure_t": 8811.763615185322,
-    "propellant_t": 4647.030447612882,
-    "end_t": 4164.73316757244,
-    "structure_t": 1154.0218822274348,
-    "ship_length_m": 305.11259355573895,
-    "farm_added_m": 15.61259355573895,
+    "departure_t": 8832.8586686671,
+    "propellant_t": 4658.1552757522695,
+    "end_t": 4174.703392914831,
+    "structure_t": 1154.9171559035215,
+    "ship_length_m": 305.21185071400447,
+    "farm_added_m": 15.711850714004452,
     "burns": [
      {
       "burn": 1,
-      "m_start_t": 8811.763615185322,
-      "m_end_t": 7306.23983144847,
-      "a_start_g": 0.251935945744879,
-      "a_end_g": 0.3038498668653628,
-      "days": 15.368375668086838
+      "m_start_t": 8832.8586686671,
+      "m_end_t": 7323.7307137196985,
+      "a_start_g": 0.2513342603280928,
+      "a_end_g": 0.3031241981512586,
+      "days": 15.405167021192097
      },
      {
       "burn": 2,
-      "m_start_t": 7306.23983144847,
-      "m_end_t": 6057.940590082601,
-      "a_start_g": 0.3038498668653628,
-      "a_end_g": 0.36646117060084243,
-      "days": 12.742629438826366
+      "m_start_t": 7323.7307137196985,
+      "m_end_t": 6072.443087688984,
+      "a_start_g": 0.3031241981512586,
+      "a_end_g": 0.3655859705911058,
+      "days": 12.773134847419858
      },
      {
       "burn": 3,
-      "m_start_t": 6057.940590082601,
-      "m_end_t": 5022.918086401606,
-      "a_start_g": 0.36646117060084243,
-      "a_end_g": 0.44197415961892095,
-      "days": 10.565502075305389
+      "m_start_t": 6072.443087688984,
+      "m_end_t": 5034.942776383601,
+      "a_start_g": 0.3655859705911058,
+      "a_end_g": 0.4409186158946907,
+      "days": 10.5907955172398
      },
      {
       "burn": 4,
-      "m_start_t": 5022.918086401606,
-      "m_end_t": 4164.73316757244,
-      "a_start_g": 0.44197415961892095,
-      "a_end_g": 0.5330473551961152,
-      "days": 8.760345314849237
+      "m_start_t": 5034.942776383601,
+      "m_end_t": 4174.70339291483,
+      "a_start_g": 0.4409186158946907,
+      "a_end_g": 0.5317743061314822,
+      "days": 8.781317274720825
      }
     ]
    }
@@ -2026,17 +2057,17 @@
  "compare": [
   {
    "name": "Bypass TD-F (WSI-1.0, approved D1)",
-   "structure_fe_t": 1336.524637189829,
-   "stiffening_t": 1.91198153173832,
-   "lam_min": 2.100991243729368,
+   "structure_fe_t": 1337.5790651093907,
+   "stiffening_t": 1.5778050682201865,
+   "lam_min": 2.066433281963691,
    "f1_Hz": {
-    "1.0": 0.09500000000827742,
-    "0.5": 0.12143742337192698,
-    "0.0": 0.14054636830607806
+    "1.0": 0.0950000000118024,
+    "0.5": 0.1214515204156568,
+    "0.0": 0.1405211543804524
    },
    "closed": true,
-   "radial_mm": 33.878452846699126,
-   "lateral_mm": 112.37490130128839,
+   "radial_mm": 33.93431037153205,
+   "lateral_mm": 111.36348512798827,
    "checks": {
     "COLLAR-RING radial": "CLEAR",
     "SPOKES-RING axial": "CLEAR",

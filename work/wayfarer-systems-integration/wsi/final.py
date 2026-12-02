@@ -31,6 +31,9 @@ import closure3 as c3
 import c11 as pc11
 import run3
 import wsi_bodies as wb
+import blades
+
+blades.patch_psa()       # WSI radiator geometry correction: blade planes from production (30/150/270), WSI-1.0 radiator stations
 
 OUT = R/'final'; OUT.mkdir(exist_ok=True)
 
@@ -99,7 +102,9 @@ def wsi_rows(low_area_m2=556.6, store_t=2.95):
                  cat='NEW (WSI)'),
             dict(item=f'LOW growth (WSI-D8): {low_area_m2:.0f} m2 planform ({2*low_area_m2:.0f} m2 faces) one-loop-lost, LOW/WARM boundary aft; allowance 5 kg/m2 '
                       'planform (panels converted from WARM, WARM loop pressure upgrade)', t=low_area_m2*5.0/1e3, owner='ISSA thermal', cat='NEW (WSI)'),
-            dict(item='He-3 destratification pumps (WSI-D6), 6 vessels', t=0.3, owner='ISSA cryo', cat='NEW (WSI)')]
+            dict(item='He-3 destratification pumps (WSI-D6), 6 vessels', t=0.3, owner='ISSA cryo', cat='NEW (WSI)'),
+            dict(item='LOW tab split panels (radiator correction): second single-face panel per blade straddling the bypass collar truss', t=7.16,
+                 owner='ISSA thermal', cat='NEW (WSI)')]
 
 
 @contextlib.contextmanager
@@ -151,7 +156,7 @@ def extra_bodies(left, rows):
     m = NONFE['rotating ring structure (2 rings)']*1e3/2
     for ring in 'AB':
         out.append(B(f'PSA rotating ring structure {ring}', m, (0, 0, 0), (m*900.0, m*450.0, m*450.0), 'rotor', 'PSA', 'WSI', ring=ring))
-    place = [((-92.0, -80.0), 3.0), ((93.4, 106.4), 3.0), None]
+    place = [((-92.0, -80.0), 3.0), ((93.4, 106.4), 3.0), None, ((93.4, 106.45), 34.2)]
     for row, pl in zip(rows, place):
         mm = row['t']*1e3
         if pl is None:
@@ -176,6 +181,7 @@ def configure(clo, it, rows):
     with he3_density():
         cfg, cp = fd.build(struct=struct_record(clo), config_id=CONFIG_ID, topo=topology_bypass(), mats=materials_d2(), extra_rows=rows)
     P = cp.pop('point')
+    blades.apply(cfg)
     cfg['he3_storage'] = dict(HE3, effective_density=HE3['rho']*1.03/(1+HE3['ullage']), status='BOUNDED (he3.py); reference EOS check OPEN')
     inject(cfg, cp, f'{CONFIG_ID} it{it}', rows)
     (OUT/f'cfg_it{it}.json').write_text(json.dumps(dict(config=cfg, cp=cp), default=float))

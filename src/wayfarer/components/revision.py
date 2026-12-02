@@ -465,6 +465,9 @@ def radiator_zones_geometry(c,s):
     z=s['radiators']['zones'];bh=z['bulkhead'];p=s['prototype'];th=p['radiator_thickness_m'];casing=__import__('thermal_geometry').casing_radius(s)
     sheet={'LOW':(material('RadiatorZoneLowA',(.66,.84,.98)),material('RadiatorZoneLowB',(.60,.79,.95))),
            'WARM':(material('RadiatorZoneWarmA',(.96,.56,.18)),material('RadiatorZoneWarmB',(.90,.50,.14)))}
+    if any(x['id']=='L2' for x in z['sections']):   # optional L2 section (WSI-1.0 review model); production has none
+        sheet['L2']=(material('RadiatorZoneL2A',(.80,.22,.30)),material('RadiatorZoneL2B',(.74,.18,.26)))
+    ids=[x['id'] for x in z['sections']];aft=ids[-1]
     metal=material('Structure',(.30,.40,.48));coolant=material('Coolant',(.15,.43,.51));strip=material('RadiatorZoneRootStrip',(.42,.44,.46));zone_frame=material('BladeFrame',(.30,.40,.48))
     layer_mat=[material('BulkheadHotLayer',(.62,.60,.58)),material('BulkheadMidLayer',(.74,.74,.72)),material('BulkheadColdLayer',(.86,.72,.36))]
     nx,nr=6,4
@@ -472,7 +475,7 @@ def radiator_zones_geometry(c,s):
         a=pl['azimuth'];u=(0.0,math.cos(a),math.sin(a));n=(0.0,-math.sin(a),math.cos(a))
         P=lambda x,r,w:(x,r*u[1]+w*n[1],r*u[2]+w*n[2])
         r_c=radiator_zones.inner_radius_m(s)
-        xa=(lambda r:radiator_zones.warm_aft_x(s,r)) if pl['section']=='WARM' else (lambda r:pl['x0'])
+        xa=(lambda r:radiator_zones.warm_aft_x(s,r)) if pl['section']==aft else (lambda r:pl['x0'])
         for k in range(nr):
             r0=pl['r0']+(pl['r1']-pl['r0'])*k/nr;r1=pl['r0']+(pl['r1']-pl['r0'])*(k+1)/nr
             for i in range(nx):
@@ -514,13 +517,13 @@ def radiator_zones_geometry(c,s):
         obj=mesh(c,f"{pl['name']}_Ribs",*_merge(parts),zone_frame,kind='radiator_zone_support')
         obj['function']='transverse ribs at the panel-module boundaries (edge-on, at sheet temperature; replaceable modules between them)';obj['source_ref']='radiator_zoning'
         obj['engineering_status']='PROTOTYPE; rib section and attachment OPEN'
-        if pl['section']=='LOW':
+        if pl['section']!=aft:
             parts=[]
             for r in (pl['r0']+0.6,0.5*(pl['r0']+pl['r1']),pl['r1']-0.4):
                 cc=P(pl['x0']-z['joint_m']/2,r,0);vs=[(cc[0]+dx,cc[1]+u[1]*dr+n[1]*dw,cc[2]+u[2]*dr+n[2]*dw) for dx in (-0.45,0.45) for dr in (-0.12,0.12) for dw in (-0.08,0.08)]
                 parts.append((vs,[(0,2,3,1),(4,5,7,6),(0,1,5,4),(2,6,7,3),(0,4,6,2),(1,3,7,5)]))
             obj=mesh(c,f"{pl['name']}_Joint_Shoes",*_merge(parts),metal,kind='radiator_zone_support')
-            obj['function']='guided shoes across the WARM/LOW expansion joint: carry the sheets radially and tangentially, slide axially; no coolant crosses'
+            obj['function']=f"guided shoes across the {ids[ids.index(pl['section'])+1]}/{pl['section']} expansion joint: carry the sheets radially and tangentially, slide axially; no coolant crosses"
             obj['engineering_status']='PROTOTYPE';obj['source_ref']='radiator_zoning'
     bulkhead_geometry(c,s)
 

@@ -134,10 +134,17 @@ def closeout_register(co):
         ('WSI-P11', 'CLOSED', 'TD-D aft deck layer moved 0.65 m forward (x 107.65) to clear the ring sweep (was -0.42 m); re-closed.'),
         ('WSI-P12', 'CLOSED', 'MRU yard lane (r 3.6 +- 0.85 at az 255/285): diag:14 and collar:14 tubes reached 0.10 m into it and five module frames and three rails sat inside the 0.05 m clearance; '
                     'these groups keep their area (mass, axial stiffness) with a smaller radius and thicker wall (final.py LANE caps), re-closed. MRU forward end x 92.0 unchanged.'),
+        ('WSI-P13', 'BOUNDED (Track R)', 'Thermal bulkhead with L2 forward: the flat three-layer stack faces the 896 K L2 sheet, and the production study gives a flat stack a cold face near 900 K, so no venting lean; '
+                    'the layer temperatures with L2 in front are bounded, not solved. A coupled bulkhead / L2 radiative model is the open item.'),
+        ('WSI-P14', 'CLOSED', 'Radiator angular reference: ISSA wrote the blade planes as (90, 210, 330), the storage sectors; the production blades are at 30 / 150 / 270. '
+                    'All WSI/PSA blade-attached items, the review model and the view factors now read blades.py (production phase + 120 k); 3 planes, invariant automated.'),
+        ('WSI-P15', 'CLOSED', 'H6a trunks vs blade truss: ISSA trunks overlapped the 3 m production truss root chords by 0.37 m. Four-trunk column on the -z face (2.17 m off the plane), '
+                    'clearances casing / truss 0.15 m, access panels 2.1 deg; root shading costs 107.8 MW of HOT reserve (reactive 91.6 MW left).'),
+        ('WSI-P16', 'CLOSED', 'LOW tabs vs bypass collar truss: on the real planes the in-plane tab ran through the collar (gap -0.96 m). Split into two single-face panels at +-1.0 m, same face area, +7.16 t.'),
         ('C-01', 'PARTLY RESOLVED', 'Store sized (D7); the shutdown transient (decay heat, Li freeze) stays OPEN for Track R.'),
         ('C-11', 'CONDITIONAL', 'D6 with the corrected band; WSI-P09 open.'),
         ('C-14', 'RESOLVED', f'LOW growth; nominal margin {tl["low"]["nominal_margin_W"]/1e3:+.0f} kW, one loop lost {tl["low"]["one_loop_margin_W"]/1e3:+.0f} kW, recovery both loops {tl["low"]["recovery_both_loops_margin_W"]/1e3:+.0f} kW (partial 125 % re-cool).'),
-        ('I-03', 'CLOSED', 'LOW tabs unchanged (growth is a boundary shift on the blades); two clevis lugs, first mode >= 1 Hz kept.'),
+        ('I-03', 'CLOSED', 'LOW tabs split into two single-face panels straddling the collar truss (WSI-P16); one clevis lug per panel on the collar nodes, first mode >= 1 Hz kept.'),
         ('I-04', 'CLOSED', itf['I-04 EXT-TA lugs']['verdict']),
         ('I-05', 'CLOSED', f'Structural shortening {chk.get("I-05 H6a slide travel", {}).get("structural_shortening_mm", 0):.0f} mm of the H6a trunk span; within slide travel; hot growth in bellows.'),
         ('I-07', 'CLOSED (requirement)', ' / '.join(f'{k}: {v["verdict"]}' for k, v in itf.items() if k.startswith(('L2', 'cryo')))),
@@ -159,6 +166,61 @@ def closeout_register(co):
             'Technology register: apply the approved FT-09 revision (WSI-D9 A, WARM 489 K) to its adopted values; FT-10 stays sensitivity',
             'Baseline: full pipeline, accept a new geometry baseline, runtime export (Godot), then Pages through main']
     return dict(implementation=impl, problems=problems, decision_d9=d9, readiness_six=six, production=prod)
+
+
+def radiator_html():
+    rad = J(R/'final'/'radiators.json')
+    try:
+        au = J(R/'final'/'review_radiator_checks.json')
+    except Exception:  # noqa: BLE001
+        au = {}
+    lay = rad['layout']; rc = rad['recalc']; hr = rc['hot_reserve']; h6 = rc['h6a']
+    zones = [('HOT', f'{lay["hot_x"][0]:.2f} – {lay["hot_x"][1]:.2f}', f'{lay["T_K"]["HOT"]:.0f}', f'{lay["hot_length_m"]:.2f} (ISSA {lay["hot_length_issa_m"]:.2f})'),
+             ('Bulkhead (3 flat layers)', ' / '.join(f'{x:.2f}' for x in lay['bulkhead_layers_x']), '—', 'non-emitting'),
+             ('L2', f'{lay["l2_x"][0]:.2f} – {lay["l2_x"][1]:.2f}', f'{lay["T_K"]["L2"]:.0f}', f'{lay["l2_length_m"]:.2f}'),
+             ('L2/WARM expansion joint', f'{lay["l2_warm_joint_x"][0]:.2f} – {lay["l2_warm_joint_x"][1]:.2f}', '—', 'non-emitting'),
+             ('WARM', f'{lay["warm_x"][0]:.2f} – {lay["warm_x"][1]:.2f}', f'{lay["T_K"]["WARM"]:.0f}', f'{lay["warm_x"][1]-lay["warm_x"][0]:.2f}'),
+             ('LOW (incl. WSI-D8 growth)', f'{lay["low_x"][0]:.2f} – {lay["low_x"][1]:.2f}', f'{lay["T_K"]["LOW"]:.0f}', f'{lay["low_x"][1]-lay["low_x"][0]:.2f}'),
+             ('LOW tabs (split panels, ±1.0 m)', f'{lay["low_tabs_x"][0]:.2f} – {lay["low_tabs_x"][1]:.2f}', f'{lay["T_K"]["LOW"]:.0f}', 'r 31.5–37.0')]
+    vf = [(E(r['section']), f'{r["issa_literal"]:.4f} / {r["issa_literal_no_bulkhead"]:.4f}', f'{r["production"]:.4f} / {r["production_no_bulkhead"]:.4f}', 'yes' if r['identical'] else 'NO') for r in rc['view_factors']['rows']]
+    res = [(E(a), f'{b/1e6:+,.1f}') for a, b in hr['items']]
+    res += [('Nominal reserve before → after', f'{hr["nominal_before_W"]/1e6:,.1f} → {hr["nominal_after_W"]/1e6:,.1f}'),
+            ('Reactive reserve before → after', f'{hr["reactive_before_W"]/1e6:,.1f} → {hr["reactive_after_W"]/1e6:,.1f}')]
+    tr = [(E(c['trunk']), f'{c["az_deg"]:+.2f}°', f'{c["casing_clear_m"]:.2f}', f'{c["truss_clear_m"]:.2f}', f'{c["panel_clear_deg"]:.1f}°') for c in h6['checks']]
+    own = [(E(o['component']), E(o['geometry']), E(o['mass']), E(o['area'])) for o in rad['owners']]
+    near = [(E(n['object']), f'{n["clearance_m"]:.3f}', f'{n["blade"]:.0f}°', E(n['trunk'])) for n in (au.get('h6a_clearance') or {}).get('nearest', [])[:6]]
+    pil = au.get('planes_in_layer') or {}
+    acc = [('Exactly 3 physical blade planes in complete and exterior layers', ', '.join(f'{k}: {v}' for k, v in pil.items()) or 'not run'),
+           ('Blade planes = production phase + 120 k (automated invariant)', 'PASS' if not rad['invariant'] and not au.get('invariant') else E(str(rad['invariant']))),
+           ('Simplified WSI thermal plates in complete or exterior', ', '.join(f'{k}: {len(v)}' for k, v in (au.get('engineering_proxies_in_complete_or_exterior') or {}).items())),
+           ('Production THERMAL assembly hidden (one geometry per component)', ', '.join(f'{k}: {"visible" if v else "hidden"}' for k, v in (au.get('production_thermal_visible') or {}).items())),
+           ('Production inspect: blade rotation, WF.RADIATOR count, zone cells on blade planes', 'added to validation/inspect.py WF_THERMAL; see validation'),
+           ('Production unit tests (RadiatorPlanes)', 'tests/test_radiator_zones.py, 12 tests')]
+    figs = [('final/before/before_section_radx.jpg', 'BEFORE: transverse cut at x 60 through the old review blend. Six planes: the production blades at 30/150/270 plus WSI plates at 90/210/330'),
+            ('final/cam_wsi_wsi_16b_section_radiator_planes_radx.jpg', 'AFTER: the same cut. Three planes at 30/150/270, WSI sections on the production blades'),
+            ('final/before/before_section_root.jpg', 'BEFORE: blade roots, ISSA H6a trunks inside the 3 m blade truss'),
+            ('final/cam_wsi_wsi_16b_section_radiator_planes_radroot.jpg', 'AFTER: blade roots, the four-trunk H6a column on the −z face, clear of truss, casing and crawler rail'),
+            ('final/before/cam_wsi_wsi_02_exterior_complete.jpg', 'BEFORE: exterior'),
+            ('final/cam_wsi_wsi_02_exterior_complete.jpg', 'AFTER: exterior, three blades'),
+            ('final/cam_wsi_wsi_02_exterior_therm.jpg', 'AFTER: thermal farm, HOT / L2 / WARM / LOW on each blade'),
+            ('final/cam_wsi_wsi_07b_thermal_engineering_therm.jpg', 'AFTER: engineering layer only, functional colours'),
+            ('final/cam_wsi_wsi_07_thermal_bulk.jpg', 'AFTER: the flat three-layer bulkhead between HOT and L2')]
+    fig = ''.join(f'<figure><img src="{i}" alt="{E(c)}" loading="lazy"><figcaption>{E(c)}</figcaption></figure>' for i, c in figs)
+    return f"""<section id="r0" class="close"><h2>Radiator geometry correction · three blades on the production planes</h2>
+<p><b>Root cause.</b> {E(rad['root_cause'])}</p>
+<p><b>Correction.</b> One angular reference (<code>wsi/blades.py</code>) reads the blade planes from <code>data/wayfarer_3d.toml</code> ({E(str(rad['reference']['blades']))}). Every WSI and PSA input that carried the literal is rewritten from it, and the review model draws the radiators with the production generators, extended for an L2 section, instead of a second set of plates. Simplified WSI thermal plates appear only in the engineering layer. The production ship is unchanged.</p>
+<section class="figs">{fig}</section>
+<h3>R1 · Graded blade, forward to aft (x m)</h3>{table(['Zone', 'x m', 'T K', 'Length m'], zones)}
+<p class="mut">Width {lay['width_m']:.1f} m, physical HOT area {lay['physical_area_m2']:,.0f} m² per face per blade. HOT fin manifolds: {lay['manifolds_per_blade']} per blade at {lay['manifold_pitch_m']} m pitch, pointing forward. {E(rad['bulkhead'])}</p>
+<h3>R2 · View factors (receiving section to the HOT region of the other two blades; with / without bulkhead)</h3>{table(['Section', 'Old literal', 'Production planes', 'Identical'], vf)}
+<p class="mut">{E(rc['view_factors']['finding'])}</p>
+<h3>R3 · HOT reserve (MW)</h3>{table(['Item', 'MW'], res)}
+<p class="mut">{E(hr['note'])}. Both reserves stay positive.</p>
+<h3>R4 · H6a supply/return trunks</h3><p>{E(h6['note'])}</p>{table(['Trunk', 'Azimuth vs blade', 'Casing clear m', 'Truss clear m', 'Access panel clear'], tr)}
+{table(['Nearest built object', 'Clearance m', 'Blade', 'Trunk'], near) if near else ''}
+<h3>R5 · One physical component, one geometry</h3>{table(['Component', 'Geometry owner', 'Mass owner', 'Area'], own)}
+<h3>R6 · Acceptance</h3>{table(['Check', 'Result'], acc)}
+</section>"""
 
 
 def closeout_html(co, creg):
@@ -324,9 +386,10 @@ code{{font-family:"IBM Plex Mono",monospace;font-size:.85em;overflow-wrap:anywhe
 <header><div class="eyebrow">WSI Phase I closeout · WSI-1.0 · joint ISSA–PSA · Track F working configuration · noncanon</div>
 <h1>Wayfarer Systems Integration</h1>
 <p>WSI-1.0 is the one joint configuration that drives both the ISSA machinery and the PSA primary structure. It implements the owner decisions D1–D8 of 2 December 2026 and converges structurally at the final point. The closeout comes first below. The Phase I record that led to it follows as history.</p>
-<p class="mut">Branch <code>claude/cloud/wayfarer-systems-integration</code> · ISSA {REFS["issa"]} · PSA {REFS["psa_phase2"]}/{REFS["psa_phase3"]}+ · production main {REFS["main"]} unchanged · review file <code>REVIEW_WSI_FINAL_2026-12-02.blend</code> (Phase I record: <code>REVIEW_WSI_CP3.blend</code>)</p></header>
+<p class="mut">Branch <code>claude/cloud/wayfarer-systems-integration</code> · ISSA {REFS["issa"]} · PSA {REFS["psa_phase2"]}/{REFS["psa_phase3"]}+ · production main {REFS["main"]} unchanged · review file <code>REVIEW_WSI_RADFIX_2026-12-02.blend</code> (radiator correction; before: <code>REVIEW_WSI_FINAL_2026-12-02.blend</code>) (Phase I record: <code>REVIEW_WSI_CP3.blend</code>)</p></header>
 <div class="kpis">{kpi}</div>
-<nav><a href="#c0">Closeout</a><a href="#hist">Phase I record</a><a href="#s1">Config</a><a href="#s2">Starting points</a><a href="#s3">Convergence</a><a href="#s4">Propellant</a><a href="#s5">Structure</a><a href="#s6">Materials</a><a href="#s7">Ledger</a><a href="#s8">Stability</a><a href="#s9">SSI-1.2</a><a href="#s10">Thermal & electrical</a><a href="#s11">3D model</a><a href="#s14">Profiles</a><a href="#s15">Problems</a><a href="#s16">Decisions</a><a href="#s17">Readiness</a></nav>
+<nav><a href="#r0">Radiator correction</a><a href="#c0">Closeout</a><a href="#hist">Phase I record</a><a href="#s1">Config</a><a href="#s2">Starting points</a><a href="#s3">Convergence</a><a href="#s4">Propellant</a><a href="#s5">Structure</a><a href="#s6">Materials</a><a href="#s7">Ledger</a><a href="#s8">Stability</a><a href="#s9">SSI-1.2</a><a href="#s10">Thermal & electrical</a><a href="#s11">3D model</a><a href="#s14">Profiles</a><a href="#s15">Problems</a><a href="#s16">Decisions</a><a href="#s17">Readiness</a></nav>
+{radiator_html()}
 {closeout_html(co, creg)}
 <section class="figs">{fig}</section>
 <section id="s1"><h2>1 · Shared configuration</h2><p><code>results/wsi_config.json</code> ({E(cfg["id"])}) holds coordinates, dimensions, topology (PSA H, six paired rails, stationary hub), materials, propellant and the 13 T-A vessels, SSI-1.1 equipment and mounts, load cases, thermal interfaces, utility routes, maintenance envelopes, keep-outs and technology dependencies, each once. Both teams read it; PSA's <code>wsi_bodies.py</code> reproduces 11,989.1 t without structure exactly.</p></section>

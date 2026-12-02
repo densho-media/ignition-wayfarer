@@ -1,0 +1,354 @@
+{
+ "reference": {
+  "phase_deg": 30.0,
+  "count": 3,
+  "blades": [
+   30.0,
+   150.0,
+   270.0
+  ],
+  "source": "data/wayfarer_3d.toml prototype.radiator_phase_deg + 360 k / radiators.count (production thermal_geometry / radiator_zones.plates)"
+ },
+ "root_cause": "The production ship places its three blades at prototype.radiator_phase_deg + 120 k = 30 / 150 / 270 deg\n(data/wayfarer_3d.toml; thermal_geometry, revision.radiator, radiator_zones.plates; checked on the built assets). ISSA Phase II\nwrote the blade planes as the literal (90, 210, 330) (consolidate.py radiator_envelope, phase4/viewfactor.AZ, phase2/placement,\nmake_review*), mistaking the storage sectors for the blades (eps_g1.py: \"sectors=(90,210,330), keel_lanes=(30,150,270)\"). WSI and\nPSA inherited the literal: the radiator envelope, the blade-attached SSI items and mounts (RAD-HOT-MAN-*, RAD-L2-*, RAD-LOWTAB-*,\nH6A trunk saddles), c11.PROD_BLADE and the c11.ROWS 'hot loop H6a' azimuths, and the review blend, which drew a second set of WSI\nplates 60 deg off the real blades. The PSA rails and keels were right (paired around 30 / 150 / 270).",
+ "layout": {
+  "blades": [
+   30.0,
+   150.0,
+   270.0
+  ],
+  "phase_deg": 30.0,
+  "r_root": 6.5,
+  "r_outer": 37.0,
+  "r_bulkhead_inner": 6.1,
+  "casing_r": 6.0,
+  "hot_x": [
+   -133.25,
+   39.02056207739442
+  ],
+  "bulkhead_x": [
+   39.02056207739442,
+   40.52056207739442
+  ],
+  "bulkhead_layers_x": [
+   39.52056207739442,
+   39.82056207739442,
+   40.120562077394425
+  ],
+  "l2_x": [
+   40.52056207739442,
+   49.9
+  ],
+  "l2_warm_joint_x": [
+   49.9,
+   50.4
+  ],
+  "warm_x": [
+   50.4,
+   66.55539524959885
+  ],
+  "warm_low_boundary_x": [
+   66.55539524959885,
+   67.05539524959885
+  ],
+  "low_x": [
+   67.05539524959885,
+   93.4
+  ],
+  "low_tabs_x": [
+   93.4,
+   106.45
+  ],
+  "low_tabs": {
+   "x": [
+    93.4,
+    106.45
+   ],
+   "r": [
+    31.5,
+    36.98648401781386
+   ],
+   "t_offset_m": 1.0,
+   "note": "The bypass collar (TD-F) is a planar truss in each blade plane at r 35-37 m from x 93.6 forward (chords r 0.76 m at the rotor bay). ISSA drew the LOW forward tabs as one double-faced sheet in the blade plane, r 31.5-37 m, x 93.4-106.45: on the real planes that sheet runs through the collar truss (it cleared it only at the wrong azimuths). WSI-1.0 splits each tab into two single-face panels 1.0 m either side of the plane (outer face white, inner face low-emissivity toward the truss), hung from the collar truss nodes on sliding clevises: the same radiating face area (two faces per blade), the collar unchanged, +1 panel structure per blade (+7.2 t, ledger row)."
+  },
+  "T_K": {
+   "HOT": 1800.0,
+   "L2": 896.0,
+   "WARM": 489.4376133615742,
+   "LOW": 320.0
+  },
+  "hot_length_m": 172.27056207739443,
+  "hot_length_issa_m": 172.76992455462576,
+  "hot_length_prod_m": 182.14936247723134,
+  "hot_front_shift_m": -0.49936247723133675,
+  "per_m_hot_W": 89124487.53220582,
+  "l2_length_m": 9.379437922605577,
+  "joint_m": 0.5,
+  "width_m": 30.5,
+  "physical_area_m2": 5254.25214336053,
+  "manifold_x": [
+   -111.6,
+   39.02056207739442
+  ],
+  "manifold_pitch_m": 1.47,
+  "manifolds_per_blade": 104
+ },
+ "bulkhead": "The production V-groove stack leans its forward layers 5 and 10 deg so its cold face vents to space and runs near 490 K in front of a 440 K WARM sheet. In WSI-1.0 the section in front of the bulkhead is L2 at 896 K, and the production study gives a flat stack a cold face near 900 K: matched to L2, so the stack needs no venting lean. Leaning layers would overhang the 9.38 m L2 sheet (layer 3 reaches 5.3 m forward at the rim) and remove about a third of its mean length. WSI-1.0 keeps the three layers, their materials, gores, gates, trusses, hub and rim, flat at offsets 0.5 / 0.8 / 1.1 m from the HOT front, from the casing gap (r 6.1) to r 37 m. Its layer temperatures with L2 forward are bounded, not solved (WSI-P13).",
+ "az_map": {
+  "90": 30.0,
+  "210": 150.0,
+  "330": 270.0
+ },
+ "invariant": [],
+ "recalc": {
+  "view_factors": {
+   "rows": [
+    {
+     "section": "L2",
+     "x": [
+      40.52056207739442,
+      49.9
+     ],
+     "issa_literal": 0.0,
+     "issa_literal_no_bulkhead": 0.03085,
+     "production": 0.0,
+     "production_no_bulkhead": 0.03085,
+     "identical": true
+    },
+    {
+     "section": "WARM",
+     "x": [
+      50.4,
+      66.55539524959885
+     ],
+     "issa_literal": 0.0,
+     "issa_literal_no_bulkhead": 0.0157,
+     "production": 0.0,
+     "production_no_bulkhead": 0.0157,
+     "identical": true
+    },
+    {
+     "section": "LOW",
+     "x": [
+      67.05539524959885,
+      93.4
+     ],
+     "issa_literal": 0.0,
+     "issa_literal_no_bulkhead": 0.0051,
+     "production": 0.0,
+     "production_no_bulkhead": 0.0051,
+     "identical": true
+    }
+   ],
+   "method": "ISSA phase4 Monte Carlo (20,000 cosine rays, seed 7, casing blocks), receiving section on one blade to the 1800 K region of the other two; with and without bulkhead layer 1 as an opaque disk to r 37",
+   "finding": "identical at both angular references: blade-to-blade view factors depend only on the 120 deg spacing, and the casing, rings and Brow are axisymmetric. Heat rejection and mutual heating are unaffected by the rotation."
+  },
+  "hot_reserve": {
+   "shift_m": -0.49936247723133675,
+   "per_m_hot_W": 89124487.53220582,
+   "change_W": -44505424.87605569,
+   "nominal_before_W": 388250832.18047684,
+   "nominal_after_W": 235983310.2109372,
+   "reactive_before_W": 243872919.4467692,
+   "reactive_after_W": 91605397.47722954,
+   "note": "the L2/WARM expansion joint (0.5 m, non-emitting) is taken from the HOT front, the section with the reserve; L2, WARM and LOW keep their sized lengths",
+   "trunk_shading_change_W": -107762097.09348398,
+   "items": [
+    [
+     "L2/WARM joint: HOT front 0.5 m aft",
+     -44505424.87605569
+    ],
+    [
+     "H6a trunk column clear of the blade truss (root shading bound)",
+     -107762097.09348398
+    ]
+   ]
+  },
+  "h6a": {
+   "trunks": [
+    {
+     "id": "A_Supply",
+     "pair": "A",
+     "leg": "Supply",
+     "u": 6.159025391146011,
+     "t": -2.1701827716492286
+    },
+    {
+     "id": "A_Return",
+     "pair": "A",
+     "leg": "Return",
+     "u": 7.109390934444468,
+     "t": -2.1701827716492286
+    },
+    {
+     "id": "B_Supply",
+     "pair": "B",
+     "leg": "Supply",
+     "u": 8.059756477742926,
+     "t": -2.1701827716492286
+    },
+    {
+     "id": "B_Return",
+     "pair": "B",
+     "leg": "Return",
+     "u": 9.010122021041383,
+     "t": -2.1701827716492286
+    }
+   ],
+   "D_m": 0.7475110427173849,
+   "r_outer_m": 0.3801827716492285,
+   "x": [
+    -111.6,
+    39.02056207739442
+   ],
+   "branches_x": [
+    -99.04828649355046,
+    -73.94485948065139,
+    -48.84143246775232,
+    -23.73800545485325,
+    1.3654215580458242,
+    26.468848570944886
+   ],
+   "checks": [
+    {
+     "trunk": "A_Supply",
+     "casing_clear_m": 0.15000000000000036,
+     "truss_clear_m": 0.15000000000000002,
+     "panel_clear_deg": 2.095446990102367,
+     "crawler_side": "opposite (-t)",
+     "az_deg": -19.410324506040894
+    },
+    {
+     "trunk": "A_Return",
+     "casing_clear_m": 1.0530623286501228,
+     "truss_clear_m": 0.15000000000000002,
+     "panel_clear_deg": 4.936521700324576,
+     "crawler_side": "opposite (-t)",
+     "az_deg": -16.975113491076037
+    },
+    {
+     "trunk": "B_Supply",
+     "casing_clear_m": 1.9666350497053378,
+     "truss_clear_m": 0.15000000000000002,
+     "panel_clear_deg": 7.162621112055795,
+     "crawler_side": "opposite (-t)",
+     "az_deg": -15.070134215313791
+    },
+    {
+     "trunk": "B_Return",
+     "casing_clear_m": 2.8876104984026014,
+     "truss_clear_m": 0.15000000000000002,
+     "panel_clear_deg": 8.949992991013504,
+     "crawler_side": "opposite (-t)",
+     "az_deg": -13.54234366278177
+    }
+   ],
+   "crawler_lane": {
+    "az_offset_deg": 21.427689899201514,
+    "half_width_m": 0.3,
+    "height_m": 0.6,
+    "side": "+t"
+   },
+   "shade_equiv_m": {
+    "issa": 1.0134573166290355,
+    "wsi": 1.2451899098014074
+   },
+   "trunk_shading_W": {
+    "issa": -471285822.41965145,
+    "wsi": -579047919.5131354,
+    "change": -107762097.09348398
+   },
+   "note": "ISSA placed the four H6a trunks of each blade (two supply/return pairs, D 0.75 m) at the blade root, 0.75 and 1.65 m either side of the blade plane, assuming a 0.45 m thick blade. The production blade is a 3 m deep truss (root chords at +-1.5 m, r 0.14): the return trunks overlap the root chords on both faces. On the +z face the SP-51 crawler rail runs on the casing 2.3 m off the blade plane, and access panels sit 30 deg off each blade on the -z side. WSI-1.0 puts the four trunks in one column on the -z face, just outside the truss (2.12 m off the plane) between the truss and the access panels, stacked radially from the casing (supply A, return A, supply B, return B, 0.95 m pitch), on the shared saddles ISSA specified. The +z face stays clear for the crawler. Branches feed the blade root headers (the production blade coolant trunks, which are the H6a section headers) at the six section anchors.",
+   "issa_clash": {
+    "return_trunk_to_root_chord_m": -0.3719996668037553
+   }
+  },
+  "hot_length": {
+   "production_m": 182.14936247723134,
+   "issa_m": 172.76992455462576,
+   "wsi_m": 172.27056207739443,
+   "planform_per_blade_m2": 5254.25214336053
+  },
+  "azimuth_dependent": [
+   {
+    "item": "PSA FE blade-body attachments (HOT manifolds, L2 sections, LOW tabs, H6a trunks, production radiators body)",
+    "effect": "lumps now sit on the blade planes, on the keel / rail-pair azimuths (30/150/270) instead of mid-wedge: shorter links, closure rerun"
+   },
+   {
+    "item": "EXT-TA envelope az 270 r 6.5-13 x -133.5..-125",
+    "effect": "was inside the 270 deg blade root: moved to az 210, lugs 202/218"
+   },
+   {
+    "item": "LOW forward tabs (93.4-106.45, r 31.5-37) vs the bypass collar",
+    "effect": "member check rerun"
+   },
+   {
+    "item": "L2 power units (inside the hull, r <= 5.3)",
+    "effect": "none: piped to the blade roots by the NaK loops (az 10/50/130/170/250/290 bracket 30/150/270)"
+   },
+   {
+    "item": "MRU lanes (az 255/285, r <= 4.45), buses (30/150/270, r 5)",
+    "effect": "none: inside the casing"
+   },
+   {
+    "item": "rings, Brow, casing",
+    "effect": "none: axisymmetric (sweep and shadow independent of azimuth)"
+   }
+  ]
+ },
+ "owners": [
+  {
+   "component": "HOT blade sheet + root (3 blades)",
+   "geometry": "revision.radiator (production generator, WSI overlay length)",
+   "mass": "radiators_thermal (production 100 t, HISTORICAL)",
+   "area": "HOT, x hot_x"
+  },
+  {
+   "component": "HOT forward-pointing fin manifolds",
+   "geometry": "WSI blade-attached hardware on the HOT sheet (no extra area)",
+   "mass": "ISSA HOT fin manifolds 17.88 t",
+   "area": "none (part of HOT)"
+  },
+  {
+   "component": "Thermal bulkhead (3 layers)",
+   "geometry": "revision.bulkhead_geometry (flat overlay)",
+   "mass": "inside radiators_thermal; relocation 2 t HISTORICAL (moved)",
+   "area": "none (non-emitting)"
+  },
+  {
+   "component": "L2 section sheets",
+   "geometry": "revision.radiator_zones_geometry section L2",
+   "mass": "ISSA L2 sections 7.31 t + L2 section hardware 31.69 t",
+   "area": "L2, x l2_x"
+  },
+  {
+   "component": "WARM section sheets",
+   "geometry": "revision.radiator_zones_geometry section WARM",
+   "mass": "inside radiators_thermal (production zone allowance)",
+   "area": "WARM, x warm_x"
+  },
+  {
+   "component": "LOW section sheets (incl. WSI-D8 growth)",
+   "geometry": "revision.radiator_zones_geometry section LOW",
+   "mass": "inside radiators_thermal + WSI LOW growth 2.78 t (converted WARM panels, pressure upgrade)",
+   "area": "LOW, x low_x"
+  },
+  {
+   "component": "LOW forward tabs (two single-face panels per blade, straddling the collar truss)",
+   "geometry": "WSI panels 1.0 m either side of the blade plane (r 31.5-37, x 93.4-106.45)",
+   "mass": "ISSA LOW tabs 7.16 t + WSI split-panel row 7.16 t",
+   "area": "LOW tabs (unchanged face area)"
+  },
+  {
+   "component": "H6a supply/return trunks",
+   "geometry": "WSI four-trunk column on the -z face of each blade truss (r 6.53-9.27, 2.17 m off the plane), 25 shared saddles, 6 branches to the root header, x -111.6..HOT front",
+   "mass": "ISSA hot loop H6a 565.2 t",
+   "area": "none"
+  },
+  {
+   "component": "simplified WSI thermal plates",
+   "geometry": "engineering view layer only (WSI_ENG_THERMAL)",
+   "mass": "none (diagram)",
+   "area": "none (diagram)"
+  }
+ ]
+}

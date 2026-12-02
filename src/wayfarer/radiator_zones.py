@@ -58,9 +58,18 @@ def layers(s):
 
 
 def warm_aft_x(s, r):
-    """WARM aft edge at radius r: the last bulkhead layer plus the clearance (the diagonal seam)."""
+    """Aft edge at radius r of the section next to the bulkhead (WARM in production): the last bulkhead layer plus the clearance (the
+    diagonal seam; straight when every layer is flat)."""
     last = layers(s)[-1]
     return last['x_inner']+(r-last['r0'])*last['tan']+bulkhead_cfg(s)['clearance_m']
+
+
+aft_x = warm_aft_x
+
+
+def aft_section_id(s):
+    """The section next to the bulkhead: the last of `sections` (front to aft)."""
+    return cfg(s)['sections'][-1]['id']
 
 
 def capacity_per_m(s, sec):
@@ -70,21 +79,24 @@ def capacity_per_m(s, sec):
 
 
 def placed(s):
-    """Sections front to aft with their X spans. x0/x1 are the root-line ends; WARM's aft edge is diagonal (x0_rim at the outer radius).
-    mean_length_m is the length averaged over the emitting height, the one that carries capacity."""
+    """Sections front to aft with their X spans. x0/x1 are the root-line ends; the aft-most section (WARM in production) starts at the last
+    bulkhead layer plus the clearance and its aft edge follows that layer (x0_rim at the outer radius); every section ahead of it starts one
+    expansion joint (joint_m) forward of the previous one. mean_length_m is the length averaged over the emitting height, the one that
+    carries capacity. Any number of sections (front to aft in `sections`, temperatures rising aft) places the same way."""
     z = cfg(s); r = s['radiators']; r_e0 = r['root_radius']['value']+z['root_strip_m']; r1 = r['outer_radius']['value']
-    secs = {x['id']: x for x in z['sections']}; last = layers(s)[-1]
-    w = secs['WARM']; l = secs['LOW']
-    w_x0 = last['x_inner']+z['bulkhead']['clearance_m']; w_x1 = w_x0+w['length_m']
-    w_mean = w['length_m']-((r_e0+r1)/2-last['r0'])*last['tan']
-    l_x0 = w_x1+z['joint_m']; l_x1 = l_x0+l['length_m']
-    out = []
-    for sec, x0, x1, x0r0, x0r1, mean in ((l, l_x0, l_x1, l_x0, l_x0, l['length_m']),
-                                          (w, w_x0, w_x1, warm_aft_x(s, r_e0), warm_aft_x(s, r1), w_mean)):
+    last = layers(s)[-1]
+    x = last['x_inner']+z['bulkhead']['clearance_m']; out = []
+    for i, sec in enumerate(reversed(z['sections'])):
+        x0 = x; x1 = x0+sec['length_m']
+        if i == 0:
+            x0r0, x0r1 = warm_aft_x(s, r_e0), warm_aft_x(s, r1); mean = sec['length_m']-((r_e0+r1)/2-last['r0'])*last['tan']
+        else:
+            x0r0 = x0r1 = x0; mean = sec['length_m']
         per = capacity_per_m(s, sec); cap = per*mean
         out.append(dict(sec, x0=x0, x1=x1, x0_root=x0r0, x0_rim=x0r1, mean_length_m=mean, per_m_W=per, capacity_W=cap,
                         margin=cap/sec['load_W']-1, planform_m2=3*mean*emitting_height_m(s)))
-    return out
+        x = x1+z['joint_m']
+    return out[::-1]
 
 
 def sections(s):
@@ -92,9 +104,9 @@ def sections(s):
 
 
 def total_length_m(s):
-    """Length of the zone district ahead of the hot blade: bulkhead, clearance, WARM, joint, LOW."""
+    """Length of the zone district ahead of the hot blade: bulkhead, clearance, the sections and the joints between them."""
     z = cfg(s); last = z['bulkhead']['layers'][-1]
-    return last['offset_m']+z['bulkhead']['clearance_m']+sum(x['length_m'] for x in z['sections'])+z['joint_m']
+    return last['offset_m']+z['bulkhead']['clearance_m']+sum(x['length_m'] for x in z['sections'])+z['joint_m']*(len(z['sections'])-1)
 
 
 def plates(s):
@@ -386,8 +398,8 @@ def bulkhead_mass_t(s):
 def check(s):
     errs = []
     z = cfg(s); ids = [x['id'] for x in z['sections']]
-    if ids != ['LOW', 'WARM']:
-        errs.append('radiator zones must be LOW then WARM (front to aft), ahead of the hot blade')
+    if ids[0] != 'LOW' or 'WARM' not in ids or len(set(ids)) != len(ids):
+        errs.append('radiator zones must start with LOW at the front and include WARM (front to aft), ahead of the hot blade')
     ts = [x['T_K'] for x in z['sections']]+[s['radiators']['temperature']['value']]
     if any(a >= b for a, b in zip(ts, ts[1:])):
         errs.append('radiator zone temperatures must rise from front to aft')
