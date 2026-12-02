@@ -24,8 +24,9 @@ export function buildAnatomy(THREE, accentColor = '#8C83C5') {
   sc.add(new THREE.HemisphereLight('#D5E2F2', '#18202A', 1.25));
   const key = new THREE.DirectionalLight('#FFFFFF', 1.9); key.position.set(0.7, 1.6, -0.5); sc.add(key);
   const rim = new THREE.DirectionalLight('#7FB6FF', 0.9); rim.position.set(-0.8, 0.3, 0.9); sc.add(rim);
-  const grp = n => { const g = new THREE.Group(); sc.add(g); A.layers[n] = g; return g; };
-  const skin = grp('skin'), bone = grp('bone'), lung = grp('lung'), heart = grp('heart'), flow = grp('flow'), modG = grp('mod');
+  const root = A.root = new THREE.Group(); sc.add(root);        // the whole body with its couch pad: it is stood up when the load runs down the spine
+  const grp = n => { const g = new THREE.Group(); root.add(g); A.layers[n] = g; return g; };
+  const skin = grp('skin'), bone = grp('bone'), lung = grp('lung'), heart = grp('heart'), neck = grp('head'), organs = grp('organs'), pool = grp('pool'), flow = grp('flow'), modG = grp('mod');
   const planes = [A.cut];
   const std = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.6, metalness: 0.02, clippingPlanes: planes, ...o });
   // the x-ray look: a surface is faint where you look straight through it and bright at its edge
@@ -69,8 +70,8 @@ export function buildAnatomy(THREE, accentColor = '#8C83C5') {
   const cap = (a, b, r) => { const P = new THREE.Vector3(...a), Q = new THREE.Vector3(...b), d = Q.clone().sub(P), o = new THREE.Mesh(new THREE.CapsuleGeometry(r, d.length(), 8, 20), skinM);
     o.position.copy(P).addScaledVector(d, 0.5); o.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); return o; };
   for (const sx of [-1, 1]) skin.add(cap([sx * 0.235, -0.02, -0.33], [sx * 0.275, -0.045, -0.06], 0.046), cap([sx * 0.28, -0.05, -0.02], [sx * 0.3, -0.05, 0.22], 0.038), cap([sx * 0.092, -0.02, 0.44], [sx * 0.11, -0.02, 0.68], 0.074));
-  const pad = new THREE.Mesh(new THREE.BoxGeometry(0.78, 0.03, 1.6), new THREE.MeshBasicMaterial({ color: '#0D141D' })); pad.position.set(0, -0.15, 0); sc.add(pad);
-  const edge = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.008, 1.62), new THREE.MeshBasicMaterial({ color: '#1B2633' })); edge.position.set(0, -0.134, 0); sc.add(edge);
+  const pad = new THREE.Mesh(new THREE.BoxGeometry(0.78, 0.03, 1.6), new THREE.MeshBasicMaterial({ color: '#0D141D' })); pad.position.set(0, -0.15, 0); root.add(pad);
+  const edge = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.008, 1.62), new THREE.MeshBasicMaterial({ color: '#1B2633' })); edge.position.set(0, -0.134, 0); root.add(edge);
 
   // ---- skeleton: spine, twelve pairs of ribs with their cartilage, breastbone, collarbones ----
   const boneM = std('#E9E1CF', { roughness: 0.55 }), cartM = std('#B9C6CF', { roughness: 0.6 });
@@ -120,7 +121,24 @@ export function buildAnatomy(THREE, accentColor = '#8C83C5') {
   A.heart.position.set(0.024, 0.014, -0.15); A.heart.rotation.set(-1.15, 0, -0.55); heart.add(A.heart);
   A.artery = std('#D8392F', { roughness: 0.45 }); const vein = std('#3E4E9B', { roughness: 0.5 }), pulm = std('#6A4FA3', { roughness: 0.5 });
   heart.add(tubeOf([[0.012, 0.022, -0.185], [0.004, 0.03, -0.25], [0.012, 0.012, -0.292], [0.03, -0.04, -0.27], [0.024, -0.058, -0.2], [0.018, -0.06, 0.0], [0.012, -0.06, 0.33]], 0.0115, A.artery, 60, 10));
-  heart.add(tubeOf([[0.006, 0.028, -0.268], [-0.02, 0.03, -0.33], [-0.03, 0.02, -0.43]], 0.0048, A.artery, 14, 6), tubeOf([[0.016, 0.02, -0.288], [0.045, 0.025, -0.34], [0.05, 0.02, -0.43]], 0.0048, A.artery, 14, 6));
+  // head and neck: the arteries that climb from the heart to the brain and the eyes. Their colour is the pressure left at each height
+  A.HEART_Z = -0.2; A.EYE_Z = -0.615; A.column = [];
+  for (const sx of [-1, 1]) {
+    const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.45, clippingPlanes: planes });
+    for (const pts of [[[0.008 + sx * 0.006, 0.028, -0.272], [sx * 0.022, 0.03, -0.34], [sx * 0.03, 0.022, -0.44], [sx * 0.034, 0.018, -0.52], [sx * 0.036, 0.04, -0.585], [sx * 0.033, 0.066, -0.612]],
+                       [[sx * 0.034, 0.018, -0.52], [sx * 0.04, 0.0, -0.57], [sx * 0.03, -0.01, -0.63], [sx * 0.012, 0.01, -0.665]]]) {
+      const t = tubeOf(pts, 0.0052, m, 36, 8); t.geometry.setAttribute('color', new THREE.BufferAttribute(new Float32Array(t.geometry.attributes.position.count * 3).fill(1), 3)); neck.add(t); A.column.push(t);
+    }
+    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.0135, 20, 14), std('#E9EEF5', { roughness: 0.25 })); eye.position.set(sx * 0.033, 0.078, -0.615); neck.add(eye); (A.eyes ||= []).push(eye);
+    const iris = new THREE.Mesh(new THREE.SphereGeometry(0.0062, 14, 10), std('#2C4A6E', { roughness: 0.3 })); iris.position.set(sx * 0.033, 0.0885, -0.615); neck.add(iris);
+  }
+  A.brain = blob(32, (x, y, z) => [x * 0.066 * (1 - 0.12 * z), y * 0.07 - 0.012 * (1 - y * y), z * 0.088], xray('#F0B7B0', 0.2, 0.6, 1.5)); A.brain.position.set(0, 0.012, -0.6); neck.add(A.brain);
+  A.brainColor = [new THREE.Color('#F0B7B0'), new THREE.Color('#5C6570')]; A.pHi = new THREE.Color('#E03A2E'); A.pLo = new THREE.Color('#2B2F45');
+  // the Burn Heart: pressure sensors in the neck that answer within a second (shown only with that Burnmod)
+  A.heartMod = std(accentColor, { emissive: accentColor, emissiveIntensity: 0.9, transparent: true, opacity: 0 }); A.sensors = [];
+  for (const sx of [-1, 1]) for (const z of [-0.44, -0.33]) { const b = new THREE.Mesh(new THREE.TorusGeometry(0.0085, 0.0026, 8, 20), A.heartMod); b.position.set(sx * (z < -0.4 ? 0.03 : 0.022), z < -0.4 ? 0.022 : 0.03, z); neck.add(b); A.sensors.push(b); }
+  A.heartShell = blob(28, (x, y, z) => { const t = (y + 1) / 2, k = 0.62 + 0.38 * Math.sin(Math.min(1, t * 1.25) * Math.PI / 2); return [x * 0.052 * k, y * 0.066, z * 0.046 * k]; }, xray(accentColor, 0.08, 0.9, 1.3));
+  A.heartShell.position.copy(A.heart.position); A.heartShell.rotation.copy(A.heart.rotation); heart.add(A.heartShell);
   heart.add(tubeOf([[-0.022, 0.012, -0.36], [-0.024, 0.006, -0.24], [-0.02, 0.0, -0.17]], 0.0105, vein, 20, 10), tubeOf([[-0.018, -0.02, -0.11], [-0.02, -0.045, 0.05], [-0.018, -0.05, 0.33]], 0.0115, vein, 24, 10));
   heart.add(tubeOf([[0.02, 0.03, -0.185], [0.012, 0.022, -0.222], [0.0, 0.004, -0.232]], 0.0095, pulm, 12, 8));
   for (const g of A.lungs) { const h = g.userData.hilum, e = [g.position.x + h[0], g.position.y + h[1] - 0.012, g.position.z + h[2] + 0.012]; heart.add(tubeOf([[0.0, 0.004, -0.232], [e[0] * 0.5, -0.004, -0.228], e], 0.0062, pulm, 12, 6), tubeOf([[e[0], e[1] - 0.012, e[2] + 0.016], [e[0] * 0.5, -0.016, -0.186], [0.012, -0.008, -0.168]], 0.0052, A.artery, 12, 6)); }
@@ -132,7 +150,9 @@ export function buildAnatomy(THREE, accentColor = '#8C83C5') {
   for (let i = 0; i < N; i++) { let x, y, z; do { x = rnd() * 2 - 1; y = rnd() * 2 - 1; z = rnd() * 2 - 1; } while (x * x + y * y + z * z > 0.9); A.seed.push([i % 2 ? 1 : -1, x, y, z, rnd()]); }
 
   // ---- the load: the direction everything in the body is pressed ----
-  A.arrow = new THREE.ArrowHelper(new THREE.Vector3(0, -1, 0), new THREE.Vector3(0, 0.46, -0.19), 0.2, '#FFB14A', 0.07, 0.045); sc.add(A.arrow);
+  A.arrow = new THREE.ArrowHelper(new THREE.Vector3(0, -1, 0), new THREE.Vector3(0, 0.46, -0.19), 0.2, '#FFB14A', 0.07, 0.045); root.add(A.arrow);
+  A.axis = 'chest';                                             // 'chest': the load presses front to back (lying). 'spine': head to feet (sitting up)
+  A.setAxis = a => { A.axis = a; if (a === 'spine') { A.arrow.setDirection(new THREE.Vector3(0, 0, 1)); A.arrow.position.set(0.3, 0.1, -0.62); root.rotation.x = Math.PI / 2; root.position.y = -0.12; } else { root.rotation.x = 0; root.position.y = 0; A.arrow.setDirection(new THREE.Vector3(0, -1, 0)); A.arrow.position.set(0, 0.46, -0.19); } };
 
   // ---- the Breath Mod: living partitions that keep small compartments open, a valve at each, a second sheet of slow muscle ----
   A.modShell = xray(accentColor, 0.05, 0.9, 1.4); A.modLine = new THREE.LineBasicMaterial({ color: accentColor, transparent: true, opacity: 0, clippingPlanes: planes });
@@ -146,21 +166,60 @@ export function buildAnatomy(THREE, accentColor = '#8C83C5') {
   A.dia2 = new THREE.Mesh(new THREE.SphereGeometry(1, 26, 10, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshBasicMaterial({ color: accentColor, wireframe: true, transparent: true, opacity: 0, clippingPlanes: planes }));
   A.dia2.rotation.x = -Math.PI / 2; A.dia2.scale.set(0.165, 0.062, 0.1); A.dia2.position.set(0, -0.006, -0.018); modG.add(A.dia2);
 
-  A.views = { side: [[0.86, 0.26, -0.34], [0, -0.01, -0.16]], above: [[0.02, 1.02, -0.1], [0, -0.01, -0.14]], slice: [[0.1, 0.34, -1.0], [0, -0.01, -0.2]], front: [[0.0, 0.3, 0.95], [0, 0.0, -0.12]] };
+  // ---- the later chapters: organs on their attachments, the blood of the whole body, the discs of the spine, what each Burnmod adds ----
+  const acc = (o = {}) => std(accentColor, { emissive: accentColor, emissiveIntensity: 0.75, transparent: true, opacity: 0, ...o });
+  A.mm = { vascular: acc(), web: new THREE.LineBasicMaterial({ color: accentColor, transparent: true, opacity: 0, clippingPlanes: planes }), bone: acc(), metabolic: xray(accentColor, 0.1, 0.9, 1.2), neural: new THREE.LineBasicMaterial({ color: accentColor, transparent: true, opacity: 0, clippingPlanes: planes }), neuralSolid: acc() };
+  A.organs = [];
+  const organ = (color, c, r, anchors) => { const m = blob(26, (x, y, z) => [x * r[0], y * r[1] * (1 - 0.18 * x * x), z * r[2]], std(color, { roughness: 0.5, transparent: true, opacity: 0.9 })); m.position.set(...c); organs.add(m); A.organs.push({ m, c, r, anchors }); };
+  organ('#7C3A2C', [-0.068, 0.012, 0.012], [0.082, 0.052, 0.058], [[-0.13, 0.05, -0.04], [-0.02, -0.07, -0.03], [-0.14, -0.03, 0.02]]);       // liver
+  organ('#CF927E', [0.066, 0.004, 0.035], [0.05, 0.04, 0.055], [[0.02, 0.0, -0.04], [0.12, 0.03, -0.02]]);                                    // stomach
+  organ('#8B3636', [-0.058, -0.052, 0.1], [0.022, 0.02, 0.04], [[-0.02, -0.075, 0.08]]); organ('#8B3636', [0.058, -0.052, 0.09], [0.022, 0.02, 0.04], [[0.02, -0.075, 0.07]]);   // kidneys
+  organ('#DDAE98', [0.0, 0.012, 0.19], [0.118, 0.058, 0.1], [[0, -0.072, 0.12], [0, -0.072, 0.24], [-0.12, 0.0, 0.3], [0.12, 0.0, 0.3]]);     // gut
+  // The Web: slings from every organ to the skeleton, and a net round the gut
+  const sl = []; for (const o of A.organs) for (const a of o.anchors) for (const k of [-1, 0, 1]) sl.push(a[0], a[1], a[2], k * 0.5 * o.r[0], 0, k * 0.4 * o.r[2]);
+  A.slingGeo = new THREE.BufferGeometry(); A.slingGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(sl.length), 3)); A.slingSeed = sl; A.slings = new THREE.LineSegments(A.slingGeo, A.mm.web); A.slings.frustumCulled = false; organs.add(A.slings);
+  A.net = new THREE.LineSegments(new THREE.EdgesGeometry(blob(12, (x, y, z) => [x * 0.126, y * 0.066, z * 0.108], A.mm.web).geometry, 1), A.mm.web); organs.add(A.net);
+  // where the body rests: the skin of the back, pressed between the skeleton and the couch
+  A.contact = new THREE.Mesh(new THREE.PlaneGeometry(0.34, 0.86), new THREE.MeshBasicMaterial({ color: '#FF5A4E', transparent: true, opacity: 0, depthWrite: false })); A.contact.rotation.x = -Math.PI / 2; A.contact.position.set(0, -0.128, 0.0); root.add(A.contact);
+  // the blood of the whole body, as a cloud: it settles on the low side
+  const NP = 1500, pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(new Float32Array(NP * 3), 3)); pg.setAttribute('color', new THREE.BufferAttribute(new Float32Array(NP * 3), 3));
+  A.poolPts = new THREE.Points(pg, new THREE.PointsMaterial({ size: 0.013, vertexColors: true, transparent: true, opacity: 0.9, depthWrite: false, clippingPlanes: planes })); A.poolPts.frustumCulled = false; pool.add(A.poolPts); A.poolSeed = [];
+  let ps = 91; const pr = () => (ps = (ps * 16807) % 2147483647) / 2147483647;
+  while (A.poolSeed.length < NP) { const z = -0.42 + 1.08 * pr(), limb = z > 0.42, hw = limb ? 0.06 : 0.17 - 0.03 * Math.abs(z) / 0.42, hd = limb ? 0.06 : 0.085, a = 2 * Math.PI * pr(), q = Math.sqrt(pr());
+    A.poolSeed.push([(limb ? (pr() < 0.5 ? -0.1 : 0.1) : 0) + hw * q * Math.cos(a), -0.012 + hd * q * Math.sin(a), z, pr(), hd]); }
+  // Vascular Flow: a muscular sleeve round the great vessels and the veins of the legs
+  for (let i = 0; i < 12; i++) for (const x of [0.016, -0.019]) { const t = new THREE.Mesh(new THREE.TorusGeometry(0.0145, 0.0028, 6, 18), A.mm.vascular); t.position.set(x, -0.056, -0.1 + i * 0.038); root.add(t); (A.sleeves ||= []).push(t); }
+  for (const sx of [-1, 1]) for (let i = 0; i < 6; i++) { const t = new THREE.Mesh(new THREE.TorusGeometry(0.03, 0.003, 6, 20), A.mm.vascular); t.position.set(sx * 0.1, -0.02, 0.44 + i * 0.045); root.add(t); A.sleeves.push(t); }
+  // the discs of the spine, and the Bone mod: a fibre winding round every vertebra
+  A.discM = std('#9FB0BD', { roughness: 0.5 }); A.discs = [];
+  for (let i = 0; i < 23; i++) { const z = -0.47 + (i + 0.5) * 0.0345, w = 0.026 + 0.012 * (i / 23), d = new THREE.Mesh(new THREE.CylinderGeometry(w * 0.6, w * 0.6, 0.0085, 12), A.discM); d.rotation.x = Math.PI / 2; d.position.set(0, -0.078, z); bone.add(d); A.discs.push(d);
+    const wnd = new THREE.Mesh(new THREE.TorusGeometry(w * 0.66, 0.0022, 5, 16), A.mm.bone); wnd.position.set(0, -0.078, z - 0.017); bone.add(wnd); }
+  for (const sx of [-1, 1]) for (let i = 0; i < 7; i++) { const t = new THREE.Mesh(new THREE.TorusGeometry(0.024, 0.0026, 5, 16), A.mm.bone); t.position.set(sx * 0.1, -0.02, 0.45 + i * 0.036); root.add(t); }
+  // Deep Blood: oxygen stored in the cells of brain, heart and muscle. Neural Cradle: a baffled cushion round the brain, eyes that lower their own pressure
+  const bg = blob(24, (x, y, z) => [x * 0.058, y * 0.062, z * 0.078], A.mm.metabolic); bg.position.set(0, 0.012, -0.6); neck.add(bg);
+  for (const sx of [-1, 1]) { const th = new THREE.Mesh(new THREE.CapsuleGeometry(0.05, 0.2, 6, 14), A.mm.metabolic); th.rotation.x = Math.PI / 2; th.position.set(sx * 0.1, -0.02, 0.56); root.add(th); }
+  A.cradle = new THREE.LineSegments(new THREE.EdgesGeometry(blob(10, (x, y, z) => [x * 0.076, y * 0.082, z * 0.1], A.mm.neural).geometry, 1), A.mm.neural); A.cradle.position.set(0, 0.012, -0.6); neck.add(A.cradle);
+  for (const e of A.eyes) { const t = new THREE.Mesh(new THREE.TorusGeometry(0.0155, 0.0022, 6, 20), A.mm.neuralSolid); t.position.copy(e.position); t.rotation.x = Math.PI / 2; neck.add(t); }
+  organs.visible = false; pool.visible = false;                 // shown by the chapters that are about them
+
+  A.views = { belly: [[1.0, 0.62, 0.5], [0, -0.01, 0.06]], spine: [[-1.15, 0.3, -0.1], [0, -0.03, -0.02]], head: [[0.6, 0.5, -0.66], [0, 0.03, -0.47]], side: [[0.86, 0.26, -0.34], [0, -0.01, -0.16]], above: [[0.02, 1.02, -0.1], [0, -0.01, -0.14]], slice: [[0.1, 0.34, -1.0], [0, -0.01, -0.2]], front: [[0.0, 0.3, 0.95], [0, 0.0, -0.12]] };
   A.camera.position.set(...A.views.side[0]); A.target = new THREE.Vector3(...A.views.side[1]);
   A.pink = new THREE.Color('#F2A9A2'); A.dark = new THREE.Color('#40203A'); A.tmp = new THREE.Color(); A.bright = new THREE.Color('#E03A2E'); A.dull = new THREE.Color('#5A2148');
 
   // move the camera to a named view over about a second
-  A.view = (name, controls) => { const v = A.views[name]; if (!v) return; A.tween = { t: 0, p0: A.camera.position.clone(), p1: new THREE.Vector3(...v[0]), q0: controls.target.clone(), q1: new THREE.Vector3(...v[1]) }; };
+  A.view = (name, controls) => { const v = A.views[name]; if (!v) return; root.updateMatrixWorld(true); const W = q => new THREE.Vector3(...q).applyMatrix4(root.matrixWorld);     // views are given in body axes
+    A.tween = { t: 0, p0: A.camera.position.clone(), p1: W(v[0]), q0: controls.target.clone(), q1: W(v[1]) }; };
 
   // state: { t, load (G on the chest), mod (0 natural .. 1 Breath Mod), closed (share of lung closed), vc (breath depth 0..1), rr (breaths a minute),
   //          hr (beats a minute), sat (blood oxygen %), cut (0 whole body .. 1 slice at mid-chest), explode (0..1) }
+  //          pHeart, pEye (mmHg, systolic at the heart and at the eye), vision, think (0..1), heartMod (0..1 Burn Heart shown),
+  //          x: { pool, sag, press, leak (0..1 each), mods: { vascular, web, bone, metabolic, neural } (0..1 shown) } }
   A.update = (st, dt, controls) => {
     const load = clamp((st.load - 1) / 9), breath = Math.sin(st.t * 2 * Math.PI * st.rr / 60) * st.vc, squash = 1 - 0.14 * load * (1 - 0.65 * st.mod), ex = smooth(st.explode || 0);
     if (A.tween && controls) { const w = A.tween; w.t = Math.min(1, w.t + dt / 0.9); const e = smooth(w.t); A.camera.position.lerpVectors(w.p0, w.p1, e); controls.target.lerpVectors(w.q0, w.q1, e); if (w.t >= 1) A.tween = null; }
     const cutZ = st.cut > 0.01 ? -0.72 + 0.56 * st.cut : -10; A.cut.constant = st.cut > 0.01 ? -cutZ : 10; for (const m of A.xray) m.uniforms.uCut.value = cutZ;
     bone.position.y = 0.3 * ex; skin.visible = A.layers.skin.userData.on !== false; for (const m of [A.xray[0]]) m.uniforms.uFade.value = 1 - 0.6 * ex;
-    heart.position.set(0, 0.12 * ex, 0); A.arrow.visible = ex < 0.05;
+    heart.position.set(0, 0.12 * ex, 0); neck.position.set(0, 0.12 * ex, 0); A.arrow.visible = ex < 0.05;
     const yShift = -LUNG.ry * (1 - squash);
     for (const g of A.lungs) {
       const sx = g.userData.sx, k = 1 + 0.045 * breath; g.scale.set(k, squash * k, 1 + 0.03 * breath); g.position.set(sx * (LUNG.x + 0.13 * ex), LUNG.y + yShift, LUNG.z);
@@ -184,9 +243,33 @@ export function buildAnatomy(THREE, accentColor = '#8C83C5') {
     A.dia.position.z = -0.03 - 0.014 * breath; A.dia2.position.z = -0.018 - 0.014 * breath;
     const hb = 1 + 0.08 * Math.max(0, Math.sin(st.t * 2 * Math.PI * beatHz)) ** 2; A.heart.scale.setScalar(hb);
     A.artery.color.copy(A.dull).lerp(A.bright, clamp(((st.sat || 97) - 70) / 27));
+    // the column: pressure at the heart, less the weight of the blood above it. st.pHeart and st.pEye in mmHg (model), spine axis only
+    const pH = st.pHeart ?? 120, pE = st.pEye ?? 100;
+    for (const t of A.column) { const pos = t.geometry.attributes.position, col = t.geometry.attributes.color;
+      for (let i = 0; i < pos.count; i++) { const f = clamp((A.HEART_Z - pos.getZ(i)) / (A.HEART_Z - A.EYE_Z), 0, 1.15), pr = pH + (pE - pH) * f; A.tmp.copy(A.pLo).lerp(A.pHi, clamp((pr - 15) / 55)); col.setXYZ(i, A.tmp.r, A.tmp.g, A.tmp.b); }
+      col.needsUpdate = true; }
+    const see = st.vision ?? 1, think = st.think ?? 1; for (const e of A.eyes) e.material.color.setScalar(0.25 + 0.7 * see);
+    A.brain.material.uniforms.uColor.value.copy(A.brainColor[1]).lerp(A.brainColor[0], clamp(Math.min(see * 1.5, think)));
+    const hm = st.heartMod || 0; A.heartMod.opacity = hm; A.heartShell.material.uniforms.uFade.value = hm; A.heartShell.scale.setScalar(hb * (1 + 0.04 * hm));
+    A.sensors.forEach((b, i) => b.scale.setScalar(1 + 0.35 * hm * Math.max(0, Math.sin(st.t * 9 - i))));
     A.arrow.setLength(0.07 + 0.22 * clamp(st.load / 10), 0.06, 0.04);
-    A.modShell.uniforms.uFade.value = st.mod; A.modLine.opacity = 0.85 * st.mod; A.modSolid.opacity = st.mod; A.dia2.material.opacity = 0.5 * st.mod; modG.visible = st.mod > 0.01 && A.layers.mod.userData.on !== false;
+    // the later chapters
+    const X = st.x || {}, M = X.mods || {}, spineAxis = A.axis === 'spine', sag = (X.sag || 0) * (1 - 0.8 * (M.web || 0)), pl = (X.pool || 0) * (1 - 0.85 * (M.vascular || 0)), press = X.press || 0;
+    for (const o of A.organs) { o.m.position.set(o.c[0], o.c[1] - (spineAxis ? 0 : 0.034 * sag), o.c[2] + (spineAxis ? 0.05 * sag : 0)); o.m.scale.set(1 + 0.12 * sag, spineAxis ? 1 : 1 - 0.3 * sag, spineAxis ? 1 - 0.22 * sag : 1 + 0.1 * sag); }
+    const sp = A.slingGeo.attributes.position; let n = 0;
+    for (const o of A.organs) for (const a of o.anchors) for (let k = 0; k < 3; k++) { const q = A.slingSeed; sp.setXYZ(2 * n, q[6 * n], q[6 * n + 1], q[6 * n + 2]); sp.setXYZ(2 * n + 1, o.m.position.x + q[6 * n + 3], o.m.position.y, o.m.position.z + q[6 * n + 5]); n++; }
+    sp.needsUpdate = true; A.net.position.copy(A.organs[4].m.position); A.net.scale.copy(A.organs[4].m.scale);
+    A.mm.web.opacity = 0.9 * (M.web || 0); A.mm.vascular.opacity = M.vascular || 0; A.mm.bone.opacity = M.bone || 0; A.mm.metabolic.uniforms.uFade.value = M.metabolic || 0; A.mm.neural.opacity = 0.9 * (M.neural || 0); A.mm.neuralSolid.opacity = M.neural || 0;
+    for (const m of [A.slings, A.net]) m.visible = (M.web || 0) > 0.01; for (const t of A.sleeves) t.visible = (M.vascular || 0) > 0.01; A.cradle.visible = (M.neural || 0) > 0.01;
+    A.contact.material.opacity = 0.55 * press * (1 - 0.7 * (M.web || 0));
+    if (pool.visible) { const pp = A.poolPts.geometry.attributes.position, pc = A.poolPts.geometry.attributes.color, leak = (X.leak || 0) * (1 - (M.vascular || 0));
+      A.poolSeed.forEach(([x, y, z, r, hd], i) => { const w = pl * (0.35 + 0.65 * r), yy = spineAxis ? y : y + (-0.012 - hd * 0.92 - y) * w, zz = spineAxis ? z + (0.66 - z) * w * 0.7 : z, low = spineAxis ? zz > 0.38 : yy < -0.07;
+        pp.setXYZ(i, x * (1 + 0.15 * w), yy, zz + 0.004 * Math.sin(st.t * 2 + r * 20)); (low && r < leak) ? pc.setXYZ(i, 1.0, 0.25, 0.2) : pc.setXYZ(i, 0.62 - 0.25 * w, 0.1, 0.16 + 0.12 * w); });
+      pp.needsUpdate = true; pc.needsUpdate = true; }
+    const hot = press * (1 - 0.8 * (M.bone || 0)); A.discM.color.setRGB(0.62 + 0.38 * hot, 0.69 - 0.4 * hot, 0.74 - 0.5 * hot); for (const d of A.discs) d.scale.y = 1 - 0.45 * hot;
+    A.modShell.uniforms.uFade.value = st.mod; A.modLine.opacity = 0.85 * st.mod; A.modSolid.opacity = st.mod; A.dia2.material.opacity = 0.5 * st.mod; modG.visible = st.mod > 0.01 && A.layers.mod.userData.on !== false; A.heartShell.visible = hm > 0.01 && A.layers.mod.userData.on !== false;
   };
   A.show = (name, on) => { A.layers[name].userData.on = on; A.layers[name].visible = on; };
+  A.focus = names => { for (const n of ['bone', 'lung', 'heart', 'head', 'organs', 'pool', 'flow', 'mod']) A.show(n, names.includes(n)); };     // which optional layers a chapter starts with
   return A;
 }

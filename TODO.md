@@ -203,11 +203,10 @@ days stays the open delta FD-S2), manoeuvring (`lab/studies/fortress-manoeuvre`)
 **E — the experience** (owner continuation mandate 2026-12-02 11:24Z: the Human limits page is a research prototype; build an
 immersive, guided, cinematic experience on the same models. Principle: Experience → Understand → Engineer → Repeat → Improve.
 Two layers on one model: an **experience layer** for visitors and an **engineering layer** for inspection; both inside WOS.)
-- [ ] **FX-E0 Vertical slice (first).** One complete loop, polished: enter a real Wayfarer burn station in first person (3D
-      couch, hands, restraints, instruments, lighting), start a burn, feel the load through the sensory layer, reach one biological
-      limit, cut into the 3D anatomy, hear Laisa Tawake explain it, meet the Burnmod as a discovery, see it integrated, fly again,
-      compare, and watch the envelope update. Chosen limit: the lung under chest load and the Breath Mod (first in canon history,
-      the only fitted channel, the clearest picture). Establishes the reusable patterns below.
+- [ ] **FX-E0 Vertical slice, remaining polish.** The loop exists and is live as The Burn (`engineering/burn/`, chapter 1: the lung
+      and the Breath Mod): couch station, sensory layer, limit, 3D anatomy, discovery, fit, second run, comparison with the envelope.
+      Open: the station is generated geometry, not the Wayfarer interior assets; the sound has not been reviewed by ear (the cloud
+      container has no audio); a recorded voice instead of the browser's speech; a human review on a real phone and desktop.
 - [ ] **FX-E2 First-person burn station.** three.js scene from the Wayfarer interior assets or a generated couch bay; the
       acceleration vector, the body's orientation and the ship's response visible; engine sound only as structure-borne sound
       (no sound through vacuum), vibration, no arbitrary camera motion.
@@ -218,8 +217,11 @@ Two layers on one model: an **experience layer** for visitors and an **engineeri
 - [ ] **FX-E6 Medical instrumentation.** Living instruments instead of number tiles (pulse trace tied to the audible beat,
       breathing, pressure at heart and eye, perfusion, saturation, workloads, capability, fatigue). Physical measurements and
       model indices labelled apart; the trace is synthetic and says so.
-- [ ] **FX-E7 Burn Cascade.** The guided sequence across all seven Burnmods in the order the model and the canon history give;
-      where failure order and discovery order differ, say so. Laisa Tawake as guide, short lines, optional voice. No text walls.
+- [ ] **FX-E7 Burn Cascade, remainder.** All seven chapters are built as data in `web/engineering/burn.js` (`CH`) with their
+      pictures in `anatomy.js`: Breath (6 G lying), Burn Heart (4.5 G sitting, sight), Vascular Flow (6 G lying), the Web (8 G lying),
+      Bone (4.5 G sitting), Deep Blood (12 G sitting, measured by time awake), Neural Cradle (10 G sitting, sight). Open: say where
+      the failure order differs from the canon discovery order (one line per chapter), place the abdominal organs under the lower
+      ribs, give the blood cloud a clearer settled/leaked contrast, and a closing page that shows all seven on one body.
 - [ ] **FX-E8 Envelope 2.0.** The signature chart: natural, natural with today's equipment, single Burnmods, partial, full and
       degraded stacks, postures, duty cycles, repeated exposure, recovery, uncertainty bands; operational, consciousness, injury
       and survival boundaries; measured points drawn by outcome with inspectable sources; each Burnmod's own gain against the

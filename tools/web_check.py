@@ -1501,10 +1501,29 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                     page.js("document.querySelector('#a-views button[value=side]').click()"); time.sleep(2)
                     page.js("window.__burn.toDiscovery(); window.__burn.fit()"); time.sleep(3); page.screenshot(out / 'burn_4_breath_mod.png')
                     page.js("window.__burn.startRun(true)"); time.sleep(2); page.js("window.__burn.skip()"); time.sleep(1); page.screenshot(out / 'burn_5_compare.png')
-                    st = page.js("(() => { const r = window.__burn.ui.results; return {natural_s: r.natural && r.natural.t, natural_why: r.natural && r.natural.why, "
-                                 "breath_s: r.breath && r.breath.t, breath_why: r.breath && r.breath.why, overflow: document.documentElement.scrollWidth > innerWidth}; })()")
+                    st = page.js("(() => { const r = window.__burn.ui.results; return {natural_s: r.first && r.first.t, natural_why: r.first && r.first.why, "
+                                 "breath_s: r.second && r.second.t, breath_why: r.second && r.second.why, overflow: document.documentElement.scrollWidth > innerWidth}; })()")
                     record_check('the burn: a natural human stops on breathing, the Breath Mod moves the limit to another system, no horizontal overflow',
                                  bool(st) and st['natural_why'] == 'breath' and st['breath_why'] != 'breath' and st['breath_s'] > 3 * st['natural_s'] and not st['overflow'], **(st or {}))
+                    # chapter 2: sitting up at 4.5 G sight closes within seconds while the crew member stays conscious; the Burn Heart keeps it
+                    page.js("window.__burn.chapter('heart'); window.__burn.startRun(false)"); time.sleep(1); page.js("window.__burn.skip()"); time.sleep(1)
+                    page.js("window.__burn.toAnatomy(); window.__burn.ui.anat.goal = 4.5"); time.sleep(5); page.screenshot(out / 'burn_6_heart_column.png')
+                    page.js("window.__burn.toDiscovery(); window.__burn.fit()"); time.sleep(3); page.screenshot(out / 'burn_7_burn_heart.png')
+                    page.js("window.__burn.startRun(true)"); time.sleep(2); page.js("window.__burn.skip()"); time.sleep(1); page.screenshot(out / 'burn_8_heart_compare.png')
+                    h2 = page.js("(() => { const r = window.__burn.ui.results; return {first_s: r.first && r.first.t, first_vision: r.first && r.first.vision, second_s: r.second && r.second.t, "
+                                 "second_vision: r.second && r.second.vision, second_why: r.second && r.second.why, overflow: document.documentElement.scrollWidth > innerWidth}; })()")
+                    record_check('the burn, chapter 2: sitting up at 4.5 G sight closes within seconds, the Burn Heart keeps it, no horizontal overflow',
+                                 bool(h2) and h2['first_s'] < 30 and h2['first_vision'] < 0.5 and h2['second_vision'] > 0.9 and h2['second_s'] > 5 * h2['first_s'] and not h2['overflow'], **(h2 or {}))
+                    # chapters 3 to 7: the run before each Burnmod stops on the limit that Burnmod then moves (3 to 5 by their own body system)
+                    for ch, shot, own, gain in (('vascular', 'burn_9_vascular.png', True, 1.3), ('web', 'burn_10_web.png', True, 1.3), ('bone', 'burn_11_bone.png', True, 1.3),
+                                                ('metabolic', 'burn_12_deep_blood.png', False, 2.5), ('neural', 'burn_13_cradle.png', False, 5)):
+                        page.js(f"window.__burn.chapter('{ch}'); window.__burn.startRun(false)"); time.sleep(1); page.js("window.__burn.skip()"); time.sleep(1)
+                        page.js("window.__burn.toAnatomy(); window.__burn.toDiscovery(); window.__burn.fit()"); time.sleep(3); page.screenshot(out / shot)
+                        page.js("window.__burn.startRun(true)"); time.sleep(1); page.js("window.__burn.skip()"); time.sleep(1)
+                        hc = page.js("(() => { const r = window.__burn.ui.results; return {first_s: r.first && r.first.t, first_why: r.first && r.first.why, second_s: r.second && r.second.t, "
+                                     "second_why: r.second && r.second.why, overflow: document.documentElement.scrollWidth > innerWidth}; })()")
+                        record_check(f'the burn, chapter {ch}: the Burnmod moves the limit of the run before it, no horizontal overflow',
+                                     bool(hc) and (not own or (hc['first_why'] == ch and hc['second_why'] != ch)) and hc['second_s'] > gain * hc['first_s'] and not hc['overflow'], **(hc or {}))
                 else:
                     record_check('the burn: the 3D chapter starts', False)
             # Engineering · Fusion engine, on the phone: the page ledger reproduces the study's check points

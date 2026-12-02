@@ -46,3 +46,5 @@
 
 .burn .b-anat .lever { display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; align-items: center; font-size: 13px; } .burn .b-anat .lever input { width: 100%; }
 .burn #a-views { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; } .burn #a-views button { min-height: 32px; padding: 4px 10px; font-size: 13px; }
+
+.burn #b-chap { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; margin: 0 0 8px; } .burn #b-chap button { min-height: 30px; padding: 3px 12px; font-size: 13px; } .burn #b-chap button[aria-pressed="true"] { border-color: var(--accent); color: var(--ink-strong); }

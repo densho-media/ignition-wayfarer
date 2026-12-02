@@ -23,10 +23,11 @@ def build(d, out_dir, revision, built, page):
     out_dir.mkdir(parents=True, exist_ok=True)
     M, H = d['mods']['breath'], d['headline']
     layers = ''.join(f'<label><input type="checkbox" value="{k}" checked> {l}</label>' for k, l in
-                     (('skin', 'Body'), ('bone', 'Ribs and spine'), ('lung', 'Lungs'), ('heart', 'Heart'), ('flow', 'Air and blood'), ('mod', 'Breath Mod')))
-    body = f'''<header><p class="eyebrow">Project FORTRESS · the Burn Cascade · chapter 1 of 7</p><h1>The Burn: the first thing that fails is your breathing</h1>
-<p class="lead">Lie on a Wayfarer burn couch, take a hard burn as an unmodified human, find the limit, look inside your own chest, and fly it again with the first Burnmod.</p></header>
+                     (('skin', 'Body'), ('bone', 'Ribs and spine'), ('lung', 'Lungs'), ('heart', 'Heart'), ('head', 'Head and neck'), ('organs', 'Organs'), ('pool', 'Blood'), ('flow', 'Air and blood'), ('mod', 'Burnmod')))
+    body = f'''<header><p class="eyebrow">Project FORTRESS · the Burn Cascade</p><h1>The Burn</h1>
+<p class="lead">Lie on a Wayfarer burn couch, take a hard burn in the body you have, find the limit, look inside yourself, and fly it again with a Burnmod. Seven chapters, each fitted on top of the last: breathing, the heart, the vessels, the organs, the skeleton, the oxygen in the brain, and the eyes.</p></header>
 <section class="burn" id="burn" data-stage="intro" data-view="station">
+  <p id="b-chap" aria-label="Chapters"><span id="b-chapter" class="meta"></span></p>
   <ol id="b-steps" aria-label="Chapter steps"><li>Experience</li><li>Understand</li><li>Engineer</li><li>Repeat</li><li>Improve</li></ol>
   <div class="b-main">
     <div class="b-stage" id="b-stage"><canvas id="b-gl" aria-label="First-person view from a burn couch, or the chest in 3D"></canvas><div id="b-veil" aria-hidden="true"></div>
@@ -36,12 +37,12 @@ def build(d, out_dir, revision, built, page):
       <div class="b-guide"><div class="b-who" aria-hidden="true">LT</div><div><p class="eyebrow">Dr. Laisa Tawake · ship's physician</p><p id="b-line" aria-live="polite">Loading the burn deck.</p><p id="b-actions"></p></div></div>
       <ul id="b-fx" aria-label="What you are feeling, and why"></ul>
       <div class="b-anat">
-        <div class="lever"><label for="a-load">Load on the chest <output id="a-load-o">1.0 G</output></label><input type="range" id="a-load" min="1" max="10" step="0.1" value="1"></div>
-        <dl><div><dt>Blood oxygen {cls("ESTIMATE")}</dt><dd id="a-sat"></dd></div><div><dt>Lung closed</dt><dd id="a-closed"></dd></div><div><dt>Breaths</dt><dd id="a-rr"></dd></div></dl>
-        <p id="a-views" aria-label="Views"><button class="secondary" value="side">Side</button> <button class="secondary" value="above">Above</button> <button class="secondary" value="slice">Slice</button> <button class="secondary" value="front">From the feet</button></p>
+        <div class="lever"><label for="a-load"><span id="a-lever">Load on the chest</span> <output id="a-load-o">1.0 G</output></label><input type="range" id="a-load" min="1" max="10" step="0.1" value="1"></div>
+        <dl id="a-dl"></dl>
+        <p id="a-views" aria-label="Views"><button class="secondary" value="side">Side</button> <button class="secondary" value="head">Head</button> <button class="secondary" value="belly">Belly</button> <button class="secondary" value="spine">Back</button> <button class="secondary" value="above">Above</button> <button class="secondary" value="slice">Slice</button> <button class="secondary" value="front">From the feet</button></p>
         <div class="lever two"><label for="a-cut">Slice</label><input type="range" id="a-cut" min="0" max="1" step="0.01" value="0"><label for="a-explode">Pull apart</label><input type="range" id="a-explode" min="0" max="1" step="0.01" value="0"></div>
         <p id="a-layers">{layers}</p>
-        <p class="meta">Drag to turn the body. Blue: air. Bright red: blood that met air. Dark: blood that passed closed lung.</p></div>
+        <p class="meta" id="a-hint"></p></div>
     </div>
   </div>
   <div id="b-cards"></div>
