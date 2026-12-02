@@ -212,7 +212,8 @@ def main(path, ref=None, bodies=None, deck_shift=0.0, bodies_ref=None):
     d, b, hs = build(path, ref, bodies, deck_shift, bodies_ref); b.attach(hs[0]['cfg']['bodies'])
     if bodies:
         sn = hs[0]['cfg']['snapshot']; st = dict(wb.stamp(None), wsi_sha=sn['wsi_sha'], wsi_config_id=sn['wsi_config_id'], wsi_sources=None,
-                                                 body_snapshot=sn['body_snapshot'], body_snapshot_commit=(wb.resolve(bodies_ref) if bodies_ref else None), interface=wb.BODY_SCHEMA, deck_shift=deck_shift)
+                                                 body_snapshot=sn['body_snapshot'], body_snapshot_commit=(wb.resolve(bodies_ref) if bodies_ref else None), interface=wb.BODY_SCHEMA, deck_shift=deck_shift,
+                                                 frame=sn.get('frame'), production_spec_sha=sn.get('production_spec_sha'), production_pin=sn.get('production_pin'))
     else:
         st = wb.stamp(ref)
     V, env, u = verify(b, hs, d)

@@ -115,6 +115,9 @@ def load_body_snapshot(path, ref=None):
     S = json.loads(raw)
     if S.get('schema') != BODY_SCHEMA:
         raise InterfaceError(f'{path}: schema {S.get("schema")!r}, expected {BODY_SCHEMA}')
+    if S.get('frame') != 'wsi-research' or not S.get('production_spec_sha'):
+        raise InterfaceError(f"{path}: frame {S.get('frame')!r} / production_spec_sha {S.get('production_spec_sha')!r}: "
+                             "psa-input/1 requires frame 'wsi-research' and the production spec blob sha (agreed with WSI 2026-12-02)")
     for k in ('config_id', 'source_sha', 'thrust_N', 'farm_x', 'brow_x', 'states'):
         if k not in S:
             raise InterfaceError(f'{path}: missing {k}')
@@ -129,7 +132,8 @@ def load_body_snapshot(path, ref=None):
             bodies.append(q)
         cfg = dict(name=S['config_id'], id=f"{S['config_id']} (WSI {S['source_sha'][:7]})", bodies=bodies, parts=bodies, thrust=S['thrust_N'],
                    farm=tuple(S['farm_x']), brow=tuple(S['brow_x']), left=st['left'], ship_length_m=S.get('ship_length_m'),
-                   snapshot=dict(wsi_sha=S['source_sha'], wsi_config_id=S['config_id'], body_snapshot=str(path), read_from=ref, deck_shift_m=S.get('deck_shift_m')))
+                   snapshot=dict(wsi_sha=S['source_sha'], wsi_config_id=S['config_id'], body_snapshot=str(path), read_from=ref, deck_shift_m=S.get('deck_shift_m'), frame=S['frame'],
+                                     production_spec_sha=S['production_spec_sha'], production_pin=S.get('production_pin')))
         M = sum(b['m'] for b in bodies); hs.append(dict(left=st['left'], M_kg=M, a=S['thrust_N']/M, cfg=cfg))
     # frame check: rotor bodies hang on a ring key, so their centre must sit on that ring station of the structure PSA analyses
     # (a body in another frame, e.g. the centred production frame, would be silently moved by the FE attach)
