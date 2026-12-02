@@ -1,0 +1,13 @@
+{"config": "WSI-1.0 (WSI10K_it0 structure)", "wsi_sha": "e7871cd3f9d49218a2760587c45139d9e8e13261",
+ "body_snapshot": "results/p3_handoff/psa_input_WSI10K_e7871cd.json (exported by PSA from WSI final.configure run unmodified in a detached worktree)",
+ "mass_reconciliation": {"bodies_t": 12548.48, "psa_owned_nonFE_t": 47.23, "non_psa_bodies_t": 12501.25, "wsi_departure_minus_structure_line_t": 12501.54, "ok": true},
+ "reproduction": {"lambda_min": 2.066, "f1_departure_Hz": 0.098, "structure_t": 1335.0, "wsi_reported": {"lambda": 2.07, "structure_t": 1337.6},
+                  "note": "fittings 92.6 t vs 95.2 t: joint envelope recomputed on the snapshot states"},
+ "mass_placement_defect": {
+   "finding": "WSI extra_bodies() give 'PSA rotating ring structure A/B' (12.39 t each, kind rotor) the centre (0,0,0); the FE (and the hardware) places them at the rings, about X 97.3 and 103.3. Any WSI mass property that uses the body centre puts 24.8 t about 100 m too far aft.",
+   "effect_cg_m": {"departure": 0.19, "half": 0.30, "dry": 0.64}, "direction": "true CG is forward (+X) of the body-centre value",
+   "minor": "line bodies operating_inventory, workshop_spares_cargo, power_computers_steering_comms ~1 m and HOT fin manifolds (3 x 6 t) 9.7 m between body centre and FE slice placement: < 0.03 m CG in total",
+   "action": "WSI: set c (and I about c) of the ring-structure bodies at their ring stations and republish; PSA verification then passes (rule CG 0.10 m)"},
+ "deck_shift": "0.65 m adopted as a PSA Build3 option (deck_shift), no longer a runtime patch",
+ "material": "ALLI2195 adopted into PSA phase3/matlib3.py with WSI's values",
+ "observation": "Brow steady axial deflection 412 mm at departure on WSI-1.0 (lead 189 mm): Brow/farm interface stiffness to check"}

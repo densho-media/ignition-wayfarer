@@ -44,6 +44,8 @@ def wrap(a):
 class Build3(mdl.Build):
     def __init__(self, concept, cfg, deck='A', rotor='hub', deck_depth=None, slice_m=4.0, **kw):
         self.deck_kind = deck; self.slice_m = slice_m; self.deck_depth = deck_depth; self.guide_ring = kw.pop('guide_ring', False)
+        # deck_shift: TD-D aft layer moved forward of the K-RING sweep end (WSI-1.0 member check: 0.65 m clears the 0.47 m chords)
+        self.deck_shift = float(kw.pop('deck_shift', 0.0)); self.k_ring = (K_RING[0], K_RING[1]+self.deck_shift, K_RING[2])
         self.farm = cfg['farm']; self.brow = cfg['brow']
         cfg = dict(cfg); cfg['parts'] = cfg['bodies']
         if deck == 'F':
@@ -78,7 +80,7 @@ class Build3(mdl.Build):
         for i in range(4):
             self.add(self.noz[i], self.noz[(i+1) % 4], 'pickup')
         # deck planes (TD-A: aft layer at the keep-out end, forward layer on the skirt plane)
-        self.x_skirt = self.farm[0]; self.x_deck_aft = K_RING[1]+0.05
+        self.x_skirt = self.farm[0]; self.x_deck_aft = self.k_ring[1]+0.05
         self.x_guide = self.farm[1]
         sx = [x for x in xs if mdl.X_SPINE0 <= x <= X_CAGE_END] + list(RING_X) + [0.5*(RING_X[0]+RING_X[1]), self.x_deck_aft, self.x_skirt, 118.5]
         sx = sorted(set(round(v, 4) for v in sx)); self.spine = {}
@@ -142,7 +144,7 @@ class Build3(mdl.Build):
         else:
             for a in sect:
                 ci, co = self.chord[a]
-                xa = [X_CAGE_END, 0.5*(K_RING[0]+K_RING[1])]
+                xa = [X_CAGE_END, 0.5*(self.k_ring[0]+self.k_ring[1])]
                 na = [m.node(self.p(x, R_HOOP_IN, a)) for x in xa]; nb = [m.node(self.p(x, R_HOOP_OUT, a)) for x in xa]
                 for i in range(2):
                     self.add(na[i], nb[i], 'collar')
@@ -346,7 +348,7 @@ class Build3(mdl.Build):
             a, b = self.m.X[e['a']], self.m.X[e['b']]
             for t in np.linspace(0, 1, 11):
                 q = a+(b-a)*t; r = math.hypot(q[1], q[2])
-                if K_RING[0]+0.01 < q[0] < K_RING[1]-0.01 and R_SPINE+0.05 < r < K_RING[2]:
+                if self.k_ring[0]+0.01 < q[0] < self.k_ring[1]-0.01 and R_SPINE+0.05 < r < self.k_ring[2]:
                     bad.append((md['group'], round(float(q[0]), 2), round(r, 2))); break
         return bad
 
@@ -542,7 +544,7 @@ class Build3(mdl.Build):
                     # (with its m L^2/12 term) divided by n double-counted the length spread the node positions already give (+45 %
                     # vessel Iyy, +1.4 % whole ship at end of burn)
                     import c11
-                    Js = c11.cyl_I(f*b['m']/n, b['a'], ch['L']/n, shell=True)
+                    Js = np.diag(c11.cyl_I(f*b['m']/n, b['a'], ch['L']/n, shell=True))
                     for nd in ch['nodes']:
                         self._put(nd, f*b['m']/n, Js, slice_L=0.0)
                 else:

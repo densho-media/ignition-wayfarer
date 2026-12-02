@@ -35,17 +35,20 @@ import c11  # noqa: E402
 import closure3 as c3  # noqa: E402
 import model3 as m3  # noqa: E402
 import wsi_bodies as wb  # noqa: E402
+import matlib3  # noqa: E402,F401  (registers PSA-adopted materials)
 
 OUT = H.parent / 'results' / 'p3_handoff'; OUT.mkdir(parents=True, exist_ok=True)
 ZONES = [('drive/aft thrust', -150, -110), ('cage aft', -110, -40), ('cage mid', -40, 40), ('cage fwd', 40, 94), ('farm', 94, 190), ('Brow', 190, 200)]
 
 
-def build(path, ref):
-    d = json.loads(Path(path).read_text()); hs = wb.history(3, ref=ref)
+def build(path, ref, bodies=None, deck_shift=0.0):
+    d = json.loads(Path(path).read_text())
+    hs = wb.load_body_snapshot(bodies) if bodies else wb.history(3, ref=ref)
+    d['deck_shift'] = deck_shift
     for s in hs:
         s['cfg'].setdefault('parts', s['cfg']['bodies'])
     c3.THRUST_AT = d.get('thrust_at', 'noz')
-    b = m3.Build3(d['concept'], hs[0]['cfg'], deck=d['deck'], rotor=d['rotor'], guide_ring=d['guide_ring'], mats=d['mats'])
+    b = m3.Build3(d['concept'], hs[0]['cfg'], deck=d['deck'], rotor=d['rotor'], guide_ring=d['guide_ring'], mats=d['mats'], deck_shift=deck_shift)
     for g, s in d['sections'].items():
         if g in b.sec:
             b.sec[g].update(s)
@@ -205,8 +208,13 @@ def constraints(d):
     ]
 
 
-def main(path, ref=None):
-    st = wb.stamp(ref); d, b, hs = build(path, ref); b.attach(hs[0]['cfg']['bodies'])
+def main(path, ref=None, bodies=None, deck_shift=0.0):
+    d, b, hs = build(path, ref, bodies, deck_shift); b.attach(hs[0]['cfg']['bodies'])
+    if bodies:
+        sn = hs[0]['cfg']['snapshot']; st = dict(wb.stamp(None), wsi_sha=sn['wsi_sha'], wsi_config_id=sn['wsi_config_id'], wsi_sources=None,
+                                                 body_snapshot=sn['body_snapshot'], interface=wb.BODY_SCHEMA, deck_shift=deck_shift)
+    else:
+        st = wb.stamp(ref)
     V, env, u = verify(b, hs, d)
     sm, by = b.structure_mass(); jt, _ = an.joints(b, env)
     band = {}
@@ -234,5 +242,7 @@ def main(path, ref=None):
 
 
 if __name__ == '__main__':
-    p = argparse.ArgumentParser(); p.add_argument('closure'); p.add_argument('--wsi', default=None); a = p.parse_args()
-    main(a.closure, a.wsi)
+    p = argparse.ArgumentParser(); p.add_argument('closure'); p.add_argument('--wsi', default=None)
+    p.add_argument('--bodies', default=None, help='psa-input/1 body snapshot (WSI-placed bodies) instead of PSA placement')
+    p.add_argument('--deck-shift', type=float, default=0.0); a = p.parse_args()
+    main(a.closure, a.wsi, a.bodies, a.deck_shift)

@@ -28,6 +28,10 @@ WSI_PIN = '2bc640a12e68c57c0bb3964099e191f78e1560ef'
 REQUIRED = ('id', 'dimensions', 'propellant', 'tanks', 'equipment', 'mounts', 'mission', 'mass')
 VESSEL_KEYS = ('id', 'x', 'R', 'az', 'a', 'loaded_t', 'fill', 'species')
 MASS_TOL_T = 0.5
+PLACED_CATS = ('NEW', 'REPLACEMENT', 'HISTORICAL (moved)', 'PAYLOAD')       # rows PSA places with c11.ROWS (WSI-0.1 schema)
+OTHER_CATS = ('HISTORICAL', 'STRUCTURE (provisional)', 'TANKAGE', 'PROPELLANT', 'CARRIED')   # production parts, structure, tanks
+WSI_BRANCH = 'origin/claude/cloud/wayfarer-systems-integration'   # kept only to recognise legacy in-memory injection (see wsi())
+BODY_SCHEMA = 'psa-input/1'
 _W = {}
 
 
@@ -53,26 +57,113 @@ def validate(W, CP, sha):
     for v in W['tanks'].get('vessels', []):
         if any(k not in v for k in VESSEL_KEYS):
             raise InterfaceError(f'WSI {sha[:7]}: vessel {v.get("id")} lacks {[k for k in VESSEL_KEYS if k not in v]}')
-    unknown = sorted({r['item'] for r in CP['ledger']['rows'] if r['cat'] in ('NEW', 'REPLACEMENT', 'HISTORICAL (moved)') and r['t'] > 0
-                      and r['item'] not in c11.ROWS})
+    rows = [r for r in CP['ledger']['rows'] if r['t'] > 0]
+    cats = sorted({r['cat'] for r in rows} - set(PLACED_CATS) - set(OTHER_CATS))
+    if cats:
+        raise InterfaceError(f'WSI {sha[:7]}: ledger categories {cats} have no PSA placement path (WSI places them: publish a psa-input body snapshot)')
+    unknown = sorted({r['item'] for r in rows if r['cat'] in PLACED_CATS and r['cat'] != 'PAYLOAD' and r['item'] not in c11.ROWS})
     if unknown:
-        raise InterfaceError(f'WSI {sha[:7]}: ledger rows with no PSA placement rule {unknown} (WSI placement owns them; send mount data)')
+        raise InterfaceError(f'WSI {sha[:7]}: ledger rows with no PSA placement rule {unknown} (WSI placement owns them; publish a psa-input body snapshot)')
+    eq = {i['id'] for i in W['equipment']}
+    for r in rows:
+        rule = c11.ROWS.get(r['item'], {})
+        missing = [x for x in rule.get('sid', ()) if x not in eq]
+        if missing:
+            raise InterfaceError(f'WSI {sha[:7]}: row {r["item"][:40]!r} refers to equipment {missing} absent from this snapshot '
+                                 '(renamed or re-placed by WSI: publish a psa-input body snapshot)')
     if 'STRUCTURE (provisional)' not in W['mass']['by_category_t']:
         raise InterfaceError(f'WSI {sha[:7]}: mass ledger has no provisional structure line to replace')
 
 
 def wsi(ref=None):
+    if ref is None and WSI_BRANCH in _W:
+        # legacy WSI loop injection (final.py inject(): an uncommitted iterate held in memory). Accepted, but labelled as such in every
+        # stamp; register_snapshot() is the supported way to run an iterate.
+        W, CP, tag = _W[WSI_BRANCH]; return W, CP, f'INJECTED:{tag}'
+    if ref in _W:
+        return _W[ref]
     sha = resolve(ref)
     if sha not in _W:
         get = lambda n: json.loads(subprocess.check_output(['git', 'show', f'{sha}:{WSI_DIR}/{n}'], cwd=c11.ROOT))
         W, CP = get('wsi_config.json'), get('wsi_cp1.json'); validate(W, CP, sha)
-        _W[sha] = (W, CP, sha)
+        _W[sha] = (W, CP, sha); check_mass(sha)
     return _W[sha]
+
+
+def register_snapshot(tag, W, CP):
+    """An uncommitted WSI iterate (the coupled loop) under an explicit tag: validated like a commit, stamped 'ITERATE:<tag>'."""
+    key = f'ITERATE:{tag}'; validate(W, CP, key); _W[key] = (W, CP, key); check_mass(key)
+    return key
+
+
+def check_mass(ref):
+    """The PSA body set must reproduce the snapshot's departure mass less its provisional structure line, or the snapshot is rejected."""
+    W, CP, sha = _W[ref]; want = W['mass']['departure_t']-W['mass']['by_category_t']['STRUCTURE (provisional)']
+    got = sum(b['m'] for b in config(1.0, True, ref)['bodies'])/1e3
+    if abs(got-want) > MASS_TOL_T:
+        _W.pop(ref, None)
+        raise InterfaceError(f'WSI {str(sha)[:16]}: PSA bodies {got:,.1f} t do not reproduce the snapshot {want:,.1f} t '
+                             f'(difference {got-want:+,.1f} t): rejected, not combined')
+
+
+def load_body_snapshot(path, ref=None):
+    """Preferred interface (proposed to WSI 2026-12-02): WSI publishes the placed rigid bodies per depletion state, schema psa-input/1:
+    {schema, config_id, source_sha (the WSI commit that generated it), thrust_N, farm_x, brow_x, ship_length_m,
+     states: [{left, bodies: [{name, m, c[3], I[3x3], kind, owner, cls, ...placement keys}]}]}.
+    Read from a commit (ref) when given, so the snapshot is immutable; PSA then needs no placement rules of its own."""
+    raw = (subprocess.check_output(['git', 'show', f'{resolve(ref)}:{path}'], cwd=c11.ROOT) if ref else Path(path).read_bytes())
+    S = json.loads(raw)
+    if S.get('schema') != BODY_SCHEMA:
+        raise InterfaceError(f'{path}: schema {S.get("schema")!r}, expected {BODY_SCHEMA}')
+    for k in ('config_id', 'source_sha', 'thrust_N', 'farm_x', 'brow_x', 'states'):
+        if k not in S:
+            raise InterfaceError(f'{path}: missing {k}')
+    hs = []
+    for st in S['states']:
+        bodies = []
+        for q in st['bodies']:
+            q = dict(q); q['c'] = np.array(q['c'], float); q['I'] = np.array(q['I'], float)
+            for k in ('x', 'az'):
+                if isinstance(q.get(k), list):
+                    q[k] = tuple(q[k])
+            bodies.append(q)
+        cfg = dict(name=S['config_id'], id=f"{S['config_id']} (WSI {S['source_sha'][:7]})", bodies=bodies, parts=bodies, thrust=S['thrust_N'],
+                   farm=tuple(S['farm_x']), brow=tuple(S['brow_x']), left=st['left'], ship_length_m=S.get('ship_length_m'),
+                   snapshot=dict(wsi_sha=S['source_sha'], wsi_config_id=S['config_id'], body_snapshot=str(path), read_from=ref))
+        M = sum(b['m'] for b in bodies); hs.append(dict(left=st['left'], M_kg=M, a=S['thrust_N']/M, cfg=cfg))
+    full = [h for h in hs if h['left'] == 1.0]
+    if not full:
+        raise InterfaceError(f'{path}: no departure state (left = 1.0)')
+    if 'departure_t' in S and 'structure_line_t' in S:
+        # bodies PSA does not own must reproduce the WSI ledger: departure minus its provisional structure line (PSA's non-FE
+        # structure such as casing and ring structure travels as PSA-owned bodies and belongs to that line)
+        m = sum(q['m'] for q in full[0]['cfg']['bodies'] if q.get('owner') != 'PSA')/1e3
+        want = S['departure_t'] - S['structure_line_t']
+        if abs(m - want) > MASS_TOL_T:
+            raise InterfaceError(f'{path}: non-PSA bodies {m:.1f} t vs WSI departure - structure line {want:.1f} t (tol {MASS_TOL_T} t)')
+    else:
+        raise InterfaceError(f'{path}: departure_t / structure_line_t missing; mass cannot be reconciled')
+    return hs
+
+
+def export_body_snapshot(hs, path, config_id, source_sha):
+    """Writer for WSI (its loop already holds the placed bodies): psa-input/1 file from a depletion history (list of dict(left, cfg))."""
+    def ser(q):
+        out = {}
+        for k, v in q.items():
+            out[k] = v.tolist() if isinstance(v, np.ndarray) else (list(v) if isinstance(v, tuple) else v)
+        return out
+    c0 = hs[0]['cfg']
+    S = dict(schema=BODY_SCHEMA, config_id=config_id, source_sha=source_sha, thrust_N=c0['thrust'], farm_x=list(c0['farm']), brow_x=list(c0['brow']),
+             ship_length_m=c0.get('ship_length_m'), states=[dict(left=s['left'], bodies=[ser(q) for q in s['cfg']['bodies']]) for s in hs])
+    Path(path).write_text(json.dumps(S, default=float))
+    return path
 
 
 def stamp(ref=None):
     """Exact provenance of a result: WSI snapshot (full sha, config id, sources) and the PSA code revision."""
     W, CP, sha = wsi(ref)
+    sha = str(sha)
     psa = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=c11.ROOT, text=True).strip()
     dirty = bool(subprocess.check_output(['git', 'status', '--porcelain', '--', 'work/primary-structural-architecture/phase3',
                                           'work/primary-structural-architecture/phase2'], cwd=c11.ROOT, text=True).strip())
@@ -146,7 +237,7 @@ def config(left=1.0, carried=True, ref=None):
         else:
             out.append(c11.body(row['item'], m, c, c11.cyl_I(m, rule['r'], L), k, 'ISSA', 'WSI', x=(x0, x1), r=rule['r']))
     out += vessels(W, left, carried)
-    return dict(name=W['id'], id=f'{W["id"]} (WSI {sha[:7]})', snapshot=dict(wsi_sha=sha, wsi_config_id=W['id']), bodies=out, thrust=W['mission']['thrust_N'], farm=farm, brow=brow, left=left,
+    return dict(name=W['id'], id=f'{W["id"]} (WSI {str(sha)[:16]})', snapshot=dict(wsi_sha=str(sha), wsi_config_id=W['id']), bodies=out, thrust=W['mission']['thrust_N'], farm=farm, brow=brow, left=left,
                 ship_length_m=W['dimensions']['ship_length_m'])
 
 
@@ -161,9 +252,6 @@ def history(n=3, carried=True, ref=None):
 if __name__ == '__main__':
     W, CP, sha = wsi(); cats = W['mass']['by_category_t']
     want = W['mass']['departure_t']-cats['STRUCTURE (provisional)']
-    got = config(1.0)
-    if abs(sum(b['m'] for b in got['bodies'])/1e3 - want) > MASS_TOL_T:
-        raise InterfaceError(f'WSI {sha[:7]}: bodies {sum(b["m"] for b in got["bodies"])/1e3:,.1f} t do not reproduce {want:,.1f} t')
     for left in (1.0, 0.0):
         c = config(left); M, cg, J = c11.totals(c['bodies'])
         print(f'WSI {sha} left {left}: {M/1e3:,.1f} t without structure (WSI departure less structure {want:,.1f}), CG x {cg[0]:.2f} '
