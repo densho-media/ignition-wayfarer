@@ -457,7 +457,7 @@ class Build3(mdl.Build):
                         nd = ch[min(range(n), key=lambda i: abs(xs[i]-(b['x0']+f*L)))]
                         for q in near:
                             self.connect(nd, q, K_SADDLE, 'saddle')
-                self.vchain[vid] = dict(nodes=ch, xs=xs, L=L)
+                self.vchain[vid] = dict(nodes=ch, xs=xs, L=L, aft=aft)
             elif k == 'rotor':
                 tag = b['ring']
                 if ('rotor', tag) in self.bnodes:
@@ -538,8 +538,13 @@ class Build3(mdl.Build):
                 if b['owner'] == 'tankage':
                     # TD-E: the credited wall share is carried by the tankwall members' own mass, not twice
                     f = 1.0-(self.tw_credit[b['vid']]['m_kg']/b['m'] if self.deck_kind == 'E' else 0.0)
+                    # III.0 audit 2026-12-02: each node carries its own slice's inertia about the slice centre; the whole-vessel tensor
+                    # (with its m L^2/12 term) divided by n double-counted the length spread the node positions already give (+45 %
+                    # vessel Iyy, +1.4 % whole ship at end of burn)
+                    import c11
+                    Js = c11.cyl_I(f*b['m']/n, b['a'], ch['L']/n, shell=True)
                     for nd in ch['nodes']:
-                        self._put(nd, f*b['m']/n, f*b['I']/n, slice_L=0.0)
+                        self._put(nd, f*b['m']/n, Js, slice_L=0.0)
                 else:
                     Lq = b.get('level_m', ch['L']); full = Lq/dx; rest = b['m']
                     for i, nd in enumerate(ch['nodes']):
@@ -548,8 +553,17 @@ class Build3(mdl.Build):
                             break
                         mi = b['m']*f*dx/max(Lq, 1e-9); rest -= mi
                         a = b['a']; Ii = np.diag([mi*a*a/2, mi*(a*a/4+(f*dx)**2/12), mi*(a*a/4+(f*dx)**2/12)])
-                        # slice centre offset inside a partly filled slice is carried by the lumped node (half-slice error, reported)
-                        self._put(nd, mi, Ii)
+                        if f < 1.0 and i == 0:
+                            # first slice partly filled: lever between node 0 and the vessel's aft end node (dx/2 aft)
+                            w = 1.0-f; self._put(ch['aft'], mi*w, Ii*w); self._put(nd, mi*(1-w), Ii*(1-w))
+                        elif f < 1.0:
+                            # III.0 audit 2026-12-02: a partly filled slice's liquid sits aft of the node (settled under thrust). Split it
+                            # between this node and the one aft by the lever rule so the column centroid is exact (was a half-slice CG
+                            # error, 0.18 m whole-ship at end of burn); the split adds the matching parallel-axis inertia correction.
+                            xc = -0.5*dx+0.5*f*dx; w = -xc/dx               # fraction to the aft node (node spacing dx)
+                            self._put(ch['nodes'][i-1], mi*w, Ii*w); self._put(nd, mi*(1-w), Ii*(1-w))
+                        else:
+                            self._put(nd, mi, Ii)
             elif k == 'rotor':
                 self._put(self.bnodes[('rotor', b['ring'])], b['m'], b['I'])
             elif k in ('unit', 'brow', 'drive'):

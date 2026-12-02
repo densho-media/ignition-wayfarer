@@ -20,18 +20,63 @@ H = Path(__file__).resolve().parent
 sys.path.insert(0, str(H)); sys.path.insert(0, str(H.parent / 'phase2'))
 import c11  # noqa: E402
 
-WSI_BRANCH = 'origin/claude/cloud/wayfarer-systems-integration'
 WSI_DIR = 'work/wayfarer-systems-integration/results'
+# Snapshot interface (owner 2026-12-02): PSA consumes immutable, versioned WSI snapshots. A snapshot is a commit (never a moving
+# branch head); its full sha and the config id are stamped into every result. The pin below is only the default; any WSI
+# configuration that passes validate() runs through the same interface (env PSA_WSI_REF or the ref argument).
+WSI_PIN = '2bc640a12e68c57c0bb3964099e191f78e1560ef'
+REQUIRED = ('id', 'dimensions', 'propellant', 'tanks', 'equipment', 'mounts', 'mission', 'mass')
+VESSEL_KEYS = ('id', 'x', 'R', 'az', 'a', 'loaded_t', 'fill', 'species')
+MASS_TOL_T = 0.5
 _W = {}
 
 
+class InterfaceError(ValueError):
+    """Incompatible or stale WSI interface data: rejected, never silently combined."""
+
+
+def resolve(ref=None):
+    import os
+    ref = ref or os.environ.get('PSA_WSI_REF') or WSI_PIN
+    try:
+        sha = subprocess.check_output(['git', 'rev-parse', '--verify', f'{ref}^{{commit}}'], cwd=c11.ROOT, text=True,
+                                      stderr=subprocess.DEVNULL).strip()
+    except subprocess.CalledProcessError:
+        raise InterfaceError(f'WSI snapshot {ref!r} not found (fetch the WSI branch first)')
+    return sha
+
+
+def validate(W, CP, sha):
+    miss = [k for k in REQUIRED if k not in W]
+    if miss:
+        raise InterfaceError(f'WSI {sha[:7]}: config lacks {miss}')
+    for v in W['tanks'].get('vessels', []):
+        if any(k not in v for k in VESSEL_KEYS):
+            raise InterfaceError(f'WSI {sha[:7]}: vessel {v.get("id")} lacks {[k for k in VESSEL_KEYS if k not in v]}')
+    unknown = sorted({r['item'] for r in CP['ledger']['rows'] if r['cat'] in ('NEW', 'REPLACEMENT', 'HISTORICAL (moved)') and r['t'] > 0
+                      and r['item'] not in c11.ROWS})
+    if unknown:
+        raise InterfaceError(f'WSI {sha[:7]}: ledger rows with no PSA placement rule {unknown} (WSI placement owns them; send mount data)')
+    if 'STRUCTURE (provisional)' not in W['mass']['by_category_t']:
+        raise InterfaceError(f'WSI {sha[:7]}: mass ledger has no provisional structure line to replace')
+
+
 def wsi(ref=None):
-    ref = ref or WSI_BRANCH
-    if ref not in _W:
-        get = lambda n: json.loads(subprocess.check_output(['git', 'show', f'{ref}:{WSI_DIR}/{n}'], cwd=c11.ROOT))
-        sha = subprocess.check_output(['git', 'rev-parse', '--short', ref], cwd=c11.ROOT, text=True).strip()
-        _W[ref] = (get('wsi_config.json'), get('wsi_cp1.json'), sha)
-    return _W[ref]
+    sha = resolve(ref)
+    if sha not in _W:
+        get = lambda n: json.loads(subprocess.check_output(['git', 'show', f'{sha}:{WSI_DIR}/{n}'], cwd=c11.ROOT))
+        W, CP = get('wsi_config.json'), get('wsi_cp1.json'); validate(W, CP, sha)
+        _W[sha] = (W, CP, sha)
+    return _W[sha]
+
+
+def stamp(ref=None):
+    """Exact provenance of a result: WSI snapshot (full sha, config id, sources) and the PSA code revision."""
+    W, CP, sha = wsi(ref)
+    psa = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=c11.ROOT, text=True).strip()
+    dirty = bool(subprocess.check_output(['git', 'status', '--porcelain', '--', 'work/primary-structural-architecture/phase3',
+                                          'work/primary-structural-architecture/phase2'], cwd=c11.ROOT, text=True).strip())
+    return dict(wsi_sha=sha, wsi_config_id=W['id'], wsi_sources=W.get('sources'), psa_code_sha=psa, psa_code_dirty=dirty)
 
 
 def vessels(W, left, carried=True):
@@ -101,7 +146,7 @@ def config(left=1.0, carried=True, ref=None):
         else:
             out.append(c11.body(row['item'], m, c, c11.cyl_I(m, rule['r'], L), k, 'ISSA', 'WSI', x=(x0, x1), r=rule['r']))
     out += vessels(W, left, carried)
-    return dict(name='WSI-0.1', id=f'{W["id"]} (WSI {sha})', bodies=out, thrust=W['mission']['thrust_N'], farm=farm, brow=brow, left=left,
+    return dict(name=W['id'], id=f'{W["id"]} (WSI {sha[:7]})', snapshot=dict(wsi_sha=sha, wsi_config_id=W['id']), bodies=out, thrust=W['mission']['thrust_N'], farm=farm, brow=brow, left=left,
                 ship_length_m=W['dimensions']['ship_length_m'])
 
 
@@ -116,6 +161,9 @@ def history(n=3, carried=True, ref=None):
 if __name__ == '__main__':
     W, CP, sha = wsi(); cats = W['mass']['by_category_t']
     want = W['mass']['departure_t']-cats['STRUCTURE (provisional)']
+    got = config(1.0)
+    if abs(sum(b['m'] for b in got['bodies'])/1e3 - want) > MASS_TOL_T:
+        raise InterfaceError(f'WSI {sha[:7]}: bodies {sum(b["m"] for b in got["bodies"])/1e3:,.1f} t do not reproduce {want:,.1f} t')
     for left in (1.0, 0.0):
         c = config(left); M, cg, J = c11.totals(c['bodies'])
         print(f'WSI {sha} left {left}: {M/1e3:,.1f} t without structure (WSI departure less structure {want:,.1f}), CG x {cg[0]:.2f} '

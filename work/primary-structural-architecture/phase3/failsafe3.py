@@ -145,6 +145,31 @@ def intact_util(b, hs):
     return out
 
 
+def reattach(b, off):
+    """Equipment and body islands left floating by the damage fail over to the nearest surviving structural node (their mounts
+    re-seat on the next frame, as in Phase II): a temporary stiff 6-dof spring per island, removed after the case."""
+    import scipy.sparse as sp
+    from scipy.sparse.csgraph import connected_components
+    n = len(b.m.X); a = [e['a'] for e in b.m.el if e['on']]; c = [e['b'] for e in b.m.el if e['on']]
+    G = sp.coo_matrix((np.ones(len(a)), (a, c)), shape=(n, n)); k, lab = connected_components(G, directed=False)
+    if k == 1:
+        return []
+    struct = {e[x] for e, md in zip(b.m.el, b.meta) if e['on'] and e['kind'] != 'spring' and md['fam'] not in ('iface', 'mount') for x in ('a', 'b')}
+    sizes = np.bincount(lab); main = int(np.argmax(sizes)); ends = {b.m.el[i][x] for i in off for x in ('a', 'b')}
+    X = np.array(b.m.X); mainS = np.array([q for q in struct if lab[q] == main]); added = []
+    for comp in range(k):
+        if comp == main:
+            continue
+        nodes = np.where(lab == comp)[0]
+        if not any(b.m.pm.get(int(q), 0.0) > 0 or int(q) in b.m.pi for q in nodes) and not (set(nodes) & set(b.m.follow)):
+            continue          # an empty island (a lost node with no mass) does not matter
+        cand = [q for q in nodes if q in ends] or list(nodes)
+        best = min(((np.linalg.norm(X[mainS]-X[q], axis=1).min(), q) for q in cand))[1]
+        tgt = int(mainS[np.argmin(np.linalg.norm(X[mainS]-X[best], axis=1))])
+        b.m.spring(int(best), tgt, [1.0e9]*6, group='failover'); b.meta.append(dict(fam='iface', group='failover')); added.append(len(b.m.el)-1)
+    return added
+
+
 def evaluate(b, off, hs, u0):
     """Damage `off`, then per state: lambda (static and follower), ultimate utilisation, the strength-limited thrust fraction, and
     the progressive chain at full thrust (factor 1.0, members newly above max(1, intact) removed one at a time, up to 6). The chain
@@ -153,6 +178,7 @@ def evaluate(b, off, hs, u0):
     for i in off:
         b.m.el[i]['on'] = False
     rec = dict(n_off=len(off), groups=sorted({b.meta[i]['group'] for i in off})[:12], states=[])
+    added = reattach(b, off); rec['failover_springs'] = len(added)
     try:
         for s in hs:
             b.attach(s['cfg']['bodies']); base = np.maximum(1.0, 1.02*u0[s['left']])
@@ -160,22 +186,25 @@ def evaluate(b, off, hs, u0):
             r, fs = an.solve(b)
             if not np.isfinite(r['u']).all() or np.abs(r['u']).max() > 50.0:
                 raise np.linalg.LinAlgError('mechanism')
-            uu = utils(b, fs, a3.LF); ua = utils(b, fs, 1.0)
+            nb = len(base); uu = utils(b, fs, a3.LF)[:nb]; ua = utils(b, fs, 1.0)[:nb]
             f_str = float(min(1.0, np.min(base/np.maximum(ua, 1e-9))))
-            chain, removed, mech = [], [], False
+            chain, removed, mech, extra = [], [], False, []
             for _ in range(6):
                 over = np.where(ua > base)[0]
                 if not len(over):
                     break
                 k = int(max(over, key=lambda i: ua[i]/base[i])); b.m.el[k]['on'] = False; removed.append(k); chain.append(b.meta[k]['group'])
+                extra += reattach(b, [k]); 
                 r2, f2 = an.solve(b)
                 if not np.isfinite(r2['u']).all() or np.abs(r2['u']).max() > 50.0:
                     mech = True; break
-                ua = utils(b, f2, 1.0)
+                ua = utils(b, f2, 1.0)[:nb]
             lam_res = lam if not removed else (0.0 if mech else lam_at(b, 0.0)[0])
             arrested = not mech and not len(np.where(ua > base)[0])
             for k in removed:
                 b.m.el[k]['on'] = True
+            for i in sorted(extra, reverse=True):
+                del b.m.el[i]; del b.meta[i]
             prim = [g for g in chain if g.split(':')[0] in ('rail', 'pickup', 'ring', 'cone', 'deck', 'keel', 'collar', 'spine', 'guide')]
             rec['states'].append(dict(left=s['left'], lam=lam, lam_static=ls, lam_follower=lf, u_ult=float(uu.max()), f_strength=f_str,
                                       chain=chain, primary_in_chain=prim, arrested=arrested, mechanism=mech, lam_residual=lam_res))
@@ -198,6 +227,8 @@ def evaluate(b, off, hs, u0):
         rec.update(lam_min=0.0, lam_residual_min=0.0, f_reduced=0.0, cls='CATASTROPHIC', note='no load path: '+type(ex).__name__)
     for i in off:
         b.m.el[i]['on'] = True
+    for i in sorted(added, reverse=True):
+        del b.m.el[i]; del b.meta[i]
     return rec
 
 

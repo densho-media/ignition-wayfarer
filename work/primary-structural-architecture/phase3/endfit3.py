@@ -24,17 +24,21 @@ def main(path, tag):
     d, b, hs = fs3.load(path, 3); b.attach(hs[0]['cfg']['bodies'])
     m0 = b.structure_mass()[0]/1e3
     groups = list(d['strength_failing'])
-    for g in groups:
-        b.sec[g]['rmax'] = RMAX_END
-    cs = an.cases(b, hs); env = a3.envelope3(b, cs)
-    for it in range(3):
-        rep = a3.size3(b, env)          # resizes every group to its cheapest passing section; keep the closure's stiffening elsewhere
-        for g, s in d['sections'].items():
-            if g in b.sec and g not in groups:
-                b.sec[g].update(s)
-        b.update_sections(); cs = an.cases(b, hs); env = a3.envelope3(b, cs)
-    u, _ = a3.utilisation(b, env)
-    fail = sorted({b.meta[i]['group'] for i in range(len(u)) if u[i] > 1.0})
+    for rnd in range(3):
+        for g in groups:
+            b.sec[g]['rmax'] = max(b.sec[g].get('rmax', 0.0), RMAX_END)
+        cs = an.cases(b, hs); env = a3.envelope3(b, cs)
+        for it in range(3):
+            a3.size3(b, env)          # cheapest passing section for every group; the closure's stiffening is restored elsewhere
+            for g, s in d['sections'].items():
+                if g in b.sec and g not in groups:
+                    b.sec[g].update(s)
+            b.update_sections(); cs = an.cases(b, hs); env = a3.envelope3(b, cs)
+        u, _ = a3.utilisation(b, env)
+        fail = sorted({b.meta[i]['group'] for i in range(len(u)) if u[i] > 1.0})
+        if not fail:
+            break
+        groups = sorted(set(groups) | set(fail))
     st = c3.sweep(b, hs, print); f1 = {}
     for s in hs:
         b.attach(s['cfg']['bodies']); f1[f"{s['left']:.1f}"] = c3.first_mode(b)[0]
