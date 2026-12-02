@@ -13,6 +13,8 @@ and PSA code revision. Review file:
   (members 1,192.5, fittings 88.6) after the III.0 mass-placement fix. Static and follower λ are 1.99 / 2.04 / 2.16 at propellant
   left 1.0 / 0.5 / 0.0, against the 1.95 target. f1 is 0.100 / 0.131 / 0.155 Hz, which meets WSI I-08 (≥ 0.095). No member is
   strength-short (max utilisation 0.96, frame:14). All five III.0 verification checks pass.
+- **CFRP-HM by function (deck, collar, keel and rails) closes at 1,113.5 t**, 168 t lighter than the lead, f1 0.123 Hz, and it
+  removes the deck CTE mismatch (§8).
 - **WSI-1.0 (e7871cd) reproduced independently:** λ 2.08 / 2.07 / 2.25, f1 0.098 Hz, 1,335 t, but WSI's ring-structure bodies sit
   at the origin, so WSI's own CG is 0.19–0.64 m too far aft (reported to WSI, §3a).
 - **Coupled point (WSI):** 13,641.9 t departure, 8,620 t propellant, 340.7 m, 5,022 t end mass. That is +3.3 % over the sizing
@@ -79,6 +81,12 @@ equipment ids, reproduces WSI's mass (0.5 t) and raises `InterfaceError` otherwi
 (its 'NEW (WSI)' rows have no placement path), so PSA proposes schema psa-input/1: WSI publishes placed bodies per depletion state
 and PSA consumes them unchanged. WSI's runtime patches became PSA options (`deck_shift`, Al-Li 2195 in `phase3/matlib3.py`).
 Handoff: `HANDOFF_WSI_2026-12-02.md`.
+
+WSI then published its own snapshot (9c94eaf, source 79cfa4e) with the ring-structure bodies fixed. PSA **rejects** it: nine
+production bodies (about 394 t, the ring payloads and the refuge shielding) were generated in the promoted, centred production
+frame (X −26.217 m) while the rest of the snapshot stays in the WSI research frame. A frame check now guards rotor bodies; the
+record is `results/p3_handoff/WSI-1.0@9c94eaf_rejected.json`. WSI is asked to regenerate from its pinned pre-promotion spec and
+to add `frame` and `production_spec_sha` to the schema.
 
 ## 4. Thrust deck (III.1, TD-A..F on the WSI point, strength-sized)
 
@@ -197,7 +205,12 @@ degraded cases first. Seraph cannot substitute for actuator authority or sensor 
 | Node fittings | Ti-6Al-4V | split-lug fittings |
 | Tank walls | Al-Li (tankage-owned) | not credited to PSA (TD-E rejected) |
 
-MATERIAL_ROW
+**Material-by-function variant (CFRP-HM deck, collar and keel as well as rails; `D_byp_ring_MAT2_ef`):** closes at **1,113.5 t**
+after the end-fitting pass (frame:14, guide and tie groups resized, −9.3 t net), λ 1.97 / 2.02 / 2.23 and f1 0.123 / 0.153 /
+0.172 Hz. That is **168 t lighter** than the lead and stiffer (f1 +23 %). It also removes the CFRP/Al CTE mismatch at the deck
+(SC-08) because deck and rails share CTE ~0. Cost: more imported carbon (Track R) and composite node fittings in the hot aft deck
+zone to qualify. It runs on the pre-fix mass placement envelope only through the end fitting; its return package and fail-safe set
+are Phase IV work. Recommended as the Phase IV lead candidate.
 
 **Thermal deformation (lead):**
 
