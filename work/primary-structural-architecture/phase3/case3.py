@@ -18,6 +18,9 @@ def load_case(path, ref=None, bodies=None, bodies_ref=None, build=None, n=3):
     """Returns (closure dict, Build3, depletion history, build options). Build options: the closure's own `build` record, then the
     caller's overrides. A snapshot's deck_shift_m must equal the structure's deck_shift (else InterfaceError)."""
     d = json.loads(Path(path).read_text())
+    sn = d.get('snapshot') or {}
+    if bodies is None and sn.get('body_snapshot'):
+        bodies, bodies_ref = sn['body_snapshot'], sn.get('read_from')     # a closure made on a snapshot rebuilds on the same one
     hs = wb.load_body_snapshot(bodies, bodies_ref) if bodies else wb.history(n, ref=ref)
     bkw = dict(d.get('build') or {}); bkw.update({k: v for k, v in (build or {}).items() if v is not None})
     ds = hs[0]['cfg'].get('snapshot', {}).get('deck_shift_m')
