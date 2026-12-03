@@ -47,7 +47,7 @@ id = "DEV-05"
 check = "fuel_loads.check"
 match = "forward link slide"
 kind = "OPEN"
-detail = "The longer WSI-1.0 vessels contract 0.315 m when chilled; the production forward V-link slide is 0.20 m. Needs a longer slide (>= 0.32 m) on the forward guide (PSA guide:20-*)."
+detail = "The longer WSI-1.0 vessels contract 0.315 m when chilled; the production forward V-link slide is 0.20 m. Needs a longer slide on the forward guide (PSA guide:20-*): cold contraction 0.315 m plus the guide plane's 0.20 m dishing under thrust (PSA BROW_DISPLACEMENT_P3), so >= 0.55 m; WSI selects a 0.60 m stroke (PROTOTYPE) rather than +6.4 to +12.9 t of PSA guide depth."
 owner = "WSI: forward guide slide travel (remaining problem WSI-P18)"
 
 [[deviation]]

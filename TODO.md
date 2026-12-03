@@ -274,7 +274,7 @@ WSI-1.0 is the production configuration (docs/MODEL.md "Ship architecture WSI-1.
 - [ ] **WSI-P09 He-3 storage density (DEV-09).** The T-A He-3 vessels are sized at the he3.py bounded 58.748 kg/m3; the owner-screen
       58.61 kg/m3 leaves them 0.24 % short. A reference He-3 EOS check decides; a 0.2 m vessel stretch closes it if 58.61 stands.
 - [ ] **WSI-P18 Vessel seats and forward slide (DEV-04, DEV-05).** Re-size the skirt struts to the T-A vessel masses (margins -0.11 to
-      -0.40 at 1.5 g) and lengthen the forward V-link slide to >= 0.32 m (cold contraction 0.315 m).
+      -0.40 at 1.5 g) and lengthen the forward V-link slide to a 0.60 m stroke (cold contraction 0.315 m + 0.20 m guide-plane dishing, PSA P3 note).
 - [ ] **WSI-P19 Species lateral balance (DEV-06, DEV-07).** He-3 and H2 cannot load with zero lateral moment on the T-A azimuths
       (538 and 459 t m); re-assign vessels or trim with deuterium.
 - [ ] **WSI-P17 Radiator root interface.** Root booms and stays land between the PSA frames (4 m pitch); Ti clamp fittings on the paired
@@ -283,7 +283,9 @@ WSI-1.0 is the production configuration (docs/MODEL.md "Ship architecture WSI-1.
       (pumps, valves, drive HX interface) is drawn on the same column line, but its routing past the inactive HOT root is not designed.
 - [ ] **WSI-P13 / WSI-P15 thermal.** Bulkhead layer temperatures bounded, not solved; the HOT reactive reserve after trunk shading is a
       working result (WSI ledger), subject to the root shading and bulkhead uncertainties.
-- [ ] **PSA Brow deflection.** The Brow axial deflection is 412 mm in the PSA snapshot (lead case 189 mm); PSA to close it.
+- [ ] **Brow and guide-plane displacement (PSA P3 note).** The 412 mm was the farm forward guide plane (X 190.28) binned as Brow; the Brow moves
+      ~160 mm aft at departure, tilt 0.04 deg steady / 0.3 deg engine-out. Function limits agreed as PROTOTYPE; open: Eye jitter under TVC (IV.4),
+      shutdown profile (IV.4), IMU + star-tracker co-mount plate at the bending node (WSI to place).
 - [ ] **WSI-P08 / P10 GNC.** Closed-loop TVC and the ring-spin crossing on flight hardware (bounded, not closed).
 - [ ] **WSI-P22 Collar outside the shield shadow (DEV-11).** The PSA bypass collar chords, farm deck and guide tips and node fittings
       reach r 37.10-37.96 m, past the 37.0 m shadow radius (shield 45 m less the 8 m margin). PSA pulls the outer chord inside 37.0 m or
