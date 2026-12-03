@@ -38,43 +38,27 @@ detail = "Two stores in one bay. The production main battery and pulse bank (pow
 problem = "WSI-P24"
 
 [[clash]]
-id = "CL-05"
-kind = "MOUNT"
-a = ["Hub1_FLUID_COUPLING_Rotor"]
-b = ["Arch_ECLSS_Duct_A_*"]
-detail = "The ISSA ECLSS supply duct to ring A ends at ring A's hub fluid coupling, the rotating joint the air crosses (designed). The duct/coupling flange is not modelled."
-problem = "WSI-P25"
-
-[[clash]]
-id = "CL-06"
-kind = "OPEN"
-a = ["Hub1_MAGNETIC_*", "Hub1_TOUCHDOWN_*"]
-b = ["Arch_ECLSS_Duct_A_*"]
-detail = "The ISSA ring A duct drum (x 72.84-73.12 m, r 1.41 m) runs through ring A's hub magnetic bearing B and touchdown bearing; the duct must pass inside the bearing bore or enter at the coupling only."
-problem = "WSI-P25"
-
-[[clash]]
 id = "CL-07"
 kind = "OPEN"
 a = ["Crew_Vestibule_1*", "Crew_Tube_1_*", "Crew_Port_1_1*"]
 b = ["Arch_Workshop", "Arch_cone", "Arch_EL_*", "Arch_Node_Fittings"]
-detail = "Ring A crew route against the ISSA workshop and the PSA ring A cone. The workshop module (x 67.3-71.3 m, under the axis) and the cone (x 66.0-68.0 m) occupy the production drum/vestibule, the ring A spine port and the first metres of crew tubes 1_2 and 1_3. As the ring turns (frames 1, 91, 181, 271), crew tube 1_1 also sweeps through the ISSA refuge bus and every ring A tube through PSA node fittings at the hub. The production route is the walked route (brief section 10); ISSA placed the workshop and the hub electrical equipment without it."
+detail = "Ring A crew route against the PSA ring A cone and hub equipment. The cone (x 66.0-68.0 m) occupies the production vestibule and the ring A spine port (the ISSA workshop that also stood there moved aft, RL-03). As the ring turns (frames 1, 91, 181, 271), crew tube 1_1 also sweeps through the ISSA refuge bus and every ring A tube through PSA node fittings at the hub. The production route is the walked route (brief section 10); ISSA placed the workshop and the hub electrical equipment without it."
 problem = "WSI-P26"
 
 [[clash]]
 id = "CL-08"
 kind = "OPEN"
 a = ["Crew_Tube_2_*", "Crew_Vestibule_2_*"]
-b = ["Arch_ECLSS_HUB_*", "Arch_ECLSS_Duct_B_*", "Arch_EL_*", "Arch_SurvivalBridge"]
-detail = "Ring B crew route against the ISSA ECLSS hub rack. The hub ORUs, posts and rails (x 73.1-75.3 m, r 2.5-4.1 m) and the ring B supply duct stand in crew tube 2_1 and on its drum door and hatch; as ring B turns, all three ring B tubes sweep through the rack, the L3 source, the LC-HAB load centres, the refuge bus and the survival bridge. ISSA drew the hub as stationary equipment inside the swept volume of the rotating tubes: a rotating/stationary conflict, not a fit tolerance."
+b = ["Arch_ECLSS_HUB_*", "Arch_EL_*", "Arch_SurvivalBridge"]
+detail = "Ring B crew tubes against the ISSA hub electrical equipment. The hub ORUs, posts and rails (x 73.1-75.3 m, r 2.5-4.1 m) and the ring B supply duct stood in crew tube 2_1 (moved aft, RL-02; the duct retired for the production fluid coupling, RL-01); as ring B turns, all three ring B tubes still sweep through the L3 source, the LC-HAB load centres, the refuge bus and the survival bridge. ISSA drew the hub as stationary equipment inside the swept volume of the rotating tubes: a rotating/stationary conflict, not a fit tolerance."
 problem = "WSI-P26"
 
 [[clash]]
 id = "CL-09"
 kind = "OPEN"
 a = ["Crew_Trunk", "Crew_Refuge_Port", "Survival_Refuge_*", "Refuge_Storm_Shelter", "Storeroom_Shell"]
-b = ["Arch_deck_*", "Arch_tie_*", "Arch_diag_*", "Arch_frame_*", "Arch_cone", "Arch_Node_Fittings", "Arch_ECLSS_Duct_*", "Arch_LOG_*"]
-detail = "Spine bore against the PSA farm thrust deck and spine truss. PSA's deck 15 web and tie cross the axis at x 81-83.5 m, the cone and the ECLSS duct drums cross it at the ring hubs, and the spine diagonals and frames pass the storm shelter and the storeroom; ISSA's G1 logistics pallets (x 79.3-83.6 m) stand in the storm shelter. PSA sized a solid spine with no crew bore; the production crew trunk, refuge leg and shelter live in that bore. Needs a PSA bore frame (deck 15 portal, cone opening) and a pallet move; not done in this candidate."
+b = ["Arch_deck_*", "Arch_tie_*", "Arch_diag_*", "Arch_frame_*", "Arch_cone", "Arch_Node_Fittings", "Arch_LOG_*"]
+detail = "Spine bore against the PSA farm thrust deck and spine truss. PSA's deck 15 web and tie cross the axis at x 81-83.5 m, the cone crosses it at ring A (the route-entering deck 15 and tie spans are cut back, structure.route_clip, portals OPEN), and the spine diagonals and frames pass the storm shelter and the storeroom; ISSA's G1 logistics pallets (x 79.3-83.6 m) stand in the storm shelter. PSA sized a solid spine with no crew bore; the production crew trunk, refuge leg and shelter live in that bore. Needs a PSA bore frame (deck 15 portal, cone opening) and a pallet move; not done in this candidate."
 problem = "WSI-P27"
 
 [[clash]]

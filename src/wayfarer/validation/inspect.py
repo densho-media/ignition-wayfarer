@@ -713,7 +713,8 @@ def architecture_inventory(objects):
         if not o.get('architecture'):continue
         bb=[o.matrix_world@Vector(c) for c in o.bound_box] if o.type=='MESH' else [o.matrix_world.translation]
         cx=sum((v for v in bb),Vector())/len(bb)
-        out.append(dict(name=o.name,kind=o.get('kind',''),family=o.get('family',''),manifolds=o.get('manifolds'),
+        out.append(dict(name=o.name,kind=o.get('kind',''),family=o.get('family',''),manifolds=o.get('manifolds'),mass_owner=o.get('mass_owner'),
+                        carries_mass=any(k in o for k in ('mass_kg','mass_t','m_kg')),
                         x=(min(v.x for v in bb),max(v.x for v in bb)),az=math.degrees(math.atan2(cx.z,cx.y))%360.0))
     return out
 
@@ -725,6 +726,10 @@ def architecture_checks(s,arch_parts,interfaces):
     import architecture
     if not architecture.enabled(s):return None
     allp=[q for v in arch_parts.values() for q in v];fam=lambda f:[q for q in allp if q['family']==f]
+    # One geometry representation per component (no name drawn twice across files) and one mass owner, the architecture ledger: no mesh
+    # carries a mass of its own (brief section 6).
+    dup=[n for n,c in collections.Counter(q['name'] for q in allp).items() if c>1];assert not dup,f'WSI parts drawn twice: {dup[:8]}'
+    assert not [q['name'] for q in allp if q['carries_mass']],'WSI meshes must not carry mass (the architecture ledger owns it)'
     blades=architecture.blades(s);lay=architecture.radiator_layout(s)
     cols=[q for q in allp if q['name'].startswith('Arch_H6a_Trunk_Column_')]
     assert len(cols)==len(blades)==3,f'H6a columns {len(cols)} for {len(blades)} blades'

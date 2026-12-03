@@ -1,0 +1,32 @@
+# WSI-1.0 production promotion: placement changes to ISSA assemblies that clear the protected HUM-001 suited crew route (the walked
+# production route, brief section 10). Applied by components/architecture_parts.machinery after the export transforms; a part matches
+# when its ISSA name starts with one of `match`. skip = true leaves it undrawn because a production part already represents it (brief
+# section 6). Each entry names the problem it partly answers; nothing here changes a mass or a ledger row.
+
+[[relocation]]
+id = "RL-01"
+match = ["ECLSS_Duct_"]
+skip = true
+reason = "The ISSA duct drums and their supply stubs crossed the spine axis at the ring hubs, through the crew trunk (suited route margin -0.35 m), and duplicated the production hub fluid couplings, which already carry the air across each rotating joint. The production couplings represent the drum; the duct run from the ECLSS rack to each coupling, annular round the trunk, is not designed."
+problem = "WSI-P25"
+
+[[relocation]]
+id = "RL-02"
+match = ["ECLSS_HUB_"]
+dx = -16.0
+reason = "The ECLSS hub rack (ORUs, posts, rails) stood between the rings in the suited route to ring B (margin -0.28 m) and in the swept volume of the ring B crew tubes. Moved 16.0 m aft, unchanged, to the free top centre of the spine between PSA frames 13 and 14 (x 57.1-59.3 m, |y| <= 1.13 m, z 2.5-3.9 m), clear of the fuel transfer lines (|y| >= 2.5 m) and the MRU sweep."
+problem = "WSI-P26"
+
+[[relocation]]
+id = "RL-03"
+match = ["Workshop"]
+dx = -4.5
+reason = "The ISSA workshop (x 67.3-71.3 m) stood in the ring A suited route (margin -0.10 m) and the swept volume of the ring A crew tubes. Moved 4.5 m aft (x 62.8-66.8 m), so it now encloses its MRU park (x 63.2-64.4 m) and the forward end of the MRU sweep (x 65.8 m), which ISSA ended 1.5 m short of it. It meets the PSA ring A cone below the axis at x 66.0-66.8 m (cone opening not designed)."
+problem = "WSI-P26"
+
+[[relocation]]
+id = "RL-04"
+match = ["LOG_G1_6_"]
+dz = -0.10
+reason = "G1 pallet 6 touched the suited route into the storm refuge (margin -0.017 m); lowered 0.10 m on its rail."
+problem = "WSI-P27"

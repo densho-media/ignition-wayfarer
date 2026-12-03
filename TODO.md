@@ -293,12 +293,13 @@ WSI-1.0 is the production configuration (docs/MODEL.md "Ship architecture WSI-1.
       proxy, so a 150 mm casing (section 4 casing item) needs them moved inboard.
 - [ ] **WSI-P24 Two stores in the PU bay (CL-04).** Retire the production main battery and pulse bank (with their interfaces and
       ride-through markers) for the ISSA store, or move them out of the ISSA power-unit bay and removal paths.
-- [ ] **WSI-P25 Ring A hub duct (CL-05, CL-06).** The ISSA ring A duct drum runs through hub 1's magnetic bearing B and touchdown bearing;
-      route it inside the bearing bore to the fluid coupling.
-- [ ] **WSI-P26 Ring hub crew routes (CL-07, CL-08).** The ISSA workshop, the PSA ring A cone, the ECLSS hub rack and the hub electrical
-      equipment (L3 source, LC-HAB, refuge bus, survival bridge) stand in the drums, spine ports and the swept volume of the rotating crew
-      tubes. Move the stationary ISSA hub equipment out of the tube sweep (x 67.8-77.9 m, r <= 25 m) and open the cone at the spine port.
-- [ ] **WSI-P27 Spine bore and forward fittings (CL-09, CL-10).** PSA's deck 15 web, tie and cone cross the crew trunk bore; the G1 pallets
+- [ ] **WSI-P25 ECLSS ducts (RL-01).** The ISSA duct drums duplicated the production hub fluid couplings and crossed the crew trunk;
+      they are retired. Route the ducts from the relocated ECLSS rack to each coupling, annular round the trunk.
+- [ ] **WSI-P26 Ring hub equipment (CL-07, CL-08; RL-02, RL-03).** The ECLSS rack and the workshop moved aft out of the route and the tube
+      sweep. Still open: the PSA ring A cone in the vestibule and spine port, and the stationary hub electrical equipment (L3 source,
+      LC-HAB load centres, refuge bus, survival bridge) and PSA node fittings inside the swept volume of the rotating crew tubes.
+- [ ] **WSI-P27 Spine bore and forward fittings (CL-09, CL-10).** 18 PSA deck 15 and tie spans are cut back to the suited route
+      (`route_clip`); PSA designs the portal frames. The deck and tie still meet the trunk shell; the G1 pallets
       stand in the storm shelter; the airlock, docks and targets sit in the PSA keel/diagonal bays. PSA bore frame and truss bays, a pallet
       move, or station changes.
 

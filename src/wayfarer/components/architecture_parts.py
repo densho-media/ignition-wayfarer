@@ -47,8 +47,49 @@ def _stamp(obj, s, **props):
     return obj
 
 
+def _route_points(s):
+    """Axis points of the HUM-001 suited crew routes (human_entry.route_bodies), the route the production model protects."""
+    import human_entry
+    return [p for bodies in human_entry.route_bodies(s).values() for _, axis in bodies for p in axis]
+
+
+def route_clip(s, M):
+    """WSI-1.0 crew bore (WSI-P27): PSA sized a solid spine with no crew route; the production suited route (HUM-001) is protected, so
+    every drawn member span that would enter the suited envelope (radius + member radius + 0.05 m) is cut back to it. Returns the members
+    with their spans clipped (a member may split in two) and the number cut. The cut ends need portal frames round the route, OPEN for PSA;
+    mass stays with the ledger."""
+    R = s['human_entry']['mannequin']['suited_envelope_diameter_m']/2; P = _route_points(s)
+    lo = [min(p[i] for p in P) for i in range(3)]; hi = [max(p[i] for p in P) for i in range(3)]
+    out, cut = [], 0
+    for m in M:
+        a, b = m['p0'], m['p1']; c = R+m['r']+0.05
+        if any(min(a[i], b[i])-c > hi[i] or max(a[i], b[i])+c < lo[i] for i in range(3)):
+            out.append(m); continue
+        near = [p for p in P if all(min(a[i], b[i])-c <= p[i] <= max(a[i], b[i])+c for i in range(3))]
+        if not near:
+            out.append(m); continue
+        L = math.dist(a, b); n = max(2, int(L/0.05)+1); inside = []
+        for k in range(n+1):
+            q = [a[i]+(b[i]-a[i])*k/n for i in range(3)]
+            inside.append(any(math.dist(q, p) < c for p in near))
+        if not any(inside):
+            out.append(m); continue
+        cut += 1; k = 0
+        while k <= n:
+            if inside[k]:
+                k += 1; continue
+            j = k
+            while j+1 <= n and not inside[j+1]:
+                j += 1
+            if j > k:
+                out.append({**m, 'p0': tuple(a[i]+(b[i]-a[i])*k/n for i in range(3)), 'p1': tuple(a[i]+(b[i]-a[i])*j/n for i in range(3)), 'route_cut': True})
+            k = j+1
+    return out, cut
+
+
 def structure(c, s):
-    M = architecture.members(s); groups = {}
+    M, cuts = route_clip(s, [m for m in architecture.members(s) if m['fam'] in DRAWN]); groups = {}
+    R = s['human_entry']['mannequin']['suited_envelope_diameter_m']/2; P = _route_points(s)
     for m in M:
         if m['fam'] in DRAWN:
             groups.setdefault((m['fam'], m['group']), []).append(m)
@@ -59,6 +100,11 @@ def structure(c, s):
         obj = mesh(c, f"Arch_{grp.replace(':', '_').replace('-', '_')}", *_segments(ms), mats[name], kind='primary_structure')
         _stamp(obj, s, family=fam, group=grp, role=role, members=len(ms), material_code=ms[0]['mat'],
                mass_owner='architecture ledger STRUCTURE', max_axial_MN=round(max(abs(m['N_MN']) for m in ms), 3))
+        rc = sum(1 for m in ms if m.get('route_cut'))
+        if rc:
+            obj['route_cut_spans'] = rc
+            obj['engineering_status'] = ('OPEN WSI-P27: %d member spans cut back to the HUM-001 suited crew route; PSA portal frames round the '
+                                         'route not designed (mass unchanged in the ledger)' % rc)
     # Node fittings: a Ti-6Al-4V joint where three or more primary members meet, sized by the largest member.
     deg, rmax, at = {}, {}, {}
     for m in M:
@@ -71,6 +117,8 @@ def structure(c, s):
         if d < 3:
             continue
         r = max(0.12, min(1.25*rmax[k], 1.2)); p = at[k]
+        if any(math.dist(p, q) < R+r+0.05 for q in P if abs(q[0]-p[0]) < R+r+0.05):
+            continue          # a joint on the cut route (its members end at the portal, WSI-P27)
         v, f = cylinder_mesh((p[0]-r, p[1], p[2]), (p[0]+r, p[1], p[2]), r, 12)
         n = len(vs); vs += v; fs += [tuple(i+n for i in q) for q in f]
     obj = mesh(c, 'Arch_Node_Fittings', vs, fs, material('Structure_Fitting_Ti', (.62, .63, .66)), kind='primary_structure')
@@ -165,6 +213,7 @@ def thermal_hardware(c, s):
 
 
 ASSEMBLIES = 'data/architecture/wsi_1_0_assemblies.json'
+RELOCATIONS = 'data/architecture/relocations.toml'      # route-clearing placement changes (declared)
 
 
 @lru_cache(maxsize=2)
@@ -208,10 +257,15 @@ def machinery(c, s, subsystem):
     from mathutils import Matrix
     import bpy
     A = assemblies(s); d = architecture.dx(s); shift = Matrix.Translation((d, 0, 0)); mats = {}; made = {}; n = 0
+    import tomllib
+    RL = tomllib.loads((architecture.ROOT/RELOCATIONS).read_text())['relocation']
     for p in A['parts']:
         if _owner_asset(p) != subsystem:
             continue
-        T = shift
+        rl = next((r for r in RL if p['name'].startswith(tuple(r['match']))), None)
+        if rl and rl.get('skip'):
+            continue
+        T = shift if not rl else Matrix.Translation((rl.get('dx', 0.0), rl.get('dy', 0.0), rl.get('dz', 0.0))) @ shift
         if p['family'] == 'h6a_hardware' and '_Aft_' in p['name']:
             if p['name'].endswith('_Aft_PumpRemoval'):
                 continue          # ISSA path to the legacy drive-bay hatch: no longer a route (WSI-P21)
@@ -228,11 +282,14 @@ def machinery(c, s, subsystem):
             me.materials.append(mats[mk])
         o = bpy.data.objects.new('Arch_'+p['name'], me); c.objects.link(o)
         o.matrix_world = T @ Matrix([p['matrix'][4*i:4*i+4] for i in range(4)])
+        if rl:
+            o['relocation'] = rl['id']
         tag(o, 'Arch_'+p['name'], kind='architecture_assembly', source=p['props'].get('register') or 'ISSA C1.0 via WSI-1.0')
         if subsystem in RING_ASSETS:      # ring-mounted units turn with their rotor (parented in the rotor frame like the hub parts)
             rotor = bpy.data.objects[f'Rotor_{RING_ASSETS.index(subsystem)+1}']
             o.parent = rotor; o.matrix_parent_inverse = rotor.matrix_world.inverted()
-        _stamp(o, s, family=p['family'], mass_owner='architecture ledger (ISSA rows)', **p['props'])
+        _stamp(o, s, family=p['family'], mass_owner='architecture ledger (ISSA rows)',
+               **{('issa_row_share_t' if k == 'mass_t' else k): v for k, v in p['props'].items()})   # a pointer to the ledger row's share, never summed
         n += 1
     if subsystem == 'THERMAL':
         mat = material('NaK_Loop', (.62, .46, .20))
