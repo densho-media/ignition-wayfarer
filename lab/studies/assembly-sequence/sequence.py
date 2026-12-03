@@ -67,14 +67,25 @@ def validate(seq):
 def ledger(seq, spec):
     """Every mass-model part (mass_model.dry_parts) and the mission propellant booked onto exactly one step, in step order.
     Returns the steps' added and cumulative masses, the departure-mass check and any booking errors."""
+    import architecture
     import mass_model
     import operating_point
-    parts = {p['name']: p['m'] for p in mass_model.dry_parts(spec)}
     mission = operating_point.mission(spec)
-    parts['propellant'] = mission['propellant_kg']
-    owner, errors = {}, []
+    arch = architecture.enabled(spec)    # WSI-1.0: the architecture ledger is the one mass authority; the budget items are inside it
+    key, errors = ('wsi_mass' if arch else 'mass'), []
+    if arch:
+        placed = architecture.mass_parts(spec, 1.0); parts = {}
+        for p in placed:
+            if p['name'] in parts:
+                errors.append(f'{p["name"]}: two architecture parts share the name')
+            parts[p['name']] = parts.get(p['name'], 0.0) + p['m']
+        prop = sum(p['m'] for p in placed if p['owner'] == 'propellant')
+    else:
+        parts = {p['name']: p['m'] for p in mass_model.dry_parts(spec)}
+        parts['propellant'] = prop = mission['propellant_kg']
+    owner = {}
     for st in seq['step']:
-        for pat in st.get('mass', []):
+        for pat in st.get(key, []):
             hits = [n for n in parts if fnmatch(n, pat)]
             if not hits:
                 errors.append(f'{st["id"]}: mass {pat!r} matches no mass-model part')
@@ -91,13 +102,15 @@ def ledger(seq, spec):
         added = sum(parts[n] for n in mine)
         total += added
         rows.append({'id': st['id'], 'added_kg': added, 'cumulative_kg': total, 'parts': [[n, parts[n]] for n in mine]})
-    dry = total - parts['propellant']
+    dry = total - prop
     # The placed mass model carries the CIRC-001 ring corridors on top of the operating point's protected-and-operational mass
     # (physics.mass_placement.include_circulation); the operating point's departure mass does not include them yet.
     circ = sum(m for n, m in parts.items() if n.startswith('circ001@'))
-    return {'steps': rows, 'total_kg': total, 'dry_kg': dry, 'propellant_kg': parts['propellant'], 'circulation_kg': circ,
-            'departure_kg': mission['departure_mass_kg'], 'end_kg': mission['end_mass_kg'],
-            'closes': abs(total - circ - mission['departure_mass_kg']) < 1.0, 'errors': errors}
+    # The architecture ledger's departure mass already carries the corridors (ISSA CIRC-001 correction); its placed bodies differ from
+    # the ledger by the 0.29 t body-export rounding (tests/test_architecture.py), hence 1 t there.
+    return {'steps': rows, 'total_kg': total, 'dry_kg': dry, 'propellant_kg': prop, 'circulation_kg': circ,
+            'departure_kg': mission['departure_mass_kg'], 'end_kg': mission['end_mass_kg'], 'architecture': arch,
+            'closes': abs(total - (0.0 if arch else circ) - mission['departure_mass_kg']) < (1000.0 if arch else 1.0), 'errors': errors}
 
 
 def classify(seq, item):
@@ -147,7 +160,7 @@ def main():
     led = ledger(seq, load_spec(ROOT)[0])
     errors += led['errors']
     print(f'{len(seq["step"])} steps in {len(seq["phase"])} phases; mass {led["dry_kg"] / 1e3:,.0f} t dry + {led["propellant_kg"] / 1e3:,.0f} t '
-          f'propellant = {led["total_kg"] / 1e3:,.0f} t = departure {led["departure_kg"] / 1e3:,.0f} t + CIRC-001 {led["circulation_kg"] / 1e3:,.1f} t '
+          f'propellant = {led["total_kg"] / 1e3:,.0f} t = departure {led["departure_kg"] / 1e3:,.0f} t {"incl." if led["architecture"] else "+"} CIRC-001 {led["circulation_kg"] / 1e3:,.1f} t '
           f'({"closes" if led["closes"] else "DOES NOT CLOSE"})')
     if a.manifest:
         cov = coverage(seq, items(json.loads(a.manifest.read_text()), json.loads(a.holo.read_text()) if a.holo else {'nodes': {}}))

@@ -569,6 +569,14 @@ def build_page(e, seq, out_dir, revision, built):
     (out_dir / 'sequence.json').write_text(json.dumps(seq, separators=(',', ':')))
     phases = {p['id']: p for p in seq['phases']}
     led = seq['ledger']
+    if led.get('architecture'):
+        mass_note = (f'Mass comes from the WSI-1.0 architecture ledger, the ship\'s one mass authority: {led["dry_t"]:,.0f} t of hardware, '
+                     f'structure and stores plus {led["propellant_t"]:,.0f} t of propellant is the departure mass of {led["total_t"]:,.0f} t, '
+                     f'the {led["circulation_t"]:,.0f} t ring corridors included.')
+    else:
+        mass_note = (f'Mass comes from the placed mass model and the operating point: {led["dry_t"]:,.0f} t of hardware and stores plus '
+                     f'{led["propellant_t"]:,.0f} t of propellant is {led["total_t"]:,.0f} t, the departure mass of {led["departure_t"]:,.0f} t '
+                     f'plus the {led["circulation_t"]:,.0f} t ring corridors the operating point does not carry yet.')
     items, last = [], None
     for st in seq['steps']:
         if st['phase'] != last:
@@ -610,9 +618,7 @@ the propellant and the first burn. {n} steps in {len(seq["phases"])} phases, eac
     <article class="caption" id="caption" aria-live="polite"></article>
   </div>
   <p class="note">The order is a {tag(seq["status"])} judgment from the model's load paths, not canon: no workbook owns an assembly
-    sequence yet. Mass comes from the placed mass model and the operating point: {led["dry_t"]:,.0f} t of hardware and stores plus
-    {led["propellant_t"]:,.0f} t of propellant is {led["total_t"]:,.0f} t, the departure mass of {led["departure_t"]:,.0f} t plus the
-    {led["circulation_t"]:,.0f} t ring corridors the operating point does not carry yet. The sequence will gain detail as the ship does;
+    sequence yet. {mass_note} The sequence will gain detail as the ship does;
     the reasoning is in the <a href="../{e["kind_dir"]}/{e["folder"].name}/">assembly-sequence study</a>.</p>
 </section>'''
     (out_dir / 'index.html').write_text(page('How Wayfarer is built · Wayfarer engineering',

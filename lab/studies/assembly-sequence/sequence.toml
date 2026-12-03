@@ -14,6 +14,8 @@
 #   why      why the step comes here and not earlier or later
 #   mass     mass-model parts (src/wayfarer/mass_model.py dry_parts names, fnmatch) this step completes; "propellant" is the mission
 #            propellant (operating_point.mission). Every mass-model part must be booked exactly once.
+#   wsi_mass the same booking when the WSI architecture ledger is the ship's mass authority (architecture.enabled, owner 2026-12-02):
+#            architecture.mass_parts names at departure (ISSA bodies, PSA structure groups, vessel shells and their propellant)
 #   detail   finer sub-steps, text only for now: the place to grow the sequence as the design gains detail
 #   open     what the step depends on that nobody has decided yet
 #   view     camera for the step: threequarter, side, top, front, aft
@@ -66,6 +68,7 @@ before it exists, so it is laid first and becomes the datum the rest is measured
 body its stiffness and the keel lanes that later carry the radiator roots and the tank-farm loads."""
 detail = ["Spine sections joined end to end along the axis, aft to forward", "Primary frames at each station", "Longitudinal rails and cross-bracing between frames, closing the cage"]
 open = ["The assembly yard, its fixture and its attachment points are not designed", "Section length set by the launch vehicle that brings them"]
+wsi_mass = ["structure spine", "structure deck:*", "structure keel:*", "structure frame:*", "structure diag:*", "structure trans:*", "structure tie:*", "structure modframe:*", "structure rail:*", "structure guide:*", "structure collar:*"]
 view = "threequarter"
 
 [[step]]
@@ -80,6 +83,7 @@ they carry the drive's thrust (about 20 MN on the spine at departure) from the n
 arrives, because the drive is mounted on them and cannot be shimmed afterwards."""
 detail = ["Central thrust hub and hub webs on the spine end", "Twelve bay segments of the thrust ring, joined by bolted splice sleeves", "Node diaphragm plates", "Four nozzle pickups"]
 open = ["Bolt and splice preload", "Alignment tolerance between pickups and nozzle yokes"]
+wsi_mass = ["structure ring", "structure pickup"]
 view = "aft"
 
 [[step]]
@@ -96,6 +100,7 @@ from end to end: at the end of phase 1 the ship's primary load paths are complet
 detail = ["Bypass girders and hoops", "Inner and outer deck trusses with their collar ties", "Keel rails for the vessels", "Shield mount struts"]
 open = ["Q45: how the collar splits its 23.5 MN axial load between the girders"]
 mass = ["main_structure"]
+wsi_mass = ["structure cone"]
 view = "threequarter"
 
 # ---------------------------------------------------------------------------------------------------------------- P2 Drive and power
@@ -126,6 +131,7 @@ the aft end is still completely open, so they can be brought in along the axis a
 with them because their mirrors and gates are aligned to the manifold, not to the structure."""
 detail = ["Core and plasma-facing liners", "Convergence throat and four flux channels", "Seed coils", "Lattice gates L1 to L4", "Laser sources, mirrors and distributor heads (routes A and B)", "Hydrogen injection ring"]
 open = ["Drive topology is still open in the lab (FDP-1, Vertex); this step follows today's four-nozzle model"]
+wsi_mass = ["drive_package"]
 view = "aft"
 
 [[step]]
@@ -153,6 +159,7 @@ why = """The Brayton generators, the main battery and the pulse bank sit aft bes
 are shortest. They go in once the drive is placed so the leads can be cut to length and run in one pass, and before the casing
 closes over them."""
 detail = ["Brayton trains", "Main battery and pulse bank"]
+wsi_mass = ["L1 (derived)", "L2 (3 x*", "L3", "storage (buffer*", "dedicated shutdown store*", "distribution", "scatter allowance*"]
 view = "side"
 
 # ---------------------------------------------------------------------------------------------------------------- P3 Thermal
@@ -166,6 +173,7 @@ rests_on = "the primary cage keel lanes"
 why = """The loops that carry drive and plant heat to the radiators run inside the body. They are laid while the cage is still open,
 each in its own protected chase with an expansion loop, and pressure-tested before anything covers them."""
 detail = ["Feed and return trunks for each blade", "Bellows at every bay joint", "Chase plates"]
+wsi_mass = ["hot loop H6a", "L2 NaK transport*", "WARM pump upgrade*", "EXT-TA*"]
 view = "side"
 
 [[step]]
@@ -178,6 +186,7 @@ rests_on = "the primary-cage frames, through the joint straps"
 why = """The casing closes the body over the cage, the power plant and the coolant runs. It goes on now, after everything inside it
 and before the radiator roots, because the roots must pass through its sealed boots and the boots are set into the casing panels."""
 detail = ["Aft body casing (r 6.0 m under the blades)", "Forward collar casing", "Sealed boots for every boom, stay and chase", "Access panels in every third frame bay"]
+wsi_mass = ["PSA protective casing"]
 view = "threequarter"
 
 [[step]]
@@ -206,6 +215,7 @@ why = """Each of the three 182 m blades is built bay by bay outward from its roo
 non-emitting bay joints. They come after the heavy aft work and the casing so no later lift passes over them, and they are thin
 enough that they are the most damage-prone thing on the ship."""
 detail = ["Blade truss: chords, frames, diagonals", "Radiator cells bay by bay", "Nine bay joints with guided sliding shoes", "Edge guards, clamps and gussets"]
+wsi_mass = ["radiators_thermal", "HOT forward-pointing*"]
 view = "top"
 
 [[step]]
@@ -221,6 +231,7 @@ hot blades and everything that must stay cold. They close the thermal system: fr
 surface."""
 detail = ["WARM section cells and trunks", "LOW section cells and trunks", "Bulkhead truss, gores and gates"]
 mass = ["radiators_thermal"]
+wsi_mass = ["L2 section*", "LOW *", "bulkhead relocation"]
 view = "threequarter"
 
 # ---------------------------------------------------------------------------------------------------------------- P4 Habitat
@@ -249,6 +260,7 @@ imbalance. Both rings are built in step with each other, because they are meant 
 inner and outer hoops between them, then the fill cassettes."""
 detail = ["Six spokes per ring, three of them crew spokes with tubes", "Hoops in 15 degree segments, opposite pairs", "Fill cassettes and exterior covers"]
 open = ["How much imbalance the bearings tolerate during assembly"]
+wsi_mass = ["PSA rotating ring structure *"]
 view = "threequarter"
 
 [[step]]
@@ -265,6 +277,7 @@ This is the first pressure volume on the ship: from here the sectors can be leak
 built."""
 detail = ["Sector pressure envelopes", "Decks and overheads", "Circulation corridors, portals and doors", "Tube hatches and vestibule doors"]
 mass = ["main_structure@ring_*", "habitat_pressure_structure@*", "circ001@*"]
+wsi_mass = ["habitat_pressure_structure@*", "circ001@*"]
 view = "threequarter"
 
 # ---------------------------------------------------------------------------------------------------------------- P5 Propellant and forward defense
@@ -281,6 +294,7 @@ three H2) radially from outside, the four inner ones (two H2 and the D2 pair) al
 segments' approach, and before the shield, which closes the bow over them."""
 detail = ["Four inner vessels along the axis", "Nine outer He-3 and H2 vessels, radially", "CFRP skirts aft, sliding links forward"]
 mass = ["tankage_*"]
+wsi_mass = ["vessel * shell"]
 view = "threequarter"
 
 [[step]]
@@ -295,6 +309,7 @@ rests_on = "the vessels and the thrust deck"
 why = """With every vessel in place the cold plumbing joins them: valves, the cryocoolers that keep He-3 at 3 K, and the transfer lines
 that run aft along the body to the drive. They reject their heat into the LOW radiator section, which is already installed."""
 detail = ["Vessel outlets and valves", "He-3, H2 and D2 cryocoolers", "Transfer lines to the drive feed"]
+wsi_mass = ["cryocooler stations*"]
 view = "threequarter"
 
 [[step]]
@@ -311,6 +326,7 @@ ahead of it."""
 detail = ["Shield spine column and hub plate", "Conical truss, spokes and nodes", "Sector keels and ties", "Brow panels and joints", "Disruptor layer and its posts"]
 open = ["OD-014: shield stack, material and mass"]
 mass = ["forward_impact_shielding"]
+wsi_mass = ["forward_impact_shielding"]
 view = "front"
 
 [[step]]
@@ -327,6 +343,7 @@ damage them."""
 detail = ["Four EYE facets, shells, shutters and lids", "Twelve Crown bays with launchers and shutters", "Dust Lance and tip cartridge"]
 open = ["OD-018: lance field and power"]
 mass = ["eye_sensors"]
+wsi_mass = ["eye_sensors"]
 view = "front"
 
 # ---------------------------------------------------------------------------------------------------------------- P6 Crew access and services
@@ -342,6 +359,7 @@ why = """The 1.6 m trunk in the spine bore links the ports to both transfer drum
 drums exist, so the route can be pressurised end to end and crews can work inside the ship instead of outside it."""
 detail = ["Crew trunk sections", "Storm refuge shell and its water wall", "Survival power packs beside the refuge", "Storeroom shell", "Ports off the trunk"]
 mass = ["water_radiation_shielding@refuge"]
+wsi_mass = ["water_radiation_shielding@refuge"]
 view = "side"
 
 [[step]]
@@ -369,6 +387,7 @@ why = """The dishes, star trackers, RCS pods, control moment gyros and strobes a
 structure, so their fields of view and plume cones can only be checked once everything around them is in place."""
 detail = ["Ka-band dishes and optical terminal on aft booms", "Star trackers at the radiator bisectors", "Aft and rim RCS pods", "Control moment gyros", "Position strobes"]
 mass = ["power_computers_steering_comms"]
+wsi_mass = ["power_computers_steering_comms"]
 view = "aft"
 
 # ---------------------------------------------------------------------------------------------------------------- P7 Outfitting and commissioning
@@ -385,6 +404,7 @@ why = """Rooms, racks, bunks, garden, life support, lighting and handrails come 
 The ring frames are filled with water for radiation shielding now, once their structure is proven."""
 detail = ["Sector rooms and life support", "Trunk and corridor fit-out", "Storeroom racks and containers", "Water shielding fill in the ring frames"]
 mass = ["water_radiation_shielding@ring_*", "life_support_garden_medical@*", "workshop_spares_cargo"]
+wsi_mass = ["water_radiation_shielding@ring_*", "life_support_garden_medical@*", "workshop_spares_cargo", "ECLSS modular increment", "LOG-G1 tare*", "body-bay module*", "payload: ECLSS CO2 reserve"]
 view = "threequarter"
 
 [[step]]
@@ -396,6 +416,7 @@ after = ["fitout"]
 rests_on = "their docks on the hull and in the sectors"
 why = """The drones and crawlers that will maintain the ship arrive last among the hardware: they need their docks and rails, and
 from here on they help with the final checks."""
+wsi_mass = ["robots, crawlers*", "MRU *"]
 view = "threequarter"
 
 [[step]]
@@ -411,4 +432,5 @@ aboard, the rings are spun up to 4 rpm, and the drive is lit for the first time 
 case. Only now does the ship carry its full departure mass."""
 detail = ["Propellant load", "Consumables and operating inventory", "Ring spin-up", "First ignition ramp"]
 mass = ["food_consumables", "operating_inventory", "design_margin", "propellant"]
+wsi_mass = ["food_consumables", "operating_inventory", "design_margin", "vessel * helium-3", "vessel * hydrogen", "vessel * deuterium"]
 view = "threequarter"
