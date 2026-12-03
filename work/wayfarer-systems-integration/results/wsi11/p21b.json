@@ -1,0 +1,50 @@
+{
+ "status": "STUDY / PROTOTYPE (WSI-1.1 CP2, WSI-P21b bounded)",
+ "sheet": {
+  "x": [
+   -133.25,
+   -111.6
+  ],
+  "r": [
+   6.878267213960284,
+   37.378267213960285
+  ],
+  "area_m2": 3961.9500000000007,
+  "capacity_W": 1929545155.0722566,
+  "credit_W": 1607954295.8935473
+ },
+ "drive_bay": {
+  "a_m": 6.5,
+  "view_factor_per_face": 0.04670763370387822,
+  "blocked_W": {
+   "coast": 90054947.81796233,
+   "burn": 81539241.37431517
+  },
+  "credit_after_W": {
+   "coast": 1532908506.0452452,
+   "burn": 1540004928.0816178
+  }
+ },
+ "plume": {
+  "a_m": 3.0,
+  "length_m": 100.0,
+  "view_factor_bound": 0.004465558385383482,
+  "fraction_of_plume_emission_on_sheets": 0.009386066769219568,
+  "jet_power_W": 209292775671999.97,
+  "load_per_ppm_W": 1964435.9667726846,
+  "ppm_that_cancels_credit": 783.9425433711885,
+  "note": "Vertex 1.5: the drive must keep photons below 0.59 % of yield; the plume photon share of the current Track F drive is OPEN. The sheet credit survives a plume radiating up to the ppm above; beyond it S0 becomes a heat sink."
+ },
+ "blades": "mutual view of the three blades is inside the per-metre rejection (common to all sections); no S0-specific term",
+ "hydraulics": {
+  "mdot_per_blade_kg_s": 2764.5502645502647,
+  "loop_dT_K": 300.0,
+  "reserve_dT_K": 46.4934635141847,
+  "T_in_with_reserve_K": 2036.8517430077038,
+  "limit_K": 2050.0,
+  "ok": true,
+  "note": "S0 is in parallel next to the pumps: it lowers the network resistance; a balancing orifice keeps its 1/7 flow share. Pumps, trunk and accumulator unchanged."
+ },
+ "obstruction": "the H6a column does not run over S0 (P21); the aft manifold ring and the S0 valves shade < 0.5 % of the sheet (not credited)",
+ "answer": "Coast: 1.53 GW of the 1.61 GW is available (bay blockage 4.7% per face). Burn: 1.54 GW before plume radiation; the plume takes 2.0 MW per ppm of jet power radiated, so the credit holds while the plume radiates below about 784 ppm. Hydraulics: the reserve at fixed flow raises T_in by 46 K to 2037 K (inside the 2050 K PROTOTYPE limit)."
+}

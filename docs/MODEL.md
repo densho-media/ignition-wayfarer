@@ -236,8 +236,16 @@ production frame (AFT at -L/2; the WSI frame is shifted -26.217 m):
   with a 0.60 m forward slide (WSI-P18) and the lateral-CG trim requirement (DEV-06/07, WSI-P19). The hardening's coupled mass
   (+279 t dry, 14,908 t departure) is calculated in `wsi_1_0.json` ledger.hardening_mass but not adopted until the vessels hold the extra
   propellant (WSI-1.1); the flown ledger stays 13,886 t.
-  After hardening the vehicle inspection finds one OPEN contact (a spine bay-15 diagonal across the storeroom face, CL-09); the rest
-  are declared penetrations and mounts. The full-revolution swept-volume check of both hubs is
+  After hardening the vehicle inspection finds no OPEN contact: the spine bay-15 diagonal that crossed the storeroom face (CL-09) is
+  replaced by two K-braces landing at r 5.30 (SH-09 at az 66, SH-10 at az 4, one per sector panel round the room); the rest are
+  declared penetrations and mounts.
+- Utility separation (owner brief 2026-12-03 section 7, `work/.../wsi/separation.py`): three trunk hatches (between the ring ports,
+  between ring B and the refuge, 2 m forward of the store port; 0.938 m clear, `crew_transfer.trunk_hatches`), ring A fed from the aft
+  manifold and ring B back-fed from the forward manifold (isolation at both, `hub_services.toml` houses), local ring stores (138 kWh,
+  72 h at 1.6 kW each), the refuge energy store (72 kWh, `Survival_Refuge_Energy_Store_*` at 240 deg), ring caches, survival comms and
+  suited egress. These give isolation and time, not functional redundancy: one coupling and one crew port per ring, all generation
+  aft and the hub spine (S-HUB) stay common modes. Spine thermal control (278-330 K band, 10.7 kW from the LOW loop) is the spine's
+  thermal owner (`spine_thermal.py`). The full-revolution swept-volume check of both hubs is
   `work/wayfarer-systems-integration/wsi/rotor_sweep.py`.
 
 Reference values: departure 13,886 t, dry 4,937 t, loaded propellant 8,949 t (mission 8,774 t), structure 1,385 t, body 341.93 m

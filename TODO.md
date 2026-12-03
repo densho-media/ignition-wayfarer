@@ -290,18 +290,31 @@ WSI-1.0 is the production configuration (docs/MODEL.md "Ship architecture WSI-1.
 - [ ] **WSI-P17 Radiator datum frame (PSA re-check).** The aft root (axial datum) of each blade lands on a new Al-Li station frame
       at x -79.33 (SH-08, r 0.40 x 15 mm, 3.2 t, ring moment 2.6 MN m from a 5.1 MN m couple per blade, `wsi/p17_roots.py`); the forward root
       and the stays slide and keep their Ti clamps. PSA re-verifies the frame and the clamp bending in its model.
-- [ ] **WSI-P21b H6a section S0 view (WSI-P21 done).** The aft 21.65 m HOT sheet is fed as section S0 from the aft manifold (valves,
-      bellows, branches, 14 manifolds per blade, 33.1 t) and credited at the ISSA 20 % margin; the credit is conditional on the sheet's
-      view to the drive bay (WSI-P21b). Without S0 the owner-approved reactive reserve is 76.34 MW.
-- [ ] **WSI-P13 / WSI-P15 thermal.** Bulkhead layer temperatures bounded, not solved; the HOT reactive reserve after trunk shading is a
-      working result (WSI ledger), subject to the root shading and bulkhead uncertainties.
+- [ ] **WSI-P21b H6a section S0 view (WSI-P21 done; bounded 2026-12-03, `wsi/p21b.py`).** The aft 21.65 m HOT sheet is fed as section
+      S0 (33.1 t) and credited at the ISSA 20 % margin. Bounded: coast 1.53 GW of the 1.61 GW credit is available (drive-bay blockage 4.7 %
+      per face), burn 1.54 GW before plume radiation; the plume takes 2.0 MW per ppm of jet power it radiates, so the credit holds only below
+      ~784 ppm. The plume photon share of the Track F drive is OPEN (Vertex 1.5 needs < 0.59 % of yield): owner/propulsion decide. The reserve
+      at fixed flow raises T_in 46 K to 2,037 K, inside the 2,050 K PROTOTYPE limit. Without S0 the owner-approved reserve is 76.34 MW.
+- [ ] **WSI-P13 / WSI-P15 thermal (P13 bounded 2026-12-03, `wsi/p13.py`).** A flat three-layer bulkhead stack runs 1,347-1,573 /
+      1,244-1,454 / 993-1,167 K and passes up to +4.31 MW into L2 (+9.3 % of its load; L2 has zero margin); layer 2 and 3 materials (Ti,
+      Au on Ti) are over their ratings. Decision: refractory layers 2-3 and the Monte Carlo rerun (`lab/studies/graded-thermal-blade`)
+      with the V-groove venting; L2 +0.9 m would cost ~80 MW of HOT. The HOT reactive reserve after trunk shading stays a working result.
+- [ ] **WSI-P28 Transfer-drum end-wall sleeves (new 2026-12-03, `wsi/interfaces.py`).** The hub trays (r 0.985-1.05) cross the end walls
+      of the rotating transfer drum: they need a stationary end-wall collar on the spine (r 0.975-1.07) with the drum rotary seals at
+      r >= 1.07. Requirement on the vestibule design; geometry not yet modelled.
+- [ ] **WSI-1.1 interfaces (2026-12-03, `wsi/interfaces.py`).** The 32 designed rotor gaps all hold their allowance stacks (station load
+      59.7 kN, magnetic bearings >= 6.2 MN/m per station; drum gap needs 26.5 of 30 mm). Touchdown clearance is fully allocated (margin 0):
+      bearing stiffness and the 2 mm control margin are requirements, not results. ECLSS ducts 5.8 m/s, 707 Pa (PROTOTYPE sizes).
+- [ ] **R9 decisions (owner, `work/.../r9/R9_ASSESSMENT.md`).** R9-OD1 accept DC-5 (S-HUB spine cut) as residual risk with the R9-D sleeve
+      (2.25 t) and utility separation; R9-OD2 adopt the R9-A crushable tie stops (2.5 t, S-AFT cuts NOMINAL); R9-OD3 no collar second
+      string; R9-OD4 ring-B suited egress (0.90 m port blocks the largest EVA_SUITED body by 9 mm: emergency IVA suits or a wider port).
 - [ ] **Brow and guide-plane displacement (PSA P3 note).** The 412 mm was the farm forward guide plane (X 190.28) binned as Brow; the Brow moves
       ~160 mm aft at departure, tilt 0.04 deg steady / 0.3 deg engine-out. Function limits agreed as PROTOTYPE; open: Eye jitter under TVC (IV.4),
       shutdown profile (IV.4), IMU + star-tracker co-mount plate at the bending node (WSI to place).
 - [ ] **PSA Phase IV return (c089494, 2026-12-03).** Taken into the hardened WSI-1.0: robust target lambda >= 2.2 / f1 >= 0.105 and the
       P4_WSI10_robust structure mass (1,412.1 t incl. fittings, first-order coupled update; member geometry unchanged until PSA exports
       members). Next snapshot WSI-1.1: MAT2 (1,187.7 t, CFRP-HM allowables unqualified) from a member-level export. SC-06R: survive the loss
-      of a full rail pair at any station (X -55 and X +1 catastrophic today); owner 2026-12-03: pair-loss bypass at X -55 and X +1, six paired rails kept. PSA sized it per damage event (3b986f6, P4_WSI10_robust_byp2@9c94eaf: 1,479.6 t, +67.5 t, lambda 2.59, f1 0.106 Hz; residual lambda after a pair loss: X -55 shutdown-only 1.02-1.42, X +1 reduced 1.48-2.10; R3 fittings stay +110 t). Not yet in the built members or the hardening rows: take it with WSI-1.1. R9 OPEN (owner or WSI): a 10 m radial penetrator through the axis cuts the spine and is catastrophic; a second spine load path or a declared non-survivable event class. R4 distributed
+      of a full rail pair at any station (X -55 and X +1 catastrophic today); owner 2026-12-03: pair-loss bypass at X -55 and X +1, six paired rails kept. PSA sized it per damage event (3b986f6, P4_WSI10_robust_byp2@9c94eaf: 1,479.6 t, +67.5 t, lambda 2.59, f1 0.106 Hz; residual lambda after a pair loss: X -55 shutdown-only 1.02-1.42, X +1 reduced 1.48-2.10; R3 fittings stay +110 t). Not yet in the built members or the hardening rows: take it with WSI-1.1. R9: damage classes and concepts assessed (see R9 decisions below; no second spine). R4 distributed
       spine/deck transfer at X 106-110 unsized (junction crew passage).
 - [ ] **WSI-P08 / P10 GNC.** IMU: 2-of-3 cluster on the nav plate at WSI x 88.75 (PSA R5: notch at 0.8 f1, 0.6 s loop budget; no aft backup). Ring 2x spin within 3 % of f1 at half tanks: ring balance tolerance or mid-burn spin change (PSA R6). C-01: fault shutdown ~2 s, startup ~30 s (PSA R8). Closed-loop TVC and the ring-spin crossing on flight hardware (bounded, not closed).
 - [ ] **WSI-P22 Collar inside the shield shadow (PSA re-check).** Every collar, farm-deck and guide node at r >= 34.9 m moved 1.05 m
@@ -321,7 +334,7 @@ WSI-1.0 is the production configuration (docs/MODEL.md "Ship architecture WSI-1.
       bearing stiffness must hold the door gap, or the gap grows.
 - [ ] **WSI-P27 Spine bore and forward fittings.** Trunk, refuge, shelter, airlock and docks are clear of the PSA truss
       (`structure_hardening.toml` SH-01..06; first-order sizing, PSA re-verifies the cone saddle, shelter ring frames, portal cages and
-      collar fittings). One OPEN contact: a bay-15 diagonal across the storeroom face (CL-09), left until PSA sizes a K-brace or portal.
+      collar fittings). CL-09 closed by the SH-09 and SH-10 K-braces (az 66 and 4, r 5.30, first-order; PSA re-verifies).
 
 ## O — Wayfarer Operating System track (owner brief 2026-11-21)
 

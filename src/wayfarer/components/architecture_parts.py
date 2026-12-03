@@ -442,7 +442,8 @@ def hub_services(c, s):
         return o
     for k, q in H['manifold'].items():
         put(f'Arch_HubSvc_Manifold_{k.title()}', _sector(*q['x'], *q['r'], 0.0, 360.0, 60), m_tray,
-            role=f'{k} hub service manifold: annular distribution box on the spine (risers and trays meet here)'); n += 1
+            role=f'{k} hub service manifold: annular distribution and isolation box on the spine (risers and trays meet here)',
+            **({'houses': '; '.join(q['houses'])} if q.get('houses') else {})); n += 1
     for q in H['riser']:
         put(f"Arch_HubSvc_Riser_{q['id']}", _radial_box(*q['x'], *q['r'], q['az'], q['width']), m_el, role='hub service riser', carries='; '.join(q['carries'])); n += 1
     T = H['tray_section']

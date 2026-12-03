@@ -3375,6 +3375,19 @@ refuge_port_rail_m = 0.60
 # either way) and the refuge port stays at 0 deg, so the ladder at 285 deg runs midway between the two, a stile beside each mouth, and crew step
 # off sideways into either port. The ladder needs no gap to a mouth it passes (it stands inside the bore, where only the clear opening is cut).
 trunk_ladder_deg = 285.0
+# WSI-1.1 utility separation (owner brief 2026-12-03 section 7, PROTOTYPE): three pressure hatches split the trunk into four isolable segments
+# (ring A port | ring B port | refuge and storeroom | docks and EVA airlock), so a breach or fire in one segment leaves the others and both
+# habitats reachable. Each frame stands midway between two branch openings (or offset_m forward of one) and gives a 1.10 m clear circle,
+# above the measured EVA_SUITED passage circle (0.857 m, docs/EVA.md) plus margin; the leaf (clear radius + leaf_lap_m) seats from the forward
+# side, latches carry the reverse pressure, and it parks open forward of the frame against the wall at trunk_hatch_leaf_deg, opposite the ladder.
+# Handrails, ladder stiles, the arrest rail, light strips and wall fit-out stop opening_margin_m clear of each frame and of the parked leaf
+# (clear_spans); the ladder keeps its rung pitch across the frame. Two equalization valves per leaf. Seals, latches and drive are OPEN.
+trunk_hatches = [{ between = ["Crew_Port_1_1", "Crew_Port_2_2"] }, { between = ["Crew_Port_2_2", "Crew_Refuge_Port"] }, { after = "Crew_Store_Port", offset_m = 2.0 }]
+trunk_hatch_clear_m = 1.10
+trunk_hatch_frame_depth_m = 0.12
+trunk_hatch_leaf_lap_m = 0.05
+trunk_hatch_leaf_thickness_m = 0.05
+trunk_hatch_leaf_deg = 105.0
 # Legs of a crew route steeper than steep_leg_deg with aft down are listed in the thrust review (a stair's upper limit is about 50 deg; above
 # about 30 deg a passage needs steps or rungs, not a ramp).
 steep_leg_deg = 30.0
@@ -4792,6 +4805,12 @@ evidence_ref = "survival_spaces"
 refuge_rack_tangential_m = 1.00
 refuge_rack_radial_m = [1.25, 1.85]
 refuge_rack_deg = 180.0
+# WSI-1.1 utility separation (owner brief 2026-12-03 section 7, PROTOTYPE): the shelter-local energy store, one LFP module in each end zone
+# at refuge_store_deg (the service racks' x span, width and radial band; the outer radii belong to the twelve occupants), together 72 kWh
+# (cell-to-pack about 195 Wh/L): the refuge survival bus (air fan, CO2 and O2 monitoring, lights, survival radio, heater) at about 0.85 kW for
+# 72 h at 85 % depth of discharge, with no ship bus (work/wayfarer-systems-integration/wsi/separation.py). At 240 deg it stays clear of the
+# shelter shear spokes that PSA sizes in the X 81.43 plane at 30 + 60k deg (between the seats, WSI-1.1 SH-03).
+refuge_store_deg = 240.0
 refuge_triage_m = [0.30, 0.30, 0.45]
 refuge_triage_deg = 90.0
 refuge_alarm_m = [0.05, 0.20, 0.30]

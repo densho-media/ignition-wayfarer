@@ -182,15 +182,54 @@ def openings(s):
     return [(q['name'], q['points'][0][0], math.atan2(q['points'][0][2], q['points'][0][1]), q['radius']) for q in crew_transfer.stationary(s)[1:]]
 
 
-def clear_spans(s, rho, angle, x0, x1, margin=None):
-    """Pieces of [x0, x1] along the trunk at radius rho and angle that stay `margin` (default opening_margin_m) clear of every branch opening."""
+EVA_SUITED_CIRCLE_M = 0.857      # measured smallest passage circle of the EVA_SUITED class (docs/EVA.md, references/p1_eva_envelopes.json)
+
+
+def trunk_hatches(s):
+    """WSI-1.1 utility separation (owner brief 2026-12-03 section 7): the trunk's pressure hatches (human_entry.trunk_hatches), each midway
+    between two branch openings or offset_m forward of one. Per hatch: station x, clear radius, frame depth, leaf radius and thickness, the
+    parked leaf's angle and the segment it closes off (between)."""
+    h = s['human_entry']; st = h.get('trunk_hatches', [])
+    if not st:
+        return []
+    op = {n: x for n, x, _, _ in openings(s)}; out = []
+    for k, e in enumerate(st, 1):
+        x = (op[e['between'][0]]+op[e['between'][1]])/2 if 'between' in e else op[e['after']]+e['offset_m']
+        out.append(dict(name=f'Crew_Trunk_Hatch_{k}', x=x, clear_r=h['trunk_hatch_clear_m']/2, depth=h['trunk_hatch_frame_depth_m'],
+                        leaf_r=h['trunk_hatch_clear_m']/2+h['trunk_hatch_leaf_lap_m'], leaf_t=h['trunk_hatch_leaf_thickness_m'],
+                        leaf_th=math.radians(h['trunk_hatch_leaf_deg']), between=e.get('between') or [e['after'], f"+{e['offset_m']} m"]))
+    return out
+
+
+def hatch_cuts(s, rho, angle, margin):
+    """x intervals at radius rho and angle that a trunk fixture keeps `margin` clear of: each hatch frame (anything outboard of the clear
+    circle) and, on the leaf's side, the leaf parked open forward of it against the wall."""
+    out = []; tr = s['crew_transfer']['trunk_clear_radius_m']
+    for q in trunk_hatches(s):
+        if rho < q['clear_r']-margin:
+            continue
+        a, b = q['x']-q['depth']/2, q['x']+q['depth']/2; out.append((a-margin, b+margin))
+        # parked leaf: a disc of leaf_r in the chord plane at distance sqrt(tr^2 - leaf_r^2) from the axis, centred on leaf_th
+        half = math.asin(min(1.0, q['leaf_r']/tr))
+        if abs(crew_transfer.angle_diff(angle, q['leaf_th'])) <= half+margin/max(rho, 1e-6):
+            out.append((b, b+2*q['leaf_r']+margin))
+    return out
+
+
+def clear_spans(s, rho, angle, x0, x1, margin=None, hatches=True):
+    """Pieces of [x0, x1] along the trunk at radius rho and angle that stay `margin` (default opening_margin_m) clear of every branch opening
+    and (hatches) of every trunk hatch frame and parked leaf."""
     m = s['human_entry']['opening_margin_m'] if margin is None else margin; spans = [(x0, x1)]
+    cuts = []
     for _, x, th, r in openings(s):
         d = crew_transfer.angle_diff(angle, th); lateral = rho*math.sin(d)
         if math.cos(d) <= 0 or lateral >= r+m:
             continue
-        half = math.sqrt((r+m)**2-lateral**2)
-        spans = [piece for a, b in spans for piece in ((a, min(b, x-half)), (max(a, x+half), b)) if piece[1] > piece[0]]
+        half = math.sqrt((r+m)**2-lateral**2); cuts.append((x-half, x+half))
+    if hatches:
+        cuts += hatch_cuts(s, rho, angle, m)
+    for c0, c1 in cuts:
+        spans = [piece for a, b in spans for piece in ((a, min(b, c0)), (max(a, c1), b)) if piece[1] > piece[0]]
     return spans
 
 
@@ -203,11 +242,21 @@ def trunk_ladder(s):
     h = s['human_entry']; c = s['crew_transfer']; trunk = crew_transfer.stationary(s)[0]; rl = c['trunk_clear_radius_m']-h['spoke_ladder_standoff_m']
     phi = math.asin(h['spoke_ladder_width_m']/2/rl); th = math.radians(h['trunk_ladder_deg'])
     floor, x1 = trunk['points'][0][0]+c['passage_wall_m'], trunk['points'][1][0]-c['passage_wall_m']
-    spans = {a: clear_spans(s, rl, a, floor, x1, margin=0.0) for a in (th-phi, th+phi)}
+    spans = {a: clear_spans(s, rl, a, floor, x1, margin=0.0, hatches=False) for a in (th-phi, th+phi)}
     top = min(sp[0][1] for sp in spans.values())-h['handrail_end_gap_m']; r = h['handrail_radius_m']; a, p = h['landing_first_rung_m'], h['spoke_rung_pitch_m']
-    rungs = [floor+a+p*i for i in range(int((top-r-floor-a)/p+1e-9)+1)]; rr = h['spoke_arrest_rail_radius_m']
+    # WSI-1.1 trunk hatches: the stiles and the arrest rail stop opening_margin_m clear of each frame (the ladder is in segments, each ending on
+    # brackets at the frame); a rung that would stand in a frame's margin is left out, so the frame itself is the step there
+    hm = h['opening_margin_m']; cut = [(q['x']-q['depth']/2-hm, q['x']+q['depth']/2+hm) for q in trunk_hatches(s)]
+    rungs = [x for x in (floor+a+p*i for i in range(int((top-r-floor-a)/p+1e-9)+1)) if not any(c0-r <= x <= c1+r for c0, c1 in cut)]
+    rr = h['spoke_arrest_rail_radius_m']
+    def pieces(lo, hi):
+        out = [(lo, hi)]
+        for c0, c1 in cut:
+            out = [q for a_, b_ in out for q in ((a_, min(b_, c0)), (max(a_, c1), b_)) if q[1] > q[0]]
+        return out
     return dict(th=th, rl=rl, phi=phi, stiles=(th-phi, th+phi), floor=floor, top=top, spans=spans, rungs=rungs,
-                rail_r=rl*math.cos(phi)-r-rr, rail_rr=rr, rail=(floor+h['handrail_end_gap_m'], top))
+                rail_r=rl*math.cos(phi)-r-rr, rail_rr=rr, rail=(floor+h['handrail_end_gap_m'], top),
+                stile_pieces=pieces(floor+r, top), rail_pieces=pieces(floor+h['handrail_end_gap_m'], top))
 
 
 def port_rail_stations(s):
@@ -251,15 +300,39 @@ def trunk_fixtures(s):
                 out.append(dict(name=f'Crew_Trunk_Light_{k}_{i+1}', shape='box', role='light strip', world_centre=crew_transfer.radial(x, tr-lr/2, th), axes=ax, size=(la, lt, lr)))
     L = trunk_ladder(s); r = h['handrail_radius_m']; R = crew_transfer.radial; brackets = []
     for j, a in enumerate(L['stiles'], 1):
-        out.append(dict(name=f'Crew_Trunk_Ladder_Stile_{j}', shape='rod', role='ladder stile', radius=r, points=[R(L['floor']+r, L['rl'], a), R(L['top'], L['rl'], a)]))
-        nb = math.ceil((L['top']-L['floor']-.2)/h['trunk_bracket_pitch_m'])
-        brackets += [(R(x, L['rl']+r, a), R(x, tr, a)) for x in (L['floor']+.1+(L['top']-L['floor']-.2)*i/nb for i in range(nb+1))]
+        if len(L['stile_pieces']) == 1:
+            out.append(dict(name=f'Crew_Trunk_Ladder_Stile_{j}', shape='rod', role='ladder stile', radius=r, points=[R(L['floor']+r, L['rl'], a), R(L['top'], L['rl'], a)]))
+        else:     # WSI-1.1: one stile in segments between the trunk hatch frames
+            out.append(dict(name=f'Crew_Trunk_Ladder_Stile_{j}', shape='rods', role='ladder stile (segments between the trunk hatches)', radius=r,
+                            segments=[(R(x0_, L['rl'], a), R(x1_, L['rl'], a)) for x0_, x1_ in L['stile_pieces']]))
+        for x0_, x1_ in L['stile_pieces']:
+            nb = max(1, math.ceil((x1_-x0_-.2)/h['trunk_bracket_pitch_m']))
+            brackets += [(R(x, L['rl']+r, a), R(x, tr, a)) for x in (x0_+.1+(x1_-x0_-.2)*i/nb for i in range(nb+1))]
     out.append(dict(name='Crew_Trunk_Ladder_Brackets', shape='rods', role='ladder bracket', radius=r*.7, segments=brackets))
     out.append(dict(name='Crew_Trunk_Ladder_Rungs', shape='rods', role='ladder rungs', radius=r, segments=[tuple(R(x, L['rl'], a) for a in L['stiles']) for x in L['rungs']]))
     (a, b), ra, rr = L['rail'], L['rail_r'], L['rail_rr']
-    out.append(dict(name='Crew_Trunk_Arrest_Rail', shape='rod', role='fall-arrest guide rail', radius=rr, points=[R(a, ra, L['th']), R(b, ra, L['th'])]))
+    if len(L['rail_pieces']) == 1:
+        out.append(dict(name='Crew_Trunk_Arrest_Rail', shape='rod', role='fall-arrest guide rail', radius=rr, points=[R(a, ra, L['th']), R(b, ra, L['th'])]))
+    else:      # WSI-1.1: the arrest rail in segments between the trunk hatches (the climber re-clips at each frame)
+        out.append(dict(name='Crew_Trunk_Arrest_Rail', shape='rods', role='fall-arrest guide rail (segments between the trunk hatches)', radius=rr,
+                        segments=[(R(p0, ra, L['th']), R(p1, ra, L['th'])) for p0, p1 in L['rail_pieces']]))
     out.append(dict(name='Crew_Trunk_Arrest_Rail_Brackets', shape='rods', role='fall-arrest rail bracket', radius=r*.7,
-                    segments=[(R(x, ra+rr, L['th']), R(x, tr, L['th'])) for x in (a+.05, b-.05)]))
+                    segments=[(R(x, ra+rr, L['th']), R(x, tr, L['th'])) for p0, p1 in L['rail_pieces'] for x in (p0+.05, p1-.05)]))
+    out += hatch_fixtures(s)
+    return out
+
+
+def hatch_fixtures(s):
+    """WSI-1.1 trunk hatches (trunk_hatches): the frame, an annulus from the clear circle to the trunk wall, and the leaf parked open forward of
+    it, a disc in the chord plane at its angle, its outer face 0.01 m inside the plane where the disc's edges would touch the wall."""
+    tr = s['crew_transfer']['trunk_clear_radius_m']; out = []
+    for q in trunk_hatches(s):
+        a, b = q['x']-q['depth']/2, q['x']+q['depth']/2
+        out.append(dict(name=f"{q['name']}_Frame", shape='tube', role='trunk pressure hatch frame (WSI-1.1 separation)', a=(a, 0.0, 0.0), b=(b, 0.0, 0.0),
+                        r0=q['clear_r'], r1=tr))
+        d1 = math.sqrt(tr**2-q['leaf_r']**2)-0.01; d0 = d1-q['leaf_t']; xc = b+q['leaf_r']+0.02; th = q['leaf_th']
+        out.append(dict(name=f"{q['name']}_Leaf", shape='tube', role='trunk pressure hatch leaf, parked open (WSI-1.1 separation)',
+                        a=crew_transfer.radial(xc, d0, th), b=crew_transfer.radial(xc, d1, th), r0=0.0, r1=q['leaf_r']))
     return out
 
 
@@ -1495,8 +1568,16 @@ def check(s):
             row['cameras'] = [{k: v for k, v in c.items() if k in ('name', 'at', 'lens', 'role')} for c in cameras(s, f)]
     # 7. Zone 2, trunk: fixtures inside the bore (brackets end in the wall), outside every branch opening, leaving a clear circle wider than the
     # suited envelope.
-    tf = trunk_fixtures(s); f = ports(s)[0]; pts = [v for q in tf for v in fixture_points(f, q)]; radii = [math.hypot(v[1], v[2]) for v in pts]
+    # WSI-1.1 trunk hatches are local restrictions (a door, not wall fixtures): checked on their own below against the EVA_SUITED circle
+    hf = [q for q in trunk_fixtures(s) if 'trunk pressure hatch' in q['role']]
+    tf = [q for q in trunk_fixtures(s) if 'trunk pressure hatch' not in q['role']]; f = ports(s)[0]; pts = [v for q in tf for v in fixture_points(f, q)]; radii = [math.hypot(v[1], v[2]) for v in pts]
     x0, x1 = trunk['points'][0][0]+s['crew_transfer']['passage_wall_m'], trunk['points'][1][0]-s['crew_transfer']['passage_wall_m']
+    if hf:
+        hp = [v for q in hf for v in fixture_points(f, q, 48)]; hclear = 2*min(math.hypot(v[1], v[2]) for v in hp)
+        rows['trunk_hatches'] = {'stations_x_m': [q['x'] for q in trunk_hatches(s)], 'between': [q['between'] for q in trunk_hatches(s)],
+                                 'clear_with_leaf_parked_m': hclear, 'eva_suited_circle_m': EVA_SUITED_CIRCLE_M}
+        require(hclear >= EVA_SUITED_CIRCLE_M+0.05, f'Trunk hatch leaves {hclear:.3f} m, less than the EVA_SUITED circle plus 0.05 m')
+        require(all(x0 <= v[0] <= x1 for v in hp), 'Trunk hatch outside the trunk')
     gaps = {n: min(opening_gap(v, x, th, r) for v in pts) for n, x, th, r in openings(s)}
     rows['trunk'] = {'clear_radius_m': trunk['hollow'], 'cavity_x_m': [x0, x1], 'clear_between_fixtures_m': 2*min(radii), 'fixture_max_radius_m': max(radii),
                      'handrail_pieces': len([q for q in tf if q['role'] == 'trunk handrail']), 'lights': len([q for q in tf if q['role'] == 'light strip']),

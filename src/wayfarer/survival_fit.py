@@ -40,6 +40,11 @@ def refuge(s):
     for tag, x0, x1 in ends:
         out.append(env(f'Survival_Refuge_Service_Rack_{tag}', 'SP-48', 'independent refuge service rack: stored gas, CO2 removal, filtration, water, survival bus (envelope)',
                        crew_transfer.radial((x0+x1)/2, (r0+r1)/2, a), he.axes_at(a), (x1-x0, q['refuge_rack_tangential_m'], r1-r0)))
+        if 'refuge_store_deg' in q:      # WSI-1.1 separation: the shelter-local energy store module in the same end zone
+            b = r['th']+math.radians(q['refuge_store_deg'])
+            out.append(env(f'Survival_Refuge_Energy_Store_{tag}', 'SP-48', 'shelter-local energy store: LFP module (36 kWh) for the refuge survival bus, '
+                           'independent of the ship buses (WSI-1.1 separation)', crew_transfer.radial((x0+x1)/2, (r0+r1)/2, b), he.axes_at(b),
+                           (x1-x0, q['refuge_rack_tangential_m'], r1-r0), source='wsi_1_1_separation'))
     ax, tg, rd = q['refuge_triage_m']; a = r['th']+math.radians(q['refuge_triage_deg']); x0 = r['cavity_x0']+g
     out.append(env('Survival_Refuge_Triage_Kit', 'SP-50', 'refuge triage kit (envelope)', crew_transfer.radial(x0+ax/2, r0+rd/2, a), he.axes_at(a), (ax, tg, rd)))
     ax, tg, rd = q['refuge_alarm_m']; x1 = r['cavity_x1']-g

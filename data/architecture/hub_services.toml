@@ -14,9 +14,15 @@
 # Nothing here rotates: the stationary-to-rotating transfer stays in the production hub POWER, DATA and FLUID couplings.
 # Sizes are PROTOTYPE (first-order: flat trays 0.16 x 0.065 m (on the spine collars, clear of the crew-port frames at r 0.97), ducts as flat ovals; tray tops at r 1.05 leave the suited walk round the vestibule at r 1.45 about 0.03 m).
 
+# WSI-1.1 utility separation (owner brief 2026-12-03 section 7, PROTOTYPE): both manifolds are isolation points. Each houses a solid-state
+# breaker per HVDC bus with a bus-tie, a data switch per string and isolation valves on every fluid line, so a fault on either side of the
+# hubs (trays, couplings, trunk segment) is cut off at both ends. Ring A's coupling is fed from the aft manifold (trays forward to x 73.34);
+# ring B's from the forward manifold (back-fed 0.2 m aft to x 79.34), so a tray fault between the couplings leaves ring A on the aft feed and
+# ring B on the forward bus-tie. The forward manifold has no generation of its own: all power arrives through the trays from aft, so the
+# forward feed adds isolation, not an independent source (work/wayfarer-systems-integration/wsi/separation.py, remaining common modes).
 [manifold]
-aft = { x = [66.92, 67.42], r = [0.96, 1.14] }
-fwd = { x = [79.50, 80.15], r = [0.96, 1.14] }
+aft = { x = [66.92, 67.42], r = [0.96, 1.14], houses = ["breaker per HVDC bus 1-3 and bus-tie (ring A feed)", "data A/B switches", "isolation valves ECLSS-A/B, coolant A/B, water A/B"] }
+fwd = { x = [79.50, 80.15], r = [0.96, 1.14], houses = ["breaker per HVDC bus 1-3 and bus-tie (ring B feed)", "refuge bus breaker", "data A/B switches", "isolation valves ECLSS-B, coolant B, water B"] }
 
 # radial risers from the bus/data level down to the aft manifold; width is tangential
 [[riser]]

@@ -1,5 +1,8 @@
 # R9 input package: WSI to PSA (spine severance, utilities in the spine corridor)
 
+Revision 2 (WSI-1.1 CP1, 2026-12-03 evening): H6a rows corrected to the three-blade geometry (the first issue carried the
+pre-correction az 90/210/330, r 6.52 entry) and the S0 section added; PSA damage-class answers in section 6.
+
 Owner brief 2026-12-03 15:02Z (PSA Phase IV, section 5): investigate R9-A to R9-D with WSI; WSI stays the owner of the integrated
 configuration. This package is data and a proposal only. It changes no geometry, no canon and no shared WSI configuration.
 Source: the hardened WSI-1.0 build on `claude/cloud/wayfarer-systems-integration` (CP3), `data/architecture/wsi_1_0.json`,
@@ -27,7 +30,8 @@ The PSA span "X -87 to +109" is production -113.5 to +82.8. Production stations 
 | HVDC sector buses 1-3 | UR-BUS | 5.0 | 30 / 150 / 270 | -92 to 93.1 (risers) | yes: three sectors, 8.7 m apart |
 | Data A / B | UR-DATA | 4.6 | 0 / 180 | -140 to 160 | yes: opposite sides, 9.2 m apart |
 | L2 NaK transport loops (6) | UR-NAK | 5.8 | 10/50/130/170/250/290 | -81.6 to 40.4 | yes: paired per blade |
-| H6a hot trunks | UR-H6A | 6.52 (outside hull) | 90 / 210 / 330 | -111.6 to 41.0 | yes |
+| H6a hot trunks (4 per blade, one column) | UR-H6A | 6.13-9.67 (outside hull) | 13.75 / 133.75 / 253.75 (blade -16.25 deg) | -111.6 to 39.0 | yes: one column per blade, 120 deg apart |
+| H6a section S0 branch and manifolds | UR-H6A-S0 | 6.5-37 (blade roots) | 30 / 150 / 270 | -133.25 to -111.6 | yes: per blade |
 | MRU twin rails | UR-MRU | 4.6 | 255 / 285 | -92.7 to 92.0 | one lane (single function) |
 | MRU flight / yard swept tubes | K-MRU-F / -Y | lane 2.9 r 0.55 / lane 3.6 r 0.85 | about 270 | -92.7 to 92.0 | inner edge 2.35 m from the axis |
 | Drone crawler track DS-13 | drone_fleet | 6.15 (hull) | 110 | prod -157.5 to 68.4 | outside the hull |
@@ -150,3 +154,14 @@ compliant or temperature-controlled spine (a thermal owner row) rather than rigi
   (hatch plus tray splice), so keep segment joints aft of X 93.6 if possible.
 - Whether the hub span's 16.9 MN path (deck to cone) has a second path if the spine is cut between 93.6 and 107.65. Today the
   bypass collar alone would take the farm deck load; that is the governing structural case for S-HUB.
+
+## 6. PSA answers (2026-12-03 17:00Z and 21:00Z, PSA 40cf92e / 4b95640, structure byp4)
+
+- Survivable envelope for an S-AFT spine cut with R9-A stops: on-axis damage sphere <= 4.5 m (NOMINAL, residual lambda 2.31-2.44 on byp4).
+  The S-AFT utilities at r >= 4.6 m (data) and the H6a column (r >= 6.13 m) sit outside it; the MRU flight tube (inner edge 2.35 m) is inside.
+- Combined spine + rail pair + frame track (S4): NOMINAL with stops on byp4. Without stops, every severance except the aft-most bay is a mechanism.
+- R9-A ties: passive crushable stops, gap = local travel envelope, no rate lock; worst engagement 502 kN total (~11 kN per tie), 2-3 t for 144 units.
+- FE tie travel (intact thrust): aft end 58 mm (departure) / 43 mm (empty), 17-28 mm at X +81; thermal dominates, so the +-0.6 m stroke stands.
+- S-HUB cut (93.6-107.65): CATASTROPHIC with or without stops; the strut transfer (R9-B) is disproportionate (+108 t at lambda 0.08, lambda 0.52
+  at +1.9 kt) and crosses the LOW blades and the T-A farm. It goes to the owner as residual risk, with R9-D protection (sleeve 1.5-3 t) and the
+  WSI utility separation (section 4 items 2-5).
