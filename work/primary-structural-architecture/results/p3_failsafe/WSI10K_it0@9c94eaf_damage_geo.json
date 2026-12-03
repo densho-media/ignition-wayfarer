@@ -1,0 +1,3525 @@
+{
+ "provenance": {
+  "wsi_sha": "9c94eafaa27f6d8f4d7f8a344472a50a738015da",
+  "wsi_config_id": "WSI-1.0",
+  "wsi_sources": null,
+  "psa_code_sha": "a98fbb1f7009d8fd6eb8feb95a46d81ca5dd5662",
+  "psa_code_dirty": false,
+  "body_snapshot": "work/wayfarer-systems-integration/results/final/psa_input_WSI-1.0.json",
+  "body_snapshot_commit": "90b3dfd625ffde56aba55636b4f14b7d4105981c",
+  "interface": "psa-input/1",
+  "frame": "wsi-research",
+  "production_spec_sha": "a979dab90a12f48ef3c224fd494a5ed093dc1aba",
+  "production_pin": "6b863dd",
+  "build": {
+   "deck_shift": 0.65,
+   "mru_lanes": true
+  },
+  "closure": "WSI10K_it0@e7871cd.json",
+  "variant": "WSI10K_it0"
+ },
+ "geometry": {
+  "rail_circle_r": 5.0,
+  "rail_tube_r": 0.41482003555710045,
+  "pair_gap_axis_m": 1.4953534344370958,
+  "sector_gap_axis_m": 7.8152047241881855,
+  "R_reach_pair": 0.33285668166144744,
+  "R_reach_two_sectors": 3.492782326536992,
+  "R_reach_rail_and_spine": 1.8175899822214499,
+  "note": "an event of radius >= R_reach centred between the two tubes reaches both; with R 2.5 m, any pair gap < 5 m + 2 tube radii is a common mode"
+ },
+ "rows": [
+  {
+   "n_off": 17,
+   "groups": [
+    "diag:01",
+    "modframe:01",
+    "rail:01"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 1.6448965427465738,
+     "lam_static": 1.6448965427465738,
+     "lam_follower": 1.789504558453336,
+     "u_ult": 4141.381149682834,
+     "f_strength": 0.013321167954880572,
+     "chain": [
+      "diag:01",
+      "diag:01",
+      "diag:01",
+      "diag:01",
+      "diag:01",
+      "diag:01"
+     ],
+     "primary_in_chain": [],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 1.3628878366202115
+    },
+    {
+     "left": 0.0,
+     "lam": 1.9049886832013732,
+     "lam_static": 1.9049886832013732,
+     "lam_follower": 1.9466706136241552,
+     "u_ult": 3910.893223389296,
+     "f_strength": 0.032507826644908464,
+     "chain": [
+      "diag:01",
+      "diag:01",
+      "diag:01",
+      "diag:01",
+      "diag:01",
+      "diag:01"
+     ],
+     "primary_in_chain": [],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 1.5253773083444684
+    }
+   ],
+   "failover_springs": 2,
+   "lam_min": 1.6448965427465738,
+   "lam_residual_min": 1.3628878366202115,
+   "f_reduced": 0.013321167954880572,
+   "chain": [
+    "diag:01",
+    "diag:01",
+    "diag:01",
+    "diag:01",
+    "diag:01",
+    "diag:01"
+   ],
+   "cls": "COAST",
+   "kind": "sphere",
+   "name": "sphere R 2.5 X -111.2 (frame node) between pair",
+   "center": [
+    -111.25,
+    4.330127018922194,
+    2.4999999999999996
+   ],
+   "R": 2.5,
+   "rails_hit": [
+    21.4,
+    38.6
+   ],
+   "both_rails": true
+  },
+  {
+   "n_off": 14,
+   "groups": [
+    "diag:01",
+    "modframe:01",
+    "rail:01"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 1.7327055847272272,
+     "lam_static": 1.7327055847272272,
+     "lam_follower": 1.7898274197243151,
+     "u_ult": 6170.66977995887,
+     "f_strength": 0.018135245676069223,
+     "chain": [
+      "diag:01",
+      "diag:01",
+      "diag:01",
+      "diag:01",
+      "diag:01",
+      "diag:01"
+     ],
+     "primary_in_chain": [],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 1.4589802009519186
+    },
+    {
+     "left": 0.0,
+     "lam": 1.9416637315414844,
+     "lam_static": 1.9416637315414844,
+     "lam_follower": 1.9462915658019484,
+     "u_ult": 5834.283914982761,
+     "f_strength": 0.019938232681558258,
+     "chain": [
+      "diag:01",
+      "diag:01",
+      "diag:01",
+      "diag:01",
+      "diag:01",
+      "diag:01"
+     ],
+     "primary_in_chain": [],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 1.6243104847613719
+    }
+   ],
+   "failover_springs": 2,
+   "lam_min": 1.7327055847272272,
+   "lam_residual_min": 1.4589802009519186,
+   "f_reduced": 0.018135245676069223,
+   "chain": [
+    "diag:01",
+    "diag:01",
+    "diag:01",
+    "diag:01",
+    "diag:01",
+    "diag:01"
+   ],
+   "cls": "COAST",
+   "kind": "sphere",
+   "name": "sphere R 2.5 X -111.2 (frame node) on one rail",
+   "center": [
+    -111.25,
+    4.655279079312641,
+    1.824383921688098
+   ],
+   "R": 2.5,
+   "rails_hit": [
+    21.4,
+    38.6
+   ],
+   "both_rails": true
+  },
+  {
+   "n_off": 11,
+   "groups": [
+    "diag:01",
+    "modframe:01",
+    "rail:01"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 1.793747794115916,
+     "lam_static": 1.793747794115916,
+     "lam_follower": 1.800210572965443,
+     "u_ult": 5622.4513471381615,
+     "f_strength": 0.021554131216700453,
+     "chain": [
+      "diag:01",
+      "diag:01",
+      "diag:01",
+      "diag:01",
+      "diag:01",
+      "diag:01"
+     ],
+     "primary_in_chain": [],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 1.502364531112835
+    },
+    {
+     "left": 0.0,
+     "lam": 1.9575827895663678,
+     "lam_static": 1.9575827895663678,
+     "lam_follower": 1.9587943109683692,
+     "u_ult": 282.69554944801763,
+     "f_strength": 0.023679621086191906,
+     "chain": [
+      "diag:01",
+      "diag:01",
+      "diag:01",
+      "diag:01",
+      "diag:01",
+      "diag:01"
+     ],
+     "primary_in_chain": [],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 1.6421379241626712
+    }
+   ],
+   "failover_springs": 2,
+   "lam_min": 1.793747794115916,
+   "lam_residual_min": 1.502364531112835,
+   "f_reduced": 0.021554131216700453,
+   "chain": [
+    "diag:01",
+    "diag:01",
+    "diag:01",
+    "diag:01",
+    "diag:01",
+    "diag:01"
+   ],
+   "cls": "COAST",
+   "kind": "sphere",
+   "name": "sphere R 2.5 X -111.2 (frame node) outboard 1.5 m",
+   "center": [
+    -111.25,
+    5.629165124598852,
+    3.2499999999999996
+   ],
+   "R": 2.5,
+   "rails_hit": [
+    21.4,
+    38.6
+   ],
+   "both_rails": true
+  },
+  {
+   "n_off": 17,
+   "groups": [
+    "diag:01",
+    "modframe:01",
+    "rail:01"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 1.6448965427465738,
+     "lam_static": 1.6448965427465738,
+     "lam_follower": 1.789504558453336,
+     "u_ult": 4141.381149682834,
+     "f_strength": 0.013321167954880572,
+     "chain": [
+      "diag:01",
+      "diag:01",
+      "diag:01",
+      "diag:01",
+      "diag:01",
+      "diag:01"
+     ],
+     "primary_in_chain": [],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 1.3628878366202115
+    },
+    {
+     "left": 0.0,
+     "lam": 1.9049886832013732,
+     "lam_static": 1.9049886832013732,
+     "lam_follower": 1.9466706136241552,
+     "u_ult": 3910.893223389296,
+     "f_strength": 0.032507826644908464,
+     "chain": [
+      "diag:01",
+      "diag:01",
+      "diag:01",
+      "diag:01",
+      "diag:01",
+      "diag:01"
+     ],
+     "primary_in_chain": [],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 1.5253773083444684
+    }
+   ],
+   "failover_springs": 2,
+   "lam_min": 1.6448965427465738,
+   "lam_residual_min": 1.3628878366202115,
+   "f_reduced": 0.013321167954880572,
+   "chain": [
+    "diag:01",
+    "diag:01",
+    "diag:01",
+    "diag:01",
+    "diag:01",
+    "diag:01"
+   ],
+   "cls": "COAST",
+   "kind": "sphere",
+   "name": "sphere R 2.5 X -111.2 (frame node) inboard 1.5 m",
+   "center": [
+    -111.25,
+    3.0310889132455356,
+    1.7499999999999998
+   ],
+   "R": 2.5,
+   "rails_hit": [
+    21.4,
+    38.6
+   ],
+   "both_rails": true
+  },
+  {
+   "n_off": 19,
+   "groups": [
+    "diag:01",
+    "frame:01",
+    "modframe:01",
+    "rail:01"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 1.4484729016665367,
+     "lam_static": 1.506384147377684,
+     "lam_follower": 1.4484729016665367,
+     "u_ult": 3046.0616561397865,
+     "f_strength": 0.04742661036052921,
+     "chain": [
+      "diag:01",
+      "diag:01",
+      "diag:01",
+      "diag:01",
+      "diag:01",
+      "diag:01"
+     ],
+     "primary_in_chain": [],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 1.3343214504886416
+    },
+    {
+     "left": 0.0,
+     "lam": 1.6778198351617903,
+     "lam_static": 1.6778198351617903,
+     "lam_follower": 1.7637714682146903,
+     "u_ult": 316.80239479574533,
+     "f_strength": 0.052075086985980776,
+     "chain": [
+      "diag:01",
+      "diag:01",
+      "diag:01",
+      "diag:01",
+      "diag:01",
+      "diag:01"
+     ],
+     "primary_in_chain": [],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 1.4881842208094898
+    }
+   ],
+   "failover_springs": 4,
+   "lam_min": 1.4484729016665367,
+   "lam_residual_min": 1.3343214504886416,
+   "f_reduced": 0.04742661036052921,
+   "chain": [
+    "diag:01",
+    "diag:01",
+    "diag:01",
+    "diag:01",
+    "diag:01",
+    "diag:01"
+   ],
+   "cls": "COAST",
+   "kind": "sphere",
+   "name": "sphere R 2.5 X -109.2 (mid-bay) between pair",
+   "center": [
+    -109.25,
+    4.330127018922194,
+    2.4999999999999996
+   ],
+   "R": 2.5,
+   "rails_hit": [
+    21.4,
+    38.6
+   ],
+   "both_rails": true
+  },
+  {
+   "n_off": 22,
+   "groups": [
+    "diag:01",
+    "frame:01",
+    "modframe:01",
+    "rail:01"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 1.4360657787881788,
+     "lam_static": 1.4615002250298854,
+     "lam_follower": 1.4360657787881788,
+     "u_ult": 3175.338213105135,
+     "f_strength": 0.039771555188327146,
+     "chain": [
+      "diag:01",
+      "diag:01",
+      "diag:01",
+      "diag:01",
+      "diag:01",
+      "diag:01"
+     ],
+     "primary_in_chain": [],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 1.306293242331594
+    },
+    {
+     "left": 0.0,
+     "lam": 1.635472796391696,
+     "lam_static": 1.635472796391696,
+     "lam_follower": 1.7665257282089435,
+     "u_ult": 1614.1430717244405,
+     "f_strength": 0.04380566099993678,
+     "chain": [
+      "diag:01",
+      "diag:01",
+      "diag:01",
+      "diag:01",
+      "diag:01",
+      "diag:01"
+     ],
+     "primary_in_chain": [],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 1.4531022191047667
+    }
+   ],
+   "failover_springs": 4,
+   "lam_min": 1.4360657787881788,
+   "lam_residual_min": 1.306293242331594,
+   "f_reduced": 0.039771555188327146,
+   "chain": [
+    "diag:01",
+    "diag:01",
+    "diag:01",
+    "diag:01",
+    "diag:01",
+    "diag:01"
+   ],
+   "cls": "COAST",
+   "kind": "sphere",
+   "name": "sphere R 2.5 X -109.2 (mid-bay) on one rail",
+   "center": [
+    -109.25,
+    4.655279079312641,
+    1.824383921688098
+   ],
+   "R": 2.5,
+   "rails_hit": [
+    21.4,
+    38.6
+   ],
+   "both_rails": true
+  },
+  {
+   "n_off": 19,
+   "groups": [
+    "diag:01",
+    "frame:01",
+    "modframe:01",
+    "rail:01"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 1.4484729023650287,
+     "lam_static": 1.5063841472379857,
+     "lam_follower": 1.4484729023650287,
+     "u_ult": 3046.0616561397865,
+     "f_strength": 0.04742661036052921,
+     "chain": [
+      "diag:01",
+      "diag:01",
+      "diag:01",
+      "diag:01",
+      "diag:01",
+      "diag:01"
+     ],
+     "primary_in_chain": [],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 1.33432145062834
+    },
+    {
+     "left": 0.0,
+     "lam": 1.6778198351617903,
+     "lam_static": 1.6778198351617903,
+     "lam_follower": 1.7637714682146903,
+     "u_ult": 316.80239479574533,
+     "f_strength": 0.052075086985980776,
+     "chain": [
+      "diag:01",
+      "diag:01",
+      "diag:01",
+      "diag:01",
+      "diag:01",
+      "diag:01"
+     ],
+     "primary_in_chain": [],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 1.4881842208094898
+    }
+   ],
+   "failover_springs": 4,
+   "lam_min": 1.4484729023650287,
+   "lam_residual_min": 1.33432145062834,
+   "f_reduced": 0.04742661036052921,
+   "chain": [
+    "diag:01",
+    "diag:01",
+    "diag:01",
+    "diag:01",
+    "diag:01",
+    "diag:01"
+   ],
+   "cls": "COAST",
+   "kind": "sphere",
+   "name": "sphere R 2.5 X -109.2 (mid-bay) outboard 1.5 m",
+   "center": [
+    -109.25,
+    5.629165124598852,
+    3.2499999999999996
+   ],
+   "R": 2.5,
+   "rails_hit": [
+    21.4,
+    38.6
+   ],
+   "both_rails": true
+  },
+  {
+   "n_off": 19,
+   "groups": [
+    "diag:01",
+    "frame:01",
+    "modframe:01",
+    "rail:01"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 1.4484729019459337,
+     "lam_static": 1.5063841472379857,
+     "lam_follower": 1.4484729019459337,
+     "u_ult": 3046.0616561397865,
+     "f_strength": 0.04742661036052921,
+     "chain": [
+      "diag:01",
+      "diag:01",
+      "diag:01",
+      "diag:01",
+      "diag:01",
+      "diag:01"
+     ],
+     "primary_in_chain": [],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 1.3343214504886416
+    },
+    {
+     "left": 0.0,
+     "lam": 1.6778198351617903,
+     "lam_static": 1.6778198351617903,
+     "lam_follower": 1.7637714682146903,
+     "u_ult": 316.80239479574533,
+     "f_strength": 0.052075086985980776,
+     "chain": [
+      "diag:01",
+      "diag:01",
+      "diag:01",
+      "diag:01",
+      "diag:01",
+      "diag:01"
+     ],
+     "primary_in_chain": [],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 1.4881842208094898
+    }
+   ],
+   "failover_springs": 4,
+   "lam_min": 1.4484729019459337,
+   "lam_residual_min": 1.3343214504886416,
+   "f_reduced": 0.04742661036052921,
+   "chain": [
+    "diag:01",
+    "diag:01",
+    "diag:01",
+    "diag:01",
+    "diag:01",
+    "diag:01"
+   ],
+   "cls": "COAST",
+   "kind": "sphere",
+   "name": "sphere R 2.5 X -109.2 (mid-bay) inboard 1.5 m",
+   "center": [
+    -109.25,
+    3.0310889132455356,
+    1.7499999999999998
+   ],
+   "R": 2.5,
+   "rails_hit": [
+    21.4,
+    38.6
+   ],
+   "both_rails": true
+  },
+  {
+   "n_off": 11,
+   "groups": [
+    "diag:01",
+    "modframe:01",
+    "rail:01"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 1.7937477942556141,
+     "lam_static": 1.7937477942556141,
+     "lam_follower": 1.800210572965443,
+     "u_ult": 5622.4513471381615,
+     "f_strength": 0.021554131216700453,
+     "chain": [
+      "diag:01",
+      "diag:01",
+      "diag:01",
+      "diag:01",
+      "diag:01",
+      "diag:01"
+     ],
+     "primary_in_chain": [],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 1.502364531112835
+    },
+    {
+     "left": 0.0,
+     "lam": 1.9575827895663678,
+     "lam_static": 1.9575827895663678,
+     "lam_follower": 1.9587943109683692,
+     "u_ult": 282.69554944801763,
+     "f_strength": 0.023679621086191906,
+     "chain": [
+      "diag:01",
+      "diag:01",
+      "diag:01",
+      "diag:01",
+      "diag:01",
+      "diag:01"
+     ],
+     "primary_in_chain": [],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 1.6421379241626712
+    }
+   ],
+   "failover_springs": 2,
+   "lam_min": 1.7937477942556141,
+   "lam_residual_min": 1.502364531112835,
+   "f_reduced": 0.021554131216700453,
+   "chain": [
+    "diag:01",
+    "diag:01",
+    "diag:01",
+    "diag:01",
+    "diag:01",
+    "diag:01"
+   ],
+   "cls": "COAST",
+   "kind": "sphere",
+   "name": "sphere R 1.5 X -111.2 (frame node) between pair",
+   "center": [
+    -111.25,
+    4.330127018922194,
+    2.4999999999999996
+   ],
+   "R": 1.5,
+   "rails_hit": [
+    21.4,
+    38.6
+   ],
+   "both_rails": true
+  },
+  {
+   "n_off": 17,
+   "groups": [
+    "diag:01",
+    "modframe:01",
+    "rail:01"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 1.6448965427465738,
+     "lam_static": 1.6448965427465738,
+     "lam_follower": 1.789504558453336,
+     "u_ult": 4141.381149682834,
+     "f_strength": 0.013321167954880572,
+     "chain": [
+      "diag:01",
+      "diag:01",
+      "diag:01",
+      "diag:01",
+      "diag:01",
+      "diag:01"
+     ],
+     "primary_in_chain": [],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 1.36288783675991
+    },
+    {
+     "left": 0.0,
+     "lam": 1.9049886830616747,
+     "lam_static": 1.9049886830616747,
+     "lam_follower": 1.9466706136241552,
+     "u_ult": 3910.893223389296,
+     "f_strength": 0.032507826644908464,
+     "chain": [
+      "diag:01",
+      "diag:01",
+      "diag:01",
+      "diag:01",
+      "diag:01",
+      "diag:01"
+     ],
+     "primary_in_chain": [],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 1.5253773083444684
+    }
+   ],
+   "failover_springs": 2,
+   "lam_min": 1.6448965427465738,
+   "lam_residual_min": 1.36288783675991,
+   "f_reduced": 0.013321167954880572,
+   "chain": [
+    "diag:01",
+    "diag:01",
+    "diag:01",
+    "diag:01",
+    "diag:01",
+    "diag:01"
+   ],
+   "cls": "COAST",
+   "kind": "sphere",
+   "name": "sphere R 3.5 X -111.2 (frame node) between pair",
+   "center": [
+    -111.25,
+    4.330127018922194,
+    2.4999999999999996
+   ],
+   "R": 3.5,
+   "rails_hit": [
+    21.4,
+    38.6
+   ],
+   "both_rails": true
+  },
+  {
+   "n_off": 17,
+   "groups": [
+    "diag:04",
+    "diag:05",
+    "modframe:05",
+    "rail:04",
+    "rail:05"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 1.2700125520583243,
+     "lam_static": 1.2700125520583243,
+     "lam_follower": 2.0022280629258598,
+     "u_ult": 4.918813788219279,
+     "f_strength": 0.43584625908725283,
+     "chain": [
+      "diag:05",
+      "rail:05",
+      "diag:05",
+      "diag:05",
+      "diag:05",
+      "rail:05"
+     ],
+     "primary_in_chain": [
+      "rail:05",
+      "rail:05"
+     ],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 0.6881952119059862
+    },
+    {
+     "left": 0.0,
+     "lam": 1.6009294160641727,
+     "lam_static": 1.6009294160641727,
+     "lam_follower": 2.1756903130095444,
+     "u_ult": 3.1333000572842535,
+     "f_strength": 0.5851937111532578,
+     "chain": [
+      "diag:05",
+      "rail:05",
+      "rail:05",
+      "diag:05",
+      "diag:05",
+      "diag:05"
+     ],
+     "primary_in_chain": [
+      "rail:05",
+      "rail:05"
+     ],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 0.9743365831207482
+    }
+   ],
+   "failover_springs": 4,
+   "lam_min": 1.2700125520583243,
+   "lam_residual_min": 0.6881952119059862,
+   "f_reduced": 0.43584625908725283,
+   "chain": [
+    "diag:05",
+    "rail:05",
+    "diag:05",
+    "diag:05",
+    "diag:05",
+    "rail:05"
+   ],
+   "cls": "CATASTROPHIC",
+   "kind": "sphere",
+   "name": "sphere R 2.5 X -55.2 (frame node) between pair",
+   "center": [
+    -55.25,
+    4.330127018922194,
+    2.4999999999999996
+   ],
+   "R": 2.5,
+   "rails_hit": [
+    21.4,
+    38.6
+   ],
+   "both_rails": true
+  },
+  {
+   "n_off": 14,
+   "groups": [
+    "diag:04",
+    "diag:05",
+    "modframe:05",
+    "rail:04",
+    "rail:05"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 1.5169332521036267,
+     "lam_static": 1.5169332521036267,
+     "lam_follower": 1.9935704411007462,
+     "u_ult": 7.302074294722616,
+     "f_strength": 0.28052948809330286,
+     "chain": [
+      "diag:05",
+      "diag:05",
+      "rail:05",
+      "diag:05",
+      "diag:05",
+      "diag:05"
+     ],
+     "primary_in_chain": [
+      "rail:05"
+     ],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 0.7688675147015601
+    },
+    {
+     "left": 0.0,
+     "lam": 1.9655850685201588,
+     "lam_static": 1.9655850685201588,
+     "lam_follower": 2.166888782009482,
+     "u_ult": 4.818083382452827,
+     "f_strength": 0.3747219921453325,
+     "chain": [
+      "diag:05",
+      "diag:05",
+      "rail:05",
+      "rail:05",
+      "diag:05",
+      "diag:05"
+     ],
+     "primary_in_chain": [
+      "rail:05",
+      "rail:05"
+     ],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 1.0124732367228715
+    }
+   ],
+   "failover_springs": 3,
+   "lam_min": 1.5169332521036267,
+   "lam_residual_min": 0.7688675147015601,
+   "f_reduced": 0.28052948809330286,
+   "chain": [
+    "diag:05",
+    "diag:05",
+    "rail:05",
+    "diag:05",
+    "diag:05",
+    "diag:05"
+   ],
+   "cls": "CATASTROPHIC",
+   "kind": "sphere",
+   "name": "sphere R 2.5 X -55.2 (frame node) on one rail",
+   "center": [
+    -55.25,
+    4.655279079312641,
+    1.824383921688098
+   ],
+   "R": 2.5,
+   "rails_hit": [
+    21.4,
+    38.6
+   ],
+   "both_rails": true
+  },
+  {
+   "n_off": 11,
+   "groups": [
+    "diag:04",
+    "diag:05",
+    "modframe:05",
+    "rail:04",
+    "rail:05"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 1.6054038564674553,
+     "lam_static": 1.6054038564674553,
+     "lam_follower": 1.9917403837200247,
+     "u_ult": 5.591510279935828,
+     "f_strength": 0.33520555211472186,
+     "chain": [
+      "diag:05",
+      "diag:05",
+      "diag:05",
+      "rail:05",
+      "diag:05",
+      "diag:05"
+     ],
+     "primary_in_chain": [
+      "rail:05"
+     ],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 0.8742113612126559
+    },
+    {
+     "left": 0.0,
+     "lam": 2.1064910366199907,
+     "lam_static": 2.1064910366199907,
+     "lam_follower": 2.1687903099227697,
+     "u_ult": 3.9281508662061477,
+     "f_strength": 0.43807183714068765,
+     "chain": [
+      "diag:05",
+      "diag:05",
+      "diag:05",
+      "rail:05",
+      "rail:05",
+      "diag:05"
+     ],
+     "primary_in_chain": [
+      "rail:05",
+      "rail:05"
+     ],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 1.1260995337273925
+    }
+   ],
+   "failover_springs": 2,
+   "lam_min": 1.6054038564674553,
+   "lam_residual_min": 0.8742113612126559,
+   "f_reduced": 0.33520555211472186,
+   "chain": [
+    "diag:05",
+    "diag:05",
+    "diag:05",
+    "rail:05",
+    "diag:05",
+    "diag:05"
+   ],
+   "cls": "CATASTROPHIC",
+   "kind": "sphere",
+   "name": "sphere R 2.5 X -55.2 (frame node) outboard 1.5 m",
+   "center": [
+    -55.25,
+    5.629165124598852,
+    3.2499999999999996
+   ],
+   "R": 2.5,
+   "rails_hit": [
+    21.4,
+    38.6
+   ],
+   "both_rails": true
+  },
+  {
+   "n_off": 17,
+   "groups": [
+    "diag:04",
+    "diag:05",
+    "modframe:05",
+    "rail:04",
+    "rail:05"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 1.2700125519186258,
+     "lam_static": 1.2700125519186258,
+     "lam_follower": 2.002228063065558,
+     "u_ult": 4.918813788219279,
+     "f_strength": 0.43584625908725283,
+     "chain": [
+      "diag:05",
+      "rail:05",
+      "diag:05",
+      "diag:05",
+      "diag:05",
+      "rail:05"
+     ],
+     "primary_in_chain": [
+      "rail:05",
+      "rail:05"
+     ],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 0.6881952120456846
+    },
+    {
+     "left": 0.0,
+     "lam": 1.6009294159244742,
+     "lam_static": 1.6009294159244742,
+     "lam_follower": 2.175690312869846,
+     "u_ult": 3.1333000572842535,
+     "f_strength": 0.5851937111532578,
+     "chain": [
+      "diag:05",
+      "rail:05",
+      "rail:05",
+      "diag:05",
+      "diag:05",
+      "diag:05"
+     ],
+     "primary_in_chain": [
+      "rail:05",
+      "rail:05"
+     ],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 0.9743365831207482
+    }
+   ],
+   "failover_springs": 4,
+   "lam_min": 1.2700125519186258,
+   "lam_residual_min": 0.6881952120456846,
+   "f_reduced": 0.43584625908725283,
+   "chain": [
+    "diag:05",
+    "rail:05",
+    "diag:05",
+    "diag:05",
+    "diag:05",
+    "rail:05"
+   ],
+   "cls": "CATASTROPHIC",
+   "kind": "sphere",
+   "name": "sphere R 2.5 X -55.2 (frame node) inboard 1.5 m",
+   "center": [
+    -55.25,
+    3.0310889132455356,
+    1.7499999999999998
+   ],
+   "R": 2.5,
+   "rails_hit": [
+    21.4,
+    38.6
+   ],
+   "both_rails": true
+  },
+  {
+   "n_off": 19,
+   "groups": [
+    "diag:04",
+    "diag:05",
+    "frame:05",
+    "modframe:05",
+    "rail:04",
+    "rail:05"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 1.2512421873863784,
+     "lam_static": 1.2512421873863784,
+     "lam_follower": 1.9560706678312272,
+     "u_ult": 2.643925888968568,
+     "f_strength": 0.6235403906940696,
+     "chain": [
+      "diag:05",
+      "rail:05",
+      "rail:05",
+      "diag:05",
+      "diag:05",
+      "diag:05"
+     ],
+     "primary_in_chain": [
+      "rail:05",
+      "rail:05"
+     ],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 0.8982480180915445
+    },
+    {
+     "left": 0.0,
+     "lam": 1.5798846102319655,
+     "lam_static": 1.5798846102319655,
+     "lam_follower": 2.1365827617701147,
+     "u_ult": 1.9998456645937055,
+     "f_strength": 0.7519130514774571,
+     "chain": [
+      "rail:05",
+      "rail:05",
+      "diag:05",
+      "diag:05",
+      "diag:05",
+      "diag:05"
+     ],
+     "primary_in_chain": [
+      "rail:05",
+      "rail:05"
+     ],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 1.1456861552316693
+    }
+   ],
+   "failover_springs": 4,
+   "lam_min": 1.2512421873863784,
+   "lam_residual_min": 0.8982480180915445,
+   "f_reduced": 0.6235403906940696,
+   "chain": [
+    "diag:05",
+    "rail:05",
+    "rail:05",
+    "diag:05",
+    "diag:05",
+    "diag:05"
+   ],
+   "cls": "CATASTROPHIC",
+   "kind": "sphere",
+   "name": "sphere R 2.5 X -53.2 (mid-bay) between pair",
+   "center": [
+    -53.25,
+    4.330127018922194,
+    2.4999999999999996
+   ],
+   "R": 2.5,
+   "rails_hit": [
+    21.4,
+    38.6
+   ],
+   "both_rails": true
+  },
+  {
+   "n_off": 23,
+   "groups": [
+    "diag:04",
+    "diag:05",
+    "frame:05",
+    "modframe:05",
+    "rail:04",
+    "rail:05"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 1.1445490039419384,
+     "lam_static": 1.1445490039419384,
+     "lam_follower": 1.9623866590205576,
+     "u_ult": 3.340425592909343,
+     "f_strength": 0.5127928226811357,
+     "chain": [
+      "diag:05",
+      "rail:05",
+      "rail:05",
+      "diag:05",
+      "diag:05",
+      "diag:05"
+     ],
+     "primary_in_chain": [
+      "rail:05",
+      "rail:05"
+     ],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 0.7972784478217363
+    },
+    {
+     "left": 0.0,
+     "lam": 1.4309758231043817,
+     "lam_static": 1.4309758231043817,
+     "lam_follower": 2.1380219358019525,
+     "u_ult": 2.4755543377254567,
+     "f_strength": 0.6554175726275958,
+     "chain": [
+      "diag:05",
+      "rail:05",
+      "rail:05",
+      "diag:05",
+      "diag:05",
+      "diag:05"
+     ],
+     "primary_in_chain": [
+      "rail:05",
+      "rail:05"
+     ],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 0.9621086090337486
+    }
+   ],
+   "failover_springs": 5,
+   "lam_min": 1.1445490039419384,
+   "lam_residual_min": 0.7972784478217363,
+   "f_reduced": 0.5127928226811357,
+   "chain": [
+    "diag:05",
+    "rail:05",
+    "rail:05",
+    "diag:05",
+    "diag:05",
+    "diag:05"
+   ],
+   "cls": "CATASTROPHIC",
+   "kind": "sphere",
+   "name": "sphere R 2.5 X -53.2 (mid-bay) on one rail",
+   "center": [
+    -53.25,
+    4.655279079312641,
+    1.824383921688098
+   ],
+   "R": 2.5,
+   "rails_hit": [
+    21.4,
+    38.6
+   ],
+   "both_rails": true
+  },
+  {
+   "n_off": 19,
+   "groups": [
+    "diag:04",
+    "diag:05",
+    "frame:05",
+    "modframe:05",
+    "rail:04",
+    "rail:05"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 1.2512421875260769,
+     "lam_static": 1.2512421875260769,
+     "lam_follower": 1.9560706678312272,
+     "u_ult": 2.643925888968568,
+     "f_strength": 0.6235403906940696,
+     "chain": [
+      "diag:05",
+      "rail:05",
+      "rail:05",
+      "diag:05",
+      "diag:05",
+      "diag:05"
+     ],
+     "primary_in_chain": [
+      "rail:05",
+      "rail:05"
+     ],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 0.8982480180915445
+    },
+    {
+     "left": 0.0,
+     "lam": 1.5798846102319655,
+     "lam_static": 1.5798846102319655,
+     "lam_follower": 2.1365827617701147,
+     "u_ult": 1.9998456645937055,
+     "f_strength": 0.7519130514774571,
+     "chain": [
+      "rail:05",
+      "rail:05",
+      "diag:05",
+      "diag:05",
+      "diag:05",
+      "diag:05"
+     ],
+     "primary_in_chain": [
+      "rail:05",
+      "rail:05"
+     ],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 1.1456861549522728
+    }
+   ],
+   "failover_springs": 4,
+   "lam_min": 1.2512421875260769,
+   "lam_residual_min": 0.8982480180915445,
+   "f_reduced": 0.6235403906940696,
+   "chain": [
+    "diag:05",
+    "rail:05",
+    "rail:05",
+    "diag:05",
+    "diag:05",
+    "diag:05"
+   ],
+   "cls": "CATASTROPHIC",
+   "kind": "sphere",
+   "name": "sphere R 2.5 X -53.2 (mid-bay) outboard 1.5 m",
+   "center": [
+    -53.25,
+    5.629165124598852,
+    3.2499999999999996
+   ],
+   "R": 2.5,
+   "rails_hit": [
+    21.4,
+    38.6
+   ],
+   "both_rails": true
+  },
+  {
+   "n_off": 19,
+   "groups": [
+    "diag:04",
+    "diag:05",
+    "frame:05",
+    "modframe:05",
+    "rail:04",
+    "rail:05"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 1.2512421873863784,
+     "lam_static": 1.2512421873863784,
+     "lam_follower": 1.9560706678312272,
+     "u_ult": 2.643925888968568,
+     "f_strength": 0.6235403906940696,
+     "chain": [
+      "diag:05",
+      "rail:05",
+      "rail:05",
+      "diag:05",
+      "diag:05",
+      "diag:05"
+     ],
+     "primary_in_chain": [
+      "rail:05",
+      "rail:05"
+     ],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 0.8982480180915445
+    },
+    {
+     "left": 0.0,
+     "lam": 1.5798846102319655,
+     "lam_static": 1.5798846102319655,
+     "lam_follower": 2.136582761909813,
+     "u_ult": 1.9998456645937055,
+     "f_strength": 0.7519130514774571,
+     "chain": [
+      "rail:05",
+      "rail:05",
+      "diag:05",
+      "diag:05",
+      "diag:05",
+      "diag:05"
+     ],
+     "primary_in_chain": [
+      "rail:05",
+      "rail:05"
+     ],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 1.1456861552316693
+    }
+   ],
+   "failover_springs": 4,
+   "lam_min": 1.2512421873863784,
+   "lam_residual_min": 0.8982480180915445,
+   "f_reduced": 0.6235403906940696,
+   "chain": [
+    "diag:05",
+    "rail:05",
+    "rail:05",
+    "diag:05",
+    "diag:05",
+    "diag:05"
+   ],
+   "cls": "CATASTROPHIC",
+   "kind": "sphere",
+   "name": "sphere R 2.5 X -53.2 (mid-bay) inboard 1.5 m",
+   "center": [
+    -53.25,
+    3.0310889132455356,
+    1.7499999999999998
+   ],
+   "R": 2.5,
+   "rails_hit": [
+    21.4,
+    38.6
+   ],
+   "both_rails": true
+  },
+  {
+   "n_off": 11,
+   "groups": [
+    "diag:04",
+    "diag:05",
+    "modframe:05",
+    "rail:04",
+    "rail:05"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 1.6054038564674553,
+     "lam_static": 1.6054038564674553,
+     "lam_follower": 1.9917403837200247,
+     "u_ult": 5.591510279935828,
+     "f_strength": 0.33520555211472186,
+     "chain": [
+      "diag:05",
+      "diag:05",
+      "diag:05",
+      "rail:05",
+      "diag:05",
+      "diag:05"
+     ],
+     "primary_in_chain": [
+      "rail:05"
+     ],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 0.8742113612126559
+    },
+    {
+     "left": 0.0,
+     "lam": 2.106491036759689,
+     "lam_static": 2.106491036759689,
+     "lam_follower": 2.1687903097830716,
+     "u_ult": 3.9281508662061477,
+     "f_strength": 0.43807183714068765,
+     "chain": [
+      "diag:05",
+      "diag:05",
+      "diag:05",
+      "rail:05",
+      "rail:05",
+      "diag:05"
+     ],
+     "primary_in_chain": [
+      "rail:05",
+      "rail:05"
+     ],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 1.1260995337273925
+    }
+   ],
+   "failover_springs": 2,
+   "lam_min": 1.6054038564674553,
+   "lam_residual_min": 0.8742113612126559,
+   "f_reduced": 0.33520555211472186,
+   "chain": [
+    "diag:05",
+    "diag:05",
+    "diag:05",
+    "rail:05",
+    "diag:05",
+    "diag:05"
+   ],
+   "cls": "CATASTROPHIC",
+   "kind": "sphere",
+   "name": "sphere R 1.5 X -55.2 (frame node) between pair",
+   "center": [
+    -55.25,
+    4.330127018922194,
+    2.4999999999999996
+   ],
+   "R": 1.5,
+   "rails_hit": [
+    21.4,
+    38.6
+   ],
+   "both_rails": true
+  },
+  {
+   "n_off": 17,
+   "groups": [
+    "diag:04",
+    "diag:05",
+    "modframe:05",
+    "rail:04",
+    "rail:05"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 1.2700125519186258,
+     "lam_static": 1.2700125519186258,
+     "lam_follower": 2.002228063065558,
+     "u_ult": 4.918813788219279,
+     "f_strength": 0.43584625908725283,
+     "chain": [
+      "diag:05",
+      "rail:05",
+      "diag:05",
+      "diag:05",
+      "diag:05",
+      "rail:05"
+     ],
+     "primary_in_chain": [
+      "rail:05",
+      "rail:05"
+     ],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 0.6881952120456846
+    },
+    {
+     "left": 0.0,
+     "lam": 1.6009294160641727,
+     "lam_static": 1.6009294160641727,
+     "lam_follower": 2.175690313149243,
+     "u_ult": 3.1333000572842535,
+     "f_strength": 0.5851937111532578,
+     "chain": [
+      "diag:05",
+      "rail:05",
+      "rail:05",
+      "diag:05",
+      "diag:05",
+      "diag:05"
+     ],
+     "primary_in_chain": [
+      "rail:05",
+      "rail:05"
+     ],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 0.9743365831207482
+    }
+   ],
+   "failover_springs": 4,
+   "lam_min": 1.2700125519186258,
+   "lam_residual_min": 0.6881952120456846,
+   "f_reduced": 0.43584625908725283,
+   "chain": [
+    "diag:05",
+    "rail:05",
+    "diag:05",
+    "diag:05",
+    "diag:05",
+    "rail:05"
+   ],
+   "cls": "CATASTROPHIC",
+   "kind": "sphere",
+   "name": "sphere R 3.5 X -55.2 (frame node) between pair",
+   "center": [
+    -55.25,
+    4.330127018922194,
+    2.4999999999999996
+   ],
+   "R": 3.5,
+   "rails_hit": [
+    21.4,
+    38.6
+   ],
+   "both_rails": true
+  },
+  {
+   "n_off": 17,
+   "groups": [
+    "diag:08",
+    "modframe:08",
+    "rail:08"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 0.8904117797501383,
+     "lam_static": 0.8904117797501383,
+     "lam_follower": 2.020223956508562,
+     "u_ult": 1620.0759209864505,
+     "f_strength": 0.11501454203602618,
+     "chain": [
+      "diag:08",
+      "diag:08",
+      "diag:08",
+      "diag:08",
+      "diag:09",
+      "diag:09"
+     ],
+     "primary_in_chain": [],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 0.7599210685584695
+    },
+    {
+     "left": 0.0,
+     "lam": 1.2530194975901394,
+     "lam_static": 1.2530194975901394,
+     "lam_follower": 2.1794423954095685,
+     "u_ult": 13.77939411017449,
+     "f_strength": 0.27226522812835297,
+     "chain": [
+      "diag:08",
+      "diag:08",
+      "diag:08",
+      "diag:09",
+      "diag:08",
+      "diag:08"
+     ],
+     "primary_in_chain": [],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 1.0539537794888019
+    }
+   ],
+   "failover_springs": 4,
+   "lam_min": 0.8904117797501383,
+   "lam_residual_min": 0.7599210685584695,
+   "f_reduced": 0.11501454203602618,
+   "chain": [
+    "diag:08",
+    "diag:08",
+    "diag:08",
+    "diag:08",
+    "diag:09",
+    "diag:09"
+   ],
+   "cls": "CATASTROPHIC",
+   "kind": "sphere",
+   "name": "sphere R 2.5 X +0.8 (frame node) between pair",
+   "center": [
+    0.75,
+    4.330127018922194,
+    2.4999999999999996
+   ],
+   "R": 2.5,
+   "rails_hit": [
+    21.4,
+    38.6
+   ],
+   "both_rails": true
+  },
+  {
+   "n_off": 14,
+   "groups": [
+    "diag:08",
+    "modframe:08",
+    "rail:08"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 0.9697761733084915,
+     "lam_static": 0.9697761733084915,
+     "lam_follower": 1.9795212850905952,
+     "u_ult": 42.70232054757488,
+     "f_strength": 0.07823809994477987,
+     "chain": [
+      "diag:08",
+      "diag:08",
+      "diag:08",
+      "diag:08",
+      "diag:09",
+      "diag:08"
+     ],
+     "primary_in_chain": [],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 0.7706830655224621
+    },
+    {
+     "left": 0.0,
+     "lam": 1.368750700727105,
+     "lam_static": 1.368750700727105,
+     "lam_follower": 2.1799881024286156,
+     "u_ult": 14.116315327586872,
+     "f_strength": 0.11862422498635941,
+     "chain": [
+      "diag:08",
+      "diag:08",
+      "diag:08",
+      "diag:08",
+      "diag:08",
+      "diag:09"
+     ],
+     "primary_in_chain": [],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 1.071164978435263
+    }
+   ],
+   "failover_springs": 3,
+   "lam_min": 0.9697761733084915,
+   "lam_residual_min": 0.7706830655224621,
+   "f_reduced": 0.07823809994477987,
+   "chain": [
+    "diag:08",
+    "diag:08",
+    "diag:08",
+    "diag:08",
+    "diag:09",
+    "diag:08"
+   ],
+   "cls": "CATASTROPHIC",
+   "kind": "sphere",
+   "name": "sphere R 2.5 X +0.8 (frame node) on one rail",
+   "center": [
+    0.75,
+    4.655279079312641,
+    1.824383921688098
+   ],
+   "R": 2.5,
+   "rails_hit": [
+    21.4,
+    38.6
+   ],
+   "both_rails": true
+  },
+  {
+   "n_off": 11,
+   "groups": [
+    "diag:08",
+    "modframe:08",
+    "rail:08"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 1.0256041456013916,
+     "lam_static": 1.0256041456013916,
+     "lam_follower": 2.0247908497229217,
+     "u_ult": 19.48644197501991,
+     "f_strength": 0.08785634763999463,
+     "chain": [
+      "diag:08",
+      "diag:08",
+      "diag:08",
+      "diag:08",
+      "diag:08",
+      "diag:08"
+     ],
+     "primary_in_chain": [],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 0.7739709102082999
+    },
+    {
+     "left": 0.0,
+     "lam": 1.4526603992097085,
+     "lam_static": 1.4526603992097085,
+     "lam_follower": 2.1838552488014096,
+     "u_ult": 12.557747522053315,
+     "f_strength": 0.13251366583630966,
+     "chain": [
+      "diag:08",
+      "diag:08",
+      "diag:08",
+      "diag:08",
+      "diag:08",
+      "diag:08"
+     ],
+     "primary_in_chain": [],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 1.0799348163418474
+    }
+   ],
+   "failover_springs": 2,
+   "lam_min": 1.0256041456013916,
+   "lam_residual_min": 0.7739709102082999,
+   "f_reduced": 0.08785634763999463,
+   "chain": [
+    "diag:08",
+    "diag:08",
+    "diag:08",
+    "diag:08",
+    "diag:08",
+    "diag:08"
+   ],
+   "cls": "CATASTROPHIC",
+   "kind": "sphere",
+   "name": "sphere R 2.5 X +0.8 (frame node) outboard 1.5 m",
+   "center": [
+    0.75,
+    5.629165124598852,
+    3.2499999999999996
+   ],
+   "R": 2.5,
+   "rails_hit": [
+    21.4,
+    38.6
+   ],
+   "both_rails": true
+  },
+  {
+   "n_off": 17,
+   "groups": [
+    "diag:08",
+    "modframe:08",
+    "rail:08"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 0.8904117796104399,
+     "lam_static": 0.8904117796104399,
+     "lam_follower": 2.02022395664826,
+     "u_ult": 1620.0759209864505,
+     "f_strength": 0.11501454203602618,
+     "chain": [
+      "diag:08",
+      "diag:08",
+      "diag:08",
+      "diag:08",
+      "diag:09",
+      "diag:09"
+     ],
+     "primary_in_chain": [],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 0.7599210685584695
+    },
+    {
+     "left": 0.0,
+     "lam": 1.2530194975901394,
+     "lam_static": 1.2530194975901394,
+     "lam_follower": 2.179442395549267,
+     "u_ult": 13.77939411017449,
+     "f_strength": 0.27226522812835297,
+     "chain": [
+      "diag:08",
+      "diag:08",
+      "diag:08",
+      "diag:09",
+      "diag:08",
+      "diag:08"
+     ],
+     "primary_in_chain": [],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 1.0539537796285003
+    }
+   ],
+   "failover_springs": 4,
+   "lam_min": 0.8904117796104399,
+   "lam_residual_min": 0.7599210685584695,
+   "f_reduced": 0.11501454203602618,
+   "chain": [
+    "diag:08",
+    "diag:08",
+    "diag:08",
+    "diag:08",
+    "diag:09",
+    "diag:09"
+   ],
+   "cls": "CATASTROPHIC",
+   "kind": "sphere",
+   "name": "sphere R 2.5 X +0.8 (frame node) inboard 1.5 m",
+   "center": [
+    0.75,
+    3.0310889132455356,
+    1.7499999999999998
+   ],
+   "R": 2.5,
+   "rails_hit": [
+    21.4,
+    38.6
+   ],
+   "both_rails": true
+  },
+  {
+   "n_off": 19,
+   "groups": [
+    "diag:08",
+    "frame:08",
+    "modframe:08",
+    "rail:08"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 0.8807652424089609,
+     "lam_static": 0.8807652424089609,
+     "lam_follower": 1.9358773243613538,
+     "u_ult": 7.860161846251849,
+     "f_strength": 0.21250062899831096,
+     "chain": [
+      "diag:08",
+      "diag:08",
+      "diag:08",
+      "diag:08",
+      "diag:09",
+      "diag:08"
+     ],
+     "primary_in_chain": [],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 0.772303282096982
+    },
+    {
+     "left": 0.0,
+     "lam": 1.243068208079785,
+     "lam_static": 1.243068208079785,
+     "lam_follower": 2.138452238263562,
+     "u_ult": 5.100417281203413,
+     "f_strength": 0.30584202260767185,
+     "chain": [
+      "diag:08",
+      "diag:08",
+      "diag:08",
+      "diag:08",
+      "diag:09",
+      "diag:08"
+     ],
+     "primary_in_chain": [],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 1.0653743012342605
+    }
+   ],
+   "failover_springs": 4,
+   "lam_min": 0.8807652424089609,
+   "lam_residual_min": 0.772303282096982,
+   "f_reduced": 0.21250062899831096,
+   "chain": [
+    "diag:08",
+    "diag:08",
+    "diag:08",
+    "diag:08",
+    "diag:09",
+    "diag:08"
+   ],
+   "cls": "CATASTROPHIC",
+   "kind": "sphere",
+   "name": "sphere R 2.5 X +2.8 (mid-bay) between pair",
+   "center": [
+    2.75,
+    4.330127018922194,
+    2.4999999999999996
+   ],
+   "R": 2.5,
+   "rails_hit": [
+    21.4,
+    38.6
+   ],
+   "both_rails": true
+  },
+  {
+   "n_off": 22,
+   "groups": [
+    "diag:08",
+    "frame:08",
+    "modframe:08",
+    "rail:08"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 0.8338231338188051,
+     "lam_static": 0.8338231338188051,
+     "lam_follower": 1.8941128267440943,
+     "u_ult": 8.624708298981101,
+     "f_strength": 0.1863918123712851,
+     "chain": [
+      "diag:08",
+      "diag:08",
+      "diag:09",
+      "diag:08",
+      "diag:08",
+      "diag:09"
+     ],
+     "primary_in_chain": [],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 0.7538273264653979
+    },
+    {
+     "left": 0.0,
+     "lam": 1.1737472488079224,
+     "lam_static": 1.1737472488079224,
+     "lam_follower": 2.1948826862499113,
+     "u_ult": 7.256330720918717,
+     "f_strength": 0.24041458136091523,
+     "chain": [
+      "diag:08",
+      "diag:08",
+      "diag:08",
+      "diag:08",
+      "diag:08",
+      "diag:09"
+     ],
+     "primary_in_chain": [],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 1.0823280317243187
+    }
+   ],
+   "failover_springs": 4,
+   "lam_min": 0.8338231338188051,
+   "lam_residual_min": 0.7538273264653979,
+   "f_reduced": 0.1863918123712851,
+   "chain": [
+    "diag:08",
+    "diag:08",
+    "diag:09",
+    "diag:08",
+    "diag:08",
+    "diag:09"
+   ],
+   "cls": "CATASTROPHIC",
+   "kind": "sphere",
+   "name": "sphere R 2.5 X +2.8 (mid-bay) on one rail",
+   "center": [
+    2.75,
+    4.655279079312641,
+    1.824383921688098
+   ],
+   "R": 2.5,
+   "rails_hit": [
+    21.4,
+    38.6
+   ],
+   "both_rails": true
+  },
+  {
+   "n_off": 19,
+   "groups": [
+    "diag:08",
+    "frame:08",
+    "modframe:08",
+    "rail:08"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 0.8807652424089609,
+     "lam_static": 0.8807652424089609,
+     "lam_follower": 1.9358773243613538,
+     "u_ult": 7.860161846251849,
+     "f_strength": 0.21250062899831096,
+     "chain": [
+      "diag:08",
+      "diag:08",
+      "diag:08",
+      "diag:08",
+      "diag:09",
+      "diag:08"
+     ],
+     "primary_in_chain": [],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 0.7723032822366803
+    },
+    {
+     "left": 0.0,
+     "lam": 1.243068208079785,
+     "lam_static": 1.243068208079785,
+     "lam_follower": 2.138452238263562,
+     "u_ult": 5.100417281203413,
+     "f_strength": 0.30584202260767185,
+     "chain": [
+      "diag:08",
+      "diag:08",
+      "diag:08",
+      "diag:08",
+      "diag:09",
+      "diag:08"
+     ],
+     "primary_in_chain": [],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 1.0653743013739587
+    }
+   ],
+   "failover_springs": 4,
+   "lam_min": 0.8807652424089609,
+   "lam_residual_min": 0.7723032822366803,
+   "f_reduced": 0.21250062899831096,
+   "chain": [
+    "diag:08",
+    "diag:08",
+    "diag:08",
+    "diag:08",
+    "diag:09",
+    "diag:08"
+   ],
+   "cls": "CATASTROPHIC",
+   "kind": "sphere",
+   "name": "sphere R 2.5 X +2.8 (mid-bay) outboard 1.5 m",
+   "center": [
+    2.75,
+    5.629165124598852,
+    3.2499999999999996
+   ],
+   "R": 2.5,
+   "rails_hit": [
+    21.4,
+    38.6
+   ],
+   "both_rails": true
+  },
+  {
+   "n_off": 19,
+   "groups": [
+    "diag:08",
+    "frame:08",
+    "modframe:08",
+    "rail:08"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 0.8807652422692624,
+     "lam_static": 0.8807652422692624,
+     "lam_follower": 1.9358773242216554,
+     "u_ult": 7.860161846251849,
+     "f_strength": 0.21250062899831096,
+     "chain": [
+      "diag:08",
+      "diag:08",
+      "diag:08",
+      "diag:08",
+      "diag:09",
+      "diag:08"
+     ],
+     "primary_in_chain": [],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 0.7723032822366803
+    },
+    {
+     "left": 0.0,
+     "lam": 1.243068208079785,
+     "lam_static": 1.243068208079785,
+     "lam_follower": 2.138452238263562,
+     "u_ult": 5.100417281203413,
+     "f_strength": 0.30584202260767185,
+     "chain": [
+      "diag:08",
+      "diag:08",
+      "diag:08",
+      "diag:08",
+      "diag:09",
+      "diag:08"
+     ],
+     "primary_in_chain": [],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 1.0653743013739587
+    }
+   ],
+   "failover_springs": 4,
+   "lam_min": 0.8807652422692624,
+   "lam_residual_min": 0.7723032822366803,
+   "f_reduced": 0.21250062899831096,
+   "chain": [
+    "diag:08",
+    "diag:08",
+    "diag:08",
+    "diag:08",
+    "diag:09",
+    "diag:08"
+   ],
+   "cls": "CATASTROPHIC",
+   "kind": "sphere",
+   "name": "sphere R 2.5 X +2.8 (mid-bay) inboard 1.5 m",
+   "center": [
+    2.75,
+    3.0310889132455356,
+    1.7499999999999998
+   ],
+   "R": 2.5,
+   "rails_hit": [
+    21.4,
+    38.6
+   ],
+   "both_rails": true
+  },
+  {
+   "n_off": 11,
+   "groups": [
+    "diag:08",
+    "modframe:08",
+    "rail:08"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 1.0256041457410898,
+     "lam_static": 1.0256041457410898,
+     "lam_follower": 2.02479084986262,
+     "u_ult": 19.48644197501991,
+     "f_strength": 0.08785634763999463,
+     "chain": [
+      "diag:08",
+      "diag:08",
+      "diag:08",
+      "diag:08",
+      "diag:08",
+      "diag:08"
+     ],
+     "primary_in_chain": [],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 0.7739709100686014
+    },
+    {
+     "left": 0.0,
+     "lam": 1.4526603993494067,
+     "lam_static": 1.4526603993494067,
+     "lam_follower": 2.1838552488014096,
+     "u_ult": 12.557747522053315,
+     "f_strength": 0.13251366583630966,
+     "chain": [
+      "diag:08",
+      "diag:08",
+      "diag:08",
+      "diag:08",
+      "diag:08",
+      "diag:08"
+     ],
+     "primary_in_chain": [],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 1.0799348164815457
+    }
+   ],
+   "failover_springs": 2,
+   "lam_min": 1.0256041457410898,
+   "lam_residual_min": 0.7739709100686014,
+   "f_reduced": 0.08785634763999463,
+   "chain": [
+    "diag:08",
+    "diag:08",
+    "diag:08",
+    "diag:08",
+    "diag:08",
+    "diag:08"
+   ],
+   "cls": "CATASTROPHIC",
+   "kind": "sphere",
+   "name": "sphere R 1.5 X +0.8 (frame node) between pair",
+   "center": [
+    0.75,
+    4.330127018922194,
+    2.4999999999999996
+   ],
+   "R": 1.5,
+   "rails_hit": [
+    21.4,
+    38.6
+   ],
+   "both_rails": true
+  },
+  {
+   "n_off": 17,
+   "groups": [
+    "diag:08",
+    "modframe:08",
+    "rail:08"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 0.8904117796104399,
+     "lam_static": 0.8904117796104399,
+     "lam_follower": 2.02022395664826,
+     "u_ult": 1620.0759209864505,
+     "f_strength": 0.11501454203602618,
+     "chain": [
+      "diag:08",
+      "diag:08",
+      "diag:08",
+      "diag:08",
+      "diag:09",
+      "diag:09"
+     ],
+     "primary_in_chain": [],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 0.7599210686981679
+    },
+    {
+     "left": 0.0,
+     "lam": 1.253019497450441,
+     "lam_static": 1.253019497450441,
+     "lam_follower": 2.179442395549267,
+     "u_ult": 13.77939411017449,
+     "f_strength": 0.27226522812835297,
+     "chain": [
+      "diag:08",
+      "diag:08",
+      "diag:08",
+      "diag:09",
+      "diag:08",
+      "diag:08"
+     ],
+     "primary_in_chain": [],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 1.0539537794888019
+    }
+   ],
+   "failover_springs": 4,
+   "lam_min": 0.8904117796104399,
+   "lam_residual_min": 0.7599210686981679,
+   "f_reduced": 0.11501454203602618,
+   "chain": [
+    "diag:08",
+    "diag:08",
+    "diag:08",
+    "diag:08",
+    "diag:09",
+    "diag:09"
+   ],
+   "cls": "CATASTROPHIC",
+   "kind": "sphere",
+   "name": "sphere R 3.5 X +0.8 (frame node) between pair",
+   "center": [
+    0.75,
+    4.330127018922194,
+    2.4999999999999996
+   ],
+   "R": 3.5,
+   "rails_hit": [
+    21.4,
+    38.6
+   ],
+   "both_rails": true
+  },
+  {
+   "n_off": 17,
+   "groups": [
+    "diag:11",
+    "diag:12",
+    "modframe:12",
+    "rail:11",
+    "rail:12"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 1.2250476591289043,
+     "lam_static": 1.2250476591289043,
+     "lam_follower": 2.0448098839726296,
+     "u_ult": 4.393666335799111,
+     "f_strength": 0.36853676687511294,
+     "chain": [
+      "frame:12",
+      "modframe:13",
+      "diag:12",
+      "modframe:13",
+      "modframe:13",
+      "modframe:13"
+     ],
+     "primary_in_chain": [],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 1.0884762816131115
+    },
+    {
+     "left": 0.0,
+     "lam": 2.074375150166452,
+     "lam_static": 2.074375150166452,
+     "lam_follower": 2.211430667387321,
+     "u_ult": 2.4980041756412605,
+     "f_strength": 0.6281870409932546,
+     "chain": [
+      "frame:12",
+      "modframe:13",
+      "diag:12"
+     ],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 1.8532924500759695
+    }
+   ],
+   "failover_springs": 2,
+   "lam_min": 1.2250476591289043,
+   "lam_residual_min": 1.0884762816131115,
+   "f_reduced": 0.36853676687511294,
+   "chain": [
+    "frame:12",
+    "modframe:13",
+    "diag:12",
+    "modframe:13",
+    "modframe:13",
+    "modframe:13"
+   ],
+   "cls": "SHUTDOWN-ONLY",
+   "kind": "sphere",
+   "name": "sphere R 2.5 X +56.8 (frame node) between pair",
+   "center": [
+    56.75,
+    4.330127018922194,
+    2.4999999999999996
+   ],
+   "R": 2.5,
+   "rails_hit": [
+    21.4,
+    38.6
+   ],
+   "both_rails": true
+  },
+  {
+   "n_off": 14,
+   "groups": [
+    "diag:11",
+    "diag:12",
+    "modframe:12",
+    "rail:11",
+    "rail:12"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 1.4513229490723458,
+     "lam_static": 1.4513229490723458,
+     "lam_follower": 2.0473288512323053,
+     "u_ult": 4.693899568792613,
+     "f_strength": 0.3273349593560839,
+     "chain": [
+      "diag:12",
+      "frame:12",
+      "modframe:13",
+      "diag:12",
+      "modframe:13",
+      "modframe:13"
+     ],
+     "primary_in_chain": [],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 1.0945831120479848
+    },
+    {
+     "left": 0.0,
+     "lam": 2.2144735705107452,
+     "lam_static": 2.216268489416689,
+     "lam_follower": 2.2144735705107452,
+     "u_ult": 2.8493313968113583,
+     "f_strength": 0.5263854140091331,
+     "chain": [
+      "diag:12",
+      "frame:12",
+      "modframe:13",
+      "diag:12"
+     ],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 1.863136463798582
+    }
+   ],
+   "failover_springs": 2,
+   "lam_min": 1.4513229490723458,
+   "lam_residual_min": 1.0945831120479848,
+   "f_reduced": 0.3273349593560839,
+   "chain": [
+    "diag:12",
+    "frame:12",
+    "modframe:13",
+    "diag:12",
+    "modframe:13",
+    "modframe:13"
+   ],
+   "cls": "SHUTDOWN-ONLY",
+   "kind": "sphere",
+   "name": "sphere R 2.5 X +56.8 (frame node) on one rail",
+   "center": [
+    56.75,
+    4.655279079312641,
+    1.824383921688098
+   ],
+   "R": 2.5,
+   "rails_hit": [
+    21.4,
+    38.6
+   ],
+   "both_rails": true
+  },
+  {
+   "n_off": 11,
+   "groups": [
+    "diag:11",
+    "diag:12",
+    "modframe:12",
+    "rail:11",
+    "rail:12"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 1.5216577573679384,
+     "lam_static": 1.5216577573679384,
+     "lam_follower": 2.0564198305830357,
+     "u_ult": 4.1855192439206315,
+     "f_strength": 0.36535198555984155,
+     "chain": [
+      "diag:12",
+      "frame:12",
+      "modframe:13",
+      "diag:12",
+      "diag:12",
+      "frame:12"
+     ],
+     "primary_in_chain": [],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 1.068936728127301
+    },
+    {
+     "left": 0.0,
+     "lam": 2.223598957853392,
+     "lam_static": 2.225306540820748,
+     "lam_follower": 2.223598957853392,
+     "u_ult": 2.545781617007301,
+     "f_strength": 0.5869103757694707,
+     "chain": [
+      "diag:12",
+      "frame:12",
+      "modframe:13"
+     ],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 2.139192588999868
+    }
+   ],
+   "failover_springs": 2,
+   "lam_min": 1.5216577573679384,
+   "lam_residual_min": 1.068936728127301,
+   "f_reduced": 0.36535198555984155,
+   "chain": [
+    "diag:12",
+    "frame:12",
+    "modframe:13",
+    "diag:12",
+    "diag:12",
+    "frame:12"
+   ],
+   "cls": "SHUTDOWN-ONLY",
+   "kind": "sphere",
+   "name": "sphere R 2.5 X +56.8 (frame node) outboard 1.5 m",
+   "center": [
+    56.75,
+    5.629165124598852,
+    3.2499999999999996
+   ],
+   "R": 2.5,
+   "rails_hit": [
+    21.4,
+    38.6
+   ],
+   "both_rails": true
+  },
+  {
+   "n_off": 17,
+   "groups": [
+    "diag:11",
+    "diag:12",
+    "modframe:12",
+    "rail:11",
+    "rail:12"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 1.2250476588495076,
+     "lam_static": 1.2250476588495076,
+     "lam_follower": 2.044809884112328,
+     "u_ult": 4.393666335799111,
+     "f_strength": 0.36853676687511294,
+     "chain": [
+      "frame:12",
+      "modframe:13",
+      "diag:12",
+      "modframe:13",
+      "modframe:13",
+      "modframe:13"
+     ],
+     "primary_in_chain": [],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 1.0884762816131115
+    },
+    {
+     "left": 0.0,
+     "lam": 2.074375150585547,
+     "lam_static": 2.074375150585547,
+     "lam_follower": 2.211430667387321,
+     "u_ult": 2.4980041756412605,
+     "f_strength": 0.6281870409932546,
+     "chain": [
+      "frame:12",
+      "modframe:13",
+      "diag:12"
+     ],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 1.8532924497965726
+    }
+   ],
+   "failover_springs": 2,
+   "lam_min": 1.2250476588495076,
+   "lam_residual_min": 1.0884762816131115,
+   "f_reduced": 0.36853676687511294,
+   "chain": [
+    "frame:12",
+    "modframe:13",
+    "diag:12",
+    "modframe:13",
+    "modframe:13",
+    "modframe:13"
+   ],
+   "cls": "SHUTDOWN-ONLY",
+   "kind": "sphere",
+   "name": "sphere R 2.5 X +56.8 (frame node) inboard 1.5 m",
+   "center": [
+    56.75,
+    3.0310889132455356,
+    1.7499999999999998
+   ],
+   "R": 2.5,
+   "rails_hit": [
+    21.4,
+    38.6
+   ],
+   "both_rails": true
+  },
+  {
+   "n_off": 19,
+   "groups": [
+    "diag:11",
+    "diag:12",
+    "frame:12",
+    "modframe:12",
+    "rail:11",
+    "rail:12"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 1.2367631981614977,
+     "lam_static": 1.2367631981614977,
+     "lam_follower": 2.0219334667548536,
+     "u_ult": 3.2245627005873168,
+     "f_strength": 0.49222557474714296,
+     "chain": [
+      "modframe:13",
+      "diag:12",
+      "frame:12",
+      "diag:12",
+      "modframe:13",
+      "frame:12"
+     ],
+     "primary_in_chain": [],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 1.04327018908225
+    },
+    {
+     "left": 0.0,
+     "lam": 2.0914927852805705,
+     "lam_static": 2.0914927852805705,
+     "lam_follower": 2.1997976952698077,
+     "u_ult": 1.8566879638791103,
+     "f_strength": 0.8297568245990825,
+     "chain": [
+      "modframe:13"
+     ],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 2.090463440353051
+    }
+   ],
+   "failover_springs": 4,
+   "lam_min": 1.2367631981614977,
+   "lam_residual_min": 1.04327018908225,
+   "f_reduced": 0.49222557474714296,
+   "chain": [
+    "modframe:13",
+    "diag:12",
+    "frame:12",
+    "diag:12",
+    "modframe:13",
+    "frame:12"
+   ],
+   "cls": "SHUTDOWN-ONLY",
+   "kind": "sphere",
+   "name": "sphere R 2.5 X +58.8 (mid-bay) between pair",
+   "center": [
+    58.75,
+    4.330127018922194,
+    2.4999999999999996
+   ],
+   "R": 2.5,
+   "rails_hit": [
+    21.4,
+    38.6
+   ],
+   "both_rails": true
+  },
+  {
+   "n_off": 24,
+   "groups": [
+    "diag:11",
+    "diag:12",
+    "frame:12",
+    "modframe:12",
+    "rail:11",
+    "rail:12"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 1.1528779014945034,
+     "lam_static": 1.1528779014945034,
+     "lam_follower": 1.981315287714824,
+     "u_ult": 3.4330030545999697,
+     "f_strength": 0.4625164396301866,
+     "chain": [
+      "modframe:13",
+      "diag:12",
+      "frame:12",
+      "modframe:13",
+      "modframe:13",
+      "modframe:13"
+     ],
+     "primary_in_chain": [],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 1.067542459722608
+    },
+    {
+     "left": 0.0,
+     "lam": 1.9514211343601344,
+     "lam_static": 1.9514211343601344,
+     "lam_follower": 2.1867837925907216,
+     "u_ult": 1.9726585405048072,
+     "f_strength": 0.7811525356813286,
+     "chain": [
+      "modframe:13",
+      "diag:12"
+     ],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 1.8474781483411786
+    }
+   ],
+   "failover_springs": 4,
+   "lam_min": 1.1528779014945034,
+   "lam_residual_min": 1.067542459722608,
+   "f_reduced": 0.4625164396301866,
+   "chain": [
+    "modframe:13",
+    "diag:12",
+    "frame:12",
+    "modframe:13",
+    "modframe:13",
+    "modframe:13"
+   ],
+   "cls": "SHUTDOWN-ONLY",
+   "kind": "sphere",
+   "name": "sphere R 2.5 X +58.8 (mid-bay) on one rail",
+   "center": [
+    58.75,
+    4.655279079312641,
+    1.824383921688098
+   ],
+   "R": 2.5,
+   "rails_hit": [
+    21.4,
+    38.6
+   ],
+   "both_rails": true
+  },
+  {
+   "n_off": 19,
+   "groups": [
+    "diag:11",
+    "diag:12",
+    "frame:12",
+    "modframe:12",
+    "rail:11",
+    "rail:12"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 1.2367631984408942,
+     "lam_static": 1.2367631984408942,
+     "lam_follower": 2.0219334667548536,
+     "u_ult": 3.2245627005873168,
+     "f_strength": 0.49222557474714296,
+     "chain": [
+      "modframe:13",
+      "diag:12",
+      "frame:12",
+      "diag:12",
+      "modframe:13",
+      "frame:12"
+     ],
+     "primary_in_chain": [],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 1.0432701889425515
+    },
+    {
+     "left": 0.0,
+     "lam": 2.0914927852805705,
+     "lam_static": 2.0914927852805705,
+     "lam_follower": 2.1997976951301093,
+     "u_ult": 1.8566879638791103,
+     "f_strength": 0.8297568245990825,
+     "chain": [
+      "modframe:13"
+     ],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 2.090463440073654
+    }
+   ],
+   "failover_springs": 4,
+   "lam_min": 1.2367631984408942,
+   "lam_residual_min": 1.0432701889425515,
+   "f_reduced": 0.49222557474714296,
+   "chain": [
+    "modframe:13",
+    "diag:12",
+    "frame:12",
+    "diag:12",
+    "modframe:13",
+    "frame:12"
+   ],
+   "cls": "SHUTDOWN-ONLY",
+   "kind": "sphere",
+   "name": "sphere R 2.5 X +58.8 (mid-bay) outboard 1.5 m",
+   "center": [
+    58.75,
+    5.629165124598852,
+    3.2499999999999996
+   ],
+   "R": 2.5,
+   "rails_hit": [
+    21.4,
+    38.6
+   ],
+   "both_rails": true
+  },
+  {
+   "n_off": 19,
+   "groups": [
+    "diag:11",
+    "diag:12",
+    "frame:12",
+    "modframe:12",
+    "rail:11",
+    "rail:12"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 1.236763198301196,
+     "lam_static": 1.236763198301196,
+     "lam_follower": 2.0219334667548536,
+     "u_ult": 3.2245627005873168,
+     "f_strength": 0.49222557474714296,
+     "chain": [
+      "modframe:13",
+      "diag:12",
+      "frame:12",
+      "diag:12",
+      "modframe:13",
+      "frame:12"
+     ],
+     "primary_in_chain": [],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 1.04327018908225
+    },
+    {
+     "left": 0.0,
+     "lam": 2.091492785420269,
+     "lam_static": 2.091492785420269,
+     "lam_follower": 2.1997976952698077,
+     "u_ult": 1.8566879638791103,
+     "f_strength": 0.8297568245990825,
+     "chain": [
+      "modframe:13"
+     ],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 2.090463440353051
+    }
+   ],
+   "failover_springs": 4,
+   "lam_min": 1.236763198301196,
+   "lam_residual_min": 1.04327018908225,
+   "f_reduced": 0.49222557474714296,
+   "chain": [
+    "modframe:13",
+    "diag:12",
+    "frame:12",
+    "diag:12",
+    "modframe:13",
+    "frame:12"
+   ],
+   "cls": "SHUTDOWN-ONLY",
+   "kind": "sphere",
+   "name": "sphere R 2.5 X +58.8 (mid-bay) inboard 1.5 m",
+   "center": [
+    58.75,
+    3.0310889132455356,
+    1.7499999999999998
+   ],
+   "R": 2.5,
+   "rails_hit": [
+    21.4,
+    38.6
+   ],
+   "both_rails": true
+  },
+  {
+   "n_off": 11,
+   "groups": [
+    "diag:11",
+    "diag:12",
+    "modframe:12",
+    "rail:11",
+    "rail:12"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 1.52165775722824,
+     "lam_static": 1.52165775722824,
+     "lam_follower": 2.0564198305830357,
+     "u_ult": 4.1855192439206315,
+     "f_strength": 0.36535198555984155,
+     "chain": [
+      "diag:12",
+      "frame:12",
+      "modframe:13",
+      "diag:12",
+      "diag:12",
+      "frame:12"
+     ],
+     "primary_in_chain": [],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 1.0689367284066977
+    },
+    {
+     "left": 0.0,
+     "lam": 2.223598957853392,
+     "lam_static": 2.2253065409604464,
+     "lam_follower": 2.223598957853392,
+     "u_ult": 2.545781617007301,
+     "f_strength": 0.5869103757694707,
+     "chain": [
+      "diag:12",
+      "frame:12",
+      "modframe:13"
+     ],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 2.1391925888601695
+    }
+   ],
+   "failover_springs": 2,
+   "lam_min": 1.52165775722824,
+   "lam_residual_min": 1.0689367284066977,
+   "f_reduced": 0.36535198555984155,
+   "chain": [
+    "diag:12",
+    "frame:12",
+    "modframe:13",
+    "diag:12",
+    "diag:12",
+    "frame:12"
+   ],
+   "cls": "SHUTDOWN-ONLY",
+   "kind": "sphere",
+   "name": "sphere R 1.5 X +56.8 (frame node) between pair",
+   "center": [
+    56.75,
+    4.330127018922194,
+    2.4999999999999996
+   ],
+   "R": 1.5,
+   "rails_hit": [
+    21.4,
+    38.6
+   ],
+   "both_rails": true
+  },
+  {
+   "n_off": 21,
+   "groups": [
+    "diag:11",
+    "diag:12",
+    "modframe:12",
+    "rail:11",
+    "rail:12"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 1.1480002510361373,
+     "lam_static": 1.1480002510361373,
+     "lam_follower": 2.012824495369569,
+     "u_ult": 3.2849416861336502,
+     "f_strength": 0.48271087168616006,
+     "chain": [
+      "modframe:13",
+      "diag:12",
+      "modframe:13",
+      "frame:12",
+      "modframe:13",
+      "frame:12"
+     ],
+     "primary_in_chain": [],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 1.0275384277570994
+    },
+    {
+     "left": 0.0,
+     "lam": 1.942426098883152,
+     "lam_static": 1.942426098883152,
+     "lam_follower": 2.187041427986696,
+     "u_ult": 1.894250616822371,
+     "f_strength": 0.8126354225054021,
+     "chain": [
+      "modframe:13"
+     ],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 1.9399370715022084
+    }
+   ],
+   "failover_springs": 2,
+   "lam_min": 1.1480002510361373,
+   "lam_residual_min": 1.0275384277570994,
+   "f_reduced": 0.48271087168616006,
+   "chain": [
+    "modframe:13",
+    "diag:12",
+    "modframe:13",
+    "frame:12",
+    "modframe:13",
+    "frame:12"
+   ],
+   "cls": "SHUTDOWN-ONLY",
+   "kind": "sphere",
+   "name": "sphere R 3.5 X +56.8 (frame node) between pair",
+   "center": [
+    56.75,
+    4.330127018922194,
+    2.4999999999999996
+   ],
+   "R": 3.5,
+   "rails_hit": [
+    21.4,
+    38.6
+   ],
+   "both_rails": true
+  },
+  {
+   "n_off": 25,
+   "groups": [
+    "diag:04",
+    "diag:05",
+    "frame:04",
+    "frame:05",
+    "modframe:05",
+    "rail:04",
+    "rail:05"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 1.11868935758248,
+     "lam_static": 1.11868935758248,
+     "lam_follower": 1.8667276674415922,
+     "u_ult": 2.4449251490647086,
+     "f_strength": 0.6411345354116171,
+     "chain": [
+      "rail:05",
+      "rail:05",
+      "diag:05",
+      "diag:05",
+      "diag:05",
+      "diag:05"
+     ],
+     "primary_in_chain": [
+      "rail:05",
+      "rail:05"
+     ],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 0.8365375364664943
+    },
+    {
+     "left": 0.0,
+     "lam": 1.4006317354738709,
+     "lam_static": 1.4006317354738709,
+     "lam_follower": 2.0510334941558543,
+     "u_ult": 1.8910764632103882,
+     "f_strength": 0.7701436323329647,
+     "chain": [
+      "rail:05",
+      "rail:05",
+      "diag:05",
+      "diag:05",
+      "diag:05",
+      "diag:05"
+     ],
+     "primary_in_chain": [
+      "rail:05",
+      "rail:05"
+     ],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 1.0265526701230558
+    }
+   ],
+   "failover_springs": 4,
+   "lam_min": 1.11868935758248,
+   "lam_residual_min": 0.8365375364664943,
+   "f_reduced": 0.5736868500422974,
+   "chain": [
+    "rail:05",
+    "rail:05",
+    "diag:05",
+    "diag:05",
+    "diag:05",
+    "diag:05"
+   ],
+   "cls": "CATASTROPHIC",
+   "kind": "track",
+   "name": "track r 0.75 L 10 axial X -53.2 through the pair",
+   "center": [
+    -53.25,
+    4.330127018922194,
+    2.4999999999999996
+   ],
+   "R": 0.75,
+   "rails_hit": [
+    21.4,
+    38.6
+   ],
+   "both_rails": true
+  },
+  {
+   "n_off": 5,
+   "groups": [
+    "diag:05",
+    "rail:05"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 1.576503231888637,
+     "lam_static": 1.576503231888637,
+     "lam_follower": 2.0435857781209057,
+     "u_ult": 4.296181696612264,
+     "f_strength": 0.48302485398157274,
+     "chain": [
+      "diag:05",
+      "diag:05",
+      "diag:05",
+      "rail:05",
+      "diag:05",
+      "diag:05"
+     ],
+     "primary_in_chain": [
+      "rail:05"
+     ],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 0.8136275291908532
+    },
+    {
+     "left": 0.0,
+     "lam": 2.0542707614600664,
+     "lam_static": 2.0542707614600664,
+     "lam_follower": 2.213484681397677,
+     "u_ult": 2.798678978559659,
+     "f_strength": 0.6439297650714602,
+     "chain": [
+      "diag:05",
+      "diag:05",
+      "rail:05",
+      "diag:05",
+      "diag:05",
+      "diag:05"
+     ],
+     "primary_in_chain": [
+      "rail:05"
+     ],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 0.9930740055162459
+    }
+   ],
+   "failover_springs": 0,
+   "lam_min": 1.576503231888637,
+   "lam_residual_min": 0.8136275291908532,
+   "f_reduced": 0.48302485398157274,
+   "chain": [
+    "diag:05",
+    "diag:05",
+    "diag:05",
+    "rail:05",
+    "diag:05",
+    "diag:05"
+   ],
+   "cls": "CATASTROPHIC",
+   "kind": "track",
+   "name": "track r 0.75 L 10 tangential X -53.2 through the pair",
+   "center": [
+    -53.25,
+    4.330127018922194,
+    2.4999999999999996
+   ],
+   "R": 0.75,
+   "rails_hit": [
+    21.4,
+    38.6
+   ],
+   "both_rails": true
+  },
+  {
+   "n_off": 4,
+   "groups": [
+    "diag:05",
+    "rail:05",
+    "spine"
+   ],
+   "states": [],
+   "failover_springs": 0,
+   "lam_min": 0.0,
+   "lam_residual_min": 0.0,
+   "f_reduced": 0.0,
+   "cls": "CATASTROPHIC",
+   "note": "no load path: LinAlgError",
+   "kind": "track",
+   "name": "track r 0.75 L 10 radial X -53.2 through the pair",
+   "center": [
+    -53.25,
+    4.330127018922194,
+    2.4999999999999996
+   ],
+   "R": 0.75,
+   "rails_hit": [
+    21.4,
+    38.6
+   ],
+   "both_rails": true
+  },
+  {
+   "n_off": 25,
+   "groups": [
+    "diag:08",
+    "frame:08",
+    "modframe:08",
+    "modframe:09",
+    "rail:08",
+    "rail:09"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 0.7921273150015622,
+     "lam_static": 0.7921273150015622,
+     "lam_follower": 1.8202975259162486,
+     "u_ult": 7.708002348823474,
+     "f_strength": 0.21057733709462906,
+     "chain": [
+      "diag:09",
+      "diag:09",
+      "diag:08",
+      "diag:08",
+      "diag:09",
+      "diag:09"
+     ],
+     "primary_in_chain": [],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 0.7076207030564545
+    },
+    {
+     "left": 0.0,
+     "lam": 1.114714759821072,
+     "lam_static": 1.114714759821072,
+     "lam_follower": 2.0497708582319314,
+     "u_ult": 4.717848272315086,
+     "f_strength": 0.33402180197460557,
+     "chain": [
+      "diag:09",
+      "diag:09",
+      "diag:08",
+      "diag:08",
+      "diag:09",
+      "diag:09"
+     ],
+     "primary_in_chain": [],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 0.9930042502004653
+    }
+   ],
+   "failover_springs": 4,
+   "lam_min": 0.7921273150015622,
+   "lam_residual_min": 0.7076207030564545,
+   "f_reduced": 0.21057733709462906,
+   "chain": [
+    "diag:09",
+    "diag:09",
+    "diag:08",
+    "diag:08",
+    "diag:09",
+    "diag:09"
+   ],
+   "cls": "CATASTROPHIC",
+   "kind": "track",
+   "name": "track r 0.75 L 10 axial X +2.8 through the pair",
+   "center": [
+    2.75,
+    4.330127018922194,
+    2.4999999999999996
+   ],
+   "R": 0.75,
+   "rails_hit": [
+    21.4,
+    38.6
+   ],
+   "both_rails": true
+  },
+  {
+   "n_off": 5,
+   "groups": [
+    "diag:08",
+    "rail:08"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 1.1389747550245377,
+     "lam_static": 1.1389747550245377,
+     "lam_follower": 2.0514610037673267,
+     "u_ult": 1556.5920229288176,
+     "f_strength": 0.000985493897515778,
+     "chain": [
+      "diag:08",
+      "diag:08",
+      "diag:08",
+      "diag:08",
+      "diag:09",
+      "diag:09"
+     ],
+     "primary_in_chain": [],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 0.8186187432613222
+    },
+    {
+     "left": 0.0,
+     "lam": 1.633008224191144,
+     "lam_static": 1.633008224191144,
+     "lam_follower": 2.2195328010711814,
+     "u_ult": 1178.3136706886723,
+     "f_strength": 0.21679812884062905,
+     "chain": [
+      "diag:08",
+      "diag:08",
+      "diag:08",
+      "diag:08",
+      "diag:09",
+      "diag:09"
+     ],
+     "primary_in_chain": [],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 1.155953213106841
+    }
+   ],
+   "failover_springs": 0,
+   "lam_min": 1.1389747550245377,
+   "lam_residual_min": 0.8186187432613222,
+   "f_reduced": 0.000985493897515778,
+   "chain": [
+    "diag:08",
+    "diag:08",
+    "diag:08",
+    "diag:08",
+    "diag:09",
+    "diag:09"
+   ],
+   "cls": "CATASTROPHIC",
+   "kind": "track",
+   "name": "track r 0.75 L 10 tangential X +2.8 through the pair",
+   "center": [
+    2.75,
+    4.330127018922194,
+    2.4999999999999996
+   ],
+   "R": 0.75,
+   "rails_hit": [
+    21.4,
+    38.6
+   ],
+   "both_rails": true
+  },
+  {
+   "n_off": 4,
+   "groups": [
+    "diag:08",
+    "rail:08",
+    "spine"
+   ],
+   "states": [],
+   "failover_springs": 0,
+   "lam_min": 0.0,
+   "lam_residual_min": 0.0,
+   "f_reduced": 0.0,
+   "cls": "CATASTROPHIC",
+   "note": "no load path: LinAlgError",
+   "kind": "track",
+   "name": "track r 0.75 L 10 radial X +2.8 through the pair",
+   "center": [
+    2.75,
+    4.330127018922194,
+    2.4999999999999996
+   ],
+   "R": 0.75,
+   "rails_hit": [
+    21.4,
+    38.6
+   ],
+   "both_rails": true
+  }
+ ],
+ "seconds": 8784.225445270538,
+ "method": "member lost when its tube passes within the event volume (segment distance <= R + tube radius); classes per failsafe3"
+}
