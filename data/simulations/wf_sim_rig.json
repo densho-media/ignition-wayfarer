@@ -3,7 +3,7 @@
  "contract_version": 43,
  "asset_id": "WF.WAYFARER.001",
  "spec_schema": 5,
- "spec_hash": "bea24ca6b840604f066d503cdc0cd90282f5a79f8ae9d91df0d9802c9aea6c1f",
+ "spec_hash": "1703c2086cf82691834f73d9804f5bfae09ebd8fe093f1417c1a045d4cce9bd1",
  "source_map_hash": "fc3d72d053f9141c26c8248844df7159101221c41e998ab051243dc008137806",
  "generated_by": "WF_PROXY_P1_001",
  "coordinates": {
@@ -2220,9 +2220,9 @@
    "role": "centre of the PROTOTYPE main battery envelope; not a mass centre",
    "known": true,
    "position_m": [
-    -117.46725,
-    1.408343819019456e-16,
-    2.3
+    -123.10025000000002,
+    1.6532731788489266e-16,
+    2.6999999999999997
    ],
    "axis": [
     1.0,
@@ -2268,9 +2268,9 @@
    "role": "centre of the PROTOTYPE pulse bank envelope; not a mass centre",
    "known": true,
    "position_m": [
-    -117.46725,
-    -4.0413344371862655e-16,
-    -2.2
+    -123.10025000000002,
+    -4.31687996699442e-16,
+    -2.35
    ],
    "axis": [
     1.0,
@@ -2316,9 +2316,9 @@
    "role": "centre of the PROTOTYPE survival reserve envelope; not a mass centre",
    "known": true,
    "position_m": [
-    106.03271247723134,
-    -0.49175618569478957,
-    1.8352590699492297
+    105.53271247723134,
+    -0.5952838037357979,
+    2.221629400464857
    ],
    "axis": [
     1.0,
@@ -9313,7 +9313,7 @@
         "COAST",
         "DOCKED"
        ],
-       "swept_clearance_m": Infinity,
+       "swept_clearance_m": null,
        "points_m": [
         [
          167.219,
@@ -9452,7 +9452,7 @@
         "COAST",
         "DOCKED"
        ],
-       "swept_clearance_m": Infinity,
+       "swept_clearance_m": null,
        "points_m": [
         [
          167.219,
@@ -9591,7 +9591,7 @@
         "COAST",
         "DOCKED"
        ],
-       "swept_clearance_m": Infinity,
+       "swept_clearance_m": null,
        "points_m": [
         [
          167.219,
@@ -9730,7 +9730,7 @@
         "COAST",
         "DOCKED"
        ],
-       "swept_clearance_m": Infinity,
+       "swept_clearance_m": null,
        "points_m": [
         [
          167.219,
@@ -19591,7 +19591,7 @@
   "file": "data/simulations/wf_first_ignition_timeline.json",
   "schema": "WF_FLIGHT_TIMELINE",
   "timeline_version": 2,
-  "sha256": "719cb6c0ef851170d14d0e45dcdb869c219f02e3a35ae3d6fa22a9739f4ae8ff",
+  "sha256": "5d4d5951b812a51e49139f7711b161cbd099c9b13ae3de3d26ce9548e2fc85b3",
   "status": "PROTOTYPE",
   "fps": 24,
   "frame_range": [

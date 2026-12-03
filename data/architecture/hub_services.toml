@@ -1,0 +1,179 @@
+# WSI-1.0 production hardening (owner brief 2026-12-03 sections 6-7, WSI-P25/P26): the stationary services across the two habitat hubs.
+# Drawn by components/architecture_parts.hub_services (SERVICE asset); production frame, metres, azimuth in degrees from +Y toward +Z.
+#
+# Problem: the ISSA HVDC buses, data trunks and refuge bus ran along the spine at r 2.2-5.0 m straight through both rings' crew-tube swept
+# volumes (full-revolution sweep, work/wayfarer-systems-integration/wsi/rotor_sweep.py), the ECLSS hub rack had no duct to either coupling,
+# and the hub load centres, breakers and flight computers sat inside the sweeps.
+#
+# Design: everything that crosses the hubs goes down three radial risers just aft of ring A's vestibule (x 66.92-67.22, between the cone
+# legs, which land at x 66.2, and the vestibule guard at 67.48), into an annular manifold on the spine, and forward in six flat trays on the
+# spine surface inside the three stator gaps (gap centres 90/210/330; two trays per gap, either side of the ring-stop locks and the fluid
+# spokes). The trays pass the vestibule end walls in sleeves (pressure-wall penetrations) and run on the vestibule floor, which is the
+# spine side. At ring A's coupling (x 73.34) and ring B's coupling (79.34) the ECLSS lines leave their tray into the fluid spoke next to it;
+# the forward manifold behind the storm shelter hands the refuge feed to the shelter and sends data A/B back up to their trunks.
+# Nothing here rotates: the stationary-to-rotating transfer stays in the production hub POWER, DATA and FLUID couplings.
+# Sizes are PROTOTYPE (first-order: flat trays 0.16 x 0.085 m, ducts as flat ovals).
+
+[manifold]
+aft = { x = [66.92, 67.42], r = [0.96, 1.14] }
+fwd = { x = [79.50, 80.15], r = [0.96, 1.14] }
+
+# radial risers from the bus/data level down to the aft manifold; width is tangential
+[[riser]]
+id = "RA"
+az = 30.0
+x = [66.92, 67.22]
+r = [1.10, 5.30]
+width = 0.50
+carries = ["HVDC bus 1", "data A", "ECLSS-A supply/return and coolant A (from the hub rack)", "potable water A"]
+
+[[riser]]
+id = "RB"
+az = 150.0
+x = [66.92, 67.22]
+r = [1.10, 5.30]
+width = 0.50
+carries = ["HVDC bus 2", "data B", "ECLSS-B supply/return and coolant B (from the hub rack)", "potable water B"]
+
+[[riser]]
+id = "RC"
+az = 270.0
+x = [66.92, 67.22]
+r = [1.10, 5.30]
+width = 0.50
+carries = ["HVDC bus 3", "refuge bus feed"]
+
+[[riser]]
+id = "FA"
+az = 0.0
+x = [79.55, 79.95]
+r = [1.10, 4.70]
+width = 0.25
+carries = ["data A forward"]
+
+[[riser]]
+id = "FB"
+az = 174.0
+x = [79.55, 79.95]
+r = [1.10, 4.75]
+width = 0.25
+carries = ["data B forward (raised 0.5 m past the primary dock entry chamber)"]
+
+# trays on the spine surface through both hubs (x from the aft manifold to the forward manifold)
+[[tray]]
+id = "T077"
+az = 77.0
+carries = ["HVDC bus 1 (to the ring A and ring B power couplings)", "data A", "potable water A"]
+[[tray]]
+id = "T103"
+az = 103.0
+carries = ["ECLSS-A air supply and return (flat ducts)", "coolant A pair", "exits at the ring A fluid spoke (az 90, x 73.34)"]
+[[tray]]
+id = "T197"
+az = 197.0
+carries = ["HVDC bus 2", "data B", "potable water B"]
+[[tray]]
+id = "T223"
+az = 223.0
+carries = ["ECLSS-B air supply and return (flat ducts)", "coolant B pair", "exits at the ring B fluid spoke (az 210, x 79.34)"]
+[[tray]]
+id = "T317"
+az = 317.0
+carries = ["HVDC bus 3", "refuge bus (to the storm shelter)"]
+[[tray]]
+id = "T343"
+az = 343.0
+carries = ["survival bridge and L3 source tie", "spare"]
+
+[tray_section]
+x = [67.42, 79.50]
+r = [0.985, 1.07]
+width = 0.16
+
+# tangential jogs: data trunks into the risers, ECLSS bundles into the risers (x, r band, from az, to az)
+[[jog]]
+id = "J-DA"
+x = [66.92, 67.02]
+r = [4.55, 4.65]
+az = [0.0, 30.0]
+carries = "data A"
+[[jog]]
+id = "J-DB"
+x = [66.92, 67.02]
+r = [4.55, 4.65]
+az = [150.0, 180.0]
+carries = "data B"
+[[jog]]
+id = "J-EA"
+x = [66.92, 67.22]
+r = [3.05, 3.35]
+az = [30.0, 70.0]
+carries = "ECLSS-A bundle"
+[[jog]]
+id = "J-EB"
+x = [66.92, 67.22]
+r = [3.05, 3.35]
+az = [110.0, 150.0]
+carries = "ECLSS-B bundle"
+
+# ECLSS bundles from the hub rack (RL-02, front face x 59.11) forward along the spine top to the jogs
+[[bundle]]
+id = "E-A"
+az = 70.0
+x = [59.11, 67.22]
+r = [3.05, 3.35]
+width = 0.45
+carries = ["ECLSS-A air supply and return", "coolant A pair", "potable water A"]
+[[bundle]]
+id = "E-B"
+az = 110.0
+x = [59.11, 67.22]
+r = [3.05, 3.35]
+width = 0.45
+carries = ["ECLSS-B air supply and return", "coolant B pair", "potable water B"]
+
+# handling: the hub-store rail (ISSA HubStore_Rail, x 78.98-88.38) extended forward under the relocated G1 pallet row (relocations RL-04)
+[[rail]]
+id = "HubStore_Rail_Fwd"
+lo = [88.38, 1.24, -4.26]
+hi = [103.60, 1.36, -4.14]
+role = "hub-store rail extension under the forward G1 pallet row (pallets 1, 2, 5, 6; RL-04)"
+
+# inter-ring switchboard risers (relocations RL-12): tray -> breaker -> load centre, between ring A's coupling and ring B's tubes
+[[riser]]
+id = "W1"
+az = 77.0
+x = [73.46, 73.66]
+r = [1.00, 3.30]
+width = 0.16
+carries = ["HVDC bus 1 to the sector 1 breaker and load centre (inter-ring switchboard)"]
+
+[[riser]]
+id = "W2"
+az = 197.0
+x = [73.46, 73.66]
+r = [1.00, 3.30]
+width = 0.16
+carries = ["HVDC bus 2 to the sector 2 breaker and load centre (inter-ring switchboard)"]
+
+[[riser]]
+id = "W3"
+az = 317.0
+x = [73.46, 73.66]
+r = [1.00, 3.30]
+width = 0.16
+carries = ["HVDC bus 3 to the sector 3 breaker and load centre (inter-ring switchboard)"]
+
+# ECLSS take-offs from the trays into the fluid spokes of each coupling
+[[jog]]
+id = "SPK-A"
+x = [73.29, 73.39]
+r = [0.985, 1.07]
+az = [92.0, 99.0]
+carries = "ECLSS-A air and coolant into ring A's fluid spoke (az 90)"
+[[jog]]
+id = "SPK-B"
+x = [79.29, 79.39]
+r = [0.985, 1.07]
+az = [212.0, 219.0]
+carries = "ECLSS-B air and coolant into ring B's fluid spoke (az 210)"

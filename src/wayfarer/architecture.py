@@ -103,6 +103,186 @@ def members(s):
             for i, m in enumerate(S['members'])]
 
 
+HARDENING = 'data/architecture/structure_hardening.toml'
+
+
+def _circle(x, R, n=16):
+    return [(x, R*math.cos(2*math.pi*k/n), R*math.sin(2*math.pi*k/n)) for k in range(n)]
+
+
+def _clip(m, inside, n_per_m=20):
+    """Spans of member m outside the predicate inside(point, member): [(p0, p1, cut_at_p0, cut_at_p1)]."""
+    a, b = m['p0'], m['p1']; L = math.dist(a, b); n = max(2, int(L*n_per_m)+1)
+    P = [tuple(a[i]+(b[i]-a[i])*k/n for i in range(3)) for k in range(n+1)]; ins = [inside(p, m) for p in P]
+    if not any(ins):
+        return None
+    out, k = [], 0
+    while k <= n:
+        if ins[k]:
+            k += 1; continue
+        j = k
+        while j+1 <= n and not ins[j+1]:
+            j += 1
+        if j > k:
+            out.append((P[k], P[j], k > 0, j < n))
+        k = j+1
+    return out
+
+
+def _closest_on_segment(p, a, b):
+    d = [b[i]-a[i] for i in range(3)]; L2 = sum(u*u for u in d)
+    t = 0.0 if L2 < 1e-12 else max(0.0, min(1.0, sum((p[i]-a[i])*d[i] for i in range(3))/L2))
+    return tuple(a[i]+t*d[i] for i in range(3))
+
+
+def hardened_members(s):
+    """The PSA members with the production hardening applied (data/architecture/structure_hardening.toml): repointed cone legs, members
+    clipped out of the crew trunk, the storm shelter, the airlock and the docking ports, each cut end landed on the named alternative path
+    (spine wall, ring frame, portal cage), plus the added members (inner spine frame, rings, portals). Returns (members, report): the new
+    members carry fam 'hard' with their own group, material and radius; report lists per entry the clipped and added members and the added
+    mass (thin tubes, kg; the removed lengths are reported too)."""
+    import fnmatch, tomllib
+    M = members(s); p = ROOT/HARDENING
+    if not enabled(s) or not p.exists():
+        return M, {}
+    H = tomllib.loads(p.read_text()); rep = {}
+    tube = lambda a, b, r, t, mat: DENSITY[mat]*2*math.pi*r*t*math.dist(a, b)
+    def new(grp, mat, a, b, r, t, eid):
+        q = dict(i=-1, fam='hard', group=grp, mat=mat, primary=True, p0=a, p1=b, r=r, t=t, N_MN=0.0, hardening=eid)
+        rep[eid]['added_kg'] += tube(a, b, r, t, mat); rep[eid]['added'] += 1
+        return q
+    for e in H.get('station_frame', []):         # added ring frames at named stations (rail radius)
+        rep[e['id']] = dict(problem=e['problem'], clipped=0, added=0, added_kg=0.0, removed_kg=0.0)
+        for x in e['x']:
+            C = _circle(x, e['r'], 24); M = M+[new(f"hard:{e['id']}", e['mat'], a, b, e['tube_r'], e['t'], e['id']) for a, b in zip(C, C[1:]+C[:1])]
+    for e in H.get('radial_shift', []):          # move every node at or beyond r_from radially by dr (keeps the truss depth)
+        rep[e['id']] = dict(problem=e['problem'], clipped=0, added=0, added_kg=0.0, removed_kg=0.0, moved=0)
+        def mv(q):
+            h = math.hypot(q[1], q[2])
+            return q if h < e['r_from'] else (q[0], q[1]*(h+e['dr'])/h, q[2]*(h+e['dr'])/h)
+        out = []
+        for m in M:
+            n = dict(m, p0=mv(m['p0']), p1=mv(m['p1']))
+            if n['p0'] != m['p0'] or n['p1'] != m['p1']:
+                n['hardening'] = e['id']; rep[e['id']]['moved'] += 1
+                rep[e['id']]['removed_kg'] += DENSITY[m['mat']]*2*math.pi*m['r']*m['t']*(math.dist(m['p0'], m['p1'])-math.dist(n['p0'], n['p1']))
+            out.append(n)
+        M = out
+    for e in H.get('repoint', []):
+        rep[e['id']] = dict(problem=e['problem'], clipped=0, added=0, added_kg=0.0, removed_kg=0.0)
+        out = []
+        for m in M:
+            if any(fnmatch.fnmatchcase(m['group'], g) for g in e['groups']):
+                for end in ('p0', 'p1'):
+                    q = m[end]
+                    if abs(q[0]-e['from_x']) < 0.02 and math.hypot(q[1], q[2]) < 1e-3:
+                        o = m['p1' if end == 'p0' else 'p0']; a = math.atan2(o[2], o[1])
+                        old = math.dist(m['p0'], m['p1'])
+                        m = dict(m, **{end: (e['to_x'], e['to_r']*math.cos(a), e['to_r']*math.sin(a))}, hardening=e['id'])
+                        rep[e['id']]['removed_kg'] += DENSITY[m['mat']]*2*math.pi*m['r']*m['t']*max(0.0, old-math.dist(m['p0'], m['p1']))
+                        rep[e['id']]['clipped'] += 1
+            out.append(m)
+        f = e.get('inner_frame')
+        if f:
+            C = _circle(f['x'], f['r'])
+            out += [new(f"hard:{e['id']}", f['mat'], a, b, f['tube_r'], f['t'], e['id']) for a, b in zip(C, C[1:]+C[:1])]
+        M = out
+    for e in H.get('keepout', []):
+        R = rep.setdefault(e['id'], dict(problem=e['problem'], clipped=0, added=0, added_kg=0.0, removed_kg=0.0))
+        sel = lambda m: m['fam'] != 'rail' and any(fnmatch.fnmatchcase(m['group'], g) for g in e['groups'])
+        if e['shape'] == 'cyl':
+            x0, x1 = e['x']
+            inside = lambda q, m: x0 <= q[0] <= x1 and math.hypot(q[1], q[2]) < e['r']
+        else:
+            lo, hi = e['lo'], e['hi']
+            inside = lambda q, m: all(lo[i]-m['r'] <= q[i] <= hi[i]+m['r'] for i in range(3))
+        out, planes, cuts = [], set(), []
+        for m in M:
+            spans = _clip(m, inside) if sel(m) else None
+            if spans is None:
+                out.append(m); continue
+            R['clipped'] += 1; R['removed_kg'] += DENSITY[m['mat']]*2*math.pi*m['r']*m['t']*math.dist(m['p0'], m['p1'])
+            if abs(m['p0'][0]-m['p1'][0]) < 1e-3:
+                planes.add(round(m['p0'][0], 3))
+            for a, b, ca, cb in spans:
+                q = dict(m, p0=a, p1=b, hardening=e['id']); out.append(q); cuts.append((q, ca, cb))
+                R['removed_kg'] -= DENSITY[m['mat']]*2*math.pi*m['r']*m['t']*math.dist(a, b)
+        added = []
+        if e['land'] == 'ring' and planes:
+            g = e['ring']
+            for x in sorted(planes):
+                C = _circle(x, g['r'], 24); added += [new(f"hard:{e['id']}", g['mat'], a, b, g['tube_r'], g['t'], e['id']) for a, b in zip(C, C[1:]+C[:1])]
+        elif e['land'] == 'portal' and cuts:
+            g = e['portal']; w = g['tube_r']+0.05; cr = g.get('clamp_r', 1e9)
+            y0, z0, y1, z1 = lo[1]-w, lo[2]-w, hi[1]+w, hi[2]+w
+            def clamp(q):            # a portal stays inside the casing: points past clamp_r follow the casing
+                h = math.hypot(q[1], q[2]); return q if h <= cr else (q[0], q[1]*cr/h, q[2]*cr/h)
+            def rect(x, dense=True):
+                C = [(x, y0, z0), (x, y1, z0), (x, y1, z1), (x, y0, z1)]
+                if not dense:
+                    return [clamp(q) for q in C]
+                out = []
+                for a, b in zip(C, C[1:]+C[:1]):
+                    n = max(1, int(math.dist(a, b)/0.5))
+                    out += [clamp(tuple(a[i]+(b[i]-a[i])*k/n for i in range(3))) for k in range(n)]
+                return out
+            xs = sorted({lo[0]-w, hi[0]+w} | {x for x in planes if lo[0] < x < hi[0]})
+            for x in xs:
+                C = rect(x); added += [new(f"hard:{e['id']}", g['mat'], a, b, g['tube_r'], g['t'], e['id']) for a, b in zip(C, C[1:]+C[:1]) if math.dist(a, b) > 1e-3]
+            for k in range(4):
+                added.append(new(f"hard:{e['id']}", g['mat'], rect(xs[0], False)[k], rect(xs[-1], False)[k], g['tube_r'], g['t'], e['id']))
+        if added:            # each cut end lands on the nearest point of the added ring or portal members
+            for q, ca, cb in cuts:
+                for end, cut in (('p0', ca), ('p1', cb)):
+                    if cut:
+                        c = min((_closest_on_segment(q[end], a['p0'], a['p1']) for a in added), key=lambda c: math.dist(c, q[end]))
+                        if math.dist(c, q[end]) < 3.0:
+                            q[end] = c
+        M = out+added
+    return M, rep
+
+
+CASING = 'data/architecture/casing_penetrations.toml'
+
+
+@lru_cache(maxsize=2)
+def _casing(rel):
+    import tomllib
+    p = ROOT/rel
+    return tomllib.loads(p.read_text()) if p.exists() else {}
+
+
+def casing(s):
+    return _casing(CASING) if enabled(s) else {}
+
+
+def casing_crossings(s, a, b, step=0.05):
+    """Points where the straight segment a -> b (production frame) crosses the casing mid-surface: [(point, casing part)]."""
+    C = casing(s).get('casing', [])
+    if not C:
+        return []
+    def R(x):
+        c = next((c for c in C if c['x'][0] <= x <= c['x'][1]), None)
+        return (c['r']-c['thickness']/2, c['part']) if c else (None, None)
+    L = math.dist(a, b); n = max(2, int(L/step)+1); out = []; prev = None
+    for k in range(n+1):
+        q = tuple(a[i]+(b[i]-a[i])*k/n for i in range(3)); rc, part = R(q[0])
+        if rc is None:
+            prev = None; continue
+        side = math.hypot(q[1], q[2]) > rc
+        if prev is not None and side != prev[0]:
+            out.append((tuple((u+v)/2 for u, v in zip(q, prev[1])), part))
+        prev = (side, q)
+    return out
+
+
+def sleeve_mass_kg(s, r_part):
+    S = casing(s).get('sleeve')
+    if not S:
+        return 0.0
+    ri = r_part+S['gap']; return S['density']*math.pi*((ri+S['wall'])**2-ri**2)*S['length']+S['boot_kg']
+
+
 def frame_stations(s):
     """Production X of the architecture's ring frames (frame and module-frame members, rounded to 1 mm)."""
     S = structure(s); d = dx(s); N = S['nodes']

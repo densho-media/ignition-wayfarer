@@ -268,9 +268,13 @@ short-duration thermal storage; propellant management; equipment protection; cre
 WSI-1.0 is the production configuration (docs/MODEL.md "Ship architecture WSI-1.0"). Each item is a real gap, declared in
 `data/architecture/deviations.toml` where a production check reports it; none is silently accepted. Squash and deployment wait for the owner.
 
-- [ ] **WSI-P20 Overall length envelope (DEV-10, owner).** Body 341.93 m; with the 12 m Lance and the Vertex cluster's 19.73 m aft
-      overhang the hardware is 373.7 m, 13.7 m over the Drive WORKING 220-360 m envelope. Owner choice: raise the envelope, shorten the
-      farm (fewer, fatter vessels) or shorten the cluster overhang.
+- [ ] **WSI-P20 Overall length envelope (DEV-10).** Owner 2026-12-03: the 341.93 m body and ~373.7 m overall hardware (12 m Lance,
+      19.73 m Vertex overhang) are accepted working prototype dimensions; do not shorten the ship. The deviation from the Drive WORKING
+      220-360 m envelope stays until an explicit canon reconciliation.
+- [ ] **PROP-WSI Propulsion capability initiative (owner 2026-12-03, proposal only).** 21.8 MN / ~0.16 g at 13,886 t is the current WSI
+      operating point, not the final Track F capability; 0.016 c stays the maximum reference velocity. A separate task (not started) covers
+      thrust and acceleration profiles, Fiji capability, engine mass, power, exhaust velocity, propellant, heat, radiation, structural load
+      envelopes, crew tolerance and whole-ship coupling; no proportional enlargement assumed.
 - [ ] **WSI-P09 He-3 storage density (DEV-09).** The T-A He-3 vessels are sized at the he3.py bounded 58.748 kg/m3; the owner-screen
       58.61 kg/m3 leaves them 0.24 % short. A reference He-3 EOS check decides; a 0.2 m vessel stretch closes it if 58.61 stands.
 - [ ] **WSI-P18 Vessel seats and forward slide (DEV-04, DEV-05).** Re-size the skirt struts to the T-A vessel masses (margins -0.11 to
@@ -279,31 +283,36 @@ WSI-1.0 is the production configuration (docs/MODEL.md "Ship architecture WSI-1.
       (538 and 459 t m); re-assign vessels or trim with deuterium.
 - [ ] **WSI-P17 Radiator root interface.** Root booms and stays land between the PSA frames (4 m pitch); Ti clamp fittings on the paired
       longerons carry them. PSA to confirm the local longeron bending or add frames at the stations.
-- [ ] **WSI-P21 H6a aft run.** WSI-1.0 places the four-trunk column over the active HOT root; the run aft of it to the ISSA aft manifold
-      (pumps, valves, drive HX interface) is drawn on the same column line, but its routing past the inactive HOT root is not designed.
+- [ ] **WSI-P21b H6a section S0 view (WSI-P21 done).** The aft 21.65 m HOT sheet is fed as section S0 from the aft manifold (valves,
+      bellows, branches, 14 manifolds per blade, 33.1 t) and credited at the ISSA 20 % margin; the credit is conditional on the sheet's
+      view to the drive bay (WSI-P21b). Without S0 the owner-approved reactive reserve is 76.34 MW.
 - [ ] **WSI-P13 / WSI-P15 thermal.** Bulkhead layer temperatures bounded, not solved; the HOT reactive reserve after trunk shading is a
       working result (WSI ledger), subject to the root shading and bulkhead uncertainties.
 - [ ] **Brow and guide-plane displacement (PSA P3 note).** The 412 mm was the farm forward guide plane (X 190.28) binned as Brow; the Brow moves
       ~160 mm aft at departure, tilt 0.04 deg steady / 0.3 deg engine-out. Function limits agreed as PROTOTYPE; open: Eye jitter under TVC (IV.4),
       shutdown profile (IV.4), IMU + star-tracker co-mount plate at the bending node (WSI to place).
-- [ ] **WSI-P08 / P10 GNC.** Closed-loop TVC and the ring-spin crossing on flight hardware (bounded, not closed).
+- [ ] **PSA Phase IV return (c089494, 2026-12-03).** Taken into the hardened WSI-1.0: robust target lambda >= 2.2 / f1 >= 0.105 and the
+      P4_WSI10_robust structure mass (1,412.1 t incl. fittings, first-order coupled update; member geometry unchanged until PSA exports
+      members). Next snapshot WSI-1.1: MAT2 (1,187.7 t, CFRP-HM allowables unqualified) from a member-level export. SC-06R: survive the loss
+      of a full rail pair at any station (X -55 and X +1 catastrophic today); owner 2026-12-03: pair-loss bypass at X -55 and X +1, six paired rails kept; PSA sizes it (mass OPEN). R4 distributed
+      spine/deck transfer at X 106-110 unsized (junction crew passage).
+- [ ] **WSI-P08 / P10 GNC.** IMU: 2-of-3 cluster on the nav plate at WSI x 88.75 (PSA R5: notch at 0.8 f1, 0.6 s loop budget; no aft backup). Ring 2x spin within 3 % of f1 at half tanks: ring balance tolerance or mid-burn spin change (PSA R6). C-01: fault shutdown ~2 s, startup ~30 s (PSA R8). Closed-loop TVC and the ring-spin crossing on flight hardware (bounded, not closed).
 - [ ] **WSI-P22 Collar outside the shield shadow (DEV-11).** The PSA bypass collar chords, farm deck and guide tips and node fittings
       reach r 37.10-37.96 m, past the 37.0 m shadow radius (shield 45 m less the 8 m margin). PSA pulls the outer chord inside 37.0 m or
       shields the chord caps; dust erosion not assessed.
-- [ ] **WSI-P23 Casing penetrations (CL-01..03, designed).** Sleeved casing cut-outs for the PSA collar, deck and guide members, the NaK
-      L2 branches and H6a drain lines, and the comms boom root fittings on PSA frame 00; the NaK mains run 0.06 m inside the 6.0 m casing
-      proxy, so a 150 mm casing (section 4 casing item) needs them moved inboard.
-- [ ] **WSI-P24 Two stores in the PU bay (CL-04).** Retire the production main battery and pulse bank (with their interfaces and
-      ride-through markers) for the ISSA store, or move them out of the ISSA power-unit bay and removal paths.
-- [ ] **WSI-P25 ECLSS ducts (RL-01).** The ISSA duct drums duplicated the production hub fluid couplings and crossed the crew trunk;
-      they are retired. Route the ducts from the relocated ECLSS rack to each coupling, annular round the trunk.
-- [ ] **WSI-P26 Ring hub equipment (CL-07, CL-08; RL-02, RL-03).** The ECLSS rack and the workshop moved aft out of the route and the tube
-      sweep. Still open: the PSA ring A cone in the vestibule and spine port, and the stationary hub electrical equipment (L3 source,
-      LC-HAB load centres, refuge bus, survival bridge) and PSA node fittings inside the swept volume of the rotating crew tubes.
-- [ ] **WSI-P27 Spine bore and forward fittings (CL-09, CL-10).** 18 PSA deck 15 and tie spans are cut back to the suited route
-      (`route_clip`); PSA designs the portal frames. The deck and tie still meet the trunk shell; the G1 pallets
-      stand in the storm shelter; the airlock, docks and targets sit in the PSA keel/diagonal bays. PSA bore frame and truss bays, a pallet
-      move, or station changes.
+- [ ] **WSI-P23 Casing penetrations (CL-01, CL-02, CL-11; designed).** Every member and thermal line crossing the 150 mm casing has a
+      Ti sleeve with a 30 mm sliding gap and boot (`casing_penetrations.toml`), and the NaK mains run inboard at r 5.62 m. Open: the casing
+      stays a closed proxy (cut-outs, seals and boot materials not modelled; sleeve mass is a first-order ledger row).
+- [ ] **WSI-P25 Hub services (CL-12, designed).** Risers, manifold and six spine trays carry HVDC, data, refuge feed and ECLSS-A/B
+      air, coolant and water from the hub rack to both fluid couplings (`hub_services.toml`). Open: duct and tray sizes are PROTOTYPE
+      (no flow or pressure-drop calculation); the vestibule end-wall sleeves are not modelled.
+- [ ] **WSI-P26 Rotor swept volumes.** CL-07 and CL-08 are closed: no stationary part lies in either ring's full-revolution sweep at
+      the 0.10 m allowance except the designed bearing gaps (`work/.../wsi/rotor_sweep.py`, results/hardening/rotor_sweep_cp1*.json).
+      Open requirement: the despun drum doors run on a 30 mm gap, below the 0.10 m deflection/play/assembly allowance; the drum
+      bearing stiffness must hold the door gap, or the gap grows.
+- [ ] **WSI-P27 Spine bore and forward fittings.** Trunk, refuge, shelter, airlock and docks are clear of the PSA truss
+      (`structure_hardening.toml` SH-01..06; first-order sizing, PSA re-verifies the cone saddle, shelter ring frames, portal cages and
+      collar fittings). One OPEN contact: a bay-15 diagonal across the storeroom face (CL-09), left until PSA sizes a K-brace or portal.
 
 ## O — Wayfarer Operating System track (owner brief 2026-11-21)
 

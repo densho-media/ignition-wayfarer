@@ -8,7 +8,32 @@
   "owner_acceptance": "2026-12-02 21:43Z: corrected three-blade WSI-1.0 accepted as the fiction development reference; promotion authorised on the WSI branch",
   "track": "F",
   "status": "PROTOTYPE (Track F working configuration; not canon; not independently validated engineering)",
-  "frame": "WSI frame: ship axes +X bow, +Z dorsal, azimuth from +Y toward +Z; metres. X is measured with the drive end (AFT) at -144.75 m. Production X = layout.origin(AFT) + 144.75 + x (src/wayfarer/architecture.py x()); azimuths and radii are unchanged."
+  "frame": "WSI frame: ship axes +X bow, +Z dorsal, azimuth from +Y toward +Z; metres. X is measured with the drive end (AFT) at -144.75 m. Production X = layout.origin(AFT) + 144.75 + x (src/wayfarer/architecture.py x()); azimuths and radii are unchanged.",
+  "hardening": {
+   "base": {
+    "radiators.hot_reserve": {
+     "nominal_after_W": 220718098.89333087,
+     "reactive_after_W": 76340186.1596232,
+     "items": [
+      [
+       "L2/WARM joint: HOT front 0.5 m aft",
+       -44505424.87605569
+      ],
+      [
+       "H6a trunk column clear of the blade truss (root shading bound)",
+       -123027308.41109031
+      ]
+     ],
+     "note": "the L2/WARM expansion joint (0.5 m, non-emitting) is taken from the HOT front, the section with the reserve; L2, WARM and LOW keep their sized lengths. Active HOT is the manifold span (ISSA H6a header x_hot0 -111.6 to the HOT front); the aft sheet from the blade aft edge to -111.6 has no manifolds and is not counted (ISSA Phase V/VI capacity = (162 - L2) m x per-metre rejection)"
+    },
+    "equipment.RAD-HOT-MAN-30.mass_t": 5.9597361978198515,
+    "equipment.RAD-HOT-MAN-150.mass_t": 5.9597361978198515,
+    "equipment.RAD-HOT-MAN-270.mass_t": 5.9597361978198515
+   },
+   "steps": {
+    "p21": "aft HOT sheet S0 connected and credited"
+   }
+  }
  },
  "dimensions": {
   "ship_length_m": 341.93448571868237,
@@ -603,7 +628,7 @@
    ],
    "envelope": {
     "x": [
-     -111.6,
+     -133.25,
      39.02056207739442
     ],
     "r": [
@@ -611,7 +636,7 @@
      37.0
     ],
     "pitch_m": 1.47,
-    "count": 104
+    "count": 117
    },
    "register": "FT-06",
    "maturity": "M2",
@@ -686,7 +711,7 @@
    ],
    "envelope": {
     "x": [
-     -111.6,
+     -133.25,
      39.02056207739442
     ],
     "r": [
@@ -694,7 +719,7 @@
      37.0
     ],
     "pitch_m": 1.47,
-    "count": 104
+    "count": 117
    },
    "register": "FT-06",
    "maturity": "M2",
@@ -769,7 +794,7 @@
    ],
    "envelope": {
     "x": [
-     -111.6,
+     -133.25,
      39.02056207739442
     ],
     "r": [
@@ -777,7 +802,7 @@
      37.0
     ],
     "pitch_m": 1.47,
-    "count": 104
+    "count": 117
    },
    "register": "FT-06",
    "maturity": "M2",
@@ -3801,16 +3826,12 @@
    "width_m": 30.5,
    "physical_area_m2": 5254.25214336053,
    "manifold_x": [
-    -111.6,
+    -132.18,
     39.02056207739442
    ],
    "manifold_pitch_m": 1.47,
-   "manifolds_per_blade": 103,
+   "manifolds_per_blade": 117,
    "manifolds_issa_count": 104,
-   "inactive_hot_x": [
-    -133.25,
-    -111.6
-   ],
    "casing_envelope_r": 6.12
   },
   "h6a": {
@@ -3910,6 +3931,52 @@
    "note": "ISSA placed the four H6a trunks of each blade (two supply/return pairs, D 0.75 m) at the blade root, 0.75 and 1.65 m either side of the blade plane, assuming a 0.45 m thick blade. The production blade is a 3 m deep truss (root chords at +-1.5 m, r 0.14): the return trunks overlap the root chords on both faces. On the +z face the SP-51 crawler rail runs on the casing 2.3 m off the blade plane, and access panels sit 30 deg off each blade on the -z side. WSI-1.0 puts the four trunks in one column on the -z face, just outside the truss (trunk centres 2.17 m off the plane, 0.15 m clear of the root chords) between the truss and the access panels, stacked radially from the casing (supply A, return A, supply B, return B, 0.95 m pitch), on the shared saddles ISSA specified. The +z face stays clear for the crawler. Branches feed the blade root headers (the production blade coolant trunks, which are the H6a section headers) at the six section anchors.",
    "issa_clash": {
     "return_trunk_to_root_chord_m": -0.3719996668037553
+   },
+   "aft_section": {
+    "id": "S0",
+    "status": "ACTIVE (section S0 connected; credit conditional on WSI-P21b)",
+    "x": [
+     -133.25,
+     -111.6
+    ],
+    "stations": {
+     "branch_x": -112.77999999999999,
+     "fwd_valve_x": -115.14999999999998,
+     "aft_valve_x": -132.92,
+     "inspection_x": -124.19999999999999
+    },
+    "s1_shift_m": {
+     "ValveA1": -21.820001999999988,
+     "BellowsA1": -22.72000299999999,
+     "ValveA2": -28.486760999999973,
+     "BellowsA2": -28.486760999999973,
+     "ValveB1": -21.820001999999988,
+     "BellowsB1": -22.72000299999999,
+     "ValveB2": -28.486760999999973,
+     "BellowsB2": -28.486760999999973,
+     "CrossFeedValve": -28.486760999999973,
+     "Inspection": -26.818377999999996
+    },
+    "expansion": {
+     "anchor": "S0 forward end (manifold station, H6a anchor frame)",
+     "growth_m": 0.21650000000000005,
+     "bellows": "aft pair at the aft valves, slide on the blade root"
+    },
+    "hydraulics": "loop flow set by the drive heat (10.45 GW x 1.2); S0 shares it next to the pumps; trunk, pump and accumulator sizes unchanged",
+    "capacity_W": 1929545155.0722566,
+    "reserve_credit_W": 1607954295.8935473,
+    "mass_t": 33.12061507672665,
+    "per_blade": {
+     "hardware_t": 6.357,
+     "manifolds": 14,
+     "manifolds_t": 0.8022721804757493,
+     "li_inventory_t": 3.8809328450998017
+    },
+    "open": [
+     "WSI-P21b: aft sheet view to the drive bay and Vertex cluster hot surfaces (absorbed load) not assessed",
+     "Li inventory per metre is an upper ESTIMATE (ISSA network inventory spread over the active span)"
+    ],
+    "source": "work/wayfarer-systems-integration/wsi/p21_aft_section.py"
    }
   },
   "hot_reserve": {
@@ -3918,9 +3985,9 @@
    "change_W": -44505424.87605569,
    "trunk_shading_change_W": -123027308.41109031,
    "nominal_before_W": 388250832.18047684,
-   "nominal_after_W": 220718098.89333087,
+   "nominal_after_W": 1828672394.786878,
    "reactive_before_W": 243872919.4467692,
-   "reactive_after_W": 76340186.1596232,
+   "reactive_after_W": 1684294482.0531704,
    "items": [
     [
      "L2/WARM joint: HOT front 0.5 m aft",
@@ -3929,9 +3996,18 @@
     [
      "H6a trunk column clear of the blade truss (root shading bound)",
      -123027308.41109031
+    ],
+    [
+     "Aft HOT sheet connected as H6a section S0 (WSI-P21; capacity / 1.2, conditional on WSI-P21b)",
+     1607954295.8935473
     ]
    ],
-   "note": "the L2/WARM expansion joint (0.5 m, non-emitting) is taken from the HOT front, the section with the reserve; L2, WARM and LOW keep their sized lengths. Active HOT is the manifold span (ISSA H6a header x_hot0 -111.6 to the HOT front); the aft sheet from the blade aft edge to -111.6 has no manifolds and is not counted (ISSA Phase V/VI capacity = (162 - L2) m x per-metre rejection)"
+   "note": "the L2/WARM expansion joint (0.5 m, non-emitting) is taken from the HOT front; the H6a column shades the active root. Hardening 2026-12-03 (WSI-P21): the aft sheet from the blade aft edge to -111.6 is fed as section S0 from the aft manifold and credited at the ISSA 20 % margin; the credit is conditional on its view to the drive bay (WSI-P21b). Without S0 the reactive reserve is the owner-approved 76.34 MW.",
+   "without_aft_section": {
+    "nominal_W": 220718098.89333087,
+    "reactive_W": 76340186.1596232,
+    "note": "owner Q1 2026-12-03 provisional working result (aft sheet unfed, not credited)"
+   }
   },
   "view_factors": {
    "rows": [
@@ -4561,8 +4637,8 @@
   "T_warm_K": 489.7795682615865,
   "hot_reserve_nominal_issa_W": 388250832.18047684,
   "hot_reserve_reactive_issa_W": 243872919.4467692,
-  "hot_reserve_nominal_W": 220718098.89333087,
-  "hot_reserve_reactive_W": 76340186.1596232,
+  "hot_reserve_nominal_W": 1828672394.786878,
+  "hot_reserve_reactive_W": 1684294482.0531704,
   "hot_reserve_items": [
    [
     "L2/WARM joint: HOT front 0.5 m aft",
@@ -4571,6 +4647,10 @@
    [
     "H6a trunk column clear of the blade truss (root shading bound)",
     -123027308.41109031
+   ],
+   [
+    "Aft HOT sheet connected as H6a section S0 (WSI-P21; capacity / 1.2, conditional on WSI-P21b)",
+    1607954295.8935473
    ]
   ]
  },
@@ -4604,5 +4684,39 @@
    "0.0": 0.1405211543804524
   },
   "max_utilisation": 0.9355432169594199
+ },
+ "owner_decisions": {
+  "date": "2026-12-03",
+  "brief": "WSI Production Hardening and Architectural Release",
+  "Q1_hot_reserve": {
+   "reactive_W": 76340186.1596232,
+   "status": "PROVISIONAL_WORKING_RESULT",
+   "casing_clearance_m": 0.15,
+   "rule": "mechanical clearances are not reduced to recover thermal capacity; radiator area without a functional thermal connection is not credited",
+   "conditional_on": [
+    "WSI-P13",
+    "WSI-P15",
+    "WSI-P21",
+    "C-01 shutdown transient",
+    "RAD-R"
+   ],
+   "hardening_P21": {
+    "reactive_with_S0_W": 1684294482.0531704,
+    "reactive_without_S0_W": 76340186.1596232,
+    "rule": "credited only with the S0 connection modelled (valves, bellows, branches, manifolds); conditional on WSI-P21b"
+   }
+  },
+  "Q2_propulsion": {
+   "thrust_N": 21800000.0,
+   "status": "CURRENT_OPERATING_POINT_NOT_FINAL",
+   "v_max_c": 0.016,
+   "follow_up": "PROP-WSI (TODO A): propulsion development against the integrated ship; not executed in this task"
+  },
+  "P20_length": {
+   "body_m": 341.9345,
+   "overall_hardware_m": 373.7,
+   "status": "ACCEPTED_WORKING_PROTOTYPE",
+   "deviation": "DEV-10 kept until canon reconciliation"
+  }
  }
 }

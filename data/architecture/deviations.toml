@@ -16,7 +16,7 @@ check = "operating_point.check"
 match = "departure mass outside the departure_mass envelope"
 kind = "CANON_ENVELOPE"
 detail = "WSI-1.0 departs at 13,886 t (architecture ledger); the Drive WORKING envelope physics.departure_mass is 4.0-4.6 kt (pass 7 full return). The owner accepted 13,886 t as the Track F development reference on 2026-12-02; the Drive envelope is not changed (no Drive writes authorised)."
-owner = "owner: decide whether the Drive departure envelope follows WSI-1.0 (request Doc item)"
+owner = "Owner 2026-12-02/03: 13,886 t is the Track F development reference; the 21.8 MN drive at ~0.16 g is the current WSI operating point, not the final propulsion capability (TODO A PROP-WSI initiative). Drive envelope unchanged until canon reconciliation."
 
 [[deviation]]
 id = "DEV-02"
@@ -88,7 +88,7 @@ check = "vertex_cluster.check"
 match = "overall hardware length"
 kind = "CANON_ENVELOPE"
 detail = "Length reconciliation (brief section 4). The WSI-1.0 341.93 m is the body, nozzle exit to shield face (ship.length, value_scope BODY_AFT_TO_SHIELD_FACE). The overall hardware adds the 12 m dust Lance forward and the Vertex cluster's 19.73 m aft overhang (engine backs at X -190.70), 373.7 m, which is 13.7 m outside the Drive WORKING 220-360 m envelope. Before WSI the same sum was 321.2 m; the T-A farm stretch (+52.43 m) alone moves it out. Drive unchanged; the owner decides between raising the envelope, shortening the farm (fewer or fatter vessels) or a shorter cluster overhang."
-owner = "Owner (Drive ship-length envelope); WSI remaining problem WSI-P20"
+owner = "Owner 2026-12-03: 341.93 m body and ~373.7 m overall hardware accepted as working fictional prototype dimensions; the ship is not shortened to the historical allocation. Deviation kept until an explicit canon reconciliation (Drive unchanged)."
 
 
 [[deviation]]

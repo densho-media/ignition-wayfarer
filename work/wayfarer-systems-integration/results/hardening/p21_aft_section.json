@@ -1,0 +1,56 @@
+{
+ "problem": "WSI-P21",
+ "status": "ACTIVE (section S0 connected; credit conditional on WSI-P21b)",
+ "frame": "WSI (production = WSI + dx)",
+ "aft_sheet_x": [
+  -133.25,
+  -111.6
+ ],
+ "length_m": 21.650000000000006,
+ "per_m_hot_W": 89124487.53220582,
+ "capacity_W": 1929545155.0722566,
+ "margin": 1.2,
+ "reserve_credit_W": 1607954295.8935473,
+ "trunk_shading_W": 0.0,
+ "stations": {
+  "branch_x": -112.77999999999999,
+  "fwd_valve_x": -115.14999999999998,
+  "aft_valve_x": -132.92,
+  "inspection_x": -124.19999999999999
+ },
+ "s1_shift_m": {
+  "ValveA1": -21.820001999999988,
+  "BellowsA1": -22.72000299999999,
+  "ValveA2": -28.486760999999973,
+  "BellowsA2": -28.486760999999973,
+  "ValveB1": -21.820001999999988,
+  "BellowsB1": -22.72000299999999,
+  "ValveB2": -28.486760999999973,
+  "BellowsB2": -28.486760999999973,
+  "CrossFeedValve": -28.486760999999973,
+  "Inspection": -26.818377999999996
+ },
+ "first_manifold_x": -132.18,
+ "manifolds_per_blade_total": 117,
+ "per_blade": {
+  "hardware_t": 6.357,
+  "manifolds": 14,
+  "manifolds_t": 0.8022721804757493,
+  "li_inventory_t": 3.8809328450998017
+ },
+ "mass_total_t": 33.12061507672665,
+ "reserve_after": {
+  "nominal_W": 3436626690.6804256,
+  "reactive_W": 3292248777.9467177
+ },
+ "expansion": {
+  "anchor": "S0 forward end (manifold station, H6a anchor frame)",
+  "growth_m": 0.21650000000000005,
+  "bellows": "aft pair at the aft valves, slide on the blade root"
+ },
+ "hydraulics": "loop flow set by the drive heat (10.45 GW x 1.2); S0 shares it next to the pumps; trunk, pump and accumulator sizes unchanged",
+ "open": [
+  "WSI-P21b: aft sheet view to the drive bay and Vertex cluster hot surfaces (absorbed load) not assessed",
+  "Li inventory per metre is an upper ESTIMATE (ISSA network inventory spread over the active span)"
+ ]
+}

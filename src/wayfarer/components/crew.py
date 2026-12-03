@@ -125,6 +125,8 @@ def fixtures(c, s, items, parent=None):
         elif q['shape'] == 'tube':
             L = (Vector(q['b'])-Vector(q['a'])).length
             vs, fs = cylinder_mesh(q['a'], q['b'], q['r1']) if q['r0'] == 0 else revolve_mesh(q['a'], q['b'], [(0.0, q['r0']), (L, q['r0']), (L, q['r1']), (0.0, q['r1'])])
+            if q.get('clip_r'):          # outer end conformed to the cylinder r = clip_r about the ship axis (a saddle, not a flat end)
+                R = q['clip_r']; vs = [(v[0], v[1]*R/h, v[2]*R/h) if (h := math.hypot(v[1], v[2])) > R else v for v in vs]
             obj = mesh(c, q['name'], vs, fs, frame, kind='entry_fixture')
         else:
             mat = panel if 'panel' in q['role'] else light if 'light' in q['role'] else frame

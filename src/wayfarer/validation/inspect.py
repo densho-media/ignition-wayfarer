@@ -1164,6 +1164,8 @@ def inspect(root=ROOT, output=None, scope=None):
             # M8.1: the exterior production layer on the shield (Brow aft face, Crown rim) is forward structure like its host.
             if obj.get('kind')=='production_detail' and library==forward_shield.SUBSYSTEM+'.blend':forward_points.extend(transformed)
             elif obj.get('kind') in ('service_fitting','dock_capture_ring','survival_envelope','exterior_hardware','casing_detail','production_detail'):fitting_points.extend(transformed)      # HAB-001: the capture rings are fittings on the same collar tips
+            # WSI-P23: the casing penetration sleeves are Ti collars on the casing skin (out to r ~7 m), fittings like the service fittings.
+            elif obj.get('family')=='casing_sleeve':fitting_points.extend(transformed)
             # FGR-006: the shield hub plate (r <= body radius) is body; the skin, rim, truss, wells, Lance, Crown and displays are forward structure
             # (they reach r 45 and 12 m ahead of the body) and are bounded by forward_inspect instead.
             elif library==forward_shield.SUBSYSTEM+'.blend' and obj.get('kind')!='shield_hub':forward_points.extend(transformed)
@@ -1427,7 +1429,7 @@ def inspect(root=ROOT, output=None, scope=None):
             assert all(n==len(hull_geometry.intervals(s)) for n,_ in checks),'Hull not linked into vehicle'
             contacts=sorted({c for _,cs in checks for c in cs});wsi_seen.update(contacts)
             _,bad,_=wsi_clashes(s,contacts)
-            assert not bad,f'{name}: hull intersects geometry: {bad[:8]}'
+            assert not bad,f'{name}: hull intersects geometry ({len(bad)}): {bad[:60]}'
             hull_report={'frames_checked':frames,'bvh_contacts':len(contacts),'bvh_undeclared':0,'openings':len(hull_geometry.openings(s,derived(s))),**hull_geometry.summary(s)}
         stage(f'{name}:hull')
         configurations[name]={'realizes':[name],'habitat':cfg['habitat'],'controls':dict(cfg['controls']),'hull':hull_report,'body_bounds':body_bounds,'deployed_bounds':full,'clear_eye_rays':clear,
@@ -1443,7 +1445,7 @@ def inspect(root=ROOT, output=None, scope=None):
         import tomllib,architecture
         by_id,bad,stale=wsi_clashes(s,sorted(wsi_seen));assert not bad and not stale,(bad[:8],stale)
         kinds={e['id']:(e['kind'],e['problem']) for e in tomllib.loads((architecture.ROOT/architecture.CLASHES).read_text())['clash']}
-        clash_report={k:{'kind':kinds[k][0],'problem':kinds[k][1],'contacts':len(v)} for k,v in by_id.items()}
+        clash_report={k:{'kind':kinds[k][0],'problem':kinds[k][1],'contacts':len(v),'pairs':sorted(v)} for k,v in by_id.items()}
         clash_report['open_contacts']=sum(len(v) for k,v in by_id.items() if kinds[k][0]=='OPEN')
     forward_poses={name:forward_inspect.check_state(s,name,forward_shield.display_pose(s,name)) for name in (('DEFENSE_ENGAGED','SHIELD_DAMAGED','EYE_SHUTTERS_CLOSED','EYE_F1_JAMMED','CROWN_PREPARED','CROWN_ENGAGED','CROWN_RECOVERING','CROWN_DEGRADED') if in_scope('forward') else ())}
     stage('forward_poses')

@@ -26,7 +26,63 @@ problem = "WSI-P26"
 
 [[relocation]]
 id = "RL-04"
-match = ["LOG_G1_6_"]
-dz = -0.10
-reason = "G1 pallet 6 touched the suited route into the storm refuge (margin -0.017 m); lowered 0.10 m on its rail."
+match = ["LOG_G1_1_", "LOG_G1_2_", "LOG_G1_5_", "LOG_G1_6_"]
+shifts = { "LOG_G1_1_" = [13.295, 2.2, 0.8], "LOG_G1_5_" = [15.545, -0.05, 0.8], "LOG_G1_2_" = [15.545, 2.2, 0.8], "LOG_G1_6_" = [17.795, -0.05, 0.8] }
+reason = "G1 pallets 1, 2, 5 and 6 stood inside the storm shelter (x 80.18-82.98, r <= 3.09 m) and the deck 15 planes (hardening sweep; pallet 6 also touched the suited route). Moved forward to one row under the spine (azimuth 270, centre r 2.2 m, x 94.55-103.36), the free run forward of the storeroom found by a free-box search (work/wayfarer-systems-integration/wsi/free_boxes.py), clear of the airlock and dock bay and the crew trunk. Pallets 3, 4, 7, 8 stay. Handling: the hub-store rail is extended forward to the row (hub_services, SERVICE)."
 problem = "WSI-P27"
+
+[[relocation]]
+id = "RL-05"
+match = ["EL_Bus1", "EL_Bus2", "EL_Bus3"]
+pieces = [{ x = [-200.0, 67.07] }]
+reason = "The three HVDC buses ran on to x 73.78 through ring A's crew-tube sweep. Each now ends at its hub service riser (x 66.92-67.22, azimuths 30/150/270) and crosses both hubs in the spine trays (hub_services.toml)."
+problem = "WSI-P26"
+
+[[relocation]]
+id = "RL-06"
+match = ["EL_DataA"]
+pieces = [{ x = [-200.0, 66.97] }, { x = [79.75, 200.0] }]
+reason = "Data A ran at r 4.6 m through both rings' crew-tube sweeps. Cut at the hubs: the aft run jogs into riser RA, crosses the hubs in tray T077 and returns to its trunk at the forward riser FA (x 79.55-79.95)."
+problem = "WSI-P26"
+
+[[relocation]]
+id = "RL-07"
+match = ["EL_DataB"]
+pieces = [{ x = [-200.0, 66.97] }, { x = [79.75, 200.0], dz = 0.5 }]
+reason = "Data B ran at r 4.6 m through both rings' crew-tube sweeps and the primary dock entry chamber. Cut at the hubs (jog into riser RB, tray T197, forward riser FB) and raised 0.5 m forward of the hubs, which takes it over the entry chamber (z <= 0.32 m) to the Brow."
+problem = "WSI-P26"
+
+[[relocation]]
+id = "RL-08"
+match = ["EL_RefugeBus"]
+skip = true
+reason = "The refuge bus (x 68.78-79.78 at r 2.2 m) crossed both rings' crew-tube sweeps. Its run is carried by riser RC, tray T317 and the forward manifold, which abuts the storm shelter's aft wall."
+problem = "WSI-P26"
+
+[[relocation]]
+id = "RL-09"
+match = ["GNC_Flight_computers_AB"]
+dx = 17.12
+reason = "The flight computers (x 71.4-72.6, under the spine) stood in ring A's crew-tube sweep. Moved forward to x 88.5-89.7, the free run under the spine forward of the storeroom pallets (relocate_fit search), on data A/B via the trunk."
+problem = "WSI-P26"
+
+[[relocation]]
+id = "RL-10"
+match = ["EL_L3Source"]
+dx = 14.27
+reason = "The L3 survival source (x 75.6-78.0) stood in ring B's crew-tube sweep. Moved forward to x 89.85-92.25 under the spine, next to the storm shelter's feed, on tray T343."
+problem = "WSI-P26"
+
+[[relocation]]
+id = "RL-11"
+match = ["SurvivalBridge"]
+dx = 18.62
+reason = "The survival bridge (x 73.8-75.8) stood in ring B's crew-tube sweep. Moved forward to x 92.4-94.4 under the spine, beside the L3 source it ties to the refuge bus."
+problem = "WSI-P26"
+
+[[relocation]]
+id = "RL-12"
+match = ["EL_LC-HAB_1", "EL_LC-HAB_2", "EL_LC-HAB_3", "EL_Breaker1_98", "EL_Breaker2_98", "EL_Breaker3_98", "EL_Tie12_98_", "EL_Tie23_98_", "EL_Tie31_98_"]
+shifts = { "EL_LC-HAB_1" = [-0.75, -2.58, 1.80], "EL_LC-HAB_2" = [-0.75, -0.27, -3.14], "EL_LC-HAB_3" = [-0.75, 2.85, 1.34], "EL_Breaker1_98" = [1.20, -3.40, 0.07], "EL_Breaker2_98" = [1.20, 1.64, -2.97], "EL_Breaker3_98" = [1.20, 1.755, 2.913], "EL_Tie12_98_" = [2.15, 0.0, 0.0], "EL_Tie23_98_" = [2.15, 0.0, 0.0], "EL_Tie31_98_" = [2.15, 0.0, 0.0] }
+reason = "The hub load centres (x 72.98-74.58) stood in ring B's crew-tube sweep and the hub breakers and bus ties (x 71.28-72.28) in ring A's. The full-revolution sweep leaves a stationary window between the rings at r 2-5 m (x 71.95-74.05). The three load centres, their breakers and the bus ties form an inter-ring switchboard there: each sector's breaker (r about 2.4 m) and load centre (r 3.2-4.6 m) moved to its tray's azimuth (77/197/317 deg), fed by a window riser from the tray (hub_services W1-W3, x 73.46-73.66, behind ring A's fluid coupling); the bus ties (x 73.75-73.85, r 4.35-4.7 m) join the three load centres. Removal is radial, between the rings with them locked."
+problem = "WSI-P26"

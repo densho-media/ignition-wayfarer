@@ -1,0 +1,33 @@
+# WSI-1.0 production hardening (owner brief 2026-12-03 section 12, WSI-P23): what crosses the casing and how.
+# The casing is the non-pressure MMOD/thermal skin (Hull_Aft_Body r 6.0 m aft of the hubs, Hull_Forward_Collar r 6.5 m forward of them),
+# 150 mm thick (owner Q1: the 150 mm casing clearance is kept). It is neither a pressure boundary (the pressure boundaries are the crew trunk,
+# vestibules, refuge, storeroom, airlock and docks) nor primary structure (the PSA cage inside it carries the loads): it hangs on the frames.
+# Every primary member, NaK line or drain line that crosses it gets a sleeve: a Ti collar fixed to the casing with a 30 mm annular gap round
+# the crossing part, closed by a flexible multilayer boot, so the part slides axially and rotates (thermal growth, deflection) and no load
+# or heat passes into the casing. Sleeves are drawn by components/architecture_parts (structure and THERMAL) at every computed crossing.
+
+[[casing]]
+part = "Hull_Aft_Body"
+x = [-160.22, 68.79]
+r = 6.0
+thickness = 0.15
+
+[[casing]]
+part = "Hull_Forward_Collar"
+x = [79.38, 170.72]
+r = 6.5
+thickness = 0.15
+
+[sleeve]
+gap = 0.03                 # annular sliding / thermal-isolation gap round the crossing part (PROTOTYPE)
+wall = 0.03                # Ti sleeve wall
+length = 0.40              # along the crossing part, centred on the casing mid-surface
+density = 4430.0           # Ti-6Al-4V
+boot_kg = 4.0              # flexible MLI/Nextel boot per sleeve (ESTIMATE)
+
+# The ISSA NaK mains ran at r 5.80 m (outer surface 5.94 m): inside the 6.0 m proxy but cut by the 150 mm casing (inner face 5.85 m).
+# Moved in to r 5.62 m (outer surface 5.76 m, 90 mm clear of the inner face); the circumferential L2 branches move with them and leave the
+# casing radially through sleeves at x 14.2 m. Rails (r 5.0 m, tube <= 0.58 m) stay clear by azimuth (NaK at 10/50/130/170/250/290 deg).
+[nak]
+from_r = 5.80
+main_r = 5.62

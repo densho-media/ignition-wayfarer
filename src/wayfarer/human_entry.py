@@ -306,8 +306,10 @@ def vestibule_fixtures(s, j=None):
     # and the spine (zone 3 review).
     top = crew_transfer.transfer_stack(s, rot['index'])['door'][0]
     for k, a in la.items():
+        # clip_r: the frame's outer end follows the drum's cylinder at the door track (a flat-ended radial tube would put its corners
+        # sqrt(top^2+r1^2) out, across the running gap into the turning crew-tube collars; WSI-P26 full-revolution sweep, 2026-12-03)
         out.append(dict(name=f'{n}_Hatch_Frame_{k}', shape='tube', role='drum opening frame and door seal land (crew tube)', r0=r0, r1=r1,
-                        a=crew_transfer.radial(v['hatch_u'], R, a), b=crew_transfer.radial(v['hatch_u'], top, a)))
+                        a=crew_transfer.radial(v['hatch_u'], R, a), b=crew_transfer.radial(v['hatch_u'], top, a), clip_r=top))
     rr = R-h['handrail_standoff_m']; u0, u1 = v['cu0']+w+h['handrail_end_gap_m'], v['cu1']-w-h['handrail_end_gap_m']; mid = (v['cu0']+v['cu1'])/2
     ll, lt, lr = h['light_size_m']; ll = min(ll, v['cu1']-v['cu0']-2*w-h['handrail_end_gap_m'])
     for k, a in la.items():
