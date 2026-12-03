@@ -38,7 +38,12 @@ def main(a):
         if not mine:
             break
         for g, q in mine.items():
-            d['sections'][g] = dict(b.sec[g], t=float(b.sec[g]['t']*min(q*1.05, a.cap)))
+            f_ = min(q*1.05, a.cap); s0 = b.sec[g]
+            if s0['t']*f_ > 0.15*s0['r']:
+                # a thick wall stops helping (column and shell checks): grow the radius instead, wall ratio kept
+                d['sections'][g] = dict(s0, r=float(s0['r']*f_**0.5), t=float(s0['t']*f_**0.5))
+            else:
+                d['sections'][g] = dict(s0, t=float(s0['t']*f_))
             d['sections'][g].pop('fam', None); d['sections'][g].pop('rmax', None)
         d.setdefault('hardening_sizing', []).append(dict(it=it, groups={g: d['sections'][g] for g in mine}))
         p.write_text(json.dumps(d, indent=1, default=float))

@@ -828,7 +828,7 @@
   },
   "collar:15": {
    "r": 0.371211127857838,
-   "t": 0.006453031413065928,
+   "t": 0.006800265348691181,
    "mat": "CFRPHM"
   },
   "collar:16": {
@@ -1209,5 +1209,35 @@
  },
  "post_fixes": [
   "2026-12-03: collar:14 wall x1.03 (intact strength 1.006 in the handoff check)"
+ ],
+ "hardening_sizing": [
+  {
+   "it": 0,
+   "groups": {
+    "collar:15": {
+     "r": 0.371211127857838,
+     "t": 0.006800265348691181,
+     "mat": "CFRPHM"
+    }
+   }
+  }
+ ],
+ "hardening_sizing_log": [
+  {
+   "it": 0,
+   "lam": 2.778925128467381,
+   "members_t": 1227.7162678422987,
+   "over_own": {},
+   "over_other": {
+    "collar:15": 1.0036280276144889
+   }
+  },
+  {
+   "it": 1,
+   "lam": 2.779435070604086,
+   "members_t": 1227.8580422706893,
+   "over_own": {},
+   "over_other": {}
+  }
  ]
 }

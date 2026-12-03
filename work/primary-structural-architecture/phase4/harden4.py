@@ -116,6 +116,11 @@ def apply(b, ref, report=None, opts=None):
     else:
         mod_txt_skip = set()
     X = b.m.X
+    # WSI numbers members by their position in the PSA member export (non-spring, active elements in FE order): translate
+    # panel_split member numbers (SH-09/10) to FE element indices before anything changes the element list
+    order = [i for i, e in enumerate(b.m.el) if e['kind'] != 'spring' and e['on']]
+    for e in HD.get('panel_split', []):
+        e['diagonals'] = [order[k] for k in e['diagonals']]; e['frames'] = [order[k] for k in e['frames']]
     # SH-07 first (WSI applies radial_shift before repoint and keepouts): move the FE nodes
     for e in HD.get('radial_shift', []):
         n_mv = 0
@@ -146,7 +151,15 @@ def apply(b, ref, report=None, opts=None):
         return re.sub(pat, '', txt, flags=re.S)
     txt = drop(drop(full, 'radial_shift'), 'station_frame')
     for sid in mod_txt_skip:
-        txt = drop(drop(txt, 'keepout', sid), 'repoint', sid)
+        txt = drop(drop(drop(txt, 'keepout', sid), 'repoint', sid), 'panel_split', sid)
+    import tomllib as _tl
+    T_ = _tl.loads(txt)
+    if T_.get('panel_split'):
+        # same translation inside WSI's function (it reads the TOML text itself)
+        tr = {e['id']: e for e in HD.get('panel_split', [])}
+        for q in T_['panel_split']:
+            pat = r'(id = "%s"\ndiagonals = )\[[^\]]*\](\nframes = )\[[^\]]*\]' % q['id']
+            txt = re.sub(pat, lambda mo: f"{mo.group(1)}{tr[q['id']]['diagonals']}{mo.group(2)}{tr[q['id']]['frames']}", txt)
     p.write_text(txt)
     try:
         Hm, hrep = mod.hardened_members({})
@@ -250,13 +263,15 @@ def apply(b, ref, report=None, opts=None):
             if slide:
                 # the bulkhead disc meets the spine through an axial slide like every tie (keeps the single axial datum at the cone)
                 hub = b.m.node(np.array(b.m.X[sn], float)); b.m.spring(sn, hub, [1.0, 1e10, 1e10, 1e9, 1e9, 1e9], group='slide'); b.meta.append(dict(fam='slide', group='slide'))
-            # spoke count per plane (an open spoked frame between seat bays): "81.431=12;83.031=24"; default every ring node
-            sp_n = {float(a): int(c) for a, c in (q.split('=') for q in filter(None, str(env('HARDEN_SPOKES', '')).split(';')))}
-            nsp = next((v for xk, v in sp_n.items() if abs(xk-xp) < 0.01), None)
+            # spoke count per plane (an open spoked frame between seat bays): "81.431=6@30" = 6 spokes from az 30; default every ring node
+            sp_n = {}
+            for q in filter(None, str(env('HARDEN_SPOKES', '')).split(';')):
+                xk, v = q.split('='); n_, _, off_ = v.partition('@'); sp_n[float(xk)] = (int(n_), float(off_ or 0.0))
+            nsp, off0 = next((v for xk, v in sp_n.items() if abs(xk-xp) < 0.01), (None, 0.0))
             for k, n in list(nodes.items()):
                 if abs(k[0]-xp) < 0.01 and abs(math.hypot(k[1], k[2])-e['ring']['r']) < 0.01:
                     if nsp:
-                        a_ = math.degrees(math.atan2(k[2], k[1])) % 360; st_ = 360.0/nsp
+                        a_ = (math.degrees(math.atan2(k[2], k[1]))-off0) % 360; st_ = 360.0/nsp
                         if min(a_ % st_, st_-(a_ % st_)) > 0.05:
                             continue
                     b.m.beam(n, hub, bsec, bmat, group=f"bulkhead:{e['id']}"); b.meta.append(dict(fam='iface', group=f"bulkhead:{e['id']}")); nb += 1
