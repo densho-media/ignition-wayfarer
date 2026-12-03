@@ -44,7 +44,13 @@ SKIP = ('iface', 'mount', 'tie', 'slide')
 
 
 def load(path, n):
-    d = json.loads(Path(path).read_text()); hs = run3.hist(n, 'wsi')
+    d = json.loads(Path(path).read_text()); sn = d.get('snapshot') or {}
+    if sn.get('body_snapshot'):
+        # a closure made on a WSI body snapshot rebuilds on the same snapshot (read from its commit) with its build options
+        import case3
+        d2, b, hs, _ = case3.load_case(path, None, sn['body_snapshot'], sn.get('read_from'))
+        return d2, b, hs
+    hs = run3.hist(n, 'wsi')
     c3.THRUST_AT = d.get('thrust_at', 'noz')
     b = m3.Build3(d['concept'], hs[0]['cfg'], deck=d['deck'], rotor=d['rotor'], guide_ring=d['guide_ring'], mats=d['mats'])
     for g, s in d['sections'].items():

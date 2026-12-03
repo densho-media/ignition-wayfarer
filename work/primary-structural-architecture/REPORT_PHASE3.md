@@ -244,21 +244,32 @@ zone to qualify. Its return package and fail-safe set are Phase IV work. Recomme
 | --- | --- | --- | --- |
 | PSA-III-01 | Thrust convention: ring-node λ unconservative (0.72–0.80 at the nozzles) | CLOSED by nozzle-pickup thrust; P3-D2 | PSA |
 | PSA-III-02 | III.0 mass placement: CG 0.08–0.18 m, inertia 0.9–1.6 % (vessel slices) | CLOSED (lever-rule slices, slice shell inertia: CG ≤ 19 mm, J ≤ 0.11 %) | PSA |
-| PSA-III-03 | WSI-1.0 not readable by PSA placement rules ('NEW (WSI)' rows) | INTERFACE: psa-input/1 body snapshot proposed; PSA export reconciles to 0.3 t | WSI publishes |
-| PSA-III-04 | WSI ring-structure bodies at the origin (CG 0.19–0.64 m aft in WSI mass properties) | OPEN (WSI defect) | WSI |
+| PSA-III-03 | WSI-1.0 not readable by PSA placement rules ('NEW (WSI)' rows) | CLOSED: WSI publishes psa-input/1 (90b3dfd, frame wsi-research, spec pin 6b863dd); accepted, all five checks pass | WSI |
+| PSA-III-04 | WSI ring-structure bodies at the origin (CG 0.19–0.64 m aft); then mixed frames in 9c94eaf | CLOSED (WSI fixed both; PSA frame check + required frame / production_spec_sha) | WSI |
 | PSA-III-05 | Spine/deck junction X +107 catastrophic when lost whole | MITIGATED (split fitting + spine shear path, SC-07) | PSA Phase IV detail |
-| PSA-III-06 | Paired-rail local damage catastrophic at 2 of 4 stations | MITIGATED by geometry (rail planes > 2.5 m apart, SC-06) | WSI placement + PSA |
+| PSA-III-06 | Paired-rail local damage catastrophic at 2 of 4 stations | REOPENED (owner P3-D4): the 'separated' case only kept the partner rail; a 5 m event reaches both rails of a pair at any gap < 5 m + 2 tube radii. Geometric event sweep in §6a | PSA |
 | PSA-III-07 | Farm guide half-lug worse than whole-node loss | OPEN: two full-capacity paths | PSA |
 | PSA-III-08 | CFRP rail / Al deck CTE mismatch, soak utilisation 1.89 | OPEN (flexure/slide or matched-CTE deck, SC-08) | PSA |
-| PSA-III-09 | TVC robustness (ζ 0.002, aft IMU, 3× delay) | OPEN; no mass credit (SC-10) | PSA + GNC |
+| PSA-III-09 | TVC robustness (ζ 0.002, aft IMU, 3× delay) | OPEN; no mass credit (SC-10, owner P3-D5); IMU + trackers co-mounted at the first-bending node X 88.75 (WSI) | PSA IV.4 |
 | PSA-III-10 | 2× ring spin within 6–28 % of the second bending pair | OPEN | WSI (I-08 extension) |
 | PSA-III-11 | Hub-path rotor interface f1 0.084 Hz | OPEN; owner P3-D1 | Owner |
-| PSA-III-12 | Brow axial deflection 412 mm at departure on WSI-1.0 (189 mm lead) | OPEN: Brow mount stiffness | WSI + PSA |
+| PSA-III-12 | 'Brow 412 mm' on WSI-1.0 | CLOSED: zone-binning artefact; it is the farm forward guide plane dishing 0.20 m. Brow moves 160 mm aft relative to the thrust plane (push-path shortening), mount 2.5 mm, tilt 0.04°. WSI: guide slide stroke 0.60 m (DEV-05/WSI-P18), function limits agreed (`BROW_DISPLACEMENT_P3.md`) | — |
 | PSA-III-13 | Forward end frame strength-short at rmax 0.35 m | CLOSED (load-introduction ring, rmax 0.6, SC-09) | PSA |
 | PSA-III-14 | Heavy nose (CG 16.5 m forward, WSI correction) | Not compensated by structural mass (owner); mass-placement merit to WSI | WSI + PSA Phase IV |
 | PSA-III-15 | Slosh, nonlinear post-buckling, transient shutdown with damage | OPEN | PSA Phase IV |
+| PSA-III-16 | Results computed with a dirty tree (psa_code_dirty true) | CLOSED: clean-tree reproduction at 0d61954: lead identical; WSI-1.0 λ within 0.001 (difference = MRU lane caps now applied by PSA, 4 groups 5 mm smaller radius) | PSA |
+| PSA-III-17 | The lead (WSI-0.1 placement) intrudes 0.10 m into the MRU lanes at diag:14 | Superseded: the lead is historical; WSI-1.0 and Phase IV candidates run with mru_lanes (clearance 0.05 m) | PSA |
+| PSA-III-18 | Ring-node thrust results (Phase II and early Phase III) | SUPERSEDED (owner P3-D2, 2026-12-03): kept as historical evidence, assumption '12 thrust-ring nodes' retired | — |
 
-## 11. Owner decisions requested
+## 11. Owner decisions (answered 2026-12-03)
+
+P3-D1 approved (TD-F bypass + TD-D lead research configuration; hub path kept as control; not a final morphology). P3-D2 approved
+(nozzle-pickup thrust; 12-node ring idealisation retired; earlier results kept as superseded evidence). P3-D3 approved for CFRP-HM
+rails; MAT2_ef promoted as the Phase IV material candidate, to be re-closed on the latest WSI snapshot; allowables not yet qualified.
+P3-D4 approved as hierarchy and development directions, not verified solutions; SC-06 reopened. P3-D5 approved: active control
+continues, no mass credit until robust. The original requests follow for the record.
+
+### Requests as submitted
 
 - **P3-D1:** accept the bypass rotor interface (TD-F) as the research reference (habitat interface change), or keep the hub path
   and fund an f1 fix there (+130 t and still 0.084 Hz).
