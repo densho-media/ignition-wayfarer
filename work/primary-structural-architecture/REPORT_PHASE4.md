@@ -301,8 +301,197 @@ be survivable (a second spine load path) or is accepted as a non-survivable even
 the frame-node sphere events and the structure still survives. It needs no split fail-safe fitting, so R3 stays at **+110 t**
 (+147 t is not triggered). Fitting stiffness at the bypass nodes is still the generic joint model.
 
-**MAT2.** The union-envelope MAT2 run closed at +160 t (not verified, same flaw). The per-event MAT2 re-sizing at both stations is
-running; its mass goes to WSI-1.1 when it closes.
+**Owner 2026-12-03 15:02Z: residual λ 1.02 at X −55 is not enough.** byp2 had sized X −55 only against the union envelope. Every
+pair-loss station was therefore re-sized per event to damaged **λ ≥ 1.35** (1.2 / 0.886, the IV.3 knockdown) with no factor-1.0
+chain:
+- **byp3:** X −55 and X +1, +41.3 t.
+- **byp4:** X +57, +31.8 t. It was SHUTDOWN-ONLY at residual 1.16–1.19 on byp3.
+
+| Design | Members t | Structure t (package) | Intact λ / f1 (departure) | 46-event classes | Lowest pair-loss residual λ |
+| --- | --- | --- | --- | --- | --- |
+| byp2 | 1,383.4 | 1,479.6 | 2.59 / 0.106 | 4 N, 11 R, 10 C, 19 S-O, 2 CAT | 1.02 (X −55) |
+| byp3 | 1,424.8 | 1,521 | 2.67 / 0.106 | 8 N, 19 R, 10 C, 7 S-O, 2 CAT | 1.16 (X +57) |
+| **byp4 (reference)** | **1,456.6** | **1,553.1 (+141.0 over robust)** | **2.84 / 0.106** | **11 N, 23 R, 10 C, 0 S-O, 2 CAT** | **1.49** |
+
+The two CATASTROPHIC events are the radial spine-cut tracks (R9, closed by the R9-A stops). Package
+`P4_WSI10_robust_byp4@9c94eaf.json` passes verification. The member export is `results/p4_members/P4_WSI10_robust_byp4@9c94eaf_members.json`.
+
+**MAT2.**
+- The union-envelope MAT2 run closed at +160 t (not verified, same flaw).
+- The per-event MAT2 run on the MAT2 zone materials (AL6061 diagonals, AL5083 frames) closed at **+308.6 t**: diagonal walls grew to
+  98 mm on r 0.24 m, because those alloys are too weak for the chain loads.
+- MAT2 is therefore re-sized with the bypass-zone diagonals, frames and modframes in Al-Li 2195 (as on WSI-1.0), at all three stations
+  (`P4_MAT2_WSI10_robust_byp4`). Result below in the complete-mass comparison.
+
+### Damaged-state transient (owner 2026-12-03 15:02Z: quasi-static residual λ is not evidence of a safe shutdown)
+
+`phase4/transient4.py`, `results/p4_transient/P4_WSI10_robust_byp3_*.json`.
+
+**Method.**
+- The ship starts in steady thrust (intact inertia-relief equilibrium). At t = 0 the damaged members lose their force in one step.
+- The full free-free FE model then responds dynamically (linear Newmark, average acceleration, dt 5 ms), with the rigid-body share
+  projected out and stiffness-proportional damping.
+- Thrust holds for the detection delay t_d, then ramps to zero over t_s.
+- Every member in the damage zone (±3 bays plus the spine) is tracked at factor 1.0 against max(1, 1.02 × intact).
+  Members that cross this limit only in the dynamic response are a chain the quasi-static check cannot see.
+- K_G is left out: held constant it is unconservative for free-free rotations. The compressive preload falls with thrust anyway.
+
+**Why the X −55 residual λ 1.02 was not enough.**
+- It came from departure chains (diag:05, rail:05) at a station that had been sized only against the union envelope.
+- After per-event re-sizing to damaged λ 1.35 (byp3, +41.3 t), the 46-event sweep shows no SHUTDOWN-ONLY or CATASTROPHIC pair loss
+  at X −55. The lowest residual λ of the X −55 events is 1.74.
+- X +57 was then re-sized the same way (byp4, +31.8 t). On byp4 the lowest residual λ of every pair-loss event at any station is
+  **1.49**. The two catastrophic events left are the radial spine-cut tracks, handled in R9.
+- The governing transient events on byp3 are the four with the highest damaged utilisation at X −55 and X +1. The table gives the peak
+  accidental utilisation over the history (static damaged value in brackets) and the number of members newly above the limit
+  only in the dynamic response.
+
+| Case | X −55 one rail (0.99) | X −55 R 3.5 pair (0.93) | X −53 mid-bay rail (0.78) | X +1 pair (0.91) |
+| --- | --- | --- | --- | --- |
+| t_d 0.2 s, t_s 2 s (reference) | 0.90 | 0.82 | 0.65 | 0.73 |
+| t_d 0.2 s, t_s 2 s, empty tanks | 0.76 | 0.69 | 0.55 | 0.54 |
+| ζ 0.005 instead of 0.01 | 0.91 | 0.83 | 0.65 | 0.74 |
+| rail, diag, frame stiffness × 0.88 (joint compliance + low E) | 0.87 | 0.81 | 0.62 | 0.71 |
+| t_d 0.5 s | 1.06 (2 new) | 0.94 | 0.75 | 0.86 |
+| t_s 5 s | 1.13 (2 new) | 1.05 (4 new) | 0.90 | 1.00 (1 new) |
+| t_d 1.0 s | 1.28 (2 new) | 1.08 (4 new) | 0.95 | 1.04 (2 new) |
+| no shutdown | 1.51 (2 new) | 1.47 (6 new) | 1.29 (10 new) | 1.49 (8 new) |
+
+**Reading.**
+- Losing the members excites the slow global bending mode (period about 9 s at f1 0.106 Hz). A fast ramp-down removes the load before
+  the first peak, so the dynamic peak sits **below** the static damaged value (DAF 0.8–0.9 on the increment).
+- With thrust held, the amplification is 1.5–1.7 and up to 10 members overload. A quasi-static residual λ alone would have hidden that.
+- Uniform stiffness uncertainty (−12 % on rails, diagonals and frames) is benign: it lengthens the period and makes the same shutdown
+  relatively faster. Lighter damping is negligible.
+- **The controlling parameter is the thrust impulse after the damage.** The reference (0.2 s + 2 s ramp) is ≈ 1.2 s of
+  full-thrust-equivalent impulse. Exceedance starts near 1.5 s (t_d 0.5 s, or a 5 s ramp). The newly overloaded members are diag:04/05,
+  rail:04/05, frame:04/05 and frame:08: the bypass groups themselves, at ratios ≤ 1.28.
+
+**Requirement (R8 restated).**
+- Fault detection to ramp start ≤ 0.3 s.
+- Thrust to zero within ≤ 2 s.
+- Together: post-damage impulse ≤ 1.2 full-thrust seconds.
+- Damage detection is structural (FBG strain step, acoustic emission). It needs a hard-wired trip to the drive, not a supervisory loop.
+
+If the drive owner cannot meet this, the alternative is to thicken the bypass groups to the t_d 1.0 s envelope (ratios ≤ 1.3 on
+zones 04–05 and 08). That is a few tonnes, sized on request.
+
+**Robust damage-tolerance statement.**
+- Pair loss at X −55 and X +1 is closed for the transient and for the quasi-static residual (≥ 1.2), under the shutdown requirement above.
+- The stiffness variability is covered.
+- Closure still rests on two conditions: the R8 trip, and the linear-elastic damaged model. Post-buckling, plasticity and fitting
+  slip are not modelled.
+
+### R9 Momentum Spine damage (owner 2026-12-03 15:02Z: severance is not yet accepted as non-survivable)
+
+`phase4/r9_4.py`, `phase4/r9b4.py`, `results/p4_r9/`. Model: byp2 (spine and hub unchanged by byp3). WSI R9 input package 2026-12-03 (CP2 e931ae8).
+
+**Present load path.** The spine is one AL6061 tube (r 0.95 m, t 38.5 mm) from X −87.25 to X 118.5, held by three radial ties per
+station. Every tie slides axially. The **only axial datum is the cone at X 93.6**. In S-AFT (aft of 93.6) the spine carries
+essentially its own shell, so a cut there is a support problem, not a strength problem: the freed piece slides. In S-HUB (93.6–107.65)
+the spine is the primary path: 16.3 MN in departure from the farm deck through the rotor bay to the cone. The rings ride on it.
+
+**Damage classes** (owner §4), at 8 stations (4 in S-AFT, 4 in S-HUB), each without (base) and with R9-A slide stops:
+
+| Class | S-AFT, base | S-AFT, R9-A stops | S-HUB (both) |
+| --- | --- | --- | --- |
+| S1 spine shell holed (50 % A, I) | NOMINAL (2.58) | – | NOMINAL (2.58) |
+| S2 one station's ties and slide lost | NOMINAL (2.57–2.59) | NOMINAL (2.57–2.60) | – (no ties in the rotor bay) |
+| S3 full local severance | CATASTROPHIC (mechanism) except the aft-most bay | **NOMINAL (2.32–2.57)** | **CATASTROPHIC (λ 0.02)** |
+| S4 spine + rail pair + frame (0.75 m radial track) | CATASTROPHIC | byp2: REDUCED (1.49–1.52), SHUTDOWN-ONLY at X −53 (res 1.17). **byp4: NOMINAL (2.35–2.59)** | CATASTROPHIC |
+| S5 on-axis sphere 1.5 / 2.5 / 3.5 m | – | **NOMINAL (2.32–2.46)** | – |
+| S5 on-axis sphere 4.5 m (ties and inner frame nodes) | – | byp2: CATASTROPHIC (res 0.64, diag chain). **byp4: NOMINAL (2.31–2.44)** | – |
+| S5 on-axis sphere 5.5–6 m (ship cut through; run on byp2) | CATASTROPHIC | CATASTROPHIC | CATASTROPHIC |
+
+Isolated spine damage and combined spine+cage damage are therefore different answers, as the owner expected:
+- R9-A makes every isolated S-AFT spine event NOMINAL.
+- Combined spine + pair damage falls to the pair-loss class of the station. With the byp4 bypass zones (sized for pair loss), it is
+  NOMINAL at the two stations checked.
+- Multi-path destruction that cuts the cage itself (on-axis radius ≥ 5.5 m, every rail sector at the station) is not survivable
+  by any concept here.
+
+**R9-A, distributed spine-to-cage transfer (S-AFT).**
+- Every tie slide gets an axial end stop. No new path is needed: the ties, frames and rails already carry the freed piece.
+- Engagement loads at departure acceleration 1.56 m/s². The worst case is a cut at X +90.75, which frees 107 t on 45 stations.
+- A rigid stop after a gap is unusable: 6.3 MN at a 0.05 m gap, 21 MN at 0.6 m.
+- A shock-transmission (rate-lock) unit has no gap and peaks at 2 m a = 335 kN. It would also lock at ignition, though: the slides move
+  tens of mm/s as the cage shortens 43–58 mm under thrust, which would pull the spine into the thrust path.
+- **Recommended: passive crushable stops** with a gap equal to the local travel envelope (≤ ±0.6 m at the aft end: thermal plus cage
+  shortening, WSI) and a 0.3 m crush stroke.
+  - Worst engagement 502 kN in total, about 11 kN per tie, so no tie resizing.
+  - Estimated **2–3 t** for 144 units (PROTOTYPE).
+  - Replaceable after a trip.
+- Slide travel from FE, intact thrust: 58 mm at the aft end (departure), 43 mm (empty), about 17–28 mm at X +81
+  (`P4_WSI10_robust_byp3_slide_travel.json`).
+
+**R9-C, segmented spine (S-AFT).**
+- With R9-A in place, the spine can be built as modules: one per 4–6 bays, each joint aft of X 93.6, each module captured by its own
+  stops.
+- Benefits:
+  - a damaged module is replaced in coast (the cassette concept of the cage, at spine scale);
+  - each joint is a deliberate weak link in bending that fails before the cage (isolation);
+  - travel per module is local.
+- Cost: about 0.3–0.5 t per joint flange pair. Roughly **3–5 t** for 8–12 joints (estimate, not sized).
+- Structurally it is R9-A by construction. The joint stiffness only enters the S-AFT lateral modes, which are not critical.
+
+**R9-B, an independent path around the rotor bay (S-HUB).**
+- A cut inside the rotor bay cannot be caught by stops: there the spine is the primary path itself.
+- The existing bypass collar (collar:14, r 35–37 m, three legs at az 30/150/270) does pick up the full 19.7 MN in the damaged state.
+  The forward core load reaches it only by bending the farm deck from r 0–5 out to r 35 (deck:15-t4 at 490 × capacity), and by
+  running forward to the bow guide frame and back along the forward collar. That forward collar then shows a weak tangential
+  (torsional) mode: λ 0.025, 1.9 m axial shortening.
+- **Prototype:** two strut cones (r 5 ↔ 35, aft to X 64.75, forward to X 137.25) plus hoops at the cone heads, sized per hub-cut
+  event to damaged λ 1.35.
+  - They start at +108 t with λ 0.08.
+  - After 8 passes: **+1.9 kt at λ 0.52**, governed by the cone feet in the forward cage (frame:17, diag:17).
+  - No closure is in sight.
+- **Hand bound for an ideal path:** a continuous cone or a 6 m-deep drum deck carrying 22.8 MN between r 5 and r 35 at each end is
+  ≥ 150–200 t, with the farm deck and the radiator root rebuilt around it.
+- **Integration (WSI, 2026-12-03):**
+  - a continuous aft cone shadows the LOW radiator blades (X 67–93.4, r 6.5–37, az 30/150/270) and costs radiating area;
+  - a continuous forward cone cannot pass the T-A farm (nine outer vessels at R 27.75);
+  - discrete struts fit only between blades (clear of the H6a trunk columns) and through the farm gaps;
+  - the prototype's struts sit in the blade planes and would have to move.
+- **R9-B is disproportionate:** between +0.2 kt (ideal, not integrable) and >+1.9 kt (integrable direction, unclosed). That is 14 %
+  to over 100 % of the primary structure for one 14 m spine segment.
+
+**R9-D, protection and residual risk (S-HUB).**
+- The 14 m rotor-bay spine sits inside the ring shadow. Anything that reaches it from the side has already passed through a ring
+  (r ≤ 31.5 m) or the hub.
+- From the bow it is behind the forward stack. From the aft it is behind the cone and 180 m of the aft ship.
+- A cut there is therefore already a multi-path event, a ring loss.
+- Protection: a local Whipple sleeve on the hub spine, r ≈ 1.5 m, 14 m, 10–20 kg/m², about **1.5–3 t**. Plus WSI's utility
+  separation (package items 2–5: second power and data string over the collar, per-ring manifolds, trunk isolation hatches, a
+  shelter-local store). That keeps crew survival functions alive if the trunk is lost, even though the structure is not saved.
+- **Residual risk for the owner:** severance of the hub spine (X 93.6–107.65) remains CATASTROPHIC for the structure.
+  - It cannot happen without first destroying a ring or the hub.
+  - Making it survivable costs ≥ 0.2 kt in a form that does not fit the radiators and farm, or ≥ 1.9 kt in a form that does.
+
+**Survivable damage envelope (definition).**
+
+| Event | Outcome with R9-A + byp4 |
+| --- | --- |
+| Spine member damage (hole, local section loss), any station | no consequence (NOMINAL) |
+| Loss of a tie station | NOMINAL |
+| Full local spine severance, X −87 to 93.6 | NOMINAL. Stop engagement ≤ 11 kN per tie. Safe shutdown, coast, ring rotation unaffected, module replaceable (R9-C) |
+| On-axis damage radius ≤ 4.5 m, X −87 to 93.6 | NOMINAL (byp4) |
+| Spine + one rail pair + frame | NOMINAL at X −53 and X +43 (byp4); otherwise the pair-loss class of the station (REDUCED or better on byp4) |
+| On-axis radius ≥ 5.5 m (cuts every rail sector) | CATASTROPHIC: outside the envelope |
+| Spine severance inside the rotor bay (X 93.6–107.65) | CATASTROPHIC: outside the envelope, owner residual-risk decision (R9-D) |
+
+**Coast, ring rotation, thermal, repair.**
+- **Coast:** after shutdown the loads are spin reaction and thermal only. The S-AFT freed piece hangs on stops and ties laterally as
+  before. The ring bearings are on the S-HUB spine, which is intact in every survivable event, so ring rotation continues.
+- **Thermal:** the stop gaps are set to the travel envelope, so stops never engage in normal service. After a cut, the freed piece
+  still expands freely away from its engaged stop. An opposite-side stop with the same gap limits its travel to the gap, ≤ 0.6 m.
+- **Repair:** in coast, a spine module (R9-C) is cut out and replaced while the stops of the neighbouring modules carry it. Crush
+  cartridges are replaced.
+- None of this changes WSI's utility placement: S-AFT utilities at r ≥ 4.6 m lie inside the 4.5–5.5 m band, where structure survives up to 4.5 m. A 4.5 m event can still cut utilities while the structure survives. That is WSI's separation item, not a structural one.
+
+**Damaged dynamics for spine events.**
+- The R9-A engagement is a short-duration impact (crush force ≈ constant).
+- The global response is the pair-loss transient above at a far smaller load: 0.5 MN against the 16–20 MN redistributed in a pair loss.
+- No separate transient is run. The shutdown requirement of R8 applies unchanged.
 
 ### Repair concept
 

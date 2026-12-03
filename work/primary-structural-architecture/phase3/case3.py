@@ -34,6 +34,14 @@ def load_case(path, ref=None, bodies=None, bodies_ref=None, build=None, n=3):
         if g in b.sec:
             b.sec[g].update(s)
     b.update_sections()
+    if d.get('hardening'):
+        # WSI production hardening at a fixed WSI commit (phase4/harden4.py); sized hardening groups come back from the closure
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'phase4')); import harden4
+        harden4.apply(b, d['hardening']['ref'], opts=d['hardening'].get('options'))
+        for g, s in d['sections'].items():
+            if (g.startswith('hard:') or g.endswith('-hp')) and g in b.sec:
+                b.sec[g].update(s)
+        b.update_sections()
     return d, b, hs, bkw
 
 

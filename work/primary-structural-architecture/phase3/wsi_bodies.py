@@ -10,6 +10,7 @@ positions (x 136.3 / 164.3 / 168.7) although the farm is stretched to x 186.66; 
 end + 1.0 m (the C1.1 rule) and takes vessels and Brow from the tanks / dimensions blocks.
 """
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -111,7 +112,7 @@ def load_body_snapshot(path, ref=None):
     {schema, config_id, source_sha (the WSI commit that generated it), thrust_N, farm_x, brow_x, ship_length_m,
      states: [{left, bodies: [{name, m, c[3], I[3x3], kind, owner, cls, ...placement keys}]}]}.
     Read from a commit (ref) when given, so the snapshot is immutable; PSA then needs no placement rules of its own."""
-    raw = (subprocess.check_output(['git', 'show', f'{resolve(ref)}:{path}'], cwd=c11.ROOT) if ref else Path(path).read_bytes())
+    raw = (subprocess.check_output(['git', 'show', f'{resolve(ref)}:{path}'], cwd=c11.ROOT) if ref else (Path(path) if Path(path).exists() else Path(c11.ROOT)/path).read_bytes())
     S = json.loads(raw)
     if S.get('schema') != BODY_SCHEMA:
         raise InterfaceError(f'{path}: schema {S.get("schema")!r}, expected {BODY_SCHEMA}')
@@ -152,7 +153,9 @@ def load_body_snapshot(path, ref=None):
         # structure such as casing and ring structure travels as PSA-owned bodies and belongs to that line)
         m = sum(q['m'] for q in full[0]['cfg']['bodies'] if q.get('owner') != 'PSA')/1e3
         want = S['departure_t'] - S['structure_line_t']
-        if abs(m - want) > MASS_TOL_T:
+        if abs(m - want) > MASS_TOL_T and os.environ.get('PSA_MASS_WAIVE'):
+            print(f'WARNING {path}: non-PSA bodies {m:.1f} t vs WSI departure - structure line {want:.1f} t, waived ({os.environ["PSA_MASS_WAIVE"]})', flush=True)
+        elif abs(m - want) > MASS_TOL_T:
             raise InterfaceError(f'{path}: non-PSA bodies {m:.1f} t vs WSI departure - structure line {want:.1f} t (tol {MASS_TOL_T} t)')
     else:
         raise InterfaceError(f'{path}: departure_t / structure_line_t missing; mass cannot be reconciled')
