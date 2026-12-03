@@ -47,6 +47,7 @@ import matlib3  # noqa: E402,F401
 OUT = H.parent/'results'/'p4_r9'; OUT.mkdir(parents=True, exist_ok=True)
 STATIONS = (-83.25, -53.25, 44.75, 90.75, 95.5, 98.8, 101.8, 105.5)
 X_DATUM = 93.6
+S5_RADII = [6.0]
 
 
 def spine_elems(b):
@@ -91,8 +92,9 @@ def classes(b, stations=STATIONS):
         c = np.array([xm, b.R*math.cos(math.radians(am)), b.R*math.sin(math.radians(am))]); rd = c.copy(); rd[0] = 0; rd /= np.linalg.norm(rd)
         off = sorted(set(dg.hit(b, 'track', c, 0.75, rd, 10.0)) | {i})
         ev.append((f'S4 spine + rail pair + frame (radial track) X {xm:+.1f}', 'S4', xm, off, {}))
-        off5 = sorted(set(dg.hit(b, 'sphere', np.array([xm, 0.0, 0.0]), 6.0)) | {i})
-        ev.append((f'S5 multi-path, 6 m sphere on the axis X {xm:+.1f}', 'S5', xm, off5, {}))
+        for rad in S5_RADII:
+            off5 = sorted(set(dg.hit(b, 'sphere', np.array([xm, 0.0, 0.0]), rad)) | {i})
+            ev.append((f'S5 multi-path, {rad:g} m sphere on the axis X {xm:+.1f}', 'S5', xm, off5, {}))
     return ev
 
 
@@ -152,7 +154,7 @@ def run(b, hs, u0, ev, concept, k_stop):
 
 
 def main(a):
-    t0 = time.time()
+    t0 = time.time(); S5_RADII[:] = a.s5_radii
     d, b, hs, bkw = cs3.load_case(a.closure, None, None, None, {}, n=3); hs = [hs[0], hs[-1]]
     st = cs3.provenance(d, hs, None, None, bkw)
     u0 = fs.intact_util(b, hs)
@@ -163,6 +165,7 @@ def main(a):
             if concept != 'base' and ev[1] == 'S1':
                 continue
             r = run(b, hs, u0, ev, concept, a.k_stop); rows.append(r)
+            (OUT/f"{a.tag or d['tag']}_r9_partial.json").write_text(json.dumps(dict(provenance=dict(st, closure=Path(a.closure).name), rows=rows), default=float))
             print(f"{r['cls']:13s} {concept:4s} lam {r['lam_min']:.2f} res {r['lam_residual_min']:.2f} f {r['f_reduced']:.2f} stops {r['stops_engaged']:3d} n {r['n_off']:3d}  {r['name']}  chain {r.get('chain', [])[:4]} {r.get('note', '')}", flush=True)
     # stop engagement: drop calculation per cut station (departure acceleration, gap = thermal travel + 20 mm)
     b.attach(hs[0]['cfg']['bodies']); r0, _ = an.solve(b); acc = float(np.linalg.norm(r0['accel']['lin']))
@@ -189,4 +192,5 @@ if __name__ == '__main__':
     p = argparse.ArgumentParser(); p.add_argument('closure'); p.add_argument('--k-stop', type=float, default=5.0e7)
     p.add_argument('--stations', type=float, nargs='*'); p.add_argument('--classes', nargs='*', default=['S1', 'S2', 'S3', 'S4', 'S5'])
     p.add_argument('--concepts', nargs='*', default=['base', 'A']); p.add_argument('--tag')
+    p.add_argument('--s5-radii', type=float, nargs='*', default=[6.0], help='radii of the on-axis spheres of class S5 (damage radius sweep)')
     main(p.parse_args())

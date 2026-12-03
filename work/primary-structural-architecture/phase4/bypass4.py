@@ -144,6 +144,9 @@ def main(a):
         for g in stiff:
             b.sec[g]['r'] = float(b.sec[g]['r']*1.04)
         b.update_sections()
+        ck = dict(d); ck['tag'] = tag; ck['sections'] = {g: dict(r=s_['r'], t=s_['t'], mat=s_['mat']) for g, s_ in b.sec.items() if g in d['sections']}
+        ck['bypass_checkpoint'] = dict(it=it, source=Path(a.closure).name)
+        (H.parent/'results'/'p3_closure'/f'{tag}_ck.json').write_text(json.dumps(ck, indent=1, default=float))
     m1 = b.structure_mass()[0]/1e3; I = intact(b, hs)
     by = {g: dict(r=b.sec[g]['r'], t=b.sec[g]['t'], r0=d['sections'][g]['r'], t0=d['sections'][g]['t'], mat=b.sec[g]['mat'])
           for g in sorted(set().union(*zones.values())) if g in d['sections'] and (abs(b.sec[g]['r']-d['sections'][g]['r']) > 1e-9 or abs(b.sec[g]['t']-d['sections'][g]['t']) > 1e-9)}

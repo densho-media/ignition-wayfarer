@@ -143,6 +143,11 @@ def main(a):
     t0 = time.time()
     d, b, hs, bkw = cs3.load_case(a.closure, None, None, None, {}, n=3); hs = [hs[0], hs[-1]] if a.all_states else [hs[0]]
     st = cs3.provenance(d, hs, None, None, bkw)
+    for spec in a.soften:      # stiffness uncertainty: scale the section stiffness of a family (joint compliance, low E); strength unchanged
+        fam, k = spec.split('='); k = float(k)
+        for e, md in zip(b.m.el, b.meta):
+            if md['fam'] == fam and e['kind'] != 'spring':
+                e['sec'] = {q: (v*k if q in ('A', 'Iy', 'Iz', 'J') else v) for q, v in e['sec'].items()}
     evs = [e for e in dg.events(b) if any(q in e[1] for q in a.event)]
     if a.spine:
         evs += spine_events(b, a.spine)
@@ -155,7 +160,7 @@ def main(a):
                   f"newly {[(x['group'], round(x['u'], 2)) for x in rec['newly_over_dynamic'][:4]]} DAF {[(x['group'], x['daf'] and round(x['daf'], 2)) for x in rec['daf_governing'][:3]]}", flush=True)
     tag = a.tag or d['tag']
     res = dict(provenance=dict(st, closure=Path(a.closure).name), method=__doc__.split('\n\n')[1],
-               settings=dict(td=a.td, ts=a.ts, tr=a.tr, zeta=a.zeta, fref=a.fref, dt=a.dt, tend=a.tend, shutdown=not a.no_shutdown), events=out, seconds=time.time()-t0)
+               settings=dict(soften=a.soften, td=a.td, ts=a.ts, tr=a.tr, zeta=a.zeta, fref=a.fref, dt=a.dt, tend=a.tend, shutdown=not a.no_shutdown), events=out, seconds=time.time()-t0)
     f = OUT/f"{tag}_{a.label}.json"; f.write_text(json.dumps(res, indent=1, default=float)); print('wrote', f)
 
 
@@ -174,4 +179,5 @@ if __name__ == '__main__':
     p.add_argument('--zeta', type=float, default=0.01); p.add_argument('--fref', type=float, default=5.0)
     p.add_argument('--dt', type=float, default=0.002); p.add_argument('--tend', type=float, default=3.0); p.add_argument('--every', type=int, default=5)
     p.add_argument('--no-shutdown', action='store_true'); p.add_argument('--kg', action='store_true', help='include K_G (unstable for free-free rotations without the follower and inertia terms)'); p.add_argument('--all-states', action='store_true')
+    p.add_argument('--soften', action='append', default=[], help='fam=factor, section stiffness scale (e.g. rail=0.88)')
     main(p.parse_args())
