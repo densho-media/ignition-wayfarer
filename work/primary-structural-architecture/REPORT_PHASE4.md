@@ -265,6 +265,45 @@ still a mechanism. The stiffer CFRP cage and the robust target raise the residua
 change does not meet SC-06R; it needs the load-path change (options 1 or 2).**
 
 
+### SC-06R pair-loss bypass (owner decision 2026-12-03: keep the paired rails, add a bypass at X −55 and X +1)
+
+`phase4/bypass4.py`, `results/p4_bypass/`. With the damaged members removed, at every propellant state, the surviving members must stay
+at or below max(1, intact) utilisation at factor 1.0 (no progressive chain) and the damaged λ must reach 1.2. Only the shear and
+rail groups of the zone are resized (diag, frame, modframe, trans, rail at the station ±1 bay). Deck, collar, keel and spine stay as closed.
+
+**The union envelope was not conservative.** The first sizing removed the union of three events per station (R 3.5 m sphere at the
+frame node, R 2.5 m sphere at mid-bay, 10 m axial track). The 46-event re-sweep then still found five CATASTROPHIC events at X +1.
+A smaller event (17 members) leaves members in place that pull load into diag:08 and set off a chain the larger union never shows.
+The sizing was therefore redone **against each distinct event set separately** (7 sets at X +1: spheres at frame node and mid-bay,
+all positions, plus the axial and tangential tracks).
+
+| Design | Members t | Structure t (package) | Intact λ / f1 (departure) | Bypass groups |
+| --- | --- | --- | --- | --- |
+| P4_WSI10_robust (before) | 1,316.8 | 1,412.1 | 2.20 / 0.105 | – |
+| P4_WSI10_robust_byp (union envelope) | 1,369.6 | 1,465.6 | 2.56 / 0.106 | not sufficient at X +1 |
+| **P4_WSI10_robust_byp2 (per event)** | **1,383.4** | **1,479.6 (+67.5)** | **2.59 / 0.106** | diag, frame, modframe, rail of zones 04–05 and 07–09 |
+
+**Verification, 46 events on byp2** (`results/p3_failsafe/P4_WSI10_robust_byp2@9c94eaf_damage_geo.json`):
+
+| Station | Before bypass | After bypass (worst, residual λ) |
+| --- | --- | --- |
+| X −111 | COAST | COAST (1.53–1.70) |
+| X −55 | CATASTROPHIC (0–0.90) | SHUTDOWN-ONLY (1.02–1.42) |
+| X +1 | CATASTROPHIC (0–0.82) | REDUCED (1.48–2.10) |
+| X +57 | SHUTDOWN-ONLY | SHUTDOWN-ONLY (1.15–1.21) |
+
+Classes over all 46: 4 NOMINAL, 11 REDUCED, 10 COAST, 19 SHUTDOWN-ONLY, 2 CATASTROPHIC. **Both remaining catastrophic events are the
+radial tracks** (X −53 and X +3): a 10 m penetrator through the pair and the hull axis cuts the spine, and no cage member can
+replace it. That is a spine-cut event, not a pair loss, and SC-06R is met at every station for pair loss. Whether a spine cut must
+be survivable (a second spine load path) or is accepted as a non-survivable event class is OPEN (R9).
+
+**Fittings.** The bypass carries the load through diag and frame members at the existing frame nodes; the node itself is removed in
+the frame-node sphere events and the structure still survives. It needs no split fail-safe fitting, so R3 stays at **+110 t**
+(+147 t is not triggered). Fitting stiffness at the bypass nodes is still the generic joint model.
+
+**MAT2.** The union-envelope MAT2 run closed at +160 t (not verified, same flaw). The per-event MAT2 re-sizing at both stations is
+running; its mass goes to WSI-1.1 when it closes.
+
 ### Repair concept
 
 The development direction (not verified) covers inspection, temporary unloading, robotic repair and cassette replacement.
@@ -328,6 +367,7 @@ They are read from `results/p3_handoff/`. WSI remains the only configuration own
 | `WSI10K_it0@9c94eaf.json` | current numerical reference | 1,337.6 | 2.07 | 0.098 |
 | `P4_WSI10_robust@9c94eaf.json` | reference at the robust target | 1,412.1 | 2.20 | 0.105 |
 | `P4_MAT2_WSI10_robust@9c94eaf.json` | **Phase IV material lead at the robust target** | 1,187.7 | 2.20 | 0.134 |
+| `P4_WSI10_robust_byp2@9c94eaf.json` | reference at the robust target with the SC-06R bypass | 1,479.6 | 2.59 | 0.106 |
 | `P4_MAT2-AL_WSI10_robust@9c94eaf.json` | material alternative (Al-Li frames) at the robust target | 1,158.2 | 2.20 | 0.129 |
 
 Each package carries masses by group, stiffness, modes per propellant state, margins, attachment reactions, the deformation
@@ -343,11 +383,12 @@ envelope (including the Brow profile) and the constraint list.
 | R4 | Distributed spine/deck transfer over X 106–110 instead of one node | not yet sized | Changes the deck attachment stations WSI places; affects the stationary crew passage at the junction |
 | R5 | Navigation-plate IMU cluster (2-of-3) at X 88.75, notch at 0.8 f1, 0.6 s loop budget | avionics only | WSI I-08 control interface; no mass credit (P3-D5) |
 | R6 | Ring balance tolerance or a mid-burn spin-rate change (2× spin within 3 % of f1 at half tanks) | none | WSI I-08 and the rotor schedule |
-| R7 | SC-06R: survive loss of a full rail pair at any station (replaces SC-06) | OPEN (Phase V sizing) | Cage morphology: 8 × 1 rails or pair-loss bypass at X −55 and +1; outboard cassette access |
+| R7 | SC-06R: survive loss of a full rail pair at any station (replaces SC-06); owner chose the bypass at X −55 and +1 | +67.5 t (WSI-1.0 robust, `P4_WSI10_robust_byp2`); MAT2 running | Shear and rail groups thicken in zones 04–05 and 07–09; outboard cassette access |
+| R9 | Spine-cut event (radial penetrator through the axis): survivable or accepted non-survivable | OPEN | Owner/WSI: a second spine load path or an accepted event class |
 | R8 | Shutdown fast (≈ 2 s) on a fault, start slowly (≈ 30 s) | none | Drive sequencing owner |
 
 **Numerical vs robust closure.** WSI-1.0 is numerically closed. The robust-target packages close λ and f1 under the IV.3
 variability. **None is robustly closed yet**, because:
 - the joint correction (R3) is not inside the closure loop;
-- SC-06R fails at two of four stations (IV.5);
+- SC-06R is met for pair loss on WSI-1.0 robust with the bypass, but MAT2 is not yet verified and the spine cut (R9) is OPEN;
 - post-buckling and the damaged-shutdown transient are OPEN.
