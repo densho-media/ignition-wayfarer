@@ -24,7 +24,35 @@ numerically closed. **It is not robustly closed (IV.3).**
 
 ## IV.1 Material optimisation: MAT2 on the current WSI snapshot
 
-MAT2_IV1
+Script `phase4/mat_wsi4.py` (+ `robust_close4.py`). Snapshot 90b3dfd, deck_shift 0.65 m, MRU lanes. Packages are in
+`results/p3_handoff/P4_*@9c94eaf.json` and closures in `results/p3_closure/P4_*`.
+
+| Design on WSI-1.0 | Structure t (members + generic joints) | λ min | f1 at departure (Hz) | CFRP-HM t | Status |
+| --- | --- | --- | --- | --- | --- |
+| Phase III lead (WSI-0.1 placement, for reference) | 1,281.1 | 1.99 | 0.100 | 130 (rails) | historical; violates the MRU lanes |
+| **WSI-1.0 reference** (CFRP rails, Al-Li frames/deck/collar, Ti) | **1,337.6** | 2.07 | 0.098 | 130 | numerical closure |
+| MAT2 (CFRP rails, deck, collar, keel; Al 6061/5083 frames; Ti) | **1,144.7** | 1.95 | 0.134 | ≈ 500 | closed, strength passes |
+| MAT2-AL (as WSI-1.0 with CFRP deck, collar, keel) | 1,138.1 | 2.06 | 0.129 | ≈ 470 | closed after two end-fitting rounds |
+| WSI-1.0 re-closed to the robust target (λ ≥ 2.2, f1 ≥ 0.105) | 1,412.1 (+74) | 2.20 | 0.105 | 142 | robust target |
+| **MAT2 re-closed to the robust target** | **1,187.7** (+43) | 2.20 | 0.134 | ≈ 500 | robust target |
+| MAT2-AL robust | MAT2AL_ROBUST | | | | |
+
+**Reading:**
+- MAT2's benefit **holds on the current snapshot**: −193 t nominal and −224 t at the robust target, against WSI-1.0. f1 is 37 % higher.
+  - That is close to the Phase III WSI-0.1 claim (1,113.5 t).
+  - Most of the saving is in the deck (399 → 248 t) and the collar (130 → 97 t).
+- MAT2 removes the CFRP-rail / Al-deck CTE mismatch (SC-08). It needs about 500 t of CFRP-HM (≈ 300 t of HM fibre, Earth-imported).
+- **Coupled departure mass (first order, for WSI to converge):**
+  - The snapshot's dry-to-departure ratio is 13,886 / 5,159 = 2.69 at fixed Δv.
+  - That gives −520 t departure for nominal MAT2 and −600 t at the robust target. The joint correction (IV.2, +110–147 t on every
+    design) applies equally.
+- **Method caveats:**
+  - The MAT2 designs are warm-started from the WSI-1.0 closed radii with the materials swapped. Strength and stability are re-checked
+    and the end fitting closed, but the CFRP members are not re-optimised downward, so the saving is a lower bound.
+  - A cold start (strength sizing from scratch) stalled at λ 0.37 after 4 stiffening passes. The farm tie ring governs. Cold
+    sizing needs a stiffness-aware start rather than more passes.
+- Thermal: CTE of CFRP-HM is about −0.5e-6/K against 22e-6/K for Al-Li. On MAT2, the deck/rail interface soak utilisation of 1.89
+  (SC-08) disappears. The remaining CTE interfaces are the Ti/Al nodes and the farm tank skirts, which already slide.
 
 ## IV.2 Detailed structural joints (`phase4/joints4.py`, `results/p4_joints/`)
 
@@ -209,7 +237,7 @@ study (LIT). The PSA allowables stay PROTOTYPE until a coupon and element progra
 | Radiation | Matrix degradation threshold order 1e7–1e8 Gy (organic matrices); fibres insensitive | C | The cage is behind the drive shadow shield. The dose budget must come from the shield owner (OPEN); outboard members get an Al/polyethylene skin |
 | Joints | Bonded Ti/CFRP: CTE shear 20.8 MPa (IV.2); bolted CFRP bearing knockdowns well known | C | Hybrid bonded + bolted stepped sleeves; Ti (no galvanic issue with carbon, unlike Al) |
 | Large compression members | Filament winding and automated fibre placement of 1–6 m diameter structures exist (launch-vehicle interstages, aircraft barrels, wind-blade spar caps) | C | 4 m × r 0.58 m rail cassettes are within present process size; the yard needs AFP plus out-of-autoclave cure in vacuum |
-| Carbon supply | Global carbon-fibre output is order 10^5 t/yr, but **high-modulus PAN fibre is a niche of order 10^2–10^3 t/yr** | C (order) | MAT2 needs MAT2_CFRP t of CFRP-HM (about 60 % fibre): a multi-year share of today's HM niche. Earth import is required (Track R), or a dedicated HM line, which is an industrial scale-up (A) |
+| Carbon supply | Global carbon-fibre output is order 10^5 t/yr, but **high-modulus PAN fibre is a niche of order 10^2–10^3 t/yr** | C (order) | MAT2 needs about 500 t of CFRP-HM (about 60 % fibre): a multi-year share of today's HM niche. Earth import is required (Track R), or a dedicated HM line, which is an industrial scale-up (A) |
 | Lunar alternative | Lunar Al, Al-Li (Li scarce), Ti from ilmenite; no lunar carbon | C/A | Metals are lunar; CFRP is the one imported structural material. Using it only where modal stiffness per kg pays (rails, then deck/collar/keel) is the functional allocation the owner asked for |
 | Full-scale allowables | No full-scale qualification of HM compression tubes at this size and load | — | Coupon → element → cassette test sequence before credit. Until then MAT2 is a candidate, not a baseline |
 
