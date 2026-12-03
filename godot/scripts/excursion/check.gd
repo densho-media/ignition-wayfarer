@@ -114,6 +114,8 @@ func use_expect(prefix: String, what: String) -> bool:
 
 func _excursion(k: int) -> void:
 	var R := "AB"[k]
+	var r0 := Time.get_ticks_msec()
+	var f0 := Engine.get_physics_frames()
 	var B: WfLine = h.lines["BOARD"]
 	var gates := {}
 	for g in B.gates:
@@ -233,7 +235,8 @@ func _excursion(k: int) -> void:
 	await wait_until(func(): return h.hatch["OUTER_HATCH"]["value"] <= 0.0, 10.0, "outer hatch shut")
 	await line_to(0.0)
 	step(R + " 8 station")
-	notes["ring_%s" % R] = {"circuit": h.progress["RING_" + R]["circuit"], "returned": h.progress["RING_" + R]["returned"], "t_s": snappedf((Time.get_ticks_msec() - t0) / 1000.0, 0.1)}
+	notes["ring_%s" % R] = {"circuit": h.progress["RING_" + R]["circuit"], "returned": h.progress["RING_" + R]["returned"], "t_s": snappedf((Time.get_ticks_msec() - r0) / 1000.0, 0.1),
+		"physics_frames": Engine.get_physics_frames() - f0, "ended_at_wall_s": snappedf((Time.get_ticks_msec() - t0) / 1000.0, 0.1)}
 
 func _chamber_stop(B: WfLine) -> float:
 	for i in B.phase.size():

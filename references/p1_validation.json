@@ -1,7 +1,7 @@
 {
   "result": "PASS",
   "blender": "5.2.2 LTS",
-  "spec_hash": "bea24ca6b840604f066d503cdc0cd90282f5a79f8ae9d91df0d9802c9aea6c1f",
+  "spec_hash": "7965374b36c514678c72c7398a76c0881c7c7b0fad009120e5cb4ccfc7f5ef89",
   "source_map_hash": "fc3d72d053f9141c26c8248844df7159101221c41e998ab051243dc008137806",
   "configurations": {
     "COAST": {
@@ -20,7 +20,7 @@
           181,
           271
         ],
-        "bvh_contacts": 119,
+        "bvh_contacts": 110,
         "bvh_undeclared": 0,
         "openings": 43,
         "spans": [
@@ -110,7 +110,8 @@
         "thrust_node": 12,
         "thrust_node_plate": 24,
         "hull_envelope": 2,
-        "primary_structure": 132,
+        "primary_structure": 138,
+        "architecture_assembly": 684,
         "hull_shell": 2,
         "production_detail": 145,
         "fuel_tank": 13,
@@ -137,7 +138,6 @@
         "fps_pump": 2,
         "fps_injector": 8,
         "body_equipment": 6,
-        "architecture_assembly": 626,
         "power_storage": 4,
         "vtx_structure": 5,
         "vtx_shielding": 10,
@@ -360,7 +360,7 @@
           181,
           271
         ],
-        "bvh_contacts": 119,
+        "bvh_contacts": 110,
         "bvh_undeclared": 0,
         "openings": 43,
         "spans": [
@@ -450,7 +450,8 @@
         "thrust_node": 12,
         "thrust_node_plate": 24,
         "hull_envelope": 2,
-        "primary_structure": 132,
+        "primary_structure": 138,
+        "architecture_assembly": 684,
         "hull_shell": 2,
         "production_detail": 145,
         "fuel_tank": 13,
@@ -477,7 +478,6 @@
         "fps_pump": 2,
         "fps_injector": 8,
         "body_equipment": 6,
-        "architecture_assembly": 626,
         "power_storage": 4,
         "vtx_structure": 5,
         "vtx_shielding": 10,
@@ -700,7 +700,7 @@
           181,
           271
         ],
-        "bvh_contacts": 119,
+        "bvh_contacts": 110,
         "bvh_undeclared": 0,
         "openings": 43,
         "spans": [
@@ -790,7 +790,8 @@
         "thrust_node": 12,
         "thrust_node_plate": 24,
         "hull_envelope": 2,
-        "primary_structure": 132,
+        "primary_structure": 138,
+        "architecture_assembly": 684,
         "hull_shell": 2,
         "production_detail": 145,
         "fuel_tank": 13,
@@ -817,7 +818,6 @@
         "fps_pump": 2,
         "fps_injector": 8,
         "body_equipment": 6,
-        "architecture_assembly": 626,
         "power_storage": 4,
         "vtx_structure": 5,
         "vtx_shielding": 10,
@@ -1037,7 +1037,7 @@
         "frames_checked": [
           1
         ],
-        "bvh_contacts": 105,
+        "bvh_contacts": 110,
         "bvh_undeclared": 0,
         "openings": 43,
         "spans": [
@@ -1127,7 +1127,8 @@
         "thrust_node": 12,
         "thrust_node_plate": 24,
         "hull_envelope": 2,
-        "primary_structure": 132,
+        "primary_structure": 138,
+        "architecture_assembly": 684,
         "hull_shell": 2,
         "production_detail": 145,
         "fuel_tank": 13,
@@ -1154,7 +1155,6 @@
         "fps_pump": 2,
         "fps_injector": 8,
         "body_equipment": 6,
-        "architecture_assembly": 626,
         "power_storage": 4,
         "vtx_structure": 5,
         "vtx_shielding": 10,
@@ -1374,7 +1374,7 @@
         "frames_checked": [
           1
         ],
-        "bvh_contacts": 105,
+        "bvh_contacts": 110,
         "bvh_undeclared": 0,
         "openings": 43,
         "spans": [
@@ -1464,7 +1464,8 @@
         "thrust_node": 12,
         "thrust_node_plate": 24,
         "hull_envelope": 2,
-        "primary_structure": 132,
+        "primary_structure": 138,
+        "architecture_assembly": 684,
         "hull_shell": 2,
         "production_detail": 145,
         "fuel_tank": 13,
@@ -1491,7 +1492,6 @@
         "fps_pump": 2,
         "fps_injector": 8,
         "body_equipment": 6,
-        "architecture_assembly": 626,
         "power_storage": 4,
         "vtx_structure": 5,
         "vtx_shielding": 10,
@@ -1711,7 +1711,7 @@
         "frames_checked": [
           1
         ],
-        "bvh_contacts": 105,
+        "bvh_contacts": 110,
         "bvh_undeclared": 0,
         "openings": 43,
         "spans": [
@@ -1801,7 +1801,8 @@
         "thrust_node": 12,
         "thrust_node_plate": 24,
         "hull_envelope": 2,
-        "primary_structure": 132,
+        "primary_structure": 138,
+        "architecture_assembly": 684,
         "hull_shell": 2,
         "production_detail": 145,
         "fuel_tank": 13,
@@ -1828,7 +1829,6 @@
         "fps_pump": 2,
         "fps_injector": 8,
         "body_equipment": 6,
-        "architecture_assembly": 626,
         "power_storage": 4,
         "vtx_structure": 5,
         "vtx_shielding": 10,
@@ -2555,12 +2555,12 @@
             "nearest": "Arch_deck_16_s"
           },
           "zone_2": {
-            "margin_m": 0.1451,
-            "nearest": "Arch_tie_15"
+            "margin_m": 0.2012,
+            "nearest": "Crew_Trunk_Arrest_Rail"
           },
           "zone_3": {
-            "margin_m": 0.1827,
-            "nearest": "Arch_Node_Fittings"
+            "margin_m": 0.1371,
+            "nearest": "Arch_HubSvc_Tray_T077"
           },
           "zone_4": {
             "margin_m": 0.1541,
@@ -2581,16 +2581,16 @@
             "nearest": "Arch_deck_16_s"
           },
           "zone_2": {
-            "margin_m": 0.1451,
-            "nearest": "Arch_tie_15"
+            "margin_m": 0.2012,
+            "nearest": "Crew_Trunk_Arrest_Rail"
           },
           "zone_3": {
-            "margin_m": 0.0388,
-            "nearest": "Crew_Vestibule_1_Handrail_1"
+            "margin_m": 0.023,
+            "nearest": "Arch_HubSvc_Tray_T103"
           },
           "zone_4": {
-            "margin_m": 0.1486,
-            "nearest": "Structural_Spine"
+            "margin_m": 0.0495,
+            "nearest": "Arch_HubSvc_Tray_T197"
           },
           "zone_5": {
             "margin_m": 0.111,
@@ -2603,16 +2603,16 @@
             "nearest": "Arch_deck_16_s"
           },
           "zone_2": {
-            "margin_m": 0.1451,
-            "nearest": "Arch_tie_15"
+            "margin_m": 0.2012,
+            "nearest": "Crew_Trunk_Arrest_Rail"
           },
           "zone_3": {
-            "margin_m": 0.0392,
-            "nearest": "Crew_Vestibule_1_Handrail_3"
+            "margin_m": 0.023,
+            "nearest": "Arch_HubSvc_Tray_T077"
           },
           "zone_4": {
-            "margin_m": 0.1487,
-            "nearest": "Structural_Spine"
+            "margin_m": 0.0495,
+            "nearest": "Arch_HubSvc_Tray_T343"
           },
           "zone_5": {
             "margin_m": 0.1,
@@ -2621,12 +2621,12 @@
         },
         "A1-A3": {
           "zone_3": {
-            "margin_m": 0.039,
-            "nearest": "Crew_Vestibule_1_Handrail_3"
+            "margin_m": 0.0231,
+            "nearest": "Arch_HubSvc_Tray_T077"
           },
           "zone_4": {
-            "margin_m": 0.1488,
-            "nearest": "Structural_Spine"
+            "margin_m": 0.0496,
+            "nearest": "Arch_HubSvc_Tray_T343"
           },
           "zone_5": {
             "margin_m": 0.1,
@@ -2639,12 +2639,12 @@
         },
         "A3-A2": {
           "zone_3": {
-            "margin_m": 0.0383,
-            "nearest": "Crew_Vestibule_1_Handrail_2"
+            "margin_m": 0.0229,
+            "nearest": "Arch_HubSvc_Tray_T317"
           },
           "zone_4": {
-            "margin_m": 0.1489,
-            "nearest": "Structural_Spine"
+            "margin_m": 0.0498,
+            "nearest": "Arch_HubSvc_Tray_T223"
           },
           "zone_5": {
             "margin_m": 0.111,
@@ -2665,12 +2665,12 @@
         },
         "A1-A2": {
           "zone_3": {
-            "margin_m": 0.0383,
-            "nearest": "Crew_Vestibule_1_Handrail_1"
+            "margin_m": 0.0231,
+            "nearest": "Arch_HubSvc_Tray_T197"
           },
           "zone_4": {
-            "margin_m": 0.1487,
-            "nearest": "Structural_Spine"
+            "margin_m": 0.0498,
+            "nearest": "Arch_HubSvc_Tray_T197"
           },
           "zone_5": {
             "margin_m": 0.111,
@@ -2683,16 +2683,16 @@
             "nearest": "Arch_deck_16_s"
           },
           "zone_2": {
-            "margin_m": 0.1451,
-            "nearest": "Arch_tie_15"
+            "margin_m": 0.2012,
+            "nearest": "Crew_Trunk_Arrest_Rail"
           },
           "zone_3": {
-            "margin_m": 0.0388,
-            "nearest": "Crew_Vestibule_2_Handrail_1"
+            "margin_m": 0.023,
+            "nearest": "Arch_HubSvc_Tray_T197"
           },
           "zone_4": {
-            "margin_m": 0.0796,
-            "nearest": "Crew_Vestibule_2"
+            "margin_m": 0.0488,
+            "nearest": "Arch_HubSvc_Tray_T103"
           },
           "zone_5": {
             "margin_m": 0.1028,
@@ -2705,16 +2705,16 @@
             "nearest": "Arch_deck_16_s"
           },
           "zone_2": {
-            "margin_m": 0.1451,
-            "nearest": "Arch_tie_15"
+            "margin_m": 0.2012,
+            "nearest": "Crew_Trunk_Arrest_Rail"
           },
           "zone_3": {
-            "margin_m": 0.099,
-            "nearest": "Crew_Tube_2_2"
+            "margin_m": 0.0886,
+            "nearest": "Crew_Vestibule_2_Hatch_Frame_2"
           },
           "zone_4": {
-            "margin_m": 0.099,
-            "nearest": "Crew_Tube_2_2"
+            "margin_m": 0.0884,
+            "nearest": "Crew_Vestibule_2_Hatch_Frame_2"
           },
           "zone_5": {
             "margin_m": 0.111,
@@ -2727,16 +2727,16 @@
             "nearest": "Arch_deck_16_s"
           },
           "zone_2": {
-            "margin_m": 0.1451,
-            "nearest": "Arch_tie_15"
+            "margin_m": 0.2012,
+            "nearest": "Crew_Trunk_Arrest_Rail"
           },
           "zone_3": {
-            "margin_m": 0.0388,
-            "nearest": "Crew_Vestibule_2_Handrail_2"
+            "margin_m": 0.023,
+            "nearest": "Arch_HubSvc_Tray_T223"
           },
           "zone_4": {
-            "margin_m": 0.0798,
-            "nearest": "Crew_Vestibule_2"
+            "margin_m": 0.0488,
+            "nearest": "Arch_HubSvc_Tray_T317"
           },
           "zone_5": {
             "margin_m": 0.1,
@@ -2749,18 +2749,18 @@
             "nearest": "Arch_deck_16_s"
           },
           "zone_2": {
-            "margin_m": 0.1451,
-            "nearest": "Arch_tie_15"
+            "margin_m": 0.2012,
+            "nearest": "Crew_Trunk_Arrest_Rail"
           },
           "zone_R": {
-            "margin_m": 0.0825,
-            "nearest": "Arch_LOG_G1_5_frame"
+            "margin_m": 0.0925,
+            "nearest": "Refuge_Panel"
           }
         },
         "E": {
           "zone_2": {
-            "margin_m": 0.1451,
-            "nearest": "Arch_tie_15"
+            "margin_m": 0.2012,
+            "nearest": "Crew_Trunk_Arrest_Rail"
           },
           "zone_R": {
             "margin_m": 0.0994,
@@ -2792,22 +2792,25 @@
   },
   "architecture": {
     "config": "WSI-1.0",
-    "parts": 794,
+    "parts": 858,
     "families": {
       "": 36,
       "avionics": 1,
+      "casing_sleeve": 2,
       "collar": 7,
       "cone": 1,
       "cryo_gnc": 13,
       "deck": 23,
       "diag": 21,
       "eclss": 26,
-      "electrical": 133,
+      "electrical": 134,
       "ext_ta": 2,
       "fitting": 2,
       "frame": 21,
       "guide": 7,
-      "h6a_hardware": 261,
+      "h6a_hardware": 291,
+      "hard": 6,
+      "hub_services": 25,
       "keel": 6,
       "l2_internals": 39,
       "logistics": 38,
@@ -2821,7 +2824,7 @@
       "trans": 1
     },
     "h6a_columns": 3,
-    "manifolds_per_blade": 103,
+    "manifolds_per_blade": 117,
     "low_tab_panels": 6,
     "radiator_interfaces": 18,
     "max_interface_gap_m": 0.0,
@@ -2829,8 +2832,6 @@
       "DEV-01",
       "DEV-02",
       "DEV-03",
-      "DEV-04",
-      "DEV-05",
       "DEV-06",
       "DEV-07",
       "DEV-08",
@@ -2970,12 +2971,6 @@
       "aft_x_m": -192.988,
       "outer_radius_m": 36.451,
       "overall_hardware_length_m": 375.955
-    },
-    "declared_shadow_deviation": {
-      "id": "DEV-11",
-      "outboard_r_m": 37.955,
-      "shadow_r_m": 37.0,
-      "limit_m": 38.0
     }
   },
   "drive_manifold": {
@@ -3491,44 +3486,163 @@
     "CL-01": {
       "kind": "PENETRATION",
       "problem": "WSI-P23",
-      "contacts": 36
+      "contacts": 47,
+      "pairs": [
+        "Casing_Collar_Seams_Hoop:Arch_deck_15_d",
+        "Casing_Collar_Seams_Hoop:Arch_deck_15_sr",
+        "Casing_Collar_Seams_Hoop:Arch_deck_15_t0",
+        "Casing_Collar_Seams_Hoop:Arch_deck_15_t1",
+        "Casing_Collar_Seams_Hoop:Arch_deck_16_sf",
+        "Casing_Collar_Seams_Hoop:Arch_deck_18_sf",
+        "Casing_Collar_Seams_Hoop:Arch_deck_19_sf",
+        "Casing_Collar_Seams_Hoop:Arch_guide_20_g0",
+        "Casing_Collar_Seams_Hoop:Arch_guide_20_g1",
+        "Casing_Collar_Seams_Hoop:Arch_guide_20_st",
+        "Casing_Collar_Seams_Hoop:Arch_hard_SH_04",
+        "Casing_Collar_Seams_Hoop:Arch_hard_SH_05",
+        "Casing_Collar_Seams_Hoop:Arch_hard_SH_06",
+        "Casing_Collar_Seams_Long:Arch_deck_15_b0",
+        "Casing_Collar_Seams_Long:Arch_deck_15_d",
+        "Casing_Collar_Seams_Long:Arch_deck_15_sf",
+        "Casing_Collar_Seams_Long:Arch_deck_15_t0",
+        "Casing_Collar_Seams_Long:Arch_deck_16_sf",
+        "Casing_Collar_Seams_Long:Arch_deck_17_sf",
+        "Casing_Collar_Seams_Long:Arch_deck_18_sf",
+        "Casing_Collar_Seams_Long:Arch_deck_19_sf",
+        "Casing_Collar_Seams_Long:Arch_guide_20_g0",
+        "Casing_Collar_Seams_Long:Arch_guide_20_g1",
+        "Casing_Collar_Seams_Long:Arch_hard_SH_04",
+        "Casing_Collar_Seams_Long:Arch_hard_SH_06",
+        "Hull_Aft_Body:Arch_Node_Fittings",
+        "Hull_Aft_Body:Arch_collar_14",
+        "Hull_Forward_Collar:Arch_Node_Fittings",
+        "Hull_Forward_Collar:Arch_deck_15_b0",
+        "Hull_Forward_Collar:Arch_deck_15_b1",
+        "Hull_Forward_Collar:Arch_deck_15_d",
+        "Hull_Forward_Collar:Arch_deck_15_sf",
+        "Hull_Forward_Collar:Arch_deck_15_sr",
+        "Hull_Forward_Collar:Arch_deck_15_t0",
+        "Hull_Forward_Collar:Arch_deck_15_t1",
+        "Hull_Forward_Collar:Arch_deck_16_sf",
+        "Hull_Forward_Collar:Arch_deck_17_sf",
+        "Hull_Forward_Collar:Arch_deck_18_sf",
+        "Hull_Forward_Collar:Arch_deck_19_sf",
+        "Hull_Forward_Collar:Arch_guide_20_g0",
+        "Hull_Forward_Collar:Arch_guide_20_g1",
+        "Hull_Forward_Collar:Arch_guide_20_st",
+        "Hull_Forward_Collar:Arch_hard_SH_04",
+        "Hull_Forward_Collar:Arch_hard_SH_05",
+        "Hull_Forward_Collar:Arch_hard_SH_06",
+        "Hull_Forward_Collar:Arch_keel_16",
+        "Hull_Forward_Collar:Arch_keel_17"
+      ]
     },
     "CL-02": {
       "kind": "PENETRATION",
       "problem": "WSI-P23",
-      "contacts": 22
+      "contacts": 16,
+      "pairs": [
+        "Casing_Seams_Long:Arch_H6A_270_Aft_DrainLine",
+        "Casing_Seams_Long:Arch_H6A_30_Aft_DrainLine",
+        "Hull_Aft_Body:Arch_H6A_270_Aft_DrainLine",
+        "Hull_Aft_Body:Arch_H6A_30_Aft_DrainLine",
+        "Hull_Aft_Body:Arch_NaK_U1_Return_A30",
+        "Hull_Aft_Body:Arch_NaK_U1_Return_B150",
+        "Hull_Aft_Body:Arch_NaK_U1_Supply_A30",
+        "Hull_Aft_Body:Arch_NaK_U1_Supply_B150",
+        "Hull_Aft_Body:Arch_NaK_U2_Return_A150",
+        "Hull_Aft_Body:Arch_NaK_U2_Return_B270",
+        "Hull_Aft_Body:Arch_NaK_U2_Supply_A150",
+        "Hull_Aft_Body:Arch_NaK_U2_Supply_B270",
+        "Hull_Aft_Body:Arch_NaK_U3_Return_A270",
+        "Hull_Aft_Body:Arch_NaK_U3_Return_B30",
+        "Hull_Aft_Body:Arch_NaK_U3_Supply_A270",
+        "Hull_Aft_Body:Arch_NaK_U3_Supply_B30"
+      ]
     },
     "CL-03": {
       "kind": "MOUNT",
       "problem": "WSI-P23",
-      "contacts": 3
-    },
-    "CL-04": {
-      "kind": "OPEN",
-      "problem": "WSI-P24",
-      "contacts": 8
-    },
-    "CL-07": {
-      "kind": "OPEN",
-      "problem": "WSI-P26",
-      "contacts": 8
-    },
-    "CL-08": {
-      "kind": "OPEN",
-      "problem": "WSI-P26",
-      "contacts": 10
+      "contacts": 3,
+      "pairs": [
+        "Ext_HGA_1_Boom:Arch_trans_00",
+        "Ext_HGA_2_Boom:Arch_trans_00",
+        "Ext_Optical_Boom:Arch_trans_00"
+      ]
     },
     "CL-09": {
       "kind": "OPEN",
       "problem": "WSI-P27",
-      "contacts": 21
+      "contacts": 1,
+      "pairs": [
+        "Storeroom_Shell:Arch_diag_15"
+      ]
     },
     "CL-10": {
-      "kind": "OPEN",
+      "kind": "MOUNT",
       "problem": "WSI-P27",
-      "contacts": 11
+      "contacts": 1,
+      "pairs": [
+        "Airlock_EVA:Ext_EVA_Rail_Aft"
+      ]
     },
-    "open_contacts": 58
+    "CL-11": {
+      "kind": "PENETRATION",
+      "problem": "WSI-P23",
+      "contacts": 6,
+      "pairs": [
+        "Casing_Collar_Seams_Hoop:Arch_Casing_Sleeves_Structure",
+        "Casing_Collar_Seams_Long:Arch_Casing_Sleeves_Structure",
+        "Casing_Seams_Long:Arch_Casing_Sleeves_Thermal",
+        "Hull_Aft_Body:Arch_Casing_Sleeves_Structure",
+        "Hull_Aft_Body:Arch_Casing_Sleeves_Thermal",
+        "Hull_Forward_Collar:Arch_Casing_Sleeves_Structure"
+      ]
+    },
+    "CL-12": {
+      "kind": "PENETRATION",
+      "problem": "WSI-P25",
+      "contacts": 36,
+      "pairs": [
+        "Crew_Vestibule_1:Arch_HubSvc_Tray_T077",
+        "Crew_Vestibule_1:Arch_HubSvc_Tray_T103",
+        "Crew_Vestibule_1:Arch_HubSvc_Tray_T197",
+        "Crew_Vestibule_1:Arch_HubSvc_Tray_T223",
+        "Crew_Vestibule_1:Arch_HubSvc_Tray_T317",
+        "Crew_Vestibule_1:Arch_HubSvc_Tray_T343",
+        "Crew_Vestibule_1_Guard_Aft:Arch_HubSvc_Tray_T077",
+        "Crew_Vestibule_1_Guard_Aft:Arch_HubSvc_Tray_T103",
+        "Crew_Vestibule_1_Guard_Aft:Arch_HubSvc_Tray_T197",
+        "Crew_Vestibule_1_Guard_Aft:Arch_HubSvc_Tray_T223",
+        "Crew_Vestibule_1_Guard_Aft:Arch_HubSvc_Tray_T317",
+        "Crew_Vestibule_1_Guard_Aft:Arch_HubSvc_Tray_T343",
+        "Crew_Vestibule_1_Guard_Fwd:Arch_HubSvc_Tray_T077",
+        "Crew_Vestibule_1_Guard_Fwd:Arch_HubSvc_Tray_T103",
+        "Crew_Vestibule_1_Guard_Fwd:Arch_HubSvc_Tray_T197",
+        "Crew_Vestibule_1_Guard_Fwd:Arch_HubSvc_Tray_T223",
+        "Crew_Vestibule_1_Guard_Fwd:Arch_HubSvc_Tray_T317",
+        "Crew_Vestibule_1_Guard_Fwd:Arch_HubSvc_Tray_T343",
+        "Crew_Vestibule_2:Arch_HubSvc_Tray_T077",
+        "Crew_Vestibule_2:Arch_HubSvc_Tray_T103",
+        "Crew_Vestibule_2:Arch_HubSvc_Tray_T197",
+        "Crew_Vestibule_2:Arch_HubSvc_Tray_T223",
+        "Crew_Vestibule_2:Arch_HubSvc_Tray_T317",
+        "Crew_Vestibule_2:Arch_HubSvc_Tray_T343",
+        "Crew_Vestibule_2_Guard_Aft:Arch_HubSvc_Tray_T077",
+        "Crew_Vestibule_2_Guard_Aft:Arch_HubSvc_Tray_T103",
+        "Crew_Vestibule_2_Guard_Aft:Arch_HubSvc_Tray_T197",
+        "Crew_Vestibule_2_Guard_Aft:Arch_HubSvc_Tray_T223",
+        "Crew_Vestibule_2_Guard_Aft:Arch_HubSvc_Tray_T317",
+        "Crew_Vestibule_2_Guard_Aft:Arch_HubSvc_Tray_T343",
+        "Crew_Vestibule_2_Guard_Fwd:Arch_HubSvc_Tray_T077",
+        "Crew_Vestibule_2_Guard_Fwd:Arch_HubSvc_Tray_T103",
+        "Crew_Vestibule_2_Guard_Fwd:Arch_HubSvc_Tray_T197",
+        "Crew_Vestibule_2_Guard_Fwd:Arch_HubSvc_Tray_T223",
+        "Crew_Vestibule_2_Guard_Fwd:Arch_HubSvc_Tray_T317",
+        "Crew_Vestibule_2_Guard_Fwd:Arch_HubSvc_Tray_T343"
+      ]
+    },
+    "open_contacts": 1
   },
   "assets": {
     "WF_WAYFARER_001.blend": {
@@ -7169,7 +7283,7 @@
       ]
     },
     "subsystems/WF_POWER_STORAGE.blend": {
-      "generated_objects": 187,
+      "generated_objects": 188,
       "ids": [
         "Arch_DefenseBuffer_1",
         "Arch_DefenseBuffer_2",
@@ -7185,11 +7299,13 @@
         "Arch_EL_Breaker3_-78",
         "Arch_EL_Breaker3_14",
         "Arch_EL_Breaker3_98",
-        "Arch_EL_Bus1",
-        "Arch_EL_Bus2",
-        "Arch_EL_Bus3",
-        "Arch_EL_DataA",
-        "Arch_EL_DataB",
+        "Arch_EL_Bus1_P1",
+        "Arch_EL_Bus2_P1",
+        "Arch_EL_Bus3_P1",
+        "Arch_EL_DataA_P1",
+        "Arch_EL_DataA_P2",
+        "Arch_EL_DataB_P1",
+        "Arch_EL_DataB_P2",
         "Arch_EL_DefenseBus",
         "Arch_EL_Feeder_U1_0",
         "Arch_EL_Feeder_U2_0",
@@ -7211,7 +7327,6 @@
         "Arch_EL_LC-MID_1",
         "Arch_EL_LC-MID_2",
         "Arch_EL_LC-MID_3",
-        "Arch_EL_RefugeBus",
         "Arch_EL_Tie12_-78_0",
         "Arch_EL_Tie12_-78_1",
         "Arch_EL_Tie12_-78_2",
@@ -7793,7 +7908,7 @@
       "direct_links": []
     },
     "subsystems/WF_SERVICE.blend": {
-      "generated_objects": 491,
+      "generated_objects": 516,
       "ids": [
         "Airlock_EVA",
         "Arch_ECLSS_HUB_ORU1",
@@ -7818,6 +7933,31 @@
         "Arch_ECLSS_HUB_Rail_11",
         "Arch_GNC_Flight_computers_AB",
         "Arch_HubStore_Rail",
+        "Arch_HubSvc_Bundle_E-A",
+        "Arch_HubSvc_Bundle_E-B",
+        "Arch_HubSvc_HubStore_Rail_Fwd",
+        "Arch_HubSvc_Jog_J-DA",
+        "Arch_HubSvc_Jog_J-DB",
+        "Arch_HubSvc_Jog_J-EA",
+        "Arch_HubSvc_Jog_J-EB",
+        "Arch_HubSvc_Jog_SPK-A",
+        "Arch_HubSvc_Jog_SPK-B",
+        "Arch_HubSvc_Manifold_Aft",
+        "Arch_HubSvc_Manifold_Fwd",
+        "Arch_HubSvc_Riser_FA",
+        "Arch_HubSvc_Riser_FB",
+        "Arch_HubSvc_Riser_RA",
+        "Arch_HubSvc_Riser_RB",
+        "Arch_HubSvc_Riser_RC",
+        "Arch_HubSvc_Riser_W1",
+        "Arch_HubSvc_Riser_W2",
+        "Arch_HubSvc_Riser_W3",
+        "Arch_HubSvc_Tray_T077",
+        "Arch_HubSvc_Tray_T103",
+        "Arch_HubSvc_Tray_T197",
+        "Arch_HubSvc_Tray_T223",
+        "Arch_HubSvc_Tray_T317",
+        "Arch_HubSvc_Tray_T343",
         "Arch_LOG_G1_1_frame",
         "Arch_LOG_G1_1_grapple",
         "Arch_LOG_G1_1_latch",
@@ -8667,8 +8807,9 @@
       "material_bound_objects": 141
     },
     "subsystems/WF_STRUCTURE.blend": {
-      "generated_objects": 232,
+      "generated_objects": 239,
       "ids": [
+        "Arch_Casing_Sleeves_Structure",
         "Arch_Node_Fittings",
         "Arch_Radiator_Load_Fittings",
         "Arch_collar_14",
@@ -8751,6 +8892,12 @@
         "Arch_guide_20_g4",
         "Arch_guide_20_st",
         "Arch_guide_20_tr",
+        "Arch_hard_SH_01",
+        "Arch_hard_SH_03",
+        "Arch_hard_SH_04",
+        "Arch_hard_SH_05",
+        "Arch_hard_SH_06",
+        "Arch_hard_SH_08",
         "Arch_keel_15",
         "Arch_keel_16",
         "Arch_keel_17",
@@ -8905,8 +9052,9 @@
       "direct_links": []
     },
     "subsystems/WF_THERMAL.blend": {
-      "generated_objects": 1912,
+      "generated_objects": 1943,
       "ids": [
+        "Arch_Casing_Sleeves_Thermal",
         "Arch_H6A_150_Aft_Accumulator",
         "Arch_H6A_150_Aft_BellowsAReturn",
         "Arch_H6A_150_Aft_BellowsASupply",
@@ -8934,6 +9082,16 @@
         "Arch_H6A_150_Aft_ValveASupply",
         "Arch_H6A_150_Aft_ValveBReturn",
         "Arch_H6A_150_Aft_ValveBSupply",
+        "Arch_H6A_150_S0_BellowsA1",
+        "Arch_H6A_150_S0_BellowsA2",
+        "Arch_H6A_150_S0_BellowsB1",
+        "Arch_H6A_150_S0_BellowsB2",
+        "Arch_H6A_150_S0_CrossFeedValve",
+        "Arch_H6A_150_S0_Inspection",
+        "Arch_H6A_150_S0_ValveA1",
+        "Arch_H6A_150_S0_ValveA2",
+        "Arch_H6A_150_S0_ValveB1",
+        "Arch_H6A_150_S0_ValveB2",
         "Arch_H6A_150_S1_BellowsA1",
         "Arch_H6A_150_S1_BellowsA2",
         "Arch_H6A_150_S1_BellowsB1",
@@ -9021,6 +9179,16 @@
         "Arch_H6A_270_Aft_ValveASupply",
         "Arch_H6A_270_Aft_ValveBReturn",
         "Arch_H6A_270_Aft_ValveBSupply",
+        "Arch_H6A_270_S0_BellowsA1",
+        "Arch_H6A_270_S0_BellowsA2",
+        "Arch_H6A_270_S0_BellowsB1",
+        "Arch_H6A_270_S0_BellowsB2",
+        "Arch_H6A_270_S0_CrossFeedValve",
+        "Arch_H6A_270_S0_Inspection",
+        "Arch_H6A_270_S0_ValveA1",
+        "Arch_H6A_270_S0_ValveA2",
+        "Arch_H6A_270_S0_ValveB1",
+        "Arch_H6A_270_S0_ValveB2",
         "Arch_H6A_270_S1_BellowsA1",
         "Arch_H6A_270_S1_BellowsA2",
         "Arch_H6A_270_S1_BellowsB1",
@@ -9108,6 +9276,16 @@
         "Arch_H6A_30_Aft_ValveASupply",
         "Arch_H6A_30_Aft_ValveBReturn",
         "Arch_H6A_30_Aft_ValveBSupply",
+        "Arch_H6A_30_S0_BellowsA1",
+        "Arch_H6A_30_S0_BellowsA2",
+        "Arch_H6A_30_S0_BellowsB1",
+        "Arch_H6A_30_S0_BellowsB2",
+        "Arch_H6A_30_S0_CrossFeedValve",
+        "Arch_H6A_30_S0_Inspection",
+        "Arch_H6A_30_S0_ValveA1",
+        "Arch_H6A_30_S0_ValveA2",
+        "Arch_H6A_30_S0_ValveB1",
+        "Arch_H6A_30_S0_ValveB2",
         "Arch_H6A_30_S1_BellowsA1",
         "Arch_H6A_30_S1_BellowsA2",
         "Arch_H6A_30_S1_BellowsB1",

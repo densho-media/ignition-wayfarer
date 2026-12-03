@@ -1,5 +1,9 @@
 # Assembly sequence of G.U. WAYFARER 001: the order in which the approved model on main could be put together in orbit.
 # PROTOTYPE judgment (Claude, 2026-11-10, owner brief "building process"): no workbook owns an assembly sequence yet. Nothing here is canon.
+# Revised 2026-12-03 (WSI-1.0 production hardening, owner brief section 18): ten stages (primary structure, propulsion, machinery, thermal,
+# electrical, habitat, propellant vessels, protection, logistics, functional integration) and selectors for the WSI-1.0 architecture parts
+# (Arch_*). A part drawn is not a problem solved: every step lists under `open` the engineering items its geometry does not close
+# (WSI-P register in TODO, the clash register data/architecture/clashes.toml and the deviations in data/architecture/deviations.toml).
 #
 # Each [[step]] installs the parts its selectors match. A selector is "field:pattern" (fnmatch, as shots/m5_subsystems.toml) on
 #   id    the part's component id (the Explore Ship pick label)
@@ -22,52 +26,67 @@
 
 [[phase]]
 id = "P1"
-name = "Backbone"
-note = "The structure every load path ends in, built first and held by the assembly yard."
+name = "Primary structure"
+note = "The PSA truss every load path ends in, hardened round the crew route (WSI-P27), built first and held by the assembly yard. Implemented: PSA Phase III members as WSI-1.0 drew them (Track F, PROTOTYPE sizing)."
 
 [[phase]]
 id = "P2"
-name = "Drive and power"
-note = "The heaviest package goes in at the open aft end, before anything crowds it."
+name = "Propulsion installation"
+note = "The heaviest package goes in at the open aft end, before anything crowds it. The drive is today's four-nozzle model; propulsion stays a proposal (owner Q2: 21.8 MN provisional)."
 
 [[phase]]
 id = "P3"
-name = "Thermal"
-note = "Closed body first, then the radiator mounts, then the blades they carry."
+name = "Machinery installation"
+note = "The ISSA power units and energy stores beside the drive, while the bays are open (ISSA C1.0 equipment, WSI-1.0 placement)."
 
 [[phase]]
 id = "P4"
-name = "Habitat"
-note = "Bearings on the spine, then the two rings built up segment by segment."
+name = "Thermal infrastructure"
+note = "Rigid loops inside the open body, then the casing, the radiator mounts and the blades they carry."
 
 [[phase]]
 id = "P5"
-name = "Propellant and forward defense"
-note = "Empty vessels onto the thrust deck, then the shield that closes the bow."
+name = "Electrical infrastructure"
+note = "Feeders, load centres and switchgear, pulled through the casing access bays: cable bends, a coolant trunk with bellows does not."
 
 [[phase]]
 id = "P6"
-name = "Crew access and services"
-note = "The route people use, the ports ships use, and the systems that point and talk."
+name = "Habitat integration"
+note = "Bearings on the spine, the services that cross the hubs, the two rings built up segment by segment, then the crew route along the spine."
 
 [[phase]]
 id = "P7"
-name = "Outfitting and commissioning"
-note = "Insides last, then propellant, spin-up and the first burn."
+name = "Propellant vessels"
+note = "Empty vessels onto the thrust deck once the rings no longer need the approach, then their cold plumbing."
 
-# ---------------------------------------------------------------------------------------------------------------- P1 Backbone
+[[phase]]
+id = "P8"
+name = "Protection systems"
+note = "The shield that closes the bow and the sensors that watch ahead. The casing and shield give geometric shadow, not validated dust protection (WSI-P22)."
+
+[[phase]]
+id = "P9"
+name = "Logistics infrastructure"
+note = "The ship's own ways in and out, its pallets, rails, manipulators and drones."
+
+[[phase]]
+id = "P10"
+name = "Functional integration"
+note = "Avionics, interior fit-out, then propellant, spin-up and the first burn. A passing pipeline is not a certified ship."
+
+# ---------------------------------------------------------------------------------------------------------------- P1 Primary structure
 [[step]]
 id = "spine"
 phase = "P1"
 title = "Central spine and primary cage"
-select = ["id:Structural_Spine*", "id:Primary_Frame*", "id:Primary_Rail*", "id:Primary_XBrace*", "id:Body_Envelope_Reference*"]
+select = ["id:Arch_rail_*", "id:Arch_frame_*", "id:Arch_diag_*", "id:Arch_keel_*", "id:Arch_deck_*", "id:Arch_tie_*", "id:Arch_trans_*", "id:Arch_modframe_*", "id:Arch_hard_SH_*", "id:Arch_Node_Fittings*", "id:Structural_Spine*", "id:Primary_Frame*", "id:Primary_Rail*", "id:Primary_XBrace*", "id:Body_Envelope_Reference*"]
 after = []
 rests_on = "the assembly yard's holding fixture (not modelled)"
 why = """The spine is the ship's keel: the drive pushes on its aft end and every other system hangs off it. Nothing can be aligned
 before it exists, so it is laid first and becomes the datum the rest is measured from. The frame-and-rail cage around it gives the
 body its stiffness and the keel lanes that later carry the radiator roots and the tank-farm loads."""
 detail = ["Spine sections joined end to end along the axis, aft to forward", "Primary frames at each station", "Longitudinal rails and cross-bracing between frames, closing the cage"]
-open = ["The assembly yard, its fixture and its attachment points are not designed", "Section length set by the launch vehicle that brings them"]
+open = ["WSI-P27: members cut back round the crew trunk, shelter, airlock and docks land on frames and portal cages; first-order sizing, PSA re-verifies", "CL-09 OPEN: the bay-15 diagonal Arch_diag_15 crosses the storeroom face (PSA K-brace or portal needed)", "WSI-1.1 mass convergence: the hardening adds about 279 t dry (coupled departure about 14,908 t) that the vessels cannot hold yet; the flown ledger stays 13,886 t (TODO)", "The assembly yard, its fixture and its attachment points are not designed", "Section length set by the launch vehicle that brings them"]
 wsi_mass = ["structure spine", "structure deck:*", "structure keel:*", "structure frame:*", "structure diag:*", "structure trans:*", "structure tie:*", "structure modframe:*", "structure rail:*", "structure guide:*", "structure collar:*"]
 view = "threequarter"
 
@@ -90,7 +109,7 @@ view = "aft"
 id = "forward_structure"
 phase = "P1"
 title = "Bypass collar, thrust deck and forward mounts"
-select = ["kind:bypass_collar", "id:Forward_Mount_Strut*", "kind:shield_mount", "id:Fuel_Deck_*", "id:Fuel_Forward_*", "id:Fuel_Keel_Rail*"]
+select = ["id:Arch_collar_*", "id:Arch_cone*", "id:Arch_guide_*", "kind:bypass_collar", "id:Forward_Mount_Strut*", "kind:shield_mount", "id:Fuel_Deck_*", "id:Fuel_Forward_*", "id:Fuel_Keel_Rail*"]
 after = ["spine"]
 rests_on = "the forward spine and the keel lanes of the primary cage"
 why = """The forward end needs its own load path before anything heavy hangs there. The bypass collar carries the tank farm's thrust
@@ -98,12 +117,12 @@ load around the habitat rings at r 35 m, so the rings can later spin inside it u
 cantilevers from the collar, and the forward mount struts are where the shield will sit. Building this now closes the structure
 from end to end: at the end of phase 1 the ship's primary load paths are complete and empty."""
 detail = ["Bypass girders and hoops", "Inner and outer deck trusses with their collar ties", "Keel rails for the vessels", "Shield mount struts"]
-open = ["Q45: how the collar splits its 23.5 MN axial load between the girders"]
+open = ["WSI-P22: collar, farm deck and guide tips moved 1.05 m inward into the shield shadow (SH-07); PSA re-verifies the shorter members", "Q45: how the collar splits its 23.5 MN axial load between the girders"]
 mass = ["main_structure"]
 wsi_mass = ["structure cone"]
 view = "threequarter"
 
-# ---------------------------------------------------------------------------------------------------------------- P2 Drive and power
+# ---------------------------------------------------------------------------------------------------------------- P2 Propulsion installation
 [[step]]
 id = "shadow_shield"
 phase = "P2"
@@ -147,11 +166,12 @@ detail = ["Nozzle coils and casings", "Warm yokes and straps on the pickups", "S
 mass = ["drive_package"]
 view = "aft"
 
+# ---------------------------------------------------------------------------------------------------------------- P3 Machinery installation
 [[step]]
 id = "power"
-phase = "P2"
+phase = "P3"
 title = "Power plant and energy storage"
-select = ["id:Brayton_Train*", "id:WF.POWER.MAIN*", "id:WF.POWER.PULSE*", "kind:generator_proxy", "kind:drive_power_lead", "kind:drive_quench_dump", "kind:ride_through"]
+select = ["id:Arch_U?_PU_*", "id:Arch_L?_Conditioning*", "id:Arch_RideThrough_*", "id:Arch_RestartPack_*", "id:Arch_DefenseBuffer_*", "id:Brayton_Train*", "id:WF.POWER.MAIN*", "id:WF.POWER.PULSE*", "kind:generator_proxy", "kind:drive_power_lead", "kind:drive_quench_dump", "kind:ride_through"]
 fallback = ["sub:S08"]
 after = ["drive_core"]
 rests_on = "the primary cage beside the reactor"
@@ -159,15 +179,16 @@ why = """The Brayton generators, the main battery and the pulse bank sit aft bes
 are shortest. They go in once the drive is placed so the leads can be cut to length and run in one pass, and before the casing
 closes over them."""
 detail = ["Brayton trains", "Main battery and pulse bank"]
-wsi_mass = ["L1 (derived)", "L2 (3 x*", "L3", "storage (buffer*", "dedicated shutdown store*", "distribution", "scatter allowance*"]
+wsi_mass = ["L1 (derived)", "L2 (3 x*", "L3", "storage (buffer*", "dedicated shutdown store*", "scatter allowance*"]
+open = ["Owner Q1: the 76.34 MW HOT reactive reserve is provisional"]
 view = "side"
 
-# ---------------------------------------------------------------------------------------------------------------- P3 Thermal
+# ---------------------------------------------------------------------------------------------------------------- P4 Thermal infrastructure
 [[step]]
 id = "coolant"
-phase = "P3"
+phase = "P4"
 title = "Coolant trunks and protected chases"
-select = ["kind:coolant_*", "id:Coolant_*"]
+select = ["id:Arch_NaK_*", "id:Arch_H6A_*", "id:Arch_H6a_Trunk*", "id:Arch_H6a_Branches*", "id:Arch_L?_?_*", "id:Arch_X_EXT_TA_*", "kind:coolant_*", "id:Coolant_*"]
 after = ["power", "nozzles"]
 rests_on = "the primary cage keel lanes"
 why = """The loops that carry drive and plant heat to the radiators run inside the body. They are laid while the cage is still open,
@@ -178,36 +199,37 @@ view = "side"
 
 [[step]]
 id = "casing"
-phase = "P3"
+phase = "P4"
 title = "Service casing"
-select = ["kind:hull_shell", "kind:casing_detail", "kind:casing_boot", "id:SP.CASING.*", "id:Casing_*"]
+select = ["id:Arch_Casing_Sleeves_*", "kind:hull_shell", "kind:casing_detail", "kind:casing_boot", "id:SP.CASING.*", "id:Casing_*"]
 after = ["coolant", "forward_structure"]
 rests_on = "the primary-cage frames, through the joint straps"
 why = """The casing closes the body over the cage, the power plant and the coolant runs. It goes on now, after everything inside it
 and before the radiator roots, because the roots must pass through its sealed boots and the boots are set into the casing panels."""
 detail = ["Aft body casing (r 6.0 m under the blades)", "Forward collar casing", "Sealed boots for every boom, stay and chase", "Access panels in every third frame bay"]
 wsi_mass = ["PSA protective casing"]
+open = ["CL-11: every member and line through the casing passes in a Ti sleeve (designed penetration); sleeve sealing not detailed"]
 view = "threequarter"
 
 [[step]]
 id = "radiator_roots"
-phase = "P3"
+phase = "P4"
 title = "Radiator root booms, datum and sliding mounts"
-select = ["kind:root_boom", "kind:root_saddle", "kind:thermal_mount", "kind:slide_stop", "kind:datum_lug", "kind:deployed_lock", "kind:thermal_support"]
+select = ["id:Arch_Radiator_Load_Fittings*", "id:Arch_H6a_Saddles*", "kind:root_boom", "kind:root_saddle", "kind:thermal_mount", "kind:slide_stop", "kind:datum_lug", "kind:deployed_lock", "kind:thermal_support"]
 after = ["casing"]
 rests_on = "the primary cage, through the casing boots"
 why = """The blades grow as they heat from cold to 1800 K, so they are held at one axial datum and allowed to
 slide everywhere else. That mount pattern must exist and be checked before a blade is hung on it; a blade installed on the wrong
 mounts would tear itself off at the first burn."""
 detail = ["Root booms and saddles", "Aft datum lugs", "Forward root and stay slide rails with their stops", "Bay stays"]
-open = ["Member sizing of booms and stays"]
+open = ["WSI-P17: the datum load enters a station frame at x -79.33 m (SH-08, first-order Roark sizing; PSA re-verifies)", "Member sizing of booms and stays"]
 view = "side"
 
 [[step]]
 id = "radiator_blades"
-phase = "P3"
+phase = "P4"
 title = "Hot radiator blades"
-select = ["id:Blade_*", "id:Forward_Leading_Spar*", "kind:radiator_cell", "kind:joint_shoe", "kind:leading_edge_proxy", "id:RAD.FRAME.*",
+select = ["id:Arch_Hot_Fin_Manifolds_*", "id:Blade_*", "id:Forward_Leading_Spar*", "kind:radiator_cell", "kind:joint_shoe", "kind:leading_edge_proxy", "id:RAD.FRAME.*",
           "kind:radiator_thermal_glow", "kind:radiator_health_marker"]
 after = ["radiator_roots"]
 rests_on = "the root booms and bay stays"
@@ -220,9 +242,9 @@ view = "top"
 
 [[step]]
 id = "radiator_zones"
-phase = "P3"
+phase = "P4"
 title = "WARM and LOW sections and the thermal bulkhead"
-select = ["kind:radiator_zone_*", "kind:radiator_bulkhead*"]
+select = ["id:Arch_LOW_Tab_*", "kind:radiator_zone_*", "kind:radiator_bulkhead*"]
 fallback = ["sub:S09"]
 after = ["radiator_blades"]
 rests_on = "the blade roots and the bulkhead truss"
@@ -234,10 +256,26 @@ mass = ["radiators_thermal"]
 wsi_mass = ["L2 section*", "LOW *", "bulkhead relocation"]
 view = "threequarter"
 
-# ---------------------------------------------------------------------------------------------------------------- P4 Habitat
+# ---------------------------------------------------------------------------------------------------------------- P5 Electrical infrastructure
+[[step]]
+id = "electrical"
+phase = "P5"
+title = "Feeders, load centres and switchgear"
+select = ["id:Arch_EL_*", "id:Arch_Switchgear_*", "id:Arch_SurvivalBridge*"]
+after = ["power", "casing"]
+rests_on = "the primary-structure frames and the casing chases"
+why = """The three HVDC buses, their feeders from the power units, the barriers, ties and breakers, and the load centres for the drive,
+the midship, the habitat and the bow. They come after the casing because cable can be pulled through its access bays and chases, which
+rigid coolant trunks with bellows cannot; the hub crossings wait for the bearings (habitat integration)."""
+detail = ["Unit feeders and the three HVDC buses", "Barriers, ties and breakers (relocated clear of the ring sweeps, RL-12)", "Load centres LC-DRIVE, LC-MID, LC-HAB, LC-FWD, LC-DIST", "L3 source and the survival bridge", "Data trunks A and B"]
+open = ["Cable sizing and fault-current coordination are first-order (ISSA C1.0)", "WSI-P25: the stationary-to-rotating transfer stays in the hub couplings, not in the buses"]
+wsi_mass = ["distribution"]
+view = "side"
+
+# ---------------------------------------------------------------------------------------------------------------- P6 Habitat integration
 [[step]]
 id = "rotors"
-phase = "P4"
+phase = "P6"
 title = "Rotor hubs, bearings and transfer drums"
 select = ["kind:rotor_*", "kind:ring_stop_lock", "id:Crew_Port_*", "kind:crew_vestibule", "id:M7.XFR.*", "id:RB.XFR.*", "id:WF.CREW.*"]
 after = ["forward_structure", "casing"]
@@ -245,15 +283,32 @@ rests_on = "the spine, inside the bypass collar"
 why = """A ring can only be built on a bearing that already turns true. The hubs with their magnetic bearings, touchdown cartridges,
 motors and couplings go on the spine first and are run in; the despun transfer drums beside them are the crew's future way in."""
 detail = ["Magnetic bearings and touchdown cartridges", "Hub motors, power and data couplings, fluid couplings", "Ring-stop lock pins", "Transfer drums, seal planes and spine gates"]
+open = ["Rotor sweep: the transfer drum running gap (30 mm) is an open requirement, not a demonstrated clearance (WSI-P26)"]
+view = "side"
+
+[[step]]
+id = "hub_services"
+phase = "P6"
+title = "Hub service crossings and life-support plant"
+select = ["id:Arch_HubSvc_*", "id:Arch_ECLSS_*", "id:Arch_HubStore_Rail*"]
+after = ["rotors", "electrical"]
+rests_on = "the spine surface inside the three stator gaps, and the hub rack on the spine"
+why = """Everything stationary that crosses the two habitat hubs goes down three radial risers aft of ring A, into a manifold on the
+spine and forward in six flat trays inside the stator gaps (WSI-P25/P26). They follow the bearings because the trays run between the
+ring-stop locks and the fluid spokes, and they come before the ring segments so the vestibules close over finished sleeves. The hub
+ECLSS rack and its two duct bundles go in with them."""
+detail = ["Risers RA, RB, RC and the aft manifold", "Six spine trays T077 to T343 and the forward manifold", "Inter-ring switchboard risers W1 to W3", "Hub ECLSS rack, ORUs and the E-A/E-B bundles", "Take-offs into the fluid spokes of each coupling"]
+open = ["CL-12: the trays pass the vestibule end walls in pressure-wall sleeves (designed penetration; seal not detailed)", "Tray and duct sizes are PROTOTYPE first-order"]
+wsi_mass = ["ECLSS modular increment"]
 view = "side"
 
 [[step]]
 id = "ring_frames"
-phase = "P4"
+phase = "P6"
 title = "Ring frames and spokes"
 select = ["kind:ring_frame", "kind:ring_spoke", "kind:ring_fill", "id:Crew_Tube_*", "kind:crew_bracket", "id:RA.EXT.*", "id:RB.EXT.*",
           "id:M7.SPK.*", "id:RB.SPK.*"]
-after = ["rotors"]
+after = ["hub_services"]
 rests_on = "the rotor hubs, through six spokes per ring"
 why = """Each ring is built from 15 degree segments, added in opposite pairs so the rotor never carries more than one segment of
 imbalance. Both rings are built in step with each other, because they are meant to cancel each other's spin. Spokes first, then the
@@ -265,9 +320,9 @@ view = "threequarter"
 
 [[step]]
 id = "ring_sectors"
-phase = "P4"
+phase = "P6"
 title = "Pressure sectors and ring corridors"
-select = ["kind:sector_pressure", "kind:sector_interior_deck", "kind:sector_interior_overhead", "kind:circulation_corridor", "kind:circulation_portal",
+select = ["id:IF_SECTOR_*", "kind:sector_pressure", "kind:sector_interior_deck", "kind:sector_interior_overhead", "kind:circulation_corridor", "kind:circulation_portal",
           "kind:circulation_door", "id:Crew_Vestibule_*_Door*", "id:Crew_Tube_*_Hatch*", "id:Sector_Hatch_*"]
 fallback = ["sub:S03"]
 after = ["ring_frames"]
@@ -280,10 +335,26 @@ mass = ["main_structure@ring_*", "habitat_pressure_structure@*", "circ001@*"]
 wsi_mass = ["habitat_pressure_structure@*", "circ001@*"]
 view = "threequarter"
 
-# ---------------------------------------------------------------------------------------------------------------- P5 Propellant and forward defense
+[[step]]
+id = "crew_route"
+phase = "P6"
+title = "Crew trunk, storm refuge and storeroom"
+select = ["kind:crew_trunk", "kind:crew_refuge", "kind:refuge_wall", "id:Refuge_*", "id:Survival_Refuge*", "kind:storeroom_shell", "id:Crew_Refuge_Port*",
+          "id:Crew_Store_Port*", "id:Crew_Connector_*", "id:M7.TRK.*", "id:WF.POWER.SURVIVAL*"]
+after = ["rotors", "casing"]
+rests_on = "the spine bore and the forward collar"
+why = """The 1.6 m trunk in the spine bore links the ports to both transfer drums and to the refuge rated for 12. It goes in once the
+drums exist, so the route can be pressurised end to end and crews can work inside the ship instead of outside it."""
+detail = ["Crew trunk sections", "Storm refuge shell and its water wall", "Survival power packs beside the refuge", "Storeroom shell", "Ports off the trunk"]
+mass = ["water_radiation_shielding@refuge"]
+wsi_mass = ["water_radiation_shielding@refuge"]
+open = ["CL-09 OPEN: storeroom face against the bay-15 diagonal"]
+view = "side"
+
+# ---------------------------------------------------------------------------------------------------------------- P7 Propellant vessels
 [[step]]
 id = "tank_farm"
-phase = "P5"
+phase = "P7"
 title = "Propellant vessels"
 select = ["kind:fuel_tank", "id:Fuel_Skirt*", "id:Fuel_Fwd_Link*", "id:Feed_Run_Tank*", "kind:tank_support"]
 fallback = ["sub:S05", "sub:S06"]
@@ -299,9 +370,9 @@ view = "threequarter"
 
 [[step]]
 id = "cryo"
-phase = "P5"
+phase = "P7"
 title = "Cryocoolers, valves and transfer lines"
-select = ["kind:fuel_equipment", "kind:fuel_transfer_line", "kind:cryo_*", "kind:refrigeration_frame", "kind:transfer_pump_frame", "kind:vent_frame",
+select = ["id:Arch_Cryo_*", "kind:fuel_equipment", "kind:fuel_transfer_line", "kind:cryo_*", "kind:refrigeration_frame", "kind:transfer_pump_frame", "kind:vent_frame",
           "kind:insulation_envelope", "kind:transfer_manifold"]
 fallback = ["sub:S07"]
 after = ["tank_farm", "coolant"]
@@ -310,11 +381,13 @@ why = """With every vessel in place the cold plumbing joins them: valves, the cr
 that run aft along the body to the drive. They reject their heat into the LOW radiator section, which is already installed."""
 detail = ["Vessel outlets and valves", "He-3, H2 and D2 cryocoolers", "Transfer lines to the drive feed"]
 wsi_mass = ["cryocooler stations*"]
+open = ["DEV-06/07 interface requirements: lateral CG within 0.072 m and differential thrust within 5 % during propellant draw (worst 0.050 m, 1.9 %)"]
 view = "threequarter"
 
+# ---------------------------------------------------------------------------------------------------------------- P8 Protection systems
 [[step]]
 id = "shield"
-phase = "P5"
+phase = "P8"
 title = "Forward shield"
 select = ["kind:shield_*", "kind:truss_node", "kind:sector_frame", "kind:sector_keel", "kind:sector_tie", "kind:brow_panel_*", "kind:disruptor_*", "kind:bumper_*",
           "kind:rim_guard", "id:M8.BROW.*", "kind:damage_cell"]
@@ -324,14 +397,14 @@ why = """The 90 m conical shield closes the bow. It comes after the tank farm be
 built from the hub outward: spine column and hub plate, conical truss, then the replaceable Brow panels and the disruptor layer 2 m
 ahead of it."""
 detail = ["Shield spine column and hub plate", "Conical truss, spokes and nodes", "Sector keels and ties", "Brow panels and joints", "Disruptor layer and its posts"]
-open = ["OD-014: shield stack, material and mass"]
+open = ["WSI-P22: the shield and casing give geometric shadow out to r 37.0 m; validated dust and radiation protection is not established", "OD-014: shield stack, material and mass"]
 mass = ["forward_impact_shielding"]
 wsi_mass = ["forward_impact_shielding"]
 view = "front"
 
 [[step]]
 id = "eyes_crown"
-phase = "P5"
+phase = "P8"
 title = "EYE sensors, Crown and Dust Lance"
 select = ["kind:eye_*", "id:EYE_*", "id:WF.EYE.*", "kind:crown_*", "id:M8.CROWN.*", "kind:dust_lance*", "kind:field_display"]
 fallback = ["sub:S01"]
@@ -346,25 +419,10 @@ mass = ["eye_sensors"]
 wsi_mass = ["eye_sensors"]
 view = "front"
 
-# ---------------------------------------------------------------------------------------------------------------- P6 Crew access and services
-[[step]]
-id = "crew_route"
-phase = "P6"
-title = "Crew trunk, storm refuge and storeroom"
-select = ["kind:crew_trunk", "kind:crew_refuge", "kind:refuge_wall", "id:Refuge_*", "id:Survival_Refuge*", "kind:storeroom_shell", "id:Crew_Refuge_Port*",
-          "id:Crew_Store_Port*", "id:Crew_Connector_*", "id:M7.TRK.*", "id:WF.POWER.SURVIVAL*"]
-after = ["rotors", "casing"]
-rests_on = "the spine bore and the forward collar"
-why = """The 1.6 m trunk in the spine bore links the ports to both transfer drums and to the refuge rated for 12. It goes in once the
-drums exist, so the route can be pressurised end to end and crews can work inside the ship instead of outside it."""
-detail = ["Crew trunk sections", "Storm refuge shell and its water wall", "Survival power packs beside the refuge", "Storeroom shell", "Ports off the trunk"]
-mass = ["water_radiation_shielding@refuge"]
-wsi_mass = ["water_radiation_shielding@refuge"]
-view = "side"
-
+# ---------------------------------------------------------------------------------------------------------------- P9 Logistics infrastructure
 [[step]]
 id = "ports"
-phase = "P6"
+phase = "P9"
 title = "Docking ports and EVA airlock"
 select = ["kind:service_fitting", "kind:dock_capture_ring", "id:Dock_*", "kind:eva_*", "id:M7.EXT.PORT.*", "id:M7.ENT.*"]
 after = ["crew_route"]
@@ -372,13 +430,41 @@ rests_on = "the forward collar casing"
 why = """Until now crews and parts came in through the yard. The two docking ports with their capture rings and the EVA airlock give
 the ship its own way in and out, which every following step uses."""
 detail = ["Primary port, entry chamber and trunk node", "Service port", "EVA airlock with rails, anchors and foot restraints"]
+open = ["CL-10: the EVA rail is mounted on the airlock (designed mount)", "EVA fit: the sector maintenance strip (0.60 m) is BLOCKED for the suited figure; suit not certified"]
 view = "side"
 
 [[step]]
+id = "logistics"
+phase = "P9"
+title = "Pallets, rails, manipulators and workshop"
+select = ["id:Arch_LOG_*", "id:Arch_Manipulator_*", "id:Arch_Workshop*", "id:Arch_Path_*", "id:Arch_RemovalRoute*", "id:Arch_X_Sweep_*"]
+after = ["ports", "hub_services"]
+rests_on = "the primary structure of the storage bays and the hub-store rail"
+why = """With its own ports the ship can take in its stores: the G1 pallet rows (relocated forward under the rail extension, RL-04), the
+manipulators that move them, the workshop and the removal routes every large unit must be able to leave by."""
+detail = ["G1 pallet frames, latches and grapples", "Manipulators", "Workshop", "Removal routes and the yard and flight sweep envelopes"]
+open = ["Removal routes are envelopes, not demonstrated extractions"]
+wsi_mass = ["LOG-G1 tare*"]
+view = "threequarter"
+
+[[step]]
+id = "drones"
+phase = "P9"
+title = "Maintenance drones and crawlers"
+select = ["id:Arch_X_MRU_*", "id:Arch_MRU_*", "kind:drone_proxy", "id:Survival_Crawler*"]
+after = ["logistics"]
+rests_on = "their docks on the hull and in the sectors"
+why = """The drones and crawlers that will maintain the ship arrive last among the hardware: they need their docks and rails, and
+from here on they help with the final checks."""
+wsi_mass = ["robots, crawlers*", "MRU *"]
+view = "threequarter"
+
+# ---------------------------------------------------------------------------------------------------------------- P10 Functional integration
+[[step]]
 id = "avionics"
-phase = "P6"
+phase = "P10"
 title = "Comms, navigation, attitude and lights"
-select = ["kind:comms_antenna", "kind:exterior_hardware", "kind:rcs_*", "kind:nav_light", "id:Survival_Lasercom*", "id:Survival_RF*", "id:Survival_Star_Tracker*",
+select = ["id:Arch_GNC_*", "kind:comms_antenna", "kind:exterior_hardware", "kind:rcs_*", "kind:nav_light", "id:Survival_Lasercom*", "id:Survival_RF*", "id:Survival_Star_Tracker*",
           "id:Ext_*", "kind:body_equipment", "kind:body_frame"]
 fallback = ["sub:S11"]
 after = ["thrust_ring", "casing", "shield"]
@@ -390,10 +476,9 @@ mass = ["power_computers_steering_comms"]
 wsi_mass = ["power_computers_steering_comms"]
 view = "aft"
 
-# ---------------------------------------------------------------------------------------------------------------- P7 Outfitting and commissioning
 [[step]]
 id = "fitout"
-phase = "P7"
+phase = "P10"
 title = "Interior fit-out, life support and stores"
 select = ["kind:route_fitout", "kind:entry_fixture", "kind:circulation_fixture", "kind:circulation_fitout", "kind:sector_interior_zone", "kind:storeroom_*",
           "kind:dry_storage", "kind:survival_envelope", "kind:production_detail"]
@@ -404,28 +489,16 @@ why = """Rooms, racks, bunks, garden, life support, lighting and handrails come 
 The ring frames are filled with water for radiation shielding now, once their structure is proven."""
 detail = ["Sector rooms and life support", "Trunk and corridor fit-out", "Storeroom racks and containers", "Water shielding fill in the ring frames"]
 mass = ["water_radiation_shielding@ring_*", "life_support_garden_medical@*", "workshop_spares_cargo"]
-wsi_mass = ["water_radiation_shielding@ring_*", "life_support_garden_medical@*", "workshop_spares_cargo", "ECLSS modular increment", "LOG-G1 tare*", "body-bay module*", "payload: ECLSS CO2 reserve"]
-view = "threequarter"
-
-[[step]]
-id = "drones"
-phase = "P7"
-title = "Maintenance drones and crawlers"
-select = ["kind:drone_proxy", "id:Survival_Crawler*"]
-after = ["fitout"]
-rests_on = "their docks on the hull and in the sectors"
-why = """The drones and crawlers that will maintain the ship arrive last among the hardware: they need their docks and rails, and
-from here on they help with the final checks."""
-wsi_mass = ["robots, crawlers*", "MRU *"]
+wsi_mass = ["water_radiation_shielding@ring_*", "life_support_garden_medical@*", "workshop_spares_cargo", "body-bay module*", "payload: ECLSS CO2 reserve"]
 view = "threequarter"
 
 [[step]]
 id = "commission"
-phase = "P7"
+phase = "P10"
 title = "Propellant, spin-up and first ignition"
 select = []
 fallback = ["sub:CTX"]
-after = ["drones", "cryo", "eyes_crown", "avionics", "radiator_zones"]
+after = ["fitout", "drones", "cryo", "eyes_crown", "avionics", "radiator_zones"]
 rests_on = "the whole ship"
 why = """No new hardware: the ship is finished. The vessels are filled with D2, He-3 and H2 reaction mass, food and consumables come
 aboard, the rings are spun up to 4 rpm, and the drive is lit for the first time on the 0 to 1.5 g ramp that is the ship's design load
@@ -433,4 +506,5 @@ case. Only now does the ship carry its full departure mass."""
 detail = ["Propellant load", "Consumables and operating inventory", "Ring spin-up", "First ignition ramp"]
 mass = ["food_consumables", "operating_inventory", "design_margin", "propellant"]
 wsi_mass = ["food_consumables", "operating_inventory", "design_margin", "vessel * helium-3", "vessel * hydrogen", "vessel * deuterium"]
+open = ["P18/P19: future-propulsion and design-envelope dependencies kept as interface requirements, not relaxed", "No step of this sequence is a structural, thermal or safety certification"]
 view = "threequarter"

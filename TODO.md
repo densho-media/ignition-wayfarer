@@ -301,7 +301,7 @@ WSI-1.0 is the production configuration (docs/MODEL.md "Ship architecture WSI-1.
 - [ ] **PSA Phase IV return (c089494, 2026-12-03).** Taken into the hardened WSI-1.0: robust target lambda >= 2.2 / f1 >= 0.105 and the
       P4_WSI10_robust structure mass (1,412.1 t incl. fittings, first-order coupled update; member geometry unchanged until PSA exports
       members). Next snapshot WSI-1.1: MAT2 (1,187.7 t, CFRP-HM allowables unqualified) from a member-level export. SC-06R: survive the loss
-      of a full rail pair at any station (X -55 and X +1 catastrophic today); owner 2026-12-03: pair-loss bypass at X -55 and X +1, six paired rails kept; PSA sizes it (mass OPEN). R4 distributed
+      of a full rail pair at any station (X -55 and X +1 catastrophic today); owner 2026-12-03: pair-loss bypass at X -55 and X +1, six paired rails kept. PSA sized it per damage event (3b986f6, P4_WSI10_robust_byp2@9c94eaf: 1,479.6 t, +67.5 t, lambda 2.59, f1 0.106 Hz; residual lambda after a pair loss: X -55 shutdown-only 1.02-1.42, X +1 reduced 1.48-2.10; R3 fittings stay +110 t). Not yet in the built members or the hardening rows: take it with WSI-1.1. R9 OPEN (owner or WSI): a 10 m radial penetrator through the axis cuts the spine and is catastrophic; a second spine load path or a declared non-survivable event class. R4 distributed
       spine/deck transfer at X 106-110 unsized (junction crew passage).
 - [ ] **WSI-P08 / P10 GNC.** IMU: 2-of-3 cluster on the nav plate at WSI x 88.75 (PSA R5: notch at 0.8 f1, 0.6 s loop budget; no aft backup). Ring 2x spin within 3 % of f1 at half tanks: ring balance tolerance or mid-burn spin change (PSA R6). C-01: fault shutdown ~2 s, startup ~30 s (PSA R8). Closed-loop TVC and the ring-spin crossing on flight hardware (bounded, not closed).
 - [ ] **WSI-P22 Collar inside the shield shadow (PSA re-check).** Every collar, farm-deck and guide node at r >= 34.9 m moved 1.05 m
@@ -312,7 +312,9 @@ WSI-1.0 is the production configuration (docs/MODEL.md "Ship architecture WSI-1.
       stays a closed proxy (cut-outs, seals and boot materials not modelled; sleeve mass is a first-order ledger row).
 - [ ] **WSI-P25 Hub services (CL-12, designed).** Risers, manifold and six spine trays carry HVDC, data, refuge feed and ECLSS-A/B
       air, coolant and water from the hub rack to both fluid couplings (`hub_services.toml`). Open: duct and tray sizes are PROTOTYPE
-      (no flow or pressure-drop calculation); the vestibule end-wall sleeves are not modelled.
+      (no flow or pressure-drop calculation); the vestibule end-wall sleeves are not modelled. The four trays beside the two crew ports
+      step out to 34 deg either side of each port over its length (`tray_detour`; the full pipeline's HUM-001 route sweep found the suited
+      climb out of the spine 0.20 m into them); the suited walk round the vestibule clears the trays by 0.023 m, the tightest route margin.
 - [ ] **WSI-P26 Rotor swept volumes.** CL-07 and CL-08 are closed: no stationary part lies in either ring's full-revolution sweep at
       the 0.10 m allowance except the designed bearing gaps (`work/.../wsi/rotor_sweep.py`, results/hardening/rotor_sweep_cp1*.json).
       Open requirement: the despun drum doors run on a 30 mm gap, below the 0.10 m deflection/play/assembly allowance; the drum
@@ -847,8 +849,9 @@ candidates of all nine classes are separate accessory assets (docs/ACCESSORIES.m
     Radiator blades cannot be isolated one by one: their cells carry no lineage below Assembly_THERMAL in the export (the viewer's
     Group scope reads the manifest lineage); a blade-level lineage in export/godot.py would add it. Later (P3): exploded views,
     section planes and cutaways.
-  - Build sequence (`engineering/build/`, lab/studies/assembly-sequence): owner review of the step order; then grow it with the
-    design (split steps as parts gain detail, the assembly yard once it is designed).
+  - Build sequence (`engineering/build/`, lab/studies/assembly-sequence): owner review of the ten-stage order (revised for the WSI
+    hardening 2026-12-03, habitat before the propellant vessels); a `web` run to check per-part coverage of the Arch_ selectors; then grow
+    it with the design (split steps as parts gain detail, the assembly yard once it is designed).
   - Visual identity (WEB-005, docs/WEB_IDENTITY.md): owner answer on a radiation-shielding function of its own (the site files WL-008 and P05 under
     SHIELD). Real-GPU check that the fixed scene layer costs nothing while scrolling.
 - [ ] **P03 — Optional compliant-tether stress study. PARKED, owner-led.** Do only when OD-038/required interaction needs it; do not

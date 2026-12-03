@@ -12,7 +12,7 @@
 # spine side. At ring A's coupling (x 73.34) and ring B's coupling (79.34) the ECLSS lines leave their tray into the fluid spoke next to it;
 # the forward manifold behind the storm shelter hands the refuge feed to the shelter and sends data A/B back up to their trunks.
 # Nothing here rotates: the stationary-to-rotating transfer stays in the production hub POWER, DATA and FLUID couplings.
-# Sizes are PROTOTYPE (first-order: flat trays 0.16 x 0.085 m, ducts as flat ovals).
+# Sizes are PROTOTYPE (first-order: flat trays 0.16 x 0.065 m (on the spine collars, clear of the crew-port frames at r 0.97), ducts as flat ovals; tray tops at r 1.05 leave the suited walk round the vestibule at r 1.45 about 0.03 m).
 
 [manifold]
 aft = { x = [66.92, 67.42], r = [0.96, 1.14] }
@@ -87,8 +87,24 @@ carries = ["survival bridge and L3 source tie", "spare"]
 
 [tray_section]
 x = [67.42, 79.50]
-r = [0.985, 1.07]
+r = [0.985, 1.05]
 width = 0.16
+
+# Crew-port detours (full-pipeline route sweep, HUM-001): the suited crew climbs out of the spine bore radially at ring A's crew port
+# (az 90, x 68.63) and ring B's (az 210, x 74.98); trays 13 deg either side of the port put their edges 0.15 m from the suited axis
+# (margin -0.20 m). Over the port's x span the trays step out to 34 deg either side (edge about 0.47 m from the axis, 0.12 m clear) with a
+# 0.10 m tangential jog at each end. No stator there: ring A's stator starts at x 70.48, ring B's at 76.48.
+[[tray_detour]]
+id = "PORT-A"
+x = [67.95, 69.30]
+jog = 0.10
+az = { T077 = 56.0, T103 = 124.0 }
+
+[[tray_detour]]
+id = "PORT-B"
+x = [74.25, 75.70]
+jog = 0.10
+az = { T197 = 176.0, T223 = 244.0 }
 
 # tangential jogs: data trunks into the risers, ECLSS bundles into the risers (x, r band, from az, to az)
 [[jog]]
@@ -168,12 +184,12 @@ carries = ["HVDC bus 3 to the sector 3 breaker and load centre (inter-ring switc
 [[jog]]
 id = "SPK-A"
 x = [73.29, 73.39]
-r = [0.985, 1.07]
+r = [0.985, 1.05]
 az = [92.0, 99.0]
 carries = "ECLSS-A air and coolant into ring A's fluid spoke (az 90)"
 [[jog]]
 id = "SPK-B"
 x = [79.29, 79.39]
-r = [0.985, 1.07]
+r = [0.985, 1.05]
 az = [212.0, 219.0]
 carries = "ECLSS-B air and coolant into ring B's fluid spoke (az 210)"

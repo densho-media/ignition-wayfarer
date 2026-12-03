@@ -448,8 +448,21 @@ def hub_services(c, s):
     T = H['tray_section']
     for q in H['tray']:
         half = math.degrees(T['width']/2/T['r'][1])
-        put(f"Arch_HubSvc_Tray_{q['id']}", _sector(*T['x'], *T['r'], q['az']-half, q['az']+half, 2), m_duct if 'ECLSS' in q['carries'][0] else m_tray,
-            role='spine service tray in the stator gap (sleeved through the vestibule end walls)', carries='; '.join(q['carries'])); n += 1
+        # crew-port detours: over a port's x span the tray steps out tangentially (jog, run, jog), clear of the suited climb out of the bore
+        dets = sorted((d['x'][0], d['x'][1], d['jog'], d['az'][q['id']]) for d in H.get('tray_detour', []) if q['id'] in d['az'])
+        pieces, x = [], T['x'][0]
+        for a, b, j, az in dets:
+            lo_, hi_ = min(q['az'], az)-half, max(q['az'], az)+half
+            pieces += [(x, a, q['az']-half, q['az']+half), (a, a+j, lo_, hi_), (a+j, b-j, az-half, az+half), (b-j, b, lo_, hi_)]
+            x = b
+        pieces.append((x, T['x'][1], q['az']-half, q['az']+half))
+        vs, fs = [], []
+        for x0, x1, a0, a1 in pieces:
+            v, f = _sector(x0, x1, *T['r'], a0, a1, 2 if a1-a0 < 12 else None)
+            fs += [tuple(i+len(vs) for i in face) for face in f]; vs += v
+        put(f"Arch_HubSvc_Tray_{q['id']}", (vs, fs), m_duct if 'ECLSS' in q['carries'][0] else m_tray,
+            role='spine service tray in the stator gap (sleeved through the vestibule end walls)' + (', stepped out round the crew port' if dets else ''),
+            carries='; '.join(q['carries'])); n += 1
     for q in H['jog']:
         put(f"Arch_HubSvc_Jog_{q['id']}", _sector(*q['x'], *q['r'], *q['az']), m_duct if 'ECLSS' in q['carries'] else m_el, role='tangential jog', carries=q['carries']); n += 1
     for q in H.get('rail', []):

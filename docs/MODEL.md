@@ -226,7 +226,8 @@ production frame (AFT at -L/2; the WSI frame is shifted -26.217 m):
   undeclared contact and a stale entry and reports the OPEN count.
 - Production hardening (owner brief 2026-12-03): `relocations.toml` (ISSA equipment out of the rotor sweeps: G1 pallets forward,
   hub electrical aft or into the inter-ring switchboard at x 73.5, RL-01..12), `hub_services.toml` (risers just aft of ring A, an
-  annular manifold and six flat trays on the spine in the three stator gaps, ECLSS take-offs into both fluid spokes, WSI-P25),
+  annular manifold and six flat trays on the spine in the three stator gaps, stepped out round both crew ports, ECLSS take-offs into
+  both fluid spokes, WSI-P25),
   `structure_hardening.toml` (PSA members re-landed or framed round the crew route: cone legs onto the spine wall at x 66.2 with an
   inner Ti frame, two Al-Li ring frames round the storm shelter, portal cages round the airlock and both docks, annular collar fittings
   on the spine instead of axis joints inside the trunk; nothing cut without its replacement load path, WSI-P27) and
