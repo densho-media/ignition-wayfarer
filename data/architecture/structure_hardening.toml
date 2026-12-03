@@ -114,3 +114,38 @@ band_x = [67.73, 79.50]
 r_max = 25.0
 # WSI-P22: a node fitting's outer face stays inside the shield shadow (37.0 m) less 0.1 m.
 outer_r = 36.9
+
+# WSI-1.1 CL-09 (owner brief 2026-12-03 20:58Z section 5): the bay-15 shear diagonal across the 38.6-141.4 deg sector (member 2387, x 83.03 ->
+# 87.03, chord at r 3.12 m mid-sector) ran through the walk-in storeroom (SP-45, x 83.63-86.13, out to r 4.2-4.9). Compared:
+#   relocation - every rail bay has the same cross-sector chords (r 3.1 m mid-sector), and the storeroom needs r 1.65-4.15; it cannot move
+#                clear inside the hub district (shelter aft, docks forward) -> rejected;
+#   portal     - cut the diagonal and frame the storeroom face: moment-carrying, heavier, and it adds a stiffness discontinuity -> rejected;
+#   K-brace    - kink the panel outward: a light longeron at az 66 deg, r 5.30 m (just outboard of the rail circle, 0.49 m inside the casing)
+#                between the two bay-15 frames; the frame chords and the diagonal split at it. The storeroom's outer corners stand at r 4.91 m
+#                (az 4 and 66), only 0.09 m inside the rail circle, so a kink node on the rail circle (r 5.0) cannot clear them (full pipeline
+#                inspection 20261203T212016Z, first SH-09 at az 75 r 5.0); at r 5.30 both halves keep 0.30 m centre-line clearance to the room
+#                section (0.18 m to the diagonal's surface) and the shear path stays a triangulated panel between the same frames -> CHOSEN.
+# Members keep their PSA sections (diagonal r 0.123 m, frame r 0.21 m); the longeron takes the frame section. PSA verifies (handoff).
+[[panel_split]]
+id = "SH-09"
+diagonals = [2387]
+frames = [2358, 2379]
+mid_az = 66.0
+r = 5.30
+longeron = { tube_r = 0.21, t = 0.0045, mat = "ALLI2195" }
+reason = "WSI-1.1 CL-09: bay-15 sector diagonal through the walk-in storeroom"
+problem = "WSI-P27"
+
+# SH-10 (CL-09, second panel): the adjacent bay-15 sector diagonal (member 2395, az -81.4 -> 21.4, x 83.03-87.03) dips to r 3.12 m at
+# az -30 and crosses the storeroom's -23 deg side (full-pipeline inspection 20261203T213441Z, after SH-09). The same K-brace: a light
+# longeron at az 4 deg, r 5.30 m, above the room's outer corner (r 4.91), with the two frame chords (2362, 2383) and the
+# diagonal split at it. 2-D clearance from both halves to the room section: 0.28 m centre-line (0.16 m to the diagonal surface). PSA verifies.
+[[panel_split]]
+id = "SH-10"
+diagonals = [2395]
+frames = [2362, 2383]
+mid_az = 4.0
+r = 5.30
+longeron = { tube_r = 0.21, t = 0.0045, mat = "ALLI2195" }
+reason = "WSI-1.1 CL-09: second bay-15 sector diagonal through the walk-in storeroom"
+problem = "WSI-P27"

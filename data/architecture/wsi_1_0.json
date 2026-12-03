@@ -84,7 +84,7 @@
    },
    "steps": {
     "p21": "aft HOT sheet S0 connected and credited",
-    "mass": "hardening rows +279.2 t dry, departure 14,908 t",
+    "mass": "hardening rows +420.6 t dry, departure 15,425 t",
     "ledgers": "skirt conduction +3.65 W, cryo input x1.00028; electrical loads unchanged"
    }
   }
@@ -3134,17 +3134,30 @@
   },
   {
    "id": "UR-H6A",
-   "what": "H6a hot trunks (outside the hull)",
+   "what": "H6a hot trunks, four per blade in one column on the blade -t face (outside the hull)",
    "az": [
-    90.0,
-    210.0,
-    330.0
+    13.75,
+    133.75,
+    253.75
    ],
-   "r_m": 6.52,
+   "r_m": [
+    6.13,
+    9.67
+   ],
    "x": [
     -111.6,
-    41.02
-   ]
+    39.02
+   ],
+   "az_band_deg": [
+    -19.05,
+    -13.36
+   ],
+   "blade_az": [
+    30.0,
+    150.0,
+    270.0
+   ],
+   "note": "WSI-1.1 CP2 R9 update: corrected blade geometry (radiators.h6a column, az offset -16.25 deg); the earlier az 90/210/330 r 6.52 entry was the pre-correction ISSA literal"
   },
   {
    "id": "UR-MRU",
@@ -3171,6 +3184,29 @@
     -140.0,
     -92.0
    ]
+  },
+  {
+   "id": "UR-H6A-S0",
+   "what": "H6a section S0 branch and manifolds feeding the aft 21.65 m HOT sheet (WSI-P21)",
+   "az": [
+    30.0,
+    150.0,
+    270.0
+   ],
+   "r_m": [
+    6.5,
+    37.0
+   ],
+   "x": [
+    -133.25,
+    -111.6
+   ],
+   "branch_x": -112.78,
+   "valves_x": [
+    -115.15,
+    -132.92
+   ],
+   "note": "on each blade root, outside the hull; fed from the trunk ends"
   }
  ],
  "maintenance_envelopes": [
@@ -4676,20 +4712,20 @@
   "rows_total_t": 13886.382754777671,
   "hardening_rows": [
    {
-    "item": "PSA R1 robust target (P4_WSI10_robust 1,412.1 t vs FE 1,337.6 t)",
-    "t": 74.5,
+    "item": "PSA R1 robust target + SC-06R pair-loss bypass per event (P4_WSI10_robust_byp4 1553.1 t vs FE 1,337.6 t; replaces the R1-only row)",
+    "t": 215.556,
     "cat": "STRUCTURE",
-    "source": "PSA Phase IV c089494"
+    "source": "PSA Phase IV 4b95640, results/p3_handoff/P4_WSI10_robust_byp4@9c94eaf.json"
    },
    {
-    "item": "PSA R3 explicit fittings (lower bound of +110-147 t)",
+    "item": "PSA R3 explicit fittings over the generic joints (single fittings; split fail-safe not triggered by the bypass)",
     "t": 110.0,
     "cat": "STRUCTURE",
-    "source": "PSA Phase IV c089494"
+    "source": "PSA Phase IV c089494 / 4b95640"
    },
    {
-    "item": "Hardening members SH-01..08 (frames, rings, portal cages)",
-    "t": 26.805,
+    "item": "Hardening members SH-01..09 (frames, rings, portal cages, CL-09 K-brace)",
+    "t": 27.199,
     "cat": "STRUCTURE",
     "source": "structure_hardening.toml; removed lengths not credited"
    },
@@ -4725,7 +4761,7 @@
    }
   ],
   "hardening_mass": {
-   "dry_change_t": 279.1924960637799,
+   "dry_change_t": 420.64339840766036,
    "factor_departure": 3.657912590793045,
    "factor_propellant": 2.311228339820043,
    "factor_tankage": 0.34668425097300615,
@@ -4778,21 +4814,27 @@
     "rows_total_t": 13886.382754777671,
     "ledger_total_t": 13886.382754777671
    },
-   "departure_t": 14907.610630132342,
-   "dry_t": 5312.874808484499,
-   "propellant_loaded_t": 9594.735821647842,
-   "end_of_mission_t": 5488.333566462964,
+   "departure_t": 15425.02566679506,
+   "dry_t": 5503.364510956924,
+   "propellant_loaded_t": 9921.661155838136,
+   "end_of_mission_t": 5678.823268935388,
    "acceleration_g": {
-    "departure": 0.14911721264027603,
-    "end": 0.40503757969006177
+    "departure": 0.14411524442887777,
+    "end": 0.3914510522720717
    },
    "thrust_N": 21800000.0,
    "status": "CALCULATED, NOT ADOPTED: first-order coupled consequence of the hardening rows; the flown ledger stays the owner-accepted 13,886 t reference until the WSI-1.1 convergence (vessel volume, PSA re-closure)",
+   "dry_reconciliation": {
+    "direct_t": 420.64339840766036,
+    "induced_tankage_t": 145.83044150369955,
+    "dry_change_t": 566.4738399113594,
+    "note": "dry change = direct rows + tankage re-solved for the extra propellant (the T-A vessels grow); propellant and residual reserve are not dry"
+   },
    "adopted": false,
    "consequences": [
-    "propellant +645 t and tankage +97 t: the T-A vessels lack the volume (hydrogen and deuterium short); WSI-1.1 stretches them",
-    "departure +1021 t (+7.4 %): PSA re-closes the structure at the higher 1.5 g design load (lambda, f1, margins)",
-    "first burn 33.6 days at 21.8 MN (was 31.3)"
+    "propellant +972 t and tankage +146 t: the T-A vessels lack the volume (hydrogen and deuterium short); WSI-1.1 stretches them",
+    "departure +1539 t (+11.1 %): PSA re-closes the structure at the higher 1.5 g design load (lambda, f1, margins)",
+    "first burn 34.8 days at 21.8 MN (was 31.3)"
    ]
   },
   "electrical_hardening": {

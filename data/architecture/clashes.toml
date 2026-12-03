@@ -30,13 +30,6 @@ detail = "The comms booms start on the thrust ring (production exterior hardware
 problem = "WSI-P23"
 
 [[clash]]
-id = "CL-09"
-kind = "OPEN"
-a = ["Storeroom_Shell"]
-b = ["Arch_diag_15"]
-detail = "After the WSI-P27 hardening (structure_hardening.toml SH-01..06) the crew trunk, refuge, storm shelter, airlock and docks are clear of the PSA spine truss. One contact remains: a spine bay-15 diagonal (x 83.0-87.0 m, from the az -81 deg rail node to the az 21 deg rail node) runs across the outboard face of the walk-in storeroom (SP-45, x 83.6-86.1 m). The diagonal is a shear member of the rail bay; cutting it needs a replacement shear path (a K-brace or portal round the storeroom face) that PSA has not sized, so it is left visible, not cut."
-problem = "WSI-P27"
-[[clash]]
 id = "CL-10"
 kind = "MOUNT"
 a = ["Airlock_EVA"]

@@ -61,6 +61,7 @@ def p21(C):
 # first-order linear densities of the hub services (kg/m, PROTOTYPE): cable or duct contents plus tray, supports and insulation
 HUB_KG_M = {'Tray_T077': 32.0, 'Tray_T197': 32.0, 'Tray_T317': 28.0, 'Tray_T343': 12.0, 'Tray_T103': 18.0, 'Tray_T223': 18.0,
             'Riser_R': 35.0, 'Riser_F': 8.0, 'Riser_W': 30.0, 'Bundle': 45.0, 'Jog': 30.0, 'Rail': 20.0}
+PSA_T = 1553.1353354862215   # P4_WSI10_robust_byp4 structure (members + generic joints), PSA 21:00Z 2026-12-03
 SHELTER_BULKHEAD_T = 6.4     # SH-03 shear path: the storm-shelter end bulkheads reinforced to carry the deck-15 inner load into the spine
 FACTOR_NOTE = 'coupled departure = dry change x (1 + propellant + tankage) from mass_model.coupled_mission (rocket equation, 4 burns)'
 
@@ -80,9 +81,11 @@ def mass(C):
     L = C['ledger']; b = base(C, 'ledger', {k: L[k] for k in ('departure_t', 'dry_t', 'end_of_mission_t', 'propellant_loaded_t', 'propellant_usable_t',
                                                          'tankage_t', 'acceleration_g', 'burns', 'rows_total_t', 'ledger_total_t')})
     rows = [
-        ('PSA R1 robust target (P4_WSI10_robust 1,412.1 t vs FE 1,337.6 t)', 1412.1-1337.6, 'STRUCTURE', 'PSA Phase IV c089494'),
-        ('PSA R3 explicit fittings (lower bound of +110-147 t)', 110.0, 'STRUCTURE', 'PSA Phase IV c089494'),
-        ('Hardening members SH-01..08 (frames, rings, portal cages)', sum(v['added_kg'] for v in rep.values())/1e3, 'STRUCTURE',
+        ('PSA R1 robust target + SC-06R pair-loss bypass per event (P4_WSI10_robust_byp4 %.1f t vs FE 1,337.6 t; replaces the R1-only row)'
+         % PSA_T, PSA_T-1337.579, 'STRUCTURE', 'PSA Phase IV 4b95640, results/p3_handoff/P4_WSI10_robust_byp4@9c94eaf.json'),
+        ('PSA R3 explicit fittings over the generic joints (single fittings; split fail-safe not triggered by the bypass)', 110.0, 'STRUCTURE',
+         'PSA Phase IV c089494 / 4b95640'),
+        ('Hardening members SH-01..09 (frames, rings, portal cages, CL-09 K-brace)', sum(v['added_kg'] for v in rep.values())/1e3, 'STRUCTURE',
          'structure_hardening.toml; removed lengths not credited'),
         ('Storm-shelter end bulkheads, deck-15 shear path (SH-03)', SHELTER_BULKHEAD_T, 'STRUCTURE', 'WSI hardening first-order'),
         ('Casing penetration sleeves (WSI-P23)', sum(v['kg'] for v in D['sleeves'].values())/1e3, 'STRUCTURE', 'casing_penetrations.toml'),
@@ -102,7 +105,10 @@ def mass(C):
     L['hardening_mass'] = dict(dry_change_t=d_dry, factor_departure=f_dep, factor_propellant=f_prop, factor_tankage=f_tank, note=FACTOR_NOTE,
                                before=b, departure_t=dep, dry_t=dry, propellant_loaded_t=prop, end_of_mission_t=end,
                                acceleration_g=dict(departure=thrust/(dep*1e3*g0), end=thrust/(end*1e3*g0)), thrust_N=thrust,
-                               status='first-order coupled update (WSI hardening 2026-12-03); PSA R4 and SC-06R bypass mass OPEN, not included')
+                               status='first-order coupled update (WSI hardening 2026-12-03, WSI-1.1 CP1); PSA R4 junction mass OPEN, not included',
+                               dry_reconciliation=dict(direct_t=d_dry, induced_tankage_t=f_tank*d_dry, dry_change_t=dry-b['dry_t'],
+                                                       note='dry change = direct rows + tankage re-solved for the extra propellant (the T-A vessels grow); '
+                                                            'propellant and residual reserve are not dry'))
     # Not adopted into the flown ledger: the re-solved propellant (+f_prop x dry) does not fit the T-A vessels (hydrogen short ~6.6 %,
     # deuterium ~0.6 %: test_mass_model), so adoption needs the WSI-1.1 convergence loop (vessel stretch, farm length, PSA re-closure at the
     # higher mass). The authoritative ledger stays the owner-accepted 13,886 t reference; this block is the convergence input.

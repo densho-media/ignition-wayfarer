@@ -20,7 +20,7 @@
           181,
           271
         ],
-        "bvh_contacts": 110,
+        "bvh_contacts": 109,
         "bvh_undeclared": 0,
         "openings": 43,
         "spans": [
@@ -110,7 +110,7 @@
         "thrust_node": 12,
         "thrust_node_plate": 24,
         "hull_envelope": 2,
-        "primary_structure": 138,
+        "primary_structure": 140,
         "architecture_assembly": 684,
         "hull_shell": 2,
         "production_detail": 145,
@@ -360,7 +360,7 @@
           181,
           271
         ],
-        "bvh_contacts": 110,
+        "bvh_contacts": 109,
         "bvh_undeclared": 0,
         "openings": 43,
         "spans": [
@@ -450,7 +450,7 @@
         "thrust_node": 12,
         "thrust_node_plate": 24,
         "hull_envelope": 2,
-        "primary_structure": 138,
+        "primary_structure": 140,
         "architecture_assembly": 684,
         "hull_shell": 2,
         "production_detail": 145,
@@ -700,7 +700,7 @@
           181,
           271
         ],
-        "bvh_contacts": 110,
+        "bvh_contacts": 109,
         "bvh_undeclared": 0,
         "openings": 43,
         "spans": [
@@ -790,7 +790,7 @@
         "thrust_node": 12,
         "thrust_node_plate": 24,
         "hull_envelope": 2,
-        "primary_structure": 138,
+        "primary_structure": 140,
         "architecture_assembly": 684,
         "hull_shell": 2,
         "production_detail": 145,
@@ -1037,7 +1037,7 @@
         "frames_checked": [
           1
         ],
-        "bvh_contacts": 110,
+        "bvh_contacts": 109,
         "bvh_undeclared": 0,
         "openings": 43,
         "spans": [
@@ -1127,7 +1127,7 @@
         "thrust_node": 12,
         "thrust_node_plate": 24,
         "hull_envelope": 2,
-        "primary_structure": 138,
+        "primary_structure": 140,
         "architecture_assembly": 684,
         "hull_shell": 2,
         "production_detail": 145,
@@ -1374,7 +1374,7 @@
         "frames_checked": [
           1
         ],
-        "bvh_contacts": 110,
+        "bvh_contacts": 109,
         "bvh_undeclared": 0,
         "openings": 43,
         "spans": [
@@ -1464,7 +1464,7 @@
         "thrust_node": 12,
         "thrust_node_plate": 24,
         "hull_envelope": 2,
-        "primary_structure": 138,
+        "primary_structure": 140,
         "architecture_assembly": 684,
         "hull_shell": 2,
         "production_detail": 145,
@@ -1711,7 +1711,7 @@
         "frames_checked": [
           1
         ],
-        "bvh_contacts": 110,
+        "bvh_contacts": 109,
         "bvh_undeclared": 0,
         "openings": 43,
         "spans": [
@@ -1801,7 +1801,7 @@
         "thrust_node": 12,
         "thrust_node_plate": 24,
         "hull_envelope": 2,
-        "primary_structure": 138,
+        "primary_structure": 140,
         "architecture_assembly": 684,
         "hull_shell": 2,
         "production_detail": 145,
@@ -2792,7 +2792,7 @@
   },
   "architecture": {
     "config": "WSI-1.0",
-    "parts": 858,
+    "parts": 860,
     "families": {
       "": 36,
       "avionics": 1,
@@ -2809,7 +2809,7 @@
       "frame": 21,
       "guide": 7,
       "h6a_hardware": 291,
-      "hard": 6,
+      "hard": 8,
       "hub_services": 25,
       "keel": 6,
       "l2_internals": 39,
@@ -3570,14 +3570,6 @@
         "Ext_Optical_Boom:Arch_trans_00"
       ]
     },
-    "CL-09": {
-      "kind": "OPEN",
-      "problem": "WSI-P27",
-      "contacts": 1,
-      "pairs": [
-        "Storeroom_Shell:Arch_diag_15"
-      ]
-    },
     "CL-10": {
       "kind": "MOUNT",
       "problem": "WSI-P27",
@@ -3642,7 +3634,7 @@
         "Crew_Vestibule_2_Guard_Fwd:Arch_HubSvc_Tray_T343"
       ]
     },
-    "open_contacts": 1
+    "open_contacts": 0
   },
   "assets": {
     "WF_WAYFARER_001.blend": {
@@ -8807,7 +8799,7 @@
       "material_bound_objects": 141
     },
     "subsystems/WF_STRUCTURE.blend": {
-      "generated_objects": 239,
+      "generated_objects": 241,
       "ids": [
         "Arch_Casing_Sleeves_Structure",
         "Arch_Node_Fittings",
@@ -8898,6 +8890,8 @@
         "Arch_hard_SH_05",
         "Arch_hard_SH_06",
         "Arch_hard_SH_08",
+        "Arch_hard_SH_09",
+        "Arch_hard_SH_10",
         "Arch_keel_15",
         "Arch_keel_16",
         "Arch_keel_17",

@@ -151,6 +151,26 @@ def hardened_members(s):
         q = dict(i=-1, fam='hard', group=grp, mat=mat, primary=True, p0=a, p1=b, r=r, t=t, N_MN=0.0, hardening=eid)
         rep[eid]['added_kg'] += tube(a, b, r, t, mat); rep[eid]['added'] += 1
         return q
+    for e in H.get('panel_split', []):           # a sector panel kinked outward at a mid-azimuth node (K-brace round equipment)
+        rep[e['id']] = dict(problem=e['problem'], clipped=0, added=0, added_kg=0.0, removed_kg=0.0)
+        a_mid = math.radians(e['mid_az']); R = e['r']; out, adds = [], []
+        def at(x):
+            return (x, R*math.cos(a_mid), R*math.sin(a_mid))
+        for m in M:
+            if m['i'] in e['diagonals'] or m['i'] in e['frames']:
+                assert m['group'].split(':')[0] in ('diag', 'frame'), (e['id'], m['i'], m['group'])
+                rep[e['id']]['clipped'] += 1; rep[e['id']]['removed_kg'] += tube(m['p0'], m['p1'], m['r'], m['t'], m['mat'])
+                if m['i'] in e['frames']:        # the frame chord through the panel becomes two chords via the mid node
+                    k = at(m['p0'][0]); adds += [dict(m, p0=m['p0'], p1=k, hardening=e['id']), dict(m, p0=k, p1=m['p1'], hardening=e['id'])]
+                else:                            # the diagonal becomes two, each across one half panel
+                    adds += [dict(m, p0=m['p0'], p1=at(m['p1'][0]), hardening=e['id']), dict(m, p0=at(m['p0'][0]), p1=m['p1'], hardening=e['id'])]
+                continue
+            out.append(m)
+        xs = sorted({q['p0'][0] for q in adds})
+        L = e['longeron']; adds.append(new(f"hard:{e['id']}", L['mat'], at(xs[0]), at(xs[-1]), L['tube_r'], L['t'], e['id']))
+        for q in adds[:-1]:
+            rep[e['id']]['added'] += 1; rep[e['id']]['added_kg'] += tube(q['p0'], q['p1'], q['r'], q['t'], q['mat'])
+        M = out+adds
     for e in H.get('station_frame', []):         # added ring frames at named stations (rail radius)
         rep[e['id']] = dict(problem=e['problem'], clipped=0, added=0, added_kg=0.0, removed_kg=0.0)
         for x in e['x']:
