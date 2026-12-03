@@ -89,3 +89,14 @@ The guide plane is strength-sized: Al 5083 tubes at minimum gauge (2.2 mm wall, 
   slide stroke.
 - The quantities the functions actually need are relative motions and rotations, listed in §4. They are proposed to WSI.
 - The two OPEN items need IV.4 (jitter) and a WSI placement (navigation).
+
+## 6. WSI agreement (2026-12-03 05:43Z, WSI branch 53f9109)
+
+- WSI accepts all five limits in §4 as PROTOTYPE.
+  - The 0.5° shield transient limit still needs the shield owner.
+  - Eye jitter stays OPEN until IV.4.
+- **Navigation:** the IMU and star trackers co-mount on one plate (≤ 0.02° relative) at the first-bending node, WSI-frame X 88.75.
+  WSI places the plate in its next snapshot.
+- **Guide slide:** production slide travel is 0.20 m, which is already short of the 0.315 m cryo contraction (DEV-05). WSI selects a
+  0.60 m stroke (PROTOTYPE, DEV-05 / WSI-P18), which covers the 0.20 m dishing. **PSA adds no guide-plane depth.**
+- WSI's TODO now tracks this as "Brow and guide-plane displacement", not as a Brow failure. **Closed for Phase III.**
