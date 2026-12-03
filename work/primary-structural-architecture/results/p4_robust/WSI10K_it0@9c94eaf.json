@@ -1,0 +1,109 @@
+{
+ "provenance": {
+  "wsi_sha": "9c94eafaa27f6d8f4d7f8a344472a50a738015da",
+  "wsi_config_id": "WSI-1.0",
+  "wsi_sources": null,
+  "psa_code_sha": "10efa118a6af1963cbd1f0fe849ae55639419666",
+  "psa_code_dirty": false,
+  "body_snapshot": "work/wayfarer-systems-integration/results/final/psa_input_WSI-1.0.json",
+  "body_snapshot_commit": "90b3dfd625ffde56aba55636b4f14b7d4105981c",
+  "interface": "psa-input/1",
+  "frame": "wsi-research",
+  "production_spec_sha": "a979dab90a12f48ef3c224fd494a5ed093dc1aba",
+  "production_pin": "6b863dd",
+  "build": {
+   "deck_shift": 0.65,
+   "mru_lanes": true
+  },
+  "closure": "WSI10K_it0@e7871cd.json"
+ },
+ "rows": [
+  {
+   "lam_static_1.0": 2.0848997911904013,
+   "lam_follower_1.0": 2.083933926187455,
+   "f1_Hz": 0.0972296991574825,
+   "lam_static_0.5": 2.0677398973144587,
+   "lam_follower_0.5": 2.0661952021066106,
+   "lam_min": 2.0661952021066106,
+   "case": "nominal"
+  },
+  {
+   "lam_static_1.0": 1.9995791870635,
+   "lam_follower_1.0": 1.9987090792972588,
+   "f1_Hz": 0.09536573337036289,
+   "lam_static_0.5": 1.9826443292666225,
+   "lam_follower_0.5": 1.9812127363868057,
+   "lam_min": 1.9812127363868057,
+   "case": "E low"
+  },
+  {
+   "lam_static_1.0": 1.876960395416245,
+   "lam_follower_1.0": 1.8761400194372984,
+   "f1_Hz": 0.0924304390375532,
+   "lam_static_0.5": 1.861739081516862,
+   "lam_follower_0.5": 1.8604210297577082,
+   "lam_min": 1.8604210297577082,
+   "case": "joint compliance 10 %"
+  },
+  {
+   "lam_static_1.0": 1.670231666369364,
+   "lam_follower_1.0": 1.6695503604132682,
+   "f1_Hz": 0.08733070415956301,
+   "lam_static_0.5": 1.6568852174095807,
+   "lam_follower_0.5": 1.6557818359695373,
+   "lam_min": 1.6557818359695373,
+   "case": "joint compliance 20 %"
+  },
+  {
+   "lam_static_1.0": 2.0847669933456925,
+   "lam_follower_1.0": 2.083802456734702,
+   "f1_Hz": 0.09710654951267578,
+   "lam_static_0.5": 2.1295837878249593,
+   "lam_follower_0.5": 2.1284596677403904,
+   "lam_min": 2.083802456734702,
+   "case": "nose mass +10 %"
+  },
+  {
+   "lam_static_1.0": 2.085170093458146,
+   "lam_follower_1.0": 2.084226301359013,
+   "f1_Hz": 0.09741958508267323,
+   "lam_static_0.5": 2.0681418925523753,
+   "lam_follower_0.5": 2.0665895450860265,
+   "lam_min": 2.0665895450860265,
+   "case": "sector propellant +10/-5 %"
+  },
+  {
+   "lam_static_1.0": 1.8004382443148637,
+   "lam_follower_1.0": 1.7997037919238208,
+   "f1_Hz": 0.09053800186944765,
+   "lam_static_0.5": 1.785234653530642,
+   "lam_follower_0.5": 1.7840147600043559,
+   "lam_min": 1.7840147600043559,
+   "case": "combined: E low + joint 10 % + nose +10 %"
+  }
+ ],
+ "imperfection": [
+  {
+   "e0_over_L": 0.001,
+   "e0_m": 0.3325144857186824,
+   "lam": 2.0848997911904013,
+   "amplification": 1.9217441169407494,
+   "util_max_perfect": 0.9029559844724686,
+   "util_max_imperfect": 0.9304491048409312,
+   "governing_perfect": "deck:15-t4",
+   "governing_imperfect": "rail:02",
+   "failing_groups": []
+  },
+  {
+   "e0_over_L": 0.0003333333333333333,
+   "e0_m": 0.11083816190622747,
+   "lam": 2.0848997911904013,
+   "amplification": 1.9217441169407494,
+   "util_max_perfect": 0.9029559845049523,
+   "util_max_imperfect": 0.9085900125072298,
+   "governing_perfect": "deck:15-t4",
+   "governing_imperfect": "rail:02",
+   "failing_groups": []
+  }
+ ]
+}
