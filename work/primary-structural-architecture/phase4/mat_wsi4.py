@@ -33,9 +33,11 @@ CAND = {'MAT2': {'rail': 'CFRPHM', 'deck': 'CFRPHM', 'collar': 'CFRPHM', 'keel':
 
 def main(a):
     hs = wb.load_body_snapshot(SNAP, SNAP_REF); c3.THRUST_AT = 'noz'
-    tag = f'P4_{a.cand}_WSI10'
-    c3.run(tag, 'H', 'D', 'bypass', ring=True, mats=CAND[a.cand], f1_min=0.095, passes=a.passes, hs=hs, build_kw=BUILD)
+    tag = f'P4_{a.cand}_WSI10' + ('_warm' if a.warm else '')
+    start = str(H.parent/'results'/'p3_closure'/'WSI10K_it0@e7871cd_nomat_start.json') if a.warm else None
+    c3.run(tag, 'H', 'D', 'bypass', ring=True, mats=CAND[a.cand], f1_min=0.095, passes=a.passes, hs=hs, build_kw=BUILD, start=start)
 
 
 if __name__ == '__main__':
-    p = argparse.ArgumentParser(); p.add_argument('cand', choices=list(CAND)); p.add_argument('--passes', type=int, default=16); main(p.parse_args())
+    p = argparse.ArgumentParser(); p.add_argument('cand', choices=list(CAND)); p.add_argument('--passes', type=int, default=16)
+    p.add_argument('--warm', action='store_true', help='start from the WSI-1.0 closed sections (materials swapped, radii kept)'); main(p.parse_args())

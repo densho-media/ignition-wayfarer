@@ -1,0 +1,1762 @@
+{
+ "provenance": {
+  "wsi_sha": "9c94eafaa27f6d8f4d7f8a344472a50a738015da",
+  "wsi_config_id": "WSI-1.0",
+  "wsi_sources": null,
+  "psa_code_sha": "bccc0a621b64f8bd4438c1d65d357cb7e57a392b",
+  "psa_code_dirty": false,
+  "body_snapshot": "work/wayfarer-systems-integration/results/final/psa_input_WSI-1.0.json",
+  "body_snapshot_commit": "90b3dfd625ffde56aba55636b4f14b7d4105981c",
+  "interface": "psa-input/1",
+  "frame": "wsi-research",
+  "production_spec_sha": "a979dab90a12f48ef3c224fd494a5ed093dc1aba",
+  "production_pin": "6b863dd",
+  "build": {
+   "deck_shift": 0.65,
+   "mru_lanes": true
+  },
+  "closure": "WSI10K_it0@e7871cd.json"
+ },
+ "notch": {
+  "zeta_z": 0.05,
+  "zeta_p": 0.5
+ },
+ "gimbal_limit_deg": 2.0,
+ "imbalance_kgm": 15000.0,
+ "rows": [
+  {
+   "left": 1.0,
+   "f_elastic_Hz": [
+    0.09722969915199872,
+    0.09879070588667938,
+    0.208361914344577,
+    0.2830532280778955,
+    0.2872874274129083,
+    0.2877150790051793
+   ],
+   "f1_Hz": 0.09722969915199872,
+   "imu": {
+    "nav plate X 88.75": {
+     "no notch": {
+      "nominal": {
+       "max_real": -0.0019877745279465314,
+       "stable": true,
+       "min_damping": 0.0031148187775954955
+      },
+      "gain_margin_x": 3,
+      "delay_margin_x": 3,
+      "zeta_0.002": {
+       "max_real": -0.0001476794486067988,
+       "stable": true,
+       "min_damping": 0.0002636820068192697
+      },
+      "k0.85": {
+       "max_real": -0.002425882622629414,
+       "stable": true,
+       "min_damping": 0.0030779758761088284
+      },
+      "k1.15": {
+       "max_real": -0.0017957060787678332,
+       "stable": true,
+       "min_damping": 0.0029483090375408486
+      },
+      "gimbal_out": {
+       "max_real": -0.0023232941693501485,
+       "stable": true,
+       "min_damping": 0.00311481534122908
+      },
+      "gain_x0.5": {
+       "max_real": -0.0026185472881448315,
+       "stable": true,
+       "min_damping": 0.003114811900470686
+      },
+      "delay_x3_zeta_0.002": {
+       "max_real": 0.002376603987146564,
+       "stable": false,
+       "min_damping": -0.004357851712797465
+      }
+     },
+     "notch": {
+      "nominal": {
+       "max_real": -0.00046644811883807084,
+       "stable": true,
+       "min_damping": 0.0008706326210516283
+      },
+      "gain_margin_x": 1.5,
+      "delay_margin_x": ">5",
+      "zeta_0.002": {
+       "max_real": 0.0013324031530290575,
+       "stable": false,
+       "min_damping": -0.002486645470871852
+      },
+      "k0.85": {
+       "max_real": 0.0017286329959315732,
+       "stable": false,
+       "min_damping": -0.0035850734347537536
+      },
+      "k1.15": {
+       "max_real": -0.0023926153983680337,
+       "stable": true,
+       "min_damping": 0.003202327436268683
+      },
+      "gimbal_out": {
+       "max_real": -0.0011067438567290049,
+       "stable": true,
+       "min_damping": 0.0020672348752548407
+      },
+      "gain_x0.5": {
+       "max_real": -0.0017517014128982725,
+       "stable": true,
+       "min_damping": 0.0031148115180167665
+      },
+      "delay_x3_zeta_0.002": {
+       "max_real": 0.0016118879509180103,
+       "stable": false,
+       "min_damping": -0.0030114228793654573
+      }
+     },
+     "notch x0.8": {
+      "nominal": {
+       "max_real": -0.004818979142295147,
+       "stable": true,
+       "min_damping": 0.003114818228519581
+      },
+      "gain_margin_x": 4,
+      "delay_margin_x": ">5",
+      "zeta_0.002": {
+       "max_real": -0.0026413894058462655,
+       "stable": true,
+       "min_damping": 0.0012459396962131598
+      },
+      "k0.85": {
+       "max_real": -0.002398158880608756,
+       "stable": true,
+       "min_damping": 0.003077975540761234
+      },
+      "k1.15": {
+       "max_real": -0.0060662345405492245,
+       "stable": true,
+       "min_damping": 0.0032023277143464236
+      },
+      "gimbal_out": {
+       "max_real": -0.004357849309890766,
+       "stable": true,
+       "min_damping": 0.0031148149397369007
+      },
+      "gain_x0.5": {
+       "max_real": -0.003910448165648173,
+       "stable": true,
+       "min_damping": 0.0031148116397302916
+      },
+      "delay_x3_zeta_0.002": {
+       "max_real": -0.0026213861577697815,
+       "stable": true,
+       "min_damping": 0.001245937432477711
+      }
+     },
+     "notch x1.2": {
+      "nominal": {
+       "max_real": 0.001805302511105505,
+       "stable": false,
+       "min_damping": -0.0033570923130610384
+      },
+      "gain_margin_x": 1.5,
+      "delay_margin_x": 1.5,
+      "zeta_0.002": {
+       "max_real": 0.0035820349068603242,
+       "stable": false,
+       "min_damping": -0.006660526970440672
+      },
+      "k0.85": {
+       "max_real": 0.0031462466457502815,
+       "stable": false,
+       "min_damping": -0.006489093731592087
+      },
+      "k1.15": {
+       "max_real": 0.0003720997284800433,
+       "stable": false,
+       "min_damping": -0.0006345962901463985
+      },
+      "gimbal_out": {
+       "max_real": 0.000580788841042245,
+       "stable": false,
+       "min_damping": -0.0010817503769282805
+      },
+      "gain_x0.5": {
+       "max_real": -0.0006380809880806222,
+       "stable": true,
+       "min_damping": 0.001190392846040159
+      },
+      "delay_x3_zeta_0.002": {
+       "max_real": 0.004186534989969761,
+       "stable": false,
+       "min_damping": -0.007800405962320031
+      }
+     }
+    },
+    "dyn3 X 40": {
+     "no notch": {
+      "nominal": {
+       "max_real": -0.00123677546335455,
+       "stable": true,
+       "min_damping": 0.0021837655737305312
+      },
+      "gain_margin_x": 1.5,
+      "delay_margin_x": 2,
+      "zeta_0.002": {
+       "max_real": 0.0005992992201990059,
+       "stable": false,
+       "min_damping": -0.0010582325376904287
+      },
+      "k0.85": {
+       "max_real": -0.002022409422738139,
+       "stable": true,
+       "min_damping": 0.0030780301664266223
+      },
+      "k1.15": {
+       "max_real": -0.0008120024214939812,
+       "stable": true,
+       "min_damping": 0.0013209308275014663
+      },
+      "gimbal_out": {
+       "max_real": -0.0018161894033430193,
+       "stable": true,
+       "min_damping": 0.003114840892891916
+      },
+      "gain_x0.5": {
+       "max_real": -0.002316259600585801,
+       "stable": true,
+       "min_damping": 0.0031148289404245334
+      },
+      "delay_x3_zeta_0.002": {
+       "max_real": 0.0045066193269639974,
+       "stable": false,
+       "min_damping": -0.00797241846220637
+      }
+     },
+     "notch": {
+      "nominal": {
+       "max_real": 0.0008212275586070112,
+       "stable": false,
+       "min_damping": -0.001530420413830696
+      },
+      "gain_margin_x": 1.5,
+      "delay_margin_x": 1.5,
+      "zeta_0.002": {
+       "max_real": 0.0026030786654202345,
+       "stable": false,
+       "min_damping": -0.004850169236799669
+      },
+      "k0.85": {
+       "max_real": 0.003845809875363561,
+       "stable": false,
+       "min_damping": -0.007948008702942724
+      },
+      "k1.15": {
+       "max_real": -0.0019386411357356845,
+       "stable": true,
+       "min_damping": 0.003202352732266697
+      },
+      "gimbal_out": {
+       "max_real": -0.0001235412583700194,
+       "stable": true,
+       "min_damping": 0.0002304886743533244
+      },
+      "gain_x0.5": {
+       "max_real": -0.0010844006444098494,
+       "stable": true,
+       "min_damping": 0.002025394671370167
+      },
+      "delay_x3_zeta_0.002": {
+       "max_real": 0.0030493965977277243,
+       "stable": false,
+       "min_damping": -0.005690644449436971
+      }
+     },
+     "notch x0.8": {
+      "nominal": {
+       "max_real": -0.005809758459110684,
+       "stable": true,
+       "min_damping": 0.003114851108408343
+      },
+      "gain_margin_x": 4,
+      "delay_margin_x": ">5",
+      "zeta_0.002": {
+       "max_real": -0.0026413951358587318,
+       "stable": true,
+       "min_damping": 0.0012459724467568942
+      },
+      "k0.85": {
+       "max_real": -0.0022313729232765183,
+       "stable": true,
+       "min_damping": 0.0030780276237923846
+      },
+      "k1.15": {
+       "max_real": -0.007065628553060345,
+       "stable": true,
+       "min_damping": 0.0032023534075436787
+      },
+      "gimbal_out": {
+       "max_real": -0.005078571586080346,
+       "stable": true,
+       "min_damping": 0.003114839626069667
+      },
+      "gain_x0.5": {
+       "max_real": -0.004376217186507587,
+       "stable": true,
+       "min_damping": 0.003114828114734528
+      },
+      "delay_x3_zeta_0.002": {
+       "max_real": -0.00264139464355459,
+       "stable": true,
+       "min_damping": 0.0012459640740572632
+      }
+     },
+     "notch x1.2": {
+      "nominal": {
+       "max_real": 0.004213286550496253,
+       "stable": false,
+       "min_damping": -0.007808200938658259
+      },
+      "gain_margin_x": 1.5,
+      "delay_margin_x": 1.5,
+      "zeta_0.002": {
+       "max_real": 0.005965305888084759,
+       "stable": false,
+       "min_damping": -0.011053872765489263
+      },
+      "k0.85": {
+       "max_real": 0.005971654923379168,
+       "stable": false,
+       "min_damping": -0.012242839277685187
+      },
+      "k1.15": {
+       "max_real": 0.002253905452047974,
+       "stable": false,
+       "min_damping": -0.003836714935603377
+      },
+      "gimbal_out": {
+       "max_real": 0.002409621791129451,
+       "stable": false,
+       "min_damping": -0.004476456969742482
+      },
+      "gain_x0.5": {
+       "max_real": 0.0005962940428873229,
+       "stable": false,
+       "min_damping": -0.0011104981869171442
+      },
+      "delay_x3_zeta_0.002": {
+       "max_real": 0.0068843469422097785,
+       "stable": false,
+       "min_damping": -0.012795079185448177
+      }
+     }
+    },
+    "aft backup X -80": {
+     "no notch": {
+      "nominal": {
+       "max_real": 0.010656286324783104,
+       "stable": false,
+       "min_damping": -0.0049736874560176985
+      },
+      "gain_margin_x": 1.5,
+      "delay_margin_x": 1.5,
+      "zeta_0.002": {
+       "max_real": 0.01731332528128482,
+       "stable": false,
+       "min_damping": -0.008078142930247043
+      },
+      "k0.85": {
+       "max_real": 0.013706008205119583,
+       "stable": false,
+       "min_damping": -0.0069858053144226375
+      },
+      "k1.15": {
+       "max_real": 0.007968651689758133,
+       "stable": false,
+       "min_damping": -0.003453600719072749
+      },
+      "gimbal_out": {
+       "max_real": 0.005234510526768821,
+       "stable": false,
+       "min_damping": -0.002447852233741554
+      },
+      "gain_x0.5": {
+       "max_real": -0.00021308464078161754,
+       "stable": true,
+       "min_damping": 9.988732570400051e-05
+      },
+      "delay_x3_zeta_0.002": {
+       "max_real": 0.018261662947793314,
+       "stable": false,
+       "min_damping": -0.010506015860683851
+      }
+     },
+     "notch": {
+      "nominal": {
+       "max_real": 0.006565289078681424,
+       "stable": false,
+       "min_damping": -0.003738137072885139
+      },
+      "gain_margin_x": 1.5,
+      "delay_margin_x": 1.5,
+      "zeta_0.002": {
+       "max_real": 0.013215031442254832,
+       "stable": false,
+       "min_damping": -0.0070171423127062165
+      },
+      "k0.85": {
+       "max_real": 0.007891796696441772,
+       "stable": false,
+       "min_damping": -0.011579370654466615
+      },
+      "k1.15": {
+       "max_real": 0.005013785918102365,
+       "stable": false,
+       "min_damping": -0.0021648217866427157
+      },
+      "gimbal_out": {
+       "max_real": 0.002145849318122006,
+       "stable": false,
+       "min_damping": -0.001507935007332111
+      },
+      "gain_x0.5": {
+       "max_real": -0.0004341226917503674,
+       "stable": true,
+       "min_damping": 0.0008101756302931338
+      },
+      "delay_x3_zeta_0.002": {
+       "max_real": 0.018111673296978492,
+       "stable": false,
+       "min_damping": -0.008507493320360968
+      }
+     },
+     "notch x0.8": {
+      "nominal": {
+       "max_real": 0.007670722109137513,
+       "stable": false,
+       "min_damping": -0.0035714514074217684
+      },
+      "gain_margin_x": 1.5,
+      "delay_margin_x": 1.5,
+      "zeta_0.002": {
+       "max_real": 0.014319630587021265,
+       "stable": false,
+       "min_damping": -0.006667035015644292
+      },
+      "k0.85": {
+       "max_real": 0.009435045401994455,
+       "stable": false,
+       "min_damping": -0.00479795839326295
+      },
+      "k1.15": {
+       "max_real": 0.005828796646441758,
+       "stable": false,
+       "min_damping": -0.002517536737040536
+      },
+      "gimbal_out": {
+       "max_real": 0.0029825198099342476,
+       "stable": false,
+       "min_damping": -0.0013908033187911553
+      },
+      "gain_x0.5": {
+       "max_real": -0.0017306843675156391,
+       "stable": true,
+       "min_damping": 0.000808312316400405
+      },
+      "delay_x3_zeta_0.002": {
+       "max_real": 0.01845492938361526,
+       "stable": false,
+       "min_damping": -0.008677996221409422
+      }
+     },
+     "notch x1.2": {
+      "nominal": {
+       "max_real": 0.006269063492487743,
+       "stable": false,
+       "min_damping": -0.011576233683173629
+      },
+      "gain_margin_x": 1.5,
+      "delay_margin_x": 1.5,
+      "zeta_0.002": {
+       "max_real": 0.011944243238124652,
+       "stable": false,
+       "min_damping": -0.014768553703055957
+      },
+      "k0.85": {
+       "max_real": 0.008119423316698019,
+       "stable": false,
+       "min_damping": -0.01654880251765459
+      },
+      "k1.15": {
+       "max_real": 0.004068229129913975,
+       "stable": false,
+       "min_damping": -0.0067609371961953385
+      },
+      "gimbal_out": {
+       "max_real": 0.004044989826909463,
+       "stable": false,
+       "min_damping": -0.007494185385763017
+      },
+      "gain_x0.5": {
+       "max_real": 0.0017517693957451452,
+       "stable": false,
+       "min_damping": -0.0032564576067361448
+      },
+      "delay_x3_zeta_0.002": {
+       "max_real": 0.01757007084647294,
+       "stable": false,
+       "min_damping": -0.017218185780943324
+      }
+     }
+    }
+   },
+   "histories": [
+    {
+     "profile": "down",
+     "t_ramp": 2.0,
+     "peak_elastic_m": 0.22932970429813496,
+     "residual_after_ramp_m": 0.21568507281243487
+    },
+    {
+     "profile": "down",
+     "t_ramp": 5.142461658945919,
+     "peak_elastic_m": 0.5267400889274971,
+     "residual_after_ramp_m": 0.44575196469995615
+    },
+    {
+     "profile": "down",
+     "t_ramp": 10.284923317891838,
+     "peak_elastic_m": 0.8446419258121638,
+     "residual_after_ramp_m": 0.6257852598183877
+    },
+    {
+     "profile": "down",
+     "t_ramp": 15.427384976837757,
+     "peak_elastic_m": 0.9999413157787788,
+     "residual_after_ramp_m": 0.5764746178992877
+    },
+    {
+     "profile": "down",
+     "t_ramp": 20.569846635783676,
+     "peak_elastic_m": 1.089684513141963,
+     "residual_after_ramp_m": 0.5689765964612143
+    },
+    {
+     "profile": "down",
+     "t_ramp": 30.0,
+     "peak_elastic_m": 1.1854448989068471,
+     "residual_after_ramp_m": 0.518281416540989
+    },
+    {
+     "profile": "up",
+     "t_ramp": 2.0,
+     "peak_elastic_m": 1.4134922682439444,
+     "residual_after_ramp_m": 1.012364850046081
+    },
+    {
+     "profile": "up",
+     "t_ramp": 5.142461658945919,
+     "peak_elastic_m": 1.324707874699404,
+     "residual_after_ramp_m": 0.8628642908105497
+    },
+    {
+     "profile": "up",
+     "t_ramp": 10.284923317891838,
+     "peak_elastic_m": 0.9781425791157634,
+     "residual_after_ramp_m": 0.6249741629896284
+    },
+    {
+     "profile": "up",
+     "t_ramp": 15.427384976837757,
+     "peak_elastic_m": 0.7490840638836747,
+     "residual_after_ramp_m": 0.5229644497542731
+    },
+    {
+     "profile": "up",
+     "t_ramp": 20.569846635783676,
+     "peak_elastic_m": 0.6127992975310045,
+     "residual_after_ramp_m": 0.47193684145870785
+    },
+    {
+     "profile": "up",
+     "t_ramp": 30.0,
+     "peak_elastic_m": 0.37750741431235907,
+     "residual_after_ramp_m": 0.37750741431235907
+    }
+   ],
+   "ring": [
+    {
+     "harmonic": 1,
+     "f_Hz": 0.06666666666666667,
+     "force_N": 2631.894506957162,
+     "peak_elastic_m": 0.004630102510554375,
+     "nearest_mode_sep": 0.458445487279981
+    },
+    {
+     "harmonic": 2,
+     "f_Hz": 0.13333333333333333,
+     "force_N": 526.3789013914324,
+     "peak_elastic_m": 0.0003002968368282654,
+     "nearest_mode_sep": 0.25906970584990463
+    }
+   ]
+  },
+  {
+   "left": 0.5,
+   "f_elastic_Hz": [
+    0.12720900681967598,
+    0.12905870543008974,
+    0.2098187914632703,
+    0.28308417937871194,
+    0.2873392199413041,
+    0.28776436888831897
+   ],
+   "f1_Hz": 0.12720900681967598,
+   "imu": {
+    "nav plate X 88.75": {
+     "no notch": {
+      "nominal": {
+       "max_real": -0.0029875630321769125,
+       "stable": true,
+       "min_damping": 0.003278338910570432
+      },
+      "gain_margin_x": 4,
+      "delay_margin_x": ">5",
+      "zeta_0.002": {
+       "max_real": -0.0005964063302874023,
+       "stable": true,
+       "min_damping": 0.0008125342477593109
+      },
+      "k0.85": {
+       "max_real": -0.00277604649245973,
+       "stable": true,
+       "min_damping": 0.003163710754959777
+      },
+      "k1.15": {
+       "max_real": -0.0032263318980077435,
+       "stable": true,
+       "min_damping": 0.003389100508704235
+      },
+      "gimbal_out": {
+       "max_real": -0.003261571538370353,
+       "stable": true,
+       "min_damping": 0.0032783338672594162
+      },
+      "gain_x0.5": {
+       "max_real": -0.0035213405969762995,
+       "stable": true,
+       "min_damping": 0.0032783288104565756
+      },
+      "delay_x3_zeta_0.002": {
+       "max_real": 0.0003502546714207605,
+       "stable": false,
+       "min_damping": -0.00047748690093119304
+      }
+     },
+     "notch": {
+      "nominal": {
+       "max_real": -0.0033672280932598303,
+       "stable": true,
+       "min_damping": 0.003278336321992933
+      },
+      "gain_margin_x": 6,
+      "delay_margin_x": ">5",
+      "zeta_0.002": {
+       "max_real": -0.0009700921941186991,
+       "stable": true,
+       "min_damping": 0.001311346095183358
+      },
+      "k0.85": {
+       "max_real": -0.0023440944471450308,
+       "stable": true,
+       "min_damping": 0.003163709551099131
+      },
+      "k1.15": {
+       "max_real": -0.0041648016497845,
+       "stable": true,
+       "min_damping": 0.003389096678667908
+      },
+      "gimbal_out": {
+       "max_real": -0.0035259799276824502,
+       "stable": true,
+       "min_damping": 0.0032783319485171778
+      },
+      "gain_x0.5": {
+       "max_real": -0.0036844949402341717,
+       "stable": true,
+       "min_damping": 0.003278327546632295
+      },
+      "delay_x3_zeta_0.002": {
+       "max_real": -0.0009213427751475489,
+       "stable": true,
+       "min_damping": 0.001260943663341654
+      }
+     },
+     "notch x0.8": {
+      "nominal": {
+       "max_real": -0.004632678240523276,
+       "stable": true,
+       "min_damping": 0.0032783371171128495
+      },
+      "gain_margin_x": 4,
+      "delay_margin_x": ">5",
+      "zeta_0.002": {
+       "max_real": -0.0022181374434523185,
+       "stable": true,
+       "min_damping": 0.0013113468765309142
+      },
+      "k0.85": {
+       "max_real": -0.0038610573497045164,
+       "stable": true,
+       "min_damping": 0.0031637099056765388
+      },
+      "k1.15": {
+       "max_real": -0.005043348264694492,
+       "stable": true,
+       "min_damping": 0.0033890978814436943
+      },
+      "gimbal_out": {
+       "max_real": -0.004470787395474116,
+       "stable": true,
+       "min_damping": 0.003278332541844579
+      },
+      "gain_x0.5": {
+       "max_real": -0.004311546371104612,
+       "stable": true,
+       "min_damping": 0.003278327940121164
+      },
+      "delay_x3_zeta_0.002": {
+       "max_real": -0.0019870788325008146,
+       "stable": true,
+       "min_damping": 0.0013113462975036108
+      }
+     },
+     "notch x1.2": {
+      "nominal": {
+       "max_real": -0.002441502403876014,
+       "stable": true,
+       "min_damping": 0.0032783353605157347
+      },
+      "gain_margin_x": 3,
+      "delay_margin_x": ">5",
+      "zeta_0.002": {
+       "max_real": -5.59008192069152e-05,
+       "stable": true,
+       "min_damping": 7.644707026582373e-05
+      },
+      "k0.85": {
+       "max_real": -0.0016015201124586383,
+       "stable": true,
+       "min_damping": 0.0024164405920785253
+      },
+      "k1.15": {
+       "max_real": -0.0032129480419977458,
+       "stable": true,
+       "min_damping": 0.003389095214685174
+      },
+      "gimbal_out": {
+       "max_real": -0.0028344753827748773,
+       "stable": true,
+       "min_damping": 0.003278331229260616
+      },
+      "gain_x0.5": {
+       "max_real": -0.0032253753836683843,
+       "stable": true,
+       "min_damping": 0.00327832706841348
+      },
+      "delay_x3_zeta_0.002": {
+       "max_real": 5.150459723640352e-05,
+       "stable": false,
+       "min_damping": -7.047960299043944e-05
+      }
+     }
+    },
+    "dyn3 X 40": {
+     "no notch": {
+      "nominal": {
+       "max_real": -0.0016491440885710376,
+       "stable": true,
+       "min_damping": 0.002233264784186525
+      },
+      "gain_margin_x": 2,
+      "delay_margin_x": 3,
+      "zeta_0.002": {
+       "max_real": 0.0007369567339212992,
+       "stable": false,
+       "min_damping": -0.0009979222573587247
+      },
+      "k0.85": {
+       "max_real": -0.001608824494307065,
+       "stable": true,
+       "min_damping": 0.0023632338989056866
+      },
+      "k1.15": {
+       "max_real": -0.0017838216972229093,
+       "stable": true,
+       "min_damping": 0.0022282542609593685
+      },
+      "gimbal_out": {
+       "max_real": -0.0022890638604094876,
+       "stable": true,
+       "min_damping": 0.0031027726155504923
+      },
+      "gain_x0.5": {
+       "max_real": -0.0028933850125999402,
+       "stable": true,
+       "min_damping": 0.0032783569509361636
+      },
+      "delay_x3_zeta_0.002": {
+       "max_real": 0.0029074190761664356,
+       "stable": false,
+       "min_damping": -0.00394311729343552
+      }
+     },
+     "notch": {
+      "nominal": {
+       "max_real": -0.002547217143036719,
+       "stable": true,
+       "min_damping": 0.0032783857585530285
+      },
+      "gain_margin_x": 3,
+      "delay_margin_x": ">5",
+      "zeta_0.002": {
+       "max_real": -0.00015436783736702455,
+       "stable": true,
+       "min_damping": 0.0002111082822578074
+      },
+      "k0.85": {
+       "max_real": -0.0006953821426943681,
+       "stable": true,
+       "min_damping": 0.0010492393157128053
+      },
+      "k1.15": {
+       "max_real": -0.004001796708952565,
+       "stable": true,
+       "min_damping": 0.003389145102302058
+      },
+      "gimbal_out": {
+       "max_real": -0.002909837520217,
+       "stable": true,
+       "min_damping": 0.0032783691298210386
+      },
+      "gain_x0.5": {
+       "max_real": -0.0032729692619619805,
+       "stable": true,
+       "min_damping": 0.003278352403227488
+      },
+      "delay_x3_zeta_0.002": {
+       "max_real": -3.296559256495135e-05,
+       "stable": true,
+       "min_damping": 4.5109384838623375e-05
+      }
+     },
+     "notch x0.8": {
+      "nominal": {
+       "max_real": -0.005485375271838053,
+       "stable": true,
+       "min_damping": 0.0032783886713273888
+      },
+      "gain_margin_x": 4,
+      "delay_margin_x": ">5",
+      "zeta_0.002": {
+       "max_real": -0.0026592089409928077,
+       "stable": true,
+       "min_damping": 0.0013113982654947135
+      },
+      "k0.85": {
+       "max_real": -0.004090304290172552,
+       "stable": true,
+       "min_damping": 0.003163772080042603
+      },
+      "k1.15": {
+       "max_real": -0.0060849970311532,
+       "stable": true,
+       "min_damping": 0.003389148156227455
+      },
+      "gimbal_out": {
+       "max_real": -0.005100628077849244,
+       "stable": true,
+       "min_damping": 0.00327837130337434
+      },
+      "gain_x0.5": {
+       "max_real": -0.004725114996897269,
+       "stable": true,
+       "min_damping": 0.0032783538447411437
+      },
+      "delay_x3_zeta_0.002": {
+       "max_real": -0.0025105109781019125,
+       "stable": true,
+       "min_damping": 0.0013113954489914212
+      }
+     },
+     "notch x1.2": {
+      "nominal": {
+       "max_real": -0.00043919536173613744,
+       "stable": true,
+       "min_damping": 0.0005999593923385119
+      },
+      "gain_margin_x": 1.5,
+      "delay_margin_x": ">5",
+      "zeta_0.002": {
+       "max_real": 0.0019286977282221285,
+       "stable": false,
+       "min_damping": -0.0026345390398629658
+      },
+      "k0.85": {
+       "max_real": 0.0009482625309166805,
+       "stable": false,
+       "min_damping": -0.0014274288996926781
+      },
+      "k1.15": {
+       "max_real": -0.0017758723826353656,
+       "stable": true,
+       "min_damping": 0.0022357189502178075
+      },
+      "gimbal_out": {
+       "max_real": -0.0013301334580654118,
+       "stable": true,
+       "min_damping": 0.001817893638856561
+      },
+      "gain_x0.5": {
+       "max_real": -0.0022207007562464395,
+       "stable": true,
+       "min_damping": 0.003036513961372908
+      },
+      "delay_x3_zeta_0.002": {
+       "max_real": 0.0021866605980032927,
+       "stable": false,
+       "min_damping": -0.0029912006559583678
+      }
+     }
+    },
+    "aft backup X -80": {
+     "no notch": {
+      "nominal": {
+       "max_real": 0.0066734867261989544,
+       "stable": false,
+       "min_damping": -0.003055789650807025
+      },
+      "gain_margin_x": 1.5,
+      "delay_margin_x": 1.5,
+      "zeta_0.002": {
+       "max_real": 0.01344894551792708,
+       "stable": false,
+       "min_damping": -0.006158089034299396
+      },
+      "k0.85": {
+       "max_real": 0.00941718657017046,
+       "stable": false,
+       "min_damping": -0.004710158336965959
+      },
+      "k1.15": {
+       "max_real": 0.004256264631120332,
+       "stable": false,
+       "min_damping": -0.0018078704876934822
+      },
+      "gimbal_out": {
+       "max_real": 0.002184141005586393,
+       "stable": false,
+       "min_damping": -0.0010009656095563335
+      },
+      "gain_x0.5": {
+       "max_real": -0.002182150347971711,
+       "stable": true,
+       "min_damping": 0.0010665931802075188
+      },
+      "delay_x3_zeta_0.002": {
+       "max_real": 0.013847009792925531,
+       "stable": false,
+       "min_damping": -0.007433209230556786
+      }
+     },
+     "notch": {
+      "nominal": {
+       "max_real": 0.001882389576901955,
+       "stable": false,
+       "min_damping": -0.0008600643276391647
+      },
+      "gain_margin_x": 1.5,
+      "delay_margin_x": 1.5,
+      "zeta_0.002": {
+       "max_real": 0.008654465651956211,
+       "stable": false,
+       "min_damping": -0.003954220505296615
+      },
+      "k0.85": {
+       "max_real": 0.00262522314125338,
+       "stable": false,
+       "min_damping": -0.0018372089613691675
+      },
+      "k1.15": {
+       "max_real": 0.0007846350119727341,
+       "stable": false,
+       "min_damping": -0.000332668801279868
+      },
+      "gimbal_out": {
+       "max_real": -0.0014319116484298733,
+       "stable": true,
+       "min_damping": 0.0006551427892336954
+      },
+      "gain_x0.5": {
+       "max_real": -0.0027713850208885837,
+       "stable": true,
+       "min_damping": 0.0021770151102937165
+      },
+      "delay_x3_zeta_0.002": {
+       "max_real": 0.013303215349115327,
+       "stable": false,
+       "min_damping": -0.006110968301530914
+      }
+     },
+     "notch x0.8": {
+      "nominal": {
+       "max_real": 0.0032658059762417507,
+       "stable": false,
+       "min_damping": -0.0014926381171336545
+      },
+      "gain_margin_x": 1.5,
+      "delay_margin_x": 1.5,
+      "zeta_0.002": {
+       "max_real": 0.0100346210429877,
+       "stable": false,
+       "min_damping": -0.004586285034182922
+      },
+      "k0.85": {
+       "max_real": 0.004547391143490398,
+       "stable": false,
+       "min_damping": -0.0022692666287158518
+      },
+      "k1.15": {
+       "max_real": 0.0018089217287961534,
+       "stable": false,
+       "min_damping": -0.0007671785044010815
+      },
+      "gimbal_out": {
+       "max_real": -0.00038594379385034627,
+       "stable": true,
+       "min_damping": 0.0001766248952393262
+      },
+      "gain_x0.5": {
+       "max_real": -0.0040485545656571,
+       "stable": true,
+       "min_damping": 0.0018552210470512342
+      },
+      "delay_x3_zeta_0.002": {
+       "max_real": 0.01389019867347041,
+       "stable": false,
+       "min_damping": -0.0063847928779287
+      }
+     },
+     "notch x1.2": {
+      "nominal": {
+       "max_real": 0.0018801999597992496,
+       "stable": false,
+       "min_damping": -0.002564436052444664
+      },
+      "gain_margin_x": 1.5,
+      "delay_margin_x": 1.5,
+      "zeta_0.002": {
+       "max_real": 0.007025421715970176,
+       "stable": false,
+       "min_damping": -0.005763468671400529
+      },
+      "k0.85": {
+       "max_real": 0.0037641754338860398,
+       "stable": false,
+       "min_damping": -0.0056488490669820025
+      },
+      "k1.15": {
+       "max_real": -6.23559317687386e-05,
+       "stable": true,
+       "min_damping": 7.844571291756482e-05
+      },
+      "gimbal_out": {
+       "max_real": 0.00044147719090663513,
+       "stable": false,
+       "min_damping": -0.0006026772673436039
+      },
+      "gain_x0.5": {
+       "max_real": -0.0010178277953010882,
+       "stable": true,
+       "min_damping": 0.0013907068121215833
+      },
+      "delay_x3_zeta_0.002": {
+       "max_real": 0.01238338267404221,
+       "stable": false,
+       "min_damping": -0.00649045965187723
+      }
+     }
+    }
+   },
+   "histories": [
+    {
+     "profile": "down",
+     "t_ramp": 2.0,
+     "peak_elastic_m": 0.19401599459311408,
+     "residual_after_ramp_m": 0.14935795141289662
+    },
+    {
+     "profile": "down",
+     "t_ramp": 3.930539295136316,
+     "peak_elastic_m": 0.35429400878980083,
+     "residual_after_ramp_m": 0.29861710349597076
+    },
+    {
+     "profile": "down",
+     "t_ramp": 7.861078590272632,
+     "peak_elastic_m": 0.548769006661656,
+     "residual_after_ramp_m": 0.43166228016705793
+    },
+    {
+     "profile": "down",
+     "t_ramp": 11.791617885408947,
+     "peak_elastic_m": 0.6481801795815761,
+     "residual_after_ramp_m": 0.41723662929385563
+    },
+    {
+     "profile": "down",
+     "t_ramp": 15.722157180545263,
+     "peak_elastic_m": 0.7089321184723903,
+     "residual_after_ramp_m": 0.41059072692337284
+    },
+    {
+     "profile": "down",
+     "t_ramp": 30.0,
+     "peak_elastic_m": 0.8089739832287259,
+     "residual_after_ramp_m": 0.36783996797914537
+    },
+    {
+     "profile": "up",
+     "t_ramp": 2.0,
+     "peak_elastic_m": 0.9311268379161697,
+     "residual_after_ramp_m": 0.6503664360980647
+    },
+    {
+     "profile": "up",
+     "t_ramp": 3.930539295136316,
+     "peak_elastic_m": 0.8665357835779753,
+     "residual_after_ramp_m": 0.5912972605167518
+    },
+    {
+     "profile": "up",
+     "t_ramp": 7.861078590272632,
+     "peak_elastic_m": 0.6441048673836717,
+     "residual_after_ramp_m": 0.40028953715908255
+    },
+    {
+     "profile": "up",
+     "t_ramp": 11.791617885408947,
+     "peak_elastic_m": 0.5116372283614248,
+     "residual_after_ramp_m": 0.31921087696442624
+    },
+    {
+     "profile": "up",
+     "t_ramp": 15.722157180545263,
+     "peak_elastic_m": 0.43268986313462443,
+     "residual_after_ramp_m": 0.2800835312311064
+    },
+    {
+     "profile": "up",
+     "t_ramp": 30.0,
+     "peak_elastic_m": 0.2015074551635116,
+     "residual_after_ramp_m": 0.17469246287364038
+    }
+   ],
+   "ring": [
+    {
+     "harmonic": 1,
+     "f_Hz": 0.06666666666666667,
+     "force_N": 2631.894506957162,
+     "peak_elastic_m": 0.002478394058020979,
+     "nearest_mode_sep": 0.9081351022951398
+    },
+    {
+     "harmonic": 2,
+     "f_Hz": 0.13333333333333333,
+     "force_N": 526.3789013914324,
+     "peak_elastic_m": 0.0012111910141679118,
+     "nearest_mode_sep": 0.032059709274327
+    }
+   ]
+  },
+  {
+   "left": 0.0,
+   "f_elastic_Hz": [
+    0.14998122175532452,
+    0.15340821291977372,
+    0.21602980659087032,
+    0.28317615573476457,
+    0.2874195018090588,
+    0.2878478696649378
+   ],
+   "f1_Hz": 0.14998122175532452,
+   "imu": {
+    "nav plate X 88.75": {
+     "no notch": {
+      "nominal": {
+       "max_real": -0.003882763958960228,
+       "stable": true,
+       "min_damping": 0.004384934280871769
+      },
+      "gain_margin_x": 6,
+      "delay_margin_x": ">5",
+      "zeta_0.002": {
+       "max_real": -0.0010620351564302813,
+       "stable": true,
+       "min_damping": 0.0012056273289433616
+      },
+      "k0.85": {
+       "max_real": -0.0035200242751249854,
+       "stable": true,
+       "min_damping": 0.00426596586319174
+      },
+      "k1.15": {
+       "max_real": -0.004232208771378221,
+       "stable": true,
+       "min_damping": 0.0044391046569743605
+      },
+      "gimbal_out": {
+       "max_real": -0.004101300755540202,
+       "stable": true,
+       "min_damping": 0.004384875190730598
+      },
+      "gain_x0.5": {
+       "max_real": -0.004312142087960237,
+       "stable": true,
+       "min_damping": 0.0043848170514113926
+      },
+      "delay_x3_zeta_0.002": {
+       "max_real": -0.0004833553667674545,
+       "stable": true,
+       "min_damping": 0.0005489616239351509
+      }
+     },
+     "notch": {
+      "nominal": {
+       "max_real": -0.00440025441697163,
+       "stable": true,
+       "min_damping": 0.00438484290619388
+      },
+      "gain_margin_x": 6,
+      "delay_margin_x": ">5",
+      "zeta_0.002": {
+       "max_real": -0.0015726723346217025,
+       "stable": true,
+       "min_damping": 0.001364318480029916
+      },
+      "k0.85": {
+       "max_real": -0.0036142074151025855,
+       "stable": true,
+       "min_damping": 0.004275270568646975
+      },
+      "k1.15": {
+       "max_real": -0.005011352730149812,
+       "stable": true,
+       "min_damping": 0.004451281376567793
+      },
+      "gimbal_out": {
+       "max_real": -0.004478288022893573,
+       "stable": true,
+       "min_damping": 0.00438480659823892
+      },
+      "gain_x0.5": {
+       "max_real": -0.00455621266532296,
+       "stable": true,
+       "min_damping": 0.004384771308392382
+      },
+      "delay_x3_zeta_0.002": {
+       "max_real": -0.0015539293544354627,
+       "stable": true,
+       "min_damping": 0.0017352154998061403
+      }
+     },
+     "notch x0.8": {
+      "nominal": {
+       "max_real": -0.005057230255626433,
+       "stable": true,
+       "min_damping": 0.004384871291955608
+      },
+      "gain_margin_x": 4,
+      "delay_margin_x": ">5",
+      "zeta_0.002": {
+       "max_real": -0.0022116954266425196,
+       "stable": true,
+       "min_damping": 0.0013606376691613262
+      },
+      "k0.85": {
+       "max_real": -0.004501800868854031,
+       "stable": true,
+       "min_damping": 0.004264478699415119
+      },
+      "k1.15": {
+       "max_real": -0.0054130392887939,
+       "stable": true,
+       "min_damping": 0.004451301516441885
+      },
+      "gimbal_out": {
+       "max_real": -0.0049692088168148685,
+       "stable": true,
+       "min_damping": 0.004384827660530485
+      },
+      "gain_x0.5": {
+       "max_real": -0.004882296995571786,
+       "stable": true,
+       "min_damping": 0.004384785197290446
+      },
+      "delay_x3_zeta_0.002": {
+       "max_real": -0.00202687594761522,
+       "stable": true,
+       "min_damping": 0.001754108413835013
+      }
+     },
+     "notch x1.2": {
+      "nominal": {
+       "max_real": -0.0038199569925430055,
+       "stable": true,
+       "min_damping": 0.004344574889174214
+      },
+      "gain_margin_x": 6,
+      "delay_margin_x": ">5",
+      "zeta_0.002": {
+       "max_real": -0.0010000442329048355,
+       "stable": true,
+       "min_damping": 0.0011373701213550482
+      },
+      "k0.85": {
+       "max_real": -0.003093698123411759,
+       "stable": true,
+       "min_damping": 0.003866262763843206
+      },
+      "k1.15": {
+       "max_real": -0.004463657220033701,
+       "stable": true,
+       "min_damping": 0.00445125721206968
+      },
+      "gimbal_out": {
+       "max_real": -0.004043737328400562,
+       "stable": true,
+       "min_damping": 0.004384781884668884
+      },
+      "gain_x0.5": {
+       "max_real": -0.004266968434010598,
+       "stable": true,
+       "min_damping": 0.004384755072671145
+      },
+      "delay_x3_zeta_0.002": {
+       "max_real": -0.0009812333294584308,
+       "stable": true,
+       "min_damping": 0.001116366380015713
+      }
+     }
+    },
+    "dyn3 X 40": {
+     "no notch": {
+      "nominal": {
+       "max_real": -0.0021427633851691663,
+       "stable": true,
+       "min_damping": 0.0024217998239396145
+      },
+      "gain_margin_x": 2,
+      "delay_margin_x": 4,
+      "zeta_0.002": {
+       "max_real": 0.0006716384822525005,
+       "stable": false,
+       "min_damping": -0.000759102861028297
+      },
+      "k0.85": {
+       "max_real": -0.001871060975626282,
+       "stable": true,
+       "min_damping": 0.0023203849390581776
+      },
+      "k1.15": {
+       "max_real": -0.0024473473510704252,
+       "stable": true,
+       "min_damping": 0.0025577589279023
+      },
+      "gimbal_out": {
+       "max_real": -0.002822225608348078,
+       "stable": true,
+       "min_damping": 0.003195017786358578
+      },
+      "gain_x0.5": {
+       "max_real": -0.003476445534995959,
+       "stable": true,
+       "min_damping": 0.003942097234227041
+      },
+      "delay_x3_zeta_0.002": {
+       "max_real": 0.0024502210707544603,
+       "stable": false,
+       "min_damping": -0.002773285123674375
+      }
+     },
+     "notch": {
+      "nominal": {
+       "max_real": -0.003749715175822614,
+       "stable": true,
+       "min_damping": 0.004264184100172281
+      },
+      "gain_margin_x": 6,
+      "delay_margin_x": ">5",
+      "zeta_0.002": {
+       "max_real": -0.0009209396241587377,
+       "stable": true,
+       "min_damping": 0.0010472491074418747
+      },
+      "k0.85": {
+       "max_real": -0.00217370606196219,
+       "stable": true,
+       "min_damping": 0.0027163781448454553
+      },
+      "k1.15": {
+       "max_real": -0.004924753661877418,
+       "stable": true,
+       "min_damping": 0.004451241950964353
+      },
+      "gimbal_out": {
+       "max_real": -0.00399034761834427,
+       "stable": true,
+       "min_damping": 0.004384779322803375
+      },
+      "gain_x0.5": {
+       "max_real": -0.004230892793204627,
+       "stable": true,
+       "min_damping": 0.004384753207204073
+      },
+      "delay_x3_zeta_0.002": {
+       "max_real": -0.0008573111502609698,
+       "stable": true,
+       "min_damping": 0.0009752743871556548
+      }
+     },
+     "notch x0.8": {
+      "nominal": {
+       "max_real": -0.005798557450573907,
+       "stable": true,
+       "min_damping": 0.004384827144236968
+      },
+      "gain_margin_x": 6,
+      "delay_margin_x": ">5",
+      "zeta_0.002": {
+       "max_real": -0.002735785759792473,
+       "stable": true,
+       "min_damping": 0.0017540036668393583
+      },
+      "k0.85": {
+       "max_real": -0.004828667485319252,
+       "stable": true,
+       "min_damping": 0.00430043965530405
+      },
+      "k1.15": {
+       "max_real": -0.006208969332600553,
+       "stable": true,
+       "min_damping": 0.0044512556160353125
+      },
+      "gimbal_out": {
+       "max_real": -0.005519078432456387,
+       "stable": true,
+       "min_damping": 0.004384794693804945
+      },
+      "gain_x0.5": {
+       "max_real": -0.005244862494475214,
+       "stable": true,
+       "min_damping": 0.004384763317505358
+      },
+      "delay_x3_zeta_0.002": {
+       "max_real": -0.002330677072373999,
+       "stable": true,
+       "min_damping": 0.0017540460900399447
+      }
+     },
+     "notch x1.2": {
+      "nominal": {
+       "max_real": -0.001968717952815823,
+       "stable": true,
+       "min_damping": 0.002237938691015375
+      },
+      "gain_margin_x": 2,
+      "delay_margin_x": ">5",
+      "zeta_0.002": {
+       "max_real": 0.0008371730892803991,
+       "stable": false,
+       "min_damping": -0.0009516180120723795
+      },
+      "k0.85": {
+       "max_real": -0.0006392431318529481,
+       "stable": true,
+       "min_damping": 0.0007978533935837311
+      },
+      "k1.15": {
+       "max_real": -0.0031878033678306023,
+       "stable": true,
+       "min_damping": 0.003348390331113385
+      },
+      "gimbal_out": {
+       "max_real": -0.0026538962337966654,
+       "stable": true,
+       "min_damping": 0.003017367564999731
+      },
+      "gain_x0.5": {
+       "max_real": -0.003339435642590016,
+       "stable": true,
+       "min_damping": 0.0037975037602628096
+      },
+      "delay_x3_zeta_0.002": {
+       "max_real": 0.0009058478091269334,
+       "stable": false,
+       "min_damping": -0.0010307864348431204
+      }
+     }
+    },
+    "aft backup X -80": {
+     "no notch": {
+      "nominal": {
+       "max_real": 0.0029098642623807958,
+       "stable": false,
+       "min_damping": -0.001243465687201842
+      },
+      "gain_margin_x": 1.5,
+      "delay_margin_x": 1.5,
+      "zeta_0.002": {
+       "max_real": 0.010135065500437801,
+       "stable": false,
+       "min_damping": -0.004330885441960177
+      },
+      "k0.85": {
+       "max_real": 0.005543947202951094,
+       "stable": false,
+       "min_damping": -0.0025848337763424898
+      },
+      "k1.15": {
+       "max_real": 0.0006112074207274554,
+       "stable": false,
+       "min_damping": -0.00024248258147341944
+      },
+      "gimbal_out": {
+       "max_real": -0.0008338436949220096,
+       "stable": true,
+       "min_damping": 0.0003565118038254864
+      },
+      "gain_x0.5": {
+       "max_real": -0.0022790411562587237,
+       "stable": true,
+       "min_damping": 0.0019631184727568795
+      },
+      "delay_x3_zeta_0.002": {
+       "max_real": 0.00943207589249856,
+       "stable": false,
+       "min_damping": -0.0072638371470044654
+      }
+     },
+     "notch": {
+      "nominal": {
+       "max_real": -0.0013185025116224172,
+       "stable": true,
+       "min_damping": 0.0005623656986392033
+      },
+      "gain_margin_x": 1.5,
+      "delay_margin_x": 1.5,
+      "zeta_0.002": {
+       "max_real": 0.005903103979108426,
+       "stable": false,
+       "min_damping": -0.0025177803389839705
+      },
+      "k0.85": {
+       "max_real": -4.8115841758775146e-05,
+       "stable": true,
+       "min_damping": 6.007743237678324e-05
+      },
+      "k1.15": {
+       "max_real": -0.002408453707577307,
+       "stable": true,
+       "min_damping": 0.0009539884316476203
+      },
+      "gimbal_out": {
+       "max_real": -0.003255081948873668,
+       "stable": true,
+       "min_damping": 0.001716786212317635
+      },
+      "gain_x0.5": {
+       "max_real": -0.0037388537431809737,
+       "stable": true,
+       "min_damping": 0.0028739794794817772
+      },
+      "delay_x3_zeta_0.002": {
+       "max_real": 0.009325985355749244,
+       "stable": false,
+       "min_damping": -0.003994624842752805
+      }
+     },
+     "notch x0.8": {
+      "nominal": {
+       "max_real": -2.1932549698067128e-05,
+       "stable": true,
+       "min_damping": 9.357265079130313e-06
+      },
+      "gain_margin_x": 1.5,
+      "delay_margin_x": 1.5,
+      "zeta_0.002": {
+       "max_real": 0.007196166556697803,
+       "stable": false,
+       "min_damping": -0.0030701358313560286
+      },
+      "k0.85": {
+       "max_real": 0.001284674374779169,
+       "stable": false,
+       "min_damping": -0.0005977778507147967
+      },
+      "k1.15": {
+       "max_real": -0.00145695280075131,
+       "stable": true,
+       "min_damping": 0.0005772509289967797
+      },
+      "gimbal_out": {
+       "max_real": -0.003042698971845781,
+       "stable": true,
+       "min_damping": 0.001299328407725089
+      },
+      "gain_x0.5": {
+       "max_real": -0.005794464922158321,
+       "stable": true,
+       "min_damping": 0.0025938440621853013
+      },
+      "delay_x3_zeta_0.002": {
+       "max_real": 0.009835211338864419,
+       "stable": false,
+       "min_damping": -0.004215173650289753
+      }
+     },
+     "notch x1.2": {
+      "nominal": {
+       "max_real": 0.0007550171409036188,
+       "stable": false,
+       "min_damping": -0.0008574686636457533
+      },
+      "gain_margin_x": 1.5,
+      "delay_margin_x": 1.5,
+      "zeta_0.002": {
+       "max_real": 0.0043498494234123775,
+       "stable": false,
+       "min_damping": -0.004018505410485533
+      },
+      "k0.85": {
+       "max_real": 0.002860772772787429,
+       "stable": false,
+       "min_damping": -0.0035629099537121058
+      },
+      "k1.15": {
+       "max_real": -0.0012749070523114248,
+       "stable": true,
+       "min_damping": 0.0013386754111891213
+      },
+      "gimbal_out": {
+       "max_real": -0.0005912454336374218,
+       "stable": true,
+       "min_damping": 0.000671768484536194
+      },
+      "gain_x0.5": {
+       "max_real": -0.0019509519891751995,
+       "stable": true,
+       "min_damping": 0.002217601652594146
+      },
+      "delay_x3_zeta_0.002": {
+       "max_real": 0.008454596774845058,
+       "stable": false,
+       "min_damping": -0.004291637439894635
+      }
+     }
+    }
+   },
+   "histories": [
+    {
+     "profile": "down",
+     "t_ramp": 2.0,
+     "peak_elastic_m": 0.1989480322744209,
+     "residual_after_ramp_m": 0.16067679067141363
+    },
+    {
+     "profile": "down",
+     "t_ramp": 3.333750679906362,
+     "peak_elastic_m": 0.3238752320280903,
+     "residual_after_ramp_m": 0.26221666431882484
+    },
+    {
+     "profile": "down",
+     "t_ramp": 6.667501359812724,
+     "peak_elastic_m": 0.48731144826543105,
+     "residual_after_ramp_m": 0.34797792639550534
+    },
+    {
+     "profile": "down",
+     "t_ramp": 10.001252039719086,
+     "peak_elastic_m": 0.573468721489183,
+     "residual_after_ramp_m": 0.32020729207195486
+    },
+    {
+     "profile": "down",
+     "t_ramp": 13.335002719625448,
+     "peak_elastic_m": 0.6263460705869366,
+     "residual_after_ramp_m": 0.330134665260006
+    },
+    {
+     "profile": "down",
+     "t_ramp": 30.0,
+     "peak_elastic_m": 0.7284593478080958,
+     "residual_after_ramp_m": 0.2927695922135749
+    },
+    {
+     "profile": "up",
+     "t_ramp": 2.0,
+     "peak_elastic_m": 0.801027867542198,
+     "residual_after_ramp_m": 0.5451148764976892
+    },
+    {
+     "profile": "up",
+     "t_ramp": 3.333750679906362,
+     "peak_elastic_m": 0.7485724391634438,
+     "residual_after_ramp_m": 0.49193115697957635
+    },
+    {
+     "profile": "up",
+     "t_ramp": 6.667501359812724,
+     "peak_elastic_m": 0.5559138599885267,
+     "residual_after_ramp_m": 0.3351721463682948
+    },
+    {
+     "profile": "up",
+     "t_ramp": 10.001252039719086,
+     "peak_elastic_m": 0.45987880237948753,
+     "residual_after_ramp_m": 0.278331665738072
+    },
+    {
+     "profile": "up",
+     "t_ramp": 13.335002719625448,
+     "peak_elastic_m": 0.3983945459143482,
+     "residual_after_ramp_m": 0.2529720916832265
+    },
+    {
+     "profile": "up",
+     "t_ramp": 30.0,
+     "peak_elastic_m": 0.19075271328828428,
+     "residual_after_ramp_m": 0.18616395917920037
+    }
+   ],
+   "ring": [
+    {
+     "harmonic": 1,
+     "f_Hz": 0.06666666666666667,
+     "force_N": 2631.894506957162,
+     "peak_elastic_m": 0.0022241151282749914,
+     "nearest_mode_sep": 1.2497183263298677
+    },
+    {
+     "harmonic": 2,
+     "f_Hz": 0.13333333333333333,
+     "force_N": 526.3789013914324,
+     "peak_elastic_m": 0.003401350926095464,
+     "nearest_mode_sep": 0.12485916316493384
+    }
+   ]
+  }
+ ]
+}
