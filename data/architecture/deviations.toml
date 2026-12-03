@@ -35,22 +35,6 @@ detail = "At the WSI-1.0 inventory one He-3 vessel empties within a burn; WSI-1.
 owner = "WSI: crossfeed is in the architecture equipment set"
 
 [[deviation]]
-id = "DEV-04"
-check = "fuel_loads.check"
-match = "Fuel_Tank_"
-kind = "OPEN"
-detail = "The production skirt struts (aft fixity of each vessel) were sized for the 4.4 kt ship; at the WSI-1.0 vessel masses their 1.5 g margin is negative (-0.11 to -0.40). In WSI-1.0 the PSA-sized thrust deck (Al-Li, deck:15-*) carries the vessels; the skirt struts are a local seat detail that still needs re-sizing to the WSI vessel masses."
-owner = "PSA / WSI: re-size the vessel seat struts to the T-A masses (remaining problem WSI-P18)"
-
-[[deviation]]
-id = "DEV-05"
-check = "fuel_loads.check"
-match = "forward link slide"
-kind = "OPEN"
-detail = "The longer WSI-1.0 vessels contract 0.315 m when chilled; the production forward V-link slide is 0.20 m. Needs a longer slide on the forward guide (PSA guide:20-*): cold contraction 0.315 m plus the guide plane's 0.20 m dishing under thrust (PSA BROW_DISPLACEMENT_P3), so >= 0.55 m; WSI selects a 0.60 m stroke (PROTOTYPE) rather than +6.4 to +12.9 t of PSA guide depth."
-owner = "WSI: forward guide slide travel (remaining problem WSI-P18)"
-
-[[deviation]]
 id = "DEV-09"
 check = "fuel_storage.check"
 match = "helium_3: capacity short"
@@ -62,16 +46,16 @@ owner = "WSI: He-3 storage density, reference EOS check (remaining problem WSI-P
 id = "DEV-06"
 check = "mass_model.check"
 match = "helium-3 cannot be loaded with zero lateral moment"
-kind = "OPEN"
-detail = "The production balance model cannot zero the lateral moment of the WSI-1.0 He-3 load over the T-A vessel azimuths (538 t m, about 39 mm of lateral CG at departure). PSA's CG reconciliation of the WSI-1.0 bodies is within 8-26 mm; trim by load order or RCS. Not a structural failure."
-owner = "WSI: loading order / trim (remaining problem WSI-P19)"
+kind = "INTERFACE_REQUIREMENT"
+detail = "The production balance model cannot zero the lateral moment of the WSI-1.0 He-3 load over the T-A vessel azimuths (538 t m). With hydrogen (DEV-07) the lateral CG is at most 0.072 m (bound; RSS 0.051 m) at departure; through the balanced burn the worst is 0.050 m, which the Vertex cluster trims with 1.9 % differential thrust at 2.6 m nozzle offset against a 5 % control limit (work/.../wsi/p18_p19.py, PROTOTYPE limit). Disposition (WSI-P19): a flight-control interface requirement, drive trim backed by RCS, reduced by load order and deuterium trim. The per-species balance check is kept, not relaxed. Not a structural failure."
+owner = "WSI / GNC: lateral-CG trim requirement on the drive (remaining problem WSI-P19)"
 
 [[deviation]]
 id = "DEV-07"
 check = "mass_model.check"
 match = "hydrogen cannot be loaded with zero lateral moment"
-kind = "OPEN"
-detail = "As DEV-06 for hydrogen (459 t m, about 33 mm)."
+kind = "INTERFACE_REQUIREMENT"
+detail = "As DEV-06 for hydrogen (459 t m); the combined lateral CG and its trim requirement are in DEV-06."
 owner = "WSI: as DEV-06"
 
 [[deviation]]
@@ -90,12 +74,3 @@ kind = "CANON_ENVELOPE"
 detail = "Length reconciliation (brief section 4). The WSI-1.0 341.93 m is the body, nozzle exit to shield face (ship.length, value_scope BODY_AFT_TO_SHIELD_FACE). The overall hardware adds the 12 m dust Lance forward and the Vertex cluster's 19.73 m aft overhang (engine backs at X -190.70), 373.7 m, which is 13.7 m outside the Drive WORKING 220-360 m envelope. Before WSI the same sum was 321.2 m; the T-A farm stretch (+52.43 m) alone moves it out. Drive unchanged; the owner decides between raising the envelope, shortening the farm (fewer or fatter vessels) or a shorter cluster overhang."
 owner = "Owner 2026-12-03: 341.93 m body and ~373.7 m overall hardware accepted as working fictional prototype dimensions; the ship is not shortened to the historical allocation. Deviation kept until an explicit canon reconciliation (Drive unchanged)."
 
-
-[[deviation]]
-id = "DEV-11"
-check = "inspect.shield_shadow"
-match = "WSI outboard structure beyond the shield shadow"
-kind = "GEOMETRY_ENVELOPE"
-limit_m = 38.0
-detail = "Built-geometry finding of the production promotion (inspect, whole vehicle). The PSA TD-F bypass collar runs outside the habitat ring sweep; its outer chords (r 37.10-37.76 m), the T-A farm thrust deck and forward guide frame tips (37.15-37.37 m) and the Ti node fittings (37.96 m) pass the shield shadow radius of 37.0 m (forward_shield.diameter 90 m / 2 less the 8 m radiator_shadow_margin), up to 0.96 m into the unshadowed dust stream. The radiator blades respect the same 37.0 m (WSI r_max_m). PSA sized the collar for loads only; the dust-exposure consequence (erosion of the chord caps and fittings) is not yet assessed. Geometry unchanged; the check accepts nothing beyond limit_m."
-owner = "PSA (pull the collar outer chord inside r 37.0 m, or shield the chord caps); WSI remaining problem WSI-P22"

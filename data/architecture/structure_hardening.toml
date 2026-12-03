@@ -70,6 +70,30 @@ portal = { tube_r = 0.22, t = 0.020, mat = "ALLI2195" }
 reason = "WSI-P27/CL-10: deck 16 members through the service docking port"
 problem = "WSI-P27"
 
+# WSI-P17: the aft root boom of each blade is its axial datum; its load entered the paired longerons through a clamp 1.87 m from the
+# nearest PSA frame. A station frame at the datum station takes the couple (work/.../wsi/p17_roots.py: 3 x 2.7 MN radial at 120 deg,
+# ring moment 2.6 MN m, Al-Li tube r 0.40 x 15 mm, 3.2 t). The forward root and the stays slide axially and keep their Ti clamps.
+[[station_frame]]
+id = "SH-08"
+x = [-79.332]
+r = 5.0
+tube_r = 0.40
+t = 0.015
+mat = "ALLI2195"
+reason = "WSI-P17: radiator datum load entering the longerons between frames"
+problem = "WSI-P17"
+
+# WSI-P22 / DEV-11: the TD-F bypass collar, farm deck and guide frame tips reached r 37.10-37.96 m, past the shield shadow (r 37.0 m).
+# Every node at r >= 34.9 m moves 1.05 m inward: both collar chords move together, so the 2 m truss depth and the member sections stay
+# (PSA re-verifies; the shorter radial members are a small mass credit, not taken). The inner chord stays outside the ring service
+# clearance (r 31.5 + 1.5 = 33.0 m) by its tube radius margin; the inspection's rotor sweep checks it.
+[[radial_shift]]
+id = "SH-07"
+r_from = 34.9
+dr = -1.05
+reason = "WSI-P22/DEV-11: collar, farm deck and guide tips outside the shield shadow"
+problem = "WSI-P22"
+
 # Applied last (after the portals). Members may not cross the crew trunk (the spine bore, r <= 0.85 m, x 67.63-108.48 m): members that reached the axis land on the spine
 # wall (r 0.95 m) and every joint on the axis inside the trunk span becomes an annular Ti collar on the spine (inner radius 0.96 m).
 [[keepout]]
@@ -88,3 +112,5 @@ problem = "WSI-P27"
 [fitting_limit]
 band_x = [67.73, 79.50]
 r_max = 25.0
+# WSI-P22: a node fitting's outer face stays inside the shield shadow (37.0 m) less 0.1 m.
+outer_r = 36.9

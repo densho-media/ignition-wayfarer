@@ -268,6 +268,10 @@ short-duration thermal storage; propellant management; equipment protection; cre
 WSI-1.0 is the production configuration (docs/MODEL.md "Ship architecture WSI-1.0"). Each item is a real gap, declared in
 `data/architecture/deviations.toml` where a production check reports it; none is silently accepted. Squash and deployment wait for the owner.
 
+- [ ] **WSI-1.1 mass convergence (hardening rows, not adopted).** The hardening adds 279 t dry (PSA R1 +74.5, R3 +110, members 26.8,
+      sleeves 22.6, S0 33.1, shelter bulkheads 6.4, hub services 4.0, skirts 1.8): coupled departure 14,908 t (+7.4 %), 0.149 g, first burn
+      33.6 days. Not adopted: the extra 645 t propellant does not fit the T-A vessels (H2 -6.6 %, D2 -0.6 %). WSI-1.1 stretches the vessels,
+      re-closes PSA at the higher load and then adopts it (`wsi_1_0.json` ledger.hardening_mass). PSA R4 and the SC-06R bypass are not included.
 - [ ] **WSI-P20 Overall length envelope (DEV-10).** Owner 2026-12-03: the 341.93 m body and ~373.7 m overall hardware (12 m Lance,
       19.73 m Vertex overhang) are accepted working prototype dimensions; do not shorten the ship. The deviation from the Drive WORKING
       220-360 m envelope stays until an explicit canon reconciliation.
@@ -277,12 +281,15 @@ WSI-1.0 is the production configuration (docs/MODEL.md "Ship architecture WSI-1.
       envelopes, crew tolerance and whole-ship coupling; no proportional enlargement assumed.
 - [ ] **WSI-P09 He-3 storage density (DEV-09).** The T-A He-3 vessels are sized at the he3.py bounded 58.748 kg/m3; the owner-screen
       58.61 kg/m3 leaves them 0.24 % short. A reference He-3 EOS check decides; a 0.2 m vessel stretch closes it if 58.61 stands.
-- [ ] **WSI-P18 Vessel seats and forward slide (DEV-04, DEV-05).** Re-size the skirt struts to the T-A vessel masses (margins -0.11 to
-      -0.40 at 1.5 g) and lengthen the forward V-link slide to a 0.60 m stroke (cold contraction 0.315 m + 0.20 m guide-plane dishing, PSA P3 note).
-- [ ] **WSI-P19 Species lateral balance (DEV-06, DEV-07).** He-3 and H2 cannot load with zero lateral moment on the T-A azimuths
-      (538 and 459 t m); re-assign vessels or trim with deuterium.
-- [ ] **WSI-P17 Radiator root interface.** Root booms and stays land between the PSA frames (4 m pitch); Ti clamp fittings on the paired
-      longerons carry them. PSA to confirm the local longeron bending or add frames at the stations.
+- [ ] **WSI-P18 Vessel seats (PSA re-check).** Skirt struts re-sized to r 0.135 m (worst 1.5 g buckling margin +0.10, +1.8 t, +3.6 W
+      conduction) and the forward V-link slide to a 0.60 m stroke (contraction 0.315 m + 0.20 m guide dishing); DEV-04/05 closed. PSA re-checks
+      the deck seats with the new strut section; the margins hold only at today's vessel masses (see WSI-1.1 mass convergence).
+- [ ] **WSI-P19 Lateral CG trim (DEV-06/07, interface requirement).** He-3 and H2 cannot load with zero lateral moment (538 and
+      459 t m): lateral CG <= 0.072 m at departure, worst 0.050 m in the balanced burn, trimmed by 1.9 % differential thrust (5 % limit,
+      PROTOTYPE) backed by RCS. A requirement on the propulsion initiative (PROP-WSI) and GNC; the per-species check is kept.
+- [ ] **WSI-P17 Radiator datum frame (PSA re-check).** The aft root (axial datum) of each blade lands on a new Al-Li station frame
+      at x -79.33 (SH-08, r 0.40 x 15 mm, 3.2 t, ring moment 2.6 MN m from a 5.1 MN m couple per blade, `wsi/p17_roots.py`); the forward root
+      and the stays slide and keep their Ti clamps. PSA re-verifies the frame and the clamp bending in its model.
 - [ ] **WSI-P21b H6a section S0 view (WSI-P21 done).** The aft 21.65 m HOT sheet is fed as section S0 from the aft manifold (valves,
       bellows, branches, 14 manifolds per blade, 33.1 t) and credited at the ISSA 20 % margin; the credit is conditional on the sheet's
       view to the drive bay (WSI-P21b). Without S0 the owner-approved reactive reserve is 76.34 MW.
@@ -297,9 +304,9 @@ WSI-1.0 is the production configuration (docs/MODEL.md "Ship architecture WSI-1.
       of a full rail pair at any station (X -55 and X +1 catastrophic today); owner 2026-12-03: pair-loss bypass at X -55 and X +1, six paired rails kept; PSA sizes it (mass OPEN). R4 distributed
       spine/deck transfer at X 106-110 unsized (junction crew passage).
 - [ ] **WSI-P08 / P10 GNC.** IMU: 2-of-3 cluster on the nav plate at WSI x 88.75 (PSA R5: notch at 0.8 f1, 0.6 s loop budget; no aft backup). Ring 2x spin within 3 % of f1 at half tanks: ring balance tolerance or mid-burn spin change (PSA R6). C-01: fault shutdown ~2 s, startup ~30 s (PSA R8). Closed-loop TVC and the ring-spin crossing on flight hardware (bounded, not closed).
-- [ ] **WSI-P22 Collar outside the shield shadow (DEV-11).** The PSA bypass collar chords, farm deck and guide tips and node fittings
-      reach r 37.10-37.96 m, past the 37.0 m shadow radius (shield 45 m less the 8 m margin). PSA pulls the outer chord inside 37.0 m or
-      shields the chord caps; dust erosion not assessed.
+- [ ] **WSI-P22 Collar inside the shield shadow (PSA re-check).** Every collar, farm-deck and guide node at r >= 34.9 m moved 1.05 m
+      inward (SH-07; 2 m truss depth kept) and node fittings capped at r 36.9 m: outermost structure r 36.71 m, DEV-11 closed, rotor sweep
+      clear. Geometric shadow only: dust and radiation protection of the collar are not validated. PSA re-verifies the shorter radial members.
 - [ ] **WSI-P23 Casing penetrations (CL-01, CL-02, CL-11; designed).** Every member and thermal line crossing the 150 mm casing has a
       Ti sleeve with a 30 mm sliding gap and boot (`casing_penetrations.toml`), and the NaK mains run inboard at r 5.62 m. Open: the casing
       stays a closed proxy (cut-outs, seals and boot materials not modelled; sleeve mass is a first-order ledger row).

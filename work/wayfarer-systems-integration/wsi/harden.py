@@ -103,25 +103,19 @@ def mass(C):
                                before=b, departure_t=dep, dry_t=dry, propellant_loaded_t=prop, end_of_mission_t=end,
                                acceleration_g=dict(departure=thrust/(dep*1e3*g0), end=thrust/(end*1e3*g0)), thrust_N=thrust,
                                status='first-order coupled update (WSI hardening 2026-12-03); PSA R4 and SC-06R bypass mass OPEN, not included')
-    # the hardened ledger is the authoritative one (brief section 17): rows added, propellant and tankage re-solved, burns recomputed
-    keep = [r for r in L['rows'] if r.get('owner') != 'WSI hardening 2026-12-03']
-    add = [dict(item=f'HARDENING: {r[0]}', t=r[1], owner='WSI hardening 2026-12-03', cat=r[2], source=r[3]) for r in rows]
-    add += [dict(item='HARDENING: propellant re-solved for the added dry mass', t=f_prop*d_dry, owner='WSI hardening 2026-12-03', cat='PROPELLANT',
-                 source=FACTOR_NOTE),
-            dict(item='HARDENING: tankage re-solved for the added propellant', t=f_tank*d_dry, owner='WSI hardening 2026-12-03', cat='TANKAGE',
-                 source=FACTOR_NOTE)]
-    L['rows'] = keep+add; L['rows_total_t'] = L['ledger_total_t'] = sum(r['t'] for r in L['rows'])
-    L['departure_t'] = b['departure_t']+sum(r['t'] for r in add)
-    R = (b['departure_t']/b['end_of_mission_t'])**0.25
-    L['end_of_mission_t'] = L['departure_t']/R**4; L['tankage_t'] = b['tankage_t']+f_tank*d_dry
-    L['propellant_loaded_t'] = b['propellant_loaded_t']+f_prop*d_dry
-    L['propellant_usable_t'] = b['propellant_usable_t']*L['propellant_loaded_t']/b['propellant_loaded_t']
-    L['dry_t'] = L['departure_t']-L['propellant_loaded_t']
-    ms = [L['departure_t']/R**i for i in range(5)]
-    L['burns'] = [dict(bb, m_start_t=ms[i], m_end_t=ms[i+1], a_start_g=thrust/(ms[i]*1e3*g0), a_end_g=thrust/(ms[i+1]*1e3*g0),
-                       days=bb['days']*ms[i]/b['burns'][i]['m_start_t']) for i, bb in enumerate(b['burns'])]
-    L['acceleration_g'] = dict(departure=thrust/(L['departure_t']*1e3*g0), end=thrust/(L['end_of_mission_t']*1e3*g0))
-    L['check'] = f"ledger total {L['ledger_total_t']:,.1f} t vs coupled departure {L['departure_t']:,.1f} t (hardened)"
+    # Not adopted into the flown ledger: the re-solved propellant (+f_prop x dry) does not fit the T-A vessels (hydrogen short ~6.6 %,
+    # deuterium ~0.6 %: test_mass_model), so adoption needs the WSI-1.1 convergence loop (vessel stretch, farm length, PSA re-closure at the
+    # higher mass). The authoritative ledger stays the owner-accepted 13,886 t reference; this block is the convergence input.
+    for k, v in b.items():
+        L[k] = v
+    L['rows'] = [r for r in L['rows'] if r.get('owner') != 'WSI hardening 2026-12-03']
+    L['hardening_mass']['adopted'] = False
+    L['hardening_mass']['consequences'] = [
+        'propellant +%.0f t and tankage +%.0f t: the T-A vessels lack the volume (hydrogen and deuterium short); WSI-1.1 stretches them' % (f_prop*d_dry, f_tank*d_dry),
+        'departure +%.0f t (+%.1f %%): PSA re-closes the structure at the higher 1.5 g design load (lambda, f1, margins)' % (dep-b['departure_t'], 100*(dep/b['departure_t']-1)),
+        'first burn %.1f days at 21.8 MN (was %.1f)' % (b['burns'][0]['days']*dep/b['departure_t'], b['burns'][0]['days'])]
+    L['hardening_mass']['status'] = ('CALCULATED, NOT ADOPTED: first-order coupled consequence of the hardening rows; the flown ledger stays the '
+                                     'owner-accepted 13,886 t reference until the WSI-1.1 convergence (vessel volume, PSA re-closure)')
     C['provenance']['hardening'].setdefault('steps', {})['mass'] = f'hardening rows +{d_dry:.1f} t dry, departure {dep:,.0f} t'
     print(json.dumps(L['hardening_mass'], indent=1, default=float)[:1500])
 

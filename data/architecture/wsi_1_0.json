@@ -28,10 +28,64 @@
     },
     "equipment.RAD-HOT-MAN-30.mass_t": 5.9597361978198515,
     "equipment.RAD-HOT-MAN-150.mass_t": 5.9597361978198515,
-    "equipment.RAD-HOT-MAN-270.mass_t": 5.9597361978198515
+    "equipment.RAD-HOT-MAN-270.mass_t": 5.9597361978198515,
+    "ledger": {
+     "departure_t": 13886.348883525703,
+     "dry_t": 4936.890671045565,
+     "end_of_mission_t": 5112.349429024029,
+     "propellant_loaded_t": 8949.458212480138,
+     "propellant_usable_t": 8773.999454501674,
+     "tankage_t": 1226.0999181752509,
+     "acceleration_g": {
+      "departure": 0.15986923695297342,
+      "end": 0.43424261797688524
+     },
+     "burns": [
+      {
+       "burn": 1,
+       "m_start_t": 13886.348883525703,
+       "m_end_t": 10816.734920149922,
+       "a_start_g": 0.15986923695297342,
+       "a_end_g": 0.20523753391945548,
+       "days": 31.334596673106812
+      },
+      {
+       "burn": 2,
+       "m_start_t": 10816.734920149922,
+       "m_end_t": 8425.667201232262,
+       "a_start_g": 0.20523753391945548,
+       "a_end_g": 0.2634806178610225,
+       "days": 24.408001619843546
+      },
+      {
+       "burn": 3,
+       "m_start_t": 8425.667201232262,
+       "m_end_t": 6563.151293804391,
+       "a_start_g": 0.2634806178610225,
+       "a_end_g": 0.3382521445403379,
+       "days": 19.012548630810794
+      },
+      {
+       "burn": 4,
+       "m_start_t": 6563.151293804391,
+       "m_end_t": 5112.34942902403,
+       "a_start_g": 0.3382521445403379,
+       "a_end_g": 0.4342426179768851,
+       "days": 14.809774723427862
+      }
+     ],
+     "rows_total_t": 13886.382754777671,
+     "ledger_total_t": 13886.382754777671
+    },
+    "thermal_ledger.cryo": {
+     "cryo_input_W": 1275609.7425208916,
+     "cryo_reject_W": 1285974.1390327585
+    }
    },
    "steps": {
-    "p21": "aft HOT sheet S0 connected and credited"
+    "p21": "aft HOT sheet S0 connected and credited",
+    "mass": "hardening rows +279.2 t dry, departure 14,908 t",
+    "ledgers": "skirt conduction +3.65 W, cryo input x1.00028; electrical loads unchanged"
    }
   }
  },
@@ -4619,11 +4673,136 @@
     "verdict": "replaced: the 150 t line leaves the ledger, PSA total enters"
    }
   ],
-  "rows_total_t": 13886.382754777671
+  "rows_total_t": 13886.382754777671,
+  "hardening_rows": [
+   {
+    "item": "PSA R1 robust target (P4_WSI10_robust 1,412.1 t vs FE 1,337.6 t)",
+    "t": 74.5,
+    "cat": "STRUCTURE",
+    "source": "PSA Phase IV c089494"
+   },
+   {
+    "item": "PSA R3 explicit fittings (lower bound of +110-147 t)",
+    "t": 110.0,
+    "cat": "STRUCTURE",
+    "source": "PSA Phase IV c089494"
+   },
+   {
+    "item": "Hardening members SH-01..08 (frames, rings, portal cages)",
+    "t": 26.805,
+    "cat": "STRUCTURE",
+    "source": "structure_hardening.toml; removed lengths not credited"
+   },
+   {
+    "item": "Storm-shelter end bulkheads, deck-15 shear path (SH-03)",
+    "t": 6.4,
+    "cat": "STRUCTURE",
+    "source": "WSI hardening first-order"
+   },
+   {
+    "item": "Casing penetration sleeves (WSI-P23)",
+    "t": 22.608,
+    "cat": "STRUCTURE",
+    "source": "casing_penetrations.toml"
+   },
+   {
+    "item": "Hub services: risers, manifolds, trays, ECLSS bundles (WSI-P25)",
+    "t": 3.952,
+    "cat": "SERVICES",
+    "source": "hub_services.toml, first-order kg/m"
+   },
+   {
+    "item": "H6a section S0 on the aft HOT sheet (WSI-P21)",
+    "t": 33.121,
+    "cat": "THERMAL",
+    "source": "p21_aft_section.py"
+   },
+   {
+    "item": "Skirt struts re-sized to r 0.135 m (WSI-P18)",
+    "t": 1.807,
+    "cat": "TANKAGE",
+    "source": "p18_p19.py"
+   }
+  ],
+  "hardening_mass": {
+   "dry_change_t": 279.1924960637799,
+   "factor_departure": 3.657912590793045,
+   "factor_propellant": 2.311228339820043,
+   "factor_tankage": 0.34668425097300615,
+   "note": "coupled departure = dry change x (1 + propellant + tankage) from mass_model.coupled_mission (rocket equation, 4 burns)",
+   "before": {
+    "departure_t": 13886.348883525703,
+    "dry_t": 4936.890671045565,
+    "end_of_mission_t": 5112.349429024029,
+    "propellant_loaded_t": 8949.458212480138,
+    "propellant_usable_t": 8773.999454501674,
+    "tankage_t": 1226.0999181752509,
+    "acceleration_g": {
+     "departure": 0.15986923695297342,
+     "end": 0.43424261797688524
+    },
+    "burns": [
+     {
+      "burn": 1,
+      "m_start_t": 13886.348883525703,
+      "m_end_t": 10816.734920149922,
+      "a_start_g": 0.15986923695297342,
+      "a_end_g": 0.20523753391945548,
+      "days": 31.334596673106812
+     },
+     {
+      "burn": 2,
+      "m_start_t": 10816.734920149922,
+      "m_end_t": 8425.667201232262,
+      "a_start_g": 0.20523753391945548,
+      "a_end_g": 0.2634806178610225,
+      "days": 24.408001619843546
+     },
+     {
+      "burn": 3,
+      "m_start_t": 8425.667201232262,
+      "m_end_t": 6563.151293804391,
+      "a_start_g": 0.2634806178610225,
+      "a_end_g": 0.3382521445403379,
+      "days": 19.012548630810794
+     },
+     {
+      "burn": 4,
+      "m_start_t": 6563.151293804391,
+      "m_end_t": 5112.34942902403,
+      "a_start_g": 0.3382521445403379,
+      "a_end_g": 0.4342426179768851,
+      "days": 14.809774723427862
+     }
+    ],
+    "rows_total_t": 13886.382754777671,
+    "ledger_total_t": 13886.382754777671
+   },
+   "departure_t": 14907.610630132342,
+   "dry_t": 5312.874808484499,
+   "propellant_loaded_t": 9594.735821647842,
+   "end_of_mission_t": 5488.333566462964,
+   "acceleration_g": {
+    "departure": 0.14911721264027603,
+    "end": 0.40503757969006177
+   },
+   "thrust_N": 21800000.0,
+   "status": "CALCULATED, NOT ADOPTED: first-order coupled consequence of the hardening rows; the flown ledger stays the owner-accepted 13,886 t reference until the WSI-1.1 convergence (vessel volume, PSA re-closure)",
+   "adopted": false,
+   "consequences": [
+    "propellant +645 t and tankage +97 t: the T-A vessels lack the volume (hydrogen and deuterium short); WSI-1.1 stretches them",
+    "departure +1021 t (+7.4 %): PSA re-closes the structure at the higher 1.5 g design load (lambda, f1, margins)",
+    "first burn 33.6 days at 21.8 MN (was 31.3)"
+   ]
+  },
+  "electrical_hardening": {
+   "load_change_W": 0.0,
+   "note": "WSI-P24/P25 relocations (RL-04..12) and the hub services re-route HVDC buses 1-3, data A/B and the refuge bus through risers, a manifold and spine trays, and move the hub breakers and load centres into the inter-ring switchboard (x 73.5-75.5); routes lengthen by about 20 m per bus (copper mass in the hub-services row), loads unchanged."
+  }
  },
  "thermal_ledger": {
-  "cryo_input_W": 1275609.7425208916,
-  "cryo_reject_W": 1285974.1390327585,
+  "cryo_input_W": 1275963.4522735355,
+  "cryo_reject_W": 1286330.722695819,
   "low": {
    "capacity_W": 1845210.6390702296,
    "one_loop_W": 1585974.1390327585,
@@ -4652,7 +4831,26 @@
     "Aft HOT sheet connected as H6a section S0 (WSI-P21; capacity / 1.2, conditional on WSI-P21b)",
     1607954295.8935473
    ]
-  ]
+  ],
+  "hardening": {
+   "skirt_conduction_W": {
+    "before": 16.04339122516239,
+    "after": 19.68961650360839
+   },
+   "store_heat_W": {
+    "before": 13149.652939579844,
+    "after": 13153.29916485829
+   },
+   "cryo_input_W": {
+    "before": 1275609.7425208916,
+    "after": 1275963.4522735355
+   },
+   "cryo_reject_W": {
+    "before": 1285974.1390327585,
+    "after": 1286330.722695819
+   },
+   "note": "WSI-P18 skirts r 0.11 -> 0.135 m: conduction scales with the section; cryocooler input and LOW rejection scale with the store heat (first order). Inside the LOW section margin."
+  }
  },
  "store": {
   "bridge_worst_J": 95968728.49868186,

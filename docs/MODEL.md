@@ -231,6 +231,10 @@ production frame (AFT at -L/2; the WSI frame is shifted -26.217 m):
   inner Ti frame, two Al-Li ring frames round the storm shelter, portal cages round the airlock and both docks, annular collar fittings
   on the spine instead of axis joints inside the trunk; nothing cut without its replacement load path, WSI-P27) and
   `casing_penetrations.toml` (one Ti sleeve per member or line crossing the 150 mm casing, NaK mains inboard to r 5.62, WSI-P23).
+  CP2 adds a station frame at each blade's aft-root datum (SH-08, WSI-P17), the collar pull-in (SH-07, WSI-P22), skirt struts at r 0.135 m
+  with a 0.60 m forward slide (WSI-P18) and the lateral-CG trim requirement (DEV-06/07, WSI-P19). The hardening's coupled mass
+  (+279 t dry, 14,908 t departure) is calculated in `wsi_1_0.json` ledger.hardening_mass but not adopted until the vessels hold the extra
+  propellant (WSI-1.1); the flown ledger stays 13,886 t.
   After hardening the vehicle inspection finds one OPEN contact (a spine bay-15 diagonal across the storeroom face, CL-09); the rest
   are declared penetrations and mounts. The full-revolution swept-volume check of both hubs is
   `work/wayfarer-systems-integration/wsi/rotor_sweep.py`.
@@ -254,7 +258,8 @@ is a working result of the WSI thermal ledger, subject to the open thermal items
 as the canon physical area.
 
 **Envelopes.** Outside the 13 m body, the PSA collar, farm deck and guide frames and their fittings are bounded like the blades: inside the
-rotor sweep clearance and the shield shadow (r 37.0 m), which they pass by up to 0.96 m (DEV-11, a measured 38.0 m limit). The ring ECLSS
+rotor sweep clearance and the shield shadow (r 37.0 m): the hardening moved every node at r >= 34.9 m 1.05 m inward (SH-07, truss depth
+kept), so the outermost structure is at r 36.71 m (geometric shadow only; dust and radiation protection of the collar are not validated). The ring ECLSS
 units ride in their ring assets under the rotor; the hub ORUs, ducts and flight computers are stationary spine equipment (WF_SERVICE).
 
 **Mission.** `operating_point.mission` takes the architecture ledger when the architecture is enabled; the pre-WSI parametric ship stays
