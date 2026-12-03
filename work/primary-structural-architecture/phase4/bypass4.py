@@ -133,7 +133,7 @@ def main(a):
             step['stations'][x] = dict(lam_damaged=lam, rows=rows, overloaded=ratio, not_resizable=fixed)
             for g in res:
                 grow[g] = max(grow.get(g, 1.0), ratio[g])
-            if lam < LAM_DMG:
+            if lam < a.lam_dmg:
                 stiff |= set(g for g in zones[x] if g.split(':')[0] in ('diag', 'frame', 'modframe'))
             print(f"it {it} X {x:+.1f} lam_dmg {lam:.3f} overloaded {len(ratio)} {sorted(ratio.items(), key=lambda kv: -kv[1])[:5]}", flush=True)
         step['mass_t'] = b.structure_mass()[0]/1e3; log.append(step)
@@ -150,7 +150,7 @@ def main(a):
     cl = dict(d); cl['tag'] = tag; cl['sections'] = {g: dict(r=s['r'], t=s['t'], mat=s['mat']) for g, s in b.sec.items() if g in d['sections']}
     cl['members_t'] = m1; cl['bypass'] = dict(source=Path(a.closure).name, stations=list(STATIONS), sizing='per damage_geo3 event' if a.events else 'union envelope', added_members_t=m1-m0, closed=ok, groups=by)
     (H.parent/'results'/'p3_closure'/f'{tag}.json').write_text(json.dumps(cl, indent=1, default=float))
-    out = dict(provenance=dict(st, closure=Path(a.closure).name, variant=tag), method=__doc__.split('\n\n')[1], lam_damaged_target=LAM_DMG,
+    out = dict(provenance=dict(st, closure=Path(a.closure).name, variant=tag), method=__doc__.split('\n\n')[1], lam_damaged_target=a.lam_dmg,
                closed=ok, members_t_before=m0, members_t_after=m1, added_t=m1-m0, groups=by, intact=I, log=log, seconds=time.time()-t0)
     (OUT/f'{tag}.json').write_text(json.dumps(out, indent=1, default=float))
     print(f'{tag}: closed {ok}, members {m0:.1f} -> {m1:.1f} t (+{m1-m0:.1f}), intact', [(r['left'], round(min(r['lam_static'], r['lam_follower']), 3), round(r['f1_Hz'], 4)) for r in I], flush=True)
@@ -160,4 +160,5 @@ if __name__ == '__main__':
     p = argparse.ArgumentParser(); p.add_argument('closure'); p.add_argument('--tag'); p.add_argument('--passes', type=int, default=12); p.add_argument('--cap', type=float, default=2.0, help='max wall growth per pass')
     p.add_argument('--events', action='store_true', help='size against each distinct damage_geo3 event set instead of the union envelope')
     p.add_argument('--stations', type=float, nargs='*')
+    p.add_argument('--lam-dmg', type=float, default=LAM_DMG, help='damaged lambda target (1.2; 1.35 with the IV.3 stiffness knockdown 0.886)')
     main(p.parse_args())
