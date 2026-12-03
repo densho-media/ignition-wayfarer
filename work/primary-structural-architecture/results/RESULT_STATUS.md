@@ -20,7 +20,7 @@ be cited as stability results: `p3_closure/D_byp_ring.json`, `D_byp_ring_HM.json
 
 `D_byp_ring_HM_noz`, `_nozf1`, `_lead` (1,283.0 t before the III.0 slice fix; 1,281.1 t after), `D_hub_ring_HM_noz` (hub control),
 `D_byp_ring_MAT*` (material variants; MAT2_ef 1,113.5 t), `p3_failsafe/D_byp_ring_HM_lead.json` (joint and node-based local damage
-cases; the `local_sep` rows only kept the partner rail and are not a geometric verification of SC-06).
+cases; the `local_sep` rows only kept the partner rail and are not a geometric verification of SC-06). **SC-06 is superseded by SC-06R** (`p3_failsafe/*_damage_geo.json`, REPORT_PHASE4 IV.5).
 
 ## Mixed or rejected inputs
 

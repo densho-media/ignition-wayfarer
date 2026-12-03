@@ -35,7 +35,7 @@ Script `phase4/mat_wsi4.py` (+ `robust_close4.py`). Snapshot 90b3dfd, deck_shift
 | MAT2-AL (as WSI-1.0 with CFRP deck, collar, keel) | 1,138.1 | 2.06 | 0.129 | ≈ 470 | closed after two end-fitting rounds |
 | WSI-1.0 re-closed to the robust target (λ ≥ 2.2, f1 ≥ 0.105) | 1,412.1 (+74) | 2.20 | 0.105 | 142 | robust target |
 | **MAT2 re-closed to the robust target** | **1,187.7** (+43) | 2.20 | 0.134 | ≈ 500 | robust target |
-| MAT2-AL robust | MAT2AL_ROBUST | | | | |
+| MAT2-AL re-closed to the robust target | 1,158.2 (+20) | 2.20 | 0.129 | ≈ 470 | robust target |
 
 **Reading:**
 - MAT2's benefit **holds on the current snapshot**: −193 t nominal and −224 t at the robust target, against WSI-1.0. f1 is 37 % higher.
@@ -201,7 +201,69 @@ cluster. Fault cases remain OPEN until the closed-loop time-domain checks includ
 
 ## IV.5 Damage tolerance and repair
 
-SC06_SWEEP
+### SC-06 geometric damage sweep (owner P3-D4)
+
+The owner pointed out that a 2.5 m damage sphere is 5 m across, so moving the paired rails more than 2.5 m apart does not, by
+itself, stop one event from reaching both. Phase III's "separated pair" result was a member-removal sensitivity, not a geometric
+check. `phase3/damage_geo3.py` now removes every member whose tube passes within the event volume (segment distance ≤ R + tube
+radius) and classifies the result with the Phase III fail-safe rules (`failsafe3.evaluate`).
+
+**Geometry (WSI-1.0 reference, analytic).**
+
+| Quantity | Value |
+| --- | --- |
+| Rail circle radius | 5.0 m |
+| Rail tube radius | 0.41 m |
+| Gap between the two rail axes of a pair | 1.50 m |
+| Gap between neighbouring sectors | 7.82 m |
+| Event radius that reaches both rails of a pair (centred between them) | **0.33 m** |
+| Event radius that reaches a rail and the spine | 1.82 m |
+| Event radius that reaches two sectors | 3.49 m |
+
+**Events (46, WSI-1.0, results/p3_failsafe/WSI10K_it0@9c94eaf_damage_geo.json).** Spheres of R 2.5 m at four stations
+(X −111, −55, +1, +57), each at the frame node and at mid-bay, centred between the pair, on one rail, 1.5 m outboard and 1.5 m
+inboard. Spheres of R 1.5 and 3.5 m between the pair. Tracks of radius 0.75 m and length 10 m, axial, tangential and radial,
+through the pair at X −53 and +3.
+
+| Station | Events | Both rails of the pair lost | Class | Residual λ (min) |
+| --- | --- | --- | --- | --- |
+| X −111 (aft cage) | 10 | 10 / 10 | COAST (survives, thrust stops) | 1.31–1.50 |
+| X −55 | 10 + 3 tracks | all | **CATASTROPHIC** | 0.00–0.90 |
+| X +1 | 10 + 3 tracks | all | **CATASTROPHIC** | 0.00–0.82 |
+| X +57 | 10 | 10 / 10 | SHUTDOWN-ONLY (survives a controlled shutdown) | 1.03–1.09 |
+
+**Findings.**
+- **Every event hit both rails of the pair**, including the R 1.5 m sphere and the sphere 1.5 m outboard of one rail. The reach
+  radius for a pair is 0.33 m, so the pair is one target for any credible event. No event reached two sectors at R ≤ 2.5 m.
+- **SC-06 as written ("separate the rails by > 2.5 m") is not sufficient and is withdrawn.** On a 5 m rail circle, rails in one
+  sector cannot be separated by the 5 m diameter plus two tube radii (5.8 m) without becoming separate sectors.
+- Location matters more than orientation or size. The mid-ship stations (X −55, +1) are catastrophic for every shape. The aft
+  station survives because the thrust-ring fittings and the bypass carry the load around the gap. The forward station survives
+  a shutdown because it carries less than the full thrust.
+- Radial tracks are the worst case (λ 0: a mechanism). They cut both rails and the frame ring they cross.
+- Joint position: events at the frame node and at mid-bay give the same class at every station. At X −55 the frame-node event is
+  worse (residual λ 0.69 against 0.80). At X +1 the two are within 0.02.
+
+**New requirement SC-06R (replaces SC-06).** The cage must survive the loss of **one complete rail pair over one 4 m bay plus
+the adjacent frame node, at any station**, as at least SHUTDOWN-ONLY (residual λ ≥ 1.0 for a controlled shutdown) and COAST
+afterwards. Development directions to meet it (not yet sized):
+1. **Re-form the cage as single rails on more sectors** (for example 8 × 1 instead of 4 × 2). An event then removes one rail and
+   at most its neighbours' bracing. The 8-rail chord is 3.8 m, so R 2.5 still reaches two adjacent single rails. The requirement
+   therefore becomes "lose two adjacent rails of eight", which is a smaller fraction of the cage than one pair of four.
+2. **Pair-loss bypass at X −55 and X +1**: frame-ring and diagonal sizing so that the neighbouring sectors carry a lost pair's
+   load in shear. This concentrates mass where it is needed, not across the whole cage.
+3. **Protection**: a Whipple-type shield on the outboard face of each pair to reduce the probability of the event. It does not
+   change the fail-safe requirement.
+
+The mass of options 1 and 2 is OPEN. It needs a closure run with the pair-loss load case inside the sizing loop (Phase V).
+The transient part of a damaged shutdown (dynamic overshoot while the load redistributes) is also OPEN. The classes above are
+quasi-static.
+
+**MAT2 at the robust target** (quick set: 23 events at X −55 and +1, results/p3_failsafe/P4_MAT2_WSI10_robust@9c94eaf_damage_geo.json).
+Every event again took both rails and stayed **CATASTROPHIC**, with residual λ 0.82–0.96 (WSI-1.0: 0.69–0.90) and the radial track
+still a mechanism. The stiffer CFRP cage and the robust target raise the residual by about 0.1 but do not reach 1.0. **A material
+change does not meet SC-06R; it needs the load-path change (options 1 or 2).**
+
 
 ### Repair concept
 
@@ -256,4 +318,36 @@ scale advance, not a property advance.
 
 ## WSI return (integrated package)
 
-WSI_RETURN
+Every package stamps the WSI config, WSI sha, snapshot commit, frame, production pin, PSA code sha (clean tree) and build options.
+They are read from `results/p3_handoff/`. WSI remains the only configuration owner: nothing below is applied to WSI files.
+
+**Packages (psa-input/1 snapshot WSI-1.0 at 90b3dfd, deck_shift 0.65 m, MRU lanes on).**
+
+| Package | Role | Structure t | λ min | f1 (Hz) |
+| --- | --- | --- | --- | --- |
+| `WSI10K_it0@9c94eaf.json` | current numerical reference | 1,337.6 | 2.07 | 0.098 |
+| `P4_WSI10_robust@9c94eaf.json` | reference at the robust target | 1,412.1 | 2.20 | 0.105 |
+| `P4_MAT2_WSI10_robust@9c94eaf.json` | **Phase IV material lead at the robust target** | 1,187.7 | 2.20 | 0.134 |
+| `P4_MAT2-AL_WSI10_robust@9c94eaf.json` | material alternative (Al-Li frames) at the robust target | 1,158.2 | 2.20 | 0.129 |
+
+Each package carries masses by group, stiffness, modes per propellant state, margins, attachment reactions, the deformation
+envelope (including the Brow profile) and the constraint list.
+
+**Structural changes and their consequences for WSI.**
+
+| # | Change PSA proposes | Mass (structure) | Consequence WSI owns |
+| --- | --- | --- | --- |
+| R1 | Adopt the robust target (λ ≥ 2.2, f1 ≥ 0.105 Hz) instead of the nominal one | +43 t (MAT2) / +74 t (WSI-1.0) | Coupled departure ≈ 2.69 × that. Replaces the stiffness margin lost to joint compliance and low E (IV.3) |
+| R2 | MAT2 materials (CFRP-HM deck, collar, keel) | −224 t against WSI-1.0 at the robust target (−254 t for MAT2-AL) | Departure ≈ −600 t (first order). About 500 t of imported HM CFRP; allowables not qualified (P3-D3) |
+| R3 | Explicit fittings replacing the generic joint allowance | +110 to +147 t (single or split fail-safe fittings) | Applies equally to every material option |
+| R4 | Distributed spine/deck transfer over X 106–110 instead of one node | not yet sized | Changes the deck attachment stations WSI places; affects the stationary crew passage at the junction |
+| R5 | Navigation-plate IMU cluster (2-of-3) at X 88.75, notch at 0.8 f1, 0.6 s loop budget | avionics only | WSI I-08 control interface; no mass credit (P3-D5) |
+| R6 | Ring balance tolerance or a mid-burn spin-rate change (2× spin within 3 % of f1 at half tanks) | none | WSI I-08 and the rotor schedule |
+| R7 | SC-06R: survive loss of a full rail pair at any station (replaces SC-06) | OPEN (Phase V sizing) | Cage morphology: 8 × 1 rails or pair-loss bypass at X −55 and +1; outboard cassette access |
+| R8 | Shutdown fast (≈ 2 s) on a fault, start slowly (≈ 30 s) | none | Drive sequencing owner |
+
+**Numerical vs robust closure.** WSI-1.0 is numerically closed. The robust-target packages close λ and f1 under the IV.3
+variability. **None is robustly closed yet**, because:
+- the joint correction (R3) is not inside the closure loop;
+- SC-06R fails at two of four stations (IV.5);
+- post-buckling and the damaged-shutdown transient are OPEN.

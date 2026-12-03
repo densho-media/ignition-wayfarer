@@ -171,7 +171,7 @@ are each sized for the full load (+~1 t), not a load-sharing split.
 | X +57 | SHUTDOWN-ONLY (λ_res 1.07) | NOMINAL |
 
 The paired-rail common mode is a geometry problem, not a mass problem: separating the attachment planes of the two rails of a sector
-by more than the damage radius turns every station into REDUCED or NOMINAL with no added mass. It is handed to WSI as SC-06.
+by more than the damage radius turns every station into REDUCED or NOMINAL with no added mass. It is handed to WSI as SC-06. *(Superseded 2026-12-03: the geometric sweep shows every event takes both rails of a pair; replaced by SC-06R, REPORT_PHASE4 IV.5.)*
 
 **Fail-safe joint concept** (Phase IV detail):
 
