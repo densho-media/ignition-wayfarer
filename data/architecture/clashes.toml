@@ -1,0 +1,86 @@
+# WSI-1.0 production promotion (owner brief 2026-12-02, sections 6 and 11): every surface contact the vehicle inspection finds between a
+# checked production part (hull casing, crew route, refuge, storeroom, fittings, rotor mechanisms, storage packs) and any other geometry
+# must match one entry here, and every entry must still match a contact (no stale entries). Contacts are "A:B" with A the checked part;
+# a and b are fnmatch patterns on the object names. kind PENETRATION or MOUNT is a designed contact (accepted, with what is not modelled);
+# kind OPEN is a real spatial conflict between the two models, left visible in the geometry and listed as a remaining problem (TODO A).
+# Nothing here moves geometry or changes a number.
+
+[[clash]]
+id = "CL-01"
+kind = "PENETRATION"
+a = ["Hull_Aft_Body", "Hull_Forward_Collar", "Casing_*"]
+b = ["Arch_collar_*", "Arch_deck_*", "Arch_guide_*", "Arch_Node_Fittings"]
+detail = "PSA primary structure through the casing. The production casing (Hull_Aft_Body r 6.0 m, Hull_Forward_Collar r 6.5 m, their seam strips) is a non-pressure MMOD/thermal skin; the TD-F bypass collar, the T-A farm thrust deck and guide frames and their Ti node fittings run from the spine rails (r 5.0 m) out through it. Each crossing needs a sleeved, sealed casing cut-out; the casing stays a closed proxy, cut-outs not modelled."
+problem = "WSI-P23"
+
+[[clash]]
+id = "CL-02"
+kind = "PENETRATION"
+a = ["Hull_Aft_Body", "Casing_*"]
+b = ["Arch_NaK_*", "Arch_H6A_*_DrainLine"]
+detail = "Thermal lines through the casing. The NaK L2 branches leave the casing at the L2 section (x 14.1-19.4 m) for the L2 headers, the H6a drain lines leave it aft for the blade-root drain recovery, and the NaK mains run 0.06 m inside the 6.0 m casing proxy (a 150 mm casing would cut them: the section 4 casing item). Penetration sleeves and the casing thickness are not modelled."
+problem = "WSI-P23"
+
+[[clash]]
+id = "CL-03"
+kind = "MOUNT"
+a = ["Ext_HGA_*_Boom", "Ext_Optical_Boom"]
+b = ["Arch_trans_00"]
+detail = "The comms booms start on the thrust ring (production exterior hardware); in WSI the thrust ring is PSA's transverse frame 00, so each boom root lands on that frame. Root fitting not modelled."
+problem = "WSI-P23"
+
+[[clash]]
+id = "CL-04"
+kind = "OPEN"
+a = ["Main_Battery", "Pulse_Bank"]
+b = ["Arch_U*_PU_*", "Arch_Path_*", "Arch_RemovalRoute", "Arch_X_Sweep_*"]
+detail = "Two stores in one bay. The production main battery and pulse bank (power_storage PROTOTYPE boxes at x -118.9 to -116.1 m) sit inside the ISSA power-unit bay: in reactor unit U1's IHX and across the PU removal paths and the X sweep envelopes. DEV-08 already makes the WSI architecture store the authority for the store; the production packs are a second representation of the same function (brief section 6). Resolution: retire the production packs, their interfaces and ride-through markers in favour of the ISSA store, or move them out of the bay; not done in this candidate."
+problem = "WSI-P24"
+
+[[clash]]
+id = "CL-05"
+kind = "MOUNT"
+a = ["Hub1_FLUID_COUPLING_Rotor"]
+b = ["Arch_ECLSS_Duct_A_*"]
+detail = "The ISSA ECLSS supply duct to ring A ends at ring A's hub fluid coupling, the rotating joint the air crosses (designed). The duct/coupling flange is not modelled."
+problem = "WSI-P25"
+
+[[clash]]
+id = "CL-06"
+kind = "OPEN"
+a = ["Hub1_MAGNETIC_*", "Hub1_TOUCHDOWN_*"]
+b = ["Arch_ECLSS_Duct_A_*"]
+detail = "The ISSA ring A duct drum (x 72.84-73.12 m, r 1.41 m) runs through ring A's hub magnetic bearing B and touchdown bearing; the duct must pass inside the bearing bore or enter at the coupling only."
+problem = "WSI-P25"
+
+[[clash]]
+id = "CL-07"
+kind = "OPEN"
+a = ["Crew_Vestibule_1*", "Crew_Tube_1_*", "Crew_Port_1_1*"]
+b = ["Arch_Workshop", "Arch_cone", "Arch_EL_*", "Arch_Node_Fittings"]
+detail = "Ring A crew route against the ISSA workshop and the PSA ring A cone. The workshop module (x 67.3-71.3 m, under the axis) and the cone (x 66.0-68.0 m) occupy the production drum/vestibule, the ring A spine port and the first metres of crew tubes 1_2 and 1_3. As the ring turns (frames 1, 91, 181, 271), crew tube 1_1 also sweeps through the ISSA refuge bus and every ring A tube through PSA node fittings at the hub. The production route is the walked route (brief section 10); ISSA placed the workshop and the hub electrical equipment without it."
+problem = "WSI-P26"
+
+[[clash]]
+id = "CL-08"
+kind = "OPEN"
+a = ["Crew_Tube_2_*", "Crew_Vestibule_2_*"]
+b = ["Arch_ECLSS_HUB_*", "Arch_ECLSS_Duct_B_*", "Arch_EL_*", "Arch_SurvivalBridge"]
+detail = "Ring B crew route against the ISSA ECLSS hub rack. The hub ORUs, posts and rails (x 73.1-75.3 m, r 2.5-4.1 m) and the ring B supply duct stand in crew tube 2_1 and on its drum door and hatch; as ring B turns, all three ring B tubes sweep through the rack, the L3 source, the LC-HAB load centres, the refuge bus and the survival bridge. ISSA drew the hub as stationary equipment inside the swept volume of the rotating tubes: a rotating/stationary conflict, not a fit tolerance."
+problem = "WSI-P26"
+
+[[clash]]
+id = "CL-09"
+kind = "OPEN"
+a = ["Crew_Trunk", "Crew_Refuge_Port", "Survival_Refuge_*", "Refuge_Storm_Shelter", "Storeroom_Shell"]
+b = ["Arch_deck_*", "Arch_tie_*", "Arch_diag_*", "Arch_frame_*", "Arch_cone", "Arch_Node_Fittings", "Arch_ECLSS_Duct_*", "Arch_LOG_*"]
+detail = "Spine bore against the PSA farm thrust deck and spine truss. PSA's deck 15 web and tie cross the axis at x 81-83.5 m, the cone and the ECLSS duct drums cross it at the ring hubs, and the spine diagonals and frames pass the storm shelter and the storeroom; ISSA's G1 logistics pallets (x 79.3-83.6 m) stand in the storm shelter. PSA sized a solid spine with no crew bore; the production crew trunk, refuge leg and shelter live in that bore. Needs a PSA bore frame (deck 15 portal, cone opening) and a pallet move; not done in this candidate."
+problem = "WSI-P27"
+
+[[clash]]
+id = "CL-10"
+kind = "OPEN"
+a = ["Airlock_EVA", "Dock_*", "Ext_Dock_*"]
+b = ["Arch_*", "Ext_EVA_Rail_Aft"]
+detail = "Forward spine fittings against the PSA spine truss. The EVA airlock, the primary and service docks and their approach targets (x 104-109 m) sit on the production collar where PSA runs its keel 17, diagonals and frames 16-17, deck 16 shear frame, node fittings and the ISSA data bus B; the airlock also meets the aft EVA rail. The docks and airlock need truss bays (PSA) or a station change; not done in this candidate."
+problem = "WSI-P27"

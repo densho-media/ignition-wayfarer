@@ -1,7 +1,7 @@
 {
  "schema": "WF_FLIGHT_TIMELINE",
  "timeline_version": 2,
- "spec_hash": "baa91b532fb58ab89aabc6b21520ee5b5617cbd97ace847ec739b4affa9d797d",
+ "spec_hash": "bea24ca6b840604f066d503cdc0cd90282f5a79f8ae9d91df0d9802c9aea6c1f",
  "source_map_hash": "fc3d72d053f9141c26c8248844df7159101221c41e998ab051243dc008137806",
  "reference_frame": "Departure rest frame; Newtonian linear V1 as 20_FIRST_IGNITION (gamma is not applied to the kinematics)",
  "status": "PROTOTYPE",

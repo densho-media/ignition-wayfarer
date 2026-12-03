@@ -82,14 +82,15 @@ def detail_checks(s,root,path,objects,detail_assets):
         assert all(abs(o.matrix_parent_inverse[i][j]-(1.0 if i==j else 0.0))<1e-9 for i in range(4) for j in range(4)),f'{o.name}: parent inverse not identity'
         assert o.get('anchor_hash')==modules.anchor_hash(reg,q),f'{o.name}: linked against another frame of {want[a]["anchor"]}'
         if q['object'] and q.get('motion'):
+            # Positions to 2e-5 m: Blender stores float32 (half an ulp is 3.8e-6 m at x 71, 7.6e-6 m beyond 128).
             # A rotor or despun drum: at its anchor's centre, turning only about +X (its driver sets the angle; the rest angle is checked
             # where the presets pose it, shot_tools.pose_preset).
             m=o.parent.matrix_basis
-            assert all(abs(m[i][3]-q['matrix'][i][3])<1e-6 for i in range(3)),f'{q["object"]}: not at the centre of {want[a]["anchor"]}'
+            assert all(abs(m[i][3]-q['matrix'][i][3])<2e-5 for i in range(3)),f'{q["object"]}: not at the centre of {want[a]["anchor"]}'
             assert abs(m[0][0]-1)<1e-9 and all(abs(m[0][k])<1e-9 and abs(m[k][0])<1e-9 for k in (1,2)),f'{q["object"]}: turns about another axis than +X'
         elif q['object']:
             m=o.parent.matrix_basis
-            assert all(abs(m[i][j]-q['matrix'][i][j])<1e-6 for i in range(4) for j in range(4)),f'{q["object"]}: not at the anchor frame of {want[a]["anchor"]}'
+            assert all(abs(m[i][j]-q['matrix'][i][j])<(2e-5 if j==3 else 1e-6) for i in range(4) for j in range(4)),f'{q["object"]}: not at the anchor frame of {want[a]["anchor"]}'
             assert (o.parent.parent.name if o.parent.parent else None)==q['parent'],f'{q["object"]}: parent is not {q["parent"]}'
         out.setdefault('instances',[]).append(a)
     return out
@@ -631,6 +632,12 @@ def designed(a,b):
     return (spine(a) and b['name']=='Structural_Spine') or (spine(b) and a['name']=='Structural_Spine')
 
 
+def wsi_clashes(s,contacts):
+    """Contacts against the WSI-1.0 clash register (data/architecture/clashes.toml); without the architecture every contact is undeclared."""
+    import architecture
+    return architecture.clashes(s,contacts)
+
+
 def hull_contacts(frame):
     """Pairs of hull shell, service fitting, refuge, hub mechanism or crew part with any other geometry whose surfaces intersect
     (annotations excluded). Skin-to-skin pairs are skipped."""
@@ -699,6 +706,50 @@ GROUPS={'drive':'drive debug toggles, action keys, widest-pose hull check and ea
         'route':'induction route sweep with the hatches posed'}
 
 
+def architecture_inventory(objects):
+    """WSI-1.0 parts of one file: names, kinds, families and world bounding boxes of the architecture-owned objects."""
+    out=[]
+    for o in objects:
+        if not o.get('architecture'):continue
+        bb=[o.matrix_world@Vector(c) for c in o.bound_box] if o.type=='MESH' else [o.matrix_world.translation]
+        cx=sum((v for v in bb),Vector())/len(bb)
+        out.append(dict(name=o.name,kind=o.get('kind',''),family=o.get('family',''),manifolds=o.get('manifolds'),
+                        x=(min(v.x for v in bb),max(v.x for v in bb)),az=math.degrees(math.atan2(cx.z,cx.y))%360.0))
+    return out
+
+
+def architecture_checks(s,arch_parts,interfaces):
+    """WSI-1.0 invariants (owner brief 2026-12-02 section 11): one owner per component, the three blades and their thermal hardware, the
+    machinery families, the radiator load interfaces on the architecture frames, and the declared deviations exact (none undeclared,
+    none stale). Never auto-accepted: a failure stops the inspection."""
+    import architecture
+    if not architecture.enabled(s):return None
+    allp=[q for v in arch_parts.values() for q in v];fam=lambda f:[q for q in allp if q['family']==f]
+    blades=architecture.blades(s);lay=architecture.radiator_layout(s)
+    cols=[q for q in allp if q['name'].startswith('Arch_H6a_Trunk_Column_')]
+    assert len(cols)==len(blades)==3,f'H6a columns {len(cols)} for {len(blades)} blades'
+    man=[q for q in allp if q['name'].startswith('Arch_Hot_Fin_Manifolds_')]
+    want=architecture.config(s)['radiators']['layout']['manifolds_per_blade']
+    assert len(man)==3 and all(q['manifolds']==want for q in man),f"HOT fin manifolds {[q['manifolds'] for q in man]} != {want} per blade"
+    tabs=[q for q in allp if q['name'].startswith('Arch_LOW_Tab_')]
+    assert len(tabs)==6 and all(abs(q['x'][0]-(lay['low_tabs']['x'][0]+architecture.dx(s)))<0.05 for q in tabs),'split LOW tabs: two panels per blade at the tab station'
+    for f,n in (('power_unit',33),('electrical',1),('h6a_hardware',1),('l2_internals',1),('nak_loops',1),('eclss',1),('logistics',1),('cryo_gnc',13),('mru',1),('ext_ta',2)):
+        assert len(fam(f))>=n,f'architecture family {f}: {len(fam(f))} parts (< {n})'
+    assert all(abs(q['az']-210.0)<20.0 for q in fam('ext_ta')),f"EXT-TA azimuths {[round(q['az'],1) for q in fam('ext_ta')]} (WSI-1.0: 210)"
+    # radiator root booms and stays land on an architecture sector interface
+    sec=[v for f in interfaces.values() for k,v in f.items() if k.startswith('IF_SECTOR_')]
+    hull=[(k,v) for f in interfaces.values() for k,v in f.items() if k.startswith('IF_RAD_') and k.endswith('_HULL') or (k.startswith('IF_RAD_') and '_HULL_' in k)]
+    gaps={k:min((v-w).length for w in sec) for k,v in hull} if sec else {}
+    assert hull and max(gaps.values())<1e-3,f'radiator hull interfaces off the sector interfaces: {sorted(gaps.items(),key=lambda kv:-kv[1])[:3]}'
+    matched,undeclared,stale=architecture.deviations(s)
+    assert not undeclared,f'undeclared differences from the architecture: {undeclared}'
+    assert not stale,f'stale declared deviations (the failure no longer occurs): {stale}'
+    return {'config':architecture.config(s)['provenance']['config_id'],'parts':len(allp),'families':{f:len(fam(f)) for f in sorted({q['family'] for q in allp})},
+            'h6a_columns':len(cols),'manifolds_per_blade':want,'low_tab_panels':len(tabs),'radiator_interfaces':len(hull),
+            'max_interface_gap_m':max(gaps.values()),'deviations_declared':sorted({d for d,_ in matched}),'undeclared':[],'stale':[]}
+
+
+
 def inspect(root=ROOT, output=None, scope=None):
     scope=set(GROUPS) if scope is None else set(scope)
     unknown=scope-set(GROUPS);assert not unknown,f'Unknown inspection groups {sorted(unknown)}; choose from {sorted(GROUPS)}'
@@ -719,7 +770,7 @@ def inspect(root=ROOT, output=None, scope=None):
     pmds_db=materials.load(root,src_doc['sources'],s['production']['exterior']['families'])
     studies={}
     blade_registry={}
-    vertex_report={};hot_report={};summaries={};graph={};area=0;detail_report={};interfaces={};interior_report={};drive_report=None;power_report=None;rotor_report={};crew_report={}
+    arch_parts={};wsi_seen=set();vertex_report={};hot_report={};summaries={};graph={};area=0;detail_report={};interfaces={};interior_report={};drive_report=None;power_report=None;rotor_report={};crew_report={}
     interior_files={f'WF_{v}.blend':k for k,v in s['interior']['components'].items()}
     prev=None
     for path in files:
@@ -752,6 +803,7 @@ def inspect(root=ROOT, output=None, scope=None):
             assert {o['material_application_id'] for o in bound}=={b['application_id'] for b in materials.asset_bindings(pmds_asset,pmds_db).values()},f'PMDS bindings incomplete in {path.name}'
             summaries[str(path.relative_to(assets))]['material_bound_objects']=len(bound)
         interfaces[path.name]={o.name:o.matrix_world.translation.copy() for o in objects if o.name.startswith('IF_')}
+        arch_parts[path.name]=architecture_inventory(objects)
         detail_report[path.name]=detail_checks(s,root,path,objects,detail_assets)
         for o in objects:
             if o.name.startswith(('IF_ROTOR_TRANSFER_','IF_HULL_OPENING_','IF_HULL_ROTOR_BAY_','IF_AIRLOCK_','IF_DOCK_','IF_CREW_REFUGE','IF_SECTOR_OVERHEAD_HATCH','IF_CONVERGENCE_THROAT','IF_OPTICAL_','IF_LASER_','IF_CRYO_FEED_','IF_NOZZLE_YOKE_','IF_SPINE_','IF_H2_')):
@@ -905,7 +957,7 @@ def inspect(root=ROOT, output=None, scope=None):
             hot_report[path.name]=hot_section_checks(s,objects,path.name)
         if path.name=='WF_STRUCTURE.blend':
             assert len([o for o in objects if o.get('kind')=='thrust_node'])==12
-            assert len([o for o in objects if o.get('kind')=='generator_proxy'])==2
+            assert len([o for o in objects if o.get('kind')=='generator_proxy'])==(0 if (s.get('architecture') or {}).get('enabled') else 2)   # WSI-1.0: ISSA power units
         if path.name=='WF_EYE.blend':
             assert len([o for o in objects if o.get('kind')=='eye_facet'])==4
             # Owner facet map (14_HULL_SERVICE!A11): EYE_Facet_0j sits in quadrant Fj, +Y left looking forward.
@@ -1081,7 +1133,7 @@ def inspect(root=ROOT, output=None, scope=None):
             data=obj.to_mesh();vs=[instance.matrix_world@v.co for v in data.vertices];faces=len(data.polygons);obj.to_mesh_clear()
             if faces:out.extend(vs)
         return out
-    points=[];body=[];forward_points=[];fitting_points=[];appendage_points=[];thermal_points=[];propulsion_points=[];engine_points=[];blade_cells=[];stay_names=set();counts=collections.Counter();sector_centers=[];sector_volume=0.0;spinning=[];refuge_mesh=[];capture_centres={}
+    points=[];body=[];arch_outboard=[];forward_points=[];fitting_points=[];appendage_points=[];thermal_points=[];propulsion_points=[];engine_points=[];blade_cells=[];stay_names=set();counts=collections.Counter();sector_centers=[];sector_volume=0.0;spinning=[];refuge_mesh=[];capture_centres={}
     for instance in bpy.context.evaluated_depsgraph_get().object_instances:
         obj=instance.object
         if obj.type not in {'MESH','CURVE'} or obj.get('kind')=='scale_reference':continue
@@ -1116,6 +1168,10 @@ def inspect(root=ROOT, output=None, scope=None):
             # or inside the body like the survival envelopes (bounded by the 14 m maximum).
             # S02 slice 2: the comms booms and dishes are deployed appendages like the blades, bounded by the shield shadow, not the body.
             elif obj.get('kind')=='comms_antenna':appendage_points.extend(transformed)
+            # WSI-1.0 (owner brief 2026-12-02): the PSA primary structure outside the spine (TD-F bypass collar outside the ring sweep, T-A farm
+            # thrust deck and guide frames, their node fittings) and ISSA equipment beyond the body radius are bounded like the blades: inside
+            # the shield shadow and clear of the rotor swept envelopes (checked below), never counted as body.
+            elif obj.get('architecture') and max(math.hypot(v.y,v.z) for v in transformed)>s['ship']['body_diameter']['max']/2:arch_outboard.extend(transformed)
             # S01/F01 (TANK-AXIAL): the forward tank farm, its deck, guides, mains, cold boxes and the transfer legs outside the hull sit in the
             # shield shadow like the comms appendages; the in-lane lines and the dry store are body. FPS: the refuelling receptacle on that deck too.
             elif (obj.get('kind') in ('fuel_tank','fuel_support','fuel_transfer_line','fuel_equipment') or obj.name.startswith(('FPS_Refuel','FPS_H2_Crossover','FPS_Farm_Flanges','FPS_PMD_Farm'))) and max(math.hypot(v.y,v.z) for v in transformed)>s['ship']['body_diameter']['value']/2:appendage_points.extend(transformed)
@@ -1136,7 +1192,12 @@ def inspect(root=ROOT, output=None, scope=None):
         assert engine_points and max(v.x for v in engine_points)<min(v.x for v in thermal_points),'Engines must sit wholly aft of the radiator blades'
         assert max(math.hypot(v.y,v.z) for v in propulsion_points)<=s['forward_shield']['diameter']['value']/2,'Cluster leaves the forward shield radius'
         L=s['ship']['length'];overall=L['value']/2+s['forward_defense']['dust_lance']['length']['value']-min(v.x for v in propulsion_points)
-        assert overall<=L['max'],f'Overall hardware length {overall}'
+        if overall>L['max']:
+            # Outside the Drive envelope only as a declared deviation (WSI-1.0 DEV-10, data/architecture/deviations.toml); never accepted silently.
+            import architecture
+            msg=f'overall hardware length {overall:.1f} exceeds the {L["max"]} m envelope'
+            assert not architecture.undeclared(s,'vertex_cluster.check',[msg]),f'Overall hardware length {overall}'
+            vertex_report['declared_deviation']={'id':'DEV-10','overall_hardware_length_m':round(overall,3),'envelope_m':L['max']}
         vertex_report['vehicle']={'aft_x_m':round(min(v.x for v in propulsion_points),3),'outer_radius_m':round(max(math.hypot(v.y,v.z) for v in propulsion_points),3),'overall_hardware_length_m':round(overall,3)}
         assert 'Assembly_PROPULSION' not in bpy.data.objects and 'Nozzle_01' not in bpy.data.objects,'Fiji and Vertex must never render together'
     plume_margins={}
@@ -1151,6 +1212,19 @@ def inspect(root=ROOT, output=None, scope=None):
     for v in thermal_points:
         if any(abs(v.x-x)<habitat_ring.sweep_half(s) for x in habitat_ring.centers(s)):
             assert math.hypot(v.y,v.z)>habitat_ring.outer(s)+s['prototype']['radiator_member_clearance_m'],'Thermal geometry intersects rotor swept envelope'
+    shadow_r=s['forward_shield']['diameter']['value']/2-s['forward_shield']['radiator_shadow_margin']['value']
+    out_r=max((math.hypot(v.y,v.z) for v in arch_outboard),default=0.0)
+    if out_r>shadow_r+1e-6:
+        # Only as a declared deviation with a measured limit (WSI-1.0 DEV-11); anything past limit_m fails.
+        import architecture,tomllib
+        msg=f'WSI outboard structure beyond the shield shadow: r {out_r:.2f} m > {shadow_r:.2f} m'
+        assert not architecture.undeclared(s,'inspect.shield_shadow',[msg]),msg
+        lim=next(d['limit_m'] for d in tomllib.loads((architecture.ROOT/architecture.DEVIATIONS).read_text())['deviation'] if d['check']=='inspect.shield_shadow')
+        assert out_r<=lim,f'{msg}, past the declared DEV-11 limit {lim} m'
+        vertex_report['declared_shadow_deviation']={'id':'DEV-11','outboard_r_m':round(out_r,3),'shadow_r_m':shadow_r,'limit_m':lim}
+    for v in arch_outboard:
+        if any(abs(v.x-x)<habitat_ring.sweep_half(s) for x in habitat_ring.centers(s)):
+            assert math.hypot(v.y,v.z)>habitat_ring.outer(s)+s['prototype']['radiator_member_clearance_m'],f'WSI structure intersects rotor swept envelope at {tuple(round(q,2) for q in v)}'
     if vertex_active(s):
         # The body length is measured from the aft datum (the Fiji nozzle exit plane); without the nozzles the body ends at the thrust ring,
         # inside that datum, and the installed cluster is bounded above.
@@ -1173,7 +1247,10 @@ def inspect(root=ROOT, output=None, scope=None):
     thermal_outer=max(math.hypot(v.y,v.z) for v in thermal_points)
     assert thermal_outer<=shield_r,'Radiator members leave the forward-shield silhouette'
     measured_total=sum(measured[j][0]*measured[j][1] for j in measured)
-    assert math.isclose(measured_total,rd['total_planform_m2'],rel_tol=1e-6),measured_total
+    # WSI-1.0: forward sections cut from the canon blade (the L2 section and its joint, radiators.zones from_blade) carry the rest of the canon
+    # physical area, so HOT cells plus converted sections equal radiators.physical_area exactly (never shrunk to fit).
+    converted=thermal_geometry.converted_length_m(s)*rd['net_width_m']*s['radiators']['count']
+    assert math.isclose(measured_total+converted,rd['total_planform_m2'],rel_tol=1e-6),(measured_total,converted)
     assert len(stay_names)==len(s['prototype']['radiator_stay_bays'])*s['radiators']['count'],stay_names
     assert counts['radiator_cell']==3*s['prototype']['radiator_longitudinal_cells']*s['prototype']['radiator_transverse_cells']
     assert counts['eye_facet']==4 and counts['sector_pressure']==habitat_ring.ring_count(s)*s['habitat_ring']['sectors_per_ring']
@@ -1261,8 +1338,9 @@ def inspect(root=ROOT, output=None, scope=None):
     widest={**drive_manifold.nominal(s),'flux_share_1':1.0,'flux_share_2':0.0,'flux_share_3':0.0,'flux_share_4':0.0}
     pose_drive_state(widest)
     if s['hull']['enabled'] and in_scope('drive'):
-        _,contacts=hull_contacts(1)
-        assert not contacts,f'Hull intersects the active drive: {contacts[:8]}'
+        _,contacts=hull_contacts(1);wsi_seen.update(contacts)
+        _,bad,_=wsi_clashes(s,contacts)
+        assert not bad,f'Hull intersects the active drive: {bad[:8]}'
     pose_drive_state({**drive_manifold.SAVED_SETTINGS,**drive_manifold.neutral(s)})
     assert all(v==0 for (n,p,i),v in drive_display(s,drive_manifold.neutral(s)).items() if not p.startswith('hide') and p!=drive_manifold.EXHAUST_END and (p!='color' or n.startswith(('PLASMA','N1_','N2_','N3_','N4_')))),'Neutral drive must collapse'
     stage('drive_actions')
@@ -1342,9 +1420,10 @@ def inspect(root=ROOT, output=None, scope=None):
             frames=[1,91,181,271] if rotating else [1]
             checks=[hull_contacts(f) for f in frames]
             assert all(n==len(hull_geometry.intervals(s)) for n,_ in checks),'Hull not linked into vehicle'
-            contacts=sorted({c for _,cs in checks for c in cs})
-            assert not contacts,f'{name}: hull intersects geometry: {contacts[:8]}'
-            hull_report={'frames_checked':frames,'bvh_contacts':0,'openings':len(hull_geometry.openings(s,derived(s))),**hull_geometry.summary(s)}
+            contacts=sorted({c for _,cs in checks for c in cs});wsi_seen.update(contacts)
+            _,bad,_=wsi_clashes(s,contacts)
+            assert not bad,f'{name}: hull intersects geometry: {bad[:8]}'
+            hull_report={'frames_checked':frames,'bvh_contacts':len(contacts),'bvh_undeclared':0,'openings':len(hull_geometry.openings(s,derived(s))),**hull_geometry.summary(s)}
         stage(f'{name}:hull')
         configurations[name]={'realizes':[name],'habitat':cfg['habitat'],'controls':dict(cfg['controls']),'hull':hull_report,'body_bounds':body_bounds,'deployed_bounds':full,'clear_eye_rays':clear,
               'evaluated_geometry_counts':dict(counts),'sector_centers_frame_1':[list(v) for v in sector_centers],
@@ -1353,6 +1432,14 @@ def inspect(root=ROOT, output=None, scope=None):
               'rotation_quarter_period_verified':rotating,'rotation_locked_at_index_angle':not rotating,'hypothetical_plume_vertex_margins_m':plume_margins}
     # Display poses (previews only, never saved or configurations): drivers, only the N_crown nearest bays raised, emitter rays and envelope.
     stage('presets_done')
+    clash_report=None
+    if s['hull']['enabled'] and in_scope('hull') and arch_parts:
+        # WSI-1.0: every declared clash entry still matches a contact (no stale entries); OPEN entries are remaining problems, reported.
+        import tomllib,architecture
+        by_id,bad,stale=wsi_clashes(s,sorted(wsi_seen));assert not bad and not stale,(bad[:8],stale)
+        kinds={e['id']:(e['kind'],e['problem']) for e in tomllib.loads((architecture.ROOT/architecture.CLASHES).read_text())['clash']}
+        clash_report={k:{'kind':kinds[k][0],'problem':kinds[k][1],'contacts':len(v)} for k,v in by_id.items()}
+        clash_report['open_contacts']=sum(len(v) for k,v in by_id.items() if kinds[k][0]=='OPEN')
     forward_poses={name:forward_inspect.check_state(s,name,forward_shield.display_pose(s,name)) for name in (('DEFENSE_ENGAGED','SHIELD_DAMAGED','EYE_SHUTTERS_CLOSED','EYE_F1_JAMMED','CROWN_PREPARED','CROWN_ENGAGED','CROWN_RECOVERING','CROWN_DEGRADED') if in_scope('forward') else ())}
     stage('forward_poses')
     radiator_poses={name:radiator_inspect.check_state(s,name,radiator_health.display_pose(s,name)) for name in (radiator_health.pose_names(s) if in_scope('thermal') else ())}
@@ -1362,6 +1449,7 @@ def inspect(root=ROOT, output=None, scope=None):
     timeline_report=timeline_checks(s,root,blades) if in_scope('timeline') else None
     stage('timeline')
     entry_route=route_sweep(s) if in_scope('route') else None
+    architecture_report=architecture_checks(s,arch_parts,interfaces)
     # Leave the saved preset posed.
     stage('route_sweep')
     pose_configuration(s,saved)
@@ -1377,11 +1465,12 @@ def inspect(root=ROOT, output=None, scope=None):
             'crew_transfer':{'assets':crew_report,'check_pass':crew_transfer.check(s)['passed'],'report':'references/p1_crew_transfer.json'},
             'human_entry':{'route_sweep':entry_route,'check_pass':human_entry.check(s)['passed'],'report':'references/p1_human_entry.json'},
             'power_storage':{**(power_report or {}),'check_pass':power_storage.check(s)['passed'],'report':'references/p1_power_storage.json'},
+            'architecture':architecture_report,
             'vertex':vertex_report,
             'drive_manifold':{**(drive_report or {}),'hot_section':hot_report,'screen_pass':drive_manifold.check(s,derived(s))['passed'],'report':'references/p1_drive_manifold.json'},
             'forward_shield':{**forward_report,'preset_states':forward_states,'display_poses':forward_poses,'contract_section':'forward_defense'},
             'radiator_health':{**radiator_report,'preset_states':radiator_states,'display_poses':radiator_poses,'control_sweep':radiator_sweep,'contract_section':'radiator_health'},
-            'flight_timeline':timeline_report,
+            'flight_timeline':timeline_report,'wsi_clashes':clash_report,
             'assets':summaries,'studies':studies,
             'scope':{'mode':'full' if scope==set(GROUPS) else 'scoped','checked':['core',*sorted(scope)],'omitted':sorted(set(GROUPS)-scope)}}
     if output:

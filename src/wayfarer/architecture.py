@@ -34,7 +34,7 @@ OWNERS = {
     'primary structure (FE members, fittings, pickups, collars, deck, keels)': ('components/architecture.structure', 'ledger STRUCTURE (provisional)'),
     'T-A farm vessels': ('components/storage (fuel_storage)', 'ledger TANKAGE + PROPELLANT'),
     'radiator blades, HOT / L2 / WARM / LOW sections, bulkhead': ('components/revision.thermal (radiator_zones, thermal_geometry)', 'ledger radiators_thermal + ISSA rows'),
-    'H6a trunk columns, HOT manifolds, split LOW tabs': ('components/architecture.thermal_hardware', 'ledger ISSA thermal rows'),
+    'H6a trunk columns, HOT manifolds, split LOW tabs': ('components/architecture_parts.thermal_hardware', 'ledger ISSA thermal rows'),
     'L2 power units, cryo stations, He-3 pumps, store, ECLSS hub, LOG-G1, Module 10, MRU, EXT-TA, buses': ('components/architecture.machinery', 'ledger ISSA / WSI rows'),
 }
 
@@ -184,7 +184,25 @@ def deviations(s):
                 matched.append((d['id'], f)); used.add(d['id'])
             else:
                 undeclared.append(f'{name}: {f}')
-    return matched, undeclared, [d['id'] for d in D if d['id'] not in used]
+    # built-geometry entries (check 'inspect.*') are matched by the vehicle inspection, which also refuses anything past their limit_m
+    return matched, undeclared, [d['id'] for d in D if d['id'] not in used and not d['check'].startswith('inspect.')]
+
+
+CLASHES = 'data/architecture/clashes.toml'
+
+
+def clashes(s, contacts):
+    """Vehicle-inspection contacts ('A:B') against the declared clash register: (by_id, undeclared, stale). by_id maps each entry id to
+    its matched contacts; undeclared lists contacts no entry covers; stale lists entries that match nothing."""
+    import fnmatch, tomllib
+    E = tomllib.loads((ROOT/CLASHES).read_text())['clash'] if enabled(s) else []
+    hit = lambda pats, n: any(fnmatch.fnmatchcase(n, q) for q in pats)
+    by_id = {e['id']: [] for e in E}; undeclared = []
+    for c in contacts:
+        a, b = c.split(':', 1)
+        e = next((e for e in E if hit(e['a'], a) and hit(e['b'], b)), None)
+        (by_id[e['id']] if e else undeclared).append(c)
+    return by_id, undeclared, [k for k, v in by_id.items() if not v]
 
 
 def undeclared(s, check_name, failures):

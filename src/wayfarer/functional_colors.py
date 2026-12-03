@@ -47,6 +47,27 @@ def asset_key(collection_name):
     return collection_name[3:] if collection_name.startswith('WF_') else collection_name
 
 
+ARCH_RULES = (
+    (('Arch_H6a_Saddles', 'Arch_Radiator_Load_Fittings', 'Arch_Node_Fittings'), 'STRUCTURE'),
+    (('Arch_H6a_', 'Arch_H6A_', 'Arch_Hot_Fin'), 'HOT_RADIATOR'),
+    (('Arch_LOW_Tab', 'Arch_Cryo_'), 'LOW_RADIATOR'),
+    (('Arch_L2_', 'Arch_NaK_'), 'WARM_RADIATOR'),
+    (('Arch_U1_', 'Arch_U2_', 'Arch_U3_', 'Arch_EL_', 'Arch_RideThrough', 'Arch_RestartPack', 'Arch_DefenseBuffer', 'Arch_Switchgear',
+      'Arch_SurvivalBridge', 'Arch_L1_'), 'POWER'),
+    (('Arch_ECLSS_',), 'HABITAT'),
+    (('Arch_GNC_',), 'SENSORS_COMMS'),
+    (('Arch_LOG_', 'Arch_HubStore', 'Arch_Workshop', 'Arch_Manipulator', 'Arch_MRU', 'Arch_X_', 'Arch_RemovalRoute', 'Arch_Path_'), 'SERVICE'),
+)
+
+
+def arch_function(name):
+    """Function key of a WSI-1.0 architecture part from its name (None: the asset default, e.g. the PSA structure)."""
+    for prefixes, f in ARCH_RULES:
+        if name.startswith(prefixes):
+            return f
+    return 'STRUCTURE' if name.startswith('Arch_') else None
+
+
 def classify(asset, name, kind='', species='', section='', bank=''):
     """The function key of one object. Name/kind rules first (they cross assets), then the asset default."""
     n = name; k = kind or ''
@@ -58,6 +79,11 @@ def classify(asset, name, kind='', species='', section='', bank=''):
     # Vertex engine, research demonstrator and cluster: the part's functional category (vertex_engine.CATEGORIES) sets its colour
     if k.startswith('vtx_'):
         return VERTEX_CATEGORY[k[4:].upper()]
+    # WSI-1.0 architecture parts (components/architecture_parts.py): by the ISSA family in the name
+    if n.startswith('Arch_'):
+        f = arch_function(n)
+        if f:
+            return f
     # radiator sections and the thermal bulkhead
     if n.startswith('Radiator_Zone_'):
         if n.endswith('_Root_Strip') or '_Root_Boom_' in n:

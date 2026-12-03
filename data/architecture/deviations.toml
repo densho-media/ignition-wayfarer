@@ -90,3 +90,12 @@ kind = "CANON_ENVELOPE"
 detail = "Length reconciliation (brief section 4). The WSI-1.0 341.93 m is the body, nozzle exit to shield face (ship.length, value_scope BODY_AFT_TO_SHIELD_FACE). The overall hardware adds the 12 m dust Lance forward and the Vertex cluster's 19.73 m aft overhang (engine backs at X -190.70), 373.7 m, which is 13.7 m outside the Drive WORKING 220-360 m envelope. Before WSI the same sum was 321.2 m; the T-A farm stretch (+52.43 m) alone moves it out. Drive unchanged; the owner decides between raising the envelope, shortening the farm (fewer or fatter vessels) or a shorter cluster overhang."
 owner = "Owner (Drive ship-length envelope); WSI remaining problem WSI-P20"
 
+
+[[deviation]]
+id = "DEV-11"
+check = "inspect.shield_shadow"
+match = "WSI outboard structure beyond the shield shadow"
+kind = "GEOMETRY_ENVELOPE"
+limit_m = 38.0
+detail = "Built-geometry finding of the production promotion (inspect, whole vehicle). The PSA TD-F bypass collar runs outside the habitat ring sweep; its outer chords (r 37.10-37.76 m), the T-A farm thrust deck and forward guide frame tips (37.15-37.37 m) and the Ti node fittings (37.96 m) pass the shield shadow radius of 37.0 m (forward_shield.diameter 90 m / 2 less the 8 m radiator_shadow_margin), up to 0.96 m into the unshadowed dust stream. The radiator blades respect the same 37.0 m (WSI r_max_m). PSA sized the collar for loads only; the dust-exposure consequence (erosion of the chord caps and fittings) is not yet assessed. Geometry unchanged; the check accepts nothing beyond limit_m."
+owner = "PSA (pull the collar outer chord inside r 37.0 m, or shield the chord caps); WSI remaining problem WSI-P22"

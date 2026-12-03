@@ -207,6 +207,54 @@ are not modeled; the ring sectors carry only rough PROTOTYPE interior blocking.
   The M5 study shots and the M5/M6 hologram scene are retired (commit 038ae90); their numbers are in
   `references/evidence/m5_*.json`, and `shots/m5_subsystems.toml` still classifies the web viewer's subsystem hologram.
 
+## Ship architecture WSI-1.0 (Track F production configuration)
+
+The production ship is the corrected three-blade WSI-1.0 configuration (owner brief 2026-12-02 21:43Z; source WSI e7871cd), the
+fiction development reference of Track F. `data/architecture/` holds it and `src/wayfarer/architecture.py` reads it into the
+production frame (AFT at -L/2; the WSI frame is shifted -26.217 m):
+
+- `wsi_1_0.json`: configuration, dimensions, radiators (layout, H6a column), equipment, mounts, ledger, thermal ledger.
+- `wsi_1_0_structure.json`: the PSA-sized primary structure (members, groups, materials, 1,385 t ledger line; PSA snapshot 90b3dfd:
+  lambda 2.07-2.25, f1 0.098 Hz rising to 0.151 Hz dry).
+- `wsi_1_0_bodies.json`: placed rigid bodies in five depletion states (psa-input/1), the mass model's parts.
+- `wsi_1_0_assemblies.json`: the ISSA engineering assemblies at their ISSA maturity (M2-M3), exported from the ISSA 3D integration
+  with the WSI-1.0 placement corrections (`work/.../wsi/export_assemblies.py`).
+- `deviations.toml`: every difference between the architecture and an older production model or a Drive envelope, declared.
+- `clashes.toml`: every surface contact the vehicle inspection finds between a checked production part and other geometry, declared:
+  designed penetrations and mounts (casing crossings, boom roots, the ring A duct at its fluid coupling) and OPEN conflicts where the
+  ISSA/PSA geometry and the production crew route, refuge, docks and storage occupy the same space (WSI-P22..P27). Inspection refuses an
+  undeclared contact and a stale entry and reports the OPEN count.
+
+Reference values: departure 13,886 t, dry 4,937 t, loaded propellant 8,949 t (mission 8,774 t), structure 1,385 t, body 341.93 m
+(nozzle exit to shield face; 373.7 m overall with the Lance and the Vertex cluster overhang), 0.016 c, crew 12. TD-F bypass collar,
+CFRP-HM longerons, Al-Li frames, Ti fittings, T-A farm of 13 vessels (x 83.0-164.1), three radiator blades at 30/150/270 deg.
+
+**One owner per component.** The architecture generators (`components/architecture_parts.py`) draw the PSA structure (one mesh per
+member group, node fittings, radiator load fittings, `IF_SECTOR_*`), the H6a four-trunk column with saddles and section branches, the
+103 forward-pointing HOT fin manifolds per blade, the split LOW tabs, and the ISSA machinery per subsystem (L2 power units, district
+services, H6a in-line and aft-manifold hardware, L2 section internals, NaK loops, electrical, ECLSS hub, logistics, cryocoolers,
+MRU, EXT-TA at 210 deg). The production generators skip what the architecture owns: the production cage, the storage deck, keels and
+collar ties, the forward bypass collar members and the two Brayton proxies. Mass has one owner, the architecture ledger; meshes carry
+none.
+
+**Radiator.** HOT (1,800 K) runs from RADIATOR_AFT to x 12.80: the canon blade less the L2 section and its joint (`thermal_geometry.hot_area`);
+the canon area records are unchanged. A flat three-layer bulkhead follows, then L2 (896 K, 9.38 m, 46.1 MW), WARM (489.78 K computed,
+FT-09 adopts 490 K, 16.11 m, 5.50 MW) and LOW (320 K, 26.39 m, 1.59 MW), and the split LOW tabs to x 80.23. The HOT reactive reserve
+is a working result of the WSI thermal ledger, subject to the open thermal items (WSI-P13, WSI-P15). The split LOW tabs are their own kind (`radiator_tab`), not blade cells; inspection counts HOT cells plus the converted L2 length
+as the canon physical area.
+
+**Envelopes.** Outside the 13 m body, the PSA collar, farm deck and guide frames and their fittings are bounded like the blades: inside the
+rotor sweep clearance and the shield shadow (r 37.0 m), which they pass by up to 0.96 m (DEV-11, a measured 38.0 m limit). The ring ECLSS
+units ride in their ring assets under the rotor; the hub ORUs, ducts and flight computers are stationary spine equipment (WF_SERVICE).
+
+**Mission.** `operating_point.mission` takes the architecture ledger when the architecture is enabled; the pre-WSI parametric ship stays
+as `operating_point.research_mission` for the Track R Vertex studies, which therefore keep their results.
+
+**Checks.** `spec.validate` requires `architecture.check` (length, frame, blades, ledger closure, owners, zone and HOT positions).
+`tests/test_architecture.py` holds the deviation list exact: every failure of the production checks is declared, and no declared entry
+is stale. `inspect` adds the architecture report (families, H6a columns, manifolds, tabs, EXT-TA azimuth, radiator interfaces on the
+sector interfaces, deviations).
+
 ## Sources and implementation
 
 | Quantity | Current source | Implemented proxy |

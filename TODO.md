@@ -263,6 +263,45 @@ Two layers on one model: an **experience layer** for visitors and an **engineeri
 first-order study; surge nozzle feasibility, propellant, heat and duration limits (FD-S1 is adopted but not shown feasible);
 short-duration thermal storage; propellant management; equipment protection; crew restraints; habitat architecture.
 
+## A — WSI-1.0 production configuration: remaining problems (owner brief 2026-12-02 21:43Z)
+
+WSI-1.0 is the production configuration (docs/MODEL.md "Ship architecture WSI-1.0"). Each item is a real gap, declared in
+`data/architecture/deviations.toml` where a production check reports it; none is silently accepted. Squash and deployment wait for the owner.
+
+- [ ] **WSI-P20 Overall length envelope (DEV-10, owner).** Body 341.93 m; with the 12 m Lance and the Vertex cluster's 19.73 m aft
+      overhang the hardware is 373.7 m, 13.7 m over the Drive WORKING 220-360 m envelope. Owner choice: raise the envelope, shorten the
+      farm (fewer, fatter vessels) or shorten the cluster overhang.
+- [ ] **WSI-P09 He-3 storage density (DEV-09).** The T-A He-3 vessels are sized at the he3.py bounded 58.748 kg/m3; the owner-screen
+      58.61 kg/m3 leaves them 0.24 % short. A reference He-3 EOS check decides; a 0.2 m vessel stretch closes it if 58.61 stands.
+- [ ] **WSI-P18 Vessel seats and forward slide (DEV-04, DEV-05).** Re-size the skirt struts to the T-A vessel masses (margins -0.11 to
+      -0.40 at 1.5 g) and lengthen the forward V-link slide to >= 0.32 m (cold contraction 0.315 m).
+- [ ] **WSI-P19 Species lateral balance (DEV-06, DEV-07).** He-3 and H2 cannot load with zero lateral moment on the T-A azimuths
+      (538 and 459 t m); re-assign vessels or trim with deuterium.
+- [ ] **WSI-P17 Radiator root interface.** Root booms and stays land between the PSA frames (4 m pitch); Ti clamp fittings on the paired
+      longerons carry them. PSA to confirm the local longeron bending or add frames at the stations.
+- [ ] **WSI-P21 H6a aft run.** WSI-1.0 places the four-trunk column over the active HOT root; the run aft of it to the ISSA aft manifold
+      (pumps, valves, drive HX interface) is drawn on the same column line, but its routing past the inactive HOT root is not designed.
+- [ ] **WSI-P13 / WSI-P15 thermal.** Bulkhead layer temperatures bounded, not solved; the HOT reactive reserve after trunk shading is a
+      working result (WSI ledger), subject to the root shading and bulkhead uncertainties.
+- [ ] **PSA Brow deflection.** The Brow axial deflection is 412 mm in the PSA snapshot (lead case 189 mm); PSA to close it.
+- [ ] **WSI-P08 / P10 GNC.** Closed-loop TVC and the ring-spin crossing on flight hardware (bounded, not closed).
+- [ ] **WSI-P22 Collar outside the shield shadow (DEV-11).** The PSA bypass collar chords, farm deck and guide tips and node fittings
+      reach r 37.10-37.96 m, past the 37.0 m shadow radius (shield 45 m less the 8 m margin). PSA pulls the outer chord inside 37.0 m or
+      shields the chord caps; dust erosion not assessed.
+- [ ] **WSI-P23 Casing penetrations (CL-01..03, designed).** Sleeved casing cut-outs for the PSA collar, deck and guide members, the NaK
+      L2 branches and H6a drain lines, and the comms boom root fittings on PSA frame 00; the NaK mains run 0.06 m inside the 6.0 m casing
+      proxy, so a 150 mm casing (section 4 casing item) needs them moved inboard.
+- [ ] **WSI-P24 Two stores in the PU bay (CL-04).** Retire the production main battery and pulse bank (with their interfaces and
+      ride-through markers) for the ISSA store, or move them out of the ISSA power-unit bay and removal paths.
+- [ ] **WSI-P25 Ring A hub duct (CL-05, CL-06).** The ISSA ring A duct drum runs through hub 1's magnetic bearing B and touchdown bearing;
+      route it inside the bearing bore to the fluid coupling.
+- [ ] **WSI-P26 Ring hub crew routes (CL-07, CL-08).** The ISSA workshop, the PSA ring A cone, the ECLSS hub rack and the hub electrical
+      equipment (L3 source, LC-HAB, refuge bus, survival bridge) stand in the drums, spine ports and the swept volume of the rotating crew
+      tubes. Move the stationary ISSA hub equipment out of the tube sweep (x 67.8-77.9 m, r <= 25 m) and open the cone at the spine port.
+- [ ] **WSI-P27 Spine bore and forward fittings (CL-09, CL-10).** PSA's deck 15 web, tie and cone cross the crew trunk bore; the G1 pallets
+      stand in the storm shelter; the airlock, docks and targets sit in the PSA keel/diagonal bays. PSA bore frame and truss bays, a pallet
+      move, or station changes.
+
 ## O — Wayfarer Operating System track (owner brief 2026-11-21)
 
 The website as the ship's interface: one ship, one operating system, multiple devices. Rules: AGENTS.md "Wayfarer Operating

@@ -234,7 +234,8 @@ def structure(c,s):
     cylinder(c,'Engineering_Envelope',layout.at(s,p['engineering_center_x']),p['engineering_length_m'],p['engineering_radius_m'],material('Engineering',(.25,.36,.39)))
     # Exposed pair of Brayton proxies just forward of machinery; sizes are local choices.
     for j,yy in enumerate([-p['brayton_offset_y_m'],p['brayton_offset_y_m']]):
-        cylinder(c,f'Brayton_Train_{j+1}',layout.at(s,p['brayton_center_x']),p['brayton_length_m'],p['brayton_radius_m'],material('Generator',(.62,.48,.25)),yy,0,kind='generator_proxy')
+        if not arch_data.enabled(s):   # WSI-1.0: the three ISSA L2 power units (Brayton TAC each, POWER_STORAGE) carry the generators
+            cylinder(c,f'Brayton_Train_{j+1}',layout.at(s,p['brayton_center_x']),p['brayton_length_m'],p['brayton_radius_m'],material('Generator',(.62,.48,.25)),yy,0,kind='generator_proxy')
         empty(c,f'IF_POWER_BUS_{s["power"]["bus_names"][j]}',(layout.at(s,p['power_bus_x']),yy,0))
     for j,xx in enumerate(habitat_ring.centers(s)):
         # P1-008: the hub mechanisms themselves live in WF_ROTOR_INTERFACE (stationary) and the habitat files (rotating).
@@ -448,6 +449,11 @@ def thermal(c,s,assets):
     # RAD-ZONE / Graded Thermal Blade (owner briefs 2026-11-01): the thermal bulkhead, WARM and LOW sections ahead of the hot blade.
     if 'zones' in s['radiators']:
         radiator_zones_geometry(c,s)
+    # WSI-1.0 (owner brief 2026-12-02): H6a trunk column, HOT fin manifolds and split LOW tabs on the same blade planes.
+    import architecture as arch_data
+    if arch_data.enabled(s):
+        import architecture_parts
+        architecture_parts.thermal_hardware(c,s)
     # Q38: candidate warm panels flanking the bypass-collar truss in each blade plane (removed 2026-11-01: enabled = false).
     import bmesh
     q=s['thermal']['loops']['candidate_panels'];warm=material('WarmPanel',(.42,.36,.30))

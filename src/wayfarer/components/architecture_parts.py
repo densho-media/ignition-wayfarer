@@ -7,8 +7,10 @@ transition and hub cone), node fittings at every primary joint, and the sector i
 The FE-only members (load introduction links, vessel-wall links) are analysis geometry and are never drawn; the thrust ring, the nozzle
 pickups and the spine stay with revision.structure, which draws them in their production form (PSA sized the same parts)."""
 import math
+from functools import lru_cache
+
 import architecture
-from common import cylinder_mesh, empty, material, mesh
+from common import cylinder_mesh, empty, material, mesh, tag
 
 # member family -> (display material name, colour, role)
 FAMILY = {
@@ -99,3 +101,146 @@ def sector_interfaces(c, s, stations, radius):
     obj = mesh(c, 'Arch_Radiator_Load_Fittings', vs, fs, material('Structure_Fitting_Ti', (.62, .63, .66)), kind='primary_structure')
     _stamp(obj, s, family='fitting', role='radiator root boom and stay load fittings: Ti clamp across the paired longerons at each station and blade plane',
            mass_owner='architecture ledger STRUCTURE (fittings)')
+
+
+def _P(x, a, u, t):
+    """Point at axial x on the blade plane at azimuth a (rad): u radial from the axis along the plane, t normal to it (+ toward the blade's
+    local +z, the SP-51 crawler face)."""
+    return (x, u*math.cos(a)-t*math.sin(a), u*math.sin(a)+t*math.cos(a))
+
+
+def thermal_hardware(c, s):
+    """The WSI-1.0 blade hardware the production radiator generator has no parameters for, on the three production blade planes:
+    the H6a four-trunk column on the -z face with its shared saddles and section branches, the forward-pointing HOT fin manifolds and the
+    split LOW forward tabs. Mass stays in the architecture ledger (ISSA thermal rows); these meshes carry none."""
+    C = architecture.config(s)['radiators']; h = C['h6a']; d = architecture.dx(s); lay = architecture.radiator_layout(s)
+    CF = architecture.config(s)
+    m_tr = material('H6a_Trunk', (.42, .40, .38)); m_sad = material('H6a_Saddle', (.30, .31, .33)); m_man = material('Hot_Fin_Manifold', (.20, .22, .24))
+    m_tab = material('RadiatorZoneLOW_Tab', (.66, .84, .98))
+    r_tr = h['r_outer_m']; x0, x1 = h['x'][0]+d, h['x'][1]+d
+    for a_deg in architecture.blades(s):
+        a = math.radians(a_deg); tag_ = f'{a_deg:.0f}'
+        xa = h6a_aft_station(s)                   # the column runs from the ISSA aft manifold (drive HX interface, pumps) to the HOT front
+        trunks = [dict(p0=_P(xa, a, t['u'], t['t']), p1=_P(x1-0.3, a, t['u'], t['t']), r=r_tr) for t in h['trunks']]
+        o = mesh(c, f'Arch_H6a_Trunk_Column_{tag_}', *_segments(trunks, 12), m_tr, kind='radiator_trunk')
+        _stamp(o, s, role='H6a Li supply/return trunks, two redundant pairs (A low, B high), insulated (FT-01); column on the -z face 2.17 m off the '
+               'blade plane, 0.15 m clear of the root chords, +z face kept for the SP-51 crawler', blade_az=a_deg, trunks=len(h['trunks']),
+               diameter_m=round(h['D_m'], 4), mass_owner='architecture ledger TH-H6A-TRUNKS', note=h['note'],
+               aft_run='OPEN WSI-P21: WSI-1.0 places the column over the active HOT root; ISSA drew its aft manifold (pumps, valves, drive HX '
+                       'interface) at the legacy drive HX, inside the Vertex cluster bay. Here the manifold sits just forward of the cluster bay and the '
+                       'column starts there; the H6a-to-cluster hot interface is not designed')
+        sad = []
+        for q in CF['mounts']:
+            if q.get('item') == 'TH-H6A-TRUNKS' and abs(q.get('blade_az', -1)-a_deg) < 1e-6:
+                sad.append(dict(p0=_P(q['x']+d, a, h['trunks'][0]['u']-r_tr-0.12, h['trunks'][0]['t']), p1=_P(q['x']+d, a, h['trunks'][-1]['u']+r_tr, h['trunks'][0]['t']),
+                                r=0.10 if q['type'] == 'anchor' else 0.07))
+        o = mesh(c, f'Arch_H6a_Saddles_{tag_}', *_segments(sad, 8), m_sad, kind='radiator_trunk_support')
+        _stamp(o, s, role='H6a shared saddle towers (anchor thick, slide thin) on PSA casing frames', blade_az=a_deg, saddles=len(sad),
+               mass_owner='architecture ledger TH-H6A-TRUNKS')
+        br = []
+        for x in h['branches_x']:
+            for k, side in ((0, -1), (2, 1)):
+                t = h['trunks'][k]; br.append(dict(p0=_P(x+d, a, t['u'], t['t']+r_tr), p1=_P(x+d, a, lay['r_root']+0.65, side*0.2), r=0.12))
+        o = mesh(c, f'Arch_H6a_Branches_{tag_}', *_segments(br, 8), m_tr, kind='radiator_trunk')
+        _stamp(o, s, role='section branches: pair A to the -z root header, pair B through the root transition band to the +z header',
+               blade_az=a_deg, branches=len(br), mass_owner='architecture ledger TH-H6A-TRUNKS')
+        man, x = [], lay['manifold_x'][0]
+        while x <= lay['hot_x'][1]+1e-6:
+            for sgn in (-1, 1):
+                man.append(dict(p0=_P(x, a, lay['r_root']+0.4, sgn*0.12), p1=_P(x, a, lay['r_outer']-0.3, sgn*0.12), r=0.05))
+            x += lay['manifold_pitch_m']
+        o = mesh(c, f'Arch_Hot_Fin_Manifolds_{tag_}', *_segments(man, 6), m_man, kind='radiator_manifold')
+        _stamp(o, s, role='HOT fin manifolds (DR-3D-04): Li heat-pipe fins point forward 1.47 m from each radial manifold', blade_az=a_deg,
+               manifolds=len(man)//2, pitch_m=lay['manifold_pitch_m'], planform_m2=0.0, emitting=False,
+               mass_owner='architecture ledger HOT fin manifolds')
+        lt = lay['low_tabs']; tx0, tx1 = lt['x'][0]+d, lt['x'][1]+d; r0, r1 = lt['r']
+        for sgn, side in ((-1, 'A'), (1, 'B')):
+            w = sgn*lt['t_offset_m']; th = 0.03
+            vs = [_P(xx, a, rr, w+dt) for dt in (-th, th) for xx, rr in ((tx0, r0), (tx1, r0), (tx1, r1), (tx0, r1))]
+            fs = [(0, 1, 2, 3), (7, 6, 5, 4), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)]
+            o = mesh(c, f'Arch_LOW_Tab_{tag_}_{side}', vs, fs, m_tab, kind='radiator_tab')      # own kind: not a blade cell (FGR-005 blade measures)
+            _stamp(o, s, role='LOW forward tab: single-face panel 1.0 m off the blade plane, straddling the bypass collar truss (outer face white, '
+                   'inner face low-e), hung from the collar truss nodes on sliding clevises', blade_az=a_deg, thermal_zone='LOW', radiator_section='LOW',
+                   planform_m2=(tx1-tx0)*(r1-r0), emitting_faces=1, mass_owner='architecture ledger RAD-LOWTAB + WSI split-panel row', note=lt['note'])
+
+
+ASSEMBLIES = 'data/architecture/wsi_1_0_assemblies.json'
+
+
+@lru_cache(maxsize=2)
+def _assemblies(rel):
+    import json
+    return json.loads((architecture.ROOT/rel).read_text())
+
+
+def assemblies(s):
+    return _assemblies((s.get('architecture') or {}).get('assemblies', ASSEMBLIES))
+
+
+def h6a_aft_station(s):
+    """Production x where the H6a column and its aft manifold start: 1.2 m forward of the Vertex cluster's forward bay face (the ISSA
+    aft manifold, drawn at the legacy drive HX inside today's cluster bay, moves forward rigidly to clear it; WSI-P21)."""
+    d = architecture.dx(s); x = assemblies(s)['h6a_aft_x']+d
+    import vertex_cluster
+    if vertex_cluster.active(s):
+        st = vertex_cluster.stations(s); x = max(x, st['bay']+st['bay_length']/2+1.2)
+    return x
+
+
+RING_ASSETS = ('HABITAT_A', 'HABITAT_B')
+
+
+def _owner_asset(p):
+    """The production asset that holds an ISSA part. ISSA's HABITAT rows split three ways because WF_HABITAT is only the assembly of the
+    two ring assets: the ring ECLSS units (ECLSS_A*, ECLSS_B*) ride in their rotating ring, the axial hub ORUs, ducts and flight
+    computers are non-rotating spine equipment (SERVICE)."""
+    import re
+    if p['subsystem'] != 'HABITAT':
+        return p['subsystem']
+    m = re.match(r'ECLSS_([AB])\d', p['name'])
+    return f'HABITAT_{m.group(1)}' if m else 'SERVICE'
+
+
+def machinery(c, s, subsystem):
+    """The ISSA engineering assemblies of one production subsystem (data/architecture/wsi_1_0_assemblies.json, exported from the ISSA 3D
+    integration with the WSI-1.0 placement corrections): one mesh per part as ISSA built it (M2-M3), in the production frame. Mass stays in
+    the architecture ledger; the parts carry their ISSA meaning, mass share, maturity and register as properties."""
+    from mathutils import Matrix
+    import bpy
+    A = assemblies(s); d = architecture.dx(s); shift = Matrix.Translation((d, 0, 0)); mats = {}; made = {}; n = 0
+    for p in A['parts']:
+        if _owner_asset(p) != subsystem:
+            continue
+        T = shift
+        if p['family'] == 'h6a_hardware' and '_Aft_' in p['name']:
+            if p['name'].endswith('_Aft_PumpRemoval'):
+                continue          # ISSA path to the legacy drive-bay hatch: no longer a route (WSI-P21)
+            T = Matrix.Translation((h6a_aft_station(s)-(A['h6a_aft_x']+d), 0, 0)) @ shift
+        key = p['mesh']
+        if key not in made:
+            m = A['meshes'][key]; me = bpy.data.meshes.new('Arch_'+key); me.from_pydata([tuple(v) for v in m['v']], [], [tuple(f) for f in m['f']]); me.update()
+            made[key] = me
+        col = tuple(p['colour']); mk = f"Arch_{p['family']}_{'%.2f_%.2f_%.2f' % col}"
+        if mk not in mats:
+            mats[mk] = material(mk, col)
+        me = made[key]
+        if not me.materials:
+            me.materials.append(mats[mk])
+        o = bpy.data.objects.new('Arch_'+p['name'], me); c.objects.link(o)
+        o.matrix_world = T @ Matrix([p['matrix'][4*i:4*i+4] for i in range(4)])
+        tag(o, 'Arch_'+p['name'], kind='architecture_assembly', source=p['props'].get('register') or 'ISSA C1.0 via WSI-1.0')
+        if subsystem in RING_ASSETS:      # ring-mounted units turn with their rotor (parented in the rotor frame like the hub parts)
+            rotor = bpy.data.objects[f'Rotor_{RING_ASSETS.index(subsystem)+1}']
+            o.parent = rotor; o.matrix_parent_inverse = rotor.matrix_world.inverted()
+        _stamp(o, s, family=p['family'], mass_owner='architecture ledger (ISSA rows)', **p['props'])
+        n += 1
+    if subsystem == 'THERMAL':
+        mat = material('NaK_Loop', (.62, .46, .20))
+        for q in A['tubes']:
+            pts = [(x+d, y, z) for x, y, z in q['points']]
+            ms = [dict(p0=a, p1=b, r=q['r']) for a, b in zip(pts, pts[1:])]
+            o = mesh(c, 'Arch_'+q['name'], *_segments(ms, 10), mat, kind='architecture_assembly')
+            _stamp(o, s, family='nak_loops', role='NaK transport loop from the L2 power unit to the L2 section headers (inside the casing, branches '
+                   'turned to the production blade planes)', mass_owner='architecture ledger (ISSA L2 rows)')
+            n += 1
+    return n
