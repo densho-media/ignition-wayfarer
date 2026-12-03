@@ -118,9 +118,9 @@ def strength_fix(b, env, K=a3.K_EFF):
 
 
 def run(tag, concept, deck, rotor, ring=False, mats=None, target=LAM_TARGET, passes=10, n_states=3, src='wsi', log=print, f1_min=F1_MIN,
-        start=None):
-    t0 = time.time(); hs = run3.hist(n_states, src)
-    b = m3.Build3(concept, hs[0]['cfg'], deck=deck, rotor=rotor, guide_ring=ring, mats=mats or {})
+        start=None, hs=None, build_kw=None):
+    t0 = time.time(); hs = hs or run3.hist(n_states, src); build_kw = dict(build_kw or {})
+    b = m3.Build3(concept, hs[0]['cfg'], deck=deck, rotor=rotor, guide_ring=ring, mats=mats or {}, **build_kw)
     b.attach(hs[0]['cfg']['bodies']); mc = b.mass_check(hs[0]['cfg']['bodies'])
     if start:
         sd = json.loads(Path(start).read_text())
@@ -182,7 +182,7 @@ def run(tag, concept, deck, rotor, ring=False, mats=None, target=LAM_TARGET, pas
     cs = an.cases(b, hs); env = a3.envelope3(b, cs); jt, per = an.joints(b, env)
     sm, by = b.structure_mass(); m1 = group_mass(b)
     added = {g: (m1.get(g, 0)-m0.get(g, 0))/1e3 for g in m1 if abs(m1.get(g, 0)-m0.get(g, 0)) > 50.0}
-    out = dict(tag=tag, thrust_at=THRUST_AT, concept=concept, deck=deck, rotor=rotor, guide_ring=ring, mats=mats or {}, source=hs[0]['cfg']['id'], target=target,
+    out = dict(tag=tag, build=build_kw, snapshot=hs[0]['cfg'].get('snapshot'), thrust_at=THRUST_AT, concept=concept, deck=deck, rotor=rotor, guide_ring=ring, mats=mats or {}, source=hs[0]['cfg']['id'], target=target,
                mass_check=mc, strength_members_t=strength_members, strength_joints_t=res['joints_t'], strength_failing=failing,
                members_t=sm/1e3, joints_t=jt/1e3, structure_t=sm/1e3+jt/1e3, stiffening_t=sm/1e3-strength_members,
                added_by_group_t=dict(sorted(added.items(), key=lambda kv: -kv[1])), by_family_t={k: v/1e3 for k, v in by.items()},

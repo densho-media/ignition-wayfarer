@@ -35,24 +35,16 @@ import c11  # noqa: E402
 import closure3 as c3  # noqa: E402
 import model3 as m3  # noqa: E402
 import wsi_bodies as wb  # noqa: E402
+import case3 as cs3  # noqa: E402
 import matlib3  # noqa: E402,F401  (registers PSA-adopted materials)
 
 OUT = H.parent / 'results' / 'p3_handoff'; OUT.mkdir(parents=True, exist_ok=True)
 ZONES = [('drive/aft thrust', -150, -110), ('cage aft', -110, -40), ('cage mid', -40, 40), ('cage fwd', 40, 94), ('farm', 94, 190), ('Brow', 190, 200)]
 
 
-def build(path, ref, bodies=None, deck_shift=0.0, bodies_ref=None):
-    d = json.loads(Path(path).read_text())
-    hs = wb.load_body_snapshot(bodies, bodies_ref) if bodies else wb.history(3, ref=ref)
-    d['deck_shift'] = deck_shift
-    for s in hs:
-        s['cfg'].setdefault('parts', s['cfg']['bodies'])
-    c3.THRUST_AT = d.get('thrust_at', 'noz')
-    b = m3.Build3(d['concept'], hs[0]['cfg'], deck=d['deck'], rotor=d['rotor'], guide_ring=d['guide_ring'], mats=d['mats'], deck_shift=deck_shift)
-    for g, s in d['sections'].items():
-        if g in b.sec:
-            b.sec[g].update(s)
-    b.update_sections()
+def build(path, ref, bodies=None, deck_shift=None, bodies_ref=None, mru_lanes=None):
+    d, b, hs, bkw = cs3.load_case(path, ref, bodies, bodies_ref, dict(deck_shift=deck_shift, mru_lanes=mru_lanes))
+    d['build_used'] = bkw
     return d, b, hs
 
 
@@ -208,14 +200,9 @@ def constraints(d):
     ]
 
 
-def main(path, ref=None, bodies=None, deck_shift=0.0, bodies_ref=None):
-    d, b, hs = build(path, ref, bodies, deck_shift, bodies_ref); b.attach(hs[0]['cfg']['bodies'])
-    if bodies:
-        sn = hs[0]['cfg']['snapshot']; st = dict(wb.stamp(None), wsi_sha=sn['wsi_sha'], wsi_config_id=sn['wsi_config_id'], wsi_sources=None,
-                                                 body_snapshot=sn['body_snapshot'], body_snapshot_commit=(wb.resolve(bodies_ref) if bodies_ref else None), interface=wb.BODY_SCHEMA, deck_shift=deck_shift,
-                                                 frame=sn.get('frame'), production_spec_sha=sn.get('production_spec_sha'), production_pin=sn.get('production_pin'))
-    else:
-        st = wb.stamp(ref)
+def main(path, ref=None, bodies=None, deck_shift=None, bodies_ref=None, mru_lanes=None):
+    d, b, hs = build(path, ref, bodies, deck_shift, bodies_ref, mru_lanes); b.attach(hs[0]['cfg']['bodies'])
+    st = cs3.provenance(d, hs, ref, bodies_ref, d['build_used'])
     V, env, u = verify(b, hs, d)
     sm, by = b.structure_mass(); jt, _ = an.joints(b, env)
     band = {}
@@ -232,7 +219,7 @@ def main(path, ref=None, bodies=None, deck_shift=0.0, bodies_ref=None):
     out = dict(provenance=dict(st, closure=str(Path(path).name), variant=d['tag'], concept=d['concept'], deck=d['deck'], rotor=d['rotor'],
                                mats=d['mats'], thrust_at=d.get('thrust_at')),
                verification=V, verification_ok=all(v.get('ok') for v in V.values()),
-               structure=dict(members_t=sm/1e3, fittings_t=jt/1e3, total_t=sm/1e3+jt/1e3, by_family_t={k: v/1e3 for k, v in by.items()},
+               structure=dict(members_t=sm/1e3, fittings_t=jt/1e3, total_t=sm/1e3+jt/1e3, by_family_t={k: v/1e3 for k, v in by.items()}, mru_clearance_m=b.mru_clearance()[0], mru_governing=b.mru_clearance()[1], mru_lane_caps=b.lane_log,
                               by_zone_members_t=band, note='WSI adds casing / rotating structure and WSI hardware itself; tank shells stay in tankage'),
                stability=dict(rows=stab, target=c3.LAM_TARGET, tvc=(str(dyn.name) if dyn.exists() else 'not run on this variant')),
                modal=modal(b, hs), stiffness=dict(beam_equivalent=beam_equivalent(b)), deformation=deformation(b, hs, d['tag']),
@@ -245,6 +232,6 @@ def main(path, ref=None, bodies=None, deck_shift=0.0, bodies_ref=None):
 if __name__ == '__main__':
     p = argparse.ArgumentParser(); p.add_argument('closure'); p.add_argument('--wsi', default=None)
     p.add_argument('--bodies', default=None, help='psa-input/1 body snapshot (WSI-placed bodies) instead of PSA placement')
-    p.add_argument('--deck-shift', type=float, default=0.0)
+    p.add_argument('--deck-shift', type=float, default=None); p.add_argument('--mru-lanes', action='store_true', default=None)
     p.add_argument('--bodies-ref', default=None, help='WSI commit to read the snapshot from (immutable)'); a = p.parse_args()
-    main(a.closure, a.wsi, a.bodies, a.deck_shift, a.bodies_ref)
+    main(a.closure, a.wsi, a.bodies, a.deck_shift, a.bodies_ref, a.mru_lanes)

@@ -24,6 +24,12 @@ from model import X_RING, X_TRANS, X_CAGE_END, R_SPINE, NOZ_R  # noqa: E402
 
 K_RING = (93.65, 106.95, 31.5)
 RING_X = (97.29936, 103.29936)
+# MRU transfer lanes (SSI K-MRU-F flight r 2.9 +- 0.55 and K-MRU-Y yard r 3.6 +- 0.85, az 255 / 285, x -92.7..92.0; ISSA owns them,
+# WSI member check 2026-12-02). A member whose tube would reach into a lane keeps its area (mass, axial stiffness) but takes a
+# smaller radius and a thicker wall; LANE_CLEAR = tolerance 0.025 + thermal + margin. Option mru_lanes=True (or a list of lanes).
+MRU_LANES = [(-92.7, 92.0, 2.9, 0.55), (-92.7, 92.0, 3.6, 0.85)]
+MRU_LANE_AZ = (255.0, 285.0)
+MRU_LANE_CLEAR = 0.05
 R_HOOP_IN, R_HOOP_OUT = 35.0, 37.0          # outer farm chords (outside the 34.2 m outer vessel envelope)
 SKIRT_PTS = 6
 K_SKIRT = [2.0e9, 2.0e9, 2.0e9, 1.0e7, 1.0e7, 1.0e7]          # per skirt point, global axes (PROTOTYPE: skirt EA/L ~ 1.4e10 N/m total)
@@ -45,6 +51,7 @@ class Build3(mdl.Build):
     def __init__(self, concept, cfg, deck='A', rotor='hub', deck_depth=None, slice_m=4.0, **kw):
         self.deck_kind = deck; self.slice_m = slice_m; self.deck_depth = deck_depth; self.guide_ring = kw.pop('guide_ring', False)
         # deck_shift: TD-D aft layer moved forward of the K-RING sweep end (WSI-1.0 member check: 0.65 m clears the 0.47 m chords)
+        lanes = kw.pop('mru_lanes', False); self.lanes = (MRU_LANES if lanes is True else list(lanes or [])); self._caps = None; self.lane_log = {}
         self.deck_shift = float(kw.pop('deck_shift', 0.0)); self.k_ring = (K_RING[0], K_RING[1]+self.deck_shift, K_RING[2])
         self.farm = cfg['farm']; self.brow = cfg['brow']
         cfg = dict(cfg); cfg['parts'] = cfg['bodies']
@@ -587,6 +594,45 @@ class Build3(mdl.Build):
         self.m.mass(n, mass)
         if J is not None and np.any(J):
             self.m.inertia(n, J)
+
+    def lane_caps(self):
+        """Largest tube radius per section group that keeps every member out of the MRU lanes (computed once; geometry is fixed)."""
+        if self._caps is None:
+            X = np.array(self.m.X); caps = {}
+            for e, md in zip(self.m.el, self.meta):
+                if e['kind'] == 'spring' or md['fam'] in ('iface', 'mount') or md['group'] not in self.sec:
+                    continue
+                a, c = X[e['a']], X[e['b']]; P = np.outer(1-np.linspace(0, 1, 9), a)+np.outer(np.linspace(0, 1, 9), c)
+                for x0, x1, rl, rr in self.lanes:
+                    if max(a[0], c[0]) < x0-1 or min(a[0], c[0]) > x1+1:
+                        continue
+                    for azl in MRU_LANE_AZ:
+                        q0 = np.array([x0, rl*math.cos(math.radians(azl)), rl*math.sin(math.radians(azl))]); q1 = q0.copy(); q1[0] = x1
+                        ab = q1-q0; t = np.clip(((P-q0) @ ab)/(ab @ ab), 0, 1)
+                        d = float(np.linalg.norm(P-(q0+np.outer(t, ab)), axis=1).min())-rr
+                        caps[md['group']] = min(caps.get(md['group'], 9.0), d-MRU_LANE_CLEAR)
+            self._caps = caps
+        return self._caps
+
+    def update_sections(self):
+        """Sections to elements; with MRU lanes, a group over its lane cap keeps its area at the capped radius (thicker wall), and the
+        cap bounds later stiffening (rmax)."""
+        if self.lanes:
+            for g, cap in self.lane_caps().items():
+                s = self.sec[g]
+                if s['r'] > cap > 0.05:
+                    r0 = s['r']; s['t'] = s['t']*r0/cap; s['r'] = cap; self.lane_log[g] = (round(r0, 3), round(cap, 3), round(s['t']*1e3, 1))
+                s['rmax'] = min(s.get('rmax', 9.0), max(cap, 0.05))
+        super().update_sections()
+
+    def mru_clearance(self):
+        """Smallest tube-surface clearance to the MRU lanes over all members (m; negative = intrusion)."""
+        lanes = self.lanes or MRU_LANES; saved = self.lanes, self._caps; self.lanes, self._caps = lanes, None
+        try:
+            caps = self.lane_caps()
+        finally:
+            self.lanes, self._caps = saved
+        return min(((cap+MRU_LANE_CLEAR-self.sec[g]['r'], g) for g, cap in caps.items()), default=(None, None))
 
     def mass_check(self, bodies):
         """Mass, centre and inertia tensor of the FE representation (point masses + rotary inertia of the body nodes, structure
