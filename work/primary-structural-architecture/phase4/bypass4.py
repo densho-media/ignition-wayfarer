@@ -117,6 +117,11 @@ def main(a):
     else:
         sets = {x: [(envelope(b, x)[0], 'union envelope')] for x in STATIONS}
     zones = {x: zone_groups(b, sorted(set().union(*[set(o) for o, _ in sets[x]]))) for x in STATIONS}
+    if a.zone_mat:            # bypass zone material (the zone's diag/frame/modframe groups), recorded in the closure
+        for g in sorted(set().union(*zones.values())):
+            if g.split(':')[0] in ('diag', 'frame', 'modframe') and b.sec[g]['mat'] != a.zone_mat:
+                print('zone material', g, b.sec[g]['mat'], '->', a.zone_mat, flush=True); b.sec[g]['mat'] = a.zone_mat
+        b.update_sections()
     print('event sets', {x: [(len(o), nm) for o, nm in v] for x, v in sets.items()}, 'zones', zones, flush=True)
     log = []; ok = False
     for it in range(a.passes):
@@ -162,6 +167,6 @@ def main(a):
 if __name__ == '__main__':
     p = argparse.ArgumentParser(); p.add_argument('closure'); p.add_argument('--tag'); p.add_argument('--passes', type=int, default=12); p.add_argument('--cap', type=float, default=2.0, help='max wall growth per pass')
     p.add_argument('--events', action='store_true', help='size against each distinct damage_geo3 event set instead of the union envelope')
-    p.add_argument('--stations', type=float, nargs='*')
+    p.add_argument('--stations', type=float, nargs='*'); p.add_argument('--zone-mat', help='material of the bypass zone diag/frame/modframe groups')
     p.add_argument('--lam-dmg', type=float, default=LAM_DMG, help='damaged lambda target (1.2; 1.35 with the IV.3 stiffness knockdown 0.886)')
     main(p.parse_args())
