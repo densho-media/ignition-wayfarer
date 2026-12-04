@@ -479,7 +479,7 @@ Isolated spine damage and combined spine+cage damage are therefore different ans
 | On-axis damage radius ≤ 4.5 m, X −87 to 93.6 | NOMINAL (byp4) |
 | Spine + one rail pair + frame | NOMINAL at X −53 and X +43 (byp4); otherwise the pair-loss class of the station (REDUCED or better on byp4) |
 | On-axis radius ≥ 5.5 m (cuts every rail sector) | CATASTROPHIC: outside the envelope |
-| Spine severance inside the rotor bay (X 93.6–107.65) | CATASTROPHIC: outside the envelope, owner residual-risk decision (R9-D) |
+| Spine severance inside the rotor bay (X 93.6–107.65) | CATASTROPHIC: outside the envelope. **Owner 2026-12-04 05:46Z: accepted as residual risk, with the R9-D sleeve and WSI utility separation** |
 
 **Coast, ring rotation, thermal, repair.**
 - **Coast:** after shutdown the loads are spin reaction and thermal only. The S-AFT freed piece hangs on stops and ties laterally as
@@ -614,10 +614,10 @@ SH-01..10 sized to the handoff envelope (`phase4/harden4.py`, `harden_size4.py`)
 | R6 | Ring balance tolerance or mid-burn spin-rate change | none | WSI I-08 and the rotor schedule |
 | R7 | SC-06R per-event bypass at X −55, +1, +57 to damaged λ ≥ 1.35 | +141 t (WSI-1.0) / +139 t (MAT2) | inside every WSI-1.1 closure |
 | R8 | Shutdown trip: detection to ramp ≤ 0.3 s, thrust zero ≤ 2 s, post-damage impulse ≤ 1.2 full-thrust s; hard-wired structural trip | none | Drive sequencing owner. Fallback: thicken bypass groups to the t_d 1.0 s envelope (a few t) |
-| R9 | Spine damage: R9-A stops (gap 0.30 m), R9-C modules, R9-D sleeve; survivable envelope on-axis ≤ 4.5 m, X −87 to 93.6 | ≈ 9 t | Utility separation (WSI items 2–5). **S-HUB severance (X 93.6–107.65) stays CATASTROPHIC: owner residual-risk decision** |
+| R9 | Spine damage: R9-A stops (gap 0.30 m), R9-C modules, R9-D sleeve; survivable envelope on-axis ≤ 4.5 m, X −87 to 93.6 | ≈ 9 t | Utility separation (WSI items 2–5). **S-HUB severance (X 93.6–107.65) stays CATASTROPHIC: accepted residual risk (owner 2026-12-04), sleeve + utility separation required** |
 
 **Closure statement.**
 - WSI-1.1 it2 is numerically closed and closed at the robust target, with SC-06R pair loss, the R8 transient and the S-AFT spine
   envelope met.
 - It is **not fully robustly closed**: the explicit fittings (R3) are booked but not inside the stiffness loop, R4 is unsized,
-  post-buckling, plasticity and fitting slip are not modelled, and the S-HUB spine cut is an open residual risk for the owner.
+  post-buckling, plasticity and fitting slip are not modelled. The S-HUB spine cut is an accepted residual risk (owner 2026-12-04).
