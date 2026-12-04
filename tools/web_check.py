@@ -1534,6 +1534,12 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                                      "second_why: r.second && r.second.why, overflow: document.documentElement.scrollWidth > innerWidth}; })()")
                         record_check(f'the burn, chapter {ch}: the Burnmod moves the limit of the run before it, no horizontal overflow',
                                      bool(hc) and (not own or (hc['first_why'] == ch and hc['second_why'] != ch)) and hc['second_s'] > gain * hc['first_s'] and not hc['overflow'], **(hc or {}))
+                    # the closing page: all seven on one body, one row per chapter, the stack above the natural body
+                    page.js("document.querySelector('#b-stack').click()"); time.sleep(4); page.screenshot(out / 'burn_14_stack.png')
+                    sk = page.js("(() => ({stage: window.__burn.ui.stage, rows: document.querySelectorAll('#b-compare tbody tr').length, mods: window.__burn.ui.mods.length, "
+                                 "overflow: document.documentElement.scrollWidth > innerWidth}))()")
+                    record_check('the burn, closing page: all seven Burnmods on one body, one row per chapter, no horizontal overflow',
+                                 bool(sk) and sk['stage'] == 'stack' and sk['rows'] == 7 and sk['mods'] == 7 and not sk['overflow'], **(sk or {}))
                 else:
                     record_check('the burn: the 3D chapter starts', False)
             # Engineering · Fusion engine, on the phone: the page ledger reproduces the study's check points

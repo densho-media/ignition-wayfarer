@@ -238,7 +238,7 @@ function say(html, actions = []) {
 function once(key, html) { if (ui.said.has(key)) return; ui.said.add(key); say(html, [['Skip ahead', skip, 'quiet']]); }
 function setStage(s) {
   ui.stage = s; $('#burn').dataset.stage = s;
-  const order = ['intro', 'burn1', 'limit', 'anatomy', 'discovery', 'fit', 'burn2', 'compare'], step = { intro: 0, burn1: 0, limit: 1, anatomy: 1, discovery: 2, fit: 2, burn2: 3, compare: 4 }[s];
+  const order = ['intro', 'burn1', 'limit', 'anatomy', 'discovery', 'fit', 'burn2', 'compare', 'stack'], step = { intro: 0, burn1: 0, limit: 1, anatomy: 1, discovery: 2, fit: 2, burn2: 3, compare: 4, stack: 4 }[s];
   $$('#b-steps li').forEach((li, i) => { li.dataset.on = i === step ? 'now' : i < step ? 'done' : ''; });
   if (window.wos && window.wos.scenario) window.wos.scenario({ label: `${ui.mods.includes(C.mod) ? C.chipAfter : C.chipBefore} · ${RUN.g} G`, class: 'SIM' });
   return order.indexOf(s);
@@ -518,12 +518,32 @@ function compare() {
 <p class="meta">The ship: holding ${RUN.g} G on the departure mass takes ${Math.round(D.ship.mass_kg * G0 * RUN.g / 1e6).toLocaleString('en')} MN, and today's drive gives ${(2 * D.ship.jet_power_W / D.ship.ve / 1e6).toFixed(1)} MN at its full exhaust velocity. The second run would have burned ${Math.round(b.prop / 1e3).toLocaleString('en')} t of reaction mass. This is a research load, not a Wayfarer flight.</p>
 <p class="meta">${C.trust(RUN.g)} Price of the Mod: ${M.cost.toLowerCase()}</p>
 <canvas id="b-env" aria-label="Chart: load against the time a person can keep working, before and after the Burnmod"></canvas>
-<p>${C.next ? `<button id="b-next">Next chapter: ${CH[C.next].title}</button> ` : ''}<a class="button${C.next ? ' secondary' : ''}" href="${ENG}">Open the engineering view</a> <button class="secondary" id="b-again">Start this chapter over</button></p>`;
-  $('#b-again').onclick = () => chapter(C.mod); if (C.next) $('#b-next').onclick = () => chapter(C.next);
+<p>${C.next ? `<button id="b-next">Next chapter: ${CH[C.next].title}</button> ` : '<button id="b-stack">See all seven on one body</button> '}<a class="button${C.next ? ' secondary' : ''}" href="${ENG}">Open the engineering view</a> <button class="secondary" id="b-again">Start this chapter over</button></p>`;
+  $('#b-again').onclick = () => chapter(C.mod); if (C.next) $('#b-next').onclick = () => chapter(C.next); else $('#b-stack').onclick = stack;
   say(C.close.length > 2 || !capped ? C.close(a, b, capped) : `An hour, and you are still working. Before, you lasted ${mmss(a.t)}.`);
   requestAnimationFrame(drawEnvelope);
 }
-function drawEnvelope() {
+// ---- the closing page: all seven on one body, each chapter's limit before and after its Burnmod (the model's hold(), not the flown runs) ----
+const fmtT = T => T == null || !Number.isFinite(T) || T >= 3600 ? 'over an hour' : T > 120 ? mmss(T) : `${Math.round(T)} s`;
+function stack() {
+  const all = [...CH.neural.base, 'neural']; ui.mods = all; ui.run = null;
+  setStage('stack'); show('anatomy'); anatomy.setAxis('chest'); anatomy.view('side', controls); anatomy.focus(['bone', 'lung', 'heart', 'head', 'organs', 'pool', 'flow', 'mod']);
+  $$('#a-layers input').forEach(i => { i.checked = anatomy.layers[i.value].visible; }); ui.anat.goal = 6;
+  const rows = Object.values(CH).map(c => {
+    const th = D.postures[c.posture].theta_deg, f = c.until === 'conscious' ? awakeFor : workFor, a = f([...c.base], c.g, th), b = f([...c.base, c.mod], c.g, th);
+    return `<tr><td>${c.n}</td><td><b>${D.mods[c.mod].name}</b></td><td>${c.g} G ${c.posture === 'upright' ? 'sitting up' : 'lying'}</td><td class="num">${fmtT(a)}</td><td class="num">${fmtT(b)}</td></tr>`; }).join('');
+  const H = (mods, th, sec) => { let lo = 1.0, hi = 40; for (let i = 0; i < 18; i++) { const m = (lo + hi) / 2, T = hold(params(mods), +m.toFixed(2), th).operate; if (T == null || T >= sec) lo = m; else hi = m; } return lo.toFixed(1); };
+  $('#b-compare').innerHTML = `<h3>The Burn Stack: all seven, on one body</h3>
+<p>Each Burnmod moved one limit and showed the next. Together they change what a body can fly: lying on a couch, useful work for a minute up to about ${H(all, 90, 60)} G instead of ${H([], 90, 60)} G, and for an hour about ${H(all, 90, 3600)} G instead of ${H([], 90, 3600)} G. Sitting up, a minute at about ${H(all, 0, 60)} G instead of ${H([], 0, 60)} G.</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Ch.</th><th>Burnmod</th><th>The burn</th><th>Before it</th><th>With it</th></tr></thead><tbody>${rows}</tbody></table></div>
+<p class="meta">Times are the model's working time at each chapter's load and posture (Deep Blood: time awake), with the Burnmods of the earlier chapters fitted and the full load from the first second (the chapters ramp up to it, so their runs last longer). <span class="cls FICTION">FICTION</span> the Burn Stack does not exist; the loads are research loads, not what Wayfarer flies (its cruise burns stay under 0.4 G).</p>
+<canvas id="b-env" aria-label="Chart: load against the time a person can keep working, natural human and full Burn Stack"></canvas>
+<p><a class="button" href="${ENG}">The whole envelope on Human limits</a> <button class="secondary" id="b-restart">Start again from chapter 1</button></p>`;
+  $('#b-restart').onclick = () => chapter('breath');
+  say('That is the whole Burn Stack, on one body. Turn it, peel the layers, and pull the load. Every system you met is still there, and so is every limit: they have only moved.');
+  requestAnimationFrame(() => drawEnvelope(true));
+}
+function drawEnvelope(whole) {
   const cv = $('#b-env'); if (!cv) return; const box = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1); cv.width = box.width * dpr; cv.height = box.height * dpr;
   const c = cv.getContext('2d'), w = box.width, h = box.height; c.setTransform(dpr, 0, 0, dpr, 0, 0);
   const L = 44, B = 26, X = t => L + (w - L - 10) * Math.log(clamp(t, 10, 86400) / 10) / Math.log(8640), Y = g => 8 + (h - B - 8) * (1 - Math.log(g / 1.5) / Math.log(20 / 1.5));
@@ -531,6 +551,10 @@ function drawEnvelope() {
   for (const [t, l] of [[10, '10 s'], [60, '1 min'], [600, '10 min'], [3600, '1 h'], [86400, '1 day']]) { c.strokeStyle = css('--line') || '#223040'; c.beginPath(); c.moveTo(X(t), 8); c.lineTo(X(t), h - B); c.stroke(); c.fillStyle = css('--muted'); c.textAlign = 'center'; c.fillText(l, X(t), h - 12); }
   for (const g of [2, 3, 6, 10, 20]) { c.strokeStyle = css('--line') || '#223040'; c.beginPath(); c.moveTo(L, Y(g)); c.lineTo(w - 10, Y(g)); c.stroke(); c.fillStyle = css('--muted'); c.textAlign = 'right'; c.fillText(g + ' G', L - 6, Y(g)); }
   const curve = (mods, color, width) => { const e = envelope(mods, C.posture); c.strokeStyle = color; c.lineWidth = width; c.beginPath(); let on = false; for (const q of e) { if (q.g < 1.5 || q.g > 20) continue; const t = q.operate ?? 86400 * 60; if (t <= 0) continue; on ? c.lineTo(X(t), Y(q.g)) : c.moveTo(X(t), Y(q.g)); on = true; } c.stroke(); };
+  if (whole === true) {
+    const all = [...CH.neural.base, 'neural'], P = C.posture; C.posture = 'couch'; curve([], css('--muted') || '#8A9BB0', 2); curve(all, css('--accent') || '#8C83C5', 2.5); C.posture = P;
+    c.textAlign = 'left'; c.fillStyle = css('--muted'); c.fillText('natural human, lying', X(14), Y(4)); c.fillStyle = css('--accent'); c.fillText('full Burn Stack, lying', X(700), Y(13)); return;
+  }
   curve([...C.base], css('--muted') || '#8A9BB0', 2); curve([...C.base, C.mod], css('--accent') || '#8C83C5', 2.5);
   for (const [k, color] of [['first', css('--muted')], ['second', css('--accent')]]) { const q = ui.results[k]; if (!q) continue; c.fillStyle = color; c.beginPath(); c.arc(X(q.t), Y(RUN.g), 5, 0, 7); c.fill(); }
   c.textAlign = 'left'; c.fillStyle = css('--muted'); c.fillText(C.before.toLowerCase(), X(14), Y(13)); c.fillStyle = css('--accent'); c.fillText(C.after.toLowerCase(), X(700), Y(13)); c.fillStyle = css('--ink'); c.fillText('your two runs', X(Math.max(12, ui.results.first.t)) + 8, Y(RUN.g) - 12);
@@ -592,6 +616,6 @@ async function boot() {
   $$('#b-chap button').forEach(b => { b.onclick = () => chapter(b.value); });
   addEventListener('resize', resize); resize(); chapter(location.hash.slice(1)); drawScreen(station, null);
   ui.last = performance.now(); ui.raf = requestAnimationFrame(frame);
-  window.__burn = { ready: true, ui, skip, startRun, toAnatomy, toDiscovery, fit, chapter, RUN };
+  window.__burn = { ready: true, ui, skip, startRun, toAnatomy, toDiscovery, fit, chapter, stack, RUN };
 }
 boot();

@@ -221,8 +221,8 @@ Two layers on one model: an **experience layer** for visitors and an **engineeri
       model indices labelled apart; the trace is synthetic and says so.
 - [ ] **FX-E7 Burn Cascade, remainder.** All seven chapters are built as data in `web/engineering/burn.js` (`CH`) with their
       pictures in `anatomy.js`: Breath (6 G lying), Burn Heart (4.5 G sitting, sight), Vascular Flow (6 G lying), the Web (8 G lying),
-      Bone (4.5 G sitting), Deep Blood (12 G sitting, measured by time awake), Neural Cradle (10 G sitting, sight). Open: give the
-      blood cloud a clearer settled/leaked contrast, and a closing page that shows all seven on one body.
+      Bone (4.5 G sitting), Deep Blood (12 G sitting, measured by time awake), Neural Cradle (10 G sitting, sight), and a closing
+      page with all seven on one body (`stack()`). Open: give the blood cloud a clearer settled/leaked contrast.
 - [ ] **FX-E8 Envelope 2.0.** Built on the Human limits chart: the crosshair (any load and duration answers can work / awake /
       survives for the chosen body), the 5-95 % bars of the sensitivity study for the natural human and the full stack, and the
       ship's doctrine as a staircase on the same axes, measured points that answer the pointer with their record and source
