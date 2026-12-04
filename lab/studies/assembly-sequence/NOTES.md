@@ -65,9 +65,10 @@ functional integration. Two deliberate choices:
 New steps: `electrical` (Arch_EL_*, switchgear, survival bridge), `hub_services` (Arch_HubSvc_*, hub ECLSS), `logistics` (G1 pallets,
 manipulators, workshop, removal routes). The WSI-1.0 architecture parts (Arch_*, component id = object name) are claimed by explicit
 `id:` selectors ahead of the older ones. Every step lists under `open` what its geometry does not close (WSI-P register, clash register,
-deviations, owner Q1/Q2, the 279 t hardening mass that is not adopted). Classes stay apart on the page: the parts are the implemented
-Track F model (PROTOTYPE, PSA-sized), the ledger is the WSI architecture ledger (13,886 t, flown), and the hardening mass and the
-propulsion initiative are proposals. The mass ledger closes (28 steps, 4,937 t dry + 8,949 t propellant = 13,886 t). The per-part
+deviations, owner Q1/Q2). Classes stay apart on the page: the parts are the implemented
+Track F model (PROTOTYPE, PSA-sized), the ledger is the WSI architecture ledger, and the propulsion initiative is a proposal. WSI-1.1 (2026-12-04): the converged
+ledger closes (28 steps, 5,822.8 t dry + 10,556.0 t loaded propellant = 16,378.8 t against 16,379.1 t departure); the hardening,
+separation, spine-thermal and R9 rows are booked on the spine, coolant, casing, hub-services and crew-route steps. The per-part
 coverage (`--manifest/--holo`) needs a `web` run, which this revision did not make; the site build reports any unplaced part.
 
 ## Findings

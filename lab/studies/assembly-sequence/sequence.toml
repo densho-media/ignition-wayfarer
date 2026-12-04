@@ -86,8 +86,8 @@ why = """The spine is the ship's keel: the drive pushes on its aft end and every
 before it exists, so it is laid first and becomes the datum the rest is measured from. The frame-and-rail cage around it gives the
 body its stiffness and the keel lanes that later carry the radiator roots and the tank-farm loads."""
 detail = ["Spine sections joined end to end along the axis, aft to forward", "Primary frames at each station", "Longitudinal rails and cross-bracing between frames, closing the cage"]
-open = ["WSI-P27: members cut back round the crew trunk, shelter, airlock and docks land on frames and portal cages; first-order sizing, PSA re-verifies", "CL-09 OPEN: the bay-15 diagonal Arch_diag_15 crosses the storeroom face (PSA K-brace or portal needed)", "WSI-1.1 mass convergence: the hardening adds about 279 t dry (coupled departure about 14,908 t) that the vessels cannot hold yet; the flown ledger stays 13,886 t (TODO)", "The assembly yard, its fixture and its attachment points are not designed", "Section length set by the launch vehicle that brings them"]
-wsi_mass = ["structure spine", "structure deck:*", "structure keel:*", "structure frame:*", "structure diag:*", "structure trans:*", "structure tie:*", "structure modframe:*", "structure rail:*", "structure guide:*", "structure collar:*"]
+open = ["WSI-P27: members cut back round the crew trunk, shelter, airlock and docks land on frames and portal cages; first-order sizing, PSA re-verifies", "R9: S-HUB spine severance stays a DC-5 residual risk (owner R9-OD1); the R9-A crushable stops and the R9-D sleeve are first-order", "The assembly yard, its fixture and its attachment points are not designed", "Section length set by the launch vehicle that brings them"]
+wsi_mass = ["structure spine", "structure deck:*", "structure keel:*", "structure frame:*", "structure diag:*", "structure trans:*", "structure tie:*", "structure modframe:*", "structure rail:*", "structure guide:*", "structure collar:*", "PSA R3 explicit fittings*", "Hardening members SH-01..10*", "R9-A crushable tie stops*"]
 view = "threequarter"
 
 [[step]]
@@ -194,7 +194,7 @@ rests_on = "the primary cage keel lanes"
 why = """The loops that carry drive and plant heat to the radiators run inside the body. They are laid while the cage is still open,
 each in its own protected chase with an expansion loop, and pressure-tested before anything covers them."""
 detail = ["Feed and return trunks for each blade", "Bellows at every bay joint", "Chase plates"]
-wsi_mass = ["hot loop H6a", "L2 NaK transport*", "WARM pump upgrade*", "EXT-TA*"]
+wsi_mass = ["hot loop H6a", "L2 NaK transport*", "WARM pump upgrade*", "EXT-TA*", "H6a section S0*", "Spine thermal owner*"]
 view = "side"
 
 [[step]]
@@ -207,7 +207,7 @@ rests_on = "the primary-cage frames, through the joint straps"
 why = """The casing closes the body over the cage, the power plant and the coolant runs. It goes on now, after everything inside it
 and before the radiator roots, because the roots must pass through its sealed boots and the boots are set into the casing panels."""
 detail = ["Aft body casing (r 6.0 m under the blades)", "Forward collar casing", "Sealed boots for every boom, stay and chase", "Access panels in every third frame bay"]
-wsi_mass = ["PSA protective casing"]
+wsi_mass = ["PSA protective casing", "Casing penetration sleeves*"]
 open = ["CL-11: every member and line through the casing passes in a Ti sleeve (designed penetration); sleeve sealing not detailed"]
 view = "threequarter"
 
@@ -299,7 +299,7 @@ ring-stop locks and the fluid spokes, and they come before the ring segments so 
 ECLSS rack and its two duct bundles go in with them."""
 detail = ["Risers RA, RB, RC and the aft manifold", "Six spine trays T077 to T343 and the forward manifold", "Inter-ring switchboard risers W1 to W3", "Hub ECLSS rack, ORUs and the E-A/E-B bundles", "Take-offs into the fluid spokes of each coupling"]
 open = ["CL-12: the trays pass the vestibule end walls in pressure-wall sleeves (designed penetration; seal not detailed)", "Tray and duct sizes are PROTOTYPE first-order"]
-wsi_mass = ["ECLSS modular increment"]
+wsi_mass = ["ECLSS modular increment", "Hub services: risers*", "WSI-1.1 utility separation*", "R9-D S-HUB protective sleeve*"]
 view = "side"
 
 [[step]]
@@ -347,8 +347,8 @@ why = """The 1.6 m trunk in the spine bore links the ports to both transfer drum
 drums exist, so the route can be pressurised end to end and crews can work inside the ship instead of outside it."""
 detail = ["Crew trunk sections", "Storm refuge shell and its water wall", "Survival power packs beside the refuge", "Storeroom shell", "Ports off the trunk"]
 mass = ["water_radiation_shielding@refuge"]
-wsi_mass = ["water_radiation_shielding@refuge"]
-open = ["CL-09 OPEN: storeroom face against the bay-15 diagonal"]
+wsi_mass = ["water_radiation_shielding@refuge", "Storm-shelter shear path*"]
+open = ["CL-09 closed in WSI-1.1 by the SH-09/SH-10 K-braces round the storeroom face"]
 view = "side"
 
 # ---------------------------------------------------------------------------------------------------------------- P7 Propellant vessels
