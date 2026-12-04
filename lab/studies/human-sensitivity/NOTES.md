@@ -29,15 +29,15 @@ Project FORTRESS packages FX-M2 (sensitivity) and FX-M4 (numerical audit), TODO 
 
 | Can keep working | 1 minute | 1 hour | 7 days |
 | --- | --- | --- | --- |
-| Natural, lying | 9.3 G (7.8 to 10.6) | 3.7 G (3.4 to 4.0) | 1.9 G (1.5 to 1.9) |
+| Natural, lying | 9.5 G (8.0 to 10.8) | 4.1 G (3.8 to 4.5) | 1.7 G (1.5 to 1.9) |
 | Natural, upright | 3.9 G (3.6 to 4.1) | 2.1 G (1.7 to 2.7) | 1.3 G (below 1.25 to 1.4) |
-| Full Burn Stack, lying | 19.3 G (16.9 to 22.2) | 9.0 G (8.1 to 10.4) | 5.2 G (5.0 to 5.3) |
-| Full Burn Stack, upright | 10.5 G (10.4 to 10.5) | 8.1 G (6.2 to 9.9) | 2.9 G (2.7 to 3.0) |
+| Full Burn Stack, lying | 18.0 G (15.8 to 20.8) | 8.6 G (7.7 to 9.6) | 5.2 G (5.0 to 5.3) |
+| Full Burn Stack, upright | 10.5 G (10.4 to 10.5) | 7.9 G (6.2 to 9.9) | 2.9 G (2.7 to 3.0) |
 
 - **The bands are narrow in G although the clocks are uncertain by a factor of three.** Endurance falls with a power of the load, so
   a factor of 3 in time is about a factor of 1.5 in load at most. The conclusions do not rest on the exact clock constants.
-- **Short limits are a matter of definition.** The one-minute limit moves most with the ability counted as "able to work" (8.1 to
-  10.4 G natural) and with the load at which the arms stop being usable. It is not a physiological cliff.
+- **Short limits are a matter of definition.** The one-minute limit moves most with the ability counted as "able to work" (8.4 to
+  10.8 G natural) and with the load at which the arms stop being usable. It is not a physiological cliff.
 - **The reference week-long natural value is at the optimistic end** (1.85 G against a median of 1.70). In 45 % of samples no load
   on the grid (1.25 G and up) could be worked through for a week upright: the model does not settle whether an unmodified person
   can live on their feet above 1.25 G.

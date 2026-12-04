@@ -40,7 +40,7 @@ def cruise(v, mods_natural=(), mods_stack=None):
     """The four canon burns at constant heat-limited thrust: mass, acceleration range, duration, and the longest-lived steady load
     the crew model allows for that duration (lying the whole burn, and with 8 h a day upright)."""
     mods_stack = hum.MOD_ORDER if hasattr(hum, 'MOD_ORDER') else list(hum.MODS)
-    F = env.thermal_thrust(v); dv = ASSUME['cruise_c'] * C; m = v['departure_kg']; out = []
+    F = env.drive_thrust(v); dv = ASSUME['cruise_c'] * C; m = v['departure_kg']; out = []
     for i in range(ASSUME['burns']):
         b = env.burn(v, m, dv)
         row = {'burn': i + 1, 'm0_t': b['m0_t'], 'm1_t': b['m1_t'], 'days': b['days'], 'g_start': b['g_start'], 'g_end': b['g_end'],
@@ -80,15 +80,15 @@ def sprint(v, mass_kg, g=3.0):
 
 def light_ship(v, g=3.0):
     """The mass at which the canon drive already gives g: what a 3 G vessel is without any new delta."""
-    return {'g': g, 'mass_t': env.thermal_thrust(v) / (g * G0) / 1e3, 'share_of_wayfarer_dry': env.thermal_thrust(v) / (g * G0) / v['burnout_kg']}
+    return {'g': g, 'mass_t': env.drive_thrust(v) / (g * G0) / 1e3, 'share_of_wayfarer_dry': env.drive_thrust(v) / (g * G0) / v['burnout_kg']}
 
 
 def result():
     v = env.ship(env.spec()); bio = env.result()['biological']
     cr = cruise(v)
     out = {'study': 'fortress-propulsion', 'version': 1, 'assume': ASSUME, 'power_anchors': POWER_ANCHORS,
-           'drive': {'thrust_N': env.thermal_thrust(v), 'jet_power_W': env.jet_power(env.thermal_thrust(v), v['ve']),
-                     'jet_MW_per_kg_dry': env.jet_power(env.thermal_thrust(v), v['ve']) / v['burnout_kg'] / 1e6,
+           'drive': {'thrust_N': env.drive_thrust(v), 'jet_power_W': env.jet_power(env.drive_thrust(v), v['ve']),
+                     'jet_MW_per_kg_dry': env.jet_power(env.drive_thrust(v), v['ve']) / v['burnout_kg'] / 1e6,
                      'absorbed_fraction': v['f_abs'], 'hot_budget_W': v['hot_share'] * v['reject_W']},
            'cruise': cr, 'cruise_total_days': sum(b['days'] for b in cr),
            'surge': [surge(v, v['departure_kg'], g, s, bio) for g, s in SURGE_CASES],
@@ -101,7 +101,7 @@ def result():
 
 def inputs_hash():
     h = hashlib.sha256()
-    for p in (Path(__file__), ROOT / 'data' / 'wayfarer_3d.toml', ROOT / 'lab/studies/fortress-envelopes/model.py', ROOT / 'lab/studies/human-acceleration/model.py'):
+    for p in (Path(__file__), ROOT / 'data' / 'wayfarer_3d.toml', ROOT / 'data' / 'architecture' / 'wsi_1_0.json', ROOT / 'lab/studies/fortress-envelopes/model.py', ROOT / 'lab/studies/human-acceleration/model.py'):
         h.update(p.read_bytes())
     return h.hexdigest()[:16]
 
@@ -114,6 +114,6 @@ if __name__ == '__main__':
         print(f"burn {b['burn']}: {b['m0_t']:.0f}->{b['m1_t']:.0f} t, {b['days']:.2f} d, {b['g_start']:.2f}-{b['g_end']:.2f} G | natural lying {b['limit_natural_0h']} / 8h {b['limit_natural_8h']}, stack 8h {b['limit_stack_8h']}"
               f" | ok {b['natural_ok_lying']} {b['natural_ok_8h']} {b['stack_ok_8h']}")
     for s in r['surge']:
-        print(f"surge {s['g']:g} G {s['seconds']:.0f} s: {s['propellant_t']:.0f} t ({s['propellant_fraction']*100:.1f} %), dv {s['dv_m_s']/1e3:.0f} km/s, ve {s['ve_m_s']/1e3:.0f} km/s, coolant x{s['coolant_over_drive_heat']:.2f}, crew nat {s['natural_ok']} stack {s['stack_ok']}")
+        print(f"surge {s['g']:g} G {s['seconds']:.0f} s: {s['propellant_t']:.0f} t ({s['propellant_fraction']*100:.1f} %), dv {(s['dv_m_s'] or float('nan'))/1e3:.0f} km/s, ve {s['ve_m_s']/1e3:.0f} km/s, coolant x{s['coolant_over_drive_heat']:.2f}, crew nat {s['natural_ok']} stack {s['stack_ok']}")
     for k, s in r['sprint'].items(): print('sprint', k, {a: (f'{b:.4g}' if isinstance(b, float) else b) for a, b in s.items()})
     print('light ship', r['light_ship'])

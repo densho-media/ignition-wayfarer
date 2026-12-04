@@ -69,8 +69,8 @@ function chart(c, x, w, h) {
   // measured human points and the two design targets
   const axis = ui.posture === 'couch' ? '+Gx' : '+Gz';
   for (const a of D.anchors) if (a.axis === axis && a.t_s) {
-    c.fillStyle = css('--ink-strong'); c.beginPath(); c.arc(X(a.t_s), Y(a.g), a.checked === 'search' ? 4 : 3, 0, 7); c.fill();
-    if (a.checked !== 'search') { c.fillStyle = css('--bg'); c.beginPath(); c.arc(X(a.t_s), Y(a.g), 1.5, 0, 7); c.fill(); }
+    c.fillStyle = css('--ink-strong'); c.beginPath(); c.arc(X(a.t_s), Y(a.g), /^(original|secondary)$/.test(a.checked) ? 4 : 3, 0, 7); c.fill();
+    if (!/^(original|secondary)$/.test(a.checked)) { c.fillStyle = css('--bg'); c.beginPath(); c.arc(X(a.t_s), Y(a.g), 1.5, 0, 7); c.fill(); }
   }
   // how wide the answer is: the 5th to 95th percentile of lab/studies/human-sensitivity, for the two bodies it sampled
   const who = ui.mods.size === 0 && equip() === 'none' ? 'natural' : ui.mods.size === 7 ? 'stack' : null;
@@ -133,7 +133,7 @@ function crossAt(ev) {
   const axis = ui.posture === 'couch' ? '+Gx' : '+Gz', px = fx * G.pw, py = fy * G.ph;
   const near = D.anchors.find(m => m.axis === axis && m.t_s && Math.hypot(G.pw * Math.log(m.t_s / T0) / Math.log(T1 / T0) - px, G.ph * (1 - Math.log(m.g / GA) / Math.log(GB / GA)) - py) < 14);
   ui.cross = { g, t, text: `${g.toFixed(1)} G for ${fmtT(t)}: ${verdict}` };
-  $('#e-cross').textContent = near ? `Measured in people, ${near.g} G for ${fmtT(near.t_s)}: ${near.what}. Source: ${near.source}${near.checked === 'search' ? ' (taken from a search excerpt, not yet re-read in full)' : ''}.`
+  $('#e-cross').textContent = near ? `Measured in people, ${near.g} G for ${fmtT(near.t_s)}: ${near.what}. Source: ${near.source}${{original: ' (original report read)', secondary: ' (read in a review that prints it: ' + near.read + ')', search: ' (search excerpt only, not re-read)', recalled: ' (not re-read)'}[near.checked] || ''}.`
     : `${short()}, ${ui.posture === 'couch' ? 'lying down' : 'upright'}. ${ui.cross.text}.`; draw();
 }
 

@@ -670,8 +670,10 @@ def run_touch_walk(url, play_release, binary, sandbox, out, record_check, metric
         touch('touchStart', 1, (110, 300))
         page.frames(2)
         touch('touchMove', 1, (110, 236))                   # stick up: along the line toward the view (down the tunnel)
-        # the line pace is in game time: a software-rendered runner at 1 fps steps physics 8 ticks a frame, about 1/8 of real time
-        s = until(lambda s: button(s, 'exc.use') and 'open outer hatch' in scene(s).get('use', ''), 300)
+        # the line pace is in game time: a software-rendered runner at 1 fps steps physics 8 ticks a frame, about 1/8 of real time.
+        # Passing runners take 3.5 to 4.8 min for this leg (2026-12-04), so a 5 min bound failed a slow runner that arrived seconds late;
+        # the bound is a stall guard, not a speed requirement
+        s = until(lambda s: button(s, 'exc.use') and 'open outer hatch' in scene(s).get('use', ''), 600)
         touch('touchEnd', 1)
         need('touch walk: the stick carries the body down the boarding line to the shut outer hatch', s and scene(s)['s'] > s0 + 3.0,
              s=[s0, scene(s or state()).get('s')])

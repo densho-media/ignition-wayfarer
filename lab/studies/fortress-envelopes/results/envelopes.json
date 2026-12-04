@@ -11,21 +11,20 @@
  },
  "reference": {
   "main": {
-   "label": "Approved ship (main)",
-   "commit": "main",
-   "status": "APPROVED MODEL"
+   "label": "Approved ship (main, WSI-1.1)",
+   "commit": "d4fbf6e",
+   "status": "APPROVED MODEL, Track F PROTOTYPE reference"
   },
   "wsi": {
-   "label": "Systems-integration research ship",
-   "commit": "2bc640a",
-   "status": "RESEARCH, not approved",
-   "departure_kg": 13642000.0,
-   "length_m": 340.7,
-   "dry_per_departure": 0.25641025641025644,
-   "note": "WSI Phase I reconverged point; about 3.9 t of departure mass per tonne of dry mass"
+   "label": "Pre-WSI research ship",
+   "commit": "e4532dc",
+   "status": "RESEARCH, superseded as the flown ship",
+   "note": "operating_point.research_mission: parametric full return, protected + operational end mass"
   }
  },
  "ship": {
+  "config": "WSI-1.1",
+  "power_cap_N": 21770763.000706356,
   "ve": 19201172.08,
   "eta": 0.8,
   "f_abs": 4e-05,
@@ -34,80 +33,84 @@
   "area_m2": 26882.117827868853,
   "T_K": 1800.0,
   "emissivity": 0.9,
-  "design_thrust_N": 29419950.0,
-  "design_ref_kg": 2000000.0,
+  "design_thrust_N": 21770763.000706356,
+  "design_ref_kg": 6021540.920842221,
   "design_g": 1.5,
-  "departure_kg": 4300000.0,
-  "burnout_kg": 1100000.0
+  "departure_kg": 16355927.77921767,
+  "burnout_kg": 6021540.920842221,
+  "length_m": 355.9875587850851,
+  "research_departure_kg": 4426074.234859591
  },
  "masses_kg": {
-  "main_departure": 4300000.0,
-  "main_burnout": 1100000.0,
-  "wsi_departure": 13642000.0,
-  "design_reference": 2000000.0
+  "main_departure": 16355927.77921767,
+  "main_burnout": 6021540.920842221,
+  "wsi_departure": 4426074.234859591,
+  "design_reference": 6021540.920842221
  },
  "drive": {
+  "thrust_N": 21770763.000706356,
   "thermal_thrust_N": 22500971.095247477,
-  "jet_power_W": 216022508983476.4,
-  "fusion_power_W": 270028136229345.5,
+  "power_cap_N": 21770763.000706356,
+  "jet_power_W": 209012083344729.94,
+  "fusion_power_W": 261265104180912.4,
   "hot_budget_W": 10801125449.17382,
-  "flow_kg_s": 1.1718540410709908,
+  "flow_kg_s": 1.1338246910136727,
   "ve_c": 0.06404821591609218
  },
  "envelopes": {
   "main_departure": {
-   "mass_t": 4300.0,
-   "structural_axial_g": 0.6976744186046512,
+   "mass_t": 16355.927779217669,
+   "structural_axial_g": 0.13573060666682735,
    "structural_equipment_g": 1.5,
-   "structural_force_g": 0.6976744186046512,
+   "structural_force_g": 0.13573060666682735,
    "structural_lateral_g": null,
-   "propulsion_g": 0.5335954658970136,
-   "thermal_g": 0.5335954658970136,
-   "thrust_N": 22500971.095247477
+   "propulsion_g": 0.13573060666682735,
+   "thermal_g": 0.14028311535298954,
+   "thrust_N": 21770763.000706356
   },
   "main_burnout": {
-   "mass_t": 1100.0,
-   "structural_axial_g": 1.5,
+   "mass_t": 6021.540920842221,
+   "structural_axial_g": 0.3686763951712083,
    "structural_equipment_g": 1.5,
-   "structural_force_g": 2.727272727272727,
+   "structural_force_g": 0.3686763951712083,
    "structural_lateral_g": null,
-   "propulsion_g": 2.085873184870144,
-   "thermal_g": 2.085873184870144,
-   "thrust_N": 22500971.095247477
+   "propulsion_g": 0.3686763951712083,
+   "thermal_g": 0.38104208433017456,
+   "thrust_N": 21770763.000706356
   },
   "wsi_departure": {
-   "mass_t": 13642.0,
-   "structural_axial_g": 0.21990910423691543,
+   "mass_t": 4426.074234859591,
+   "structural_axial_g": 0.501573150894622,
    "structural_equipment_g": 1.5,
-   "structural_force_g": 0.21990910423691543,
+   "structural_force_g": 0.501573150894622,
    "structural_lateral_g": null,
-   "propulsion_g": 0.16819091800008493,
-   "thermal_g": 0.16819091800008493,
-   "thrust_N": 22500971.095247477
+   "propulsion_g": 0.501573150894622,
+   "thermal_g": 0.5183962992048519,
+   "thrust_N": 21770763.000706356
   },
   "design_reference": {
-   "mass_t": 2000.0,
-   "structural_axial_g": 1.5,
+   "mass_t": 6021.540920842221,
+   "structural_axial_g": 0.3686763951712083,
    "structural_equipment_g": 1.5,
-   "structural_force_g": 1.5,
+   "structural_force_g": 0.3686763951712083,
    "structural_lateral_g": null,
-   "propulsion_g": 1.1472302516785793,
-   "thermal_g": 1.1472302516785793,
-   "thrust_N": 22500971.095247477
+   "propulsion_g": 0.3686763951712083,
+   "thermal_g": 0.38104208433017456,
+   "thrust_N": 21770763.000706356
   }
  },
  "biological": {
   "couch:natural": {
-   "op_60s": 9.26,
-   "op_1h": 3.66,
-   "op_1d": 2.2,
+   "op_60s": 9.6,
+   "op_1h": 4.11,
+   "op_1d": 2.43,
    "op_7d": 1.84
   },
   "couch:stack": {
-   "op_60s": 19.31,
-   "op_1h": 9.03,
-   "op_1d": 5.86,
-   "op_7d": 5.13
+   "op_60s": 18.01,
+   "op_1h": 8.49,
+   "op_1d": 5.83,
+   "op_7d": 5.16
   },
   "upright:natural": {
    "op_60s": 3.89,
@@ -126,161 +129,162 @@
   "main_departure": {
    "1.5": {
     "g": 1.5,
-    "mass_t": 4300.0,
+    "mass_t": 16355.927779217669,
     "ve_m_s": 19201172.08,
-    "thrust_N": 63252892.5,
-    "jet_power_W": 607264836725120.6,
-    "fusion_power_W": 759081045906400.8,
-    "absorbed_W": 30363241836.25603,
-    "power_factor": 2.811118339392912,
-    "radiator_factor": 2.811118339392912,
-    "structure_force_factor": 2.15,
+    "thrust_N": 240595288.73409745,
+    "jet_power_W": 2309855770310345.0,
+    "fusion_power_W": 2887319712887931.0,
+    "absorbed_W": 115492788515.51724,
+    "power_factor": 11.051302553166892,
+    "radiator_factor": 10.692662450684832,
+    "structure_force_factor": 11.051302553166892,
     "structure_g_factor": 1.0,
-    "flow_kg_s": 3.2942203859463564
+    "flow_kg_s": 12.530239702643062
    },
    "3": {
     "g": 3.0,
-    "mass_t": 4300.0,
+    "mass_t": 16355.927779217669,
     "ve_m_s": 19201172.08,
-    "thrust_N": 126505785.0,
-    "jet_power_W": 1214529673450241.2,
-    "fusion_power_W": 1518162091812801.5,
-    "absorbed_W": 60726483672.51206,
-    "power_factor": 5.622236678785824,
-    "radiator_factor": 5.622236678785824,
-    "structure_force_factor": 4.3,
+    "thrust_N": 481190577.4681949,
+    "jet_power_W": 4619711540620690.0,
+    "fusion_power_W": 5774639425775862.0,
+    "absorbed_W": 230985577031.0345,
+    "power_factor": 22.102605106333783,
+    "radiator_factor": 21.385324901369664,
+    "structure_force_factor": 22.102605106333783,
     "structure_g_factor": 2.0,
-    "flow_kg_s": 6.588440771892713
+    "flow_kg_s": 25.060479405286124
    },
    "10": {
     "g": 10.0,
-    "mass_t": 4300.0,
+    "mass_t": 16355.927779217669,
     "ve_m_s": 19201172.08,
-    "thrust_N": 421685949.99999994,
-    "jet_power_W": 4048432244834137.0,
-    "fusion_power_W": 5060540306042671.0,
-    "absorbed_W": 202421612241.70685,
-    "power_factor": 18.740788929286076,
-    "radiator_factor": 18.74078892928608,
-    "structure_force_factor": 14.333333333333332,
+    "thrust_N": 1603968591.5606494,
+    "jet_power_W": 1.539903846873563e+16,
+    "fusion_power_W": 1.9248798085919536e+16,
+    "absorbed_W": 769951923436.7815,
+    "power_factor": 73.67535035444592,
+    "radiator_factor": 71.28441633789886,
+    "structure_force_factor": 73.67535035444592,
     "structure_g_factor": 6.666666666666667,
-    "flow_kg_s": 21.961469239642373
+    "flow_kg_s": 83.53493135095374
    }
   },
   "main_burnout": {
    "1.5": {
     "g": 1.5,
-    "mass_t": 1100.0,
+    "mass_t": 6021.540920842221,
     "ve_m_s": 19201172.08,
-    "thrust_N": 16180972.5,
-    "jet_power_W": 155346818697123.88,
-    "fusion_power_W": 194183523371404.84,
-    "absorbed_W": 7767340934.8561945,
-    "power_factor": 0.7191232961237681,
-    "radiator_factor": 0.7191232961237682,
-    "structure_force_factor": 0.55,
+    "thrust_N": 88576716.40706605,
+    "jet_power_W": 850388387006717.1,
+    "fusion_power_W": 1062985483758396.4,
+    "absorbed_W": 42519419350.33586,
+    "power_factor": 4.068608730166791,
+    "radiator_factor": 3.936573049763826,
+    "structure_force_factor": 4.068608730166791,
     "structure_g_factor": 1.0,
-    "flow_kg_s": 0.8427075405909285
+    "flow_kg_s": 4.613089036336893
    },
    "3": {
     "g": 3.0,
-    "mass_t": 1100.0,
+    "mass_t": 6021.540920842221,
     "ve_m_s": 19201172.08,
-    "thrust_N": 32361945.0,
-    "jet_power_W": 310693637394247.75,
-    "fusion_power_W": 388367046742809.7,
-    "absorbed_W": 15534681869.712389,
-    "power_factor": 1.4382465922475363,
-    "radiator_factor": 1.4382465922475365,
-    "structure_force_factor": 1.1,
+    "thrust_N": 177153432.8141321,
+    "jet_power_W": 1700776774013434.2,
+    "fusion_power_W": 2125970967516792.8,
+    "absorbed_W": 85038838700.67172,
+    "power_factor": 8.137217460333583,
+    "radiator_factor": 7.873146099527652,
+    "structure_force_factor": 8.137217460333583,
     "structure_g_factor": 2.0,
-    "flow_kg_s": 1.685415081181857
+    "flow_kg_s": 9.226178072673786
    },
    "10": {
     "g": 10.0,
-    "mass_t": 1100.0,
+    "mass_t": 6021.540920842221,
     "ve_m_s": 19201172.08,
-    "thrust_N": 107873149.99999999,
-    "jet_power_W": 1035645457980825.8,
-    "fusion_power_W": 1294556822476032.0,
-    "absorbed_W": 51782272899.04128,
-    "power_factor": 4.7941553074917875,
-    "radiator_factor": 4.794155307491787,
-    "structure_force_factor": 3.666666666666666,
+    "thrust_N": 590511442.7137736,
+    "jet_power_W": 5669255913378114.0,
+    "fusion_power_W": 7086569891722642.0,
+    "absorbed_W": 283462795668.9057,
+    "power_factor": 27.12405820111194,
+    "radiator_factor": 26.243820331758837,
+    "structure_force_factor": 27.12405820111194,
     "structure_g_factor": 6.666666666666667,
-    "flow_kg_s": 5.618050270606188
+    "flow_kg_s": 30.753926908912618
    }
   },
   "wsi_departure": {
    "1.5": {
     "g": 1.5,
-    "mass_t": 13642.0,
+    "mass_t": 4426.074234859591,
     "ve_m_s": 19201172.08,
-    "thrust_N": 200673478.95,
-    "jet_power_W": 1926583000605603.5,
-    "fusion_power_W": 2408228750757004.0,
-    "absorbed_W": 96329150030.28017,
-    "power_factor": 8.918436368836769,
-    "radiator_factor": 8.918436368836767,
-    "structure_force_factor": 6.821,
+    "thrust_N": 65107441.342928715,
+    "jet_power_W": 625069592457040.2,
+    "fusion_power_W": 781336990571300.2,
+    "absorbed_W": 31253479622.852013,
+    "power_factor": 2.990590699132423,
+    "radiator_factor": 2.8935391751461044,
+    "structure_force_factor": 2.990590699132423,
     "structure_g_factor": 1.0,
-    "flow_kg_s": 10.451105698855859
+    "flow_kg_s": 3.390805575392183
    },
    "3": {
     "g": 3.0,
-    "mass_t": 13642.0,
+    "mass_t": 4426.074234859591,
     "ve_m_s": 19201172.08,
-    "thrust_N": 401346957.9,
-    "jet_power_W": 3853166001211207.0,
-    "fusion_power_W": 4816457501514008.0,
-    "absorbed_W": 192658300060.56033,
-    "power_factor": 17.836872737673538,
-    "radiator_factor": 17.836872737673534,
-    "structure_force_factor": 13.642,
+    "thrust_N": 130214882.68585743,
+    "jet_power_W": 1250139184914080.5,
+    "fusion_power_W": 1562673981142600.5,
+    "absorbed_W": 62506959245.704025,
+    "power_factor": 5.981181398264846,
+    "radiator_factor": 5.787078350292209,
+    "structure_force_factor": 5.981181398264846,
     "structure_g_factor": 2.0,
-    "flow_kg_s": 20.902211397711717
+    "flow_kg_s": 6.781611150784366
    },
    "10": {
     "g": 10.0,
-    "mass_t": 13642.0,
+    "mass_t": 4426.074234859591,
     "ve_m_s": 19201172.08,
-    "thrust_N": 1337823192.9999998,
-    "jet_power_W": 1.2843886670704022e+16,
-    "fusion_power_W": 1.6054858338380026e+16,
-    "absorbed_W": 642194333535.201,
-    "power_factor": 59.45624245891178,
-    "radiator_factor": 59.456242458911774,
-    "structure_force_factor": 45.47333333333332,
+    "thrust_N": 434049608.9528581,
+    "jet_power_W": 4167130616380268.0,
+    "fusion_power_W": 5208913270475335.0,
+    "absorbed_W": 208356530819.01343,
+    "power_factor": 19.93727132754949,
+    "radiator_factor": 19.290261167640697,
+    "structure_force_factor": 19.93727132754949,
     "structure_g_factor": 6.666666666666667,
-    "flow_kg_s": 69.67403799237239
+    "flow_kg_s": 22.605370502614555
    }
   }
  },
  "gaps": {
   "main_departure": {
    "sustained_3g": {
-    "limit": "propulsion and thermal (one number: power-limited at the heat the radiators reject)",
-    "have_g": 0.5335954658970136,
-    "power_factor": 5.622236678785824,
-    "radiator_factor": 5.622236678785824,
-    "structure_force_factor": 4.3,
+    "limit": "propulsion (the drive at its power cap, just under the heat the radiators reject)",
+    "have_g": 0.13573060666682735,
+    "power_factor": 22.102605106333783,
+    "radiator_factor": 21.385324901369664,
+    "structure_force_factor": 22.102605106333783,
     "crew_natural_ok": false,
     "crew_stack_ok": true
    },
    "emergency_10g_60s": {
-    "structure_force_factor": 14.333333333333332,
+    "structure_force_factor": 73.67535035444592,
     "structure_g_factor": 6.666666666666667,
-    "power_factor_canon_ve": 18.740788929286076,
+    "power_factor_canon_ve": 73.67535035444592,
     "augmented": {
      "g": 10,
      "seconds": 60.0,
-     "mass_t": 4300.0,
-     "ve_m_s": 1024565.8361796329,
-     "ve_over_canon": 0.053359546589701365,
-     "flow_kg_s": 411.57525959714656,
-     "propellant_t": 24.694515575828795,
-     "dv_m_s": 5900.950580839524,
-     "propellant_fraction": 0.005742910599029952
+     "mass_t": 16355.927779217669,
+     "ve_m_s": 260618.6735132547,
+     "ve_over_canon": 0.013573060666682735,
+     "flow_kg_s": 6154.465334116106,
+     "propellant_t": 369.26792004696637,
+     "propellant_fraction": 0.02257700847249822,
+     "feasible": true,
+     "dv_m_s": 5951.428417571101
     },
     "crew_natural_ok": false,
     "crew_stack_ok": true
@@ -288,28 +292,29 @@
   },
   "wsi_departure": {
    "sustained_3g": {
-    "limit": "propulsion and thermal (one number: power-limited at the heat the radiators reject)",
-    "have_g": 0.16819091800008493,
-    "power_factor": 17.836872737673538,
-    "radiator_factor": 17.836872737673534,
-    "structure_force_factor": 13.642,
+    "limit": "propulsion (the drive at its power cap, just under the heat the radiators reject)",
+    "have_g": 0.501573150894622,
+    "power_factor": 5.981181398264846,
+    "radiator_factor": 5.787078350292209,
+    "structure_force_factor": 5.981181398264846,
     "crew_natural_ok": false,
     "crew_stack_ok": true
    },
    "emergency_10g_60s": {
-    "structure_force_factor": 45.47333333333332,
+    "structure_force_factor": 19.93727132754949,
     "structure_g_factor": 6.666666666666667,
-    "power_factor_canon_ve": 59.45624245891178,
+    "power_factor_canon_ve": 19.93727132754949,
     "augmented": {
      "g": 10,
      "seconds": 60.0,
-     "mass_t": 13642.0,
-     "ve_m_s": 322946.27588128,
-     "ve_over_canon": 0.016819091800008495,
-     "flow_kg_s": 4142.556495965923,
-     "propellant_t": 248.5533897579554,
-     "dv_m_s": 5938.252426519473,
-     "propellant_fraction": 0.018219717765573625
+     "mass_t": 4426.074234859591,
+     "ve_m_s": 963079.2381035442,
+     "ve_over_canon": 0.0501573150894622,
+     "flow_kg_s": 450.6894051704101,
+     "propellant_t": 27.041364310224605,
+     "propellant_fraction": 0.006109559595103005,
+     "feasible": true,
+     "dv_m_s": 5902.037840902342
     },
     "crew_natural_ok": false,
     "crew_stack_ok": true
@@ -319,53 +324,53 @@
  "burns": {
   "main_today": {
    "mode": "constant thrust",
-   "m0_t": 4300.0,
-   "m1_t": 3349.4736843192013,
-   "days": 9.388082134351587,
-   "g_start": 0.5335954658970136,
-   "g_end": 0.6850212061969133,
-   "distance_AU": 12.463106444337408,
+   "m0_t": 16355.927779217669,
+   "m1_t": 12740.406902119763,
+   "days": 36.90721041758282,
+   "g_start": 0.13573060666682735,
+   "g_end": 0.1742487517963545,
+   "distance_AU": 48.996002103007115,
    "peak_power_factor": 1.0
   },
   "wsi_today": {
    "mode": "constant thrust",
-   "m0_t": 13642.0,
-   "m1_t": 10626.400000344778,
-   "days": 29.78423638995916,
-   "g_start": 0.16819091800008493,
-   "g_end": 0.2159207731012115,
-   "distance_AU": 39.539929793872375,
+   "m0_t": 4426.074234859591,
+   "m1_t": 3447.678877791964,
+   "days": 9.987452580792596,
+   "g_start": 0.501573150894622,
+   "g_end": 0.6439114774789606,
+   "distance_AU": 13.258797999511511,
    "peak_power_factor": 1.0
   },
   "main_1p5g": {
    "mode": "constant acceleration",
-   "m0_t": 4300.0,
-   "m1_t": 3349.4736843192013,
+   "m0_t": 16355.927779217669,
+   "m1_t": 12740.406902119763,
    "days": 3.774113950013637,
    "g_start": 1.5,
    "g_end": 1.5,
    "distance_AU": 5.227740588366698,
-   "peak_power_factor": 2.811118339392912
+   "peak_power_factor": 11.051302553166892
   },
   "main_3g": {
    "mode": "constant acceleration",
-   "m0_t": 4300.0,
-   "m1_t": 3349.4736843192013,
+   "m0_t": 16355.927779217669,
+   "m1_t": 12740.406902119763,
    "days": 1.8870569750068185,
    "g_start": 3.0,
    "g_end": 3.0,
    "distance_AU": 2.613870294183349,
-   "peak_power_factor": 5.622236678785824
+   "peak_power_factor": 22.102605106333783
   },
   "wsi_3g": {
    "mode": "constant acceleration",
-   "m0_t": 13642.0,
-   "m1_t": 10626.400000344778,
+   "m0_t": 4426.074234859591,
+   "m1_t": 3447.678877791964,
    "days": 1.8870569750068185,
    "g_start": 3.0,
    "g_end": 3.0,
    "distance_AU": 2.613870294183349,
-   "peak_power_factor": 17.836872737673538
+   "peak_power_factor": 5.981181398264846
   }
  },
  "reach": {
@@ -393,5 +398,5 @@
   "lateral": "OPEN: no lateral or bending proof load exists in the approved model; steering is held to 5 % differential thrust (PROTOTYPE)",
   "rings": "stopped and locked before high thrust (owner rule); a ring kept spinning under 1.5 g is a diagnostic case only"
  },
- "inputs_hash": "b114ec44269dbca3"
+ "inputs_hash": "8ae2e560f6271d1c"
 }

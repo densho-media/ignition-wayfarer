@@ -35,7 +35,7 @@ class Propulsion(unittest.TestCase):
 
     def test_sprint_heat_follows_stefan_boltzmann(self):
         s = self.r['sprint']['departure']
-        self.assertAlmostEqual((s['T_at_canon_area_K'] / self.v['T_K']) ** 4, s['power_factor'], places=6)
+        self.assertAlmostEqual((s['T_at_canon_area_K'] / self.v['T_K']) ** 4, s['power_factor'] * m.env.drive_thrust(self.v) / m.env.thermal_thrust(self.v), places=6)
 
 
 if __name__ == '__main__':

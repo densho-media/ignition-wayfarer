@@ -23,42 +23,44 @@ deltas, not hidden.
 
 ## Three regimes
 
-**Cruise (canon).** Constant heat-limited thrust, canon exhaust velocity, four burns of 0.016 c.
+**Cruise (canon).** Constant thrust at the drive's power cap (21.8 MN), canon exhaust velocity, four burns of 0.016 c, on the
+approved WSI-1.1 ship.
 
 | Burn | Mass | Days | Acceleration | Natural crew, 8 h a day upright | Verdict |
 | --- | --- | --- | --- | --- | --- |
-| 1 | 4,300 to 3,349 t | 9.4 | 0.53 to 0.69 G | limit 1.47 G | fits |
-| 2 | 3,349 to 2,609 t | 7.3 | 0.69 to 0.88 G | 1.47 G | fits |
-| 3 | 2,609 to 2,032 t | 5.7 | 0.88 to 1.13 G | 1.47 G | fits |
-| 4 | 2,032 to 1,583 t | 4.4 | 1.13 to 1.45 G | 1.47 G | fits, with no margin |
+| 1 | 16,356 to 12,740 t | 36.9 | 0.14 to 0.17 G | limit 1.43 G | fits |
+| 2 | 12,740 to 9,924 t | 28.7 | 0.17 to 0.22 G | 1.47 G | fits |
+| 3 | 9,924 to 7,730 t | 22.4 | 0.22 to 0.29 G | 1.47 G | fits |
+| 4 | 7,730 to 6,022 t | 17.4 | 0.29 to 0.37 G | 1.47 G | fits, four times over |
 
 **Surge (FD-S1: the same jet power into more reaction mass).** At departure mass:
 
 | Manoeuvre | Propellant | Velocity change | Exhaust velocity | Added mass carries the drive heat | Natural crew | Burn Stack crew |
 | --- | --- | --- | --- | --- | --- | --- |
-| 3 G for 10 min | 22 t | 18 km/s | 3,400 km/s | 14 % | yes | yes |
-| 3 G for 1 h | 133 t (3 %) | 108 km/s | 3,400 km/s | 14 % | yes | yes |
-| 3 G for a day | 3,200 t (74 %) | 4,660 km/s | 3,400 km/s | 14 % | no | yes |
-| 5 G for 10 min | 62 t | 30 km/s | 2,050 km/s | 38 % | no | yes |
-| 10 G for 60 s | 25 t | 6 km/s | 1,025 km/s | 152 % | no | yes |
-| 10 G for 10 min | 247 t (6 %) | 61 km/s | 1,025 km/s | 152 % | no | no |
+| 3 G for 10 min | 332 t (2 %) | 18 km/s | 870 km/s | 2.1 times | yes | yes |
+| 3 G for 1 h | 1,994 t (12 %) | 113 km/s | 870 km/s | 2.1 times | yes | yes |
+| 3 G for a day | 47,900 t: three times the ship | not possible | 870 km/s | 2.1 times | no | yes |
+| 5 G for 10 min | 923 t (6 %) | 30 km/s | 520 km/s | 5.7 times | no | yes |
+| 10 G for 60 s | 369 t (2 %) | 6 km/s | 260 km/s | 23 times | no | yes |
+| 10 G for 10 min | 3,693 t (23 %) | 67 km/s | 260 km/s | 23 times | no | no |
 
-**Sprint (3 G for days at the canon exhaust velocity).** At departure it needs 5.6 times the drive: 1.2 PW of jet power, 1.1 GW per
-kilogram of dry ship, and 61 GW of heat. The heat alone could be rejected by 120,000 m2 of blades at 1,800 K, or by the present
-blades at 2,770 K (carbon near its sublimation limit), or by an absorbed fraction of 7e-6. A vessel of 765 t reaches 3 G on the
-canon drive without any of this.
+**Sprint (3 G for days at the canon exhaust velocity).** At departure it needs 22 times the drive: 4.6 PW of jet power and 231 GW of
+heat. The heat could be rejected by 440,000 m2 of blades at 1,800 K, or by the present blades at 3,870 K (beyond carbon's
+sublimation limit). A vessel of 740 t reaches 3 G on the canon drive without any of this.
 
 ## Findings
 
-1. **The canon mission is flown by natural humans, just.** The acceleration rises as the ship empties. The fourth burn ends at
-   1.45 G after 4.4 days; a natural crew working 8 hours a day upright is limited to 1.47 G. Any lighter ship or stronger drive
-   crosses that line: the Burn Stack is what gives the mission its margin, even before any 3 G requirement.
-2. **Surges are cheap, and the 10 G surge cools itself.** One minute at 10 G costs 25 t and the added reaction mass can absorb
-   one and a half times the drive's heat on its way to the nozzle. An hour at 3 G costs 3 % of the ship for 108 km/s.
-3. **Hours, not days.** At fixed power a day at 3 G uses three quarters of the ship. "3 G for several days" is not a surge.
-4. **Days at 3 G need a different drive, not a different crew.** 5.6 times the power on the same ship. The requirement is
-   kept as a quantified gap (GAP-S1), not closed by decree. It buys little: cruise speed arrives in 1.9 days instead of 9.4.
-5. **The crew envelope and the ship envelope now meet.** Burn Stack on couches: 9 G for an hour, 19 G for a minute. Ship with
+1. **The canon mission is easy on the crew of the approved ship.** The acceleration rises as the ship empties, from 0.14 G to
+   0.37 G at the end of the fourth burn; a natural crew working 8 hours a day upright is limited to about 1.47 G. On the 4.4 kt
+   research ship the fourth burn ended at 1.45 G, with no margin; the heavier WSI-1.1 trades that margin back for 105 days of burning.
+2. **Surges cost more on a heavy ship, and they cool themselves.** The propellant of a surge grows with the square of the mass: one
+   minute at 10 G costs 369 t (27 t on the research ship), an hour at 3 G 12 % of the ship for 113 km/s. The added reaction mass
+   can absorb two to twenty times the drive's heat on its way to the nozzle.
+3. **Hours, not days.** At fixed power a day at 3 G needs three times the ship's mass in reaction mass. "3 G for several days" is
+   not a surge.
+4. **Days at 3 G need a different drive, not a different crew.** 22 times the power on the approved ship. The requirement is kept
+   as a quantified gap (GAP-S1), not closed by decree. It buys little: cruise speed arrives in 1.9 days instead of 37.
+5. **The crew envelope and the ship envelope now meet.** Burn Stack on couches: 8.5 G for an hour, 18 G for a minute. Ship with
    the Fortress keel: 10 G axial. Surge drive: 10 G for a minute, 3 to 5 G for tens of minutes. These are consistent with each
    other; before this study the three numbers had never been compared.
 
@@ -70,9 +72,10 @@ canon drive without any of this.
   multi-day case is recorded as the open delta FD-S2 with its price.
 - **FD-S1 Surge injector** is adopted as a Fiction Delta at maturity M2: a mass injector downstream of the burn that loads
   stored hydrogen into the magnetic nozzle flow. Needs: momentum mixing without quenching the burn, nozzle currents for a
-  heavier, slower flow, tankage for surge mass (300 to 500 t carried as reserve). Fails if mixing is poor (the thrust gain is
+  heavier, slower flow, tankage for surge mass (300 to 500 t carried as reserve on the 4.4 kt research ship; on WSI-1.1 one 10 G minute
+  alone is 369 t and an hour at 3 G about 2 kt, so the reserve sets how many surges a mission holds, FX-M3). Fails if mixing is poor (the thrust gain is
   lost, never the conservation laws). Cost: the reserve mass at departure and its tanks.
-- **FD-S2 Sprint drive** (1.2 PW) is declared, classed SPECULATIVE, and not adopted for the ship.
+- **FD-S2 Sprint drive** (4.6 PW on WSI-1.1, 1.2 PW on the research ship) is declared, classed SPECULATIVE, and not adopted for the ship.
 
 ## Unknowns
 

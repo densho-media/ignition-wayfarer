@@ -25,9 +25,10 @@ G0, C = env.G0, env.C
 AU = 1.495978707e11
 
 ASSUME = {   # PROTOTYPE study assumptions
-    'length_m': 289.5, 'lateral_end_g': 0.1,     # the blade and ring lateral proof load (fortress-architecture REQ-S2)
+    'length_m': env.ship(env.spec())['length_m'], 'lateral_end_g': 0.1,     # length: the approved ship's (envelopes ship())
+        # the blade and ring lateral proof load (fortress-architecture REQ-S2)
     'engine_arm_m': 120.0,                       # thrust point to the centre of mass
-    'first_mode_Hz': 0.1,                        # lowest structural mode of the research ship (WSI Phase I); a stiffer keel only helps
+    'first_mode_Hz': 0.1,                        # lowest structural mode (WSI-1.1 PSA f1 0.105 Hz full); a stiffer keel only helps
     'ramp_periods': 3.0,                         # thrust ramp of three periods of that mode keeps the dynamic overshoot small
     'cruise_c': 0.016, 'cruise_g': 0.6,          # a typical cruise-burn acceleration before the emergency
 }
@@ -61,7 +62,7 @@ def push(g, hold_s, base_g=0.0):
 
 def dodge(v, mass_kg, g, hold_s):
     """Point-then-push: quarter turn, surge across the track, at cruise speed. The warning distance is what the ship covers meanwhile."""
-    F = env.thermal_thrust(v); t = turn(mass_kg, 90.0, F); p = push(g, hold_s)
+    F = env.drive_thrust(v); t = turn(mass_kg, 90.0, F); p = push(g, hold_s)
     total = t['seconds'] + p['total_s']; speed = ASSUME['cruise_c'] * C
     return {'turn_s': t['seconds'], 'push': p, 'total_s': total, 'sidestep_km': p['displacement_km'],
             'warning_km': speed * total / 1e3, 'warning_light_s': speed * total / C,
@@ -85,10 +86,10 @@ def crew_emergency(mods, posture='couch'):
 
 
 def result():
-    v = env.ship(env.spec()); F = env.thermal_thrust(v); stack = list(hum.MODS)
+    v = env.ship(env.spec()); F = env.drive_thrust(v); stack = list(hum.MODS)
     speed = ASSUME['cruise_c'] * C
     out = {'study': 'fortress-manoeuvre', 'version': 1, 'assume': ASSUME, 'emergency': EMERGENCY,
-           'turn': {f'{m}:{a}': turn(mass, a, F) for m, mass in (('departure', v['departure_kg']), ('end', v['departure_kg'] / math.exp(4 * ASSUME['cruise_c'] * C / v['ve'])))
+           'turn': {f'{m}:{a}': turn(mass, a, F) for m, mass in (('departure', v['departure_kg']), ('end', v['burnout_kg']))
                     for a in (10, 90, 180)},
            'ramp_s': ramp_s(),
            'push': [push(g, s) for g, s in SURGES],
@@ -104,7 +105,7 @@ def result():
 
 def inputs_hash():
     h = hashlib.sha256()
-    for p in (Path(__file__), ROOT / 'data' / 'wayfarer_3d.toml', ROOT / 'lab/studies/fortress-envelopes/model.py', ROOT / 'lab/studies/human-acceleration/model.py'):
+    for p in (Path(__file__), ROOT / 'data' / 'wayfarer_3d.toml', ROOT / 'data' / 'architecture' / 'wsi_1_0.json', ROOT / 'lab/studies/fortress-envelopes/model.py', ROOT / 'lab/studies/human-acceleration/model.py'):
         h.update(p.read_bytes())
     return h.hexdigest()[:16]
 

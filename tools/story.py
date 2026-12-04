@@ -652,6 +652,41 @@ IGNITION_HEAD = '''
 <script type="module" src="../ignition.js"></script>'''
 
 
+
+# FX-E4: the last journey step meets the story. Beats paraphrase Tale of Wayfarer 13_FIRST_IGNITION (Drive, read 2026-12-04); the story
+# owns what happens and sets no numbers, the engineering pages own every value. Each beat names the journey step that explains it.
+FIRST_IGNITION_KINDS = (
+    ('History', 'What people have actually lived through, with the report that measured it.', 'measured points on <a href="../human-g/#measured">Human limits</a>'),
+    ('Research', 'A model of a study: numbers with their evidence class, open where physics does not close.', '<a href="../fusion-ignition/">Fusion</a>, <a href="../fusion/">The engine</a>, the envelopes on <a href="../human-g/">Human limits</a>'),
+    ('Training', 'You fly a recorded model. Nothing you set there is a Wayfarer flight capability.', '<a href="../burn/">The Burn</a> station and this page'),
+    ('Story', 'The Y155 event in the IGNITION canon. It names what happens and leaves every number to the engineering.', 'the beats below'),
+)
+FIRST_IGNITION_BEATS = (
+    ('Before ignition', 'Wayfarer is an experimental prototype carrying the first spacecraft-scale Fiji/Lattice drive, pointed outward into an empty corridor because that is the safest way to test it. Six people are aboard who never meant to fly.', '../build/', 'The ship'),
+    ('The anomaly', 'The drive enters a self-reinforcing state: a cascade of systems, not a jump.', '../fusion-ignition/', 'Fusion'),
+    ('Acceleration', 'Inertia and the body set the limit; the Burnmods are part of why anyone survives.', '../burn/', 'The Burn'),
+    ('Thermal crisis', 'The drive is hotter than predicted. Radiator cells overheat and are isolated, the emitting area shrinks, and the rest heat faster: a second countdown beside the acceleration.', '#stage', 'Meltdown, above'),
+    ('Control fight', 'One fusion core feeds a common plasma region, a magnetic manifold, four flux channels and four magnetic nozzles; the crew fights it channel by channel.', '../fusion/', 'The engine'),
+    ('Kuiper deadline and the turn', 'Shutdown fails and the ship runs outward. Turning it round does not reverse its velocity: braking costs thrust, time, heat and reaction mass.', '../human-g/#ship', 'Human limits, the ship line'),
+    ('Reaction-mass reveal', 'They escape the danger, but the braking has spent the mass that a direct return needed. The ordinary way home is gone.', '../human-g/#ship', 'Human limits, reaction mass'),
+)
+
+
+def first_ignition():
+    kinds = ''.join(f'<tr><td>{tag(k.upper())}</td><td>{esc(w)}</td><td>{where}</td></tr>' for k, w, where in FIRST_IGNITION_KINDS)
+    beats = ''.join(f'<li><b>{esc(b)}.</b> {esc(t)} <a href="{h}">{esc(l)}</a></li>' for b, t, h, l in FIRST_IGNITION_BEATS)
+    return f'''<section id="first-ignition"><h2>First Ignition: where the journey leads</h2>
+<p>Every step of this journey prepares one event in the story of IGNITION: Wayfarer's first ignition in Y155. The story owns what happens.
+  The engineering owns every number, and the story sets none: the speed it refers to is the engineering target of about 0.016 c, and canon gives
+  no acceleration for the event. The loads up to 24 G you can choose in The Burn and on Human limits are research loads, not what Wayfarer flew.</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Kind</th><th>What it is</th><th>Where on the journey</th></tr></thead><tbody>{kinds}</tbody></table></div>
+<h3>The beats, and the step that explains each</h3>
+<ol class="plain-steps">{beats}</ol>
+<p class="meta">{tag("STORY")} beats paraphrased from the Tale of Wayfarer, First Ignition; the order and the six-person roster are canon, the
+  numbers are not part of it.</p></section>'''
+
+
+
 def ignition_page(e, d, out_dir, revision, built):
     """engineering/ignition/: the ignition-failures training simulation (web/engineering/ignition.js). Today's Vertex cluster as the
     budget assumes it beside the same ignition with the measured physics: Overload (energy), Meltdown (heat) and the visitor's own levers.
@@ -736,6 +771,7 @@ try to solve it.</p>
   still an open problem. The studies found that closing needs a burn about {rq["source_reduction"]:,.0f} times quieter in photons and neutrons,
   near-perfect plasma capture (even perfect capture leaves {rq["perfect_capture_ratio"]:,.0f}× with the 1.7 hybrid), and a target gain of about
   {K["D100"] * 100 / K["cap"]:,.0f} for the driver alone. If you find a design that holds, the link button keeps your levers in the address.</p></section>
+{first_ignition()}
 <section><h2>The numbers</h2>
 <div class="scroll" tabindex="0"><table><thead><tr><th>Quantity (per engine)</th><th>Value</th><th>Source</th></tr></thead><tbody>{ledger}</tbody></table></div>
 <p class="meta">The unsquashed engine-study records are copied once into the study's imports from <code>{esc(pv["branch"])}</code> at

@@ -48,9 +48,9 @@ BODY = {
 # The seven endurance channels: T(g) = A / (g_eff - g0)^n seconds to the voluntary endpoint. g_eff = 1 + (g - 1)(wx sin(theta) + wz cos(theta)):
 # wx weighs the load through the chest (lying), wz the load along the spine (upright); 1 G is 1 in every posture.
 CHANNELS = {
-    'breath':    {'A': 23500.0, 'g0': 1.6, 'n': 2.55, 'wx': 1.0, 'wz': 0.6, 'recover_s': 600.0, 'cls': 'FITTED',
+    'breath':    {'A': 50658.0, 'g0': 1.6, 'n': 2.8, 'wx': 1.0, 'wz': 0.6, 'recover_s': 600.0, 'cls': 'FITTED',
                   'limit': 'Chest pain, shortness of breath and failing gas exchange',
-                  'basis': 'Fitted to the lying-down (+Gx) voluntary endpoints: about 1 min at 12 G, 2 min at 10 G, 4 min at 8 G, 9 min at 6 G, 1 h at 4 G, and 2 G held for 24 h without reaching a limit.'},
+                  'basis': 'Fitted (threshold kept at 1.6 G) to the average +Gx voluntary tolerance curve after Chambers 1963 as printed in the NASA Bioastronautics Data Book (1973, fig. 4-25): about 12 G for 1 min, 10 G for 2 min, 8 G for 5.6 min, 6 G for 18 min; and +4 Gx withstood for up to an hour (Bondurant 1958; Miller 1959). Log rms error 0.19. Ames pilots in a less favourable seat held 6 G for about 6 min (NASA TN D-337, 1960), so the fit sits inside the measured spread.'},
     'heart':     {'A': 8.0e4, 'g0': 1.5, 'n': 2.0, 'wx': 1.0, 'wz': 2.5, 'recover_s': 3600.0, 'cls': 'ESTIMATE',
                   'limit': 'The heart tires: hours of fast, high-pressure pumping',
                   'basis': 'No human data past about an hour. Scaled from heart fatigue after endurance exercise of 3 to 10 h at a comparable heart rate.'},
@@ -428,21 +428,25 @@ def result():
     return out
 
 
-# Measured human anchors the baseline is held against. checked: 'search' = a source was re-read on 2026-12-02; 'recalled' = from the
-# literature as remembered, source still to be re-read (the cloud session could not open the reports themselves).
+# Measured human anchors the baseline is held against. checked says what was actually read for the number (FX-M1 evidence ledger):
+#   'original'  the report itself was read;   'secondary' a review or handbook that prints the number with its source was read;
+#   'abstract'  only the original's abstract was read;   'search' only a search-engine excerpt was seen;
+#   'recalled'  from the literature as remembered, nothing re-read.
+# read: what was read and where (page, figure). Values from a printed curve were read off the figure, not from a table.
 ANCHORS = [
-    {'id': 'A1', 'axis': '+Gz', 'g': 4.7, 't_s': None, 'what': 'Lowest load at which relaxed people lost consciousness; never earlier than 5 s at any load', 'source': 'Whinnery and Forster 2013, 888 G-LOC episodes', 'checked': 'search'},
-    {'id': 'A2', 'axis': '+Gz', 'g': 4.2, 't_s': None, 'what': 'Relaxed, rapid onset, no equipment: vision lost', 'source': 'FAA/CAMI tolerance table', 'checked': 'search'},
-    {'id': 'A3', 'axis': '+Gz', 'g': 9.0, 't_s': 15, 'what': 'Trained aircrew with anti-G suit and straining', 'source': 'Fighter centrifuge training standard', 'checked': 'search'},
-    {'id': 'A4', 'axis': '+Gx', 'g': 6.0, 't_s': 120, 'what': 'Oxygen saturation 86 % breathing air; breathing effort rises with load', 'source': 'Pollock et al. 2021, 11 subjects', 'checked': 'search'},
-    {'id': 'A5', 'axis': '+Gx', 'g': 2.0, 't_s': 86400, 'what': 'One subject, 24 h, no limit reached', 'source': 'Clarke et al. 1959', 'checked': 'recalled'},
-    {'id': 'A6', 'axis': '+Gx', 'g': 4.0, 't_s': 3600, 'what': 'About one hour', 'source': 'Bondurant et al. 1958, WADC TR 58-156', 'checked': 'recalled'},
-    {'id': 'A7', 'axis': '+Gx', 'g': 6.0, 't_s': 540, 'what': 'Voluntary endpoint', 'source': 'Chambers 1963 time-tolerance curves', 'checked': 'recalled'},
-    {'id': 'A8', 'axis': '+Gx', 'g': 8.0, 't_s': 240, 'what': 'Voluntary endpoint', 'source': 'Chambers 1963', 'checked': 'recalled'},
-    {'id': 'A9', 'axis': '+Gx', 'g': 10.0, 't_s': 120, 'what': 'Voluntary endpoint', 'source': 'Chambers 1963', 'checked': 'recalled'},
-    {'id': 'A10', 'axis': '+Gx', 'g': 12.0, 't_s': 60, 'what': 'Voluntary endpoint', 'source': 'Chambers 1963', 'checked': 'recalled'},
-    {'id': 'A11', 'axis': 'immersed', 'g': 31.0, 't_s': 5, 'what': 'One subject under water, breath held: a different method (the body floats in its load), not the couch', 'source': 'Webb and Gray 1959', 'checked': 'search'},
-    {'id': 'A12', 'axis': '-Gx', 'g': 46.2, 't_s': 0.2, 'what': 'Rocket-sled stop: an impact, shown for scale only', 'source': 'Stapp 1954', 'checked': 'recalled'},
+    {'id': 'A1', 'axis': '+Gz', 'g': 4.7, 't_s': None, 'what': 'Lowest load at which relaxed people lost consciousness; never earlier than 5 s at any load', 'source': 'Whinnery and Forster 2013, 888 G-LOC episodes', 'checked': 'search', 'read': 'seen 2026-12-02'},
+    {'id': 'A2', 'axis': '+Gz', 'g': 4.2, 't_s': None, 'what': 'Relaxed, rapid onset, no equipment: vision lost', 'source': 'FAA/CAMI tolerance table', 'checked': 'search', 'read': 'seen 2026-12-02'},
+    {'id': 'A3', 'axis': '+Gz', 'g': 9.0, 't_s': 15, 'what': 'Trained aircrew with anti-G suit and straining', 'source': 'Fighter centrifuge training standard', 'checked': 'search', 'read': 'seen 2026-12-02'},
+    {'id': 'A4', 'axis': '+Gx', 'g': 6.0, 't_s': 120, 'what': 'Oxygen saturation 86 % breathing air; breathing effort rises with load', 'source': 'Pollock et al. 2021, 11 subjects', 'checked': 'search', 'read': 'seen 2026-12-02'},
+    {'id': 'A5', 'axis': '+Gx', 'g': 2.0, 't_s': 86400, 'what': 'One subject, 24 h in a reclining seat; rotational illusions and discomfort, no limit reached', 'source': 'Clark 1960, as cited in the Bioastronautics Data Book (1973)', 'checked': 'secondary', 'read': 'NASA SP-3006 (1973) ch. 4, Very Prolonged Acceleration, p. 175'},
+    {'id': 'A6', 'axis': '+Gx', 'g': 4.0, 't_s': 3600, 'what': 'Withstood for up to an hour (also +3 Gx); few instances on record', 'source': 'Bondurant et al. 1958; Miller et al. 1959', 'checked': 'secondary', 'read': 'NASA SP-3006 (1973) ch. 4, Very Prolonged Acceleration, p. 175'},
+    {'id': 'A7', 'axis': '+Gx', 'g': 6.0, 't_s': 1060, 'what': 'Average voluntary tolerance, read off the curve', 'source': 'Chambers 1963, average +Gx tolerance curve', 'checked': 'secondary', 'read': 'NASA SP-3006 (1973) fig. 4-25, p. 173, read off the printed line'},
+    {'id': 'A8', 'axis': '+Gx', 'g': 8.0, 't_s': 335, 'what': 'Average voluntary tolerance, read off the curve', 'source': 'Chambers 1963', 'checked': 'secondary', 'read': 'NASA SP-3006 (1973) fig. 4-25, p. 173'},
+    {'id': 'A9', 'axis': '+Gx', 'g': 10.0, 't_s': 120, 'what': 'Average voluntary tolerance, read off the curve; some subjects held 10 G for 2 min', 'source': 'Chambers 1963; NASA TN D-337 (1960) for the 2 min subjects', 'checked': 'secondary', 'read': 'NASA SP-3006 (1973) fig. 4-25; NASA TN D-337 (1960) p. 13'},
+    {'id': 'A10', 'axis': '+Gx', 'g': 12.0, 't_s': 60, 'what': 'Average voluntary tolerance, read off the curve', 'source': 'Chambers 1963', 'checked': 'secondary', 'read': 'NASA SP-3006 (1973) fig. 4-25, p. 173'},
+    {'id': 'A13', 'axis': '+Gx', 'g': 6.0, 't_s': 360, 'what': 'Test pilots, not seated for best tolerance: about 6 min', 'source': 'Creer, Smedal and Wingrove 1960, NASA TN D-337', 'checked': 'original', 'read': 'NASA TN D-337 (1960), Results, p. 13 (NTRS 19980223621)'},
+    {'id': 'A11', 'axis': 'immersed', 'g': 31.0, 't_s': 5, 'what': 'One subject under water, breath held: a different method (the body floats in its load), not the couch', 'source': 'Webb and Gray 1959', 'checked': 'search', 'read': 'seen 2026-12-02; related 16 G immersion study abstract in FAA AM 63-30 part 10'},
+    {'id': 'A12', 'axis': '-Gx', 'g': 46.2, 't_s': 0.2, 'what': 'Rocket-sled stop: an impact, shown for scale only', 'source': 'Stapp 1954', 'checked': 'recalled', 'read': ''},
 ]
 
 

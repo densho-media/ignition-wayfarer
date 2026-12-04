@@ -179,9 +179,10 @@ the three drive regimes (`lab/studies/fortress-propulsion`: cruise to 1.5 G, sur
 days stays the open delta FD-S2), manoeuvring (`lab/studies/fortress-manoeuvre`). Each package names what it depends on; independent ones may run in parallel.
 
 **H — the human**
-- [ ] **FX-H2 Source re-read.** Re-read Chambers 1963, Bondurant 1958 (WADC TR 58-156), Clarke 1959, Stapp and NASA-STD-3001 Vol. 2
-      against the originals (the cloud session can search but not open DTIC, NTRS, FAA or PMC; use the owner's machine or allow the
-      hosts), then set `checked` in `model.ANCHORS` and refit the breath channel if they differ.
+- [ ] **FX-H2 Source re-read, remainder.** Done 2026-12-04 from NASA SP-3006 (1973, read in full), NASA TN D-337 (original)
+      and the FAA AM 63-30 abstracts; the breath clock was refitted to the Chambers curve. Open: the DTIC originals (Chambers
+      NADC-MA-6219, Bondurant WADC TR 58-267, Clark 1960) refuse automated download, so A5 to A10 stay `secondary`; Pollock 2021,
+      Whinnery and Forster 2013 and Webb and Gray 1959 are still search excerpts; NASA-STD-3001 Vol. 2 not yet read.
 - [ ] **FX-H3 Beyond the median adult.** Onset rate and jerk, repeated exposure and recovery, individual spread, off-axis loads; the
       six ESTIMATE channels each get a short evidence note or a sensitivity band on the chart.
 - [ ] **FX-H4 Burnmod depth.** One page section per Burnmod: natural failure, baseline science, mechanism, anatomy, envelope,
@@ -194,8 +195,10 @@ days stays the open delta FD-S2), manoeuvring (`lab/studies/fortress-manoeuvre`)
 
 **S — the ship (Fortress Principle: build for the maximum load first)**
 - [ ] **FX-S4b Mission consequences.** With the doctrine fixed (`lab/studies/fortress-manoeuvre`: point, then push; the emergency
-      side-step is 530 km in 150 s): arrival and departure operations near a station, abort and capture cases, surge reserve mass
-      (300 to 500 t) in the four-burn budget, braking and return margins.
+      side-step is 530 km in 154 s): arrival and departure operations near a station, abort and capture cases, surge reserve mass
+      in the four-burn budget (on WSI-1.1 one 10 G minute is 369 t, an hour at 3 G about 2 kt), braking and return margins. The
+      envelope, drive-regime and manoeuvre studies fly WSI-1.1 since 2026-12-04; fortress-architecture (the 10 G structure, about
+      9 % of dry mass) is still sized on the 4.4 kt research ship and is rerun on WSI-1.1 first.
 - [ ] **FX-S5 Geometry.** The chosen architecture as a `lab/variants/fortress` variant, then generators, couches and cutaways
       through the normal pipeline. Layout and proof loads: `lab/studies/fortress-architecture/NOTES.md` (Fortress keel, burn stays,
       10 m core radius or three outboard keels, propellant on the thrust frame). Still to size: dynamics and the thrust ramp, joints, slosh.
@@ -234,9 +237,7 @@ Two layers on one model: an **experience layer** for visitors and an **engineeri
       and a doctrine manoeuvre flown in the 3D station.
 - [ ] **FX-E1 Journey spine, remainder.** Built: the journey strip of the shell (`JOURNEY` in `tools/wos.py`, six steps from Fusion
       to Ignition, visited steps kept per browser, start on the Simulations page). Open: a Fiji Drive step once it has a page, the
-      scenario carried from step to step (the body built in The Burn offered on Human limits), First Ignition as the last step (FX-E4).
-- [ ] **FX-E4 First Ignition.** Connect the journey to the Y155 narrative; mark history, training simulation, research
-      demonstration and story scenario apart (Tale 13_FIRST_IGNITION).
+      scenario carried from step to step (the body built in The Burn offered on Human limits). First Ignition closes the journey (Ignition page, story beats mapped to the steps).
 - [ ] **FX-E9 Visual system.** One visual language for mechanisms, engineering systems, anatomy, measured evidence, uncertainty
       and fiction (Art Style Bible, WEB_IDENTITY); desktop, mobile and low-power paths; assets loaded on demand.
 - [ ] **FX-V1 Experiential verification.** Acceptance scenarios in the browser check that record screenshots and a short
@@ -247,9 +248,9 @@ Two layers on one model: an **experience layer** for visitors and an **engineeri
       IndexedDB line beside the stored one. Read it over the next runs and close this once the pattern is clear.
 
 **M — model hardening (same mandate, section 10)**
-- [ ] **FX-M1 Evidence ledger.** Per source: original, abstract, secondary, search excerpt or awaiting verification; posture,
-      axis, onset, equipment, sample size, duration, endpoint; conflicting evidence. (Extends FX-H2; labels on the page already
-      say "search excerpt inspected", not "re-read".)
+- [ ] **FX-M1 Evidence ledger, remainder.** Each anchor now carries what was read (`checked`: original, secondary, abstract,
+      search, recalled; `read`: document, page, figure), shown on Human limits and in the chart crosshair. Open: posture, onset,
+      equipment, sample size and endpoint per anchor, and conflicting evidence side by side.
 - [ ] **FX-M2 Sensitivity, remainder.** Bands and the audit exist (`lab/studies/human-sensitivity`, shown on Human limits).
       Open: alternative formulations of the clocks, and the bands drawn on the envelope chart (FX-E8).
 - [ ] **FX-M3 Operational capability.** Separate consciousness, operational capability, physical and cognitive performance,

@@ -1,6 +1,6 @@
 {
  "contract": "WF_HUMAN_SENSITIVITY",
- "inputs_hash": "0baa67eafcd6cf72",
+ "inputs_hash": "07097b57d31dd11e",
  "assume": {
   "samples": 240,
   "seed": 20261202,
@@ -66,21 +66,21 @@
   "ramp_s": 30.0
  },
  "base": {
-  "natural_couch.op_60s": 9.26,
-  "natural_couch.op_10min": 5.52,
-  "natural_couch.op_1h": 3.66,
-  "natural_couch.op_7d": 1.85,
-  "natural_couch.conscious_60s": 12.66,
+  "natural_couch.op_60s": 9.6,
+  "natural_couch.op_10min": 6.07,
+  "natural_couch.op_1h": 4.11,
+  "natural_couch.op_7d": 1.86,
+  "natural_couch.conscious_60s": 13.29,
   "natural_upright.op_60s": 3.89,
   "natural_upright.op_10min": 3.41,
   "natural_upright.op_1h": 2.11,
   "natural_upright.op_7d": 1.28,
   "natural_upright.conscious_60s": 5.0,
-  "stack_couch.op_60s": 19.31,
-  "stack_couch.op_10min": 12.91,
-  "stack_couch.op_1h": 9.03,
-  "stack_couch.op_7d": 5.15,
-  "stack_couch.conscious_60s": 33.51,
+  "stack_couch.op_60s": 18.01,
+  "stack_couch.op_10min": 11.67,
+  "stack_couch.op_1h": 8.49,
+  "stack_couch.op_7d": 5.18,
+  "stack_couch.conscious_60s": 24.85,
   "stack_upright.op_60s": 10.47,
   "stack_upright.op_10min": 10.06,
   "stack_upright.op_1h": 8.14,
@@ -99,33 +99,33 @@
  },
  "bands": {
   "natural_couch.op_60s": {
-   "p05": 7.8,
-   "p50": 9.16,
-   "p95": 10.62,
+   "p05": 8.02,
+   "p50": 9.47,
+   "p95": 10.84,
    "none": 0
   },
   "natural_couch.op_10min": {
-   "p05": 4.97,
-   "p50": 5.54,
-   "p95": 6.22,
+   "p05": 5.47,
+   "p50": 6.08,
+   "p95": 6.81,
    "none": 0
   },
   "natural_couch.op_1h": {
-   "p05": 3.38,
-   "p50": 3.67,
-   "p95": 4.03,
+   "p05": 3.79,
+   "p50": 4.12,
+   "p95": 4.5,
    "none": 0
   },
   "natural_couch.op_7d": {
    "p05": 1.54,
    "p50": 1.7,
-   "p95": 1.86,
+   "p95": 1.9,
    "none": 0
   },
   "natural_couch.conscious_60s": {
-   "p05": 10.8,
-   "p50": 12.67,
-   "p95": 14.37,
+   "p05": 11.56,
+   "p50": 13.31,
+   "p95": 14.58,
    "none": 0
   },
   "natural_upright.op_60s": {
@@ -159,33 +159,33 @@
    "none": 0
   },
   "stack_couch.op_60s": {
-   "p05": 16.87,
-   "p50": 19.19,
-   "p95": 22.16,
+   "p05": 15.77,
+   "p50": 18.0,
+   "p95": 20.76,
    "none": 0
   },
   "stack_couch.op_10min": {
-   "p05": 11.17,
-   "p50": 13.07,
-   "p95": 15.44,
+   "p05": 10.25,
+   "p50": 11.8,
+   "p95": 13.67,
    "none": 0
   },
   "stack_couch.op_1h": {
-   "p05": 8.07,
-   "p50": 9.14,
-   "p95": 10.38,
+   "p05": 7.71,
+   "p50": 8.61,
+   "p95": 9.56,
    "none": 0
   },
   "stack_couch.op_7d": {
-   "p05": 4.97,
-   "p50": 5.14,
-   "p95": 5.3,
+   "p05": 5.0,
+   "p50": 5.17,
+   "p95": 5.32,
    "none": 0
   },
   "stack_couch.conscious_60s": {
-   "p05": 24.91,
-   "p50": 34.61,
-   "p95": 38.31,
+   "p05": 19.74,
+   "p50": 25.5,
+   "p95": 34.05,
    "none": 0
   },
   "stack_upright.op_60s": {
@@ -215,15 +215,17 @@
   "stack_upright.conscious_60s": {
    "p05": 31.53,
    "p50": 37.16,
-   "p95": 37.57,
+   "p95": 38.11,
    "none": 0
   }
  },
  "claims": {
   "claim.natural_works_through_10g_60s": {
    "base": false,
-   "share_true": 0.058,
-   "flipped_by_one_lever": []
+   "share_true": 0.117,
+   "flipped_by_one_lever": [
+    "threshold.operate"
+   ]
   },
   "claim.stack_works_through_10g_60s": {
    "base": true,
@@ -232,7 +234,7 @@
   },
   "claim.natural_awake_through_10g_60s": {
    "base": true,
-   "share_true": 0.942,
+   "share_true": 1.0,
    "flipped_by_one_lever": []
   },
   "claim.natural_works_3g_1h": {
@@ -262,114 +264,117 @@
   },
   "claim.breathing_fails_first_at_6g": {
    "base": true,
-   "share_true": 1.0,
+   "share_true": 0.992,
    "flipped_by_one_lever": []
   },
   "claim.breath_mod_moves_the_limit_at_6g": {
    "base": true,
-   "share_true": 0.954,
-   "flipped_by_one_lever": []
+   "share_true": 0.8,
+   "flipped_by_one_lever": [
+    "heart.A",
+    "vascular.A"
+   ]
   }
  },
  "levers": {
   "natural_couch.op_60s": [
    {
     "lever": "threshold.operate",
-    "low": 10.39,
-    "high": 8.11,
-    "span": 2.28
+    "low": 10.78,
+    "high": 8.42,
+    "span": 2.36
    },
    {
     "lever": "body.motor_g1",
-    "low": 8.12,
-    "high": 10.0,
-    "span": 1.88
+    "low": 8.34,
+    "high": 10.35,
+    "span": 2.01
    },
    {
     "lever": "breath.A",
-    "low": 8.74,
-    "high": 9.72,
-    "span": 0.98
+    "low": 9.16,
+    "high": 9.99,
+    "span": 0.83
    }
   ],
   "natural_couch.op_10min": [
    {
     "lever": "breath.A",
-    "low": 5.09,
-    "high": 5.99,
-    "span": 0.9
+    "low": 5.63,
+    "high": 6.54,
+    "span": 0.91
    },
    {
     "lever": "threshold.operate",
-    "low": 5.88,
-    "high": 5.12,
-    "span": 0.76
+    "low": 6.48,
+    "high": 5.62,
+    "span": 0.86
    },
    {
     "lever": "breath.n",
-    "low": 5.81,
-    "high": 5.26,
-    "span": 0.55
+    "low": 6.39,
+    "high": 5.79,
+    "span": 0.6
    }
   ],
   "natural_couch.op_1h": [
    {
     "lever": "breath.A",
-    "low": 3.41,
-    "high": 3.93,
-    "span": 0.52
+    "low": 3.84,
+    "high": 4.4,
+    "span": 0.56
    },
    {
     "lever": "threshold.operate",
-    "low": 3.81,
-    "high": 3.48,
-    "span": 0.33
+    "low": 4.29,
+    "high": 3.9,
+    "span": 0.39
    },
    {
-    "lever": "breath.g0",
-    "low": 3.56,
-    "high": 3.75,
-    "span": 0.19
+    "lever": "breath.n",
+    "low": 4.23,
+    "high": 4.0,
+    "span": 0.23
    }
   ],
   "natural_couch.op_7d": [
    {
     "lever": "metabolic.A",
     "low": 1.62,
-    "high": 1.85,
-    "span": 0.23
+    "high": 1.86,
+    "span": 0.24
    },
    {
     "lever": "web.A",
     "low": 1.64,
-    "high": 1.86,
-    "span": 0.22
+    "high": 1.87,
+    "span": 0.23
    },
    {
     "lever": "neural.A",
     "low": 1.63,
-    "high": 1.85,
-    "span": 0.22
+    "high": 1.86,
+    "span": 0.23
    }
   ],
   "natural_couch.conscious_60s": [
    {
     "lever": "breath.n",
-    "low": 13.54,
-    "high": 11.21,
-    "span": 2.33
+    "low": 13.66,
+    "high": 11.94,
+    "span": 1.72
    },
    {
     "lever": "breath.A",
-    "low": 11.21,
-    "high": 13.51,
-    "span": 2.3
+    "low": 11.99,
+    "high": 13.64,
+    "span": 1.65
    },
    {
     "lever": "body.vc_k",
-    "low": 12.41,
-    "high": 12.66,
-    "span": 0.25
+    "low": 12.59,
+    "high": 13.39,
+    "span": 0.8
    }
   ],
   "natural_upright.op_60s": [
@@ -475,100 +480,100 @@
   "stack_couch.op_60s": [
    {
     "lever": "threshold.operate",
-    "low": 21.92,
-    "high": 16.74,
-    "span": 5.18
+    "low": 20.12,
+    "high": 15.88,
+    "span": 4.24
    },
    {
     "lever": "mod.breath.A",
-    "low": 17.9,
-    "high": 20.18,
-    "span": 2.28
+    "low": 16.26,
+    "high": 19.34,
+    "span": 3.08
    },
    {
     "lever": "breath.n",
-    "low": 19.83,
-    "high": 18.56,
-    "span": 1.27
+    "low": 18.83,
+    "high": 17.1,
+    "span": 1.73
    }
   ],
   "stack_couch.op_10min": [
    {
     "lever": "mod.breath.A",
-    "low": 11.2,
-    "high": 14.82,
-    "span": 3.62
+    "low": 10.26,
+    "high": 13.31,
+    "span": 3.05
    },
    {
     "lever": "threshold.operate",
-    "low": 13.84,
-    "high": 11.91,
-    "span": 1.93
+    "low": 12.34,
+    "high": 10.93,
+    "span": 1.41
    },
    {
     "lever": "breath.n",
-    "low": 13.82,
-    "high": 12.13,
-    "span": 1.69
+    "low": 12.38,
+    "high": 11.07,
+    "span": 1.31
    }
   ],
   "stack_couch.op_1h": [
    {
     "lever": "mod.breath.A",
-    "low": 8.01,
-    "high": 10.31,
-    "span": 2.3
+    "low": 7.66,
+    "high": 9.53,
+    "span": 1.87
    },
    {
     "lever": "threshold.operate",
-    "low": 9.43,
-    "high": 8.6,
-    "span": 0.83
+    "low": 8.8,
+    "high": 8.16,
+    "span": 0.64
    },
    {
     "lever": "breath.n",
-    "low": 9.44,
-    "high": 8.69,
-    "span": 0.75
+    "low": 8.8,
+    "high": 8.24,
+    "span": 0.56
    }
   ],
   "stack_couch.op_7d": [
    {
     "lever": "mod.breath.A",
-    "low": 4.97,
-    "high": 5.33,
-    "span": 0.36
+    "low": 5.0,
+    "high": 5.34,
+    "span": 0.34
    },
    {
     "lever": "threshold.operate",
-    "low": 5.2,
-    "high": 5.08,
-    "span": 0.12
+    "low": 5.23,
+    "high": 5.12,
+    "span": 0.11
    },
    {
     "lever": "mod.neural.A",
     "low": 5.1,
-    "high": 5.15,
-    "span": 0.05
+    "high": 5.18,
+    "span": 0.08
    }
   ],
   "stack_couch.conscious_60s": [
    {
     "lever": "mod.breath.A",
-    "low": 25.3,
-    "high": 37.16,
-    "span": 11.86
+    "low": 19.91,
+    "high": 31.78,
+    "span": 11.87
    },
    {
     "lever": "breath.n",
-    "low": 37.16,
-    "high": 27.59,
-    "span": 9.57
+    "low": 29.32,
+    "high": 21.65,
+    "span": 7.67
    },
    {
     "lever": "web.n",
-    "low": 33.51,
-    "high": 33.51,
+    "low": 24.85,
+    "high": 24.85,
     "span": 0.0
    }
   ],
@@ -660,16 +665,16 @@
     "span": 4.09
    },
    {
+    "lever": "breath.n",
+    "low": 37.16,
+    "high": 39.38,
+    "span": 2.22
+   },
+   {
     "lever": "vascular.n",
     "low": 37.16,
     "high": 35.46,
     "span": 1.7
-   },
-   {
-    "lever": "web.n",
-    "low": 37.16,
-    "high": 37.16,
-    "span": 0.0
    }
   ]
  },
@@ -686,29 +691,29 @@
      "mods": 0,
      "theta": 90.0,
      "g": 3.0,
-     "operate_closed_form_s": 9965.83,
-     "operate_stepped_s": 9965.83
+     "operate_closed_form_s": 19748.15,
+     "operate_stepped_s": 19748.15
     },
     {
      "mods": 0,
      "theta": 90.0,
      "g": 4.0,
-     "operate_closed_form_s": 2364.81,
-     "operate_stepped_s": 2364.9
+     "operate_closed_form_s": 4093.97,
+     "operate_stepped_s": 4093.97
     },
     {
      "mods": 0,
      "theta": 90.0,
      "g": 5.0,
-     "operate_closed_form_s": 901.15,
-     "operate_stepped_s": 901.2
+     "operate_closed_form_s": 1428.81,
+     "operate_stepped_s": 1428.9
     },
     {
      "mods": 0,
      "theta": 90.0,
      "g": 6.0,
-     "operate_closed_form_s": 425.38,
-     "operate_stepped_s": 425.4
+     "operate_closed_form_s": 631.36,
+     "operate_stepped_s": 631.4
     },
     {
      "mods": 1,
@@ -721,8 +726,8 @@
      "mods": 7,
      "theta": 90.0,
      "g": 8.0,
-     "operate_closed_form_s": 7251.89,
-     "operate_stepped_s": 7251.89
+     "operate_closed_form_s": 5303.63,
+     "operate_stepped_s": 5303.63
     },
     {
      "mods": 0,
@@ -735,14 +740,14 @@
   },
   "profile": {
    "natural": {
-    "min_capability_dt_0.1": 0.395,
-    "min_capability_dt_0.02": 0.395,
+    "min_capability_dt_0.1": 0.436,
+    "min_capability_dt_0.02": 0.436,
     "difference": 0.0
    },
    "stack": {
-    "min_capability_dt_0.1": 0.859,
-    "min_capability_dt_0.02": 0.859,
-    "difference": 0.0
+    "min_capability_dt_0.1": 0.853,
+    "min_capability_dt_0.02": 0.852,
+    "difference": 0.001
    }
   },
   "javascript": {

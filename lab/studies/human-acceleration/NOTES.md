@@ -26,12 +26,18 @@ configuration: natural, single Burnmods, partial stacks, the full stack, and a m
   about intraocular pressure; the brain holds about 5.5 s of oxygen. Checks: relaxed vision loss near 4.2 Gz at rapid onset, no
   loss of consciousness earlier than 5 s at any load (Whinnery and Forster 2013), 9 Gz for 15 s with anti-G suit and straining.
 - Lung under chest load: saturation 86 % at +6 Gx breathing air after 2 min (Pollock et al. 2021).
-- Slow part: seven endurance clocks, T = A / (g_eff - g0)^n. The breath clock is fitted to the lying-down voluntary endpoints
-  (about 1 min at 12 G to 1 h at 4 G; 2 G for 24 h without a limit). The other six natural clocks are ESTIMATES: no human has spent
+- Slow part: seven endurance clocks, T = A / (g_eff - g0)^n. The breath clock is fitted to the average lying-down voluntary
+  tolerance curve after Chambers 1963 as printed in the NASA Bioastronautics Data Book (1973, fig. 4-25: 12 G 1 min, 10 G 2 min,
+  8 G 5.6 min, 6 G 18 min) and to +4 Gx withstood for up to an hour (Bondurant 1958, Miller 1959); 2 G for 24 h in a reclining seat
+  (Clark 1960) is reached without a limit. The other six natural clocks are ESTIMATES: no human has spent
   more than a day above 2 G, so every multi-day number here is an extrapolation and says so on the page.
-- Source check: this cloud session could search but not open the reports. Anchors marked `checked: search` were re-read in search
-  results on 2026-12-02; those marked `recalled` (Chambers 1963, Bondurant 1958, Clarke 1959, Stapp) are from the literature as
-  remembered and must be re-read against the originals (backlog FX-H2).
+- Source check (FX-H2, 2026-12-04): every anchor says what was actually read (`checked`, `read`): `original` (NASA TN D-337,
+  Creer, Smedal and Wingrove 1960), `secondary` (NASA SP-3006 Bioastronautics Data Book 1973, ch. 4, read in full; the Chambers
+  curve read off fig. 4-25), `search` (excerpt only) and `recalled` (Stapp, not re-read). The re-read corrected two things: the
+  24 h at 2 G record is Clark 1960 (reclining seat; rotational illusions and discomfort), and the average lying-down curve is
+  longer at 6 and 8 G than the earlier fit (18 and 5.6 min, not 9 and 4), so the breath clock was refitted (A 50,658 s, n 2.8,
+  threshold kept at 1.6 G). The DTIC originals (Chambers NADC-MA-6219, Bondurant WADC TR 58-267) still refuse automated
+  download; their abstracts in FAA AM 63-30 agree (trunk inclined 25°, limit by breathing below 10 G and by sight above).
 
 **Fiction Delta.** Canon gives names, order, source Wild Zone and date (Wild Zones `08_BURN_SOURCE_MAP` A5:G12; Culture
 `40_BODY_BIOMOD` row 4; Tale `04_TECH_LINEAGE` row 9, LOCKED: "Crew can exploit strong acceleration without inertia
@@ -44,8 +50,8 @@ disappearing"). Canon gives no mechanism and no number. Decisions made here:
 - Nothing circumvents the blood column: 10 G upright would need about 255 mmHg at the heart for full vision, so emergency burns are flown lying
   down. That is a ship requirement (couches aligned with thrust at every burn station), passed to the Fortress architecture.
 
-**Result (model, not canon).** Natural human: works at 9.3 G for a minute lying down, 1.8 G for 7.55 days lying, 1.3 G upright.
-Full stack: 19 G for a minute and 5.1 G for 7.55 days lying; 3 G lived through with up to 16 h a day upright (limit 3.9 G); 10 G
+**Result (model, not canon).** Natural human: works at 9.6 G for a minute lying down, 4.1 G for an hour, 1.8 G for 7.55 days lying, 1.3 G upright.
+Full stack: 18 G for a minute and 5.1 G for 7.55 days lying; 3 G lived through with up to 16 h a day upright (limit 3.9 G); 10 G
 for about an hour on a couch. The owner's starting targets (3 G for days, 10 G for 60 s) are met with margin; the proposed crew
 envelope for the ship is 3 G sustained and 10 G emergency on couches.
 

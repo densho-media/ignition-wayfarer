@@ -21,7 +21,9 @@ handbook values are recalled, not re-read (same caveat as FX-H2).
 loads, equipment brackets for 10 to 25 G, crewed capsules for 8 to 15 G abort and ballistic entry cases. Nothing 290 m long,
 with 30 m rings and 180 m radiator blades, has been built for any acceleration. The question is therefore the large items.
 
-## Results at 10 G (approved ship: 4,300 t at departure, 1,100 t dry, 289.5 m)
+## Results at 10 G (pre-WSI research ship: 4,300 t at departure, 1,100 t dry, 289.5 m)
+
+Sized before WSI-1.1 (16,356 t, 5,815 t dry, 356 m) became the approved ship; the rerun on WSI-1.1 is FX-S4b in TODO X.
 
 | Load path | Light way | Heavy way | What decides |
 | --- | --- | --- | --- |

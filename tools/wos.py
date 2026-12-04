@@ -334,7 +334,7 @@ JOURNEY = [
     ('engineering/build/', 'The ship', 'how Wayfarer is put together around the engine'),
     ('engineering/burn/', 'The Burn', 'feel a hard burn, then change the body'),
     ('engineering/human-g/', 'Human limits', 'the whole envelope, and the ship flown against it'),
-    ('engineering/ignition/', 'Ignition', 'what breaks when the drive is lit'),
+    ('engineering/ignition/', 'First Ignition', 'what breaks when the drive is lit, and the story it starts'),
 ]
 
 

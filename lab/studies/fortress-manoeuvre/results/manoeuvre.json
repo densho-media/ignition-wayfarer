@@ -2,7 +2,7 @@
  "study": "fortress-manoeuvre",
  "version": 1,
  "assume": {
-  "length_m": 289.5,
+  "length_m": 355.9875587850851,
   "lateral_end_g": 0.1,
   "engine_arm_m": 120.0,
   "first_mode_Hz": 0.1,
@@ -17,51 +17,51 @@
  "turn": {
   "departure:10": {
    "angle_deg": 10,
-   "seconds": 10.151205691472546,
-   "peak_rate_deg_s": 1.9702093138355834,
+   "seconds": 11.256691240432138,
+   "peak_rate_deg_s": 1.7767210251057939,
    "end_axial_g": 0.017453292519943292,
-   "torque_MNm": 203.463470875,
-   "vector_angle_deg": 4.321538943436441
+   "torque_MNm": 951.6547721293783,
+   "vector_angle_deg": 21.362722369306667
   },
   "departure:90": {
    "angle_deg": 90,
-   "seconds": 30.45361707441764,
-   "peak_rate_deg_s": 5.910627941506751,
+   "seconds": 33.77007372129641,
+   "peak_rate_deg_s": 5.330163075317381,
    "end_axial_g": 0.15707963267948963,
-   "torque_MNm": 203.463470875,
-   "vector_angle_deg": 4.321538943436441
+   "torque_MNm": 951.6547721293783,
+   "vector_angle_deg": 21.362722369306667
   },
   "departure:180": {
    "angle_deg": 180,
-   "seconds": 43.067918289958286,
-   "peak_rate_deg_s": 8.358890197020218,
+   "seconds": 47.758096258996645,
+   "peak_rate_deg_s": 7.537988910774127,
    "end_axial_g": 0.3141592653589793,
-   "torque_MNm": 203.463470875,
-   "vector_angle_deg": 4.321538943436441
+   "torque_MNm": 951.6547721293783,
+   "vector_angle_deg": 21.362722369306667
   },
   "end:10": {
    "angle_deg": 10,
-   "seconds": 10.151205691472546,
-   "peak_rate_deg_s": 1.9702093138355834,
+   "seconds": 11.256691240432138,
+   "peak_rate_deg_s": 1.7767210251057939,
    "end_axial_g": 0.017453292519943292,
-   "torque_MNm": 74.90639676993017,
-   "vector_angle_deg": 1.5896984598750765
+   "torque_MNm": 350.3578782105582,
+   "vector_angle_deg": 7.707084190931874
   },
   "end:90": {
    "angle_deg": 90,
-   "seconds": 30.45361707441764,
-   "peak_rate_deg_s": 5.910627941506751,
+   "seconds": 33.77007372129641,
+   "peak_rate_deg_s": 5.330163075317381,
    "end_axial_g": 0.15707963267948963,
-   "torque_MNm": 74.90639676993017,
-   "vector_angle_deg": 1.5896984598750765
+   "torque_MNm": 350.3578782105582,
+   "vector_angle_deg": 7.707084190931874
   },
   "end:180": {
    "angle_deg": 180,
-   "seconds": 43.067918289958286,
-   "peak_rate_deg_s": 8.358890197020218,
+   "seconds": 47.758096258996645,
+   "peak_rate_deg_s": 7.537988910774127,
    "end_axial_g": 0.3141592653589793,
-   "torque_MNm": 74.90639676993017,
-   "vector_angle_deg": 1.5896984598750765
+   "torque_MNm": 350.3578782105582,
+   "vector_angle_deg": 7.707084190931874
   }
  },
  "ramp_s": 30.0,
@@ -104,7 +104,7 @@
   }
  ],
  "dodge": {
-  "turn_s": 30.45361707441764,
+  "turn_s": 33.77007372129641,
   "push": {
    "g": 10.0,
    "hold_s": 60.0,
@@ -114,11 +114,11 @@
    "displacement_km": 529.5591,
    "onset_g_s": 0.3333333333333333
   },
-  "total_s": 150.45361707441765,
+  "total_s": 153.7700737212964,
   "sidestep_km": 529.5591,
-  "warning_km": 721677.7548436869,
-  "warning_light_s": 2.4072578731906824,
-  "sidestep_over_warning": 0.0007337888641374303
+  "warning_km": 737585.7338839784,
+  "warning_light_s": 2.4603211795407423,
+  "sidestep_over_warning": 0.0007179627745936028
  },
  "steer": [
   {
@@ -148,7 +148,7 @@
   "natural_couch": {
    "posture": "couch",
    "mods": 0,
-   "min_capability": 0.395,
+   "min_capability": 0.436,
    "stays_conscious": true,
    "lost_at_s": null,
    "min_eye_pressure": 86.605,
@@ -158,7 +158,7 @@
   "stack_couch": {
    "posture": "couch",
    "mods": 7,
-   "min_capability": 0.859,
+   "min_capability": 0.853,
    "stays_conscious": true,
    "lost_at_s": null,
    "min_eye_pressure": 94.557,
@@ -186,5 +186,5 @@
    "peak_hr": 210.0
   }
  },
- "inputs_hash": "39813c63a244d939"
+ "inputs_hash": "94b57f404df1a0e5"
 }

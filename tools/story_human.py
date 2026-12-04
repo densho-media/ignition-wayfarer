@@ -10,6 +10,10 @@ from pathlib import Path
 LAB = Path(__file__).resolve().parents[1] / 'lab' / 'studies'
 
 
+# What was actually read behind each measured anchor (FX-M1 evidence ledger); keys match ANCHORS checked in the model.
+CHECKED = {'original': 'Original report read', 'secondary': 'Read in a review that prints the number',
+           'abstract': 'Abstract read', 'search': 'Search excerpt only', 'recalled': 'Not re-read'}
+
 def sensitivity_html():
     """The uncertainty bands of lab/studies/human-sensitivity (read only): each headline with the range it kept when every
     estimated number was moved at once, and the statements of the page with the share of cases in which they held."""
@@ -62,7 +66,9 @@ def ship_data():
     ]
     for m in mans:
         m['profile'] = prof(m['g'], m['hold_s']); m['phases'] = phases(m['hold_s'])
-    return {'mass_kg': env['masses_kg']['main_departure'], 've': env['ship']['ve'], 'jet_power_W': env['drive']['jet_power_W'],
+    return {'mass_kg': env['masses_kg']['main_departure'], 'end_kg': env['masses_kg']['main_burnout'], 'config': env['ship']['config'],
+            'research_kg': env['masses_kg']['wsi_departure'], 'thrust_N': env['drive']['thrust_N'],
+            've': env['ship']['ve'], 'jet_power_W': env['drive']['jet_power_W'],
             'design_thrust_N': env['ship']['design_thrust_N'], 'proof_g': 10.0, 'base_g': b, 'manoeuvres': mans,
             'check': {'profile': man['crew'], 'lead_s': 10.0, 'ramp_s': r, 'hold_s': man['emergency']['hold_s'], 'g': man['emergency']['g']},
             'cruise': [{k: c[k] for k in ('burn', 'days', 'g_start', 'g_end', 'limit_natural_8h', 'limit_stack_8h')} for c in pro['cruise']],
@@ -106,8 +112,8 @@ def build(e, d, out_dir, revision, built, page):
                       f'<td>{esc(M["how"])}</td><td>{esc(M["analogue"])}</td><td>{esc(M["cost"])}</td></tr>' for M in (d['mods'][m] for m in d['mod_order']))
     sens = sensitivity_html()
     chan = ''.join(f'<tr><td>{esc(c["limit"])}</td><td>{cls(c["cls"])}</td><td>{esc(c["basis"])}</td></tr>' for c in d['channels'].values())
-    anchors = ''.join(f'<tr><td>{esc(a["axis"])}</td><td class="num">{a["g"]:g} G</td><td class="num">{"" if a["t_s"] is None else (f"{a['t_s']:g} s" if a["t_s"] < 600 else f"{a['t_s'] / 3600:g} h")}</td>'
-                      f'<td>{esc(a["what"])}</td><td>{esc(a["source"])}</td><td>{"search excerpt inspected 2026-12-02" if a["checked"] == "search" else "historical reference, awaiting verification"}</td></tr>' for a in d['anchors'])
+    anchors = ''.join(f'<tr><td>{esc(a["axis"])}</td><td class="num">{a["g"]:g} G</td><td class="num">{"" if a["t_s"] is None else (f"{a['t_s']:g} s" if a["t_s"] < 600 else f"{round(a['t_s'] / 60):g} min" if a["t_s"] < 7200 else f"{a['t_s'] / 3600:g} h")}</td>'
+                      f'<td>{esc(a["what"])}</td><td>{esc(a["source"])}</td><td>{esc(CHECKED[a["checked"]])}{": " + esc(a["read"]) if a.get("read") else ""}</td></tr>' for a in d['anchors'])
     deltas = ''.join(f'<tr><td><code>{x["id"]}</code> {esc(d["mods"][x["mod"]]["name"])}</td><td>{esc(x["quantity"])}</td><td>{esc(x["baseline"])}</td><td>{esc(x["required"])}</td>'
                      f'<td>{esc(x["adopted"])}</td></tr><tr><td></td><td colspan="4" class="meta">{esc(x["note"])}</td></tr>' for x in d['deltas'])
     mans = ''.join(f'<option value="{i}">{esc(m["name"])}</option>' for i, m in enumerate(S['manoeuvres']))
@@ -116,8 +122,8 @@ def build(e, d, out_dir, revision, built, page):
     coup = ''.join(f'<li><b>{esc(d["mods"][c["has"]]["name"])}</b> without <b>{esc(d["mods"][c["lacks"]]["name"])}</b>: {esc(c["why"].lower())}.</li>' for c in d['couplings'])
     body = f'''<header><p class="eyebrow">Project FORTRESS · the human · science baseline and fiction delta</p><h1>Human limits: who can fly this ship</h1>
 <p class="lead">Lying on a couch, an unmodified person can work at about {g(nc["op_60s"])} G for a minute. Centrifuges showed that sixty years ago. What nobody can
-do is live under load: the model gives {g(nc["op_7d"])} G for a week lying still and {g(nu["op_7d"])} G on your feet. Wayfarer's First Ignition burn rises to
-1.5 G over {T["sustained_days"]} days, and the ship is being redesigned for 3 G surges and {T["emergency_g"]:.0f} G emergencies. In IGNITION the answer is
+do is live under load: the model gives {g(nc["op_7d"])} G for a week lying still and {g(nu["op_7d"])} G on your feet. Wayfarer's canon First Ignition ramp is designed for up to
+1.5 G over {T["sustained_days"]} days (the approved ship's drive flies it gentler, under {max(c["g_end"] for c in S["cruise"]):.1f} G), and the ship is being redesigned for 3 G surges and {T["emergency_g"]:.0f} G emergencies. In IGNITION the answer is
 the Burn Stack, seven modifications of the body. With all seven the same model gives {g(sc["op_60s"])} G for a minute and {g(sc["op_7d"])} G for a week lying down,
 and {g(su["op_7d"])} G for a week upright.</p>
 <p><a class="button secondary" href="../burn/">Feel it first: The Burn</a> <span class="meta">Lie on a burn couch, reach the limit, look inside your own chest. Same model, as an experience.</span></p>
@@ -178,14 +184,15 @@ so "lived through" is a necessary condition for living and working under load, n
 surges of 3 G for up to an hour, {T["emergency_g"]:.0f} G emergencies for one minute, all high loads on couches. In the model a Burn Stack crew on couches can still work at {g(sc["op_60s"])} G for a minute
 and {g(sc["op_1h"])} G for an hour; both numbers rest on the estimated endurance clocks described below.</p></section>
 <section id="ship"><h2>The ship against the same limits</h2>
-<p><b>Today the ship limits before the crew does.</b> At departure the approved Wayfarer can push itself at {S["envelopes"]["propulsion_g"]:.2f} G, and its thrust structure is proven
-for {S["envelopes"]["structural_force_g"]:.2f} G at that mass. Holding 3 G there would take {E3["power_factor"]:.1f} times the drive power and heat rejection. A 10 G push would load the
-thrust structure {E10["structure_force_factor"]:.0f} times beyond its proof.</p>
-<p><b>The canon mission fits a natural crew, with no margin.</b> The drive pushes with constant force, so the load rises as the tanks empty:</p>
+<p><b>Today the ship limits long before the crew does.</b> The approved Wayfarer ({esc(S["config"])}) leaves at {S["mass_kg"] / 1e6:,.1f} kt. Its drive pushes
+{S["thrust_N"] / 1e6:.1f} MN, so at departure it accelerates at {S["envelopes"]["propulsion_g"]:.2f} G, and its structure is sized for that same thrust. Holding 3 G there would take
+{E3["power_factor"]:.0f} times the drive power. A 10 G push would load the structure {E10["structure_force_factor"]:.0f} times beyond what it is sized for.</p>
+<p><b>The canon mission is gentle on this ship.</b> The drive pushes with constant force, so the load rises as the tanks empty, from {S["cruise"][0]["g_start"]:.2f} G to
+{S["cruise"][-1]["g_end"]:.2f} G over {sum(c["days"] for c in S["cruise"]):.0f} days of burning, well inside a natural crew's limits:</p>
 <div class="scroll" tabindex="0"><table><thead><tr><th>Burn</th><th>Days</th><th>Load</th><th>Natural crew limit, 8 h a day upright</th><th>Burn Stack limit</th></tr></thead><tbody>{cruise}</tbody></table></div>
 <p><b>What FORTRESS changes.</b> A ship laid out for 10 G along its axis (propellant on the thrust frame, a wide core, rings and blades held in tension) costs about a tenth of
-its dry mass. A surge regime puts the same jet power into more reaction mass: one minute at 10 G costs about {E10["augmented"]["propellant_t"]:.0f} t. Three G for days stays out of reach of
-this drive. Every manoeuvre is flown by pointing the ship first and then pushing along the axis, so the crew always takes the load through the chest.
+its dry mass (sized on the {S["research_kg"] / 1e6:,.1f} kt research ship before {esc(S["config"])}; not yet rerun on it). A surge regime puts the same jet power into more reaction mass: one minute at
+10 G costs about {E10["augmented"]["propellant_t"]:,.0f} t. Three G for a day would need more reaction mass than the ship carries, so it stays out of reach of this drive. Every manoeuvre is flown by pointing the ship first and then pushing along the axis, so the crew always takes the load through the chest.
 <a href="../studies/fortress-envelopes/">Envelopes</a> · <a href="../studies/fortress-architecture/">structure</a> · <a href="../studies/fortress-propulsion/">drive regimes</a> ·
 <a href="../studies/fortress-manoeuvre/">manoeuvring</a></p></section>
 <section><h2>The seven Burnmods</h2>
@@ -202,7 +209,7 @@ evidence that such a body can be built.</p>
 {sens}
 <details><summary>Body systems and what each natural limit rests on</summary>
 <div class="scroll" tabindex="0"><table><thead><tr><th>Limit</th><th>Class</th><th>Basis</th></tr></thead><tbody>{chan}</tbody></table></div></details>
-<details><summary>Measured human points</summary>
+<details id="measured"><summary>Measured human points</summary>
 <div class="scroll" tabindex="0"><table><thead><tr><th>Axis</th><th>Load</th><th>Time</th><th>Result</th><th>Source</th><th>How it was checked</th></tr></thead><tbody>{anchors}</tbody></table></div>
 <p class="meta">+Gz: load down the spine, upright. +Gx: load through the chest, lying on the back.</p></details>
 <p class="meta"><a href="../{e["kind_dir"]}/{e["folder"].name}/">The study behind this page</a> · the page script mirrors its <code>model.py</code>, and the site check compares the two.</p></section>'''
