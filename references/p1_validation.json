@@ -1,7 +1,7 @@
 {
   "result": "PASS",
   "blender": "5.2.2 LTS",
-  "spec_hash": "f0e42b5fb697cef943e99185e1f44ee6cd0a95902ba2f8136d429224ba8e0ede",
+  "spec_hash": "fc5f24eed973d6a90507b5d75360114a04f21052d07b8060d41f48a7431780f8",
   "source_map_hash": "fc3d72d053f9141c26c8248844df7159101221c41e998ab051243dc008137806",
   "configurations": {
     "COAST": {
@@ -3594,7 +3594,7 @@
     },
     "CL-12": {
       "kind": "PENETRATION",
-      "problem": "WSI-P25",
+      "problem": "WSI-P25 / WSI-P28",
       "contacts": 36,
       "pairs": [
         "Crew_Vestibule_1:Arch_HubSvc_Tray_T077",
