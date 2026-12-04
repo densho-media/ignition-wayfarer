@@ -5,9 +5,9 @@
 | Status | PROMOTED into main as WSI-1.1 (owner release gate 2026-12-04); WSI closed as an initiative, kept as the architecture record |
 | Question | What spacecraft do the ship systems (ISSA), the primary structure (PSA) and their joint integration (WSI) converge on, and what stays open? |
 | Model base | main e4532dc (pre-release); released configuration WSI-1.1 |
-| Salvaged from | claude/cloud/wayfarer-systems-integration @ ARCHIVE_SHA (full WSI workspace); ISSA claude/cloud/ship-systems-architecture @ 8b30b71; PSA claude/cloud/primary-structural-architecture @ b17226d |
+| Salvaged from | claude/cloud/wayfarer-systems-integration @ 6067e91 (full WSI workspace); ISSA claude/cloud/ship-systems-architecture @ 8b30b71; PSA claude/cloud/primary-structural-architecture @ b17226d |
 | Open owner questions | none for the release; open engineering items are single TODO A entries (WSI-P09, P13, P17-P21b, P28, R9, MAT2, PSA hardened record) |
-| Review | REPORT.md (the release record); work/.../REVIEW_WSI_1_1.blend on the archive commit |
+| Review | REPORT.md (the release record); project files review/REVIEW_WSI_1_1.blend (not in Git) |
 
 # WSI-1.1: the integrated spacecraft architecture
 

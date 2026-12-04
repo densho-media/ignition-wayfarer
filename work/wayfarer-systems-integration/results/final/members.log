@@ -1,9 +1,0 @@
-{'members': 5436, 'interferences': 0, 'intended': 4, 'review': 0}
-{"check": "DEFLECTION", "axial_span_mm": 415.0526139034802, "max_radial_mm": 33.878452846699126, "max_lateral_mm": 112.37490130128839, "verdict": "radial within the 50 mm clearance rule; axial shortening is taken by the vessel guide slides and the MRU rail expansion joints"}
-{"check": "COLLAR-RING radial", "worst": {"member": 3100, "x": 107.65, "r": 35.0, "gap_m": 2.7358238991945854, "allowance_m": 0.17753035414921128}, "verdict": "CLEAR"}
-{"check": "SPOKES-RING axial", "worst": {"member": 3900, "fam": "deck", "x": 107.65, "r": 30.47623381238313, "gap_m": 0.23077174318104776, "allowance_m": 0.16334420060935176}, "n": 1254, "verdict": "CLEAR"}
-{"check": "MRU swept tubes", "worst": {"lane": "K-MRU-Y", "az": 285.0, "member": 3130, "fam": "collar", "x": 93.17468, "gap_m": 0.04318774283862448, "allowance_m": 0.0296, "note": "thrust off when the MRU moves; burn deflection applies only to the parked carriage"}, "verdict": "CLEAR"}
-{"check": "COLLAR-LOW tabs", "worst": {"member": 3097, "x": 97.11218, "r": 35.0, "arc_gap_m": 35.687738191075496}, "verdict": "CLEAR"}
-{"check": "HUB bore free (crew transfer, rotary couplings, ECLSS)", "members": [], "verdict": "CLEAR"}
-{"check": "SPINE vs COLLAR axial (ring bearing float)", "rel_axial_mm": 93.2967997236824, "verdict": "bearing / transfer-drum axial float must cover it"}
-{"check": "I-05 H6a slide travel", "verdict": "INFO", "structural_shortening_mm": 43.21244623333201, "note": "trunks are anchored once and slide elsewhere; the travel per slide station is the shortening between stations plus the hot-trunk growth (taken by bellows, ISSA); the structure share is below"}
