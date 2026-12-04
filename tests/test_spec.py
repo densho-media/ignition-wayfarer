@@ -7,6 +7,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src/wayfarer'))
 from spec import load, validate, derived
 
 import layout
+import thermal_geometry as tg
 
 class SpecificationTests(unittest.TestCase):
     def setUp(self):
@@ -21,10 +22,13 @@ class SpecificationTests(unittest.TestCase):
     def test_blade_is_derived_from_area_root_and_outer_radius(self):
         d=derived(self.s);area=50000/9
         self.assertAlmostEqual(d['net_width_m'],37.0-6.5,delta=1e-12)                         # 07!A54: 37 m outer radius - 6.5 m root radius
-        self.assertAlmostEqual(d['blade_length_m'],182.149362477,delta=1e-8)                  # 07!A55 quotes 182.149377 from the rounded 5,555.556 m2
-        self.assertAlmostEqual(d['blade_length_m'],182.149377,delta=182.149377*1e-6)
-        self.assertAlmostEqual(d['ratio'],5.972110723,delta=5.972110723*1e-6)                 # 07!A44
-        self.assertAlmostEqual(d['blade_length_m']*d['net_width_m'],area,delta=1e-9)           # physical area kept, independent of the view factor
+        canon=tg.blade(area,6.5,37.0)                                                          # the canon blade (physical_area)
+        self.assertAlmostEqual(canon['length_m'],182.149362477,delta=1e-8)                     # 07!A55 quotes 182.149377 from the rounded 5,555.556 m2
+        self.assertAlmostEqual(canon['length_m'],182.149377,delta=182.149377*1e-6)
+        self.assertAlmostEqual(canon['aspect_ratio'],5.972110723,delta=5.972110723*1e-6)       # 07!A44
+        # WSI-1.0: the HOT blade is the canon blade less the L2 section and its joint converted at its front; the canon area is kept.
+        self.assertAlmostEqual(d['blade_length_m'],182.149362477-(9.379437922605577+0.5),delta=1e-8)
+        self.assertAlmostEqual(d['petal_planform_m2'],area,delta=1e-9)                         # physical area kept, independent of the view factor
         self.assertAlmostEqual(d['outer_radius_m'],37.0,delta=1e-9)
         self.assertAlmostEqual(d['local_circumscribed_diameter_m'],74.0,delta=1e-9)
         self.assertAlmostEqual(d['bay_length_m']*10,d['blade_length_m'],delta=1e-9)

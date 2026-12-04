@@ -383,7 +383,7 @@ def scene(s):
         B = _sub(thermal_geometry.local_to_ship(d, a, 0.0, 1.0, 0.0), O)
         sc['planes'].append(plane(O, A, B, rects))
         face_area = sum((u1 - u0) * (v1 - v0) for u0, u1, v0, v1, _ in rects)
-    if not math.isclose(face_area, r['physical_area']['value'], rel_tol=1e-9):
+    if not math.isclose(face_area, thermal_geometry.hot_area(s), rel_tol=1e-9):
         raise ValueError('thermal_loops: hot rectangles differ from radiators.physical_area')
     sc['hot_area_per_face_m2'] = face_area
     # Hull: solid of revolution between the skinned-span limits; the open rotor bay is filled at radius_at (conservative).
@@ -741,7 +741,7 @@ def findings(s, rows, loops, bound, regs, zs):
     if casing:
         a_c = sum(r['area_m2'] for r in casing)
         f_c = sum(r['area_m2'] * r['F_hot'] for r in casing) / a_c
-        a_h = 2 * s['radiators']['count'] * s['radiators']['physical_area']['value']
+        a_h = 2 * s['radiators']['count'] * thermal_geometry.hot_area(s)
         f_h = a_c * f_c / a_h
         out.append(dict(code='BLADE_HULL_SELF_VIEW', casing_mean_F_to_blades=f_c, blade_to_casing_F=f_h, hot_face_area_m2=a_h,
                         note='context for 40!A23 (view factor 0.9 must be revalidated for hull self-view); radiators.view_factor is never written', ref='40!A23'))

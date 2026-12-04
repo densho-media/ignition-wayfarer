@@ -1,0 +1,29 @@
+{
+ "status": "STUDY / PROTOTYPE (WSI-1.1 CP3)",
+ "cryo_input_W": {
+  "wsi10": 1275963.4522735355,
+  "wsi11": 1471374.6979142847
+ },
+ "one_loop_deficit_W": 196998.97232955275,
+ "options": [
+  {
+   "id": "T1-A",
+   "what": "LOW/WARM boundary a further 3.54 m aft (WSI-D8 method)",
+   "low_planform_added_m2": 324.003725965627,
+   "consequence": "WARM shortens 16.11 -> 12.57 m and runs about 521 K (FT-09 revision from 490 K; water saturation about 4 MPa, loop design pressure ~4.6 MPa); no length change",
+   "T_warm_K": 521.1334628852976,
+   "mass_t": 1.6200186298281347
+  },
+  {
+   "id": "T1-B",
+   "what": "thicker farm MLI: cut the cryogenic heat leak back to the WSI-1.0 total (-13 % per m2)",
+   "consequence": "no radiator change; more MLI layers and mass on 13 vessels (PROTOTYPE, Track F register entry for the leak rate)"
+  },
+  {
+   "id": "T1-C",
+   "what": "accept the one-loop-lost deficit as a degraded mode",
+   "consequence": "with one LOW loop lost the coolers cap below the operating input: the farm boils off until the loop is repaired (rate set by the 197 kW shortfall); not compliant with the WSI-D8 rule"
+  }
+ ],
+ "recommendation": "T1-B, falling back to T1-A: it keeps the radiator layout, WARM temperature and FT-09 unchanged"
+}

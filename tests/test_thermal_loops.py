@@ -209,7 +209,8 @@ class SceneTests(unittest.TestCase):
 
     def test_hot_area_and_live_ring_reads(self):
         sc = tl.scene(self.s)
-        self.assertAlmostEqual(sc['hot_area_per_face_m2']/self.s['radiators']['physical_area']['value'], 1.0, delta=1e-9)
+        self.assertAlmostEqual(sc['hot_area_per_face_m2']/tl.thermal_geometry.hot_area(self.s), 1.0, delta=1e-9)   # the built HOT sheet (WSI-1.0)
+        self.assertAlmostEqual(tl.thermal_geometry.hot_area(self.s), self.s['radiators']['physical_area']['value']-(9.379437922605577+0.5)*30.5, delta=1e-6)
         self.assertEqual(len(sc['planes']), self.s['radiators']['count'])
         s2 = copy.deepcopy(self.s)
         s2['habitat']['ring_service_clearance']['min_m'] += 2.025      # RING_A is DERIVED (layout.ring_a_offset_m) since HAB-001
@@ -277,7 +278,7 @@ class SceneTests(unittest.TestCase):
         casing = sum(z['area_m2'] for z in zs if z['surface'] == 'CASING')
         xa, xb = tl._casing_span(self.s)
         self.assertAlmostEqual(casing, 2*math.pi*tl.thermal_geometry.casing_radius(self.s)*(xb - xa), delta=1e-6)
-        self.assertAlmostEqual(casing, 6866.9, delta=0.1)
+        self.assertAlmostEqual(casing, 6494.4, delta=0.1)      # WSI-1.0: the casing under the HOT blade, 9.88 m shorter than the canon blade (was 6866.9)
         self.assertFalse(any(z.get('dock_corridor_conflict') for z in zs))
         env = tl._panel_envelope(self.s)
         self.assertAlmostEqual(env['r_lo'], 30.15, places=9)
@@ -297,7 +298,7 @@ class SceneTests(unittest.TestCase):
             self.assertLess(r['exact_refinement_delta'], 0.05, r['name'])      # quadrature error of the 3 x 3 grid
         self.assertTrue(any(f['code'] == 'WARM_CASING_IDEAL_BOUND_BELOW_NORMAL' for f in rep['findings']))
         bound = rep['deterministic_bound']
-        self.assertAlmostEqual(bound['casing_ideal_W']/1e6, 14.37, delta=0.01)
+        self.assertAlmostEqual(bound['casing_ideal_W']/1e6, 13.59, delta=0.01)   # WSI-1.0 HOT casing span (was 14.37 on the canon blade)
 
 
 class SpecTests(unittest.TestCase):

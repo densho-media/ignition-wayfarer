@@ -357,6 +357,9 @@ def functional_review(root_collection):
             continue
         obj.color = fc.PALETTE[f][1]; obj['wf_function'] = f; counts[f] = counts.get(f, 0)+1
         sub = fc.subgroup(asset, obj.name, f, bank) if obj.name in gen.objects else None
+        if obj.get('architecture') and obj.name in gen.objects and (obj.get('kind') == 'primary_structure' or obj.get('family')):
+            # WSI-1.0 (brief section 9): the architecture parts in one sub-collection per ISSA family / the PSA structure
+            sub = 'WSI_PSA_STRUCTURE' if obj.get('kind') == 'primary_structure' else 'WSI_'+str(obj['family']).upper()
         if sub:
             g = group(gen, sub, fc.PALETTE[f][2] if not sub.endswith('BREAKS_AND_SUPPORTS') else 'NONE')
             g.objects.link(obj); gen.objects.unlink(obj)

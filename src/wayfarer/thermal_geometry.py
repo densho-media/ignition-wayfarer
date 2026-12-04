@@ -32,10 +32,24 @@ def dimensions(area=AREA, root=6.5, outer=37.0, aft_x=0.0, cant=0, ribbons=1, ga
                 outer_radius_m=radius+length*abs(sn)/2+span*c)
 
 
+def converted_length_m(s):
+    """Blade length converted to forward radiator sections (WSI-1.0: the L2 section and its expansion joint, owner 2026-12-02): zone
+    sections flagged from_blade are cut from the front of the canon blade, so the canon physical area stays the one source value and
+    the HOT sheet is what remains of it."""
+    z=s['radiators'].get('zones') or {}
+    return sum(x['length_m']+z['joint_m'] for x in z.get('sections',[]) if x.get('from_blade'))
+
+
+def hot_area(s):
+    """Physical HOT planform per blade: the canon physical area less the converted forward sections (same width)."""
+    r=s['radiators'];area=r['physical_area']['value']
+    return area-converted_length_m(s)*blade(area,r['root_radius']['value'],r['outer_radius']['value'])['width_m']
+
+
 def blade_at(s, aft_x):
-    """Blade placed with its aft edge at ship X aft_x, from the spec inputs."""
+    """HOT blade placed with its aft edge at ship X aft_x, from the spec inputs (canon area less any converted forward sections)."""
     p=s['prototype'];r=s['radiators']
-    return dimensions(r['physical_area']['value'],r['root_radius']['value'],r['outer_radius']['value'],aft_x,
+    return dimensions(hot_area(s),r['root_radius']['value'],r['outer_radius']['value'],aft_x,
                       p['radiator_axis_cant_deg'],p['radiator_ribbon_count'],p['radiator_ribbon_gap_m'],p['radiator_root_station_blade_fraction'])
 
 
@@ -78,7 +92,7 @@ def seam_width(s):
 
 def emitting_planform(s):
     """Planform of a blade's cells: the gross rectangle less its interior bay joints (AFT-009); the root band is still in it."""
-    r=s['radiators'];area=r['physical_area']['value'];width=blade(area,r['root_radius']['value'],r['outer_radius']['value'])['width_m']
+    r=s['radiators'];area=hot_area(s);width=blade(area,r['root_radius']['value'],r['outer_radius']['value'])['width_m']
     return area-(r['geometry']['major_bays']-1)*seam_width(s)*width
 
 
@@ -87,7 +101,7 @@ def root_band(s):
     physical sheet, so it lies inside the equivalent rectangle; width and planform follow from the cell grid, never from a typed size.
     Since AFT-009 the cells stop at the bay joints, so the planforms share the emitting planform, not the gross rectangle."""
     p=s['prototype'];r=s['radiators'];n=p['radiator_transverse_cells'];rows=p['radiator_root_band_cell_rows']
-    area=r['physical_area']['value'];net=blade(area,r['root_radius']['value'],r['outer_radius']['value'])['width_m'];cells=emitting_planform(s)
+    area=hot_area(s);net=blade(area,r['root_radius']['value'],r['outer_radius']['value'])['width_m'];cells=emitting_planform(s)
     return dict(rows=rows,width_m=rows*net/n,planform_m2=rows/n*cells,hot_face_planform_m2=(n-rows)/n*cells,
                 cells_per_blade=rows*p['radiator_longitudinal_cells'])
 
@@ -396,7 +410,8 @@ def compliance(s,d):
     # Q13/Q52 option D: the cells' net of the 3 m root band is the as-built net area at the working seam.
     width=d['ribbon_width_m']*d['ribbons'];cells=emitting_planform(s)
     net=cells*(width-s['radiators']['root_band']['width_m'])/width
-    ab=s['radiators']['as_built_net_area'];want=ab['net_area_m2'][ab['joint_width_m'].index(seam_width(s))]
+    import radiator_net_area                 # the built (HOT) sheet: canon as-built, or the WSI-1.0 HOT sheet when sections are converted
+    ab=radiator_net_area.as_built(s,hot=True);want=ab['net_area_m2'][ab['joint_width_m'].index(seam_width(s))]
     # The aggregate free-growth envelope (Q12) if it all accumulated from the datum: a diagnostic bound, not a solved motion (CTE OPEN).
     dc=s['radiators']['thermal_expansion']['distributed_compliance'];L=d['blade_length_m']
     front=(L/2-aft['u'])/L*dc['aggregate_envelope_m'];back=(aft['u']+L/2)/L*dc['aggregate_envelope_m']

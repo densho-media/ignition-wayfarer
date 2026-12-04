@@ -32,6 +32,16 @@ def mission(s):
     """The full return (owner choice 2026-10-31: keep 0.016 c, grow the ship): four equal burns of the First Ignition delta-v at ve
     (out-accelerate, arrive-brake, home-accelerate, home-brake) ending at the protected + operational ship. The tanks' dry mass grows with
     the capacity beyond today's inventory (physics.fuel_loads.tank_dry_fraction), so the end mass grows with the propellant."""
+    import architecture
+    if architecture.enabled(s):          # WSI-1.0 (owner 2026-12-02): the flown ship is the architecture ledger's, same rocket equation
+        return architecture.mission(s)
+    return research_mission(s)
+
+
+def research_mission(s):
+    """The parametric full-return mission of the pre-WSI baseline (protected + operational end mass, tank dry fraction): the Track R ship
+    the Vertex, EXT and fusion research studies were run against. Kept so those studies stay reproducible; the flown Track F ship is
+    mission() (the architecture ledger when one is enabled)."""
     q = p(s); ve = q['exhaust_velocity_m_s']; dv = first_ignition.result(s)['ramp_m_s3']*first_ignition.result(s)['time_s']**2/2
     R = math.exp(dv/ve); n = q['mission_burns']; f = s['physics']['fuel_loads']['tank_dry_fraction']
     end0 = q['protected_and_operational_kg']; p0 = q['legacy_inventory_kg']
@@ -48,7 +58,7 @@ def power_cap_N(s):
     return q['owner_case_e_departure_mass_kg']*math.exp(-dv/q['exhaust_velocity_m_s'])*s['mission']['first_ignition']['max_accel']*G0
 
 
-def burn(s, f_hot=None, steps=2000, profile=None, m0=None):
+def burn(s, f_hot=None, steps=2000, profile=None, m0=None, research=False):
     """The First Ignition burn at the operating point (or with another absorbed fraction f_hot): totals, peaks and the hot-loop check.
     profile 'power_limited' (the flight, q.profile): constant thrust at the drive's power cap from the full-return departure mass.
     profile 'ramp': the owner's linear 0 to 1.5 g ramp (S&E 20/65, case E at 1.9 kt), kept as the reference and design-load case."""
@@ -56,7 +66,7 @@ def burn(s, f_hot=None, steps=2000, profile=None, m0=None):
     dv = fi['ramp_m_s3']*fi['time_s']**2/2; ve = q['exhaust_velocity_m_s']; eta = q['directed_efficiency']
     profile = profile or q['profile']; f_hot = q['absorbed_fraction'] if f_hot is None else f_hot
     if m0 is None:
-        m0 = mission(s)['departure_mass_kg'] if profile == 'power_limited' else q['owner_case_e_departure_mass_kg']
+        m0 = (research_mission(s) if research else mission(s))['departure_mass_kg'] if profile == 'power_limited' else q['owner_case_e_departure_mass_kg']
     mf = m0*math.exp(-dv/ve); expelled = m0-mf
     jet_J = expelled*ve**2/2; fusion_J = jet_J/eta
     reacted = fusion_J/q['dhe3_specific_energy_J_kg']; lost = reacted/q['burnup']*(1-q['burnup'])*(1-q['recovery'])

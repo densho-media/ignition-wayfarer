@@ -1,6 +1,6 @@
 {
  "version": "1.3.0",
- "input_hash": "000ea97567ac60ae",
+ "input_hash": "bf08dd301352304d",
  "stations": {
   "front": 0.0,
   "nose": -1.2,
@@ -1209,13 +1209,13 @@
     },
     "peak_u_design": 0.9848547637561311,
     "peak_u_upper": 3.922557443923672,
-    "inter_engine_N": 13937278.279952433,
-    "inter_torque_Nm": 226188364.86631277,
+    "inter_engine_N": 13937278.279952431,
+    "inter_torque_Nm": 226188364.86631262,
     "collar_N": 94369107.69896649
    },
    "resized": {
     "engine_kg": 1241705.4403975375,
-    "frame_kg": 1435821.755135056,
+    "frame_kg": 1435821.7551350552,
     "rounds": 1,
     "ring_to_cryostat_m": 1.6046743274423614,
     "engine_radii": {
@@ -2618,8 +2618,8 @@
     },
     "peak_u_design": 3.922557443923672,
     "peak_u_upper": 3.922557443923672,
-    "inter_engine_N": 55510494.21394728,
-    "inter_torque_Nm": 900880908.5224427,
+    "inter_engine_N": 55510494.21394727,
+    "inter_torque_Nm": 900880908.522442,
     "collar_N": 375860745.6689689
    },
    "resized": null,
@@ -3983,8 +3983,8 @@
     },
     "peak_u_design": 15.08095903084841,
     "peak_u_upper": 15.08095903084841,
-    "inter_engine_N": 55510494.21394728,
-    "inter_torque_Nm": 900880908.5224427,
+    "inter_engine_N": 55510494.21394727,
+    "inter_torque_Nm": 900880908.522442,
     "collar_N": 1445062459.3193731
    },
    "resized": null,
@@ -5346,13 +5346,13 @@
     },
     "peak_u_design": 5.440565551645356,
     "peak_u_upper": 6.9750340512368485,
-    "inter_engine_N": 14986032.108175103,
-    "inter_torque_Nm": 199696312.34834382,
+    "inter_engine_N": 14986032.108175097,
+    "inter_torque_Nm": 199696312.34834358,
     "collar_N": -174586913.08846736
    },
    "resized": {
     "engine_kg": 1464993.0583563184,
-    "frame_kg": 1435821.755135056,
+    "frame_kg": 1435821.7551350552,
     "rounds": 4,
     "ring_to_cryostat_m": 0.30155377869734634,
     "engine_radii": {
@@ -6753,13 +6753,13 @@
     },
     "peak_u_design": 3.812195154531874,
     "peak_u_upper": 4.88739465785472,
-    "inter_engine_N": 11131249.805751532,
-    "inter_torque_Nm": 145905470.64850697,
+    "inter_engine_N": 11131249.805751529,
+    "inter_torque_Nm": 145905470.64850676,
     "collar_N": -211262099.1672319
    },
    "resized": {
     "engine_kg": 1371811.095762295,
-    "frame_kg": 1435821.755135056,
+    "frame_kg": 1435821.7551350552,
     "rounds": 6,
     "ring_to_cryostat_m": 0.6561744689831923,
     "engine_radii": {
@@ -8160,13 +8160,13 @@
     },
     "peak_u_design": 5.460295689300516,
     "peak_u_upper": 7.000328918227043,
-    "inter_engine_N": 14770891.85870253,
-    "inter_torque_Nm": 195752413.14747256,
+    "inter_engine_N": 14770891.858702518,
+    "inter_torque_Nm": 195752413.14747232,
     "collar_N": -174768095.47388405
    },
    "resized": {
     "engine_kg": 1467318.7258881694,
-    "frame_kg": 1435821.755135056,
+    "frame_kg": 1435821.7551350552,
     "rounds": 4,
     "ring_to_cryostat_m": 0.2823423212320948,
     "engine_radii": {
@@ -9567,13 +9567,13 @@
     },
     "peak_u_design": 1.360141387911339,
     "peak_u_upper": 1.7437585128092121,
-    "inter_engine_N": 3746508.0270437757,
-    "inter_torque_Nm": 49924078.087085955,
+    "inter_engine_N": 3746508.0270437743,
+    "inter_torque_Nm": 49924078.087085895,
     "collar_N": -43646728.27211684
    },
    "resized": {
     "engine_kg": 1246157.016023218,
-    "frame_kg": 1435821.755135056,
+    "frame_kg": 1435821.7551350552,
     "rounds": 3,
     "ring_to_cryostat_m": 1.5691966575584182,
     "engine_radii": {

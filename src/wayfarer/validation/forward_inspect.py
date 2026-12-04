@@ -154,7 +154,9 @@ def check_saved(s, ctx):
     assert abs(rim_face_x-st['rim_face']) <= 1e-3 and abs(measured_depth-s['forward_defense']['shield_profile']['crown_depth_m']) <= 1e-3, ('Measured crown depth', measured_depth)
     assert len([v for v in skin_pts if radius(v) < st['cone_r']-1e-4 and abs(v.x-st['face']) > 1e-4 and abs(v.x-st['skin_aft']) > 1e-4]) == 0, 'The hub stays flat'
     overall = tip_x-ctx['body_min_x']
-    assert abs(overall-fsh.overall_length(s)) <= 2e-3 and overall <= s['ship']['length']['max'], ('Overall length', overall)
+    import architecture                  # WSI-1.1: over the envelope only as the declared DEV-12
+    declared = not architecture.undeclared(s, 'spec.length_envelope', architecture.length_envelope(s))
+    assert abs(overall-fsh.overall_length(s)) <= 2e-3 and (overall <= s['ship']['length']['max'] or declared), ('Overall length', overall)
     shield_all = pts(*SHIELD_KINDS, *CROWN_KINDS, 'eye_well')
     assert max(radius(v) for v in shield_all) <= st['shield_r']+1e-3, 'Shield, truss, layer, Crown and wells stay inside r 45'
     # Radiators and rings sit inside the shield silhouette with their own limits.

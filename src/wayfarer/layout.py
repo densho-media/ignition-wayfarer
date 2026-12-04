@@ -54,6 +54,15 @@ def origins(s):
     return out
 
 
+LEGACY_AFT_X = -144.75             # drive end of the 289.5 m ship (pre WSI-1.0)
+
+
+def legacy_shift(s):
+    """Shift of ship X values typed as absolute numbers in the 289.5 m frame (drive end at -144.75; the Vertex cluster front, the comms
+    booms): they follow the drive end, so they stay where they were relative to the thrust ring whatever ship.length is."""
+    return origin(s, 'AFT')-LEGACY_AFT_X
+
+
 def origin(s, datum):
     try:
         return origins(s)[datum]

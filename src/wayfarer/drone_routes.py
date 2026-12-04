@@ -34,7 +34,7 @@ def _f(v):
 def _edge(a, b, status, why, length=None, modes=None, clearance=None, points=None):
     """`points`: the leg's polyline (vehicle frame, decimated) for the Ship Navigator's route overlay."""
     e = dict(a=a, b=b, status=status, why=why, length_m=None if length is None else round(length, 2), modes=modes or [],
-             swept_clearance_m=None if clearance is None else round(clearance, 3))
+             swept_clearance_m=None if clearance is None or not math.isfinite(clearance) else round(clearance, 3))  # inf: no hardware within the 12 m search
     if points:
         e['points_m'] = [_f(q) for q in points[::max(1, len(points)//24)]]+([_f(points[-1])] if (len(points)-1) % max(1, len(points)//24) else [])
     return e

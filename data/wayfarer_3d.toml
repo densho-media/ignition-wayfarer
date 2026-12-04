@@ -19,9 +19,12 @@ source_ref = "axis_contract"
 unit = "m"
 min = 220.0
 max = 360.0
-value = 289.5
+value = 355.9876
 canon_status = "WORKING"
 selection_status = "PROTOTYPE"
+track = "F"
+architecture_ref = "WSI-1.1"
+basis = "WSI-1.1 (owner brief 2026-12-03 20:58Z, converged on PSA P4_WSI11i2_robust_byp): 289.5 m + the T-A farm stretch 66.4876 m that the WSI-1.1 propellant needs (data/architecture; WSI-1.0 was 341.9345 m); the drive end keeps its place relative to the drive and rings, the farm, EYE and Brow grow forward. Inside the WORKING 220-360 m envelope; Drive unchanged"
 envelope_scope = "OVERALL_INCLUDING_DUST_LANCE"
 value_scope = "BODY_AFT_TO_SHIELD_FACE"
 source_ref = "ship_length"
@@ -356,6 +359,100 @@ steps = [
   { step = 9, path = "Fusion electrical generation takes ship load", state = "Battery and pulse bank recharge", reactor = "SUSTAINED", supplied_by = ["FUSION_BUS"], charges = ["MAIN_BATTERY", "PULSE_BANK"] },
 ]
 
+# EPS-A electrical load foundation (ISSA Phase II, owner brief 2026-11-27; power_loads.py, report references/p1_power_loads.json).
+# PROTOTYPE throughout: an engineering load table, not canon and not a rating (power.rating and power.hotel_source stay OPEN).
+# A value owned elsewhere is referenced, never copied: ref = "spec:<dotted path>" reads the spec, ref = "calc:<name>" asks the owner
+# module (power_loads.CALC). spread = [low, high] multiplies a referenced nominal into a band; W = [low, nominal, high] is a direct band.
+# Each band is the electrical input while the load runs (actual consumption); rated_W is the connected nameplate (the high end unless
+# given); duty is the fraction of time it runs inside a state (time-averaged = consumption x duty); a duty of "PARAM" is an operating
+# doctrine the caller supplies (left OPEN otherwise, never zero). known = false keeps an unresolved load OPEN: its planning_W band is
+# reported apart and never enters a known total.
+# heat: the loop that receives the dissipated electrical energy (RING_COLD 320 K ring loops, WARM 450 K stationary loop, LOW 300 K
+# section, HOT the drive loop); exported_ref / exported_fraction is energy that leaves the ship (optical or RF), not heat aboard.
+# moves = [from, to, ref]: a heat pump that lifts heat between loops (its electrical work is dissipated in the `to` loop).
+# bus: A, B, AB (dual-fed), E (isolated survival), L1 (burn bus, drive-derived). priority: ESSENTIAL (crew life), MISSION (mission
+# preservation: cryo, navigation, attitude, comms, protection), NOMINAL, DISCRETIONARY.
+# class: SPEC (a spec value), DERIVED (an owner module's result), PROTO (an existing repository PROTOTYPE), STUDY (ISSA assumption).
+[power.loads]
+status = "PROTOTYPE"
+canon_status = "PROTOTYPE"
+rationale = "ISSA EPS-A: the first whole-ship electrical load model the OPEN power.rating needs. Bands from the owner modules where a value exists (EYE, defense bands, cryocoolers, burn heat pumps, ring services) and ISS-class comparables otherwise; operating doctrines (defense duty) are caller parameters."
+rated_occupancy_ref = "spec:crew.rated_occupancy.value"
+o2_kg_per_person_day = 0.84                # life_support 41!B14 (NASA comparable)
+o2_electrolysis_kWh_kg = [5.5, 6.8, 9.0]   # ISS OGA class (about 1.7 kW per six people at 60 % HHV in the ECLSS string)
+pmad_loss_fraction = [0.03, 0.05, 0.08]    # conversion and distribution losses of delivered power (ISS-class DC; heat to LOW cold plates)
+items = [
+  { id = "ECLSS.RING_AIR", owner = "ECLSS", title = "Ring air trains: CO2 removal, cabin HX fan, coolant pumps, trace control, ventilation, ring avionics (both rings)", ref = "calc:ring_core_W", spread = [0.9, 1.5], bus = "AB", priority = "ESSENTIAL", heat = "RING_COLD", class = "PROTO", basis = "ring_services.EQUIPMENT CO2+CHX+P1+P2+TCC+VENT+AV, x2 rings (ISS CDRA/CCAA class)" },
+  { id = "ECLSS.O2_GEN", owner = "ECLSS", title = "O2 generation by water electrolysis for the rated occupancy", ref = "calc:o2_electrolysis_W", spread = [0.81, 1.32], bus = "AB", priority = "MISSION", heat = "RING_COLD", class = "STUDY", basis = "0.84 kg O2/person-day x rated 12 x 5.5-9 kWh/kg (ISS OGA); stored O2 bridges an outage" },
+  { id = "ECLSS.WATER", owner = "ECLSS", title = "Water recovery (urine, condensate, brine) and potable treatment", W = [1.5e3, 3.0e3, 5.0e3], bus = "AB", priority = "MISSION", heat = "RING_COLD", class = "STUDY", basis = "ISS UPA+WPA+BPA order scaled to 12" },
+  { id = "ECLSS.CO2_REDUCTION", owner = "ECLSS", title = "CO2 reduction (Sabatier) and trace-gas polishing", W = [0.3e3, 0.8e3, 1.5e3], bus = "AB", priority = "NOMINAL", heat = "RING_COLD", class = "STUDY", basis = "ISS Sabatier order" },
+  { id = "ECLSS.GARDEN", owner = "ECLSS", title = "Garden plant lighting and nutrient circuits", W = [12.0e3, 40.0e3, 90.0e3], bus = "B", priority = "DISCRETIONARY", heat = "RING_COLD", class = "STUDY", basis = "ring_services GARDEN 6 kW x 2 (low); 120-250 m2 of crop at 250-400 W/m2 LED (nominal, high)" },
+  { id = "TMS.RING_HEAT_PUMPS", owner = "TMS", title = "Ring heat pumps lifting cabin heat to the 320 K cold loop (work)", W = [8.0e3, 12.0e3, 20.0e3], bus = "AB", priority = "ESSENTIAL", heat = "RING_COLD", class = "DERIVED", basis = "ring_services COP at 0.5 Carnot on ~25-35 kW of cabin heat per ring" },
+  { id = "HAB.HOTEL", owner = "LOG", title = "Cabin lighting, galley, laboratory and workshop benches (day-averaged)", ref = "calc:ring_hotel_W", spread = [0.7, 1.8], bus = "AB", priority = "NOMINAL", heat = "RING_COLD", class = "PROTO", basis = "ring_services LIGHT+GALLEY+LAB, x2" },
+  { id = "SAFETY.MEDICAL", owner = "SAFETY", title = "Medical diagnostics, sterilisation, cold storage", W = [0.3e3, 1.0e3, 3.0e3], bus = "AB", priority = "ESSENTIAL", heat = "RING_COLD", class = "STUDY", basis = "clinic order" },
+  { id = "STRUCT.ROTOR", owner = "STRUCT", title = "Ring hub motors (spin hold), magnetic bearings, contactless transfer losses", W = [2.0e3, 8.0e3, 20.0e3], startup_J = 1.1e7, bus = "AB", priority = "MISSION", heat = "WARM", class = "STUDY", basis = "bearing and seal drag; spin-up of one ring ~11 MJ" },
+  { id = "CDH.COMPUTE", owner = "CDH", title = "Flight, engineering and habitat computers, networks, recorders", W = [10.0e3, 30.0e3, 80.0e3], standby_W = 5.0e3, bus = "AB", priority = "ESSENTIAL", heat = "LOW", class = "STUDY", basis = "ISS C&DH order x3 for full autonomy; standby = one voting core set" },
+  { id = "GNC.SENSORS_CMG", owner = "GNC", title = "Star trackers, IMUs, CMG spin and gimbal power, RCS heaters and valves", W = [3.0e3, 8.0e3, 20.0e3], bus = "AB", priority = "MISSION", heat = "LOW", class = "STUDY", basis = "six CMGs plus sensors" },
+  { id = "COMMS.LINK", owner = "COMMS", title = "Two Ka dishes and an optical terminal at 30-300 AU", W = [1.0e3, 4.0e3, 12.0e3], exported_fraction = 0.2, bus = "AB", priority = "MISSION", heat = "LOW", class = "STUDY", basis = "kW-class RF/optical transmitter; ~20 % radiated" },
+  { id = "TMS.CRYOCOOLERS", owner = "TMS", title = "Zero-boil-off cryocoolers of the tank farm (20 K shields + 3 K helium-3 stage)", ref = "calc:cryo_input_W", spread = [0.8, 1.5], moves = ["TANKS", "LOW", "calc:cryo_lift_W"], bus = "AB", priority = "MISSION", heat = "LOW", class = "DERIVED", basis = "fuel_loads.cooling: input work = lift x W/W (60 at 20 K, 1500 at 3 K)" },
+  { id = "TMS.LOOP_PUMPS", owner = "TMS", title = "Warm-loop and LOW-section circulation pumps", W = [30.0e3, 80.0e3, 200.0e3], bus = "AB", priority = "MISSION", heat = "WARM", class = "STUDY", basis = "0.5-3 % of the heat moved (pumped-loop order)" },
+  { id = "PROT.EYE_QUIET", owner = "PROT", title = "EYE Quiet Watch (drive-off coast)", ref = "spec:eye.power_inputs.quiet_W", spread = [1.0, 2.7], bus = "AB", priority = "MISSION", heat = "WARM", class = "SPEC", basis = "eye.power_inputs.quiet_W; survey 270 kW (eye.electrical_demand.survey_W) as high" },
+  { id = "PROT.EYE_BURN_WATCH", owner = "PROT", title = "EYE Burn Watch", ref = "spec:eye.electrical_demand.burn_watch_W", spread = [1.0, 1.0], bus = "L1", priority = "MISSION", heat = "WARM", class = "SPEC", basis = "eye.electrical_demand.burn_watch_W (DERIVED)" },
+  { id = "PROT.EYE_ABLATION", owner = "PROT", title = "EYE Emergency Ablation (peak)", ref = "spec:eye.electrical_demand.ablation_W", spread = [1.0, 1.0], exported_ref = "spec:eye.power_inputs.ablation_optical_power_W", role = "PEAK", bus = "AB", priority = "MISSION", heat = "WARM", class = "SPEC", basis = "eye.electrical_demand.ablation_W; 1 MW optical leaves the ship" },
+  { id = "PROT.DEF_PROACTIVE", owner = "PROT", title = "Forward defense, proactive band (pre-energized field and watch)", ref = "spec:forward_defense.power.bands_W.proactive", bus = "AB", priority = "MISSION", heat = "WARM", class = "SPEC", basis = "17_POWER_STORAGE defense power layer (WORKING); contents of the band OPEN" },
+  { id = "PROT.DEF_FIELD_SERVICES", owner = "PROT", title = "Defense field services (planning allowance)", known = false, planning_ref = "spec:forward_defense.power.field_services_W.range", bus = "AB", priority = "MISSION", heat = "WARM", class = "SPEC", basis = "field_services_W is OPEN (40!E49): may already sit inside the proactive band" },
+  { id = "PROT.DEF_ACTIVE", owner = "PROT", title = "Forward defense, normal active band (replaces the proactive band while engaged)", ref = "spec:forward_defense.power.bands_W.normal_active", exported_ref = "spec:forward_defense.power.crown_normal.optical_W", bus = "AB", priority = "MISSION", heat = "WARM", class = "SPEC", basis = "17_POWER_STORAGE band (WORKING); Crown normal sends 5 MW optical out (20_LASER_POWER); duty is a doctrine (PARAM)", duty = "PARAM", replaces = "PROT.DEF_PROACTIVE" },
+  { id = "PROT.DEF_SEVERE", owner = "PROT", title = "Forward defense, severe band (peak)", ref = "spec:forward_defense.power.bands_W.severe", exported_ref = "spec:forward_defense.power.crown_heavy.optical_W", role = "PEAK", bus = "AB", priority = "MISSION", heat = "WARM", class = "SPEC", basis = "bands_W.severe; duration OPEN" },
+  { id = "PROT.DEF_BURST", owner = "PROT", title = "Forward defense, extreme burst (store-fed, Heat Debt)", ref = "spec:forward_defense.power.bands_W.extreme_burst", exported_ref = "spec:forward_defense.power.crown_extreme.optical_W", role = "PEAK", bus = "AB", priority = "MISSION", heat = "WARM", class = "SPEC", basis = "bands_W.extreme_burst; Crown local stores 20 MJ (crown_inputs.local_store_J)" },
+  { id = "PROT.MAG_FIELD", owner = "PROT", title = "Magnetic diversion field coils (OD-018)", known = false, bus = "AB", priority = "MISSION", heat = "WARM", class = "SPEC", basis = "forward_defense.magnetic_diversion.field OPEN; may be inside the proactive band" },
+  { id = "PROT.REPAIR_BUS", owner = "PROT", title = "Brow repair bus (regenerative layers, patch work)", ref = "spec:forward_defense.power.repair_bus_W.value", spread = [0.5, 1.0], duty = "PARAM", bus = "AB", priority = "NOMINAL", heat = "WARM", class = "SPEC", basis = "repair_bus_W (DIAGNOSTIC); repair rate OPEN (OD-019)" },
+  { id = "PROP.DRIVE_STANDBY", owner = "PROP", title = "Drive standby: magnet cryostat keep-cold, plasma-facing heaters, feed conditioning", known = false, planning_W = [20.0e3, 100.0e3, 400.0e3], bus = "AB", priority = "MISSION", heat = "WARM", class = "STUDY", basis = "OPEN in canon; superconducting coil keep-cold order" },
+  { id = "PROP.SEED_COILS", owner = "PROP", title = "Conventional seed coils energize (black start step 3)", known = false, bus = "A", priority = "NOMINAL", heat = "WARM", class = "SPEC", basis = "power.black_start step 3 supplied_by [] (OPEN)" },
+  { id = "PROP.FEED_PUMPS", owner = "PROP", title = "Propellant boost pumps and conditioning in a burn", known = false, planning_W = [0.1e6, 0.5e6, 2.0e6], bus = "L1", priority = "NOMINAL", heat = "WARM", class = "STUDY", basis = "pump hardware OPEN (FPS open list)" },
+  { id = "PROP.PULSE_DISCHARGE", owner = "EPS", title = "Pulse bank discharge into startup heating and seed field", ref = "spec:power.storage.pulse_bank.power_W", spread = [1.0, 1.0], energy_ref = "spec:power.storage.pulse_bank.energy_Wh", role = "START", supply = "PULSE_BANK", bus = "L1", priority = "NOMINAL", heat = "HOT", class = "SPEC", basis = "pulse_bank 200 kWh / 50 MW (WORKING)" },
+  { id = "TMS.BURN_HEAT_PUMPS", owner = "TMS", title = "Burn heat pumps lifting the warm loop into the hot loop (at burnout)", ref = "calc:burn_pump_work_W", spread = [0.7, 1.25], lift = { from = "WARM", to = "HOT", sink_ref = "calc:warm_section_W" }, bus = "L1", priority = "MISSION", heat = "HOT", class = "DERIVED", basis = "rated: heat_rejection.report burn[-1] (F02, 35 MW lifted at burnout); running: lifts the warm heat the WARM section (5 MW, all modes) cannot take, W = Q (T_hot/T_warm - 1)/eta_II" },
+  { id = "TMS.HOT_LOOP_PUMPS", owner = "TMS", title = "Hot-loop circulation in a burn (GW-class heat transport)", known = false, planning_W = [10.0e6, 40.0e6, 100.0e6], bus = "L1", priority = "MISSION", heat = "HOT", class = "STUDY", basis = "0.5-3 % of ~3.6 GW; coolant OPEN" },
+  { id = "MRO.DRONES_WORKSHOP", owner = "MRO", title = "Maintenance drones charging and workshop machines (day-averaged)", W = [2.0e3, 10.0e3, 40.0e3], bus = "AB", priority = "DISCRETIONARY", heat = "WARM", class = "STUDY", basis = "drone fleet + fabrication cell" },
+  { id = "DOCK.EVA_SUPPORT", owner = "DOCK", title = "Airlock pumps, suit charging and O2 top-up, floodlights", W = [3.0e3, 8.0e3, 15.0e3], bus = "AB", priority = "NOMINAL", heat = "WARM", class = "STUDY", basis = "ISS airlock depress pump 1-2 kW" },
+  { id = "DOCK.TRANSFER", owner = "DOCK", title = "Docking mechanisms, umbilical, propellant-transfer pumps", W = [5.0e3, 30.0e3, 200.0e3], bus = "AB", priority = "NOMINAL", heat = "WARM", class = "STUDY", basis = "transfer pump order" },
+  { id = "EPS.PULSE_CHARGE", owner = "EPS", title = "Main battery charging the pulse bank (black start step 2)", W = [0.5e6, 1.0e6, 2.0e6], stored = true, bus = "A", priority = "NOMINAL", heat = "LOW", class = "STUDY", basis = "charger rating PROTOTYPE: 200 kWh in 6-24 min" },
+]
+# Operating states (genuine states) and survival states. levels: load id -> fraction of its band while the state lasts; an absent id does not
+# run. supply: the generation levels and stores the state draws on (L1 drive-derived, L2 ship service, L3 survival, BATTERY, PULSE_BANK).
+# legacy: the ISSA Phase I mode name, kept for continuity.
+states = [
+  { id = "COAST_LOW_V", kind = "OPERATING", supply = ["L2"], legacy = "NORMAL_COAST", note = "Drive off, rings spinning, proactive defense only (inner system or low speed)", levels = { "ECLSS.RING_AIR" = 1, "ECLSS.O2_GEN" = 1, "ECLSS.WATER" = 1, "ECLSS.CO2_REDUCTION" = 1, "ECLSS.GARDEN" = 1, "TMS.RING_HEAT_PUMPS" = 1, "HAB.HOTEL" = 1, "SAFETY.MEDICAL" = 1, "STRUCT.ROTOR" = 1, "CDH.COMPUTE" = 1, "GNC.SENSORS_CMG" = 1, "COMMS.LINK" = 1, "TMS.CRYOCOOLERS" = 1, "TMS.LOOP_PUMPS" = 1, "PROT.EYE_QUIET" = 1, "PROT.DEF_PROACTIVE" = 1, "PROT.DEF_FIELD_SERVICES" = 1, "PROT.MAG_FIELD" = 1, "PROP.DRIVE_STANDBY" = 1, "MRO.DRONES_WORKSHOP" = 1 } },
+  { id = "COAST_HV_PROACTIVE", kind = "OPERATING", supply = ["L2"], legacy = "HIGH_VELOCITY_COAST", base = "COAST_LOW_V", note = "Multi-year cruise near 0.016 c, proactive defense continuous, no engagement in progress" },
+  { id = "COAST_HV_TRIGGERED", kind = "OPERATING", supply = ["L2", "DEFENSE_BUFFER"], base = "COAST_LOW_V", note = "Cruise with active defense engaged on detection: the active band replaces the proactive band for a doctrine-set share of time (duty PARAM)", levels = { "PROT.DEF_PROACTIVE" = 1, "PROT.DEF_ACTIVE" = 1 } },
+  { id = "COAST_HV_CONTINUOUS_ACTIVE", kind = "BOUNDING", supply = ["L2"], base = "COAST_LOW_V", note = "Bounding case: normal active band held for the whole cruise", levels = { "PROT.DEF_PROACTIVE" = 0, "PROT.DEF_ACTIVE" = 1 }, duty = { "PROT.DEF_ACTIVE" = 1.0 } },
+  { id = "LOW_THRUST", kind = "OPERATING", supply = ["L1", "L2"], legacy = "LOW_THRUST", base = "COAST_LOW_V", note = "Drive at low power, rings spinning; L1 carries the burn loads", levels = { "PROT.EYE_QUIET" = 0, "PROT.EYE_BURN_WATCH" = 1, "PROP.FEED_PUMPS" = 0.3, "TMS.BURN_HEAT_PUMPS" = 1, "TMS.HOT_LOOP_PUMPS" = 0.3 } },
+  { id = "HIGH_THRUST", kind = "OPERATING", supply = ["L1"], legacy = "HIGH_THRUST", base = "COAST_LOW_V", note = "Drive at peak at burnout, rings stopped and locked; normal active defense held as F02 assumes at burnout; warm coast channels drained, so the burn heat pumps lift the warm heat", levels = { "STRUCT.ROTOR" = 0.2, "ECLSS.GARDEN" = 0.5, "PROT.EYE_QUIET" = 0, "PROT.EYE_BURN_WATCH" = 1, "PROP.FEED_PUMPS" = 1, "TMS.BURN_HEAT_PUMPS" = 1, "TMS.HOT_LOOP_PUMPS" = 1, "PROT.DEF_PROACTIVE" = 0, "PROT.DEF_ACTIVE" = 1 }, duty = { "PROT.DEF_ACTIVE" = 1.0 } },
+  { id = "HIGH_THRUST_PROACTIVE", kind = "OPERATING", supply = ["L1"], base = "COAST_LOW_V", note = "DR-01 working doctrine in a burn (ISSA Phase III): drive at peak, proactive defense held, active engagements triggered from the defense buffer with their heat taken by a thermal buffer (study), so the heat pumps lift only the steady warm heat", levels = { "STRUCT.ROTOR" = 0.2, "ECLSS.GARDEN" = 0.5, "PROT.EYE_QUIET" = 0, "PROT.EYE_BURN_WATCH" = 1, "PROP.FEED_PUMPS" = 1, "TMS.BURN_HEAT_PUMPS" = 1, "TMS.HOT_LOOP_PUMPS" = 1 } },
+  { id = "FIRST_IGNITION", kind = "OPERATING", supply = ["L2", "BATTERY", "PULSE_BANK"], legacy = "FIRST_IGNITION", base = "COAST_LOW_V", note = "Pulse bank startup transient (seconds) on a reduced ship load", levels = { "STRUCT.ROTOR" = 0.2, "ECLSS.GARDEN" = 0.3, "HAB.HOTEL" = 0.5, "PROT.EYE_QUIET" = 0, "PROT.EYE_BURN_WATCH" = 1, "PROP.PULSE_DISCHARGE" = 1, "PROP.SEED_COILS" = 1, "TMS.HOT_LOOP_PUMPS" = 0.2, "PROP.FEED_PUMPS" = 0.1 } },
+  { id = "BLACK_START", kind = "OPERATING", supply = ["BATTERY", "PULSE_BANK"], legacy = "BLACK_START", note = "Every plant cold: stores wake ship services, the battery charges the pulse bank", levels = { "ECLSS.RING_AIR" = 1, "TMS.RING_HEAT_PUMPS" = 0.5, "CDH.COMPUTE" = 0.6, "GNC.SENSORS_CMG" = 1, "COMMS.LINK" = 0.3, "TMS.CRYOCOOLERS" = 1, "PROT.EYE_QUIET" = 1, "TMS.LOOP_PUMPS" = 0.5, "PROP.DRIVE_STANDBY" = 1, "EPS.PULSE_CHARGE" = 1 } },
+  { id = "PROPULSION_SHUTDOWN", kind = "OPERATING", supply = ["L2", "BATTERY"], legacy = "PROPULSION_SHUTDOWN", base = "COAST_LOW_V", note = "Drive off, hot loop still circulating on decay heat; L2 takes the ship load back", levels = { "TMS.HOT_LOOP_PUMPS" = 0.3, "STRUCT.ROTOR" = 0.5, "PROT.DEF_FIELD_SERVICES" = 0 } },
+  { id = "POST_BURN_COOLDOWN", kind = "OPERATING", supply = ["L2"], legacy = "POST_BURN_COOLDOWN", base = "COAST_LOW_V", note = "Blades cooling, hot loop at part flow, rings spun up again; warm channels refilled", levels = { "TMS.HOT_LOOP_PUMPS" = 0.15 } },
+  { id = "DOCKED", kind = "OPERATING", supply = ["L2"], legacy = "DOCKED", base = "COAST_LOW_V", note = "At a station: rings stopped, field off (field_states), propellant transfer", levels = { "STRUCT.ROTOR" = 0.2, "PROT.EYE_QUIET" = 0.5, "PROT.DEF_PROACTIVE" = 0, "PROT.DEF_FIELD_SERVICES" = 0, "PROT.MAG_FIELD" = 0, "DOCK.TRANSFER" = 1 } },
+  { id = "EVA", kind = "OPERATING", supply = ["L2"], legacy = "EVA_OPERATIONS", base = "COAST_LOW_V", note = "Coast with airlock cycling and suit servicing; field off for ordinary EVA (field_states)", levels = { "PROT.DEF_FIELD_SERVICES" = 0, "PROT.MAG_FIELD" = 0, "DOCK.EVA_SUPPORT" = 1 } },
+  { id = "MAINTENANCE", kind = "OPERATING", supply = ["L2"], legacy = "MAINTENANCE", base = "COAST_LOW_V", note = "Coast with heavy drone and workshop duty and Brow repair (repair duty PARAM)", levels = { "MRO.DRONES_WORKSHOP" = 3, "DOCK.EVA_SUPPORT" = 0.5, "PROT.REPAIR_BUS" = 1 } },
+  { id = "EXTENDED_DRIVE_OFF", kind = "OPERATING", supply = ["L2"], legacy = "EXTENDED_DRIVE_OFF", base = "COAST_HV_PROACTIVE", note = "Years of coast: the load of the proactive cruise; the question is endurance and maintenance" },
+  { id = "SURVIVAL_CREW", kind = "SURVIVAL", supply = ["L3"], legacy = "EMERGENCY_SURVIVAL", note = "Crew survival only (one ring or the refuge); tank farm abandoned to boil-off", levels = { "ECLSS.RING_AIR" = 0.6, "TMS.RING_HEAT_PUMPS" = 0.4, "SAFETY.MEDICAL" = 0.3, "CDH.COMPUTE" = 0.2, "GNC.SENSORS_CMG" = 0.3, "COMMS.LINK" = 0.3 } },
+  { id = "SURVIVAL_MISSION", kind = "SURVIVAL", supply = ["L3"], legacy = "SURVIVAL_WITH_CRYO", base = "SURVIVAL_CREW", note = "Mission preservation: crew survival plus the cryocoolers, navigation and communications", levels = { "TMS.CRYOCOOLERS" = 1, "GNC.SENSORS_CMG" = 0.6, "COMMS.LINK" = 0.5, "TMS.LOOP_PUMPS" = 0.2 } },
+  { id = "SURVIVAL_PROTECTED", kind = "SURVIVAL", supply = ["L3", "L2_PARTIAL"], base = "SURVIVAL_MISSION", note = "High-velocity emergency: mission preservation plus the minimum forward watch and proactive protection", levels = { "PROT.EYE_QUIET" = 1, "PROT.DEF_PROACTIVE" = 1, "PROT.MAG_FIELD" = 1 } },
+]
+# Fault scenarios modify a state; they are not states. removes: the supply or bus lost. Shedding to a capacity belongs to the
+# generation architecture (EPS-B); here a fault reports which loads lose their supply path and what each priority class still needs.
+faults = [
+  { id = "L2_UNIT_LOST", removes = ["L2_UNIT"], note = "One ship-service generating unit trips" },
+  { id = "L2_ALL_LOST", removes = ["L2"], note = "Every continuous generating unit lost (drive off): stores, then L3" },
+  { id = "BUS_A_LOST", removes = ["BUS_A"], note = "Bus A faulted and isolated: A-only loads drop, dual-fed loads move to B" },
+  { id = "BUS_E_LOST", removes = ["BUS_E"], note = "The survival bus faulted: L3 and the packs unavailable" },
+  { id = "L1_TRIP", removes = ["L1"], note = "Drive trips in a burn: burn bus lost with the hot loop still hot" },
+]
+# Storage use (PROTOTYPE): conversion efficiencies, the black-start energy the main battery must never give to ride-through, and the
+# share of the survival reserve a black start may not draw (power.storage.rules: survival power never implies restart).
+storage = { discharge_efficiency = [0.93, 0.95, 0.97], charge_efficiency = [0.90, 0.93, 0.95], black_start_hold_h = 1.0, calendar_fade_per_year = [0.005, 0.01, 0.02], end_of_life_years = 6.0 }
+
 # The ship is designed for 12 (rated_occupancy, 02!A42, 12!A14, LOCKED 2026-11-08): every crew-sized system uses it. count is the story manifest
 # (02!A5, LOCKED): six people are aboard in the tale; it never sizes a system.
 [crew]
@@ -658,7 +755,7 @@ buckling_knockdown = 2.0
 design_accel_g = 1.5                      # DOP-03: everything aboard is held at 1.5 g axial; checked with every vessel full
 # First-order vessel sizing (TANK-AXIAL, PROTOTYPE): Al-Li 2195 pressure shells, MLI blankets, CFRP skirt struts.
 shell = { density_kg_m3 = 2700.0, yield_Pa = 490.0e6, E_Pa = 76.0e9, min_gauge_m = 0.003, meop_Pa = 0.25e6, weld_factor = 0.85 }
-mli = { areal_kg_m2 = 1.8, heat_flux_W_m2 = 0.3 }     # ~40 layers with spacers and cover; flux in the shield shadow (environment ~150 K), PROTOTYPE
+mli = { areal_kg_m2 = 1.5, heat_flux_W_m2 = 0.24 }    # T1-B (owner 2026-12-04): 50 IMLI-class layers (0.030 kg/m2 each incl. cover, register TR-T1B; was 40 conventional at 1.8); flux in the shield shadow (~150 K), PROTOTYPE
 skirt = { E_Pa = 110.0e9, strength_Pa = 500.0e6, density_kg_m3 = 1600.0, conductivity_integral_W_m = 60.0 }   # CFRP tube; integral of k dT from the storage temperature to the ~150 K deck (G-10-class, PROTOTYPE)
 storage_K = { helium_3 = 3.0, deuterium = 20.0, hydrogen = 18.0 }
 latent_J_kg = { helium_3 = 8.5e3, deuterium = 3.04e5, hydrogen = 4.46e5 }
@@ -666,7 +763,9 @@ thermal_contraction = 0.0042              # Al-Li 293 K -> 20 K (integrated); th
 # Zero-boil-off cooling concept (RAD-ZONE stage model, PROTOTYPE): every vessel inside a ~20 K actively cooled shield; the He-3 vessels add a
 # 3 K stage behind it. Fluxes after the shield, specific input power per watt lifted, a support/penetration factor; the rejected heat
 # goes to the LOW radiator section (radiators.zones), whose other share is 0.3 MW of stationary avionics.
-cooling = { shield_flux_W_m2 = 0.15, he3_stage_flux_W_m2 = 0.01, shield_W_per_W = 60.0, he3_W_per_W = 1500.0, support_factor = 1.5, avionics_W = 0.3e6 }
+# T1-B (owner 2026-12-04, work/wayfarer-systems-integration/results/wsi11/t1b.json): 20 K ingress x0.867 (blanket 40 -> 50 layers, supports
+# unchanged; was 0.15), 3 K ingress x0.694 (inner blanket + support intercepts on the helium-3 vessels; was 0.01).
+cooling = { shield_flux_W_m2 = 0.13, he3_stage_flux_W_m2 = 0.006944, shield_W_per_W = 60.0, he3_W_per_W = 1500.0, support_factor = 1.5, avionics_W = 0.3e6 }
 
 [physics.drive_outputs]
 known = false
@@ -2194,9 +2293,19 @@ joint_m = 0.5                       # WARM/LOW expansion joint: open, non-emitti
 min_margin = 0.20                   # design margin at maximum drive, beginning of life; end of life + 10 % cells isolated stays >= load
 evidence = "references/evidence/graded_thermal_blade.json (band-spectral Monte Carlo, multiple diffuse/specular bounces, solved bulkhead layer temperatures)"
 # net_factor: net rejection / (both faces x eps sigma T^4 x planform) at maximum drive, from the study at these lengths.
+# WSI-1.0 (owner acceptance 2026-12-02, Track F working configuration, PROTOTYPE; data/architecture/wsi_1_0.json radiators.layout):
+# three sections ahead of the bulkhead. L2 is converted from the front of the canon blade (from_blade: the HOT sheet keeps the canon
+# physical area less L2 and its joint, thermal_geometry.hot_area); WARM takes the WSI-D8 placement (O6: LOW grows aft by 6.39 m for the
+# one-loop-lost cryo case, so WARM keeps its load on 16.11 m and runs at 489.8 K, FT-09 revision WSI-D9 A); LOW stays at 320 K.
+# Loads: LOW 1.586 MW (cryo reject at the operating point plus avionics, ISSA/WSI thermal ledger), WARM 5.50 MW (ISSA WARM design load
+# carried to the C1.1 closure temperature 450.5 K), L2 46.15 MW (3 x 15.38 MW Brayton reject, ISSA DR-3D-02). net_factor: LOW and WARM
+# from the GTB study at the old lengths (PROTOTYPE, not re-run at 489.8 K); L2 from the ISSA section sizing (fin efficiency 0.985-0.990,
+# 895.8 K emission-equivalent, 30.5 m fin span on the 30 m production emitting height). L2 is sized to its load with no margin: its
+# margin and the bulkhead layer temperatures in front of an 896 K sheet are OPEN (WSI-P13).
 sections = [
-  { id = "LOW", T_K = 300.0, load_W = 1.0e6, length_m = 20.0, net_factor = 0.836, circuit = "low-temperature (cryocooler and avionics rejection)" },
-  { id = "WARM", T_K = 440.0, load_W = 5.0e6, length_m = 22.5, net_factor = 0.899, circuit = "warm machinery base load (dedicated, all modes)" },
+  { id = "LOW", T_K = 320.0, load_W = 1.585974e6, length_m = 26.389675096747880, net_factor = 0.836, circuit = "low-temperature (cryocooler and avionics rejection)" },
+  { id = "WARM", T_K = 489.7795682615865, load_W = 5.496468e6, length_m = 16.110324903252128, net_factor = 0.899, circuit = "warm machinery base load (dedicated, all modes; pressurised water ~2.2 MPa saturation)" },
+  { id = "L2", T_K = 895.7966704780663, load_W = 46.14545e6, length_m = 9.379437922605577, net_factor = 0.8226, min_margin = 0.0, from_blade = true, circuit = "L2 Brayton reject (NaK headers, K heat pipes; ISSA DR-3D-02, FT-03)" },
 ]
 
 # Thermal bulkhead: three specular sheets from the casing to r 37 m at the hot blade front, aft to front. offset_m from the blade front
@@ -2205,10 +2314,12 @@ sections = [
 [radiators.zones.bulkhead]
 clearance_m = 0.4                   # last layer to the WARM sheet, along X
 casing_gap_m = 0.10                 # crawler and EVA gate through every layer at the casing, open only in the coast (blades dark)
+# WSI-1.0: flat stack (no V-groove lean). With L2 at 896 K forward of it the cold face runs near L2's temperature, so it needs no venting
+# lean, and a lean would overhang the 9.38 m L2 sheet (architecture radiators.bulkhead_note). Layer temperatures bounded, not solved (WSI-P13).
 layers = [
   { offset_m = 0.5, slope_deg = 0.0, emissivity = 0.12, areal_kg_m2 = 0.60, material = "polished Mo / Nb-alloy foil gores on a rib grid (about 1200 K)" },
-  { offset_m = 0.8, slope_deg = 5.0, emissivity = 0.08, areal_kg_m2 = 0.35, material = "polished Ti or superalloy foil gores (about 800 K)" },
-  { offset_m = 1.1, slope_deg = 10.0, emissivity = 0.05, areal_kg_m2 = 0.35, material = "gold or silver film on Ti foil gores (about 500 K)" },
+  { offset_m = 0.8, slope_deg = 0.0, emissivity = 0.08, areal_kg_m2 = 0.35, material = "polished Ti or superalloy foil gores (about 800 K)" },
+  { offset_m = 1.1, slope_deg = 0.0, emissivity = 0.05, areal_kg_m2 = 0.35, material = "gold or silver film on Ti foil gores (about 500 K)" },
 ]
 # Construction (exterior production refinement 2026-11-01, PROTOTYPE, Claude under the owner's delegation; radiator_zones.construction):
 # a tension-membrane wheel, not a plate. Each layer: gores of polished foil (each split into replaceable panels at the anti-flutter
@@ -3041,12 +3152,13 @@ service_ring_station = { aft_gap_m = 0.25, radius_inset_m = 0.85, web_gap_m = 0.
 status = "PROTOTYPE"
 unit = "m"
 evidence_ref = "power_storage_architecture"
-rationale = "Main battery and pulse bank stay together on AFT beside the reactor, Brayton trains and A/B bus: the bank drives fusion ignition and seed-field transients (17_POWER_STORAGE step 5) and the battery charges it (step 2), so both belong with the generating and distribution equipment. The two survival packs move to the forward service zone (RING_A), beside the refuge and airlock loads they protect and near the ring-transfer zone, about 160 m from the main stores, so the reserve is distributed and physically separate. Hub power stays off the reserve. All placements are PROTOTYPE display envelopes: no volumetric energy density, containment or thermal design is sourced."
-main_battery = { x0 = { datum = "AFT", offset_m = 52.1 }, x1 = { datum = "AFT", offset_m = 54.9 }, angle_deg = 90.0, r0_m = 1.3, r1_m = 3.3, width_m = 2.4 }
-pulse_bank = { x0 = { datum = "AFT", offset_m = 52.1 }, x1 = { datum = "AFT", offset_m = 54.9 }, angle_deg = 270.0, r0_m = 1.3, r1_m = 3.1, width_m = 2.0 }
+rationale = "WSI-P24 (2026-12-03): the main battery and pulse bank sit at x -124.5..-121.7 m, the free bay between the L1 run and the ISSA power-unit bay (x -118.7..-102.6), out of the reactor IHX, the PU removal paths and the MRU X sweep; they keep distinct functions from the ISSA restart packs, defense buffers, shutdown store and ride-through units (one geometry and one mass owner each). Main battery and pulse bank stay together on AFT beside the reactor, Brayton trains and A/B bus: the bank drives fusion ignition and seed-field transients (17_POWER_STORAGE step 5) and the battery charges it (step 2), so both belong with the generating and distribution equipment. The two survival packs move to the forward service zone (RING_A), beside the refuge and airlock loads they protect and near the ring-transfer zone, about 160 m from the main stores, so the reserve is distributed and physically separate. Hub power stays off the reserve. All placements are PROTOTYPE display envelopes: no volumetric energy density, containment or thermal design is sourced."
+main_battery = { x0 = { datum = "AFT", offset_m = 46.467 }, x1 = { datum = "AFT", offset_m = 49.267 }, angle_deg = 90.0, r0_m = 1.3, r1_m = 4.1, width_m = 1.7 }
+pulse_bank = { x0 = { datum = "AFT", offset_m = 46.467 }, x1 = { datum = "AFT", offset_m = 49.267 }, angle_deg = 270.0, r0_m = 1.3, r1_m = 3.4, width_m = 1.7 }
 survival_packs = [
-  { x0 = { datum = "FWD", offset_m = -13.1 }, x1 = { datum = "FWD", offset_m = -11.9 }, angle_deg = 105.0, r0_m = 1.3, r1_m = 2.5, width_m = 1.2 },
-  { x0 = { datum = "FWD", offset_m = -9.25 }, x1 = { datum = "FWD", offset_m = -7.85 }, angle_deg = 150.0, r0_m = 1.3, r1_m = 2.5, width_m = 1.2 },
+# WSI-P27 hardening: pack 1 moved 0.5 m aft and 0.4 m outward, clear of the EVA airlock and primary dock portal cages (SH-04/SH-05).
+  { x0 = { datum = "RING_A", offset_m = 33.8506 }, x1 = { datum = "RING_A", offset_m = 35.0506 }, angle_deg = 105.0, r0_m = 1.7, r1_m = 2.9, width_m = 1.2 },
+  { x0 = { datum = "RING_A", offset_m = 38.2006 }, x1 = { datum = "RING_A", offset_m = 39.6006 }, angle_deg = 150.0, r0_m = 1.3, r1_m = 2.5, width_m = 1.2 },
 ]
 survival_isolation_min_m = 2.0
 survival_isolation_basis = "Display separation between any survival pack and the main battery or pulse bank. The owner rule is no shared failure path; distance alone does not prove it, and isolation devices stay OPEN."
@@ -3265,6 +3377,19 @@ refuge_port_rail_m = 0.60
 # either way) and the refuge port stays at 0 deg, so the ladder at 285 deg runs midway between the two, a stile beside each mouth, and crew step
 # off sideways into either port. The ladder needs no gap to a mouth it passes (it stands inside the bore, where only the clear opening is cut).
 trunk_ladder_deg = 285.0
+# WSI-1.1 utility separation (owner brief 2026-12-03 section 7, PROTOTYPE): three pressure hatches split the trunk into four isolable segments
+# (ring A port | ring B port | refuge and storeroom | docks and EVA airlock), so a breach or fire in one segment leaves the others and both
+# habitats reachable. Each frame stands midway between two branch openings (or offset_m forward of one) and gives a 1.10 m clear circle,
+# above the measured EVA_SUITED passage circle (0.857 m, docs/EVA.md) plus margin; the leaf (clear radius + leaf_lap_m) seats from the forward
+# side, latches carry the reverse pressure, and it parks open forward of the frame against the wall at trunk_hatch_leaf_deg, opposite the ladder.
+# Handrails, ladder stiles, the arrest rail, light strips and wall fit-out stop opening_margin_m clear of each frame and of the parked leaf
+# (clear_spans); the ladder keeps its rung pitch across the frame. Two equalization valves per leaf. Seals, latches and drive are OPEN.
+trunk_hatches = [{ between = ["Crew_Port_1_1", "Crew_Port_2_2"] }, { between = ["Crew_Port_2_2", "Crew_Refuge_Port"] }, { after = "Crew_Store_Port", offset_m = 2.0 }]
+trunk_hatch_clear_m = 1.10
+trunk_hatch_frame_depth_m = 0.12
+trunk_hatch_leaf_lap_m = 0.05
+trunk_hatch_leaf_thickness_m = 0.05
+trunk_hatch_leaf_deg = 105.0
 # Legs of a crew route steeper than steep_leg_deg with aft down are listed in the thrust review (a stair's upper limit is about 50 deg; above
 # about 30 deg a passage needs steps or rungs, not a ramp).
 steep_leg_deg = 30.0
@@ -3901,10 +4026,10 @@ forward_mount_outer_radius_m = 4.6
 # with docking axes between the radiator planes. No airlock size or docking standard is sourced.
 service_inner_radius_m = 1.2
 service_collar_m = 0.3
-airlock_x = { datum = "FWD", offset_m = -10.65 }      # forward collar with SP-11/12/13 and the docks (pass 7: was RING_A + 16.8 on the 225 m ship)
+airlock_x = { datum = "RING_A", offset_m = 36.8006 }      # forward collar with SP-11/12/13 and the docks; on RING_A since WSI-1.0 (2026-12-02): the farm grows forward, the service zone stays with the rings and the walk
 airlock_angle_deg = 50.0
 airlock_radius_m = 1.1
-dock_x = { datum = "FWD", offset_m = -13.1 }
+dock_x = { datum = "RING_A", offset_m = 34.3506 }
 dock_primary_angle_deg = 195.0
 dock_service_angle_deg = 315.0
 dock_clear_radius_m = 0.80
@@ -4682,6 +4807,12 @@ evidence_ref = "survival_spaces"
 refuge_rack_tangential_m = 1.00
 refuge_rack_radial_m = [1.25, 1.85]
 refuge_rack_deg = 180.0
+# WSI-1.1 utility separation (owner brief 2026-12-03 section 7, PROTOTYPE): the shelter-local energy store, one LFP module in each end zone
+# at refuge_store_deg (the service racks' x span, width and radial band; the outer radii belong to the twelve occupants), together 72 kWh
+# (cell-to-pack about 195 Wh/L): the refuge survival bus (air fan, CO2 and O2 monitoring, lights, survival radio, heater) at about 0.85 kW for
+# 72 h at 85 % depth of discharge, with no ship bus (work/wayfarer-systems-integration/wsi/separation.py). At 240 deg it stays clear of the
+# shelter shear spokes that PSA sizes in the X 81.43 plane at 30 + 60k deg (between the seats, WSI-1.1 SH-03).
+refuge_store_deg = 240.0
 refuge_triage_m = [0.30, 0.30, 0.45]
 refuge_triage_deg = 90.0
 refuge_alarm_m = [0.05, 0.20, 0.30]
@@ -4936,7 +5067,9 @@ propellant_r_m = 3.5
 # (feed lines, root chases, drone rails) it opens onto.
 [casing_panels]
 status = "PROTOTYPE"
-x_range_m = [-133.25, 47.75]
+# The HOT blade span: from the blade aft edge to 1.149 m short of the HOT front (was typed [-133.25, 47.75] on the 289.5 m ship; datums since
+# WSI-1.0, whose HOT sheet ends at the L2 bulkhead).
+x_range_m = [{ datum = "RADIATOR_AFT", offset_m = 0.0 }, { datum = "RADIATOR_FRONT", offset_m = -1.149362477 }]
 seam_width_m = 0.10
 seam_height_m = 0.015
 long_seam_deg0 = 15.0
@@ -4974,7 +5107,7 @@ open = "shell and MLI sizing beyond first order, skirt and deck FEA, fatigue, cr
 # 1.0 m access gap, each species placed so it loads with zero lateral moment of its own (mass_model.balance), and the vessels' own dry
 # mass as near the axis as the lanes allow.
 [fuel_storage.farm]
-x_aft_apex = { datum = "FWD", offset_m = -35.5 }
+x_aft_apex = { datum = "RING_A", offset_m = 11.9506 }
 x_fwd_apex = { datum = "FWD", offset_m = -6.9 }
 eye_sled_x = { datum = "FWD", offset_m = -6.1 }
 wall_m = 0.3                         # shell + MLI + standoff
@@ -5004,8 +5137,8 @@ tanks = [
 # Aft thrust deck (PROTOTYPE): one two-chord radial truss under each vessel, cantilevered from the collar frame, hoops on both ring circles.
 # Its aft face is 1.7 m clear of ring B's sweep (service clearance 1.5 m).
 [fuel_storage.farm.deck]
-x_aft = { datum = "FWD", offset_m = -37.6 }
-x_fwd = { datum = "FWD", offset_m = -35.8 }
+x_aft = { datum = "RING_A", offset_m = 9.8506 }
+x_fwd = { datum = "RING_A", offset_m = 11.6506 }
 root_standoff_m = 0.02
 chord_radius_m = 0.22
 hoop_fraction = 0.6
@@ -5023,7 +5156,7 @@ ring_lacing = { panels = 36, radius_m = 0.35 }
 [fuel_storage.farm.skirt]
 struts = 16
 spread = 0.5                         # V opening as a fraction of the strut pitch
-radius_m = 0.11
+radius_m = 0.14                      # WSI-P18 / WSI-1.1: re-sized to the stretched T-A vessel masses (0.135 m went to -0.07 on the D2 vessels at 1.5 g; 0.14 m passes); was 0.11
 wall_m = 0.008
 
 # Forward guides: keel rails on the outer vessels' inboard side, a forward hoop strutted to the collar, sliding V-links (axial travel).
@@ -5037,7 +5170,7 @@ link_radius_m = 0.07
 link_spread_deg = 35.0
 link_rake_m = 0.6
 link_foot_m = 1.2
-slide_travel_m = 0.20                # axial slide each forward link allows (cold contraction ~0.12 m, fuel_loads)
+slide_travel_m = 0.60                # WSI-P18: cold contraction 0.315 m (T-A vessels) + 0.20 m guide-plane dishing under thrust (PSA P3), PROTOTYPE stroke
 
 [fuel_storage.farm.manifold]
 line_radius_m = 0.10
@@ -6034,3 +6167,15 @@ states = [
   { id = "SHUTDOWN", drive = "SHUTDOWN", label = "Shutdown", fuel = 0.0, h2 = 0.0, purge = 1.0, refuel = 0.0, text = "Hydrogen stops first, then the fuel; isolation valves close and helium purges the hydrogen lines of residual propellant." },
   { id = "REFUEL", drive = "OFF", label = "Refuel", fuel = 0.0, h2 = 0.0, purge = 0.0, refuel = 1.0, text = "A tanker umbilical on the refuelling receptacle fills the farm through one line per species to its ring main; the aft feed train stays isolated." },
 ]
+
+# WSI-1.0 integrated architecture (owner 2026-12-02 21:43Z: the corrected three-blade WSI-1.0 is the fiction development reference;
+# promotion into data/ and the generators authorised on the WSI branch). Track F, PROTOTYPE, not canon; Drive unchanged.
+# src/wayfarer/architecture.py reads the two files: placement, structure members, equipment and the mass ledger (one owner per row).
+[architecture]
+enabled = true
+id = "WSI-1.0"
+status = "PROTOTYPE"
+track = "F"
+config = "data/architecture/wsi_1_0.json"
+structure = "data/architecture/wsi_1_0_structure.json"
+source = "claude/cloud/wayfarer-systems-integration 9c94eaf (closure WSI10K_it0)"

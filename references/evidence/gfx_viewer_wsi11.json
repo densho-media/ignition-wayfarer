@@ -1,0 +1,56 @@
+{
+ "task": "WSI-1.1 release closeout viewer budget (owner brief 2026-12-04 section 8)",
+ "evidence_class": "SW",
+ "machine": "cloud container, Chromium (Playwright) with SwiftShader software WebGL, 1280x800, DPR 1, cache off; frame times are relative only, not device performance",
+ "view": "Explore Ship /viewer/?diag, default three-quarter whole-ship view, 8 s after ready; 6 loads per build (3 plain, 3 with forced GC before the reading)",
+ "before": {
+  "build": "042d938 (runs/site-wsi11)",
+  "glb_bytes": 11050272,
+  "glb_json_chunk_bytes": 3093256,
+  "viewer_mb_verify_site": 12.89,
+  "transfer_mb": 12.914337,
+  "ready_ms_median": 2970.0,
+  "frame_mean_ms_median": 226.5,
+  "frame_p95_ms_median": 807.1,
+  "draw_calls": 5829,
+  "triangles": 1759988,
+  "meshes": 5845,
+  "geometries": 3774,
+  "textures": 2,
+  "programs": 10,
+  "js_heap_mb_after_gc": [
+   103.6
+  ]
+ },
+ "after": {
+  "build": "ccc2d4b (runs/site-rc)",
+  "glb_bytes": 10115616,
+  "glb_json_chunk_bytes": 2287032,
+  "viewer_mb_verify_site": 11.76,
+  "transfer_mb": 11.78542,
+  "ready_ms_median": 3055.5,
+  "frame_mean_ms_median": 230.8,
+  "frame_p95_ms_median": 851.5,
+  "draw_calls": 5829,
+  "triangles": 1759988,
+  "meshes": 5845,
+  "geometries": 3774,
+  "textures": 2,
+  "programs": 10,
+  "js_heap_mb_after_gc": [
+   112.1
+  ]
+ },
+ "changes": [
+  "glTF JSON chunk slimmed losslessly: shortest float32 decimals, node extras (wf_runtime_id), mesh names and default mode 4 dropped (-0.81 MB)",
+  "nodes.json packed as a status table plus per-node indices (-0.19 MB); the viewer unpacks it to the same records",
+  "Draco normal quantization 9 bits on the browser copy only (-0.13 MB); 8 bits saved more (10.81 MB GLB) but was not taken"
+ ],
+ "rejected": [
+  "Draco compression level 7 and 10: larger (12.29 / 12.33 MB)",
+  "Draco level 5: 11.29 MB GLB (worse)"
+ ],
+ "performance": "download -1.13 MB (12.91 -> 11.79 MB transferred); objects, triangles, draw calls, geometries, textures and programs unchanged; ready and frame times unchanged within run-to-run spread (SW, relative only); JS heap after GC 103.6 MB before vs 112.1 MB after, but the after build with nodes.json unpacked read 103.4 and 111.4 MB in alternate loads, so the 8 MB step is a bimodal reading, not attributed to the changes; a real-GPU heap and frame measurement (GFX-1D) is still open",
+ "visual": "whole-ship three-quarter screenshots: 10 of 432,000 model-area pixels differ by more than 30/765 (9-bit normals), mean difference 0.045; no visible change; picking, styles, assemblies, interior, cutaways and IDs pass web_check main (89/90, the one fail a renderer-memory reading 12 MB over its limit after the Godot experiences, PASS on the rerun of that part)",
+ "engineering_identity": "geometry diff 0, component IDs and manifest records unchanged (node names stay the keys; the runtime id is in nodes.json and the manifest)"
+}

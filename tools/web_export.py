@@ -104,6 +104,46 @@ def vendor_three(site):
             target.write_bytes(tar.extractfile(f'package/{src}').read())
 
 
+def slim_glb(path):
+    """GFX-WSI11 (2026-12-04): the browser copy's JSON chunk without bytes the viewer never reads, lossless for the drawn model. Every
+    number is written as the shortest decimal that reads back as the same float32 (Blender writes float32 values with float64 digits),
+    the node extras (wf_runtime_id repeats the node name), mesh names (the viewer picks by node) and default primitive modes go. The
+    binary chunk (Draco geometry) is untouched; the Godot package keeps the full GLB. Returns (json_bytes_before, json_bytes_after)."""
+    def f32(v):
+        return struct.unpack('<f', struct.pack('<f', v))[0]
+    def short(v):
+        if v != v or v in (float('inf'), float('-inf')):
+            return v
+        t = f32(v)
+        for p in range(1, 10):
+            s = float(f'{t:.{p}g}')
+            if f32(s) == t:
+                return int(s) if s == int(s) and abs(s) < 2**53 else s
+        return t
+    def walk(o):
+        if isinstance(o, float):
+            return short(o)
+        if isinstance(o, list):
+            return [walk(x) for x in o]
+        if isinstance(o, dict):
+            return {k: walk(v) for k, v in o.items()}
+        return o
+    data = Path(path).read_bytes()
+    n = struct.unpack('<I', data[12:16])[0]
+    gltf, rest = json.loads(data[20:20 + n]), data[20 + n:]
+    for node in gltf.get('nodes', []):
+        node.pop('extras', None)
+    for mesh in gltf.get('meshes', []):
+        mesh.pop('name', None)
+        for prim in mesh.get('primitives', []):
+            if prim.get('mode') == 4:
+                prim.pop('mode')
+    text = json.dumps(walk(gltf), separators=(',', ':')).encode()
+    text += b' ' * (-len(text) % 4)
+    Path(path).write_bytes(struct.pack('<4sII', b'glTF', 2, 20 + len(text) + len(rest)) + struct.pack('<II', len(text), 0x4E4F534A) + text + rest)
+    return n, len(text)
+
+
 def check_glb(path, manifest):
     """Header, JSON chunk, extensions, node identities and assembly groups against the export manifest."""
     data = path.read_bytes()
@@ -204,6 +244,7 @@ def _assemble(root, run_dir, work, site, built, revision, dirty, draco, with_pla
     if code:
         return {'result': 'FAIL', 'step': 'export', 'log': str(log), 'tail': pipeline.failure_tail(log)}
     manifest = json.loads((work / 'manifest.json').read_text())
+    slim = slim_glb(work / 'wayfarer.glb')
     glb = check_glb(work / 'wayfarer.glb', manifest)
     if not glb['ok']:
         return {'result': 'FAIL', 'step': 'check-glb', 'problems': glb['problems'], 'run_dir': str(run_dir)}
@@ -227,8 +268,10 @@ def _assemble(root, run_dir, work, site, built, revision, dirty, draco, with_pla
     glb_file = f'model/wayfarer-{glb_sha[:12]}.glb'
     shutil.copy2(work / 'wayfarer.glb', viewer / glb_file)
     # The pick labels: node -> component, kind and statuses (the manifest's records without placements and lights).
-    nodes = {r['node']: [r['component_id'], r['kind'], r['canon_status'], r['geometry_status']] for r in manifest['nodes']}
-    nodes_text = json.dumps(nodes, separators=(',', ':'))
+    # GFX-WSI11: kinds and statuses as indices into one table ({"table": [...], "nodes": {node: [component, k, c, g]}}; viewer.js expands it).
+    rows = {r['node']: [r['component_id'], r['kind'], r['canon_status'], r['geometry_status']] for r in manifest['nodes']}
+    table = sorted({v for row in rows.values() for v in row[1:]}); at = {v: i for i, v in enumerate(table)}
+    nodes_text = json.dumps({'table': table, 'nodes': {k: [row[0], *(at[v] for v in row[1:])] for k, row in rows.items()}}, separators=(',', ':'))
     nodes_file = f'model/nodes-{hashlib.sha256(nodes_text.encode()).hexdigest()[:12]}.json'
     (viewer / nodes_file).write_text(nodes_text)
     # WEB-003: the hologram styles' overlay colours per node (the M5 subsystem table and the engine hologram colour).
@@ -305,7 +348,7 @@ def _assemble(root, run_dir, work, site, built, revision, dirty, draco, with_pla
              'representation': manifest['representation'], 'preset': manifest['preset'], 'blender': manifest['blender'],
              'three': THREE['version'], 'draco': draco, 'spec_hash': manifest['spec_hash'], 'source_map_hash': manifest['source_map_hash'],
              'coordinates': manifest['coordinates'], 'bounds_runtime_m': manifest['bounds_runtime_m'], 'triangles': manifest['triangles'],
-             'glb': {k: glb[k] for k in ('bytes', 'nodes', 'mesh_nodes', 'meshes', 'materials', 'extensions_required')},
+             'glb': {**{k: glb[k] for k in ('bytes', 'nodes', 'mesh_nodes', 'meshes', 'materials', 'extensions_required')}, 'json_chunk_bytes': {'export': slim[0], 'browser': slim[1]}},
              'glb_sha256': glb_sha, 'glb_file': glb_file, 'nodes_file': nodes_file, 'holo_file': holo_file, 'shield_file': shield_file, 'drive_file': drive_file,
              'engine_file': engine_file, 'engine_parts_file': geometry_file, 'fuel_file': fuel_file,
              'shield': shield, 'pipeline': built}

@@ -337,6 +337,9 @@ def forward_shield(c, s):
     # --- Q45 bypass collar: two-chord girders round the rotor bay from the Brow truss into the sector rails ---
     col = fsh.bypass_collar(s); note = ('[ENGINEERING_FLEXIBLE] Q45 stationary external bypass collar (15!A99, WORKING principle): carries the Brow keels and outer '
                                        'truss round the swept rotor bay into the three primary sectors; radii, depth, lacing and sizes PROTOTYPE (15!G99), FEA and mass OPEN.')
+    import architecture                      # WSI-1.0: the PSA-sized TD-F bypass collar (architecture_parts.structure) replaces this one
+    if architecture.enabled(s):
+        col = dict(col, members=[], hoops=[])
     for m in col['members']:
         obj = mark(line(c, m['name'], [m['a'], m['b']], m['radius'], keel_mat, kind='bypass_collar'), 'WORKING', 'brow_rotor_bypass', 'bypass_collar', note)
         obj['collar_role'] = m['role']; obj['sector'] = m['sector']

@@ -1,0 +1,228 @@
+{
+ "status": "STUDY / PROTOTYPE (WSI-1.1 CP2)",
+ "requirement_hours": 72.0,
+ "crew": 12,
+ "loads": {
+  "ship_survival_crew_W": 17004.0,
+  "ring_W": 1632.0,
+  "ring_items_W": {
+   "ring air train at the SURVIVAL_CREW level (half of ECLSS.RING_AIR)": 1152.0,
+   "medical (half of SAFETY.MEDICAL)": 150.0,
+   "emergency lighting (6 sectors)": 180.0,
+   "survival radio and ring safety computer": 150.0,
+   "ring heat pumps (no hub coolant)": 0.0
+  },
+  "refuge_W": 850.0,
+  "refuge_items_W": {
+   "air fan and LiOH canister flow": 150.0,
+   "CO2 / O2 / pressure monitoring": 80.0,
+   "lights": 100.0,
+   "survival radio (A26 feed)": 200.0,
+   "cabin heater (cold soak, net of 12 x 115 W metabolic)": 320.0
+  },
+  "source": "power_loads.ledger SURVIVAL_CREW (nominal column); refuge items first-order"
+ },
+ "ring_store": {
+  "load_W": 1632.0,
+  "hours": 72.0,
+  "installed_kWh": 138.24,
+  "mass_t": 0.864,
+  "volume_m3": 0.708923076923077
+ },
+ "refuge_store": {
+  "load_W": 850.0,
+  "hours": 72.0,
+  "installed_kWh": 72.0,
+  "mass_t": 0.45,
+  "volume_m3": 0.36923076923076925
+ },
+ "cache_per_ring": {
+  "crew": 12,
+  "hours": 72.0,
+  "consumables_kg": {
+   "O2": 30.24,
+   "LiOH": 48.0,
+   "water": 90.0,
+   "food": 22.32
+  },
+  "items_kg": {
+   "O2 (stored gas) + bottle": 57.455999999999996,
+   "LiOH canisters + housings": 62.400000000000006,
+   "water + bladders": 94.5,
+   "food (dry)": 26.784,
+   "emergency IVA pressure suits / escape hoods (12) and spares": 120.0,
+   "medical, lights, tools": 25.0
+  },
+  "mass_t": 0.38614
+ },
+ "thermal_soak": [
+  {
+   "label": "one ring, 12 crew, 80 t rotating water (half of 160 t)",
+   "heat_MJ": 780.7104,
+   "water_kg": 80000.0,
+   "rise_K": 2.3313139034878168
+  },
+  {
+   "label": "refuge, 12 crew, 20 t stationary water shield",
+   "heat_MJ": 578.016,
+   "water_kg": 20000.0,
+   "rise_K": 6.904156712852365
+  }
+ ],
+ "measures": [
+  {
+   "id": "SEP-01",
+   "name": "Trunk pressure hatches (3)",
+   "where": [
+    "trunk x 71.81 (between Crew_Port_1_1 and Crew_Port_2_2)",
+    "trunk x 78.28 (between Crew_Port_2_2 and Crew_Refuge_Port)",
+    "trunk x 86.13 (between Crew_Store_Port and +2.0 m)"
+   ],
+   "what": "split the crew trunk into four segments: ring A port | ring B port | refuge + storeroom | docks + EVA airlock; 1.10 m clear (EVA_SUITED 0.857 m), leaf seats from forward, latches carry reverse pressure (1.13 m2 x 101 kPa = 114 kN), two equalization valves per leaf",
+   "geometry": "production: human_entry.trunk_hatches / hatch_fixtures (Crew_Trunk_Hatch_*), fixtures broken round them",
+   "mass_t": 0.44999999999999996,
+   "survives": "trunk breach, fire or contamination in one segment; both habitats and the refuge stay reachable from the intact segments"
+  },
+  {
+   "id": "SEP-02",
+   "name": "Isolation at both manifolds",
+   "where": [
+    "aft manifold x 66.92-67.42",
+    "forward manifold x 79.50-80.15"
+   ],
+   "what": "solid-state breaker per HVDC bus with bus-tie, data switch per string, isolation valve on every fluid line at both ends of the hub run",
+   "geometry": "inside the existing manifold boxes (0.59 and 0.77 m3); no new volume",
+   "mass_t": 0.8,
+   "survives": "a fault on the trays, couplings or one stator gap is cut off at both ends instead of tripping the whole bus"
+  },
+  {
+   "id": "SEP-03",
+   "name": "Ring A fed from aft, ring B from forward",
+   "where": [
+    "ring A coupling x 73.34 from the aft manifold",
+    "ring B coupling x 79.34 back-fed from the forward manifold"
+   ],
+   "what": "each ring takes power, data and ECLSS from its own end of the hub run; the forward bus-tie feeds ring B from any intact tray",
+   "geometry": "no new hardware beyond SEP-02 (tray take-offs exist)",
+   "mass_t": 0.0,
+   "survives": "tray damage between the couplings (one stator gap, local fire): ring A on the aft feed, ring B on the forward feed",
+   "limit": "no independent forward source: every bus enters the hubs from aft, so an S-HUB cut or the loss of all three trays at one x still darkens both rings"
+  },
+  {
+   "id": "SEP-04",
+   "name": "Shelter-local energy store",
+   "where": [
+    "refuge end zones at 270 deg (Survival_Refuge_Energy_Store_Aft/Fwd)"
+   ],
+   "what": "two LFP modules, 72 kWh for the refuge survival bus (850 W, 72 h at 85% DoD)",
+   "geometry": "production: survival_fit.refuge (2 x 0.186 m3 = 0.372 m3 vs 0.369 m3 needed at 195 Wh/L)",
+   "mass_t": 0.45,
+   "survives": "loss of every ship bus with the refuge intact"
+  },
+  {
+   "id": "SEP-05",
+   "name": "Ring-local emergency stores",
+   "where": [
+    "each ring: one LFP module per sector utility chase (3 per ring)"
+   ],
+   "what": "138 kWh per ring for 1632 W (72 h): the ring's own air train, lights, medical, radio",
+   "geometry": "placement OPEN: the ring fit-out pass places the three modules (0.24 m3 each); registry entry, no geometry yet",
+   "mass_t": 1.728,
+   "survives": "loss of the hub feed to one or both rings (S-HUB damage, coupling failure) while the ring pressure shell is intact"
+  },
+  {
+   "id": "SEP-06",
+   "name": "Ring-local emergency caches",
+   "where": [
+    "each ring: sector stowage (fit-out pass)"
+   ],
+   "what": "O2, LiOH, water, food for 12 crew x 72 h, 12 emergency IVA suits / escape hoods",
+   "geometry": "placement OPEN (ring fit-out pass); registry entry",
+   "mass_t": 0.77228,
+   "survives": "loss of the hub ECLSS (rack RL-02, bundles E-A/E-B) or of the ring air train itself"
+  },
+  {
+   "id": "SEP-07",
+   "name": "Independent survival communications",
+   "where": [
+    "refuge radio on the shelter store",
+    "A26 RF dish + transponder (Survival_RF_*)",
+    "ring survival radios"
+   ],
+   "what": "ship-internal survival net (refuge + both rings) and the A26 low-rate RF beacon fed from the shelter store, not from the ship buses",
+   "geometry": "existing A26 terminal; radios inside the existing refuge rack and ring stores; the refuge-to-A26 cable route OPEN",
+   "mass_t": 0.09,
+   "survives": "loss of data A/B and of the main COMMS.LINK"
+  },
+  {
+   "id": "SEP-08",
+   "name": "Suited emergency egress",
+   "where": [
+    "ring -> crew tube -> vestibule -> trunk segment -> refuge or EVA airlock"
+   ],
+   "what": "through a depressurized segment in EVA or emergency IVA suits, equalizing across each hatch; no second pressurized passage through the rotating region",
+   "geometry": "existing routes; trunk hatches 1.10 m clear",
+   "mass_t": 0.0,
+   "survives": "a breached trunk segment between a habitat and the refuge / airlock",
+   "limit": "ring B's 0.90 m outer hatches pass the UNSUITED envelope but are BLOCKED for the largest EVA_SUITED body (-0.009 m, docs/EVA.md): ring B suited egress needs the smaller emergency IVA suit or a wider ring-B port (owner decision)"
+  }
+ ],
+ "damage_classes": [
+  {
+   "id": "DC-1",
+   "name": "tray-local damage (one stator gap, one tray, local fire)",
+   "structure": "intact",
+   "keeps": "both rings powered (SEP-02/03), refuge, trunk",
+   "hold": "indefinite (repair)"
+  },
+  {
+   "id": "DC-2",
+   "name": "trunk segment breach or fire, no spine cut",
+   "structure": "intact",
+   "keeps": "other three segments (SEP-01), both rings, refuge if not the breached segment",
+   "hold": "indefinite; transit by suited egress (SEP-08)"
+  },
+  {
+   "id": "DC-3",
+   "name": "S-AFT spine cut (on-axis sphere <= 4.5 m, PSA byp4)",
+   "structure": "survivable (PSA: no collapse, safe shutdown, coast)",
+   "keeps": "hub utilities intact (S-AFT carries only the spine shell); power from aft L2 units crosses the cut zone only in the H6a/bus risers at r >= 4.6 (R9 package)",
+   "hold": "coast survival; repair by the crawler and suited crew"
+  },
+  {
+   "id": "DC-4",
+   "name": "S-HUB damage without structural collapse (trays + trunk at one x)",
+   "structure": "intact (damage off-axis or shallow)",
+   "keeps": "rings on local stores (138 kWh, 72 h), refuge on its store, survival comms",
+   "hold": "72 h, then restore a bus or consolidate"
+  },
+  {
+   "id": "DC-5",
+   "name": "S-HUB spine cut",
+   "structure": "CATASTROPHIC (PSA R9: no credible transfer; +108 t at lambda 0.08, lambda 0.52 at +1.9 kt)",
+   "keeps": "separation does not change the structural outcome; local stores give crew time inside intact pressure shells",
+   "hold": "owner residual-risk decision"
+  }
+ ],
+ "remaining_common_modes": [
+  "S-HUB spine cut: structurally catastrophic whatever the utilities do (PSA R9); residual risk for the owner (R9 assessment)",
+  "all generation is aft (L2 units, D7 shutdown store): the forward manifold has no source of its own; the ring and refuge stores are the only power forward of the hubs",
+  "one power coupling per ring: a coupling failure darkens that ring until its local store and a repair",
+  "one crew port per ring (ring A 1.6 m, ring B 0.90 m): no second pressurized passage through the rotating region (owner rule); suited egress only",
+  "the refuge, the forward manifold and ring B coupling sit within 2.5 m of each other (x 79.3-83.0): a local event there takes the refuge, the forward isolation and ring B feed together",
+  "ring heat rejection goes through the hub coolant A/B: without it a ring soaks its heat into its own water shielding (rise below)",
+  "the A26 survival RF terminal is on one exterior mast; the refuge-to-mast cable route is OPEN"
+ ],
+ "hub_eclss": {
+  "question": "does survival depend on the central hub ECLSS?",
+  "answer": "normal operation: yes (rack RL-02 sends ECLSS-A/B air and coolant through the fluid spokes); survival: no, each ring keeps its own air train (ECLSS_A*/B* ring units) on its local store and the caches carry O2/LiOH for 72 h; the refuge has its own rack (SP-48). Beyond 72 h a ring without the hub needs the hub ECLSS, a restored bus or consolidation."
+ },
+ "dry_mass_t": 4.29028,
+ "ledger_row": {
+  "item": "WSI-1.1 utility separation SEP-01..08 (hatches, manifold isolation, shelter and ring stores, caches, survival comms)",
+  "t": 4.29028,
+  "cat": "NEW (WSI)",
+  "owner": "WSI separation"
+ },
+ "rule": "no functional redundancy is claimed from parallel cables or pipes alone (owner brief section 7)"
+}

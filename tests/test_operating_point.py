@@ -3,6 +3,7 @@ from pathlib import Path
 import sys
 import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'src/wayfarer'))
+import architecture
 from spec import load
 import operating_point as op
 
@@ -21,7 +22,7 @@ class OperatingPointTests(unittest.TestCase):
         self.assertLess(e['ideal_rejection_W']-e['peak_absorbed_heat_W'], 0)   # the owner's case E overloads the hot loop
 
     def test_operating_point_closes(self):
-        self.assertEqual(op.check(self.s), [])
+        self.assertEqual(architecture.undeclared(self.s, 'operating_point.check', op.check(self.s)), [])   # WSI-1.0 deviations DEV-01/02 declared
         b = op.burn(self.s)
         self.assertGreaterEqual(b['hot_margin_W'], 0)
         self.assertLessEqual(b['absorbed_fraction'], b['max_absorbed_fraction'])

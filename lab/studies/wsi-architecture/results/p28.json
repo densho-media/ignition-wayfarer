@@ -1,0 +1,227 @@
+{
+ "status": "STUDY / PROTOTYPE (WSI-1.1 release gate, WSI-P28)",
+ "rotors": [
+  {
+   "rotor": 1,
+   "ring": "A",
+   "collar": {
+    "x": [
+     60.45556247723135,
+     62.75556247723135
+    ],
+    "r": [
+     0.975,
+     1.07
+    ],
+    "length_m": 2.3000000000000043,
+    "frame": "stationary (spine)",
+    "sleeves": 12,
+    "sleeve_planes_x": [
+     60.45556247723135,
+     62.75556247723135
+    ],
+    "note": "tray sleeves in the two collar end flanges, at the secondary seal planes"
+   },
+   "rotating": {
+    "end_walls_x": [
+     60.65556247723135,
+     62.55556247723135
+    ],
+    "guards_x": [
+     [
+      60.45556247723135,
+      60.65556247723135
+     ],
+     [
+      62.55556247723135,
+      62.75556247723135
+     ]
+    ],
+    "bore_r": 1.1,
+    "outer_r": 1.975,
+    "chamber_clear_r": 1.925,
+    "frame": "drum 1 (despun, synchronizes with ring A)"
+   },
+   "seals": {
+    "primary_x": [
+     60.65556247723135,
+     62.55556247723135
+    ],
+    "secondary_x": [
+     60.45556247723135,
+     62.75556247723135
+    ],
+    "radius_m": 1.07,
+    "running_gap_m": 0.03,
+    "ok": true
+   },
+   "trays": {
+    "r": [
+     0.985,
+     1.05
+    ],
+    "inside_collar": true,
+    "radial_margin_m": [
+     0.010000000000000009,
+     0.020000000000000018
+    ],
+    "span_covers": true
+   },
+   "port": {
+    "x": [
+     60.755562477231344,
+     62.45556247723135
+    ],
+    "az": 90.0,
+    "clear_radius_m": 0.8,
+    "outer_radius_m": 0.8500000000000001,
+    "inside_primary_planes": true,
+    "axial_margin_m": 0.09999999999999432,
+    "collar_opening": "the collar has the port opening; the detoured trays bridge it outside the suited passage",
+    "detour": "PORT-A",
+    "tray_edges": [
+     {
+      "tray": "T077",
+      "az": 56.0,
+      "edge_from_port_axis_m": 0.5071525486442843,
+      "clear_of_suited_m": 0.1571525486442843
+     },
+     {
+      "tray": "T103",
+      "az": 124.0,
+      "edge_from_port_axis_m": 0.5071525486442843,
+      "clear_of_suited_m": 0.1571525486442843
+     }
+    ]
+   },
+   "crew": {
+    "collar_top_r": 1.07,
+    "suited_walk_inner_r": 1.1,
+    "clearance_m": 0.030000000000000027,
+    "chamber_clear_r": 1.925,
+    "depth_above_collar_m": 0.855,
+    "suited_diameter_m": 0.7,
+    "fits": true
+   },
+   "thermal": {
+    "axial_travel_mm": 2.7508000000000052,
+    "note": "the collar is on the spine, so collar and trays move together; the drum seals take the drum-to-spine travel"
+   }
+  },
+  {
+   "rotor": 2,
+   "ring": "B",
+   "collar": {
+    "x": [
+     67.15556247723134,
+     68.75556247723135
+    ],
+    "r": [
+     0.975,
+     1.07
+    ],
+    "length_m": 1.6000000000000085,
+    "frame": "stationary (spine)",
+    "sleeves": 12,
+    "sleeve_planes_x": [
+     67.15556247723134,
+     68.75556247723135
+    ],
+    "note": "tray sleeves in the two collar end flanges, at the secondary seal planes"
+   },
+   "rotating": {
+    "end_walls_x": [
+     67.35556247723135,
+     68.55556247723135
+    ],
+    "guards_x": [
+     [
+      67.15556247723134,
+      67.35556247723135
+     ],
+     [
+      68.55556247723135,
+      68.75556247723135
+     ]
+    ],
+    "bore_r": 1.1,
+    "outer_r": 1.975,
+    "chamber_clear_r": 1.925,
+    "frame": "drum 2 (despun, synchronizes with ring B)"
+   },
+   "seals": {
+    "primary_x": [
+     67.35556247723135,
+     68.55556247723135
+    ],
+    "secondary_x": [
+     67.15556247723134,
+     68.75556247723135
+    ],
+    "radius_m": 1.07,
+    "running_gap_m": 0.03,
+    "ok": true
+   },
+   "trays": {
+    "r": [
+     0.985,
+     1.05
+    ],
+    "inside_collar": true,
+    "radial_margin_m": [
+     0.010000000000000009,
+     0.020000000000000018
+    ],
+    "span_covers": true
+   },
+   "port": {
+    "x": [
+     67.45556247723135,
+     68.45556247723135
+    ],
+    "az": 210.0,
+    "clear_radius_m": 0.45,
+    "outer_radius_m": 0.5,
+    "inside_primary_planes": true,
+    "axial_margin_m": 0.09999999999999432,
+    "collar_opening": "the collar has the port opening; the detoured trays bridge it outside the suited passage",
+    "detour": "PORT-B",
+    "tray_edges": [
+     {
+      "tray": "T197",
+      "az": 176.0,
+      "edge_from_port_axis_m": 0.5071525486442843,
+      "clear_of_suited_m": 0.1571525486442843
+     },
+     {
+      "tray": "T223",
+      "az": 244.0,
+      "edge_from_port_axis_m": 0.5071525486442843,
+      "clear_of_suited_m": 0.1571525486442843
+     }
+    ]
+   },
+   "crew": {
+    "collar_top_r": 1.07,
+    "suited_walk_inner_r": 1.1,
+    "clearance_m": 0.030000000000000027,
+    "chamber_clear_r": 1.925,
+    "depth_above_collar_m": 0.855,
+    "suited_diameter_m": 0.7,
+    "fits": true
+   },
+   "thermal": {
+    "axial_travel_mm": 1.9136000000000104,
+    "note": "the collar is on the spine, so collar and trays move together; the drum seals take the drum-to-spine travel"
+   }
+  }
+ ],
+ "accommodated": true,
+ "drawn": false,
+ "limitation": "The collar is checked dimensionally against the production vestibules, trays and ports, but it is not drawn: drawing it splits the rotating vestibule's inner wall at r 1.07, which moves the spine-port faces, the human-entry chamber depth, the rotation screens and the drum seal stack of the human-entry pack. That is vestibule detail work, recorded as a development limitation; clash CL-12 marks where the collar goes.",
+ "open": [
+  "collar structure and its attachment to the spine frames",
+  "sleeve pressure qualification",
+  "rotary seal design at r 1.07 (OD-002/MEC-015)"
+ ]
+}

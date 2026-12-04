@@ -50,9 +50,9 @@
     ],
     "least_clearance_m": {
      "head": 0.148,
-     "torso": 0.111,
+     "torso": 0.106,
      "arms": 0.001,
-     "hands": 0.0,
+     "hands": 0.001,
      "legs": 0.111,
      "feet": 0.038
     },
@@ -188,7 +188,7 @@
     },
     "surfaces": {
      "hands": "Sector_Ladder_Stile_1",
-     "arms": "Sector_Ladder_Stile_1",
+     "arms": "Sector_Ladder_Stile_2",
      "feet": "Interior_Deck"
     },
     "contacts": [
@@ -252,20 +252,21 @@
    "trunk_ladder_thrust": {
     "gravity": "aft-down (thrust, rings locked)",
     "intersection_depth_m": {
-     "hands": 0.018,
      "arms": 0.038,
+     "hands": 0.026,
      "torso": 0.045,
      "legs": 0.037,
      "head": 0.034
     },
     "surfaces": {
-     "hands": "Crew_Trunk_Ladder_Stile_1",
      "arms": "Crew_Trunk_Ladder_Stile_2",
+     "hands": "Crew_Trunk",
      "torso": "Crew_Trunk_Ladder_Stile_2",
      "legs": "Crew_Trunk_Ladder_Rungs",
      "head": "Crew_Trunk_Arrest_Rail"
     },
     "contacts": [
+     "Arch_tie_15",
      "Crew_Trunk",
      "Crew_Trunk_Ladder_Stile_1",
      "Crew_Trunk_Ladder_Stile_2"
@@ -274,7 +275,7 @@
      "head": 0.0,
      "torso": 0.0,
      "arms": 0.0,
-     "hands": 0.001,
+     "hands": 0.0,
      "legs": 0.0,
      "feet": 0.009
     },
@@ -298,16 +299,16 @@
       "head": 0.034
      }
     },
-    "standoff_to_clear_m": 0.15,
+    "standoff_to_clear_m": 0.18,
     "knee_drop_m": 0.0,
-    "stance": "climber: ball of the foot on the rung, hips 0.15 m off the ladder",
+    "stance": "climber: ball of the foot on the rung, hips 0.18 m off the ladder",
     "at_standoff": {
      "least_clearance_m": {
-      "head": 0.0,
-      "torso": 0.022,
+      "head": 0.03,
+      "torso": 0.003,
       "arms": 0.0,
       "hands": 0.0,
-      "legs": 0.063,
+      "legs": 0.081,
       "feet": 0.003
      },
      "hand_to_grip_m": {
@@ -316,13 +317,14 @@
      },
      "reach_short_m": {},
      "contacts": [
+      "Arch_tie_15",
       "Crew_Trunk",
       "Crew_Trunk_Ladder_Stile_1",
       "Crew_Trunk_Ladder_Stile_2"
      ],
      "ball_of_foot_to_mannequin_footing_m": {
-      "right": 0.094,
-      "left": 0.094
+      "right": 0.091,
+      "left": 0.091
      }
     }
    },
@@ -334,8 +336,8 @@
      "feet": 0.021
     },
     "surfaces": {
-     "hands": "Crew_Tube_1_1_Floor_Ladder_2_Stile_1",
-     "arms": "Crew_Tube_1_1_Floor_Ladder_2_Stile_2",
+     "hands": "Crew_Tube_1_1_Floor_Ladder_2_Stile_2",
+     "arms": "Crew_Tube_1_1_Floor_Ladder_2_Stile_1",
      "feet": "Crew_Tube_1_1_Floor_Ladder_2_Rungs"
     },
     "contacts": [
@@ -463,7 +465,8 @@
      "head": 0.442,
      "arms": 0.012,
      "hands": 0.0,
-     "legs": 0.272
+     "legs": 0.272,
+     "feet": 0.248
     },
     "hand_to_grip_m": {
      "hand_right": 0.0,
@@ -745,20 +748,21 @@
    "trunk_ladder_thrust": {
     "gravity": "aft-down (thrust, rings locked)",
     "intersection_depth_m": {
+     "arms": 0.029,
      "hands": 0.017,
-     "arms": 0.017,
      "head": 0.032,
      "torso": 0.024,
      "legs": 0.038
     },
     "surfaces": {
+     "arms": "Arch_tie_15",
      "hands": "Crew_Trunk_Ladder_Stile_2",
-     "arms": "Crew_Trunk_Ladder_Stile_2",
      "head": "Crew_Trunk_Arrest_Rail",
      "torso": "Crew_Trunk_Ladder_Rungs",
      "legs": "Crew_Trunk_Ladder_Rungs"
     },
     "contacts": [
+     "Arch_tie_15",
      "Crew_Trunk",
      "Crew_Trunk_Ladder_Stile_1",
      "Crew_Trunk_Ladder_Stile_2"
@@ -808,6 +812,7 @@
      },
      "reach_short_m": {},
      "contacts": [
+      "Arch_tie_15",
       "Crew_Trunk",
       "Crew_Trunk_Ladder_Stile_1",
       "Crew_Trunk_Ladder_Stile_2"
@@ -827,7 +832,7 @@
     },
     "surfaces": {
      "hands": "Crew_Tube_1_1_Floor_Ladder_2_Stile_2",
-     "arms": "Crew_Tube_1_1_Floor_Ladder_2_Stile_1",
+     "arms": "Crew_Tube_1_1_Floor_Ladder_2_Stile_2",
      "feet": "Crew_Tube_1_1_Floor_Ladder_2_Rungs"
     },
     "contacts": [
@@ -839,7 +844,7 @@
      "head": 0.285,
      "torso": 0.022,
      "arms": 0.001,
-     "hands": 0.001,
+     "hands": 0.002,
      "legs": 0.016,
      "feet": 0.001
     },
@@ -952,7 +957,7 @@
      "arms": 0.012,
      "hands": 0.0,
      "legs": 0.28,
-     "feet": 0.483
+     "feet": 0.373
     },
     "hand_to_grip_m": {
      "hand_right": 0.056,
@@ -1037,7 +1042,7 @@
     ],
     "least_clearance_m": {
      "head": 0.134,
-     "torso": 0.114,
+     "torso": 0.108,
      "arms": 0.002,
      "hands": 0.0,
      "legs": 0.107,
@@ -1173,7 +1178,7 @@
      "arms": 0.013
     },
     "surfaces": {
-     "hands": "Sector_Ladder_Stile_1",
+     "hands": "Sector_Ladder_Stile_2",
      "arms": "Sector_Ladder_Stile_1"
     },
     "contacts": [
@@ -1236,20 +1241,21 @@
    "trunk_ladder_thrust": {
     "gravity": "aft-down (thrust, rings locked)",
     "intersection_depth_m": {
-     "hands": 0.015,
      "arms": 0.054,
+     "hands": 0.026,
      "torso": 0.063,
      "legs": 0.042,
      "head": 0.028
     },
     "surfaces": {
-     "hands": "Crew_Trunk",
      "arms": "Crew_Trunk_Ladder_Stile_1",
+     "hands": "Crew_Trunk",
      "torso": "Crew_Trunk_Ladder_Stile_1",
      "legs": "Crew_Trunk_Ladder_Rungs",
      "head": "Crew_Trunk_Arrest_Rail"
     },
     "contacts": [
+     "Arch_tie_15",
      "Crew_Trunk",
      "Crew_Trunk_Ladder_Stile_1",
      "Crew_Trunk_Ladder_Stile_2"
@@ -1282,17 +1288,17 @@
       "head": 0.028
      }
     },
-    "standoff_to_clear_m": 0.17,
+    "standoff_to_clear_m": 0.19,
     "knee_drop_m": 0.0,
-    "stance": "climber: ball of the foot on the rung, hips 0.17 m off the ladder",
+    "stance": "climber: ball of the foot on the rung, hips 0.19 m off the ladder",
     "at_standoff": {
      "least_clearance_m": {
-      "head": 0.006,
-      "torso": 0.04,
+      "head": 0.025,
+      "torso": 0.008,
       "arms": 0.0,
       "hands": 0.0,
-      "legs": 0.077,
-      "feet": 0.003
+      "legs": 0.089,
+      "feet": 0.002
      },
      "hand_to_grip_m": {
       "hand_right": 0.0,
@@ -1300,13 +1306,14 @@
      },
      "reach_short_m": {},
      "contacts": [
+      "Arch_tie_15",
       "Crew_Trunk",
       "Crew_Trunk_Ladder_Stile_1",
       "Crew_Trunk_Ladder_Stile_2"
      ],
      "ball_of_foot_to_mannequin_footing_m": {
-      "right": 0.093,
-      "left": 0.093
+      "right": 0.091,
+      "left": 0.091
      }
     }
    },
@@ -1318,8 +1325,8 @@
      "feet": 0.025
     },
     "surfaces": {
-     "arms": "Crew_Tube_1_1_Floor_Ladder_2_Stile_2",
-     "hands": "Crew_Tube_1_1_Floor_Ladder_2_Stile_1",
+     "arms": "Crew_Tube_1_1_Floor_Ladder_2_Stile_1",
+     "hands": "Crew_Tube_1_1_Floor_Ladder_2_Stile_2",
      "feet": "Crew_Tube_1_1_Floor_Ladder_2_Rungs"
     },
     "contacts": [
@@ -1453,7 +1460,8 @@
      "head": 0.43,
      "arms": 0.009,
      "hands": 0.0,
-     "legs": 0.272
+     "legs": 0.272,
+     "feet": 0.248
     },
     "hand_to_grip_m": {
      "hand_right": 0.0,
@@ -1671,8 +1679,8 @@
      "feet": 0.007
     },
     "surfaces": {
-     "hands": "Sector_Ladder_Stile_1",
-     "arms": "Sector_Ladder_Stile_1",
+     "hands": "Sector_Ladder_Stile_2",
+     "arms": "Sector_Ladder_Stile_2",
      "feet": "Interior_Deck"
     },
     "contacts": [
@@ -1736,20 +1744,21 @@
    "trunk_ladder_thrust": {
     "gravity": "aft-down (thrust, rings locked)",
     "intersection_depth_m": {
-     "hands": 0.018,
-     "arms": 0.032,
+     "arms": 0.035,
+     "hands": 0.026,
      "torso": 0.05,
      "head": 0.034,
      "legs": 0.037
     },
     "surfaces": {
-     "hands": "Crew_Trunk_Ladder_Stile_2",
-     "arms": "Crew_Trunk_Ladder_Stile_2",
+     "arms": "Arch_tie_15",
+     "hands": "Crew_Trunk",
      "torso": "Crew_Trunk_Ladder_Stile_1",
      "head": "Crew_Trunk_Arrest_Rail",
      "legs": "Crew_Trunk_Ladder_Rungs"
     },
     "contacts": [
+     "Arch_tie_15",
      "Crew_Trunk",
      "Crew_Trunk_Ladder_Stile_1",
      "Crew_Trunk_Ladder_Stile_2"
@@ -1758,7 +1767,7 @@
      "head": 0.0,
      "torso": 0.002,
      "arms": 0.0,
-     "hands": 0.001,
+     "hands": 0.0,
      "legs": 0.002,
      "feet": 0.007
     },
@@ -1776,7 +1785,7 @@
     "stance_of_the_mannequin": {
      "verdict": "CLASH",
      "clashes": {
-      "arms": 0.032,
+      "arms": 0.035,
       "torso": 0.05,
       "head": 0.034,
       "legs": 0.037
@@ -1800,6 +1809,7 @@
      },
      "reach_short_m": {},
      "contacts": [
+      "Arch_tie_15",
       "Crew_Trunk",
       "Crew_Trunk_Ladder_Stile_1",
       "Crew_Trunk_Ladder_Stile_2"
@@ -1819,7 +1829,7 @@
     },
     "surfaces": {
      "hands": "Crew_Tube_1_1_Floor_Ladder_2_Stile_2",
-     "arms": "Crew_Tube_1_1_Floor_Ladder_2_Stile_2",
+     "arms": "Crew_Tube_1_1_Floor_Ladder_2_Stile_1",
      "feet": "Crew_Tube_1_1_Floor_Ladder_2_Rungs"
     },
     "contacts": [
@@ -1946,7 +1956,8 @@
      "head": 0.443,
      "arms": 0.012,
      "hands": 0.0,
-     "legs": 0.282
+     "legs": 0.282,
+     "feet": 0.312
     },
     "hand_to_grip_m": {
      "hand_right": 0.0,

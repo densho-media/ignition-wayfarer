@@ -47,6 +47,16 @@ def build_component(kind, c, s):
 
 
 def build_subsystem(kind, c, s, asset_dir):
+    r=_build_subsystem(kind,c,s,asset_dir)
+    # WSI-1.0 (owner brief 2026-12-02): the ISSA engineering assemblies each subsystem owns, at their ISSA maturity.
+    import architecture
+    if architecture.enabled(s):
+        import architecture_parts
+        architecture_parts.machinery(c,s,kind)
+    return r
+
+
+def _build_subsystem(kind, c, s, asset_dir):
     p=s['prototype']; length=s['ship']['length']['value']; radius=s['ship']['body_diameter']['value']/2
     x=lambda key:layout.at(s,p[key])
     structure=material('Structure',(.30,.40,.48))

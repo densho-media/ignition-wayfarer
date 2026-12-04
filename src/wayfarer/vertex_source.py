@@ -417,7 +417,7 @@ def interface(s, C, G):
 def power_points(s):
     """Per-engine fusion power: the 1.5 demonstrator (vm.plasma yield x rate) and the mission operating point at the canon directed
     efficiency (peak jet power / 4 / 0.8)."""
-    b = op.burn(s); q = s['physics']['operating_point']
+    b = op.burn(s, research=True); q = s['physics']['operating_point']
     return dict(demonstrator=vf.r15()['sources']['cases']['LOW']['power_W']['fusion'], mission=b['peak_jet_power_W']/4/q['directed_efficiency'])
 
 
@@ -446,7 +446,7 @@ def budget(s, row, U, Pf, k, shield=False, leak=None):
     dep_ph = rad['brackets']['low']['hot_W']+rad['brackets']['low']['cold_W']+rad['brackets']['low']['warm_W']
     dest = dict(jet_W=jet, leak_W=leak_W, losses_W=loss, radiation_W=ph+nn+g, deposited_radiation_low_W=dep_ph)
     err = Pf-(jet+leak_W+loss+ph+nn+g)                                       # the auxiliary power recirculates: drawn = aux + losses
-    mom = dict(jet_thrust_N=2*jet/op.burn(s)['exhaust_velocity_m_s'], photon_recoil_N_max=ph/2.998e8)
+    mom = dict(jet_thrust_N=2*jet/op.burn(s, research=True)['exhaust_velocity_m_s'], photon_recoil_N_max=ph/2.998e8)
     return dict(Pf_W=Pf, aux_W=aux, destinations=dest, brackets=out, energy_error=err/Pf, momentum=mom, shield=shield)
 
 
@@ -462,7 +462,7 @@ def allocation(s):
 def combined(s, C):
     """7.1-7.2 per case and bracket at both power points: the budget, its ratio to the drive allocation and SR-1 recomputed: the photon share
     that would fit once this case's neutrons, leakage and losses are paid; FAIL when they alone exceed the allocation."""
-    A = allocation(s); pw = power_points(s); jet = op.burn(s)['peak_jet_power_W']/4; rows = []
+    A = allocation(s); pw = power_points(s); jet = op.burn(s, research=True)['peak_jet_power_W']/4; rows = []
     for cid, cs in C.items():
         for bn, bk in cs['brackets'].items():
             r = bk['best']
@@ -552,8 +552,8 @@ def feasibility(s, C, G, I, tr=1.0):
 def neutrons(s, C):
     """Separate gate: per case at the mission point, neutron rate, nearest REBCO fluence over the four burns, the attenuation and wrap-shield
     thickness, mass and heat that a credible lifetime needs, the capture gammas, and the D-D suppression that alone would do it."""
-    a = va.config(s); c = config(s); st = ve.stations(s); cs = vs.coils(s); b = op.burn(s); t_life = b['duration_s']*s['physics']['operating_point']['mission_burns']
-    jet = b['peak_jet_power_W']/4; margin = s['physics']['departure_mass']['upper_kg']-op.mission(s)['departure_mass_kg']
+    a = va.config(s); c = config(s); st = ve.stations(s); cs = vs.coils(s); b = op.burn(s, research=True); t_life = b['duration_s']*s['physics']['operating_point']['mission_burns']
+    jet = b['peak_jet_power_W']/4; margin = s['physics']['departure_mass']['upper_kg']-op.research_mission(s)['departure_mass_kg']
     kn = cost(s, c['neutron_shield_K']); A = allocation(s); rows = []
     for cid, csr in C.items():
         r = csr['brackets']['nominal']['best']
@@ -589,9 +589,9 @@ def neutrons(s, C):
 def mission(s, C, CB):
     """9: per promising case (nominal), at the mission's peak thrust (no pass by less thrust): fusion power, auxiliary and recirculating
     power, power-conditioning mass, fuel, and the added radiator that closing by area alone would need."""
-    c = config(s); b = op.burn(s); q = s['physics']['operating_point']; jet = b['peak_jet_power_W']; A = allocation(s)
+    c = config(s); b = op.burn(s, research=True); q = s['physics']['operating_point']; jet = b['peak_jet_power_W']; A = allocation(s)
     per_m2 = A['installed_W']/s['radiators']['effective_area']['value'] if 'effective_area' in s['radiators'] else None
-    margin = s['physics']['departure_mass']['upper_kg']-op.mission(s)['departure_mass_kg']; rows = []
+    margin = s['physics']['departure_mass']['upper_kg']-op.research_mission(s)['departure_mass_kg']; rows = []
     comb = {(r['case'], r['bracket'], r['point'], r.get('shield')): r for r in CB['rows']}
     for cid, csr in C.items():
         r = csr['brackets']['nominal']['best']

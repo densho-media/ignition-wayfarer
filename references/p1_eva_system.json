@@ -181,7 +181,7 @@
     "vs_suit": {},
     "vs_drone": {},
     "to_release_mm": 49.3,
-    "grip_gap_mm": 71.6
+    "grip_gap_mm": 71.7
    }
   },
   "reach": {
@@ -1052,7 +1052,7 @@
     "vs_suit": {},
     "vs_drone": {},
     "to_release_mm": 49.3,
-    "grip_gap_mm": 71.6
+    "grip_gap_mm": 71.7
    },
    "reach": {
     "deployed": false,
@@ -3728,7 +3728,7 @@
     "walk": [
      false,
      619.4,
-     71.6,
+     71.7,
      0,
      0,
      49.3

@@ -47,11 +47,13 @@ class GeometryTests(unittest.TestCase):
         # AFT-009: the cells are the gross rectangle less nine 0.125 m joints across the 30.5 m blade; their net of the 3 m root band is
         # the owner's as-built net area at the working seam (07!D59:D63, Q52 option D).
         b=tg.root_band(self.s);area=self.s['radiators']['physical_area']['value'];cells=area-9*.125*30.5
-        self.assertAlmostEqual(tg.emitting_planform(self.s),cells,delta=1e-9)
-        self.assertAlmostEqual(b['planform_m2']+b['hot_face_planform_m2'],cells,delta=1e-9)
-        self.assertAlmostEqual(cells*(30.5-3.0)/30.5,4978.1699681238615,delta=1e-6)
+        self.assertAlmostEqual(cells*(30.5-3.0)/30.5,4978.1699681238615,delta=1e-6)          # the canon blade
+        # WSI-1.0: the built HOT sheet is the canon blade less L2 and its joint (9.8794 m x 30.5 m); same nine seams and root band
+        hot=tg.hot_area(self.s)-9*.125*30.5
+        self.assertAlmostEqual(tg.emitting_planform(self.s),hot,delta=1e-9)
+        self.assertAlmostEqual(b['planform_m2']+b['hot_face_planform_m2'],hot,delta=1e-9)
         self.assertAlmostEqual(b['width_m'],3.8125,delta=1e-12)
-        self.assertAlmostEqual(b['planform_m2'],cells/8,delta=1e-9)
+        self.assertAlmostEqual(b['planform_m2'],hot/8,delta=1e-9)
         self.assertEqual(b['cells_per_blade'],20)
         # Independent: one row of 8 equal rows of a 30.5 m wide blade.
         self.assertAlmostEqual(b['width_m']*8,30.5,delta=1e-12)

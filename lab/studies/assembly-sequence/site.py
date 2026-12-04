@@ -37,7 +37,8 @@ def story():
         steps.append(rec)
     return {'contract': 'WF_ASSEMBLY_SEQUENCE', 'version': 1, 'status': 'PROTOTYPE',
             'phases': seq['phase'], 'steps': steps,
-            'ledger': {k[:-3] + '_t': round(led[k] / 1e3, 1) for k in ('dry_kg', 'propellant_kg', 'total_kg', 'departure_kg', 'circulation_kg')}}
+            'ledger': dict({k[:-3] + '_t': round(led[k] / 1e3, 1) for k in ('dry_kg', 'propellant_kg', 'total_kg', 'departure_kg', 'circulation_kg')},
+                           architecture=led['architecture'])}
 
 
 if __name__ == '__main__':

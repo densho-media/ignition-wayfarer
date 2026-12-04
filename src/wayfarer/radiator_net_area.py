@@ -14,11 +14,13 @@ def net_area(length, width, joints, joint_w, band):
     return (length-joints*joint_w)*(width-band)
 
 
-def as_built(s):
+def as_built(s, hot=False):
     """Net one-face hot area per blade of the built blade, ordered [narrow, working, wide] seam, and the shortfall from the nominal
-    target (07!D61:D63)."""
+    target (07!D61:D63). Canon (default): the canon blade (physical_area). hot=True: the WSI-1.0 HOT sheet, the canon blade less the
+    forward sections converted from it (thermal_geometry.hot_area); the stored canon records keep the canon blade."""
     r = s['radiators']
-    b = thermal_geometry.blade(r['physical_area']['value'], r['root_radius']['value'], r['outer_radius']['value'])
+    area = thermal_geometry.hot_area(s) if hot else r['physical_area']['value']
+    b = thermal_geometry.blade(area, r['root_radius']['value'], r['outer_radius']['value'])
     joints, band, bj = r['geometry']['major_bays']-1, r['root_band']['width_m'], r['bay_joints']
     widths = [bj['width_low_m'], bj['width_working_m'], bj['width_high_m']]
     net = [net_area(b['length_m'], b['width_m'], joints, w, band) for w in widths]

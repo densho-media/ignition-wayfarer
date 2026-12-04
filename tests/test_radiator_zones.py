@@ -52,5 +52,39 @@ class RadiatorZones(unittest.TestCase):
         self.assertTrue(any('overlap' in e for e in rz.check(s)))
 
 
+class RadiatorPlanes(unittest.TestCase):
+    """One physical component, one angular reference: every radiator plate sits on one of exactly radiators.count planes at
+    radiator_phase_deg + 360 k / count (the blades, the zone sections and the bulkhead trusses share it)."""
+
+    def planes(self, s):
+        n = s['radiators']['count']; ph = s['prototype']['radiator_phase_deg']
+        return n, [math.radians(ph+360.0*k/n) for k in range(n)]
+
+    def test_plates_on_the_blade_planes(self):
+        n, planes = self.planes(S)
+        self.assertEqual(n, 3)
+        plates = rz.plates(S)
+        self.assertEqual(len(plates), n*len(S['radiators']['zones']['sections']))
+        for sec in {p['section'] for p in plates}:
+            az = sorted(p['azimuth'] for p in plates if p['section'] == sec)
+            self.assertEqual(len(az), n)
+            for a, b in zip(az, sorted(planes)):
+                self.assertAlmostEqual(a, b, places=12)
+        for tr in rz.trusses(S):
+            self.assertTrue(any(abs((tr['azimuth']-a+math.pi) % (2*math.pi)-math.pi) < 1e-9 for a in planes), tr)
+
+    def test_added_section_places_contiguously(self):
+        # an extra section next to the bulkhead (the WSI-1.0 L2 case): sections never overlap, every joint is joint_m, the aft-most
+        # section starts one clearance ahead of the last bulkhead layer, and the district front moves by the added length
+        s = copy.deepcopy(S); z = s['radiators']['zones']
+        z['sections'] = z['sections']+[dict(id='L3', T_K=1200.0, load_W=1.0, length_m=9.38, net_factor=1.0, circuit='test')]
+        secs = rz.placed(s); last = rz.layers(s)[-1]
+        self.assertEqual([x['id'] for x in secs], ['LOW', 'WARM', 'L2', 'L3'])
+        self.assertAlmostEqual(secs[-1]['x0'], last['x_inner']+z['bulkhead']['clearance_m'], places=9)
+        for fwd, aft in zip(secs, secs[1:]):
+            self.assertAlmostEqual(fwd['x0']-aft['x1'], z['joint_m'], places=9)
+        self.assertAlmostEqual(rz.total_length_m(s)-rz.total_length_m(S), 9.38+z['joint_m'], places=9)
+
+
 if __name__ == '__main__':
     unittest.main()

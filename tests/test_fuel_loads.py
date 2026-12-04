@@ -3,6 +3,7 @@ from pathlib import Path
 import sys
 import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'src/wayfarer'))
+import architecture
 from spec import load
 import fuel_loads
 import fuel_storage
@@ -13,8 +14,8 @@ class FuelLoadTests(unittest.TestCase):
         self.s = load()[0]
 
     def test_loads_close(self):
-        self.assertEqual(fuel_loads.check(self.s), [])
-        self.assertEqual(fuel_storage.check(self.s), [])
+        self.assertEqual(architecture.undeclared(self.s, 'fuel_loads.check', fuel_loads.check(self.s)), [])   # WSI-1.0 deviations DEV-03..05 declared
+        self.assertEqual(architecture.undeclared(self.s, 'fuel_storage.check', fuel_storage.check(self.s)), [])   # DEV-09
 
     def test_skirt_carries_the_design_load(self):
         # the skirt struts' axial components return each vessel's 1.5 g load

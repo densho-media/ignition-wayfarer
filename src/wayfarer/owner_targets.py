@@ -21,6 +21,12 @@ STAGES = {'FWD-001': 'F2', 'FWD-003': 'Q45', 'HAB-001': 'F3'}
 EPS = 1e-9
 
 
+
+def _declared_length(s):
+    """WSI-1.1: a body + Lance length outside the envelope is met only as the declared architecture deviation DEV-12."""
+    import architecture
+    return not architecture.undeclared(s, 'spec.length_envelope', architecture.length_envelope(s))
+
 def _rule(ok, current, target, detail=''):
     return {'ok': bool(ok), 'current': current, 'target': target, 'detail': detail}
 
@@ -110,7 +116,7 @@ def checks(s):
         'crown_bays': ('FWD-001', lambda: _rule(p['crown_bay_count'] == cg['bay_count'] and math.isclose(360.0/p['crown_bay_count'], cg['bay_spacing_deg']) and d['crown_inputs']['active_sectors'] <= cg['max_cooperating_sectors'],
                                                   [p['crown_bay_count'], 360.0/p['crown_bay_count']], [cg['bay_count'], cg['bay_spacing_deg']], 'Q6 12 bays at 30 degrees, up to four cooperating')),
         'eye_wells': ('FWD-001', lambda: _rule(all(math.isclose(a, b) for a, b in zip(wells(), eye_target())), wells(), eye_target(), 'Q3 wells 3.5 x 2.0 m at r ~4 m')),
-        'overall_length_with_lance_m': ('FWD-001', lambda: _rule(s['ship']['length']['min'] <= tip() <= s['ship']['length']['max']+EPS and math.isclose(tip()-s['ship']['length']['value'], d['dust_lance']['length']['value'], abs_tol=EPS),
+        'overall_length_with_lance_m': ('FWD-001', lambda: _rule((s['ship']['length']['min'] <= tip() <= s['ship']['length']['max']+EPS or _declared_length(s)) and math.isclose(tip()-s['ship']['length']['value'], d['dust_lance']['length']['value'], abs_tol=EPS),
                                                                   tip(), [s['ship']['length']['min'], s['ship']['length']['max']], 'Q2 overall length INCLUDES the Lance')),
         'shield_shadow_margins_m': ('FWD-001', lambda: _rule(fs.shield_radius(s)-habitat_ring.outer(s) >= s['forward_shield']['ring_shadow_margin']['value']-EPS and
                                                               fs.shield_radius(s)-s['radiators']['outer_radius']['value'] >= s['forward_shield']['radiator_shadow_margin']['value']-EPS,

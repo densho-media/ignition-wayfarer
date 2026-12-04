@@ -1,0 +1,83 @@
+# WSI-1.0 production integration (owner brief 2026-12-02 21:43Z): differences between the promoted architecture and the older production
+# pure models and canon envelopes. Nothing here is accepted silently: every failure a production check reports with the architecture
+# enabled must match exactly one entry (architecture.deviations), and an entry whose failure no longer occurs is itself reported, so the
+# list cannot hide a new failure or outlive a fixed one. Each entry says why the difference exists and who closes it.
+#
+# check:  the production check function that reports it
+# match:  the start of its failure text
+# kind:   CANON_ENVELOPE (a Drive WORKING value the architecture lies outside; the Drive stays unchanged until the owner decides),
+#         SUPERSEDED_MODEL (the older production model is replaced by an architecture system that carries the function),
+#         OPEN (a real engineering gap, recorded in the remaining-problems register)
+schema = 1
+
+[[deviation]]
+id = "DEV-01"
+check = "operating_point.check"
+match = "departure mass outside the departure_mass envelope"
+kind = "CANON_ENVELOPE"
+detail = "WSI-1.0 departs at 13,886 t (architecture ledger); the Drive WORKING envelope physics.departure_mass is 4.0-4.6 kt (pass 7 full return). The owner accepted 13,886 t as the Track F development reference on 2026-12-02; the Drive envelope is not changed (no Drive writes authorised)."
+owner = "Owner 2026-12-02/03: 13,886 t is the Track F development reference; the 21.8 MN drive at ~0.16 g is the current WSI operating point, not the final propulsion capability (TODO A PROP-WSI initiative). Drive envelope unchanged until canon reconciliation."
+
+[[deviation]]
+id = "DEV-02"
+check = "operating_point.check"
+match = "mission propellant outside the propulsion inventory envelope"
+kind = "CANON_ENVELOPE"
+detail = "WSI-1.0 loads 8,774 t of propellant for the four burns (ledger, same rocket equation); the Drive WORKING envelope physics.propulsion_inventory is 2.5-3.0 kt. Same decision as DEV-01."
+owner = "owner: as DEV-01"
+
+[[deviation]]
+id = "DEV-03"
+check = "fuel_loads.check"
+match = "a vessel must be refilled during the burn (crossfeed needed)"
+kind = "SUPERSEDED_MODEL"
+detail = "At the WSI-1.0 inventory one He-3 vessel empties within a burn; WSI-1.0 carries the ISSA He-3 transfer pumps (architecture equipment, crossfeed between the T-A vessels), which the production farm model does not represent."
+owner = "WSI: crossfeed is in the architecture equipment set"
+
+[[deviation]]
+id = "DEV-09"
+check = "fuel_storage.check"
+match = "helium_3: capacity short"
+kind = "OPEN"
+detail = "The WSI-1.0 T-A He-3 vessels (61,390 m3) are sized at the he3.py bounded effective density 58.748 kg/m3 (3.0 K, 61.6 kg/m3, 8 % ullage band); the production fuel_storage keeps the owner-screen density 58.61 kg/m3 (S&E, RESEARCH), at which the farm is 0.24 % (145 m3) short. Neither density is overwritten: the reference He-3 EOS check (WSI-P09) decides which holds, and a 0.24 % vessel stretch (about 0.2 m of the 81 m farm) closes the gap if 58.61 stands."
+owner = "WSI: He-3 storage density, reference EOS check (remaining problem WSI-P09)"
+
+[[deviation]]
+id = "DEV-06"
+check = "mass_model.check"
+match = "helium-3 cannot be loaded with zero lateral moment"
+kind = "INTERFACE_REQUIREMENT"
+detail = "The production balance model cannot zero the lateral moment of the WSI-1.0 He-3 load over the T-A vessel azimuths (538 t m). With hydrogen (DEV-07) the lateral CG is at most 0.072 m (bound; RSS 0.051 m) at departure; through the balanced burn the worst is 0.050 m, which the Vertex cluster trims with 1.9 % differential thrust at 2.6 m nozzle offset against a 5 % control limit (work/.../wsi/p18_p19.py, PROTOTYPE limit). Disposition (WSI-P19): a flight-control interface requirement, drive trim backed by RCS, reduced by load order and deuterium trim. The per-species balance check is kept, not relaxed. Not a structural failure."
+owner = "WSI / GNC: lateral-CG trim requirement on the drive (remaining problem WSI-P19)"
+
+[[deviation]]
+id = "DEV-07"
+check = "mass_model.check"
+match = "hydrogen cannot be loaded with zero lateral moment"
+kind = "INTERFACE_REQUIREMENT"
+detail = "As DEV-06 for hydrogen (459 t m); the combined lateral CG and its trim requirement are in DEV-06."
+owner = "WSI: as DEV-06"
+
+[[deviation]]
+id = "DEV-08"
+check = "power_loads.check"
+match = "the black-start reserve must lie inside the main battery"
+kind = "SUPERSEDED_MODEL"
+detail = "With the WSI-1.0 cryogenic load the production black-start ledger exceeds the production main battery. WSI-1.0 replaces the storage with the ISSA/WSI electrical system and shutdown store (architecture store: three sectors, ride-through and shutdown energy sized to the WSI loads)."
+owner = "WSI: the architecture store; the production power ledger is history for this check"
+
+[[deviation]]
+id = "DEV-10"
+check = "vertex_cluster.check"
+match = "overall hardware length"
+kind = "CANON_ENVELOPE"
+detail = "Length reconciliation (brief section 4). WSI-1.1 (2026-12-04): body 355.99 m, overall hardware about 387.7 m (DEV-12 for the body + Lance check). The WSI-1.0 341.93 m is the body, nozzle exit to shield face (ship.length, value_scope BODY_AFT_TO_SHIELD_FACE). The overall hardware adds the 12 m dust Lance forward and the Vertex cluster's 19.73 m aft overhang (engine backs at X -190.70), 373.7 m, which is 13.7 m outside the Drive WORKING 220-360 m envelope. Before WSI the same sum was 321.2 m; the T-A farm stretch (+52.43 m) alone moves it out. Drive unchanged; the owner decides between raising the envelope, shortening the farm (fewer or fatter vessels) or a shorter cluster overhang."
+owner = "Owner 2026-12-03: 341.93 m body and ~373.7 m overall hardware accepted as working fictional prototype dimensions; the ship is not shortened to the historical allocation. Deviation kept until an explicit canon reconciliation (Drive unchanged)."
+
+[[deviation]]
+id = "DEV-12"
+check = "spec.length_envelope"
+match = "overall length"
+kind = "CANON_ENVELOPE"
+detail = "WSI-1.1 (brief 2026-12-03 section 4). The hardening and utility rows (+234 t dry) and PSA's re-closure at the higher load converge at 16,379 t; the extra propellant stretches the T-A vessels forward and the body grows from 341.93 to 355.99 m. With the 12 m Lance the body + Lance length is 367.99 m, 7.99 m over the Drive WORKING 220-360 m envelope that spec.validate checks (WSI-1.0: 353.93 m, inside). Overall hardware with the Vertex overhang: DEV-10. Drive unchanged. T1-B (owner 2026-12-04) then lowers departure to 16,356 t at the same length."
+owner = "APPROVED (owner decision WSI-1.1-L1, 2026-12-04 06:28Z): 355.99 m body, 367.99 m with the Lance, 387.7 m overall hardware (DEV-10) and the 389.7 m x 90.0 m outermost hardware envelope are the working prototype dimensions; the ship is not shortened to the historical 360 m allocation. Deviation kept until a separate canon reconciliation (Drive unchanged)."

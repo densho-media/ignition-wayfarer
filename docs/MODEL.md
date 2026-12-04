@@ -207,6 +207,86 @@ are not modeled; the ring sectors carry only rough PROTOTYPE interior blocking.
   The M5 study shots and the M5/M6 hologram scene are retired (commit 038ae90); their numbers are in
   `references/evidence/m5_*.json`, and `shots/m5_subsystems.toml` still classifies the web viewer's subsystem hologram.
 
+## Ship architecture WSI-1.1 (Track F production configuration)
+
+The production ship is WSI-1.1: the corrected three-blade WSI-1.0 configuration (owner brief 2026-12-02 21:43Z; source WSI e7871cd) with
+the production hardening, utility separation and R9 measures, converged with PSA (owner brief 2026-12-03 20:58Z; structure
+P4_WSI11i2_robust_byp, three WSI-PSA rounds, last departure step 0.34 %, `wsi/wsi11.py` (WSI branch, lab/studies/wsi-architecture), `promote11.py`). It is the fiction
+development reference of Track F. `data/architecture/` holds it (file names keep `wsi_1_0`) and `src/wayfarer/architecture.py` reads
+it into the production frame (AFT at -L/2; the WSI frame is shifted -33.244 m; the longer farm moved the centred frame 7.027 m aft):
+
+- `wsi_1_0.json`: configuration, dimensions, radiators (layout, H6a column), equipment, mounts, ledger, thermal ledger.
+- `wsi_1_0_structure.json`: the PSA-sized primary structure (5,591 members, R1 robust + per-event pair-loss bypass, 1,764.3 t members and
+  generic joints; PSA 6534fd5: lambda 2.97-3.18, f1 0.105 Hz full rising to 0.157 Hz dry, max utilisation 0.97).
+- `wsi_1_0_bodies.json`: placed rigid bodies in five depletion states (psa-input/1), the mass model's parts.
+- `wsi_1_0_assemblies.json`: the ISSA engineering assemblies at their ISSA maturity (M2-M3), exported from the ISSA 3D integration
+  with the WSI-1.0 placement corrections (`wsi/export_assemblies.py` (WSI branch, lab/studies/wsi-architecture)).
+- `deviations.toml`: every difference between the architecture and an older production model or a Drive envelope, declared.
+- `clashes.toml`: every surface contact the vehicle inspection finds between a checked production part and other geometry, declared:
+  designed penetrations and mounts (casing crossings, boom roots, the ring A duct at its fluid coupling) and OPEN conflicts where the
+  ISSA/PSA geometry and the production crew route, refuge, docks and storage occupy the same space (WSI-P22..P27). Inspection refuses an
+  undeclared contact and a stale entry and reports the OPEN count.
+- Production hardening (owner brief 2026-12-03): `relocations.toml` (ISSA equipment out of the rotor sweeps: G1 pallets forward,
+  hub electrical aft or into the inter-ring switchboard at x 73.5, RL-01..12), `hub_services.toml` (risers just aft of ring A, an
+  annular manifold and six flat trays on the spine in the three stator gaps, stepped out round both crew ports, ECLSS take-offs into
+  both fluid spokes, WSI-P25),
+  `structure_hardening.toml` (PSA members re-landed or framed round the crew route: cone legs onto the spine wall at x 66.2 with an
+  inner Ti frame, two Al-Li ring frames round the storm shelter, portal cages round the airlock and both docks, annular collar fittings
+  on the spine instead of axis joints inside the trunk; nothing cut without its replacement load path, WSI-P27) and
+  `casing_penetrations.toml` (one Ti sleeve per member or line crossing the 150 mm casing, NaK mains inboard to r 5.62, WSI-P23).
+  CP2 adds a station frame at each blade's aft-root datum (SH-08, WSI-P17), the collar pull-in (SH-07, WSI-P22), skirt struts at r 0.135 m
+  with a 0.60 m forward slide (WSI-P18) and the lateral-CG trim requirement (DEV-06/07, WSI-P19). The hardening's coupled mass
+  rows are flown ledger rows in WSI-1.1 (`ledger.hardening_rows`, `hardening_mass.convergence`): the T-A vessels are stretched for the
+  extra propellant and PSA re-closed the structure at the converged load.
+  After hardening the vehicle inspection finds no OPEN contact: the spine bay-15 diagonal that crossed the storeroom face (CL-09) is
+  replaced by two K-braces landing at r 5.30 (SH-09 at az 66, SH-10 at az 4, one per sector panel round the room); the rest are
+  declared penetrations and mounts.
+- Utility separation (owner brief 2026-12-03 section 7, `wsi/separation.py` (WSI branch, lab/studies/wsi-architecture)): three trunk hatches (between the ring ports,
+  between ring B and the refuge, 2 m forward of the store port; 0.938 m clear, `crew_transfer.trunk_hatches`), ring A fed from the aft
+  manifold and ring B back-fed from the forward manifold (isolation at both, `hub_services.toml` houses), local ring stores (138 kWh,
+  72 h at 1.6 kW each), the refuge energy store (72 kWh, `Survival_Refuge_Energy_Store_*` at 240 deg), ring caches, survival comms and
+  suited egress. These give isolation and time, not functional redundancy: one coupling and one crew port per ring, all generation
+  aft and the hub spine (S-HUB) stay common modes. Spine thermal control (278-330 K band, 10.7 kW from the LOW loop) is the spine's
+  thermal owner (`spine_thermal.py`). The full-revolution swept-volume check of both hubs is
+  `wsi/rotor_sweep.py` (WSI branch, lab/studies/wsi-architecture).
+
+Reference values: departure 16,356 t, dry 5,815 t, loaded propellant 10,541 t (usable 10,334 t), structure 1,811.5 t installed
+(1,764.3 t members and joints + casing and ring structure) plus R3 fittings 110 t and the hardening rows, tankage 1,458 t, body 355.99 m
+(nozzle exit to shield face; 367.99 m with the Lance, the owner-approved DEV-12 over the Drive 360 m envelope; about 387.7 m overall
+hardware with the Vertex cluster overhang, DEV-10; outermost hardware envelope about 389.7 x 90.0 m), 21.8 MN, 0.136-0.369 g, burns of
+36.9 / 28.7 / 22.4 / 17.4 days, 0.016 c, crew 12. TD-F bypass collar, CFRP-HM longerons, Al-Li frames, Ti fittings, T-A farm of 13
+vessels (x 76.0-171.1), three radiator blades at 30/150/270 deg. The farm insulation is T1-B (owner 2026-12-04, register FT-11): 50
+IMLI-class layers at 20 K, an inner blanket and support intercepts on the helium-3 vessels, cryocooler input 1.19 MW, LOW +90 kW with one
+loop lost (`lab/studies/wsi-architecture/results/t1b.json`). MAT2 (CFRP-HM deck, collar and keel) is a development candidate,
+not this configuration.
+
+**One owner per component.** The architecture generators (`components/architecture_parts.py`) draw the PSA structure (one mesh per
+member group, node fittings, radiator load fittings, `IF_SECTOR_*`), the H6a four-trunk column with saddles and section branches, the
+103 forward-pointing HOT fin manifolds per blade, the split LOW tabs, and the ISSA machinery per subsystem (L2 power units, district
+services, H6a in-line and aft-manifold hardware, L2 section internals, NaK loops, electrical, ECLSS hub, logistics, cryocoolers,
+MRU, EXT-TA at 210 deg). The production generators skip what the architecture owns: the production cage, the storage deck, keels and
+collar ties, the forward bypass collar members and the two Brayton proxies. Mass has one owner, the architecture ledger; meshes carry
+none.
+
+**Radiator.** HOT (1,800 K) runs from RADIATOR_AFT to x 12.80: the canon blade less the L2 section and its joint (`thermal_geometry.hot_area`);
+the canon area records are unchanged. A flat three-layer bulkhead follows, then L2 (896 K, 9.38 m, 46.1 MW), WARM (489.78 K computed,
+FT-09 adopts 490 K, 16.11 m, 5.50 MW) and LOW (320 K, 26.39 m, 1.59 MW), and the split LOW tabs to x 80.23. The HOT reactive reserve
+is a working result of the WSI thermal ledger, subject to the open thermal items (WSI-P13, WSI-P15). The split LOW tabs are their own kind (`radiator_tab`), not blade cells; inspection counts HOT cells plus the converted L2 length
+as the canon physical area.
+
+**Envelopes.** Outside the 13 m body, the PSA collar, farm deck and guide frames and their fittings are bounded like the blades: inside the
+rotor sweep clearance and the shield shadow (r 37.0 m): the hardening moved every node at r >= 34.9 m 1.05 m inward (SH-07, truss depth
+kept), so the outermost structure is at r 36.71 m (geometric shadow only; dust and radiation protection of the collar are not validated). The ring ECLSS
+units ride in their ring assets under the rotor; the hub ORUs, ducts and flight computers are stationary spine equipment (WF_SERVICE).
+
+**Mission.** `operating_point.mission` takes the architecture ledger when the architecture is enabled; the pre-WSI parametric ship stays
+as `operating_point.research_mission` for the Track R Vertex studies, which therefore keep their results.
+
+**Checks.** `spec.validate` requires `architecture.check` (length, frame, blades, ledger closure, owners, zone and HOT positions).
+`tests/test_architecture.py` holds the deviation list exact: every failure of the production checks is declared, and no declared entry
+is stale. `inspect` adds the architecture report (families, H6a columns, manifolds, tabs, EXT-TA azimuth, radiator interfaces on the
+sector interfaces, deviations).
+
 ## Sources and implementation
 
 | Quantity | Current source | Implemented proxy |
@@ -235,7 +315,7 @@ are not modeled; the ring sectors carry only rough PROTOTYPE interior blocking.
 | Radiator placement | Old radial chords/reach/root radius SUPERSEDED; roots 12 m apart remain WORKING; root station, exact axial position OPEN/PROTOTYPE | Aft edge 1.0 m ahead of the thrust-ring forward face (X −111.0 m); front X +81.149 m (derived, `RADIATOR_FRONT`); roots at the blade mid-length (X −25.93/−3.93 m); stays at bays 2/4/6/8 (X −74.57, −38.14, +8.29, +44.72 m) |
 | Aft answers (data only) | Owner answers Q12–Q16, Q22, Q25–Q27, Q36 (S&E `06`, `07`, `15`, `40`; Fiji `25`): N1–N4 map, throat 1.5 m / ~2.4 m, nozzle placement accepted (WORKING, built), channel-loss recovery and vector limits (built as rig behaviour); radiator joints 0.10–0.15 m, travel 0.20 m per station, 3 m root transition; hot, warm and cold rejection regimes with separate loops; field profile, authority, life and dose OPEN. The drive structure answers (Q17–Q21, Q23, Q24, Q34) are built: see Structure, Propulsion and Drive hardware | `[propulsion.*]`, `[radiators.*]` and `[thermal.loops.*]` record these facts and are checked by `validate_aft_answers`; the radiator joints are built (AFT-009, see Thermal expansion); the warm and cold loops have no equipment or credited capacity, only the 18 candidate warm panels (Q38, built PROTOTYPE) that `thermal_loops.py` (AFT-010) screened (below). the as-built net area replaces the Q52 audit: the owner declined lengthening, widening or moving the rings to reach 5,000 m² |
 | Power | Two Brayton trains, A/B buses, two habitat motors, BASELINE | Labeled proxy volumes/interfaces; ratings remain unknown |
-| Storage | Layered storage and fault-isolated survival reserve, BASELINE; 2 MWh main battery (~800 Wh/kg extrapolation) and 200 kWh / 50 MW pulse bank, WORKING; nine-step black start; survival capacity, endurance and hotel source OPEN | `WF_POWER_STORAGE`: PROTOTYPE main-battery and pulse-bank boxes aft at X −70.4…−67.6 m (beside the reactor, Brayton trains and A/B bus; the bank feeds ignition) and two survival-pack boxes in the service zone at X 109.40–114.65 m, beside the refuge and airlock; ride-through markers, `WF_BLACK_START` action; mass stays in the 50 t power/computers item |
+| Storage | Layered storage and fault-isolated survival reserve, BASELINE; 2 MWh main battery (~800 Wh/kg extrapolation) and 200 kWh / 50 MW pulse bank, WORKING; nine-step black start; survival capacity, endurance and hotel source OPEN | `WF_POWER_STORAGE`: PROTOTYPE main-battery and pulse-bank boxes aft at X −124.5…−121.7 m (the free bay forward of the reactor shadow, between the aft feed runs and clear of the ISSA power-unit bay and removal paths, WSI-P24; the bank feeds ignition) and two survival-pack boxes in the service zone beside the refuge and airlock (pack 1 moved 0.5 m aft and 0.4 m out, clear of the airlock and dock portal cages, WSI-P27); ride-through markers, `WF_BLACK_START` action; mass stays in the 50 t power/computers item |
 | Thrust | Flight 16.18 MN (4.045 MN/nozzle) and structural design load 29.42 MN, DERIVED | Separate rig channels; the structural load is never flight thrust |
 | Rotor interface | Active magnetic primary support, serviceable touchdown cartridges, direct hub motor, contactless power/data with an emergency path, essential-only redundant fluid coupling, independent ring-stop locks that carry the high-thrust load and bypass actuators (MEC-011), seven health channels, WORKING; every size, gap, rating, loss, lock geometry, control law and spin-down OPEN | `WF_ROTOR_INTERFACE` (stationary segments, fluid cartridges, retracted ring-stop lock pins with OPEN drive interfaces) plus rotating drum and rings in the ring assets `WF_HABITAT_A`/`_B` (linked by `WF_HABITAT`); PROTOTYPE radii/stack on the 1.90 m spine core (stationary r 0.975 m to drum r 1.475 m, 0.075 m further out than before HUM-001, with unchanged gaps); `ROTOR_n_MECH_CTRL` saved at the vehicle's preset; `WF_RING_STOP_LOCK` / `WF_ROTOR_TOUCHDOWN` actions |
 | Crew transfer | Per ring an independently closable stationary-side hatch, a double-boundary despun transfer drum that synchronizes with the ring, and an independently closable rotating-side hatch at each crew tube; routine transfer while the ring spins, controlled ring stop/index/lock as the backup (I5, Q46, MEC-019; BASELINE architecture, drum, seals, sync cycle and hatches OPEN); refuge reachable with the rings rotating or stopped, WORKING; essential routes passable aft-down to 1.5 g, BASELINE (Q47, MEC-020; step and arrest hardware OPEN); route, hatches, seals and pressurization OPEN (OD-002); entrance-first, human-scale route validation, BASELINE workflow (15!A86, 98!A60; HUM-001) | `WF_CREW_TRANSFER` (trunk in the spine bore, spine ports, connectors to airlock/docks/refuge) plus the despun transfer drums (`Drum_j`, the former vestibules, no longer strutted to the rotor) and one crew tube per sector in the ring assets `WF_HABITAT_A`/`_B`: it starts across a running gap from its drum opening with a radial collar, turns in two mitered elbows inside the 13 m body and runs out beside its crew spoke (1.15 m off the rail plane, bracketed to both rails every 4 m) to the sector's overhead hatch at the sector centre, on the ring plane; PROTOTYPE `[crew_transfer]`; one overhead hatch per sector, no end hatches. Each vestibule ends at u −1.30 m, bounded by the lock pins, with a 0.20 m guard band at each end, so each side has a primary and a secondary seal plane (`IF_VESTIBULE_j_SEAL_*`); `WF_VESTIBULE_SEAL_FAULT` isolates the rotor-1 vestibule and stops and locks both rotors on the stop-lock curve. The trunk (X 71.60–112.45 m) is a hollow pressure shell, 0.80 m clear (the 1.6 m docking passage carried on, PROTOTYPE) in the bore of the spine core, opened by equal tees to the primary port's hollow connector (HUM-001 zone 2) and to ring A's single 1.6 m spine port (zone 3). Ring A's vestibule (u −3.60…−1.30 m, X 71.45–73.75 m) is a hollow shell open toward the spine (see Hull and service fittings); ring A's crew tubes are hollow 1.6 m passages (zone 4) that pass through the opened inner hoop onto each sector's overhead hatch (zone 5). Ring B's vestibule (u −2.90…−1.30 m, X 78.15–79.75 m) is hollow too, entered through one 0.90 m spine port, the largest that hub 1's forward withdrawal paths leave room for (zone 3 at ring B). Ring B's crew tubes are hollow 1.6 m passages too, each rising from a 0.90 m neck through a bulkhead 0.175 m above the vestibule wall (zone 4 at ring B). The refuge port is hollow too, 0.90 m clear (the refuge leg); the other connectors are solid proxies, so the route is human-passable from the primary port to the deck of every sector of both rings and into the refuge. Q46 is built (PROTOTYPE, see Hull and service fittings, "Despun transfer"): spine-port gates, drums, drum doors and tube hatches, driven by `CREW_PORT_GATE_CTRL` and `TRANSFER_j_CTRL` (saved despun and closed). Q47 aft-down footing is built (trunk ladder, crew-tube floor ladders, sector thrust steps, drum crawl rails; every size PROTOTYPE, see the thrust review below) |
@@ -695,6 +775,23 @@ blades are dark, and drain-back warm channels in the blade panels (a separate ci
 51 MW over the 26,882 m² effective area, so the 15–30 MW normal defense band uses 29–58 % of the blades and the 50 MW limited duty fits;
 50–80 MW bursts stay with load shedding and Heat Debt. The cold loop stays on each ring's usable faces: 0.15 MW in HIGH_POWER against the
 owner's 100 kW bound (+50 %), 1.38 MW in the coast. No geometry changes; the Q38 candidate panels keep no credited area.
+
+## Electric loads and systems registry (EPS-A)
+
+**PROTOTYPE (ISSA Phase II, owner brief 2026-11-27; no canon).** `power_loads.py` reads `[power.loads]` in `data/wayfarer_3d.toml`: 34
+loads with min/nominal/max power, standby, peak and start energy, duty, bus, priority, heat loop, exported energy, dependencies, source and
+maturity; 17 operating states (base chains, levels and duties per state, each naming its Phase I mode), 5 faults kept apart from the
+states, and storage rules. Values owned elsewhere are references (`spec:`, `calc:`); doctrine duties stay PARAM and are never defaulted
+(the time-averaged load is then left empty); unknown loads stay OPEN with a planning band that is never summed into a known total. The
+ledger gives continuous, peak and time-averaged load, load by supply level (L1 burn, L2 ship service, L3 survival, stores), heat per loop
+(RING_COLD, WARM, LOW, HOT, TANKS), exported light and stored energy, and balances energy exactly: loops + exported + stored = electrical
++ heat lifted from the tanks. Burn heat pumps lift only the warm heat the WARM section cannot reject (work = lift x (1800/450 - 1)/0.5).
+Storage protects the black-start reserve (pulse-bank recharge plus one hour of restart services) inside the 2 MWh main battery; the rest is
+ride-through, and the 800 Wh/kg figure is pack-level (2.5 t pack, installed mass OPEN). Proactive coast is 3.2 MW nominal (2.0-4.9),
+ride-through about 10 minutes. Report `references/p1_power_loads.json`; `data/systems.toml` (`systems.py`) is the systems registry, EPS
+and TMS first: one physical owner and one mass-budget owner per assembly (a `physics.mass_budget` line or a PROPOSED line), its load ids,
+heat loop, interfaces, failure domain, sources and maturity; OPEN masses are listed with their planning bands, never summed. Studies and
+the proposal: the ISSA workspace (Phase II in `phase2/`, Phase III in `phase3/`; branch claude/cloud/ship-systems-architecture, record lab/studies/wsi-architecture). HIGH_THRUST_PROACTIVE (ISSA Phase III, DR-01 working doctrine) is the burn with defense proactive: 4.1 MW nominal on L1, warm heat inside the WARM section, no heat-pump lift. `storage()` splits the protected reserve into pulse-bank recharge and restart services and reports it in kWh; `engagement()` takes charge/discharge efficiencies and a discharge-power limit.
 
 ## Radiator zoning (RAD-ZONE): the Graded Thermal Blade
 

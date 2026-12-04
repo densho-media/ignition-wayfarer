@@ -23,6 +23,7 @@ from pathlib import Path
 import fuel_storage
 import habitat_ring
 import layout
+import copy
 import operating_point
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -49,6 +50,16 @@ def _part(name, m, x0, x1, model, yz=(0.0, 0.0)):
         rx = rt = 0.0
     ax = m*L**2/12
     return dict(name=name, m=m, c=((x0+x1)/2, yz[0], yz[1]), I=(rx, rt+ax, rt+ax), x=(x0, x1))
+
+
+def coupled_mission(s, extra_end_kg=0.0):
+    """operating_point.mission with extra burnout mass outside protected_and_operational_kg, propellant and tankage re-solved (development
+    configurations only, e.g. the ISSA CIRC-001 correction: the 40.2 t ring circulation that dry_parts carries but the operating point
+    omits). It runs the same closed form on a copy of the spec; production calls operating_point.mission and is unchanged."""
+    if not extra_end_kg:
+        return operating_point.research_mission(s)
+    t = copy.deepcopy(s); t['physics']['operating_point']['protected_and_operational_kg'] += extra_end_kg
+    return operating_point.research_mission(t)
 
 
 def dry_parts(s):
@@ -186,13 +197,15 @@ def stores_at(s, left):
 def burn_states(s, steps=10, balanced=True):
     """Departure to burnout along the First Ignition burn (power-limited, operating_point): every store drained in proportion to the
     mission's propellant used. Each state: mass, CG, lateral offset, inertia, thrust and the steering the offset needs."""
-    b = operating_point.burn(s); m_ = operating_point.mission(s); dry = dry_parts(s)
+    import architecture
+    arch = architecture.enabled(s)           # WSI-1.0: the architecture's placed bodies and PSA structure (one mass authority)
+    b = operating_point.burn(s); m_ = operating_point.mission(s); dry = [] if arch else dry_parts(s)
     T = b['duration_s']; m0 = b['departure_mass_kg']; mf = b['burnout_mass_kg']; F = b['peak_thrust_N']
     r_noz = s['prototype']['nozzle_offset_m']; out = []; P = m_['propellant_kg']; dep_dry = None
     for i in range(steps+1):
         t = T*i/steps; m = m0-(m0-mf)*i/steps; left = 1-(m0-m)/P
         st = stores_at(s, left)
-        tot = totals(dry+propellant_parts(s, st['he3'], st['d2'], st['h2'], balanced))
+        tot = totals(architecture.mass_parts(s, left) if arch else dry+propellant_parts(s, st['he3'], st['d2'], st['h2'], balanced))
         tot.update(t_s=t, thrust_N=F, steer_torque_N_m=F*tot['lateral_m'], differential_thrust=tot['lateral_m']/r_noz,
                    propellant_kg=st['he3']+st['d2']+st['h2'], mission_left=left)
         out.append(tot)

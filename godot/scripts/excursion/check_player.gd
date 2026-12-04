@@ -47,6 +47,9 @@ func walk_until(reached: Callable, target: Callable, reach: float, ring := "RING
 	var pts: Array = []
 	for q in c["circuit_m"]:
 		pts.append(WfLine.g(q))
+	# WSI hardening (brief section 15): the crew steps straight to the target only from a waypoint within reach + 3 m with a clear line
+	# to it. Stepping straight from any waypoint within reach + 3 m walked into walls and benches between the passage and the target (the
+	# "stuck at ring A waypoints" warnings, which were swallowed): a stall is now a failure, never a hidden warning.
 	for dir in [1, -1]:
 		var i0 := 0
 		for i in pts.size():
@@ -54,21 +57,48 @@ func walk_until(reached: Callable, target: Callable, reach: float, ring := "RING
 				i0 = i
 		for j in pts.size() + 1:
 			if reached.call():
-				return true
+				return _done(true)
+			var idx := posmod(i0 + dir * j, pts.size())
 			trace("walk %d/%d dir %d" % [j, pts.size(), dir])
-			if not await ex._walk_to(pts[posmod(i0 + dir * j, pts.size())], 0.45, 90.0, 0):
+			if not await ex._walk_to(pts[idx], 0.45, 90.0, 0):
 				break
-			# beside the target: step straight to it
-			if (target.call() as Vector3).distance_to(h.actor.global_position) < reach + 3.0:
-				await ex._walk_to(target.call(), near, 30.0, 0)
+			if (target.call() as Vector3).distance_to(h.actor.global_position) < reach + 3.0 and _clear_to(target.call(), reach):
+				await _step_to(target.call(), near, reached)
 				if reached.call():
-					return true
+					return _done(true)
 		if reached.call():
-			return true
-	await ex._walk_to(target.call(), near, 30.0, 0)
+			return _done(true)
+	await _step_to(target.call(), near, reached)
+	return _done(reached.call())
+
+## The last straight step aims inside the reach (at `near` from the equipment centre): when it ends pressed against the equipment it
+## was walking to, with the equipment in reach, that stall is the arrival, not a stuck crew member.
+func _step_to(tgt: Vector3, near: float, reached: Callable) -> void:
+	var n0: int = ex.fails.size()
+	await ex._walk_to(tgt, near, 30.0, 0)
+	if reached.call() and ex.fails.size() > n0:
+		ex.fails = ex.fails.slice(0, n0)
+
+## Nothing solid between the trainee and the target short of the target's own reach (the equipment body itself may be hit), checked at
+## knee and chest height and at the body's sides (the body origin is its centre), so a bench, rack or door post blocks the straight step too.
+func _clear_to(tgt: Vector3, reach: float) -> bool:
+	var up: Vector3 = h.actor.up_now
+	var space := h.actor.get_world_3d().direct_space_state
+	var side := up.cross(tgt - h.actor.global_position).normalized() * 0.3
+	for dz in [-0.5, 0.4]:
+		for s in [-1.0, 0.0, 1.0]:
+			var o: Vector3 = up * dz + side * s
+			var q := PhysicsRayQueryParameters3D.create(h.actor.global_position + o, tgt + o)
+			q.exclude = [h.actor.get_rid()]
+			var r := space.intersect_ray(q)
+			if not r.is_empty() and (r["position"] as Vector3).distance_to(tgt + o) >= reach:
+				return false
+	return true
+
+func _done(ok: bool) -> bool:
 	fails.append_array(ex.fails)
 	ex.fails = []
-	return reached.call()
+	return ok
 
 ## One player action: headless, call the scene's handler; with --await-player, publish what is awaited and wait for the real input to
 ## change `done` (the page presses the player's binding or taps the touch button). Returns the handler's result (or "awaited").

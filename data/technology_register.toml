@@ -1,0 +1,210 @@
+# Wayfarer fictional technology register (Track F). NONCANON working register, not a parameter source.
+#
+# Wayfarer has two tracks (AGENTS.md "Dual development"): Track R (research) computes what today's physics and engineering support and
+# publishes the result, including architectures that do not close. Track F (fiction) is the idealized hard-SF ship of IGNITION's
+# civilization: it may adopt an advance beyond today's engineering, never beyond established physics, and only when that advance is
+# written here first. Each entry records the physical principle, the existing precedent, today's limit, the advance needed, the adopted
+# fictional properties, the systems that depend on it, and the consequence if the assumption were not met. Research values stay in the
+# Track R results; an entry never replaces them.
+#
+# status: CANON (owner workbooks), APPROVED (owner direction, working fictional assumption), CONDITIONAL (approved as a direction,
+# acceptance waits for a stated ledger), PROPOSED (Claude candidate awaiting the owner), CONTEMPORARY (no fictional advance needed).
+# level: the PMDS material levels (docs/MATERIALS.md) applied to technology: A existing, B plausible development, C speculative.
+# Nothing in src/, tests/, tools/, godot/ or CI reads this file; the ISSA study (work/ship-systems-architecture/phase6) labels its Track F
+# values with these ids. Physical conservation holds in every entry.
+
+[register]
+version = "1.4"
+created = "2026-11-28"
+basis = "owner ISSA Phase VI brief 2026-11-28 (DR5-01..08); ISSA closeout 2026-11-28 10:51Z (DR-C-01..05); PMDS levels; existing canon fictional technologies (Fiji/Lattice drive)"
+civilization = """IGNITION's spacefaring civilization is a mature high-temperature and plasma civilization: it builds hermetic ceramic-matrix and \
+carbon-composite pressure systems that run near 2000 K for years, handles liquid alkali metals routinely, converts directly between plasma \
+motion and electricity, and maintains large ships with autonomous robots. It has NOT repealed any physical law: radiators still reject \
+heat as sigma T^4, energy and momentum are conserved, neutrons still need mass to stop, and cryogenic stages still pay Carnot. The register \
+keeps its advances to this one family (high-temperature materials, plasma electromagnetics, autonomy) so that they support each other \
+instead of being unrelated conveniences."""
+
+[[technology]]
+id = "FT-00"
+name = "Fiji/Lattice D-He3 fusion drive"
+status = "CANON"
+level = "C"
+principle = "D-3He fusion; magnetic nozzle directs charged products (exhaust velocity 19,201 km/s, directed efficiency 0.8)."
+precedent = "D-3He burn physics; magnetic-nozzle plasma experiments (VASIMR, MN-1); ICF/MIF ignition physics."
+limitation = "No D-3He ignition with gain; absorbed fraction 4e-5 of fusion power is a requirement, not a demonstrated property (data: physics.operating_point)."
+advance = "Canon Fiji lattice / optically gated manifold (owner workbooks)."
+adopted = { absorbed_fraction = 4.0e-5, exhaust_velocity_m_s = 19201172.08, thrust_cap_N = 21770763.0 }
+dependents = ["FT-04", "hot loop (H6a)", "HOT radiators"]
+consequence = "Outside the scope of ISSA: the drive is canon and its parked Vertex research stays parked (owner)."
+source = "data/wayfarer_3d.toml physics.operating_point; lab/studies/vertex-closure"
+
+[[technology]]
+id = "FT-01"
+name = "Refractory-composite pressure boundary"
+status = "APPROVED"
+level = "C"
+decision = "DR5-03 (owner 2026-11-28)"
+principle = "Hoop stress sigma = p D / 2 t; creep-limited allowable at temperature sets the wall."
+precedent = "C/C and C/SiC composites (re-entry thermal protection, rocket nozzle extensions, ~2000 K short duration); SiC/SiC CMC turbine parts (~1600 K, commercial engines); refractory-lined Li loops (SP-100, ~1350 K)."
+limitation = "No composite is hermetic to liquid Li at ~2000 K for years: Li attacks SiC and carbon, composites are porous and creep data near 2000 K for 1e4-1e5 h do not exist. Research walls use Mo-Re / W-Re at 8-30 MPa allowable and 10.2 t/m3 (Track R)."
+advance = "A hermetic, Li-compatible fibre-reinforced refractory composite tube with an integral liner, qualified for long-duration creep near 2000 K."
+adopted = { allowable_stress_Pa = 1.0e8, density_kg_m3 = 3000.0, max_temperature_K = 2000.0, coolant = "liquid lithium", hermetic = true }
+dependents = ["FT-02", "FT-03", "FT-06", "H6a hot network (Track F)", "L1 direct-conversion pickup cooling"]
+consequence = "Track F hot-network hardware rises from ~0.55 kt to ~2.3 kt (Track R H6a, 15 MPa Mo-Re), and the coupled departure mass with it (phase6.json mass)."
+apply_rule = "Use only for pressure boundaries above ~1300 K that carry Li or hot gas (hot loop, L2 hot side, DC pickup cooling). Not for cryogenic tanks, habitat pressure hulls, radiation shields or structure, where it brings no physical advantage."
+source = "work/ship-systems-architecture/phase5 (material sensitivity, C/C-SiC row)"
+
+[[technology]]
+id = "FT-02"
+name = "High-temperature lithium transport"
+status = "APPROVED"
+level = "B"
+decision = "DR5-02, DR5-04 (owner 2026-11-28)"
+principle = "Sensible heat transport m cp dT; EM pumping of a conducting liquid; vapour pressure and hydrostatic head set the pressure."
+precedent = "SP-100 and SNAP Li/NaK loops; annular linear induction pumps; Li-cooled reactor test loops at 1350-1500 K."
+limitation = "Li at ~1990 K inlet is beyond demonstrated loop temperatures; EM pump efficiency at high temperature is 0.25-0.45; frozen start needs ~140 GJ of thaw and preheat."
+advance = "Li loops and EM pumps run reliably near 2000 K inside FT-01 boundaries for the service life; trace heating and drain/recovery systems routine."
+adopted = { coolant = "Li", inlet_K = 1990.0, dT_K = 300.0, topology = "H6a: two redundant trunk paths, isolatable sections, heat-pipe fins, cross-feed", em_pump_efficiency = 0.35 }
+dependents = ["hot loop H6a", "HOT radiators", "FT-04 sink"]
+consequence = "Without it the HOT radiators cannot be fed at 1800 K mean surface; the drive's absorbed heat has no sink."
+source = "work/ship-systems-architecture/phase5/hot.py; integration3d/radiators3d.py hot_fins; integration3d/consolidate.py"
+
+[[technology]]
+id = "FT-03"
+name = "High-temperature closed-Brayton turbomachinery (1500 K turbine inlet)"
+status = "APPROVED"
+level = "B"
+decision = "owner DR5-01 asked for the investigation (2026-11-28 06:33Z); approved as an explicit fictional development assumption in the 3D integration brief (2026-11-28 07:03Z), F1 = Track F reference; component set approved as DR-3D-02 (owner 2026-11-28 09:15Z): the Carnot-fraction 0.154 is reached by a recuperated He-Xe cycle only with advanced components and a 872 K compressor inlet"
+principle = "Brayton efficiency = Carnot fraction x (1 - T_reject / T_inlet)."
+precedent = "SiC/SiC CMC turbine shrouds and vanes near 1600 K in service; JIMO/Prometheus closed Brayton design at ~1150 K inlet; ceramic gas turbines (1990s demonstrators)."
+limitation = "Space closed-Brayton work is at ~1150 K turbine inlet (Track R, eta 0.146 at 750 K rejection); a reactor and recuperator at 1500 K for years are not demonstrated."
+advance = "Reactor outlet, IHX and turbine at 1500 K for the service life, using the FT-01 material family for the hot-gas boundary and CMC rotors."
+adopted = { turbine_inlet_K = 1500.0, turbine_efficiency = 0.94, compressor_efficiency = 0.90, recuperator_effectiveness = 0.97, pressure_loss = 0.02, compressor_inlet_K = 872.0, efficiency = 0.154, l2_radiator_emission_K = 896.0, l2_section_m = 9.38 }
+cycle = "recuperated closed Brayton, He-Xe; pressure-loss parameter = total fractional pressure loss around the loop (documented in work/ship-systems-architecture/integration3d/radiators3d.py cycle())"
+dependents = ["L2 power district (Track F variant F1)", "L2 radiator section 9.38 m at 896 K (x 41.02-50.4)", "HOT headroom for L1 and the burn heat pumps", "config WF-F1-C1.0"]
+consequence = "Track F returns to F0 (1150 K inlet, 750 K rejection): the L2 section stays 20.5 m and the HOT headroom under the 20 % rule is ~0.05 GW, too small for a reactive defense in a burn."
+source = "work/ship-systems-architecture/phase6/study6.py radiators_f; integration3d/radiators3d.py cycle (DR-3D-02)"
+
+[[technology]]
+id = "FT-04"
+name = "Direct conversion of charged fusion products (L1)"
+status = "CONDITIONAL"
+level = "C"
+decision = "DR5-05 (owner 2026-11-28): conditional fictional L1 direction; thermal conversion stays the research reference"
+principle = "Faraday induction: expanding plasma doing work against a magnetic field changes the flux through a pickup winding (inductive conversion); decelerating charged particles in an electrostatic or travelling-wave field (Venetian blind, TWDEC)."
+precedent = "Daedalus (BIS 1978) induction-loop power from the exhaust; Venetian-blind and TWDEC designs for mirror and D-3He reactors (50-70 % calculated); pulsed inductive energy recovery in magneto-inertial fusion experiments; resonant pulsed-power recovery (Vertex C2 literature 0.8-0.95 per exchange)."
+limitation = "Never demonstrated at power on a fusion exhaust; refractory pickup conductors at ~1900 K are resistive (W ~6e-7 ohm m); the pickup sees the drive's radiation; steady flow induces no EMF without modulation."
+advance = "A refractory pickup winding cooled by the FT-02 loop inside the existing nozzle structure (no new intercept area), with plasma-to-bus efficiency 0.5-0.8 at 10-100 MWe."
+adopted = { efficiency = [0.8, 0.65, 0.5], rating_W = 1.0e8, loss_sink = "hot loop (HOT radiators, 1800 K)", requires = "pulsed or modulated exhaust; buffer store per pulse" }
+dependents = ["L1 bus", "burn heat pumps", "EYE Burn Watch", "hot-loop pumps in a burn"]
+consequence = "Track R L1: thermal conversion at ~0.27 with a ~900 K reject that has no radiator (OPEN). The 900 K problem is changed by FT-04, not removed by fiat: its losses go to the HOT loop and must fit the HOT headroom."
+source = "work/ship-systems-architecture/phase6/study6.py direct_conversion"
+
+[[technology]]
+id = "FT-05"
+name = "Electrical energy storage"
+status = "CONTEMPORARY"
+level = "A"
+principle = "Electrochemical and capacitive storage; energy = power x time; converter limits."
+precedent = "Li-ion packs 150-250 Wh/kg; film capacitors 1-4 kJ/kg; composite flywheels 50-200 kJ/kg."
+limitation = "Cycle life and radiation tolerance over a 10-20 year service life."
+advance = "None needed for capacity; Track F assumes radiation-tolerant cells with 20-year life at contemporary energy density (Level B life, Level A density)."
+adopted = { battery_Wh_kg = 150.0, capacitor_J_kg = 2.0e3, life_years = 20 }
+dependents = ["main battery", "restart packs R1b", "defense buffer", "ride-through", "survival bridge", "DC pulse buffer"]
+consequence = "Mass rises with replacement packs; no architecture change."
+source = "data/wayfarer_3d.toml (C2 storage literature ranges)"
+
+[[technology]]
+id = "FT-06"
+name = "Advanced high-temperature heat pipes"
+status = "APPROVED"
+level = "B"
+decision = "part of DR5-02 (local heat-pipe fins); forward-pointing fins approved as DR-3D-04 (owner 2026-11-28 09:15Z)"
+principle = "Capillary-pumped evaporation and condensation; capillary, sonic and entrainment limits."
+precedent = "Li/W and Na heat pipes at 1300-1800 K (space reactor and solar-thermal tests, 1e4 h class)."
+limitation = "Li heat pipes near 1800-2000 K over 1e5 h in a composite envelope; frozen-start transients."
+advance = "Li heat-pipe fins in FT-01 envelopes with reliable frozen start; every fin points forward from a manifold at its aft end (1.47 m pitch), so burn acceleration returns the condensate to the evaporator."
+adopted = { fluid = "Li", T_K = 1800.0, manifold_pitch_m = 1.47, fin_direction = "forward from the manifold", manifolds_per_blade = 106 }
+also = "L2 section potassium heat pipes (896 K vapour 842-965 K), aft dual-saddle evaporators, worst limit margin 1.59 (integration3d/radiators3d.py)"
+dependents = ["HOT radiator fins", "H6a sections"]
+consequence = "Fins revert to pumped manifolds: more inventory and pump work; with aft-pointing fin halves the blades lose 5.6 % (0.77 GW) at 0.74 g."
+source = "work/ship-systems-architecture/phase5/hot.py; integration3d/radiators3d.py hot_fins; integration3d/consolidate.py"
+
+[[technology]]
+id = "FT-07"
+name = "Robotics and autonomous maintenance"
+status = "APPROVED"
+level = "B"
+decision = "owner Phase VI 6.6 (robotic handling); shutdown gamma keeps crew out of line of sight for weeks (Phase III)"
+principle = "Teleoperated and autonomous manipulation; radiation-hardened electronics."
+precedent = "ISS Canadarm2/Dextre ORU swaps; nuclear hot-cell manipulators; JET remote handling."
+limitation = "Dexterity and autonomy for unplanned repairs in a high-radiation zone without crew in the loop."
+advance = "Supervised autonomous robots replace any ORU up to 3 t (LOG-G1 class) along defined routes; crew supervise from shielded stations."
+adopted = { max_oru_t = 3.0, handling = "single-arm up to 3 t, MRU heavy carriage above", routes = "keel lane, district removal route, hub store", mru_carriage_rating_t = 24.7, mru_route_m = 186.0 }
+mru_route_m_c11 = 184.7
+provisional = "EXT-TA reusable external heavy-handling system (DR-C-04 APPROVED 2026-11-28 10:51Z as PROVISIONAL): an aft exterior rail (x -133.5..-125, az 270) on four PSA aft-frame lugs EXT-L1..L4 and a two-joint luffing arm (8 t at 6 m, 12 t at 3 m) with the MIF-A heavy pattern or the MIF-B grapple; users: H6a EM pump modules 7.5 t, aft HOT manifold and trunk sections, L2 heat-pipe rows and NaK headers, aft radiator panel rows, drive-bay hatch items; coast only; envelope provisional"
+yard_rule = "the 25.3 t shadow shield exceeds the 24.7 t carriage rating: it is a yard item for yard handling (crane, two segments); the carriage rating governs in-flight items only"
+limit = "the carriage moving a reactor-class mass does not make in-flight reactor servicing possible: decay heat, activation and shutdown gamma keep the reactor/IHX a yard item"
+dependents = ["power district maintenance", "H6a section replacement", "LOG-G1", "workshop", "MRU heavy carriage", "EXT-TA"]
+consequence = "Crewed servicing only after weeks of decay; maintenance windows stretch; spares mass rises."
+source = "work/ship-systems-architecture/phase6/study6.py layout; integration3d/consolidate.py mru() (C1.1)"
+
+[[technology]]
+id = "FT-08"
+name = "Existing structural and manufacturing capabilities"
+status = "CANON"
+level = "A-B"
+principle = "Structure, cryogenic tanks and assembly within today's material physics."
+precedent = "CFRP primary structure; Al-Li cryogenic tanks; HTS coils; in-space assembly (ISS)."
+limitation = "Scale: a 289.5 m ship assembled in orbit; long-life HTS magnets."
+advance = "Industrial in-space assembly and HTS manufacture at ship scale (setting)."
+adopted = { structure = "CFRP allowable 600 MPa screening (vertex_engine.structure rule)", tanks = "Al-Li, zero boil-off", magnets = "HTS" }
+dependents = ["hull", "tank farm", "rings", "drive coils"]
+consequence = "None for ISSA: values are the production model's."
+source = "data/wayfarer_3d.toml; data/materials/catalogue.toml"
+
+[[technology]]
+id = "FT-09"
+name = "High-temperature power electronics and machinery for the 490 K WARM loop"
+status = "APPROVED"
+level = "B"
+decision = "DR-C-01 (owner 2026-11-28 10:51Z): WARM operates at 451 K on its existing radiator area; advanced high-temperature components where appropriate; separate thermal interfaces for temperature-sensitive machinery"
+principle = "Wide-bandgap semiconductors keep their junctions working at high temperature; ceramic-insulated windings and magnetic or gas bearings run without organic insulation or lubricants."
+precedent = "SiC MOSFETs rated to 448-473 K junction today, SiC devices demonstrated near 773 K in research; ceramic- and mica-insulated motor windings (class C, > 493 K); magnetic bearings in turbomachinery."
+limitation = "Commercial SiC power modules are packaged for <= 448-473 K junction; packaging, gate drivers and capacitors limit continuous high-temperature life."
+advance = "SiC/GaN-HT power stages and their packaging, gate drives and capacitors run continuously at <= 523 K junction on 440-451 K coolant; WARM-loop pump and fan motors use ceramic-insulated windings (>= 523 K) and magnetic or gas bearings."
+adopted = { warm_T_K = 490.0, coolant_supply_return_K = [479.0, 490.0], junction_max_K = 523.0, junction_margin_K = 33.0, winding_class_K = 523.0, water_design_pressure_MPa = 2.6, warm_T_computed_K = 489.78, sensitive_items = "control electronics, sensors, lubricated mechanisms, batteries and capacitors on the LOW loop (316-320 K) through cold plates" }
+dependents = ["WARM radiator sections", "HVDC converters on the WARM loop", "WARM pumps", "ride-through stores (on LOW)"]
+consequence = "Pre-WSI-1.0 (451 K) basis: WARM must reject at <= 440 K: the 496 kW shortfall needs new WARM area that the envelope does not have, or HOT heat-pump duty returns (0.39 GW HOT reserve shrinks)."
+source = "work/ship-systems-architecture/integration3d/consolidate.py warm_machinery()"
+revision = { id = "WSI-D9", status = "APPROVED by the owner 2026-12-02 20:06Z (option A); PROMOTED 2026-12-02 (owner production-integration brief 21:43Z): adopted above. The 488 K quoted at approval was the estimate; the WSI-1.0 placement gives 489.78 K (WARM 16.11 m, systems.py), adopted as 490 K (radiators.zones WARM T_K carries the computed value)", pre_wsi = { warm_T_K = 451.0, coolant_supply_return_K = [440.0, 451.0] }, reason = "WSI-1.0 D8 LOW growth moves the LOW/WARM boundary 6.1 m aft on the blades; WARM keeps its load on less area", warm_T_K = 488.0, coolant_supply_return_K = [477.0, 488.0], junction_max_K = 523.0, junction_margin_K = 35.0, water_design_pressure_MPa = 2.5, alternatives = "B: nominal +10 % LOW growth, WARM ~476 K; C: nominal-only growth, WARM ~463 K", source = "work/wayfarer-systems-integration/wsi/systems.py main() (low.placement)" }
+
+[[technology]]
+id = "FT-10"
+name = "High-modulus CNT-composite primary longerons (stiffness sensitivity only)"
+status = "SENSITIVITY (not used by WSI-1.0)"
+level = "C"
+decision = "WSI Phase I (owner brief 2026-11-28 11:35Z, WSI-D): the stability closure proceeds with Track R materials (CFRP-HM rails, Ti-6Al-4V hub); stronger fictional materials are a labelled sensitivity, never the closure path (owner Phase III rule)"
+principle = "Global bending stiffness of a laced column scales with E x A x r^2; a higher specific modulus buys the same EI with less mass."
+precedent = "M55J/cyanate-ester high-modulus CFRP (E ~300 GPa UD, ~260 GPa as a 70 % 0-degree tube) flies in space structures today; lab CNT yarns reach 100-200 GPa with short-gauge strengths of 3-5 GPa."
+limitation = "Qualified long-length CNT composites do not exist; compression and interlaminar strength, joint efficiency (~0.6 for bonded/bolted composites), creep above ~400 K and matrix radiation tolerance are open."
+advance = "F-CNT-CFRP tube at E 350 GPa, rho 1550 kg/m3, Fc 1000 MPa (PSA allowables FCNT) with metallic end fittings at >= 0.6 joint efficiency, kept inside the shadow cones and below 420 K."
+adopted = { E_GPa = 350.0, rho_kg_m3 = 1550.0, Fc_MPa = 1000.0, T_max_K = 420.0, joint_efficiency = 0.6, used_by = "none (sensitivity in PSA closure runs only)" }
+dependents = []
+consequence = "None for WSI-1.0 (owner WSI-D2 2026-12-02: no CNT): the Track R CFRP-HM rails carry the closure; FT-10 only shows the further mass a fictional material would save."
+source = "work/wayfarer-systems-integration/wsi/coupled.py material_table(); work/primary-structural-architecture/phase2/allowables.toml FCNT"
+
+[[technology]]
+id = "FT-11"
+name = "IMLI-class farm insulation at scale (T1-B)"
+status = "APPROVED"
+level = "B"
+decision = "WSI-1.1 T1-B (owner 2026-12-04 06:28Z): improved farm insulation instead of more LOW radiator"
+principle = "Radiative heat flux through a multilayer blanket falls roughly as 1/N with the layer count N at fixed layer density; support conduction does not change with the blanket, so a third of the 20 K and 3 K ingress (support_factor 1.5) is untouched by layers."
+precedent = "Conventional MLI (double-aluminized Mylar/Kapton with Dacron net) at about 0.045 kg/m2 per layer; Integrated MLI with discrete low-conductance polymer spacers (Quest Thermal IMLI, NASA SBIR and flight demonstrations) reaches lower areal mass per layer at equal or better per-layer performance; thermal intercepts on cryogenic supports are standard practice (Spitzer, JWST, ZBO tank tests)."
+limitation = "IMLI is demonstrated on square-metre to tens-of-square-metre panels, not on 51,000 m2 of vessel envelope for six years; seam, penetration and edge losses grow with blanket size; micrometeoroid cover and outgassing over the mission are unqualified at this scale."
+advance = "An IMLI-class blanket at 0.030 kg/m2 per layer including cover, with conventional per-layer radiative performance, installed as 50 layers on all 13 vessels and 10 inner layers on the 6 helium-3 vessels, plus support thermal intercepts at the 20 K shield."
+adopted = { layers_20K = 50, areal_kg_m2_per_layer = 0.030, blanket_20K_kg_m2 = 1.5, inner_layers_3K = 10, leak_factor_20K = 0.867, leak_factor_3K = 0.694, envelope_growth_mm = 8.0 }
+dependents = ["fuel_storage.mli", "fuel_storage.cooling", "LOW one-loop margin (thermal_ledger.low)", "cryocooler stations", "tankage mass"]
+consequence = "If the areal mass is not reached (conventional 0.045 kg/m2 per layer), the insulation weighs 33.9 t more than adopted (net +33.9 t dry instead of -8.5 t, about +92 t departure); if the per-layer performance is not reached, the LOW one-loop margin (+90 kW) is consumed first and T1-A (WARM boundary 3.5 m aft, 521 K) is the fallback."
+source = "work/wayfarer-systems-integration/wsi/t1b.py -> results/wsi11/t1b.json"

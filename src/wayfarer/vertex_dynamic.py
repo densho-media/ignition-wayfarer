@@ -69,7 +69,7 @@ def audit(s):
     g = ve.config(s)['geometry']; st = ve.stations(s); cs = vs.coils(s); m = ve.mass_estimate(s); M = _j(MAGNET_PATH)
     SR = _j(STRUCTURE_PATH)['report']; SO = _j(vso.EVIDENCE_PATH); q = s['physics']['operating_point']; rad = s['radiators']
     m0 = M['candidates'][0]; pl = M['plasma']; mag = m0['magnet']; loads = {x['id']: x for x in SR['load_cases']}
-    pw = vso.power_points(s); A = vso.allocation(s); mi = op.mission(s); b = op.burn(s)
+    pw = vso.power_points(s); A = vso.allocation(s); mi = op.research_mission(s); b = op.burn(s, research=True)
     area = rad['effective_area']['value']; T = rad['temperature']['value']; e = rad['emissivity']['value']
     recomputed = area*e*SIGMA_SB*T**4
     pulse_mission = pw['mission']/pl['yield_J']
@@ -404,7 +404,7 @@ def heat(s, C, cid, br, shield, f_hot=1.0, f_coil=1.0, leak=None, sink=0.0, src=
     """One engine at the mission point: the 1.6B budget (vso.budget, unchanged) with the photon/neutron deposition scaled by the mechanism's
     hardware and coil sky factors (shielded: everything sits behind the liner, so the hardware factor), leakage at its 1.4 share or `leak`,
     an added radiating sink, and `src` scaling the photon/neutron output (a requirement screen, not an energy-consistent source case)."""
-    r, U, k = _row(s, C, cid, br); A = vso.allocation(s); Pf = op.burn(s)['peak_jet_power_W']/4/U['useful_share']
+    r, U, k = _row(s, C, cid, br); A = vso.allocation(s); Pf = op.burn(s, research=True)['peak_jet_power_W']/4/U['useful_share']
     B = vso.budget(s, r, U, Pf, k, shield, leak); lo = B['brackets']['low']
     cold = 0.0 if shield else lo['cryo_W']+lo['refrigeration_W']; hot = lo['photon_neutron_W']-cold
     pn = src*(hot*f_hot+cold*f_coil); rej = pn+lo['leak_reject_W']+lo['loss_reject_W']; cap = A['per_engine_W']+sink
@@ -451,7 +451,7 @@ def budget(s, A, PT, TR, DY):
 def mission(s, A, CR, PT, TR, DY):
     """Brief 7F: the mission is held (thrust, exhaust speed, burn time unchanged); each candidate's added mass against the 174 t departure
     margin, and the acceleration it costs at the canon thrust."""
-    M = A['mass']; b = op.burn(s); m0 = M['departure_kg']; rows = []
+    M = A['mass']; b = op.burn(s, research=True); m0 = M['departure_kg']; rows = []
     boot = DY['startup'][NOM]['mass_kg']['flywheel']/4      # one bootstrap store shared by the cluster (one engine ignites at a time)
     added = dict(static=0.0, C1=CR['pair_kg'], C2=boot, C3=PT['best']['added_kg'][NOM], C4=TR['added_kg'])
     added['HYBRID'] = added['C2']+added['C3']+added['C4']

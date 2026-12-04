@@ -1,0 +1,53 @@
+# WSI-1.0 production promotion (owner brief 2026-12-02, sections 6 and 11): every surface contact the vehicle inspection finds between a
+# checked production part (hull casing, crew route, refuge, storeroom, fittings, rotor mechanisms, storage packs) and any other geometry
+# must match one entry here, and every entry must still match a contact (no stale entries). Contacts are "A:B" with A the checked part;
+# a and b are fnmatch patterns on the object names. kind PENETRATION or MOUNT is a designed contact (accepted, with what is not modelled);
+# kind OPEN is a real spatial conflict between the two models, left visible in the geometry and listed as a remaining problem (TODO A).
+# Nothing here moves geometry or changes a number.
+
+[[clash]]
+id = "CL-01"
+kind = "PENETRATION"
+a = ["Hull_Aft_Body", "Hull_Forward_Collar", "Casing_*"]
+b = ["Arch_collar_*", "Arch_deck_*", "Arch_guide_*", "Arch_Node_Fittings", "Arch_hard_SH_0[456]", "Arch_keel_1[67]"]
+detail = "PSA primary structure through the casing. The production casing (Hull_Aft_Body r 6.0 m, Hull_Forward_Collar r 6.5 m, their seam strips) is a non-pressure MMOD/thermal skin; the TD-F bypass collar, the T-A farm thrust deck and guide frames, their Ti node fittings and (WSI-P27) the outboard sides of the airlock and dock portal cages run from the spine rails (r 5.0 m) out through it. Each crossing needs a sleeved, sealed casing cut-out; the casing stays a closed proxy, cut-outs not modelled."
+problem = "WSI-P23"
+
+[[clash]]
+id = "CL-02"
+kind = "PENETRATION"
+a = ["Hull_Aft_Body", "Casing_*"]
+b = ["Arch_NaK_*", "Arch_H6A_*_DrainLine"]
+detail = "Thermal lines through the casing. The NaK L2 branches leave the casing at the L2 section (x 14.1-19.4 m) for the L2 headers, the H6a drain lines leave it aft for the blade-root drain recovery, and the NaK mains run 0.06 m inside the 6.0 m casing proxy (a 150 mm casing would cut them: the section 4 casing item). Penetration sleeves and the casing thickness are not modelled."
+problem = "WSI-P23"
+
+[[clash]]
+id = "CL-03"
+kind = "MOUNT"
+a = ["Ext_HGA_*_Boom", "Ext_Optical_Boom"]
+b = ["Arch_trans_00"]
+detail = "The comms booms start on the thrust ring (production exterior hardware); in WSI the thrust ring is PSA's transverse frame 00, so each boom root lands on that frame. Root fitting not modelled."
+problem = "WSI-P23"
+
+[[clash]]
+id = "CL-10"
+kind = "MOUNT"
+a = ["Airlock_EVA"]
+b = ["Ext_EVA_Rail_Aft"]
+detail = "The aft EVA handrail ends at the EVA airlock's outer hatch by design (production exterior hardware: the suited crew clip from the airlock straight onto the rail). Rail end fitting not modelled."
+problem = "WSI-P27"
+[[clash]]
+id = "CL-11"
+kind = "PENETRATION"
+a = ["Hull_Aft_Body", "Hull_Forward_Collar", "Casing_*"]
+b = ["Arch_Casing_Sleeves_*"]
+detail = "WSI-P23 casing penetration sleeves (data/architecture/casing_penetrations.toml): one Ti collar per member or thermal line crossing the casing mid-surface, 30 mm sliding and thermal-isolation gap, flexible boot. Each sleeve sits in the casing wall (and its seam strips) by design; the casing stays a closed proxy, so the cut-out itself is not modelled."
+problem = "WSI-P23"
+
+[[clash]]
+id = "CL-12"
+kind = "PENETRATION"
+a = ["Crew_Vestibule_*"]
+b = ["Arch_HubSvc_Tray_*"]
+detail = "WSI-P25 hub service trays (data/architecture/hub_services.toml) pass the despun vestibule drums' end walls in pressure-wall sleeves and run on the vestibule floor (the spine side) between them. The vestibule end walls turn with the drum when it synchronizes, so the sleeves cannot sit in them: they belong in a stationary end-wall collar on the spine (r 0.975-1.07, rotary seals at r >= 1.07, WSI-P28), which is a requirement and not drawn; its accommodation is checked dimensionally (wsi/p28.py: trays inside, crew port inside the seal planes, suited passage clear) and the marker shows where the collar and its sleeves go. Floor fixings are not modelled."
+problem = "WSI-P25 / WSI-P28"

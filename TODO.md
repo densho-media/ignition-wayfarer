@@ -263,6 +263,108 @@ Two layers on one model: an **experience layer** for visitors and an **engineeri
 first-order study; surge nozzle feasibility, propellant, heat and duration limits (FD-S1 is adopted but not shown feasible);
 short-duration thermal storage; propellant management; equipment protection; crew restraints; habitat architecture.
 
+## A — WSI-1.1 production configuration: remaining problems (owner briefs 2026-12-02 21:43Z, 2026-12-03 20:58Z)
+
+WSI-1.1 is the production configuration (docs/MODEL.md "Ship architecture WSI-1.1"). Each item is a real gap, declared in
+`data/architecture/deviations.toml` where a production check reports it; none is silently accepted. Squash and deployment wait for the owner.
+
+- [ ] **WSI-1.1 release (owner closeout brief 2026-12-04 06:28Z, release gate 11:09Z accepted the candidate; record `lab/studies/wsi-architecture/REPORT.md`).**
+      Decided: L1 APPROVED (DEV-12; body 355.99 m, body + Lance 367.99 m, hardware 387.7 m, outermost envelope ~389.7 x 90.0 m);
+      T1-B APPROVED and applied (farm insulation ingress x0.861, cryo input 1,471 -> 1,186 kW, LOW one-loop margin -197 -> +90 kW, dry
+      -8.5 t, departure 16,379.1 -> 16,355.9 t; register FT-11); M1: MAT2 a development candidate only (record section 4); R9-OD1..4
+      decided (below). Final candidate eb501b6 validated (record section 10; renderer memory: no growth, the check now reads after one forced GC). Open: the squash onto main (owner authorization) and the live check; then WSI closes as an initiative and its open items stay as single engineering items. Skirt struts r 0.14 m (D2 vessels at 1.5 g, margin
+      +0.04; ledger row first order); slide 0.60 m vs contraction 0.374 m + 0.20 m dishing (margin 0.026 m).
+- [ ] **T1-B residual requirements (FT-11).** IMLI-class blanket at 0.030 kg/m2 per layer with conventional per-layer performance, 6-year
+      life and MMOD cover (unmet areal mass: +33.9 t; unmet performance: the +90 kW margin goes first, T1-A is the fallback); cooler-head
+      ORU swap inside the 1.5-day helium-3 hold; the 8 mm vessel-envelope growth is not drawn (below proxy resolution).
+- [ ] **MAT2 structural sensitivity (owner 2026-12-04: approved as a future development candidate, not in WSI-1.1).** PSA re-closed it on
+      WSI-1.1 (b17226d, P4_MAT2_WSI11h_byp: 1,451.7 t, -304.8 t vs the hardened current record, ~-820 t departure, f1 0.129/0.189 Hz,
+      collar:18-20 x2.0); still to do: the 46-event damage sweep and the R9 slide travel on MAT2, and a WSI re-convergence evaluated with the
+      future propulsion architecture and its structural thrust requirements (Fiji Drive initiative); allowables need coupon -> element -> cassette tests; HM
+      fibre supply (Earth import or lunar-orbit line) and the radiation dose budget behind the shield stay OPEN.
+- [ ] **WSI-P20 Overall length envelope (DEV-10).** Owner 2026-12-03: the 341.93 m body and ~373.7 m overall hardware (12 m Lance,
+      19.73 m Vertex overhang) are accepted working prototype dimensions; do not shorten the ship. The deviation from the Drive WORKING
+      220-360 m envelope stays until an explicit canon reconciliation.
+- [ ] **PROP-WSI Propulsion capability initiative (owner 2026-12-03, proposal only).** 21.8 MN / ~0.16 g at 13,886 t is the current WSI
+      operating point, not the final Track F capability; 0.016 c stays the maximum reference velocity. A separate task (not started) covers
+      thrust and acceleration profiles, Fiji capability, engine mass, power, exhaust velocity, propellant, heat, radiation, structural load
+      envelopes, crew tolerance and whole-ship coupling; no proportional enlargement assumed.
+- [ ] **WSI-P09 He-3 storage density (DEV-09).** The T-A He-3 vessels are sized at the he3.py bounded 58.748 kg/m3; the owner-screen
+      58.61 kg/m3 leaves them 0.24 % short. A reference He-3 EOS check decides; a 0.2 m vessel stretch closes it if 58.61 stands.
+- [ ] **WSI-P18 Vessel seats (PSA re-check).** Skirt struts re-sized to r 0.135 m (worst 1.5 g buckling margin +0.10, +1.8 t, +3.6 W
+      conduction) and the forward V-link slide to a 0.60 m stroke (contraction 0.315 m + 0.20 m guide dishing); DEV-04/05 closed. PSA re-checks
+      the deck seats with the new strut section; the margins hold only at today's vessel masses (see WSI-1.1 mass convergence).
+- [ ] **WSI-P19 Lateral CG trim (DEV-06/07, interface requirement).** He-3 and H2 cannot load with zero lateral moment (538 and
+      459 t m): lateral CG <= 0.072 m at departure, worst 0.050 m in the balanced burn, trimmed by 1.9 % differential thrust (5 % limit,
+      PROTOTYPE) backed by RCS. A requirement on the propulsion initiative (PROP-WSI) and GNC; the per-species check is kept.
+- [ ] **WSI-P17 Radiator datum frame (PSA re-check).** The aft root (axial datum) of each blade lands on a new Al-Li station frame
+      at x -79.33 (SH-08, r 0.40 x 15 mm, 3.2 t, ring moment 2.6 MN m from a 5.1 MN m couple per blade, `wsi/p17_roots.py`); the forward root
+      and the stays slide and keep their Ti clamps. PSA re-verifies the frame and the clamp bending in its model.
+- [ ] **WSI-P21b H6a section S0 view (WSI-P21 done; bounded 2026-12-03, `wsi/p21b.py`; reconciled at the release gate: 2.0 MW/ppm is
+      the plume-side share by reciprocity, 2.10 x the 0.0045 sheet-side factor; 784 ppm kept; the plume radiation itself goes to the Fiji
+      Drive initiative).** The aft 21.65 m HOT sheet is fed as section
+      S0 (33.1 t) and credited at the ISSA 20 % margin. Bounded: coast 1.53 GW of the 1.61 GW credit is available (drive-bay blockage 4.7 %
+      per face), burn 1.54 GW before plume radiation; the plume takes 2.0 MW per ppm of jet power it radiates, so the credit holds only below
+      ~784 ppm. The plume photon share of the Track F drive is OPEN (Vertex 1.5 needs < 0.59 % of yield): owner/propulsion decide. The reserve
+      at fixed flow raises T_in 46 K to 2,037 K, inside the 2,050 K PROTOTYPE limit. Without S0 the owner-approved reserve is 76.34 MW.
+- [ ] **WSI-P13 / WSI-P15 thermal (P13 bounded 2026-12-03, `wsi/p13.py`).** A flat three-layer bulkhead stack runs 1,347-1,573 /
+      1,244-1,454 / 993-1,167 K and passes up to +4.31 MW into L2 (+9.3 % of its load; L2 has zero margin); layer 2 and 3 materials (Ti,
+      Au on Ti) are over their ratings. Decision: refractory layers 2-3 and the Monte Carlo rerun (`lab/studies/graded-thermal-blade`)
+      with the V-groove venting; L2 +0.9 m would cost ~80 MW of HOT. The HOT reactive reserve after trunk shading stays a working result.
+- [ ] **WSI-P28 Transfer-drum end-wall sleeves (new 2026-12-03, `wsi/interfaces.py`; checked 2026-12-04).** The hub trays (r 0.985-1.05)
+      cross the end walls of the rotating transfer drum: they need a stationary end-wall collar on the spine (r 0.975-1.07) with the drum
+      rotary seals at r >= 1.07; the suited walk at r 1.45 keeps 0.03 m. CL-12 text corrected (it said "stationary on stationary").
+      Accommodation checked at the release gate (`wsi/p28.py`): trays inside the collar (10/20 mm), crew port inside the primary seal
+      planes (0.10 m), detoured trays 0.157 m clear of the suited passage, chamber depth 0.855 m. DEVELOPMENT LIMITATION: the collar is not
+      drawn (it splits the rotating vestibule inner wall, a human-entry pack change); no structural, pressure or seal qualification claimed.
+- [ ] **WSI-1.1 interfaces (2026-12-03, `wsi/interfaces.py`).** The 32 designed rotor gaps all hold their allowance stacks (station load
+      59.7 kN, magnetic bearings >= 6.2 MN/m per station; drum gap needs 26.5 of 30 mm). Touchdown clearance is fully allocated (margin 0):
+      bearing stiffness and the 2 mm control margin are requirements, not results. ECLSS ducts 5.8 m/s, 707 Pa (PROTOTYPE sizes).
+- [ ] **WSI-1.1 hardened structure record (PSA 23b015f, 2026-12-04).** PSA re-applied SH-01..10 on the it2 sections: the SH-03 shelter links
+      at research X 107.65/109.25 excite a lateral mode of the forward collar (az 30, r 34-36, X 141-197) and drop lambda to 1.19 unless
+      collar:18-20 grow to 1.5 x radius (+2.2 t); the re-closed hardened record P4_WSI11i2h_byp is 1,756.5 t with the SH members inside
+      (lambda 2.97-3.19, f1 0.106/0.158 Hz, bypass lambda_dmg >= 1.50). WSI-1.1 keeps its booked line (1,764.3 t it2 + SH-01..10 27.7 t +
+      SH-03 path 10.4 t), which bounds the verified record by about 33 t, so the converged point stands (16,355.9 t after T1-B). Production still draws the it2
+      sections and carries SH-03 as a mass row only; the collar:18-20 fix is a requirement of SH-03 and enters production with the next
+      structure promotion, together with the hardened member sizes (member indices of structure_hardening.toml must be re-mapped).
+      DEVELOPMENT LIMITATION (release gate 2026-12-04): as drawn (it2 sections + SH geometry, collar:18-20 at it2 radius) the SH-03 collar
+      mode is PSA's lambda 1.19 case; the booked mass does not implement the fix.
+- [ ] **R9 requirements (owner decisions 2026-12-04, `lab/studies/wsi-architecture/R9_ASSESSMENT.md`, release record section 5).** OD1: S-HUB cut (DC-5)
+      accepted residual risk with the R9-D sleeve and separation items 2-5. OD2: R9-A crush stops adopted (144, 2.5 t; gap 0.30 m vs worst
+      travel 240 mm, no restraint in ordinary operation); crush-stroke absorption >= the 502 kN case at every station stays a PSA sizing
+      requirement. OD3: no collar string; ring-local survival 72 h booked; common modes stay registered (hub cut, aft generation, one power
+      coupling and one crew port per ring, refuge/manifold/coupling within 2.5 m, hub coolant, one A26 mast); the collar string remains the
+      future alternative. OD4: IVA suit family (no PLSS, >= 60 min breathing and bounded vacuum exposure, passage circle <= 0.80 m,
+      donning < 2 min, never EVA-qualified); suit pattern and sizing, glove dexterity, leak rate and casualty transfer (RESCUE blocked at
+      the 0.90 m ring-B port) are human-systems development items.
+- [ ] **Brow and guide-plane displacement (PSA P3 note).** The 412 mm was the farm forward guide plane (X 190.28) binned as Brow; the Brow moves
+      ~160 mm aft at departure, tilt 0.04 deg steady / 0.3 deg engine-out. Function limits agreed as PROTOTYPE; open: Eye jitter under TVC (IV.4),
+      shutdown profile (IV.4), IMU + star-tracker co-mount plate at the bending node (WSI to place).
+- [ ] **PSA Phase IV return (c089494, 2026-12-03).** Taken into the hardened WSI-1.0: robust target lambda >= 2.2 / f1 >= 0.105 and the
+      P4_WSI10_robust structure mass (1,412.1 t incl. fittings, first-order coupled update; member geometry unchanged until PSA exports
+      members). Next snapshot WSI-1.1: MAT2 (1,187.7 t, CFRP-HM allowables unqualified) from a member-level export. SC-06R: survive the loss
+      of a full rail pair at any station (X -55 and X +1 catastrophic today); owner 2026-12-03: pair-loss bypass at X -55 and X +1, six paired rails kept. PSA sized it per damage event (3b986f6, P4_WSI10_robust_byp2@9c94eaf: 1,479.6 t, +67.5 t, lambda 2.59, f1 0.106 Hz; residual lambda after a pair loss: X -55 shutdown-only 1.02-1.42, X +1 reduced 1.48-2.10; R3 fittings stay +110 t). Not yet in the built members or the hardening rows: take it with WSI-1.1. R9: damage classes and concepts assessed (see R9 decisions below; no second spine). R4 distributed
+      spine/deck transfer at X 106-110 unsized (junction crew passage).
+- [ ] **WSI-P08 / P10 GNC.** IMU: 2-of-3 cluster on the nav plate at WSI x 88.75 (PSA R5: notch at 0.8 f1, 0.6 s loop budget; no aft backup). Ring 2x spin within 3 % of f1 at half tanks: ring balance tolerance or mid-burn spin change (PSA R6). C-01: fault shutdown ~2 s, startup ~30 s (PSA R8). Closed-loop TVC and the ring-spin crossing on flight hardware (bounded, not closed).
+- [ ] **WSI-P22 Collar inside the shield shadow (PSA re-check).** Every collar, farm-deck and guide node at r >= 34.9 m moved 1.05 m
+      inward (SH-07; 2 m truss depth kept) and node fittings capped at r 36.9 m: outermost structure r 36.71 m, DEV-11 closed, rotor sweep
+      clear. Geometric shadow only: dust and radiation protection of the collar are not validated. PSA re-verifies the shorter radial members.
+- [ ] **WSI-P23 Casing penetrations (CL-01, CL-02, CL-11; designed).** Every member and thermal line crossing the 150 mm casing has a
+      Ti sleeve with a 30 mm sliding gap and boot (`casing_penetrations.toml`), and the NaK mains run inboard at r 5.62 m. Open: the casing
+      stays a closed proxy (cut-outs, seals and boot materials not modelled; sleeve mass is a first-order ledger row).
+- [ ] **WSI-P25 Hub services (CL-12, designed).** Risers, manifold and six spine trays carry HVDC, data, refuge feed and ECLSS-A/B
+      air, coolant and water from the hub rack to both fluid couplings (`hub_services.toml`). Open: duct and tray sizes are PROTOTYPE
+      (no flow or pressure-drop calculation); the vestibule end-wall sleeves are not modelled. The four trays beside the two crew ports
+      step out to 34 deg either side of each port over its length (`tray_detour`; the full pipeline's HUM-001 route sweep found the suited
+      climb out of the spine 0.20 m into them); the suited walk round the vestibule clears the trays by 0.023 m, the tightest route margin.
+- [ ] **WSI-P26 Rotor swept volumes.** CL-07 and CL-08 are closed: no stationary part lies in either ring's full-revolution sweep at
+      the 0.10 m allowance except the designed bearing gaps (`wsi/rotor_sweep.py` (WSI branch, lab/studies/wsi-architecture), results/hardening/rotor_sweep_cp1*.json).
+      Open requirement: the despun drum doors run on a 30 mm gap, below the 0.10 m deflection/play/assembly allowance; the drum
+      bearing stiffness must hold the door gap, or the gap grows.
+- [ ] **WSI-P27 Spine bore and forward fittings.** Trunk, refuge, shelter, airlock and docks are clear of the PSA truss
+      (`structure_hardening.toml` SH-01..06; first-order sizing, PSA re-verifies the cone saddle, shelter ring frames, portal cages and
+      collar fittings). CL-09 closed by the SH-09 and SH-10 K-braces (az 66 and 4, r 5.30, first-order; PSA re-verifies).
+
 ## O — Wayfarer Operating System track (owner brief 2026-11-21)
 
 The website as the ship's interface: one ship, one operating system, multiple devices. Rules: AGENTS.md "Wayfarer Operating
@@ -325,9 +427,14 @@ go. Evidence classes: HW (real device), EMU (emulation), SW (software WebGL/llvm
   reverse Z). Physics, traversal, gravity transitions, mechanisms, EVA and controls unchanged; checked in the actual web export.
 - [ ] **GFX-6 — Adaptive quality profiles. AFTER GFX-2 and GFX-5.** High/Medium/Low with a manual override, stable automatic choice,
   stored apart from the control profile; generalizes the MOB-001 touch scale (and its P05 tuning) rather than adding a second one.
+- [ ] **GFX-9 — Viewer scaling initiative (registered by the owner at the WSI-1.1 release gate, 2026-12-04; not started).** Draw-call
+  reduction, repeated-component instancing, mesh and material deduplication, selective subsystem loading, an LOD architecture, GPU and
+  renderer-memory performance, all keeping individual equipment inspection (one ID, one pick per placement). Baseline: 11.76 MB, 5,829 draw
+  calls, 1.76 M triangles (`references/evidence/gfx_viewer_wsi11.json`). Builds on GFX-4 and GFX-7; its own task and owner go.
 - [ ] **GFX-7 — Assets and loading. 7A READY after GFX-1A, the rest AFTER GFX-3.**
-  - 7A The viewer download is 11.70 MB of its 12 MB budget (FPS V1.1, measured 2026-11-19; 11.38 MB at Vertex 1.2): Draco quantization, meshopt or selective loading of
-    inspection detail, measured, before any further geometry pushes it over (never raise the budget silently).
+  - 7A The viewer download is 11.76 MB of its 12 MB budget (WSI-1.1, 2026-12-04, after JSON slimming, a packed nodes table and 9-bit Draco
+    normals took it from 12.89 MB; `references/evidence/gfx_viewer_wsi11.json`). Only 0.24 MB of headroom: meshopt, position quantization or
+    selective loading of inspection detail, measured, before the next geometry growth (never raise the budget silently).
   - 7B Texture budgets, mipmaps and formats (S3TC desktop today; ETC2/ASTC or KTX2 for phones) once textures exist.
   - 7C Cache and wasm start-up cost; reusable material assets; generated render LODs. Deterministic, content-named outputs kept.
 - [ ] **GFX-8 — Cross-browser and devices. AFTER GFX-1D, continuous.** Chromium, Firefox, Safari where accessible, desktop discrete and
@@ -485,7 +592,12 @@ packet (Q_src, T_src; H2 mdot, p, T, phase, enthalpy in/out; field/plume/dose ke
   (210 MW at burnout, with F03); Heat Debt buffer for 50-80 MW bursts; the hot coolant choice. The Q38 candidate panels are removed (owner,
   2026-11-01); the RAD-ZONE sections aft of the rings reject the 5 MW warm base load and the 1 MW low-temperature load in every mode, burns included (Graded Thermal Blade). Keep all three loops separate.
 
-- [ ] **F03 — Integrate electrical, black-start and survival power. AFTER B02; F02 architecture set 2026-10-31 (drive tap 210 MW for the burn heat pumps).** Size/place owner-released A/B distribution,
+- [ ] **Open items carried from the ISSA and WSI initiatives (both closed with the WSI-1.1 release, owner 2026-12-04; record
+      `lab/studies/wsi-architecture/`).** Each is a single engineering item, none reopens the architecture: WSI-P08/P10 GNC (node IMU x 89
+      passes 4 of 5 states; 2x spin crossing at 10-20 % propellant left), C-01 transient, RAD-R, L1 900 K reject radiator, side and
+      structure shielding, the hot-loop pressure boundary (Track R), the EPS-G1 generator after a district pick.
+
+- [ ] **F03 — Integrate electrical, black-start and survival power. AFTER B02; F02 architecture set 2026-10-31 (drive tap rated 210 MW; EPS-A running work ~82 MW nominal).** Size/place owner-released A/B distribution,
   storage, survival reserve and drive-off generation; preserve category suballocations and failure domains.
   **Done when:** required operating/black-start/failure states consume sourced budgets and endurance, with matching geometry and
   presentation. Finite batteries alone cannot become a six-year energy source.
@@ -542,7 +654,7 @@ physical item once, reuse existing envelopes and do not fund components twice. N
   G01 allocation (2026-10-31, `references/evidence/g01_allocation_2026-10-31.json`) splits this into: ECLSS unit masses/powers and 98 %
   water recovery; an O2/buffer-gas bottle farm beside the refuge (none placed; 41 72 h case O2 30.24 kg for 12); the refuge cartridge
   loop, water, dosimetry, comms and first-response kit; suppression media and backup breathing; 52 m³ packaged food stowage and cold
-  chain (owner gate: the 10 t food category runs out on day 1,093); medical diagnostics and sample storage; Seraph dock power (with F03);
+  chain (owner 2026-11-27: provisioning is per mission in dry-store containers; the 10 t line is about 7-10 months of crew consumables for 12, ISSA Phase II); medical diagnostics and sample storage; Seraph dock power (with F03);
   machinery mounts (S24); a black-box rack in the refuge/ops.
 
 - [ ] **G03 — Integrate selected workshop and service district. AFTER D04/F02/F03 and equipment release.** Package approved
@@ -776,8 +888,9 @@ candidates of all nine classes are separate accessory assets (docs/ACCESSORIES.m
     Radiator blades cannot be isolated one by one: their cells carry no lineage below Assembly_THERMAL in the export (the viewer's
     Group scope reads the manifest lineage); a blade-level lineage in export/godot.py would add it. Later (P3): exploded views,
     section planes and cutaways.
-  - Build sequence (`engineering/build/`, lab/studies/assembly-sequence): owner review of the step order; then grow it with the
-    design (split steps as parts gain detail, the assembly yard once it is designed).
+  - Build sequence (`engineering/build/`, lab/studies/assembly-sequence): owner review of the ten-stage order (revised for the WSI
+    hardening 2026-12-03, habitat before the propellant vessels); a `web` run to check per-part coverage of the Arch_ selectors; then grow
+    it with the design (split steps as parts gain detail, the assembly yard once it is designed).
   - Visual identity (WEB-005, docs/WEB_IDENTITY.md): owner answer on a radiation-shielding function of its own (the site files WL-008 and P05 under
     SHIELD). Real-GPU check that the fixed scene layer costs nothing while scrolling.
 - [ ] **P03 — Optional compliant-tether stress study. PARKED, owner-led.** Do only when OD-038/required interaction needs it; do not

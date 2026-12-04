@@ -510,7 +510,9 @@ def validate(s, source_map):
     overall = forward_shield.overall_length(s)
     # Pass 7 (owner choice 2026-10-31, full return): the return-propellant torus grows the body; the envelope is the toml's min/max.
     env = s['ship']['length']
-    require(length > 0 and env['min'] <= overall <= env['max'],
+    # WSI-1.1 (2026-12-04): a body + Lance length outside the envelope passes only as a declared architecture deviation (DEV-12), never silently.
+    import architecture
+    require(length > 0 and not architecture.undeclared(s, 'spec.length_envelope', architecture.length_envelope(s)),
             f"Overall ship length INCLUDING the Dust Lance must stay inside the {env['min']:.0f}-{env['max']:.0f} m WORKING envelope")
     require(all(a < b for a, b in zip(station_xs, station_xs[1:])), 'Station order')
     require(type(p['radiator_ribbon_count']) is int and 1 <= p['radiator_ribbon_count'] <= 2, 'Study ribbon count')
@@ -646,6 +648,9 @@ def validate(s, source_map):
     display_poses(s)
     # FUT-004 First Ignition timeline: phase order, key segments, thrust-with-locked-rings and the 07!A39 radiator order.
     flight_timeline.validate(s, source_map)
+    # WSI-1.0 ship architecture (owner 2026-12-02): the architecture data agree with the spec (length, blades, ledger closure, owners).
+    import architecture
+    require(not architecture.check(s), f'Architecture: {architecture.check(s)}')
     # OWN-002 (F1) owner answers of 2026-10-03b: mass basis, Q35 timing, WORKING targets and the pending checks owned by FWD-001 / HAB-001.
     for label, failures in (('Owner targets provenance', owner_targets.source_failures(s, source_map)), ('Owner targets', owner_targets.failures(s))):
         require(not failures, f'{label}: {failures}')

@@ -473,9 +473,12 @@ def main():
     ap.add_argument('--renders', type=Path, default=ROOT/'runs/renders/p1/eva/fit'); ap.add_argument('--size', type=int, default=800)
     ap.add_argument('--vehicle', type=Path, default=ROOT/'assets/wayfarer/WF_WAYFARER_001.blend'); ap.add_argument('--no-route', action='store_true')
     ap.add_argument('--step', type=int, default=1); ap.add_argument('--vstep', type=int, default=1, help='every Nth body vertex (1 = all; >1 only for quick iteration)'); ap.add_argument('--route-only', action='store_true')
+    ap.add_argument('--no-renders', action='store_true', help='numeric checks only (WSI hardening: renders only for targeted holds, run separately)')
     ap.add_argument('--self-test', action='store_true', help='only the coverage negative control (holes must be detected)')
     ap.add_argument('--assets', type=Path, help='suit asset folder (a study build such as the compact PLSS, ASSET-10); default assets/characters')
     args = ap.parse_args(argv)
+    if args.no_renders:
+        args.renders = None
     if args.assets:
         global ASSETS
         ASSETS = args.assets.resolve()

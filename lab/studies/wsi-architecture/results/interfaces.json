@@ -1,0 +1,788 @@
+{
+ "status": "STUDY / PROTOTYPE (WSI-1.1 CP2)",
+ "loads": {
+  "spin_rad_s": 0.41887902047863906,
+  "I_spin_kg_m2": 148500000.0,
+  "gyro_Nm": 108565.64841198294,
+  "station_span_m": 1.9,
+  "F_gyro_N": 57139.81495367523,
+  "F_imbalance_N": 5053.237453357751,
+  "F_station_N": 59666.43368035411
+ },
+ "bearing": {
+  "air_gap_mm": 30.00000000000003,
+  "touchdown_clearance_mm": 15.000000000000124,
+  "load_budget_mm": 9.554487559117035,
+  "stiffness_required_N_m": 6244859.63388162,
+  "tilt_rad": 0.010057355325386354
+ },
+ "drum": {
+  "gap_mm": 30.0,
+  "stack_mm": {
+   "rotor_excursion": 9.554487559117035,
+   "tilt_at_collar": 8.5487520265784,
+   "thermal": 2.419,
+   "drum_bearing_runout": 2.0,
+   "collar_tolerance": 2.0,
+   "seal_compliance": 2.0
+  },
+  "required_mm": 26.522239585695438,
+  "margin_mm": 3.4777604143045626
+ },
+ "gaps": [
+  {
+   "stationary": "Crew_Vestibule_1",
+   "rotating": [
+    "Crew_Tube_1_1_Hatch",
+    "Crew_Tube_1_1"
+   ],
+   "ring": "A",
+   "kind": "crew_vestibule",
+   "nominal_gap_mm": 30.0,
+   "allowance_mm": {
+    "rotor_excursion": 9.554487559117035,
+    "tilt_at_collar": 8.5487520265784,
+    "thermal": 2.419,
+    "drum_bearing_runout": 2.0,
+    "collar_tolerance": 2.0,
+    "seal_compliance": 2.0
+   },
+   "required_mm": 26.522239585695438,
+   "margin_mm": 3.4777604143045626,
+   "requirement": "drum bearings hold the despun drum within 2 mm runout; the rotor within the bearing requirement; collars within 2 mm"
+  },
+  {
+   "stationary": "Crew_Vestibule_1_Door_1",
+   "rotating": [
+    "Crew_Tube_1_1_Hatch",
+    "Crew_Tube_1_1"
+   ],
+   "ring": "A",
+   "kind": "transfer_closure",
+   "nominal_gap_mm": 30.0,
+   "allowance_mm": {
+    "rotor_excursion": 9.554487559117035,
+    "tilt_at_collar": 8.5487520265784,
+    "thermal": 2.419,
+    "drum_bearing_runout": 2.0,
+    "collar_tolerance": 2.0,
+    "seal_compliance": 2.0
+   },
+   "required_mm": 26.522239585695438,
+   "margin_mm": 3.4777604143045626,
+   "requirement": "drum bearings hold the despun drum within 2 mm runout; the rotor within the bearing requirement; collars within 2 mm"
+  },
+  {
+   "stationary": "Crew_Vestibule_1_Door_2",
+   "rotating": [
+    "Crew_Tube_1_1_Hatch",
+    "Crew_Tube_1_1"
+   ],
+   "ring": "A",
+   "kind": "transfer_closure",
+   "nominal_gap_mm": 30.0,
+   "allowance_mm": {
+    "rotor_excursion": 9.554487559117035,
+    "tilt_at_collar": 8.5487520265784,
+    "thermal": 2.419,
+    "drum_bearing_runout": 2.0,
+    "collar_tolerance": 2.0,
+    "seal_compliance": 2.0
+   },
+   "required_mm": 26.522239585695438,
+   "margin_mm": 3.4777604143045626,
+   "requirement": "drum bearings hold the despun drum within 2 mm runout; the rotor within the bearing requirement; collars within 2 mm"
+  },
+  {
+   "stationary": "Crew_Vestibule_1_Door_3",
+   "rotating": [
+    "Crew_Tube_1_1_Hatch",
+    "Crew_Tube_1_1"
+   ],
+   "ring": "A",
+   "kind": "transfer_closure",
+   "nominal_gap_mm": 30.0,
+   "allowance_mm": {
+    "rotor_excursion": 9.554487559117035,
+    "tilt_at_collar": 8.5487520265784,
+    "thermal": 2.419,
+    "drum_bearing_runout": 2.0,
+    "collar_tolerance": 2.0,
+    "seal_compliance": 2.0
+   },
+   "required_mm": 26.522239585695438,
+   "margin_mm": 3.4777604143045626,
+   "requirement": "drum bearings hold the despun drum within 2 mm runout; the rotor within the bearing requirement; collars within 2 mm"
+  },
+  {
+   "stationary": "Crew_Vestibule_1_Guard_Aft",
+   "rotating": [
+    "Crew_Tube_1_1"
+   ],
+   "ring": "A",
+   "kind": "crew_vestibule",
+   "nominal_gap_mm": 30.0,
+   "allowance_mm": {
+    "rotor_excursion": 9.554487559117035,
+    "tilt_at_collar": 8.5487520265784,
+    "thermal": 2.419,
+    "drum_bearing_runout": 2.0,
+    "collar_tolerance": 2.0,
+    "seal_compliance": 2.0
+   },
+   "required_mm": 26.522239585695438,
+   "margin_mm": 3.4777604143045626,
+   "requirement": "drum bearings hold the despun drum within 2 mm runout; the rotor within the bearing requirement; collars within 2 mm"
+  },
+  {
+   "stationary": "Crew_Vestibule_1_Guard_Fwd",
+   "rotating": [
+    "Crew_Tube_1_1"
+   ],
+   "ring": "A",
+   "kind": "crew_vestibule",
+   "nominal_gap_mm": 30.0,
+   "allowance_mm": {
+    "rotor_excursion": 9.554487559117035,
+    "tilt_at_collar": 8.5487520265784,
+    "thermal": 2.419,
+    "drum_bearing_runout": 2.0,
+    "collar_tolerance": 2.0,
+    "seal_compliance": 2.0
+   },
+   "required_mm": 26.522239585695438,
+   "margin_mm": 3.4777604143045626,
+   "requirement": "drum bearings hold the despun drum within 2 mm runout; the rotor within the bearing requirement; collars within 2 mm"
+  },
+  {
+   "stationary": "Crew_Vestibule_1_Hatch_Frame_1",
+   "rotating": [
+    "Crew_Tube_1_1_Hatch",
+    "Crew_Tube_1_1"
+   ],
+   "ring": "A",
+   "kind": "entry_fixture",
+   "nominal_gap_mm": 30.0,
+   "allowance_mm": {
+    "rotor_excursion": 9.554487559117035,
+    "tilt_at_collar": 8.5487520265784,
+    "thermal": 2.419,
+    "drum_bearing_runout": 2.0,
+    "collar_tolerance": 2.0,
+    "seal_compliance": 2.0
+   },
+   "required_mm": 26.522239585695438,
+   "margin_mm": 3.4777604143045626,
+   "requirement": "drum bearings hold the despun drum within 2 mm runout; the rotor within the bearing requirement; collars within 2 mm"
+  },
+  {
+   "stationary": "Crew_Vestibule_1_Hatch_Frame_2",
+   "rotating": [
+    "Crew_Tube_1_1_Hatch",
+    "Crew_Tube_1_1"
+   ],
+   "ring": "A",
+   "kind": "entry_fixture",
+   "nominal_gap_mm": 30.0,
+   "allowance_mm": {
+    "rotor_excursion": 9.554487559117035,
+    "tilt_at_collar": 8.5487520265784,
+    "thermal": 2.419,
+    "drum_bearing_runout": 2.0,
+    "collar_tolerance": 2.0,
+    "seal_compliance": 2.0
+   },
+   "required_mm": 26.522239585695438,
+   "margin_mm": 3.4777604143045626,
+   "requirement": "drum bearings hold the despun drum within 2 mm runout; the rotor within the bearing requirement; collars within 2 mm"
+  },
+  {
+   "stationary": "Crew_Vestibule_1_Hatch_Frame_3",
+   "rotating": [
+    "Crew_Tube_1_1_Hatch",
+    "Crew_Tube_1_1"
+   ],
+   "ring": "A",
+   "kind": "entry_fixture",
+   "nominal_gap_mm": 30.0,
+   "allowance_mm": {
+    "rotor_excursion": 9.554487559117035,
+    "tilt_at_collar": 8.5487520265784,
+    "thermal": 2.419,
+    "drum_bearing_runout": 2.0,
+    "collar_tolerance": 2.0,
+    "seal_compliance": 2.0
+   },
+   "required_mm": 26.522239585695438,
+   "margin_mm": 3.4777604143045626,
+   "requirement": "drum bearings hold the despun drum within 2 mm runout; the rotor within the bearing requirement; collars within 2 mm"
+  },
+  {
+   "stationary": "Crew_Vestibule_2",
+   "rotating": [
+    "Crew_Tube_2_1",
+    "Crew_Tube_2_1_Hatch"
+   ],
+   "ring": "B",
+   "kind": "crew_vestibule",
+   "nominal_gap_mm": 30.0,
+   "allowance_mm": {
+    "rotor_excursion": 9.554487559117035,
+    "tilt_at_collar": 8.5487520265784,
+    "thermal": 2.419,
+    "drum_bearing_runout": 2.0,
+    "collar_tolerance": 2.0,
+    "seal_compliance": 2.0
+   },
+   "required_mm": 26.522239585695438,
+   "margin_mm": 3.4777604143045626,
+   "requirement": "drum bearings hold the despun drum within 2 mm runout; the rotor within the bearing requirement; collars within 2 mm"
+  },
+  {
+   "stationary": "Crew_Vestibule_2_Door_1",
+   "rotating": [
+    "Crew_Tube_2_1",
+    "Crew_Tube_2_3",
+    "Crew_Tube_2_1_Hatch"
+   ],
+   "ring": "B",
+   "kind": "transfer_closure",
+   "nominal_gap_mm": 30.0,
+   "allowance_mm": {
+    "rotor_excursion": 9.554487559117035,
+    "tilt_at_collar": 8.5487520265784,
+    "thermal": 2.419,
+    "drum_bearing_runout": 2.0,
+    "collar_tolerance": 2.0,
+    "seal_compliance": 2.0
+   },
+   "required_mm": 26.522239585695438,
+   "margin_mm": 3.4777604143045626,
+   "requirement": "drum bearings hold the despun drum within 2 mm runout; the rotor within the bearing requirement; collars within 2 mm"
+  },
+  {
+   "stationary": "Crew_Vestibule_2_Door_2",
+   "rotating": [
+    "Crew_Tube_2_1",
+    "Crew_Tube_2_3",
+    "Crew_Tube_2_1_Hatch"
+   ],
+   "ring": "B",
+   "kind": "transfer_closure",
+   "nominal_gap_mm": 30.0,
+   "allowance_mm": {
+    "rotor_excursion": 9.554487559117035,
+    "tilt_at_collar": 8.5487520265784,
+    "thermal": 2.419,
+    "drum_bearing_runout": 2.0,
+    "collar_tolerance": 2.0,
+    "seal_compliance": 2.0
+   },
+   "required_mm": 26.522239585695438,
+   "margin_mm": 3.4777604143045626,
+   "requirement": "drum bearings hold the despun drum within 2 mm runout; the rotor within the bearing requirement; collars within 2 mm"
+  },
+  {
+   "stationary": "Crew_Vestibule_2_Door_3",
+   "rotating": [
+    "Crew_Tube_2_1",
+    "Crew_Tube_2_3",
+    "Crew_Tube_2_1_Hatch"
+   ],
+   "ring": "B",
+   "kind": "transfer_closure",
+   "nominal_gap_mm": 30.0,
+   "allowance_mm": {
+    "rotor_excursion": 9.554487559117035,
+    "tilt_at_collar": 8.5487520265784,
+    "thermal": 2.419,
+    "drum_bearing_runout": 2.0,
+    "collar_tolerance": 2.0,
+    "seal_compliance": 2.0
+   },
+   "required_mm": 26.522239585695438,
+   "margin_mm": 3.4777604143045626,
+   "requirement": "drum bearings hold the despun drum within 2 mm runout; the rotor within the bearing requirement; collars within 2 mm"
+  },
+  {
+   "stationary": "Crew_Vestibule_2_Guard_Aft",
+   "rotating": [
+    "Crew_Tube_2_1"
+   ],
+   "ring": "B",
+   "kind": "crew_vestibule",
+   "nominal_gap_mm": 30.0,
+   "allowance_mm": {
+    "rotor_excursion": 9.554487559117035,
+    "tilt_at_collar": 8.5487520265784,
+    "thermal": 2.419,
+    "drum_bearing_runout": 2.0,
+    "collar_tolerance": 2.0,
+    "seal_compliance": 2.0
+   },
+   "required_mm": 26.522239585695438,
+   "margin_mm": 3.4777604143045626,
+   "requirement": "drum bearings hold the despun drum within 2 mm runout; the rotor within the bearing requirement; collars within 2 mm"
+  },
+  {
+   "stationary": "Crew_Vestibule_2_Guard_Fwd",
+   "rotating": [
+    "Crew_Tube_2_1"
+   ],
+   "ring": "B",
+   "kind": "crew_vestibule",
+   "nominal_gap_mm": 30.0,
+   "allowance_mm": {
+    "rotor_excursion": 9.554487559117035,
+    "tilt_at_collar": 8.5487520265784,
+    "thermal": 2.419,
+    "drum_bearing_runout": 2.0,
+    "collar_tolerance": 2.0,
+    "seal_compliance": 2.0
+   },
+   "required_mm": 26.522239585695438,
+   "margin_mm": 3.4777604143045626,
+   "requirement": "drum bearings hold the despun drum within 2 mm runout; the rotor within the bearing requirement; collars within 2 mm"
+  },
+  {
+   "stationary": "Crew_Vestibule_2_Hatch_Frame_1",
+   "rotating": [
+    "Crew_Tube_2_1",
+    "Crew_Tube_2_1_Hatch"
+   ],
+   "ring": "B",
+   "kind": "entry_fixture",
+   "nominal_gap_mm": 30.0,
+   "allowance_mm": {
+    "rotor_excursion": 9.554487559117035,
+    "tilt_at_collar": 8.5487520265784,
+    "thermal": 2.419,
+    "drum_bearing_runout": 2.0,
+    "collar_tolerance": 2.0,
+    "seal_compliance": 2.0
+   },
+   "required_mm": 26.522239585695438,
+   "margin_mm": 3.4777604143045626,
+   "requirement": "drum bearings hold the despun drum within 2 mm runout; the rotor within the bearing requirement; collars within 2 mm"
+  },
+  {
+   "stationary": "Crew_Vestibule_2_Hatch_Frame_2",
+   "rotating": [
+    "Crew_Tube_2_1",
+    "Crew_Tube_2_1_Hatch"
+   ],
+   "ring": "B",
+   "kind": "entry_fixture",
+   "nominal_gap_mm": 30.0,
+   "allowance_mm": {
+    "rotor_excursion": 9.554487559117035,
+    "tilt_at_collar": 8.5487520265784,
+    "thermal": 2.419,
+    "drum_bearing_runout": 2.0,
+    "collar_tolerance": 2.0,
+    "seal_compliance": 2.0
+   },
+   "required_mm": 26.522239585695438,
+   "margin_mm": 3.4777604143045626,
+   "requirement": "drum bearings hold the despun drum within 2 mm runout; the rotor within the bearing requirement; collars within 2 mm"
+  },
+  {
+   "stationary": "Crew_Vestibule_2_Hatch_Frame_3",
+   "rotating": [
+    "Crew_Tube_2_1",
+    "Crew_Tube_2_1_Hatch"
+   ],
+   "ring": "B",
+   "kind": "entry_fixture",
+   "nominal_gap_mm": 30.0,
+   "allowance_mm": {
+    "rotor_excursion": 9.554487559117035,
+    "tilt_at_collar": 8.5487520265784,
+    "thermal": 2.419,
+    "drum_bearing_runout": 2.0,
+    "collar_tolerance": 2.0,
+    "seal_compliance": 2.0
+   },
+   "required_mm": 26.522239585695438,
+   "margin_mm": 3.4777604143045626,
+   "requirement": "drum bearings hold the despun drum within 2 mm runout; the rotor within the bearing requirement; collars within 2 mm"
+  },
+  {
+   "stationary": "Hub1_FLUID_COUPLING_Stator",
+   "rotating": [
+    "Hub1_FLUID_COUPLING_Rotor",
+    "Hub1_Drum",
+    "Hub1_TOUCHDOWN_B_Rotor",
+    "Prod_RA_EXT_TRAY060_IN_trays"
+   ],
+   "ring": "A",
+   "kind": "rotor_mechanism",
+   "nominal_gap_mm": 30.00000000000003,
+   "allowance_mm": {
+    "load": 9.554487559117035,
+    "thermal": 1.4455000000000002,
+    "spin": 1.2440883087683167e-05,
+    "tolerance": 1.0,
+    "seal_carrier": 5.0
+   },
+   "required_mm": 17.000000000000128,
+   "margin_mm": 12.9999999999999,
+   "requirement": "face-seal carrier follows the drum axially (bellows) and radially within the bearing excursion; seals OPEN"
+  },
+  {
+   "stationary": "Hub1_TOUCHDOWN_A_S1",
+   "rotating": [
+    "Hub1_Drum",
+    "Hub1_TOUCHDOWN_A_Rotor",
+    "Hub1_MAGNETIC_A_Rotor"
+   ],
+   "ring": "A",
+   "kind": "rotor_mechanism",
+   "nominal_gap_mm": 15.000000000000124,
+   "allowance_mm": {
+    "load": 9.554487559117035,
+    "thermal": 1.4455000000000002,
+    "spin": 1.2440883087683167e-05,
+    "tolerance": 1.0,
+    "wear": 1.0,
+    "control": 2.0
+   },
+   "required_mm": 15.000000000000124,
+   "margin_mm": 0.0,
+   "requirement": "magnetic bearings hold the rotor within 9.6 mm: stiffness >= 6.2 MN/m per station"
+  },
+  {
+   "stationary": "Hub1_TOUCHDOWN_A_S2",
+   "rotating": [
+    "Hub1_Drum",
+    "Hub1_TOUCHDOWN_A_Rotor",
+    "Hub1_MAGNETIC_A_Rotor"
+   ],
+   "ring": "A",
+   "kind": "rotor_mechanism",
+   "nominal_gap_mm": 15.000000000000124,
+   "allowance_mm": {
+    "load": 9.554487559117035,
+    "thermal": 1.4455000000000002,
+    "spin": 1.2440883087683167e-05,
+    "tolerance": 1.0,
+    "wear": 1.0,
+    "control": 2.0
+   },
+   "required_mm": 15.000000000000124,
+   "margin_mm": 0.0,
+   "requirement": "magnetic bearings hold the rotor within 9.6 mm: stiffness >= 6.2 MN/m per station"
+  },
+  {
+   "stationary": "Hub1_TOUCHDOWN_A_S3",
+   "rotating": [
+    "Hub1_Drum",
+    "Hub1_TOUCHDOWN_A_Rotor",
+    "Hub1_MAGNETIC_A_Rotor"
+   ],
+   "ring": "A",
+   "kind": "rotor_mechanism",
+   "nominal_gap_mm": 15.000000000000124,
+   "allowance_mm": {
+    "load": 9.554487559117035,
+    "thermal": 1.4455000000000002,
+    "spin": 1.2440883087683167e-05,
+    "tolerance": 1.0,
+    "wear": 1.0,
+    "control": 2.0
+   },
+   "required_mm": 15.000000000000124,
+   "margin_mm": 0.0,
+   "requirement": "magnetic bearings hold the rotor within 9.6 mm: stiffness >= 6.2 MN/m per station"
+  },
+  {
+   "stationary": "Hub1_TOUCHDOWN_B_S1",
+   "rotating": [
+    "Hub1_Drum",
+    "Hub1_TOUCHDOWN_B_Rotor",
+    "Hub1_MAGNETIC_B_Rotor",
+    "Hub1_FLUID_COUPLING_Rotor"
+   ],
+   "ring": "A",
+   "kind": "rotor_mechanism",
+   "nominal_gap_mm": 15.000000000000124,
+   "allowance_mm": {
+    "load": 9.554487559117035,
+    "thermal": 1.4455000000000002,
+    "spin": 1.2440883087683167e-05,
+    "tolerance": 1.0,
+    "wear": 1.0,
+    "control": 2.0
+   },
+   "required_mm": 15.000000000000124,
+   "margin_mm": 0.0,
+   "requirement": "magnetic bearings hold the rotor within 9.6 mm: stiffness >= 6.2 MN/m per station"
+  },
+  {
+   "stationary": "Hub1_TOUCHDOWN_B_S2",
+   "rotating": [
+    "Hub1_Drum",
+    "Hub1_TOUCHDOWN_B_Rotor",
+    "Hub1_MAGNETIC_B_Rotor",
+    "Hub1_FLUID_COUPLING_Rotor"
+   ],
+   "ring": "A",
+   "kind": "rotor_mechanism",
+   "nominal_gap_mm": 15.000000000000124,
+   "allowance_mm": {
+    "load": 9.554487559117035,
+    "thermal": 1.4455000000000002,
+    "spin": 1.2440883087683167e-05,
+    "tolerance": 1.0,
+    "wear": 1.0,
+    "control": 2.0
+   },
+   "required_mm": 15.000000000000124,
+   "margin_mm": 0.0,
+   "requirement": "magnetic bearings hold the rotor within 9.6 mm: stiffness >= 6.2 MN/m per station"
+  },
+  {
+   "stationary": "Hub1_TOUCHDOWN_B_S3",
+   "rotating": [
+    "Hub1_Drum",
+    "Hub1_TOUCHDOWN_B_Rotor",
+    "Hub1_MAGNETIC_B_Rotor",
+    "Hub1_FLUID_COUPLING_Rotor"
+   ],
+   "ring": "A",
+   "kind": "rotor_mechanism",
+   "nominal_gap_mm": 15.000000000000124,
+   "allowance_mm": {
+    "load": 9.554487559117035,
+    "thermal": 1.4455000000000002,
+    "spin": 1.2440883087683167e-05,
+    "tolerance": 1.0,
+    "wear": 1.0,
+    "control": 2.0
+   },
+   "required_mm": 15.000000000000124,
+   "margin_mm": 0.0,
+   "requirement": "magnetic bearings hold the rotor within 9.6 mm: stiffness >= 6.2 MN/m per station"
+  },
+  {
+   "stationary": "Hub2_FLUID_COUPLING_Stator",
+   "rotating": [
+    "Hub2_Drum",
+    "Hub2_FLUID_COUPLING_Rotor",
+    "Prod_RB_EXT_TRAY060_IN_trays",
+    "Hub2_TOUCHDOWN_B_Rotor"
+   ],
+   "ring": "B",
+   "kind": "rotor_mechanism",
+   "nominal_gap_mm": 30.00000000000003,
+   "allowance_mm": {
+    "load": 9.554487559117035,
+    "thermal": 1.4455000000000002,
+    "spin": 1.2440883087683167e-05,
+    "tolerance": 1.0,
+    "seal_carrier": 5.0
+   },
+   "required_mm": 17.000000000000128,
+   "margin_mm": 12.9999999999999,
+   "requirement": "face-seal carrier follows the drum axially (bellows) and radially within the bearing excursion; seals OPEN"
+  },
+  {
+   "stationary": "Hub2_TOUCHDOWN_A_S1",
+   "rotating": [
+    "Hub2_Drum",
+    "Hub2_TOUCHDOWN_A_Rotor",
+    "Hub2_MAGNETIC_A_Rotor"
+   ],
+   "ring": "B",
+   "kind": "rotor_mechanism",
+   "nominal_gap_mm": 15.000000000000124,
+   "allowance_mm": {
+    "load": 9.554487559117035,
+    "thermal": 1.4455000000000002,
+    "spin": 1.2440883087683167e-05,
+    "tolerance": 1.0,
+    "wear": 1.0,
+    "control": 2.0
+   },
+   "required_mm": 15.000000000000124,
+   "margin_mm": 0.0,
+   "requirement": "magnetic bearings hold the rotor within 9.6 mm: stiffness >= 6.2 MN/m per station"
+  },
+  {
+   "stationary": "Hub2_TOUCHDOWN_A_S2",
+   "rotating": [
+    "Hub2_Drum",
+    "Hub2_TOUCHDOWN_A_Rotor",
+    "Hub2_MAGNETIC_A_Rotor"
+   ],
+   "ring": "B",
+   "kind": "rotor_mechanism",
+   "nominal_gap_mm": 15.000000000000124,
+   "allowance_mm": {
+    "load": 9.554487559117035,
+    "thermal": 1.4455000000000002,
+    "spin": 1.2440883087683167e-05,
+    "tolerance": 1.0,
+    "wear": 1.0,
+    "control": 2.0
+   },
+   "required_mm": 15.000000000000124,
+   "margin_mm": 0.0,
+   "requirement": "magnetic bearings hold the rotor within 9.6 mm: stiffness >= 6.2 MN/m per station"
+  },
+  {
+   "stationary": "Hub2_TOUCHDOWN_A_S3",
+   "rotating": [
+    "Hub2_Drum",
+    "Hub2_TOUCHDOWN_A_Rotor",
+    "Hub2_MAGNETIC_A_Rotor"
+   ],
+   "ring": "B",
+   "kind": "rotor_mechanism",
+   "nominal_gap_mm": 15.000000000000124,
+   "allowance_mm": {
+    "load": 9.554487559117035,
+    "thermal": 1.4455000000000002,
+    "spin": 1.2440883087683167e-05,
+    "tolerance": 1.0,
+    "wear": 1.0,
+    "control": 2.0
+   },
+   "required_mm": 15.000000000000124,
+   "margin_mm": 0.0,
+   "requirement": "magnetic bearings hold the rotor within 9.6 mm: stiffness >= 6.2 MN/m per station"
+  },
+  {
+   "stationary": "Hub2_TOUCHDOWN_B_S1",
+   "rotating": [
+    "Hub2_TOUCHDOWN_B_Rotor",
+    "Hub2_Drum",
+    "Hub2_MAGNETIC_B_Rotor",
+    "Hub2_FLUID_COUPLING_Rotor"
+   ],
+   "ring": "B",
+   "kind": "rotor_mechanism",
+   "nominal_gap_mm": 15.000000000000124,
+   "allowance_mm": {
+    "load": 9.554487559117035,
+    "thermal": 1.4455000000000002,
+    "spin": 1.2440883087683167e-05,
+    "tolerance": 1.0,
+    "wear": 1.0,
+    "control": 2.0
+   },
+   "required_mm": 15.000000000000124,
+   "margin_mm": 0.0,
+   "requirement": "magnetic bearings hold the rotor within 9.6 mm: stiffness >= 6.2 MN/m per station"
+  },
+  {
+   "stationary": "Hub2_TOUCHDOWN_B_S2",
+   "rotating": [
+    "Hub2_TOUCHDOWN_B_Rotor",
+    "Hub2_Drum",
+    "Hub2_MAGNETIC_B_Rotor",
+    "Hub2_FLUID_COUPLING_Rotor"
+   ],
+   "ring": "B",
+   "kind": "rotor_mechanism",
+   "nominal_gap_mm": 15.000000000000124,
+   "allowance_mm": {
+    "load": 9.554487559117035,
+    "thermal": 1.4455000000000002,
+    "spin": 1.2440883087683167e-05,
+    "tolerance": 1.0,
+    "wear": 1.0,
+    "control": 2.0
+   },
+   "required_mm": 15.000000000000124,
+   "margin_mm": 0.0,
+   "requirement": "magnetic bearings hold the rotor within 9.6 mm: stiffness >= 6.2 MN/m per station"
+  },
+  {
+   "stationary": "Hub2_TOUCHDOWN_B_S3",
+   "rotating": [
+    "Hub2_TOUCHDOWN_B_Rotor",
+    "Hub2_Drum",
+    "Hub2_MAGNETIC_B_Rotor",
+    "Hub2_FLUID_COUPLING_Rotor"
+   ],
+   "ring": "B",
+   "kind": "rotor_mechanism",
+   "nominal_gap_mm": 15.000000000000124,
+   "allowance_mm": {
+    "load": 9.554487559117035,
+    "thermal": 1.4455000000000002,
+    "spin": 1.2440883087683167e-05,
+    "tolerance": 1.0,
+    "wear": 1.0,
+    "control": 2.0
+   },
+   "required_mm": 15.000000000000124,
+   "margin_mm": 0.0,
+   "requirement": "magnetic bearings hold the rotor within 9.6 mm: stiffness >= 6.2 MN/m per station"
+  }
+ ],
+ "all_positive": true,
+ "eclss_duct": {
+  "flow_m3_s": 0.024,
+  "duct_m": [
+   0.075,
+   0.055
+  ],
+  "velocity_m_s": 5.818181818181818,
+  "length_m": 62.4,
+  "Re": 24615.384615384613,
+  "dp_Pa": 706.9388580795467,
+  "fan_W": 33.933065187818244,
+  "spin_head_Pa": 94.74820225045782,
+  "note": "supply and return both cross the spin field, so its head cancels round the loop; velocity under 8 m/s keeps noise and drop low. Coolant pairs (water) are in the same tray: their pressure drop is the ISSA loop's (unchanged)."
+ },
+ "sleeves": {
+  "problem": "WSI-P28 (new)",
+  "finding": "the trays (r 0.985-1.05) run inside the transfer drum chamber (drum inner radius 0.975) and cross its end walls in sleeves; the drum spins up to its ring rate to line up its openings, so a sleeve fixed in a rotating end wall would shear the trays",
+  "requirement": "a stationary end-wall collar on the spine (r 0.975-1.07) carries the tray sleeves; the drum primary and secondary rotary seals sit on the collar at r >= 1.07; the suited walk round the vestibule at r 1.45 keeps its clearance",
+  "axial_travel_mm": 14.632000000000003,
+  "status": "requirement on the vestibule design (PROTOTYPE); geometry unchanged in CP2"
+ },
+ "pressure_boundaries": [
+  {
+   "boundary": "trunk segments (3 hatches)",
+   "isolation": "hatch leaves + 2 equalization valves each",
+   "penetrations": "none (fixtures stop at the frames)"
+  },
+  {
+   "boundary": "transfer drum double boundary (both rings)",
+   "isolation": "drum doors + tube hatches; inter-seal cavity monitored",
+   "penetrations": "tray sleeves in the stationary end-wall collar (WSI-P28)"
+  },
+  {
+   "boundary": "refuge (storm shelter)",
+   "isolation": "refuge port hatch",
+   "penetrations": "refuge bus + survival radio feed (sleeved, breaker at the forward manifold); store inside"
+  },
+  {
+   "boundary": "rings (rotating)",
+   "isolation": "sector hatches; fluid coupling isolation valves at both manifolds",
+   "penetrations": "fluid spokes (ECLSS, coolant, water)"
+  },
+  {
+   "boundary": "storeroom",
+   "isolation": "store port hatch",
+   "penetrations": "none new"
+  },
+  {
+   "boundary": "docks and EVA airlock",
+   "isolation": "dock and airlock hatches; trunk hatch 3",
+   "penetrations": "none new"
+  }
+ ],
+ "suited_route": {
+  "trunk_hatch_clear_m": 0.938,
+  "eva_suited_m": 0.857,
+  "ring_A_port_m": 1.6,
+  "ring_B_port_m": 0.9,
+  "ring_B_eva_suited": "BLOCKED for the largest EVA_SUITED body (-0.009 m); emergency IVA suit passes",
+  "source": "human_entry, docs/EVA.md"
+ },
+ "separation_ref": "results/wsi11/separation.json (8 measures)"
+}

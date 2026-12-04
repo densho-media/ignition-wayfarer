@@ -1,0 +1,89 @@
+# WSI-1.1 (2026-12-04): x values are in the WSI-1.1 production frame, 7.027 m aft of the WSI-1.0 frame (the longer farm re-centres the ship); x figures quoted in the comments below are WSI-1.0 frame values.
+# WSI-1.0 production promotion: placement changes to ISSA assemblies that clear the protected HUM-001 suited crew route (the walked
+# production route, brief section 10). Applied by components/architecture_parts.machinery after the export transforms; a part matches
+# when its ISSA name starts with one of `match`. skip = true leaves it undrawn because a production part already represents it (brief
+# section 6). Each entry names the problem it partly answers; nothing here changes a mass or a ledger row.
+
+[[relocation]]
+id = "RL-01"
+match = ["ECLSS_Duct_"]
+skip = true
+reason = "The ISSA duct drums and their supply stubs crossed the spine axis at the ring hubs, through the crew trunk (suited route margin -0.35 m), and duplicated the production hub fluid couplings, which already carry the air across each rotating joint. The production couplings represent the drum; the duct run from the ECLSS rack to each coupling, annular round the trunk, is not designed."
+problem = "WSI-P25"
+
+[[relocation]]
+id = "RL-02"
+match = ["ECLSS_HUB_"]
+dx = -16.0
+reason = "The ECLSS hub rack (ORUs, posts, rails) stood between the rings in the suited route to ring B (margin -0.28 m) and in the swept volume of the ring B crew tubes. Moved 16.0 m aft, unchanged, to the free top centre of the spine between PSA frames 13 and 14 (x 57.1-59.3 m, |y| <= 1.13 m, z 2.5-3.9 m), clear of the fuel transfer lines (|y| >= 2.5 m) and the MRU sweep."
+problem = "WSI-P26"
+
+[[relocation]]
+id = "RL-03"
+match = ["Workshop"]
+dx = -4.5
+reason = "The ISSA workshop (x 67.3-71.3 m) stood in the ring A suited route (margin -0.10 m) and the swept volume of the ring A crew tubes. Moved 4.5 m aft (x 62.8-66.8 m), so it now encloses its MRU park (x 63.2-64.4 m) and the forward end of the MRU sweep (x 65.8 m), which ISSA ended 1.5 m short of it. It meets the PSA ring A cone below the axis at x 66.0-66.8 m (cone opening not designed)."
+problem = "WSI-P26"
+
+[[relocation]]
+id = "RL-04"
+match = ["LOG_G1_1_", "LOG_G1_2_", "LOG_G1_5_", "LOG_G1_6_"]
+shifts = { "LOG_G1_1_" = [13.295, 2.2, 0.8], "LOG_G1_5_" = [15.545, -0.05, 0.8], "LOG_G1_2_" = [15.545, 2.2, 0.8], "LOG_G1_6_" = [17.795, -0.05, 0.8] }
+reason = "G1 pallets 1, 2, 5 and 6 stood inside the storm shelter (x 80.18-82.98, r <= 3.09 m) and the deck 15 planes (hardening sweep; pallet 6 also touched the suited route). Moved forward to one row under the spine (azimuth 270, centre r 2.2 m, x 94.55-103.36), the free run forward of the storeroom found by a free-box search (work/wayfarer-systems-integration/wsi/free_boxes.py), clear of the airlock and dock bay and the crew trunk. Pallets 3, 4, 7, 8 stay. Handling: the hub-store rail is extended forward to the row (hub_services, SERVICE)."
+problem = "WSI-P27"
+
+[[relocation]]
+id = "RL-05"
+match = ["EL_Bus1", "EL_Bus2", "EL_Bus3"]
+pieces = [{ x = [-200.0, 60.043] }]
+reason = "The three HVDC buses ran on to x 73.78 through ring A's crew-tube sweep. Each now ends at its hub service riser (x 66.92-67.22, azimuths 30/150/270) and crosses both hubs in the spine trays (hub_services.toml)."
+problem = "WSI-P26"
+
+[[relocation]]
+id = "RL-06"
+match = ["EL_DataA"]
+pieces = [{ x = [-200.0, 59.943] }, { x = [72.723, 200.0] }]
+reason = "Data A ran at r 4.6 m through both rings' crew-tube sweeps. Cut at the hubs: the aft run jogs into riser RA, crosses the hubs in tray T077 and returns to its trunk at the forward riser FA (x 79.55-79.95)."
+problem = "WSI-P26"
+
+[[relocation]]
+id = "RL-07"
+match = ["EL_DataB"]
+pieces = [{ x = [-200.0, 59.943] }, { x = [72.723, 200.0], dz = 0.5 }]
+reason = "Data B ran at r 4.6 m through both rings' crew-tube sweeps and the primary dock entry chamber. Cut at the hubs (jog into riser RB, tray T197, forward riser FB) and raised 0.5 m forward of the hubs, which takes it over the entry chamber (z <= 0.32 m) to the Brow."
+problem = "WSI-P26"
+
+[[relocation]]
+id = "RL-08"
+match = ["EL_RefugeBus"]
+skip = true
+reason = "The refuge bus (x 68.78-79.78 at r 2.2 m) crossed both rings' crew-tube sweeps. Its run is carried by riser RC, tray T317 and the forward manifold, which abuts the storm shelter's aft wall."
+problem = "WSI-P26"
+
+[[relocation]]
+id = "RL-09"
+match = ["GNC_Flight_computers_AB"]
+dx = 17.12
+reason = "The flight computers (x 71.4-72.6, under the spine) stood in ring A's crew-tube sweep. Moved forward to x 88.5-89.7, the free run under the spine forward of the storeroom pallets (relocate_fit search), on data A/B via the trunk."
+problem = "WSI-P26"
+
+[[relocation]]
+id = "RL-10"
+match = ["EL_L3Source"]
+dx = 14.27
+reason = "The L3 survival source (x 75.6-78.0) stood in ring B's crew-tube sweep. Moved forward to x 89.85-92.25 under the spine, next to the storm shelter's feed, on tray T343."
+problem = "WSI-P26"
+
+[[relocation]]
+id = "RL-11"
+match = ["SurvivalBridge"]
+dx = 18.62
+reason = "The survival bridge (x 73.8-75.8) stood in ring B's crew-tube sweep. Moved forward to x 92.4-94.4 under the spine, beside the L3 source it ties to the refuge bus."
+problem = "WSI-P26"
+
+[[relocation]]
+id = "RL-12"
+match = ["EL_LC-HAB_1", "EL_LC-HAB_2", "EL_LC-HAB_3", "EL_Breaker1_98", "EL_Breaker2_98", "EL_Breaker3_98", "EL_Tie12_98_", "EL_Tie23_98_", "EL_Tie31_98_"]
+shifts = { "EL_LC-HAB_1" = [-0.75, -2.58, 1.80], "EL_LC-HAB_2" = [-0.75, -0.27, -3.14], "EL_LC-HAB_3" = [-0.75, 2.85, 1.34], "EL_Breaker1_98" = [1.20, -3.40, 0.07], "EL_Breaker2_98" = [1.20, 1.64, -2.97], "EL_Breaker3_98" = [1.20, 2.014, 3.055], "EL_Tie12_98_" = [2.15, 0.0, 0.0], "EL_Tie23_98_" = [2.15, 0.0, 0.0], "EL_Tie31_98_" = [2.15, 0.0, 0.0] }
+reason = "The hub load centres (x 72.98-74.58) stood in ring B's crew-tube sweep and the hub breakers and bus ties (x 71.28-72.28) in ring A's. The full-revolution sweep leaves a stationary window between the rings at r 2-5 m (x 71.95-74.05). The three load centres, their breakers and the bus ties form an inter-ring switchboard there: each sector's breaker (r about 2.4 m) and load centre (r 3.2-4.6 m) moved to its tray's azimuth (77/197/317 deg), fed by a window riser from the tray (hub_services W1-W3, x 73.46-73.66, behind ring A's fluid coupling); the bus ties (x 73.75-73.85, r 4.35-4.7 m) join the three load centres. Removal is radial, between the rings with them locked. Breaker 3 sits about 0.4 m further out than first placed: the CP1 and CP3 full-revolution sweeps found it inside the 0.10 m allowance of ring A's inner cable trays (r 1.75-1.85 m, x 72.35-73.05; clear at zero allowance), so it moved out 0.12 m, then 0.15 m, then 0.15 m along its own centre line (its inner corner, not its centre, sets the gap: inner corner now r 2.02 m)."
+problem = "WSI-P26"

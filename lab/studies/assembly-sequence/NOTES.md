@@ -4,7 +4,7 @@
 | Kind | Study |
 | Status | ACTIVE |
 | Question | In what order could the approved ship be assembled in orbit, from the first structure to first ignition? |
-| Model base | main 0aa94a3 (the Explore Ship model of that commit) |
+| Model base | WSI-1.0 production hardening, branch claude/cloud/wayfarer-systems-integration (2026-12-03); first version main 0aa94a3 |
 | Branch | claude/project-thread-mi3h1k, 2026-11-10 |
 | Open owner questions | Is the order right (phase by phase); the assembly yard and its fixture; where the ship is built (orbit, station) |
 | Review | GitHub Pages /engineering/build/ after a squash; preview screenshots in the project files review/build_sequence_2026-11-10/ |
@@ -17,7 +17,7 @@ it; `tools/story.py` publishes it as `engineering/build/`, where every step is s
 
 ## Function
 
-- `sequence.toml`: 7 phases, 25 steps. Each step says what it installs (selectors on the Explore Ship parts), what must be complete
+- `sequence.toml`: 10 phases, 28 steps (7 phases and 25 steps until the 2026-12-03 revision). Each step says what it installs (selectors on the Explore Ship parts), what must be complete
   first (`after`), what carries its loads (`rests_on`), why it comes where it does, finer sub-steps (`detail`), open questions and
   which mass-model parts it completes (`mass`).
 - `sequence.py`: checks the file (unique ids, phases in order, `after` only to earlier steps, valid selectors), books every part of
@@ -50,6 +50,28 @@ it; `tools/story.py` publishes it as `engineering/build/`, where every step is s
 7. **Outfitting and commissioning.** Interiors through the ports into pressurised spaces, water shielding into proven frames, drones,
    then propellant, spin-up and the first-ignition ramp.
 
+## Revision 2026-12-03 (WSI-1.0 production hardening, owner brief section 18)
+
+The ten stages the brief names, in load-path order: primary structure, propulsion installation, machinery installation, thermal
+infrastructure, electrical infrastructure, habitat integration, propellant vessels, protection systems, logistics infrastructure,
+functional integration. Two deliberate choices:
+
+- **Habitat before propellant vessels.** The outer vessels stand on the thrust deck forward of the rings, inside the bypass collar
+  radius, so they would block the ring segments' approach; the brief lists the vessels first, the order here follows the access.
+- **Electrical after the casing.** Rigid coolant trunks with bellows must be laid in the open body; cable is pulled through the casing
+  access bays and chases afterwards. The hub crossings (risers, manifolds, trays) wait for the bearings and come before the ring
+  segments so the vestibules close over finished sleeves.
+
+New steps: `electrical` (Arch_EL_*, switchgear, survival bridge), `hub_services` (Arch_HubSvc_*, hub ECLSS), `logistics` (G1 pallets,
+manipulators, workshop, removal routes). The WSI-1.0 architecture parts (Arch_*, component id = object name) are claimed by explicit
+`id:` selectors ahead of the older ones. Every step lists under `open` what its geometry does not close (WSI-P register, clash register,
+deviations, owner Q1/Q2). Classes stay apart on the page: the parts are the implemented
+Track F model (PROTOTYPE, PSA-sized), the ledger is the WSI architecture ledger, and the propulsion initiative is a proposal. WSI-1.1 release candidate (2026-12-04, after T1-B): the ledger closes (28 steps, 5,814 t dry + 10,541 t loaded propellant = 16,356 t
+= departure); the hardening, separation, spine-thermal and R9 rows are booked on the spine, coolant, casing, hub-services and crew-route
+steps. Per-part coverage on the release-candidate site build: 5,669 parts by selector, 176 by subsystem fallback, 0 unplaced; the four
+Vertex engines (`vtx_*` kinds, 153 parts that had been unplaced since the cluster replaced the four-nozzle drive) are on the drive-core and
+nozzle steps.
+
 ## Findings
 
 - All 5,287 exported parts of the Explore Ship model at `0aa94a3` land in a step by an explicit selector (none by the subsystem
@@ -74,5 +96,7 @@ own step when the model gains its parts, and add `after` links. A new part in th
 model change to see where new parts land.
 
 ## Decisions
+
+- 2026-12-03: revised into the ten stages of the WSI hardening brief, with WSI selectors and open items per step.
 
 - 2026-11-10: kept as a lab study (not canon, no workbook owns an assembly sequence); published read-only as `engineering/build/`.
