@@ -45,6 +45,34 @@ def sensitivity_html():
 <p class="meta">Arithmetic check: the page's model and the reference model agree on {a['javascript'].get('values_compared', 0)} compared values (largest difference {a['javascript'].get('worst_relative', 0):.1%}); a four times finer time step changes a limit by at most {a['timestep']['0.1']:.0%}. This checks the arithmetic, not the physiology.</p></details>'''
 
 
+
+SYSTEM_WORD = {'breath': 'lungs', 'heart': 'heart', 'vascular': 'vessels', 'web': 'tendons', 'bone': 'bone', 'metabolic': 'energy', 'neural': 'nerves'}
+
+
+def living_html(d):
+    """FX-M3: living under load day by day, each quantity apart (model.day_ledger), and what the model does not cover."""
+    L = d['living']; who = {'natural': 'Natural human', 'stack': 'Full Burn Stack'}
+    def row(c):
+        r1, rn = c['rows'][0], c['rows'][-1]
+        pct = lambda v: '' if v is None else f'{100 * v:.0f} %'
+        end = 'lived through' if rn['conscious'] else f'<b>ends on day {rn["day"]}</b>'
+        return (f'<tr><td>{who[c["who"]]}, {c["g"]:g} G, {c["upright_h"]} h a day on the feet</td><td class="num">{r1["worked_h"]:g} of {c["upright_h"]} h</td>'
+                f'<td class="num">{pct(r1["capability"])} to {pct(rn["capability"])}</td><td class="num">{pct(r1["cognitive"])}</td><td class="num">{pct(r1["physical"])}</td>'
+                f'<td class="num">{100 * r1["carried_strain"]:.0f} % to {100 * rn["carried_strain"]:.0f} % ({SYSTEM_WORD.get(rn["carried_channel"], rn["carried_channel"])})</td>'
+                f'<td class="num">{r1["energy_kcal"]:,}</td><td>{end}</td></tr>')
+    rows = ''.join(row(c) for c in L['cases'])
+    nm = ''.join(f'<li><b>{esc(k.capitalize())}.</b> {esc(v)}</li>' for k, v in L['not_modelled'].items())
+    return f'''<section id="living"><h2>Living under load, counted separately</h2>
+<p>Staying conscious is not the same as working, and working today is not the same as working all week. For a steady load held for
+  {L["cases"][0]["days"]} days the model keeps each part apart: the working hours in which the body can still do essential tasks (capability at least
+  {100 * L["operate_cap"]:.0f} %), how well it thinks and moves while working, the strain still carried when the next working day starts (recovery
+  that a night lying down did not finish), and the food energy the day costs.</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Body and day</th><th>Hours worked, day 1</th><th>Capability, day 1 to last</th><th>Thinking</th><th>Arms</th>
+<th>Strain carried into the next day, first to last</th><th>kcal a day</th><th>Over {L["cases"][0]["days"]} days</th></tr></thead><tbody>{rows}</tbody></table></div>
+<p>Strain that grows from day to day is fatigue the body is not clearing; where it grows, a longer stay reaches the limit.
+  {cls("ESTIMATE")} energy: {esc(L["energy"]["basis"])}</p>
+<details><summary>What this model does not count</summary><ul>{nm}</ul></details></section>'''
+
 def ship_data():
     """The flight chapter's numbers, from the FORTRESS ship studies' committed results (read only, like every lab result)."""
     env = json.loads((LAB / 'fortress-envelopes' / 'results' / 'envelopes.json').read_text())
@@ -119,6 +147,7 @@ def build(e, d, out_dir, revision, built, page):
     mans = ''.join(f'<option value="{i}">{esc(m["name"])}</option>' for i, m in enumerate(S['manoeuvres']))
     cruise = ''.join(f'<tr><td>{c["burn"]}</td><td class="num">{c["days"]:.1f}</td><td class="num">{c["g_start"]:.2f} to {c["g_end"]:.2f} G</td><td class="num">{c["limit_natural_8h"]:.2f} G</td><td class="num">{c["limit_stack_8h"]:.2f} G</td></tr>' for c in S['cruise'])
     E3 = S['gap']['sustained_3g']; E10 = S['gap']['emergency_10g_60s']
+    living = living_html(d)
     coup = ''.join(f'<li><b>{esc(d["mods"][c["has"]]["name"])}</b> without <b>{esc(d["mods"][c["lacks"]]["name"])}</b>: {esc(c["why"].lower())}.</li>' for c in d['couplings'])
     body = f'''<header><p class="eyebrow">Project FORTRESS · the human · science baseline and fiction delta</p><h1>Human limits: who can fly this ship</h1>
 <p class="lead">Lying on a couch, an unmodified person can work at about {g(nc["op_60s"])} G for a minute. Centrifuges showed that sixty years ago. What nobody can
@@ -183,6 +212,7 @@ whichever system is still natural ends the burn.</p>
 so "lived through" is a necessary condition for living and working under load, not a demonstration of it. Envelope proposed for the ship's design, not yet canon: cruise up to 1.5 G for days,
 surges of 3 G for up to an hour, {T["emergency_g"]:.0f} G emergencies for one minute, all high loads on couches. In the model a Burn Stack crew on couches can still work at {g(sc["op_60s"])} G for a minute
 and {g(sc["op_1h"])} G for an hour; both numbers rest on the estimated endurance clocks described below.</p></section>
+{living}
 <section id="ship"><h2>The ship against the same limits</h2>
 <p><b>Today the ship limits long before the crew does.</b> The approved Wayfarer ({esc(S["config"])}) leaves at {S["mass_kg"] / 1e6:,.1f} kt. Its drive pushes
 {S["thrust_N"] / 1e6:.1f} MN, so at departure it accelerates at {S["envelopes"]["propulsion_g"]:.2f} G, and its structure is sized for that same thrust. Holding 3 G there would take

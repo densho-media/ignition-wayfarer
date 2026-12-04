@@ -253,8 +253,10 @@ Two layers on one model: an **experience layer** for visitors and an **engineeri
       equipment, sample size and endpoint per anchor, and conflicting evidence side by side.
 - [ ] **FX-M2 Sensitivity, remainder.** Bands and the audit exist (`lab/studies/human-sensitivity`, shown on Human limits).
       Open: alternative formulations of the clocks, and the bands drawn on the envelope chart (FX-E8).
-- [ ] **FX-M3 Operational capability.** Separate consciousness, operational capability, physical and cognitive performance,
-      injury accumulation, fatigue, sleep, recovery, maintenance and nutrition in the duty-cycle model; correct page claims.
+- [ ] **FX-M3 Operational capability, remainder.** Built: `model.day_ledger` keeps consciousness, working hours above the
+      operate threshold, thinking and arm performance, strain carried into the next day (fatigue and recovery) and an energy
+      ESTIMATE apart, shown on Human limits ("Living under load"). Open: sleep, injury accumulation, nutrition beyond energy and
+      Burnmod maintenance are named as not modelled; the duty limits still use the consciousness endpoint.
 - [ ] **FX-M4 Numerical audit, remainder.** Done in `lab/studies/human-sensitivity`: time step, closed form against stepping,
       flown profile, page model against reference. Open: time compression in the page runs, onset and jerk, changing orientation
       in a run, repeated exposure, degraded Burnmods, simultaneous failures, interpolation at the grid edges.

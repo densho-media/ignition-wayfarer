@@ -398,5 +398,5 @@
   "lateral": "OPEN: no lateral or bending proof load exists in the approved model; steering is held to 5 % differential thrust (PROTOTYPE)",
   "rings": "stopped and locked before high thrust (owner rule); a ring kept spinning under 1.5 g is a diagnostic case only"
  },
- "inputs_hash": "8ae2e560f6271d1c"
+ "inputs_hash": "93c14d7b2f266d1b"
 }

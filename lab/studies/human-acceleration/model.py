@@ -355,6 +355,52 @@ def duty_limit(mods, upright_h, days):
     return round(lo, 2)
 
 
+# --- FX-M3 operational capability: living under load, accounted separately (not one "lived through" verdict) -----------------------
+# What the model computes, per day: consciousness, the hours of the working day with capability above OPERATE_CAP (operational),
+# physical and cognitive performance while working, and the strain still carried when the next working day starts (fatigue and
+# recovery). What it states but does not model: sleep under load, injury accumulation, nutrition and Burnmod maintenance.
+DAY_ENERGY = {   # ESTIMATE: resting and activity energy of a 75 kg adult; weight-bearing activity costs in proportion to body weight
+    'rest_kcal': 1650.0, 'activity_kcal_1g': 900.0,
+    'basis': 'Resting energy about 1,650 kcal/day; about 900 kcal/day of light work on the feet at 1 G. The cost of moving on the feet '
+             'rises roughly in proportion to the weight carried (load-carriage studies), so the upright share scales with the load. '
+             'The extra resting energy of each Burnmod is not quantified (OPEN).'}
+NOT_MODELLED = {
+    'sleep': 'Sleep under load is not modelled. The only record above 1.5 G for a day (2 G, Clark 1960) reports discomfort and rotational illusions.',
+    'injury': 'Injury accumulation (discs, joints, vessels, bone remodelling) is not modelled: no data for days above 2 G.',
+    'nutrition': 'Food, water and gut function under load are not modelled beyond the energy estimate.',
+    'maintenance': 'Burnmod maintenance (rest, medication, check-ups) is not modelled; a Burnmod that is not maintained is modelled only as fading toward the natural body.',
+}
+
+
+def day_ledger(mods, g, upright_h, days, dt=20.0):
+    """Living under a steady load day by day: upright_h working hours on the feet, the rest lying. Each quantity is kept apart."""
+    p, s = params(mods), new_state()
+    per_day, rows = int(86400 / dt), []
+    for d in range(int(math.ceil(days))):
+        work_s, cap_sum, cog_sum, phys_sum, peak = 0.0, 0.0, 0.0, 0.0, 0.0
+        for i in range(per_day):
+            if s['t'] >= days * 86400.0:
+                break
+            up = (i * dt) < upright_h * 3600.0
+            r = step(p, s, g, 0.0 if up else 90.0, dt)
+            peak = max(peak, r['worst'])
+            if up and s['conscious']:
+                cap_sum += r['capability'] * dt; cog_sum += min(r['vision'], r['think']) * dt; phys_sum += r['motor'] * dt     # arm use against the load
+                if r['capability'] >= OPERATE_CAP:
+                    work_s += dt
+            if not s['conscious']:
+                break
+        up_s = upright_h * 3600.0
+        rows.append({'day': d + 1, 'conscious': s['conscious'], 'worked_h': round(work_s / 3600.0, 2), 'of_h': upright_h,
+                     'capability': round(cap_sum / up_s, 3) if up_s else None, 'cognitive': round(cog_sum / up_s, 3) if up_s else None,
+                     'physical': round(phys_sum / up_s, 3) if up_s else None, 'peak_strain': round(peak, 3),
+                     'carried_strain': round(max(s['F'].values()), 3), 'carried_channel': max(s['F'], key=s['F'].get),
+                     'energy_kcal': round(DAY_ENERGY['rest_kcal'] + DAY_ENERGY['activity_kcal_1g'] * g * min(upright_h, 16) / 16.0)})
+        if not s['conscious']:
+            break
+    return rows
+
+
 # --- Fiction Deltas: the smallest change each target asks for, where physics gives it (DERIVED), next to what was adopted
 TARGETS = {'sustained_g': 3.0, 'sustained_days': 7.55, 'emergency_g': 10.0, 'emergency_s': 60.0}
 
@@ -421,6 +467,9 @@ def result():
     out['duty'] = {'days': D, 'rows': [{'who': who, 'upright_h': h, 'limit_g': duty_limit(st, h, D)} for who, st in (('natural', []), ('stack', MOD_ORDER)) for h in (0, 4, 8, 12, 16)],
                    'target': [duty(st, TARGETS['sustained_g'], 10, D) for st in ([], MOD_ORDER)]}
     prof = [(0, 1), (9, 10), (69, 10), (75, 1), (120, 1)]
+    out['living'] = {'cases': [{'who': who, 'g': g, 'upright_h': h, 'days': D, 'rows': day_ledger(st, g, h, D)}
+                               for who, st, g, h in (('natural', [], 1.3, 10), ('natural', [], 1.4, 8), ('stack', MOD_ORDER, 3.0, 10), ('stack', MOD_ORDER, 4.0, 10))],
+                     'operate_cap': OPERATE_CAP, 'energy': DAY_ENERGY, 'not_modelled': NOT_MODELLED}
     out['checks'] = {'profile': prof, 'runs': [{'mods': st, 'posture': po, 'rows': run_profile(st, po, prof, sample_s=5.0)}
                                                for st, po in (((), 'couch'), ((), 'upright'), (MOD_ORDER[:3], 'upright'), (MOD_ORDER, 'couch'))],
                      'holds': [{'mods': st, 'posture': po, 'g': g, **hold(params(st), g, POSTURES[po]['theta_deg'])}
