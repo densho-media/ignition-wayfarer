@@ -200,7 +200,7 @@ JS = r'''
 import { readFileSync } from 'node:fs';
 const M = await import(process.argv[1]);
 const D = M.init(JSON.parse(readFileSync(process.argv[2], 'utf8'))), job = JSON.parse(process.argv[3]), out = { holds: [], profiles: [] };
-for (const [mods, posture, g] of job.holds) out.holds.push(M.hold(M.params(mods), g, D.postures[posture].theta_deg));
+for (const [mods, posture, g, health] of job.holds) out.holds.push(M.hold(M.params(mods, health || {}), g, D.postures[posture].theta_deg));
 console.log(JSON.stringify(out));
 '''
 
@@ -210,7 +210,9 @@ def audit_javascript():
     node = shutil.which('node')
     if not node:
         return {'ran': False, 'why': 'node not installed'}
-    holds = [[list(m), p, g] for m, p in (((), 'couch'), ((), 'upright'), (STACK, 'couch'), (['breath'], 'couch')) for g in (1.5, 2.5, 4.0, 6.0, 9.0, 12.0, 18.0, 30.0)]
+    holds = [[list(m), p, g, {}] for m, p in (((), 'couch'), ((), 'upright'), (STACK, 'couch'), (['breath'], 'couch')) for g in (1.5, 2.5, 4.0, 6.0, 9.0, 12.0, 18.0, 30.0)]
+    # degraded stacks: the whole stack at half, and one coupled mod failed (the couplings and metabolic load follow health)
+    holds += [[list(STACK), p, g, h] for h in ({m: 0.5 for m in STACK}, {'vascular': 0.0}, {'web': 0.3, 'metabolic': 0.6}) for p in ('couch', 'upright') for g in (4.0, 10.0)]
     job = {'holds': holds, 'profiles': [], 'profile': profile_emergency()}
     res = subprocess.run([node, '--input-type=module', '-e', JS, (ROOT / 'web/engineering/human-model.js').as_uri(),
                           str(ROOT / 'lab/studies/human-acceleration/results/human_g.json'), json.dumps(job)], capture_output=True, text=True, timeout=300)
@@ -218,8 +220,8 @@ def audit_javascript():
         return {'ran': False, 'why': res.stderr.strip()[-300:]}
     js = json.loads(res.stdout)
     restore(); w, causes, n = 0.0, 0, 0
-    for (mods, posture, g), b in zip(holds, js['holds']):
-        a = hum.hold(hum.params(mods), g, hum.POSTURES[posture]['theta_deg'])
+    for (mods, posture, g, health), b in zip(holds, js['holds']):
+        a = hum.hold(hum.params(mods, health), g, hum.POSTURES[posture]['theta_deg'])
         for k in ('operate', 'conscious', 'survive'):
             x, y = a[k], b.get(k)
             n += 1
@@ -229,6 +231,223 @@ def audit_javascript():
                 w = max(w, abs(x - y) / max(abs(x), 1.0))
         causes += a['cause'] != b.get('cause')
     return {'ran': True, 'holds_compared': len(holds), 'values_compared': n, 'worst_relative': round(w, 5), 'cause_mismatches': causes}
+
+
+# ---- numerical audit, FX-M4 remainder ----
+# The seven chapters of The Burn as web/engineering/burn.js flies them: (key, base mods, mod, G, posture, onset G/s, what ends the run)
+BURN = [('breath', [], 'breath', 6.0, 'couch', 0.5, 'operate'), ('heart', ['breath'], 'heart', 4.5, 'upright', 0.5, 'operate'),
+        ('vascular', ['breath', 'heart'], 'vascular', 6.0, 'couch', 0.5, 'operate'),
+        ('web', ['breath', 'heart', 'vascular'], 'web', 8.0, 'couch', 0.5, 'operate'),
+        ('bone', ['breath', 'heart', 'vascular', 'web'], 'bone', 4.5, 'upright', 0.5, 'operate'),
+        ('metabolic', ['breath', 'heart', 'vascular', 'web', 'bone'], 'metabolic', 12.0, 'upright', 2.0, 'conscious'),
+        ('neural', ['breath', 'heart', 'vascular', 'web', 'bone', 'metabolic'], 'neural', 10.0, 'upright', 0.5, 'operate')]
+FLY_CAP_S = 2 * 3600.0
+
+
+def fly(p, theta_of_t, g_of_t, dt_of_t, t_end, strain=None, s=None):
+    """Step the model along a flown profile with a time step that may change. Returns (state, first time capability fell below the
+    operating cap, time of the loss of consciousness, lowest capability)."""
+    s = s or hum.new_state(strain)
+    t_op = t_loc = None
+    lo, t0 = 1.0, s['t']
+    while s['t'] - t0 < t_end - 1e-9:
+        d = min(dt_of_t(s['t']), t_end - (s['t'] - t0))
+        r = hum.step(p, s, g_of_t(s['t']), theta_of_t(s['t']), d)
+        lo = min(lo, r['capability'])
+        if t_op is None and r['capability'] < hum.OPERATE_CAP:
+            t_op = s['t']
+        if t_loc is None and not s['conscious']:
+            t_loc = s['t']
+            t_op = t_op if t_op is not None else t_loc
+            break
+    return s, t_op, t_loc, lo
+
+
+def _rel(a, b, floor=5.0):
+    if (a is None) != (b is None):
+        return 1.0
+    return 0.0 if a is None else abs(a - b) / max(b, floor)
+
+
+def audit_compression():
+    """The pages fly a run on a compressed clock: each frame advances real time x speed in sub-steps. At a slow frame rate (0.1 s per
+    frame, the pages' cap) the sub-step is coarsest. The limit the page reports must agree with fine stepping of the same profile."""
+    restore()
+    out, worst = [], 0.0
+    for key, base, mod, g, posture, onset, until in BURN:
+        th, lead, cruise = hum.POSTURES[posture]['theta_deg'], 4.0, 0.6
+        g_at = lambda t, g=g, onset=onset: cruise if t < lead else min(g, cruise + (t - lead) * onset)
+        full_at = lead + (g - cruise) / onset
+        for second, mods in ((False, base), (True, base + [mod])):
+            p = hum.params(mods)
+            fast = (16.0 if th == 0 else 96.0) if second else (4.0 if th == 0 else 16.0)
+            page = lambda t, fast=fast, full_at=full_at: max(0.1, 0.1 * (1.0 if t - full_at < 6 else fast) / 30.0)
+            k = 1 if until == 'operate' else 2
+            a = fly(p, lambda t: th, g_at, page, FLY_CAP_S)[k]
+            b = fly(p, lambda t: th, g_at, lambda t: 0.02, FLY_CAP_S)[k]
+            w = _rel(a, b)
+            worst = max(worst, w)
+            out.append({'chapter': key, 'fitted': len(mods), 'page_s': a, 'fine_s': None if b is None else round(b, 2), 'relative': round(w, 4)})
+    # Human limits: the ride runs the first 14 s in real time, then compresses so that a hold of up to 4 h ends in half a minute
+    rides, worst_ride = [], 0.0
+    for mods, posture in (((), 'couch'), ((), 'upright'), (STACK, 'couch'), (STACK, 'upright')):
+        p, th = hum.params(mods), hum.POSTURES[posture]['theta_deg']
+        for g in (3.0, 6.0, 10.0, 16.0):
+            h = hum.hold(p, g, th)
+            end = min(h['conscious'] if h['conscious'] is not None else 4 * 3600.0, 4 * 3600.0)
+            fast = max(1.0, (end - 14.0) / 14.0)
+            page = lambda t, fast=fast: max(0.1, 0.1 * (1.0 if t < 14 else fast) / 40.0)
+            g_at = lambda t, g=g: min(g, 1.0 + t)
+            a = fly(p, lambda t: th, g_at, page, end + 1.0)
+            b = fly(p, lambda t: th, g_at, lambda t: 0.05, end + 1.0)
+            w = max(_rel(a[1], b[1]), _rel(a[2], b[2]))
+            worst_ride = max(worst_ride, w)
+            rides.append({'mods': len(mods), 'posture': posture, 'g': g, 'substep_max_s': round(max(0.1, 0.1 * fast / 40.0), 2),
+                          'page_operate_s': a[1] and round(a[1], 1), 'fine_operate_s': b[1] and round(b[1], 1), 'relative': round(w, 4)})
+    restore()
+    return {'burn_worst_relative': round(worst, 4), 'burn': out, 'ride_worst_relative': round(worst_ride, 4), 'ride': rides}
+
+
+def relaxed_tolerance(mods, theta, onset, hold_s=15.0):
+    """The highest load at which essential operations last a hold of hold_s after the onset (to 0.05 G)."""
+    p, lo, hi = hum.params(mods), 1.05, 40.0
+    while hi - lo > 0.05:
+        g = (lo + hi) / 2
+        op = hum.hold(p, g, theta, 'none', onset)['operate']
+        lo, hi = (g, hi) if op is None or op >= (g - 1) / onset + hold_s else (lo, g)
+    return round(lo, 2)
+
+
+def audit_onset():
+    """Onset rate and jerk. Known pattern (RECALLED, centrifuge literature, not re-read): relaxed upright tolerance is about 1 G lower
+    at rapid onset (ROR, about 1 G/s and faster) than at gradual onset (GOR, about 0.1 G/s), because the baroreflex needs several
+    seconds to answer. The model must show the direction; jerk (how sharp the corners of the ramp are) has no term in the model."""
+    rates = (0.1, 0.3, 1.0, 3.0, 6.0)
+    tol = {name: {str(r): relaxed_tolerance(mods, th, r) for r in rates}
+           for name, mods, th in (('natural_upright', (), UPRIGHT), ('natural_couch', (), COUCH), ('stack_upright', STACK, UPRIGHT))}
+    # jerk: the same mean onset (1 G/s to 6 G, couch) as a linear ramp and as a smoothstep ramp (finite jerk); the limit must not move
+    p, ramp = hum.params(()), 5.0
+    lin = lambda t: min(6.0, 1.0 + t / ramp * 5.0)
+    smooth = lambda t: 6.0 if t >= ramp else 1.0 + 5.0 * (3 * (t / ramp) ** 2 - 2 * (t / ramp) ** 3)
+    a = fly(p, lambda t: COUCH, lin, lambda t: 0.02, 1200.0)
+    b = fly(p, lambda t: COUCH, smooth, lambda t: 0.02, 1200.0)
+    nu = tol['natural_upright']
+    return {'tolerance_g': tol, 'gor_minus_ror_natural_upright_g': round(nu['0.1'] - nu['1.0'], 2),
+            # sitting up, vision limits and a faster onset must not raise the tolerance. Lying, a slow onset means minutes on the ramp, and
+            # the slow channels tire on the way up: a lower tolerance at 0.1 G/s there is time under load, not an onset effect
+            'direction_ok': all(tol[k][str(rates[i])] >= tol[k][str(rates[i + 1])] - 0.05 for k in ('natural_upright', 'stack_upright') for i in range(len(rates) - 1)),
+            'jerk': {'linear_operate_s': a[1] and round(a[1], 2), 'smooth_operate_s': b[1] and round(b[1], 2), 'relative': round(_rel(b[1], a[1]), 4)}}
+
+
+def audit_orientation():
+    """A change of posture in a run (the seat folding back from upright to lying under load, and up again at 300 s). The state must carry
+    over without a jump and the answer must not depend much on the time step. Sitting up again under load is an instant onset: the
+    reflex has relaxed while lying, so the lowest capability comes then, below that of a ramped upright run."""
+    out = {}
+    for name, mods, g in (('natural_4g', (), 4.0), ('stack_10g', STACK, 10.0)):
+        p = hum.params(mods)
+        g_at = lambda t, g=g: min(g, 1.0 + t)
+        fold = lambda t: UPRIGHT if t < 20.0 else COUCH if t < 300.0 else UPRIGHT     # upright, folded back at 20 s, up again at 300 s
+        cases = {}
+        for label, th in (('folding', fold), ('upright', lambda t: UPRIGHT), ('couch', lambda t: COUCH)):
+            fine = fly(p, th, g_at, lambda t: 0.02, 600.0)
+            coarse = fly(p, th, g_at, lambda t: 0.25, 600.0)
+            cases[label] = {'lowest_capability': round(fine[3], 3), 'lowest_capability_dt_0.25': round(coarse[3], 3), 'loc_s': fine[2] and round(fine[2], 1)}
+        # carried state: the fatigue of each channel just before and just after the fold
+        s = hum.new_state()
+        for _ in range(int(20.0 / 0.02)):
+            hum.step(p, s, g_at(s['t']), UPRIGHT, 0.02)
+        before = dict(s['F'])
+        hum.step(p, s, g, COUCH, 0.02)
+        jump = max(abs(s['F'][k] - before[k]) for k in before)
+        cases['largest_fatigue_jump_at_fold'] = round(jump, 6)
+        out[name] = cases
+    return out
+
+
+def audit_repeated():
+    """Repeated exposure: two 60 s holds at 8 G lying, natural body, with a rest at 1 G lying between them. The second may not last longer
+    than the first; it must get closer to the first with a longer rest; after a long rest it must be the same."""
+    p, g = hum.params(()), 8.0
+    hold_s, rows = 60.0, []
+    first = fly(p, lambda t: COUCH, lambda t: min(g, 1.0 + t), lambda t: 0.05, 600.0)
+    for rest in (0.0, 30.0, 120.0, 600.0, 1800.0, 7200.0):
+        s = fly(p, lambda t: COUCH, lambda t: min(g, 1.0 + t), lambda t: 0.05, hold_s + g - 1.0)[0]
+        if not s['conscious']:
+            rows.append({'rest_s': rest, 'second_operate_s': None}); continue
+        s = fly(p, lambda t: COUCH, lambda t: 1.0, lambda t: 0.5, rest, s=s)[0] if rest else s
+        t0, carried = s['t'], max(s['F'].values())
+        again = fly(p, lambda t: COUCH, lambda t, t0=t0: min(g, 1.0 + (t - t0)), lambda t: 0.05, 600.0, s=s)
+        rows.append({'rest_s': rest, 'second_operate_s': None if again[1] is None else round(again[1] - t0, 2),
+                     'carried_fatigue': round(carried, 4)})
+    sec = [r['second_operate_s'] for r in rows]
+    ok_le = all(x is None or first[1] is None or x <= first[1] + 0.1 for x in sec)
+    ok_mono = all(a is None or b is None or b >= a - 0.1 for a, b in zip(sec, sec[1:]))
+    ok_back = sec[-1] is not None and first[1] is not None and abs(sec[-1] - first[1]) / first[1] < 0.01
+    return {'first_operate_s': first[1] and round(first[1], 2), 'rows': rows, 'second_not_longer': ok_le, 'recovers_monotonically': ok_mono, 'long_rest_same_as_first': ok_back}
+
+
+def audit_degraded():
+    """Degraded Burnmods (params(health)) and simultaneous failures. One mod at health 0 must equal the body without it, and the stack
+    must get no better as health falls. Two failing together are compared with each alone."""
+    cases = [(10.0, COUCH), (4.5, UPRIGHT), (3.0, COUCH)]
+    T = lambda mods, health=None: [hum.hold(hum.params(mods, health), g, th)['operate'] or 1e12 for g, th in cases]
+    restore()
+    full = T(STACK)
+    zero_vs_removed, mono_viol, worst_zero = {}, 0, 0.0
+    for m in STACK:
+        without = T([x for x in STACK if x != m])
+        dead = T(STACK, {m: 0.0})
+        r = max(abs(a - b) / max(b, 1.0) for a, b in zip(dead, without))
+        zero_vs_removed[m] = round(r, 4)
+        worst_zero = max(worst_zero, r)
+        prev = None
+        for h in (0.0, 0.25, 0.5, 0.75, 1.0):
+            cur = T(STACK, {m: h})
+            if prev is not None and any(c < pv * (1 - 1e-6) for c, pv in zip(cur, prev)):
+                mono_viol += 1
+            prev = cur
+    whole = [T(STACK, {m: h for m in STACK}) for h in (0.0, 0.25, 0.5, 0.75, 1.0)]
+    whole_mono = all(all(b >= a * (1 - 1e-6) for a, b in zip(x, y)) for x, y in zip(whole, whole[1:]))
+    whole_zero = max(abs(a - b) / max(b, 1.0) for a, b in zip(whole[0], T(())))
+    # couplings are declared physiology: a working Burn Heart over-pressures vessels without the Vascular mod, so when one of a coupled
+    # pair fails, losing the other too can be better than keeping it. Listed as a finding (an operating rule: switch the partner off).
+    pair_viol = []
+    for i, a in enumerate(STACK):
+        for b in STACK[i + 1:]:
+            ta, tb, tab = T(STACK, {a: 0.0}), T(STACK, {b: 0.0}), T(STACK, {a: 0.0, b: 0.0})
+            if any(x > min(y, z) * (1 + 1e-6) for x, y, z in zip(tab, ta, tb)):
+                pair_viol.append(f'{a}+{b}')
+    return {'one_failed_vs_removed_worst_relative': round(worst_zero, 4), 'one_failed_vs_removed': zero_vs_removed,
+            'single_mod_monotonic_violations': mono_viol, 'whole_stack_monotonic': whole_mono, 'whole_stack_at_zero_vs_natural': round(whole_zero, 4),
+            'pairs_where_losing_both_beats_losing_one': pair_viol, 'stack_reference_s': [round(x, 1) for x in full]}
+
+
+def audit_grid():
+    """The pages read 'highest load held for a time' off a 48-point grid (1.25 to 40 G, log-interpolated). Against bisection on hold()
+    directly; and where a reading sits on a grid edge, the page must not show the edge as a limit."""
+    rows, worst, edge = [], 0.0, []
+    for name, mods, posture in HEAD:
+        env, p, th = hum.envelope(mods, posture), hum.params(mods), hum.POSTURES[posture]['theta_deg']
+        for sec in (1.0, 10.0, 60.0, 600.0, 3600.0, 86400.0, 7 * 86400.0, 30 * 86400.0):
+            g_grid = hum.longest_g(env, 'operate', sec)
+            lo, hi = 1.0, 40.0
+            if (hum.hold(p, hi, th)['operate'] or 1e12) >= sec:
+                g_true = 40.0
+            else:
+                while hi - lo > 0.005:
+                    mid = (lo + hi) / 2
+                    lo, hi = (mid, hi) if (hum.hold(p, mid, th)['operate'] or 1e12) >= sec else (lo, mid)
+                g_true = round(lo, 2)
+            at_edge = g_grid is None or g_grid >= hum.G_GRID[-1] or g_grid <= hum.G_GRID[0]   # off the grid: below 1.25 G or 40 G and more
+            if at_edge:
+                edge.append(f'{name}@{int(sec)}s')
+            else:
+                worst = max(worst, abs(g_grid - g_true) / g_true)
+            rows.append({'case': name, 'seconds': sec, 'grid_g': g_grid, 'direct_g': g_true, 'at_edge': at_edge})
+    shown = [r for r in rows if r['seconds'] in (60.0, 3600.0, 86400.0) and not r['at_edge']]
+    return {'worst_relative_inside': round(worst, 4), 'worst_relative_shown': round(max(abs(r['grid_g'] - r['direct_g']) / r['direct_g'] for r in shown), 4),
+            'edge_cases': edge, 'rows': rows}
 
 
 def inputs_hash():
@@ -245,7 +464,9 @@ def result(samples=None):
     return {'contract': 'WF_HUMAN_SENSITIVITY', 'inputs_hash': inputs_hash(), 'assume': ASSUME, 'base': base,
             'bands': bands, 'claims': {k: {'base': base[k], 'share_true': claims[k], 'flipped_by_one_lever': flips[k]} for k in claims},
             'levers': levers,
-            'audit': {'timestep': audit_timestep(), 'horizon': audit_horizon(), 'profile': audit_profile(), 'javascript': audit_javascript()}}
+            'audit': {'timestep': audit_timestep(), 'horizon': audit_horizon(), 'profile': audit_profile(), 'javascript': audit_javascript(),
+                      'compression': audit_compression(), 'onset': audit_onset(), 'orientation': audit_orientation(),
+                      'repeated': audit_repeated(), 'degraded': audit_degraded(), 'grid': audit_grid()}}
 
 
 if __name__ == '__main__':

@@ -21,8 +21,10 @@ export function params(mods = [], health = {}) {
   }
   const gain = {};
   for (const k of D.order) gain[k] = 1;
-  for (const cp of D.couplings) if (mods.includes(cp.has) && !mods.includes(cp.lacks)) gain[cp.channel] *= cp.gain;
-  const extra = D.metabolic_load * mods.filter(m => m !== 'metabolic').length * (mods.includes('metabolic') ? 0.25 : 1);
+  // couplings and the metabolic load follow how well each fitted mod works: a failed mod (health 0) is the body without it
+  const hs = m => (mods.includes(m) ? clamp(health[m] ?? 1) : 0);
+  for (const cp of D.couplings) { const w = hs(cp.has) * (1 - hs(cp.lacks)); if (w > 0) gain[cp.channel] *= w === 1 ? cp.gain : 1 + (cp.gain - 1) * w; }
+  const extra = D.metabolic_load * mods.filter(m => m !== 'metabolic').reduce((a, m) => a + hs(m), 0) * (1 - 0.75 * hs('metabolic'));
   return { body, ch, gain, meta_extra: extra, mods };
 }
 export function newState() {
@@ -126,6 +128,7 @@ export function longestG(env, key, seconds) {
     if (ta >= seconds) {
       best = a.g;
       if (tb < seconds && tb > 0) best = a.g * Math.pow(b.g / a.g, (Math.log(ta) - Math.log(seconds)) / (Math.log(ta) - Math.log(tb)));
+      else if (tb >= seconds) best = b.g;      // the top of the grid holds too: the grid's edge (40 G or more)
     }
   }
   return best;

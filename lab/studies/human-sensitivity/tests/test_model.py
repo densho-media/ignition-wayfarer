@@ -28,6 +28,25 @@ class Sensitivity(unittest.TestCase):
             self.assertLess(js['worst_relative'], 1e-3)
             self.assertEqual(js['cause_mismatches'], 0)
 
+    def test_a_failed_burnmod_is_the_body_without_it(self):
+        d = m.audit_degraded()
+        self.assertEqual(d['one_failed_vs_removed_worst_relative'], 0.0)
+        self.assertEqual(d['whole_stack_at_zero_vs_natural'], 0.0)
+        self.assertEqual(d['single_mod_monotonic_violations'], 0)
+        self.assertTrue(d['whole_stack_monotonic'])
+
+    def test_repeated_exposure_never_lasts_longer_and_recovers(self):
+        r = m.audit_repeated()
+        self.assertTrue(r['second_not_longer'] and r['recovers_monotonically'] and r['long_rest_same_as_first'])
+
+    def test_faster_onset_never_raises_upright_tolerance(self):
+        self.assertTrue(m.audit_onset()['direction_ok'])
+
+    def test_compressed_page_clocks_report_the_same_limits(self):
+        c = m.audit_compression()
+        self.assertLess(c['burn_worst_relative'], 0.02)
+        self.assertLess(c['ride_worst_relative'], 0.03)
+
 
 if __name__ == '__main__':
     unittest.main()

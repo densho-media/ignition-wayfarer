@@ -1,0 +1,23 @@
+{
+ "task": "FX-V1 experiential verification (Project FORTRESS)",
+ "date": "2026-12-04",
+ "evidence_class": "SW",
+ "method": "The six journey steps (tools/wos.py JOURNEY) opened in headless Chromium with software WebGL (SwiftShader) from a local build of the site at 390x844 (phone) and 1440x900 (workstation); first view screenshotted after load plus 5 s and reviewed by eye. The deployed site's CI screenshots could not be fetched from this cloud session (artifact storage host blocked by its network policy), so this review is of the same pages built locally, not of github.io.",
+ "pages": [
+  {"step": 1, "path": "engineering/fusion-ignition/", "page_errors": 0, "overflow": false, "next": "The engine"},
+  {"step": 2, "path": "engineering/fusion/", "page_errors": 0, "overflow": false, "next": "The ship"},
+  {"step": 3, "path": "engineering/build/", "page_errors": 0, "overflow": false, "next": "The Burn"},
+  {"step": 4, "path": "engineering/burn/", "page_errors": 0, "overflow": false, "next": "Human limits"},
+  {"step": 5, "path": "engineering/human-g/", "page_errors": 0, "overflow": false, "next": "First Ignition"},
+  {"step": 6, "path": "engineering/ignition/", "page_errors": 0, "overflow": false, "next": "End of the journey: all simulations"}
+ ],
+ "review": {
+  "scientific": "Classes shown where values appear (MEASURED, ESTIMATE, FICTION, OPEN, DIAGNOSTIC). Found and fixed: the Human limits introduction said the ship 'is being redesigned for 3 G surges and 10 G emergencies'; on WSI-1.1 a 3 G hold needs 22 times the drive power, so it now says FORTRESS studies what they would demand and that Wayfarer cannot fly them, linked to the ship section. The numerical audit (FX-M4) found and fixed two arithmetic errors (failed Burnmod couplings, grid top edge).",
+  "visual": "No overflow at either width; the shell, journey strip and class chips are consistent across all six steps. On the phone, The Burn's stage starts below the first view (title, intro and chapter row come first).",
+  "interaction": "Journey strip links each step to the next and back; the last step closes the journey. The Burn's seven chapters and closing page and the Human limits levers are covered by the existing local and CI checks.",
+  "educational": "Each page opens with what it shows and one 'try this' prompt; the 24 G research range on Human limits is labelled as research load, and the cruise burns of the approved ship (under 0.4 G) are stated beside it.",
+  "narrative": "Fusion burn, engine, ship, the body under a burn, the whole envelope with the ship flown against it, and First Ignition as the end: the order of the guided journey holds.",
+  "technical": "No page errors on any step at either width; each page loaded within about 6 s locally (SW, relative only)."
+ },
+ "open": ["A recording of a flown run (the CI check keeps screenshots only)", "Phone first view of The Burn without its stage"]
+}

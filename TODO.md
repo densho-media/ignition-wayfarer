@@ -239,9 +239,10 @@ Two layers on one model: an **experience layer** for visitors and an **engineeri
       scenario carried from step to step (the body built in The Burn offered on Human limits). First Ignition closes the journey (Ignition page, story beats mapped to the steps).
 - [ ] **FX-E9 Visual system.** One visual language for mechanisms, engineering systems, anatomy, measured evidence, uncertainty
       and fiction (Art Style Bible, WEB_IDENTITY); desktop, mobile and low-power paths; assets loaded on demand.
-- [ ] **FX-V1 Experiential verification.** Acceptance scenarios in the browser check that record screenshots and a short
-      recording of the deployed experience as GitHub Actions artifacts (the cloud session cannot open github.io); review them by
-      eye. Six qualities: scientific, visual, interaction, educational, narrative, technical.
+- [ ] **FX-V1 Experiential verification, remainder.** The six journey steps were reviewed by eye on a local build at phone and
+      workstation width (`references/evidence/fx_v1_journey.json`, SW); one stale claim was fixed. Open: a short recording of a
+      flown run (the CI checks keep screenshots only, and this cloud session cannot download their artifacts), and The Burn's stage
+      in the phone's first view.
 - [ ] **FX-V2 Godot controls timing, remainder.** The profile is now also saved synchronously (localStorage), so a change no longer
       depends on Godot's IndexedDB copy. Why that copy stalled for minutes in runs 340 and 383 is not known; the check records the
       IndexedDB line beside the stored one. Read it over the next runs and close this once the pattern is clear.
@@ -256,9 +257,9 @@ Two layers on one model: an **experience layer** for visitors and an **engineeri
       operate threshold, thinking and arm performance, strain carried into the next day (fatigue and recovery) and an energy
       ESTIMATE apart, shown on Human limits ("Living under load"). Open: sleep, injury accumulation, nutrition beyond energy and
       Burnmod maintenance are named as not modelled; the duty limits still use the consciousness endpoint.
-- [ ] **FX-M4 Numerical audit, remainder.** Done in `lab/studies/human-sensitivity`: time step, closed form against stepping,
-      flown profile, page model against reference. Open: time compression in the page runs, onset and jerk, changing orientation
-      in a run, repeated exposure, degraded Burnmods, simultaneous failures, interpolation at the grid edges.
+- [ ] **FX-M4 Rapid-onset baroreflex.** The numerical audit is done (`lab/studies/human-sensitivity` NOTES). Open: the model's
+      natural upright tolerance drops 0.3 G from gradual to rapid onset, against about 1 G in the centrifuge pattern (recalled, not
+      re-read). Read the source (gradual- and rapid-onset relaxed tolerance) and refit the baroreflex time constant if it holds.
 
 **S+ — ship, continued (section 11)**: reference configurations versioned and compared (main, ISSA 8b30b71, PSA dd6b3dd, WSI
 2bc640a, Fortress keel); proof and ultimate factors above the operating 10 G; compression, tension and hybrid layouts beyond the

@@ -23,7 +23,8 @@ Project FORTRESS packages FX-M2 (sensitivity) and FX-M4 (numerical audit), TODO 
 - **How.** One number at a time to each end of its range (which lever moves which headline), then all numbers at once, 240 seeded
   samples (5 %, 50 %, 95 % of each headline; the share of samples in which each statement holds).
 - **Audit.** Time step 0.2 to 0.025 s; the closed-form extension of the clocks against stepping ten times longer; the emergency
-  profile at two time steps; the page's JavaScript model against the Python reference on 32 holds.
+  profile at two time steps; the page's JavaScript model against the Python reference on 44 holds; and (FX-M4 remainder) the
+  pages' compressed clocks, onset and jerk, posture changes in a run, repeated exposure, degraded and failed Burnmods, grid edges.
 
 ## Results
 
@@ -41,9 +42,9 @@ Project FORTRESS packages FX-M2 (sensitivity) and FX-M4 (numerical audit), TODO 
 - **The reference week-long natural value is at the optimistic end** (1.85 G against a median of 1.70). In 45 % of samples no load
   on the grid (1.25 G and up) could be worked through for a week upright: the model does not settle whether an unmodified person
   can live on their feet above 1.25 G.
-- **Statements that hold:** a natural crew cannot keep working through 10 G for 60 s (94 % of samples) but stays conscious (94 %);
-  a full Burn Stack crew can (100 %); breathing fails first at 6 G lying (100 %); the Breath Mod moves that limit to another
-  system (95 %); a natural crew can lie through a week at 1.5 G (98 %), which is the end of the canon cruise burns, so the
+- **Statements that hold:** a natural crew cannot keep working through 10 G for 60 s (88 % of samples) but stays conscious (100 %);
+  a full Burn Stack crew can (100 %); breathing fails first at 6 G lying (99 %); the Breath Mod moves that limit to another
+  system (80 %); a natural crew can lie through a week at 1.5 G (98 %), which is the end of the canon cruise burns, so the
   "no margin" finding of fortress-propulsion stands.
 - No single lever at the end of its range reverses any of these statements; the reversals need several at once.
 
@@ -54,9 +55,38 @@ Project FORTRESS packages FX-M2 (sensitivity) and FX-M4 (numerical audit), TODO 
 - Time step: against 0.025 s, the reference step of 0.1 s changes a hold time by at most 3 % (0.2 s: 5 %, 0.05 s: 1 %).
 - Emergency profile: lowest ability to work identical at 0.1 s and 0.02 s (0.395 natural, 0.859 stack).
 
+### FX-M4 remainder (2026-12-04)
+
+- **Compressed page clocks.** The Burn's runs (up to x96, sub-steps up to 0.32 s at a slow frame rate) report each chapter's limit
+  within 0.9 % of fine stepping; the Human limits ride (up to x1,028, sub-steps up to 2.6 s) within one 0.1 s step (2 % of a 3 s
+  limit). The fast clock is only used once the reflexes have settled.
+- **Onset and jerk.** Sitting up, a faster onset lowers the tolerance, as it must: natural 4.2 G at 0.1 G/s, 3.9 G at 1 G/s, 3.7 G at
+  6 G/s; full stack 10.5 G down to 5.7 G at 6 G/s (the Burn Heart has more pressure but the same reflex speed). The natural
+  gradual-minus-rapid difference is 0.3 G; the centrifuge pattern is about 1 G (RECALLED, not re-read). **Finding: the model's
+  baroreflex is too quick to punish rapid onset; open until the source is read.** Lying down, a slow onset means minutes on the ramp,
+  and the slow channels tire on the way up (natural 10.0 G at 0.1 G/s against 10.7 G at 1 G/s): time under load, not an onset
+  effect. Jerk has no term in the model; a smoothstep ramp and a linear one of the same length differ by 0.05 %.
+- **Changing orientation in a run.** Fatigue carries across a change of posture without a jump (largest step 1e-5). Folding back
+  from upright to lying under 4 G works; sitting up again under load is an instant onset after the reflex has relaxed, and gives the
+  run's lowest ability to work (0.22 against 0.35 for a ramped upright run; full stack at 10 G: a momentary blackout). A 0.25 s step
+  moves that minimum by 0.02.
+- **Repeated exposure.** Two 8 G holds lying, natural: the second lasts 106 s right after the first (first: 168 s), 127 s after 2
+  minutes' rest and the same as the first after 10 minutes. Never longer, recovering monotonically.
+- **Degraded Burnmods and simultaneous failures. Error found and fixed:** a failed Burnmod (health 0) still counted as fitted for the
+  couplings and the metabolic load, so a dead Vascular mod gave a different body from no Vascular mod (hold times off by up to
+  264 %). Couplings and metabolic load now follow each mod's health, in the Python reference and the page model alike; a failed mod
+  is now exactly the body without it, and the stack never gets better as health falls. The degraded-stack lever on Human limits had
+  shipped with the error (only below 100 %). **Finding:** with the declared couplings, losing both of a coupled pair is better than
+  losing one (Heart with Vascular, Web with Bone, Bone with Metabolic): if the Vascular mod fails, the Burn Heart over-pressures
+  natural vessels. An operating rule for the fiction, not a numerical error.
+- **Grid edges.** The pages read limits off a 48-point grid. At the durations shown (1 min, 1 h, 1 day) it agrees with bisection on
+  the model within 0.6 %; at a vision cliff (stack upright at 10 s or 10 min) within 7 %, half a grid step. **Error found and
+  fixed:** when the top of the grid (40 G) still held, the reading stopped one point short (37 G); it now returns the edge, shown as
+  "over 40". The only headline it moved is the full stack upright, conscious for a minute (37 to over 40 G).
+- Page model against reference: now 44 holds including degraded stacks, no difference.
+
 This verifies the arithmetic. It is not a validation of the physiology: six of the seven clocks have no human data behind them.
 
 ## Not done here
 
-Alternative formulations of the clocks (other than the power law), repeated exposure and recovery, sleep and nutrition in the
-duty cycle (FX-M3), and the evidence ledger (FX-M1) remain in TODO section X.
+Alternative formulations of the clocks (other than the power law) and the rapid-onset baroreflex refit remain in TODO section X.

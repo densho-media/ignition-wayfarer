@@ -153,11 +153,14 @@ def params(mods=(), health=None):
         c = ch[MODS[m]['channel']]
         for k, v in MODS[m]['ch'].items():
             c[k] = math.exp(math.log(c[k]) + (math.log(v) - math.log(c[k])) * h) if k == 'A' else c[k] + (v - c[k]) * h
+    # couplings and the metabolic load follow how well each fitted mod works: a failed mod (health 0) is the body without it (FX-M4)
+    hs = {m: max(0.0, min(1.0, health.get(m, 1.0))) for m in mods}
     gain = {k: 1.0 for k in ORDER}
     for cp in COUPLINGS:
-        if cp['has'] in mods and cp['lacks'] not in mods:
-            gain[cp['channel']] *= cp['gain']
-    extra = METABOLIC_LOAD * sum(1 for m in mods if m != 'metabolic') * (0.25 if 'metabolic' in mods else 1.0)
+        w = hs.get(cp['has'], 0.0) * (1.0 - hs.get(cp['lacks'], 0.0))
+        if w > 0.0:
+            gain[cp['channel']] *= cp['gain'] if w == 1.0 else 1.0 + (cp['gain'] - 1.0) * w
+    extra = METABOLIC_LOAD * sum(hs[m] for m in mods if m != 'metabolic') * (1.0 - 0.75 * hs.get('metabolic', 0.0))
     return {'body': body, 'ch': ch, 'gain': gain, 'meta_extra': extra, 'mods': mods}
 
 
@@ -307,6 +310,8 @@ def longest_g(env, key, seconds):
             if tb < seconds and tb > 0:
                 f = (math.log(ta) - math.log(seconds)) / (math.log(ta) - math.log(tb))
                 best = a['g'] * (b['g'] / a['g']) ** f
+            elif tb >= seconds:
+                best = b['g']          # the top of the grid holds too: the answer is the grid's edge (40 G or more), not the point below it
     return None if best is None else round(best, 2)
 
 

@@ -42,7 +42,7 @@ def sensitivity_html():
 <div class="scroll" tabindex="0"><table><thead><tr><th>Can keep working</th><th>for 1 minute</th><th>for 1 hour</th><th>for 7 days</th></tr></thead><tbody>{rows}</tbody></table></div>
 <p>The short limits depend mostly on what counts as "able to work"; the week-long limits depend on the unmeasured clocks. Whether an unmodified person can spend a week on their feet above 1.25 G is not settled by this model.</p>
 <div class="scroll" tabindex="0"><table><thead><tr><th>Statement on this site</th><th>Reference model</th><th>Same answer in</th></tr></thead><tbody>{claims}</tbody></table></div>
-<p class="meta">Arithmetic check: the page's model and the reference model agree on {a['javascript'].get('values_compared', 0)} compared values (largest difference {a['javascript'].get('worst_relative', 0):.1%}); a four times finer time step changes a limit by at most {a['timestep']['0.1']:.0%}. This checks the arithmetic, not the physiology.</p></details>'''
+<p class="meta">Arithmetic check: the page's model and the reference model agree on {a['javascript'].get('values_compared', 0)} compared values (largest difference {a['javascript'].get('worst_relative', 0):.1%}); a four times finer time step changes a limit by at most {a['timestep']['0.1']:.0%}; the sped-up clocks of the runs report the same limits within {max(a['compression']['burn_worst_relative'], a['compression']['ride_worst_relative']):.0%}; a failed Burnmod gives exactly the body without it. This checks the arithmetic, not the physiology. One known gap: sitting up, a sudden onset costs this model {a['onset']['gor_minus_ror_natural_upright_g']:.1f} G of tolerance against about 1 G in centrifuge runs, so fast-onset limits upright are optimistic.</p></details>'''
 
 
 
@@ -152,7 +152,7 @@ def build(e, d, out_dir, revision, built, page):
     body = f'''<header><p class="eyebrow">Project FORTRESS · the human · science baseline and fiction delta</p><h1>Human limits: who can fly this ship</h1>
 <p class="lead">Lying on a couch, an unmodified person can work at about {g(nc["op_60s"])} G for a minute. Centrifuges showed that sixty years ago. What nobody can
 do is live under load: the model gives {g(nc["op_7d"])} G for a week lying still and {g(nu["op_7d"])} G on your feet. Wayfarer's canon First Ignition ramp is designed for up to
-1.5 G over {T["sustained_days"]} days (the approved ship's drive flies it gentler, under {max(c["g_end"] for c in S["cruise"]):.1f} G), and the ship is being redesigned for 3 G surges and {T["emergency_g"]:.0f} G emergencies. In IGNITION the answer is
+1.5 G over {T["sustained_days"]} days (the approved ship's drive flies it gentler, under {max(c["g_end"] for c in S["cruise"]):.1f} G), and Project FORTRESS studies what 3 G surges and {T["emergency_g"]:.0f} G emergencies would demand of a ship (Wayfarer cannot fly them: <a href="#ship">the ship against the same limits</a>). In IGNITION the answer is
 the Burn Stack, seven modifications of the body. With all seven the same model gives {g(sc["op_60s"])} G for a minute and {g(sc["op_7d"])} G for a week lying down,
 and {g(su["op_7d"])} G for a week upright.</p>
 <p><a class="button secondary" href="../burn/">Feel it first: The Burn</a> <span class="meta">Lie on a burn couch, reach the limit, look inside your own chest. Same model, as an experience.</span></p>
