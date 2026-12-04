@@ -66,10 +66,11 @@ New steps: `electrical` (Arch_EL_*, switchgear, survival bridge), `hub_services`
 manipulators, workshop, removal routes). The WSI-1.0 architecture parts (Arch_*, component id = object name) are claimed by explicit
 `id:` selectors ahead of the older ones. Every step lists under `open` what its geometry does not close (WSI-P register, clash register,
 deviations, owner Q1/Q2). Classes stay apart on the page: the parts are the implemented
-Track F model (PROTOTYPE, PSA-sized), the ledger is the WSI architecture ledger, and the propulsion initiative is a proposal. WSI-1.1 (2026-12-04): the converged
-ledger closes (28 steps, 5,822.8 t dry + 10,556.0 t loaded propellant = 16,378.8 t against 16,379.1 t departure); the hardening,
-separation, spine-thermal and R9 rows are booked on the spine, coolant, casing, hub-services and crew-route steps. The per-part
-coverage (`--manifest/--holo`) needs a `web` run, which this revision did not make; the site build reports any unplaced part.
+Track F model (PROTOTYPE, PSA-sized), the ledger is the WSI architecture ledger, and the propulsion initiative is a proposal. WSI-1.1 release candidate (2026-12-04, after T1-B): the ledger closes (28 steps, 5,814 t dry + 10,541 t loaded propellant = 16,356 t
+= departure); the hardening, separation, spine-thermal and R9 rows are booked on the spine, coolant, casing, hub-services and crew-route
+steps. Per-part coverage on the release-candidate site build: 5,669 parts by selector, 176 by subsystem fallback, 0 unplaced; the four
+Vertex engines (`vtx_*` kinds, 153 parts that had been unplaced since the cluster replaced the four-nozzle drive) are on the drive-core and
+nozzle steps.
 
 ## Findings
 

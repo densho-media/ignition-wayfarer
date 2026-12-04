@@ -142,14 +142,17 @@ id = "drive_core"
 phase = "P2"
 title = "Fusion core, manifold and laser lattice"
 select = ["id:Fusion_Core*", "id:Magnetic_Manifold*", "id:Common_Plasma_Region*", "kind:seed_coil", "kind:lattice_*", "kind:pfc_liner",
-          "kind:optical_*", "kind:h2_injection_ring", "kind:plasma"]
+          "kind:optical_*", "kind:h2_injection_ring", "kind:plasma",
+          "kind:vtx_target_injection", "kind:vtx_magnetic_coils", "kind:vtx_fusion_reaction", "kind:vtx_fuel", "kind:vtx_cryogenic",
+          "kind:vtx_electrical", "kind:vtx_hot_thermal", "kind:vtx_shielding", "kind:vtx_structure", "kind:vtx_instrumentation",
+          "kind:vtx_service", "kind:vtx_visual_effects"]
 after = ["shadow_shield"]
 rests_on = "the thrust hub, behind the shadow shield"
 why = """The core and its magnetic manifold are the single heaviest and most delicate package on the ship. They are installed while
 the aft end is still completely open, so they can be brought in along the axis and aligned to the hub. The A and B laser trains go in
 with them because their mirrors and gates are aligned to the manifold, not to the structure."""
 detail = ["Core and plasma-facing liners", "Convergence throat and four flux channels", "Seed coils", "Lattice gates L1 to L4", "Laser sources, mirrors and distributor heads (routes A and B)", "Hydrogen injection ring"]
-open = ["Drive topology is still open in the lab (FDP-1, Vertex); this step follows today's four-nozzle model"]
+open = ["Drive topology is still open in the lab (FDP-1, Vertex); this step follows the production four-engine Vertex cluster (its FX layers are illustrative)"]
 wsi_mass = ["drive_package"]
 view = "aft"
 
@@ -157,7 +160,7 @@ view = "aft"
 id = "nozzles"
 phase = "P2"
 title = "Four magnetic nozzles"
-select = ["id:Nozzle_Coil*", "id:MagneticNozzle*", "kind:nozzle_*", "kind:pfc_band"]
+select = ["id:Nozzle_Coil*", "id:MagneticNozzle*", "kind:nozzle_*", "kind:pfc_band", "kind:vtx_magnetic_nozzle"]
 after = ["drive_core", "thrust_ring"]
 rests_on = "the nozzle pickups on the thrust ring, through warm yokes"
 why = """Each nozzle is hung on its pickup and connected to its flux channel. They come after the core because they are aligned to it,

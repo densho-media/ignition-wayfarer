@@ -205,8 +205,9 @@ Candidates, in the order the evidence suggests; each becomes a TODO task with it
 4. **Draw calls.** Instancing or `BatchedMesh` of shared geometry with an ID map in the viewer; MultiMesh or merged static detail in
    Godot where nodes are not individually picked or animated.
 5. **Lights and shadows in Godot.** Respect 8 lights per mesh; prefer baked light for static interiors; few shadowed lights.
-6. **Download.** The viewer is at 11.70 MB of its 12 MB budget (FPS V1.1, 2026-11-19; 11.38 MB at Vertex 1.2). Draco quantization settings or meshopt, and selective
-   loading of inspection detail, come before any budget increase (budgets are never raised silently). The 39.5 MB engine wasm is 63 % of
+6. **Download.** The viewer is at 11.76 MB of its 12 MB budget (WSI-1.1, 2026-12-04: 12.89 MB before a lossless glTF JSON slimming, a packed
+   `nodes.json` and 9-bit Draco normals, `references/evidence/gfx_viewer_wsi11.json`). Meshopt, Draco position quantization and selective
+   loading of inspection detail come before any budget increase (budgets are never raised silently). The 39.5 MB engine wasm is 63 % of
    the play download; a custom engine build stays out of scope unless measurements show download is the visitor problem.
 
 ## 8. Adaptive graphics quality

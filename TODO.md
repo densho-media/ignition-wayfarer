@@ -420,8 +420,9 @@ go. Evidence classes: HW (real device), EMU (emulation), SW (software WebGL/llvm
 - [ ] **GFX-6 — Adaptive quality profiles. AFTER GFX-2 and GFX-5.** High/Medium/Low with a manual override, stable automatic choice,
   stored apart from the control profile; generalizes the MOB-001 touch scale (and its P05 tuning) rather than adding a second one.
 - [ ] **GFX-7 — Assets and loading. 7A READY after GFX-1A, the rest AFTER GFX-3.**
-  - 7A The viewer download is 11.70 MB of its 12 MB budget (FPS V1.1, measured 2026-11-19; 11.38 MB at Vertex 1.2): Draco quantization, meshopt or selective loading of
-    inspection detail, measured, before any further geometry pushes it over (never raise the budget silently).
+  - 7A The viewer download is 11.76 MB of its 12 MB budget (WSI-1.1, 2026-12-04, after JSON slimming, a packed nodes table and 9-bit Draco
+    normals took it from 12.89 MB; `references/evidence/gfx_viewer_wsi11.json`). Only 0.24 MB of headroom: meshopt, position quantization or
+    selective loading of inspection detail, measured, before the next geometry growth (never raise the budget silently).
   - 7B Texture budgets, mipmaps and formats (S3TC desktop today; ETC2/ASTC or KTX2 for phones) once textures exist.
   - 7C Cache and wasm start-up cost; reusable material assets; generated render LODs. Deterministic, content-named outputs kept.
 - [ ] **GFX-8 — Cross-browser and devices. AFTER GFX-1D, continuous.** Chromium, Firefox, Safari where accessible, desktop discrete and
