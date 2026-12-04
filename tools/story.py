@@ -291,8 +291,8 @@ def stale_operating_points(folder, current=None):
     """Result JSON of a lab entry that records the ship operating point it was computed on (`operating_point_fingerprint`) but no longer
     matches the current one: a changed WSI ledger, propellant or thrust would otherwise publish an old spacecraft point."""
     if current is None:
-        import operating_point
-        current = operating_point.fingerprint()
+        import study_inputs
+        current = study_inputs.fingerprint()
     stale = []
     for f in sorted((Path(folder) / 'results').glob('*.json')) if (Path(folder) / 'results').is_dir() else []:
         try:
@@ -2689,8 +2689,8 @@ def build(root, site, revision=None, built=None, play=True):
     problem = lab2 = seq = None
     ignition = dust = fusion = False
     pages = ['engineering/index.html']
-    import operating_point
-    point = operating_point.fingerprint()
+    import study_inputs
+    point = study_inputs.fingerprint()
     for e in entries:
         stale = stale_operating_points(e['folder'], point)
         if stale:

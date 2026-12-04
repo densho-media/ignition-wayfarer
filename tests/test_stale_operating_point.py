@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'src/wayfarer'))
 sys.path.insert(0, str(ROOT/'tools'))
 import architecture
-import operating_point as op
+import study_inputs as op
 import story
 
 
