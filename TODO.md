@@ -272,7 +272,7 @@ WSI-1.1 is the production configuration (docs/MODEL.md "Ship architecture WSI-1.
       Decided: L1 APPROVED (DEV-12; body 355.99 m, body + Lance 367.99 m, hardware 387.7 m, outermost envelope ~389.7 x 90.0 m);
       T1-B APPROVED and applied (farm insulation ingress x0.861, cryo input 1,471 -> 1,186 kW, LOW one-loop margin -197 -> +90 kW, dry
       -8.5 t, departure 16,379.1 -> 16,355.9 t; register FT-11); M1: MAT2 a development candidate only (record section 4); R9-OD1..4
-      decided (below). Open: the squash onto main (owner authorization) and the live check; then WSI closes as an initiative and its open items stay as single engineering items. Skirt struts r 0.14 m (D2 vessels at 1.5 g, margin
+      decided (below). Final candidate eb501b6 validated (record section 10; renderer memory: no growth, the check now reads after one forced GC). Open: the squash onto main (owner authorization) and the live check; then WSI closes as an initiative and its open items stay as single engineering items. Skirt struts r 0.14 m (D2 vessels at 1.5 g, margin
       +0.04; ledger row first order); slide 0.60 m vs contraction 0.374 m + 0.20 m dishing (margin 0.026 m).
 - [ ] **T1-B residual requirements (FT-11).** IMLI-class blanket at 0.030 kg/m2 per layer with conventional per-layer performance, 6-year
       life and MMOD cover (unmet areal mass: +33.9 t; unmet performance: the +90 kW margin goes first, T1-A is the fallback); cooler-head

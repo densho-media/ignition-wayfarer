@@ -404,39 +404,84 @@ same ledger on its 28 steps:
 Every exported part is placed: 5,669 by selector, 176 by fallback, 0 unplaced. The four Vertex engines (153 parts) had been unplaced since
 the cluster replaced the four-nozzle drive; they are now on the drive-core and nozzle steps.
 
-## 10. Validation on the release candidate
+## 10. Validation on the final candidate
+
+All checks ran on the exact squash candidate, commit eb501b6 (2026-12-04), in the cloud container and on the GitHub runner (branch CI
+run 47329752000, all jobs green, no deployment from a branch).
 
 | Check | Result |
 | --- | --- |
-| Unit tests | 524 OK, 1 skipped |
-| Full pipeline (run 20261204T072002Z) | PASS: spec, all tests, build, whole-ship inspection (all groups), fingerprint; geometry diff 0 |
-| Deterministic regeneration | the rebuilt assets reproduce the accepted fingerprint (diff 0) |
-| Interfaces | inside the whole-ship inspection (core checks: interfaces, links, rig contract, envelope) PASS |
-| Runtime export (Godot) | PASS, 14 checks: route, locomotion, excursion, EVA operations, systems, Deadship, airflow, shared and borrowed air, dark bus, controls, characters, check and docked check |
-| Both habitat walkthroughs | the walk round both rings and back, and EVA Operations, pass in the browser exactly as natively (equivalence 2/2, identical physics frames) |
-| Website build | PASS with the play package and the native Linux build; verify-site PASS |
-| Assembly coverage | 0 unplaced parts (section 9) |
+| Unit tests | 527 OK, 1 skipped (local and CI) |
+| Full pipeline (run 20261204T120756Z) | PASS: spec, all tests, build, whole-ship inspection (all groups), fingerprint; geometry diff 0 against `baseline_wsi_1_1_cp3` |
+| Deterministic regeneration | the rebuilt assets reproduce the accepted fingerprint (0 changed, 0 added, 0 removed, 0 links) |
+| Mass and configuration | the assembly sequence books 5,814 t dry + 10,541 t propellant = 16,356 t, equal to the departure mass (closes) |
+| Runtime export (Godot) | PASS, 14 checks |
+| Both habitat walkthroughs | equivalence 2/2: the walk round both rings and back, and EVA Operations (44 checks), pass in the browser as natively |
+| Website build | PASS with the play package and the native Linux build |
+| Assembly coverage | 5,669 parts by selector, 176 by subsystem fallback, 0 unplaced |
 | Viewer budget | 11.76 MB of 12.00 MB |
-| Browser checks | main 89/90, then PASS 34/34 on the rerun of the failed part (see below); walk equivalence 2/2; touch walk 8/8 |
-| Play checks | inside the site build (walk, EVA, characters) and browser main play |
+| Browser main | main-viewer 61/61; main-play 34/34 in three consecutive runs; CI main-viewer and main-play PASS |
+| Touch walk | 8/8 |
 
-- **The one main-check failure.** The renderer memory back on the start page after the interior read 777 MB against a 765 MB limit (start
-  page + 200 MB). The rerun of that part read 787 MB against its own 787 MB limit and passed. This is a memory-release timing margin in
-  the Godot experiences; the viewer changes do not touch it.
-- **Skipped.** None of the brief's checks. Real-GPU frame rates (GFX-1D) and Firefox/Safari remain out of reach in the container: the
-  measurements are SW only.
-- **Order.** The assembly-sequence selector fix, the evidence and the docs came after this site build. The site and main browser checks
-  were rerun on the final commit (section 12).
+- **Skipped unit test.** `test_route_import.test_the_written_import_is_current` skips in every cloud and CI run: it compares the route
+  import with the Drive capture, which stays local by the publication rules. No other test or brief check was skipped.
+- **`assembly validate` (detail-pack publication).** Not a release check, and it reports FAIL on `main` as well: several detail packs
+  were never republished after October changes, or never published. Unchanged by WSI; tracked by the modules process.
+- **Limits of this evidence.** Software validation only, not scientific or physical certification. Rendering is SwiftShader (software
+  WebGL) in headless Chromium, so frame times are relative (SW class). No real GPU, no Firefox or Safari, and no real phone: the touch
+  walk is an emulation. Native runs are Linux only.
+
+### Browser renderer memory
+
+The brief asked for a bounded investigation without raising the 200 MB budget and without retries or added delays.
+
+**Method.** A probe (`memory_probe.py`) read the summed RSS of every renderer process before, during and after each experience:
+viewer, Interior, Exterior and the start page between them. It used 30 s of settling at every step, 3 cycles per browser run and 3
+complete runs. At the end of each cycle, a garbage collection plus a critical memory-pressure signal served as a diagnostic.
+
+**Results.** Renderer RSS in MB:
+
+| Reading | Run 1 | Run 2 | Run 3 |
+| --- | --- | --- | --- |
+| Start page | 399 | 394 | 397 |
+| Start page after exterior, cycle 1 | 851 | 809 | 844 |
+| After GC, cycle 1 | 306 | 326 | 302 |
+| After GC, cycle 2 | 309 | 306 | 307 |
+| After GC, cycle 3 | 328 | 330 | 341 |
+
+**Findings.**
+- **Nothing accumulates.** After a collection the renderer returns below its start-page level in every cycle of every run.
+- **What exceeded the limit was unreclaimed garbage.** Without a collection, the start page after a Godot experience read up to
+  450 MB above its start level. That memory is the left page's WebAssembly heap and WebGL objects, which V8 frees only when it next
+  collects.
+- **Why the old check was flaky.** The old check passed or failed depending on whether a collection happened to run within its
+  30 s window. The number of spare renderer processes (2 to 6) moved its start reading as well.
+- **Lifecycle.** Chrome keeps the same renderer process across same-site navigation. Teardown is correct: the shell's pagehide
+  releases the WebGL context, and the viewer disposes its scene.
+
+**The check now.** `web_check` forces one garbage collection, then reads (`HeapProfiler.collectGarbage`). It measures what the page
+retains, not what V8 has yet to collect. The budget stays start + 200 MB, with no retry and no added wait.
+
+**Three runs on eb501b6.** Start 585 MB. After the viewer 624-628, after the interior 454-456, after the exterior 482-484, after the
+second viewer 466-468. All three pass, with at least 157 MB of margin. The GitHub runner (CI main-play) passed with start 761 and
+522-800 after.
 
 ## 11a. Blender review model
 
-`work/wayfarer-systems-integration/REVIEW_WSI_1_1.blend` (made at 042d938 by `wsi/make_review_wsi11.py`) stays valid: the geometry diff is
-0 and every R9 zone and camera is unchanged. Only mass and thermal numbers moved, and they are not shown in the file.
+`REVIEW_WSI_1_1.blend` is in the project files under `review/`. It was made at 042d938 and is still valid: the geometry diff is 0, and
+every R9 zone and camera is unchanged. Its script is at 6067e91. Only mass and thermal numbers moved, and the file does not show them.
 
 ## 12. Release candidate and main readiness
 
-The exact SHA is in the report that delivers this record (the branch head of `claude/cloud/wayfarer-systems-integration`). Main
-readiness: ready for the owner's final release approval. The squash onto `main` is the deployment, and it waits for the owner.
+| Item | State |
+| --- | --- |
+| Final candidate | eb501b6 on `claude/cloud/wayfarer-systems-integration` |
+| Pre-release `main` (rollback point) | e4532dcf3fee4725f5da607938aa3901986fe051 |
+| History | `main` is an ancestor of the candidate; nothing on `main` is missing from the branch |
+| Development archive | 6067e91 (the full `work/` workspaces). ISSA 8b30b71 and PSA b17226d stay on their branches, and no branch is deleted |
+| Deployment | `.github/workflows` deploys only from `main`, after the tests, build and browser checks |
+
+The squash onto `main` is the deployment, and it waits for the owner's explicit authorization.
 
 ## 11. Propulsion handover (Fiji Drive initiative)
 
