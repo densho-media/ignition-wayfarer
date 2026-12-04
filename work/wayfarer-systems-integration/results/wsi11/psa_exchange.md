@@ -8,3 +8,6 @@
 - SH-01 saddles: N 2.9 MN, V 5.3 MN, M 12.5 MN m per leg (R3 fitting item). diag:16 / keel:17 portal spans resized by PSA (+0.1 t).
 - R9-A stop gap 0.30 m (travel 244 mm + >= 50 mm); PSA recomputes FE travel on the WSI-1.1 closure.
 - SH-09 + SH-10 K-braces go to PSA from the CP1 SHA.
+- 2026-12-04 PSA 23b015f: hardened record P4_WSI11i2h_byp 1,756.5 t (SH inside, collar:18-20 x1.5 for the SH-03 lateral mode, lambda 2.97).
+  WSI decision: keep the booked 1,764.3 + 27.7 + 10.4 t (bounds it by ~33 t; no re-convergence); collar fix and hardened sizes enter production
+  with the next structure promotion (TODO A).

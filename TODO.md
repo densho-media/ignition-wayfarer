@@ -308,6 +308,13 @@ WSI-1.1 is the production configuration (docs/MODEL.md "Ship architecture WSI-1.
 - [ ] **WSI-1.1 interfaces (2026-12-03, `wsi/interfaces.py`).** The 32 designed rotor gaps all hold their allowance stacks (station load
       59.7 kN, magnetic bearings >= 6.2 MN/m per station; drum gap needs 26.5 of 30 mm). Touchdown clearance is fully allocated (margin 0):
       bearing stiffness and the 2 mm control margin are requirements, not results. ECLSS ducts 5.8 m/s, 707 Pa (PROTOTYPE sizes).
+- [ ] **WSI-1.1 hardened structure record (PSA 23b015f, 2026-12-04).** PSA re-applied SH-01..10 on the it2 sections: the SH-03 shelter links
+      at research X 107.65/109.25 excite a lateral mode of the forward collar (az 30, r 34-36, X 141-197) and drop lambda to 1.19 unless
+      collar:18-20 grow to 1.5 x radius (+2.2 t); the re-closed hardened record P4_WSI11i2h_byp is 1,756.5 t with the SH members inside
+      (lambda 2.97-3.19, f1 0.106/0.158 Hz, bypass lambda_dmg >= 1.50). WSI-1.1 keeps its booked line (1,764.3 t it2 + SH-01..10 27.7 t +
+      SH-03 path 10.4 t), which bounds the verified record by about 33 t, so the 16,379 t point stands. Production still draws the it2
+      sections and carries SH-03 as a mass row only; the collar:18-20 fix is a requirement of SH-03 and enters production with the next
+      structure promotion, together with the hardened member sizes (member indices of structure_hardening.toml must be re-mapped).
 - [ ] **R9 decisions (owner, `work/.../r9/R9_ASSESSMENT.md`).** R9-OD1 DECIDED (owner 2026-12-04 05:46Z, PSA thread): a spine cut inside the
       rotor bay (S-HUB, X 93.6-107.65) is an accepted residual risk, on condition of the R9-D sleeve (2.25 t, booked on hub services) and
       utility separation items 2-5 (booked in WSI-1.1). Open: R9-OD2 adopt the R9-A crushable tie stops (2.5 t, S-AFT cuts NOMINAL); R9-OD3 no collar second
