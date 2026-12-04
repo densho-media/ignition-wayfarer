@@ -226,10 +226,9 @@ Two layers on one model: an **experience layer** for visitors and an **engineeri
 - [ ] **FX-E8 Envelope 2.0.** Built on the Human limits chart: the crosshair (any load and duration answers can work / awake /
       survives for the chosen body), the 5-95 % bars of the sensitivity study for the natural human and the full stack, and the
       ship's doctrine as a staircase on the same axes, measured points that answer the pointer with their record and source
-      state, and each Burnmod alone against the stack (table). Still open from the signature chart: natural, natural with today's equipment, single Burnmods, partial, full and
-      degraded stacks, postures, duty cycles, repeated exposure, recovery, uncertainty bands; operational, consciousness, injury
-      and survival boundaries; measured points drawn by outcome with inspectable sources; each Burnmod's own gain against the
-      stack's; crosshair, comparison, animated transitions; the ship's cruise, surge and emergency regimes on the same axes.
+      state, each Burnmod alone against the stack (table), and a degraded stack (one lever fades every fitted Burnmod toward natural). Still open: repeated exposure and recovery between
+      burns, the injury boundary drawn beside the work, consciousness and survival lines, measured points drawn by outcome,
+      duty-cycle limits on the same axes, animated transitions between bodies.
 - [ ] **FX-E3 Coupled flight.** First version is live work in progress ("Fly the ship" tab: the manoeuvre's acceleration comes
       from the ship studies, the body responds). The free load of "One burn" now says it is a research
       load and where it stands against the doctrine. The Burn's station shows what each research load would ask of the ship (thrust

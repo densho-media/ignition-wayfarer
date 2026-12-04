@@ -168,6 +168,7 @@ and {g(su["op_7d"])} G for a week upright.</p>
     <p class="who"><b id="stack-n">Natural human</b>
       <span role="group" aria-label="Posture"><button data-posture="couch" aria-pressed="true">Lying on a couch</button> <button data-posture="upright" aria-pressed="false">Upright</button></span>
       <label id="equip-row" hidden><input type="checkbox" id="equip"> Anti-G suit and straining (today's equipment)</label></p>
+    <div class="lever" id="health-row" hidden><label for="health">How well the fitted Burnmods work <output id="health-o">100 %</output></label><input type="range" id="health" min="0" max="100" step="5" value="100"><span class="meta">A degraded stack: missed upkeep, illness or damage fades each Burnmod toward the natural body (ESTIMATE: a straight blend).</span></div>
     <ul id="mods" aria-label="Burnmods fitted">{mods}</ul>
     <p class="presets"><button id="stack-next">Fit the next Burnmod</button> <button id="stack-all">Full Burn Stack</button> <button id="stack-none">Natural human</button></p>
     <ul id="e-warn" hidden></ul>

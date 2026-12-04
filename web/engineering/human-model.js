@@ -118,7 +118,7 @@ export function hold(p, g, thetaDeg, equipment = 'none', onset = 1) {
   const lim = 60 * 86400, cut = t => (t === null || t > lim ? null : Math.round(t * 100) / 100);
   return { g, operate: cut(tOp), conscious: cut(tLoc), survive: cut(tDie), cause: cut(tLoc) !== null ? cause : null };
 }
-export const envelope = (mods, posture, equipment = 'none') => { const p = params(mods); return D.g_grid.map(g => hold(p, g, D.postures[posture].theta_deg, equipment)); };
+export const envelope = (mods, posture, equipment = 'none', health = {}) => { const p = params(mods, health); return D.g_grid.map(g => hold(p, g, D.postures[posture].theta_deg, equipment)); };
 export function longestG(env, key, seconds) {
   let best = null;
   for (let i = 0; i + 1 < env.length; i++) {

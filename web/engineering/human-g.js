@@ -17,16 +17,19 @@ const fmtG = g => g === null ? 'below 1.25' : g >= 39 ? 'over 40' : g.toFixed(g 
 const modList = () => D.mod_order.filter(m => ui.mods.has(m));
 const equip = () => (ui.posture === 'upright' ? ui.equipment : 'none');
 const short = () => (ui.mods.size === 0 ? 'Natural' : `Stack ${ui.mods.size}/7`);
-const who = () => (ui.mods.size === 0 ? 'Natural human' : ui.mods.size === 7 ? 'Full Burn Stack' : `${ui.mods.size} of 7 Burnmods`);
+const who = () => (ui.mods.size === 0 ? 'Natural human' : (ui.mods.size === 7 ? 'Full Burn Stack' : `${ui.mods.size} of 7 Burnmods`) + ((ui.health ?? 1) < 1 ? `, working at ${Math.round(100 * ui.health)} %` : ''));
 
+// a degraded stack: every fitted Burnmod working at the same share (1 = as designed, 0 = gone back to natural); params(health) fades it
+const health = () => Object.fromEntries(modList().map(m => [m, ui.health ?? 1]));
 function recompute() {
-  ui.env = envelope(modList(), ui.posture, equip());
+  $('#health-row').hidden = !ui.mods.size;
+  ui.env = envelope(modList(), ui.posture, equip(), health());
   ui.nat = D.envelopes[`${ui.posture}:0`];
   const e = ui.env, day = 86400;
   const rows = [['One minute', 60], ['One hour', 3600], ['One day', day], [`${D.targets.sustained_days} days (the First Ignition burn)`, D.targets.sustained_days * day]];
   $('#e-read').innerHTML = `<h3>${who()}, ${ui.posture === 'couch' ? 'lying down' : 'upright'}</h3><table><thead><tr><th>Held for</th><th>Works</th><th>Conscious</th></tr></thead><tbody>`
     + rows.map(([l, t]) => `<tr><td>${l}</td><td class="num">${fmtG(longestG(e, 'operate', t))} G</td><td class="num">${fmtG(longestG(e, 'conscious', t))} G</td></tr>`).join('')
-    + '</tbody></table>' + [3, 10].map(g => { const h = hold(params(modList()), g, D.postures[ui.posture].theta_deg, equip());
+    + '</tbody></table>' + [3, 10].map(g => { const h = hold(params(modList(), health()), g, D.postures[ui.posture].theta_deg, equip());
       return `<p class="meta">At ${g} G: works for ${fmtT(h.operate)}; ${h.cause ? `stopped by <b>${h.cause === 'brain' ? 'the brain running out of oxygen' : D.channels[h.cause].limit.toLowerCase()}</b>` : 'no body system reaches its limit'}.</p>`; }).join('');
   const lost = D.couplings.filter(c => ui.mods.has(c.has) && !ui.mods.has(c.lacks));
   $('#e-warn').innerHTML = lost.map(c => `<li><b>${D.mods[c.has].name}</b> without <b>${D.mods[c.lacks].name}</b>: ${c.why.toLowerCase()}.</li>`).join('');
@@ -73,7 +76,7 @@ function chart(c, x, w, h) {
     if (!/^(original|secondary)$/.test(a.checked)) { c.fillStyle = css('--bg'); c.beginPath(); c.arc(X(a.t_s), Y(a.g), 1.5, 0, 7); c.fill(); }
   }
   // how wide the answer is: the 5th to 95th percentile of lab/studies/human-sensitivity, for the two bodies it sampled
-  const who = ui.mods.size === 0 && equip() === 'none' ? 'natural' : ui.mods.size === 7 ? 'stack' : null;
+  const who = ui.mods.size === 0 && equip() === 'none' ? 'natural' : ui.mods.size === 7 && (ui.health ?? 1) === 1 ? 'stack' : null;
   if (who && D.bands) for (const [k, t] of [['60s', 60], ['10min', 600], ['1h', 3600], ['7d', 7 * 86400]]) {
     const b = D.bands[`${who}_${ui.posture}.op_${k}`]; if (!b) continue;
     const px = X(t); c.strokeStyle = css('--good'); c.lineWidth = 1.5; c.beginPath(); c.moveTo(px, Y(b.p05)); c.lineTo(px, Y(b.p95));
@@ -125,8 +128,8 @@ function crossAt(ev) {
   const G = ui.geo; if (ui.mode !== 'envelope' || !G) return;
   const box = $('#hg-view').getBoundingClientRect(), fx = (ev.clientX - box.left - G.L) / G.pw, fy = (ev.clientY - box.top - G.T) / G.ph;
   if (fx < 0 || fx > 1 || fy < 0 || fy > 1) { if (ui.cross) { ui.cross = null; draw(); } return; }
-  const t = T0 * Math.pow(T1 / T0, fx), g = Math.round(10 * GA * Math.pow(GB / GA, 1 - fy)) / 10, key = `${modList().join()}|${ui.posture}|${equip()}|${g}`;
-  if (!crossCache.has(key)) crossCache.set(key, hold(params(modList()), g, D.postures[ui.posture].theta_deg, equip()));
+  const t = T0 * Math.pow(T1 / T0, fx), g = Math.round(10 * GA * Math.pow(GB / GA, 1 - fy)) / 10, key = `${modList().join()}|${ui.health ?? 1}|${ui.posture}|${equip()}|${g}`;
+  if (!crossCache.has(key)) crossCache.set(key, hold(params(modList(), health()), g, D.postures[ui.posture].theta_deg, equip()));
   const h = crossCache.get(key), within = v => v === null || t <= v;
   const verdict = within(h.operate) ? 'can work' : within(h.conscious) ? 'awake, cannot work' : within(h.survive) ? 'unconscious, survives' : 'not survivable';
   // a measured human point under the pointer answers with its own record
@@ -167,7 +170,7 @@ function draw() {
 
 // ---- the ride: one acceleration run from the couch or the seat ----
 function startRide() {
-  const g = +$('#r-g').value, p = params(modList()), th = D.postures[ui.posture].theta_deg;
+  const g = +$('#r-g').value, p = params(modList(), health()), th = D.postures[ui.posture].theta_deg;
   const cap = 4 * 3600, h = hold(p, g, th, equip()), end = Math.min(h.conscious ?? cap, cap);
   // the first seconds run in real time (onset, reflex, vision); a long hold is then compressed so that every run ends within half a minute
   ui.ride = { mode: 'ride', th, eq: equip(), p, s: newState(), g, r: null, over: null, last: performance.now(), end, cap, fast: Math.max(1, (end - 14) / 14), gNow: 1 };
@@ -246,7 +249,7 @@ function endRide() {
 const phase = R => R.man.phases.find(q => R.s.t < q[0])[1];
 function startShip() {
   const M = D.ship.manoeuvres[+$('#s-man').value], end = M.profile[M.profile.length - 1][0];
-  ui.ride = { mode: 'ship', th: D.postures[ui.posture].theta_deg, eq: equip(), p: params(modList()), s: newState(), g: M.g, prof: M.profile, man: M, r: null, over: null, last: performance.now(), end, cap: end,
+  ui.ride = { mode: 'ship', th: D.postures[ui.posture].theta_deg, eq: equip(), p: params(modList(), health()), s: newState(), g: M.g, prof: M.profile, man: M, r: null, over: null, last: performance.now(), end, cap: end,
     fast: Math.max(1, (end - 6) / 20), gNow: M.profile[0][1], ship: { v: 0, x: 0, prop: 0, F: 0 }, minCap: 1, lost: null };
   $('#s-card').hidden = true; $('#s-go').textContent = 'Restart'; scenario(`${short()} · ${M.g} G`);
   loop();
@@ -309,7 +312,7 @@ function live() {
 }
 function drawLive(c, w, h) {
   const L = ui.live; if (!L) return;
-  const p = params(modList()), s = newState(), days = D.targets.sustained_days, dt = 120, n = Math.floor(days * 86400 / dt);
+  const p = params(modList(), health()), s = newState(), days = D.targets.sustained_days, dt = 120, n = Math.floor(days * 86400 / dt);
   const X = t => 46 + (w - 58) * t / (days * 86400), Y = f => 14 + (h - 44) * (1 - clamp(f, 0, 1.05) / 1.05);
   c.font = '12px ' + css('--font'); c.textBaseline = 'middle';
   for (let d = 0; d <= days; d++) { c.strokeStyle = css('--line'); c.beginPath(); c.moveTo(X(d * 86400), 14); c.lineTo(X(d * 86400), h - 30); c.stroke(); c.fillStyle = css('--muted'); c.textAlign = 'center'; c.fillText('day ' + d, X(d * 86400), h - 16); }
@@ -352,6 +355,7 @@ async function boot() {
     $('#equip-row').hidden = ui.posture !== 'upright'; recompute(); if (ui.mode === 'live') live(); }; });
   $('#equip').onchange = e => { stopRun(); ui.equipment = e.target.checked ? 'gsuit' : 'none'; recompute(); };
   $('#calm').checked = ui.calm; $('#calm').onchange = e => { ui.calm = e.target.checked; draw(); };
+  $('#health').oninput = e => { stopRun(); ui.health = +e.target.value / 100; $('#health-o').textContent = `${e.target.value} %`; crossCache.clear(); recompute(); };
   $('#stack-all').onclick = () => { D.mod_order.forEach(m => ui.mods.add(m)); setMod(D.mod_order[0], true); };
   $('#stack-none').onclick = () => { ui.mods.clear(); setMod(D.mod_order[0], false); };
   $('#stack-next').onclick = () => { const m = D.mod_order.find(x => !ui.mods.has(x)); if (m) setMod(m, true); };
