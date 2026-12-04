@@ -308,8 +308,9 @@ WSI-1.1 is the production configuration (docs/MODEL.md "Ship architecture WSI-1.
 - [ ] **WSI-1.1 interfaces (2026-12-03, `wsi/interfaces.py`).** The 32 designed rotor gaps all hold their allowance stacks (station load
       59.7 kN, magnetic bearings >= 6.2 MN/m per station; drum gap needs 26.5 of 30 mm). Touchdown clearance is fully allocated (margin 0):
       bearing stiffness and the 2 mm control margin are requirements, not results. ECLSS ducts 5.8 m/s, 707 Pa (PROTOTYPE sizes).
-- [ ] **R9 decisions (owner, `work/.../r9/R9_ASSESSMENT.md`).** R9-OD1 accept DC-5 (S-HUB spine cut) as residual risk with the R9-D sleeve
-      (2.25 t) and utility separation; R9-OD2 adopt the R9-A crushable tie stops (2.5 t, S-AFT cuts NOMINAL); R9-OD3 no collar second
+- [ ] **R9 decisions (owner, `work/.../r9/R9_ASSESSMENT.md`).** R9-OD1 DECIDED (owner 2026-12-04 05:46Z, PSA thread): a spine cut inside the
+      rotor bay (S-HUB, X 93.6-107.65) is an accepted residual risk, on condition of the R9-D sleeve (2.25 t, booked on hub services) and
+      utility separation items 2-5 (booked in WSI-1.1). Open: R9-OD2 adopt the R9-A crushable tie stops (2.5 t, S-AFT cuts NOMINAL); R9-OD3 no collar second
       string; R9-OD4 ring-B suited egress (0.90 m port blocks the largest EVA_SUITED body by 9 mm: emergency IVA suits or a wider port).
 - [ ] **Brow and guide-plane displacement (PSA P3 note).** The 412 mm was the farm forward guide plane (X 190.28) binned as Brow; the Brow moves
       ~160 mm aft at departure, tilt 0.04 deg steady / 0.3 deg engine-out. Function limits agreed as PROTOTYPE; open: Eye jitter under TVC (IV.4),

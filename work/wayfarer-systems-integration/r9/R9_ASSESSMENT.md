@@ -48,6 +48,8 @@ No second full spine is introduced.
 ## 4. Owner decisions (with consequences)
 
 1. **R9-OD1 — accept DC-5 (S-HUB spine cut) as a residual-risk class.**
+   - **DECIDED 2026-12-04 05:46Z (owner, PSA thread; PSA REPORT_PHASE4.md 858c592): accepted, on condition of the R9-D sleeve and
+     separation items 2-5. Both are in the WSI-1.1 ledger (sleeve 2.25 t on the hub-services step, separation SEP rows).**
    - Mitigation: R9-D sleeve (2.25 t) and utility separation (4.3 t).
    - Consequence: about +26 t departure (coupled). The ship is not designed to survive a through-axis penetration in X 93.6-107.65. The crew gets up to 72 h inside intact shells on local stores.
    - The alternative R9-B costs +1.9 kt and still reaches only lambda 0.52.
