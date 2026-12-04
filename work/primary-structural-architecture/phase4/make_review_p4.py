@@ -91,7 +91,7 @@ def note(root, d):
     c = coll('WORK_PSA_P4_00_README', root)
     lines = ['PSA PHASE IV REVIEW (STUDY / NONCANON, NOT APPROVED)',
              f"WSI-1.1 converged point (it2 closure): structure {d['structure_t']:.0f} t members (+ joints = line), lambda {d['lam']:.2f}, f1 {d['f1']:.3f} Hz",
-             'Toggle the WORK_P4 view collections (01 shown). Production 11_STRUCTURE and WSI review layers hidden, never deleted.',
+             'Toggle the WORK_P4 view collections (01 shown). Production 11_STRUCTURE, 13_THERMAL and WSI review layers hidden, never deleted.',
              '03 utilisation: red > 1   04/05 mode shapes scaled to 8 m',
              '06 orange: pair-loss bypass zones X -55 / +1 / +57 (research); red spheres R 2.5 m events',
              '07 cyan: WSI hardening SH-01..10 members as sized by PSA',
@@ -110,7 +110,7 @@ def cameras(root):
         o.rotation_euler = (Vector(tgt)-Vector(loc)).to_track_quat('-Z', 'Y').to_euler(); return o
     main = cam('P4_CAM_whole_structure', (150.0, -330.0, 150.0), (0.0, 0.0, 0.0))
     cam('P4_CAM_bypass_X+1', (-15.0, -70.0, 35.0), (-32.0, 0.0, 0.0), 28)
-    cam('P4_CAM_rotor_bay_spine', (80.0, -45.0, 20.0), (67.0, 0.0, 0.0), 28)
+    cam('P4_CAM_rotor_bay_spine', (110.0, -140.0, 60.0), (68.0, 0.0, 0.0), 35)
     bpy.context.scene.camera = main
 
 
@@ -119,7 +119,7 @@ def main():
     d = json.loads((RES/f'{LEAD}.json').read_text())
     note(root, d); build(d, root); cameras(root)
     for c in bpy.data.collections:
-        if c.name.startswith('11_STRUCTURE') or c.name == 'WORK_WSI_11':
+        if c.name.startswith(('11_STRUCTURE', '13_THERMAL')) or c.name == 'WORK_WSI_11':
             lc = find_layer(bpy.context.view_layer.layer_collection, c.name)
             if lc:
                 lc.hide_viewport = True

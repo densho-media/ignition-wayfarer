@@ -583,16 +583,23 @@ material step if WSI wants to carry the saving.
 
 ### WSI-1.1 coupled closure (WSI hardening at 53c7a74)
 
-Each WSI-1.1 coupled point was re-closed from the previous sections: R1 robust + per-event bypass (λ_dmg ≥ 1.35) + WSI hardening
-SH-01..10 sized to the handoff envelope (`phase4/harden4.py`, `harden_size4.py`).
+Each WSI-1.1 coupled point was re-closed from the previous sections: R1 robust + per-event bypass (λ_dmg ≥ 1.35). The iteration
+chain did **not** carry the FE hardening (it started from byp4, not hard53); WSI booked SH-01..10 as ledger rows. The hardening was then
+re-applied on the it2 sections as the structural verification record (below).
 
 | Point | Input (sha256) | Members t | Joints t | Structure line t | Step | Intact λ / f1 (full) | Bypass λ_dmg (X −55 / +1 / +57) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| WSI-1.1 base (5a4d7c1) | `…byp4_2026-12-03` (aed8bf5d) | 1,605.1 | 98.3 | 1,703.3 | – | 2.88 / 0.105 | ≥ 1.35 |
+| WSI-1.1 base (5a4d7c1), unhardened | `…byp4_2026-12-03` (aed8bf5d) | 1,605.1 | 98.3 | 1,703.3 | – | 2.88 / 0.105 | ≥ 1.35 |
 | it1 (53c7a74) | `…it1_2026-12-03` (38d2f9ef) | 1,650.6 | 99.4 | 1,750.0 | +46.7 | 2.96 / 0.105 | ≥ 1.35 |
 | **it2** | `…it2_2026-12-04` (c60f3610) | **1,664.5** | **99.8** | **1,764.3** | **+14.3** | **2.97 / 0.105** | **1.75 / 1.51 / 1.54** |
 
 - it2 package `P4_WSI11i2_robust_byp@56bcb3c.json` passes all five handoff checks. The step is under WSI's 20 t convergence threshold.
+- **Hardened verification record `P4_WSI11i2h_byp@56bcb3c.json` (commit 23b015f; WSI cites it as the WSI-1.1 structural verification):**
+  SH-01..10 at 53c7a74 on the it2 sections. SH-03's fixed bulkhead links at research X 107.65 / 109.25 put the forward collar (az 30,
+  r 34–36, X 141–197) into a lateral mode, λ 1.19; skipping SH-03 alone gives 2.99. Fix: collar:18–20 radius × 1.5 (+2.2 t), recorded
+  by WSI as a requirement of SH-03. Result: members 1,651.0 t (25.6 t SH family inside), joints 105.5, line **1,756.5 t**, λ 2.97–3.19,
+  f1 0.106 / 0.158 Hz, bypass λ_dmg 1.75 / 1.50 / 1.53, all five checks pass. WSI keeps its booked line (1,764.3 + 27.7 + 10.4 t),
+  which bounds this record by about 33 t; the 16,379 t point stands.
 - Events carry from it1 (11 N, 23 R, 10 C, 2 CAT); sections moved by under 1 %.
 - Snapshot mass: all bodies 14,575.6 t vs departure minus line 14,574.0 t, a +1.5 t convention offset (logged, within 2 t).
 - R9-A slide travel on it2: 54.0 mm at the aft slide (full), 40.5 mm (empty), about 25 mm at X +81. The 0.30 m gap WSI accepted
@@ -615,6 +622,11 @@ SH-01..10 sized to the handoff envelope (`phase4/harden4.py`, `harden_size4.py`)
 | R7 | SC-06R per-event bypass at X −55, +1, +57 to damaged λ ≥ 1.35 | +141 t (WSI-1.0) / +139 t (MAT2) | inside every WSI-1.1 closure |
 | R8 | Shutdown trip: detection to ramp ≤ 0.3 s, thrust zero ≤ 2 s, post-damage impulse ≤ 1.2 full-thrust s; hard-wired structural trip | none | Drive sequencing owner. Fallback: thicken bypass groups to the t_d 1.0 s envelope (a few t) |
 | R9 | Spine damage: R9-A stops (gap 0.30 m), R9-C modules, R9-D sleeve; survivable envelope on-axis ≤ 4.5 m, X −87 to 93.6 | ≈ 9 t | Utility separation (WSI items 2–5). **S-HUB severance (X 93.6–107.65) stays CATASTROPHIC: accepted residual risk (owner 2026-12-04), sleeve + utility separation required** |
+
+**Review file.** `REVIEW_PSA_PHASE4.blend` (copied to `/mnt/project-files/review/REVIEW_PSA_PHASE4.blend`), built on WSI's
+`REVIEW_WSI_1_1.blend` by `phase4/make_review_p4.py` from `results/p4_review/P4_WSI11i2h_byp.json` (`phase4/post4.py`). Views: 01 structure
+by family (shown), 02 materials, 03 utilisation, 04 buckling mode, 05 first mode, 06 pair-loss bypass zones and events, 07 WSI hardening,
+08 spine slides by FE travel, crushable stops and the S-HUB sleeve. Cameras: whole structure, bypass X +1, rotor-bay spine.
 
 **Closure statement.**
 - WSI-1.1 it2 is numerically closed and closed at the robust target, with SC-06R pair loss, the R8 transient and the S-AFT spine
