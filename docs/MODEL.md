@@ -209,6 +209,9 @@ are not modeled; the ring sectors carry only rough PROTOTYPE interior blocking.
 
 ## Ship architecture WSI-1.1 (Track F production configuration)
 
+Released on main as d4fbf6e on 2026-12-04, and the common production development baseline. Its record is
+`lab/studies/wsi-architecture/REPORT.md`.
+
 The production ship is WSI-1.1: the corrected three-blade WSI-1.0 configuration (owner brief 2026-12-02 21:43Z; source WSI e7871cd) with
 the production hardening, utility separation and R9 measures, converged with PSA (owner brief 2026-12-03 20:58Z; structure
 P4_WSI11i2_robust_byp, three WSI-PSA rounds, last departure step 0.34 %, `wsi/wsi11.py` (WSI branch, lab/studies/wsi-architecture), `promote11.py`). It is the fiction

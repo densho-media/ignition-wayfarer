@@ -263,17 +263,20 @@ Two layers on one model: an **experience layer** for visitors and an **engineeri
 first-order study; surge nozzle feasibility, propellant, heat and duration limits (FD-S1 is adopted but not shown feasible);
 short-duration thermal storage; propellant management; equipment protection; crew restraints; habitat architecture.
 
-## A — WSI-1.1 production configuration: remaining problems (owner briefs 2026-12-02 21:43Z, 2026-12-03 20:58Z)
+## A — WSI-1.1 production configuration: remaining problems
 
-WSI-1.1 is the production configuration (docs/MODEL.md "Ship architecture WSI-1.1"). Each item is a real gap, declared in
-`data/architecture/deviations.toml` where a production check reports it; none is silently accepted. Squash and deployment wait for the owner.
+WSI-1.1 is the common production development baseline, released on main as d4fbf6e and deployed on 2026-12-04 (owner release gate; record
+`lab/studies/wsi-architecture/REPORT.md`). ISSA, PSA and WSI are closed as architectural initiatives (owner 2026-12-04 13:36Z), and their
+branches are kept. Wayfarer now develops through its individual engineering systems, and Track R research stays separate from the Track F
+ship. There is no further WSI convergence phase. Each item below is a real gap, declared in `data/architecture/deviations.toml` where a
+production check reports it. None is silently accepted, and none changes canon or Drive data without the owner.
 
-- [ ] **WSI-1.1 release (owner closeout brief 2026-12-04 06:28Z, release gate 11:09Z accepted the candidate; record `lab/studies/wsi-architecture/REPORT.md`).**
-      Decided: L1 APPROVED (DEV-12; body 355.99 m, body + Lance 367.99 m, hardware 387.7 m, outermost envelope ~389.7 x 90.0 m);
-      T1-B APPROVED and applied (farm insulation ingress x0.861, cryo input 1,471 -> 1,186 kW, LOW one-loop margin -197 -> +90 kW, dry
-      -8.5 t, departure 16,379.1 -> 16,355.9 t; register FT-11); M1: MAT2 a development candidate only (record section 4); R9-OD1..4
-      decided (below). Final candidate eb501b6 validated (record section 10; renderer memory: no growth, the check now reads after one forced GC). Open: the squash onto main (owner authorization) and the live check; then WSI closes as an initiative and its open items stay as single engineering items. Skirt struts r 0.14 m (D2 vessels at 1.5 g, margin
-      +0.04; ledger row first order); slide 0.60 m vs contraction 0.374 m + 0.20 m dishing (margin 0.026 m).
+- [ ] **Fiji Drive initiative (next major initiative, owner 2026-12-04; prepared, not started).** Dedicated propulsion development on the
+      released WSI-1.1 spacecraft. Handover: record section 11 (questions, sensitivities, what stays fixed). The release keeps 21.8 MN
+      and 0.016 c. MAT2 is the leading structural sensitivity, and P21b (784 ppm) is a radiation input. Starts with its own owner brief.
+
+- [ ] **D2 vessel seat margins (from the WSI-1.1 closeout).** Skirt struts r 0.14 m (D2 vessels at 1.5 g, margin +0.04; ledger row first
+      order); slide 0.60 m against contraction 0.374 m plus 0.20 m dishing (margin 0.026 m).
 - [ ] **T1-B residual requirements (FT-11).** IMLI-class blanket at 0.030 kg/m2 per layer with conventional per-layer performance, 6-year
       life and MMOD cover (unmet areal mass: +33.9 t; unmet performance: the +90 kW margin goes first, T1-A is the fallback); cooler-head
       ORU swap inside the 1.5-day helium-3 hold; the 8 mm vessel-envelope growth is not drawn (below proxy resolution).
@@ -430,7 +433,9 @@ go. Evidence classes: HW (real device), EMU (emulation), SW (software WebGL/llvm
 - [ ] **GFX-9 — Viewer scaling initiative (registered by the owner at the WSI-1.1 release gate, 2026-12-04; not started).** Draw-call
   reduction, repeated-component instancing, mesh and material deduplication, selective subsystem loading, an LOD architecture, GPU and
   renderer-memory performance, all keeping individual equipment inspection (one ID, one pick per placement). Baseline: 11.76 MB, 5,829 draw
-  calls, 1.76 M triangles (`references/evidence/gfx_viewer_wsi11.json`). Builds on GFX-4 and GFX-7; its own task and owner go.
+  calls, 1.76 M triangles (`references/evidence/gfx_viewer_wsi11.json`). Builds on GFX-4 and GFX-7; its own task and owner go. Requirements carried over from the release gate (owner 2026-12-04 13:36Z):
+  natural browser memory use (without a forced collection), peak memory, long-session behaviour and real-GPU performance. The
+  retained-memory check (`web_check`: one forced garbage collection, then start + 200 MB) is the standard regression check, not a waiver.
 - [ ] **GFX-7 — Assets and loading. 7A READY after GFX-1A, the rest AFTER GFX-3.**
   - 7A The viewer download is 11.76 MB of its 12 MB budget (WSI-1.1, 2026-12-04, after JSON slimming, a packed nodes table and 9-bit Draco
     normals took it from 12.89 MB; `references/evidence/gfx_viewer_wsi11.json`). Only 0.24 MB of headroom: meshopt, position quantization or
