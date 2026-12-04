@@ -445,7 +445,7 @@ def problems(imp, th=None):
 def inputs_hash():
     h = hashlib.sha256()
     for p in [HERE / 'model.py', HERE / 'ledger.py', HERE / 'chapters.py', *CH.EXTRACT, *([CH.OPTIM] if CH.OPTIM.exists() else []), *([CH.PULSE] if CH.PULSE.exists() else []), CH.ASF, ROOT / 'references/evidence/vertex_source.json', IMPORT, THERMAL, SOURCE, IGNITION, FUSION, ROOT / 'data/wayfarer_3d.toml', ROOT / 'src/wayfarer/vertex_radiation.py',
-              ROOT / 'src/wayfarer/vertex_magnet.py', ROOT / 'src/wayfarer/vertex_engine.py', ROOT / 'src/wayfarer/operating_point.py']:
+              ROOT / 'src/wayfarer/vertex_magnet.py', ROOT / 'src/wayfarer/vertex_engine.py', *op.input_paths()]:
         h.update(p.read_bytes())
     return h.hexdigest()[:16]
 
@@ -455,7 +455,7 @@ def build():
     imp = json.loads(IMPORT.read_text()); ign = json.loads(IGNITION.read_text()); th = json.loads(THERMAL.read_text())
     sr = json.loads(SOURCE.read_text())
     eng = engine(s); nd = need(s); pl = plasma(s); ch = channels(imp); nu = nuclear()
-    d = dict(study='lab/studies/fusion-ignition', inputs_hash=inputs_hash(), ship=SHIP, need=nd, engine=eng, startup=startup(eng, ign),
+    d = dict(study='lab/studies/fusion-ignition', inputs_hash=inputs_hash(), operating_point_fingerprint=op.fingerprint(), ship=SHIP, need=nd, engine=eng, startup=startup(eng, ign),
              fuel=fuel(eng), nuclear=nu, plasma=pl, nozzle=nozzle(s), channels=ch, lab=lab(imp, eng), problems=problems(imp, th), thermal=thermal(th), source=source(sr),
              accounting=accounting(s, nd, eng, pl, ch, nu), ledger=LG.build(s, nd, imp, geo_sky=th['reconcile']['geometry_sky']),
              modeled=dict(cls='IMPORTED', source='lab/studies/ignition-failures results reference (Vertex 1.5-1.8 ledger)',

@@ -62,6 +62,15 @@ def main():
                               credit_after_W={k: (cap-v)/1.2 for k, v in blk.items()}),
                plume=dict(a_m=A_PLUME, length_m=L_PLUME, view_factor_bound=F_pl, fraction_of_plume_emission_on_sheets=frac_intercept,
                           jet_power_W=P_jet, load_per_ppm_W=plume_per_ppm, ppm_that_cancels_credit=ppm_to_zero,
+                          reconciliation=dict(sheet_area_m2=A_sheet, plume_area_m2=A_pl, area_ratio=A_sheet/A_pl,
+                                              view_factor_sheet_to_plume=F_pl, fraction_plume_to_sheet=frac_intercept,
+                                              naive_W_per_ppm=P_jet*1e-6*F_pl,
+                                              note=('Owner 2026-12-04: 209.3 TW x 0.0045 gives 0.94 MW/ppm. The 0.0045 is the view factor FROM a sheet face TO the plume. '
+                                                    'The share of plume emission that lands on the sheets is the reverse factor, by reciprocity '
+                                                    'F_plume->sheets = A_sheets F_sheet->plume / A_plume = 3,962 x 0.00447 / 1,885 = 0.94 %, which is 2.10 x the sheet-side factor '
+                                                    '(the six sheet faces are larger than the 3 m x 100 m plume surface). So 2.0 MW/ppm is the consistent value; no extra '
+                                                    'surface or absorption factor enters (absorptivity 1, grey, bounding). It stays an upper bound: the 2-D factor ignores '
+                                                    'that the plume starts aft of the nozzles, about 70 m behind the aft end of S0, so the real share is far lower.')),
                           note='Vertex 1.5: the drive must keep photons below 0.59 % of yield; the plume photon share of the current Track F drive is '
                                'OPEN. The sheet credit survives a plume radiating up to the ppm above; beyond it S0 becomes a heat sink.'),
                blades='mutual view of the three blades is inside the per-metre rejection (common to all sections); no S0-specific term',

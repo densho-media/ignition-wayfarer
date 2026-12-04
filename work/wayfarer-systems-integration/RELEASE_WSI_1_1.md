@@ -3,6 +3,37 @@
 Track F / PROTOTYPE. A fictional development reference, not canon and not certification: a passing pipeline is a software result, not
 physical validation. Branch `claude/cloud/wayfarer-systems-integration`; the exact release-candidate commit is in section 12.
 
+## 0. Final release gate (owner 2026-12-04 11:09Z)
+
+The owner accepted the release candidate (f143b3a) and the ISSA, PSA and WSI initiatives as the foundation of the new fictional Wayfarer.
+The accepted Track F / PROTOTYPE reference:
+
+| Quantity | Value |
+| --- | --- |
+| Departure mass | 16,355.9 t |
+| Dry mass | 5,814.6 t |
+| Loaded propellant | 10,541.3 t |
+| Body length | 355.99 m |
+| Overall hardware envelope | about 390 x 90 x 90 m |
+| Installed thrust | 21.8 MN |
+| Maximum reference velocity | 0.016 c |
+| Design occupancy | 12 |
+
+Declared canon deviations and scientific limitations are kept.
+
+Gate decisions:
+- **T1-B and FT-11:** the fictional production reference, with their requirements, assumptions, degraded modes and the T1-A fallback.
+- **MAT2:** a future development candidate. The latest PSA re-closure supersedes the older 226 t / 610 t estimates in the handover;
+  the historical studies are kept.
+- **R9:** accepted. The 72 h survival requirement and the common modes are kept, and no guaranteed crew survival is claimed after
+  hub-spine destruction. The collar string stays a future alternative. IVA suits and casualty transfer continue independently.
+- **Viewer:** 11.76 MB accepted under the 12 MB budget. A separate future GFX initiative is registered (TODO W, GFX-9).
+- **Bounded corrections at the gate:**
+  - browser renderer memory (section 10);
+  - P28 accommodation, the PSA record and P21b (section 6);
+  - study dependency tracking (section 8).
+- **Not started:** WSI-1.2 and the propulsion redesign.
+
 ## 1. Owner decisions implemented
 
 | Decision | Owner 2026-12-04 | Implemented as |
@@ -155,18 +186,18 @@ WSI-1.0 materials (CFRP-HM rails, Al-Li 2195 frames, deck, collar and keel, Ti-6
     precursor (an industrial delta, not a property delta).
   - The allowables need a coupon → element → cassette test sequence.
 - **Fictional advancement needed.** None for closure. MAT2 needs only qualification and supply.
-- **Mass.**
+- **Mass (historical, WSI-1.0).**
   - Complete known structure: about 1,484 t vs about 1,710 t (-226 t), giving about -610 t departure at the 2.69 ratio.
-  - This was measured on WSI-1.0. MAT2 is not re-closed on WSI-1.1.
+  - Superseded for the handover by the WSI-1.1 re-closure below (owner gate 2026-12-04); kept as the study history.
 - **WSI-1.1 re-closure (PSA b17226d, after the owner's Phase IV close at 06:57Z).** P4_MAT2_WSI11h_byp@56bcb3c on the it3 handoff
   (sha 303557920b7d): members 1,341.6 t (SH family inside) + joints 110.1 t = 1,451.7 t; lambda 2.81-3.10, f1 0.129 / 0.189 Hz,
   bypass lambda_dmg 1.85 / 1.52 / 1.64, all five checks pass. The SH-03 collar mode needs collar:18-20 at radius x2.0 (+2.3 t).
   - Like for like against the hardened current-material record (1,756.5 t): -304.8 t structure (deck 242 vs 432 t, collar 188 vs 275,
     rail 154 vs 180, keel 25 vs 37), about -820 t departure at first order.
   - Not re-run on MAT2: the 46-event damage sweep and the R9 slide travel. The 500 t of unqualified imported HM CFRP is unchanged.
-  - Not taken into WSI-1.1 (owner M1). Carrying it into a new point needs a WSI re-convergence and an owner decision.
-- **Next step.** If the owner chooses it, a WSI re-convergence on the MAT2 record, as a structural sensitivity inside the Fiji Drive
-  initiative (section 11). The mass and the load envelope then move together.
+  - Not taken into WSI-1.1 (owner M1, confirmed at the release gate: approved as a future development candidate).
+- **Next step.** MAT2 is evaluated with the future propulsion architecture and its revised structural thrust requirements, inside the
+  Fiji Drive initiative (section 11). It needs a WSI re-convergence, and the remaining damage sweep and slide-travel verifications.
 
 ## 5. R9 damage tolerance
 
@@ -263,6 +294,17 @@ The collar-routed power and data string stays the future resilience alternative.
   | Receiving surface | the S0 aft HOT sheets (X -133.25..-111.6, r 6.9-37.4 m, 3,962 m²), view-factor bound 0.0045 |
   | Absorbed load | 2.0 MW per ppm of jet power radiated; at 784 ppm it cancels the 1.54 GW S0 burn credit |
 
+  **Reconciliation (owner gate).** The owner noted that 209.3 TW x 0.0045 gives about 0.94 MW per ppm, not 2 MW.
+  - The 0.0045 is the view factor from a sheet face to the plume.
+  - The share of the plume's emission that lands on the sheets is the reverse factor. By reciprocity it is A_sheets x F_sheet→plume /
+    A_plume = 3,962 x 0.00447 / 1,885 = 0.94 %. That is 2.10 times the sheet-side factor, because the six sheet faces have more area
+    than the 3 m x 100 m plume surface.
+  - So 2.0 MW per ppm is the consistent value. No further geometry, surface or absorption factor enters: absorptivity is 1 and grey
+    (bounding).
+  - It is still an upper bound. The 2-D factor ignores that the plume starts about 70 m aft of S0's aft end, so the real share is far
+    lower. The conservative 784 ppm stays.
+  - Recorded in `results/wsi11/p21b.json` (`plume.reconciliation`).
+
   - Uncertainty: the plume photon share of the Track F drive is OPEN (Vertex 1.5 asks for under 0.59 % of yield).
   - The view factor is a bound, and the spectrum and absorptivity are not modelled.
   - Handed to the Fiji Drive initiative.
@@ -274,7 +316,35 @@ The collar-routed power and data string stays the future resilience alternative.
   - The axial thermal travel at the collar is in `interfaces.json`.
   - Modelling defect fixed: the clash register CL-12 called the sleeves "stationary on stationary", which they are not. It now names
     the collar and WSI-P28.
-  - The collar is not modelled. It stays a PROVISIONAL requirement: no structural or pressure-boundary qualification is claimed.
+  - **Accommodation (owner gate, `wsi/p28.py` → `results/wsi11/p28.json`).** The collar is stationary on the spine, r 0.975-1.07.
+    It spans each vestibule from secondary seal plane to secondary seal plane: ring A x 60.46-62.76, ring B x 67.16-68.76. Its two end
+    flanges carry the 12 tray sleeves. The rotating drum (end walls, guard rings, chamber shell) starts at r 1.07, where its primary and
+    secondary rotary seals run on the collar. Checked against the production geometry:
+
+    | Check | Result |
+    | --- | --- |
+    | Trays inside the collar | radial margins 10 mm and 20 mm |
+    | Spine crew port | inside the primary seal planes with 0.10 m axial margin; it passes through a collar opening |
+    | Detoured trays bridging the opening | edges 0.157 m clear of the 0.70 m suited passage |
+    | Suited walk | 0.03 m above the collar, with 0.855 m chamber depth for a 0.70 m suit |
+    | Axial thermal travel | 2.8 mm (ring A) and 1.9 mm (ring B) |
+    | Trays and collar | move together (both on the spine) |
+
+  - **Development limitation.** The collar is not drawn. Drawing it splits the rotating vestibule's inner wall at r 1.07, which moves
+    the spine-port faces, the human-entry chamber, the rotation screens and the drum seal stack of the human-entry pack. That is
+    vestibule detail work. CL-12 marks the place.
+  - No structural, pressure-boundary or seal qualification is claimed.
+- **PSA structural record vs production geometry (owner gate).**
+  - **Drawn:** production draws the PSA it2 sections with the SH-01..10 hardening geometry (re-points, keep-outs, station frame SH-08,
+    panel splits; `structure_hardening.toml`).
+  - **Not drawn:** the re-closed hardened member sizes of P4_WSI11i2h_byp@23b015f. Collar groups 18-20 are at their it2 radius, not
+    1.5 x.
+  - **What follows:** as drawn, the SH-03 lateral collar mode is the PSA's lambda 1.19 case. Lambda 2.97-3.19 holds only for the
+    verified record with the collar fix. The booked mass (1,764.3 + 27.7 + 10.4 t) bounds that record by about 33 t, but booking the
+    mass does not implement the modification.
+  - **Why it is not drawn now:** it means importing the PSA member sizing of all 5,591 members, re-mapping the hardening member indices
+    and re-closing the bodies, which is a structure promotion.
+  - **Limitation:** recorded as a development limitation (TODO A) for the next structure promotion.
 
 ## 7. Viewer optimisation (GFX)
 
@@ -385,5 +455,9 @@ The released spacecraft is the starting point.
   - the propellant inventory;
   - mission duration;
   - the coupled whole-ship performance.
-- **Sensitivities:** MAT2 (-226 t structure, about -610 t departure) and T1-B FT-11.
+- **Sensitivities:**
+  - MAT2 is the leading structural one. Latest PSA re-closure on WSI-1.1: -304.8 t structure against the hardened current-material record,
+    about -820 t departure at first order, f1 0.129 / 0.189 Hz against 0.106 / 0.158 Hz. The damage sweep and R9 slide travel are not
+    yet re-run on MAT2. This supersedes the older 226 t / 610 t estimates.
+  - T1-B / FT-11.
 - **Keep:** the 21.8 MN drive for the WSI-1.1 release, and 0.016 c as the maximum reference velocity.

@@ -287,6 +287,23 @@ def status_counts(spec):
     return counts
 
 
+def stale_operating_points(folder, current=None):
+    """Result JSON of a lab entry that records the ship operating point it was computed on (`operating_point_fingerprint`) but no longer
+    matches the current one: a changed WSI ledger, propellant or thrust would otherwise publish an old spacecraft point."""
+    if current is None:
+        import operating_point
+        current = operating_point.fingerprint()
+    stale = []
+    for f in sorted((Path(folder) / 'results').glob('*.json')) if (Path(folder) / 'results').is_dir() else []:
+        try:
+            fp = json.loads(f.read_text()).get('operating_point_fingerprint')
+        except (ValueError, AttributeError):
+            continue
+        if fp is not None and fp != current:
+            stale.append(f.name)
+    return stale
+
+
 def lab_story(folder, flag='--json'):
     """A lab entry's own site data (site.py --json, or --compare for the 3D comparison), run as its own process with the entry
     folder first on its path."""
@@ -2672,7 +2689,12 @@ def build(root, site, revision=None, built=None, play=True):
     problem = lab2 = seq = None
     ignition = dust = fusion = False
     pages = ['engineering/index.html']
+    import operating_point
+    point = operating_point.fingerprint()
     for e in entries:
+        stale = stale_operating_points(e['folder'], point)
+        if stale:
+            raise RuntimeError(f'{e["folder"].relative_to(ROOT)}: {", ".join(stale)} computed on an older ship operating point; rerun its model')
         d = out / e['kind_dir'] / e['folder'].name
         d.mkdir(parents=True, exist_ok=True)
         data = lab_story(e['folder'])

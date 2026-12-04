@@ -268,17 +268,19 @@ short-duration thermal storage; propellant management; equipment protection; cre
 WSI-1.1 is the production configuration (docs/MODEL.md "Ship architecture WSI-1.1"). Each item is a real gap, declared in
 `data/architecture/deviations.toml` where a production check reports it; none is silently accepted. Squash and deployment wait for the owner.
 
-- [ ] **WSI-1.1 release candidate (owner closeout brief 2026-12-04 06:28Z; record `work/wayfarer-systems-integration/RELEASE_WSI_1_1.md`).**
+- [ ] **WSI-1.1 release (owner closeout brief 2026-12-04 06:28Z, release gate 11:09Z accepted the candidate; record `work/wayfarer-systems-integration/RELEASE_WSI_1_1.md`).**
       Decided: L1 APPROVED (DEV-12; body 355.99 m, body + Lance 367.99 m, hardware 387.7 m, outermost envelope ~389.7 x 90.0 m);
       T1-B APPROVED and applied (farm insulation ingress x0.861, cryo input 1,471 -> 1,186 kW, LOW one-loop margin -197 -> +90 kW, dry
       -8.5 t, departure 16,379.1 -> 16,355.9 t; register FT-11); M1: MAT2 a development candidate only (record section 4); R9-OD1..4
-      decided (below). Open: final owner release approval, squash and deployment. Skirt struts r 0.14 m (D2 vessels at 1.5 g, margin
+      decided (below). Open: the squash onto main (owner authorization) and the live check; then WSI closes as an initiative and its open items stay as single engineering items. Skirt struts r 0.14 m (D2 vessels at 1.5 g, margin
       +0.04; ledger row first order); slide 0.60 m vs contraction 0.374 m + 0.20 m dishing (margin 0.026 m).
 - [ ] **T1-B residual requirements (FT-11).** IMLI-class blanket at 0.030 kg/m2 per layer with conventional per-layer performance, 6-year
       life and MMOD cover (unmet areal mass: +33.9 t; unmet performance: the +90 kW margin goes first, T1-A is the fallback); cooler-head
       ORU swap inside the 1.5-day helium-3 hold; the 8 mm vessel-envelope growth is not drawn (below proxy resolution).
-- [ ] **MAT2 structural sensitivity (owner M1 2026-12-04: candidate, not release).** Re-close MAT2 (CFRP-HM deck, collar and keel, Ti
-      sleeves) on the released WSI-1.1 snapshot inside the propulsion initiative; allowables need coupon -> element -> cassette tests; HM
+- [ ] **MAT2 structural sensitivity (owner 2026-12-04: approved as a future development candidate, not in WSI-1.1).** PSA re-closed it on
+      WSI-1.1 (b17226d, P4_MAT2_WSI11h_byp: 1,451.7 t, -304.8 t vs the hardened current record, ~-820 t departure, f1 0.129/0.189 Hz,
+      collar:18-20 x2.0); still to do: the 46-event damage sweep and the R9 slide travel on MAT2, and a WSI re-convergence evaluated with the
+      future propulsion architecture and its structural thrust requirements (Fiji Drive initiative); allowables need coupon -> element -> cassette tests; HM
       fibre supply (Earth import or lunar-orbit line) and the radiation dose budget behind the shield stay OPEN.
 - [ ] **WSI-P20 Overall length envelope (DEV-10).** Owner 2026-12-03: the 341.93 m body and ~373.7 m overall hardware (12 m Lance,
       19.73 m Vertex overhang) are accepted working prototype dimensions; do not shorten the ship. The deviation from the Drive WORKING
@@ -298,7 +300,9 @@ WSI-1.1 is the production configuration (docs/MODEL.md "Ship architecture WSI-1.
 - [ ] **WSI-P17 Radiator datum frame (PSA re-check).** The aft root (axial datum) of each blade lands on a new Al-Li station frame
       at x -79.33 (SH-08, r 0.40 x 15 mm, 3.2 t, ring moment 2.6 MN m from a 5.1 MN m couple per blade, `wsi/p17_roots.py`); the forward root
       and the stays slide and keep their Ti clamps. PSA re-verifies the frame and the clamp bending in its model.
-- [ ] **WSI-P21b H6a section S0 view (WSI-P21 done; bounded 2026-12-03, `wsi/p21b.py`).** The aft 21.65 m HOT sheet is fed as section
+- [ ] **WSI-P21b H6a section S0 view (WSI-P21 done; bounded 2026-12-03, `wsi/p21b.py`; reconciled at the release gate: 2.0 MW/ppm is
+      the plume-side share by reciprocity, 2.10 x the 0.0045 sheet-side factor; 784 ppm kept; the plume radiation itself goes to the Fiji
+      Drive initiative).** The aft 21.65 m HOT sheet is fed as section
       S0 (33.1 t) and credited at the ISSA 20 % margin. Bounded: coast 1.53 GW of the 1.61 GW credit is available (drive-bay blockage 4.7 %
       per face), burn 1.54 GW before plume radiation; the plume takes 2.0 MW per ppm of jet power it radiates, so the credit holds only below
       ~784 ppm. The plume photon share of the Track F drive is OPEN (Vertex 1.5 needs < 0.59 % of yield): owner/propulsion decide. The reserve
@@ -310,7 +314,9 @@ WSI-1.1 is the production configuration (docs/MODEL.md "Ship architecture WSI-1.
 - [ ] **WSI-P28 Transfer-drum end-wall sleeves (new 2026-12-03, `wsi/interfaces.py`; checked 2026-12-04).** The hub trays (r 0.985-1.05)
       cross the end walls of the rotating transfer drum: they need a stationary end-wall collar on the spine (r 0.975-1.07) with the drum
       rotary seals at r >= 1.07; the suited walk at r 1.45 keeps 0.03 m. CL-12 text corrected (it said "stationary on stationary").
-      PROVISIONAL requirement on the vestibule design; collar geometry not yet modelled, no structural or pressure-boundary claim.
+      Accommodation checked at the release gate (`wsi/p28.py`): trays inside the collar (10/20 mm), crew port inside the primary seal
+      planes (0.10 m), detoured trays 0.157 m clear of the suited passage, chamber depth 0.855 m. DEVELOPMENT LIMITATION: the collar is not
+      drawn (it splits the rotating vestibule inner wall, a human-entry pack change); no structural, pressure or seal qualification claimed.
 - [ ] **WSI-1.1 interfaces (2026-12-03, `wsi/interfaces.py`).** The 32 designed rotor gaps all hold their allowance stacks (station load
       59.7 kN, magnetic bearings >= 6.2 MN/m per station; drum gap needs 26.5 of 30 mm). Touchdown clearance is fully allocated (margin 0):
       bearing stiffness and the 2 mm control margin are requirements, not results. ECLSS ducts 5.8 m/s, 707 Pa (PROTOTYPE sizes).
@@ -321,6 +327,8 @@ WSI-1.1 is the production configuration (docs/MODEL.md "Ship architecture WSI-1.
       SH-03 path 10.4 t), which bounds the verified record by about 33 t, so the converged point stands (16,355.9 t after T1-B). Production still draws the it2
       sections and carries SH-03 as a mass row only; the collar:18-20 fix is a requirement of SH-03 and enters production with the next
       structure promotion, together with the hardened member sizes (member indices of structure_hardening.toml must be re-mapped).
+      DEVELOPMENT LIMITATION (release gate 2026-12-04): as drawn (it2 sections + SH geometry, collar:18-20 at it2 radius) the SH-03 collar
+      mode is PSA's lambda 1.19 case; the booked mass does not implement the fix.
 - [ ] **R9 requirements (owner decisions 2026-12-04, `work/.../r9/R9_ASSESSMENT.md`, release record section 5).** OD1: S-HUB cut (DC-5)
       accepted residual risk with the R9-D sleeve and separation items 2-5. OD2: R9-A crush stops adopted (144, 2.5 t; gap 0.30 m vs worst
       travel 240 mm, no restraint in ordinary operation); crush-stroke absorption >= the 502 kN case at every station stays a PSA sizing
@@ -419,6 +427,10 @@ go. Evidence classes: HW (real device), EMU (emulation), SW (software WebGL/llvm
   reverse Z). Physics, traversal, gravity transitions, mechanisms, EVA and controls unchanged; checked in the actual web export.
 - [ ] **GFX-6 — Adaptive quality profiles. AFTER GFX-2 and GFX-5.** High/Medium/Low with a manual override, stable automatic choice,
   stored apart from the control profile; generalizes the MOB-001 touch scale (and its P05 tuning) rather than adding a second one.
+- [ ] **GFX-9 — Viewer scaling initiative (registered by the owner at the WSI-1.1 release gate, 2026-12-04; not started).** Draw-call
+  reduction, repeated-component instancing, mesh and material deduplication, selective subsystem loading, an LOD architecture, GPU and
+  renderer-memory performance, all keeping individual equipment inspection (one ID, one pick per placement). Baseline: 11.76 MB, 5,829 draw
+  calls, 1.76 M triangles (`references/evidence/gfx_viewer_wsi11.json`). Builds on GFX-4 and GFX-7; its own task and owner go.
 - [ ] **GFX-7 — Assets and loading. 7A READY after GFX-1A, the rest AFTER GFX-3.**
   - 7A The viewer download is 11.76 MB of its 12 MB budget (WSI-1.1, 2026-12-04, after JSON slimming, a packed nodes table and 9-bit Draco
     normals took it from 12.89 MB; `references/evidence/gfx_viewer_wsi11.json`). Only 0.24 MB of headroom: meshopt, position quantization or

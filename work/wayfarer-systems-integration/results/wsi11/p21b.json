@@ -33,6 +33,15 @@
   "jet_power_W": 209292775671999.97,
   "load_per_ppm_W": 1964435.9667726846,
   "ppm_that_cancels_credit": 783.9425433711885,
+  "reconciliation": {
+   "sheet_area_m2": 3961.9500000000007,
+   "plume_area_m2": 1884.9555921538758,
+   "area_ratio": 2.1018797559431164,
+   "view_factor_sheet_to_plume": 0.004465558385383482,
+   "fraction_plume_to_sheet": 0.009386066769219568,
+   "naive_W_per_ppm": 934609.1094022834,
+   "note": "Owner 2026-12-04: 209.3 TW x 0.0045 gives 0.94 MW/ppm. The 0.0045 is the view factor FROM a sheet face TO the plume. The share of plume emission that lands on the sheets is the reverse factor, by reciprocity F_plume->sheets = A_sheets F_sheet->plume / A_plume = 3,962 x 0.00447 / 1,885 = 0.94 %, which is 2.10 x the sheet-side factor (the six sheet faces are larger than the 3 m x 100 m plume surface). So 2.0 MW/ppm is the consistent value; no extra surface or absorption factor enters (absorptivity 1, grey, bounding). It stays an upper bound: the 2-D factor ignores that the plume starts aft of the nozzles, about 70 m behind the aft end of S0, so the real share is far lower."
+  },
   "note": "Vertex 1.5: the drive must keep photons below 0.59 % of yield; the plume photon share of the current Track F drive is OPEN. The sheet credit survives a plume radiating up to the ppm above; beyond it S0 becomes a heat sink."
  },
  "blades": "mutual view of the three blades is inside the per-metre rejection (common to all sections); no S0-specific term",
