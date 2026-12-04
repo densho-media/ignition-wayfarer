@@ -119,8 +119,22 @@ def apply(b, ref, report=None, opts=None):
     # WSI numbers members by their position in the PSA member export (non-spring, active elements in FE order): translate
     # panel_split member numbers (SH-09/10) to FE element indices before anything changes the element list
     order = [i for i, e in enumerate(b.m.el) if e['kind'] != 'spring' and e['on']]
+    # the numbers refer to the export WSI read (HARDEN_REF_MEMBERS, default the WSI-1.0 byp4 export): match by end points, so a
+    # design with a different element list (other materials, lane-cap splits) maps to the same physical members
+    ref = Path(env('HARDEN_REF_MEMBERS', str(Path(__file__).resolve().parents[1]/'results'/'p4_members'/'P4_WSI10_robust_byp4@9c94eaf_members.json')))
+    RM = json.loads(ref.read_text()) if ref.exists() else None
+    def _tr(k):
+        if RM is None:
+            return order[k]
+        m = RM['members'][k]; pa, pb = np.array(RM['nodes'][m['a']], float), np.array(RM['nodes'][m['b']], float)
+        best = min(order, key=lambda i: min(np.linalg.norm(X[b.m.el[i]['a']]-pa)+np.linalg.norm(X[b.m.el[i]['b']]-pb),
+                                            np.linalg.norm(X[b.m.el[i]['a']]-pb)+np.linalg.norm(X[b.m.el[i]['b']]-pa)))
+        dd = min(np.linalg.norm(X[b.m.el[best]['a']]-pa)+np.linalg.norm(X[b.m.el[best]['b']]-pb),
+                 np.linalg.norm(X[b.m.el[best]['a']]-pb)+np.linalg.norm(X[b.m.el[best]['b']]-pa))
+        assert dd < 0.05, f'panel_split member {k} not found in the FE model (end-point miss {dd:.3f} m)'
+        return best
     for e in HD.get('panel_split', []):
-        e['diagonals'] = [order[k] for k in e['diagonals']]; e['frames'] = [order[k] for k in e['frames']]
+        e['diagonals'] = [_tr(k) for k in e['diagonals']]; e['frames'] = [_tr(k) for k in e['frames']]
     # SH-07 first (WSI applies radial_shift before repoint and keepouts): move the FE nodes
     for e in HD.get('radial_shift', []):
         n_mv = 0

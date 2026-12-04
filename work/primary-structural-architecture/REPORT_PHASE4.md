@@ -609,6 +609,27 @@ re-applied on the it2 sections as the structural verification record (below).
 - Hardening loads (byp4 local): SH-01 saddle per leg N 2.9 MN, V 5.3 MN, M 12.5 MN·m; SH-03 about 8 MN out-of-plane shear per plane;
   SH-08 frame utilisation 0.41.
 
+### MAT2 on WSI-1.1 (owner gate 2026-12-04: close Phase IV, re-close MAT2 on WSI-1.1)
+
+Snapshot `psa_input_WSI-1.1_it3_2026-12-04.json` (WSI-1.1 promoted point, departure 16,379.1 t). Chain: robust re-closure from the MAT2
+byp4 sections (`P4_MAT2_WSI11`, λ 2.85, no stiffening needed) → per-event bypass (+3.5 t) → WSI hardening SH-01..10 at 53c7a74 with the
+SH-03 farm-collar fix → strength sizing to the handoff envelope → bypass re-check → handoff. On MAT2 the SH-03 collar mode is softer
+(λ 0.86 hardened; CFRP collar, thinner sections), so collar:18–20 radius × 2.0 (+2.3 t). SH-09/10 member numbers are now matched by end
+points against the export WSI numbered (`harden4.py`), since the MAT2 element list differs.
+
+| Hardened WSI-1.1 record | Members t | Joints t | Structure line t | λ (full … empty) | f1 full / empty (Hz) | Bypass λ_dmg (X −55 / +1 / +57) |
+| --- | --- | --- | --- | --- | --- | --- |
+| Current materials `P4_WSI11i2h_byp@56bcb3c` (it2 snapshot) | 1,651.0 | 105.5 | 1,756.5 | 2.97–3.19 | 0.106 / 0.158 | 1.75 / 1.50 / 1.53 |
+| **MAT2 `P4_MAT2_WSI11h_byp@56bcb3c`** (it3 snapshot) | **1,341.6** | **110.1** | **1,451.7** | **2.81–3.10** | **0.129 / 0.189** | **1.85 / 1.52 / 1.64** |
+
+- **MAT2 saves 305 t of structure on WSI-1.1** (like for like: both hardened, both with the collar fix, both with the bypass). That is
+  more than on WSI-1.0 (−226 t), because the heavier WSI-1.1 ship grew the Al-Li deck and collar more than the CFRP ones.
+- By family, the saving is deck −190 t (431.6 → 242.1), collar −87 t, rail −26 t, keel −13 t.
+- All five handoff checks pass; max utilisation 1.00 (collar:14). Equal adders (R3, SH-03 plate, R9) are unchanged.
+- First-order departure at the 2.69 ratio: about −820 t. WSI must re-converge to get the real value.
+- Not re-run on MAT2/WSI-1.1: the 46-event damage sweep (the three bypass stations pass) and the R9 slide travel.
+- The caveats stand: about 500 t of imported HM CFRP, allowables not qualified (P3-D3, IV.6).
+
 ### Changes and their consequences for WSI
 
 | # | Change PSA proposes | Mass (structure) | Consequence WSI owns |
