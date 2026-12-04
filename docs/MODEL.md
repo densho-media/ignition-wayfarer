@@ -211,7 +211,7 @@ are not modeled; the ring sectors carry only rough PROTOTYPE interior blocking.
 
 The production ship is WSI-1.1: the corrected three-blade WSI-1.0 configuration (owner brief 2026-12-02 21:43Z; source WSI e7871cd) with
 the production hardening, utility separation and R9 measures, converged with PSA (owner brief 2026-12-03 20:58Z; structure
-P4_WSI11i2_robust_byp, three WSI-PSA rounds, last departure step 0.34 %, `work/.../wsi/wsi11.py`, `promote11.py`). It is the fiction
+P4_WSI11i2_robust_byp, three WSI-PSA rounds, last departure step 0.34 %, `wsi/wsi11.py` (WSI branch, lab/studies/wsi-architecture), `promote11.py`). It is the fiction
 development reference of Track F. `data/architecture/` holds it (file names keep `wsi_1_0`) and `src/wayfarer/architecture.py` reads
 it into the production frame (AFT at -L/2; the WSI frame is shifted -33.244 m; the longer farm moved the centred frame 7.027 m aft):
 
@@ -220,7 +220,7 @@ it into the production frame (AFT at -L/2; the WSI frame is shifted -33.244 m; t
   generic joints; PSA 6534fd5: lambda 2.97-3.18, f1 0.105 Hz full rising to 0.157 Hz dry, max utilisation 0.97).
 - `wsi_1_0_bodies.json`: placed rigid bodies in five depletion states (psa-input/1), the mass model's parts.
 - `wsi_1_0_assemblies.json`: the ISSA engineering assemblies at their ISSA maturity (M2-M3), exported from the ISSA 3D integration
-  with the WSI-1.0 placement corrections (`work/.../wsi/export_assemblies.py`).
+  with the WSI-1.0 placement corrections (`wsi/export_assemblies.py` (WSI branch, lab/studies/wsi-architecture)).
 - `deviations.toml`: every difference between the architecture and an older production model or a Drive envelope, declared.
 - `clashes.toml`: every surface contact the vehicle inspection finds between a checked production part and other geometry, declared:
   designed penetrations and mounts (casing crossings, boom roots, the ring A duct at its fluid coupling) and OPEN conflicts where the
@@ -241,14 +241,14 @@ it into the production frame (AFT at -L/2; the WSI frame is shifted -33.244 m; t
   After hardening the vehicle inspection finds no OPEN contact: the spine bay-15 diagonal that crossed the storeroom face (CL-09) is
   replaced by two K-braces landing at r 5.30 (SH-09 at az 66, SH-10 at az 4, one per sector panel round the room); the rest are
   declared penetrations and mounts.
-- Utility separation (owner brief 2026-12-03 section 7, `work/.../wsi/separation.py`): three trunk hatches (between the ring ports,
+- Utility separation (owner brief 2026-12-03 section 7, `wsi/separation.py` (WSI branch, lab/studies/wsi-architecture)): three trunk hatches (between the ring ports,
   between ring B and the refuge, 2 m forward of the store port; 0.938 m clear, `crew_transfer.trunk_hatches`), ring A fed from the aft
   manifold and ring B back-fed from the forward manifold (isolation at both, `hub_services.toml` houses), local ring stores (138 kWh,
   72 h at 1.6 kW each), the refuge energy store (72 kWh, `Survival_Refuge_Energy_Store_*` at 240 deg), ring caches, survival comms and
   suited egress. These give isolation and time, not functional redundancy: one coupling and one crew port per ring, all generation
   aft and the hub spine (S-HUB) stay common modes. Spine thermal control (278-330 K band, 10.7 kW from the LOW loop) is the spine's
   thermal owner (`spine_thermal.py`). The full-revolution swept-volume check of both hubs is
-  `work/wayfarer-systems-integration/wsi/rotor_sweep.py`.
+  `wsi/rotor_sweep.py` (WSI branch, lab/studies/wsi-architecture).
 
 Reference values: departure 16,356 t, dry 5,815 t, loaded propellant 10,541 t (usable 10,334 t), structure 1,811.5 t installed
 (1,764.3 t members and joints + casing and ring structure) plus R3 fittings 110 t and the hardening rows, tankage 1,458 t, body 355.99 m
@@ -257,7 +257,7 @@ hardware with the Vertex cluster overhang, DEV-10; outermost hardware envelope a
 36.9 / 28.7 / 22.4 / 17.4 days, 0.016 c, crew 12. TD-F bypass collar, CFRP-HM longerons, Al-Li frames, Ti fittings, T-A farm of 13
 vessels (x 76.0-171.1), three radiator blades at 30/150/270 deg. The farm insulation is T1-B (owner 2026-12-04, register FT-11): 50
 IMLI-class layers at 20 K, an inner blanket and support intercepts on the helium-3 vessels, cryocooler input 1.19 MW, LOW +90 kW with one
-loop lost (`work/wayfarer-systems-integration/results/wsi11/t1b.json`). MAT2 (CFRP-HM deck, collar and keel) is a development candidate,
+loop lost (`lab/studies/wsi-architecture/results/t1b.json`). MAT2 (CFRP-HM deck, collar and keel) is a development candidate,
 not this configuration.
 
 **One owner per component.** The architecture generators (`components/architecture_parts.py`) draw the PSA structure (one mesh per
@@ -791,7 +791,7 @@ ride-through, and the 800 Wh/kg figure is pack-level (2.5 t pack, installed mass
 ride-through about 10 minutes. Report `references/p1_power_loads.json`; `data/systems.toml` (`systems.py`) is the systems registry, EPS
 and TMS first: one physical owner and one mass-budget owner per assembly (a `physics.mass_budget` line or a PROPOSED line), its load ids,
 heat loop, interfaces, failure domain, sources and maturity; OPEN masses are listed with their planning bands, never summed. Studies and
-the proposal: `work/ship-systems-architecture/` (Phase II in `phase2/`, Phase III in `phase3/`). HIGH_THRUST_PROACTIVE (ISSA Phase III, DR-01 working doctrine) is the burn with defense proactive: 4.1 MW nominal on L1, warm heat inside the WARM section, no heat-pump lift. `storage()` splits the protected reserve into pulse-bank recharge and restart services and reports it in kWh; `engagement()` takes charge/discharge efficiencies and a discharge-power limit.
+the proposal: the ISSA workspace (Phase II in `phase2/`, Phase III in `phase3/`; branch claude/cloud/ship-systems-architecture, record lab/studies/wsi-architecture). HIGH_THRUST_PROACTIVE (ISSA Phase III, DR-01 working doctrine) is the burn with defense proactive: 4.1 MW nominal on L1, warm heat inside the WARM section, no heat-pump lift. `storage()` splits the protected reserve into pulse-bank recharge and restart services and reports it in kWh; `engagement()` takes charge/discharge efficiencies and a discharge-power limit.
 
 ## Radiator zoning (RAD-ZONE): the Graded Thermal Blade
 

@@ -9,8 +9,8 @@ and walks it as a visitor does, recording every request:
              boots Godot and that experience's own scene (the walk, EXC-001; EVA Operations, EVA-OPS-001) and no other, with no viewer
              file and no error; the player acts (the trainee walks on W; the astronaut undocks, lets go, thrusts, takes the drone) and
              the scene's published state follows; Exit returns to that experience's launcher
-  switching  Exit back to the start page, Explore Ship again; page-renderer memory returns to the start-page level (Chrome runs
-             with the back-forward cache off, so this measures what the pages release)
+  switching  Exit back to the start page, Explore Ship again; page-renderer memory, read after a garbage collection, returns to the start-page
+             level (Chrome runs with the back-forward cache off, so this measures what the pages retain)
   equivalence  the walk's own check (both rings round and back to the station), drawing off, must pass in the browser as in the
              native build of the same package (a second browser, alongside the main walk)
   phone      the start page and the viewer at 390 x 844 with one-finger orbit and pinch zoom; the status page renders
@@ -914,7 +914,15 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
             record_check(name, not bad and not off, failed=bad[:5], offsite=off[:5], requests=len(reqs))
 
         def heap(limit=None):
-            """Page-renderer memory (MB) once it settles: polled for up to 30 s until it is under `limit`."""
+            """Page-renderer memory (MB) once it settles: one full garbage collection in the page's renderer first, then polled for up to
+            30 s until it is under `limit`. Every reading, the start page's included, is taken the same way. Without the collection the
+            reading measured when V8 happened to collect the previous document (its Godot wasm memory is a few hundred MB of garbage
+            once the page is left), not what the pages retain: a release-gate probe (2026-12-04, 3 browsers x 3 cycles) read 342-851 MB
+            on the same start page, and 306-328 MB after a collection. A real leak is reachable memory and survives the collection."""
+            try:
+                page.send('HeapProfiler.collectGarbage')
+            except Exception:
+                pass
             end = time.monotonic() + 30
             while True:
                 time.sleep(2)
@@ -1379,7 +1387,7 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                          all(h <= settled for _, h in heaps) and not traffic.crashed, renderer_rss_mb=heaps, crashed=traffic.crashed)
             metrics['memory'] = {'renderer_rss_mb': heaps, 'in_viewer_mb': metrics.get('viewer', {}).get('renderer_rss_mb'),
                                  'in_play_mb': metrics.get('play', {}).get('renderer_rss_mb'), 'in_exterior_mb': metrics.get('exterior', {}).get('renderer_rss_mb'),
-                                 'note': 'page-renderer RSS on the start page after each experience, settled up to 30 s; Chrome runs with '
+                                 'note': 'page-renderer RSS on the start page after each experience, after one garbage collection, settled up to 30 s; Chrome runs with '
                                          'the back-forward cache off (with it on, Chrome keeps left pages until it evicts them)'}
 
         if 'viewer' in sections:

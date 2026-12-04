@@ -1,0 +1,73 @@
+{
+ "task": "wayfarer-systems-integration (WSI-1.1 release, owner release gate 2026-12-04 11:09Z)",
+ "status": "Track F / PROTOTYPE, released reference; not certification",
+ "configuration": {
+  "departure_t": 16355.9,
+  "dry_t": 5814.6,
+  "propellant_loaded_t": 10541.3,
+  "propellant_usable_t": 10334.4,
+  "end_of_mission_t": 6021.5,
+  "thrust_N": 21800000.0,
+  "acceleration_g": {
+   "departure": 0.1357,
+   "end": 0.3687
+  },
+  "burns_days": [
+   36.9,
+   28.7,
+   22.4,
+   17.4
+  ],
+  "body_m": 355.99,
+  "body_with_lance_m": 367.99,
+  "hardware_m": 387.7,
+  "envelope_m": [
+   390.0,
+   90.0,
+   90.0
+  ],
+  "max_velocity_c": 0.016,
+  "occupancy": 12,
+  "structure_line_t": 1764.3
+ },
+ "t1b": {
+  "ingress_factor": 0.861,
+  "cryo_input_kW": [
+   1471,
+   1186
+  ],
+  "low_one_loop_margin_kW": [
+   -197,
+   90
+  ],
+  "dry_change_t": -8.54,
+  "register": "FT-11"
+ },
+ "mat2": {
+  "status": "future development candidate",
+  "source": "PSA b17226d P4_MAT2_WSI11h_byp@56bcb3c",
+  "structure_line_t": 1451.7,
+  "vs_hardened_current_t": -304.8,
+  "departure_first_order_t": -820,
+  "f1_Hz": [
+   0.129,
+   0.189
+  ],
+  "open": [
+   "46-event damage sweep on MAT2",
+   "R9 slide travel on MAT2",
+   "WSI re-convergence"
+  ]
+ },
+ "p21b": {
+  "W_per_ppm": 1964000.0,
+  "ppm_cancels_credit": 784,
+  "reciprocity_area_ratio": 2.1
+ },
+ "viewer": {
+  "mb": 11.76,
+  "budget_mb": 12.0,
+  "evidence": "references/evidence/gfx_viewer_wsi11.json"
+ },
+ "record": "lab/studies/wsi-architecture/REPORT.md"
+}

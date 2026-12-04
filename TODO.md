@@ -268,7 +268,7 @@ short-duration thermal storage; propellant management; equipment protection; cre
 WSI-1.1 is the production configuration (docs/MODEL.md "Ship architecture WSI-1.1"). Each item is a real gap, declared in
 `data/architecture/deviations.toml` where a production check reports it; none is silently accepted. Squash and deployment wait for the owner.
 
-- [ ] **WSI-1.1 release (owner closeout brief 2026-12-04 06:28Z, release gate 11:09Z accepted the candidate; record `work/wayfarer-systems-integration/RELEASE_WSI_1_1.md`).**
+- [ ] **WSI-1.1 release (owner closeout brief 2026-12-04 06:28Z, release gate 11:09Z accepted the candidate; record `lab/studies/wsi-architecture/REPORT.md`).**
       Decided: L1 APPROVED (DEV-12; body 355.99 m, body + Lance 367.99 m, hardware 387.7 m, outermost envelope ~389.7 x 90.0 m);
       T1-B APPROVED and applied (farm insulation ingress x0.861, cryo input 1,471 -> 1,186 kW, LOW one-loop margin -197 -> +90 kW, dry
       -8.5 t, departure 16,379.1 -> 16,355.9 t; register FT-11); M1: MAT2 a development candidate only (record section 4); R9-OD1..4
@@ -329,7 +329,7 @@ WSI-1.1 is the production configuration (docs/MODEL.md "Ship architecture WSI-1.
       structure promotion, together with the hardened member sizes (member indices of structure_hardening.toml must be re-mapped).
       DEVELOPMENT LIMITATION (release gate 2026-12-04): as drawn (it2 sections + SH geometry, collar:18-20 at it2 radius) the SH-03 collar
       mode is PSA's lambda 1.19 case; the booked mass does not implement the fix.
-- [ ] **R9 requirements (owner decisions 2026-12-04, `work/.../r9/R9_ASSESSMENT.md`, release record section 5).** OD1: S-HUB cut (DC-5)
+- [ ] **R9 requirements (owner decisions 2026-12-04, `lab/studies/wsi-architecture/R9_ASSESSMENT.md`, release record section 5).** OD1: S-HUB cut (DC-5)
       accepted residual risk with the R9-D sleeve and separation items 2-5. OD2: R9-A crush stops adopted (144, 2.5 t; gap 0.30 m vs worst
       travel 240 mm, no restraint in ordinary operation); crush-stroke absorption >= the 502 kN case at every station stays a PSA sizing
       requirement. OD3: no collar string; ring-local survival 72 h booked; common modes stay registered (hub cut, aft generation, one power
@@ -358,7 +358,7 @@ WSI-1.1 is the production configuration (docs/MODEL.md "Ship architecture WSI-1.
       step out to 34 deg either side of each port over its length (`tray_detour`; the full pipeline's HUM-001 route sweep found the suited
       climb out of the spine 0.20 m into them); the suited walk round the vestibule clears the trays by 0.023 m, the tightest route margin.
 - [ ] **WSI-P26 Rotor swept volumes.** CL-07 and CL-08 are closed: no stationary part lies in either ring's full-revolution sweep at
-      the 0.10 m allowance except the designed bearing gaps (`work/.../wsi/rotor_sweep.py`, results/hardening/rotor_sweep_cp1*.json).
+      the 0.10 m allowance except the designed bearing gaps (`wsi/rotor_sweep.py` (WSI branch, lab/studies/wsi-architecture), results/hardening/rotor_sweep_cp1*.json).
       Open requirement: the despun drum doors run on a 30 mm gap, below the 0.10 m deflection/play/assembly allowance; the drum
       bearing stiffness must hold the door gap, or the gap grows.
 - [ ] **WSI-P27 Spine bore and forward fittings.** Trunk, refuge, shelter, airlock and docks are clear of the PSA truss
@@ -592,19 +592,11 @@ packet (Q_src, T_src; H2 mdot, p, T, phase, enthalpy in/out; field/plume/dose ke
   (210 MW at burnout, with F03); Heat Debt buffer for 50-80 MW bursts; the hot coolant choice. The Q38 candidate panels are removed (owner,
   2026-11-01); the RAD-ZONE sections aft of the rings reject the 5 MW warm base load and the 1 MW low-temperature load in every mode, burns included (Graded Thermal Blade). Keep all three loops separate.
 
-- [ ] **ISSA Phase VI — owner review (2026-11-28).** Dual-baseline integration on the ISSA page (NOTES "Phase VI"): configs WF-R-P6.0,
-  WF-F0-P6.0, WF-F1-P6.0 (F1 = Track F reference with FT-03 1500 K), technology register `data/technology_register.toml`, Phase V
-  reconciliation C6-01..09, direct conversion ledger (FT-04 conditional), ECLSS 7 units, OpenMC Track R step. Owner: DR6-01..06. Then the
-  3D Systems Integration brief (2026-11-28 07:03Z) on the same branch.
-- [ ] **WSI Phase I closeout — WSI-1.0 for owner review (brief 2026-12-02).** Branch `claude/cloud/wayfarer-systems-integration`,
-  `work/wayfarer-systems-integration/` (NOTES run order and "Closeout"). D1-D8 implemented; converged 13,855 t / 341.8 m, structure 1,384 t,
-  lambda 2.10, f1 0.095 Hz, all member clearances clear. WSI-D9 decided (A, WARM 489 K). Open: WSI-P08/P10 GNC, WSI-P09 He-3 EOS,
-  C-01 transient, RAD-R. Next after review: promotion into data/ and the generators. No squash, production, canon or Drive change.
-- [ ] **ISSA Phase V — owner review (2026-11-27).** Thermal network and convergence on the ISSA page (`work/ship-systems-architecture/`,
-  NOTES "Phase V"): config N2-R4a-P5.0, corrections C5-01..10, H6 network (walls dominate; material is the lever), R5-A 750 K
-  cross-strapped L2, 3-D OpenMC (frame verified; scatter ~19 % of bare tank heating), coupled mass via `operating_point.mission(extra_end_kg)`,
-  ECLSS-G1 (7 units), LOG-G1 (3 t), missions Pareto, research vs fictional baselines. Owner: DR5-01..08. Open: L1 900 K reject radiator,
-  side/structure shielding, hot-loop pressure boundary (research), EPS-G1 generator after a district pick.
+- [ ] **Open items carried from the ISSA and WSI initiatives (both closed with the WSI-1.1 release, owner 2026-12-04; record
+      `lab/studies/wsi-architecture/`).** Each is a single engineering item, none reopens the architecture: WSI-P08/P10 GNC (node IMU x 89
+      passes 4 of 5 states; 2x spin crossing at 10-20 % propellant left), C-01 transient, RAD-R, L1 900 K reject radiator, side and
+      structure shielding, the hot-loop pressure boundary (Track R), the EPS-G1 generator after a district pick.
+
 - [ ] **F03 — Integrate electrical, black-start and survival power. AFTER B02; F02 architecture set 2026-10-31 (drive tap rated 210 MW; EPS-A running work ~82 MW nominal).** Size/place owner-released A/B distribution,
   storage, survival reserve and drive-off generation; preserve category suballocations and failure domains.
   **Done when:** required operating/black-start/failure states consume sourced budgets and endurance, with matching geometry and
