@@ -4,6 +4,8 @@ This is a study, not canon, and not approved. Branch `claude/cloud/primary-struc
 
 - **Reference:** WSI-1.0 through the psa-input/1 snapshot at 90b3dfd (frame wsi-research, production spec pinned at 6b863dd), with
   deck_shift 0.65 m and MRU lanes on. The structure is `WSI10K_it0`.
+- **Current coupled point:** WSI-1.1 it2 (`psa_input_WSI-1.1_it2_2026-12-04.json`, WSI hardening at 53c7a74): structure line
+  1,764.3 t, converged within WSI's 20 t step (see WSI return).
 - **Code:** `phase4/`. **Results:** `results/p4_*`. Every result carries the WSI sha, config id, frame, snapshot commit, PSA code sha and
   build options.
 - No production geometry, canon, Drive or deploy changes.
@@ -549,35 +551,71 @@ scale advance, not a property advance.
 Every package stamps the WSI config, WSI sha, snapshot commit, frame, production pin, PSA code sha (clean tree) and build options.
 They are read from `results/p3_handoff/`. WSI remains the only configuration owner: nothing below is applied to WSI files.
 
-**Packages (psa-input/1 snapshot WSI-1.0 at 90b3dfd, deck_shift 0.65 m, MRU lanes on).**
+### Complete-mass comparison, MAT2 vs WSI-1.0 (owner 2026-12-03 15:02Z §6)
 
-| Package | Role | Structure t | λ min | f1 (Hz) |
-| --- | --- | --- | --- | --- |
-| `WSI10K_it0@9c94eaf.json` | current numerical reference | 1,337.6 | 2.07 | 0.098 |
-| `P4_WSI10_robust@9c94eaf.json` | reference at the robust target | 1,412.1 | 2.20 | 0.105 |
-| `P4_MAT2_WSI10_robust@9c94eaf.json` | **Phase IV material lead at the robust target** | 1,187.7 | 2.20 | 0.134 |
-| `P4_WSI10_robust_byp2@9c94eaf.json` | reference at the robust target with the SC-06R bypass | 1,479.6 | 2.59 | 0.106 |
-| `P4_MAT2-AL_WSI10_robust@9c94eaf.json` | material alternative (Al-Li frames) at the robust target | 1,158.2 | 2.20 | 0.129 |
+Both designs on the same WSI-1.0 snapshot (90b3dfd), at the robust target, with the per-event pair-loss bypass sized to damaged
+λ ≥ 1.35 at X −55, +1 and +57 (byp4), and with the same adders. The MAT2 bypass zones use Al-Li 2195 diagonals, frames and modframes
+(the MAT2 6061/5083 zone alloys gave +308.6 t).
 
-Each package carries masses by group, stiffness, modes per propellant state, margins, attachment reactions, the deformation
-envelope (including the Brow profile) and the constraint list.
+| Item | WSI-1.0 materials | MAT2 | Note |
+| --- | --- | --- | --- |
+| R1 robust closure (members + generic joints) | 1,412.1 | 1,187.7 | λ ≥ 2.2, f1 ≥ 0.105 Hz |
+| R7 per-event bypass (byp4) | +141.0 | +139.0 | package `P4_*_robust_byp4@9c94eaf` |
+| **Package structure line** | **1,553.1** | **1,326.7** | λ 2.84 / 2.78; f1 0.106 / 0.138 Hz |
+| R3 explicit fittings (single fail-safe) | +110 | +110 | not double-counted with the generic joints (WSI agreed) |
+| WSI hardening SH-01..10 (WSI ledger rows) | +27.7 | +27.7 | FE effect −7.8 t net on WSI-1.0 (clipped spans), all SH pass |
+| SH-03 structural bulkhead path | +10.4 | +10.4 | 6 spokes @ 30 + 60k° (WSI accepted on the shelter row) |
+| R9-A crushable slide stops | +2.5 | +2.5 | 144 units, PROTOTYPE |
+| R9-C spine module joints | +4 | +4 | 8–12 flange pairs, estimate |
+| R9-D Whipple sleeve on the hub spine | +2.25 | +2.25 | 1.5–3 t |
+| R4 distributed spine/deck junction | unsized | unsized | equal on both |
+| Repair spares (one cassette per rail type per sector, jury struts) | unsized | unsized | MAT2 spares are CFRP (imported) |
+| **Complete known structure** | **≈ 1,710** | **≈ 1,484** | **MAT2 −226 t** |
 
-**Structural changes and their consequences for WSI.**
+**Damage tolerance is equal or better on MAT2** (46-event sweep on byp4): MAT2 17 N, 17 R, 9 C, 1 SHUTDOWN-ONLY, 2 CAT, against
+WSI-1.0 11 N, 23 R, 10 C, 0 S-O, 2 CAT. The two CATASTROPHIC events in both are the radial spine-cut tracks (closed by R9-A in S-AFT).
+The one MAT2 S-O event is an R 2.5 m sphere at X −109.2, outside the bypass stations.
+
+**Reading.** The MAT2 saving survives every robustness and damage adder: −226 t of structure, about −610 t of departure at the
+snapshot's 2.69 ratio. It still costs about 500 t of imported HM CFRP with unqualified allowables (P3-D3, IV.6). **MAT2 is not
+re-closed on WSI-1.1.** The WSI-1.1 reference below is WSI-1.0 materials; a MAT2 closure on the converged WSI-1.1 snapshot is the next
+material step if WSI wants to carry the saving.
+
+### WSI-1.1 coupled closure (WSI hardening at 53c7a74)
+
+Each WSI-1.1 coupled point was re-closed from the previous sections: R1 robust + per-event bypass (λ_dmg ≥ 1.35) + WSI hardening
+SH-01..10 sized to the handoff envelope (`phase4/harden4.py`, `harden_size4.py`).
+
+| Point | Input (sha256) | Members t | Joints t | Structure line t | Step | Intact λ / f1 (full) | Bypass λ_dmg (X −55 / +1 / +57) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| WSI-1.1 base (5a4d7c1) | `…byp4_2026-12-03` (aed8bf5d) | 1,605.1 | 98.3 | 1,703.3 | – | 2.88 / 0.105 | ≥ 1.35 |
+| it1 (53c7a74) | `…it1_2026-12-03` (38d2f9ef) | 1,650.6 | 99.4 | 1,750.0 | +46.7 | 2.96 / 0.105 | ≥ 1.35 |
+| **it2** | `…it2_2026-12-04` (c60f3610) | **1,664.5** | **99.8** | **1,764.3** | **+14.3** | **2.97 / 0.105** | **1.75 / 1.51 / 1.54** |
+
+- it2 package `P4_WSI11i2_robust_byp@56bcb3c.json` passes all five handoff checks. The step is under WSI's 20 t convergence threshold.
+- Events carry from it1 (11 N, 23 R, 10 C, 2 CAT); sections moved by under 1 %.
+- Snapshot mass: all bodies 14,575.6 t vs departure minus line 14,574.0 t, a +1.5 t convention offset (logged, within 2 t).
+- R9-A slide travel on it2: 54.0 mm at the aft slide (full), 40.5 mm (empty), about 25 mm at X +81. The 0.30 m gap WSI accepted
+  holds with about 5.5× margin before thermal growth (`P4_WSI11i2_robust_byp_slide_travel.json`).
+- Hardening loads (byp4 local): SH-01 saddle per leg N 2.9 MN, V 5.3 MN, M 12.5 MN·m; SH-03 about 8 MN out-of-plane shear per plane;
+  SH-08 frame utilisation 0.41.
+
+### Changes and their consequences for WSI
 
 | # | Change PSA proposes | Mass (structure) | Consequence WSI owns |
 | --- | --- | --- | --- |
-| R1 | Adopt the robust target (λ ≥ 2.2, f1 ≥ 0.105 Hz) instead of the nominal one | +43 t (MAT2) / +74 t (WSI-1.0) | Coupled departure ≈ 2.69 × that. Replaces the stiffness margin lost to joint compliance and low E (IV.3) |
-| R2 | MAT2 materials (CFRP-HM deck, collar, keel) | −224 t against WSI-1.0 at the robust target (−254 t for MAT2-AL) | Departure ≈ −600 t (first order). About 500 t of imported HM CFRP; allowables not qualified (P3-D3) |
-| R3 | Explicit fittings replacing the generic joint allowance | +110 to +147 t (single or split fail-safe fittings) | Applies equally to every material option |
-| R4 | Distributed spine/deck transfer over X 106–110 instead of one node | not yet sized | Changes the deck attachment stations WSI places; affects the stationary crew passage at the junction |
-| R5 | Navigation-plate IMU cluster (2-of-3) at X 88.75, notch at 0.8 f1, 0.6 s loop budget | avionics only | WSI I-08 control interface; no mass credit (P3-D5) |
-| R6 | Ring balance tolerance or a mid-burn spin-rate change (2× spin within 3 % of f1 at half tanks) | none | WSI I-08 and the rotor schedule |
-| R7 | SC-06R: survive loss of a full rail pair at any station (replaces SC-06); owner chose the bypass at X −55 and +1 | +67.5 t (WSI-1.0 robust, `P4_WSI10_robust_byp2`); MAT2 running | Shear and rail groups thicken in zones 04–05 and 07–09; outboard cassette access |
-| R9 | Spine-cut event (radial penetrator through the axis): survivable or accepted non-survivable | OPEN | Owner/WSI: a second spine load path or an accepted event class |
-| R8 | Shutdown fast (≈ 2 s) on a fault, start slowly (≈ 30 s) | none | Drive sequencing owner |
+| R1 | Robust target (λ ≥ 2.2, f1 ≥ 0.105 Hz) | +43 t (MAT2) / +74 t (WSI-1.0) | in every WSI-1.1 closure |
+| R2 | MAT2 materials (CFRP-HM deck, collar, keel) | −226 t complete (table above) | Departure ≈ −610 t first order. About 500 t imported HM CFRP; allowables not qualified. Not yet on WSI-1.1 |
+| R3 | Explicit fittings | +110 t | equal on every option; booked once |
+| R4 | Distributed spine/deck transfer over X 106–110 | not yet sized | Deck attachment stations; stationary crew passage at the junction |
+| R5 | Navigation-plate IMU cluster at X 88.75, notch at 0.8 f1 | avionics only | WSI I-08; no mass credit (P3-D5) |
+| R6 | Ring balance tolerance or mid-burn spin-rate change | none | WSI I-08 and the rotor schedule |
+| R7 | SC-06R per-event bypass at X −55, +1, +57 to damaged λ ≥ 1.35 | +141 t (WSI-1.0) / +139 t (MAT2) | inside every WSI-1.1 closure |
+| R8 | Shutdown trip: detection to ramp ≤ 0.3 s, thrust zero ≤ 2 s, post-damage impulse ≤ 1.2 full-thrust s; hard-wired structural trip | none | Drive sequencing owner. Fallback: thicken bypass groups to the t_d 1.0 s envelope (a few t) |
+| R9 | Spine damage: R9-A stops (gap 0.30 m), R9-C modules, R9-D sleeve; survivable envelope on-axis ≤ 4.5 m, X −87 to 93.6 | ≈ 9 t | Utility separation (WSI items 2–5). **S-HUB severance (X 93.6–107.65) stays CATASTROPHIC: owner residual-risk decision** |
 
-**Numerical vs robust closure.** WSI-1.0 is numerically closed. The robust-target packages close λ and f1 under the IV.3
-variability. **None is robustly closed yet**, because:
-- the joint correction (R3) is not inside the closure loop;
-- SC-06R is met for pair loss on WSI-1.0 robust with the bypass, but MAT2 is not yet verified and the spine cut (R9) is OPEN;
-- post-buckling and the damaged-shutdown transient are OPEN.
+**Closure statement.**
+- WSI-1.1 it2 is numerically closed and closed at the robust target, with SC-06R pair loss, the R8 transient and the S-AFT spine
+  envelope met.
+- It is **not fully robustly closed**: the explicit fittings (R3) are booked but not inside the stiffness loop, R4 is unsized,
+  post-buckling, plasticity and fitting slip are not modelled, and the S-HUB spine cut is an open residual risk for the owner.
