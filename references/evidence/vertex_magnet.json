@@ -1,6 +1,6 @@
 {
  "version": "1.3.0",
- "input_hash": "e3c4a888a0e78142",
+ "input_hash": "bf08dd301352304d",
  "stations": {
   "front": 0.0,
   "nose": -1.2,
@@ -1215,7 +1215,7 @@
    },
    "resized": {
     "engine_kg": 1241705.4403975375,
-    "frame_kg": 1435821.7551350545,
+    "frame_kg": 1435821.7551350552,
     "rounds": 1,
     "ring_to_cryostat_m": 1.6046743274423614,
     "engine_radii": {
@@ -5352,7 +5352,7 @@
    },
    "resized": {
     "engine_kg": 1464993.0583563184,
-    "frame_kg": 1435821.7551350545,
+    "frame_kg": 1435821.7551350552,
     "rounds": 4,
     "ring_to_cryostat_m": 0.30155377869734634,
     "engine_radii": {
@@ -6759,7 +6759,7 @@
    },
    "resized": {
     "engine_kg": 1371811.095762295,
-    "frame_kg": 1435821.7551350545,
+    "frame_kg": 1435821.7551350552,
     "rounds": 6,
     "ring_to_cryostat_m": 0.6561744689831923,
     "engine_radii": {
@@ -8166,7 +8166,7 @@
    },
    "resized": {
     "engine_kg": 1467318.7258881694,
-    "frame_kg": 1435821.7551350545,
+    "frame_kg": 1435821.7551350552,
     "rounds": 4,
     "ring_to_cryostat_m": 0.2823423212320948,
     "engine_radii": {
@@ -9573,7 +9573,7 @@
    },
    "resized": {
     "engine_kg": 1246157.016023218,
-    "frame_kg": 1435821.7551350545,
+    "frame_kg": 1435821.7551350552,
     "rounds": 3,
     "ring_to_cryostat_m": 1.5691966575584182,
     "engine_radii": {

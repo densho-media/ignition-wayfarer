@@ -1,3 +1,4 @@
+# WSI-1.1 (2026-12-04): x values are in the WSI-1.1 production frame, 7.027 m aft of the WSI-1.0 frame (the longer farm re-centres the ship); x figures quoted in the comments below are WSI-1.0 frame values.
 # WSI-1.0 production hardening (owner brief 2026-12-03 section 12, WSI-P23): what crosses the casing and how.
 # The casing is the non-pressure MMOD/thermal skin (Hull_Aft_Body r 6.0 m aft of the hubs, Hull_Forward_Collar r 6.5 m forward of them),
 # 150 mm thick (owner Q1: the 150 mm casing clearance is kept). It is neither a pressure boundary (the pressure boundaries are the crew trunk,
@@ -8,13 +9,13 @@
 
 [[casing]]
 part = "Hull_Aft_Body"
-x = [-160.22, 68.79]
+x = [-167.244, 61.756]
 r = 6.0
 thickness = 0.15
 
 [[casing]]
 part = "Hull_Forward_Collar"
-x = [79.38, 170.72]
+x = [72.356, 177.744]
 r = 6.5
 thickness = 0.15
 

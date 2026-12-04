@@ -15,11 +15,12 @@ class LayoutTests(unittest.TestCase):
     def setUp(self):
         self.s,self.sources,*_=load()
 
-    def test_origins_at_341_9(self):
-        # WSI-1.0 (owner acceptance 2026-12-02): 341.9345 m ship; the HOT blade is the canon blade less the L2 section and its joint
-        # (9.3794 + 0.5 m), the zone district holds L2, WARM and LOW; RING_A is unchanged from the pre-promotion production frame.
+    def test_origins_at_356_0(self):
+        # WSI-1.1 (owner brief 2026-12-03 20:58Z, converged 2026-12-04): 355.9876 m ship; the farm grows forward, so every station aft of it keeps
+        # its distance from AFT and the centred production frame moves 7.02655 m aft (WSI-1.0 341.9345 m: AFT -170.96725, RING_A 71.082112477).
+        # The HOT blade is the canon blade less the L2 section and its joint (9.3794 + 0.5 m); the zone district holds L2, WARM and LOW.
         o=layout.origins(self.s)
-        for k,v in {'AFT':-170.96725,'RADIATOR_AFT':-159.46725,'RADIATOR_FRONT':12.802674555,'RADIATOR_ZONE_FRONT':67.182112477,'RING_A':71.082112477,'FWD':170.96725}.items():self.assertAlmostEqual(o[k],v,delta=1e-8)
+        for k,v in {'AFT':-177.9938,'RADIATOR_AFT':-166.4938,'RADIATOR_FRONT':5.776124555,'RADIATOR_ZONE_FRONT':60.155562477,'RING_A':64.055562477,'FWD':177.9938}.items():self.assertAlmostEqual(o[k],v,delta=1e-8)
         self.assertEqual(layout.check(self.s),[])
         # Independent relationships: blade length = area / (outer - root); aft edge 1.0 m ahead of the thrust ring's forward face.
         length=50000/9/(37.0-6.5)-(9.379437922605577+0.5)

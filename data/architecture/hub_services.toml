@@ -1,3 +1,4 @@
+# WSI-1.1 (2026-12-04): x values are in the WSI-1.1 production frame, 7.027 m aft of the WSI-1.0 frame (the longer farm re-centres the ship); x figures quoted in the comments below are WSI-1.0 frame values.
 # WSI-1.0 production hardening (owner brief 2026-12-03 sections 6-7, WSI-P25/P26): the stationary services across the two habitat hubs.
 # Drawn by components/architecture_parts.hub_services (SERVICE asset); production frame, metres, azimuth in degrees from +Y toward +Z.
 #
@@ -21,14 +22,14 @@
 # ring B on the forward bus-tie. The forward manifold has no generation of its own: all power arrives through the trays from aft, so the
 # forward feed adds isolation, not an independent source (work/wayfarer-systems-integration/wsi/separation.py, remaining common modes).
 [manifold]
-aft = { x = [66.92, 67.42], r = [0.96, 1.14], houses = ["breaker per HVDC bus 1-3 and bus-tie (ring A feed)", "data A/B switches", "isolation valves ECLSS-A/B, coolant A/B, water A/B"] }
-fwd = { x = [79.50, 80.15], r = [0.96, 1.14], houses = ["breaker per HVDC bus 1-3 and bus-tie (ring B feed)", "refuge bus breaker", "data A/B switches", "isolation valves ECLSS-B, coolant B, water B"] }
+aft = { x = [59.893, 60.393], r = [0.96, 1.14], houses = ["breaker per HVDC bus 1-3 and bus-tie (ring A feed)", "data A/B switches", "isolation valves ECLSS-A/B, coolant A/B, water A/B"] }
+fwd = { x = [72.473, 73.123], r = [0.96, 1.14], houses = ["breaker per HVDC bus 1-3 and bus-tie (ring B feed)", "refuge bus breaker", "data A/B switches", "isolation valves ECLSS-B, coolant B, water B"] }
 
 # radial risers from the bus/data level down to the aft manifold; width is tangential
 [[riser]]
 id = "RA"
 az = 30.0
-x = [66.92, 67.22]
+x = [59.893, 60.193]
 r = [1.10, 5.30]
 width = 0.50
 carries = ["HVDC bus 1", "data A", "ECLSS-A supply/return and coolant A (from the hub rack)", "potable water A"]
@@ -36,7 +37,7 @@ carries = ["HVDC bus 1", "data A", "ECLSS-A supply/return and coolant A (from th
 [[riser]]
 id = "RB"
 az = 150.0
-x = [66.92, 67.22]
+x = [59.893, 60.193]
 r = [1.10, 5.30]
 width = 0.50
 carries = ["HVDC bus 2", "data B", "ECLSS-B supply/return and coolant B (from the hub rack)", "potable water B"]
@@ -44,7 +45,7 @@ carries = ["HVDC bus 2", "data B", "ECLSS-B supply/return and coolant B (from th
 [[riser]]
 id = "RC"
 az = 270.0
-x = [66.92, 67.22]
+x = [59.893, 60.193]
 r = [1.10, 5.30]
 width = 0.50
 carries = ["HVDC bus 3", "refuge bus feed"]
@@ -52,7 +53,7 @@ carries = ["HVDC bus 3", "refuge bus feed"]
 [[riser]]
 id = "FA"
 az = 0.0
-x = [79.55, 79.95]
+x = [72.523, 72.923]
 r = [1.10, 4.70]
 width = 0.25
 carries = ["data A forward"]
@@ -60,7 +61,7 @@ carries = ["data A forward"]
 [[riser]]
 id = "FB"
 az = 174.0
-x = [79.55, 79.95]
+x = [72.523, 72.923]
 r = [1.10, 4.75]
 width = 0.25
 carries = ["data B forward (raised 0.5 m past the primary dock entry chamber)"]
@@ -92,7 +93,7 @@ az = 343.0
 carries = ["survival bridge and L3 source tie", "spare"]
 
 [tray_section]
-x = [67.42, 79.50]
+x = [60.393, 72.473]
 r = [0.985, 1.05]
 width = 0.16
 
@@ -102,38 +103,38 @@ width = 0.16
 # 0.10 m tangential jog at each end. No stator there: ring A's stator starts at x 70.48, ring B's at 76.48.
 [[tray_detour]]
 id = "PORT-A"
-x = [67.95, 69.30]
+x = [60.923, 62.273]
 jog = 0.10
 az = { T077 = 56.0, T103 = 124.0 }
 
 [[tray_detour]]
 id = "PORT-B"
-x = [74.25, 75.70]
+x = [67.223, 68.673]
 jog = 0.10
 az = { T197 = 176.0, T223 = 244.0 }
 
 # tangential jogs: data trunks into the risers, ECLSS bundles into the risers (x, r band, from az, to az)
 [[jog]]
 id = "J-DA"
-x = [66.92, 67.02]
+x = [59.893, 59.993]
 r = [4.55, 4.65]
 az = [0.0, 30.0]
 carries = "data A"
 [[jog]]
 id = "J-DB"
-x = [66.92, 67.02]
+x = [59.893, 59.993]
 r = [4.55, 4.65]
 az = [150.0, 180.0]
 carries = "data B"
 [[jog]]
 id = "J-EA"
-x = [66.92, 67.22]
+x = [59.893, 60.193]
 r = [3.05, 3.35]
 az = [30.0, 70.0]
 carries = "ECLSS-A bundle"
 [[jog]]
 id = "J-EB"
-x = [66.92, 67.22]
+x = [59.893, 60.193]
 r = [3.05, 3.35]
 az = [110.0, 150.0]
 carries = "ECLSS-B bundle"
@@ -142,14 +143,14 @@ carries = "ECLSS-B bundle"
 [[bundle]]
 id = "E-A"
 az = 70.0
-x = [59.11, 67.22]
+x = [52.083, 60.193]
 r = [3.05, 3.35]
 width = 0.45
 carries = ["ECLSS-A air supply and return", "coolant A pair", "potable water A"]
 [[bundle]]
 id = "E-B"
 az = 110.0
-x = [59.11, 67.22]
+x = [52.083, 60.193]
 r = [3.05, 3.35]
 width = 0.45
 carries = ["ECLSS-B air supply and return", "coolant B pair", "potable water B"]
@@ -157,15 +158,15 @@ carries = ["ECLSS-B air supply and return", "coolant B pair", "potable water B"]
 # handling: the hub-store rail (ISSA HubStore_Rail, x 78.98-88.38) extended forward under the relocated G1 pallet row (relocations RL-04)
 [[rail]]
 id = "HubStore_Rail_Fwd"
-lo = [88.38, 1.24, -4.26]
-hi = [103.60, 1.36, -4.14]
+lo = [81.353, 1.24, -4.26]
+hi = [96.573, 1.36, -4.14]
 role = "hub-store rail extension under the forward G1 pallet row (pallets 1, 2, 5, 6; RL-04)"
 
 # inter-ring switchboard risers (relocations RL-12): tray -> breaker -> load centre, between ring A's coupling and ring B's tubes
 [[riser]]
 id = "W1"
 az = 77.0
-x = [73.46, 73.66]
+x = [66.433, 66.633]
 r = [1.00, 3.30]
 width = 0.16
 carries = ["HVDC bus 1 to the sector 1 breaker and load centre (inter-ring switchboard)"]
@@ -173,7 +174,7 @@ carries = ["HVDC bus 1 to the sector 1 breaker and load centre (inter-ring switc
 [[riser]]
 id = "W2"
 az = 197.0
-x = [73.46, 73.66]
+x = [66.433, 66.633]
 r = [1.00, 3.30]
 width = 0.16
 carries = ["HVDC bus 2 to the sector 2 breaker and load centre (inter-ring switchboard)"]
@@ -181,7 +182,7 @@ carries = ["HVDC bus 2 to the sector 2 breaker and load centre (inter-ring switc
 [[riser]]
 id = "W3"
 az = 317.0
-x = [73.46, 73.66]
+x = [66.433, 66.633]
 r = [1.00, 3.30]
 width = 0.16
 carries = ["HVDC bus 3 to the sector 3 breaker and load centre (inter-ring switchboard)"]
@@ -189,13 +190,13 @@ carries = ["HVDC bus 3 to the sector 3 breaker and load centre (inter-ring switc
 # ECLSS take-offs from the trays into the fluid spokes of each coupling
 [[jog]]
 id = "SPK-A"
-x = [73.29, 73.39]
+x = [66.263, 66.363]
 r = [0.985, 1.05]
 az = [92.0, 99.0]
 carries = "ECLSS-A air and coolant into ring A's fluid spoke (az 90)"
 [[jog]]
 id = "SPK-B"
-x = [79.29, 79.39]
+x = [72.263, 72.363]
 r = [0.985, 1.05]
 az = [212.0, 219.0]
 carries = "ECLSS-B air and coolant into ring B's fluid spoke (az 210)"

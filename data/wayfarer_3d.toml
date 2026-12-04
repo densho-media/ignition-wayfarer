@@ -19,12 +19,12 @@ source_ref = "axis_contract"
 unit = "m"
 min = 220.0
 max = 360.0
-value = 341.9345
+value = 355.9876
 canon_status = "WORKING"
 selection_status = "PROTOTYPE"
 track = "F"
-architecture_ref = "WSI-1.0"
-basis = "WSI-1.0 (owner-accepted fiction development reference 2026-12-02): 289.5 m + the T-A farm stretch 52.4345 m that the WSI-1.0 propellant needs (data/architecture); the drive end keeps its place relative to the drive and rings, the farm, EYE and Brow grow forward. Inside the WORKING 220-360 m envelope; Drive unchanged"
+architecture_ref = "WSI-1.1"
+basis = "WSI-1.1 (owner brief 2026-12-03 20:58Z, converged on PSA P4_WSI11i2_robust_byp): 289.5 m + the T-A farm stretch 66.4876 m that the WSI-1.1 propellant needs (data/architecture; WSI-1.0 was 341.9345 m); the drive end keeps its place relative to the drive and rings, the farm, EYE and Brow grow forward. Inside the WORKING 220-360 m envelope; Drive unchanged"
 envelope_scope = "OVERALL_INCLUDING_DUST_LANCE"
 value_scope = "BODY_AFT_TO_SHIELD_FACE"
 source_ref = "ship_length"
@@ -5154,7 +5154,7 @@ ring_lacing = { panels = 36, radius_m = 0.35 }
 [fuel_storage.farm.skirt]
 struts = 16
 spread = 0.5                         # V opening as a fraction of the strut pitch
-radius_m = 0.135                     # WSI-P18: re-sized to the T-A vessel masses (worst 1.5 g buckling margin +0.10, work/.../wsi/p18_p19.py); was 0.11
+radius_m = 0.14                      # WSI-P18 / WSI-1.1: re-sized to the stretched T-A vessel masses (0.135 m went to -0.07 on the D2 vessels at 1.5 g; 0.14 m passes); was 0.11
 wall_m = 0.008
 
 # Forward guides: keel rails on the outer vessels' inboard side, a forward hoop strutted to the collar, sliding V-links (axial travel).

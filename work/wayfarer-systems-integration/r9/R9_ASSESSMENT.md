@@ -25,6 +25,9 @@ under which assumption, and what does not.
 | DC-5 | S-HUB spine cut (X 93.6-107.65) | **CATASTROPHIC** with or without stops | Rings on local stores (138 kWh, 72 h each). Refuge on its 72 kWh store. Survival comms. Separation does not change the structural outcome |
 | DC-6 | Multi-path destruction (spine + several rail pairs + deck) | outside every closed case | not assessed (no credible design case) |
 
+- PSA event sweep on the WSI-1.1 structure (P4_WSI11_robust_byp, carried to i2): 46 events, 11 NOMINAL, 23 REDUCED, 10 COAST,
+  0 SHUTDOWN-ONLY, 2 CATASTROPHIC (the two radial-track spine cuts, DC-5); lowest pair-loss residual lambda 1.49 with the CP1 hardening.
+- R9-A gap: 0.30 m accepted by PSA. Worst tie travel 240 mm (controlled thermal 161 mm + PSA FE 54 mm on i2 + 25 mm tolerance), margin 60 mm.
 - Transient before shutdown: PSA's worst stop engagement is 502 kN total (about 11 kN per tie). Under thrust, the drive's safe shutdown ends the load. Continued thrust is not required (owner).
 - Coast: the stops hold the aft piece. Ring rotation continues on the intact hub in DC-1 to DC-4. Thermal deformation: the spine is held in its controlled band (spine thermal owner, `results/wsi11/spine_thermal.json`), so the stop gap can be the combined travel envelope (about 244 mm at the aft end) rather than the full 0.6 m stroke (PSA to confirm).
 - Repair: the crawler and suited crew. A severed S-AFT spine is replaced module by module between ties. The R9-C segmentation idea is already the tie pitch.

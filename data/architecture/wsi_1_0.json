@@ -1,11 +1,11 @@
 {
  "provenance": {
-  "config_id": "WSI-1.0",
-  "closure_tag": "WSI10K_it0",
+  "config_id": "WSI-1.1",
+  "closure_tag": "P4_WSI11i2_robust_byp / point it3",
   "source_branch": "claude/cloud/wayfarer-systems-integration",
-  "source_commit": "9c94eaf",
-  "generated_by": "work/wayfarer-systems-integration/wsi (closeout.py, blades.py, members.py), research pin 6b863dd",
-  "owner_acceptance": "2026-12-02 21:43Z: corrected three-blade WSI-1.0 accepted as the fiction development reference; promotion authorised on the WSI branch",
+  "source_commit": "claude/cloud/wayfarer-systems-integration CP3",
+  "generated_by": "work/wayfarer-systems-integration/wsi (wsi11.py, promote11.py) on the WSI-1.0 promotion; research pin 6b863dd",
+  "owner_acceptance": "2026-12-02 21:43Z: corrected three-blade WSI-1.0 accepted as the fiction development reference; promotion authorised on the WSI branch; 2026-12-03 20:58Z WSI-1.1 Final Structural and Systems Integration: converge and promote on the WSI branch (no squash, no deploy, no canon change)",
   "track": "F",
   "status": "PROTOTYPE (Track F working configuration; not canon; not independently validated engineering)",
   "frame": "WSI frame: ship axes +X bow, +Z dorsal, azimuth from +Y toward +Z; metres. X is measured with the drive end (AFT) at -144.75 m. Production X = layout.origin(AFT) + 144.75 + x (src/wayfarer/architecture.py x()); azimuths and radii are unchanged.",
@@ -87,17 +87,66 @@
     "mass": "hardening rows +420.6 t dry, departure 15,425 t",
     "ledgers": "skirt conduction +3.65 W, cryo input x1.00028; electrical loads unchanged"
    }
+  },
+  "supersedes": {
+   "config_id": "WSI-1.0",
+   "closure_tag": "WSI10K_it0",
+   "source_commit": "9c94eaf",
+   "departure_t": 13886.348883525703,
+   "ship_length_m": 341.93448571868237
+  },
+  "wsi11": {
+   "old": {
+    "departure_t": 13886.348883525703,
+    "ship_length_m": 341.93448571868237,
+    "dry_t": 4936.890671045565,
+    "propellant_loaded_t": 8949.458212480138,
+    "tankage_t": 1226.0999181752509,
+    "structure_installed_t": 1384.807386557311,
+    "cryo_input_W": 1275963.4522735355
+   },
+   "utility_separation_t": 4.29028,
+   "equipment_moved": [
+    "FARM-O1",
+    "FARM-O2",
+    "FARM-O3",
+    "FARM-O4",
+    "FARM-O5",
+    "FARM-O6",
+    "FARM-O7",
+    "FARM-O8",
+    "FARM-O9",
+    "FARM-I1",
+    "FARM-I2",
+    "FARM-I3",
+    "FARM-I4",
+    "BROW-TRANSLATION",
+    "CRYO-O1",
+    "CRYO-O2",
+    "CRYO-O3",
+    "CRYO-O4",
+    "CRYO-O5",
+    "CRYO-O6",
+    "CRYO-O7",
+    "CRYO-O8",
+    "CRYO-O9",
+    "CRYO-I1",
+    "CRYO-I2",
+    "CRYO-I3",
+    "CRYO-I4"
+   ],
+   "note": "mass, tanks, farm and Brow stations from the converged point; H6a, mounts, radiator layout and reserves unchanged"
   }
  },
  "dimensions": {
-  "ship_length_m": 341.93448571868237,
+  "ship_length_m": 355.9875587850851,
   "farm_x": [
    109.25,
-   190.28448571868233
+   204.3375587850851
   ],
   "brow_x": [
-   194.18448571868237,
-   197.18448571868237
+   208.23755878508513,
+   211.23755878508513
   ],
   "body_radius_m": 6.5,
   "rail_radius_m": 5.0,
@@ -329,13 +378,13 @@
  ],
  "propellant": {
   "species_t": {
-   "helium-3": 3432.835874786049,
-   "deuterium": 2292.3512769935724,
-   "hydrogen": 3048.791487906787
+   "helium-3": 4049.0741106313435,
+   "deuterium": 2703.8578442745584,
+   "hydrogen": 3596.0888118969488
   },
-  "mission_t": 8773.978639686407,
-  "loaded_t": 8949.458212480138,
-  "carried_t": 175.47957279373077,
+  "mission_t": 10349.02076680285,
+  "loaded_t": 10556.001182138907,
+  "carried_t": 206.98041533605647,
   "allowances": {
    "ullage": 0.03,
    "residual": 0.015,
@@ -349,212 +398,212 @@
   },
   "fill": {
    "helium-3": 0.9708737864077668,
-   "deuterium": 0.909606121291342,
-   "hydrogen": 0.9681753873416852
+   "deuterium": 0.9101934542565492,
+   "hydrogen": 0.9683774791059974
   },
   "usable_m3": {
-   "helium-3": 58433.0907951225,
-   "deuterium": 13084.196786492994,
-   "hydrogen": 43062.0266653501
+   "helium-3": 68922.58289436785,
+   "deuterium": 15432.978563210952,
+   "hydrogen": 50792.21485730154
   },
   "capacity_m3": {
-   "helium-3": 61389.8051893557,
-   "hydrogen": 45367.05618933054,
-   "deuterium": 14672.153594652687
+   "helium-3": 72410.06558882286,
+   "hydrogen": 53499.85958190247,
+   "deuterium": 17294.82678749104
   }
  },
  "tanks": {
   "arrangement": "T-A (13 vessels, stretched forward farm)",
-  "added_length_m": 52.43448571868235,
+  "added_length_m": 66.48755878508511,
   "vessels": [
    {
     "id": "O1",
     "species": "helium-3",
     "x": [
      109.25,
-     190.28448571868233
+     204.3375587850851
     ],
     "R": 27.75,
     "az": 6.2,
     "a": 6.45,
-    "volume_m3": 10231.634198225951,
-    "loaded_t": 583.5820987136283,
-    "fill": 0.9708737864077669
+    "volume_m3": 12068.34426480381,
+    "loaded_t": 688.3425988073284,
+    "fill": 0.9708737864077668
    },
    {
     "id": "O2",
     "species": "helium-3",
     "x": [
      109.25,
-     190.28448571868233
+     204.3375587850851
     ],
     "R": 27.75,
     "az": 70.9,
     "a": 6.45,
-    "volume_m3": 10231.634198225951,
-    "loaded_t": 583.5820987136283,
-    "fill": 0.9708737864077669
+    "volume_m3": 12068.34426480381,
+    "loaded_t": 688.3425988073284,
+    "fill": 0.9708737864077668
    },
    {
     "id": "O3",
     "species": "hydrogen",
     "x": [
      109.25,
-     190.28448571868233
+     204.3375587850851
     ],
     "R": 27.75,
     "az": 101.2,
     "a": 6.45,
-    "volume_m3": 10231.634198225951,
-    "loaded_t": 701.3459613328138,
-    "fill": 0.9681753873416852
+    "volume_m3": 12068.34426480381,
+    "loaded_t": 827.4192659662899,
+    "fill": 0.9683774791059974
    },
    {
     "id": "O4",
     "species": "helium-3",
     "x": [
      109.25,
-     190.28448571868233
+     204.3375587850851
     ],
     "R": 27.75,
     "az": 131.5,
     "a": 6.45,
-    "volume_m3": 10231.634198225951,
-    "loaded_t": 583.5820987136283,
-    "fill": 0.9708737864077669
+    "volume_m3": 12068.34426480381,
+    "loaded_t": 688.3425988073284,
+    "fill": 0.9708737864077668
    },
    {
     "id": "O5",
     "species": "helium-3",
     "x": [
      109.25,
-     190.28448571868233
+     204.3375587850851
     ],
     "R": 27.75,
     "az": 174.1,
     "a": 6.45,
-    "volume_m3": 10231.634198225951,
-    "loaded_t": 583.5820987136283,
-    "fill": 0.9708737864077669
+    "volume_m3": 12068.34426480381,
+    "loaded_t": 688.3425988073284,
+    "fill": 0.9708737864077668
    },
    {
     "id": "O6",
     "species": "hydrogen",
     "x": [
      109.25,
-     190.28448571868233
+     204.3375587850851
     ],
     "R": 27.75,
     "az": 227.65,
     "a": 6.45,
-    "volume_m3": 10231.634198225951,
-    "loaded_t": 701.3459613328138,
-    "fill": 0.9681753873416852
+    "volume_m3": 12068.34426480381,
+    "loaded_t": 827.4192659662899,
+    "fill": 0.9683774791059974
    },
    {
     "id": "O7",
     "species": "helium-3",
     "x": [
      109.25,
-     190.28448571868233
+     204.3375587850851
     ],
     "R": 27.75,
     "az": 257.95,
     "a": 6.45,
-    "volume_m3": 10231.634198225951,
-    "loaded_t": 583.5820987136283,
-    "fill": 0.9708737864077669
+    "volume_m3": 12068.34426480381,
+    "loaded_t": 688.3425988073284,
+    "fill": 0.9708737864077668
    },
    {
     "id": "O8",
     "species": "helium-3",
     "x": [
      109.25,
-     190.28448571868233
+     204.3375587850851
     ],
     "R": 27.75,
     "az": 294.1,
     "a": 6.45,
-    "volume_m3": 10231.634198225951,
-    "loaded_t": 583.5820987136283,
-    "fill": 0.9708737864077669
+    "volume_m3": 12068.34426480381,
+    "loaded_t": 688.3425988073284,
+    "fill": 0.9708737864077668
    },
    {
     "id": "O9",
     "species": "hydrogen",
     "x": [
      109.25,
-     190.28448571868233
+     204.3375587850851
     ],
     "R": 27.75,
     "az": 335.9,
     "a": 6.45,
-    "volume_m3": 10231.634198225951,
-    "loaded_t": 701.3459613328138,
-    "fill": 0.9681753873416852
+    "volume_m3": 12068.34426480381,
+    "loaded_t": 827.4192659662899,
+    "fill": 0.9683774791059974
    },
    {
     "id": "I1",
     "species": "deuterium",
     "x": [
      109.25,
-     190.28448571868233
+     204.3375587850851
     ],
     "R": 13.5,
     "az": 93.72,
     "a": 5.45,
-    "volume_m3": 7336.076797326344,
-    "loaded_t": 1169.099151266722,
-    "fill": 0.909606121291342
+    "volume_m3": 8647.41339374552,
+    "loaded_t": 1378.9675005800248,
+    "fill": 0.9101934542565492
    },
    {
     "id": "I2",
     "species": "hydrogen",
     "x": [
      109.25,
-     190.28448571868233
+     204.3375587850851
     ],
     "R": 13.5,
     "az": 150.3,
     "a": 5.45,
-    "volume_m3": 7336.076797326344,
-    "loaded_t": 502.86471683324066,
-    "fill": 0.9681753873416851
+    "volume_m3": 8647.41339374552,
+    "loaded_t": 592.876395118009,
+    "fill": 0.9683774791059973
    },
    {
     "id": "I3",
     "species": "deuterium",
     "x": [
      109.25,
-     190.28448571868233
+     204.3375587850851
     ],
     "R": 13.5,
     "az": 273.72,
     "a": 5.45,
-    "volume_m3": 7336.076797326344,
-    "loaded_t": 1169.099151266722,
-    "fill": 0.909606121291342
+    "volume_m3": 8647.41339374552,
+    "loaded_t": 1378.9675005800248,
+    "fill": 0.9101934542565492
    },
    {
     "id": "I4",
     "species": "hydrogen",
     "x": [
      109.25,
-     190.28448571868233
+     204.3375587850851
     ],
     "R": 13.5,
     "az": 356.24,
     "a": 5.45,
-    "volume_m3": 7336.076797326344,
-    "loaded_t": 502.86471683324066,
-    "fill": 0.9681753873416851
+    "volume_m3": 8647.41339374552,
+    "loaded_t": 592.876395118009,
+    "fill": 0.9683774791059973
    }
   ],
   "supports": {
    "aft": "each vessel on its aft skirt at the thrust deck (axial burn load, anchor)",
-   "forward": "forward guide ring on the forward hoop (radial only, axial slide for contraction: 120 mm on the historical length, 340 mm on the stretched barrel)",
+   "forward": "forward guide ring on the forward hoop (radial only, axial slide for contraction: 120 mm on the historical length, 399 mm on the stretched barrel)",
    "keel": "keel rails lengthen with the barrel",
-   "burn_axial_kN_total": 64606.23776303455
+   "burn_axial_kN_total": 76203.88921969656
   }
  },
  "equipment": [
@@ -923,287 +972,287 @@
    "id": "FARM-O1",
    "name": "Propellant vessel O1 (helium-3)",
    "owner": "ISSA (vessel, contents) / PSA (deck, hoop, keel)",
-   "mass_t": 583.5820987136283,
+   "mass_t": 688.3425988073284,
    "cg": [
-    149.76724285934117,
+    156.79377939254255,
     27.58768925023175,
     2.9969821208421337
    ],
    "envelope": {
     "x": [
      109.25,
-     190.28448571868236
+     204.3375587850851
     ],
     "R": 27.75,
     "a": 6.45
    },
    "register": "",
    "maturity": "M2",
-   "shifted_with_farm_m": 26.984475534746526
+   "shifted_with_farm_m": 41.03754860114928
   },
   {
    "id": "FARM-O2",
    "name": "Propellant vessel O2 (helium-3)",
    "owner": "ISSA (vessel, contents) / PSA (deck, hoop, keel)",
-   "mass_t": 583.5820987136283,
+   "mass_t": 688.3425988073284,
    "cg": [
-    149.76724285934117,
+    156.79377939254255,
     9.080296696670132,
     26.22233231237148
    ],
    "envelope": {
     "x": [
      109.25,
-     190.28448571868236
+     204.3375587850851
     ],
     "R": 27.75,
     "a": 6.45
    },
    "register": "",
    "maturity": "M2",
-   "shifted_with_farm_m": 26.984475534746526
+   "shifted_with_farm_m": 41.03754860114928
   },
   {
    "id": "FARM-O3",
    "name": "Propellant vessel O3 (hydrogen)",
    "owner": "ISSA (vessel, contents) / PSA (deck, hoop, keel)",
-   "mass_t": 701.3459613328138,
+   "mass_t": 827.4192659662899,
    "cg": [
-    149.76724285934117,
+    156.79377939254255,
     -5.390003246354222,
     27.221505560940066
    ],
    "envelope": {
     "x": [
      109.25,
-     190.28448571868236
+     204.3375587850851
     ],
     "R": 27.75,
     "a": 6.45
    },
    "register": "",
    "maturity": "M2",
-   "shifted_with_farm_m": 26.984475534746526
+   "shifted_with_farm_m": 41.03754860114928
   },
   {
    "id": "FARM-O4",
    "name": "Propellant vessel O4 (helium-3)",
    "owner": "ISSA (vessel, contents) / PSA (deck, hoop, keel)",
-   "mass_t": 583.5820987136283,
+   "mass_t": 688.3425988073284,
    "cg": [
-    149.76724285934117,
+    156.79377939254255,
     -18.387706337986717,
     20.783521251894808
    ],
    "envelope": {
     "x": [
      109.25,
-     190.28448571868236
+     204.3375587850851
     ],
     "R": 27.75,
     "a": 6.45
    },
    "register": "",
    "maturity": "M2",
-   "shifted_with_farm_m": 26.984475534746526
+   "shifted_with_farm_m": 41.03754860114928
   },
   {
    "id": "FARM-O5",
    "name": "Propellant vessel O5 (helium-3)",
    "owner": "ISSA (vessel, contents) / PSA (deck, hoop, keel)",
-   "mass_t": 583.5820987136283,
+   "mass_t": 688.3425988073284,
    "cg": [
-    149.76724285934117,
+    156.79377939254255,
     -27.603003175001586,
     2.852492895846097
    ],
    "envelope": {
     "x": [
      109.25,
-     190.28448571868236
+     204.3375587850851
     ],
     "R": 27.75,
     "a": 6.45
    },
    "register": "",
    "maturity": "M2",
-   "shifted_with_farm_m": 26.984475534746526
+   "shifted_with_farm_m": 41.03754860114928
   },
   {
    "id": "FARM-O6",
    "name": "Propellant vessel O6 (hydrogen)",
    "owner": "ISSA (vessel, contents) / PSA (deck, hoop, keel)",
-   "mass_t": 701.3459613328138,
+   "mass_t": 827.4192659662899,
    "cg": [
-    149.76724285934117,
+    156.79377939254255,
     -18.69400137081989,
     -20.50845710305346
    ],
    "envelope": {
     "x": [
      109.25,
-     190.28448571868236
+     204.3375587850851
     ],
     "R": 27.75,
     "a": 6.45
    },
    "register": "",
    "maturity": "M2",
-   "shifted_with_farm_m": 26.984475534746526
+   "shifted_with_farm_m": 41.03754860114928
   },
   {
    "id": "FARM-O7",
    "name": "Propellant vessel O7 (helium-3)",
    "owner": "ISSA (vessel, contents) / PSA (deck, hoop, keel)",
-   "mass_t": 583.5820987136283,
+   "mass_t": 688.3425988073284,
    "cg": [
-    149.76724285934117,
+    156.79377939254255,
     -5.793234476286982,
     -27.13855070380067
    ],
    "envelope": {
     "x": [
      109.25,
-     190.28448571868236
+     204.3375587850851
     ],
     "R": 27.75,
     "a": 6.45
    },
    "register": "",
    "maturity": "M2",
-   "shifted_with_farm_m": 26.984475534746526
+   "shifted_with_farm_m": 41.03754860114928
   },
   {
    "id": "FARM-O8",
    "name": "Propellant vessel O8 (helium-3)",
    "owner": "ISSA (vessel, contents) / PSA (deck, hoop, keel)",
-   "mass_t": 583.5820987136283,
+   "mass_t": 688.3425988073284,
    "cg": [
-    149.76724285934117,
+    156.79377939254255,
     11.331170275583437,
     -25.331148418216934
    ],
    "envelope": {
     "x": [
      109.25,
-     190.28448571868236
+     204.3375587850851
     ],
     "R": 27.75,
     "a": 6.45
    },
    "register": "",
    "maturity": "M2",
-   "shifted_with_farm_m": 26.984475534746526
+   "shifted_with_farm_m": 41.03754860114928
   },
   {
    "id": "FARM-O9",
    "name": "Propellant vessel O9 (hydrogen)",
    "owner": "ISSA (vessel, contents) / PSA (deck, hoop, keel)",
-   "mass_t": 701.3459613328138,
+   "mass_t": 827.4192659662899,
    "cg": [
-    149.76724285934117,
+    156.79377939254255,
     25.33114841821693,
     -11.33117027558345
    ],
    "envelope": {
     "x": [
      109.25,
-     190.28448571868236
+     204.3375587850851
     ],
     "R": 27.75,
     "a": 6.45
    },
    "register": "",
    "maturity": "M2",
-   "shifted_with_farm_m": 26.984475534746526
+   "shifted_with_farm_m": 41.03754860114928
   },
   {
    "id": "FARM-I1",
    "name": "Propellant vessel I1 (deuterium)",
    "owner": "ISSA (vessel, contents) / PSA (deck, hoop, keel)",
-   "mass_t": 1169.099151266722,
+   "mass_t": 1378.9675005800248,
    "cg": [
-    149.76724285934117,
+    156.79377939254255,
     -0.8758886748066362,
     13.47155592458961
    ],
    "envelope": {
     "x": [
      109.25,
-     190.28448571868236
+     204.3375587850851
     ],
     "R": 13.5,
     "a": 5.45
    },
    "register": "",
    "maturity": "M2",
-   "shifted_with_farm_m": 26.984475534746526
+   "shifted_with_farm_m": 41.03754860114928
   },
   {
    "id": "FARM-I2",
    "name": "Propellant vessel I2 (hydrogen)",
    "owner": "ISSA (vessel, contents) / PSA (deck, hoop, keel)",
-   "mass_t": 502.86471683324066,
+   "mass_t": 592.876395118009,
    "cg": [
-    149.76724285934117,
+    156.79377939254255,
     -11.726525444915582,
     6.6886920238375
    ],
    "envelope": {
     "x": [
      109.25,
-     190.28448571868236
+     204.3375587850851
     ],
     "R": 13.5,
     "a": 5.45
    },
    "register": "",
    "maturity": "M2",
-   "shifted_with_farm_m": 26.984475534746526
+   "shifted_with_farm_m": 41.03754860114928
   },
   {
    "id": "FARM-I3",
    "name": "Propellant vessel I3 (deuterium)",
    "owner": "ISSA (vessel, contents) / PSA (deck, hoop, keel)",
-   "mass_t": 1169.099151266722,
+   "mass_t": 1378.9675005800248,
    "cg": [
-    149.76724285934117,
+    156.79377939254255,
     0.8758886748066406,
     -13.47155592458961
    ],
    "envelope": {
     "x": [
      109.25,
-     190.28448571868236
+     204.3375587850851
     ],
     "R": 13.5,
     "a": 5.45
    },
    "register": "",
    "maturity": "M2",
-   "shifted_with_farm_m": 26.984475534746526
+   "shifted_with_farm_m": 41.03754860114928
   },
   {
    "id": "FARM-I4",
    "name": "Propellant vessel I4 (hydrogen)",
    "owner": "ISSA (vessel, contents) / PSA (deck, hoop, keel)",
-   "mass_t": 502.86471683324066,
+   "mass_t": 592.876395118009,
    "cg": [
-    149.76724285934117,
+    156.79377939254255,
     13.47094115605268,
     -0.8852933808439356
    ],
    "envelope": {
     "x": [
      109.25,
-     190.28448571868236
+     204.3375587850851
     ],
     "R": 13.5,
     "a": 5.45
    },
    "register": "",
    "maturity": "M2",
-   "shifted_with_farm_m": 26.984475534746526
+   "shifted_with_farm_m": 41.03754860114928
   },
   {
    "id": "BROW-TRANSLATION",
@@ -1211,24 +1260,24 @@
    "owner": "PSA (structure) / ISSA (interfaces)",
    "mass_t": null,
    "cg": [
-    195.68448571868237,
+    209.73755878508513,
     0.0,
     0.0
    ],
    "envelope": {
     "x": [
-     194.18448571868237,
-     197.18448571868237
+     208.23755878508513,
+     211.23755878508513
     ],
     "r": [
      0.0,
      45.0
     ],
-    "translation_m": 52.43448571868235
+    "translation_m": 66.48755878508511
    },
    "register": "",
    "maturity": "M1",
-   "shifted_with_farm_m": 26.984475534746526
+   "shifted_with_farm_m": 41.03754860114928
   },
   {
    "id": "MRU-RAIL",
@@ -1349,7 +1398,7 @@
    "owner": "ISSA",
    "mass_t": 1.0381213314650906,
    "cg": [
-    191.28448571868236,
+    205.3375587850851,
     27.58768925023175,
     2.9969821208421337
    ],
@@ -1362,7 +1411,7 @@
    },
    "register": "",
    "maturity": "M2",
-   "shifted_with_farm_m": 26.984475534746526
+   "shifted_with_farm_m": 41.03754860114928
   },
   {
    "id": "CRYO-O2",
@@ -1370,7 +1419,7 @@
    "owner": "ISSA",
    "mass_t": 1.0381213314650906,
    "cg": [
-    191.28448571868236,
+    205.3375587850851,
     9.080296696670132,
     26.22233231237148
    ],
@@ -1383,7 +1432,7 @@
    },
    "register": "",
    "maturity": "M2",
-   "shifted_with_farm_m": 26.984475534746526
+   "shifted_with_farm_m": 41.03754860114928
   },
   {
    "id": "CRYO-O3",
@@ -1391,7 +1440,7 @@
    "owner": "ISSA",
    "mass_t": 1.0381213314650906,
    "cg": [
-    191.28448571868236,
+    205.3375587850851,
     -5.390003246354222,
     27.221505560940066
    ],
@@ -1404,7 +1453,7 @@
    },
    "register": "",
    "maturity": "M2",
-   "shifted_with_farm_m": 26.984475534746526
+   "shifted_with_farm_m": 41.03754860114928
   },
   {
    "id": "CRYO-O4",
@@ -1412,7 +1461,7 @@
    "owner": "ISSA",
    "mass_t": 1.0381213314650906,
    "cg": [
-    191.28448571868236,
+    205.3375587850851,
     -18.387706337986717,
     20.783521251894808
    ],
@@ -1425,7 +1474,7 @@
    },
    "register": "",
    "maturity": "M2",
-   "shifted_with_farm_m": 26.984475534746526
+   "shifted_with_farm_m": 41.03754860114928
   },
   {
    "id": "CRYO-O5",
@@ -1433,7 +1482,7 @@
    "owner": "ISSA",
    "mass_t": 1.0381213314650906,
    "cg": [
-    191.28448571868236,
+    205.3375587850851,
     -27.603003175001586,
     2.852492895846097
    ],
@@ -1446,7 +1495,7 @@
    },
    "register": "",
    "maturity": "M2",
-   "shifted_with_farm_m": 26.984475534746526
+   "shifted_with_farm_m": 41.03754860114928
   },
   {
    "id": "CRYO-O6",
@@ -1454,7 +1503,7 @@
    "owner": "ISSA",
    "mass_t": 1.0381213314650906,
    "cg": [
-    191.28448571868236,
+    205.3375587850851,
     -18.69400137081989,
     -20.50845710305346
    ],
@@ -1467,7 +1516,7 @@
    },
    "register": "",
    "maturity": "M2",
-   "shifted_with_farm_m": 26.984475534746526
+   "shifted_with_farm_m": 41.03754860114928
   },
   {
    "id": "CRYO-O7",
@@ -1475,7 +1524,7 @@
    "owner": "ISSA",
    "mass_t": 1.0381213314650906,
    "cg": [
-    191.28448571868236,
+    205.3375587850851,
     -5.793234476286982,
     -27.13855070380067
    ],
@@ -1488,7 +1537,7 @@
    },
    "register": "",
    "maturity": "M2",
-   "shifted_with_farm_m": 26.984475534746526
+   "shifted_with_farm_m": 41.03754860114928
   },
   {
    "id": "CRYO-O8",
@@ -1496,7 +1545,7 @@
    "owner": "ISSA",
    "mass_t": 1.0381213314650906,
    "cg": [
-    191.28448571868236,
+    205.3375587850851,
     11.331170275583437,
     -25.331148418216934
    ],
@@ -1509,7 +1558,7 @@
    },
    "register": "",
    "maturity": "M2",
-   "shifted_with_farm_m": 26.984475534746526
+   "shifted_with_farm_m": 41.03754860114928
   },
   {
    "id": "CRYO-O9",
@@ -1517,7 +1566,7 @@
    "owner": "ISSA",
    "mass_t": 1.0381213314650906,
    "cg": [
-    191.28448571868236,
+    205.3375587850851,
     25.33114841821693,
     -11.33117027558345
    ],
@@ -1530,7 +1579,7 @@
    },
    "register": "",
    "maturity": "M2",
-   "shifted_with_farm_m": 26.984475534746526
+   "shifted_with_farm_m": 41.03754860114928
   },
   {
    "id": "CRYO-I1",
@@ -1538,7 +1587,7 @@
    "owner": "ISSA",
    "mass_t": 1.0381213314650906,
    "cg": [
-    191.28448571868236,
+    205.3375587850851,
     -0.8758886748066362,
     13.47155592458961
    ],
@@ -1551,7 +1600,7 @@
    },
    "register": "",
    "maturity": "M2",
-   "shifted_with_farm_m": 26.984475534746526
+   "shifted_with_farm_m": 41.03754860114928
   },
   {
    "id": "CRYO-I2",
@@ -1559,7 +1608,7 @@
    "owner": "ISSA",
    "mass_t": 1.0381213314650906,
    "cg": [
-    191.28448571868236,
+    205.3375587850851,
     -11.726525444915582,
     6.6886920238375
    ],
@@ -1572,7 +1621,7 @@
    },
    "register": "",
    "maturity": "M2",
-   "shifted_with_farm_m": 26.984475534746526
+   "shifted_with_farm_m": 41.03754860114928
   },
   {
    "id": "CRYO-I3",
@@ -1580,7 +1629,7 @@
    "owner": "ISSA",
    "mass_t": 1.0381213314650906,
    "cg": [
-    191.28448571868236,
+    205.3375587850851,
     0.8758886748066406,
     -13.47155592458961
    ],
@@ -1593,7 +1642,7 @@
    },
    "register": "",
    "maturity": "M2",
-   "shifted_with_farm_m": 26.984475534746526
+   "shifted_with_farm_m": 41.03754860114928
   },
   {
    "id": "CRYO-I4",
@@ -1601,7 +1650,7 @@
    "owner": "ISSA",
    "mass_t": 1.0381213314650906,
    "cg": [
-    191.28448571868236,
+    205.3375587850851,
     13.47094115605268,
     -0.8852933808439356
    ],
@@ -1614,7 +1663,7 @@
    },
    "register": "",
    "maturity": "M2",
-   "shifted_with_farm_m": 26.984475534746526
+   "shifted_with_farm_m": 41.03754860114928
   },
   {
    "id": "EXT-TA",
@@ -4210,54 +4259,57 @@
   }
  },
  "ledger": {
-  "departure_t": 13886.348883525703,
-  "ledger_total_t": 13886.382754777671,
-  "dry_t": 4936.890671045565,
+  "departure_t": 16379.136809574,
+  "ledger_total_t": 16379.170680825968,
+  "dry_t": 5823.135627435093,
   "dry_definition": "departure minus all loaded propellant (usable + residual/reserve); includes structure, tankage, machinery, habitats, payload",
-  "end_of_mission_t": 5112.349429024029,
+  "end_of_mission_t": 6030.085475936264,
   "payload_t": 0.16,
   "payload_note": "the ledger payload category is the ECLSS CO2 reserve only; crew, habitats and science are ship systems (HISTORICAL rows)",
-  "structure_installed_t": 1384.807386557311,
-  "structure_fe_t": 1337.5790651093907,
+  "structure_installed_t": 1811.5155498334077,
+  "structure_fe_t": 1764.2872283854874,
   "structure_items": {
-   "FE members (bypass HM, by family)": 1242.4225238345275,
-   "explicit joints and fittings (Ti-6Al-4V)": 95.15654127486314,
+   "FE members (P4_WSI11i2_robust_byp: R1 robust + per-event bypass, by family)": 1664.5339257347362,
+   "generic joints and fittings (Ti-6Al-4V)": 99.7533026507512,
    "protective casing (secondary)": 22.446051191368355,
    "rotating ring structure (2 rings)": 24.782270256551865
   },
-  "propellant_usable_t": 8773.999454501674,
-  "propellant_loaded_t": 8949.458212480138,
-  "residual_reserve_t": 175.47957279373077,
+  "propellant_usable_t": 10349.051333637737,
+  "propellant_loaded_t": 10556.001182138907,
+  "residual_reserve_t": 206.94984850116998,
   "loaded_by_species_t": {
-   "helium-3": 3501.49259228177,
-   "deuterium": 2338.198302533444,
-   "hydrogen": 3109.767317664923
+   "helium-3": 4130.05559284397,
+   "deuterium": 2757.9350011600495,
+   "hydrogen": 3668.0105881348877
   },
-  "tankage_t": 1226.0999181752509,
+  "tankage_t": 1462.3577000456603,
   "by_category_t": {
    "HISTORICAL": 1190.2338712519677,
    "NEW": 1107.2040131040137,
    "HISTORICAL (moved)": 2.0,
-   "REPLACEMENT": 13.205538393722204,
-   "STRUCTURE (provisional)": 1384.8073865573108,
-   "TANKAGE": 1226.0999181752509,
+   "REPLACEMENT": 16.142012724623104,
+   "STRUCTURE (provisional)": 1811.5155498334075,
+   "TANKAGE": 1464.1647000456603,
    "PAYLOAD": 0.16,
-   "CARRIED": 175.47957279373077,
-   "PROPELLANT": 8773.999454501674,
-   "NEW (WSI)": 13.193000000000001
+   "CARRIED": 206.98041533605647,
+   "PROPELLANT": 10349.051333637737,
+   "NEW (WSI)": 17.48328,
+   "STRUCTURE": 175.45984769385547,
+   "SERVICES": 3.952,
+   "THERMAL": 34.82365719864707
   },
   "duplicates": [],
-  "check": "ledger total 13,886.4 t vs coupled departure 13,886.3 t",
-  "wsi_rows_t": 13.193,
+  "check": "ledger total 16,379.2 t vs coupled departure 16,379.1 t",
+  "wsi_rows_t": 233.52578489250251,
   "dimensions": {
-   "ship_length_m": 341.93448571868237,
+   "ship_length_m": 355.9875587850851,
    "farm_x": [
     109.25,
-    190.28448571868233
+    204.3375587850851
    ],
    "brow_x": [
-    194.18448571868237,
-    197.18448571868237
+    208.23755878508513,
+    211.23755878508513
    ],
    "body_radius_m": 6.5,
    "ring_radius_m": 30.0,
@@ -4265,79 +4317,59 @@
   },
   "mass_properties": {
    "left 1.0": {
-    "mass_t": 13790.913991909421,
+    "mass_t": 14575.553958205111,
     "cg_m": [
-     111.94531869349446,
-     -0.048267453894053444,
-     -0.014212660198976747
-    ],
-    "inertia_kg_m2": [
-     6659407233.182144,
-     92711309973.98645,
-     91917049575.20929
-    ],
-    "products_kg_m2": [
-     15003230.01427865,
-     -8023694.89363688,
-     317001025.1876012
+     125.77222430631822,
+     -0.0467399316360331,
+     -0.003259637840979227
     ]
    },
    "left 0.0": {
-    "mass_t": 5016.935352223014,
+    "mass_t": 4261.354537470019,
     "cg_m": [
-     47.66623489866027,
-     -0.04340501238514132,
-     -0.020400600621772198
-    ],
-    "inertia_kg_m2": [
-     1666976500.6628036,
-     52935864761.158646,
-     52840793710.05114
-    ],
-    "products_kg_m2": [
-     12050529.157646518,
-     -4919295.922247779,
-     56330437.771725886
+     54.176783292906705,
+     -0.03625998749988214,
+     0.015204698655475999
     ]
    }
   },
-  "mass_properties_note": "FE assembled mass (structure + attached bodies) about its own CG; the FE body set lumps the ledger, so totals differ from the ledger by the unattached rows",
+  "mass_properties_note": "PSA FE assembled mass (bodies attached to the members, structure excluded) and its CG, WSI frame, from the P4_WSI11i2_robust_byp handoff verification; inertia in the PSA package",
   "acceleration_g": {
-   "departure": 0.15986923695297342,
-   "end": 0.43424261797688524
+   "departure": 0.13553827810842783,
+   "end": 0.36815398536740296
   },
   "burns": [
    {
     "burn": 1,
-    "m_start_t": 13886.348883525703,
-    "m_end_t": 10816.734920149922,
-    "a_start_g": 0.15986923695297342,
-    "a_end_g": 0.20523753391945548,
-    "days": 31.334596673106812
+    "m_start_t": 16379.136809574,
+    "m_end_t": 12758.485515240018,
+    "a_start_g": 0.13553827810842783,
+    "a_end_g": 0.1740018435119307,
+    "days": 36.95958167884735
    },
    {
     "burn": 2,
-    "m_start_t": 10816.734920149922,
-    "m_end_t": 8425.667201232262,
-    "a_start_g": 0.20523753391945548,
-    "a_end_g": 0.2634806178610225,
-    "days": 24.408001619843546
+    "m_start_t": 12758.485515240018,
+    "m_end_t": 9938.188717456778,
+    "a_start_g": 0.1740018435119307,
+    "a_end_g": 0.22338074504185257,
+    "days": 28.789568887615168
    },
    {
     "burn": 3,
-    "m_start_t": 8425.667201232262,
-    "m_end_t": 6563.151293804391,
-    "a_start_g": 0.2634806178610225,
-    "a_end_g": 0.3382521445403379,
-    "days": 19.012548630810794
+    "m_start_t": 9938.188717456778,
+    "m_end_t": 7741.325948585924,
+    "a_start_g": 0.22338074504185257,
+    "a_end_g": 0.2867725780849657,
+    "days": 22.425558923712057
    },
    {
     "burn": 4,
-    "m_start_t": 6563.151293804391,
-    "m_end_t": 5112.34942902403,
-    "a_start_g": 0.3382521445403379,
-    "a_end_g": 0.4342426179768851,
-    "days": 14.809774723427862
+    "m_start_t": 7741.325948585924,
+    "m_end_t": 6030.085475936264,
+    "a_start_g": 0.2867725780849657,
+    "a_end_g": 0.36815398536740296,
+    "days": 17.46833010956353
    }
   ],
   "rows": [
@@ -4547,7 +4579,7 @@
    },
    {
     "item": "cryocooler stations (final T-A, increment over the existing coolers)",
-    "t": 13.205538393722204,
+    "t": 16.142012724623104,
     "owner": "ISSA cryo",
     "cat": "REPLACEMENT"
    },
@@ -4601,13 +4633,13 @@
    },
    {
     "item": "PSA: FE members (bypass HM, by family)",
-    "t": 1242.4225238345275,
+    "t": 1664.5339257347362,
     "owner": "PSA",
     "cat": "STRUCTURE (provisional)"
    },
    {
     "item": "PSA: explicit joints and fittings (Ti-6Al-4V)",
-    "t": 95.15654127486314,
+    "t": 99.7533026507512,
     "owner": "PSA",
     "cat": "STRUCTURE (provisional)"
    },
@@ -4625,7 +4657,7 @@
    },
    {
     "item": "tankage (all vessels: shells, insulation, supports; re-solved for this propellant)",
-    "t": 1226.0999181752509,
+    "t": 1462.3577000456603,
     "owner": "tankage",
     "cat": "TANKAGE"
    },
@@ -4637,13 +4669,13 @@
    },
    {
     "item": "propellant residual + boil-off reserve (carried)",
-    "t": 175.47957279373077,
+    "t": 206.98041533605647,
     "owner": "propellant",
     "cat": "CARRIED"
    },
    {
     "item": "mission propellant",
-    "t": 8773.999454501674,
+    "t": 10349.051333637737,
     "owner": "propellant",
     "cat": "PROPELLANT"
    },
@@ -4670,6 +4702,149 @@
     "t": 7.16,
     "owner": "ISSA thermal",
     "cat": "NEW (WSI)"
+   },
+   {
+    "item": "PSA R3 explicit fittings over the generic joints",
+    "t": 110.0,
+    "owner": "PSA",
+    "cat": "STRUCTURE",
+    "place": [
+     [
+      -87.25,
+      109.25
+     ],
+     5.0
+    ]
+   },
+   {
+    "item": "Hardening members SH-01..10 (frames, rings, portal cages, CL-09 K-braces; PSA portal resizes +0.1 t)",
+    "t": 27.701847693855445,
+    "owner": "WSI hardening",
+    "cat": "STRUCTURE",
+    "place": [
+     [
+      85.0,
+      110.0
+     ],
+     5.0
+    ]
+   },
+   {
+    "item": "Storm-shelter shear path (SH-03): 24 links at X 83.03 + 6 spokes at X 81.43 (PSA P4_WSI11)",
+    "t": 10.4,
+    "owner": "WSI hardening / PSA",
+    "cat": "STRUCTURE",
+    "place": [
+     [
+      106.4,
+      109.2
+     ],
+     2.0
+    ]
+   },
+   {
+    "item": "Casing penetration sleeves (WSI-P23)",
+    "t": 22.608,
+    "owner": "WSI hardening",
+    "cat": "STRUCTURE",
+    "place": [
+     [
+      -92.0,
+      92.0
+     ],
+     6.25
+    ]
+   },
+   {
+    "item": "Hub services: risers, manifolds, trays, ECLSS bundles (WSI-P25)",
+    "t": 3.952,
+    "owner": "WSI hardening",
+    "cat": "SERVICES",
+    "place": [
+     [
+      85.0,
+      107.0
+     ],
+     1.5
+    ]
+   },
+   {
+    "item": "H6a section S0 on the aft HOT sheet (WSI-P21)",
+    "t": 33.121,
+    "owner": "ISSA thermal / WSI",
+    "cat": "THERMAL",
+    "place": [
+     [
+      -133.25,
+      -111.6
+     ],
+     20.0
+    ]
+   },
+   {
+    "item": "Skirt struts re-sized to r 0.135 m (WSI-P18)",
+    "t": 1.807,
+    "owner": "ISSA tankage / WSI",
+    "cat": "TANKAGE",
+    "place": [
+     [
+      109.25,
+      195.0
+     ],
+     5.0
+    ]
+   },
+   {
+    "item": "WSI-1.1 utility separation SEP-01..08 (hatches, manifold isolation, shelter and ring stores, caches, survival comms)",
+    "t": 4.29028,
+    "owner": "WSI separation",
+    "cat": "NEW (WSI)",
+    "place": [
+     [
+      93.0,
+      112.0
+     ],
+     2.0
+    ]
+   },
+   {
+    "item": "Spine thermal owner: MLI, LOW-loop trace lines, heaters and sensors (WSI-1.1)",
+    "t": 1.7026571986470653,
+    "owner": "WSI thermal",
+    "cat": "THERMAL",
+    "place": [
+     [
+      -87.25,
+      118.5
+     ],
+     0.95
+    ]
+   },
+   {
+    "item": "R9-A crushable tie stops, 144 units (PSA R9, provisional)",
+    "t": 2.5,
+    "owner": "PSA",
+    "cat": "STRUCTURE",
+    "place": [
+     [
+      -87.25,
+      93.6
+     ],
+     3.0
+    ]
+   },
+   {
+    "item": "R9-D S-HUB protective sleeve (provisional, owner R9-OD1)",
+    "t": 2.25,
+    "owner": "WSI / PSA",
+    "cat": "STRUCTURE",
+    "place": [
+     [
+      93.6,
+      109.25
+     ],
+     1.5
+    ]
    }
   ],
   "overlap_checks": [
@@ -4709,55 +4884,97 @@
     "verdict": "replaced: the 150 t line leaves the ledger, PSA total enters"
    }
   ],
-  "rows_total_t": 13886.382754777671,
+  "rows_total_t": 16379.170680825968,
   "hardening_rows": [
    {
-    "item": "PSA R1 robust target + SC-06R pair-loss bypass per event (P4_WSI10_robust_byp4 1553.1 t vs FE 1,337.6 t; replaces the R1-only row)",
-    "t": 215.556,
-    "cat": "STRUCTURE",
-    "source": "PSA Phase IV 4b95640, results/p3_handoff/P4_WSI10_robust_byp4@9c94eaf.json"
+    "item": "dedicated shutdown store (WSI-D7): high-power Li-ion / hybrid capacitor pack, services bus x -92..-80",
+    "t": 2.95,
+    "cat": "NEW (WSI)",
+    "owner": "ISSA electrical"
    },
    {
-    "item": "PSA R3 explicit fittings over the generic joints (single fittings; split fail-safe not triggered by the bypass)",
+    "item": "LOW growth (WSI-D8): 557 m2 planform (1113 m2 faces) one-loop-lost, LOW/WARM boundary aft; allowance 5 kg/m2 planform (panels converted from WARM, WARM loop pressure upgrade)",
+    "t": 2.783,
+    "cat": "NEW (WSI)",
+    "owner": "ISSA thermal"
+   },
+   {
+    "item": "He-3 destratification pumps (WSI-D6), 6 vessels",
+    "t": 0.3,
+    "cat": "NEW (WSI)",
+    "owner": "ISSA cryo"
+   },
+   {
+    "item": "LOW tab split panels (radiator correction): second single-face panel per blade straddling the bypass collar truss",
+    "t": 7.16,
+    "cat": "NEW (WSI)",
+    "owner": "ISSA thermal"
+   },
+   {
+    "item": "PSA R3 explicit fittings over the generic joints",
     "t": 110.0,
     "cat": "STRUCTURE",
-    "source": "PSA Phase IV c089494 / 4b95640"
+    "owner": "PSA"
    },
    {
-    "item": "Hardening members SH-01..09 (frames, rings, portal cages, CL-09 K-brace)",
-    "t": 27.199,
+    "item": "Hardening members SH-01..10 (frames, rings, portal cages, CL-09 K-braces; PSA portal resizes +0.1 t)",
+    "t": 27.702,
     "cat": "STRUCTURE",
-    "source": "structure_hardening.toml; removed lengths not credited"
+    "owner": "WSI hardening"
    },
    {
-    "item": "Storm-shelter end bulkheads, deck-15 shear path (SH-03)",
-    "t": 6.4,
+    "item": "Storm-shelter shear path (SH-03): 24 links at X 83.03 + 6 spokes at X 81.43 (PSA P4_WSI11)",
+    "t": 10.4,
     "cat": "STRUCTURE",
-    "source": "WSI hardening first-order"
+    "owner": "WSI hardening / PSA"
    },
    {
     "item": "Casing penetration sleeves (WSI-P23)",
     "t": 22.608,
     "cat": "STRUCTURE",
-    "source": "casing_penetrations.toml"
+    "owner": "WSI hardening"
    },
    {
     "item": "Hub services: risers, manifolds, trays, ECLSS bundles (WSI-P25)",
     "t": 3.952,
     "cat": "SERVICES",
-    "source": "hub_services.toml, first-order kg/m"
+    "owner": "WSI hardening"
    },
    {
     "item": "H6a section S0 on the aft HOT sheet (WSI-P21)",
     "t": 33.121,
     "cat": "THERMAL",
-    "source": "p21_aft_section.py"
+    "owner": "ISSA thermal / WSI"
    },
    {
     "item": "Skirt struts re-sized to r 0.135 m (WSI-P18)",
     "t": 1.807,
     "cat": "TANKAGE",
-    "source": "p18_p19.py"
+    "owner": "ISSA tankage / WSI"
+   },
+   {
+    "item": "WSI-1.1 utility separation SEP-01..08 (hatches, manifold isolation, shelter and ring stores, caches, survival comms)",
+    "t": 4.29,
+    "cat": "NEW (WSI)",
+    "owner": "WSI separation"
+   },
+   {
+    "item": "Spine thermal owner: MLI, LOW-loop trace lines, heaters and sensors (WSI-1.1)",
+    "t": 1.703,
+    "cat": "THERMAL",
+    "owner": "WSI thermal"
+   },
+   {
+    "item": "R9-A crushable tie stops, 144 units (PSA R9, provisional)",
+    "t": 2.5,
+    "cat": "STRUCTURE",
+    "owner": "PSA"
+   },
+   {
+    "item": "R9-D S-HUB protective sleeve (provisional, owner R9-OD1)",
+    "t": 2.25,
+    "cat": "STRUCTURE",
+    "owner": "WSI / PSA"
    }
   ],
   "hardening_mass": {
@@ -4814,28 +5031,62 @@
     "rows_total_t": 13886.382754777671,
     "ledger_total_t": 13886.382754777671
    },
-   "departure_t": 15425.02566679506,
-   "dry_t": 5503.364510956924,
-   "propellant_loaded_t": 9921.661155838136,
-   "end_of_mission_t": 5678.823268935388,
+   "departure_t": 16379.136809574,
+   "dry_t": 5823.135627435093,
+   "propellant_loaded_t": 10556.001182138907,
+   "end_of_mission_t": 6030.085475936264,
    "acceleration_g": {
-    "departure": 0.14411524442887777,
-    "end": 0.3914510522720717
+    "departure": 0.13553827810842783,
+    "end": 0.36815398536740296
    },
    "thrust_N": 21800000.0,
-   "status": "CALCULATED, NOT ADOPTED: first-order coupled consequence of the hardening rows; the flown ledger stays the owner-accepted 13,886 t reference until the WSI-1.1 convergence (vessel volume, PSA re-closure)",
+   "status": "ADOPTED in WSI-1.1 (owner brief 2026-12-03 20:58Z): the rows are flown ledger rows; the T-A vessels are stretched for the propellant and PSA re-closed the structure at the converged load",
    "dry_reconciliation": {
     "direct_t": 420.64339840766036,
     "induced_tankage_t": 145.83044150369955,
     "dry_change_t": 566.4738399113594,
     "note": "dry change = direct rows + tankage re-solved for the extra propellant (the T-A vessels grow); propellant and residual reserve are not dry"
    },
-   "adopted": false,
+   "adopted": true,
    "consequences": [
-    "propellant +972 t and tankage +146 t: the T-A vessels lack the volume (hydrogen and deuterium short); WSI-1.1 stretches them",
-    "departure +1539 t (+11.1 %): PSA re-closes the structure at the higher 1.5 g design load (lambda, f1, margins)",
-    "first burn 34.8 days at 21.8 MN (was 31.3)"
-   ]
+    "departure 13,886.3 -> 16,379.1 t (+18.0 %)",
+    "ship 341.93 -> 355.99 m (T-A vessels stretched forward, farm +66.49 m)",
+    "first burn 37.0 days at 21.8 MN, 0.136-0.368 g"
+   ],
+   "convergence": {
+    "rows": [
+     {
+      "point": "byp4",
+      "structure_closure": "P4_WSI10_robust_byp4",
+      "structure_line_t": 1600.3636569341418,
+      "departure_t": 15548.306032840013,
+      "ship_length_m": 351.3037565693997
+     },
+     {
+      "point": "it1",
+      "structure_closure": "P4_WSI11_robust_byp",
+      "structure_line_t": 1750.5527921713726,
+      "departure_t": 16144.271880748924,
+      "ship_length_m": 354.66350952641164
+     },
+     {
+      "point": "it2",
+      "structure_closure": "P4_WSI11i1_robust_byp",
+      "structure_line_t": 1797.2106392609915,
+      "departure_t": 16324.025756001502,
+      "ship_length_m": 355.6768706376788
+     },
+     {
+      "point": "it3",
+      "structure_closure": "P4_WSI11i2_robust_byp",
+      "structure_line_t": 1811.5155498334077,
+      "departure_t": 16379.136809574,
+      "ship_length_m": 355.9875587850851
+     }
+    ],
+    "rule": "iterate WSI point <-> PSA robust closure until the departure step is under 0.5 %",
+    "last_step_pct": 0.33760699962286367
+   }
   },
   "electrical_hardening": {
    "load_change_W": 0.0,
@@ -4843,16 +5094,17 @@
   }
  },
  "thermal_ledger": {
-  "cryo_input_W": 1275963.4522735355,
-  "cryo_reject_W": 1286330.722695819,
+  "cryo_input_W": 1471374.6979142847,
+  "cryo_reject_W": 1483329.6950253719,
   "low": {
    "capacity_W": 1845210.6390702296,
-   "one_loop_W": 1585974.1390327585,
-   "nominal_margin_W": 259236.50003747107,
-   "one_loop_margin_W": 0.0,
-   "recovery_load_W": 1907467.6737909482,
-   "recovery_both_loops_margin_W": -62257.03472071863,
-   "recovery_rule": "both loops: the 125 % re-cool fits only partly; one loop lost: coolers capped at 100 % (no surge), re-cool at the operating rate"
+   "one_loop_W": 1782973.1113623113,
+   "nominal_margin_W": 62237.527707918314,
+   "one_loop_margin_W": -196998.97232955275,
+   "recovery_load_W": 2153702.736684541,
+   "recovery_both_loops_margin_W": -308492.0976143117,
+   "recovery_rule": "both loops: the 125 % re-cool fits only partly; one loop lost: coolers capped at 100 % (no surge), re-cool at the operating rate",
+   "wsi11_note": "WSI-1.1: the longer farm raises the cryocooler input to 1.471 MW (+197 kW rejected into LOW); the LOW area is unchanged, so the one-loop-lost case is 197 kW short. Owner decision WSI-1.1-T1 (results/wsi11/low_growth.json)."
   },
   "T_low_K": 320.00000000000455,
   "T_warm_K": 489.7795682615865,
@@ -4916,14 +5168,18 @@
   "status": "ALLOCATED and sized; C-01 NOT resolved: EM-pump part-flow curve, drive decay heat, HOT loop at part flow and Li freeze margins remain OPEN"
  },
  "structure_summary": {
-  "fe_t": 1337.5790651093907,
-  "lam_min": 2.066433281963691,
+  "fe_t": 1764.2872283854874,
+  "lam_min": 2.955891462089494,
   "f1_Hz": {
-   "1.0": 0.0950000000118024,
-   "0.5": 0.1214515204156568,
-   "0.0": 0.1405211543804524
+   "1.0": 0.10500310901429522,
+   "0.75": 0.12180224352967015,
+   "0.5": 0.13697371818676451,
+   "0.25": 0.14562640485023629,
+   "0.0": 0.1567052601309745
   },
-  "max_utilisation": 0.9355432169594199
+  "max_utilisation": 0.97,
+  "closure": "P4_WSI11i2_robust_byp",
+  "source": "PSA 6534fd5 results/p3_handoff/P4_WSI11i2_robust_byp@56bcb3c.json"
  },
  "owner_decisions": {
   "date": "2026-12-03",

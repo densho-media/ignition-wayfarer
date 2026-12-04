@@ -1,7 +1,7 @@
 {
   "result": "PASS",
   "blender": "5.2.2 LTS",
-  "spec_hash": "a559dfb19e1e3aac495a4847dff969ab6ae7f3f9550f6208986782e9d07892c9",
+  "spec_hash": "f0e42b5fb697cef943e99185e1f44ee6cd0a95902ba2f8136d429224ba8e0ede",
   "source_map_hash": "fc3d72d053f9141c26c8248844df7159101221c41e998ab051243dc008137806",
   "configurations": {
     "COAST": {
@@ -26,13 +26,13 @@
         "spans": [
           [
             "Hull_Aft_Body",
-            -160.217,
-            68.782
+            -167.244,
+            61.756
           ],
           [
             "Hull_Forward_Collar",
-            79.382,
-            170.717
+            72.356,
+            177.744
           ]
         ],
         "min_enclosure_margin_m": -26.5979,
@@ -50,8 +50,8 @@
         "dock_corridors": {
           "Dock_Primary": {
             "x_m": [
-              102.433,
-              108.433
+              95.406,
+              101.406
             ],
             "min_ring_gap_m": 23.201,
             "blade_front_gap_m": 89.38,
@@ -60,8 +60,8 @@
           },
           "Dock_Service": {
             "x_m": [
-              102.433,
-              108.433
+              95.406,
+              101.406
             ],
             "min_ring_gap_m": 23.201,
             "blade_front_gap_m": 89.38,
@@ -72,34 +72,34 @@
       },
       "body_bounds": {
         "min_m": [
-          -166.21725463867188,
+          -173.24380493164062,
           -6.5,
           -6.5
         ],
         "max_m": [
-          170.96725463867188,
+          177.99380493164062,
           6.5,
           6.5
         ],
         "size_m": [
-          337.18450927734375,
+          351.23760986328125,
           13.0,
           13.0
         ]
       },
       "deployed_bounds": {
         "min_m": [
-          -192.98822021484375,
+          -200.0147705078125,
           -45.00429916381836,
           -45.004234313964844
         ],
         "max_m": [
-          182.96725463867188,
+          189.99380493164062,
           45.00429916381836,
           45.00429916381836
         ],
         "size_m": [
-          375.9554748535156,
+          390.0085754394531,
           90.00859832763672,
           90.0085334777832
         ]
@@ -110,7 +110,7 @@
         "thrust_node": 12,
         "thrust_node_plate": 24,
         "hull_envelope": 2,
-        "primary_structure": 140,
+        "primary_structure": 146,
         "architecture_assembly": 684,
         "hull_shell": 2,
         "production_detail": 145,
@@ -258,39 +258,39 @@
         "storeroom_stowage": 24,
         "exterior_hardware": 47,
         "comms_antenna": 11,
-        "eva_rail": 37,
-        "eva_anchor": 37,
+        "eva_rail": 46,
+        "eva_anchor": 46,
         "casing_detail": 49,
         "drone_proxy": 59
       },
       "sector_centers_frame_1": [
         [
-          71.02770233154297,
+          64.00114440917969,
           0.7134559154510498,
           25.710941314697266
         ],
         [
-          71.02770233154297,
+          64.00114440917969,
           -22.623056411743164,
           -12.237597465515137
         ],
         [
-          71.02770233154297,
+          64.00114440917969,
           21.90960693359375,
           -13.47333812713623
         ],
         [
-          77.02770233154297,
+          70.00113677978516,
           0.7134559154510498,
           25.710941314697266
         ],
         [
-          77.02770233154297,
+          70.00113677978516,
           -22.623056411743164,
           -12.237597465515137
         ],
         [
-          77.02770233154297,
+          70.00113677978516,
           21.90960693359375,
           -13.47333812713623
         ]
@@ -338,10 +338,10 @@
       "rotation_quarter_period_verified": true,
       "rotation_locked_at_index_angle": false,
       "hypothetical_plume_vertex_margins_m": {
-        "5": 32.43089150807393,
-        "10": 32.43089150807393,
-        "15": 32.43089150807393,
-        "20": 32.43089150807393
+        "5": 32.43089121510516,
+        "10": 32.43089121510516,
+        "15": 32.43089121510516,
+        "20": 32.43089121510516
       }
     },
     "LOW_THRUST": {
@@ -366,13 +366,13 @@
         "spans": [
           [
             "Hull_Aft_Body",
-            -160.217,
-            68.782
+            -167.244,
+            61.756
           ],
           [
             "Hull_Forward_Collar",
-            79.382,
-            170.717
+            72.356,
+            177.744
           ]
         ],
         "min_enclosure_margin_m": -26.5979,
@@ -390,8 +390,8 @@
         "dock_corridors": {
           "Dock_Primary": {
             "x_m": [
-              102.433,
-              108.433
+              95.406,
+              101.406
             ],
             "min_ring_gap_m": 23.201,
             "blade_front_gap_m": 89.38,
@@ -400,8 +400,8 @@
           },
           "Dock_Service": {
             "x_m": [
-              102.433,
-              108.433
+              95.406,
+              101.406
             ],
             "min_ring_gap_m": 23.201,
             "blade_front_gap_m": 89.38,
@@ -412,34 +412,34 @@
       },
       "body_bounds": {
         "min_m": [
-          -166.21725463867188,
+          -173.24380493164062,
           -6.5,
           -6.5
         ],
         "max_m": [
-          170.96725463867188,
+          177.99380493164062,
           6.5,
           6.5
         ],
         "size_m": [
-          337.18450927734375,
+          351.23760986328125,
           13.0,
           13.0
         ]
       },
       "deployed_bounds": {
         "min_m": [
-          -192.98822021484375,
+          -200.0147705078125,
           -45.00429916381836,
           -45.004234313964844
         ],
         "max_m": [
-          182.96725463867188,
+          189.99380493164062,
           45.00429916381836,
           45.00429916381836
         ],
         "size_m": [
-          375.9554748535156,
+          390.0085754394531,
           90.00859832763672,
           90.0085334777832
         ]
@@ -450,7 +450,7 @@
         "thrust_node": 12,
         "thrust_node_plate": 24,
         "hull_envelope": 2,
-        "primary_structure": 140,
+        "primary_structure": 146,
         "architecture_assembly": 684,
         "hull_shell": 2,
         "production_detail": 145,
@@ -598,39 +598,39 @@
         "storeroom_stowage": 24,
         "exterior_hardware": 47,
         "comms_antenna": 11,
-        "eva_rail": 37,
-        "eva_anchor": 37,
+        "eva_rail": 46,
+        "eva_anchor": 46,
         "casing_detail": 49,
         "drone_proxy": 59
       },
       "sector_centers_frame_1": [
         [
-          71.02770233154297,
+          64.00114440917969,
           0.7134559154510498,
           25.710941314697266
         ],
         [
-          71.02770233154297,
+          64.00114440917969,
           -22.623056411743164,
           -12.237597465515137
         ],
         [
-          71.02770233154297,
+          64.00114440917969,
           21.90960693359375,
           -13.47333812713623
         ],
         [
-          77.02770233154297,
+          70.00113677978516,
           0.7134559154510498,
           25.710941314697266
         ],
         [
-          77.02770233154297,
+          70.00113677978516,
           -22.623056411743164,
           -12.237597465515137
         ],
         [
-          77.02770233154297,
+          70.00113677978516,
           21.90960693359375,
           -13.47333812713623
         ]
@@ -678,10 +678,10 @@
       "rotation_quarter_period_verified": true,
       "rotation_locked_at_index_angle": false,
       "hypothetical_plume_vertex_margins_m": {
-        "5": 32.43089150807393,
-        "10": 32.43089150807393,
-        "15": 32.43089150807393,
-        "20": 32.43089150807393
+        "5": 32.43089121510516,
+        "10": 32.43089121510516,
+        "15": 32.43089121510516,
+        "20": 32.43089121510516
       }
     },
     "EVA": {
@@ -706,13 +706,13 @@
         "spans": [
           [
             "Hull_Aft_Body",
-            -160.217,
-            68.782
+            -167.244,
+            61.756
           ],
           [
             "Hull_Forward_Collar",
-            79.382,
-            170.717
+            72.356,
+            177.744
           ]
         ],
         "min_enclosure_margin_m": -26.5979,
@@ -730,8 +730,8 @@
         "dock_corridors": {
           "Dock_Primary": {
             "x_m": [
-              102.433,
-              108.433
+              95.406,
+              101.406
             ],
             "min_ring_gap_m": 23.201,
             "blade_front_gap_m": 89.38,
@@ -740,8 +740,8 @@
           },
           "Dock_Service": {
             "x_m": [
-              102.433,
-              108.433
+              95.406,
+              101.406
             ],
             "min_ring_gap_m": 23.201,
             "blade_front_gap_m": 89.38,
@@ -752,34 +752,34 @@
       },
       "body_bounds": {
         "min_m": [
-          -166.21725463867188,
+          -173.24380493164062,
           -6.5,
           -6.5
         ],
         "max_m": [
-          170.96725463867188,
+          177.99380493164062,
           6.5,
           6.5
         ],
         "size_m": [
-          337.18450927734375,
+          351.23760986328125,
           13.0,
           13.0
         ]
       },
       "deployed_bounds": {
         "min_m": [
-          -192.98822021484375,
+          -200.0147705078125,
           -45.00429916381836,
           -45.004234313964844
         ],
         "max_m": [
-          182.96725463867188,
+          189.99380493164062,
           45.00429916381836,
           45.00429916381836
         ],
         "size_m": [
-          375.9554748535156,
+          390.0085754394531,
           90.00859832763672,
           90.0085334777832
         ]
@@ -790,7 +790,7 @@
         "thrust_node": 12,
         "thrust_node_plate": 24,
         "hull_envelope": 2,
-        "primary_structure": 140,
+        "primary_structure": 146,
         "architecture_assembly": 684,
         "hull_shell": 2,
         "production_detail": 145,
@@ -938,39 +938,39 @@
         "storeroom_stowage": 24,
         "exterior_hardware": 47,
         "comms_antenna": 11,
-        "eva_rail": 37,
-        "eva_anchor": 37,
+        "eva_rail": 46,
+        "eva_anchor": 46,
         "casing_detail": 49,
         "drone_proxy": 59
       },
       "sector_centers_frame_1": [
         [
-          71.02770233154297,
+          64.00114440917969,
           0.7134559154510498,
           25.710941314697266
         ],
         [
-          71.02770233154297,
+          64.00114440917969,
           -22.623056411743164,
           -12.237597465515137
         ],
         [
-          71.02770233154297,
+          64.00114440917969,
           21.90960693359375,
           -13.47333812713623
         ],
         [
-          77.02770233154297,
+          70.00113677978516,
           0.7134559154510498,
           25.710941314697266
         ],
         [
-          77.02770233154297,
+          70.00113677978516,
           -22.623056411743164,
           -12.237597465515137
         ],
         [
-          77.02770233154297,
+          70.00113677978516,
           21.90960693359375,
           -13.47333812713623
         ]
@@ -1018,10 +1018,10 @@
       "rotation_quarter_period_verified": true,
       "rotation_locked_at_index_angle": false,
       "hypothetical_plume_vertex_margins_m": {
-        "5": 32.43089150807393,
-        "10": 32.43089150807393,
-        "15": 32.43089150807393,
-        "20": 32.43089150807393
+        "5": 32.43089121510516,
+        "10": 32.43089121510516,
+        "15": 32.43089121510516,
+        "20": 32.43089121510516
       }
     },
     "HIGH_POWER": {
@@ -1043,13 +1043,13 @@
         "spans": [
           [
             "Hull_Aft_Body",
-            -160.217,
-            68.782
+            -167.244,
+            61.756
           ],
           [
             "Hull_Forward_Collar",
-            79.382,
-            170.717
+            72.356,
+            177.744
           ]
         ],
         "min_enclosure_margin_m": -26.5979,
@@ -1067,8 +1067,8 @@
         "dock_corridors": {
           "Dock_Primary": {
             "x_m": [
-              102.433,
-              108.433
+              95.406,
+              101.406
             ],
             "min_ring_gap_m": 23.201,
             "blade_front_gap_m": 89.38,
@@ -1077,8 +1077,8 @@
           },
           "Dock_Service": {
             "x_m": [
-              102.433,
-              108.433
+              95.406,
+              101.406
             ],
             "min_ring_gap_m": 23.201,
             "blade_front_gap_m": 89.38,
@@ -1089,34 +1089,34 @@
       },
       "body_bounds": {
         "min_m": [
-          -166.21725463867188,
+          -173.24380493164062,
           -6.5,
           -6.5
         ],
         "max_m": [
-          170.96725463867188,
+          177.99380493164062,
           6.5,
           6.5
         ],
         "size_m": [
-          337.18450927734375,
+          351.23760986328125,
           13.0,
           13.0
         ]
       },
       "deployed_bounds": {
         "min_m": [
-          -192.98822021484375,
+          -200.0147705078125,
           -45.00429916381836,
           -45.004234313964844
         ],
         "max_m": [
-          182.96725463867188,
+          189.99380493164062,
           45.00429916381836,
           45.00429916381836
         ],
         "size_m": [
-          375.9554748535156,
+          390.0085754394531,
           90.00859832763672,
           90.0085334777832
         ]
@@ -1127,7 +1127,7 @@
         "thrust_node": 12,
         "thrust_node_plate": 24,
         "hull_envelope": 2,
-        "primary_structure": 140,
+        "primary_structure": 146,
         "architecture_assembly": 684,
         "hull_shell": 2,
         "production_detail": 145,
@@ -1275,39 +1275,39 @@
         "storeroom_stowage": 24,
         "exterior_hardware": 47,
         "comms_antenna": 11,
-        "eva_rail": 37,
-        "eva_anchor": 37,
+        "eva_rail": 46,
+        "eva_anchor": 46,
         "casing_detail": 49,
         "drone_proxy": 59
       },
       "sector_centers_frame_1": [
         [
-          71.02770233154297,
+          64.00114440917969,
           0.7134559154510498,
           25.710941314697266
         ],
         [
-          71.02770233154297,
+          64.00114440917969,
           -22.623056411743164,
           -12.237597465515137
         ],
         [
-          71.02770233154297,
+          64.00114440917969,
           21.90960693359375,
           -13.47333812713623
         ],
         [
-          77.02770233154297,
+          70.00113677978516,
           0.7134559154510498,
           25.710941314697266
         ],
         [
-          77.02770233154297,
+          70.00113677978516,
           -22.623056411743164,
           -12.237597465515137
         ],
         [
-          77.02770233154297,
+          70.00113677978516,
           21.90960693359375,
           -13.47333812713623
         ]
@@ -1355,10 +1355,10 @@
       "rotation_quarter_period_verified": false,
       "rotation_locked_at_index_angle": true,
       "hypothetical_plume_vertex_margins_m": {
-        "5": 32.43089150807393,
-        "10": 32.43089150807393,
-        "15": 32.43089150807393,
-        "20": 32.43089150807393
+        "5": 32.43089121510516,
+        "10": 32.43089121510516,
+        "15": 32.43089121510516,
+        "20": 32.43089121510516
       }
     },
     "FIRST_IGNITION": {
@@ -1380,13 +1380,13 @@
         "spans": [
           [
             "Hull_Aft_Body",
-            -160.217,
-            68.782
+            -167.244,
+            61.756
           ],
           [
             "Hull_Forward_Collar",
-            79.382,
-            170.717
+            72.356,
+            177.744
           ]
         ],
         "min_enclosure_margin_m": -26.5979,
@@ -1404,8 +1404,8 @@
         "dock_corridors": {
           "Dock_Primary": {
             "x_m": [
-              102.433,
-              108.433
+              95.406,
+              101.406
             ],
             "min_ring_gap_m": 23.201,
             "blade_front_gap_m": 89.38,
@@ -1414,8 +1414,8 @@
           },
           "Dock_Service": {
             "x_m": [
-              102.433,
-              108.433
+              95.406,
+              101.406
             ],
             "min_ring_gap_m": 23.201,
             "blade_front_gap_m": 89.38,
@@ -1426,34 +1426,34 @@
       },
       "body_bounds": {
         "min_m": [
-          -166.21725463867188,
+          -173.24380493164062,
           -6.5,
           -6.5
         ],
         "max_m": [
-          170.96725463867188,
+          177.99380493164062,
           6.5,
           6.5
         ],
         "size_m": [
-          337.18450927734375,
+          351.23760986328125,
           13.0,
           13.0
         ]
       },
       "deployed_bounds": {
         "min_m": [
-          -192.98822021484375,
+          -200.0147705078125,
           -45.00429916381836,
           -45.004234313964844
         ],
         "max_m": [
-          182.96725463867188,
+          189.99380493164062,
           45.00429916381836,
           45.00429916381836
         ],
         "size_m": [
-          375.9554748535156,
+          390.0085754394531,
           90.00859832763672,
           90.0085334777832
         ]
@@ -1464,7 +1464,7 @@
         "thrust_node": 12,
         "thrust_node_plate": 24,
         "hull_envelope": 2,
-        "primary_structure": 140,
+        "primary_structure": 146,
         "architecture_assembly": 684,
         "hull_shell": 2,
         "production_detail": 145,
@@ -1612,39 +1612,39 @@
         "storeroom_stowage": 24,
         "exterior_hardware": 47,
         "comms_antenna": 11,
-        "eva_rail": 37,
-        "eva_anchor": 37,
+        "eva_rail": 46,
+        "eva_anchor": 46,
         "casing_detail": 49,
         "drone_proxy": 59
       },
       "sector_centers_frame_1": [
         [
-          71.02770233154297,
+          64.00114440917969,
           0.7134559154510498,
           25.710941314697266
         ],
         [
-          71.02770233154297,
+          64.00114440917969,
           -22.623056411743164,
           -12.237597465515137
         ],
         [
-          71.02770233154297,
+          64.00114440917969,
           21.90960693359375,
           -13.47333812713623
         ],
         [
-          77.02770233154297,
+          70.00113677978516,
           0.7134559154510498,
           25.710941314697266
         ],
         [
-          77.02770233154297,
+          70.00113677978516,
           -22.623056411743164,
           -12.237597465515137
         ],
         [
-          77.02770233154297,
+          70.00113677978516,
           21.90960693359375,
           -13.47333812713623
         ]
@@ -1692,10 +1692,10 @@
       "rotation_quarter_period_verified": false,
       "rotation_locked_at_index_angle": true,
       "hypothetical_plume_vertex_margins_m": {
-        "5": 32.43089150807393,
-        "10": 32.43089150807393,
-        "15": 32.43089150807393,
-        "20": 32.43089150807393
+        "5": 32.43089121510516,
+        "10": 32.43089121510516,
+        "15": 32.43089121510516,
+        "20": 32.43089121510516
       }
     },
     "DOCKED": {
@@ -1717,13 +1717,13 @@
         "spans": [
           [
             "Hull_Aft_Body",
-            -160.217,
-            68.782
+            -167.244,
+            61.756
           ],
           [
             "Hull_Forward_Collar",
-            79.382,
-            170.717
+            72.356,
+            177.744
           ]
         ],
         "min_enclosure_margin_m": -26.5979,
@@ -1741,8 +1741,8 @@
         "dock_corridors": {
           "Dock_Primary": {
             "x_m": [
-              102.433,
-              108.433
+              95.406,
+              101.406
             ],
             "min_ring_gap_m": 23.201,
             "blade_front_gap_m": 89.38,
@@ -1751,8 +1751,8 @@
           },
           "Dock_Service": {
             "x_m": [
-              102.433,
-              108.433
+              95.406,
+              101.406
             ],
             "min_ring_gap_m": 23.201,
             "blade_front_gap_m": 89.38,
@@ -1763,34 +1763,34 @@
       },
       "body_bounds": {
         "min_m": [
-          -166.21725463867188,
+          -173.24380493164062,
           -6.5,
           -6.5
         ],
         "max_m": [
-          170.96725463867188,
+          177.99380493164062,
           6.5,
           6.5
         ],
         "size_m": [
-          337.18450927734375,
+          351.23760986328125,
           13.0,
           13.0
         ]
       },
       "deployed_bounds": {
         "min_m": [
-          -192.98822021484375,
+          -200.0147705078125,
           -45.00429916381836,
           -45.004234313964844
         ],
         "max_m": [
-          182.96725463867188,
+          189.99380493164062,
           45.00429916381836,
           45.00429916381836
         ],
         "size_m": [
-          375.9554748535156,
+          390.0085754394531,
           90.00859832763672,
           90.0085334777832
         ]
@@ -1801,7 +1801,7 @@
         "thrust_node": 12,
         "thrust_node_plate": 24,
         "hull_envelope": 2,
-        "primary_structure": 140,
+        "primary_structure": 146,
         "architecture_assembly": 684,
         "hull_shell": 2,
         "production_detail": 145,
@@ -1949,39 +1949,39 @@
         "storeroom_stowage": 24,
         "exterior_hardware": 47,
         "comms_antenna": 11,
-        "eva_rail": 37,
-        "eva_anchor": 37,
+        "eva_rail": 46,
+        "eva_anchor": 46,
         "casing_detail": 49,
         "drone_proxy": 59
       },
       "sector_centers_frame_1": [
         [
-          71.02770233154297,
+          64.00114440917969,
           0.7134559154510498,
           25.710941314697266
         ],
         [
-          71.02770233154297,
+          64.00114440917969,
           -22.623056411743164,
           -12.237597465515137
         ],
         [
-          71.02770233154297,
+          64.00114440917969,
           21.90960693359375,
           -13.47333812713623
         ],
         [
-          77.02770233154297,
+          70.00113677978516,
           0.7134559154510498,
           25.710941314697266
         ],
         [
-          77.02770233154297,
+          70.00113677978516,
           -22.623056411743164,
           -12.237597465515137
         ],
         [
-          77.02770233154297,
+          70.00113677978516,
           21.90960693359375,
           -13.47333812713623
         ]
@@ -2029,10 +2029,10 @@
       "rotation_quarter_period_verified": false,
       "rotation_locked_at_index_angle": true,
       "hypothetical_plume_vertex_margins_m": {
-        "5": 32.43089150807393,
-        "10": 32.43089150807393,
-        "15": 32.43089150807393,
-        "20": 32.43089150807393
+        "5": 32.43089121510516,
+        "10": 32.43089121510516,
+        "15": 32.43089121510516,
+        "20": 32.43089121510516
       }
     }
   },
@@ -2054,14 +2054,14 @@
     "radial_pack_width_m": 30.5,
     "ribbon_width_m": 30.5,
     "root_radius_m": 6.5,
-    "front_x_m": 12.802674554625753,
-    "center_x_m": -73.33228772268713,
+    "front_x_m": 5.776124554625767,
+    "center_x_m": -80.35883772268711,
     "center_radius_m": 6.5,
     "cant_deg": 0.0,
     "cos": 1.0,
     "sin": 0.0,
-    "mount_x_m": -73.33228772268713,
-    "aft_x_m": -159.46725,
+    "mount_x_m": -80.35883772268711,
+    "aft_x_m": -166.4938,
     "inner_radius_min_m": 6.5,
     "outer_radius_m": 37.0,
     "nominal_net_area_m2": 5000.0,
@@ -2084,8 +2084,8 @@
     "root_band_planform_m2": 652.4900248645107,
     "root_calibration_margin_W": -1598499401.101572,
     "bay_length_m": 17.226992455462575,
-    "radiator_aft_x_m": -159.46725,
-    "length_m": 341.9345,
+    "radiator_aft_x_m": -166.4938,
+    "length_m": 355.9876,
     "body_diameter_m": 13.0,
     "measured_petal_planform_m2": 5219.920349121094,
     "measured_blade_length_m": 172.26992797851562,
@@ -2543,7 +2543,7 @@
         "ring_fixtures": 212
       }
     },
-    "check_pass": false,
+    "check_pass": true,
     "report": "references/p1_crew_transfer.json"
   },
   "human_entry": {
@@ -2791,27 +2791,27 @@
     "report": "references/p1_power_storage.json"
   },
   "architecture": {
-    "config": "WSI-1.0",
-    "parts": 860,
+    "config": "WSI-1.1",
+    "parts": 866,
     "families": {
       "": 36,
       "avionics": 1,
       "casing_sleeve": 2,
-      "collar": 7,
+      "collar": 8,
       "cone": 1,
       "cryo_gnc": 13,
-      "deck": 23,
-      "diag": 21,
+      "deck": 25,
+      "diag": 22,
       "eclss": 26,
       "electrical": 134,
       "ext_ta": 2,
       "fitting": 2,
-      "frame": 21,
+      "frame": 22,
       "guide": 7,
       "h6a_hardware": 291,
       "hard": 8,
       "hub_services": 25,
-      "keel": 6,
+      "keel": 7,
       "l2_internals": 39,
       "logistics": 38,
       "modframe": 15,
@@ -2836,7 +2836,8 @@
       "DEV-07",
       "DEV-08",
       "DEV-09",
-      "DEV-10"
+      "DEV-10",
+      "DEV-12"
     ],
     "undeclared": [],
     "stale": []
@@ -2870,9 +2871,9 @@
           "adjacent_gap_m": 12.511,
           "central_opening_m": 13.583,
           "outer_radius_m": 36.455,
-          "aft_x_m": -190.699
+          "aft_x_m": -197.726
         },
-        "overall_hardware_length_m": 373.67,
+        "overall_hardware_length_m": 387.72,
         "visual_ratio": 0.81,
         "study": {
           "evidence": "ENGINEERING_PROTOTYPE",
@@ -2887,7 +2888,7 @@
             "adjacent_gap_m": 12.51,
             "central_opening_m": 13.58,
             "outer_radius_m": 36.45,
-            "aft_x_m": -190.7,
+            "aft_x_m": -197.73,
             "axial_loss": 0.00061,
             "passes": true,
             "failed": []
@@ -2901,7 +2902,7 @@
             "adjacent_gap_m": 12.51,
             "central_opening_m": 13.58,
             "outer_radius_m": 36.45,
-            "aft_x_m": -190.7,
+            "aft_x_m": -197.73,
             "axial_loss": 0.00061,
             "passes": true,
             "failed": []
@@ -2952,25 +2953,25 @@
             "adjacent_gap_m": 2.147,
             "central_opening_m": 13.583,
             "outer_radius_m": 36.455,
-            "aft_x_m": -190.699
+            "aft_x_m": -197.726
           },
           "passes": false,
           "note": "Screen only: six engines at the four-engine pitch. Building it needs the frame, the shares (dm has four) and an owner decision."
         },
         "declared_deviations": [
-          "overall hardware length 373.7 exceeds the 360.0 m envelope"
+          "overall hardware length 387.7 exceeds the 360.0 m envelope"
         ]
       }
     },
     "declared_deviation": {
       "id": "DEV-10",
-      "overall_hardware_length_m": 375.955,
+      "overall_hardware_length_m": 390.009,
       "envelope_m": 360.0
     },
     "vehicle": {
-      "aft_x_m": -192.988,
+      "aft_x_m": -200.015,
       "outer_radius_m": 36.451,
-      "overall_hardware_length_m": 375.955
+      "overall_hardware_length_m": 390.009
     }
   },
   "drive_manifold": {
@@ -3012,18 +3013,18 @@
   },
   "forward_shield": {
     "measured_shield_radius_m": 45.0,
-    "shield_face_x_m": 170.9673,
+    "shield_face_x_m": 177.9938,
     "measured_crown_depth_m": 3.0,
-    "lance_tip_x_m": 182.9673,
-    "overall_length_m": 353.9345,
-    "layer_front_x_m": 173.0172,
+    "lance_tip_x_m": 189.9938,
+    "overall_length_m": 367.9876,
+    "layer_front_x_m": 180.0438,
     "x_order": {
-      "Lance tip": 182.967,
-      "layer front": 173.017,
-      "shield face": 170.967,
-      "EYE facet faces": 167.076,
-      "truss aft (rim girder)": 164.367,
-      "ring B sweep front": 79.217
+      "Lance tip": 189.994,
+      "layer front": 180.044,
+      "shield face": 177.994,
+      "EYE facet faces": 174.103,
+      "truss aft (rim girder)": 171.394,
+      "ring B sweep front": 72.191
     },
     "wells": 4,
     "crown_bays": 12,
@@ -3035,7 +3036,7 @@
     "control_saved": "NEUTRAL (all controls 0)",
     "preset_states": {
       "COAST": {
-        "drivers_worst_error": 5.480177662775532e-07,
+        "drivers_worst_error": 8.409865301928221e-07,
         "sector_states": {},
         "eyelids_closed": [],
         "open_bays": [],
@@ -3043,7 +3044,7 @@
         "engaged_envelope_diameter_m": null
       },
       "LOW_THRUST": {
-        "drivers_worst_error": 5.480177662775532e-07,
+        "drivers_worst_error": 8.409865301928221e-07,
         "sector_states": {},
         "eyelids_closed": [],
         "open_bays": [],
@@ -3051,7 +3052,7 @@
         "engaged_envelope_diameter_m": null
       },
       "EVA": {
-        "drivers_worst_error": 5.480177662775532e-07,
+        "drivers_worst_error": 8.409865301928221e-07,
         "sector_states": {},
         "eyelids_closed": [],
         "open_bays": [],
@@ -3059,7 +3060,7 @@
         "engaged_envelope_diameter_m": null
       },
       "HIGH_POWER": {
-        "drivers_worst_error": 5.480177662775532e-07,
+        "drivers_worst_error": 8.409865301928221e-07,
         "sector_states": {},
         "eyelids_closed": [],
         "open_bays": [],
@@ -3067,7 +3068,7 @@
         "engaged_envelope_diameter_m": null
       },
       "FIRST_IGNITION": {
-        "drivers_worst_error": 5.480177662775532e-07,
+        "drivers_worst_error": 8.409865301928221e-07,
         "sector_states": {},
         "eyelids_closed": [],
         "open_bays": [],
@@ -3075,7 +3076,7 @@
         "engaged_envelope_diameter_m": null
       },
       "DOCKED": {
-        "drivers_worst_error": 5.480177662775532e-07,
+        "drivers_worst_error": 8.409865301928221e-07,
         "sector_states": {},
         "eyelids_closed": [],
         "open_bays": [],
@@ -3085,7 +3086,7 @@
     },
     "display_poses": {
       "DEFENSE_ENGAGED": {
-        "drivers_worst_error": 4.6464636227483425e-06,
+        "drivers_worst_error": 4.3534948588330735e-06,
         "sector_states": {
           "1": "ENGAGED",
           "2": "ENGAGED",
@@ -3103,7 +3104,7 @@
         "engaged_envelope_diameter_m": 86.706
       },
       "SHIELD_DAMAGED": {
-        "drivers_worst_error": 5.480177662775532e-07,
+        "drivers_worst_error": 8.409865301928221e-07,
         "sector_states": {},
         "eyelids_closed": [],
         "open_bays": [],
@@ -3111,7 +3112,7 @@
         "engaged_envelope_diameter_m": null
       },
       "EYE_SHUTTERS_CLOSED": {
-        "drivers_worst_error": 5.480177662775532e-07,
+        "drivers_worst_error": 8.409865301928221e-07,
         "sector_states": {},
         "eyelids_closed": [
           1,
@@ -3124,7 +3125,7 @@
         "engaged_envelope_diameter_m": null
       },
       "EYE_F1_JAMMED": {
-        "drivers_worst_error": 5.480177662775532e-07,
+        "drivers_worst_error": 8.409865301928221e-07,
         "sector_states": {},
         "eyelids_closed": [],
         "open_bays": [],
@@ -3132,7 +3133,7 @@
         "engaged_envelope_diameter_m": null
       },
       "CROWN_PREPARED": {
-        "drivers_worst_error": 5.480177662775532e-07,
+        "drivers_worst_error": 8.409865301928221e-07,
         "sector_states": {
           "1": "PREPARED",
           "2": "PREPARED",
@@ -3145,7 +3146,7 @@
         "engaged_envelope_diameter_m": null
       },
       "CROWN_ENGAGED": {
-        "drivers_worst_error": 4.6464636227483425e-06,
+        "drivers_worst_error": 4.3534948588330735e-06,
         "sector_states": {
           "1": "ENGAGED",
           "2": "ENGAGED",
@@ -3163,7 +3164,7 @@
         "engaged_envelope_diameter_m": 86.706
       },
       "CROWN_RECOVERING": {
-        "drivers_worst_error": 7.625498653851537e-06,
+        "drivers_worst_error": 7.340321644733194e-06,
         "sector_states": {
           "1": "RECOVERING",
           "2": "RECOVERING",
@@ -3181,7 +3182,7 @@
         "engaged_envelope_diameter_m": 86.706
       },
       "CROWN_DEGRADED": {
-        "drivers_worst_error": 4.6464636227483425e-06,
+        "drivers_worst_error": 4.3534948588330735e-06,
         "sector_states": {
           "1": "ENGAGED",
           "2": "DEGRADED",
@@ -3396,7 +3397,7 @@
         "ring_locks": 0.0,
         "drive_active": 0.0,
         "thrust_level": 1.0,
-        "exhaust_end_x_m": -191.998245,
+        "exhaust_end_x_m": -199.024796,
         "radiator_step": "HEAT_ADMITTED",
         "acceleration_g": 0.0,
         "speed_c": 0.0,
@@ -3409,7 +3410,7 @@
         "ring_locks": 0.0,
         "drive_active": 0.0,
         "thrust_level": 1.0,
-        "exhaust_end_x_m": -191.998245,
+        "exhaust_end_x_m": -199.024796,
         "radiator_step": "HEAT_ADMITTED",
         "acceleration_g": 0.0,
         "speed_c": 0.0,
@@ -3422,7 +3423,7 @@
         "ring_locks": 1.0,
         "drive_active": 0.0,
         "thrust_level": 1.0,
-        "exhaust_end_x_m": -191.998245,
+        "exhaust_end_x_m": -199.024796,
         "radiator_step": "HEAT_ADMITTED",
         "acceleration_g": 0.0,
         "speed_c": 0.0,
@@ -3435,7 +3436,7 @@
         "ring_locks": 1.0,
         "drive_active": 1.0,
         "thrust_level": 0.499444,
-        "exhaust_end_x_m": -235.310287,
+        "exhaust_end_x_m": -242.336838,
         "radiator_step": "HIGH_POWER_REJECTION",
         "acceleration_g": 0.7491657397107898,
         "speed_c": 0.003991106172845617,
@@ -3448,7 +3449,7 @@
         "ring_locks": 1.0,
         "drive_active": 1.0,
         "thrust_level": 1.0,
-        "exhaust_end_x_m": -247.400986,
+        "exhaust_end_x_m": -254.427536,
         "radiator_step": "HIGH_POWER_REJECTION",
         "acceleration_g": 1.5000000000000002,
         "speed_c": 0.016000000000000004,
@@ -3461,7 +3462,7 @@
         "ring_locks": 0.0,
         "drive_active": 0.0,
         "thrust_level": 1.0,
-        "exhaust_end_x_m": -191.998245,
+        "exhaust_end_x_m": -199.024796,
         "radiator_step": "POST_SHUTDOWN_COOLDOWN",
         "acceleration_g": 0.0,
         "speed_c": 0.016000000000000004,
@@ -3474,7 +3475,7 @@
         "ring_locks": 0.0,
         "drive_active": 0.0,
         "thrust_level": 1.0,
-        "exhaust_end_x_m": -191.998245,
+        "exhaust_end_x_m": -199.024796,
         "radiator_step": "HEAT_ADMITTED",
         "acceleration_g": 0.0,
         "speed_c": 0.016000000000000004,
@@ -3495,9 +3496,7 @@
         "Casing_Collar_Seams_Hoop:Arch_deck_16_sf",
         "Casing_Collar_Seams_Hoop:Arch_deck_18_sf",
         "Casing_Collar_Seams_Hoop:Arch_deck_19_sf",
-        "Casing_Collar_Seams_Hoop:Arch_guide_20_g0",
-        "Casing_Collar_Seams_Hoop:Arch_guide_20_g1",
-        "Casing_Collar_Seams_Hoop:Arch_guide_20_st",
+        "Casing_Collar_Seams_Hoop:Arch_guide_21_st",
         "Casing_Collar_Seams_Hoop:Arch_hard_SH_04",
         "Casing_Collar_Seams_Hoop:Arch_hard_SH_05",
         "Casing_Collar_Seams_Hoop:Arch_hard_SH_06",
@@ -3509,8 +3508,9 @@
         "Casing_Collar_Seams_Long:Arch_deck_17_sf",
         "Casing_Collar_Seams_Long:Arch_deck_18_sf",
         "Casing_Collar_Seams_Long:Arch_deck_19_sf",
-        "Casing_Collar_Seams_Long:Arch_guide_20_g0",
-        "Casing_Collar_Seams_Long:Arch_guide_20_g1",
+        "Casing_Collar_Seams_Long:Arch_deck_20_sf",
+        "Casing_Collar_Seams_Long:Arch_guide_21_g0",
+        "Casing_Collar_Seams_Long:Arch_guide_21_g1",
         "Casing_Collar_Seams_Long:Arch_hard_SH_04",
         "Casing_Collar_Seams_Long:Arch_hard_SH_06",
         "Hull_Aft_Body:Arch_Node_Fittings",
@@ -3527,9 +3527,10 @@
         "Hull_Forward_Collar:Arch_deck_17_sf",
         "Hull_Forward_Collar:Arch_deck_18_sf",
         "Hull_Forward_Collar:Arch_deck_19_sf",
-        "Hull_Forward_Collar:Arch_guide_20_g0",
-        "Hull_Forward_Collar:Arch_guide_20_g1",
-        "Hull_Forward_Collar:Arch_guide_20_st",
+        "Hull_Forward_Collar:Arch_deck_20_sf",
+        "Hull_Forward_Collar:Arch_guide_21_g0",
+        "Hull_Forward_Collar:Arch_guide_21_g1",
+        "Hull_Forward_Collar:Arch_guide_21_st",
         "Hull_Forward_Collar:Arch_hard_SH_04",
         "Hull_Forward_Collar:Arch_hard_SH_05",
         "Hull_Forward_Collar:Arch_hard_SH_06",
@@ -7909,7 +7910,7 @@
       "direct_links": []
     },
     "subsystems/WF_SERVICE.blend": {
-      "generated_objects": 516,
+      "generated_objects": 534,
       "ids": [
         "Airlock_EVA",
         "Arch_ECLSS_HUB_ORU1",
@@ -8237,6 +8238,10 @@
         "Ext_EVA_Anchor_Aft_12",
         "Ext_EVA_Anchor_Aft_13",
         "Ext_EVA_Anchor_Aft_14",
+        "Ext_EVA_Anchor_Aft_15",
+        "Ext_EVA_Anchor_Aft_16",
+        "Ext_EVA_Anchor_Aft_17",
+        "Ext_EVA_Anchor_Aft_18",
         "Ext_EVA_Anchor_Forward_00",
         "Ext_EVA_Anchor_Forward_01",
         "Ext_EVA_Anchor_Forward_02",
@@ -8257,6 +8262,11 @@
         "Ext_EVA_Anchor_Forward_17",
         "Ext_EVA_Anchor_Forward_18",
         "Ext_EVA_Anchor_Forward_19",
+        "Ext_EVA_Anchor_Forward_20",
+        "Ext_EVA_Anchor_Forward_21",
+        "Ext_EVA_Anchor_Forward_22",
+        "Ext_EVA_Anchor_Forward_23",
+        "Ext_EVA_Anchor_Forward_24",
         "Ext_EVA_Foot_Restraint_Aft",
         "Ext_EVA_Foot_Restraint_Forward",
         "Ext_EVA_Rail_Aft",
@@ -8276,6 +8286,10 @@
         "Ext_EVA_Standoff_Aft_12",
         "Ext_EVA_Standoff_Aft_13",
         "Ext_EVA_Standoff_Aft_14",
+        "Ext_EVA_Standoff_Aft_15",
+        "Ext_EVA_Standoff_Aft_16",
+        "Ext_EVA_Standoff_Aft_17",
+        "Ext_EVA_Standoff_Aft_18",
         "Ext_EVA_Standoff_Forward_00",
         "Ext_EVA_Standoff_Forward_01",
         "Ext_EVA_Standoff_Forward_02",
@@ -8296,6 +8310,11 @@
         "Ext_EVA_Standoff_Forward_17",
         "Ext_EVA_Standoff_Forward_18",
         "Ext_EVA_Standoff_Forward_19",
+        "Ext_EVA_Standoff_Forward_20",
+        "Ext_EVA_Standoff_Forward_21",
+        "Ext_EVA_Standoff_Forward_22",
+        "Ext_EVA_Standoff_Forward_23",
+        "Ext_EVA_Standoff_Forward_24",
         "Ext_HGA_1_Boom",
         "Ext_HGA_1_Dish",
         "Ext_HGA_1_Feed",
@@ -8808,7 +8827,7 @@
       "material_bound_objects": 141
     },
     "subsystems/WF_STRUCTURE.blend": {
-      "generated_objects": 241,
+      "generated_objects": 247,
       "ids": [
         "Arch_Casing_Sleeves_Structure",
         "Arch_Node_Fittings",
@@ -8820,6 +8839,7 @@
         "Arch_collar_18",
         "Arch_collar_19",
         "Arch_collar_20",
+        "Arch_collar_21",
         "Arch_cone",
         "Arch_deck_15_b0",
         "Arch_deck_15_b1",
@@ -8844,6 +8864,8 @@
         "Arch_deck_18_sf",
         "Arch_deck_19_s",
         "Arch_deck_19_sf",
+        "Arch_deck_20_s",
+        "Arch_deck_20_sf",
         "Arch_diag_00",
         "Arch_diag_01",
         "Arch_diag_02",
@@ -8865,6 +8887,7 @@
         "Arch_diag_18",
         "Arch_diag_19",
         "Arch_diag_20",
+        "Arch_diag_21",
         "Arch_frame_00",
         "Arch_frame_01",
         "Arch_frame_02",
@@ -8886,13 +8909,14 @@
         "Arch_frame_18",
         "Arch_frame_19",
         "Arch_frame_20",
-        "Arch_guide_20_g0",
-        "Arch_guide_20_g1",
-        "Arch_guide_20_g2",
-        "Arch_guide_20_g3",
-        "Arch_guide_20_g4",
-        "Arch_guide_20_st",
-        "Arch_guide_20_tr",
+        "Arch_frame_21",
+        "Arch_guide_21_g0",
+        "Arch_guide_21_g1",
+        "Arch_guide_21_g2",
+        "Arch_guide_21_g3",
+        "Arch_guide_21_g4",
+        "Arch_guide_21_st",
+        "Arch_guide_21_tr",
         "Arch_hard_SH_01",
         "Arch_hard_SH_03",
         "Arch_hard_SH_04",
@@ -8907,6 +8931,7 @@
         "Arch_keel_18",
         "Arch_keel_19",
         "Arch_keel_20",
+        "Arch_keel_21",
         "Arch_modframe_00",
         "Arch_modframe_01",
         "Arch_modframe_02",

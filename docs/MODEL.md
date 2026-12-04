@@ -207,15 +207,17 @@ are not modeled; the ring sectors carry only rough PROTOTYPE interior blocking.
   The M5 study shots and the M5/M6 hologram scene are retired (commit 038ae90); their numbers are in
   `references/evidence/m5_*.json`, and `shots/m5_subsystems.toml` still classifies the web viewer's subsystem hologram.
 
-## Ship architecture WSI-1.0 (Track F production configuration)
+## Ship architecture WSI-1.1 (Track F production configuration)
 
-The production ship is the corrected three-blade WSI-1.0 configuration (owner brief 2026-12-02 21:43Z; source WSI e7871cd), the
-fiction development reference of Track F. `data/architecture/` holds it and `src/wayfarer/architecture.py` reads it into the
-production frame (AFT at -L/2; the WSI frame is shifted -26.217 m):
+The production ship is WSI-1.1: the corrected three-blade WSI-1.0 configuration (owner brief 2026-12-02 21:43Z; source WSI e7871cd) with
+the production hardening, utility separation and R9 measures, converged with PSA (owner brief 2026-12-03 20:58Z; structure
+P4_WSI11i2_robust_byp, three WSI-PSA rounds, last departure step 0.34 %, `work/.../wsi/wsi11.py`, `promote11.py`). It is the fiction
+development reference of Track F. `data/architecture/` holds it (file names keep `wsi_1_0`) and `src/wayfarer/architecture.py` reads
+it into the production frame (AFT at -L/2; the WSI frame is shifted -33.244 m; the longer farm moved the centred frame 7.027 m aft):
 
 - `wsi_1_0.json`: configuration, dimensions, radiators (layout, H6a column), equipment, mounts, ledger, thermal ledger.
-- `wsi_1_0_structure.json`: the PSA-sized primary structure (members, groups, materials, 1,385 t ledger line; PSA snapshot 90b3dfd:
-  lambda 2.07-2.25, f1 0.098 Hz rising to 0.151 Hz dry).
+- `wsi_1_0_structure.json`: the PSA-sized primary structure (5,591 members, R1 robust + per-event pair-loss bypass, 1,764.3 t members and
+  generic joints; PSA 6534fd5: lambda 2.97-3.18, f1 0.105 Hz full rising to 0.157 Hz dry, max utilisation 0.97).
 - `wsi_1_0_bodies.json`: placed rigid bodies in five depletion states (psa-input/1), the mass model's parts.
 - `wsi_1_0_assemblies.json`: the ISSA engineering assemblies at their ISSA maturity (M2-M3), exported from the ISSA 3D integration
   with the WSI-1.0 placement corrections (`work/.../wsi/export_assemblies.py`).
@@ -234,8 +236,8 @@ production frame (AFT at -L/2; the WSI frame is shifted -26.217 m):
   `casing_penetrations.toml` (one Ti sleeve per member or line crossing the 150 mm casing, NaK mains inboard to r 5.62, WSI-P23).
   CP2 adds a station frame at each blade's aft-root datum (SH-08, WSI-P17), the collar pull-in (SH-07, WSI-P22), skirt struts at r 0.135 m
   with a 0.60 m forward slide (WSI-P18) and the lateral-CG trim requirement (DEV-06/07, WSI-P19). The hardening's coupled mass
-  (+279 t dry, 14,908 t departure) is calculated in `wsi_1_0.json` ledger.hardening_mass but not adopted until the vessels hold the extra
-  propellant (WSI-1.1); the flown ledger stays 13,886 t.
+  rows are flown ledger rows in WSI-1.1 (`ledger.hardening_rows`, `hardening_mass.convergence`): the T-A vessels are stretched for the
+  extra propellant and PSA re-closed the structure at the converged load.
   After hardening the vehicle inspection finds no OPEN contact: the spine bay-15 diagonal that crossed the storeroom face (CL-09) is
   replaced by two K-braces landing at r 5.30 (SH-09 at az 66, SH-10 at az 4, one per sector panel round the room); the rest are
   declared penetrations and mounts.
@@ -248,9 +250,13 @@ production frame (AFT at -L/2; the WSI frame is shifted -26.217 m):
   thermal owner (`spine_thermal.py`). The full-revolution swept-volume check of both hubs is
   `work/wayfarer-systems-integration/wsi/rotor_sweep.py`.
 
-Reference values: departure 13,886 t, dry 4,937 t, loaded propellant 8,949 t (mission 8,774 t), structure 1,385 t, body 341.93 m
-(nozzle exit to shield face; 373.7 m overall with the Lance and the Vertex cluster overhang), 0.016 c, crew 12. TD-F bypass collar,
-CFRP-HM longerons, Al-Li frames, Ti fittings, T-A farm of 13 vessels (x 83.0-164.1), three radiator blades at 30/150/270 deg.
+Reference values: departure 16,379 t, dry 5,823 t, loaded propellant 10,556 t (mission 10,349 t), structure 1,811.5 t installed
+(1,764.3 t members and joints + casing and ring structure) plus R3 fittings 110 t and the hardening rows, tankage 1,462 t, body 355.99 m
+(nozzle exit to shield face; 368.0 m with the Lance, over the Drive 360 m envelope as the declared DEV-12; about 387.7 m overall hardware
+with the Vertex cluster overhang, DEV-10), 21.8 MN, 0.136-0.368 g, burns of 37.0 / 28.8 / 22.4 / 17.5 days, 0.016 c, crew 12. TD-F
+bypass collar, CFRP-HM longerons, Al-Li frames, Ti fittings, T-A farm of 13 vessels (x 76.0-171.1), three radiator blades at 30/150/270
+deg. The longer farm raises the cryocooler heat to 1.47 MW, so LOW is 197 kW short in the one-loop-lost case (owner decision WSI-1.1-T1,
+`results/wsi11/low_growth.json`).
 
 **One owner per component.** The architecture generators (`components/architecture_parts.py`) draw the PSA structure (one mesh per
 member group, node fittings, radiator load fittings, `IF_SECTOR_*`), the H6a four-trunk column with saddles and section branches, the

@@ -1,6 +1,6 @@
 {
  "version": "1.8.0",
- "input_hash": "f7181bf10daed13f",
+ "input_hash": "987db74df7a49942",
  "evidence": "RESEARCH_DESIGN_STUDY",
  "baseline_commit": "ff9f233",
  "audit": {
@@ -379,7 +379,7 @@
    "adjacent_gap_m": 12.5106,
    "central_opening_m": 13.5832,
    "outer_radius_m": 36.4549,
-   "aft_x_m": -190.699,
+   "aft_x_m": -197.726,
    "adjacent_m": 33.9411,
    "cluster_radius_m": 24.0,
    "maintenance_m": 1.5
@@ -11639,6 +11639,6 @@
  },
  "stowed_length_m": 27.13,
  "cost": {
-  "seconds": 0.61
+  "seconds": 0.53
  }
 }

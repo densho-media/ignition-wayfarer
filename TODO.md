@@ -263,15 +263,18 @@ Two layers on one model: an **experience layer** for visitors and an **engineeri
 first-order study; surge nozzle feasibility, propellant, heat and duration limits (FD-S1 is adopted but not shown feasible);
 short-duration thermal storage; propellant management; equipment protection; crew restraints; habitat architecture.
 
-## A — WSI-1.0 production configuration: remaining problems (owner brief 2026-12-02 21:43Z)
+## A — WSI-1.1 production configuration: remaining problems (owner briefs 2026-12-02 21:43Z, 2026-12-03 20:58Z)
 
-WSI-1.0 is the production configuration (docs/MODEL.md "Ship architecture WSI-1.0"). Each item is a real gap, declared in
+WSI-1.1 is the production configuration (docs/MODEL.md "Ship architecture WSI-1.1"). Each item is a real gap, declared in
 `data/architecture/deviations.toml` where a production check reports it; none is silently accepted. Squash and deployment wait for the owner.
 
-- [ ] **WSI-1.1 mass convergence (hardening rows, not adopted).** The hardening adds 279 t dry (PSA R1 +74.5, R3 +110, members 26.8,
-      sleeves 22.6, S0 33.1, shelter bulkheads 6.4, hub services 4.0, skirts 1.8): coupled departure 14,908 t (+7.4 %), 0.149 g, first burn
-      33.6 days. Not adopted: the extra 645 t propellant does not fit the T-A vessels (H2 -6.6 %, D2 -0.6 %). WSI-1.1 stretches the vessels,
-      re-closes PSA at the higher load and then adopts it (`wsi_1_0.json` ledger.hardening_mass). PSA R4 and the SC-06R bypass are not included.
+- [ ] **WSI-1.1 owner decisions (converged 2026-12-04; 16,379 t, 355.99 m, `work/wayfarer-systems-integration/`).**
+      L1: body + Lance 368.0 m is 8 m over the Drive 360 m envelope (DEV-12): accept as working prototype dimensions, a shorter farm
+      (fatter vessels) or a lighter structure. T1: LOW one-loop-lost 197 kW short after the cryo heat rose to 1.47 MW (`results/wsi11/
+      low_growth.json`: T1-B farm MLI -13 % leak recommended, T1-A boundary 3.54 m aft with WARM ~521 K, T1-C accept degraded mode).
+      M1: PSA MAT2 materials (-226 t structure, about -610 t departure; ~500 t CFRP-HM with unqualified allowables; not closed on
+      WSI-1.1). Skirt struts went to r 0.14 m (D2 vessels at 1.5 g, margin +0.04; ledger row first order); slide 0.60 m vs contraction
+      0.374 m + 0.20 m dishing (margin 0.026 m).
 - [ ] **WSI-P20 Overall length envelope (DEV-10).** Owner 2026-12-03: the 341.93 m body and ~373.7 m overall hardware (12 m Lance,
       19.73 m Vertex overhang) are accepted working prototype dimensions; do not shorten the ship. The deviation from the Drive WORKING
       220-360 m envelope stays until an explicit canon reconciliation.

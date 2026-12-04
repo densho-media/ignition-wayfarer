@@ -1,3 +1,4 @@
+# WSI-1.1 (2026-12-04): x values are in the WSI-1.1 production frame, 7.027 m aft of the WSI-1.0 frame (the longer farm re-centres the ship); x figures quoted in the comments below are WSI-1.0 frame values.
 # WSI-1.0 production promotion: placement changes to ISSA assemblies that clear the protected HUM-001 suited crew route (the walked
 # production route, brief section 10). Applied by components/architecture_parts.machinery after the export transforms; a part matches
 # when its ISSA name starts with one of `match`. skip = true leaves it undrawn because a production part already represents it (brief
@@ -34,21 +35,21 @@ problem = "WSI-P27"
 [[relocation]]
 id = "RL-05"
 match = ["EL_Bus1", "EL_Bus2", "EL_Bus3"]
-pieces = [{ x = [-200.0, 67.07] }]
+pieces = [{ x = [-200.0, 60.043] }]
 reason = "The three HVDC buses ran on to x 73.78 through ring A's crew-tube sweep. Each now ends at its hub service riser (x 66.92-67.22, azimuths 30/150/270) and crosses both hubs in the spine trays (hub_services.toml)."
 problem = "WSI-P26"
 
 [[relocation]]
 id = "RL-06"
 match = ["EL_DataA"]
-pieces = [{ x = [-200.0, 66.97] }, { x = [79.75, 200.0] }]
+pieces = [{ x = [-200.0, 59.943] }, { x = [72.723, 200.0] }]
 reason = "Data A ran at r 4.6 m through both rings' crew-tube sweeps. Cut at the hubs: the aft run jogs into riser RA, crosses the hubs in tray T077 and returns to its trunk at the forward riser FA (x 79.55-79.95)."
 problem = "WSI-P26"
 
 [[relocation]]
 id = "RL-07"
 match = ["EL_DataB"]
-pieces = [{ x = [-200.0, 66.97] }, { x = [79.75, 200.0], dz = 0.5 }]
+pieces = [{ x = [-200.0, 59.943] }, { x = [72.723, 200.0], dz = 0.5 }]
 reason = "Data B ran at r 4.6 m through both rings' crew-tube sweeps and the primary dock entry chamber. Cut at the hubs (jog into riser RB, tray T197, forward riser FB) and raised 0.5 m forward of the hubs, which takes it over the entry chamber (z <= 0.32 m) to the Brow."
 problem = "WSI-P26"
 

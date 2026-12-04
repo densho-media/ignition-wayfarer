@@ -375,7 +375,7 @@ def deviations(s):
         return [], [], []
     D = tomllib.loads((ROOT/DEVIATIONS).read_text())['deviation']
     runs = {'operating_point.check': operating_point.check, 'fuel_loads.check': fuel_loads.check, 'fuel_storage.check': fuel_storage.check, 'mass_model.check': mass_model.check,
-            'power_loads.check': power_loads.check, 'vertex_cluster.check': vertex_cluster.problems}
+            'power_loads.check': power_loads.check, 'vertex_cluster.check': vertex_cluster.problems, 'spec.length_envelope': length_envelope}
     matched, undeclared, used = [], [], set()
     for name, fn in runs.items():
         for f in fn(s):
@@ -386,6 +386,13 @@ def deviations(s):
                 undeclared.append(f'{name}: {f}')
     # built-geometry entries (check 'inspect.*') are matched by the vehicle inspection, which also refuses anything past their limit_m
     return matched, undeclared, [d['id'] for d in D if d['id'] not in used and not d['check'].startswith('inspect.')]
+
+
+def length_envelope(s):
+    """The body + Lance length against the Drive WORKING envelope (ship.length min/max): one failure string, or none."""
+    import forward_shield
+    env = s['ship']['length']; o = forward_shield.overall_length(s)
+    return [] if env['min'] <= o <= env['max'] else [f"overall length {o:.2f} m (body + Lance) outside the {env['min']:.0f}-{env['max']:.0f} m WORKING envelope"]
 
 
 CLASHES = 'data/architecture/clashes.toml'

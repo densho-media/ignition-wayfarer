@@ -66,7 +66,7 @@ def patch_bodies():
         base = orig(left, [r for r in rows if 'place' not in r])
         B = final.pc11.body
         for row in rows:
-            if 'place' not in row:
+            if 'place' not in row or row['cat'] == 'TANKAGE':     # TANKAGE rows are already inside final's tankage body (vessel skirts)
                 continue
             (x0, x1), r = row['place']; m = row['t']*1e3
             base.append(B(row['item'][:40], m, ((x0+x1)/2, 0, 0), final.pc11.cyl_I(m, r, x1-x0), 'line', row['owner'], 'WSI', x=(x0, x1), r=r))
