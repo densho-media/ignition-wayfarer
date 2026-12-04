@@ -599,7 +599,10 @@ def export(root, preset='COAST', out=None, identity=None, draco=False):
     bpy.ops.export_scene.gltf(filepath=str(out / filename), export_format='GLB',
         use_active_scene=True, export_animations=False, export_extras=True,
         export_cameras=False, export_lights=False, export_yup=True,
-        export_draco_mesh_compression_enable=draco)
+        export_draco_mesh_compression_enable=draco,
+        # GFX-WSI11 (browser copy only): 9-bit normals (Draco default 10; about 0.35 deg worst angular step), -0.13 MB measured;
+        # compression levels 7 and 10 measured larger than the default 6 and are not used.
+        **({'export_draco_normal_quantization': 9} if draco else {}))
     sim_rig.write(root, out / 'wf_sim_rig.json')
     rig = json.loads((out / 'wf_sim_rig.json').read_text())
     packaged = [filename, 'wf_sim_rig.json']

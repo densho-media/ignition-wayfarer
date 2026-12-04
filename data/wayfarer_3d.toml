@@ -755,7 +755,7 @@ buckling_knockdown = 2.0
 design_accel_g = 1.5                      # DOP-03: everything aboard is held at 1.5 g axial; checked with every vessel full
 # First-order vessel sizing (TANK-AXIAL, PROTOTYPE): Al-Li 2195 pressure shells, MLI blankets, CFRP skirt struts.
 shell = { density_kg_m3 = 2700.0, yield_Pa = 490.0e6, E_Pa = 76.0e9, min_gauge_m = 0.003, meop_Pa = 0.25e6, weld_factor = 0.85 }
-mli = { areal_kg_m2 = 1.8, heat_flux_W_m2 = 0.3 }     # ~40 layers with spacers and cover; flux in the shield shadow (environment ~150 K), PROTOTYPE
+mli = { areal_kg_m2 = 1.5, heat_flux_W_m2 = 0.24 }    # T1-B (owner 2026-12-04): 50 IMLI-class layers (0.030 kg/m2 each incl. cover, register TR-T1B; was 40 conventional at 1.8); flux in the shield shadow (~150 K), PROTOTYPE
 skirt = { E_Pa = 110.0e9, strength_Pa = 500.0e6, density_kg_m3 = 1600.0, conductivity_integral_W_m = 60.0 }   # CFRP tube; integral of k dT from the storage temperature to the ~150 K deck (G-10-class, PROTOTYPE)
 storage_K = { helium_3 = 3.0, deuterium = 20.0, hydrogen = 18.0 }
 latent_J_kg = { helium_3 = 8.5e3, deuterium = 3.04e5, hydrogen = 4.46e5 }
@@ -763,7 +763,9 @@ thermal_contraction = 0.0042              # Al-Li 293 K -> 20 K (integrated); th
 # Zero-boil-off cooling concept (RAD-ZONE stage model, PROTOTYPE): every vessel inside a ~20 K actively cooled shield; the He-3 vessels add a
 # 3 K stage behind it. Fluxes after the shield, specific input power per watt lifted, a support/penetration factor; the rejected heat
 # goes to the LOW radiator section (radiators.zones), whose other share is 0.3 MW of stationary avionics.
-cooling = { shield_flux_W_m2 = 0.15, he3_stage_flux_W_m2 = 0.01, shield_W_per_W = 60.0, he3_W_per_W = 1500.0, support_factor = 1.5, avionics_W = 0.3e6 }
+# T1-B (owner 2026-12-04, work/wayfarer-systems-integration/results/wsi11/t1b.json): 20 K ingress x0.867 (blanket 40 -> 50 layers, supports
+# unchanged; was 0.15), 3 K ingress x0.694 (inner blanket + support intercepts on the helium-3 vessels; was 0.01).
+cooling = { shield_flux_W_m2 = 0.13, he3_stage_flux_W_m2 = 0.006944, shield_W_per_W = 60.0, he3_W_per_W = 1500.0, support_factor = 1.5, avionics_W = 0.3e6 }
 
 [physics.drive_outputs]
 known = false

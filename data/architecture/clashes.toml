@@ -49,5 +49,5 @@ id = "CL-12"
 kind = "PENETRATION"
 a = ["Crew_Vestibule_*"]
 b = ["Arch_HubSvc_Tray_*"]
-detail = "WSI-P25 hub service trays (data/architecture/hub_services.toml) pass the despun vestibule drums' end walls in pressure-wall sleeves and run on the vestibule floor (the spine side) between them. Stationary on stationary; the wall sleeves and floor fixings are not modelled."
-problem = "WSI-P25"
+detail = "WSI-P25 hub service trays (data/architecture/hub_services.toml) pass the despun vestibule drums' end walls in pressure-wall sleeves and run on the vestibule floor (the spine side) between them. The vestibule end walls turn with the drum when it synchronizes, so the sleeves cannot sit in them: they belong in a stationary end-wall collar on the spine (r 0.975-1.07, rotary seals at r >= 1.07, WSI-P28), which is a requirement and not modelled; the marker shows where the collar and its sleeves go. Floor fixings are not modelled."
+problem = "WSI-P25 / WSI-P28"

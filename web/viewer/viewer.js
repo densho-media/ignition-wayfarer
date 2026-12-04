@@ -901,7 +901,9 @@ let buildInfo = null;
 async function load() {
   const openedHash = location.hash;     // the bookmark as opened (the first appearance pass rewrites the hash)
   const build = buildInfo = await fetch('build.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
-  const nodes = await fetch(build?.nodes_file || 'model/nodes.json').then(r => r.ok ? r.json() : {}).catch(() => ({}));
+  const packed = await fetch(build?.nodes_file || 'model/nodes.json').then(r => r.ok ? r.json() : {}).catch(() => ({}));
+  // nodes.json keeps kinds and statuses as indices into one table (web_export.py): expand to node -> [component, kind, canon, geometry].
+  const nodes = packed.table ? Object.fromEntries(Object.entries(packed.nodes).map(([k, [c, ...i]]) => [k, [c, ...i.map(j => packed.table[j])]])) : packed;
   labels = nodes;
   showBuild(build);
   const draco = new DRACOLoader().setDecoderPath('vendor/three/draco/');

@@ -193,3 +193,18 @@ adopted = { E_GPa = 350.0, rho_kg_m3 = 1550.0, Fc_MPa = 1000.0, T_max_K = 420.0,
 dependents = []
 consequence = "None for WSI-1.0 (owner WSI-D2 2026-12-02: no CNT): the Track R CFRP-HM rails carry the closure; FT-10 only shows the further mass a fictional material would save."
 source = "work/wayfarer-systems-integration/wsi/coupled.py material_table(); work/primary-structural-architecture/phase2/allowables.toml FCNT"
+
+[[technology]]
+id = "FT-11"
+name = "IMLI-class farm insulation at scale (T1-B)"
+status = "APPROVED"
+level = "B"
+decision = "WSI-1.1 T1-B (owner 2026-12-04 06:28Z): improved farm insulation instead of more LOW radiator"
+principle = "Radiative heat flux through a multilayer blanket falls roughly as 1/N with the layer count N at fixed layer density; support conduction does not change with the blanket, so a third of the 20 K and 3 K ingress (support_factor 1.5) is untouched by layers."
+precedent = "Conventional MLI (double-aluminized Mylar/Kapton with Dacron net) at about 0.045 kg/m2 per layer; Integrated MLI with discrete low-conductance polymer spacers (Quest Thermal IMLI, NASA SBIR and flight demonstrations) reaches lower areal mass per layer at equal or better per-layer performance; thermal intercepts on cryogenic supports are standard practice (Spitzer, JWST, ZBO tank tests)."
+limitation = "IMLI is demonstrated on square-metre to tens-of-square-metre panels, not on 51,000 m2 of vessel envelope for six years; seam, penetration and edge losses grow with blanket size; micrometeoroid cover and outgassing over the mission are unqualified at this scale."
+advance = "An IMLI-class blanket at 0.030 kg/m2 per layer including cover, with conventional per-layer radiative performance, installed as 50 layers on all 13 vessels and 10 inner layers on the 6 helium-3 vessels, plus support thermal intercepts at the 20 K shield."
+adopted = { layers_20K = 50, areal_kg_m2_per_layer = 0.030, blanket_20K_kg_m2 = 1.5, inner_layers_3K = 10, leak_factor_20K = 0.867, leak_factor_3K = 0.694, envelope_growth_mm = 8.0 }
+dependents = ["fuel_storage.mli", "fuel_storage.cooling", "LOW one-loop margin (thermal_ledger.low)", "cryocooler stations", "tankage mass"]
+consequence = "If the areal mass is not reached (conventional 0.045 kg/m2 per layer), the insulation weighs 33.9 t more than adopted (net +33.9 t dry instead of -8.5 t, about +92 t departure); if the per-layer performance is not reached, the LOW one-loop margin (+90 kW) is consumed first and T1-A (WARM boundary 3.5 m aft, 521 K) is the fallback."
+source = "work/wayfarer-systems-integration/wsi/t1b.py -> results/wsi11/t1b.json"

@@ -268,13 +268,18 @@ short-duration thermal storage; propellant management; equipment protection; cre
 WSI-1.1 is the production configuration (docs/MODEL.md "Ship architecture WSI-1.1"). Each item is a real gap, declared in
 `data/architecture/deviations.toml` where a production check reports it; none is silently accepted. Squash and deployment wait for the owner.
 
-- [ ] **WSI-1.1 owner decisions (converged 2026-12-04; 16,379 t, 355.99 m, `work/wayfarer-systems-integration/`).**
-      L1: body + Lance 368.0 m is 8 m over the Drive 360 m envelope (DEV-12): accept as working prototype dimensions, a shorter farm
-      (fatter vessels) or a lighter structure. T1: LOW one-loop-lost 197 kW short after the cryo heat rose to 1.47 MW (`results/wsi11/
-      low_growth.json`: T1-B farm MLI -13 % leak recommended, T1-A boundary 3.54 m aft with WARM ~521 K, T1-C accept degraded mode).
-      M1: PSA MAT2 materials (-226 t structure, about -610 t departure; ~500 t CFRP-HM with unqualified allowables; not closed on
-      WSI-1.1). Skirt struts went to r 0.14 m (D2 vessels at 1.5 g, margin +0.04; ledger row first order); slide 0.60 m vs contraction
-      0.374 m + 0.20 m dishing (margin 0.026 m).
+- [ ] **WSI-1.1 release candidate (owner closeout brief 2026-12-04 06:28Z; record `work/wayfarer-systems-integration/RELEASE_WSI_1_1.md`).**
+      Decided: L1 APPROVED (DEV-12; body 355.99 m, body + Lance 367.99 m, hardware 387.7 m, outermost envelope ~389.7 x 90.0 m);
+      T1-B APPROVED and applied (farm insulation ingress x0.861, cryo input 1,471 -> 1,186 kW, LOW one-loop margin -197 -> +90 kW, dry
+      -8.5 t, departure 16,379.1 -> 16,355.9 t; register FT-11); M1: MAT2 a development candidate only (record section 4); R9-OD1..4
+      decided (below). Open: final owner release approval, squash and deployment. Skirt struts r 0.14 m (D2 vessels at 1.5 g, margin
+      +0.04; ledger row first order); slide 0.60 m vs contraction 0.374 m + 0.20 m dishing (margin 0.026 m).
+- [ ] **T1-B residual requirements (FT-11).** IMLI-class blanket at 0.030 kg/m2 per layer with conventional per-layer performance, 6-year
+      life and MMOD cover (unmet areal mass: +33.9 t; unmet performance: the +90 kW margin goes first, T1-A is the fallback); cooler-head
+      ORU swap inside the 1.5-day helium-3 hold; the 8 mm vessel-envelope growth is not drawn (below proxy resolution).
+- [ ] **MAT2 structural sensitivity (owner M1 2026-12-04: candidate, not release).** Re-close MAT2 (CFRP-HM deck, collar and keel, Ti
+      sleeves) on the released WSI-1.1 snapshot inside the propulsion initiative; allowables need coupon -> element -> cassette tests; HM
+      fibre supply (Earth import or lunar-orbit line) and the radiation dose budget behind the shield stay OPEN.
 - [ ] **WSI-P20 Overall length envelope (DEV-10).** Owner 2026-12-03: the 341.93 m body and ~373.7 m overall hardware (12 m Lance,
       19.73 m Vertex overhang) are accepted working prototype dimensions; do not shorten the ship. The deviation from the Drive WORKING
       220-360 m envelope stays until an explicit canon reconciliation.
@@ -302,9 +307,10 @@ WSI-1.1 is the production configuration (docs/MODEL.md "Ship architecture WSI-1.
       1,244-1,454 / 993-1,167 K and passes up to +4.31 MW into L2 (+9.3 % of its load; L2 has zero margin); layer 2 and 3 materials (Ti,
       Au on Ti) are over their ratings. Decision: refractory layers 2-3 and the Monte Carlo rerun (`lab/studies/graded-thermal-blade`)
       with the V-groove venting; L2 +0.9 m would cost ~80 MW of HOT. The HOT reactive reserve after trunk shading stays a working result.
-- [ ] **WSI-P28 Transfer-drum end-wall sleeves (new 2026-12-03, `wsi/interfaces.py`).** The hub trays (r 0.985-1.05) cross the end walls
-      of the rotating transfer drum: they need a stationary end-wall collar on the spine (r 0.975-1.07) with the drum rotary seals at
-      r >= 1.07. Requirement on the vestibule design; geometry not yet modelled.
+- [ ] **WSI-P28 Transfer-drum end-wall sleeves (new 2026-12-03, `wsi/interfaces.py`; checked 2026-12-04).** The hub trays (r 0.985-1.05)
+      cross the end walls of the rotating transfer drum: they need a stationary end-wall collar on the spine (r 0.975-1.07) with the drum
+      rotary seals at r >= 1.07; the suited walk at r 1.45 keeps 0.03 m. CL-12 text corrected (it said "stationary on stationary").
+      PROVISIONAL requirement on the vestibule design; collar geometry not yet modelled, no structural or pressure-boundary claim.
 - [ ] **WSI-1.1 interfaces (2026-12-03, `wsi/interfaces.py`).** The 32 designed rotor gaps all hold their allowance stacks (station load
       59.7 kN, magnetic bearings >= 6.2 MN/m per station; drum gap needs 26.5 of 30 mm). Touchdown clearance is fully allocated (margin 0):
       bearing stiffness and the 2 mm control margin are requirements, not results. ECLSS ducts 5.8 m/s, 707 Pa (PROTOTYPE sizes).
@@ -312,13 +318,17 @@ WSI-1.1 is the production configuration (docs/MODEL.md "Ship architecture WSI-1.
       at research X 107.65/109.25 excite a lateral mode of the forward collar (az 30, r 34-36, X 141-197) and drop lambda to 1.19 unless
       collar:18-20 grow to 1.5 x radius (+2.2 t); the re-closed hardened record P4_WSI11i2h_byp is 1,756.5 t with the SH members inside
       (lambda 2.97-3.19, f1 0.106/0.158 Hz, bypass lambda_dmg >= 1.50). WSI-1.1 keeps its booked line (1,764.3 t it2 + SH-01..10 27.7 t +
-      SH-03 path 10.4 t), which bounds the verified record by about 33 t, so the 16,379 t point stands. Production still draws the it2
+      SH-03 path 10.4 t), which bounds the verified record by about 33 t, so the converged point stands (16,355.9 t after T1-B). Production still draws the it2
       sections and carries SH-03 as a mass row only; the collar:18-20 fix is a requirement of SH-03 and enters production with the next
       structure promotion, together with the hardened member sizes (member indices of structure_hardening.toml must be re-mapped).
-- [ ] **R9 decisions (owner, `work/.../r9/R9_ASSESSMENT.md`).** R9-OD1 DECIDED (owner 2026-12-04 05:46Z, PSA thread): a spine cut inside the
-      rotor bay (S-HUB, X 93.6-107.65) is an accepted residual risk, on condition of the R9-D sleeve (2.25 t, booked on hub services) and
-      utility separation items 2-5 (booked in WSI-1.1). Open: R9-OD2 adopt the R9-A crushable tie stops (2.5 t, S-AFT cuts NOMINAL); R9-OD3 no collar second
-      string; R9-OD4 ring-B suited egress (0.90 m port blocks the largest EVA_SUITED body by 9 mm: emergency IVA suits or a wider port).
+- [ ] **R9 requirements (owner decisions 2026-12-04, `work/.../r9/R9_ASSESSMENT.md`, release record section 5).** OD1: S-HUB cut (DC-5)
+      accepted residual risk with the R9-D sleeve and separation items 2-5. OD2: R9-A crush stops adopted (144, 2.5 t; gap 0.30 m vs worst
+      travel 240 mm, no restraint in ordinary operation); crush-stroke absorption >= the 502 kN case at every station stays a PSA sizing
+      requirement. OD3: no collar string; ring-local survival 72 h booked; common modes stay registered (hub cut, aft generation, one power
+      coupling and one crew port per ring, refuge/manifold/coupling within 2.5 m, hub coolant, one A26 mast); the collar string remains the
+      future alternative. OD4: IVA suit family (no PLSS, >= 60 min breathing and bounded vacuum exposure, passage circle <= 0.80 m,
+      donning < 2 min, never EVA-qualified); suit pattern and sizing, glove dexterity, leak rate and casualty transfer (RESCUE blocked at
+      the 0.90 m ring-B port) are human-systems development items.
 - [ ] **Brow and guide-plane displacement (PSA P3 note).** The 412 mm was the farm forward guide plane (X 190.28) binned as Brow; the Brow moves
       ~160 mm aft at departure, tilt 0.04 deg steady / 0.3 deg engine-out. Function limits agreed as PROTOTYPE; open: Eye jitter under TVC (IV.4),
       shutdown profile (IV.4), IMU + star-tracker co-mount plate at the bending node (WSI to place).

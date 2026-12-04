@@ -250,13 +250,15 @@ it into the production frame (AFT at -L/2; the WSI frame is shifted -33.244 m; t
   thermal owner (`spine_thermal.py`). The full-revolution swept-volume check of both hubs is
   `work/wayfarer-systems-integration/wsi/rotor_sweep.py`.
 
-Reference values: departure 16,379 t, dry 5,823 t, loaded propellant 10,556 t (mission 10,349 t), structure 1,811.5 t installed
-(1,764.3 t members and joints + casing and ring structure) plus R3 fittings 110 t and the hardening rows, tankage 1,462 t, body 355.99 m
-(nozzle exit to shield face; 368.0 m with the Lance, over the Drive 360 m envelope as the declared DEV-12; about 387.7 m overall hardware
-with the Vertex cluster overhang, DEV-10), 21.8 MN, 0.136-0.368 g, burns of 37.0 / 28.8 / 22.4 / 17.5 days, 0.016 c, crew 12. TD-F
-bypass collar, CFRP-HM longerons, Al-Li frames, Ti fittings, T-A farm of 13 vessels (x 76.0-171.1), three radiator blades at 30/150/270
-deg. The longer farm raises the cryocooler heat to 1.47 MW, so LOW is 197 kW short in the one-loop-lost case (owner decision WSI-1.1-T1,
-`results/wsi11/low_growth.json`).
+Reference values: departure 16,356 t, dry 5,815 t, loaded propellant 10,541 t (usable 10,334 t), structure 1,811.5 t installed
+(1,764.3 t members and joints + casing and ring structure) plus R3 fittings 110 t and the hardening rows, tankage 1,458 t, body 355.99 m
+(nozzle exit to shield face; 367.99 m with the Lance, the owner-approved DEV-12 over the Drive 360 m envelope; about 387.7 m overall
+hardware with the Vertex cluster overhang, DEV-10; outermost hardware envelope about 389.7 x 90.0 m), 21.8 MN, 0.136-0.369 g, burns of
+36.9 / 28.7 / 22.4 / 17.4 days, 0.016 c, crew 12. TD-F bypass collar, CFRP-HM longerons, Al-Li frames, Ti fittings, T-A farm of 13
+vessels (x 76.0-171.1), three radiator blades at 30/150/270 deg. The farm insulation is T1-B (owner 2026-12-04, register FT-11): 50
+IMLI-class layers at 20 K, an inner blanket and support intercepts on the helium-3 vessels, cryocooler input 1.19 MW, LOW +90 kW with one
+loop lost (`work/wayfarer-systems-integration/results/wsi11/t1b.json`). MAT2 (CFRP-HM deck, collar and keel) is a development candidate,
+not this configuration.
 
 **One owner per component.** The architecture generators (`components/architecture_parts.py`) draw the PSA structure (one mesh per
 member group, node fittings, radiator load fittings, `IF_SECTOR_*`), the H6a four-trunk column with saddles and section branches, the
