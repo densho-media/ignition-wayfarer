@@ -596,7 +596,9 @@ SH-01..10 sized to the handoff envelope (`phase4/harden4.py`, `harden_size4.py`)
 - Events carry from it1 (11 N, 23 R, 10 C, 2 CAT); sections moved by under 1 %.
 - Snapshot mass: all bodies 14,575.6 t vs departure minus line 14,574.0 t, a +1.5 t convention offset (logged, within 2 t).
 - R9-A slide travel on it2: 54.0 mm at the aft slide (full), 40.5 mm (empty), about 25 mm at X +81. The 0.30 m gap WSI accepted
-  holds with about 5.5× margin before thermal growth (`P4_WSI11i2_robust_byp_slide_travel.json`).
+  holds: with WSI's thermal travel the combined worst case is 240 mm, 60 mm margin (`P4_WSI11i2_robust_byp_slide_travel.json`).
+- **WSI promoted this record as WSI-1.1** (it3 point, 2026-12-04): departure 16,379.1 t (+55 t, 0.34 % step), ship 355.99 m. The
+  1.5 t offset was a WSI double-count (skirt-strut row) and is fixed; bodies now sum to departure within 0.2 t.
 - Hardening loads (byp4 local): SH-01 saddle per leg N 2.9 MN, V 5.3 MN, M 12.5 MN·m; SH-03 about 8 MN out-of-plane shear per plane;
   SH-08 frame utilisation 0.41.
 
