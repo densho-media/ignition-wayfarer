@@ -297,3 +297,10 @@ name = "Fiji startup: thermal bootstrap or hot standby"
 status = "PROPOSED"
 statement = "The 0.5 g core stores 9.6 TJ at 132 T. A store that pays it electrically weighs thousands of tonnes (rejected). Selected: seed field 5 T on L2 (13.8 GJ, 22 min), lattice heated to 650 K activation (0.06 TJ, 1.6 h on L2), then thermal bootstrap to 1,000 K under a low-power burn (canon energy rule); between burns hot standby at 620 K keeps the field frozen above the 550 K release."
 source = "work/fiji-drive-architecture/phase2/fda2.py operations()"
+
+[[requirement]]
+id = "FDA-RQ-04"
+name = "HOT frozen start"
+status = "PROPOSED"
+statement = "The 2,400 K lithium HOT section cannot be held above the 454 K lithium freezing point between burns: at 500 K its faces radiate about 0.25 GW, against 10.5 MW of L2. Each start therefore holds the drive at <= 5 % power while the drive heat thaws and warms the HOT hardware (about 3 TJ, about 10 min at the 0.5 g reference), then ramps. The heat-pipe frozen-start front must not dry out the evaporator sections (known lithium heat-pipe failure mode)."
+source = "work/fiji-drive-architecture/phase2/fda2.py hot_system() frozen_start"

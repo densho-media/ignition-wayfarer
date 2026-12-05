@@ -67,6 +67,7 @@
   "shield_hot_face_kg_m2": 150.0,
   "nozzle_ref_t": 150.0,
   "nozzle_ref_W": 261270000000000.0,
+  "hot_r_outer_m": 60.0,
   "hot_T_K": 2400.0,
   "tip_T_K": 2500.0,
   "lattice_T_K": 1000.0,
@@ -1072,7 +1073,7 @@
    "wsi_liquid_flow_kg_s": 12185.337747645102,
    "planform_m2": 41450.55989904857,
    "wsi_planform_m2": 15762.756430081592,
-   "hot_length_m": 453.0115835961592,
+   "hot_length_m": 258.25894018098796,
    "wsi_hot_length_m": 172.27056207739443,
    "masses_kg": {
     "radiating_area": 387476.5827227802,
@@ -1082,6 +1083,55 @@
    },
    "total_kg": 3222702.1141417925,
    "s0_conditional_W": 5081929626.527754,
+   "r_outer_m": 60.0,
+   "blade_width_m": 53.5,
+   "blade_trade": [
+    {
+     "r_outer_m": 37.0,
+     "hot_length_m": 453.0115835961592,
+     "span_m": 74.0,
+     "growth_vs_wsi_m": 280.7410215187648
+    },
+    {
+     "r_outer_m": 50.0,
+     "hot_length_m": 317.6288114869622,
+     "span_m": 100.0,
+     "growth_vs_wsi_m": 145.35824940956778
+    },
+    {
+     "r_outer_m": 60.0,
+     "hot_length_m": 258.25894018098796,
+     "span_m": 120.0,
+     "growth_vs_wsi_m": 85.98837810359353
+    },
+    {
+     "r_outer_m": 70.0,
+     "hot_length_m": 217.5882409398875,
+     "span_m": 140.0,
+     "growth_vs_wsi_m": 45.31767886249307
+    },
+    {
+     "r_outer_m": 87.0,
+     "hot_length_m": 171.6379291886069,
+     "span_m": 174.0,
+     "growth_vs_wsi_m": -0.6326328887875263
+    }
+   ],
+   "expansion": {
+    "fin_CC_mm_per_m": 3.225,
+    "trunk_MoRe_mm_per_m": 12.9,
+    "trunk_total_m": 3.3315403283347447,
+    "joints": "sliding fin clevises; trunk bellows every 20 m (13 per trunk run)"
+   },
+   "pump_W": 4785117.064789415,
+   "frozen_start": {
+    "warm_energy_J": 3049307447046.229,
+    "hold_above_freeze_W": 249730188.20807058,
+    "thaw_at_power_share": 0.05,
+    "thaw_time_s": 540.0417158884048,
+    "note": "HOT cannot be kept liquid between burns on L2; every start runs a low-power thaw before the full-thrust ramp (FDA-RQ-04)"
+   },
+   "degraded_one_blade_thrust_share": 0.7260738807795345,
    "note": "Only the radiating area scales as 1/T^4. The Li vapour transport (two-phase, ~4 MPa at 2,450 K) carries the heat as latent heat, so the flow is ~16x smaller than a 300 K sensible-heat loop, but every wall is at 2,450-2,500 K under pressure (FT-01 extended from 2,000 K). S0 is conditional capacity and is not in the budget."
   },
   "path": {
@@ -1572,6 +1622,14 @@
     "energy": "9.57 TJ field from thermal free energy (canon energy rule) + 0.06 TJ sensible"
    },
    {
+    "state": "HOT thaw at low power",
+    "T_K": "1,000 (held)",
+    "field": "132 T",
+    "fusion": "<= 5 % of design",
+    "duration": "~10 min (FDA-RQ-04: lithium frozen between burns)",
+    "energy": "~3 TJ into the HOT hardware"
+   },
+   {
     "state": "Ignition to design power",
     "T_K": "1,000 (held +-1 K)",
     "field": "132 T",
@@ -1682,7 +1740,7 @@
    {
     "id": "T-1",
     "event": "Startup thrust ramp",
-    "profile": "0 -> 100 % in >= 60 s, jerk-limited (<= 0.02 g/s at 0.5 g)",
+    "profile": "5 % hold for the HOT thaw (~10 min), then 5 -> 100 % in >= 60 s, jerk-limited (<= 0.02 g/s at 0.5 g)",
     "dlf": "~1.0"
    },
    {
@@ -1987,6 +2045,20 @@
   ],
   "recommendation": "Fly acceleration-limited at 1.0 g (ship and crew cap): constant thrust until 1.0 g, then throttled. 0.5 g departure stays the sizing requirement; 1.36 g only as an approved surge."
  },
+ "crew_dose": {
+  "evidence": "THEORY (inverse square, exponential removal) + LITERATURE (ICRP 74 recalled, LiH removal) + PROTOTYPE budget",
+  "neutron_W": 21157773234488.78,
+  "habitat_distance_m": 438.63875990555766,
+  "unshielded_flux_n_cm2_s": 2229305594363012.2,
+  "unshielded_Sv_s": 891722.2377452049,
+  "with_hardware_shield_Sv_h": 321020.0055882738,
+  "budget_Sv": 0.05,
+  "burn_days": 28.692566026180693,
+  "attenuation_needed": 2.261816015801839e-14,
+  "extra_LiH_m": 2.2209682892512186,
+  "extra_shield_t": 629.3428701144641,
+  "note": "Not in the reference mass: the propellant farm sits in the line of sight and is a hydrogen-rich shield; its column and the scatter from the edge-on HOT blades are OPEN (RP-DOSE). If the shield alone closes it, add the extra LiH above (dry mass, multiplied about 3x into departure mass)."
+ },
  "missions": [
   {
    "cap_g": 0.5,
@@ -2241,5 +2313,5 @@
    "return_reserve_ok": true
   }
  ],
- "inputs_hash": "0901054d38a35fcd"
+ "inputs_hash": "7db8cb17d9313c81"
 }

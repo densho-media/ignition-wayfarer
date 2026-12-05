@@ -62,12 +62,12 @@ P = dict(
     longerons=4, longeron_azimuths_deg=(45.0, 135.0, 225.0, 315.0),   # behind the vanes at those azimuths (vane-shadowed)
     # materials (LITERATURE recalled, Science Baseline; Track F values marked)
     rho_W=19300.0, rho_CC=1800.0, rho_LiH=780.0, rho_B4C=2520.0, rho_lattice=7800.0, rho_cnt=1550.0,
-    # field cage FT-14 build-up (FICTION FT-14 working allowable 3 MJ/kg)
+    # field cage FT-14 build-up (FICTION FT-14B working allowable 6 MJ/kg, owner 2026-12-05 08:52Z)
     fibre_specific_strength_J_kg=24.0e6,   # FICTION constituent: macroscopic CNT fibre. 12 MJ/kg gives FT-14's approved 3 MJ/kg working;
                                            # 24 MJ/kg (6 MJ/kg working) is the stronger cage FT-14B, adopted by the owner card 2026-12-05 08:52Z
     ft14_approved_fibre_J_kg=24.0e6,
-    fibre_volume_fraction=0.60, matrix_knockdown=0.625,   # composite ultimate = fibre x Vf x knockdown -> 4.5 MJ/kg
-    working_factor=1.5,                    # ultimate / working -> 3.0 MJ/kg (FT-14 adopted)
+    fibre_volume_fraction=0.60, matrix_knockdown=0.625,   # composite ultimate = fibre x Vf x knockdown -> 9 MJ/kg
+    working_factor=1.5,                    # ultimate / working -> 6.0 MJ/kg at 24 MJ/kg fibre (FT-14B)
     member_efficiency=0.60,                # virial floor / real tension+compression structure (hoops, axial ties, end plates)
     joint_allowance=0.15, alignment_allowance=0.03, maintenance_allowance=0.04,
     isolation_kg_m2=40.0,                  # radiation-shield stack between the 1,000 K lattice and the cage (refractory foils + C/C)
@@ -85,6 +85,7 @@ P = dict(
     # nozzle, manifold and channels (IMPORTED Phase I scaling: 150 t at 261 TW, sqrt power), split by assembly
     nozzle_ref_t=150.0, nozzle_ref_W=261.27e12,
     # thermal tiers
+    hot_r_outer_m=60.0,   # PROTOTYPE: three HOT blades widened from r 37 to r 60 m (trade in hot_system) so HOT stays <= 1.5x the WSI length
     hot_T_K=2400.0, tip_T_K=2500.0, lattice_T_K=1000.0, cage_T_K=400.0, seed_T_K=20.0,
     lattice_budget_W=0.10e9,               # what the lattice loop may take (regenerative H2 + an 896 K section): see thermal tiers
     # structure (Fortress materials; PSA rules)
@@ -587,8 +588,10 @@ def hot_system(Q_drive, base, wsi, p=P, F=None):
     eps = 0.85; T = p['hot_T_K']
     flux_planform_2400 = base['hot_flux_W_m2_planform']*(T/base['hot_T_K'])**4    # same blade, view factors and emissivity, hotter
     planform = design/flux_planform_2400
-    blades = len(R['blades']); width = R['width_m']
+    blades = len(R['blades']); width = p['hot_r_outer_m']-R['r_root']
     length = planform/(blades*width)
+    trade = [dict(r_outer_m=ro, hot_length_m=planform/(blades*(ro-R['r_root'])), span_m=2*ro,
+                  growth_vs_wsi_m=planform/(blades*(ro-R['r_root']))-R['hot_length_m']) for ro in (37.0, 50.0, 60.0, 70.0, 87.0)]
     hot_rows = base['hot_rows_t']
     # split the WSI HOT rows: area (fins + manifolds + panels) vs transport (H6a trunks, pumps, inventory)
     area_t_per_m2 = (hot_rows['HOT fin manifolds']+hot_rows['radiators_thermal (historical)'])*1e3/(base['hot_capacity_W']/base['hot_flux_W_m2_planform'])
@@ -601,6 +604,20 @@ def hot_system(Q_drive, base, wsi, p=P, F=None):
     machinery = 0.08*transport
     bulkhead = 45e3                                # P13 refractory bulkhead (W/C-C stack, 3 layers, r 6.1 m) PROTOTYPE
     s0 = base['s0_credit_W']*(T/base['hot_T_K'])**4
+    # gradients and expansion (PROTOTYPE materials): C/C fins alpha ~1.5e-6/K, Mo-Re trunks ~6e-6/K, from 300 K to 2,450 K
+    dT = 2450.0-300.0
+    expansion = dict(fin_CC_mm_per_m=1.5e-6*dT*1e3, trunk_MoRe_mm_per_m=6e-6*dT*1e3, trunk_total_m=6e-6*dT*length,
+                     joints='sliding fin clevises; trunk bellows every 20 m (%.0f per trunk run)' % (length/20.0))
+    # pumping: capillary and EM-pump liquid-lithium return; liquid Li ~400 kg/m3 near 2,400 K, 0.3 MPa loop loss (PROTOTYPE)
+    pump_W = mdot_v/400.0*0.3e6
+    # frozen start: lithium freezes (454 K) between burns: holding HOT above it would radiate ~%s MW (L2 is 10.5 MW), so HOT thaws on
+    # drive heat at low power. Sensible heat of the HOT hardware 300 -> 2,450 K: C/C 1.5 kJ/kgK, refractory 0.3 kJ/kgK
+    warm_J = area_mass*1500.0*dT + (transport+machinery)*300.0*dT
+    hold_500K_W = 2*planform*0.85*5.670374e-8*500.0**4
+    thaw_power_share = 0.05
+    thaw_s = warm_J/(thaw_power_share*max(Q_drive, 1.0))
+    # degraded: one blade of three lost -> HOT capacity 2/3; the drive heat it can still take sets the allowed thrust share
+    deg_share = max(0.0, (design*2/3-other)/Q_drive) if Q_drive > 0 else 0.0
     return dict(evidence='FICTION FT-15 (+ FT-01/02/06 extended) + THEORY (sigma T^4, Clausius-Clapeyron) + WSI ledger split',
                 drive_heat_W=Q_drive, other_committed_W=other, load_W=load, design_W=design, reserve_W=design-load,
                 surface_T_K=T, vapour_T_K=2450.0, wall_T_K=2500.0, source_T_K=p['tip_T_K'], emissivity=eps,
@@ -609,7 +626,11 @@ def hot_system(Q_drive, base, wsi, p=P, F=None):
                 hot_length_m=length, wsi_hot_length_m=R['hot_length_m'],
                 masses_kg=dict(radiating_area=area_mass, transport=transport, machinery=machinery, bulkhead_P13=bulkhead),
                 total_kg=area_mass+transport+machinery+bulkhead,
-                s0_conditional_W=s0,
+                s0_conditional_W=s0, r_outer_m=p['hot_r_outer_m'], blade_width_m=width, blade_trade=trade,
+                expansion=expansion, pump_W=pump_W, frozen_start=dict(warm_energy_J=warm_J, hold_above_freeze_W=hold_500K_W,
+                thaw_at_power_share=thaw_power_share, thaw_time_s=thaw_s,
+                note='HOT cannot be kept liquid between burns on L2; every start runs a low-power thaw before the full-thrust ramp (FDA-RQ-04)'),
+                degraded_one_blade_thrust_share=min(1.0, deg_share),
                 note='Only the radiating area scales as 1/T^4. The Li vapour transport (two-phase, ~4 MPa at 2,450 K) carries the heat as latent '
                      'heat, so the flow is ~16x smaller than a 300 K sensible-heat loop, but every wall is at 2,450-2,500 K under pressure (FT-01 '
                      'extended from 2,000 K). S0 is conditional capacity and is not in the budget.')
@@ -639,6 +660,8 @@ def operations(L, cage, P_fus, F, lat_heat_W, p=P):
         dict(state='Field establishment (thermal bootstrap)', T_K='650 -> 1,000', field=f'5 -> {L["B_T"]:.0f} T',
              fusion=f'low-power burn ~{p["bootstrap_fusion_W"]/1e12:.0f} TW at partial field', duration='~10-20 min',
              energy=f'{Wn/1e12:.2f} TJ field from thermal free energy (canon energy rule) + {m_lat*cp*350/1e12:.2f} TJ sensible'),
+        dict(state='HOT thaw at low power', T_K='1,000 (held)', field=f'{L["B_T"]:.0f} T', fusion='<= 5 % of design',
+             duration='~10 min (FDA-RQ-04: lithium frozen between burns)', energy='~3 TJ into the HOT hardware'),
         dict(state='Ignition to design power', T_K='1,000 (held +-1 K)', field=f'{L["B_T"]:.0f} T', fusion=f'-> {P_fus/1e12:.0f} TW',
              duration='thrust ramp >= 60 s (jerk-limited, PSA case T-1)', energy='-'),
         dict(state='Sustained burn', T_K='1,000 +-1', field=f'{L["B_T"]:.0f} T', fusion='set by feed', duration='days', energy='-'),
@@ -674,7 +697,7 @@ def operations(L, cage, P_fus, F, lat_heat_W, p=P):
 def r8_reconcile(fiji_tau, p=P):
     r = fda.r8_history(None, dict(burn_down=dict(tau_burn_s=fiji_tau)), fda.PARAMS)
     cases = [
-        dict(id='T-1', event='Startup thrust ramp', profile='0 -> 100 % in >= 60 s, jerk-limited (<= 0.02 g/s at 0.5 g)', dlf='~1.0'),
+        dict(id='T-1', event='Startup thrust ramp', profile='5 % hold for the HOT thaw (~10 min), then 5 -> 100 % in >= 60 s, jerk-limited (<= 0.02 g/s at 0.5 g)', dlf='~1.0'),
         dict(id='T-2', event='Throttle transition', profile='<= 2 %/s of full thrust', dlf='~1.0'),
         dict(id='T-3', event='Controlled shutdown', profile='100 -> 0 % in 60 s', dlf='~1.0'),
         dict(id='T-4 (R8)', event='Emergency thrust reduction', profile=f'0.3 s full, then 2 s linear ramp; drive lag {fiji_tau:.2f} s; '
@@ -783,6 +806,34 @@ def converge(base, wsi, p=P, a0_g=A_DESIGN_G, structure='Fortress keel', mat2=Fa
     return dict(structure=structure, mat2=mat2, history=hist, ship=ship, layout=L, radiation=rad, tiers=tr, cage=cage, drive=drv, hot=hot, path=path)
 
 
+
+def crew_dose(ship, rad, drv, tk, prof, p=P):
+    """RP-DOSE (Track R research problem): neutron dose at the habitat behind the forward shadow shield, which is sized for the hardware
+    (attenuation 1e-4), and what closing a crew budget by the shield alone would cost. The propellant farm between drive and habitat is a
+    strong hydrogen shield, but its line-of-sight column is not computed yet (OPEN)."""
+    P_n = ship['fusion_TW']*1e12*rad['split']['neutron']
+    E_n = 2.45*MEV                                     # D-D neutrons dominate the D-He3 side reactions (14.1 MeV D-T secondaries ignored)
+    sil = {r['item']: r for r in rad['silhouette']['rows']}
+    d = sil['habitat rings']['distance_m']+tk['stretch_m']
+    flux = P_n/E_n/(4*math.pi*(d*100)**2)              # n/cm2/s, unshielded
+    h = 4.0e-10                                        # LITERATURE (ICRP 74, recalled) ambient dose per fluence at ~2.5 MeV, Sv cm2
+    burn_s = prof[0]['total_burn_days']*DAY
+    budget_Sv = 0.05                                   # PROTOTYPE: 50 mSv from the drive over all four burns (Track R planning value)
+    rate_allowed = budget_Sv/burn_s
+    att_needed = rate_allowed/(flux*h)
+    extra_efolds = max(0.0, math.log(p['shield_neutron_attenuation']/att_needed))
+    extra_cm = extra_efolds/p['LiH_removal_per_cm']
+    area = math.pi*drv['shield_radius_m']**2
+    extra_t = area*extra_cm/100*p['rho_LiH']/1e3
+    return dict(evidence='THEORY (inverse square, exponential removal) + LITERATURE (ICRP 74 recalled, LiH removal) + PROTOTYPE budget',
+                neutron_W=P_n, habitat_distance_m=d, unshielded_flux_n_cm2_s=flux, unshielded_Sv_s=flux*h,
+                with_hardware_shield_Sv_h=flux*h*p['shield_neutron_attenuation']*3600, budget_Sv=budget_Sv, burn_days=burn_s/DAY,
+                attenuation_needed=att_needed, extra_LiH_m=extra_cm/100, extra_shield_t=extra_t,
+                note='Not in the reference mass: the propellant farm sits in the line of sight and is a hydrogen-rich shield; its column and '
+                     'the scatter from the edge-on HOT blades are OPEN (RP-DOSE). If the shield alone closes it, add the extra LiH above '
+                     '(dry mass, multiplied about 3x into departure mass).')
+
+
 # ---------------------------------------------------------------------------------------------------------------------------------
 # N. Propellant and tanks (T-A), O. profiles and missions, P. human
 # ---------------------------------------------------------------------------------------------------------------------------------
@@ -879,6 +930,7 @@ def run(quick=False):
     tk = tanks(ship, base, wsi, rec)
     prof = profiles(ship, base)
     hm = human(prof)
+    dose = crew_dose(ship, ref['radiation'], ref['drive'], tk, prof)
     mis = []
     for cap in (0.5, 1.0):
         r = dict(departure_t=ship['departure_t'], thrust_MN=ship['thrust_MN'], ve_m_s=base['ve_m_s'], end_t=ship['end_t'],
@@ -887,7 +939,7 @@ def run(quick=False):
     out = dict(study='FDA Phase II', version=1, brief='owner 2026-12-05 08:21Z', design_point_g=A_DESIGN_G, params=P,
                reconciliation=rec, closure_scan=scan, fiji_states=states, reference=ref, structure_runs={k: dict(ship=v['ship'], path=v['path'], history=v['history'])
                                                                                     for k, v in runs.items()},
-               energy_ledger=led, p21b=p21b(ship['jet_TW']*1e12), operations=ops, transients=r8, tanks=tk, profiles=prof, human=hm,
+               energy_ledger=led, p21b=p21b(ship['jet_TW']*1e12), operations=ops, transients=r8, tanks=tk, profiles=prof, human=hm, crew_dose=dose,
                missions=mis, wsi_missions=fda.missions(fda.close(base, fda.candidates(base, phys, fda.PARAMS)[0], base['accel_departure_g'],
                                                                   fda.PARAMS, 'existing', False), base, fda.PARAMS, 1.5))
     out['inputs_hash'] = hashlib.sha256((ROOT/'data/wayfarer_3d.toml').read_bytes()+(ROOT/'data/architecture/wsi_1_0.json').read_bytes()

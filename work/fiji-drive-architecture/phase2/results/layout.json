@@ -2983,7 +2983,7 @@
   "wsi_liquid_flow_kg_s": 12185.337747645102,
   "planform_m2": 41450.55989904857,
   "wsi_planform_m2": 15762.756430081592,
-  "hot_length_m": 453.0115835961592,
+  "hot_length_m": 258.25894018098796,
   "wsi_hot_length_m": 172.27056207739443,
   "masses_kg": {
    "radiating_area": 387476.5827227802,
@@ -2993,6 +2993,55 @@
   },
   "total_kg": 3222702.1141417925,
   "s0_conditional_W": 5081929626.527754,
+  "r_outer_m": 60.0,
+  "blade_width_m": 53.5,
+  "blade_trade": [
+   {
+    "r_outer_m": 37.0,
+    "hot_length_m": 453.0115835961592,
+    "span_m": 74.0,
+    "growth_vs_wsi_m": 280.7410215187648
+   },
+   {
+    "r_outer_m": 50.0,
+    "hot_length_m": 317.6288114869622,
+    "span_m": 100.0,
+    "growth_vs_wsi_m": 145.35824940956778
+   },
+   {
+    "r_outer_m": 60.0,
+    "hot_length_m": 258.25894018098796,
+    "span_m": 120.0,
+    "growth_vs_wsi_m": 85.98837810359353
+   },
+   {
+    "r_outer_m": 70.0,
+    "hot_length_m": 217.5882409398875,
+    "span_m": 140.0,
+    "growth_vs_wsi_m": 45.31767886249307
+   },
+   {
+    "r_outer_m": 87.0,
+    "hot_length_m": 171.6379291886069,
+    "span_m": 174.0,
+    "growth_vs_wsi_m": -0.6326328887875263
+   }
+  ],
+  "expansion": {
+   "fin_CC_mm_per_m": 3.225,
+   "trunk_MoRe_mm_per_m": 12.9,
+   "trunk_total_m": 3.3315403283347447,
+   "joints": "sliding fin clevises; trunk bellows every 20 m (13 per trunk run)"
+  },
+  "pump_W": 4785117.064789415,
+  "frozen_start": {
+   "warm_energy_J": 3049307447046.229,
+   "hold_above_freeze_W": 249730188.20807058,
+   "thaw_at_power_share": 0.05,
+   "thaw_time_s": 540.0417158884048,
+   "note": "HOT cannot be kept liquid between burns on L2; every start runs a low-power thaw before the full-thrust ramp (FDA-RQ-04)"
+  },
+  "degraded_one_blade_thrust_share": 0.7260738807795345,
   "note": "Only the radiating area scales as 1/T^4. The Li vapour transport (two-phase, ~4 MPa at 2,450 K) carries the heat as latent heat, so the flow is ~16x smaller than a 300 K sensible-heat loop, but every wall is at 2,450-2,500 K under pressure (FT-01 extended from 2,000 K). S0 is conditional capacity and is not in the budget."
  },
  "tanks": {
