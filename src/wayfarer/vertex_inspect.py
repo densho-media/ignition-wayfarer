@@ -89,7 +89,7 @@ def records(s):
             related = [n for n in by_tag[tag_of(p['name'])] if stem(n) != stem(p['name'])]
         else:
             related = [ns[0] for st_, ns in by_stem.items() if st_ != stem(p['name']) and by_cat[ns[0]] == p['category']]
-        related = list(dict.fromkeys(stem(n) if len(by_stem[stem(n)]) > 1 else n for n in related))[:10]
+        related = list(dict.fromkeys(stem(n) if len(by_stem[stem(n)]) > 1 else n for n in related))[:6 if dfc(s) else 10]     # the Fiji engine has 405 parts: six related links keep the inspection inside its 600 kB budget
         out.append(dict(
             index=i, id=f'{"WF.DFC.ENGINE" if dfc(s) else "WF.VTX.CE"}.{p["name"]}', name=p['name'], label=display_name(p['name']), category=p['category'],
             material=p['material'], evidence=p['evidence'], note=p['note'], mass_kg=None if dfc(s) else round(part_mass(s, p), 1),
