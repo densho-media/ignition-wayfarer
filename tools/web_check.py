@@ -1499,6 +1499,27 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                     page.screenshot(out / 'phone_human_g.png')
                 else:
                     record_check('human limits: the page starts', False)
+            # Experience · High-G flight: the page's coupled model reproduces the study's scripted runs (lab/studies/fortress-flight), and a
+            # visitor flight on the phone ends as the study says: a natural pilot cannot extend the burn at 10 G, the full Burn Stack can
+            if 'engineering/flight/index.html' in release.get('files', {}):
+                page.send('Page.navigate', {'url': url + 'engineering/flight/'})
+                if page.wait('!!(window.__flight && window.__flight.ready)', 120):
+                    fm = page.js("(() => { const M = window.__flight; return M.data.runs.map(x => { const j = M.runCase(x.config, x.mods, x.posture, x.plan); "
+                                 "return [x.config + ' ' + x.mods.length + ' ' + x.posture + ' ' + x.plan, Math.abs(j.y_cross_km - x.y_cross_km) < 0.05 && j.extended === x.pilot_extended && j.guardian === x.guardian]; }); })()")
+                    record_check('high-g flight: the page model reproduces the study runs', bool(fm) and all(ok for _, ok in fm), points=fm)
+                    res = {}
+                    for body in ('natural', 'stack'):
+                        page.js(f"document.querySelector('#f-body').value = '{body}'; document.querySelector('#f-go').click(); window.__flight.decide('emergency');")
+                        page.js("(() => { const F = window.__flight; while (F.ui.run.sh.t < 106) F.advance(0.1); const b = document.querySelector('#f-extend'); if (b && !b.disabled) b.click(); "
+                                "while (!F.ui.run.done) F.advance(0.1); })()")
+                        time.sleep(1); page.screenshot(out / f'flight_{body}.png')
+                        res[body] = page.js("(() => { const R = window.__flight.ui.run; return {extended: R.extended, guardian: R.guardian, y_km: R.yCross / 1e3, "
+                                            "overflow: document.documentElement.scrollWidth > innerWidth}; })()")
+                    ok = bool(res.get('natural')) and bool(res.get('stack')) and not res['natural']['extended'] and res['natural']['guardian'] and res['stack']['extended'] \
+                        and res['stack']['y_km'] > res['natural']['y_km'] and not res['natural']['overflow']
+                    record_check('high-g flight: a natural pilot cannot extend the 10 G burn and the flight computer holds the plan, the Burn Stack pilot extends it, no overflow', ok, **res)
+                else:
+                    record_check('high-g flight: the page starts', False)
             # Experience · The Burn: the chapter runs end to end on the phone (station, limit, anatomy, Breath Mod, second run), the
             # Breath Mod moves the limit from breathing to another system, nothing overflows; screenshots are kept as visual evidence
             if 'engineering/burn/index.html' in release.get('files', {}):
@@ -1522,8 +1543,10 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                     page.js("window.__burn.startRun(true)"); time.sleep(2); page.js("window.__burn.skip()"); time.sleep(1); page.screenshot(out / 'burn_8_heart_compare.png')
                     h2 = page.js("(() => { const r = window.__burn.ui.results; return {first_s: r.first && r.first.t, first_vision: r.first && r.first.vision, second_s: r.second && r.second.t, "
                                  "second_vision: r.second && r.second.vision, second_why: r.second && r.second.why, overflow: document.documentElement.scrollWidth > innerWidth}; })()")
+                    # vision is what stops the first run: it falls to the 0.5 working threshold (since the FX-M4 refit the slower, stronger reflex starts
+                    # to bring sight back in the run's last step, so the value at the stop sits on the threshold, not below it)
                     record_check('the burn, chapter 2: sitting up at 4.5 G sight closes within seconds, the Burn Heart keeps it, no horizontal overflow',
-                                 bool(h2) and h2['first_s'] < 30 and h2['first_vision'] < 0.5 and h2['second_vision'] > 0.9 and h2['second_s'] > 5 * h2['first_s'] and not h2['overflow'], **(h2 or {}))
+                                 bool(h2) and h2['first_s'] < 30 and h2['first_vision'] < 0.52 and h2['second_vision'] > 0.9 and h2['second_s'] > 5 * h2['first_s'] and not h2['overflow'], **(h2 or {}))
                     # chapters 3 to 7: the run before each Burnmod stops on the limit that Burnmod then moves (3 to 5 by their own body system)
                     for ch, shot, own, gain in (('vascular', 'burn_9_vascular.png', True, 1.3), ('web', 'burn_10_web.png', True, 1.3), ('bone', 'burn_11_bone.png', True, 1.3),
                                                 ('metabolic', 'burn_12_deep_blood.png', False, 2.5), ('neural', 'burn_13_cradle.png', False, 5)):

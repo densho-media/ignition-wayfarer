@@ -33,7 +33,7 @@ BODY = {
     'p_greyout': 48.0,          # eye-level systolic pressure where the visual field starts to close (FITTED to the 1 G gap between grey-out and blackout)
     'siphon_max': 30.0,         # venous-side help to brain flow while the jugular column still pulls, mmHg (ESTIMATE)
     'cpp_full': 50.0,           # brain flow is autoregulated down to this perfusion pressure
-    'baro_tau_s': 8.0, 'baro_max': 25.0,       # baroreflex: lag and the pressure it can add (FITTED: rapid vs gradual onset differ by about 1 G)
+    'baro_tau_s': 15.0, 'baro_max': 50.0,      # baroreflex: lag and the pressure it can add (FITTED 2026-12-05, FX-M4: relaxed tolerance sitting up 4.9 G at 0.1 G/s, 3.9 G at 1 G/s; search excerpts give about 3.6-3.7 G rapid and 4.5-5.4 G gradual)
     'pool_tau_s': 15.0, 'pool_k': 0.03,        # venous pooling along the long axis: lag and loss of output per G (FITTED)
     'q_crit': 0.40,             # fraction of normal brain flow below which the reserve drains (EEG fails near 35-40 % flow)
     'reserve_s': 5.5,           # brain oxygen reserve at zero flow, seconds (MEASURED: no G-LOC earlier than 5 s in 888 episodes)

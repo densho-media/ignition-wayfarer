@@ -1,6 +1,6 @@
 {
  "contract": "WF_WOS_THUMBS",
- "git_revision": "aebc3d6",
+ "git_revision": "c0eeb70",
  "thumbs": {
   "ship-side": {
    "class": "MODEL",
@@ -372,6 +372,33 @@
     },
     "sim-burn-960.webp": {
      "bytes": 17158,
+     "quality": 78,
+     "size": [
+      960,
+      540
+     ]
+    }
+   }
+  },
+  "sim-flight": {
+   "class": "SIM",
+   "alt": "The High-G flight couch view: the pilot's tactical display with the debris cloud and the ship's path",
+   "method": "Chrome: engineering/flight/, Fortress-F with the Burn Stack at 95 s, the couch view",
+   "source_size": [
+    680,
+    382
+   ],
+   "files": {
+    "sim-flight-480.webp": {
+     "bytes": 8260,
+     "quality": 78,
+     "size": [
+      480,
+      270
+     ]
+    },
+    "sim-flight-960.webp": {
+     "bytes": 16150,
      "quality": 78,
      "size": [
       960,

@@ -325,7 +325,7 @@ function drawScreen(S, R) {
   c.font = '600 54px system-ui, sans-serif'; c.fillText('G', 46 + gw, 150);
   // load bar with the canon ship's own ceiling marked
   const bx = 36, by = 250, bw = 500, bh = 26, top = 8; c.fillStyle = '#16222F'; c.fillRect(bx, by, bw, bh); c.fillStyle = g > 0.75 * RUN.g ? '#FFB14A' : '#6FB6E8'; c.fillRect(bx, by, bw * clamp(g / top), bh);
-  c.fillStyle = '#DCE8F5'; c.fillRect(bx + bw * 1.5 / top - 1, by - 8, 3, bh + 16); c.font = '500 20px system-ui, sans-serif'; c.fillStyle = '#7F93AA'; c.fillText("ship's own limit 1.5 G", bx + bw * 1.5 / top + 10, by + bh + 8);
+  c.fillStyle = '#DCE8F5'; c.fillRect(bx + bw * 0.37 / top - 1, by - 8, 3, bh + 16); c.font = '500 20px system-ui, sans-serif'; c.fillStyle = '#7F93AA'; c.fillText("Wayfarer's own drive 0.37 G", bx + bw * 0.37 / top + 10, by + bh + 8);
   // the load vector against the body
   const vx = 780, vy = 190, al = 26 + 60 * clamp(g / top), hot = g > 0.75 * RUN.g ? '#FFB14A' : '#6FB6E8'; c.strokeStyle = '#7F93AA'; c.lineWidth = 6; c.lineCap = 'round';
   if (C.posture === 'upright') {                                   // sitting up: the load runs from head to feet
@@ -506,8 +506,10 @@ function toDiscovery() {
     `<article><p class="eyebrow">What changes <span class="cls FICTION">FICTION</span></p><p>${M.how}</p><p class="meta">Price: ${M.cost}</p></article>`;
   say(C.discover, [[`Fit the ${M.name === 'Breath' ? 'Breath Mod' : M.name}`, fit]]);
 }
+// the journey's body: the Burnmods fitted here travel to the next steps (High-G flight reads them); per browser, never required
+function keepStack(mods) { try { const old = JSON.parse(localStorage.getItem('wf-burnstack') || '[]'); localStorage.setItem('wf-burnstack', JSON.stringify([...new Set([...old, ...mods])])); } catch { /* storage blocked */ } }
 function fit() {
-  setStage('fit'); ui.mods = [...C.base, C.mod]; ui.anat.goal = RUN.g;
+  setStage('fit'); ui.mods = [...C.base, C.mod]; ui.anat.goal = RUN.g; keepStack(ui.mods);
   say(C.fit, [['Fly the same burn again', () => startRun(true)], [C.before, () => { ui.mods = [...C.base]; }, 'quiet'], [C.after.replace('With the ', ''), () => { ui.mods = [...C.base, C.mod]; }, 'quiet']]);
 }
 function compare() {
@@ -526,7 +528,7 @@ function compare() {
 // ---- the closing page: all seven on one body, each chapter's limit before and after its Burnmod (the model's hold(), not the flown runs) ----
 const fmtT = T => T == null || !Number.isFinite(T) || T >= 3600 ? 'over an hour' : T > 120 ? mmss(T) : `${Math.round(T)} s`;
 function stack() {
-  const all = [...CH.neural.base, 'neural']; ui.mods = all; ui.run = null;
+  const all = [...CH.neural.base, 'neural']; ui.mods = all; ui.run = null; keepStack(all);
   setStage('stack'); show('anatomy'); anatomy.setAxis('chest'); anatomy.view('side', controls); anatomy.focus(['bone', 'lung', 'heart', 'head', 'organs', 'pool', 'flow', 'mod']);
   $$('#a-layers input').forEach(i => { i.checked = anatomy.layers[i.value].visible; }); ui.anat.goal = 6;
   const rows = Object.values(CH).map(c => {

@@ -194,14 +194,15 @@ days stays the open delta FD-S2), manoeuvring (`lab/studies/fortress-manoeuvre`)
       selectable, blood flow and breathing animated from the model state), replacing the 2D figure (needs FX-H4).
 
 **S — the ship (Fortress Principle: build for the maximum load first)**
-- [ ] **FX-S4b Mission consequences.** With the doctrine fixed (`lab/studies/fortress-manoeuvre`: point, then push; the emergency
-      side-step is 530 km in 154 s): arrival and departure operations near a station, abort and capture cases, surge reserve mass
-      in the four-burn budget (on WSI-1.1 one 10 G minute is 369 t, an hour at 3 G about 2 kt), braking and return margins. The
-      envelope, drive-regime and manoeuvre studies fly WSI-1.1 since 2026-12-04; fortress-architecture (the 10 G structure, about
-      9 % of dry mass) is still sized on the 4.4 kt research ship and is rerun on WSI-1.1 first.
-- [ ] **FX-S5 Geometry.** The chosen architecture as a `lab/variants/fortress` variant, then generators, couches and cutaways
-      through the normal pipeline. Layout and proof loads: `lab/studies/fortress-architecture/NOTES.md` (Fortress keel, burn stays,
-      10 m core radius or three outboard keels, propellant on the thrust frame). Still to size: dynamics and the thrust ramp, joints, slosh.
+- [ ] **FX-S4b Mission consequences, remainder.** Done 2026-12-05 (`lab/studies/fortress-wsi`): WSI-1.1 carries 0.19 G at departure
+      (its own drive 0.14 to 0.37 G); 80 % of its mass sits on the farm 245 m forward of the thrust ring, so the old Fortress keel does
+      not transfer; the chosen principle is a braced unidirectional carbon core (+831 t dry for the 10 G emergency incl. compartmented
+      tanks, mounts and stays). Envelope per ship (`lab/studies/fortress-sprint` 7): WSI-1.1 cruise only; Fortress-F surge and emergency;
+      Fortress-S 3 G for whole burns on FD-S2a/b/c. Open: arrival and departure operations near a station, abort and capture cases,
+      surge reserve mass in the four-burn budget, braking and return margins.
+- [ ] **FX-S5 Geometry.** The Fortress-F variant as `lab/variants/fortress`: the braced core inside the WSI-1.1 body
+      (`lab/studies/fortress-wsi` architecture C), compartmented farm vessels, burn stays, couch bay; then cutaways through the normal
+      pipeline. Still to size: joints and nodes of the core, the farm deck at 1 GN, slosh, a new FE run of the variant.
 
 **E — the experience** (owner continuation mandate 2026-12-02 11:24Z: the Human limits page is a research prototype; build an
 immersive, guided, cinematic experience on the same models. Principle: Experience → Understand → Engineer → Repeat → Improve.
@@ -229,20 +230,25 @@ Two layers on one model: an **experience layer** for visitors and an **engineeri
       state, each Burnmod alone against the stack (table), and a degraded stack (one lever fades every fitted Burnmod toward natural). Still open: repeated exposure and recovery between
       burns, the injury boundary drawn beside the work, consciousness and survival lines, measured points drawn by outcome,
       duty-cycle limits on the same axes, animated transitions between bodies.
-- [ ] **FX-E3 Coupled flight.** First version is live work in progress ("Fly the ship" tab: the manoeuvre's acceleration comes
-      from the ship studies, the body responds). The free load of "One burn" now says it is a research
-      load and where it stands against the doctrine. The Burn's station shows what each research load would ask of the ship (thrust
-      needed against the drive's, reaction mass burned) on the display, the tag and the comparison. Next: heat and structure state,
-      and a doctrine manoeuvre flown in the 3D station.
+- [ ] **FX-E3 Coupled flight, remainder.** Built 2026-12-05: `lab/studies/fortress-flight` (one loop: ship config, thrust, surge
+      trade, mass, heat, structure with the ramp's dynamic load, lateral limit, body, capability, pilot or flight computer) and its
+      browser mirror `web/engineering/flight-model.js`, checked against the study's runs; the page High-G flight (`engineering/flight/`,
+      journey step 6): the debris emergency near STN-002 flown from the pilot's couch, natural against Burn Stack, the flight computer
+      holding the committed plan when the pilot is incapable. Open: the WSI-1.1 hub interior instead of the generated bay, slosh,
+      sensor error, more pilot actions than plan, extend and cut, a sustained 3 G sprint scenario for Fortress-S.
 - [ ] **FX-E1 Journey spine, remainder.** Built: the journey strip of the shell (`JOURNEY` in `tools/wos.py`, six steps from Fusion
-      to Ignition, visited steps kept per browser, start on the Simulations page). Open: a Fiji Drive step once it has a page, the
-      scenario carried from step to step (the body built in The Burn offered on Human limits). First Ignition closes the journey (Ignition page, story beats mapped to the steps).
+      to Ignition, visited steps kept per browser, start on the Simulations page). The Burnmods fitted in The Burn are kept per browser
+      (`wf-burnstack`) and offered in High-G flight. Open: a Fiji Drive step once it has a page, the same body offered on Human limits. First Ignition closes the journey (Ignition page, story beats mapped to the steps).
+- [ ] **FX-E4 First Ignition, story-dependent issue.** The Ignition page now shows the engineering sweep of the event
+      (`lab/studies/fortress-flight` first_ignition): a power runaway is a heat event below 1.4 G; a flow runaway (collapsing exhaust
+      velocity) gives the story's high G and spends the reaction mass within the hour, but the released WSI-1.1 carries 0.19 G.
+      STORY_DEPENDENT: the acceleration beat needs a Fortress-class structure; for the story owner, not resolved by changing either.
 - [ ] **FX-E9 Visual system.** One visual language for mechanisms, engineering systems, anatomy, measured evidence, uncertainty
       and fiction (Art Style Bible, WEB_IDENTITY); desktop, mobile and low-power paths; assets loaded on demand.
 - [ ] **FX-V1 Experiential verification, remainder.** The six journey steps were reviewed by eye on a local build at phone and
       workstation width (`references/evidence/fx_v1_journey.json`, SW); one stale claim was fixed. Open: a short recording of a
-      flown run (the CI checks keep screenshots only, and this cloud session cannot download their artifacts), and The Burn's stage
-      in the phone's first view.
+      human review on a real phone and desktop, and The Burn's stage in the phone's first view. Recordings of a flown High-G flight
+      (desktop natural, phone Burn Stack, SW, 2026-12-05) are in the project files, not in Git.
 - [ ] **FX-V2 Godot controls timing, remainder.** The profile is now also saved synchronously (localStorage), so a change no longer
       depends on Godot's IndexedDB copy. Why that copy stalled for minutes in runs 340 and 383 is not known; the check records the
       IndexedDB line beside the stored one. Read it over the next runs and close this once the pattern is clear.
@@ -257,9 +263,9 @@ Two layers on one model: an **experience layer** for visitors and an **engineeri
       operate threshold, thinking and arm performance, strain carried into the next day (fatigue and recovery) and an energy
       ESTIMATE apart, shown on Human limits ("Living under load"). Open: sleep, injury accumulation, nutrition beyond energy and
       Burnmod maintenance are named as not modelled; the duty limits still use the consciousness endpoint.
-- [ ] **FX-M4 Rapid-onset baroreflex.** The numerical audit is done (`lab/studies/human-sensitivity` NOTES). Open: the model's
-      natural upright tolerance drops 0.3 G from gradual to rapid onset, against about 1 G in the centrifuge pattern (recalled, not
-      re-read). Read the source (gradual- and rapid-onset relaxed tolerance) and refit the baroreflex time constant if it holds.
+- [ ] **FX-M4 Rapid-onset baroreflex, remainder.** Refitted 2026-12-05 (lag 15 s, 50 mmHg): natural sitting up 4.9 G gradual against
+      3.9 G rapid, a 1 G gap, on search excerpts (PubMed 30126512, DTIC ADA275204; `lab/studies/human-sensitivity` NOTES). Open: read
+      the originals (both hosts refuse this session) and the individual spread of the two tolerances.
 
 **S+ — ship, continued (section 11)**: reference configurations versioned and compared (main, ISSA 8b30b71, PSA dd6b3dd, WSI
 2bc640a, Fortress keel); proof and ultimate factors above the operating 10 G; compression, tension and hybrid layouts beyond the
