@@ -290,6 +290,11 @@ production check reports it. None is silently accepted, and none changes canon o
       (MRU into the drive district). No production geometry change, no Drive edit, no squash or deploy without the owner.
       Phase II record (kept): FT-12..15 APPROVED in `data/technology_register.toml` 1.5; RP-BLADE, RP-DOSE, RP-SYN, RP-BOOT open; PSA pass at
       285 MN handed over. D4 repository record: 0.016 c stays; 0.16 c is a retired marker; Tale WTF-11 resolved (no Drive edit).
+      Phase IV (owner brief 2026-12-05 12:26Z): Concept D Distributed Fiji Crown, four self-contained Fiji engines in the Vertex positions
+      plus a central hub, inside the 390 m envelope (`phase4/`, REPORT_P4.md, REVIEW_FDA4_DISTRIBUTED_CROWN.blend in the project files).
+      At equal assumptions D is x1.56 A's drive mass (3,112 vs 2,000 t) with a 1,737x radiation gap (A 1,000x); it buys length, engine-out
+      operation and smaller field dumps. Owner decisions open: D or A, topology (canon stays one core), D1 or D2 treatment, blade-root sweep,
+      ledger-owned engine mass (F3-01), FT-P3 reassessment in `phase4/register_proposals_p4.toml`.
 
 - [ ] **D2 vessel seat margins (from the WSI-1.1 closeout).** Skirt struts r 0.14 m (D2 vessels at 1.5 g, margin +0.04; ledger row first
       order); slide 0.60 m against contraction 0.374 m plus 0.20 m dishing (margin 0.026 m).
