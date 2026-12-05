@@ -56,7 +56,7 @@ def phase3():
              'one manifold, four channels and four magnetic nozzles. The four assemblies are the production Vertex engines, '
              'reinterpreted as nozzle, mixing and reaction-mass machinery; their own fusion is gone.</p>')
     o.append(img('fda3_compare_sterns', 'Three compact sterns next to the approved Vertex stern',
-                 'Same scale, left to right: WSI-1.1 approved Vertex cluster, A Crown Core, B Integrated Barrel, C Open Lattice Crown.'))
+                 'Same scale, back to front: WSI-1.1 approved Vertex cluster, A Crown Core, B Integrated Barrel, C Open Lattice Crown.'))
     o.append(table(['', 'A Crown Core', 'B Integrated Barrel', 'C Open Lattice Crown'], [
         ['Drive district'] + [f"{f(C[k]['drive_total_t'])} t" for k in 'ABC'],
         ['Length (envelope 390 m)'] + [f"{C[k]['geometry']['overall_length_m']:.0f} m (+{C[k]['geometry']['envelope']['excess_m']:.0f})" for k in 'ABC'],

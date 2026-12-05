@@ -180,6 +180,9 @@ Transient storage: an optional 1.5x fusion overdrive for 60 s adds 1.39 TJ of he
 - Reconciliation: 831 t (fortress-wsi at 16356 t, added on top of the rails) -> 1000 t at 19684 t -> 831 t net once the rails serve as the core's battens and stays.
 - Parts at the compact mass: braced core 884 t, tank compartments 82 t, equipment mounts 30 t, burn stays 3.8 t. The existing rails serve as battens and stays: credit 169 t.
 - MAT2 option: net 732 t; WSI-1.2m it0 (WSI thread, f6bc71f): 15,036.5 t vs 16,209.7 t on the same loop; not converged.
+- Latest FORTRESS figure (branch 492erk, 45e8b61, informational): 705 t on the WSI-1.1 base, down from 831 t. Two levers: the rails serve as battens, and a jerk-limited smoothstep onset over 20 s (DLF 1.02 instead of 1.12, about 67 t). The model above keeps the 831 t record. The drive can follow that ramp: it reaches full thrust in 1.4 s (R8), and surge thrust follows the FD-S1 injection flow.
+- First Ignition (FORTRESS C1.7, 9bacfda, reviewed by FDA): a power runaway held at lattice saturation, (150/132)^4 = 1.67x. Shutdown fails only if the fuel gating and the field dump fail together (common cause in the hot lattice district). HOT 2,808 K, below the 3,000 K ceiling.
+- Fortress-S (3 g for days) stays a named requirement: 8 PW, 320 GW absorbed, 4,127 K on the same blades. Beamed power at departure is a possible later Track R topic.
 - No second structure. The braced core replaces the WSI-1.1 longerons' role in the thrust path. Nozzle pickups land on the core node at the thrust ring. Tanks are compartmented and burn stays lock the rings.
 
 ## 10. Burn Stack and high-acceleration operation

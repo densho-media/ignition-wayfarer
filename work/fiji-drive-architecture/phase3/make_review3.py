@@ -9,7 +9,7 @@ Scenes
   WORK_FDA3_<K> (Fiji core, forward shield, shadow collar, manifold, four channels, four Vertex-derived assemblies = the production
   WF_VERTEX_ENGINE instanced at the concept's pose, FORTRESS pickups, blade sweep marked in pink). Cameras aft 3/4, side, rear.
 - FDA3_<K>_SECTION: the same concept with a 110-degree wedge cut out of the core district toward the camera.
-- FDA3_COMPARE_STERNS: the three sterns at the same scale, next to the approved Vertex stern.
+- FDA3_COMPARE_STERNS: the three sterns at the same scale, behind one another with the approved Vertex stern at the back.
 - FDA3_COMPARE_SHIPS: WSI-1.1 approved, A, B, C and the Phase II research configuration (764 m, not selected) side by side.
 - WSI_1_1_APPROVED: the approved ship, unchanged.
 """
@@ -428,14 +428,14 @@ def main():
     st = bpy.data.scenes.new('FDA3_COMPARE_STERNS'); setup(st, A.samples, sun); st.collection.objects.link(fill)
     holder = coll('FDA3_COMPARE_STERNS_SET', st.collection)
     ship_c = [c for c in gen.children_recursive if c.name.split('.')[0] == '10_SHIP'][0]
-    gap = 110.0
+    gap = 105.0
     for i, (name, cl) in enumerate((('WSI', None), ('A', concept['A']), ('B', concept['B']), ('C', concept['C']))):
-        y = (i-1.5)*gap
+        z = -i*gap
         if cl is None:
-            instance(ship_c, 'CMP_WSI_1_1_APPROVED', (0, y, 0), holder)
+            instance(ship_c, 'CMP_WSI_1_1_APPROVED', (0, 0, z), holder)
         else:
-            instance(base, f'CMP_BASE_{name}', (0, y, 0), holder); instance(cl, f'CMP_{name}', (0, y, 0), holder)
-    cst = camera('CAM_FDA3_COMPARE_STERNS', cams, (-420, -330, 210), (-200, 0, -10), lens=42)
+            instance(base, f'CMP_BASE_{name}', (0, 0, z), holder); instance(cl, f'CMP_{name}', (0, 0, z), holder)
+    cst = camera('CAM_FDA3_COMPARE_STERNS', cams, (-500, -400, -150), (-175, 0, -158), lens=26)
     st.camera = cst; renders.append((st, cst, 'fda3_compare_sterns'))
     sh = bpy.data.scenes.new('FDA3_COMPARE_SHIPS'); setup(sh, A.samples, sun); sh.collection.objects.link(fill)
     holder2 = coll('FDA3_COMPARE_SHIPS_SET', sh.collection)
@@ -452,7 +452,7 @@ def main():
             dst.collections = [c for c in src.collections if c == 'WORK_FDA2']
         p2 = dst.collections[0]; p2.name = 'PHASE2_RESEARCH_CONFIGURATION_NOT_SELECTED'
         instance(p2, 'CMPS_PHASE2_764M', (0, 0, -len(rows)*115.0-20), holder2)
-    csh = camera('CAM_FDA3_COMPARE_SHIPS', cams, (160, -2000, -245), (160, 0, -245), ortho=1120)
+    csh = camera('CAM_FDA3_COMPARE_SHIPS', cams, (165, -2000, -272), (165, 0, -272), ortho=1200)
     sh.camera = csh; renders.append((sh, csh, 'fda3_compare_ships'))
     for sc in bpy.data.scenes:
         if sc.name.startswith('FDA3_') or sc.name == 'WSI_1_1_APPROVED':

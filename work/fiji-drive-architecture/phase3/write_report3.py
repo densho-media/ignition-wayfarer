@@ -176,6 +176,12 @@ w(f"- Reconciliation: {F['compact']['reconciliation']}.")
 w(f"- Parts at the compact mass: braced core {t(fp['braced_core'])} t, tank compartments {t(fp['tank_compartments'])} t, equipment mounts "
   f"{t(fp['equipment_mounts'])} t, burn stays {fp['burn_stays']:.1f} t. The existing rails serve as battens and stays: credit {t(F['compact']['integration_credit_t'])} t.")
 w(f"- MAT2 option: net {t(F['compact_mat2']['net_t'])} t; {S['mat2_option']['note']}.")
+w('- Latest FORTRESS figure (branch 492erk, 45e8b61, informational): 705 t on the WSI-1.1 base, down from 831 t. Two levers: the rails '
+  'serve as battens, and a jerk-limited smoothstep onset over 20 s (DLF 1.02 instead of 1.12, about 67 t). The model above keeps the 831 t '
+  'record. The drive can follow that ramp: it reaches full thrust in 1.4 s (R8), and surge thrust follows the FD-S1 injection flow.')
+w('- First Ignition (FORTRESS C1.7, 9bacfda, reviewed by FDA): a power runaway held at lattice saturation, (150/132)^4 = 1.67x. Shutdown fails only '
+  'if the fuel gating and the field dump fail together (common cause in the hot lattice district). HOT 2,808 K, below the 3,000 K ceiling.')
+w('- Fortress-S (3 g for days) stays a named requirement: 8 PW, 320 GW absorbed, 4,127 K on the same blades. Beamed power at departure is a possible later Track R topic.')
 w('- No second structure. The braced core replaces the WSI-1.1 longerons\' role in the thrust path. Nozzle pickups land on the core node at the thrust ring. '
   'Tanks are compartmented and burn stays lock the rings.')
 w('')
