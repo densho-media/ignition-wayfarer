@@ -276,9 +276,10 @@ production check reports it. None is silently accepted, and none changes canon o
 
 - [ ] **Fiji Drive initiative: FDA Phase II (owner brief 2026-12-05 08:21Z; branch claude/cloud/fiji-drive-architecture).** Design
       point 0.5 g at loaded departure, F3 Fiji Lattice Core in the canon topology (1 core, manifold, 4 channels, 4 nozzles); FT-12..15
-      APPROVED in `data/technology_register.toml` 1.5 (FT-14 at 6 MJ/kg working, owner card 08:52Z), FT-16 PROPOSED. Phase II
-      reference (Fortress keel, 1,000 K, 132 T): 48.1 kt departure, 235 MN, 2,823 TW. Remaining: CP2 (cage, FT-12/13, ledger, HOT,
-      startup), CP3 (PSA handover, WSI convergence, MAT2, tanks, crew), CP4 (isolated 3D review ship, review page, report). Work in
+      APPROVED in `data/technology_register.toml` 1.5 (FT-14 at 6 MJ/kg working, owner card 08:52Z), FT-16 PROPOSED. Whole-ship
+      reference (Fortress keel, 1,000 K, 132 T): 58.1 kt departure, 285 MN, 3,416 TW, 626 m. CP1-CP3 done (report
+      `phase2/REPORT_P2.md`); remaining CP4 (isolated 3D review ship, review page, final report). Open: RP-DOSE scatter, RP-SYN, RP-BOOT,
+      PSA structural pass at 285 MN (handed over, waits for the owner). Work in
       `work/fiji-drive-architecture/phase2/`; no production geometry, no Drive edit, no squash or deploy without the owner.
       Resolved (D4, repository record only): 0.016 c stays; 0.16 c is a retired marker; Tale WTF-11 "Speed synchronization" is a resolved
       synchronization issue. The Drive row itself is not edited in this phase.

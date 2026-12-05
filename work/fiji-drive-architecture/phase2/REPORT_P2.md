@@ -1,8 +1,12 @@
 # FDA Phase II: Fiji Lattice Core engineering (working report)
 
 Track F (fiction), with the Track R values reported beside it. Owner brief 2026-12-05 08:21Z. Branch `claude/cloud/fiji-drive-architecture`.
-Model `phase2/fda2.py` → `phase2/results/fda2.json` (inputs hash 7db8cb17d9313c81). Nothing here changes production geometry, `src/`,
+Model `phase2/fda2.py` → `phase2/results/fda2.json` (inputs hash c897c96a6d5aa502). Nothing here changes production geometry, `src/`,
 Drive or canon. Every value is PROTOTYPE unless it names a canon row or a register entry. This file grows checkpoint by checkpoint.
+
+<!-- REF -->
+**Current reference (0.5 g at loaded departure, lattice 1,000 K / 132 T, FT-14B 6 MJ/kg, Fortress keel, whole-ship coupling):** departure 58,136 t, dry 20,667 t, thrust 285 MN, fusion 3,416 TW, drive 7,398 t, HOT 3,873 t, ship length 626 m, end acceleration at constant thrust 1.36 g, crew dose from the drive 49 mSv per mission.
+<!-- /REF -->
 
 ## CP1: owner decisions, reconciliation, operating point, core architecture, requirements
 
@@ -53,7 +57,7 @@ Phase I point: 23,674 t departure, 116 MN, 1,393 TW (kept in `results/fda.json` 
 | Structural mass | marginal 1.72 or 0.235 t per MN above 21.8 MN | imported marginal rates, not a load path | thrust-path sizing from the four pickups to the T-A farm for the existing rails, the Fortress keel and MAT2 (section K) |
 | S0 radiator credit | inside the HOT capacity (1.61 GW) | conditional on WSI-P21b; not verified | excluded from the HOT budget; P21b recomputed at the F3 point and S0 reported as conditional (section G) |
 
-### Closure (departure mass, Fortress-keel quick runs, by FT-14 working strength, lattice state and departure acceleration)
+### Closure at CP1 (drive coupling only; the whole-ship scan in CP3 supersedes it)
 
 | FT-14 working | Lattice | 0.136 g | 0.25 g | 0.35 g | 0.5 g |
 | --- | --- | --- | --- | --- | --- |
@@ -67,7 +71,7 @@ Phase I point: 23,674 t departure, 116 MN, 1,393 TW (kept in `results/fda.json` 
 Phase I's +45 % (23.7 kt) was optimistic. Once the cage, shield, tiers, HOT transport and thrust path are owned by real components, the
 0.5 g ship closes at about 105 kt with the approved 3 MJ/kg and at about 47 kt with 6 MJ/kg (owner choice 08:52Z).
 
-### Phase II reference (0.5 g departure, 1,000 K, FT-14 6 MJ/kg, Fortress keel)
+### Phase II reference at CP1 (drive coupling only; superseded by the whole-ship coupling of CP3)
 
 | Quantity | Value |
 | --- | --- |
@@ -93,7 +97,7 @@ impossible at 100 keV 1:1), FDA-RQ-03 (startup by thermal bootstrap plus 620 K h
 
 ### Field cage FT-14 (II-E)
 
-Nominal 131.7 T over 1,387 m3 (field extent 1.34 of the plasma volume, plasma radius optimized for the least stored field) stores 9.57 TJ at 6.9 GPa; at saturation 150 T it is 12.42 TJ at 9.0 GPa.
+Nominal 131.7 T over 1,617 m3 (field extent 1.29 of the plasma volume, plasma radius optimized for the least stored field) stores 11.16 TJ at 6.9 GPa; at saturation 150 T it is 14.48 TJ at 9.0 GPa.
 
 | Value | Basis | Number |
 | --- | --- | --- |
@@ -105,56 +109,56 @@ Nominal 131.7 T over 1,387 m3 (field extent 1.34 of the plasma volume, plasma ra
 
 | Cage item | Mass |
 | --- | --- |
-| cage virial floor | 1,595 t |
-| cage members extra | 1,064 t |
-| joints | 399 t |
-| alignment | 80 t |
-| maintenance | 106 t |
-| thermal isolation | 35 t |
+| cage virial floor | 1,860 t |
+| cage members extra | 1,240 t |
+| joints | 465 t |
+| alignment | 93 t |
+| maintenance | 124 t |
+| thermal isolation | 40 t |
 | cage cooling | 1 t |
-| fiji lattice | 319 t |
-| cryostats | 160 t |
-| seed coils | 32 t |
-| seed cryocoolers | 84 t |
-| field dump | 30 t |
+| fiji lattice | 372 t |
+| cryostats | 186 t |
+| seed coils | 37 t |
+| seed cryocoolers | 90 t |
+| field dump | 35 t |
 | lattice thermal loop | 19 t |
-| **field system total** | **3,923 t** |
+| **field system total** | **4,561 t** |
 
-Stored-energy failure: 2.3 kt TNT-equivalent at nominal. Quench and loss of cooling route it to the flush dump (hydrogen reserve); the cage is segmented so that a broken member unloads its neighbours inward. Qualification chain: fibre lot, coupon, element, member, joint, subscale coil at full stress, fatigue over the burn count, neutron fluence (register FT-14).
+Stored-energy failure: 2.7 kt TNT-equivalent at nominal. Quench and loss of cooling route it to the flush dump (hydrogen reserve); the cage is segmented so that a broken member unloads its neighbours inward. Qualification chain: fibre lot, coupon, element, member, joint, subscale coil at full stress, fatigue over the burn count, neutron fluence (register FT-14).
 
 ### Exposure of every drive component (II-C, FT-12)
 
-Track R ray cast, 80,000 rays from the plasma volume, Te 80 keV. Geometric interception (first-hit share of directions) and species-dependent deposition (share of each emission that the part's layer stack keeps) are separate columns. Open sky (rays that leave without a hit): 29.7 %.
+Track R ray cast, 80,000 rays from the plasma volume, Te 80 keV. Geometric interception (first-hit share of directions) and species-dependent deposition (share of each emission that the part's layer stack keeps) are separate columns. Open sky (rays that leave without a hit): 30.9 %.
 
 | Component | Tier | First hit | Bremsstrahlung deposited | Neutrons deposited | Synchrotron deposited | Absorbed share of fusion |
 | --- | --- | --- | --- | --- | --- | --- |
-| Fiji lattice bodies | LATTICE | 0.1567 | 0.1358 | 0.0469 | 0.0031 | 1.63e-02 |
-| field-cage hoop bands | HOT | 0.0458 | 0.0397 | 0.0119 | 0.0009 | 4.76e-03 |
-| forward end plug | HOT | 0.0570 | 0.0494 | 0.0281 | 0.0011 | 6.02e-03 |
-| forward shadow shield | HOT | 0.0937 | 0.0813 | 0.0503 | 0.0019 | 9.94e-03 |
-| lattice tip blankets | HOT | 0.2609 | 0.2264 | 0.1280 | 0.0052 | 2.76e-02 |
-| magnetic manifold | HOT | 0.0233 | 0.0202 | 0.0070 | 0.0005 | 2.43e-03 |
-| nozzle coils | HOT | 0.0003 | 0.0003 | 0.0001 | 0.0000 | 3.39e-05 |
-| propulsion channels | HOT | 0.0012 | 0.0010 | 0.0003 | 0.0000 | 1.21e-04 |
-| seed coils | CRYO | 0.0204 | 0.0172 | 0.0062 | 0.0010 | 2.07e-03 |
-| thrust longerons | HOT | 0.0439 | 0.0288 | 0.0111 | 0.0088 | 3.56e-03 |
+| Fiji lattice bodies | LATTICE | 0.1547 | 0.1341 | 0.0462 | 0.0031 | 1.61e-02 |
+| field-cage hoop bands | HOT | 0.0490 | 0.0425 | 0.0127 | 0.0010 | 5.09e-03 |
+| forward end plug | HOT | 0.0556 | 0.0482 | 0.0274 | 0.0011 | 5.87e-03 |
+| forward shadow shield | HOT | 0.0935 | 0.0811 | 0.0501 | 0.0019 | 9.91e-03 |
+| lattice tip blankets | HOT | 0.2482 | 0.2153 | 0.1217 | 0.0050 | 2.62e-02 |
+| magnetic manifold | HOT | 0.0225 | 0.0195 | 0.0067 | 0.0005 | 2.35e-03 |
+| nozzle coils | HOT | 0.0002 | 0.0002 | 0.0001 | 0.0000 | 2.09e-05 |
+| propulsion channels | HOT | 0.0010 | 0.0009 | 0.0003 | 0.0000 | 1.06e-04 |
+| seed coils | CRYO | 0.0220 | 0.0185 | 0.0067 | 0.0011 | 2.24e-03 |
+| thrust longerons | HOT | 0.0440 | 0.0289 | 0.0111 | 0.0088 | 3.56e-03 |
 
-Drawn total 7.28 % of fusion power against the Track F 4e-05: the declared FT-12 x FT-13 advance is a factor 1,821. The Track F allocation by tier (proportions of the drawing):
+Drawn total 7.15 % of fusion power against the Track F 4e-05: the declared FT-12 x FT-13 advance is a factor 1,787. The Track F allocation by tier (proportions of the drawing):
 
 | Tier | Temperature | Drawn share | Proportional heat | Budget | Further shadowing required |
 | --- | --- | --- | --- | --- | --- |
-| LATTICE | 1000 K | 22.4 % | 25.31 GW | 100.00 MW | x 253 |
-| CRYO | 20 K | 2.8 % | 3.21 GW | 0.01 MW | x 321,360 |
-| HOT | 2500 K | 74.7 % | 112.83 GW | rest to HOT | - |
+| LATTICE | 1000 K | 22.5 % | 30.80 GW | 100.00 MW | x 308 |
+| CRYO | 20 K | 3.1 % | 4.27 GW | 0.01 MW | x 427,318 |
+| HOT | 2500 K | 74.3 % | 136.56 GW | rest to HOT | - |
 
 Stand-off a shield or part needs to subtend FT-12's 5e-4 of the sky on its own (half-angle where the cap = 5e-4):
 
 | Item | Radius | Distance now | Sky share now | Distance for 5e-4 |
 | --- | --- | --- | --- | --- |
-| casing aft face | 6.5 m | 26 m | 0.0152 | 145 m |
-| habitat rings | 31.5 m | 255 m | 0.0038 | 704 m |
-| T-A farm | 34.2 m | 270 m | 0.0040 | 764 m |
-| Brow | 45.0 m | 369 m | 0.0037 | 1,005 m |
+| casing aft face | 6.5 m | 29 m | 0.0120 | 145 m |
+| habitat rings | 31.5 m | 258 m | 0.0037 | 704 m |
+| T-A farm | 34.2 m | 274 m | 0.0039 | 764 m |
+| Brow | 45.0 m | 373 m | 0.0036 | 1,005 m |
 
 No drawn hardware reaches 5e-4 by distance alone: FT-12 is a property of the arrangement (shadowing by the shield, the curtain and edge-on blades), not a stand-off. Research problems carried: **RP-SYN** (1 % synchrotron needs a reflecting lattice face of about 0.99), **RP-BOOT** (ignition at partial field), **RP-DOSE** (below).
 
@@ -162,35 +166,35 @@ No drawn hardware reaches 5e-4 by distance alone: FT-12 is a property of the arr
 
 | Flow | Power |
 | --- | --- |
-| Fusion | 2,823.215 TW |
-| Charged products | 2,442.480 TW |
-| Bremsstrahlung | 331.345 TW |
-| Synchrotron | 28.232 TW |
-| Neutrons | 21.158 TW |
-| Curtain (soft X-rays to propellant) | 0.162 TW |
-| To hardware (FT-12 x FT-13, 4e-5) | 0.113 TW |
-| Escaped photons | 359.309 TW |
-| Escaped neutrons | 21.151 TW |
-| Plasma into nozzle | 2,442.642 TW |
-| Jet | 2,258.572 TW |
-| Nozzle losses (leave with the exhaust) | 184.070 TW |
+| Fusion | 3,416.422 TW |
+| Charged products | 2,955.688 TW |
+| Bremsstrahlung | 400.966 TW |
+| Synchrotron | 34.164 TW |
+| Neutrons | 25.603 TW |
+| Curtain (soft X-rays to propellant) | 0.196 TW |
+| To hardware (FT-12 x FT-13, 4e-5) | 0.137 TW |
+| Escaped photons | 434.806 TW |
+| Escaped neutrons | 25.596 TW |
+| Plasma into nozzle | 2,955.884 TW |
+| Jet | 2,733.137 TW |
+| Nozzle losses (leave with the exhaust) | 222.746 TW |
 
-Energy closes to 0.0e+00. Required nozzle efficiency 0.925 (FT-16 PROPOSED). Mass flow 12.25 kg/s = reacted 7.99 (He-3 4.79, D 3.20) + unburned 0.10 + hydrogen 4.16 kg/s; the curtain hydrogen is part of the hydrogen and counted once. The 0.1 deposited share applies only to soft X-rays in curtain sight lines; hard X-rays and neutrons are never credited to it.
+Energy closes to 0.0e+00. Required nozzle efficiency 0.925 (FT-16 PROPOSED). Mass flow 14.83 kg/s = reacted 9.67 (He-3 5.80, D 3.87) + unburned 0.12 + hydrogen 5.03 kg/s; the curtain hydrogen is part of the hydrogen and counted once. The 0.1 deposited share applies only to soft X-rays in curtain sight lines; hard X-rays and neutrons are never credited to it.
 
 ### 2,400 K HOT section (II-F, FT-15)
 
 | Quantity | Value |
 | --- | --- |
-| Drive heat / other committed / design (10 % reserve, S0 excluded) | 112.9 / 3.07 / 127.6 GW |
+| Drive heat / other committed / design (10 % reserve, S0 excluded) | 136.7 / 3.07 / 153.7 GW |
 | Surface / lithium vapour / source walls | 2400 / 2450 / 2500 K |
 | Lithium vapour pressure | 4.2 MPa |
-| Vapour flow (latent 20 MJ/kg) vs WSI liquid flow | 6,380 vs 12,185 kg/s |
-| Planform (WSI) | 41,451 m2 (15,763 m2) |
-| Three blades, r 6.5 to 60 m, HOT length (WSI) | 258 m (172 m) |
-| Masses: area / transport / machinery / P13 bulkhead | 387 t / 2,584 t / 207 t / 45 t |
-| Pumping (liquid return) | 4.8 MW |
-| Expansion 300 to 2,450 K: C/C fins / Mo-Re trunks | 3.2 / 12.9 mm/m (3.3 m per trunk run; sliding fin clevises; trunk bellows every 20 m (13 per trunk run)) |
-| Frozen start (FDA-RQ-04) | 3.0 TJ at 5 % power: 9 min; keeping HOT above 454 K would take 0.25 GW |
+| Vapour flow (latent 20 MJ/kg) vs WSI liquid flow | 7,685 vs 12,185 kg/s |
+| Planform (WSI) | 49,929 m2 (15,763 m2) |
+| Three blades, r 6.5 to 87 m, HOT length (WSI) | 207 m (172 m) |
+| Masses: area / transport / machinery / P13 bulkhead | 467 t / 3,112 t / 249 t / 45 t |
+| Pumping (liquid return) | 5.8 MW |
+| Expansion 300 to 2,450 K: C/C fins / Mo-Re trunks | 3.2 / 12.9 mm/m (2.7 m per trunk run; sliding fin clevises; trunk bellows every 20 m (10 per trunk run)) |
+| Frozen start (FDA-RQ-04) | 3.7 TJ at 5 % power: 9 min; keeping HOT above 454 K would take 0.30 GW |
 | One blade of three lost | thrust limited to 73 % |
 | S0 (conditional, not credited) | 5.1 GW |
 
@@ -198,42 +202,42 @@ Blade trade (three blades kept, D-F; width chosen, PROTOTYPE r 60 m):
 
 | r outer | Span | HOT length | Growth vs WSI |
 | --- | --- | --- | --- |
-| 37 m | 74 m | 453 m | +281 m |
-| 50 m | 100 m | 318 m | +145 m |
-| 60 m | 120 m | 258 m | +86 m |
-| 70 m | 140 m | 218 m | +45 m |
-| 87 m | 174 m | 172 m | -1 m |
+| 37 m | 74 m | 546 m | +373 m |
+| 60 m | 120 m | 311 m | +139 m |
+| 75 m | 150 m | 243 m | +71 m |
+| 87 m | 174 m | 207 m | +34 m |
+| 100 m | 200 m | 178 m | +6 m |
 
 Only the radiating area scales as 1/T^4. Transport keeps 0.55 of the WSI per-watt mass (refractory walls at 4 MPa instead of liquid lithium at 300 K sensible heat), so HOT mass is dominated by transport, not fins. The P13 bulkhead becomes a refractory W/C-C stack; L2 (896 K), WARM (490 K) and LOW (320 K) keep their blades and their own budgets, separated from HOT by P13. The blades stay edge-on to the burn (planes through the axis), so only their aft edges and the off-axis plasma see them.
 
 ### P21b and the HOT budget without S0 (section 12)
 
-At jet power 2,259 TW the plume-photon share that fills the S0 credit is 73 ppm of jet power (784 ppm at WSI-1.1, scaling as 1/P_jet). S0 (5.1 GW) is not credited; the HOT design carries a 11.6 GW reserve on its own area.
+At jet power 2,733 TW the plume-photon share that fills the S0 credit is 60 ppm of jet power (784 ppm at WSI-1.1, scaling as 1/P_jet). S0 (5.1 GW) is not credited; the HOT design carries a 14.0 GW reserve on its own area.
 
 ### Operating sequence (II-G)
 
 | State | Lattice | Field | Fusion | Duration | Energy |
 | --- | --- | --- | --- | --- | --- |
 | Cold | 300 (yard) / coast | 0 | 0 | - | - |
-| Seed-field preparation | 300 | 5 T seed (REBCO, 20 K) | 0 | 22 min on L2 | 13.8 GJ electrical |
-| Lattice thermal conditioning | 300 -> 650 (activation) | 5 T | 0 | 1.6 h on L2 heaters | 0.06 TJ |
-| Field establishment (thermal bootstrap) | 650 -> 1,000 | 5 -> 132 T | low-power burn ~10 TW at partial field | ~10-20 min | 9.57 TJ field from thermal free energy (canon energy rule) + 0.06 TJ sensible |
+| Seed-field preparation | 300 | 5 T seed (REBCO, 20 K) | 0 | 26 min on L2 | 16.1 GJ electrical |
+| Lattice thermal conditioning | 300 -> 650 (activation) | 5 T | 0 | 1.9 h on L2 heaters | 0.07 TJ |
+| Field establishment (thermal bootstrap) | 650 -> 1,000 | 5 -> 132 T | low-power burn ~10 TW at partial field | ~10-20 min | 11.16 TJ field from thermal free energy (canon energy rule) + 0.07 TJ sensible |
 | HOT thaw at low power | 1,000 (held) | 132 T | <= 5 % of design | ~10 min (FDA-RQ-04: lithium frozen between burns) | ~3 TJ into the HOT hardware |
-| Ignition to design power | 1,000 (held +-1 K) | 132 T | -> 2823 TW | thrust ramp >= 60 s (jerk-limited, PSA case T-1) | - |
+| Ignition to design power | 1,000 (held +-1 K) | 132 T | -> 3416 TW | thrust ramp >= 60 s (jerk-limited, PSA case T-1) | - |
 | Sustained burn | 1,000 +-1 | 132 T | set by feed | days | - |
 | Throttle transitions | 1,000 +-1 | held | feed-controlled, <= 2 %/s | - | - |
 | Controlled shutdown | 1,000 -> 620 | held (release 550 K) | feed ramp to zero, 60 s | 60 s | - |
 | Hot standby | 620 | 132 T frozen (between release 550 K and activation 650 K) | 0 | weeks (coast) | heater power to cover the isolation leak |
-| Restart from standby | 620 -> 1,000 | held | bootstrap burn | ~5 min | 0.06 TJ sensible |
+| Restart from standby | 620 -> 1,000 | held | bootstrap burn | ~5 min | 0.07 TJ sensible |
 | Emergency shutdown (R8) | held | held | 0.3 s detection + 2 s feed ramp; burn-down 0.10 s | 2.3 s | - |
-| Loss of lattice cooling (trip) | +0.6 K/s | rises toward 150 T | feed trip <= 0.5 s | saturation in 160 s, quench in 638 s | quench: 9.57 TJ to the flush dump |
+| Loss of lattice cooling (trip) | +0.5 K/s | rises toward 150 T | feed trip <= 0.5 s | saturation in 186 s, quench in 744 s | quench: 11.16 TJ to the flush dump |
 
 Startup options (FDA-RQ-03):
 
 | Option | Time | Mass | Verdict |
 | --- | --- | --- | --- |
-| S-A L2 electrical charge of the full field | 253.23 h | 0 t | first ignition only: days |
-| S-B Dedicated startup store (Li-ion 150 Wh/kg) | 1.00 h | 17,726 t | rejected: the store would weigh as much as the ship |
+| S-A L2 electrical charge of the full field | 295.22 h | 0 t | first ignition only: days |
+| S-B Dedicated startup store (Li-ion 150 Wh/kg) | 1.00 h | 20,666 t | rejected: the store would weigh as much as the ship |
 | S-C Hot standby (frozen field) | 0.00 h | 12 t | preferred between burns: no field energy to replace; the cage stays loaded (creep, fatigue, stored-energy hazard) |
 | S-D Thermal bootstrap from a low-power burn | 0.30 h | 0 t | preferred for every start with a seed field: the canon energy rule allows thermal free energy; ignition at partial field is RP-BOOT |
 
@@ -251,7 +255,81 @@ R8 reconciliation: the event is a shutdown (emergency thrust reduction), not a s
 | T-6 | One channel lost | 25 % of thrust removed at one pickup within 0.1 s; optical gating moves flux to the opposite channel (or cuts it) within 1 s | differential thrust case |
 | T-7 | Surge (FD-S1) | same jet power, more reaction mass; 1.0-1.36 g for minutes | ~1.0 (ramped) |
 
-### Crew dose behind the drive (RP-DOSE, Track R)
+### Crew dose behind the drive (RP-DOSE)
 
-Neutron power 21.2 TW; habitat 439 m from the burn. Unshielded 891,722 Sv/s; behind the hardware shadow shield (1e-4) 321,020 Sv/h. A 50 mSv budget over 28.7 burn days needs attenuation 2.3e-14: by the shield alone about 2.2 m more LiH, +629 t dry (about 3x in departure mass). The propellant farm in the line of sight is a hydrogen shield whose column is not yet computed, so the reference does not include this mass. This is the largest open item after CP2.
+The habitat rings sit aft of the propellant farm, so the farm does not shadow them; the forward shield does it alone. Neutron power 25.6 TW, rings 325 m from the burn: unshielded 1,962,118 Sv/s. The shield is therefore sized for the crew, not only the hardware: attenuation 1e-14 = 3.2 m LiH behind 6 cm W. Mission dose from the drive over 28.7 burn days: neutrons 48.6 mSv, hard photons 0.0003 mSv, against a 50 mSv planning budget (closes). Scatter from the HOT blades and capture gammas in the shield stay OPEN.
 
+
+## CP3: whole-ship convergence, structure handover, tanks, mass properties, crew profiles
+
+### Coupled convergence (II-I)
+
+Every iteration now carries the whole-ship consequences: thrust → fusion power → core layout → exposure, cage, drive → HOT area and blade length → propellant → T-A farm and LOW growth → ship length → casing and thrust-path mass (stability included) → departure mass. Convergence step < 0.5 %.
+
+| Structure | Departure | Dry | Drive | HOT | Structure | Thrust | Fusion | Ship length shift | Iterations |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Fortress keel | 58,136 t | 20,667 t | 7,398 t | 3,873 t | 2,488 t | 285 MN | 3,416 TW | +67 m | 12 |
+| existing H rails | no closure (diverges: stability of the long thrust path) | | | | | | | | |
+| Fortress keel + MAT2 | 54,534 t | 19,387 t | 7,092 t | 3,637 t | 2,071 t | 267 MN | 3,201 TW | +52 m | 12 |
+
+Whole-ship closure scan (quick runs, Fortress keel; departure mass by FT-14 working strength, lattice state and departure acceleration):
+
+| FT-14 working | Lattice | 0.136 g | 0.25 g | 0.35 g | 0.5 g |
+| --- | --- | --- | --- | --- | --- |
+| 3 MJ/kg | 1000 K | 25.1 kt | 38.3 kt | 58.0 kt | no closure |
+| 3 MJ/kg | 1100 K | 23.3 kt | 33.5 kt | 47.3 kt | no closure |
+| 6 MJ/kg | 1000 K | 21.0 kt | 27.3 kt | 35.0 kt | 53.4 kt |
+| 6 MJ/kg | 1100 K | 20.0 kt | 25.1 kt | 31.2 kt | 44.7 kt |
+| 9 MJ/kg | 1000 K | 19.9 kt | 24.7 kt | 30.2 kt | 41.9 kt |
+| 9 MJ/kg | 1100 K | 19.0 kt | 23.0 kt | 27.6 kt | 36.9 kt |
+
+The Fortress keel (r 10 m) is the lead load path. MAT2 is reported as the alternative and is not promoted (owner rule); the existing H rails at r 5 m are too slender for a path this long.
+
+Thrust path (lead): Fortress keel, r 10 m, length 312 m, root load 399 MN (ultimate 1.4), strength governs, 403 t.
+
+### Propellant, tanks and LOW (T-A)
+
+| Species | Loaded | WSI-1.1 | Volume | Growth |
+| --- | --- | --- | --- | --- |
+| helium-3 | 14,660 t | 4,124 t | 257,020 m3 | x 3.55 |
+| deuterium | 9,789 t | 2,754 t | 61,388 m3 | x 3.55 |
+| hydrogen | 13,020 t | 3,663 t | 189,898 m3 | x 3.55 |
+
+T-A keeps its 13 vessels and gains an inner ring of 6 (R 14 m, a 6.45 m; clearances 0.85 m to the outer ring and 1.05 m to the casing); all 19 then stretch to 231 m (WSI 95 m; stretch-only alternative +243 m). Cryocooler input 3.46 MW; LOW grows 32.8 m to restore its one-loop margin. The habitat is unchanged and moves forward with everything forward of HOT.
+
+### Mass properties and attitude
+
+| Item | Mass | x |
+| --- | --- | --- |
+| rest of ship (WSI bodies less drive, HOT, tankage) | 1,837 t | 110 m |
+| Fiji drive | 7,398 t | -163 m |
+| HOT section | 3,873 t | -30 m |
+| primary structure + thrust path | 2,488 t | 107 m |
+| tankage | 5,183 t | 292 m |
+
+Ship x -211 to 415 m: 626 m (WSI-1.1 356 m). CG full 199 m, empty 41 m (travel 159 m). Pitch inertia full 1.83e+12 kg m2. A 0.1 deg thrust misalignment at full thrust makes 199 MN m; thrust-vector control is differential channel flux (T-6), not RCS.
+
+### Acceleration profiles and the crew (II-J)
+
+| Profile | Total burn | Max | Longest burn | Upright work | Couch week |
+| --- | --- | --- | --- | --- | --- |
+| constant thrust | 28.7 d | 1.36 g | 10.0 d | yes | yes |
+| acceleration-limited 0.25 g | 90.6 d | 0.25 g | 22.6 d | yes | yes |
+| acceleration-limited 0.5 g | 45.3 d | 0.50 g | 11.3 d | yes | yes |
+| acceleration-limited 1.0 g | 29.6 d | 1.00 g | 10.0 d | yes | yes |
+| acceleration-limited 1.36 g | 28.7 d | 1.36 g | 10.0 d | yes | yes |
+
+Fly acceleration-limited at 1.0 g (ship and crew cap): constant thrust until 1.0 g, then throttled. 0.5 g departure stays the sizing requirement; 1.36 g only as an approved surge. Limits imported from FORTRESS FX-H2 (not independent medical facts).
+
+Missions at the 1.0 g cap (round trip, 0.016 c ceiling, full return reserve):
+
+| Destination | Cruise | Round trip | Propellant used |
+| --- | --- | --- | --- |
+| Mars (1.5 AU) | 0.0036 c | 9 d | 33 % |
+| Jupiter (5.2 AU) | 0.0069 c | 17 d | 58 % |
+| Saturn (9.5 AU) | 0.0096 c | 22 d | 76 % |
+| Neptune (30 AU) | 0.0160 c | 37 d | 100 % |
+| Kuiper belt (50 AU) | 0.0160 c | 51 d | 100 % |
+| Heliopause (120 AU) | 0.0160 c | 102 d | 100 % |
+| Solar gravitational lens (550 AU) | 0.0160 c | 412 d | 100 % |
+| Deep space (2,000 AU) | 0.0160 c | 1459 d | 100 % |

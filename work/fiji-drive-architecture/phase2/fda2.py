@@ -78,14 +78,16 @@ P = dict(
     lattice_to_virial=0.20,                # Fiji lattice body share of the virial floor (FT-14 adopted 0.3 = lattice 0.2 + cryostats 0.1)
     cryostat_to_virial=0.10,
     # radiation / shielding
-    shield_neutron_attenuation=1e-4,       # PROTOTYPE design attenuation of the forward shadow shield (crew dose: Track R RP-DOSE)
+    shield_neutron_attenuation=1e-14,      # PROTOTYPE design attenuation of the forward shadow shield, set by the crew dose (RP-DOSE, crew_dose());
+                                           # the habitat rings sit aft of the propellant farm, so the shield is their only neutron shadow
     LiH_removal_per_cm=0.10,               # LITERATURE removal cross-section ~0.1 /cm (2.45 MeV, LiH)
     shield_W_cm=6.0,                       # gamma/X-ray layer
     shield_hot_face_kg_m2=150.0,           # HOT-cooled C/C-W hot face
     # nozzle, manifold and channels (IMPORTED Phase I scaling: 150 t at 261 TW, sqrt power), split by assembly
     nozzle_ref_t=150.0, nozzle_ref_W=261.27e12,
     # thermal tiers
-    hot_r_outer_m=60.0,   # PROTOTYPE: three HOT blades widened from r 37 to r 60 m (trade in hot_system) so HOT stays <= 1.5x the WSI length
+    hot_r_outer_m=87.0,   # PROTOTYPE: three HOT blades widened from r 37 to r 87 m (quick coupled trade: r 60 -> 62.0 kt, 75 -> 57.9, 87 -> 56.4,
+                          # 100 -> 55.7 kt departure): the extra length a narrow HOT forces costs casing, thrust path and stability mass
     hot_T_K=2400.0, tip_T_K=2500.0, lattice_T_K=1000.0, cage_T_K=400.0, seed_T_K=20.0,
     lattice_budget_W=0.10e9,               # what the lattice loop may take (regenerative H2 + an 896 K section): see thermal tiers
     # structure (Fortress materials; PSA rules)
@@ -95,6 +97,8 @@ P = dict(
     L2_electric_W=10.5e6, L1_electric_W=100e6,
     # mission
     cruise_caps_g=(0.25, 0.5, 1.0, 1.36),
+    inner_ring_vessels=6, inner_ring_R_m=14.0,   # PROTOTYPE T-A growth: 6 more vessels (a 6.45 m) inside the 13-vessel ring before stretching
+    casing_t_per_m=2.25,                   # PROTOTYPE casing, frames and utility runs per metre of added ship length (0.6 x WSI structure per m)
 )
 
 
@@ -591,7 +595,7 @@ def hot_system(Q_drive, base, wsi, p=P, F=None):
     blades = len(R['blades']); width = p['hot_r_outer_m']-R['r_root']
     length = planform/(blades*width)
     trade = [dict(r_outer_m=ro, hot_length_m=planform/(blades*(ro-R['r_root'])), span_m=2*ro,
-                  growth_vs_wsi_m=planform/(blades*(ro-R['r_root']))-R['hot_length_m']) for ro in (37.0, 50.0, 60.0, 70.0, 87.0)]
+                  growth_vs_wsi_m=planform/(blades*(ro-R['r_root']))-R['hot_length_m']) for ro in (37.0, 60.0, 75.0, 87.0, 100.0)]
     hot_rows = base['hot_rows_t']
     # split the WSI HOT rows: area (fins + manifolds + panels) vs transport (H6a trunks, pumps, inventory)
     area_t_per_m2 = (hot_rows['HOT fin manifolds']+hot_rows['radiators_thermal (historical)'])*1e3/(base['hot_capacity_W']/base['hot_flux_W_m2_planform'])
@@ -723,12 +727,12 @@ MAT = {
 }
 
 
-def thrust_path(F, m0_t, base, wsi, layout_name, p=P):
+def thrust_path(F, m0_t, base, wsi, layout_name, p=P, extra_m=0.0):
     """Axial path from the thrust ring (x -135.25) forward. Inertial load at a station = acceleration x mass forward of it. Mass split
     (PROTOTYPE from the WSI CG): T-A farm + propellant at x 109-204, the rest spread over the casing. Members sized for 1.4 x load
     (strength) and for global stability (Euler, 1.95) with the members' own radius; the existing rails sit at r 5 m."""
     a = F/(m0_t*1e3)
-    farm_x = wsi['dimensions']['farm_x']; L_path = farm_x[0]-X_THRUST_RING
+    farm_x = wsi['dimensions']['farm_x']; L_path = farm_x[0]-X_THRUST_RING+extra_m
     prop = m0_t-base['dry_t']*(m0_t/base['departure_t'])**0.0      # carried mass ahead of the farm station is mostly propellant
     M_farm = 0.78*m0_t                                             # propellant + tankage + farm structure at the farm (WSI CG 125.8 m)
     P_root = F*p['ultimate_factor']
@@ -759,6 +763,27 @@ def thrust_path(F, m0_t, base, wsi, layout_name, p=P):
 # M. Coupled convergence
 # ---------------------------------------------------------------------------------------------------------------------------------
 
+def ship_growth(loaded_t, hot, wsi, p=P):
+    """Whole-ship lengths that follow the drive and the propellant (PROTOTYPE placements, all forward of HOT):
+    HOT growth (FT-15 blades), T-A farm growth, LOW extension for the larger cryogenic load. The T-A ring of 13 vessels gets an inner ring
+    of p['inner_ring_vessels'] vessels (same radius 6.45 m, at R 14 m, inside the outer ring's 21.3 m inner edge) before it stretches."""
+    t = wsi['tanks']; v0 = t['vessels'][0]; L0 = v0['x'][1]-v0['x'][0]; n0 = len(t['vessels'])
+    g = loaded_t/wsi['ledger']['propellant_loaded_t']                       # every species grows by the same factor (shares fixed by ve)
+    n = n0+p['inner_ring_vessels']
+    farm_len = L0*max(1.0, g*n0/n)
+    cryo0 = wsi['thermal_ledger']['cryo_input_W']; low = wsi['thermal_ledger']['low']
+    cryo = cryo0*(1+(n*farm_len/(n0*L0)-1)*0.75)                          # ingress ~ vessel surface (heads unchanged)
+    low_ext = max(0.0, (cryo-cryo0)-low['one_loop_margin_W'])*1.1/(800.0*3*30.5)
+    dhot = max(0.0, hot['hot_length_m']-hot['wsi_hot_length_m'])
+    shift = dhot+low_ext                                                    # everything forward of LOW moves forward by this
+    farm_x = [wsi['dimensions']['farm_x'][0]+shift, wsi['dimensions']['farm_x'][0]+shift+farm_len]
+    added = shift+(farm_len-L0)                                             # new casing length
+    return dict(growth=g, vessels=n, inner_ring_vessels=p['inner_ring_vessels'], inner_ring_R_m=p['inner_ring_R_m'], farm_length_m=farm_len,
+                wsi_farm_length_m=L0, stretch_m=farm_len-L0, cryo_input_W=cryo, low_extension_m=low_ext, hot_growth_m=dhot,
+                forward_shift_m=shift, farm_x=farm_x, added_casing_m=added,
+                added_casing_t=added*p['casing_t_per_m'])
+
+
 def converge(base, wsi, p=P, a0_g=A_DESIGN_G, structure='Fortress keel', mat2=False, history=None, quick=False, T_lat=1000.0, m_start=23673.7):
     """Iterate departure mass -> thrust -> fusion power -> core layout -> radiation, cage, drive -> HOT -> structure -> tanks -> mass,
     until the departure step is under 0.5 %."""
@@ -776,11 +801,12 @@ def converge(base, wsi, p=P, a0_g=A_DESIGN_G, structure='Fortress keel', mat2=Fa
         drv = drive_masses(L, P_fus, F, cage, rad, p)
         Q_drive = base['f_abs']*P_fus
         hot = hot_system(Q_drive, base, wsi, p)
-        path = thrust_path(F, m0, base, wsi, structure, p)
-        struct = base['structure_fe_t']*1e3-wsi_path+path['mass_kg']-(304.8e3 if mat2 else 0.0)
+        gr = ship_growth(m0*(1-1/R4)*(1+k_r) if it == 0 else U_prev*(1+k_r)/1e3, hot, wsi, p)
+        path = thrust_path(F, m0, base, wsi, structure, p, extra_m=gr['forward_shift_m'])
+        struct = base['structure_fe_t']*1e3-wsi_path+path['mass_kg']-(304.8e3 if mat2 else 0.0)+gr['added_casing_t']*1e3
         core = (base['fixed_other_t']*1e3+drv['total_kg']+hot['total_kg']+struct)
         den = 1-(k_t+k_r)*(R4-1)
-        end = core/den; U = end*(R4-1); m_new = (end+U)/1e3
+        end = core/den; U = end*(R4-1); m_new = (end+U)/1e3; U_prev = U
         step = (m_new-m0)/m0
         hist.append(dict(iteration=it, departure_t=m_new, step_pct=100*step, thrust_MN=F/1e6, fusion_TW=P_fus/1e12, drive_t=drv['total_kg']/1e3,
                          hot_t=hot['total_kg']/1e3, structure_t=struct/1e3, end_t=end/1e3, usable_t=U/1e3))
@@ -795,68 +821,121 @@ def converge(base, wsi, p=P, a0_g=A_DESIGN_G, structure='Fortress keel', mat2=Fa
     L = layout(P_fus, T_lat, p); rad = radiation(L, P_fus, base, p); tr = tiers(rad, P_fus, base['f_abs'], p)
     cage = field_and_cage(L, P_fus, rad, p, tr)
     drv = drive_masses(L, P_fus, F, cage, rad, p); hot = hot_system(base['f_abs']*P_fus, base, wsi, p)
-    path = thrust_path(F, m0, base, wsi, structure, p)
-    struct = base['structure_fe_t']*1e3-wsi_path+path['mass_kg']-(304.8e3 if mat2 else 0.0)
+    gr = ship_growth(U_prev*(1+k_r)/1e3, hot, wsi, p)
+    path = thrust_path(F, m0, base, wsi, structure, p, extra_m=gr['forward_shift_m'])
+    struct = base['structure_fe_t']*1e3-wsi_path+path['mass_kg']-(304.8e3 if mat2 else 0.0)+gr['added_casing_t']*1e3
     core = base['fixed_other_t']*1e3+drv['total_kg']+hot['total_kg']+struct
     end = core/(1-(k_t+k_r)*(R4-1)); U = end*(R4-1)
     ship = dict(departure_t=(end+U)/1e3, end_t=end/1e3, dry_t=(end-k_r*U)/1e3, propellant_usable_t=U/1e3,
                 propellant_loaded_t=U*(1+k_r)/1e3, tankage_t=k_t*U/1e3, drive_t=drv['total_kg']/1e3, hot_t=hot['total_kg']/1e3,
                 structure_t=struct/1e3, fixed_other_t=base['fixed_other_t'], thrust_MN=F/1e6, jet_TW=P_jet/1e12, fusion_TW=P_fus/1e12,
                 absorbed_GW=base['f_abs']*P_fus/1e9, end_accel_g=F/end/G0, wsi_thrust_path_t=wsi_path/1e3, thrust_path_t=path['mass_kg']/1e3)
-    return dict(structure=structure, mat2=mat2, history=hist, ship=ship, layout=L, radiation=rad, tiers=tr, cage=cage, drive=drv, hot=hot, path=path)
+    return dict(structure=structure, mat2=mat2, history=hist, ship=ship, growth=ship_growth(ship['propellant_loaded_t'], hot, wsi, p), layout=L, radiation=rad, tiers=tr, cage=cage, drive=drv, hot=hot, path=path)
 
 
 
-def crew_dose(ship, rad, drv, tk, prof, p=P):
-    """RP-DOSE (Track R research problem): neutron dose at the habitat behind the forward shadow shield, which is sized for the hardware
-    (attenuation 1e-4), and what closing a crew budget by the shield alone would cost. The propellant farm between drive and habitat is a
-    strong hydrogen shield, but its line-of-sight column is not computed yet (OPEN)."""
+def crew_dose(ship, rad, drv, tk, prof, hot, p=P):
+    """RP-DOSE (Track R research problem): neutron and hard-photon dose at the habitat rings behind the forward shadow shield. The rings
+    (x ~94-109) sit aft of the propellant farm (x 109 forward), so the farm does not shadow them; the shield alone does. HOT growth moves
+    the rings forward with everything else forward of HOT."""
     P_n = ship['fusion_TW']*1e12*rad['split']['neutron']
     E_n = 2.45*MEV                                     # D-D neutrons dominate the D-He3 side reactions (14.1 MeV D-T secondaries ignored)
     sil = {r['item']: r for r in rad['silhouette']['rows']}
-    d = sil['habitat rings']['distance_m']+tk['stretch_m']
+    d = sil['habitat rings']['distance_m']+tk['forward_shift_m']
     flux = P_n/E_n/(4*math.pi*(d*100)**2)              # n/cm2/s, unshielded
     h = 4.0e-10                                        # LITERATURE (ICRP 74, recalled) ambient dose per fluence at ~2.5 MeV, Sv cm2
     burn_s = prof[0]['total_burn_days']*DAY
     budget_Sv = 0.05                                   # PROTOTYPE: 50 mSv from the drive over all four burns (Track R planning value)
-    rate_allowed = budget_Sv/burn_s
-    att_needed = rate_allowed/(flux*h)
-    extra_efolds = max(0.0, math.log(p['shield_neutron_attenuation']/att_needed))
-    extra_cm = extra_efolds/p['LiH_removal_per_cm']
-    area = math.pi*drv['shield_radius_m']**2
-    extra_t = area*extra_cm/100*p['rho_LiH']/1e3
-    return dict(evidence='THEORY (inverse square, exponential removal) + LITERATURE (ICRP 74 recalled, LiH removal) + PROTOTYPE budget',
+    n_Sv = flux*h*p['shield_neutron_attenuation']*burn_s
+    LiH_cm = math.log(1/p['shield_neutron_attenuation'])/p['LiH_removal_per_cm']
+    # hard photons through the shield: W layer + LiH, per bremsstrahlung band at its geometric mean energy; tissue mu_en ~ water
+    P_b = ship['fusion_TW']*1e12*rad['split']['bremsstrahlung']; bands = rad['brems_bands']
+    ph_Gy_s = 0.0
+    for (lo, hi), (k, share) in zip(BANDS_KEV, bands.items()):
+        E = math.sqrt(lo*hi)
+        muW = mu_at('W', E)[0]*p['rho_W']/1e3; muL = mu_at('LiH', E)[0]*p['rho_LiH']/1e3
+        T = math.exp(-muW*p['shield_W_cm']-muL*LiH_cm)
+        Iflux = P_b*share*T/(4*math.pi*d*d)            # W/m2
+        mu_en_tissue = mu_at('C', E)[1]*0.1            # m2/kg, carbon as a tissue proxy (ESTIMATE)
+        ph_Gy_s += Iflux*mu_en_tissue
+    ph_Sv = ph_Gy_s*burn_s
+    shield_t = drv['forward_shield']/1e3 if isinstance(drv.get('forward_shield'), float) else None
+    return dict(evidence='THEORY (inverse square, exponential removal) + LITERATURE (ICRP 74, XCOM recalled) + PROTOTYPE budget',
                 neutron_W=P_n, habitat_distance_m=d, unshielded_flux_n_cm2_s=flux, unshielded_Sv_s=flux*h,
-                with_hardware_shield_Sv_h=flux*h*p['shield_neutron_attenuation']*3600, budget_Sv=budget_Sv, burn_days=burn_s/DAY,
-                attenuation_needed=att_needed, extra_LiH_m=extra_cm/100, extra_shield_t=extra_t,
-                note='Not in the reference mass: the propellant farm sits in the line of sight and is a hydrogen-rich shield; its column and '
-                     'the scatter from the edge-on HOT blades are OPEN (RP-DOSE). If the shield alone closes it, add the extra LiH above '
-                     '(dry mass, multiplied about 3x into departure mass).')
+                shield_attenuation=p['shield_neutron_attenuation'], LiH_m=LiH_cm/100, W_cm=p['shield_W_cm'],
+                neutron_Sv_mission=n_Sv, photon_Sv_mission=ph_Sv, total_Sv_mission=n_Sv+ph_Sv, budget_Sv=budget_Sv,
+                burn_days=burn_s/DAY, closes=(n_Sv+ph_Sv) <= budget_Sv,
+                note='The rings are not in the propellant farm\'s shadow (they sit aft of it), so the forward shield carries the whole crew '
+                     'budget. Scatter from the edge-on HOT blades and capture gammas in the shield are OPEN (RP-DOSE).')
 
 
 # ---------------------------------------------------------------------------------------------------------------------------------
 # N. Propellant and tanks (T-A), O. profiles and missions, P. human
 # ---------------------------------------------------------------------------------------------------------------------------------
 
-def tanks(ship, base, wsi, rec):
-    sh = rec['corrected']['species_share_of_usable']; prop = wsi['propellant']; t = wsi['tanks']
+def tanks(ship, base, wsi, rec, gr):
+    sh = rec['corrected']['species_share_of_usable']; prop = wsi['propellant']
     loaded = ship['propellant_loaded_t']; out = {}
     for sp, key in (('helium-3', 'he3'), ('deuterium', 'd'), ('hydrogen', 'h')):
         dens = prop['allowances']['density_kg_m3'][sp.replace('-', '_') if sp != 'helium-3' else 'helium_3']
         m = loaded*sh[key]; cap_wsi = prop['capacity_m3'][sp]; fill = prop['fill'][sp]
         need = m*1e3/dens/fill
         out[sp] = dict(loaded_t=m, wsi_loaded_t=wsi['ledger']['loaded_by_species_t'][sp], volume_m3=need, wsi_volume_m3=cap_wsi, growth=need/cap_wsi)
-    vessels = t['vessels']; L_farm = t['vessels'][0]['x'][1]-t['vessels'][0]['x'][0]
-    g = max(v['growth'] for v in out.values())
-    # option 1: stretch the 13 vessels (same radius); option 2: keep length, add an inner ring of vessels (r 14 m)
-    stretch_m = L_farm*(g-1)
-    cryo_W = wsi['thermal_ledger']['cryo_input_W']*(1+(g-1)*0.75)      # ingress ~ surface: area grows ~ length (heads unchanged)
+    n0 = len(wsi['tanks']['vessels']); L0 = gr['wsi_farm_length_m']
+    alt_stretch = L0*(gr['growth']-1)
     low = wsi['thermal_ledger']['low']
-    return dict(evidence='WSI (T-A vessels, densities, fill) + DERIVED', species=out, governing_growth=g, farm_length_m=L_farm,
-                stretch_m=stretch_m, new_farm_x=[vessels[0]['x'][0], vessels[0]['x'][1]+stretch_m], cryo_input_W=cryo_W,
-                low_one_loop_margin_W=low['one_loop_margin_W']-(cryo_W-wsi['thermal_ledger']['cryo_input_W'])*1.0,
-                note='T-A kept: 13 vessels stretched forward by the governing species growth. Cryocooler input grows with the vessel surface; '
-                     'the LOW one-loop margin (90 kW) is consumed and LOW needs the T1-A boundary move or more area (section N).')
+    return dict(evidence='WSI (T-A vessels, densities, fill) + DERIVED + PROTOTYPE arrangement', species=out, governing_growth=gr['growth'],
+                vessels=gr['vessels'], inner_ring=dict(n=gr['inner_ring_vessels'], R_m=gr['inner_ring_R_m'], a_m=6.45,
+                clearance_to_outer_m=(27.75-6.45)-(gr['inner_ring_R_m']+6.45), clearance_to_casing_m=gr['inner_ring_R_m']-6.45-6.5),
+                farm_length_m=gr['farm_length_m'], wsi_farm_length_m=L0, stretch_m=gr['stretch_m'], new_farm_x=gr['farm_x'],
+                alternative_stretch_only_m=alt_stretch, cryo_input_W=gr['cryo_input_W'],
+                low_one_loop_margin_before_W=low['one_loop_margin_W']-(gr['cryo_input_W']-wsi['thermal_ledger']['cryo_input_W']),
+                low_extension_m=gr['low_extension_m'],
+                note='T-A kept and extended: an inner ring of 6 vessels (same 6.45 m radius, R 14 m) first, then all 19 stretched forward. '
+                     'Stretch-only (13 vessels) is the alternative. Cryocooler input grows with vessel surface; LOW restores its one-loop margin '
+                     '(+10 %) by growing on its 3 x 30.5 m blades (as WSI-D8, ~800 W/m2 planform at 320 K, PROTOTYPE).')
+
+
+def mass_properties(ship, base, wsi, ref, tk, p=P):
+    """Whole-ship CG, length and pitch inertia (coarse: point and rod masses on the axis, WSI frame). Everything forward of HOT moves forward
+    by the HOT growth; the farm stretches forward by the tank growth (both PROTOTYPE placements)."""
+    L = ref['layout']; hot = ref['hot']; drv = ref['drive']['items_kg']
+    mp = wsi['ledger']['mass_properties']; full, empty = mp['left 1.0'], mp['left 0.0']
+    farm0 = wsi['dimensions']['farm_x']; x_farm0 = 0.5*(farm0[0]+farm0[1])
+    gr = ref['growth']; dL = gr['forward_shift_m']
+    x_vertex, x_hot_wsi = -170.0, -47.0                                  # PROTOTYPE centroids of the removed WSI rows (Phase I)
+    rest_t = empty['mass_t']-base['drive_package_t']-base['hot_system_t']-base['tankage_t']
+    rest_x = (empty['mass_t']*empty['cg_m'][0]-base['drive_package_t']*x_vertex-base['hot_system_t']*x_hot_wsi
+              - base['tankage_t']*x_farm0)/rest_t + dL
+    mid = lambda a: 0.5*(a[0]+a[1])
+    xd = dict(field_system=mid(L['plasma_x']), tip_blankets=mid(L['plasma_x']), forward_shield=mid(L['shield']['x']),
+              magnetic_manifold=mid(L['manifold']['x']), propulsion_channels=mid(L['channels']['x']), nozzles=mid(L['nozzles']['x']),
+              thrust_longerons=mid(L['longerons']['x']), service_bay=mid(L['service_bay']['x']))
+    drive_t = sum(drv.values())/1e3; drive_x = sum(drv[k]/1e3*xd[k] for k in drv)/drive_t
+    hot_x0 = wsi['dimensions']['radiator_envelope']['hot_x'][0]; hot_x = hot_x0+0.5*hot['hot_length_m']
+    farm = gr['farm_x']; x_farm = mid(farm)
+    x_aft = L['nozzles']['x'][0]; x_fwd = wsi['dimensions']['brow_x'][1]+dL+gr['stretch_m']
+    x_struct = 0.5*(L['longerons']['x'][0]+x_fwd)
+    items = [('rest of ship (WSI bodies less drive, HOT, tankage)', rest_t, rest_x), ('Fiji drive', drive_t, drive_x),
+             ('HOT section', ship['hot_t'], hot_x), ('primary structure + thrust path', ship['structure_t'], x_struct),
+             ('tankage', ship['tankage_t'], x_farm)]
+    dry_t = sum(m for _, m, _ in items)
+    prop = ship['propellant_loaded_t']
+
+    def state(m_prop):
+        M = dry_t+m_prop; X = (sum(m*x for _, m, x in items)+m_prop*x_farm)/M
+        I = sum(m*1e3*(x-X)**2 for _, m, x in items)+m_prop*1e3*((x_farm-X)**2+(farm[1]-farm[0])**2/12)
+        I += ship['structure_t']*1e3*(x_fwd-x_aft)**2/12
+        return dict(mass_t=M, cg_x_m=X, I_pitch_kg_m2=I)
+    f, e = state(prop), state(ship['propellant_loaded_t']-ship['propellant_usable_t'])
+    F = ship['thrust_MN']*1e6
+    return dict(evidence='DERIVED (WSI mass properties, coarse axial placement) + PROTOTYPE centroids', items=[dict(item=a, mass_t=m, x_m=x) for a, m, x in items],
+                forward_shift_m=dL, farm_x=farm, ship_x=[x_aft, x_fwd], ship_length_m=x_fwd-x_aft, wsi_length_m=wsi['dimensions']['ship_length_m'],
+                full=f, empty=e, cg_travel_m=f['cg_x_m']-e['cg_x_m'], thrust_lever_full_m=f['cg_x_m']-L['nozzles']['x'][1],
+                misalignment_torque_0p1deg_MNm=F*math.sin(math.radians(0.1))*(f['cg_x_m']-L['nozzles']['x'][1])/1e6,
+                note='Thrust-vector control by differential channel flux (optical gating, T-6), not by RCS: a 0.1 deg misalignment at full '
+                     'thrust is the torque in the row above; the four channels at r 5.2 m answer it with a few per cent of differential thrust.')
+
 
 
 def profiles(ship, base, p=P):
@@ -927,19 +1006,20 @@ def run(quick=False):
     ops = operations(L, ref['cage'], P_fus, F, lat_heat)
     burn_down = fda.fiji_spec(base, fda.PARAMS)['burn_down']['tau_burn_s']
     r8 = r8_reconcile(burn_down)
-    tk = tanks(ship, base, wsi, rec)
+    tk = tanks(ship, base, wsi, rec, ref['growth'])
     prof = profiles(ship, base)
     hm = human(prof)
-    dose = crew_dose(ship, ref['radiation'], ref['drive'], tk, prof)
+    mprops = mass_properties(ship, base, wsi, ref, tk)
+    dose = crew_dose(ship, ref['radiation'], ref['drive'], ref['growth'], prof, ref['hot'])
     mis = []
     for cap in (0.5, 1.0):
         r = dict(departure_t=ship['departure_t'], thrust_MN=ship['thrust_MN'], ve_m_s=base['ve_m_s'], end_t=ship['end_t'],
                  propellant_usable_t=ship['propellant_usable_t'])
         mis.append(dict(cap_g=cap, missions=fda.missions(r, base, fda.PARAMS, cap)))
     out = dict(study='FDA Phase II', version=1, brief='owner 2026-12-05 08:21Z', design_point_g=A_DESIGN_G, params=P,
-               reconciliation=rec, closure_scan=scan, fiji_states=states, reference=ref, structure_runs={k: dict(ship=v['ship'], path=v['path'], history=v['history'])
+               reconciliation=rec, closure_scan=scan, fiji_states=states, reference=ref, structure_runs={k: (dict(ship=v['ship'], path=v['path'], growth=v['growth'], history=v['history']) if v else None)
                                                                                     for k, v in runs.items()},
-               energy_ledger=led, p21b=p21b(ship['jet_TW']*1e12), operations=ops, transients=r8, tanks=tk, profiles=prof, human=hm, crew_dose=dose,
+               energy_ledger=led, p21b=p21b(ship['jet_TW']*1e12), operations=ops, transients=r8, tanks=tk, profiles=prof, human=hm, crew_dose=dose, mass_properties=mprops,
                missions=mis, wsi_missions=fda.missions(fda.close(base, fda.candidates(base, phys, fda.PARAMS)[0], base['accel_departure_g'],
                                                                   fda.PARAMS, 'existing', False), base, fda.PARAMS, 1.5))
     out['inputs_hash'] = hashlib.sha256((ROOT/'data/wayfarer_3d.toml').read_bytes()+(ROOT/'data/architecture/wsi_1_0.json').read_bytes()
@@ -947,13 +1027,16 @@ def run(quick=False):
     OUT.mkdir(exist_ok=True)
     (OUT/'fda2.json').write_text(json.dumps(out, indent=1, default=float)+'\n')
     (OUT/'layout.json').write_text(json.dumps(dict(layout=L, components=components(L), drive_masses=ref['drive'], cage=ref['cage'],
-                                                   hot=ref['hot'], tanks=tk, ship=ship), indent=1, default=float)+'\n')
+                                                   hot=ref['hot'], tanks=tk, ship=ship, mass_properties=mprops, wsi_radiators=wsi['radiators']['layout']), indent=1, default=float)+'\n')
     return out
 
 
 if __name__ == '__main__':
     o = run(quick='--quick' in sys.argv)
     for k, v in o['structure_runs'].items():
+        if v is None:
+            print(f'{k:24s} NO CLOSURE (diverges)')
+            continue
         s = v['ship']
         print(f"{k:24s} dep {s['departure_t']:9,.0f} t dry {s['dry_t']:8,.0f} drive {s['drive_t']:7,.0f} hot {s['hot_t']:6,.0f} "
               f"struct {s['structure_t']:7,.0f} F {s['thrust_MN']:6.1f} MN fus {s['fusion_TW']:6.0f} TW steps {[round(h['step_pct'], 2) for h in v['history']]}")
@@ -967,7 +1050,7 @@ if __name__ == '__main__':
     print('hot', {k: round(v/1e3, 1) for k, v in r['hot']['masses_kg'].items()}, 'length', round(r['hot']['hot_length_m'], 1), 'p', r['hot']['li_vapour_pressure_MPa'])
     print('path', {k: v for k, v in r['path'].items() if k != 'material'})
     print('ledger eta_noz', o['energy_ledger']['nozzle_efficiency_required'], 'check', o['energy_ledger']['checks'])
-    print('tanks', o['tanks']['governing_growth'], o['tanks']['stretch_m'], o['tanks']['low_one_loop_margin_W'])
+    print('tanks', o['tanks']['governing_growth'], o['tanks']['stretch_m'], o['tanks']['low_extension_m'], o['mass_properties']['ship_length_m'])
     for st in o['fiji_states']:
         print('state', {k: (round(v, 4) if isinstance(v, float) else v) for k, v in st.items()})
     for pr in o['profiles']:

@@ -137,22 +137,89 @@ def cp2():
         o.append(f"| {c['id']} | {c['event']} | {c['profile']} | {c['dlf']} |")
 
     # RP-DOSE
-    o.append('\n### Crew dose behind the drive (RP-DOSE, Track R)\n')
-    o.append(f"Neutron power {dose['neutron_W']/1e12:.1f} TW; habitat {dose['habitat_distance_m']:.0f} m from the burn. Unshielded "
-             f"{dose['unshielded_Sv_s']:,.0f} Sv/s; behind the hardware shadow shield (1e-4) {dose['with_hardware_shield_Sv_h']:,.0f} Sv/h. A "
-             f"{dose['budget_Sv']*1e3:.0f} mSv budget over {dose['burn_days']:.1f} burn days needs attenuation {dose['attenuation_needed']:.1e}: by the "
-             f"shield alone about {dose['extra_LiH_m']:.1f} m more LiH, +{f0(dose['extra_shield_t'])} t dry (about 3x in departure mass). "
-             "The propellant farm in the line of sight is a hydrogen shield whose column is not yet computed, so the reference does not include "
-             "this mass. This is the largest open item after CP2.\n")
+    o.append('\n### Crew dose behind the drive (RP-DOSE)\n')
+    o.append(f"The habitat rings sit aft of the propellant farm, so the farm does not shadow them; the forward shield does it alone. Neutron power "
+             f"{dose['neutron_W']/1e12:.1f} TW, rings {dose['habitat_distance_m']:.0f} m from the burn: unshielded {dose['unshielded_Sv_s']:,.0f} Sv/s. "
+             f"The shield is therefore sized for the crew, not only the hardware: attenuation {dose['shield_attenuation']:.0e} = {dose['LiH_m']:.1f} m LiH "
+             f"behind {dose['W_cm']:.0f} cm W. Mission dose from the drive over {dose['burn_days']:.1f} burn days: neutrons {dose['neutron_Sv_mission']*1e3:.1f} mSv, "
+             f"hard photons {dose['photon_Sv_mission']*1e3:.4f} mSv, against a {dose['budget_Sv']*1e3:.0f} mSv planning budget "
+             f"({'closes' if dose['closes'] else 'DOES NOT CLOSE'}). Scatter from the HOT blades and capture gammas in the shield stay OPEN.\n")
+    return '\n'.join(o)+'\n'
+
+
+def cp3():
+    R = D['reference']; sh = R['ship']; gr = R['growth']; tk = D['tanks']; mp = D['mass_properties']; runs = D['structure_runs']
+    o = ['## CP3: whole-ship convergence, structure handover, tanks, mass properties, crew profiles\n']
+    o.append('### Coupled convergence (II-I)\n')
+    o.append('Every iteration now carries the whole-ship consequences: thrust → fusion power → core layout → exposure, cage, drive → HOT area and blade '
+             'length → propellant → T-A farm and LOW growth → ship length → casing and thrust-path mass (stability included) → departure mass. '
+             'Convergence step < 0.5 %.\n')
+    o.append('| Structure | Departure | Dry | Drive | HOT | Structure | Thrust | Fusion | Ship length shift | Iterations |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |')
+    for k, v in runs.items():
+        if v is None:
+            o.append(f"| {k} | no closure (diverges: stability of the long thrust path) | | | | | | | | |")
+            continue
+        s = v['ship']
+        o.append(f"| {k} | {f0(s['departure_t'])} t | {f0(s['dry_t'])} t | {f0(s['drive_t'])} t | {f0(s['hot_t'])} t | {f0(s['structure_t'])} t | "
+                 f"{s['thrust_MN']:.0f} MN | {f0(s['fusion_TW'])} TW | +{v['growth']['forward_shift_m']:.0f} m | {len(v['history'])} |")
+    scan = {(x['working_J_kg']/1e6, x['T_lattice_K'], x['a0_g']): x['departure_t'] for x in D['closure_scan']}
+    o.append('\nWhole-ship closure scan (quick runs, Fortress keel; departure mass by FT-14 working strength, lattice state and departure acceleration):\n')
+    o.append('| FT-14 working | Lattice | 0.136 g | 0.25 g | 0.35 g | 0.5 g |\n| --- | --- | --- | --- | --- | --- |')
+    for w in (3.0, 6.0, 9.0):
+        for T in (1000.0, 1100.0):
+            cells = [(f"{scan[(w, T, a)]/1e3:.1f} kt" if scan.get((w, T, a)) else 'no closure') for a in (0.136, 0.25, 0.35, 0.5)]
+            o.append(f"| {w:.0f} MJ/kg | {T:.0f} K | "+' | '.join(cells)+' |')
+    o.append('\nThe Fortress keel (r 10 m) is the lead load path. MAT2 is reported as the alternative and is not promoted (owner rule); the '
+             'existing H rails at r 5 m are too slender for a path this long.\n')
+    pa = R['path']
+    o.append(f"Thrust path (lead): {pa['layout']}, r {pa['path_radius_m']:.0f} m, length {pa['path_length_m']:.0f} m, root load {pa['root_load_N']/1e6:.0f} MN "
+             f"(ultimate 1.4), {pa['governs']} governs, {t(pa['mass_kg'])}.\n")
+    o.append('### Propellant, tanks and LOW (T-A)\n')
+    o.append('| Species | Loaded | WSI-1.1 | Volume | Growth |\n| --- | --- | --- | --- | --- |')
+    for k, v in tk['species'].items():
+        o.append(f"| {k} | {f0(v['loaded_t'])} t | {f0(v['wsi_loaded_t'])} t | {f0(v['volume_m3'])} m3 | x {v['growth']:.2f} |")
+    ir = tk['inner_ring']
+    o.append(f"\nT-A keeps its 13 vessels and gains an inner ring of {ir['n']} (R {ir['R_m']:.0f} m, a {ir['a_m']} m; clearances {ir['clearance_to_outer_m']:.2f} m "
+             f"to the outer ring and {ir['clearance_to_casing_m']:.2f} m to the casing); all {tk['vessels']} then stretch to {tk['farm_length_m']:.0f} m "
+             f"(WSI {tk['wsi_farm_length_m']:.0f} m; stretch-only alternative +{tk['alternative_stretch_only_m']:.0f} m). Cryocooler input "
+             f"{tk['cryo_input_W']/1e6:.2f} MW; LOW grows {tk['low_extension_m']:.1f} m to restore its one-loop margin. The habitat is unchanged and "
+             "moves forward with everything forward of HOT.\n")
+    o.append('### Mass properties and attitude\n')
+    o.append('| Item | Mass | x |\n| --- | --- | --- |')
+    for it in mp['items']:
+        o.append(f"| {it['item']} | {f0(it['mass_t'])} t | {it['x_m']:.0f} m |")
+    o.append(f"\nShip x {mp['ship_x'][0]:.0f} to {mp['ship_x'][1]:.0f} m: {mp['ship_length_m']:.0f} m (WSI-1.1 {mp['wsi_length_m']:.0f} m). CG full "
+             f"{mp['full']['cg_x_m']:.0f} m, empty {mp['empty']['cg_x_m']:.0f} m (travel {mp['cg_travel_m']:.0f} m). Pitch inertia full "
+             f"{mp['full']['I_pitch_kg_m2']:.2e} kg m2. A 0.1 deg thrust misalignment at full thrust makes {mp['misalignment_torque_0p1deg_MNm']:.0f} MN m; "
+             "thrust-vector control is differential channel flux (T-6), not RCS.\n")
+    o.append('### Acceleration profiles and the crew (II-J)\n')
+    o.append('| Profile | Total burn | Max | Longest burn | Upright work | Couch week |\n| --- | --- | --- | --- | --- | --- |')
+    hm = {r['profile']: r for r in D['human']['rows']}
+    for pr in D['profiles']:
+        h = hm.get(pr['profile'], {})
+        o.append(f"| {pr['profile']} | {pr['total_burn_days']:.1f} d | {pr['max_g']:.2f} g | {h.get('longest_burn_d', 0):.1f} d | "
+                 f"{'yes' if h.get('upright_work') else 'no'} | {'yes' if h.get('couch_week') else 'no'} |")
+    o.append(f"\n{D['human']['recommendation']} Limits imported from FORTRESS FX-H2 (not independent medical facts).\n")
+    o.append('Missions at the 1.0 g cap (round trip, 0.016 c ceiling, full return reserve):\n')
+    o.append('| Destination | Cruise | Round trip | Propellant used |\n| --- | --- | --- | --- |')
+    mis = [m for m in D['missions'] if m['cap_g'] == 1.0][0]['missions']
+    for m in mis:
+        o.append(f"| {m['destination']} | {m['v_selected_c']:.4f} c | {m['round_trip_d']:.0f} d | {m['propellant_used_share']*100:.0f} % |")
     return '\n'.join(o)+'\n'
 
 
 def main():
     s = REP.read_text()
     s = re.sub(r'\(inputs hash [0-9a-f]+\)', f"(inputs hash {D['inputs_hash']})", s)
+    sh = D['reference']['ship']; mp = D['mass_properties']; dose = D['crew_dose']
+    ref = (f"<!-- REF -->\n**Current reference (0.5 g at loaded departure, lattice 1,000 K / 132 T, FT-14B 6 MJ/kg, Fortress keel, whole-ship coupling):** "
+           f"departure {sh['departure_t']:,.0f} t, dry {sh['dry_t']:,.0f} t, thrust {sh['thrust_MN']:.0f} MN, fusion {sh['fusion_TW']:,.0f} TW, "
+           f"drive {sh['drive_t']:,.0f} t, HOT {sh['hot_t']:,.0f} t, ship length {mp['ship_length_m']:.0f} m, end acceleration at constant thrust "
+           f"{sh['end_accel_g']:.2f} g, crew dose from the drive {dose['total_Sv_mission']*1e3:.0f} mSv per mission.\n<!-- /REF -->")
+    s = re.sub(r'<!-- REF -->.*?<!-- /REF -->', ref, s, flags=re.S)
     i = s.find('## CP2')
     head = s if i < 0 else s[:i]
-    REP.write_text(head.rstrip('\n')+'\n\n'+cp2())
+    REP.write_text(head.rstrip('\n')+'\n\n'+cp2()+'\n'+cp3())
 
 
 if __name__ == '__main__':
