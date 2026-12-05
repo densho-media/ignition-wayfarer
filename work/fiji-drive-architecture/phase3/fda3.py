@@ -656,7 +656,7 @@ CONS = {
     'C': ['the ship grows aft (assemblies behind the core)', 'pylons carry the full emergency thrust in bending-free struts only if canted '
           'along the load', 'open core needs the largest forward shield ring']}
 FICTION = {
-    'A': ['FT-P3-01 splayed magnetic channels (~60 deg, <= 0.2 % loss)', 'FT-P3-03 shadow crown with hot-faced rims'],
+    'A': ['FT-P3-01 splayed magnetic channels (~60 deg, wall loss <= 5e-6 of the jet)', 'FT-P3-03 shadow crown with hot-faced rims'],
     'B': ['FT-P3-01 (straight channels, easiest)', 'operation at the Fiji saturation plateau (no amplification margin)'],
     'C': ['FT-P3-01 long arcs', 'FT-P3-03 (smallest: the standoff does most of the work)', 'open-cage stability without shroud']}
 
@@ -716,6 +716,9 @@ def crew(md):
 # 10. Technology delta (register proposals; not adopted)
 # ---------------------------------------------------------------------------------------------------------------------------------
 
+CLOSE = {}
+
+
 def proposals(rev, ship, md, conc, base):
     r05 = [r for r in rev['rows'] if abs(r['accel_g']-0.5) < 1e-9][0]
     r15 = [r for r in rev['rows'] if abs(r['accel_g']-1.5) < 1e-9][0]
@@ -727,23 +730,26 @@ def proposals(rev, ship, md, conc, base):
              principles='guiding-centre transport along curved field; curvature and grad-B drifts; magnetic mirror losses',
              today='laboratory plasma bends (tokamak divertor legs, curved solenoids) at kW-MW and m scale',
              limit='curvature drifts scale with the ion energy (MeV products): losses to the wall grow with the bend',
-             required=f"<= 2 % of jet power lost in each elbow at {A['field']['channels_TJ']*1e3:.0f} GJ stored in the channels; 40 T guide field",
+             required=f"<= {0.1*A['radiation']['budget_GW']*1e9/ship['jet_W']:.1e} of jet power lost to the walls in all four elbows together (a tenth of the "
+                      f"absorbed-heat budget) at {A['field']['channels_TJ']*1e3:.0f} GJ stored in the channels; 40 T guide field",
              factor='no contemporary reference at this power (open)', mechanism='a lattice-backed elbow: Fiji lattice segments lining the bend '
              'hold a curvature-matched field (heat-controlled law, D5) so the drifts close on themselves', energy='losses become wall heat (HOT tier)',
-             thermal=f"2 % of {ship['jet_W']/1e12:.0f} TW = {0.02*ship['jet_W']/1e9:.0f} GW per ship if all elbows lose 2 % (more than the whole "
-                     "absorbed-heat budget): the requirement is <= 0.2 %", structural='elbow coils react the plasma\'s centrifugal force',
+             thermal=f"every 1e-3 of the {ship['jet_W']/1e12:.0f} TW jet lost in the elbows is {1e-3*ship['jet_W']/1e9:.0f} GW of wall heat, "
+                     f"{1e-3*ship['jet_W']/(A['radiation']['budget_GW']*1e9):.0f} x the whole absorbed-heat budget", structural='elbow coils react the plasma\'s centrifugal force',
              depends=['FT-12', 'FT-14B', 'D5'], failure='a lost elbow takes its assembly out (3 of 4: 75 % thrust, differential trim)',
              model='WORK_FDA3 channel coils', uncertainty='no transport model of a 90 deg MeV-ion bend at PW'),
-        dict(id='FT-P3-02', name='Compact drive specific power', klass='Advanced extrapolation (Track F) on FT-12..15',
-             requirement=f"{r05['jet_TW']:.0f} TW of jet power from a {BUDGET_T:.0f} t drive district (0.5 g at departure)",
-             principles='virial theorem (field structure >= W rho / sigma), energy conservation', today='best fusion concepts far below 1 W/kg of jet power',
-             limit=f"Phase II honest accounting: {2.8698e15/7.678e6/1e6:.0f} MW/kg (0.37 GW/kg)",
-             required=f"{r05['specific_jet_power_needed_GW_kg']:.2f} GW/kg = {r05['factor_vs_phase2_accounting']:.1f} x Phase II, "
-                      f"{r05['factor_vs_canon_package']:.2f} x the canon lumped package", factor=f"{r05['factor_vs_phase2_accounting']:.1f}",
-             mechanism='the cage, shield and distribution in their Phase III allocation (core field 420 t, shield 260 t, assemblies 320 t)',
-             energy='none new', thermal='none new', structural='FORTRESS-F carries it', depends=['FT-14B', 'FT-P3-04'],
-             failure='a heavier drive lowers the ordinary acceleration in proportion; the mission is unchanged', model='mass ledger',
-             uncertainty='component masses first-order'),
+        dict(id='FT-P3-02', name='Compact drive specific mass', klass='Advanced extrapolation (Track F) on FT-12..15 and FT-P3-04',
+             requirement=f"the drive district (core, cage, shield, collar, distribution, four assemblies) at {ship['jet_W']/1e12:.0f} TW of jet power "
+                         f"within the dry-mass budget that keeps four 0.016 c burns on the WSI-1.1 farm",
+             principles='virial theorem (field structure >= 2.45 W / s_work), rocket equation, energy conservation',
+             today='best fusion concepts far below 1 W/kg of jet power',
+             limit=f"Concept A as drawn: {A['drive_total_t']:,.0f} t ({ship['jet_W']/(A['drive_total_t']*1e3)/1e9:.2f} GW/kg); Phase II honest accounting 0.37 GW/kg",
+             required=CLOSE['text'], factor=CLOSE['factor'],
+             mechanism='lighter shield and collar faces (FT-P3-03 rims carry the heat, not mass), the high-beta core (FT-P3-04) and an FT-14B cage '
+                       'at its full working stress',
+             energy='none new', thermal='none new', structural='FORTRESS-F carries it', depends=['FT-14B', 'FT-P3-04', 'FT-P3-06'],
+             failure='a heavier drive lowers the ordinary acceleration in proportion or costs mission delta-v (outbound 0.016 c, slower return)',
+             model='mass ledger, fictional_closure()', uncertainty='component masses first-order'),
         dict(id='FT-P3-03', name='Shadow crown radiation-management assembly', klass='Advanced extrapolation + the declared FT-12/13 gap',
              requirement='keep the forward ship and the four assemblies out of the burn\'s sight, and radiate what the shield and collar stop',
              principles='photons and neutrons travel in straight lines and are stopped only by matter (no magnetic deflection); what is stopped '
@@ -781,18 +787,50 @@ def proposals(rev, ship, md, conc, base):
              'chamber', energy='jet power conserved at eta_mix', thermal='wall heat -> reaction mass', structural=f"{em['force_per_assembly_MN']:.0f} MN per "
              'assembly into its pickup', depends=['FD-S1'], failure='poor mixing loses the thrust gain, never the conservation laws',
              model='mixing chamber', uncertainty='mixing of MeV ions into a dense hydrogen flow'),
-        dict(id='FT-P3-06', name='Cruise exhaust-velocity uplift (option)', klass='Advanced extrapolation of a canon value (owner decision)',
-             requirement='keep four burns of 0.016 c with the WSI tank envelope and the heavier compact dry ship',
-             principles='rocket equation', today='canon ve 19.2 Mm/s (64!B9)', limit='heavier dry ship at fixed propellant',
-             required='see mission.cases (ve_uplift)', factor='~1.1', mechanism='hotter exhaust conditioning in cruise (less hydrogen per reacted '
-             'fuel); jet power per thrust rises with ve', energy='higher ve at fixed power gives less thrust', thermal='none',
-             structural='none', depends=['canon 64!B9'], failure='the four-burn velocity falls to the value in mission.cases',
-             model='mission', uncertainty='canon value: proposal only, not adopted')]
+        dict(id='FT-P3-06', name='Cruise exhaust-velocity uplift', klass='Advanced extrapolation of a canon value, bounded by physics (owner decision)',
+             requirement='keep four burns of 0.016 c on the WSI-1.1 farm while the ship carries FORTRESS and a real drive district',
+             principles='rocket equation; the exhaust cannot carry more than the directed share of the fuel\'s reaction energy: '
+                        've <= sqrt(2 eta eps) for fully burnt D-He3 without added hydrogen',
+             today='canon ve 19.2 Mm/s (64!B9) = 0.81 of that ceiling', limit=f"ceiling {CLOSE['ve_ceiling']:.2f} Mm/s",
+             required=f"ve at the ceiling ({CLOSE['ve_ceiling']/19.2012:.2f} x canon) opens a dry budget of {CLOSE['dry_ceiling']:,.0f} t "
+                      f"(WSI-1.1 {base['dry_t']:,.0f} t); at canon ve no dry mass may be added",
+             factor=f"{CLOSE['ve_ceiling']/19.2012:.2f}", mechanism='near-complete burn-up of the D-He3 charge in cruise and no hydrogen dilution: '
+             'the core runs hotter and the assemblies condition a lighter, faster exhaust', energy='jet power per thrust rises with ve (P = F ve / 2): '
+             '24 % more power for the same thrust', thermal='the HOT load rises with the power (see fictional_closure: 2,644 K at 0.5 g)',
+             structural='none', depends=['canon 64!B9', 'FT-16'], failure='burn-up below the ceiling: the return leg slows (outbound stays 0.016 c)',
+             model='mission, fictional_closure', uncertainty='full burn-up at PW in a magnetic column is unproven; canon value: proposal only')]
 
 
 # ---------------------------------------------------------------------------------------------------------------------------------
 # run
 # ---------------------------------------------------------------------------------------------------------------------------------
+
+def fictional_closure(base, fc_net, ve_ceiling):
+    """Design-led reverse question (brief sections 3, 11, 18): keep the WSI-1.1 farm and four 0.016 c burns, and ask what the drive district
+    must weigh. For each exhaust velocity (canon, or the FT-P3-06 uplift toward the D-He3 ceiling) the rocket equation fixes the largest dry
+    mass; subtracting the unchanged WSI-1.1 ship, the FORTRESS braced core, the HOT upgrade the power needs and the surge system leaves the
+    drive-district allowance. Compared with Concept A at the same power it gives the specific-mass improvement the fiction must supply."""
+    U = base['propellant_usable_t']; res = base['residual_t']; dv4 = 4*base['dv_per_burn_m_s']; rows = []
+    for a_g in (base['accel_departure_g'], 0.25, 0.5):
+        for frac_label, ve in (('canon', base['ve_m_s']), ('0.90 ceiling', 0.90*ve_ceiling), ('0.95 ceiling', 0.95*ve_ceiling),
+                               ('ceiling', ve_ceiling)):
+            R = math.exp(dv4/ve); end = U/(R-1); dry_max = end-res; dep = dry_max+base['propellant_loaded_t']
+            F = a_g*G0*dep*1e3; P_jet = F*ve/2; P_fus = P_jet/base['eta']
+            T_need = max(Q['hot_T_ft15'], hot_T_needed(Q['f_abs_canon']*P_fus, base))
+            hot = hot_upgrade(base, min(T_need, Q['hot_T_ceiling']))
+            fixed = base['dry_t']-base['drive_package_t']
+            allow = dry_max-fixed-fc_net-hot['added_t']-50.0
+            drv = drive_mass_t(P_fus, dep)
+            rows.append(dict(a_g=a_g, ve_case=frac_label, ve_Mm_s=ve/1e6, dry_max_t=dry_max, departure_t=dep, thrust_MN=F/1e6, fusion_TW=P_fus/1e12,
+                             hot_T_needed_K=T_need, hot_closes=T_need <= Q['hot_T_ceiling'], hot_added_t=hot['added_t'],
+                             drive_allowance_t=allow, concept_A_drive_t=drv, specific_mass_factor_needed=(drv/allow if allow > 0 else None),
+                             verdict=('no drive fits: the fixed ship, FORTRESS and HOT already exceed the dry budget' if allow <= 0 else
+                                      f'drive district must weigh <= {allow:,.0f} t (Concept A today {drv:,.0f} t: x{drv/allow:.1f} lighter)')))
+    return dict(evidence='THEORY (rocket equation, T^4 radiation) + PROTOTYPE masses + PROPOSED FT-P3-02/FT-P3-06', rows=rows,
+                note='The four-burn 0.016 c mission at the WSI-1.1 farm does not admit any added dry mass at the canon exhaust velocity. '
+                     'Only an exhaust-velocity uplift toward the D-He3 ceiling (FT-P3-06) opens a dry-mass budget for FORTRESS and a '
+                     'heavier drive; the drive district must then also become lighter than Concept A by the factor shown (FT-P3-02).')
+
 
 def design_ship(base, fw, a_g, beta):
     """The compact ship at ordinary design acceleration a_g (loaded departure, canon ve): fixed point over departure mass."""
@@ -851,13 +889,20 @@ def run():
     mi = mission(base, ship, md)
     ds = dose(base, ship, ref, conc)
     cr = crew(md)
+    fcl = fictional_closure(base, fc['net_t'], mi['ve_ceiling_Mm_s']*1e6)
+    r = [x for x in fcl['rows'] if abs(x['a_g']-0.5) < 1e-9 and x['ve_case'] == 'ceiling'][0]
+    r25 = [x for x in fcl['rows'] if abs(x['a_g']-0.25) < 1e-9 and x['ve_case'] == 'ceiling'][0]
+    CLOSE.update(text=f"at the D-He3 exhaust ceiling (FT-P3-06): 0.5 g needs the district <= {r['drive_allowance_t']:,.0f} t "
+                      f"(x{r['specific_mass_factor_needed']:.1f} lighter than Concept A), 0.25 g <= {r25['drive_allowance_t']:,.0f} t "
+                      f"(x{r25['specific_mass_factor_needed']:.1f}); at the canon exhaust velocity no drive fits",
+                 factor=f"{r['specific_mass_factor_needed']:.1f}", ve_ceiling=r['ve_Mm_s'], dry_ceiling=r['dry_max_t'])
     pr = proposals(rev, ship, md, conc, base)
     sn = sleeve_negative(ship['fusion_W'], ship)
     ph2 = json.loads((TASK/'phase2/results/fda2.json').read_text())['reference']['ship']
     ship.pop('fortress')
     out = dict(study='FDA Phase III', version=1, brief='owner 2026-12-05 10:10Z', philosophy='Design-led Hard Science Fiction',
                params=Q, reference=ref, fortress=dict(source=fw, compact=fc, compact_mat2=fc_mat2), ship=ship, design_scan=scan,
-               reverse_sizing=rev, modes=md, mission=mi, concepts=conc, dose=ds, crew=cr, proposals=pr, sleeve_negative=sn, drive_model=dict(DRV),
+               reverse_sizing=rev, modes=md, mission=mi, concepts=conc, dose=ds, crew=cr, proposals=pr, fictional_closure=fcl, sleeve_negative=sn, drive_model=dict(DRV),
                phase2_research_configuration=dict(departure_t=ph2['departure_t'], thrust_MN=ph2['thrust_MN'], fusion_TW=ph2['fusion_TW'],
                                                   length_m=764.0, status='research configuration, not selected for artistic development (owner 2026-12-05)'))
     out['inputs_hash'] = hashlib.sha256(b''.join((ROOT/p).read_bytes() for p in ('data/wayfarer_3d.toml', 'data/architecture/wsi_1_0.json',

@@ -14,3 +14,9 @@ reference; the Phase II 61 kt / 764 m ship stays research, not selected. Nothing
 CP1 headline: 0.5 g sustained = 19,684 t departure / 9,143 t dry; 1.5-10 g flown through FD-S1 at constant jet power; four
 0.016 c burns no longer fit the fixed farm (outbound 0.016 c, return 0.0078 c; restoring four burns needs +7,490 t
 propellant, a farm expansion the brief does not authorize). Concepts stand 12-41 m beyond the 390 m envelope.
+
+CP2-CP4 decisions (Claude, for owner review): the concepts are drawn on the approved ship by collection instances; the
+production Vertex engine is reused as the assembly. Concept A recommended. Fictional closure (`fictional_closure()`): at the
+canon exhaust velocity no dry mass can be added without losing four 0.016 c burns. At the D-He3 ceiling (FT-P3-06) the dry
+budget is 8,117 t and the drive district must weigh at most 780 t at 0.5 g or 1,224 t at 0.25 g (FT-P3-02). 0.25 g sustained is
+recommended as the ordinary point. Radiation is a declared FT-12/13 gap (FT-P3-03 shadow crown), not closed.

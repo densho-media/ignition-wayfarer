@@ -280,15 +280,16 @@ branches are kept. Wayfarer now develops through its individual engineering syst
 ship. There is no further WSI convergence phase. Each item below is a real gap, declared in `data/architecture/deviations.toml` where a
 production check reports it. None is silently accepted, and none changes canon or Drive data without the owner.
 
-- [ ] **Fiji Drive initiative: FDA Phase II (owner brief 2026-12-05 08:21Z; branch claude/cloud/fiji-drive-architecture).** Design
-      point 0.5 g at loaded departure, F3 Fiji Lattice Core in the canon topology (1 core, manifold, 4 channels, 4 nozzles); FT-12..15
-      APPROVED in `data/technology_register.toml` 1.5 (FT-14 at 6 MJ/kg working, owner card 08:52Z), FT-16 PROPOSED. Whole-ship
-      reference (Fortress keel, 1,000 K, 132 T): 61.2 kt departure, 299 MN, 3,587 TW, 764 m. CP1-CP3 done (report
-      `phase2/REPORT_P2.md`); CP4 review ship, page and report done; open RP-BLADE (HOT blades in the burn's sky). Open: RP-DOSE scatter, RP-SYN, RP-BOOT,
-      PSA structural pass at 285 MN (handed over, waits for the owner). Work in
-      `work/fiji-drive-architecture/phase2/`; no production geometry, no Drive edit, no squash or deploy without the owner.
-      Resolved (D4, repository record only): 0.016 c stays; 0.16 c is a retired marker; Tale WTF-11 "Speed synchronization" is a resolved
-      synchronization issue. The Drive row itself is not edited in this phase.
+- [ ] **Fiji Drive initiative: FDA Phase III, compact Fiji Drive and FORTRESS integration (owner brief 2026-12-05 10:10Z; branch
+      claude/cloud/fiji-drive-architecture).** Design-led Hard Science Fiction: WSI-1.1 is the artistic reference; the Phase II 61 kt / 764 m
+      ship stays research, not selected. Concepts A Crown Core (recommended), B Integrated Barrel and C Open Lattice Crown, each one Fiji
+      core feeding four production Vertex assemblies, drawn on the approved ship in `work/fiji-drive-architecture/phase3/`
+      (REPORT_P3.md, REVIEW_FDA3_COMPACT_DRIVE.blend in the project files). FT-P3-01..06 are PROPOSED in `phase3/register_proposals_p3.toml`
+      and not applied. Owner decisions open: which concept; the length beyond 390 m; the mission (FT-P3-06 + FT-P3-02, or a slower return);
+      0.25 or 0.5 g ordinary; the register entries; the radiation gap; findings F3-01 (WSI ledger 250 t vs drawn stern ~5 kt) and F3-02
+      (MRU into the drive district). No production geometry change, no Drive edit, no squash or deploy without the owner.
+      Phase II record (kept): FT-12..15 APPROVED in `data/technology_register.toml` 1.5; RP-BLADE, RP-DOSE, RP-SYN, RP-BOOT open; PSA pass at
+      285 MN handed over. D4 repository record: 0.016 c stays; 0.16 c is a retired marker; Tale WTF-11 resolved (no Drive edit).
 
 - [ ] **D2 vessel seat margins (from the WSI-1.1 closeout).** Skirt struts r 0.14 m (D2 vessels at 1.5 g, margin +0.04; ledger row first
       order); slide 0.60 m against contraction 0.374 m plus 0.20 m dishing (margin 0.026 m).
