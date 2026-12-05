@@ -46,6 +46,16 @@ replaces 1,100 t.
 4. **Field dump**: a full fast dump of one 0.67 TJ seed field into the drawn ring would raise it 30,000-46,000 K. FT-P6-D (recovery into
    the hub bank, segmented quench) is proposed.
 
+## Validation
+
+- Full pipeline PASS (`runs/p6-full1`): all unit tests, whole-ship saved-asset inspection, fingerprint, Cycles COAST and HIGH_POWER
+  previews; accepted as `references/baseline_fda6_fiji_crown_candidate`. The released WSI-1.1 baseline is kept.
+- Website: local viewer check 67/67 (engine part inspection on all four Fiji engines); CI unit, build and export, equivalence,
+  main-play and walk checks pass on the branch. Inspection payload 541.7 kB local (budget 600 kB); budgets unchanged.
+- Vertex history evidence regenerated on a VERTEX_CLUSTER spec copy: values unchanged; the radiation cluster source sits 7 m further
+  aft because of the earlier main merge.
+- Not run locally: `runtime-export` (characters and EVA stages exceed the cloud session); CI's walk and play checks stand in for it.
+
 ## Proposed, not applied
 
 - Register: `register_proposals_p6.toml` (FT-P3-01 withdrawn for D, FT-P3-02 and FT-15 revised, FT-P3-03 kept, FT-P6-D added).
