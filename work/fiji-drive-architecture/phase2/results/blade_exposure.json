@@ -1,0 +1,17 @@
+{
+ "evidence": "THEORY (straight-line transport) + PROTOTYPE geometry + ESTIMATE deposit",
+ "rays": 200000,
+ "first_hit_share": {
+  "HOT blades": 0.00053,
+  "casing": 0.0,
+  "forward shadow shield": 0.029545
+ },
+ "blade_absorbed_share_of_fusion": 6.19444066110327e-05,
+ "blade_absorbed_W": 222164398471.84692,
+ "hot_design_W": 161188230901.07843,
+ "ft12_solid_angle_budget": 0.0005,
+ "ft12_omega_x_deposit_budget": 0.00019,
+ "blade_omega_x_deposit": 0.000477,
+ "extra_shadow_needed": 2.5105263157894737,
+ "note": "The blades are planes through the axis, so only rays from the plasma's off-axis volume reach them, at grazing incidence, through the open sky between the shield rim and the lattice. The heat lands on the radiating face itself (no transport), but as drawn it is about 2.5 times the whole FT-12 budget and more than the HOT design load: FT-12 sub-requirement for the blades (collar or shadow geometry), Track R problem RP-BLADE."
+}

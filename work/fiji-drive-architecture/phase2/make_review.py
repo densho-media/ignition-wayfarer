@@ -326,12 +326,16 @@ def setup(scene, samples):
 
 def layer_hide(scene, c, hide=True):
     def walk(lc):
+        if lc is None:
+            return False
         if lc.collection == c:
             lc.exclude = hide
             return True
         return any(walk(ch) for ch in lc.children)
     for vl in scene.view_layers:
-        walk(vl.layer_collection)
+        vl.update()
+        if not walk(vl.layer_collection):
+            print('WARN layer_hide: not found', scene.name, c.name)
 
 
 def main():
@@ -345,7 +349,7 @@ def main():
     setup(ship, A.samples); world(ship)
     sun = light(ship.collection, 'FDA2_SUN', (math.radians(50), math.radians(-25), math.radians(35)))
     x_mid = 0.5*(MP['ship_x'][0]+MP['ship_x'][1]); length = MP['ship_length_m']
-    cam_3q = camera('CAM_FDA2_SHIP_3Q', B['cams'], (x_mid-0.55*length, -0.75*length, 0.42*length), (x_mid, 0, 0), lens=45)
+    cam_3q = camera('CAM_FDA2_SHIP_3Q', B['cams'], (x_mid-0.62*length, -1.05*length, 0.55*length), (x_mid+0.03*length, 0, -0.02*length), lens=40)
     cam_side = camera('CAM_FDA2_SHIP_SIDE', B['cams'], (x_mid, -1.6*length, 0.0), (x_mid, 0, 0), ortho=length*1.08)
     for c in (B['field'], B['rays'], B['clear']):
         layer_hide(ship, c)
@@ -379,6 +383,23 @@ def main():
         with bpy.data.libraries.load(str(SHIP_BLEND), link=False) as (src, dst):
             dst.collections = [c for c in src.collections if c.startswith('GEN_')][:1]
         gen = dst.collections[0]; appr.collection.children.link(gen)
+        for _ in range(6):                                  # make every linked library datablock local: one self-contained file
+            n = 0
+            for attr in ('collections', 'objects', 'meshes', 'curves', 'materials', 'node_groups', 'actions', 'images', 'texts', 'lights',
+                         'cameras', 'fonts'):
+                for idb in list(getattr(bpy.data, attr)):
+                    if idb.library is not None:
+                        try:
+                            idb.make_local(); n += 1
+                        except Exception:
+                            pass
+            if n == 0:
+                break
+        for lib in list(bpy.data.libraries):
+            try:
+                bpy.data.libraries.remove(lib)
+            except Exception:
+                pass
         for c in gen.children_recursive:
             if c.name.split('.')[0] in ('40_SIM_RIG', '30_CAMERAS', '20_HUMAN_SCALE'):
                 layer_hide(appr, c)

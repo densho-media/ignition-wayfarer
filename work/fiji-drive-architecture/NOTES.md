@@ -49,7 +49,7 @@ Establish the scientific, technological and architectural basis for the next Way
 
 ## Phase II (owner brief 2026-12-05 08:21Z)
 
-Work in `phase2/`: `fda2.py` → `phase2/results/fda2.json` and `layout.json`; `phase2/REPORT_P2.md`. Checkpoints CP1-CP4.
+Work in `phase2/`: `fda2.py` → `results/fda2.json` and `layout.json`; `blade_check.py` → `results/blade_exposure.json`; `write_report.py` → `REPORT_P2.md`; `make_review.py` (Blender) → `../REVIEW_FIJI_DRIVE_ARCHITECTURE.blend` (not in Git; copy in project files fda2/) and renders; `build_page.py` → `page/` (private artifact https://claude.ai/artifact/LbgFkfM5x2wF2fRiJcUZVF, Phase I kept below). Reference: 61.2 kt, 299 MN, 3,587 TW, 764 m. Open: RP-BLADE (HOT blades in the burn's sky), RP-DOSE, RP-SYN, RP-BOOT; decide 0.5 g vs 0.35 g with honest masses.
 Owner decisions: D1 0.5 g at loaded departure (constant thrust and acceleration-limited profiles both flown; 0.25 g alternative;
 1.0-1.5 g surge); D2 canon topology, Vertex stays the WSI-1.1 reference; D3 FT-12..15 approved; D4 0.016 c, WTF-11 resolved in the repo;
 D5 heat-controlled law kept. Card 2026-12-05 08:52Z: stronger field cage, FT-14 6 MJ/kg working.

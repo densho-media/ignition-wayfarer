@@ -160,6 +160,9 @@ Stand-off a shield or part needs to subtend FT-12's 5e-4 of the sky on its own (
 | T-A farm | 34.2 m | 274 m | 0.0038 | 764 m |
 | Brow | 45.0 m | 373 m | 0.0036 | 1,005 m |
 
+**The HOT blades are in the burn's sky (RP-BLADE).** A post-convergence ray cast with the blades and casing added (200,000 rays) finds the casing fully shadowed by the shield but the three 2,400 K blades hit by 5.30e-04 of all rays, at grazing incidence through the open sky between the shield rim and the lattice. As drawn that is 222 GW on the blade faces, more than the whole HOT design load (161 GW), and 2.5x the entire FT-12 budget for the blades alone. FT-12 covers it by declaration; the drawing needs a shadow collar or a different blade root before Phase III treats it as closed.
+
+
 No drawn hardware reaches 5e-4 by distance alone: FT-12 is a property of the arrangement (shadowing by the shield, the curtain and edge-on blades), not a stand-off. Research problems carried: **RP-SYN** (1 % synchrotron needs a reflecting lattice face of about 0.99), **RP-BOOT** (ignition at partial field), **RP-DOSE** (below).
 
 ### Energy and mass-flow ledger (II-D, FT-13)
@@ -333,3 +336,54 @@ Missions at the 1.0 g cap (round trip, 0.016 c ceiling, full return reserve):
 | Heliopause (120 AU) | 0.0160 c | 102 d | 100 % |
 | Solar gravitational lens (550 AU) | 0.0160 c | 412 d | 100 % |
 | Deep space (2,000 AU) | 0.0160 c | 1459 d | 100 % |
+
+## CP4: parametric assemblies, integrated review model, renders, review page
+
+`phase2/make_review.py` (Blender 5.2) builds `work/fiji-drive-architecture/REVIEW_FIJI_DRIVE_ARCHITECTURE.blend` from `phase2/results/layout.json`: every drive component once (24 tip blankets, 24 Fiji lattice vanes, 10 hoop bands, 10 seed coils, end plug, shadow shield at its sized radius, 3 manifold coils, 16 channel coils, 12 nozzle coils, 4 longerons, service bay), the thrust ring, casing and Fortress keel, the three HOT blades at r 87 m, P13, L2/WARM/LOW, the WSI habitat rings and Brow as proxies moved forward, and the 13 stretched T-A vessels, in `WORK_FDA2_11..16` groups with the system colours. Field region, plasma, ray sample and clearance volumes (plume keepouts, shield shadow cone) are separate helper collections. Scenes: FDA2_SHIP (opens), FDA2_DRIVE_SECTION (100-degree wedge removed), FDA2_DRIVE_RAYS, WSI_1_1_APPROVED (the built production ship, appended unchanged) and COMPARE. The file is packed and self-contained; production assets and `src/` are untouched.
+
+Maturity: drive core, shield, HOT blades M2 (parametric, dimensioned from the converged model); habitat, Brow, farm M1 proxies (WSI dimensions, positions moved). Renders (Cycles, software, relative only): `phase2/page/img/fda2_ship_3q`, `_side`, `_drive_section`, `_drive_rays`, `_compare` (JPEG; the PNGs stay local).
+
+The 3D ray sample found a problem the 1D accounting missed (RP-BLADE): the blades see the burn at grazing incidence, 5.3e-04 of rays, 222 GW as drawn (`phase2/blade_check.py`).
+
+## Deliverables (brief section 20)
+
+| Deliverable | Where |
+| --- | --- |
+| 1 Reconciled FDA-F3 reference | Current reference above; CP1 reconciliation table |
+| 2 Technology register | `data/technology_register.toml` 1.5: FT-12..15 APPROVED (FT-14B), FT-16 PROPOSED, FDA-RQ-03/04 |
+| 3 Fiji operating temperature and field state | CP1 Fiji law (D5): 1,000 K / 132 T nominal, 1,100 K / 150 T saturation |
+| 4 Functional Lattice Core architecture | CP2 cage and exposure tables; layout.json; review model |
+| 5 Manifold and four-nozzle architecture | layout.json manifold/channels/nozzles; review model; T-6 channel loss |
+| 6 Energy and mass-flow ledger | CP2 ledger |
+| 7 Field cage mass and interfaces | CP2 cage build-up; FT-14 register |
+| 8 FT-15 thermal system | CP2 HOT table, blade trade, frozen start, degraded operation |
+| 9 Radiation and S0 accounting | CP2 exposure, tiers, RP-BLADE; P21b without S0 |
+| 10 Ignition and shutdown requirements | CP2 operating sequence, startup options, R8, T-1..T-7 |
+| 11 PSA structural handover | CP3; sent to the structural-architecture thread |
+| 12 MAT2 comparison | CP3 load-path table (alternative, not promoted) |
+| 13 Convergence history | `results/fda2.json` structure_runs[*].history; CP3 |
+| 14 Propellant and tankage | CP3 T-A and LOW |
+| 15 Mission and acceleration profiles | CP3 profiles, missions |
+| 16 Parametric Fiji Drive assemblies | `fda2.py` layout()/components() → layout.json; make_review.py |
+| 17 Integrated Blender review model | `REVIEW_FIJI_DRIVE_ARCHITECTURE.blend` |
+| 18 Renders | `phase2/page/img/` |
+| 19 Review page | `phase2/page/` (private artifact, Phase I kept below) |
+| 20 Remaining problems and assumptions | RP-BLADE, RP-DOSE, RP-SYN, RP-BOOT; register entries |
+| 21 Commit SHA and validation | given in the thread reply with the final commit; unit tests and production-unchanged check below |
+| 22 Phase III proposal | below |
+
+## Validation
+
+- Unit tests: `python3 -m unittest discover -s tests`: 527 tests OK (1 skipped), 2026-12-05.
+- Production unchanged: against main the branch changes only `data/technology_register.toml` (nothing in src/, tools/, tests/, godot/, web/ or CI reads it), TODO and `work/`; a full build of the approved ship from this branch left every tracked file unchanged. No full pipeline: no generator or geometry infrastructure changed.
+- Model checks: energy ledger closes to 0; convergence step < 0.5 % for every closing run; crew dose 47 mSv against 50 mSv.
+
+
+## Phase III proposal (production integration)
+
+1. Close RP-BLADE first: a shadow collar at the shield rim or blade roots forward of the shield cone; rerun the coupled closure.
+2. Shorten the ship: vessels in the T-A keepout gaps where the keepouts allow; recheck LOW and the thrust path.
+3. PSA structural pass at the converged loads (Fortress keel lead, MAT2 alternative), dynamics with the 0.1 deg TVC case.
+4. Decide the design point with the honest masses: 0.5 g (61 kt) or 0.35 g (about 36 kt) with 0.5-1.36 g surge.
+5. Then promote: generators in `src/wayfarer/components/` for the Lattice Core, shield and HOT blades (M3), parameters into `data/wayfarer_3d.toml` with register refs, full pipeline and accept; runtime export for the web viewer.
+
