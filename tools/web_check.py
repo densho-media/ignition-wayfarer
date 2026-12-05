@@ -38,6 +38,15 @@ import json
 import math
 import os
 from pathlib import Path
+
+# The coil the engine-inspection checks open: the Vertex closure coil C1, or the Fiji Crown's seed ring S1 (FDA Phase VI).
+def _engine_coil():
+    import tomllib
+    s = tomllib.loads((Path(__file__).resolve().parents[1] / 'data/wayfarer_3d.toml').read_text())
+    return 'VTX_S1_Winding' if s.get('propulsion_representation', {}).get('active') == 'DISTRIBUTED_FIJI_CROWN' else 'VTX_C1_Winding'
+
+
+ENGINE_COIL = _engine_coil()
 import queue
 import re
 import shutil
@@ -345,25 +354,33 @@ INSPECT = r'''(async () => {
   const objects = new Set(data.parts.map(p => p.render_object)).size;
   out.mapped = al.length === 4 * objects && out.engines.length === 4 && out.max_offset_m < 0.05;
   // a pick on each engine: frame the shield burn face (it faces aft) and scan its projected box for a pick that names it on that engine
-  const picks = {}, TARGET = 'VTX_Shield_Burn_Face';
-  for (const e of data.engines) {
-    ins.selectPart(e.name, TARGET, { frame: true });
+  // a pick on each engine: frame a plasma-facing part (it faces aft) and scan its projected box for a pick that names it on that engine;
+  // the Vertex shield burn face first; the Fiji lattice stands aft of its shield face, so there its aft end plug
+  const CANDS = data.parts.map(p => p.name).filter(n => /_Shield_(Burn|Plasma)_Face$|_Lattice_End_Plug$/.test(n))
+    .sort((a, b) => /Shield_(Burn|Plasma)_Face/.test(b) - /Shield_(Burn|Plasma)_Face/.test(a));
+  const COIL = (data.parts.find(p => /_(C1|S1)_Winding$/.test(p.name)) || {}).name;
+  const scan = (engine, target) => {
+    ins.selectPart(engine, target, { frame: true });
     const box = new T.Box3().setFromObject(w.inspect().overlay().children[0]);
     const pts = [];
     for (let i = 0; i < 8; i++) pts.push(new T.Vector3(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z).project(w.camera));
     const x0 = Math.max(-0.95, Math.min(...pts.map(q => q.x))), x1 = Math.min(0.95, Math.max(...pts.map(q => q.x)));
     const y0 = Math.max(-0.95, Math.min(...pts.map(q => q.y))), y1 = Math.min(0.95, Math.max(...pts.map(q => q.y)));
-    ins.selectPart(e.name, null);
+    ins.selectPart(engine, null);
     let found = null, tried = 0;
     for (let gy = 1; gy < 8 && !found; gy++) for (let gx = 1; gx < 8 && !found; gx++) {
       const sx = x0 + (x1 - x0) * gx / 8, sy = y0 + (y1 - y0) * gy / 8;
       const R = w.renderer.domElement.getBoundingClientRect();
       const x = R.left + (sx + 1) / 2 * R.width, y = R.top + (1 - sy) / 2 * R.height;
       const hit = w.pickPart(x, y); tried++;
-      if (hit && hit.engine === e.name && hit.name === TARGET) found = { engine: hit.engine, part: hit.name, x: Math.round(x), y: Math.round(y) };
+      if (hit && hit.engine === engine && hit.name === target) found = { engine: hit.engine, part: hit.name, x: Math.round(x), y: Math.round(y) };
     }
-    picks[e.name] = found || { tried };
-  }
+    return found || { tried };
+  };
+  const TARGET = CANDS.find(n => scan(data.engines[0].name, n).part === n) || CANDS[0];
+  out.pick_target = TARGET;
+  const picks = {};
+  for (const e of data.engines) picks[e.name] = scan(e.name, TARGET);
   out.picks = picks;
   out.picked_right = Object.entries(picks).every(([e, h]) => h.engine === e && h.part === TARGET);
   // hiding that engine's render object: the same pixel no longer names the hidden part
@@ -377,7 +394,7 @@ INSPECT = r'''(async () => {
     await w.update(s => { s.overrides.delete('n:' + id); });
   }
   // the highlight takes no pick: the overlay meshes have no raycast
-  ins.selectPart('N2', 'VTX_C1_Winding');
+  ins.selectPart('N2', COIL);
   const rc = new T.Raycaster(); rc.setFromCamera(new T.Vector2(0, 0), w.camera);
   out.overlay_pickless = rc.intersectObject(ins.overlay(), true).length === 0;
   // filter and search
@@ -404,10 +421,11 @@ INSPECT = r'''(async () => {
   out.details_ok = /Material/.test(out.details) && /Evidence/.test(out.details) && /Research|Interfaces/.test(out.details);
   // Engine 1.2 engineering fields and overlay: the details name the sizing status and the manifest's utilisation, the overlay colours one
   // engine's parts by status (no picks), a legend status filters the overlay and the list, and the bookmark carries it.
-  const E = data.engineering, member = data.parts.find(p => p.name === 'VTX_Cage_Longeron_1');
+  const E = data.engineering, member = data.parts.find(p => p.name === 'VTX_Cage_Longeron_1' && p.eng && p.eng[2] != null) || data.parts.find(p => p.eng && p.eng[2] != null)
+    || data.parts.find(p => p.name === 'VTX_Cage_Longeron_1');   // the Fiji engine carries sizing statuses without Vertex utilisations
   ins.selectPart('N2', member.name);
   const det = panel.querySelector('.part-details').innerText;
-  out.eng_details_ok = det.includes(member.eng[0]) && det.includes(member.eng[2].toFixed(2)) && det.includes(E.notes[member.eng[1]].slice(0, 30));
+  out.eng_details_ok = det.includes(member.eng[0]) && (member.eng[2] == null || det.includes(member.eng[2].toFixed(2))) && det.includes(E.notes[member.eng[1]].slice(0, 30));
   panel.querySelector('[data-act="eng-overlay"]').click();
   const ov = ins.engineering();
   const covered = o => o ? o.children.reduce((a, c) => a + c.userData.parts.length, 0) : 0;
@@ -415,11 +433,12 @@ INSPECT = r'''(async () => {
   const rc2 = new T.Raycaster(); rc2.setFromCamera(new T.Vector2(0, 0), w.camera);
   out.eng_overlay_ok = out.eng_overlay_parts === data.parts.length && out.eng_overlay_meshes <= E.statuses.length && ov.parent && ov.parent.name === 'inspect_N2'
                        && rc2.intersectObject(ov, true).length === 0;
-  const blocked = data.parts.filter(p => p.eng[0] === 'BLOCKED').length;
-  panel.querySelector('.status-legend [data-status="BLOCKED"]').click();
+  const ST = data.parts.some(p => p.eng[0] === 'BLOCKED') ? 'BLOCKED' : data.parts[0].eng[0];
+  const blocked = data.parts.filter(p => p.eng[0] === ST).length;
+  panel.querySelector(`.status-legend [data-status="${ST}"]`).click();
   out.eng_filter = { overlay: covered(ins.engineering()), list: panel.querySelectorAll('.part-list button').length, blocked };
   out.eng_filter_ok = blocked > 0 && out.eng_filter.overlay === blocked && out.eng_filter.list === blocked;
-  out.eng_hash_ok = location.hash.includes('ov=eng.BLOCKED');
+  out.eng_hash_ok = location.hash.includes(`ov=eng.${ST}`);
   panel.querySelector('[data-act="eng-overlay"]').click();
   out.eng_off_ok = ins.engineering() === null;
   ins.setEngineeringMode(false, '');
@@ -427,7 +446,7 @@ INSPECT = r'''(async () => {
   // line object on the selected engine, takes no pick, and the bookmark carries it.
   const M = data.magnet;
   if (M) {
-    ins.selectPart('N2', 'VTX_C1_Winding');
+    ins.selectPart('N2', COIL);
     const c1 = M.configs[M.active].coils.C1;
     out.coil_details_ok = panel.querySelector('.part-details').innerText.includes(`${c1[0].toFixed(2)} MA-turns`);
     const fields = () => performance.getEntriesByType('resource').filter(e => e.name.includes('/model/field-')).length;
@@ -1119,16 +1138,16 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                 page.screenshot(out / 'desktop_engine_inspect.png')
                 drv = page.js(DRIVE, timeout=180)
                 record_check('viewer: per-engine drive control (single engine, sequence, shutdown, thermal ramp, bookmark)', drv.get('ok'), **details(drv))
-                link = '#view=aft&drive=N1.SUSTAINED,N2.OFF,N3.OFF,N4.OFF&part=N3.VTX_C1_Winding'
+                link = f'#view=aft&drive=N1.SUSTAINED,N2.OFF,N3.OFF,N4.OFF&part=N3.{ENGINE_COIL}'
                 page.send('Page.navigate', {'url': url + 'viewer/?partlink' + link})
                 page.wait("!!(window.wayfarer && window.wayfarer.inspect() && window.wayfarer.inspect().data() && window.wayfarer.inspect().hasPart())", 240)
                 opened = page.js("(() => { const w = window.wayfarer, i = w.inspect(), s = i.state(), o = i.overlay(); const T = w.THREE; "
-                                 "const id = i.renderOf(s.engine, 'VTX_C1_Winding'); const r = w.byId.get(id); const b = new T.Box3(); "
+                                 f"const id = i.renderOf(s.engine, '{ENGINE_COIL}'); const r = w.byId.get(id); const b = new T.Box3(); "
                                  "for (const m of r.meshes) b.expandByObject(m); const c = new T.Box3().setFromObject(o.children[0]); "
                                  "return {engine: s.engine, part: s.part, drive: w.drive().engines, offset_m: b.getCenter(new T.Vector3())"
                                  ".distanceTo(c.getCenter(new T.Vector3())), drawer: !document.getElementById('engine').hidden}; })()")
                 record_check('viewer: a part link opens that part on that engine, with the drive states', opened['engine'] == 'N3'
-                             and opened['part'] == 'VTX_C1_Winding' and opened['offset_m'] < 0.1 and opened['drawer']
+                             and opened['part'] == ENGINE_COIL and opened['offset_m'] < 0.1 and opened['drawer']
                              and opened['drive'] == {'N1': 'SUSTAINED', 'N2': 'OFF', 'N3': 'OFF', 'N4': 'OFF'}, link=link, **opened)
                 page.screenshot(out / 'desktop_engine_link.png')
                 reqs_i, lines_i = traffic.since(mark_i)
@@ -1428,7 +1447,7 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                 if build.get('engine_file'):
                     page.click(*page.centre_of('#engine-toggle'))
                     page.wait("!!(window.wayfarer.inspect().data())", 120)
-                    page.js("window.wayfarer.inspect().selectPart('N1', 'VTX_C1_Winding', {frame: true})")
+                    page.js(f"window.wayfarer.inspect().selectPart('N1', '{ENGINE_COIL}', {{frame: true}})")
                     page.frames()
                     fit = page.js("(() => { const r = document.getElementById('engine').getBoundingClientRect(); "
                                   "return {left: r.left, right: r.right, top: r.top, bottom: r.bottom, w: innerWidth, h: innerHeight, "

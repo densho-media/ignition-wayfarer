@@ -94,8 +94,9 @@ export function createInspector(ctx) {
       }
       for (const r of records) {
         const id = labels[r.id]?.[0] || '';
-        if (!id.startsWith('WF.VTX.CE.')) continue;
-        const obj = id.slice('WF.VTX.CE.'.length);
+        const pre = /^WF\.(VTX\.CE|DFC\.ENGINE)\./.exec(id);     // the Vertex engine, or the Fiji Crown engine (FDA Phase VI)
+        if (!pre) continue;
+        const obj = id.slice(pre[0].length);
         if (!local.has(obj)) continue;
         const drawn = new THREE.Box3();
         for (const mesh of r.meshes) drawn.expandByObject(mesh);

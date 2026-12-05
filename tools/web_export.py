@@ -334,7 +334,7 @@ def _assemble(root, run_dir, work, site, built, revision, dirty, draco, with_pla
                 n = r['source_name']
                 if n.startswith('CL_') and not n.startswith('CL_Power'):
                     fuel['objects'].setdefault(n, dict(species='structure', kind=r['kind'], group='cluster', owner='CLUSTER'))
-                elif n.startswith('VTX_') and r['kind'] != 'vtx_visual_effects':
+                elif n.startswith(('VTX_', 'DFC_')) and r['kind'] != 'vtx_visual_effects':
                     fuel['objects'].setdefault(n, dict(species='engine', kind=r['kind'], group='engine', owner='ENGINE'))
         for r in manifest['nodes']:
             if r['source_name'] in fuel['objects']:
