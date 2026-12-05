@@ -1,0 +1,159 @@
+{
+ "status": "STUDY / PROTOTYPE (WSI-1.1 release closeout, owner T1-B 2026-12-04)",
+ "model": "The cryogenic load is two stages (ISSA consolidate.cryo, the model behind the WSI-1.1 ledger): a 20 K shield round all 13 vessels and a\n3 K stage on the 6 helium-3 vessels. Each stage's lift is heat leak (MLI radiation + support conduction, support_factor 1.5: one third\nof the leak is supports) plus a small nuclear term. Rejection into LOW is input + lift, input = lift x W/W (60 at 20 K, 1500 at 3 K).\nSo a cut in heat ingress reaches LOW multiplied by (W/W + 1) of its stage, the nuclear term and the avionics do not shrink, and a\nuniform 13 % cut is not 13 % of the LOW load.",
+ "factors": {
+  "leak_20K": 0.8666666666666667,
+  "leak_3K": 0.6944444444444444,
+  "ingress_total": 0.8612701586061069
+ },
+ "before": {
+  "stages": {
+   "20K": {
+    "leak_W": 12501.393478923897,
+    "lift_W": 12534.511630099385,
+    "input_W": 752070.6978059631,
+    "reject_W": 764605.2094360625
+   },
+   "3K": {
+    "leak_W": 404.3973137850073,
+    "lift_W": 479.53600007221434,
+    "input_W": 719304.0001083215,
+    "reject_W": 719783.5361083938
+   }
+  },
+  "input_W": 1471374.6979142847,
+  "lift_W": 13014.047630171599,
+  "reject_W": 1484388.7455444562,
+  "low_load_W": 1782973.1113623113,
+  "installed_input_W": 1839218.3723928558,
+  "recovery_reject_W": 1855485.9319305702,
+  "cases": {
+   "both_nominal_margin_W": 62237.527707918314,
+   "one_loop_nominal_margin_W": -196998.97232955275,
+   "both_recovery_margin_W": -308859.65867819544,
+   "one_loop_recovery": {
+    "surge_reject_W": 0.0,
+    "surge_fraction_of_nominal": 0.0,
+    "rate_vs_full_recovery": 0.0
+   }
+  },
+  "hold": {
+   "helium-3": {
+    "per_vessel_leak_W": 67.39955229750122,
+    "boiloff_kg_day": 677.1303858725703,
+    "days_to_0p1pct_both_heads_lost": 1.0165584253323823,
+    "days_to_0p1pct_one_head_lost": 2.7108224675530193
+   },
+   "hydrogen": {
+    "per_vessel_leak_W": 961.6456522249152,
+    "boiloff_kg_day": 186.29189316644099,
+    "days_to_0p1pct_both_heads_lost": 4.441520518700397,
+    "days_to_0p1pct_one_head_lost": 11.844054716534393
+   },
+   "deuterium": {
+    "per_vessel_leak_W": 961.6456522249152,
+    "boiloff_kg_day": 273.3098169481338,
+    "days_to_0p1pct_both_heads_lost": 5.045437137889974,
+    "days_to_0p1pct_one_head_lost": 13.454499034373264
+   }
+  }
+ },
+ "after": {
+  "stages": {
+   "20K": {
+    "leak_W": 10834.541015067378,
+    "lift_W": 10867.659166242865,
+    "input_W": 652059.5499745719,
+    "reject_W": 662927.2091408147
+   },
+   "3K": {
+    "leak_W": 280.83146790625506,
+    "lift_W": 355.97015419346206,
+    "input_W": 533955.231290193,
+    "reject_W": 534311.2014443865
+   }
+  },
+  "input_W": 1186014.781264765,
+  "lift_W": 11223.629320436328,
+  "reject_W": 1197238.4105852013,
+  "low_load_W": 1495822.7764030565,
+  "installed_input_W": 1482518.4765809563,
+  "recovery_reject_W": 1496548.0132315017,
+  "cases": {
+   "both_nominal_margin_W": 349387.86266717315,
+   "one_loop_nominal_margin_W": 90151.36262970208,
+   "both_recovery_margin_W": 50078.26002087281,
+   "one_loop_recovery": {
+    "surge_reject_W": 90151.36262970208,
+    "surge_fraction_of_nominal": 0.07529942393481742,
+    "rate_vs_full_recovery": 0.3011976957392697
+   }
+  },
+  "hold": {
+   "helium-3": {
+    "per_vessel_leak_W": 46.80524465104251,
+    "boiloff_kg_day": 470.2294346337294,
+    "days_to_0p1pct_both_heads_lost": 1.4638441324786302,
+    "days_to_0p1pct_one_head_lost": 3.9035843532763472
+   },
+   "hydrogen": {
+    "per_vessel_leak_W": 833.4262319282599,
+    "boiloff_kg_day": 161.45297407758218,
+    "days_to_0p1pct_both_heads_lost": 5.124831367731227,
+    "days_to_0p1pct_one_head_lost": 13.666216980616607
+   },
+   "deuterium": {
+    "per_vessel_leak_W": 833.4262319282599,
+    "boiloff_kg_day": 236.86850802171597,
+    "days_to_0p1pct_both_heads_lost": 5.8216582360268925,
+    "days_to_0p1pct_one_head_lost": 15.52442196273838
+   }
+  }
+ },
+ "uniform_13pct": {
+  "input_W": 1295006.352590602,
+  "cases": {
+   "both_nominal_margin_W": 240283.62583465315,
+   "one_loop_nominal_margin_W": -18952.87420281791,
+   "both_recovery_margin_W": -86302.03601977718,
+   "one_loop_recovery": {
+    "surge_reject_W": 0.0,
+    "surge_fraction_of_nominal": 0.0,
+    "rate_vs_full_recovery": 0.0
+   }
+  },
+  "note": "a uniform 13 % ingress cut on both stages leaves the one-loop case short"
+ },
+ "capacity": {
+  "both_loops_W": 1845210.6390702296,
+  "one_loop_W": 1585974.1390327585,
+  "avionics_and_other_W": 298584.3658178551
+ },
+ "electrical": {
+  "L2_bus_saving_W": 285359.9166495197
+ },
+ "mass": {
+  "blanket_20K_t": -15.352102620000002,
+  "inner_3K_t": 8.087946275700146,
+  "intercepts_3K_t": 3.0,
+  "cooler_heads_t": -4.280398749742795,
+  "net_t": -8.54455509404265,
+  "if_imli_areal_unmet_t": 33.87967459380742
+ },
+ "volume": {
+  "blanket_20K_thickness_mm": [
+   20.0,
+   16.0
+  ],
+  "inner_3K_thickness_mm": 4.0,
+  "envelope_growth_mm": 8.0
+ },
+ "requirements": [
+  "One LOW loop lost: nominal cryogenic operation with >= 5 % of the one-loop capacity in hand (WSI-D8 rule plus margin)",
+  "Both loops: full 125 % re-cool after a fault within the LOW capacity",
+  "One loop lost: re-cool at the reduced rate the margin allows (surge fraction below), no boil-off",
+  "Head swap (ORU) inside the helium-3 hold time with both heads of a station lost",
+  "IMLI-class blanket: 0.030 kg/m2 per layer at conventional per-layer performance, 6-year life, MMOD cover (TR-T1B)",
+  "Vessel envelope growth within the farm clearances (radial, inter-vessel, skirt and guide gaps)"
+ ]
+}

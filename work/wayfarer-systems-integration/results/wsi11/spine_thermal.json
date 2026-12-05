@@ -1,0 +1,112 @@
+{
+ "status": "STUDY / PROTOTYPE (WSI-1.1 CP2): bounded 1-D model; replaces the 200-340 K estimate of the R9 package",
+ "spine": {
+  "r_m": 0.95,
+  "t_m": 0.038545,
+  "x": [
+   -87.25,
+   118.5
+  ],
+  "mass_t": 127.81303033110684,
+  "area_m2": 1228.12710810459,
+  "per_K_aft_mm": 4.358485
+ },
+ "runs": {
+  "deep/bare": {
+   "T_min": 13.106756331708924,
+   "T_max": 145.2253293418966,
+   "casing_K": 48.12890644007636,
+   "heater_W": 0.0,
+   "aft_travel_mm": 1000.0147362831622,
+   "fwd_travel_mm": -133.12222586729425
+  },
+  "deep/mli": {
+   "T_min": 103.818555489155,
+   "T_max": 314.95111685972086,
+   "casing_K": 48.44557172230938,
+   "heater_W": 0.0,
+   "aft_travel_mm": 649.6076741934244,
+   "fwd_travel_mm": -61.13234542304837
+  },
+  "deep/mli+control": {
+   "T_min": 278.0,
+   "T_max": 327.5029299537043,
+   "casing_K": 75.68631573093806,
+   "heater_W": 10693.413177374465,
+   "aft_travel_mm": 57.09968414988795,
+   "fwd_travel_mm": -9.070237963023251
+  },
+  "sun_1au/bare": {
+   "T_min": 225.0282287828982,
+   "T_max": 238.14394240628764,
+   "casing_K": 227.98930259792044,
+   "heater_W": 0.0,
+   "aft_travel_mm": 280.39367842162005,
+   "fwd_travel_mm": -38.47642984558731
+  },
+  "sun_1au/mli": {
+   "T_min": 203.30275553498535,
+   "T_max": 341.6828117839656,
+   "casing_K": 228.0002770633576,
+   "heater_W": 0.0,
+   "aft_travel_mm": 221.23568709372864,
+   "fwd_travel_mm": -23.446499911208235
+  },
+  "sun_1au/mli+control": {
+   "T_min": 278.0,
+   "T_max": 342.702348249366,
+   "casing_K": 228.29469358144658,
+   "heater_W": 5696.848929062036,
+   "aft_travel_mm": 50.42229793997,
+   "fwd_travel_mm": -3.0811705162295873
+  }
+ },
+ "control": {
+  "band_K": [
+   278.0,
+   330.0
+  ],
+  "method": "MLI (20 layers, effective 0.03) over the spine shell; LOW-loop return (320 K) in trace lines on the spine as the heat source, thermostatic valves per 10 m zone; electric trace heaters on the survival bus as the backup",
+  "power_W": 10693.413177374465,
+  "from_LOW_loop": "the heat is LOW-loop waste heat: no electrical load in normal operation; the LOW radiators reject that much less",
+  "backup_electric_W": 10693.413177374465,
+  "mass_t": {
+   "MLI": 0.5526571986470654,
+   "trace_lines_valves": 0.9,
+   "heaters_sensors": 0.25
+  }
+ },
+ "cold_soak": {
+  "from_K": 278.0,
+  "days_to_200K": 32.666666666666664,
+  "days_to_150K": null,
+  "note_150K": "None: the lumped spine settles above 150 K (local cells reach ~104 K at the cold forward end)",
+  "note": "uncontrolled (MLI only, no heat): the spine falls below the 200 K edge of the stroke in about 33 days; restoring control has that long"
+ },
+ "travel": {
+  "datum_x": 93.6,
+  "rule": "ties slide; the datum cone fixes the spine; travel = (alpha_spine - alpha_cage) dT x distance from the datum",
+  "reconciliation": "4.36 mm/K (R9 package) = (23.6 + 0.5) ppm/K x 180.85 m; PSA FE tie travel 58 mm (departure) / 43 mm (empty) is the mechanical part (cage shortening under thrust at the tie stations), not thermal; the 415 mm of the R9 package section 3 was the cage axial-span deflection, not the tie-relative travel, and is superseded by the PSA tie values"
+ },
+ "combined": {
+  "controlled_thermal_mm": [
+   -65.377275,
+   161.26394499999998
+  ],
+  "fe_tie_mm": 58.0,
+  "tolerance_mm": 25.0,
+  "worst_mm": 244.26394499999998,
+  "stroke_mm": 600.0,
+  "margin_mm": 355.736055
+ },
+ "r9_stops": {
+  "note": "with the spine held in the controlled band the R9-A crush-stop gap can be the combined envelope (about 244 mm at the aft end) instead of the full +-0.6 m stroke, which lowers the engagement speed after a cut; PSA to confirm"
+ },
+ "compliant_ties": "the existing sliding ties (axial friction about 1 N/m, PSA) are the compliant ties: no axial restraint except the datum cone",
+ "mass_t_total": 1.7026571986470653,
+ "open": [
+  "local machinery heat into the aft spine is first-order (150 W/m); ISSA district loads would refine it",
+  "drive-bay view onto the aft spine during a burn (WSI-P21b) is not in the deep/sun cases; the controlled band holds only while the trace lines can absorb it (LOW loop capacity)",
+  "MLI penetrations at 144 ties and the service mounts"
+ ]
+}

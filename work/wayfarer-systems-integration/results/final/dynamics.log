@@ -1,0 +1,7 @@
+    1.0s 2.10  1.0f 2.10  0.8s 2.12  0.8f 2.12  0.5s 2.15  0.5f 2.15  0.2s 2.21  0.2f 2.21  0.0s 2.27  0.0f 2.26
+left 1.00: f [0.095, 0.097, 0.22, 0.283], node IMU x 89; baseline zeta0.002 False, aft False; notch40 False, node False, notch+node False, notch aft False
+left 0.75: f [0.109, 0.11, 0.221, 0.283], node IMU x 89; baseline zeta0.002 False, aft False; notch40 False, node True, notch+node False, notch aft False
+left 0.50: f [0.121, 0.123, 0.222, 0.283], node IMU x 89; baseline zeta0.002 False, aft False; notch40 False, node True, notch+node True, notch aft False
+left 0.25: f [0.13, 0.132, 0.223, 0.283], node IMU x 89; baseline zeta0.002 False, aft False; notch40 True, node True, notch+node True, notch aft False
+left 0.00: f [0.14, 0.144, 0.228, 0.283], node IMU x 89; baseline zeta0.002 False, aft False; notch40 True, node True, notch+node True, notch aft True
+scan [(1.0, 0.095), (0.9, 0.1006), (0.8, 0.106), (0.7, 0.1114), (0.6, 0.1166), (0.5, 0.1214), (0.4, 0.1251), (0.3, 0.1281), (0.2, 0.1309), (0.1, 0.1341), (0.0, 0.1405)] crossing [{'between_left': (0.19999999999999996, 0.09999999999999998)}]

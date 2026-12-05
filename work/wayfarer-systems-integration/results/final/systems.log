@@ -1,0 +1,2 @@
+LOW growth 411 kW 1161 m2, shift 6.34 m, WARM 450.5 -> 489.4 K; after {'capacity_W': 1842, 'one_loop_W': 1583, 'nominal_margin_W': 259, 'one_loop_margin_W': 0, 'recovery_load_W': 1904, 'recovery_both_loops_margin_W': -62}
+store 2.96 t 119.9 MJ usable 7.39 MW C 60.0 thermal keys ['fins', 'budget', 'need', 'options', 'preferred', 'pumps', 'joint', 'expansion', 'degraded', 'heat_pump', 'supports', 'mass_t']

@@ -1,0 +1,193 @@
+{
+ "point": {
+  "structure_total_t": 1384.807386557311,
+  "departure_t": 13886.348883525703,
+  "propellant_t": 8773.999454501674,
+  "loaded_t": 8949.458212480138,
+  "carried_t": 175.47957279373077,
+  "tankage_t": 1226.0999181752509,
+  "end_t": 5112.349429024029,
+  "ship_length_m": 341.93448571868237,
+  "farm_added_m": 52.43448571868235,
+  "farm_x": [
+   109.25,
+   190.28448571868233
+  ],
+  "loaded_by_species_t": {
+   "helium-3": 3501.49259228177,
+   "deuterium": 2338.198302533444,
+   "hydrogen": 3109.767317664923
+  },
+  "a_start_g": 0.15986923695297342,
+  "a_end_g": 0.43424261797688524,
+  "wsi_rows_t": 13.193,
+  "cryo_input_W": 1275609.7425208914
+ },
+ "low": {
+  "T_low_K": 320.00000000000455,
+  "before": [
+   {
+    "case": "nominal (coolers at the operating point)",
+    "load_W": 1585974.1390327585,
+    "capacity_W": 1431626.6912771505,
+    "margin_W": -154347.447755608,
+    "ok": false,
+    "T_needed_K": 328.29673001209795
+   },
+   {
+    "case": "maximum cryogenic recovery (all heads at the installed 125 %, re-cool after a fault, hours)",
+    "load_W": 1907467.6737909482,
+    "capacity_W": 1431626.6912771505,
+    "margin_W": -475840.9825137977,
+    "ok": false,
+    "T_needed_K": 343.80075673992087
+   },
+   {
+    "case": "one LOW loop lost, nominal",
+    "load_W": 1585974.1390327585,
+    "capacity_W": 1230495.2405101424,
+    "margin_W": -355478.89852261613,
+    "ok": false,
+    "T_needed_K": 340.9604606512214
+   },
+   {
+    "case": "one LOW loop lost, recovery",
+    "load_W": 1907467.6737909482,
+    "capacity_W": 1230495.2405101424,
+    "margin_W": -676972.4332808058,
+    "ok": false,
+    "T_needed_K": 357.06254029993596
+   }
+  ],
+  "growth_W": 413583.9477930791,
+  "growth_area_m2": 1169.3105427048615,
+  "area_convention": "panel area counted on both faces (ISSA convention: 6 faces x 30.5 m span per metre of blade length); view factor of the blade section 1.0 to space except the 10 % tab penalty already in the capacity",
+  "placement": {
+   "option": "O6: LOW/WARM boundary moves aft on the three blades",
+   "boundary_x": [
+    66.51032490325213,
+    67.01032490325213
+   ],
+   "low_x": [
+    67.01032490325213,
+    93.4
+   ],
+   "shift_m": 6.389675096747877,
+   "warm_x": [
+    50.4,
+    66.51032490325213
+   ],
+   "T_warm_K": [
+    450.5376706016776,
+    489.7795682615865
+   ],
+   "water_pressure_note": "WARM water rises 451 -> 490 K: saturation pressure ~0.95 -> ~2.19 MPa, so the WARM loop design pressure goes from 1.1 to 2.6 MPa (PROTOTYPE; Track R pressurised-water practice) and the WARM machinery reject limit of FT-09 moves up with it",
+   "brow": "inside the blade envelope (r <= 37 m), so inside the Brow shadow (r 45 - 8 m)",
+   "habitat": "the LOW forward end stays at x 93.4 (0.25 m aft of the ring sweep, unchanged) and the tabs are unchanged; the growth is at the aft end, 26 m from the sweep"
+  },
+  "after": {
+   "capacity_W": 1845210.6390702296,
+   "one_loop_W": 1585974.1390327585,
+   "nominal_margin_W": 259236.50003747107,
+   "one_loop_margin_W": 0.0,
+   "recovery_load_W": 1907467.6737909482,
+   "recovery_both_loops_margin_W": -62257.03472071863,
+   "recovery_rule": "both loops: the 125 % re-cool fits only partly; one loop lost: coolers capped at 100 % (no surge), re-cool at the operating rate"
+  },
+  "rule": "one LOW loop lost: coolers capped at 100 % of the operating input; re-cool at the reduced rate; LOW never floats to 332 K",
+  "planform_m2": 584.6552713524308,
+  "mass_t": 2.9232763567621536,
+  "mass_note": "5 kg/m2 planform allowance in the ledger (LOW growth row); the panels replace WARM panels, the allowance covers the WARM pressure upgrade",
+  "convention_reconciliation": "the 351 m2 starting value was a planform area at the ideal two-sided flux 2 x 0.85 sigma T^4; the ISSA LOW design flux (fin efficiency, both faces counted) is lower, so the same heat needs about 557 m2 planform (1,113 m2 of faces)"
+ },
+ "store": {
+  "bridge_worst_J": 95968728.49868186,
+  "model": "linear (C1.1)",
+  "usable_J": 119960910.62335232,
+  "nameplate_J": 443684250.91944396,
+  "depth_of_discharge": 0.8,
+  "end_of_life_soh": 0.8,
+  "discharge_power_W": 7394737.515324066,
+  "c_rate": 60.0,
+  "mass_t": 2.9578950061296263,
+  "energy_limited_mass_t": 2.9578950061296263,
+  "power_limited_mass_t": 2.464912505108022,
+  "transfer": "services bus -> L2 tie + store within 50 ms (static transfer switch); store carries the ramp (30 s) and the gap until the L2 surplus covers",
+  "heat_W": 369736.87576620333,
+  "thermal": "5 % of the discharge power (370 kW) for 30 s = 11 MJ, absorbed by the pack (about 3.8 K rise at 1 kJ/kg K) and rejected to LOW afterwards; cell limit 330 K with LOW at 320 K; trickle charge from the L2 surplus",
+  "defense_buffer_J": 208800000.0,
+  "defense_buffer_untouched": true,
+  "c_rate_limit": 60.0,
+  "sizing_note": "power and C-rate govern (a 30 s, 7 MW pulse), not energy: the nameplate is set by the 60 C pulse limit",
+  "status": "ALLOCATED and sized; C-01 NOT resolved: EM-pump part-flow curve, drive decay heat, HOT loop at part flow and Li freeze margins remain OPEN"
+ },
+ "c01_cases": [
+  {
+   "fixed_share": 0.0,
+   "model": "linear (C1.1)",
+   "part_flow_power_W": 1508266.6587150972,
+   "bridge_J": 95968728.49868186,
+   "steady_deficit_W": 0.0,
+   "closes": true
+  },
+  {
+   "fixed_share": 0.1,
+   "model": "q^3 hydraulic + 10% fixed",
+   "part_flow_power_W": 1036053.5056490456,
+   "bridge_J": 46306020.45553474,
+   "steady_deficit_W": 0.0,
+   "closes": true
+  },
+  {
+   "fixed_share": 0.2,
+   "model": "q^3 hydraulic + 20% fixed",
+   "part_flow_power_W": 2038171.0114770015,
+   "bridge_J": 55487303.461596675,
+   "steady_deficit_W": 0.0,
+   "closes": true
+  },
+  {
+   "fixed_share": 0.3,
+   "model": "q^3 hydraulic + 30% fixed",
+   "part_flow_power_W": 3040288.517304957,
+   "bridge_J": 72758206.57159497,
+   "steady_deficit_W": 379914.9745283751,
+   "closes": false
+  }
+ ],
+ "thermal_ledger": {
+  "cryo_input_W": 1275609.7425208916,
+  "cryo_reject_W": 1285974.1390327585,
+  "low": {
+   "capacity_W": 1845210.6390702296,
+   "one_loop_W": 1585974.1390327585,
+   "nominal_margin_W": 259236.50003747107,
+   "one_loop_margin_W": 0.0,
+   "recovery_load_W": 1907467.6737909482,
+   "recovery_both_loops_margin_W": -62257.03472071863,
+   "recovery_rule": "both loops: the 125 % re-cool fits only partly; one loop lost: coolers capped at 100 % (no surge), re-cool at the operating rate"
+  },
+  "T_low_K": 320.00000000000455,
+  "T_warm_K": 489.7795682615865,
+  "hot_reserve_nominal_issa_W": 388250832.18047684,
+  "hot_reserve_reactive_issa_W": 243872919.4467692,
+  "hot_reserve_nominal_W": 220718098.89333087,
+  "hot_reserve_reactive_W": 76340186.1596232,
+  "hot_reserve_items": [
+   [
+    "L2/WARM joint: HOT front 0.5 m aft",
+    -44505424.87605569
+   ],
+   [
+    "H6a trunk column clear of the blade truss (root shading bound)",
+    -123027308.41109031
+   ]
+  ]
+ },
+ "electrical": {
+  "units": "3 x 3.5 MWe L2 (FT-03), services bus, L1 pickups (FT-04 conditional)",
+  "cryo_input_W": 1275609.7425208916,
+  "surplus_EOL_W": 2660373.542776582,
+  "store": 2.9578950061296263
+ }
+}

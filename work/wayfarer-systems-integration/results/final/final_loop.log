@@ -1,0 +1,63 @@
+it 0: structure 1,379.4 t -> departure 13,838.1 t, propellant 8,743.5, ship 341.7 m
+  MRU lane caps (r0, r, t mm): {'rail:11': (0.578, 0.578, 18.8), 'rail:12': (0.579, 0.578, 21.2), 'rail:14': (0.591, 0.578, 65.2), 'collar:14': (0.774, 0.757, 18.1)}
+  WSI10J_it0: start utilisation max 0.977; strength re-fix {'thickness': [], 'radius': [], 'max_util_after': 0.9766644203841751, 'failing_after': []}
+  strength: members 1236.5 t, joints 96.4 t, failing []
+    1.0s 2.10  1.0f 2.10  0.5s 2.15  0.5f 2.15  0.0s 2.26  0.0f 2.26
+    f1 1.0 0.094  0.5 0.120  0.0 0.139
+  pass 1: worst 1.0: f1 0.094 Hz; stiffen 12 groups (cover 0.57, unsized share 0.04) by EI x1.04: collar:14, keel:19, collar:15, deck:15-t4, deck:15-b4, diag:19
+    1.0s 2.10  1.0f 2.10  0.5s 2.15  0.5f 2.15  0.0s 2.27  0.0f 2.26
+    f1 1.0 0.095  0.5 0.121  0.0 0.140
+  pass 2: worst 1.0: f1 0.095 Hz; stiffen 12 groups (cover 0.56, unsized share 0.04) by EI x1.00: collar:14, keel:19, collar:15, deck:15-t4, deck:15-b4, diag:19
+    1.0s 2.10  1.0f 2.10  0.5s 2.15  0.5f 2.15  0.0s 2.27  0.0f 2.26
+    f1 1.0 0.095  0.5 0.121  0.0 0.141
+  pass 3: worst 1.0: f1 0.095 Hz; stiffen 12 groups (cover 0.55, unsized share 0.04) by EI x1.00: collar:14, keel:19, collar:15, deck:15-t4, deck:15-b4, diag:19
+    1.0s 2.10  1.0f 2.10  0.5s 2.15  0.5f 2.15  0.0s 2.27  0.0f 2.26
+    f1 1.0 0.095  0.5 0.121  0.0 0.141
+  pass 4: worst 1.0: f1 0.095 Hz; stiffen 12 groups (cover 0.55, unsized share 0.04) by EI x1.00: collar:14, keel:19, collar:15, deck:15-t4, deck:15-b4, diag:19
+    1.0s 2.10  1.0f 2.10  0.5s 2.15  0.5f 2.15  0.0s 2.27  0.0f 2.26
+    f1 1.0 0.095  0.5 0.121  0.0 0.141
+  pass 5: worst 1.0: f1 0.095 Hz; stiffen 12 groups (cover 0.55, unsized share 0.04) by EI x1.00: collar:14, keel:19, collar:15, deck:15-t4, deck:15-b4, diag:19
+    1.0s 2.10  1.0f 2.10  0.5s 2.15  0.5f 2.15  0.0s 2.27  0.0f 2.26
+    f1 1.0 0.095  0.5 0.121  0.0 0.141
+  pass 6: worst 1.0: f1 0.095 Hz; stiffen 12 groups (cover 0.55, unsized share 0.04) by EI x1.00: collar:14, keel:19, collar:15, deck:15-t4, deck:15-b4, diag:19
+    1.0s 2.10  1.0f 2.10  0.5s 2.15  0.5f 2.15  0.0s 2.27  0.0f 2.26
+    f1 1.0 0.095  0.5 0.121  0.0 0.141
+  pass 7: worst 1.0: f1 0.095 Hz; stiffen 12 groups (cover 0.55, unsized share 0.04) by EI x1.00: collar:14, keel:19, collar:15, deck:15-t4, deck:15-b4, diag:19
+    1.0s 2.10  1.0f 2.10  0.5s 2.15  0.5f 2.15  0.0s 2.27  0.0f 2.26
+    f1 1.0 0.095  0.5 0.121  0.0 0.141
+WSI10J_it0: structure 1334.7 t (strength 1332.8, stiffening +2.5), closed True, min lambda 2.10, 637 s
+  -> closure WSI10J_it0: FE 1,334.7 t, closed True, d +2.5 t
+it 1: structure 1,381.9 t -> departure 13,847.7 t, propellant 8,749.6, ship 341.7 m
+  MRU lane caps (r0, r, t mm): {'rail:11': (0.586, 0.578, 19.1), 'rail:12': (0.586, 0.578, 21.5), 'rail:14': (0.586, 0.578, 66.2), 'collar:14': (0.768, 0.757, 18.3)}
+  WSI10J_it1: start utilisation max 0.993; strength re-fix {'thickness': [], 'radius': [], 'max_util_after': 0.9932545247864214, 'failing_after': []}
+  strength: members 1238.9 t, joints 96.1 t, failing []
+    1.0s 2.10  1.0f 2.10  0.5s 2.15  0.5f 2.15  0.0s 2.26  0.0f 2.26
+    f1 1.0 0.094  0.5 0.121  0.0 0.140
+  pass 1: worst 1.0: f1 0.094 Hz; stiffen 12 groups (cover 0.56, unsized share 0.04) by EI x1.03: collar:14, keel:19, collar:15, deck:15-t4, deck:15-b4, diag:19
+    strength re-fix: ['deck:15-b4']
+    1.0s 2.10  1.0f 2.10  0.5s 2.15  0.5f 2.15  0.0s 2.27  0.0f 2.26
+    f1 1.0 0.095  0.5 0.121  0.0 0.141
+  pass 2: worst 1.0: f1 0.095 Hz; stiffen 12 groups (cover 0.57, unsized share 0.04) by EI x1.00: collar:14, keel:19, collar:15, deck:15-t4, deck:15-b4, diag:19
+    1.0s 2.10  1.0f 2.10  0.5s 2.15  0.5f 2.15  0.0s 2.27  0.0f 2.26
+    f1 1.0 0.095  0.5 0.121  0.0 0.141
+  pass 3: worst 1.0: f1 0.095 Hz; stiffen 12 groups (cover 0.57, unsized share 0.04) by EI x1.00: collar:14, keel:19, collar:15, deck:15-t4, deck:15-b4, diag:19
+    1.0s 2.10  1.0f 2.10  0.5s 2.15  0.5f 2.15  0.0s 2.27  0.0f 2.26
+    f1 1.0 0.095  0.5 0.121  0.0 0.141
+  pass 4: worst 1.0: f1 0.095 Hz; stiffen 12 groups (cover 0.57, unsized share 0.04) by EI x1.00: collar:14, keel:19, collar:15, deck:15-t4, deck:15-b4, diag:19
+    1.0s 2.10  1.0f 2.10  0.5s 2.15  0.5f 2.15  0.0s 2.27  0.0f 2.26
+    f1 1.0 0.095  0.5 0.121  0.0 0.141
+  pass 5: worst 1.0: f1 0.095 Hz; stiffen 12 groups (cover 0.57, unsized share 0.04) by EI x1.00: collar:14, keel:19, collar:15, deck:15-t4, deck:15-b4, diag:19
+    1.0s 2.10  1.0f 2.10  0.5s 2.15  0.5f 2.15  0.0s 2.27  0.0f 2.26
+    f1 1.0 0.095  0.5 0.121  0.0 0.141
+  pass 6: worst 1.0: f1 0.095 Hz; stiffen 12 groups (cover 0.57, unsized share 0.04) by EI x1.00: collar:14, keel:19, collar:15, deck:15-t4, deck:15-b4, diag:19
+    1.0s 2.10  1.0f 2.10  0.5s 2.15  0.5f 2.15  0.0s 2.27  0.0f 2.26
+    f1 1.0 0.095  0.5 0.121  0.0 0.141
+  pass 7: worst 1.0: f1 0.095 Hz; stiffen 12 groups (cover 0.57, unsized share 0.04) by EI x1.00: collar:14, keel:19, collar:15, deck:15-t4, deck:15-b4, diag:19
+    1.0s 2.10  1.0f 2.10  0.5s 2.15  0.5f 2.15  0.0s 2.27  0.0f 2.26
+    f1 1.0 0.095  0.5 0.121  0.0 0.141
+  pass 8: worst 1.0: f1 0.095 Hz; stiffen 12 groups (cover 0.57, unsized share 0.04) by EI x1.00: collar:14, keel:19, collar:15, deck:15-t4, deck:15-b4, diag:19
+    1.0s 2.10  1.0f 2.10  0.5s 2.15  0.5f 2.15  0.0s 2.27  0.0f 2.26
+    f1 1.0 0.095  0.5 0.121  0.0 0.141
+WSI10J_it1: structure 1336.5 t (strength 1335.0, stiffening +1.9), closed True, min lambda 2.10, 719 s
+  -> closure WSI10J_it1: FE 1,336.5 t, closed True, d +1.8 t
+final {'structure_total_t': np.float64(1383.75), 'departure_t': np.float64(13854.7), 'propellant_t': np.float64(8754.0), 'loaded_t': np.float64(8929.06), 'carried_t': np.float64(175.08), 'tankage_t': np.float64(1223.1), 'end_t': np.float64(5100.7), 'ship_length_m': 341.76, 'farm_added_m': 52.26, 'farm_x': (109.25, 190.1060766765977), 'a_start_g': np.float64(0.16), 'a_end_g': np.float64(0.44), 'wsi_rows_t': 6.03, 'cryo_input_W': 1273124.43}

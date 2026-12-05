@@ -1,0 +1,64 @@
+{
+ "closure": "P4_WSI11i2_robust_byp_hard.json",
+ "SH-01": {
+  "legs": [
+   {
+    "N_MN": 2.8010597087056786,
+    "axial_component_MN": 0.22789146164110385,
+    "radial_component_MN": 2.7917738041333906,
+    "shear_MN": 5.149517877614144,
+    "moment_MNm": 11.767047087712216
+   },
+   {
+    "N_MN": 2.8183503347951473,
+    "axial_component_MN": 0.22929820996566547,
+    "radial_component_MN": 2.809007109379836,
+    "shear_MN": 5.158070773400482,
+    "moment_MNm": 11.788778281417496
+   },
+   {
+    "N_MN": 2.8923235106786684,
+    "axial_component_MN": 0.23531659476550962,
+    "radial_component_MN": 2.8827350538425387,
+    "shear_MN": 5.173790097414133,
+    "moment_MNm": 11.830073150906545
+   }
+  ],
+  "note": "saddle: carries N into the spine wall; the inner Ti frame (r 0.80, tube 0.14 x 50 mm) takes the radial components as hoop load",
+  "frame_hoop_stress_MPa_est": 19.048834420603324
+ },
+ "SH-03": {
+  "planes": {
+   "81.43": {
+    "V_sum_MN": 4.201676810786262,
+    "N_peak_MN": 3.1458152348266206,
+    "M_root_peak_MNm": 1.7452352920505567,
+    "links": 6
+   },
+   "83.03": {
+    "V_sum_MN": 11.19896106361483,
+    "N_peak_MN": 1.624533977372325,
+    "M_root_peak_MNm": 1.4389269174255908,
+    "links": 24
+   }
+  },
+  "note": "massless link fan standing in for each bulkhead (r 0.30 x 30 mm Al-Li per link); a bulkhead must carry V_sum out of plane from r 3.66 to the spine wall with the root moment, and be in each ring plane"
+ },
+ "SH-08": {
+  "rows": [
+   {
+    "direction": "outward",
+    "frame_util_max": 0.39934065557296206,
+    "rail_util_max_near": 0.32160687545920696
+   },
+   {
+    "direction": "inward",
+    "frame_util_max": 0.4119733458242671,
+    "rail_util_max_near": 0.3284314488187956
+   }
+  ],
+  "thrust_only_frame_util": 0.02265120951421593,
+  "x_prod": -79.332,
+  "note": "3 x 2.7 MN radial at the blade azimuths (WSI-P17 p17_roots), superposed on departure thrust"
+ }
+}
