@@ -3,7 +3,7 @@
  "evidence": "DIAGNOSTIC",
  "canon": false,
  "imports": "vertex_b87a9c1.json",
- "inputs_hash": "ceb783afe91b42b7",
+ "inputs_hash": "2fb683169999abe8",
  "provenance": {
   "branch": "claude/project-thread-6qwiwi",
   "commit": "b87a9c1",
