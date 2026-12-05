@@ -56,7 +56,12 @@ Q = dict(
     crown_thickness_m=0.63,                   # heat grade (LiH 0.6 m + W 3 cm), as Concept A's collar
     loop_gap_m=0.8,                           # crown aft face to the first nozzle loop (L1): keeps the nozzle 7 m long
     shield_crew_thickness_m=2.66,             # crew grade LiH 2.6 m + W 6 cm (Concept A areal rule)
-    hub_radius_m=6.0, hub_x_prod=[-185.5, -168.49],   # central service hub: thrust ring aft to the engines' fusion-region station
+    hub_radius_m=5.6, hub_x_prod=[-179.24, -168.49],  # central service hub: the production cluster's magnetic reaction hub (r 5.6, x -179.24..
+                                                      # -176.24) extended forward to the thrust ring for the hub machinery (PROTOTYPE)
+    baffle=dict(core_radius_m=[6.0, 4.8], x_prod=[-193.63, -179.24], vane_r_m=[6.0, 28.0], vane_az_deg=[0, 90, 180, 270], vane_t_m=0.35),
+                                                      # the production cross-fire baffle (vertex_cluster): its core is kept (hub aft end)
+    crossfire_vanes=False,                            # the four baffle vanes are removed in D: with a steady source they intercept 13.6 % of the
+                                                      # radiated power to save 3.6 % on the neighbours (sensitivity 'with_crossfire_vanes')
     hub_spoke_count=4,
     services_engine_t=dict(seed_field_power=4.0, field_control_monitoring=2.0, ignition_support=2.0, fuel_feed=2.0,
                            cryo_and_lithium_loops=4.0),      # per engine: the equipment Concept A holds once in its 60 t service bay
@@ -163,7 +168,7 @@ def engine_geometry(L, ref, R_sh=6.0, R_core=None, R_crown=6.0, sweep=0.0):
                    shield=[sh_a, sh_f], plasma=[pa, pf], crown=[cr_a, cr_f], exit=x_exit, loops=loops, seed_rings=seed, bands=bands),
         plasma_radius_m=a, plasma_length_m=Lp, radii=R, B_T=L['B_T'], beta=L['beta'],
         shield_radius_m=R_sh, shield_core_radius_m=R_core, crown_radius_m=R_crown, crown_inner_m=R['tip'], blade_sweep_m=sweep,
-        hub=dict(radius_m=Q['hub_radius_m'], x=Q['hub_x_prod']),
+        hub=dict(radius_m=Q['hub_radius_m'], x=Q['hub_x_prod'], baffle=Q['baffle']),
         fusion_region_prod=[front+pa, front+pf], shield_prod=[front+sh_a, front+sh_f], crown_prod=[front+cr_a, front+cr_f],
         overall_length_m=ref['ship']['overall_hardware_m'], envelope_ok=dict(
             radius=max(l['r']+l['minor'] for l in loops) <= e['engine_max_radius_m']+1e-6 and R_sh <= e['engine_max_radius_m'],
@@ -239,7 +244,7 @@ def _torus(O, u, cy, cz, x, R, m, K=72):
     return out
 
 
-def exposure4(g, ref, n=200_000, seed=4, R_sh=None, R_crown=None, sweep=None, sources=None):
+def exposure4(g, ref, n=200_000, seed=4, R_sh=None, R_crown=None, sweep=None, sources=None, vanes=None):
     """Straight lines from the four plasma columns (each emits a quarter of the power; rays drawn uniformly over the four volumes, or only
     from `sources`). First hit among: each engine's forward shield (solid cylinder), local shadow crown (annulus), nozzle loops (tori),
     cartridge and collar (solid cylinders), the hub, the HOT blades (Phase III planes with the aft-root sweep), and the forward ship.
@@ -264,6 +269,15 @@ def exposure4(g, ref, n=200_000, seed=4, R_sh=None, R_crown=None, sweep=None, so
         items.append((k, 'forward_body', _cyl(O, u, cy, cz, lo['collar_r'], f+lo['collar'][1], f+lo['collar'][0])))
         items.append((k, 'forward_body', _cyl(O, u, cy, cz, lo['cartridge_r'], f+lo['cartridge'][1], f+lo['cartridge'][0])))
     items.append((None, 'hub', _cyl(O, u, 0.0, 0.0, g['hub']['radius_m'], g['hub']['x'][0], g['hub']['x'][1])))
+    bf = Q['baffle']
+    items.append((None, 'hub', _cyl(O, u, 0.0, 0.0, 0.5*sum(bf['core_radius_m']), bf['x_prod'][0], bf['x_prod'][1])))
+    for az in (bf['vane_az_deg'] if (Q['crossfire_vanes'] if vanes is None else vanes) else ()):
+        ph = math.radians(az); nrm = np.array([0.0, -math.sin(ph), math.cos(ph)]); den = u@nrm
+        with np.errstate(divide='ignore', invalid='ignore'):
+            t = -(O@nrm)/den
+        Pp = O+t[:, None]*u; r = Pp[:, 1]*math.cos(ph)+Pp[:, 2]*math.sin(ph)
+        ok = (t > 0) & (r >= bf['vane_r_m'][0]) & (r <= bf['vane_r_m'][1]) & (Pp[:, 0] >= bf['x_prod'][0]) & (Pp[:, 0] <= bf['x_prod'][1])
+        items.append((None, 'crossfire_vanes', np.where(ok, t, np.inf)))
     hx0 = ref['stations_prod']['hot_x'][0]; hx1 = hx0+172.3
     t_bl = np.full(n, np.inf)
     for phi in np.radians([30.0, 150.0, 270.0]):
@@ -302,8 +316,8 @@ def exposure4(g, ref, n=200_000, seed=4, R_sh=None, R_crown=None, sweep=None, so
     groups = dict(own=sum(v for k, v in out.items() if k.startswith('own_')),
                   neighbours=sum(v for k, v in out.items() if k.startswith(('adjacent_', 'diagonal_'))),
                   adjacent=sum(v for k, v in out.items() if k.startswith('adjacent_')), diagonal=sum(v for k, v in out.items() if k.startswith('diagonal_')),
-                  hub=out.get('hub', 0.0), hot_blades=out.get('hot_blades', 0.0))
-    groups['in_sight'] = groups['own']+groups['neighbours']+groups['hub']+groups['hot_blades']
+                  hub=out.get('hub', 0.0), crossfire_vanes=out.get('crossfire_vanes', 0.0), hot_blades=out.get('hot_blades', 0.0))
+    groups['in_sight'] = groups['own']+groups['neighbours']+groups['hub']+groups['crossfire_vanes']+groups['hot_blades']
     return dict(items={k: v for k, v in sorted(out.items())}, groups=groups, rays=n)
 
 
@@ -319,7 +333,7 @@ def placement_scan(L, ref):
                 rows.append(dict(shield_gap_m=sg, crown_gap_m=cg, L1_x_local=g['local']['loops'][0]['x'],
                                  nozzle_length_m=g['local']['crown'][0]-g['local']['exit'], own_shield=e['items'].get('own_shield', 0.0),
                                  own_crown=e['items'].get('own_crown', 0.0), own_loops=e['items'].get('own_loops', 0.0),
-                                 neighbours=e['groups']['neighbours'], hub=e['groups']['hub'], blades=e['groups']['hot_blades'],
+                                 neighbours=e['groups']['neighbours'], hub=e['groups']['hub'], vanes=e['groups']['crossfire_vanes'], blades=e['groups']['hot_blades'],
                                  in_sight=e['groups']['in_sight']))
     finally:
         Q['shield_gap_m'], Q['crown_gap_m'] = keep
@@ -579,6 +593,315 @@ def fault_tolerance(F_em_each, F_cruise, m0_t, x_cg_prod, nozzle_x_prod):
                         'split by diagonal pair so one failure costs at most a diagonal pair, and safe shutdown never depends on the hub.')
 
 
+
+# ---------------------------------------------------------------------------------------------------------------------------------
+# 9. CP3: per-engine FD-S1 modes, the 10 g profile, independent operation, FORTRESS, radiation and thermal, register, maintenance
+# ---------------------------------------------------------------------------------------------------------------------------------
+
+def _accel_at(t, a0, a1, t_up, hold, t_down, shape='smoothstep'):
+    def ss(u):
+        u = min(1.0, max(0.0, u))
+        return u*u*(3-2*u) if shape == 'smoothstep' else u
+    if t < t_up:
+        return a0+(a1-a0)*ss(t/t_up)
+    if t < t_up+hold:
+        return a1
+    return a1+(a0-a1)*ss((t-t_up-hold)/t_down)
+
+
+def burn_profile(base, ship, a1, hold, t_up, t_down, a0=None, n_eng=4, shape='smoothstep', dt=0.05):
+    """Integrate a burn at constant directed jet power (FD-S1): thrust follows a(t) on the current mass; ve = 2 eta P / F, capped at canon
+    (below the plain-drive acceleration the drive runs at canon ve); propellant = integral of F/ve. Fewer engines: jet power n/4."""
+    P = ship['jet_W']*n_eng/4; ve0 = base['ve_m_s']; m = ship['departure_t']*1e3
+    a0 = ship['a_departure_g'] if a0 is None else a0
+    T = t_up+hold+t_down; t = 0.0; used = 0.0; peak_F = 0.0; F_hold = None; ve_min = ve0
+    while t < T-1e-9:
+        a = _accel_at(t+dt/2, a0, a1, t_up, hold, t_down, shape)
+        F = a*G0*m; eta = 1.0 if a <= 0.5+1e-9 else Q3['eta_mix_10g']
+        ve = min(ve0, 2*eta*P/F); md = F/ve
+        used += md*dt; m -= md*dt; t += dt; peak_F = max(peak_F, F); ve_min = min(ve_min, ve)
+    return dict(a_peak_g=a1, hold_s=hold, ramp_up_s=t_up, ramp_down_s=t_down, shape=shape, engines=n_eng, propellant_t=used/1e3,
+                peak_thrust_MN=peak_F/1e6, peak_per_engine_MN=peak_F/n_eng/1e6, ve_min_km_s=ve_min/1e3, duration_s=T)
+
+
+def fd_s1_modes(base, ship):
+    """Per-engine FD-S1 table (brief: cruise, high-performance, emergency; plus ordinary and surge). Each engine runs at a quarter of the
+    fusion and jet power; the core's absorbed heat does not change with FD-S1 (constant power); the nozzle, injector and pickup loads do."""
+    P = ship['jet_W']; Pf = ship['fusion_W']; m0 = ship['departure_t']*1e3; me = ship['end_t']*1e3; ve0 = base['ve_m_s']; sp = fda3.split()
+    rows = []
+    for name, a, dur, profile, recovery in (
+            ('cruise (canon ve)', None, None, 'steady; thrust falls off as mass drops', 'none'),
+            ('ordinary 0.5 g', 0.5, None, 'steady at departure (the design point); 0.25 g alternative', 'none'),
+            ('high-performance 1.5 g', 1.5, 6*3600.0, 'ramp 0.05 g/s, hold up to 6 h per event (proposed limit: crew on couches, '
+             'natural 1.84 g for a week), ramp down', 'none for the drive; crew rest one watch'),
+            ('surge 3 g', 3.0, 3600.0, 'ramp 0.25 g/s, hold up to 1 h, ramp down', 'nozzle and crown soak 10 min; inspection before the next surge'),
+            ('emergency 10 g', 10.0, 60.0, 'smoothstep 20 s up, hold 60 s, 20 s down (FORTRESS DLF 1.02)',
+             'injection stops at once; cruise resumes; full inspection (cage, pickups, crown tiles) before any further surge')):
+        for case, m in (('departure', m0), ('end', me)):
+            if a is None:
+                F = 2*P/ve0; ve = ve0; eta = 1.0
+            else:
+                F = a*G0*m; eta = 1.0 if a <= 0.5 else Q3['eta_mix_10g']; ve = min(ve0, 2*eta*P/F); F = max(F, 0.0)
+                if ve >= ve0:
+                    F = 2*P/ve0
+            md = F/ve
+            rows.append(dict(regime=name, mass_case=case, active_engines=4, accel_g=F/m/G0, thrust_total_MN=F/1e6, thrust_per_engine_MN=F/4/1e6,
+                             fusion_per_engine_TW=Pf/4/1e12, jet_per_engine_TW=P/4/1e12, ve_km_s=ve/1e3, flow_per_engine_kg_s=md/4,
+                             absorbed_per_engine_GW=Q3['f_abs_canon']*Pf/4/1e9, nozzle_wall_allowed_per_engine_GW=md/4*Q3['regen_J_kg']/1e9,
+                             pickup_load_per_engine_MN=F/4*1.02/1e6, neutron_per_engine_TW=sp['neutron']*Pf/4/1e12,
+                             duration_s=dur, propellant_t=(md*dur/1e3 if dur else None), profile=profile, recovery=recovery))
+    return dict(evidence='THEORY (F = 2P/ve) + FICTION FD-S1 + PROPOSED FT-P3-05 eta_mix (kept per engine)', rows=rows,
+                rating=dict(thrust_per_engine_MN=10*G0*m0/4/1e6, at_wsi_16356t_MN=10*G0*16356e3/4/1e6,
+                            note='The 10 g rating at the D design departure mass replaces the ~401 MN per engine quoted at 16,356 t.'))
+
+
+def emergency_ledger(base, ship):
+    hold = burn_profile(base, ship, 10.0, 60.0, 1e-6, 1e-6)
+    ss = burn_profile(base, ship, 10.0, 60.0, Q['onset_s'], Q['onset_s'])
+    lin = burn_profile(base, ship, 10.0, 60.0, (10.0-0.5)/0.5, (10.0-0.5)/0.5, shape='linear')
+    surge = burn_profile(base, ship, 3.0, 3600.0, (3.0-0.5)/0.25, (3.0-0.5)/0.25, shape='linear')
+    hp6 = burn_profile(base, ship, 1.5, 6*3600.0, 20.0, 20.0, shape='linear', dt=1.0)
+    hp24 = burn_profile(base, ship, 1.5, 24*3600.0, 20.0, 20.0, shape='linear', dt=2.0)
+    three = burn_profile(base, ship, 7.5, 60.0, Q['onset_s'], Q['onset_s'], n_eng=3)
+    pair = burn_profile(base, ship, 5.0, 60.0, Q['onset_s'], Q['onset_s'], n_eng=2)
+    return dict(evidence='THEORY (integrated rocket flow at constant jet power) + PROTOTYPE onset', hold_only_10g=hold, smoothstep_10g=ss,
+                linear_0p5gs_10g=lin, surge_3g_1h=surge, high_performance_1p5g_6h=hp6, high_performance_1p5g_24h=hp24,
+                three_engines_7p5g=three, diagonal_pair_5g=pair,
+                phase3_reference_t=P3['modes']['rows'][6]['propellant_t'],
+                note='The ramps add the propellant flown above the plain-drive acceleration on the way up and down; the 131 t of Phase III was '
+                     'the 60 s hold alone at Concept A\'s mass and is not reused.')
+
+
+def independent_ops(base, ship, ft):
+    m = ship['departure_t']*1e3; L = 390.0; I = m*(L**2)/12          # ESTIMATE: slender-body moment of inertia about a transverse axis
+    F_e = ship['thrust_N']/4; lever = ft['cg_x_prod']-ft['nozzle_x_prod']; pitch = 24.0; arm = pitch*math.cos(math.radians(45))
+    dF = 0.01*F_e
+    torque_diff = 2*dF*arm
+    trip = dict(case='one engine trips at 10 g', moment_GNm=3*10*G0*m/4*pitch/3/1e9, alpha_rad_s2=3*10*G0*m/4*pitch/3/I)
+    trip['rotation_deg_0p2s'] = math.degrees(0.5*trip['alpha_rad_s2']*0.2**2); trip['rotation_deg_1p4s'] = math.degrees(0.5*trip['alpha_rad_s2']*1.4**2)
+    W1 = J_CACHE['ledger']['field_each_TJ']*1e12
+    rows = [
+        dict(mode='all four', thrust_fraction=1.0, balanced=True, note='design operation; master clock desynchronises the four thrust ripples'),
+        dict(mode='individual start', thrust_fraction=0.0, balanced=True, note='seed field charged one engine at a time: %.1f h at 100 MW per engine '
+             '(A: %.1f h for the single core); fuel and injection off until the lattice is at field' % (W1/100e6/3600, J_CACHE['A_core_TJ']*1e12/100e6/3600)),
+        dict(mode='sequential ignition', thrust_fraction=None, balanced=True, note='diagonal pairs: N1+N4 light together (balanced, 50 %), then '
+             'N2+N3; never a single engine alone above trim thrust'),
+        dict(mode='reduced-engine cruise', thrust_fraction=0.5, balanced=True, note='diagonal pair at full power: half thrust, no moment, half '
+             'the absorbed heat; the idle pair cools or is serviced'),
+        dict(mode='differential throttling', thrust_fraction=1.0, balanced=False, note='1 %% of one pair\'s thrust differential gives %.1f MN m '
+             'of pitch/yaw torque (angular acceleration %.1e rad/s2): attitude trim without RCS' % (torque_diff/1e6, torque_diff/I)),
+        dict(mode='three engines (one failed)', thrust_fraction=0.75, balanced=False, note='thrust centroid 8 m off the axis: %.1f deg of nozzle '
+             'vectoring on the three (authority 3 deg), or drop to the diagonal pair' % ft['rows'][1]['vector_needed_deg']),
+        dict(mode='diagonal pair', thrust_fraction=0.5, balanced=True, note='balanced; each pickup carries its usual load; the quadrupole field '
+             'becomes a dipole pair (net field leaks further: the habitat field check is an open item)'),
+        dict(mode='shutdown', thrust_fraction=0.0, balanced=True, note='per engine: fuel gating closes, burn-down 0.10 s, thrust ramps out in 1.4 s '
+             '(R8), field dumped slowly into the lithium loop (%.2f TJ per engine; A 1.62 TJ in one event)' % (W1/1e12)),
+        dict(mode='failed-engine isolation', thrust_fraction=0.5, balanced=True, note='hub isolation valves and feeder breakers close; the diagonal '
+             'partner trips within 0.2 s (pair-trip interlock) so the ship keeps a balanced pair'),
+        dict(mode='maintenance', thrust_fraction=0.5, balanced=True, note='one diagonal pair serviced (cage segments, crown tiles, injector ring) '
+             'while the other pair keeps a reduced cruise if needed'),
+        dict(mode='restart', thrust_fraction=None, balanced=True, note='recharge the seed field (1.9 h at 100 MW, or from a running engine\'s '
+             'field supply), re-light as a pair'),
+    ]
+    return dict(evidence='THEORY (moments, rigid body) + PROTOTYPE procedures', moment_of_inertia_kg_m2=I, lever_m=lever, rows=rows, engine_trip=trip,
+                trip_rule='Pair-trip interlock: any engine trip above 1.5 g trips its diagonal partner within 0.2 s: the ship turns by %.3f deg '
+                          'instead of %.2f deg in the 1.4 s thrust decay' % (trip['rotation_deg_0p2s'], trip['rotation_deg_1p4s']),
+                verdict='Fewer engines never give the full acceleration: thrust is capped per engine (10 g rating /4). Only the diagonal pair is a '
+                        'balanced reduced mode; three engines need vectoring or drop to the pair.')
+
+
+def fortress_d(base, ship, fw, ft):
+    fc = ship['fortress']; fcA = fda3.fortress_compact(fw, P3['ship']['departure_t'])
+    m = ship['departure_t']*1e3; F10 = 10*G0*m
+    pick = F10/4*1.02
+    # thermal expansion of the hub-to-engine trunks (lithium lines, Ti-6Al-4V class alpha 1.0e-5/K, 293 -> 1,800 K over ~12 m)
+    dl = 1.0e-5*(1800-293)*12.0
+    return dict(evidence='IMPORTED fortress-wsi (via fda3.fortress_compact) + THEORY + PROTOTYPE',
+                net_t=fc['net_t'], net_A_t=fcA['net_t'], parts_t=fc['parts_t'], reconciliation=fc['reconciliation'],
+                latest_fortress_thread_t=705.0, latest_note='FORTRESS thread 45e8b61: 705 t with the rails as battens and a smoothstep onset (DLF 1.02); '
+                                                           'this model keeps the Phase III rule (831 t class at A) so D and A compare on one basis',
+                pickups=dict(count=4, load_10g_each_MN=pick/1e6, load_1p5g_each_MN=1.5*G0*m/4*1.02/1e6,
+                             path='engine cage -> thrust collar -> four trunnions -> cluster cradle -> thrust struts and flank ties -> thrust ring -> '
+                                  'FORTRESS braced core (no second primary structure: the hub carries services and its own struts, not the engines)'),
+                cases=[
+                    dict(case='symmetric thrust', note='four equal pickup loads; the thrust ring sees the WSI-1.1 cluster pattern'),
+                    dict(case='differential thrust', note='1 %% pair differential: %.1f MN m, carried by the ring and core in bending (small)' % (
+                        2*0.01*ship['thrust_N']/4*24*math.cos(math.radians(45))/1e6)),
+                    dict(case='engine failure at 10 g', note='transient moment %.1f GN m until the pair-trip interlock acts (0.2 s); '
+                                                              'design case for the thrust ring bending' % (3*F10/4*8.0/1e9)),
+                    dict(case='emergency onset', note='smoothstep 20 s: DLF 1.02 on every pickup (FORTRESS)'),
+                    dict(case='transients', note='per-engine thrust rise 1.4 s; the master clock staggers pair ignition'),
+                    dict(case='vibration', note='four sources with independent ripple: the clock spreads their phases; the first cradle-ring '
+                                                'mode stays an open check (needs the FE model)'),
+                    dict(case='thermal expansion', note='hub-to-engine lithium trunks grow %.2f m from cold to hot: expansion loops and sliding '
+                                                         'supports at the hub isolation blocks' % dl),
+                    dict(case='isolation', note='each engine isolates at the hub (valves, breakers) and locally (fuel gating, field dump)'),
+                    dict(case='damage tolerance', note='a lost trunnion bay: the engine stops; its diagonal partner is tripped; the other pair '
+                                                       'flies on the remaining cradle paths'),
+                    dict(case='restraints, compartments, burn stays', note='unchanged from FORTRESS-F (rings locked, stays set, vessels compartmented)'),
+                    dict(case='MAT2', note='braced core in MAT2: FORTRESS net %.0f t (vs %.0f t)' % (
+                        fda3.fortress_compact(fw, ship['departure_t'], mat2=True)['net_t'], fc['net_t']))])
+
+
+def radiation_thermal(g, ex, radD, ship, base, ref):
+    sp = fda3.split(); P = ship['fusion_W']; rad = sp['radiated']*P
+    A3 = P3['concepts']['A']; gA = A3['geometry']
+    rA = gA['radii']; aA = A3['field']['plasma_radius_m']; LA = A3['field']['plasma_length_m']
+    lat_A = 2*math.pi*rA['lattice'][0]*LA; lat_D = 4*2*math.pi*g['radii']['lattice'][0]*g['plasma_length_m']
+    cur_A = 2*math.pi*rA['tip']*LA; cur_D = 4*2*math.pi*g['radii']['tip']*g['plasma_length_m']
+    # dose at the rings from four sources (same mission fusion energy, Phase III rule)
+    E = ship['mission_fusion_J']; n_tot = E*sp['neutron']/(2.45*MEV); d = ref['stations_prod']['rings_x'][0]-0.5*sum(g['fusion_region_prod'])
+    dist = math.hypot(d, g['pitch_m']-31.5)
+    fl = n_tot/(4*math.pi*(dist*100)**2); unsh = fl*Q3['neutron_h_Sv_cm2']; att = Q3['dose_budget_Sv']*0.9/unsh
+    return dict(
+        evidence='THEORY (geometry, T^4) + this study\'s exposure MC + Phase III rules',
+        ft12=dict(name='FT-12 shadowed lattice', lattice_surface_m2=dict(A=lat_A, D=lat_D), wall_flux_ratio_D_over_A=lat_A/lat_D,
+                  verdict='Four lattices face the plasma with %.2f x the surface: the flux per m2 falls to %.2f of A, the hardware to keep cool '
+                          'and renew grows by the same factor. FT-12 is unchanged per m2, larger in total.' % (lat_D/lat_A, lat_A/lat_D)),
+        ft13=dict(name='FT-13 propellant curtain', curtain_area_m2=dict(A=cur_A, D=cur_D), column_ratio_D_over_A=cur_A/cur_D,
+                  verdict='The same curtain flow spread over %.2f x the area gives %.2f of A\'s column density: each engine needs a richer '
+                          'curtain for the same stopping (FT-13 harder per engine).' % (cur_D/cur_A, cur_A/cur_D)),
+        ft15=dict(name='FT-15 refractory HOT', hot_T_needed_K=dict(A=P3['ship']['hot_T_needed_K'], D=ship['hot_T_needed_K']),
+                  verdict='D needs %.0f K at 0.5 g (A %.0f K; FT-15 2,400 K, FD-S2b 2,600 K): the swept blade roots (%.0f %% of the HOT '
+                          'area) and the heavier ship push it up.' % (ship['hot_T_needed_K'], P3['ship']['hot_T_needed_K'], 100*(1-J_CACHE['haf']))),
+        combined=dict(in_sight=radD['in_sight_share'], groups=ex['groups'], gap_factor=radD['gap_factor_after_rims'],
+                      phase3_gap_range=[680, 1470], verdict='D sits above the Phase III range: %.0f x. Not resolved; FT-12/13 carry it.' % radD['gap_factor_after_rims']),
+        mutual=dict(adjacent=ex['groups']['adjacent'], diagonal=ex['groups']['diagonal'], hub=ex['groups']['hub'], blades=ex['groups']['hot_blades'],
+                    note='the baffle core (kept) hides the diagonal engine; adjacent engines see each other\'s crowns, shields, loops and '
+                         'cartridges at %.1f %% of the radiated power' % (100*ex['groups']['adjacent'])),
+        crew_dose=dict(distance_m=dist, unshielded_Sv=unsh, attenuation_needed=att, LiH_m=math.log(1/att)/Q3['LiH_removal_per_cm']/100,
+                       note='each engine\'s crew-grade shield core covers the ship cone from its own position; the dose is set by the mission '
+                            'fusion energy, not by the number of engines'),
+        per_engine_heat=dict(radiated_TW=rad/4/1e12, budget_GW=Q3['f_abs_canon']*P/4/1e9))
+
+
+def register_reassessment(fcl, LD, Lsum, md, emg, ve_ledger):
+    r5 = [r for r in fcl['rows'] if abs(r['a_g']-0.5) < 1e-9 and r['ve_case'] == 'ceiling'][0]
+    r25 = [r for r in fcl['rows'] if abs(r['a_g']-0.25) < 1e-9 and r['ve_case'] == 'ceiling'][0]
+    beta_D = fda3.beta_needed(J_CACHE['P_fus']/4, Q3['drive_budget_t']['core_field']*1e3/4, Q3['s_work_ft14b'])
+    return [
+        dict(id='FT-P3-01', name='Splayed magnetic distribution', verdict='UNNECESSARY in D (withdrawn for D, kept for A)',
+             reason='each fusion region exhausts straight into its own nozzle; no plasma is carried between components'),
+        dict(id='FT-P3-02', name='Compact drive specific mass', verdict='RECALCULATED for four engines',
+             reason='at the D-He3 ceiling the district must weigh <= %.0f t at 0.5 g (D as calculated %.0f t: x%.1f lighter; A needed x2.7) and '
+                    '<= %.0f t at 0.25 g (x%.1f; A x1.5)' % (r5['drive_allowance_t'], r5['concept_drive_t'], r5['specific_mass_factor_needed'],
+                                                            r25['drive_allowance_t'], r25['specific_mass_factor_needed'])),
+        dict(id='FT-P3-03', name='Shadow crown radiation-management assembly', verdict='ADAPTED to distributed form',
+             reason='four forward shields and four local crowns replace one shield and one collar; rims at 3,000 K; the gap is %.0f x (A 1,000 x)'
+                    % J_CACHE['gap']),
+        dict(id='FT-P3-04', name='High-beta Fiji core', verdict='REASSESSED for local confinement',
+             reason='beta 0.9 kept; four small columns (a %.2f m) store %.2f x the field of one (gap and fringe scale with surface); at the '
+                    'allocation per engine (105 t) the beta needed is %s' % (LD['plasma']['radius_m'], LD['field_total_TJ']/J_CACHE['A_core_TJ'],
+                                                                             'above 0.95 (not reachable)' if beta_D is None else f'{beta_D:.2f}')),
+        dict(id='FT-P3-05', name='Mixing efficiency of the surge injector', verdict='KEPT per engine',
+             reason='eta_mix >= 0.92 at 10 g per engine; each injector ring takes %.0f kg/s at %.0f MN' % (
+                 [r for r in md['rows'] if r['regime'] == 'emergency 10 g' and r['mass_case'] == 'departure'][0]['flow_per_engine_kg_s'],
+                 [r for r in md['rows'] if r['regime'] == 'emergency 10 g' and r['mass_case'] == 'departure'][0]['thrust_per_engine_MN'])),
+        dict(id='FT-P3-06', name='Cruise exhaust-velocity uplift', verdict='LEDGER: theoretical ceiling vs realistic recoverable',
+             reason='ceiling %.2f Mm/s (all fuel burnt, no added mass); canon fuel cycle with unburnt fuel exhausted %.2f Mm/s; with 95 %% fuel '
+                    'recovery %.2f Mm/s; canon %.2f Mm/s' % (ve_ledger['rows'][0]['ve_Mm_s'], ve_ledger['rows'][2]['ve_Mm_s'],
+                                                            ve_ledger['rows'][1]['ve_Mm_s'], ve_ledger['rows'][3]['ve_Mm_s']))]
+
+
+def ve_ledger(base, s_phys, ship, fc_net):
+    """FT-P3-06: fuel, propellant and directed-energy ledger. Per kg of reacted D-He3: directed energy eta*eps (eta canon 0.8 = charged
+    share 0.865 x nozzle conversion 0.925); exhaust mass per kg reacted sets ve = sqrt(2 eta eps / m_ex)."""
+    op = s_phys['physics']['operating_point']; eps = op['dhe3_specific_energy_J_kg']; eta = op['directed_efficiency']
+    bu = op['burnup']; rec = op['recovery']; sp = fda3.split()
+    canon_mex = 2*eta*eps/base['ve_m_s']**2
+    cases = [('theoretical ceiling (burn-up 1, no added mass)', 1.0),
+             ('canon burn-up %.2f, unburnt fuel recovered %.0f %%' % (bu, 100*rec), 1+(1/bu-1)*(1-rec)),
+             ('canon burn-up %.2f, unburnt fuel exhausted' % bu, 1/bu),
+             ('canon ve (implied exhaust mass per kg reacted)', canon_mex)]
+    U = base['propellant_usable_t']; res = base['residual_t']; dv4 = 4*base['dv_per_burn_m_s']
+    fixed = base['dry_t']-base['drive_package_t']
+    rows = []
+    for label, mex in cases:
+        ve = math.sqrt(2*eta*eps/mex); R = math.exp(dv4/ve); dry_max = U/(R-1)-res
+        rows.append(dict(case=label, exhaust_mass_per_reacted=mex, ve_Mm_s=ve/1e6, dry_max_t=dry_max,
+                         district_allowance_t=dry_max-fixed-fc_net-(ship['ledger_t']['hot_upgrade_ft15'])-50.0))
+    return dict(evidence='CANON operating point (eps, eta, burn-up, recovery) + THEORY', directed_chain=dict(
+                    charged=sp['charged'], radiated=sp['radiated'], neutron=sp['neutron'], nozzle_conversion=eta/sp['charged'], directed=eta),
+                rows=rows, realistic='realistic recoverable: %.2f Mm/s (canon burn-up, unburnt fuel leaves with the exhaust); %.2f Mm/s needs the '
+                                     'unburnt fuel recovered from the exhaust stream (fiction)' % (rows[2]['ve_Mm_s'], rows[1]['ve_Mm_s']))
+
+
+def maintenance_d(g, f301):
+    seg_t = [r for r in f301['by_category'] if r['category'] == 'MAGNETIC_NOZZLE'][0]['drawn_mass_t']
+    return dict(
+        evidence='PROTOTYPE (F3-02 extension) + drawn masses as conservative handling masses',
+        finding_F3_02='The MRU rails stop at WSI x -92.7 (prod %.1f); the propulsion district runs from prod -168.5 to -200.0' % (-92.7+fda3.DX),
+        extension=dict(mru_rail_extension_m=(-92.7+fda3.DX)-(-168.49), route='MRU rail along the hull from WSI -92.7 to the thrust ring, then '
+                       'the hub garage; four rail spurs out to each engine collar along the service trunks; the Vertex exchange rails on each cage'),
+        levels=[
+            dict(level='robotic inspection', what='crawlers on the cage exchange rails: loops, armour shoes, crown face, shield face, injector ring',
+                 when='between burns, engine cold or at idle field'),
+            dict(level='in-flight component replacement', what='loop cryostat segments (8 per loop), armour shoes, crown and shield face tiles, injector '
+                 'ring segments, service-panel quick-disconnects', when='engine shut down and isolated; the diagonal partner pair may run'),
+            dict(level='external access', what='EVA and drones at the collar, trunnions and panel; inside the cage only with the engine safed'),
+            dict(level='heavy handling', what='the hub garage handling frame lifts up to segment and tile scale (drawn segment ~%.1f t)' % (seg_t/32)),
+            dict(level='full engine replacement', what='shipyard or a station with a handling frame: the engine (%.0f t calculated) slides aft along '
+                 'its axis after the trunnion pins and the panel are released; not in flight (no spare carried)' % J_CACHE['engine_t']),
+            dict(level='shipyard only', what='Fiji lattice, seed rings, forward shield LiH body, crown LiH body, nozzle windings')],
+        modular='Each engine is a removable module with one service panel and four pins; a failed engine is isolated and flown around (diagonal pair) '
+                'until a yard; Concept A has one non-removable core whose failure stops the drive.',
+        fixtures=['four handling posts per engine (Vertex)', 'cage exchange rails (Vertex)', 'hub garage handling frame (new)', 'MRU rail spurs (new)'],
+        isolation='per-engine hub isolation (valves and breakers) and local safing (fuel gating, field dump) before any access')
+
+
+def burn_stack_ops():
+    return dict(evidence='IMPORTED human-acceleration (headline limits) + PROTOTYPE procedure; fictional limits are not medical fact',
+                steps=[
+                    ('preparation', 'Burn Watch called; engines at idle field; FD-S1 injectors primed; hub isolation valves open on all four branches'),
+                    ('couches', 'crew to couches (refuge and ring couch bays); restraints; Burnmod readiness check for 10 g'),
+                    ('orientation', 'ship turned to the burn attitude by differential throttling of the idle pair or RCS'),
+                    ('spin-down and lock', 'rings stopped and locked (every burn), burn stays set, vessels compartmented'),
+                    ('ignition', 'diagonal pair N1+N4, then N2+N3: thrust balanced at every step; master clock staggers the ripple phases'),
+                    ('ramp', 'cruise to 1.5 g at 0.05 g/s; surge at 0.25 g/s; emergency smoothstep 20 s to 10 g'),
+                    ('emergency', 'hold <= 60 s at 10 g on the four engines; any engine trip trips its diagonal partner (balanced pair, 5 g cap)'),
+                    ('recovery', 'ramp down 20 s; injection stops; cruise resumes; crew rest and medical check; inspection of cage, crowns, pickups'),
+                    ('return', 'rings unlocked and spun up after the drive is back at cruise and the Burn Watch stands down')],
+                crew_limits=dict(natural_couch=dict(g_60s=9.6, g_1h=4.11, g_7d=1.84), stack_couch=dict(g_60s=18.01, g_1h=8.49, g_7d=5.16),
+                                 natural_upright_7d=1.28, stack_upright=dict(g_1h=8.14, g_7d=2.85)))
+
+
+def capability(ship, md, ft):
+    """Drive, structural, crew and operational-authorization capability kept apart (brief)."""
+    m = ship['departure_t']
+    return [dict(regime=r, drive=d, structure=s_, crew=c, authorization=a) for r, d, s_, c, a in (
+        ('cruise / ordinary 0.5 g', '%.2f g at departure, rising as mass falls' % ship['a_departure_g'], 'FORTRESS-F, 1.5 g design case',
+         'unmodified crew, upright work (limit 1.28 g a week)', 'Burn Watch, routine'),
+        ('high-performance 1.5 g', 'FD-S1 at constant jet power (ve %.0f km/s)' % [x for x in md['rows'] if x['regime'] == 'high-performance 1.5 g'][0]['ve_km_s'],
+         'FORTRESS-F', 'couches (natural 1.84 g a week) or Burn Stack upright (2.85 g)', 'captain; up to 6 h per event (proposed)'),
+        ('surge 3 g ~1 h', 'FD-S1', 'FORTRESS-F', 'natural couch 4.11 g for 1 h; upright needs the Burn Stack (8.14 g)', 'captain + Burn Watch'),
+        ('emergency 10 g ~60 s', '4 engines at %.0f MN each; 3 engines cap 7.5 g; diagonal pair cap 5 g' % (10*G0*m*1e3/4/1e6),
+         'FORTRESS-F 10 g with DLF 1.02 at departure mass', 'Burn Stack on couches (18 g for 60 s); natural crew limit 9.6 g: beyond it',
+         'emergency only, any watch officer, logged; inspection before reuse'),
+        ('Fortress-S (3 g for days)', 'not this drive: FD-S2 (12.7x specific power) stays a separate objective', '-', '-', '-'))]
+
+
+def mission_profiles(base, ship, mi):
+    """Mission-dependent profiles on the fixed WSI-1.1 tanks (no tank growth, return and reserves kept): the reserve (one emergency and
+    one surge, integrated profiles) is held on every leg; the rest is spent on the burns."""
+    ve = base['ve_m_s']; U = base['propellant_usable_t']; res = base['residual_t']; dry = ship['dry_t']; v1 = 0.016*C
+    R_ = mi['reserve_t']; m_end = dry+res+R_; m0 = m_end+(U-R_)
+    dv = ve*math.log(m0/m_end)
+    out = []
+    # one way: accelerate to v and brake at the target
+    v_ow = min(v1, dv/2); out.append(dict(profile='one-way (2 burns)', v_c=[v_ow/C, v_ow/C], margin_dv_Mm_s=(dv-2*v_ow)/1e6,
+                                          note='0.016 c out and braked, with the reserve held' if v_ow >= v1 else 'below 0.016 c'))
+    out.append(dict(profile='round trip, 0.016 c out (4 burns)', v_c=[0.016, 0.016, max(0.0, (dv-2*v1)/2/C), max(0.0, (dv-2*v1)/2/C)],
+                    margin_dv_Mm_s=0.0, note='outbound kept at the reference velocity; the return is slower'))
+    out.append(dict(profile='round trip, symmetric (4 equal burns)', v_c=[dv/4/C]*4, margin_dv_Mm_s=0.0, note='every leg at the same speed'))
+    ve4 = 4*base['dv_per_burn_m_s']/math.log(m0/m_end)
+    out.append(dict(profile='four burns at 0.016 c (the reference mission)', v_c=[0.016]*4, margin_dv_Mm_s=None,
+                    note='needs ve %.2f Mm/s at this dry mass (canon %.2f; ceiling %.2f) or a lighter ship: see ve_ledger and fictional_closure_D'
+                         % (ve4/1e6, ve/1e6, mi['ve_ceiling_Mm_s'])))
+    return dict(evidence='THEORY (rocket equation) on the fixed tanks', reserve_t=R_, mission_dv_Mm_s=dv/1e6, rows=out, ve_needed_four_burns_Mm_s=ve4/1e6)
+
+
+J_CACHE = {}
+
 # ---------------------------------------------------------------------------------------------------------------------------------
 # run
 # ---------------------------------------------------------------------------------------------------------------------------------
@@ -602,6 +925,10 @@ def run():
     hafD = 1-ch.get('blade_area_lost_share', 0.0)
     ex = exposure4(g, ref, n=240_000)
     radD = radiation4(g, ex, P_A)
+    ex_v = exposure4(g, ref, n=120_000, vanes=True)
+    vanes_sens = dict(with_crossfire_vanes=ex_v['groups'], without=ex['groups'],
+                      verdict='removed: the production cross-fire vanes take %.1f %% of the radiated power to cut the neighbours\' share from '
+                              '%.1f %% to %.1f %%' % (100*ex_v['groups']['crossfire_vanes'], 100*ex['groups']['neighbours'], 100*ex_v['groups']['neighbours']))
     # equal assumptions at Concept A's design point
     LA = ledger_A(P_A, shipA['departure_t']); LD = ledger_D(P_A, shipA['departure_t'])
     # each concept closed on its own ship (fixed point) at 0.5 g and 0.25 g
@@ -636,20 +963,40 @@ def run():
     f301 = f3_01(LD5)
     x_cg = 125.77+fda3.DX
     ft = fault_tolerance(10*G0*sD5['departure_t']*1e3/4, sD5['thrust_N'], sD5['departure_t'], x_cg, g['front_x']+g['local']['plasma'][0])
-    mi = fda3.mission(base, sD5, fda3.modes(base, sD5))
+    J_CACHE.update(ledger=LD5, A_core_TJ=LA['field_core_TJ'], haf=hafD, gap=radD['gap_factor_after_rims'], P_fus=sD5['fusion_W'],
+                   engine_t=LD5['engine_t'])
+    md4 = fd_s1_modes(base, sD5)
+    emg = emergency_ledger(base, sD5)
+    md3 = fda3.modes(base, sD5)
+    for r in md3['rows']:                       # the mission reserve takes the integrated profiles, not the hold-only values
+        if r['mass_case'] == 'departure' and r['mode'] == 'emergency 10 g':
+            r['propellant_t'] = emg['smoothstep_10g']['propellant_t']
+        if r['mass_case'] == 'departure' and r['mode'] == 'surge 3 g':
+            r['propellant_t'] = emg['surge_3g_1h']['propellant_t']
+    mi = fda3.mission(base, sD5, md3)
     fcl = fictional_closure_with(base, sD5['fortress']['net_t'], mi['ve_ceiling_Mm_s']*1e6, drive_mass_D, hafD)
+    vel = ve_ledger(base, s, sD5, sD5['fortress']['net_t'])
+    ops = independent_ops(base, sD5, ft)
+    fortD = fortress_d(base, sD5, fw, ft)
+    rt = radiation_thermal(g, ex, radD, sD5, base, ref)
+    maint = maintenance_d(g, f301)
+    reg = register_reassessment(fcl, LD5, None, md4, emg, vel)
+    cap = capability(sD5, md4, ft)
+    profiles = mission_profiles(base, sD5, mi)
     out = dict(
-        study='FDA Phase IV: Distributed Fiji Crown (Concept D)', version='CP1', brief='owner brief 2026-12-05 12:26Z',
+        study='FDA Phase IV: Distributed Fiji Crown (Concept D)', version='CP3', brief='owner brief 2026-12-05 12:26Z',
         designation='"Distributed Fiji Crown" is an architectural designation for this study, not canon',
         canon_topology='one Fiji core -> four nozzles (LOCKED); D departs from it: owner decision, not a silent replacement',
         params=dict(Q, services_engine_total_t=ENG_SERV_T, hub_total_t=HUB_T), envelope=env,
-        geometry=g, placement_scan=scan, shields=sd, exposure=ex, radiation=radD,
+        geometry=g, placement_scan=scan, shields=sd, exposure=ex, crossfire_vanes=vanes_sens, radiation=radD,
         equal_power=dict(P_fus_TW=P_A/1e12, departure_t=shipA['departure_t'], A=LA, D=LD, comparison=cmp_rows,
                          mass_factor_D_over_A=mass_factor, in_sight_factor_D_over_A=fabs_factor),
         ships={k: {c: dict(departure_t=v['departure_t'], dry_t=v['dry_t'], thrust_MN=v['thrust_N']/1e6, fusion_TW=v['fusion_W']/1e12,
                            jet_TW=v['jet_W']/1e12, hot_T_needed_K=v['hot_T_needed_K'], ledger_t=v['ledger_t'], four_burn_v_c=v['four_burn_v_c'],
                            a_end_g=v['a_end_g']) for c, v in d.items()} for k, d in ships.items()},
         ledger_D_design=LD5, f4=f4, f3_01=f301, fault_tolerance=ft, mission_D=mi, fictional_closure_D=fcl,
+        modes=md4, emergency=emg, independent_ops=ops, fortress=fortD, radiation_thermal=rt, maintenance=maint, register=reg,
+        ve_ledger=vel, capability=cap, burn_stack=burn_stack_ops(), mission_profiles=profiles,
         hot_area_factor_D=hafD)
     OUT.mkdir(exist_ok=True)
     h = hashlib.sha256()
@@ -692,6 +1039,21 @@ def summary(o):
     for r in o['fictional_closure_D']['rows']:
         if r['ve_case'] == 'ceiling':
             print('  closure', r['a_g'], r['verdict'])
+    for r in o['modes']['rows']:
+        print(f"  mode {r['regime']:24s} {r['mass_case']:9s} a {r['accel_g']:5.2f} F/eng {r['thrust_per_engine_MN']:6.1f} MN ve {r['ve_km_s']:6.0f} "
+              f"flow/eng {r['flow_per_engine_kg_s']:7.1f} prop {r['propellant_t'] or 0:6.0f} t")
+    for k, v in o['emergency'].items():
+        if isinstance(v, dict):
+            print('  burn', k, {kk: (round(vv, 1) if isinstance(vv, float) else vv) for kk, vv in v.items()})
+    print('  reserve', round(o['mission_D']['reserve_t']), [(r['profile'], [round(x, 4) for x in r['v_c']]) for r in o['mission_profiles']['rows']])
+    print('  ', o['independent_ops']['trip_rule'])
+    for r in o['ve_ledger']['rows']:
+        print('  ve', r)
+    for r in o['register']:
+        print('  reg', r['id'], r['verdict'], '|', r['reason'])
+    rt = o['radiation_thermal']; print('  ft12', rt['ft12']['verdict']); print('  ft13', rt['ft13']['verdict']); print('  ft15', rt['ft15']['verdict'])
+    print('  dose', {k: v for k, v in rt['crew_dose'].items() if k != 'note'})
+    print('  fortress', round(o['fortress']['net_t']), round(o['fortress']['net_A_t']), o['fortress']['pickups'])
 
 
 if __name__ == '__main__':

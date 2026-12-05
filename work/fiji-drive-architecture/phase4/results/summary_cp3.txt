@@ -1,0 +1,91 @@
+geometry: plasma a 1.40 Lp 5.33  x -188.43..-183.10 prod; shield core r 3.29 outer r 7.0 sweep 55; crown r 6.5 (in 1.85)
+  loops [('L1', -24.02, 6.4), ('L2', -25.14, 7.6), ('L3', -27.88, 8.9), ('L4', -31.2, 9.9)] envelope {'radius': True, 'length': True, 'district': True}
+exposure groups {'own': 0.4459, 'neighbours': 0.0365, 'adjacent': 0.0365, 'diagonal': 0.0, 'hub': 0.0328, 'crossfire_vanes': 0.0, 'hot_blades': 0.0001, 'in_sight': 0.5153}
+exposure items {'adjacent_crown': 0.0038, 'adjacent_forward_body': 0.0072, 'adjacent_loops': 0.0166, 'adjacent_shield': 0.0089, 'diagonal_loops': 0.0, 'forward_ship_unshielded': 0.0, 'hot_blades': 0.0001, 'hub': 0.0328, 'open_sky': 0.4847, 'own_crown': 0.2157, 'own_loops': 0.0, 'own_shield': 0.2302}
+radiation in sight 0.515 gap drawn 1737 after rims 1737
+equal power 1158 TW: A 2000 t  D 3112 t  (x1.56), in-sight x1.74
+  D per engine {'fusion_region_field_system': 274.1, 'forward_shield': 257.1, 'local_shadow_crown': 146.0, 'nozzle_coils': 23.9, 'thrust_structure': 26.6, 'reaction_mass_injection': 22.0, 'local_services': 14.0, 'hub_trunk_lines': 3.0} hub 45.0
+  A items {'core_field_system': 660.3, 'forward_shield': 357.4, 'aft_collar': 376.0, 'curtain_sleeve': 0.0, 'distribution': 219.7, 'assemblies': 326.1, 'pylons': 0.0, 'barrel': 0.0, 'service': 60.0}
+    fusion_region {'A': 'one column on the axis', 'D': 'four columns, one per engine'}
+    plasma_volume_m3 {'A': 131.21519980028955, 'D': 131.21519980028955}
+    plasma_radius_m {'A': 2.05, 'D': 1.4}
+    plasma_length_m {'A': 9.938630651758128, 'D': 5.327435626787439}
+    core_field_TJ {'A': 1.616847497886717, 'D': 2.684294253181032}
+    plasma_transport_field_TJ {'A': 0.39123564216545687, 'D': 0.0}
+    nozzle_field_TJ {'A': 0.234, 'D': 0.234}
+    magnetic_total_TJ {'A': 2.242083140052174, 'D': 2.918294253181032}
+    drive_district_t {'A': 1999.5185229189108, 'D': 3111.886942833962}
+    in_sight_share {'A': 0.29653125, 'D': 0.5153166666666666}
+    gap_factor {'A': 999.5712938676068, 'D': 1736.9859948193307}
+    lattice_surface_m2 {'A': 184.2164613496035, 'D': 307.95404034761833}
+    shield_and_crown_area_m2 {'A': 515.221195188726, 'D': 1103.6729151326301}
+    seed_field_charge_h_at_100MW {'A': 4.491243049685325, 'D': 1.864093231375717}
+  ship 0.5g A: dep 19684 dry 9143 F 96.5 MN fus 1158 TW T 2546 K v4 0.0119 drive 2000
+  ship 0.5g D: dep 20977 dry 10436 F 102.9 MN fus 1234 TW T 2617 K v4 0.0109 drive 3163
+  ship 0.25g A: dep 19162 dry 8621 F 47.0 MN fus 564 TW T 2161 K v4 0.0124 drive 1751
+  ship 0.25g D: dep 20164 dry 9623 F 49.4 MN fus 593 TW T 2213 K v4 0.0115 drive 2755
+  F4 F2 (one core, Phase I) {'existing': 0.262, 'fortress_keel': 0.266} mf 1.00 af 1.00
+  F4 F4 Phase I (PROTOTYPE x1.25 mass, x1.5 absorbed) {'existing': 0.2, 'fortress_keel': 0.202} mf 1.25 af 1.50
+  F4 F4 rebased: Phase IV D/A factors on F2 {'existing': 0.163, 'fortress_keel': 0.165} mf 1.56 af 1.74
+  F4 F3 (one core, stretch basis) {'existing': 1.282, 'fortress_keel': 1.388} mf 1.00 af 1.00
+  F4 F4 on the F3 basis, Phase I factors {'existing': 0.965, 'fortress_keel': 1.024} mf 1.25 af 1.50
+  F4 F4 on the F3 basis, Phase IV D/A factors {'existing': 0.803, 'fortress_keel': 0.844} mf 1.56 af 1.74
+F3-01 drawn 1242 t/engine; calc TF 779; today 2199
+    SHIELDING 422.6 611.7 forward_shield + local_shadow_crown
+    MAGNETIC_NOZZLE 348.1 748.7 nozzle_coils
+    STRUCTURE 315.9 1263.8 thrust_structure
+    MAGNETIC_COILS 53.1 110.8 fusion_region_field_system
+    TARGET_INJECTION 50.3 130.5 reaction_mass_injection + local_services
+    ELECTRICAL 34.1 97.5 local_services
+    FUEL 8.5 42.4 local_services
+    HOT_THERMAL 5.8 19.2 local_services
+    SERVICE 2.3 7.6 local_services
+    CRYOGENIC 0.5 1.8 local_services
+    INSTRUMENTATION 0.4 1.3 local_services
+    FUSION_REACTION 0.0 0.0 fusion_region_field_system
+  FT 4 engines balanced
+  FT 3 engines (one out) thrust centroid 8.0 m off the axis: needs 1.6 deg of nozzle vectoring on the remaining engines
+  FT diagonal pair balanced
+  FT adjacent pair thrust centroid 17.0 m off the axis: needs 3.5 deg of nozzle vectoring on the remaining engines (beyond the 3 deg authority: throttle the opposite engine to make a balanced set)
+  FT 1 engine thrust centroid 24.0 m off the axis: needs 4.9 deg of nozzle vectoring on the remaining engines (beyond the 3 deg authority: throttle the opposite engine to make a balanced set)
+  mission WSI-1.1 (reference) 16356 0.016 0.016
+  mission compact, no surge reserve 20977 0.0109 0.0057
+  mission compact, surge reserve held 20977 0.0096 0.0031
+  closure 0.13573060666682735 drive district must weigh <= 1,213 t (this concept today 2,572 t: x2.1 lighter)
+  closure 0.25 drive district must weigh <= 1,213 t (this concept today 2,807 t: x2.3 lighter)
+  closure 0.5 drive district must weigh <= 723 t (this concept today 3,219 t: x4.5 lighter)
+  mode cruise (canon ve)        departure a  0.50 F/eng   25.7 MN ve  19201 flow/eng     1.3 prop      0 t
+  mode cruise (canon ve)        end       a  0.99 F/eng   25.7 MN ve  19201 flow/eng     1.3 prop      0 t
+  mode ordinary 0.5 g           departure a  0.50 F/eng   25.7 MN ve  19201 flow/eng     1.3 prop      0 t
+  mode ordinary 0.5 g           end       a  0.99 F/eng   25.7 MN ve  19201 flow/eng     1.3 prop      0 t
+  mode high-performance 1.5 g   departure a  1.50 F/eng   77.1 MN ve   5888 flow/eng    13.1 prop   1132 t
+  mode high-performance 1.5 g   end       a  1.50 F/eng   39.1 MN ve  11606 flow/eng     3.4 prop    291 t
+  mode surge 3 g                departure a  3.00 F/eng  154.3 MN ve   2944 flow/eng    52.4 prop    755 t
+  mode surge 3 g                end       a  3.00 F/eng   78.3 MN ve   5803 flow/eng    13.5 prop    194 t
+  mode emergency 10 g           departure a 10.00 F/eng  514.3 MN ve    883 flow/eng   582.3 prop    140 t
+  mode emergency 10 g           end       a 10.00 F/eng  260.9 MN ve   1741 flow/eng   149.9 prop     36 t
+  burn hold_only_10g {'a_peak_g': 10.0, 'hold_s': 60.0, 'ramp_up_s': 0.0, 'ramp_down_s': 0.0, 'shape': 'smoothstep', 'engines': 4, 'propellant_t': 138.8, 'peak_thrust_MN': 2057.2, 'peak_per_engine_MN': 514.3, 've_min_km_s': 883.3, 'duration_s': 60.0}
+  burn smoothstep_10g {'a_peak_g': 10.0, 'hold_s': 60.0, 'ramp_up_s': 20.0, 'ramp_down_s': 20.0, 'shape': 'smoothstep', 'engines': 4, 'propellant_t': 174.2, 'peak_thrust_MN': 2055.4, 'peak_per_engine_MN': 513.9, 've_min_km_s': 884.0, 'duration_s': 100.0}
+  burn linear_0p5gs_10g {'a_peak_g': 10.0, 'hold_s': 60.0, 'ramp_up_s': 19.0, 'ramp_down_s': 19.0, 'shape': 'linear', 'engines': 4, 'propellant_t': 169.4, 'peak_thrust_MN': 2055.7, 'peak_per_engine_MN': 513.9, 've_min_km_s': 883.9, 'duration_s': 98.0}
+  burn surge_3g_1h {'a_peak_g': 3.0, 'hold_s': 3600.0, 'ramp_up_s': 10.0, 'ramp_down_s': 10.0, 'shape': 'linear', 'engines': 4, 'propellant_t': 730.0, 'peak_thrust_MN': 617.1, 'peak_per_engine_MN': 154.3, 've_min_km_s': 2944.3, 'duration_s': 3620.0}
+  burn high_performance_1p5g_6h {'a_peak_g': 1.5, 'hold_s': 21600.0, 'ramp_up_s': 20.0, 'ramp_down_s': 20.0, 'shape': 'linear', 'engines': 4, 'propellant_t': 1074.9, 'peak_thrust_MN': 308.6, 'peak_per_engine_MN': 77.1, 've_min_km_s': 5888.5, 'duration_s': 21640.0}
+  burn high_performance_1p5g_24h {'a_peak_g': 1.5, 'hold_s': 86400.0, 'ramp_up_s': 20.0, 'ramp_down_s': 20.0, 'shape': 'linear', 'engines': 4, 'propellant_t': 3724.7, 'peak_thrust_MN': 308.6, 'peak_per_engine_MN': 77.1, 've_min_km_s': 5888.5, 'duration_s': 86440.0}
+  burn three_engines_7p5g {'a_peak_g': 7.5, 'hold_s': 60.0, 'ramp_up_s': 20.0, 'ramp_down_s': 20.0, 'shape': 'smoothstep', 'engines': 3, 'propellant_t': 131.2, 'peak_thrust_MN': 1541.9, 'peak_per_engine_MN': 514.0, 've_min_km_s': 883.8, 'duration_s': 100.0}
+  burn diagonal_pair_5g {'a_peak_g': 5.0, 'hold_s': 60.0, 'ramp_up_s': 20.0, 'ramp_down_s': 20.0, 'shape': 'smoothstep', 'engines': 2, 'propellant_t': 88.2, 'peak_thrust_MN': 1028.1, 'peak_per_engine_MN': 514.1, 've_min_km_s': 883.6, 'duration_s': 100.0}
+  reserve 904 [('one-way (2 burns)', [0.016, 0.016]), ('round trip, 0.016 c out (4 burns)', [0.016, 0.016, 0.0031, 0.0031]), ('round trip, symmetric (4 equal burns)', [0.0096, 0.0096, 0.0096, 0.0096]), ('four burns at 0.016 c (the reference mission)', [0.016, 0.016, 0.016, 0.016])]
+   Pair-trip interlock: any engine trip above 1.5 g trips its diagonal partner within 0.2 s: the ship turns by 0.053 deg instead of 2.61 deg in the 1.4 s thrust decay
+  ve {'case': 'theoretical ceiling (burn-up 1, no added mass)', 'exhaust_mass_per_reacted': 1.0, 've_Mm_s': 23.77010948879625, 'dry_max_t': 8116.636405727593, 'district_allowance_t': 843.1403716205763}
+  ve {'case': 'canon burn-up 0.80, unburnt fuel recovered 95 %', 'exhaust_mass_per_reacted': 1.0125, 've_Mm_s': 23.622924733138312, 'dry_max_t': 8041.552241430883, 'district_allowance_t': 768.0562073238665}
+  ve {'case': 'canon burn-up 0.80, unburnt fuel exhausted', 'exhaust_mass_per_reacted': 1.25, 've_Mm_s': 21.260632259824476, 'dry_max_t': 6844.111603630612, 'district_allowance_t': -429.3844304764049}
+  ve {'case': 'canon ve (implied exhaust mass per kg reacted)', 'exhaust_mass_per_reacted': 1.5325225895819141, 've_Mm_s': 19.20117208, 'dry_max_t': 5814.5605055061615, 'district_allowance_t': -1458.9355286008554}
+  reg FT-P3-01 UNNECESSARY in D (withdrawn for D, kept for A) | each fusion region exhausts straight into its own nozzle; no plasma is carried between components
+  reg FT-P3-02 RECALCULATED for four engines | at the D-He3 ceiling the district must weigh <= 723 t at 0.5 g (D as calculated 3219 t: x4.5 lighter; A needed x2.7) and <= 1213 t at 0.25 g (x2.3; A x1.5)
+  reg FT-P3-03 ADAPTED to distributed form | four forward shields and four local crowns replace one shield and one collar; rims at 3,000 K; the gap is 1737 x (A 1,000 x)
+  reg FT-P3-04 REASSESSED for local confinement | beta 0.9 kept; four small columns (a 1.40 m) store 1.73 x the field of one (gap and fringe scale with surface); at the allocation per engine (105 t) the beta needed is above 0.95 (not reachable)
+  reg FT-P3-05 KEPT per engine | eta_mix >= 0.92 at 10 g per engine; each injector ring takes 582 kg/s at 514 MN
+  reg FT-P3-06 LEDGER: theoretical ceiling vs realistic recoverable | ceiling 23.77 Mm/s (all fuel burnt, no added mass); canon fuel cycle with unburnt fuel exhausted 21.26 Mm/s; with 95 % fuel recovery 23.62 Mm/s; canon 19.20 Mm/s
+  ft12 Four lattices face the plasma with 1.67 x the surface: the flux per m2 falls to 0.60 of A, the hardware to keep cool and renew grows by the same factor. FT-12 is unchanged per m2, larger in total.
+  ft13 The same curtain flow spread over 1.59 x the area gives 0.63 of A's column density: each engine needs a richer curtain for the same stopping (FT-13 harder per engine).
+  ft15 D needs 2617 K at 0.5 g (A 2546 K; FT-15 2,400 K, FD-S2b 2,600 K): the swept blade roots (16 % of the HOT area) and the heavier ship push it up.
+  dose {'distance_m': 246.2841416661922, 'unshielded_Sv': 2385871295514.9214, 'attenuation_needed': 1.8861034157455698e-14, 'LiH_m': 3.16016782858335}
+  fortress 888 831 {'count': 4, 'load_10g_each_MN': 524.5815992845734, 'load_1p5g_each_MN': 78.68723989268601, 'path': 'engine cage -> thrust collar -> four trunnions -> cluster cradle -> thrust struts and flank ties -> thrust ring -> FORTRESS braced core (no second primary structure: the hub carries services and its own struts, not the engines)'}
