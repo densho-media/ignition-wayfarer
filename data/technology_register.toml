@@ -14,9 +14,9 @@
 # values with these ids. Physical conservation holds in every entry.
 
 [register]
-version = "1.4"
+version = "1.6"
 created = "2026-11-28"
-basis = "owner ISSA Phase VI brief 2026-11-28 (DR5-01..08); ISSA closeout 2026-11-28 10:51Z (DR-C-01..05); PMDS levels; existing canon fictional technologies (Fiji/Lattice drive)"
+basis = "Project FORTRESS closeout 2026-12-05 17:12Z (Concept D integration, Goal Driver issue #5: FDA Phase V reconciliation FT-P3-02..06 and FORTRESS interface requirements FX-RQ-01/02, all PROPOSED); owner FDA Phase II brief 2026-12-05 08:21Z (D3: FT-12..15 approved as working Track F assumptions); owner ISSA Phase VI brief 2026-11-28 (DR5-01..08); ISSA closeout 2026-11-28 10:51Z (DR-C-01..05); PMDS levels; existing canon fictional technologies (Fiji/Lattice drive)"
 civilization = """IGNITION's spacefaring civilization is a mature high-temperature and plasma civilization: it builds hermetic ceramic-matrix and \
 carbon-composite pressure systems that run near 2000 K for years, handles liquid alkali metals routinely, converts directly between plasma \
 motion and electricity, and maintains large ships with autonomous robots. It has NOT repealed any physical law: radiators still reject \
@@ -208,3 +208,198 @@ adopted = { layers_20K = 50, areal_kg_m2_per_layer = 0.030, blanket_20K_kg_m2 = 
 dependents = ["fuel_storage.mli", "fuel_storage.cooling", "LOW one-loop margin (thermal_ledger.low)", "cryocooler stations", "tankage mass"]
 consequence = "If the areal mass is not reached (conventional 0.045 kg/m2 per layer), the insulation weighs 33.9 t more than adopted (net +33.9 t dry instead of -8.5 t, about +92 t departure); if the per-layer performance is not reached, the LOW one-loop margin (+90 kW) is consumed first and T1-A (WARM boundary 3.5 m aft, 521 K) is the fallback."
 source = "work/wayfarer-systems-integration/wsi/t1b.py -> results/wsi11/t1b.json"
+
+# --- FDA Phase II (owner brief 2026-12-05 08:21Z, decision D3). Approval makes these working Track F assumptions for fictional
+# engineering and modelling. It is not scientific validation and authorizes no further property. Phase II numbers come from
+# work/fiji-drive-architecture/phase2/fda2.py -> phase2/results/fda2.json (0.5 g departure reference, Fortress keel).
+
+[[technology]]
+id = "FT-12"
+name = "Shadowed open Fiji lattice"
+status = "APPROVED"
+level = "C"
+decision = "FDA Phase II D3 (owner 2026-12-05 08:21Z): working Track F assumption, with full limitations; not validation"
+principle = "Neutral radiation (bremsstrahlung, synchrotron, fusion neutrons) leaves the burn in straight lines; the heat a part absorbs is the radiated share x the solid angle the part subtends x the share its material stack deposits. Fields do not bend it."
+precedent = "Shadow shields of space reactors (SNAP-10A, Kilopower), divertor shadowing in tokamaks, Vertex 1.6A (only lattice in the shield shadow survives its face flux)."
+limitation = "Every hardware item drawn in Phase II has a measurable view of the burn. The drawn 0.5 g core (24 vanes, hoop bands, end plug, shadow shield, longerons, 4 channels) intercepts 70 % of directions geometrically and absorbs 7.3 % of fusion power (Track R ray cast, 80,000 rays): 1,820x the 4e-5 target. A ship-sized shield subtends at least the ship's cone (casing aft face alone about 2.1 % of the sky at 22 m)."
+advance = "An arrangement of lattice, coils and shields in which the hardware in sight of the burn subtends at most 5e-4 of the sky with at most 10 % of the intercepted energy deposited (FT-13): solid angle x deposited share <= 1.9e-4. Geometric interception (the solid angle) and species-dependent deposition (photon band, neutron, synchrotron) are separate sub-requirements."
+adopted = { solid_angle_share = 5.0e-4, required_omega_x_deposit = 1.9e-4, absorbed_fraction = 4.0e-5, lattice_tier_budget_W = 1.0e8, cryo_tier_budget_W = 1.0e4, extra_shadow_factor_lattice = 253, extra_shadow_factor_cryo = 3.2e5 }
+required_properties = "The 4e-5 is allocated to tiers by the drawn proportions (HOT 75 %, LATTICE 22 %, CRYO 3 %); the LATTICE (1,000 K) and CRYO (20 K seed coils) tiers then need further shadowing by the factors above. The 2,400 K HOT blades (planes through the axis) are in sight at grazing incidence (5.3e-4 of rays as drawn) and need at least 2.5x further shadowing even if they took the whole budget (RP-BLADE). These are sub-requirements of FT-12, not new properties."
+dependents = ["FT-00 absorbed_fraction 4e-5", "FT-13", "FT-15 HOT load", "P21b", "REBCO fluence (OD-024)", "crew dose (RP-DOSE)"]
+consequence = "Track R drawn value: 7.3 % absorbed, about 206 TW of heat at the 0.5 g reference: no ship closes. At 10x the target (4e-4) the HOT system grows about 10x and the 0.5 g ship does not converge."
+source = "work/fiji-drive-architecture/phase2/fda2.py ray_cast(), tiers()"
+
+[[technology]]
+id = "FT-13"
+name = "Propellant photon curtain"
+status = "APPROVED"
+level = "C"
+decision = "FDA Phase II D3 (owner 2026-12-05 08:21Z): working Track F assumption, with full limitations; not validation"
+principle = "Soft X-rays deposit in a few g/cm2 of hydrogen; heated propellant that leaves through the nozzle carries the energy out as exhaust enthalpy instead of into fixed hardware. Neutrons and hard X-rays pass through."
+precedent = "Gas-core and vapour-curtain rocket concepts; transpiration and ablative cooling; Fiji 04 radiation-to-propellant routing (OPEN research path)."
+limitation = "Not demonstrated at any scale. A curtain only stops the soft part of the spectrum: at Te 80 keV only the 1-20 keV bands (21 % of bremsstrahlung) are stopped by a practical hydrogen column; 40-1000 keV photons and neutrons pass. The whole hydrogen flow (about 4.2 kg/s at the reference) can cover only about 5e-4 of the sky at useful opacity."
+advance = "A hydrogen curtain in the remaining sight lines of the open lattice that keeps at most 10 % of the intercepted soft X-ray energy in hardware and returns the rest to the exhaust. It is part of the reaction mass, counted once in the mass flow; one soft-X-ray factor is never applied to hard X-rays or neutrons."
+adopted = { deposited_share = 0.1, applies_to = "soft X-rays (<= 20 keV) in curtain sight lines only", absorbed_fraction_target = 4.0e-5, curtain_absorbed_W_reference = 1.6e11 }
+dependents = ["FT-12", "energy ledger (exhaust enthalpy)", "propellant flow schedule"]
+consequence = "Deposited share 1.0 instead of 0.1 in its sight lines: absorbed fraction about 1e-4 at the FT-12 geometry (2.5x the target) and the HOT system about 2.5x."
+source = "work/fiji-drive-architecture/phase2/fda2.py curtain(), energy_ledger()"
+
+[[technology]]
+id = "FT-14"
+name = "High-specific-strength field cage"
+status = "APPROVED"
+level = "C"
+decision = "FDA Phase II D3 (owner 2026-12-05 08:21Z): working Track F assumption at 3 MJ/kg; raised to 6 MJ/kg working by owner card 2026-12-05 08:52Z (FT-14B, stronger field cage) so that the 0.5 g ship closes (48 kt with drive coupling only, 61 kt with the whole-ship coupling of FDA Phase II CP3). Not validation."
+principle = "Virial theorem: a structure holding stored magnetic energy W needs at least W / (sigma/rho) of tension-loaded mass. 132 T is 6.9 GPa and 150 T 9.0 GPa of magnetic pressure (Fiji 04 P6, OPEN FUNDAMENTAL)."
+precedent = "High-field magnet reinforcement (stainless, Hastelloy, CFRP overbands); CNT yarns and fibres at 3-10 GPa in short-gauge tests; FT-10 adopts CNT composites for stiffness only."
+limitation = "Bulk structural composites reach about 1.5 MJ/kg at failure (HM CFRP), about 1 MJ/kg working; 24 MJ/kg fibre is about the best short-gauge CNT bundle strength reported, 6x today's best commercial carbon fibre. Long-length CNT fibre, its matrix, joints and qualification do not exist."
+advance = "A CNT-class cage whose values are kept separate: constituent fibre 24 MJ/kg; composite at Vf 0.6 with a 0.625 matrix and defect knockdown = 9 MJ/kg ultimate; / 1.5 = 6 MJ/kg working allowable (9.3 GPa at 1,550 kg/m3); members at 0.6 efficiency (the virial floor is a minimum, members carry bending, buckling and off-axis loads); joints +15 %, alignment +3 %, maintenance +4 %, thermal isolation 40 kg/m2, lattice 0.2 and cryostats 0.1 of the floor; saturation (150 T at 1,100 K) must not exceed ultimate."
+adopted = { fibre_J_kg = 24.0e6, fibre_volume_fraction = 0.6, matrix_knockdown = 0.625, composite_ultimate_J_kg = 9.0e6, working_factor = 1.5, working_J_kg = 6.0e6, member_efficiency = 0.6, joint_allowance = 0.15, alignment_allowance = 0.03, maintenance_allowance = 0.04, isolation_kg_m2 = 40.0, lattice_to_virial = 0.2, cryostat_to_virial = 0.1 }
+qualification = "Required before any non-fictional claim: fibre lot tensile and creep at 20-1,000 K; coupon, element, member and joint tests; a subscale coil at full stress; fatigue over the burn count; neutron and gamma fluence on fibre and matrix; stored-energy failure (FT-14 failure mode below)."
+failure_mode = "Stored-energy release: 9.6 TJ at 132 T (12.4 TJ at saturation), about 2.3 kt TNT-equivalent. Mitigation: flush dump into the hydrogen reserve, segmented cage, quench detection; the cage must fail inward-safe, never as fragments toward the habitat."
+revision = { id = "FT-14B", status = "ADOPTED (owner card 2026-12-05 08:52Z)", previous = { fibre_J_kg = 12.0e6, working_J_kg = 3.0e6 }, reason = "Drive coupling only: at 3 MJ/kg the 0.5 g ship closes at about 105 kt (1,000 K) / 76 kt (1,100 K), at 6 MJ/kg 48.1 kt. With the whole-ship coupling (CP3) 3 MJ/kg does not close at 0.5 g and 6 MJ/kg gives 61.2 kt (Fortress keel). Alternatives declined: accept the heavy ship; 0.25 g design point with 0.5 g surge." }
+dependents = ["drive mass (field system 3.9 kt at the 0.5 g reference)", "departure mass", "FT-10", "stored-energy safety"]
+consequence = "At 3 MJ/kg working (or less) the 0.5 g ship does not converge with the whole-ship coupling; 0.35 g is then the highest closing design point."
+source = "work/fiji-drive-architecture/phase2/fda2.py field_and_cage(), run() closure_scan"
+
+[[technology]]
+id = "FT-15"
+name = "2,400 K refractory HOT section"
+status = "APPROVED"
+level = "C"
+decision = "FDA Phase II D3 (owner 2026-12-05 08:21Z): working Track F assumption, with full limitations; not validation"
+principle = "Radiated power per area rises as T^4: 2,400 K rejects 3.16x the heat of 1,800 K on the same area. Only the radiating area scales that way; transport, machinery and bulkheads do not."
+precedent = "Carbon-carbon and refractory-metal radiators studied for space reactors; liquid-metal loops at 1,300-1,500 K; lithium heat pipes at 1,500-1,800 K (FT-01/02/06 extend the HOT loop to 1,800-2,000 K)."
+limitation = "No flight radiator above about 1,000 K. Lithium vapour at 2,450 K is about 4.2 MPa (Clausius-Clapeyron): every HOT wall runs at 2,450-2,500 K under pressure; creep, lithium compatibility, emissivity stability and micrometeoroid damage at that temperature are unqualified."
+advance = "A HOT section at 2,400 K surface (2,450 K lithium vapour, 2,500 K source walls) with two-phase lithium transport (latent heat 20 MJ/kg), refractory-alloy and carbon-carbon structure, and a refractory P13 bulkhead (45 t). The three graded blades (HOT/WARM/LOW) stay."
+adopted = { hot_T_K = 2400.0, vapour_T_K = 2450.0, wall_T_K = 2500.0, li_vapour_pressure_MPa = 4.2, emissivity = 0.85, transport_factor_vs_wsi_per_W = 0.55, machinery_share = 0.08, p13_bulkhead_t = 45.0, reserve_share = 0.10, s0_credited = false }
+dependents = ["FT-01", "FT-02", "FT-06", "WSI-P13", "P21b / S0", "L2 / WARM / LOW interfaces", "design points above about 0.3 g"]
+consequence = "At 1,800 K the radiating area needs 3.16x; at the 0.5 g reference that adds about 0.8 kt of area alone and the ship grows further through the multiplier."
+source = "work/fiji-drive-architecture/phase2/fda2.py hot_system(), li_vapour_pressure_Pa()"
+
+[[technology]]
+id = "FT-16"
+name = "Hot-ion D-He3 regime and 0.925 magnetic-nozzle efficiency"
+status = "PROPOSED"
+level = "C"
+principle = "At Ti 150 keV / Te 80 keV, D-He3 1:1 radiates 13.5 % (bremsstrahlung 11.7 %, neutrons 0.75 %, synchrotron 1 %), leaving 86.5 % in charged products; the canon overall efficiency 0.8 then needs the nozzle to turn 92.5 % of the charged power into jet power."
+precedent = "Hot-ion modes in tokamaks (Ti > Te); magnetic nozzle detachment studies (VASIMR, theory reaching about 0.9 thrust efficiency); a reflecting wall returns most synchrotron power."
+limitation = "At 100 keV with Ti = Te the charged share is 79.5 %, below 0.8: the canon efficiency is then impossible. Keeping Te at 80 keV while Ti is 150 keV needs ion heating faster than ion-electron equilibration; synchrotron at 1 % needs a reflecting lattice or mesh."
+advance = "A sustained hot-ion burn (Ti 150, Te 80 keV), synchrotron loss <= 1 % via reflective lattice faces, and magnetic-nozzle efficiency 0.925."
+adopted = { Ti_keV = 150.0, Te_keV = 80.0, synchrotron_share = 0.01, charged_share = 0.865, nozzle_efficiency = 0.925, eta_overall = 0.8 }
+dependents = ["FT-00 directed efficiency 0.8", "energy ledger", "FT-12 heat load (radiated share)"]
+consequence = "Without it, eta <= 0.795 x nozzle efficiency (about 0.7 at 0.9): fusion power and heat +14 % at the same thrust."
+source = "work/fiji-drive-architecture/phase2/fda2.py radiation() split, energy_ledger()"
+
+[[requirement]]
+id = "FDA-RQ-03"
+name = "Fiji startup: thermal bootstrap or hot standby"
+status = "PROPOSED"
+statement = "The 0.5 g core stores 9.6 TJ at 132 T. A store that pays it electrically weighs thousands of tonnes (rejected). Selected: seed field 5 T on L2 (13.8 GJ, 22 min), lattice heated to 650 K activation (0.06 TJ, 1.6 h on L2), then thermal bootstrap to 1,000 K under a low-power burn (canon energy rule); between burns hot standby at 620 K keeps the field frozen above the 550 K release."
+source = "work/fiji-drive-architecture/phase2/fda2.py operations()"
+
+[[requirement]]
+id = "FDA-RQ-04"
+name = "HOT frozen start"
+status = "PROPOSED"
+statement = "The 2,400 K lithium HOT section cannot be held above the 454 K lithium freezing point between burns: at 500 K its faces radiate about 0.25 GW, against 10.5 MW of L2. Each start therefore holds the drive at <= 5 % power while the drive heat thaws and warms the HOT hardware (about 3 TJ, about 10 min at the 0.5 g reference), then ramps. The heat-pipe frozen-start front must not dry out the evaporator sections (known lithium heat-pipe failure mode)."
+source = "work/fiji-drive-architecture/phase2/fda2.py hot_system() frozen_start"
+
+# --- Concept D (owner selection 2026-12-05 14:14Z: the Distributed Fiji Crown, four local engines and a service hub, D2 look).
+# The Fiji Drive study's Phase V reconciliation of FT-P3-01..06 (claude/cloud/fiji-drive-architecture 4e98a80, file
+# work/fiji-drive-architecture/phase5/register_proposals_p5.toml), restated in this register's fields without changing a value. Values:
+# phase5/results/fda5.json (inputs hash cc8a34584227672b) on that branch. FT-P3-01 (splayed magnetic distribution) is withdrawn for
+# Concept D and kept only in the Concept A record. All PROPOSED: adopting FT-P3-02 and the four-core canon amendment are open owner
+# decisions of the Fiji Drive study.
+
+[[technology]]
+id = "FT-P3-02"
+name = "Compact propulsion mass (Concept D district)"
+status = "PROPOSED"
+level = "B"
+decision = "FDA Phase V (2026-12-05): development target, not a result; class ADVANCED EXTRAPOLATION"
+principle = "Virial theorem for the field cage; rocket equation; strength of fibre composites."
+precedent = "Field cages today at <= 1 MJ/kg; composites about 1.6 GPa allowable in thrust structure."
+limitation = "Calculated 3,633 t for the four-engine district at the reference point with the R3 blade root and the cradle booked (Phase IV 3,112 t with R1)."
+advance = "District, hub and cradle light enough that the ship keeps its envelope and the reference mission: item by item, field cage 24-30 MJ/kg working, dose core halved by in-engine neutron moderation, transient-rated shadow ring, crown as a rim-tile frame, 4.8 GPa structure, integrated equipment."
+adopted = { district_max_t_0p5g = 748.0, district_max_t_with_mat2_core = 825.0, district_max_t_0p25g = 1132.0, intermediate_target_t = 1100.0, design_target_t = 800.0, factor_range = "3.3 to 4.5" }
+dependents = ["FT-14 (the field cage is the largest single factor, x4-5)", "FT-P3-06", "Concept D departure mass 18,574.6 t (fictional design ship)"]
+consequence = "A heavier district lowers the reference velocity: the calculated ship (21,606 t) reaches 0.0104 c over four burns instead of 0.016 c."
+source = "claude/cloud/fiji-drive-architecture f786957: work/fiji-drive-architecture/phase5/results/fda5.json mass items"
+
+[[technology]]
+id = "FT-P3-03"
+name = "Distributed radiation management (hydrogen curtain per engine)"
+status = "PROPOSED"
+level = "C"
+decision = "FDA Phase V (2026-12-05): speculative premise; class SPECULATIVE FUTURE ENGINEERING"
+principle = "Photons and neutrons stop only in matter; energy is conserved; Compton scattering and n-p moderation."
+precedent = "None at this scale: no layer of dense cold hydrogen is held next to a 100 keV plasma."
+limitation = "1,843x the 4e-5 budget reaches machinery (photons 1,737x as in Phase IV, neutrons the rest); 3,000 K rims reject 0.01 TW of 94 TW."
+advance = "An FT-13 hydrogen curtain per engine: a dense, cold, magnetically structured hydrogen layer between the burn and the lattice tips, end-capped toward the shield; its energy leaves with the exhaust."
+adopted = { optical_depth = 7.5, areal_g_cm2 = 26.0, curtain_mass_t_four_engines = 64.0, refresh_kg_s = 0.51, transmission = 5.4e-4, gas_pressure_GPa = 165.0, field_pressure_GPa = 6.9 }
+dependents = ["FT-12", "FT-13", "FT-00 absorbed_fraction 4e-5", "R3 blade root"]
+consequence = "Curtain loss: the engine trips in 1.4 s; the R3 blades stay within their target by geometry. The holding mechanism (165 GPa of gas against 6.9 GPa of field) is the fictional premise."
+source = "claude/cloud/fiji-drive-architecture f786957: work/fiji-drive-architecture/phase5/results/fda5.json radiation"
+
+[[technology]]
+id = "FT-P3-04"
+name = "Local high-beta confinement (four columns)"
+status = "PROPOSED"
+level = "C"
+decision = "FDA Phase V (2026-12-05); class SPECULATIVE FUTURE ENGINEERING"
+principle = "Magnetic pressure B^2/2mu0 balances plasma pressure; beta is their ratio."
+precedent = "High-beta field-reversed and mirror configurations at laboratory scale."
+limitation = "No sustained D-He3 column at beta 0.9 exists."
+advance = "Four fusion columns of 1.40 m at beta 0.9, 132 T at the 1,000 K lattice; 0.67 TJ stored per engine. The mass reduction comes from FT-P3-02, not from beta above 0.95."
+adopted = { columns = 4, column_m = 1.40, beta = 0.9, field_T = 132.0, lattice_K = 1000.0, stored_TJ_per_engine = 0.67 }
+dependents = ["FX-RQ-01 (a quench above 1.5 g takes its diagonal partner)", "FT-14"]
+consequence = "A quench takes one engine and, above 1.5 g, its diagonal partner (FX-RQ-01)."
+source = "claude/cloud/fiji-drive-architecture f786957: work/fiji-drive-architecture/phase5/results/fda5.json engine"
+
+[[technology]]
+id = "FT-P3-05"
+name = "Surge mixing per engine"
+status = "PROPOSED"
+level = "B"
+decision = "FDA Phase V (2026-12-05); class ADVANCED EXTRAPOLATION; the per-engine form of FD-S1"
+principle = "At constant jet power P, thrust F = 2 P / ve: loading more reaction mass into the jet raises thrust and lowers exhaust velocity."
+precedent = "Afterburning and propellant injection into rocket and gas-core exhaust (concepts); mixing studied at kW-MW, not PW."
+limitation = "Mixing physics at petawatt jet power is undemonstrated."
+advance = "Hydrogen loaded into each engine jet from 0.5 g to 10 g at constant jet power, eta_mix >= 0.92."
+adopted = { eta_mix_min = 0.92, thrust_per_engine_MN_10g = 455.0, ve_10g_km_s = 1087.0 }
+dependents = ["FD-S1 surge regime", "Fortress-F pickups (464 MN per engine with DLF)", "reaction mass 125.55 t per 10 g minute"]
+consequence = "A mixing-ring failure limits its engine to the plain-drive thrust."
+source = "claude/cloud/fiji-drive-architecture f786957: work/fiji-drive-architecture/phase5/results/fda5.json surge"
+
+[[technology]]
+id = "FT-P3-06"
+name = "Cruise exhaust-velocity improvement (edge recovery)"
+status = "PROPOSED"
+level = "B"
+decision = "FDA Phase V (2026-12-05); class ADVANCED EXTRAPOLATION"
+principle = "Unburnt D-He3 leaving at the exhaust edge carries mass without energy; recovering it raises the effective exhaust velocity."
+precedent = "Propellant recovery and recirculation in electric propulsion (concepts)."
+limitation = "The recovery mechanism is undemonstrated."
+advance = "95 percent recovery of unburnt D-He3 from the exhaust edge."
+adopted = { recovery = 0.95, ve_m_s = 23622925.0, ve_ceiling_m_s = 23770000.0, ve_canon_m_s = 19201172.08, ve_without_m_s = 21260000.0 }
+dependents = ["the fictional design ship (18,574.6 t, 0.016 c four burns)", "First Ignition candidate (lab/studies/first-ignition-d)"]
+consequence = "Lost recovery: ve 21.26 Mm/s; the four-burn mission falls short of 0.016 c at the same mass."
+source = "claude/cloud/fiji-drive-architecture f786957: work/fiji-drive-architecture/phase5/results/fda5.json drive"
+
+# --- Project FORTRESS interface requirements on Concept D (closeout 2026-12-05). Contemporary engineering, no fictional advance: they
+# are requirements the Track F drive must meet, recorded here because the Concept D entries depend on them.
+
+[[requirement]]
+id = "FX-RQ-01"
+name = "Hardwired engine-to-engine partner trip"
+status = "PROPOSED"
+statement = "When an engine trips, its diagonal partner (N1 with N4, N2 with N3) trips within 0.05 s over a direct engine-to-engine link that bypasses the hub and its software. The pair-trip moment on the Fortress-F aft core is then 0.39 GN m instead of 1.6 GN m at 0.2 s; the qualified aft core carries it with 15.4 t added. Accepted by the Fiji Drive study (Phase V 82115ad)."
+source = "lab/studies/fortress-qualification/results/qualification.json pair_trip"
+
+[[requirement]]
+id = "FX-RQ-02"
+name = "Independent per-engine absolute trip reference"
+status = "PROPOSED (depends on the author's First Ignition decision, TODO X XA-1)"
+statement = "Each engine's local trip limits (power, lattice temperature, flow) are referenced to an absolute reference inside that engine. The hub may command a shutdown but never set the protection reference, so one drifting hub reference cannot silence all four engines' protection (the common mode of the First Ignition candidate, reviewed with the Fiji Drive study 2026-12-05)."
+source = "lab/studies/first-ignition-d/results/first_ignition_d.json common_mode"
