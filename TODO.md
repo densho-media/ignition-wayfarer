@@ -295,6 +295,11 @@ production check reports it. None is silently accepted, and none changes canon o
       At equal assumptions D is x1.56 A's drive mass (3,112 vs 2,000 t) with a 1,737x radiation gap (A 1,000x); it buys length, engine-out
       operation and smaller field dumps. Owner decisions open: D or A, topology (canon stays one core), D1 or D2 treatment, blade-root sweep,
       ledger-owned engine mass (F3-01), FT-P3 reassessment in `phase4/register_proposals_p4.toml`.
+      Phase V (owner brief 2026-12-05 14:14Z): owner prefers Concept D with treatment D2 (A and the others kept as research). Refined
+      engine, developed hub, maintenance route and blade-root alternatives in `phase5/` (REPORT_P5.md, REVIEW_FDA5_DISTRIBUTED_CROWN.blend
+      in the project files). Preferred root R3 (9 m shields, 25 m sweep); radiation gap 1,843x with neutrons; calculated district 3,633 t,
+      fictional target 1,100 t; four-core canon amendment drafted in `phase5/CANON_AMENDMENT_P5.md`, not applied. Owner decisions open:
+      R3 blade outline, canon amendment, FT-P3-02 fictional mass, production integration (full pipeline gate first).
 
 - [ ] **D2 vessel seat margins (from the WSI-1.1 closeout).** Skirt struts r 0.14 m (D2 vessels at 1.5 g, margin +0.04; ledger row first
       order); slide 0.60 m against contraction 0.374 m plus 0.20 m dishing (margin 0.026 m).
