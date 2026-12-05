@@ -499,9 +499,18 @@ HABITATION is a human-scale whitebox (HUM-001 zone 6, IND-001 2.2; `sector_white
   bulkhead with 0.30 m free in front. In coast the occupant stands in a couch, back to
   the bulkhead; under major thrust the same couch holds them supine. Personal lockers
   stand beside the couches.
+- Each couch is the FX-C1 acceleration couch (`[acceleration_couch]`, PROTOTYPE, from the
+  FORTRESS couch study): a gel-lined shell on a yoke riding on the bulkhead, a head cradle
+  with bolsters, a side stick and keys on each armrest console, a five-point harness, a
+  Z-fold legrest on telescoping struts and a display arch. The model shows it stowed for
+  coast, wholly inside its block: the couch 0.08 m down its yoke, the legrest folded onto
+  the seat, the sticks flat, the arch back over the head. Deployed for a burn, the legrest
+  and the lowered arch reach 0.29 m into the couch's own 0.30 m free strip (inside the
+  CIRC-001 passage band, which nobody walks while the crew is couched) and the head
+  cradle rises 0.08 m above the 2.0 m block into the free space below the ceiling
+  (`python3 src/wayfarer/acceleration_couch.py`).
 - Every couch, in every sector, has a five-point harness and a burn-go console on each
-  armrest, 0.72–0.86 m above the foot plate, under the hand of an arm hanging at the
-  side (0.52 m from the shoulder). Aft down at up to 1.5 g, the arms lie on the armrests
+  armrest, under the hand of an arm hanging at the side (0.30 m from the shoulder). Aft down at up to 1.5 g, the arms lie on the armrests
   and work the consoles without lifting against the load (11!A9:J18; Q48(c)).
 - The 1.0 × 2.1 m hygiene compartment stands forward of the landing well, with a shelf
   over it.
