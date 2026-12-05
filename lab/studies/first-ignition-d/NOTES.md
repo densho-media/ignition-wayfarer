@@ -38,3 +38,7 @@ because the D ship carries the same tank on a lighter dry mass.
 
     python3 lab/studies/first-ignition-d/model.py
     python3 -m unittest discover -s lab/studies/first-ignition-d/tests
+
+## Canon reconciliation
+
+`CANON_RECONCILIATION.md` compares the told Y155 First Ignition with this candidate quantity by quantity and lists the author questions (TODO X, XA-1). The candidate is not canon.

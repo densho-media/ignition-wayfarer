@@ -166,138 +166,59 @@ close-up, regression check, MODEL/TODO and Model Status update.
   flange per unit. Left: the ECLSS units' masses, volumes and powers beyond electrolysis; repair stations beyond the benches wait for G03's
   equipment release (no machine list is selected, so a station would be a guess).
 
-## X — Project FORTRESS: engineering the spacecraft and the human (owner mandate 2026-12-02)
+## X — After Project FORTRESS: carried-forward objectives (FORTRESS closed by the owner 2026-12-05 17:12Z)
 
-Fusion → Fiji Drive → spacecraft → human limits → Burn Stack → high-G flight → First Ignition, as one interactive journey:
-experience the problem, understand it, engineer the solution, experience the improvement. Method: AGENTS.md "Science Baseline and
-Fiction Delta"; register: `references/fiction_deltas.toml`. Decisions inside this program need no owner gate; milestone reports are
-informational. Done so far (not listed below): the human acceleration model and the Burn Stack (`lab/studies/human-acceleration`),
-the page Human limits (`engineering/human-g/`), the ship's five acceleration envelopes
-(`lab/studies/fortress-envelopes`: the ship, not the crew, is the first limit; 3 G needs 5.6 times the power and heat rejection),
-the 10 G load paths (`lab/studies/fortress-architecture`: the Fortress keel layout, about a tenth of the dry mass, no material delta),
-the three drive regimes (`lab/studies/fortress-propulsion`: cruise to 1.5 G, surge 3 G for an hour, emergency 10 G for a minute; 3 G for
-days stays the open delta FD-S2), manoeuvring (`lab/studies/fortress-manoeuvre`). Each package names what it depends on; independent ones may run in parallel.
+Project FORTRESS (owner mandates 2026-12-02 to 2026-12-05) is **complete** and closed: no further FORTRESS cycle and no autonomous
+expansion without an authorized goal. Its results are reusable foundations, not production canon: the studies and variant in `lab/`
+(human-acceleration, human-sensitivity, sustained-burn, burn-campaign, fortress-envelopes/-architecture/-propulsion/-manoeuvre/
+-wsi/-topology/-sprint/-s/-flight/-qualification, acceleration-couch, first-ignition, first-ignition-d; variants fortress and
+acceleration-couch), the pages Human limits, The Burn, Three ships, High-G flight and First Ignition (the seven-step journey in
+`tools/wos.py` JOURNEY), the evidence in `references/evidence/fx_v1_journey.json` and `fx_journey_first_ignition.json`, and the
+completion record (Claude Doc "Project FORTRESS: completion record, 2026-12-05"). Science Baseline / Fiction Delta stays the permanent
+method (AGENTS.md). Ship configurations stay apart: **WSI-1.1** is the released reference; **Fortress-F** is a conditionally qualified
+research configuration until production integration is done; **Fortress-S** is a future technology requirement, not a target for the
+current ship. Work below starts only as an authorized goal (Goal Driver issue) or an owner brief.
 
-**H — the human**
-- [ ] **FX-H2 Source re-read, remainder.** Done 2026-12-04 from NASA SP-3006 (1973, read in full), NASA TN D-337 (original)
-      and the FAA AM 63-30 abstracts; the breath clock was refitted to the Chambers curve. Open: the DTIC originals (Chambers
-      NADC-MA-6219, Bondurant WADC TR 58-267, Clark 1960) refuse automated download, so A5 to A10 stay `secondary`; Pollock 2021,
-      Whinnery and Forster 2013 and Webb and Gray 1959 are still search excerpts; NASA-STD-3001 Vol. 2 not yet read.
-- [ ] **FX-H3 Beyond the median adult.** Onset rate and jerk, repeated exposure and recovery, individual spread, off-axis loads; the
-      six ESTIMATE channels each get a short evidence note or a sensitivity band on the chart.
-- [ ] **FX-H4 Burnmod depth.** One page section per Burnmod: natural failure, baseline science, mechanism, anatomy, envelope,
-      failure and degraded modes (`params(health=)` exists), maintenance, cost. Reconcile Neural Cradle's open Wild source.
-- [ ] **FX-H5 Canon write-back.** Burnmod mechanisms to Technology `30_BIOTECH_BIOMODS`, the crew acceleration envelope to S&E, the
-      Laisa-guided treatment to Tale. The Drive connector reports these workbooks as not editable from the cloud session: first try
-      the Sheets tools, otherwise leave exact rows for the owner (ship numbers: `lab/studies/fortress-envelopes`).
-- [ ] **FX-H6 Anatomy in 3D.** A licensed or generated anatomical model with the seven systems as layers (transparent body, organs
-      selectable, blood flow and breathing animated from the model state), replacing the 2D figure (needs FX-H4).
+**P — protected integrations, prepared and waiting for the owner's `authorized` label**
+- [ ] **XP-1 Concept D register entries and fiction deltas** (issue #5): technology register entries from the Fiji Drive study's Phase V
+      reconciliation plus the partner trip and per-engine trip reference; delta rows for the drive interface, Fortress-F, the couch and the
+      First Ignition candidate.
+- [ ] **XP-2 Acceleration couch into production geometry** (issue #6): the FX-C1 couch in the ring-sector generator, full pipeline and
+      a new baseline. Then rerender The Burn panorama and show the 6 degree emergency trim in the station.
 
-**S — the ship (Fortress Principle: build for the maximum load first)**
-- [ ] **FX-S4b Mission consequences, remainder.** Done 2026-12-05 (`lab/studies/fortress-wsi`): WSI-1.1 carries 0.19 G at departure
-      (its own drive 0.14 to 0.37 G); 80 % of its mass sits on the farm 245 m forward of the thrust ring, so the old Fortress keel does
-      not transfer; the chosen principle is a braced unidirectional carbon core (+831 t dry for the 10 G emergency incl. compartmented
-      tanks, mounts and stays). Envelope per ship (`lab/studies/fortress-sprint` 7): WSI-1.1 cruise only; Fortress-F surge and emergency;
-      Fortress-S 3 G for whole burns on FD-S2a/b/c. Open: arrival and departure operations near a station, abort and capture cases,
-      surge reserve mass in the four-burn budget, braking and return margins.
-- [ ] **FX-S5 Geometry.** The Fortress-F variant as `lab/variants/fortress`: the braced core inside the WSI-1.1 body
-      (`lab/studies/fortress-wsi` architecture C, `lab/studies/fortress-topology` bays and nodes), compartmented farm vessels, burn
-      stays, couch bay; then cutaways through the normal pipeline. Built 2026-12-05: `fortress-topology` (831 t to 705 t by rails as
-      battens and a jerk-limited onset; 6 struts, 12.4 m bays, 120 nodes; slosh at least 1.45x the core mode); FDA confirms the drive follows a jerk-limited thrust profile (R8, fastest onset 1.4 s).
-      The page engineering/fortress/ ("Three ships", journey step 3) draws WSI-1.1, Fortress-F and the Fortress-S requirement in 3D from the
-      study numbers and colours structure, radiators and reaction mass by load. The Blender variant is `lab/variants/fortress`
-      (549 parts in VAR_FORTRESS collections on the saved ship, review file and renders in the project files). Qualified 2026-12-05 by
-      `lab/studies/fortress-qualification` (FX-S8): 922 t added with the 1.13 GN deck cone, collar-and-sleeve joints, Concept D pair trip
-      (hardwired partner interlock 0.05 s, accepted by FDA) and a slosh notch near 1 G. Open: the deck cone and the thickened aft core in the variant;
-      a shell and joint FE run with damage and post-buckling (Track R).
-- [ ] **FX-S7 Fortress-S, remainder.** `lab/studies/fortress-s`: no lever closes 3 G for days on the ship (power and heat), and it
-      saves under 1 % of a six-year trip; 3 G stays a Fortress-F surge. Open: beamed power at departure as a Track R direction (with the
-      Fiji Drive study), and registering the requirement pair in the technology register if the story ever needs Fortress-S.
+**A — author decisions**
+- [ ] **XA-1 First Ignition canon reconciliation.** `lab/studies/first-ignition-d/CANON_RECONCILIATION.md`: the told story against
+      the Concept D candidate (acceleration, speed, duration, structure, crew, reaction mass, heat, braking, return), the 1.93 G peak
+      against the 1.5 G sustained qualification, questions A1 to A4. The candidate is not canon until the author decides.
+- [ ] **XA-2 Burnmod canon write-back** (was FX-H5): Burnmod mechanisms to Technology `30_BIOTECH_BIOMODS`, the crew envelope to S&E,
+      the Laisa-guided treatment to Tale; the workbooks are not editable from cloud sessions, so exact rows go to the owner.
 
-**E — the experience** (owner continuation mandate 2026-12-02 11:24Z: the Human limits page is a research prototype; build an
-immersive, guided, cinematic experience on the same models. Principle: Experience → Understand → Engineer → Repeat → Improve.
-Two layers on one model: an **experience layer** for visitors and an **engineering layer** for inspection; both inside WOS.)
-- [ ] **FX-E0 Vertical slice, remaining polish.** The loop exists and is live as The Burn (`engineering/burn/`, chapter 1: the lung
-      and the Breath Mod): couch station, sensory layer, limit, 3D anatomy, discovery, fit, second run, comparison with the envelope.
-      The station room is now the ring A berth sector seen from its burn couch: an equirectangular Cycles panorama of the saved ship
-      (`src/wayfarer/presentation/couch_view.py`, `web/engineering/couch_pano.webp`, 24 kB, MODEL); couch, body and instruments stay
-      generated. Open: rerender the panorama when the sector interior changes visibly; sound: accepted by the owner as good enough for now (2026-12-02); a recorded voice instead of the browser's speech; a human review on a real phone and desktop.
-- [ ] **FX-E2 First-person burn station.** three.js scene from the Wayfarer interior assets or a generated couch bay; the
-      acceleration vector, the body's orientation and the ship's response visible; engine sound only as structure-borne sound
-      (no sound through vacuum), vibration, no arbitrary camera motion.
-      2026-12-05: the station couch is the acceleration couch of `lab/studies/acceleration-couch` (FX-C1, one part list for Blender and
-      three.js; Blender variant `lab/variants/acceleration-couch` fits the berth sector). Open: show the 6 degree emergency trim in the
-      station, rerender the panorama once the couch reaches production, and the couch as a production generator with PMDS materials.
-- [ ] **FX-E5 Sensory layer.** One reusable module driven by the model state: heartbeat and breathing (WebAudio, from heart
-      rate and breathing rate), greyout, tunnel vision, blur, blackout, motor and cognitive impairment of the controls, fatigue,
-      recovery. Each effect names its mechanism. Independent switches: sound, visual impairment, camera motion, reduced motion.
-      Essential controls stay outside the impairment. Simulated time shown apart from real time.
-- [ ] **FX-E6 Medical instrumentation.** Living instruments instead of number tiles (pulse trace tied to the audible beat,
-      breathing, pressure at heart and eye, perfusion, saturation, workloads, capability, fatigue). Physical measurements and
-      model indices labelled apart; the trace is synthetic and says so.
-- [ ] **FX-E7 Burn Cascade, remainder.** All seven chapters are built as data in `web/engineering/burn.js` (`CH`) with their
-      pictures in `anatomy.js`: Breath (6 G lying), Burn Heart (4.5 G sitting, sight), Vascular Flow (6 G lying), the Web (8 G lying),
-      Bone (4.5 G sitting), Deep Blood (12 G sitting, measured by time awake), Neural Cradle (10 G sitting, sight), and a closing
-      page with all seven on one body (`stack()`). Open: give the blood cloud a clearer settled/leaked contrast.
-- [ ] **FX-E8 Envelope 2.0.** Built on the Human limits chart: the crosshair (any load and duration answers can work / awake /
-      survives for the chosen body), the 5-95 % bars of the sensitivity study for the natural human and the full stack, and the
-      ship's doctrine as a staircase on the same axes, measured points that answer the pointer with their record and source
-      state, each Burnmod alone against the stack (table), and a degraded stack (one lever fades every fitted Burnmod toward natural). Still open: repeated exposure and recovery between
-      burns, the injury boundary drawn beside the work, consciousness and survival lines, measured points drawn by outcome,
-      duty-cycle limits on the same axes, animated transitions between bodies.
-- [ ] **FX-E3 Coupled flight, remainder.** Built 2026-12-05: `lab/studies/fortress-flight` (one loop: ship config, thrust, surge
-      trade, mass, heat, structure with the ramp's dynamic load, lateral limit, body, capability, pilot or flight computer) and its
-      browser mirror `web/engineering/flight-model.js`, checked against the study's runs; the page High-G flight (`engineering/flight/`,
-      journey step 6): the debris emergency near STN-002 flown from the pilot's couch, natural against Burn Stack, the flight computer
-      holding the committed plan when the pilot is incapable. Open: the WSI-1.1 hub interior instead of the generated bay, slosh,
-      sensor error, more pilot actions than plan, extend and cut, a sustained 3 G sprint scenario for Fortress-S.
-- [ ] **FX-E1 Journey spine, remainder.** Built: the journey strip of the shell (`JOURNEY` in `tools/wos.py`, six steps from Fusion
-      to Ignition, visited steps kept per browser, start on the Simulations page). The Burnmods fitted in The Burn are kept per browser
-      (`wf-burnstack`) and offered in High-G flight and First Ignition. The journey ends on the playable First Ignition
-      (`engineering/first-ignition/`, `tools/story_first_ignition.py`, `web/engineering/first-ignition.js`). Open: a Fiji Drive step once it has a page, the same body offered on Human limits.
-- [ ] **FX-E4 First Ignition, story governance.** `lab/studies/first-ignition` resolves the contradiction on the Fiji Drive ship
-      (FDA Phase III working values): a flow runaway empties the tank in hours and is rejected; the preferred candidate is a power
-      runaway held at lattice saturation (1.67x), 0.83 to 1.80 G for days, radiators at 2,808 K, failed shutdown as a common-cause
-      failure of fuel gating and field dump, natural crew unsustainable from day 9, return lost when cut at the canon 7.55 days.
-      Reviewed by the Fiji Drive thread (2026-12-05). Shown on the Ignition page as a candidate. Open: the story owner's decision
-      (STORY_DEPENDENT; the released ship and the story are unchanged). The Concept D event (FX-E12, `lab/studies/first-ignition-d`) is flown
-      from couch 4 on `engineering/first-ignition/` as a CANDIDATE: lattice activation, the runaway, thermal warnings, the failed shutdown,
-      the diagnosis and the hardwired trip lines, with the canon crew; web_check compares it with the study. Open: sound, the hub deck walked in 3D.
-- [ ] **FX-E10 Burn Stack campaigns, remainder.** Built: `lab/studies/burn-campaign` (linked burns: ordinary thrust with upright
-      inspection, a 10 G emergency extended at the track update, a 3 G surge with a hand repair and a trim, a re-armed second
-      emergency; fresh and on day 10 of the First Ignition candidate), shown on High-G flight ("When the first manoeuvre is not
-      enough"). First Ignition carries the strain of the working week (sleep, watch, maintenance, living) under the live load of the event, on the
-      visitor's body. Open: the linked campaign events flown interactively in the station, more failure kinds.
-- [ ] **FX-E9 Visual system.** One visual language for mechanisms, engineering systems, anatomy, measured evidence, uncertainty
-      and fiction (Art Style Bible, WEB_IDENTITY); desktop, mobile and low-power paths; assets loaded on demand.
-- [ ] **FX-V1 Experiential verification, remainder.** The six journey steps were reviewed by eye on a local build at phone and
-      workstation width (`references/evidence/fx_v1_journey.json`, SW); one stale claim was fixed. Open: a short recording of a
-      human review on a real phone and desktop, and The Burn's stage in the phone's first view. Recordings of a flown High-G flight
-      (desktop natural, phone Burn Stack, SW, 2026-12-05) are in the project files, not in Git.
-- [ ] **FX-V2 Godot controls timing, remainder.** The profile is now also saved synchronously (localStorage), so a change no longer
-      depends on Godot's IndexedDB copy. Why that copy stalled for minutes in runs 340 and 383 is not known; the check records the
-      IndexedDB line beside the stored one. Read it over the next runs and close this once the pattern is clear.
+**D — external dependencies**
+- [ ] **XD-1 Fiji Drive journey step.** Owned by the Fiji Drive study (FDA): when its accepted page lands through the normal workflow,
+      add it to `JOURNEY` between Fusion and Spacecraft. Do not duplicate FDA work.
 
-**M — model hardening (same mandate, section 10)**
-- [ ] **FX-M1 Evidence ledger, remainder.** Each anchor now carries what was read (`checked`: original, secondary, abstract,
-      search, recalled; `read`: document, page, figure), shown on Human limits and in the chart crosshair. Open: posture, onset,
-      equipment, sample size and endpoint per anchor, and conflicting evidence side by side.
-- [ ] **FX-M2 Sensitivity, remainder.** Bands and the audit exist (`lab/studies/human-sensitivity`, shown on Human limits).
-      Open: alternative formulations of the clocks, and the bands drawn on the envelope chart (FX-E8).
-- [ ] **FX-M3 Operational capability, remainder.** Built: `model.day_ledger` (working hours, thinking, arms, carried strain, energy)
-      and FX-M5 `lab/studies/sustained-burn`: a working day (sleep, watch, maintenance, meals) with four verdicts kept apart
-      (survives, conscious, does the work, sustainable: restorative sleep, no growth of morning strain, no hours in the harm range),
-      shown and playable on Human limits ("A working week under thrust"). Open: sleep quality and arousal, a measured injury boundary
-      instead of the strain proxy, nutrition beyond energy, Burnmod maintenance as an action, and the sustainable limits drawn on the
-      envelope chart (FX-E8).
-- [ ] **FX-M4 Rapid-onset baroreflex, remainder.** Refitted 2026-12-05 (lag 15 s, 50 mmHg): natural sitting up 4.9 G gradual against
-      3.9 G rapid, a 1 G gap, on search excerpts (PubMed 30126512, DTIC ADA275204; `lab/studies/human-sensitivity` NOTES). Open: read
-      the originals (both hosts refuse this session) and the individual spread of the two tolerances.
+**R — research carried forward (Track R unless named)**
+- [ ] **XR-1 Fortress-F structure.** Shell and joint FE with damage and post-buckling; fatigue of core, joints and deck cone above the
+      1.5 G sustained case (First Ignition days 14.9 to 19); margins beyond LC3 +0.02 / LC4 +0.01; reconcile the variant geometry with
+      the qualified study (deck cone, thickened aft core).
+- [ ] **XR-2 Fortress-F mission.** Arrival and departure near a station, abort and capture, surge reserve in the four-burn budget,
+      braking and return margins; propellant management and equipment protection beyond the qualification.
+- [ ] **XR-3 Fortress-S.** Beamed power at departure as a research direction (with the Fiji Drive study); register the requirement pair
+      only if the story needs Fortress-S.
+- [ ] **XR-4 Human model.** Originals still unread (DTIC Chambers, Bondurant, Clark; Pollock 2021, Whinnery and Forster 2013, Webb and
+      Gray 1959, NASA-STD-3001 Vol. 2, the rapid-onset baroreflex sources); onset and jerk, repeated exposure, individual spread,
+      off-axis loads; evidence per anchor (posture, onset, equipment, sample, endpoint); alternative clock formulations; sleep quality,
+      a measured injury boundary, Burnmod maintenance.
 
-**S+ — ship, continued (section 11)**: reference configurations versioned and compared (main, ISSA 8b30b71, PSA dd6b3dd, WSI
-2bc640a, Fortress keel); proof and ultimate factors above the operating 10 G; compression, tension and hybrid layouts beyond the
-first-order study; surge nozzle feasibility, propellant, heat and duration limits (FD-S1 is adopted but not shown feasible);
-short-duration thermal storage; propellant management; equipment protection; crew restraints; habitat architecture.
+**E — experience opportunities**
+- [ ] **XE-1 Device acceptance.** A human review on a real phone and desktop (recordings), The Burn's stage in the phone's first view.
+- [ ] **XE-2 First Ignition.** Sound (structure-borne only), the hub deck walked in 3D, the linked Burn Stack campaign flown
+      interactively, more failure kinds.
+- [ ] **XE-3 Envelope and pages.** Envelope chart: repeated exposure, injury, consciousness and survival lines, outcome-coded measured
+      points, duty-cycle limits, bands; one section per Burnmod (mechanism, failure, maintenance, cost); a 3D anatomical model; the
+      blood cloud contrast; a recorded voice; High-G flight with the WSI-1.1 hub interior, slosh, sensor error and more pilot actions;
+      one visual language across mechanisms, anatomy, evidence and fiction (Art Style Bible, WEB_IDENTITY).
+- [ ] **XE-4 Godot controls timing.** Read the IndexedDB line in the next runs and close once the pattern is clear (was FX-V2).
 
 ## A — WSI-1.1 production configuration: remaining problems
 
