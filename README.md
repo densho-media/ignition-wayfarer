@@ -100,3 +100,4 @@ The `.blend` files, renders, runs and Godot imports are generated and are not in
 - **IGNITION content** (lore, names, story, ship design, parameters and data, documentation,
   generated models and images): © Densho, all rights reserved. See [NOTICE](NOTICE).
 - "IGNITION", "Wayfarer", "G.U.", "G.U.C." and "Densho" are not licensed for reuse.
+
