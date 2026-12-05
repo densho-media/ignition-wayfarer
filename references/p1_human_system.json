@@ -6,7 +6,7 @@
   "test_a": {
    "height_macro": 0.607178,
    "bisection_stature_m": 1.8,
-   "generate_s": 5.74,
+   "generate_s": 6.93,
    "stature_m": 1.8,
    "contract": {
     "bones": 53,
@@ -215,7 +215,7 @@
   "test_b": {
    "height_macro": 0.554016,
    "bisection_stature_m": 1.6181,
-   "generate_s": 7.42,
+   "generate_s": 7.23,
    "stature_m": 1.6181,
    "contract": {
     "bones": 53,
@@ -427,7 +427,7 @@
   "instructor": {
    "height_macro": 0.545044,
    "bisection_stature_m": 1.78,
-   "generate_s": 4.45,
+   "generate_s": 4.12,
    "outfit": {
     "name": "instructor",
     "faces": {
@@ -671,7 +671,7 @@
       0.0,
       -0.0,
       1.0,
-      104.21271514892578
+      97.18616485595703
      ],
      [
       0.258819043636322,
@@ -697,12 +697,12 @@
    "stages": [
     "S004A"
    ],
-   "fingerprint": "0ed1d2a6328cf88e7194f31130e79c4cd93a3e2d7fa43ddc5f7451f9e18c02c1"
+   "fingerprint": "1e8e193ef89c7472a466273fa9049efd19deb0fd3e760ee6ca806c5ed42d9422"
   },
   "newcomer": {
    "height_macro": 0.538025,
    "bisection_stature_m": 1.6999,
-   "generate_s": 5.65,
+   "generate_s": 5.55,
    "outfit": {
     "name": "newcomer",
     "faces": {
@@ -948,7 +948,7 @@
       0.0,
       -1.0,
       0.0,
-      105.48271179199219
+      98.45616149902344
      ],
      [
       0.258819043636322,
@@ -975,7 +975,7 @@
     "S004A",
     "S004B"
    ],
-   "fingerprint": "d3c70103cab5474d0484f466cbd9eb1e86dff085381cc82ebf538befbcc2564f"
+   "fingerprint": "5c4b08ba45d192dd55df5a37f8186e36aa1432e78a0acb7c36660ebd041fbe9b"
   }
  }
 }

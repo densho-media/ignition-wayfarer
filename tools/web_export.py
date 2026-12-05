@@ -310,10 +310,12 @@ def _assemble(root, run_dir, work, site, built, revision, dirty, draco, with_pla
         (viewer / geometry_file).write_bytes(geometry)
         inspect['geometry']['file'] = geometry_file
         # Vertex Engine 1.3: the vacuum field lines for the optional field overlay, fetched only when someone switches it on
-        field_text = json.dumps(vertex_magnet.overlay(spec), separators=(',', ':'))
-        field_file = f'model/field-{hashlib.sha256(field_text.encode()).hexdigest()[:12]}.json'
-        (viewer / field_file).write_text(field_text)
-        inspect['magnet']['field_file'] = field_file
+        # (the Distributed Fiji Crown has no Vertex closure-coil field: its manifest carries magnet None and no overlay is written)
+        if inspect.get('magnet') is not None:
+            field_text = json.dumps(vertex_magnet.overlay(spec), separators=(',', ':'))
+            field_file = f'model/field-{hashlib.sha256(field_text.encode()).hexdigest()[:12]}.json'
+            (viewer / field_file).write_text(field_text)
+            inspect['magnet']['field_file'] = field_file
         engine_text = json.dumps(inspect, separators=(',', ':'))
         engine_file = f'model/engine-{hashlib.sha256(engine_text.encode()).hexdigest()[:12]}.json'
         (viewer / engine_file).write_text(engine_text)
