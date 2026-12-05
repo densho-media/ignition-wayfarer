@@ -185,7 +185,7 @@ current ship. Work below starts only as an authorized goal (Goal Driver issue) o
       First Ignition candidate.
 - [ ] **XP-2 Acceleration couch into production geometry** (issue #6): built on `claude/6-couch-production` (stowed COAST pose in every
       burn-couch block, baseline `fx_c1_couch`, full pipeline PASS); waits for the owner's authorization of its pull request and the
-      decision on the burn-time reach into the free strip (`work/6-couch-production/NOTES.md`). After it lands: rerender The Burn
+      decision on the burn-time reach into the free strip (the pull request lists it). After it lands: rerender The Burn
       panorama, show the 6 degree emergency trim in the station, PMDS materials for shell and gel.
 
 **A — author decisions**
