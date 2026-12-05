@@ -97,7 +97,8 @@ P = dict(
     L2_electric_W=10.5e6, L1_electric_W=100e6,
     # mission
     cruise_caps_g=(0.25, 0.5, 1.0, 1.36),
-    inner_ring_vessels=6, inner_ring_R_m=14.0,   # PROTOTYPE T-A growth: 6 more vessels (a 6.45 m) inside the 13-vessel ring before stretching
+    inner_ring_vessels=0, inner_ring_R_m=13.5,   # T-A kept as WSI-1.1 (9 outer a 6.45 m at R 27.75, 4 inner a 5.45 m at R 13.5) and stretched;
+                                                 # extra vessels would have to clear the WSI keepout gaps (not checked): option only
     casing_t_per_m=2.25,                   # PROTOTYPE casing, frames and utility runs per metre of added ship length (0.6 x WSI structure per m)
 )
 
@@ -338,14 +339,9 @@ def components(L, p=P):
     return comps
 
 
-def ray_cast(L, comps, n=80_000, seed=7, p=P, Te=None):
-    """Isotropic rays from points spread uniformly in the plasma column; first and following hits in order; each hit deposits by its
-    layer stack and passes the rest on. Returns, per group, the solid-angle share of first hits and the deposited share of each channel."""
-    Te = Te or p['Te_keV']; rng = np.random.default_rng(seed)
-    a = L['plasma_radius_m']; x0, x1 = L['plasma_x']
-    rr = a*np.sqrt(rng.random(n)); th = rng.random(n)*2*np.pi
-    O = np.stack([x0+(x1-x0)*rng.random(n), rr*np.cos(th), rr*np.sin(th)], 1)
-    u = rng.normal(size=(n, 3)); u /= np.linalg.norm(u, axis=1)[:, None]
+def _hits(O, u, comps):
+    """Distance along each ray to each component (inf = miss)."""
+    n = len(O)
     S = np.full((n, len(comps)), np.inf)
     for j, c in enumerate(comps):
         if c['kind'] == 'vane':
@@ -373,6 +369,33 @@ def ray_cast(L, comps, n=80_000, seed=7, p=P, Te=None):
             phi = math.radians(c['az']); cy, cz = c['rc']*math.cos(phi), c['rc']*math.sin(phi)
             Oc = O-np.array([0.0, cy, cz]); s = _cyl_s(Oc, u, c['r']); xx = O[:, 0]+s*u[:, 0]
             S[:, j] = np.where(np.isfinite(s)&(xx >= c['x'][0])&(xx <= c['x'][1]), s, np.inf)
+    return S
+
+
+def ray_sample(L, comps, n=600, seed=11, reach=90.0):
+    """A small, displayable ray sample for the review file: origin, direction, first hit (group) or open sky."""
+    rng = np.random.default_rng(seed)
+    a = L['plasma_radius_m']; x0, x1 = L['plasma_x']
+    rr = a*np.sqrt(rng.random(n)); th = rng.random(n)*2*np.pi
+    O = np.stack([x0+(x1-x0)*rng.random(n), rr*np.cos(th), rr*np.sin(th)], 1)
+    u = rng.normal(size=(n, 3)); u /= np.linalg.norm(u, axis=1)[:, None]
+    S = _hits(O, u, comps); j = np.argmin(S, axis=1); d = S[np.arange(n), j]
+    out = []
+    for k in range(n):
+        hit = bool(np.isfinite(d[k]))
+        out.append(dict(o=O[k].tolist(), u=u[k].tolist(), s=float(d[k]) if hit else reach, group=comps[j[k]]['group'] if hit else 'open sky'))
+    return out
+
+
+def ray_cast(L, comps, n=80_000, seed=7, p=P, Te=None):
+    """Isotropic rays from points spread uniformly in the plasma column; first and following hits in order; each hit deposits by its
+    layer stack and passes the rest on. Returns, per group, the solid-angle share of first hits and the deposited share of each channel."""
+    Te = Te or p['Te_keV']; rng = np.random.default_rng(seed)
+    a = L['plasma_radius_m']; x0, x1 = L['plasma_x']
+    rr = a*np.sqrt(rng.random(n)); th = rng.random(n)*2*np.pi
+    O = np.stack([x0+(x1-x0)*rng.random(n), rr*np.cos(th), rr*np.sin(th)], 1)
+    u = rng.normal(size=(n, 3)); u /= np.linalg.norm(u, axis=1)[:, None]
+    S = _hits(O, u, comps)
     order = np.argsort(S, axis=1)[:, :3]
     stk = [stack(c['layers'], Te) for c in comps]
     groups = sorted(set(c['group'] for c in comps))
@@ -884,15 +907,14 @@ def tanks(ship, base, wsi, rec, gr):
     n0 = len(wsi['tanks']['vessels']); L0 = gr['wsi_farm_length_m']
     alt_stretch = L0*(gr['growth']-1)
     low = wsi['thermal_ledger']['low']
-    return dict(evidence='WSI (T-A vessels, densities, fill) + DERIVED + PROTOTYPE arrangement', species=out, governing_growth=gr['growth'],
-                vessels=gr['vessels'], inner_ring=dict(n=gr['inner_ring_vessels'], R_m=gr['inner_ring_R_m'], a_m=6.45,
-                clearance_to_outer_m=(27.75-6.45)-(gr['inner_ring_R_m']+6.45), clearance_to_casing_m=gr['inner_ring_R_m']-6.45-6.5),
-                farm_length_m=gr['farm_length_m'], wsi_farm_length_m=L0, stretch_m=gr['stretch_m'], new_farm_x=gr['farm_x'],
-                alternative_stretch_only_m=alt_stretch, cryo_input_W=gr['cryo_input_W'],
+    return dict(evidence='WSI (T-A vessels, densities, fill) + DERIVED', species=out, governing_growth=gr['growth'],
+                vessels=gr['vessels'], farm_length_m=gr['farm_length_m'], wsi_farm_length_m=L0, stretch_m=gr['stretch_m'], new_farm_x=gr['farm_x'],
+                cryo_input_W=gr['cryo_input_W'],
                 low_one_loop_margin_before_W=low['one_loop_margin_W']-(gr['cryo_input_W']-wsi['thermal_ledger']['cryo_input_W']),
                 low_extension_m=gr['low_extension_m'],
-                note='T-A kept and extended: an inner ring of 6 vessels (same 6.45 m radius, R 14 m) first, then all 19 stretched forward. '
-                     'Stretch-only (13 vessels) is the alternative. Cryocooler input grows with vessel surface; LOW restores its one-loop margin '
+                note='T-A kept as WSI-1.1 (9 outer vessels a 6.45 m at R 27.75 m, 4 inner a 5.45 m at R 13.5 m, azimuths unchanged so the keepout '
+                     'gaps stay) and all 13 stretched forward by the propellant growth. More vessels in the gaps would shorten the farm but must '
+                     'clear the WSI keepouts (option, not checked). Cryocooler input grows with vessel surface; LOW restores its one-loop margin '
                      '(+10 %) by growing on its 3 x 30.5 m blades (as WSI-D8, ~800 W/m2 planform at 320 K, PROTOTYPE).')
 
 
@@ -1027,7 +1049,7 @@ def run(quick=False):
     OUT.mkdir(exist_ok=True)
     (OUT/'fda2.json').write_text(json.dumps(out, indent=1, default=float)+'\n')
     (OUT/'layout.json').write_text(json.dumps(dict(layout=L, components=components(L), drive_masses=ref['drive'], cage=ref['cage'],
-                                                   hot=ref['hot'], tanks=tk, ship=ship, mass_properties=mprops, wsi_radiators=wsi['radiators']['layout']), indent=1, default=float)+'\n')
+                                                   hot=ref['hot'], tanks=tk, ship=ship, mass_properties=mprops, rays=ray_sample(L, components(L)), growth=ref['growth'], radiation_groups=ref['radiation']['raycast']['groups'], wsi_radiators=wsi['radiators']['layout']), indent=1, default=float)+'\n')
     return out
 
 

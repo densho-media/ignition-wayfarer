@@ -178,12 +178,10 @@ def cp3():
     o.append('| Species | Loaded | WSI-1.1 | Volume | Growth |\n| --- | --- | --- | --- | --- |')
     for k, v in tk['species'].items():
         o.append(f"| {k} | {f0(v['loaded_t'])} t | {f0(v['wsi_loaded_t'])} t | {f0(v['volume_m3'])} m3 | x {v['growth']:.2f} |")
-    ir = tk['inner_ring']
-    o.append(f"\nT-A keeps its 13 vessels and gains an inner ring of {ir['n']} (R {ir['R_m']:.0f} m, a {ir['a_m']} m; clearances {ir['clearance_to_outer_m']:.2f} m "
-             f"to the outer ring and {ir['clearance_to_casing_m']:.2f} m to the casing); all {tk['vessels']} then stretch to {tk['farm_length_m']:.0f} m "
-             f"(WSI {tk['wsi_farm_length_m']:.0f} m; stretch-only alternative +{tk['alternative_stretch_only_m']:.0f} m). Cryocooler input "
-             f"{tk['cryo_input_W']/1e6:.2f} MW; LOW grows {tk['low_extension_m']:.1f} m to restore its one-loop margin. The habitat is unchanged and "
-             "moves forward with everything forward of HOT.\n")
+    o.append(f"\nT-A keeps the WSI-1.1 arrangement (9 outer vessels a 6.45 m at R 27.75 m, 4 inner a 5.45 m at R 13.5 m, keepout gaps unchanged) and "
+             f"all {tk['vessels']} stretch from {tk['wsi_farm_length_m']:.0f} m to {tk['farm_length_m']:.0f} m. Adding vessels in the gaps would shorten "
+             f"the farm but has to clear the WSI keepouts first (option for Phase III). Cryocooler input {tk['cryo_input_W']/1e6:.2f} MW; LOW grows "
+             f"{tk['low_extension_m']:.1f} m to restore its one-loop margin. The habitat is unchanged and moves forward with everything forward of HOT.\n")
     o.append('### Mass properties and attitude\n')
     o.append('| Item | Mass | x |\n| --- | --- | --- |')
     for it in mp['items']:

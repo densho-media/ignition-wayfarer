@@ -87,8 +87,8 @@
    1.0,
    1.36
   ],
-  "inner_ring_vessels": 6,
-  "inner_ring_R_m": 14.0,
+  "inner_ring_vessels": 0,
+  "inner_ring_R_m": 13.5,
   "casing_t_per_m": 2.25
  },
  "reconciliation": {
@@ -201,28 +201,28 @@
    "working_J_kg": 3000000.0,
    "T_lattice_K": 1000.0,
    "a0_g": 0.136,
-   "departure_t": 25109.064679225503,
-   "drive_t": 2713.6912932330374,
-   "hot_t": 562.8816919418106,
-   "thrust_MN": 32.97956209063689
+   "departure_t": 25733.53830097605,
+   "drive_t": 2757.966151847654,
+   "hot_t": 573.0672838012828,
+   "thrust_MN": 33.75415577666745
   },
   {
    "working_J_kg": 3000000.0,
    "T_lattice_K": 1000.0,
    "a0_g": 0.25,
-   "departure_t": 38343.320327652254,
-   "drive_t": 5267.062762323919,
-   "hot_t": 1329.273045324521,
-   "thrust_MN": 91.2620764058556
+   "departure_t": 39496.40388438524,
+   "drive_t": 5363.145652715468,
+   "hot_t": 1365.8796232836378,
+   "thrust_MN": 94.04593271440659
   },
   {
    "working_J_kg": 3000000.0,
    "T_lattice_K": 1000.0,
    "a0_g": 0.35,
-   "departure_t": 57965.85642441199,
-   "drive_t": 8839.940422100402,
-   "hot_t": 2650.005971312473,
-   "thrust_MN": 191.70114754844764
+   "departure_t": 60335.586213419614,
+   "drive_t": 9093.191028772744,
+   "hot_t": 2751.9176228690876,
+   "thrust_MN": 199.45132278792468
   },
   {
    "working_J_kg": 3000000.0,
@@ -237,28 +237,28 @@
    "working_J_kg": 3000000.0,
    "T_lattice_K": 1100.0,
    "a0_g": 0.136,
-   "departure_t": 23307.0614061466,
-   "drive_t": 2274.5965468666363,
-   "hot_t": 533.6262275679877,
-   "thrust_MN": 30.754743121007632
+   "departure_t": 23819.177264376267,
+   "drive_t": 2307.6573482561867,
+   "hot_t": 542.4554344589017,
+   "thrust_MN": 31.4261864700752
   },
   {
    "working_J_kg": 3000000.0,
    "T_lattice_K": 1100.0,
    "a0_g": 0.25,
-   "departure_t": 33549.13385626696,
-   "drive_t": 4194.260823598664,
-   "hot_t": 1186.8813344230084,
-   "thrust_MN": 80.43347442286627
+   "departure_t": 34457.2723784978,
+   "drive_t": 4255.4909125199065,
+   "hot_t": 1215.7338714676482,
+   "thrust_MN": 82.62765158302385
   },
   {
    "working_J_kg": 3000000.0,
    "T_lattice_K": 1100.0,
    "a0_g": 0.35,
-   "departure_t": 47307.06126210251,
-   "drive_t": 6600.533226846768,
-   "hot_t": 2205.0237767402728,
-   "thrust_MN": 157.86115051468576
+   "departure_t": 49089.5117708094,
+   "drive_t": 6777.367581554192,
+   "hot_t": 2280.019577086129,
+   "thrust_MN": 163.56442963956906
   },
   {
    "working_J_kg": 3000000.0,
@@ -273,145 +273,145 @@
    "working_J_kg": 6000000.0,
    "T_lattice_K": 1000.0,
    "a0_g": 0.136,
-   "departure_t": 21002.72145837901,
-   "drive_t": 1704.0687761907886,
-   "hot_t": 493.8087861779793,
-   "thrust_MN": 27.72670713447728
+   "departure_t": 21284.250605868074,
+   "drive_t": 1718.2225828381777,
+   "hot_t": 498.3071506939167,
+   "thrust_MN": 28.068798669223852
   },
   {
    "working_J_kg": 6000000.0,
    "T_lattice_K": 1000.0,
    "a0_g": 0.25,
-   "departure_t": 27333.13404590724,
-   "drive_t": 2817.94506010043,
-   "hot_t": 991.7509923128961,
-   "thrust_MN": 65.59420606842934
+   "departure_t": 28053.004298546613,
+   "drive_t": 2866.345045636765,
+   "hot_t": 1012.7389472928321,
+   "thrust_MN": 67.19029764901173
   },
   {
    "working_J_kg": 6000000.0,
    "T_lattice_K": 1000.0,
    "a0_g": 0.35,
-   "departure_t": 35026.03888427825,
-   "drive_t": 4060.9132691173813,
-   "hot_t": 1659.4409556963872,
-   "thrust_MN": 116.37067905088676
+   "departure_t": 36180.413096364704,
+   "drive_t": 4157.1226660948405,
+   "hot_t": 1709.2654222664726,
+   "thrust_MN": 120.15972908818415
   },
   {
    "working_J_kg": 6000000.0,
    "T_lattice_K": 1000.0,
    "a0_g": 0.5,
-   "departure_t": 53401.70789036274,
-   "drive_t": 6792.529742458705,
-   "hot_t": 3427.5287412376388,
-   "thrust_MN": 250.83018360627327
+   "departure_t": 55916.478473069714,
+   "drive_t": 7010.521026270287,
+   "hot_t": 3584.7149144226273,
+   "thrust_MN": 262.7838745611263
   },
   {
    "working_J_kg": 6000000.0,
    "T_lattice_K": 1100.0,
    "a0_g": 0.136,
-   "departure_t": 19970.99276749323,
-   "drive_t": 1447.450033158753,
-   "hot_t": 477.062900691543,
-   "thrust_MN": 26.453216369900677
+   "departure_t": 20168.40628514316,
+   "drive_t": 1456.102782131639,
+   "hot_t": 480.2572874602732,
+   "thrust_MN": 26.696143031005498
   },
   {
    "working_J_kg": 6000000.0,
    "T_lattice_K": 1100.0,
    "a0_g": 0.25,
-   "departure_t": 25118.27245268737,
-   "drive_t": 2321.9537229843563,
-   "hot_t": 925.9146196834026,
-   "thrust_MN": 60.587482919343394
+   "departure_t": 25757.655371018584,
+   "drive_t": 2360.3687168914703,
+   "hot_t": 944.9873634691596,
+   "thrust_MN": 62.03792655733259
   },
   {
    "working_J_kg": 6000000.0,
    "T_lattice_K": 1100.0,
    "a0_g": 0.35,
-   "departure_t": 31159.251682169146,
-   "drive_t": 3242.6688580178206,
-   "hot_t": 1501.034247043304,
-   "thrust_MN": 104.32416883916514
+   "departure_t": 32122.266922512703,
+   "drive_t": 3313.5810570107633,
+   "hot_t": 1543.103299966269,
+   "thrust_MN": 107.52343533452444
   },
   {
    "working_J_kg": 6000000.0,
    "T_lattice_K": 1100.0,
    "a0_g": 0.5,
-   "departure_t": 44700.99896975307,
-   "drive_t": 5163.555010408998,
-   "hot_t": 2914.5806814306134,
-   "thrust_MN": 211.8215198123621
+   "departure_t": 46292.16527987987,
+   "drive_t": 5276.063901942594,
+   "hot_t": 3013.958100960398,
+   "thrust_MN": 219.37897182534414
   },
   {
    "working_J_kg": 9000000.0,
    "T_lattice_K": 1000.0,
    "a0_g": 0.136,
-   "departure_t": 19902.840317665105,
-   "drive_t": 1432.3088274978068,
-   "hot_t": 474.2899268907075,
-   "thrust_MN": 26.242337313750614
+   "departure_t": 19987.792297860833,
+   "drive_t": 1414.0268257166497,
+   "hot_t": 477.1968254843596,
+   "thrust_MN": 26.46340107986648
   },
   {
    "working_J_kg": 9000000.0,
    "T_lattice_K": 1000.0,
    "a0_g": 0.25,
-   "departure_t": 24706.456232586064,
-   "drive_t": 2235.297624766939,
-   "hot_t": 909.8067196088903,
-   "thrust_MN": 59.362509656613916
+   "departure_t": 25324.785557314113,
+   "drive_t": 2271.612132486196,
+   "hot_t": 927.9603813915138,
+   "thrust_MN": 60.743058964809286
   },
   {
    "working_J_kg": 9000000.0,
    "T_lattice_K": 1000.0,
    "a0_g": 0.35,
-   "departure_t": 30206.481385034076,
-   "drive_t": 3051.341543898495,
-   "hot_t": 1454.3484277881198,
-   "thrust_MN": 100.7738065901025
+   "departure_t": 31059.89484807796,
+   "drive_t": 3107.9579239229583,
+   "hot_t": 1488.8461106950724,
+   "thrust_MN": 103.39728568990165
   },
   {
    "working_J_kg": 9000000.0,
    "T_lattice_K": 1000.0,
    "a0_g": 0.5,
-   "departure_t": 41894.89759017873,
-   "drive_t": 4654.4714893502605,
-   "hot_t": 2727.005358348303,
-   "thrust_MN": 197.55679539386097
+   "departure_t": 43554.83282370232,
+   "drive_t": 4800.645108256775,
+   "hot_t": 2824.0116720151464,
+   "thrust_MN": 204.93392959559702
   },
   {
    "working_J_kg": 9000000.0,
    "T_lattice_K": 1100.0,
    "a0_g": 0.136,
-   "departure_t": 18951.112175197562,
-   "drive_t": 1194.4812606523153,
-   "hot_t": 459.8619653852019,
-   "thrust_MN": 25.145119985720374
+   "departure_t": 19066.004653268217,
+   "drive_t": 1198.547656508623,
+   "hot_t": 461.640353594568,
+   "thrust_MN": 25.2803628167008
   },
   {
    "working_J_kg": 9000000.0,
    "T_lattice_K": 1100.0,
    "a0_g": 0.25,
-   "departure_t": 23030.772323958226,
-   "drive_t": 1845.2786585040276,
-   "hot_t": 861.182951796736,
-   "thrust_MN": 55.66477033444729
+   "departure_t": 23526.004685416294,
+   "drive_t": 1872.4959028777841,
+   "hot_t": 876.5799755118727,
+   "thrust_MN": 56.83568288601555
   },
   {
    "working_J_kg": 9000000.0,
    "T_lattice_K": 1100.0,
    "a0_g": 0.35,
-   "departure_t": 27557.124227509412,
-   "drive_t": 2489.9558459120344,
-   "hot_t": 1346.2072921421027,
-   "thrust_MN": 92.54989166917616
+   "departure_t": 28242.57843013355,
+   "drive_t": 2515.685932866907,
+   "hot_t": 1378.0299688775858,
+   "thrust_MN": 94.96994195314404
   },
   {
    "working_J_kg": 9000000.0,
    "T_lattice_K": 1100.0,
    "a0_g": 0.5,
-   "departure_t": 36894.27098124168,
-   "drive_t": 3693.551106874026,
-   "hot_t": 2434.4458802494855,
-   "thrust_MN": 175.3082380542109
+   "departure_t": 38049.687789339114,
+   "drive_t": 3755.7777112459053,
+   "hot_t": 2507.9259091536715,
+   "thrust_MN": 180.8962458228115
   }
  ],
  "fiji_states": [
@@ -420,10 +420,10 @@
    "B_T": 131.70096021947873,
    "dlnB_dT_per_K": 0.0025372357050024164,
    "power_sensitivity_per_K": 0.010148942820009665,
-   "plasma_volume_m3": 1253.9672738678705,
-   "plasma_length_m": 28.38401281586348,
-   "field_energy_J": 11159493163336.145,
-   "cage_floor_t": 1859.9155272226908,
+   "plasma_volume_m3": 1316.3976038589187,
+   "plasma_length_m": 29.797146414716245,
+   "field_energy_J": 11606550901625.816,
+   "cage_floor_t": 1934.4251502709694,
    "band_for_1pct_power_K": 0.9853243019838471,
    "margin_to_quench_K": 400.0,
    "margin_to_saturation_K": 100.0
@@ -433,10 +433,10 @@
    "B_T": 150.0,
    "dlnB_dT_per_K": 7.160387838212046e-08,
    "power_sensitivity_per_K": 2.864155135284818e-07,
-   "plasma_volume_m3": 745.2070101874009,
-   "plasma_length_m": 22.457444600815574,
-   "field_energy_J": 9552468806423.125,
-   "cage_floor_t": 1592.0781344038542,
+   "plasma_volume_m3": 782.3080737694988,
+   "plasma_length_m": 22.86651918477775,
+   "field_energy_J": 9926583791016.502,
+   "cage_floor_t": 1654.4306318360836,
    "band_for_1pct_power_K": 34914.309901742025,
    "margin_to_quench_K": 300.0,
    "margin_to_saturation_K": 0.0
@@ -448,200 +448,200 @@
   "history": [
    {
     "iteration": 0,
-    "departure_t": 45820.721610733715,
-    "step_pct": 14.551804026834288,
+    "departure_t": 46441.06350608313,
+    "step_pct": 16.102658765207817,
     "thrust_MN": 196.133,
     "fusion_TW": 2353.7396772291495,
     "drive_t": 5724.1616462228985,
     "hot_t": 2708.2830281320817,
-    "structure_t": 2046.3098401812033,
-    "end_t": 16869.195922479787,
-    "usable_t": 28951.525688253936
+    "structure_t": 2211.540231618249,
+    "end_t": 17097.578815714714,
+    "usable_t": 29343.484690368412
    },
    {
     "iteration": 1,
-    "departure_t": 49177.547219391956,
-    "step_pct": 9.410808568478984,
-    "thrust_MN": 220.39275632315827,
-    "fusion_TW": 2644.8745245915434,
-    "drive_t": 6202.821912185589,
-    "hot_t": 3027.2889546898036,
-    "structure_t": 2142.7467438124545,
-    "end_t": 18105.03304768098,
-    "usable_t": 31072.51417171098
+    "departure_t": 50269.31188894157,
+    "step_pct": 10.542975331759937,
+    "thrust_MN": 222.9782335585703,
+    "fusion_TW": 2675.9021454078365,
+    "drive_t": 6257.443204148875,
+    "hot_t": 3061.286928539573,
+    "structure_t": 2344.9230941897445,
+    "end_t": 18506.9732935884,
+    "usable_t": 31762.338595353172
    },
    {
     "iteration": 2,
-    "departure_t": 51586.22520734055,
-    "step_pct": 6.269007855430568,
-    "thrust_MN": 238.02238566007006,
-    "fusion_TW": 2856.4429912194555,
-    "drive_t": 6547.570656373999,
-    "hot_t": 3259.1114085749705,
-    "structure_t": 2207.7359655302453,
-    "end_t": 18991.803475219396,
-    "usable_t": 32594.42173212115
+    "departure_t": 53132.39720829848,
+    "step_pct": 7.229537054632405,
+    "thrust_MN": 242.9604926939533,
+    "fusion_TW": 2915.7038930363624,
+    "drive_t": 6656.2189596686985,
+    "hot_t": 3324.0455072032155,
+    "structure_t": 2445.9822775189737,
+    "end_t": 19561.036728147952,
+    "usable_t": 33571.36048015052
    },
    {
     "iteration": 3,
-    "departure_t": 53402.98847298546,
-    "step_pct": 4.446019148496951,
-    "thrust_MN": 250.70578140657614,
-    "fusion_TW": 3008.6530313990825,
-    "drive_t": 6790.343657153409,
-    "hot_t": 3425.89290291958,
-    "structure_t": 2282.083182964065,
-    "end_t": 19660.65665770068,
-    "usable_t": 33742.33181528478
+    "departure_t": 55204.216899040664,
+    "step_pct": 4.960839772902081,
+    "thrust_MN": 257.8906737142661,
+    "fusion_TW": 3094.8770023842226,
+    "drive_t": 6911.341321702215,
+    "hot_t": 3520.371313885488,
+    "structure_t": 2546.3710571935458,
+    "end_t": 20323.79058820489,
+    "usable_t": 34880.42631083577
    },
    {
     "iteration": 4,
-    "departure_t": 54711.67194687494,
-    "step_pct": 3.108946442305972,
-    "thrust_MN": 260.18024439714264,
-    "fusion_TW": 3122.353527803744,
-    "drive_t": 6957.764231291564,
-    "hot_t": 3550.4782369469185,
-    "structure_t": 2338.6500284349463,
-    "end_t": 20142.45696868447,
-    "usable_t": 34569.21497819047
+    "departure_t": 56845.81826169306,
+    "step_pct": 3.7089388847076687,
+    "thrust_MN": 268.7651853596552,
+    "fusion_TW": 3225.3791082523976,
+    "drive_t": 7131.58547473809,
+    "hot_t": 3663.3667181710844,
+    "structure_t": 2620.378182335564,
+    "end_t": 20928.156779738332,
+    "usable_t": 35917.66148195473
    },
    {
     "iteration": 5,
-    "departure_t": 55729.2242188164,
-    "step_pct": 2.3226305682661144,
-    "thrust_MN": 267.0557791811454,
-    "fusion_TW": 3204.864981884783,
-    "drive_t": 7097.005027232772,
-    "hot_t": 3640.888722325822,
-    "structure_t": 2380.0276127468087,
-    "end_t": 20517.075438960237,
-    "usable_t": 35212.14877985616
+    "departure_t": 58025.18474366978,
+    "step_pct": 2.6252030752639657,
+    "thrust_MN": 277.23827135776196,
+    "fusion_TW": 3327.0623471888266,
+    "drive_t": 7275.553107939301,
+    "hot_t": 3774.7843521169398,
+    "structure_t": 2679.1216028132217,
+    "end_t": 21362.348201206703,
+    "usable_t": 36662.836542463076
    },
    {
     "iteration": 6,
-    "departure_t": 56411.768810391775,
-    "step_pct": 1.5705856220581742,
-    "thrust_MN": 272.32809046849053,
-    "fusion_TW": 3268.1365795645584,
-    "drive_t": 7177.328345007283,
-    "hot_t": 3710.2174709297287,
-    "structure_t": 2412.173859338557,
-    "end_t": 20768.358658350146,
-    "usable_t": 35643.41015204163
+    "departure_t": 58955.831411148545,
+    "step_pct": 1.99522999740539,
+    "thrust_MN": 283.4246288394307,
+    "fusion_TW": 3401.303168785024,
+    "drive_t": 7399.1458705303485,
+    "hot_t": 3856.13243633381,
+    "structure_t": 2722.0619878065,
+    "end_t": 21704.971809400264,
+    "usable_t": 37250.859601748285
    },
    {
     "iteration": 7,
-    "departure_t": 56947.19563031741,
-    "step_pct": 1.1838310647352512,
-    "thrust_MN": 275.96366442715566,
-    "fusion_TW": 3311.7661303082436,
-    "drive_t": 7250.06652820636,
-    "hot_t": 3758.023789501279,
-    "structure_t": 2434.24230005245,
-    "end_t": 20965.479515682084,
-    "usable_t": 35981.716114635325
+    "departure_t": 59579.451437954216,
+    "step_pct": 1.355181373520918,
+    "thrust_MN": 288.231356071874,
+    "fusion_TW": 3458.987416742378,
+    "drive_t": 7468.242627252619,
+    "hot_t": 3919.338944019629,
+    "structure_t": 2755.8622574488427,
+    "end_t": 21934.56156799766,
+    "usable_t": 37644.88986995656
    },
    {
     "iteration": 8,
-    "departure_t": 57356.89051391919,
-    "step_pct": 0.8964998294865923,
-    "thrust_MN": 278.74056647599554,
-    "fusion_TW": 3345.090989113918,
-    "drive_t": 7305.582650853726,
-    "hot_t": 3794.5389217742513,
-    "structure_t": 2451.3348146127278,
-    "end_t": 21116.311344971673,
-    "usable_t": 36240.579168947515
+    "departure_t": 60076.45818032178,
+    "step_pct": 1.0368302615234481,
+    "thrust_MN": 291.55150507448695,
+    "fusion_TW": 3498.8316369488857,
+    "drive_t": 7533.817775773135,
+    "hot_t": 3962.997552736865,
+    "structure_t": 2779.008110880441,
+    "end_t": 22117.537824526713,
+    "usable_t": 37958.92035579507
    },
    {
     "iteration": 9,
-    "departure_t": 57670.33813135454,
-    "step_pct": 0.6806737408820078,
-    "thrust_MN": 280.8646388736877,
-    "fusion_TW": 3370.5814138754586,
-    "drive_t": 7348.023053167047,
-    "hot_t": 3822.4696097117326,
-    "structure_t": 2464.451673365729,
-    "end_t": 21231.709118818882,
-    "usable_t": 36438.62901253566
+    "departure_t": 60462.05823105861,
+    "step_pct": 0.7970042197733346,
+    "thrust_MN": 294.1209651721454,
+    "fusion_TW": 3529.6670403787816,
+    "drive_t": 7584.534248658618,
+    "hot_t": 3996.7849077410933,
+    "structure_t": 2797.210303330538,
+    "end_t": 22259.498984782073,
+    "usable_t": 38202.559246276534
    },
    {
     "iteration": 10,
-    "departure_t": 57910.176998967734,
-    "step_pct": 0.51781497777695,
-    "thrust_MN": 282.48964494128853,
-    "fusion_TW": 3390.0826770848635,
-    "drive_t": 7380.477765885048,
-    "hot_t": 3843.837778433282,
-    "structure_t": 2474.5107742243813,
-    "end_t": 21320.007353883015,
-    "usable_t": 36590.16964508472
+    "departure_t": 60761.15318886812,
+    "step_pct": 0.6140156631160089,
+    "thrust_MN": 296.1134982002564,
+    "fusion_TW": 3553.578896346183,
+    "drive_t": 7623.84429875284,
+    "hot_t": 4022.9859064800066,
+    "structure_t": 2811.3643187566427,
+    "end_t": 22369.61273387529,
+    "usable_t": 38391.54045499283
    },
    {
     "iteration": 11,
-    "departure_t": 58093.70998009237,
-    "step_pct": 0.3945039520684604,
-    "thrust_MN": 283.73300257963723,
-    "fusion_TW": 3405.003879566686,
-    "drive_t": 7405.302064984603,
-    "hot_t": 3860.1874255682546,
-    "structure_t": 2482.221526154163,
-    "end_t": 21387.576211552485,
-    "usable_t": 36706.13376853988
+    "departure_t": 60993.177872162836,
+    "step_pct": 0.47383755816283113,
+    "thrust_MN": 297.65895397087417,
+    "fusion_TW": 3572.125497717221,
+    "drive_t": 7654.322870207657,
+    "hot_t": 4043.3080211580204,
+    "structure_t": 2822.3642776088636,
+    "end_t": 22455.034126288127,
+    "usable_t": 38538.1437458747
    }
   ],
   "ship": {
-   "departure_t": 58135.9605067994,
-   "end_t": 21403.131017059564,
-   "dry_t": 20667.434123915576,
-   "propellant_usable_t": 36732.82948973984,
-   "propellant_loaded_t": 37468.52638288382,
-   "tankage_t": 5182.702908564482,
-   "drive_t": 7398.13597444181,
-   "hot_t": 3872.6984379870987,
-   "structure_t": 2488.130190596497,
+   "departure_t": 61173.190465449006,
+   "end_t": 22521.306930336388,
+   "dry_t": 21747.174607127025,
+   "propellant_usable_t": 38651.88353511262,
+   "propellant_loaded_t": 39426.01585832198,
+   "tankage_t": 5453.465796172256,
+   "drive_t": 7677.9593345635685,
+   "hot_t": 4059.0725020982877,
+   "structure_t": 2830.910361967229,
    "fixed_other_t": 1725.7666123256877,
-   "thrust_MN": 284.6844398018615,
-   "jet_TW": 2733.137458566972,
-   "fusion_TW": 3416.421823208715,
-   "absorbed_GW": 136.6568729283486,
-   "end_accel_g": 1.3563311770465407,
+   "thrust_MN": 298.8578109021505,
+   "jet_TW": 2869.2101272921454,
+   "fusion_TW": 3586.5126591151816,
+   "absorbed_GW": 143.46050636460726,
+   "end_accel_g": 1.3531637222239252,
    "wsi_thrust_path_t": 36.21325725372935,
-   "thrust_path_t": 402.54792825692374
+   "thrust_path_t": 439.4481333848885
   },
   "growth": {
-   "growth": 3.554437869197491,
-   "vessels": 19,
-   "inner_ring_vessels": 6,
-   "inner_ring_R_m": 14.0,
-   "farm_length_m": 231.2514030451704,
+   "growth": 3.740134382824761,
+   "vessels": 13,
+   "inner_ring_vessels": 0,
+   "inner_ring_R_m": 13.5,
+   "farm_length_m": 355.6402479909674,
    "wsi_farm_length_m": 95.0875587850851,
-   "stretch_m": 136.1638442600853,
-   "cryo_input_W": 3458215.584282786,
-   "low_extension_m": 32.790360442993865,
-   "hot_growth_m": 34.47576273725929,
-   "forward_shift_m": 67.26612318025315,
+   "stretch_m": 260.5526892058823,
+   "cryo_input_W": 3623394.691776243,
+   "low_extension_m": 35.27256014576439,
+   "hot_growth_m": 44.54242640474038,
+   "forward_shift_m": 79.81498655050477,
    "farm_x": [
-    176.51612318025315,
-    407.7675262254236
+    189.06498655050478,
+    544.7052345414722
    ],
-   "added_casing_m": 203.42996744033846,
-   "added_casing_t": 457.71742674076154
+   "added_casing_m": 340.3676757563871,
+   "added_casing_t": 765.827270451871
   },
   "layout": {
    "evidence": "PROTOTYPE Track F representation (FT-12/13/14 geometry); canon topology LOCKED",
    "T_lattice_K": 1000.0,
    "B_T": 131.70096021947873,
-   "plasma_volume_m3": 1253.9672738678705,
+   "plasma_volume_m3": 1316.3976038589187,
    "plasma_radius_m": 3.75,
-   "plasma_length_m": 28.38401281586348,
+   "plasma_length_m": 29.797146414716245,
    "plasma_x": [
-    -178.56763194605514,
+    -179.9807655449079,
     -150.18361913019166
    ],
-   "field_volume_m3": 1616.9866986232425,
-   "field_extent_actual": 1.2894967295562956,
+   "field_volume_m3": 1681.7644090219542,
+   "field_extent_actual": 1.277550493932829,
    "radii": {
     "tip": 4.2,
     "lattice": [
@@ -684,22 +684,22 @@
      345.0
     ],
     "x": [
-     -179.06763194605514,
+     -180.4807655449079,
      -149.68361913019166
     ]
    },
    "bands": {
     "x": [
-     -151.60281977098484,
-     -154.44122105257117,
-     -157.27962233415752,
-     -160.11802361574388,
-     -162.95642489733024,
-     -165.79482617891657,
-     -168.63322746050292,
-     -171.47162874208928,
-     -174.3100300236756,
-     -177.14843130526197
+     -151.67347645092747,
+     -154.65319109239908,
+     -157.63290573387073,
+     -160.61262037534235,
+     -163.59233501681396,
+     -166.5720496582856,
+     -169.55176429975722,
+     -172.53147894122884,
+     -175.51119358270046,
+     -178.4909082241721
     ],
     "width": 0.3
    },
@@ -728,8 +728,8 @@
    },
    "manifold": {
     "x": [
-     -185.56763194605514,
-     -178.56763194605514
+     -186.9807655449079,
+     -179.9807655449079
     ],
     "r": [
      1.6,
@@ -745,8 +745,8 @@
     ],
     "splay_deg": 13.0,
     "x": [
-     -201.1575529826189,
-     -185.56763194605514
+     -202.57068658147168,
+     -186.9807655449079
     ],
     "r_end": 5.19921686950184,
     "coil_r": 1.9,
@@ -760,8 +760,8 @@
      315.0
     ],
     "x": [
-     -211.1575529826189,
-     -201.1575529826189
+     -212.57068658147168,
+     -202.57068658147168
     ],
     "r_axis": 5.19921686950184,
     "coil_r": 2.6,
@@ -777,11 +777,11 @@
     ],
     "r": 7.099999999999999,
     "x": [
-     -201.1575529826189,
+     -202.57068658147168,
      -135.25
     ]
    },
-   "drive_length_m": 75.90755298261891
+   "drive_length_m": 77.32068658147168
   },
   "radiation": {
    "evidence": "THEORY (straight-line transport) + LITERATURE (XCOM, recalled) + PROTOTYPE geometry; ESTIMATE deposition",
@@ -810,253 +810,253 @@
     "Te_keV": 80.0,
     "groups": {
      "Fiji lattice bodies": {
-      "first_hit_share": 0.1547,
-      "brems_dep_share": 0.1340616142294751,
-      "neutron_dep_share": 0.04619301438060494,
-      "synch_dep_share": 0.00309400000000066,
+      "first_hit_share": 0.1556125,
+      "brems_dep_share": 0.1348523784525734,
+      "neutron_dep_share": 0.04646565632720546,
+      "synch_dep_share": 0.0031122500000006696,
       "tier": [
        "LATTICE"
       ]
      },
      "field-cage hoop bands": {
-      "first_hit_share": 0.049025,
-      "brems_dep_share": 0.042482640880276666,
-      "neutron_dep_share": 0.012735914151365242,
-      "synch_dep_share": 0.0009805000000000191,
+      "first_hit_share": 0.0468875,
+      "brems_dep_share": 0.04063038948520836,
+      "neutron_dep_share": 0.012185655924149233,
+      "synch_dep_share": 0.0009377500000000276,
       "tier": [
        "HOT"
       ]
      },
      "forward end plug": {
-      "first_hit_share": 0.05555,
-      "brems_dep_share": 0.04819722101811683,
-      "neutron_dep_share": 0.027371271475311057,
-      "synch_dep_share": 0.0011109999999999933,
+      "first_hit_share": 0.0533375,
+      "brems_dep_share": 0.04627757291312062,
+      "neutron_dep_share": 0.026279221498371,
+      "synch_dep_share": 0.001066750000000002,
       "tier": [
        "HOT"
       ]
      },
      "forward shadow shield": {
-      "first_hit_share": 0.0934875,
-      "brems_dep_share": 0.08111723614064048,
-      "neutron_dep_share": 0.05006946153259243,
-      "synch_dep_share": 0.001869750000000034,
+      "first_hit_share": 0.09205,
+      "brems_dep_share": 0.07986993349809426,
+      "neutron_dep_share": 0.04927924079195584,
+      "synch_dep_share": 0.0018410000000000193,
       "tier": [
        "HOT"
       ]
      },
      "lattice tip blankets": {
-      "first_hit_share": 0.24815,
-      "brems_dep_share": 0.21530401255430903,
-      "neutron_dep_share": 0.12173930950546903,
-      "synch_dep_share": 0.0049629999999991105,
+      "first_hit_share": 0.2493625,
+      "brems_dep_share": 0.2163560218512153,
+      "neutron_dep_share": 0.1223335038288524,
+      "synch_dep_share": 0.004987249999999089,
       "tier": [
        "HOT"
       ]
      },
      "magnetic manifold": {
-      "first_hit_share": 0.0225,
-      "brems_dep_share": 0.019522136876498498,
-      "neutron_dep_share": 0.006748505680961885,
-      "synch_dep_share": 0.00045000000000000037,
+      "first_hit_share": 0.0221,
+      "brems_dep_share": 0.019175076463732205,
+      "neutron_dep_share": 0.006625709280615536,
+      "synch_dep_share": 0.0004419999999999991,
       "tier": [
        "HOT"
       ]
      },
      "nozzle coils": {
-      "first_hit_share": 0.0002,
-      "brems_dep_share": 0.00017353081910726368,
-      "neutron_dep_share": 5.991677089868154e-05,
-      "synch_dep_share": 4e-06,
+      "first_hit_share": 0.0003,
+      "brems_dep_share": 0.0002602958618386902,
+      "neutron_dep_share": 8.972595983767595e-05,
+      "synch_dep_share": 6.000000000000002e-06,
       "tier": [
        "HOT"
       ]
      },
      "propulsion channels": {
-      "first_hit_share": 0.0010125,
-      "brems_dep_share": 0.0008784960587657333,
-      "neutron_dep_share": 0.0003025161846398963,
-      "synch_dep_share": 2.025000000000001e-05,
+      "first_hit_share": 0.000925,
+      "brems_dep_share": 0.0008025766462479948,
+      "neutron_dep_share": 0.0002763528687540874,
+      "synch_dep_share": 1.850000000000001e-05,
       "tier": [
        "HOT"
       ]
      },
      "seed coils": {
-      "first_hit_share": 0.021975,
-      "brems_dep_share": 0.018527314408672564,
-      "neutron_dep_share": 0.00668583574380782,
-      "synch_dep_share": 0.0010987499999999643,
+      "first_hit_share": 0.021,
+      "brems_dep_share": 0.017705282961870527,
+      "neutron_dep_share": 0.006392437975982209,
+      "synch_dep_share": 0.0010499999999999672,
       "tier": [
        "CRYO"
       ]
      },
      "thrust longerons": {
-      "first_hit_share": 0.0440125,
-      "brems_dep_share": 0.028907229946806196,
-      "neutron_dep_share": 0.011143005474038747,
-      "synch_dep_share": 0.00880250000000029,
+      "first_hit_share": 0.044275,
+      "brems_dep_share": 0.0290796362599708,
+      "neutron_dep_share": 0.011207928823095778,
+      "synch_dep_share": 0.0088550000000003,
       "tier": [
        "HOT"
       ]
      }
     },
-    "open_sky_share": 0.3093875,
-    "escaped_brems": 0.3093912183784701,
-    "escaped_neutron": 0.31487970222660017
+    "open_sky_share": 0.31415,
+    "escaped_brems": 0.31415369275178934,
+    "escaped_neutron": 0.3197327191075984
    },
    "absorbed": {
     "Fiji lattice bodies": {
-     "share_of_fusion": 0.01611118343903883,
-     "W": 55042598698851.09,
-     "first_hit": 0.1547,
+     "share_of_fusion": 0.016206216757616715,
+     "W": 58123801557556.94,
+     "first_hit": 0.1556125,
      "tier": [
       "LATTICE"
      ]
     },
     "field-cage hoop bands": {
-     "share_of_fusion": 0.005091201017861722,
-     "W": 17393690263765.209,
-     "first_hit": 0.049025,
+     "share_of_fusion": 0.004869261361040835,
+     "W": 17463667511913.373,
+     "first_hit": 0.0468875,
      "tier": [
       "HOT"
      ]
     },
     "forward end plug": {
-     "share_of_fusion": 0.005872874870674585,
-     "W": 20064217873146.71,
-     "first_hit": 0.05555,
+     "share_of_fusion": 0.005638949935396026,
+     "W": 20224165327414.582,
+     "first_hit": 0.0533375,
      "tier": [
       "HOT"
      ]
     },
     "forward shadow shield": {
-     "share_of_fusion": 0.009914205815906204,
-     "W": 33871109109244.72,
-     "first_hit": 0.0934875,
+     "share_of_fusion": 0.00976160728622537,
+     "W": 35010128105358.28,
+     "first_hit": 0.09205,
      "tier": [
       "HOT"
      ]
     },
     "lattice tip blankets": {
-     "share_of_fusion": 0.0262310001659693,
-     "W": 89616161411608.95,
-     "first_hit": 0.24815,
+     "share_of_fusion": 0.02635916414230323,
+     "W": 94537475880065.5,
+     "first_hit": 0.2493625,
      "tier": [
       "HOT"
      ]
     },
     "magnetic manifold": {
-     "share_of_fusion": 0.002346278945421989,
-     "W": 8015878592474.813,
-     "first_hit": 0.0225,
+     "share_of_fusion": 0.0023045461401521973,
+     "W": 8265283905170.885,
+     "first_hit": 0.0221,
      "tier": [
       "HOT"
      ]
     },
     "nozzle coils": {
-     "share_of_fusion": 2.0855372399981782e-05,
-     "W": 71250749398.44247,
-     "first_hit": 0.0002,
+     "share_of_fusion": 3.1281897437631384e-05,
+     "W": 112192921161.20772,
+     "first_hit": 0.0003,
      "tier": [
       "HOT"
      ]
     },
     "propulsion channels": {
-     "share_of_fusion": 0.00010557379819623732,
-     "W": 360684628116.6581,
-     "first_hit": 0.0010125,
+     "share_of_fusion": 9.644998717110363e-05,
+     "W": 345919099960.66003,
+     "first_hit": 0.000925,
      "tier": [
       "HOT"
      ]
     },
     "seed coils": {
-     "share_of_fusion": 0.002235540025025143,
-     "W": 7637547728152.455,
-     "first_hit": 0.021975,
+     "share_of_fusion": 0.002136376498428869,
+     "W": 7662141356251.304,
+     "first_hit": 0.021,
      "tier": [
       "CRYO"
      ]
     },
     "thrust longerons": {
-     "share_of_fusion": 0.003564213236679059,
-     "W": 12176855884359.705,
-     "first_hit": 0.0440125,
+     "share_of_fusion": 0.0035854591524596114,
+     "W": 12859294639036.785,
+     "first_hit": 0.044275,
      "tier": [
       "HOT"
      ]
     }
    },
-   "f_abs_drawn": 0.07149292668717307,
+   "f_abs_drawn": 0.07098931315823159,
    "f_abs_target_FT": 4e-05,
-   "gap_factor": 1787.3231671793264,
-   "shield_radius_needed_m": 10.642421350413574,
+   "gap_factor": 1774.7328289557897,
+   "shield_radius_needed_m": 10.787077574463577,
    "silhouette": {
     "evidence": "DERIVED (WSI dimensions)",
     "rows": [
      {
       "item": "casing aft face",
-      "distance_m": 29.125625538123415,
+      "distance_m": 29.83219233754977,
       "radius_m": 6.5,
-      "half_angle_deg": 12.580609500955834,
-      "sky_share": 0.012004734079019308
+      "half_angle_deg": 12.291804579903612,
+      "sky_share": 0.01146198215938482
      },
      {
       "item": "habitat rings",
-      "distance_m": 258.02562553812345,
+      "distance_m": 258.7321923375498,
       "radius_m": 31.5,
-      "half_angle_deg": 6.960278487327514,
-      "sky_share": 0.0036847991915694434
+      "half_angle_deg": 6.941456492461872,
+      "sky_share": 0.0036649216079381874
      },
      {
       "item": "T-A farm",
-      "distance_m": 273.6256255381234,
+      "distance_m": 274.33219233754977,
       "radius_m": 34.2,
-      "half_angle_deg": 7.124355935139093,
-      "sky_share": 0.003860346839477613
+      "half_angle_deg": 7.1061943611812195,
+      "sky_share": 0.003840715358169877
      },
      {
       "item": "Brow",
-      "distance_m": 372.6156255381234,
+      "distance_m": 373.3221923375498,
       "radius_m": 45.0,
-      "half_angle_deg": 6.886141323836267,
-      "sky_share": 0.0036068142349133248
+      "half_angle_deg": 6.87323308701448,
+      "sky_share": 0.0035933209939695288
      }
     ],
     "governing": "casing aft face",
-    "min_shield_sky_share": 0.012004734079019308,
-    "note": "Any shield that keeps the burn off the ship subtends at least the ship's own cone. FT-12's 5e-4 of the sky would need the governing item (casing aft face, r 6.5 m) about 145 m from the burn instead of 29 m."
+    "min_shield_sky_share": 0.01146198215938482,
+    "note": "Any shield that keeps the burn off the ship subtends at least the ship's own cone. FT-12's 5e-4 of the sky would need the governing item (casing aft face, r 6.5 m) about 145 m from the burn instead of 30 m."
    },
    "curtain": {
     "evidence": "FICTION FT-12/13 adopted values + DERIVED",
-    "photon_power_W": 435130572253802.75,
-    "intercepted_W": 217565286126.90137,
-    "curtain_absorbed_W": 195808757514.21124,
-    "hardware_W": 21756528612.69014,
+    "photon_power_W": 456794092332127.4,
+    "intercepted_W": 228397046166.0637,
+    "curtain_absorbed_W": 205557341549.45734,
+    "hardware_W": 22839704616.60637,
     "note": "The curtain gas leaves with the exhaust; its energy is credited to thrust only through the nozzle (ledger section F)."
    },
    "note": "f_abs_drawn is what the drawn Track F representation absorbs with Track R physics (no curtain, every hit deposits by its layers). The Track F design uses the register value FT-12 x FT-13 (4e-5); the ratio is the size of the declared advance."
   },
   "tiers": {
    "evidence": "FICTION (FT-12/13 register value) distributed by the drawn layout + PROTOTYPE tier budgets",
-   "Q_total_W": 136656872928.34862,
+   "Q_total_W": 143460506364.60727,
    "tiers": {
     "LATTICE": {
-     "drawn_share": 0.22535353056023968,
-     "proportional_W": 30796108789.725403,
+     "drawn_share": 0.22829093615110596,
+     "proportional_W": 32750733298.68789,
      "budget_W": 100000000.0,
      "design_W": 100000000.0,
-     "extra_shadow_factor": 307.961087897254
+     "extra_shadow_factor": 327.5073329868789
     },
     "CRYO": {
-     "drawn_share": 0.031269387457126346,
-     "proportional_W": 4273176708.275813,
+     "drawn_share": 0.03009433960386395,
+     "proportional_W": 4317349198.278777,
      "budget_W": 10000.0,
      "design_W": 10000.0,
-     "extra_shadow_factor": 427317.6708275813
+     "extra_shadow_factor": 431734.9198278777
     },
     "HOT": {
-     "drawn_share": 0.743377081982634,
-     "design_W": 136556862928.34862
+     "drawn_share": 0.7416147242450299,
+     "design_W": 143360496364.60727
     }
    },
    "temperatures_K": {
@@ -1069,11 +1069,11 @@
    "evidence": "FICTION FT-14 (6 MJ/kg working; FT-14B adopted by owner 2026-12-05 08:52Z) + THEORY (virial) + PROTOTYPE allowances",
    "B_nominal_T": 131.70096021947873,
    "B_saturation_T": 150.0,
-   "field_volume_m3": 1616.9866986232425,
-   "extent_actual": 1.2894967295562956,
-   "W_nominal_J": 11159493163336.145,
-   "W_saturation_J": 14476017712485.031,
-   "W_seed_J": 16084464124.98337,
+   "field_volume_m3": 1681.7644090219542,
+   "extent_actual": 1.277550493932829,
+   "W_nominal_J": 11606550901625.816,
+   "W_saturation_J": 15055937933167.357,
+   "W_seed_J": 16728819925.741508,
    "pressure_nominal_GPa": 6.901413086970794,
    "pressure_saturation_GPa": 8.952465548919113,
    "material": {
@@ -1083,27 +1083,27 @@
     "rho_kg_m3": 1550.0,
     "working_stress_GPa": 9.3,
     "ultimate_stress_GPa": 13.95,
-    "saturation_safety_factor": 1.156342861515515
+    "saturation_safety_factor": 1.1563428615155145
    },
    "items_kg": {
-    "cage_virial_floor": 1859915.5272226909,
-    "cage_members_extra": 1239943.6848151272,
-    "joints": 464978.8818056727,
-    "alignment": 92995.77636113454,
-    "maintenance": 123994.36848151272,
-    "thermal_isolation": 39708.94364274024,
-    "cage_cooling": 992.723591068506,
-    "fiji_lattice": 371983.1054445382,
-    "cryostats": 185991.5527222691,
-    "seed_coils": 37198.310544453816,
+    "cage_virial_floor": 1934425.1502709694,
+    "cage_members_extra": 1289616.7668473131,
+    "joints": 483606.28756774234,
+    "alignment": 96721.25751354847,
+    "maintenance": 128961.6766847313,
+    "thermal_isolation": 41555.77153794209,
+    "cage_cooling": 1038.8942884485523,
+    "fiji_lattice": 386885.0300541939,
+    "cryostats": 193442.51502709696,
+    "seed_coils": 38688.503005419385,
     "seed_cryocoolers": 90000.0,
-    "field_dump": 34718.42317482356,
+    "field_dump": 36109.269471724765,
     "lattice_thermal_loop": 18897.219446551855
    },
-   "total_kg": 4561318.517252583,
+   "total_kg": 4739948.341715682,
    "cryo_heat_W": 30000.0,
-   "cage_heat_W": 1985447.182137012,
-   "dump_hydrogen_full_t": 247.98873696302545,
+   "cage_heat_W": 2077788.5768971045,
+   "dump_hydrogen_full_t": 257.9233533694626,
    "lattice_heat_W": 100000000.0,
    "lattice_regen_W": 28699999.999999996,
    "lattice_radiator_m2": 908.1016205459879,
@@ -1112,97 +1112,97 @@
   "drive": {
    "evidence": "PROTOTYPE component masses; IMPORTED nozzle scaling (Phase I); DERIVED shield and longerons",
    "items_kg": {
-    "field_system": 4561318.517252583,
-    "tip_blankets": 519688.0013823859,
-    "forward_shield": 1360095.826841382,
-    "magnetic_manifold": 135603.91831340417,
-    "propulsion_channels": 135603.91831340417,
-    "nozzles": 271207.83662680833,
-    "thrust_longerons": 354617.9557118422,
+    "field_system": 4739948.341715682,
+    "tip_blankets": 544680.7952623838,
+    "forward_shield": 1397321.0877379028,
+    "magnetic_manifold": 138938.52344160425,
+    "propulsion_channels": 138938.52344160425,
+    "nozzles": 277877.0468832085,
+    "thrust_longerons": 380255.01608118275,
     "service_bay": 60000.0
    },
-   "total_kg": 7398135.97444181,
-   "shield_radius_m": 10.642421350413574,
+   "total_kg": 7677959.334563568,
+   "shield_radius_m": 10.787077574463577,
    "shield_areal_kg_m2": 3822.4229215494975,
-   "longeron_area_m2": 2.3913492943356367,
-   "hot_tier_heat_drawn_W": 181569848512115.22
+   "longeron_area_m2": 2.510405611578064,
+   "hot_tier_heat_drawn_W": 188818127390081.28
   },
   "hot": {
    "evidence": "FICTION FT-15 (+ FT-01/02/06 extended) + THEORY (sigma T^4, Clausius-Clapeyron) + WSI ledger split",
-   "drive_heat_W": 136656872928.34862,
+   "drive_heat_W": 143460506364.60727,
    "other_committed_W": 3074249000.0094533,
-   "load_W": 139731121928.35806,
-   "design_W": 153704234121.19388,
-   "reserve_W": 13973112192.835815,
+   "load_W": 146534755364.61673,
+   "design_W": 161188230901.07843,
+   "reserve_W": 14653475536.4617,
    "surface_T_K": 2400.0,
    "vapour_T_K": 2450.0,
    "wall_T_K": 2500.0,
    "source_T_K": 2500.0,
    "emissivity": 0.85,
    "li_vapour_pressure_MPa": 4.228448028003837,
-   "vapour_flow_kg_s": 7685.211706059694,
+   "vapour_flow_kg_s": 8059.411545053921,
    "wsi_liquid_flow_kg_s": 12185.337747645102,
-   "planform_m2": 49929.23744273887,
+   "planform_m2": 52360.33671843556,
    "wsi_planform_m2": 15762.756430081592,
-   "hot_length_m": 206.74632481465372,
+   "hot_length_m": 216.8129884821348,
    "wsi_hot_length_m": 172.27056207739443,
    "masses_kg": {
-    "radiating_area": 466734.5953681751,
-    "transport": 3112003.557980485,
-    "machinery": 248960.28463843878,
+    "radiating_area": 489460.320711837,
+    "transport": 3263529.797580047,
+    "machinery": 261082.38380640376,
     "bulkhead_P13": 45000.0
    },
-   "total_kg": 3872698.437987099,
+   "total_kg": 4059072.502098288,
    "s0_conditional_W": 5081929626.527754,
    "r_outer_m": 87.0,
    "blade_width_m": 80.5,
    "blade_trade": [
     {
      "r_outer_m": 37.0,
-     "hot_length_m": 545.6747261501516,
+     "hot_length_m": 572.2441171413723,
      "span_m": 74.0,
-     "growth_vs_wsi_m": 373.4041640727572
+     "growth_vs_wsi_m": 399.97355506397787
     },
     {
      "r_outer_m": 60.0,
-     "hot_length_m": 311.08559154354435,
+     "hot_length_m": 326.2326275291935,
      "span_m": 120.0,
-     "growth_vs_wsi_m": 138.81502946614992
+     "growth_vs_wsi_m": 153.96206545179908
     },
     {
      "r_outer_m": 75.0,
-     "hot_length_m": 242.96465908875362,
+     "hot_length_m": 254.794825880465,
      "span_m": 150.0,
-     "growth_vs_wsi_m": 70.69409701135919
+     "growth_vs_wsi_m": 82.52426380307057
     },
     {
      "r_outer_m": 87.0,
-     "hot_length_m": 206.74632481465372,
+     "hot_length_m": 216.8129884821348,
      "span_m": 174.0,
-     "growth_vs_wsi_m": 34.47576273725929
+     "growth_vs_wsi_m": 44.54242640474038
     },
     {
      "r_outer_m": 100.0,
-     "hot_length_m": 178.0008464981778,
+     "hot_length_m": 186.66786708889683,
      "span_m": 200.0,
-     "growth_vs_wsi_m": 5.730284420783363
+     "growth_vs_wsi_m": 14.397305011502397
     }
    ],
    "expansion": {
     "fin_CC_mm_per_m": 3.225,
     "trunk_MoRe_mm_per_m": 12.9,
-    "trunk_total_m": 2.667027590109033,
-    "joints": "sliding fin clevises; trunk bellows every 20 m (10 per trunk run)"
+    "trunk_total_m": 2.7968875514195393,
+    "joints": "sliding fin clevises; trunk bellows every 20 m (11 per trunk run)"
    },
-   "pump_W": 5763908.779544771,
+   "pump_W": 6044558.65879044,
    "frozen_start": {
-    "warm_energy_J": 3673040748551.5703,
-    "hold_above_freeze_W": 300812290.4498288,
+    "warm_energy_J": 3851884391289.935,
+    "hold_above_freeze_W": 315459110.2069287,
     "thaw_at_power_share": 0.05,
-    "thaw_time_s": 537.5566804426155,
+    "thaw_time_s": 536.9957891407837,
     "note": "HOT cannot be kept liquid between burns on L2; every start runs a low-power thaw before the full-thrust ramp (FDA-RQ-04)"
    },
-   "degraded_one_blade_thrust_share": 0.7273343688043726,
+   "degraded_one_blade_thrust_share": 0.7276188704884002,
    "note": "Only the radiating area scales as 1/T^4. The Li vapour transport (two-phase, ~4 MPa at 2,450 K) carries the heat as latent heat, so the flow is ~16x smaller than a 300 K sensible-heat loop, but every wall is at 2,450-2,500 K under pressure (FT-01 extended from 2,000 K). S0 is conditional capacity and is not in the budget."
   },
   "path": {
@@ -1213,36 +1213,36 @@
     "sc": 1000000000.0
    },
    "path_radius_m": 10.0,
-   "path_length_m": 311.7315936101311,
-   "root_load_N": 398558215.7226061,
-   "A_strength_m2": 0.5978373235839092,
-   "A_global_m2": 0.36439211986817155,
-   "A_m2": 0.5978373235839092,
+   "path_length_m": 324.1678698646979,
+   "root_load_N": 418400935.2630107,
+   "A_strength_m2": 0.627601402894516,
+   "A_global_m2": 0.41366440502489965,
+   "A_m2": 0.627601402894516,
    "governs": "strength",
-   "mass_kg": 402547.92825692374,
+   "mass_kg": 439448.13338488847,
    "accel_g": 0.5
   }
  },
  "structure_runs": {
   "Fortress keel": {
    "ship": {
-    "departure_t": 58135.9605067994,
-    "end_t": 21403.131017059564,
-    "dry_t": 20667.434123915576,
-    "propellant_usable_t": 36732.82948973984,
-    "propellant_loaded_t": 37468.52638288382,
-    "tankage_t": 5182.702908564482,
-    "drive_t": 7398.13597444181,
-    "hot_t": 3872.6984379870987,
-    "structure_t": 2488.130190596497,
+    "departure_t": 61173.190465449006,
+    "end_t": 22521.306930336388,
+    "dry_t": 21747.174607127025,
+    "propellant_usable_t": 38651.88353511262,
+    "propellant_loaded_t": 39426.01585832198,
+    "tankage_t": 5453.465796172256,
+    "drive_t": 7677.9593345635685,
+    "hot_t": 4059.0725020982877,
+    "structure_t": 2830.910361967229,
     "fixed_other_t": 1725.7666123256877,
-    "thrust_MN": 284.6844398018615,
-    "jet_TW": 2733.137458566972,
-    "fusion_TW": 3416.421823208715,
-    "absorbed_GW": 136.6568729283486,
-    "end_accel_g": 1.3563311770465407,
+    "thrust_MN": 298.8578109021505,
+    "jet_TW": 2869.2101272921454,
+    "fusion_TW": 3586.5126591151816,
+    "absorbed_GW": 143.46050636460726,
+    "end_accel_g": 1.3531637222239252,
     "wsi_thrust_path_t": 36.21325725372935,
-    "thrust_path_t": 402.54792825692374
+    "thrust_path_t": 439.4481333848885
    },
    "path": {
     "layout": "Fortress keel",
@@ -1252,201 +1252,201 @@
      "sc": 1000000000.0
     },
     "path_radius_m": 10.0,
-    "path_length_m": 311.7315936101311,
-    "root_load_N": 398558215.7226061,
-    "A_strength_m2": 0.5978373235839092,
-    "A_global_m2": 0.36439211986817155,
-    "A_m2": 0.5978373235839092,
+    "path_length_m": 324.1678698646979,
+    "root_load_N": 418400935.2630107,
+    "A_strength_m2": 0.627601402894516,
+    "A_global_m2": 0.41366440502489965,
+    "A_m2": 0.627601402894516,
     "governs": "strength",
-    "mass_kg": 402547.92825692374,
+    "mass_kg": 439448.13338488847,
     "accel_g": 0.5
    },
    "growth": {
-    "growth": 3.554437869197491,
-    "vessels": 19,
-    "inner_ring_vessels": 6,
-    "inner_ring_R_m": 14.0,
-    "farm_length_m": 231.2514030451704,
+    "growth": 3.740134382824761,
+    "vessels": 13,
+    "inner_ring_vessels": 0,
+    "inner_ring_R_m": 13.5,
+    "farm_length_m": 355.6402479909674,
     "wsi_farm_length_m": 95.0875587850851,
-    "stretch_m": 136.1638442600853,
-    "cryo_input_W": 3458215.584282786,
-    "low_extension_m": 32.790360442993865,
-    "hot_growth_m": 34.47576273725929,
-    "forward_shift_m": 67.26612318025315,
+    "stretch_m": 260.5526892058823,
+    "cryo_input_W": 3623394.691776243,
+    "low_extension_m": 35.27256014576439,
+    "hot_growth_m": 44.54242640474038,
+    "forward_shift_m": 79.81498655050477,
     "farm_x": [
-     176.51612318025315,
-     407.7675262254236
+     189.06498655050478,
+     544.7052345414722
     ],
-    "added_casing_m": 203.42996744033846,
-    "added_casing_t": 457.71742674076154
+    "added_casing_m": 340.3676757563871,
+    "added_casing_t": 765.827270451871
    },
    "history": [
     {
      "iteration": 0,
-     "departure_t": 45820.721610733715,
-     "step_pct": 14.551804026834288,
+     "departure_t": 46441.06350608313,
+     "step_pct": 16.102658765207817,
      "thrust_MN": 196.133,
      "fusion_TW": 2353.7396772291495,
      "drive_t": 5724.1616462228985,
      "hot_t": 2708.2830281320817,
-     "structure_t": 2046.3098401812033,
-     "end_t": 16869.195922479787,
-     "usable_t": 28951.525688253936
+     "structure_t": 2211.540231618249,
+     "end_t": 17097.578815714714,
+     "usable_t": 29343.484690368412
     },
     {
      "iteration": 1,
-     "departure_t": 49177.547219391956,
-     "step_pct": 9.410808568478984,
-     "thrust_MN": 220.39275632315827,
-     "fusion_TW": 2644.8745245915434,
-     "drive_t": 6202.821912185589,
-     "hot_t": 3027.2889546898036,
-     "structure_t": 2142.7467438124545,
-     "end_t": 18105.03304768098,
-     "usable_t": 31072.51417171098
+     "departure_t": 50269.31188894157,
+     "step_pct": 10.542975331759937,
+     "thrust_MN": 222.9782335585703,
+     "fusion_TW": 2675.9021454078365,
+     "drive_t": 6257.443204148875,
+     "hot_t": 3061.286928539573,
+     "structure_t": 2344.9230941897445,
+     "end_t": 18506.9732935884,
+     "usable_t": 31762.338595353172
     },
     {
      "iteration": 2,
-     "departure_t": 51586.22520734055,
-     "step_pct": 6.269007855430568,
-     "thrust_MN": 238.02238566007006,
-     "fusion_TW": 2856.4429912194555,
-     "drive_t": 6547.570656373999,
-     "hot_t": 3259.1114085749705,
-     "structure_t": 2207.7359655302453,
-     "end_t": 18991.803475219396,
-     "usable_t": 32594.42173212115
+     "departure_t": 53132.39720829848,
+     "step_pct": 7.229537054632405,
+     "thrust_MN": 242.9604926939533,
+     "fusion_TW": 2915.7038930363624,
+     "drive_t": 6656.2189596686985,
+     "hot_t": 3324.0455072032155,
+     "structure_t": 2445.9822775189737,
+     "end_t": 19561.036728147952,
+     "usable_t": 33571.36048015052
     },
     {
      "iteration": 3,
-     "departure_t": 53402.98847298546,
-     "step_pct": 4.446019148496951,
-     "thrust_MN": 250.70578140657614,
-     "fusion_TW": 3008.6530313990825,
-     "drive_t": 6790.343657153409,
-     "hot_t": 3425.89290291958,
-     "structure_t": 2282.083182964065,
-     "end_t": 19660.65665770068,
-     "usable_t": 33742.33181528478
+     "departure_t": 55204.216899040664,
+     "step_pct": 4.960839772902081,
+     "thrust_MN": 257.8906737142661,
+     "fusion_TW": 3094.8770023842226,
+     "drive_t": 6911.341321702215,
+     "hot_t": 3520.371313885488,
+     "structure_t": 2546.3710571935458,
+     "end_t": 20323.79058820489,
+     "usable_t": 34880.42631083577
     },
     {
      "iteration": 4,
-     "departure_t": 54711.67194687494,
-     "step_pct": 3.108946442305972,
-     "thrust_MN": 260.18024439714264,
-     "fusion_TW": 3122.353527803744,
-     "drive_t": 6957.764231291564,
-     "hot_t": 3550.4782369469185,
-     "structure_t": 2338.6500284349463,
-     "end_t": 20142.45696868447,
-     "usable_t": 34569.21497819047
+     "departure_t": 56845.81826169306,
+     "step_pct": 3.7089388847076687,
+     "thrust_MN": 268.7651853596552,
+     "fusion_TW": 3225.3791082523976,
+     "drive_t": 7131.58547473809,
+     "hot_t": 3663.3667181710844,
+     "structure_t": 2620.378182335564,
+     "end_t": 20928.156779738332,
+     "usable_t": 35917.66148195473
     },
     {
      "iteration": 5,
-     "departure_t": 55729.2242188164,
-     "step_pct": 2.3226305682661144,
-     "thrust_MN": 267.0557791811454,
-     "fusion_TW": 3204.864981884783,
-     "drive_t": 7097.005027232772,
-     "hot_t": 3640.888722325822,
-     "structure_t": 2380.0276127468087,
-     "end_t": 20517.075438960237,
-     "usable_t": 35212.14877985616
+     "departure_t": 58025.18474366978,
+     "step_pct": 2.6252030752639657,
+     "thrust_MN": 277.23827135776196,
+     "fusion_TW": 3327.0623471888266,
+     "drive_t": 7275.553107939301,
+     "hot_t": 3774.7843521169398,
+     "structure_t": 2679.1216028132217,
+     "end_t": 21362.348201206703,
+     "usable_t": 36662.836542463076
     },
     {
      "iteration": 6,
-     "departure_t": 56411.768810391775,
-     "step_pct": 1.5705856220581742,
-     "thrust_MN": 272.32809046849053,
-     "fusion_TW": 3268.1365795645584,
-     "drive_t": 7177.328345007283,
-     "hot_t": 3710.2174709297287,
-     "structure_t": 2412.173859338557,
-     "end_t": 20768.358658350146,
-     "usable_t": 35643.41015204163
+     "departure_t": 58955.831411148545,
+     "step_pct": 1.99522999740539,
+     "thrust_MN": 283.4246288394307,
+     "fusion_TW": 3401.303168785024,
+     "drive_t": 7399.1458705303485,
+     "hot_t": 3856.13243633381,
+     "structure_t": 2722.0619878065,
+     "end_t": 21704.971809400264,
+     "usable_t": 37250.859601748285
     },
     {
      "iteration": 7,
-     "departure_t": 56947.19563031741,
-     "step_pct": 1.1838310647352512,
-     "thrust_MN": 275.96366442715566,
-     "fusion_TW": 3311.7661303082436,
-     "drive_t": 7250.06652820636,
-     "hot_t": 3758.023789501279,
-     "structure_t": 2434.24230005245,
-     "end_t": 20965.479515682084,
-     "usable_t": 35981.716114635325
+     "departure_t": 59579.451437954216,
+     "step_pct": 1.355181373520918,
+     "thrust_MN": 288.231356071874,
+     "fusion_TW": 3458.987416742378,
+     "drive_t": 7468.242627252619,
+     "hot_t": 3919.338944019629,
+     "structure_t": 2755.8622574488427,
+     "end_t": 21934.56156799766,
+     "usable_t": 37644.88986995656
     },
     {
      "iteration": 8,
-     "departure_t": 57356.89051391919,
-     "step_pct": 0.8964998294865923,
-     "thrust_MN": 278.74056647599554,
-     "fusion_TW": 3345.090989113918,
-     "drive_t": 7305.582650853726,
-     "hot_t": 3794.5389217742513,
-     "structure_t": 2451.3348146127278,
-     "end_t": 21116.311344971673,
-     "usable_t": 36240.579168947515
+     "departure_t": 60076.45818032178,
+     "step_pct": 1.0368302615234481,
+     "thrust_MN": 291.55150507448695,
+     "fusion_TW": 3498.8316369488857,
+     "drive_t": 7533.817775773135,
+     "hot_t": 3962.997552736865,
+     "structure_t": 2779.008110880441,
+     "end_t": 22117.537824526713,
+     "usable_t": 37958.92035579507
     },
     {
      "iteration": 9,
-     "departure_t": 57670.33813135454,
-     "step_pct": 0.6806737408820078,
-     "thrust_MN": 280.8646388736877,
-     "fusion_TW": 3370.5814138754586,
-     "drive_t": 7348.023053167047,
-     "hot_t": 3822.4696097117326,
-     "structure_t": 2464.451673365729,
-     "end_t": 21231.709118818882,
-     "usable_t": 36438.62901253566
+     "departure_t": 60462.05823105861,
+     "step_pct": 0.7970042197733346,
+     "thrust_MN": 294.1209651721454,
+     "fusion_TW": 3529.6670403787816,
+     "drive_t": 7584.534248658618,
+     "hot_t": 3996.7849077410933,
+     "structure_t": 2797.210303330538,
+     "end_t": 22259.498984782073,
+     "usable_t": 38202.559246276534
     },
     {
      "iteration": 10,
-     "departure_t": 57910.176998967734,
-     "step_pct": 0.51781497777695,
-     "thrust_MN": 282.48964494128853,
-     "fusion_TW": 3390.0826770848635,
-     "drive_t": 7380.477765885048,
-     "hot_t": 3843.837778433282,
-     "structure_t": 2474.5107742243813,
-     "end_t": 21320.007353883015,
-     "usable_t": 36590.16964508472
+     "departure_t": 60761.15318886812,
+     "step_pct": 0.6140156631160089,
+     "thrust_MN": 296.1134982002564,
+     "fusion_TW": 3553.578896346183,
+     "drive_t": 7623.84429875284,
+     "hot_t": 4022.9859064800066,
+     "structure_t": 2811.3643187566427,
+     "end_t": 22369.61273387529,
+     "usable_t": 38391.54045499283
     },
     {
      "iteration": 11,
-     "departure_t": 58093.70998009237,
-     "step_pct": 0.3945039520684604,
-     "thrust_MN": 283.73300257963723,
-     "fusion_TW": 3405.003879566686,
-     "drive_t": 7405.302064984603,
-     "hot_t": 3860.1874255682546,
-     "structure_t": 2482.221526154163,
-     "end_t": 21387.576211552485,
-     "usable_t": 36706.13376853988
+     "departure_t": 60993.177872162836,
+     "step_pct": 0.47383755816283113,
+     "thrust_MN": 297.65895397087417,
+     "fusion_TW": 3572.125497717221,
+     "drive_t": 7654.322870207657,
+     "hot_t": 4043.3080211580204,
+     "structure_t": 2822.3642776088636,
+     "end_t": 22455.034126288127,
+     "usable_t": 38538.1437458747
     }
    ]
   },
   "existing H rails": null,
   "Fortress keel + MAT2": {
    "ship": {
-    "departure_t": 54533.74010063027,
-    "end_t": 20076.950205158362,
-    "dry_t": 19386.838563176236,
-    "propellant_usable_t": 34456.789895471906,
-    "propellant_loaded_t": 35146.90153745404,
-    "tankage_t": 4861.572269049898,
-    "drive_t": 7091.793462725317,
-    "hot_t": 3636.9548690904353,
-    "structure_t": 2070.7513499848947,
+    "departure_t": 57253.4323980351,
+    "end_t": 21078.222568425415,
+    "dry_t": 20353.69386072242,
+    "propellant_usable_t": 36175.209829609674,
+    "propellant_loaded_t": 36899.738537312674,
+    "tankage_t": 5104.02731851127,
+    "drive_t": 7326.928376580264,
+    "hot_t": 3808.58515872003,
+    "structure_t": 2388.3863945851685,
     "fixed_other_t": 1725.7666123256877,
-    "thrust_MN": 266.75661758897274,
-    "jet_TW": 2561.0198589023094,
-    "fusion_TW": 3201.2748236278867,
-    "absorbed_GW": 128.05099294511547,
-    "end_accel_g": 1.3548673732564205,
+    "thrust_MN": 279.8087544223416,
+    "jet_TW": 2686.328021576921,
+    "fusion_TW": 3357.910026971151,
+    "absorbed_GW": 134.31640107884604,
+    "end_accel_g": 1.3536507762520307,
     "wsi_thrust_path_t": 36.21325725372935,
-    "thrust_path_t": 358.1655756951795
+    "thrust_path_t": 390.2291275459834
    },
    "path": {
     "layout": "Fortress keel",
@@ -1456,215 +1456,215 @@
      "sc": 1000000000.0
     },
     "path_radius_m": 10.0,
-    "path_length_m": 296.0026467177024,
-    "root_load_N": 373459264.6245618,
-    "A_strength_m2": 0.5601888969368427,
-    "A_global_m2": 0.3078576838199068,
-    "A_m2": 0.5601888969368427,
+    "path_length_m": 307.4576750962022,
+    "root_load_N": 391732256.1912783,
+    "A_strength_m2": 0.5875983842869175,
+    "A_global_m2": 0.3483979435115853,
+    "A_m2": 0.5875983842869175,
     "governs": "strength",
-    "mass_kg": 358165.57569517946,
-    "accel_g": 0.4999999999999999
+    "mass_kg": 390229.12754598336,
+    "accel_g": 0.5
    },
    "growth": {
-    "growth": 3.3341977886472436,
-    "vessels": 19,
-    "inner_ring_vessels": 6,
-    "inner_ring_R_m": 14.0,
-    "farm_length_m": 216.92260352517062,
+    "growth": 3.5004800210243934,
+    "vessels": 13,
+    "inner_ring_vessels": 0,
+    "inner_ring_R_m": 13.5,
+    "farm_length_m": 332.8520997751729,
     "wsi_farm_length_m": 95.0875587850851,
-    "stretch_m": 121.83504474008552,
-    "cryo_input_W": 3262309.591063134,
-    "low_extension_m": 29.846417921933522,
-    "hot_growth_m": 21.742493056352515,
-    "forward_shift_m": 51.58891097828604,
+    "stretch_m": 237.76454099008782,
+    "cryo_input_W": 3410219.4801588855,
+    "low_extension_m": 32.06910751217023,
+    "hot_growth_m": 31.012797962204388,
+    "forward_shift_m": 63.081905474374615,
     "farm_x": [
-     160.83891097828604,
-     377.7615145034566
+     172.33190547437462,
+     505.18400524954757
     ],
-    "added_casing_m": 173.42395571837156,
-    "added_casing_t": 390.20390036633603
+    "added_casing_m": 300.8464464644624,
+    "added_casing_t": 676.9045045450405
    },
    "history": [
     {
      "iteration": 0,
-     "departure_t": 44676.378805163695,
-     "step_pct": 11.690947012909236,
+     "departure_t": 45296.72070051311,
+     "step_pct": 13.241801751282784,
      "thrust_MN": 196.133,
      "fusion_TW": 2353.7396772291495,
      "drive_t": 5724.1616462228985,
      "hot_t": 2708.2830281320817,
-     "structure_t": 1741.5098401812033,
-     "end_t": 16447.898694696305,
-     "usable_t": 28228.480110467397
+     "structure_t": 1906.7402316182488,
+     "end_t": 16676.281587931233,
+     "usable_t": 28620.439112581877
     },
     {
      "iteration": 1,
-     "departure_t": 47438.94565527895,
-     "step_pct": 7.877270759273928,
-     "thrust_MN": 215.6233343391049,
-     "fusion_TW": 2587.6379669428284,
-     "drive_t": 6126.296814255277,
-     "hot_t": 2964.572995844194,
-     "structure_t": 1818.904750507352,
-     "end_t": 17464.95560269195,
-     "usable_t": 29973.990052587007
+     "departure_t": 48515.369219557,
+     "step_pct": 9.017881112123426,
+     "thrust_MN": 218.20881157451691,
+     "fusion_TW": 2618.6655877591215,
+     "drive_t": 6181.5808865863155,
+     "hot_t": 2998.5709696939634,
+     "structure_t": 2016.3321595658012,
+     "end_t": 17861.247921168368,
+     "usable_t": 30654.121298388625
     },
     {
      "iteration": 2,
-     "departure_t": 49483.368549528284,
-     "step_pct": 5.464753617312434,
-     "thrust_MN": 230.06078312526077,
-     "fusion_TW": 2760.8979285298074,
-     "drive_t": 6431.390173480385,
-     "hot_t": 3154.4195740953037,
-     "structure_t": 1868.5045218789562,
-     "end_t": 18217.62315438359,
-     "usable_t": 31265.745395144702
+     "departure_t": 50740.75850270655,
+     "step_pct": 5.900986005959565,
+     "thrust_MN": 234.93495109788918,
+     "fusion_TW": 2819.3915147730963,
+     "drive_t": 6483.313841022481,
+     "hot_t": 3218.512900079044,
+     "structure_t": 2087.3980602874976,
+     "end_t": 18680.539422951322,
+     "usable_t": 32060.21907975523
     },
     {
      "iteration": 3,
-     "departure_t": 50839.41067734815,
-     "step_pct": 3.5451932637062824,
-     "thrust_MN": 240.74719984793748,
-     "fusion_TW": 2889.142757536498,
-     "drive_t": 6604.230138768532,
-     "hot_t": 3294.941606665975,
-     "structure_t": 1916.329432827249,
-     "end_t": 18716.858861050656,
-     "usable_t": 32122.55181629749
+     "departure_t": 52425.36683545564,
+     "step_pct": 4.190884285851093,
+     "thrust_MN": 246.7189078971744,
+     "fusion_TW": 2960.807628702073,
+     "drive_t": 6702.118349925873,
+     "hot_t": 3373.4671381677304,
+     "structure_t": 2162.341063612411,
+     "end_t": 19300.73890953316,
+     "usable_t": 33124.62792592248
     },
     {
      "iteration": 4,
-     "departure_t": 51771.54589271442,
-     "step_pct": 2.359177364307682,
-     "thrust_MN": 248.00191033277252,
-     "fusion_TW": 2976.204597792684,
-     "drive_t": 6714.844865656875,
-     "hot_t": 3390.338098258664,
-     "structure_t": 1958.5959264624923,
-     "end_t": 19060.03048780594,
-     "usable_t": 32711.515404908478
+     "departure_t": 53780.782173768624,
+     "step_pct": 3.2081220677762228,
+     "thrust_MN": 255.5076562472676,
+     "fusion_TW": 3066.279047100795,
+     "drive_t": 6888.448066787492,
+     "hot_t": 3489.0356036278613,
+     "structure_t": 2221.462842360817,
+     "end_t": 19799.74385957698,
+     "usable_t": 33981.038314191646
     },
     {
      "iteration": 5,
-     "departure_t": 52632.02595278493,
-     "step_pct": 2.0147572787216634,
-     "thrust_MN": 252.97509452465073,
-     "fusion_TW": 3035.8864512013024,
-     "drive_t": 6849.399464194808,
-     "hot_t": 3455.7334472448315,
-     "structure_t": 1987.838071581336,
-     "end_t": 19376.821804276962,
-     "usable_t": 33255.20414850796
+     "departure_t": 54693.216624644905,
+     "step_pct": 2.1729726705181456,
+     "thrust_MN": 262.47510412645505,
+     "fusion_TW": 3149.893525654988,
+     "drive_t": 6992.241276589461,
+     "hot_t": 3580.6547088173506,
+     "structure_t": 2269.080866943657,
+     "end_t": 20135.662522076756,
+     "usable_t": 34557.55410256815
     },
     {
      "iteration": 6,
-     "departure_t": 53091.42803186457,
-     "step_pct": 1.1725752067337643,
-     "thrust_MN": 257.30740353539585,
-     "fusion_TW": 3087.87733296321,
-     "drive_t": 6888.594001877655,
-     "hot_t": 3512.7015483130117,
-     "structure_t": 2014.038900334896,
-     "end_t": 19545.953660056675,
-     "usable_t": 33545.47437180789
+     "departure_t": 55469.59785175021,
+     "step_pct": 1.7440978742000666,
+     "thrust_MN": 267.3230895640997,
+     "fusion_TW": 3208.0729022984556,
+     "drive_t": 7102.413562908232,
+     "hot_t": 3644.403745117351,
+     "structure_t": 2301.95159725681,
+     "end_t": 20421.49230760128,
+     "usable_t": 35048.10554414894
     },
     {
      "iteration": 7,
-     "departure_t": 53510.55701399919,
-     "step_pct": 0.9649729271013598,
-     "thrust_MN": 259.8719579315004,
-     "fusion_TW": 3118.6538643807867,
-     "drive_t": 6951.5151089923975,
-     "hot_t": 3546.4243953374903,
-     "structure_t": 2029.0315232185878,
-     "end_t": 19700.258713924755,
-     "usable_t": 33810.298300074435
+     "departure_t": 55971.41510568238,
+     "step_pct": 1.1647959202674203,
+     "thrust_MN": 271.28610943808303,
+     "fusion_TW": 3255.632043896465,
+     "drive_t": 7156.469299611231,
+     "hot_t": 3696.5158442673287,
+     "structure_t": 2329.4446698781403,
+     "end_t": 20606.239585170984,
+     "usable_t": 35365.175520511395
     },
     {
      "iteration": 8,
-     "departure_t": 53826.5451306304,
-     "step_pct": 0.7349316148632068,
-     "thrust_MN": 262.0034978647925,
-     "fusion_TW": 3144.2339050398705,
-     "drive_t": 6994.712177354151,
-     "hot_t": 3574.4532783302493,
-     "structure_t": 2041.9701923610046,
-     "end_t": 19816.591789032384,
-     "usable_t": 34009.95334159802
+     "departure_t": 56326.56846285374,
+     "step_pct": 0.8086305770961681,
+     "thrust_MN": 273.972049542822,
+     "fusion_TW": 3287.865292738756,
+     "drive_t": 7197.431183704709,
+     "hot_t": 3731.834863979528,
+     "structure_t": 2347.7601953407957,
+     "end_t": 20736.99159766759,
+     "usable_t": 35589.57686518616
     },
     {
      "iteration": 9,
-     "departure_t": 54068.950678868816,
-     "step_pct": 0.5603944678704003,
-     "thrust_MN": 263.6402124219699,
-     "fusion_TW": 3163.8756787012485,
-     "drive_t": 7027.865022703298,
-     "hot_t": 3595.9754089266094,
-     "structure_t": 2051.8608437287794,
-     "end_t": 19905.834964220005,
-     "usable_t": 34163.11571464881
+     "departure_t": 56657.538831544975,
+     "step_pct": 0.7087663546791027,
+     "thrust_MN": 275.85515804332726,
+     "fusion_TW": 3310.4639742159516,
+     "drive_t": 7247.896518698366,
+     "hot_t": 3756.5969746953306,
+     "structure_t": 2360.687949179987,
+     "end_t": 20858.84048606833,
+     "usable_t": 35798.698345476645
     },
     {
      "iteration": 10,
-     "departure_t": 54303.65754887418,
-     "step_pct": 0.5181119061130082,
-     "thrust_MN": 264.89602381264024,
-     "fusion_TW": 3178.946335333926,
-     "drive_t": 7066.264033300143,
-     "hot_t": 3612.4888178383108,
-     "structure_t": 2059.463479699608,
-     "end_t": 19992.243821071028,
-     "usable_t": 34311.41372780315
+     "departure_t": 56905.457020826754,
+     "step_pct": 0.5437138837132773,
+     "thrust_MN": 277.51705130900655,
+     "fusion_TW": 3330.407910824015,
+     "drive_t": 7280.365349076018,
+     "hot_t": 3778.4501950655604,
+     "structure_t": 2372.3998383714975,
+     "end_t": 20950.113175819275,
+     "usable_t": 35955.34384500749
     },
     {
      "iteration": 11,
-     "departure_t": 54428.18678986608,
-     "step_pct": 0.3068736366924216,
-     "thrust_MN": 266.06261297510446,
-     "fusion_TW": 3192.946259868388,
-     "drive_t": 7076.906934725,
-     "hot_t": 3627.828990745524,
-     "structure_t": 2066.649235957095,
-     "end_t": 20038.09006902444,
-     "usable_t": 34390.09672084163
+     "departure_t": 57101.42358668184,
+     "step_pct": 0.4258336479992118,
+     "thrust_MN": 278.7996152359995,
+     "fusion_TW": 3345.799617490135,
+     "drive_t": 7306.7627676288785,
+     "hot_t": 3795.3153889467258,
+     "structure_t": 2381.3336560473094,
+     "end_t": 21022.259538370025,
+     "usable_t": 36079.164048311824
     }
    ]
   }
  },
  "energy_ledger": {
   "evidence": "THEORY (energy conservation) + CANON (eta, ve, burnup, recovery) + PROTOTYPE regime",
-  "fusion_W": 3416421823208715.0,
-  "charged_W": 2955687857202821.5,
-  "bremsstrahlung_W": 400966354021715.56,
-  "synchrotron_W": 34164218232087.152,
-  "neutron_W": 25603393752090.703,
-  "curtain_absorbed_W": 195808757514.21124,
-  "to_hardware_W": 136656872928.34862,
-  "escaped_photons_W": 434805700766585.25,
-  "escaped_neutrons_W": 25595799608865.61,
-  "plasma_into_nozzle_W": 2955883665960335.5,
-  "jet_W": 2733137458566972.0,
-  "nozzle_losses_W": 222746207393363.5,
-  "nozzle_efficiency_required": 0.9246737345079191,
+  "fusion_W": 3586512659115181.5,
+  "charged_W": 3102840476031971.0,
+  "bremsstrahlung_W": 420928965740975.56,
+  "synchrotron_W": 35865126591151.81,
+  "neutron_W": 26878090751082.875,
+  "curtain_absorbed_W": 205557341549.45734,
+  "to_hardware_W": 143460506364.60727,
+  "escaped_photons_W": 456453046711362.5,
+  "escaped_neutrons_W": 26870118523933.727,
+  "plasma_into_nozzle_W": 3103046033373520.5,
+  "jet_W": 2869210127292145.5,
+  "nozzle_losses_W": 233835906081375.0,
+  "nozzle_efficiency_required": 0.9246737345079193,
   "eta_overall": 0.8,
   "electrical_L1_W": 100000000.0,
   "exhaust_enthalpy_note": "Nozzle losses leave as divergent and thermal exhaust energy (not absorbed by the ship).",
-  "mass_flow_kg_s": 14.826409482491423,
-  "reacted_kg_s": 9.674512847824449,
-  "he3_kg_s": 5.800860984040841,
-  "d_kg_s": 3.873651863783608,
-  "unburned_feed_lost_kg_s": 0.12093141059780567,
-  "hydrogen_kg_s": 5.030965224069168,
+  "mass_flow_kg_s": 15.564560832900495,
+  "reacted_kg_s": 10.156170577000529,
+  "he3_kg_s": 6.089664107545663,
+  "d_kg_s": 4.066506469454866,
+  "unburned_feed_lost_kg_s": 0.12695213221250667,
+  "hydrogen_kg_s": 5.28143812368746,
   "checks": {
-   "energy_closes": 0.0,
+   "energy_closes": 1.3941119062531166e-16,
    "reaction_mass_once": "mass flow = reacted fuel + unburned feed + hydrogen (curtain hydrogen is part of it)"
   }
  },
  "p21b": {
   "evidence": "WSI (p21b reciprocity) + DERIVED scaling",
-  "allowed_ppm_of_jet": 60.030205244790345,
-  "jet_W": 2733137458566972.0,
+  "allowed_ppm_of_jet": 57.1832648432912,
+  "jet_W": 2869210127292145.5,
   "basis": "jet power (not fusion power)",
   "note": "Reciprocity gives the plume-photon power that fills S0; it is a threshold, not a demonstrated plume. S0 stays uncredited."
  },
@@ -1684,15 +1684,15 @@
     "T_K": "300",
     "field": "5 T seed (REBCO, 20 K)",
     "fusion": "0",
-    "duration": "26 min on L2",
-    "energy": "16.1 GJ electrical"
+    "duration": "27 min on L2",
+    "energy": "16.7 GJ electrical"
    },
    {
     "state": "Lattice thermal conditioning",
     "T_K": "300 -> 650 (activation)",
     "field": "5 T",
     "fusion": "0",
-    "duration": "1.9 h on L2 heaters",
+    "duration": "2.0 h on L2 heaters",
     "energy": "0.07 TJ"
    },
    {
@@ -1701,7 +1701,7 @@
     "field": "5 -> 132 T",
     "fusion": "low-power burn ~10 TW at partial field",
     "duration": "~10-20 min",
-    "energy": "11.16 TJ field from thermal free energy (canon energy rule) + 0.07 TJ sensible"
+    "energy": "11.61 TJ field from thermal free energy (canon energy rule) + 0.07 TJ sensible"
    },
    {
     "state": "HOT thaw at low power",
@@ -1715,7 +1715,7 @@
     "state": "Ignition to design power",
     "T_K": "1,000 (held +-1 K)",
     "field": "132 T",
-    "fusion": "-> 3416 TW",
+    "fusion": "-> 3587 TW",
     "duration": "thrust ramp >= 60 s (jerk-limited, PSA case T-1)",
     "energy": "-"
    },
@@ -1772,15 +1772,15 @@
     "T_K": "+0.5 K/s",
     "field": "rises toward 150 T",
     "fusion": "feed trip <= 0.5 s",
-    "duration": "saturation in 186 s, quench in 744 s",
-    "energy": "quench: 11.16 TJ to the flush dump"
+    "duration": "saturation in 193 s, quench in 774 s",
+    "energy": "quench: 11.61 TJ to the flush dump"
    }
   ],
   "startup_options": [
    {
     "id": "S-A",
     "name": "L2 electrical charge of the full field",
-    "time_h": 295.22468686074455,
+    "time_h": 307.0516111541221,
     "mass_t": 0.0,
     "verdict": "first ignition only: days"
    },
@@ -1788,13 +1788,13 @@
     "id": "S-B",
     "name": "Dedicated startup store (Li-ion 150 Wh/kg)",
     "time_h": 1.0,
-    "mass_t": 20665.72808025212,
+    "mass_t": 21493.61278078855,
     "verdict": "rejected: the store would weigh as much as the ship"
    },
    {
     "id": "S-C",
     "name": "Hot standby (frozen field)",
-    "time_h": 0.0009816220838119757,
+    "time_h": 0.0010209466070874563,
     "mass_t": 12.0,
     "verdict": "preferred between burns: no field energy to replace; the cage stays loaded (creep, fatigue, stored-energy hazard)"
    },
@@ -1808,10 +1808,10 @@
   ],
   "recommendation": "S-C between burns, S-D for every start, S-A for the first ignition in the yard (FDA-RQ-03)",
   "lattice_heat_W": 100000000.0,
-  "lattice_mass_t": 371.9831054445382,
-  "heat_to_1000K_J": 130194086905.58836,
-  "field_energy_nominal_J": 11159493163336.145,
-  "seed_energy_J": 16084464124.98337
+  "lattice_mass_t": 386.8850300541939,
+  "heat_to_1000K_J": 135409760518.96786,
+  "field_energy_nominal_J": 11606550901625.816,
+  "seed_energy_J": 16728819925.741508
  },
  "transients": {
   "evidence": "DERIVED (first-order lag) + PROTOTYPE rates",
@@ -1864,51 +1864,43 @@
   ]
  },
  "tanks": {
-  "evidence": "WSI (T-A vessels, densities, fill) + DERIVED + PROTOTYPE arrangement",
+  "evidence": "WSI (T-A vessels, densities, fill) + DERIVED",
   "species": {
    "helium-3": {
-    "loaded_t": 14659.632399917522,
+    "loaded_t": 15425.503890122154,
     "wsi_loaded_t": 4124.318105878616,
-    "volume_m3": 257019.5290894631,
+    "volume_m3": 270447.14612551837,
     "wsi_volume_m3": 72410.06558882286,
-    "growth": 3.5495000177038416
+    "growth": 3.7349385603548506
    },
    "deuterium": {
-    "loaded_t": 9789.290335443637,
+    "loaded_t": 10300.717782784963,
     "wsi_loaded_t": 2754.1036686840735,
-    "volume_m3": 61387.9879883843,
+    "volume_m3": 64595.11546325827,
     "wsi_volume_m3": 17294.82678749104,
-    "growth": 3.5495000177038403
+    "growth": 3.734938560354849
    },
    "hydrogen": {
-    "loaded_t": 13019.603647522661,
+    "loaded_t": 13699.794185414863,
     "wsi_loaded_t": 3662.914975626749,
-    "volume_m3": 189897.7525331159,
+    "volume_m3": 199818.6885260175,
     "wsi_volume_m3": 53499.85958190247,
-    "growth": 3.5495000177038425
+    "growth": 3.734938560354851
    }
   },
-  "governing_growth": 3.554437869197491,
-  "vessels": 19,
-  "inner_ring": {
-   "n": 6,
-   "R_m": 14.0,
-   "a_m": 6.45,
-   "clearance_to_outer_m": 0.8500000000000014,
-   "clearance_to_casing_m": 1.0499999999999998
-  },
-  "farm_length_m": 231.2514030451704,
+  "governing_growth": 3.740134382824761,
+  "vessels": 13,
+  "farm_length_m": 355.6402479909674,
   "wsi_farm_length_m": 95.0875587850851,
-  "stretch_m": 136.1638442600853,
+  "stretch_m": 260.5526892058823,
   "new_farm_x": [
-   176.51612318025315,
-   407.7675262254236
+   189.06498655050478,
+   544.7052345414722
   ],
-  "alternative_stretch_only_m": 242.89526105016392,
-  "cryo_input_W": 3458215.584282786,
-  "low_one_loop_margin_before_W": -2182049.440388319,
-  "low_extension_m": 32.790360442993865,
-  "note": "T-A kept and extended: an inner ring of 6 vessels (same 6.45 m radius, R 14 m) first, then all 19 stretched forward. Stretch-only (13 vessels) is the alternative. Cryocooler input grows with vessel surface; LOW restores its one-loop margin (+10 %) by growing on its 3 x 30.5 m blades (as WSI-D8, ~800 W/m2 planform at 320 K, PROTOTYPE)."
+  "cryo_input_W": 3623394.691776243,
+  "low_one_loop_margin_before_W": -2347228.5478817755,
+  "low_extension_m": 35.27256014576439,
+  "note": "T-A kept as WSI-1.1 (9 outer vessels a 6.45 m at R 27.75 m, 4 inner a 5.45 m at R 13.5 m, azimuths unchanged so the keepout gaps stay) and all 13 stretched forward by the propellant growth. More vessels in the gaps would shorten the farm but must clear the WSI keepouts (option, not checked). Cryocooler input grows with vessel surface; LOW restores its one-loop margin (+10 %) by growing on its 3 x 30.5 m blades (as WSI-D8, ~800 W/m2 planform at 320 K, PROTOTYPE)."
  },
  "profiles": [
   {
@@ -1917,36 +1909,36 @@
    "burns": [
     {
      "burn": 1,
-     "days": 10.03207588445252,
-     "a_start_g": 0.4993421220150736,
-     "a_end_g": 0.641047318782336,
-     "distance_AU": 13.318037466684054
+     "days": 10.055558739201853,
+     "a_start_g": 0.4981760029732951,
+     "a_end_g": 0.6395502740665879,
+     "distance_AU": 13.349212025467214
     },
     {
      "burn": 2,
-     "days": 7.814459110248135,
-     "a_start_g": 0.641047318782336,
-     "a_end_g": 0.8229661524641352,
-     "distance_AU": 10.374050237543159
+     "days": 7.832751018158739,
+     "a_start_g": 0.6395502740665879,
+     "a_end_g": 0.8210442707345211,
+     "distance_AU": 10.398333578069698
     },
     {
      "burn": 3,
-     "days": 6.087052359759204,
-     "a_start_g": 0.8229661524641352,
-     "a_end_g": 1.056510601102111,
-     "distance_AU": 8.080839132664238
+     "days": 6.101300793290029,
+     "a_start_g": 0.8210442707345211,
+     "a_end_g": 1.0540433205033621,
+     "distance_AU": 8.099754576864495
     },
     {
      "burn": 4,
-     "days": 4.741493417229429,
-     "a_start_g": 1.056510601102111,
-     "a_end_g": 1.3563311770465412,
-     "distance_AU": 6.294548377226898
+     "days": 4.75259219703275,
+     "a_start_g": 1.0540433205033621,
+     "a_end_g": 1.353163722223926,
+     "distance_AU": 6.309282512709674
     }
    ],
-   "total_burn_days": 28.675080771689288,
-   "max_g": 1.3563311770465412,
-   "peak_fusion_TW": 3416.421823208715
+   "total_burn_days": 28.742202747683372,
+   "max_g": 1.353163722223926,
+   "peak_fusion_TW": 3586.5126591151816
   },
   {
    "profile": "acceleration-limited 0.25 g",
@@ -1954,10 +1946,10 @@
    "burns": [
     {
      "burn": 1,
-     "days": 22.64468370008181,
+     "days": 22.644683700081824,
      "a_start_g": 0.25,
      "a_end_g": 0.25,
-     "distance_AU": 31.366443530200097
+     "distance_AU": 31.366443530200193
     },
     {
      "burn": 2,
@@ -1981,9 +1973,9 @@
      "distance_AU": 31.366443530200193
     }
    ],
-   "total_burn_days": 90.57873480032728,
+   "total_burn_days": 90.5787348003273,
    "max_g": 0.25,
-   "peak_fusion_TW": 1710.4614614835075
+   "peak_fusion_TW": 1799.8220697652905
   },
   {
    "profile": "acceleration-limited 0.5 g",
@@ -1991,10 +1983,10 @@
    "burns": [
     {
      "burn": 1,
-     "days": 11.322381151292458,
-     "a_start_g": 0.4993421220150736,
+     "days": 11.322644902289147,
+     "a_start_g": 0.4981760029732951,
      "a_end_g": 0.5,
-     "distance_AU": 15.683221956355982
+     "distance_AU": 15.683225857965708
     },
     {
      "burn": 2,
@@ -2018,9 +2010,9 @@
      "distance_AU": 15.683221765100097
     }
    ],
-   "total_burn_days": 45.289406701415196,
+   "total_burn_days": 45.28967045241188,
    "max_g": 0.5,
-   "peak_fusion_TW": 3416.421823208715
+   "peak_fusion_TW": 3586.5126591151816
   },
   {
    "profile": "acceleration-limited 1.0 g",
@@ -2028,24 +2020,24 @@
    "burns": [
     {
      "burn": 1,
-     "days": 10.03207588445252,
-     "a_start_g": 0.4993421220150736,
-     "a_end_g": 0.641047318782336,
-     "distance_AU": 13.318037466684054
+     "days": 10.055558739201853,
+     "a_start_g": 0.4981760029732951,
+     "a_end_g": 0.6395502740665879,
+     "distance_AU": 13.349212025467214
     },
     {
      "burn": 2,
-     "days": 7.814459110248135,
-     "a_start_g": 0.641047318782336,
-     "a_end_g": 0.8229661524641352,
-     "distance_AU": 10.374050237543159
+     "days": 7.832751018158739,
+     "a_start_g": 0.6395502740665879,
+     "a_end_g": 0.8210442707345211,
+     "distance_AU": 10.398333578069698
     },
     {
      "burn": 3,
-     "days": 6.120673959279958,
-     "a_start_g": 0.8229661524641352,
+     "days": 6.132147053105077,
+     "a_start_g": 0.8210442707345211,
      "a_end_g": 1.0,
-     "distance_AU": 8.167118285106294
+     "distance_AU": 8.17918067293645
     },
     {
      "burn": 4,
@@ -2055,9 +2047,9 @@
      "distance_AU": 7.841610882550048
     }
    ],
-   "total_burn_days": 29.62837987900107,
+   "total_burn_days": 29.681627735486124,
    "max_g": 1.0,
-   "peak_fusion_TW": 3416.421823208715
+   "peak_fusion_TW": 3586.5126591151816
   },
   {
    "profile": "acceleration-limited 1.36 g",
@@ -2065,36 +2057,36 @@
    "burns": [
     {
      "burn": 1,
-     "days": 10.03207588445252,
-     "a_start_g": 0.4993421220150736,
-     "a_end_g": 0.641047318782336,
-     "distance_AU": 13.318037466684054
+     "days": 10.055558739201853,
+     "a_start_g": 0.4981760029732951,
+     "a_end_g": 0.6395502740665879,
+     "distance_AU": 13.349212025467214
     },
     {
      "burn": 2,
-     "days": 7.814459110248135,
-     "a_start_g": 0.641047318782336,
-     "a_end_g": 0.8229661524641352,
-     "distance_AU": 10.374050237543159
+     "days": 7.832751018158739,
+     "a_start_g": 0.6395502740665879,
+     "a_end_g": 0.8210442707345211,
+     "distance_AU": 10.398333578069698
     },
     {
      "burn": 3,
-     "days": 6.087052359759204,
-     "a_start_g": 0.8229661524641352,
-     "a_end_g": 1.056510601102111,
-     "distance_AU": 8.080839132664238
+     "days": 6.101300793290029,
+     "a_start_g": 0.8210442707345211,
+     "a_end_g": 1.0540433205033621,
+     "distance_AU": 8.099754576864495
     },
     {
      "burn": 4,
-     "days": 4.741493417229429,
-     "a_start_g": 1.056510601102111,
-     "a_end_g": 1.3563311770465412,
-     "distance_AU": 6.294548377226898
+     "days": 4.75259219703275,
+     "a_start_g": 1.0540433205033621,
+     "a_end_g": 1.353163722223926,
+     "distance_AU": 6.309282512709674
     }
    ],
-   "total_burn_days": 28.675080771689288,
-   "max_g": 1.3563311770465412,
-   "peak_fusion_TW": 3416.421823208715
+   "total_burn_days": 28.742202747683372,
+   "max_g": 1.353163722223926,
+   "peak_fusion_TW": 3586.5126591151816
   }
  ],
  "human": {
@@ -2102,8 +2094,8 @@
   "rows": [
    {
     "profile": "constant thrust",
-    "max_g": 1.3563311770465412,
-    "longest_burn_d": 10.03207588445252,
+    "max_g": 1.353163722223926,
+    "longest_burn_d": 10.055558739201853,
     "upright_work": true,
     "couch_week": true
    },
@@ -2117,21 +2109,21 @@
    {
     "profile": "acceleration-limited 0.5 g",
     "max_g": 0.5,
-    "longest_burn_d": 11.322381151292458,
+    "longest_burn_d": 11.322644902289147,
     "upright_work": true,
     "couch_week": true
    },
    {
     "profile": "acceleration-limited 1.0 g",
     "max_g": 1.0,
-    "longest_burn_d": 10.03207588445252,
+    "longest_burn_d": 10.055558739201853,
     "upright_work": true,
     "couch_week": true
    },
    {
     "profile": "acceleration-limited 1.36 g",
-    "max_g": 1.3563311770465412,
-    "longest_burn_d": 10.03207588445252,
+    "max_g": 1.353163722223926,
+    "longest_burn_d": 10.055558739201853,
     "upright_work": true,
     "couch_week": true
    }
@@ -2140,18 +2132,18 @@
  },
  "crew_dose": {
   "evidence": "THEORY (inverse square, exponential removal) + LITERATURE (ICRP 74, XCOM recalled) + PROTOTYPE budget",
-  "neutron_W": 25603393752090.703,
-  "habitat_distance_m": 325.2917487183766,
-  "unshielded_flux_n_cm2_s": 4905294640135485.0,
-  "unshielded_Sv_s": 1962117.856054194,
+  "neutron_W": 26878090751082.875,
+  "habitat_distance_m": 338.5471788880546,
+  "unshielded_flux_n_cm2_s": 4754158705855122.0,
+  "unshielded_Sv_s": 1901663.4823420488,
   "shield_attenuation": 1e-14,
   "LiH_m": 3.2236191301916635,
   "W_cm": 6.0,
-  "neutron_Sv_mission": 0.048611999237121645,
-  "photon_Sv_mission": 2.6176326091060764e-07,
-  "total_Sv_mission": 0.04861226100038255,
+  "neutron_Sv_mission": 0.04722450972538242,
+  "photon_Sv_mission": 2.5429198252724966e-07,
+  "total_Sv_mission": 0.047224764017364945,
   "budget_Sv": 0.05,
-  "burn_days": 28.675080771689288,
+  "burn_days": 28.74220274768337,
   "closes": true,
   "note": "The rings are not in the propellant farm's shadow (they sit aft of it), so the forward shield carries the whole crew budget. Scatter from the edge-on HOT blades and capture gammas in the shield are OPEN (RP-DOSE)."
  },
@@ -2161,53 +2153,53 @@
    {
     "item": "rest of ship (WSI bodies less drive, HOT, tankage)",
     "mass_t": 1837.0640031893922,
-    "x_m": 109.94713065035504
+    "x_m": 122.49599402060667
    },
    {
     "item": "Fiji drive",
-    "mass_t": 7398.13597444181,
-    "x_m": -163.3623537578076
+    "mass_t": 7677.9593345635685,
+    "x_m": -164.00297826626178
    },
    {
     "item": "HOT section",
-    "mass_t": 3872.6984379870987,
-    "x_m": -29.87683759267314
+    "mass_t": 4059.0725020982877,
+    "x_m": -24.843505758932594
    },
    {
     "item": "primary structure + thrust path",
-    "mass_t": 2488.130190596497,
-    "x_m": 106.75498662140232
+    "mass_t": 2830.910361967229,
+    "x_m": 174.51727398000025
    },
    {
     "item": "tankage",
-    "mass_t": 5182.702908564482,
-    "x_m": 292.14182470283833
+    "mass_t": 5453.465796172256,
+    "x_m": 366.8851105459885
    }
   ],
-  "forward_shift_m": 67.26612318025315,
+  "forward_shift_m": 79.81498655050477,
   "farm_x": [
-   176.51612318025315,
-   407.7675262254236
+   189.06498655050478,
+   544.7052345414722
   ],
   "ship_x": [
-   -211.1575529826189,
-   414.66752622542356
+   -212.57068658147168,
+   551.6052345414722
   ],
-  "ship_length_m": 625.8250792080424,
+  "ship_length_m": 764.1759211229439,
   "wsi_length_m": 355.9875587850851,
   "full": {
-   "mass_t": 58247.257897663105,
-   "cg_x_m": 199.21156295646477,
-   "I_pitch_kg_m2": 1828231154739.491
+   "mass_t": 61284.48785631271,
+   "cg_x_m": 258.21606891132205,
+   "I_pitch_kg_m2": 2830928872408.4985
   },
   "empty": {
-   "mass_t": 21514.428407923264,
-   "cg_x_m": 40.54634562216246,
-   "I_pitch_kg_m2": 805689535491.1823
+   "mass_t": 22632.6043212001,
+   "cg_x_m": 72.6314547182033,
+   "I_pitch_kg_m2": 1187595280353.2202
   },
-  "cg_travel_m": 158.66521733430233,
-  "thrust_lever_full_m": 400.3691159390837,
-  "misalignment_torque_0p1deg_MNm": 198.9305330813989,
+  "cg_travel_m": 185.58461419311874,
+  "thrust_lever_full_m": 460.78675549279376,
+  "misalignment_torque_0p1deg_MNm": 240.34868238979996,
   "note": "Thrust-vector control by differential channel flux (optical gating, T-6), not by RCS: a 0.1 deg misalignment at full thrust is the torque in the row above; the four channels at r 5.2 m answer it with a few per cent of differential thrust."
  },
  "missions": [
@@ -2217,50 +2209,50 @@
     {
      "destination": "Mars (1.5 AU)",
      "distance_AU": 1.5,
-     "v_selected_c": 0.003498911396335837,
-     "one_way_d": 4.952023167791337,
-     "round_trip_d": 9.904007350029838,
-     "burn_share": 1.0,
-     "propellant_used_share": 0.3106630935470314,
+     "v_selected_c": 0.0034989068458700493,
+     "one_way_d": 4.952280478546874,
+     "round_trip_d": 9.904264660785376,
+     "burn_share": 0.9999999999999999,
+     "propellant_used_share": 0.31066291280113945,
      "return_reserve_ok": true
     },
     {
      "destination": "Jupiter (5.2 AU)",
      "distance_AU": 5.2,
-     "v_selected_c": 0.006514618779557626,
-     "one_way_d": 9.220131906857514,
-     "round_trip_d": 18.440224682020887,
-     "burn_share": 1.0,
-     "propellant_used_share": 0.529024540087967,
+     "v_selected_c": 0.006514616335566692,
+     "one_way_d": 9.220392198891602,
+     "round_trip_d": 18.440484974054975,
+     "burn_share": 0.9999999999999999,
+     "propellant_used_share": 0.5290244596766422,
      "return_reserve_ok": true
     },
     {
      "destination": "Saturn (9.5 AU)",
      "distance_AU": 9.5,
-     "v_selected_c": 0.008805401054731418,
-     "one_way_d": 12.46225940979904,
-     "round_trip_d": 24.924479643792477,
+     "v_selected_c": 0.008805399246560755,
+     "one_way_d": 12.462520601704929,
+     "round_trip_d": 24.924740835698366,
      "burn_share": 1.0,
-     "propellant_used_share": 0.6694789306929525,
+     "propellant_used_share": 0.6694788791316097,
      "return_reserve_ok": true
     },
     {
      "destination": "Neptune (30 AU)",
      "distance_AU": 30.0,
-     "v_selected_c": 0.015647608406598748,
-     "one_way_d": 22.14598574063717,
-     "round_trip_d": 44.29193225061517,
+     "v_selected_c": 0.015647607389084352,
+     "one_way_d": 22.14624805155313,
+     "round_trip_d": 44.292194561531126,
      "burn_share": 1.0,
-     "propellant_used_share": 0.9870345048212494,
+     "propellant_used_share": 0.9870344858958798,
      "return_reserve_ok": true
     },
     {
      "destination": "Kuiper belt (50 AU)",
      "distance_AU": 50.0,
      "v_selected_c": 0.016,
-     "one_way_d": 29.370875867995455,
-     "round_trip_d": 58.741712503776974,
-     "burn_share": 0.7709922773957802,
+     "one_way_d": 29.37113821062849,
+     "round_trip_d": 58.74197484641002,
+     "burn_share": 0.7709933241234864,
      "propellant_used_share": 1.0000000000000002,
      "return_reserve_ok": true
     },
@@ -2268,9 +2260,9 @@
      "destination": "Heliopause (120 AU)",
      "distance_AU": 120.0,
      "v_selected_c": 0.016,
-     "one_way_d": 54.6387685680323,
-     "round_trip_d": 109.27749790385067,
-     "burn_share": 0.41444403074879793,
+     "one_way_d": 54.63903091066534,
+     "round_trip_d": 109.27776024648372,
+     "burn_share": 0.4144454493783349,
      "propellant_used_share": 1.0000000000000002,
      "return_reserve_ok": true
     },
@@ -2278,9 +2270,9 @@
      "destination": "Solar gravitational lens (550 AU)",
      "distance_AU": 550.0,
      "v_selected_c": 0.016,
-     "one_way_d": 209.85582372540156,
-     "round_trip_d": 419.71160821858916,
-     "burn_share": 0.10790601406913698,
+     "one_way_d": 209.85608606803464,
+     "round_trip_d": 419.71187056122227,
+     "burn_share": 0.10790657503170524,
      "propellant_used_share": 1.0000000000000002,
      "return_reserve_ok": true
     },
@@ -2288,9 +2280,9 @@
      "destination": "Deep space (2,000 AU)",
      "distance_AU": 2000.0,
      "v_selected_c": 0.016,
-     "one_way_d": 733.2621725118794,
-     "round_trip_d": 1466.5243057915447,
-     "burn_share": 0.030882138483869583,
+     "one_way_d": 733.2624348545123,
+     "round_trip_d": 1466.5245681341776,
+     "burn_share": 0.030882312807096576,
      "propellant_used_share": 1.0000000000000002,
      "return_reserve_ok": true
     }
@@ -2302,40 +2294,40 @@
     {
      "destination": "Mars (1.5 AU)",
      "distance_AU": 1.5,
-     "v_selected_c": 0.0036126946578362933,
-     "one_way_d": 4.841532487951229,
-     "round_trip_d": 9.41123784256096,
-     "burn_share": 0.9999999999999901,
-     "propellant_used_share": 0.3282026620079313,
+     "v_selected_c": 0.0036083325701654853,
+     "one_way_d": 4.84732984665076,
+     "round_trip_d": 9.422834174934417,
+     "burn_share": 0.9999999999999762,
+     "propellant_used_share": 0.32783966690561595,
      "return_reserve_ok": true
     },
     {
      "destination": "Jupiter (5.2 AU)",
      "distance_AU": 5.2,
-     "v_selected_c": 0.00692817215319597,
-     "one_way_d": 8.828871826068337,
-     "round_trip_d": 16.711041755427164,
-     "burn_share": 0.9999999999999986,
-     "propellant_used_share": 0.5827722644787052,
+     "v_selected_c": 0.006919549680174704,
+     "one_way_d": 8.839671649080369,
+     "round_trip_d": 16.732653069767682,
+     "burn_share": 0.9999999999999978,
+     "propellant_used_share": 0.5821632119381074,
      "return_reserve_ok": true
     },
     {
      "destination": "Saturn (9.5 AU)",
      "distance_AU": 9.5,
-     "v_selected_c": 0.009585979100755383,
-     "one_way_d": 11.740178343622265,
-     "round_trip_d": 21.74407863777197,
-     "burn_share": 0.9999999999999989,
-     "propellant_used_share": 0.7582918008461107,
+     "v_selected_c": 0.009573755291900524,
+     "one_way_d": 11.754785210232354,
+     "round_trip_d": 21.773324051416708,
+     "burn_share": 0.999999999999998,
+     "propellant_used_share": 0.7575384615631661,
      "return_reserve_ok": true
     },
     {
      "destination": "Neptune (30 AU)",
      "distance_AU": 30.0,
      "v_selected_c": 0.016,
-     "one_way_d": 20.123501438283938,
-     "round_trip_d": 36.955773895853135,
-     "burn_share": 0.801725326128963,
+     "one_way_d": 20.14525756881349,
+     "round_trip_d": 36.984648961330684,
+     "burn_share": 0.8025391228268723,
      "propellant_used_share": 1.0000000000000002,
      "return_reserve_ok": true
     },
@@ -2343,9 +2335,9 @@
      "destination": "Kuiper belt (50 AU)",
      "distance_AU": 50.0,
      "v_selected_c": 0.016,
-     "one_way_d": 27.342899352580183,
-     "round_trip_d": 51.394569724445624,
-     "burn_share": 0.5764885286102209,
+     "one_way_d": 27.364655483109736,
+     "round_trip_d": 51.42344478992318,
+     "burn_share": 0.5772002995276284,
      "propellant_used_share": 1.0000000000000002,
      "return_reserve_ok": true
     },
@@ -2353,9 +2345,9 @@
      "destination": "Heliopause (120 AU)",
      "distance_AU": 120.0,
      "v_selected_c": 0.016,
-     "one_way_d": 52.61079205261705,
-     "round_trip_d": 101.93035512451937,
-     "burn_share": 0.29067278184998646,
+     "one_way_d": 52.632548183146596,
+     "round_trip_d": 101.95923018999689,
+     "burn_share": 0.2911127092679654,
      "propellant_used_share": 1.0000000000000002,
      "return_reserve_ok": true
     },
@@ -2363,9 +2355,9 @@
      "destination": "Solar gravitational lens (550 AU)",
      "distance_AU": 550.0,
      "v_selected_c": 0.016,
-     "one_way_d": 207.82784720998632,
-     "round_trip_d": 412.36446543925786,
-     "burn_share": 0.07184998311491364,
+     "one_way_d": 207.8496033405158,
+     "round_trip_d": 412.3933405047353,
+     "burn_share": 0.0719740714027008,
      "propellant_used_share": 1.0000000000000002,
      "return_reserve_ok": true
     },
@@ -2373,9 +2365,9 @@
      "destination": "Deep space (2,000 AU)",
      "distance_AU": 2000.0,
      "v_selected_c": 0.016,
-     "one_way_d": 731.234195996464,
-     "round_trip_d": 1459.1771630122132,
-     "burn_share": 0.0203048544275724,
+     "one_way_d": 731.2559521269935,
+     "round_trip_d": 1459.206038077691,
+     "burn_share": 0.020340943609709637,
      "propellant_used_share": 1.0000000000000002,
      "return_reserve_ok": true
     }
@@ -2464,5 +2456,5 @@
    "return_reserve_ok": true
   }
  ],
- "inputs_hash": "c897c96a6d5aa502"
+ "inputs_hash": "3571f875854950bf"
 }

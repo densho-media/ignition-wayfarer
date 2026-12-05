@@ -249,7 +249,7 @@ id = "FT-14"
 name = "High-specific-strength field cage"
 status = "APPROVED"
 level = "C"
-decision = "FDA Phase II D3 (owner 2026-12-05 08:21Z): working Track F assumption at 3 MJ/kg; raised to 6 MJ/kg working by owner card 2026-12-05 08:52Z (FT-14B, stronger field cage) so that the 0.5 g ship closes (48 kt with drive coupling only, 58 kt with the whole-ship coupling of FDA Phase II CP3). Not validation."
+decision = "FDA Phase II D3 (owner 2026-12-05 08:21Z): working Track F assumption at 3 MJ/kg; raised to 6 MJ/kg working by owner card 2026-12-05 08:52Z (FT-14B, stronger field cage) so that the 0.5 g ship closes (48 kt with drive coupling only, 61 kt with the whole-ship coupling of FDA Phase II CP3). Not validation."
 principle = "Virial theorem: a structure holding stored magnetic energy W needs at least W / (sigma/rho) of tension-loaded mass. 132 T is 6.9 GPa and 150 T 9.0 GPa of magnetic pressure (Fiji 04 P6, OPEN FUNDAMENTAL)."
 precedent = "High-field magnet reinforcement (stainless, Hastelloy, CFRP overbands); CNT yarns and fibres at 3-10 GPa in short-gauge tests; FT-10 adopts CNT composites for stiffness only."
 limitation = "Bulk structural composites reach about 1.5 MJ/kg at failure (HM CFRP), about 1 MJ/kg working; 24 MJ/kg fibre is about the best short-gauge CNT bundle strength reported, 6x today's best commercial carbon fibre. Long-length CNT fibre, its matrix, joints and qualification do not exist."
@@ -257,9 +257,9 @@ advance = "A CNT-class cage whose values are kept separate: constituent fibre 24
 adopted = { fibre_J_kg = 24.0e6, fibre_volume_fraction = 0.6, matrix_knockdown = 0.625, composite_ultimate_J_kg = 9.0e6, working_factor = 1.5, working_J_kg = 6.0e6, member_efficiency = 0.6, joint_allowance = 0.15, alignment_allowance = 0.03, maintenance_allowance = 0.04, isolation_kg_m2 = 40.0, lattice_to_virial = 0.2, cryostat_to_virial = 0.1 }
 qualification = "Required before any non-fictional claim: fibre lot tensile and creep at 20-1,000 K; coupon, element, member and joint tests; a subscale coil at full stress; fatigue over the burn count; neutron and gamma fluence on fibre and matrix; stored-energy failure (FT-14 failure mode below)."
 failure_mode = "Stored-energy release: 9.6 TJ at 132 T (12.4 TJ at saturation), about 2.3 kt TNT-equivalent. Mitigation: flush dump into the hydrogen reserve, segmented cage, quench detection; the cage must fail inward-safe, never as fragments toward the habitat."
-revision = { id = "FT-14B", status = "ADOPTED (owner card 2026-12-05 08:52Z)", previous = { fibre_J_kg = 12.0e6, working_J_kg = 3.0e6 }, reason = "Drive coupling only: at 3 MJ/kg the 0.5 g ship closes at about 105 kt (1,000 K) / 76 kt (1,100 K), at 6 MJ/kg 48.1 kt. With the whole-ship coupling (CP3) 3 MJ/kg does not close at 0.5 g and 6 MJ/kg gives 58.1 kt (Fortress keel). Alternatives declined: accept the heavy ship; 0.25 g design point with 0.5 g surge." }
+revision = { id = "FT-14B", status = "ADOPTED (owner card 2026-12-05 08:52Z)", previous = { fibre_J_kg = 12.0e6, working_J_kg = 3.0e6 }, reason = "Drive coupling only: at 3 MJ/kg the 0.5 g ship closes at about 105 kt (1,000 K) / 76 kt (1,100 K), at 6 MJ/kg 48.1 kt. With the whole-ship coupling (CP3) 3 MJ/kg does not close at 0.5 g and 6 MJ/kg gives 61.2 kt (Fortress keel). Alternatives declined: accept the heavy ship; 0.25 g design point with 0.5 g surge." }
 dependents = ["drive mass (field system 3.9 kt at the 0.5 g reference)", "departure mass", "FT-10", "stored-energy safety"]
-consequence = "At 3 MJ/kg working (or less) the 0.5 g ship does not converge with the whole-ship coupling; 0.35 g is then the highest closing design point (58 kt at 1,000 K)."
+consequence = "At 3 MJ/kg working (or less) the 0.5 g ship does not converge with the whole-ship coupling; 0.35 g is then the highest closing design point."
 source = "work/fiji-drive-architecture/phase2/fda2.py field_and_cage(), run() closure_scan"
 
 [[technology]]

@@ -277,7 +277,7 @@ production check reports it. None is silently accepted, and none changes canon o
 - [ ] **Fiji Drive initiative: FDA Phase II (owner brief 2026-12-05 08:21Z; branch claude/cloud/fiji-drive-architecture).** Design
       point 0.5 g at loaded departure, F3 Fiji Lattice Core in the canon topology (1 core, manifold, 4 channels, 4 nozzles); FT-12..15
       APPROVED in `data/technology_register.toml` 1.5 (FT-14 at 6 MJ/kg working, owner card 08:52Z), FT-16 PROPOSED. Whole-ship
-      reference (Fortress keel, 1,000 K, 132 T): 58.1 kt departure, 285 MN, 3,416 TW, 626 m. CP1-CP3 done (report
+      reference (Fortress keel, 1,000 K, 132 T): 61.2 kt departure, 299 MN, 3,587 TW, 764 m. CP1-CP3 done (report
       `phase2/REPORT_P2.md`); remaining CP4 (isolated 3D review ship, review page, final report). Open: RP-DOSE scatter, RP-SYN, RP-BOOT,
       PSA structural pass at 285 MN (handed over, waits for the owner). Work in
       `work/fiji-drive-architecture/phase2/`; no production geometry, no Drive edit, no squash or deploy without the owner.
