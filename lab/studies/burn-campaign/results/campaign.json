@@ -1,0 +1,900 @@
+{
+ "study": "burn-campaign",
+ "task": "FX-E10",
+ "fda": {
+  "reserve_t": 839.23,
+  "surge_3g_t_per_h": 708.1,
+  "emergency_10g_t_per_min": 131.13,
+  "ordinary_1p5g_t_per_6h": 1062.0,
+  "source": "FDA Phase III CP1 (claude/cloud/fiji-drive-architecture f02bb7a), FD-S1 modes at departure mass"
+ },
+ "campaign": [
+  {
+   "seg": "ordinary",
+   "what": "Hours of thrust toward the corridor",
+   "g": "ordinary",
+   "theta": 65.0,
+   "s": 21600,
+   "tasks": [
+    {
+     "id": "inspect",
+     "at": 10800,
+     "dur": 3600,
+     "theta": 0.0,
+     "arms": true,
+     "what": "One hour of inspection on the feet"
+    }
+   ]
+  },
+  {
+   "seg": "emergency1",
+   "what": "Debris warning: committed 10 G emergency, 45 s",
+   "g": 10.0,
+   "theta": 90.0,
+   "s": 75,
+   "hold": 45,
+   "tasks": [
+    {
+     "id": "extend",
+     "at": 40,
+     "dur": 3,
+     "within": 5,
+     "what": "Track update near the end of the committed burn: 45 s falls short, extend to 60 s",
+     "extra_s": 15
+    }
+   ]
+  },
+  {
+   "seg": "recover",
+   "what": "Recovery at the base load, lying",
+   "g": "base",
+   "theta": 90.0,
+   "s": 1200,
+   "tasks": []
+  },
+  {
+   "seg": "surge",
+   "what": "3 G surge to regain the trajectory",
+   "g": 3.0,
+   "theta": 65.0,
+   "s": 3600,
+   "tasks": [
+    {
+     "id": "isolate",
+     "at": 1200,
+     "dur": 600,
+     "within": 900,
+     "theta": 0.0,
+     "arms": true,
+     "what": "A hot-loop cell fails: isolate it by hand at its valve block, on the feet"
+    },
+    {
+     "id": "trim",
+     "at": 2700,
+     "dur": 5,
+     "what": "Cut the surge at 45 min to keep the reserve for one more emergency"
+    }
+   ]
+  },
+  {
+   "seg": "emergency2",
+   "what": "Second warning: re-arm and fly a second 10 G emergency, 60 s",
+   "g": 10.0,
+   "theta": 90.0,
+   "s": 90,
+   "hold": 60,
+   "tasks": [
+    {
+     "id": "rearm",
+     "at": 0,
+     "dur": 5,
+     "within": 30,
+     "what": "Re-arm the emergency mode and confirm the new plan"
+    }
+   ]
+  }
+ ],
+ "bodies": {
+  "natural": {
+   "label": "Natural crew",
+   "mods": [],
+   "health": {}
+  },
+  "stack": {
+   "label": "Full Burn Stack",
+   "mods": [
+    "breath",
+    "heart",
+    "vascular",
+    "web",
+    "bone",
+    "metabolic",
+    "neural"
+   ],
+   "health": {}
+  },
+  "stack_heart_half": {
+   "label": "Stack, Burn Heart at half",
+   "mods": [
+    "breath",
+    "heart",
+    "vascular",
+    "web",
+    "bone",
+    "metabolic",
+    "neural"
+   ],
+   "health": {
+    "heart": 0.5
+   }
+  }
+ },
+ "operate_cap": 0.5,
+ "settings": {
+  "corridor": {
+   "label": "Fresh crew, designed ship",
+   "pre_days": 0,
+   "ordinary": 1.5,
+   "base": 0.5
+  },
+  "ignition_day10": {
+   "label": "Day 10 of the First Ignition runaway",
+   "pre_days": 9
+  }
+ },
+ "runs": [
+  {
+   "body": "natural",
+   "label": "Natural crew",
+   "setting": "corridor",
+   "start": {
+    "strain": 0.0,
+    "channel": null,
+    "conscious": true,
+    "g": 0.5
+   },
+   "tasks": [
+    {
+     "seg": "ordinary",
+     "id": "inspect",
+     "what": "One hour of inspection on the feet",
+     "state": "done",
+     "why": null,
+     "at_s": 10800
+    },
+    {
+     "seg": "emergency1",
+     "id": "extend",
+     "what": "Track update near the end of the committed burn: 45 s falls short, extend to 60 s",
+     "state": "done",
+     "why": null,
+     "at_s": 21640
+    },
+    {
+     "seg": "surge",
+     "id": "isolate",
+     "what": "A hot-loop cell fails: isolate it by hand at its valve block, on the feet",
+     "state": "done",
+     "why": null,
+     "at_s": 24075
+    },
+    {
+     "seg": "surge",
+     "id": "trim",
+     "what": "Cut the surge at 45 min to keep the reserve for one more emergency",
+     "state": "done",
+     "why": null,
+     "at_s": 25575
+    },
+    {
+     "seg": "emergency2",
+     "id": "rearm",
+     "what": "Re-arm the emergency mode and confirm the new plan",
+     "state": "done",
+     "why": null,
+     "at_s": 26475
+    }
+   ],
+   "automation": [
+    {
+     "seg": "emergency1",
+     "what": "flight computer flew the committed 45 s at 10 G and the crew-commanded extension to 60 s",
+     "burn_s": 60
+    },
+    {
+     "seg": "surge",
+     "what": "surge flown for 45 min (cut by the crew to keep the reserve)",
+     "burn_s": 2704.5
+    },
+    {
+     "seg": "emergency2",
+     "what": "flight computer flew the committed 60 s at 10 G",
+     "burn_s": 60.0
+    }
+   ],
+   "segments": [
+    {
+     "seg": "ordinary",
+     "lowest_capability": 0.946,
+     "conscious_at_end": true,
+     "strain_at_end": 0.109,
+     "channel": "bone"
+    },
+    {
+     "seg": "emergency1",
+     "lowest_capability": 0.465,
+     "conscious_at_end": true,
+     "strain_at_end": 0.42,
+     "channel": "breath"
+    },
+    {
+     "seg": "recover",
+     "lowest_capability": 0.697,
+     "conscious_at_end": true,
+     "strain_at_end": 0.0,
+     "channel": "breath"
+    },
+    {
+     "seg": "surge",
+     "lowest_capability": 0.53,
+     "conscious_at_end": true,
+     "strain_at_end": 0.65,
+     "channel": "bone"
+    },
+    {
+     "seg": "emergency2",
+     "lowest_capability": 0.396,
+     "conscious_at_end": true,
+     "strain_at_end": 0.637,
+     "channel": "bone"
+    }
+   ],
+   "lowest_capability": 0.396,
+   "conscious": true,
+   "alive": true,
+   "reserve_used_t": 794.2,
+   "reserve_left_t": 45.0,
+   "tasks_done": 5,
+   "tasks_total": 5,
+   "consequences": [],
+   "harm_h": 0.61,
+   "strain_end": 0.637,
+   "channel_end": "bone",
+   "after": {
+    "work_10g_s": 6.7,
+    "work_10g_fresh_s": 45.4,
+    "conscious_10g_s": 86.0,
+    "third_minute_t": 131.13,
+    "reserve_allows_third": false
+   }
+  },
+  {
+   "body": "stack",
+   "label": "Full Burn Stack",
+   "setting": "corridor",
+   "start": {
+    "strain": 0.0,
+    "channel": null,
+    "conscious": true,
+    "g": 0.5
+   },
+   "tasks": [
+    {
+     "seg": "ordinary",
+     "id": "inspect",
+     "what": "One hour of inspection on the feet",
+     "state": "done",
+     "why": null,
+     "at_s": 10800
+    },
+    {
+     "seg": "emergency1",
+     "id": "extend",
+     "what": "Track update near the end of the committed burn: 45 s falls short, extend to 60 s",
+     "state": "done",
+     "why": null,
+     "at_s": 21640
+    },
+    {
+     "seg": "surge",
+     "id": "isolate",
+     "what": "A hot-loop cell fails: isolate it by hand at its valve block, on the feet",
+     "state": "done",
+     "why": null,
+     "at_s": 24075
+    },
+    {
+     "seg": "surge",
+     "id": "trim",
+     "what": "Cut the surge at 45 min to keep the reserve for one more emergency",
+     "state": "done",
+     "why": null,
+     "at_s": 25575
+    },
+    {
+     "seg": "emergency2",
+     "id": "rearm",
+     "what": "Re-arm the emergency mode and confirm the new plan",
+     "state": "done",
+     "why": null,
+     "at_s": 26475
+    }
+   ],
+   "automation": [
+    {
+     "seg": "emergency1",
+     "what": "flight computer flew the committed 45 s at 10 G and the crew-commanded extension to 60 s",
+     "burn_s": 60
+    },
+    {
+     "seg": "surge",
+     "what": "surge flown for 45 min (cut by the crew to keep the reserve)",
+     "burn_s": 2704.5
+    },
+    {
+     "seg": "emergency2",
+     "what": "flight computer flew the committed 60 s at 10 G",
+     "burn_s": 60.0
+    }
+   ],
+   "segments": [
+    {
+     "seg": "ordinary",
+     "lowest_capability": 1.0,
+     "conscious_at_end": true,
+     "strain_at_end": 0.0,
+     "channel": "breath"
+    },
+    {
+     "seg": "emergency1",
+     "lowest_capability": 0.856,
+     "conscious_at_end": true,
+     "strain_at_end": 0.022,
+     "channel": "breath"
+    },
+    {
+     "seg": "recover",
+     "lowest_capability": 0.989,
+     "conscious_at_end": true,
+     "strain_at_end": 0.0,
+     "channel": "breath"
+    },
+    {
+     "seg": "surge",
+     "lowest_capability": 0.999,
+     "conscious_at_end": true,
+     "strain_at_end": 0.0,
+     "channel": "breath"
+    },
+    {
+     "seg": "emergency2",
+     "lowest_capability": 0.856,
+     "conscious_at_end": true,
+     "strain_at_end": 0.0,
+     "channel": "breath"
+    }
+   ],
+   "lowest_capability": 0.856,
+   "conscious": true,
+   "alive": true,
+   "reserve_used_t": 794.2,
+   "reserve_left_t": 45.0,
+   "tasks_done": 5,
+   "tasks_total": 5,
+   "consequences": [],
+   "harm_h": 0.0,
+   "strain_end": 0.0,
+   "channel_end": "breath",
+   "after": {
+    "work_10g_s": 1373.6,
+    "work_10g_fresh_s": 1373.6,
+    "conscious_10g_s": 1613.57,
+    "third_minute_t": 131.13,
+    "reserve_allows_third": false
+   }
+  },
+  {
+   "body": "stack_heart_half",
+   "label": "Stack, Burn Heart at half",
+   "setting": "corridor",
+   "start": {
+    "strain": 0.0,
+    "channel": null,
+    "conscious": true,
+    "g": 0.5
+   },
+   "tasks": [
+    {
+     "seg": "ordinary",
+     "id": "inspect",
+     "what": "One hour of inspection on the feet",
+     "state": "done",
+     "why": null,
+     "at_s": 10800
+    },
+    {
+     "seg": "emergency1",
+     "id": "extend",
+     "what": "Track update near the end of the committed burn: 45 s falls short, extend to 60 s",
+     "state": "done",
+     "why": null,
+     "at_s": 21640
+    },
+    {
+     "seg": "surge",
+     "id": "isolate",
+     "what": "A hot-loop cell fails: isolate it by hand at its valve block, on the feet",
+     "state": "done",
+     "why": null,
+     "at_s": 24075
+    },
+    {
+     "seg": "surge",
+     "id": "trim",
+     "what": "Cut the surge at 45 min to keep the reserve for one more emergency",
+     "state": "done",
+     "why": null,
+     "at_s": 25575
+    },
+    {
+     "seg": "emergency2",
+     "id": "rearm",
+     "what": "Re-arm the emergency mode and confirm the new plan",
+     "state": "done",
+     "why": null,
+     "at_s": 26475
+    }
+   ],
+   "automation": [
+    {
+     "seg": "emergency1",
+     "what": "flight computer flew the committed 45 s at 10 G and the crew-commanded extension to 60 s",
+     "burn_s": 60
+    },
+    {
+     "seg": "surge",
+     "what": "surge flown for 45 min (cut by the crew to keep the reserve)",
+     "burn_s": 2704.5
+    },
+    {
+     "seg": "emergency2",
+     "what": "flight computer flew the committed 60 s at 10 G",
+     "burn_s": 60.0
+    }
+   ],
+   "segments": [
+    {
+     "seg": "ordinary",
+     "lowest_capability": 1.0,
+     "conscious_at_end": true,
+     "strain_at_end": 0.0,
+     "channel": "breath"
+    },
+    {
+     "seg": "emergency1",
+     "lowest_capability": 0.846,
+     "conscious_at_end": true,
+     "strain_at_end": 0.046,
+     "channel": "breath"
+    },
+    {
+     "seg": "recover",
+     "lowest_capability": 0.977,
+     "conscious_at_end": true,
+     "strain_at_end": 0.0,
+     "channel": "breath"
+    },
+    {
+     "seg": "surge",
+     "lowest_capability": 0.974,
+     "conscious_at_end": true,
+     "strain_at_end": 0.0,
+     "channel": "breath"
+    },
+    {
+     "seg": "emergency2",
+     "lowest_capability": 0.846,
+     "conscious_at_end": true,
+     "strain_at_end": 0.023,
+     "channel": "breath"
+    }
+   ],
+   "lowest_capability": 0.846,
+   "conscious": true,
+   "alive": true,
+   "reserve_used_t": 794.2,
+   "reserve_left_t": 45.0,
+   "tasks_done": 5,
+   "tasks_total": 5,
+   "consequences": [],
+   "harm_h": 0.0,
+   "strain_end": 0.023,
+   "channel_end": "breath",
+   "after": {
+    "work_10g_s": 799.01,
+    "work_10g_fresh_s": 818.73,
+    "conscious_10g_s": 941.53,
+    "third_minute_t": 131.13,
+    "reserve_allows_third": false
+   }
+  },
+  {
+   "body": "natural",
+   "label": "Natural crew",
+   "setting": "ignition_day10",
+   "start": {
+    "strain": 0.003,
+    "channel": "metabolic",
+    "conscious": true,
+    "g": 1.247
+   },
+   "tasks": [
+    {
+     "seg": "ordinary",
+     "id": "inspect",
+     "what": "One hour of inspection on the feet",
+     "state": "done",
+     "why": null,
+     "at_s": 10800
+    },
+    {
+     "seg": "emergency1",
+     "id": "extend",
+     "what": "Track update near the end of the committed burn: 45 s falls short, extend to 60 s",
+     "state": "done",
+     "why": null,
+     "at_s": 21640
+    },
+    {
+     "seg": "surge",
+     "id": "isolate",
+     "what": "A hot-loop cell fails: isolate it by hand at its valve block, on the feet",
+     "state": "done",
+     "why": null,
+     "at_s": 24075
+    },
+    {
+     "seg": "surge",
+     "id": "trim",
+     "what": "Cut the surge at 45 min to keep the reserve for one more emergency",
+     "state": "done",
+     "why": null,
+     "at_s": 25575
+    },
+    {
+     "seg": "emergency2",
+     "id": "rearm",
+     "what": "Re-arm the emergency mode and confirm the new plan",
+     "state": "failed",
+     "why": "capability lost while doing it",
+     "at_s": 26475
+    }
+   ],
+   "automation": [
+    {
+     "seg": "emergency1",
+     "what": "flight computer flew the committed 45 s at 10 G and the crew-commanded extension to 60 s",
+     "burn_s": 60
+    },
+    {
+     "seg": "surge",
+     "what": "surge flown for 45 min (cut by the crew to keep the reserve)",
+     "burn_s": 2704.5
+    },
+    {
+     "seg": "emergency2",
+     "what": "flight computer flew the committed 60 s at 10 G",
+     "burn_s": 60.0
+    }
+   ],
+   "segments": [
+    {
+     "seg": "ordinary",
+     "lowest_capability": 0.998,
+     "conscious_at_end": true,
+     "strain_at_end": 0.005,
+     "channel": "metabolic"
+    },
+    {
+     "seg": "emergency1",
+     "lowest_capability": 0.466,
+     "conscious_at_end": true,
+     "strain_at_end": 0.423,
+     "channel": "breath"
+    },
+    {
+     "seg": "recover",
+     "lowest_capability": 0.696,
+     "conscious_at_end": true,
+     "strain_at_end": 0.024,
+     "channel": "vascular"
+    },
+    {
+     "seg": "surge",
+     "lowest_capability": 0.53,
+     "conscious_at_end": true,
+     "strain_at_end": 0.9,
+     "channel": "bone"
+    },
+    {
+     "seg": "emergency2",
+     "lowest_capability": 0.323,
+     "conscious_at_end": true,
+     "strain_at_end": 0.892,
+     "channel": "bone"
+    }
+   ],
+   "lowest_capability": 0.323,
+   "conscious": true,
+   "alive": true,
+   "reserve_used_t": 794.2,
+   "reserve_left_t": 45.0,
+   "tasks_done": 4,
+   "tasks_total": 5,
+   "consequences": [
+    "the second emergency is not re-armed: the flight computer keeps the ship on its last committed plan"
+   ],
+   "harm_h": 0.61,
+   "strain_end": 0.892,
+   "channel_end": "bone",
+   "after": {
+    "work_10g_s": 3.8,
+    "work_10g_fresh_s": 45.4,
+    "conscious_10g_s": 83.1,
+    "third_minute_t": 131.13,
+    "reserve_allows_third": false
+   }
+  },
+  {
+   "body": "stack",
+   "label": "Full Burn Stack",
+   "setting": "ignition_day10",
+   "start": {
+    "strain": 0.0,
+    "channel": null,
+    "conscious": true,
+    "g": 1.247
+   },
+   "tasks": [
+    {
+     "seg": "ordinary",
+     "id": "inspect",
+     "what": "One hour of inspection on the feet",
+     "state": "done",
+     "why": null,
+     "at_s": 10800
+    },
+    {
+     "seg": "emergency1",
+     "id": "extend",
+     "what": "Track update near the end of the committed burn: 45 s falls short, extend to 60 s",
+     "state": "done",
+     "why": null,
+     "at_s": 21640
+    },
+    {
+     "seg": "surge",
+     "id": "isolate",
+     "what": "A hot-loop cell fails: isolate it by hand at its valve block, on the feet",
+     "state": "done",
+     "why": null,
+     "at_s": 24075
+    },
+    {
+     "seg": "surge",
+     "id": "trim",
+     "what": "Cut the surge at 45 min to keep the reserve for one more emergency",
+     "state": "done",
+     "why": null,
+     "at_s": 25575
+    },
+    {
+     "seg": "emergency2",
+     "id": "rearm",
+     "what": "Re-arm the emergency mode and confirm the new plan",
+     "state": "done",
+     "why": null,
+     "at_s": 26475
+    }
+   ],
+   "automation": [
+    {
+     "seg": "emergency1",
+     "what": "flight computer flew the committed 45 s at 10 G and the crew-commanded extension to 60 s",
+     "burn_s": 60
+    },
+    {
+     "seg": "surge",
+     "what": "surge flown for 45 min (cut by the crew to keep the reserve)",
+     "burn_s": 2704.5
+    },
+    {
+     "seg": "emergency2",
+     "what": "flight computer flew the committed 60 s at 10 G",
+     "burn_s": 60.0
+    }
+   ],
+   "segments": [
+    {
+     "seg": "ordinary",
+     "lowest_capability": 1.0,
+     "conscious_at_end": true,
+     "strain_at_end": 0.0,
+     "channel": "breath"
+    },
+    {
+     "seg": "emergency1",
+     "lowest_capability": 0.856,
+     "conscious_at_end": true,
+     "strain_at_end": 0.024,
+     "channel": "breath"
+    },
+    {
+     "seg": "recover",
+     "lowest_capability": 0.988,
+     "conscious_at_end": true,
+     "strain_at_end": 0.0,
+     "channel": "breath"
+    },
+    {
+     "seg": "surge",
+     "lowest_capability": 0.999,
+     "conscious_at_end": true,
+     "strain_at_end": 0.0,
+     "channel": "breath"
+    },
+    {
+     "seg": "emergency2",
+     "lowest_capability": 0.856,
+     "conscious_at_end": true,
+     "strain_at_end": 0.006,
+     "channel": "breath"
+    }
+   ],
+   "lowest_capability": 0.856,
+   "conscious": true,
+   "alive": true,
+   "reserve_used_t": 794.2,
+   "reserve_left_t": 45.0,
+   "tasks_done": 5,
+   "tasks_total": 5,
+   "consequences": [],
+   "harm_h": 0.0,
+   "strain_end": 0.006,
+   "channel_end": "breath",
+   "after": {
+    "work_10g_s": 1367.93,
+    "work_10g_fresh_s": 1373.6,
+    "conscious_10g_s": 1607.9,
+    "third_minute_t": 131.13,
+    "reserve_allows_third": false
+   }
+  },
+  {
+   "body": "stack_heart_half",
+   "label": "Stack, Burn Heart at half",
+   "setting": "ignition_day10",
+   "start": {
+    "strain": 0.0,
+    "channel": null,
+    "conscious": true,
+    "g": 1.247
+   },
+   "tasks": [
+    {
+     "seg": "ordinary",
+     "id": "inspect",
+     "what": "One hour of inspection on the feet",
+     "state": "done",
+     "why": null,
+     "at_s": 10800
+    },
+    {
+     "seg": "emergency1",
+     "id": "extend",
+     "what": "Track update near the end of the committed burn: 45 s falls short, extend to 60 s",
+     "state": "done",
+     "why": null,
+     "at_s": 21640
+    },
+    {
+     "seg": "surge",
+     "id": "isolate",
+     "what": "A hot-loop cell fails: isolate it by hand at its valve block, on the feet",
+     "state": "done",
+     "why": null,
+     "at_s": 24075
+    },
+    {
+     "seg": "surge",
+     "id": "trim",
+     "what": "Cut the surge at 45 min to keep the reserve for one more emergency",
+     "state": "done",
+     "why": null,
+     "at_s": 25575
+    },
+    {
+     "seg": "emergency2",
+     "id": "rearm",
+     "what": "Re-arm the emergency mode and confirm the new plan",
+     "state": "done",
+     "why": null,
+     "at_s": 26475
+    }
+   ],
+   "automation": [
+    {
+     "seg": "emergency1",
+     "what": "flight computer flew the committed 45 s at 10 G and the crew-commanded extension to 60 s",
+     "burn_s": 60
+    },
+    {
+     "seg": "surge",
+     "what": "surge flown for 45 min (cut by the crew to keep the reserve)",
+     "burn_s": 2704.5
+    },
+    {
+     "seg": "emergency2",
+     "what": "flight computer flew the committed 60 s at 10 G",
+     "burn_s": 60.0
+    }
+   ],
+   "segments": [
+    {
+     "seg": "ordinary",
+     "lowest_capability": 1.0,
+     "conscious_at_end": true,
+     "strain_at_end": 0.0,
+     "channel": "breath"
+    },
+    {
+     "seg": "emergency1",
+     "lowest_capability": 0.846,
+     "conscious_at_end": true,
+     "strain_at_end": 0.048,
+     "channel": "breath"
+    },
+    {
+     "seg": "recover",
+     "lowest_capability": 0.977,
+     "conscious_at_end": true,
+     "strain_at_end": 0.0,
+     "channel": "breath"
+    },
+    {
+     "seg": "surge",
+     "lowest_capability": 0.974,
+     "conscious_at_end": true,
+     "strain_at_end": 0.0,
+     "channel": "breath"
+    },
+    {
+     "seg": "emergency2",
+     "lowest_capability": 0.846,
+     "conscious_at_end": true,
+     "strain_at_end": 0.03,
+     "channel": "breath"
+    }
+   ],
+   "lowest_capability": 0.846,
+   "conscious": true,
+   "alive": true,
+   "reserve_used_t": 794.2,
+   "reserve_left_t": 45.0,
+   "tasks_done": 5,
+   "tasks_total": 5,
+   "consequences": [],
+   "harm_h": 0.0,
+   "strain_end": 0.03,
+   "channel_end": "breath",
+   "after": {
+    "work_10g_s": 792.47,
+    "work_10g_fresh_s": 818.73,
+    "conscious_10g_s": 934.98,
+    "third_minute_t": 131.13,
+    "reserve_allows_third": false
+   }
+  }
+ ],
+ "inputs_hash": "c9e8225ba0463ac9"
+}

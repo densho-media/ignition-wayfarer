@@ -35,3 +35,13 @@
 /* the chart answers a touch: sideways drags move the crosshair, up and down still scrolls the page */
 #hg-view { touch-action: pan-y; }
 #e-single-t { overflow-x: auto; } #e-single-t td, #e-single-t th { padding-right: 8px; }
+/* FX-M5 the working week (web/engineering/week.js) */
+.hg-week { border: 1px solid var(--line-strong); border-radius: 6px; padding: 10px 12px; background: var(--surface-1); margin: 12px 0; }
+.hg-week .wk-controls { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+.hg-week .wk-controls label { display: flex; gap: 8px; align-items: center; min-height: 40px; }
+.hg-week output { font-family: var(--mono); color: var(--ink-strong); min-width: 5ch; }
+.hg-week canvas { display: block; width: 100%; border-radius: 4px; margin: 6px 0; }
+.hg-week .wk-ladder { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 4px; }
+.hg-week .wk-ladder li { border-left: 3px solid var(--line-strong); padding: 2px 8px; }
+.hg-week .wk-ladder li.ok { border-color: var(--good); } .hg-week .wk-ladder li.no { border-color: var(--bad); }
+.hg-week .wk-verdict { font-size: 18px; } .hg-week .bad { color: var(--bad); }

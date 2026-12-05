@@ -9,6 +9,37 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 STUDY = ROOT / 'lab/studies/fortress-flight/results/flight.json'
+CAMPAIGN = ROOT / 'lab/studies/burn-campaign/results/campaign.json'
+
+
+def campaign_html():
+    """FX-E10 (lab/studies/burn-campaign, read only): linked burns, a surge and a hand repair; where the body decides and where the ship."""
+    if not CAMPAIGN.exists():
+        return ''
+    r = json.loads(CAMPAIGN.read_text()); R = {(x['setting'], x['body']): x for x in r['runs']}
+    t = lambda v: 'over 60 days' if v is None else f'{v:,.0f} s' if v < 600 else f'{v / 60:,.0f} min'
+    steps = ''.join(f'<li>{esc(c["what"])}' + ''.join(f'; <i>{esc(k["what"].lower())}</i>' for k in c['tasks']) + '</li>' for c in r['campaign'])
+    rows = ''
+    for st, S in r['settings'].items():
+        for b in r['bodies']:
+            x = R[(st, b)]; lost = [{'rearm': 're-arm', 'isolate': 'repair', 'extend': 'extend', 'trim': 'trim', 'inspect': 'inspection'}[k['id']] for k in x['tasks'] if k['state'] != 'done']
+            rows += (f'<tr><td>{esc(S["label"])}</td><td>{esc(x["label"])}</td><td>{x["tasks_done"]} of {x["tasks_total"]}{" (lost: " + ", ".join(lost) + ")" if lost else ""}</td>'
+                     f'<td class="num">{x["lowest_capability"]:.2f}</td><td class="num">{100 * x["strain_end"]:.0f} %</td><td class="num">{x["harm_h"]:g} h</td>'
+                     f'<td class="num">{t(x["after"]["work_10g_s"])} of {t(x["after"]["work_10g_fresh_s"])}</td></tr>')
+    n, s0, nd = R[('corridor', 'natural')], R[('corridor', 'stack')], R[('ignition_day10', 'natural')]
+    return f'''<section id="campaign"><h2>When the first manoeuvre is not enough</h2>
+<p>One emergency is a test of a minute. A campaign is a chain of them, and the body carries each one into the next. The same model lives through a sequence on the
+  Fiji Drive ship {cls("ESTIMATE")}:</p><ol>{steps}</ol>
+<p>The flight computer flies every committed burn to its end, conscious crew or not. What it does not do is new judgment (extend, trim, re-arm) or the repair at the valve block,
+  which in this layout has no remote actuator (a named limited-automation choice). Each needs a capable crew member.</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Setting</th><th>Crew</th><th>Tasks done</th><th>Lowest capability</th><th>Strain carried at the end</th><th>Hours above half strain</th>
+  <th>Work time left for a third 10 G emergency</th></tr></thead><tbody>{rows}</tbody></table></div>
+<p><b>A natural crew can do it once, by spending itself.</b> Fresh, it finishes every task but ends with {100 * n["strain_end"]:.0f} % of its endurance used and {t(n["after"]["work_10g_s"])} of working time
+  left at 10 G. On day 10 of the First Ignition runaway it loses the second re-arm. <b>The Burn Stack does it with margin</b> ({t(s0["after"]["work_10g_s"])} left).
+  <b>Then the ship decides:</b> {s0["reserve_left_t"]:.0f} t of the {r["fda"]["reserve_t"]:.0f} t reserve remain, and a third 10 G minute needs {r["fda"]["emergency_10g_t_per_min"]:.0f} t.
+  When the plan fails a third time, the stack crew is limited by reaction mass, the natural crew by its own body.</p>
+<p class="meta">Drive numbers: the Fiji Drive study's working values (FD-S1 at constant jet power). The natural body is the unchanged model; standing and working at 3 G for ten minutes is outside the measured data.</p></section>'''
+
 
 HEAD = '''
 <link rel="stylesheet" href="../ignition.css">
@@ -86,6 +117,7 @@ reaction mass and loads the core to about {100 * nat["peak_structure_use"]:.0f} 
 needs for a new decision. When the track update widens the cloud, the flight computer keeps flying the committed burn, which is all it may do without a crew command, and the ship is
 {abs(nat["clear_m"]) / 1e3:.0f} km short. With the Burn Stack the pilot stays at {stk["lowest_capability"]:.2f}, extends the burn and clears by {stk["clear_m"] / 1e3:.0f} km.
 Caught upright, neither body gets to the couch in time.</p>
+{campaign_html()}
 <details><summary>All reference runs (the study's scripted pilot)</summary>
 <div class="scroll" tabindex="0"><table><thead><tr><th>Ship</th><th>Crew</th><th>Plan</th><th>Peak G</th><th>Off track</th><th>Result</th><th>Lowest capability</th><th>Extended by</th><th>Reaction mass</th><th>Core load</th></tr></thead><tbody>{rows}</tbody></table></div>
 <p class="meta">The cloud edge is first estimated {S["cloud_half_width_m"] / 1e3:.0f} km from the track and updated to {S["cloud_half_width_update_m"] / 1e3:.0f} km at {S["update_s"]:.0f} s; it

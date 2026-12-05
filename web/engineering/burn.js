@@ -13,7 +13,8 @@ const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const lerp = (a, b, t) => a + (b - a) * t;
 const ease = t => t * t * (3 - 2 * t);
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-const DATA = '../human-g/human_g.json', ENG = '../human-g/';   // relative to the page (engineering/burn/), not to this script
+const DATA = '../human-g/human_g.json', ENG = '../human-g/';
+const PANO = '../couch_pano.webp';   // MODEL: the berth room of ring A seen from its burn couch, rendered from the saved ship (couch_view.py)   // relative to the page (engineering/burn/), not to this script
 const RUN = { g: 6, theta: 90, base: 0.6, onset: 0.5, lead: 4 };  // the research load of the chapter being flown: cruise, then 0.5 G/s up to its load
 // The Burn Cascade, one chapter per Burnmod. Each chapter: fly a burn with the body as it is, reach its limit, look inside, meet the
 // discovery, fit it, fly again. All numbers come from the model; the chapter only chooses the load, the posture and the words.
@@ -306,13 +307,25 @@ function buildStation() {
   for (const sx of [-1, 1]) room.add(limb([sx * 0.2, -0.6, 2.95], [sx * 0.2, 3.3, 2.95], 0.02, frame));
   for (let i = 0; i < 12; i++) room.add(limb([-0.2, -0.4 + i * 0.32, 2.95], [0.2, -0.4 + i * 0.32, 2.95], 0.014, frame));
   for (let i = 0; i < 4; i++) { const a = Math.PI * (0.25 + 0.5 * i), strip = box(0.07, 2.6, 0.03, new THREE.MeshBasicMaterial({ color: '#BFD4EA' }), 2.62 * Math.cos(a), 1.6, 0.4 + 2.62 * Math.sin(a)); strip.lookAt(0, 1.6, 0.4); room.add(strip); (S.strips ||= []).push(strip); }
-  // the neighbours: five more couches round the deck, crew lying the same way
+  // the neighbours: five more couches round the deck, crew lying the same way (the generated room only)
   for (const a of [-1.15, -0.55, 0.55, 1.15, 2.2]) {
     const g = new THREE.Group(), r = 1.55; g.position.set(r * Math.sin(a), 0, 0.4 + r * Math.cos(a) - 0.4); g.rotation.y = a;
     g.add(box(0.6, 0.08, 1.7, pad, 0, -0.07, 0.3), ball(0.2, 0.13, 0.25, suit, 0, 0.09, -0.13), ball(0.1, 0.1, 0.11, suitDark, 0, 0.1, -0.5, 16));
     for (const sx of [-1, 1]) g.add(limb([sx * 0.11, 0.1, 0.36], [sx * 0.135, 0.5, 0.74], 0.075, suit), limb([sx * 0.135, 0.5, 0.74], [sx * 0.13, 0.27, 1.2], 0.06, suit));
-    sc.add(g);
+    room.add(g);
   }
+  // the real room: the berth sector's burn couch, rendered from the built ship. Its panorama looks at the bow with the head end up;
+  // here the bow is +y and the head -z, so the background turns the panorama's (bow, head, right) = (+x, +y, +z) onto (+y, -z, -x).
+  new THREE.TextureLoader().load(PANO, tex => {
+    tex.mapping = THREE.EquirectangularReflectionMapping; tex.colorSpace = THREE.SRGBColorSpace; S.pano = tex; S.useShip = true;
+    sc.background = tex; sc.backgroundIntensity = 0.85; sc.fog = null; room.visible = false; S.panoTurn(false);
+  }, undefined, () => {});
+  S.panoTurn = upright => {
+    const m = new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, -1), new THREE.Vector3(-1, 0, 0));
+    if (upright) m.premultiply(new THREE.Matrix4().makeRotationX(-Math.PI / 2));
+    // three samples the background with makeRotationFromEuler(-rotation): give it the Euler of the inverse, negated
+    const e = new THREE.Euler().setFromRotationMatrix(m.invert()); sc.backgroundRotation.set(-e.x, -e.y, -e.z);
+  };
   S.camera.position.set(0, 0.3, -0.5); S.camera.up.set(0, 0.25, -1); S.look = new THREE.Vector3(0, 0.72, 0.66); S.camera.lookAt(S.look);
   return S;
 }
@@ -359,6 +372,7 @@ function updateStation(S, R, P, dt) {
   const k = 9.81 * Math.max(0.05, g) / 0.25; S.swing.v += (-k * Math.sin(S.swing.a) - 0.9 * S.swing.v) * Math.min(dt, 0.03); S.swing.a += S.swing.v * Math.min(dt, 0.03);
   if (ui.motion) S.swing.v += 0.6 * thrust * (Math.sin(S.t * 31) * 0.5) * dt;
   S.tag.rotation.z = S.swing.a; S.tag.rotation.x = C.posture === 'upright' ? -Math.PI / 2 : 0;
+  if (S.pano && S.upright !== (C.posture === 'upright')) { S.upright = C.posture === 'upright'; S.panoTurn(S.upright); }
   S.room.rotation.x = C.posture === 'upright' ? -Math.PI / 2 : 0; S.room.position.set(0, C.posture === 'upright' ? 0.75 : 0, C.posture === 'upright' ? 1.75 : 0);
   const heavy = P ? P.heavy : 0; S.hands.forEach((h, i) => { h.rotation.z = ui.motion ? 0.03 * heavy * Math.sin(S.t * 17 + i) : 0; });
   const alarm = R && R.r ? clamp((0.7 - R.r.capability) / 0.25) : 0; S.warn.intensity = 9 * alarm * (0.6 + 0.4 * Math.sin(S.t * 5)); S.key.intensity = 22 - 8 * alarm;
@@ -618,6 +632,6 @@ async function boot() {
   $$('#b-chap button').forEach(b => { b.onclick = () => chapter(b.value); });
   addEventListener('resize', resize); resize(); chapter(location.hash.slice(1)); drawScreen(station, null);
   ui.last = performance.now(); ui.raf = requestAnimationFrame(frame);
-  window.__burn = { ready: true, ui, skip, startRun, toAnatomy, toDiscovery, fit, chapter, stack, RUN };
+  window.__burn = { ready: true, ui, skip, startRun, toAnatomy, toDiscovery, fit, chapter, stack, RUN, station };
 }
 boot();

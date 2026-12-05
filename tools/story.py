@@ -700,15 +700,42 @@ def runaway_table():
                    f'<td class="num">{t(r["operate_couch_s"]["natural"])}</td><td class="num">{t(r["operate_couch_s"]["stack"])}</td></tr>' for r in fi['flow_rows'])
     k2 = next(r for r in fi['rows'] if r['k'] == 2.0)
     return f'''<h3>What the engineering says about the event</h3>
-<p>{tag("RESEARCH")} The story sets no numbers, so this is a sweep over the two ways a drive can run away at the {fi["departure_t"]:,.0f} t departure mass, not a
-  reconstruction. <b>More power</b> is a heat event first: heat and structure both give out near {fi["k_heat_steady"]:.2f} times the canon power, and at twice the
-  power the hot loop's buffer lasts {k2["buffer_s"]:.0f} s while the ship feels only {k2["g"]:.2f} G. <b>More flow</b> at the same power (a collapsing exhaust
-  velocity) is a high-G event that spends the reaction mass within the hour, which is how the story's acceleration and its reaction-mass reveal fit the physics:</p>
+<p>{tag("RESEARCH")} The story sets no numbers. A drive can run away in two ways. <b>More flow</b> at the same power (a collapsing exhaust
+  velocity) gives high G but spends the whole tank within hours, which does not fit days of outward acceleration:</p>
 <div class="scroll" tabindex="0"><table><thead><tr><th>Load</th><th>Exhaust velocity</th><th>Flow</th><th>Propellant gone in</th><th>WSI-1.1 structure</th>
   <th>Fortress-F core</th><th>Natural crew works</th><th>Burn Stack works</th></tr></thead><tbody>{rows}</tbody></table></div>
-<p class="meta">The released WSI-1.1 carries 0.19 G; the story's acceleration needs a Fortress-class structure. That is recorded for the story owner as a
-  story-dependent issue, not resolved by changing the ship or the story. Crew times: working ability on the couch at a steady load (Human limits model).
-  <a href="../flight/">Fly the turn and the burn in High-G flight</a>.</p>'''
+<p class="meta">Swept on the released WSI-1.1 ({fi["departure_t"]:,.0f} t, canon power). The released ship carries 0.19 G, so any version of the event needs a
+  Fortress-class structure. Crew times: working ability on the couch at a steady load (Human limits model).</p>{candidate_html()}'''
+
+
+def candidate_html():
+    """FX-E4 preferred candidate (lab/studies/first-ignition, read only): a power runaway at the lattice's self-feeding limit."""
+    p = ROOT / 'lab/studies/first-ignition/results/first_ignition.json'
+    if not p.exists():
+        return ''
+    r = json.loads(p.read_text()); c = {x['id']: x for x in r['candidates']}; C = c[r['preferred']]; b, h = C['burn'], C['heat']
+    cr, st, dl = r['crew'], r['structure'], r['deadline']; X = cr['limit_crossing']; nat = cr['bodies']['natural']
+    rows = ''.join(f'<tr><td>{esc(x["name"])}</td><td class="num">{x["burn"]["g_start"]:.2f} to {x["burn"]["g_end"]:.2f} G</td>'
+                   f'<td class="num">{x["burn"]["duration_h"] / 24:.1f} days</td><td class="num">{x["heat"]["T_needed_K"]:,.0f} K</td><td>{x["verdict"].capitalize()}</td></tr>'
+                   for x in r['candidates'])
+    return f'''<h3>The preferred candidate: a power runaway that lasts days</h3>
+<p>{tag("RESEARCH")} On the Fiji Drive ship of the drive study ({r["fda"]["departure_t"]:,.0f} t, working values, not yet owner-selected) the lattice runs hot, its field
+  follows the temperature to saturation and fusion follows the field, so the power feeds itself to {r["fda"]["k_self_max"]:.2f} times and holds there: saturation is a stable point. At the canon exhaust
+  velocity that gives <b>{b["g_start"]:.2f} G at ignition, rising to {b["g_end"]:.2f} G</b> as the tank empties: {C["to_mission_v"]["duration_h"] / 24:.1f} days to 0.016 c,
+  {b["duration_h"] / 24:.1f} days to an empty tank. The radiators must run at {h["T_needed_K"]:,.0f} K, hotter than any adopted design but still physical; losing about
+  {100 * h["area_loss_to_ceiling"]:.0f} % of the radiating cells drives the rest to the 3,000 K ceiling (the thermal crisis). Cutting the fuel would end it in a tenth of a second,
+  but the fuel gating and the field dump sit in the same overheated lattice district, and the heat that started the runaway disables both (the failed
+  shutdown, a common-cause failure). The {r["shutdown"]["field_TJ"]:g} TJ of stored field is then a second hazard.</p>
+<p><b>Why the Burn Stack matters here.</b> The load is moderate but it lasts. A natural crew can keep working sustainably until day {X["natural.sustainable"]["day"]:.1f},
+  stops being able to do the work around day {X["natural.operational"]["day"]:.0f} and loses consciousness on day {nat["lost_consciousness"]["day"]}, while lying still
+  as passengers they would live through all of it. A Burn Stack crew keeps working to the empty tank. <b>The deadline:</b> cut by day
+  {dl["latest_cut_to_stop_and_return_at_same_speed"]["days_to_cut"]:.1f} and the ship can stop and come home as fast as it left; by day
+  {dl["latest_cut_to_stop"]["days_to_cut"]:.1f} it can only just stop; cut at the canon {dl["canon_days"]:g} days and it returns at {dl["cut_at_canon_days"]["return_after_stop_c"]:.4f} c,
+  so the ordinary way home is gone. The structure holds ({100 * st["emergency_use"]:.0f} % of the braced core's 10 g case) but passes its 1.5 g sustained case on day
+  {st["day_above_sustained_case"]:.1f}.</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Mechanism</th><th>Load</th><th>Lasts</th><th>Radiators</th><th>Verdict</th></tr></thead><tbody>{rows}</tbody></table></div>
+<p class="meta">A candidate, not canon: under review with the Fiji Drive study, and the story owner decides. The released ship and the story are unchanged.
+  <a href="../flight/">Fly an emergency in High-G flight</a> · <a href="../human-g/#week">the working week on Human limits</a>.</p>'''
 
 
 
@@ -2792,6 +2819,9 @@ def build(root, site, revision=None, built=None, play=True):
             import story_flight
             if story_flight.build(data, out / 'flight', revision, built, page):
                 pages.append('engineering/flight/index.html')
+            import story_fortress
+            if story_fortress.build(out / 'fortress', revision, built, page):
+                pages.append('engineering/fortress/index.html')
         if data and data.get('contract') == 'WF_SELECTIVE_FUSION' and not fusion:
             fusion = fusion_page(e, data, out / 'fusion', revision, built)
             pages.append('engineering/fusion/index.html')

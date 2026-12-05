@@ -73,6 +73,56 @@ def living_html(d):
   {cls("ESTIMATE")} energy: {esc(L["energy"]["basis"])}</p>
 <details><summary>What this model does not count</summary><ul>{nm}</ul></details></section>'''
 
+def week_data():
+    """FX-M5: the working week under thrust (lab/studies/sustained-burn, read only): schedule, rules, bodies, limits and verdicts."""
+    f = LAB / 'sustained-burn' / 'results' / 'sustained.json'
+    if not f.exists():
+        return None
+    r = json.loads(f.read_text())
+    keep = {k: r[k] for k in ('schedule', 'passenger', 'rules', 'bodies', 'loads', 'days', 'dt_s', 'compression', 'operate_cap', 'limits', 'not_modelled')}
+    keep['grid'] = [{k: x[k] for k in ('body', 'g', 'verdict', 'why', 'lost_consciousness', 'strain_growth_per_day', 'harm_h')} for x in r['grid']]
+    return keep
+
+
+VERDICT_WORD = {'SUSTAINABLE': 'Sustainable', 'OPERATIONAL': 'Works, not sustainable', 'CONSCIOUS': 'Conscious, cannot work',
+                'SURVIVES': 'Survives, loses consciousness', 'DOES NOT SURVIVE': 'Does not survive'}
+
+
+def week_html(W):
+    """FX-M5: four verdicts kept apart, the limits table, and the week player (web/engineering/week.js)."""
+    if not W:
+        return ''
+    g = lambda v: 'below 1.0' if v is None else f'{v:.2f} G'
+    lim = ''.join(f'<tr><td>{esc(W["bodies"][b]["label"])}</td>' + ''.join(f'<td class="num">{g(L[k])}</td>' for k in ('passenger', 'conscious', 'operational', 'sustainable')) + '</tr>'
+                  for b, L in W['limits'].items())
+    at = lambda b, x: next(r for r in W['grid'] if r['body'] == b and r['g'] == x)
+    cells = lambda x: ''.join(f'<td>{VERDICT_WORD[at(b, x)["verdict"]]}</td>' for b in W['bodies'])
+    grid = ''.join(f'<tr><td>{x:g} G</td>{cells(x)}</tr>' for x in (1.25, 1.5, 2.0, 3.0, 3.5))
+    sched = ''.join(f'<li><b>{b["h"]:g} h {esc(b["block"])}</b>: {esc(b["what"])}</li>' for b in W['schedule'])
+    bodies = ''.join(f'<option value="{b}"{" selected" if b == "natural" else ""}>{esc(B["label"])}</option>' for b, B in W['bodies'].items())
+    nm = ''.join(f'<li><b>{esc(k.capitalize())}.</b> {esc(v)}</li>' for k, v in W['not_modelled'].items())
+    nat, st = W['limits']['natural'], W['limits']['stack']
+    return f'''<section id="week"><h2>A working week under thrust</h2>
+<p><b>Conscious is not the same as able to keep going.</b> A crew under days of thrust must sleep, eat, keep watch and repair the ship every day, and wake up no more
+  tired than the day before. The same body model lives through a {W["days"]}-day schedule and four verdicts are kept apart: it <b>survives</b>, it stays <b>conscious</b>,
+  it does the day's <b>work</b>, and the week is <b>sustainable</b> (sleep restores every body system, the strain carried into each morning does not grow, no hours in the strain range counted as harm).</p>
+<p>A natural crew lies through a week at {g(nat["passenger"])} as passengers, keeps working to {g(nat["operational"])}, and can keep it up at {g(nat["sustainable"])}. With the full Burn Stack those become
+  {g(st["passenger"])}, {g(st["operational"])} and {g(st["sustainable"])}: a 1.5 G cruise needs the stack, and so does a crew that has to work through 3 G for days.</p>
+<div class="hg-week" id="wk">
+<div class="wk-controls"><label>Body <select id="wk-body">{bodies}</select></label>
+<label>Load <input type="range" id="wk-g" min="1" max="4" step="0.25" value="1.5"><output id="wk-g-out">1.5 G</output></label>
+<button class="button" id="wk-play" type="button">Live the week</button> <button class="button secondary" id="wk-skip" type="button">Skip to the verdict</button></div>
+<p class="meta" id="wk-clock">Time compressed: one day plays in {86400 / W["compression"]:g} s ({W["compression"]:,.0f} times faster).</p>
+<canvas id="wk-canvas" width="720" height="220" role="img" aria-label="Strain carried by the body over the week, with the daily schedule"></canvas>
+<div id="wk-now" aria-live="polite"></div><ol id="wk-ladder" class="wk-ladder"></ol></div>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Highest steady load for {W["days"]} days</th><th>Lying as a passenger</th><th>Conscious, working the schedule</th><th>Doing the work</th><th>Sustainable</th></tr></thead><tbody>{lim}</tbody></table></div>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Load, {W["days"]} days</th>{"".join(f"<th>{esc(B['label'])}</th>" for B in W["bodies"].values())}</tr></thead><tbody>{grid}</tbody></table></div>
+<p class="meta">In this model the work stops when consciousness does: capability falls with strain but stays above the working threshold until a body system reaches its endpoint.
+  The gaps that matter are between lying still and working (posture), and between working and keeping it up (sleep and recovery). {cls("ESTIMATE")} the schedule and every threshold are this study's choices;
+  the body clocks behind them are estimated beyond the data (see the uncertainty section).</p>
+<details><summary>The day, and what is not counted</summary><ul>{sched}</ul><ul>{nm}</ul></details></section>'''
+
+
 def ship_data():
     """The flight chapter's numbers, from the FORTRESS ship studies' committed results (read only, like every lab result)."""
     env = json.loads((LAB / 'fortress-envelopes' / 'results' / 'envelopes.json').read_text())
@@ -105,7 +155,8 @@ def ship_data():
 HEAD = '''
 <link rel="stylesheet" href="../ignition.css">
 <link rel="stylesheet" href="../human-g.css">
-<script type="module" src="../human-g.js"></script>'''
+<script type="module" src="../human-g.js"></script>
+<script type="module" src="../week.js"></script>'''
 KEEP = ('study', 'version', 'body', 'channels', 'order', 'mods', 'mod_order', 'couplings', 'metabolic_load', 'equipment', 'postures', 'g_grid', 'const',
         'targets', 'anchors', 'checks', 'headline')
 
@@ -119,6 +170,9 @@ def build(e, d, out_dir, revision, built, page):
     keep = {k: d[k] for k in KEEP}
     keep['envelopes'] = {k: v for k, v in d['envelopes'].items() if k.endswith(':0')}      # the natural reference; the rest is computed live
     S = keep['ship'] = ship_data()
+    W = week_data()
+    if W:
+        keep['week'] = W
     sens = LAB / 'human-sensitivity' / 'results' / 'sensitivity.json'
     if sens.exists():
         keep['bands'] = {k: {'p05': v['p05'], 'p95': v['p95']} for k, v in json.loads(sens.read_text())['bands'].items() if '.op_' in k}
@@ -147,7 +201,7 @@ def build(e, d, out_dir, revision, built, page):
     mans = ''.join(f'<option value="{i}">{esc(m["name"])}</option>' for i, m in enumerate(S['manoeuvres']))
     cruise = ''.join(f'<tr><td>{c["burn"]}</td><td class="num">{c["days"]:.1f}</td><td class="num">{c["g_start"]:.2f} to {c["g_end"]:.2f} G</td><td class="num">{c["limit_natural_8h"]:.2f} G</td><td class="num">{c["limit_stack_8h"]:.2f} G</td></tr>' for c in S['cruise'])
     E3 = S['gap']['sustained_3g']; E10 = S['gap']['emergency_10g_60s']
-    living = living_html(d)
+    living = living_html(d) + week_html(W)
     coup = ''.join(f'<li><b>{esc(d["mods"][c["has"]]["name"])}</b> without <b>{esc(d["mods"][c["lacks"]]["name"])}</b>: {esc(c["why"].lower())}.</li>' for c in d['couplings'])
     body = f'''<header><p class="eyebrow">Project FORTRESS · the human · science baseline and fiction delta</p><h1>Human limits: who can fly this ship</h1>
 <p class="lead">Lying on a couch, an unmodified person can work at about {g(nc["op_60s"])} G for a minute. Centrifuges showed that sixty years ago. What nobody can
