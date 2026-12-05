@@ -1,0 +1,5 @@
+# rendered images and the built review page are regenerated (make_review*.py, build_page*.py); kept local, copies in the project files
+phase2/renders/
+phase3/renders/
+phase2/page/img/
+phase3/page/
