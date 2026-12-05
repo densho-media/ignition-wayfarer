@@ -1,0 +1,56 @@
+geometry: plasma a 1.40 Lp 5.33  x -188.43..-183.10 prod; shield core r 3.29 outer r 7.0 sweep 55; crown r 6.5 (in 1.85)
+  loops [('L1', -24.02, 6.4), ('L2', -25.14, 7.6), ('L3', -27.88, 8.9), ('L4', -31.2, 9.9)] envelope {'radius': True, 'length': True, 'district': True}
+exposure groups {'own': 0.4459, 'neighbours': 0.0416, 'adjacent': 0.0365, 'diagonal': 0.0051, 'hub': 0.0215, 'hot_blades': 0.0001, 'in_sight': 0.5091}
+exposure items {'adjacent_crown': 0.0038, 'adjacent_forward_body': 0.0072, 'adjacent_loops': 0.0166, 'adjacent_shield': 0.0089, 'diagonal_crown': 0.0008, 'diagonal_loops': 0.0043, 'forward_ship_unshielded': 0.0, 'hot_blades': 0.0001, 'hub': 0.0215, 'open_sky': 0.4909, 'own_crown': 0.2157, 'own_loops': 0.0, 'own_shield': 0.2302}
+radiation in sight 0.509 gap drawn 1716 after rims 1716
+equal power 1158 TW: A 2000 t  D 3112 t  (x1.56), in-sight x1.72
+  D per engine {'fusion_region_field_system': 274.1, 'forward_shield': 257.1, 'local_shadow_crown': 146.0, 'nozzle_coils': 23.9, 'thrust_structure': 26.6, 'reaction_mass_injection': 22.0, 'local_services': 14.0, 'hub_trunk_lines': 3.0} hub 45.0
+  A items {'core_field_system': 660.3, 'forward_shield': 357.4, 'aft_collar': 376.0, 'curtain_sleeve': 0.0, 'distribution': 219.7, 'assemblies': 326.1, 'pylons': 0.0, 'barrel': 0.0, 'service': 60.0}
+    fusion_region {'A': 'one column on the axis', 'D': 'four columns, one per engine'}
+    plasma_volume_m3 {'A': 131.21519980028955, 'D': 131.21519980028955}
+    plasma_radius_m {'A': 2.05, 'D': 1.4}
+    plasma_length_m {'A': 9.938630651758128, 'D': 5.327435626787439}
+    core_field_TJ {'A': 1.616847497886717, 'D': 2.684294253181032}
+    plasma_transport_field_TJ {'A': 0.39123564216545687, 'D': 0.0}
+    nozzle_field_TJ {'A': 0.234, 'D': 0.234}
+    magnetic_total_TJ {'A': 2.242083140052174, 'D': 2.918294253181032}
+    drive_district_t {'A': 1999.5185229189108, 'D': 3111.886942833962}
+    in_sight_share {'A': 0.29653125, 'D': 0.5091208333333334}
+    gap_factor {'A': 999.5712938676068, 'D': 1716.0969549693198}
+    lattice_surface_m2 {'A': 184.2164613496035, 'D': 307.95404034761833}
+    shield_and_crown_area_m2 {'A': 515.221195188726, 'D': 1103.6729151326301}
+    seed_field_charge_h_at_100MW {'A': 4.491243049685325, 'D': 1.864093231375717}
+  ship 0.5g A: dep 19684 dry 9143 F 96.5 MN fus 1158 TW T 2546 K v4 0.0119 drive 2000
+  ship 0.5g D: dep 20977 dry 10436 F 102.9 MN fus 1234 TW T 2617 K v4 0.0109 drive 3163
+  ship 0.25g A: dep 19162 dry 8621 F 47.0 MN fus 564 TW T 2161 K v4 0.0124 drive 1751
+  ship 0.25g D: dep 20164 dry 9623 F 49.4 MN fus 593 TW T 2213 K v4 0.0115 drive 2755
+  F4 F2 (one core, Phase I) {'existing': 0.262, 'fortress_keel': 0.266} mf 1.00 af 1.00
+  F4 F4 Phase I (PROTOTYPE x1.25 mass, x1.5 absorbed) {'existing': 0.2, 'fortress_keel': 0.202} mf 1.25 af 1.50
+  F4 F4 rebased: Phase IV D/A factors on F2 {'existing': 0.164, 'fortress_keel': 0.165} mf 1.56 af 1.72
+  F4 F3 (one core, stretch basis) {'existing': 1.282, 'fortress_keel': 1.388} mf 1.00 af 1.00
+  F4 F4 on the F3 basis, Phase I factors {'existing': 0.965, 'fortress_keel': 1.024} mf 1.25 af 1.50
+  F4 F4 on the F3 basis, Phase IV D/A factors {'existing': 0.807, 'fortress_keel': 0.848} mf 1.56 af 1.72
+F3-01 drawn 1242 t/engine; calc TF 779; today 2199
+    SHIELDING 422.6 611.7 forward_shield + local_shadow_crown
+    MAGNETIC_NOZZLE 348.1 748.7 nozzle_coils
+    STRUCTURE 315.9 1263.8 thrust_structure
+    MAGNETIC_COILS 53.1 110.8 fusion_region_field_system
+    TARGET_INJECTION 50.3 130.5 reaction_mass_injection + local_services
+    ELECTRICAL 34.1 97.5 local_services
+    FUEL 8.5 42.4 local_services
+    HOT_THERMAL 5.8 19.2 local_services
+    SERVICE 2.3 7.6 local_services
+    CRYOGENIC 0.5 1.8 local_services
+    INSTRUMENTATION 0.4 1.3 local_services
+    FUSION_REACTION 0.0 0.0 fusion_region_field_system
+  FT 4 engines balanced
+  FT 3 engines (one out) thrust centroid 8.0 m off the axis: needs 1.6 deg of nozzle vectoring on the remaining engines
+  FT diagonal pair balanced
+  FT adjacent pair thrust centroid 17.0 m off the axis: needs 3.5 deg of nozzle vectoring on the remaining engines (beyond the 3 deg authority: throttle the opposite engine to make a balanced set)
+  FT 1 engine thrust centroid 24.0 m off the axis: needs 4.9 deg of nozzle vectoring on the remaining engines (beyond the 3 deg authority: throttle the opposite engine to make a balanced set)
+  mission WSI-1.1 (reference) 16356 0.016 0.016
+  mission compact, no surge reserve 20977 0.0109 0.0057
+  mission compact, surge reserve held 20977 0.0096 0.0031
+  closure 0.13573060666682735 drive district must weigh <= 1,213 t (this concept today 2,572 t: x2.1 lighter)
+  closure 0.25 drive district must weigh <= 1,213 t (this concept today 2,807 t: x2.3 lighter)
+  closure 0.5 drive district must weigh <= 723 t (this concept today 3,219 t: x4.5 lighter)

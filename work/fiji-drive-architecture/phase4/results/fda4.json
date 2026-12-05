@@ -1,0 +1,1628 @@
+{
+ "study": "FDA Phase IV: Distributed Fiji Crown (Concept D)",
+ "version": "CP1",
+ "brief": "owner brief 2026-12-05 12:26Z",
+ "designation": "\"Distributed Fiji Crown\" is an architectural designation for this study, not canon",
+ "canon_topology": "one Fiji core -> four nozzles (LOCKED); D departs from it: owner decision, not a silent replacement",
+ "params": {
+  "n_engines": 4,
+  "beta": 0.9,
+  "T_lattice_K": 1000.0,
+  "shield_gap_m": 2.0,
+  "crown_gap_m": 2.0,
+  "crown_thickness_m": 0.63,
+  "loop_gap_m": 0.8,
+  "shield_crew_thickness_m": 2.66,
+  "hub_radius_m": 6.0,
+  "hub_x_prod": [
+   -185.5,
+   -168.49
+  ],
+  "hub_spoke_count": 4,
+  "services_engine_t": {
+   "seed_field_power": 4.0,
+   "field_control_monitoring": 2.0,
+   "ignition_support": 2.0,
+   "fuel_feed": 2.0,
+   "cryo_and_lithium_loops": 4.0
+  },
+  "hub_t": {
+   "propellant_manifold_and_isolation": 12.0,
+   "electrical_switchgear": 10.0,
+   "supervisory_control_and_sync": 3.0,
+   "thermal_headers": 8.0,
+   "ignition_store_charging": 4.0,
+   "maintenance_garage_and_robots": 8.0
+  },
+  "engine_lines_t_each": 3.0,
+  "struct_rule": "as Concept A assemblies: 1.4 x F_10g / 4 / 1.6 GPa x L x 1,580 kg/m3 x 1.25",
+  "vector_limit_deg": 3.0,
+  "onset_s": 20.0,
+  "services_engine_total_t": 14.0,
+  "hub_total_t": 45.0
+ },
+ "envelope": {
+  "evidence": "WSI-1.1 (Phase III reference) + PROTOTYPE rule",
+  "ship_m": [
+   390,
+   90,
+   90
+  ],
+  "overall_hardware_m": 387.72,
+  "district_x_prod": [
+   -200.02,
+   -168.4938
+  ],
+  "district_length_m": 31.526200000000017,
+  "district_radius_m": 37.0,
+  "engine": {
+   "front_x": -167.84,
+   "aft_x": -200.02,
+   "length_m": 31.93,
+   "max_radius_m": 11.44,
+   "pitch_m": 24.0,
+   "cant_deg": 2.0,
+   "azimuth_deg": [
+    45,
+    135,
+    225,
+    315
+   ]
+  },
+  "central_bay_radius_m": 12.56,
+  "rule": "Concept D is designed inside the Vertex envelope: every engine part stays inside r 11.44 m about its axis and between its front and aft stations; the hub stays inside the central bay; nothing aft of x -200.02 or outside r 37 m."
+ },
+ "geometry": {
+  "evidence": "PROTOTYPE Track F representation on the production Vertex stations (WSI-1.1)",
+  "front_x": -167.84,
+  "pitch_m": 24.0,
+  "cant_deg": 2.0,
+  "engines": [
+   {
+    "name": "N1",
+    "azimuth_deg": 45,
+    "y": 16.970562748477143,
+    "z": 16.97056274847714
+   },
+   {
+    "name": "N2",
+    "azimuth_deg": 135,
+    "y": -16.97056274847714,
+    "z": 16.970562748477143
+   },
+   {
+    "name": "N3",
+    "azimuth_deg": 225,
+    "y": -16.970562748477143,
+    "z": -16.97056274847714
+   },
+   {
+    "name": "N4",
+    "azimuth_deg": 315,
+    "y": 16.970562748477136,
+    "z": -16.970562748477143
+   }
+  ],
+  "max_radius_m": 11.44,
+  "aft_x": -200.02,
+  "local": {
+   "nose": -1.2,
+   "cartridge": [
+    0.0,
+    -9.2
+   ],
+   "cartridge_r": 3.4,
+   "collar": [
+    -9.2,
+    -10.6
+   ],
+   "collar_r": 5.6,
+   "shield": [
+    -13.26,
+    -10.6
+   ],
+   "plasma": [
+    -20.58743562678744,
+    -15.26
+   ],
+   "crown": [
+    -23.217435626787438,
+    -22.58743562678744
+   ],
+   "exit": -31.200000000000003,
+   "loops": [
+    {
+     "name": "L1",
+     "x": -24.01743562678744,
+     "r": 6.4,
+     "minor": 0.62,
+     "winding_minor": 0.34
+    },
+    {
+     "name": "L2",
+     "x": -25.141238215793486,
+     "r": 7.6,
+     "minor": 0.66,
+     "winding_minor": 0.36
+    },
+    {
+     "name": "L3",
+     "x": -27.877453215112556,
+     "r": 8.9,
+     "minor": 0.64,
+     "winding_minor": 0.34
+    },
+    {
+     "name": "L4",
+     "x": -31.200000000000003,
+     "r": 9.9,
+     "minor": 0.6,
+     "winding_minor": 0.3
+    }
+   ],
+   "seed_rings": [
+    {
+     "name": "S1 (was C1)",
+     "x": -13.61,
+     "r": 3.8499999999999996,
+     "minor": 0.45
+    },
+    {
+     "name": "S2 (was C2)",
+     "x": -22.237435626787438,
+     "r": 3.8499999999999996,
+     "minor": 0.45
+    }
+   ],
+   "bands": [
+    -16.147905937797905,
+    -17.92371781339372,
+    -19.699529688989532
+   ]
+  },
+  "plasma_radius_m": 1.4,
+  "plasma_length_m": 5.327435626787439,
+  "radii": {
+   "tip": 1.8499999999999999,
+   "lattice": [
+    2.3,
+    2.8499999999999996
+   ],
+   "root": 2.9499999999999997,
+   "band": [
+    2.9499999999999997,
+    3.3
+   ],
+   "seed": 3.8499999999999996
+  },
+  "B_T": 131.70096021947873,
+  "beta": 0.9,
+  "shield_radius_m": 7.0,
+  "shield_core_radius_m": 3.293089561267196,
+  "crown_radius_m": 6.5,
+  "crown_inner_m": 1.8499999999999999,
+  "blade_sweep_m": 55.0,
+  "hub": {
+   "radius_m": 6.0,
+   "x": [
+    -185.5,
+    -168.49
+   ]
+  },
+  "fusion_region_prod": [
+   -188.42743562678743,
+   -183.1
+  ],
+  "shield_prod": [
+   -181.1,
+   -178.44
+  ],
+  "crown_prod": [
+   -191.05743562678745,
+   -190.42743562678743
+  ],
+  "overall_length_m": 387.72,
+  "envelope_ok": {
+   "radius": true,
+   "length": true,
+   "district": true
+  },
+  "stations_moved_from_vertex": {
+   "shield_aft_m": -0.4599999999999991,
+   "L1_m": -7.517435626787439,
+   "L2_m": -6.341238215793485,
+   "L3_m": -3.4774532151125577,
+   "L4_m": 0.0
+  }
+ },
+ "placement_scan": [
+  {
+   "shield_gap_m": 0.8,
+   "crown_gap_m": 0.6,
+   "L1_x_local": -21.41743562678744,
+   "nozzle_length_m": 10.582564373212563,
+   "own_shield": 0.25954,
+   "own_crown": 0.25694,
+   "own_loops": 0.0031200000000000004,
+   "neighbours": 0.0372,
+   "hub": 0.02144,
+   "blades": 0.00022,
+   "in_sight": 0.57846
+  },
+  {
+   "shield_gap_m": 0.8,
+   "crown_gap_m": 2.0,
+   "L1_x_local": -22.81743562678744,
+   "nozzle_length_m": 9.182564373212564,
+   "own_shield": 0.25954,
+   "own_crown": 0.18633999999999998,
+   "own_loops": 0.006700000000000001,
+   "neighbours": 0.0406,
+   "hub": 0.02144,
+   "blades": 0.00022,
+   "in_sight": 0.51484
+  },
+  {
+   "shield_gap_m": 0.8,
+   "crown_gap_m": 3.5,
+   "L1_x_local": -24.31743562678744,
+   "nozzle_length_m": 7.682564373212564,
+   "own_shield": 0.25954,
+   "own_crown": 0.13336,
+   "own_loops": 0.01456,
+   "neighbours": 0.039740000000000004,
+   "hub": 0.02144,
+   "blades": 0.00022,
+   "in_sight": 0.46886
+  },
+  {
+   "shield_gap_m": 2.0,
+   "crown_gap_m": 0.6,
+   "L1_x_local": -22.61743562678744,
+   "nozzle_length_m": 9.382564373212563,
+   "own_shield": 0.20224,
+   "own_crown": 0.25694,
+   "own_loops": 0.0031200000000000004,
+   "neighbours": 0.038959999999999995,
+   "hub": 0.0241,
+   "blades": 0.00056,
+   "in_sight": 0.52592
+  },
+  {
+   "shield_gap_m": 2.0,
+   "crown_gap_m": 2.0,
+   "L1_x_local": -24.01743562678744,
+   "nozzle_length_m": 7.982564373212565,
+   "own_shield": 0.20224,
+   "own_crown": 0.18633999999999998,
+   "own_loops": 0.00802,
+   "neighbours": 0.04076,
+   "hub": 0.0241,
+   "blades": 0.00056,
+   "in_sight": 0.46202
+  },
+  {
+   "shield_gap_m": 2.0,
+   "crown_gap_m": 3.5,
+   "L1_x_local": -25.51743562678744,
+   "nozzle_length_m": 6.482564373212565,
+   "own_shield": 0.20224,
+   "own_crown": 0.13336,
+   "own_loops": 0.01788,
+   "neighbours": 0.03996000000000001,
+   "hub": 0.0241,
+   "blades": 0.00056,
+   "in_sight": 0.4181
+  },
+  {
+   "shield_gap_m": 3.5,
+   "crown_gap_m": 0.6,
+   "L1_x_local": -24.11743562678744,
+   "nozzle_length_m": 7.882564373212563,
+   "own_shield": 0.14894000000000002,
+   "own_crown": 0.25694,
+   "own_loops": 0.00372,
+   "neighbours": 0.03904,
+   "hub": 0.02558,
+   "blades": 0.0016,
+   "in_sight": 0.47582
+  },
+  {
+   "shield_gap_m": 3.5,
+   "crown_gap_m": 2.0,
+   "L1_x_local": -25.51743562678744,
+   "nozzle_length_m": 6.482564373212565,
+   "own_shield": 0.14894000000000002,
+   "own_crown": 0.18633999999999998,
+   "own_loops": 0.01112,
+   "neighbours": 0.04016,
+   "hub": 0.02558,
+   "blades": 0.0016,
+   "in_sight": 0.41374
+  },
+  {
+   "shield_gap_m": 3.5,
+   "crown_gap_m": 3.5,
+   "L1_x_local": -27.01743562678744,
+   "nozzle_length_m": 4.982564373212565,
+   "own_shield": 0.14894000000000002,
+   "own_crown": 0.13336,
+   "own_loops": 0.0232,
+   "neighbours": 0.03896,
+   "hub": 0.02558,
+   "blades": 0.0016,
+   "in_sight": 0.37163999999999997
+  }
+ ],
+ "shields": {
+  "r_core_m": 3.293089561267196,
+  "blade_share_target": 2.966068990159944e-05,
+  "chosen": {
+   "R_core_m": 3.293089561267196,
+   "R_outer_m": 7.0,
+   "sweep_m": 55.0,
+   "blade_share": 1.25e-05,
+   "shields_t": 1028.548069300365,
+   "blade_area_lost_m2": 2516.25,
+   "blade_area_lost_share": 0.1596053395240859,
+   "cost_kg": 1371474.6608429619
+  },
+  "trials": [
+   {
+    "R_outer_m": 5.0,
+    "sweep_m": 0.0,
+    "blade_share": 0.011175,
+    "shields_t": 667.5413742910547,
+    "in_sight": 0.4612875000000001
+   },
+   {
+    "R_outer_m": 5.0,
+    "sweep_m": 10.0,
+    "blade_share": 0.006875,
+    "shields_t": 667.5413742910547,
+    "in_sight": 0.4569875000000001
+   },
+   {
+    "R_outer_m": 5.0,
+    "sweep_m": 20.0,
+    "blade_share": 0.004175,
+    "shields_t": 667.5413742910547,
+    "in_sight": 0.45428750000000007
+   },
+   {
+    "R_outer_m": 5.0,
+    "sweep_m": 30.0,
+    "blade_share": 0.0026875,
+    "shields_t": 667.5413742910547,
+    "in_sight": 0.4528000000000001
+   },
+   {
+    "R_outer_m": 5.0,
+    "sweep_m": 40.0,
+    "blade_share": 0.00185,
+    "shields_t": 667.5413742910547,
+    "in_sight": 0.4519625000000001
+   },
+   {
+    "R_outer_m": 5.0,
+    "sweep_m": 55.0,
+    "blade_share": 0.0012625,
+    "shields_t": 667.5413742910547,
+    "in_sight": 0.4513750000000001
+   },
+   {
+    "R_outer_m": 5.0,
+    "sweep_m": 70.0,
+    "blade_share": 0.000825,
+    "shields_t": 667.5413742910547,
+    "in_sight": 0.4509375000000001
+   },
+   {
+    "R_outer_m": 5.0,
+    "sweep_m": 90.0,
+    "blade_share": 0.000575,
+    "shields_t": 667.5413742910547,
+    "in_sight": 0.4506875000000001
+   },
+   {
+    "R_outer_m": 6.0,
+    "sweep_m": 0.0,
+    "blade_share": 0.006675,
+    "shields_t": 833.0027761703219,
+    "in_sight": 0.488075
+   },
+   {
+    "R_outer_m": 6.0,
+    "sweep_m": 10.0,
+    "blade_share": 0.0036875,
+    "shields_t": 833.0027761703219,
+    "in_sight": 0.4850875
+   },
+   {
+    "R_outer_m": 6.0,
+    "sweep_m": 20.0,
+    "blade_share": 0.0018625,
+    "shields_t": 833.0027761703219,
+    "in_sight": 0.4832625
+   },
+   {
+    "R_outer_m": 6.0,
+    "sweep_m": 30.0,
+    "blade_share": 0.0010625,
+    "shields_t": 833.0027761703219,
+    "in_sight": 0.4824625
+   },
+   {
+    "R_outer_m": 6.0,
+    "sweep_m": 40.0,
+    "blade_share": 0.00065,
+    "shields_t": 833.0027761703219,
+    "in_sight": 0.48205
+   },
+   {
+    "R_outer_m": 6.0,
+    "sweep_m": 55.0,
+    "blade_share": 0.0003875,
+    "shields_t": 833.0027761703219,
+    "in_sight": 0.4817875
+   },
+   {
+    "R_outer_m": 6.0,
+    "sweep_m": 70.0,
+    "blade_share": 0.0002875,
+    "shields_t": 833.0027761703219,
+    "in_sight": 0.4816875
+   },
+   {
+    "R_outer_m": 6.0,
+    "sweep_m": 90.0,
+    "blade_share": 0.0002,
+    "shields_t": 833.0027761703219,
+    "in_sight": 0.4816
+   },
+   {
+    "R_outer_m": 7.0,
+    "sweep_m": 0.0,
+    "blade_share": 0.00385,
+    "shields_t": 1028.548069300365,
+    "in_sight": 0.512225
+   },
+   {
+    "R_outer_m": 7.0,
+    "sweep_m": 10.0,
+    "blade_share": 0.00175,
+    "shields_t": 1028.548069300365,
+    "in_sight": 0.510125
+   },
+   {
+    "R_outer_m": 7.0,
+    "sweep_m": 20.0,
+    "blade_share": 0.0006625,
+    "shields_t": 1028.548069300365,
+    "in_sight": 0.5090375
+   },
+   {
+    "R_outer_m": 7.0,
+    "sweep_m": 30.0,
+    "blade_share": 0.000225,
+    "shields_t": 1028.548069300365,
+    "in_sight": 0.5086
+   },
+   {
+    "R_outer_m": 7.0,
+    "sweep_m": 40.0,
+    "blade_share": 0.0001,
+    "shields_t": 1028.548069300365,
+    "in_sight": 0.508475
+   },
+   {
+    "R_outer_m": 7.0,
+    "sweep_m": 55.0,
+    "blade_share": 1.25e-05,
+    "shields_t": 1028.548069300365,
+    "in_sight": 0.5083875
+   },
+   {
+    "R_outer_m": 8.0,
+    "sweep_m": 0.0,
+    "blade_share": 0.0019625,
+    "shields_t": 1254.1772536811839,
+    "in_sight": 0.5334625
+   },
+   {
+    "R_outer_m": 8.0,
+    "sweep_m": 10.0,
+    "blade_share": 0.0006375,
+    "shields_t": 1254.1772536811839,
+    "in_sight": 0.5321374999999999
+   },
+   {
+    "R_outer_m": 8.0,
+    "sweep_m": 20.0,
+    "blade_share": 0.0001625,
+    "shields_t": 1254.1772536811839,
+    "in_sight": 0.5316624999999999
+   },
+   {
+    "R_outer_m": 8.0,
+    "sweep_m": 30.0,
+    "blade_share": 3.75e-05,
+    "shields_t": 1254.1772536811839,
+    "in_sight": 0.5315375
+   },
+   {
+    "R_outer_m": 8.0,
+    "sweep_m": 40.0,
+    "blade_share": 0.0,
+    "shields_t": 1254.1772536811839,
+    "in_sight": 0.5315
+   },
+   {
+    "R_outer_m": 9.0,
+    "sweep_m": 0.0,
+    "blade_share": 0.001,
+    "shields_t": 1509.8903293127785,
+    "in_sight": 0.5529125
+   },
+   {
+    "R_outer_m": 9.0,
+    "sweep_m": 10.0,
+    "blade_share": 0.0002375,
+    "shields_t": 1509.8903293127785,
+    "in_sight": 0.55215
+   },
+   {
+    "R_outer_m": 9.0,
+    "sweep_m": 20.0,
+    "blade_share": 2.5e-05,
+    "shields_t": 1509.8903293127785,
+    "in_sight": 0.5519375000000001
+   },
+   {
+    "R_outer_m": 10.0,
+    "sweep_m": 0.0,
+    "blade_share": 0.0006,
+    "shields_t": 1795.6872961951494,
+    "in_sight": 0.5695000000000001
+   },
+   {
+    "R_outer_m": 10.0,
+    "sweep_m": 10.0,
+    "blade_share": 0.000125,
+    "shields_t": 1795.6872961951494,
+    "in_sight": 0.5690250000000001
+   },
+   {
+    "R_outer_m": 10.0,
+    "sweep_m": 20.0,
+    "blade_share": 0.0,
+    "shields_t": 1795.6872961951494,
+    "in_sight": 0.5689000000000001
+   },
+   {
+    "R_outer_m": 11.0,
+    "sweep_m": 0.0,
+    "blade_share": 0.0003375,
+    "shields_t": 2111.568154328296,
+    "in_sight": 0.585225
+   },
+   {
+    "R_outer_m": 11.0,
+    "sweep_m": 10.0,
+    "blade_share": 7.5e-05,
+    "shields_t": 2111.568154328296,
+    "in_sight": 0.5849625
+   },
+   {
+    "R_outer_m": 11.0,
+    "sweep_m": 20.0,
+    "blade_share": 0.0,
+    "shields_t": 2111.568154328296,
+    "in_sight": 0.5848875
+   }
+  ],
+  "crown": {
+   "radius_m": 6.5,
+   "floor_own_loops": 0.0,
+   "trials": [
+    {
+     "R_crown_m": 4.0,
+     "own_loops": 0.056612499999999996,
+     "own_crown": 0.13570000000000002
+    },
+    {
+     "R_crown_m": 4.5,
+     "own_loops": 0.03856249999999999,
+     "own_crown": 0.1552375
+    },
+    {
+     "R_crown_m": 5.0,
+     "own_loops": 0.021275,
+     "own_crown": 0.17342500000000002
+    },
+    {
+     "R_crown_m": 5.5,
+     "own_loops": 0.007787500000000001,
+     "own_crown": 0.19061250000000002
+    },
+    {
+     "R_crown_m": 6.0,
+     "own_loops": 0.0014624999999999998,
+     "own_crown": 0.20515000000000003
+    },
+    {
+     "R_crown_m": 6.5,
+     "own_loops": 0.0,
+     "own_crown": 0.21981250000000002
+    }
+   ]
+  },
+  "areal_kg_m2": {
+   "crew_grade": 3336.0,
+   "heat_grade": 1197.0,
+   "hot": 45.42826183707196
+  }
+ },
+ "exposure": {
+  "items": {
+   "adjacent_crown": 0.003779166666666667,
+   "adjacent_forward_body": 0.007200000000000001,
+   "adjacent_loops": 0.016629166666666667,
+   "adjacent_shield": 0.0089,
+   "diagonal_crown": 0.0008083333333333333,
+   "diagonal_loops": 0.004291666666666668,
+   "forward_ship_unshielded": 0.0,
+   "hot_blades": 7.083333333333334e-05,
+   "hub": 0.021516666666666667,
+   "open_sky": 0.49087916666666664,
+   "own_crown": 0.21568749999999998,
+   "own_loops": 4.166666666666667e-06,
+   "own_shield": 0.23023333333333332
+  },
+  "groups": {
+   "own": 0.44592499999999996,
+   "neighbours": 0.04160833333333334,
+   "adjacent": 0.03650833333333334,
+   "diagonal": 0.005100000000000001,
+   "hub": 0.021516666666666667,
+   "hot_blades": 7.083333333333334e-05,
+   "in_sight": 0.5091208333333334
+  },
+  "rays": 240000
+ },
+ "radiation": {
+  "radiated_TW": 156.2043716384794,
+  "in_sight_share": 0.5091208333333334,
+  "intercept_TW": {
+   "own": 69.6554344228889,
+   "neighbours": 6.499403563257729,
+   "adjacent": 5.702761267901486,
+   "diagonal": 0.796642295356245,
+   "hub": 3.3609973964212814,
+   "hot_blades": 0.011064476324392291
+  },
+  "intercept_total_TW": 79.52689985889232,
+  "budget_GW": 46.33129428443131,
+  "rim_radiator_m2": 4586.725274241098,
+  "rim_radiator_GW": 17.906817592312805,
+  "gap_factor_drawn": 1716.483450055824,
+  "gap_factor_after_rims": 1716.0969549693198,
+  "per_engine_absorbed_if_closed_GW": 11.582823571107827,
+  "note": "Same ladder as Phase III: drawn interception -> 3,000 K rims -> remaining gap carried by FT-12/13 (not resolved)."
+ },
+ "equal_power": {
+  "P_fus_TW": 1158.2823571107824,
+  "departure_t": 19684.120012359675,
+  "A": {
+   "items_t": {
+    "core_field_system": 660.2935706786371,
+    "forward_shield": 357.42562952627964,
+    "aft_collar": 376.04864063469824,
+    "curtain_sleeve": 0.0,
+    "distribution": 219.65712212023297,
+    "assemblies": 326.09355995906276,
+    "pylons": 0.0,
+    "barrel": 0.0,
+    "service": 60.0
+   },
+   "total_t": 1999.5185229189108,
+   "field_core_TJ": 1.616847497886717,
+   "field_channels_TJ": 0.39123564216545687,
+   "field_nozzles_TJ": 0.234
+  },
+  "D": {
+   "per_engine_t": {
+    "fusion_region_field_system": 274.05525869039514,
+    "forward_shield": 257.1370173250912,
+    "local_shadow_crown": 146.01028594243743,
+    "nozzle_coils": 23.890425,
+    "thrust_structure": 26.628748750566707,
+    "reaction_mass_injection": 22.0,
+    "local_services": 14.0,
+    "hub_trunk_lines": 3.0
+   },
+   "engine_t": 766.7217357084905,
+   "hub_t": 45.0,
+   "hub_items_t": {
+    "propellant_manifold_and_isolation": 12.0,
+    "electrical_switchgear": 10.0,
+    "supervisory_control_and_sync": 3.0,
+    "thermal_headers": 8.0,
+    "ignition_store_charging": 4.0,
+    "maintenance_garage_and_robots": 8.0
+   },
+   "total_t": 3111.886942833962,
+   "field_each_TJ": 0.671073563295258,
+   "field_total_TJ": 2.684294253181032,
+   "nozzle_field_each_TJ": 0.0585,
+   "plasma": {
+    "radius_m": 1.4,
+    "length_m": 5.327435626787439,
+    "volume_m3": 32.80379995007239,
+    "B_T": 131.70096021947873
+   }
+  },
+  "comparison": {
+   "fusion_region": {
+    "A": "one column on the axis",
+    "D": "four columns, one per engine"
+   },
+   "plasma_volume_m3": {
+    "A": 131.21519980028955,
+    "D": 131.21519980028955
+   },
+   "plasma_radius_m": {
+    "A": 2.05,
+    "D": 1.4
+   },
+   "plasma_length_m": {
+    "A": 9.938630651758128,
+    "D": 5.327435626787439
+   },
+   "core_field_TJ": {
+    "A": 1.616847497886717,
+    "D": 2.684294253181032
+   },
+   "plasma_transport_field_TJ": {
+    "A": 0.39123564216545687,
+    "D": 0.0
+   },
+   "nozzle_field_TJ": {
+    "A": 0.234,
+    "D": 0.234
+   },
+   "magnetic_total_TJ": {
+    "A": 2.242083140052174,
+    "D": 2.918294253181032
+   },
+   "drive_district_t": {
+    "A": 1999.5185229189108,
+    "D": 3111.886942833962
+   },
+   "in_sight_share": {
+    "A": 0.29653125,
+    "D": 0.5091208333333334
+   },
+   "gap_factor": {
+    "A": 999.5712938676068,
+    "D": 1716.0969549693198
+   },
+   "lattice_surface_m2": {
+    "A": 184.2164613496035,
+    "D": 307.95404034761833
+   },
+   "shield_and_crown_area_m2": {
+    "A": 515.221195188726,
+    "D": 1103.6729151326301
+   },
+   "seed_field_charge_h_at_100MW": {
+    "A": 4.491243049685325,
+    "D": 1.864093231375717
+   }
+  },
+  "mass_factor_D_over_A": 1.5563181371739474,
+  "in_sight_factor_D_over_A": 1.7169213475252045
+ },
+ "ships": {
+  "0.5g": {
+   "A": {
+    "departure_t": 19684.1509627767,
+    "dry_t": 9142.815905715845,
+    "thrust_MN": 96.51778951955706,
+    "fusion_TW": 1158.284178341397,
+    "jet_TW": 926.6273426731177,
+    "hot_T_needed_K": 2546.297072633487,
+    "ledger_t": {
+     "wsi_dry": 5814.59107234105,
+     "minus_lumped_drive": -250.0,
+     "drive_district": 1999.5193712256828,
+     "fortress_f_net": 831.0752087805139,
+     "hot_upgrade_ft15": 697.6302533685981,
+     "surge_injection_system": 50.0,
+     "propellant_wsi": 10541.336706876618
+    },
+    "four_burn_v_c": 0.011920321425094317,
+    "a_end_g": 1.0526513245243685
+   },
+   "D": {
+    "departure_t": 20977.425953740007,
+    "dry_t": 10436.093434036642,
+    "thrust_MN": 102.8591371146222,
+    "fusion_TW": 1234.3849948363595,
+    "jet_TW": 987.5079958690877,
+    "hot_T_needed_K": 2617.4806049005642,
+    "ledger_t": {
+     "wsi_dry": 5814.59107234105,
+     "minus_lumped_drive": -250.0,
+     "drive_district": 3162.597399929625,
+     "fortress_f_net": 888.056347561625,
+     "hot_upgrade_ft15": 770.8486142043422,
+     "surge_injection_system": 50.0,
+     "propellant_wsi": 10541.336706876618
+    },
+    "four_burn_v_c": 0.010864780152042806,
+    "a_end_g": 0.9854965891727048
+   }
+  },
+  "0.25g": {
+   "A": {
+    "departure_t": 19162.250072715775,
+    "dry_t": 8620.915998734039,
+    "thrust_MN": 46.979369918899536,
+    "fusion_TW": 563.7868537642283,
+    "jet_TW": 451.02948301138275,
+    "hot_T_needed_K": 2160.896784756964,
+    "ledger_t": {
+     "wsi_dry": 5814.59107234105,
+     "minus_lumped_drive": -250.0,
+     "drive_district": 1751.0732356708304,
+     "fortress_f_net": 808.0804804711108,
+     "hot_upgrade_ft15": 447.1712102510488,
+     "surge_injection_system": 50.0,
+     "propellant_wsi": 10541.336706876618
+    },
+    "four_burn_v_c": 0.012409749293458887,
+    "a_end_g": 0.5426618407691826
+   },
+   "D": {
+    "departure_t": 20163.9485730745,
+    "dry_t": 9622.612317867872,
+    "thrust_MN": 49.435196568535254,
+    "fusion_TW": 593.2585725756693,
+    "jet_TW": 474.60685806053544,
+    "hot_T_needed_K": 2213.0953520666576,
+    "ledger_t": {
+     "wsi_dry": 5814.59107234105,
+     "minus_lumped_drive": -250.0,
+     "drive_district": 2754.821863783161,
+     "fortress_f_net": 852.214884727437,
+     "hot_upgrade_ft15": 400.98449701622474,
+     "surge_injection_system": 50.0,
+     "propellant_wsi": 10541.336706876618
+    },
+    "four_burn_v_c": 0.011504641305109708,
+    "a_end_g": 0.5128378438549538
+   }
+  }
+ },
+ "ledger_D_design": {
+  "per_engine_t": {
+   "fusion_region_field_system": 284.98328400889875,
+   "forward_shield": 257.1370173250912,
+   "local_shadow_crown": 146.01028594243743,
+   "nozzle_coils": 23.890425,
+   "thrust_structure": 28.378337705978865,
+   "reaction_mass_injection": 22.0,
+   "local_services": 14.0,
+   "hub_trunk_lines": 3.0
+  },
+  "engine_t": 779.3993499824063,
+  "hub_t": 45.0,
+  "hub_items_t": {
+   "propellant_manifold_and_isolation": 12.0,
+   "electrical_switchgear": 10.0,
+   "supervisory_control_and_sync": 3.0,
+   "thermal_headers": 8.0,
+   "ignition_store_charging": 4.0,
+   "maintenance_garage_and_robots": 8.0
+  },
+  "total_t": 3162.597399929625,
+  "field_each_TJ": 0.6978327976384086,
+  "field_total_TJ": 2.791331190553634,
+  "nozzle_field_each_TJ": 0.0585,
+  "plasma": {
+   "radius_m": 1.4,
+   "length_m": 5.67746418504248,
+   "volume_m3": 34.95910835850729,
+   "B_T": 131.70096021947873
+  }
+ },
+ "f4": {
+  "evidence": "Phase I model (fda.close / closure_limit, unchanged) + DERIVED factors from this study",
+  "rows": [
+   {
+    "case": "F2 (one core, Phase I)",
+    "basis": "F2",
+    "mass_factor": 1.0,
+    "f_abs_factor": 1.0,
+    "f_abs": 4e-05,
+    "limit_g": {
+     "existing": 0.2616343147180512,
+     "fortress_keel": 0.26560543458222774
+    }
+   },
+   {
+    "case": "F4 Phase I (PROTOTYPE x1.25 mass, x1.5 absorbed)",
+    "basis": "F2",
+    "mass_factor": 1.25,
+    "f_abs_factor": 1.5,
+    "f_abs": 6.000000000000001e-05,
+    "limit_g": {
+     "existing": 0.1997552865346687,
+     "fortress_keel": 0.20203673027005467
+    }
+   },
+   {
+    "case": "F4 rebased: Phase IV D/A factors on F2",
+    "basis": "F2",
+    "mass_factor": 1.5563181371739474,
+    "f_abs_factor": 1.7169213475252045,
+    "f_abs": 6.867685390100819e-05,
+    "limit_g": {
+     "existing": 0.1636657437898072,
+     "fortress_keel": 0.1651800572397821
+    }
+   },
+   {
+    "case": "F3 (one core, stretch basis)",
+    "basis": "F3",
+    "mass_factor": 1.0,
+    "f_abs_factor": 1.0,
+    "f_abs": 4e-05,
+    "limit_g": {
+     "existing": 1.2822038039227652,
+     "fortress_keel": 1.3882545218666145
+    }
+   },
+   {
+    "case": "F4 on the F3 basis, Phase I factors",
+    "basis": "F3",
+    "mass_factor": 1.25,
+    "f_abs_factor": 1.5,
+    "f_abs": 6.000000000000001e-05,
+    "limit_g": {
+     "existing": 0.9654169639274517,
+     "fortress_keel": 1.0243976110584618
+    }
+   },
+   {
+    "case": "F4 on the F3 basis, Phase IV D/A factors",
+    "basis": "F3",
+    "mass_factor": 1.5563181371739474,
+    "f_abs_factor": 1.7169213475252045,
+    "f_abs": 6.867685390100819e-05,
+    "limit_g": {
+     "existing": 0.8073816240024102,
+     "fortress_keel": 0.848369808159775
+    }
+   }
+  ],
+  "phase1_published": {
+   "F2": 0.2656,
+   "F4": 0.202,
+   "F3": 1.3883,
+   "law": "fortress_keel"
+  },
+  "note": "Phase I limit_g is the largest departure acceleration at which the four-burn ship closes at any mass (its own Phase I ledger, not the WSI-1.1 compact ledger of Phases III-IV). The comparison that matters is the same basis with and without the four-core penalty."
+ },
+ "f3_01": {
+  "evidence": "DERIVED from the production generator (vertex_engine.parts/_volume, materials table) + this study's ledgers",
+  "drawn_per_engine_t": 1241.7054403975378,
+  "drawn_cluster_t": 4966.821761590151,
+  "wsi_ledger_drive_t": 250.0,
+  "by_category": [
+   {
+    "category": "SHIELDING",
+    "parts": 36,
+    "drawn_volume_m3": 208.8841763763284,
+    "envelope_full_density_t": 611.6982844510395,
+    "drawn_mass_t": 422.6120906095582,
+    "d_owner": "forward_shield + local_shadow_crown",
+    "d_fate": "kept and re-sized: the Vertex shadow shield becomes the crew-grade forward shield; the burn-facing armour becomes the local shadow crown and loop armour"
+   },
+   {
+    "category": "MAGNETIC_NOZZLE",
+    "parts": 68,
+    "drawn_volume_m3": 327.92630090588153,
+    "envelope_full_density_t": 748.735028476332,
+    "drawn_mass_t": 348.11551908466754,
+    "d_owner": "nozzle_coils",
+    "d_fate": "kept: L1-L4 become the open magnetic nozzle (re-spaced aft of the local crown)"
+   },
+   {
+    "category": "STRUCTURE",
+    "parts": 68,
+    "drawn_volume_m3": 285.2713119735649,
+    "envelope_full_density_t": 1263.7519120428929,
+    "drawn_mass_t": 315.9379780107232,
+    "d_owner": "thrust_structure",
+    "d_fate": "kept: cage longerons, hoops, seats, collar and trunnions carry the engine thrust to the pickups"
+   },
+   {
+    "category": "MAGNETIC_COILS",
+    "parts": 4,
+    "drawn_volume_m3": 48.745976136980346,
+    "envelope_full_density_t": 110.8257878198324,
+    "drawn_mass_t": 53.096892541156585,
+    "d_owner": "fusion_region_field_system",
+    "d_fate": "C1/C2 closure coils become the seed rings S1/S2 at the ends of the Fiji lattice"
+   },
+   {
+    "category": "TARGET_INJECTION",
+    "parts": 21,
+    "drawn_volume_m3": 36.80859831518558,
+    "envelope_full_density_t": 130.48040359262785,
+    "drawn_mass_t": 50.34550249196692,
+    "d_owner": "reaction_mass_injection + local_services",
+    "d_fate": "obsolete as a target launcher; its cartridge becomes the core cartridge (fuel feed, reaction-mass plenum, ignition support)"
+   },
+   {
+    "category": "ELECTRICAL",
+    "parts": 18,
+    "drawn_volume_m3": 32.50806783794861,
+    "envelope_full_density_t": 97.52420351384579,
+    "drawn_mass_t": 34.13347122984604,
+    "d_owner": "local_services",
+    "d_fate": "pulse power obsolete; seed-field power conditioning and field control take its space"
+   },
+   {
+    "category": "FUEL",
+    "parts": 2,
+    "drawn_volume_m3": 28.24101119365126,
+    "envelope_full_density_t": 42.36151679047689,
+    "drawn_mass_t": 8.47230335809538,
+    "d_owner": "local_services",
+    "d_fate": "target magazine obsolete; D-He3 gas feed and isotope buffer"
+   },
+   {
+    "category": "HOT_THERMAL",
+    "parts": 17,
+    "drawn_volume_m3": 9.60248937504728,
+    "envelope_full_density_t": 19.20497875009456,
+    "drawn_mass_t": 5.761493625028366,
+    "d_owner": "local_services",
+    "d_fate": "kept: lithium loops of the shield face, crown and loop armour"
+   },
+   {
+    "category": "SERVICE",
+    "parts": 12,
+    "drawn_volume_m3": 2.8271903383321413,
+    "envelope_full_density_t": 7.6334139134967804,
+    "drawn_mass_t": 2.290024174049034,
+    "d_owner": "local_services",
+    "d_fate": "kept: service panel and quick-disconnects"
+   },
+   {
+    "category": "CRYOGENIC",
+    "parts": 9,
+    "drawn_volume_m3": 2.030506066627787,
+    "envelope_full_density_t": 1.8274554599650088,
+    "drawn_mass_t": 0.5482366379895027,
+    "d_owner": "local_services",
+    "d_fate": "kept: coil cold loop"
+   },
+   {
+    "category": "INSTRUMENTATION",
+    "parts": 8,
+    "drawn_volume_m3": 0.6459761612877356,
+    "envelope_full_density_t": 1.2919523225754712,
+    "drawn_mass_t": 0.3875856967726413,
+    "d_owner": "local_services",
+    "d_fate": "kept: field, plasma and structure monitoring"
+   },
+   {
+    "category": "FUSION_REACTION",
+    "parts": 1,
+    "drawn_volume_m3": 0.0072382294738708814,
+    "envelope_full_density_t": 0.014476458947741763,
+    "drawn_mass_t": 0.004342937684322528,
+    "d_owner": "fusion_region_field_system",
+    "d_fate": "the burn-point marker becomes the Fiji fusion region"
+   }
+  ],
+  "by_material_t": {
+   "structure": 328.2180788978441,
+   "shield": 138.9827998473362,
+   "armour": 297.2348149396207,
+   "coil": 357.2395218730477,
+   "cryostat": 34.14285387951654,
+   "sensor": 0.46141563740612423,
+   "power": 68.35389752760355,
+   "fuel": 8.47230335809538,
+   "service": 2.290024174049034,
+   "hot": 5.761493625028366,
+   "cryo": 0.5482366379895027
+  },
+  "calculated_track_f_per_engine_t": {
+   "fusion_region_field_system": 284.98328400889875,
+   "forward_shield": 257.1370173250912,
+   "local_shadow_crown": 146.01028594243743,
+   "nozzle_coils": 23.890425,
+   "thrust_structure": 28.378337705978865,
+   "reaction_mass_injection": 22.0,
+   "local_services": 14.0,
+   "hub_trunk_lines": 3.0
+  },
+  "calculated_track_f_engine_t": 779.3993499824063,
+  "calculated_today_per_engine_t": {
+   "fusion_region_field_system": 1424.9164200444939,
+   "forward_shield": 257.1370173250912,
+   "local_shadow_crown": 146.01028594243743,
+   "nozzle_coils": 119.452125,
+   "thrust_structure": 212.1789637763483,
+   "reaction_mass_injection": 22.0,
+   "local_services": 14.0,
+   "hub_trunk_lines": 3.0
+  },
+  "calculated_today_engine_t": 2198.694812088371,
+  "adopted_design_mass": {
+   "status": "PROPOSED (not adopted)",
+   "per_engine_t": 779.3993499824063,
+   "hub_t": 45.0,
+   "district_t": 3162.597399929625
+  },
+  "causes": [
+   [
+    "drawn volume vs solid material",
+    "Drawn tubes and boxes are solid envelopes; mass_estimate multiplies by a solid fraction (structure 0.25, coil 0.55, cryostat 0.20) that stands for hollow sections, but the drawn section sizes were chosen for visibility and stiffness under the Vertex 1.2 loads with today's materials (Ti-6Al-4V 4,430 kg/m3), not for FT-14B."
+   ],
+   [
+    "hollow parts and shells",
+    "Closed revolves (shield, cartridge, collar) count their full solid; open revolve shells count a 0.05 m skin."
+   ],
+   [
+    "cavities and equipment",
+    "The cartridge and collar volumes hold equipment drawn as a solid at power/fuel densities (pulse power 34 t, target magazine 8.5 t) that D does not need."
+   ],
+   [
+    "visual simplification",
+    "Armour shoes are drawn as continuous tori at 12,000 kg/m3 x 0.6 (284 t per engine): a sacrificial W/B4C blanket sized for pulsed X-ray fluence, not for a steady Fiji core whose surfaces are cooled through FT-13."
+   ],
+   [
+    "research envelopes",
+    "Loop windings are drawn at REBCO-in-steel density over the whole cryostat cross-section (309 t per engine); the Phase III/IV coil rule is the virial floor of the stored field times the build-up at the FT-14B allowable (24 t per nozzle)."
+   ]
+  ],
+  "rule": [
+   "One component, one geometry, one mass owner: the fda4 ledger owns every Concept D mass; make_review4.py draws the same components from the same parametric description; the drawn-volume estimate (vertex_engine.mass_estimate) stays a representation check, never a design mass.",
+   "Calculated engineering mass (this ledger, by named rules and FT values) is kept apart from an adopted fictional design mass (an owner decision; until then the WSI ledger keeps its 250 t lumped package and the gap is reported).",
+   "The drawn production Vertex cluster (4 x 1242 t) is a visual and research envelope; it is not added to the WSI ledger and is not subtracted from it."
+  ]
+ },
+ "fault_tolerance": {
+  "evidence": "THEORY (moments) + PROTOTYPE vector authority",
+  "rows": [
+   {
+    "mode": "4 engines",
+    "engines": 4,
+    "cruise_fraction": 1.0,
+    "emergency_g_cap": 10.0,
+    "centroid_offset_m": 0.0,
+    "lever_m": 280.95363562678745,
+    "vector_needed_deg": 0.0,
+    "trimmed_by_vectoring": true,
+    "balanced": true,
+    "note": "balanced"
+   },
+   {
+    "mode": "3 engines (one out)",
+    "engines": 3,
+    "cruise_fraction": 0.75,
+    "emergency_g_cap": 7.5,
+    "centroid_offset_m": 8.0,
+    "lever_m": 280.95363562678745,
+    "vector_needed_deg": 1.6316863022983485,
+    "trimmed_by_vectoring": true,
+    "balanced": false,
+    "note": "thrust centroid 8.0 m off the axis: needs 1.6 deg of nozzle vectoring on the remaining engines"
+   },
+   {
+    "mode": "diagonal pair",
+    "engines": 2,
+    "cruise_fraction": 0.5,
+    "emergency_g_cap": 5.0,
+    "centroid_offset_m": 0.0,
+    "lever_m": 280.95363562678745,
+    "vector_needed_deg": 0.0,
+    "trimmed_by_vectoring": true,
+    "balanced": true,
+    "note": "balanced"
+   },
+   {
+    "mode": "adjacent pair",
+    "engines": 2,
+    "cruise_fraction": 0.5,
+    "emergency_g_cap": 5.0,
+    "centroid_offset_m": 16.970562748477143,
+    "lever_m": 280.95363562678745,
+    "vector_needed_deg": 3.462969500051941,
+    "trimmed_by_vectoring": false,
+    "balanced": false,
+    "note": "thrust centroid 17.0 m off the axis: needs 3.5 deg of nozzle vectoring on the remaining engines (beyond the 3 deg authority: throttle the opposite engine to make a balanced set)"
+   },
+   {
+    "mode": "1 engine",
+    "engines": 1,
+    "cruise_fraction": 0.25,
+    "emergency_g_cap": 2.5,
+    "centroid_offset_m": 24.0,
+    "lever_m": 280.95363562678745,
+    "vector_needed_deg": 4.90036942942772,
+    "trimmed_by_vectoring": false,
+    "balanced": false,
+    "note": "thrust centroid 24.0 m off the axis: needs 4.9 deg of nozzle vectoring on the remaining engines (beyond the 3 deg authority: throttle the opposite engine to make a balanced set)"
+   }
+  ],
+  "cg_x_prod": 92.5262,
+  "nozzle_x_prod": -188.42743562678743,
+  "functions": [
+   {
+    "function": "propellant and reaction-mass distribution",
+    "central": "hub hydrogen manifold, four isolation valve pairs, cross-feed",
+    "local": "engine plenum and injector ring, local accumulator for 60 s of emergency flow",
+    "common_mode": "manifold rupture upstream of the isolation valves",
+    "mitigation": "two manifold halves (N1/N4 and N2/N3 diagonal pairs) with a normally closed cross-tie"
+   },
+   {
+    "function": "electrical distribution",
+    "central": "hub switchgear on the L1 ring bus, two independent feeders per engine",
+    "local": "engine seed-field power conditioning and field control supply",
+    "common_mode": "hub switchgear fire",
+    "mitigation": "feeders split by diagonal pair; each engine can hold its field from its own capacitor bank long enough for a controlled dump"
+   },
+   {
+    "function": "ignition support",
+    "central": "seed-field charging store, charges one engine at a time",
+    "local": "seed rings S1/S2 and their local energy bank",
+    "common_mode": "none for running engines (ignition only)",
+    "mitigation": "a running engine can seed a neighbour"
+   },
+   {
+    "function": "synchronisation",
+    "central": "master burn clock and thrust schedule",
+    "local": "engine controller holds the last schedule and its own clock",
+    "common_mode": "bad command broadcast",
+    "mitigation": "local plausibility limits; diagonal-pair voting"
+   },
+   {
+    "function": "supervisory control",
+    "central": "Burn Watch console and the drive supervisor",
+    "local": "autonomous engine controller (fuel gating, field dump, safe shutdown)",
+    "common_mode": "supervisor fault",
+    "mitigation": "each engine shuts itself down safely without the hub; shutdown never depends on a shared command"
+   },
+   {
+    "function": "thermal distribution",
+    "central": "HOT supply and return headers to the blades",
+    "local": "engine lithium loops and heat exchanger",
+    "common_mode": "HOT header leak (shared by every heat source of the ship)",
+    "mitigation": "header split per blade; engines throttle to the remaining blade capacity"
+   },
+   {
+    "function": "structural thrust transfer",
+    "central": "hub pickup ring and FORTRESS braced core",
+    "local": "engine collar, trunnions and cage",
+    "common_mode": "pickup ring damage (passive, inspected)",
+    "mitigation": "damage-tolerant ring: any three of four trunnion bays carry the diagonal-pair thrust"
+   },
+   {
+    "function": "maintenance coordination",
+    "central": "hub robot garage, inspection schedule, spares",
+    "local": "engine rail and segment exchange points",
+    "common_mode": "none in flight",
+    "mitigation": "robots park per engine"
+   },
+   {
+    "function": "emergency isolation",
+    "central": "hub isolation of lines and bus",
+    "local": "engine fuel gating and field dump (first and independent)",
+    "common_mode": "none: isolation acts locally first",
+    "mitigation": "-"
+   },
+   {
+    "function": "fusion region, lattice, confinement, field control, nozzle, radiation and thermal management, monitoring",
+    "central": "-",
+    "local": "each engine (self-contained)",
+    "common_mode": "none by design",
+    "mitigation": "-"
+   }
+  ],
+  "verdict": "Not fully redundant: shared hub functions (manifold, switchgear, HOT headers, pickup ring) remain; each has a split by diagonal pair so one failure costs at most a diagonal pair, and safe shutdown never depends on the hub."
+ },
+ "mission_D": {
+  "evidence": "THEORY (rocket equation) + WSI tanks (fixed) + CANON ve and 0.016 c",
+  "reserve": [
+   {
+    "mode": "surge 3 g",
+    "count": 1,
+    "t": 754.6269500425662
+   },
+   {
+    "mode": "emergency 10 g",
+    "count": 1,
+    "t": 139.74573148936406
+   }
+  ],
+  "reserve_t": 894.3726815319303,
+  "cases": [
+   {
+    "case": "WSI-1.1 (reference)",
+    "dry_t": 5814.59107234105,
+    "departure_t": 16355.958346052554,
+    "reserve_t": 0.0,
+    "mission_dv_Mm_s": 19.186655726483032,
+    "four_burn_v_c": 0.015999948643206887,
+    "full_burns_at_0016c": 3.999987160801722,
+    "ve_needed_for_four_burns_Mm_s": 19.2012337121117,
+    "ve_uplift": 3.209809872339875e-06,
+    "outbound_c": 0.016,
+    "return_c": 0.015999897286413777,
+    "ve_needed_over_ceiling": 0.807789031058606,
+    "farm_growth_for_four_burns": {
+     "propellant_extra_t": 0.06879024720183224,
+     "tankage_extra_t": 0.009515203277431132,
+     "departure_t": 16356.036651503033,
+     "propellant_share_of_wsi": 6.525761306624147e-06
+    }
+   },
+   {
+    "case": "compact, no surge reserve",
+    "dry_t": 10436.093434036642,
+    "departure_t": 20977.46070774815,
+    "reserve_t": 0.0,
+    "mission_dv_Mm_s": 13.028748400844277,
+    "four_burn_v_c": 0.01086480667972998,
+    "full_burns_at_0016c": 2.716201669932495,
+    "ve_needed_for_four_burns_Mm_s": 28.276504344358493,
+    "ve_uplift": 0.47264470244560686,
+    "outbound_c": 0.016,
+    "return_c": 0.005729613359459961,
+    "ve_needed_over_ceiling": 1.1895824189487336,
+    "farm_growth_for_four_burns": {
+     "propellant_extra_t": 10400.697153071389,
+     "tankage_extra_t": 1438.6450356561238,
+     "departure_t": 32816.80289647566,
+     "propellant_share_of_wsi": 0.9866582808503325
+    }
+   },
+   {
+    "case": "compact, surge reserve held",
+    "dry_t": 10436.093434036642,
+    "departure_t": 20977.46070774815,
+    "reserve_t": 894.3726815319303,
+    "mission_dv_Mm_s": 11.479432176728695,
+    "four_burn_v_c": 0.009572816018547651,
+    "full_burns_at_0016c": 2.393204004636913,
+    "ve_needed_for_four_burns_Mm_s": 32.0928296004805,
+    "ve_uplift": 0.6713995097157894,
+    "outbound_c": 0.016,
+    "return_c": 0.003145632037095303,
+    "ve_needed_over_ceiling": 1.3501338567921641,
+    "farm_growth_for_four_burns": {
+     "propellant_extra_t": 13586.25424995991,
+     "tankage_extra_t": 1879.2776043954655,
+     "departure_t": 36442.99256210352,
+     "propellant_share_of_wsi": 1.2888549742554893
+    }
+   }
+  ],
+  "ve_ceiling_Mm_s": 23.77010948879625,
+  "ve_ceiling_note": "pure reacted D-He3 exhaust at the canon directed efficiency (sqrt(2 eta eps), no hydrogen, full burn-up): no exhaust velocity of this drive can exceed it; the canon 19.2 Mm/s is 81 % of it",
+  "options": [
+   "A: cruise exhaust velocity uplift: bounded by the D-He3 ceiling (see ve_ceiling): only a few per cent are available",
+   "B: mission-dependent loading: the maximum reference velocity stays 0.016 c; a full-return mission carries the surge reserve only on the legs that need it (the reserve is spent or kept per leg)",
+   "C: a lighter dry ship (MAT2, smaller FORTRESS-F) recovers part of the gap"
+  ],
+  "note": "The tank envelope is fixed (brief 5, 18): the propellant is the WSI-1.1 load. A heavier dry ship reaches a lower four-burn velocity; this is reported, not hidden, and 0.016 c is not reduced."
+ },
+ "fictional_closure_D": {
+  "evidence": "THEORY (rocket equation, T^4 radiation) + PROTOTYPE masses + PROPOSED FT-P3-02/FT-P3-06",
+  "rows": [
+   {
+    "a_g": 0.13573060666682735,
+    "ve_case": "canon",
+    "ve_Mm_s": 19.20117208,
+    "dry_max_t": 5814.5605055061615,
+    "departure_t": 16355.89721238278,
+    "thrust_MN": 21.770722314337043,
+    "fusion_TW": 261.2646159146758,
+    "hot_T_needed_K": 2400.0,
+    "hot_closes": true,
+    "hot_added_t": 400.98449701622474,
+    "drive_allowance_t": -1089.0714114127381,
+    "specific_mass_factor_needed": null,
+    "verdict": "no drive fits: the fixed ship, FORTRESS and HOT already exceed the dry budget",
+    "concept_drive_t": 2466.644680540332
+   },
+   {
+    "a_g": 0.13573060666682735,
+    "ve_case": "0.90 ceiling",
+    "ve_Mm_s": 21.393098539916625,
+    "dry_max_t": 6910.837142857787,
+    "departure_t": 17452.173849734405,
+    "thrust_MN": 23.229935094997483,
+    "fusion_TW": 310.60018160196796,
+    "hot_T_needed_K": 2400.0,
+    "hot_closes": true,
+    "hot_added_t": 400.98449701622474,
+    "drive_allowance_t": 7.205225938887111,
+    "specific_mass_factor_needed": 349.08895630591746,
+    "verdict": "drive district must weigh <= 7 t (this concept today 2,515 t: x349.1 lighter)",
+    "concept_drive_t": 2515.2648029544257
+   },
+   {
+    "a_g": 0.13573060666682735,
+    "ve_case": "0.95 ceiling",
+    "ve_Mm_s": 22.581604014356436,
+    "dry_max_t": 7511.845386857949,
+    "departure_t": 18053.18209373457,
+    "thrust_MN": 24.02991466315281,
+    "fusion_TW": 339.1462608888088,
+    "hot_T_needed_K": 2400.0,
+    "hot_closes": true,
+    "hot_added_t": 400.98449701622474,
+    "drive_allowance_t": 608.2134699390496,
+    "specific_mass_factor_needed": 4.181454049920476,
+    "verdict": "drive district must weigh <= 608 t (this concept today 2,543 t: x4.2 lighter)",
+    "concept_drive_t": 2543.2166770928247
+   },
+   {
+    "a_g": 0.13573060666682735,
+    "ve_case": "ceiling",
+    "ve_Mm_s": 23.77010948879625,
+    "dry_max_t": 8116.636405727593,
+    "departure_t": 18657.97311260421,
+    "thrust_MN": 24.834929341286614,
+    "fusion_TW": 368.9556184930633,
+    "hot_T_needed_K": 2400.0,
+    "hot_closes": true,
+    "hot_added_t": 400.98449701622474,
+    "drive_allowance_t": 1213.0044888086936,
+    "specific_mass_factor_needed": 2.1205874376742604,
+    "verdict": "drive district must weigh <= 1,213 t (this concept today 2,572 t: x2.1 lighter)",
+    "concept_drive_t": 2572.2820808102038
+   },
+   {
+    "a_g": 0.25,
+    "ve_case": "canon",
+    "ve_Mm_s": 19.20117208,
+    "dry_max_t": 5814.5605055061615,
+    "departure_t": 16355.89721238278,
+    "thrust_MN": 40.09913984945339,
+    "fusion_TW": 481.21905281833733,
+    "hot_T_needed_K": 2400.0,
+    "hot_closes": true,
+    "hot_added_t": 400.98449701622474,
+    "drive_allowance_t": -1089.0714114127381,
+    "specific_mass_factor_needed": null,
+    "verdict": "no drive fits: the fixed ship, FORTRESS and HOT already exceed the dry budget",
+    "concept_drive_t": 2650.6318293160602
+   },
+   {
+    "a_g": 0.25,
+    "ve_case": "0.90 ceiling",
+    "ve_Mm_s": 21.393098539916625,
+    "dry_max_t": 6910.837142857787,
+    "departure_t": 17452.173849734405,
+    "thrust_MN": 42.78684017087447,
+    "fusion_TW": 572.0894299919879,
+    "hot_T_needed_K": 2400.0,
+    "hot_closes": true,
+    "hot_added_t": 400.98449701622474,
+    "drive_allowance_t": 7.205225938887111,
+    "specific_mass_factor_needed": 378.163444437537,
+    "verdict": "drive district must weigh <= 7 t (this concept today 2,725 t: x378.2 lighter)",
+    "concept_drive_t": 2724.753059000236
+   },
+   {
+    "a_g": 0.25,
+    "ve_case": "0.95 ceiling",
+    "ve_Mm_s": 22.581604014356436,
+    "dry_max_t": 7511.845386857949,
+    "departure_t": 18053.18209373457,
+    "thrust_MN": 44.26030954488053,
+    "fusion_TW": 624.6679898095829,
+    "hot_T_needed_K": 2400.0,
+    "hot_closes": true,
+    "hot_added_t": 400.98449701622474,
+    "drive_allowance_t": 608.2134699390496,
+    "specific_mass_factor_needed": 4.547979086961654,
+    "verdict": "drive district must weigh <= 608 t (this concept today 2,766 t: x4.5 lighter)",
+    "concept_drive_t": 2766.142141691178
+   },
+   {
+    "a_g": 0.25,
+    "ve_case": "ceiling",
+    "ve_Mm_s": 23.77010948879625,
+    "dry_max_t": 8116.636405727593,
+    "departure_t": 18657.97311260421,
+    "thrust_MN": 45.74305300618002,
+    "fusion_TW": 679.5733614429435,
+    "hot_T_needed_K": 2400.0,
+    "hot_closes": true,
+    "hot_added_t": 400.98449701622474,
+    "drive_allowance_t": 1213.0044888086936,
+    "specific_mass_factor_needed": 2.3143559666534874,
+    "verdict": "drive district must weigh <= 1,213 t (this concept today 2,807 t: x2.3 lighter)",
+    "concept_drive_t": 2807.3241762518637
+   },
+   {
+    "a_g": 0.5,
+    "ve_case": "canon",
+    "ve_Mm_s": 19.20117208,
+    "dry_max_t": 5814.5605055061615,
+    "departure_t": 16355.89721238278,
+    "thrust_MN": 80.19827969890677,
+    "fusion_TW": 962.4381056366747,
+    "hot_T_needed_K": 2469.7185491594873,
+    "hot_closes": true,
+    "hot_added_t": 509.20220384160064,
+    "drive_allowance_t": -1197.289118238114,
+    "specific_mass_factor_needed": null,
+    "verdict": "no drive fits: the fixed ship, FORTRESS and HOT already exceed the dry budget",
+    "concept_drive_t": 2978.1042707369193
+   },
+   {
+    "a_g": 0.5,
+    "ve_case": "0.90 ceiling",
+    "ve_Mm_s": 21.393098539916625,
+    "dry_max_t": 6910.837142857787,
+    "departure_t": 17452.173849734405,
+    "thrust_MN": 85.57368034174894,
+    "fusion_TW": 1144.1788599839758,
+    "hot_T_needed_K": 2571.2532864105224,
+    "hot_closes": true,
+    "hot_added_t": 684.0591993804309,
+    "drive_allowance_t": -275.869476425319,
+    "specific_mass_factor_needed": null,
+    "verdict": "no drive fits: the fixed ship, FORTRESS and HOT already exceed the dry budget",
+    "concept_drive_t": 3091.7085870805354
+   },
+   {
+    "a_g": 0.5,
+    "ve_case": "0.95 ceiling",
+    "ve_Mm_s": 22.581604014356436,
+    "dry_max_t": 7511.845386857949,
+    "departure_t": 18053.18209373457,
+    "thrust_MN": 88.52061908976106,
+    "fusion_TW": 1249.3359796191658,
+    "hot_T_needed_K": 2624.910147077691,
+    "hot_closes": true,
+    "hot_added_t": 785.2333034770214,
+    "drive_allowance_t": 223.96466347825287,
+    "specific_mass_factor_needed": 14.088037815464984,
+    "verdict": "drive district must weigh <= 224 t (this concept today 3,155 t: x14.1 lighter)",
+    "concept_drive_t": 3155.222648409516
+   },
+   {
+    "a_g": 0.5,
+    "ve_case": "ceiling",
+    "ve_Mm_s": 23.77010948879625,
+    "dry_max_t": 8116.636405727593,
+    "departure_t": 18657.97311260421,
+    "thrust_MN": 91.48610601236004,
+    "fusion_TW": 1359.146722885887,
+    "hot_T_needed_K": 2677.636730865187,
+    "hot_closes": true,
+    "hot_added_t": 890.884766818105,
+    "drive_allowance_t": 723.1042190068134,
+    "specific_mass_factor_needed": 4.451685173501372,
+    "verdict": "drive district must weigh <= 723 t (this concept today 3,219 t: x4.5 lighter)",
+    "concept_drive_t": 3219.0323306489204
+   }
+  ],
+  "note": "The four-burn 0.016 c mission at the WSI-1.1 farm does not admit any added dry mass at the canon exhaust velocity. Only an exhaust-velocity uplift toward the D-He3 ceiling (FT-P3-06) opens a dry-mass budget for FORTRESS and a heavier drive; the drive district must then also become lighter than Concept A by the factor shown (FT-P3-02)."
+ },
+ "hot_area_factor_D": 0.840394660475914,
+ "inputs_hash": "11ed1968737e0f9e"
+}
