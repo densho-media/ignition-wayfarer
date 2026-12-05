@@ -1,0 +1,75 @@
+# FDA Phase V reconciliation of FT-P3-01..06 for Concept D (selected 2026-12-05 14:14Z). PROPOSED, Track F; not applied to
+# data/technology_register.toml. Values: phase5/results/fda5.json (inputs hash cc8a34584227672b). Short form of the 15-field record: f01 requirement,
+# f02 principles, f03 today, f04 calculated limit, f05 required capability, f06 factor, f07 mechanism, f08 properties, f13 failure, f15 uncertainty.
+
+[[technology]]
+id = "FT-P3-01"
+name = "Splayed magnetic distribution"
+status_D = "WITHDRAWN for Concept D (kept in the Concept A record)"
+class = "-"
+f01 = "none in D: each fusion region exhausts into its own nozzle"
+f05 = "none"
+f13 = "n/a"
+f15 = "none for D"
+
+[[technology]]
+id = "FT-P3-02"
+name = "Compact propulsion mass"
+status_D = "PROPOSED (development target, not a result)"
+class = "ADVANCED EXTRAPOLATION"
+f01 = "the four-engine district, hub and cradle light enough that the ship keeps its envelope and the reference mission"
+f02 = "virial theorem for the field cage; rocket equation; strength of fibre composites"
+f03 = "field cages today at <=1 MJ/kg; composites ~1.6 GPa allowable in thrust structure"
+f04 = "calculated 3633 t at the reference point with the R3 root and the cradle booked (Phase IV 3,112 t with R1)"
+f05 = "district <= 748 t closes four 0.016 c burns at 0.5 g with FT-P3-06 ve (<= 825 t with a MAT2 FORTRESS core); <= 1132 t closes them at 0.25 g"
+f06 = "3.3 (intermediate target 1100 t) to 4.5 (adopted design target 800 t)"
+f07 = "item by item: field cage 24-30 MJ/kg working; dose core halved by in-engine neutron moderation; transient-rated shadow ring; crown as a rim-tile frame; 4.8 GPa structure; integrated equipment"
+f08 = "see the mass items in fda5.json (calculated / fictional / stretch per item)"
+f13 = "a heavier district lowers the reference velocity (calculated ship: 0.0104 c four burns)"
+f15 = "the largest single factor is the field cage (x4-5): the step from FT-14B to 24-30 MJ/kg"
+
+[[technology]]
+id = "FT-P3-03"
+name = "Distributed radiation management"
+status_D = "PROPOSED (speculative premise)"
+class = "SPECULATIVE FUTURE ENGINEERING"
+f01 = "hold machinery deposition at 4e-5 of fusion power in each engine, with the blades protected by geometry if the premise fails"
+f02 = "photons and neutrons stop only in matter; energy is conserved; Compton scattering and n-p moderation"
+f03 = "no layer of dense cold hydrogen is held next to a 100 keV plasma"
+f04 = "1843x the budget reaches machinery (photons 1737x as Phase IV, neutrons add the rest); 3,000 K rims reject 0.01 TW of 94 TW"
+f05 = "FT-13 hydrogen curtain per engine: optical depth 7.5 (26 g/cm2, 64 t in four engines, refreshed at 0.51 kg/s); its energy leaves with the exhaust"
+f06 = "1843 (transmission 5.4e-04)"
+f07 = "a dense, cold, magnetically structured hydrogen layer between the burn and the lattice tips, end-capped toward the shield"
+f08 = "gas pressure ~165 GPa at 1 eV against 6.9 GPa of field pressure: the holding mechanism is the fictional premise"
+f13 = "curtain loss: the engine trips (1.4 s); R3 blades stay within their target by geometry"
+f15 = "the confinement of the layer; the albedo (8 percent ESTIMATE); the curtain spectrum"
+
+[[technology]]
+id = "FT-P3-04"
+name = "Local high-beta confinement"
+status_D = "PROPOSED"
+class = "SPECULATIVE FUTURE ENGINEERING"
+f01 = "four fusion columns a 1.40 m at beta 0.9, 132 T at the 1,000 K lattice"
+f05 = "0.67 TJ per engine; the mass reduction comes from FT-P3-02, not from beta above 0.95"
+f13 = "a quench takes one engine and (above 1.5 g) its diagonal partner"
+f15 = "lattice end-coil and seed-ring design"
+
+[[technology]]
+id = "FT-P3-05"
+name = "Surge mixing"
+status_D = "PROPOSED, per engine"
+class = "ADVANCED EXTRAPOLATION"
+f01 = "load hydrogen into each engine jet from 0.5 g to 10 g at constant jet power"
+f05 = "eta_mix >= 0.92; 10 g at departure: 455 MN per engine at 1,087 km/s"
+f13 = "a ring failure limits its engine to the plain-drive thrust"
+f15 = "mixing physics at PW"
+
+[[technology]]
+id = "FT-P3-06"
+name = "Cruise exhaust-velocity improvement"
+status_D = "PROPOSED"
+class = "ADVANCED EXTRAPOLATION"
+f01 = "recover unburnt D-He3 from the exhaust edge"
+f05 = "95 percent recovery: ve 23.62 Mm/s (ceiling 23.77, canon 19.20); used by the fictional design ship"
+f13 = "lost recovery: ve 21.26 Mm/s"
+f15 = "the recovery mechanism"
