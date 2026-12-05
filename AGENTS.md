@@ -87,6 +87,11 @@ Each purpose and development stage has one place. Add no top-level folder withou
    from the new `main` before reusing it. The repository is public: every pushed
    branch and `main` are visible at once, so push nothing that the publication
    rules below keep local.
+   Goal Driver exception: work that arrives as a GitHub issue labeled go or
+   resume follows the goal-driver skill, which uses a claude/ branch and a
+   pull request for larger or sensitive work; for that work the no-pull-
+   requests, no-issues rule does not apply, and deploys follow
+   `.claude/rules/goal-driver.md`.
 6. After a slice or phase is committed, prune `runs/`: delete every run directory
    the commit no longer needs. Keep the newest passing `pipeline` and
    `runtime-export` runs, any run named in TODO, docs, `references/` or an open

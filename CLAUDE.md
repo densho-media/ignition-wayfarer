@@ -79,3 +79,7 @@ you need. Run everything from the project root. System `python3` runs the pure
 modules and tests; anything that imports `bpy` runs under `/snap/bin/blender`.
 A single test runs by name substring:
 `python3 -m unittest discover -s tests -k <substring>`.
+
+## Goal Driver
+
+Work that arrives as a GitHub issue labeled go or resume follows the goal-driver skill. Under it, simple fixes are still squashed straight onto the default branch, and larger or sensitive work uses a claude/ branch and a pull request. For that work, the "no pull requests, no issues" rule above does not apply. All other work keeps the rules above.
