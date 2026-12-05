@@ -283,8 +283,9 @@ def figures(s, blocks):
              ('Leg_1', [lie(.07), lie(.40*H)], .07), ('Arm_1', [lie(.75*H), lie(.45*H, .12)], .055)]
         out['berth'] = dict(rods=r, eye=lie(H-.12, .08), reach={}, block=mid['name'], axis='X' if ax == 0 else 'Z', head=sign, length_m=L)
     couches = [b for b in blocks if b['zone'] == 'burn_couch']
+    import acceleration_couch          # FX-C1: the occupant's back on the stowed couch's gel, not on the whitebox backrest
     if couches:
-        b = couches[0]; zc = (b['min'][2]+b['max'][2])/2; xb = b['min'][0]+w['couch_back_m']+.13+.01
+        b = couches[0]; zc = (b['min'][2]+b['max'][2])/2; xb = b['min'][0]+(acceleration_couch.gel_y(s) if 'acceleration_couch' in s else w['couch_back_m'])+.13+.03
         at = lambda x, y, z: (xb+y, -z, zc-x)                    # facing fore (+X), back on the backrest
         con = next(q for q in shapes(s, b) if q['part'] == 'Console_1'); key = tuple((con['min'][k]+con['max'][k])/2 for k in (0, 2))
         key = (key[0], con['min'][1]-.02, key[1])                 # the hand rests on the console top

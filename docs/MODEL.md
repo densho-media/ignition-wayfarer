@@ -495,20 +495,31 @@ HABITATION is a human-scale whitebox (HUM-001 zone 6, IND-001 2.2; `sector_white
   end, or the aisle side of the outer column's end opening), halfway between the
   platforms: steps of 0.30–0.41 m. A grab bar beside the rungs runs up every berth of the
   column. Nothing enters the aisle or the sub-aisle.
-- Two burn couches, 0.70 m wide and 0.45 m deep with the occupant, stand on the aft
-  bulkhead with 0.30 m free in front. In coast the occupant stands in a couch, back to
-  the bulkhead; under major thrust the same couch holds them supine. Personal lockers
-  stand beside the couches.
+- Two burn couches, 0.74 m wide (room for a pressurized IVA suit) and 0.45 m deep, stand
+  on the aft bulkhead with 0.30 m free in front. In coast the occupant stands in a couch,
+  back to the bulkhead; under major thrust the same couch holds them supine. Personal
+  lockers stand beside the couches.
 - Each couch is the FX-C1 acceleration couch (`[acceleration_couch]`, PROTOTYPE, from the
-  FORTRESS couch study): a gel-lined shell on a yoke riding on the bulkhead, a head cradle
-  with bolsters, a side stick and keys on each armrest console, a five-point harness, a
-  Z-fold legrest on telescoping struts and a display arch. The model shows it stowed for
-  coast, wholly inside its block: the couch 0.08 m down its yoke, the legrest folded onto
-  the seat, the sticks flat, the arch back over the head. Deployed for a burn, the legrest
-  and the lowered arch reach 0.29 m into the couch's own 0.30 m free strip (inside the
-  CIRC-001 passage band, which nobody walks while the crew is couched) and the head
-  cradle rises 0.08 m above the 2.0 m block into the free space below the ceiling
+  FORTRESS couch study), shaped round a body of 1.55 to 1.95 m (Drillis and Contini
+  proportions, ESTIMATE): a gel-lined shell on a yoke riding on the bulkhead, a head cradle
+  with bolsters that adjusts 0.16 m along the back, a side stick and keys on each armrest
+  console, a five-point harness, a legrest on telescoping struts and a clip-on display
+  arch. The model shows it stowed for coast, wholly inside its block: the legrest flat as
+  the lower backrest, the sticks folded, the arch in the locker. A standing occupant
+  clears every part. For a burn the couch rides headward on its yoke by 0.06 to 0.29 m
+  (with stature), the thighs rise 20 degrees with the shins level and the feet on a 45
+  degree plate, and the arch clips on 0.28 m in front of the eyes. The deployed couch
+  reaches 0.29 m into its own free strip, inside the CIRC-001 passage band, and leaves
+  0.46 m of the 0.75 m passage: enough to sidestep along the berths, not to carry a
+  litter. The tallest occupant's head rises 0.16 m above the block, into free space
   (`python3 src/wayfarer/acceleration_couch.py`).
+- Under thrust the aft wall is the floor. The 1.02 m strip between the two couches is the
+  standing and working floor; a medic reaches a couched patient from the inner side and
+  from the 0.74 m of free space at the head end. Rules (PROTOTYPE): couches arm on burn
+  warning and sector doors close; up to 1.5 g unstrapped crew may stand and walk the aft
+  floor strip and the crew tubes; above 1.5 g everyone is couched; empty couches stay
+  stowed. A patient is treated in their couch; carrying a litter out of a sector under
+  thrust is not verified (stretcher geometry is OPEN in canon).
 - Every couch, in every sector, has a five-point harness and a burn-go console on each
   armrest, under the hand of an arm hanging at the side (0.30 m from the shoulder). Aft down at up to 1.5 g, the arms lie on the armrests
   and work the consoles without lifting against the load (11!A9:J18; Q48(c)).
