@@ -2897,9 +2897,9 @@ components = { HABITATION = "INTERIOR_HABITATION", WORK_MEDICAL_OPS = "INTERIOR_
 # mess keeps its 1.75 m length forward to x 1.35 m). Seraph's habitation niche (Q51) gave up its slot to the passage: it moves to a
 # reserved alcove on the corridor side of that sector's -z door (ring_circulation.alcove), still beside the berths.
 HABITATION = [
-  { name = "Burn_Couch_1", zone = "burn_couch", side = 1, x = [-1.60, -1.15], z = [0.55, 1.25], lift_m = 0.0, height_m = 2.0 },
+  { name = "Burn_Couch_1", zone = "burn_couch", side = 1, x = [-1.60, -1.15], z = [0.51, 1.25], lift_m = 0.0, height_m = 2.0 },
   { name = "Couch_Lockers_1", zone = "stowage", side = 1, x = [-1.60, -1.15], z = [1.30], lift_m = 0.0, height_m = 2.1 },
-  { name = "Burn_Couch_2", zone = "burn_couch", side = -1, x = [-1.60, -1.15], z = [0.55, 1.25], lift_m = 0.0, height_m = 2.0 },
+  { name = "Burn_Couch_2", zone = "burn_couch", side = -1, x = [-1.60, -1.15], z = [0.51, 1.25], lift_m = 0.0, height_m = 2.0 },
   { name = "Couch_Lockers_2", zone = "stowage", side = -1, x = [-1.60, -1.15], z = [1.30], lift_m = 0.0, height_m = 2.1 },
   { name = "Bunk_1", zone = "bunk", side = 1, x = [-0.40, 1.60], z = [0.45, 1.40], lift_m = 0.22, height_m = 0.81 },
   { name = "Bunk_2", zone = "bunk", side = 1, x = [-0.40, 1.60], z = [0.45, 1.40], lift_m = 1.03, height_m = 0.81 },
@@ -2918,9 +2918,9 @@ HABITATION = [
 # stowage over their displays. Forward of the landing well on side -1 the lab bench stands on the aisle and the workbench behind a 0.60 m strip
 # off the well. The isolation/recovery berth (SP-34) does not fit.
 WORK_MEDICAL_OPS = [
-  { name = "Burn_Couch_1", zone = "burn_couch", side = 1, x = [-1.60, -1.15], z = [0.55, 1.25], lift_m = 0.0, height_m = 2.0 },
+  { name = "Burn_Couch_1", zone = "burn_couch", side = 1, x = [-1.60, -1.15], z = [0.51, 1.25], lift_m = 0.0, height_m = 2.0 },
   { name = "Couch_Lockers_1", zone = "stowage", side = 1, x = [-1.60, -1.15], z = [1.30], lift_m = 0.0, height_m = 2.1 },
-  { name = "Burn_Couch_2", zone = "burn_couch", side = -1, x = [-1.60, -1.15], z = [0.55, 1.25], lift_m = 0.0, height_m = 2.0 },
+  { name = "Burn_Couch_2", zone = "burn_couch", side = -1, x = [-1.60, -1.15], z = [0.51, 1.25], lift_m = 0.0, height_m = 2.0 },
   { name = "Couch_Lockers_2", zone = "stowage", side = -1, x = [-1.60, -1.15], z = [1.30], lift_m = 0.0, height_m = 2.1 },
   { name = "Medical_Couch", zone = "medical", side = 1, x = [-0.40, 1.60], z = [0.45, 1.15], lift_m = 0.0, height_m = 1.20 },
   { name = "Ops_Stations", zone = "operations", side = 1, x = [-0.40, 1.60], z = [1.20], open = "aft", lift_m = 0.0, height_m = 1.60 },
@@ -2933,9 +2933,9 @@ WORK_MEDICAL_OPS = [
 # entered from the couch strip; the life-support service bay (with the Garden service, 12A I47) stands on the forward bulkhead of side -1,
 # served from the strip beside the landing well. The Garden volume this implies is draft owner question Q50.
 LIFE_SUPPORT_GARDEN_COMMON = [
-  { name = "Burn_Couch_1", zone = "burn_couch", side = 1, x = [-1.60, -1.15], z = [0.55, 1.25], lift_m = 0.0, height_m = 2.0 },
+  { name = "Burn_Couch_1", zone = "burn_couch", side = 1, x = [-1.60, -1.15], z = [0.51, 1.25], lift_m = 0.0, height_m = 2.0 },
   { name = "Couch_Lockers_1", zone = "stowage", side = 1, x = [-1.60, -1.15], z = [1.30], lift_m = 0.0, height_m = 2.1 },
-  { name = "Burn_Couch_2", zone = "burn_couch", side = -1, x = [-1.60, -1.15], z = [0.55, 1.25], lift_m = 0.0, height_m = 2.0 },
+  { name = "Burn_Couch_2", zone = "burn_couch", side = -1, x = [-1.60, -1.15], z = [0.51, 1.25], lift_m = 0.0, height_m = 2.0 },
   { name = "Couch_Lockers_2", zone = "stowage", side = -1, x = [-1.60, -1.15], z = [1.30], lift_m = 0.0, height_m = 2.1 },
   { name = "Garden_Rack_1", zone = "garden", side = 1, x = [-0.40, 1.60], z = [0.45, 0.95], lift_m = 0.0, height_m = 2.0 },
   { name = "Mess", zone = "common", side = 1, x = [-0.40, 1.35], z = [0.95], open = "aft", lift_m = 0.0, height_m = 1.40 },
@@ -3784,6 +3784,35 @@ sector_arc_segments = 8
 # (x -1.15) and the forward blocks and landing well (x -0.40); the corridor is centred on it, so it runs aft of the ring plane. D02 (2026-10-31,
 # Claude under the owner's delegation): the band and doors widened from 0.65 to 0.75 m and the doors raised to 2.00 m so the rigid litter
 # and its bearers pass with 0.05 m or more (references/evidence/d02_coverage_2026-10-30.md); the landing well narrowed from 1.00 to 0.80 m.
+[acceleration_couch]
+# FORTRESS FX-C1 acceleration couch in each [interior.layouts] burn_couch block (src/wayfarer/acceleration_couch.py; issue #6). The upper
+# body follows the couch study (version 1, Fortress-F research configuration); the head cradle and the legrest are re-derived from body
+# proportions (the study's couch was drawn for a ~2.3 m body). Placement, poses and sizes are PROTOTYPE choices, not canon. Couch frame:
+# x across, y out of the backrest, z head to feet, metres. The static model is the stowed COAST pose inside the block; the clearances of
+# the BURN pose are reported by the module's screen (python3 src/wayfarer/acceleration_couch.py).
+status = "PROTOTYPE"
+evidence_ref = "life_supported_space_program"
+back_y_m = 0.24               # the yoke's back face on the block's aft face
+foot_z_m = 1.27               # couch z of the deck in the burn pose
+design_stature_m = 1.75      # the drawn setting; head cradle and foot plate travel cover 1.55-1.95 m (the study's stature range)
+stature_range_m = [1.55, 1.95]
+hip_joint_m = [0.10, 0.34]    # occupant hip axis (y, z): 0.10 m off the back gel, standing hip height 0.53 H above the deck for 1.75 m
+thigh_deg = 20.0              # burn: thighs raised 20 deg from the back plane, shins level (hip and knee 160 deg), legs near heart level
+foot_deg = 45.0               # burn: feet plantar-flexed to 45 deg from the shin on the foot plate (90 = toes straight up)
+foot_clear_m = 0.02           # burn: the foot plate stops this short of the deck (a wall under thrust); the couch rides headward to keep it
+strut_root_y_m = -0.18        # legrest struts telescope into the yoke
+# Screen inputs (ESTIMATE): clear widths a passage must keep (shirt-sleeve sidestep, the rigid litter of [ring_circulation] with its bearers'
+# hands, walking abreast of nothing), and the occupant's breadth at the armrests: 95th-percentile male hip breadth sitting (ANSUR II, recalled)
+# plus an unpressurized or a pressurized IVA suit.
+passage_needs_m = { sidestep = 0.40, litter = 0.55, walk = 0.60 }
+hip_breadth_p95_m = 0.43
+suit_breadth_add_m = { unpressurized = 0.06, pressurized = 0.12 }
+strut_stowed_m = 0.12
+stick_root_m = [0.08, 0.43]   # side sticks fold flat onto the armrest consoles
+stick_fold_deg = -90.0
+arch_hinge_m = [0.0, 0.47]    # display arch clip on the rails; in coast the arch is kept in the couch's locker (no stowed pose clears a standing occupant)
+arch_burn_deg = -45.0         # clipped in front of the face, 0.28 m from the eyes; reach 0.50 m from the backrest (study pose 0.82 m)
+
 [ring_circulation]
 status = "PROTOTYPE"
 unit = "m"

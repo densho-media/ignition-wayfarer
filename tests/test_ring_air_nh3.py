@@ -102,8 +102,9 @@ class RingAirNH3Tests(unittest.TestCase):
         st['c'][a3] = 0.002; st['c0'] = 0.002
         self.run_for(st, 4.0)
         k = self.p['tcc_k_m3_s'] / self.p['V_m3'][a3]
-        self.assertAlmostEqual(st['c'][a3], 0.002 * math.exp(-k * 4.0 * 3600.0), delta=1e-15)
-        self.assertAlmostEqual(st['nh3_removed'], 0.002 - st['c'][a3], delta=1e-15)
+        # relative to the 0.002 start, like the conservation tests above: 1e-15 absolute is below the integrator's rounding (2e-12 relative)
+        self.assertAlmostEqual(st['c'][a3], 0.002 * math.exp(-k * 4.0 * 3600.0), delta=1e-12 * 0.002)
+        self.assertAlmostEqual(st['nh3_removed'], 0.002 - st['c'][a3], delta=1e-11 * 0.002)   # summed over every step
         self.assertConserved(st)
 
     def test_the_tcc_reaches_only_what_is_connected_to_it(self):

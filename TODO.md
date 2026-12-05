@@ -183,8 +183,10 @@ current ship. Work below starts only as an authorized goal (Goal Driver issue) o
 - [ ] **XP-1 Concept D register entries and fiction deltas** (issue #5): technology register entries from the Fiji Drive study's Phase V
       reconciliation plus the partner trip and per-engine trip reference; delta rows for the drive interface, Fortress-F, the couch and the
       First Ignition candidate.
-- [ ] **XP-2 Acceleration couch into production geometry** (issue #6): the FX-C1 couch in the ring-sector generator, full pipeline and
-      a new baseline. Then rerender The Burn panorama and show the 6 degree emergency trim in the station.
+- [ ] **XP-2 Acceleration couch into production geometry** (issue #6): built on `claude/6-couch-production` (body-proportioned couch,
+      0.74 m blocks, stowed COAST pose, standing occupant clears it, burn reach 0.29 m leaving 0.46 m of passage); waits for the
+      owner's authorization of its pull request. Open: litter evacuation under thrust (canon stretcher geometry), PMDS materials
+      for shell and gel. After it lands: rerender The Burn panorama, show the 6 degree emergency trim in the station.
 
 **A — author decisions**
 - [ ] **XA-1 First Ignition canon reconciliation.** `lab/studies/first-ignition-d/CANON_RECONCILIATION.md`: the told story against

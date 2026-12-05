@@ -120,7 +120,8 @@ def shapes(s, b, blocks=()):
     """Whitebox parts of block b, each a box (name, zone, part, min, max) in the sector frame; together they fill the block's bounds. A berth is its
     mattress platform, a lid and thin panels on every vertical face but the open one; given its function's blocks, a berth in a stack that needs
     steps (berth_steps) also carries a rung and a grab bar recessed in the near end of its opening (the foot end, or the aisle side of an end
-    opening), and an end-opening berth carries a footboard, the floor that holds its sleeper aft down; a burn couch a backrest on the aft bulkhead, a foot
+    opening), and an end-opening berth carries a footboard, the floor that holds its sleeper aft down; a burn couch the FX-C1 acceleration couch
+    stowed for coast ([acceleration_couch]; oriented parts carry corners), or without that table a backrest on the aft bulkhead, a foot
     plate, a headrest, two bolsters, a five-point harness and a burn-go console on each armrest; a Garden rack a reservoir base, trays with
     their crop, a lid (lights, ducts) and panels on the back and ends; a mess (common) a booth, benches with backs along both long sides and
     the table between; a treatment couch (medical) a pedestal table with a mattress and a foot plate at its aft end; a work bench (workshop,
@@ -168,6 +169,14 @@ def shapes(s, b, blocks=()):
             rw = w['berth_rung_width_m']; mine = [h for h in rungs if -y1 < h < -y0]
             out += [part('Step_Rung', 0.0, rw, -h, -h+t) for h in mine]
             out.append(part('Grab_Bar', rw, rw+t, y0+t, y1-p))
+        return out
+    if b['zone'] == 'burn_couch' and 'acceleration_couch' in s:
+        # FX-C1 (issue #6): the acceleration couch in its stowed coast pose; oriented parts carry their corners (4*ix + 2*iy + iz).
+        import acceleration_couch
+        out = []
+        for part, mat, q in acceleration_couch.place(s, b):
+            out.append(dict(box(part, tuple(min(p[k] for p in q) for k in range(3)), tuple(max(p[k] for p in q) for k in range(3))),
+                            corners=q, mat=mat))
         return out
     if b['zone'] == 'burn_couch':
         # The back and the foot plate (stood on in coast) span the envelope, so the parts' bounds are the block's.
@@ -274,8 +283,9 @@ def figures(s, blocks):
              ('Leg_1', [lie(.07), lie(.40*H)], .07), ('Arm_1', [lie(.75*H), lie(.45*H, .12)], .055)]
         out['berth'] = dict(rods=r, eye=lie(H-.12, .08), reach={}, block=mid['name'], axis='X' if ax == 0 else 'Z', head=sign, length_m=L)
     couches = [b for b in blocks if b['zone'] == 'burn_couch']
+    import acceleration_couch          # FX-C1: the occupant's back on the stowed couch's gel, not on the whitebox backrest
     if couches:
-        b = couches[0]; zc = (b['min'][2]+b['max'][2])/2; xb = b['min'][0]+w['couch_back_m']+.13+.01
+        b = couches[0]; zc = (b['min'][2]+b['max'][2])/2; xb = b['min'][0]+(acceleration_couch.gel_y(s) if 'acceleration_couch' in s else w['couch_back_m'])+.13+.03
         at = lambda x, y, z: (xb+y, -z, zc-x)                    # facing fore (+X), back on the backrest
         con = next(q for q in shapes(s, b) if q['part'] == 'Console_1'); key = tuple((con['min'][k]+con['max'][k])/2 for k in (0, 2))
         key = (key[0], con['min'][1]-.02, key[1])                 # the hand rests on the console top
