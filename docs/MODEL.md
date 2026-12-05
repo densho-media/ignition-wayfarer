@@ -177,7 +177,8 @@ are not modeled; the ring sectors carry only rough PROTOTYPE interior blocking.
 - **Power:** layered electrical storage (main battery and pulse bank aft beside the
   reactor, survival packs forward beside the refuge) and the owner's nine-step black
   start.
-- **Drive (shown):** since 2026-11-14 the ship shows the Vertex Propulsion Cluster, a SPECULATIVE working representation (see
+- **Drive (shown):** the ship shows the Distributed Fiji Crown candidate (FDA Phase VI, see "Distributed Fiji Crown"): four
+  self-contained Fiji engines in the cluster positions. `VERTEX_CLUSTER` rebuilds the earlier Vertex Propulsion Cluster (see
   "Vertex propulsion cluster"). The Fiji drive below stays the canon drive and is rebuilt with
   `propulsion_representation.active = "FIJI_FOUR_NOZZLE"`; the two never render together.
 - **Drive (canon):** the optically gated Fiji/lattice magnetic manifold, rigged. It runs
@@ -2321,9 +2322,34 @@ Controller prompts are text, not glyphs. The keyboard-layout labels were checked
 reports the position's US name for keys it has no captured character for). The controller and accessibility review stays OPEN
 (49 NAV-019). Audit, library decision and stages: [references/ACI_PLAN_2026-10-17.md](../references/ACI_PLAN_2026-10-17.md).
 
+## Distributed Fiji Crown (FDA Phase VI candidate)
+
+`propulsion_representation.active = "DISTRIBUTED_FIJI_CROWN"` links four instances of `WF_FIJI_ENGINE` (`components/`, build target
+`FIJI_ENGINE`, source `src/wayfarer/fiji_crown.py` + `[fiji_crown]`) into `WF_PROPULSION_CLUSTER`. Concept D, treatment D2, root R3;
+the owner selected them on 2026-12-05 and the candidate waits for approval. The status is PROTOTYPE geometry, Track F.
+
+- **Engine.** The production Vertex generator runs on the Fiji overrides (shield 2.66 m, radii 5.0/9.0 m), so the Vertex IDs,
+  colours and hierarchy carry over; the pulse-only parts (`fiji_crown.core.removed`) are gone. Fiji machinery added: fusion-region
+  lattice (24 vanes, 8 longerons, hoop bands), seed rings S1/S2 (the former closure coils), local shadow crown (8 struts, 12 injectors,
+  32/40 fins), curtain feed, field-dump ring and the reaction-mass train. Plasma column, curtain and fields are effects (`FX_BURN_CORE`,
+  `FX_CURTAIN`), never machinery. Envelope radius 11.43 m within 11.44 m; the removal passage holds (min clearance 0.20 m).
+- **Hub and district.** Hub deck, ring rail, 12 bank stands (3 banks per engine, 0.71 TJ each), switchgear, HOT header branches, cradles
+  with pickup pads, the MRU rail extension and two crawler robots; parts `CL_`/`HUB_`/`MRU_` in the cluster file.
+- **R3 blade root.** Each HOT blade loses its aft-outer corner along a 25 m chamfer (`fiji_crown.root.chamfer_axial_m`); cells, members,
+  trunks, markers and fin manifolds stop at the cut (`thermal_geometry.chamfer_cells`): 380 m2 per blade, 7 cells, none in the root band,
+  92.7 % of the HOT cell area kept. `radiators.physical_area` (canon) is unchanged; the candidate's HOT balance lives in the mass owner.
+  R3 protects the blades from each crown's direct view only; it is not globally fail-safe. R1 and R2 stay research.
+- **Mass and missions.** No mass is read from geometry. `data/architecture/fiji_crown.json` (written by
+  `lab/studies/fiji-drive-architecture/phase6/fda6.py`) holds three configurations: ENGINEERING_REFERENCE (Track R, 3,725 t district,
+  21,945 t departure, 0.0102 c four burns), FICTIONAL_PRODUCTION (selected; 1,100 t, 18,811 t, 0.0157 c) and LIGHTWEIGHT_DEVELOPMENT
+  (800 t + MAT2, 18,808 t, 0.0157 c; conditional, never the baseline). FORTRESS is 923 t at WSI-1.1 (FX-S8). The released WSI-1.1
+  ledger, operating point and thermal ledger stay as they are; the candidate replaces only the 250 t drive_package row in its own ledger.
+- **Gaps kept.** Four-burn 0.016 c full return does not close at fixed tanks (needs FORTRESS at most ~734 t or ve 24.07 Mm/s); the
+  radiation gap is 1,843x; HOT needs 2,227-2,614 K against FT-15's 2,400 K; a full fast field dump is not credible (FT-P6-D proposed).
+
 ## Vertex propulsion cluster
 
-`[propulsion_representation]` selects what the vehicle links: `VERTEX_CLUSTER` (today) links `WF_PROPULSION_CLUSTER`,
+`[propulsion_representation]` selects what the vehicle links: `VERTEX_CLUSTER` links `WF_PROPULSION_CLUSTER` with the Vertex engine,
 `FIJI_FOUR_NOZZLE` links the historical `WF_PROPULSION`. The status is SPECULATIVE_WORKING_REPRESENTATION by the owner brief of
 2026-11-14: working geometry and the deployed visual only; lore, mission physics and workbook values are unchanged, and the Fiji
 canon (S&E 06, Fiji 25) remains the drive of record.

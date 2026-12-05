@@ -35,6 +35,14 @@ MATERIALS = {
     'service': ((0.80, 0.70, 0.30), 0.50, 0.6, 0.0),        # service interfaces, safety yellow
     'sensor': ((0.18, 0.40, 0.46), 0.30, 0.6, 0.0),
     'lamp': ((0.55, 0.85, 1.00), 0.30, 0.0, 6.0),           # instrumentation indicator (deliberately lit)
+    # Distributed Fiji Crown machinery (fiji_crown.parts / hub_parts; FDA Phase V review materials)
+    'lattice': ((0.40, 0.24, 0.58), 0.28, 0.85, 0.0),       # Fiji lattice vanes and end rings
+    'hoop': ((0.24, 0.32, 0.46), 0.35, 0.80, 0.0),          # hoop bands of the field cage
+    'rim': ((0.85, 0.36, 0.14), 0.50, 0.30, 0.0),           # 3,000 K rim radiators and fin segments (glow is an effect layer)
+    'deck': ((0.30, 0.31, 0.32), 0.70, 0.60, 0.0),          # hub machinery decks (grating)
+    'rail': ((0.85, 0.70, 0.15), 0.45, 0.70, 0.0),          # robot rails, boom
+    'robot': ((0.95, 0.55, 0.10), 0.50, 0.20, 0.0),         # parked crawlers and the MRU
+    'pickup': ((0.95, 0.25, 0.10), 0.50, 0.50, 0.0),        # FORTRESS pickup pads
 }
 # Effect layers (owner brief section 11): magnetic fields stay invisible; plasma, hot materials and instrumentation are separate layers.
 EFFECT_COLORS = {
@@ -44,6 +52,7 @@ EFFECT_COLORS = {
     'hot': (1.00, 0.45, 0.12),         # orange-hot hardware
     'driver': (0.70, 0.86, 1.00),      # driver beam paths (pulse-only)
     'ready': (0.40, 0.85, 1.00),       # coil-ready indicators (instrumentation)
+    'curtain': (0.35, 0.65, 1.00),     # FT-13 hydrogen curtain (Distributed Fiji Crown, display of a SPECULATIVE premise)
 }
 EVIDENCE = ('CALCULATED', 'ENGINEERING_PROTOTYPE', 'SPECULATIVE')
 
@@ -82,6 +91,8 @@ def cage_points(s, scale=1.0):
     """(x, r) path of one nozzle-cage longeron: collar, shield rim, then outside each loop's cryostat."""
     g = config(s)['geometry']; st = stations(s, scale); c = g['cage_clearance_m']
     pts = [(st['collar_aft'], g['collar_outer_radius_m']*scale-0.3)]
+    if g.get('cage_shield_rim_radius_m'):     # Fiji Crown engine (fiji_crown.engine_spec): the cage passes outside the larger shield's aft rim
+        pts.append((st['shield_aft']-0.2, g['cage_shield_rim_radius_m']*scale))
     pts += [(hoop_x(l, scale), l['r']+l['cryostat_minor_m']*scale+c) for l in st['loops']]
     return pts
 
@@ -486,7 +497,7 @@ def families(parts_, prefix='VTX'):
     stays per part; the object carries the part names in wf_parts."""
     out = {}
     for p in parts_:
-        key = p['name'] if p['category'] in KEEP_SEPARATE else f'{prefix}_{p["category"]}_{p["material"]}'
+        key = p.get('family') or (p['name'] if p['category'] in KEEP_SEPARATE else f'{prefix}_{p["category"]}_{p["material"]}')
         out.setdefault((key, p['category'], p['material'], p['evidence']), []).append(p)
     return [(k[0], ps) for k, ps in out.items()]
 

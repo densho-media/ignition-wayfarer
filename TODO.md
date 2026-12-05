@@ -297,26 +297,16 @@ branches are kept. Wayfarer now develops through its individual engineering syst
 ship. There is no further WSI convergence phase. Each item below is a real gap, declared in `data/architecture/deviations.toml` where a
 production check reports it. None is silently accepted, and none changes canon or Drive data without the owner.
 
-- [ ] **Fiji Drive initiative: FDA Phase III, compact Fiji Drive and FORTRESS integration (owner brief 2026-12-05 10:10Z; branch
-      claude/cloud/fiji-drive-architecture).** Design-led Hard Science Fiction: WSI-1.1 is the artistic reference; the Phase II 61 kt / 764 m
-      ship stays research, not selected. Concepts A Crown Core (recommended), B Integrated Barrel and C Open Lattice Crown, each one Fiji
-      core feeding four production Vertex assemblies, drawn on the approved ship in `work/fiji-drive-architecture/phase3/`
-      (REPORT_P3.md, REVIEW_FDA3_COMPACT_DRIVE.blend in the project files). FT-P3-01..06 are PROPOSED in `phase3/register_proposals_p3.toml`
-      and not applied. Owner decisions open: which concept; the length beyond 390 m; the mission (FT-P3-06 + FT-P3-02, or a slower return);
-      0.25 or 0.5 g ordinary; the register entries; the radiation gap; findings F3-01 (WSI ledger 250 t vs drawn stern ~5 kt) and F3-02
-      (MRU into the drive district). No production geometry change, no Drive edit, no squash or deploy without the owner.
-      Phase II record (kept): FT-12..15 APPROVED in `data/technology_register.toml` 1.5; RP-BLADE, RP-DOSE, RP-SYN, RP-BOOT open; PSA pass at
-      285 MN handed over. D4 repository record: 0.016 c stays; 0.16 c is a retired marker; Tale WTF-11 resolved (no Drive edit).
-      Phase IV (owner brief 2026-12-05 12:26Z): Concept D Distributed Fiji Crown, four self-contained Fiji engines in the Vertex positions
-      plus a central hub, inside the 390 m envelope (`phase4/`, REPORT_P4.md, REVIEW_FDA4_DISTRIBUTED_CROWN.blend in the project files).
-      At equal assumptions D is x1.56 A's drive mass (3,112 vs 2,000 t) with a 1,737x radiation gap (A 1,000x); it buys length, engine-out
-      operation and smaller field dumps. Owner decisions open: D or A, topology (canon stays one core), D1 or D2 treatment, blade-root sweep,
-      ledger-owned engine mass (F3-01), FT-P3 reassessment in `phase4/register_proposals_p4.toml`.
-      Phase V (owner brief 2026-12-05 14:14Z): owner prefers Concept D with treatment D2 (A and the others kept as research). Refined
-      engine, developed hub, maintenance route and blade-root alternatives in `phase5/` (REPORT_P5.md, REVIEW_FDA5_DISTRIBUTED_CROWN.blend
-      in the project files). Preferred root R3 (9 m shields, 25 m sweep); radiation gap 1,843x with neutrons; calculated district 3,633 t,
-      fictional target 1,100 t; four-core canon amendment drafted in `phase5/CANON_AMENDMENT_P5.md`, not applied. Owner decisions open:
-      R3 blade outline, canon amendment, FT-P3-02 fictional mass, production integration (full pipeline gate first).
+- [ ] **Fiji Drive initiative: Distributed Fiji Crown production candidate (FDA Phase VI, owner brief 2026-12-05 15:36Z; branch
+      claude/cloud/fda-production-integration).** Concept D, treatment D2, root R3 are integrated on the branch: four self-contained Fiji
+      engines (`WF_FIJI_ENGINE`, `fiji_crown.py`) linked into `WF_PROPULSION_CLUSTER` with the hub banks, cradles, pickups and the MRU rail
+      extension, the R3 25 m chamfer in the radiator generator, and one mass owner `data/architecture/fiji_crown.json` (lab phase6/fda6.py)
+      with three configurations: ENGINEERING_REFERENCE (Track R, 3,725 t district), FICTIONAL_PRODUCTION (1,100 t, FT-P3-02, selected) and
+      LIGHTWEIGHT_DEVELOPMENT (800 t + MAT2, never the baseline). WSI-1.1's ledger, operating point and thermal ledger stay released.
+      Open for the owner: approve the candidate and squash; the P6 register revisions (`phase6/register_proposals_p6.toml`); the canon
+      amendment (`phase6/CANON_AMENDMENT_P6.md`, no Drive edit); the 0.016 c four-burn closure lever (FORTRESS at most ~734 t on WSI-1.1, or
+      ve 24.07 Mm/s above the 23.77 ceiling); the 1,843x radiation gap (FT-12, FT-13, FT-P3-03 stay requirements); FT-P6-D field-dump
+      recovery. History: Phases I-V and Concepts A, B, C in `lab/studies/fiji-drive-architecture/` (REPORT_P6.md is the concise review).
 
 - [ ] **D2 vessel seat margins (from the WSI-1.1 closeout).** Skirt struts r 0.14 m (D2 vessels at 1.5 g, margin +0.04; ledger row first
       order); slide 0.60 m against contraction 0.374 m plus 0.20 m dishing (margin 0.026 m).

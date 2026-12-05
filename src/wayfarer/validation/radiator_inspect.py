@@ -97,7 +97,7 @@ def check_saved(s):
     """Preset-independent checks at the saved (neutral) pose; records the fixed snapshot every posed state is compared with."""
     ob = bpy.data.objects; ctrl = ob[rh.CONTROL]
     assert all(math.isclose(ctrl[k], v, abs_tol=1e-12) for k, v in rh.neutral(s).items()) and ctrl.animation_data is None, 'Radiator health control must be saved neutral with no action'
-    cells = rh.cells(s); n = 0
+    cells = rh.live_cells(s); n = 0
     for name, path, index, expression in rh.drivers(s):
         owner = ob[name]
         fc = next(f for f in owner.animation_data.drivers if f.data_path == path and (index == -1 or f.array_index == index))
@@ -105,7 +105,7 @@ def check_saved(s):
         assert all(v.targets[0].id == ctrl and v.targets[0].data_path == f'["{rh.VARIABLES[v.name]}"]' for v in fc.driver.variables), (name, path)
         n += 1
     markers = [o for o in ob if o.get('kind') == 'radiator_health_marker']; glows = [o for o in ob if o.get('kind') == 'radiator_thermal_glow']
-    assert len(markers) == 2*len(cells) == 2*rh.cell_count(s) and len(glows) == s['radiators']['count']*len(rh.glow_steps(s)), (len(markers), len(glows))
+    assert len(markers) == 2*len(cells) and len(glows) == s['radiators']['count']*len(rh.glow_steps(s)), (len(markers), len(glows))
     assert not any(n.type == 'OBJECT_INFO' for m in bpy.data.materials if m.node_tree and m.name.startswith(('WF_MAT_RadiatorGlow', 'WF_MAT_RadiatorCell')) for n in m.node_tree.nodes), 'Overlay shaders must not read Object Info'
     assert not overlay_instances(), 'Health overlays must evaluate hidden in the saved state'
     lib = library_cells()
@@ -129,8 +129,8 @@ def check_state(s, name, values):
     and their alpha against cell_states, the glow colour against the step, and every fixed object unchanged from the saved snapshot."""
     worst = mismatch(s, values); assert worst < 1e-6, f'{name}: radiator health drivers off by {worst}'
     cells = rh.cells(s); states = rh.cell_states(s, values); shown = overlay_instances()
-    want = {c['name']: st for c, st in zip(cells, states) if st in ('ISOLATED', 'RESURFACED')}       # a requalified cell shows no marker
-    want.update({c['resurfaced_name']: 'RESURFACED' for c, st in zip(cells, states) if st == 'RESURFACED'})
+    want = {c['name']: st for c, st in zip(cells, states) if st in ('ISOLATED', 'RESURFACED') and not c['r3_removed']}       # a requalified cell shows no marker
+    want.update({c['resurfaced_name']: 'RESURFACED' for c, st in zip(cells, states) if st == 'RESURFACED' and not c['r3_removed']})
     got = {k: v for k, v in shown.items() if v[0] == 'radiator_health_marker'}
     assert set(got) == set(want), f'{name}: markers shown {len(got)}, expected {len(want)}'
     for k in got:       # the dark marker is the isolated colour, the one above it the resurfaced colour

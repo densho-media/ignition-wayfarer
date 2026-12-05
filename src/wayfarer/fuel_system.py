@@ -51,7 +51,7 @@ def feed_cfg(s):
 
 def active(s):
     """The FPS aft feed train is the shown ship's: built only with the Vertex cluster (the Fiji representation keeps drive.cryo_feed)."""
-    return vc.active(s) == vc.VERTEX
+    return vc.cluster_active(s)
 
 
 # ---------- flows -------------------------------------------------------------------------------------------------------------------

@@ -1,6 +1,6 @@
 {
  "version": "1.6.0",
- "input_hash": "0195c341bc5601c3",
+ "input_hash": "9aed32d1257ef2db",
  "evidence": "RESEARCH_MODEL",
  "model": {
   "curve": [
@@ -2085,6 +2085,6 @@
  ],
  "outcome": "NEGATIVE",
  "cost": {
-  "wall_s": 7.858051776885986
+  "wall_s": 8.598716020584106
  }
 }

@@ -338,7 +338,7 @@ export function createInspector(ctx) {
       el('p', { className: 'note eng-note', textContent: `${E.disclaimer} Design case ${E.design_case}; utilisation 1 is the allowable.` }),
       el('div', { className: 'row' }, el('span', { textContent: 'Group' })), catRow, search, countLine, list,
       el('p', { className: 'note', textContent: `${data.picking} Swatches are functional review colours, never material colours; `
-        + 'every group is named in text. Masses are ENGINEERING_PROTOTYPE estimates.' }));
+        + `every group is named in text. ${data.parts.some(p => p.mass_kg == null) ? data.mass_basis + '.' : 'Masses are ENGINEERING_PROTOTYPE estimates.'}` }));
     render();
   }
 
@@ -400,7 +400,8 @@ export function createInspector(ctx) {
       row('Material', el('i', { className: 'sw', 'aria-hidden': 'true', style: `background:${rgb(mat?.color || [0.5, 0.5, 0.5])}` }),
           mat?.name || p.material),
       row('Evidence', el('b', { textContent: p.evidence })), ...eng,
-      row('Mass', `≈ ${p.mass_kg >= 1000 ? (p.mass_kg / 1000).toFixed(1) + ' t' : Math.round(p.mass_kg) + ' kg'} (estimate: drawn volume × assumed density)`),
+      row('Mass', p.mass_kg == null ? data.mass_basis
+          : `≈ ${p.mass_kg >= 1000 ? (p.mass_kg / 1000).toFixed(1) + ' t' : Math.round(p.mass_kg) + ' kg'} (estimate: drawn volume × assumed density)`),
       row('Interfaces', iface.join(', ') || 'none'),
       row('Research', ...(research.length ? join(research) : ['none declared'])),
       related.childElementCount ? row('Related', related) : null,

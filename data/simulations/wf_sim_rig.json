@@ -3,7 +3,7 @@
  "contract_version": 43,
  "asset_id": "WF.WAYFARER.001",
  "spec_schema": 5,
- "spec_hash": "fc5f24eed973d6a90507b5d75360114a04f21052d07b8060d41f48a7431780f8",
+ "spec_hash": "810f7ede85085c57dbd5a9c8f852d8cb21bbccaec2e4adaa3fb9cd76b62134dd",
  "source_map_hash": "fc3d72d053f9141c26c8248844df7159101221c41e998ab051243dc008137806",
  "generated_by": "WF_PROXY_P1_001",
  "coordinates": {
@@ -200,7 +200,7 @@
    "role": "nominal line of action of the four equal nozzle thrusts",
    "known": true,
    "position_m": [
-    -199.024794,
+    -199.024796,
     0.0,
     0.0
    ],
@@ -431,7 +431,7 @@
    "role": "force on the ship (+X); exhaust leaves along -X",
    "known": true,
    "position_m": [
-    -199.024794,
+    -199.024796,
     17.740506,
     17.740506
    ],
@@ -523,7 +523,7 @@
    "role": "force on the ship (+X); exhaust leaves along -X",
    "known": true,
    "position_m": [
-    -199.024794,
+    -199.024796,
     -17.740506,
     17.740506
    ],
@@ -615,7 +615,7 @@
    "role": "force on the ship (+X); exhaust leaves along -X",
    "known": true,
    "position_m": [
-    -199.024794,
+    -199.024796,
     17.740506,
     -17.740506
    ],
@@ -707,7 +707,7 @@
    "role": "force on the ship (+X); exhaust leaves along -X",
    "known": true,
    "position_m": [
-    -199.024794,
+    -199.024796,
     -17.740506,
     -17.740506
    ],
@@ -2664,8 +2664,8 @@
    "name": "WF_SIMPROXY_PLUME_STUDY",
    "anchor": "WF_SIM_THRUST_CENTER",
    "shape": "frustum",
-   "x0_m": 21.03099400000002,
-   "x1_m": -28.96900599999998,
+   "x0_m": 21.030996000000016,
+   "x1_m": -28.969003999999984,
    "radius0_m": 5.426955262170047,
    "radius1_m": 18.82441488372618,
    "purpose": "hypothetical 15 deg plume keep-out around all four nozzle exits, drawn aft of the exit plane for a PROTOTYPE display reach (the radiator blades lie wholly ahead of that plane)",
@@ -19591,7 +19591,7 @@
   "file": "data/simulations/wf_first_ignition_timeline.json",
   "schema": "WF_FLIGHT_TIMELINE",
   "timeline_version": 2,
-  "sha256": "339ca939192ebfa9eb778e6baf12e99ecae8eb934a8cb941ce3c53090577d7ac",
+  "sha256": "4d2e4703ce16e3086a036282eb05f91da47d4f9e0ec97dbcccf2e50b341aa911",
   "status": "PROTOTYPE",
   "fps": 24,
   "frame_range": [

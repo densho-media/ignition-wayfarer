@@ -5247,8 +5247,8 @@ rotor_radius_m = 0.42
 # (owner brief section 5): CALCULATED (a stated formula inside its validity range), ENGINEERING_PROTOTYPE (an arrangement chosen by
 # engineering judgment, not validated) and SPECULATIVE (needs a declared fictional capability). Detail: docs/MODEL.md "Vertex propulsion".
 [propulsion_representation]
-active = "VERTEX_CLUSTER"                     # VERTEX_CLUSTER | FIJI_FOUR_NOZZLE; the other one is built but never linked into the vehicle
-alternatives = ["FIJI_FOUR_NOZZLE", "VERTEX_CLUSTER"]
+active = "DISTRIBUTED_FIJI_CROWN"             # DISTRIBUTED_FIJI_CROWN | VERTEX_CLUSTER | FIJI_FOUR_NOZZLE; only the active one is linked into the vehicle
+alternatives = ["FIJI_FOUR_NOZZLE", "VERTEX_CLUSTER", "DISTRIBUTED_FIJI_CROWN"]
 status = "SPECULATIVE_WORKING_REPRESENTATION"
 authority = "Owner brief 2026-11-14: working ship geometry and the deployed visual representation only. No IGNITION lore, mission physics or canonical workbook value changes; the Fiji Drive canon (S&E 06, Fiji 25) stays the canon drive until the owner decides otherwise."
 
@@ -6016,6 +6016,84 @@ visual_ratio_target = [0.72, 0.92]    # cluster outer diameter / forward shield 
 future_configurations = [
   { name = "SIX_ENGINE", engine_count = 6, pitch_radius_m = 28.0, note = "PARKED: parametric alternative; not built or validated" },
 ]
+
+# ======================================================================================================================================
+# Distributed Fiji Crown (FDA Phase VI, owner brief 2026-12-05 15:36Z: Concept D, treatment D2, blade root R3). Production CANDIDATE on the
+# integration branch, not canon (the canon one-core topology stays until the owner approves the amendment and Drive is updated).
+# Four self-contained Fiji engines (WF_FIJI_ENGINE: own fusion region, lattice, seed rings, curtain, forward shield, local shadow crown,
+# injector ring, magnetic nozzle, local field dump and fuel gating) at the four production Vertex positions of WF_PROPULSION_CLUSTER, one
+# shared hub (charging banks, switchgear, manifold halves, thermal headers, garage, ring rail, boom), no plasma manifold.
+# The engine is the production Vertex generator (vertex_engine.parts) on the overrides below, minus the pulse-only parts, plus the Fiji
+# machinery (fiji_crown.parts). Geometry is PROTOTYPE Track F; masses come only from data/architecture/fiji_crown.json (the lab study
+# lab/studies/fiji-drive-architecture/phase6/fda6.py writes it): one component, one representation, one mass owner.
+[fiji_crown]
+id = "WF-DFC"
+version = "1.0.0"
+name = "Distributed Fiji Crown"
+status = "CANDIDATE_WORKING_REPRESENTATION"
+asset = "WF_FIJI_ENGINE"
+evidence = "PROTOTYPE (geometry, Track F); FICTIONAL / RESEARCH values in data/architecture/fiji_crown.json"
+configurations = "data/architecture/fiji_crown.json"
+selected_configuration = "FICTIONAL_PRODUCTION"   # ENGINEERING_REFERENCE | FICTIONAL_PRODUCTION | LIGHTWEIGHT_DEVELOPMENT (never replaces the 1,100 t baseline)
+register = ["FT-12", "FT-13", "FT-14B", "FT-15", "FT-P3-02", "FT-P3-03", "FT-P3-04", "FT-P3-05", "FT-P3-06"]
+
+# Vertex geometry overrides (engine frame, origin at the cartridge forward face, +X forward): the forward shield grows to the R3 radius and
+# moves its burn face to the fusion region, the closure coils become the lattice seed rings S1/S2, the loops move aft of the local crown.
+[fiji_crown.engine]
+shield_thickness_m = 2.66
+shield_forward_radius_m = 5.0
+shield_aft_radius_m = 9.0                # R3: 9 m shields (FDA Phase V root alternative R3)
+standoff_m = 4.66372                     # shield aft face to the fusion-region centre (x -17.924)
+cage_shield_rim_radius_m = 9.45          # the cage longerons pass outside the larger shield's aft rim
+closure_coils = [
+  { name = "S1", dx_from_shield_m = -0.35, r_m = 3.85, winding_minor_m = 0.25, cryostat_minor_m = 0.45 },
+  { name = "S2", dx_from_shield_m = -8.977436, r_m = 3.85, winding_minor_m = 0.25, cryostat_minor_m = 0.45 },
+]
+loop_dx_from_burn_m = [-6.093718, -7.21752, -9.953735, -13.276282]   # L1-L4; L4 stays at the Vertex exit station x -31.2
+
+[fiji_crown.core]
+plasma_x_m = [-20.587436, -15.26]        # D-He3 fusion region (engine frame), radius below; beta and field are FT-P3-04 values
+plasma_radius_m = 1.4
+field_T = 131.7
+beta = 0.9
+radii = { tip = 1.85, lattice = [2.3, 2.85], root = 2.95, band = [2.95, 3.3], seed = 3.85 }
+bands_x_m = [-16.147906, -17.923718, -19.699530]
+lattice_vanes = 24
+lattice_root_longerons = 8
+crown_x_m = [-23.217436, -22.587436]    # local shadow crown (aft, forward)
+crown_radius_m = 6.5
+crown_inner_radius_m = 1.85
+crown_struts = 8
+injector_nozzles = 12
+curtain_thickness_m = 0.30               # FT-13 curtain layer (a visual-effect object: never machinery)
+crown_rim_fins = 32
+shield_rim_fins = 40
+envelope_radius_m = 11.44
+dump_ring = { dx_from_seed_m = -0.75, R_m = 4.6, minor_m = 0.28, leads = 8 }
+# removed Vertex parts (pulse-only): target launcher, bore, sabot catcher, driver final stage, ports, optics, burn marker
+removed = ["VTX_Target_Launcher", "VTX_Target_Bore", "VTX_Sabot_Catcher", "VTX_Driver_Final_Stage", "VTX_Driver_Port_", "VTX_Driver_Optic_", "VTX_Burn_Chamber_Marker", "VTX_Launcher_", "VTX_Bore_Shutter"]
+
+# Shared hub machinery (ship frame) between the reaction hub's forward face and the thrust ring.
+[fiji_crown.hub]
+deck_radius_m = 5.2
+ring_rail_radius_m = 6.6   # inside the thrust-ring comms booms (HGA dishes, optical boom) that cross 7.4 m at the hub plane
+ring_rail_stands = 12
+charge_banks_per_engine = 3
+bank = { length_m = 2.4, radius_m = 0.32, store_TJ = 0.71, charge_MW = 100.0 }
+boom_azimuth_deg = 60.0
+garage_azimuth_deg = 90.0
+spares_racks = 4
+crawlers = 2
+pickup_pad = { size_m = [1.4, 0.45, 1.4], load_MN_10g = 525.0 }   # FORTRESS pickups on the cradle, outboard of the trunnion pins
+mru_extension = { azimuth_deg = 90.0, rail_offset_m = 0.9, stand_pitch_m = 4.0, standoff_m = 0.6, hull_radius_m = 6.515 }   # hull radius along the run: FDA Phase V ray cast on the built hull
+
+# R3 HOT blade root: a 25 m chamfer at each blade's aft-outer corner (cut line from the aft root corner to 25 m forward on the outer edge).
+# Physical radiator area changes with the planform (it is never shrunk to fit a view factor); thermal and mass interfaces follow.
+[fiji_crown.root]
+id = "R3"
+chamfer_axial_m = 25.0
+alternatives_research = ["R1 swept 55 m, 7 m shields", "R2 preserved, 11 m shields (fails; cage 0.3 m outside the envelope)"]
+scope = "R3 meets the blade-irradiation requirement by geometry alone; it is not a globally fail-safe propulsion configuration"
 
 # ======================================================================================================================================
 # Fuel & Propellant System (FPS, owner brief 2026-11-18 "Wayfarer Propulsion — Fuel & Propellant System"). Version 0: deuterium fusion

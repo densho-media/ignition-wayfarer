@@ -15,6 +15,7 @@ Status: ACTIVE, PARKED, SUPERSEDED (by which entry) or PROMOTED (into which `mai
 
 | Entry | Kind | Status | Question | Model base | Open owner question |
 | --- | --- | --- | --- | --- | --- |
+| [fiji-drive-architecture](studies/fiji-drive-architecture/NOTES.md) | Study | PROMOTED | Compact Fiji drive inside 390 m: Concepts A-D, D2 + R3 integrated (FDA VI) | f4280a5 | candidate approval; 0.016 c closure lever |
 | [fdp1](variants/fdp1/NOTES.md) | Variant | ACTIVE | Pulsed D-3He drive, one Fiji nozzle, four 0.016 c burns | 92b83f0 | target gain; 6.0 y vs 6.35 y; drive topology |
 | [fortress](variants/fortress/NOTES.md) | Variant | ACTIVE | Fortress-F braced core (705 t) inside WSI-1.1: struts, battens, stays, nodes, tank bulkheads, ring burn stays | c1a7672 | none |
 | [fiji-drive](variants/fiji-drive/NOTES.md) | Variant | SUPERSEDED by fdp1 | Integrated Fiji Drive v2-v4 | 5a913f9 | none |

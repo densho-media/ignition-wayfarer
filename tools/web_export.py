@@ -287,7 +287,7 @@ def _assemble(root, run_dir, work, site, built, revision, dirty, draco, with_pla
     # the GLB nodes that carry each effect object (vertex_cluster.effect_states); none when the Fiji representation is active.
     drive_file = engine_file = geometry_file = None
     spec = load_spec(root)[0]
-    if vertex_cluster.active(spec) == vertex_cluster.VERTEX:
+    if vertex_cluster.cluster_active(spec):
         effects = vertex_cluster.effect_states(spec)
         effects['nodes'] = {}
         for r in manifest['nodes']:

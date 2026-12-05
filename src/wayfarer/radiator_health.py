@@ -89,6 +89,7 @@ def cells(s):
     """Every thermal cell of every blade, in global order: blade (0-based), ribbon, j (longitudinal), k (within the ribbon), kk (within the blade; the name index),
     the library cell id, zone, global index and fault-order rank."""
     blades, nx, ny, ribbons, ny_r = grid(s); rows = thermal_geometry.root_band(s)['rows']; out = []
+    kept = thermal_geometry.chamfer_cells(s)['cells']     # R3 (FDA Phase VI): a cell wholly inside the chamfer has no sheet and no marker
     for blade in range(blades):
         for j in range(nx):
             for ribbon in range(ribbons):
@@ -96,7 +97,8 @@ def cells(s):
                     kk = ribbon*ny_r+k; g = blade*nx*ny+j*ny+kk
                     out.append(dict(blade=blade, ribbon=ribbon, j=j, k=k, kk=kk, g=g, rank=rank(s, g), thermal_cell_id=f'R{ribbon}.CELL.{j:02}.{k:02}',
                                     zone='ROOT_TRANSITION' if ribbon == 0 and k < rows else 'HOT_FACE',
-                                    name=f'Radiator_Health_Cell_{blade+1}_{j:02}_{kk:02}', resurfaced_name=f'Radiator_Health_Cell_{blade+1}_{j:02}_{kk:02}_R'))
+                                    name=f'Radiator_Health_Cell_{blade+1}_{j:02}_{kk:02}', resurfaced_name=f'Radiator_Health_Cell_{blade+1}_{j:02}_{kk:02}_R',
+                                    r3_removed=kept is not None and kept[(ribbon, j, k)] is None))
     return out
 
 
@@ -170,8 +172,22 @@ def quad_pair(u0, u1, v0, v1, z, offset=0):
     return [(x, y, zz) for x, y, zz in vs], [(offset, offset+1, offset+2, offset+3), (offset+4, offset+5, offset+6, offset+7)]
 
 
+def poly_pair(poly, z, offset=0):
+    """A blade-local polygon as two faces, +z facing up and -z facing down; empty when the R3 chamfer removed it."""
+    if len(poly) < 3:
+        return [], []
+    n = len(poly); vs = [(u, v, z) for u, v in poly]+[(u, v, -z) for u, v in reversed(poly)]
+    return vs, [tuple(offset+i for i in range(n)), tuple(offset+n+i for i in range(n))]
+
+
+def chamfered(s, rect):
+    """(u0, u1, v0, v1) clipped to the R3 blade chamfer (FDA Phase VI); the rectangle itself without it."""
+    u0, u1, v0, v1 = rect
+    return thermal_geometry.chamfer_clip(thermal_geometry.chamfer(s), [(u0, v0), (u1, v0), (u1, v1), (u0, v1)])
+
+
 def marker_geometry(s, c, resurfaced=False):
-    return quad_pair(*marker_rectangle(s, c), resurfaced_z(s) if resurfaced else marker_z(s))
+    return poly_pair(chamfered(s, marker_rectangle(s, c)), resurfaced_z(s) if resurfaced else marker_z(s))
 
 
 def glow_regions(s):
@@ -186,14 +202,19 @@ def glow_regions(s):
 def glow_geometry(s):
     vs = []; fs = []
     for region in glow_regions(s):
-        v, f = quad_pair(*region, glow_z(s), len(vs)); vs += v; fs += f
+        v, f = poly_pair(chamfered(s, region), glow_z(s), len(vs)); vs += v; fs += f
     return vs, fs
 
 
 def overlay_geometry(s):
     """Blade-local geometry shared by every blade: the glow, and one marker per (ribbon, j, k) cell."""
-    return dict(glow=glow_geometry(s), markers={(c['ribbon'], c['j'], c['k']): marker_geometry(s, c) for c in cells(s) if c['blade'] == 0},
-                resurfaced={(c['ribbon'], c['j'], c['k']): marker_geometry(s, c, True) for c in cells(s) if c['blade'] == 0})
+    return dict(glow=glow_geometry(s), markers={(c['ribbon'], c['j'], c['k']): marker_geometry(s, c) for c in live_cells(s) if c['blade'] == 0},
+                resurfaced={(c['ribbon'], c['j'], c['k']): marker_geometry(s, c, True) for c in live_cells(s) if c['blade'] == 0})
+
+
+def live_cells(s):
+    """cells(s) without those the R3 chamfer removed: the cells that carry a sheet and a display marker."""
+    return [c for c in cells(s) if not c['r3_removed']]
 
 
 # ---------- controls, presets, display poses --------------------------------------------------------------------------
@@ -246,7 +267,7 @@ def drivers(s):
         for step in glow_steps(s):
             for path in ('hide_viewport', 'hide_render'):
                 out.append((glow_name(blade, step), path, -1, glow_hidden_expression(s, step)))
-    for c in cells(s):
+    for c in live_cells(s):
         # The dark marker shows while the cell is isolated; the pale one sits above it once the cell is resurfaced. A requalified cell is back in
         # service and shows neither (the owner allows a visible patch; the display does not draw it).
         r = c['rank']+EDGE

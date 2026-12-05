@@ -113,7 +113,7 @@ class Limits(unittest.TestCase):
 class Unchanged(unittest.TestCase):
     def test_engine_canon_and_history(self):
         self.assertEqual(S['propulsion_cluster']['engine_count'], 4)
-        self.assertEqual(S['propulsion_representation']['active'], 'VERTEX_CLUSTER')
+        self.assertIn(S['propulsion_representation']['active'], ('VERTEX_CLUSTER', 'DISTRIBUTED_FIJI_CROWN'))     # FDA Phase VI keeps the four-engine cluster
         self.assertEqual(json.loads(vr.EVIDENCE_PATH.read_text())['outcome'], 'C')
         h = json.loads(vf.EVIDENCE_PATH.read_text())
         self.assertEqual(h['outcome'], 'NEGATIVE'); self.assertEqual(h['input_hash'], vf.input_hash(S))

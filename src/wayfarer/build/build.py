@@ -16,7 +16,7 @@ import flight_timeline
 import modules
 import detail
 
-COMPONENTS=['VERTEX_ENGINE','VERTEX_RESEARCH','NOZZLE','RADIATOR','RING_SECTOR','INTERIOR_HABITATION','INTERIOR_WORK','INTERIOR_GARDEN']
+COMPONENTS=['VERTEX_ENGINE','FIJI_ENGINE','VERTEX_RESEARCH','NOZZLE','RADIATOR','RING_SECTOR','INTERIOR_HABITATION','INTERIOR_WORK','INTERIOR_GARDEN']
 SUBSYSTEMS=['STRUCTURE','HABITAT_A','HABITAT_B','HABITAT','STORAGE','SHIELDING','SERVICE','POWER_STORAGE','ROTOR_INTERFACE','CREW_TRANSFER','EYE','FORWARD_SHIELD','DEBUG_MAGNETICS','DEBUG_SEPARATRICES','DEBUG_OPTICS','PROPULSION','PROPULSION_CLUSTER','THERMAL','HULL','DRONES']
 HULL_FAMILY={'HULL'}
 # The two propulsion representations ([propulsion_representation]): the vehicle links only the active one.
@@ -186,7 +186,7 @@ def build(root=ROOT, target='all', rebind=False):
         for name in rings:build_one_subsystem(assets,name,s,spec_text,source_text,root)
         modules.write(s,root);return
     if set(s['interior']['components'].values())!={c for c in COMPONENTS if c.startswith('INTERIOR_')}:raise ValueError('interior.components must match the INTERIOR_ components')
-    dependencies={'NOZZLE':['PROPULSION'],'VERTEX_ENGINE':['PROPULSION_CLUSTER'],'VERTEX_RESEARCH':[],'RADIATOR':['THERMAL'],'RING_SECTOR':RING_FAMILY}
+    dependencies={'NOZZLE':['PROPULSION'],'VERTEX_ENGINE':['PROPULSION_CLUSTER'],'FIJI_ENGINE':['PROPULSION_CLUSTER'],'VERTEX_RESEARCH':[],'RADIATOR':['THERMAL'],'RING_SECTOR':RING_FAMILY}
     dependencies|={c:RING_FAMILY for c in COMPONENTS if c.startswith('INTERIOR_')}
     parts,systems=[],[]
     for n in names:

@@ -1,6 +1,6 @@
 {
  "version": "1.8.0",
- "input_hash": "987db74df7a49942",
+ "input_hash": "4d3da4d6b9a1278a",
  "evidence": "RESEARCH_DESIGN_STUDY",
  "baseline_commit": "ff9f233",
  "audit": {
@@ -11639,6 +11639,6 @@
  },
  "stowed_length_m": 27.13,
  "cost": {
-  "seconds": 0.53
+  "seconds": 0.57
  }
 }

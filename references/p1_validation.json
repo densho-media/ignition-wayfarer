@@ -1,7 +1,7 @@
 {
   "result": "PASS",
   "blender": "5.2.2 LTS",
-  "spec_hash": "fc5f24eed973d6a90507b5d75360114a04f21052d07b8060d41f48a7431780f8",
+  "spec_hash": "810f7ede85085c57dbd5a9c8f852d8cb21bbccaec2e4adaa3fb9cd76b62134dd",
   "source_map_hash": "fc3d72d053f9141c26c8248844df7159101221c41e998ab051243dc008137806",
   "configurations": {
     "COAST": {
@@ -89,7 +89,7 @@
       },
       "deployed_bounds": {
         "min_m": [
-          -200.0147705078125,
+          -200.01478576660156,
           -45.00429916381836,
           -45.004234313964844
         ],
@@ -99,14 +99,14 @@
           45.00429916381836
         ],
         "size_m": [
-          390.0085754394531,
+          390.0085906982422,
           90.00859832763672,
           90.0085334777832
         ]
       },
       "clear_eye_rays": 20,
       "evaluated_geometry_counts": {
-        "geometry": 742,
+        "geometry": 694,
         "thrust_node": 12,
         "thrust_node_plate": 24,
         "hull_envelope": 2,
@@ -139,29 +139,28 @@
         "fps_injector": 8,
         "body_equipment": 6,
         "power_storage": 4,
-        "vtx_structure": 5,
-        "vtx_shielding": 10,
-        "vtx_hot_thermal": 5,
+        "vtx_structure": 7,
+        "vtx_hot_thermal": 9,
         "vtx_cryogenic": 5,
         "vtx_electrical": 5,
-        "vtx_fuel": 5,
-        "vtx_service": 5,
+        "vtx_fuel": 9,
+        "vtx_service": 8,
         "vtx_instrumentation": 9,
-        "vtx_visual_effects": 56,
-        "vtx_magnetic_coils": 16,
-        "vtx_fusion_reaction": 4,
-        "vtx_target_injection": 16,
+        "vtx_visual_effects": 52,
+        "vtx_magnetic_coils": 28,
         "vtx_magnetic_nozzle": 12,
-        "radiator_cell": 480,
+        "vtx_shielding": 8,
+        "radiator_cell": 459,
         "leading_edge_proxy": 6,
         "coolant_proxy": 24,
         "expansion_joint": 162,
+        "r3_chamfer_edge": 12,
         "deployed_lock": 12,
         "thermal_mount": 48,
         "datum_lug": 6,
         "root_saddle": 6,
         "slide_stop": 30,
-        "joint_shoe": 54,
+        "joint_shoe": 51,
         "root_boom": 12,
         "thermal_support": 24,
         "coolant_chase": 12,
@@ -338,10 +337,10 @@
       "rotation_quarter_period_verified": true,
       "rotation_locked_at_index_angle": false,
       "hypothetical_plume_vertex_margins_m": {
-        "5": 32.43089121510516,
-        "10": 32.43089121510516,
-        "15": 32.43089121510516,
-        "20": 32.43089121510516
+        "5": 32.422714502949304,
+        "10": 32.422714502949304,
+        "15": 32.422714502949304,
+        "20": 32.422714502949304
       }
     },
     "LOW_THRUST": {
@@ -429,7 +428,7 @@
       },
       "deployed_bounds": {
         "min_m": [
-          -200.0147705078125,
+          -200.01478576660156,
           -45.00429916381836,
           -45.004234313964844
         ],
@@ -439,14 +438,14 @@
           45.00429916381836
         ],
         "size_m": [
-          390.0085754394531,
+          390.0085906982422,
           90.00859832763672,
           90.0085334777832
         ]
       },
       "clear_eye_rays": 20,
       "evaluated_geometry_counts": {
-        "geometry": 742,
+        "geometry": 694,
         "thrust_node": 12,
         "thrust_node_plate": 24,
         "hull_envelope": 2,
@@ -479,29 +478,28 @@
         "fps_injector": 8,
         "body_equipment": 6,
         "power_storage": 4,
-        "vtx_structure": 5,
-        "vtx_shielding": 10,
-        "vtx_hot_thermal": 5,
+        "vtx_structure": 7,
+        "vtx_hot_thermal": 9,
         "vtx_cryogenic": 5,
         "vtx_electrical": 5,
-        "vtx_fuel": 5,
-        "vtx_service": 5,
+        "vtx_fuel": 9,
+        "vtx_service": 8,
         "vtx_instrumentation": 9,
-        "vtx_visual_effects": 56,
-        "vtx_magnetic_coils": 16,
-        "vtx_fusion_reaction": 4,
-        "vtx_target_injection": 16,
+        "vtx_visual_effects": 52,
+        "vtx_magnetic_coils": 28,
         "vtx_magnetic_nozzle": 12,
-        "radiator_cell": 480,
+        "vtx_shielding": 8,
+        "radiator_cell": 459,
         "leading_edge_proxy": 6,
         "coolant_proxy": 24,
         "expansion_joint": 162,
+        "r3_chamfer_edge": 12,
         "deployed_lock": 12,
         "thermal_mount": 48,
         "datum_lug": 6,
         "root_saddle": 6,
         "slide_stop": 30,
-        "joint_shoe": 54,
+        "joint_shoe": 51,
         "root_boom": 12,
         "thermal_support": 24,
         "coolant_chase": 12,
@@ -678,10 +676,10 @@
       "rotation_quarter_period_verified": true,
       "rotation_locked_at_index_angle": false,
       "hypothetical_plume_vertex_margins_m": {
-        "5": 32.43089121510516,
-        "10": 32.43089121510516,
-        "15": 32.43089121510516,
-        "20": 32.43089121510516
+        "5": 32.422714502949304,
+        "10": 32.422714502949304,
+        "15": 32.422714502949304,
+        "20": 32.422714502949304
       }
     },
     "EVA": {
@@ -769,7 +767,7 @@
       },
       "deployed_bounds": {
         "min_m": [
-          -200.0147705078125,
+          -200.01478576660156,
           -45.00429916381836,
           -45.004234313964844
         ],
@@ -779,14 +777,14 @@
           45.00429916381836
         ],
         "size_m": [
-          390.0085754394531,
+          390.0085906982422,
           90.00859832763672,
           90.0085334777832
         ]
       },
       "clear_eye_rays": 20,
       "evaluated_geometry_counts": {
-        "geometry": 742,
+        "geometry": 694,
         "thrust_node": 12,
         "thrust_node_plate": 24,
         "hull_envelope": 2,
@@ -819,29 +817,28 @@
         "fps_injector": 8,
         "body_equipment": 6,
         "power_storage": 4,
-        "vtx_structure": 5,
-        "vtx_shielding": 10,
-        "vtx_hot_thermal": 5,
+        "vtx_structure": 7,
+        "vtx_hot_thermal": 9,
         "vtx_cryogenic": 5,
         "vtx_electrical": 5,
-        "vtx_fuel": 5,
-        "vtx_service": 5,
+        "vtx_fuel": 9,
+        "vtx_service": 8,
         "vtx_instrumentation": 9,
-        "vtx_visual_effects": 56,
-        "vtx_magnetic_coils": 16,
-        "vtx_fusion_reaction": 4,
-        "vtx_target_injection": 16,
+        "vtx_visual_effects": 52,
+        "vtx_magnetic_coils": 28,
         "vtx_magnetic_nozzle": 12,
-        "radiator_cell": 480,
+        "vtx_shielding": 8,
+        "radiator_cell": 459,
         "leading_edge_proxy": 6,
         "coolant_proxy": 24,
         "expansion_joint": 162,
+        "r3_chamfer_edge": 12,
         "deployed_lock": 12,
         "thermal_mount": 48,
         "datum_lug": 6,
         "root_saddle": 6,
         "slide_stop": 30,
-        "joint_shoe": 54,
+        "joint_shoe": 51,
         "root_boom": 12,
         "thermal_support": 24,
         "coolant_chase": 12,
@@ -1018,10 +1015,10 @@
       "rotation_quarter_period_verified": true,
       "rotation_locked_at_index_angle": false,
       "hypothetical_plume_vertex_margins_m": {
-        "5": 32.43089121510516,
-        "10": 32.43089121510516,
-        "15": 32.43089121510516,
-        "20": 32.43089121510516
+        "5": 32.422714502949304,
+        "10": 32.422714502949304,
+        "15": 32.422714502949304,
+        "20": 32.422714502949304
       }
     },
     "HIGH_POWER": {
@@ -1106,7 +1103,7 @@
       },
       "deployed_bounds": {
         "min_m": [
-          -200.0147705078125,
+          -200.01478576660156,
           -45.00429916381836,
           -45.004234313964844
         ],
@@ -1116,14 +1113,14 @@
           45.00429916381836
         ],
         "size_m": [
-          390.0085754394531,
+          390.0085906982422,
           90.00859832763672,
           90.0085334777832
         ]
       },
       "clear_eye_rays": 20,
       "evaluated_geometry_counts": {
-        "geometry": 742,
+        "geometry": 694,
         "thrust_node": 12,
         "thrust_node_plate": 24,
         "hull_envelope": 2,
@@ -1156,29 +1153,28 @@
         "fps_injector": 8,
         "body_equipment": 6,
         "power_storage": 4,
-        "vtx_structure": 5,
-        "vtx_shielding": 10,
-        "vtx_hot_thermal": 5,
+        "vtx_structure": 7,
+        "vtx_hot_thermal": 9,
         "vtx_cryogenic": 5,
         "vtx_electrical": 5,
-        "vtx_fuel": 5,
-        "vtx_service": 5,
+        "vtx_fuel": 9,
+        "vtx_service": 8,
         "vtx_instrumentation": 9,
-        "vtx_visual_effects": 56,
-        "vtx_magnetic_coils": 16,
-        "vtx_fusion_reaction": 4,
-        "vtx_target_injection": 16,
+        "vtx_visual_effects": 52,
+        "vtx_magnetic_coils": 28,
         "vtx_magnetic_nozzle": 12,
-        "radiator_cell": 480,
+        "vtx_shielding": 8,
+        "radiator_cell": 459,
         "leading_edge_proxy": 6,
         "coolant_proxy": 24,
         "expansion_joint": 162,
+        "r3_chamfer_edge": 12,
         "deployed_lock": 12,
         "thermal_mount": 48,
         "datum_lug": 6,
         "root_saddle": 6,
         "slide_stop": 30,
-        "joint_shoe": 54,
+        "joint_shoe": 51,
         "root_boom": 12,
         "thermal_support": 24,
         "coolant_chase": 12,
@@ -1355,10 +1351,10 @@
       "rotation_quarter_period_verified": false,
       "rotation_locked_at_index_angle": true,
       "hypothetical_plume_vertex_margins_m": {
-        "5": 32.43089121510516,
-        "10": 32.43089121510516,
-        "15": 32.43089121510516,
-        "20": 32.43089121510516
+        "5": 32.422714502949304,
+        "10": 32.422714502949304,
+        "15": 32.422714502949304,
+        "20": 32.422714502949304
       }
     },
     "FIRST_IGNITION": {
@@ -1443,7 +1439,7 @@
       },
       "deployed_bounds": {
         "min_m": [
-          -200.0147705078125,
+          -200.01478576660156,
           -45.00429916381836,
           -45.004234313964844
         ],
@@ -1453,14 +1449,14 @@
           45.00429916381836
         ],
         "size_m": [
-          390.0085754394531,
+          390.0085906982422,
           90.00859832763672,
           90.0085334777832
         ]
       },
       "clear_eye_rays": 20,
       "evaluated_geometry_counts": {
-        "geometry": 742,
+        "geometry": 694,
         "thrust_node": 12,
         "thrust_node_plate": 24,
         "hull_envelope": 2,
@@ -1493,29 +1489,28 @@
         "fps_injector": 8,
         "body_equipment": 6,
         "power_storage": 4,
-        "vtx_structure": 5,
-        "vtx_shielding": 10,
-        "vtx_hot_thermal": 5,
+        "vtx_structure": 7,
+        "vtx_hot_thermal": 9,
         "vtx_cryogenic": 5,
         "vtx_electrical": 5,
-        "vtx_fuel": 5,
-        "vtx_service": 5,
+        "vtx_fuel": 9,
+        "vtx_service": 8,
         "vtx_instrumentation": 9,
-        "vtx_visual_effects": 56,
-        "vtx_magnetic_coils": 16,
-        "vtx_fusion_reaction": 4,
-        "vtx_target_injection": 16,
+        "vtx_visual_effects": 52,
+        "vtx_magnetic_coils": 28,
         "vtx_magnetic_nozzle": 12,
-        "radiator_cell": 480,
+        "vtx_shielding": 8,
+        "radiator_cell": 459,
         "leading_edge_proxy": 6,
         "coolant_proxy": 24,
         "expansion_joint": 162,
+        "r3_chamfer_edge": 12,
         "deployed_lock": 12,
         "thermal_mount": 48,
         "datum_lug": 6,
         "root_saddle": 6,
         "slide_stop": 30,
-        "joint_shoe": 54,
+        "joint_shoe": 51,
         "root_boom": 12,
         "thermal_support": 24,
         "coolant_chase": 12,
@@ -1692,10 +1687,10 @@
       "rotation_quarter_period_verified": false,
       "rotation_locked_at_index_angle": true,
       "hypothetical_plume_vertex_margins_m": {
-        "5": 32.43089121510516,
-        "10": 32.43089121510516,
-        "15": 32.43089121510516,
-        "20": 32.43089121510516
+        "5": 32.422714502949304,
+        "10": 32.422714502949304,
+        "15": 32.422714502949304,
+        "20": 32.422714502949304
       }
     },
     "DOCKED": {
@@ -1780,7 +1775,7 @@
       },
       "deployed_bounds": {
         "min_m": [
-          -200.0147705078125,
+          -200.01478576660156,
           -45.00429916381836,
           -45.004234313964844
         ],
@@ -1790,14 +1785,14 @@
           45.00429916381836
         ],
         "size_m": [
-          390.0085754394531,
+          390.0085906982422,
           90.00859832763672,
           90.0085334777832
         ]
       },
       "clear_eye_rays": 20,
       "evaluated_geometry_counts": {
-        "geometry": 742,
+        "geometry": 694,
         "thrust_node": 12,
         "thrust_node_plate": 24,
         "hull_envelope": 2,
@@ -1830,29 +1825,28 @@
         "fps_injector": 8,
         "body_equipment": 6,
         "power_storage": 4,
-        "vtx_structure": 5,
-        "vtx_shielding": 10,
-        "vtx_hot_thermal": 5,
+        "vtx_structure": 7,
+        "vtx_hot_thermal": 9,
         "vtx_cryogenic": 5,
         "vtx_electrical": 5,
-        "vtx_fuel": 5,
-        "vtx_service": 5,
+        "vtx_fuel": 9,
+        "vtx_service": 8,
         "vtx_instrumentation": 9,
-        "vtx_visual_effects": 56,
-        "vtx_magnetic_coils": 16,
-        "vtx_fusion_reaction": 4,
-        "vtx_target_injection": 16,
+        "vtx_visual_effects": 52,
+        "vtx_magnetic_coils": 28,
         "vtx_magnetic_nozzle": 12,
-        "radiator_cell": 480,
+        "vtx_shielding": 8,
+        "radiator_cell": 459,
         "leading_edge_proxy": 6,
         "coolant_proxy": 24,
         "expansion_joint": 162,
+        "r3_chamfer_edge": 12,
         "deployed_lock": 12,
         "thermal_mount": 48,
         "datum_lug": 6,
         "root_saddle": 6,
         "slide_stop": 30,
-        "joint_shoe": 54,
+        "joint_shoe": 51,
         "root_boom": 12,
         "thermal_support": 24,
         "coolant_chase": 12,
@@ -2029,10 +2023,10 @@
       "rotation_quarter_period_verified": false,
       "rotation_locked_at_index_angle": true,
       "hypothetical_plume_vertex_margins_m": {
-        "5": 32.43089121510516,
-        "10": 32.43089121510516,
-        "15": 32.43089121510516,
-        "20": 32.43089121510516
+        "5": 32.422714502949304,
+        "10": 32.422714502949304,
+        "15": 32.422714502949304,
+        "20": 32.422714502949304
       }
     }
   },
@@ -2081,13 +2075,13 @@
     "forward_shield_radius_m": 45.0,
     "casing_radius_m": 6.0,
     "root_band_width_m": 3.8125,
-    "root_band_planform_m2": 652.4900248645107,
+    "root_band_planform_m2": 646.5329936145108,
     "root_calibration_margin_W": -1598499401.101572,
     "bay_length_m": 17.226992455462575,
     "radiator_aft_x_m": -166.4938,
     "length_m": 355.9876,
     "body_diameter_m": 13.0,
-    "measured_petal_planform_m2": 5219.920349121094,
+    "measured_petal_planform_m2": 4839.855701088905,
     "measured_blade_length_m": 172.26992797851562,
     "measured_blade_width_m": 30.499998955607982,
     "measured_cell_outer_radius_m": 37.00007685876179,
@@ -2844,33 +2838,32 @@
   },
   "vertex": {
     "engine": {
-      "parts": 264,
+      "asset": "WF_FIJI_ENGINE",
+      "parts": 405,
       "objects": 22,
-      "max_radius_m": 11.4358,
+      "max_radius_m": 11.4331,
       "categories": [
         "CRYOGENIC",
         "ELECTRICAL",
         "FUEL",
-        "FUSION_REACTION",
         "HOT_THERMAL",
         "INSTRUMENTATION",
         "MAGNETIC_COILS",
         "MAGNETIC_NOZZLE",
         "SERVICE",
         "SHIELDING",
-        "STRUCTURE",
-        "TARGET_INJECTION"
+        "STRUCTURE"
       ]
     },
     "cluster": {
       "engines": 4,
-      "effects": 56,
-      "drivers": 232,
+      "effects": 52,
+      "drivers": 216,
       "check": {
         "gaps": {
-          "adjacent_gap_m": 12.511,
-          "central_opening_m": 13.583,
-          "outer_radius_m": 36.455,
+          "adjacent_gap_m": 12.516,
+          "central_opening_m": 13.586,
+          "outer_radius_m": 36.452,
           "aft_x_m": -197.726
         },
         "overall_hardware_length_m": 387.72,
@@ -2885,8 +2878,8 @@
             "scale": 1.0,
             "front_x": -134.6,
             "ratio": 0.81,
-            "adjacent_gap_m": 12.51,
-            "central_opening_m": 13.58,
+            "adjacent_gap_m": 12.52,
+            "central_opening_m": 13.59,
             "outer_radius_m": 36.45,
             "aft_x_m": -197.73,
             "axial_loss": 0.00061,
@@ -2899,8 +2892,8 @@
             "scale": 1.0,
             "front_x": -134.6,
             "ratio": 0.81,
-            "adjacent_gap_m": 12.51,
-            "central_opening_m": 13.58,
+            "adjacent_gap_m": 12.52,
+            "central_opening_m": 13.59,
             "outer_radius_m": 36.45,
             "aft_x_m": -197.73,
             "axial_loss": 0.00061,
@@ -2932,7 +2925,7 @@
           "evidence": "ENGINEERING_PROTOTYPE",
           "engines": 6,
           "passing_pitch_m": 30.0,
-          "passing_outer_radius_m": 42.455,
+          "passing_outer_radius_m": 42.452,
           "azimuth_deg": {
             "1": 60.0,
             "2": 0.0,
@@ -2950,9 +2943,9 @@
             1
           ],
           "gaps": {
-            "adjacent_gap_m": 2.147,
-            "central_opening_m": 13.583,
-            "outer_radius_m": 36.455,
+            "adjacent_gap_m": 2.153,
+            "central_opening_m": 13.586,
+            "outer_radius_m": 36.452,
             "aft_x_m": -197.726
           },
           "passes": false,
@@ -3202,9 +3195,9 @@
     "contract_section": "forward_defense"
   },
   "radiator_health": {
-    "markers": 960,
+    "markers": 918,
     "glows": 12,
-    "drivers": 1944,
+    "drivers": 1860,
     "control_saved": "NEUTRAL (all controls 0)",
     "cells": 480,
     "preset_states": {
@@ -3216,7 +3209,7 @@
         "glow_step": "HEAT_ADMITTED",
         "available_cell_fraction": 1.0,
         "fixed_objects_max_change": 0.0,
-        "measured_planform_m2": 15659.761
+        "measured_planform_m2": 14519.567
       },
       "LOW_THRUST": {
         "drivers_worst_error": 0.0,
@@ -3226,7 +3219,7 @@
         "glow_step": "HEAT_ADMITTED",
         "available_cell_fraction": 1.0,
         "fixed_objects_max_change": 0.0,
-        "measured_planform_m2": 15659.761
+        "measured_planform_m2": 14519.567
       },
       "EVA": {
         "drivers_worst_error": 0.0,
@@ -3236,7 +3229,7 @@
         "glow_step": "HEAT_ADMITTED",
         "available_cell_fraction": 1.0,
         "fixed_objects_max_change": 0.0,
-        "measured_planform_m2": 15659.761
+        "measured_planform_m2": 14519.567
       },
       "HIGH_POWER": {
         "drivers_worst_error": 0.0,
@@ -3246,7 +3239,7 @@
         "glow_step": "HIGH_POWER_REJECTION",
         "available_cell_fraction": 1.0,
         "fixed_objects_max_change": 0.0,
-        "measured_planform_m2": 15659.761
+        "measured_planform_m2": 14519.567
       },
       "FIRST_IGNITION": {
         "drivers_worst_error": 0.0,
@@ -3256,7 +3249,7 @@
         "glow_step": "HIGH_POWER_REJECTION",
         "available_cell_fraction": 1.0,
         "fixed_objects_max_change": 0.0,
-        "measured_planform_m2": 15659.761
+        "measured_planform_m2": 14519.567
       },
       "DOCKED": {
         "drivers_worst_error": 0.0,
@@ -3266,7 +3259,7 @@
         "glow_step": "COOLANT_FLOW",
         "available_cell_fraction": 1.0,
         "fixed_objects_max_change": 0.0,
-        "measured_planform_m2": 15659.761
+        "measured_planform_m2": 14519.567
       }
     },
     "display_poses": {
@@ -3278,7 +3271,7 @@
         "glow_step": "HEAT_ADMITTED",
         "available_cell_fraction": 0.9208333333333333,
         "fixed_objects_max_change": 0.0,
-        "measured_planform_m2": 15659.761
+        "measured_planform_m2": 14519.567
       }
     },
     "control_sweep": {
@@ -3290,7 +3283,7 @@
         "glow_step": "FIXED_STRUCTURE",
         "available_cell_fraction": 1.0,
         "fixed_objects_max_change": 0.0,
-        "measured_planform_m2": 15659.761
+        "measured_planform_m2": 14519.567
       },
       "th=0.0 iso=1.0 res=0.5 req=0.25": {
         "drivers_worst_error": 0.0,
@@ -3300,7 +3293,7 @@
         "glow_step": "FIXED_STRUCTURE",
         "available_cell_fraction": 0.25,
         "fixed_objects_max_change": 0.0,
-        "measured_planform_m2": 15659.761
+        "measured_planform_m2": 14519.567
       },
       "th=0.25 iso=0.0 res=0.0 req=0.0": {
         "drivers_worst_error": 0.0,
@@ -3310,7 +3303,7 @@
         "glow_step": "COOLANT_FLOW",
         "available_cell_fraction": 1.0,
         "fixed_objects_max_change": 0.0,
-        "measured_planform_m2": 15659.761
+        "measured_planform_m2": 14519.567
       },
       "th=0.25 iso=1.0 res=0.5 req=0.25": {
         "drivers_worst_error": 0.0,
@@ -3320,7 +3313,7 @@
         "glow_step": "COOLANT_FLOW",
         "available_cell_fraction": 0.25,
         "fixed_objects_max_change": 0.0,
-        "measured_planform_m2": 15659.761
+        "measured_planform_m2": 14519.567
       },
       "th=0.5 iso=0.0 res=0.0 req=0.0": {
         "drivers_worst_error": 0.0,
@@ -3330,7 +3323,7 @@
         "glow_step": "HEAT_ADMITTED",
         "available_cell_fraction": 1.0,
         "fixed_objects_max_change": 0.0,
-        "measured_planform_m2": 15659.761
+        "measured_planform_m2": 14519.567
       },
       "th=0.5 iso=1.0 res=0.5 req=0.25": {
         "drivers_worst_error": 0.0,
@@ -3340,7 +3333,7 @@
         "glow_step": "HEAT_ADMITTED",
         "available_cell_fraction": 0.25,
         "fixed_objects_max_change": 0.0,
-        "measured_planform_m2": 15659.761
+        "measured_planform_m2": 14519.567
       },
       "th=0.75 iso=0.0 res=0.0 req=0.0": {
         "drivers_worst_error": 0.0,
@@ -3350,7 +3343,7 @@
         "glow_step": "HIGH_POWER_REJECTION",
         "available_cell_fraction": 1.0,
         "fixed_objects_max_change": 0.0,
-        "measured_planform_m2": 15659.761
+        "measured_planform_m2": 14519.567
       },
       "th=0.75 iso=1.0 res=0.5 req=0.25": {
         "drivers_worst_error": 0.0,
@@ -3360,7 +3353,7 @@
         "glow_step": "HIGH_POWER_REJECTION",
         "available_cell_fraction": 0.25,
         "fixed_objects_max_change": 0.0,
-        "measured_planform_m2": 15659.761
+        "measured_planform_m2": 14519.567
       },
       "th=1.0 iso=0.0 res=0.0 req=0.0": {
         "drivers_worst_error": 0.0,
@@ -3370,7 +3363,7 @@
         "glow_step": "POST_SHUTDOWN_COOLDOWN",
         "available_cell_fraction": 1.0,
         "fixed_objects_max_change": 0.0,
-        "measured_planform_m2": 15659.761
+        "measured_planform_m2": 14519.567
       },
       "th=1.0 iso=1.0 res=0.5 req=0.25": {
         "drivers_worst_error": 0.0,
@@ -3380,7 +3373,7 @@
         "glow_step": "POST_SHUTDOWN_COOLDOWN",
         "available_cell_fraction": 0.25,
         "fixed_objects_max_change": 0.0,
-        "measured_planform_m2": 15659.761
+        "measured_planform_m2": 14519.567
       }
     },
     "contract_section": "radiator_health"
@@ -3901,6 +3894,53 @@
         "subsystems/WF_THERMAL.blend"
       ]
     },
+    "components/WF_FIJI_ENGINE.blend": {
+      "generated_objects": 41,
+      "ids": [
+        "CAM_DFC_ENGINE_CUTAWAY",
+        "CAM_DFC_ENGINE_PERSPECTIVE",
+        "CAM_DFC_ENGINE_REAR",
+        "WF.DFC.ENGINE.DFC_CRYOGENIC_cryo",
+        "WF.DFC.ENGINE.DFC_ELECTRICAL_power",
+        "WF.DFC.ENGINE.DFC_FUEL_fuel",
+        "WF.DFC.ENGINE.DFC_FUEL_service",
+        "WF.DFC.ENGINE.DFC_HOT_THERMAL_hot",
+        "WF.DFC.ENGINE.DFC_HOT_THERMAL_rim",
+        "WF.DFC.ENGINE.DFC_Hoop_Bands",
+        "WF.DFC.ENGINE.DFC_INSTRUMENTATION_lamp",
+        "WF.DFC.ENGINE.DFC_INSTRUMENTATION_sensor",
+        "WF.DFC.ENGINE.DFC_Lattice_Ends",
+        "WF.DFC.ENGINE.DFC_Lattice_Vanes",
+        "WF.DFC.ENGINE.DFC_MAGNETIC_NOZZLE_coil",
+        "WF.DFC.ENGINE.DFC_MAGNETIC_NOZZLE_cryostat",
+        "WF.DFC.ENGINE.DFC_MAGNETIC_NOZZLE_structure",
+        "WF.DFC.ENGINE.DFC_SERVICE_service",
+        "WF.DFC.ENGINE.DFC_SHIELDING_armour",
+        "WF.DFC.ENGINE.DFC_SHIELDING_shield",
+        "WF.DFC.ENGINE.DFC_STRUCTURE_structure",
+        "WF.DFC.ENGINE.IF_DFC_CURTAIN_FEED",
+        "WF.DFC.ENGINE.IF_DFC_FIELD_DUMP",
+        "WF.DFC.ENGINE.IF_DFC_FUSION_REGION",
+        "WF.DFC.ENGINE.IF_VTX_CRYOGEN",
+        "WF.DFC.ENGINE.IF_VTX_DATA",
+        "WF.DFC.ENGINE.IF_VTX_EXIT",
+        "WF.DFC.ENGINE.IF_VTX_LITHIUM_RETURN",
+        "WF.DFC.ENGINE.IF_VTX_LITHIUM_SUPPLY",
+        "WF.DFC.ENGINE.IF_VTX_POWER",
+        "WF.DFC.ENGINE.IF_VTX_REMOVAL_AXIS",
+        "WF.DFC.ENGINE.IF_VTX_TARGET_FEED",
+        "WF.DFC.ENGINE.IF_VTX_THRUST_LINE",
+        "WF.DFC.ENGINE.IF_VTX_TRUNNION_1",
+        "WF.DFC.ENGINE.IF_VTX_TRUNNION_2",
+        "WF.DFC.ENGINE.IF_VTX_TRUNNION_3",
+        "WF.DFC.ENGINE.IF_VTX_TRUNNION_4",
+        "WF.DFC.ENGINE.VTX_S1_Cryostat",
+        "WF.DFC.ENGINE.VTX_S1_Winding",
+        "WF.DFC.ENGINE.VTX_S2_Cryostat",
+        "WF.DFC.ENGINE.VTX_S2_Winding"
+      ],
+      "direct_links": []
+    },
     "components/WF_INTERIOR_GARDEN.blend": {
       "generated_objects": 55,
       "ids": [
@@ -4117,24 +4157,17 @@
       "material_bound_objects": 8
     },
     "components/WF_RADIATOR.blend": {
-      "generated_objects": 354,
+      "generated_objects": 343,
       "ids": [
         "Blade_Cell_0_00_00",
         "Blade_Cell_0_00_01",
         "Blade_Cell_0_00_02",
-        "Blade_Cell_0_00_03",
-        "Blade_Cell_0_00_04",
-        "Blade_Cell_0_00_05",
-        "Blade_Cell_0_00_06",
-        "Blade_Cell_0_00_07",
         "Blade_Cell_0_01_00",
         "Blade_Cell_0_01_01",
         "Blade_Cell_0_01_02",
         "Blade_Cell_0_01_03",
         "Blade_Cell_0_01_04",
         "Blade_Cell_0_01_05",
-        "Blade_Cell_0_01_06",
-        "Blade_Cell_0_01_07",
         "Blade_Cell_0_02_00",
         "Blade_Cell_0_02_01",
         "Blade_Cell_0_02_02",
@@ -4281,8 +4314,6 @@
         "Blade_Cell_0_19_07",
         "Blade_Chord_0_0_0_-1.5",
         "Blade_Chord_0_0_0_1.5",
-        "Blade_Chord_0_0_1_-1.5",
-        "Blade_Chord_0_0_1_1.5",
         "Blade_Chord_0_1_0_-1.5",
         "Blade_Chord_0_1_0_1.5",
         "Blade_Chord_0_1_1_-1.5",
@@ -4322,11 +4353,9 @@
         "Blade_Datum_Lug_1",
         "Blade_Datum_Lug_2",
         "Blade_Depth_0_0_0",
-        "Blade_Depth_0_0_1",
         "Blade_Depth_0_10_0",
         "Blade_Depth_0_10_1",
         "Blade_Depth_0_1_0",
-        "Blade_Depth_0_1_1",
         "Blade_Depth_0_2_0",
         "Blade_Depth_0_2_1",
         "Blade_Depth_0_3_0",
@@ -4344,7 +4373,6 @@
         "Blade_Depth_0_9_0",
         "Blade_Depth_0_9_1",
         "Blade_Diagonal_0_0_0",
-        "Blade_Diagonal_0_0_1",
         "Blade_Diagonal_0_1_0",
         "Blade_Diagonal_0_1_1",
         "Blade_Diagonal_0_2_0",
@@ -4395,7 +4423,6 @@
         "Blade_Frame_0_9_-1.5",
         "Blade_Frame_0_9_1.5",
         "Blade_Joint_Shoe_0_1_1",
-        "Blade_Joint_Shoe_0_1_2",
         "Blade_Joint_Shoe_0_2_1",
         "Blade_Joint_Shoe_0_2_2",
         "Blade_Joint_Shoe_0_3_1",
@@ -4443,6 +4470,8 @@
         "Blade_PlaneBrace_0_7",
         "Blade_PlaneBrace_0_8",
         "Blade_PlaneBrace_0_9",
+        "Blade_R3_Chamfer_Chord_-1.5",
+        "Blade_R3_Chamfer_Chord_1.5",
         "Blade_Root_Post_-1",
         "Blade_Root_Post_1",
         "Blade_Root_Saddle_-1",
@@ -4477,7 +4506,7 @@
       "direct_links": [
         "detail/WF_DETAIL_RAD_FRAME.blend"
       ],
-      "material_bound_objects": 140
+      "material_bound_objects": 133
     },
     "components/WF_RING_SECTOR.blend": {
       "generated_objects": 29,
@@ -7692,7 +7721,7 @@
       "material_bound_objects": 55
     },
     "subsystems/WF_PROPULSION_CLUSTER.blend": {
-      "generated_objects": 112,
+      "generated_objects": 111,
       "ids": [
         "CAM_CLUSTER_FRONT",
         "CAM_CLUSTER_REAR",
@@ -7702,9 +7731,12 @@
         "WF.VTX.CL4.CL_FUEL_fuel",
         "WF.VTX.CL4.CL_HOT_THERMAL_hot",
         "WF.VTX.CL4.CL_INSTRUMENTATION_sensor",
+        "WF.VTX.CL4.CL_SERVICE_rail",
+        "WF.VTX.CL4.CL_SERVICE_robot",
         "WF.VTX.CL4.CL_SERVICE_service",
-        "WF.VTX.CL4.CL_SHIELDING_armour",
-        "WF.VTX.CL4.CL_SHIELDING_shield",
+        "WF.VTX.CL4.CL_SERVICE_structure",
+        "WF.VTX.CL4.CL_STRUCTURE_deck",
+        "WF.VTX.CL4.CL_STRUCTURE_pickup",
         "WF.VTX.CL4.CL_STRUCTURE_structure",
         "WF.VTX.CL4.ENGINE.N1",
         "WF.VTX.CL4.ENGINE.N2",
@@ -7747,7 +7779,7 @@
         "WF.VTX.CL4.IF_VTX_ENGINE_04_SERVICE",
         "WF.VTX.CL4.IF_VTX_ENGINE_04_THRUST",
         "WF.VTX.CL4.N1.FX_BURN_CORE",
-        "WF.VTX.CL4.N1.FX_DRIVER_BEAMS",
+        "WF.VTX.CL4.N1.FX_CURTAIN",
         "WF.VTX.CL4.N1.FX_FIELD_ENVELOPE",
         "WF.VTX.CL4.N1.FX_HOT_L1",
         "WF.VTX.CL4.N1.FX_HOT_L2",
@@ -7755,14 +7787,13 @@
         "WF.VTX.CL4.N1.FX_HOT_L4",
         "WF.VTX.CL4.N1.FX_HOT_SHIELD_FACE",
         "WF.VTX.CL4.N1.FX_IGNITION_FLASH",
-        "WF.VTX.CL4.N1.FX_PLASMA_SHELL",
         "WF.VTX.CL4.N1.FX_PLUME",
         "WF.VTX.CL4.N1.FX_READY_L1",
         "WF.VTX.CL4.N1.FX_READY_L2",
         "WF.VTX.CL4.N1.FX_READY_L3",
         "WF.VTX.CL4.N1.FX_READY_L4",
         "WF.VTX.CL4.N2.FX_BURN_CORE",
-        "WF.VTX.CL4.N2.FX_DRIVER_BEAMS",
+        "WF.VTX.CL4.N2.FX_CURTAIN",
         "WF.VTX.CL4.N2.FX_FIELD_ENVELOPE",
         "WF.VTX.CL4.N2.FX_HOT_L1",
         "WF.VTX.CL4.N2.FX_HOT_L2",
@@ -7770,14 +7801,13 @@
         "WF.VTX.CL4.N2.FX_HOT_L4",
         "WF.VTX.CL4.N2.FX_HOT_SHIELD_FACE",
         "WF.VTX.CL4.N2.FX_IGNITION_FLASH",
-        "WF.VTX.CL4.N2.FX_PLASMA_SHELL",
         "WF.VTX.CL4.N2.FX_PLUME",
         "WF.VTX.CL4.N2.FX_READY_L1",
         "WF.VTX.CL4.N2.FX_READY_L2",
         "WF.VTX.CL4.N2.FX_READY_L3",
         "WF.VTX.CL4.N2.FX_READY_L4",
         "WF.VTX.CL4.N3.FX_BURN_CORE",
-        "WF.VTX.CL4.N3.FX_DRIVER_BEAMS",
+        "WF.VTX.CL4.N3.FX_CURTAIN",
         "WF.VTX.CL4.N3.FX_FIELD_ENVELOPE",
         "WF.VTX.CL4.N3.FX_HOT_L1",
         "WF.VTX.CL4.N3.FX_HOT_L2",
@@ -7785,14 +7815,13 @@
         "WF.VTX.CL4.N3.FX_HOT_L4",
         "WF.VTX.CL4.N3.FX_HOT_SHIELD_FACE",
         "WF.VTX.CL4.N3.FX_IGNITION_FLASH",
-        "WF.VTX.CL4.N3.FX_PLASMA_SHELL",
         "WF.VTX.CL4.N3.FX_PLUME",
         "WF.VTX.CL4.N3.FX_READY_L1",
         "WF.VTX.CL4.N3.FX_READY_L2",
         "WF.VTX.CL4.N3.FX_READY_L3",
         "WF.VTX.CL4.N3.FX_READY_L4",
         "WF.VTX.CL4.N4.FX_BURN_CORE",
-        "WF.VTX.CL4.N4.FX_DRIVER_BEAMS",
+        "WF.VTX.CL4.N4.FX_CURTAIN",
         "WF.VTX.CL4.N4.FX_FIELD_ENVELOPE",
         "WF.VTX.CL4.N4.FX_HOT_L1",
         "WF.VTX.CL4.N4.FX_HOT_L2",
@@ -7800,7 +7829,6 @@
         "WF.VTX.CL4.N4.FX_HOT_L4",
         "WF.VTX.CL4.N4.FX_HOT_SHIELD_FACE",
         "WF.VTX.CL4.N4.FX_IGNITION_FLASH",
-        "WF.VTX.CL4.N4.FX_PLASMA_SHELL",
         "WF.VTX.CL4.N4.FX_PLUME",
         "WF.VTX.CL4.N4.FX_READY_L1",
         "WF.VTX.CL4.N4.FX_READY_L2",
@@ -7808,7 +7836,7 @@
         "WF.VTX.CL4.N4.FX_READY_L4"
       ],
       "direct_links": [
-        "components/WF_VERTEX_ENGINE.blend"
+        "components/WF_FIJI_ENGINE.blend"
       ]
     },
     "subsystems/WF_ROTOR_INTERFACE.blend": {
@@ -9080,7 +9108,7 @@
       "direct_links": []
     },
     "subsystems/WF_THERMAL.blend": {
-      "generated_objects": 1943,
+      "generated_objects": 1901,
       "ids": [
         "Arch_Casing_Sleeves_Thermal",
         "Arch_H6A_150_Aft_Accumulator",
@@ -10070,16 +10098,6 @@
         "WF.THERMAL.HEALTH.01.R0.CELL.00.01.R",
         "WF.THERMAL.HEALTH.01.R0.CELL.00.02",
         "WF.THERMAL.HEALTH.01.R0.CELL.00.02.R",
-        "WF.THERMAL.HEALTH.01.R0.CELL.00.03",
-        "WF.THERMAL.HEALTH.01.R0.CELL.00.03.R",
-        "WF.THERMAL.HEALTH.01.R0.CELL.00.04",
-        "WF.THERMAL.HEALTH.01.R0.CELL.00.04.R",
-        "WF.THERMAL.HEALTH.01.R0.CELL.00.05",
-        "WF.THERMAL.HEALTH.01.R0.CELL.00.05.R",
-        "WF.THERMAL.HEALTH.01.R0.CELL.00.06",
-        "WF.THERMAL.HEALTH.01.R0.CELL.00.06.R",
-        "WF.THERMAL.HEALTH.01.R0.CELL.00.07",
-        "WF.THERMAL.HEALTH.01.R0.CELL.00.07.R",
         "WF.THERMAL.HEALTH.01.R0.CELL.01.00",
         "WF.THERMAL.HEALTH.01.R0.CELL.01.00.R",
         "WF.THERMAL.HEALTH.01.R0.CELL.01.01",
@@ -10092,10 +10110,6 @@
         "WF.THERMAL.HEALTH.01.R0.CELL.01.04.R",
         "WF.THERMAL.HEALTH.01.R0.CELL.01.05",
         "WF.THERMAL.HEALTH.01.R0.CELL.01.05.R",
-        "WF.THERMAL.HEALTH.01.R0.CELL.01.06",
-        "WF.THERMAL.HEALTH.01.R0.CELL.01.06.R",
-        "WF.THERMAL.HEALTH.01.R0.CELL.01.07",
-        "WF.THERMAL.HEALTH.01.R0.CELL.01.07.R",
         "WF.THERMAL.HEALTH.01.R0.CELL.02.00",
         "WF.THERMAL.HEALTH.01.R0.CELL.02.00.R",
         "WF.THERMAL.HEALTH.01.R0.CELL.02.01",
@@ -10390,16 +10404,6 @@
         "WF.THERMAL.HEALTH.02.R0.CELL.00.01.R",
         "WF.THERMAL.HEALTH.02.R0.CELL.00.02",
         "WF.THERMAL.HEALTH.02.R0.CELL.00.02.R",
-        "WF.THERMAL.HEALTH.02.R0.CELL.00.03",
-        "WF.THERMAL.HEALTH.02.R0.CELL.00.03.R",
-        "WF.THERMAL.HEALTH.02.R0.CELL.00.04",
-        "WF.THERMAL.HEALTH.02.R0.CELL.00.04.R",
-        "WF.THERMAL.HEALTH.02.R0.CELL.00.05",
-        "WF.THERMAL.HEALTH.02.R0.CELL.00.05.R",
-        "WF.THERMAL.HEALTH.02.R0.CELL.00.06",
-        "WF.THERMAL.HEALTH.02.R0.CELL.00.06.R",
-        "WF.THERMAL.HEALTH.02.R0.CELL.00.07",
-        "WF.THERMAL.HEALTH.02.R0.CELL.00.07.R",
         "WF.THERMAL.HEALTH.02.R0.CELL.01.00",
         "WF.THERMAL.HEALTH.02.R0.CELL.01.00.R",
         "WF.THERMAL.HEALTH.02.R0.CELL.01.01",
@@ -10412,10 +10416,6 @@
         "WF.THERMAL.HEALTH.02.R0.CELL.01.04.R",
         "WF.THERMAL.HEALTH.02.R0.CELL.01.05",
         "WF.THERMAL.HEALTH.02.R0.CELL.01.05.R",
-        "WF.THERMAL.HEALTH.02.R0.CELL.01.06",
-        "WF.THERMAL.HEALTH.02.R0.CELL.01.06.R",
-        "WF.THERMAL.HEALTH.02.R0.CELL.01.07",
-        "WF.THERMAL.HEALTH.02.R0.CELL.01.07.R",
         "WF.THERMAL.HEALTH.02.R0.CELL.02.00",
         "WF.THERMAL.HEALTH.02.R0.CELL.02.00.R",
         "WF.THERMAL.HEALTH.02.R0.CELL.02.01",
@@ -10710,16 +10710,6 @@
         "WF.THERMAL.HEALTH.03.R0.CELL.00.01.R",
         "WF.THERMAL.HEALTH.03.R0.CELL.00.02",
         "WF.THERMAL.HEALTH.03.R0.CELL.00.02.R",
-        "WF.THERMAL.HEALTH.03.R0.CELL.00.03",
-        "WF.THERMAL.HEALTH.03.R0.CELL.00.03.R",
-        "WF.THERMAL.HEALTH.03.R0.CELL.00.04",
-        "WF.THERMAL.HEALTH.03.R0.CELL.00.04.R",
-        "WF.THERMAL.HEALTH.03.R0.CELL.00.05",
-        "WF.THERMAL.HEALTH.03.R0.CELL.00.05.R",
-        "WF.THERMAL.HEALTH.03.R0.CELL.00.06",
-        "WF.THERMAL.HEALTH.03.R0.CELL.00.06.R",
-        "WF.THERMAL.HEALTH.03.R0.CELL.00.07",
-        "WF.THERMAL.HEALTH.03.R0.CELL.00.07.R",
         "WF.THERMAL.HEALTH.03.R0.CELL.01.00",
         "WF.THERMAL.HEALTH.03.R0.CELL.01.00.R",
         "WF.THERMAL.HEALTH.03.R0.CELL.01.01",
@@ -10732,10 +10722,6 @@
         "WF.THERMAL.HEALTH.03.R0.CELL.01.04.R",
         "WF.THERMAL.HEALTH.03.R0.CELL.01.05",
         "WF.THERMAL.HEALTH.03.R0.CELL.01.05.R",
-        "WF.THERMAL.HEALTH.03.R0.CELL.01.06",
-        "WF.THERMAL.HEALTH.03.R0.CELL.01.06.R",
-        "WF.THERMAL.HEALTH.03.R0.CELL.01.07",
-        "WF.THERMAL.HEALTH.03.R0.CELL.01.07.R",
         "WF.THERMAL.HEALTH.03.R0.CELL.02.00",
         "WF.THERMAL.HEALTH.03.R0.CELL.02.00.R",
         "WF.THERMAL.HEALTH.03.R0.CELL.02.01",

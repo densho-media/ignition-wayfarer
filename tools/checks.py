@@ -34,7 +34,7 @@ TARGET_ENTRIES = {
     'INTERIOR_HABITATION': ('interior',), 'INTERIOR_WORK': ('interior',), 'INTERIOR_GARDEN': ('interior',),
     'FORWARD_SHIELD': ('forward',), 'HULL': ('hull',), 'SERVICE': ('hull',), 'POWER_STORAGE': ('power',),
     'ROTOR_INTERFACE': ('rotor',), 'CREW_TRANSFER': ('crew',), 'DRONES': ('drones',), 'CHARACTERS': ('figures',),
-    'VERTEX_ENGINE': ('vertex',), 'VERTEX_RESEARCH': ('vertex',), 'PROPULSION_CLUSTER': ('vertex',),
+    'VERTEX_ENGINE': ('vertex',), 'VERTEX_RESEARCH': ('vertex',), 'PROPULSION_CLUSTER': ('vertex',), 'FIJI_ENGINE': ('vertex',),
 }
 # Parameter tables of data/wayfarer_3d.toml that one asset owns (owner brief 2026-11-14, Vertex): a change confined to them rebuilds that
 # asset and what links it (build.py dependencies: the engine -> the cluster -> the vehicle) instead of every asset. The other assets'
@@ -42,7 +42,7 @@ TARGET_ENTRIES = {
 TABLE_TARGETS = {'vertex_engine': 'VERTEX_ENGINE', 'vertex_research': 'VERTEX_RESEARCH', 'propulsion_cluster': 'PROPULSION_CLUSTER'}
 # Inspection groups (validation/inspect.py GROUPS) by the modules whose geometry or state they check.
 INSPECT_GROUPS = {
-    'drive': {'drive_manifold', 'drive_hot_section', 'drive', 'first_ignition', 'vertex_engine', 'vertex_cluster', 'vertex'},
+    'drive': {'drive_manifold', 'drive_hot_section', 'drive', 'first_ignition', 'vertex_engine', 'vertex_cluster', 'vertex', 'fiji_crown'},
     'rotation': {'habitat_ring', 'habitat_interior', 'rotor_interface', 'rotor', 'interior', 'sector_whitebox', 'route_fitout', 'revision',
                  'crew_transfer', 'crew', 'production_detail', 'production'},
     'hull': {'hull_geometry', 'hull', 'human_entry', 'survival', 'survival_fit', 'storeroom', 'power', 'power_storage', 'fitout'},
