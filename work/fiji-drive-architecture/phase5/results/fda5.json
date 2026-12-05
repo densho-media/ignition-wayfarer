@@ -2031,7 +2031,7 @@
   },
   {
    "function": "emergency shutdown",
-   "requirement": "fuel gating closes, burn-down 0.10 s, thrust ramps out in 1.4 s (R8); a trip above 1.5 g trips the diagonal partner within 0.2 s (pair-trip interlock: PROPOSED, needs dynamic verification with flexible modes)"
+   "requirement": "fuel gating closes, burn-down 0.10 s, thrust ramps out in 1.4 s (R8); a trip above 1.5 g trips the diagonal partner within 0.05 s over a direct engine-to-engine link (pair-trip interlock: FICTIONAL, a FORTRESS interface requirement; the engine sends the partner trip with its own gating command, so the lag is valve actuation, not detection; needs dynamic verification with flexible modes)"
   },
   {
    "function": "maintenance",
@@ -2295,11 +2295,12 @@
     "hub_t": 45.0,
     "cradle_t": 43.93946655307007,
     "pair_trip": {
-     "rule": "trip above 1.5 g trips the diagonal partner within 0.2 s; both decay over 1.4 s (R8)",
-     "peak_thrust_difference_MN": 75.672895122828,
-     "peak_moment_GNm": 1.8161494829478717,
+     "rule": "trip above 1.5 g trips the diagonal partner within 0.05 s over a direct hardwired engine-to-engine link (not through the hub); both decay over 1.4 s (R8). FORTRESS interface requirement FX-S8 (2026-12-05)",
+     "lag_s": 0.05,
+     "peak_thrust_difference_MN": 18.918223780707,
+     "peak_moment_GNm": 0.4540373707369679,
      "moment_without_interlock_GNm": 12.7130463806351,
-     "rotation_deg": 0.18618497482290086,
+     "rotation_deg": 0.046546243705725215,
      "lateral_load_note": "no designed side load: nozzles are not vectored during a trip; the moment is reacted as differential axial pickup loads into the thrust ring and by the ship rotational inertia"
     }
    },
@@ -2313,11 +2314,12 @@
     "hub_t": 34.61538461538461,
     "cradle_t": 12.591433413448797,
     "pair_trip": {
-     "rule": "trip above 1.5 g trips the diagonal partner within 0.2 s; both decay over 1.4 s (R8)",
-     "peak_thrust_difference_MN": 65.05519717617568,
-     "peak_moment_GNm": 1.5613247322282162,
+     "rule": "trip above 1.5 g trips the diagonal partner within 0.05 s over a direct hardwired engine-to-engine link (not through the hub); both decay over 1.4 s (R8). FORTRESS interface requirement FX-S8 (2026-12-05)",
+     "lag_s": 0.05,
+     "peak_thrust_difference_MN": 16.26379929404392,
+     "peak_moment_GNm": 0.39033118305705405,
      "moment_without_interlock_GNm": 10.929273125597511,
-     "rotation_deg": 0.18618497482290092,
+     "rotation_deg": 0.04654624370572523,
      "lateral_load_note": "no designed side load: nozzles are not vectored during a trip; the moment is reacted as differential axial pickup loads into the thrust ring and by the ship rotational inertia"
     }
    }
@@ -2329,5 +2331,5 @@
    "Failed shutdown: Phase V requires fuel gating and field dump to be local and independent per engine (no command through the hub). A common-cause failed shutdown across four then needs one upstream common mode (a supervisor or fuel fault) that also defeats four local dumps. The Csat candidate keeps its physics per engine; its common-cause story moves to the hub and becomes less probable than in the single-core canon."
   ]
  },
- "inputs_hash": "cc8a34584227672b"
+ "inputs_hash": "6ffedc8ff9f9e103"
 }

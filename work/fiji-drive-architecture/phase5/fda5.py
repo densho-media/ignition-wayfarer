@@ -73,6 +73,8 @@ Q = dict(
 # 0. state: Phase IV geometry, base ship, FORTRESS on the shared topology
 # ---------------------------------------------------------------------------------------------------------------------------------
 
+PARTNER_LAG_S = 0.05   # FORTRESS FX-S8 interface requirement (2026-12-05); Phase IV and Phase V CP1 used 0.2 s
+
 def state():
     fda4.setup_phase3_state()
     s, wsi = fda.load(); base = fda.baseline(s, wsi); ref = fda3.reference(base, wsi); fw = fda3.fortress(base)
@@ -493,7 +495,8 @@ def engine_operations(sh, ldg, stray):
         dict(function='differential thrust', requirement='1 %% pair differential gives %.1f MN m of trim torque; attitude trim without RCS during burns'
              % (2*0.01*F_e*24*math.cos(math.radians(45))/1e6)),
         dict(function='emergency shutdown', requirement='fuel gating closes, burn-down 0.10 s, thrust ramps out in 1.4 s (R8); a trip above 1.5 g trips the '
-             'diagonal partner within 0.2 s (pair-trip interlock: PROPOSED, needs dynamic verification with flexible modes)'),
+             'diagonal partner within 0.05 s over a direct engine-to-engine link (pair-trip interlock: FICTIONAL, a FORTRESS interface requirement; '
+             'the engine sends the partner trip with its own gating command, so the lag is valve actuation, not detection; needs dynamic verification with flexible modes)'),
         dict(function='maintenance', requirement='an isolated, safed engine is serviced by the hub robots while the other pair may run at reduced cruise; '
              'no access inside a cage within 50 m of a running engine (PROTOTYPE stand-off)'),
         dict(function='vibration (requirement, not analysed)', requirement='four independent thrust sources: a flexible-body FE model of cradle, thrust '
@@ -587,8 +590,8 @@ def fortress_interfaces(g, sh, L_eng, fic_sh, L_fic):
     out = {}
     for label, ship, L in (('calculated', sh, L_eng), ('fictional', fic_sh, L_fic)):
         m = ship['departure_t']*1e3; F10 = 10*G0*m/4; Fe = ship['thrust_N']/4
-        # pair trip at 10 g: the tripped engine and its partner both decay over 1.4 s (R8); the partner starts 0.2 s later
-        dF = F10*0.2/1.4; M_pk = dF*24.0; M_no = F10*24.0
+        # pair trip at 10 g: the tripped engine and its partner both decay over 1.4 s (R8); the partner starts PARTNER_LAG_S later
+        dF = F10*PARTNER_LAG_S/1.4; M_pk = dF*24.0; M_no = F10*24.0
         I = m*390.0**2/12
         pe = L['per_engine_t']
         xs = dict(fusion_region_field_system=f+0.5*sum(lo['plasma']), shield_core=f+0.5*sum(lo['shield']), shield_ring=f+0.5*sum(lo['shield']),
@@ -598,7 +601,7 @@ def fortress_interfaces(g, sh, L_eng, fic_sh, L_fic):
         mt = sum(pe.values()); xcg = sum(v*xs[k] for k, v in pe.items())/mt
         out[label] = dict(departure_t=ship['departure_t'], thrust_10g_per_engine_MN=F10/1e6, pickup_load_10g_MN=F10*1.02/1e6,
                           thrust_cruise_per_engine_MN=Fe/1e6, engine_installed_t=mt, engine_cg_x_prod=xcg, hub_t=L['hub_t'], cradle_t=L['cradle_t'],
-                          pair_trip=dict(rule='trip above 1.5 g trips the diagonal partner within 0.2 s; both decay over 1.4 s (R8)',
+                          pair_trip=dict(rule='trip above 1.5 g trips the diagonal partner within %.2f s over a direct hardwired engine-to-engine link (not through the hub); both decay over 1.4 s (R8). FORTRESS interface requirement FX-S8 (2026-12-05)' % PARTNER_LAG_S, lag_s=PARTNER_LAG_S,
                                          peak_thrust_difference_MN=dF/1e6, peak_moment_GNm=M_pk/1e9, moment_without_interlock_GNm=M_no/1e9,
                                          rotation_deg=math.degrees(0.5*M_pk/I*1.4**2*0.5),
                                          lateral_load_note='no designed side load: nozzles are not vectored during a trip; the moment is reacted '

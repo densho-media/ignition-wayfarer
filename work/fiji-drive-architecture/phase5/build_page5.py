@@ -73,7 +73,7 @@ def phase5():
         ['Isolation', 'valve block and switchgear per engine; two manifold halves by diagonal pair, cross-tie normally closed'],
         ['Emergency shutdown', 'local: fuel gating (0.10 s burn-down), 1.4 s ramp, field dumped in the engine\'s own resistor ring'],
         ['Reduced thrust', 'diagonal pair at 50 %, balanced; 1 % pair differential gives 7.7 MN·m of trim'],
-        ['Pair-trip interlock', f"above 1.5 g the diagonal partner trips within 0.2 s: 1.6 GN·m instead of 10.9 (FICTIONAL, needs dynamic verification)"],
+        ['Pair-trip interlock', 'above 1.5 g the tripping engine trips its diagonal partner within 0.05 s over a direct link (FORTRESS interface requirement): 0.39 GN·m instead of 10.9 (FICTIONAL, needs dynamic verification)'],
         ['Stray field', 'polarity set at each charge: quadrupole for four (2.2 µT at the rings), anti-parallel for a planned pair (37 µT); after an unplanned trip 251 µT until recharged'],
         ['Maintenance', 'in flight: rim fins, injector nozzles, armour shoes, valve cartridges by crawler and boom; seed rings, loops and engines at the shipyard']]))
     o.append('<h2>Radiation: where every terawatt goes</h2>')

@@ -122,15 +122,18 @@ carried on every mission; nothing was removed.
 888 t vs 705 t reconciled: Phase IV used FORTRESS-F 831 t with a rails-as-battens credit (684 t at WSI-1.1); the FORTRESS thread's
 topology already uses the rails (705 t). Phase V uses that topology only, scaled by mass, with no second credit: 932 t on the calculated
 ship, 724 t on the fictional design ship. Shared interfaces: four pickups per engine on the trunnions, the kept Vertex cradle and thrust
-struts, and the WSI thrust ring at x -172.7 that the braced core lands on; no extra structure. 10 g and the Burn Stack stay; Track R
-qualifications (FE model, joint stiffness) remain open.
+struts, and the WSI thrust ring at x -172.7 that the braced core lands on; no extra structure. 10 g and the Burn Stack stay. The FORTRESS thread's later qualification (FX-S8) gives 923 t
+on WSI-1.1 with the farm deck cone, joints and the 0.05 s trip; FORTRESS owns that number and the next FDA ledger pass takes it. Track R
+qualifications (FE model, joint stiffness, slosh notch) remain open.
 
 ## Engine operations
 
 Individual ignition from the hub store, coordinated by the master clock (thrust matched within 0.5 %, ripple phases spread 90 deg);
 isolation by diagonal-pair halves; reduced thrust as a diagonal pair at 50 %; 1 % pair differential gives 7.7 MN m of trim torque;
-emergency shutdown local to each engine. Pair-trip interlock above 1.5 g: peak moment 1.6 GN m (fictional) / 1.8 GN m (calculated)
-instead of 10.9 / 12.7. It is FICTIONAL and needs dynamic verification with flexible modes. Stray field: the production quadrupole leaves
+emergency shutdown local to each engine. Pair-trip interlock above 1.5 g: the tripping engine sends the partner trip with its own gating
+command over a direct hardwired link (not through the hub), so the lag is valve actuation only. FORTRESS FX-S8 asked for 0.05 s (at
+0.2 s the braced core would thicken by 124 t); the drive adopts it as an interface requirement: peak moment 0.39 GN m (fictional) /
+0.45 GN m (calculated) instead of 10.9 / 12.7, ship turn 0.05 deg. It is FICTIONAL and needs dynamic verification with flexible modes. Stray field: the production quadrupole leaves
 2.2 uT at the rings with four engines but 251 uT for a diagonal pair; polarity is set at each charge, so a planned pair charges
 anti-parallel (37 uT). Adjacent engines pull or push with about 21 MN (static cradle load). Vibration stays a requirement. The district is
 not claimed fully fault tolerant: a symmetric runaway needs a common cause through the hub, and a single-engine runaway is survivable.
