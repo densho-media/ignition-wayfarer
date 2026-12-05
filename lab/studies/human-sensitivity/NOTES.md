@@ -63,7 +63,12 @@ Project FORTRESS packages FX-M2 (sensitivity) and FX-M4 (numerical audit), TODO 
 - **Onset and jerk.** Sitting up, a faster onset lowers the tolerance, as it must: natural 4.2 G at 0.1 G/s, 3.9 G at 1 G/s, 3.7 G at
   6 G/s; full stack 10.5 G down to 5.7 G at 6 G/s (the Burn Heart has more pressure but the same reflex speed). The natural
   gradual-minus-rapid difference is 0.3 G; the centrifuge pattern is about 1 G (RECALLED, not re-read). **Finding: the model's
-  baroreflex is too quick to punish rapid onset; open until the source is read.** Lying down, a slow onset means minutes on the ramp,
+  baroreflex is too quick to punish rapid onset; open until the source is read.** **Refit 2026-12-05:** baroreflex lag 8 to 15 s, its pressure 25 to 50 mmHg.
+  Sitting up, natural, operate endpoint: 4.9 G at 0.1 G/s, 3.9 G at 1 G/s, 3.7 G at 6 G/s, a gap of 1.07 G. Evidence (search excerpts only,
+  the originals not read: PubMed and DTIC refuse automated download from this session): relaxed rapid-onset tolerance about 3.6 to 3.7 Gz
+  (PubMed 30126512); relaxed gradual-onset tolerance 5.4 Gz before and 4.5 Gz after a high-G exposure at 0.067 G/s (DTIC ADA275204).
+  Lying down nothing that matters moves (the column is a fifth as tall); sitting up, the natural crew stays conscious for a minute to 5.6 G
+  instead of 5.0 G. Lying down, a slow onset means minutes on the ramp,
   and the slow channels tire on the way up (natural 10.0 G at 0.1 G/s against 10.7 G at 1 G/s): time under load, not an onset
   effect. Jerk has no term in the model; a smoothstep ramp and a linear one of the same length differ by 0.05 %.
 - **Changing orientation in a run.** Fatigue carries across a change of posture without a jump (largest step 1e-5). Folding back

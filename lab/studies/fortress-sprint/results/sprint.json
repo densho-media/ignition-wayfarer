@@ -1,0 +1,150 @@
+{
+ "study": "fortress-sprint",
+ "version": 1,
+ "assume": {
+  "blade_T_limit_K": 2600.0,
+  "mass_cap_factor": 1.25,
+  "sprint_g": 3.0
+ },
+ "ship": {
+  "departure_t": 16355.927779217669,
+  "dry_t": 5814.59107234105,
+  "end_t": 6021.540920842221,
+  "propellant_t": 10541.336706876618,
+  "tankage_t": 1458.0935437013604,
+  "tank_per_prop": 0.1383215036429086,
+  "drive_t": 250.0,
+  "thermal_t": 716.1969905792661,
+  "thrust_N": 21770763.000706356,
+  "ve": 19201172.08,
+  "jet_W": 209012083344729.94,
+  "eta": 0.8,
+  "f_abs": 4e-05,
+  "T_K": 1800.0,
+  "alpha_W_kg": 216324502.542096,
+  "alpha_drive_W_kg": 836048333.3789197,
+  "alpha_thermal_W_kg": 291836025.694103,
+  "rest_t": 3390.300538060423,
+  "burns": 4,
+  "dv_m_s": 4796679.328
+ },
+ "baseline": {
+  "drive_g_departure": 0.13573060666682735,
+  "drive_g_end": 0.3686763951712083,
+  "thrust_needed_N": 481190577.4681949,
+  "power_factor_departure": 22.102605106333783,
+  "power_factor_end": 8.137217460333583,
+  "jet_needed_W": 4619711540620690.0,
+  "power_system_share_now": 0.059073199858888155,
+  "power_system_share_at_3g_same_alpha": 1.3056716088485372,
+  "days_per_burn_now": null,
+  "days_per_burn_3g": 1.8870569750068185
+ },
+ "alternatives": [
+  {
+   "id": "light",
+   "what": "a vessel light enough for the canon drive",
+   "mass_t": 740.0000000240094,
+   "verdict": "a 740 t vessel is not Wayfarer: 13 % of its dry ship"
+  },
+  {
+   "id": "surge_day",
+   "what": "the surge trade held for a day (more reaction mass, same power)",
+   "ve_m_s": 868728.9117108489,
+   "reaction_mass_t": 47857.12243808685,
+   "verdict": "needs three times the ship in reaction mass per day"
+  },
+  {
+   "id": "ve_scan",
+   "what": "any exhaust velocity at the canon specific power",
+   "closes": false,
+   "verdict": "no exhaust velocity closes the mission at 3 G with the canon power system"
+  },
+  {
+   "id": "late_sprint",
+   "what": "3 G only near the end of the mission",
+   "power_factor": 8.137217460333583,
+   "verdict": "still eight times the drive"
+  },
+  {
+   "id": "energy",
+   "what": "jet energy of a burn is independent of the acceleration",
+   "jet_energy_J": 6.664941740005606e+20,
+   "verdict": "propellant and fuel are unchanged: sustained G is purely a power and heat problem"
+  }
+ ],
+ "optimum_ve": {
+  "ve_opt_m_s": 19186717.312,
+  "ve_canon_m_s": 19201172.08,
+  "ratio": 1.0007533736889405,
+  "alpha_min_for_closure_W_kg": 767197348.9273
+ },
+ "required": {
+  "1.5": {
+   "g": 1.5,
+   "cap_factor": 1.25,
+   "structure_added_t": 121.23278157312467,
+   "alpha_W_kg": 1295600032.4383821,
+   "factor_over_canon": 5.989150638107964,
+   "departure_t": 20444.909724022087,
+   "power_system_t": 2228.557919571718,
+   "jet_W": 2887319712887931.0
+  },
+  "3": {
+   "g": 3.0,
+   "cap_factor": 1.25,
+   "structure_added_t": 253.04293776620148,
+   "alpha_W_kg": 2754093518.8459525,
+   "factor_over_canon": 12.73130637760286,
+   "departure_t": 20444.909724022087,
+   "power_system_t": 2096.747763378641,
+   "jet_W": 5774639425775862.0
+  }
+ },
+ "deltas": [
+  {
+   "blade_T_K": 2600.0,
+   "temperature_gain": 4.353147386069196,
+   "absorbed_fraction_cut": 1.0,
+   "absorbed_fraction": 4e-05,
+   "thermal_gain": 4.353147386069196,
+   "drive_gain_needed": null
+  },
+  {
+   "blade_T_K": 2600.0,
+   "temperature_gain": 4.353147386069196,
+   "absorbed_fraction_cut": 2.0,
+   "absorbed_fraction": 2e-05,
+   "thermal_gain": 8.706294772138392,
+   "drive_gain_needed": null
+  },
+  {
+   "blade_T_K": 2600.0,
+   "temperature_gain": 4.353147386069196,
+   "absorbed_fraction_cut": 4.0,
+   "absorbed_fraction": 1e-05,
+   "thermal_gain": 17.412589544276784,
+   "drive_gain_needed": 7.1920841242346905
+  },
+  {
+   "blade_T_K": 2600.0,
+   "temperature_gain": 4.353147386069196,
+   "absorbed_fraction_cut": 8.0,
+   "absorbed_fraction": 5e-06,
+   "thermal_gain": 34.82517908855357,
+   "drive_gain_needed": 4.518676687454235
+  }
+ ],
+ "consequences": {
+  "jet_PW": 5.774639425775862,
+  "fusion_PW": 7.218299282219827,
+  "absorbed_heat_at_canon_fraction_GW": 288.7319712887931,
+  "structure_added_t": 253.04293776620148,
+  "crew": "Burn Stack lying down (natural crew limit for a week lying: 1.86 G; stack 5.2 G)",
+  "propellant": "unchanged per tonne of ship (burn energy does not depend on the acceleration)",
+  "days_saved_per_burn": 39.82181815672167,
+  "neutron_and_photon_load": "scales with the fusion power: the shadow shield and the L2 section see the same factor as the jet power",
+  "mission_time_saved_days": null
+ },
+ "inputs_hash": "4d421e429e58d991"
+}

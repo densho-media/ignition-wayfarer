@@ -66,7 +66,7 @@ sublimation limit). A vessel of 740 t reaches 3 G on the canon drive without any
 
 ## Decisions (FORTRESS authority)
 
-- **Acceleration doctrine of the ship, replacing the single 1.5 G number:** cruise up to 1.5 G for days (canon thrust);
+- **Superseded 2026-12-05 by the envelope per ship in `lab/studies/fortress-sprint` (section 7): on WSI-1.1 the canon drive gives 0.14 to 0.37 G, so the regimes below belong to the Fortress-F research variant.** Earlier wording: **acceleration doctrine of the ship, replacing the single 1.5 G number:** cruise up to 1.5 G for days (canon thrust);
   surge 3 G for up to an hour and 5 G for up to ten minutes; emergency 10 G for 60 s, once per cooling cycle; structure
   proofed at 10 G axial. The mandate's "3 G for several days" is revised to "3 G for up to an hour" for the Wayfarer; the
   multi-day case is recorded as the open delta FD-S2 with its price.

@@ -22,7 +22,7 @@ configuration: natural, single Burnmods, partial stacks, the full stack, and a m
 
 **Science Baseline.**
 - Fast part, physics and measured physiology: the blood column between heart and eye is rho g h, 23.4 mmHg per G upright and
-  4.7 mmHg per G lying down; the baroreflex adds about 25 mmHg within 8 s; vision goes when systolic pressure at the eye falls to
+  4.7 mmHg per G lying down; the baroreflex adds up to about 50 mmHg with a 15 s lag (refitted 2026-12-05, FX-M4: gradual onset 4.9 Gz, rapid onset 3.9 Gz, a gap of about 1 G); vision goes when systolic pressure at the eye falls to
   about intraocular pressure; the brain holds about 5.5 s of oxygen. Checks: relaxed vision loss near 4.2 Gz at rapid onset, no
   loss of consciousness earlier than 5 s at any load (Whinnery and Forster 2013), 9 Gz for 15 s with anti-G suit and straining.
 - Lung under chest load: saturation 86 % at +6 Gx breathing air after 2 min (Pollock et al. 2021).

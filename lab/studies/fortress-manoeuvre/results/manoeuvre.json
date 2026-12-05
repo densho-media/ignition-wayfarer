@@ -151,7 +151,7 @@
    "min_capability": 0.436,
    "stays_conscious": true,
    "lost_at_s": null,
-   "min_eye_pressure": 86.605,
+   "min_eye_pressure": 82.33,
    "min_saturation": 73.243,
    "peak_hr": 190.0
   },
@@ -171,7 +171,7 @@
    "min_capability": 0.0,
    "stays_conscious": false,
    "lost_at_s": 32.0,
-   "min_eye_pressure": -119.54,
+   "min_eye_pressure": -99.953,
    "min_saturation": 90.35,
    "peak_hr": 190.0
   },
@@ -186,5 +186,5 @@
    "peak_hr": 210.0
   }
  },
- "inputs_hash": "54f26edb55d620ce"
+ "inputs_hash": "c6733474869acffa"
 }

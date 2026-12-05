@@ -44,6 +44,7 @@ PACK = {
     'sim-dust': ('capture/sim-dust.png', None, CARD, 'Chrome: engineering/dust/#autostart, stage'),
     'sim-human-g': ('capture/sim-human-g.png', None, CARD, 'Chrome: engineering/human-g/#stack, the envelope chart'),
     'sim-burn': ('capture/sim-burn.png', None, CARD, 'Chrome: engineering/burn/, the chest at 6 G, side view'),
+    'sim-flight': ('capture/sim-flight.png', None, CARD, 'Chrome: engineering/flight/, Fortress-F with the Burn Stack at 95 s, the couch view'),
     'sim-fusion': ('capture/sim-fusion.png', None, CARD, 'Chrome: engineering/fusion/#budget, stage'),
     'sim-ignition': ('capture/sim-ignition.png', None, CARD, 'Chrome: engineering/ignition/#autostart, overload, stage'),
     'sim-build': ('../../web/engineering/build_preview.jpg', (0, 40, 443, 290), CARD, 'existing build_preview.jpg, left panel (Build sequence page)'),
@@ -109,6 +110,9 @@ def capture(site, chrome_bin, only=()):
         shot('sim-human-g', 'engineering/human-g/#stack', 1600, 900, '!!(window.__humang && window.__humang.ready)', '', '#stage', 2)
         shot('sim-burn', 'engineering/burn/', 1600, 900, '!!(window.__burn && window.__burn.ready)',
              "window.__burn.toAnatomy(); window.__burn.ui.anat.load = 6; window.__burn.ui.anat.goal = undefined; document.querySelectorAll('.b-tag').forEach(e => e.style.display = 'none')", '#b-stage', 40)
+        shot('sim-flight', 'engineering/flight/', 1600, 900, '!!(window.__flight && window.__flight.ready)',
+             "window.__flight.ui.vision = false; document.querySelector('#f-body').value = 'stack'; document.querySelector('#f-go').click(); window.__flight.decide('emergency'); "
+             "while (window.__flight.ui.run.sh.t < 95) window.__flight.advance(0.1); document.querySelectorAll('.b-tag').forEach(e => e.style.display = 'none')", '#b-stage', 6)
         shot('sim-fusion', 'engineering/fusion/#budget', 1600, 900, '!!(window.__fusion && window.__fusion.ready)', '', '#stage', 4)
         shot('sim-ignition', 'engineering/ignition/#autostart', 1600, 900, '!!(window.__ign && window.__ign.ready)',
              'window.__ign.mode("overload"); window.__ign.seek(window.__ign.run.V + 3)', '#stage', 8)

@@ -1,0 +1,947 @@
+{
+ "study": "fortress-wsi",
+ "onset_dlf": [
+  {
+   "ramp_s": 5,
+   "dlf_f1_0.105": 1.606,
+   "dlf_f1_0.13": 1.49,
+   "dlf_f1_0.32": 1.199
+  },
+  {
+   "ramp_s": 10,
+   "dlf_f1_0.105": 1.303,
+   "dlf_f1_0.13": 1.245,
+   "dlf_f1_0.32": 1.099
+  },
+  {
+   "ramp_s": 20,
+   "dlf_f1_0.105": 1.152,
+   "dlf_f1_0.13": 1.122,
+   "dlf_f1_0.32": 1.05
+  },
+  {
+   "ramp_s": 30,
+   "dlf_f1_0.105": 1.101,
+   "dlf_f1_0.13": 1.082,
+   "dlf_f1_0.32": 1.033
+  },
+  {
+   "ramp_s": 60,
+   "dlf_f1_0.105": 1.051,
+   "dlf_f1_0.13": 1.041,
+   "dlf_f1_0.32": 1.017
+  },
+  {
+   "ramp_s": 120,
+   "dlf_f1_0.105": 1.025,
+   "dlf_f1_0.13": 1.02,
+   "dlf_f1_0.32": 1.008
+  }
+ ],
+ "version": 1,
+ "config": "WSI-1.1",
+ "track": "F research variant (PROTOTYPE); WSI-1.1 unchanged",
+ "factors": {
+  "ultimate": 1.4,
+  "proof": 1.1,
+  "buckling_lambda": 1.95,
+  "class": "ESTIMATE"
+ },
+ "assume": {
+  "brace_share": 0.15,
+  "stiffened_knock": 0.85,
+  "effective_length_K": 2.0,
+  "mount_c_per_g": 0.002,
+  "blade_areal_kg_m2": 10.0,
+  "farm_x0": 109.25,
+  "ring_kg": 330000.0,
+  "ring_spokes": 6,
+  "stay_angle_deg": 45.0
+ },
+ "materials": {
+  "cfrp_qi": {
+   "name": "CFRP quasi-isotropic, stiffened shell (Track R)",
+   "rho": 1580,
+   "E": 60000000000.0,
+   "sc": 600000000.0,
+   "st": 800000000.0,
+   "track": "R"
+  },
+  "cfrp_ud": {
+   "name": "CFRP unidirectional (IM7 class) struts, braced (Track R)",
+   "rho": 1580,
+   "E": 165000000000.0,
+   "sc": 1600000000.0,
+   "st": 2700000000.0,
+   "track": "R"
+  },
+  "cfrp_hm": {
+   "name": "CFRP high modulus (WSI rails, CFRPHM)",
+   "rho": 1650,
+   "E": 260000000000.0,
+   "sc": 450000000.0,
+   "st": 1200000000.0,
+   "track": "R"
+  }
+ },
+ "reference": {
+  "thrust_N": 21770763.000706356,
+  "departure_kg": 16355927.77921767,
+  "end_kg": 6021540.920842221,
+  "a_ref": 1.3310625538692422,
+  "g_ref": 0.13573060666682735,
+  "g_end": 0.3686763951712083,
+  "lambda_min": 2.955891462089494,
+  "f1_Hz": {
+   "1.0": 0.10500310901429522,
+   "0.75": 0.12180224352967015,
+   "0.5": 0.13697371818676451,
+   "0.25": 0.14562640485023629,
+   "0.0": 0.1567052601309745
+  },
+  "structure_t": 1811.5155498334077,
+  "dry_t": 5814.59107234105,
+  "propellant_t": 10541.336706876618,
+  "length_m": 355.9875587850851
+ },
+ "wsi_limits": {
+  "member_margin_over_need_min": 1.3841529774445736,
+  "thrust_allowed_N": 30134066.428667862,
+  "governed_by": "member",
+  "g_full": 0.18787192334824737,
+  "g_end": 0.5103045300897603,
+  "drive_g_full": 0.13573060666682735,
+  "drive_g_end": 0.3686763951712083
+ },
+ "profile": [
+  {
+   "x": -135.0,
+   "N_ref_MN": -16.628,
+   "mass_forward_t": 12492.3
+  },
+  {
+   "x": -131.0,
+   "N_ref_MN": -19.816,
+   "mass_forward_t": 14887.1
+  },
+  {
+   "x": -127.0,
+   "N_ref_MN": -21.24,
+   "mass_forward_t": 15957.6
+  },
+  {
+   "x": -123.0,
+   "N_ref_MN": -21.224,
+   "mass_forward_t": 15944.8
+  },
+  {
+   "x": -119.0,
+   "N_ref_MN": -21.199,
+   "mass_forward_t": 15926.6
+  },
+  {
+   "x": -115.0,
+   "N_ref_MN": -21.173,
+   "mass_forward_t": 15906.9
+  },
+  {
+   "x": -111.0,
+   "N_ref_MN": -21.132,
+   "mass_forward_t": 15876.2
+  },
+  {
+   "x": -107.0,
+   "N_ref_MN": -21.093,
+   "mass_forward_t": 15846.5
+  },
+  {
+   "x": -103.0,
+   "N_ref_MN": -20.988,
+   "mass_forward_t": 15767.9
+  },
+  {
+   "x": -99.0,
+   "N_ref_MN": -20.944,
+   "mass_forward_t": 15734.8
+  },
+  {
+   "x": -95.0,
+   "N_ref_MN": -20.889,
+   "mass_forward_t": 15693.8
+  },
+  {
+   "x": -91.0,
+   "N_ref_MN": -20.481,
+   "mass_forward_t": 15387.3
+  },
+  {
+   "x": -87.0,
+   "N_ref_MN": -20.463,
+   "mass_forward_t": 15373.4
+  },
+  {
+   "x": -83.0,
+   "N_ref_MN": -20.416,
+   "mass_forward_t": 15337.8
+  },
+  {
+   "x": -79.0,
+   "N_ref_MN": -20.359,
+   "mass_forward_t": 15295.1
+  },
+  {
+   "x": -75.0,
+   "N_ref_MN": -20.308,
+   "mass_forward_t": 15256.8
+  },
+  {
+   "x": -71.0,
+   "N_ref_MN": -20.231,
+   "mass_forward_t": 15199.3
+  },
+  {
+   "x": -67.0,
+   "N_ref_MN": -20.171,
+   "mass_forward_t": 15154.1
+  },
+  {
+   "x": -63.0,
+   "N_ref_MN": -20.108,
+   "mass_forward_t": 15106.5
+  },
+  {
+   "x": -59.0,
+   "N_ref_MN": -20.049,
+   "mass_forward_t": 15062.4
+  },
+  {
+   "x": -55.0,
+   "N_ref_MN": -19.984,
+   "mass_forward_t": 15013.9
+  },
+  {
+   "x": -51.0,
+   "N_ref_MN": -19.924,
+   "mass_forward_t": 14968.1
+  },
+  {
+   "x": -47.0,
+   "N_ref_MN": -19.853,
+   "mass_forward_t": 14915.0
+  },
+  {
+   "x": -43.0,
+   "N_ref_MN": -19.792,
+   "mass_forward_t": 14869.0
+  },
+  {
+   "x": -39.0,
+   "N_ref_MN": -19.741,
+   "mass_forward_t": 14830.7
+  },
+  {
+   "x": -35.0,
+   "N_ref_MN": -19.664,
+   "mass_forward_t": 14772.9
+  },
+  {
+   "x": -31.0,
+   "N_ref_MN": -19.609,
+   "mass_forward_t": 14731.6
+  },
+  {
+   "x": -27.0,
+   "N_ref_MN": -19.558,
+   "mass_forward_t": 14693.6
+  },
+  {
+   "x": -23.0,
+   "N_ref_MN": -19.516,
+   "mass_forward_t": 14661.8
+  },
+  {
+   "x": -19.0,
+   "N_ref_MN": -19.464,
+   "mass_forward_t": 14622.7
+  },
+  {
+   "x": -15.0,
+   "N_ref_MN": -19.41,
+   "mass_forward_t": 14582.3
+  },
+  {
+   "x": -11.0,
+   "N_ref_MN": -19.357,
+   "mass_forward_t": 14542.6
+  },
+  {
+   "x": -7.0,
+   "N_ref_MN": -19.26,
+   "mass_forward_t": 14469.7
+  },
+  {
+   "x": -3.0,
+   "N_ref_MN": -19.197,
+   "mass_forward_t": 14422.6
+  },
+  {
+   "x": 1.0,
+   "N_ref_MN": -19.133,
+   "mass_forward_t": 14374.3
+  },
+  {
+   "x": 5.0,
+   "N_ref_MN": -19.076,
+   "mass_forward_t": 14331.4
+  },
+  {
+   "x": 9.0,
+   "N_ref_MN": -19.029,
+   "mass_forward_t": 14295.8
+  },
+  {
+   "x": 13.0,
+   "N_ref_MN": -18.975,
+   "mass_forward_t": 14255.3
+  },
+  {
+   "x": 17.0,
+   "N_ref_MN": -18.913,
+   "mass_forward_t": 14209.0
+  },
+  {
+   "x": 21.0,
+   "N_ref_MN": -18.861,
+   "mass_forward_t": 14169.8
+  },
+  {
+   "x": 25.0,
+   "N_ref_MN": -18.813,
+   "mass_forward_t": 14134.2
+  },
+  {
+   "x": 29.0,
+   "N_ref_MN": -18.748,
+   "mass_forward_t": 14085.1
+  },
+  {
+   "x": 33.0,
+   "N_ref_MN": -18.678,
+   "mass_forward_t": 14032.5
+  },
+  {
+   "x": 37.0,
+   "N_ref_MN": -18.615,
+   "mass_forward_t": 13984.7
+  },
+  {
+   "x": 41.0,
+   "N_ref_MN": -18.54,
+   "mass_forward_t": 13928.7
+  },
+  {
+   "x": 45.0,
+   "N_ref_MN": -18.432,
+   "mass_forward_t": 13847.3
+  },
+  {
+   "x": 49.0,
+   "N_ref_MN": -18.39,
+   "mass_forward_t": 13816.0
+  },
+  {
+   "x": 53.0,
+   "N_ref_MN": -18.362,
+   "mass_forward_t": 13795.3
+  },
+  {
+   "x": 57.0,
+   "N_ref_MN": -18.332,
+   "mass_forward_t": 13772.7
+  },
+  {
+   "x": 61.0,
+   "N_ref_MN": -18.307,
+   "mass_forward_t": 13753.9
+  },
+  {
+   "x": 65.0,
+   "N_ref_MN": -18.274,
+   "mass_forward_t": 13729.1
+  },
+  {
+   "x": 69.0,
+   "N_ref_MN": -18.255,
+   "mass_forward_t": 13714.4
+  },
+  {
+   "x": 73.0,
+   "N_ref_MN": -18.253,
+   "mass_forward_t": 13712.7
+  },
+  {
+   "x": 77.0,
+   "N_ref_MN": -18.231,
+   "mass_forward_t": 13696.7
+  },
+  {
+   "x": 81.0,
+   "N_ref_MN": -18.208,
+   "mass_forward_t": 13679.3
+  },
+  {
+   "x": 85.0,
+   "N_ref_MN": -18.188,
+   "mass_forward_t": 13663.9
+  },
+  {
+   "x": 89.0,
+   "N_ref_MN": -17.729,
+   "mass_forward_t": 13319.8
+  },
+  {
+   "x": 93.0,
+   "N_ref_MN": -5.534,
+   "mass_forward_t": 4157.4
+  },
+  {
+   "x": 97.0,
+   "N_ref_MN": -17.923,
+   "mass_forward_t": 13465.3
+  },
+  {
+   "x": 101.0,
+   "N_ref_MN": -17.379,
+   "mass_forward_t": 13056.4
+  },
+  {
+   "x": 105.0,
+   "N_ref_MN": -17.101,
+   "mass_forward_t": 12847.6
+  },
+  {
+   "x": 109.0,
+   "N_ref_MN": -19.378,
+   "mass_forward_t": 14558.6
+  },
+  {
+   "x": 113.0,
+   "N_ref_MN": -2.177,
+   "mass_forward_t": 1635.7
+  },
+  {
+   "x": 117.0,
+   "N_ref_MN": -2.161,
+   "mass_forward_t": 1623.3
+  },
+  {
+   "x": 121.0,
+   "N_ref_MN": -2.105,
+   "mass_forward_t": 1581.6
+  },
+  {
+   "x": 125.0,
+   "N_ref_MN": -2.105,
+   "mass_forward_t": 1581.3
+  },
+  {
+   "x": 129.0,
+   "N_ref_MN": -2.09,
+   "mass_forward_t": 1570.5
+  },
+  {
+   "x": 133.0,
+   "N_ref_MN": -2.091,
+   "mass_forward_t": 1570.7
+  },
+  {
+   "x": 137.0,
+   "N_ref_MN": -2.076,
+   "mass_forward_t": 1559.8
+  },
+  {
+   "x": 141.0,
+   "N_ref_MN": -2.076,
+   "mass_forward_t": 1559.5
+  },
+  {
+   "x": 145.0,
+   "N_ref_MN": -0.698,
+   "mass_forward_t": 524.3
+  },
+  {
+   "x": 149.0,
+   "N_ref_MN": -0.698,
+   "mass_forward_t": 524.4
+  },
+  {
+   "x": 153.0,
+   "N_ref_MN": -0.687,
+   "mass_forward_t": 515.9
+  },
+  {
+   "x": 157.0,
+   "N_ref_MN": -0.687,
+   "mass_forward_t": 516.0
+  },
+  {
+   "x": 161.0,
+   "N_ref_MN": -0.676,
+   "mass_forward_t": 508.1
+  },
+  {
+   "x": 165.0,
+   "N_ref_MN": -0.676,
+   "mass_forward_t": 508.1
+  },
+  {
+   "x": 169.0,
+   "N_ref_MN": -0.665,
+   "mass_forward_t": 499.8
+  },
+  {
+   "x": 173.0,
+   "N_ref_MN": -0.667,
+   "mass_forward_t": 501.0
+  },
+  {
+   "x": 177.0,
+   "N_ref_MN": -0.266,
+   "mass_forward_t": 199.6
+  },
+  {
+   "x": 181.0,
+   "N_ref_MN": -0.266,
+   "mass_forward_t": 199.9
+  },
+  {
+   "x": 185.0,
+   "N_ref_MN": -0.234,
+   "mass_forward_t": 175.8
+  },
+  {
+   "x": 189.0,
+   "N_ref_MN": -0.233,
+   "mass_forward_t": 175.1
+  },
+  {
+   "x": 193.0,
+   "N_ref_MN": -0.226,
+   "mass_forward_t": 169.6
+  },
+  {
+   "x": 197.0,
+   "N_ref_MN": -0.225,
+   "mass_forward_t": 168.7
+  },
+  {
+   "x": 201.0,
+   "N_ref_MN": -0.217,
+   "mass_forward_t": 162.9
+  }
+ ],
+ "farm_share_forward_of_deck": 0.7982661874286435,
+ "regimes": [
+  {
+   "id": "cruise",
+   "g": 1.5,
+   "lateral_g": 0.05,
+   "ramp_s": 60.0,
+   "what": "cruise to 1.5 G (days)",
+   "dlf_wsi": 1.0505238827643437,
+   "f1_needed_for_dlf_1.05_Hz": 0.1061032953945968,
+   "A_scaled_wsi": {
+    "members_t": 1726.6110789903091,
+    "thicken_t": 2097.0613964854024,
+    "reshape_t": 1857.7495470134354
+   },
+   "cores": {
+    "B_keel_cfrp_qi": {
+     "material": "cfrp_qi",
+     "braced": false,
+     "farm_aft": false,
+     "length_m": 248.0,
+     "root_force_limit_MN": 234.7351784714741,
+     "mass_t": 227.56274629838464,
+     "stable_radius_m": 20.532675070018804,
+     "EA_N": 38662264689.41926,
+     "f1_Hz": 0.04959123391550405,
+     "EA_ratio": 0.22305168709484272,
+     "dlf": 1.106977873927659,
+     "ramp_for_dlf_1.05_s": 128.37344871319092,
+     "mass_t_with_dlf": 251.90692508252508
+    },
+    "C_braced_cfrp_ud": {
+     "material": "cfrp_ud",
+     "braced": true,
+     "farm_aft": false,
+     "length_m": 248.0,
+     "root_force_limit_MN": 234.7351784714741,
+     "mass_t": 98.13643434117839,
+     "stable_radius_m": null,
+     "EA_N": 39870460460.96361,
+     "f1_Hz": 0.05036013610785503,
+     "EA_ratio": 0.23002205231655654,
+     "dlf": 1.105344528028437,
+     "ramp_for_dlf_1.05_s": 126.41343363412459,
+     "mass_t_with_dlf": 108.47457069924353
+    },
+    "D_farm_aft_braced": {
+     "material": "cfrp_ud",
+     "braced": true,
+     "farm_aft": true,
+     "length_m": 248.0,
+     "root_force_limit_MN": 79.67237904673667,
+     "mass_t": 26.910134863307206,
+     "stable_radius_m": null,
+     "EA_N": 13532587911.614832,
+     "f1_Hz": null,
+     "EA_ratio": null,
+     "dlf": 1.0505238827643437,
+     "ramp_for_dlf_1.05_s": 60.62865931721235,
+     "mass_t_with_dlf": 28.26973936231362
+    }
+   },
+   "tanks": {
+    "column_m": 95.0875587850851,
+    "propellant_t": 10541.336750189439,
+    "by_compartments": {
+     "1": {
+      "compartments": 1,
+      "head_m": 95.0875587850851,
+      "wall_over_propellant_bottom": 0.007735007937344164,
+      "wall_over_propellant_mean": 0.003867503968672082,
+      "extra_wall_t": 40.768661716466525
+     },
+     "2": {
+      "compartments": 2,
+      "head_m": 47.54377939254255,
+      "wall_over_propellant_bottom": 0.003867503968672082,
+      "wall_over_propellant_mean": 0.001933751984336041,
+      "extra_wall_t": 20.384330858233263
+     },
+     "4": {
+      "compartments": 4,
+      "head_m": 23.771889696271273,
+      "wall_over_propellant_bottom": 0.001933751984336041,
+      "wall_over_propellant_mean": 0.0009668759921680206,
+      "extra_wall_t": 10.192165429116631
+     },
+     "8": {
+      "compartments": 8,
+      "head_m": 11.885944848135637,
+      "wall_over_propellant_bottom": 0.0009668759921680206,
+      "wall_over_propellant_mean": 0.0004834379960840103,
+      "extra_wall_t": 5.096082714558316
+     }
+    },
+    "skirt_load_limit_MN": 155.0628000618679,
+    "max_vessel_limit_MN": 20.2563980568755
+   },
+   "blades_axial": {
+    "blade_t": 52.542350000000006,
+    "root_shear_kN_m": 4.486542375,
+    "root_moment_kNm_m": 0.0,
+    "spar_share": 0.0
+   },
+   "blades_lateral": {
+    "blade_t": 52.542350000000006,
+    "root_shear_kN_m": 0.0,
+    "root_moment_kNm_m": 2.280659040625,
+    "spar_share": 0.0031389977408922223
+   },
+   "equipment": {
+    "equipment_t": 976.6182549454007,
+    "design_envelope_g": 0.7361342613411239,
+    "load_factor_over_envelope": 2.037671765565197,
+    "mount_share_now": 0.0020611759317551467,
+    "mount_share_at_g": 0.0042,
+    "added_mount_t": 2.088814629164511,
+    "heaviest": "TH-H6A-TRUNKS"
+   },
+   "rings": {
+    "stay_tension_limit_MN": 1.1441675380943046,
+    "stays_two_rings_t": 0.4772308156,
+    "ring_to_core_limit_MN": 4.85429175
+   },
+   "budget_C": {
+    "added_dry_t": 121.23278157312467,
+    "share_of_dry": 0.02084975195414978,
+    "departure_cost_rocket_t": 329.29687698715446,
+    "departure_cost_integrated_t": 472.8078481351862
+   },
+   "budget_A": {
+    "added_dry_t": 131.13846802312628,
+    "thicken_added_t": 370.45031749509326
+   }
+  },
+  {
+   "id": "surge",
+   "g": 3.0,
+   "lateral_g": 0.1,
+   "ramp_s": 30.0,
+   "what": "surge, 3 G for about an hour",
+   "dlf_wsi": 1.1010477655286872,
+   "f1_needed_for_dlf_1.05_Hz": 0.2122065907891936,
+   "A_scaled_wsi": {
+    "members_t": 1726.6110789903091,
+    "thicken_t": 2835.916642727062,
+    "reshape_t": 2072.192815753322
+   },
+   "cores": {
+    "B_keel_cfrp_qi": {
+     "material": "cfrp_qi",
+     "braced": false,
+     "farm_aft": false,
+     "length_m": 248.0,
+     "root_force_limit_MN": 469.4703569429482,
+     "mass_t": 455.1254925967693,
+     "stable_radius_m": 20.532675070018804,
+     "EA_N": 77324529378.83852,
+     "f1_Hz": 0.07013259557812244,
+     "EA_ratio": 0.44610337418968543,
+     "dlf": 1.1512895601823345,
+     "ramp_for_dlf_1.05_s": 90.77373610940076,
+     "mass_t_with_dlf": 523.9812281995029
+    },
+    "C_braced_cfrp_ud": {
+     "material": "cfrp_ud",
+     "braced": true,
+     "farm_aft": false,
+     "length_m": 248.0,
+     "root_force_limit_MN": 469.4703569429482,
+     "mass_t": 196.27286868235677,
+     "stable_radius_m": null,
+     "EA_N": 79740920921.92722,
+     "f1_Hz": 0.0712199874866836,
+     "EA_ratio": 0.46004410463311307,
+     "dlf": 1.1489796602596085,
+     "ramp_for_dlf_1.05_s": 89.38779615576509,
+     "mass_t_with_dlf": 225.51353397683303
+    },
+    "D_farm_aft_braced": {
+     "material": "cfrp_ud",
+     "braced": true,
+     "farm_aft": true,
+     "length_m": 248.0,
+     "root_force_limit_MN": 159.34475809347333,
+     "mass_t": 53.82026972661441,
+     "stable_radius_m": null,
+     "EA_N": 27065175823.229664,
+     "f1_Hz": null,
+     "EA_ratio": null,
+     "dlf": 1.1010477655286872,
+     "ramp_for_dlf_1.05_s": 60.62865931721235,
+     "mass_t_with_dlf": 59.25868772264005
+    }
+   },
+   "tanks": {
+    "column_m": 95.0875587850851,
+    "propellant_t": 10541.336750189439,
+    "by_compartments": {
+     "1": {
+      "compartments": 1,
+      "head_m": 95.0875587850851,
+      "wall_over_propellant_bottom": 0.015470015874688329,
+      "wall_over_propellant_mean": 0.007735007937344164,
+      "extra_wall_t": 81.53732343293305
+     },
+     "2": {
+      "compartments": 2,
+      "head_m": 47.54377939254255,
+      "wall_over_propellant_bottom": 0.007735007937344164,
+      "wall_over_propellant_mean": 0.003867503968672082,
+      "extra_wall_t": 40.768661716466525
+     },
+     "4": {
+      "compartments": 4,
+      "head_m": 23.771889696271273,
+      "wall_over_propellant_bottom": 0.003867503968672082,
+      "wall_over_propellant_mean": 0.001933751984336041,
+      "extra_wall_t": 20.384330858233263
+     },
+     "8": {
+      "compartments": 8,
+      "head_m": 11.885944848135637,
+      "wall_over_propellant_bottom": 0.001933751984336041,
+      "wall_over_propellant_mean": 0.0009668759921680206,
+      "extra_wall_t": 10.192165429116631
+     }
+    },
+    "skirt_load_limit_MN": 310.1256001237358,
+    "max_vessel_limit_MN": 40.512796113751
+   },
+   "blades_axial": {
+    "blade_t": 52.542350000000006,
+    "root_shear_kN_m": 8.97308475,
+    "root_moment_kNm_m": 0.0,
+    "spar_share": 0.0
+   },
+   "blades_lateral": {
+    "blade_t": 52.542350000000006,
+    "root_shear_kN_m": 0.0,
+    "root_moment_kNm_m": 4.56131808125,
+    "spar_share": 0.0062779954817844446
+   },
+   "equipment": {
+    "equipment_t": 976.6182549454007,
+    "design_envelope_g": 0.7361342613411239,
+    "load_factor_over_envelope": 4.075343531130394,
+    "mount_share_now": 0.0020611759317551467,
+    "mount_share_at_g": 0.0084,
+    "added_mount_t": 6.1906112999351945,
+    "heaviest": "TH-H6A-TRUNKS"
+   },
+   "rings": {
+    "stay_tension_limit_MN": 2.288335076188609,
+    "stays_two_rings_t": 0.9544616312,
+    "ring_to_core_limit_MN": 9.7085835
+   },
+   "budget_C": {
+    "added_dry_t": 253.04293776620148,
+    "share_of_dry": 0.04351861285136295,
+    "departure_cost_rocket_t": 687.3244024332204,
+    "departure_cost_integrated_t": 986.8674572881857
+   },
+   "budget_A": {
+    "added_dry_t": 345.58173676301294,
+    "thicken_added_t": 1109.305563736753
+   }
+  },
+  {
+   "id": "emergency",
+   "g": 10.0,
+   "lateral_g": 0.1,
+   "ramp_s": 20.0,
+   "what": "emergency, 10 G for about a minute (onset 0.5 G/s)",
+   "dlf_wsi": 1.151571648293031,
+   "f1_needed_for_dlf_1.05_Hz": 0.3183098861837904,
+   "A_scaled_wsi": {
+    "members_t": 1726.6110789903091,
+    "thicken_t": 7163.029930757942,
+    "reshape_t": 3156.7214689927187
+   },
+   "cores": {
+    "B_keel_cfrp_qi": {
+     "material": "cfrp_qi",
+     "braced": false,
+     "farm_aft": false,
+     "length_m": 248.0,
+     "root_force_limit_MN": 1564.9011898098272,
+     "mass_t": 1517.0849753225639,
+     "stable_radius_m": 20.532675070018804,
+     "EA_N": 257748431262.795,
+     "f1_Hz": 0.12804401538174906,
+     "EA_ratio": 1.4870112472989512,
+     "dlf": 1.1242970572403501,
+     "ramp_for_dlf_1.05_s": 49.71882289614005,
+     "mass_t_with_dlf": 1705.6541733387078
+    },
+    "C_braced_cfrp_ud": {
+     "material": "cfrp_ud",
+     "braced": true,
+     "farm_aft": false,
+     "length_m": 248.0,
+     "root_force_limit_MN": 1564.9011898098272,
+     "mass_t": 654.2428956078558,
+     "stable_radius_m": null,
+     "EA_N": 265803069739.7574,
+     "f1_Hz": 0.13002931230564088,
+     "EA_ratio": 1.5334803487770436,
+     "dlf": 1.1223992808004652,
+     "ramp_for_dlf_1.05_s": 48.959712320186114,
+     "mass_t_with_dlf": 734.3217554990712
+    },
+    "D_farm_aft_braced": {
+     "material": "cfrp_ud",
+     "braced": true,
+     "farm_aft": true,
+     "length_m": 248.0,
+     "root_force_limit_MN": 531.1491936449111,
+     "mass_t": 179.40089908871477,
+     "stable_radius_m": null,
+     "EA_N": 90217252744.09888,
+     "f1_Hz": null,
+     "EA_ratio": null,
+     "dlf": 1.151571648293031,
+     "ramp_for_dlf_1.05_s": 60.62865931721235,
+     "mass_t_with_dlf": 206.59298906884297
+    }
+   },
+   "tanks": {
+    "column_m": 95.0875587850851,
+    "propellant_t": 10541.336750189439,
+    "by_compartments": {
+     "1": {
+      "compartments": 1,
+      "head_m": 95.0875587850851,
+      "wall_over_propellant_bottom": 0.05156671958229443,
+      "wall_over_propellant_mean": 0.025783359791147216,
+      "extra_wall_t": 271.79107810977683
+     },
+     "2": {
+      "compartments": 2,
+      "head_m": 47.54377939254255,
+      "wall_over_propellant_bottom": 0.025783359791147216,
+      "wall_over_propellant_mean": 0.012891679895573608,
+      "extra_wall_t": 135.89553905488842
+     },
+     "4": {
+      "compartments": 4,
+      "head_m": 23.771889696271273,
+      "wall_over_propellant_bottom": 0.012891679895573608,
+      "wall_over_propellant_mean": 0.006445839947786804,
+      "extra_wall_t": 67.94776952744421
+     },
+     "8": {
+      "compartments": 8,
+      "head_m": 11.885944848135637,
+      "wall_over_propellant_bottom": 0.006445839947786804,
+      "wall_over_propellant_mean": 0.003222919973893402,
+      "extra_wall_t": 33.973884763722104
+     }
+    },
+    "skirt_load_limit_MN": 1033.7520004124524,
+    "max_vessel_limit_MN": 135.04265371250332
+   },
+   "blades_axial": {
+    "blade_t": 52.542350000000006,
+    "root_shear_kN_m": 29.910282499999997,
+    "root_moment_kNm_m": 0.0,
+    "spar_share": 0.0
+   },
+   "blades_lateral": {
+    "blade_t": 52.542350000000006,
+    "root_shear_kN_m": 0.0,
+    "root_moment_kNm_m": 4.56131808125,
+    "spar_share": 0.0062779954817844446
+   },
+   "equipment": {
+    "equipment_t": 976.6182549454007,
+    "design_envelope_g": 0.7361342613411239,
+    "load_factor_over_envelope": 13.584478437101312,
+    "mount_share_now": 0.0020611759317551467,
+    "mount_share_at_g": 0.027999999999999997,
+    "added_mount_t": 25.332329096865045,
+    "heaviest": "TH-H6A-TRUNKS"
+   },
+   "rings": {
+    "stay_tension_limit_MN": 7.627783587295361,
+    "stays_two_rings_t": 3.1815387706666654,
+    "ring_to_core_limit_MN": 32.361945
+   },
+   "budget_C": {
+    "added_dry_t": 830.783392894047,
+    "share_of_dry": 0.14287907482366768,
+    "departure_cost_rocket_t": 2256.603974460393,
+    "departure_cost_integrated_t": 3240.055232286783
+   },
+   "budget_A": {
+    "added_dry_t": 1430.1103900024095,
+    "thicken_added_t": 5436.418851767632
+   }
+  }
+ ],
+ "rocket_ratio": 2.7162362581652935,
+ "inputs_hash": "af0dd97b63553143"
+}

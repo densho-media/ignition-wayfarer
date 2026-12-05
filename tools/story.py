@@ -658,13 +658,13 @@ IGNITION_HEAD = '''
 FIRST_IGNITION_KINDS = (
     ('History', 'What people have actually lived through, with the report that measured it.', 'measured points on <a href="../human-g/#measured">Human limits</a>'),
     ('Research', 'A model of a study: numbers with their evidence class, open where physics does not close.', '<a href="../fusion-ignition/">Fusion</a>, <a href="../fusion/">The engine</a>, the envelopes on <a href="../human-g/">Human limits</a>'),
-    ('Training', 'You fly a recorded model. Nothing you set there is a Wayfarer flight capability.', '<a href="../burn/">The Burn</a> station and this page'),
+    ('Training', 'You fly a recorded model. Nothing you set there is a Wayfarer flight capability.', '<a href="../burn/">The Burn</a> station, <a href="../flight/">High-G flight</a> and this page'),
     ('Story', 'The Y155 event in the IGNITION canon. It names what happens and leaves every number to the engineering.', 'the beats below'),
 )
 FIRST_IGNITION_BEATS = (
     ('Before ignition', 'Wayfarer is an experimental prototype carrying the first spacecraft-scale Fiji/Lattice drive, pointed outward into an empty corridor because that is the safest way to test it. Six people are aboard who never meant to fly.', '../build/', 'The ship'),
     ('The anomaly', 'The drive enters a self-reinforcing state: a cascade of systems, not a jump.', '../fusion-ignition/', 'Fusion'),
-    ('Acceleration', 'Inertia and the body set the limit; the Burnmods are part of why anyone survives.', '../burn/', 'The Burn'),
+    ('Acceleration', 'Inertia and the body set the limit; the Burnmods are part of why anyone survives.', '../flight/', 'High-G flight'),
     ('Thermal crisis', 'The drive is hotter than predicted. Radiator cells overheat and are isolated, the emitting area shrinks, and the rest heat faster: a second countdown beside the acceleration.', '#stage', 'Meltdown, above'),
     ('Control fight', 'One fusion core feeds a common plasma region, a magnetic manifold, four flux channels and four magnetic nozzles; the crew fights it channel by channel.', '../fusion/', 'The engine'),
     ('Kuiper deadline and the turn', 'Shutdown fails and the ship runs outward. Turning it round does not reverse its velocity: braking costs thrust, time, heat and reaction mass.', '../human-g/#ship', 'Human limits, the ship line'),
@@ -683,7 +683,32 @@ def first_ignition():
 <h3>The beats, and the step that explains each</h3>
 <ol class="plain-steps">{beats}</ol>
 <p class="meta">{tag("STORY")} beats paraphrased from the Tale of Wayfarer, First Ignition; the order and the six-person roster are canon, the
-  numbers are not part of it.</p></section>'''
+  numbers are not part of it.</p>{runaway_table()}</section>'''
+
+
+def runaway_table():
+    """What the engineering says about the event (lab/studies/fortress-flight first_ignition): a sweep, not a reconstruction."""
+    p = ROOT / 'lab/studies/fortress-flight/results/flight.json'
+    if not p.exists():
+        return ''
+    fi = json.loads(p.read_text()).get('first_ignition')
+    if not fi:
+        return ''
+    t = lambda s: 'over 60 min' if s is None or s >= 3600 else f'{s / 60:.0f} min' if s >= 120 else f'{s:.0f} s'
+    rows = ''.join(f'<tr><td class="num">{r["g"]:g} G</td><td class="num">{r["ve_km_s"]:,.0f} km/s</td><td class="num">{r["flow_t_s"]:.2f} t/s</td>'
+                   f'<td class="num">{r["propellant_gone_min"]:,.0f} min</td><td class="num">{r["wsi_structure_use"]:.1f}x</td><td class="num">{100 * r["fortress_f_structure_use"]:.0f} %</td>'
+                   f'<td class="num">{t(r["operate_couch_s"]["natural"])}</td><td class="num">{t(r["operate_couch_s"]["stack"])}</td></tr>' for r in fi['flow_rows'])
+    k2 = next(r for r in fi['rows'] if r['k'] == 2.0)
+    return f'''<h3>What the engineering says about the event</h3>
+<p>{tag("RESEARCH")} The story sets no numbers, so this is a sweep over the two ways a drive can run away at the {fi["departure_t"]:,.0f} t departure mass, not a
+  reconstruction. <b>More power</b> is a heat event first: heat and structure both give out near {fi["k_heat_steady"]:.2f} times the canon power, and at twice the
+  power the hot loop's buffer lasts {k2["buffer_s"]:.0f} s while the ship feels only {k2["g"]:.2f} G. <b>More flow</b> at the same power (a collapsing exhaust
+  velocity) is a high-G event that spends the reaction mass within the hour, which is how the story's acceleration and its reaction-mass reveal fit the physics:</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Load</th><th>Exhaust velocity</th><th>Flow</th><th>Propellant gone in</th><th>WSI-1.1 structure</th>
+  <th>Fortress-F core</th><th>Natural crew works</th><th>Burn Stack works</th></tr></thead><tbody>{rows}</tbody></table></div>
+<p class="meta">The released WSI-1.1 carries 0.19 G; the story's acceleration needs a Fortress-class structure. That is recorded for the story owner as a
+  story-dependent issue, not resolved by changing the ship or the story. Crew times: working ability on the couch at a steady load (Human limits model).
+  <a href="../flight/">Fly the turn and the burn in High-G flight</a>.</p>'''
 
 
 
@@ -2764,6 +2789,9 @@ def build(root, site, revision=None, built=None, play=True):
             import story_burn
             story_burn.build(data, out / 'burn', revision, built, page)
             pages.append('engineering/burn/index.html')
+            import story_flight
+            if story_flight.build(data, out / 'flight', revision, built, page):
+                pages.append('engineering/flight/index.html')
         if data and data.get('contract') == 'WF_SELECTIVE_FUSION' and not fusion:
             fusion = fusion_page(e, data, out / 'fusion', revision, built)
             pages.append('engineering/fusion/index.html')

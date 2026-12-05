@@ -198,9 +198,52 @@ status = "ADOPTED"
 [[row]]
 id = "FD-S2"
 kind = "DELTA"
-title = "Sprint drive: several times the canon jet power and heat rejection, for multi-day high-G burns at the canon exhaust velocity"
+title = "Sprint tier (3 G for whole burns): the power system at 12.7 times the canon specific power, split as FD-S2a/b/c"
 evidence = "SPECULATIVE"
 maturity = "M1"
-where = "lab/studies/fortress-propulsion/results/propulsion.json:sprint"
-status = "DECLARED, NOT ADOPTED"
+where = "lab/studies/fortress-sprint/NOTES.md:5 (model: lab/studies/fortress-sprint/results/sprint.json:required)"
+status = "DECLARED for the Fortress-S tier, not the reference"
+
+[[row]]
+id = "FD-S2a"
+kind = "DELTA"
+title = "Drive power density: 7.2 times the canon jet power per kilogram of drive"
+evidence = "SPECULATIVE"
+maturity = "M1"
+where = "lab/studies/fortress-sprint/results/sprint.json:deltas"
+status = "DECLARED (Fortress-S)"
+
+[[row]]
+id = "FD-S2b"
+kind = "DELTA"
+title = "Refractory radiator blades at 2,600 K on a pressurised lithium loop (canon hot loop 1,800 K)"
+evidence = "EXTRAPOLATION"
+maturity = "M1"
+where = "lab/studies/fortress-sprint/results/sprint.json:deltas"
+status = "DECLARED (Fortress-S)"
+
+[[row]]
+id = "FD-S2c"
+kind = "DELTA"
+title = "Absorbed fraction 1e-5, four times below the canon 4e-5 that already has no known mechanism"
+evidence = "SPECULATIVE"
+maturity = "M0"
+where = "lab/studies/fortress-sprint/results/sprint.json:deltas"
+status = "DECLARED (Fortress-S); weakest link"
+
+[[row]]
+id = "SB-S3"
+kind = "BASELINE"
+title = "WSI-1.1 carries its own drive (0.14 to 0.37 G) and 0.19 G at departure; 80 % of its mass sits on the farm 245 m from the thrust ring"
+evidence = "THEORY"
+where = "lab/studies/fortress-wsi/results/fortress_wsi.json:wsi_limits"
+status = "ADOPTED"
+
+[[row]]
+id = "REQ-S4"
+kind = "REQUIREMENT"
+title = "Fortress-F structure on WSI-1.1: braced unidirectional carbon core, compartmented farm vessels, burn stays, mounts to 10 G limit; ultimate 1.4, proof 1.1, buckling 1.95, DLF from the ramp"
+evidence = "THEORY"
+where = "lab/studies/fortress-wsi/NOTES.md:Decisions"
+status = "ADOPTED (Fortress-F research variant)"
 

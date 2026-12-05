@@ -31,7 +31,7 @@ def build(d, out_dir, revision, built, page):
   <ol id="b-steps" aria-label="Chapter steps"><li>Experience</li><li>Understand</li><li>Engineer</li><li>Repeat</li><li>Improve</li></ol>
   <div class="b-main">
     <div class="b-stage" id="b-stage"><canvas id="b-gl" aria-label="First-person view from a burn couch, or the chest in 3D"></canvas><div id="b-veil" aria-hidden="true"></div>
-      <p class="b-tag">TRAINING SIMULATION · research load · today's Wayfarer peaks at 1.5 G</p>
+      <p class="b-tag">TRAINING SIMULATION · research load · Wayfarer's own drive gives 0.14 to 0.37 G</p>
       <p class="b-tag b-tag2">ILLUSTRATIVE anatomy · the numbers beside it are the model's</p></div>
     <div class="b-side">
       <div class="b-guide"><div class="b-who" aria-hidden="true">LT</div><div><p class="eyebrow">Dr. Laisa Tawake · ship's physician</p><p id="b-line" aria-live="polite">Loading the burn deck.</p><p id="b-actions"></p></div></div>
