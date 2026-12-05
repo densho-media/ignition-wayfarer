@@ -45,6 +45,7 @@ PACK = {
     'sim-human-g': ('capture/sim-human-g.png', None, CARD, 'Chrome: engineering/human-g/#stack, the envelope chart'),
     'sim-burn': ('capture/sim-burn.png', None, CARD, 'Chrome: engineering/burn/, the chest at 6 G, side view'),
     'sim-flight': ('capture/sim-flight.png', None, CARD, 'Chrome: engineering/flight/, Fortress-F with the Burn Stack at 95 s, the couch view'),
+    'sim-fortress': ('capture/sim-fortress.png', None, CARD, 'Chrome: engineering/fortress/, Fortress-F at 1.5 G, the 3D view'),
     'sim-fusion': ('capture/sim-fusion.png', None, CARD, 'Chrome: engineering/fusion/#budget, stage'),
     'sim-ignition': ('capture/sim-ignition.png', None, CARD, 'Chrome: engineering/ignition/#autostart, overload, stage'),
     'sim-build': ('../../web/engineering/build_preview.jpg', (0, 40, 443, 290), CARD, 'existing build_preview.jpg, left panel (Build sequence page)'),
@@ -113,6 +114,8 @@ def capture(site, chrome_bin, only=()):
         shot('sim-flight', 'engineering/flight/', 1600, 900, '!!(window.__flight && window.__flight.ready)',
              "window.__flight.ui.vision = false; document.querySelector('#f-body').value = 'stack'; document.querySelector('#f-go').click(); window.__flight.decide('emergency'); "
              "while (window.__flight.ui.run.sh.t < 95) window.__flight.advance(0.1); document.querySelectorAll('.b-tag').forEach(e => e.style.display = 'none')", '#b-stage', 6)
+        shot('sim-fortress', 'engineering/fortress/', 1600, 900, '!!(window.__fortress && window.__fortress.ready)',
+             "window.__fortress.set('fortress_f', 1.5); document.querySelectorAll('.fx-tag').forEach(e => e.style.display = 'none')", '#fx-stage', 4)
         shot('sim-fusion', 'engineering/fusion/#budget', 1600, 900, '!!(window.__fusion && window.__fusion.ready)', '', '#stage', 4)
         shot('sim-ignition', 'engineering/ignition/#autostart', 1600, 900, '!!(window.__ign && window.__ign.ready)',
              'window.__ign.mode("overload"); window.__ign.seek(window.__ign.run.V + 3)', '#stage', 8)

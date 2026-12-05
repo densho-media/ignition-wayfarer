@@ -1,6 +1,6 @@
 {
  "contract": "WF_WOS_THUMBS",
- "git_revision": "c0eeb70",
+ "git_revision": "45e8b61",
  "thumbs": {
   "ship-side": {
    "class": "MODEL",
@@ -399,6 +399,33 @@
     },
     "sim-flight-960.webp": {
      "bytes": 16150,
+     "quality": 78,
+     "size": [
+      960,
+      540
+     ]
+    }
+   }
+  },
+  "sim-fortress": {
+   "class": "SIM",
+   "alt": "Three ships: the Fortress-F braced core inside the released ship, coloured by load at 1.5 G",
+   "method": "Chrome: engineering/fortress/, Fortress-F at 1.5 G, the 3D view",
+   "source_size": [
+    757,
+    558
+   ],
+   "files": {
+    "sim-fortress-480.webp": {
+     "bytes": 2772,
+     "quality": 78,
+     "size": [
+      480,
+      270
+     ]
+    },
+    "sim-fortress-960.webp": {
+     "bytes": 6648,
      "quality": 78,
      "size": [
       960,

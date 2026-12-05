@@ -1,0 +1,150 @@
+{
+ "study": "fortress-s",
+ "task": "FX-S7",
+ "fda": {
+  "absorbed_share": 4e-05,
+  "hot_T_K": 2546.3,
+  "hot_ceiling_K": 3000.0,
+  "hot_capacity_W": 54346000000.0,
+  "jet_W_0p5g": 926600000000000.0,
+  "surge_3g_t_per_h": 708.1,
+  "source": "FDA Phase III CP1 (claude/cloud/fiji-drive-architecture f02bb7a), reverse_sizing and modes"
+ },
+ "fda_rows": [
+  {
+   "g": 0.5,
+   "departure_t": 19684.1,
+   "fusion_TW": 1158.3,
+   "absorbed_GW": 46.33200000000001,
+   "T_same_area_K": 2546.3,
+   "area_factor_at_ceiling": 0.44245257250501524,
+   "burn_days": 10.02,
+   "fda_verdict": "closes with FT-15 extended to 2,546 K"
+  },
+  {
+   "g": 1.0,
+   "departure_t": 21239.6,
+   "fusion_TW": 2499.6,
+   "absorbed_GW": 99.984,
+   "T_same_area_K": 3086.184849760832,
+   "area_factor_at_ceiling": 0.9548082968432494,
+   "burn_days": 5.01,
+   "fda_verdict": "no blade temperature closes; surge or emergency only"
+  },
+  {
+   "g": 1.5,
+   "departure_t": 21615.1,
+   "fusion_TW": 3815.7,
+   "absorbed_GW": 152.628,
+   "T_same_area_K": 3430.4244688878325,
+   "area_factor_at_ceiling": 1.4575380133880569,
+   "burn_days": 3.34,
+   "fda_verdict": "no blade temperature closes; surge or emergency only"
+  },
+  {
+   "g": 3.0,
+   "departure_t": 22629.5,
+   "fusion_TW": 7989.6,
+   "absorbed_GW": 319.58400000000006,
+   "T_same_area_K": 4126.535305592895,
+   "area_factor_at_ceiling": 3.0519028518398255,
+   "burn_days": 1.67,
+   "fda_verdict": "no blade temperature closes; surge or emergency only"
+  }
+ ],
+ "mission": {
+  "v_c": 0.016,
+  "burns": 4,
+  "distance_ly": 0.048
+ },
+ "time_cost": [
+  {
+   "g": 0.14,
+   "burn_days": 40.43693517871753,
+   "lost_days": 80.87387035743507,
+   "mission_days": 2272.3738703574354,
+   "lost_share": 0.03559003710279151
+  },
+  {
+   "g": 0.5,
+   "burn_days": 11.322341850040912,
+   "lost_days": 22.644683700081824,
+   "mission_days": 2214.144683700082,
+   "lost_share": 0.01022728273666382
+  },
+  {
+   "g": 1.0,
+   "burn_days": 5.661170925020456,
+   "lost_days": 11.322341850040912,
+   "mission_days": 2202.822341850041,
+   "lost_share": 0.005139925101963438
+  },
+  {
+   "g": 1.5,
+   "burn_days": 3.774113950013637,
+   "lost_days": 7.548227900027274,
+   "mission_days": 2199.0482279000275,
+   "lost_share": 0.0034324976616067326
+  },
+  {
+   "g": 3.0,
+   "burn_days": 1.8870569750068185,
+   "lost_days": 3.774113950013637,
+   "mission_days": 2195.274113950014,
+   "lost_share": 0.0017191994047717235
+  }
+ ],
+ "levers": [
+  {
+   "id": "power",
+   "lever": "More drive power (the reverse sizing)",
+   "result": "6.9x the 0.5 g fusion power; absorbed 320 GW needs 4,127 K on the same blades or 3.1x the blade area at 3,000 K",
+   "closes": false,
+   "class": "THEORY"
+  },
+  {
+   "id": "ve",
+   "lever": "Another exhaust velocity",
+   "result": "the optimum for the mission is 1.001x canon: canon ve is already optimal; lowering it raises the propellant faster than it lowers the power",
+   "closes": false,
+   "class": "THEORY"
+  },
+  {
+   "id": "fds1",
+   "lever": "The FD-S1 trade held for days",
+   "result": "16,994 t of reaction mass a day at the 0.5 g ship's power (fortress-sprint on WSI: 47,857 t a day)",
+   "closes": false,
+   "class": "THEORY"
+  },
+  {
+   "id": "thermal",
+   "lever": "Absorb less, run hotter",
+   "result": "with blades at 2,600 K, cutting the absorbed fraction 4x still needs 7.2x the drive specific power, 8x needs 4.5x",
+   "closes": false,
+   "class": "FICTION DELTA (not adopted)"
+  },
+  {
+   "id": "structure",
+   "lever": "Structure",
+   "result": "253 t: not the limit (the braced core of Fortress-F already carries 10 G)",
+   "closes": true,
+   "class": "THEORY"
+  },
+  {
+   "id": "beamed",
+   "lever": "Beamed power from outside the ship (departure only)",
+   "result": "moves the 8 PW plant and its radiators off the ship, but needs a beam source of petawatts held on the ship across 1.67 days and about 2 AU; nothing at the return end",
+   "closes": false,
+   "class": "SPECULATIVE (Track R direction, sent to the Fiji Drive study)"
+  },
+  {
+   "id": "mission",
+   "lever": "Mission architecture: what 3 G buys",
+   "result": "at 0.5 g the four burns cost 23 days of a 6.1-year round trip (1.0 %); 3 g saves 19 days (0.9 % of the trip)",
+   "closes": null,
+   "class": "THEORY"
+  }
+ ],
+ "verdict": "Fortress-S is not a ship to build: holding 3 G for days is a power and heat problem that no exhaust velocity, structure, or mission timing closes, and it saves 19 days (0.9 %) of a six-year trip against the 0.5 g design. 3 G stays a surge of Fortress-F (FD-S1, about an hour). Fortress-S is kept as a named technology requirement: specific power x7 with a 4x cut of the absorbed fraction, or beamed power at departure.",
+ "inputs_hash": "a89c3e8abd60f252"
+}

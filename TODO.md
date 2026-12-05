@@ -201,15 +201,24 @@ days stays the open delta FD-S2), manoeuvring (`lab/studies/fortress-manoeuvre`)
       Fortress-S 3 G for whole burns on FD-S2a/b/c. Open: arrival and departure operations near a station, abort and capture cases,
       surge reserve mass in the four-burn budget, braking and return margins.
 - [ ] **FX-S5 Geometry.** The Fortress-F variant as `lab/variants/fortress`: the braced core inside the WSI-1.1 body
-      (`lab/studies/fortress-wsi` architecture C), compartmented farm vessels, burn stays, couch bay; then cutaways through the normal
-      pipeline. Still to size: joints and nodes of the core, the farm deck at 1 GN, slosh, a new FE run of the variant.
+      (`lab/studies/fortress-wsi` architecture C, `lab/studies/fortress-topology` bays and nodes), compartmented farm vessels, burn
+      stays, couch bay; then cutaways through the normal pipeline. Built 2026-12-05: `fortress-topology` (831 t to 705 t by rails as
+      battens and a jerk-limited onset; 6 struts, 12.4 m bays, 120 nodes; slosh at least 1.45x the core mode); FDA confirms the drive follows a jerk-limited thrust profile (R8, fastest onset 1.4 s).
+      The page engineering/fortress/ ("Three ships", journey step 3) draws WSI-1.1, Fortress-F and the Fortress-S requirement in 3D from the
+      study numbers and colours structure, radiators and reaction mass by load. The Blender variant is `lab/variants/fortress`
+      (549 parts in VAR_FORTRESS collections on the saved ship, review file and renders in the project files). Open: the couch bay, the farm deck at 1 GN, a new FE run of the variant with joint stiffness.
+- [ ] **FX-S7 Fortress-S, remainder.** `lab/studies/fortress-s`: no lever closes 3 G for days on the ship (power and heat), and it
+      saves under 1 % of a six-year trip; 3 G stays a Fortress-F surge. Open: beamed power at departure as a Track R direction (with the
+      Fiji Drive study), and registering the requirement pair in the technology register if the story ever needs Fortress-S.
 
 **E — the experience** (owner continuation mandate 2026-12-02 11:24Z: the Human limits page is a research prototype; build an
 immersive, guided, cinematic experience on the same models. Principle: Experience → Understand → Engineer → Repeat → Improve.
 Two layers on one model: an **experience layer** for visitors and an **engineering layer** for inspection; both inside WOS.)
 - [ ] **FX-E0 Vertical slice, remaining polish.** The loop exists and is live as The Burn (`engineering/burn/`, chapter 1: the lung
       and the Breath Mod): couch station, sensory layer, limit, 3D anatomy, discovery, fit, second run, comparison with the envelope.
-      Open: the station is generated geometry, not the Wayfarer interior assets; sound: accepted by the owner as good enough for now (2026-12-02); a recorded voice instead of the browser's speech; a human review on a real phone and desktop.
+      The station room is now the ring A berth sector seen from its burn couch: an equirectangular Cycles panorama of the saved ship
+      (`src/wayfarer/presentation/couch_view.py`, `web/engineering/couch_pano.webp`, 24 kB, MODEL); couch, body and instruments stay
+      generated. Open: rerender the panorama when the sector interior changes visibly; sound: accepted by the owner as good enough for now (2026-12-02); a recorded voice instead of the browser's speech; a human review on a real phone and desktop.
 - [ ] **FX-E2 First-person burn station.** three.js scene from the Wayfarer interior assets or a generated couch bay; the
       acceleration vector, the body's orientation and the ship's response visible; engine sound only as structure-borne sound
       (no sound through vacuum), vibration, no arbitrary camera motion.
@@ -239,10 +248,16 @@ Two layers on one model: an **experience layer** for visitors and an **engineeri
 - [ ] **FX-E1 Journey spine, remainder.** Built: the journey strip of the shell (`JOURNEY` in `tools/wos.py`, six steps from Fusion
       to Ignition, visited steps kept per browser, start on the Simulations page). The Burnmods fitted in The Burn are kept per browser
       (`wf-burnstack`) and offered in High-G flight. Open: a Fiji Drive step once it has a page, the same body offered on Human limits. First Ignition closes the journey (Ignition page, story beats mapped to the steps).
-- [ ] **FX-E4 First Ignition, story-dependent issue.** The Ignition page now shows the engineering sweep of the event
-      (`lab/studies/fortress-flight` first_ignition): a power runaway is a heat event below 1.4 G; a flow runaway (collapsing exhaust
-      velocity) gives the story's high G and spends the reaction mass within the hour, but the released WSI-1.1 carries 0.19 G.
-      STORY_DEPENDENT: the acceleration beat needs a Fortress-class structure; for the story owner, not resolved by changing either.
+- [ ] **FX-E4 First Ignition, story governance.** `lab/studies/first-ignition` resolves the contradiction on the Fiji Drive ship
+      (FDA Phase III working values): a flow runaway empties the tank in hours and is rejected; the preferred candidate is a power
+      runaway held at lattice saturation (1.67x), 0.83 to 1.80 G for days, radiators at 2,808 K, failed shutdown as a common-cause
+      failure of fuel gating and field dump, natural crew unsustainable from day 9, return lost when cut at the canon 7.55 days.
+      Reviewed by the Fiji Drive thread (2026-12-05). Shown on the Ignition page as a candidate. Open: the story owner's decision
+      (STORY_DEPENDENT; the released ship and the story are unchanged), and the event flown in the 3D station.
+- [ ] **FX-E10 Burn Stack campaigns, remainder.** Built: `lab/studies/burn-campaign` (linked burns: ordinary thrust with upright
+      inspection, a 10 G emergency extended at the track update, a 3 G surge with a hand repair and a trim, a re-armed second
+      emergency; fresh and on day 10 of the First Ignition candidate), shown on High-G flight ("When the first manoeuvre is not
+      enough"). Open: fly the campaign interactively in the station, sleep and meals between events, more failure kinds.
 - [ ] **FX-E9 Visual system.** One visual language for mechanisms, engineering systems, anatomy, measured evidence, uncertainty
       and fiction (Art Style Bible, WEB_IDENTITY); desktop, mobile and low-power paths; assets loaded on demand.
 - [ ] **FX-V1 Experiential verification, remainder.** The six journey steps were reviewed by eye on a local build at phone and
@@ -259,10 +274,12 @@ Two layers on one model: an **experience layer** for visitors and an **engineeri
       equipment, sample size and endpoint per anchor, and conflicting evidence side by side.
 - [ ] **FX-M2 Sensitivity, remainder.** Bands and the audit exist (`lab/studies/human-sensitivity`, shown on Human limits).
       Open: alternative formulations of the clocks, and the bands drawn on the envelope chart (FX-E8).
-- [ ] **FX-M3 Operational capability, remainder.** Built: `model.day_ledger` keeps consciousness, working hours above the
-      operate threshold, thinking and arm performance, strain carried into the next day (fatigue and recovery) and an energy
-      ESTIMATE apart, shown on Human limits ("Living under load"). Open: sleep, injury accumulation, nutrition beyond energy and
-      Burnmod maintenance are named as not modelled; the duty limits still use the consciousness endpoint.
+- [ ] **FX-M3 Operational capability, remainder.** Built: `model.day_ledger` (working hours, thinking, arms, carried strain, energy)
+      and FX-M5 `lab/studies/sustained-burn`: a working day (sleep, watch, maintenance, meals) with four verdicts kept apart
+      (survives, conscious, does the work, sustainable: restorative sleep, no growth of morning strain, no hours in the harm range),
+      shown and playable on Human limits ("A working week under thrust"). Open: sleep quality and arousal, a measured injury boundary
+      instead of the strain proxy, nutrition beyond energy, Burnmod maintenance as an action, and the sustainable limits drawn on the
+      envelope chart (FX-E8).
 - [ ] **FX-M4 Rapid-onset baroreflex, remainder.** Refitted 2026-12-05 (lag 15 s, 50 mmHg): natural sitting up 4.9 G gradual against
       3.9 G rapid, a 1 G gap, on search excerpts (PubMed 30126512, DTIC ADA275204; `lab/studies/human-sensitivity` NOTES). Open: read
       the originals (both hosts refuse this session) and the individual spread of the two tolerances.

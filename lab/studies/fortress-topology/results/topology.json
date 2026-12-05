@@ -1,0 +1,145 @@
+{
+ "study": "fortress-topology",
+ "task": "FX-S6",
+ "assume": {
+  "struts": 6,
+  "strut_t_over_r": 0.05,
+  "strut_r_max_m": 0.6,
+  "brace_share_rails": 0.05,
+  "smooth_ramp": "smoothstep 3s^2 - 2s^3 over the same 20 s (jerk-limited)",
+  "fill_force_design": 0.6,
+  "lateral_end_g": 0.1,
+  "compartments": 4,
+  "node_mass_share": 0.08
+ },
+ "levers": {
+  "f1_Hz": 0.13,
+  "path_m": 248.0,
+  "base_core_t": 734.0605288720142,
+  "rows": [
+   {
+    "id": "C",
+    "name": "Braced core as sized (fortress-wsi)",
+    "core_t": 734.1,
+    "kind": "reference",
+    "saving_t": 0.0
+   },
+   {
+    "id": "T1",
+    "name": "WSI H-rails kept as battens and outer chords",
+    "core_t": 670.2,
+    "kind": "topology",
+    "how": "the released rails already run the length of the core at its radius; tied to the struts at each bay they replace most new battens",
+    "saving_t": 63.9
+   },
+   {
+    "id": "T2",
+    "name": "Jerk-limited onset (same 20 s)",
+    "core_t": 666.8,
+    "kind": "load application",
+    "how": "a smoothstep ramp excites the first mode less: peak response 1.019 instead of 1.116 (envelope rule 1.122) at f1 0.13 Hz",
+    "dlf_linear": 1.1164348775810464,
+    "dlf_smooth": 1.0191304884525352,
+    "saving_t": 67.3
+   },
+   {
+    "id": "T3",
+    "name": "Force envelope: 10 G from 60 % propellant down",
+    "core_t": 518.9,
+    "kind": "operating envelope",
+    "how": "the core is sized for a force, not an acceleration; at departure the same force gives 7.4 G",
+    "g_at_departure": 7.422014367104076,
+    "saving_t": 215.2
+   },
+   {
+    "id": "T1+T2",
+    "name": "Rails as battens and a jerk-limited onset",
+    "core_t": 608.8,
+    "kind": "topology + load application",
+    "how": "no change to the operating envelope",
+    "saving_t": 125.3
+   },
+   {
+    "id": "T1+T2+T3",
+    "name": "All three",
+    "core_t": 430.3,
+    "kind": "topology + load + envelope",
+    "how": "departure emergency limited to the force envelope",
+    "saving_t": 303.8
+   },
+   {
+    "id": "D",
+    "name": "Farm on the thrust frame (bound)",
+    "core_t": 201.3,
+    "kind": "layout",
+    "how": "rejected for this ship: 3 K helium-3 beside the 1,800 K hot section and inside the plume and shadow geometry (fortress-wsi)",
+    "saving_t": 532.8
+   }
+  ]
+ },
+ "chosen": "T1+T2",
+ "fortress_f_added_t": {
+  "before": 830.6,
+  "after": 705.3,
+  "other_t": 96.5,
+  "core_before_t": 734.0605288720142,
+  "core_after_t": 608.8
+ },
+ "verify": {
+  "strut_limit_force_MN": 265.80723269789087,
+  "strut_area_cm2": 2736.2509248312294,
+  "strut_radius_m": 0.6,
+  "strut_wall_mm": 72.58131003777672,
+  "stress_at_ultimate_MPa": 1360.0,
+  "local_buckling_MPa": 3592.774846869948,
+  "local_ok": true,
+  "bay_m": 12.439569628122864,
+  "bays": 20,
+  "nodes": 120,
+  "batten_load_MN": 6.645180817447272,
+  "slosh": [
+   {
+    "g": 0.5,
+    "f_slosh_Hz": 0.18828336591431186,
+    "f1_core_Hz": 0.13,
+    "ratio": 1.448333583956245,
+    "mass_share": 0.12333098758119737,
+    "clear": true
+   },
+   {
+    "g": 1.5,
+    "f_slosh_Hz": 0.3261163559836703,
+    "f1_core_Hz": 0.13,
+    "ratio": 2.5085873537205403,
+    "mass_share": 0.12333098758119737,
+    "clear": true
+   },
+   {
+    "g": 3.0,
+    "f_slosh_Hz": 0.4611981735437987,
+    "f1_core_Hz": 0.13,
+    "ratio": 3.547678258029221,
+    "mass_share": 0.12333098758119737,
+    "clear": true
+   },
+   {
+    "g": 10.0,
+    "f_slosh_Hz": 0.8420288104337362,
+    "f1_core_Hz": 0.13,
+    "ratio": 6.4771446956441245,
+    "mass_share": 0.12333098758119737,
+    "clear": true
+   }
+  ],
+  "onset": {
+   "ramp_s": 20.0,
+   "dlf_linear": 1.1164348775810464,
+   "dlf_smooth": 1.0191304884525352
+  },
+  "lateral": {
+   "end_g": 0.1,
+   "note": "blades and rings sized at 0.1 G sideways in fortress-wsi; the core takes 0.5 G"
+  }
+ },
+ "inputs_hash": "ecc4761cf861069f"
+}

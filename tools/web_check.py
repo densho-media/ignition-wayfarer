@@ -1497,8 +1497,30 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                                  "const x = H.runProfile(m, p, prof), y = c.profile[k]; return [k, Math.abs(x.min_capability - y.min_capability) < 0.03 && x.stays_conscious === y.stays_conscious]; }); })()")
                     record_check('human limits: the emergency manoeuvre flown on the page gives the ship study\'s crew outcome', bool(fl) and all(ok for _, ok in fl), points=fl)
                     page.screenshot(out / 'phone_human_g.png')
+                    # FX-M5 the working week: the page's duty-cycle model gives the study's verdict for every body at 1.5 G and 3 G
+                    if page.wait('!!(window.__week && window.__week.ready)', 60):
+                        wv = page.js("(() => { const K = window.__week; return K.W.grid.filter(r => r.g === 1.5 || r.g === 3).map(r => { const x = K.run(r.body, r.g); "
+                                     "return [r.body + ' ' + r.g, x.verdict === r.verdict]; }); })()")
+                        page.js("document.querySelector('#week').scrollIntoView()"); time.sleep(1); page.screenshot(out / 'phone_human_g_week.png')
+                        ov = page.js('document.documentElement.scrollWidth > innerWidth')
+                        record_check('human limits: the working week on the page gives the study verdicts, no overflow', bool(wv) and all(ok for _, ok in wv) and not ov, points=wv)
+                    else:
+                        record_check('human limits: the working week starts', False)
                 else:
                     record_check('human limits: the page starts', False)
+            # Three ships: the page's ship answers match the studies (WSI-1.1 cannot give 0.5 G, Fortress-F spends FDA's 131 t in a 10 G minute and
+            # carries it in strength, Fortress-S holds 3 G only as a requirement), and the 3D view frames on the phone without overflow
+            if 'engineering/fortress/index.html' in release.get('files', {}):
+                page.send('Page.navigate', {'url': url + 'engineering/fortress/'})
+                if page.wait('!!(window.__fortress && window.__fortress.ready)', 120):
+                    fx = page.js("(() => { const F = window.__fortress, w = F.set('wsi', 0.5), b = F.set('wsi', 3, true), f = F.set('fortress_f', 10), s = F.set('fortress_s', 3); "
+                                 "return {wsi_impossible: !!w.impossible, big_breaks: b.structure > 1, ff10_t_min: f.reaction.t_per_min, ff10_strength: f.structure, "
+                                 "fs_heat: s.heat, overflow: document.documentElement.scrollWidth > innerWidth}; })()")
+                    ok = bool(fx) and fx['wsi_impossible'] and fx['big_breaks'] and abs(fx['ff10_t_min'] - 131.13) < 0.5 and fx['ff10_strength'] <= 1.0001 and not fx['overflow']
+                    page.screenshot(out / 'phone_fortress.png')
+                    record_check('three ships: the page gives the study answers for each ship, no overflow', ok, **(fx or {}))
+                else:
+                    record_check('three ships: the page starts', False)
             # Experience · High-G flight: the page's coupled model reproduces the study's scripted runs (lab/studies/fortress-flight), and a
             # visitor flight on the phone ends as the study says: a natural pilot cannot extend the burn at 10 G, the full Burn Stack can
             if 'engineering/flight/index.html' in release.get('files', {}):
@@ -1525,6 +1547,8 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
             if 'engineering/burn/index.html' in release.get('files', {}):
                 page.send('Page.navigate', {'url': url + 'engineering/burn/'})
                 if page.wait('!!(window.__burn && window.__burn.ready)', 120) and not page.js('window.__burn.failed || null'):
+                    page.wait('!!(window.__burn.station && window.__burn.station.pano)', 30)
+                    record_check('the burn: the station room is the berth sector rendered from the saved ship', bool(page.js('!!(window.__burn.station && window.__burn.station.pano)')))
                     page.js("window.__burn.startRun(false)"); time.sleep(6); page.screenshot(out / 'burn_1_station.png')
                     page.js("window.__burn.skip()"); time.sleep(1); page.screenshot(out / 'burn_2_limit.png')
                     page.js("window.__burn.toAnatomy(); window.__burn.ui.anat.goal = 6"); time.sleep(5); page.screenshot(out / 'burn_3_anatomy.png')
