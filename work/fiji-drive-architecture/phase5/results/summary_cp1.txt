@@ -1,0 +1,151 @@
+ROOT scan (R_out, sweep, blade share, in-sight, meets):
+   7.0    0 3.76e-03 0.520 False
+   7.0   10 1.73e-03 0.518 False
+   7.0   15 1.15e-03 0.517 False
+   7.0   20 8.07e-04 0.517 False
+   7.0   25 4.93e-04 0.517 False
+   7.0   30 3.53e-04 0.517 False
+   7.0   40 1.83e-04 0.516 False
+   7.0   55 9.33e-05 0.516 False
+   8.0    0 2.08e-03 0.542 False
+   8.0   10 7.53e-04 0.540 False
+   8.0   15 4.37e-04 0.540 False
+   8.0   20 2.47e-04 0.540 False
+   8.0   25 1.23e-04 0.540 False
+   8.0   30 8.33e-05 0.540 False
+   8.0   40 2.67e-05 0.540 True
+   8.0   55 1.00e-05 0.540 True
+   9.0    0 1.08e-03 0.561 False
+   9.0   10 2.93e-04 0.560 False
+   9.0   15 1.13e-04 0.560 False
+   9.0   20 4.33e-05 0.560 False
+   9.0   25 2.33e-05 0.560 True
+   9.0   30 1.00e-05 0.560 True
+   9.0   40 0.00e+00 0.560 True
+   9.0   55 0.00e+00 0.560 True
+  10.0    0 5.10e-04 0.578 False
+  10.0   10 6.67e-05 0.577 False
+  10.0   15 1.67e-05 0.577 True
+  10.0   20 0.00e+00 0.577 True
+  10.0   25 0.00e+00 0.577 True
+  10.0   30 0.00e+00 0.577 True
+  10.0   40 0.00e+00 0.577 True
+  10.0   55 0.00e+00 0.577 True
+  11.0    0 2.53e-04 0.593 False
+  11.0   10 2.00e-05 0.593 True
+  11.0   15 0.00e+00 0.593 True
+  11.0   20 0.00e+00 0.593 True
+  11.0   25 0.00e+00 0.593 True
+  11.0   30 0.00e+00 0.593 True
+  11.0   40 0.00e+00 0.593 True
+  11.0   55 0.00e+00 0.593 True
+ALT R1 Swept root (Phase IV) R7.0 sw55 blade 14.6 GW (target 4.6) area 84 % shields 1029 t ship 20997 t drive 3163 t HOT 2618 K
+ALT R2 Preserved profile + local radiation management R11.0 sw0 blade 39.6 GW (target 4.6) area 100 % shields 2112 t ship 22253 t drive 4294 t HOT 2541 K
+ALT R3 Reduced-sweep compromise R9.0 sw25 blade 3.6 GW (target 4.6) area 93 % shields 1510 t ship 21555 t drive 3666 t HOT 2570 K
+ROOT verdict: R2 cannot work: 40 GW still reaches the blade roots with an 11 m shield (target 4.6 GW), and guard tiles at 3,000 K would need 5068 m2 per ship, 1.0 x one blade face: shielding moves heat, it does not remove it. R3 (sweep 25 m, shield r 9 m) keeps 93 % of the radiating area (R1 84 %) for +558 t of ship at 0.5 g and -48 K of HOT temperature; it is selected because it keeps the WSI-1.1 blade silhouette within the envelope.
+  RAD radiated photons (bremsstrahlung + synchrotron)                                 171.46 TW
+  RAD neutrons (D-D side reactions)                                                     9.53 TW
+  RAD open sky: leaves the ship geometrically, never deposited                         79.56 TW
+  RAD geometric interception (photons + neutrons in sight of hardware)                101.43 TW
+  RAD reflected / back-scattered out of the ship from W and LiH faces                   7.69 TW
+  RAD transmitted through shield and crown bodies                                       0.00 TW
+  RAD deposited in machinery as drawn (no curtain): rejected heat                      93.74 TW
+  RAD rim radiators at 3,000 K can reject                                               0.01 TW
+  RAD allowed machinery deposition (canon 4e-5 of fusion power)                         0.05 TW
+  RAD must be stopped in the FT-13 curtain and leave with the exhaust                  93.69 TW
+  curtain {"transmission_needed": 0.001, "optical_depth": 7.519, "column_g_cm2": 25.929, "column_kg_m2": 259.285, "area_m2": 247.702, "inventory_t": 64.226, "density_kg_m3_at_thickness": 864.285, "thickness_m": 0.3, "flow_kg_s": 0.508, "neutron_mean_free_paths": 39.035, "gas_pressure_GPa_at_1eV": 165.422, "magnetic_pressure_GPa": 6.901, "compton_scatters_to_deposit": 21.398}
+  * The 1,737x gap of Phase IV counted photons only; the neutrons in sight add 105x the budget on top (1843x together). Both are kept as findings.
+  * Rim radiators at 3,000 K reject 0.0 TW against 94 TW deposited: radiators cannot close the gap; only not depositing it can.
+  * Physics allows one honest route: stop the radiation in matter that then leaves the ship. Hydrogen injected as a curtain between the burn and the lattice absorbs photons by Compton scattering (about 21 scatters to give up 95 % of a 100 keV photon) and moderates neutrons (39 mean free paths), and the heated hydrogen leaves through the nozzle as reaction mass.
+  * The required curtain is the fictional premise: optical depth 7.5, 26 g/cm2 of hydrogen held in place around each burn (64 t in the four engines, 864 kg/m3 at 0.3 m thick, about 12 x liquid-hydrogen density), refreshed at 0.51 kg/s. Its gas pressure at 1 eV (~165 GPa) exceeds the magnetic pressure of the 132 T field (6.9 GPa): no known confinement holds it.
+MASS calc 3633 (P4 3112, cradle +40) drawn 4967 fictional 1100 stretch 800
+   fusion_region_field_system   per engine calc   274.1 fic    68.5 x4.00
+   shield_core                  per engine calc   113.7 fic    56.8 x2.00
+   shield_ring                  per engine calc   263.8 fic    66.0 x4.00
+   local_shadow_crown           per engine calc   146.0 fic    29.2 x5.00
+   nozzle_coils                 per engine calc    23.9 fic     6.0 x4.00
+   thrust_structure             per engine calc    26.6 fic     8.9 x3.00
+   reaction_mass_injection      per engine calc    22.0 fic    14.7 x1.50
+   local_services               per engine calc    14.0 fic    10.0 x1.40
+   hub_trunk_lines              per engine calc     3.0 fic     3.0 x1.00
+   hub                          shared     calc    45.0 fic    34.6 x1.30
+   cradle and thrust struts     shared     calc    40.0 fic    13.3 x3.00
+SHIP calculated|canon|0.5g              dep    21606 dry   11065 drive   3712 fort   932 F  105.9 MN P   1271 TW HOT  2572 K v4 0.0104
+SHIP calculated|canon|0.25g             dep    20845 dry   10304 drive   3297 fort   899 F   51.1 MN P    613 TW HOT  2175 K v4 0.0110
+SHIP calculated|recovered|0.5g          dep    22129 dry   11587 drive   3894 fort   954 F  108.5 MN P   1602 TW HOT  2717 K v4 0.0124
+SHIP calculated|recovered|0.25g         dep    20950 dry   10408 drive   3397 fort   904 F   51.4 MN P    758 TW HOT  2281 K v4 0.0134
+SHIP fictional|canon|0.5g               dep    18693 dry    8152 drive   1089 fort   806 F   91.7 MN P   1100 TW HOT  2486 K v4 0.0129
+SHIP fictional|canon|0.25g              dep    18443 dry    7901 drive    998 fort   795 F   45.2 MN P    543 TW HOT  2117 K v4 0.0132
+SHIP fictional|recovered|0.5g           dep    19012 dry    8471 drive   1129 fort   820 F   93.2 MN P   1376 TW HOT  2620 K v4 0.0155
+SHIP fictional|recovered|0.25g          dep    18466 dry    7925 drive   1020 fort   796 F   45.3 MN P    668 TW HOT  2217 K v4 0.0162
+SHIP fictional_stretch|canon|0.5g       dep    18358 dry    7816 drive    787 fort   792 F   90.0 MN P   1080 TW HOT  2475 K v4 0.0133
+SHIP fictional_stretch|canon|0.25g      dep    18147 dry    7606 drive    715 fort   783 F   44.5 MN P    534 TW HOT  2110 K v4 0.0135
+SHIP fictional_stretch|recovered|0.5g   dep    18663 dry    8122 drive    819 fort   805 F   91.5 MN P   1351 TW HOT  2609 K v4 0.0159
+SHIP fictional_stretch|recovered|0.25g  dep    18166 dry    7625 drive    733 fort   784 F   44.5 MN P    658 TW HOT  2209 K v4 0.0166
+SHIP fictional_stretch_mat2|canon|0.5g  dep    18272 dry    7731 drive    787 fort   712 F   89.6 MN P   1075 TW HOT  2472 K v4 0.0133
+SHIP fictional_stretch_mat2|canon|0.25g dep    18068 dry    7527 drive    715 fort   704 F   44.3 MN P    532 TW HOT  2108 K v4 0.0136
+SHIP fictional_stretch_mat2|recovered|0.5g dep    18575 dry    8033 drive    818 fort   724 F   91.1 MN P   1345 TW HOT  2606 K v4 0.0160
+SHIP fictional_stretch_mat2|recovered|0.25g dep    18087 dry    7545 drive    733 fort   705 F   44.3 MN P    655 TW HOT  2207 K v4 0.0167
+FORTRESS Two routes to one structure: Phase IV took FORTRESS-F 831 t and a rails-as-battens credit (15 % of the core + 36 t) = 684 t at WSI-1.1; the FORTRESS thread redesigned the topology to 705 t with the rails already used. Phase V adopts the FORTRESS topology as the one interface (no second credit): 932 t at this departure mass (Phase IV rule 916 t).
+missions_calculated reserves {"none": 0.0, "emergency_only": 179.4, "emergency_and_surge": 931.3, "high_performance": 2038.4}
+   standard mission (emergency reserve held)                                 179 t  0.0102 / 0.0102 / 0.0102 / 0.0102  ref False
+   maximum-velocity mission (0.016 c out and back, emergency reserve)        179 t  0.0160 / 0.0160 / 0.0043 / 0.0043  ref False
+   reference four-burn 0.016 c full return (no reserve)                        0 t  0.0104 / 0.0104 / 0.0104 / 0.0104  ref False
+   high-performance mission (emergency + surge + 6 h at 1.5 g held)         2038 t  0.0078 / 0.0078 / 0.0078 / 0.0078  ref False
+   one-way 0.016 c with full emergency and surge reserves                    931 t  0.0160 / 0.0160  ref True
+missions_fictional reserves {"none": 0.0, "emergency_only": 125.6, "emergency_and_surge": 654.4, "high_performance": 1435.5}
+   standard mission (emergency reserve held)                                 126 t  0.0157 / 0.0157 / 0.0157 / 0.0157  ref False
+   maximum-velocity mission (0.016 c out and back, emergency reserve)        126 t  0.0160 / 0.0160 / 0.0154 / 0.0154  ref False
+   reference four-burn 0.016 c full return (no reserve)                        0 t  0.0160 / 0.0160 / 0.0160 / 0.0160  ref True
+   high-performance mission (emergency + surge + 6 h at 1.5 g held)         1435 t  0.0128 / 0.0128 / 0.0128 / 0.0128  ref False
+   one-way 0.016 c with full emergency and surge reserves                    654 t  0.0160 / 0.0160  ref True
+  ENV efficient cruise           departure a  0.50 F/eng    22.8 MN ve   23623 km/s prop -  plain drive at full power
+  ENV efficient cruise           end       a  1.13 F/eng    22.8 MN ve   23623 km/s prop -  plain drive at full power
+  ENV ordinary 0.5 g             departure a  0.50 F/eng    22.8 MN ve   23623 km/s prop -  plain drive at full power
+  ENV ordinary 0.5 g             end       a  0.50 F/eng    10.1 MN ve   23623 km/s prop -  throttled at canon ve (power 44 % of rating)
+  ENV lower-performance 0.25 g   departure a  0.25 F/eng    11.4 MN ve   23623 km/s prop -  throttled at canon ve (power 50 % of rating)
+  ENV lower-performance 0.25 g   end       a  0.25 F/eng     5.1 MN ve   23623 km/s prop -  throttled at canon ve (power 22 % of rating)
+  ENV high-performance 1.5 g     departure a  1.50 F/eng    68.3 MN ve    7244 km/s prop 815 t  FD-S1: hydrogen loaded into the jet, mixing loss 8 %
+  ENV high-performance 1.5 g     end       a  1.50 F/eng    30.3 MN ve   16330 km/s prop 160 t  FD-S1: hydrogen loaded into the jet, mixing loss 8 %
+  ENV surge 3 g                  departure a  3.00 F/eng   136.6 MN ve    3622 km/s prop 543 t  FD-S1: hydrogen loaded into the jet, mixing loss 8 %
+  ENV surge 3 g                  end       a  3.00 F/eng    60.6 MN ve    8165 km/s prop 107 t  FD-S1: hydrogen loaded into the jet, mixing loss 8 %
+  ENV emergency 10 g             departure a 10.00 F/eng   455.4 MN ve    1087 km/s prop 101 t  FD-S1: hydrogen loaded into the jet, mixing loss 8 %
+  ENV emergency 10 g             end       a 10.00 F/eng   202.0 MN ve    2449 km/s prop 20 t  FD-S1: hydrogen loaded into the jet, mixing loss 8 %
+STRAY m each 9.62e+09 A m2 at 246 m
+   production quadrupole (N1..N4 = +,-,-,+)   all four                 net +0  2.19 uT
+   production quadrupole (N1..N4 = +,-,-,+)   diagonal pair N1+N4      net +2  250.82 uT
+   production quadrupole (N1..N4 = +,-,-,+)   diagonal pair N2+N3      net -2  250.82 uT
+   production quadrupole (N1..N4 = +,-,-,+)   three engines (N4 out)   net -1  126.75 uT
+   production quadrupole (N1..N4 = +,-,-,+)   single engine N1         net +1  128.80 uT
+   diagonal pairs anti-parallel (N1+,N4-,N2+,N3-) all four                 net +0  52.12 uT
+   diagonal pairs anti-parallel (N1+,N4-,N2+,N3-) diagonal pair N1+N4      net +0  37.09 uT
+   diagonal pairs anti-parallel (N1+,N4-,N2+,N3-) diagonal pair N2+N3      net +0  36.85 uT
+   diagonal pairs anti-parallel (N1+,N4-,N2+,N3-) three engines (N4 out)   net +1  133.57 uT
+   diagonal pairs anti-parallel (N1+,N4-,N2+,N3-) single engine N1         net +1  128.80 uT
+   adjacent force 20.9 MN
+REG FT-P3-01 WITHDRAWN for Concept D (kept in the Concept A record): D carries no plasma between components: each fusion region exhausts into its own nozzle.
+REG FT-P3-02 PROPOSED (target, not a result): district 3633 t calculated (+40 t cradle now booked) -> 1100 t fictional design target (stretch 800 t) at the reference point; advances: field cage 24 MJ/kg working, 4.8 GPa structure, curtain-assisted shields, integrated equipment
+REG FT-P3-03 PROPOSED (speculative premise): per engine: forward shield (crew dose), local shadow crown frame with 3,000 K rim tiles, and an FT-13 hydrogen curtain of optical depth 7.5 (26 g/cm2) whose energy leaves in the exhaust; machinery deposition held at 4e-5 of fusion power. Preferred blade root R3.
+REG FT-P3-04 PROPOSED: four columns a 1.40 m at beta 0.9 and 132 T (1,000 K lattice); per-engine field 0.67 TJ; the mass gain comes from the 24 MJ/kg cage (FT-P3-02), not from beta above 0.95
+REG FT-P3-05 PROPOSED, per engine: eta_mix >= 0.92 from 0.5 g to 10 g at constant jet power; one injector ring with 12 nozzles per engine
+REG FT-P3-06 PROPOSED: 95 % recovery of unburnt D-He3 from the exhaust edge: ve 23.62 Mm/s (ceiling 23.77, canon 19.20); the fictional design ship uses it
+CLOSE {"a_g": 0.5, "ve_Mm_s": 23.6229, "mat2": false, "closes": true, "k": 0.6656, "district_t": 747.8666, "departure_t": 18582.8632, "dry_t": 8041.5272, "fortress_t": 801.5135, "hot_T_needed_K": 2606.1361}
+CLOSE {"a_g": 0.5, "ve_Mm_s": 23.6229, "mat2": true, "closes": true, "k": 0.7346, "district_t": 825.3587, "departure_t": 18582.8551, "dry_t": 8041.5237, "fortress_t": 724.0184, "hot_T_needed_K": 2606.1358}
+CLOSE {"a_g": 0.25, "ve_Mm_s": 23.6229, "mat2": false, "closes": true, "k": 1.1084, "district_t": 1132.0647, "departure_t": 18582.863, "dry_t": 8041.5272, "fortress_t": 801.5135, "hot_T_needed_K": 2220.517}
+CLOSE {"a_g": 0.25, "ve_Mm_s": 19.2012, "mat2": false, "closes": false, "district_t": null, "v4_with_no_drive": 0.0144, "note": "even a massless drive does not close: the rest of the dry ship is too heavy"}
+CURTAIN-DEP With the FT-13 curtain working, even the unswept blades at a 7 m shield see 0.32 GW (target 4.6 GW): the preserved profile works only while the speculative premise holds. On curtain loss the same blades take 587 GW until shutdown. R3 meets the blade target by geometry alone, so curtain loss is a trip, not blade damage: R3 is the fail-safe choice.
+PICKUPS {"engine": "N1", "azimuth_deg": 45, "radius_from_ship_axis_m": 24.0, "x_prod": -177.74, "trunnions": "four per engine on the collar (r 5.6 m about the engine axis)", "lands_on": "kept Vertex cradle -> thrust struts -> WSI thrust ring at x -172.7 (the ring the FORTRESS core lands on); no separate frame"}
+FI calculated {"departure_t": 21606.17, "thrust_10g_per_engine_MN": 529.71, "pickup_load_10g_MN": 540.3, "thrust_cruise_per_engine_MN": 26.49, "engine_installed_t": 905.74, "engine_cg_x_prod": -184.26, "hub_t": 45.0, "cradle_t": 43.94}
+   trip {"rule": "trip above 1.5 g trips the diagonal partner within 0.2 s; both decay over 1.4 s (R8)", "peak_thrust_difference_MN": 75.673, "peak_moment_GNm": 1.816, "moment_without_interlock_GNm": 12.713, "rotation_deg": 0.186, "lateral_load_note": "no designed side load: nozzles are not vectored during a trip; the moment is reacted as differential axial pickup loads into the thrust ring and by the ship rotational inertia"}
+FI fictional {"departure_t": 18574.6, "thrust_10g_per_engine_MN": 455.39, "pickup_load_10g_MN": 464.49, "thrust_cruise_per_engine_MN": 22.77, "engine_installed_t": 192.7, "engine_cg_x_prod": -183.86, "hub_t": 34.62, "cradle_t": 12.59}
+   trip {"rule": "trip above 1.5 g trips the diagonal partner within 0.2 s; both decay over 1.4 s (R8)", "peak_thrust_difference_MN": 65.055, "peak_moment_GNm": 1.561, "moment_without_interlock_GNm": 10.929, "rotation_deg": 0.186, "lateral_load_note": "no designed side load: nozzles are not vectored during a trip; the moment is reacted as differential axial pickup loads into the thrust ring and by the ship rotational inertia"}
+STRAY verdict Four engines in the production quadrupole leave 2 uT at the rings, but a diagonal pair of that set is two parallel dipoles: 251 uT (Earth field ~50 uT, sensitive instruments ~100 uT, implant guidance ~500 uT). Each engine's field is charged from zero at every ignition, so polarity is an operating choice: four engines charge as the quadrupole, a planned diagonal pair charges anti-parallel (37 uT). After an unplanned pair trip the remaining parallel pair gives ~251 uT until it is recharged anti-parallel (about two hours): habitat instruments are rated for it. Three engines or one engine leave a dipole (127 uT) and run only at trim thrust or for seconds. Neighbouring engines push or pull on each other with about 21 MN at full field (dipole estimate), a static cradle load in every plan.
+READY Geometry inside the envelope READY                        engines inside r 11.44 m and the Vertex stations; hub inside the central bay; no length growth
+READY Generator form               READY for integration as a variant engine and hub are built from the production Vertex generator (phase4/engine4.py, phase5/engine5.py): a new component module and a cluster generator change, then the full pipeline gate
+READY Blade-root change            NEEDS OWNER                  R3 changes the HOT blade outline (production geometry and thermal ledger)
+READY Canon topology               NEEDS OWNER + DRIVE          one core -> four cores: proposed amendment only
+READY Mass                         TARGET                       ledger 3633 t calculated; fictional targets 1100 t (closes at 0.25 g) and 800 t (with MAT2, closes at 0.5 g): adopting either needs FT-P3-02 approved
+READY Radiation                    OPEN (finding)               gap 1843x photons+neutrons; FT-P3-03 curtain premise
+READY Structure                    OPEN (Track R)               FE model of cradle, ring, braced core with four sources and the pair-trip transient
+READY Stray field                  PROPOSED operating rule      polarity chosen at each charge: quadrupole for four, anti-parallel for a planned pair
+READY Production regression gate   PASS required before integration full pipeline on the integration branch, not run on this study (production files unchanged)
