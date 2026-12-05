@@ -1,0 +1,379 @@
+{
+ "study": "first-ignition-d",
+ "part": "mission consequences (owner 2026-12-05 18:44Z)",
+ "status": "CANDIDATE, not canon",
+ "assumptions": {
+  "destination_AU": 45.0,
+  "destination_source": "ASSUMPTION (vertex-2-6 CANON_DEST_AU: Kuiper anchorage 30-50 AU; canon position OPEN, 24_ROUTE_EVENTS)",
+  "ignition_AU": 1.0,
+  "stay_at_anchorage": "not modelled (the 6-year mission is narrative, owner 2026-11-27)",
+  "physics": "constant ve, Newtonian rocket equation; Sun gravity only on the ballistic return"
+ },
+ "reference": {
+  "legs": [
+   {
+    "leg": "accelerate out",
+    "days": 10.246840659911213,
+    "g": [
+     0.49999994423062305,
+     0.612567944890075
+    ],
+    "AU": 13.713478074834878
+   },
+   {
+    "leg": "coast out",
+    "days": 6.609175901785663,
+    "g": [
+     0,
+     0
+    ],
+    "AU": 18.309493340705913
+   },
+   {
+    "leg": "brake at the anchorage",
+    "days": 8.363839148346061,
+    "g": [
+     0.612567944890075,
+     0.7504790579211982
+    ],
+    "AU": 11.977028584459209
+   },
+   {
+    "leg": "accelerate home",
+    "days": 6.826865725854074,
+    "g": [
+     0.7504790579211982,
+     0.9194389309407268
+    ],
+    "AU": 9.136482009650308
+   },
+   {
+    "leg": "coast home",
+    "days": 9.704289515814365,
+    "g": [
+     0,
+     0
+    ],
+    "AU": 26.883930297282557
+   },
+   {
+    "leg": "brake at home",
+    "days": 5.572332850047417,
+    "g": [
+     0.9194389309407268,
+     1.1264377583980396
+    ],
+    "AU": 7.9795876930671366
+   }
+  ],
+  "travel_days_each_way": 25.21985571004294,
+  "propellant_t": {
+   "departure": 10533.1,
+   "at_anchorage": 4333.660727111612,
+   "home": 203.3398900566317
+  },
+  "reserve_dv_c": 0.0019677259905881393,
+  "g_max": 1.1264377583980396,
+  "speed_c": 0.016
+ },
+ "runaway": [
+  {
+   "cut_day": 7.55,
+   "after": "rated",
+   "v_cut_c": 0.020164321638834633,
+   "x_cut_AU": 13.618316912848009,
+   "g_run": [
+    0.8337565663850114,
+    1.0768998535004153
+   ],
+   "propellant_at_cut_t": 6339.312354682952,
+   "can_stop": true,
+   "coast_days": 3.907188142898352,
+   "brake_days": 9.747207521410255,
+   "brake_g": [
+    0.6458118453288785,
+    0.8341459721737855
+   ],
+   "brake_AU": 17.740344960320908,
+   "stop_AU": 45.00000000000005,
+   "overshoot_AU": 4.973799150320701e-14,
+   "propellant_left_t": 3092.4013481098737,
+   "stopped_day": 21.204395664308606,
+   "home": {
+    "dv_left_km_s": 7686.403627371311,
+    "cruise_km_s": 3843.2018136856555,
+    "days": 19.823080991519276,
+    "back_to_anchorage_days": 0.0,
+    "ballistic_from_rest": {
+     "years": 53.288843258042434,
+     "arrival_km_s": 41.638812908914765
+    },
+    "resupply_for_0016c_return_t": 936.0546867045923
+   },
+   "crew": {
+    "natural": {
+     "sustainable": true,
+     "operational": true,
+     "passenger": true
+    },
+    "stack": {
+     "sustainable": true,
+     "operational": true,
+     "passenger": true
+    }
+   }
+  },
+  {
+   "cut_day": 9.0,
+   "after": "rated",
+   "v_cut_c": 0.024705960407992795,
+   "x_cut_AU": 19.245400944598256,
+   "g_run": [
+    0.8337565663850114,
+    1.1407924761427304
+   ],
+   "propellant_at_cut_t": 5533.882939357161,
+   "can_stop": true,
+   "coast_days": 0.25032874322503507,
+   "brake_days": 10.968429292046904,
+   "brake_g": [
+    0.6841279546657058,
+    0.9360622211173776
+   ],
+   "brake_AU": 24.683766679121927,
+   "stop_AU": 44.99999999999997,
+   "overshoot_AU": 0.0,
+   "propellant_left_t": 1880.1684047133986,
+   "stopped_day": 20.21875803527194,
+   "home": {
+    "dv_left_km_s": 4963.305527463287,
+    "cruise_km_s": 2481.6527637316435,
+    "days": 30.69893658486166,
+    "back_to_anchorage_days": 0.0,
+    "ballistic_from_rest": {
+     "years": 53.288843258042434,
+     "arrival_km_s": 41.63881290893526
+    },
+    "resupply_for_0016c_return_t": 2148.2876301010674
+   },
+   "crew": {
+    "natural": {
+     "sustainable": true,
+     "operational": true,
+     "passenger": true
+    },
+    "stack": {
+     "sustainable": true,
+     "operational": true,
+     "passenger": true
+    }
+   }
+  },
+  {
+   "cut_day": 10.0,
+   "after": "rated",
+   "v_cut_c": 0.027997967485148403,
+   "x_cut_AU": 23.806117783272168,
+   "g_run": [
+    0.8337565663850114,
+    1.1894621016292637
+   ],
+   "propellant_at_cut_t": 4978.414377063513,
+   "can_stop": true,
+   "coast_days": 0.0,
+   "brake_days": 11.688478154519855,
+   "brake_g": [
+    0.7133149032429176,
+    1.0176364158828033
+   ],
+   "brake_AU": 30.005329055723656,
+   "stop_AU": 53.811446838995806,
+   "overshoot_AU": 8.811446838995806,
+   "propellant_left_t": 1084.842983755516,
+   "stopped_day": 21.688478154519856,
+   "home": {
+    "dv_left_km_s": 2989.467740635559,
+    "cruise_km_s": 1494.7338703177795,
+    "days": 61.17526504670172,
+    "back_to_anchorage_days": 10.206927249386835,
+    "ballistic_from_rest": {
+     "years": 69.70704996577686,
+     "arrival_km_s": 41.76803753861005
+    },
+    "resupply_for_0016c_return_t": 2943.61305105895
+   },
+   "crew": {
+    "natural": {
+     "sustainable": true,
+     "operational": true,
+     "passenger": true
+    },
+    "stack": {
+     "sustainable": true,
+     "operational": true,
+     "passenger": true
+    }
+   }
+  },
+  {
+   "cut_day": 11.0,
+   "after": "rated",
+   "v_cut_c": 0.031433527213289944,
+   "x_cut_AU": 28.949078841425486,
+   "g_run": [
+    0.8337565663850114,
+    1.2424695769164422
+   ],
+   "propellant_at_cut_t": 4422.945814769864,
+   "can_stop": true,
+   "coast_days": 0.0,
+   "brake_days": 12.308793916330844,
+   "brake_g": [
+    0.7451032402179533,
+    1.1103578010145123
+   ],
+   "brake_AU": 35.7166881120359,
+   "stop_AU": 64.66576695346151,
+   "overshoot_AU": 19.665766953461514,
+   "propellant_left_t": 322.73984739019033,
+   "stopped_day": 23.308793916330842,
+   "home": {
+    "dv_left_km_s": 929.5579496248413,
+    "cruise_km_s": 464.77897481242064,
+    "days": 237.17623523424118,
+    "back_to_anchorage_days": 73.26154685964022,
+    "ballistic_from_rest": {
+     "years": 91.85215605749487,
+     "arrival_km_s": 41.824686001245325
+    },
+    "resupply_for_0016c_return_t": 3705.7161874242756
+   },
+   "crew": {
+    "natural": {
+     "sustainable": true,
+     "operational": true,
+     "passenger": true
+    },
+    "stack": {
+     "sustainable": true,
+     "operational": true,
+     "passenger": true
+    }
+   }
+  },
+  {
+   "cut_day": 11.4,
+   "after": "rated",
+   "v_cut_c": 0.03285081920070983,
+   "x_cut_AU": 31.175029668204722,
+   "g_run": [
+    0.8337565663850114,
+    1.265019428997834
+   ],
+   "propellant_at_cut_t": 4200.758389852404,
+   "can_stop": true,
+   "coast_days": 0.0,
+   "brake_days": 12.528994952869843,
+   "brake_g": [
+    0.7586262818798503,
+    1.1510277995018985
+   ],
+   "brake_AU": 38.10080657561183,
+   "stop_AU": 69.27583624381647,
+   "overshoot_AU": 24.27583624381647,
+   "propellant_left_t": 27.200832529990294,
+   "stopped_day": 23.928994952869843,
+   "home": {
+    "dv_left_km_s": 79.77105240022631,
+    "cruise_km_s": 39.885526200113155,
+    "days": 2963.8988052923614,
+    "back_to_anchorage_days": 1053.8299638481108,
+    "ballistic_from_rest": {
+     "years": 101.85557837097878,
+     "arrival_km_s": 41.822128634270065
+    },
+    "resupply_for_0016c_return_t": 4001.2552022844757
+   },
+   "crew": {
+    "natural": {
+     "sustainable": false,
+     "operational": true,
+     "passenger": true
+    },
+    "stack": {
+     "sustainable": true,
+     "operational": true,
+     "passenger": true
+    }
+   }
+  },
+  {
+   "cut_day": 11.0,
+   "after": "turn",
+   "v_cut_c": 0.031433527213289944,
+   "x_cut_AU": 28.949078841425486,
+   "g_run": [
+    0.8337565663850114,
+    1.2424695769164422
+   ],
+   "propellant_at_cut_t": 4422.945814769864,
+   "can_stop": true,
+   "coast_days": 0.0,
+   "brake_days": 7.381526598821469,
+   "brake_g": [
+    1.2424695769164422,
+    1.8515364217834116
+   ],
+   "brake_AU": 21.41913136838695,
+   "stop_AU": 50.368210209812524,
+   "overshoot_AU": 5.368210209812524,
+   "propellant_left_t": 322.7398473901758,
+   "stopped_day": 18.381526598821466,
+   "home": {
+    "dv_left_km_s": 929.557949624806,
+    "cruise_km_s": 464.778974812403,
+    "days": 183.91306345803457,
+    "back_to_anchorage_days": 19.998375083427376,
+    "ballistic_from_rest": {
+     "years": 63.1170431211499,
+     "arrival_km_s": 41.639172931233176
+    },
+    "resupply_for_0016c_return_t": 3705.71618742429
+   },
+   "crew": {
+    "natural": {
+     "sustainable": false,
+     "operational": false,
+     "passenger": false
+    },
+    "stack": {
+     "sustainable": true,
+     "operational": true,
+     "passenger": true
+    }
+   }
+  }
+ ],
+ "latest_cut_that_stops_day": 11.437180662760511,
+ "dust": [
+  {
+   "v_c": 0.016,
+   "largest_stopped_kg": 7.282277587738166e-09,
+   "grain_energy_vs_reference": 1.0,
+   "breaching_per_m2_per_AU_40AU": 0.021348478719309737
+  },
+  {
+   "v_c": 0.031433527213289944,
+   "largest_stopped_kg": 1.886778684825259e-09,
+   "grain_energy_vs_reference": 3.8596352854243725,
+   "breaching_per_m2_per_AU_40AU": 0.0662635253696537
+  }
+ ],
+ "headline": {
+  "reference_each_way_days": 25.21985571004294,
+  "day11_stop_AU": 64.66576695346151,
+  "day11_overshoot_AU": 19.665766953461514,
+  "day11_left_t": 322.73984739019033,
+  "day11_turn_brake_g_peak": 1.8515364217834116
+ }
+}

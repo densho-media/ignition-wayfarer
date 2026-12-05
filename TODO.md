@@ -189,8 +189,8 @@ current ship. Work below starts only as an authorized goal (Goal Driver issue) o
 **A — author decisions**
 - [ ] **XA-1 First Ignition canon reconciliation.** `lab/studies/first-ignition-d/CANON_RECONCILIATION.md`: the told story against
       the Concept D candidate (acceleration, speed, duration, structure, crew, reaction mass, heat, braking, return), the 1.93 G peak
-      against the 1.5 G sustained qualification, questions A1 to A4. The candidate is not canon until the author decides.
-- [ ] **XA-2 Burnmod canon write-back** (was FX-H5): Burnmod mechanisms to Technology `30_BIOTECH_BIOMODS`, the crew envelope to S&E,
+      against the 1.5 G sustained qualification, questions A1 to A4. The candidate is not canon until the author decides. Whole-mission consequences of a burn toward day 11 against the 0.016 c reference: `MISSION_CONSEQUENCES.md` (M1-M4).
+- [ ] **XA-2 Burnmod canon write-back** (was FX-H5): proposal `lab/studies/human-acceleration/CANON_WRITEBACK.md` (mechanisms, provisional numbers and evidence kept apart; W1-W4). Burnmod mechanisms to Technology `30_BIOTECH_BIOMODS`, the crew envelope to S&E,
       the Laisa-guided treatment to Tale; the workbooks are not editable from cloud sessions, so exact rows go to the owner.
 
 **D — external dependencies**

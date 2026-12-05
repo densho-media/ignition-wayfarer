@@ -42,3 +42,5 @@ because the D ship carries the same tank on a lighter dry mass.
 ## Canon reconciliation
 
 `CANON_RECONCILIATION.md` compares the told Y155 First Ignition with this candidate quantity by quantity and lists the author questions (TODO X, XA-1). The candidate is not canon.
+
+Mission consequences of a burn toward day 11, against the 0.016 c reference mission: `MISSION_CONSEQUENCES.md` (`mission.py`).
