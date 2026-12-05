@@ -398,7 +398,7 @@ def main():
         if bpy.data.collections.get(n):
             instance(bpy.data.collections[n], f'DC_{n}', (0, 0, 0), dc)
     hs3 = coll('FDA5_HUMAN_SCALE_HUB', None); sd.collection.children.link(hs3); human(hs3, (-172.5, -2.0, 1.25), 'HUMAN_SCALE_HUB_DECK')
-    cd = camera('CAM_FDA5_DISTRICT_CUTAWAY', cams, (-150, -34, 30), (-178, 0, 0), lens=30); sd.camera = cd
+    cd = camera('CAM_FDA5_DISTRICT_CUTAWAY', cams, (-205, -58, 46), (-176, 0, 4), lens=30); sd.camera = cd
     renders.append((sd, cd, 'fda5_district_cutaway'))
     # comparisons with WSI-1.1
     ship_c = [c for c in gen.children_recursive if c.name.split('.')[0] == '10_SHIP'][0]
