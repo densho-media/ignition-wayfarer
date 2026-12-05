@@ -30,11 +30,15 @@ Establish the scientific, technological and architectural basis for the next Way
 
 - One coupled closure for every candidate; WSI-1.1 reproduced to 0.16 t.
 - Preferred direction: Fiji Lattice Core in the canon topology with FT-12 to FT-15 and FD-S1; 0.25 g sustained as the next design point,
-  0.5 g stretch, 1-1.5 g as surge (REPORT section 11). Awaiting owner review.
+  0.5 g stretch, 1-1.5 g as surge (REPORT section 11).
+- **Owner 2026-12-05 08:08Z: design point 0.5 g sustained** (card option B). Phase I point F3 at 0.5 g: departure 23,674 t (+45 %),
+  thrust 116 MN, fusion 1,393 TW, absorbed 55.7 GW, HOT area 1.2x at 2,400 K, drive 1,998 t, P21b allowance 147 ppm. It needs all of
+  FT-12 to FT-15 (the canon-physics F0 at 0.5 g is 36,467 t with 5.9x HOT area). Detailed propulsion implementation (Phase II) waits
+  for the owner's brief.
 
 ## Open owner questions
 
-1. Design point: 0.25 g sustained (recommended), 0.5 g, or keep 0.136 g and add only the surge mode?
+1. Design point: ANSWERED 2026-12-05, 0.5 g sustained.
 2. Accept FT-12 to FT-15 as the declared Track F advances (PROPOSED in `register_proposals.toml`)?
 3. Close Tale WTF-11 (0.16c) as resolved in Drive?
 4. The Fiji magnitude conflict (REC-1..5) is still open from Vertex 1.6/1.6A.
