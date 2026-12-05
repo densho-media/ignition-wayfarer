@@ -1,0 +1,66 @@
+# FDA Phase I proposed technology-register entries (PROPOSED, not applied to data/technology_register.toml). Track F.
+# Format of data/technology_register.toml. Values from work/fiji-drive-architecture/results/fda.json. No property is added to the
+# Fiji material: each entry is a separate advance with its own principle, precedent and failure consequence.
+
+[[technology]]
+id = "FT-12"
+name = "Shadowed open Fiji lattice"
+status = "PROPOSED"
+level = "C"
+principle = "Neutral radiation (bremsstrahlung, synchrotron, D-D neutrons) leaves the burn in straight lines; absorbed heat = radiated share x hardware solid-angle share x deposited share. Fields do not change it."
+precedent = "Shadow shields of space reactors (SNAP-10A, Kilopower), divertor shadowing, Vertex 1.6A: only the lattice in the shield shadow (FG-5) survives its face flux."
+limitation = "Drawn geometries: Vertex compact 64 % of directions hit hardware; FDP-1 stand-off loops 1.95 %; an open aft cage 0.2 %. A field strong enough to shape the burn needs material near it."
+advance = "A lattice and coil set that makes the canon field at the burn while the hardware in sight of it subtends at most 5e-4 of the sky (with FT-13 depositing at most 10 % of what it intercepts): solid angle x deposited share <= 1.9e-4."
+adopted = { solid_angle_share = 5.0e-4, required_omega_x_deposit = 1.9e-4 }
+dependents = ["FT-00 absorbed_fraction 4e-5", "H6a / HOT", "P21b", "REBCO fluence (OD-024)"]
+consequence = "Without it the canon core (F1) absorbs about 4e-4 of fusion power (10x canon): 107 GW at today's power, and the ship closes only below 0.08 g."
+source = "work/fiji-drive-architecture/fda.py interception(), candidates F1/F2"
+
+[[technology]]
+id = "FT-13"
+name = "Propellant photon curtain"
+status = "PROPOSED"
+level = "C"
+principle = "Soft X-rays deposit in a few g/cm2 of hydrogen; heated propellant that leaves through the nozzle carries the energy out as exhaust enthalpy instead of into fixed hardware. Neutrons and hard X-rays pass through."
+precedent = "Gas-core and vapour-curtain concepts; ablative and transpiration cooling; Fiji 04 'radiation-to-propellant energy routing' (OPEN, proposed research path)."
+limitation = "Not demonstrated at any scale; the curtain's opacity, its heating and its mixing into the magnetic nozzle flow are unknown. It costs propellant flow that is already in the ledger only if the curtain is the reaction mass."
+advance = "A hydrogen curtain in the remaining sight lines of the open lattice that keeps at most 10 % of the intercepted soft X-ray energy in hardware and returns the rest to the exhaust; with hot-ion operation it also lets the directed efficiency reach the canon 0.8 above the 79.5 % charged ceiling at 100 keV."
+adopted = { deposited_share = 0.1 }
+dependents = ["FT-12", "directed_efficiency 0.8", "propellant flow schedule"]
+consequence = "Deposited share 1.0 instead of 0.1: absorbed fraction 1e-4 at the FT-12 geometry (2.5x canon); directed efficiency limited by the charged share (0.795 at 100 keV 1:1)."
+source = "work/fiji-drive-architecture/fda.py interception(), physics_limits()"
+
+[[technology]]
+id = "FT-14"
+name = "High-specific-strength field cage"
+status = "PROPOSED"
+level = "C"
+principle = "Virial theorem: a structure holding stored magnetic energy W needs at least W / (sigma/rho) of tension-loaded mass. 150 T is 9 GPa of magnetic pressure (Fiji 04 P6, OPEN FUNDAMENTAL)."
+precedent = "High-field magnet reinforcement (stainless, Hastelloy, CFRP overbands); CNT yarns and fibres at 3-10 GPa in tests; FT-10 adopts CNT composites for stiffness only."
+limitation = "Bulk structural composites reach about 1.5 MJ/kg at failure (HM CFRP); with a 1.5 factor about 1 MJ/kg working. At 1 MJ/kg and a field extent twice the plasma volume the canon core needs about 1,000 t of cage at 261 TW, four times the 250 t drive allowance."
+advance = "A cage working at 3 MJ/kg in tension (CNT-class) with the stored field confined to about the plasma volume (extent 1.0), lattice and cryostats at 30 % of the cage mass."
+adopted = { sigma_over_rho_J_kg = 3.0e6, field_extent = 1.0, lattice_to_virial = 0.3 }
+dependents = ["drive mass (F3 806 t at 265 TW)", "closure limit 1.28-1.39 g", "FT-10"]
+consequence = "At 1 MJ/kg and extent 2 the drive is about 2.1 kt at today's power and the full-return ship closes only below 0.27 g (candidate F2)."
+source = "work/fiji-drive-architecture/fda.py drive_mass_kg(), candidates F2/F3"
+
+[[technology]]
+id = "FT-15"
+name = "2,400 K refractory HOT section"
+status = "PROPOSED"
+level = "C"
+principle = "Radiated power per area rises as T^4: 2,400 K rejects 3.16x the heat of 1,800 K on the same area."
+precedent = "Carbon-carbon and refractory-metal radiators studied for space reactors; liquid-metal loops at 1,300-1,500 K (FT-02)."
+limitation = "No flight radiator above about 1,000 K; FT-01/02/06 already stretch the HOT loop to 1,800 K."
+advance = "A HOT section and H6a transport at 2,400 K with the WSI per-watt mass scaling 1/T^4, and a refractory P13 bulkhead."
+adopted = { hot_T_K = 2400.0, k_rad_factor = 0.3164 }
+dependents = ["FT-01", "FT-02", "FT-06", "WSI-P13", "S0 / P21b", "design points above about 0.3 g"]
+consequence = "At 1,800 K the canon-drive 0.25 g ship needs 1.8x today's HOT area at the canon absorbed fraction and the 0.5 g point closes only near 2x the ship mass."
+source = "work/fiji-drive-architecture/fda.py candidate F3, requirement_map"
+
+[[requirement]]
+id = "FDA-RQ-03"
+name = "Fiji startup source or hot standby"
+status = "PROPOSED"
+statement = "Before ignition the lattice needs about 0.18 TJ of preheat to 1,000 K and, if the amplification is paid electrically, about 1 TJ of field energy; the WSI L2 (10.5 MWe) needs about 5 h and 27 h. Either a dedicated startup source or a hot standby that keeps the lattice above its 550 K release temperature between burns."
+source = "work/fiji-drive-architecture/fda.py fiji_spec()"
