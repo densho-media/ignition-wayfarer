@@ -39,9 +39,20 @@ Establish the scientific, technological and architectural basis for the next Way
 ## Open owner questions
 
 1. Design point: ANSWERED 2026-12-05, 0.5 g sustained.
-2. Accept FT-12 to FT-15 as the declared Track F advances (PROPOSED in `register_proposals.toml`)?
-3. Close Tale WTF-11 (0.16c) as resolved in Drive?
-4. The Fiji magnitude conflict (REC-1..5) is still open from Vertex 1.6/1.6A.
+2. FT-12 to FT-15: ANSWERED 2026-12-05 08:21Z (Phase II brief D3), APPROVED as working Track F assumptions, now in
+   `data/technology_register.toml` 1.5. FT-14 raised to 6 MJ/kg working by the owner card 2026-12-05 08:52Z. FT-16 (hot-ion regime,
+   nozzle efficiency 0.925) PROPOSED.
+3. WTF-11: ANSWERED (D4). 0.016 c stays and 0.16 c is retired; WTF-11 is recorded as a resolved synchronization issue in the repository
+   only. The Drive workbook is not edited in this phase.
+4. The Fiji magnitude conflict stays open (D5): the heat-controlled amplification law is kept as the Track F law, distinct from
+   conventional magnetization (which saturates near 2-3.5 T at the atomic bound); REC-1..5 remain research requirements.
+
+## Phase II (owner brief 2026-12-05 08:21Z)
+
+Work in `phase2/`: `fda2.py` → `phase2/results/fda2.json` and `layout.json`; `phase2/REPORT_P2.md`. Checkpoints CP1-CP4.
+Owner decisions: D1 0.5 g at loaded departure (constant thrust and acceleration-limited profiles both flown; 0.25 g alternative;
+1.0-1.5 g surge); D2 canon topology, Vertex stays the WSI-1.1 reference; D3 FT-12..15 approved; D4 0.016 c, WTF-11 resolved in the repo;
+D5 heat-controlled law kept. Card 2026-12-05 08:52Z: stronger field cage, FT-14 6 MJ/kg working.
 
 ## Files
 

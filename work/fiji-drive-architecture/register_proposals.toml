@@ -1,3 +1,4 @@
+# SUPERSEDED 2026-12-05: FT-12..15 are APPROVED in data/technology_register.toml 1.5 (owner Phase II brief D3); kept as the Phase I record.
 # FDA Phase I proposed technology-register entries (PROPOSED, not applied to data/technology_register.toml). Track F.
 # Format of data/technology_register.toml. Values from work/fiji-drive-architecture/results/fda.json. No property is added to the
 # Fiji material: each entry is a separate advance with its own principle, precedent and failure consequence.
