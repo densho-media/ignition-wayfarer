@@ -1,0 +1,23 @@
+# Goal Driver protected paths.
+# A pull request that adds, changes, renames or deletes a matching file
+# needs the human's `authorized` label before it can merge.
+# One pattern per line. * matches any characters, including "/".
+# .github/* and .claude/* are always protected, even if removed here.
+
+.github/*
+.claude/*
+CLAUDE.md
+AGENTS.md
+.env*
+*migrations/*
+vercel.json
+render.yaml
+LICENSE
+NOTICE
+data/wayfarer_3d.toml
+data/source_map.toml
+data/source_sync.json
+data/technology_register.toml
+references/fiction_deltas.toml
+references/baselines.json
+references/baseline_*
