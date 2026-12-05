@@ -3,7 +3,11 @@
 The first Burn Cascade chapter (lung and Breath Mod) as one guided loop in a generated 3D couch station and a 3D chest. It
 reads the same human_g.json as the engineering page (tools/story_human.py writes it); this file writes only the page.
 """
+import json
 from html import escape as esc
+from pathlib import Path
+
+COUCH = Path(__file__).resolve().parents[1] / 'lab/studies/acceleration-couch/results/couch.json'
 
 HEAD = '''
 <link rel="stylesheet" href="../ignition.css">
@@ -17,6 +21,23 @@ HEAD = '''
 
 def cls(c):
     return f'<span class="cls {c}">{c}</span>'
+
+
+def couch_html():
+    """FX-C1: the couch you lie on, as a human system (lab/studies/acceleration-couch, read only). Detail behind a disclosure."""
+    if not COUCH.exists():
+        return ''
+    C = json.loads(COUCH.read_text()); o, hl, er = C['orientation'], C['head_limbs'], C['entry_recovery']
+    rows = ''.join(f'<tr><td>{esc(i["item"])}</td><td>{esc(i["verdict"])}</td><td>{esc(i["basis"])}</td></tr>' for i in C['items'])
+    bands = ''.join(f'<li>{"up to " + str(b["up_to_g"]) + " G" if b["up_to_g"] != "any" else "at any load"}: {esc(b["what"])}</li>' for b in hl['bands'])
+    return f'''<section id="couch"><h2>The couch you lie on</h2>
+<p>The couch in the station is Wayfarer's acceleration couch, drawn from the same part list as its Blender model in the berth sector {cls("MODEL")}. It is sized as a human system against the ship's
+loads: the load goes straight through the chest, and for a 10 G emergency it trims {o["emergency_trim_deg"] - 90:.0f} degrees head-down, which in the model buys an unmodified crew member
+{o["natural_10g_operate_s"][1]:.0f} s of useful work out of the minute instead of {o["natural_10g_operate_s"][0]:.0f} s {cls("ESTIMATE")}.</p>
+<ul>{bands}</ul>
+<details><summary>Every requirement and its verdict</summary><table><thead><tr><th>Item</th><th>Verdict</th><th>Basis</th></tr></thead><tbody>{rows}</tbody></table>
+<p class="meta">The burn warning has to come {er["warning_needed_s"]:.0f} s ahead of an emergency burn. Skin pressure follows a fit to the Reswick and Rogers curve, strengths are recalled
+population values, and the clocks are the human model's; nothing here is medically validated. Study: lab/studies/acceleration-couch.</p></details></section>'''
 
 
 def build(d, out_dir, revision, built, page):
@@ -61,7 +82,7 @@ Price: {esc(M["cost"][0].lower() + M["cost"][1:])}</p>
 <p><b>How far to trust it.</b> The run uses the reduced model of the <a href="../human-g/">engineering page</a>: the breathing clock is fitted to centrifuge data, the other body clocks are
 estimates, the Burnmod values are fiction, and the 3D chest is an illustration driven by the model's oxygen number, not a simulation of tissue. The sound is synthesised: heartbeat and
 breathing follow the model's rates; the drive is heard only as vibration through the couch, because nothing carries sound outside the hull.</p>
-<p class="meta">Six more chapters follow the same loop: Burn Heart, Vascular Flow, the Web, Bone, Deep Blood, Neural Cradle. In the model a natural human on the couch works {H["couch:natural"]["op_60s"]:.1f} G for a minute; the full stack {H["couch:stack"]["op_60s"]:.1f} G.</p></section>'''
+<p class="meta">Six more chapters follow the same loop: Burn Heart, Vascular Flow, the Web, Bone, Deep Blood, Neural Cradle. In the model a natural human on the couch works {H["couch:natural"]["op_60s"]:.1f} G for a minute; the full stack {H["couch:stack"]["op_60s"]:.1f} G.</p></section>''' + couch_html()
     (out_dir / 'index.html').write_text(page('The Burn · Wayfarer', 'Take a hard burn on a Wayfarer couch as an unmodified human, look inside your chest, and fly it again with the first Burnmod.',
                                              body, 2, revision, built, HEAD, kind='sim', crumb=('Simulations', 'simulations/')))
     return True

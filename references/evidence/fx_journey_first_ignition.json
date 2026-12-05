@@ -1,0 +1,27 @@
+{
+ "task": "FORTRESS 2026-12-05 items 5-8: the seven-step journey ending on the playable First Ignition",
+ "date": "2026-12-05",
+ "evidence_class": "SW",
+ "method": "The seven journey steps (tools/wos.py JOURNEY) opened in headless Chromium with software WebGL (SwiftShader) from a local build (tools/wos.py --out runs/wos-preview) at 390x844 and 1440x900, first view after load plus 5 s, reviewed by eye. First Ignition was also played to its end through the page buttons and its window.__ignite API. Frame times are not reported: the renderer is software.",
+ "pages": [
+  {"step": 1, "path": "engineering/fusion-ignition/", "page_errors": 0, "overflow": false, "next": "The engine"},
+  {"step": 2, "path": "engineering/fusion/", "page_errors": 0, "overflow": false, "next": "Spacecraft"},
+  {"step": 3, "path": "engineering/fortress/", "page_errors": 0, "overflow": false, "next": "Human limits"},
+  {"step": 4, "path": "engineering/human-g/", "page_errors": 0, "overflow": false, "next": "The Burn Stack"},
+  {"step": 5, "path": "engineering/burn/", "page_errors": 0, "overflow": false, "next": "High-G flight"},
+  {"step": 6, "path": "engineering/flight/", "page_errors": 0, "overflow": false, "next": "First Ignition"},
+  {"step": 7, "path": "engineering/first-ignition/", "page_errors": 0, "overflow": false, "next": "End of the journey: all simulations"}
+ ],
+ "kept_state": "Burnmods fitted in The Burn (localStorage wf-burnstack) select the Burn Stack body in First Ignition: natural before, stack after window.__burn.stack() in the same browser context.",
+ "first_ignition_reproduction": {
+  "study": "lab/studies/first-ignition-d results (S2 and the day-4 pair cut)",
+  "S2_g_start": {"page": 0.8338, "study": 0.83376},
+  "S2_days_to_0016c": {"page": 6.145, "study": 6.146},
+  "pair_cut_day4_days_to_0016c": {"page": 8.290, "study": 8.292},
+  "failed_shutdown": "the supervisor reports complete; the ship stays above 0.6 G",
+  "crew_stop": "shutdown at day 0.1, diagnosis, both trip lines: drive stopped on day 0.48 to 0.76 (stack and natural), can stop and come home",
+  "unattended": "the hot loop reaches its 3,000 K ceiling on day 13.0 at 0.0387 c after 15.5 % of the radiator is isolated; the ship can no longer stop (PROTOTYPE cell-loss rate)"
+ },
+ "evidence_classes": "The plant, heat, propellant and crew limits are RESEARCH or FICTIONAL values of the named studies; event timing and people's actions are PROTOTYPE play choices (first_ignition.json play); the event is labelled CANDIDATE, not canon, on the stage and in the outcome.",
+ "open": ["Device review on real phones and GPUs (does not block).", "Sound in First Ignition.", "A Fiji Drive journey step once the Fiji Drive study publishes its page."]
+}

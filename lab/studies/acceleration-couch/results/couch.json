@@ -1,0 +1,1350 @@
+{
+ "study": "acceleration-couch",
+ "task": "FX-C1",
+ "version": 1,
+ "track": "F (research configuration Fortress-F)",
+ "levels": [
+  {
+   "id": "cruise",
+   "g": 1.5,
+   "s": 259200.0,
+   "what": "cruise, 1.5 G for days"
+  },
+  {
+   "id": "surge",
+   "g": 3.0,
+   "s": 3600.0,
+   "what": "surge, 3 G for an hour"
+  },
+  {
+   "id": "hard",
+   "g": 6.0,
+   "s": 600.0,
+   "what": "hard manoeuvre, 6 G for ten minutes"
+  },
+  {
+   "id": "emergency",
+   "g": 10.0,
+   "s": 60.0,
+   "what": "emergency, 10 G for a minute"
+  }
+ ],
+ "assume": {
+  "occupant_kg": [
+   50.0,
+   100.0
+  ],
+  "stature_m": [
+   1.55,
+   1.95
+  ],
+  "helmet_kg": 1.0,
+  "segments": {
+   "head": {
+    "share": 0.081,
+    "area_m2": 0.04
+   },
+   "trunk": {
+    "share": 0.497,
+    "area_m2": 0.17
+   },
+   "upper_arms": {
+    "share": 0.056,
+    "area_m2": 0.03
+   },
+   "forearms": {
+    "share": 0.044,
+    "area_m2": 0.034
+   },
+   "thighs": {
+    "share": 0.2,
+    "area_m2": 0.08
+   },
+   "shanks": {
+    "share": 0.122,
+    "area_m2": 0.06
+   }
+  },
+  "peak_over_mean": {
+   "flat pad": 3.0,
+   "moulded shell": 1.6,
+   "moulded shell with gel bladders": 1.3
+  },
+  "capillary_closure_mmHg": 32.0,
+  "pressure_time_ref": [
+   300.0,
+   1.0
+  ],
+  "relief_cycle_min": 10.0,
+  "neck_sustained_Nm": 25.0,
+  "head_cg_offset_m": 0.1,
+  "shoulder_Nm": 60.0,
+  "elbow_Nm": 50.0,
+  "wrist_Nm": 8.0,
+  "arm_kg_share": 0.05,
+  "forearm_hand_share": 0.022,
+  "hand_share": 0.006,
+  "arm_lever_m": 0.33,
+  "forearm_lever_m": 0.18,
+  "hand_lever_m": 0.08,
+  "useful_fraction": 0.5,
+  "trim_head_down_max_gz": 1.05,
+  "couch_moving_kg": 35.0,
+  "ultimate": 1.4,
+  "walk_m_s": 1.2,
+  "farthest_couch_m": 14.0,
+  "strap_in_s": 40.0,
+  "release_s": 2.0,
+  "swing_s": 6.0,
+  "chest_excursion_m": 0.04
+ },
+ "sweep": [
+  {
+   "body": "natural",
+   "theta_deg": 75,
+   "gz_at_10g": 2.5881904510252074,
+   "cruise": 851661.29,
+   "surge": 10767.51,
+   "hard": 441.06,
+   "emergency": 8.5
+  },
+  {
+   "body": "natural",
+   "theta_deg": 80,
+   "gz_at_10g": 1.7364817766693041,
+   "cruise": 1823353.64,
+   "surge": 14125.53,
+   "hard": 482.99,
+   "emergency": 36.7
+  },
+  {
+   "body": "natural",
+   "theta_deg": 85,
+   "gz_at_10g": 0.8715574274765814,
+   "cruise": 2429574.05,
+   "surge": 16371.58,
+   "hard": 543.85,
+   "emergency": 40.3
+  },
+  {
+   "body": "natural",
+   "theta_deg": 90,
+   "gz_at_10g": 6.123233995736766e-16,
+   "cruise": 3200000.44,
+   "surge": 19748.15,
+   "hard": 631.36,
+   "emergency": 45.4
+  },
+  {
+   "body": "natural",
+   "theta_deg": 93,
+   "gz_at_10g": -0.5233595624294384,
+   "cruise": 3932192.34,
+   "surge": 22585.44,
+   "hard": 701.71,
+   "emergency": 49.5
+  },
+  {
+   "body": "natural",
+   "theta_deg": 96,
+   "gz_at_10g": -1.0452846326765355,
+   "cruise": 5045574.19,
+   "surge": 26312.36,
+   "hard": 790.36,
+   "emergency": 54.6
+  },
+  {
+   "body": "stack",
+   "theta_deg": 75,
+   "gz_at_10g": 2.5881904510252074,
+   "cruise": null,
+   "surge": null,
+   "hard": 23610.44,
+   "emergency": 830.52
+  },
+  {
+   "body": "stack",
+   "theta_deg": 80,
+   "gz_at_10g": 1.7364817766693041,
+   "cruise": null,
+   "surge": null,
+   "hard": 29502.35,
+   "emergency": 941.05
+  },
+  {
+   "body": "stack",
+   "theta_deg": 85,
+   "gz_at_10g": 0.8715574274765814,
+   "cruise": null,
+   "surge": null,
+   "hard": 40138.49,
+   "emergency": 1110.63
+  },
+  {
+   "body": "stack",
+   "theta_deg": 90,
+   "gz_at_10g": 6.123233995736766e-16,
+   "cruise": null,
+   "surge": null,
+   "hard": 61056.4,
+   "emergency": 1373.6
+  },
+  {
+   "body": "stack",
+   "theta_deg": 93,
+   "gz_at_10g": -0.5233595624294384,
+   "cruise": null,
+   "surge": null,
+   "hard": 84409.7,
+   "emergency": 1601.59
+  },
+  {
+   "body": "stack",
+   "theta_deg": 96,
+   "gz_at_10g": -1.0452846326765355,
+   "cruise": null,
+   "surge": null,
+   "hard": 125692.98,
+   "emergency": 1910.22
+  }
+ ],
+ "orientation": {
+  "nominal_deg": 90.0,
+  "emergency_trim_deg": 96.0,
+  "hip_deg": 95.0,
+  "knee_deg": 95.0,
+  "natural_10g_operate_s": [
+   45.4,
+   54.6
+  ],
+  "rule": "The load goes straight through the chest (90 degrees) for cruise and surge. For a 10 G emergency the couch trims 6 degrees head-down: the heart-eye column turns from a loss into a small gain and the natural crew works 55 s instead of 45 s of the minute. Head-down is bounded at about -1 Gz (hanging upside down), because the model has no head-down harm (venous congestion, redout) and the bound stays inside ordinary experience. Hips and knees are bent about 95 degrees so the legs sit at heart level and the thighs carry their own weight."
+ },
+ "pressure": {
+  "rows": [
+   {
+    "level": "cruise",
+    "g": 1.5,
+    "surface": "flat pad",
+    "worst_segment": "trunk",
+    "peak_mmHg": 96.769575671285,
+    "allowable_h": 9.610917206828802,
+    "needed_h": 72.0,
+    "ok_without_relief": false
+   },
+   {
+    "level": "cruise",
+    "g": 1.5,
+    "surface": "moulded shell",
+    "worst_segment": "trunk",
+    "peak_mmHg": 51.61044035801867,
+    "allowable_h": 33.7883808052575,
+    "needed_h": 72.0,
+    "ok_without_relief": false
+   },
+   {
+    "level": "cruise",
+    "g": 1.5,
+    "surface": "moulded shell with gel bladders",
+    "worst_segment": "trunk",
+    "peak_mmHg": 41.93348279089017,
+    "allowable_h": 51.182399326307234,
+    "needed_h": 72.0,
+    "ok_without_relief": false
+   },
+   {
+    "level": "surge",
+    "g": 3.0,
+    "surface": "flat pad",
+    "worst_segment": "trunk",
+    "peak_mmHg": 193.53915134257,
+    "allowable_h": 2.4027293017072004,
+    "needed_h": 1.0,
+    "ok_without_relief": true
+   },
+   {
+    "level": "surge",
+    "g": 3.0,
+    "surface": "moulded shell",
+    "worst_segment": "trunk",
+    "peak_mmHg": 103.22088071603734,
+    "allowable_h": 8.447095201314376,
+    "needed_h": 1.0,
+    "ok_without_relief": true
+   },
+   {
+    "level": "surge",
+    "g": 3.0,
+    "surface": "moulded shell with gel bladders",
+    "worst_segment": "trunk",
+    "peak_mmHg": 83.86696558178033,
+    "allowable_h": 12.795599831576808,
+    "needed_h": 1.0,
+    "ok_without_relief": true
+   },
+   {
+    "level": "hard",
+    "g": 6.0,
+    "surface": "flat pad",
+    "worst_segment": "trunk",
+    "peak_mmHg": 387.07830268514,
+    "allowable_h": 0.6006823254268001,
+    "needed_h": 0.16666666666666666,
+    "ok_without_relief": true
+   },
+   {
+    "level": "hard",
+    "g": 6.0,
+    "surface": "moulded shell",
+    "worst_segment": "trunk",
+    "peak_mmHg": 206.44176143207468,
+    "allowable_h": 2.111773800328594,
+    "needed_h": 0.16666666666666666,
+    "ok_without_relief": true
+   },
+   {
+    "level": "hard",
+    "g": 6.0,
+    "surface": "moulded shell with gel bladders",
+    "worst_segment": "trunk",
+    "peak_mmHg": 167.73393116356067,
+    "allowable_h": 3.198899957894202,
+    "needed_h": 0.16666666666666666,
+    "ok_without_relief": true
+   },
+   {
+    "level": "emergency",
+    "g": 10.0,
+    "surface": "flat pad",
+    "worst_segment": "trunk",
+    "peak_mmHg": 645.1305044752334,
+    "allowable_h": 0.21624563715364803,
+    "needed_h": 0.016666666666666666,
+    "ok_without_relief": true
+   },
+   {
+    "level": "emergency",
+    "g": 10.0,
+    "surface": "moulded shell",
+    "worst_segment": "trunk",
+    "peak_mmHg": 344.0696023867911,
+    "allowable_h": 0.760238568118294,
+    "needed_h": 0.016666666666666666,
+    "ok_without_relief": true
+   },
+   {
+    "level": "emergency",
+    "g": 10.0,
+    "surface": "moulded shell with gel bladders",
+    "worst_segment": "trunk",
+    "peak_mmHg": 279.55655193926776,
+    "allowable_h": 1.1516039848419128,
+    "needed_h": 0.016666666666666666,
+    "ok_without_relief": true
+   }
+  ],
+  "chosen": "moulded shell with gel bladders",
+  "chosen_rows": [
+   {
+    "level": "cruise",
+    "g": 1.5,
+    "surface": "moulded shell with gel bladders",
+    "worst_segment": "trunk",
+    "peak_mmHg": 41.93348279089017,
+    "allowable_h": 51.182399326307234,
+    "needed_h": 72.0,
+    "ok_without_relief": false
+   },
+   {
+    "level": "surge",
+    "g": 3.0,
+    "surface": "moulded shell with gel bladders",
+    "worst_segment": "trunk",
+    "peak_mmHg": 83.86696558178033,
+    "allowable_h": 12.795599831576808,
+    "needed_h": 1.0,
+    "ok_without_relief": true
+   },
+   {
+    "level": "hard",
+    "g": 6.0,
+    "surface": "moulded shell with gel bladders",
+    "worst_segment": "trunk",
+    "peak_mmHg": 167.73393116356067,
+    "allowable_h": 3.198899957894202,
+    "needed_h": 0.16666666666666666,
+    "ok_without_relief": true
+   },
+   {
+    "level": "emergency",
+    "g": 10.0,
+    "surface": "moulded shell with gel bladders",
+    "worst_segment": "trunk",
+    "peak_mmHg": 279.55655193926776,
+    "allowable_h": 1.1516039848419128,
+    "needed_h": 0.016666666666666666,
+    "ok_without_relief": true
+   }
+  ],
+  "relief": "alternating bladders unload each zone for 2 of every 10 min; the clock of each zone runs only while it is loaded, so the cruise exposure becomes 80 % of the time at the peak pressure",
+  "finding": "Only the cruise case needs relief: at 1.5 G for days even the best surface passes the capillary closure pressure under the trunk (42 mmHg against 32), and the pressure-time curve allows 51 h, so the bladders cycle and the crew turn every few hours. 3 G for an hour and 10 G for a minute stay inside the curve on a moulded shell with gel."
+ },
+ "head_limbs": {
+  "head_weight_N_per_g": 89.24051499999999,
+  "turn_30deg_max_g": 2.8014181675217817,
+  "turn_10deg_max_g": 8.066362127033381,
+  "bands": [
+   {
+    "up_to_g": 1.9,
+    "what": "whole-arm reach: touch panels, hatches, the medical kit"
+   },
+   {
+    "up_to_g": 6.4,
+    "what": "forearm on the rest: side sticks, keys under the hand"
+   },
+   {
+    "up_to_g": 8.5,
+    "what": "wrist lifts the hand: stick moves, thumb keys"
+   },
+   {
+    "up_to_g": "any",
+    "what": "the hand resting on the grip: isometric force stick (under 15 N), thumb keys, voice and gaze select; nothing is lifted"
+   }
+  ],
+  "spine": {
+   "gx_g": 10.0,
+   "axial_N_at_trim": 615.0444325822403,
+   "note": "with the load through the chest the shell carries the spine along its whole length; the head-down trim puts the spine in light traction (615 N), far from the kN loads that injure it"
+  },
+  "gaze_cone_deg": 15,
+  "rule": "The head lies in a cradle with side bolsters; above 2.8 G a 30 degree head turn costs more than half the sustained neck strength, so every display a crew member needs sits inside a 15 degree gaze cone straight ahead."
+ },
+ "restraints": {
+  "harness": "five-point, single rotary buckle, shoulder straps over the clavicles to the hips, sternum and belly free",
+  "chest_free_m": 0.06,
+  "pair_trip_lateral_g": 0.0360854012752892,
+  "rebound": "thrust falls over 1.4 s (FDA R8) against a cushion period near 0.15 s, so the body follows the cushion out without a rebound; the harness is snug only at 0 G and in the pair trip (0.036 G sideways at the ends)",
+  "rule": "Under thrust the body lies in the shell and the harness carries almost nothing; it exists for 0 G, turns and shutdown. It leaves 60 mm of free chest rise, half again a resting breath, because breathing is the first limit on a couch."
+ },
+ "stack_medical": {
+  "stack": [
+   "every Burnmod is fitted inside the same couch; only the trim and the bladder schedule change",
+   "Breath Mod: no strap over the chest, so the stiffened lung compartments are not loaded from the front",
+   "Burn Heart and Vascular Flow: wrist and ear sensors read the pressure the stack is raising",
+   "the Web: bladders cycle faster, because the organs that hang on it are heavier for longer",
+   "stack crews outlast the ship: 18 G for a minute in the model, so the couch, not the body, sets the structural load"
+  ],
+  "monitoring": [
+   "ECG electrodes in the back shell",
+   "pulse oximeter and temperature in the head cradle (ear and forehead)",
+   "breathing from strain gauges in the harness",
+   "wrist tonometry for arterial pressure",
+   "eye-level pressure, breathing reserve and capability from the human model running on these signals"
+  ],
+  "access": "the side rails fold down: the physician reaches both forearms (intravenous and arterial lines through the arm rests), the chest and the airway without unstrapping; a crash cart docks at the foot",
+  "rule": "Dr. Laisa Tawake sets every crew member a trim, a bladder schedule and an alarm threshold from their own fitted model."
+ },
+ "controls": {
+  "stations": [
+   {
+    "g": "<= 1.9",
+    "how": "whole arm: the arch display is a touch panel, every control in reach"
+   },
+   {
+    "g": "<= 6.4",
+    "how": "forearms down: two side sticks and eight thumb keys at the ends of the arm rests"
+   },
+   {
+    "g": "<= 8.5",
+    "how": "wrist: the sticks move, the thumb keys press"
+   },
+   {
+    "g": "above 8.5",
+    "how": "the sticks become force sticks under a resting hand (under 15 N), gaze select inside the 15 degree cone, voice"
+   }
+  ],
+  "rule": "The same three controls work at every level, so nothing has to be learned at the moment the load rises."
+ },
+ "entry_recovery": {
+  "warning_needed_s": 51.66666666666667,
+  "walk_s": 11.666666666666668,
+  "strap_in_s": 40.0,
+  "release_s": 2.0,
+  "swing_s": 6.0,
+  "recovery": [
+   {
+    "body": "natural",
+    "level": "surge",
+    "strain_after": 0.18231103684601063,
+    "recover_h": 0.35
+   },
+   {
+    "body": "natural",
+    "level": "hard",
+    "strain_after": 0.7501890225843199,
+    "recover_h": 0.38333333333333336
+   },
+   {
+    "body": "natural",
+    "level": "emergency",
+    "strain_after": 0.45865402775767655,
+    "recover_h": 0.2
+   },
+   {
+    "body": "stack",
+    "level": "surge",
+    "strain_after": 0.0,
+    "recover_h": 0.0
+   },
+   {
+    "body": "stack",
+    "level": "hard",
+    "strain_after": 0.009827729056581578,
+    "recover_h": 0.016666666666666666
+   },
+   {
+    "body": "stack",
+    "level": "emergency",
+    "strain_after": 0.037360543030371944,
+    "recover_h": 0.016666666666666666
+   }
+  ],
+  "recovery_note": "Recovery: the couch stays reclined while the ring spins up; in the model an unmodified crew member sheds nine tenths of the strain of a surge, a hard manoeuvre or an emergency minute in 12 to 23 min, a stack crew in about a minute.",
+  "rule": "Entry: the couch stands upright under ring gravity like a seat; sit, legs in, one buckle, umbilical clicks in the rest (40 s trained). The ship needs 52 s of warning before an emergency burn, from the farthest berth. Exit: one turn of the buckle, the couch swings upright in 6 s. Under thrust the ring is stopped and the aft bulkhead is the floor, so leaving a couch is possible up to cruise only; above it the crew stays down."
+ },
+ "structure": {
+  "design_load_kN": 18.5345685,
+  "basis": "100 kg occupant and 35 kg of moving couch at 10 G (the ship limit) times 1.4",
+  "note": "the body with the full stack outlasts the ship, so the ship limit sets the couch load; mounts follow fortress-qualification"
+ },
+ "parts": [
+  {
+   "name": "shell_back",
+   "kind": "box",
+   "pos": [
+    0,
+    -0.07,
+    -0.08
+   ],
+   "size": [
+    0.6,
+    0.08,
+    0.95
+   ],
+   "rot_deg": [
+    0,
+    0,
+    0
+   ],
+   "mat": "shell"
+  },
+  {
+   "name": "shell_seat",
+   "kind": "box",
+   "pos": [
+    0,
+    -0.03,
+    0.42
+   ],
+   "size": [
+    0.5,
+    0.08,
+    0.2
+   ],
+   "rot_deg": [
+    -20,
+    0,
+    0
+   ],
+   "mat": "shell"
+  },
+  {
+   "name": "shell_thigh",
+   "kind": "box",
+   "pos": [
+    0,
+    0.23,
+    0.57
+   ],
+   "size": [
+    0.48,
+    0.07,
+    0.58
+   ],
+   "rot_deg": [
+    -45,
+    0,
+    0
+   ],
+   "mat": "shell"
+  },
+  {
+   "name": "shell_calf",
+   "kind": "box",
+   "pos": [
+    0,
+    0.4,
+    1.0
+   ],
+   "size": [
+    0.44,
+    0.07,
+    0.52
+   ],
+   "rot_deg": [
+    0,
+    0,
+    0
+   ],
+   "mat": "shell"
+  },
+  {
+   "name": "gel_back",
+   "kind": "box",
+   "pos": [
+    0,
+    -0.015,
+    -0.08
+   ],
+   "size": [
+    0.52,
+    0.035,
+    0.88
+   ],
+   "rot_deg": [
+    0,
+    0,
+    0
+   ],
+   "mat": "gel"
+  },
+  {
+   "name": "gel_thigh",
+   "kind": "box",
+   "pos": [
+    0,
+    0.265,
+    0.535
+   ],
+   "size": [
+    0.42,
+    0.03,
+    0.5
+   ],
+   "rot_deg": [
+    -45,
+    0,
+    0
+   ],
+   "mat": "gel"
+  },
+  {
+   "name": "gel_calf",
+   "kind": "box",
+   "pos": [
+    0,
+    0.445,
+    1.0
+   ],
+   "size": [
+    0.38,
+    0.03,
+    0.46
+   ],
+   "rot_deg": [
+    0,
+    0,
+    0
+   ],
+   "mat": "gel"
+  },
+  {
+   "name": "head_cradle",
+   "kind": "box",
+   "pos": [
+    0,
+    -0.04,
+    -0.66
+   ],
+   "size": [
+    0.3,
+    0.06,
+    0.3
+   ],
+   "rot_deg": [
+    0,
+    0,
+    0
+   ],
+   "mat": "shell"
+  },
+  {
+   "name": "head_bolster_l",
+   "kind": "box",
+   "pos": [
+    -0.14,
+    0.05,
+    -0.64
+   ],
+   "size": [
+    0.05,
+    0.16,
+    0.26
+   ],
+   "rot_deg": [
+    0,
+    0,
+    0
+   ],
+   "mat": "gel"
+  },
+  {
+   "name": "ear_sensor_l",
+   "kind": "cyl",
+   "pos": [
+    -0.115,
+    0.07,
+    -0.6
+   ],
+   "size": [
+    0.022,
+    0.012,
+    0.022
+   ],
+   "rot_deg": [
+    0,
+    0,
+    90
+   ],
+   "mat": "sensor"
+  },
+  {
+   "name": "head_bolster_r",
+   "kind": "box",
+   "pos": [
+    0.14,
+    0.05,
+    -0.64
+   ],
+   "size": [
+    0.05,
+    0.16,
+    0.26
+   ],
+   "rot_deg": [
+    0,
+    0,
+    0
+   ],
+   "mat": "gel"
+  },
+  {
+   "name": "ear_sensor_r",
+   "kind": "cyl",
+   "pos": [
+    0.115,
+    0.07,
+    -0.6
+   ],
+   "size": [
+    0.022,
+    0.012,
+    0.022
+   ],
+   "rot_deg": [
+    0,
+    0,
+    90
+   ],
+   "mat": "sensor"
+  },
+  {
+   "name": "rail_l",
+   "kind": "box",
+   "pos": [
+    -0.34,
+    0.0,
+    0.1
+   ],
+   "size": [
+    0.04,
+    0.1,
+    1.3
+   ],
+   "rot_deg": [
+    0,
+    0,
+    0
+   ],
+   "mat": "frame"
+  },
+  {
+   "name": "armrest_l",
+   "kind": "box",
+   "pos": [
+    -0.3,
+    0.05,
+    0.16
+   ],
+   "size": [
+    0.12,
+    0.06,
+    0.5
+   ],
+   "rot_deg": [
+    0,
+    0,
+    0
+   ],
+   "mat": "pad"
+  },
+  {
+   "name": "stick_l",
+   "kind": "cyl",
+   "pos": [
+    -0.31,
+    0.14,
+    0.43
+   ],
+   "size": [
+    0.018,
+    0.12,
+    0.018
+   ],
+   "rot_deg": [
+    0,
+    0,
+    0
+   ],
+   "mat": "frame"
+  },
+  {
+   "name": "stick_grip_l",
+   "kind": "sph",
+   "pos": [
+    -0.31,
+    0.21,
+    0.43
+   ],
+   "size": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "rot_deg": [
+    0,
+    0,
+    0
+   ],
+   "mat": "accent"
+  },
+  {
+   "name": "keys_l",
+   "kind": "box",
+   "pos": [
+    -0.31,
+    0.085,
+    0.36
+   ],
+   "size": [
+    0.07,
+    0.012,
+    0.07
+   ],
+   "rot_deg": [
+    0,
+    0,
+    0
+   ],
+   "mat": "accent"
+  },
+  {
+   "name": "arm_line_l",
+   "kind": "cyl",
+   "pos": [
+    -0.3,
+    0.085,
+    0.05
+   ],
+   "size": [
+    0.012,
+    0.1,
+    0.012
+   ],
+   "rot_deg": [
+    90,
+    0,
+    0
+   ],
+   "mat": "sensor"
+  },
+  {
+   "name": "rail_r",
+   "kind": "box",
+   "pos": [
+    0.34,
+    0.0,
+    0.1
+   ],
+   "size": [
+    0.04,
+    0.1,
+    1.3
+   ],
+   "rot_deg": [
+    0,
+    0,
+    0
+   ],
+   "mat": "frame"
+  },
+  {
+   "name": "armrest_r",
+   "kind": "box",
+   "pos": [
+    0.3,
+    0.05,
+    0.16
+   ],
+   "size": [
+    0.12,
+    0.06,
+    0.5
+   ],
+   "rot_deg": [
+    0,
+    0,
+    0
+   ],
+   "mat": "pad"
+  },
+  {
+   "name": "stick_r",
+   "kind": "cyl",
+   "pos": [
+    0.31,
+    0.14,
+    0.43
+   ],
+   "size": [
+    0.018,
+    0.12,
+    0.018
+   ],
+   "rot_deg": [
+    0,
+    0,
+    0
+   ],
+   "mat": "frame"
+  },
+  {
+   "name": "stick_grip_r",
+   "kind": "sph",
+   "pos": [
+    0.31,
+    0.21,
+    0.43
+   ],
+   "size": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "rot_deg": [
+    0,
+    0,
+    0
+   ],
+   "mat": "accent"
+  },
+  {
+   "name": "keys_r",
+   "kind": "box",
+   "pos": [
+    0.31,
+    0.085,
+    0.36
+   ],
+   "size": [
+    0.07,
+    0.012,
+    0.07
+   ],
+   "rot_deg": [
+    0,
+    0,
+    0
+   ],
+   "mat": "accent"
+  },
+  {
+   "name": "arm_line_r",
+   "kind": "cyl",
+   "pos": [
+    0.3,
+    0.085,
+    0.05
+   ],
+   "size": [
+    0.012,
+    0.1,
+    0.012
+   ],
+   "rot_deg": [
+    90,
+    0,
+    0
+   ],
+   "mat": "sensor"
+  },
+  {
+   "name": "strap_shoulder_l",
+   "kind": "box",
+   "pos": [
+    -0.09,
+    0.14,
+    -0.16
+   ],
+   "size": [
+    0.045,
+    0.01,
+    0.48
+   ],
+   "rot_deg": [
+    8,
+    6,
+    0
+   ],
+   "mat": "strap"
+  },
+  {
+   "name": "strap_shoulder_r",
+   "kind": "box",
+   "pos": [
+    0.09,
+    0.14,
+    -0.16
+   ],
+   "size": [
+    0.045,
+    0.01,
+    0.48
+   ],
+   "rot_deg": [
+    8,
+    -6,
+    0
+   ],
+   "mat": "strap"
+  },
+  {
+   "name": "strap_lap",
+   "kind": "box",
+   "pos": [
+    0,
+    0.16,
+    0.18
+   ],
+   "size": [
+    0.42,
+    0.01,
+    0.05
+   ],
+   "rot_deg": [
+    0,
+    0,
+    0
+   ],
+   "mat": "strap"
+  },
+  {
+   "name": "strap_crotch",
+   "kind": "box",
+   "pos": [
+    0,
+    0.12,
+    0.3
+   ],
+   "size": [
+    0.045,
+    0.01,
+    0.18
+   ],
+   "rot_deg": [
+    -30,
+    0,
+    0
+   ],
+   "mat": "strap"
+  },
+  {
+   "name": "buckle",
+   "kind": "cyl",
+   "pos": [
+    0,
+    0.235,
+    0.1
+   ],
+   "size": [
+    0.045,
+    0.02,
+    0.045
+   ],
+   "rot_deg": [
+    0,
+    0,
+    0
+   ],
+   "mat": "frame"
+  },
+  {
+   "name": "yoke",
+   "kind": "box",
+   "pos": [
+    0,
+    -0.2,
+    0.25
+   ],
+   "size": [
+    0.72,
+    0.08,
+    1.6
+   ],
+   "rot_deg": [
+    0,
+    0,
+    0
+   ],
+   "mat": "frame"
+  },
+  {
+   "name": "legrest_strut_l",
+   "kind": "box",
+   "pos": [
+    -0.17,
+    0.1,
+    1.02
+   ],
+   "size": [
+    0.04,
+    0.56,
+    0.05
+   ],
+   "rot_deg": [
+    0,
+    0,
+    0
+   ],
+   "mat": "frame"
+  },
+  {
+   "name": "legrest_strut_r",
+   "kind": "box",
+   "pos": [
+    0.17,
+    0.1,
+    1.02
+   ],
+   "size": [
+    0.04,
+    0.56,
+    0.05
+   ],
+   "rot_deg": [
+    0,
+    0,
+    0
+   ],
+   "mat": "frame"
+  },
+  {
+   "name": "trunnion_l",
+   "kind": "cyl",
+   "pos": [
+    -0.38,
+    -0.18,
+    0.25
+   ],
+   "size": [
+    0.06,
+    0.05,
+    0.06
+   ],
+   "rot_deg": [
+    0,
+    0,
+    90
+   ],
+   "mat": "frame"
+  },
+  {
+   "name": "trunnion_r",
+   "kind": "cyl",
+   "pos": [
+    0.38,
+    -0.18,
+    0.25
+   ],
+   "size": [
+    0.06,
+    0.05,
+    0.06
+   ],
+   "rot_deg": [
+    0,
+    0,
+    90
+   ],
+   "mat": "frame"
+  },
+  {
+   "name": "umbilical",
+   "kind": "cyl",
+   "pos": [
+    0.28,
+    -0.14,
+    0.62
+   ],
+   "size": [
+    0.025,
+    0.4,
+    0.025
+   ],
+   "rot_deg": [
+    90,
+    0,
+    0
+   ],
+   "mat": "sensor"
+  },
+  {
+   "name": "arch_panel",
+   "kind": "box",
+   "pos": [
+    0,
+    0.74,
+    0.3
+   ],
+   "size": [
+    0.7,
+    0.36,
+    0.04
+   ],
+   "rot_deg": [
+    -70,
+    0,
+    0
+   ],
+   "mat": "screen"
+  },
+  {
+   "name": "arch_leg_l",
+   "kind": "box",
+   "pos": [
+    -0.375,
+    0.37,
+    0.4
+   ],
+   "size": [
+    0.03,
+    0.76,
+    0.05
+   ],
+   "rot_deg": [
+    -12,
+    0,
+    0
+   ],
+   "mat": "frame"
+  },
+  {
+   "name": "arch_leg_r",
+   "kind": "box",
+   "pos": [
+    0.375,
+    0.37,
+    0.4
+   ],
+   "size": [
+    0.03,
+    0.76,
+    0.05
+   ],
+   "rot_deg": [
+    -12,
+    0,
+    0
+   ],
+   "mat": "frame"
+  }
+ ],
+ "eye": [
+  0,
+  0.3,
+  -0.5
+ ],
+ "items": [
+  {
+   "item": "Body orientation",
+   "verdict": "QUALIFIED",
+   "basis": "The load goes straight through the chest (90 degrees) for cruise and surge. For a 10 G emergency the couch trims 6 degrees head-down: the heart-eye column turns from a loss into a small gain and the natural crew works 55 s instead of 45 s of the minute. Head-down is bounded at about -1 Gz (hanging upside down), because the model has no head-down harm (venous congestion, redout) and the bound stays inside ordinary experience. Hips and knees are bent about 95 degrees so the legs sit at heart level and the thighs carry their own weight."
+  },
+  {
+   "item": "Load distribution and skin",
+   "verdict": "QUALIFIED with a requirement",
+   "basis": "Only the cruise case needs relief: at 1.5 G for days even the best surface passes the capillary closure pressure under the trunk (42 mmHg against 32), and the pressure-time curve allows 51 h, so the bladders cycle and the crew turn every few hours. 3 G for an hour and 10 G for a minute stay inside the curve on a moulded shell with gel. Peak under the trunk: 42 mmHg at 1.5 G, 84 at 3 G, 280 at 10 G."
+  },
+  {
+   "item": "Head and neck",
+   "verdict": "QUALIFIED",
+   "basis": "The head lies in a cradle with side bolsters; above 2.8 G a 30 degree head turn costs more than half the sustained neck strength, so every display a crew member needs sits inside a 15 degree gaze cone straight ahead."
+  },
+  {
+   "item": "Spine",
+   "verdict": "QUALIFIED",
+   "basis": "with the load through the chest the shell carries the spine along its whole length; the head-down trim puts the spine in light traction (615 N), far from the kN loads that injure it"
+  },
+  {
+   "item": "Limbs and reach",
+   "verdict": "QUALIFIED",
+   "basis": "whole-arm reach: touch panels, hatches, the medical kit up to 1.9 G; forearm on the rest: side sticks, keys under the hand up to 6.4 G; wrist lifts the hand: stick moves, thumb keys up to 8.5 G; the hand resting on the grip: isometric force stick (under 15 N), thumb keys, voice and gaze select; nothing is lifted up to any G"
+  },
+  {
+   "item": "Restraints and breathing freedom",
+   "verdict": "QUALIFIED",
+   "basis": "Under thrust the body lies in the shell and the harness carries almost nothing; it exists for 0 G, turns and shutdown. It leaves 60 mm of free chest rise, half again a resting breath, because breathing is the first limit on a couch. thrust falls over 1.4 s (FDA R8) against a cushion period near 0.15 s, so the body follows the cushion out without a rebound; the harness is snug only at 0 G and in the pair trip (0.036 G sideways at the ends)"
+  },
+  {
+   "item": "Burn Stack compatibility",
+   "verdict": "QUALIFIED",
+   "basis": "every Burnmod is fitted inside the same couch; only the trim and the bladder schedule change; Breath Mod: no strap over the chest, so the stiffened lung compartments are not loaded from the front; Burn Heart and Vascular Flow: wrist and ear sensors read the pressure the stack is raising; the Web: bladders cycle faster, because the organs that hang on it are heavier for longer; stack crews outlast the ship: 18 G for a minute in the model, so the couch, not the body, sets the structural load"
+  },
+  {
+   "item": "Medical access and monitoring",
+   "verdict": "QUALIFIED",
+   "basis": "the side rails fold down: the physician reaches both forearms (intravenous and arterial lines through the arm rests), the chest and the airway without unstrapping; a crash cart docks at the foot; ECG electrodes in the back shell, pulse oximeter and temperature in the head cradle (ear and forehead), breathing from strain gauges in the harness, wrist tonometry for arterial pressure, eye-level pressure, breathing reserve and capability from the human model running on these signals"
+  },
+  {
+   "item": "Controls at high G",
+   "verdict": "QUALIFIED",
+   "basis": "<= 1.9 G: whole arm: the arch display is a touch panel, every control in reach; <= 6.4 G: forearms down: two side sticks and eight thumb keys at the ends of the arm rests; <= 8.5 G: wrist: the sticks move, the thumb keys press; above 8.5 G: the sticks become force sticks under a resting hand (under 15 N), gaze select inside the 15 degree cone, voice"
+  },
+  {
+   "item": "Entry, evacuation, recovery",
+   "verdict": "QUALIFIED with a requirement",
+   "basis": "Entry: the couch stands upright under ring gravity like a seat; sit, legs in, one buckle, umbilical clicks in the rest (40 s trained). The ship needs 52 s of warning before an emergency burn, from the farthest berth. Exit: one turn of the buckle, the couch swings upright in 6 s. Under thrust the ring is stopped and the aft bulkhead is the floor, so leaving a couch is possible up to cruise only; above it the crew stays down. Recovery: the couch stays reclined while the ring spins up; in the model an unmodified crew member sheds nine tenths of the strain of a surge, a hard manoeuvre or an emergency minute in 12 to 23 min, a stack crew in about a minute.",
+   "requirement": "the burn warning gives at least 52 s before an emergency burn"
+  },
+  {
+   "item": "Couch structure",
+   "verdict": "QUALIFIED",
+   "basis": "18.5 kN design load; the body with the full stack outlasts the ship, so the ship limit sets the couch load; mounts follow fortress-qualification"
+  },
+  {
+   "item": "Medical validation",
+   "verdict": "OPEN (Track R)",
+   "basis": "the clocks are model outputs; no part of this couch has been tested on people"
+  }
+ ],
+ "inputs_hash": "252856a8770e9ed0"
+}

@@ -30,7 +30,7 @@ MODULES = [
              {'label': 'Interior', 'icon': 'interior', 'href': 'interior/', 'paths': ['interior/']},
              {'label': 'Exterior', 'icon': 'eva', 'href': 'exterior/', 'paths': ['exterior/']}]},
     {'id': 'sims', 'label': 'Simulations', 'icon': 'sim', 'key': 'm', 'href': 'simulations/', 'station': 'Simulation Workstation',
-     'paths': ['simulations/', 'engineering/fusion-ignition/', 'engineering/fusion/', 'engineering/ignition/', 'engineering/dust/', 'engineering/human-g/', 'engineering/burn/', 'engineering/flight/', 'engineering/fortress/', 'engineering/build/', 'engineering/compare/',
+     'paths': ['simulations/', 'engineering/fusion-ignition/', 'engineering/fusion/', 'engineering/ignition/', 'engineering/dust/', 'engineering/human-g/', 'engineering/burn/', 'engineering/flight/', 'engineering/fortress/', 'engineering/first-ignition/', 'engineering/build/', 'engineering/compare/',
                'engineering/breakthrough-lab/'],
      'sub': [{'label': 'All', 'href': 'simulations/', 'paths': ['simulations/']},
              {'label': 'Fusion Ignition', 'href': 'engineering/fusion-ignition/', 'paths': ['engineering/fusion-ignition/']},
@@ -41,6 +41,7 @@ MODULES = [
              {'label': 'Human limits', 'href': 'engineering/human-g/', 'paths': ['engineering/human-g/']},
              {'label': 'High-G flight', 'href': 'engineering/flight/', 'paths': ['engineering/flight/']},
              {'label': 'Three ships', 'href': 'engineering/fortress/', 'paths': ['engineering/fortress/']},
+             {'label': 'First Ignition', 'href': 'engineering/first-ignition/', 'paths': ['engineering/first-ignition/']},
              {'label': 'Build sequence', 'href': 'engineering/build/', 'paths': ['engineering/build/']},
              {'label': 'Compare', 'href': 'engineering/compare/', 'paths': ['engineering/compare/']},
              {'label': 'Breakthrough Lab', 'href': 'engineering/breakthrough-lab/', 'paths': ['engineering/breakthrough-lab/']}]},
@@ -78,6 +79,8 @@ SIMS = [
      'line': 'Fly the ship out of a debris cloud from the couch, and find out whether your body can still decide.', 'meta': 'First person · 3D · sound optional'},
     {'href': 'engineering/fortress/', 'thumb': 'sim-fortress', 'title': 'Three ships', 'icon': 'ship',
      'line': 'Push the released ship, the Fortress variant and the 3 G requirement, and see what gives way first.', 'meta': 'Drawn in 3D from the study numbers'},
+    {'href': 'engineering/first-ignition/', 'thumb': 'sim-first-ignition', 'title': 'First Ignition', 'icon': 'propulsion',
+     'line': 'Light the drive from a couch, and try to stop it when it will not shut down.', 'meta': 'First person · 3D · candidate scenario'},
     {'href': 'engineering/build/', 'thumb': 'sim-build', 'title': 'Build sequence', 'icon': 'ship',
      'line': 'How the ship would be assembled in orbit, step by step.', 'meta': 'Ship model in 3D'},
     {'href': 'engineering/compare/', 'thumb': 'sim-compare', 'title': 'Compare', 'icon': 'engineering',
@@ -272,6 +275,7 @@ THUMBS = {
     'sim-dust': ('SIM', 'The Dust simulation: one grain hitting the shield layer at test speed and at cruise speed'),
     'sim-burn': ('ILLUSTRATIVE', 'The Burn: a chest lying on a burn couch at 6 G in 3D, ribs, lungs with air and blood, heart and vessels'),
     'sim-fortress': ('SIM', 'Three ships: the Fortress-F braced core inside the released ship, coloured by load at 1.5 G'),
+    'sim-first-ignition': ('SIM', 'First Ignition from couch 4: the drive display over the chest while the four lattices run away (candidate scenario)'),
     'sim-flight': ('SIM', "The High-G flight couch view: the pilot's tactical display with the debris cloud and the ship's path"),
     'sim-human-g': ('SIM', 'The Human limits chart: tolerable acceleration against duration for a natural human and the full Burn Stack'),
     'sim-build': ('MODEL', 'The Build sequence: the ship partly assembled'),
@@ -343,7 +347,7 @@ JOURNEY = [
     ('engineering/human-g/', 'Human limits', 'the whole envelope, and the working week'),
     ('engineering/burn/', 'The Burn Stack', 'feel a hard burn, then change the body'),
     ('engineering/flight/', 'High-G flight', 'fly the ship with the body you built'),
-    ('engineering/ignition/', 'First Ignition', 'what breaks when the drive is lit, and the story it starts'),
+    ('engineering/first-ignition/', 'First Ignition', 'light the drive, and try to stop it when it will not shut down'),
 ]
 
 

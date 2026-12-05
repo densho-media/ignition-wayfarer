@@ -4,6 +4,7 @@
 // what is seen and heard comes from senses.js. three.js loads when the page starts the scene; the page text reads without it.
 // The 3D station and the anatomy are generated here (no model file): ILLUSTRATIVE geometry, SIM numbers.
 import { init, params, newState, step, hold, envelope, column } from './human-model.js';
+import { couchParts, panoTurn } from './couch-scene.js';
 import { perceive, applyVision, Sound, Voice } from './senses.js';
 import { buildAnatomy } from './anatomy.js';
 
@@ -276,22 +277,30 @@ function buildStation() {
     const hand = new THREE.Group(); hand.position.set(sx * 0.31, 0.175, 0.41);
     hand.add(box(0.085, 0.05, 0.1, glove, 0, 0, 0)); for (let f = 0; f < 4; f++) hand.add(limb([-0.032 + f * 0.021, 0.0, 0.05], [-0.032 + f * 0.021, -0.045, 0.075], 0.011, glove));
     hand.add(limb([sx * -0.045, 0, 0.0], [sx * -0.05, -0.03, 0.06], 0.013, glove)); me.add(hand); (S.hands ||= []).push(hand);
-    const stick = new THREE.Group(); stick.position.set(sx * 0.31, 0.07, 0.44); stick.add(limb([0, 0, 0], [0, 0.12, 0], 0.017, frame), ball(0.026, 0.026, 0.026, trim, 0, 0.14, 0, 12)); sc.add(stick); (S.sticks ||= []).push(stick);
-    sc.add(box(0.17, 0.09, 0.66, pad, sx * 0.37, 0.01, 0.18), box(0.2, 0.05, 0.4, frame, sx * 0.39, -0.05, 0.3));
+    if (!D.couch) {
+      const stick = new THREE.Group(); stick.position.set(sx * 0.31, 0.07, 0.44); stick.add(limb([0, 0, 0], [0, 0.12, 0], 0.017, frame), ball(0.026, 0.026, 0.026, trim, 0, 0.14, 0, 12)); sc.add(stick);
+      sc.add(box(0.17, 0.09, 0.66, pad, sx * 0.37, 0.01, 0.18), box(0.2, 0.05, 0.4, frame, sx * 0.39, -0.05, 0.3));
+    }
     me.add(limb([sx * 0.105, 0.2, -0.36], [sx * 0.02, 0.232, -0.04], 0.021, strap));      // shoulder straps to the buckle
   }
   me.add(limb([-0.2, 0.15, 0.17], [0.2, 0.15, 0.17], 0.021, strap));
   const buckle = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.02, 20), frame); buckle.position.set(0, 0.235, -0.03); me.add(buckle);
-  // the couch
-  sc.add(box(0.62, 0.08, 1.05, pad, 0, -0.07, 0.0), box(0.5, 0.08, 0.5, pad, 0, 0.12, 1.2), box(0.74, 0.1, 1.9, frame, 0, -0.17, 0.35));
-  for (const sx of [-1, 1]) sc.add(box(0.06, 0.2, 0.34, pad, sx * 0.17, 0.3, -0.52));       // head bolsters at the edge of the view
+  // the couch: the acceleration couch of lab/studies/acceleration-couch, from the same part list the Blender variant draws (MODEL)
+  if (D.couch) S.couch = couchParts(THREE, D.couch.parts, { shell: mat('#C9CED4', { roughness: 0.5 }), gel: mat('#29384A', { roughness: 0.9 }), pad, frame, accent: trim, strap,
+    sensor: mat('#4FB8B2', { roughness: 0.6 }), screen: null });
+  else {
+    sc.add(box(0.62, 0.08, 1.05, pad, 0, -0.07, 0.0), box(0.5, 0.08, 0.5, pad, 0, 0.12, 1.2), box(0.74, 0.1, 1.9, frame, 0, -0.17, 0.35));
+    for (const sx of [-1, 1]) sc.add(box(0.06, 0.2, 0.34, pad, sx * 0.17, 0.3, -0.52));
+  }
+  if (S.couch) sc.add(S.couch);
   // the instrument arch above the chest
   S.screen = document.createElement('canvas'); S.screen.width = 1024; S.screen.height = 448;
   S.tex = new THREE.CanvasTexture(S.screen); S.tex.colorSpace = THREE.SRGBColorSpace;
   const panel = new THREE.Mesh(new THREE.PlaneGeometry(0.96, 0.42), new THREE.MeshBasicMaterial({ map: S.tex, toneMapped: false }));
-  const arch = new THREE.Group(); arch.position.set(0, 0.84, 0.3); arch.up.set(0, 0.25, -1); arch.lookAt(0, 0.3, -0.5); sc.add(arch);
-  arch.add(panel, box(1.06, 0.5, 0.05, frame, 0, 0, -0.04));
-  for (const sx of [-1, 1]) { sc.add(limb([sx * 0.47, -0.05, 0.5], [sx * 0.56, 0.84, 0.36], 0.028, frame)); arch.add(box(0.12, 0.34, 0.04, pad, sx * 0.62, 0, 0.0)); }
+  const arch = new THREE.Group(); arch.position.set(0, D.couch ? 0.74 : 0.84, 0.3); arch.up.set(0, 0.25, -1); arch.lookAt(0, 0.3, -0.5); sc.add(arch);
+  if (D.couch) panel.scale.set(0.70 / 0.96, 0.36 / 0.42, 1);          // the couch's arch panel between its legs, inside the 15 degree gaze cone
+  arch.add(panel, box(D.couch ? 0.74 : 1.06, D.couch ? 0.40 : 0.5, 0.05, frame, 0, 0, -0.04));
+  if (!D.couch) for (const sx of [-1, 1]) { sc.add(limb([sx * 0.47, -0.05, 0.5], [sx * 0.56, 0.84, 0.36], 0.028, frame)); arch.add(box(0.12, 0.34, 0.04, pad, sx * 0.62, 0, 0.0)); }
   for (let i = 0; i < 5; i++) { const led = new THREE.Mesh(new THREE.CircleGeometry(0.012, 12), new THREE.MeshBasicMaterial({ color: i < 3 ? '#7FD39B' : '#3A4654' })); led.position.set(-0.62, 0.12 - i * 0.06, 0.022); arch.add(led); }
   // the plumb tag: a card on a cord. It hangs along the load, straight toward the engine, and swings faster as the load rises
   S.tag = new THREE.Group(); S.tag.position.set(0.62, 0.8, 0.42); sc.add(S.tag);
@@ -320,12 +329,7 @@ function buildStation() {
     tex.mapping = THREE.EquirectangularReflectionMapping; tex.colorSpace = THREE.SRGBColorSpace; S.pano = tex; S.useShip = true;
     sc.background = tex; sc.backgroundIntensity = 0.85; sc.fog = null; room.visible = false; S.panoTurn(false);
   }, undefined, () => {});
-  S.panoTurn = upright => {
-    const m = new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, -1), new THREE.Vector3(-1, 0, 0));
-    if (upright) m.premultiply(new THREE.Matrix4().makeRotationX(-Math.PI / 2));
-    // three samples the background with makeRotationFromEuler(-rotation): give it the Euler of the inverse, negated
-    const e = new THREE.Euler().setFromRotationMatrix(m.invert()); sc.backgroundRotation.set(-e.x, -e.y, -e.z);
-  };
+  S.panoTurn = upright => panoTurn(THREE, sc, upright);
   S.camera.position.set(0, 0.3, -0.5); S.camera.up.set(0, 0.25, -1); S.look = new THREE.Vector3(0, 0.72, 0.66); S.camera.lookAt(S.look);
   return S;
 }

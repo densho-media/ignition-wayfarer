@@ -1,0 +1,1650 @@
+{
+ "study": "fortress-qualification",
+ "task": "FX-S8",
+ "version": 1,
+ "track": "F research configuration (Fortress-F); WSI-1.1 unchanged",
+ "cases": [
+  {
+   "id": "LC1",
+   "what": "cruise, 1.5 G for days",
+   "g": 1.5,
+   "ramp_s": 60.0,
+   "sustained": true,
+   "lateral_g": 0.05
+  },
+  {
+   "id": "LC2",
+   "what": "surge, 3 G for about an hour",
+   "g": 3.0,
+   "ramp_s": 30.0,
+   "sustained": false,
+   "lateral_g": 0.1
+  },
+  {
+   "id": "LC3",
+   "what": "emergency, 10 G for about a minute",
+   "g": 10.0,
+   "ramp_s": 20.0,
+   "sustained": false,
+   "lateral_g": 0.1
+  },
+  {
+   "id": "LC4",
+   "what": "emergency onset at the drive's fastest ramp (R8, 1.4 s)",
+   "g": 10.0,
+   "ramp_s": 1.4,
+   "sustained": false,
+   "lateral_g": 0.1
+  },
+  {
+   "id": "LC5",
+   "what": "diagonal-pair trip at 10 G (Concept D): half the thrust for 0.2 s on one side",
+   "g": 10.0,
+   "ramp_s": 0.2,
+   "sustained": false,
+   "lateral_g": null
+  }
+ ],
+ "factors": {
+  "proof": 1.1,
+  "ultimate": 1.4,
+  "buckling": 1.95,
+  "class": "ESTIMATE (fortress-wsi FACTORS)"
+ },
+ "assume": {
+  "sustained_allowable": 0.55,
+  "joint_eta": [
+   1.0,
+   0.9,
+   0.8,
+   0.7,
+   0.6
+  ],
+  "joint_eta_design": 0.8,
+  "farm_EI_factor": 12.0,
+  "aft_EI_factor": 3.0,
+  "deck_cone_deg": 45.0,
+  "deck_beam_depth_m": 3.0,
+  "ti": {
+   "rho": 4430,
+   "sy": 830000000.0,
+   "E": 114000000000.0
+  },
+  "fitting_length_m": 1.2,
+  "fitting_overhead": 0.5,
+  "line_velocity_m_s": 8.0,
+  "line_wall_kg_m2": 6.0,
+  "emergency_flow_t_min": 174.0,
+  "concept_d": {
+   "pickup_x_m": -177.74,
+   "pickup_r_m": 24.0,
+   "ring_x_m": -172.7,
+   "ship_t": 18575.0,
+   "pickup_MN": 464.0,
+   "pair_trip_moment_GNm": 1.6,
+   "partner_lag_s": 0.2,
+   "partner_lag_design_s": 0.05,
+   "pair_trip_moment_design_GNm": 0.39,
+   "decay_s": 1.4,
+   "neighbour_magnetic_MN": 21.0
+  },
+  "pair_trip_s": 0.2,
+  "slosh_separation": 0.3,
+  "baffle_damping": 0.02,
+  "slosh_amp_max": 3.0,
+  "f_lateral_min_Hz": 0.1,
+  "dlf_max": 1.05
+ },
+ "dynamics": {
+  "model": "Holzer axial chain and Myklestad lateral beam, free-free, 4 m stations, the fortress-wsi mass profile; core EA and EI from the topology struts at r 3.5 m times the joint efficiency; farm and drive district stiffer by the named factors",
+  "stations": 85,
+  "mass_t": 16355.927779217669,
+  "by_joint_eta": [
+   {
+    "joint_eta": 1.0,
+    "axial_Hz": [
+     4.742833956707708,
+     9.243425363213175
+    ],
+    "lateral_Hz": [
+     0.3002432010359775,
+     0.7552107268565669
+    ],
+    "dlf_onset_20s": 1.0000305090225432,
+    "dlf_onset_1p4s": 1.0032351757715738,
+    "dlf_linear_1p4s": 1.0433750295496265
+   },
+   {
+    "joint_eta": 0.9,
+    "axial_Hz": [
+     4.499447360155437,
+     8.769083258856844
+    ],
+    "lateral_Hz": [
+     0.2848357101760585,
+     0.7164558030773956
+    ],
+    "dlf_onset_20s": 1.0000375200850247,
+    "dlf_onset_1p4s": 1.004203750949218,
+    "dlf_linear_1p4s": 1.040815236878279
+   },
+   {
+    "joint_eta": 0.8,
+    "axial_Hz": [
+     4.242119653277092,
+     8.267570982836137
+    ],
+    "lateral_Hz": [
+     0.26854568291943137,
+     0.6754810090352916
+    ],
+    "dlf_onset_20s": 1.0000372854980024,
+    "dlf_onset_1p4s": 1.0085481322599987,
+    "dlf_linear_1p4s": 1.0102037685111263
+   },
+   {
+    "joint_eta": 0.7,
+    "axial_Hz": [
+     3.9681395840657863,
+     7.733604509651681
+    ],
+    "lateral_Hz": [
+     0.2512014845454374,
+     0.6318546267705624
+    ],
+    "dlf_onset_20s": 1.0000198754845775,
+    "dlf_onset_1p4s": 1.0022628927831327,
+    "dlf_linear_1p4s": 1.0564314251965539
+   },
+   {
+    "joint_eta": 0.6,
+    "axial_Hz": [
+     3.673783385631196,
+     7.159926498727173
+    ],
+    "lateral_Hz": [
+     0.23256738348487277,
+     0.5849837135985404
+    ],
+    "dlf_onset_20s": 1.0000039232727902,
+    "dlf_onset_1p4s": 1.0100351530428924,
+    "dlf_linear_1p4s": 1.0269386217374088
+   }
+  ],
+  "slosh": [
+   {
+    "g": 0.5,
+    "f_slosh_Hz": 0.18828336591431183,
+    "nearest_lateral_Hz": 0.26854568291943137,
+    "ratio": 0.7011222964652919,
+    "clear": false,
+    "amplification": 1.963863278318432,
+    "accepted": true
+   },
+   {
+    "g": 1.5,
+    "f_slosh_Hz": 0.3261163559836702,
+    "nearest_lateral_Hz": 0.26854568291943137,
+    "ratio": 1.2143794397972545,
+    "clear": false,
+    "amplification": 2.0955742572122826,
+    "accepted": true
+   },
+   {
+    "g": 3.0,
+    "f_slosh_Hz": 0.46119817354379866,
+    "nearest_lateral_Hz": 0.6754810090352916,
+    "ratio": 0.6827700074091981,
+    "clear": true,
+    "amplification": 1.8708259117800465,
+    "accepted": true
+   },
+   {
+    "g": 10.0,
+    "f_slosh_Hz": 0.8420288104337362,
+    "nearest_lateral_Hz": 0.6754810090352916,
+    "ratio": 1.2465617821532908,
+    "clear": false,
+    "amplification": 1.7980566274363257,
+    "accepted": true
+   }
+  ],
+  "slosh_crossings_g": [
+   {
+    "lateral_Hz": 0.26854568291943137,
+    "at_g": 1.0171440140257646
+   },
+   {
+    "lateral_Hz": 0.6754810090352916,
+    "at_g": 6.435353145971654
+   }
+  ],
+  "baffle_damping": 0.02,
+  "finding": "The thrust onset excites the axial mode, not the 0.105 Hz global (lateral) mode that fortress-wsi and fortress-topology used for the dynamic factor. The axial mode is above 1 Hz, so the onset factor is about 1.0 for any ramp of 20 s and stays near or below the 1.05 design value at the drive's fastest 1.4 s ramp; the 705 t core is conservative on that count."
+ },
+ "joint_eta_min": 0.6,
+ "deck": {
+  "deck_thrust_limit_GN": 1.125995741174898,
+  "cone_struts": 26,
+  "cone_t": 170.57095774139552,
+  "rings": [
+   {
+    "R_m": 27.75,
+    "radial_MN": 705.3273857043614,
+    "tension_MN": 112.25633993293296,
+    "mass_t": 16.03522626544104
+   },
+   {
+    "R_m": 13.5,
+    "radial_MN": 420.6683554705362,
+    "tension_MN": 66.95144817547438,
+    "mass_t": 4.652592011504129
+   }
+  ],
+  "rings_t": 20.68781827694517,
+  "cone_total_t": 191.25877601834068,
+  "beam_deck_t": 858.6267596721586,
+  "chosen": "cone",
+  "core_extension_m": 24.25,
+  "note": "the cone struts meet the core nodes up to 24 m aft of the deck, inside the core's own bays; the farm skirts become the deck's compression ring under the radial load, the tension rings sit at the skirt feet"
+ },
+ "nodes": {
+  "nodes": 120,
+  "splice_each_t": 3.5751393047544258,
+  "splice_all_t": 429.0167165705311,
+  "collar_each_t": 0.04468924130943033,
+  "segment_bays": 3,
+  "sleeves": 36,
+  "sleeve_each_t": 0.7781897630220017,
+  "fittings_t": 33.3775404259237,
+  "allowance_t": 46.3847619047619,
+  "over_allowance_t": 0.0,
+  "batten": {
+   "N_limit_MN": 6.645180817447272,
+   "L_m": 3.4999999999999996,
+   "A_cm2": 83.148252517516,
+   "r_m": 0.15312120609508043,
+   "t_mm": 8.64247071656326,
+   "mass_t": 0.045980983642186335
+  },
+  "battens_t": 5.517718037062361,
+  "concept": "continuous struts, clamp-collar nodes, bonded scarf sleeves every three bays (splice-at-every-node rejected: 429 t)",
+  "joint_stiffness": "scarf sleeves and collars: axial efficiency 0.85 to 0.95 expected; the design value 0.8 is conservative and the dynamics are swept 0.6 to 1.0"
+ },
+ "margins": [
+  {
+   "case": "LC1",
+   "what": "cruise, 1.5 G for days",
+   "dlf": 1.0000004443993464,
+   "strut_limit_MN": 39.12266689607987,
+   "stress_limit_MPa": 142.97909062741726,
+   "MS_proof": 3.7559401659084637,
+   "MS_ultimate": 2.7368101303566497,
+   "allowable": "creep/fatigue share 0.55 of strength"
+  },
+  {
+   "case": "LC2",
+   "what": "surge, 3 G for about an hour",
+   "dlf": 1.0000126003893626,
+   "strut_limit_MN": 78.24628494123344,
+   "stress_limit_MPa": 285.96165735808614,
+   "MS_proof": 3.3235294122506787,
+   "MS_ultimate": 2.397058823911248,
+   "allowable": "short-term strength"
+  },
+  {
+   "case": "LC3",
+   "what": "emergency, 10 G for about a minute",
+   "dlf": 1.0000372854980024,
+   "strut_limit_MN": 260.8273881164676,
+   "stress_limit_MPa": 953.2290542123994,
+   "MS_proof": 0.29702680683099314,
+   "MS_ultimate": 0.01909249108149491,
+   "allowable": "short-term strength"
+  },
+  {
+   "case": "LC4",
+   "what": "emergency onset at the drive's fastest ramp (R8, 1.4 s)",
+   "dlf": 1.0085481322599987,
+   "strut_limit_MN": 263.04716728248695,
+   "stress_limit_MPa": 961.3415381438805,
+   "MS_proof": 0.2860815717489513,
+   "MS_ultimate": 0.010492663517033485,
+   "allowable": "short-term strength"
+  }
+ ],
+ "pair_trip": {
+  "basis": "FDA Concept D Phase V (a262613)",
+  "partner_lag_fda_s": 0.2,
+  "partner_lag_design_s": 0.05,
+  "moment_at_fda_lag_MNm": 1408.8551519110779,
+  "moment_MNm": 343.4084432783252,
+  "core_at_fda_lag": {
+   "rows": [
+    {
+     "x": -135.0,
+     "moment_MNm": 1408.8551519110779,
+     "strut_extra_MN": 134.1766811343884,
+     "strut_MN": 331.48038033914474,
+     "area_factor": 1.2470705818449122
+    },
+    {
+     "x": -131.0,
+     "moment_MNm": 1384.9204317123088,
+     "strut_extra_MN": 131.89718397260083,
+     "strut_MN": 367.02441438102267,
+     "area_factor": 1.3807916761925454
+    },
+    {
+     "x": -127.0,
+     "moment_MNm": 1378.1116425762846,
+     "strut_extra_MN": 131.24872786440807,
+     "strut_MN": 383.2834620950797,
+     "area_factor": 1.4419602439137127
+    },
+    {
+     "x": -123.0,
+     "moment_MNm": 1371.1018804117903,
+     "strut_extra_MN": 130.58113146778953,
+     "strut_MN": 382.4137021777467,
+     "area_factor": 1.4386880985002672
+    },
+    {
+     "x": -119.0,
+     "moment_MNm": 1363.8117660227513,
+     "strut_extra_MN": 129.88683485930966,
+     "strut_MN": 381.431954313251,
+     "area_factor": 1.4349946404459808
+    },
+    {
+     "x": -115.0,
+     "moment_MNm": 1356.2240453311083,
+     "strut_extra_MN": 129.1641947934389,
+     "strut_MN": 380.3981719537807,
+     "area_factor": 1.4311054221242006
+    },
+    {
+     "x": -111.0,
+     "moment_MNm": 1348.1816616474655,
+     "strut_extra_MN": 128.39825349023482,
+     "strut_MN": 379.1473540813631,
+     "area_factor": 1.4263996891021076
+    },
+    {
+     "x": -107.0,
+     "moment_MNm": 1339.7082472104587,
+     "strut_extra_MN": 127.59126163909131,
+     "strut_MN": 377.87127968606194,
+     "area_factor": 1.4215989378872167
+    },
+    {
+     "x": -103.0,
+     "moment_MNm": 1330.1174732112938,
+     "strut_extra_MN": 126.67785459155179,
+     "strut_MN": 375.7164622691354,
+     "area_factor": 1.4134922456988381
+    },
+    {
+     "x": -99.0,
+     "moment_MNm": 1320.0659895455976,
+     "strut_extra_MN": 125.72057043291406,
+     "strut_MN": 374.23639588115014,
+     "area_factor": 1.4079240511355717
+    },
+    {
+     "x": -95.0,
+     "moment_MNm": 1309.456017345302,
+     "strut_extra_MN": 124.71009689002875,
+     "strut_MN": 372.57836731097643,
+     "area_factor": 1.4016863406212827
+    },
+    {
+     "x": -91.0,
+     "moment_MNm": 1294.762048468927,
+     "strut_extra_MN": 123.31067128275495,
+     "strut_MN": 366.33807302409537,
+     "area_factor": 1.3782095743062983
+    },
+    {
+     "x": -87.0,
+     "moment_MNm": 1279.8869963328527,
+     "strut_extra_MN": 121.89399965074789,
+     "strut_MN": 364.7018644438125,
+     "area_factor": 1.3720539533185785
+    },
+    {
+     "x": -83.0,
+     "moment_MNm": 1264.5587375718342,
+     "strut_extra_MN": 120.4341654830318,
+     "strut_MN": 362.6797629841094,
+     "area_factor": 1.3644465551331373
+    },
+    {
+     "x": -79.0,
+     "moment_MNm": 1248.6995694836146,
+     "strut_extra_MN": 118.92376852224903,
+     "strut_MN": 360.49496115344334,
+     "area_factor": 1.3562270578362023
+    },
+    {
+     "x": -75.0,
+     "moment_MNm": 1232.3755763471079,
+     "strut_extra_MN": 117.36910250924838,
+     "strut_MN": 358.335383980805,
+     "area_factor": 1.3481024588524988
+    },
+    {
+     "x": -71.0,
+     "moment_MNm": 1215.370819161349,
+     "strut_extra_MN": 115.74960182489038,
+     "strut_MN": 355.8077268557376,
+     "area_factor": 1.338593097126664
+    },
+    {
+     "x": -67.0,
+     "moment_MNm": 1197.8443488719422,
+     "strut_extra_MN": 114.08041417828022,
+     "strut_MN": 353.4246492766046,
+     "area_factor": 1.3296276617058695
+    },
+    {
+     "x": -63.0,
+     "moment_MNm": 1179.782603452824,
+     "strut_extra_MN": 112.36024794788801,
+     "strut_MN": 350.95268745355565,
+     "area_factor": 1.3203278326607415
+    },
+    {
+     "x": -59.0,
+     "moment_MNm": 1161.2380412509385,
+     "strut_extra_MN": 110.59409916675604,
+     "strut_MN": 348.4900221674622,
+     "area_factor": 1.3110629783484722
+    },
+    {
+     "x": -55.0,
+     "moment_MNm": 1142.1768969694538,
+     "strut_extra_MN": 108.77875209232893,
+     "strut_MN": 345.9086648778281,
+     "area_factor": 1.301351589898151
+    },
+    {
+     "x": -51.0,
+     "moment_MNm": 1122.6415336516166,
+     "strut_extra_MN": 106.91824130015395,
+     "strut_MN": 343.3247877380968,
+     "area_factor": 1.2916307214571179
+    },
+    {
+     "x": -47.0,
+     "moment_MNm": 1102.5721394939112,
+     "strut_extra_MN": 105.00687042799154,
+     "strut_MN": 340.5747541354706,
+     "area_factor": 1.2812847516551906
+    },
+    {
+     "x": -43.0,
+     "moment_MNm": 1082.0537840253921,
+     "strut_extra_MN": 103.05274133575162,
+     "strut_MN": 337.89409989066314,
+     "area_factor": 1.27119979566058
+    },
+    {
+     "x": -39.0,
+     "moment_MNm": 1061.1729964600893,
+     "strut_extra_MN": 101.06409490096088,
+     "strut_MN": 335.30054229623477,
+     "area_factor": 1.2614425081402059
+    },
+    {
+     "x": -35.0,
+     "moment_MNm": 1039.7624181661822,
+     "strut_extra_MN": 99.02499220630307,
+     "strut_MN": 332.3485449533508,
+     "area_factor": 1.2503367255287932
+    },
+    {
+     "x": -31.0,
+     "moment_MNm": 1017.9855551244361,
+     "strut_extra_MN": 96.95100524994629,
+     "strut_MN": 329.62226476218893,
+     "area_factor": 1.2400801190268154
+    },
+    {
+     "x": -27.0,
+     "moment_MNm": 995.8829625189285,
+     "strut_extra_MN": 94.84599643037414,
+     "strut_MN": 326.91708299049577,
+     "area_factor": 1.2299028874133784
+    },
+    {
+     "x": -23.0,
+     "moment_MNm": 973.5172318726085,
+     "strut_extra_MN": 92.71592684501033,
+     "strut_MN": 324.28476340835704,
+     "area_factor": 1.219999772455139
+    },
+    {
+     "x": -19.0,
+     "moment_MNm": 950.8395719172105,
+     "strut_extra_MN": 90.55614970640099,
+     "strut_MN": 321.50743989006537,
+     "area_factor": 1.2095511345828645
+    },
+    {
+     "x": -15.0,
+     "moment_MNm": 927.8516124000313,
+     "strut_extra_MN": 88.36682022857441,
+     "strut_MN": 318.68003179998385,
+     "area_factor": 1.198914072297599
+    },
+    {
+     "x": -11.0,
+     "moment_MNm": 904.5705226624932,
+     "strut_extra_MN": 86.14957358690413,
+     "strut_MN": 315.8357623635977,
+     "area_factor": 1.1882135755221075
+    },
+    {
+     "x": -7.0,
+     "moment_MNm": 880.7728210033342,
+     "strut_extra_MN": 83.88312580984136,
+     "strut_MN": 312.41793015996603,
+     "area_factor": 1.1753552639970921
+    },
+    {
+     "x": -3.0,
+     "moment_MNm": 856.6553323012862,
+     "strut_extra_MN": 81.58622212393202,
+     "strut_MN": 309.3771278939278,
+     "area_factor": 1.163915386175956
+    },
+    {
+     "x": 1.0,
+     "moment_MNm": 832.2242566050534,
+     "strut_extra_MN": 79.2594530100051,
+     "strut_MN": 306.28750736980504,
+     "area_factor": 1.152291847972109
+    },
+    {
+     "x": 5.0,
+     "moment_MNm": 807.5273967522977,
+     "strut_extra_MN": 76.90737111926647,
+     "strut_MN": 303.25786180417197,
+     "area_factor": 1.1408939430510021
+    },
+    {
+     "x": 9.0,
+     "moment_MNm": 782.6205543787211,
+     "strut_extra_MN": 74.53529089321152,
+     "strut_MN": 300.32351428613,
+     "area_factor": 1.129854561284528
+    },
+    {
+     "x": 13.0,
+     "moment_MNm": 757.486857899224,
+     "strut_extra_MN": 72.1416055142118,
+     "strut_MN": 297.29017089236976,
+     "area_factor": 1.1184427446722698
+    },
+    {
+     "x": 17.0,
+     "moment_MNm": 732.107572955657,
+     "strut_extra_MN": 69.72453075768162,
+     "strut_MN": 294.14183277575535,
+     "area_factor": 1.1065983035535711
+    },
+    {
+     "x": 21.0,
+     "moment_MNm": 706.5320043211677,
+     "strut_extra_MN": 67.28876231630169,
+     "strut_MN": 291.08693855218746,
+     "area_factor": 1.0951054100285857
+    },
+    {
+     "x": 25.0,
+     "moment_MNm": 680.7887530100531,
+     "strut_extra_MN": 64.83702409619553,
+     "strut_MN": 288.0729330400943,
+     "area_factor": 1.0837663449418249
+    },
+    {
+     "x": 29.0,
+     "moment_MNm": 654.8288166193086,
+     "strut_extra_MN": 62.364649201838915,
+     "strut_MN": 284.8250715154972,
+     "area_factor": 1.0715474843350914
+    },
+    {
+     "x": 33.0,
+     "moment_MNm": 628.6523739676607,
+     "strut_extra_MN": 59.87165466358673,
+     "strut_MN": 281.50131125930915,
+     "area_factor": 1.0590430832228548
+    },
+    {
+     "x": 37.0,
+     "moment_MNm": 602.2933812449932,
+     "strut_extra_MN": 57.36127440428507,
+     "strut_MN": 278.2359766023395,
+     "area_factor": 1.0467584865103157
+    },
+    {
+     "x": 41.0,
+     "moment_MNm": 575.7371571005253,
+     "strut_extra_MN": 54.83211020005003,
+     "strut_MN": 274.82234699497883,
+     "area_factor": 1.0339159856772382
+    },
+    {
+     "x": 45.0,
+     "moment_MNm": 548.9184228231803,
+     "strut_extra_MN": 52.27794503077908,
+     "strut_MN": 270.98254818616454,
+     "area_factor": 1.0194701830937603
+    },
+    {
+     "x": 49.0,
+     "moment_MNm": 522.0080455656831,
+     "strut_extra_MN": 49.71505195863649,
+     "strut_MN": 267.925302129775,
+     "area_factor": 1.007968441680033
+    },
+    {
+     "x": 53.0,
+     "moment_MNm": 495.0432098938556,
+     "strut_extra_MN": 47.146972370843386,
+     "strut_MN": 265.03028622332647,
+     "area_factor": 1.0
+    },
+    {
+     "x": 57.0,
+     "moment_MNm": 468.0256305272498,
+     "strut_extra_MN": 44.57386957402379,
+     "strut_MN": 262.1002384602455,
+     "area_factor": 1.0
+    },
+    {
+     "x": 61.0,
+     "moment_MNm": 440.9697604047141,
+     "strut_extra_MN": 41.9971200385442,
+     "strut_MN": 259.22656125371657,
+     "area_factor": 1.0
+    },
+    {
+     "x": 65.0,
+     "moment_MNm": 413.8707458990271,
+     "strut_extra_MN": 39.41626151419306,
+     "strut_MN": 256.25401090798124,
+     "area_factor": 1.0
+    },
+    {
+     "x": 69.0,
+     "moment_MNm": 386.7505245353398,
+     "strut_extra_MN": 36.83338328907999,
+     "strut_MN": 253.4389605145477,
+     "area_factor": 1.0
+    },
+    {
+     "x": 73.0,
+     "moment_MNm": 359.6283556619655,
+     "strut_extra_MN": 34.250319586853855,
+     "strut_MN": 250.8290469697267,
+     "area_factor": 1.0
+    },
+    {
+     "x": 77.0,
+     "moment_MNm": 332.4926100771348,
+     "strut_extra_MN": 31.665962864489032,
+     "strut_MN": 247.99198584646882,
+     "area_factor": 1.0
+    },
+    {
+     "x": 81.0,
+     "moment_MNm": 305.34726847933223,
+     "strut_extra_MN": 29.08069223612688,
+     "strut_MN": 245.13189918213544,
+     "area_factor": 1.0
+    },
+    {
+     "x": 85.0,
+     "moment_MNm": 278.1980084203577,
+     "strut_extra_MN": 26.495048420986446,
+     "strut_MN": 242.30302738113548,
+     "area_factor": 1.0
+    },
+    {
+     "x": 89.0,
+     "moment_MNm": 251.06340837609292,
+     "strut_extra_MN": 23.910800797723134,
+     "strut_MN": 234.28405573616627,
+     "area_factor": 1.0
+    },
+    {
+     "x": 93.0,
+     "moment_MNm": 227.0408486864233,
+     "strut_extra_MN": 21.622937970135553,
+     "strut_MN": 87.28501773718037,
+     "area_factor": 1.0
+    },
+    {
+     "x": 97.0,
+     "moment_MNm": 197.09192233171296,
+     "strut_extra_MN": 18.77065926968695,
+     "strut_MN": 231.44194485375112,
+     "area_factor": 1.0
+    },
+    {
+     "x": 101.0,
+     "moment_MNm": 167.52480730881166,
+     "strut_extra_MN": 15.954743553220158,
+     "strut_MN": 222.16785229196165,
+     "area_factor": 1.0
+    },
+    {
+     "x": 105.0,
+     "moment_MNm": 138.2146837033422,
+     "strut_extra_MN": 13.163303209842114,
+     "strut_MN": 216.07861951692948,
+     "area_factor": 1.0
+    },
+    {
+     "x": 109.0,
+     "moment_MNm": 106.29040656585478,
+     "strut_extra_MN": 10.122895863414742,
+     "strut_MN": 240.0617890410014,
+     "area_factor": 1.0
+    },
+    {
+     "x": 113.0,
+     "moment_MNm": 97.94913923947144,
+     "strut_extra_MN": 9.328489451378232,
+     "strut_MN": 35.16277623517465,
+     "area_factor": 1.0
+    },
+    {
+     "x": 117.0,
+     "moment_MNm": 89.63418409570026,
+     "strut_extra_MN": 8.536588961495264,
+     "strut_MN": 34.17502983459957,
+     "area_factor": 1.0
+    },
+    {
+     "x": 121.0,
+     "moment_MNm": 81.420101238513,
+     "strut_extra_MN": 7.754295356048857,
+     "strut_MN": 32.73412538432568,
+     "area_factor": 1.0
+    },
+    {
+     "x": 125.0,
+     "moment_MNm": 73.20683319606995,
+     "strut_extra_MN": 6.972079352006663,
+     "strut_MN": 31.947171172766744,
+     "area_factor": 1.0
+    },
+    {
+     "x": 129.0,
+     "moment_MNm": 65.02610661865401,
+     "strut_extra_MN": 6.192962535109905,
+     "strut_MN": 30.99747888526719,
+     "area_factor": 1.0
+    },
+    {
+     "x": 133.0,
+     "moment_MNm": 56.84471801162124,
+     "strut_extra_MN": 5.413782667773451,
+     "strut_MN": 30.221457822941893,
+     "area_factor": 1.0
+    },
+    {
+     "x": 137.0,
+     "moment_MNm": 48.70264785787225,
+     "strut_extra_MN": 4.638347415035452,
+     "strut_MN": 29.27386769709551,
+     "area_factor": 1.0
+    },
+    {
+     "x": 141.0,
+     "moment_MNm": 40.561748978228096,
+     "strut_extra_MN": 3.8630237122121995,
+     "strut_MN": 28.493805786755516,
+     "area_factor": 1.0
+    },
+    {
+     "x": 145.0,
+     "moment_MNm": 36.770032219097374,
+     "strut_extra_MN": 3.501907830390226,
+     "strut_MN": 11.78271516715397,
+     "area_factor": 1.0
+    },
+    {
+     "x": 149.0,
+     "moment_MNm": 32.977865625371216,
+     "strut_extra_MN": 3.140749107178211,
+     "strut_MN": 11.423135846447538,
+     "area_factor": 1.0
+    },
+    {
+     "x": 153.0,
+     "moment_MNm": 29.226459892711638,
+     "strut_extra_MN": 2.783472370734442,
+     "strut_MN": 10.931609897029341,
+     "area_factor": 1.0
+    },
+    {
+     "x": 157.0,
+     "moment_MNm": 25.474544915563108,
+     "strut_extra_MN": 2.426147134815534,
+     "strut_MN": 10.575864063616017,
+     "area_factor": 1.0
+    },
+    {
+     "x": 161.0,
+     "moment_MNm": 21.765206943818807,
+     "strut_extra_MN": 2.0728768517922673,
+     "strut_MN": 10.097820982651813,
+     "area_factor": 1.0
+    },
+    {
+     "x": 165.0,
+     "moment_MNm": 18.055868972074748,
+     "strut_extra_MN": 1.7196065687690236,
+     "strut_MN": 9.744550699628569,
+     "area_factor": 1.0
+    },
+    {
+     "x": 169.0,
+     "moment_MNm": 14.39619482463932,
+     "strut_extra_MN": 1.3710661737751733,
+     "strut_MN": 9.264919896671454,
+     "area_factor": 1.0
+    },
+    {
+     "x": 173.0,
+     "moment_MNm": 10.728983905894518,
+     "strut_extra_MN": 1.021807991037573,
+     "strut_MN": 8.934614544000832,
+     "area_factor": 1.0
+    },
+    {
+     "x": 177.0,
+     "moment_MNm": 9.044289423939944,
+     "strut_extra_MN": 0.8613608975180899,
+     "strut_MN": 4.013848298658742,
+     "area_factor": 1.0
+    },
+    {
+     "x": 181.0,
+     "moment_MNm": 7.357532519477606,
+     "strut_extra_MN": 0.700717382807391,
+     "strut_MN": 3.857942991464787,
+     "area_factor": 1.0
+    },
+    {
+     "x": 185.0,
+     "moment_MNm": 5.843615781992674,
+     "strut_extra_MN": 0.5565348363802547,
+     "strut_MN": 3.3331244411925125,
+     "area_factor": 1.0
+    },
+    {
+     "x": 189.0,
+     "moment_MNm": 4.334927232948065,
+     "strut_extra_MN": 0.41285021266172045,
+     "strut_MN": 3.178383999934907,
+     "area_factor": 1.0
+    },
+    {
+     "x": 193.0,
+     "moment_MNm": 2.8689510794327258,
+     "strut_extra_MN": 0.27323343613645007,
+     "strut_MN": 2.9519000856026545,
+     "area_factor": 1.0
+    },
+    {
+     "x": 197.0,
+     "moment_MNm": 1.4102315715248586,
+     "strut_extra_MN": 0.1343077687166532,
+     "strut_MN": 2.7987597956326247,
+     "area_factor": 1.0
+    },
+    {
+     "x": 201.0,
+     "moment_MNm": 2.384185791015625e-13,
+     "strut_extra_MN": 2.270653134300595e-14,
+     "strut_MN": 2.572846681592268,
+     "area_factor": 1.0
+    }
+   ],
+   "worst_area_factor": 1.4419602439137127,
+   "worst_x": -127.0,
+   "reinforced_to_x": 49.0,
+   "added_t": 123.60971866819335
+  },
+  "core": {
+   "rows": [
+    {
+     "x": -135.0,
+     "moment_MNm": 343.4084432783252,
+     "strut_extra_MN": 32.705566026507164,
+     "strut_MN": 238.16293185987897,
+     "area_factor": 1.0
+    },
+    {
+     "x": -131.0,
+     "moment_MNm": 337.5743552298752,
+     "strut_extra_MN": 32.14993859332145,
+     "strut_MN": 276.9939105518871,
+     "area_factor": 1.0420856789352708
+    },
+    {
+     "x": -127.0,
+     "moment_MNm": 335.91471287796935,
+     "strut_extra_MN": 31.99187741694946,
+     "strut_MN": 294.4420636134557,
+     "area_factor": 1.1077278094539675
+    },
+    {
+     "x": -123.0,
+     "moment_MNm": 334.2060833503739,
+     "strut_extra_MN": 31.8291507952737,
+     "strut_MN": 294.06881897006514,
+     "area_factor": 1.106323616499539
+    },
+    {
+     "x": -119.0,
+     "moment_MNm": 332.4291179680456,
+     "strut_extra_MN": 31.65991599695672,
+     "strut_MN": 293.6002538596225,
+     "area_factor": 1.1045608160456657
+    },
+    {
+     "x": -115.0,
+     "moment_MNm": 330.5796110494576,
+     "strut_extra_MN": 31.483772480900726,
+     "strut_MN": 293.1001099507711,
+     "area_factor": 1.1026792122090243
+    },
+    {
+     "x": -111.0,
+     "moment_MNm": 328.61928002656964,
+     "strut_extra_MN": 31.29707428824473,
+     "strut_MN": 292.4084974404087,
+     "area_factor": 1.1000772795853606
+    },
+    {
+     "x": -107.0,
+     "moment_MNm": 326.55388525754927,
+     "strut_extra_MN": 31.1003700245285,
+     "strut_MN": 291.72332557943247,
+     "area_factor": 1.0974995774889131
+    },
+    {
+     "x": -103.0,
+     "moment_MNm": 324.21613409525287,
+     "strut_extra_MN": 30.87772705669075,
+     "strut_MN": 290.2079703845025,
+     "area_factor": 1.0917986220275084
+    },
+    {
+     "x": -99.0,
+     "moment_MNm": 321.7660849517393,
+     "strut_extra_MN": 30.644389043022795,
+     "strut_MN": 289.43024592405663,
+     "area_factor": 1.0888727254950772
+    },
+    {
+     "x": -95.0,
+     "moment_MNm": 319.17990422791723,
+     "strut_extra_MN": 30.3980861169445,
+     "strut_MN": 288.50962745967325,
+     "area_factor": 1.0854092438770668
+    },
+    {
+     "x": -91.0,
+     "moment_MNm": 315.598249314301,
+     "strut_extra_MN": 30.05697612517152,
+     "strut_MN": 283.1275976510588,
+     "area_factor": 1.0651613756983573
+    },
+    {
+     "x": -87.0,
+     "moment_MNm": 311.9724553561328,
+     "strut_extra_MN": 29.71166241486979,
+     "strut_MN": 282.5536745265513,
+     "area_factor": 1.0630022052398174
+    },
+    {
+     "x": -83.0,
+     "moment_MNm": 308.23619228313447,
+     "strut_extra_MN": 29.355827836488995,
+     "strut_MN": 281.61233670027633,
+     "area_factor": 1.0594607747952032
+    },
+    {
+     "x": -79.0,
+     "moment_MNm": 304.370520061631,
+     "strut_extra_MN": 28.987668577298194,
+     "strut_MN": 280.5419024780215,
+     "area_factor": 1.0554336675890141
+    },
+    {
+     "x": -75.0,
+     "moment_MNm": 300.39154673460746,
+     "strut_extra_MN": 28.60871873662928,
+     "strut_MN": 279.53304324425295,
+     "area_factor": 1.0516382131782036
+    },
+    {
+     "x": -71.0,
+     "moment_MNm": 296.2466371705787,
+     "strut_extra_MN": 28.21396544481702,
+     "strut_MN": 278.19260352676895,
+     "area_factor": 1.0465953115841469
+    },
+    {
+     "x": -67.0,
+     "moment_MNm": 291.9745600375359,
+     "strut_extra_MN": 27.8071009559558,
+     "strut_MN": 277.04234727372756,
+     "area_factor": 1.0422679039309897
+    },
+    {
+     "x": -63.0,
+     "moment_MNm": 287.5720095916259,
+     "strut_extra_MN": 27.387810437297702,
+     "strut_MN": 275.84019286181774,
+     "area_factor": 1.0377452489237946
+    },
+    {
+     "x": -59.0,
+     "moment_MNm": 283.0517725549162,
+     "strut_extra_MN": 26.957311671896782,
+     "strut_MN": 274.6843937247277,
+     "area_factor": 1.0333969882487224
+    },
+    {
+     "x": -55.0,
+     "moment_MNm": 278.4056186363044,
+     "strut_extra_MN": 26.51482082250518,
+     "strut_MN": 273.44423693368253,
+     "area_factor": 1.0287313635459712
+    },
+    {
+     "x": -51.0,
+     "moment_MNm": 273.6438738275815,
+     "strut_extra_MN": 26.06132131691253,
+     "strut_MN": 272.2374776316418,
+     "area_factor": 1.024191384367104
+    },
+    {
+     "x": -47.0,
+     "moment_MNm": 268.7519590016408,
+     "strut_extra_MN": 25.595424666822932,
+     "strut_MN": 270.89826012584496,
+     "area_factor": 1.0191530808860285
+    },
+    {
+     "x": -43.0,
+     "moment_MNm": 263.75060985618927,
+     "strut_extra_MN": 25.11910570058945,
+     "strut_MN": 269.6653920190741,
+     "area_factor": 1.0145148771236345
+    },
+    {
+     "x": -39.0,
+     "moment_MNm": 258.6609178871467,
+     "strut_extra_MN": 24.63437313210921,
+     "strut_MN": 268.55075005749427,
+     "area_factor": 1.0103214548820107
+    },
+    {
+     "x": -35.0,
+     "moment_MNm": 253.44208942800688,
+     "strut_extra_MN": 24.137341850286372,
+     "strut_MN": 267.1030983338658,
+     "area_factor": 1.0048752083335812
+    },
+    {
+     "x": -31.0,
+     "moment_MNm": 248.13397906158124,
+     "strut_extra_MN": 23.631807529674408,
+     "strut_MN": 265.9183144588148,
+     "area_factor": 1.0004179034550582
+    },
+    {
+     "x": -27.0,
+     "moment_MNm": 242.74647211398877,
+     "strut_extra_MN": 23.118711629903693,
+     "strut_MN": 264.78024318207844,
+     "area_factor": 1.0
+    },
+    {
+     "x": -23.0,
+     "moment_MNm": 237.29482526894824,
+     "strut_extra_MN": 22.599507168471263,
+     "strut_MN": 263.73803301044836,
+     "area_factor": 1.0
+    },
+    {
+     "x": -19.0,
+     "moment_MNm": 231.76714565482,
+     "strut_extra_MN": 22.07306149093524,
+     "strut_MN": 262.5685205634556,
+     "area_factor": 1.0
+    },
+    {
+     "x": -15.0,
+     "moment_MNm": 226.1638305225076,
+     "strut_extra_MN": 21.53941243071501,
+     "strut_MN": 261.3704239971982,
+     "area_factor": 1.0
+    },
+    {
+     "x": -11.0,
+     "moment_MNm": 220.48906489898266,
+     "strut_extra_MN": 20.99895856180787,
+     "strut_MN": 260.1770353265664,
+     "area_factor": 1.0
+    },
+    {
+     "x": -7.0,
+     "moment_MNm": 214.68837511956272,
+     "strut_extra_MN": 20.44651191614883,
+     "strut_MN": 258.4256227603601,
+     "area_factor": 1.0
+    },
+    {
+     "x": -3.0,
+     "moment_MNm": 208.8097372484385,
+     "strut_extra_MN": 19.88664164270843,
+     "strut_MN": 257.0911119538912,
+     "area_factor": 1.0
+    },
+    {
+     "x": 1.0,
+     "moment_MNm": 202.85466254748175,
+     "strut_extra_MN": 19.31949167118874,
+     "strut_MN": 255.72958538480725,
+     "area_factor": 1.0
+    },
+    {
+     "x": 5.0,
+     "moment_MNm": 196.83480295837253,
+     "strut_extra_MN": 18.746171710321192,
+     "strut_MN": 254.45070111678635,
+     "area_factor": 1.0
+    },
+    {
+     "x": 9.0,
+     "moment_MNm": 190.76376012981325,
+     "strut_extra_MN": 18.16797715522031,
+     "strut_MN": 253.28700331379133,
+     "area_factor": 1.0
+    },
+    {
+     "x": 13.0,
+     "moment_MNm": 184.63742161293584,
+     "strut_extra_MN": 17.584516344089128,
+     "strut_MN": 252.03745032457834,
+     "area_factor": 1.0
+    },
+    {
+     "x": 17.0,
+     "moment_MNm": 178.4512209079414,
+     "strut_extra_MN": 16.995354372184895,
+     "strut_MN": 250.6868051960028,
+     "area_factor": 1.0
+    },
+    {
+     "x": 21.0,
+     "moment_MNm": 172.21717605328462,
+     "strut_extra_MN": 16.401635814598535,
+     "strut_MN": 249.44837519691498,
+     "area_factor": 1.0
+    },
+    {
+     "x": 25.0,
+     "moment_MNm": 165.94225854620043,
+     "strut_extra_MN": 15.804024623447658,
+     "strut_MN": 248.26526075786998,
+     "area_factor": 1.0
+    },
+    {
+     "x": 29.0,
+     "moment_MNm": 159.61452405095642,
+     "strut_extra_MN": 15.20138324294823,
+     "strut_MN": 246.85508540344912,
+     "area_factor": 1.0
+    },
+    {
+     "x": 33.0,
+     "moment_MNm": 153.23401615461728,
+     "strut_extra_MN": 14.593715824249264,
+     "strut_MN": 245.38232048926614,
+     "area_factor": 1.0
+    },
+    {
+     "x": 37.0,
+     "moment_MNm": 146.80901167846707,
+     "strut_extra_MN": 13.981810636044484,
+     "strut_MN": 243.98426206372034,
+     "area_factor": 1.0
+    },
+    {
+     "x": 41.0,
+     "moment_MNm": 140.33593204325305,
+     "strut_extra_MN": 13.365326861262197,
+     "strut_MN": 242.44676194393602,
+     "area_factor": 1.0
+    },
+    {
+     "x": 45.0,
+     "moment_MNm": 133.7988655631502,
+     "strut_extra_MN": 12.7427491012524,
+     "strut_MN": 240.485421139584,
+     "area_factor": 1.0
+    },
+    {
+     "x": 49.0,
+     "moment_MNm": 127.23946110663528,
+     "strut_extra_MN": 12.118043914917644,
+     "strut_MN": 239.34593360327491,
+     "area_factor": 1.0
+    },
+    {
+     "x": 53.0,
+     "moment_MNm": 120.6667824116273,
+     "strut_extra_MN": 11.492074515393075,
+     "strut_MN": 238.3795170905085,
+     "area_factor": 1.0
+    },
+    {
+     "x": 57.0,
+     "moment_MNm": 114.08124744101715,
+     "strut_extra_MN": 10.8648807086683,
+     "strut_MN": 237.38062740169363,
+     "area_factor": 1.0
+    },
+    {
+     "x": 61.0,
+     "moment_MNm": 107.48637909864905,
+     "strut_extra_MN": 10.236798009395148,
+     "strut_MN": 236.44334635802693,
+     "area_factor": 1.0
+    },
+    {
+     "x": 65.0,
+     "moment_MNm": 100.88099431288785,
+     "strut_extra_MN": 9.607713744084556,
+     "strut_MN": 235.406383425644,
+     "area_factor": 1.0
+    },
+    {
+     "x": 69.0,
+     "moment_MNm": 94.27044035548907,
+     "strut_extra_MN": 8.978137176713247,
+     "strut_MN": 234.5350400677097,
+     "area_factor": 1.0
+    },
+    {
+     "x": 73.0,
+     "moment_MNm": 87.6594116926041,
+     "strut_extra_MN": 8.348515399295628,
+     "strut_MN": 233.87745886553307,
+     "area_factor": 1.0
+    },
+    {
+     "x": 77.0,
+     "moment_MNm": 81.04507370630164,
+     "strut_extra_MN": 7.718578448219202,
+     "strut_MN": 232.9843743873132,
+     "area_factor": 1.0
+    },
+    {
+     "x": 81.0,
+     "moment_MNm": 74.42839669183725,
+     "strut_extra_MN": 7.088418732555929,
+     "strut_MN": 232.06804173588142,
+     "area_factor": 1.0
+    },
+    {
+     "x": 85.0,
+     "moment_MNm": 67.81076455246216,
+     "strut_extra_MN": 6.458168052615444,
+     "strut_MN": 231.18451156106536,
+     "area_factor": 1.0
+    },
+    {
+     "x": 89.0,
+     "moment_MNm": 61.19670579167265,
+     "strut_extra_MN": 5.828257694445014,
+     "strut_MN": 224.89528469726645,
+     "area_factor": 1.0
+    },
+    {
+     "x": 93.0,
+     "moment_MNm": 55.34120686731571,
+     "strut_extra_MN": 5.270591130220543,
+     "strut_MN": 73.64618671435316,
+     "area_factor": 1.0
+    },
+    {
+     "x": 97.0,
+     "moment_MNm": 48.04115606835502,
+     "strut_extra_MN": 4.575348196986193,
+     "strut_MN": 226.03537302476823,
+     "area_factor": 1.0
+    },
+    {
+     "x": 101.0,
+     "moment_MNm": 40.83417178152281,
+     "strut_extra_MN": 3.8889687410974108,
+     "strut_MN": 218.62392957832,
+     "area_factor": 1.0
+    },
+    {
+     "x": 105.0,
+     "moment_MNm": 33.6898291526897,
+     "strut_extra_MN": 3.2085551573990188,
+     "strut_MN": 214.50944076539977,
+     "area_factor": 1.0
+    },
+    {
+     "x": 109.0,
+     "moment_MNm": 25.90828660042709,
+     "strut_extra_MN": 2.467455866707342,
+     "strut_MN": 241.90868015860934,
+     "area_factor": 1.0
+    },
+    {
+     "x": 113.0,
+     "moment_MNm": 23.87510268962121,
+     "strut_extra_MN": 2.2738193037734487,
+     "strut_MN": 29.17571993805587,
+     "area_factor": 1.0
+    },
+    {
+     "x": 117.0,
+     "moment_MNm": 21.848332373326958,
+     "strut_extra_MN": 2.080793559364472,
+     "strut_MN": 28.77875486011073,
+     "area_factor": 1.0
+    },
+    {
+     "x": 121.0,
+     "moment_MNm": 19.84614967688757,
+     "strut_extra_MN": 1.8901094930369116,
+     "strut_MN": 27.902242551165585,
+     "area_factor": 1.0
+    },
+    {
+     "x": 125.0,
+     "moment_MNm": 17.844165591542065,
+     "strut_extra_MN": 1.6994443420516252,
+     "strut_MN": 27.706643384046362,
+     "area_factor": 1.0
+    },
+    {
+     "x": 129.0,
+     "moment_MNm": 15.850113488296927,
+     "strut_extra_MN": 1.5095346179330404,
+     "strut_MN": 27.33910907910596,
+     "area_factor": 1.0
+    },
+    {
+     "x": 133.0,
+     "moment_MNm": 13.855900015332699,
+     "strut_extra_MN": 1.3196095252697808,
+     "strut_MN": 27.152473330531993,
+     "area_factor": 1.0
+    },
+    {
+     "x": 137.0,
+     "moment_MNm": 11.871270415356397,
+     "strut_extra_MN": 1.1305971824148948,
+     "strut_MN": 26.78419173481064,
+     "area_factor": 1.0
+    },
+    {
+     "x": 141.0,
+     "moment_MNm": 9.886926313443125,
+     "strut_extra_MN": 0.9416120298517261,
+     "strut_MN": 26.59027256611353,
+     "area_factor": 1.0
+    },
+    {
+     "x": 145.0,
+     "moment_MNm": 8.962695353405,
+     "strut_extra_MN": 0.8535900336576189,
+     "strut_MN": 9.476605563739097,
+     "area_factor": 1.0
+    },
+    {
+     "x": 149.0,
+     "moment_MNm": 8.03835474618429,
+     "strut_extra_MN": 0.7655575948746942,
+     "strut_MN": 9.390217797000819,
+     "area_factor": 1.0
+    },
+    {
+     "x": 153.0,
+     "moment_MNm": 7.123949598848462,
+     "strut_extra_MN": 0.6784713903665202,
+     "strut_MN": 9.163334468697695,
+     "area_factor": 1.0
+    },
+    {
+     "x": 157.0,
+     "moment_MNm": 6.2094203231685166,
+     "strut_extra_MN": 0.5913733641112873,
+     "strut_MN": 9.077881114487107,
+     "area_factor": 1.0
+    },
+    {
+     "x": 161.0,
+     "moment_MNm": 5.305269192555845,
+     "strut_extra_MN": 0.5052637326243662,
+     "strut_MN": 8.861842391473115,
+     "area_factor": 1.0
+    },
+    {
+     "x": 165.0,
+     "moment_MNm": 4.401118061943233,
+     "strut_extra_MN": 0.4191541011374508,
+     "strut_MN": 8.7757327599862,
+     "area_factor": 1.0
+    },
+    {
+     "x": 169.0,
+     "moment_MNm": 3.5090724885058404,
+     "strut_extra_MN": 0.3341973798576991,
+     "strut_MN": 8.55426825900079,
+     "area_factor": 1.0
+    },
+    {
+     "x": 173.0,
+     "moment_MNm": 2.615189827061832,
+     "strut_extra_MN": 0.24906569781541257,
+     "strut_MN": 8.488872641494261,
+     "area_factor": 1.0
+    },
+    {
+     "x": 177.0,
+     "moment_MNm": 2.2045455470854045,
+     "strut_extra_MN": 0.20995671877003852,
+     "strut_MN": 3.492722119884406,
+     "area_factor": 1.0
+    },
+    {
+     "x": 181.0,
+     "moment_MNm": 1.7933985516226887,
+     "strut_extra_MN": 0.1707998620593037,
+     "strut_MN": 3.458499279307611,
+     "area_factor": 1.0
+    },
+    {
+     "x": 185.0,
+     "moment_MNm": 1.4243813468607665,
+     "strut_extra_MN": 0.13565536636769204,
+     "strut_MN": 3.0269888208561984,
+     "area_factor": 1.0
+    },
+    {
+     "x": 189.0,
+     "moment_MNm": 1.0566385130310654,
+     "strut_extra_MN": 0.10063223933629195,
+     "strut_MN": 2.9804529895122727,
+     "area_factor": 1.0
+    },
+    {
+     "x": 193.0,
+     "moment_MNm": 0.6993068256117702,
+     "strut_extra_MN": 0.06660065005826382,
+     "strut_MN": 2.8559644377786886,
+     "area_factor": 1.0
+    },
+    {
+     "x": 197.0,
+     "moment_MNm": 0.3437439455592036,
+     "strut_extra_MN": 0.03273751862468606,
+     "strut_MN": 2.807299257943292,
+     "area_factor": 1.0
+    },
+    {
+     "x": 201.0,
+     "moment_MNm": 1.1920928955078124e-13,
+     "strut_extra_MN": 1.1353265671502975e-14,
+     "strut_MN": 2.6791707607291224,
+     "area_factor": 1.0
+    }
+   ],
+   "worst_area_factor": 1.1077278094539675,
+   "worst_x": -127.0,
+   "reinforced_to_x": -31.0,
+   "added_t": 15.397174906615938
+  },
+  "end_lateral_g": 0.0360854012752892,
+  "turn_deg": 0.03203779023415988,
+  "duration_s": 1.45,
+  "pickup_MN": 408.5679940542126,
+  "pickup_delta_MN": 10.117768289950815,
+  "pickup_r_m": 24.0,
+  "pickup_x_m": -177.74,
+  "ring_x_m": -172.7,
+  "magnetic_side_MN": 21.0,
+  "finding": "At 10 G the core has no spare strength (ultimate margin +0.01), so the trip moment must be paid in strut area: with FDA's 0.2 s partner lag the aft core thickens by up to x1.44 to X 49, 124 t; a hardware partner interlock at 0.05 s cuts it to x1.11, 15 t. Adopted: the interlock, accepted by FDA as a drive interface requirement (82115ad, hardwired engine-to-engine link).",
+  "ring": "the four pickups at r 24 m land through the kept Vertex cradle on the WSI thrust ring at X -172.7, where the core lands; the trip adds 10 MN to the loaded pickups (2 % of their 409 MN)",
+  "note": "FDA: a single-engine trip takes its diagonal partner with it and the ship flies on the other pair"
+ },
+ "propellant": {
+  "mean_density_kg_m3": 73.61024411581776,
+  "emergency_flow_t_s": 2900.0,
+  "volume_flow_m3_s": 39.39669043125524,
+  "line_area_m2": 4.924586303906905,
+  "line_diameter_per_vessel_m": 0.6944936187110857,
+  "outlet_head": [
+   {
+    "g": 0.5,
+    "outlet_head_kPa": 8.580105824377517
+   },
+   {
+    "g": 1.5,
+    "outlet_head_kPa": 25.740317473132553
+   },
+   {
+    "g": 3.0,
+    "outlet_head_kPa": 51.480634946265106
+   },
+   {
+    "g": 10.0,
+    "outlet_head_kPa": 171.60211648755035
+   }
+  ],
+  "rules": [
+   "acceleration settles the liquid over the outlets: no capillary devices needed under thrust; propellant-management devices only for coast and the 0.05 G turns",
+   "compartments drain forward-first through a standpipe to the aft outlet, so the aft compartment stays full until last and the outlet never uncovers in a 10 G onset",
+   "the outlet head at 10 G (about 1.3 bar per 24 m compartment of this mixture) adds to the pump suction: cavitation margin grows with acceleration, the wall is sized for it (fortress-wsi tanks)",
+   "baffle rings at the compartment bulkheads damp slosh (5 % in draining compartments); the slosh frequency rises with the acceleration and crosses the first lateral mode near 1 G, so the attitude control notches it (dynamics.slosh)",
+   "ullage pressure is held by the pressurant through the onset; the 10 G minute draws 174 t (FDA D) out of a reserve compartment kept full"
+  ]
+ },
+ "equipment": {
+  "equipment_t": 976.6182549454007,
+  "design_envelope_g": 0.7361342613411239,
+  "load_factor_over_envelope": 13.584478437101312,
+  "mount_share_now": 0.0020611759317551467,
+  "mount_share_at_g": 0.027999999999999997,
+  "added_mount_t": 25.332329096865045,
+  "heaviest": "TH-H6A-TRUNKS",
+  "protection": [
+   "mounts sized at 10 G x 1.4 for every item over 0.5 t (the added mount mass above)",
+   "launch-style locks for mechanisms that move in flight (gimbals, CMG rotors spun down and caged, hatches latched) before a surge or emergency burn; the burn checklist arms them",
+   "fluid systems: accumulators sized for the 10 G head; no free surfaces in open trays",
+   "electronics: shock isolators keep 10 G quasi-static, the 1.4 s onset is below their isolation band",
+   "the habitat rings stop and lock; six burn stays per ring (fortress-wsi rings)"
+  ]
+ },
+ "added_t": {
+  "core_t": 608.8,
+  "aft_core_pair_trip_t": 15.397174906615938,
+  "tank_compartments_t": 67.9,
+  "mounts_t": 25.332329096865045,
+  "ring_stays_t": 3.2,
+  "deck_t": 191.25877601834068,
+  "fittings_over_allowance_t": 0.0,
+  "feed_lines_t": 10.210899116376215
+ },
+ "added_total_t": 922.0991791381979,
+ "items": [
+  {
+   "item": "Braced core (struts, battens, stays)",
+   "verdict": "QUALIFIED",
+   "basis": "margins per load case; the sustained case at the creep/fatigue allowable"
+  },
+  {
+   "item": "Farm deck at 1.13 GN",
+   "verdict": "QUALIFIED",
+   "basis": "cone: 26 struts at 45 deg plus tension rings, 191 t (beam deck 859 t)"
+  },
+  {
+   "item": "Nodes and joints",
+   "verdict": "QUALIFIED",
+   "basis": "continuous struts, clamp-collar nodes, bonded scarf sleeves every three bays (splice-at-every-node rejected: 429 t); 33 t against a 46 t allowance; dynamics hold down to joint efficiency 0.6"
+  },
+  {
+   "item": "Structural dynamics",
+   "verdict": "QUALIFIED with a requirement",
+   "requirement": "A long burn at constant thrust speeds up as the propellant drains, so it passes the first crossing (1.02 G) slowly: the canon burns (0.53 to 1.45 G) and the First Ignition runaway (0.83 to 1.80 G) both do. At a slow crossing the baffles alone allow x25; the attitude control carries a notch at the slosh frequency and the ring baffles are sized for at least 5 % damping (x10) in the compartments that are draining.",
+   "basis": "first lateral 0.269 Hz, first axial 4.24 Hz at joint efficiency 0.8; onset factor 1.009 at the 1.4 s ramp; slosh at the dwell levels 0.5 G x2.0, 1.5 G x2.1, 3 G x1.9, 10 G x1.8 with ring baffles at 2 % damping (ESTIMATE); ramps cross the lateral modes at 1.02, 6.44 G"
+  },
+  {
+   "item": "Diagonal-pair trip (Concept D)",
+   "verdict": "QUALIFIED with a requirement",
+   "basis": "peak moment 343 MN m, end lateral 0.036 G, turn 0.03 deg over 1.45 s; the four pickups at r 24 m land through the kept Vertex cradle on the WSI thrust ring at X -172.7, where the core lands; the trip adds 10 MN to the loaded pickups (2 % of their 409 MN). At 10 G the core has no spare strength (ultimate margin +0.01), so the trip moment must be paid in strut area: with FDA's 0.2 s partner lag the aft core thickens by up to x1.44 to X 49, 124 t; a hardware partner interlock at 0.05 s cuts it to x1.11, 15 t. Adopted: the interlock, accepted by FDA as a drive interface requirement (82115ad, hardwired engine-to-engine link).",
+   "requirement": "drive interface: the diagonal partner is tripped by a hardware interlock within 0.05 s of the first trip"
+  },
+  {
+   "item": "Equipment mounts and protection",
+   "verdict": "QUALIFIED",
+   "basis": "25.3 t of mounts, locks and isolation rules"
+  },
+  {
+   "item": "Propellant management",
+   "verdict": "QUALIFIED with a requirement",
+   "basis": "feed lines of 0.69 m per vessel at 8 m/s carry the 10 G flow"
+  },
+  {
+   "item": "Couch bay",
+   "verdict": "see lab/studies/acceleration-couch",
+   "basis": "the couch is qualified as a human system there"
+  },
+  {
+   "item": "Full FE with joints, damage and post-buckling",
+   "verdict": "OPEN (Track R)",
+   "basis": "reduced-order here; a shell and joint FE run is a remaining engineering requirement"
+  }
+ ],
+ "inputs_hash": "6a7c5944f10cf88a"
+}

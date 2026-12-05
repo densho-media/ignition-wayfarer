@@ -206,7 +206,10 @@ days stays the open delta FD-S2), manoeuvring (`lab/studies/fortress-manoeuvre`)
       battens and a jerk-limited onset; 6 struts, 12.4 m bays, 120 nodes; slosh at least 1.45x the core mode); FDA confirms the drive follows a jerk-limited thrust profile (R8, fastest onset 1.4 s).
       The page engineering/fortress/ ("Three ships", journey step 3) draws WSI-1.1, Fortress-F and the Fortress-S requirement in 3D from the
       study numbers and colours structure, radiators and reaction mass by load. The Blender variant is `lab/variants/fortress`
-      (549 parts in VAR_FORTRESS collections on the saved ship, review file and renders in the project files). Open: the couch bay, the farm deck at 1 GN, a new FE run of the variant with joint stiffness.
+      (549 parts in VAR_FORTRESS collections on the saved ship, review file and renders in the project files). Qualified 2026-12-05 by
+      `lab/studies/fortress-qualification` (FX-S8): 922 t added with the 1.13 GN deck cone, collar-and-sleeve joints, Concept D pair trip
+      (hardwired partner interlock 0.05 s, accepted by FDA) and a slosh notch near 1 G. Open: the deck cone and the thickened aft core in the variant;
+      a shell and joint FE run with damage and post-buckling (Track R).
 - [ ] **FX-S7 Fortress-S, remainder.** `lab/studies/fortress-s`: no lever closes 3 G for days on the ship (power and heat), and it
       saves under 1 % of a six-year trip; 3 G stays a Fortress-F surge. Open: beamed power at departure as a Track R direction (with the
       Fiji Drive study), and registering the requirement pair in the technology register if the story ever needs Fortress-S.
@@ -222,6 +225,9 @@ Two layers on one model: an **experience layer** for visitors and an **engineeri
 - [ ] **FX-E2 First-person burn station.** three.js scene from the Wayfarer interior assets or a generated couch bay; the
       acceleration vector, the body's orientation and the ship's response visible; engine sound only as structure-borne sound
       (no sound through vacuum), vibration, no arbitrary camera motion.
+      2026-12-05: the station couch is the acceleration couch of `lab/studies/acceleration-couch` (FX-C1, one part list for Blender and
+      three.js; Blender variant `lab/variants/acceleration-couch` fits the berth sector). Open: show the 6 degree emergency trim in the
+      station, rerender the panorama once the couch reaches production, and the couch as a production generator with PMDS materials.
 - [ ] **FX-E5 Sensory layer.** One reusable module driven by the model state: heartbeat and breathing (WebAudio, from heart
       rate and breathing rate), greyout, tunnel vision, blur, blackout, motor and cognitive impairment of the controls, fatigue,
       recovery. Each effect names its mechanism. Independent switches: sound, visual impairment, camera motion, reduced motion.
@@ -247,17 +253,21 @@ Two layers on one model: an **experience layer** for visitors and an **engineeri
       sensor error, more pilot actions than plan, extend and cut, a sustained 3 G sprint scenario for Fortress-S.
 - [ ] **FX-E1 Journey spine, remainder.** Built: the journey strip of the shell (`JOURNEY` in `tools/wos.py`, six steps from Fusion
       to Ignition, visited steps kept per browser, start on the Simulations page). The Burnmods fitted in The Burn are kept per browser
-      (`wf-burnstack`) and offered in High-G flight. Open: a Fiji Drive step once it has a page, the same body offered on Human limits. First Ignition closes the journey (Ignition page, story beats mapped to the steps).
+      (`wf-burnstack`) and offered in High-G flight and First Ignition. The journey ends on the playable First Ignition
+      (`engineering/first-ignition/`, `tools/story_first_ignition.py`, `web/engineering/first-ignition.js`). Open: a Fiji Drive step once it has a page, the same body offered on Human limits.
 - [ ] **FX-E4 First Ignition, story governance.** `lab/studies/first-ignition` resolves the contradiction on the Fiji Drive ship
       (FDA Phase III working values): a flow runaway empties the tank in hours and is rejected; the preferred candidate is a power
       runaway held at lattice saturation (1.67x), 0.83 to 1.80 G for days, radiators at 2,808 K, failed shutdown as a common-cause
       failure of fuel gating and field dump, natural crew unsustainable from day 9, return lost when cut at the canon 7.55 days.
       Reviewed by the Fiji Drive thread (2026-12-05). Shown on the Ignition page as a candidate. Open: the story owner's decision
-      (STORY_DEPENDENT; the released ship and the story are unchanged), and the event flown in the 3D station.
+      (STORY_DEPENDENT; the released ship and the story are unchanged). The Concept D event (FX-E12, `lab/studies/first-ignition-d`) is flown
+      from couch 4 on `engineering/first-ignition/` as a CANDIDATE: lattice activation, the runaway, thermal warnings, the failed shutdown,
+      the diagnosis and the hardwired trip lines, with the canon crew; web_check compares it with the study. Open: sound, the hub deck walked in 3D.
 - [ ] **FX-E10 Burn Stack campaigns, remainder.** Built: `lab/studies/burn-campaign` (linked burns: ordinary thrust with upright
       inspection, a 10 G emergency extended at the track update, a 3 G surge with a hand repair and a trim, a re-armed second
       emergency; fresh and on day 10 of the First Ignition candidate), shown on High-G flight ("When the first manoeuvre is not
-      enough"). Open: fly the campaign interactively in the station, sleep and meals between events, more failure kinds.
+      enough"). First Ignition carries the strain of the working week (sleep, watch, maintenance, living) under the live load of the event, on the
+      visitor's body. Open: the linked campaign events flown interactively in the station, more failure kinds.
 - [ ] **FX-E9 Visual system.** One visual language for mechanisms, engineering systems, anatomy, measured evidence, uncertainty
       and fiction (Art Style Bible, WEB_IDENTITY); desktop, mobile and low-power paths; assets loaded on demand.
 - [ ] **FX-V1 Experiential verification, remainder.** The six journey steps were reviewed by eye on a local build at phone and

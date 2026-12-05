@@ -2822,6 +2822,9 @@ def build(root, site, revision=None, built=None, play=True):
             import story_fortress
             if story_fortress.build(out / 'fortress', revision, built, page):
                 pages.append('engineering/fortress/index.html')
+            import story_first_ignition
+            if story_first_ignition.build(out / 'first-ignition', revision, built, page):
+                pages.append('engineering/first-ignition/index.html')
         if data and data.get('contract') == 'WF_SELECTIVE_FUSION' and not fusion:
             fusion = fusion_page(e, data, out / 'fusion', revision, built)
             pages.append('engineering/fusion/index.html')

@@ -45,6 +45,7 @@ PACK = {
     'sim-human-g': ('capture/sim-human-g.png', None, CARD, 'Chrome: engineering/human-g/#stack, the envelope chart'),
     'sim-burn': ('capture/sim-burn.png', None, CARD, 'Chrome: engineering/burn/, the chest at 6 G, side view'),
     'sim-flight': ('capture/sim-flight.png', None, CARD, 'Chrome: engineering/flight/, Fortress-F with the Burn Stack at 95 s, the couch view'),
+    'sim-first-ignition': ('capture/sim-first-ignition.png', None, CARD, 'Chrome: engineering/first-ignition/, day 3 of the candidate runaway after the failed shutdown, the couch view'),
     'sim-fortress': ('capture/sim-fortress.png', None, CARD, 'Chrome: engineering/fortress/, Fortress-F at 1.5 G, the 3D view'),
     'sim-fusion': ('capture/sim-fusion.png', None, CARD, 'Chrome: engineering/fusion/#budget, stage'),
     'sim-ignition': ('capture/sim-ignition.png', None, CARD, 'Chrome: engineering/ignition/#autostart, overload, stage'),
@@ -114,6 +115,9 @@ def capture(site, chrome_bin, only=()):
         shot('sim-flight', 'engineering/flight/', 1600, 900, '!!(window.__flight && window.__flight.ready)',
              "window.__flight.ui.vision = false; document.querySelector('#f-body').value = 'stack'; document.querySelector('#f-go').click(); window.__flight.decide('emergency'); "
              "while (window.__flight.ui.run.sh.t < 95) window.__flight.advance(0.1); document.querySelectorAll('.b-tag').forEach(e => e.style.display = 'none')", '#b-stage', 6)
+        shot('sim-first-ignition', 'engineering/first-ignition/', 1600, 900, '!!(window.__ignite && window.__ignite.ready)',
+             "const I = window.__ignite, Z = I.ui.sim; I.press('light'); while (Z.t < 3 * 86400) I.step(Z, 20); I.press('shutdown'); I.setWarp(1); "
+             "document.querySelectorAll('.b-tag').forEach(e => e.style.display = 'none')", '#ig-stage', 8)
         shot('sim-fortress', 'engineering/fortress/', 1600, 900, '!!(window.__fortress && window.__fortress.ready)',
              "window.__fortress.set('fortress_f', 1.5); document.querySelectorAll('.fx-tag').forEach(e => e.style.display = 'none')", '#fx-stage', 4)
         shot('sim-fusion', 'engineering/fusion/#budget', 1600, 900, '!!(window.__fusion && window.__fusion.ready)', '', '#stage', 4)

@@ -176,6 +176,12 @@ def build(e, d, out_dir, revision, built, page):
     sens = LAB / 'human-sensitivity' / 'results' / 'sensitivity.json'
     if sens.exists():
         keep['bands'] = {k: {'p05': v['p05'], 'p95': v['p95']} for k, v in json.loads(sens.read_text())['bands'].items() if '.op_' in k}
+    cf = LAB / 'acceleration-couch' / 'results' / 'couch.json'
+    if cf.exists():                     # FX-C1: the acceleration couch, the same part list the Blender variant draws (read only)
+        C = json.loads(cf.read_text())
+        keep['couch'] = {'parts': C['parts'], 'eye': C['eye'], 'trim_deg': C['orientation']['emergency_trim_deg'] - 90,
+                         'bands': C['head_limbs']['bands'], 'items': [{'item': i['item'], 'verdict': i['verdict']} for i in C['items']],
+                         'warning_s': round(C['entry_recovery']['warning_needed_s']), 'turn_g': round(C['head_limbs']['turn_30deg_max_g'], 1)}
     # the doctrine as a staircase: emergency, the two surges (the manoeuvres flown on this page), then the cruise burns of the propulsion study
     keep['regimes'] = [{'g': m['g'], 't_s': m['hold_s']} for m in S['manoeuvres']] + [{'g': max(c['g_end'] for c in S['cruise']), 't_s': 86400.0 * sum(c['days'] for c in S['cruise'])}]
     (out_dir / 'human_g.json').write_text(json.dumps(keep, separators=(',', ':')))
