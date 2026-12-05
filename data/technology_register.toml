@@ -317,12 +317,12 @@ id = "FT-P3-02"
 name = "Compact propulsion mass (Concept D district)"
 status = "PROPOSED"
 level = "B"
-decision = "FDA Phase V (2026-12-05): development target, not a result; class ADVANCED EXTRAPOLATION"
+decision = "FDA Phase V (2026-12-05): development target, not a result; class ADVANCED EXTRAPOLATION. The numbers below are the Phase V reading. The Fiji Drive Phase VI proposal (claude/cloud/fda-production-integration b88b914, lab/studies/fiji-drive-architecture/phase6/register_proposals_p6.toml, not applied) replaces it: a 1,100 t fictional production district (800 t with MAT2, conditional, never the baseline), research value 3,725 t"
 principle = "Virial theorem for the field cage; rocket equation; strength of fibre composites."
 precedent = "Field cages today at <= 1 MJ/kg; composites about 1.6 GPa allowable in thrust structure."
 limitation = "Calculated 3,633 t for the four-engine district at the reference point with the R3 blade root and the cradle booked (Phase IV 3,112 t with R1)."
 advance = "District, hub and cradle light enough that the ship keeps its envelope and the reference mission: item by item, field cage 24-30 MJ/kg working, dose core halved by in-engine neutron moderation, transient-rated shadow ring, crown as a rim-tile frame, 4.8 GPa structure, integrated equipment."
-adopted = { district_max_t_0p5g = 748.0, district_max_t_with_mat2_core = 825.0, district_max_t_0p25g = 1132.0, intermediate_target_t = 1100.0, design_target_t = 800.0, factor_range = "3.3 to 4.5" }
+adopted = { reading = "Phase V", district_max_t_0p5g = 748.0, district_max_t_with_mat2_core = 825.0, district_max_t_0p25g = 1132.0, intermediate_target_t = 1100.0, design_target_t = 800.0, factor_range = "3.3 to 4.5" }
 dependents = ["FT-14 (the field cage is the largest single factor, x4-5)", "FT-P3-06", "Concept D departure mass 18,574.6 t (fictional design ship)"]
 consequence = "A heavier district lowers the reference velocity: the calculated ship (21,606 t) reaches 0.0104 c over four burns instead of 0.016 c."
 source = "claude/cloud/fiji-drive-architecture f786957: work/fiji-drive-architecture/phase5/results/fda5.json mass items"
