@@ -35,6 +35,9 @@ import model as mdl  # noqa: E402
 
 OUT = H.parent / 'results' / 'p4_robust'; OUT.mkdir(parents=True, exist_ok=True)
 CLOSURE = H.parent / 'results' / 'p3_closure' / 'WSI10K_it0@e7871cd.json'
+# optional argv[1]: any closure carrying its own WSI body snapshot (Phase IV+ closures); rebuilt from that snapshot
+if len(sys.argv) > 1 and sys.argv[1].endswith('.json'):
+    CLOSURE = Path(sys.argv[1]).resolve()
 SNAP, SNAP_REF = 'work/wayfarer-systems-integration/results/final/psa_input_WSI-1.0.json', '90b3dfd'
 PRIM = ('rail', 'spine', 'keel', 'deck', 'frame', 'modframe', 'ring', 'collar', 'guide', 'tie', 'trans', 'cone', 'hubcone', 'diag', 'pickup')
 
@@ -110,8 +113,8 @@ def imperfection(b, hs, e0_over_L):
 
 
 def main():
-    d, b, hs, bkw = cs3.load_case(CLOSURE, None, SNAP, SNAP_REF, dict(deck_shift=0.65, mru_lanes=True))
-    st = cs3.provenance(d, hs, None, SNAP_REF, bkw)
+    d, b, hs, bkw = (cs3.load_case(CLOSURE, None, SNAP, SNAP_REF, dict(deck_shift=0.65, mru_lanes=True)) if CLOSURE.name.startswith('WSI10K') else cs3.load_case(CLOSURE, None, None, None, {}, n=3))
+    st = cs3.provenance(d, hs, None, SNAP_REF if CLOSURE.name.startswith('WSI10K') else None, bkw)
     hs = [h for h in hs if h['left'] in (1.0, 0.5)]
     base = [h['cfg']['bodies'] for h in hs]; xdeck = b.x_skirt; rows = []
     els0 = copy.deepcopy([e['mat'] for e in b.m.el])

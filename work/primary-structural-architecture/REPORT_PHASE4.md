@@ -369,10 +369,12 @@ The two CATASTROPHIC events are the radial spine-cut tracks (R9, closed by the R
   full-thrust-equivalent impulse. Exceedance starts near 1.5 s (t_d 0.5 s, or a 5 s ramp). The newly overloaded members are diag:04/05,
   rail:04/05, frame:04/05 and frame:08: the bypass groups themselves, at ratios ≤ 1.28.
 
-**Requirement (R8 restated).**
-- Fault detection to ramp start ≤ 0.3 s.
+**Requirement (R8 restated; corrected 2026-12-05).** The owner found an arithmetic error: a 0.3 s delay followed by a linear 2 s ramp is
+0.3 + 2/2 = **1.3** full-thrust seconds, not 1.2. The verified reference was t_d 0.2 s (1.2 s); exceedance starts near 1.5 s. R8 is
+therefore stated as an impulse, which the damaged response decides:
+- Post-damage thrust impulse ≤ 1.2 full-thrust seconds, verified (t_d 0.2 s + 2 s linear ramp). 1.3 s (t_d 0.3 s) lies inside the
+  1.2–1.5 s band that was not run on WSI-1.0; it is verified on MAT2 below.
 - Thrust to zero within ≤ 2 s.
-- Together: post-damage impulse ≤ 1.2 full-thrust seconds.
 - Damage detection is structural (FBG strain step, acoustic emission). It needs a hard-wired trip to the drive, not a supervisory loop.
 
 If the drive owner cannot meet this, the alternative is to thicken the bypass groups to the t_d 1.0 s envelope (ratios ≤ 1.3 on
@@ -641,7 +643,7 @@ points against the export WSI numbered (`harden4.py`), since the MAT2 element li
 | R5 | Navigation-plate IMU cluster at X 88.75, notch at 0.8 f1 | avionics only | WSI I-08; no mass credit (P3-D5) |
 | R6 | Ring balance tolerance or mid-burn spin-rate change | none | WSI I-08 and the rotor schedule |
 | R7 | SC-06R per-event bypass at X −55, +1, +57 to damaged λ ≥ 1.35 | +141 t (WSI-1.0) / +139 t (MAT2) | inside every WSI-1.1 closure |
-| R8 | Shutdown trip: detection to ramp ≤ 0.3 s, thrust zero ≤ 2 s, post-damage impulse ≤ 1.2 full-thrust s; hard-wired structural trip | none | Drive sequencing owner. Fallback: thicken bypass groups to the t_d 1.0 s envelope (a few t) |
+| R8 | Shutdown trip: post-damage thrust impulse limit (1.2 full-thrust s verified; 0.3 s + 2 s = 1.3 s under verification on MAT2), thrust zero ≤ 2 s; hard-wired structural trip | none | Drive sequencing owner. Fallback: thicken bypass groups to the t_d 1.0 s envelope (a few t) |
 | R9 | Spine damage: R9-A stops (gap 0.30 m), R9-C modules, R9-D sleeve; survivable envelope on-axis ≤ 4.5 m, X −87 to 93.6 | ≈ 9 t | Utility separation (WSI items 2–5). **S-HUB severance (X 93.6–107.65) stays CATASTROPHIC: accepted residual risk (owner 2026-12-04), sleeve + utility separation required** |
 
 **Review file.** `REVIEW_PSA_PHASE4.blend` (copied to `/mnt/project-files/review/REVIEW_PSA_PHASE4.blend`), built on WSI's

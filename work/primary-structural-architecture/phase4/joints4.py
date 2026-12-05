@@ -32,6 +32,9 @@ import model as mdl  # noqa: E402
 
 OUT = H.parent / 'results' / 'p4_joints'; OUT.mkdir(parents=True, exist_ok=True)
 CLOSURE = H.parent / 'results' / 'p3_closure' / 'WSI10K_it0@e7871cd.json'
+# optional argv[1]: any closure carrying its own WSI body snapshot (Phase IV+ closures); rebuilt from that snapshot
+if len(sys.argv) > 1 and sys.argv[1].endswith('.json'):
+    CLOSURE = Path(sys.argv[1]).resolve()
 SNAP, SNAP_REF = 'work/wayfarer-systems-integration/results/final/psa_input_WSI-1.0.json', '90b3dfd'
 LF = an.LF_ULT if hasattr(an, 'LF_ULT') else 1.4
 TI = mdl.mat('TI64'); FTU, FSU, FBRU, RHO = TI['Ft'], 0.6*TI['Ft'], 1.5*TI['Ft'], 4430.0
@@ -87,8 +90,8 @@ def sleeve(P, r, t_tube, mat):
 
 
 def main():
-    d, b, hs, bkw = cs3.load_case(CLOSURE, None, SNAP, SNAP_REF, dict(deck_shift=0.65, mru_lanes=True))
-    st = cs3.provenance(d, hs, None, SNAP_REF, bkw)
+    d, b, hs, bkw = (cs3.load_case(CLOSURE, None, SNAP, SNAP_REF, dict(deck_shift=0.65, mru_lanes=True)) if CLOSURE.name.startswith('WSI10K') else cs3.load_case(CLOSURE, None, None, None, {}, n=3))
+    st = cs3.provenance(d, hs, None, SNAP_REF if CLOSURE.name.startswith('WSI10K') else None, bkw)
     b.attach(hs[0]['cfg']['bodies']); cs = an.cases(b, hs); env = a3.envelope3(b, cs)
     gen_t, gen_per = an.joints(b, env)
     ends = {}

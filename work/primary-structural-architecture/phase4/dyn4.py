@@ -31,6 +31,9 @@ import dyn3  # noqa: E402
 
 OUT = H.parent / 'results' / 'p4_dyn'; OUT.mkdir(parents=True, exist_ok=True)
 CLOSURE = H.parent / 'results' / 'p3_closure' / 'WSI10K_it0@e7871cd.json'
+# optional argv[1]: any closure carrying its own WSI body snapshot (Phase IV+ closures); rebuilt from that snapshot
+if len(sys.argv) > 1 and sys.argv[1].endswith('.json'):
+    CLOSURE = Path(sys.argv[1]).resolve()
 SNAP, SNAP_REF = 'work/wayfarer-systems-integration/results/final/psa_input_WSI-1.0.json', '90b3dfd'
 ZZ, ZP = 0.05, 0.5
 DMAX = math.radians(2.0)
@@ -126,8 +129,8 @@ def ring_forced(b, B, imu, notch, harmonic):
 
 
 def main():
-    d, b, hs, bkw = cs3.load_case(CLOSURE, None, SNAP, SNAP_REF, dict(deck_shift=0.65, mru_lanes=True))
-    st = cs3.provenance(d, hs, None, SNAP_REF, bkw); rows = []
+    d, b, hs, bkw = (cs3.load_case(CLOSURE, None, SNAP, SNAP_REF, dict(deck_shift=0.65, mru_lanes=True)) if CLOSURE.name.startswith('WSI10K') else cs3.load_case(CLOSURE, None, None, None, {}, n=3))
+    st = cs3.provenance(d, hs, None, SNAP_REF if CLOSURE.name.startswith('WSI10K') else None, bkw); rows = []
     imus = {'nav plate X 88.75': min(b.spine, key=lambda x: abs(x-88.75)), 'dyn3 X 40': min(b.spine, key=lambda x: abs(x-40.0)),
             'aft backup X -80': min(b.spine, key=lambda x: abs(x+80.0))}
     for s in [h for h in hs if h['left'] in (1.0, 0.5, 0.0)]:
