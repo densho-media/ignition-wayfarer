@@ -190,9 +190,9 @@ current ship. Work below starts only as an authorized goal (Goal Driver issue) o
       casualty thrust reduction (owner HOLD), a floor-level hygiene provision for multi-day burns, PMDS materials for shell and gel. After it lands: rerender The Burn panorama, show the 6 degree emergency trim in the station.
 
 **A — author decisions**
-- [ ] **XA-1 First Ignition canon reconciliation.** `lab/studies/first-ignition-d/CANON_RECONCILIATION.md`: the told story against
-      the Concept D candidate (acceleration, speed, duration, structure, crew, reaction mass, heat, braking, return), the 1.93 G peak
-      against the 1.5 G sustained qualification, questions A1 to A4. The candidate is not canon until the author decides.
+- [ ] **XA-1 First Ignition canon reconciliation.** Decision packet delivered (#14): `lab/studies/first-ignition-d/DECISION_PACKET.md`
+      (three endings with margins and uncertainty; corrected return figures; the S&E 0 to 1.5 g ramp exceeds the 1.67x saturation).
+      Waiting for the author on A1 to A5; write no day number to canon before the FDA production plant is accepted. Not canon.
 - [ ] **XA-2 Burnmod canon write-back** (was FX-H5): author decided W1 to W7 on 2026-12-06 (issue #17); final edit list with
       file IDs, tabs, ranges and expected contents in `lab/studies/human-acceleration/CANON_WRITEBACK.md` section 4; register rows
       FD-B01..B07 and REQ-S1 AUTHOR-ADOPTED. Waits for the author's Drive write authorization; then move the rows to CANON.

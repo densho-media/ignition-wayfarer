@@ -37,8 +37,18 @@ because the D ship carries the same tank on a lighter dry mass.
 ## Run
 
     python3 lab/studies/first-ignition-d/model.py
+    python3 lab/studies/first-ignition-d/mission.py
     python3 -m unittest discover -s lab/studies/first-ignition-d/tests
 
 ## Canon reconciliation
 
 `CANON_RECONCILIATION.md` compares the told Y155 First Ignition with this candidate quantity by quantity and lists the author questions (TODO X, XA-1). The candidate is not canon.
+
+## Mission consequences (XA-1)
+
+`DECISION_PACKET.md` (`mission.py`, `results/mission.json`) compares the 0.016 c reference, a cut at the canon 7.55 days and an
+uncontrolled burn to day 11: speed, acceleration, structure, crew, heat, reaction mass, braking, return and journey time, with the
+propellant floors held (FDA residual and emergency reserve) and the saturation, floor and plant swept. It corrects two earlier figures
+(the return after a 7.55-day cut is 0.011 to 0.012 c, not 0.0256 c; the last cut that still stops is day 11.0 to 11.2, not 11.4) and finds
+that the S&E 0 to 1.5 g ramp needs 2.45x design power, beyond saturation. Author questions A1 to A5 are there.
+
