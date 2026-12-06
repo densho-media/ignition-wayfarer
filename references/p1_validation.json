@@ -1,7 +1,7 @@
 {
   "result": "PASS",
   "blender": "5.2.2 LTS",
-  "spec_hash": "d97ab5d19c85341c5cf0f0c579486bec1f182a8126c806b2120c79bdef06ae9e",
+  "spec_hash": "78ed2fc9c441816ac8a20a8270a88907297336632b4c641dbc3149c983024c9b",
   "source_map_hash": "fc3d72d053f9141c26c8248844df7159101221c41e998ab051243dc008137806",
   "configurations": {
     "COAST": {
@@ -195,7 +195,7 @@
         "sector_pressure": 6,
         "sector_interior_deck": 6,
         "sector_interior_overhead": 6,
-        "sector_interior_zone": 60,
+        "sector_interior_zone": 66,
         "rotor_mount": 12,
         "ring_stop_lock": 12,
         "crew_trunk": 1,
@@ -535,7 +535,7 @@
         "sector_pressure": 6,
         "sector_interior_deck": 6,
         "sector_interior_overhead": 6,
-        "sector_interior_zone": 60,
+        "sector_interior_zone": 66,
         "rotor_mount": 12,
         "ring_stop_lock": 12,
         "crew_trunk": 1,
@@ -875,7 +875,7 @@
         "sector_pressure": 6,
         "sector_interior_deck": 6,
         "sector_interior_overhead": 6,
-        "sector_interior_zone": 60,
+        "sector_interior_zone": 66,
         "rotor_mount": 12,
         "ring_stop_lock": 12,
         "crew_trunk": 1,
@@ -1212,7 +1212,7 @@
         "sector_pressure": 6,
         "sector_interior_deck": 6,
         "sector_interior_overhead": 6,
-        "sector_interior_zone": 60,
+        "sector_interior_zone": 66,
         "rotor_mount": 12,
         "ring_stop_lock": 12,
         "crew_trunk": 1,
@@ -1549,7 +1549,7 @@
         "sector_pressure": 6,
         "sector_interior_deck": 6,
         "sector_interior_overhead": 6,
-        "sector_interior_zone": 60,
+        "sector_interior_zone": 66,
         "rotor_mount": 12,
         "ring_stop_lock": 12,
         "crew_trunk": 1,
@@ -1886,7 +1886,7 @@
         "sector_pressure": 6,
         "sector_interior_deck": 6,
         "sector_interior_overhead": 6,
-        "sector_interior_zone": 60,
+        "sector_interior_zone": 66,
         "rotor_mount": 12,
         "ring_stop_lock": 12,
         "crew_trunk": 1,
@@ -2417,15 +2417,15 @@
     "components": {
       "WF_INTERIOR_GARDEN.blend": {
         "function": "LIFE_SUPPORT_GARDEN_COMMON",
-        "blocks": 9
+        "blocks": 10
       },
       "WF_INTERIOR_HABITATION.blend": {
         "function": "HABITATION",
-        "blocks": 16
+        "blocks": 17
       },
       "WF_INTERIOR_WORK.blend": {
         "function": "WORK_MEDICAL_OPS",
-        "blocks": 11
+        "blocks": 12
       }
     },
     "status": "PROTOTYPE_LAYOUT_NOT_CANON",
@@ -2459,43 +2459,46 @@
       "HABITATION": {
         "component": "WF_INTERIOR_HABITATION",
         "sectors": 2,
-        "zones": 14,
-        "zone_volume_m3": 20.264072627854688,
-        "free_volume_m3": 19.735927372145312,
+        "zones": 15,
+        "zone_volume_m3": 20.38500757841183,
+        "free_volume_m3": 19.61499242158817,
         "by_zone_m3": {
           "bunk": 10.122247778698528,
           "burn_couch": 1.3320000000000005,
           "hygiene": 4.4217736584882275,
-          "stowage": 4.388051190667933
+          "stowage": 4.388051190667933,
+          "thrust_hygiene": 0.1209349505571424
         }
       },
       "WORK_MEDICAL_OPS": {
         "component": "WF_INTERIOR_WORK",
         "sectors": 2,
-        "zones": 9,
-        "zone_volume_m3": 13.363674648303133,
-        "free_volume_m3": 26.63632535169687,
+        "zones": 10,
+        "zone_volume_m3": 13.484609598860276,
+        "free_volume_m3": 26.515390401139726,
         "by_zone_m3": {
           "burn_couch": 1.3320000000000005,
           "laboratory": 1.2000000000000002,
           "medical": 1.68,
           "operations": 4.505082527469856,
           "stowage": 3.2465921208332773,
+          "thrust_hygiene": 0.1209349505571424,
           "workshop": 1.4000000000000004
         }
       },
       "LIFE_SUPPORT_GARDEN_COMMON": {
         "component": "WF_INTERIOR_GARDEN",
         "sectors": 2,
-        "zones": 7,
-        "zone_volume_m3": 12.028874082054099,
-        "free_volume_m3": 27.9711259179459,
+        "zones": 8,
+        "zone_volume_m3": 12.149809032611241,
+        "free_volume_m3": 27.85019096738876,
         "by_zone_m3": {
           "burn_couch": 1.3320000000000005,
           "common": 4.112890960170579,
           "garden": 1.9999999999999998,
           "life_support": 2.2108868292441137,
-          "stowage": 2.3730962926394055
+          "stowage": 2.3730962926394055,
+          "thrust_hygiene": 0.1209349505571424
         }
       }
     },
@@ -3902,7 +3905,7 @@
       ]
     },
     "components/WF_INTERIOR_GARDEN.blend": {
-      "generated_objects": 55,
+      "generated_objects": 56,
       "ids": [
         "Burn_Couch_1",
         "Burn_Couch_2",
@@ -3958,12 +3961,13 @@
         "Sector_Fit_Service_Tag_1",
         "Sector_Fit_Service_Tag_2",
         "Sector_Fit_Supply_Diffuser",
-        "Survival_Sector_Alarm_Panel"
+        "Survival_Sector_Alarm_Panel",
+        "Thrust_Hygiene"
       ],
       "direct_links": []
     },
     "components/WF_INTERIOR_HABITATION.blend": {
-      "generated_objects": 49,
+      "generated_objects": 50,
       "ids": [
         "Bunk_1",
         "Bunk_2",
@@ -4013,12 +4017,13 @@
         "Sector_Fit_Service_Tag_1",
         "Sector_Fit_Service_Tag_2",
         "Sector_Fit_Supply_Diffuser",
-        "Survival_Sector_Alarm_Panel"
+        "Survival_Sector_Alarm_Panel",
+        "Thrust_Hygiene"
       ],
       "direct_links": []
     },
     "components/WF_INTERIOR_WORK.blend": {
-      "generated_objects": 69,
+      "generated_objects": 70,
       "ids": [
         "Burn_Couch_1",
         "Burn_Couch_2",
@@ -4088,6 +4093,7 @@
         "Survival_Micronutrient_Incubator",
         "Survival_Sector_Alarm_Panel",
         "Survival_Waste_Station_Door",
+        "Thrust_Hygiene",
         "Workbench"
       ],
       "direct_links": []

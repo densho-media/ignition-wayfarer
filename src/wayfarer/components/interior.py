@@ -2,7 +2,7 @@
 from common import cut, empty, material, mesh
 import habitat_interior
 
-COLORS={'bunk':(.78,.62,.42),'burn_couch':(.70,.34,.30),'stowage':(.55,.52,.47),'hygiene':(.45,.70,.74),'operations':(.32,.45,.62),
+COLORS={'bunk':(.78,.62,.42),'burn_couch':(.70,.34,.30),'stowage':(.55,.52,.47),'hygiene':(.45,.70,.74),'thrust_hygiene':(.45,.70,.74),'operations':(.32,.45,.62),
         'workshop':(.58,.50,.36),'medical':(.86,.88,.90),'laboratory':(.62,.66,.72),'garden':(.30,.62,.28),
         'life_support':(.50,.56,.58),'common':(.72,.52,.34),'deck':(.30,.32,.34),'overhead':(.62,.64,.66)}
 
@@ -48,7 +48,7 @@ def interior(c,s,function):
                 if 'mat' in q:   # FX-C1 couch: shell, gel and pads in the couch colour, frame, sensors and the display arch dark
                     m=strap if q['mat']=='strap' else dark if q['mat'] in ('frame','sensor','accent','screen') else mats[0]
                 else:
-                    m=(mats[0] if q['part'].startswith('Crop') else rack) if b['zone']=='garden' else dark if q['part'].startswith(('Console','Display','Step_Rung','Grab_Bar')) \
+                    m=(mats[0] if q['part'].startswith('Crop') else rack) if b['zone']=='garden' else dark if q['part'].startswith(('Console','Display','Step_Rung','Grab_Bar','Bowl')) \
                         else strap if q['part'].startswith(('Strap','Lap_Belt')) else lamp if q['part']=='Reading_Light' else mats[0]
                 mats+=[m] if m not in mats else []
                 parts.append((q['min'],q['max'],mats.index(m),q.get('corners')))

@@ -186,8 +186,14 @@ current ship. Work below starts only as an authorized goal (Goal Driver issue) o
 - [ ] **XP-2 Acceleration couch into production geometry** (issue #6): built on `claude/6-couch-production` (body-proportioned couch,
       0.74 m blocks, stowed COAST pose, standing occupant clears it, burn reach 0.29 m leaving 0.46 m of passage, casualty access
       tied to the ring state: deploy only after the ring lock, stow in 6-16 s, casualties move in 0 g); waits for the owner's
-      authorization of its pull request. Open: litter evacuation under thrust (canon stretcher geometry), trigger and hold time of the
-      casualty thrust reduction (owner HOLD), a floor-level hygiene provision for multi-day burns, PMDS materials for shell and gel. After it lands: rerender The Burn panorama, show the 6 degree emergency trim in the station.
+      authorization of its pull request. Open: PMDS materials for shell and gel. After it lands: rerender The Burn panorama, show the
+      6 degree emergency trim in the station. (Litter evacuation, the thrust-reduction procedure and floor-level hygiene: XP-3.)
+- [ ] **XP-3 Burn care and habitability** (issue #18): on `claude/18-burn-habitability`, waits for the owner's authorization of its pull
+      request. `burn_care.py` (`[burn_care]`, PROTOTYPE): wrap litter with vacuum mattress, 9:1 haul kit and a powered capstan; the
+      aft-down litter route to the refuge from every sector (spine-port sectors through their own hatch, the others along the corridor);
+      the medical HOLD and thrust-reduction procedure; the thrust hygiene station (`Thrust_Hygiene`, every sector) and the burn day.
+      Open: a 3D litter sweep with attendants (the screen is planar per bend), the owner's revisit of 15!A221 for ring A, anchor and
+      capstan ratings, suited casualties (no route: stabilize in place), medical acceptance of the class limits and postures.
 
 **A — author decisions**
 - [ ] **XA-1 First Ignition canon reconciliation.** Decision packet delivered (#14): `lab/studies/first-ignition-d/DECISION_PACKET.md`
@@ -497,8 +503,9 @@ The earlier Garden 24/24 was a zone screen only. No pressure cutout, port, guard
   corridor with 0.75 x 2.00 m doors; the 1.5 g care station kneels at Burn_Couch_1 and leaves a 0.534 m sidestep passage to Burn_Couch_2
   (+0.077 m against the 0.457 m maintenance walkway; the side attendant yields for a forward-facing pass); the head-up door turn of a
   spinally immobilised patient is accepted with conditions (rigid support under the mattress, anti-slide strap, under 1 min, not when
-  hypotensive). Still open: the owner's HOLD on burn-couch hold time and the thrust-reduction trigger (15!A197); suited casualties keep the
-  crew tubes (15!A221); ring A port remains a FAIL comparator.
+  hypotensive). Still open: the owner's acceptance of the PROTOTYPE hold times and thrust-reduction triggers that `burn_care.procedure`
+  proposes for 15!A197 (XP-3); suited casualties keep the crew tubes (15!A221); ring A port remains a FAIL comparator (the XP-3 litter
+  screen passes it in 2D: an owner revisit).
 
 - [ ] **D03 — Build the SP-13 second exit. TOPOLOGY DECIDED 2026-10-31; build with D04's SP-12 build.** Pass 6 (Claude under the
   owner's delegation, S&E 15 OWN-D03-SP13-EXIT-2026-10-31, `work/` study kept in `references/evidence/d03_sp13_exit_2026-10-31.json`):

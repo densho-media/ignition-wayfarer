@@ -2896,6 +2896,8 @@ components = { HABITATION = "INTERIOR_HABITATION", WORK_MEDICAL_OPS = "INTERIOR_
 # ones, and the Garden rack and mess start at x -0.40 m (2026-10-31: band widened to 0.75 m for the litter, landing well 0.80 m; the
 # mess keeps its 1.75 m length forward to x 1.35 m). Seraph's habitation niche (Q51) gave up its slot to the passage: it moves to a
 # reserved alcove on the corridor side of that sector's -z door (ring_circulation.alcove), still beside the berths.
+# Issue #18 (PROTOTYPE, burn_care): the thrust hygiene station on the aft bulkhead over the couch-2 lockers, on the hatch side beyond the
+# Q47 step: an overhead cabinet in spin, a floor-standing seat 0.45 m high with aft down, its user facing the overhead wall.
 HABITATION = [
   { name = "Burn_Couch_1", zone = "burn_couch", side = 1, x = [-1.60, -1.15], z = [0.51, 1.25], lift_m = 0.0, height_m = 2.0 },
   { name = "Couch_Lockers_1", zone = "stowage", side = 1, x = [-1.60, -1.15], z = [1.30], lift_m = 0.0, height_m = 2.1 },
@@ -2911,6 +2913,7 @@ HABITATION = [
   { name = "Bunk_Base_4", zone = "stowage", side = 1, x = [-0.40, 1.60], z = [1.45], lift_m = 0.0, height_m = 0.22 },
   { name = "Hygiene", zone = "hygiene", side = -1, x = [0.60, 1.60], lift_m = 0.0, height_m = 2.1 },
   { name = "Crew_Stowage_Upper", zone = "stowage", side = -1, x = [0.60, 1.60], lift_m = 2.15, height_m = 0.50 },
+  { name = "Thrust_Hygiene", zone = "thrust_hygiene", side = -1, x = [-1.60, -1.25], z = [1.65], lift_m = 2.10, height_m = 0.40 },
 ]
 # IND-001 zone 8 (step 2.4, the user's pick of 2026-10-06, study W1): the couches and lockers are HABITATION's and, with their
 # harnesses and armrest burn-go consoles, the burn station. The treatment couch lies along the spin axis on the aisle (feet aft; the medic works
@@ -2927,6 +2930,7 @@ WORK_MEDICAL_OPS = [
   { name = "Medical_Stowage", zone = "stowage", side = 1, x = [-0.40, 1.60], z = [2.00], lift_m = 1.65, height_m = 0.85 },
   { name = "Lab_Bench", zone = "laboratory", side = -1, x = [0.60, 1.60], z = [0.45, 1.05], lift_m = 0.0, height_m = 2.0 },
   { name = "Workbench", zone = "workshop", side = -1, x = [0.60, 1.60], z = [1.65, 2.35], open = "inner", lift_m = 0.0, height_m = 2.0 },
+  { name = "Thrust_Hygiene", zone = "thrust_hygiene", side = -1, x = [-1.60, -1.25], z = [1.65], lift_m = 2.10, height_m = 0.40 },
 ]
 # IND-001 zone 7 (step 2.3, the user's pick of 2026-10-06, study G2): the couches and lockers are HABITATION's; a booth for six
 # (rated 12 over two rings; benches along the spin axis, so diners face tangentially) stands behind a 0.50 m Garden rack on the aisle and is
@@ -2940,6 +2944,7 @@ LIFE_SUPPORT_GARDEN_COMMON = [
   { name = "Garden_Rack_1", zone = "garden", side = 1, x = [-0.40, 1.60], z = [0.45, 0.95], lift_m = 0.0, height_m = 2.0 },
   { name = "Mess", zone = "common", side = 1, x = [-0.40, 1.35], z = [0.95], open = "aft", lift_m = 0.0, height_m = 1.40 },
   { name = "ECLSS_Bay", zone = "life_support", side = -1, x = [1.10, 1.60], z = [0.45], open = "aft", lift_m = 0.0, height_m = 2.1 },
+  { name = "Thrust_Hygiene", zone = "thrust_hygiene", side = -1, x = [-1.60, -1.25], z = [1.65], lift_m = 2.10, height_m = 0.40 },
 ]
 
 # IND-001 / HUM-001 zones 6-8 (phase 2): review selections for the human-scale whitebox of the sectors (sector_whitebox.py).
@@ -3812,6 +3817,99 @@ stick_root_m = [0.08, 0.43]   # side sticks fold flat onto the armrest consoles
 stick_fold_deg = -90.0
 arch_hinge_m = [0.0, 0.47]    # display arch clip on the rails; in coast the arch is kept in the couch's locker (no stowed pose clears a standing occupant)
 arch_burn_deg = -45.0         # clipped in front of the face, 0.28 m from the eyes; reach 0.50 m from the backrest (study pose 0.82 m)
+
+[burn_care]
+# Issue #18: casualty transport, medical HOLD / thrust-reduction procedure and floor-level hygiene for multi-day burns
+# (src/wayfarer/burn_care.py; screen: python3 src/wayfarer/burn_care.py). Every value is a PROTOTYPE choice or an ESTIMATE, not canon:
+# stretcher geometry, handling loads, g-bands for routine movement and the medical hold times stay OPEN in the owner rows
+# ([habitat.thrust_movement.hardware], 15!A197:A199, HUM-002). Precedents: the SKED-type roll-up wrap litter (HDPE sheet, dragged on
+# its skin and hoisted vertically in confined-space rescue), the vacuum mattress, NFPA 2500-style mechanical-advantage haul systems,
+# NIOSH lifting and Snook-Ciriello pulling limits, the ISS waste and hygiene compartment (UWMS) and no-rinse bathing.
+status = "PROTOTYPE"
+evidence_ref = "full_thrust_route"
+# Carrier: wrap litter round a vacuum mattress, the casualty strapped in; it rolls to rolled_m (diameter, length) for a couch locker.
+litter = { length_m = 2.10, width_m = 0.55, depth_m = 0.28, mass_kg = 14.0, rolled_m = [0.25, 0.95] }
+# Flexed carriage (not for a spinal casualty): the wrap folds at the hips, head link from the head end to the hip hinge.
+flex_head_link_m = 1.02
+casualty_mass_kg = 100.0              # a heavy crew member in clothing (ESTIMATE)
+skin_friction = 0.25                  # HDPE skin on the anodized deck, tube and trunk walls (ESTIMATE, dry)
+# Haul kit (one per sector, in the couch-2 locker with the rolled litter): a compound 9:1 pulley system (3:1 on 3:1) with a
+# progress-capture pulley and two anchor slings; efficiency covers sheave and edge losses; one throw moves the litter throw_m, then the
+# haulers reset. The powered capstan (one per ring, carried by the medic): a battery rope capstan of the confined-space rescue kind.
+# Anchors: the landing ladder stiles across the hatch, the floor-ladder stiles at each elbow, the drum crawl rail, the trunk ladder.
+haul_kit = { advantage = 9, efficiency = 0.65, throw_m = 3.3, reset_s = 30.0, mass_kg = 9.0 }
+capstan = { line_pull_n = 2500.0, speed_m_s = 0.20, mass_kg = 12.0 }
+anchor_design_factor = 4.0            # required anchor rating over the static line load (ESTIMATE; ratings OPEN)
+step_clearance_m = 0.03               # the litter's edge to the Q47 step ladder's stile surface
+hatch_cycle_s = 20.0                  # open or close one hatch or drum door with aft down
+d02_transfer_s = 600.0                # 0 g: stow couches, float the casualty over the D02 corridor route to the Garden care couch
+committed_burn_h = 6.0                # planning bound of a manoeuvre that cannot be throttled back (ESTIMATE)
+medics_per_ring = 1                   # medically trained crew per ring at rated occupancy (PROTOTYPE assumption)
+crawl_height_m = 0.70                 # a rescuer crawling on hands and knees, head down (ESTIMATE)
+corridor_step_max_m = 0.15            # largest step from the sector platform to the corridor floor a dragged litter takes
+couch_slide_deg = 17.0                # couch gel (about 0.25 m up) down to the floor strip over 0.8 m
+rope_m = 30.0                         # capstan or kit rope: one anchor per this much level travel
+turn_s = 30.0                         # one 90 degree turn of the litter at an end of the trunk hoist
+climber_depth_m = 0.40                # a rescuer on the trunk ladder: body depth off the stile line toward the axis
+# Owner rows that govern a ring's casualty transfer whatever the screen finds (the screen does not change them):
+owner_rows = { A = "15!A221: ring A stays a FAIL comparator for casualty transfer (D02); revisit with this screen is an owner decision" }
+# Sustained force one rescuer gives (N): pull along the floor or a haul line, lift from knee to waist (ESTIMATE: Snook-Ciriello 75 %,
+# NIOSH 23 kg). Independent of g: the rescuer's own weight under thrust is carried by their legs, not counted here.
+rescuer_force_n = { pull = 200.0, lift = 225.0 }
+rescuers = 2                          # the casualty's sector partner and the medic
+# Tubes and the trunk lose this much clear width on the ladder side (stiles, rungs, fall-arrest rail); drum annulus on its crawl rail.
+ladder_intrusion_m = 0.25
+crawl_rail_intrusion_m = 0.10
+# Pace with aft down at up to 1.5 g (ESTIMATE, m/s): walking stooped in a 1.6 m run, climbing a ladder (vertical), crawling, dragging
+# the litter, hauling on the 4:1 line (litter speed); rig time per anchor change; unstrap time from the couch study.
+pace_m_s = { stooped = 0.5, climb = 0.2, crawl = 0.3, drag = 0.25, haul = 0.08, float = 0.3 }
+rig_s = 90.0
+unstrap_s = 40.0
+# Casualty classes (ESTIMATE): minutes until a hands-on intervention is needed, hours until definitive care (treatment couch, imaging,
+# surgery: spin or 0 g only), and the vertical posture limits of the trunk hoist at 1.5 g (seconds; 0 = not allowed).
+classes = [
+  { id = "C1", name = "critical", examples = "airway or breathing failure, arrest, uncontrolled haemorrhage", intervene_min = 5.0, definitive_h = 1.0, head_up_s = 0.0, head_down_s = 120.0 },
+  { id = "C2", name = "urgent", examples = "shock, head injury, fracture with circulation at risk", intervene_min = 30.0, definitive_h = 6.0, head_up_s = 0.0, head_down_s = 300.0 },
+  { id = "C3", name = "delayed", examples = "stable fracture, burn under 10 % of the body, concussion", intervene_min = 240.0, definitive_h = 24.0, head_up_s = 600.0, head_down_s = 600.0 },
+  { id = "C4", name = "minor", examples = "sprain, laceration, nausea", intervene_min = 1440.0, definitive_h = 72.0, head_up_s = 1800.0, head_down_s = 1800.0 },
+]
+# A head injury (C2 by class) takes head-up only; the rule is in burn_care.hoist_posture.
+head_injury_head_up_s = 300.0
+# Thrust states of the procedure: the ship envelope ends at 1.5 g ([habitat.thrust_movement]); above it are the couch study's crew levels
+# (Fortress-F research configuration, conditional) with their longest duration.
+emergency_levels = [ { g = 3.0, max_s = 3600.0 }, { g = 6.0, max_s = 600.0 }, { g = 10.0, max_s = 60.0 } ]
+shutdown_ramp_s = 1.4
+command_decision_s = 60.0             # from the medic's request to the command decision on a thrust reduction (procedure target)
+# Thrust hygiene station (THS): one cabinet per sector on the aft bulkhead over the couch-2 lockers (an overhead cabinet in spin, a
+# floor-standing seat with aft down). Vacuum commode under a lid in its top face (the seat with aft down), urine to the sector's
+# wastewater line, faeces in sealed canisters, no-rinse wash and wipes; a privacy curtain closes it to the overhead wall.
+ths_seat_height_m = 0.45
+ths_seat_depth_min_m = 0.40           # front to back of the seat under the thighs
+ths_legroom_min_m = 0.35              # in front of the seat, for the shins and feet of a seated user
+ths_seated_headroom_m = 0.95          # seat to the top of the head of a 1.95 m user, plus 0.05 m
+ths_canister_uses = 30                # uses per sealed faeces canister (ESTIMATE, UWMS-class)
+ths_canisters = 2
+uses_per_person_day = 1.2
+urine_l_per_person_day = 1.6
+wipes_per_person_day = 6
+crew_per_sector = 2
+# Burn-day routine (the sustained-burn study's day: 8 h sleep lying flat, 8 h watch in the couch, 2 h on the feet, 6 h meals, hygiene
+# and exercise half reclined) placed in the sector with aft down; stand breaks keep the couch skin load under its limit.
+routine = [
+  { block = "sleep", hours = 8.0, place = "couch, recline pose, bladders cycling" },
+  { block = "watch", hours = 8.0, place = "couch, burn pose, consoles" },
+  { block = "maintenance", hours = 2.0, place = "floor strip and Q47 routes" },
+  { block = "meals, hygiene, exercise", hours = 6.0, place = "floor strip, thrust hygiene station, couch half reclined" },
+]
+stand_break_every_h = 2.0             # awake: off the couch at least this often (pressure-injury and venous-stasis rule, ESTIMATE)
+stand_break_min = 10.0
+# Routine-movement g-bands with aft down (PROTOTYPE answer to the OPEN nonessential_movement_g_bands):
+g_bands = [
+  { upto_g = 0.5, rule = "free movement in the sector and on the Q47 routes; visits between sectors" },
+  { upto_g = 1.0, rule = "between sectors only for duty, meals shared in the sector" },
+  { upto_g = 1.25, rule = "in the sector only; stand breaks and the hygiene station; medic and repair crews on the Q47 routes" },
+  { upto_g = 1.5, rule = "as 1.25 g; natural crew keep to the couch except breaks, hygiene and care (sustained-burn: natural sustainable 1.25 G)" },
+]
 
 [ring_circulation]
 status = "PROTOTYPE"
