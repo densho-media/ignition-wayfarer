@@ -1,0 +1,42 @@
+{
+ "provenance": {
+  "wsi_sha": "56bcb3cd3d7982767da1568e9dd3feff8bf4558b",
+  "wsi_config_id": "WSI-1.1",
+  "wsi_sources": null,
+  "psa_code_sha": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+  "psa_code_dirty": false,
+  "body_snapshot": "work/primary-structural-architecture/inputs/psa_input_WSI-1.1_it3_2026-12-04.json",
+  "body_snapshot_commit": null,
+  "interface": "psa-input/1",
+  "frame": "wsi-research",
+  "production_spec_sha": "a979dab90a12f48ef3c224fd494a5ed093dc1aba",
+  "production_pin": "6b863dd",
+  "build": {
+   "deck_shift": 0.65,
+   "mru_lanes": true
+  },
+  "closure": "P4_CUR_WSI11h_byp.json"
+ },
+ "method": "joints4 takes the lighter of a clevis lug and a preloaded flange at every member end. r3_fittings.py shows that pinned lugs on the\nprimary members are too compliant. This recomputes the joints4 totals with the flange forced wherever the bolt circle can hold it\n(lug only where it cannot), single and split, plus the sleeves, and reports the increment over the generic joint line that the\nclosure already carries (members + generic joints), i.e. the mass to book once as R3.",
+ "generic_joints_t": 105.53635174426013,
+ "totals_t": {
+  "opt_single": 104.91428947509925,
+  "opt_split": 139.48739366764116,
+  "flange_single": 207.65017950329067,
+  "flange_split": 353.93376726819804,
+  "mixed_single": 206.94708533347463,
+  "mixed_split": 352.5194417655907,
+  "sleeves": 90.7182438283395
+ },
+ "r3_increment_t": {
+  "opt_single": 90.09618155917862,
+  "opt_split": 124.66928575172052,
+  "flange_single": 192.83207158737008,
+  "flange_split": 339.1156593522774,
+  "mixed_single": 192.12897741755404,
+  "mixed_split": 337.7013338496701
+ },
+ "ends_flange_possible": 8722,
+ "ends_lug_only": 111,
+ "seconds": 75.19719815254211
+}

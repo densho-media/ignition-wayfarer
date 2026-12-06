@@ -54,6 +54,7 @@ Status: ACTIVE, PARKED, SUPERSEDED (by which entry) or PROMOTED (into which `mai
 | [first-ignition-d](studies/first-ignition-d/NOTES.md) | Study | ACTIVE | Project FORTRESS (FX-E12): First Ignition on Concept D over the whole mission; hub protection-reference drift as the common mode, crew pair cut, reviewed with FDA; mission consequences of three endings (XA-1 decision packet); CANDIDATE | 45ff7f7 | author A1 to A5 (DECISION_PACKET.md) |
 | [fortress-s](studies/fortress-s/NOTES.md) | Study | ACTIVE | Project FORTRESS (FX-S7): beyond the 12.7x finding, does any lever close 3 G for days, and is it worth it? No: power and heat, under 1 % of the trip | c1a7672 + FDA f02bb7a | none blocking |
 | [human-sensitivity](studies/human-sensitivity/NOTES.md) | Study | ACTIVE | Project FORTRESS: which limits and statements of the human acceleration model survive when every estimated number is moved, and is the model's arithmetic sound? | b5384f2 | none blocking |
+| [mat2-evidence](studies/mat2-evidence/NOTES.md) | Study | ACTIVE | Structural follow-through 1: is MAT2 a reliable input? Like for like on WSI-1.1 it saves 320 t of known structure, damage tolerance equal or better; R3 needs flange ends (+179 t, WSI ledger 82 t light); Luna Yard qualification plan | baa38f2; WSI-1.1 it3 56bcb3c; PSA d6c7861 | R9-2 datum cone; adopt MAT2-F |
 
 Each entry's `NOTES.md` opens with the same table: kind, status, question, model base, the branch it came from, open owner
 questions and where its review file is.
