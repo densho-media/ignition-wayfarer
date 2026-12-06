@@ -1,0 +1,3819 @@
+{
+ "schema": "mat2-evidence/1",
+ "note": "research only; not canon; allowables PROTOTYPE; see REPORT.md",
+ "designs": {
+  "MAT2": {
+   "closure": "P4_MAT2_WSI11h_byp.json",
+   "closure_sha256": "0165fe4dccdf2e15",
+   "snapshot": {
+    "wsi_sha": "56bcb3cd3d7982767da1568e9dd3feff8bf4558b",
+    "wsi_config_id": "WSI-1.1",
+    "body_snapshot": "work/primary-structural-architecture/inputs/psa_input_WSI-1.1_it3_2026-12-04.json",
+    "read_from": null,
+    "deck_shift_m": 0.65,
+    "frame": "wsi-research",
+    "production_spec_sha": "a979dab90a12f48ef3c224fd494a5ed093dc1aba",
+    "production_pin": "6b863dd"
+   },
+   "build": {
+    "deck_shift": 0.65,
+    "mru_lanes": true
+   },
+   "mats": {
+    "rail": "CFRPHM",
+    "deck": "CFRPHM",
+    "collar": "CFRPHM",
+    "keel": "CFRPHM"
+   },
+   "handoff_package": {
+    "file": "P4_MAT2_WSI11h_byp@56bcb3c.json",
+    "sha256": "f5ab419518535fbd"
+   },
+   "structure_line": {
+    "members_t": 1341.6054863820455,
+    "fittings_t": 110.0546789413824,
+    "total_t": 1451.660165323428,
+    "by_family_t": {
+     "ring": 5.114689441743042,
+     "frame": 134.29374034395255,
+     "trans": 22.094038251115936,
+     "modframe": 147.88878154004325,
+     "diag": 224.86295519701628,
+     "rail": 153.45667563783,
+     "pickup": 14.052891162279247,
+     "spine": 125.2188892737934,
+     "tie": 9.653123074748384,
+     "keel": 24.698619804854303,
+     "collar": 187.8627333092565,
+     "deck": 242.0846774916493,
+     "guide": 14.315947070055621,
+     "cone": 10.4040752002525,
+     "hard": 25.603649583446526
+    }
+   },
+   "stability_hardened": [
+    {
+     "left": 1.0,
+     "lam": 2.812134597776458,
+     "f1_Hz": 0.12939112699294986
+    },
+    {
+     "left": 0.75,
+     "lam": 2.909268137952313,
+     "f1_Hz": 0.14933981106643657
+    },
+    {
+     "left": 0.5,
+     "lam": 2.8551770985592153,
+     "f1_Hz": 0.1670556323700085
+    },
+    {
+     "left": 0.25,
+     "lam": 2.9218917459715152,
+     "f1_Hz": 0.1770595827523506
+    },
+    {
+     "left": 0.0,
+     "lam": 3.0988296617288142,
+     "f1_Hz": 0.18884248885610483
+    }
+   ],
+   "handoff_verification_ok": true,
+   "handoff_provenance": {
+    "wsi_sha": "56bcb3cd3d7982767da1568e9dd3feff8bf4558b",
+    "wsi_config_id": "WSI-1.1",
+    "wsi_sources": null,
+    "psa_code_sha": "382c0ba47a39f54351159a823c7adb04b230ca57",
+    "psa_code_dirty": false,
+    "body_snapshot": "work/primary-structural-architecture/inputs/psa_input_WSI-1.1_it3_2026-12-04.json",
+    "body_snapshot_commit": null,
+    "interface": "psa-input/1",
+    "frame": "wsi-research",
+    "production_spec_sha": "a979dab90a12f48ef3c224fd494a5ed093dc1aba",
+    "production_pin": "6b863dd",
+    "build": {
+     "deck_shift": 0.65,
+     "mru_lanes": true
+    },
+    "closure": "P4_MAT2_WSI11h_byp.json",
+    "variant": "P4_MAT2_WSI11h_byp",
+    "concept": "H",
+    "deck": "D",
+    "rotor": "bypass",
+    "mats": {
+     "rail": "CFRPHM",
+     "deck": "CFRPHM",
+     "collar": "CFRPHM",
+     "keel": "CFRPHM"
+    },
+    "thrust_at": "noz"
+   },
+   "member_export": {
+    "file": "P4_MAT2_WSI11h_byp@56bcb3c_members.json",
+    "sha256": "5058772344898086"
+   },
+   "bypass": {
+    "stations": [
+     -55.25,
+     0.75,
+     56.75
+    ],
+    "sizing": "per damage_geo3 event",
+    "added_members_t": 0.0,
+    "closed": true
+   },
+   "damage_sweep": {
+    "events": 46,
+    "classes": {
+     "COAST": 10,
+     "NOMINAL": 17,
+     "REDUCED": 17,
+     "CATASTROPHIC": 2
+    },
+    "by_station": {
+     "-111.25": {
+      "classes": {
+       "COAST": 10
+      },
+      "residual_lambda": [
+       1.5891917235217987,
+       1.7432754714041947
+      ],
+      "pair_loss_min_residual": 1.5891917235217987
+     },
+     "-55.25": {
+      "classes": {
+       "NOMINAL": 10,
+       "REDUCED": 2,
+       "CATASTROPHIC": 1
+      },
+      "residual_lambda": [
+       0.0,
+       2.6676298778504135
+      ],
+      "pair_loss_min_residual": 1.845704655814916
+     },
+     "0.75": {
+      "classes": {
+       "REDUCED": 8,
+       "NOMINAL": 4,
+       "CATASTROPHIC": 1
+      },
+      "residual_lambda": [
+       0.0,
+       2.4052489193156354
+      ],
+      "pair_loss_min_residual": 1.5183056799229235
+     },
+     "56.75": {
+      "classes": {
+       "REDUCED": 7,
+       "NOMINAL": 3
+      },
+      "residual_lambda": [
+       1.634860738366842,
+       2.383686365140602
+      ],
+      "pair_loss_min_residual": 1.634860738366842
+     }
+    },
+    "catastrophic": [
+     "track r 0.75 L 10 radial X -53.2 through the pair",
+     "track r 0.75 L 10 radial X +2.8 through the pair"
+    ],
+    "provenance": {
+     "wsi_sha": "56bcb3cd3d7982767da1568e9dd3feff8bf4558b",
+     "wsi_config_id": "WSI-1.1",
+     "wsi_sources": null,
+     "psa_code_sha": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+     "psa_code_dirty": false,
+     "body_snapshot": "work/primary-structural-architecture/inputs/psa_input_WSI-1.1_it3_2026-12-04.json",
+     "body_snapshot_commit": null,
+     "interface": "psa-input/1",
+     "frame": "wsi-research",
+     "production_spec_sha": "a979dab90a12f48ef3c224fd494a5ed093dc1aba",
+     "production_pin": "6b863dd",
+     "build": {
+      "deck_shift": 0.65,
+      "mru_lanes": true
+     },
+     "closure": "P4_MAT2_WSI11h_byp.json",
+     "variant": "P4_MAT2_WSI11h_byp"
+    }
+   },
+   "transients": {
+    "sd_base": {
+     "settings": {
+      "soften": [],
+      "td": 0.2,
+      "ts": 2.0,
+      "tr": 0.0,
+      "zeta": 0.01,
+      "fref": 5.0,
+      "dt": 0.005,
+      "tend": 8.0,
+      "shutdown": true
+     },
+     "full_thrust_seconds": 1.2,
+     "events": [
+      {
+       "event": "sphere R 2.5 X -55.2 (frame node) on one rail",
+       "left": 1.0,
+       "static": 0.9949400409735771,
+       "dynamic": 0.8457420967958009,
+       "newly_over": []
+      },
+      {
+       "event": "sphere R 2.5 X -53.2 (mid-bay) on one rail",
+       "left": 1.0,
+       "static": 0.7815063495268002,
+       "dynamic": 0.7774164373755162,
+       "newly_over": []
+      },
+      {
+       "event": "sphere R 3.5 X -55.2 (frame node) between pair",
+       "left": 1.0,
+       "static": 0.960560461261622,
+       "dynamic": 0.7952310548685338,
+       "newly_over": []
+      },
+      {
+       "event": "sphere R 2.5 X +0.8 (frame node) between pair",
+       "left": 1.0,
+       "static": 0.873369471982087,
+       "dynamic": 0.6804181878371374,
+       "newly_over": []
+      }
+     ]
+    },
+    "sd_td03": {
+     "settings": {
+      "soften": [],
+      "td": 0.3,
+      "ts": 2.0,
+      "tr": 0.0,
+      "zeta": 0.01,
+      "fref": 5.0,
+      "dt": 0.005,
+      "tend": 8.0,
+      "shutdown": true
+     },
+     "full_thrust_seconds": 1.3,
+     "events": [
+      {
+       "event": "sphere R 2.5 X -55.2 (frame node) on one rail",
+       "left": 1.0,
+       "static": 0.9949400409735771,
+       "dynamic": 0.896323633692914,
+       "newly_over": []
+      },
+      {
+       "event": "sphere R 2.5 X -53.2 (mid-bay) on one rail",
+       "left": 1.0,
+       "static": 0.7815063495268002,
+       "dynamic": 0.8158837252689215,
+       "newly_over": []
+      },
+      {
+       "event": "sphere R 3.5 X -55.2 (frame node) between pair",
+       "left": 1.0,
+       "static": 0.960560461261622,
+       "dynamic": 0.8404076297003363,
+       "newly_over": []
+      },
+      {
+       "event": "sphere R 2.5 X +0.8 (frame node) between pair",
+       "left": 1.0,
+       "static": 0.873369471982087,
+       "dynamic": 0.7162094605736774,
+       "newly_over": []
+      }
+     ]
+    },
+    "sd_td05": {
+     "settings": {
+      "soften": [],
+      "td": 0.5,
+      "ts": 2.0,
+      "tr": 0.0,
+      "zeta": 0.01,
+      "fref": 5.0,
+      "dt": 0.005,
+      "tend": 8.0,
+      "shutdown": true
+     },
+     "full_thrust_seconds": 1.5,
+     "events": [
+      {
+       "event": "sphere R 2.5 X -55.2 (frame node) on one rail",
+       "left": 1.0,
+       "static": 0.9949400409735771,
+       "dynamic": 0.9872896477644016,
+       "newly_over": []
+      },
+      {
+       "event": "sphere R 2.5 X -53.2 (mid-bay) on one rail",
+       "left": 1.0,
+       "static": 0.7815063495268002,
+       "dynamic": 0.8768864104334855,
+       "newly_over": []
+      },
+      {
+       "event": "sphere R 3.5 X -55.2 (frame node) between pair",
+       "left": 1.0,
+       "static": 0.960560461261622,
+       "dynamic": 0.9276589107417074,
+       "newly_over": []
+      },
+      {
+       "event": "sphere R 2.5 X +0.8 (frame node) between pair",
+       "left": 1.0,
+       "static": 0.873369471982087,
+       "dynamic": 0.7714950150981444,
+       "newly_over": []
+      }
+     ]
+    },
+    "sd_ts5": {
+     "settings": {
+      "soften": [],
+      "td": 0.2,
+      "ts": 5.0,
+      "tr": 0.0,
+      "zeta": 0.01,
+      "fref": 5.0,
+      "dt": 0.005,
+      "tend": 8.0,
+      "shutdown": true
+     },
+     "full_thrust_seconds": 2.7,
+     "events": [
+      {
+       "event": "sphere R 2.5 X -55.2 (frame node) on one rail",
+       "left": 1.0,
+       "static": 0.9949400409735771,
+       "dynamic": 1.0837045712735636,
+       "newly_over": [
+        [
+         "diag:05",
+         1.084
+        ],
+        [
+         "diag:04",
+         1.051
+        ]
+       ]
+      },
+      {
+       "event": "sphere R 2.5 X -53.2 (mid-bay) on one rail",
+       "left": 1.0,
+       "static": 0.7815063495268002,
+       "dynamic": 0.9105016891491123,
+       "newly_over": []
+      },
+      {
+       "event": "sphere R 3.5 X -55.2 (frame node) between pair",
+       "left": 1.0,
+       "static": 0.960560461261622,
+       "dynamic": 1.0778257216111846,
+       "newly_over": [
+        [
+         "rail:04",
+         1.078
+        ],
+        [
+         "rail:05",
+         1.074
+        ],
+        [
+         "frame:04",
+         1.019
+        ]
+       ]
+      },
+      {
+       "event": "sphere R 2.5 X +0.8 (frame node) between pair",
+       "left": 1.0,
+       "static": 0.873369471982087,
+       "dynamic": 0.8716792256345309,
+       "newly_over": []
+      }
+     ]
+    },
+    "sd_td10": {
+     "settings": {
+      "soften": [],
+      "td": 1.0,
+      "ts": 2.0,
+      "tr": 0.0,
+      "zeta": 0.01,
+      "fref": 5.0,
+      "dt": 0.005,
+      "tend": 8.0,
+      "shutdown": true
+     },
+     "full_thrust_seconds": 2.0,
+     "events": [
+      {
+       "event": "sphere R 2.5 X -55.2 (frame node) on one rail",
+       "left": 1.0,
+       "static": 0.9949400409735771,
+       "dynamic": 1.2116791157780569,
+       "newly_over": [
+        [
+         "diag:05",
+         1.212
+        ],
+        [
+         "diag:04",
+         1.176
+        ]
+       ]
+      },
+      {
+       "event": "sphere R 2.5 X -53.2 (mid-bay) on one rail",
+       "left": 1.0,
+       "static": 0.7815063495268002,
+       "dynamic": 0.9357994370137879,
+       "newly_over": []
+      },
+      {
+       "event": "sphere R 3.5 X -55.2 (frame node) between pair",
+       "left": 1.0,
+       "static": 0.960560461261622,
+       "dynamic": 1.1111899753825631,
+       "newly_over": [
+        [
+         "rail:04",
+         1.111
+        ],
+        [
+         "rail:05",
+         1.101
+        ],
+        [
+         "frame:04",
+         1.018
+        ]
+       ]
+      },
+      {
+       "event": "sphere R 2.5 X +0.8 (frame node) between pair",
+       "left": 1.0,
+       "static": 0.873369471982087,
+       "dynamic": 0.8991550054147646,
+       "newly_over": []
+      }
+     ]
+    },
+    "nosd": {
+     "settings": {
+      "soften": [],
+      "td": 0.2,
+      "ts": 2.0,
+      "tr": 0.0,
+      "zeta": 0.01,
+      "fref": 5.0,
+      "dt": 0.005,
+      "tend": 8.0,
+      "shutdown": false
+     },
+     "full_thrust_seconds": null,
+     "events": [
+      {
+       "event": "sphere R 2.5 X -55.2 (frame node) on one rail",
+       "left": 1.0,
+       "static": 0.9949400409735771,
+       "dynamic": 1.531238968383769,
+       "newly_over": [
+        [
+         "diag:05",
+         1.531
+        ],
+        [
+         "diag:04",
+         1.487
+        ]
+       ]
+      },
+      {
+       "event": "sphere R 2.5 X -53.2 (mid-bay) on one rail",
+       "left": 1.0,
+       "static": 0.7815063495268002,
+       "dynamic": 1.2161026048918704,
+       "newly_over": [
+        [
+         "diag:05",
+         1.216
+        ],
+        [
+         "diag:05",
+         1.199
+        ],
+        [
+         "rail:04",
+         1.183
+        ],
+        [
+         "rail:05",
+         1.167
+        ],
+        [
+         "frame:06",
+         1.165
+        ],
+        [
+         "rail:05",
+         1.13
+        ],
+        [
+         "rail:04",
+         1.096
+        ],
+        [
+         "rail:05",
+         1.074
+        ],
+        [
+         "rail:05",
+         1.057
+        ],
+        [
+         "frame:04",
+         1.023
+        ],
+        [
+         "rail:04",
+         1.017
+        ]
+       ]
+      },
+      {
+       "event": "sphere R 3.5 X -55.2 (frame node) between pair",
+       "left": 1.0,
+       "static": 0.960560461261622,
+       "dynamic": 1.4684958141816082,
+       "newly_over": [
+        [
+         "rail:04",
+         1.468
+        ],
+        [
+         "rail:05",
+         1.445
+        ],
+        [
+         "frame:04",
+         1.413
+        ],
+        [
+         "frame:05",
+         1.261
+        ],
+        [
+         "diag:05",
+         1.186
+        ],
+        [
+         "diag:04",
+         1.157
+        ],
+        [
+         "rail:05",
+         1.078
+        ]
+       ]
+      },
+      {
+       "event": "sphere R 2.5 X +0.8 (frame node) between pair",
+       "left": 1.0,
+       "static": 0.873369471982087,
+       "dynamic": 1.4539799453436255,
+       "newly_over": [
+        [
+         "frame:08",
+         1.454
+        ],
+        [
+         "rail:08",
+         1.375
+        ],
+        [
+         "rail:08",
+         1.365
+        ],
+        [
+         "frame:08",
+         1.35
+        ],
+        [
+         "diag:08",
+         1.331
+        ],
+        [
+         "diag:08",
+         1.321
+        ],
+        [
+         "diag:07",
+         1.255
+        ],
+        [
+         "diag:07",
+         1.145
+        ],
+        [
+         "diag:07",
+         1.043
+        ]
+       ]
+      }
+     ]
+    },
+    "sd_soft": {
+     "settings": {
+      "soften": [
+       "rail=0.88",
+       "diag=0.88",
+       "frame=0.88"
+      ],
+      "td": 0.2,
+      "ts": 2.0,
+      "tr": 0.0,
+      "zeta": 0.01,
+      "fref": 5.0,
+      "dt": 0.005,
+      "tend": 8.0,
+      "shutdown": true
+     },
+     "full_thrust_seconds": 1.2,
+     "events": [
+      {
+       "event": "sphere R 2.5 X -55.2 (frame node) on one rail",
+       "left": 1.0,
+       "static": 0.975259222873972,
+       "dynamic": 0.819604003920512,
+       "newly_over": []
+      },
+      {
+       "event": "sphere R 2.5 X -53.2 (mid-bay) on one rail",
+       "left": 1.0,
+       "static": 0.7719710925481337,
+       "dynamic": 0.7472193917179489,
+       "newly_over": []
+      },
+      {
+       "event": "sphere R 3.5 X -55.2 (frame node) between pair",
+       "left": 1.0,
+       "static": 0.9551063346993751,
+       "dynamic": 0.7804300389124482,
+       "newly_over": []
+      },
+      {
+       "event": "sphere R 2.5 X +0.8 (frame node) between pair",
+       "left": 1.0,
+       "static": 0.8648586828975464,
+       "dynamic": 0.6571705218000324,
+       "newly_over": []
+      }
+     ]
+    },
+    "sd_td03_states": {
+     "settings": {
+      "soften": [],
+      "td": 0.3,
+      "ts": 2.0,
+      "tr": 0.0,
+      "zeta": 0.01,
+      "fref": 5.0,
+      "dt": 0.005,
+      "tend": 8.0,
+      "shutdown": true
+     },
+     "full_thrust_seconds": 1.3,
+     "events": [
+      {
+       "event": "sphere R 2.5 X -55.2 (frame node) on one rail",
+       "left": 1.0,
+       "static": 0.9949400409735771,
+       "dynamic": 0.896323633692914,
+       "newly_over": []
+      },
+      {
+       "event": "sphere R 2.5 X -55.2 (frame node) on one rail",
+       "left": 0.0,
+       "static": 0.8261121384290858,
+       "dynamic": 0.7673137512502652,
+       "newly_over": []
+      },
+      {
+       "event": "sphere R 2.5 X -53.2 (mid-bay) on one rail",
+       "left": 1.0,
+       "static": 0.7815063495268002,
+       "dynamic": 0.8158837252689215,
+       "newly_over": []
+      },
+      {
+       "event": "sphere R 2.5 X -53.2 (mid-bay) on one rail",
+       "left": 0.0,
+       "static": 0.6543868419080626,
+       "dynamic": 0.6699955782643864,
+       "newly_over": []
+      },
+      {
+       "event": "sphere R 3.5 X -55.2 (frame node) between pair",
+       "left": 1.0,
+       "static": 0.960560461261622,
+       "dynamic": 0.8404076297003363,
+       "newly_over": []
+      },
+      {
+       "event": "sphere R 3.5 X -55.2 (frame node) between pair",
+       "left": 0.0,
+       "static": 0.8072836047386126,
+       "dynamic": 0.7217927330682627,
+       "newly_over": []
+      },
+      {
+       "event": "sphere R 2.5 X +0.8 (frame node) between pair",
+       "left": 1.0,
+       "static": 0.873369471982087,
+       "dynamic": 0.7162094605736774,
+       "newly_over": []
+      },
+      {
+       "event": "sphere R 2.5 X +0.8 (frame node) between pair",
+       "left": 0.0,
+       "static": 0.661558395689125,
+       "dynamic": 0.5241004414511949,
+       "newly_over": []
+      }
+     ]
+    },
+    "sd_td03_z005": {
+     "settings": {
+      "soften": [],
+      "td": 0.3,
+      "ts": 2.0,
+      "tr": 0.0,
+      "zeta": 0.005,
+      "fref": 5.0,
+      "dt": 0.005,
+      "tend": 8.0,
+      "shutdown": true
+     },
+     "full_thrust_seconds": 1.3,
+     "events": [
+      {
+       "event": "sphere R 2.5 X -55.2 (frame node) on one rail",
+       "left": 1.0,
+       "static": 0.9949400409735771,
+       "dynamic": 0.902096008084545,
+       "newly_over": []
+      },
+      {
+       "event": "sphere R 2.5 X -53.2 (mid-bay) on one rail",
+       "left": 1.0,
+       "static": 0.7815063495268002,
+       "dynamic": 0.8272760889294453,
+       "newly_over": []
+      },
+      {
+       "event": "sphere R 3.5 X -55.2 (frame node) between pair",
+       "left": 1.0,
+       "static": 0.960560461261622,
+       "dynamic": 0.8571576092735772,
+       "newly_over": []
+      },
+      {
+       "event": "sphere R 2.5 X +0.8 (frame node) between pair",
+       "left": 1.0,
+       "static": 0.873369471982087,
+       "dynamic": 0.7214477639807193,
+       "newly_over": []
+      }
+     ]
+    }
+   },
+   "joints4": {
+    "totals_t": {
+     "generic": 110.05467896687153,
+     "single": 120.07681920914895,
+     "split": 157.38787410747798,
+     "sleeves": 70.28444973464093,
+     "split_plus_sleeves": 227.6723238421189,
+     "single_plus_sleeves": 190.36126894378987
+    },
+    "kinds": {
+     "lug": 7837,
+     "flange": 996
+    },
+    "worst_cte_adhesive_shear": {
+     "MPa": 28.505462852105538,
+     "group": "rail:14",
+     "note": "+60 K soak, Volkersen peak; allowable ~20-30 MPa (film adhesive) before fatigue knockdown"
+    },
+    "detail": {
+     "pickup": {
+      "x": -135.83,
+      "sum_Pu_MN": 58.37589159059877,
+      "single_kg": 1427.8068377792129,
+      "split_kg": 1711.9460322465254
+     },
+     "collar": {
+      "x": 93.59936,
+      "sum_Pu_MN": 84.86308018064977,
+      "single_kg": 2031.143656864712,
+      "split_kg": 2270.8327887348287
+     },
+     "spine/deck": {
+      "x": 107.65,
+      "sum_Pu_MN": 40.16807167511137,
+      "single_kg": 100.58971740988451,
+      "split_kg": 198.19593559080798
+     },
+     "guide": {
+      "x": 204.3375587850851,
+      "sum_Pu_MN": 2.737081202905795,
+      "single_kg": 19.61739722713004,
+      "split_kg": 24.442771863282047
+     }
+    }
+   },
+   "robust": {
+    "rows": [
+     {
+      "case": "nominal",
+      "lam_min": 2.812134597776458,
+      "f1_Hz": 0.12939112705490183
+     },
+     {
+      "case": "E low",
+      "lam_min": 2.6970245818141847,
+      "f1_Hz": 0.12428494821047341
+     },
+     {
+      "case": "joint compliance 10 %",
+      "lam_min": 2.5714308975264424,
+      "f1_Hz": 0.1232766998812
+     },
+     {
+      "case": "joint compliance 20 %",
+      "lam_min": 2.2892371791880586,
+      "f1_Hz": 0.11674987492237626
+     },
+     {
+      "case": "nose mass +10 %",
+      "lam_min": 2.786186151020228,
+      "f1_Hz": 0.12925447177643343
+     },
+     {
+      "case": "sector propellant +10/-5 %",
+      "lam_min": 2.3658861336763946,
+      "f1_Hz": 0.12956387745548487
+     },
+     {
+      "case": "combined: E low + joint 10 % + nose +10 %",
+      "lam_min": 2.485514620877803,
+      "f1_Hz": 0.11826471623376056
+     }
+    ],
+    "imperfection": [
+     {
+      "e0_over_L": 0.001,
+      "lam": 2.812134597776458,
+      "amplification": 1.5518353886223624,
+      "util_max_imperfect": 0.9984313981208619,
+      "failing_groups": []
+     },
+     {
+      "e0_over_L": 0.0003333333333333333,
+      "lam": 2.812134597916156,
+      "amplification": 1.551835388579821,
+      "util_max_imperfect": 0.9984177225805895,
+      "failing_groups": []
+     }
+    ]
+   },
+   "control": [
+    {
+     "left": 1.0,
+     "f_elastic_Hz": [
+      0.12939112702074598,
+      0.13314978716321116,
+      0.2457338659625417,
+      0.38519612886964577
+     ],
+     "nav_plate": {
+      "no notch": {
+       "stable": true,
+       "gain_margin_x": 3,
+       "delay_margin_x": ">5",
+       "zeta_0002": true,
+       "delay3_zeta_0002": false
+      },
+      "notch": {
+       "stable": true,
+       "gain_margin_x": 6,
+       "delay_margin_x": ">5",
+       "zeta_0002": true,
+       "delay3_zeta_0002": true
+      },
+      "notch x0.8": {
+       "stable": true,
+       "gain_margin_x": 4,
+       "delay_margin_x": ">5",
+       "zeta_0002": true,
+       "delay3_zeta_0002": true
+      },
+      "notch x1.2": {
+       "stable": true,
+       "gain_margin_x": 2,
+       "delay_margin_x": ">5",
+       "zeta_0002": false,
+       "delay3_zeta_0002": false
+      }
+     },
+     "aft_backup_stable": false,
+     "shutdown_peak_m": {
+      "2.0": 0.18294230455026161,
+      "3.9": 0.30639932260347297,
+      "7.7": 0.5444587992289096,
+      "11.6": 0.6619864555029815,
+      "15.5": 0.7327582758659286,
+      "30.0": 0.8446820963629138
+     },
+     "ring": [
+      {
+       "harmonic": 1,
+       "f_Hz": 0.06666666666666667,
+       "peak_mm": 1.3642353320045921,
+       "nearest_mode_sep": 0.9408669053111898
+      },
+      {
+       "harmonic": 2,
+       "f_Hz": 0.13333333333333333,
+       "peak_mm": 1.4163012796091505,
+       "nearest_mode_sep": 0.001376596275916242
+      }
+     ]
+    },
+    {
+     "left": 0.5,
+     "f_elastic_Hz": [
+      0.16705563240698332,
+      0.17011895019332685,
+      0.24741336237169206,
+      0.3852627370310059
+     ],
+     "nav_plate": {
+      "no notch": {
+       "stable": true,
+       "gain_margin_x": ">6",
+       "delay_margin_x": ">5",
+       "zeta_0002": true,
+       "delay3_zeta_0002": true
+      },
+      "notch": {
+       "stable": true,
+       "gain_margin_x": 6,
+       "delay_margin_x": ">5",
+       "zeta_0002": true,
+       "delay3_zeta_0002": true
+      },
+      "notch x0.8": {
+       "stable": true,
+       "gain_margin_x": 6,
+       "delay_margin_x": ">5",
+       "zeta_0002": true,
+       "delay3_zeta_0002": true
+      },
+      "notch x1.2": {
+       "stable": true,
+       "gain_margin_x": 6,
+       "delay_margin_x": ">5",
+       "zeta_0002": true,
+       "delay3_zeta_0002": true
+      }
+     },
+     "aft_backup_stable": false,
+     "shutdown_peak_m": {
+      "2.0": 0.3338187600790462,
+      "3.0": 0.3755066650636609,
+      "6.0": 0.4612377290286217,
+      "9.0": 0.46647891223342614,
+      "12.0": 0.5049083077999362,
+      "30.0": 0.5801739517155333
+     },
+     "ring": [
+      {
+       "harmonic": 1,
+       "f_Hz": 0.06666666666666667,
+       "peak_mm": 0.968046973473444,
+       "nearest_mode_sep": 1.50583448610475
+      },
+      {
+       "harmonic": 2,
+       "f_Hz": 0.13333333333333333,
+       "peak_mm": 0.5472264629308468,
+       "nearest_mode_sep": 0.25291724305237495
+      }
+     ]
+    },
+    {
+     "left": 0.0,
+     "f_elastic_Hz": [
+      0.18884248888437502,
+      0.1943546675539843,
+      0.2543882402652053,
+      0.38583473232334875
+     ],
+     "nav_plate": {
+      "no notch": {
+       "stable": true,
+       "gain_margin_x": ">6",
+       "delay_margin_x": ">5",
+       "zeta_0002": true,
+       "delay3_zeta_0002": true
+      },
+      "notch": {
+       "stable": true,
+       "gain_margin_x": 6,
+       "delay_margin_x": ">5",
+       "zeta_0002": true,
+       "delay3_zeta_0002": true
+      },
+      "notch x0.8": {
+       "stable": true,
+       "gain_margin_x": 6,
+       "delay_margin_x": ">5",
+       "zeta_0002": true,
+       "delay3_zeta_0002": true
+      },
+      "notch x1.2": {
+       "stable": true,
+       "gain_margin_x": 6,
+       "delay_margin_x": ">5",
+       "zeta_0002": true,
+       "delay3_zeta_0002": true
+      }
+     },
+     "aft_backup_stable": false,
+     "shutdown_peak_m": {
+      "2.0": 0.23903802342894764,
+      "2.6": 0.29089474462543136,
+      "5.3": 0.39138218323876184,
+      "7.9": 0.44102367243258905,
+      "10.6": 0.4824708918204952,
+      "30.0": 0.5691306267666805
+     },
+     "ring": [
+      {
+       "harmonic": 1,
+       "f_Hz": 0.06666666666666667,
+       "peak_mm": 1.0573138553322916,
+       "nearest_mode_sep": 1.8326373332656254
+      },
+      {
+       "harmonic": 2,
+       "f_Hz": 0.13333333333333333,
+       "peak_mm": 0.3866574931778484,
+       "nearest_mode_sep": 0.4163186666328127
+      }
+     ]
+    }
+   ],
+   "r9": {
+    "events": [
+     {
+      "name": "S3 spine severed X -85.2",
+      "cls": "NOMINAL",
+      "lam": 2.812071699695662,
+      "residual": 2.812071699695662,
+      "removed": [
+       "spine"
+      ],
+      "note": null
+     },
+     {
+      "name": "S4 spine + rail pair + frame (radial track) X -85.2",
+      "cls": "COAST",
+      "lam": 2.7265022224746644,
+      "residual": 1.6372328088618813,
+      "removed": [
+       "diag:03",
+       "rail:03",
+       "spine"
+      ],
+      "note": null
+     },
+     {
+      "name": "S5 multi-path, 4.5 m sphere on the axis X -85.2",
+      "cls": "CATASTROPHIC",
+      "lam": 1.6485643771011378,
+      "residual": 0.7575662157498302,
+      "removed": [
+       "rail:03",
+       "spine"
+      ],
+      "note": null
+     },
+     {
+      "name": "S3 spine severed X -53.2",
+      "cls": "NOMINAL",
+      "lam": 2.773578432854265,
+      "residual": 2.773578432854265,
+      "removed": [
+       "spine"
+      ],
+      "note": null
+     },
+     {
+      "name": "S4 spine + rail pair + frame (radial track) X -53.2",
+      "cls": "NOMINAL",
+      "lam": 2.686367080220952,
+      "residual": 2.686367080220952,
+      "removed": [
+       "diag:05",
+       "hard:SH-08",
+       "rail:05",
+       "spine"
+      ],
+      "note": null
+     },
+     {
+      "name": "S5 multi-path, 4.5 m sphere on the axis X -53.2",
+      "cls": "CATASTROPHIC",
+      "lam": 0.0,
+      "residual": 0.0,
+      "removed": [
+       "rail:05",
+       "spine"
+      ],
+      "note": "no load path: LinAlgError"
+     },
+     {
+      "name": "S3 spine severed X +42.8",
+      "cls": "NOMINAL",
+      "lam": 2.6111462021246563,
+      "residual": 2.6111462021246563,
+      "removed": [
+       "spine"
+      ],
+      "note": null
+     },
+     {
+      "name": "S4 spine + rail pair + frame (radial track) X +42.8",
+      "cls": "NOMINAL",
+      "lam": 2.578815913712606,
+      "residual": 2.578815913712606,
+      "removed": [
+       "diag:11",
+       "rail:11",
+       "spine"
+      ],
+      "note": null
+     },
+     {
+      "name": "S5 multi-path, 4.5 m sphere on the axis X +42.8",
+      "cls": "NOMINAL",
+      "lam": 2.5428052094299347,
+      "residual": 2.5428052094299347,
+      "removed": [
+       "rail:11",
+       "spine"
+      ],
+      "note": null
+     },
+     {
+      "name": "S3 spine severed X +90.6",
+      "cls": "NOMINAL",
+      "lam": 2.829947199253365,
+      "residual": 2.829947199253365,
+      "removed": [
+       "spine"
+      ],
+      "note": null
+     },
+     {
+      "name": "S4 spine + rail pair + frame (radial track) X +90.6",
+      "cls": "NOMINAL",
+      "lam": 2.8317561686038966,
+      "residual": 2.8317561686038966,
+      "removed": [
+       "diag:14",
+       "rail:14",
+       "spine"
+      ],
+      "note": null
+     },
+     {
+      "name": "S5 multi-path, 4.5 m sphere on the axis X +90.6",
+      "cls": "CATASTROPHIC",
+      "lam": 0.0,
+      "residual": 0.0,
+      "removed": [
+       "cone",
+       "diag:14",
+       "rail:14",
+       "spine"
+      ],
+      "note": "no load path: RuntimeError"
+     },
+     {
+      "name": "S5 multi-path, 2.5 m sphere on the axis X -85.2",
+      "cls": "NOMINAL",
+      "lam": 2.811968956561759,
+      "residual": 2.811968956561759,
+      "removed": [
+       "spine"
+      ],
+      "note": null
+     },
+     {
+      "name": "S5 multi-path, 3.5 m sphere on the axis X -85.2",
+      "cls": "NOMINAL",
+      "lam": 2.811968956561759,
+      "residual": 2.811968956561759,
+      "removed": [
+       "spine"
+      ],
+      "note": null
+     },
+     {
+      "name": "S5 multi-path, 2.5 m sphere on the axis X -53.2",
+      "cls": "NOMINAL",
+      "lam": 2.7716375023126605,
+      "residual": 2.7716375023126605,
+      "removed": [
+       "spine"
+      ],
+      "note": null
+     },
+     {
+      "name": "S5 multi-path, 3.5 m sphere on the axis X -53.2",
+      "cls": "NOMINAL",
+      "lam": 2.771637502452359,
+      "residual": 2.771637502452359,
+      "removed": [
+       "spine"
+      ],
+      "note": null
+     },
+     {
+      "name": "S5 multi-path, 2.5 m sphere on the axis X +90.6",
+      "cls": "CATASTROPHIC",
+      "lam": 0.0,
+      "residual": 0.0,
+      "removed": [
+       "cone",
+       "spine"
+      ],
+      "note": "no load path: RuntimeError"
+     },
+     {
+      "name": "S5 multi-path, 3.5 m sphere on the axis X +90.6",
+      "cls": "CATASTROPHIC",
+      "lam": 0.0,
+      "residual": 0.0,
+      "removed": [
+       "cone",
+       "spine"
+      ],
+      "note": "no load path: RuntimeError"
+     }
+    ],
+    "stop_engagement": [
+     {
+      "x_cut": -83.25,
+      "freed_mass_t": 2.434389098882984,
+      "stations": 1,
+      "accel": 1.3644113086278995,
+      "F_peak_kN": 6.64301603223285
+     },
+     {
+      "x_cut": -53.25,
+      "freed_mass_t": 19.47511279106387,
+      "stations": 9,
+      "accel": 1.3644113086278995,
+      "F_peak_kN": 53.1441282578628
+     },
+     {
+      "x_cut": 44.75,
+      "freed_mass_t": 80.3348402631384,
+      "stations": 33,
+      "accel": 1.3644113086278995,
+      "F_peak_kN": 219.2195290636839
+     },
+     {
+      "x_cut": 90.75,
+      "freed_mass_t": 109.34630719071151,
+      "stations": 45,
+      "accel": 1.3644113086278995,
+      "F_peak_kN": 298.3866761754139
+     }
+    ]
+   },
+   "slide_travel_m": {
+    "aft_full": 0.052357327910579406,
+    "aft_empty": 0.039045932756610495,
+    "x81_full": 0.0218367598836893
+   },
+   "r3_stiffness": {
+    "method": "Phase IV.2 sized every primary fitting (joints4: clevis lug or preloaded flange, whichever is lighter, plus a Ti sleeve on CFRP\ntubes) and Phase IV.3 found that a uniform 10 % joint compliance costs 10 % of lambda. The robust target (lambda >= 2.2, f1 >= 0.105)\ncovers exactly that 10 %. Here the compliance of each fitting is estimated from its own geometry and put into the stability and\nmodal checks member by member, so the 10 % allowance becomes a checked number or a requirement:",
+    "sized_kinds": {
+     "flange": 500,
+     "lug": 4010
+    },
+    "rows": [
+     {
+      "lam_static_1.0": 2.812134597776458,
+      "lam_follower_1.0": 2.8123523545917126,
+      "f1_Hz": 0.12939112700267696,
+      "lam_static_0.5": 2.857903832104057,
+      "lam_follower_0.5": 2.8551770985592153,
+      "lam_min": 2.812134597776458,
+      "case": "nominal (rigid fittings)"
+     },
+     {
+      "lam_static_1.0": 2.600406145770103,
+      "lam_follower_1.0": 2.5988201993051914,
+      "f1_Hz": 0.12327669978631337,
+      "lam_static_0.5": 2.57377331983298,
+      "lam_follower_0.5": 2.571430897666141,
+      "lam_min": 2.571430897666141,
+      "case": "uniform 10 % (robust allowance)"
+     },
+     {
+      "lam_static_1.0": 2.315388786792755,
+      "lam_follower_1.0": 2.3140291200019423,
+      "f1_Hz": 0.11674987492316861,
+      "lam_static_0.5": 2.2912091398146,
+      "lam_follower_0.5": 2.289237179327757,
+      "lam_min": 2.289237179327757,
+      "case": "uniform 20 %"
+     },
+     {
+      "lam_static_1.0": 0.8387678934261203,
+      "lam_follower_1.0": 0.8385308242868632,
+      "f1_Hz": 0.09047933205022896,
+      "lam_static_0.5": 0.8549804539885371,
+      "lam_follower_0.5": 0.8547409918159246,
+      "lam_min": 0.8385308242868632,
+      "case": "as sized",
+      "compliance_share": {
+       "mean": 0.4957599568636689,
+       "p50": 0.4891775163157849,
+       "p90": 0.8773822095034877,
+       "max": 0.9922999952072561
+      },
+      "compliance_share_by_family_mean": {
+       "collar": 0.5998269164912424,
+       "cone": 0.4816357805854528,
+       "deck": 0.5109308541575047,
+       "diag": 0.43745398050378226,
+       "frame": 0.6853289556009877,
+       "guide": 0.18179168163137419,
+       "keel": 0.5857220430712152,
+       "modframe": 0.8156839987434179,
+       "pickup": 0.39105727733088314,
+       "rail": 0.1080605303451485,
+       "ring": 0.5130529679088933,
+       "spine": 0.8055200237747321,
+       "tie": 0.15350903869644192,
+       "trans": 0.26935446176083244
+      },
+      "softest_groups": [
+       [
+        "deck:15-v",
+        0.9922999952072561
+       ],
+       [
+        "rail:14",
+        0.9803428347303258
+       ],
+       [
+        "deck:15-b0",
+        0.9740705875507752
+       ],
+       [
+        "collar:15",
+        0.9662839977929344
+       ],
+       [
+        "keel:15",
+        0.9642203169667689
+       ],
+       [
+        "modframe:09",
+        0.9541987599071969
+       ],
+       [
+        "modframe:08",
+        0.9540021661420929
+       ],
+       [
+        "modframe:10",
+        0.9510176112523848
+       ],
+       [
+        "modframe:05",
+        0.9489638597389687
+       ],
+       [
+        "frame:07",
+        0.9487933805068993
+       ],
+       [
+        "collar:21",
+        0.9473292565336682
+       ],
+       [
+        "spine",
+        0.944955240182255
+       ]
+      ]
+     },
+     {
+      "lam_static_1.0": 2.864335783431307,
+      "lam_follower_1.0": 2.863046340784059,
+      "f1_Hz": 0.11004887019403051,
+      "lam_static_0.5": 2.9268806111533197,
+      "lam_follower_0.5": 2.9245689497329295,
+      "lam_min": 2.863046340784059,
+      "case": "all flanges",
+      "compliance_share": {
+       "mean": 0.03107000365854176,
+       "p50": 0.005688269446489594,
+       "p90": 0.06514024396174314,
+       "max": 0.976885563376789
+      },
+      "compliance_share_by_family_mean": {
+       "collar": 0.04850976162119863,
+       "cone": 0.4816357805854528,
+       "deck": 0.05054956944410535,
+       "diag": 0.001636843769830611,
+       "frame": 0.013704479484050977,
+       "guide": 0.00033083382714186113,
+       "keel": 0.07390936678723851,
+       "modframe": 0.006882444496969634,
+       "pickup": 0.32098475599612,
+       "rail": 0.098761773614614,
+       "ring": 0.11733811865474889,
+       "spine": 0.0069870118674083955,
+       "tie": 0.008534518499128544,
+       "trans": 0.015377945141212941
+      },
+      "softest_groups": [
+       [
+        "rail:14",
+        0.976885563376789
+       ],
+       [
+        "keel:15",
+        0.9570094185713565
+       ],
+       [
+        "collar:14",
+        0.9370005470795716
+       ],
+       [
+        "deck:15-t0",
+        0.9327473379125859
+       ],
+       [
+        "deck:15-b0",
+        0.8961954418721113
+       ],
+       [
+        "frame:14",
+        0.8420334595849259
+       ],
+       [
+        "ring",
+        0.5735579206672397
+       ],
+       [
+        "pickup",
+        0.5698995825538781
+       ],
+       [
+        "cone",
+        0.48740126559771696
+       ],
+       [
+        "trans:00",
+        0.3697139850096676
+       ],
+       [
+        "deck:15-v",
+        0.3529576915809636
+       ],
+       [
+        "rail:05",
+        0.20673488706881354
+       ]
+      ],
+      "lug_fallback_groups": [
+       "collar:14",
+       "cone",
+       "deck:15-b0",
+       "deck:15-t0",
+       "frame:14",
+       "keel:15",
+       "pickup",
+       "rail:14",
+       "ring",
+       "tie:08",
+       "tie:09",
+       "tie:12",
+       "trans:00"
+      ]
+     },
+     {
+      "lam_static_1.0": 0.6196416682563721,
+      "lam_follower_1.0": 0.61951043154113,
+      "f1_Hz": 0.06384782330947933,
+      "lam_static_0.5": 0.6331035864539445,
+      "lam_follower_0.5": 0.6329723205417395,
+      "lam_min": 0.61951043154113,
+      "case": "all lugs",
+      "compliance_share": {
+       "mean": 0.5686341345913932,
+       "p50": 0.5861482595755549,
+       "p90": 0.8893647024714787,
+       "max": 0.9922999952072561
+      },
+      "compliance_share_by_family_mean": {
+       "collar": 0.7035092850541095,
+       "cone": 0.4816357805854528,
+       "deck": 0.5376949333841995,
+       "diag": 0.4438206199668245,
+       "frame": 0.6953787580446102,
+       "guide": 0.18179168163137419,
+       "keel": 0.5899873837468915,
+       "modframe": 0.8515876059458374,
+       "pickup": 0.5377330850183886,
+       "rail": 0.7618304997242186,
+       "ring": 0.5956871488506018,
+       "spine": 0.9018068563138438,
+       "tie": 0.15350903869644192,
+       "trans": 0.4802315208323997
+      },
+      "softest_groups": [
+       [
+        "deck:15-v",
+        0.9922999952072561
+       ],
+       [
+        "rail:14",
+        0.9803428347303258
+       ],
+       [
+        "deck:15-b0",
+        0.9741650420927822
+       ],
+       [
+        "collar:14",
+        0.9665365564304721
+       ],
+       [
+        "collar:15",
+        0.9662839977929344
+       ],
+       [
+        "keel:15",
+        0.9642203169667689
+       ],
+       [
+        "modframe:09",
+        0.9541987599071969
+       ],
+       [
+        "modframe:08",
+        0.9540021661420929
+       ],
+       [
+        "modframe:10",
+        0.9510176112523848
+       ],
+       [
+        "modframe:05",
+        0.9489638597389687
+       ],
+       [
+        "frame:07",
+        0.9487933805068993
+       ],
+       [
+        "deck:15-t0",
+        0.9486680152232583
+       ]
+      ]
+     },
+     {
+      "lam_static_1.0": 2.8643335817847406,
+      "lam_follower_1.0": 2.86304378961213,
+      "f1_Hz": 0.11004745296085532,
+      "lam_static_0.5": 2.9268769886344668,
+      "lam_follower_0.5": 2.9245653436984864,
+      "lam_min": 2.86304378961213,
+      "case": "flange where a lug exceeds 10 %",
+      "compliance_share": {
+       "mean": 0.03215132016791473,
+       "p50": 0.005940543107366439,
+       "p90": 0.07668660984309093,
+       "max": 0.976885563376789
+      },
+      "compliance_share_by_family_mean": {
+       "collar": 0.04850976162119863,
+       "cone": 0.4816357805854528,
+       "deck": 0.05054956944410535,
+       "diag": 0.0018576682306646328,
+       "frame": 0.013704479484050977,
+       "guide": 0.006228352075549682,
+       "keel": 0.07390936678723851,
+       "modframe": 0.006882444496969634,
+       "pickup": 0.32098475599612,
+       "rail": 0.098761773614614,
+       "ring": 0.11733811865474889,
+       "spine": 0.0069870118674083955,
+       "tie": 0.0311379129758846,
+       "trans": 0.015377945141212941
+      },
+      "softest_groups": [
+       [
+        "rail:14",
+        0.976885563376789
+       ],
+       [
+        "keel:15",
+        0.9570094185713565
+       ],
+       [
+        "collar:14",
+        0.9370005470795716
+       ],
+       [
+        "deck:15-t0",
+        0.9327473379125859
+       ],
+       [
+        "deck:15-b0",
+        0.8961954418721113
+       ],
+       [
+        "frame:14",
+        0.8420334595849259
+       ],
+       [
+        "ring",
+        0.5735579206672397
+       ],
+       [
+        "pickup",
+        0.5698995825538781
+       ],
+       [
+        "cone",
+        0.48740126559771696
+       ],
+       [
+        "trans:00",
+        0.3697139850096676
+       ],
+       [
+        "deck:15-v",
+        0.3529576915809636
+       ],
+       [
+        "rail:05",
+        0.20673488706881354
+       ]
+      ]
+     }
+    ],
+    "lug_fallback_groups": [
+     "collar:14",
+     "cone",
+     "deck:15-b0",
+     "deck:15-t0",
+     "frame:14",
+     "keel:15",
+     "pickup",
+     "rail:14",
+     "ring",
+     "tie:08",
+     "tie:09",
+     "tie:12",
+     "trans:00"
+    ],
+    "seconds": 449.57138657569885
+   },
+   "r3_mass": {
+    "method": "joints4 takes the lighter of a clevis lug and a preloaded flange at every member end. r3_fittings.py shows that pinned lugs on the\nprimary members are too compliant. This recomputes the joints4 totals with the flange forced wherever the bolt circle can hold it\n(lug only where it cannot), single and split, plus the sleeves, and reports the increment over the generic joint line that the\nclosure already carries (members + generic joints), i.e. the mass to book once as R3.",
+    "generic_joints_t": 110.05467896181581,
+    "totals_t": {
+     "opt_single": 120.07681920484177,
+     "opt_split": 157.38787410312804,
+     "flange_single": 219.11162806566867,
+     "flange_split": 367.4043452057242,
+     "mixed_single": 218.70856836889612,
+     "mixed_split": 366.5949697322403,
+     "sleeves": 70.28444973373708
+    },
+    "r3_increment_t": {
+     "opt_single": 80.30658997676305,
+     "opt_split": 117.61764487504932,
+     "flange_single": 179.34139883758996,
+     "flange_split": 327.6341159776455,
+     "mixed_single": 178.9383391408174,
+     "mixed_split": 326.8247405041616
+    },
+    "ends_flange_possible": 8703,
+    "ends_lug_only": 130,
+    "seconds": 84.77644920349121
+   },
+   "r4": {
+    "method": "Phase III found the spine/deck junction (one node, X +107.65) catastrophic when lost whole; Phase IV.2 proposed distributing the\ntransfer over two or three spine stations. The hardened WSI-1.1 structure already has two transfer planes: the deck's bottom and\ntop chord layers at X 107.65 and 109.25, each joined to its own spine node by the SH-03 structural bulkhead spokes. This script asks\nwhether that is enough, on a given closure:",
+    "transfer": [
+     {
+      "x": 107.65,
+      "node": 954,
+      "members": 8,
+      "by_group": {
+       "spine aft": {
+        "n": 1,
+        "sum_abs_N_MN": 13.989797824303567,
+        "max_abs_N_MN": 13.989797824303567
+       },
+       "spine fwd": {
+        "n": 1,
+        "sum_abs_N_MN": 10.528391346939385,
+        "max_abs_N_MN": 10.528391346939385
+       },
+       "bulkhead:SH-03": {
+        "n": 6,
+        "sum_abs_N_MN": 6.99263735968999,
+        "max_abs_N_MN": 1.8724837628326305
+       }
+      }
+     },
+     {
+      "x": 109.25,
+      "node": 955,
+      "members": 26,
+      "by_group": {
+       "spine aft": {
+        "n": 1,
+        "sum_abs_N_MN": 10.528391346939385,
+        "max_abs_N_MN": 10.528391346939385
+       },
+       "spine fwd": {
+        "n": 1,
+        "sum_abs_N_MN": 0.003840494816996157,
+        "max_abs_N_MN": 0.003840494816996157
+       },
+       "bulkhead:SH-03": {
+        "n": 24,
+        "sum_abs_N_MN": 11.967814184994916,
+        "max_abs_N_MN": 1.0210331418554988
+       }
+      }
+     }
+    ],
+    "events": [
+     {
+      "n_off": 8,
+      "groups": [
+       "bulkhead:SH-03",
+       "spine"
+      ],
+      "states": [
+       {
+        "left": 1.0,
+        "lam": 0.20605113082565366,
+        "lam_static": 0.20605113082565366,
+        "lam_follower": 0.20605148971080778,
+        "u_ult": 336.2613621301502,
+        "f_strength": 0.004163428087994627,
+        "chain": [
+         "collar:17",
+         "collar:17",
+         "collar:17",
+         "guide:21-g1",
+         "guide:21-g1",
+         "frame:20"
+        ],
+        "primary_in_chain": [
+         "collar:17",
+         "collar:17",
+         "collar:17",
+         "guide:21-g1",
+         "guide:21-g1"
+        ],
+        "arrested": false,
+        "mechanism": false,
+        "lam_residual": 0.8386128388345241
+       },
+       {
+        "left": 0.0,
+        "lam": 0.3889881828334182,
+        "lam_static": 0.3889881828334182,
+        "lam_follower": 0.38898877962492406,
+        "u_ult": 168.8030472982466,
+        "f_strength": 0.3758204185945564,
+        "chain": [
+         "collar:17",
+         "collar:17",
+         "collar:17",
+         "guide:21-st",
+         "guide:21-st",
+         "collar:14"
+        ],
+        "primary_in_chain": [
+         "collar:17",
+         "collar:17",
+         "collar:17",
+         "guide:21-st",
+         "guide:21-st",
+         "collar:14"
+        ],
+        "arrested": false,
+        "mechanism": false,
+        "lam_residual": 1.4419404418207702
+       }
+      ],
+      "failover_springs": 1,
+      "lam_min": 0.20605113082565366,
+      "lam_residual_min": 0.8386128388345241,
+      "f_reduced": 0.004163428087994627,
+      "chain": [
+       "collar:17",
+       "collar:17",
+       "collar:17",
+       "guide:21-g1",
+       "guide:21-g1",
+       "frame:20"
+      ],
+      "cls": "CATASTROPHIC",
+      "event": "X 107.65 whole node (spokes, spine ends and deck links)",
+      "node": 954
+     },
+     {
+      "n_off": 8,
+      "groups": [
+       "deck:15-b0",
+       "spine"
+      ],
+      "states": [
+       {
+        "left": 1.0,
+        "lam": 0.2061067373491824,
+        "lam_static": 0.2061067373491824,
+        "lam_follower": 0.20610709651373324,
+        "u_ult": 336.1713711339381,
+        "f_strength": 0.004164542611935294,
+        "chain": [
+         "collar:17",
+         "collar:17",
+         "collar:17",
+         "guide:21-g1",
+         "guide:21-g1",
+         "frame:20"
+        ],
+        "primary_in_chain": [
+         "collar:17",
+         "collar:17",
+         "collar:17",
+         "guide:21-g1",
+         "guide:21-g1"
+        ],
+        "arrested": false,
+        "mechanism": false,
+        "lam_residual": 0.8397450945340097
+       },
+       {
+        "left": 0.0,
+        "lam": 0.38911354299634704,
+        "lam_static": 0.38911354299634704,
+        "lam_follower": 0.38911414048634474,
+        "u_ult": 168.76198994297891,
+        "f_strength": 0.37677759368087504,
+        "chain": [
+         "collar:17",
+         "collar:17",
+         "collar:17",
+         "guide:21-st",
+         "guide:21-st",
+         "collar:14"
+        ],
+        "primary_in_chain": [
+         "collar:17",
+         "collar:17",
+         "collar:17",
+         "guide:21-st",
+         "guide:21-st",
+         "collar:14"
+        ],
+        "arrested": false,
+        "mechanism": false,
+        "lam_residual": 1.4440638755913824
+       }
+      ],
+      "failover_springs": 0,
+      "lam_min": 0.2061067373491824,
+      "lam_residual_min": 0.8397450945340097,
+      "f_reduced": 0.004164542611935294,
+      "chain": [
+       "collar:17",
+       "collar:17",
+       "collar:17",
+       "guide:21-g1",
+       "guide:21-g1",
+       "frame:20"
+      ],
+      "cls": "CATASTROPHIC",
+      "event": "X 107.65 whole node, Phase III rule (iface spokes kept)",
+      "node": 954
+     },
+     {
+      "n_off": 4,
+      "groups": [
+       "deck:15-b0"
+      ],
+      "states": [
+       {
+        "left": 1.0,
+        "lam": 2.886531549319625,
+        "lam_static": 2.8884226540569213,
+        "lam_follower": 2.886531549319625,
+        "u_ult": 0.9732336519077672,
+        "f_strength": 1.0,
+        "chain": [],
+        "primary_in_chain": [],
+        "arrested": true,
+        "mechanism": false,
+        "lam_residual": 2.886531549319625
+       },
+       {
+        "left": 0.0,
+        "lam": 3.0990990887861702,
+        "lam_static": 3.1022175655234605,
+        "lam_follower": 3.0990990887861702,
+        "u_ult": 0.8885994458607522,
+        "f_strength": 1.0,
+        "chain": [],
+        "primary_in_chain": [],
+        "arrested": true,
+        "mechanism": false,
+        "lam_residual": 3.0990990887861702
+       }
+      ],
+      "failover_springs": 0,
+      "lam_min": 2.886531549319625,
+      "lam_residual_min": 2.886531549319625,
+      "f_reduced": 1.0,
+      "chain": [],
+      "cls": "NOMINAL",
+      "event": "X 107.65 split fitting, one half",
+      "node": 954
+     },
+     {
+      "n_off": 26,
+      "groups": [
+       "bulkhead:SH-03",
+       "spine"
+      ],
+      "states": [],
+      "failover_springs": 0,
+      "lam_min": 0.0,
+      "lam_residual_min": 0.0,
+      "f_reduced": 0.0,
+      "cls": "CATASTROPHIC",
+      "note": "no load path: RuntimeError",
+      "event": "X 109.25 whole node (spokes, spine ends and deck links)",
+      "node": 955
+     },
+     {
+      "n_off": 8,
+      "groups": [
+       "deck:15-t0",
+       "spine"
+      ],
+      "states": [
+       {
+        "left": 1.0,
+        "lam": 2.8867926653008915,
+        "lam_static": 2.888679996924475,
+        "lam_follower": 2.8867926653008915,
+        "u_ult": 0.8714778949680154,
+        "f_strength": 1.0,
+        "chain": [],
+        "primary_in_chain": [],
+        "arrested": true,
+        "mechanism": false,
+        "lam_residual": 2.8867926653008915
+       },
+       {
+        "left": 0.0,
+        "lam": 3.098872246127576,
+        "lam_static": 3.1019993408583106,
+        "lam_follower": 3.098872246127576,
+        "u_ult": 0.8863022263335372,
+        "f_strength": 1.0,
+        "chain": [],
+        "primary_in_chain": [],
+        "arrested": true,
+        "mechanism": false,
+        "lam_residual": 3.098872246127576
+       }
+      ],
+      "failover_springs": 0,
+      "lam_min": 2.8867926653008915,
+      "lam_residual_min": 2.8867926653008915,
+      "f_reduced": 1.0,
+      "chain": [],
+      "cls": "NOMINAL",
+      "event": "X 109.25 whole node, Phase III rule (iface spokes kept)",
+      "node": 955
+     },
+     {
+      "n_off": 4,
+      "groups": [
+       "deck:15-t0"
+      ],
+      "states": [
+       {
+        "left": 1.0,
+        "lam": 2.8867986355908215,
+        "lam_static": 2.8886857115663584,
+        "lam_follower": 2.8867986355908215,
+        "u_ult": 0.871487633820979,
+        "f_strength": 1.0,
+        "chain": [],
+        "primary_in_chain": [],
+        "arrested": true,
+        "mechanism": false,
+        "lam_residual": 2.8867986355908215
+       },
+       {
+        "left": 0.0,
+        "lam": 3.098593276692555,
+        "lam_static": 3.1017206432763476,
+        "lam_follower": 3.098593276692555,
+        "u_ult": 0.8848398262559732,
+        "f_strength": 1.0,
+        "chain": [],
+        "primary_in_chain": [],
+        "arrested": true,
+        "mechanism": false,
+        "lam_residual": 3.098593276692555
+       }
+      ],
+      "failover_springs": 0,
+      "lam_min": 2.8867986355908215,
+      "lam_residual_min": 2.8867986355908215,
+      "f_reduced": 1.0,
+      "chain": [],
+      "cls": "NOMINAL",
+      "event": "X 109.25 split fitting, one half",
+      "node": 955
+     }
+    ],
+    "seconds": 583.6869339942932
+   },
+   "post_buckling": {
+    "method": "Phase IV.3 imposed the critical mode as a bow (L/1000, L/3000) and amplified it to operating thrust (p = 1). A corotational\nlarge-rotation path is still not built. This bounds what such a path could change: if the structure does not reach a bifurcation or a\nstrength limit below the ultimate load factor (p = 1.4) with a worst-case bow and the stiffness knockdowns, the ship never enters a\npost-buckled state in design, and no post-buckling reserve is needed or credited. HM CFRP has little post-buckling reserve anyway\n(brittle compression after local buckling), so first bifurcation is treated as failure.",
+    "rows": [
+     {
+      "p": 1.0,
+      "e0_over_L": 0.001,
+      "e0_m": 0.3465675587850851,
+      "lam": 2.812134597776458,
+      "amplification": 1.5518353886223624,
+      "util_max_perfect": 0.9984108848326367,
+      "util_max": 0.9984255372998554,
+      "governing": "collar:14",
+      "failing": [],
+      "stiffness": "nominal"
+     },
+     {
+      "p": 1.4,
+      "e0_over_L": 0.001,
+      "e0_m": 0.3465675587850851,
+      "lam": 2.812134597776458,
+      "amplification": 1.9914069113556414,
+      "util_max_perfect": 0.9984108848326367,
+      "util_max": 0.9984372096639572,
+      "governing": "collar:14",
+      "failing": [],
+      "stiffness": "nominal"
+     },
+     {
+      "p": 1.0,
+      "e0_over_L": 0.002,
+      "e0_m": 0.6931351175701702,
+      "lam": 2.812134597776458,
+      "amplification": 1.5518353886223624,
+      "util_max_perfect": 0.9984108848456749,
+      "util_max": 0.9984401908344221,
+      "governing": "collar:14",
+      "failing": [],
+      "stiffness": "nominal"
+     },
+     {
+      "p": 1.4,
+      "e0_over_L": 0.002,
+      "e0_m": 0.6931351175701702,
+      "lam": 2.812134597776458,
+      "amplification": 1.9914069113556414,
+      "util_max_perfect": 0.9984108848456749,
+      "util_max": 1.158054567015585,
+      "governing": "collar:17",
+      "failing": [
+       "collar:16",
+       "collar:17"
+      ],
+      "stiffness": "nominal"
+     },
+     {
+      "p": 1.0,
+      "e0_over_L": 0.001,
+      "e0_m": 0.3465675587850851,
+      "lam": 2.4884245154913507,
+      "amplification": 1.671851336491784,
+      "util_max_perfect": 0.9946280227267302,
+      "util_max": 0.9951776027894992,
+      "governing": "rail:02",
+      "failing": [],
+      "stiffness": "knocked down: low E x joints 10 %"
+     },
+     {
+      "p": 1.4,
+      "e0_over_L": 0.001,
+      "e0_m": 0.3465675587850851,
+      "lam": 2.4884245154913507,
+      "amplification": 2.286262832262643,
+      "util_max_perfect": 0.9946280227267302,
+      "util_max": 0.9956802655987146,
+      "governing": "rail:02",
+      "failing": [],
+      "stiffness": "knocked down: low E x joints 10 %"
+     },
+     {
+      "p": 1.0,
+      "e0_over_L": 0.002,
+      "e0_m": 0.6931351175701702,
+      "lam": 2.4884245154913507,
+      "amplification": 1.671851336491784,
+      "util_max_perfect": 0.9946280226999578,
+      "util_max": 0.9957272616831713,
+      "governing": "rail:02",
+      "failing": [],
+      "stiffness": "knocked down: low E x joints 10 %"
+     },
+     {
+      "p": 1.4,
+      "e0_over_L": 0.002,
+      "e0_m": 0.6931351175701702,
+      "lam": 2.4884245154913507,
+      "amplification": 2.286262832262643,
+      "util_max_perfect": 0.9946280226999578,
+      "util_max": 1.139616071875938,
+      "governing": "collar:17",
+      "failing": [
+       "collar:17"
+      ],
+      "stiffness": "knocked down: low E x joints 10 %"
+     }
+    ],
+    "seconds": 179.02075242996216
+   }
+  },
+  "current materials (control)": {
+   "closure": "P4_CUR_WSI11h_byp.json",
+   "closure_sha256": "3a1a6780bfc75aad",
+   "snapshot": {
+    "wsi_sha": "56bcb3cd3d7982767da1568e9dd3feff8bf4558b",
+    "wsi_config_id": "WSI-1.1",
+    "body_snapshot": "work/primary-structural-architecture/inputs/psa_input_WSI-1.1_it3_2026-12-04.json",
+    "read_from": null,
+    "deck_shift_m": 0.65,
+    "frame": "wsi-research",
+    "production_spec_sha": "a979dab90a12f48ef3c224fd494a5ed093dc1aba",
+    "production_pin": "6b863dd"
+   },
+   "build": {
+    "deck_shift": 0.65,
+    "mru_lanes": true
+   },
+   "mats": {
+    "rail": "CFRPHM",
+    "frame": "ALLI2195",
+    "modframe": "ALLI2195",
+    "diag": "ALLI2195",
+    "deck": "ALLI2195",
+    "collar": "ALLI2195",
+    "ring": "TI64",
+    "pickup": "TI64",
+    "trans": "TI64"
+   },
+   "handoff_package": {
+    "file": "P4_CUR_WSI11h_byp@56bcb3c.json",
+    "sha256": "259858b91b7b5684"
+   },
+   "structure_line": {
+    "members_t": 1653.2872785124814,
+    "fittings_t": 105.53635163521429,
+    "total_t": 1758.8236301476957,
+    "by_family_t": {
+     "ring": 5.114689441743042,
+     "frame": 132.92040623487947,
+     "trans": 22.094038251115936,
+     "modframe": 143.3925185239136,
+     "diag": 224.0662493873677,
+     "rail": 180.14493075456028,
+     "pickup": 14.052891162279247,
+     "spine": 125.2188892737934,
+     "tie": 9.653123074748384,
+     "keel": 37.45083598448846,
+     "collar": 277.11400994812334,
+     "deck": 431.63637614259665,
+     "guide": 14.420595549177516,
+     "cone": 10.4040752002525,
+     "hard": 25.603649583446526
+    }
+   },
+   "stability_hardened": [
+    {
+     "left": 1.0,
+     "lam": 2.90745455995202,
+     "f1_Hz": 0.10588064299338394
+    },
+    {
+     "left": 0.75,
+     "lam": 2.9302727475296706,
+     "f1_Hz": 0.12270088045172453
+    },
+    {
+     "left": 0.5,
+     "lam": 2.9657529865857213,
+     "f1_Hz": 0.1378281005630776
+    },
+    {
+     "left": 0.25,
+     "lam": 3.030012783547864,
+     "f1_Hz": 0.14640184158064895
+    },
+    {
+     "left": 0.0,
+     "lam": 3.1917585570830846,
+     "f1_Hz": 0.15733924632314156
+    }
+   ],
+   "handoff_verification_ok": true,
+   "handoff_provenance": {
+    "wsi_sha": "56bcb3cd3d7982767da1568e9dd3feff8bf4558b",
+    "wsi_config_id": "WSI-1.1",
+    "wsi_sources": null,
+    "psa_code_sha": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+    "psa_code_dirty": false,
+    "body_snapshot": "work/primary-structural-architecture/inputs/psa_input_WSI-1.1_it3_2026-12-04.json",
+    "body_snapshot_commit": null,
+    "interface": "psa-input/1",
+    "frame": "wsi-research",
+    "production_spec_sha": "a979dab90a12f48ef3c224fd494a5ed093dc1aba",
+    "production_pin": "6b863dd",
+    "build": {
+     "deck_shift": 0.65,
+     "mru_lanes": true
+    },
+    "closure": "P4_CUR_WSI11h_byp.json",
+    "variant": "P4_CUR_WSI11h_byp",
+    "concept": "H",
+    "deck": "D",
+    "rotor": "bypass",
+    "mats": {
+     "rail": "CFRPHM",
+     "frame": "ALLI2195",
+     "modframe": "ALLI2195",
+     "diag": "ALLI2195",
+     "deck": "ALLI2195",
+     "collar": "ALLI2195",
+     "ring": "TI64",
+     "pickup": "TI64",
+     "trans": "TI64"
+    },
+    "thrust_at": "noz"
+   },
+   "member_export": {
+    "file": "P4_CUR_WSI11h_byp@56bcb3c_members.json",
+    "sha256": "9819ddd5351f71fe"
+   },
+   "bypass": {
+    "stations": [
+     -55.25,
+     0.75,
+     56.75
+    ],
+    "sizing": "per damage_geo3 event",
+    "added_members_t": 0.0,
+    "closed": true
+   },
+   "damage_sweep": {
+    "events": 46,
+    "classes": {
+     "COAST": 10,
+     "REDUCED": 23,
+     "NOMINAL": 11,
+     "CATASTROPHIC": 2
+    },
+    "by_station": {
+     "-111.25": {
+      "classes": {
+       "COAST": 10
+      },
+      "residual_lambda": [
+       1.542166438093409,
+       1.7166225071065127
+      ],
+      "pair_loss_min_residual": 1.542166438093409
+     },
+     "-55.25": {
+      "classes": {
+       "REDUCED": 8,
+       "NOMINAL": 4,
+       "CATASTROPHIC": 1
+      },
+      "residual_lambda": [
+       0.0,
+       2.4083714285865425
+      ],
+      "pair_loss_min_residual": 1.7488149597309526
+     },
+     "0.75": {
+      "classes": {
+       "REDUCED": 8,
+       "NOMINAL": 4,
+       "CATASTROPHIC": 1
+      },
+      "residual_lambda": [
+       0.0,
+       2.177987361559644
+      ],
+      "pair_loss_min_residual": 1.5013006375171243
+     },
+     "56.75": {
+      "classes": {
+       "REDUCED": 7,
+       "NOMINAL": 3
+      },
+      "residual_lambda": [
+       1.5325001809280367,
+       2.108361377706752
+      ],
+      "pair_loss_min_residual": 1.5325001809280367
+     }
+    },
+    "catastrophic": [
+     "track r 0.75 L 10 radial X -53.2 through the pair",
+     "track r 0.75 L 10 radial X +2.8 through the pair"
+    ],
+    "provenance": {
+     "wsi_sha": "56bcb3cd3d7982767da1568e9dd3feff8bf4558b",
+     "wsi_config_id": "WSI-1.1",
+     "wsi_sources": null,
+     "psa_code_sha": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+     "psa_code_dirty": false,
+     "body_snapshot": "work/primary-structural-architecture/inputs/psa_input_WSI-1.1_it3_2026-12-04.json",
+     "body_snapshot_commit": null,
+     "interface": "psa-input/1",
+     "frame": "wsi-research",
+     "production_spec_sha": "a979dab90a12f48ef3c224fd494a5ed093dc1aba",
+     "production_pin": "6b863dd",
+     "build": {
+      "deck_shift": 0.65,
+      "mru_lanes": true
+     },
+     "closure": "P4_CUR_WSI11h_byp.json",
+     "variant": "P4_CUR_WSI11h_byp"
+    }
+   },
+   "transients": {
+    "sd_base": {
+     "settings": {
+      "soften": [],
+      "td": 0.2,
+      "ts": 2.0,
+      "tr": 0.0,
+      "zeta": 0.01,
+      "fref": 5.0,
+      "dt": 0.005,
+      "tend": 8.0,
+      "shutdown": true
+     },
+     "full_thrust_seconds": 1.2,
+     "events": [
+      {
+       "event": "sphere R 2.5 X -55.2 (frame node) on one rail",
+       "left": 1.0,
+       "static": 0.9928721920601877,
+       "dynamic": 0.8704382210194852,
+       "newly_over": []
+      },
+      {
+       "event": "sphere R 2.5 X -53.2 (mid-bay) on one rail",
+       "left": 1.0,
+       "static": 0.7724669728460203,
+       "dynamic": 0.6632814926090116,
+       "newly_over": []
+      },
+      {
+       "event": "sphere R 3.5 X -55.2 (frame node) between pair",
+       "left": 1.0,
+       "static": 0.946428478174389,
+       "dynamic": 0.8053591251555611,
+       "newly_over": []
+      },
+      {
+       "event": "sphere R 2.5 X +0.8 (frame node) between pair",
+       "left": 1.0,
+       "static": 0.9161209903461448,
+       "dynamic": 0.7269233254033661,
+       "newly_over": []
+      }
+     ]
+    },
+    "sd_td03": {
+     "settings": {
+      "soften": [],
+      "td": 0.3,
+      "ts": 2.0,
+      "tr": 0.0,
+      "zeta": 0.01,
+      "fref": 5.0,
+      "dt": 0.005,
+      "tend": 8.0,
+      "shutdown": true
+     },
+     "full_thrust_seconds": 1.3,
+     "events": [
+      {
+       "event": "sphere R 2.5 X -55.2 (frame node) on one rail",
+       "left": 1.0,
+       "static": 0.9928721920601877,
+       "dynamic": 0.9308326635403389,
+       "newly_over": []
+      },
+      {
+       "event": "sphere R 2.5 X -53.2 (mid-bay) on one rail",
+       "left": 1.0,
+       "static": 0.7724669728460203,
+       "dynamic": 0.707049044592097,
+       "newly_over": []
+      },
+      {
+       "event": "sphere R 3.5 X -55.2 (frame node) between pair",
+       "left": 1.0,
+       "static": 0.946428478174389,
+       "dynamic": 0.852455563732284,
+       "newly_over": []
+      },
+      {
+       "event": "sphere R 2.5 X +0.8 (frame node) between pair",
+       "left": 1.0,
+       "static": 0.9161209903461448,
+       "dynamic": 0.7647037518441852,
+       "newly_over": []
+      }
+     ]
+    }
+   },
+   "joints4": {
+    "totals_t": {
+     "generic": 105.53635168341968,
+     "single": 104.91428943675643,
+     "split": 139.48739362539578,
+     "sleeves": 90.71824382109698,
+     "split_plus_sleeves": 230.20563744649274,
+     "single_plus_sleeves": 195.63253325785342
+    },
+    "kinds": {
+     "lug": 7866,
+     "flange": 967
+    },
+    "worst_cte_adhesive_shear": {
+     "MPa": 25.843878023666704,
+     "group": "rail:14",
+     "note": "+60 K soak, Volkersen peak; allowable ~20-30 MPa (film adhesive) before fatigue knockdown"
+    },
+    "detail": {
+     "pickup": {
+      "x": -135.83,
+      "sum_Pu_MN": 58.46988020493131,
+      "single_kg": 1429.0913366133038,
+      "split_kg": 1713.4500306286714
+     },
+     "collar": {
+      "x": 92.75,
+      "sum_Pu_MN": 56.74312041931593,
+      "single_kg": 1325.0688088031998,
+      "split_kg": 1516.254131844249
+     },
+     "spine/deck": {
+      "x": 107.65,
+      "sum_Pu_MN": 44.423194676471816,
+      "single_kg": 101.28798318687538,
+      "split_kg": 199.08463748879637
+     },
+     "guide": {
+      "x": 204.3375587850851,
+      "sum_Pu_MN": 1.7744150004757127,
+      "single_kg": 8.796336312971098,
+      "split_kg": 11.310469934959436
+     }
+    }
+   },
+   "robust": {
+    "rows": [
+     {
+      "case": "nominal",
+      "lam_min": 2.9074545598123214,
+      "f1_Hz": 0.10588064294675545
+     },
+     {
+      "case": "E low",
+      "lam_min": 2.784378202725202,
+      "f1_Hz": 0.10375436984068591
+     },
+     {
+      "case": "joint compliance 10 %",
+      "lam_min": 2.6182942128740256,
+      "f1_Hz": 0.10079205795336067
+     },
+     {
+      "case": "joint compliance 20 %",
+      "lam_min": 2.3308590679429475,
+      "f1_Hz": 0.09536762643361531
+     },
+     {
+      "case": "nose mass +10 %",
+      "lam_min": 2.9074189843609926,
+      "f1_Hz": 0.10576781727235264
+     },
+     {
+      "case": "sector propellant +10/-5 %",
+      "lam_min": 2.0480574281886224,
+      "f1_Hz": 0.10602404420892217
+     },
+     {
+      "case": "combined: E low + joint 10 % + nose +10 %",
+      "lam_min": 2.507966717937961,
+      "f1_Hz": 0.09865199660888771
+     }
+    ],
+    "imperfection": [
+     {
+      "e0_over_L": 0.001,
+      "lam": 2.9092082769144327,
+      "amplification": 1.5237773228262712,
+      "util_max_imperfect": 0.995531561689231,
+      "failing_groups": []
+     },
+     {
+      "e0_over_L": 0.0003333333333333333,
+      "lam": 2.9092082769144327,
+      "amplification": 1.5237773228262712,
+      "util_max_imperfect": 0.9933806572955535,
+      "failing_groups": []
+     }
+    ]
+   },
+   "control": [
+    {
+     "left": 1.0,
+     "f_elastic_Hz": [
+      0.10588064292852843,
+      0.10968015759964729,
+      0.2508088150627809,
+      0.30946203691311014
+     ],
+     "nav_plate": {
+      "no notch": {
+       "stable": true,
+       "gain_margin_x": 2,
+       "delay_margin_x": 2,
+       "zeta_0002": false,
+       "delay3_zeta_0002": false
+      },
+      "notch": {
+       "stable": true,
+       "gain_margin_x": 2,
+       "delay_margin_x": ">5",
+       "zeta_0002": false,
+       "delay3_zeta_0002": false
+      },
+      "notch x0.8": {
+       "stable": true,
+       "gain_margin_x": 4,
+       "delay_margin_x": ">5",
+       "zeta_0002": true,
+       "delay3_zeta_0002": true
+      },
+      "notch x1.2": {
+       "stable": false,
+       "gain_margin_x": 1.5,
+       "delay_margin_x": 1.5,
+       "zeta_0002": false,
+       "delay3_zeta_0002": false
+      }
+     },
+     "aft_backup_stable": false,
+     "shutdown_peak_m": {
+      "2.0": 0.2190484320304483,
+      "4.7": 0.4617676399477074,
+      "9.4": 0.7396780022430482,
+      "14.2": 0.8700766952426646,
+      "18.9": 0.9475729701900112,
+      "30.0": 1.0391031237076482
+     },
+     "ring": [
+      {
+       "harmonic": 1,
+       "f_Hz": 0.06666666666666667,
+       "peak_mm": 2.5449360929635554,
+       "nearest_mode_sep": 0.5882096439279265
+      },
+      {
+       "harmonic": 2,
+       "f_Hz": 0.13333333333333333,
+       "peak_mm": 0.38203831949539413,
+       "nearest_mode_sep": 0.17739881800264523
+      }
+     ]
+    },
+    {
+     "left": 0.5,
+     "f_elastic_Hz": [
+      0.13782810056571995,
+      0.14137899249489894,
+      0.2525446117405462,
+      0.3095539660854364
+     ],
+     "nav_plate": {
+      "no notch": {
+       "stable": true,
+       "gain_margin_x": 3,
+       "delay_margin_x": ">5",
+       "zeta_0002": true,
+       "delay3_zeta_0002": false
+      },
+      "notch": {
+       "stable": true,
+       "gain_margin_x": 6,
+       "delay_margin_x": ">5",
+       "zeta_0002": true,
+       "delay3_zeta_0002": true
+      },
+      "notch x0.8": {
+       "stable": true,
+       "gain_margin_x": 4,
+       "delay_margin_x": ">5",
+       "zeta_0002": true,
+       "delay3_zeta_0002": true
+      },
+      "notch x1.2": {
+       "stable": true,
+       "gain_margin_x": 3,
+       "delay_margin_x": ">5",
+       "zeta_0002": true,
+       "delay3_zeta_0002": true
+      }
+     },
+     "aft_backup_stable": false,
+     "shutdown_peak_m": {
+      "2.0": 0.18684773694363824,
+      "3.6": 0.31528832038970933,
+      "7.3": 0.46051937902490037,
+      "10.9": 0.5246615592643528,
+      "14.5": 0.5661368954369511,
+      "30.0": 0.6506248430821617
+     },
+     "ring": [
+      {
+       "harmonic": 1,
+       "f_Hz": 0.06666666666666667,
+       "peak_mm": 1.580148894834746,
+       "nearest_mode_sep": 1.0674215084857992
+      },
+      {
+       "harmonic": 2,
+       "f_Hz": 0.13333333333333333,
+       "peak_mm": 17.50204058278906,
+       "nearest_mode_sep": 0.0337107542428996
+      }
+     ]
+    },
+    {
+     "left": 0.0,
+     "f_elastic_Hz": [
+      0.15733924628815288,
+      0.16341125336417128,
+      0.2591203994107304,
+      0.3099994775816778
+     ],
+     "nav_plate": {
+      "no notch": {
+       "stable": true,
+       "gain_margin_x": 6,
+       "delay_margin_x": ">5",
+       "zeta_0002": true,
+       "delay3_zeta_0002": true
+      },
+      "notch": {
+       "stable": true,
+       "gain_margin_x": 6,
+       "delay_margin_x": ">5",
+       "zeta_0002": true,
+       "delay3_zeta_0002": true
+      },
+      "notch x0.8": {
+       "stable": true,
+       "gain_margin_x": 6,
+       "delay_margin_x": ">5",
+       "zeta_0002": true,
+       "delay3_zeta_0002": true
+      },
+      "notch x1.2": {
+       "stable": true,
+       "gain_margin_x": 6,
+       "delay_margin_x": ">5",
+       "zeta_0002": true,
+       "delay3_zeta_0002": true
+      }
+     },
+     "aft_backup_stable": false,
+     "shutdown_peak_m": {
+      "2.0": 0.18802042651889034,
+      "3.2": 0.2863027507695617,
+      "6.4": 0.43292689729431855,
+      "9.5": 0.5016717138053639,
+      "12.7": 0.538349931123921,
+      "30.0": 0.6140660770221126
+     },
+     "ring": [
+      {
+       "harmonic": 1,
+       "f_Hz": 0.06666666666666667,
+       "peak_mm": 1.5272137723946506,
+       "nearest_mode_sep": 1.3600886943222936
+      },
+      {
+       "harmonic": 2,
+       "f_Hz": 0.13333333333333333,
+       "peak_mm": 1.1040580081845268,
+       "nearest_mode_sep": 0.1800443471611468
+      }
+     ]
+    }
+   ],
+   "r9": {
+    "events": [
+     {
+      "name": "S3 spine severed X -85.2",
+      "cls": "NOMINAL",
+      "lam": 2.8959342006593944,
+      "residual": 2.8959342006593944,
+      "removed": [
+       "spine"
+      ],
+      "note": null
+     },
+     {
+      "name": "S4 spine + rail pair + frame (radial track) X -85.2",
+      "cls": "REDUCED",
+      "lam": 2.508331971243024,
+      "residual": 1.5034992569591852,
+      "removed": [
+       "diag:03",
+       "rail:03",
+       "spine"
+      ],
+      "note": null
+     },
+     {
+      "name": "S5 multi-path, 4.5 m sphere on the axis X -85.2",
+      "cls": "CATASTROPHIC",
+      "lam": 1.1623348562512548,
+      "residual": 0.6993395623750986,
+      "removed": [
+       "rail:03",
+       "spine"
+      ],
+      "note": null
+     },
+     {
+      "name": "S3 spine severed X -53.2",
+      "cls": "NOMINAL",
+      "lam": 2.7966676454991104,
+      "residual": 2.7966676454991104,
+      "removed": [
+       "spine"
+      ],
+      "note": null
+     },
+     {
+      "name": "S4 spine + rail pair + frame (radial track) X -53.2",
+      "cls": "NOMINAL",
+      "lam": 2.681959157763049,
+      "residual": 2.681959157763049,
+      "removed": [
+       "diag:05",
+       "hard:SH-08",
+       "rail:05",
+       "spine"
+      ],
+      "note": null
+     },
+     {
+      "name": "S5 multi-path, 4.5 m sphere on the axis X -53.2",
+      "cls": "CATASTROPHIC",
+      "lam": 0.0,
+      "residual": 0.0,
+      "removed": [
+       "rail:05",
+       "spine"
+      ],
+      "note": "no load path: LinAlgError"
+     },
+     {
+      "name": "S3 spine severed X +42.8",
+      "cls": "NOMINAL",
+      "lam": 2.6655950901098544,
+      "residual": 2.6655950901098544,
+      "removed": [
+       "spine"
+      ],
+      "note": null
+     },
+     {
+      "name": "S4 spine + rail pair + frame (radial track) X +42.8",
+      "cls": "NOMINAL",
+      "lam": 2.432552148029208,
+      "residual": 2.432552148029208,
+      "removed": [
+       "diag:11",
+       "rail:11",
+       "spine"
+      ],
+      "note": null
+     },
+     {
+      "name": "S5 multi-path, 4.5 m sphere on the axis X +42.8",
+      "cls": "NOMINAL",
+      "lam": 2.367563357530162,
+      "residual": 2.367563357530162,
+      "removed": [
+       "rail:11",
+       "spine"
+      ],
+      "note": null
+     },
+     {
+      "name": "S3 spine severed X +90.6",
+      "cls": "NOMINAL",
+      "lam": 2.8734750337433077,
+      "residual": 2.8734750337433077,
+      "removed": [
+       "spine"
+      ],
+      "note": null
+     },
+     {
+      "name": "S4 spine + rail pair + frame (radial track) X +90.6",
+      "cls": "NOMINAL",
+      "lam": 2.794016894465313,
+      "residual": 2.794016894465313,
+      "removed": [
+       "diag:14",
+       "rail:14",
+       "spine"
+      ],
+      "note": null
+     },
+     {
+      "name": "S5 multi-path, 4.5 m sphere on the axis X +90.6",
+      "cls": "CATASTROPHIC",
+      "lam": 0.0,
+      "residual": 0.0,
+      "removed": [
+       "cone",
+       "diag:14",
+       "rail:14",
+       "spine"
+      ],
+      "note": "no load path: RuntimeError"
+     }
+    ],
+    "stop_engagement": [
+     {
+      "x_cut": -83.25,
+      "freed_mass_t": 2.434389098882984,
+      "stations": 1,
+      "accel": 1.338270025244147,
+      "F_peak_kN": 6.515739921632415
+     },
+     {
+      "x_cut": -53.25,
+      "freed_mass_t": 19.47511279106387,
+      "stations": 9,
+      "accel": 1.338270025244147,
+      "F_peak_kN": 52.12591937305932
+     },
+     {
+      "x_cut": 44.75,
+      "freed_mass_t": 80.3348402631384,
+      "stations": 33,
+      "accel": 1.338270025244147,
+      "F_peak_kN": 215.01941741386952
+     },
+     {
+      "x_cut": 90.75,
+      "freed_mass_t": 109.34630719071151,
+      "stations": 45,
+      "accel": 1.338270025244147,
+      "F_peak_kN": 292.6697705689355
+     }
+    ]
+   },
+   "r3_stiffness": {
+    "method": "Phase IV.2 sized every primary fitting (joints4: clevis lug or preloaded flange, whichever is lighter, plus a Ti sleeve on CFRP\ntubes) and Phase IV.3 found that a uniform 10 % joint compliance costs 10 % of lambda. The robust target (lambda >= 2.2, f1 >= 0.105)\ncovers exactly that 10 %. Here the compliance of each fitting is estimated from its own geometry and put into the stability and\nmodal checks member by member, so the 10 % allowance becomes a checked number or a requirement:",
+    "sized_kinds": {
+     "flange": 484,
+     "lug": 4026
+    },
+    "rows": [
+     {
+      "lam_static_1.0": 2.9092082769144327,
+      "lam_follower_1.0": 2.90745455995202,
+      "f1_Hz": 0.10588064303752012,
+      "lam_static_0.5": 2.967964828340336,
+      "lam_follower_0.5": 2.965752986446023,
+      "lam_min": 2.90745455995202,
+      "case": "nominal (rigid fittings)"
+     },
+     {
+      "lam_static_1.0": 2.6198158596642322,
+      "lam_follower_1.0": 2.6182942130137237,
+      "f1_Hz": 0.10079205795935137,
+      "lam_static_0.5": 2.6725113684777164,
+      "lam_follower_0.5": 2.670617499947547,
+      "lam_min": 2.6182942130137237,
+      "case": "uniform 10 % (robust allowance)"
+     },
+     {
+      "lam_static_1.0": 2.332145157689229,
+      "lam_follower_1.0": 2.3308590679429475,
+      "f1_Hz": 0.09536762642975712,
+      "lam_static_0.5": 2.378839583555236,
+      "lam_follower_0.5": 2.3772490301169453,
+      "lam_min": 2.3308590679429475,
+      "case": "uniform 20 %"
+     },
+     {
+      "lam_static_1.0": 0.8504801978822797,
+      "lam_follower_1.0": 0.8502657495439051,
+      "f1_Hz": 0.08794616502420466,
+      "lam_static_0.5": 0.865948611544445,
+      "lam_follower_0.5": 0.8657214461825788,
+      "lam_min": 0.8502657495439051,
+      "case": "as sized",
+      "compliance_share": {
+       "mean": 0.43393991539813803,
+       "p50": 0.3785242977830323,
+       "p90": 0.8668560482941322,
+       "max": 0.9908867095481753
+      },
+      "compliance_share_by_family_mean": {
+       "collar": 0.4073619319833074,
+       "cone": 0.4698573687330125,
+       "deck": 0.33269583157114097,
+       "diag": 0.4441090783673263,
+       "frame": 0.6823242964266948,
+       "guide": 0.18960547332707098,
+       "keel": 0.3504102002330618,
+       "modframe": 0.8283111210287993,
+       "pickup": 0.3883278460341758,
+       "rail": 0.10531427480523461,
+       "ring": 0.5535196229300036,
+       "spine": 0.8057734976875347,
+       "tie": 0.15430502837936733,
+       "trans": 0.2528406955150852
+      },
+      "softest_groups": [
+       [
+        "rail:14",
+        0.9908867095481753
+       ],
+       [
+        "deck:15-v",
+        0.9713551479083504
+       ],
+       [
+        "modframe:09",
+        0.9616244962940527
+       ],
+       [
+        "modframe:10",
+        0.9554950116083993
+       ],
+       [
+        "modframe:05",
+        0.9485180821222703
+       ],
+       [
+        "spine",
+        0.9443670448504816
+       ],
+       [
+        "frame:07",
+        0.9440765507603387
+       ],
+       [
+        "frame:09",
+        0.9381998740776648
+       ],
+       [
+        "modframe:08",
+        0.9372416189013212
+       ],
+       [
+        "modframe:07",
+        0.9372280739259029
+       ],
+       [
+        "frame:10",
+        0.9358779906329471
+       ],
+       [
+        "frame:05",
+        0.9187641203801278
+       ]
+      ]
+     },
+     {
+      "lam_static_1.0": 1.976278742775321,
+      "lam_follower_1.0": 1.976348143396899,
+      "f1_Hz": 0.10184717794225225,
+      "lam_static_0.5": 2.168405528739094,
+      "lam_follower_0.5": 2.1684506792575124,
+      "lam_min": 1.976278742775321,
+      "case": "all flanges",
+      "compliance_share": {
+       "mean": 0.01613423594015754,
+       "p50": 0.0012682477432584866,
+       "p90": 0.01683408119045497,
+       "max": 0.8712538155503743
+      },
+      "compliance_share_by_family_mean": {
+       "collar": 0.0014461683684397653,
+       "cone": 0.4698573687330125,
+       "deck": 0.005614065514552,
+       "diag": 0.0016878410244897158,
+       "frame": 0.015174412750483784,
+       "guide": 0.0003540215588974293,
+       "keel": 0.031082226525031727,
+       "modframe": 0.007014873391093225,
+       "pickup": 0.3185074224539206,
+       "rail": 0.10095610586759834,
+       "ring": 0.11707109486654005,
+       "spine": 0.006987011867408395,
+       "tie": 0.008534518499128544,
+       "trans": 0.02910003130494388
+      },
+      "softest_groups": [
+       [
+        "frame:14",
+        0.8712538155503743
+       ],
+       [
+        "keel:15",
+        0.840420330893119
+       ],
+       [
+        "deck:15-t0",
+        0.7979645545944276
+       ],
+       [
+        "rail:14",
+        0.6922832919348642
+       ],
+       [
+        "deck:15-b0",
+        0.5925282203854279
+       ],
+       [
+        "ring",
+        0.5723159106071487
+       ],
+       [
+        "pickup",
+        0.5679129196200343
+       ],
+       [
+        "trans:00",
+        0.4804694554962704
+       ],
+       [
+        "cone",
+        0.474518548766885
+       ],
+       [
+        "rail:05",
+        0.20577337222707184
+       ],
+       [
+        "rail:13",
+        0.1360299550607603
+       ],
+       [
+        "rail:10",
+        0.10876039519141033
+       ]
+      ],
+      "lug_fallback_groups": [
+       "cone",
+       "deck:15-b0",
+       "deck:15-t0",
+       "frame:14",
+       "keel:15",
+       "pickup",
+       "ring",
+       "tie:08",
+       "tie:09",
+       "tie:12",
+       "trans:00"
+      ]
+     },
+     {
+      "lam_static_1.0": 0.6304688651114703,
+      "lam_follower_1.0": 0.6303303287364541,
+      "f1_Hz": 0.05903871947719644,
+      "lam_static_0.5": 0.6443445794284343,
+      "lam_follower_0.5": 0.6442075462080536,
+      "lam_min": 0.6303303287364541,
+      "case": "all lugs",
+      "compliance_share": {
+       "mean": 0.5052296792840535,
+       "p50": 0.47320159823068986,
+       "p90": 0.8769863099553813,
+       "max": 0.9908867095481753
+      },
+      "compliance_share_by_family_mean": {
+       "collar": 0.4674305976879758,
+       "cone": 0.4698573687330125,
+       "deck": 0.35779104862502487,
+       "diag": 0.45162398117654606,
+       "frame": 0.6918971850473202,
+       "guide": 0.18960547332707098,
+       "keel": 0.3685275338620454,
+       "modframe": 0.8547901337906995,
+       "pickup": 0.5338723391073553,
+       "rail": 0.7740958031550379,
+       "ring": 0.5937116567904419,
+       "spine": 0.9005296124834429,
+       "tie": 0.15430502837936733,
+       "trans": 0.4774340670717662
+      },
+      "softest_groups": [
+       [
+        "rail:14",
+        0.9908867095481753
+       ],
+       [
+        "deck:15-v",
+        0.9713551479083504
+       ],
+       [
+        "modframe:09",
+        0.9616244962940527
+       ],
+       [
+        "modframe:10",
+        0.9554950116083993
+       ],
+       [
+        "modframe:05",
+        0.9485180821222703
+       ],
+       [
+        "spine",
+        0.9451001152898576
+       ],
+       [
+        "frame:14",
+        0.9450190009991439
+       ],
+       [
+        "frame:07",
+        0.9440765507603387
+       ],
+       [
+        "frame:09",
+        0.9381998740776648
+       ],
+       [
+        "modframe:08",
+        0.9372416189013212
+       ],
+       [
+        "modframe:07",
+        0.9372280739259029
+       ],
+       [
+        "frame:10",
+        0.9358779906329471
+       ]
+      ]
+     },
+     {
+      "lam_static_1.0": 1.9937283949926496,
+      "lam_follower_1.0": 1.9938011391554022,
+      "f1_Hz": 0.10184232102519329,
+      "lam_static_0.5": 2.1686829349491745,
+      "lam_follower_0.5": 2.1687199216336017,
+      "lam_min": 1.9937283949926496,
+      "case": "flange where a lug exceeds 10 %",
+      "compliance_share": {
+       "mean": 0.017673119227052177,
+       "p50": 0.0013997790582540074,
+       "p90": 0.03894840260708364,
+       "max": 0.8712538155503743
+      },
+      "compliance_share_by_family_mean": {
+       "collar": 0.0014461683684397653,
+       "cone": 0.4698573687330125,
+       "deck": 0.007509108038538933,
+       "diag": 0.0019181523119616232,
+       "frame": 0.015174412750483784,
+       "guide": 0.0055645246960163335,
+       "keel": 0.031082226525031727,
+       "modframe": 0.007014873391093225,
+       "pickup": 0.3185074224539206,
+       "rail": 0.10095610586759834,
+       "ring": 0.11707109486654005,
+       "spine": 0.006987011867408395,
+       "tie": 0.031174753208301556,
+       "trans": 0.02910003130494388
+      },
+      "softest_groups": [
+       [
+        "frame:14",
+        0.8712538155503743
+       ],
+       [
+        "keel:15",
+        0.840420330893119
+       ],
+       [
+        "deck:15-t0",
+        0.7979645545944276
+       ],
+       [
+        "rail:14",
+        0.6922832919348642
+       ],
+       [
+        "deck:15-b0",
+        0.5925282203854279
+       ],
+       [
+        "ring",
+        0.5723159106071487
+       ],
+       [
+        "pickup",
+        0.5679129196200343
+       ],
+       [
+        "trans:00",
+        0.4804694554962704
+       ],
+       [
+        "cone",
+        0.474518548766885
+       ],
+       [
+        "rail:05",
+        0.20577337222707184
+       ],
+       [
+        "rail:13",
+        0.1360299550607603
+       ],
+       [
+        "rail:10",
+        0.10876039519141033
+       ]
+      ]
+     }
+    ],
+    "lug_fallback_groups": [
+     "cone",
+     "deck:15-b0",
+     "deck:15-t0",
+     "frame:14",
+     "keel:15",
+     "pickup",
+     "ring",
+     "tie:08",
+     "tie:09",
+     "tie:12",
+     "trans:00"
+    ],
+    "seconds": 414.0623893737793
+   },
+   "r3_mass": {
+    "method": "joints4 takes the lighter of a clevis lug and a preloaded flange at every member end. r3_fittings.py shows that pinned lugs on the\nprimary members are too compliant. This recomputes the joints4 totals with the flange forced wherever the bolt circle can hold it\n(lug only where it cannot), single and split, plus the sleeves, and reports the increment over the generic joint line that the\nclosure already carries (members + generic joints), i.e. the mass to book once as R3.",
+    "generic_joints_t": 105.53635174426013,
+    "totals_t": {
+     "opt_single": 104.91428947509925,
+     "opt_split": 139.48739366764116,
+     "flange_single": 207.65017950329067,
+     "flange_split": 353.93376726819804,
+     "mixed_single": 206.94708533347463,
+     "mixed_split": 352.5194417655907,
+     "sleeves": 90.7182438283395
+    },
+    "r3_increment_t": {
+     "opt_single": 90.09618155917862,
+     "opt_split": 124.66928575172052,
+     "flange_single": 192.83207158737008,
+     "flange_split": 339.1156593522774,
+     "mixed_single": 192.12897741755404,
+     "mixed_split": 337.7013338496701
+    },
+    "ends_flange_possible": 8722,
+    "ends_lug_only": 111,
+    "seconds": 75.19719815254211
+   },
+   "r4": {
+    "method": "Phase III found the spine/deck junction (one node, X +107.65) catastrophic when lost whole; Phase IV.2 proposed distributing the\ntransfer over two or three spine stations. The hardened WSI-1.1 structure already has two transfer planes: the deck's bottom and\ntop chord layers at X 107.65 and 109.25, each joined to its own spine node by the SH-03 structural bulkhead spokes. This script asks\nwhether that is enough, on a given closure:",
+    "transfer": [
+     {
+      "x": 107.65,
+      "node": 954,
+      "members": 8,
+      "by_group": {
+       "spine aft": {
+        "n": 1,
+        "sum_abs_N_MN": 15.36311412438503,
+        "max_abs_N_MN": 15.36311412438503
+       },
+       "spine fwd": {
+        "n": 1,
+        "sum_abs_N_MN": 11.153887811958075,
+        "max_abs_N_MN": 11.153887811958075
+       },
+       "bulkhead:SH-03": {
+        "n": 6,
+        "sum_abs_N_MN": 10.908416813931483,
+        "max_abs_N_MN": 3.1472117260360095
+       }
+      }
+     },
+     {
+      "x": 109.25,
+      "node": 955,
+      "members": 26,
+      "by_group": {
+       "spine aft": {
+        "n": 1,
+        "sum_abs_N_MN": 11.153887811958075,
+        "max_abs_N_MN": 11.153887811958075
+       },
+       "spine fwd": {
+        "n": 1,
+        "sum_abs_N_MN": 0.0037669132390767334,
+        "max_abs_N_MN": 0.0037669132390767334
+       },
+       "bulkhead:SH-03": {
+        "n": 24,
+        "sum_abs_N_MN": 17.86794834310662,
+        "max_abs_N_MN": 1.6253797787369546
+       }
+      }
+     }
+    ],
+    "events": [
+     {
+      "n_off": 8,
+      "groups": [
+       "bulkhead:SH-03",
+       "spine"
+      ],
+      "states": [
+       {
+        "left": 1.0,
+        "lam": 0.06239378973841666,
+        "lam_static": 0.06239378973841666,
+        "lam_follower": 0.0623938105534762,
+        "u_ult": 278.0165036040203,
+        "f_strength": 0.006004570460074997,
+        "chain": [
+         "collar:17",
+         "collar:17",
+         "collar:17",
+         "guide:21-g1",
+         "guide:21-g1",
+         "frame:20"
+        ],
+        "primary_in_chain": [
+         "collar:17",
+         "collar:17",
+         "collar:17",
+         "guide:21-g1",
+         "guide:21-g1"
+        ],
+        "arrested": false,
+        "mechanism": false,
+        "lam_residual": 0.2552792245522141
+       },
+       {
+        "left": 0.0,
+        "lam": 0.11353110009804368,
+        "lam_static": 0.11353110009804368,
+        "lam_follower": 0.11353116435930131,
+        "u_ult": 123.17947426841258,
+        "f_strength": 0.011365529917341168,
+        "chain": [
+         "collar:17",
+         "collar:17",
+         "collar:17",
+         "deck:19-s",
+         "deck:15-t4",
+         "deck:15-t4"
+        ],
+        "primary_in_chain": [
+         "collar:17",
+         "collar:17",
+         "collar:17",
+         "deck:19-s",
+         "deck:15-t4",
+         "deck:15-t4"
+        ],
+        "arrested": false,
+        "mechanism": false,
+        "lam_residual": 0.41135901622474186
+       }
+      ],
+      "failover_springs": 1,
+      "lam_min": 0.06239378973841666,
+      "lam_residual_min": 0.2552792245522141,
+      "f_reduced": 0.006004570460074997,
+      "chain": [
+       "collar:17",
+       "collar:17",
+       "collar:17",
+       "guide:21-g1",
+       "guide:21-g1",
+       "frame:20"
+      ],
+      "cls": "CATASTROPHIC",
+      "event": "X 107.65 whole node (spokes, spine ends and deck links)",
+      "node": 954
+     },
+     {
+      "n_off": 8,
+      "groups": [
+       "deck:15-b0",
+       "spine"
+      ],
+      "states": [
+       {
+        "left": 1.0,
+        "lam": 0.06240388252772391,
+        "lam_static": 0.06240388252772391,
+        "lam_follower": 0.062403903342783444,
+        "u_ult": 277.9820436907039,
+        "f_strength": 0.00600554312930196,
+        "chain": [
+         "collar:17",
+         "collar:17",
+         "collar:17",
+         "guide:21-g1",
+         "guide:21-g1",
+         "frame:20"
+        ],
+        "primary_in_chain": [
+         "collar:17",
+         "collar:17",
+         "collar:17",
+         "guide:21-g1",
+         "guide:21-g1"
+        ],
+        "arrested": false,
+        "mechanism": false,
+        "lam_residual": 0.2554249194916337
+       },
+       {
+        "left": 0.0,
+        "lam": 0.113554154522717,
+        "lam_static": 0.113554154522717,
+        "lam_follower": 0.11355421864427626,
+        "u_ult": 123.15821477908938,
+        "f_strength": 0.011367491827574796,
+        "chain": [
+         "collar:17",
+         "collar:17",
+         "collar:17",
+         "deck:19-s",
+         "deck:15-t4",
+         "deck:15-t4"
+        ],
+        "primary_in_chain": [
+         "collar:17",
+         "collar:17",
+         "collar:17",
+         "deck:19-s",
+         "deck:15-t4",
+         "deck:15-t4"
+        ],
+        "arrested": false,
+        "mechanism": false,
+        "lam_residual": 0.41167520117014644
+       }
+      ],
+      "failover_springs": 0,
+      "lam_min": 0.06240388252772391,
+      "lam_residual_min": 0.2554249194916337,
+      "f_reduced": 0.00600554312930196,
+      "chain": [
+       "collar:17",
+       "collar:17",
+       "collar:17",
+       "guide:21-g1",
+       "guide:21-g1",
+       "frame:20"
+      ],
+      "cls": "CATASTROPHIC",
+      "event": "X 107.65 whole node, Phase III rule (iface spokes kept)",
+      "node": 954
+     },
+     {
+      "n_off": 4,
+      "groups": [
+       "deck:15-b0"
+      ],
+      "states": [
+       {
+        "left": 1.0,
+        "lam": 2.907670315727591,
+        "lam_static": 2.9094477443955844,
+        "lam_follower": 2.907670315727591,
+        "u_ult": 0.9364776139421337,
+        "f_strength": 1.0,
+        "chain": [],
+        "primary_in_chain": [],
+        "arrested": true,
+        "mechanism": false,
+        "lam_residual": 2.907670315727591
+       },
+       {
+        "left": 0.0,
+        "lam": 3.1919198110699654,
+        "lam_static": 3.194491091743112,
+        "lam_follower": 3.1919198110699654,
+        "u_ult": 0.8381677104956586,
+        "f_strength": 1.0,
+        "chain": [],
+        "primary_in_chain": [],
+        "arrested": true,
+        "mechanism": false,
+        "lam_residual": 3.1919198110699654
+       }
+      ],
+      "failover_springs": 0,
+      "lam_min": 2.907670315727591,
+      "lam_residual_min": 2.907670315727591,
+      "f_reduced": 1.0,
+      "chain": [],
+      "cls": "NOMINAL",
+      "event": "X 107.65 split fitting, one half",
+      "node": 954
+     },
+     {
+      "n_off": 26,
+      "groups": [
+       "bulkhead:SH-03",
+       "spine"
+      ],
+      "states": [],
+      "failover_springs": 0,
+      "lam_min": 0.0,
+      "lam_residual_min": 0.0,
+      "f_reduced": 0.0,
+      "cls": "CATASTROPHIC",
+      "note": "no load path: RuntimeError",
+      "event": "X 109.25 whole node (spokes, spine ends and deck links)",
+      "node": 955
+     },
+     {
+      "n_off": 8,
+      "groups": [
+       "deck:15-t0",
+       "spine"
+      ],
+      "states": [
+       {
+        "left": 1.0,
+        "lam": 2.907826409954578,
+        "lam_static": 2.9095973584335306,
+        "lam_follower": 2.907826409954578,
+        "u_ult": 1.0280818781757017,
+        "f_strength": 1.0,
+        "chain": [],
+        "primary_in_chain": [],
+        "arrested": true,
+        "mechanism": false,
+        "lam_residual": 2.907826409954578
+       },
+       {
+        "left": 0.0,
+        "lam": 3.19214763874188,
+        "lam_static": 3.1947148664854472,
+        "lam_follower": 3.19214763874188,
+        "u_ult": 0.8382165113088469,
+        "f_strength": 1.0,
+        "chain": [],
+        "primary_in_chain": [],
+        "arrested": true,
+        "mechanism": false,
+        "lam_residual": 3.19214763874188
+       }
+      ],
+      "failover_springs": 0,
+      "lam_min": 2.907826409954578,
+      "lam_residual_min": 2.907826409954578,
+      "f_reduced": 1.0,
+      "chain": [],
+      "cls": "NOMINAL",
+      "event": "X 109.25 whole node, Phase III rule (iface spokes kept)",
+      "node": 955
+     },
+     {
+      "n_off": 4,
+      "groups": [
+       "deck:15-t0"
+      ],
+      "states": [
+       {
+        "left": 1.0,
+        "lam": 2.9079526391811674,
+        "lam_static": 2.909730630274863,
+        "lam_follower": 2.9079526391811674,
+        "u_ult": 0.9370945994896862,
+        "f_strength": 1.0,
+        "chain": [],
+        "primary_in_chain": [],
+        "arrested": true,
+        "mechanism": false,
+        "lam_residual": 2.9079526391811674
+       },
+       {
+        "left": 0.0,
+        "lam": 3.19206527005881,
+        "lam_static": 3.194631588226184,
+        "lam_follower": 3.19206527005881,
+        "u_ult": 0.8382978334786954,
+        "f_strength": 1.0,
+        "chain": [],
+        "primary_in_chain": [],
+        "arrested": true,
+        "mechanism": false,
+        "lam_residual": 3.19206527005881
+       }
+      ],
+      "failover_springs": 0,
+      "lam_min": 2.9079526391811674,
+      "lam_residual_min": 2.9079526391811674,
+      "f_reduced": 1.0,
+      "chain": [],
+      "cls": "NOMINAL",
+      "event": "X 109.25 split fitting, one half",
+      "node": 955
+     }
+    ],
+    "seconds": 567.6892709732056
+   },
+   "post_buckling": {
+    "method": "Phase IV.3 imposed the critical mode as a bow (L/1000, L/3000) and amplified it to operating thrust (p = 1). A corotational\nlarge-rotation path is still not built. This bounds what such a path could change: if the structure does not reach a bifurcation or a\nstrength limit below the ultimate load factor (p = 1.4) with a worst-case bow and the stiffness knockdowns, the ship never enters a\npost-buckled state in design, and no post-buckling reserve is needed or credited. HM CFRP has little post-buckling reserve anyway\n(brittle compression after local buckling), so first bifurcation is treated as failure.",
+    "rows": [
+     {
+      "p": 1.0,
+      "e0_over_L": 0.001,
+      "e0_m": 0.3465675587850851,
+      "lam": 2.909208277054131,
+      "amplification": 1.523777322787946,
+      "util_max_perfect": 0.9931501673728935,
+      "util_max": 0.9941364158426091,
+      "governing": "deck:15-t4",
+      "failing": [],
+      "stiffness": "nominal"
+     },
+     {
+      "p": 1.4,
+      "e0_over_L": 0.001,
+      "e0_m": 0.3465675587850851,
+      "lam": 2.909208277054131,
+      "amplification": 1.9276386972464146,
+      "util_max_perfect": 0.9931501673728935,
+      "util_max": 0.996825752744043,
+      "governing": "deck:15-t4",
+      "failing": [],
+      "stiffness": "nominal"
+     },
+     {
+      "p": 1.0,
+      "e0_over_L": 0.002,
+      "e0_m": 0.6931351175701702,
+      "lam": 2.909208277054131,
+      "amplification": 1.523777322787946,
+      "util_max_perfect": 0.9931501660183979,
+      "util_max": 0.9976242790164769,
+      "governing": "deck:15-t4",
+      "failing": [],
+      "stiffness": "nominal"
+     },
+     {
+      "p": 1.4,
+      "e0_over_L": 0.002,
+      "e0_m": 0.6931351175701702,
+      "lam": 2.909208277054131,
+      "amplification": 1.9276386972464146,
+      "util_max_perfect": 0.9931501660183979,
+      "util_max": 1.0243128989786103,
+      "governing": "rail:02",
+      "failing": [
+       "deck:15-t4",
+       "rail:02"
+      ],
+      "stiffness": "nominal"
+     },
+     {
+      "p": 1.0,
+      "e0_over_L": 0.001,
+      "e0_m": 0.3465675587850851,
+      "lam": 2.5094321604352445,
+      "amplification": 1.6625007908349123,
+      "util_max_perfect": 0.9448630250002703,
+      "util_max": 0.9510413704485332,
+      "governing": "rail:02",
+      "failing": [],
+      "stiffness": "knocked down: low E x joints 10 %"
+     },
+     {
+      "p": 1.4,
+      "e0_over_L": 0.001,
+      "e0_m": 0.3465675587850851,
+      "lam": 2.5094321604352445,
+      "amplification": 2.2619068113644385,
+      "util_max_perfect": 0.9448630250002703,
+      "util_max": 0.9686415579873672,
+      "governing": "rail:02",
+      "failing": [],
+      "stiffness": "knocked down: low E x joints 10 %"
+     },
+     {
+      "p": 1.0,
+      "e0_over_L": 0.002,
+      "e0_m": 0.6931351175701702,
+      "lam": 2.509432160295546,
+      "amplification": 1.662500790896227,
+      "util_max_perfect": 0.9448630248341734,
+      "util_max": 0.9704983779678793,
+      "governing": "rail:02",
+      "failing": [],
+      "stiffness": "knocked down: low E x joints 10 %"
+     },
+     {
+      "p": 1.4,
+      "e0_over_L": 0.002,
+      "e0_m": 0.6931351175701702,
+      "lam": 2.509432160295546,
+      "amplification": 2.2619068115233367,
+      "util_max_perfect": 0.9448630248341734,
+      "util_max": 1.0059215459079185,
+      "governing": "rail:02",
+      "failing": [
+       "rail:02"
+      ],
+      "stiffness": "knocked down: low E x joints 10 %"
+     }
+    ],
+    "seconds": 171.0464301109314
+   }
+  }
+ }
+}

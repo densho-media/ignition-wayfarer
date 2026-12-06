@@ -1,0 +1,367 @@
+{
+ "provenance": {
+  "wsi_sha": "56bcb3cd3d7982767da1568e9dd3feff8bf4558b",
+  "wsi_config_id": "WSI-1.1",
+  "wsi_sources": null,
+  "psa_code_sha": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+  "psa_code_dirty": false,
+  "body_snapshot": "work/primary-structural-architecture/inputs/psa_input_WSI-1.1_it3_2026-12-04.json",
+  "body_snapshot_commit": null,
+  "interface": "psa-input/1",
+  "frame": "wsi-research",
+  "production_spec_sha": "a979dab90a12f48ef3c224fd494a5ed093dc1aba",
+  "production_pin": "6b863dd",
+  "build": {
+   "deck_shift": 0.65,
+   "mru_lanes": true
+  },
+  "closure": "P4_CUR_WSI11h_byp.json"
+ },
+ "method": "Phase III found the spine/deck junction (one node, X +107.65) catastrophic when lost whole; Phase IV.2 proposed distributing the\ntransfer over two or three spine stations. The hardened WSI-1.1 structure already has two transfer planes: the deck's bottom and\ntop chord layers at X 107.65 and 109.25, each joined to its own spine node by the SH-03 structural bulkhead spokes. This script asks\nwhether that is enough, on a given closure:",
+ "transfer": [
+  {
+   "x": 107.65,
+   "node": 954,
+   "members": 8,
+   "by_group": {
+    "spine aft": {
+     "n": 1,
+     "sum_abs_N_MN": 15.36311412438503,
+     "max_abs_N_MN": 15.36311412438503
+    },
+    "spine fwd": {
+     "n": 1,
+     "sum_abs_N_MN": 11.153887811958075,
+     "max_abs_N_MN": 11.153887811958075
+    },
+    "bulkhead:SH-03": {
+     "n": 6,
+     "sum_abs_N_MN": 10.908416813931483,
+     "max_abs_N_MN": 3.1472117260360095
+    }
+   }
+  },
+  {
+   "x": 109.25,
+   "node": 955,
+   "members": 26,
+   "by_group": {
+    "spine aft": {
+     "n": 1,
+     "sum_abs_N_MN": 11.153887811958075,
+     "max_abs_N_MN": 11.153887811958075
+    },
+    "spine fwd": {
+     "n": 1,
+     "sum_abs_N_MN": 0.0037669132390767334,
+     "max_abs_N_MN": 0.0037669132390767334
+    },
+    "bulkhead:SH-03": {
+     "n": 24,
+     "sum_abs_N_MN": 17.86794834310662,
+     "max_abs_N_MN": 1.6253797787369546
+    }
+   }
+  }
+ ],
+ "events": [
+  {
+   "n_off": 8,
+   "groups": [
+    "bulkhead:SH-03",
+    "spine"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 0.06239378973841666,
+     "lam_static": 0.06239378973841666,
+     "lam_follower": 0.0623938105534762,
+     "u_ult": 278.0165036040203,
+     "f_strength": 0.006004570460074997,
+     "chain": [
+      "collar:17",
+      "collar:17",
+      "collar:17",
+      "guide:21-g1",
+      "guide:21-g1",
+      "frame:20"
+     ],
+     "primary_in_chain": [
+      "collar:17",
+      "collar:17",
+      "collar:17",
+      "guide:21-g1",
+      "guide:21-g1"
+     ],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 0.2552792245522141
+    },
+    {
+     "left": 0.0,
+     "lam": 0.11353110009804368,
+     "lam_static": 0.11353110009804368,
+     "lam_follower": 0.11353116435930131,
+     "u_ult": 123.17947426841258,
+     "f_strength": 0.011365529917341168,
+     "chain": [
+      "collar:17",
+      "collar:17",
+      "collar:17",
+      "deck:19-s",
+      "deck:15-t4",
+      "deck:15-t4"
+     ],
+     "primary_in_chain": [
+      "collar:17",
+      "collar:17",
+      "collar:17",
+      "deck:19-s",
+      "deck:15-t4",
+      "deck:15-t4"
+     ],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 0.41135901622474186
+    }
+   ],
+   "failover_springs": 1,
+   "lam_min": 0.06239378973841666,
+   "lam_residual_min": 0.2552792245522141,
+   "f_reduced": 0.006004570460074997,
+   "chain": [
+    "collar:17",
+    "collar:17",
+    "collar:17",
+    "guide:21-g1",
+    "guide:21-g1",
+    "frame:20"
+   ],
+   "cls": "CATASTROPHIC",
+   "event": "X 107.65 whole node (spokes, spine ends and deck links)",
+   "node": 954
+  },
+  {
+   "n_off": 8,
+   "groups": [
+    "deck:15-b0",
+    "spine"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 0.06240388252772391,
+     "lam_static": 0.06240388252772391,
+     "lam_follower": 0.062403903342783444,
+     "u_ult": 277.9820436907039,
+     "f_strength": 0.00600554312930196,
+     "chain": [
+      "collar:17",
+      "collar:17",
+      "collar:17",
+      "guide:21-g1",
+      "guide:21-g1",
+      "frame:20"
+     ],
+     "primary_in_chain": [
+      "collar:17",
+      "collar:17",
+      "collar:17",
+      "guide:21-g1",
+      "guide:21-g1"
+     ],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 0.2554249194916337
+    },
+    {
+     "left": 0.0,
+     "lam": 0.113554154522717,
+     "lam_static": 0.113554154522717,
+     "lam_follower": 0.11355421864427626,
+     "u_ult": 123.15821477908938,
+     "f_strength": 0.011367491827574796,
+     "chain": [
+      "collar:17",
+      "collar:17",
+      "collar:17",
+      "deck:19-s",
+      "deck:15-t4",
+      "deck:15-t4"
+     ],
+     "primary_in_chain": [
+      "collar:17",
+      "collar:17",
+      "collar:17",
+      "deck:19-s",
+      "deck:15-t4",
+      "deck:15-t4"
+     ],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 0.41167520117014644
+    }
+   ],
+   "failover_springs": 0,
+   "lam_min": 0.06240388252772391,
+   "lam_residual_min": 0.2554249194916337,
+   "f_reduced": 0.00600554312930196,
+   "chain": [
+    "collar:17",
+    "collar:17",
+    "collar:17",
+    "guide:21-g1",
+    "guide:21-g1",
+    "frame:20"
+   ],
+   "cls": "CATASTROPHIC",
+   "event": "X 107.65 whole node, Phase III rule (iface spokes kept)",
+   "node": 954
+  },
+  {
+   "n_off": 4,
+   "groups": [
+    "deck:15-b0"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 2.907670315727591,
+     "lam_static": 2.9094477443955844,
+     "lam_follower": 2.907670315727591,
+     "u_ult": 0.9364776139421337,
+     "f_strength": 1.0,
+     "chain": [],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 2.907670315727591
+    },
+    {
+     "left": 0.0,
+     "lam": 3.1919198110699654,
+     "lam_static": 3.194491091743112,
+     "lam_follower": 3.1919198110699654,
+     "u_ult": 0.8381677104956586,
+     "f_strength": 1.0,
+     "chain": [],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 3.1919198110699654
+    }
+   ],
+   "failover_springs": 0,
+   "lam_min": 2.907670315727591,
+   "lam_residual_min": 2.907670315727591,
+   "f_reduced": 1.0,
+   "chain": [],
+   "cls": "NOMINAL",
+   "event": "X 107.65 split fitting, one half",
+   "node": 954
+  },
+  {
+   "n_off": 26,
+   "groups": [
+    "bulkhead:SH-03",
+    "spine"
+   ],
+   "states": [],
+   "failover_springs": 0,
+   "lam_min": 0.0,
+   "lam_residual_min": 0.0,
+   "f_reduced": 0.0,
+   "cls": "CATASTROPHIC",
+   "note": "no load path: RuntimeError",
+   "event": "X 109.25 whole node (spokes, spine ends and deck links)",
+   "node": 955
+  },
+  {
+   "n_off": 8,
+   "groups": [
+    "deck:15-t0",
+    "spine"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 2.907826409954578,
+     "lam_static": 2.9095973584335306,
+     "lam_follower": 2.907826409954578,
+     "u_ult": 1.0280818781757017,
+     "f_strength": 1.0,
+     "chain": [],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 2.907826409954578
+    },
+    {
+     "left": 0.0,
+     "lam": 3.19214763874188,
+     "lam_static": 3.1947148664854472,
+     "lam_follower": 3.19214763874188,
+     "u_ult": 0.8382165113088469,
+     "f_strength": 1.0,
+     "chain": [],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 3.19214763874188
+    }
+   ],
+   "failover_springs": 0,
+   "lam_min": 2.907826409954578,
+   "lam_residual_min": 2.907826409954578,
+   "f_reduced": 1.0,
+   "chain": [],
+   "cls": "NOMINAL",
+   "event": "X 109.25 whole node, Phase III rule (iface spokes kept)",
+   "node": 955
+  },
+  {
+   "n_off": 4,
+   "groups": [
+    "deck:15-t0"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 2.9079526391811674,
+     "lam_static": 2.909730630274863,
+     "lam_follower": 2.9079526391811674,
+     "u_ult": 0.9370945994896862,
+     "f_strength": 1.0,
+     "chain": [],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 2.9079526391811674
+    },
+    {
+     "left": 0.0,
+     "lam": 3.19206527005881,
+     "lam_static": 3.194631588226184,
+     "lam_follower": 3.19206527005881,
+     "u_ult": 0.8382978334786954,
+     "f_strength": 1.0,
+     "chain": [],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 3.19206527005881
+    }
+   ],
+   "failover_springs": 0,
+   "lam_min": 2.9079526391811674,
+   "lam_residual_min": 2.9079526391811674,
+   "f_reduced": 1.0,
+   "chain": [],
+   "cls": "NOMINAL",
+   "event": "X 109.25 split fitting, one half",
+   "node": 955
+  }
+ ],
+ "seconds": 567.6892709732056
+}

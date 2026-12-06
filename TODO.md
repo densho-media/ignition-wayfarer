@@ -240,11 +240,15 @@ production check reports it. None is silently accepted, and none changes canon o
 - [ ] **T1-B residual requirements (FT-11).** IMLI-class blanket at 0.030 kg/m2 per layer with conventional per-layer performance, 6-year
       life and MMOD cover (unmet areal mass: +33.9 t; unmet performance: the +90 kW margin goes first, T1-A is the fallback); cooler-head
       ORU swap inside the 1.5-day helium-3 hold; the 8 mm vessel-envelope growth is not drawn (below proxy resolution).
-- [ ] **MAT2 structural sensitivity (owner 2026-12-04: approved as a future development candidate, not in WSI-1.1).** PSA re-closed it on
-      WSI-1.1 (b17226d, P4_MAT2_WSI11h_byp: 1,451.7 t, -304.8 t vs the hardened current record, ~-820 t departure, f1 0.129/0.189 Hz,
-      collar:18-20 x2.0); still to do: the 46-event damage sweep and the R9 slide travel on MAT2, and a WSI re-convergence evaluated with the
-      future propulsion architecture and its structural thrust requirements (Fiji Drive initiative); allowables need coupon -> element -> cassette tests; HM
-      fibre supply (Earth import or lunar-orbit line) and the radiation dose budget behind the shield stay OPEN.
+- [ ] **MAT2 structural sensitivity (owner 2026-12-04: approved as a future development candidate, not in WSI-1.1).** Evidence closed in
+      lab/studies/mat2-evidence (issue #20): like for like on WSI-1.1 it3, MAT2 is 1,650 t of known structure against 1,970 t (-320 t),
+      sweep 17 N / 17 R / 10 C / 0 S-O / 2 CAT, damaged shutdown survives <= 1.5 full-thrust s. Still to do: re-close MAT2-F with explicit
+      end stiffness in the sizing loop (R3-1/R3-2, R4-1, PB-1 L/1000), size the repair spares, owner decision R9-2 (datum cone X 88.8-93.6),
+      R8-1 shutdown impulse agreed with FDA, a WSI re-convergence with the future propulsion architecture (Fiji Drive initiative), and the
+      coupon -> element -> cassette -> assembly ladder (REPORT section 9, PLAN only); cage dose behind the shield stays OPEN.
+- [ ] **WSI-1.1 explicit fittings (from mat2-evidence).** With explicit flange ends the current-material structure falls to lambda 1.99 /
+      f1 0.102 Hz (closure target 2.2 / 0.105) and R3 costs +192 t, not the +110 t booked; the WSI-1.1 known structure is about 53 t light.
+      The next structure promotion carries explicit end stiffness and the corrected R3 row.
 - [ ] **WSI-P20 Overall length envelope (DEV-10).** Owner 2026-12-03: the 341.93 m body and ~373.7 m overall hardware (12 m Lance,
       19.73 m Vertex overhang) are accepted working prototype dimensions; do not shorten the ship. The deviation from the Drive WORKING
       220-360 m envelope stays until an explicit canon reconciliation.
