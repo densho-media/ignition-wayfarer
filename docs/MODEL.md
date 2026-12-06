@@ -552,10 +552,11 @@ HABITATION is a human-scale whitebox (HUM-001 zone 6, IND-001 2.2; `sector_white
   - Thrust reduction: to 1.5 g or less so a medic may move (the end of a surge or hard
     manoeuvre, or a commanded throttle-back), to 0 g (drive off on the 1.4 s shutdown
     ramp, rings stay locked) to move a casualty; definitive care follows after spin-up at
-    the treatment couch or the Garden care couch over the D02 route. Above 1.5 g nobody
-    moves: the couch's monitoring, bladders and trim carry the casualty until the load
-    drops (the longest doctrine level above 1.5 g is the 1 h surge). The trigger and the
-    hold time stay with the owner (HOLD).
+    the treatment couch or the Garden care couch over the D02 route. Above 1.5 g (the
+    ship envelope is 1.5 g; higher loads are the couch study's crew-capability levels or
+    an off-nominal peak) nobody moves: the couch's monitoring, bladders and trim carry the
+    casualty until the load drops. The trigger and the hold time stay with the owner
+    (HOLD).
   - Limits: carrying a loaded litter under thrust is not verified (stretcher geometry and
     handling loads are OPEN in canon); the couch rule above is a seating rule, not
     geometry. Under thrust the hygiene compartment (its floor 2.3 m up) cannot be reached;
