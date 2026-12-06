@@ -206,9 +206,16 @@ Burn medicine | Every crew member flies with a body Laisa has measured. Her fitt
 schedule and alarm threshold, and tells her who may stand, for how long, as the load climbs. | Follows row 7. Show care as engineering:
 Laisa reads pressures and breathing reserve off the couch sensors, folds a rail down to reach an arm or the airway without unstrapping
 anyone, and at gate 5 says HOLD when a body, not the ship, is the limit. A stack drifting out of upkeep is a slow second countdown beside
-the thermal one; when a partner mod fails she may damp the other on purpose. No 7-day couch confinement (27 STG-006); a casualty is
-stabilized at the couch and the remedy is less thrust, not a transfer (S&E 98 row 109). Seraph needs no Burn care but shares the
+the thermal one; when a partner mod fails she may damp the other on purpose. No 7-day couch confinement (27 STG-006). A casualty is
+restrained and stabilized at the couch and Laisa calls for thrust reduction or termination before any transport (S&E 98 row 109;
+15 OWN-RES-2026-10-17, A197, HOLD); moving a casualty under thrust is never routine, only the conditional exception the burn-care
+screen studies. Seraph needs no Burn care but shares the
 couch discipline. | Tale of Wayfarer / Technology / Wayfarer | WORKING
+
+E1 is scene text for First Ignition only. It restates the authoritative HOLD (S&E 98 row 109; 15 A197:A199) and adds no rescue
+rule or number. The conditional transfer routes, help times and residual risks under thrust belong to the burn-care screen (issue #18,
+PR #28: `src/wayfarer/burn_care.py`, PROTOTYPE values inside that HOLD, not canon). If that work is adopted, its own owner rows carry
+it; E1 then needs no change, because it already names transfer as the conditional exception.
 
 **E2. `21_CHARACTER_ARCS!D6`** (expect "Care expands from patients to an ecosystem and community."): append " Under thrust her care
 starts as a gate (who can take this burn) and becomes upkeep (keeping five different stacks working for days)."
