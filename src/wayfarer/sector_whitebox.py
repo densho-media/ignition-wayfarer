@@ -208,6 +208,16 @@ def shapes(s, b, blocks=()):
         return [box('Seat_1', *band(s0, s0+k, y1-sh, y1)), box('Back_1', *band(s0, s0+.06, y0, y1-sh)),
                 box('Seat_2', *band(s1-k, s1, y1-sh, y1)), box('Back_2', *band(s1-.06, s1, y0, y1-sh)),
                 box('Table', *band(s0+k, s1-k, y1-th, y1-th+.04)), box('Pedestal', tuple(leg[0]), tuple(leg[1]))]
+    if b['zone'] == 'thrust_hygiene':
+        # Issue #18 thrust hygiene station: a cabinet on the aft bulkhead whose forward face is the seat with aft down; the vacuum
+        # commode's bowl opens in it toward the lockers (the user sits facing the overhead wall, feet in the band beside it) and a grab
+        # bar runs along the aisle-side face for standing up under load. An overhead cabinet in spin.
+        lid = .03; zi = z1 if b['side'] < 0 else z0; zo = z0 if b['side'] < 0 else z1; zc = (z0+z1)/2; yb = y1-.20
+        bar = sorted((zi-b['side']*.0, zi+b['side']*.03))
+        # the bowl rim is the seat face and the lid sits 4 mm below it, so the station keeps exactly to its block
+        return [box('Cabinet', (x0, y0, z0), (x1-lid, y1, z1)), box('Seat_Lid', (x1-lid, y0, z0), (x1-.004, y1, z1)),
+                box('Bowl', (x1-lid-.002, yb-.15, zc-.13), (x1, yb+.13, zc+.13)),
+                box('Grab_Bar', (x1-lid-.25, y0+.06, bar[0]), (x1-lid-.22, y1-.06, bar[1]))]
     c = [(b['min'][j]+b['max'][j])/2 for j in range(3)]
     if b['zone'] == 'medical':
         th = w['medical_table_m']; L = 0 if extent(b, 0) >= extent(b, 2) else 2; half = [.10, 0, .10]; half[L] = .45

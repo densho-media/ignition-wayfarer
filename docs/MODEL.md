@@ -557,10 +557,78 @@ HABITATION is a human-scale whitebox (HUM-001 zone 6, IND-001 2.2; `sector_white
     an off-nominal peak) nobody moves: the couch's monitoring, bladders and trim carry the
     casualty until the load drops. The trigger and the hold time stay with the owner
     (HOLD).
-  - Limits: carrying a loaded litter under thrust is not verified (stretcher geometry and
-    handling loads are OPEN in canon); the couch rule above is a seating rule, not
-    geometry. Under thrust the hygiene compartment (its floor 2.3 m up) cannot be reached;
-    multi-day burns need a floor-level provision (follow-up).
+  - Limits: the couch rule above is a seating rule, not geometry. Litter evacuation under
+    thrust, the thrust-reduction procedure and floor-level hygiene: burn care below.
+- Burn care with aft down (issue #18, `burn_care.py`, `[burn_care]`, every value PROTOTYPE or
+  ESTIMATE; screen `python3 src/wayfarer/burn_care.py` -> `references/p1_burn_care.json`):
+  - Carrier: a wrap litter (SKED type, HDPE skin, rolls to 0.25 x 0.95 m in the couch-2
+    locker) round a vacuum mattress, 2.10 x 0.55 x 0.28 m and 14 kg with the casualty strapped
+    in; it is dragged on its skin and hoisted on a line. Folded at the hips (not for a spinal
+    casualty) its longer link is 1.08 m. Per sector a 9:1 haul kit (3:1 on 3:1, 9 kg); per ring a
+    battery rope capstan (2.5 kN, 0.2 m/s, 12 kg) that the medic brings. Anchors: the landing
+    ladder stiles across the hatch, the floor-ladder stiles, the drum crawl rail, the trunk
+    ladder; each needs four times its line load (up to 6.7 kN), ratings OPEN.
+  - Sector exit: the hatch-side couch is stowed and becomes a platform 0.55 m off the floor;
+    the litter lies on it in a band 0.55 m wide offset 0.33 m from the hatch axis toward the
+    aisle (0.03 m clear of the Q47 step ladder's stile), and is hauled head first across the
+    0.90 m between the couch's head end and the overhead wall onto the sill (1.17 m up for
+    that band, slope 34.5 degrees, 1.01 m still bearing on the couch; 0.17 m aperture margin).
+  - Route to the refuge at 1.5 g: the spine-port sectors (A1, B2) go out of their own hatch,
+    along the run, up the 53 and 20 degree legs, straight across the drum and through the spine
+    port into the trunk, up it to the refuge port; every bend screened in its plane as a
+    0.28 m thick plank on the inner corner. Least margin 0.069 m (the 0.90 m refuge port, and
+    ring B's 0.90 m neck and port). The other sectors go along the CIRC-001 corridor to the
+    spine-port sector: both couches of each sector crossed are stowed, so the couch and locker
+    tops are one platform level with the side door's sill; the litter turns on it, slides
+    through the 0.75 m high door and is dragged along the corridor's aft wall (a 0.90 m high
+    tunnel with aft down; the corridor floor 0.075 m below the sill). Through the drum instead,
+    ring A's other sectors pass only as COMPOUND (out-of-plane turns, 3D sweep OPEN) and ring
+    B's fail at the 0.90 m neck for a rigid litter. With a rescuer climbing beside the litter in
+    the trunk 0.76 m stays between them.
+  - Loads at 1.5 g (casualty 100 kg + litter): lift 1,677 N, drag 419 N (skin friction 0.25),
+    sill incline 1,295 N. Two rescuers give 400 N pulling: every drag and lift needs the capstan
+    (one operator, one guide) or three rescuers on the 9:1 kit. Couch to refuge with the
+    capstan: 16-17 min from a spine-port sector, 28-29 min along the corridor (24-54 min by
+    hand). Vertical in the trunk: 127 s on ring A (13.3 m), 93 s on ring B (6.6 m) with the
+    capstan; 346 s and 173 s on the kit.
+  - Suited casualties: no route (the suited envelope fails the hatch band, the 0.90 m ports and
+    the 0.75 m doors); stabilize in place or de-suit first, as 15!A221.
+  - Procedure (the PROTOTYPE answer to the owner HOLD of 15!A197:A199, inside its rule that a
+    nonambulant casualty is restrained and treated in the couch and moves only after a safe
+    thrust reduction). Classes C1 critical (intervention in 5 min, definitive care in 1 h),
+    C2 urgent (30 min, 6 h), C3 delayed (4 h, 24 h), C4 minor (24 h, 72 h). Help with aft down:
+    the sector partner in 43 s, the ring's medic over the Q47 route in 4.2 min (5.5 min from
+    the other ring). Triggers: up to 1.5 g with a reduction available, C1 and C2 request 0 g as
+    soon as packaged and reach the Garden care couch over the D02 corridor in 11 min; C3 and
+    C4 wait for the next 0 g window (at the latest 23.8 h and 71.8 h after injury). Above 1.5 g
+    (the couch study's crew levels, Fortress-F, conditional) nobody moves and C1 and C2 request
+    a reduction to 1.5 g at once (hold at most 61 s: 60 s command decision and the 1.4 s ramp).
+    Outcomes: verified rescue wherever a reduction is available, except C1 above 1.5 g, which is
+    stabilized in place by the partner (the medic 12 s late). Residual risk where no reduction
+    is possible: C1 and C2 through a 6 h committed manoeuvre (definitive care late), C1 through
+    a 3 g hour or a 6 g ten minutes, C2 through a 3 g hour. Refuge transfer under thrust (the
+    refuge ordered, no reduction): ring B verified for every class; ring A passes the screen for
+    C2 to C4 but stays under the owner row 15!A221 (FAIL comparator) until the owner revisits
+    it, and C1 hangs 127 s head down against a 120 s limit.
+  - Thrust hygiene station (`Thrust_Hygiene`, every sector): a 0.35 m cabinet on the aft
+    bulkhead over the couch-2 lockers on the hatch side beyond the Q47 step (0.08 m clear of
+    its stile), 2.10-2.50 m up in spin (above the 2.10 m walking headroom), a floor-standing
+    seat 0.45 m high with aft down: a vacuum commode under the lid (urine to the sector's
+    wastewater line, faeces in sealed canisters, 18 uses per sector over the 7.55-day First
+    Ignition burn against two canisters of 30), no-rinse wash and wipes, a grab bar on its aisle
+    face and a privacy curtain to the overhead wall. The user sits facing the overhead wall with
+    0.40 m of legroom and 1.85 m (habitation) to 2.85 m of headroom; the 0.74 m walk from the
+    floor strip to the hatch step stays clear. The forward hygiene compartment serves spin and
+    0 g.
+  - Burn day (the sustained-burn study's day, placed in the sector): 8 h sleep in the reclined
+    couch, 8 h watch in the couch with a stand break every 2 h, 2 h maintenance on the floor
+    strip and the Q47 routes, 6 h meals, hygiene and exercise on the strip, at the hygiene
+    station and half reclined; 8.7 h a day off the couch, never more than 2 h in it awake.
+    Rations and drink bags in the personal lockers. Routine-movement g-bands (the PROTOTYPE answer
+    to the OPEN `nonessential_movement_g_bands`): up to 0.5 g free movement and visits between
+    sectors (First Ignition days 0.5-2.5, the rings lock at day 0.5), to 1.0 g between sectors
+    only for duty, to 1.25 g in the sector only, to 1.5 g natural crew keep to the couch except
+    breaks, hygiene and care (natural sustainable 1.25 G, sustained-burn study).
 - Every couch, in every sector, has a five-point harness and a burn-go console on each
   armrest, under the hand of an arm hanging at the side (0.30 m from the shoulder). Aft down at up to 1.5 g, the arms lie on the armrests
   and work the consoles without lifting against the load (11!A9:J18; Q48(c)).
