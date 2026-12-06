@@ -190,8 +190,8 @@ current ship. Work below starts only as an authorized goal (Goal Driver issue) o
 - [ ] **XA-1 First Ignition canon reconciliation.** Decision packet delivered (#14): `lab/studies/first-ignition-d/DECISION_PACKET.md`
       (three endings with margins and uncertainty; corrected return figures; the S&E 0 to 1.5 g ramp exceeds the 1.67x saturation).
       Waiting for the author on A1 to A5; write no day number to canon before the FDA production plant is accepted. Not canon.
-- [ ] **XA-2 Burnmod canon write-back** (was FX-H5): Burnmod mechanisms to Technology `30_BIOTECH_BIOMODS`, the crew envelope to S&E,
-      the Laisa-guided treatment to Tale; the workbooks are not editable from cloud sessions, so exact rows go to the owner.
+- [ ] **XA-2 Burnmod canon write-back** (was FX-H5): decision packet with exact rows in
+      `lab/studies/human-acceleration/CANON_WRITEBACK.md` (issue #15); waits for the author's W1 to W7. Nothing written to Drive.
 
 **D — external dependencies**
 - [ ] **XD-1 Fiji Drive journey step.** Owned by the Fiji Drive study (FDA): when its accepted page lands through the normal workflow,
