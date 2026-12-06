@@ -515,11 +515,51 @@ HABITATION is a human-scale whitebox (HUM-001 zone 6, IND-001 2.2; `sector_white
   (`python3 src/wayfarer/acceleration_couch.py`).
 - Under thrust the aft wall is the floor. The 1.02 m strip between the two couches is the
   standing and working floor; a medic reaches a couched patient from the inner side and
-  from the 0.74 m of free space at the head end. Rules (PROTOTYPE): couches arm on burn
-  warning and sector doors close; up to 1.5 g unstrapped crew may stand and walk the aft
-  floor strip and the crew tubes; above 1.5 g everyone is couched; empty couches stay
-  stowed. A patient is treated in their couch; carrying a litter out of a sector under
-  thrust is not verified (stretcher geometry is OPEN in canon).
+  from the 0.74 m of free space at the head end.
+- Casualty access and evacuation (issue #6 refinement, every rule PROTOTYPE; screen
+  `access()` in `acceleration_couch.py`). The deployed couch narrows the passage band only
+  while that band is a walking floor, so the couch's poses are tied to the ring state:
+  - Poses: stowed (the coast geometry; the occupant stands in spin, lies flat in 0 g and
+    under thrust), recline (burn pose with the arch unclipped: recovery and care in the
+    couch) and burn (arch on). An occupied couch returns to stowed in 6 s from recline and
+    16 s from burn (`RELEASE_S`, ESTIMATE: arch clips 10 s, legrest and yoke slide 6 s) on its damped
+    drive or on a lever at the foot end that an attendant works; the drive is downhill or
+    gravity-neutral in every state, so nothing has to be lifted.
+  - Spin (coast, LOW_THRUST to 0.1 g): couches stay stowed. Deployment is interlocked to
+    the ring-stop locks (08!A47, MEC-011), so a burn warning straps crew in standing and
+    the couches deploy only after the lock, in 0 g. An empty stowed couch leaves the full
+    0.75 m passage (litter, walking and the 0.70 m suited envelope pass); with its
+    occupant standing in it 0.60 m (litter and walking pass).
+  - 0 g (drive off, rings locked, before thrust and after shutdown): casualties move here.
+    A deployed couch leaves 0.46 m; stowing the casualty's couch and any couch on the
+    litter's way (16 s each) gives back 0.60 m or more, so the litter goes out through
+    the sector door to the D02 corridor route. The way over the hatch, tubes and trunk to
+    the refuge stays the open ACCESS-005 casualty chain (below). Spin-up waits until no nonambulant casualty is in a couch: a strapped casualty
+    in a stowed couch would stand at 0.5 g. Recovering crew stay reclined through the
+    spin-up (0.51 m left: sidestep only), and any of them can be stowed in 6 s when a
+    litter or a walker needs the band.
+  - Sustained thrust (up to 1.5 g, [habitat.thrust_movement]): crew may unstrap, step out
+    on the inner side and stand, kneel and walk on the 1.02 × 2.9 m floor strip (walking,
+    litter and suited envelope pass); the deployed couches stand beside it, not over it.
+    The sector exit is the Q47 step below the overhead hatch, reached along the head end
+    of couch 2: the climber stays 0.48 m (suited 0.42 m) clear of that couch's burn parts
+    and occupant, and the approach is 0.73 m wide for occupants up to 1.80 m, 0.70 m at
+    1.85 m and 0.60 m at 1.95 m. Rule: the hatch-side couch takes occupants up to 1.85 m,
+    so a suited crew member always reaches the step. A medic reaches any couch from the
+    floor strip or from another sector over the Q47 route. A nonambulant casualty is
+    restrained and treated in the couch (owner 2026-10-17, 15!A197:A199) and leaves it
+    only after a thrust reduction.
+  - Thrust reduction: to 1.5 g or less so a medic may move (the end of a surge or hard
+    manoeuvre, or a commanded throttle-back), to 0 g (drive off on the 1.4 s shutdown
+    ramp, rings stay locked) to move a casualty; definitive care follows after spin-up at
+    the treatment couch or the Garden care couch over the D02 route. Above 1.5 g nobody
+    moves: the couch's monitoring, bladders and trim carry the casualty until the load
+    drops (the longest doctrine level above 1.5 g is the 1 h surge). The trigger and the
+    hold time stay with the owner (HOLD).
+  - Limits: carrying a loaded litter under thrust is not verified (stretcher geometry and
+    handling loads are OPEN in canon); the couch rule above is a seating rule, not
+    geometry. Under thrust the hygiene compartment (its floor 2.3 m up) cannot be reached;
+    multi-day burns need a floor-level provision (follow-up).
 - Every couch, in every sector, has a five-point harness and a burn-go console on each
   armrest, under the hand of an arm hanging at the side (0.30 m from the shoulder). Aft down at up to 1.5 g, the arms lie on the armrests
   and work the consoles without lifting against the load (11!A9:J18; Q48(c)).

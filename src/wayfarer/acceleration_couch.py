@@ -248,17 +248,96 @@ def screen(s, function, b, blocks, ceiling_y):
                                                         'pressurized IVA': between >= hipw+add['pressurized']})
 
 
+# Emergency access (issue #6 refinement). Couch poses: 'stowed' is the coast geometry with its occupant standing in spin gravity or lying
+# flat in 0 g and under thrust; 'recline' is the burn pose with the display arch unclipped (post-burn recovery, care in the couch); 'burn'
+# is the burn pose with the arch on. Gravity states: 'spin' (radial floor, rings turning; the CIRC-001 passage is the walking route),
+# 'zero_g' (drive off, rings stopped and locked), 'thrust' (aft wall the floor, rings locked, up to the 1.5 g of [habitat.thrust_movement]).
+POSES = ('stowed', 'recline', 'burn')
+# Release to stowed (judgment, ESTIMATE): the arch's two quick-release clips and its lift-off into the locker; the legrest and the yoke slide
+# return on the damped drive or the attendant's lever at the foot end (downhill or gravity-neutral in every state).
+RELEASE_S = dict(arch=10.0, legrest=6.0)
+
+
+def reach(s, b, pose, H=None, suit=0.0):
+    """Reach of a couch in `pose` with its occupant of stature H beyond block b's front face (metres; the CIRC-001 passage starts there).
+    `suit` is the suit's added breadth, half of it on each surface of the body."""
+    c = s['acceleration_couch']; depth = b['max'][0]-b['min'][0]; front = depth-c['back_y_m']; B = BODY; add = suit/2
+    drive = 'coast' if pose == 'stowed' else 'burn'
+    parts = [q for n, _, q in couch(s, drive, depth, b['max'][2]-b['min'][2]) if not (pose == 'recline' and n.startswith('Arch'))]
+    j = body(s, H, 'coast' if pose == 'stowed' else 'burn')
+    occ = max(j['toe'][0]+.02+add, j['knee'][0]+B['r_thigh']+add, j['hip'][0]+B['r_torso']+add)
+    return max(0.0, max(max(p[1] for p in q) for q in parts)-front, occ-front)
+
+
+def _aabb_gap(p, q):
+    """Distance from point p to the axis-aligned box round corners q (0 inside): conservative for an oriented part."""
+    return math.sqrt(sum(max(min(v[k] for v in q)-p[k], 0.0, p[k]-max(v[k] for v in q))**2 for k in range(3)))
+
+
+def thrust_step_clearance(s, b, H=None, suit=0.0):
+    """Q47 step below the sector hatch with aft down, against the burn couch in block b: the gap from its climber (human_entry.thrust_stepper,
+    widened by `suit`) to the couch's burn parts and its occupant's head, and the free width of the approach along the couch's head end
+    (from the head end to the step ladder's stiles). None when the step does not stand beside this block."""
+    import human_entry
+    S = human_entry.thrust_step(s); r = s['human_entry']['handrail_radius_m']; (x0, y0, z0), (x1, y1, z1) = b['min'], b['max']
+    if not (z0-.5 < S['z'] < z1+.5):
+        return None
+    c = s['acceleration_couch']; H = H or c['stature_range_m'][1]; zc, side = (z0+z1)/2, b.get('side', 1)
+    parts = [q for _, _, q in place(s, b, 'burn')]
+    head = body(s, H)['head']; hp = (x0+c['back_y_m']+head[0], y1-c['foot_z_m']+head[1], zc)
+    gap = []
+    for name, pts, rad in human_entry.thrust_stepper(s)['local']:
+        for i in range(21):
+            p = tuple(pts[0][k]+(pts[1][k]-pts[0][k])*i/20 for k in range(3))
+            gap.append(min(_aabb_gap(p, q) for q in parts)-rad-suit/2)
+            gap.append(math.dist(p, hp)-BODY['r_head']-rad-suit/2)
+    end = min(min(p[1] for q in parts for p in q), hp[1]-BODY['r_head'])
+    return dict(climber_gap_m=round(min(gap), 3), approach_width_m=round(end-(S['y']+r), 3))
+
+
+def access(s, function, b, blocks):
+    """Casualty access and evacuation screen of one couch block (issue #6 refinement): per pose the passage width left in front of the couch
+    and what it passes (spin and 0 g), the release time back to 'stowed', and the aft-down floor strip and hatch step under thrust."""
+    import habitat_interior
+    c = s['acceleration_couch']; needs = dict(c['passage_needs_m'], suited=s['human_entry']['mannequin']['suited_envelope_diameter_m'])
+    px0, px1 = s['ring_circulation']['passage_x_m']; width = px1-px0; gap0 = px0-b['max'][0]; tall = c['stature_range_m'][1]
+    rel = RELEASE_S; t = dict(stowed=0.0, recline=rel['legrest'], burn=rel['arch']+rel['legrest'])
+    poses = {}
+    for pose in POSES:
+        left = width-max(0.0, max(reach(s, b, pose, H) for H in c['stature_range_m']+[c['design_stature_m']])-gap0)
+        poses[pose] = dict(passage_left_m=round(left, 3), release_to_stowed_s=t[pose], **{k: left >= v-1e-9 for k, v in needs.items()})
+    (x0, _, z0), (_, _, z1) = b['min'], b['max']
+    mirror = any(q['zone'] == 'burn_couch' and q is not b and q['min'][0] == x0 for q in blocks)
+    strip = 2*min(abs(z0), abs(z1)) if mirror and z0*z1 > 0 else None
+    suit = c['suit_breadth_add_m']['pressurized']
+    step = thrust_step_clearance(s, b, tall)
+    if step:
+        lo, hi = c['stature_range_m']; hs = [round(lo+k*.01, 2) for k in range(int(round((hi-lo)/.01))+1)]
+        app = {H: thrust_step_clearance(s, b, H)['approach_width_m'] for H in hs}
+        step = dict(climber_gap_m=step['climber_gap_m'], climber_gap_suited_m=thrust_step_clearance(s, b, tall, suit)['climber_gap_m'],
+                    approach_width_m={f'{H:.2f}': app[H] for H in (lo, c['design_stature_m'], hi)},
+                    suited_approach_max_stature_m=max([H for H in hs if app[H] >= needs['suited']-1e-9], default=None))
+    empty = width-max(0.0, max(max(p[1] for p in q) for _, _, q in couch(s, 'coast', b['max'][0]-b['min'][0], b['max'][2]-b['min'][2]))
+                      -(b['max'][0]-b['min'][0]-c['back_y_m'])-gap0)
+    return dict(block=b['name'], function=function, stowed_empty_passage_m=round(empty, 3), poses=poses,
+                thrust=dict(floor_strip_m=strip, floor_strip_length_m=round(b['max'][1]-habitat_interior.section(s)['ceiling_y_m'], 3),
+                            strip_passes={k: strip is not None and strip >= v for k, v in needs.items()}, hatch_step=step))
+
+
 if __name__ == '__main__':
     import json, sys
     from pathlib import Path
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import habitat_interior as hi, spec
-    s = spec.load()[0]; sec = hi.section(s); rows = []
+    s = spec.load()[0]; sec = hi.section(s); rows = []; acc = []
     for f in s['sector_whitebox']['functions']:
         blocks = hi.zones(s, f)
         for b in blocks:
             if b['zone'] == 'burn_couch':
                 rows.append(screen(s, f, b, blocks, sec['ceiling_y_m']))
+        for b in blocks:
+            if b['zone'] == 'burn_couch':
+                acc.append(access(s, f, b, blocks))
     ok = all(r['coast_inside_block'] for r in rows)
-    print(json.dumps(dict(coast_pass=ok, rows=rows), indent=1))
+    print(json.dumps(dict(coast_pass=ok, rows=rows, access=acc), indent=1))
     sys.exit(0 if ok else 1)
