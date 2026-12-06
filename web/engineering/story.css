@@ -101,3 +101,22 @@ table.meta th { width: 170px; }
 .figure-svg .sv-t-bad { fill: var(--bad); } .figure-svg .sv-t-violet { fill: var(--wf-violet); } .figure-svg .sv-t-radiator { fill: var(--wf-radiator); } .figure-svg .sv-t-muted { fill: var(--muted); }
 #src-map select { margin: 0 0.8em 0.4em 0.3em; }
 .srcmap td.ok { background: color-mix(in srgb, var(--good) 30%, transparent); } .srcmap td.no { color: var(--muted); }
+
+/* Engineering landing, Design targets (issue #27): two target cards, each with its Science Baseline / model / Fiction Delta lines */
+.targets-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin: 4px 0 10px; }
+.target { display: flex; flex-direction: column; padding: 16px; background: var(--surface-1); border: 1px solid var(--line-strong);
+  border-top: 2px solid var(--accent); border-radius: var(--r-2); font-size: 14px; }
+.target .kicker { font-size: 11px; letter-spacing: 0.2em; color: var(--accent); text-transform: uppercase; margin: 0 0 4px; }
+.story .target .target-v { font-size: clamp(34px, 6vw, 44px); line-height: 1.05; font-weight: 600; color: var(--ink-strong);
+  font-variant-numeric: tabular-nums; margin: 0 0 6px; }
+.story .target .target-s { color: var(--ink); margin: 0 0 10px; }
+.target dl { margin: 0; display: grid; gap: 2px 0; }
+.target dt { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-top: 10px;
+  padding-top: 8px; border-top: 1px solid var(--line); }
+.target dd { margin: 2px 0 4px; }
+.target a, .target-key a { text-decoration: underline; text-underline-offset: 2px; }
+.target-key { font-size: 13px; color: var(--muted); }
+.target-key p { margin: 6px 0 0; }
+.st-RELEASED { color: var(--good); border-color: var(--good); }
+.st-CANDIDATE { color: var(--info); border-color: var(--info); }
+.st-SIMULATION { color: var(--warn); border-color: var(--warn); }
