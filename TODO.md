@@ -193,8 +193,9 @@ current ship. Work below starts only as an authorized goal (Goal Driver issue) o
 - [ ] **XA-1 First Ignition canon reconciliation.** `lab/studies/first-ignition-d/CANON_RECONCILIATION.md`: the told story against
       the Concept D candidate (acceleration, speed, duration, structure, crew, reaction mass, heat, braking, return), the 1.93 G peak
       against the 1.5 G sustained qualification, questions A1 to A4. The candidate is not canon until the author decides.
-- [ ] **XA-2 Burnmod canon write-back** (was FX-H5): decision packet with exact rows in
-      `lab/studies/human-acceleration/CANON_WRITEBACK.md` (issue #15); waits for the author's W1 to W7. Nothing written to Drive.
+- [ ] **XA-2 Burnmod canon write-back** (was FX-H5): author decided W1 to W7 on 2026-12-06 (issue #17); final edit list with
+      file IDs, tabs, ranges and expected contents in `lab/studies/human-acceleration/CANON_WRITEBACK.md` section 4; register rows
+      FD-B01..B07 and REQ-S1 AUTHOR-ADOPTED. Waits for the author's Drive write authorization; then move the rows to CANON.
 
 **D — external dependencies**
 - [ ] **XD-1 Fiji Drive journey step.** Owned by the Fiji Drive study (FDA): when its accepted page lands through the normal workflow,
