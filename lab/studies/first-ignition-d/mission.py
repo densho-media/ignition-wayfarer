@@ -51,8 +51,10 @@ ASSUME = {
     'floor': 'the operational propellant floor is FDA burnout (dry plus 207 t residual) plus the emergency-minute reserve, held on every crewed '
              'leg (FDA rule); the bare dry mass first_ignition_d.py used is shown as the optimistic bound',
     'after_cut': 'after the cut the protection reference is repaired; braking and the return fly at design power, all four engines',
-    'stay': 'no stay at the destination (OPEN); destination distance not canon, so the reference destination is the one at which the reference '
-            'mission takes the LOCKED 6.0 years, and other distances are swept',
+    'stay': 'no stay at the destination (OPEN); destination distance not canon: 45 AU is the Kuiper anchorage the Vertex 2.6 dust model and the '
+            'unmerged day-11 study (claude/project-thread-492erk bba94e7) used (ASSUMPTION, 24_ROUTE_EVENTS position OPEN); the reference '
+            'destination is the one at which the reference mission takes the LOCKED 6.0 years; other distances are swept. A ship that cannot '
+            'stop by the destination brakes at once and stops beyond it',
     'return_cap': 'the return cruise is capped at the LOCKED 0.016 c',
     'crew_after_cut': 'after the cut the load is zero (coast, ring locked); the body model has no microgravity deconditioning',
     'class': 'ESTIMATE',
@@ -102,16 +104,16 @@ def journey(p, first, floor_t, L_AU, v_out_cap=None):
     out = {'can_stop': True, 'dv_left_c': left, 'dv_after_stop_c': left - v1, 'return_v_c': v_r,
            'brake_days': br['t_d'], 'propellant_after_stop_t': br['m_t'] - floor_t}
     coast1 = (L_AU - first['x_AU'] - br['x_AU']) * AU / (v1 * C) / DAY
-    if coast1 < 0:
-        out['note'] = 'destination inside the burn and braking distance'; return out
-    out['outbound_days'] = first['t_d'] + coast1 + br['t_d']
+    out['stops_at_AU'] = max(L_AU, first['x_AU'] + br['x_AU'])      # braking at once when the destination is inside the stopping distance
+    out['overshoot_AU'] = out['stops_at_AU'] - L_AU
+    out['outbound_days'] = first['t_d'] + max(0.0, coast1) + br['t_d']
     if v_r < 1e-5:
         out.update(return_days=None, total_years=None, note='no return: the tank is spent stopping'); return out
     acc = fly(p, lambda t: 1.0, m0=br['m_t'], v_stop=v_r * C, floor_t=floor_t)
     dec = fly(p, lambda t: 1.0, m0=acc['m_t'], v0=v_r * C, brake=True, floor_t=floor_t)
-    coast2 = (L_AU - acc['x_AU'] - dec['x_AU']) * AU / (v_r * C) / DAY
+    coast2 = (out['stops_at_AU'] - acc['x_AU'] - dec['x_AU']) * AU / (v_r * C) / DAY
     out['return_days'] = acc['t_d'] + max(0.0, coast2) + dec['t_d']
-    out['total_years'] = (out['outbound_days'] + out['return_days']) / 365.25
+    out['total_years'] = (out['outbound_days'] + out['return_days']) / 365.25; out['total_days'] = out['outbound_days'] + out['return_days']
     out['propellant_at_home_t'] = dec['m_t'] - floor_t
     return out
 
@@ -215,7 +217,7 @@ def journeys(p, cs):
     op = floors(p)['burnout + reserve (operational)']
     L_ref = reference_destination(p, floors(p)['burnout'])
     out = {'reference_destination_AU': L_ref, 'reference_destination_ly': L_ref * AU / 9.4607304725808e15, 'by_destination': []}
-    for L in (100.0, 1000.0, L_ref):
+    for L in (45.0, 100.0, 1000.0, L_ref):
         row = {'L_AU': L}
         for cid, e in cs.items():
             row[cid] = {f: journey(p, e['_burn'], fl, L) for f, fl in (('burnout', floors(p)['burnout']), ('operational', op))}
@@ -280,7 +282,7 @@ if __name__ == '__main__':
             print('   ', f, {k: (round(v, 5) if isinstance(v, float) else v) for k, v in s.items()})
     print('reference destination %.0f AU (%.4f ly)' % (r['journeys']['reference_destination_AU'], r['journeys']['reference_destination_ly']))
     for row in r['journeys']['by_destination']:
-        print(' L %.0f AU' % row['L_AU'], {cid: {f: (round(j['total_years'], 2) if j.get('total_years') else j.get('note')) for f, j in v.items()} for cid, v in row.items() if cid != 'L_AU'})
+        print(' L %.0f AU' % row['L_AU'], {cid: {f: ((round(j['total_days'], 1), round(j['overshoot_AU'], 1), round(j['return_v_c'], 4)) if j.get('total_years') else j.get('note')) for f, j in v.items()} for cid, v in row.items() if cid != 'L_AU'})
     print(json.dumps(r['deadlines'], indent=1, default=float))
     for x in r['ladder']:
         print(x)

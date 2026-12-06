@@ -35,7 +35,7 @@
  "assume": {
   "floor": "the operational propellant floor is FDA burnout (dry plus 207 t residual) plus the emergency-minute reserve, held on every crewed leg (FDA rule); the bare dry mass first_ignition_d.py used is shown as the optimistic bound",
   "after_cut": "after the cut the protection reference is repaired; braking and the return fly at design power, all four engines",
-  "stay": "no stay at the destination (OPEN); destination distance not canon, so the reference destination is the one at which the reference mission takes the LOCKED 6.0 years, and other distances are swept",
+  "stay": "no stay at the destination (OPEN); destination distance not canon: 45 AU is the Kuiper anchorage the Vertex 2.6 dust model and the unmerged day-11 study (claude/project-thread-492erk bba94e7) used (ASSUMPTION, 24_ROUTE_EVENTS position OPEN); the reference destination is the one at which the reference mission takes the LOCKED 6.0 years; other distances are swept. A ship that cannot stop by the destination brakes at once and stops beyond it",
   "return_cap": "the return cruise is capped at the LOCKED 0.016 c",
   "crew_after_cut": "after the cut the load is zero (coast, ring locked); the body model has no microgravity deconditioning",
   "class": "ESTIMATE"
@@ -1611,9 +1611,12 @@
    "return_v_c": 0.016,
    "brake_days": 8.363839148346061,
    "propellant_after_stop_t": 4333.66072711161,
+   "stops_at_AU": 3014.0214362090023,
+   "overshoot_AU": 0.0,
    "outbound_days": 1097.3081838091632,
    "return_days": 1094.1918161908363,
    "total_years": 5.999999999999999,
+   "total_days": 2191.4999999999995,
    "propellant_at_home_t": 203.33989005662988
   },
   "burnout": {
@@ -1623,9 +1626,12 @@
    "return_v_c": 0.016,
    "brake_days": 8.363839148346061,
    "propellant_after_stop_t": 4134.916437183498,
+   "stops_at_AU": 3014.0214362090023,
+   "overshoot_AU": 0.0,
    "outbound_days": 1097.3081838091632,
    "return_days": 1094.1918161908363,
    "total_years": 5.999999999999999,
+   "total_days": 2191.4999999999995,
    "propellant_at_home_t": 4.595600128517617
   },
   "burnout + reserve (operational)": {
@@ -1635,9 +1641,12 @@
    "return_v_c": 0.015426193828952436,
    "brake_days": 8.363839148346061,
    "propellant_after_stop_t": 4009.3638805885475,
+   "stops_at_AU": 3014.0214362090023,
+   "overshoot_AU": 0.0,
    "outbound_days": 1097.3081838091632,
    "return_days": 1134.4773130841777,
    "total_years": 6.1102956793794405,
+   "total_days": 2231.7854968933407,
    "propellant_at_home_t": 0.0
   }
  },
@@ -1646,7 +1655,7 @@
   "reference_destination_ly": 0.04765923629341315,
   "by_destination": [
    {
-    "L_AU": 100.0,
+    "L_AU": 45.0,
     "REF": {
      "burnout": {
       "can_stop": true,
@@ -1655,9 +1664,12 @@
       "return_v_c": 0.016,
       "brake_days": 8.363839148346061,
       "propellant_after_stop_t": 4134.916437183498,
-      "outbound_days": 45.43416987007243,
-      "return_days": 42.317802251745334,
-      "total_years": 0.240251805946113,
+      "stops_at_AU": 45.0,
+      "overshoot_AU": 0.0,
+      "outbound_days": 25.580825605757752,
+      "return_days": 22.464457987430656,
+      "total_years": 0.13154081750359592,
+      "total_days": 48.04528359318841,
       "propellant_at_home_t": 4.595600128517617
      },
      "operational": {
@@ -1667,9 +1679,12 @@
       "return_v_c": 0.015426193828952436,
       "brake_days": 8.363839148346061,
       "propellant_after_stop_t": 4009.3638805885475,
-      "outbound_days": 45.43416987007243,
-      "return_days": 43.4768751512422,
-      "total_years": 0.24342517459634397,
+      "stops_at_AU": 45.0,
+      "overshoot_AU": 0.0,
+      "outbound_days": 25.580825605757752,
+      "return_days": 22.885048563866437,
+      "total_years": 0.13269233174435097,
+      "total_days": 48.465874169624186,
       "propellant_at_home_t": 0.0
      }
     },
@@ -1681,9 +1696,12 @@
       "return_v_c": 0.011863038419008428,
       "brake_days": 9.745586729019156,
       "propellant_after_stop_t": 2895.1813092854045,
-      "outbound_days": 37.25003964948695,
-      "return_days": 53.038831837943015,
-      "total_years": 0.24719745787112926,
+      "stops_at_AU": 45.0,
+      "overshoot_AU": 0.0,
+      "outbound_days": 21.492579509762336,
+      "return_days": 26.262090752788048,
+      "total_years": 0.13074516156755753,
+      "total_days": 47.754670262550384,
       "propellant_at_home_t": 3.637978807091713e-11
      },
      "operational": {
@@ -1693,9 +1711,12 @@
       "return_v_c": 0.011267265587196804,
       "brake_days": 9.745586729019156,
       "propellant_after_stop_t": 2769.6287526904543,
-      "outbound_days": 37.25003964948695,
-      "return_days": 55.42354546583431,
-      "total_years": 0.2537264479543361,
+      "stops_at_AU": 45.0,
+      "overshoot_AU": 0.0,
+      "outbound_days": 21.492579509762336,
+      "return_days": 27.230945782199424,
+      "total_years": 0.13339774207244837,
+      "total_days": 48.723525291961764,
       "propellant_at_home_t": 1.8189894035458565e-11
      }
     },
@@ -1707,9 +1728,102 @@
       "return_v_c": 0.0005884394474742552,
       "brake_days": 12.308793916330844,
       "propellant_after_stop_t": 123.99555746207807,
+      "stops_at_AU": 63.66576695346139,
+      "overshoot_AU": 18.665766953461393,
+      "outbound_days": 23.308793916330842,
+      "return_days": 625.0640142757751,
+      "total_years": 1.7751480032638083,
+      "total_days": 648.3728081921059,
+      "propellant_at_home_t": 3.637978807091713e-12
+     },
+     "operational": {
+      "can_stop": false,
+      "dv_left_c": 0.03141886044461519,
+      "shortfall_c": 1.4666768674752306e-05,
+      "note": "cannot stop: 4.4 km/s short of rest"
+     }
+    }
+   },
+   {
+    "L_AU": 100.0,
+    "REF": {
+     "burnout": {
+      "can_stop": true,
+      "dv_left_c": 0.04804393332152812,
+      "dv_after_stop_c": 0.03204393332152812,
+      "return_v_c": 0.016,
+      "brake_days": 8.363839148346061,
+      "propellant_after_stop_t": 4134.916437183498,
+      "stops_at_AU": 100.0,
+      "overshoot_AU": 0.0,
+      "outbound_days": 45.43416987007243,
+      "return_days": 42.317802251745334,
+      "total_years": 0.240251805946113,
+      "total_days": 87.75197212181777,
+      "propellant_at_home_t": 4.595600128517617
+     },
+     "operational": {
+      "can_stop": true,
+      "dv_left_c": 0.04685238765790487,
+      "dv_after_stop_c": 0.03085238765790487,
+      "return_v_c": 0.015426193828952436,
+      "brake_days": 8.363839148346061,
+      "propellant_after_stop_t": 4009.3638805885475,
+      "stops_at_AU": 100.0,
+      "overshoot_AU": 0.0,
+      "outbound_days": 45.43416987007243,
+      "return_days": 43.4768751512422,
+      "total_years": 0.24342517459634397,
+      "total_days": 88.91104502131464,
+      "propellant_at_home_t": 0.0
+     }
+    },
+    "CUT": {
+     "burnout": {
+      "can_stop": true,
+      "dv_left_c": 0.04388500507977258,
+      "dv_after_stop_c": 0.023726076838016856,
+      "return_v_c": 0.011863038419008428,
+      "brake_days": 9.745586729019156,
+      "propellant_after_stop_t": 2895.1813092854045,
+      "stops_at_AU": 100.0,
+      "overshoot_AU": 0.0,
+      "outbound_days": 37.25003964948695,
+      "return_days": 53.038831837943015,
+      "total_years": 0.24719745787112926,
+      "total_days": 90.28887148742996,
+      "propellant_at_home_t": 3.637978807091713e-11
+     },
+     "operational": {
+      "can_stop": true,
+      "dv_left_c": 0.04269345941614933,
+      "dv_after_stop_c": 0.022534531174393607,
+      "return_v_c": 0.011267265587196804,
+      "brake_days": 9.745586729019156,
+      "propellant_after_stop_t": 2769.6287526904543,
+      "stops_at_AU": 100.0,
+      "overshoot_AU": 0.0,
+      "outbound_days": 37.25003964948695,
+      "return_days": 55.42354546583431,
+      "total_years": 0.2537264479543361,
+      "total_days": 92.67358511532126,
+      "propellant_at_home_t": 1.8189894035458565e-11
+     }
+    },
+    "RUN11": {
+     "burnout": {
+      "can_stop": true,
+      "dv_left_c": 0.032610406108238454,
+      "dv_after_stop_c": 0.0011768788949485104,
+      "return_v_c": 0.0005884394474742552,
+      "brake_days": 12.308793916330844,
+      "propellant_after_stop_t": 123.99555746207807,
+      "stops_at_AU": 100.0,
+      "overshoot_AU": 0.0,
       "outbound_days": 29.984755783259494,
       "return_days": 981.6835949645234,
       "total_years": 2.7697969904114523,
+      "total_days": 1011.6683507477829,
       "propellant_at_home_t": 3.637978807091713e-12
      },
      "operational": {
@@ -1730,9 +1844,12 @@
       "return_v_c": 0.016,
       "brake_days": 8.363839148346061,
       "propellant_after_stop_t": 4134.916437183498,
+      "stops_at_AU": 1000.0,
+      "overshoot_AU": 0.0,
       "outbound_days": 370.3070760134035,
       "return_days": 367.19070839507634,
       "total_years": 2.0191588895509374,
+      "total_days": 737.4977844084799,
       "propellant_at_home_t": 4.595600128517617
      },
      "operational": {
@@ -1742,9 +1859,12 @@
       "return_v_c": 0.015426193828952436,
       "brake_days": 8.363839148346061,
       "propellant_after_stop_t": 4009.3638805885475,
+      "stops_at_AU": 1000.0,
+      "overshoot_AU": 0.0,
       "outbound_days": 370.3070760134035,
       "return_days": 380.4340374901184,
       "total_years": 2.0554171485380475,
+      "total_days": 750.7411135035219,
       "propellant_at_home_t": 0.0
      }
     },
@@ -1756,9 +1876,12 @@
       "return_v_c": 0.011863038419008428,
       "brake_days": 9.745586729019156,
       "propellant_after_stop_t": 2895.1813092854045,
+      "stops_at_AU": 1000.0,
+      "overshoot_AU": 0.0,
       "outbound_days": 295.09938739043525,
       "return_days": 491.20368595866057,
       "total_years": 2.1527804882932124,
+      "total_days": 786.3030733490958,
       "propellant_at_home_t": 3.637978807091713e-11
      },
      "operational": {
@@ -1768,9 +1891,12 @@
       "return_v_c": 0.011267265587196804,
       "brake_days": 9.745586729019156,
       "propellant_after_stop_t": 2769.6287526904543,
+      "stops_at_AU": 1000.0,
+      "overshoot_AU": 0.0,
       "outbound_days": 295.09938739043525,
       "return_days": 516.7569948344051,
       "total_years": 2.222741635112499,
+      "total_days": 811.8563822248403,
       "propellant_at_home_t": 1.8189894035458565e-11
      }
     },
@@ -1782,9 +1908,12 @@
       "return_v_c": 0.0005884394474742552,
       "brake_days": 12.308793916330844,
       "propellant_after_stop_t": 123.99555746207807,
+      "stops_at_AU": 1000.0,
+      "overshoot_AU": 0.0,
       "outbound_days": 195.34852368060257,
       "return_days": 9815.16088919489,
       "total_years": 27.40728107563448,
+      "total_days": 10010.509412875494,
       "propellant_at_home_t": 3.637978807091713e-12
      },
      "operational": {
@@ -1805,9 +1934,12 @@
       "return_v_c": 0.016,
       "brake_days": 8.363839148346061,
       "propellant_after_stop_t": 4134.916437183498,
+      "stops_at_AU": 3014.0214362090023,
+      "overshoot_AU": 0.0,
       "outbound_days": 1097.3081838091632,
       "return_days": 1094.1918161908363,
       "total_years": 5.999999999999999,
+      "total_days": 2191.4999999999995,
       "propellant_at_home_t": 4.595600128517617
      },
      "operational": {
@@ -1817,9 +1949,12 @@
       "return_v_c": 0.015426193828952436,
       "brake_days": 8.363839148346061,
       "propellant_after_stop_t": 4009.3638805885475,
+      "stops_at_AU": 3014.0214362090023,
+      "overshoot_AU": 0.0,
       "outbound_days": 1097.3081838091632,
       "return_days": 1134.4773130841777,
       "total_years": 6.1102956793794405,
+      "total_days": 2231.7854968933407,
       "propellant_at_home_t": 0.0
      }
     },
@@ -1831,9 +1966,12 @@
       "return_v_c": 0.011863038419008428,
       "brake_days": 9.745586729019156,
       "propellant_after_stop_t": 2895.1813092854045,
+      "stops_at_AU": 3014.0214362090023,
+      "overshoot_AU": 0.0,
       "outbound_days": 872.1150692379676,
       "return_days": 1471.7296957281224,
       "total_years": 6.417097234677865,
+      "total_days": 2343.84476496609,
       "propellant_at_home_t": 3.637978807091713e-11
      },
      "operational": {
@@ -1843,9 +1981,12 @@
       "return_v_c": 0.011267265587196804,
       "brake_days": 9.745586729019156,
       "propellant_after_stop_t": 2769.6287526904543,
+      "stops_at_AU": 3014.0214362090023,
+      "overshoot_AU": 0.0,
       "outbound_days": 872.1150692379676,
       "return_days": 1549.1297240216738,
       "total_years": 6.629006963065411,
+      "total_days": 2421.2447932596415,
       "propellant_at_home_t": 1.8189894035458565e-11
      }
     },
@@ -1857,9 +1998,12 @@
       "return_v_c": 0.0005884394474742552,
       "brake_days": 12.308793916330844,
       "propellant_after_stop_t": 123.99555746207807,
+      "stops_at_AU": 3014.0214362090023,
+      "overshoot_AU": 0.0,
       "outbound_days": 565.399827366757,
       "return_days": 29582.730474578726,
       "total_years": 82.54108227774259,
+      "total_days": 30148.130301945483,
       "propellant_at_home_t": 3.637978807091713e-12
      },
      "operational": {
@@ -2193,5 +2337,5 @@
    "days_to_0016c": 12.289964364839127
   }
  ],
- "inputs_hash": "9ac5252668a6ab10"
+ "inputs_hash": "a2db311cfb34da18"
 }

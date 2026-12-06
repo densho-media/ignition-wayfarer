@@ -36,10 +36,14 @@ FDA holds on every crewed leg. The earlier study burned to the bare dry mass, wh
 | Reaction mass left (burnout / operational) | 6,921 / 6,795 t | 6,142 / 6,016 t | 4,224 / 4,099 t |
 | Braking at design power | 8.4 d, stops | 9.7 d, stops | 12.3 d; operational floor **4.4 km/s short**: stopping takes 1.6 t of the emergency reserve |
 | Return cruise (burnout / operational) | 0.0160 / 0.0154 c | 0.0119 / 0.0113 c | 0.0006 c / none |
-| Journey to 3,014 AU* | 6.00 / 6.11 yr | 6.42 / 6.63 yr | 82.5 yr / no return |
+| Round trip to a 45 AU anchorage* | 48 / 49 days | 48 / 49 days | stops 18.7 AU past it; 1.8 yr home / cannot stop |
+| Round trip to 3,014 AU* | 6.00 / 6.11 yr | 6.42 / 6.63 yr | 82.5 yr / cannot stop |
 
-\* No destination is canon. 3,014 AU (0.048 ly) is the distance at which the reference mission takes the LOCKED 6.0 years with no stay.
-At 1,000 AU: REF 2.02, CUT 2.15, RUN 27.4 yr; at 100 AU: 0.24, 0.25, 2.8 yr.
+\* No destination is canon and no stay is counted. 45 AU is the Kuiper anchorage the Vertex 2.6 dust model and the earlier, unmerged
+day-11 study (`claude/project-thread-492erk` bba94e7) assumed (24_ROUTE_EVENTS position OPEN); 3,014 AU (0.048 ly) is where the reference
+mission takes the LOCKED 6.0 years. At 1,000 AU: REF 2.02, CUT 2.15, RUN 27.4 yr. At a near anchorage the 7.55-day ending costs no time;
+the return speed matters only for far destinations. This packet supersedes bba94e7: its day-11 figures (323 t left, 465 km/s home) are
+the bare-dry-mass bound here; holding the residual leaves 124 t and 177 km/s, holding the reserve leaves the ship unable to stop.
 
 **Earlier figures corrected.** `CANON_RECONCILIATION.md` said the 7.55-day cut "comes home at 0.0256 c": that is the delta-v left
 after stopping, which a return (accelerate and brake again) halves, so 0.012 to 0.013 c. The FX-E4 "stop and return at the cut speed"
