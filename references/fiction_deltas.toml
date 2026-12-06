@@ -247,3 +247,71 @@ evidence = "THEORY"
 where = "lab/studies/fortress-wsi/NOTES.md:Decisions"
 status = "ADOPTED (Fortress-F research variant)"
 
+
+# --- Project FORTRESS closeout 2026-12-05 (Goal Driver issue #5): Concept D, Fortress-F qualification, the acceleration couch and the
+# First Ignition candidate. Values stay in the studies named by `where`.
+
+[[row]]
+id = "FD-D1"
+kind = "DELTA"
+title = "Concept D drive: four Fiji engines round a service hub (Distributed Fiji Crown), with the district mass, curtain, high-beta columns, surge mixing and edge recovery of FT-P3-02..06"
+evidence = "SPECULATIVE"
+maturity = "M2"
+source = "Owner selection 2026-12-05 14:14Z (Concept D, D2 look); Fiji Drive study Phase V"
+where = "data/technology_register.toml:FT-P3-02..06 (values: claude/cloud/fiji-drive-architecture f786957 phase5/results/fda5.json)"
+status = "PROPOSED"
+
+[[row]]
+id = "REQ-S5"
+kind = "REQUIREMENT"
+title = "Concept D pickups into Fortress-F: four engines at 24 m radius, 464 MN each with DLF at 10 G, landed through the cradle on the thrust ring"
+evidence = "ESTIMATE"
+where = "lab/studies/fortress-qualification/model.py:ASSUME concept_d"
+status = "PROPOSED"
+
+[[row]]
+id = "REQ-S6"
+kind = "REQUIREMENT"
+title = "Pair trip: an engine's diagonal partner follows within 0.05 s over a hardwired link, so the asymmetric moment stays within the qualified aft core"
+evidence = "ESTIMATE"
+where = "data/technology_register.toml:FX-RQ-01 (values: lab/studies/fortress-qualification/results/qualification.json:pair_trip)"
+status = "PROPOSED"
+
+[[row]]
+id = "SB-S4"
+kind = "BASELINE"
+title = "Fortress-F conditional qualification: added structure, ultimate margins, joint allowance, first modes and slosh crossings, with today's materials"
+evidence = "ESTIMATE"
+maturity = "M3"
+where = "lab/studies/fortress-qualification/results/qualification.json:margins, dynamics, added_total_t"
+check = "lab/studies/fortress-qualification/tests/test_model.py"
+status = "PROPOSED (Fortress-F stays a research configuration until production integration; shell and joint FE and fatigue open, TODO X XR-1)"
+
+[[row]]
+id = "REQ-H2"
+kind = "REQUIREMENT"
+title = "Acceleration couch as a human system: lying at 90 degrees, 6 degree head-down trim at 10 G, gel shell with cruise relief, reach bands, 52 s burn warning, 18.5 kN design load"
+evidence = "ESTIMATE"
+maturity = "M2"
+where = "lab/studies/acceleration-couch/results/couch.json"
+check = "lab/studies/acceleration-couch/tests/test_model.py"
+status = "PROPOSED (production geometry: Goal Driver issue #6)"
+
+[[row]]
+id = "FD-E1"
+kind = "DELTA"
+title = "First Ignition candidate on Concept D: all four lattices held at saturation (1.67x) by one drifted hub protection reference; the shutdown reports complete and fails; hardwired trip lines from the hub deck"
+evidence = "SPECULATIVE"
+maturity = "M3"
+source = "Fiji Drive study review 2026-12-05 15:06Z (lattice saturation physics, common mode corrected)"
+where = "lab/studies/first-ignition-d/results/first_ignition_d.json:scenarios S2, common_mode, deadline"
+check = "lab/studies/first-ignition-d/tests/test_model.py; tools/web_check.py (engineering/first-ignition/ reproduces S2)"
+status = "CANDIDATE, not canon (author decision: lab/studies/first-ignition-d/CANON_RECONCILIATION.md)"
+
+[[row]]
+id = "REQ-F1"
+kind = "REQUIREMENT"
+title = "Each engine's trip limits use an absolute reference inside the engine; the hub may command a shutdown but never set the protection reference"
+evidence = "ESTIMATE"
+where = "data/technology_register.toml:FX-RQ-02"
+status = "PROPOSED (depends on the author's First Ignition decision)"
