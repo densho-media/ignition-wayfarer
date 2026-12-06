@@ -1,7 +1,7 @@
 {
   "result": "PASS",
   "blender": "5.2.2 LTS",
-  "spec_hash": "fc5f24eed973d6a90507b5d75360114a04f21052d07b8060d41f48a7431780f8",
+  "spec_hash": "d97ab5d19c85341c5cf0f0c579486bec1f182a8126c806b2120c79bdef06ae9e",
   "source_map_hash": "fc3d72d053f9141c26c8248844df7159101221c41e998ab051243dc008137806",
   "configurations": {
     "COAST": {
@@ -2460,11 +2460,11 @@
         "component": "WF_INTERIOR_HABITATION",
         "sectors": 2,
         "zones": 14,
-        "zone_volume_m3": 20.19207262785469,
-        "free_volume_m3": 19.80792737214531,
+        "zone_volume_m3": 20.264072627854688,
+        "free_volume_m3": 19.735927372145312,
         "by_zone_m3": {
           "bunk": 10.122247778698528,
-          "burn_couch": 1.2600000000000005,
+          "burn_couch": 1.3320000000000005,
           "hygiene": 4.4217736584882275,
           "stowage": 4.388051190667933
         }
@@ -2473,10 +2473,10 @@
         "component": "WF_INTERIOR_WORK",
         "sectors": 2,
         "zones": 9,
-        "zone_volume_m3": 13.291674648303134,
-        "free_volume_m3": 26.708325351696864,
+        "zone_volume_m3": 13.363674648303133,
+        "free_volume_m3": 26.63632535169687,
         "by_zone_m3": {
-          "burn_couch": 1.2600000000000005,
+          "burn_couch": 1.3320000000000005,
           "laboratory": 1.2000000000000002,
           "medical": 1.68,
           "operations": 4.505082527469856,
@@ -2488,10 +2488,10 @@
         "component": "WF_INTERIOR_GARDEN",
         "sectors": 2,
         "zones": 7,
-        "zone_volume_m3": 11.956874082054098,
-        "free_volume_m3": 28.0431259179459,
+        "zone_volume_m3": 12.028874082054099,
+        "free_volume_m3": 27.9711259179459,
         "by_zone_m3": {
-          "burn_couch": 1.2600000000000005,
+          "burn_couch": 1.3320000000000005,
           "common": 4.112890960170579,
           "garden": 1.9999999999999998,
           "life_support": 2.2108868292441137,
@@ -2655,8 +2655,8 @@
             "nearest": "Sector_Pressure_Envelope"
           },
           "zone_burn_station": {
-            "margin_m": 0.1,
-            "nearest": "Sector_Pressure_Envelope"
+            "margin_m": 0.1853,
+            "nearest": "Burn_Couch_2"
           },
           "zone_specialists": {
             "margin_m": 0.1,
@@ -2768,7 +2768,7 @@
           }
         }
       },
-      "bodies": 6675,
+      "bodies": 6674,
       "suited_envelope_m": 0.7,
       "scope": "sampled clear: two-chord suited body every 0.1 m along the route, docked, entry leaves open; not a continuous-motion proof"
     },
