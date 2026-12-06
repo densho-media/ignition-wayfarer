@@ -187,9 +187,9 @@ current ship. Work below starts only as an authorized goal (Goal Driver issue) o
       a new baseline. Then rerender The Burn panorama and show the 6 degree emergency trim in the station.
 
 **A — author decisions**
-- [ ] **XA-1 First Ignition canon reconciliation.** `lab/studies/first-ignition-d/CANON_RECONCILIATION.md`: the told story against
-      the Concept D candidate (acceleration, speed, duration, structure, crew, reaction mass, heat, braking, return), the 1.93 G peak
-      against the 1.5 G sustained qualification, questions A1 to A4. The candidate is not canon until the author decides.
+- [ ] **XA-1 First Ignition canon reconciliation.** Decision packet delivered (#14): `lab/studies/first-ignition-d/DECISION_PACKET.md`
+      (three endings with margins and uncertainty; corrected return figures; the S&E 0 to 1.5 g ramp exceeds the 1.67x saturation).
+      Waiting for the author on A1 to A5; write no day number to canon before the FDA production plant is accepted. Not canon.
 - [ ] **XA-2 Burnmod canon write-back** (was FX-H5): Burnmod mechanisms to Technology `30_BIOTECH_BIOMODS`, the crew envelope to S&E,
       the Laisa-guided treatment to Tale; the workbooks are not editable from cloud sessions, so exact rows go to the owner.
 
