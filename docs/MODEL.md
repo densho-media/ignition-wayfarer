@@ -593,7 +593,8 @@ HABITATION is a human-scale whitebox (HUM-001 zone 6, IND-001 2.2; `sector_white
     capstan; 346 s and 173 s on the kit.
   - Suited casualties: no route (the suited envelope fails the hatch band, the 0.90 m ports and
     the 0.75 m doors); stabilize in place or de-suit first, as 15!A221.
-  - Procedure (the PROTOTYPE answer to the owner HOLD of 15!A197:A199, inside its rule that a
+  - Procedure (the PROTOTYPE answer to the owner HOLD of 15!A197:A199, accepted as PROTOTYPE by
+    the author 2026-12-06, inside its rule that a
     nonambulant casualty is restrained and treated in the couch and moves only after a safe
     thrust reduction). Classes C1 critical (intervention in 5 min, definitive care in 1 h),
     C2 urgent (30 min, 6 h), C3 delayed (4 h, 24 h), C4 minor (24 h, 72 h). Help with aft down:
@@ -608,8 +609,8 @@ HABITATION is a human-scale whitebox (HUM-001 zone 6, IND-001 2.2; `sector_white
     is possible: C1 and C2 through a 6 h committed manoeuvre (definitive care late), C1 through
     a 3 g hour or a 6 g ten minutes, C2 through a 3 g hour. Refuge transfer under thrust (the
     refuge ordered, no reduction): ring B verified for every class; ring A passes the screen for
-    C2 to C4 but stays under the owner row 15!A221 (FAIL comparator) until the owner revisits
-    it, and C1 hangs 127 s head down against a 120 s limit.
+    C2 to C4 but stays under the owner row 15!A221 (FAIL comparator; the author kept it
+    2026-12-06), and C1 hangs 127 s head down against a 120 s limit.
   - Thrust hygiene station (`Thrust_Hygiene`, every sector): a 0.35 m cabinet on the aft
     bulkhead over the couch-2 lockers on the hatch side beyond the Q47 step (0.08 m clear of
     its stile), 2.10-2.50 m up in spin (above the 2.10 m walking headroom), a floor-standing
