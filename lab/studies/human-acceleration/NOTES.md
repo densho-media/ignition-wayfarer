@@ -5,7 +5,7 @@
 | Status | ACTIVE |
 | Question | What acceleration can a natural human take, for how long, and what do the seven Burnmods have to change for 3 G burns and 10 G emergencies? |
 | Model base | main 11f1e94 |
-| Open owner questions | None blocking (Project FORTRESS mandate 2026-12-02). For information: the author adopted the Burnmod mechanisms (Working) and the crew capability reference (PROVISIONAL, ship envelope unchanged at 1.5 g) on 2026-12-06 (issue #17); they become canon once written to Technology, S&E, Tale, Wild Zones and Culture (`CANON_WRITEBACK.md` section 4). |
+| Open owner questions | None blocking (Project FORTRESS mandate 2026-12-02). For information: the author adopted the Burnmod mechanisms (Working) and the crew capability reference (PROVISIONAL, ship envelope unchanged at 1.5 g) on 2026-12-06 (issue #17); written to Technology, S&E, Tale, Wild Zones and Culture on 2026-12-07 (`CANON_WRITEBACK.md` section 4). |
 | Review | the page "Human limits" (`engineering/human-g/`) |
 
 # human-acceleration: notes

@@ -2,9 +2,10 @@
 
 | Kind | Status | Question | Model base | Open author questions |
 | --- | --- | --- | --- | --- |
-| Write-back proposal | AUTHOR-DIRECTED, FOR WRITE AUTHORIZATION (W1–W7 decided 2026-12-06, issue #17) | Which parts of the FORTRESS Burn Stack work go into which canon workbook, in which exact rows, and with what standing? | main aa6e86b: `model.py`, `results/human_g.json`, `lab/studies/sustained-burn`, `lab/studies/human-sensitivity`, `lab/studies/acceleration-couch`, `references/fiction_deltas.toml` rows GAP-H1, FD-B01 to FD-B07, REQ-S1 | none open; Drive write authorization (section 6) |
+| Write-back proposal | WRITTEN TO DRIVE 2026-12-07 (all 17 edits of section 4, read back; W1–W7 decided 2026-12-06, issue #17) | Which parts of the FORTRESS Burn Stack work go into which canon workbook, in which exact rows, and with what standing? | main aa6e86b: `model.py`, `results/human_g.json`, `lab/studies/sustained-burn`, `lab/studies/human-sensitivity`, `lab/studies/acceleration-couch`, `references/fiction_deltas.toml` rows GAP-H1, FD-B01 to FD-B07, REQ-S1 | none (WTF-24 and XR-4 stay open, section 6) |
 
-Nothing here is written to Drive and nothing here is canon yet. Sections 1 and 2 are the issue #15 reading; section 3 records the
+Section 4 was written to Drive on 2026-12-07 under the author's authorization (issue #17), each range checked before and read back after;
+the only addition was one empty row appended to S&E 15_MODEL_INTERFACES so D2 could go in row 245 (author decision 2026-12-07). Sections 1 and 2 are the issue #15 reading; section 3 records the
 author's W1 to W7 and the 2026-12-06 re-read; section 4 is the final edit list. Every proposed row is for the author to enter, or to hand to
 `wayfarer-drive-writer` with a written authorization naming file, tab and range. Drive was read on 2026-12-06 (live Sheets, not a
 capture). Each row keeps three layers apart, because canon must never present one as another:
