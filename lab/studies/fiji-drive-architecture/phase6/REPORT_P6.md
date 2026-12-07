@@ -97,3 +97,8 @@ WF_SIMPROXY_PLUME`, Cycles COAST and HIGH_POWER previews), accepted as `referenc
 `site.py --json` is current (fusion-ignition and selective-fusion re-pinned, values unchanged). Browser, export and interactive checks
 run in CI on the branch. Not run locally: `runtime-export` (character and EVA stages exceed the cloud session); CI's walk and play
 checks stand in for it.
+
+Integrated renders (Cycles 16 samples, rendered by `make_review6.py --render` from the integrated pipeline assets of `runs/21-full`,
+2026-12-07): `figures/fda6_side.jpg`, `fda6_rear.jpg`, `fda6_aft3q.jpg`, `fda6_district.jpg`, `fda6_maintenance.jpg`,
+`fda6_r3_root.jpg`, `fda6_engine.jpg`, `fda6_engine_cutaway.jpg`. Pink in the ship views is the review marker for the HOT area the R3
+chamfer removes, not geometry.

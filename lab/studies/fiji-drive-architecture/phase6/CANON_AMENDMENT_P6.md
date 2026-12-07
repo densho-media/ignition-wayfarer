@@ -54,6 +54,25 @@ must be read and confirmed at write time. Proposed text is the replacement where
 | S&E › `02_SHIP_INPUTS` A2:H4 (`target_speed`, `first_ignition_accel`) | LOCKED / BASELINE | No change. Note beside it that the four-engine production candidate reaches 0.0157 c on the four-burn full return at fixed tanks. |
 | Technology › drive and propulsion rows (routed by the TOC) | — | Maintenance concept (robotic hub, engine removal passage) and operating modes (section 4 above), as Working. |
 
+### Wider impact inventory (for the later, separately authorized canon and experience work)
+
+Added from the owner-side live Drive review on PR #35 (2026-12-07); not re-read here. Nothing below is changed by this release, and no
+Drive or story write is authorized. Each row is marked G (generic Fiji/Lattice physics, which the amendment keeps) or W
+(Wayfarer-specific architecture, which the amendment would change).
+
+| Owner workbook › tab › row | Kind | What it says today | Impact |
+| --- | --- | --- | --- |
+| Fiji model › `04_ROOT_TRUTHS` row 9 (ROOT-05) | W | the old single-core topology | Restate per engine: each engine has its own core, lattice and nozzle; any generic lattice truth in the row stays (G). |
+| Fiji model › `04_ROOT_TRUTHS` row 12 (ROOT-08) | W | the old central control hierarchy | Restate as hub coordination with per-engine protection (FX-RQ-01 partner trip, FX-RQ-02 local trip reference). |
+| Tale › `13_FIRST_IGNITION` row 10 | W | LOCKS the one-core control fight in the First Ignition story | Story input only: the four-engine control situation (common-mode hub reference, partner trip) goes to the First Ignition decision (#25); the story is not rewritten here. |
+| Tale › `30_UNIFIED_JOURNEY` row 11 (UJ-009) | W | plans a manifold explainer | The explainer would become a four-engine crown and hub explainer in the later journey work (XD-1); no manifold remains to explain. |
+| Fiji model › `25_MAGNETIC_MANIFOLD` beyond A2:E16 and A38:D42, and S&E `15_MODEL_INTERFACES` rows citing the manifold (for example C71, A75) | W | manifold, flux-channel and branch interfaces | List and supersede with the per-engine interfaces when the amendment is written. |
+| Fiji model generic lattice, field and D-He3 rows | G | Fiji/Lattice physics | Unchanged: the amendment changes how many engines and how they connect, not the physics of one engine. |
+
+Left intact by intent: Timeline T056 (already "roughly 0.016 c"; Tale WTF-11 appears stale and is a separate story item), the Y155/Y161
+dates and the six-person story manifest. S&E `12_HABITAT_LAYOUT` rows 31-33 and Technology `30_BIOTECH_BIOMODS` rows 14-22 hold the
+adopted Burn Stack boundaries this proposal relies on (section 4).
+
 Discrepancies flagged, not rewritten: `data/wayfarer_3d.toml` `[propulsion]` still carries the LOCKED one-core chain (`core_count = 1`,
 `manifold_count = 1`) while the production candidate draws four engines; it stays until this amendment is written. The First Ignition
 story beats (#14, #25) assume the candidate's 0.05 s partner trip and FORTRESS interfaces; they are an input to that later work, not
