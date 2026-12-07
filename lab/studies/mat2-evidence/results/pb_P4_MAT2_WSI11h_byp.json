@@ -1,0 +1,125 @@
+{
+ "provenance": {
+  "wsi_sha": "56bcb3cd3d7982767da1568e9dd3feff8bf4558b",
+  "wsi_config_id": "WSI-1.1",
+  "wsi_sources": null,
+  "psa_code_sha": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+  "psa_code_dirty": false,
+  "body_snapshot": "work/primary-structural-architecture/inputs/psa_input_WSI-1.1_it3_2026-12-04.json",
+  "body_snapshot_commit": null,
+  "interface": "psa-input/1",
+  "frame": "wsi-research",
+  "production_spec_sha": "a979dab90a12f48ef3c224fd494a5ed093dc1aba",
+  "production_pin": "6b863dd",
+  "build": {
+   "deck_shift": 0.65,
+   "mru_lanes": true
+  },
+  "closure": "P4_MAT2_WSI11h_byp.json"
+ },
+ "method": "Phase IV.3 imposed the critical mode as a bow (L/1000, L/3000) and amplified it to operating thrust (p = 1). A corotational\nlarge-rotation path is still not built. This bounds what such a path could change: if the structure does not reach a bifurcation or a\nstrength limit below the ultimate load factor (p = 1.4) with a worst-case bow and the stiffness knockdowns, the ship never enters a\npost-buckled state in design, and no post-buckling reserve is needed or credited. HM CFRP has little post-buckling reserve anyway\n(brittle compression after local buckling), so first bifurcation is treated as failure.",
+ "rows": [
+  {
+   "p": 1.0,
+   "e0_over_L": 0.001,
+   "e0_m": 0.3465675587850851,
+   "lam": 2.812134597776458,
+   "amplification": 1.5518353886223624,
+   "util_max_perfect": 0.9984108848326367,
+   "util_max": 0.9984255372998554,
+   "governing": "collar:14",
+   "failing": [],
+   "stiffness": "nominal"
+  },
+  {
+   "p": 1.4,
+   "e0_over_L": 0.001,
+   "e0_m": 0.3465675587850851,
+   "lam": 2.812134597776458,
+   "amplification": 1.9914069113556414,
+   "util_max_perfect": 0.9984108848326367,
+   "util_max": 0.9984372096639572,
+   "governing": "collar:14",
+   "failing": [],
+   "stiffness": "nominal"
+  },
+  {
+   "p": 1.0,
+   "e0_over_L": 0.002,
+   "e0_m": 0.6931351175701702,
+   "lam": 2.812134597776458,
+   "amplification": 1.5518353886223624,
+   "util_max_perfect": 0.9984108848456749,
+   "util_max": 0.9984401908344221,
+   "governing": "collar:14",
+   "failing": [],
+   "stiffness": "nominal"
+  },
+  {
+   "p": 1.4,
+   "e0_over_L": 0.002,
+   "e0_m": 0.6931351175701702,
+   "lam": 2.812134597776458,
+   "amplification": 1.9914069113556414,
+   "util_max_perfect": 0.9984108848456749,
+   "util_max": 1.158054567015585,
+   "governing": "collar:17",
+   "failing": [
+    "collar:16",
+    "collar:17"
+   ],
+   "stiffness": "nominal"
+  },
+  {
+   "p": 1.0,
+   "e0_over_L": 0.001,
+   "e0_m": 0.3465675587850851,
+   "lam": 2.4884245154913507,
+   "amplification": 1.671851336491784,
+   "util_max_perfect": 0.9946280227267302,
+   "util_max": 0.9951776027894992,
+   "governing": "rail:02",
+   "failing": [],
+   "stiffness": "knocked down: low E x joints 10 %"
+  },
+  {
+   "p": 1.4,
+   "e0_over_L": 0.001,
+   "e0_m": 0.3465675587850851,
+   "lam": 2.4884245154913507,
+   "amplification": 2.286262832262643,
+   "util_max_perfect": 0.9946280227267302,
+   "util_max": 0.9956802655987146,
+   "governing": "rail:02",
+   "failing": [],
+   "stiffness": "knocked down: low E x joints 10 %"
+  },
+  {
+   "p": 1.0,
+   "e0_over_L": 0.002,
+   "e0_m": 0.6931351175701702,
+   "lam": 2.4884245154913507,
+   "amplification": 1.671851336491784,
+   "util_max_perfect": 0.9946280226999578,
+   "util_max": 0.9957272616831713,
+   "governing": "rail:02",
+   "failing": [],
+   "stiffness": "knocked down: low E x joints 10 %"
+  },
+  {
+   "p": 1.4,
+   "e0_over_L": 0.002,
+   "e0_m": 0.6931351175701702,
+   "lam": 2.4884245154913507,
+   "amplification": 2.286262832262643,
+   "util_max_perfect": 0.9946280226999578,
+   "util_max": 1.139616071875938,
+   "governing": "collar:17",
+   "failing": [
+    "collar:17"
+   ],
+   "stiffness": "knocked down: low E x joints 10 %"
+  }
+ ],
+ "seconds": 179.02075242996216
+}

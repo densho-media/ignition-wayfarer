@@ -30,7 +30,8 @@ def data():
     fw = json.loads((LAB / 'fortress-wsi/results/fortress_wsi.json').read_text())
     top = json.loads((LAB / 'fortress-topology/results/topology.json').read_text())
     fs = json.loads((LAB / 'fortress-s/results/fortress_s.json').read_text())
-    fi = json.loads((LAB / 'first-ignition/results/first_ignition.json').read_text())
+    fi = json.loads((LAB / 'first-ignition-d/results/first_ignition_d.json').read_text())          # Concept D (FDA Phase V), FX-E12
+    q = json.loads((LAB / 'fortress-qualification/results/qualification.json').read_text())          # FX-S8: the qualified addition
     sb = json.loads((LAB / 'sustained-burn/results/sustained.json').read_text())
     D, R = w['dimensions'], w['radiators']['layout']
     geo = {'length_m': D['ship_length_m'], 'x_aft': R['hot_x'][0], 'farm_x': D['farm_x'], 'brow_x': D['brow_x'], 'brow_r': D['brow_radius_m'],
@@ -39,15 +40,15 @@ def data():
            'zones': [{'id': 'HOT', 'x': R['hot_x'], 'T': 1800}, {'id': 'L2', 'x': R['l2_x'], 'T': 896}, {'id': 'WARM', 'x': R['warm_x'], 'T': 489},
                      {'id': 'LOW', 'x': R['low_x'], 'T': 320}],
            'vessels': [{'id': v['id'], 'species': v['species'], 'x': v['x'], 'R': v['R'], 'az': v['az'], 'a': v['a']} for v in w['tanks']['vessels']]}
-    V = top['verify']; F = fi['fda']
+    V = top['verify']; F = fi['d']
     ships = {
         'wsi': {'name': 'WSI-1.1', 'role': 'The released ship', 'class': 'MODEL', 'departure_t': fw['reference']['departure_kg'] / 1e3,
                 'thrust_N': fw['reference']['thrust_N'], 'structure_g': fw['wsi_limits']['g_full'], 'sustained_structure_g': fw['wsi_limits']['g_full'],
                 'design_g': fw['reference']['g_ref'], 'surge': None, 'added_t': 0},
-        'fortress_f': {'name': 'Fortress-F', 'role': 'Research variant on the Fiji Drive ship', 'class': 'RESEARCH', 'departure_t': F['departure_t'],
-                       'thrust_N': F['thrust_N'], 'jet_W': F['jet_W'], 've': F['ve_m_s'], 'structure_g': 10.0, 'sustained_structure_g': F['structure_case_g'],
-                       'design_g': 0.5, 'surge': {'reserve_t': F['reserve_t'], 'emergency_t_per_min': 131.13, 'surge_3g_t_per_h': 708.1},
-                       'added_t': top['fortress_f_added_t']['after'], 'added_before_t': top['fortress_f_added_t']['before'],
+        'fortress_f': {'name': 'Fortress-F', 'role': 'Research variant on the Concept D Fiji Drive ship', 'class': 'RESEARCH', 'departure_t': F['departure_t'],
+                       'thrust_N': F['thrust_N'], 'jet_W': F['jet_W'], 've': F['ve_m_s'], 'structure_g': 10.0, 'sustained_structure_g': 1.5,
+                       'design_g': 0.5, 'surge': {'reserve_t': F['reserve_emergency_t'], 'emergency_t_per_min': 125.55, 'surge_3g_t_per_h': 528.8},
+                       'added_t': round(q['added_total_t'], 1), 'added_before_t': top['fortress_f_added_t']['before'], 'deck_t': round(q['added_t']['deck_t'], 1),
                        'core': {'struts': top['assume']['struts'], 'strut_r': V['strut_radius_m'], 'bay_m': V['bay_m'], 'bays': V['bays'], 'nodes': V['nodes'],
                                 'compartments': top['assume']['compartments']}},
         'fortress_s': {'name': 'Fortress-S', 'role': 'A requirement, not a ship: 3 G for days', 'class': 'REQUIREMENT',
@@ -58,12 +59,13 @@ def data():
     }
     return {'contract': 'WF_FORTRESS_SHIPS', 'geometry': geo, 'ships': ships, 'crew_week': sb['limits'],
             'sources': {'wsi': 'data/architecture/wsi_1_0.json', 'fortress_wsi': fw['inputs_hash'], 'topology': top['inputs_hash'], 'fortress_s': fs['inputs_hash'],
-                        'fda': F['source']}}
+                        'fda': F['source'], 'qualification': q['inputs_hash']}}
 
 
 def build(out_dir, revision, built, page):
     need = [LAB / p for p in ('fortress-wsi/results/fortress_wsi.json', 'fortress-topology/results/topology.json', 'fortress-s/results/fortress_s.json',
-                              'first-ignition/results/first_ignition.json', 'sustained-burn/results/sustained.json')]
+                              'first-ignition-d/results/first_ignition_d.json', 'fortress-qualification/results/qualification.json',
+                              'sustained-burn/results/sustained.json')]
     if not all(p.exists() for p in need):
         return False
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -92,10 +94,11 @@ as they reach their limits.</p></header>
 <section><h2>Why a bigger engine alone is not enough</h2>
 <p><b>The structure.</b> WSI-1.1's structure is sized for its own drive: {W["structure_g"]:.2f} G full. A drive ten times stronger pushes the farm, 80 % of the ship's mass and 245 m
 forward, through a frame that was never meant to carry it. Fortress-F answers with a braced core of {C["struts"]} carbon struts, held every {C["bay_m"]:.1f} m by battens and stays ({C["bays"]} bays,
-{C["nodes"]} nodes), four compartments in every tank and burn stays on the locked rings: {Fo["added_t"]:,.0f} t added (topology brought it down from {Fo["added_before_t"]:,.0f} t).
-It carries a 10 G minute in strength and 1.5 G for days.</p>
+{C["nodes"]} nodes), four compartments in every tank, burn stays on the locked rings and a cone of struts under the farm that takes its 1.1 GN at 10 G: {Fo["added_t"]:,.0f} t added,
+qualified item by item against operational, proof and ultimate loads (<a href="#qualified">below</a>). It carries a 10 G minute in strength and 1.5 G for days.</p>
 <p><b>The heat.</b> At a fixed exhaust velocity, power grows with thrust and so does the heat the drive deposits in the ship. Fortress-F keeps its 0.5 G design power and gets higher loads by
-trading exhaust velocity for thrust (FD-S1): the heat stays the same and the price is reaction mass, {Fo["surge"]["emergency_t_per_min"]:.0f} t for a 10 G minute out of an {Fo["surge"]["reserve_t"]:.0f} t reserve.</p>
+trading exhaust velocity for thrust (FD-S1): the heat stays the same and the price is reaction mass, {Fo["surge"]["emergency_t_per_min"]:.0f} t for a 10 G minute, which is the whole {Fo["surge"]["reserve_t"]:.0f} t
+reserve of the Concept D design; an hour at 3 G ({Fo["surge"]["surge_3g_t_per_h"]:.0f} t) has to come out of the mission's own propellant.</p>
 <p><b>Sustained thrust is power.</b> Holding 3 G for days would need {Fs["power_factor"]:.1f} times the drive power and {Fs["blade_area_factor"]:.1f} times the radiating area at 3,000 K. No exhaust
 velocity, structure or mission timing closes it, and it would save under one percent of the trip. Fortress-S stays a requirement, not a ship.</p>
 <p><b>The crew.</b> For a week of working under thrust, a natural crew stays sustainable to {L["natural"]["sustainable"]:.2f} G and a full Burn Stack crew to {L["stack"]["sustainable"]:.2f} G
@@ -103,6 +106,19 @@ velocity, structure or mission timing closes it, and it would save under one per
 <p class="meta">{cls("MODEL")} WSI-1.1 dimensions from the released architecture. {cls("RESEARCH")} Fortress-F from lab/studies/fortress-wsi and fortress-topology on the Fiji Drive
 study's working values (not owner-selected). {cls("REQUIREMENT")} Fortress-S from lab/studies/fortress-s. Shapes are drawn from these numbers in the browser; the radiator blades,
 tanks and rings are the released layout, the core, battens, stays and compartments are the study's sizes at their stations.</p></section>'''
+    q = json.loads((LAB / 'fortress-qualification/results/qualification.json').read_text())
+    rows = ''.join(f'<tr><td>{esc(i["item"])}</td><td>{esc(i["verdict"])}</td><td>{esc(i["basis"])}{(" Requirement: " + esc(i["requirement"]) + ".") if i.get("requirement") else ""}</td></tr>'
+                   for i in q['items'])
+    ms = ''.join(f'<tr><td>{esc(m["case"])}</td><td>{esc(m["what"])}</td><td class="num">{m["MS_proof"]:+.2f}</td><td class="num">{m["MS_ultimate"]:+.2f}</td></tr>' for m in q['margins'])
+    body += f'''<section id="qualified"><h2>Fortress-F, qualified item by item</h2>
+<p>{cls("RESEARCH")} A strength sum is not a structure. Fortress-F is checked against named load cases, from 1.5 G for days to the 10 G minute at the drive's fastest
+onset and the Concept D pair trip, with proof and ultimate factors of 1.1 and 1.4. Three findings changed the design: the thrust onset excites the stiff axial mode, not the soft
+bending mode, so onset costs almost nothing; at 10 G the core has no spare strength, so a tripped engine's partner must follow in 0.05 s over a hardwired link (accepted by the
+drive study) or the aft core grows by 124 t; and the propellant's slosh frequency rises with the load and crosses the first bending mode near 1 G, so long burns carry a control
+notch and stronger baffles. The result is a conditional qualification on reduced-order models, not a certified analysis: a shell and joint FE run stays open.</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Case</th><th>What</th><th>Proof margin</th><th>Ultimate margin</th></tr></thead><tbody>{ms}</tbody></table></div>
+<details><summary>Every item and its verdict</summary><div class="scroll" tabindex="0"><table><thead><tr><th>Item</th><th>Verdict</th><th>Basis</th></tr></thead><tbody>{rows}</tbody></table></div>
+<p class="meta">Study: lab/studies/fortress-qualification. The couch bay is qualified as a human system in lab/studies/acceleration-couch (<a href="../burn/#couch">The Burn, the couch</a>).</p></details></section>'''
     (out_dir / 'index.html').write_text(page('Three ships · Wayfarer', 'WSI-1.1, Fortress-F and Fortress-S in 3D: what an acceleration does to each ship\'s structure, radiators and reaction mass.',
                                              body, 2, revision, built, HEAD, kind='sim', crumb=('Simulations', 'simulations/')))
     return True

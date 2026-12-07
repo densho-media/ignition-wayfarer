@@ -1,0 +1,24 @@
+/* Experience · First Ignition (engineering/first-ignition/, tools/story_first_ignition.py, first-ignition.js). Shares the couch stage of burn.css. */
+.ig #ig-gl { display: block; width: 100%; height: 100%; touch-action: none; }
+.ig .ig-status dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 0; }
+.ig .ig-status dt, .ig .ig-sum dt { font-size: 11px; color: var(--muted); }
+.ig .ig-status dd, .ig .ig-sum dd { margin: 0; font: 600 17px var(--mono); color: var(--ink-strong); }
+.ig .ig-status dd.ok { color: var(--good); } .ig .ig-status dd.bad { color: var(--bad, #E5604F); }
+.ig .ig-status .meta { margin: 8px 0 0; font-size: 13px; }
+.ig .ig-status .cls.ok { color: var(--good); border-color: var(--good); } .ig .ig-status .cls.bad { color: var(--bad, #E5604F); border-color: var(--bad, #E5604F); }
+.ig .linkish { background: none; border: 0; padding: 0; min-height: 0; color: var(--accent); text-decoration: underline; cursor: pointer; font: inherit; }
+.ig .linkish:disabled { color: var(--muted); text-decoration: none; cursor: default; }
+.ig .ig-log { list-style: none; margin: 0; padding: 8px 10px; display: grid; gap: 6px; max-height: 300px; overflow-y: auto; font-size: 14px; line-height: 1.4;
+  border: 1px solid var(--line-strong); border-radius: 6px; background: var(--surface-1); }
+.ig .ig-log:empty::before { content: "Crew channel. Light the drive when you are ready."; color: var(--muted); }
+.ig .ig-log li { border-left: 2px solid var(--line-strong); padding-left: 8px; } .ig .ig-log li .t { font: 12px var(--mono); color: var(--muted); }
+.ig .ig-log li.warn { border-left-color: var(--warn, #E2A93B); } .ig .ig-log li.alert { border-left-color: var(--bad, #E5604F); }
+.ig .ig-actions { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; } .ig .ig-actions:empty { display: none; }
+.ig .ig-warp { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; margin: 0; }
+.ig #ig-clock { font: 500 13px var(--mono); color: var(--muted); margin-right: auto; }
+.ig .ig-warp button { min-height: 34px; padding: 4px 10px; font-size: 13px; } .ig .ig-warp button[aria-pressed="true"] { border-color: var(--selected); color: var(--ink-strong); background: var(--surface-3); }
+.ig #ig-outcome:empty { display: none; }
+.ig #ig-outcome { border: 1px solid var(--selected); border-radius: 6px; padding: 10px 14px; background: var(--surface-2); }
+.ig #ig-outcome h2 { margin: 2px 0 8px; } .ig .ig-sum { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin: 0 0 8px; }
+.ig[data-view="none"] .b-stage { display: none; }
+@media (max-width: 900px) { .ig .ig-sum { grid-template-columns: repeat(3, minmax(0, 1fr)); } .ig .ig-log { max-height: 220px; } }

@@ -363,7 +363,7 @@
     {
      "name": "CAM_IND_BURN_STATION",
      "at": [
-      62.80556247723135,
+      62.93806247723135,
       -22.96976938971996,
       -12.91519237886466
      ],
@@ -728,7 +728,7 @@
       "WORK_MEDICAL_OPS": 2.8324999999999996,
       "LIFE_SUPPORT_GARDEN_COMMON": 2.8324999999999996
      },
-     "stepper_block_gap_m": 0.23249999999999993,
+     "stepper_block_gap_m": 0.15929920409805207,
      "stepper_fixture_gap_m": 0.1551677489152821,
      "grip_on_stile_m": 6.938893903907228e-17
     }
@@ -1365,7 +1365,7 @@
   "blocks_in_well": [],
   "fixture_block_gap_m": {
    "Sector_Hatch_Frame": 0.17000000000000037,
-   "Sector_Hatch_Rail_1": 0.5139517732710074,
+   "Sector_Hatch_Rail_1": 0.40648423985626186,
    "Sector_Hatch_Rail_2": 0.10000000000000009,
    "Sector_Ladder_Stile_1": 0.7825,
    "Sector_Ladder_Stile_2": 0.38249999999999995,
@@ -1376,10 +1376,10 @@
    "Sector_Landing_Light": 0.23999999999999994,
    "Sector_Aisle_Light_1": 0.8800000000000008,
    "Sector_Aisle_Light_2": 0.23000000000000043,
-   "Sector_Thrust_Step_Stile_1": 0.6225,
-   "Sector_Thrust_Step_Stile_2": 0.6400798859922336,
-   "Sector_Thrust_Step_Rungs": 0.6225,
-   "Sector_Thrust_Step_Brackets": 0.6575000000000002,
+   "Sector_Thrust_Step_Stile_1": 0.2425000410590224,
+   "Sector_Thrust_Step_Stile_2": 0.5371441308896392,
+   "Sector_Thrust_Step_Rungs": 0.2439390292675612,
+   "Sector_Thrust_Step_Brackets": 0.27204101253303725,
    "Sector_Hatch_Leaf": 0.08999999999999986
   },
   "fixtures_outside_skin": [],
@@ -1534,12 +1534,12 @@
     "minutes_at_review_pace": 2.002570547925697
    },
    "A3-A2": {
-    "length_m": 63.22704090303134,
+    "length_m": 63.09454090303134,
     "rungs": 148,
-    "minutes_at_review_pace": 2.1075680301010444
+    "minutes_at_review_pace": 2.1031513634343777
    }
   },
-  "total_m": 198.85032311200422,
+  "total_m": 198.71782311200423,
   "total_rungs": 370,
   "sequence": [
    "board",
@@ -1703,17 +1703,17 @@
      "S004C"
     ],
     "point": [
-     62.80556247723135,
+     62.93806247723135,
      -24.248711305964285,
      -13.999999999999991
     ],
     "function": "WORK_MEDICAL_OPS",
     "pose": "couch",
     "block": "Burn_Couch_1",
-    "aisle_x_m": -1.25,
-    "aisle_to_landing_m": 1.25,
-    "to_refuge_m": 48.581475131829364,
-    "minutes_to_refuge_at_review_pace": 1.6193825043943122,
+    "aisle_x_m": -1.1175,
+    "aisle_to_landing_m": 1.1175,
+    "to_refuge_m": 48.448975131829364,
+    "minutes_to_refuge_at_review_pace": 1.6149658377276455,
     "step": "tour",
     "state": "COAST",
     "habitat": "ROTATING",

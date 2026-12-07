@@ -1,6 +1,6 @@
 {
  "contract": "WF_WOS_THUMBS",
- "git_revision": "45e8b61",
+ "git_revision": "3a6f0e5",
  "thumbs": {
   "ship-side": {
    "class": "MODEL",
@@ -426,6 +426,33 @@
     },
     "sim-fortress-960.webp": {
      "bytes": 6648,
+     "quality": 78,
+     "size": [
+      960,
+      540
+     ]
+    }
+   }
+  },
+  "sim-first-ignition": {
+   "class": "SIM",
+   "alt": "First Ignition from couch 4: the drive display over the chest while the four lattices run away (candidate scenario)",
+   "method": "Chrome: engineering/first-ignition/, day 3 of the candidate runaway after the failed shutdown, the couch view",
+   "source_size": [
+    633,
+    356
+   ],
+   "files": {
+    "sim-first-ignition-480.webp": {
+     "bytes": 5788,
+     "quality": 78,
+     "size": [
+      480,
+      270
+     ]
+    },
+    "sim-first-ignition-960.webp": {
+     "bytes": 11726,
      "quality": 78,
      "size": [
       960,

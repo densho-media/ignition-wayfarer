@@ -14,9 +14,9 @@
 # values with these ids. Physical conservation holds in every entry.
 
 [register]
-version = "1.5"
+version = "1.6"
 created = "2026-11-28"
-basis = "owner FDA Phase II brief 2026-12-05 08:21Z (D3: FT-12..15 approved as working Track F assumptions); owner ISSA Phase VI brief 2026-11-28 (DR5-01..08); ISSA closeout 2026-11-28 10:51Z (DR-C-01..05); PMDS levels; existing canon fictional technologies (Fiji/Lattice drive)"
+basis = "Project FORTRESS closeout 2026-12-05 17:12Z (Concept D integration, Goal Driver issue #5: FDA Phase V reconciliation FT-P3-02..06 and FORTRESS interface requirements FX-RQ-01/02, all PROPOSED); owner FDA Phase II brief 2026-12-05 08:21Z (D3: FT-12..15 approved as working Track F assumptions); owner ISSA Phase VI brief 2026-11-28 (DR5-01..08); ISSA closeout 2026-11-28 10:51Z (DR-C-01..05); PMDS levels; existing canon fictional technologies (Fiji/Lattice drive)"
 civilization = """IGNITION's spacefaring civilization is a mature high-temperature and plasma civilization: it builds hermetic ceramic-matrix and \
 carbon-composite pressure systems that run near 2000 K for years, handles liquid alkali metals routinely, converts directly between plasma \
 motion and electricity, and maintains large ships with autonomous robots. It has NOT repealed any physical law: radiators still reject \
@@ -304,3 +304,102 @@ name = "HOT frozen start"
 status = "PROPOSED"
 statement = "The 2,400 K lithium HOT section cannot be held above the 454 K lithium freezing point between burns: at 500 K its faces radiate about 0.25 GW, against 10.5 MW of L2. Each start therefore holds the drive at <= 5 % power while the drive heat thaws and warms the HOT hardware (about 3 TJ, about 10 min at the 0.5 g reference), then ramps. The heat-pipe frozen-start front must not dry out the evaporator sections (known lithium heat-pipe failure mode)."
 source = "work/fiji-drive-architecture/phase2/fda2.py hot_system() frozen_start"
+
+# --- Concept D (owner selection 2026-12-05 14:14Z: the Distributed Fiji Crown, four local engines and a service hub, D2 look).
+# The Fiji Drive study's Phase V reconciliation of FT-P3-01..06 (claude/cloud/fiji-drive-architecture 4e98a80, file
+# work/fiji-drive-architecture/phase5/register_proposals_p5.toml), restated in this register's fields without changing a value. Values:
+# phase5/results/fda5.json (inputs hash cc8a34584227672b) on that branch. FT-P3-01 (splayed magnetic distribution) is withdrawn for
+# Concept D and kept only in the Concept A record. All PROPOSED: adopting FT-P3-02 and the four-core canon amendment are open owner
+# decisions of the Fiji Drive study.
+
+[[technology]]
+id = "FT-P3-02"
+name = "Compact propulsion mass (Concept D district)"
+status = "PROPOSED"
+level = "B"
+decision = "FDA Phase V (2026-12-05): development target, not a result; class ADVANCED EXTRAPOLATION. The numbers below are the Phase V reading. The Fiji Drive Phase VI proposal (claude/cloud/fda-production-integration b88b914, lab/studies/fiji-drive-architecture/phase6/register_proposals_p6.toml, not applied) replaces it: a 1,100 t fictional production district (800 t with MAT2, conditional, never the baseline), research value 3,725 t"
+principle = "Virial theorem for the field cage; rocket equation; strength of fibre composites."
+precedent = "Field cages today at <= 1 MJ/kg; composites about 1.6 GPa allowable in thrust structure."
+limitation = "Calculated 3,633 t for the four-engine district at the reference point with the R3 blade root and the cradle booked (Phase IV 3,112 t with R1)."
+advance = "District, hub and cradle light enough that the ship keeps its envelope and the reference mission: item by item, field cage 24-30 MJ/kg working, dose core halved by in-engine neutron moderation, transient-rated shadow ring, crown as a rim-tile frame, 4.8 GPa structure, integrated equipment."
+adopted = { reading = "Phase V", district_max_t_0p5g = 748.0, district_max_t_with_mat2_core = 825.0, district_max_t_0p25g = 1132.0, intermediate_target_t = 1100.0, design_target_t = 800.0, factor_range = "3.3 to 4.5" }
+dependents = ["FT-14 (the field cage is the largest single factor, x4-5)", "FT-P3-06", "Concept D departure mass 18,574.6 t (fictional design ship)"]
+consequence = "A heavier district lowers the reference velocity: the calculated ship (21,606 t) reaches 0.0104 c over four burns instead of 0.016 c."
+source = "claude/cloud/fiji-drive-architecture f786957: work/fiji-drive-architecture/phase5/results/fda5.json mass items"
+
+[[technology]]
+id = "FT-P3-03"
+name = "Distributed radiation management (hydrogen curtain per engine)"
+status = "PROPOSED"
+level = "C"
+decision = "FDA Phase V (2026-12-05): speculative premise; class SPECULATIVE FUTURE ENGINEERING"
+principle = "Photons and neutrons stop only in matter; energy is conserved; Compton scattering and n-p moderation."
+precedent = "None at this scale: no layer of dense cold hydrogen is held next to a 100 keV plasma."
+limitation = "1,843x the 4e-5 budget reaches machinery (photons 1,737x as in Phase IV, neutrons the rest); 3,000 K rims reject 0.01 TW of 94 TW."
+advance = "An FT-13 hydrogen curtain per engine: a dense, cold, magnetically structured hydrogen layer between the burn and the lattice tips, end-capped toward the shield; its energy leaves with the exhaust."
+adopted = { optical_depth = 7.5, areal_g_cm2 = 26.0, curtain_mass_t_four_engines = 64.0, refresh_kg_s = 0.51, transmission = 5.4e-4, gas_pressure_GPa = 165.0, field_pressure_GPa = 6.9 }
+dependents = ["FT-12", "FT-13", "FT-00 absorbed_fraction 4e-5", "R3 blade root"]
+consequence = "Curtain loss: the engine trips in 1.4 s; the R3 blades stay within their target by geometry. The holding mechanism (165 GPa of gas against 6.9 GPa of field) is the fictional premise."
+source = "claude/cloud/fiji-drive-architecture f786957: work/fiji-drive-architecture/phase5/results/fda5.json radiation"
+
+[[technology]]
+id = "FT-P3-04"
+name = "Local high-beta confinement (four columns)"
+status = "PROPOSED"
+level = "C"
+decision = "FDA Phase V (2026-12-05); class SPECULATIVE FUTURE ENGINEERING"
+principle = "Magnetic pressure B^2/2mu0 balances plasma pressure; beta is their ratio."
+precedent = "High-beta field-reversed and mirror configurations at laboratory scale."
+limitation = "No sustained D-He3 column at beta 0.9 exists."
+advance = "Four fusion columns of 1.40 m at beta 0.9, 132 T at the 1,000 K lattice; 0.67 TJ stored per engine. The mass reduction comes from FT-P3-02, not from beta above 0.95."
+adopted = { columns = 4, column_m = 1.40, beta = 0.9, field_T = 132.0, lattice_K = 1000.0, stored_TJ_per_engine = 0.67 }
+dependents = ["FX-RQ-01 (a quench above 1.5 g takes its diagonal partner)", "FT-14"]
+consequence = "A quench takes one engine and, above 1.5 g, its diagonal partner (FX-RQ-01)."
+source = "claude/cloud/fiji-drive-architecture f786957: work/fiji-drive-architecture/phase5/results/fda5.json engine"
+
+[[technology]]
+id = "FT-P3-05"
+name = "Surge mixing per engine"
+status = "PROPOSED"
+level = "B"
+decision = "FDA Phase V (2026-12-05); class ADVANCED EXTRAPOLATION; the per-engine form of FD-S1"
+principle = "At constant jet power P, thrust F = 2 P / ve: loading more reaction mass into the jet raises thrust and lowers exhaust velocity."
+precedent = "Afterburning and propellant injection into rocket and gas-core exhaust (concepts); mixing studied at kW-MW, not PW."
+limitation = "Mixing physics at petawatt jet power is undemonstrated."
+advance = "Hydrogen loaded into each engine jet from 0.5 g to 10 g at constant jet power, eta_mix >= 0.92."
+adopted = { eta_mix_min = 0.92, thrust_per_engine_MN_10g = 455.0, ve_10g_km_s = 1087.0 }
+dependents = ["FD-S1 surge regime", "Fortress-F pickups (464 MN per engine with DLF)", "reaction mass 125.55 t per 10 g minute"]
+consequence = "A mixing-ring failure limits its engine to the plain-drive thrust."
+source = "claude/cloud/fiji-drive-architecture f786957: work/fiji-drive-architecture/phase5/results/fda5.json surge"
+
+[[technology]]
+id = "FT-P3-06"
+name = "Cruise exhaust-velocity improvement (edge recovery)"
+status = "PROPOSED"
+level = "B"
+decision = "FDA Phase V (2026-12-05); class ADVANCED EXTRAPOLATION"
+principle = "Unburnt D-He3 leaving at the exhaust edge carries mass without energy; recovering it raises the effective exhaust velocity."
+precedent = "Propellant recovery and recirculation in electric propulsion (concepts)."
+limitation = "The recovery mechanism is undemonstrated."
+advance = "95 percent recovery of unburnt D-He3 from the exhaust edge."
+adopted = { recovery = 0.95, ve_m_s = 23622925.0, ve_ceiling_m_s = 23770000.0, ve_canon_m_s = 19201172.08, ve_without_m_s = 21260000.0 }
+dependents = ["the fictional design ship (18,574.6 t, 0.016 c four burns)", "First Ignition candidate (lab/studies/first-ignition-d)"]
+consequence = "Lost recovery: ve 21.26 Mm/s; the four-burn mission falls short of 0.016 c at the same mass."
+source = "claude/cloud/fiji-drive-architecture f786957: work/fiji-drive-architecture/phase5/results/fda5.json drive"
+
+# --- Project FORTRESS interface requirements on Concept D (closeout 2026-12-05). Contemporary engineering, no fictional advance: they
+# are requirements the Track F drive must meet, recorded here because the Concept D entries depend on them.
+
+[[requirement]]
+id = "FX-RQ-01"
+name = "Hardwired engine-to-engine partner trip"
+status = "PROPOSED"
+statement = "When an engine trips, its diagonal partner (N1 with N4, N2 with N3) trips within 0.05 s over a direct engine-to-engine link that bypasses the hub and its software. The pair-trip moment on the Fortress-F aft core is then 0.39 GN m instead of 1.6 GN m at 0.2 s; the qualified aft core carries it with 15.4 t added. Accepted by the Fiji Drive study (Phase V 82115ad)."
+source = "lab/studies/fortress-qualification/results/qualification.json pair_trip"
+
+[[requirement]]
+id = "FX-RQ-02"
+name = "Independent per-engine absolute trip reference"
+status = "PROPOSED (depends on the author's First Ignition decision, TODO X XA-1)"
+statement = "Each engine's local trip limits (power, lattice temperature, flow) are referenced to an absolute reference inside that engine. The hub may command a shutdown but never set the protection reference, so one drifting hub reference cannot silence all four engines' protection (the common mode of the First Ignition candidate, reviewed with the Fiji Drive study 2026-12-05)."
+source = "lab/studies/first-ignition-d/results/first_ignition_d.json common_mode"

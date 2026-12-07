@@ -1,0 +1,4668 @@
+{
+ "status": "PROTOTYPE",
+ "passed": true,
+ "failures": [],
+ "g": 1.5,
+ "carriers": {
+  "rigid": {
+   "length": 2.1,
+   "width": 0.55,
+   "depth": 0.28
+  },
+  "flexed": {
+   "length": 1.08,
+   "width": 0.55,
+   "depth": 0.28
+  },
+  "suited": {
+   "length": 2.1,
+   "width": 0.7,
+   "depth": 0.45
+  }
+ },
+ "sector_exit": {
+  "HABITATION": {
+   "function": "HABITATION",
+   "couch": "Burn_Couch_2",
+   "band_z_m": [
+    -1.102,
+    -0.552
+   ],
+   "band_centre_z_m": -0.827,
+   "band_in_couch_block": true,
+   "lift_onto_couch_m": 0.55,
+   "rise_to_sill_m": 0.618,
+   "sill_above_floor_m": 1.168,
+   "gap_m": 0.9,
+   "slope_deg": 34.5,
+   "bridge_m": 1.092,
+   "bearing_on_couch_m": 1.008,
+   "couch_length_m": 2.0,
+   "step_stile_gap_m": 0.03,
+   "ths_gap_m": 0.548,
+   "crossing_above_step_top_m": 0.366,
+   "aperture_margin_m": 0.172
+  },
+  "WORK_MEDICAL_OPS": {
+   "function": "WORK_MEDICAL_OPS",
+   "couch": "Burn_Couch_2",
+   "band_z_m": [
+    -1.102,
+    -0.552
+   ],
+   "band_centre_z_m": -0.827,
+   "band_in_couch_block": true,
+   "lift_onto_couch_m": 0.55,
+   "rise_to_sill_m": 0.618,
+   "sill_above_floor_m": 1.168,
+   "gap_m": 0.9,
+   "slope_deg": 34.5,
+   "bridge_m": 1.092,
+   "bearing_on_couch_m": 1.008,
+   "couch_length_m": 2.0,
+   "step_stile_gap_m": 0.03,
+   "ths_gap_m": 0.548,
+   "crossing_above_step_top_m": 0.366,
+   "aperture_margin_m": 0.172
+  },
+  "LIFE_SUPPORT_GARDEN_COMMON": {
+   "function": "LIFE_SUPPORT_GARDEN_COMMON",
+   "couch": "Burn_Couch_2",
+   "band_z_m": [
+    -1.102,
+    -0.552
+   ],
+   "band_centre_z_m": -0.827,
+   "band_in_couch_block": true,
+   "lift_onto_couch_m": 0.55,
+   "rise_to_sill_m": 0.618,
+   "sill_above_floor_m": 1.168,
+   "gap_m": 0.9,
+   "slope_deg": 34.5,
+   "bridge_m": 1.092,
+   "bearing_on_couch_m": 1.008,
+   "couch_length_m": 2.0,
+   "step_stile_gap_m": 0.03,
+   "ths_gap_m": 0.548,
+   "crossing_above_step_top_m": 0.366,
+   "aperture_margin_m": 0.172
+  }
+ },
+ "routes": {
+  "A1": {
+   "ring": "A",
+   "sector": 1,
+   "key": "A1",
+   "g": 1.5,
+   "direct": true,
+   "turns": [
+    {
+     "name": "hatch sill into the run",
+     "deviation_deg": 34.5,
+     "compound": false,
+     "carriers": {
+      "rigid": {
+       "verdict": "PASS",
+       "margin_m": 0.03
+      },
+      "flexed": {
+       "verdict": "PASS",
+       "margin_m": 0.03
+      },
+      "suited": {
+       "verdict": "FAIL",
+       "margin_m": -0.15
+      }
+     }
+    },
+    {
+     "name": "run into the steep leg",
+     "deviation_deg": 53.0,
+     "compound": false,
+     "carriers": {
+      "rigid": {
+       "a_m": 1.252,
+       "b_m": 1.252,
+       "limit_m": 4.487,
+       "margin_m": 2.387,
+       "verdict": "PASS"
+      },
+      "flexed": {
+       "a_m": 1.252,
+       "b_m": 1.252,
+       "limit_m": 4.487,
+       "margin_m": 3.407,
+       "verdict": "PASS"
+      },
+      "suited": {
+       "a_m": 1.189,
+       "b_m": 1.189,
+       "limit_m": 3.521,
+       "margin_m": 1.421,
+       "verdict": "PASS"
+      }
+     }
+    },
+    {
+     "name": "steep leg into the ramp leg",
+     "deviation_deg": 45.3,
+     "compound": false,
+     "carriers": {
+      "rigid": {
+       "a_m": 1.252,
+       "b_m": 1.252,
+       "limit_m": 5.161,
+       "margin_m": 3.061,
+       "verdict": "PASS"
+      },
+      "flexed": {
+       "a_m": 1.252,
+       "b_m": 1.252,
+       "limit_m": 5.161,
+       "margin_m": 4.081,
+       "verdict": "PASS"
+      },
+      "suited": {
+       "a_m": 1.189,
+       "b_m": 1.189,
+       "limit_m": 4.015,
+       "margin_m": 1.915,
+       "verdict": "PASS"
+      }
+     }
+    },
+    {
+     "name": "ramp leg into the collar",
+     "deviation_deg": 45.0,
+     "compound": false,
+     "carriers": {
+      "rigid": {
+       "a_m": 1.252,
+       "b_m": 1.252,
+       "limit_m": 5.194,
+       "margin_m": 3.094,
+       "verdict": "PASS"
+      },
+      "flexed": {
+       "a_m": 1.252,
+       "b_m": 1.252,
+       "limit_m": 5.194,
+       "margin_m": 4.114,
+       "verdict": "PASS"
+      },
+      "suited": {
+       "a_m": 1.189,
+       "b_m": 1.189,
+       "limit_m": 4.04,
+       "margin_m": 1.94,
+       "verdict": "PASS"
+      }
+     }
+    },
+    {
+     "name": "steep leg to the collar (one bend over the 1.87 m ramp leg)",
+     "deviation_deg": 53.0,
+     "compound": false,
+     "carriers": {
+      "rigid": {
+       "a_m": 1.252,
+       "b_m": 1.252,
+       "limit_m": 4.487,
+       "margin_m": 2.387,
+       "verdict": "PASS"
+      },
+      "flexed": {
+       "a_m": 1.252,
+       "b_m": 1.252,
+       "limit_m": 4.487,
+       "margin_m": 3.407,
+       "verdict": "PASS"
+      },
+      "suited": {
+       "a_m": 1.189,
+       "b_m": 1.189,
+       "limit_m": 3.521,
+       "margin_m": 1.421,
+       "verdict": "PASS"
+      }
+     }
+    },
+    {
+     "name": "collar, drum and spine port into the trunk (radial to axial)",
+     "deviation_deg": 90.0,
+     "compound": false,
+     "carriers": {
+      "rigid": {
+       "a_m": 1.502,
+       "b_m": 1.252,
+       "limit_m": 3.33,
+       "margin_m": 1.23,
+       "verdict": "PASS"
+      },
+      "flexed": {
+       "a_m": 1.502,
+       "b_m": 1.252,
+       "limit_m": 3.33,
+       "margin_m": 2.25,
+       "verdict": "PASS"
+      },
+      "suited": {
+       "a_m": 1.439,
+       "b_m": 1.189,
+       "limit_m": 2.808,
+       "margin_m": 0.708,
+       "verdict": "PASS"
+      }
+     }
+    },
+    {
+     "name": "trunk into the refuge port (axial to radial)",
+     "deviation_deg": 90.0,
+     "compound": false,
+     "carriers": {
+      "rigid": {
+       "a_m": 1.252,
+       "b_m": 0.712,
+       "limit_m": 2.169,
+       "margin_m": 0.069,
+       "verdict": "PASS"
+      },
+      "flexed": {
+       "a_m": 1.252,
+       "b_m": 0.712,
+       "limit_m": 2.169,
+       "margin_m": 1.089,
+       "verdict": "PASS"
+      },
+      "suited": {
+       "a_m": 1.189,
+       "b_m": 0.566,
+       "limit_m": 1.465,
+       "margin_m": -0.635,
+       "verdict": "FAIL"
+      }
+     }
+    }
+   ],
+   "moves": [
+    {
+     "name": "couch to the floor strip, sideways",
+     "mode": "slide",
+     "g": 1.5,
+     "force_n": 0.0,
+     "by_hand": true,
+     "kit_haulers": 0,
+     "kit_ok": true,
+     "capstan_ok": true,
+     "method": "hand",
+     "time_s": 3.2,
+     "manual_rescuers": 0,
+     "time_manual_s": 3.2,
+     "anchor_rating_n": null
+    },
+    {
+     "name": "onto the stowed hatch-side couch",
+     "mode": "lift",
+     "g": 1.5,
+     "force_n": 1676.9,
+     "by_hand": false,
+     "kit_haulers": 2,
+     "kit_ok": false,
+     "capstan_ok": true,
+     "method": "capstan",
+     "time_s": 92.8,
+     "manual_rescuers": 3,
+     "time_manual_s": 96.9,
+     "anchor_rating_n": 6708.0
+    },
+    {
+     "name": "head first over the hatch sill",
+     "mode": "incline",
+     "g": 1.5,
+     "force_n": 1295.3,
+     "by_hand": false,
+     "kit_haulers": 2,
+     "kit_ok": false,
+     "capstan_ok": true,
+     "method": "capstan",
+     "time_s": 95.5,
+     "manual_rescuers": 3,
+     "time_manual_s": 103.7,
+     "anchor_rating_n": 5181.0
+    },
+    {
+     "name": "along the run",
+     "mode": "drag",
+     "g": 1.5,
+     "force_n": 419.2,
+     "by_hand": false,
+     "kit_haulers": 1,
+     "kit_ok": true,
+     "capstan_ok": true,
+     "method": "capstan",
+     "time_s": 187.5,
+     "manual_rescuers": 1,
+     "time_manual_s": 483.8,
+     "anchor_rating_n": 1677.0
+    },
+    {
+     "name": "along the steep leg",
+     "mode": "drag",
+     "g": 1.5,
+     "force_n": 419.2,
+     "by_hand": false,
+     "kit_haulers": 1,
+     "kit_ok": true,
+     "capstan_ok": true,
+     "method": "capstan",
+     "time_s": 101.3,
+     "manual_rescuers": 1,
+     "time_manual_s": 118.1,
+     "anchor_rating_n": 1677.0
+    },
+    {
+     "name": "along the ramp leg",
+     "mode": "drag",
+     "g": 1.5,
+     "force_n": 419.2,
+     "by_hand": false,
+     "kit_haulers": 1,
+     "kit_ok": true,
+     "capstan_ok": true,
+     "method": "capstan",
+     "time_s": 99.3,
+     "manual_rescuers": 1,
+     "time_manual_s": 113.3,
+     "anchor_rating_n": 1677.0
+    },
+    {
+     "name": "along the collar",
+     "mode": "drag",
+     "g": 1.5,
+     "force_n": 419.2,
+     "by_hand": false,
+     "kit_haulers": 1,
+     "kit_ok": true,
+     "capstan_ok": true,
+     "method": "capstan",
+     "time_s": 93.8,
+     "manual_rescuers": 1,
+     "time_manual_s": 99.6,
+     "anchor_rating_n": 1677.0
+    },
+    {
+     "name": "across the drum and through the spine port",
+     "mode": "drag",
+     "g": 1.5,
+     "force_n": 419.2,
+     "by_hand": false,
+     "kit_haulers": 1,
+     "kit_ok": true,
+     "capstan_ok": true,
+     "method": "capstan",
+     "time_s": 97.2,
+     "manual_rescuers": 1,
+     "time_manual_s": 108.1,
+     "anchor_rating_n": 1677.0
+    },
+    {
+     "name": "up the trunk to the refuge port",
+     "mode": "lift",
+     "g": 1.5,
+     "force_n": 1676.9,
+     "by_hand": false,
+     "kit_haulers": 2,
+     "kit_ok": false,
+     "capstan_ok": true,
+     "method": "capstan",
+     "time_s": 156.5,
+     "manual_rescuers": 3,
+     "time_manual_s": 376.2,
+     "anchor_rating_n": 6708.0
+    },
+    {
+     "name": "into the refuge, onto its floor",
+     "mode": "drag",
+     "g": 1.5,
+     "force_n": 419.2,
+     "by_hand": false,
+     "kit_haulers": 1,
+     "kit_ok": true,
+     "capstan_ok": true,
+     "method": "capstan",
+     "time_s": 95.0,
+     "manual_rescuers": 1,
+     "time_manual_s": 102.5,
+     "anchor_rating_n": 1677.0
+    }
+   ],
+   "verdicts": {
+    "rigid": "PASS",
+    "flexed": "PASS",
+    "suited": "FAIL"
+   },
+   "trunk_beside_climber": {
+    "gap_m": 0.76,
+    "width_at_litter_m": 1.216
+   },
+   "vertical_s": 126.5,
+   "vertical_manual_s": 346.2,
+   "hoist_m": 13.3,
+   "hoist_s": 156.5,
+   "hoist_manual_s": 376.2,
+   "time_s": 1022.0,
+   "time_manual_s": 1605.0,
+   "all_moves_possible": true,
+   "capstan_needed": true,
+   "manual_rescuers": 3,
+   "max_force_n": 1676.9
+  },
+  "A2": {
+   "ring": "A",
+   "sector": 2,
+   "key": "A2",
+   "g": 1.5,
+   "direct": false,
+   "via": "corridor to A1",
+   "corridors": 1,
+   "corridor_m": 53.1,
+   "trunk_beside_climber": {
+    "gap_m": 0.76,
+    "width_at_litter_m": 1.216
+   },
+   "vertical_s": 126.5,
+   "vertical_manual_s": 346.2,
+   "corridor_clear_height_m": 0.9,
+   "door_height_m": 0.75,
+   "platform_to_corridor_floor_m": 0.075,
+   "turns": [
+    {
+     "name": "hatch sill into the run",
+     "deviation_deg": 34.5,
+     "compound": false,
+     "carriers": {
+      "rigid": {
+       "verdict": "PASS",
+       "margin_m": 0.03
+      },
+      "flexed": {
+       "verdict": "PASS",
+       "margin_m": 0.03
+      },
+      "suited": {
+       "verdict": "FAIL",
+       "margin_m": -0.15
+      }
+     }
+    },
+    {
+     "name": "run into the steep leg",
+     "deviation_deg": 53.0,
+     "compound": false,
+     "carriers": {
+      "rigid": {
+       "a_m": 1.252,
+       "b_m": 1.252,
+       "limit_m": 4.487,
+       "margin_m": 2.387,
+       "verdict": "PASS"
+      },
+      "flexed": {
+       "a_m": 1.252,
+       "b_m": 1.252,
+       "limit_m": 4.487,
+       "margin_m": 3.407,
+       "verdict": "PASS"
+      },
+      "suited": {
+       "a_m": 1.189,
+       "b_m": 1.189,
+       "limit_m": 3.521,
+       "margin_m": 1.421,
+       "verdict": "PASS"
+      }
+     }
+    },
+    {
+     "name": "steep leg into the ramp leg",
+     "deviation_deg": 45.3,
+     "compound": false,
+     "carriers": {
+      "rigid": {
+       "a_m": 1.252,
+       "b_m": 1.252,
+       "limit_m": 5.161,
+       "margin_m": 3.061,
+       "verdict": "PASS"
+      },
+      "flexed": {
+       "a_m": 1.252,
+       "b_m": 1.252,
+       "limit_m": 5.161,
+       "margin_m": 4.081,
+       "verdict": "PASS"
+      },
+      "suited": {
+       "a_m": 1.189,
+       "b_m": 1.189,
+       "limit_m": 4.015,
+       "margin_m": 1.915,
+       "verdict": "PASS"
+      }
+     }
+    },
+    {
+     "name": "ramp leg into the collar",
+     "deviation_deg": 45.0,
+     "compound": false,
+     "carriers": {
+      "rigid": {
+       "a_m": 1.252,
+       "b_m": 1.252,
+       "limit_m": 5.194,
+       "margin_m": 3.094,
+       "verdict": "PASS"
+      },
+      "flexed": {
+       "a_m": 1.252,
+       "b_m": 1.252,
+       "limit_m": 5.194,
+       "margin_m": 4.114,
+       "verdict": "PASS"
+      },
+      "suited": {
+       "a_m": 1.189,
+       "b_m": 1.189,
+       "limit_m": 4.04,
+       "margin_m": 1.94,
+       "verdict": "PASS"
+      }
+     }
+    },
+    {
+     "name": "steep leg to the collar (one bend over the 1.87 m ramp leg)",
+     "deviation_deg": 53.0,
+     "compound": false,
+     "carriers": {
+      "rigid": {
+       "a_m": 1.252,
+       "b_m": 1.252,
+       "limit_m": 4.487,
+       "margin_m": 2.387,
+       "verdict": "PASS"
+      },
+      "flexed": {
+       "a_m": 1.252,
+       "b_m": 1.252,
+       "limit_m": 4.487,
+       "margin_m": 3.407,
+       "verdict": "PASS"
+      },
+      "suited": {
+       "a_m": 1.189,
+       "b_m": 1.189,
+       "limit_m": 3.521,
+       "margin_m": 1.421,
+       "verdict": "PASS"
+      }
+     }
+    },
+    {
+     "name": "collar, drum and spine port into the trunk (radial to axial)",
+     "deviation_deg": 90.0,
+     "compound": false,
+     "carriers": {
+      "rigid": {
+       "a_m": 1.502,
+       "b_m": 1.252,
+       "limit_m": 3.33,
+       "margin_m": 1.23,
+       "verdict": "PASS"
+      },
+      "flexed": {
+       "a_m": 1.502,
+       "b_m": 1.252,
+       "limit_m": 3.33,
+       "margin_m": 2.25,
+       "verdict": "PASS"
+      },
+      "suited": {
+       "a_m": 1.439,
+       "b_m": 1.189,
+       "limit_m": 2.808,
+       "margin_m": 0.708,
+       "verdict": "PASS"
+      }
+     }
+    },
+    {
+     "name": "trunk into the refuge port (axial to radial)",
+     "deviation_deg": 90.0,
+     "compound": false,
+     "carriers": {
+      "rigid": {
+       "a_m": 1.252,
+       "b_m": 0.712,
+       "limit_m": 2.169,
+       "margin_m": 0.069,
+       "verdict": "PASS"
+      },
+      "flexed": {
+       "a_m": 1.252,
+       "b_m": 0.712,
+       "limit_m": 2.169,
+       "margin_m": 1.089,
+       "verdict": "PASS"
+      },
+      "suited": {
+       "a_m": 1.189,
+       "b_m": 0.566,
+       "limit_m": 1.465,
+       "margin_m": -0.635,
+       "verdict": "FAIL"
+      }
+     }
+    }
+   ],
+   "moves": [
+    {
+     "name": "couch to the floor strip, sideways",
+     "mode": "slide",
+     "g": 1.5,
+     "force_n": 0.0,
+     "by_hand": true,
+     "kit_haulers": 0,
+     "kit_ok": true,
+     "capstan_ok": true,
+     "method": "hand",
+     "time_s": 3.2,
+     "manual_rescuers": 0,
+     "time_manual_s": 3.2,
+     "anchor_rating_n": null
+    },
+    {
+     "name": "onto the stowed couches and lockers",
+     "mode": "lift",
+     "g": 1.5,
+     "force_n": 1676.9,
+     "by_hand": false,
+     "kit_haulers": 2,
+     "kit_ok": false,
+     "capstan_ok": true,
+     "method": "capstan",
+     "time_s": 92.8,
+     "manual_rescuers": 3,
+     "time_manual_s": 96.9,
+     "anchor_rating_n": 6708.0
+    },
+    {
+     "name": "across the platform and through the side door",
+     "mode": "drag",
+     "g": 1.5,
+     "force_n": 419.2,
+     "by_hand": false,
+     "kit_haulers": 1,
+     "kit_ok": true,
+     "capstan_ok": true,
+     "method": "capstan",
+     "time_s": 105.0,
+     "manual_rescuers": 1,
+     "time_manual_s": 127.5,
+     "anchor_rating_n": 1677.0
+    },
+    {
+     "name": "along corridor 1 and its node door",
+     "mode": "drag",
+     "g": 1.5,
+     "force_n": 419.2,
+     "by_hand": false,
+     "kit_haulers": 1,
+     "kit_ok": true,
+     "capstan_ok": true,
+     "method": "capstan",
+     "time_s": 445.5,
+     "manual_rescuers": 1,
+     "time_manual_s": 1323.8,
+     "anchor_rating_n": 1677.0
+    },
+    {
+     "name": "through the next side door and across its platform",
+     "mode": "drag",
+     "g": 1.5,
+     "force_n": 419.2,
+     "by_hand": false,
+     "kit_haulers": 1,
+     "kit_ok": true,
+     "capstan_ok": true,
+     "method": "capstan",
+     "time_s": 105.0,
+     "manual_rescuers": 1,
+     "time_manual_s": 127.5,
+     "anchor_rating_n": 1677.0
+    },
+    {
+     "name": "head first over the hatch sill",
+     "mode": "incline",
+     "g": 1.5,
+     "force_n": 1295.3,
+     "by_hand": false,
+     "kit_haulers": 2,
+     "kit_ok": false,
+     "capstan_ok": true,
+     "method": "capstan",
+     "time_s": 95.5,
+     "manual_rescuers": 3,
+     "time_manual_s": 103.7,
+     "anchor_rating_n": 5181.0
+    },
+    {
+     "name": "along the run",
+     "mode": "drag",
+     "g": 1.5,
+     "force_n": 419.2,
+     "by_hand": false,
+     "kit_haulers": 1,
+     "kit_ok": true,
+     "capstan_ok": true,
+     "method": "capstan",
+     "time_s": 187.5,
+     "manual_rescuers": 1,
+     "time_manual_s": 483.8,
+     "anchor_rating_n": 1677.0
+    },
+    {
+     "name": "along the steep leg",
+     "mode": "drag",
+     "g": 1.5,
+     "force_n": 419.2,
+     "by_hand": false,
+     "kit_haulers": 1,
+     "kit_ok": true,
+     "capstan_ok": true,
+     "method": "capstan",
+     "time_s": 101.3,
+     "manual_rescuers": 1,
+     "time_manual_s": 118.1,
+     "anchor_rating_n": 1677.0
+    },
+    {
+     "name": "along the ramp leg",
+     "mode": "drag",
+     "g": 1.5,
+     "force_n": 419.2,
+     "by_hand": false,
+     "kit_haulers": 1,
+     "kit_ok": true,
+     "capstan_ok": true,
+     "method": "capstan",
+     "time_s": 99.3,
+     "manual_rescuers": 1,
+     "time_manual_s": 113.3,
+     "anchor_rating_n": 1677.0
+    },
+    {
+     "name": "along the collar",
+     "mode": "drag",
+     "g": 1.5,
+     "force_n": 419.2,
+     "by_hand": false,
+     "kit_haulers": 1,
+     "kit_ok": true,
+     "capstan_ok": true,
+     "method": "capstan",
+     "time_s": 93.8,
+     "manual_rescuers": 1,
+     "time_manual_s": 99.6,
+     "anchor_rating_n": 1677.0
+    },
+    {
+     "name": "across the drum and through the spine port",
+     "mode": "drag",
+     "g": 1.5,
+     "force_n": 419.2,
+     "by_hand": false,
+     "kit_haulers": 1,
+     "kit_ok": true,
+     "capstan_ok": true,
+     "method": "capstan",
+     "time_s": 97.2,
+     "manual_rescuers": 1,
+     "time_manual_s": 108.1,
+     "anchor_rating_n": 1677.0
+    },
+    {
+     "name": "up the trunk to the refuge port",
+     "mode": "lift",
+     "g": 1.5,
+     "force_n": 1676.9,
+     "by_hand": false,
+     "kit_haulers": 2,
+     "kit_ok": false,
+     "capstan_ok": true,
+     "method": "capstan",
+     "time_s": 156.5,
+     "manual_rescuers": 3,
+     "time_manual_s": 376.2,
+     "anchor_rating_n": 6708.0
+    },
+    {
+     "name": "into the refuge, onto its floor",
+     "mode": "drag",
+     "g": 1.5,
+     "force_n": 419.2,
+     "by_hand": false,
+     "kit_haulers": 1,
+     "kit_ok": true,
+     "capstan_ok": true,
+     "method": "capstan",
+     "time_s": 95.0,
+     "manual_rescuers": 1,
+     "time_manual_s": 102.5,
+     "anchor_rating_n": 1677.0
+    }
+   ],
+   "verdicts": {
+    "rigid": "PASS",
+    "flexed": "PASS",
+    "suited": "FAIL"
+   },
+   "hoist_m": 13.3,
+   "hoist_s": 156.5,
+   "hoist_manual_s": 376.2,
+   "time_s": 1738.0,
+   "time_manual_s": 3244.0,
+   "all_moves_possible": true,
+   "capstan_needed": true,
+   "manual_rescuers": 3,
+   "max_force_n": 1676.9,
+   "drum_route": {
+    "verdicts": {
+     "rigid": "COMPOUND",
+     "flexed": "COMPOUND",
+     "suited": "FAIL"
+    },
+    "turns": [
+     {
+      "name": "hatch sill into the run",
+      "deviation_deg": 34.5,
+      "compound": false,
+      "carriers": {
+       "rigid": {
+        "verdict": "PASS",
+        "margin_m": 0.03
+       },
+       "flexed": {
+        "verdict": "PASS",
+        "margin_m": 0.03
+       },
+       "suited": {
+        "verdict": "FAIL",
+        "margin_m": -0.15
+       }
+      }
+     },
+     {
+      "name": "run into the steep leg",
+      "deviation_deg": 53.0,
+      "compound": false,
+      "carriers": {
+       "rigid": {
+        "a_m": 1.252,
+        "b_m": 1.252,
+        "limit_m": 4.487,
+        "margin_m": 2.387,
+        "verdict": "PASS"
+       },
+       "flexed": {
+        "a_m": 1.252,
+        "b_m": 1.252,
+        "limit_m": 4.487,
+        "margin_m": 3.407,
+        "verdict": "PASS"
+       },
+       "suited": {
+        "a_m": 1.189,
+        "b_m": 1.189,
+        "limit_m": 3.521,
+        "margin_m": 1.421,
+        "verdict": "PASS"
+       }
+      }
+     },
+     {
+      "name": "steep leg into the ramp leg",
+      "deviation_deg": 45.3,
+      "compound": false,
+      "carriers": {
+       "rigid": {
+        "a_m": 1.252,
+        "b_m": 1.252,
+        "limit_m": 5.161,
+        "margin_m": 3.061,
+        "verdict": "PASS"
+       },
+       "flexed": {
+        "a_m": 1.252,
+        "b_m": 1.252,
+        "limit_m": 5.161,
+        "margin_m": 4.081,
+        "verdict": "PASS"
+       },
+       "suited": {
+        "a_m": 1.189,
+        "b_m": 1.189,
+        "limit_m": 4.015,
+        "margin_m": 1.915,
+        "verdict": "PASS"
+       }
+      }
+     },
+     {
+      "name": "ramp leg into the collar",
+      "deviation_deg": 45.0,
+      "compound": false,
+      "carriers": {
+       "rigid": {
+        "a_m": 1.252,
+        "b_m": 1.252,
+        "limit_m": 5.194,
+        "margin_m": 3.094,
+        "verdict": "PASS"
+       },
+       "flexed": {
+        "a_m": 1.252,
+        "b_m": 1.252,
+        "limit_m": 5.194,
+        "margin_m": 4.114,
+        "verdict": "PASS"
+       },
+       "suited": {
+        "a_m": 1.189,
+        "b_m": 1.189,
+        "limit_m": 4.04,
+        "margin_m": 1.94,
+        "verdict": "PASS"
+       }
+      }
+     },
+     {
+      "name": "steep leg to the collar (one bend over the 1.87 m ramp leg)",
+      "deviation_deg": 53.0,
+      "compound": false,
+      "carriers": {
+       "rigid": {
+        "a_m": 1.252,
+        "b_m": 1.252,
+        "limit_m": 4.487,
+        "margin_m": 2.387,
+        "verdict": "PASS"
+       },
+       "flexed": {
+        "a_m": 1.252,
+        "b_m": 1.252,
+        "limit_m": 4.487,
+        "margin_m": 3.407,
+        "verdict": "PASS"
+       },
+       "suited": {
+        "a_m": 1.189,
+        "b_m": 1.189,
+        "limit_m": 3.521,
+        "margin_m": 1.421,
+        "verdict": "PASS"
+       }
+      }
+     },
+     {
+      "name": "tube root into the drum annulus (radial to tangential)",
+      "deviation_deg": 90.0,
+      "compound": false,
+      "carriers": {
+       "rigid": {
+        "a_m": 1.502,
+        "b_m": 0.85,
+        "limit_m": 2.71,
+        "margin_m": 0.61,
+        "verdict": "PASS"
+       },
+       "flexed": {
+        "a_m": 1.502,
+        "b_m": 0.85,
+        "limit_m": 2.71,
+        "margin_m": 1.63,
+        "verdict": "PASS"
+       },
+       "suited": {
+        "a_m": 1.439,
+        "b_m": 0.85,
+        "limit_m": 2.278,
+        "margin_m": 0.178,
+        "verdict": "PASS"
+       }
+      }
+     },
+     {
+      "name": "annulus through the spine port into the trunk (tangential to axial)",
+      "deviation_deg": 90.0,
+      "compound": true,
+      "carriers": {
+       "rigid": {
+        "a_m": 0.85,
+        "b_m": 1.252,
+        "limit_m": 2.389,
+        "margin_m": 0.289,
+        "verdict": "COMPOUND"
+       },
+       "flexed": {
+        "a_m": 0.85,
+        "b_m": 1.252,
+        "limit_m": 2.389,
+        "margin_m": 1.309,
+        "verdict": "COMPOUND"
+       },
+       "suited": {
+        "a_m": 0.85,
+        "b_m": 1.189,
+        "limit_m": 1.96,
+        "margin_m": -0.14,
+        "verdict": "FAIL"
+       }
+      }
+     },
+     {
+      "name": "trunk into the refuge port (axial to radial)",
+      "deviation_deg": 90.0,
+      "compound": false,
+      "carriers": {
+       "rigid": {
+        "a_m": 1.252,
+        "b_m": 0.712,
+        "limit_m": 2.169,
+        "margin_m": 0.069,
+        "verdict": "PASS"
+       },
+       "flexed": {
+        "a_m": 1.252,
+        "b_m": 0.712,
+        "limit_m": 2.169,
+        "margin_m": 1.089,
+        "verdict": "PASS"
+       },
+       "suited": {
+        "a_m": 1.189,
+        "b_m": 0.566,
+        "limit_m": 1.465,
+        "margin_m": -0.635,
+        "verdict": "FAIL"
+       }
+      }
+     }
+    ],
+    "time_s": 1030.0
+   }
+  },
+  "A3": {
+   "ring": "A",
+   "sector": 3,
+   "key": "A3",
+   "g": 1.5,
+   "direct": false,
+   "via": "corridor to A1",
+   "corridors": 1,
+   "corridor_m": 53.1,
+   "trunk_beside_climber": {
+    "gap_m": 0.76,
+    "width_at_litter_m": 1.216
+   },
+   "vertical_s": 126.5,
+   "vertical_manual_s": 346.2,
+   "corridor_clear_height_m": 0.9,
+   "door_height_m": 0.75,
+   "platform_to_corridor_floor_m": 0.075,
+   "turns": [
+    {
+     "name": "hatch sill into the run",
+     "deviation_deg": 34.5,
+     "compound": false,
+     "carriers": {
+      "rigid": {
+       "verdict": "PASS",
+       "margin_m": 0.03
+      },
+      "flexed": {
+       "verdict": "PASS",
+       "margin_m": 0.03
+      },
+      "suited": {
+       "verdict": "FAIL",
+       "margin_m": -0.15
+      }
+     }
+    },
+    {
+     "name": "run into the steep leg",
+     "deviation_deg": 53.0,
+     "compound": false,
+     "carriers": {
+      "rigid": {
+       "a_m": 1.252,
+       "b_m": 1.252,
+       "limit_m": 4.487,
+       "margin_m": 2.387,
+       "verdict": "PASS"
+      },
+      "flexed": {
+       "a_m": 1.252,
+       "b_m": 1.252,
+       "limit_m": 4.487,
+       "margin_m": 3.407,
+       "verdict": "PASS"
+      },
+      "suited": {
+       "a_m": 1.189,
+       "b_m": 1.189,
+       "limit_m": 3.521,
+       "margin_m": 1.421,
+       "verdict": "PASS"
+      }
+     }
+    },
+    {
+     "name": "steep leg into the ramp leg",
+     "deviation_deg": 45.3,
+     "compound": false,
+     "carriers": {
+      "rigid": {
+       "a_m": 1.252,
+       "b_m": 1.252,
+       "limit_m": 5.161,
+       "margin_m": 3.061,
+       "verdict": "PASS"
+      },
+      "flexed": {
+       "a_m": 1.252,
+       "b_m": 1.252,
+       "limit_m": 5.161,
+       "margin_m": 4.081,
+       "verdict": "PASS"
+      },
+      "suited": {
+       "a_m": 1.189,
+       "b_m": 1.189,
+       "limit_m": 4.015,
+       "margin_m": 1.915,
+       "verdict": "PASS"
+      }
+     }
+    },
+    {
+     "name": "ramp leg into the collar",
+     "deviation_deg": 45.0,
+     "compound": false,
+     "carriers": {
+      "rigid": {
+       "a_m": 1.252,
+       "b_m": 1.252,
+       "limit_m": 5.194,
+       "margin_m": 3.094,
+       "verdict": "PASS"
+      },
+      "flexed": {
+       "a_m": 1.252,
+       "b_m": 1.252,
+       "limit_m": 5.194,
+       "margin_m": 4.114,
+       "verdict": "PASS"
+      },
+      "suited": {
+       "a_m": 1.189,
+       "b_m": 1.189,
+       "limit_m": 4.04,
+       "margin_m": 1.94,
+       "verdict": "PASS"
+      }
+     }
+    },
+    {
+     "name": "steep leg to the collar (one bend over the 1.87 m ramp leg)",
+     "deviation_deg": 53.0,
+     "compound": false,
+     "carriers": {
+      "rigid": {
+       "a_m": 1.252,
+       "b_m": 1.252,
+       "limit_m": 4.487,
+       "margin_m": 2.387,
+       "verdict": "PASS"
+      },
+      "flexed": {
+       "a_m": 1.252,
+       "b_m": 1.252,
+       "limit_m": 4.487,
+       "margin_m": 3.407,
+       "verdict": "PASS"
+      },
+      "suited": {
+       "a_m": 1.189,
+       "b_m": 1.189,
+       "limit_m": 3.521,
+       "margin_m": 1.421,
+       "verdict": "PASS"
+      }
+     }
+    },
+    {
+     "name": "collar, drum and spine port into the trunk (radial to axial)",
+     "deviation_deg": 90.0,
+     "compound": false,
+     "carriers": {
+      "rigid": {
+       "a_m": 1.502,
+       "b_m": 1.252,
+       "limit_m": 3.33,
+       "margin_m": 1.23,
+       "verdict": "PASS"
+      },
+      "flexed": {
+       "a_m": 1.502,
+       "b_m": 1.252,
+       "limit_m": 3.33,
+       "margin_m": 2.25,
+       "verdict": "PASS"
+      },
+      "suited": {
+       "a_m": 1.439,
+       "b_m": 1.189,
+       "limit_m": 2.808,
+       "margin_m": 0.708,
+       "verdict": "PASS"
+      }
+     }
+    },
+    {
+     "name": "trunk into the refuge port (axial to radial)",
+     "deviation_deg": 90.0,
+     "compound": false,
+     "carriers": {
+      "rigid": {
+       "a_m": 1.252,
+       "b_m": 0.712,
+       "limit_m": 2.169,
+       "margin_m": 0.069,
+       "verdict": "PASS"
+      },
+      "flexed": {
+       "a_m": 1.252,
+       "b_m": 0.712,
+       "limit_m": 2.169,
+       "margin_m": 1.089,
+       "verdict": "PASS"
+      },
+      "suited": {
+       "a_m": 1.189,
+       "b_m": 0.566,
+       "limit_m": 1.465,
+       "margin_m": -0.635,
+       "verdict": "FAIL"
+      }
+     }
+    }
+   ],
+   "moves": [
+    {
+     "name": "couch to the floor strip, sideways",
+     "mode": "slide",
+     "g": 1.5,
+     "force_n": 0.0,
+     "by_hand": true,
+     "kit_haulers": 0,
+     "kit_ok": true,
+     "capstan_ok": true,
+     "method": "hand",
+     "time_s": 3.2,
+     "manual_rescuers": 0,
+     "time_manual_s": 3.2,
+     "anchor_rating_n": null
+    },
+    {
+     "name": "onto the stowed couches and lockers",
+     "mode": "lift",
+     "g": 1.5,
+     "force_n": 1676.9,
+     "by_hand": false,
+     "kit_haulers": 2,
+     "kit_ok": false,
+     "capstan_ok": true,
+     "method": "capstan",
+     "time_s": 92.8,
+     "manual_rescuers": 3,
+     "time_manual_s": 96.9,
+     "anchor_rating_n": 6708.0
+    },
+    {
+     "name": "across the platform and through the side door",
+     "mode": "drag",
+     "g": 1.5,
+     "force_n": 419.2,
+     "by_hand": false,
+     "kit_haulers": 1,
+     "kit_ok": true,
+     "capstan_ok": true,
+     "method": "capstan",
+     "time_s": 105.0,
+     "manual_rescuers": 1,
+     "time_manual_s": 127.5,
+     "anchor_rating_n": 1677.0
+    },
+    {
+     "name": "along corridor 1 and its node door",
+     "mode": "drag",
+     "g": 1.5,
+     "force_n": 419.2,
+     "by_hand": false,
+     "kit_haulers": 1,
+     "kit_ok": true,
+     "capstan_ok": true,
+     "method": "capstan",
+     "time_s": 445.5,
+     "manual_rescuers": 1,
+     "time_manual_s": 1323.8,
+     "anchor_rating_n": 1677.0
+    },
+    {
+     "name": "through the next side door and across its platform",
+     "mode": "drag",
+     "g": 1.5,
+     "force_n": 419.2,
+     "by_hand": false,
+     "kit_haulers": 1,
+     "kit_ok": true,
+     "capstan_ok": true,
+     "method": "capstan",
+     "time_s": 105.0,
+     "manual_rescuers": 1,
+     "time_manual_s": 127.5,
+     "anchor_rating_n": 1677.0
+    },
+    {
+     "name": "head first over the hatch sill",
+     "mode": "incline",
+     "g": 1.5,
+     "force_n": 1295.3,
+     "by_hand": false,
+     "kit_haulers": 2,
+     "kit_ok": false,
+     "capstan_ok": true,
+     "method": "capstan",
+     "time_s": 95.5,
+     "manual_rescuers": 3,
+     "time_manual_s": 103.7,
+     "anchor_rating_n": 5181.0
+    },
+    {
+     "name": "along the run",
+     "mode": "drag",
+     "g": 1.5,
+     "force_n": 419.2,
+     "by_hand": false,
+     "kit_haulers": 1,
+     "kit_ok": true,
+     "capstan_ok": true,
+     "method": "capstan",
+     "time_s": 187.5,
+     "manual_rescuers": 1,
+     "time_manual_s": 483.8,
+     "anchor_rating_n": 1677.0
+    },
+    {
+     "name": "along the steep leg",
+     "mode": "drag",
+     "g": 1.5,
+     "force_n": 419.2,
+     "by_hand": false,
+     "kit_haulers": 1,
+     "kit_ok": true,
+     "capstan_ok": true,
+     "method": "capstan",
+     "time_s": 101.3,
+     "manual_rescuers": 1,
+     "time_manual_s": 118.1,
+     "anchor_rating_n": 1677.0
+    },
+    {
+     "name": "along the ramp leg",
+     "mode": "drag",
+     "g": 1.5,
+     "force_n": 419.2,
+     "by_hand": false,
+     "kit_haulers": 1,
+     "kit_ok": true,
+     "capstan_ok": true,
+     "method": "capstan",
+     "time_s": 99.3,
+     "manual_rescuers": 1,
+     "time_manual_s": 113.3,
+     "anchor_rating_n": 1677.0
+    },
+    {
+     "name": "along the collar",
+     "mode": "drag",
+     "g": 1.5,
+     "force_n": 419.2,
+     "by_hand": false,
+     "kit_haulers": 1,
+     "kit_ok": true,
+     "capstan_ok": true,
+     "method": "capstan",
+     "time_s": 93.8,
+     "manual_rescuers": 1,
+     "time_manual_s": 99.6,
+     "anchor_rating_n": 1677.0
+    },
+    {
+     "name": "across the drum and through the spine port",
+     "mode": "drag",
+     "g": 1.5,
+     "force_n": 419.2,
+     "by_hand": false,
+     "kit_haulers": 1,
+     "kit_ok": true,
+     "capstan_ok": true,
+     "method": "capstan",
+     "time_s": 97.2,
+     "manual_rescuers": 1,
+     "time_manual_s": 108.1,
+     "anchor_rating_n": 1677.0
+    },
+    {
+     "name": "up the trunk to the refuge port",
+     "mode": "lift",
+     "g": 1.5,
+     "force_n": 1676.9,
+     "by_hand": false,
+     "kit_haulers": 2,
+     "kit_ok": false,
+     "capstan_ok": true,
+     "method": "capstan",
+     "time_s": 156.5,
+     "manual_rescuers": 3,
+     "time_manual_s": 376.2,
+     "anchor_rating_n": 6708.0
+    },
+    {
+     "name": "into the refuge, onto its floor",
+     "mode": "drag",
+     "g": 1.5,
+     "force_n": 419.2,
+     "by_hand": false,
+     "kit_haulers": 1,
+     "kit_ok": true,
+     "capstan_ok": true,
+     "method": "capstan",
+     "time_s": 95.0,
+     "manual_rescuers": 1,
+     "time_manual_s": 102.5,
+     "anchor_rating_n": 1677.0
+    }
+   ],
+   "verdicts": {
+    "rigid": "PASS",
+    "flexed": "PASS",
+    "suited": "FAIL"
+   },
+   "hoist_m": 13.3,
+   "hoist_s": 156.5,
+   "hoist_manual_s": 376.2,
+   "time_s": 1738.0,
+   "time_manual_s": 3244.0,
+   "all_moves_possible": true,
+   "capstan_needed": true,
+   "manual_rescuers": 3,
+   "max_force_n": 1676.9,
+   "drum_route": {
+    "verdicts": {
+     "rigid": "COMPOUND",
+     "flexed": "COMPOUND",
+     "suited": "FAIL"
+    },
+    "turns": [
+     {
+      "name": "hatch sill into the run",
+      "deviation_deg": 34.5,
+      "compound": false,
+      "carriers": {
+       "rigid": {
+        "verdict": "PASS",
+        "margin_m": 0.03
+       },
+       "flexed": {
+        "verdict": "PASS",
+        "margin_m": 0.03
+       },
+       "suited": {
+        "verdict": "FAIL",
+        "margin_m": -0.15
+       }
+      }
+     },
+     {
+      "name": "run into the steep leg",
+      "deviation_deg": 53.0,
+      "compound": false,
+      "carriers": {
+       "rigid": {
+        "a_m": 1.252,
+        "b_m": 1.252,
+        "limit_m": 4.487,
+        "margin_m": 2.387,
+        "verdict": "PASS"
+       },
+       "flexed": {
+        "a_m": 1.252,
+        "b_m": 1.252,
+        "limit_m": 4.487,
+        "margin_m": 3.407,
+        "verdict": "PASS"
+       },
+       "suited": {
+        "a_m": 1.189,
+        "b_m": 1.189,
+        "limit_m": 3.521,
+        "margin_m": 1.421,
+        "verdict": "PASS"
+       }
+      }
+     },
+     {
+      "name": "steep leg into the ramp leg",
+      "deviation_deg": 45.3,
+      "compound": false,
+      "carriers": {
+       "rigid": {
+        "a_m": 1.252,
+        "b_m": 1.252,
+        "limit_m": 5.161,
+        "margin_m": 3.061,
+        "verdict": "PASS"
+       },
+       "flexed": {
+        "a_m": 1.252,
+        "b_m": 1.252,
+        "limit_m": 5.161,
+        "margin_m": 4.081,
+        "verdict": "PASS"
+       },
+       "suited": {
+        "a_m": 1.189,
+        "b_m": 1.189,
+        "limit_m": 4.015,
+        "margin_m": 1.915,
+        "verdict": "PASS"
+       }
+      }
+     },
+     {
+      "name": "ramp leg into the collar",
+      "deviation_deg": 45.0,
+      "compound": false,
+      "carriers": {
+       "rigid": {
+        "a_m": 1.252,
+        "b_m": 1.252,
+        "limit_m": 5.194,
+        "margin_m": 3.094,
+        "verdict": "PASS"
+       },
+       "flexed": {
+        "a_m": 1.252,
+        "b_m": 1.252,
+        "limit_m": 5.194,
+        "margin_m": 4.114,
+        "verdict": "PASS"
+       },
+       "suited": {
+        "a_m": 1.189,
+        "b_m": 1.189,
+        "limit_m": 4.04,
+        "margin_m": 1.94,
+        "verdict": "PASS"
+       }
+      }
+     },
+     {
+      "name": "steep leg to the collar (one bend over the 1.87 m ramp leg)",
+      "deviation_deg": 53.0,
+      "compound": false,
+      "carriers": {
+       "rigid": {
+        "a_m": 1.252,
+        "b_m": 1.252,
+        "limit_m": 4.487,
+        "margin_m": 2.387,
+        "verdict": "PASS"
+       },
+       "flexed": {
+        "a_m": 1.252,
+        "b_m": 1.252,
+        "limit_m": 4.487,
+        "margin_m": 3.407,
+        "verdict": "PASS"
+       },
+       "suited": {
+        "a_m": 1.189,
+        "b_m": 1.189,
+        "limit_m": 3.521,
+        "margin_m": 1.421,
+        "verdict": "PASS"
+       }
+      }
+     },
+     {
+      "name": "tube root into the drum annulus (radial to tangential)",
+      "deviation_deg": 90.0,
+      "compound": false,
+      "carriers": {
+       "rigid": {
+        "a_m": 1.502,
+        "b_m": 0.85,
+        "limit_m": 2.71,
+        "margin_m": 0.61,
+        "verdict": "PASS"
+       },
+       "flexed": {
+        "a_m": 1.502,
+        "b_m": 0.85,
+        "limit_m": 2.71,
+        "margin_m": 1.63,
+        "verdict": "PASS"
+       },
+       "suited": {
+        "a_m": 1.439,
+        "b_m": 0.85,
+        "limit_m": 2.278,
+        "margin_m": 0.178,
+        "verdict": "PASS"
+       }
+      }
+     },
+     {
+      "name": "annulus through the spine port into the trunk (tangential to axial)",
+      "deviation_deg": 90.0,
+      "compound": true,
+      "carriers": {
+       "rigid": {
+        "a_m": 0.85,
+        "b_m": 1.252,
+        "limit_m": 2.389,
+        "margin_m": 0.289,
+        "verdict": "COMPOUND"
+       },
+       "flexed": {
+        "a_m": 0.85,
+        "b_m": 1.252,
+        "limit_m": 2.389,
+        "margin_m": 1.309,
+        "verdict": "COMPOUND"
+       },
+       "suited": {
+        "a_m": 0.85,
+        "b_m": 1.189,
+        "limit_m": 1.96,
+        "margin_m": -0.14,
+        "verdict": "FAIL"
+       }
+      }
+     },
+     {
+      "name": "trunk into the refuge port (axial to radial)",
+      "deviation_deg": 90.0,
+      "compound": false,
+      "carriers": {
+       "rigid": {
+        "a_m": 1.252,
+        "b_m": 0.712,
+        "limit_m": 2.169,
+        "margin_m": 0.069,
+        "verdict": "PASS"
+       },
+       "flexed": {
+        "a_m": 1.252,
+        "b_m": 0.712,
+        "limit_m": 2.169,
+        "margin_m": 1.089,
+        "verdict": "PASS"
+       },
+       "suited": {
+        "a_m": 1.189,
+        "b_m": 0.566,
+        "limit_m": 1.465,
+        "margin_m": -0.635,
+        "verdict": "FAIL"
+       }
+      }
+     }
+    ],
+    "time_s": 1030.0
+   }
+  },
+  "B1": {
+   "ring": "B",
+   "sector": 1,
+   "key": "B1",
+   "g": 1.5,
+   "direct": false,
+   "via": "corridor to B2",
+   "corridors": 1,
+   "corridor_m": 53.1,
+   "trunk_beside_climber": {
+    "gap_m": 0.76,
+    "width_at_litter_m": 1.216
+   },
+   "vertical_s": 93.0,
+   "vertical_manual_s": 172.5,
+   "corridor_clear_height_m": 0.9,
+   "door_height_m": 0.75,
+   "platform_to_corridor_floor_m": 0.075,
+   "turns": [
+    {
+     "name": "hatch sill into the run",
+     "deviation_deg": 34.5,
+     "compound": false,
+     "carriers": {
+      "rigid": {
+       "verdict": "PASS",
+       "margin_m": 0.03
+      },
+      "flexed": {
+       "verdict": "PASS",
+       "margin_m": 0.03
+      },
+      "suited": {
+       "verdict": "FAIL",
+       "margin_m": -0.15
+      }
+     }
+    },
+    {
+     "name": "run into the steep leg",
+     "deviation_deg": 52.1,
+     "compound": false,
+     "carriers": {
+      "rigid": {
+       "a_m": 1.252,
+       "b_m": 1.252,
+       "limit_m": 4.559,
+       "margin_m": 2.459,
+       "verdict": "PASS"
+      },
+      "flexed": {
+       "a_m": 1.252,
+       "b_m": 1.252,
+       "limit_m": 4.559,
+       "margin_m": 3.479,
+       "verdict": "PASS"
+      },
+      "suited": {
+       "a_m": 1.189,
+       "b_m": 1.189,
+       "limit_m": 3.573,
+       "margin_m": 1.473,
+       "verdict": "PASS"
+      }
+     }
+    },
+    {
+     "name": "steep leg into the ramp leg",
+     "deviation_deg": 44.9,
+     "compound": false,
+     "carriers": {
+      "rigid": {
+       "a_m": 1.252,
+       "b_m": 1.252,
+       "limit_m": 5.21,
+       "margin_m": 3.11,
+       "verdict": "PASS"
+      },
+      "flexed": {
+       "a_m": 1.252,
+       "b_m": 1.252,
+       "limit_m": 5.21,
+       "margin_m": 4.13,
+       "verdict": "PASS"
+      },
+      "suited": {
+       "a_m": 1.189,
+       "b_m": 1.189,
+       "limit_m": 4.052,
+       "margin_m": 1.952,
+       "verdict": "PASS"
+      }
+     }
+    },
+    {
+     "name": "ramp leg into the collar",
+     "deviation_deg": 45.0,
+     "compound": false,
+     "carriers": {
+      "rigid": {
+       "a_m": 1.252,
+       "b_m": 1.252,
+       "limit_m": 5.194,
+       "margin_m": 3.094,
+       "verdict": "PASS"
+      },
+      "flexed": {
+       "a_m": 1.252,
+       "b_m": 1.252,
+       "limit_m": 5.194,
+       "margin_m": 4.114,
+       "verdict": "PASS"
+      },
+      "suited": {
+       "a_m": 1.189,
+       "b_m": 1.189,
+       "limit_m": 4.04,
+       "margin_m": 1.94,
+       "verdict": "PASS"
+      }
+     }
+    },
+    {
+     "name": "run to the ramp leg (one bend over the 1.84 m steep leg)",
+     "deviation_deg": 45.0,
+     "compound": false,
+     "carriers": {
+      "rigid": {
+       "a_m": 1.252,
+       "b_m": 1.252,
+       "limit_m": 5.194,
+       "margin_m": 3.094,
+       "verdict": "PASS"
+      },
+      "flexed": {
+       "a_m": 1.252,
+       "b_m": 1.252,
+       "limit_m": 5.194,
+       "margin_m": 4.114,
+       "verdict": "PASS"
+      },
+      "suited": {
+       "a_m": 1.189,
+       "b_m": 1.189,
+       "limit_m": 4.04,
+       "margin_m": 1.94,
+       "verdict": "PASS"
+      }
+     }
+    },
+    {
+     "name": "steep leg to the collar (one bend over the 1.87 m ramp leg)",
+     "deviation_deg": 52.1,
+     "compound": false,
+     "carriers": {
+      "rigid": {
+       "a_m": 1.252,
+       "b_m": 1.252,
+       "limit_m": 4.559,
+       "margin_m": 2.459,
+       "verdict": "PASS"
+      },
+      "flexed": {
+       "a_m": 1.252,
+       "b_m": 1.252,
+       "limit_m": 4.559,
+       "margin_m": 3.479,
+       "verdict": "PASS"
+      },
+      "suited": {
+       "a_m": 1.189,
+       "b_m": 1.189,
+       "limit_m": 3.573,
+       "margin_m": 1.473,
+       "verdict": "PASS"
+      }
+     }
+    },
+    {
+     "name": "collar, drum and spine port into the trunk (radial to axial)",
+     "deviation_deg": 90.0,
+     "compound": false,
+     "carriers": {
+      "rigid": {
+       "a_m": 0.712,
+       "b_m": 1.252,
+       "limit_m": 2.169,
+       "margin_m": 0.069,
+       "verdict": "PASS"
+      },
+      "flexed": {
+       "a_m": 0.712,
+       "b_m": 1.252,
+       "limit_m": 2.169,
+       "margin_m": 1.089,
+       "verdict": "PASS"
+      },
+      "suited": {
+       "a_m": 0.566,
+       "b_m": 1.189,
+       "limit_m": 1.465,
+       "margin_m": -0.635,
+       "verdict": "FAIL"
+      }
+     }
+    },
+    {
+     "name": "trunk into the refuge port (axial to radial)",
+     "deviation_deg": 90.0,
+     "compound": false,
+     "carriers": {
+      "rigid": {
+       "a_m": 1.252,
+       "b_m": 0.712,
+       "limit_m": 2.169,
+       "margin_m": 0.069,
+       "verdict": "PASS"
+      },
+      "flexed": {
+       "a_m": 1.252,
+       "b_m": 0.712,
+       "limit_m": 2.169,
+       "margin_m": 1.089,
+       "verdict": "PASS"
+      },
+      "suited": {
+       "a_m": 1.189,
+       "b_m": 0.566,
+       "limit_m": 1.465,
+       "margin_m": -0.635,
+       "verdict": "FAIL"
+      }
+     }
+    }
+   ],
+   "moves": [
+    {
+     "name": "couch to the floor strip, sideways",
+     "mode": "slide",
+     "g": 1.5,
+     "force_n": 0.0,
+     "by_hand": true,
+     "kit_haulers": 0,
+     "kit_ok": true,
+     "capstan_ok": true,
+     "method": "hand",
+     "time_s": 3.2,
+     "manual_rescuers": 0,
+     "time_manual_s": 3.2,
+     "anchor_rating_n": null
+    },
+    {
+     "name": "onto the stowed couches and lockers",
+     "mode": "lift",
+     "g": 1.5,
+     "force_n": 1676.9,
+     "by_hand": false,
+     "kit_haulers": 2,
+     "kit_ok": false,
+     "capstan_ok": true,
+     "method": "capstan",
+     "time_s": 92.8,
+     "manual_rescuers": 3,
+     "time_manual_s": 96.9,
+     "anchor_rating_n": 6708.0
+    },
+    {
+     "name": "across the platform and through the side door",
+     "mode": "drag",
+     "g": 1.5,
+     "force_n": 419.2,
+     "by_hand": false,
+     "kit_haulers": 1,
+     "kit_ok": true,
+     "capstan_ok": true,
+     "method": "capstan",
+     "time_s": 105.0,
+     "manual_rescuers": 1,
+     "time_manual_s": 127.5,
+     "anchor_rating_n": 1677.0
+    },
+    {
+     "name": "along corridor 1 and its node door",
+     "mode": "drag",
+     "g": 1.5,
+     "force_n": 419.2,
+     "by_hand": false,
+     "kit_haulers": 1,
+     "kit_ok": true,
+     "capstan_ok": true,
+     "method": "capstan",
+     "time_s": 445.5,
+     "manual_rescuers": 1,
+     "time_manual_s": 1323.8,
+     "anchor_rating_n": 1677.0
+    },
+    {
+     "name": "through the next side door and across its platform",
+     "mode": "drag",
+     "g": 1.5,
+     "force_n": 419.2,
+     "by_hand": false,
+     "kit_haulers": 1,
+     "kit_ok": true,
+     "capstan_ok": true,
+     "method": "capstan",
+     "time_s": 105.0,
+     "manual_rescuers": 1,
+     "time_manual_s": 127.5,
+     "anchor_rating_n": 1677.0
+    },
+    {
+     "name": "head first over the hatch sill",
+     "mode": "incline",
+     "g": 1.5,
+     "force_n": 1295.3,
+     "by_hand": false,
+     "kit_haulers": 2,
+     "kit_ok": false,
+     "capstan_ok": true,
+     "method": "capstan",
+     "time_s": 95.5,
+     "manual_rescuers": 3,
+     "time_manual_s": 103.7,
+     "anchor_rating_n": 5181.0
+    },
+    {
+     "name": "along the run",
+     "mode": "drag",
+     "g": 1.5,
+     "force_n": 419.2,
+     "by_hand": false,
+     "kit_haulers": 1,
+     "kit_ok": true,
+     "capstan_ok": true,
+     "method": "capstan",
+     "time_s": 187.5,
+     "manual_rescuers": 1,
+     "time_manual_s": 483.8,
+     "anchor_rating_n": 1677.0
+    },
+    {
+     "name": "along the steep leg",
+     "mode": "drag",
+     "g": 1.5,
+     "force_n": 419.2,
+     "by_hand": false,
+     "kit_haulers": 1,
+     "kit_ok": true,
+     "capstan_ok": true,
+     "method": "capstan",
+     "time_s": 99.2,
+     "manual_rescuers": 1,
+     "time_manual_s": 113.0,
+     "anchor_rating_n": 1677.0
+    },
+    {
+     "name": "along the ramp leg",
+     "mode": "drag",
+     "g": 1.5,
+     "force_n": 419.2,
+     "by_hand": false,
+     "kit_haulers": 1,
+     "kit_ok": true,
+     "capstan_ok": true,
+     "method": "capstan",
+     "time_s": 99.3,
+     "manual_rescuers": 1,
+     "time_manual_s": 113.3,
+     "anchor_rating_n": 1677.0
+    },
+    {
+     "name": "along the collar",
+     "mode": "drag",
+     "g": 1.5,
+     "force_n": 419.2,
+     "by_hand": false,
+     "kit_haulers": 1,
+     "kit_ok": true,
+     "capstan_ok": true,
+     "method": "capstan",
+     "time_s": 94.5,
+     "manual_rescuers": 1,
+     "time_manual_s": 101.2,
+     "anchor_rating_n": 1677.0
+    },
+    {
+     "name": "across the drum and through the spine port",
+     "mode": "drag",
+     "g": 1.5,
+     "force_n": 419.2,
+     "by_hand": false,
+     "kit_haulers": 1,
+     "kit_ok": true,
+     "capstan_ok": true,
+     "method": "capstan",
+     "time_s": 97.2,
+     "manual_rescuers": 1,
+     "time_manual_s": 108.1,
+     "anchor_rating_n": 1677.0
+    },
+    {
+     "name": "up the trunk to the refuge port",
+     "mode": "lift",
+     "g": 1.5,
+     "force_n": 1676.9,
+     "by_hand": false,
+     "kit_haulers": 2,
+     "kit_ok": false,
+     "capstan_ok": true,
+     "method": "capstan",
+     "time_s": 123.0,
+     "manual_rescuers": 3,
+     "time_manual_s": 202.5,
+     "anchor_rating_n": 6708.0
+    },
+    {
+     "name": "into the refuge, onto its floor",
+     "mode": "drag",
+     "g": 1.5,
+     "force_n": 419.2,
+     "by_hand": false,
+     "kit_haulers": 1,
+     "kit_ok": true,
+     "capstan_ok": true,
+     "method": "capstan",
+     "time_s": 95.0,
+     "manual_rescuers": 1,
+     "time_manual_s": 102.5,
+     "anchor_rating_n": 1677.0
+    }
+   ],
+   "verdicts": {
+    "rigid": "PASS",
+    "flexed": "PASS",
+    "suited": "FAIL"
+   },
+   "hoist_m": 6.6,
+   "hoist_s": 123.0,
+   "hoist_manual_s": 202.5,
+   "time_s": 1703.0,
+   "time_manual_s": 3067.0,
+   "all_moves_possible": true,
+   "capstan_needed": true,
+   "manual_rescuers": 3,
+   "max_force_n": 1676.9,
+   "drum_route": {
+    "verdicts": {
+     "rigid": "FAIL",
+     "flexed": "COMPOUND",
+     "suited": "FAIL"
+    },
+    "turns": [
+     {
+      "name": "hatch sill into the run",
+      "deviation_deg": 34.5,
+      "compound": false,
+      "carriers": {
+       "rigid": {
+        "verdict": "PASS",
+        "margin_m": 0.03
+       },
+       "flexed": {
+        "verdict": "PASS",
+        "margin_m": 0.03
+       },
+       "suited": {
+        "verdict": "FAIL",
+        "margin_m": -0.15
+       }
+      }
+     },
+     {
+      "name": "run into the steep leg",
+      "deviation_deg": 52.1,
+      "compound": false,
+      "carriers": {
+       "rigid": {
+        "a_m": 1.252,
+        "b_m": 1.252,
+        "limit_m": 4.559,
+        "margin_m": 2.459,
+        "verdict": "PASS"
+       },
+       "flexed": {
+        "a_m": 1.252,
+        "b_m": 1.252,
+        "limit_m": 4.559,
+        "margin_m": 3.479,
+        "verdict": "PASS"
+       },
+       "suited": {
+        "a_m": 1.189,
+        "b_m": 1.189,
+        "limit_m": 3.573,
+        "margin_m": 1.473,
+        "verdict": "PASS"
+       }
+      }
+     },
+     {
+      "name": "steep leg into the ramp leg",
+      "deviation_deg": 44.9,
+      "compound": false,
+      "carriers": {
+       "rigid": {
+        "a_m": 1.252,
+        "b_m": 1.252,
+        "limit_m": 5.21,
+        "margin_m": 3.11,
+        "verdict": "PASS"
+       },
+       "flexed": {
+        "a_m": 1.252,
+        "b_m": 1.252,
+        "limit_m": 5.21,
+        "margin_m": 4.13,
+        "verdict": "PASS"
+       },
+       "suited": {
+        "a_m": 1.189,
+        "b_m": 1.189,
+        "limit_m": 4.052,
+        "margin_m": 1.952,
+        "verdict": "PASS"
+       }
+      }
+     },
+     {
+      "name": "ramp leg into the collar",
+      "deviation_deg": 45.0,
+      "compound": false,
+      "carriers": {
+       "rigid": {
+        "a_m": 1.252,
+        "b_m": 1.252,
+        "limit_m": 5.194,
+        "margin_m": 3.094,
+        "verdict": "PASS"
+       },
+       "flexed": {
+        "a_m": 1.252,
+        "b_m": 1.252,
+        "limit_m": 5.194,
+        "margin_m": 4.114,
+        "verdict": "PASS"
+       },
+       "suited": {
+        "a_m": 1.189,
+        "b_m": 1.189,
+        "limit_m": 4.04,
+        "margin_m": 1.94,
+        "verdict": "PASS"
+       }
+      }
+     },
+     {
+      "name": "run to the ramp leg (one bend over the 1.84 m steep leg)",
+      "deviation_deg": 45.0,
+      "compound": false,
+      "carriers": {
+       "rigid": {
+        "a_m": 1.252,
+        "b_m": 1.252,
+        "limit_m": 5.194,
+        "margin_m": 3.094,
+        "verdict": "PASS"
+       },
+       "flexed": {
+        "a_m": 1.252,
+        "b_m": 1.252,
+        "limit_m": 5.194,
+        "margin_m": 4.114,
+        "verdict": "PASS"
+       },
+       "suited": {
+        "a_m": 1.189,
+        "b_m": 1.189,
+        "limit_m": 4.04,
+        "margin_m": 1.94,
+        "verdict": "PASS"
+       }
+      }
+     },
+     {
+      "name": "steep leg to the collar (one bend over the 1.87 m ramp leg)",
+      "deviation_deg": 52.1,
+      "compound": false,
+      "carriers": {
+       "rigid": {
+        "a_m": 1.252,
+        "b_m": 1.252,
+        "limit_m": 4.559,
+        "margin_m": 2.459,
+        "verdict": "PASS"
+       },
+       "flexed": {
+        "a_m": 1.252,
+        "b_m": 1.252,
+        "limit_m": 4.559,
+        "margin_m": 3.479,
+        "verdict": "PASS"
+       },
+       "suited": {
+        "a_m": 1.189,
+        "b_m": 1.189,
+        "limit_m": 3.573,
+        "margin_m": 1.473,
+        "verdict": "PASS"
+       }
+      }
+     },
+     {
+      "name": "tube root into the drum annulus (radial to tangential)",
+      "deviation_deg": 90.0,
+      "compound": false,
+      "carriers": {
+       "rigid": {
+        "a_m": 0.712,
+        "b_m": 0.85,
+        "limit_m": 1.645,
+        "margin_m": -0.455,
+        "verdict": "FAIL"
+       },
+       "flexed": {
+        "a_m": 0.712,
+        "b_m": 0.85,
+        "limit_m": 1.645,
+        "margin_m": 0.565,
+        "verdict": "PASS"
+       },
+       "suited": {
+        "a_m": 0.566,
+        "b_m": 0.85,
+        "limit_m": 1.066,
+        "margin_m": -1.034,
+        "verdict": "FAIL"
+       }
+      }
+     },
+     {
+      "name": "annulus through the spine port into the trunk (tangential to axial)",
+      "deviation_deg": 90.0,
+      "compound": true,
+      "carriers": {
+       "rigid": {
+        "a_m": 0.712,
+        "b_m": 1.252,
+        "limit_m": 2.169,
+        "margin_m": 0.069,
+        "verdict": "COMPOUND"
+       },
+       "flexed": {
+        "a_m": 0.712,
+        "b_m": 1.252,
+        "limit_m": 2.169,
+        "margin_m": 1.089,
+        "verdict": "COMPOUND"
+       },
+       "suited": {
+        "a_m": 0.712,
+        "b_m": 1.189,
+        "limit_m": 1.735,
+        "margin_m": -0.365,
+        "verdict": "FAIL"
+       }
+      }
+     },
+     {
+      "name": "trunk into the refuge port (axial to radial)",
+      "deviation_deg": 90.0,
+      "compound": false,
+      "carriers": {
+       "rigid": {
+        "a_m": 1.252,
+        "b_m": 0.712,
+        "limit_m": 2.169,
+        "margin_m": 0.069,
+        "verdict": "PASS"
+       },
+       "flexed": {
+        "a_m": 1.252,
+        "b_m": 0.712,
+        "limit_m": 2.169,
+        "margin_m": 1.089,
+        "verdict": "PASS"
+       },
+       "suited": {
+        "a_m": 1.189,
+        "b_m": 0.566,
+        "limit_m": 1.465,
+        "margin_m": -0.635,
+        "verdict": "FAIL"
+       }
+      }
+     }
+    ],
+    "time_s": 995.0
+   }
+  },
+  "B2": {
+   "ring": "B",
+   "sector": 2,
+   "key": "B2",
+   "g": 1.5,
+   "direct": true,
+   "turns": [
+    {
+     "name": "hatch sill into the run",
+     "deviation_deg": 34.5,
+     "compound": false,
+     "carriers": {
+      "rigid": {
+       "verdict": "PASS",
+       "margin_m": 0.03
+      },
+      "flexed": {
+       "verdict": "PASS",
+       "margin_m": 0.03
+      },
+      "suited": {
+       "verdict": "FAIL",
+       "margin_m": -0.15
+      }
+     }
+    },
+    {
+     "name": "run into the steep leg",
+     "deviation_deg": 52.1,
+     "compound": false,
+     "carriers": {
+      "rigid": {
+       "a_m": 1.252,
+       "b_m": 1.252,
+       "limit_m": 4.559,
+       "margin_m": 2.459,
+       "verdict": "PASS"
+      },
+      "flexed": {
+       "a_m": 1.252,
+       "b_m": 1.252,
+       "limit_m": 4.559,
+       "margin_m": 3.479,
+       "verdict": "PASS"
+      },
+      "suited": {
+       "a_m": 1.189,
+       "b_m": 1.189,
+       "limit_m": 3.573,
+       "margin_m": 1.473,
+       "verdict": "PASS"
+      }
+     }
+    },
+    {
+     "name": "steep leg into the ramp leg",
+     "deviation_deg": 44.9,
+     "compound": false,
+     "carriers": {
+      "rigid": {
+       "a_m": 1.252,
+       "b_m": 1.252,
+       "limit_m": 5.21,
+       "margin_m": 3.11,
+       "verdict": "PASS"
+      },
+      "flexed": {
+       "a_m": 1.252,
+       "b_m": 1.252,
+       "limit_m": 5.21,
+       "margin_m": 4.13,
+       "verdict": "PASS"
+      },
+      "suited": {
+       "a_m": 1.189,
+       "b_m": 1.189,
+       "limit_m": 4.052,
+       "margin_m": 1.952,
+       "verdict": "PASS"
+      }
+     }
+    },
+    {
+     "name": "ramp leg into the collar",
+     "deviation_deg": 45.0,
+     "compound": false,
+     "carriers": {
+      "rigid": {
+       "a_m": 1.252,
+       "b_m": 1.252,
+       "limit_m": 5.194,
+       "margin_m": 3.094,
+       "verdict": "PASS"
+      },
+      "flexed": {
+       "a_m": 1.252,
+       "b_m": 1.252,
+       "limit_m": 5.194,
+       "margin_m": 4.114,
+       "verdict": "PASS"
+      },
+      "suited": {
+       "a_m": 1.189,
+       "b_m": 1.189,
+       "limit_m": 4.04,
+       "margin_m": 1.94,
+       "verdict": "PASS"
+      }
+     }
+    },
+    {
+     "name": "run to the ramp leg (one bend over the 1.84 m steep leg)",
+     "deviation_deg": 45.0,
+     "compound": false,
+     "carriers": {
+      "rigid": {
+       "a_m": 1.252,
+       "b_m": 1.252,
+       "limit_m": 5.194,
+       "margin_m": 3.094,
+       "verdict": "PASS"
+      },
+      "flexed": {
+       "a_m": 1.252,
+       "b_m": 1.252,
+       "limit_m": 5.194,
+       "margin_m": 4.114,
+       "verdict": "PASS"
+      },
+      "suited": {
+       "a_m": 1.189,
+       "b_m": 1.189,
+       "limit_m": 4.04,
+       "margin_m": 1.94,
+       "verdict": "PASS"
+      }
+     }
+    },
+    {
+     "name": "steep leg to the collar (one bend over the 1.87 m ramp leg)",
+     "deviation_deg": 52.1,
+     "compound": false,
+     "carriers": {
+      "rigid": {
+       "a_m": 1.252,
+       "b_m": 1.252,
+       "limit_m": 4.559,
+       "margin_m": 2.459,
+       "verdict": "PASS"
+      },
+      "flexed": {
+       "a_m": 1.252,
+       "b_m": 1.252,
+       "limit_m": 4.559,
+       "margin_m": 3.479,
+       "verdict": "PASS"
+      },
+      "suited": {
+       "a_m": 1.189,
+       "b_m": 1.189,
+       "limit_m": 3.573,
+       "margin_m": 1.473,
+       "verdict": "PASS"
+      }
+     }
+    },
+    {
+     "name": "collar, drum and spine port into the trunk (radial to axial)",
+     "deviation_deg": 90.0,
+     "compound": false,
+     "carriers": {
+      "rigid": {
+       "a_m": 0.712,
+       "b_m": 1.252,
+       "limit_m": 2.169,
+       "margin_m": 0.069,
+       "verdict": "PASS"
+      },
+      "flexed": {
+       "a_m": 0.712,
+       "b_m": 1.252,
+       "limit_m": 2.169,
+       "margin_m": 1.089,
+       "verdict": "PASS"
+      },
+      "suited": {
+       "a_m": 0.566,
+       "b_m": 1.189,
+       "limit_m": 1.465,
+       "margin_m": -0.635,
+       "verdict": "FAIL"
+      }
+     }
+    },
+    {
+     "name": "trunk into the refuge port (axial to radial)",
+     "deviation_deg": 90.0,
+     "compound": false,
+     "carriers": {
+      "rigid": {
+       "a_m": 1.252,
+       "b_m": 0.712,
+       "limit_m": 2.169,
+       "margin_m": 0.069,
+       "verdict": "PASS"
+      },
+      "flexed": {
+       "a_m": 1.252,
+       "b_m": 0.712,
+       "limit_m": 2.169,
+       "margin_m": 1.089,
+       "verdict": "PASS"
+      },
+      "suited": {
+       "a_m": 1.189,
+       "b_m": 0.566,
+       "limit_m": 1.465,
+       "margin_m": -0.635,
+       "verdict": "FAIL"
+      }
+     }
+    }
+   ],
+   "moves": [
+    {
+     "name": "couch to the floor strip, sideways",
+     "mode": "slide",
+     "g": 1.5,
+     "force_n": 0.0,
+     "by_hand": true,
+     "kit_haulers": 0,
+     "kit_ok": true,
+     "capstan_ok": true,
+     "method": "hand",
+     "time_s": 3.2,
+     "manual_rescuers": 0,
+     "time_manual_s": 3.2,
+     "anchor_rating_n": null
+    },
+    {
+     "name": "onto the stowed hatch-side couch",
+     "mode": "lift",
+     "g": 1.5,
+     "force_n": 1676.9,
+     "by_hand": false,
+     "kit_haulers": 2,
+     "kit_ok": false,
+     "capstan_ok": true,
+     "method": "capstan",
+     "time_s": 92.8,
+     "manual_rescuers": 3,
+     "time_manual_s": 96.9,
+     "anchor_rating_n": 6708.0
+    },
+    {
+     "name": "head first over the hatch sill",
+     "mode": "incline",
+     "g": 1.5,
+     "force_n": 1295.3,
+     "by_hand": false,
+     "kit_haulers": 2,
+     "kit_ok": false,
+     "capstan_ok": true,
+     "method": "capstan",
+     "time_s": 95.5,
+     "manual_rescuers": 3,
+     "time_manual_s": 103.7,
+     "anchor_rating_n": 5181.0
+    },
+    {
+     "name": "along the run",
+     "mode": "drag",
+     "g": 1.5,
+     "force_n": 419.2,
+     "by_hand": false,
+     "kit_haulers": 1,
+     "kit_ok": true,
+     "capstan_ok": true,
+     "method": "capstan",
+     "time_s": 187.5,
+     "manual_rescuers": 1,
+     "time_manual_s": 483.8,
+     "anchor_rating_n": 1677.0
+    },
+    {
+     "name": "along the steep leg",
+     "mode": "drag",
+     "g": 1.5,
+     "force_n": 419.2,
+     "by_hand": false,
+     "kit_haulers": 1,
+     "kit_ok": true,
+     "capstan_ok": true,
+     "method": "capstan",
+     "time_s": 99.2,
+     "manual_rescuers": 1,
+     "time_manual_s": 113.0,
+     "anchor_rating_n": 1677.0
+    },
+    {
+     "name": "along the ramp leg",
+     "mode": "drag",
+     "g": 1.5,
+     "force_n": 419.2,
+     "by_hand": false,
+     "kit_haulers": 1,
+     "kit_ok": true,
+     "capstan_ok": true,
+     "method": "capstan",
+     "time_s": 99.3,
+     "manual_rescuers": 1,
+     "time_manual_s": 113.3,
+     "anchor_rating_n": 1677.0
+    },
+    {
+     "name": "along the collar",
+     "mode": "drag",
+     "g": 1.5,
+     "force_n": 419.2,
+     "by_hand": false,
+     "kit_haulers": 1,
+     "kit_ok": true,
+     "capstan_ok": true,
+     "method": "capstan",
+     "time_s": 94.5,
+     "manual_rescuers": 1,
+     "time_manual_s": 101.2,
+     "anchor_rating_n": 1677.0
+    },
+    {
+     "name": "across the drum and through the spine port",
+     "mode": "drag",
+     "g": 1.5,
+     "force_n": 419.2,
+     "by_hand": false,
+     "kit_haulers": 1,
+     "kit_ok": true,
+     "capstan_ok": true,
+     "method": "capstan",
+     "time_s": 97.2,
+     "manual_rescuers": 1,
+     "time_manual_s": 108.1,
+     "anchor_rating_n": 1677.0
+    },
+    {
+     "name": "up the trunk to the refuge port",
+     "mode": "lift",
+     "g": 1.5,
+     "force_n": 1676.9,
+     "by_hand": false,
+     "kit_haulers": 2,
+     "kit_ok": false,
+     "capstan_ok": true,
+     "method": "capstan",
+     "time_s": 123.0,
+     "manual_rescuers": 3,
+     "time_manual_s": 202.5,
+     "anchor_rating_n": 6708.0
+    },
+    {
+     "name": "into the refuge, onto its floor",
+     "mode": "drag",
+     "g": 1.5,
+     "force_n": 419.2,
+     "by_hand": false,
+     "kit_haulers": 1,
+     "kit_ok": true,
+     "capstan_ok": true,
+     "method": "capstan",
+     "time_s": 95.0,
+     "manual_rescuers": 1,
+     "time_manual_s": 102.5,
+     "anchor_rating_n": 1677.0
+    }
+   ],
+   "verdicts": {
+    "rigid": "PASS",
+    "flexed": "PASS",
+    "suited": "FAIL"
+   },
+   "trunk_beside_climber": {
+    "gap_m": 0.76,
+    "width_at_litter_m": 1.216
+   },
+   "vertical_s": 93.0,
+   "vertical_manual_s": 172.5,
+   "hoist_m": 6.6,
+   "hoist_s": 123.0,
+   "hoist_manual_s": 202.5,
+   "time_s": 987.0,
+   "time_manual_s": 1428.0,
+   "all_moves_possible": true,
+   "capstan_needed": true,
+   "manual_rescuers": 3,
+   "max_force_n": 1676.9
+  },
+  "B3": {
+   "ring": "B",
+   "sector": 3,
+   "key": "B3",
+   "g": 1.5,
+   "direct": false,
+   "via": "corridor to B2",
+   "corridors": 1,
+   "corridor_m": 53.1,
+   "trunk_beside_climber": {
+    "gap_m": 0.76,
+    "width_at_litter_m": 1.216
+   },
+   "vertical_s": 93.0,
+   "vertical_manual_s": 172.5,
+   "corridor_clear_height_m": 0.9,
+   "door_height_m": 0.75,
+   "platform_to_corridor_floor_m": 0.075,
+   "turns": [
+    {
+     "name": "hatch sill into the run",
+     "deviation_deg": 34.5,
+     "compound": false,
+     "carriers": {
+      "rigid": {
+       "verdict": "PASS",
+       "margin_m": 0.03
+      },
+      "flexed": {
+       "verdict": "PASS",
+       "margin_m": 0.03
+      },
+      "suited": {
+       "verdict": "FAIL",
+       "margin_m": -0.15
+      }
+     }
+    },
+    {
+     "name": "run into the steep leg",
+     "deviation_deg": 52.1,
+     "compound": false,
+     "carriers": {
+      "rigid": {
+       "a_m": 1.252,
+       "b_m": 1.252,
+       "limit_m": 4.559,
+       "margin_m": 2.459,
+       "verdict": "PASS"
+      },
+      "flexed": {
+       "a_m": 1.252,
+       "b_m": 1.252,
+       "limit_m": 4.559,
+       "margin_m": 3.479,
+       "verdict": "PASS"
+      },
+      "suited": {
+       "a_m": 1.189,
+       "b_m": 1.189,
+       "limit_m": 3.573,
+       "margin_m": 1.473,
+       "verdict": "PASS"
+      }
+     }
+    },
+    {
+     "name": "steep leg into the ramp leg",
+     "deviation_deg": 44.9,
+     "compound": false,
+     "carriers": {
+      "rigid": {
+       "a_m": 1.252,
+       "b_m": 1.252,
+       "limit_m": 5.21,
+       "margin_m": 3.11,
+       "verdict": "PASS"
+      },
+      "flexed": {
+       "a_m": 1.252,
+       "b_m": 1.252,
+       "limit_m": 5.21,
+       "margin_m": 4.13,
+       "verdict": "PASS"
+      },
+      "suited": {
+       "a_m": 1.189,
+       "b_m": 1.189,
+       "limit_m": 4.052,
+       "margin_m": 1.952,
+       "verdict": "PASS"
+      }
+     }
+    },
+    {
+     "name": "ramp leg into the collar",
+     "deviation_deg": 45.0,
+     "compound": false,
+     "carriers": {
+      "rigid": {
+       "a_m": 1.252,
+       "b_m": 1.252,
+       "limit_m": 5.194,
+       "margin_m": 3.094,
+       "verdict": "PASS"
+      },
+      "flexed": {
+       "a_m": 1.252,
+       "b_m": 1.252,
+       "limit_m": 5.194,
+       "margin_m": 4.114,
+       "verdict": "PASS"
+      },
+      "suited": {
+       "a_m": 1.189,
+       "b_m": 1.189,
+       "limit_m": 4.04,
+       "margin_m": 1.94,
+       "verdict": "PASS"
+      }
+     }
+    },
+    {
+     "name": "run to the ramp leg (one bend over the 1.84 m steep leg)",
+     "deviation_deg": 45.0,
+     "compound": false,
+     "carriers": {
+      "rigid": {
+       "a_m": 1.252,
+       "b_m": 1.252,
+       "limit_m": 5.194,
+       "margin_m": 3.094,
+       "verdict": "PASS"
+      },
+      "flexed": {
+       "a_m": 1.252,
+       "b_m": 1.252,
+       "limit_m": 5.194,
+       "margin_m": 4.114,
+       "verdict": "PASS"
+      },
+      "suited": {
+       "a_m": 1.189,
+       "b_m": 1.189,
+       "limit_m": 4.04,
+       "margin_m": 1.94,
+       "verdict": "PASS"
+      }
+     }
+    },
+    {
+     "name": "steep leg to the collar (one bend over the 1.87 m ramp leg)",
+     "deviation_deg": 52.1,
+     "compound": false,
+     "carriers": {
+      "rigid": {
+       "a_m": 1.252,
+       "b_m": 1.252,
+       "limit_m": 4.559,
+       "margin_m": 2.459,
+       "verdict": "PASS"
+      },
+      "flexed": {
+       "a_m": 1.252,
+       "b_m": 1.252,
+       "limit_m": 4.559,
+       "margin_m": 3.479,
+       "verdict": "PASS"
+      },
+      "suited": {
+       "a_m": 1.189,
+       "b_m": 1.189,
+       "limit_m": 3.573,
+       "margin_m": 1.473,
+       "verdict": "PASS"
+      }
+     }
+    },
+    {
+     "name": "collar, drum and spine port into the trunk (radial to axial)",
+     "deviation_deg": 90.0,
+     "compound": false,
+     "carriers": {
+      "rigid": {
+       "a_m": 0.712,
+       "b_m": 1.252,
+       "limit_m": 2.169,
+       "margin_m": 0.069,
+       "verdict": "PASS"
+      },
+      "flexed": {
+       "a_m": 0.712,
+       "b_m": 1.252,
+       "limit_m": 2.169,
+       "margin_m": 1.089,
+       "verdict": "PASS"
+      },
+      "suited": {
+       "a_m": 0.566,
+       "b_m": 1.189,
+       "limit_m": 1.465,
+       "margin_m": -0.635,
+       "verdict": "FAIL"
+      }
+     }
+    },
+    {
+     "name": "trunk into the refuge port (axial to radial)",
+     "deviation_deg": 90.0,
+     "compound": false,
+     "carriers": {
+      "rigid": {
+       "a_m": 1.252,
+       "b_m": 0.712,
+       "limit_m": 2.169,
+       "margin_m": 0.069,
+       "verdict": "PASS"
+      },
+      "flexed": {
+       "a_m": 1.252,
+       "b_m": 0.712,
+       "limit_m": 2.169,
+       "margin_m": 1.089,
+       "verdict": "PASS"
+      },
+      "suited": {
+       "a_m": 1.189,
+       "b_m": 0.566,
+       "limit_m": 1.465,
+       "margin_m": -0.635,
+       "verdict": "FAIL"
+      }
+     }
+    }
+   ],
+   "moves": [
+    {
+     "name": "couch to the floor strip, sideways",
+     "mode": "slide",
+     "g": 1.5,
+     "force_n": 0.0,
+     "by_hand": true,
+     "kit_haulers": 0,
+     "kit_ok": true,
+     "capstan_ok": true,
+     "method": "hand",
+     "time_s": 3.2,
+     "manual_rescuers": 0,
+     "time_manual_s": 3.2,
+     "anchor_rating_n": null
+    },
+    {
+     "name": "onto the stowed couches and lockers",
+     "mode": "lift",
+     "g": 1.5,
+     "force_n": 1676.9,
+     "by_hand": false,
+     "kit_haulers": 2,
+     "kit_ok": false,
+     "capstan_ok": true,
+     "method": "capstan",
+     "time_s": 92.8,
+     "manual_rescuers": 3,
+     "time_manual_s": 96.9,
+     "anchor_rating_n": 6708.0
+    },
+    {
+     "name": "across the platform and through the side door",
+     "mode": "drag",
+     "g": 1.5,
+     "force_n": 419.2,
+     "by_hand": false,
+     "kit_haulers": 1,
+     "kit_ok": true,
+     "capstan_ok": true,
+     "method": "capstan",
+     "time_s": 105.0,
+     "manual_rescuers": 1,
+     "time_manual_s": 127.5,
+     "anchor_rating_n": 1677.0
+    },
+    {
+     "name": "along corridor 1 and its node door",
+     "mode": "drag",
+     "g": 1.5,
+     "force_n": 419.2,
+     "by_hand": false,
+     "kit_haulers": 1,
+     "kit_ok": true,
+     "capstan_ok": true,
+     "method": "capstan",
+     "time_s": 445.5,
+     "manual_rescuers": 1,
+     "time_manual_s": 1323.8,
+     "anchor_rating_n": 1677.0
+    },
+    {
+     "name": "through the next side door and across its platform",
+     "mode": "drag",
+     "g": 1.5,
+     "force_n": 419.2,
+     "by_hand": false,
+     "kit_haulers": 1,
+     "kit_ok": true,
+     "capstan_ok": true,
+     "method": "capstan",
+     "time_s": 105.0,
+     "manual_rescuers": 1,
+     "time_manual_s": 127.5,
+     "anchor_rating_n": 1677.0
+    },
+    {
+     "name": "head first over the hatch sill",
+     "mode": "incline",
+     "g": 1.5,
+     "force_n": 1295.3,
+     "by_hand": false,
+     "kit_haulers": 2,
+     "kit_ok": false,
+     "capstan_ok": true,
+     "method": "capstan",
+     "time_s": 95.5,
+     "manual_rescuers": 3,
+     "time_manual_s": 103.7,
+     "anchor_rating_n": 5181.0
+    },
+    {
+     "name": "along the run",
+     "mode": "drag",
+     "g": 1.5,
+     "force_n": 419.2,
+     "by_hand": false,
+     "kit_haulers": 1,
+     "kit_ok": true,
+     "capstan_ok": true,
+     "method": "capstan",
+     "time_s": 187.5,
+     "manual_rescuers": 1,
+     "time_manual_s": 483.8,
+     "anchor_rating_n": 1677.0
+    },
+    {
+     "name": "along the steep leg",
+     "mode": "drag",
+     "g": 1.5,
+     "force_n": 419.2,
+     "by_hand": false,
+     "kit_haulers": 1,
+     "kit_ok": true,
+     "capstan_ok": true,
+     "method": "capstan",
+     "time_s": 99.2,
+     "manual_rescuers": 1,
+     "time_manual_s": 113.0,
+     "anchor_rating_n": 1677.0
+    },
+    {
+     "name": "along the ramp leg",
+     "mode": "drag",
+     "g": 1.5,
+     "force_n": 419.2,
+     "by_hand": false,
+     "kit_haulers": 1,
+     "kit_ok": true,
+     "capstan_ok": true,
+     "method": "capstan",
+     "time_s": 99.3,
+     "manual_rescuers": 1,
+     "time_manual_s": 113.3,
+     "anchor_rating_n": 1677.0
+    },
+    {
+     "name": "along the collar",
+     "mode": "drag",
+     "g": 1.5,
+     "force_n": 419.2,
+     "by_hand": false,
+     "kit_haulers": 1,
+     "kit_ok": true,
+     "capstan_ok": true,
+     "method": "capstan",
+     "time_s": 94.5,
+     "manual_rescuers": 1,
+     "time_manual_s": 101.2,
+     "anchor_rating_n": 1677.0
+    },
+    {
+     "name": "across the drum and through the spine port",
+     "mode": "drag",
+     "g": 1.5,
+     "force_n": 419.2,
+     "by_hand": false,
+     "kit_haulers": 1,
+     "kit_ok": true,
+     "capstan_ok": true,
+     "method": "capstan",
+     "time_s": 97.2,
+     "manual_rescuers": 1,
+     "time_manual_s": 108.1,
+     "anchor_rating_n": 1677.0
+    },
+    {
+     "name": "up the trunk to the refuge port",
+     "mode": "lift",
+     "g": 1.5,
+     "force_n": 1676.9,
+     "by_hand": false,
+     "kit_haulers": 2,
+     "kit_ok": false,
+     "capstan_ok": true,
+     "method": "capstan",
+     "time_s": 123.0,
+     "manual_rescuers": 3,
+     "time_manual_s": 202.5,
+     "anchor_rating_n": 6708.0
+    },
+    {
+     "name": "into the refuge, onto its floor",
+     "mode": "drag",
+     "g": 1.5,
+     "force_n": 419.2,
+     "by_hand": false,
+     "kit_haulers": 1,
+     "kit_ok": true,
+     "capstan_ok": true,
+     "method": "capstan",
+     "time_s": 95.0,
+     "manual_rescuers": 1,
+     "time_manual_s": 102.5,
+     "anchor_rating_n": 1677.0
+    }
+   ],
+   "verdicts": {
+    "rigid": "PASS",
+    "flexed": "PASS",
+    "suited": "FAIL"
+   },
+   "hoist_m": 6.6,
+   "hoist_s": 123.0,
+   "hoist_manual_s": 202.5,
+   "time_s": 1703.0,
+   "time_manual_s": 3067.0,
+   "all_moves_possible": true,
+   "capstan_needed": true,
+   "manual_rescuers": 3,
+   "max_force_n": 1676.9,
+   "drum_route": {
+    "verdicts": {
+     "rigid": "FAIL",
+     "flexed": "COMPOUND",
+     "suited": "FAIL"
+    },
+    "turns": [
+     {
+      "name": "hatch sill into the run",
+      "deviation_deg": 34.5,
+      "compound": false,
+      "carriers": {
+       "rigid": {
+        "verdict": "PASS",
+        "margin_m": 0.03
+       },
+       "flexed": {
+        "verdict": "PASS",
+        "margin_m": 0.03
+       },
+       "suited": {
+        "verdict": "FAIL",
+        "margin_m": -0.15
+       }
+      }
+     },
+     {
+      "name": "run into the steep leg",
+      "deviation_deg": 52.1,
+      "compound": false,
+      "carriers": {
+       "rigid": {
+        "a_m": 1.252,
+        "b_m": 1.252,
+        "limit_m": 4.559,
+        "margin_m": 2.459,
+        "verdict": "PASS"
+       },
+       "flexed": {
+        "a_m": 1.252,
+        "b_m": 1.252,
+        "limit_m": 4.559,
+        "margin_m": 3.479,
+        "verdict": "PASS"
+       },
+       "suited": {
+        "a_m": 1.189,
+        "b_m": 1.189,
+        "limit_m": 3.573,
+        "margin_m": 1.473,
+        "verdict": "PASS"
+       }
+      }
+     },
+     {
+      "name": "steep leg into the ramp leg",
+      "deviation_deg": 44.9,
+      "compound": false,
+      "carriers": {
+       "rigid": {
+        "a_m": 1.252,
+        "b_m": 1.252,
+        "limit_m": 5.21,
+        "margin_m": 3.11,
+        "verdict": "PASS"
+       },
+       "flexed": {
+        "a_m": 1.252,
+        "b_m": 1.252,
+        "limit_m": 5.21,
+        "margin_m": 4.13,
+        "verdict": "PASS"
+       },
+       "suited": {
+        "a_m": 1.189,
+        "b_m": 1.189,
+        "limit_m": 4.052,
+        "margin_m": 1.952,
+        "verdict": "PASS"
+       }
+      }
+     },
+     {
+      "name": "ramp leg into the collar",
+      "deviation_deg": 45.0,
+      "compound": false,
+      "carriers": {
+       "rigid": {
+        "a_m": 1.252,
+        "b_m": 1.252,
+        "limit_m": 5.194,
+        "margin_m": 3.094,
+        "verdict": "PASS"
+       },
+       "flexed": {
+        "a_m": 1.252,
+        "b_m": 1.252,
+        "limit_m": 5.194,
+        "margin_m": 4.114,
+        "verdict": "PASS"
+       },
+       "suited": {
+        "a_m": 1.189,
+        "b_m": 1.189,
+        "limit_m": 4.04,
+        "margin_m": 1.94,
+        "verdict": "PASS"
+       }
+      }
+     },
+     {
+      "name": "run to the ramp leg (one bend over the 1.84 m steep leg)",
+      "deviation_deg": 45.0,
+      "compound": false,
+      "carriers": {
+       "rigid": {
+        "a_m": 1.252,
+        "b_m": 1.252,
+        "limit_m": 5.194,
+        "margin_m": 3.094,
+        "verdict": "PASS"
+       },
+       "flexed": {
+        "a_m": 1.252,
+        "b_m": 1.252,
+        "limit_m": 5.194,
+        "margin_m": 4.114,
+        "verdict": "PASS"
+       },
+       "suited": {
+        "a_m": 1.189,
+        "b_m": 1.189,
+        "limit_m": 4.04,
+        "margin_m": 1.94,
+        "verdict": "PASS"
+       }
+      }
+     },
+     {
+      "name": "steep leg to the collar (one bend over the 1.87 m ramp leg)",
+      "deviation_deg": 52.1,
+      "compound": false,
+      "carriers": {
+       "rigid": {
+        "a_m": 1.252,
+        "b_m": 1.252,
+        "limit_m": 4.559,
+        "margin_m": 2.459,
+        "verdict": "PASS"
+       },
+       "flexed": {
+        "a_m": 1.252,
+        "b_m": 1.252,
+        "limit_m": 4.559,
+        "margin_m": 3.479,
+        "verdict": "PASS"
+       },
+       "suited": {
+        "a_m": 1.189,
+        "b_m": 1.189,
+        "limit_m": 3.573,
+        "margin_m": 1.473,
+        "verdict": "PASS"
+       }
+      }
+     },
+     {
+      "name": "tube root into the drum annulus (radial to tangential)",
+      "deviation_deg": 90.0,
+      "compound": false,
+      "carriers": {
+       "rigid": {
+        "a_m": 0.712,
+        "b_m": 0.85,
+        "limit_m": 1.645,
+        "margin_m": -0.455,
+        "verdict": "FAIL"
+       },
+       "flexed": {
+        "a_m": 0.712,
+        "b_m": 0.85,
+        "limit_m": 1.645,
+        "margin_m": 0.565,
+        "verdict": "PASS"
+       },
+       "suited": {
+        "a_m": 0.566,
+        "b_m": 0.85,
+        "limit_m": 1.066,
+        "margin_m": -1.034,
+        "verdict": "FAIL"
+       }
+      }
+     },
+     {
+      "name": "annulus through the spine port into the trunk (tangential to axial)",
+      "deviation_deg": 90.0,
+      "compound": true,
+      "carriers": {
+       "rigid": {
+        "a_m": 0.712,
+        "b_m": 1.252,
+        "limit_m": 2.169,
+        "margin_m": 0.069,
+        "verdict": "COMPOUND"
+       },
+       "flexed": {
+        "a_m": 0.712,
+        "b_m": 1.252,
+        "limit_m": 2.169,
+        "margin_m": 1.089,
+        "verdict": "COMPOUND"
+       },
+       "suited": {
+        "a_m": 0.712,
+        "b_m": 1.189,
+        "limit_m": 1.735,
+        "margin_m": -0.365,
+        "verdict": "FAIL"
+       }
+      }
+     },
+     {
+      "name": "trunk into the refuge port (axial to radial)",
+      "deviation_deg": 90.0,
+      "compound": false,
+      "carriers": {
+       "rigid": {
+        "a_m": 1.252,
+        "b_m": 0.712,
+        "limit_m": 2.169,
+        "margin_m": 0.069,
+        "verdict": "PASS"
+       },
+       "flexed": {
+        "a_m": 1.252,
+        "b_m": 0.712,
+        "limit_m": 2.169,
+        "margin_m": 1.089,
+        "verdict": "PASS"
+       },
+       "suited": {
+        "a_m": 1.189,
+        "b_m": 0.566,
+        "limit_m": 1.465,
+        "margin_m": -0.635,
+        "verdict": "FAIL"
+       }
+      }
+     }
+    ],
+    "time_s": 995.0
+   }
+  }
+ },
+ "hoist_posture": {
+  "A1": {
+   "C1": {
+    "capstan": {
+     "posture": "head down",
+     "limit_s": 120.0,
+     "ok": false
+    },
+    "manual": {
+     "posture": "head down",
+     "limit_s": 120.0,
+     "ok": false
+    },
+    "head_injury": {
+     "posture": "head up",
+     "limit_s": 300.0,
+     "ok": true
+    }
+   },
+   "C2": {
+    "capstan": {
+     "posture": "head down",
+     "limit_s": 300.0,
+     "ok": true
+    },
+    "manual": {
+     "posture": "head down",
+     "limit_s": 300.0,
+     "ok": false
+    },
+    "head_injury": {
+     "posture": "head up",
+     "limit_s": 300.0,
+     "ok": true
+    }
+   },
+   "C3": {
+    "capstan": {
+     "posture": "head down",
+     "limit_s": 600.0,
+     "ok": true
+    },
+    "manual": {
+     "posture": "head down",
+     "limit_s": 600.0,
+     "ok": true
+    },
+    "head_injury": {
+     "posture": "head up",
+     "limit_s": 300.0,
+     "ok": true
+    }
+   },
+   "C4": {
+    "capstan": {
+     "posture": "head down",
+     "limit_s": 1800.0,
+     "ok": true
+    },
+    "manual": {
+     "posture": "head down",
+     "limit_s": 1800.0,
+     "ok": true
+    },
+    "head_injury": {
+     "posture": "head up",
+     "limit_s": 300.0,
+     "ok": true
+    }
+   }
+  },
+  "A2": {
+   "C1": {
+    "capstan": {
+     "posture": "head down",
+     "limit_s": 120.0,
+     "ok": false
+    },
+    "manual": {
+     "posture": "head down",
+     "limit_s": 120.0,
+     "ok": false
+    },
+    "head_injury": {
+     "posture": "head up",
+     "limit_s": 300.0,
+     "ok": true
+    }
+   },
+   "C2": {
+    "capstan": {
+     "posture": "head down",
+     "limit_s": 300.0,
+     "ok": true
+    },
+    "manual": {
+     "posture": "head down",
+     "limit_s": 300.0,
+     "ok": false
+    },
+    "head_injury": {
+     "posture": "head up",
+     "limit_s": 300.0,
+     "ok": true
+    }
+   },
+   "C3": {
+    "capstan": {
+     "posture": "head down",
+     "limit_s": 600.0,
+     "ok": true
+    },
+    "manual": {
+     "posture": "head down",
+     "limit_s": 600.0,
+     "ok": true
+    },
+    "head_injury": {
+     "posture": "head up",
+     "limit_s": 300.0,
+     "ok": true
+    }
+   },
+   "C4": {
+    "capstan": {
+     "posture": "head down",
+     "limit_s": 1800.0,
+     "ok": true
+    },
+    "manual": {
+     "posture": "head down",
+     "limit_s": 1800.0,
+     "ok": true
+    },
+    "head_injury": {
+     "posture": "head up",
+     "limit_s": 300.0,
+     "ok": true
+    }
+   }
+  },
+  "A3": {
+   "C1": {
+    "capstan": {
+     "posture": "head down",
+     "limit_s": 120.0,
+     "ok": false
+    },
+    "manual": {
+     "posture": "head down",
+     "limit_s": 120.0,
+     "ok": false
+    },
+    "head_injury": {
+     "posture": "head up",
+     "limit_s": 300.0,
+     "ok": true
+    }
+   },
+   "C2": {
+    "capstan": {
+     "posture": "head down",
+     "limit_s": 300.0,
+     "ok": true
+    },
+    "manual": {
+     "posture": "head down",
+     "limit_s": 300.0,
+     "ok": false
+    },
+    "head_injury": {
+     "posture": "head up",
+     "limit_s": 300.0,
+     "ok": true
+    }
+   },
+   "C3": {
+    "capstan": {
+     "posture": "head down",
+     "limit_s": 600.0,
+     "ok": true
+    },
+    "manual": {
+     "posture": "head down",
+     "limit_s": 600.0,
+     "ok": true
+    },
+    "head_injury": {
+     "posture": "head up",
+     "limit_s": 300.0,
+     "ok": true
+    }
+   },
+   "C4": {
+    "capstan": {
+     "posture": "head down",
+     "limit_s": 1800.0,
+     "ok": true
+    },
+    "manual": {
+     "posture": "head down",
+     "limit_s": 1800.0,
+     "ok": true
+    },
+    "head_injury": {
+     "posture": "head up",
+     "limit_s": 300.0,
+     "ok": true
+    }
+   }
+  },
+  "B1": {
+   "C1": {
+    "capstan": {
+     "posture": "head down",
+     "limit_s": 120.0,
+     "ok": true
+    },
+    "manual": {
+     "posture": "head down",
+     "limit_s": 120.0,
+     "ok": false
+    },
+    "head_injury": {
+     "posture": "head up",
+     "limit_s": 300.0,
+     "ok": true
+    }
+   },
+   "C2": {
+    "capstan": {
+     "posture": "head down",
+     "limit_s": 300.0,
+     "ok": true
+    },
+    "manual": {
+     "posture": "head down",
+     "limit_s": 300.0,
+     "ok": true
+    },
+    "head_injury": {
+     "posture": "head up",
+     "limit_s": 300.0,
+     "ok": true
+    }
+   },
+   "C3": {
+    "capstan": {
+     "posture": "head down",
+     "limit_s": 600.0,
+     "ok": true
+    },
+    "manual": {
+     "posture": "head down",
+     "limit_s": 600.0,
+     "ok": true
+    },
+    "head_injury": {
+     "posture": "head up",
+     "limit_s": 300.0,
+     "ok": true
+    }
+   },
+   "C4": {
+    "capstan": {
+     "posture": "head down",
+     "limit_s": 1800.0,
+     "ok": true
+    },
+    "manual": {
+     "posture": "head down",
+     "limit_s": 1800.0,
+     "ok": true
+    },
+    "head_injury": {
+     "posture": "head up",
+     "limit_s": 300.0,
+     "ok": true
+    }
+   }
+  },
+  "B2": {
+   "C1": {
+    "capstan": {
+     "posture": "head down",
+     "limit_s": 120.0,
+     "ok": true
+    },
+    "manual": {
+     "posture": "head down",
+     "limit_s": 120.0,
+     "ok": false
+    },
+    "head_injury": {
+     "posture": "head up",
+     "limit_s": 300.0,
+     "ok": true
+    }
+   },
+   "C2": {
+    "capstan": {
+     "posture": "head down",
+     "limit_s": 300.0,
+     "ok": true
+    },
+    "manual": {
+     "posture": "head down",
+     "limit_s": 300.0,
+     "ok": true
+    },
+    "head_injury": {
+     "posture": "head up",
+     "limit_s": 300.0,
+     "ok": true
+    }
+   },
+   "C3": {
+    "capstan": {
+     "posture": "head down",
+     "limit_s": 600.0,
+     "ok": true
+    },
+    "manual": {
+     "posture": "head down",
+     "limit_s": 600.0,
+     "ok": true
+    },
+    "head_injury": {
+     "posture": "head up",
+     "limit_s": 300.0,
+     "ok": true
+    }
+   },
+   "C4": {
+    "capstan": {
+     "posture": "head down",
+     "limit_s": 1800.0,
+     "ok": true
+    },
+    "manual": {
+     "posture": "head down",
+     "limit_s": 1800.0,
+     "ok": true
+    },
+    "head_injury": {
+     "posture": "head up",
+     "limit_s": 300.0,
+     "ok": true
+    }
+   }
+  },
+  "B3": {
+   "C1": {
+    "capstan": {
+     "posture": "head down",
+     "limit_s": 120.0,
+     "ok": true
+    },
+    "manual": {
+     "posture": "head down",
+     "limit_s": 120.0,
+     "ok": false
+    },
+    "head_injury": {
+     "posture": "head up",
+     "limit_s": 300.0,
+     "ok": true
+    }
+   },
+   "C2": {
+    "capstan": {
+     "posture": "head down",
+     "limit_s": 300.0,
+     "ok": true
+    },
+    "manual": {
+     "posture": "head down",
+     "limit_s": 300.0,
+     "ok": true
+    },
+    "head_injury": {
+     "posture": "head up",
+     "limit_s": 300.0,
+     "ok": true
+    }
+   },
+   "C3": {
+    "capstan": {
+     "posture": "head down",
+     "limit_s": 600.0,
+     "ok": true
+    },
+    "manual": {
+     "posture": "head down",
+     "limit_s": 600.0,
+     "ok": true
+    },
+    "head_injury": {
+     "posture": "head up",
+     "limit_s": 300.0,
+     "ok": true
+    }
+   },
+   "C4": {
+    "capstan": {
+     "posture": "head down",
+     "limit_s": 1800.0,
+     "ok": true
+    },
+    "manual": {
+     "posture": "head down",
+     "limit_s": 1800.0,
+     "ok": true
+    },
+    "head_injury": {
+     "posture": "head up",
+     "limit_s": 300.0,
+     "ok": true
+    }
+   }
+  }
+ },
+ "refuge_transfer": [
+  {
+   "ring": "A",
+   "cls": "C1",
+   "slowest_min": 29.0,
+   "vertical_s": 126.0,
+   "posture": "head down",
+   "posture_ok": false,
+   "screen": "FAIL",
+   "owner_row": "15!A221: ring A stays a FAIL comparator for casualty transfer (D02); revisit with this screen is an owner decision",
+   "outcome": "STABILIZE IN PLACE"
+  },
+  {
+   "ring": "A",
+   "cls": "C2",
+   "slowest_min": 29.0,
+   "vertical_s": 126.0,
+   "posture": "head down",
+   "posture_ok": true,
+   "screen": "PASS",
+   "owner_row": "15!A221: ring A stays a FAIL comparator for casualty transfer (D02); revisit with this screen is an owner decision",
+   "outcome": "SCREEN PASS, OWNER ROW OPEN"
+  },
+  {
+   "ring": "A",
+   "cls": "C3",
+   "slowest_min": 29.0,
+   "vertical_s": 126.0,
+   "posture": "head down",
+   "posture_ok": true,
+   "screen": "PASS",
+   "owner_row": "15!A221: ring A stays a FAIL comparator for casualty transfer (D02); revisit with this screen is an owner decision",
+   "outcome": "SCREEN PASS, OWNER ROW OPEN"
+  },
+  {
+   "ring": "A",
+   "cls": "C4",
+   "slowest_min": 29.0,
+   "vertical_s": 126.0,
+   "posture": "head down",
+   "posture_ok": true,
+   "screen": "PASS",
+   "owner_row": "15!A221: ring A stays a FAIL comparator for casualty transfer (D02); revisit with this screen is an owner decision",
+   "outcome": "SCREEN PASS, OWNER ROW OPEN"
+  },
+  {
+   "ring": "B",
+   "cls": "C1",
+   "slowest_min": 28.4,
+   "vertical_s": 93.0,
+   "posture": "head down",
+   "posture_ok": true,
+   "screen": "PASS",
+   "owner_row": null,
+   "outcome": "VERIFIED RESCUE"
+  },
+  {
+   "ring": "B",
+   "cls": "C2",
+   "slowest_min": 28.4,
+   "vertical_s": 93.0,
+   "posture": "head down",
+   "posture_ok": true,
+   "screen": "PASS",
+   "owner_row": null,
+   "outcome": "VERIFIED RESCUE"
+  },
+  {
+   "ring": "B",
+   "cls": "C3",
+   "slowest_min": 28.4,
+   "vertical_s": 93.0,
+   "posture": "head down",
+   "posture_ok": true,
+   "screen": "PASS",
+   "owner_row": null,
+   "outcome": "VERIFIED RESCUE"
+  },
+  {
+   "ring": "B",
+   "cls": "C4",
+   "slowest_min": 28.4,
+   "vertical_s": 93.0,
+   "posture": "head down",
+   "posture_ok": true,
+   "screen": "PASS",
+   "owner_row": null,
+   "outcome": "VERIFIED RESCUE"
+  }
+ ],
+ "medic_times_s": {
+  "partner_s": 43.0,
+  "same_ring_s": 251.0,
+  "other_ring_s": 331.0
+ },
+ "procedure": [
+  {
+   "cls": "C1",
+   "state": "thrust <= 1.5 g, reduction available",
+   "acts": "partner first aid, medic over the Q47 route, casualty restrained in the couch until 0 g",
+   "trigger": "request 0 g as soon as the casualty is packaged",
+   "hold_max_s": 2939.0,
+   "first_aid_s": 43.0,
+   "medic_s": 251.0,
+   "definitive_s": 661.0,
+   "outcome": "VERIFIED RESCUE"
+  },
+  {
+   "cls": "C1",
+   "state": "thrust <= 1.5 g, no reduction",
+   "acts": "partner and medic at the couch; a refuge move only on the thrust litter route",
+   "trigger": "none: hold to the end of the manoeuvre",
+   "hold_max_s": null,
+   "first_aid_s": 43.0,
+   "medic_s": 251.0,
+   "definitive_s": 22200.0,
+   "outcome": "RESIDUAL RISK"
+  },
+  {
+   "cls": "C1",
+   "state": "3 g for up to 60 min, reduction available",
+   "acts": "couch alone (monitoring, bladders, trim, oxygen) until 1.5 g, then partner and medic",
+   "trigger": "request reduction to 1.5 g at once",
+   "hold_max_s": 61.0,
+   "first_aid_s": 104.0,
+   "medic_s": 312.0,
+   "definitive_s": 723.0,
+   "outcome": "STABILIZE IN PLACE"
+  },
+  {
+   "cls": "C1",
+   "state": "6 g for up to 10 min, reduction available",
+   "acts": "couch alone (monitoring, bladders, trim, oxygen) until 1.5 g, then partner and medic",
+   "trigger": "request reduction to 1.5 g at once",
+   "hold_max_s": 61.0,
+   "first_aid_s": 104.0,
+   "medic_s": 312.0,
+   "definitive_s": 723.0,
+   "outcome": "STABILIZE IN PLACE"
+  },
+  {
+   "cls": "C1",
+   "state": "10 g for up to 1 min, reduction available",
+   "acts": "couch alone (monitoring, bladders, trim, oxygen) until 1.5 g, then partner and medic",
+   "trigger": "request reduction to 1.5 g at once",
+   "hold_max_s": 60.0,
+   "first_aid_s": 103.0,
+   "medic_s": 311.0,
+   "definitive_s": 721.0,
+   "outcome": "STABILIZE IN PLACE"
+  },
+  {
+   "cls": "C1",
+   "state": "3 g for up to 60 min, no reduction",
+   "acts": "couch alone until the level ends",
+   "trigger": "none: hold to the end of the level",
+   "hold_max_s": null,
+   "first_aid_s": 3643.0,
+   "medic_s": 3851.0,
+   "definitive_s": 4200.0,
+   "outcome": "RESIDUAL RISK"
+  },
+  {
+   "cls": "C1",
+   "state": "6 g for up to 10 min, no reduction",
+   "acts": "couch alone until the level ends",
+   "trigger": "none: hold to the end of the level",
+   "hold_max_s": null,
+   "first_aid_s": 643.0,
+   "medic_s": 851.0,
+   "definitive_s": 1200.0,
+   "outcome": "RESIDUAL RISK"
+  },
+  {
+   "cls": "C1",
+   "state": "10 g for up to 1 min, no reduction",
+   "acts": "couch alone until the level ends",
+   "trigger": "none: hold to the end of the level",
+   "hold_max_s": null,
+   "first_aid_s": 103.0,
+   "medic_s": 311.0,
+   "definitive_s": 660.0,
+   "outcome": "STABILIZE IN PLACE"
+  },
+  {
+   "cls": "C1",
+   "state": "0 g (drive off, rings locked)",
+   "acts": "stow couches, float the casualty on the D02 corridor route",
+   "trigger": "-",
+   "hold_max_s": null,
+   "first_aid_s": 43.0,
+   "medic_s": 251.0,
+   "definitive_s": 600.0,
+   "outcome": "VERIFIED RESCUE",
+   "note": "treatment couch and imaging after the 30 min spin-up"
+  },
+  {
+   "cls": "C2",
+   "state": "thrust <= 1.5 g, reduction available",
+   "acts": "partner first aid, medic over the Q47 route, casualty restrained in the couch until 0 g",
+   "trigger": "request 0 g as soon as the casualty is packaged",
+   "hold_max_s": 20939.0,
+   "first_aid_s": 43.0,
+   "medic_s": 251.0,
+   "definitive_s": 661.0,
+   "outcome": "VERIFIED RESCUE"
+  },
+  {
+   "cls": "C2",
+   "state": "thrust <= 1.5 g, no reduction",
+   "acts": "partner and medic at the couch; a refuge move only on the thrust litter route",
+   "trigger": "none: hold to the end of the manoeuvre",
+   "hold_max_s": null,
+   "first_aid_s": 43.0,
+   "medic_s": 251.0,
+   "definitive_s": 22200.0,
+   "outcome": "RESIDUAL RISK"
+  },
+  {
+   "cls": "C2",
+   "state": "3 g for up to 60 min, reduction available",
+   "acts": "couch alone (monitoring, bladders, trim, oxygen) until 1.5 g, then partner and medic",
+   "trigger": "request reduction to 1.5 g at once",
+   "hold_max_s": 61.0,
+   "first_aid_s": 104.0,
+   "medic_s": 312.0,
+   "definitive_s": 723.0,
+   "outcome": "VERIFIED RESCUE"
+  },
+  {
+   "cls": "C2",
+   "state": "6 g for up to 10 min, reduction available",
+   "acts": "couch alone (monitoring, bladders, trim, oxygen) until 1.5 g, then partner and medic",
+   "trigger": "request reduction to 1.5 g at once",
+   "hold_max_s": 61.0,
+   "first_aid_s": 104.0,
+   "medic_s": 312.0,
+   "definitive_s": 723.0,
+   "outcome": "VERIFIED RESCUE"
+  },
+  {
+   "cls": "C2",
+   "state": "10 g for up to 1 min, reduction available",
+   "acts": "couch alone (monitoring, bladders, trim, oxygen) until 1.5 g, then partner and medic",
+   "trigger": "request reduction to 1.5 g at once",
+   "hold_max_s": 60.0,
+   "first_aid_s": 103.0,
+   "medic_s": 311.0,
+   "definitive_s": 721.0,
+   "outcome": "VERIFIED RESCUE"
+  },
+  {
+   "cls": "C2",
+   "state": "3 g for up to 60 min, no reduction",
+   "acts": "couch alone until the level ends",
+   "trigger": "none: hold to the end of the level",
+   "hold_max_s": null,
+   "first_aid_s": 3643.0,
+   "medic_s": 3851.0,
+   "definitive_s": 4200.0,
+   "outcome": "RESIDUAL RISK"
+  },
+  {
+   "cls": "C2",
+   "state": "6 g for up to 10 min, no reduction",
+   "acts": "couch alone until the level ends",
+   "trigger": "none: hold to the end of the level",
+   "hold_max_s": null,
+   "first_aid_s": 643.0,
+   "medic_s": 851.0,
+   "definitive_s": 1200.0,
+   "outcome": "VERIFIED RESCUE"
+  },
+  {
+   "cls": "C2",
+   "state": "10 g for up to 1 min, no reduction",
+   "acts": "couch alone until the level ends",
+   "trigger": "none: hold to the end of the level",
+   "hold_max_s": null,
+   "first_aid_s": 103.0,
+   "medic_s": 311.0,
+   "definitive_s": 660.0,
+   "outcome": "VERIFIED RESCUE"
+  },
+  {
+   "cls": "C2",
+   "state": "0 g (drive off, rings locked)",
+   "acts": "stow couches, float the casualty on the D02 corridor route",
+   "trigger": "-",
+   "hold_max_s": null,
+   "first_aid_s": 43.0,
+   "medic_s": 251.0,
+   "definitive_s": 600.0,
+   "outcome": "VERIFIED RESCUE",
+   "note": "treatment couch and imaging after the 30 min spin-up"
+  },
+  {
+   "cls": "C3",
+   "state": "thrust <= 1.5 g, reduction available",
+   "acts": "partner first aid, medic over the Q47 route, casualty restrained in the couch until 0 g",
+   "trigger": "next 0 g window, at the latest 23.8 h after injury",
+   "hold_max_s": 85739.0,
+   "first_aid_s": 43.0,
+   "medic_s": 251.0,
+   "definitive_s": 86400.0,
+   "outcome": "VERIFIED RESCUE"
+  },
+  {
+   "cls": "C3",
+   "state": "thrust <= 1.5 g, no reduction",
+   "acts": "partner and medic at the couch; a refuge move only on the thrust litter route",
+   "trigger": "none: hold to the end of the manoeuvre",
+   "hold_max_s": null,
+   "first_aid_s": 43.0,
+   "medic_s": 251.0,
+   "definitive_s": 22200.0,
+   "outcome": "VERIFIED RESCUE"
+  },
+  {
+   "cls": "C3",
+   "state": "3 g for up to 60 min, reduction available",
+   "acts": "couch alone (monitoring, bladders, trim, oxygen) until 1.5 g, then partner and medic",
+   "trigger": "none: hold to the end of the level",
+   "hold_max_s": null,
+   "first_aid_s": 3643.0,
+   "medic_s": 3851.0,
+   "definitive_s": 4451.0,
+   "outcome": "VERIFIED RESCUE"
+  },
+  {
+   "cls": "C3",
+   "state": "6 g for up to 10 min, reduction available",
+   "acts": "couch alone (monitoring, bladders, trim, oxygen) until 1.5 g, then partner and medic",
+   "trigger": "none: hold to the end of the level",
+   "hold_max_s": null,
+   "first_aid_s": 643.0,
+   "medic_s": 851.0,
+   "definitive_s": 1451.0,
+   "outcome": "VERIFIED RESCUE"
+  },
+  {
+   "cls": "C3",
+   "state": "10 g for up to 1 min, reduction available",
+   "acts": "couch alone (monitoring, bladders, trim, oxygen) until 1.5 g, then partner and medic",
+   "trigger": "none: hold to the end of the level",
+   "hold_max_s": null,
+   "first_aid_s": 103.0,
+   "medic_s": 311.0,
+   "definitive_s": 911.0,
+   "outcome": "VERIFIED RESCUE"
+  },
+  {
+   "cls": "C3",
+   "state": "3 g for up to 60 min, no reduction",
+   "acts": "couch alone until the level ends",
+   "trigger": "none: hold to the end of the level",
+   "hold_max_s": null,
+   "first_aid_s": 3643.0,
+   "medic_s": 3851.0,
+   "definitive_s": 4200.0,
+   "outcome": "VERIFIED RESCUE"
+  },
+  {
+   "cls": "C3",
+   "state": "6 g for up to 10 min, no reduction",
+   "acts": "couch alone until the level ends",
+   "trigger": "none: hold to the end of the level",
+   "hold_max_s": null,
+   "first_aid_s": 643.0,
+   "medic_s": 851.0,
+   "definitive_s": 1200.0,
+   "outcome": "VERIFIED RESCUE"
+  },
+  {
+   "cls": "C3",
+   "state": "10 g for up to 1 min, no reduction",
+   "acts": "couch alone until the level ends",
+   "trigger": "none: hold to the end of the level",
+   "hold_max_s": null,
+   "first_aid_s": 103.0,
+   "medic_s": 311.0,
+   "definitive_s": 660.0,
+   "outcome": "VERIFIED RESCUE"
+  },
+  {
+   "cls": "C3",
+   "state": "0 g (drive off, rings locked)",
+   "acts": "stow couches, float the casualty on the D02 corridor route",
+   "trigger": "-",
+   "hold_max_s": null,
+   "first_aid_s": 43.0,
+   "medic_s": 251.0,
+   "definitive_s": 600.0,
+   "outcome": "VERIFIED RESCUE",
+   "note": "treatment couch and imaging after the 30 min spin-up"
+  },
+  {
+   "cls": "C4",
+   "state": "thrust <= 1.5 g, reduction available",
+   "acts": "partner first aid, medic over the Q47 route, casualty restrained in the couch until 0 g",
+   "trigger": "next 0 g window, at the latest 71.8 h after injury",
+   "hold_max_s": 258539.0,
+   "first_aid_s": 43.0,
+   "medic_s": 251.0,
+   "definitive_s": 259200.0,
+   "outcome": "VERIFIED RESCUE"
+  },
+  {
+   "cls": "C4",
+   "state": "thrust <= 1.5 g, no reduction",
+   "acts": "partner and medic at the couch; a refuge move only on the thrust litter route",
+   "trigger": "none: hold to the end of the manoeuvre",
+   "hold_max_s": null,
+   "first_aid_s": 43.0,
+   "medic_s": 251.0,
+   "definitive_s": 22200.0,
+   "outcome": "VERIFIED RESCUE"
+  },
+  {
+   "cls": "C4",
+   "state": "3 g for up to 60 min, reduction available",
+   "acts": "couch alone (monitoring, bladders, trim, oxygen) until 1.5 g, then partner and medic",
+   "trigger": "none: hold to the end of the level",
+   "hold_max_s": null,
+   "first_aid_s": 3643.0,
+   "medic_s": 3851.0,
+   "definitive_s": 4451.0,
+   "outcome": "VERIFIED RESCUE"
+  },
+  {
+   "cls": "C4",
+   "state": "6 g for up to 10 min, reduction available",
+   "acts": "couch alone (monitoring, bladders, trim, oxygen) until 1.5 g, then partner and medic",
+   "trigger": "none: hold to the end of the level",
+   "hold_max_s": null,
+   "first_aid_s": 643.0,
+   "medic_s": 851.0,
+   "definitive_s": 1451.0,
+   "outcome": "VERIFIED RESCUE"
+  },
+  {
+   "cls": "C4",
+   "state": "10 g for up to 1 min, reduction available",
+   "acts": "couch alone (monitoring, bladders, trim, oxygen) until 1.5 g, then partner and medic",
+   "trigger": "none: hold to the end of the level",
+   "hold_max_s": null,
+   "first_aid_s": 103.0,
+   "medic_s": 311.0,
+   "definitive_s": 911.0,
+   "outcome": "VERIFIED RESCUE"
+  },
+  {
+   "cls": "C4",
+   "state": "3 g for up to 60 min, no reduction",
+   "acts": "couch alone until the level ends",
+   "trigger": "none: hold to the end of the level",
+   "hold_max_s": null,
+   "first_aid_s": 3643.0,
+   "medic_s": 3851.0,
+   "definitive_s": 4200.0,
+   "outcome": "VERIFIED RESCUE"
+  },
+  {
+   "cls": "C4",
+   "state": "6 g for up to 10 min, no reduction",
+   "acts": "couch alone until the level ends",
+   "trigger": "none: hold to the end of the level",
+   "hold_max_s": null,
+   "first_aid_s": 643.0,
+   "medic_s": 851.0,
+   "definitive_s": 1200.0,
+   "outcome": "VERIFIED RESCUE"
+  },
+  {
+   "cls": "C4",
+   "state": "10 g for up to 1 min, no reduction",
+   "acts": "couch alone until the level ends",
+   "trigger": "none: hold to the end of the level",
+   "hold_max_s": null,
+   "first_aid_s": 103.0,
+   "medic_s": 311.0,
+   "definitive_s": 660.0,
+   "outcome": "VERIFIED RESCUE"
+  },
+  {
+   "cls": "C4",
+   "state": "0 g (drive off, rings locked)",
+   "acts": "stow couches, float the casualty on the D02 corridor route",
+   "trigger": "-",
+   "hold_max_s": null,
+   "first_aid_s": 43.0,
+   "medic_s": 251.0,
+   "definitive_s": 600.0,
+   "outcome": "VERIFIED RESCUE",
+   "note": "treatment couch and imaging after the 30 min spin-up"
+  }
+ ],
+ "hygiene": {
+  "HABITATION": {
+   "function": "HABITATION",
+   "block": "Thrust_Hygiene",
+   "seat_height_m": 0.45,
+   "seat_depth_m": 0.4,
+   "legroom_m": 0.4,
+   "seated_headroom_m": 1.85,
+   "step_stile_gap_m": 0.083,
+   "t_band_walk_m": 0.74,
+   "above_spin_headroom": true,
+   "footprint_m": [
+    0.8,
+    0.864
+   ],
+   "burn_days": 7.55,
+   "uses": 18.1,
+   "canisters_needed": 1,
+   "canisters_carried": 2,
+   "urine_l": 24.2,
+   "wipes": 91,
+   "passed": true
+  },
+  "WORK_MEDICAL_OPS": {
+   "function": "WORK_MEDICAL_OPS",
+   "block": "Thrust_Hygiene",
+   "seat_height_m": 0.45,
+   "seat_depth_m": 0.4,
+   "legroom_m": 0.4,
+   "seated_headroom_m": 2.95,
+   "step_stile_gap_m": 0.083,
+   "t_band_walk_m": 0.74,
+   "above_spin_headroom": true,
+   "footprint_m": [
+    0.8,
+    0.864
+   ],
+   "burn_days": 7.55,
+   "uses": 18.1,
+   "canisters_needed": 1,
+   "canisters_carried": 2,
+   "urine_l": 24.2,
+   "wipes": 91,
+   "passed": true
+  },
+  "LIFE_SUPPORT_GARDEN_COMMON": {
+   "function": "LIFE_SUPPORT_GARDEN_COMMON",
+   "block": "Thrust_Hygiene",
+   "seat_height_m": 0.45,
+   "seat_depth_m": 0.4,
+   "legroom_m": 0.4,
+   "seated_headroom_m": 2.95,
+   "step_stile_gap_m": 0.083,
+   "t_band_walk_m": 0.74,
+   "above_spin_headroom": true,
+   "footprint_m": [
+    0.8,
+    0.864
+   ],
+   "burn_days": 7.55,
+   "uses": 18.1,
+   "canisters_needed": 1,
+   "canisters_carried": 2,
+   "urine_l": 24.2,
+   "wipes": 91,
+   "passed": true
+  }
+ },
+ "routine": {
+  "day_h": 24.0,
+  "burn_days": 7.55,
+  "rings_lock_day": 0.5,
+  "longest_in_couch_awake_h": 2.0,
+  "longest_in_couch_asleep_h": 8.0,
+  "stand_breaks_per_watch": 4.0,
+  "off_couch_h_per_day": 8.67,
+  "g_bands": [
+   {
+    "rule": "free movement in the sector and on the Q47 routes; visits between sectors",
+    "from_g": 0.0,
+    "to_g": 0.5,
+    "from_day": 0.0,
+    "to_day": 2.52
+   },
+   {
+    "rule": "between sectors only for duty, meals shared in the sector",
+    "from_g": 0.5,
+    "to_g": 1.0,
+    "from_day": 2.52,
+    "to_day": 5.03
+   },
+   {
+    "rule": "in the sector only; stand breaks and the hygiene station; medic and repair crews on the Q47 routes",
+    "from_g": 1.0,
+    "to_g": 1.25,
+    "from_day": 5.03,
+    "to_day": 6.29
+   },
+   {
+    "rule": "as 1.25 g; natural crew keep to the couch except breaks, hygiene and care (sustained-burn: natural sustainable 1.25 G)",
+    "from_g": 1.25,
+    "to_g": 1.5,
+    "from_day": 6.29,
+    "to_day": 7.55
+   }
+  ],
+  "blocks": [
+   {
+    "block": "sleep",
+    "hours": 8.0,
+    "place": "couch, recline pose, bladders cycling"
+   },
+   {
+    "block": "watch",
+    "hours": 8.0,
+    "place": "couch, burn pose, consoles"
+   },
+   {
+    "block": "maintenance",
+    "hours": 2.0,
+    "place": "floor strip and Q47 routes"
+   },
+   {
+    "block": "meals, hygiene, exercise",
+    "hours": 6.0,
+    "place": "floor strip, thrust hygiene station, couch half reclined"
+   }
+  ],
+  "passed": true
+ },
+ "summary": {
+  "rigid_pass": [
+   "A1",
+   "A2",
+   "A3",
+   "B1",
+   "B2",
+   "B3"
+  ],
+  "rigid_compound": [],
+  "rigid_fail": [],
+  "flexed_pass": [
+   "A1",
+   "A2",
+   "A3",
+   "B1",
+   "B2",
+   "B3"
+  ],
+  "drum_route_rigid": {
+   "A2": "COMPOUND",
+   "A3": "COMPOUND",
+   "B1": "FAIL",
+   "B3": "FAIL"
+  },
+  "time_min": {
+   "A1": 17.0,
+   "A2": 29.0,
+   "A3": 29.0,
+   "B1": 28.4,
+   "B2": 16.4,
+   "B3": 28.4
+  },
+  "time_manual_min": {
+   "A1": 26.8,
+   "A2": 54.1,
+   "A3": 54.1,
+   "B1": 51.1,
+   "B2": 23.8,
+   "B3": 51.1
+  },
+  "manual_rescuers": {
+   "A1": 3,
+   "A2": 3,
+   "A3": 3,
+   "B1": 3,
+   "B2": 3,
+   "B3": 3
+  },
+  "suited_fail": [
+   "A1",
+   "A2",
+   "A3",
+   "B1",
+   "B2",
+   "B3"
+  ],
+  "max_force_n": 1676.9,
+  "outcomes": {
+   "VERIFIED RESCUE": 27,
+   "STABILIZE IN PLACE": 4,
+   "RESIDUAL RISK": 5
+  },
+  "refuge_transfer": {
+   "AC1": "STABILIZE IN PLACE",
+   "AC2": "SCREEN PASS, OWNER ROW OPEN",
+   "AC3": "SCREEN PASS, OWNER ROW OPEN",
+   "AC4": "SCREEN PASS, OWNER ROW OPEN",
+   "BC1": "VERIFIED RESCUE",
+   "BC2": "VERIFIED RESCUE",
+   "BC3": "VERIFIED RESCUE",
+   "BC4": "VERIFIED RESCUE"
+  }
+ }
+}

@@ -901,7 +901,11 @@ def inspect(root=ROOT, output=None, scope=None):
             for b in blocks:
                 o=bpy.data.objects[b['name']];vs=[o.matrix_world@v.co for v in o.data.vertices];want=[list(b['min']),list(b['max'])]
                 if recess and b['name']==recess[0]:want[int(recess[3])][recess[1]]=recess[2]   # 3.2: the open face recessed
-                assert all(abs(min(v[k] for v in vs)-want[0][k])<1e-5 and abs(max(v[k] for v in vs)-want[1][k])<1e-5 for k in range(3)),b['name']
+                if b['zone']=='burn_couch' and 'acceleration_couch' in s:
+                    # FX-C1 (issue #6): the stowed couch lies inside its block (the occupant envelope) without filling it.
+                    assert all(min(v[k] for v in vs)>=want[0][k]-1e-5 and max(v[k] for v in vs)<=want[1][k]+1e-5 for k in range(3)),b['name']
+                else:
+                    assert all(abs(min(v[k] for v in vs)-want[0][k])<1e-5 and abs(max(v[k] for v in vs)-want[1][k])<1e-5 for k in range(3)),b['name']
                 assert o['function']==function,b['name']
             assert (bpy.data.objects['IF_SECTOR_OVERHEAD_HATCH'].matrix_world.translation-Vector(habitat_interior.hatch(s))).length<1e-6
             # HUM-001 zone 5: the overhead panel is open around the hatch frame (the cutter is a 64-gon).

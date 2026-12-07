@@ -5,7 +5,7 @@
 | Status | ACTIVE |
 | Question | What acceleration can a natural human take, for how long, and what do the seven Burnmods have to change for 3 G burns and 10 G emergencies? |
 | Model base | main 11f1e94 |
-| Open owner questions | None blocking (Project FORTRESS mandate 2026-12-02). For information: the proposed crew envelope (3 G sustained, 10 G for up to an hour on couches) and the Burnmod mechanisms are proposals until written to Technology and S&E. |
+| Open owner questions | None blocking (Project FORTRESS mandate 2026-12-02). For information: the author adopted the Burnmod mechanisms (Working) and the crew capability reference (PROVISIONAL, ship envelope unchanged at 1.5 g) on 2026-12-06 (issue #17); written to Technology, S&E, Tale, Wild Zones and Culture on 2026-12-07 (`CANON_WRITEBACK.md` section 4). |
 | Review | the page "Human limits" (`engineering/human-g/`) |
 
 # human-acceleration: notes
@@ -42,8 +42,8 @@ configuration: natural, single Burnmods, partial stacks, the full stack, and a m
 **Fiction Delta.** Canon gives names, order, source Wild Zone and date (Wild Zones `08_BURN_SOURCE_MAP` A5:G12; Culture
 `40_BODY_BIOMOD` row 4; Tale `04_TECH_LINEAGE` row 9, LOCKED: "Crew can exploit strong acceleration without inertia
 disappearing"). Canon gives no mechanism and no number. Decisions made here:
-- One Burnmod per endurance clock, in canon order: Breath, Burn Heart, Vascular Flow, The Web, Bone, Deep Blood (working short
-  name for the Blood / Metabolic Mod), Neural Cradle.
+- One Burnmod per endurance clock, in canon order: Breath, Burn Heart, Vascular Flow, The Web, Bone, Deep Blood (everyday
+  name for the Blood / Metabolic Mod, author decision 2026-12-06), Neural Cradle.
 - The stack has no muscle mod. Standing under load is given to The Web (elastic, tendon-like support), so Bone stays a bone mod.
 - Couplings: Burn Heart without Vascular Flow, Bone without The Web, Breath without Burn Heart and The Web without Bone each load
   another system; every mod raises resting energy use and Deep Blood takes most of it back.
@@ -52,8 +52,9 @@ disappearing"). Canon gives no mechanism and no number. Decisions made here:
 
 **Result (model, not canon).** Natural human: works at 9.6 G for a minute lying down, 4.1 G for an hour, 1.8 G for 7.55 days lying, 1.3 G upright.
 Full stack: 18 G for a minute and 5.1 G for 7.55 days lying; 3 G lived through with up to 16 h a day upright (limit 3.9 G); 10 G
-for about an hour on a couch. The owner's starting targets (3 G for days, 10 G for 60 s) are met with margin; the proposed crew
-envelope for the ship is 3 G sustained and 10 G emergency on couches.
+for about an hour on a couch. The owner's starting targets (3 G for days, 10 G for 60 s) are met with margin. These are crew numbers, not a ship
+envelope: the ship stays at its 1.5 g design envelope, and 10 G for 60 s is a conditional Fortress-F emergency case (author decision
+W2, 2026-12-06; the earlier "3 G sustained, 10 G emergency" ship proposal is withdrawn).
 
 **Unknowns.** The six estimated natural clocks; recovery times; individual variation (the model is one median adult); repeated
 exposure; jerk and vibration; off-axis and rotating loads; children, age, pregnancy; long-term cost of each mod.

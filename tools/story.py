@@ -2635,6 +2635,93 @@ def lab_ship(spec):
             'length_m': spec['ship']['length']['value']}
 
 
+# The Fiji Crown production candidate (FDA Phase VI) lives on its own branch until its release review (issue #21), so its numbers
+# cannot be read from main: they are quoted here with the commit that holds them, and the page labels them CANDIDATE.
+FIJI_CROWN = {'commit': '5ec0568', 'report': 'lab/studies/fiji-drive-architecture/phase6/REPORT_P6.md', 'four_burn_c': 0.0157,
+              'district_t': 1100}
+EMERGENCY_G = 10            # the design case of issue #27: an emergency acceleration, no duration and no sustained capability implied
+
+
+def evidence(cls):
+    """The evidence label of a design-target line: RELEASED (on main, in the deployed ship), CANDIDATE (modelled and reviewable, not
+    released), SIMULATION (a conditional scenario), OPEN (a gap nobody has closed)."""
+    return f'<span class="st st-{cls}">{cls.lower()}</span>'
+
+
+def targets_section(spec, revision):
+    """The two design targets at the top of the Engineering page (issue #27): what physics supports, what the models reach and what the
+    fiction assumes, each line linked to its study. Values come from the parameters and committed study results."""
+    ts = spec['mission']['target_speed']
+    v = ts['value']
+    flight = json.loads((ROOT / 'lab/studies/fortress-flight/results/flight.json').read_text())
+    run = {(r['config'], bool(r['mods']), r['posture'], r['plan']): r for r in flight['runs']}
+    wsi = run[('wsi', False, 'couch', 'emergency')]
+    nat, stack = run[('fortress_f', False, 'couch', 'emergency')], run[('fortress_f', True, 'couch', 'emergency')]
+    sc = flight['scenario']
+    hg = json.loads((ROOT / 'lab/studies/human-acceleration/results/human_g.json').read_text())['headline']
+    reg = {e['id']: e for e in tomllib.loads((ROOT / 'data/technology_register.toml').read_text()).get('technology', [])}
+    rad_gap = re.match(r'[\d,.]+x', reg.get('FT-P3-03', {}).get('limitation', ''))
+    fc = FIJI_CROWN
+    fc_link = f'{REPO}/blob/{fc["commit"]}/{fc["report"]}'
+    reg_link = f'{REPO}/blob/{revision}/data/technology_register.toml'
+    mass = f'{min(nat["propellant_t"], stack["propellant_t"]):.0f}–{max(nat["propellant_t"], stack["propellant_t"]):.0f} t'
+    return f'''<section id="targets" class="targets" aria-labelledby="targets-h">
+  <h2 id="targets-h">Design targets</h2>
+  <p>Wayfarer is shaped by two <strong>design targets for a fictional spacecraft</strong>. They are not demonstrated capabilities. Under each,
+    the <b>Science Baseline</b> says what established physics supports or rules out, <b>model results</b> say what our models reach and where
+    they stop, and the <b>Fiction Delta</b> names the assumptions that let the ship and the experience develop.</p>
+  <div class="targets-grid">
+  <article class="target" id="target-speed">
+    <p class="kicker">Design target · speed</p>
+    <p class="target-v">{v} c</p>
+    <p class="target-s">{v * 100:.2f} % of the speed of light ({v * C / 1e3:,.0f} km/s): the cruise speed of a four-burn full return. {tag(ts["canon_status"])} target in canon.</p>
+    <dl>
+      <dt>Science Baseline</dt>
+      <dd>The rocket equation allows it if the exhaust is fast enough: the four burns total {4 * v:.3f} c of Δv. No drive built today comes
+        close, and the <a href="studies/four-burn-mission/">four-burn study</a> closes the round trip only with a pulsed D-³He drive far below 1 g.</dd>
+      <dt>Model results and limits</dt>
+      <dd>{evidence("RELEASED")} The <a href="studies/wsi-architecture/">released WSI-1.1 ship</a> carries the propellant for {v} c, at the canon
+        drive operating point, which is itself a Fiction Delta.</dd>
+      <dd>{evidence("CANDIDATE")} The <a href="{fc_link}" rel="noopener">Fiji Crown candidate</a> ({fc["district_t"]:,} t drive district, verified on its
+        branch, not released) reaches <strong>{fc["four_burn_c"]} c</strong> on a four-burn full return with the compact ship. That is close to the
+        target, not proof of it; one-way {v} c closes.</dd>
+      <dt>Fiction Delta</dt>
+      <dd>The Fiji/Lattice D-³He drive (FT-00) is a declared advance: <a href="fusion/">where its energy goes</a>.
+        {evidence("OPEN")} {'Its radiation still reaches the machinery at ' + rad_gap.group(0).replace('x', '×') + ' the budget (FT-P3-03).' if rad_gap else 'Its radiation budget is not closed (FT-P3-03).'}
+        <a href="{reg_link}" rel="noopener">Technology register</a>.</dd>
+    </dl>
+  </article>
+  <article class="target" id="target-acceleration">
+    <p class="kicker">Design case · acceleration</p>
+    <p class="target-v">{EMERGENCY_G} g</p>
+    <p class="target-s">A short emergency design case. It does not imply a sustained capability or set a duration. The canon ship envelope stays
+      {spec["mission"]["first_ignition"]["max_accel"]} g.</p>
+    <dl>
+      <dt>Science Baseline</dt>
+      <dd>Lying on a couch, a natural human stays conscious through {EMERGENCY_G} g for a minute but can work only up to
+        {hg["couch:natural"]["op_60s"]:.1f} g. Upright, the blood column rules {EMERGENCY_G} g out. <a href="human-g/">Human limits</a>.</dd>
+      <dt>Model results and limits</dt>
+      <dd>{evidence("OPEN")} The released WSI-1.1 structure holds at most {wsi["peak_g"]:.2f} g.</dd>
+      <dd>{evidence("CANDIDATE")} The <a href="variants/fortress/">Fortress-F braced core</a> (lab variant, not released) is sized to carry
+        a {EMERGENCY_G} g minute in strength. <a href="fortress/">Three ships compared</a>.</dd>
+      <dd>{evidence("SIMULATION")} In the <a href="flight/">High-G flight</a> simulation, a {EMERGENCY_G} g emergency burn
+        ({sc["committed_s"]["emergency"]:.0f} s committed, up to {sc["max_full_s"]["emergency"]:.0f} s by doctrine) takes the Fortress-F core to
+        {nat["peak_structure_use"] * 100:.0f} % of its limit and spends {mass} of reaction mass. Conditional evidence for that configuration,
+        not whole-ship performance or a duration requirement.</dd>
+      <dt>Fiction Delta</dt>
+      <dd>The Burn Stack (seven Burnmods) lets a crew work at {EMERGENCY_G} g: in the simulation the natural pilot {'clears' if nat["clears"] else 'misses'}
+        the hazard and the Burn Stack pilot {'clears' if stack["clears"] else 'misses'} it. A proposal, not canon. <a href="burn/">The Burn</a>.</dd>
+    </dl>
+  </article>
+  </div>
+  <details class="target-key"><summary>What the evidence labels mean</summary>
+    <p>{evidence("RELEASED")} on <code>main</code> and in the deployed ship, through the full build and checks.
+      {evidence("CANDIDATE")} modelled and reviewable, not released; a candidate verified on its branch is still a candidate.
+      {evidence("SIMULATION")} a conditional scenario: it holds for its stated configuration only.
+      {evidence("OPEN")} a gap or failure that nothing closes yet.</p></details>
+</section>'''
+
+
 def main_page(site, spec, entries, dropped, problem, revision, built, play=True, lab2=None, seq=None, vertex=False, ignition=False, dust=False):
     import story_lab
     n = ship_numbers(spec)
@@ -2712,7 +2799,9 @@ def main_page(site, spec, entries, dropped, problem, revision, built, play=True,
     Every number is generated from the repository at commit <code>{revision[:7]}</code>. The pages are read-only for now.</p>
 </header>
 
-<nav class="toc"><a href="#goal">1 Goal</a><a href="#constraints">2 Constraints</a><a href="#ship">3 The ship today</a>
+{targets_section(spec, revision)}
+
+<nav class="toc"><a href="#targets">Design targets</a><a href="#goal">1 Goal</a><a href="#constraints">2 Constraints</a><a href="#ship">3 The ship today</a>
   <a href="#tried">4 What we tried</a><a href="#problems">5 Open problems</a><a href="#follow">6 Follow along</a>
   {'<a href="compare/"><b>Compare in 3D</b></a>' if prob.get("compare") else ''}
   {'<a href="build/"><b>Build sequence</b></a>' if seq else ''}</nav>
@@ -2870,6 +2959,9 @@ def build(root, site, revision=None, built=None, play=True):
             import story_fortress
             if story_fortress.build(out / 'fortress', revision, built, page):
                 pages.append('engineering/fortress/index.html')
+            import story_first_ignition
+            if story_first_ignition.build(out / 'first-ignition', revision, built, page):
+                pages.append('engineering/first-ignition/index.html')
         if data and data.get('contract') == 'WF_SELECTIVE_FUSION' and not fusion:
             fusion = fusion_page(e, data, out / 'fusion', revision, built)
             pages.append('engineering/fusion/index.html')

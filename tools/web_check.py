@@ -1535,11 +1535,27 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                     fx = page.js("(() => { const F = window.__fortress, w = F.set('wsi', 0.5), b = F.set('wsi', 3, true), f = F.set('fortress_f', 10), s = F.set('fortress_s', 3); "
                                  "return {wsi_impossible: !!w.impossible, big_breaks: b.structure > 1, ff10_t_min: f.reaction.t_per_min, ff10_strength: f.structure, "
                                  "fs_heat: s.heat, overflow: document.documentElement.scrollWidth > innerWidth}; })()")
-                    ok = bool(fx) and fx['wsi_impossible'] and fx['big_breaks'] and abs(fx['ff10_t_min'] - 131.13) < 0.5 and fx['ff10_strength'] <= 1.0001 and not fx['overflow']
+                    ok = bool(fx) and fx['wsi_impossible'] and fx['big_breaks'] and abs(fx['ff10_t_min'] - 125.55) < 0.5 and fx['ff10_strength'] <= 1.0001 and not fx['overflow']
                     page.screenshot(out / 'phone_fortress.png')
                     record_check('three ships: the page gives the study answers for each ship, no overflow', ok, **(fx or {}))
                 else:
                     record_check('three ships: the page starts', False)
+            # First Ignition (candidate): the page's plant reproduces lab/studies/first-ignition-d (S2 to 0.016 c, the pair cut on day 4), the failed
+            # shutdown fails, and a crew that diagnoses and pulls both trip lines stops the drive; no overflow on the phone
+            if 'engineering/first-ignition/index.html' in release.get('files', {}):
+                page.send('Page.navigate', {'url': url + 'engineering/first-ignition/'})
+                if page.wait('!!(window.__ignite && window.__ignite.ready)', 120):
+                    ig = page.js("(() => { const I = window.__ignite, S = I.data.study, c4 = I.data.pair_cut.find(r => r.cut_pair_day === 4); "
+                                 "const ex = I.run({exact: true, body: 'stack'}).ended, cut = I.run({exact: true, body: 'stack', force: [[4, 0]]}).ended; "
+                                 "const sh = I.run({body: 'stack', shutdown_day: 0.1, until_day: 0.2}), go = I.run({body: 'natural', shutdown_day: 0.1, trips: [[0.5, 0], [0.7, 1]]}).ended; "
+                                 "return {s2_g0: Math.abs(ex.g_start - S.g[0]) < 0.005, s2_016: Math.abs(ex.days_to_0016c - S.days_to_0016c) < 0.05, "
+                                 "cut4_016: Math.abs(cut.days_to_0016c - c4.days_to_0016c) < 0.05, shutdown_fails: sh.g > 0.6 && !!sh.shutdown, "
+                                 "crew_stops: go.why === 'stopped' && go.can_stop, overflow: document.documentElement.scrollWidth > innerWidth}; })()")
+                    ok = bool(ig) and all(v for k, v in ig.items() if k != 'overflow') and not ig['overflow']
+                    page.screenshot(out / 'phone_first_ignition.png')
+                    record_check('first ignition: the page reproduces the study, the shutdown fails and the trip lines stop the drive, no overflow', ok, **(ig or {}))
+                else:
+                    record_check('first ignition: the page starts', False)
             # Experience · High-G flight: the page's coupled model reproduces the study's scripted runs (lab/studies/fortress-flight), and a
             # visitor flight on the phone ends as the study says: a natural pilot cannot extend the burn at 10 G, the full Burn Stack can
             if 'engineering/flight/index.html' in release.get('files', {}):
