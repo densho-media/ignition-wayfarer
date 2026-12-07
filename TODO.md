@@ -235,16 +235,20 @@ branches are kept. Wayfarer now develops through its individual engineering syst
 ship. There is no further WSI convergence phase. Each item below is a real gap, declared in `data/architecture/deviations.toml` where a
 production check reports it. None is silently accepted, and none changes canon or Drive data without the owner.
 
-- [ ] **Fiji Drive initiative: Distributed Fiji Crown production candidate (FDA Phase VI, owner brief 2026-12-05 15:36Z; branch
-      claude/cloud/fda-production-integration).** Concept D, treatment D2, root R3 are integrated on the branch: four self-contained Fiji
-      engines (`WF_FIJI_ENGINE`, `fiji_crown.py`) linked into `WF_PROPULSION_CLUSTER` with the hub banks, cradles, pickups and the MRU rail
-      extension, the R3 25 m chamfer in the radiator generator, and one mass owner `data/architecture/fiji_crown.json` (lab phase6/fda6.py)
-      with three configurations: ENGINEERING_REFERENCE (Track R, 3,725 t district), FICTIONAL_PRODUCTION (1,100 t, FT-P3-02, selected) and
-      LIGHTWEIGHT_DEVELOPMENT (800 t + MAT2, never the baseline). WSI-1.1's ledger, operating point and thermal ledger stay released.
-      Open for the owner: approve the candidate and squash; the P6 register revisions (`phase6/register_proposals_p6.toml`); the canon
-      amendment (`phase6/CANON_AMENDMENT_P6.md`, no Drive edit); the 0.016 c four-burn closure lever (FORTRESS at most ~734 t on WSI-1.1, or
-      ve 24.07 Mm/s above the 23.77 ceiling); the 1,843x radiation gap (FT-12, FT-13, FT-P3-03 stay requirements); FT-P6-D field-dump
-      recovery. History: Phases I-V and Concepts A, B, C in `lab/studies/fiji-drive-architecture/` (REPORT_P6.md is the concise review).
+- [ ] **Fiji Drive initiative: Distributed Fiji Crown release (FDA Phase VI, Goal Driver issue #21; branch claude/cloud/21-fda-release,
+      one release PR).** Concept D, treatment D2, root R3 are integrated on the branch with main merged (couch #6, burn care #18, Burn Stack
+      #17): four self-contained Fiji engines (`WF_FIJI_ENGINE`, `fiji_crown.py`) linked into `WF_PROPULSION_CLUSTER` with the hub banks,
+      cradles, pickups and the MRU rail extension, the R3 25 m chamfer in the radiator generator, and one mass owner
+      `data/architecture/fiji_crown.json` (lab phase6/fda6.py) with three configurations: ENGINEERING_REFERENCE (Track R, 3,725 t district),
+      FICTIONAL_PRODUCTION (1,100 t, 0.25 g sizing, FT-P3-02, selected) and LIGHTWEIGHT_DEVELOPMENT (800 t + MAT2, never the baseline).
+      WSI-1.1's ledger, operating point and thermal ledger stay released. The register carries FT-P3-02/03, FT-15 and FT-P6-D as PROPOSED
+      (version 1.7). Open for the owner: the protected release PR (authorization and merge); adopting the register revisions; the canon
+      amendment (`phase6/CANON_AMENDMENT_P6.md`, its own authorized goal and Drive write); accepting 0.0157 c four-burn full return as the
+      release compromise (0.016 c needs FORTRESS at most ~734 t on WSI-1.1 or ve 24.07 Mm/s above the 23.77 ceiling); the FT-15 ceiling (2,614 K
+      before margin for the 800 t point, so 2,600 K is not enough). Kept open, not closed: the 1,843x radiation gap with curtain confinement
+      and energy transport (FT-12, FT-13, FT-P3-03), field dump (FT-P6-D), HOT and mission findings. Follow-ups stay where they are: MAT2
+      (#19 to #23), GFX-9 (TODO W), the First Ignition interactive experience (#25, uses `fiji_crown.json` operations) and XD-1 (TODO X).
+      History: Phases I-V and Concepts A, B, C in `lab/studies/fiji-drive-architecture/` (REPORT_P6.md is the concise review).
 
 - [ ] **D2 vessel seat margins (from the WSI-1.1 closeout).** Skirt struts r 0.14 m (D2 vessels at 1.5 g, margin +0.04; ledger row first
       order); slide 0.60 m against contraction 0.374 m plus 0.20 m dishing (margin 0.026 m).

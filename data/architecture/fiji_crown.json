@@ -2069,23 +2069,23 @@
   },
   {
    "id": "FT-P3-02",
-   "action": "REVISE",
-   "text": "compact propulsion mass: fictional production district 1,100 t (component ledger), lightweight development 800 t (conditional, with MAT2); calculated reference 3,633 t kept as the research value"
+   "action": "REVISE (proposed)",
+   "text": "compact propulsion mass: fictional production district 1,100 t (component ledger, 0.25 g sizing); lightweight development 800 t with MAT2, conditional and never the baseline; research value 3,725 t calculated (Phase V point 3,633 t kept as history)"
   },
   {
    "id": "FT-P3-03",
    "action": "KEEP PROPOSED",
-   "text": "distributed radiation management with the FT-13 curtain; requirements RAD-1..7; R3 is not globally fail-safe"
+   "text": "distributed radiation management with the FT-13 curtain; requirements RAD-1..7; the 1,843x gap, curtain confinement and energy transport stay open; R3 is not globally fail-safe"
   },
   {
    "id": "FT-15",
-   "action": "REVISE (proposed)",
-   "text": "refractory HOT: 2,400 K covers the 1,100 t economy design point (2,227 K) but not the 0.5 g lightweight point (2,614 K) or ordinary 0.5 g sustained at the rating; propose 2,600 K as the Track F ceiling, or limit sustained operation above the rating to FD-S1 (constant jet power, unchanged heat)"
+   "action": "KEEP 2,400 K; record requirements (proposed)",
+   "text": "refractory HOT: the 2,400 K baseline stays. It covers the 1,100 t economy point (2,227 K) only; the research reference needs 2,581 K and the 800 t 0.5 g point 2,614 K before margin, so a 2,600 K ceiling would not be sufficient. Sustained operation above the rating stays limited to FD-S1 (constant jet power, unchanged heat)"
   },
   {
    "id": "FT-P6-D",
    "action": "ADD (proposed)",
-   "text": "field energy recovery at the engine: a 0.67 TJ seed field ramps back into the hub bank; a segmented quench dump protects one lattice segment at a time"
+   "text": "magnetic field-energy recovery at the engine: a 0.67 TJ seed field ramps back into the hub bank; a segmented quench dump protects one lattice segment at a time; an independent emergency protection path in each engine does not depend on the hub"
   }
  ],
  "geometry": {
@@ -2172,10 +2172,10 @@
   "B_T": 131.70096021947873,
   "beta": 0.9
  },
- "inputs_hash": "0893addb69a52e39",
+ "inputs_hash": "3940e6e3b638701d",
  "provenance": {
   "generator": "lab/studies/fiji-drive-architecture/phase6/fda6.py",
-  "inputs_hash": "0893addb69a52e39",
+  "inputs_hash": "3940e6e3b638701d",
   "rule": "pinned snapshot: production reads it, never runs the study (AGENTS.md lab rule)"
  }
 }

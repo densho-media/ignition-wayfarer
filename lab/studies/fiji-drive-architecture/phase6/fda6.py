@@ -265,15 +265,20 @@ def register_revisions(cfgs):
     fp = cfgs['FICTIONAL_PRODUCTION']; lw = cfgs['LIGHTWEIGHT_DEVELOPMENT']
     return [
         dict(id='FT-P3-01', action='WITHDRAW for Concept D', keep='historical record of Concept A (Phase III/IV)', reason='D carries no plasma between components'),
-        dict(id='FT-P3-02', action='REVISE', text='compact propulsion mass: fictional production district 1,100 t (component ledger), lightweight development '
-                                                  '800 t (conditional, with MAT2); calculated reference 3,633 t kept as the research value'),
-        dict(id='FT-P3-03', action='KEEP PROPOSED', text='distributed radiation management with the FT-13 curtain; requirements RAD-1..7; R3 is not globally fail-safe'),
-        dict(id='FT-15', action='REVISE (proposed)', text=f"refractory HOT: 2,400 K covers the 1,100 t economy design point ({fp['ship']['hot_T_needed_K']:,.0f} K) "
-                                                         f"but not the 0.5 g lightweight point ({lw['ship']['hot_T_needed_K']:,.0f} K) or ordinary 0.5 g sustained at the "
-                                                         f"rating; propose 2,600 K as the Track F ceiling, or limit sustained operation above the rating to FD-S1 "
-                                                         f"(constant jet power, unchanged heat)"),
-        dict(id='FT-P6-D', action='ADD (proposed)', text='field energy recovery at the engine: a 0.67 TJ seed field ramps back into the hub bank; a segmented '
-                                                         'quench dump protects one lattice segment at a time')]
+        dict(id='FT-P3-02', action='REVISE (proposed)', text=f"compact propulsion mass: fictional production district {fp['district_t']:,.0f} t (component "
+                                                             f"ledger, 0.25 g sizing); lightweight development {lw['district_t']:,.0f} t with MAT2, conditional "
+                                                             f"and never the baseline; research value {cfgs['ENGINEERING_REFERENCE']['district_t']:,.0f} t "
+                                                             f"calculated (Phase V point 3,633 t kept as history)"),
+        dict(id='FT-P3-03', action='KEEP PROPOSED', text='distributed radiation management with the FT-13 curtain; requirements RAD-1..7; the 1,843x gap, '
+                                                         'curtain confinement and energy transport stay open; R3 is not globally fail-safe'),
+        dict(id='FT-15', action='KEEP 2,400 K; record requirements (proposed)',
+             text=f"refractory HOT: the 2,400 K baseline stays. It covers the 1,100 t economy point ({fp['ship']['hot_T_needed_K']:,.0f} K) only; the "
+                  f"research reference needs {cfgs['ENGINEERING_REFERENCE']['ship']['hot_T_needed_K']:,.0f} K and the 800 t 0.5 g point "
+                  f"{lw['ship']['hot_T_needed_K']:,.0f} K before margin, so a 2,600 K ceiling would not be sufficient. Sustained operation above "
+                  f"the rating stays limited to FD-S1 (constant jet power, unchanged heat)"),
+        dict(id='FT-P6-D', action='ADD (proposed)', text='magnetic field-energy recovery at the engine: a 0.67 TJ seed field ramps back into the hub bank; '
+                                                         'a segmented quench dump protects one lattice segment at a time; an independent emergency '
+                                                         'protection path in each engine does not depend on the hub')]
 
 
 def run():

@@ -1,6 +1,12 @@
-# Proposed canon amendment, final draft (FDA Phase VI). Not applied; needs separate owner authorization and a Drive edit routed by the TOC.
+# Proposed canon amendment, final draft (FDA Phase VI; release closeout issue #21)
 
-**Current canon (LOCKED):** one Fiji fusion core feeding four magnetic nozzles.
+Decision-ready proposal. Not applied: it needs separate owner authorization, then a Drive edit routed by the TOC and made by the author or
+by `wayfarer-drive-writer` under a written authorization naming file, tab and range. No lore, Drive or locked parameter is changed by
+this release. Reconciled on 2026-12-07 with the Burn Stack write-back (issue #17, FD-B01..B07 and REQ-S1 now CANON), the burn-care and
+habitability results (#18), the First Ignition mission packet (#14 / PR #16) and the register on main (version 1.7).
+
+**Current canon (LOCKED):** one Fiji fusion core feeding four magnetic nozzles (one core, one common region, one manifold, four flux
+channels, four nozzles, no physical plasma pipe).
 
 **Proposed:** G.U. WAYFARER 001 is propelled by four self-contained Fiji engines (the Distributed Fiji Crown), served by one central
 propulsion hub.
@@ -9,18 +15,46 @@ propulsion hub.
    management, field dumps, reaction-mass machinery and magnetic nozzle. No plasma passes between components; there is no plasma manifold.
 2. **Hub.** One hub carries the propellant split into two isolated diagonal halves, the seed-field charging banks, switchgear,
    synchronisation, thermal headers, isolation and robotic maintenance.
-3. **Operation.** Four engines, or either diagonal pair, are balanced sets. An engine trip trips its diagonal partner within 0.05 s.
-   Accelerations: 0.25 g economy, 0.5 g ordinary, 1.5 g performance, 3 g surge for about 1 h, 10 g emergency for about 60 s (with the
-   Burn Stack), excluding ramps. Maximum velocity 0.016 c.
-4. **Polarity.** Four engines charge as a quadrupole; a diagonal pair charges anti-parallel, so no balanced set carries a net dipole.
-5. **Placement.** The four production engine positions at the stern (pitch 24 m, azimuth 45/135/225/315 deg, cant 2 deg); ship about
+3. **Operation.** Four engines, or either diagonal pair, are balanced sets. An engine trip trips its diagonal partner within 0.05 s over a
+   direct engine-to-engine link (FX-RQ-01), and each engine keeps its own absolute trip reference (FX-RQ-02).
+4. **Accelerations, kept apart by standing** (none of these is a qualified or demonstrated capability):
+   - *Modelled sizing:* the 1,100 t production district is sized at 0.25 g (economy).
+   - *Provisional target:* 0.5 g sustained (ordinary), the owner design point; the 1,100 t district reaches it only above its sizing point.
+   - *Intended, conditional:* 1.5 g performance, 3 g surge for about 1 h and 10 g emergency for about 60 s, excluding ramps. 1.5 g is the
+     locked existing ship envelope (S&E `02_SHIP_INPUTS` A3:H4, maximum 1.5 g). 3 g and 10 g stay conditional on Fortress-F (FORTRESS
+     FX-S8) and on the Burn Stack crew requirement REQ-S1 (canon since 2026-12-07: 10 g is flown lying down; 10 g for 60 s is a
+     conditional Fortress-F emergency case, not a WSI-1.1 ship capability). Sustained operation above the HOT rating is limited to FD-S1
+     (constant jet power).
+   - *Velocity:* 0.016 c stays the intended maximum and canon reference (S&E `02_SHIP_INPUTS` A2:H2, LOCKED).
+5. **Polarity.** Four engines charge as a quadrupole; a diagonal pair charges anti-parallel, so no balanced set carries a net dipole.
+6. **Placement.** The four production engine positions at the stern (pitch 24 m, azimuth 45/135/225/315 deg, cant 2 deg); ship about
    390 m. The propellant farm, habitat, Brow and three radiator blades are unchanged, except the R3 chamfer of the HOT blades' aft-outer
-   corner (25 m).
-6. **Mass.** The fictional production district is 1,100 t (Track F, FT-P3-02). The research value (3,725 t) stays published beside it.
-7. **Register.** Depends on FT-12..15 (FT-15 revision proposed), FT-P3-02..06 and FT-P6-D (proposed). FT-P3-01 is withdrawn for this
-   topology.
-8. **Not claimed.** Four-burn 0.016 c full return does not close at fixed tanks with FORTRESS at 923 t (0.0157 c); it needs FORTRESS at
-   most about 734 t at WSI-1.1, or ve 24.07 Mm/s. The radiation gap (1,843x) is a Track F requirement, not a solved problem.
+   corner (25 m, about 92.7 % of the HOT cell area kept; the physical radiator area in canon is unchanged).
+7. **Mass.** The fictional production district is 1,100 t (Track F, FT-P3-02, PROPOSED). The research value (3,725 t) stays published
+   beside it. The 800 t MAT2 district is a conditional development candidate and is not proposed for canon.
+8. **Register.** Depends on FT-12..15 (FT-15 keeps 2,400 K; the higher-temperature requirements are recorded), FT-P3-02..06 and FT-P6-D
+   (proposed). FT-P3-01 is withdrawn for this topology.
+9. **Not claimed.** The four-burn 0.016 c full return does not close at the fixed tanks with FORTRESS at 923 t: the release compromise is
+   the 0.0157 c four-burn full return (see the release section of `REPORT_P6.md` for its reserve consequence). Closing 0.016 c would need
+   FORTRESS at most about 734 t at WSI-1.1, or ve 24.07 Mm/s (above the 23.77 Mm/s ceiling). The radiation gap (1,843x) is a Track F
+   requirement, not a solved problem.
 
-Affected canon rows: propulsion topology, drive component list, engine count and naming, fault behaviour, operating modes, maintenance
-concept, HOT blade outline.
+## Affected sources and proposed write-back
+
+Ranges come from `data/source_map.toml` as last inspected; Drive was not read for this release, so each row's expected current contents
+must be read and confirmed at write time. Proposed text is the replacement where one exists.
+
+| Owner workbook › tab › range | Standing today | Proposed write-back |
+| --- | --- | --- |
+| Fiji / Lattice Drive Science Model › `25_MAGNETIC_MANIFOLD` A2:E16 (`manifold_topology`) | LOCKED: 1 core → common region → 1 manifold → 4 flux channels → 4 nozzles; plasma pipes 0; share 0.25 | Supersede with the four-engine chain: 4 self-contained Fiji engines, each core → own lattice → own magnetic nozzle; 0 plasma manifolds; 0 plasma pipes; nominal share per engine 0.25; one service hub (propellant, seed-field banks, switchgear, headers). Keep the old rows marked SUPERSEDED with the date. |
+| S&E Model › `06_PROPULSION_ARCHITECTURE` A6:E11 (`propulsion`) | LOCKED | Engine count 4, core count 4, manifold 0, nozzles 4 (one per engine); "Fiji/Lattice" wording kept. |
+| Fiji model › `25_MAGNETIC_MANIFOLD` A38:D42 (`manifold_failure_modes`) | BASELINE | Replace manifold imbalance and flux-channel collapse with: engine trip → diagonal partner trip in 0.05 s (FX-RQ-01); per-engine absolute trip reference (FX-RQ-02); segmented quench and field-energy recovery (FT-P6-D). |
+| S&E › `06_PROPULSION_ARCHITECTURE` A48:E48 (`nozzle_quadrant_map`) | WORKING | Keep N1..N4 quadrant naming for the four engines (diagonal pairs N1/N4, N2/N3). |
+| S&E › `07_PRIMARY_STRUCTURE` A18:H18 and `40_THERMAL` A20:F20 (radiator blades) | BASELINE / WORKING | Note the R3 25 m chamfer of each HOT blade's aft-outer corner; no change to the physical radiator area. |
+| S&E › `02_SHIP_INPUTS` A2:H4 (`target_speed`, `first_ignition_accel`) | LOCKED / BASELINE | No change. Note beside it that the four-engine production candidate reaches 0.0157 c on the four-burn full return at fixed tanks. |
+| Technology › drive and propulsion rows (routed by the TOC) | — | Maintenance concept (robotic hub, engine removal passage) and operating modes (section 4 above), as Working. |
+
+Discrepancies flagged, not rewritten: `data/wayfarer_3d.toml` `[propulsion]` still carries the LOCKED one-core chain (`core_count = 1`,
+`manifold_count = 1`) while the production candidate draws four engines; it stays until this amendment is written. The First Ignition
+story beats (#14, #25) assume the candidate's 0.05 s partner trip and FORTRESS interfaces; they are an input to that later work, not
+changed here.

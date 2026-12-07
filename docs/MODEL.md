@@ -2456,7 +2456,9 @@ reports the position's US name for keys it has no captured character for). The c
 
 `propulsion_representation.active = "DISTRIBUTED_FIJI_CROWN"` links four instances of `WF_FIJI_ENGINE` (`components/`, build target
 `FIJI_ENGINE`, source `src/wayfarer/fiji_crown.py` + `[fiji_crown]`) into `WF_PROPULSION_CLUSTER`. Concept D, treatment D2, root R3;
-the owner selected them on 2026-12-05 and the candidate waits for approval. The status is PROTOTYPE geometry, Track F.
+the owner selected them on 2026-12-05; the release candidate (issue #21) waits for the owner's authorization. The status is PROTOTYPE
+geometry, Track F; the LOCKED one-core canon chain (`[propulsion]`) stays until the proposed four-engine canon amendment
+(`phase6/CANON_AMENDMENT_P6.md`) is authorized and written.
 
 - **Engine.** The production Vertex generator runs on the Fiji overrides (shield 2.66 m, radii 5.0/9.0 m), so the Vertex IDs,
   colours and hierarchy carry over; the pulse-only parts (`fiji_crown.core.removed`) are gone. Fiji machinery added: fusion-region
@@ -2474,8 +2476,15 @@ the owner selected them on 2026-12-05 and the candidate waits for approval. The 
   21,945 t departure, 0.0102 c four burns), FICTIONAL_PRODUCTION (selected; 1,100 t, 18,811 t, 0.0157 c) and LIGHTWEIGHT_DEVELOPMENT
   (800 t + MAT2, 18,808 t, 0.0157 c; conditional, never the baseline). FORTRESS is 923 t at WSI-1.1 (FX-S8). The released WSI-1.1
   ledger, operating point and thermal ledger stay as they are; the candidate replaces only the 250 t drive_package row in its own ledger.
+- **Accelerations.** Kept apart by standing: 0.25 g is the modelled sizing of the 1,100 t district, 0.5 g sustained the provisional
+  target, and 1.5 g performance, 3 g surge (~1 h) and 10 g emergency (~60 s plus ramps) are intended only. 1.5 g is the locked ship
+  envelope; 3 g and 10 g stay conditional on Fortress-F and the Burn Stack crew requirement REQ-S1. None is qualified.
+- **Mission.** 0.016 c stays the intended maximum. The release compromise is the four-burn full return at 0.0157 c with no emergency
+  reserve left; holding the 252 t emergency reserve gives 0.0151 c per burn. One-way 0.016 c with full reserves closes.
 - **Gaps kept.** Four-burn 0.016 c full return does not close at fixed tanks (needs FORTRESS at most ~734 t or ve 24.07 Mm/s); the
-  radiation gap is 1,843x; HOT needs 2,227-2,614 K against FT-15's 2,400 K; a full fast field dump is not credible (FT-P6-D proposed).
+  radiation gap is 1,843x with curtain confinement and energy transport unresolved; HOT needs 2,227-2,614 K against FT-15's 2,400 K
+  (a 2,600 K ceiling would not cover 2,614 K); a full fast field dump is not credible (FT-P6-D proposed). Register rows FT-P3-02/03,
+  FT-15 and FT-P6-D carry these as PROPOSED (register 1.7).
 
 ## Vertex propulsion cluster
 

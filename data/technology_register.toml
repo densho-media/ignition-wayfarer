@@ -14,9 +14,9 @@
 # values with these ids. Physical conservation holds in every entry.
 
 [register]
-version = "1.6"
+version = "1.7"
 created = "2026-11-28"
-basis = "Project FORTRESS closeout 2026-12-05 17:12Z (Concept D integration, Goal Driver issue #5: FDA Phase V reconciliation FT-P3-02..06 and FORTRESS interface requirements FX-RQ-01/02, all PROPOSED); owner FDA Phase II brief 2026-12-05 08:21Z (D3: FT-12..15 approved as working Track F assumptions); owner ISSA Phase VI brief 2026-11-28 (DR5-01..08); ISSA closeout 2026-11-28 10:51Z (DR-C-01..05); PMDS levels; existing canon fictional technologies (Fiji/Lattice drive)"
+basis = "FDA release closeout (Goal Driver issue #21, 2026-12-07: Phase VI revisions of FT-P3-02, FT-P3-03 and FT-15 and new FT-P6-D, all PROPOSED; values data/architecture/fiji_crown.json); Project FORTRESS closeout 2026-12-05 17:12Z (Concept D integration, Goal Driver issue #5: FDA Phase V reconciliation FT-P3-02..06 and FORTRESS interface requirements FX-RQ-01/02, all PROPOSED); owner FDA Phase II brief 2026-12-05 08:21Z (D3: FT-12..15 approved as working Track F assumptions); owner ISSA Phase VI brief 2026-11-28 (DR5-01..08); ISSA closeout 2026-11-28 10:51Z (DR-C-01..05); PMDS levels; existing canon fictional technologies (Fiji/Lattice drive)"
 civilization = """IGNITION's spacefaring civilization is a mature high-temperature and plasma civilization: it builds hermetic ceramic-matrix and \
 carbon-composite pressure systems that run near 2000 K for years, handles liquid alkali metals routinely, converts directly between plasma \
 motion and electricity, and maintains large ships with autonomous robots. It has NOT repealed any physical law: radiators still reject \
@@ -275,7 +275,8 @@ advance = "A HOT section at 2,400 K surface (2,450 K lithium vapour, 2,500 K sou
 adopted = { hot_T_K = 2400.0, vapour_T_K = 2450.0, wall_T_K = 2500.0, li_vapour_pressure_MPa = 4.2, emissivity = 0.85, transport_factor_vs_wsi_per_W = 0.55, machinery_share = 0.08, p13_bulkhead_t = 45.0, reserve_share = 0.10, s0_credited = false }
 dependents = ["FT-01", "FT-02", "FT-06", "WSI-P13", "P21b / S0", "L2 / WARM / LOW interfaces", "design points above about 0.3 g"]
 consequence = "At 1,800 K the radiating area needs 3.16x; at the 0.5 g reference that adds about 0.8 kt of area alone and the ship grows further through the multiplier."
-source = "work/fiji-drive-architecture/phase2/fda2.py hot_system(), li_vapour_pressure_Pa()"
+required_properties = "FDA Phase VI (issue #21, 2026-12-07), PROPOSED record, the 2,400 K baseline unchanged: the HOT surface temperature each configuration needs at the fixed radiator envelope is 2,227 K for the 1,100 t production district at 0.25 g (covered), 2,581 K for the calculated research reference and 2,614 K for the 800 t lightweight point at 0.5 g, before margin. A 2,600 K ceiling would therefore not be sufficient. Sustained operation above the rating stays limited to FD-S1 (constant jet power, unchanged heat). Raising the ceiling is an open owner decision."
+source = "work/fiji-drive-architecture/phase2/fda2.py hot_system(), li_vapour_pressure_Pa(); Phase VI requirements: data/architecture/fiji_crown.json configurations.*.ship.hot_T_needed_K"
 
 [[technology]]
 id = "FT-16"
@@ -311,36 +312,41 @@ source = "work/fiji-drive-architecture/phase2/fda2.py hot_system() frozen_start"
 # phase5/results/fda5.json (inputs hash cc8a34584227672b) on that branch. FT-P3-01 (splayed magnetic distribution) is withdrawn for
 # Concept D and kept only in the Concept A record. All PROPOSED: adopting FT-P3-02 and the four-core canon amendment are open owner
 # decisions of the Fiji Drive study.
+# FDA Phase VI release closeout (issue #21, 2026-12-07): FT-P3-02, FT-P3-03 and FT-15 carry the Phase VI reading and FT-P6-D is added, all
+# from the one mass and configuration owner data/architecture/fiji_crown.json (lab/studies/fiji-drive-architecture/phase6/fda6.py). FT-P3-01
+# stays withdrawn for Concept D (each engine exhausts into its own nozzle, no plasma passes between components); its Concept A record and
+# the Phase III-V research stay in lab/studies/fiji-drive-architecture. Nothing here is adopted until the owner accepts it.
 
 [[technology]]
 id = "FT-P3-02"
 name = "Compact propulsion mass (Concept D district)"
 status = "PROPOSED"
 level = "B"
-decision = "FDA Phase V (2026-12-05): development target, not a result; class ADVANCED EXTRAPOLATION. The numbers below are the Phase V reading. The Fiji Drive Phase VI proposal (claude/cloud/fda-production-integration b88b914, lab/studies/fiji-drive-architecture/phase6/register_proposals_p6.toml, not applied) replaces it: a 1,100 t fictional production district (800 t with MAT2, conditional, never the baseline), research value 3,725 t"
+decision = "FDA Phase VI revision (issue #21, 2026-12-07), PROPOSED: a 1,100 t fictional production district sized at 0.25 g, a conditional 800 t lightweight development district with MAT2 (never the baseline), and the calculated 3,725 t research value published beside them; class ADVANCED EXTRAPOLATION, a development target, not a result. Phase V read 3,633 t calculated against an 800-1,100 t target (kept as history)."
 principle = "Virial theorem for the field cage; rocket equation; strength of fibre composites."
 precedent = "Field cages today at <= 1 MJ/kg; composites about 1.6 GPa allowable in thrust structure."
-limitation = "Calculated 3,633 t for the four-engine district at the reference point with the R3 blade root and the cradle booked (Phase IV 3,112 t with R1)."
+limitation = "Calculated 3,725 t for the four-engine district at the 0.5 g reference point with the R3 blade root, the cradle and FORTRESS at FX-S8 booked (Phase V point 3,633 t; Phase IV 3,112 t with R1). The calculated ship departs at 21,945 t and reaches 0.0102 c over four burns."
 advance = "District, hub and cradle light enough that the ship keeps its envelope and the reference mission: item by item, field cage 24-30 MJ/kg working, dose core halved by in-engine neutron moderation, transient-rated shadow ring, crown as a rim-tile frame, 4.8 GPa structure, integrated equipment."
-adopted = { reading = "Phase V", district_max_t_0p5g = 748.0, district_max_t_with_mat2_core = 825.0, district_max_t_0p25g = 1132.0, intermediate_target_t = 1100.0, design_target_t = 800.0, factor_range = "3.3 to 4.5" }
-dependents = ["FT-14 (the field cage is the largest single factor, x4-5)", "FT-P3-06", "Concept D departure mass 18,574.6 t (fictional design ship)"]
-consequence = "A heavier district lowers the reference velocity: the calculated ship (21,606 t) reaches 0.0104 c over four burns instead of 0.016 c."
-source = "claude/cloud/fiji-drive-architecture f786957: work/fiji-drive-architecture/phase5/results/fda5.json mass items"
+adopted = { reading = "Phase VI", production_district_t = 1100.0, production_design_accel_g = 0.25, production_departure_t = 18811.0, lightweight_district_t = 800.0, lightweight_condition = "MAT2 FORTRESS core, conditional, never the baseline", research_district_t = 3725.0, research_departure_t = 21945.0, phase5_point_t = 3633.0 }
+dependents = ["FT-14 (the field cage is the largest single factor)", "FT-P3-06", "FORTRESS at FX-S8 (923 t at WSI-1.1, scaled with departure mass)", "four-burn velocity 0.0157 c (production)"]
+consequence = "A heavier district lowers the four-burn velocity: 0.0102 c at the research value. Even at 1,100 t the 0.016 c four-burn full return does not close at the fixed tanks (0.0157 c); it would need FORTRESS at most about 734 t at WSI-1.1 or ve 24.07 Mm/s, above the 23.77 Mm/s ceiling."
+source = "data/architecture/fiji_crown.json configurations (lab/studies/fiji-drive-architecture/phase6/fda6.py)"
 
 [[technology]]
 id = "FT-P3-03"
 name = "Distributed radiation management (hydrogen curtain per engine)"
 status = "PROPOSED"
 level = "C"
-decision = "FDA Phase V (2026-12-05): speculative premise; class SPECULATIVE FUTURE ENGINEERING"
+decision = "FDA Phase V (2026-12-05): speculative premise; class SPECULATIVE FUTURE ENGINEERING. Phase VI (issue #21, 2026-12-07) keeps it PROPOSED with requirements RAD-1..7 and the 1,843x gap as a finding."
 principle = "Photons and neutrons stop only in matter; energy is conserved; Compton scattering and n-p moderation."
 precedent = "None at this scale: no layer of dense cold hydrogen is held next to a 100 keV plasma."
 limitation = "1,843x the 4e-5 budget reaches machinery (photons 1,737x as in Phase IV, neutrons the rest); 3,000 K rims reject 0.01 TW of 94 TW."
 advance = "An FT-13 hydrogen curtain per engine: a dense, cold, magnetically structured hydrogen layer between the burn and the lattice tips, end-capped toward the shield; its energy leaves with the exhaust."
 adopted = { optical_depth = 7.5, areal_g_cm2 = 26.0, curtain_mass_t_four_engines = 64.0, refresh_kg_s = 0.51, transmission = 5.4e-4, gas_pressure_GPa = 165.0, field_pressure_GPa = 6.9 }
 dependents = ["FT-12", "FT-13", "FT-00 absorbed_fraction 4e-5", "R3 blade root"]
-consequence = "Curtain loss: the engine trips in 1.4 s; the R3 blades stay within their target by geometry. The holding mechanism (165 GPa of gas against 6.9 GPa of field) is the fictional premise."
-source = "claude/cloud/fiji-drive-architecture f786957: work/fiji-drive-architecture/phase5/results/fda5.json radiation"
+required_properties = "Phase VI bookkeeping: the curtain intercepts 93.69 TW and leaves as exhaust at 0.51 kg/s (26 % of the ship's exhaust flow, counted once), but its energy must leave the layer about 6x10^5 times faster than its mass (turnover 0.2 s against 35 h residence) and its gas pressure (165 GPa at 1 eV) exceeds the magnetic pressure (6.9 GPa). Confinement of the curtain and its energy transport stay unresolved; the layer temperature is not assumed to hold."
+consequence = "Curtain loss: the engine trips in 1.4 s; the R3 blades stay within their target by geometry for the direct view of each crown only (not globally fail-safe). The holding mechanism (165 GPa of gas against 6.9 GPa of field) is the fictional premise."
+source = "data/architecture/fiji_crown.json radiation, technology_requirements RAD-1..7 (phase6/fda6.py); Phase V values: lab/studies/fiji-drive-architecture/phase5/results/fda5.json"
 
 [[technology]]
 id = "FT-P3-04"
@@ -386,6 +392,21 @@ adopted = { recovery = 0.95, ve_m_s = 23622925.0, ve_ceiling_m_s = 23770000.0, v
 dependents = ["the fictional design ship (18,574.6 t, 0.016 c four burns)", "First Ignition candidate (lab/studies/first-ignition-d)"]
 consequence = "Lost recovery: ve 21.26 Mm/s; the four-burn mission falls short of 0.016 c at the same mass."
 source = "claude/cloud/fiji-drive-architecture f786957: work/fiji-drive-architecture/phase5/results/fda5.json drive"
+
+[[technology]]
+id = "FT-P6-D"
+name = "Field-energy recovery, segmented quench and independent emergency protection"
+status = "PROPOSED"
+level = "B"
+decision = "FDA Phase VI (issue #21, 2026-12-07): proposed; class ADVANCED EXTRAPOLATION"
+principle = "Energy is conserved: a superconducting field's stored energy W = B^2 V / 2 mu0 must go into a circuit, a load or the coil itself when the field is removed."
+precedent = "Energy extraction and dump resistors of large superconducting magnets (LHC, ITER); segmented quench protection; superconducting magnetic energy storage that returns stored energy to the bus."
+limitation = "A full fast dump of one 0.67 TJ seed field into the drawn dump ring would raise it by 30,000-46,000 K: not credible. No magnet returns TJ-class energy at the needed rate today."
+advance = "Each engine ramps its 0.67 TJ seed field back into the hub bank at shutdown (about 2 h charge or recovery); a segmented quench dump protects one lattice segment at a time; an independent emergency protection path inside each engine (FX-RQ-02 reference) acts without the hub."
+adopted = { stored_TJ_per_engine = 0.67, charge_h = 2.0, drawn_ring_rise_K = [30602.0, 46404.0], recovery = "hub bank", quench = "segmented, one lattice segment at a time" }
+dependents = ["FT-P3-04 (0.67 TJ stored per engine)", "FX-RQ-01", "FX-RQ-02", "hub charging banks", "First Ignition operations specification"]
+consequence = "Without recovery, a full dump of one engine's field cannot be absorbed locally; segment-level quench protection and the hub bank become single points the operation depends on."
+source = "data/architecture/fiji_crown.json configurations.*.operations dump, technology_requirements TR-9 (phase6/fda6.py)"
 
 # --- Project FORTRESS interface requirements on Concept D (closeout 2026-12-05). Contemporary engineering, no fictional advance: they
 # are requirements the Track F drive must meet, recorded here because the Concept D entries depend on them.

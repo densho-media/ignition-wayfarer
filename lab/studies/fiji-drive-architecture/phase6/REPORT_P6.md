@@ -67,3 +67,33 @@ replaces 1,100 t.
 
 Approve the candidate and the squash; the register revisions; the canon amendment; the closure lever for 0.016 c four-burn (or accept the
 one-way / reduced-velocity mission); the FT-15 ceiling.
+
+## Release closeout (Goal Driver issue #21, 2026-12-07)
+
+Branch `claude/cloud/21-fda-release` from the Phase VI candidate `5ec0568` (history kept) with main `c25ba40` merged: register 1.6
+(#5/#7, #17), the acceleration couch (#6), burn care and habitability (#18), the mission packet (#14/PR #16) and MAT2 evidence (#20).
+Rollback point: main `c25ba40`.
+
+- **No duplication.** The integrated build differs from the Phase VI baseline only by main's couch, thrust-hygiene and human-scale
+  changes, and from main's baseline (`burn_care_ths`) only by the FDA radiator, thermal, cluster, plume-proxy and Fiji-engine geometry.
+  `fda6.py` reproduces `fiji_crown.json` unchanged on the merged tree (inputs hash `0893addb69a52e39`); only the register-revision texts
+  were corrected (research value 3,725 t, FT-15 kept at 2,400 K).
+- **Register 1.7** (PROPOSED, not adopted): FT-P3-02 Phase VI reading (1,100 t production at 0.25 g sizing, 800 t MAT2 conditional,
+  3,725 t research); FT-P3-03 kept with the 1,843x gap, curtain confinement and energy transport open; FT-15 keeps 2,400 K and records
+  2,227 / 2,581 / 2,614 K (a 2,600 K ceiling would not suffice); FT-P6-D added (field-energy recovery, segmented quench, independent
+  per-engine emergency protection). FT-P3-01 stays withdrawn for Concept D. Fiction delta FD-D1 points at the new rows.
+- **Mission compromise (recommended, for review).** Accept the 0.0157 c four-burn full return at fixed tanks rather than grow the
+  tanks, shrink FORTRESS or exceed the ve ceiling. Consequence: that profile uses the whole reserve (0 t left). Holding the 252 t
+  emergency reserve gives 0.0151 c per burn; the 0.016 c outbound leg with the reserve held leaves 0.0143 c for the return. One-way
+  0.016 c with full emergency and surge reserves (1,293 t) closes. 0.016 c stays the intended maximum and canon reference.
+- **Accelerations** are kept apart by standing in `CANON_AMENDMENT_P6.md`: 0.25 g modelled sizing, 0.5 g provisional sustained target,
+  1.5 g / 3 g (~1 h) / 10 g (~60 s plus ramps) intended; 1.5 g is the locked envelope and 3 g / 10 g stay conditional on Fortress-F and
+  REQ-S1 (Burn Stack, canon since 2026-12-07). None is a qualified capability.
+- **Canon amendment** is decision-ready with affected owner ranges and proposed write-back; Drive was not read or written.
+
+Verification on the integrated tree: unit tests 536 OK; full pipeline PASS (`runs/21-full`, 20.6 min: all tests, whole-ship
+inspection, fingerprint with zero unexpected changes against `--expect WF_RADIATOR WF_PROPULSION_CLUSTER WF_THERMAL WF_FIJI_ENGINE
+WF_SIMPROXY_PLUME`, Cycles COAST and HIGH_POWER previews), accepted as `references/baseline_fda6_release_integrated`. Every lab entry's
+`site.py --json` is current (fusion-ignition and selective-fusion re-pinned, values unchanged). Browser, export and interactive checks
+run in CI on the branch. Not run locally: `runtime-export` (character and EVA stages exceed the cloud session); CI's walk and play
+checks stand in for it.

@@ -6162,7 +6162,7 @@ asset = "WF_FIJI_ENGINE"
 evidence = "PROTOTYPE (geometry, Track F); FICTIONAL / RESEARCH values in data/architecture/fiji_crown.json"
 configurations = "data/architecture/fiji_crown.json"
 selected_configuration = "FICTIONAL_PRODUCTION"   # ENGINEERING_REFERENCE | FICTIONAL_PRODUCTION | LIGHTWEIGHT_DEVELOPMENT (never replaces the 1,100 t baseline)
-register = ["FT-12", "FT-13", "FT-14B", "FT-15", "FT-P3-02", "FT-P3-03", "FT-P3-04", "FT-P3-05", "FT-P3-06"]
+register = ["FT-12", "FT-13", "FT-14B", "FT-15", "FT-P3-02", "FT-P3-03", "FT-P3-04", "FT-P3-05", "FT-P3-06", "FT-P6-D"]
 
 # Vertex geometry overrides (engine frame, origin at the cartridge forward face, +X forward): the forward shield grows to the R3 radius and
 # moves its burn face to the fusion region, the closure coils become the lattice seed rings S1/S2, the loops move aft of the local crown.

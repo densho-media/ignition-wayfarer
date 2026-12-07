@@ -1,36 +1,38 @@
-# FDA Phase VI register revisions for the Distributed Fiji Crown candidate (Concept D2, root R3). PROPOSED, Track F; not applied to
-# data/technology_register.toml (a protected path; the owner applies it). Values: data/architecture/fiji_crown.json (written by fda6.py).
+# FDA Phase VI register revisions for the Distributed Fiji Crown candidate (Concept D2, root R3). Track F.
+# Release closeout (issue #21, 2026-12-07): reconciled with the register on main (version 1.6, issues #5/#7 and #17) and written into
+# data/technology_register.toml version 1.7 with PROPOSED standing; nothing is adopted until the owner accepts it. Values:
+# data/architecture/fiji_crown.json (written by fda6.py). This file keeps the revision list; the register rows are the record.
 
 [[revision]]
 id = "FT-P3-01"
-action = "WITHDRAW for Concept D"
-keep = "historical record of Concept A (Phases III and IV)"
+action = "WITHDRAW for Concept D (unchanged: main already records the withdrawal)"
+keep = "historical record of Concept A (Phases III and IV) in lab/studies/fiji-drive-architecture"
 reason = "Each Fiji engine exhausts into its own nozzle; no plasma is carried between components."
 
 [[revision]]
 id = "FT-P3-02"
-action = "REVISE"
+action = "REVISE (proposed; applied to the register as PROPOSED)"
 class = "ADVANCED EXTRAPOLATION"
-requirement = "Fictional production district 1,100 t (component ledger in fiji_crown.json); lightweight development 800 t with MAT2, conditional and never the baseline."
-research_value = "3,725 t calculated at the reference point (Track R, FT-14B 6 MJ/kg cage, 1.6 GPa structure); the Phase V point estimate 3,633 t is kept as history."
+requirement = "Fictional production district 1,100 t, sized at 0.25 g (departure 18,811 t); lightweight development 800 t with MAT2, conditional and never the baseline."
+research_value = "3,725 t calculated at the 0.5 g reference point (Track R, FT-14B 6 MJ/kg cage, 1.6 GPa structure, FORTRESS at FX-S8); the Phase V point estimate 3,633 t is kept as history."
 failure = "A heavier district lowers the four-burn velocity: 0.0102 c at the research value."
 
 [[revision]]
 id = "FT-P3-03"
-action = "KEEP PROPOSED (speculative premise)"
+action = "KEEP PROPOSED (speculative premise; Phase VI bookkeeping added to the register row)"
 class = "SPECULATIVE FUTURE ENGINEERING"
-requirement = "Distributed radiation management with the FT-13 curtain, requirements RAD-1..7 in fiji_crown.json; the 1,843x gap stays a finding."
+requirement = "Distributed radiation management with the FT-13 curtain, requirements RAD-1..7 in fiji_crown.json; the 1,843x gap stays a finding. Curtain confinement (165 GPa gas against 6.9 GPa field) and energy transport out of the layer stay unresolved."
 note = "R3 protects the blades by geometry only for the direct view of each crown; it is not globally fail-safe."
 
 [[revision]]
 id = "FT-15"
-action = "REVISE (proposed)"
-requirement = "Refractory HOT radiator. 2,400 K covers the 1,100 t economy point (2,227 K) but not the reference (2,581 K) or the 800 t 0.5 g point (2,614 K)."
-options = "Raise the Track F ceiling to 2,600 K, or hold FT-15 at 2,400 K and limit sustained operation above the rating to constant jet power (FD-S1)."
+action = "KEEP the 2,400 K baseline; record the higher-temperature requirements (proposed)"
+requirement = "Refractory HOT radiator. 2,400 K covers the 1,100 t economy point (2,227 K) but not the research reference (2,581 K) or the 800 t 0.5 g point (2,614 K before margin), so a 2,600 K ceiling would not be sufficient."
+options = "Hold FT-15 at 2,400 K and limit sustained operation above the rating to constant jet power (FD-S1); any higher ceiling is an owner decision and must clear 2,614 K plus margin."
 
 [[revision]]
 id = "FT-P6-D"
-action = "ADD (proposed)"
+action = "ADD (proposed; applied to the register as PROPOSED)"
 class = "ADVANCED EXTRAPOLATION"
-requirement = "Field-energy recovery at the engine: each 0.67 TJ seed field ramps back into the hub bank at shutdown; a segmented quench dump protects one lattice segment at a time."
+requirement = "Magnetic field-energy recovery at the engine: each 0.67 TJ seed field ramps back into the hub bank at shutdown; a segmented quench dump protects one lattice segment at a time; an independent emergency protection path inside each engine acts without the hub."
 reason = "A full fast dump of one seed field into the drawn dump ring would raise it by 30,000-46,000 K: not credible."
