@@ -12756,5 +12756,5 @@
   "sleep": "Sleep is modelled only as eight hours lying flat during which the strain must not rise; sleep quality, arousal and breathing during sleep are not modelled.",
   "injury": "Harm is a proxy: hours spent above a strain of 0.5. No data exist for tissue injury after days above 2 G."
  },
- "inputs_hash": "235035f98b09b5f6"
+ "inputs_hash": "985b3d5fadb1363a"
 }

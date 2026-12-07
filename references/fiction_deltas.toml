@@ -8,7 +8,8 @@
 #           ESTIMATE (engineering estimate beyond the data) | EXTRAPOLATION | SPECULATIVE (fiction with a named real analogue) |
 #           CANON (IGNITION lore, with its workbook range)
 # maturity  M0 named | M1 mechanism stated | M2 modelled | M3 modelled and checked against its baseline | M4 built into the ship or experience
-# status    PROPOSED (this program's decision, not yet in the Drive owner workbook) | CANON | SUPERSEDED
+# status    PROPOSED (this program's decision, not yet in the Drive owner workbook) | AUTHOR-ADOPTED (the author decided it; the Drive
+#           owner-workbook write is still pending, so it is not CANON yet) | CANON | SUPERSEDED
 
 [[row]]
 id = "REQ-H1"
@@ -74,7 +75,7 @@ evidence = "SPECULATIVE"
 canon = "Wild Zones 08_BURN_SOURCE_MAP A5:G5 (Arnhem, ~Y25, ESTABLISHED); mechanism is this program's"
 where = "lab/studies/human-acceleration/model.py:MODS.breath, deltas FD-B01"
 maturity = "M2"
-status = "PROPOSED"
+status = "AUTHOR-ADOPTED (Working mechanism, W1, author decision 2026-12-06 (issue #17)); Drive write pending: lab/studies/human-acceleration/CANON_WRITEBACK.md section 4 A1"
 
 [[row]]
 id = "FD-B02"
@@ -85,7 +86,7 @@ canon = "Wild Zones 08_BURN_SOURCE_MAP A6:G6 (East Africa, ~Y35, ESTABLISHED)"
 where = "lab/studies/human-acceleration/model.py:MODS.heart, deltas FD-B02"
 needs = ["FD-B03"]
 maturity = "M2"
-status = "PROPOSED"
+status = "AUTHOR-ADOPTED (Working mechanism, W1, author decision 2026-12-06 (issue #17)); Drive write pending: lab/studies/human-acceleration/CANON_WRITEBACK.md section 4 A1"
 
 [[row]]
 id = "FD-B03"
@@ -95,56 +96,58 @@ evidence = "SPECULATIVE"
 canon = "Wild Zones 08_BURN_SOURCE_MAP A7:G7 (Azores, ~Y45, ESTABLISHED)"
 where = "lab/studies/human-acceleration/model.py:MODS.vascular"
 maturity = "M2"
-status = "PROPOSED"
+status = "AUTHOR-ADOPTED (Working mechanism, W1, author decision 2026-12-06 (issue #17)); Drive write pending: lab/studies/human-acceleration/CANON_WRITEBACK.md section 4 A1"
 
 [[row]]
 id = "FD-B04"
 kind = "DELTA"
-title = "The Web: organ-suspending, load-spreading, energy-returning connective net; carries standing load (the stack has no muscle mod)"
+title = "The Web: organ-suspending, load-spreading, energy-returning connective net; carries standing load (the stack has no muscle mod; extension adopted, W1)"
 evidence = "SPECULATIVE"
 canon = "Wild Zones 08_BURN_SOURCE_MAP A8:G8 (Guiana, ~Y60, ESTABLISHED)"
 where = "lab/studies/human-acceleration/model.py:MODS.web"
 maturity = "M2"
-status = "PROPOSED"
+status = "AUTHOR-ADOPTED (Working mechanism, W1, author decision 2026-12-06 (issue #17)); Drive write pending: lab/studies/human-acceleration/CANON_WRITEBACK.md section 4 A1"
 
 [[row]]
 id = "FD-B05"
 kind = "DELTA"
-title = "Bone (Bone Mod): fibre-wound dense bone, thicker discs, pressure-wet cartilage"
+title = "Bone (Bone Mod): fibre-wound dense bone, thicker discs, pressure-wet cartilage; covers hours-long standing (extension adopted, W1)"
 evidence = "SPECULATIVE"
 canon = "Wild Zones 08_BURN_SOURCE_MAP A9:G9 (Gobi, ~Y75, ESTABLISHED)"
 where = "lab/studies/human-acceleration/model.py:MODS.bone, deltas FD-B05"
 needs = ["FD-B04"]
 maturity = "M2"
-status = "PROPOSED"
+status = "AUTHOR-ADOPTED (Working mechanism, W1, author decision 2026-12-06 (issue #17)); Drive write pending: lab/studies/human-acceleration/CANON_WRITEBACK.md section 4 A1"
 
 [[row]]
 id = "FD-B06"
 kind = "DELTA"
 title = "Deep Blood (Blood / Metabolic Mod): tissue globins, buffering, commanded low-power rest"
 evidence = "SPECULATIVE"
-canon = "Wild Zones 08_BURN_SOURCE_MAP A10:G10 (Mariana, ~Y95, ESTABLISHED); 'Deep Blood' is a working short name"
+canon = "Wild Zones 08_BURN_SOURCE_MAP A10:G10 (Mariana, ~Y95, ESTABLISHED); 'Deep Blood' adopted as the everyday name (W3), to Culture 40 row 4"
 where = "lab/studies/human-acceleration/model.py:MODS.metabolic, deltas FD-B06"
 maturity = "M2"
-status = "PROPOSED"
+status = "AUTHOR-ADOPTED (Working mechanism, W1, author decision 2026-12-06 (issue #17)); Drive write pending: lab/studies/human-acceleration/CANON_WRITEBACK.md section 4 A1"
 
 [[row]]
 id = "FD-B07"
 kind = "DELTA"
-title = "Neural Cradle: baffled brain cushion, self-regulating eye pressure, low-flow-tolerant neurons"
+title = "Neural Cradle: baffled brain and inner-ear cushion with head-neck stabilisation, self-regulating eye pressure, peripheral protective reflexes under low cerebral flow"
 evidence = "SPECULATIVE"
-canon = "Wild Zones 08_BURN_SOURCE_MAP A11:G11 (~Y120; source OPEN in canon)"
+canon = "Wild Zones 08_BURN_SOURCE_MAP A11:G11 (~Y120; source OPEN in canon, composite Tibet Balance / Atacama Sight / Iceland Reflex favoured, W4, WORKING not LOCKED); Wild Zones 03 rows 07-09; Timeline T041 (neck protection)"
 where = "lab/studies/human-acceleration/model.py:MODS.neural"
 maturity = "M2"
-status = "PROPOSED"
+status = "AUTHOR-ADOPTED (Working mechanism, W1, author decision 2026-12-06 (issue #17)); Drive write pending: lab/studies/human-acceleration/CANON_WRITEBACK.md section 4 A1"
 
 [[row]]
 id = "REQ-S1"
 kind = "REQUIREMENT"
-title = "Every burn station is a couch aligned with thrust: 10 G is flown lying down, because no heart pressure lifts blood 0.3 m at 10 G"
+title = "Every burn station is a couch aligned with thrust: 10 G is flown lying down, because no heart pressure lifts blood 0.3 m at 10 G (a crew requirement; 10 G for 60 s stays a conditional Fortress-F emergency case, not a WSI-1.1 ship capability)"
 evidence = "THEORY"
 where = "lab/studies/human-acceleration/model.py:deltas FD-B02"
-status = "PROPOSED"
+check = "lab/studies/human-acceleration/tests/test_model.py:test_column_is_rho_g_h"
+maturity = "M3"
+status = "AUTHOR-ADOPTED (crew requirement inside PROVISIONAL crew_emergency_case, W2, author decision 2026-12-06 (issue #17)); Drive write pending: lab/studies/human-acceleration/CANON_WRITEBACK.md section 4 D1"
 
 [[row]]
 id = "SB-S1"
