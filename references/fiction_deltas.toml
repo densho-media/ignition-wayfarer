@@ -75,7 +75,7 @@ evidence = "SPECULATIVE"
 canon = "Wild Zones 08_BURN_SOURCE_MAP A5:G5 (Arnhem, ~Y25, ESTABLISHED); mechanism is this program's"
 where = "lab/studies/human-acceleration/model.py:MODS.breath, deltas FD-B01"
 maturity = "M2"
-status = "AUTHOR-ADOPTED (Working mechanism, W1, author decision 2026-12-06 (issue #17)); Drive write pending: lab/studies/human-acceleration/CANON_WRITEBACK.md section 4 A1"
+status = "CANON (Working mechanism; written 2026-12-07 to Technology 30_BIOTECH_BIOMODS rows 14-22, author decisions W1-W7 2026-12-06, issue #17)"
 
 [[row]]
 id = "FD-B02"
@@ -86,7 +86,7 @@ canon = "Wild Zones 08_BURN_SOURCE_MAP A6:G6 (East Africa, ~Y35, ESTABLISHED)"
 where = "lab/studies/human-acceleration/model.py:MODS.heart, deltas FD-B02"
 needs = ["FD-B03"]
 maturity = "M2"
-status = "AUTHOR-ADOPTED (Working mechanism, W1, author decision 2026-12-06 (issue #17)); Drive write pending: lab/studies/human-acceleration/CANON_WRITEBACK.md section 4 A1"
+status = "CANON (Working mechanism; written 2026-12-07 to Technology 30_BIOTECH_BIOMODS rows 14-22, author decisions W1-W7 2026-12-06, issue #17)"
 
 [[row]]
 id = "FD-B03"
@@ -96,7 +96,7 @@ evidence = "SPECULATIVE"
 canon = "Wild Zones 08_BURN_SOURCE_MAP A7:G7 (Azores, ~Y45, ESTABLISHED)"
 where = "lab/studies/human-acceleration/model.py:MODS.vascular"
 maturity = "M2"
-status = "AUTHOR-ADOPTED (Working mechanism, W1, author decision 2026-12-06 (issue #17)); Drive write pending: lab/studies/human-acceleration/CANON_WRITEBACK.md section 4 A1"
+status = "CANON (Working mechanism; written 2026-12-07 to Technology 30_BIOTECH_BIOMODS rows 14-22, author decisions W1-W7 2026-12-06, issue #17)"
 
 [[row]]
 id = "FD-B04"
@@ -106,7 +106,7 @@ evidence = "SPECULATIVE"
 canon = "Wild Zones 08_BURN_SOURCE_MAP A8:G8 (Guiana, ~Y60, ESTABLISHED)"
 where = "lab/studies/human-acceleration/model.py:MODS.web"
 maturity = "M2"
-status = "AUTHOR-ADOPTED (Working mechanism, W1, author decision 2026-12-06 (issue #17)); Drive write pending: lab/studies/human-acceleration/CANON_WRITEBACK.md section 4 A1"
+status = "CANON (Working mechanism; written 2026-12-07 to Technology 30_BIOTECH_BIOMODS rows 14-22, author decisions W1-W7 2026-12-06, issue #17)"
 
 [[row]]
 id = "FD-B05"
@@ -117,27 +117,27 @@ canon = "Wild Zones 08_BURN_SOURCE_MAP A9:G9 (Gobi, ~Y75, ESTABLISHED)"
 where = "lab/studies/human-acceleration/model.py:MODS.bone, deltas FD-B05"
 needs = ["FD-B04"]
 maturity = "M2"
-status = "AUTHOR-ADOPTED (Working mechanism, W1, author decision 2026-12-06 (issue #17)); Drive write pending: lab/studies/human-acceleration/CANON_WRITEBACK.md section 4 A1"
+status = "CANON (Working mechanism; written 2026-12-07 to Technology 30_BIOTECH_BIOMODS rows 14-22, author decisions W1-W7 2026-12-06, issue #17)"
 
 [[row]]
 id = "FD-B06"
 kind = "DELTA"
 title = "Deep Blood (Blood / Metabolic Mod): tissue globins, buffering, commanded low-power rest"
 evidence = "SPECULATIVE"
-canon = "Wild Zones 08_BURN_SOURCE_MAP A10:G10 (Mariana, ~Y95, ESTABLISHED); 'Deep Blood' adopted as the everyday name (W3), to Culture 40 row 4"
+canon = "Wild Zones 08_BURN_SOURCE_MAP A10:G10 (Mariana, ~Y95, ESTABLISHED); 'Deep Blood' is the everyday name (Culture 40_BODY_BIOMOD F4, 98 row 28)"
 where = "lab/studies/human-acceleration/model.py:MODS.metabolic, deltas FD-B06"
 maturity = "M2"
-status = "AUTHOR-ADOPTED (Working mechanism, W1, author decision 2026-12-06 (issue #17)); Drive write pending: lab/studies/human-acceleration/CANON_WRITEBACK.md section 4 A1"
+status = "CANON (Working mechanism; written 2026-12-07 to Technology 30_BIOTECH_BIOMODS rows 14-22, author decisions W1-W7 2026-12-06, issue #17)"
 
 [[row]]
 id = "FD-B07"
 kind = "DELTA"
 title = "Neural Cradle: baffled brain and inner-ear cushion with head-neck stabilisation, self-regulating eye pressure, peripheral protective reflexes under low cerebral flow"
 evidence = "SPECULATIVE"
-canon = "Wild Zones 08_BURN_SOURCE_MAP A11:G11 (~Y120; source OPEN in canon, composite Tibet Balance / Atacama Sight / Iceland Reflex favoured, W4, WORKING not LOCKED); Wild Zones 03 rows 07-09; Timeline T041 (neck protection)"
+canon = "Wild Zones 08_BURN_SOURCE_MAP A11:G11 (~Y120; source OPEN in canon, composite Tibet Balance / Atacama Sight / Iceland Reflex WORKING since 2026-12-07 (DEC-WZ-020), not LOCKED); Wild Zones 03 rows 07-09; Timeline T041 (neck protection)"
 where = "lab/studies/human-acceleration/model.py:MODS.neural"
 maturity = "M2"
-status = "AUTHOR-ADOPTED (Working mechanism, W1, author decision 2026-12-06 (issue #17)); Drive write pending: lab/studies/human-acceleration/CANON_WRITEBACK.md section 4 A1"
+status = "CANON (Working mechanism; written 2026-12-07 to Technology 30_BIOTECH_BIOMODS rows 14-22, author decisions W1-W7 2026-12-06, issue #17)"
 
 [[row]]
 id = "REQ-S1"
@@ -147,7 +147,7 @@ evidence = "THEORY"
 where = "lab/studies/human-acceleration/model.py:deltas FD-B02"
 check = "lab/studies/human-acceleration/tests/test_model.py:test_column_is_rho_g_h"
 maturity = "M3"
-status = "AUTHOR-ADOPTED (crew requirement inside PROVISIONAL crew_emergency_case, W2, author decision 2026-12-06 (issue #17)); Drive write pending: lab/studies/human-acceleration/CANON_WRITEBACK.md section 4 D1"
+status = "CANON (crew requirement inside PROVISIONAL crew_emergency_case; written 2026-12-07 to S&E 12_HABITAT_LAYOUT rows 31-33 and Technology 30 row 16, author decision W2, issue #17)"
 
 [[row]]
 id = "SB-S1"
