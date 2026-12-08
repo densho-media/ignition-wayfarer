@@ -151,7 +151,8 @@ def structure(c, s):
     sleeves(c, s, [(m['p0'], m['p1'], m['r']) for m in M if m['fam'] in DRAWN], 'Arch_Casing_Sleeves_Structure',
             'primary members through the casing (CL-01)')
     for k, v in hrep.items():
-        obj[f'hardening_{k}'] = f"{v['problem']}: {v['clipped']} members clipped or repointed, {v['added']} added ({v['added_kg']/1e3:.2f} t added, {v['removed_kg']/1e3:.2f} t removed)"
+        obj[f'hardening_{k}'] = (f"{v['problem']}: {v['resized']} members re-sized to the PSA hardened record (+{v['added_kg']/1e3:.2f} t)" if 'resized' in v else
+                                 f"{v['problem']}: {v['clipped']} members clipped or repointed, {v['added']} added ({v['added_kg']/1e3:.2f} t added, {v['removed_kg']/1e3:.2f} t removed)")
 
 
 def _hardening(s):

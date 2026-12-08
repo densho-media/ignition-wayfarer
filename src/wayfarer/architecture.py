@@ -259,6 +259,15 @@ def hardened_members(s):
                         if math.dist(c, q[end]) < 3.0:
                             q[end] = c
         M = out+added
+    portal = {e['id'] for e in H.get('keepout', []) if e.get('land') == 'portal'}
+    for e in H.get('resize', []):                # the verified record's sections (PSA hardening sizing), last so every span is final
+        R = rep.setdefault(e['id'], dict(problem='SH-03' if e['group'].startswith('collar') else 'WSI-P27', clipped=0, added=0, added_kg=0.0,
+                                         removed_kg=0.0, resized=0))
+        for k, m in enumerate(M):
+            if m['group'] != e['group'] or m['i'] == -1 or (e.get('spans') == 'portal' and m.get('hardening') not in portal):
+                continue
+            R['added_kg'] += tube(m['p0'], m['p1'], e['r'], e['t'], m['mat'])-tube(m['p0'], m['p1'], m['r'], m['t'], m['mat'])
+            R['resized'] += 1; M[k] = dict(m, r=e['r'], t=e['t'])
     return M, rep
 
 
