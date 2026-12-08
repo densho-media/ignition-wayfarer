@@ -245,6 +245,10 @@ it into the production frame (AFT at -L/2; the WSI frame is shifted -33.244 m; t
   After hardening the vehicle inspection finds no OPEN contact: the spine bay-15 diagonal that crossed the storeroom face (CL-09) is
   replaced by two K-braces landing at r 5.30 (SH-09 at az 66, SH-10 at az 4, one per sector panel round the room); the rest are
   declared penetrations and mounts.
+  The drawn sections are those of PSA's hardened verification record P4_WSI11i2h_byp (PSA 23b015f), which PSA closed on this same
+  hardening: `[[resize]]` entries in `structure_hardening.toml` carry the SH-03 farm-collar fix (collar:18-20 radius x 1.5, without it
+  the shelter links drop the robust lambda below 2.2), the re-sized deck:15-b4 and frame:16 groups, the portal-landed diag:16 and keel:17
+  spans and the 39.9 mm SH-03 ring wall (issue #22; members +5.3 t, inside the booked hardening rows; the keel:17 portal spans carry 3 % more wall than the record for the drawn span lengths).
 - Utility separation (owner brief 2026-12-03 section 7, `wsi/separation.py` (WSI branch, lab/studies/wsi-architecture)): three trunk hatches (between the ring ports,
   between ring B and the refuge, 2 m forward of the store port; 0.938 m clear, `crew_transfer.trunk_hatches`), ring A fed from the aft
   manifold and ring B back-fed from the forward manifold (isolation at both, `hub_services.toml` houses), local ring stores (138 kWh,

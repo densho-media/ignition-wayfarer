@@ -1,0 +1,85 @@
+{
+ "task": "issue #22 hardening reconcile",
+ "model_base": "d5869fd",
+ "record": "P4_WSI11i2h_byp@56bcb3c (PSA 23b015f)",
+ "evidence_class": "numerical verification (beam FE, PROTOTYPE allowables)",
+ "main": {
+  "ref": "960fa18",
+  "members_t": 1645.99,
+  "lam_min": 1.855,
+  "f1_Hz": {
+   "1.0": 0.1059
+  },
+  "verification_ok": null,
+  "umax": null,
+  "thrust_limit_MN": null,
+  "bypass_lam_dmg": null
+ },
+ "prod": {
+  "ref": "960fa18",
+  "members_t": 1650.99,
+  "lam_min": 2.966,
+  "f1_Hz": {
+   "1.0": 0.106,
+   "0.75": 0.1229,
+   "0.5": 0.138,
+   "0.25": 0.1467,
+   "0.0": 0.1576
+  },
+  "verification_ok": true,
+  "umax": 0.9674809308139861,
+  "thrust_limit_MN": {
+   "strength": 22.502524140077483,
+   "governing": "rail:02",
+   "robust_lambda_2_2": 29.350757153093593,
+   "note": "at this mass distribution; above it the structure needs re-sizing or Fortress-F"
+  },
+  "bypass_lam_dmg": {
+   "-55.25": 1.751,
+   "0.75": 1.504,
+   "56.75": 1.536
+  }
+ },
+ "fda_s1": {
+  "ref": "960fa18",
+  "members_t": 1651.07,
+  "lam_min": 3.865,
+  "f1_Hz": {
+   "1.0": 0.0951,
+   "0.75": 0.0966,
+   "0.5": 0.0976,
+   "0.25": 0.0995,
+   "0.0": 0.1047
+  },
+  "verification_ok": true,
+  "umax": 0.9036683387766219,
+  "thrust_limit_MN": {
+   "strength": 24.091541184434348,
+   "governing": "pickup",
+   "robust_lambda_2_2": 38.24797126149821,
+   "note": "at this mass distribution; above it the structure needs re-sizing or Fortress-F"
+  },
+  "bypass_lam_dmg": null
+ },
+ "fda_s2": {
+  "ref": "960fa18",
+  "members_t": 1651.21,
+  "lam_min": 4.032,
+  "f1_Hz": {
+   "1.0": 0.0914,
+   "0.75": 0.0948,
+   "0.5": 0.0959,
+   "0.25": 0.098,
+   "0.0": 0.1034
+  },
+  "verification_ok": false,
+  "umax": 0.9253655465053467,
+  "thrust_limit_MN": {
+   "strength": 23.526662606927484,
+   "governing": "pickup",
+   "robust_lambda_2_2": 39.89504465513108,
+   "note": "at this mass distribution; above it the structure needs re-sizing or Fortress-F"
+  },
+  "bypass_lam_dmg": null
+ }
+}

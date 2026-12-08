@@ -29,7 +29,7 @@ x = [72.973, 76.273]
 r = 3.66
 groups = ["deck:15*", "tie:15", "diag:15*", "frame:15*"]
 land = "ring"
-ring = { r = 3.66, tube_r = 0.30, t = 0.030, mat = "ALLI2195" }
+ring = { r = 3.66, tube_r = 0.30, t = 0.039912219277853336, mat = "ALLI2195" }   # wall from the PSA hardened record (23b015f; first-order 0.030)
 reason = "WSI-P27/CL-09: deck 15 members through the storm shelter and its racks"
 problem = "WSI-P27"
 
@@ -150,3 +150,55 @@ r = 5.30
 longeron = { tube_r = 0.21, t = 0.0045, mat = "ALLI2195" }
 reason = "WSI-1.1 CL-09: second bay-15 sector diagonal through the walk-in storeroom"
 problem = "WSI-P27"
+
+# Issue #22 (2026-12-08): the member sections of the PSA hardened verification record P4_WSI11i2h_byp@56bcb3c (PSA 23b015f), which PSA
+# closed on exactly this hardening (same hardened_members, SH-01..10). Production drew the unhardened it2 sections; these entries carry the
+# record's re-sized groups, so the drawn structure is the verified one. Applied last in architecture.hardened_members: `group` matches the
+# PSA group; `spans = "portal"` applies only to the spans a portal keepout (SH-04/05/06) cut back (PSA's "-hp" groups). Values are PSA's,
+# unrounded. The SH-03 ring wall above is the same record's. Mass: the WSI-1.1 booked line (1,764.3 + 27.7 + 10.4 t) still bounds it.
+# SH-03 requirement: its fixed shelter bulkhead links put the forward collar (az 30, r 34-36) into a lateral mode, lambda 1.19, unless
+# collar:18-20 grow to 1.5 x radius (+2.2 t); PSA verified lambda 2.97-3.19 with it.
+[[resize]]
+id = "SH-R1"
+group = "collar:18"
+r = 0.17766701388852893
+t = 0.004835348324331803
+reason = "SH-03 farm-collar lateral mode: radius x 1.5 (PSA 23b015f)"
+[[resize]]
+id = "SH-R2"
+group = "collar:19"
+r = 0.14787107963516033
+t = 0.004342824699476844
+reason = "SH-03 farm-collar lateral mode: radius x 1.5 (PSA 23b015f)"
+[[resize]]
+id = "SH-R3"
+group = "collar:20"
+r = 0.16177776707608654
+t = 0.004342824699476844
+reason = "SH-03 farm-collar lateral mode: radius x 1.5 (PSA 23b015f)"
+[[resize]]
+id = "SH-R4"
+group = "deck:15-b4"
+r = 0.33683995250063714
+t = 0.0047015542820735235
+reason = "strength after the SH-03 deck clip (PSA hardening sizing)"
+[[resize]]
+id = "SH-R5"
+group = "frame:16"
+r = 0.16044653469285786
+t = 0.0031878468215590545
+reason = "strength after the SH-04/05/06 portals (PSA hardening sizing)"
+[[resize]]
+id = "SH-R6"
+group = "diag:16"
+spans = "portal"
+r = 0.1226921813218696
+t = 0.0036775577161819017
+reason = "diagonal spans landed on the SH-04/05/06 portals (PSA diag:16-hp)"
+[[resize]]
+id = "SH-R7"
+group = "keel:17"
+spans = "portal"
+r = 0.18347929749779593
+t = 0.0032218983190706   # PSA keel:17-hp 0.003128 x 1.03: on the production frame shift these spans reach shell utilisation 1.004 (issue #22 FE)
+reason = "keel spans landed on the SH-04 portal (PSA keel:17-hp, +3 % wall for the drawn span lengths)"
