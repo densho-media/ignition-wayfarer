@@ -2,7 +2,7 @@
 | Lab entry | |
 | --- | --- |
 | Kind | Study |
-| Status | SUPERSEDED by fiji-drive-architecture (Distributed Fiji Crown, production since d5869fd; issue #34, owner decision D2 on the consolidation PR); the Vertex drive it tested is PARKED (vertex-closure, vertex-compact-engine) |
+| Status | SUPERSEDED by fiji-drive-architecture (the Distributed Fiji Crown, production since d5869fd, 2026-12-08); the Vertex drive it tested is PARKED (vertex-closure, vertex-compact-engine) |
 | Question | Which declared breakthroughs, and how few, make the Vertex drive close? |
 | Model base | main 279a612; T00 calculators and results at 030fc14 (claude/project-thread-9rsgog, Feasibility Gate 2), T05 results at f497778 (claude/project-thread-ctwplp, Gate 2), as versioned read-only imports |
 | Branch | claude/project-thread-oul6bx, 2026-11-10 |

@@ -2,7 +2,7 @@
 | Lab entry | |
 | --- | --- |
 | Kind | Variant |
-| Status | SUPERSEDED by fiji-drive-architecture (Distributed Fiji Crown, production since d5869fd; issue #34, owner decision D2 on the consolidation PR) |
+| Status | SUPERSEDED by fiji-drive-architecture (the Distributed Fiji Crown, production since d5869fd, 2026-12-08) |
 | Question | Can a pulsed D-3He drive with one Fiji magnetic nozzle fly four 0.016 c burns without refuelling? |
 | Model base | main 92b83f0 |
 | Salvaged from | claude/project-thread-8e13aa @ ec5717d, 2026-11-06 |

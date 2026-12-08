@@ -2,7 +2,7 @@
 | Lab entry | |
 | --- | --- |
 | Kind | Study |
-| Status | SUPERSEDED by fiji-drive-architecture (Distributed Fiji Crown, production since d5869fd; issue #34, owner decision D2 on the consolidation PR); the four-burn mission arithmetic lives on in fiji_crown.json |
+| Status | SUPERSEDED by fiji-drive-architecture (the Distributed Fiji Crown, production since d5869fd, 2026-12-08); the four-burn mission arithmetic lives on in fiji_crown.json |
 | Question | What drive and ship can fly four 0.016 c burns without refuelling, by technology tier? |
 | Model base | main 92b83f0 |
 | Salvaged from | claude/project-thread-plvziu @ e60ad2b (same files on 8e13aa), 2026-11-06 |

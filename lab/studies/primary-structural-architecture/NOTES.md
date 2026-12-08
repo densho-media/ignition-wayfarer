@@ -41,7 +41,7 @@ python3 lab/studies/hardening-reconcile/scripts/verify_fe.py 72f6af6 prod
 
 The study scripts import `psa_env` and run the archived tools from `frozen/`; no branch, worktree or fetch is needed. Reruns write their
 outputs into the frozen workspace (`results/`, `inputs/`), which `.gitignore` keeps out of Git; a rerun of an archived closure shows
-as a modified file. Checked by issue #34 on a clone without the development branches: `r3_mass` and `fe_fda CUR S1` reproduce the
+as a modified file. The tools stamp `psa_code_sha` with the checkout's HEAD; the code itself is d6c7861's. Checked by issue #34 on a clone without the development branches: `r3_mass` and `fe_fda CUR S1` reproduce the
 committed results to floating-point noise (|d| < 1e-8 relative), `diff_hardening` reproduces its member diff.
 
 Not archived (listed in the manifest or absent from every branch):

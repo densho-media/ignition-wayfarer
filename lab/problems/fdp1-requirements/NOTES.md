@@ -2,7 +2,7 @@
 | Lab entry | |
 | --- | --- |
 | Kind | Problem map |
-| Status | SUPERSEDED by fiji-drive-architecture (Distributed Fiji Crown, production since d5869fd; issue #34, owner decision D2 on the consolidation PR) |
+| Status | SUPERSEDED by fiji-drive-architecture (the Distributed Fiji Crown, production since d5869fd, 2026-12-08) |
 | Question | Where and how badly does FDP-1 fail (why 0.016 c x4 closes but 1 g does not)? Problems only, no solutions. |
 | Model base | main e251f7c |
 | Salvaged from | claude/project-thread-k6fuel @ a8a1a86, 2026-11-06 |
