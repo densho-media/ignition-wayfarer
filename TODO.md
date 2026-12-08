@@ -302,15 +302,12 @@ production check reports it. None is silently accepted, and none changes canon o
 - [ ] **WSI-1.1 interfaces (2026-12-03, `wsi/interfaces.py`).** The 32 designed rotor gaps all hold their allowance stacks (station load
       59.7 kN, magnetic bearings >= 6.2 MN/m per station; drum gap needs 26.5 of 30 mm). Touchdown clearance is fully allocated (margin 0):
       bearing stiffness and the 2 mm control margin are requirements, not results. ECLSS ducts 5.8 m/s, 707 Pa (PROTOTYPE sizes).
-- [ ] **WSI-1.1 hardened structure record (PSA 23b015f, 2026-12-04).** PSA re-applied SH-01..10 on the it2 sections: the SH-03 shelter links
-      at research X 107.65/109.25 excite a lateral mode of the forward collar (az 30, r 34-36, X 141-197) and drop lambda to 1.19 unless
-      collar:18-20 grow to 1.5 x radius (+2.2 t); the re-closed hardened record P4_WSI11i2h_byp is 1,756.5 t with the SH members inside
-      (lambda 2.97-3.19, f1 0.106/0.158 Hz, bypass lambda_dmg >= 1.50). WSI-1.1 keeps its booked line (1,764.3 t it2 + SH-01..10 27.7 t +
-      SH-03 path 10.4 t), which bounds the verified record by about 33 t, so the converged point stands (16,355.9 t after T1-B). Production still draws the it2
-      sections and carries SH-03 as a mass row only; the collar:18-20 fix is a requirement of SH-03 and enters production with the next
-      structure promotion, together with the hardened member sizes (member indices of structure_hardening.toml must be re-mapped).
-      DEVELOPMENT LIMITATION (release gate 2026-12-04): as drawn (it2 sections + SH geometry, collar:18-20 at it2 radius) the SH-03 collar
-      mode is PSA's lambda 1.19 case; the booked mass does not implement the fix.
+- [ ] **Structure above the verified thrust (issue #22, `lab/studies/hardening-reconcile/REPORT.md`).** Production now draws the PSA
+      hardened record's sections (SH-03 collar:18-20 fix and the re-sized groups, `[[resize]]` in `structure_hardening.toml`); verified
+      as drawn at 21.77 MN: lambda 2.97, f1 0.106 / 0.158 Hz, utilisation 0.97, bypass 1.75 / 1.50 / 1.54. Open, by successor: SR-22-1 the
+      structure carries ~22.5 MN (23.5-24.1 MN with the Fiji district), so the FDA 46.1 MN / 1.5 g ratings need Fortress-F (XR-1) or a
+      re-sized structure, enforced by the R8-1 trip; SR-22-2 the 1,100 t district lowers f1 to 0.091-0.095 Hz (target 0.105; screening
+      placement): re-close on a WSI-placed FDA snapshot or move the R5 notch; SR-22-3 pickups govern at 0.90-0.93 with the district.
 - [ ] **R9 requirements (owner decisions 2026-12-04, `lab/studies/wsi-architecture/R9_ASSESSMENT.md`, release record section 5).** OD1: S-HUB cut (DC-5)
       accepted residual risk with the R9-D sleeve and separation items 2-5. OD2: R9-A crush stops adopted (144, 2.5 t; gap 0.30 m vs worst
       travel 240 mm, no restraint in ordinary operation); crush-stroke absorption >= the 502 kN case at every station stays a PSA sizing

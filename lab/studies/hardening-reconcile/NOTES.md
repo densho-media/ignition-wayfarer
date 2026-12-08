@@ -2,7 +2,7 @@
 | Lab entry | |
 | --- | --- |
 | Kind | Study |
-| Status | ACTIVE (production change in the issue #22 pull request) |
+| Status | ACTIVE (production change in the issue #22 pull request; evidence references/evidence/hardening_reconcile_22.json) |
 | Question | Structural follow-through 2 (issue #22): does the drawn production structure after the FDA release (#21) match the PSA hardened verification record of WSI-1.1, and does it pass that verification as drawn? |
 | Model base | main d5869fd (FDA release); PSA archive d6c7861 (record 23b015f, hardening 53c7a74); WSI-1.1 it2 snapshot 56bcb3c |
 | Salvaged from | none; tools import the PSA archive on `claude/cloud/primary-structural-architecture` @ d6c7861 |
