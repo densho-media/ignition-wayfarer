@@ -6,7 +6,7 @@ Members are matched by rounded end points after the research -> production frame
 import json, math, os, sys
 from collections import defaultdict
 from pathlib import Path
-HERE = Path(__file__).resolve().parent; ROOT = HERE.parents[1]
+HERE = Path(__file__).resolve().parents[1]; ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT/'src'/'wayfarer')); sys.path.insert(0, str(ROOT/'src'/'wayfarer'/'components'))
 import spec, architecture
 PSA = Path(os.environ.get('PSA_ROOT', ROOT.parent/'psa'/'work'/'primary-structural-architecture'))
@@ -59,7 +59,7 @@ out = dict(
     by_group={g: dict(n=v['n'], prod_t=round(v['prod_t'], 2), rec_t=round(v['rec_t'], 2), delta_t=round(v['rec_t']-v['prod_t'], 2)) for g, v in sorted(by_group.items(), key=lambda kv: -abs(kv[1]['rec_t']-kv[1]['prod_t']))},
     delta_members_t=round(sum(v['rec_t']-v['prod_t'] for v in by_group.values()), 2),
 )
-(HERE/'results').mkdir(exist_ok=True); (HERE/'results'/'diff.json').write_text(json.dumps(out, indent=1))
+(HERE/'results').mkdir(exist_ok=True); (HERE/'results'/f"diff_{os.environ.get('DIFF_LABEL', 'branch')}.json").write_text(json.dumps(out, indent=1))
 print(json.dumps({k: v for k, v in out.items() if k != 'by_group'}, indent=1))
 for g, v in list(out['by_group'].items())[:25]: print(g, v)
 
@@ -80,7 +80,7 @@ for g in sorted(set(GP) | set(GR)):
                    rec=None if not b else dict(n=b['n'], L=round(b['L'], 2), t=round(b['t'], 3), sec=sorted(b['sec'])))
 out['group_differences'] = rows
 out['delta_by_group_t'] = round(sum((GR[g]['t'] if g in GR else 0)-(GP[g]['t'] if g in GP else 0) for g in rows), 2)
-(HERE/'results'/'diff.json').write_text(json.dumps(out, indent=1))
+(HERE/'results'/f"diff_{os.environ.get('DIFF_LABEL', 'branch')}.json").write_text(json.dumps(out, indent=1))
 print('groups differing', len(rows), 'delta', out['delta_by_group_t'])
 for g, v in rows.items():
     print(g, 'P', v['prod'] and (v['prod']['n'], v['prod']['L'], v['prod']['t'], v['prod']['sec'][:3]), '| R', v['rec'] and (v['rec']['n'], v['rec']['L'], v['rec']['t'], v['rec']['sec'][:3]))
