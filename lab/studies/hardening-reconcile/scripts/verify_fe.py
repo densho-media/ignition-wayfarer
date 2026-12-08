@@ -86,13 +86,18 @@ def run(ref, case):
         import handoff3 as h3
         b.attach(hs[0]['cfg']['bodies']); V, env, u = h3.verify(b, hs, d)
         res['verification'] = V; res['verification_ok'] = all(v.get('ok') for v in V.values())
+        T = res['thrust_MN']; um = V['member_utilisation']['max']; lm = min(min(r['lam_static'], r['lam_follower']) for r in res['stability'])
+        res['production_overrides'] = info.get('production_overrides', {})
+        # linear: member forces scale with thrust for a fixed mass distribution (fortress-wsi method); ultimate factors are inside the check
+        res['thrust_limit_MN'] = dict(strength=T/um, governing=V['member_utilisation']['governing'], robust_lambda_2_2=lm*T/2.2,
+                                      note='at this mass distribution; above it the structure needs re-sizing or Fortress-F')
     if case == 'prod':
         res['bypass'] = bypass(b, hs)
     res['seconds'] = time.time()-t0
     (OUT/f'verify_{case}.json').write_text(json.dumps(res, indent=1, default=float))
     s = res['stability']
     print(case, 'members', round(res['members_t'], 1), 'lam min', round(min(min(r['lam_static'], r['lam_follower']) for r in s), 3),
-          'f1 full', round(s[0]['f1_Hz'], 4), 'ok', res.get('verification_ok'), 'bypass', {k: round(v['lam_dmg_min'], 2) for k, v in res.get('bypass', {}).items()},
+          'f1 full', round(s[0]['f1_Hz'], 4), 'ok', res.get('verification_ok'), 'umax', res.get('verification', {}).get('member_utilisation', {}).get('max'), 'limits', res.get('thrust_limit_MN'), 'bypass', {k: round(v['lam_dmg_min'], 2) for k, v in res.get('bypass', {}).items()},
           f"{res['seconds']:.0f}s", flush=True)
     return res
 

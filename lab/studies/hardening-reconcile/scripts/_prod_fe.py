@@ -41,6 +41,11 @@ def load(ref, snapshot=None, tag='prod'):
         d['snapshot'] = dict(d['snapshot'], body_snapshot=str(snapshot), read_from=None)
     p = PSA/'results/p3_closure'/f"P22_{tag}.json"; p.write_text(json.dumps(d))
     d, b, hs, bkw = cs3.load_case(str(p), None, None, None, {}, n=3)
+    # production sections that deliberately differ from the record (documented in structure_hardening.toml): take production's value
+    for g, secs in info['groups'].items():
+        if g in b.sec and len(secs) == 1 and secs[0][0] == b.sec[g]['mat'] and abs(secs[0][1]-b.sec[g]['r']) < 1e-9 and secs[0][2] != round(b.sec[g]['t'], 9):
+            info.setdefault('production_overrides', {})[g] = dict(record_t=b.sec[g]['t'], production_t=secs[0][2]); b.sec[g]['t'] = secs[0][2]
+    b.update_sections()
     # sections: every production group's section equals the FE group's (the record's)
     mism = {}
     for g, secs in info['groups'].items():

@@ -200,5 +200,5 @@ id = "SH-R7"
 group = "keel:17"
 spans = "portal"
 r = 0.18347929749779593
-t = 0.003128056620554162
-reason = "keel spans landed on the SH-04 portal (PSA keel:17-hp)"
+t = 0.0032218983190706   # PSA keel:17-hp 0.003128 x 1.03: on the production frame shift these spans reach shell utilisation 1.004 (issue #22 FE)
+reason = "keel spans landed on the SH-04 portal (PSA keel:17-hp, +3 % wall for the drawn span lengths)"
