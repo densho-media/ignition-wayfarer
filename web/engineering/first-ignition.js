@@ -4,7 +4,7 @@
 // in The Burn (localStorage wf-burnstack). Timing of the event and of people is PROTOTYPE (first_ignition.json "play").
 import { init } from './human-model.js';
 import { initWeek, newWeek, advance as weekStep, verdicts } from './week-model.js';
-import { couchParts, panoTurn } from './couch-scene.js';
+import { couchParts, panoTurn, couchEye, archGroup, stationFov } from './couch-scene.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -174,22 +174,29 @@ function buildScene() {
   const lap = new THREE.PointLight('#FFE9CF', 2.2, 2.5, 1.5); lap.position.set(0, 0.75, 0.25); sc.add(lap);
   // the body on the couch: chest, legs, arms on the armrests, the harness
   sc.add(ball(0.215, 0.135, 0.25, suit, 0, 0.09, -0.13), ball(0.19, 0.115, 0.2, suit, 0, 0.07, 0.2));
+  // legs and hands in the production couch's burn pose (human_g.json couch.joints and grip), or the study's
+  const J = H.couch.joints, G = H.couch.grip;
+  const hip = J ? J.hip : [0.1, 0.36], knee = J ? J.knee : [0.5, 0.74], ankle = J ? J.ankle : [0.27, 1.2], toe = J ? J.toe : [0.31, 1.4];
+  const hand = G ? [G[0] - 0.015, G[1] - 0.035, G[2] - 0.02] : [0.31, 0.175, 0.41], elbow = G ? [0.35, 0.085, G[2] - 0.27] : [0.345, 0.085, 0.07];
   for (const sx of [-1, 1]) {
-    sc.add(limb([sx * 0.11, 0.1, 0.36], [sx * 0.135, 0.5, 0.74], 0.075, suit), limb([sx * 0.135, 0.5, 0.74], [sx * 0.13, 0.27, 1.2], 0.06, suit));
-    sc.add(limb([sx * 0.25, 0.1, -0.24], [sx * 0.345, 0.085, 0.07], 0.052, suit), limb([sx * 0.345, 0.085, 0.07], [sx * 0.31, 0.15, 0.36], 0.044, suit));
-    sc.add(box(0.085, 0.05, 0.1, glove, sx * 0.31, 0.175, 0.41), limb([sx * 0.105, 0.2, -0.36], [sx * 0.02, 0.232, -0.04], 0.021, strap));
+    sc.add(limb([sx * 0.11, hip[0], hip[1]], [sx * 0.135, knee[0], knee[1]], 0.075, suit), limb([sx * 0.135, knee[0], knee[1]], [sx * 0.13, ankle[0], ankle[1]], 0.06, suit));
+    sc.add(limb([sx * 0.13, ankle[0], ankle[1] + 0.02], [sx * 0.13, toe[0], toe[1]], 0.05, glove));
+    sc.add(limb([sx * 0.25, 0.1, -0.24], [sx * elbow[0], elbow[1], elbow[2]], 0.052, suit), limb([sx * elbow[0], elbow[1], elbow[2]], [sx * hand[0], hand[1] - 0.025, hand[2] - 0.05], 0.044, suit));
+    sc.add(box(0.085, 0.05, 0.1, glove, sx * hand[0], hand[1], hand[2]));
+    if (!J) sc.add(limb([sx * 0.105, 0.2, -0.36], [sx * 0.02, 0.232, -0.04], 0.021, strap));   // the production couch draws its own harness
   }
-  sc.add(limb([-0.2, 0.15, 0.17], [0.2, 0.15, 0.17], 0.021, strap));
+  if (!J) sc.add(limb([-0.2, 0.15, 0.17], [0.2, 0.15, 0.17], 0.021, strap));
   // the acceleration couch of lab/studies/acceleration-couch (MODEL), the same parts the Blender variant draws; its screen is the display below
   sc.add(couchParts(THREE, H.couch.parts, { shell: mat('#C9CED4', { roughness: 0.5 }), gel: mat('#29384A', { roughness: 0.9 }), pad: mat('#1C2530', { roughness: 0.95 }),
     frame, accent: trim, strap, sensor: mat('#4FB8B2', { roughness: 0.6 }), screen: null }));
   S.screen = document.createElement('canvas'); S.screen.width = 1024; S.screen.height = 528;
   S.tex = new THREE.CanvasTexture(S.screen); S.tex.colorSpace = THREE.SRGBColorSpace;
-  const arch = new THREE.Group(); arch.position.set(0, 0.74, 0.3); arch.up.set(0, 0.25, -1); arch.lookAt(0, 0.3, -0.5); sc.add(arch);
-  arch.add(new THREE.Mesh(new THREE.PlaneGeometry(0.70, 0.36), new THREE.MeshBasicMaterial({ map: S.tex, toneMapped: false })), box(0.74, 0.40, 0.05, frame, 0, 0, -0.04));
+  const V = couchEye(THREE, H.couch), arch = archGroup(THREE, H.couch, V.eye), A = H.couch.arch; sc.add(arch);
+  arch.add(new THREE.Mesh(new THREE.PlaneGeometry(A ? A.size[0] : 0.70, A ? A.size[1] : 0.36), new THREE.MeshBasicMaterial({ map: S.tex, toneMapped: false })));
+  if (!A) arch.add(box(0.74, 0.40, 0.05, frame, 0, 0, -0.04));
   new THREE.TextureLoader().load(PANO, tex => { tex.mapping = THREE.EquirectangularReflectionMapping; tex.colorSpace = THREE.SRGBColorSpace; sc.background = tex; sc.backgroundIntensity = 0.85; panoTurn(THREE, sc, false); }, undefined, () => {});
-  S.eye = new THREE.Vector3(0, 0.3, -0.5); S.look = new THREE.Vector3(0, 0.72, 0.66);
-  S.camera.position.copy(S.eye); S.camera.up.set(0, 0.25, -1); S.camera.lookAt(S.look);
+  S.eye = V.eye; S.look = V.look;
+  S.camera.position.copy(S.eye); S.camera.up.copy(V.up); S.camera.lookAt(S.look);
   return S;
 }
 
@@ -289,7 +296,7 @@ function restart(body) { ui.sim = newSim({ body }); ui.sig = ''; ui.drawn = -1; 
 function resize() {
   const box = $('#ig-stage').getBoundingClientRect(); if (!renderer || !box.width) return;
   renderer.setPixelRatio(Math.min(box.width < 600 ? 1.5 : 1.75, devicePixelRatio || 1)); renderer.setSize(box.width, box.height, false);
-  S.camera.aspect = box.width / box.height; S.camera.fov = box.width < box.height ? 100 : 82; S.camera.updateProjectionMatrix();
+  S.camera.aspect = box.width / box.height; S.camera.fov = stationFov(box.width / box.height); S.camera.updateProjectionMatrix();
 }
 function frame(now) {
   requestAnimationFrame(frame);
