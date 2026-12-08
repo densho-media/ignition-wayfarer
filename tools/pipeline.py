@@ -241,10 +241,11 @@ def run(root=PROJECT, run_dir=None, target='all', previews='auto', views=WHOLE_S
         py = sys.executable
         if not step('spec', [py, root / 'src/wayfarer/spec.py'], parse_spec):
             return
+        # tools/testrun.py: the same modules and pass/fail as unittest, on every core with one spec validation (BDE #38)
         if test_names is None:
-            if not step('tests', [py, '-m', 'unittest', 'discover', '-s', root / 'tests', '-q']):
+            if not step('tests', [py, PROJECT / 'tools/testrun.py', '--root', root]):
                 return
-        elif test_names and not step('tests', [py, '-m', 'unittest', '-q', *test_names], cwd=root / 'tests'):
+        elif test_names and not step('tests', [py, PROJECT / 'tools/testrun.py', '--root', root, *test_names]):
             return
         build_args = ['--root', root] + (['--target', target] if target != 'all' else [])
         if not step('build', blender(root / 'src/wayfarer/build/build.py', *build_args)):

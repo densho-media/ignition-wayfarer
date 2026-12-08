@@ -47,7 +47,8 @@ def omega(s):
 
 def centers(s):
     """Ship-frame X of the two ring planes (layout.py datums)."""
-    return [layout.at(s, r) for r in s['prototype']['rotor_centers_x']]
+    o = layout.origins(s)
+    return [layout.at(s, r, o) for r in s['prototype']['rotor_centers_x']]
 
 
 def sweep_half(s):

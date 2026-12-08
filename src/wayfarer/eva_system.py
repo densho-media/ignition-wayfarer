@@ -15,6 +15,7 @@ outside it and stay PROVISIONAL / OPEN.
 """
 import json
 import math
+import operator
 from pathlib import Path
 import tomllib
 
@@ -93,11 +94,13 @@ def nnls(cols, target, iters=4000):
     """Non-negative least squares by projected gradient (small problems): x >= 0 minimising |A x - b|."""
     n = len(cols); x = [0.0]*n
     step = 1.0/(sum(sum(c*c for c in col) for col in cols) or 1.0)
+    # Same products summed in the same order as the plain loops (bit-identical results), with the rows and pairs bound once (BDE #38).
+    rows = [[col[i] for col in cols] for i in range(6)]; tgt = list(target); mul = operator.mul
     for _ in range(iters):
-        r = [sum(cols[j][i]*x[j] for j in range(n))-target[i] for i in range(6)]
-        for j in range(n):
-            x[j] = max(0.0, x[j]-step*sum(cols[j][i]*r[i] for i in range(6)))
-    r = [sum(cols[j][i]*x[j] for j in range(n))-target[i] for i in range(6)]
+        r = [sum(map(mul, row, x))-t for row, t in zip(rows, tgt)]
+        for j, col in enumerate(cols):
+            x[j] = max(0.0, x[j]-step*sum(map(mul, col, r)))
+    r = [sum(map(mul, row, x))-t for row, t in zip(rows, tgt)]
     return x, math.sqrt(sum(v*v for v in r))
 
 

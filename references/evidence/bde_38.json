@@ -1,0 +1,26 @@
+{
+ "task": "BDE #38 build and deployment efficiency",
+ "date": "2026-12-08",
+ "environment": "Claude Code cloud container, 4 vCPU, 15 GB, Python 3.13, Blender 5.2.2 (SHA-256 pinned, same as CI); software only, wall times are relative",
+ "base_commit": "b698231",
+ "measurements_s": {
+  "unit_suite_serial_unittest": {"before": 367.5, "after": 271.6, "tests": 536, "skipped": 1},
+  "unit_suite_tools_testrun_4_workers": {"before": 367.5, "after": 76.8},
+  "spec_load_validation": {"before": 9.4, "after": 4.8},
+  "test_production": {"before": 75.4, "after": 38.9},
+  "test_eva_system": {"before": 66.2, "after": 43.0},
+  "quick_pipeline_ci_shape": {"before_runs": [241.5, 268], "after": 177, "build_step_before": [221.3, 243.3], "build_step_after": 160.2},
+  "full_pipeline_gate_after": {"total": 582, "tests": 81.9, "build": 182.9, "inspect": 300.3}
+ },
+ "work_avoided": [
+  "layout.origins (every derived datum incl. blade sizing and zone lengths) was recomputed for each reference in a loop: about 7.6 million calls in one test, 5.8 million of them from hull_geometry.stations and habitat_ring.centers; now once per loop, and AFT/FWD read ship.length directly",
+  "EVA NNLS: same products and the same compensated float sum, with Python generator overhead removed (about 1.7x)",
+  "unit tests: four workers fork after one spec validation instead of one core"
+ ],
+ "equivalence": {
+  "pure_outputs": "spec.derived, layout.origins, hull/forward-shield stations, ring centres, blade, crew-transfer parts: identical JSON (sha256 1a4570b1f7814070) before and after",
+  "nnls": "80 random problems (including +/-0.0 and 1e6 scale) and the real near-suit/authority cases bit-identical (repr)",
+  "geometry": "quick and full pipeline geometry diff against baseline_fda6_release_integrated: 0 changed, 0 added, 0 removed, 0 links; references/p1_validation.json byte-identical after the full inspection",
+  "tests": "536 run, 0 failures, 1 skipped in both runners"
+ }
+}

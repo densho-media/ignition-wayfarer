@@ -63,28 +63,35 @@ def legacy_shift(s):
     return origin(s, 'AFT')-LEGACY_AFT_X
 
 
-def origin(s, datum):
+def origin(s, datum, table=None):
+    """One datum's ship X. `table` is an origins(s) result the caller already holds for this same spec (BDE #38: a loop over many
+    references resolves the datums once, not once per reference); AFT and FWD need only ship.length."""
+    if table is None:
+        if datum in FIXED:
+            L = s['ship']['length']['value']
+            return -L/2 if datum == 'AFT' else L/2
+        table = origins(s)
     try:
-        return origins(s)[datum]
+        return table[datum]
     except KeyError:
         raise ValueError(f'unknown layout datum {datum!r}') from None
 
 
-def x(s, datum, offset_m=0.0):
-    return origin(s, datum) + offset_m
+def x(s, datum, offset_m=0.0, table=None):
+    return origin(s, datum, table) + offset_m
 
 
 def is_ref(v):
     return isinstance(v, dict) and set(v) == REF_KEYS
 
 
-def at(s, ref):
+def at(s, ref, table=None):
     if not is_ref(ref):
         raise ValueError(f'position must be exactly {{datum, offset_m}}: {ref!r}')
     off = ref['offset_m']
     if isinstance(off, bool) or not isinstance(off, (int, float)) or not math.isfinite(off):
         raise ValueError(f'offset_m must be a finite number: {ref!r}')
-    return x(s, ref['datum'], off)
+    return x(s, ref['datum'], off, table)
 
 
 def ref(s, datum, x_m):
