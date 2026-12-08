@@ -9,7 +9,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parents[1]; ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT/'src'/'wayfarer')); sys.path.insert(0, str(ROOT/'src'/'wayfarer'/'components'))
 import spec, architecture
-PSA = Path(os.environ.get('PSA_ROOT', ROOT.parent/'psa'/'work'/'primary-structural-architecture'))
+PSA = Path(os.environ.get('PSA_ROOT', ROOT/'lab'/'studies'/'primary-structural-architecture'/'frozen'/'work'/'primary-structural-architecture'))
 RHO = {'TI64': 4430, 'ALLI2195': 2700, 'AL6061': 2700, 'AL5083': 2660, 'CFRPHM': 1600, 'IFACE': 0}
 
 def mass_t(p0, p1, r, t, mat):

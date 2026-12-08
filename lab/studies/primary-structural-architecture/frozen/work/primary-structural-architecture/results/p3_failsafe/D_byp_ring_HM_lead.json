@@ -1,0 +1,1728 @@
+{
+ "source": "../results/p3_closure/D_byp_ring_HM_lead.json",
+ "tag": "D_byp_ring_HM_lead",
+ "r_local": 2.5,
+ "lam_shut": 1.2,
+ "rows": [
+  {
+   "n_off": 5,
+   "groups": [
+    "pickup"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 1.726017927937209,
+     "lam_static": 1.7264893050771208,
+     "lam_follower": 1.726017927937209,
+     "u_ult": 1.9617865641281045,
+     "f_strength": 0.7136352269912785,
+     "chain": [
+      "frame:00",
+      "modframe:00",
+      "frame:00",
+      "diag:00",
+      "diag:00",
+      "modframe:00"
+     ],
+     "primary_in_chain": [],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 1.758767116907984
+    },
+    {
+     "left": 0.0,
+     "lam": 1.92316791289486,
+     "lam_static": 1.9241956929210575,
+     "lam_follower": 1.92316791289486,
+     "u_ult": 1.8718115718592527,
+     "f_strength": 0.7479385324076147,
+     "chain": [
+      "frame:00",
+      "modframe:00",
+      "frame:00",
+      "diag:00",
+      "diag:00",
+      "modframe:00"
+     ],
+     "primary_in_chain": [],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 1.9562677818350496
+    }
+   ],
+   "failover_springs": 0,
+   "lam_min": 1.726017927937209,
+   "lam_residual_min": 1.758767116907984,
+   "f_reduced": 0.7136352269912785,
+   "chain": [
+    "frame:00",
+    "modframe:00",
+    "frame:00",
+    "diag:00",
+    "diag:00",
+    "modframe:00"
+   ],
+   "cls": "REDUCED",
+   "kind": "joint",
+   "name": "pickup joint n903 X -136 az 270 (whole node)",
+   "node": 903
+  },
+  {
+   "n_off": 3,
+   "groups": [
+    "pickup"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 1.9932571643963453,
+     "lam_static": 1.9938362568151202,
+     "lam_follower": 1.9932571643963453,
+     "u_ult": 1.8316456631825055,
+     "f_strength": 0.8608087277185991,
+     "chain": [
+      "ring",
+      "frame:00",
+      "frame:00",
+      "diag:00",
+      "diag:00",
+      "modframe:00"
+     ],
+     "primary_in_chain": [
+      "ring"
+     ],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 1.7067105468828228
+    },
+    {
+     "left": 0.0,
+     "lam": 2.1548410783521827,
+     "lam_static": 2.157840546034277,
+     "lam_follower": 2.1548410783521827,
+     "u_ult": 1.720965739403685,
+     "f_strength": 0.9125587834032007,
+     "chain": [
+      "ring",
+      "frame:00",
+      "frame:00",
+      "diag:00",
+      "diag:00",
+      "modframe:00"
+     ],
+     "primary_in_chain": [
+      "ring"
+     ],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 1.902826719917357
+    }
+   ],
+   "failover_springs": 0,
+   "lam_min": 1.9932571643963453,
+   "lam_residual_min": 1.7067105468828228,
+   "f_reduced": 0.8608087277185991,
+   "chain": [
+    "ring",
+    "frame:00",
+    "frame:00",
+    "diag:00",
+    "diag:00",
+    "modframe:00"
+   ],
+   "cls": "REDUCED",
+   "kind": "split",
+   "name": "pickup joint n903 X -136 az 270 (split fitting, one half-lug)",
+   "node": 903
+  },
+  {
+   "n_off": 5,
+   "groups": [
+    "pickup"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 1.794945730548352,
+     "lam_static": 1.7950923447031526,
+     "lam_follower": 1.794945730548352,
+     "u_ult": 1.6614792276132104,
+     "f_strength": 0.8652491385336648,
+     "chain": [
+      "pickup",
+      "pickup",
+      "pickup",
+      "pickup",
+      "trans:00",
+      "ring"
+     ],
+     "primary_in_chain": [
+      "pickup",
+      "pickup",
+      "pickup",
+      "pickup",
+      "ring"
+     ],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 1.4106389828491954
+    },
+    {
+     "left": 0.0,
+     "lam": 1.9987109263893212,
+     "lam_static": 1.9993937719613306,
+     "lam_follower": 1.9987109263893212,
+     "u_ult": 1.5694003635843432,
+     "f_strength": 0.905512205311828,
+     "chain": [
+      "pickup",
+      "pickup",
+      "pickup",
+      "pickup",
+      "trans:00",
+      "ring"
+     ],
+     "primary_in_chain": [
+      "pickup",
+      "pickup",
+      "pickup",
+      "pickup",
+      "ring"
+     ],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 1.572530473396182
+    }
+   ],
+   "failover_springs": 0,
+   "lam_min": 1.794945730548352,
+   "lam_residual_min": 1.4106389828491954,
+   "f_reduced": 0.8652491385336648,
+   "chain": [
+    "pickup",
+    "pickup",
+    "pickup",
+    "pickup",
+    "trans:00",
+    "ring"
+   ],
+   "cls": "REDUCED",
+   "kind": "joint",
+   "name": "pickup joint n902 X -136 az 180 (whole node)",
+   "node": 902
+  },
+  {
+   "n_off": 3,
+   "groups": [
+    "pickup"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 1.9317751267924903,
+     "lam_static": 1.9322333045303823,
+     "lam_follower": 1.9317751267924903,
+     "u_ult": 1.231456522981373,
+     "f_strength": 1.0,
+     "chain": [],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 1.9317751267924903
+    },
+    {
+     "left": 0.0,
+     "lam": 2.086465306766331,
+     "lam_static": 2.0874080962501473,
+     "lam_follower": 2.086465306766331,
+     "u_ult": 1.1750076727880114,
+     "f_strength": 1.0,
+     "chain": [],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 2.086465306766331
+    }
+   ],
+   "failover_springs": 0,
+   "lam_min": 1.9317751267924903,
+   "lam_residual_min": 1.9317751267924903,
+   "f_reduced": 0.9906539111756361,
+   "chain": [],
+   "cls": "REDUCED",
+   "kind": "split",
+   "name": "pickup joint n902 X -136 az 180 (split fitting, one half-lug)",
+   "node": 902
+  },
+  {
+   "n_off": 6,
+   "groups": [
+    "diag:06",
+    "frame:06",
+    "rail:06"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 1.9879271219484502,
+     "lam_static": 1.9887850836385041,
+     "lam_follower": 1.9879271219484502,
+     "u_ult": 0.8677315187956148,
+     "f_strength": 1.0,
+     "chain": [],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 1.9879271219484502
+    },
+    {
+     "left": 0.0,
+     "lam": 2.1506068286485975,
+     "lam_static": 2.152289234055206,
+     "lam_follower": 2.1506068286485975,
+     "u_ult": 0.8285847498562803,
+     "f_strength": 1.0,
+     "chain": [],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 2.1506068286485975
+    }
+   ],
+   "failover_springs": 1,
+   "lam_min": 1.9879271219484502,
+   "lam_residual_min": 1.9879271219484502,
+   "f_reduced": 1.0,
+   "chain": [],
+   "cls": "NOMINAL",
+   "kind": "joint",
+   "name": "rail joint n391 X -35 az 21 (whole node)",
+   "node": 391
+  },
+  {
+   "n_off": 3,
+   "groups": [
+    "diag:06",
+    "frame:06"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 1.9908587884157893,
+     "lam_static": 1.9917225980199873,
+     "lam_follower": 1.9908587884157893,
+     "u_ult": 0.8677308029896301,
+     "f_strength": 1.0,
+     "chain": [],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 1.9908587884157893
+    },
+    {
+     "left": 0.0,
+     "lam": 2.153308636229486,
+     "lam_static": 2.154992980649695,
+     "lam_follower": 2.153308636229486,
+     "u_ult": 0.8285933379567086,
+     "f_strength": 1.0,
+     "chain": [],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 2.153308636229486
+    }
+   ],
+   "failover_springs": 0,
+   "lam_min": 1.9908587884157893,
+   "lam_residual_min": 1.9908587884157893,
+   "f_reduced": 1.0,
+   "chain": [],
+   "cls": "NOMINAL",
+   "kind": "split",
+   "name": "rail joint n391 X -35 az 21 (split fitting, one half-lug)",
+   "node": 391
+  },
+  {
+   "n_off": 6,
+   "groups": [
+    "diag:06",
+    "frame:06",
+    "rail:06"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 1.9871528309304263,
+     "lam_static": 1.988058420130983,
+     "lam_follower": 1.9871528309304263,
+     "u_ult": 0.8677305300843715,
+     "f_strength": 1.0,
+     "chain": [],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 1.9871528309304263
+    },
+    {
+     "left": 0.0,
+     "lam": 2.148955152975395,
+     "lam_static": 2.1506752511020752,
+     "lam_follower": 2.148955152975395,
+     "u_ult": 0.8285839254317899,
+     "f_strength": 1.0,
+     "chain": [],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 2.148955152975395
+    }
+   ],
+   "failover_springs": 1,
+   "lam_min": 1.9871528309304263,
+   "lam_residual_min": 1.9871528309304263,
+   "f_reduced": 1.0,
+   "chain": [],
+   "cls": "NOMINAL",
+   "kind": "joint",
+   "name": "rail joint n421 X -27 az 21 (whole node)",
+   "node": 421
+  },
+  {
+   "n_off": 3,
+   "groups": [
+    "diag:06",
+    "frame:06"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 1.9909661400597543,
+     "lam_static": 1.9918306431267405,
+     "lam_follower": 1.9909661400597543,
+     "u_ult": 0.8677308023018541,
+     "f_strength": 1.0,
+     "chain": [],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 1.9909661400597543
+    },
+    {
+     "left": 0.0,
+     "lam": 2.1533012382220473,
+     "lam_static": 2.154986670613289,
+     "lam_follower": 2.1533012382220473,
+     "u_ult": 0.8285933342683334,
+     "f_strength": 1.0,
+     "chain": [],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 2.1533012382220473
+    }
+   ],
+   "failover_springs": 0,
+   "lam_min": 1.9909661400597543,
+   "lam_residual_min": 1.9909661400597543,
+   "f_reduced": 1.0,
+   "chain": [],
+   "cls": "NOMINAL",
+   "kind": "split",
+   "name": "rail joint n421 X -27 az 21 (split fitting, one half-lug)",
+   "node": 421
+  },
+  {
+   "n_off": 8,
+   "groups": [
+    "deck:15-b0",
+    "spine"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 0.020937995938584204,
+     "lam_static": 0.020937995938584204,
+     "lam_follower": 0.02093799887225032,
+     "u_ult": 3222.1721656144146,
+     "f_strength": 0.00043448950833235297,
+     "chain": [
+      "deck:15-b4",
+      "deck:15-b4",
+      "deck:15-t4",
+      "deck:15-t4",
+      "deck:15-t3",
+      "deck:15-b3"
+     ],
+     "primary_in_chain": [
+      "deck:15-b4",
+      "deck:15-b4",
+      "deck:15-t4",
+      "deck:15-t4",
+      "deck:15-t3",
+      "deck:15-b3"
+     ],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 0.015287043247371908
+    },
+    {
+     "left": 0.0,
+     "lam": 0.038466598140075796,
+     "lam_static": 0.038466598140075796,
+     "lam_follower": 0.038466607779264445,
+     "u_ult": 1616.722958696977,
+     "f_strength": 0.0011272956065787511,
+     "chain": [
+      "deck:15-t4",
+      "deck:15-b4",
+      "deck:15-t4",
+      "deck:15-t3",
+      "deck:15-b4",
+      "collar:20"
+     ],
+     "primary_in_chain": [
+      "deck:15-t4",
+      "deck:15-b4",
+      "deck:15-t4",
+      "deck:15-t3",
+      "deck:15-b4",
+      "collar:20"
+     ],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 0.031041017593815917
+    }
+   ],
+   "failover_springs": 0,
+   "lam_min": 0.020937995938584204,
+   "lam_residual_min": 0.015287043247371908,
+   "f_reduced": 0.00043448950833235297,
+   "chain": [
+    "deck:15-b4",
+    "deck:15-b4",
+    "deck:15-t4",
+    "deck:15-t4",
+    "deck:15-t3",
+    "deck:15-b3"
+   ],
+   "cls": "CATASTROPHIC",
+   "kind": "joint",
+   "name": "deck joint n954 X +107 az 0 (whole node)",
+   "node": 954
+  },
+  {
+   "n_off": 4,
+   "groups": [
+    "deck:15-b0"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 1.990145785035565,
+     "lam_static": 1.9910402353852983,
+     "lam_follower": 1.990145785035565,
+     "u_ult": 1.5966681658051924,
+     "f_strength": 0.8768258990708858,
+     "chain": [
+      "deck:15-t0",
+      "deck:15-t0",
+      "diag:15",
+      "diag:15",
+      "deck:15-t0",
+      "diag:15"
+     ],
+     "primary_in_chain": [
+      "deck:15-t0",
+      "deck:15-t0",
+      "deck:15-t0"
+     ],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 1.9904333333484827
+    },
+    {
+     "left": 0.0,
+     "lam": 2.1441475778818133,
+     "lam_static": 2.144841712899506,
+     "lam_follower": 2.1441475778818133,
+     "u_ult": 0.8284425992406937,
+     "f_strength": 1.0,
+     "chain": [],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 2.1441475778818133
+    }
+   ],
+   "failover_springs": 0,
+   "lam_min": 1.990145785035565,
+   "lam_residual_min": 1.9904333333484827,
+   "f_reduced": 0.8768258990708858,
+   "chain": [
+    "deck:15-t0",
+    "deck:15-t0",
+    "diag:15",
+    "diag:15",
+    "deck:15-t0",
+    "diag:15"
+   ],
+   "cls": "REDUCED",
+   "kind": "split",
+   "name": "deck joint n954 X +107 az 0 (split fitting, one half-lug)",
+   "node": 954
+  },
+  {
+   "n_off": 8,
+   "groups": [
+    "deck:15-t0",
+    "spine"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 1.990751382987946,
+     "lam_static": 1.9916183781344436,
+     "lam_follower": 1.990751382987946,
+     "u_ult": 1.2755412250744866,
+     "f_strength": 1.0,
+     "chain": [],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 1.990751382987946
+    },
+    {
+     "left": 0.0,
+     "lam": 2.153804746409878,
+     "lam_static": 2.155491205723956,
+     "lam_follower": 2.153804746409878,
+     "u_ult": 0.8283876025463494,
+     "f_strength": 1.0,
+     "chain": [],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 2.153804746409878
+    }
+   ],
+   "failover_springs": 0,
+   "lam_min": 1.990751382987946,
+   "lam_residual_min": 1.990751382987946,
+   "f_reduced": 1.0,
+   "chain": [],
+   "cls": "NOMINAL",
+   "kind": "joint",
+   "name": "deck joint n955 X +109 az 0 (whole node)",
+   "node": 955
+  },
+  {
+   "n_off": 4,
+   "groups": [
+    "deck:15-t0"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 1.9908148148562756,
+     "lam_static": 1.9916833044961089,
+     "lam_follower": 1.9908148148562756,
+     "u_ult": 1.2150244802967416,
+     "f_strength": 1.0,
+     "chain": [],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 1.9908148148562756
+    },
+    {
+     "left": 0.0,
+     "lam": 2.153583091311157,
+     "lam_static": 2.1552712337113915,
+     "lam_follower": 2.153583091311157,
+     "u_ult": 0.8285163011942652,
+     "f_strength": 1.0,
+     "chain": [],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 2.153583091311157
+    }
+   ],
+   "failover_springs": 0,
+   "lam_min": 1.9908148148562756,
+   "lam_residual_min": 1.9908148148562756,
+   "f_reduced": 1.0,
+   "chain": [],
+   "cls": "NOMINAL",
+   "kind": "split",
+   "name": "deck joint n955 X +109 az 0 (split fitting, one half-lug)",
+   "node": 955
+  },
+  {
+   "n_off": 6,
+   "groups": [
+    "diag:15",
+    "frame:15",
+    "keel:15"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 1.99090713718906,
+     "lam_static": 1.9917745370417832,
+     "lam_follower": 1.99090713718906,
+     "u_ult": 2.2717343532316145,
+     "f_strength": 0.6816492835551091,
+     "chain": [
+      "frame:15"
+     ],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 1.991772219305858
+    },
+    {
+     "left": 0.0,
+     "lam": 2.1535379006993027,
+     "lam_static": 2.155224669026211,
+     "lam_follower": 2.1535379006993027,
+     "u_ult": 1.2255290694863263,
+     "f_strength": 1.0,
+     "chain": [],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 2.1535379006993027
+    }
+   ],
+   "failover_springs": 1,
+   "lam_min": 1.99090713718906,
+   "lam_residual_min": 1.991772219305858,
+   "f_reduced": 0.6816492835551091,
+   "chain": [
+    "frame:15"
+   ],
+   "cls": "REDUCED",
+   "kind": "joint",
+   "name": "keel joint n1113 X +113 az 21 (whole node)",
+   "node": 1113
+  },
+  {
+   "n_off": 4,
+   "groups": [
+    "diag:15",
+    "frame:15",
+    "keel:15"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 1.9909069912042465,
+     "lam_static": 1.991774390917271,
+     "lam_follower": 1.9909069912042465,
+     "u_ult": 2.272963078719096,
+     "f_strength": 0.6813466826909645,
+     "chain": [
+      "frame:15"
+     ],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 1.9917720709461713
+    },
+    {
+     "left": 0.0,
+     "lam": 2.1535364780109387,
+     "lam_static": 2.155223248293624,
+     "lam_follower": 2.1535364780109387,
+     "u_ult": 1.2257983453106847,
+     "f_strength": 1.0,
+     "chain": [],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 2.1535364780109387
+    }
+   ],
+   "failover_springs": 0,
+   "lam_min": 1.9909069912042465,
+   "lam_residual_min": 1.9917720709461713,
+   "f_reduced": 0.6813466826909645,
+   "chain": [
+    "frame:15"
+   ],
+   "cls": "REDUCED",
+   "kind": "split",
+   "name": "keel joint n1113 X +113 az 21 (split fitting, one half-lug)",
+   "node": 1113
+  },
+  {
+   "n_off": 6,
+   "groups": [
+    "diag:15",
+    "frame:15",
+    "keel:15"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 1.9909102002158754,
+     "lam_static": 1.9917751996312285,
+     "lam_follower": 1.9909102002158754,
+     "u_ult": 1.3463287475220342,
+     "f_strength": 1.0,
+     "chain": [],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 1.9909102002158754
+    },
+    {
+     "left": 0.0,
+     "lam": 2.153553901333362,
+     "lam_static": 2.1552394611295314,
+     "lam_follower": 2.153553901333362,
+     "u_ult": 0.8285514676563138,
+     "f_strength": 1.0,
+     "chain": [],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 2.153553901333362
+    }
+   ],
+   "failover_springs": 1,
+   "lam_min": 1.9909102002158754,
+   "lam_residual_min": 1.9909102002158754,
+   "f_reduced": 1.0,
+   "chain": [],
+   "cls": "NOMINAL",
+   "kind": "joint",
+   "name": "keel joint n1116 X +113 az 159 (whole node)",
+   "node": 1116
+  },
+  {
+   "n_off": 4,
+   "groups": [
+    "diag:15",
+    "frame:15",
+    "keel:15"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 1.9909096708986906,
+     "lam_static": 1.9917746914084997,
+     "lam_follower": 1.9909096708986906,
+     "u_ult": 1.3452050669777227,
+     "f_strength": 1.0,
+     "chain": [],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 1.9909096708986906
+    },
+    {
+     "left": 0.0,
+     "lam": 2.153549083136023,
+     "lam_static": 2.1552346474025406,
+     "lam_follower": 2.153549083136023,
+     "u_ult": 0.8285534299408315,
+     "f_strength": 1.0,
+     "chain": [],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 2.153549083136023
+    }
+   ],
+   "failover_springs": 0,
+   "lam_min": 1.9909096708986906,
+   "lam_residual_min": 1.9909096708986906,
+   "f_reduced": 1.0,
+   "chain": [],
+   "cls": "NOMINAL",
+   "kind": "split",
+   "name": "keel joint n1116 X +113 az 159 (split fitting, one half-lug)",
+   "node": 1116
+  },
+  {
+   "n_off": 14,
+   "groups": [
+    "diag:20",
+    "frame:20",
+    "guide:20-g0",
+    "guide:20-g1",
+    "guide:20-st",
+    "keel:20"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 1.990894523542374,
+     "lam_static": 1.9917598198167974,
+     "lam_follower": 1.990894523542374,
+     "u_ult": 0.8677306245773028,
+     "f_strength": 1.0,
+     "chain": [],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 1.990894523542374
+    },
+    {
+     "left": 0.0,
+     "lam": 1.9400794273708013,
+     "lam_static": 1.9400794273708013,
+     "lam_follower": 1.9401239746715873,
+     "u_ult": 1.0478139189019153,
+     "f_strength": 1.0,
+     "chain": [],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 1.9400794273708013
+    }
+   ],
+   "failover_springs": 1,
+   "lam_min": 1.9400794273708013,
+   "lam_residual_min": 1.9400794273708013,
+   "f_reduced": 0.9949125268568212,
+   "chain": [],
+   "cls": "REDUCED",
+   "kind": "joint",
+   "name": "guide joint n1230 X +187 az 159 (whole node)",
+   "node": 1230
+  },
+  {
+   "n_off": 8,
+   "groups": [
+    "diag:20",
+    "frame:20",
+    "guide:20-g0",
+    "keel:20"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 1.990893638413399,
+     "lam_static": 1.9917590049561111,
+     "lam_follower": 1.990893638413399,
+     "u_ult": 1.2035764992331281,
+     "f_strength": 1.0,
+     "chain": [],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 1.990893638413399
+    },
+    {
+     "left": 0.0,
+     "lam": 1.8503893196582795,
+     "lam_static": 1.8503893196582795,
+     "lam_follower": 1.8504287597257645,
+     "u_ult": 6.570346737252596,
+     "f_strength": 0.27930895109625464,
+     "chain": [
+      "diag:20",
+      "guide:20-st",
+      "guide:20-g1",
+      "frame:20",
+      "guide:20-g0",
+      "guide:20-g0"
+     ],
+     "primary_in_chain": [
+      "guide:20-st",
+      "guide:20-g1",
+      "guide:20-g0",
+      "guide:20-g0"
+     ],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 1.9400794273708013
+    }
+   ],
+   "failover_springs": 0,
+   "lam_min": 1.8503893196582795,
+   "lam_residual_min": 1.9400794273708013,
+   "f_reduced": 0.27930895109625464,
+   "chain": [
+    "diag:20",
+    "guide:20-st",
+    "guide:20-g1",
+    "frame:20",
+    "guide:20-g0",
+    "guide:20-g0"
+   ],
+   "cls": "COAST",
+   "kind": "split",
+   "name": "guide joint n1230 X +187 az 159 (split fitting, one half-lug)",
+   "node": 1230
+  },
+  {
+   "n_off": 14,
+   "groups": [
+    "diag:20",
+    "frame:20",
+    "guide:20-g0",
+    "guide:20-g1",
+    "guide:20-st",
+    "keel:20"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 1.990892614563927,
+     "lam_static": 1.9917593603488055,
+     "lam_follower": 1.990892614563927,
+     "u_ult": 26.940556456964988,
+     "f_strength": 1.0,
+     "chain": [],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 1.990892614563927
+    },
+    {
+     "left": 0.0,
+     "lam": 2.153138871816918,
+     "lam_static": 2.1548218811396507,
+     "lam_follower": 2.153138871816918,
+     "u_ult": 0.9807794144422511,
+     "f_strength": 1.0,
+     "chain": [],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 2.153138871816918
+    }
+   ],
+   "failover_springs": 1,
+   "lam_min": 1.990892614563927,
+   "lam_residual_min": 1.990892614563927,
+   "f_reduced": 1.0,
+   "chain": [],
+   "cls": "NOMINAL",
+   "kind": "joint",
+   "name": "guide joint n1232 X +187 az 279 (whole node)",
+   "node": 1232
+  },
+  {
+   "n_off": 7,
+   "groups": [
+    "diag:20",
+    "frame:20",
+    "guide:20-g0",
+    "guide:20-g1",
+    "guide:20-st"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 1.9908958256710316,
+     "lam_static": 1.9917619650252159,
+     "lam_follower": 1.9908958256710316,
+     "u_ult": 0.9895136050016512,
+     "f_strength": 1.0,
+     "chain": [],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 1.9908958256710316
+    },
+    {
+     "left": 0.0,
+     "lam": 2.1533332899212843,
+     "lam_static": 2.1550187491346158,
+     "lam_follower": 2.1533332899212843,
+     "u_ult": 0.8551323617311652,
+     "f_strength": 1.0,
+     "chain": [],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 2.1533332899212843
+    }
+   ],
+   "failover_springs": 0,
+   "lam_min": 1.9908958256710316,
+   "lam_residual_min": 1.9908958256710316,
+   "f_reduced": 1.0,
+   "chain": [],
+   "cls": "NOMINAL",
+   "kind": "split",
+   "name": "guide joint n1232 X +187 az 279 (split fitting, one half-lug)",
+   "node": 1232
+  },
+  {
+   "n_off": 7,
+   "groups": [
+    "collar:14"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 1.5360547509044409,
+     "lam_static": 1.5360547509044409,
+     "lam_follower": 1.9663038577884437,
+     "u_ult": 0.9045445961186189,
+     "f_strength": 1.0,
+     "chain": [],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 1.5360547509044409
+    },
+    {
+     "left": 0.0,
+     "lam": 2.1325933995656667,
+     "lam_static": 2.1341084778774535,
+     "lam_follower": 2.1325933995656667,
+     "u_ult": 0.9368930369420025,
+     "f_strength": 1.0,
+     "chain": [],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 2.1325933995656667
+    }
+   ],
+   "failover_springs": 0,
+   "lam_min": 1.5360547509044409,
+   "lam_residual_min": 1.5360547509044409,
+   "f_reduced": 0.7877203850792005,
+   "chain": [],
+   "cls": "REDUCED",
+   "kind": "joint",
+   "name": "collar joint n1329 X +94 az 30 (whole node)",
+   "node": 1329
+  },
+  {
+   "n_off": 5,
+   "groups": [
+    "collar:14"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 1.5363547888118774,
+     "lam_static": 1.5363547888118774,
+     "lam_follower": 1.9657230894081292,
+     "u_ult": 0.9019189096558228,
+     "f_strength": 1.0,
+     "chain": [],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 1.5363547888118774
+    },
+    {
+     "left": 0.0,
+     "lam": 2.1323559352196755,
+     "lam_static": 2.133873596694319,
+     "lam_follower": 2.1323559352196755,
+     "u_ult": 0.9328334931525475,
+     "f_strength": 1.0,
+     "chain": [],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 2.1323559352196755
+    }
+   ],
+   "failover_springs": 0,
+   "lam_min": 1.5363547888118774,
+   "lam_residual_min": 1.5363547888118774,
+   "f_reduced": 0.7878742506727576,
+   "chain": [],
+   "cls": "REDUCED",
+   "kind": "split",
+   "name": "collar joint n1329 X +94 az 30 (split fitting, one half-lug)",
+   "node": 1329
+  },
+  {
+   "n_off": 7,
+   "groups": [
+    "collar:14"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 1.471958214277401,
+     "lam_static": 1.471958214277401,
+     "lam_follower": 1.9628430135548118,
+     "u_ult": 0.9136079253391574,
+     "f_strength": 1.0,
+     "chain": [],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 1.471958214277401
+    },
+    {
+     "left": 0.0,
+     "lam": 2.129378400882707,
+     "lam_static": 2.1309533817227932,
+     "lam_follower": 2.129378400882707,
+     "u_ult": 0.8491078996377626,
+     "f_strength": 1.0,
+     "chain": [],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 2.129378400882707
+    }
+   ],
+   "failover_springs": 0,
+   "lam_min": 1.471958214277401,
+   "lam_residual_min": 1.471958214277401,
+   "f_reduced": 0.7548503662961031,
+   "chain": [],
+   "cls": "REDUCED",
+   "kind": "joint",
+   "name": "collar joint n1333 X +94 az 150 (whole node)",
+   "node": 1333
+  },
+  {
+   "n_off": 5,
+   "groups": [
+    "collar:14"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 1.472232417343184,
+     "lam_static": 1.472232417343184,
+     "lam_follower": 1.9623860802501443,
+     "u_ult": 0.9123396836376894,
+     "f_strength": 1.0,
+     "chain": [],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 1.472232417343184
+    },
+    {
+     "left": 0.0,
+     "lam": 2.129192723007873,
+     "lam_static": 2.1307781809475284,
+     "lam_follower": 2.129192723007873,
+     "u_ult": 0.8390379142869129,
+     "f_strength": 1.0,
+     "chain": [],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 2.129192723007873
+    }
+   ],
+   "failover_springs": 0,
+   "lam_min": 1.472232417343184,
+   "lam_residual_min": 1.472232417343184,
+   "f_reduced": 0.7549909832529149,
+   "chain": [],
+   "cls": "REDUCED",
+   "kind": "split",
+   "name": "collar joint n1333 X +94 az 150 (split fitting, one half-lug)",
+   "node": 1333
+  },
+  {
+   "n_off": 11,
+   "groups": [
+    "diag:01",
+    "modframe:01",
+    "rail:01"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 1.7176525343209503,
+     "lam_static": 1.7176525343209503,
+     "lam_follower": 1.722865272173658,
+     "u_ult": 10992.472317350801,
+     "f_strength": 0.01928176913090663,
+     "chain": [
+      "diag:01",
+      "diag:01",
+      "diag:01",
+      "diag:01",
+      "diag:01",
+      "diag:00"
+     ],
+     "primary_in_chain": [],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 1.4790313909761605
+    },
+    {
+     "left": 0.0,
+     "lam": 1.8695059118326753,
+     "lam_static": 1.8695059118326753,
+     "lam_follower": 1.8705208344385027,
+     "u_ult": 10369.6620452792,
+     "f_strength": 0.021364152505334397,
+     "chain": [
+      "diag:01",
+      "diag:01",
+      "diag:01",
+      "diag:01",
+      "diag:01",
+      "diag:00"
+     ],
+     "primary_in_chain": [],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 1.6659357554744934
+    }
+   ],
+   "failover_springs": 2,
+   "lam_min": 1.7176525343209503,
+   "lam_residual_min": 1.4790313909761605,
+   "f_reduced": 0.01928176913090663,
+   "chain": [
+    "diag:01",
+    "diag:01",
+    "diag:01",
+    "diag:01",
+    "diag:01",
+    "diag:00"
+   ],
+   "cls": "COAST",
+   "kind": "local",
+   "name": "local damage r 2.5 m between paired rails X -111 (gap 1.5 m, common mode)",
+   "node": 106
+  },
+  {
+   "n_off": 11,
+   "groups": [
+    "diag:04",
+    "diag:05",
+    "modframe:05",
+    "rail:04",
+    "rail:05"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 1.571903361612931,
+     "lam_static": 1.571903361612931,
+     "lam_follower": 1.9060862361453474,
+     "u_ult": 11.489740849116048,
+     "f_strength": 0.17552137065475998,
+     "chain": [
+      "diag:05",
+      "diag:05",
+      "diag:05",
+      "diag:05",
+      "diag:05",
+      "frame:05"
+     ],
+     "primary_in_chain": [],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 0.9266612681094558
+    },
+    {
+     "left": 0.0,
+     "lam": 2.037666565831751,
+     "lam_static": 2.037666565831751,
+     "lam_follower": 2.0791831099893896,
+     "u_ult": 7.656454145004684,
+     "f_strength": 0.23487013883159163,
+     "chain": [
+      "diag:05",
+      "diag:05",
+      "diag:05",
+      "frame:04",
+      "diag:05",
+      "diag:05"
+     ],
+     "primary_in_chain": [],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 1.1629474814515564
+    }
+   ],
+   "failover_springs": 2,
+   "lam_min": 1.571903361612931,
+   "lam_residual_min": 0.9266612681094558,
+   "f_reduced": 0.17552137065475998,
+   "chain": [
+    "diag:05",
+    "diag:05",
+    "diag:05",
+    "diag:05",
+    "diag:05",
+    "frame:05"
+   ],
+   "cls": "CATASTROPHIC",
+   "kind": "local",
+   "name": "local damage r 2.5 m between paired rails X -55 (gap 1.5 m, common mode)",
+   "node": 316
+  },
+  {
+   "n_off": 11,
+   "groups": [
+    "diag:08",
+    "modframe:08",
+    "rail:08"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 1.0077649232000114,
+     "lam_static": 1.0077649232000114,
+     "lam_follower": 1.936123888520524,
+     "u_ult": 59.20071826524883,
+     "f_strength": 0.08047883593694213,
+     "chain": [
+      "diag:08",
+      "diag:08",
+      "diag:08",
+      "diag:08",
+      "diag:08",
+      "frame:08"
+     ],
+     "primary_in_chain": [],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 0.7510175404138864
+    },
+    {
+     "left": 0.0,
+     "lam": 1.4183769919909537,
+     "lam_static": 1.4183769919909537,
+     "lam_follower": 2.096112190978602,
+     "u_ult": 14.615222852887968,
+     "f_strength": 0.12649811785456594,
+     "chain": [
+      "diag:08",
+      "diag:08",
+      "diag:08",
+      "diag:08",
+      "diag:08",
+      "frame:08"
+     ],
+     "primary_in_chain": [],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 1.0538917582947755
+    }
+   ],
+   "failover_springs": 2,
+   "lam_min": 1.0077649232000114,
+   "lam_residual_min": 0.7510175404138864,
+   "f_reduced": 0.08047883593694213,
+   "chain": [
+    "diag:08",
+    "diag:08",
+    "diag:08",
+    "diag:08",
+    "diag:08",
+    "frame:08"
+   ],
+   "cls": "CATASTROPHIC",
+   "kind": "local",
+   "name": "local damage r 2.5 m between paired rails X +1 (gap 1.5 m, common mode)",
+   "node": 526
+  },
+  {
+   "n_off": 11,
+   "groups": [
+    "diag:11",
+    "diag:12",
+    "modframe:12",
+    "rail:11",
+    "rail:12"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 1.4760788910090925,
+     "lam_static": 1.4760788910090925,
+     "lam_follower": 1.9635265349876136,
+     "u_ult": 7.609557835339065,
+     "f_strength": 0.21883970158314692,
+     "chain": [
+      "diag:12",
+      "frame:12",
+      "modframe:13",
+      "diag:12",
+      "diag:12",
+      "modframe:13"
+     ],
+     "primary_in_chain": [],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 1.0699199792928995
+    },
+    {
+     "left": 0.0,
+     "lam": 2.130908381799236,
+     "lam_static": 2.132546697696671,
+     "lam_follower": 2.130908381799236,
+     "u_ult": 4.160937332060761,
+     "f_strength": 0.3698611501356511,
+     "chain": [
+      "diag:12",
+      "frame:12",
+      "diag:12",
+      "diag:12",
+      "modframe:13",
+      "frame:12"
+     ],
+     "primary_in_chain": [],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 1.7087261860258878
+    }
+   ],
+   "failover_springs": 2,
+   "lam_min": 1.4760788910090925,
+   "lam_residual_min": 1.0699199792928995,
+   "f_reduced": 0.21883970158314692,
+   "chain": [
+    "diag:12",
+    "frame:12",
+    "modframe:13",
+    "diag:12",
+    "diag:12",
+    "modframe:13"
+   ],
+   "cls": "SHUTDOWN-ONLY",
+   "kind": "local",
+   "name": "local damage r 2.5 m between paired rails X +57 (gap 1.5 m, common mode)",
+   "node": 736
+  },
+  {
+   "n_off": 1,
+   "groups": [
+    "pickup"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 1.9957007657736536,
+     "lam_static": 1.9964189280755817,
+     "lam_follower": 1.9957007657736536,
+     "u_ult": 0.8966598293683399,
+     "f_strength": 1.0,
+     "chain": [],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 1.9957007657736536
+    },
+    {
+     "left": 0.0,
+     "lam": 2.1581048263236884,
+     "lam_static": 2.159770162124187,
+     "lam_follower": 2.1581048263236884,
+     "u_ult": 0.8563709967177454,
+     "f_strength": 1.0,
+     "chain": [],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 2.1581048263236884
+    }
+   ],
+   "failover_springs": 0,
+   "lam_min": 1.9957007657736536,
+   "lam_residual_min": 1.9957007657736536,
+   "f_reduced": 1.0,
+   "chain": [],
+   "cls": "NOMINAL",
+   "kind": "member",
+   "name": "one nozzle pickup strut",
+   "node": null
+  },
+  {
+   "n_off": 5,
+   "groups": [
+    "diag:01",
+    "modframe:01",
+    "rail:01"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 1.9438457246404144,
+     "lam_static": 1.943943652231246,
+     "lam_follower": 1.9438457246404144,
+     "u_ult": 1.144452001226503,
+     "f_strength": 1.0,
+     "chain": [],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 1.9438457246404144
+    },
+    {
+     "left": 0.0,
+     "lam": 2.1024968965910382,
+     "lam_static": 2.1039996252860873,
+     "lam_follower": 2.1024968965910382,
+     "u_ult": 1.159097393083271,
+     "f_strength": 1.0,
+     "chain": [],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 2.1024968965910382
+    }
+   ],
+   "failover_springs": 0,
+   "lam_min": 1.9438457246404144,
+   "lam_residual_min": 1.9438457246404144,
+   "f_reduced": 0.9968439613540587,
+   "chain": [],
+   "cls": "REDUCED",
+   "kind": "local_sep",
+   "name": "local damage r 2.5 m at X -111, partner rail kept",
+   "node": 106
+  },
+  {
+   "n_off": 5,
+   "groups": [
+    "diag:04",
+    "diag:05",
+    "modframe:05",
+    "rail:04",
+    "rail:05"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 1.97736185034737,
+     "lam_static": 1.9781946579460055,
+     "lam_follower": 1.97736185034737,
+     "u_ult": 0.8677405112960793,
+     "f_strength": 1.0,
+     "chain": [],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 1.97736185034737
+    },
+    {
+     "left": 0.0,
+     "lam": 2.1390404458623378,
+     "lam_static": 2.140693795541302,
+     "lam_follower": 2.1390404458623378,
+     "u_ult": 0.8285917549099004,
+     "f_strength": 1.0,
+     "chain": [],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 2.1390404458623378
+    }
+   ],
+   "failover_springs": 0,
+   "lam_min": 1.97736185034737,
+   "lam_residual_min": 1.97736185034737,
+   "f_reduced": 1.0,
+   "chain": [],
+   "cls": "NOMINAL",
+   "kind": "local_sep",
+   "name": "local damage r 2.5 m at X -55, partner rail kept",
+   "node": 316
+  },
+  {
+   "n_off": 5,
+   "groups": [
+    "diag:08",
+    "modframe:08",
+    "rail:08"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 1.9755562632344665,
+     "lam_static": 1.9763042951468375,
+     "lam_follower": 1.9755562632344665,
+     "u_ult": 0.9149570134677798,
+     "f_strength": 1.0,
+     "chain": [],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 1.9755562632344665
+    },
+    {
+     "left": 0.0,
+     "lam": 2.1358653731178494,
+     "lam_static": 2.1374453840777283,
+     "lam_follower": 2.1358653731178494,
+     "u_ult": 0.8285830588207543,
+     "f_strength": 1.0,
+     "chain": [],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 2.1358653731178494
+    }
+   ],
+   "failover_springs": 0,
+   "lam_min": 1.9755562632344665,
+   "lam_residual_min": 1.9755562632344665,
+   "f_reduced": 1.0,
+   "chain": [],
+   "cls": "NOMINAL",
+   "kind": "local_sep",
+   "name": "local damage r 2.5 m at X +1, partner rail kept",
+   "node": 526
+  },
+  {
+   "n_off": 5,
+   "groups": [
+    "diag:11",
+    "diag:12",
+    "modframe:12",
+    "rail:11",
+    "rail:12"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 1.9816599920857696,
+     "lam_static": 1.982561286538839,
+     "lam_follower": 1.9816599920857696,
+     "u_ult": 0.9440878679785133,
+     "f_strength": 1.0,
+     "chain": [],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 1.9816599920857696
+    },
+    {
+     "left": 0.0,
+     "lam": 2.1447375009767704,
+     "lam_static": 2.146411641687155,
+     "lam_follower": 2.1447375009767704,
+     "u_ult": 0.8285807967313962,
+     "f_strength": 1.0,
+     "chain": [],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 2.1447375009767704
+    }
+   ],
+   "failover_springs": 0,
+   "lam_min": 1.9816599920857696,
+   "lam_residual_min": 1.9816599920857696,
+   "f_reduced": 1.0,
+   "chain": [],
+   "cls": "NOMINAL",
+   "kind": "local_sep",
+   "name": "local damage r 2.5 m at X +57, partner rail kept",
+   "node": 736
+  }
+ ],
+ "seconds": 3634.776510477066
+}

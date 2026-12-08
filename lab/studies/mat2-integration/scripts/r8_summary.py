@@ -5,12 +5,14 @@ Cases (the four governing pair-loss events of #20, departure state, ζ 0.01):
   tr_r8   the R8-1 bound of #20: 0.5 s to ramp start + 2.0 s ramp: 1.5 full-thrust s
 Full-thrust seconds = t_d + t_s / 2. Writes results/r8_fda.json.
 
-    PSA_ROOT=<psa>/work/primary-structural-architecture python3 lab/studies/mat2-integration/scripts/r8_summary.py
+    python3 lab/studies/mat2-integration/scripts/r8_summary.py        # PSA_ROOT overrides the archive
 """
-import json, os
+import json, os, sys
 from pathlib import Path
 HERE = Path(__file__).resolve().parents[1]; REPO = HERE.parents[2]
-PSA = Path(os.environ.get('PSA_ROOT', REPO.parent/'psa'/'work'/'primary-structural-architecture')).resolve()
+sys.path.insert(0, str(REPO/'lab'/'studies'/'primary-structural-architecture'))
+import psa_env  # noqa: E402
+PSA = psa_env.install()
 out = dict(schema='mat2-integration/r8/1', cases={})
 for d in ('CUR', 'MAT2'):
     for lab in ('tr_fda', 'tr_r8'):

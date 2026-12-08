@@ -1,0 +1,624 @@
+{
+ "provenance": {
+  "wsi_sha": "56bcb3cd3d7982767da1568e9dd3feff8bf4558b",
+  "wsi_config_id": "WSI-1.1",
+  "wsi_sources": null,
+  "psa_code_sha": "382c0ba47a39f54351159a823c7adb04b230ca57",
+  "psa_code_dirty": false,
+  "body_snapshot": "work/primary-structural-architecture/inputs/psa_input_WSI-1.1_it3_2026-12-04.json",
+  "body_snapshot_commit": null,
+  "interface": "psa-input/1",
+  "frame": "wsi-research",
+  "production_spec_sha": "a979dab90a12f48ef3c224fd494a5ed093dc1aba",
+  "production_pin": "6b863dd",
+  "build": {
+   "deck_shift": 0.65,
+   "mru_lanes": true
+  },
+  "closure": "P4_MAT2_WSI11h.json",
+  "variant": "P4_MAT2_WSI11h_byp"
+ },
+ "method": "For each bypass station the damage envelope is the union of the members lost to (a) a 3.5 m sphere at the frame node between the\npair, (b) a 2.5 m sphere at mid-bay between the pair and (c) a 10 m axial track through the pair (damage_geo3 geometry). With\nthat envelope removed, at every propellant state:\n  - accidental (factor 1.0) utilisation of every surviving member must stay at or below max(1, intact) (no progressive chain), and\n  - the damaged static and follower lambda must reach LAM_DMG (failsafe3.LAM_SHUT = 1.2: rides through detection and shutdown,\n    class COAST or better).\nOnly the families around the gap are resized: the shear-transfer members (diag, frame, modframe, trans) and the rail groups of the\nzone, whose surviving sectors take the lost pair's share; deck, collar, keel and spine stay as closed. A group that overloads gets its wall thickened by the overload ratio; a station short of lambda gets the radius of its\nframe and diagonal groups (the zone of the station and its neighbours) raised 4 % per pass. The radial track that cuts the spine\nis a spine event, not a pair loss, and is reported separately.",
+ "lam_damaged_target": 1.35,
+ "closed": true,
+ "members_t_before": 1341.6054863820455,
+ "members_t_after": 1341.6054863820455,
+ "added_t": 0.0,
+ "groups": {},
+ "intact": [
+  {
+   "left": 1.0,
+   "lam_static": 2.812134597776458,
+   "lam_follower": 2.812352354452014,
+   "f1_Hz": 0.12939112702746822
+  },
+  {
+   "left": 0.0,
+   "lam_static": 3.101998875802382,
+   "lam_follower": 3.0988296618685127,
+   "f1_Hz": 0.18884248886973068
+  }
+ ],
+ "log": [
+  {
+   "it": 0,
+   "stations": {
+    "-55.25": {
+     "lam_damaged": 1.8457046614028512,
+     "rows": [
+      {
+       "left": 1.0,
+       "lam_static": 2.0104372171685103,
+       "lam_follower": 2.7516777091193942,
+       "lam": 2.0104372171685103,
+       "over": 0,
+       "worst": [
+        "rail:04",
+        0.9605701980792363
+       ],
+       "event": "sphere R 2.5 X -55.2 (frame node) between pair"
+      },
+      {
+       "left": 0.0,
+       "lam_static": 2.4993380824103943,
+       "lam_follower": 2.9765047143213454,
+       "lam": 2.4993380824103943,
+       "over": 0,
+       "worst": [
+        "rail:04",
+        0.8073377964450552
+       ],
+       "event": "sphere R 2.5 X -55.2 (frame node) between pair"
+      },
+      {
+       "left": 1.0,
+       "lam_static": 2.512948812078684,
+       "lam_follower": 2.745447994535788,
+       "lam": 2.512948812078684,
+       "over": 0,
+       "worst": [
+        "diag:05",
+        0.9949400409735771
+       ],
+       "event": "sphere R 2.5 X -55.2 (frame node) on one rail"
+      },
+      {
+       "left": 0.0,
+       "lam_static": 2.9757583815604445,
+       "lam_follower": 2.9729660575278096,
+       "lam": 2.9729660575278096,
+       "over": 0,
+       "worst": [
+        "diag:04",
+        0.8261121384290858
+       ],
+       "event": "sphere R 2.5 X -55.2 (frame node) on one rail"
+      },
+      {
+       "left": 1.0,
+       "lam_static": 2.6412994961254297,
+       "lam_follower": 2.739760034065694,
+       "lam": 2.6412994961254297,
+       "over": 0,
+       "worst": [
+        "diag:04",
+        0.8816672963169082
+       ],
+       "event": "sphere R 2.5 X -55.2 (frame node) outboard 1.5 m"
+      },
+      {
+       "left": 0.0,
+       "lam_static": 2.979379170527682,
+       "lam_follower": 2.9766478410456325,
+       "lam": 2.9766478410456325,
+       "over": 0,
+       "worst": [
+        "diag:04",
+        0.7430606588683112
+       ],
+       "event": "sphere R 2.5 X -55.2 (frame node) outboard 1.5 m"
+      },
+      {
+       "left": 1.0,
+       "lam_static": 2.028349792817607,
+       "lam_follower": 2.2185735393315555,
+       "lam": 2.028349792817607,
+       "over": 0,
+       "worst": [
+        "rail:05",
+        0.72014967797328
+       ],
+       "event": "sphere R 2.5 X -53.2 (mid-bay) between pair"
+      },
+      {
+       "left": 0.0,
+       "lam_static": 2.52637529312633,
+       "lam_follower": 2.9218488996382805,
+       "lam": 2.52637529312633,
+       "over": 0,
+       "worst": [
+        "keel:21",
+        0.6363993394180781
+       ],
+       "event": "sphere R 2.5 X -53.2 (mid-bay) between pair"
+      },
+      {
+       "left": 1.0,
+       "lam_static": 1.8524680377915503,
+       "lam_follower": 2.2298693567980075,
+       "lam": 1.8524680377915503,
+       "over": 0,
+       "worst": [
+        "rail:04",
+        0.7815063495268002
+       ],
+       "event": "sphere R 2.5 X -53.2 (mid-bay) on one rail"
+      },
+      {
+       "left": 0.0,
+       "lam_static": 2.292020274884999,
+       "lam_follower": 2.9274503701832146,
+       "lam": 2.292020274884999,
+       "over": 0,
+       "worst": [
+        "rail:04",
+        0.6543868419080626
+       ],
+       "event": "sphere R 2.5 X -53.2 (mid-bay) on one rail"
+      },
+      {
+       "left": 1.0,
+       "lam_static": 2.0283340721391134,
+       "lam_follower": 2.2185506237670776,
+       "lam": 2.0283340721391134,
+       "over": 0,
+       "worst": [
+        "rail:05",
+        0.7201413110625209
+       ],
+       "event": "sphere R 2.5 X -53.2 (mid-bay) outboard 1.5 m"
+      },
+      {
+       "left": 0.0,
+       "lam_static": 2.526339007588103,
+       "lam_follower": 2.921889270516112,
+       "lam": 2.526339007588103,
+       "over": 0,
+       "worst": [
+        "keel:21",
+        0.6363683066395691
+       ],
+       "event": "sphere R 2.5 X -53.2 (mid-bay) outboard 1.5 m"
+      },
+      {
+       "left": 1.0,
+       "lam_static": 2.6676298707257957,
+       "lam_follower": 2.7484312539920213,
+       "lam": 2.6676298707257957,
+       "over": 0,
+       "worst": [
+        "diag:04",
+        0.8735396550078655
+       ],
+       "event": "sphere R 1.5 X -55.2 (frame node) between pair"
+      },
+      {
+       "left": 0.0,
+       "lam_static": 2.9876366144511852,
+       "lam_follower": 2.9851804596371956,
+       "lam": 2.9851804596371956,
+       "over": 0,
+       "worst": [
+        "diag:04",
+        0.7362772824666484
+       ],
+       "event": "sphere R 1.5 X -55.2 (frame node) between pair"
+      },
+      {
+       "left": 1.0,
+       "lam_static": 2.0104412858840086,
+       "lam_follower": 2.7517185600008816,
+       "lam": 2.0104412858840086,
+       "over": 0,
+       "worst": [
+        "rail:04",
+        0.960560461261622
+       ],
+       "event": "sphere R 3.5 X -55.2 (frame node) between pair"
+      },
+      {
+       "left": 0.0,
+       "lam_static": 2.499342301441356,
+       "lam_follower": 2.9760374862235044,
+       "lam": 2.499342301441356,
+       "over": 0,
+       "worst": [
+        "rail:04",
+        0.8072836047386126
+       ],
+       "event": "sphere R 3.5 X -55.2 (frame node) between pair"
+      },
+      {
+       "left": 1.0,
+       "lam_static": 1.8457046614028512,
+       "lam_follower": 2.516045803623274,
+       "lam": 1.8457046614028512,
+       "over": 0,
+       "worst": [
+        "rail:03",
+        0.7841741789698704
+       ],
+       "event": "track r 0.75 L 10 axial X -53.2 through the pair"
+      },
+      {
+       "left": 0.0,
+       "lam_static": 2.291750381933525,
+       "lam_follower": 2.824125688802451,
+       "lam": 2.291750381933525,
+       "over": 0,
+       "worst": [
+        "rail:03",
+        0.6652565594916385
+       ],
+       "event": "track r 0.75 L 10 axial X -53.2 through the pair"
+      },
+      {
+       "left": 1.0,
+       "lam_static": 2.5063128242734813,
+       "lam_follower": 2.797664079302922,
+       "lam": 2.5063128242734813,
+       "over": 0,
+       "worst": [
+        "rail:05",
+        0.7558587680087564
+       ],
+       "event": "track r 0.75 L 10 tangential X -53.2 through the pair"
+      },
+      {
+       "left": 0.0,
+       "lam_static": 3.0095906236208974,
+       "lam_follower": 3.0279505950864407,
+       "lam": 3.0095906236208974,
+       "over": 0,
+       "worst": [
+        "keel:21",
+        0.6356169542414029
+       ],
+       "event": "track r 0.75 L 10 tangential X -53.2 through the pair"
+      }
+     ],
+     "overloaded": {},
+     "not_resizable": []
+    },
+    "0.75": {
+     "lam_damaged": 1.5183056818787009,
+     "rows": [
+      {
+       "left": 1.0,
+       "lam_static": 1.7074304065201429,
+       "lam_follower": 2.7977910520043228,
+       "lam": 1.7074304065201429,
+       "over": 0,
+       "worst": [
+        "frame:08",
+        0.873369471982087
+       ],
+       "event": "sphere R 2.5 X +0.8 (frame node) between pair"
+      },
+      {
+       "left": 0.0,
+       "lam_static": 2.3773753903806205,
+       "lam_follower": 3.0223038425669073,
+       "lam": 2.3773753903806205,
+       "over": 0,
+       "worst": [
+        "frame:08",
+        0.661558395689125
+       ],
+       "event": "sphere R 2.5 X +0.8 (frame node) between pair"
+      },
+      {
+       "left": 1.0,
+       "lam_static": 2.263234317116439,
+       "lam_follower": 2.799166042869911,
+       "lam": 2.263234317116439,
+       "over": 0,
+       "worst": [
+        "diag:08",
+        0.9846573471610021
+       ],
+       "event": "sphere R 2.5 X +0.8 (frame node) on one rail"
+      },
+      {
+       "left": 0.0,
+       "lam_static": 3.0275505702942613,
+       "lam_follower": 3.0262517100200053,
+       "lam": 3.0262517100200053,
+       "over": 0,
+       "worst": [
+        "diag:08",
+        0.7458974745588669
+       ],
+       "event": "sphere R 2.5 X +0.8 (frame node) on one rail"
+      },
+      {
+       "left": 1.0,
+       "lam_static": 2.40524892322719,
+       "lam_follower": 2.8044632480945437,
+       "lam": 2.40524892322719,
+       "over": 0,
+       "worst": [
+        "diag:08",
+        0.8772109700139615
+       ],
+       "event": "sphere R 2.5 X +0.8 (frame node) outboard 1.5 m"
+      },
+      {
+       "left": 0.0,
+       "lam_static": 3.042018304159865,
+       "lam_follower": 3.0393192757386718,
+       "lam": 3.0393192757386718,
+       "over": 0,
+       "worst": [
+        "diag:08",
+        0.6645437958237558
+       ],
+       "event": "sphere R 2.5 X +0.8 (frame node) outboard 1.5 m"
+      },
+      {
+       "left": 1.0,
+       "lam_static": 1.7457995464559644,
+       "lam_follower": 2.751092608971521,
+       "lam": 1.7457995464559644,
+       "over": 0,
+       "worst": [
+        "rail:09",
+        0.6915370149229261
+       ],
+       "event": "sphere R 2.5 X +2.8 (mid-bay) between pair"
+      },
+      {
+       "left": 0.0,
+       "lam_static": 2.4423021886032075,
+       "lam_follower": 2.987621584441512,
+       "lam": 2.4423021886032075,
+       "over": 0,
+       "worst": [
+        "keel:21",
+        0.636254908493896
+       ],
+       "event": "sphere R 2.5 X +2.8 (mid-bay) between pair"
+      },
+      {
+       "left": 1.0,
+       "lam_static": 1.5540833660401403,
+       "lam_follower": 2.7373784818220885,
+       "lam": 1.5540833660401403,
+       "over": 0,
+       "worst": [
+        "rail:09",
+        0.8179175519138757
+       ],
+       "event": "sphere R 2.5 X +2.8 (mid-bay) on one rail"
+      },
+      {
+       "left": 0.0,
+       "lam_static": 2.167465872690082,
+       "lam_follower": 2.9675578407011924,
+       "lam": 2.167465872690082,
+       "over": 0,
+       "worst": [
+        "keel:21",
+        0.636466457037723
+       ],
+       "event": "sphere R 2.5 X +2.8 (mid-bay) on one rail"
+      },
+      {
+       "left": 1.0,
+       "lam_static": 1.5183056818787009,
+       "lam_follower": 2.6655918002128596,
+       "lam": 1.5183056818787009,
+       "over": 0,
+       "worst": [
+        "diag:09",
+        0.9597012208883927
+       ],
+       "event": "track r 0.75 L 10 axial X +2.8 through the pair"
+      },
+      {
+       "left": 0.0,
+       "lam_static": 2.1265908497851345,
+       "lam_follower": 2.9060658562928436,
+       "lam": 2.1265908497851345,
+       "over": 0,
+       "worst": [
+        "diag:09",
+        0.6733093242624085
+       ],
+       "event": "track r 0.75 L 10 axial X +2.8 through the pair"
+      },
+      {
+       "left": 1.0,
+       "lam_static": 2.239400556916371,
+       "lam_follower": 2.811149100540206,
+       "lam": 2.239400556916371,
+       "over": 0,
+       "worst": [
+        "frame:08",
+        0.7059379496362891
+       ],
+       "event": "track r 0.75 L 10 tangential X +2.8 through the pair"
+      },
+      {
+       "left": 0.0,
+       "lam_static": 3.0381291660480203,
+       "lam_follower": 3.0662644885014743,
+       "lam": 3.0381291660480203,
+       "over": 0,
+       "worst": [
+        "keel:21",
+        0.6354964713369985
+       ],
+       "event": "track r 0.75 L 10 tangential X +2.8 through the pair"
+      }
+     ],
+     "overloaded": {},
+     "not_resizable": []
+    },
+    "56.75": {
+     "lam_damaged": 1.6348607344552875,
+     "rows": [
+      {
+       "left": 1.0,
+       "lam_static": 1.7462799773085864,
+       "lam_follower": 2.8140502497553825,
+       "lam": 1.7462799773085864,
+       "over": 0,
+       "worst": [
+        "rail:11",
+        0.935629680040649
+       ],
+       "event": "sphere R 2.5 X +56.8 (frame node) between pair"
+      },
+      {
+       "left": 0.0,
+       "lam_static": 2.817523606913164,
+       "lam_follower": 3.0402545120101423,
+       "lam": 2.817523606913164,
+       "over": 0,
+       "worst": [
+        "keel:21",
+        0.6359750729494257
+       ],
+       "event": "sphere R 2.5 X +56.8 (frame node) between pair"
+      },
+      {
+       "left": 1.0,
+       "lam_static": 2.255325209582225,
+       "lam_follower": 2.811414529429749,
+       "lam": 2.255325209582225,
+       "over": 0,
+       "worst": [
+        "diag:12",
+        0.9875567182684241
+       ],
+       "event": "sphere R 2.5 X +56.8 (frame node) on one rail"
+      },
+      {
+       "left": 0.0,
+       "lam_static": 3.0504179789219052,
+       "lam_follower": 3.048217488219961,
+       "lam": 3.048217488219961,
+       "over": 0,
+       "worst": [
+        "diag:12",
+        0.6588939866685642
+       ],
+       "event": "sphere R 2.5 X +56.8 (frame node) on one rail"
+      },
+      {
+       "left": 1.0,
+       "lam_static": 2.3836863412521785,
+       "lam_follower": 2.81435007378459,
+       "lam": 2.3836863412521785,
+       "over": 0,
+       "worst": [
+        "diag:12",
+        0.8873545696426978
+       ],
+       "event": "sphere R 2.5 X +56.8 (frame node) outboard 1.5 m"
+      },
+      {
+       "left": 0.0,
+       "lam_static": 3.0711086299270383,
+       "lam_follower": 3.0682094077114024,
+       "lam": 3.0682094077114024,
+       "over": 0,
+       "worst": [
+        "keel:21",
+        0.6357133259295658
+       ],
+       "event": "sphere R 2.5 X +56.8 (frame node) outboard 1.5 m"
+      },
+      {
+       "left": 1.0,
+       "lam_static": 1.811726381164044,
+       "lam_follower": 2.799010094767437,
+       "lam": 1.811726381164044,
+       "over": 0,
+       "worst": [
+        "modframe:13",
+        0.749851299734095
+       ],
+       "event": "sphere R 2.5 X +58.8 (mid-bay) between pair"
+      },
+      {
+       "left": 0.0,
+       "lam_static": 2.8993385577108715,
+       "lam_follower": 3.0284143532160672,
+       "lam": 2.8993385577108715,
+       "over": 0,
+       "worst": [
+        "keel:21",
+        0.6360481473943985
+       ],
+       "event": "sphere R 2.5 X +58.8 (mid-bay) between pair"
+      },
+      {
+       "left": 1.0,
+       "lam_static": 1.6408163265790794,
+       "lam_follower": 2.7610285685397677,
+       "lam": 1.6408163265790794,
+       "over": 0,
+       "worst": [
+        "modframe:13",
+        0.7968662015035758
+       ],
+       "event": "sphere R 2.5 X +58.8 (mid-bay) on one rail"
+      },
+      {
+       "left": 0.0,
+       "lam_static": 2.6528448265045883,
+       "lam_follower": 2.9993403625208876,
+       "lam": 2.6528448265045883,
+       "over": 0,
+       "worst": [
+        "keel:21",
+        0.6362582579364133
+       ],
+       "event": "sphere R 2.5 X +58.8 (mid-bay) on one rail"
+      },
+      {
+       "left": 1.0,
+       "lam_static": 1.6348607344552875,
+       "lam_follower": 2.7871580750215794,
+       "lam": 1.6348607344552875,
+       "over": 0,
+       "worst": [
+        "rail:11",
+        0.8331965055750873
+       ],
+       "event": "sphere R 3.5 X +56.8 (frame node) between pair"
+      },
+      {
+       "left": 0.0,
+       "lam_static": 2.645862680766731,
+       "lam_follower": 3.011274062655867,
+       "lam": 2.645862680766731,
+       "over": 0,
+       "worst": [
+        "keel:21",
+        0.6362409123462042
+       ],
+       "event": "sphere R 3.5 X +56.8 (frame node) between pair"
+      }
+     ],
+     "overloaded": {},
+     "not_resizable": []
+    }
+   },
+   "mass_t": 1341.6054863820455
+  }
+ ],
+ "seconds": 1131.4804463386536
+}

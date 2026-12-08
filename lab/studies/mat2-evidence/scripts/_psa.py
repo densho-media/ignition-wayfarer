@@ -1,19 +1,20 @@
 """Shared loader: the scripts here run the archived PSA Phase IV tooling unchanged.
 
-The PSA study is archived on branch claude/cloud/primary-structural-architecture (d6c7861); this study does not copy it. Check that
-commit out (a git worktree is enough), set PSA_ROOT to its work/primary-structural-architecture folder and run each script from there:
+The PSA study (branch claude/cloud/primary-structural-architecture @ d6c7861) is archived in lab/studies/primary-structural-architecture
+(issue #34): its frozen/ tree is that commit's workspace, and its pins/ answer the tools' `git show` of the WSI hardening (53c7a74) and
+the WSI default configuration (2bc640a). No branch, worktree or fetch is needed; PSA_ROOT overrides the archive:
 
-    git worktree add ../psa d6c7861 && cd ../psa/work/primary-structural-architecture
-    PSA_ROOT=$PWD python3 <this repo>/lab/studies/mat2-evidence/scripts/<script>.py <closure json>
+    python3 lab/studies/mat2-evidence/scripts/<script>.py results/p3_closure/<closure json>   # from the repository root
 
-Needs numpy and scipy. The hardened closures rebuild the WSI hardening from WSI commit 53c7a74 (branch
-claude/cloud/wayfarer-systems-integration), which must be fetched into the same repository.
+Needs numpy and scipy. The scripts run in the PSA folder, so closure paths are relative to it.
 """
 import os
 import sys
 from pathlib import Path
 
-ROOT = Path(os.environ.get('PSA_ROOT', '.')).resolve()
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]/'primary-structural-architecture'))
+import psa_env  # noqa: E402
+ROOT = psa_env.install()
 for sub in ('phase2', 'phase3', 'phase4'):
     sys.path.insert(0, str(ROOT/sub))
 os.chdir(ROOT)

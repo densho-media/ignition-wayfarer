@@ -1,0 +1,764 @@
+{
+ "provenance": {
+  "wsi_sha": "9c94eafaa27f6d8f4d7f8a344472a50a738015da",
+  "wsi_config_id": "WSI-1.0",
+  "wsi_sources": null,
+  "psa_code_sha": "e3de5e4c412f6574a1ce46312befbc41e1a32e9a",
+  "psa_code_dirty": false,
+  "body_snapshot": "work/wayfarer-systems-integration/results/final/psa_input_WSI-1.0.json",
+  "body_snapshot_commit": null,
+  "interface": "psa-input/1",
+  "frame": "wsi-research",
+  "production_spec_sha": "a979dab90a12f48ef3c224fd494a5ed093dc1aba",
+  "production_pin": "6b863dd",
+  "build": {
+   "deck_shift": 0.65,
+   "mru_lanes": true
+  },
+  "closure": "P4_WSI10_robust.json",
+  "variant": "P4_WSI10_robust_byp"
+ },
+ "method": "For each bypass station the damage envelope is the union of the members lost to (a) a 3.5 m sphere at the frame node between the\npair, (b) a 2.5 m sphere at mid-bay between the pair and (c) a 10 m axial track through the pair (damage_geo3 geometry). With\nthat envelope removed, at every propellant state:\n  - accidental (factor 1.0) utilisation of every surviving member must stay at or below max(1, intact) (no progressive chain), and\n  - the damaged static and follower lambda must reach LAM_DMG (failsafe3.LAM_SHUT = 1.2: rides through detection and shutdown,\n    class COAST or better).\nOnly the families around the gap are resized: the shear-transfer members (diag, frame, modframe, trans) and the rail groups of the\nzone, whose surviving sectors take the lost pair's share; deck, collar, keel and spine stay as closed. A group that overloads gets its wall thickened by the overload ratio; a station short of lambda gets the radius of its\nframe and diagonal groups (the zone of the station and its neighbours) raised 4 % per pass. The radial track that cuts the spine\nis a spine event, not a pair loss, and is reported separately.",
+ "lam_damaged_target": 1.2,
+ "closed": true,
+ "members_t_before": 1316.8217028828212,
+ "members_t_after": 1369.5953648324296,
+ "added_t": 52.77366194960837,
+ "groups": {
+  "diag:04": {
+   "r": 0.24966364120344078,
+   "t": 0.011737903501877416,
+   "r0": 0.2400611934648469,
+   "t0": 0.011737903501877416,
+   "mat": "ALLI2195"
+  },
+  "diag:05": {
+   "r": 0.22826728292360943,
+   "t": 0.012323291666960386,
+   "r0": 0.21948777204193212,
+   "t0": 0.007336189688673384,
+   "mat": "ALLI2195"
+  },
+  "diag:07": {
+   "r": 0.26877509836060903,
+   "t": 0.005078802124545939,
+   "r0": 0.1963913317205418,
+   "t0": 0.0034479114931634637,
+   "mat": "ALLI2195"
+  },
+  "diag:08": {
+   "r": 0.2934918802947926,
+   "t": 0.010009605390944072,
+   "r0": 0.2144516421790197,
+   "t0": 0.003299467929069442,
+   "mat": "ALLI2195"
+  },
+  "diag:09": {
+   "r": 0.3420150512848236,
+   "t": 0.008633162689231184,
+   "r0": 0.24990704793707177,
+   "t0": 0.004316581344615592,
+   "mat": "ALLI2195"
+  },
+  "frame:04": {
+   "r": 0.32747468472555624,
+   "t": 0.01699188574934299,
+   "r0": 0.3148795045438041,
+   "t0": 0.01699188574934299,
+   "mat": "ALLI2195"
+  },
+  "frame:05": {
+   "r": 0.32648915063956807,
+   "t": 0.022596232761596082,
+   "r0": 0.31393187561496927,
+   "t0": 0.022596232761596082,
+   "mat": "ALLI2195"
+  },
+  "frame:07": {
+   "r": 0.42373845835314533,
+   "t": 0.018543508630869537,
+   "r0": 0.32952011095952316,
+   "t0": 0.017423730834339582,
+   "mat": "ALLI2195"
+  },
+  "frame:08": {
+   "r": 0.42373845835314533,
+   "t": 0.015760247776766153,
+   "r0": 0.31500350827527085,
+   "t0": 0.015490977322513458,
+   "mat": "ALLI2195"
+  },
+  "frame:09": {
+   "r": 0.42006728700451484,
+   "t": 0.01699188574934299,
+   "r0": 0.3069390520559562,
+   "t0": 0.01699188574934299,
+   "mat": "ALLI2195"
+  },
+  "modframe:04": {
+   "r": 0.42373845835314533,
+   "t": 0.019246125533179125,
+   "r0": 0.4207300351982043,
+   "t0": 0.018638215995521124,
+   "mat": "ALLI2195"
+  },
+  "modframe:05": {
+   "r": 0.42373845835314533,
+   "t": 0.03260566724062602,
+   "r0": 0.42373845835314533,
+   "t0": 0.03135160311598655,
+   "mat": "ALLI2195"
+  },
+  "modframe:06": {
+   "r": 0.42373845835314533,
+   "t": 0.017548126481124197,
+   "r0": 0.42373845835314533,
+   "t0": 0.016873198539542496,
+   "mat": "ALLI2195"
+  },
+  "modframe:08": {
+   "r": 0.42373845835314533,
+   "t": 0.02424082006449918,
+   "r0": 0.42373845835314533,
+   "t0": 0.01771252978234511,
+   "mat": "ALLI2195"
+  },
+  "modframe:09": {
+   "r": 0.42373845835314533,
+   "t": 0.034378192274509986,
+   "r0": 0.42373845835314533,
+   "t0": 0.025119808360659322,
+   "mat": "ALLI2195"
+  },
+  "rail:04": {
+   "r": 0.5249030005204156,
+   "t": 0.02290964831371912,
+   "r0": 0.5249030005204156,
+   "t0": 0.014040569533312466,
+   "mat": "CFRPHM"
+  },
+  "rail:05": {
+   "r": 0.53065388650066,
+   "t": 0.02429969864990819,
+   "r0": 0.53065388650066,
+   "t0": 0.01390924967464288,
+   "mat": "CFRPHM"
+  },
+  "rail:08": {
+   "r": 0.5249030005204156,
+   "t": 0.02431043821195826,
+   "r0": 0.5249030005204156,
+   "t0": 0.022521905734473366,
+   "mat": "CFRPHM"
+  }
+ },
+ "intact": [
+  {
+   "left": 1.0,
+   "lam_static": 2.5625277570448812,
+   "lam_follower": 2.561125465482473,
+   "f1_Hz": 0.10574044375817555
+  },
+  {
+   "left": 0.0,
+   "lam_static": 2.766147192288191,
+   "lam_follower": 2.7634466169867666,
+   "f1_Hz": 0.1617660351703478
+  }
+ ],
+ "log": [
+  {
+   "it": 0,
+   "stations": {
+    "-55.25": {
+     "lam_damaged": 1.0674209298100323,
+     "rows": [
+      {
+       "left": 1.0,
+       "lam_static": 1.0674209298100323,
+       "lam_follower": 1.992444180138409,
+       "lam": 1.0674209298100323,
+       "over": 13,
+       "worst": [
+        "rail:05",
+        1.6961332198826744
+       ]
+      },
+      {
+       "left": 0.0,
+       "lam_static": 1.3134529972448945,
+       "lam_follower": 2.1775147635955356,
+       "lam": 1.3134529972448945,
+       "over": 10,
+       "worst": [
+        "rail:05",
+        1.4143990046506372
+       ]
+      }
+     ],
+     "overloaded": {
+      "rail:04": 1.4939507992330703,
+      "diag:05": 1.5781969247597816,
+      "rail:05": 1.6961332198826744
+     },
+     "not_resizable": []
+    },
+    "0.75": {
+     "lam_damaged": 0.8016024125274269,
+     "rows": [
+      {
+       "left": 1.0,
+       "lam_static": 0.8016024125274269,
+       "lam_follower": 1.8437543703708799,
+       "lam": 0.8016024125274269,
+       "over": 34,
+       "worst": [
+        "diag:08",
+        4.867278381131058
+       ]
+      },
+      {
+       "left": 0.0,
+       "lam_static": 1.1182492410298437,
+       "lam_follower": 2.1712298295926287,
+       "lam": 1.1182492410298437,
+       "over": 22,
+       "worst": [
+        "diag:08",
+        3.3781535400919904
+       ]
+      }
+     ],
+     "overloaded": {
+      "diag:07": 1.4301051111232677,
+      "diag:08": 4.867278381131058,
+      "rail:08": 1.0479738026764227,
+      "diag:09": 2.2738473269824118
+     },
+     "not_resizable": []
+    }
+   },
+   "mass_t": 1316.8217028828212
+  },
+  {
+   "it": 1,
+   "stations": {
+    "-55.25": {
+     "lam_damaged": 1.3000415294431147,
+     "rows": [
+      {
+       "left": 1.0,
+       "lam_static": 1.3000415294431147,
+       "lam_follower": 2.1412902559619402,
+       "lam": 1.3000415294431147,
+       "over": 3,
+       "worst": [
+        "rail:04",
+        1.0294919460974399
+       ]
+      },
+      {
+       "left": 0.0,
+       "lam_static": 1.62281059124507,
+       "lam_follower": 2.3373324976768353,
+       "lam": 1.62281059124507,
+       "over": 0,
+       "worst": [
+        "rail:04",
+        0.8616978486239614
+       ]
+      }
+     ],
+     "overloaded": {
+      "rail:04": 1.0294919460974399,
+      "diag:05": 1.003276253537771
+     },
+     "not_resizable": []
+    },
+    "0.75": {
+     "lam_damaged": 0.9413114723749458,
+     "rows": [
+      {
+       "left": 1.0,
+       "lam_static": 0.9413114723749458,
+       "lam_follower": 2.170101295877247,
+       "lam": 0.9413114723749458,
+       "over": 6,
+       "worst": [
+        "diag:08",
+        1.3784000733345625
+       ]
+      },
+      {
+       "left": 0.0,
+       "lam_static": 1.3214468632824723,
+       "lam_follower": 2.343671183567494,
+       "lam": 1.3214468632824723,
+       "over": 1,
+       "worst": [
+        "diag:08",
+        1.0110641747502802
+       ]
+      }
+     ],
+     "overloaded": {
+      "diag:08": 1.3784000733345625
+     },
+     "not_resizable": []
+    }
+   },
+   "mass_t": 1345.6845094980708
+  },
+  {
+   "it": 2,
+   "stations": {
+    "-55.25": {
+     "lam_damaged": 1.3121314931195234,
+     "rows": [
+      {
+       "left": 1.0,
+       "lam_static": 1.3121314931195234,
+       "lam_follower": 2.179629844101146,
+       "lam": 1.3121314931195234,
+       "over": 0,
+       "worst": [
+        "rail:05",
+        0.9950262625757056
+       ]
+      },
+      {
+       "left": 0.0,
+       "lam_static": 1.6395601223688572,
+       "lam_follower": 2.3809897660743435,
+       "lam": 1.6395601223688572,
+       "over": 0,
+       "worst": [
+        "rail:05",
+        0.8304432756784793
+       ]
+      }
+     ],
+     "overloaded": {},
+     "not_resizable": []
+    },
+    "0.75": {
+     "lam_damaged": 1.008768946817145,
+     "rows": [
+      {
+       "left": 1.0,
+       "lam_static": 1.008768946817145,
+       "lam_follower": 2.2183553067035975,
+       "lam": 1.008768946817145,
+       "over": 1,
+       "worst": [
+        "diag:08",
+        1.0372735712557253
+       ]
+      },
+      {
+       "left": 0.0,
+       "lam_static": 1.4213111713528634,
+       "lam_follower": 2.2460661727935074,
+       "lam": 1.4213111713528634,
+       "over": 0,
+       "worst": [
+        "diag:08",
+        0.7581104698130197
+       ]
+      }
+     ],
+     "overloaded": {
+      "diag:08": 1.0372735712557253
+     },
+     "not_resizable": []
+    }
+   },
+   "mass_t": 1351.9362849954214
+  },
+  {
+   "it": 3,
+   "stations": {
+    "-55.25": {
+     "lam_damaged": 1.3124956566374752,
+     "rows": [
+      {
+       "left": 1.0,
+       "lam_static": 1.3124956566374752,
+       "lam_follower": 2.2048876238521182,
+       "lam": 1.3124956566374752,
+       "over": 0,
+       "worst": [
+        "rail:05",
+        0.9948066638407358
+       ]
+      },
+      {
+       "left": 0.0,
+       "lam_static": 1.640165530331433,
+       "lam_follower": 2.4105304252356285,
+       "lam": 1.640165530331433,
+       "over": 0,
+       "worst": [
+        "rail:05",
+        0.8304023492505435
+       ]
+      }
+     ],
+     "overloaded": {},
+     "not_resizable": []
+    },
+    "0.75": {
+     "lam_damaged": 1.0459120737388732,
+     "rows": [
+      {
+       "left": 1.0,
+       "lam_static": 1.0459120737388732,
+       "lam_follower": 2.209541733982042,
+       "lam": 1.0459120737388732,
+       "over": 0,
+       "worst": [
+        "diag:08",
+        0.9804417397680485
+       ]
+      },
+      {
+       "left": 0.0,
+       "lam_static": 1.4763211766257882,
+       "lam_follower": 2.2498732944019135,
+       "lam": 1.4763211766257882,
+       "over": 0,
+       "worst": [
+        "rail:09",
+        0.7201099430434471
+       ]
+      }
+     ],
+     "overloaded": {},
+     "not_resizable": []
+    }
+   },
+   "mass_t": 1355.166744671291
+  },
+  {
+   "it": 4,
+   "stations": {
+    "-55.25": {
+     "lam_damaged": 1.3128324149642139,
+     "rows": [
+      {
+       "left": 1.0,
+       "lam_static": 1.3128324149642139,
+       "lam_follower": 2.227436304045841,
+       "lam": 1.3128324149642139,
+       "over": 0,
+       "worst": [
+        "rail:05",
+        0.9945836449592047
+       ]
+      },
+      {
+       "left": 0.0,
+       "lam_static": 1.6407162177376449,
+       "lam_follower": 2.4371925545856348,
+       "lam": 1.6407162177376449,
+       "over": 0,
+       "worst": [
+        "rail:05",
+        0.8303334073948566
+       ]
+      }
+     ],
+     "overloaded": {},
+     "not_resizable": []
+    },
+    "0.75": {
+     "lam_damaged": 1.075638183346018,
+     "rows": [
+      {
+       "left": 1.0,
+       "lam_static": 1.075638183346018,
+       "lam_follower": 2.2772127580828974,
+       "lam": 1.075638183346018,
+       "over": 0,
+       "worst": [
+        "diag:08",
+        0.9479567114900119
+       ]
+      },
+      {
+       "left": 0.0,
+       "lam_static": 1.5203869563527406,
+       "lam_follower": 2.468346654530614,
+       "lam": 1.5203869563527406,
+       "over": 0,
+       "worst": [
+        "rail:09",
+        0.7166437135055206
+       ]
+      }
+     ],
+     "overloaded": {},
+     "not_resizable": []
+    }
+   },
+   "mass_t": 1357.8399090323858
+  },
+  {
+   "it": 5,
+   "stations": {
+    "-55.25": {
+     "lam_damaged": 1.313174967560917,
+     "rows": [
+      {
+       "left": 1.0,
+       "lam_static": 1.313174967560917,
+       "lam_follower": 2.2494896274525673,
+       "lam": 1.313174967560917,
+       "over": 0,
+       "worst": [
+        "rail:05",
+        0.9943553586703915
+       ]
+      },
+      {
+       "left": 0.0,
+       "lam_static": 1.641262581339106,
+       "lam_follower": 2.4635420904960488,
+       "lam": 1.641262581339106,
+       "over": 0,
+       "worst": [
+        "rail:05",
+        0.830264687984952
+       ]
+      }
+     ],
+     "overloaded": {},
+     "not_resizable": []
+    },
+    "0.75": {
+     "lam_damaged": 1.1064530289731918,
+     "rows": [
+      {
+       "left": 1.0,
+       "lam_static": 1.1064530289731918,
+       "lam_follower": 2.304463684698567,
+       "lam": 1.1064530289731918,
+       "over": 0,
+       "worst": [
+        "rail:09",
+        0.9394341463252169
+       ]
+      },
+      {
+       "left": 0.0,
+       "lam_static": 1.5662571790628135,
+       "lam_follower": 2.4994080397300413,
+       "lam": 1.5662571790628135,
+       "over": 0,
+       "worst": [
+        "rail:09",
+        0.7124351688301945
+       ]
+      }
+     ],
+     "overloaded": {},
+     "not_resizable": []
+    }
+   },
+   "mass_t": 1360.6178473109346
+  },
+  {
+   "it": 6,
+   "stations": {
+    "-55.25": {
+     "lam_damaged": 1.3135228756349537,
+     "rows": [
+      {
+       "left": 1.0,
+       "lam_static": 1.3135228756349537,
+       "lam_follower": 2.270971931051463,
+       "lam": 1.3135228756349537,
+       "over": 0,
+       "worst": [
+        "rail:05",
+        0.9941222743613853
+       ]
+      },
+      {
+       "left": 0.0,
+       "lam_static": 1.6418039240408686,
+       "lam_follower": 2.4894881011918177,
+       "lam": 1.6418039240408686,
+       "over": 0,
+       "worst": [
+        "rail:05",
+        0.8301967505395825
+       ]
+      }
+     ],
+     "overloaded": {},
+     "not_resizable": []
+    },
+    "0.75": {
+     "lam_damaged": 1.1383390450850133,
+     "rows": [
+      {
+       "left": 1.0,
+       "lam_static": 1.1383390450850133,
+       "lam_follower": 2.3382321133743975,
+       "lam": 1.1383390450850133,
+       "over": 0,
+       "worst": [
+        "rail:09",
+        0.9328014496081545
+       ]
+      },
+      {
+       "left": 0.0,
+       "lam_static": 1.6139280192553995,
+       "lam_follower": 2.5315234741196035,
+       "lam": 1.6139280192553995,
+       "over": 0,
+       "worst": [
+        "rail:09",
+        0.707449547057685
+       ]
+      }
+     ],
+     "overloaded": {},
+     "not_resizable": []
+    }
+   },
+   "mass_t": 1363.5045748068235
+  },
+  {
+   "it": 7,
+   "stations": {
+    "-55.25": {
+     "lam_damaged": 1.3138295538257805,
+     "rows": [
+      {
+       "left": 1.0,
+       "lam_static": 1.3138295538257805,
+       "lam_follower": 2.2905690496321776,
+       "lam": 1.3138295538257805,
+       "over": 0,
+       "worst": [
+        "rail:05",
+        0.9939421376840537
+       ]
+      },
+      {
+       "left": 0.0,
+       "lam_static": 1.642297210497782,
+       "lam_follower": 2.5131522742565715,
+       "lam": 1.642297210497782,
+       "over": 0,
+       "worst": [
+        "rail:05",
+        0.8301781504486528
+       ]
+      }
+     ],
+     "overloaded": {},
+     "not_resizable": []
+    },
+    "0.75": {
+     "lam_damaged": 1.1705012721475212,
+     "rows": [
+      {
+       "left": 1.0,
+       "lam_static": 1.1705012721475212,
+       "lam_follower": 2.358376689394936,
+       "lam": 1.1705012721475212,
+       "over": 0,
+       "worst": [
+        "rail:09",
+        0.925285752381889
+       ]
+      },
+      {
+       "left": 0.0,
+       "lam_static": 1.6620988022536036,
+       "lam_follower": 2.5621423184406007,
+       "lam": 1.6620988022536036,
+       "over": 0,
+       "worst": [
+        "rail:09",
+        0.7017878906349542
+       ]
+      }
+     ],
+     "overloaded": {},
+     "not_resizable": []
+    }
+   },
+   "mass_t": 1366.4966494955825
+  },
+  {
+   "it": 8,
+   "stations": {
+    "-55.25": {
+     "lam_damaged": 1.3141042958479376,
+     "rows": [
+      {
+       "left": 1.0,
+       "lam_static": 1.3141042958479376,
+       "lam_follower": 2.3080263177864255,
+       "lam": 1.3141042958479376,
+       "over": 0,
+       "worst": [
+        "rail:05",
+        0.9938001228471101
+       ]
+      },
+      {
+       "left": 0.0,
+       "lam_static": 1.6427423000335692,
+       "lam_follower": 2.5342795008793475,
+       "lam": 1.6427423000335692,
+       "over": 0,
+       "worst": [
+        "rail:05",
+        0.8301965058572364
+       ]
+      }
+     ],
+     "overloaded": {},
+     "not_resizable": []
+    },
+    "0.75": {
+     "lam_damaged": 1.2019050423055888,
+     "rows": [
+      {
+       "left": 1.0,
+       "lam_static": 1.2019050423055888,
+       "lam_follower": 2.379035913851112,
+       "lam": 1.2019050423055888,
+       "over": 0,
+       "worst": [
+        "rail:09",
+        0.9168686753194889
+       ]
+      },
+      {
+       "left": 0.0,
+       "lam_static": 1.709203249728307,
+       "lam_follower": 2.590510417521,
+       "lam": 1.709203249728307,
+       "over": 0,
+       "worst": [
+        "rail:09",
+        0.6954359932063763
+       ]
+      }
+     ],
+     "overloaded": {},
+     "not_resizable": []
+    }
+   },
+   "mass_t": 1369.5953648324296
+  }
+ ],
+ "seconds": 1966.4266057014465
+}

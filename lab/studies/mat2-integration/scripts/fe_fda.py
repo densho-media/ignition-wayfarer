@@ -1,7 +1,7 @@
 """Issue #23: the hardened current-material WSI-1.1 structure and MAT2 under the released FDA propulsion configuration. STUDY.
 
-Both closures run through the archived PSA Phase IV tools unchanged (branch claude/cloud/primary-structural-architecture @ d6c7861,
-hardening from WSI 53c7a74), each on its own WSI-1.1 body snapshot with the FDA FICTIONAL_PRODUCTION masses substituted the same way
+Both closures run through the archived PSA Phase IV tools unchanged (d6c7861, archived in lab/studies/primary-structural-architecture,
+hardening from WSI 53c7a74 pinned there), each on its own WSI-1.1 body snapshot with the FDA FICTIONAL_PRODUCTION masses substituted the same way
 as issue #22 (lab/studies/hardening-reconcile/scripts/verify_fe.py, fda_snapshot):
   S1  the 250 t drive package becomes the 1,100 t Fiji Crown district (four engines on a 24 m pitch, hub and cradles)
   S2  S1 + the FDA ledger rows that are not geometry: FORTRESS 1,061.5 t (mass only, no stiffness credit), HOT upgrade 493.4 t, surge
@@ -14,13 +14,15 @@ and robust-lambda limits are reported as thrusts and compared with the FDA ratin
 re-size to a target thrust scales every over-utilised group's area by its utilisation (axial members; buckling-governed shells need
 more): an estimate of the structure a higher rating would need, not a closure.
 
-    PSA_ROOT=<psa worktree>/work/primary-structural-architecture python3 lab/studies/mat2-integration/scripts/fe_fda.py <design> <S1|S2|S0>
+    python3 lab/studies/mat2-integration/scripts/fe_fda.py <design> <S1|S2|S0>        # PSA_ROOT overrides the archive
 Writes lab/studies/mat2-integration/results/fe_<design>_<case>.json and leaves the closure copy P23_<design>_<case>.json in the PSA
 results for the archived r9_4 / transient4 runs."""
 import copy, json, math, os, sys, time
 from pathlib import Path
 HERE = Path(__file__).resolve().parents[1]; REPO = HERE.parents[2]
-PSA = Path(os.environ.get('PSA_ROOT', REPO.parent/'psa'/'work'/'primary-structural-architecture')).resolve()
+sys.path.insert(0, str(REPO/'lab'/'studies'/'primary-structural-architecture'))
+import psa_env  # noqa: E402
+PSA = psa_env.install()
 for sub in ('phase2', 'phase3', 'phase4'):
     sys.path.insert(0, str(PSA/sub))
 os.chdir(PSA)

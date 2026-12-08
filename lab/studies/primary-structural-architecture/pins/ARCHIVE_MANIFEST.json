@@ -1,0 +1,78 @@
+{
+ "schema": "wayfarer-archive/1",
+ "note": "Files the archived PSA tools read with git show from WSI and ISSA branch commits (claude/cloud/wayfarer-systems-integration, claude/cloud/ship-systems-architecture), stored as pins/<full commit sha>/<path>; psa_env.py serves them (issue #34).",
+ "files": [
+  {
+   "path": "2bc640a12e68c57c0bb3964099e191f78e1560ef/work/wayfarer-systems-integration/results/wsi_config.json",
+   "source_commit": "2bc640a12e68c57c0bb3964099e191f78e1560ef",
+   "source_path": "work/wayfarer-systems-integration/results/wsi_config.json",
+   "sha256": "640b9b460280c107f647ea432c3224fd61196db4aa3aea78166471b7c92d0fe6",
+   "bytes": 60096,
+   "kept": true
+  },
+  {
+   "path": "2bc640a12e68c57c0bb3964099e191f78e1560ef/work/wayfarer-systems-integration/results/wsi_cp1.json",
+   "source_commit": "2bc640a12e68c57c0bb3964099e191f78e1560ef",
+   "source_path": "work/wayfarer-systems-integration/results/wsi_cp1.json",
+   "sha256": "5957382703175cc6cf561ef3b3828514b51b04a34b621959bce484f6c2333fb2",
+   "bytes": 75498,
+   "kept": true
+  },
+  {
+   "path": "53c7a7401f1badca579029ed038360c175cc9c50/data/architecture/structure_hardening.toml",
+   "source_commit": "53c7a7401f1badca579029ed038360c175cc9c50",
+   "source_path": "data/architecture/structure_hardening.toml",
+   "sha256": "4dd90cec40da0a684c73fbe0967c091588f09e67ee8ffa835f8c10b0fda20d92",
+   "bytes": 8756,
+   "kept": true
+  },
+  {
+   "path": "53c7a7401f1badca579029ed038360c175cc9c50/src/wayfarer/architecture.py",
+   "source_commit": "53c7a7401f1badca579029ed038360c175cc9c50",
+   "source_path": "src/wayfarer/architecture.py",
+   "sha256": "ba21c9368ad5fc2bbfe8c92e6424ab6eb9714e3db04ae815ca29c7e8ee9951ac",
+   "bytes": 24424,
+   "kept": true
+  },
+  {
+   "path": "5a4d7c1bebe0bed8473156143e99e2d267d7b3bb/data/architecture/structure_hardening.toml",
+   "source_commit": "5a4d7c1bebe0bed8473156143e99e2d267d7b3bb",
+   "source_path": "data/architecture/structure_hardening.toml",
+   "sha256": "f1e8fd077cb3dfbe35f526624b3790762546ca28458342f664ba1914ae53b6a5",
+   "bytes": 6231,
+   "kept": true
+  },
+  {
+   "path": "5a4d7c1bebe0bed8473156143e99e2d267d7b3bb/src/wayfarer/architecture.py",
+   "source_commit": "5a4d7c1bebe0bed8473156143e99e2d267d7b3bb",
+   "source_path": "src/wayfarer/architecture.py",
+   "sha256": "a01fe91392b904b4d077a2ec39cbd3af95acba5c947c9603c2c63ae5f4d1bed1",
+   "bytes": 22826,
+   "kept": true
+  },
+  {
+   "path": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec/work/ship-systems-architecture/results/i3d_consolidated.json",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/i3d_consolidated.json",
+   "sha256": "dfa8ee0f32a900798065ab11fdc8a8e80f214e5039197742aa3378d0a6f98775",
+   "bytes": 61435,
+   "kept": true
+  },
+  {
+   "path": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec/work/ship-systems-architecture/results/i3d_structure_interface.json",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/i3d_structure_interface.json",
+   "sha256": "9b6c241650cb69a3cd29f3919beeb26ab4ac328d3a1bf5ce4c491fd78db27809",
+   "bytes": 69459,
+   "kept": true
+  },
+  {
+   "path": "90b3dfd625ffde56aba55636b4f14b7d4105981c/work/wayfarer-systems-integration/results/final/psa_input_WSI-1.0.json",
+   "source_commit": "90b3dfd625ffde56aba55636b4f14b7d4105981c",
+   "source_path": "work/wayfarer-systems-integration/results/final/psa_input_WSI-1.0.json",
+   "sha256": "47ed49fe9ceeb8d8441c027a69a59a83a7c81c44a4598f84103a56c66cd4879b",
+   "bytes": 178811,
+   "kept": true
+  }
+ ]
+}

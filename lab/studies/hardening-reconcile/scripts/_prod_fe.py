@@ -1,13 +1,15 @@
 """Shared: rebuild the PSA FE case on the *production* hardening (issue #22). STUDY.
 
-Runs the archived PSA Phase IV tools unchanged (branch claude/cloud/primary-structural-architecture @ d6c7861, worktree at PSA_ROOT), but
+Runs the archived PSA Phase IV tools unchanged (d6c7861, archived in lab/studies/primary-structural-architecture; PSA_ROOT overrides), but
 the hardening is read from a Wayfarer commit of this branch (data/architecture/structure_hardening.toml + src/wayfarer/architecture.py)
 and mapped with the production frame shift, so the FE topology is the one production draws. Sections come from the closure and are
 checked against production's own hardened_members (sections_match)."""
 import copy, json, os, subprocess, sys, tempfile
 from pathlib import Path
 HERE = Path(__file__).resolve().parents[1]; REPO = HERE.parents[2]
-PSA = Path(os.environ.get('PSA_ROOT', REPO.parent/'psa'/'work'/'primary-structural-architecture')).resolve()
+sys.path.insert(0, str(REPO/'lab'/'studies'/'primary-structural-architecture'))
+import psa_env  # noqa: E402
+PSA = psa_env.install()
 for sub in ('phase2', 'phase3', 'phase4'):
     sys.path.insert(0, str(PSA/sub))
 os.chdir(PSA)

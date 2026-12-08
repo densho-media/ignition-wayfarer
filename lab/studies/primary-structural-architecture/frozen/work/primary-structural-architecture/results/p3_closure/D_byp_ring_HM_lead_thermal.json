@@ -1,0 +1,30 @@
+[
+ {
+  "case": "uniform soak +60 K",
+  "max_util": 1.8915656247353874,
+  "at": "deck:15-sr",
+  "growth_mm": 147.35063821322026,
+  "brow_bow_mm": 1.5879801456373261
+ },
+ {
+  "case": "hot sector +50 K (az 240-300)",
+  "max_util": 0.4897895204035489,
+  "at": "frame:16",
+  "growth_mm": 3.076663892969582,
+  "brow_bow_mm": 26.549185046350015
+ },
+ {
+  "case": "rail through-section gradient 20 K",
+  "max_util": 0.004049558153215366,
+  "at": "rail:02",
+  "growth_mm": 0.024303544033184826,
+  "brow_bow_mm": 0.710517094894193
+ },
+ {
+  "case": "warm spine +40 K",
+  "max_util": 0.040161696104543766,
+  "at": "deck:15-t0",
+  "growth_mm": 12.467562745252389,
+  "brow_bow_mm": 0.40396792912570406
+ }
+]

@@ -2,11 +2,11 @@
 | Lab entry | |
 | --- | --- |
 | Kind | Study |
-| Status | PROMOTED (Concept D2 + R3 integrated as the Distributed Fiji Crown candidate, FDA Phase VI; awaiting owner approval) |
+| Status | PROMOTED into main d5869fd (issue #21: Concept D2 + R3 as the Distributed Fiji Crown production baseline; register rows PROPOSED, canon amendment a proposal) |
 | Question | Which compact Fiji drive can Wayfarer fly inside 390 m, at what mass, and what must Track F declare? |
 | Model base | WSI-1.1 (main 01e395b, f4280a5) |
 | Salvaged from | work/fiji-drive-architecture, Phases I-V (f786957) |
-| Open owner questions | Approve the candidate and the P6 register revisions; FORTRESS 734 t or ve 24.07 Mm/s to close 0.016 c four-burn; canon amendment authorization. |
+| Open owner questions | the P6 register revisions; FORTRESS 734 t or ve 24.07 Mm/s to close 0.016 c four-burn; canon amendment authorization (its own goal). Cited intermediate results of the retired FDA branches are in pins/ (issue #34). |
 | Review | phase6/REPORT_P6.md; REVIEW_FDA6_FIJI_CROWN.blend in the project files |
 
 # fiji-drive-architecture: notes

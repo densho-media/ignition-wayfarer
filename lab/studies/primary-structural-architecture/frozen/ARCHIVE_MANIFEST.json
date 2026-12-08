@@ -1,0 +1,2692 @@
+{
+ "schema": "wayfarer-archive/1",
+ "note": "frozen/ is the d6c7861 repository root as far as the PSA tools read it: the PSA workspace (work/primary-structural-architecture) and the production modules and data of that commit they import (src/wayfarer, data). Archived from branch claude/cloud/primary-structural-architecture by issue #34. Paths are relative to frozen/. Superseded raw dumps, review renders and HTML reports are listed with kept=false.",
+ "files": [
+  {
+   "path": "data/detail/m7_ra1.toml",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "data/detail/m7_ra1.toml",
+   "sha256": "4049ebe5b2c9b0ea148eee07d96915fc3e3a5d2273ad39a491a2b40268488153",
+   "bytes": 2161,
+   "kept": true
+  },
+  {
+   "path": "data/detail/m7_spine.toml",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "data/detail/m7_spine.toml",
+   "sha256": "924bcf1244d98f4c58746373d0ef6d9d2eec9908e4e43a525d1b1005a2407d4d",
+   "bytes": 3585,
+   "kept": true
+  },
+  {
+   "path": "data/detail/m8_forward.toml",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "data/detail/m8_forward.toml",
+   "sha256": "7e12a430185d7fdb921c1a7eaac1b5148bc46ee11b863ed788e417d584781461",
+   "bytes": 5219,
+   "kept": true
+  },
+  {
+   "path": "data/detail/ra1_berths.toml",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "data/detail/ra1_berths.toml",
+   "sha256": "35f62602d79195222596e168c938649f059fc31311b8a00bec5fbae4905da337",
+   "bytes": 3599,
+   "kept": true
+  },
+  {
+   "path": "data/detail/ra2_equip.toml",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "data/detail/ra2_equip.toml",
+   "sha256": "2736557702faa094668b18ad225902b053b741b7ab534a2c6c74a95dc7bd525f",
+   "bytes": 2637,
+   "kept": true
+  },
+  {
+   "path": "data/detail/ra2_work.toml",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "data/detail/ra2_work.toml",
+   "sha256": "254e3c5fd6a0cbe7ad9db0afc9416947b0faa1a146e6139792972cf1643132a1",
+   "bytes": 3785,
+   "kept": true
+  },
+  {
+   "path": "data/detail/ra3_garden.toml",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "data/detail/ra3_garden.toml",
+   "sha256": "6d3658d104e275c8ef2e95a52f609d12cc3bac64539060e66cdeea9ff44a5260",
+   "bytes": 6488,
+   "kept": true
+  },
+  {
+   "path": "data/detail/rad_frame.toml",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "data/detail/rad_frame.toml",
+   "sha256": "495b832fe3597de4c65fd9743f3f1eadee156332671bd5086c4cf2dfe3f68d3e",
+   "bytes": 3004,
+   "kept": true
+  },
+  {
+   "path": "data/detail/rb_fitout.toml",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "data/detail/rb_fitout.toml",
+   "sha256": "40de6e4a2f6e98e06dafffe0eebfe5e711092eedaf97cd58dea4b30a36283f7d",
+   "bytes": 2357,
+   "kept": true
+  },
+  {
+   "path": "data/detail/ring_a_exterior.toml",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "data/detail/ring_a_exterior.toml",
+   "sha256": "da1b8feec3fb040aedbb6e71e04159226b32f7c42c9dd8f47050eb79babb43b5",
+   "bytes": 6453,
+   "kept": true
+  },
+  {
+   "path": "data/detail/ring_a_transfer.toml",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "data/detail/ring_a_transfer.toml",
+   "sha256": "e9533b47f381597ce9afd898544fa2677938eaf11803a16bd86ba0c43fa23f39",
+   "bytes": 2517,
+   "kept": true
+  },
+  {
+   "path": "data/detail/ring_b_exterior.toml",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "data/detail/ring_b_exterior.toml",
+   "sha256": "4b294e32976da6fd807c5d5870475746a2018e2e61250bc5fbe8b60ebf8296e0",
+   "bytes": 6453,
+   "kept": true
+  },
+  {
+   "path": "data/detail/ring_b_transfer.toml",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "data/detail/ring_b_transfer.toml",
+   "sha256": "d01462ee29ed32478ad0f2bb2ef7449e323f619163fa15feae13edc4e6f802a8",
+   "bytes": 3245,
+   "kept": true
+  },
+  {
+   "path": "data/detail/spine_casing.toml",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "data/detail/spine_casing.toml",
+   "sha256": "c41baa9a4dd03fdf8a36cc4aa6c15abc18d8a6ebf967a29438b928da468310cb",
+   "bytes": 4202,
+   "kept": true
+  },
+  {
+   "path": "data/simulations/wf_flight_frames_v1.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "data/simulations/wf_flight_frames_v1.json",
+   "sha256": "7afdd921f9ed0cfe79b89929c92bd14ed31e7060e22a755c007b43b9e9fc9a2b",
+   "bytes": 12199,
+   "kept": true
+  },
+  {
+   "path": "data/simulations/wf_route_v1.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "data/simulations/wf_route_v1.json",
+   "sha256": "1711a27a2d8f9f5d59ea8ca57cb9307dd4a6c1d14664942a391c3c1244a850a3",
+   "bytes": 232137,
+   "kept": true
+  },
+  {
+   "path": "data/source_map.toml",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "data/source_map.toml",
+   "sha256": "fc3d72d053f9141c26c8248844df7159101221c41e998ab051243dc008137806",
+   "bytes": 293666,
+   "kept": true
+  },
+  {
+   "path": "data/wayfarer_3d.toml",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "data/wayfarer_3d.toml",
+   "sha256": "afcc4b56e4a3352bc0bac60fd445cd0a8f98c3c3476c466f9db632b947f01bc1",
+   "bytes": 431917,
+   "kept": true
+  },
+  {
+   "path": "src/wayfarer/cabin_atmosphere.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "src/wayfarer/cabin_atmosphere.py",
+   "sha256": "3e1baf89887a9c37803f8e5acad81b5360e6d566ceb98519b3017d7820aad054",
+   "bytes": 1788,
+   "kept": true
+  },
+  {
+   "path": "src/wayfarer/crew_transfer.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "src/wayfarer/crew_transfer.py",
+   "sha256": "b5080ba4230e9b4c36f63aec4c8d109aff5a6bab56a9dcdee4e806664fb4c5a0",
+   "bytes": 71042,
+   "kept": true
+  },
+  {
+   "path": "src/wayfarer/drive_hot_section.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "src/wayfarer/drive_hot_section.py",
+   "sha256": "a798ef25a54834cb9a96c4042c6a003238ac072944834d7e6884d072217cee1c",
+   "bytes": 49138,
+   "kept": true
+  },
+  {
+   "path": "src/wayfarer/drive_manifold.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "src/wayfarer/drive_manifold.py",
+   "sha256": "a675f2d66b7a8a07795b0f1d9c7e650e8a96a6b7fe0a578723fb45680bc2c0a3",
+   "bytes": 67673,
+   "kept": true
+  },
+  {
+   "path": "src/wayfarer/eye_placement.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "src/wayfarer/eye_placement.py",
+   "sha256": "a6640939d534ea5c8134985b78f73b2e319bbbbc6f7962ec06b934f78ea129f2",
+   "bytes": 10649,
+   "kept": true
+  },
+  {
+   "path": "src/wayfarer/eye_truss_study.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "src/wayfarer/eye_truss_study.py",
+   "sha256": "46416e47a80f13a3fa3a1a226058786df1bd4bd6539e7a84602b57c2f33e27fe",
+   "bytes": 23645,
+   "kept": true
+  },
+  {
+   "path": "src/wayfarer/first_ignition.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "src/wayfarer/first_ignition.py",
+   "sha256": "a9fa5ea765f5db37a7a0ce87ed46ccb8ae912cd47228f927b2354c3dc31d6bff",
+   "bytes": 1100,
+   "kept": true
+  },
+  {
+   "path": "src/wayfarer/flight_timeline.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "src/wayfarer/flight_timeline.py",
+   "sha256": "149cc5b5cbfc4923273c5970a9c92773be6951448dfadc49f1613c2ce5dbe101",
+   "bytes": 33777,
+   "kept": true
+  },
+  {
+   "path": "src/wayfarer/forward_shield.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "src/wayfarer/forward_shield.py",
+   "sha256": "7f50dd24e6257f1398f092a5c13f1ec11321547e59116af59fd4c42f29bcc316",
+   "bytes": 142129,
+   "kept": true
+  },
+  {
+   "path": "src/wayfarer/fuel_storage.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "src/wayfarer/fuel_storage.py",
+   "sha256": "fef6d1999baefbe92aee8125b98754286d9a11c17b0762acd9821464cbdae9b9",
+   "bytes": 25200,
+   "kept": true
+  },
+  {
+   "path": "src/wayfarer/habitat_interior.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "src/wayfarer/habitat_interior.py",
+   "sha256": "4eaecaea1533bfbcfc3febdd4b3d47254c48f5e334eb30aa7654690986a30d77",
+   "bytes": 10505,
+   "kept": true
+  },
+  {
+   "path": "src/wayfarer/habitat_ring.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "src/wayfarer/habitat_ring.py",
+   "sha256": "906177a6f9ca4b5eb595b43835f6066fe3ff7d0a0ddfa4916718f580aba27804",
+   "bytes": 25591,
+   "kept": true
+  },
+  {
+   "path": "src/wayfarer/hull_geometry.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "src/wayfarer/hull_geometry.py",
+   "sha256": "64d310cbcb1a59672d6b8fb7a87d43d7a445c0effba2ae0ad44dc60c70267785",
+   "bytes": 27787,
+   "kept": true
+  },
+  {
+   "path": "src/wayfarer/layout.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "src/wayfarer/layout.py",
+   "sha256": "e1b0453c4cb744e00a4fa332f2d24abb51099fc81161c12acd952e77a2c6189c",
+   "bytes": 7579,
+   "kept": true
+  },
+  {
+   "path": "src/wayfarer/mass_model.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "src/wayfarer/mass_model.py",
+   "sha256": "a17b2ed5065751643773af9136f6ebe83a5cf372c69cca7728fb9f0e2db24e93",
+   "bytes": 16161,
+   "kept": true
+  },
+  {
+   "path": "src/wayfarer/modules.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "src/wayfarer/modules.py",
+   "sha256": "f0e0bcdf3050aa2021f2112cc9aa677d9cb47780450c279ac55edb62644f88c9",
+   "bytes": 26899,
+   "kept": true
+  },
+  {
+   "path": "src/wayfarer/operating_point.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "src/wayfarer/operating_point.py",
+   "sha256": "1276327f56027a3e8c599ec90afb30ff9bbe6b8a57be6cb2c68c9b8dd3e15294",
+   "bytes": 10268,
+   "kept": true
+  },
+  {
+   "path": "src/wayfarer/owner_targets.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "src/wayfarer/owner_targets.py",
+   "sha256": "50f5618a7cecd7a1b8eacaa96e404c738ea41f3c6b79632041454fba630774e7",
+   "bytes": 20564,
+   "kept": true
+  },
+  {
+   "path": "src/wayfarer/power_storage.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "src/wayfarer/power_storage.py",
+   "sha256": "50f1a053c9d834082a327bdb2603cb3dbc68cce382318d12689b734fba2bcc74",
+   "bytes": 26378,
+   "kept": true
+  },
+  {
+   "path": "src/wayfarer/radiator_health.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "src/wayfarer/radiator_health.py",
+   "sha256": "041556e41dc3a467321ca4f355121c1588a153e47aecc93869c88fc8105bb1c6",
+   "bytes": 25627,
+   "kept": true
+  },
+  {
+   "path": "src/wayfarer/radiator_net_area.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "src/wayfarer/radiator_net_area.py",
+   "sha256": "00a3d7c5d5cbac237e963a898981c1e377a9ad8158181cf9a12edfcc28418869",
+   "bytes": 1966,
+   "kept": true
+  },
+  {
+   "path": "src/wayfarer/radiator_zones.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "src/wayfarer/radiator_zones.py",
+   "sha256": "bc95aa0337f61bcf8c970e5bae8f68998c7bedea5f5a3c3640a350c4f5f8a09b",
+   "bytes": 30821,
+   "kept": true
+  },
+  {
+   "path": "src/wayfarer/ring_circulation.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "src/wayfarer/ring_circulation.py",
+   "sha256": "6a28f2a8c3f7cfc5717a7a2a2a844c91028294b788c2aebbbcc225d29c2be5d1",
+   "bytes": 45090,
+   "kept": true
+  },
+  {
+   "path": "src/wayfarer/rotor_interface.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "src/wayfarer/rotor_interface.py",
+   "sha256": "a1918f009628fb5f4cf3abb6cbaf847b7d11ac32192294c1df8846b514e05bd6",
+   "bytes": 46010,
+   "kept": true
+  },
+  {
+   "path": "src/wayfarer/spec.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "src/wayfarer/spec.py",
+   "sha256": "0935b90f32fc31e0b8576460f227182fafc327670b542c06dca7a1193fd1fb1c",
+   "bytes": 52359,
+   "kept": true
+  },
+  {
+   "path": "src/wayfarer/thermal_budget.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "src/wayfarer/thermal_budget.py",
+   "sha256": "1d0b62c409876f38b9de070d6e4a45fdb874787a37c22f451bc92795959610d6",
+   "bytes": 2446,
+   "kept": true
+  },
+  {
+   "path": "src/wayfarer/thermal_geometry.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "src/wayfarer/thermal_geometry.py",
+   "sha256": "f064df882df5a01d970b63b83acaed268bef9973fd5740e6654857d4b7bcfe87",
+   "bytes": 28923,
+   "kept": true
+  },
+  {
+   "path": "src/wayfarer/thermal_loops.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "src/wayfarer/thermal_loops.py",
+   "sha256": "598839c365d734538080382380ed51b26e202a1916b28d7f1645714c381960c1",
+   "bytes": 42063,
+   "kept": true
+  },
+  {
+   "path": "src/wayfarer/warm_panels.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "src/wayfarer/warm_panels.py",
+   "sha256": "6f75fafe36365b25a437d0da5e6dce67f9c4aada114aac2151c3dfccdc9a1b1a",
+   "bytes": 7456,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/BROW_DISPLACEMENT_P3.md",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/BROW_DISPLACEMENT_P3.md",
+   "sha256": "b7ac05ff1ebb0e59c31e0783a0fb8393520d8a7bcbcb463db81ad62971990cca",
+   "bytes": 7260,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/HANDOFF_ISSA.md",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/HANDOFF_ISSA.md",
+   "sha256": "60ac4be0c1c11524104791f18a99fcb6f37a2da7c3068cc03ca3be02ee64298c",
+   "bytes": 5545,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/HANDOFF_WSI_2026-12-02.md",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/HANDOFF_WSI_2026-12-02.md",
+   "sha256": "e1eb20a16a1139476675d37ef061c2aa9a2a34280a65c81154d018077f9a0218",
+   "bytes": 3867,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/NOTES.md",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/NOTES.md",
+   "sha256": "cacd95d6751bf83b973d4269e7f67ef7268e843713b4164ad2ccf7fbd5add39e",
+   "bytes": 7581,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/QUALIFICATION_MAT2.md",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/QUALIFICATION_MAT2.md",
+   "sha256": "b3b059bf73a8865d5bf6c807d4fff6e97c5e5b4a2f697da4156c681633ad862a",
+   "bytes": 9241,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/REPORT.md",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/REPORT.md",
+   "sha256": "ef3ae943330114cc60bd4bddd6e241301a884ba286d7d68b524a3ae8f5f93aea",
+   "bytes": 9995,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/REPORT_PHASE2.md",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/REPORT_PHASE2.md",
+   "sha256": "cd4b98cf97d81ae721fbf5c32562ae928dd442cfe906dfcdc3994fb8c0b77d2a",
+   "bytes": 4609,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/REPORT_PHASE3.md",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/REPORT_PHASE3.md",
+   "sha256": "069ef1c32ced900e5f82923af9a3d273a7c29fd9ac3bbdc5880222f46beae3b3",
+   "bytes": 22574,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/REPORT_PHASE4.md",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/REPORT_PHASE4.md",
+   "sha256": "99528603b08efc5e78a55910638e84e938ae40555c404cc41fa5e0d7b631f407",
+   "bytes": 52650,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/build_report.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/build_report.py",
+   "sha256": "980b99c1eca5a2d2dbf7326e7b3035479c9848845b2f48035f348e7a4dad0009",
+   "bytes": 13834,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/data/concepts.toml",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/data/concepts.toml",
+   "sha256": "e0e0e4e6a37fe847b48ebc0ad0988769dc5b53f095626ccbdc3e6abde095e988",
+   "bytes": 16456,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/data/interface.toml",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/data/interface.toml",
+   "sha256": "1e0852d3f2fdd1e377eeb533332016a05fedc072fe4eb490c81c326f01fc3f28",
+   "bytes": 21063,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/data/joints.toml",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/data/joints.toml",
+   "sha256": "adcd2b4c146e4b96181d24e5349261241d02a6c9fb256e79fa0da139a8459509",
+   "bytes": 10175,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/data/load_cases.toml",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/data/load_cases.toml",
+   "sha256": "3d312bfa86c188547103873e643031569481a41c9a66ae1dacf21c959b381eb5",
+   "bytes": 10135,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/data/mass_ownership.toml",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/data/mass_ownership.toml",
+   "sha256": "21a83c0f8457e19465068f3cd44434e7e14d365817b3500ff56ac2a9d5593795",
+   "bytes": 6404,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/data/materials.toml",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/data/materials.toml",
+   "sha256": "988610f396b2999ed93843a848230cb0b2f34b26bb1a8a01d55786fd0f1feec8",
+   "bytes": 31225,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/data/problems.toml",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/data/problems.toml",
+   "sha256": "7dbb82716c582b18662ea7d9f04f272241120fef46e0888c44d52aa44621357d",
+   "bytes": 6796,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/data/processes.toml",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/data/processes.toml",
+   "sha256": "c4651f37818aeea647e546c97a21ff6c5449623cbed2a563b3788acfaedf140c",
+   "bytes": 13147,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/data/resources.toml",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/data/resources.toml",
+   "sha256": "31d90ef8945128e58af9d7faab5634b84b41e90ea124e873348ba081ee4acdaf",
+   "bytes": 15499,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/data/roadmap.toml",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/data/roadmap.toml",
+   "sha256": "0589de7b7529350c9fec9e8b5756eace909f10efe81af4a5a067fc630a3dd1dd",
+   "bytes": 1891,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/inputs/psa_input_WSI-1.1_byp4_2026-12-03.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/inputs/psa_input_WSI-1.1_byp4_2026-12-03.json",
+   "sha256": "aed8bf5d46a0ffbfc2ee797780b665e10364526b57eacfe115769709c82a2088",
+   "bytes": 193777,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/inputs/psa_input_WSI-1.1_it1_2026-12-03.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/inputs/psa_input_WSI-1.1_it1_2026-12-03.json",
+   "sha256": "38d2f9ef6613abab13c086cba8d4cf23af1f33f9932365cb195e8b55b863fe9a",
+   "bytes": 193959,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/inputs/psa_input_WSI-1.1_it2_2026-12-04.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/inputs/psa_input_WSI-1.1_it2_2026-12-04.json",
+   "sha256": "c60f36108141fd728b9e2db2f781b2a5c1d2e34358d375e8167f8168a4e2274d",
+   "bytes": 194001,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/inputs/psa_input_WSI-1.1_it3_2026-12-04.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/inputs/psa_input_WSI-1.1_it3_2026-12-04.json",
+   "sha256": "303557920b7daf852cf28eb3de15ced1ee007d887471c9da1e66edccf5394232",
+   "bytes": 192356,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/inputs/psa_input_WSI-1.2m_it0_2026-12-05.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/inputs/psa_input_WSI-1.2m_it0_2026-12-05.json",
+   "sha256": "86d24175caab2107dd4dc1a0e475f8132fc275bd4e5660476f1598668fe26207",
+   "bytes": 192708,
+   "kept": false,
+   "reason": "kept in lab/studies/wsi-architecture/archive/results/mat2/ (WSI-MAT2 it0 snapshot)"
+  },
+  {
+   "path": "work/primary-structural-architecture/inputs/psa_input_WSI-1.2m_ref_cur_2026-12-05.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/inputs/psa_input_WSI-1.2m_ref_cur_2026-12-05.json",
+   "sha256": "a8488fd75029428b7e3467823e5819ebbe4adf07a40a1e2991a18a61f0266145",
+   "bytes": 192689,
+   "kept": false,
+   "reason": "kept in lab/studies/wsi-architecture/archive/results/mat2/ (WSI-MAT2 it0 snapshot)"
+  },
+  {
+   "path": "work/primary-structural-architecture/phase2/allowables.toml",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/phase2/allowables.toml",
+   "sha256": "8b22c16f58bbc6b2d30e668720e59c98d8bbb64cac1620a6c0f215aea388f1e3",
+   "bytes": 7154,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/phase2/analysis.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/phase2/analysis.py",
+   "sha256": "b4ae4cc97144f5137150eb4fafb896ad97f9f3c592618d570595d30e8c81acd5",
+   "bytes": 18905,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/phase2/backbone.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/phase2/backbone.py",
+   "sha256": "59f624a29cc31ab1d5f4bcbfdbf04766fd529e02ca825936f19e516be73069ca",
+   "bytes": 4585,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/phase2/bench.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/phase2/bench.py",
+   "sha256": "c9110ea798119f9d4905da9bde84e7ca6e4b537532d9ce7071959b2c342347e5",
+   "bytes": 5887,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/phase2/build_report_p2.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/phase2/build_report_p2.py",
+   "sha256": "1866cf589dbcc615e953bc32d07d75de77a9bbb8ebc06ae205d435627230bef1",
+   "bytes": 23087,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/phase2/configs.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/phase2/configs.py",
+   "sha256": "94788b4469510e970a2c75888d57ab72a16fffc3d2b8dc97875f491108fc4315",
+   "bytes": 10136,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/phase2/failsafe.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/phase2/failsafe.py",
+   "sha256": "5407f61f171534ec452e5d66be874cd1dbadf9eb4c88a81b2dc3787369374b8e",
+   "bytes": 3927,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/phase2/failure.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/phase2/failure.py",
+   "sha256": "de113fd193e28f1526229540e80bb61fe08bb6c03b2fcd0229097220b52241a6",
+   "bytes": 7801,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/phase2/fe.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/phase2/fe.py",
+   "sha256": "512e8e36ff0f5330b13c9b11679d3184d8f8c9b65c62c5beefd5983e14a4b25b",
+   "bytes": 20965,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/phase2/hierarchy.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/phase2/hierarchy.py",
+   "sha256": "5def8f6e79133f765bac0335e7b2e494cef60798d2e7c63d7f12af48f78b1645",
+   "bytes": 4765,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/phase2/interface.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/phase2/interface.py",
+   "sha256": "302001e505d8f8eb95d1fe2bcd4a2db3fbf7e13f77f40f2d8a224e9e2c445924",
+   "bytes": 5692,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/phase2/ledger.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/phase2/ledger.py",
+   "sha256": "453fde6acd7064f682ffe47461b67c9c78ed88f409f3657a3af32cba1de41abd",
+   "bytes": 11262,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/phase2/make_review_p2.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/phase2/make_review_p2.py",
+   "sha256": "20b75b5531813e35e78f7bd6fb0c4d696f012978e228307c372cc1a7f90feef6",
+   "bytes": 11776,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/phase2/model.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/phase2/model.py",
+   "sha256": "cb09edf92e1aeb143a610af8ed4c53530d14b5727c273c63c112b1eb0f0dc2af",
+   "bytes": 20800,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/phase2/narrative_p2.toml",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/phase2/narrative_p2.toml",
+   "sha256": "ee2b56ccded01c0da087bf41dbd18e964f638abfb73390089926c8064dcd0e5d",
+   "bytes": 18860,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/phase2/pickup.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/phase2/pickup.py",
+   "sha256": "c7b1189ada5f0a8ed7524ebcb8518de8d5bb52d9d1833da1c5a5159b08233b33",
+   "bytes": 5847,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/phase2/post.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/phase2/post.py",
+   "sha256": "fc0df0d724dd414f856d7d104fc98b81540b160c0115870c4d662d3b6323a4e6",
+   "bytes": 4101,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/phase2/study.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/phase2/study.py",
+   "sha256": "38297dc70cc80b03748dbf4c947f649bcadc2c69e17903b37a38e149fa527486",
+   "bytes": 9617,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/phase2/thermal.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/phase2/thermal.py",
+   "sha256": "5b1c9d376e3ad1c2b09033d202e5e473322e69e6e9ba0a254742da2480ab7497",
+   "bytes": 3993,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/phase3/analysis3.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/phase3/analysis3.py",
+   "sha256": "f6cd1712bb440da8f609a46692ba35b871873f2c68e8240123a4451f1e224a42",
+   "bytes": 6777,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/phase3/audit3.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/phase3/audit3.py",
+   "sha256": "01da9e0bf71f797d5d102cecf566c1acc961f0ac0237e77ce18ee3b09566cfc2",
+   "bytes": 3233,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/phase3/brow3.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/phase3/brow3.py",
+   "sha256": "ce6f35bf9d2df1e942f35ee03a8fe9c8c21d0abfec848e7f8401f3466215cbc1",
+   "bytes": 6790,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/phase3/c11.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/phase3/c11.py",
+   "sha256": "fcf827a6cd6d2022fb7cceaf265448b078bce38fd20e2fecf09dc8b1f4e6ee48",
+   "bytes": 12808,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/phase3/case3.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/phase3/case3.py",
+   "sha256": "31d9c44ff85a68ad83bb7b18c99a4362b3c47399f4bb326423c5245db707a210",
+   "bytes": 3370,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/phase3/closure3.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/phase3/closure3.py",
+   "sha256": "fbbedfdd4f3ec71f2c3817e4f6494029af61bff584a16b4c0e1f128818723cee",
+   "bytes": 11180,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/phase3/damage_geo3.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/phase3/damage_geo3.py",
+   "sha256": "a33310f3e4c1ab30bb94260858e3226c98a253cff8c0fafd12c7d64b2acb63f9",
+   "bytes": 6784,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/phase3/dyn3.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/phase3/dyn3.py",
+   "sha256": "d5886597f6e32b9f37598d4fbc84b0bbe3a660a484d581c4ea79639d5cf0874b",
+   "bytes": 11882,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/phase3/dyn_run.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/phase3/dyn_run.py",
+   "sha256": "0ddc498765dfcccc1d58aaf59e9ee4b457d4826bc0758216bdb28e6c8805f7dd",
+   "bytes": 841,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/phase3/endfit3.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/phase3/endfit3.py",
+   "sha256": "8823fd15bcc5f427a601116fa4bc1bcc5cc45d466c71e2363ebd30c74ab1e0c8",
+   "bytes": 2761,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/phase3/failsafe3.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/phase3/failsafe3.py",
+   "sha256": "7cac43479fb647189c6034a277f60d379530c3f4b8c1c0c63b8adaf60d23dd7e",
+   "bytes": 13719,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/phase3/failsafe3_sep.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/phase3/failsafe3_sep.py",
+   "sha256": "f6ce3b667e67dffbfffe7f8159954f0040c18eafa6733d2bf83275782aa7e969",
+   "bytes": 1742,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/phase3/handoff3.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/phase3/handoff3.py",
+   "sha256": "1b538c7c5381a1ba4d61c98d423b8fe758fffbc0b571bec26563e809d8f88943",
+   "bytes": 14885,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/phase3/make_review_p3.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/phase3/make_review_p3.py",
+   "sha256": "2f076b3d4caebfeb721ca64bb5a1b7b05d72312cb3d3123a60acc0e737cfdee6",
+   "bytes": 10247,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/phase3/matlib3.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/phase3/matlib3.py",
+   "sha256": "90809bbe7580db3ab6baeb1f22062556a5b0fc390e93a8661ac643c0cd0a17a1",
+   "bytes": 1303,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/phase3/model3.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/phase3/model3.py",
+   "sha256": "f41fd90d2aa7574b53ac4347ff75a5a9fec290471c949617a371c84849ad6cd7",
+   "bytes": 39057,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/phase3/post3.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/phase3/post3.py",
+   "sha256": "6459e5513a04189c027616c82fe17da271eb2188c70a7a846a64345ad1611a65",
+   "bytes": 2951,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/phase3/resize_check3.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/phase3/resize_check3.py",
+   "sha256": "c79d52f1364eaa5d568ddaf2652ff66f01281e9aec63f558e5fb198d5921dd7a",
+   "bytes": 1696,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/phase3/run3.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/phase3/run3.py",
+   "sha256": "9e184c4eeeacf0fded181a96a285282da0dd48b3ee4accca10713bad1fd53d34",
+   "bytes": 3521,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/phase3/stab3.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/phase3/stab3.py",
+   "sha256": "0ab07233155a2f4db1869b3f9449381ab048dede3431d117c6a6596b5b739801",
+   "bytes": 1838,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/phase3/thermal3.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/phase3/thermal3.py",
+   "sha256": "525a7294377f59777ce18594f4a590c8a9c8142d9db1a6b9a708b55eb402f839",
+   "bytes": 2117,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/phase3/wsi_bodies.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/phase3/wsi_bodies.py",
+   "sha256": "619663c6ef54047b96314123a881f90e0de81678b4da84ceb048ff2ba2719674",
+   "bytes": 17762,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/phase4/addhard.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/phase4/addhard.py",
+   "sha256": "3a6332f3692753dee57090f20ab7adf57072e134566ded5c2ae32a98c383fc7f",
+   "bytes": 321,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/phase4/bypass4.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/phase4/bypass4.py",
+   "sha256": "ea4a145d0aacb1fa9592ee797ffdf14d004641fc88d46b929eba47a0c15e6cfa",
+   "bytes": 10194,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/phase4/close_h.sh",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/phase4/close_h.sh",
+   "sha256": "c5b5533f67a6bc583edd0db0f2a2f0e79ca840907a94c7dbc35c6485c6d1266f",
+   "bytes": 1126,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/phase4/dyn4.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/phase4/dyn4.py",
+   "sha256": "eba0b58d2d5f216421b2a67a80b798e7c5bc87cdbac457767280b532b39474f9",
+   "bytes": 9933,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/phase4/export_members4.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/phase4/export_members4.py",
+   "sha256": "fb262ab3f6fdfbf964bd61b0bf7a829a8d9b5d77db5ab66f8e77bd6f1855cc5f",
+   "bytes": 3265,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/phase4/harden4.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/phase4/harden4.py",
+   "sha256": "ab71a5e833b7a871e1da1b0ff0b3d3c2ddeefb34e7de3ceec6eba56e48743413",
+   "bytes": 22064,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/phase4/harden_local4.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/phase4/harden_local4.py",
+   "sha256": "56a48dbe5523c5d81d7dbaa9a15eb3836cdc5d67fc04e835264df73012afec56",
+   "bytes": 4433,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/phase4/harden_size4.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/phase4/harden_size4.py",
+   "sha256": "21318eb1f27b640000eadc1a483bf1a12983ff24883719950a5d402556d5c0ba",
+   "bytes": 3121,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/phase4/hlam.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/phase4/hlam.py",
+   "sha256": "65a10deb5b33c89343e341dfcb3744b37ffc52c35954c6512c11aacfa7600e9d",
+   "bytes": 518,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/phase4/joints4.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/phase4/joints4.py",
+   "sha256": "d873ff8001598f83325fe689702c8689aa4ee64165cbeecd29a180aa00999bec",
+   "bytes": 9844,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/phase4/make_review_p4.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/phase4/make_review_p4.py",
+   "sha256": "2a485dfdf4ef20f5f2f343155269b57c80dee21afbe54e960a19968d29a0ab6b",
+   "bytes": 7473,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/phase4/mat_wsi4.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/phase4/mat_wsi4.py",
+   "sha256": "9538d8ed5cd50e71b89fd723a396d6c20b1f22aa4dcf7741b2a65fe15ab4fcfd",
+   "bytes": 2369,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/phase4/post4.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/phase4/post4.py",
+   "sha256": "4b19d11b844687f0c4371fc1e73cf8f78620f11a72ece0655e37aa09bf67400b",
+   "bytes": 3827,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/phase4/r9_4.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/phase4/r9_4.py",
+   "sha256": "3c1d454743ba0406b6f7ded6406f4a265250ead6d82205fa109ceda1c7fa3753",
+   "bytes": 10485,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/phase4/r9b4.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/phase4/r9b4.py",
+   "sha256": "a2f47bc4430c786d1322a5573ed37fd4288eabd7bdf83e6df961a6ecd4ea273a",
+   "bytes": 8305,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/phase4/robust4.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/phase4/robust4.py",
+   "sha256": "60e9fd0ef895d9ddce43281ab75ce6022b7a30e339c51c191f3e8aa99ba51b89",
+   "bytes": 7229,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/phase4/robust_close4.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/phase4/robust_close4.py",
+   "sha256": "31f9fcc7159f34f8b6405a0ea1b012bdbd4a6755ed9cab3ba6a24a2c6eec71d4",
+   "bytes": 1301,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/phase4/transient4.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/phase4/transient4.py",
+   "sha256": "d928a6342617fcc64c36cf8527346cf1356a908a8226062eddd80d868135c46a",
+   "bytes": 11001,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/psa_study.py",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/psa_study.py",
+   "sha256": "e0be81ee3bb07949f680f901751515708e6349fbf351fded7a446960463737e5",
+   "bytes": 29793,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/report_template.html",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/report_template.html",
+   "sha256": "51347ef3f8dc78e0997cdee2f2b530f93b07aca008a5cbf8c0456958ffca4ccf",
+   "bytes": 26373,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/.gitignore",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/.gitignore",
+   "sha256": "476bdbe43ab4f88e6ef35deeaf2d7430d8a100fb0ad0750e8ba4b024b0c2a48d",
+   "bytes": 32,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/RESULT_STATUS.md",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/RESULT_STATUS.md",
+   "sha256": "de6c233eb684a8486ca21ee4aa90b9d7fbc33adc4c4d88396bdef69f2da24907",
+   "bytes": 2163,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/fig_flow.svg",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/fig_flow.svg",
+   "sha256": "414408b590aa0539308c4a1172eb356573d200770d30db19bbf0fa5e9dbbca2b",
+   "bytes": 2660,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/fig_loadpath.svg",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/fig_loadpath.svg",
+   "sha256": "8eb6861695001de58d8893313020129bb82cc79cfe4e0838befaa9a2cca66a43",
+   "bytes": 4906,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/fig_mass.svg",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/fig_mass.svg",
+   "sha256": "aadd779948d7fd863cdb67571d8e00d8164ca1f3f1f701a59fc139b1e099fe40",
+   "bytes": 4171,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/fig_zoning.svg",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/fig_zoning.svg",
+   "sha256": "3cfe29e76d8d4a3cc435c0991dd0433c81dd01fceff7294b82c5b4d97bdb5894",
+   "bytes": 5937,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p2_backbone.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p2_backbone.json",
+   "sha256": "dc0c6524ce8232557387323cfa5690a0957f9ae10da4107b87d7902c04088aae",
+   "bytes": 3058,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p2_bench.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p2_bench.json",
+   "sha256": "f849c44d02f4f83b6ba0489911a5ca7ef3a20c4c9228b4cf6448994cd70ae871",
+   "bytes": 3120,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p2_failsafe.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p2_failsafe.json",
+   "sha256": "dfc089ee914378d60111f9e8ce676ce407a421bd4c0f7c22f335451ca13ea579",
+   "bytes": 14823,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p2_hierarchy.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p2_hierarchy.json",
+   "sha256": "2a1b18f6d6a6d411307307f145fb4d7fe90ec3ad86ea76314d1ed533709b8b83",
+   "bytes": 137648,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p2_interface.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p2_interface.json",
+   "sha256": "999857a465762d7bd183d67532338e44c7692c84aedafff666965fee879de488",
+   "bytes": 54548,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p2_ledger.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p2_ledger.json",
+   "sha256": "bbc25497e4fa6ea04f17908b51899a709539f3cf40cfbeb1f3c8fb6fb665ca8a",
+   "bytes": 51897,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p2_pickup.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p2_pickup.json",
+   "sha256": "45e338bfd9717f98ebbee648970f2ac6077458f4d2e26ecda7d49e57a8193fe3",
+   "bytes": 5548,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p2_thermal.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p2_thermal.json",
+   "sha256": "3aa843e13ad815971c5e86527c4487fa101fd8fc301569b56faa08c91ead13e1",
+   "bytes": 6399,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p2_var/A_bypass_F1.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p2_var/A_bypass_F1.json",
+   "sha256": "9e665c53d207ceba8eaed4054b32e4633e88e6c5d9d0a4eb10245666ebe9bfaa",
+   "bytes": 39929,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p2_var/A_hub_F1.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p2_var/A_hub_F1.json",
+   "sha256": "172b6902e68d4c2d95b4f4ff01c40dc5a60dfdeba75055e0775a0f0029350f69",
+   "bytes": 39884,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p2_var/C_bypass_F1.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p2_var/C_bypass_F1.json",
+   "sha256": "f6eb08a19b6ef5c1f645d22ca4b7d8001eb34a839a7e25b69c9741e774d21aae",
+   "bytes": 39736,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p2_var/C_hub_F1.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p2_var/C_hub_F1.json",
+   "sha256": "ccbc67d15bb4f359d8b08a4c62aba07739995db3b157a235e351e50492788d3c",
+   "bytes": 39762,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p2_var/H3_hub_F1.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p2_var/H3_hub_F1.json",
+   "sha256": "7313a21bb70df445d934bd4aebebd4c89c86bc6c9f40bf9ddd63db40ed2ff9d7",
+   "bytes": 44392,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p2_var/HC_bypass_F1.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p2_var/HC_bypass_F1.json",
+   "sha256": "95fe2bf04277187fb70f2a6878cd0bd612a9672444861091e512e0e45339a415",
+   "bytes": 45155,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p2_var/HC_hub_F1.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p2_var/HC_hub_F1.json",
+   "sha256": "4f16ca1eb46b50ac62a93a5fb66e6ac308f122e38589f2242840d803a0921f8f",
+   "bytes": 45070,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p2_var/HC_hub_F1_g_aft=0.3.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p2_var/HC_hub_F1_g_aft=0.3.json",
+   "sha256": "311534944e363e6a9c0720490ec863c7274f763ddde394213fe4aa445bca3eaa",
+   "bytes": 45120,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p2_var/HC_hub_P.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p2_var/HC_hub_P.json",
+   "sha256": "64275460cce09298f16e5400134f2256c8e08ec8e896b0ba8149952885afe379",
+   "bytes": 43836,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p2_var/HC_hub_R.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p2_var/HC_hub_R.json",
+   "sha256": "90eee91edac105acbb73aa364143eaf5b676822d2390fc3605bab1c8e0055539",
+   "bytes": 46361,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p2_var/H_bypass_F1.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p2_var/H_bypass_F1.json",
+   "sha256": "12e7eab95cdbcc99f08b0ca7acdcc08cd18ad8e614e6f7d330ab60176ad06ca3",
+   "bytes": 45128,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p2_var/H_hub_F1.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p2_var/H_hub_F1.json",
+   "sha256": "e6c5930acb2c910e80ed988b17088687613f7028362995b7b309d135a1a8bc1d",
+   "bytes": 45455,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p2_var/H_hub_F1_g_aft=0.3.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p2_var/H_hub_F1_g_aft=0.3.json",
+   "sha256": "589fcbc376c9c8ffd96245fbfd6981bf8f996fff5c1e19c3646cce04e0ec8839",
+   "bytes": 45028,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p2_var/H_hub_F1_radius=7.0.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p2_var/H_hub_F1_radius=7.0.json",
+   "sha256": "b453c5c11917595184d4c2c73ca5c931ed9aecac0df66c432c95c79f219c9db4",
+   "bytes": 45212,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p2_var/H_hub_F1_radius=9.0.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p2_var/H_hub_F1_radius=9.0.json",
+   "sha256": "0d52038c7beeb85b315e648eed7675b269bcaccfce1d30691ca8d21b442a5dd4",
+   "bytes": 45347,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p2_var/H_hub_P.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p2_var/H_hub_P.json",
+   "sha256": "2c36b0e9882b195419cc69cee909443d8bdb6de9513c984f97eec568095f4152",
+   "bytes": 43764,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p2_var/H_hub_R.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p2_var/H_hub_R.json",
+   "sha256": "813d645d81de813bf1a341660d73500b27d181243183372df9710fe62d65a7a4",
+   "bytes": 46341,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p2_variants.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p2_variants.json",
+   "sha256": "5f7fb31d316daf0cc9db14f58338197d8b058f73472b4230b1632be8c0e19773",
+   "bytes": 779468,
+   "kept": false,
+   "reason": "excluded: 779 kB raw dump above the 300 kB archive limit; regenerable by the archived code, retrievable with git show <source_commit>:<source_path> while the branch exists"
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_audit/D_byp_ring_HM_f1.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_audit/D_byp_ring_HM_f1.json",
+   "sha256": "08038bd973a5b043e86b33b625a06dc2c0a57332d2289e27d5bad6455b363626",
+   "bytes": 2860,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_brow/D_byp_ring_HM_lead@2bc640a.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_brow/D_byp_ring_HM_lead@2bc640a.json",
+   "sha256": "4e02b28ea1092b314a38a65ff714d36eec40ee175a591604bab8ec8b695db5a5",
+   "bytes": 113054,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_brow/WSI10K_it0@9c94eaf.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_brow/WSI10K_it0@9c94eaf.json",
+   "sha256": "b24e9260e6be08909c5ff0f0fd4f3ec918986518d22e9e9bd1f001e3fc5f41b2",
+   "bytes": 189485,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_closure/D_byp_ring.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_closure/D_byp_ring.json",
+   "sha256": "108171b93abef525302179a921bc1012f061b4ee5f2abf9a4dcb2f1b4d09f816",
+   "bytes": 23921,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_closure/D_byp_ring_HM.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_closure/D_byp_ring_HM.json",
+   "sha256": "2e796548a6373f795e3f9106526f9a69ab0cc407d73215225a245a7a7e1da538",
+   "bytes": 24680,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_closure/D_byp_ring_HM_f1.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_closure/D_byp_ring_HM_f1.json",
+   "sha256": "fb835aa04af7c65624eb1e7a954103301892f946bafeca7138982209da44bcc9",
+   "bytes": 26228,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_closure/D_byp_ring_HM_lead.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_closure/D_byp_ring_HM_lead.json",
+   "sha256": "ac6fd62e8dcd6f233896a2dc73d7e3bcd1ff35ac6f22b2f03da3f038f3b75383",
+   "bytes": 27021,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_closure/D_byp_ring_HM_lead_resize_check.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_closure/D_byp_ring_HM_lead_resize_check.json",
+   "sha256": "a87c2c2d72fb3b50d75e2cee448704be1f7be74d3960d9b5ff01019d833f8f11",
+   "bytes": 543,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_closure/D_byp_ring_HM_lead_thermal.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_closure/D_byp_ring_HM_lead_thermal.json",
+   "sha256": "5780d9971258cbb9baa4ef9ab8c58e2b1c3327491f5769a96e933d2e151d936c",
+   "bytes": 691,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_closure/D_byp_ring_HM_noz.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_closure/D_byp_ring_HM_noz.json",
+   "sha256": "33437c674a087252fb7b7c3b9a62464576eabd3ebefa3ed7fcd8fa1dcad31884",
+   "bytes": 30591,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_closure/D_byp_ring_HM_nozf1.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_closure/D_byp_ring_HM_nozf1.json",
+   "sha256": "065af2b4ab8de73443e206f3ce1909c3d59df64b43f38c3e0b967c30dadb9c24",
+   "bytes": 26869,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_closure/D_byp_ring_MAT.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_closure/D_byp_ring_MAT.json",
+   "sha256": "9c4d0fd32d0f1e26d72bfa9dfcc64fe551b3951107fbc2cf252e591e271c29c8",
+   "bytes": 28590,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_closure/D_byp_ring_MAT2.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_closure/D_byp_ring_MAT2.json",
+   "sha256": "161893b65b4a3e43636691176c251d714daff1f32957044ec0b526cc40024189",
+   "bytes": 32494,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_closure/D_byp_ring_MAT2_ef.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_closure/D_byp_ring_MAT2_ef.json",
+   "sha256": "cbd34ed262d53b23fe9659189b7d22a6b0f06b02e69228d9835a982bbe76eacf",
+   "bytes": 32868,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_closure/D_byp_ring_MAT_lead.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_closure/D_byp_ring_MAT_lead.json",
+   "sha256": "b3f2be349b3104d694bb517ffcef6008684f470268fb04243a4840880e07178b",
+   "bytes": 32724,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_closure/D_byp_ring_f1.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_closure/D_byp_ring_f1.json",
+   "sha256": "aaa98da64225132ba13645ac1874258e72ec829113c9269d5cfc4628fc8af3b7",
+   "bytes": 28423,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_closure/D_hub_ring.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_closure/D_hub_ring.json",
+   "sha256": "e0ca757b9b436ba87ad33f1ba8863d2bef5b18f4376df2287b88c57693b09a41",
+   "bytes": 24350,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_closure/D_hub_ring_HM.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_closure/D_hub_ring_HM.json",
+   "sha256": "318db883569b8417f53523e71a94dcbb55d5578bd85679c8211fbc210f212baf",
+   "bytes": 24293,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_closure/D_hub_ring_HM_f1.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_closure/D_hub_ring_HM_f1.json",
+   "sha256": "f0d1c224bbf40397f157fb45a30ce4ec3191a97dafae87cb14ab39d44b743560",
+   "bytes": 28158,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_closure/D_hub_ring_HM_noz.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_closure/D_hub_ring_HM_noz.json",
+   "sha256": "766321c21857e7969ffc8af12b38020957a16087f91f1bb5b92879bc1642ef5f",
+   "bytes": 30547,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_closure/D_hub_ring_f1.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_closure/D_hub_ring_f1.json",
+   "sha256": "b23b3501dc25450b797b4fcb934a4f553713ac1d2618d411b224e3f4af18c32b",
+   "bytes": 28095,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_closure/P4_MAT2-AL_WSI10_robust.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_closure/P4_MAT2-AL_WSI10_robust.json",
+   "sha256": "64e576d5919a452e7bf58e4a96030f9d977fac10bab639be16bdfc062295f7b7",
+   "bytes": 21587,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_closure/P4_MAT2-AL_WSI10_warm.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_closure/P4_MAT2-AL_WSI10_warm.json",
+   "sha256": "28810cec7f93807d827d8b1125c88c241cd695a030601332d058a73c9967e490",
+   "bytes": 17765,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_closure/P4_MAT2-AL_WSI10_warm_ef.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_closure/P4_MAT2-AL_WSI10_warm_ef.json",
+   "sha256": "f9c083b67daff524cc3f8b71e1b31176ae633a27994eed9fb16b9044f430517e",
+   "bytes": 18335,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_closure/P4_MAT2-AL_WSI10_warm_ef2.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_closure/P4_MAT2-AL_WSI10_warm_ef2.json",
+   "sha256": "3260fb6475c58440b6c476e8d8d7712a3cd136d8288d505b33a01f875268300a",
+   "bytes": 17982,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_closure/P4_MAT2_WSI10_robust.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_closure/P4_MAT2_WSI10_robust.json",
+   "sha256": "4734366c3c5c292d05366089d4f5609a3c0188545760af0bb009a959a8171701",
+   "bytes": 21338,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_closure/P4_MAT2_WSI10_robust_byp.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_closure/P4_MAT2_WSI10_robust_byp.json",
+   "sha256": "ae5118852f9e2107708336279ee9014196ebecbc6462a2cafc73d19395066d17",
+   "bytes": 24505,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_closure/P4_MAT2_WSI10_robust_byp2.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_closure/P4_MAT2_WSI10_robust_byp2.json",
+   "sha256": "6f5f2c3feddd12acc66772d8f96549c659da7d7761891c508898180ce0f9da8b",
+   "bytes": 24488,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_closure/P4_MAT2_WSI10_robust_byp3.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_closure/P4_MAT2_WSI10_robust_byp3.json",
+   "sha256": "4819846f2a65ee761e1847252311d90dcdc60c001f5e027e220de7159af6b9f8",
+   "bytes": 24521,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_closure/P4_MAT2_WSI10_robust_byp4.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_closure/P4_MAT2_WSI10_robust_byp4.json",
+   "sha256": "c6f82cab28335a3667700042d3735ea8e5990c4cdf3321c5c6093f15f8c1f66c",
+   "bytes": 26551,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_closure/P4_MAT2_WSI10_warm.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_closure/P4_MAT2_WSI10_warm.json",
+   "sha256": "b0d0751672761cd3a6e4f5eaa98c793c4c4f5238dbfae5405e5a0f730e452bcd",
+   "bytes": 18965,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_closure/P4_MAT2_WSI10_warm_ef.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_closure/P4_MAT2_WSI10_warm_ef.json",
+   "sha256": "db2e1bcbde88c73692d23da3759ddeb940d80a6c32ce96d20d6d22076eebdd79",
+   "bytes": 19102,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_closure/P4_MAT2_WSI11.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_closure/P4_MAT2_WSI11.json",
+   "sha256": "f2da65bc942e72fa956a720ca4bd8dc16e9c36c3724a685615afcc34aa53ecd1",
+   "bytes": 17718,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_closure/P4_MAT2_WSI11_byp.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_closure/P4_MAT2_WSI11_byp.json",
+   "sha256": "f3a1896e49287b64e79ddfb2837249788d7a1beae288d977b18b77a9026d9312",
+   "bytes": 18606,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_closure/P4_MAT2_WSI11_byp_ck.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_closure/P4_MAT2_WSI11_byp_ck.json",
+   "sha256": "68c9d150e766d9b6b69b2d7f71e27db7a0938b74d337d33d93e0e5860b6c5ef6",
+   "bytes": 17794,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_closure/P4_MAT2_WSI11h.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_closure/P4_MAT2_WSI11h.json",
+   "sha256": "128178d3e5a021214c90e08eb84680179dcd36bba59026825bda0353490eda55",
+   "bytes": 22816,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_closure/P4_MAT2_WSI11h_byp.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_closure/P4_MAT2_WSI11h_byp.json",
+   "sha256": "0165fe4dccdf2e15ac89fbdd40405cbe8f0778016216dfb45a5e6a6302ded2a4",
+   "bytes": 22134,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_closure/P4_WSI10_robust.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_closure/P4_WSI10_robust.json",
+   "sha256": "e235b5d72ddd89af58f9078f06f62807fabac9dc8948b2939835a79bc9901d4e",
+   "bytes": 31478,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_closure/P4_WSI10_robust_byp.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_closure/P4_WSI10_robust_byp.json",
+   "sha256": "92efe0281382433a73e5b3d516c4b982fadb56c2b5e8549afae30817e6d32aac",
+   "bytes": 34665,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_closure/P4_WSI10_robust_byp2.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_closure/P4_WSI10_robust_byp2.json",
+   "sha256": "262b49b36c6ade91118b4ec066ae5d1e6e4b4ceb3bb55351c88d14e7b8d579d6",
+   "bytes": 32012,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_closure/P4_WSI10_robust_byp3.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_closure/P4_WSI10_robust_byp3.json",
+   "sha256": "d8a9fc28bc7541eab43c0a31230fe53dc0239f8fb3ac51251d7105b9fc6b5a44",
+   "bytes": 32522,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_closure/P4_WSI10_robust_byp4.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_closure/P4_WSI10_robust_byp4.json",
+   "sha256": "f7a35a4aaf764323bc1aec1daf93cf3043bb99ca00e732a0413dabace82bb4a4",
+   "bytes": 32700,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_closure/P4_WSI10_robust_byp4_hard.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_closure/P4_WSI10_robust_byp4_hard.json",
+   "sha256": "155aeff964545dbc9633700fe1f439a60868654554428445311d2b88bddf2d51",
+   "bytes": 35156,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_closure/P4_WSI10_robust_byp4_hard53.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_closure/P4_WSI10_robust_byp4_hard53.json",
+   "sha256": "fc8de506ec5fca5660477d41ae48b68ea208dd5557c9dcc05bb1df7dba1e8152",
+   "bytes": 34789,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_closure/P4_WSI11_robust.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_closure/P4_WSI11_robust.json",
+   "sha256": "45346b2266c4b265f995665fa35f199ef362afec46a4ae1cc07cbaefdbc3c7d9",
+   "bytes": 32760,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_closure/P4_WSI11_robust_byp.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_closure/P4_WSI11_robust_byp.json",
+   "sha256": "3f2d0792ceaaa28ba8b8945add09587820156631e7b40a3a49fdc358ffd8f2f0",
+   "bytes": 33463,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_closure/P4_WSI11i1_robust.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_closure/P4_WSI11i1_robust.json",
+   "sha256": "9c07774ae640cf0faa36460b7f71befd3d4a0ede19709777450938df6d2e0c5a",
+   "bytes": 31187,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_closure/P4_WSI11i1_robust_byp.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_closure/P4_WSI11i1_robust_byp.json",
+   "sha256": "e38fbf5a9cdb644d3a27bab5e4d7f55de48eb293d2120d1a8fa49d38da934e39",
+   "bytes": 31901,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_closure/P4_WSI11i1_robust_byp_ck.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_closure/P4_WSI11i1_robust_byp_ck.json",
+   "sha256": "8d3253de416f99c924b8bff8a9d4c802e3b0de89001e6dc40bfb762117da74c9",
+   "bytes": 31267,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_closure/P4_WSI11i2_robust.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_closure/P4_WSI11i2_robust.json",
+   "sha256": "f38c80984df8d2a393148f8e61a0242ef6ace1106eb1766243d4a8af3704118e",
+   "bytes": 32221,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_closure/P4_WSI11i2_robust_byp.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_closure/P4_WSI11i2_robust_byp.json",
+   "sha256": "f69cf8e4ab0368e35fa7439eaeb736ba48649db94b9a5a312c5f32d55f5137bb",
+   "bytes": 32761,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_closure/P4_WSI11i2_robust_byp_ck.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_closure/P4_WSI11i2_robust_byp_ck.json",
+   "sha256": "dda17e7f0ee7c1eb9647accbece7cc4c7afa70456510183802cb110f307a0909",
+   "bytes": 32300,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_closure/P4_WSI11i2_robust_byp_hard.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_closure/P4_WSI11i2_robust_byp_hard.json",
+   "sha256": "85de19ab7c42dd668e56853c5fca817986face43cc7dee8a7f89f2d7bc1415fc",
+   "bytes": 34206,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_closure/P4_WSI11i2h.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_closure/P4_WSI11i2h.json",
+   "sha256": "064405be26d3d44a958b6c1a5a0da9b3f0859b7009a5792533d030849cd4a8ac",
+   "bytes": 34767,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_closure/P4_WSI11i2h_byp.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_closure/P4_WSI11i2h_byp.json",
+   "sha256": "d1937945f73ca648df3d457a89483d267d157244a9a10bf41e2fc3e8942dc2a0",
+   "bytes": 34381,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_closure/WSI10K_it0@e7871cd.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_closure/WSI10K_it0@e7871cd.json",
+   "sha256": "be40288ae5b86f89f96423cc2ffddc0f1e61f45c5733508a52b32b22c2101f8b",
+   "bytes": 22561,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_closure/WSI10K_it0@e7871cd_nomat_start.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_closure/WSI10K_it0@e7871cd_nomat_start.json",
+   "sha256": "9a26dfde6cb576e49a1b9f05e6d07422ff95e83f7a19fb4ee1f23360c94d1f72",
+   "bytes": 19735,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_dyn/D_byp_ring_HM.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_dyn/D_byp_ring_HM.json",
+   "sha256": "1f2810accf6780e42e679c14b8ba48009f3fb5491a400802968536cdb02e7733",
+   "bytes": 7445,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_dyn/D_byp_ring_HM_noz.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_dyn/D_byp_ring_HM_noz.json",
+   "sha256": "7c1efa489fd66131751b72b92eebed55b4499a9f6be99674added90557050d52",
+   "bytes": 7439,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_dyn/D_byp_ring_HM_nozf1.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_dyn/D_byp_ring_HM_nozf1.json",
+   "sha256": "e497f5b5ac209f3e32de0fb3d5a261d32a3eaaa3069c51d56490732c0b4f64a0",
+   "bytes": 7455,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_failsafe/D_byp_ring_HM_lead.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_failsafe/D_byp_ring_HM_lead.json",
+   "sha256": "c5f1b9e1c3dc219cea63fdef7190e078f4a5c8256beca0c4ea7ecbfa0076ec1f",
+   "bytes": 38861,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_failsafe/P4_MAT2_WSI10_robust@9c94eaf_damage_geo.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_failsafe/P4_MAT2_WSI10_robust@9c94eaf_damage_geo.json",
+   "sha256": "a98a46038958bdc7cdf8b006059906c2f7874168113b4eb1de2e2b665a2fe0cb",
+   "bytes": 36170,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_failsafe/P4_MAT2_WSI10_robust_byp4@9c94eaf_damage_geo.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_failsafe/P4_MAT2_WSI10_robust_byp4@9c94eaf_damage_geo.json",
+   "sha256": "ae293cfeecb807636f4208de80bd51a78c122fe19a7d803c1250da6b8186449b",
+   "bytes": 58967,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_failsafe/P4_WSI10_robust_byp2@9c94eaf_damage_geo.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_failsafe/P4_WSI10_robust_byp2@9c94eaf_damage_geo.json",
+   "sha256": "56a466676e9d00c6aeb88eb19ec05f998bee920560e30c0338c7ca1dcc5b2888",
+   "bytes": 65191,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_failsafe/P4_WSI10_robust_byp3@9c94eaf_damage_geo.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_failsafe/P4_WSI10_robust_byp3@9c94eaf_damage_geo.json",
+   "sha256": "9f47e1f8b29ca3ccadd58924af228a365cbb335b6e2c1ce330e8a95e653b1a84",
+   "bytes": 61541,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_failsafe/P4_WSI10_robust_byp4@9c94eaf_damage_geo.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_failsafe/P4_WSI10_robust_byp4@9c94eaf_damage_geo.json",
+   "sha256": "1860008b5898e0e279b7499b8d4d66f5eca1ebd545eba139644b077fbfbf5b6e",
+   "bytes": 59093,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_failsafe/P4_WSI10_robust_byp4_hard53@9c94eaf_damage_geo.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_failsafe/P4_WSI10_robust_byp4_hard53@9c94eaf_damage_geo.json",
+   "sha256": "019a03a661770ba3145ac1247627156e1d8d82ced1796a8415c5dd9905a1c8f6",
+   "bytes": 59281,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_failsafe/P4_WSI10_robust_byp@9c94eaf_damage_geo.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_failsafe/P4_WSI10_robust_byp@9c94eaf_damage_geo.json",
+   "sha256": "15f07e1d477e44f1ee6d85d1ab7b179a6ddf17f3aa9d29d65da1d579ee0c98ed",
+   "bytes": 67467,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_failsafe/P4_WSI11_robust_byp@5a4d7c1_damage_geo.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_failsafe/P4_WSI11_robust_byp@5a4d7c1_damage_geo.json",
+   "sha256": "deea6a0b09f74fde9eb9bfb8421ef5d2dbedcfd7e3e6dcd0066fe11574d48961",
+   "bytes": 59032,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_failsafe/WSI10K_it0@9c94eaf_damage_geo.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_failsafe/WSI10K_it0@9c94eaf_damage_geo.json",
+   "sha256": "0de6c6a4b51512752af4affd8ae1ea3abbe7caac87eace83ab6ab0fe0ec20660",
+   "bytes": 71548,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_handoff/D_byp_ring_HM_lead@2bc640a.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_handoff/D_byp_ring_HM_lead@2bc640a.json",
+   "sha256": "e834efee5ea616a55d0223ce6c101428e732d2fdec78fd6729a163556319d168",
+   "bytes": 288131,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_handoff/P4_MAT2-AL_WSI10_robust@9c94eaf.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_handoff/P4_MAT2-AL_WSI10_robust@9c94eaf.json",
+   "sha256": "3d4d8d35aa94c3d24943ae4f70b433314d3f154d4fdfccf0ba0044b9fe1db8e4",
+   "bytes": 471394,
+   "kept": false,
+   "reason": "excluded: 471 kB raw dump above the 300 kB archive limit; regenerable by the archived code, retrievable with git show <source_commit>:<source_path> while the branch exists"
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_handoff/P4_MAT2-AL_WSI10_warm@9c94eaf.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_handoff/P4_MAT2-AL_WSI10_warm@9c94eaf.json",
+   "sha256": "df5aad5b0231a43252c0f66ada484e2dacd62931f3d72efa296e20cec9ccb985",
+   "bytes": 471211,
+   "kept": false,
+   "reason": "excluded: 471 kB raw dump above the 300 kB archive limit; regenerable by the archived code, retrievable with git show <source_commit>:<source_path> while the branch exists"
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_handoff/P4_MAT2_WSI10_robust@9c94eaf.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_handoff/P4_MAT2_WSI10_robust@9c94eaf.json",
+   "sha256": "0c7488bb8120f61d1c6e7b4564779a6d495abddf9d714ddbb51aaf8d1b8f1d87",
+   "bytes": 471278,
+   "kept": false,
+   "reason": "excluded: 471 kB raw dump above the 300 kB archive limit; regenerable by the archived code, retrievable with git show <source_commit>:<source_path> while the branch exists"
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_handoff/P4_MAT2_WSI10_robust_byp4@9c94eaf.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_handoff/P4_MAT2_WSI10_robust_byp4@9c94eaf.json",
+   "sha256": "03f69bbf35bb5088e002bc0c06835b219cbd251661fb85b51fe3933ca12ad21b",
+   "bytes": 471159,
+   "kept": false,
+   "reason": "excluded: 471 kB raw dump above the 300 kB archive limit; regenerable by the archived code, retrievable with git show <source_commit>:<source_path> while the branch exists"
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_handoff/P4_MAT2_WSI10_warm@9c94eaf.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_handoff/P4_MAT2_WSI10_warm@9c94eaf.json",
+   "sha256": "63e669e06588e0552ca45f0d5bdc3ac22f67501df8e22e5468f041c5232ac1eb",
+   "bytes": 471554,
+   "kept": false,
+   "reason": "excluded: 472 kB raw dump above the 300 kB archive limit; regenerable by the archived code, retrievable with git show <source_commit>:<source_path> while the branch exists"
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_handoff/P4_MAT2_WSI11h_byp@56bcb3c.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_handoff/P4_MAT2_WSI11h_byp@56bcb3c.json",
+   "sha256": "f5ab419518535fbd15e4904f0821e79dd84937a6aa91f5ad31451ed58fa840be",
+   "bytes": 471202,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_handoff/P4_WSI10_robust@9c94eaf.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_handoff/P4_WSI10_robust@9c94eaf.json",
+   "sha256": "e3109b6c8ab3e95277538b7c98876ceca47d3eb4233ac892a5784823176d493f",
+   "bytes": 466210,
+   "kept": false,
+   "reason": "excluded: 466 kB raw dump above the 300 kB archive limit; regenerable by the archived code, retrievable with git show <source_commit>:<source_path> while the branch exists"
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_handoff/P4_WSI10_robust_byp2@9c94eaf.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_handoff/P4_WSI10_robust_byp2@9c94eaf.json",
+   "sha256": "3cf273ccfc76beb6771cb19fc63f62dfb66e5e562a82680c2206456c5d134b35",
+   "bytes": 466680,
+   "kept": false,
+   "reason": "excluded: 467 kB raw dump above the 300 kB archive limit; regenerable by the archived code, retrievable with git show <source_commit>:<source_path> while the branch exists"
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_handoff/P4_WSI10_robust_byp3@9c94eaf.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_handoff/P4_WSI10_robust_byp3@9c94eaf.json",
+   "sha256": "b269b5309cbd00e46884648c3fb34bb8a3e88b2e033208ec9ec72a23a301f43e",
+   "bytes": 465683,
+   "kept": false,
+   "reason": "excluded: 466 kB raw dump above the 300 kB archive limit; regenerable by the archived code, retrievable with git show <source_commit>:<source_path> while the branch exists"
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_handoff/P4_WSI10_robust_byp4@9c94eaf.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_handoff/P4_WSI10_robust_byp4@9c94eaf.json",
+   "sha256": "82d7c5f8b0201d569229d5a8ab3e0287977d270415a38e13dfe94a892a5eaccb",
+   "bytes": 465661,
+   "kept": false,
+   "reason": "excluded: 466 kB raw dump above the 300 kB archive limit; regenerable by the archived code, retrievable with git show <source_commit>:<source_path> while the branch exists"
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_handoff/P4_WSI10_robust_byp4_hard53@9c94eaf.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_handoff/P4_WSI10_robust_byp4_hard53@9c94eaf.json",
+   "sha256": "dbc48c3d9b5c4083a28137989258e4107068c68ae8e94ae8064437614a0df0b7",
+   "bytes": 465987,
+   "kept": false,
+   "reason": "excluded: 466 kB raw dump above the 300 kB archive limit; regenerable by the archived code, retrievable with git show <source_commit>:<source_path> while the branch exists"
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_handoff/P4_WSI10_robust_byp4_hard@9c94eaf.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_handoff/P4_WSI10_robust_byp4_hard@9c94eaf.json",
+   "sha256": "2dfd69f57530a25fc74d74cf46eb4c31503c5f800a73e796984108215a2bc3ac",
+   "bytes": 465779,
+   "kept": false,
+   "reason": "excluded: 466 kB raw dump above the 300 kB archive limit; regenerable by the archived code, retrievable with git show <source_commit>:<source_path> while the branch exists"
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_handoff/P4_WSI10_robust_byp@9c94eaf.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_handoff/P4_WSI10_robust_byp@9c94eaf.json",
+   "sha256": "c6344b16a81c1594ebf034e963cd2d1cc2ec08539dc98e2f70e80bfa5c3e7796",
+   "bytes": 466211,
+   "kept": false,
+   "reason": "excluded: 466 kB raw dump above the 300 kB archive limit; regenerable by the archived code, retrievable with git show <source_commit>:<source_path> while the branch exists"
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_handoff/P4_WSI11_robust_byp@5a4d7c1.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_handoff/P4_WSI11_robust_byp@5a4d7c1.json",
+   "sha256": "d1a5cd7dc6fdafe1270b41b41475962091ae9bc841bf7a07bbd0734aefc5f9fd",
+   "bytes": 463955,
+   "kept": false,
+   "reason": "excluded: 464 kB raw dump above the 300 kB archive limit; regenerable by the archived code, retrievable with git show <source_commit>:<source_path> while the branch exists"
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_handoff/P4_WSI11i1_robust_byp@53c7a74.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_handoff/P4_WSI11i1_robust_byp@53c7a74.json",
+   "sha256": "64ac6c1e87720cd939e32c356dd19e5105ac7f6b855d44cc07807e5a2a270f6a",
+   "bytes": 465829,
+   "kept": false,
+   "reason": "excluded: 466 kB raw dump above the 300 kB archive limit; regenerable by the archived code, retrievable with git show <source_commit>:<source_path> while the branch exists"
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_handoff/P4_WSI11i2_robust_byp@56bcb3c.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_handoff/P4_WSI11i2_robust_byp@56bcb3c.json",
+   "sha256": "844ae9bd177af6a967a9fb356e9106fceea863629ede1b95cee9207c7a81064c",
+   "bytes": 466278,
+   "kept": false,
+   "reason": "excluded: 466 kB raw dump above the 300 kB archive limit; regenerable by the archived code, retrievable with git show <source_commit>:<source_path> while the branch exists"
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_handoff/P4_WSI11i2_robust_byp_hard@56bcb3c.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_handoff/P4_WSI11i2_robust_byp_hard@56bcb3c.json",
+   "sha256": "3c81776dea3c081decc202cd03e0ac7d8436b3360076d3d8264dd73e4a2d7ddc",
+   "bytes": 466540,
+   "kept": false,
+   "reason": "excluded: 467 kB raw dump above the 300 kB archive limit; regenerable by the archived code, retrievable with git show <source_commit>:<source_path> while the branch exists"
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_handoff/P4_WSI11i2h_byp@56bcb3c.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_handoff/P4_WSI11i2h_byp@56bcb3c.json",
+   "sha256": "03416a7635cd778a38f3ab643dc907160431c784878ba2dd00a3e59d18afee0f",
+   "bytes": 467114,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_handoff/WSI-1.0@9c94eaf_rejected.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_handoff/WSI-1.0@9c94eaf_rejected.json",
+   "sha256": "d0a595e69ef67d9c9d088e9cb57f78ca52b1fdff249dd3bfbc2ea7fffb1cd021",
+   "bytes": 1203,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_handoff/WSI10K_it0@9c94eaf.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_handoff/WSI10K_it0@9c94eaf.json",
+   "sha256": "b04c95b079c408522aa8fda6532b114df573c32960363954e209696360a3d83e",
+   "bytes": 466671,
+   "kept": false,
+   "reason": "excluded: 467 kB raw dump above the 300 kB archive limit; regenerable by the archived code, retrievable with git show <source_commit>:<source_path> while the branch exists"
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_handoff/WSI10K_it0@e7871cd.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_handoff/WSI10K_it0@e7871cd.json",
+   "sha256": "ee674ccf9979b7a31b0b7a62019cca9f7fa64e43bd4e5ef32672075f9d6e6458",
+   "bytes": 286694,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_handoff/WSI10K_it0@e7871cd_findings.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_handoff/WSI10K_it0@e7871cd_findings.json",
+   "sha256": "22747d7eb3daa51a2b8c86a6b542578fce2f6f8c3ff874f4c88b6e8bc8e07da6",
+   "bytes": 1786,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_handoff/history/D_byp_ring_HM_lead@2bc640a_dirty-tree_2026-12-02.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_handoff/history/D_byp_ring_HM_lead@2bc640a_dirty-tree_2026-12-02.json",
+   "sha256": "8b0bf4e776dfdb3366d46ff83dd1f831ebf8b7d076d0273908e1e6ecf2b04cbd",
+   "bytes": 288073,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_handoff/history/WSI10K_it0@9c94eaf_dirty-tree_2026-12-02.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_handoff/history/WSI10K_it0@9c94eaf_dirty-tree_2026-12-02.json",
+   "sha256": "47be211109ad0ae95e19e5509be56ce042d98d3b64f8b74b06d2080a229686e1",
+   "bytes": 466089,
+   "kept": false,
+   "reason": "excluded: 466 kB raw dump above the 300 kB archive limit; regenerable by the archived code, retrievable with git show <source_commit>:<source_path> while the branch exists"
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_handoff/psa_input_WSI10K_e7871cd.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_handoff/psa_input_WSI10K_e7871cd.json",
+   "sha256": "254733a1b747f825b8883f8315471d481f319ffaba69da257b8dbbf70e449e04",
+   "bytes": 107539,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_review/D_byp_ring_HM_lead.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_review/D_byp_ring_HM_lead.json",
+   "sha256": "db4abd3af9f33bf44a6b77abac537c507f2ae8ecc3d0855da35aced9e26ef11d",
+   "bytes": 1154169,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_review/D_hub_ring_HM_noz.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_review/D_hub_ring_HM_noz.json",
+   "sha256": "3435fade9381d312e49238c6bf312a56033950846cef49d217174af29883d2ef",
+   "bytes": 1149559,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_runs/H_hub_TD-A.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_runs/H_hub_TD-A.json",
+   "sha256": "319a41d053ac2931cb98fed18a02d94cc0829bfa8cc33b320c4a7fb5dba76b16",
+   "bytes": 38217,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_runs/H_hub_TD-A_full.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_runs/H_hub_TD-A_full.json",
+   "sha256": "d56fef7a34c5e1a5f086b83be9cb4a4651823c4fcd72f201754e35ca96405697",
+   "bytes": 48184,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_runs/H_hub_TD-A_full_wsi.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_runs/H_hub_TD-A_full_wsi.json",
+   "sha256": "4d56acebbea915107c6975efa506c72275c1b519e03cf87ba283df6dc4ab96a1",
+   "bytes": 50163,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_runs/H_hub_TD-B_full.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_runs/H_hub_TD-B_full.json",
+   "sha256": "71a5494cd04b0752bfdaf995df8ada15a1e10301114aa8166f8cfda468c1ec2e",
+   "bytes": 48645,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_runs/H_hub_TD-B_full_wsi.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_runs/H_hub_TD-B_full_wsi.json",
+   "sha256": "7ea866fc967cd2e94c0e2426a21c1fa6cb002bfd70b83b27887e911efbb307e9",
+   "bytes": 50591,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_runs/H_hub_TD-C_full.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_runs/H_hub_TD-C_full.json",
+   "sha256": "d40fba272d83634446caeef5fcd6932995c05aa820ee571e98006d9723ebfc57",
+   "bytes": 42809,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_runs/H_hub_TD-D_full_wsi.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_runs/H_hub_TD-D_full_wsi.json",
+   "sha256": "0037f396a1e23e302026e858176deb051e0a5382369141cc6699aa7a85be61ef",
+   "bytes": 54558,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_runs/H_hub_TD-E_full_wsi.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_runs/H_hub_TD-E_full_wsi.json",
+   "sha256": "6f81f5d17a1287acb18a70649b2b276f1b898b4cabddd23ea964f508afed9770",
+   "bytes": 50839,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p3_runs/H_hub_TD-F_full_wsi.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p3_runs/H_hub_TD-F_full_wsi.json",
+   "sha256": "ccea436443c3f6da31647a79ff3a2b6d678998683d235cf7da07099a6835fe30",
+   "bytes": 49957,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p4_bypass/P4_MAT2_WSI10_robust_byp.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p4_bypass/P4_MAT2_WSI10_robust_byp.json",
+   "sha256": "3f6ee5d38656827e42c50a9f07cb30c0c151b267a376a2ee462549121ad4a4c9",
+   "bytes": 18724,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p4_bypass/P4_MAT2_WSI10_robust_byp2.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p4_bypass/P4_MAT2_WSI10_robust_byp2.json",
+   "sha256": "3bd7cba5ca2661765e8a0abe7888c10ecdb6b9bfb483f1c21a8293e086b4ef65",
+   "bytes": 24754,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p4_bypass/P4_MAT2_WSI10_robust_byp3.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p4_bypass/P4_MAT2_WSI10_robust_byp3.json",
+   "sha256": "64fd05907ed2e8d092a408e51f6832f5ae91b2b93a552c63fa14b246f1d2c8fc",
+   "bytes": 144136,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p4_bypass/P4_MAT2_WSI10_robust_byp4.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p4_bypass/P4_MAT2_WSI10_robust_byp4.json",
+   "sha256": "49d976052bbfac23a948f77ec8ace25abf9df6f0c5927aac069966fb22e451af",
+   "bytes": 137523,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p4_bypass/P4_MAT2_WSI11_byp.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p4_bypass/P4_MAT2_WSI11_byp.json",
+   "sha256": "78a13f460239a0c385b112f3e08147e779f983a0ace53df712e38190d231e405",
+   "bytes": 28918,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p4_bypass/P4_MAT2_WSI11h_byp.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p4_bypass/P4_MAT2_WSI11h_byp.json",
+   "sha256": "7be0889187e294d5e6f6f306e08adce411a78c2dfea7bae6d8b471323f891313",
+   "bytes": 17045,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p4_bypass/P4_WSI10_robust_byp.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p4_bypass/P4_WSI10_robust_byp.json",
+   "sha256": "c9da3b4252b34d5dee4dd63dd7a562b0ed0f8d156d0fe4e7a81efbe787d32769",
+   "bytes": 17482,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p4_bypass/P4_WSI10_robust_byp2.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p4_bypass/P4_WSI10_robust_byp2.json",
+   "sha256": "c284720cd3adbde3afde2bc153a5d201ec7035014a23d1a5a2bfd89d8d8e5138",
+   "bytes": 25551,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p4_bypass/P4_WSI10_robust_byp3.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p4_bypass/P4_WSI10_robust_byp3.json",
+   "sha256": "5c8a2ddb8cde881d8f28e88130f453f5bc191273e1bc6dd9530ede53a9b5dafc",
+   "bytes": 66883,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p4_bypass/P4_WSI10_robust_byp4.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p4_bypass/P4_WSI10_robust_byp4.json",
+   "sha256": "b761d2fc252ac695eb5b30a8ed7ba8fbbda4b631f56f2f80f3efd6522630c8f9",
+   "bytes": 31367,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p4_bypass/P4_WSI11_robust_byp.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p4_bypass/P4_WSI11_robust_byp.json",
+   "sha256": "27964dd26f48d5cabe5db5e1d91221b4da0d3e86a646621bcbe2209c9f8f168e",
+   "bytes": 15180,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p4_bypass/P4_WSI11i1_robust_byp.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p4_bypass/P4_WSI11i1_robust_byp.json",
+   "sha256": "e597d70e6738f9b16441af9dee022f94e4e52d2839a55928a4a84aa09c70358b",
+   "bytes": 28495,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p4_bypass/P4_WSI11i2_robust_byp.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p4_bypass/P4_WSI11i2_robust_byp.json",
+   "sha256": "daad15c77a0a703ccf4627906b0a3a6dfdccdfb8afabc781b108099704f57b8c",
+   "bytes": 28269,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p4_bypass/P4_WSI11i2h_byp.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p4_bypass/P4_WSI11i2h_byp.json",
+   "sha256": "c5bf090c491071d71aa9300fbcb59f85b69014e5a7ee8a2227651f4c671c9d7a",
+   "bytes": 17030,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p4_dyn/WSI10K_it0@9c94eaf.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p4_dyn/WSI10K_it0@9c94eaf.json",
+   "sha256": "6b877f894fde5dd677120b8942198a325ea22b691a6625b0a55f9e54d7e45afe",
+   "bytes": 46865,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p4_hardening/P4_MAT2_WSI11h_byp_local.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p4_hardening/P4_MAT2_WSI11h_byp_local.json",
+   "sha256": "9dee7986e91ab42b0f0fb66789a88a67ad01afdb280445b7bcd260d3fa25b4d6",
+   "bytes": 1893,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p4_hardening/P4_WSI10_robust_byp4_hard53_local.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p4_hardening/P4_WSI10_robust_byp4_hard53_local.json",
+   "sha256": "85f70c95fbb049e3b24ec988d3459f0b9d176a82dd140797c9906f9bfc18ad37",
+   "bytes": 1896,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p4_hardening/P4_WSI10_robust_byp4_hard_local.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p4_hardening/P4_WSI10_robust_byp4_hard_local.json",
+   "sha256": "355f7bbaa524892ab49e61a888e6ad964563f475b14b46c26a530e87d9052c10",
+   "bytes": 1903,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p4_hardening/P4_WSI11i2_robust_byp_hard_local.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p4_hardening/P4_WSI11i2_robust_byp_hard_local.json",
+   "sha256": "b10a800e140956ffc092a180cb2c7edba9973380467ab31b595087fa9108ff8c",
+   "bytes": 1902,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p4_hardening/P4_WSI11i2h_byp_local.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p4_hardening/P4_WSI11i2h_byp_local.json",
+   "sha256": "c74ebe7999e65f8dfdcfde91861e78c48af14c301f3820b590550b179836d938",
+   "bytes": 1888,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p4_joints/WSI10K_it0@9c94eaf.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p4_joints/WSI10K_it0@9c94eaf.json",
+   "sha256": "139e67c5977fe264de8335729657d619d8fd4e4b1af6d30835bfd698429f5261",
+   "bytes": 314952,
+   "kept": false,
+   "reason": "excluded: 315 kB raw dump above the 300 kB archive limit; regenerable by the archived code, retrievable with git show <source_commit>:<source_path> while the branch exists"
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p4_members/P4_MAT2_WSI10_robust@9c94eaf_members.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p4_members/P4_MAT2_WSI10_robust@9c94eaf_members.json",
+   "sha256": "c39896d5272444a0c467abc25e473c2a8304b012177978e2f67827ff05ea2994",
+   "bytes": 1307435,
+   "kept": false,
+   "reason": "excluded: 1307 kB raw dump above the 300 kB archive limit; regenerable by the archived code, retrievable with git show <source_commit>:<source_path> while the branch exists"
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p4_members/P4_MAT2_WSI10_robust_byp4@9c94eaf_members.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p4_members/P4_MAT2_WSI10_robust_byp4@9c94eaf_members.json",
+   "sha256": "c40865666e4b64a233404301ec40318e6cc8fc6b4dd07437cdc33a3fe33a8442",
+   "bytes": 1308792,
+   "kept": false,
+   "reason": "excluded: 1309 kB raw dump above the 300 kB archive limit; regenerable by the archived code, retrievable with git show <source_commit>:<source_path> while the branch exists"
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p4_members/P4_MAT2_WSI11h_byp@56bcb3c_members.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p4_members/P4_MAT2_WSI11h_byp@56bcb3c_members.json",
+   "sha256": "50587723448980864a125d7b9cc9476f6e3b2b530b61cc083b913c2cddfb80d4",
+   "bytes": 1473521,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p4_members/P4_WSI10_robust@9c94eaf_members.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p4_members/P4_WSI10_robust@9c94eaf_members.json",
+   "sha256": "0025ec786cb6f025332708b15f22f707ef4c99badfc642db6ab727c47465e69e",
+   "bytes": 1314014,
+   "kept": false,
+   "reason": "excluded: 1314 kB raw dump above the 300 kB archive limit; regenerable by the archived code, retrievable with git show <source_commit>:<source_path> while the branch exists"
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p4_members/P4_WSI10_robust_byp2@9c94eaf_members.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p4_members/P4_WSI10_robust_byp2@9c94eaf_members.json",
+   "sha256": "d7d424300bf0467ff9cbe415edadddd4484bf814b116d692ab7dd630be52b954",
+   "bytes": 1314044,
+   "kept": false,
+   "reason": "excluded: 1314 kB raw dump above the 300 kB archive limit; regenerable by the archived code, retrievable with git show <source_commit>:<source_path> while the branch exists"
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p4_members/P4_WSI10_robust_byp3@9c94eaf_members.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p4_members/P4_WSI10_robust_byp3@9c94eaf_members.json",
+   "sha256": "15fd92705f950aa5ad376e9cbe053665296acffe80c09fd9a607051977d45ceb",
+   "bytes": 1314072,
+   "kept": false,
+   "reason": "excluded: 1314 kB raw dump above the 300 kB archive limit; regenerable by the archived code, retrievable with git show <source_commit>:<source_path> while the branch exists"
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p4_members/P4_WSI10_robust_byp4@9c94eaf_members.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p4_members/P4_WSI10_robust_byp4@9c94eaf_members.json",
+   "sha256": "2ddcf16f1ab21d86939b718db10b45c814772d0b95119c5b1bf5e3203c61d143",
+   "bytes": 1313938,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p4_members/P4_WSI10_robust_byp4_hard53@9c94eaf_members.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p4_members/P4_WSI10_robust_byp4_hard53@9c94eaf_members.json",
+   "sha256": "e72bddce89f13e312bb2570f9e4245c60761d0060e02fd2b4294cd89d75cd179",
+   "bytes": 1454557,
+   "kept": false,
+   "reason": "excluded: 1455 kB raw dump above the 300 kB archive limit; regenerable by the archived code, retrievable with git show <source_commit>:<source_path> while the branch exists"
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p4_members/P4_WSI10_robust_byp4_hard@9c94eaf_members.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p4_members/P4_WSI10_robust_byp4_hard@9c94eaf_members.json",
+   "sha256": "f7be6a022b6c8a234c095954321f9175f30a6a56b6770870f4781ac52b08e767",
+   "bytes": 1456000,
+   "kept": false,
+   "reason": "excluded: 1456 kB raw dump above the 300 kB archive limit; regenerable by the archived code, retrievable with git show <source_commit>:<source_path> while the branch exists"
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p4_members/P4_WSI10_robust_byp@9c94eaf_members.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p4_members/P4_WSI10_robust_byp@9c94eaf_members.json",
+   "sha256": "858b3f17769f79d509af1e183862c17a08ff24ed35bedbfaf2d28414c6ed37b9",
+   "bytes": 1313999,
+   "kept": false,
+   "reason": "excluded: 1314 kB raw dump above the 300 kB archive limit; regenerable by the archived code, retrievable with git show <source_commit>:<source_path> while the branch exists"
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p4_members/P4_WSI11_robust_byp@5a4d7c1_members.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p4_members/P4_WSI11_robust_byp@5a4d7c1_members.json",
+   "sha256": "bd067ab3ef053d266cb009a0e0c159a6a2d6417ca88b8b4c8950beb478ab14d2",
+   "bytes": 1339808,
+   "kept": false,
+   "reason": "excluded: 1340 kB raw dump above the 300 kB archive limit; regenerable by the archived code, retrievable with git show <source_commit>:<source_path> while the branch exists"
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p4_members/P4_WSI11i1_robust_byp@53c7a74_members.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p4_members/P4_WSI11i1_robust_byp@53c7a74_members.json",
+   "sha256": "138f34f88955338c5d6546b26d79369539fd0914fa3415ce6440e5496d5a6dc2",
+   "bytes": 1334672,
+   "kept": false,
+   "reason": "excluded: 1335 kB raw dump above the 300 kB archive limit; regenerable by the archived code, retrievable with git show <source_commit>:<source_path> while the branch exists"
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p4_members/P4_WSI11i2_robust_byp@56bcb3c_members.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p4_members/P4_WSI11i2_robust_byp@56bcb3c_members.json",
+   "sha256": "1d37b8c23eecafdc219822e18db828c6df64c96f0c6716e7f393f63deffea921",
+   "bytes": 1338208,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p4_members/P4_WSI11i2h_byp@56bcb3c_members.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p4_members/P4_WSI11i2h_byp@56bcb3c_members.json",
+   "sha256": "ca03fa6aec6c73332af2aa3d567e439a7184cb6aec27dec7d86af35818271097",
+   "bytes": 1478578,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p4_r9/P4_MAT2_WSI11h_byp_slide_travel.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p4_r9/P4_MAT2_WSI11h_byp_slide_travel.json",
+   "sha256": "305111d08b5075cfb91bf8de5bb450bf4e4b2a7bf42d19d361d71e04f9e230ca",
+   "bytes": 7999,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p4_r9/P4_WSI10_robust_byp2_r9.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p4_r9/P4_WSI10_robust_byp2_r9.json",
+   "sha256": "eae49bca5a3785965cef3b9ed54699f86198d147e0d7fcfe91cd6975714a6f55",
+   "bytes": 95264,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p4_r9/P4_WSI10_robust_byp2_r9_partial.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p4_r9/P4_WSI10_robust_byp2_r9_partial.json",
+   "sha256": "041c9e93de17a628a3cf94ed317aa56023f24abd1126bd417882c0563b8916b3",
+   "bytes": 54906,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p4_r9/P4_WSI10_robust_byp2_r9b_partial.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p4_r9/P4_WSI10_robust_byp2_r9b_partial.json",
+   "sha256": "f1eb744d921217dde1c6ed5811c79720304084c1df97c8a4c2a0009c42ef67b0",
+   "bytes": 10288,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p4_r9/P4_WSI10_robust_byp2_s5sweep_r9.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p4_r9/P4_WSI10_robust_byp2_s5sweep_r9.json",
+   "sha256": "dfb49cf220948b09ad436c8b5c813ec7207f81f0be14f436d65339d4d1fdf8b7",
+   "bytes": 17915,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p4_r9/P4_WSI10_robust_byp2_s5sweep_r9_partial.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p4_r9/P4_WSI10_robust_byp2_s5sweep_r9_partial.json",
+   "sha256": "62d3367c93a8d45b83943693e0d7df1885f6166806129e0c436b487ccbbc6f28",
+   "bytes": 8736,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p4_r9/P4_WSI10_robust_byp3_slide_travel.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p4_r9/P4_WSI10_robust_byp3_slide_travel.json",
+   "sha256": "24a275c33bcf0453fe394c635ec582297020d17d46540614e3eb4bc802bb0f41",
+   "bytes": 7944,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p4_r9/P4_WSI10_robust_byp4_r9_r9.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p4_r9/P4_WSI10_robust_byp4_r9_r9.json",
+   "sha256": "860ff2431cc4feff5a992eb50b7c84b758ef569ed45b55eca3ed7862a4fbf41c",
+   "bytes": 14188,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p4_r9/P4_WSI10_robust_byp4_r9_r9_partial.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p4_r9/P4_WSI10_robust_byp4_r9_r9_partial.json",
+   "sha256": "ce77a3d37064e63bd9d09f0f5f7746cb8809b03a9d9958d862bff32f34849018",
+   "bytes": 5778,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p4_r9/P4_WSI11i2_robust_byp_slide_travel.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p4_r9/P4_WSI11i2_robust_byp_slide_travel.json",
+   "sha256": "c775cdd4a996abd475baccb1dfdc5158d8c94304257815956a2d70adf904af45",
+   "bytes": 7951,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p4_review/P4_WSI11i2_robust_byp.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p4_review/P4_WSI11i2_robust_byp.json",
+   "sha256": "36d7621f614611ac6c97bec550ce842223d96700a6bc6242d148d816cb2e920c",
+   "bytes": 1377297,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p4_review/P4_WSI11i2h_byp.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p4_review/P4_WSI11i2h_byp.json",
+   "sha256": "634990eac1783ba37cde6d8122aeb3d9502cf5c0c4cabecf1aa317665b741719",
+   "bytes": 1515722,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p4_robust/WSI10K_it0@9c94eaf.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p4_robust/WSI10K_it0@9c94eaf.json",
+   "sha256": "a35b9928ab4845c654120d2a63623e6fb53da3ee7ee77ed950ea774b0397b91a",
+   "bytes": 3264,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p4_transient/P4_WSI10_robust_byp3_nosd.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p4_transient/P4_WSI10_robust_byp3_nosd.json",
+   "sha256": "3bdae2a4d17a08933724cae99b1ade1670b2350b9d1e88e672df17bd217709d8",
+   "bytes": 29933,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p4_transient/P4_WSI10_robust_byp3_sd_base.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p4_transient/P4_WSI10_robust_byp3_sd_base.json",
+   "sha256": "703ba44ad8d0061fe41d55563af56f9bc55109daa6e1308455815b26b8987436",
+   "bytes": 27034,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p4_transient/P4_WSI10_robust_byp3_sd_soft.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p4_transient/P4_WSI10_robust_byp3_sd_soft.json",
+   "sha256": "31f57b37119777f9024b89d8ef2fe5a0e902b73d283522b1314b975f58679d62",
+   "bytes": 27041,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p4_transient/P4_WSI10_robust_byp3_sd_td05.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p4_transient/P4_WSI10_robust_byp3_sd_td05.json",
+   "sha256": "147adefac2f90f115e498e6dac3f96d884b78256a6a50b33ec757f7b7d124f19",
+   "bytes": 27384,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p4_transient/P4_WSI10_robust_byp3_sd_td10.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p4_transient/P4_WSI10_robust_byp3_sd_td10.json",
+   "sha256": "cb8092eb0355fb8852ba9e479e240172f031d1a38f95a9f3bd541c9d5bf9f6ff",
+   "bytes": 28716,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p4_transient/P4_WSI10_robust_byp3_sd_ts5.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p4_transient/P4_WSI10_robust_byp3_sd_ts5.json",
+   "sha256": "61bc892afc3d4ce44b2e486787be71a631656c44c611bc1bdb6f574c969bab02",
+   "bytes": 26758,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/p4_transient/P4_WSI10_robust_byp3_sd_z005_states.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/p4_transient/P4_WSI10_robust_byp3_sd_z005_states.json",
+   "sha256": "e00a495518de885c97dfad83ef227231c76b67166f775cab3c4a6e2d4a964e95",
+   "bytes": 52763,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/psa.html",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/psa.html",
+   "sha256": "7c86d6160efd8a482a35cc5d4ffaed2e912f3c533dab97ed2622c81fc8e243c9",
+   "bytes": 97765,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "work/primary-structural-architecture/results/psa_phase1.json",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/psa_phase1.json",
+   "sha256": "63168a4daae1fe2d24c83d37cee923e9574b2757f1b700d46884fe4adab75998",
+   "bytes": 101000,
+   "kept": true
+  },
+  {
+   "path": "work/primary-structural-architecture/results/psa_phase2.html",
+   "source_commit": "d6c7861350e74e5eda19e076c60af3b9a3179e56",
+   "source_path": "work/primary-structural-architecture/results/psa_phase2.html",
+   "sha256": "5f245fd7779fc986ddfa2b30b99e48087c8717327a99af4f46ac4514b4f0e9eb",
+   "bytes": 135639,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  }
+ ]
+}

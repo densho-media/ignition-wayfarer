@@ -33,10 +33,9 @@ masses), `results/mission_trade.json` (coupled mass, propellant, tankage, therma
 ## Reproduce
 
 ```
-git worktree add ../psa d6c7861 && git fetch origin claude/cloud/wayfarer-systems-integration   # PSA archive + hardening 53c7a74
-pip install scipy
-PSA_ROOT=../psa/work/primary-structural-architecture python3 lab/studies/mat2-integration/scripts/fe_fda.py <CUR|MAT2> <S0|S1|S2>
-cd ../psa/work/primary-structural-architecture && python3 phase4/transient4.py results/p3_closure/P23_<design>_S2.json \
+pip install scipy                                     # the PSA archive d6c7861 is lab/studies/primary-structural-architecture (issue #34)
+python3 lab/studies/mat2-integration/scripts/fe_fda.py <CUR|MAT2> <S0|S1|S2>
+python3 lab/studies/primary-structural-architecture/run.py phase4/transient4.py results/p3_closure/P23_<design>_S2.json \
     --event "<#20 event>" ... --td 0.3 --ts 1.4 --dt 0.005 --tend 8.0 --label tr_fda      # and --td 0.5 --ts 2.0 --label tr_r8
 python3 lab/studies/mat2-integration/scripts/r8_summary.py        # collects the transient outputs into results/r8_fda.json
 python3 lab/studies/mat2-integration/scripts/mission_trade.py     # reads fe_*_S2.json for the re-size rows

@@ -1,0 +1,30 @@
+{
+ "schema": "wayfarer-archive/1",
+ "note": "The exact FDA result files that lab/studies/first-ignition, first-ignition-d, fortress-qualification and fortress-s cite by commit (branch claude/cloud/fiji-drive-architecture). The current versions live in this entry's phase3/ and phase5/ folders; these are the cited states, kept so the citations resolve without the branch (issue #34).",
+ "files": [
+  {
+   "path": "a262613/phase5/results/fda5.json",
+   "source_commit": "a26261336abe945878ad98ed2829c05a84105f6e",
+   "source_path": "work/fiji-drive-architecture/phase5/results/fda5.json",
+   "sha256": "7d0dbd5c978b45fa7bc78ecf9bf9835e1869207452c0cdfaab3512bfa7785794",
+   "bytes": 76403,
+   "kept": true
+  },
+  {
+   "path": "f02bb7a/phase3/results/fda3.json",
+   "source_commit": "f02bb7a078fb79fb96f2c9b11318aeef44c2d977",
+   "source_path": "work/fiji-drive-architecture/phase3/results/fda3.json",
+   "sha256": "68c6c8f524ca158bc01d0813ff3f709692b77f9a7ecf40cfbb756a081629da73",
+   "bytes": 73568,
+   "kept": true
+  },
+  {
+   "path": "f786957/phase5/results/fda5.json",
+   "source_commit": "f7869572221fa93457ede63c5ecb7e1953d65689",
+   "source_path": "work/fiji-drive-architecture/phase5/results/fda5.json",
+   "sha256": "c478605819286961b55829b9c82c114ef51a08eeab5e494d4a083e729848c37e",
+   "bytes": 76866,
+   "kept": true
+  }
+ ]
+}

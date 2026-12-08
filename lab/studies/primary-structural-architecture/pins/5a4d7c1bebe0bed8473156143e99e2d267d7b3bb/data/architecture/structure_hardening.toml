@@ -1,0 +1,116 @@
+# WSI-1.0 production hardening (owner brief 2026-12-03, sections 7-8, WSI-P26/P27): changes to the drawn PSA primary structure where its
+# members ran through the crew trunk, the storm shelter, the airlock and the docking ports. Applied by components/architecture_parts.structure
+# to the PSA member list (data/architecture/wsi_1_0_structure.json) before drawing; production frame, metres, azimuth from +Y toward +Z.
+# Nothing is cut without its alternative load path: every clipped member lands on a ring frame, a portal cage or the spine wall named here.
+# First-order sizing only (work/wayfarer-systems-integration/wsi/p27_structure.py); PSA re-verifies (handoff in TODO), mass goes through the
+# hardening mass step.
+
+# The hub cone legs ran from the spine axis node (x 67.38) and occupied x up to 67.95 next to the axis: through the ring A vestibule guard,
+# the crew port and the crew trunk. Their inner ends land on the spine wall at x 66.20 instead (Ti saddle fittings, clear of the hub service risers at x 66.92-67.42), with a Ti ring frame
+# inside the spine bore at that station (aft of the crew trunk, which starts at x 67.63) taking the legs' radial components as hoop load.
+[[repoint]]
+id = "SH-01"
+groups = ["cone"]
+from_x = 67.38
+to_x = 66.20
+to_r = 0.95
+inner_frame = { x = 66.20, r = 0.80, tube_r = 0.14, t = 0.05, mat = "TI64" }
+reason = "WSI-P27/CL-07: cone legs through the ring A vestibule guard, crew port and trunk"
+problem = "WSI-P27"
+
+# Storm shelter (x 80.18-82.98 m, outer r 3.09 m) inside the deck 15 planes (x 81.43 and 83.03): the deck, tie and diagonal members inside
+# r 3.66 m are replaced by two Al-Li ring frames at r 3.66 m; the deck's inner load (about 10 MN of the 16.9 MN spine compression enters at
+# x 81.43) goes ring -> shelter end bulkheads -> spine (shelter integral with the spine hub; PSA to verify the bulkhead shear path).
+[[keepout]]
+id = "SH-03"
+shape = "cyl"
+x = [80.0, 83.3]
+r = 3.66
+groups = ["deck:15*", "tie:15", "diag:15*", "frame:15*"]
+land = "ring"
+ring = { r = 3.66, tube_r = 0.30, t = 0.030, mat = "ALLI2195" }
+reason = "WSI-P27/CL-09: deck 15 members through the storm shelter and its racks"
+problem = "WSI-P27"
+
+# EVA airlock (x 106.78-108.98 m) and the two docking ports (x 104.03-106.83 m) sit in the deck 16 bay: frame, deck, diagonal and keel members
+# through them are cut back to a portal cage round each (Al-Li, two portal rings at the box ends plus four axial corner posts and, where a
+# frame plane crosses, a portal ring in that plane). Rails are never cut. The airlock and the docks pass out through the casing (r 6.5 m),
+# so each portal's outboard side stands outside the casing as the frame of the casing cut-out (sleeved like every other crossing, CL-01);
+# a portal clamped to the casing's inside would run through the airlock and dock bodies.
+[[keepout]]
+id = "SH-04"
+shape = "box"
+lo = [106.68, -0.06, 0.21]
+hi = [109.08, 5.20, 5.92]
+groups = ["deck:16*", "frame:16*", "diag:16*", "keel:16*", "diag:17*", "keel:17*", "frame:17*", "deck:17*", "iface*"]
+land = "portal"
+portal = { tube_r = 0.22, t = 0.020, mat = "ALLI2195" }
+reason = "WSI-P27/CL-10: deck 16 frame, deck, diagonal and keel members through the EVA airlock"
+problem = "WSI-P27"
+
+[[keepout]]
+id = "SH-05"
+shape = "box"
+lo = [103.93, -7.08, -3.23]
+hi = [106.93, -0.84, 0.94]
+groups = ["deck:16*", "frame:16*", "diag:16*"]
+land = "portal"
+portal = { tube_r = 0.22, t = 0.020, mat = "ALLI2195" }
+reason = "WSI-P27/CL-10: deck 16 members through the primary docking port, its entry chamber and trunk node"
+problem = "WSI-P27"
+
+[[keepout]]
+id = "SH-06"
+shape = "box"
+lo = [103.93, 0.23, -5.93]
+hi = [106.93, 5.93, -0.23]
+groups = ["deck:16*", "frame:16*", "diag:16*"]
+land = "portal"
+portal = { tube_r = 0.22, t = 0.020, mat = "ALLI2195" }
+reason = "WSI-P27/CL-10: deck 16 members through the service docking port"
+problem = "WSI-P27"
+
+# WSI-P17: the aft root boom of each blade is its axial datum; its load entered the paired longerons through a clamp 1.87 m from the
+# nearest PSA frame. A station frame at the datum station takes the couple (work/.../wsi/p17_roots.py: 3 x 2.7 MN radial at 120 deg,
+# ring moment 2.6 MN m, Al-Li tube r 0.40 x 15 mm, 3.2 t). The forward root and the stays slide axially and keep their Ti clamps.
+[[station_frame]]
+id = "SH-08"
+x = [-79.332]
+r = 5.0
+tube_r = 0.40
+t = 0.015
+mat = "ALLI2195"
+reason = "WSI-P17: radiator datum load entering the longerons between frames"
+problem = "WSI-P17"
+
+# WSI-P22 / DEV-11: the TD-F bypass collar, farm deck and guide frame tips reached r 37.10-37.96 m, past the shield shadow (r 37.0 m).
+# Every node at r >= 34.9 m moves 1.05 m inward: both collar chords move together, so the 2 m truss depth and the member sections stay
+# (PSA re-verifies; the shorter radial members are a small mass credit, not taken). The inner chord stays outside the ring service
+# clearance (r 31.5 + 1.5 = 33.0 m) by its tube radius margin; the inspection's rotor sweep checks it.
+[[radial_shift]]
+id = "SH-07"
+r_from = 34.9
+dr = -1.05
+reason = "WSI-P22/DEV-11: collar, farm deck and guide tips outside the shield shadow"
+problem = "WSI-P22"
+
+# Applied last (after the portals). Members may not cross the crew trunk (the spine bore, r <= 0.85 m, x 67.63-108.48 m): members that reached the axis land on the spine
+# wall (r 0.95 m) and every joint on the axis inside the trunk span becomes an annular Ti collar on the spine (inner radius 0.96 m).
+[[keepout]]
+id = "SH-02"
+shape = "cyl"
+x = [67.40, 109.00]
+r = 0.96
+groups = ["*"]
+land = "spine wall (annular collar fittings)"
+reason = "WSI-P27/CL-09: node fittings, cone and deck-15 ties through the crew trunk"
+problem = "WSI-P27"
+
+# Node fittings are drawn as Ti cylinders along X sized by their largest member (radius up to 1.2 m). At the module frame aft of ring A
+# (x 67.38) they reached x 68.58, into ring A's crew-tube sweep (from x 67.78, r >= 2.06 m). A fitting next to the hub band is shortened
+# along X so it ends 0.05 m short of the band (the joint keeps its section; its length is a drawing choice, PSA sizes the joint).
+[fitting_limit]
+band_x = [67.73, 79.50]
+r_max = 25.0
+# WSI-P22: a node fitting's outer face stays inside the shield shadow (37.0 m) less 0.1 m.
+outer_r = 36.9

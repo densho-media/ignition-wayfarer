@@ -2,11 +2,11 @@
 | Lab entry | |
 | --- | --- |
 | Kind | Problem map |
-| Status | ACTIVE |
+| Status | SUPERSEDED by fiji-drive-architecture (Distributed Fiji Crown, production since d5869fd; issue #34, owner decision D2 on the consolidation PR) |
 | Question | Where and how badly does FDP-1 fail (why 0.016 c x4 closes but 1 g does not)? Problems only, no solutions. |
 | Model base | main e251f7c |
 | Salvaged from | claude/project-thread-k6fuel @ a8a1a86, 2026-11-06 |
-| Open owner questions | V3 review (modes, P11 protection envelope); P11 UNRESOLVED; shield mass OD-014; the 6.0 vs 6.35 y conflict. |
+| Open owner questions | none here (history). Shield mass OD-014 stays an owner item in TODO; the 6.0 vs 6.35 y conflict is with #25. Its record branch (claude/project-thread-8e13aa) is gone, so check.py skips the comparison. |
 | Review | project files review/fdp1_requirements_2026-11-04/, fdp1_spatial_2026-11-05/, fdp1_spatial_v2_2026-11-05/, fdp1_spatial_v3_2026-11-05/ |
 
 # NOTES: FDP-1 engineering requirements map (2026-11-04)

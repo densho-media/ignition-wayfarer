@@ -1,0 +1,111 @@
+{
+ "method": "No reference He-3 equation of state (Huang-Chen-Arp 2006 / REFPROP class) is available in this container, so the check bounds the\nsaturated-liquid density between two independent representations and sizes the ullage on the worse one:\n  T  tabulated orthobaric liquid density (remaining.HE3, low-temperature literature class, approximate)\n  S  critical scaling  rho_l = rho_c + B t^beta + A t,  t = 1 - T/Tc,  beta = 0.36 (3D Ising, He-3 measured ~0.36), Tc 3.3157 K,\n     rho_c 41.45 kg/m3, B and A fitted through the tabulated 3.19 K (NBP) and 2.5 K points.\nA constant expansion coefficient is NOT used: expansion over a control band is the density ratio at its two ends.\nVapour pressure: ln P = a - b/T through the tabulated 2.0 K and NBP points (sub-atmospheric below 3.19 K).",
+ "fit": {
+  "B": 61.245185617810925,
+  "A": -37.05982271473596,
+  "beta": 0.36,
+  "Tc_K": 3.3157,
+  "rho_c": 41.45
+ },
+ "options": [
+  {
+   "T_K": 3.0,
+   "control_band_K": 0.3,
+   "ullage": 0.08,
+   "rho_table": 61.6,
+   "rho_scaling": 64.18798951804379,
+   "rho_spread_pct": 4.201281685136027,
+   "expansion_table_pct": 39.43931742991467,
+   "expansion_scaling_pct": 27.887694584662025,
+   "needed_ullage": 0.4043931742991467,
+   "passes": false,
+   "P_kPa": 83.23324782892828,
+   "P_top_kPa": 112.33389453473849,
+   "linear_beta_estimate_pct": 7.066982139383003
+  },
+  {
+   "T_K": 3.0,
+   "control_band_K": 0.15,
+   "ullage": 0.08,
+   "rho_table": 61.6,
+   "rho_scaling": 64.18798951804379,
+   "rho_spread_pct": 4.201281685136027,
+   "expansion_table_pct": 3.5843879989379657,
+   "expansion_scaling_pct": 6.228093732950168,
+   "needed_ullage": 0.07228093732950168,
+   "passes": true,
+   "P_kPa": 83.23324782892828,
+   "P_top_kPa": 97.38771168980708,
+   "linear_beta_estimate_pct": 3.5334910696915016
+  },
+  {
+   "T_K": 3.0,
+   "control_band_K": 0.2,
+   "ullage": 0.1,
+   "rho_table": 61.6,
+   "rho_scaling": 64.18798951804379,
+   "rho_spread_pct": 4.201281685136027,
+   "expansion_table_pct": 7.01590271281578,
+   "expansion_scaling_pct": 9.803029835811273,
+   "needed_ullage": 0.10803029835811272,
+   "passes": false,
+   "P_kPa": 83.23324782892828,
+   "P_top_kPa": 102.28664849738544,
+   "linear_beta_estimate_pct": 4.711321426255336
+  },
+  {
+   "T_K": 2.8,
+   "control_band_K": 0.3,
+   "ullage": 0.08,
+   "rho_table": 64.68,
+   "rho_scaling": 67.02806499530446,
+   "rho_spread_pct": 3.630279831948746,
+   "expansion_table_pct": 7.479447262550298,
+   "expansion_scaling_pct": 8.214646558617321,
+   "needed_ullage": 0.09214646558617322,
+   "passes": false,
+   "P_kPa": 65.76364278208598,
+   "P_top_kPa": 92.57672223553857,
+   "linear_beta_estimate_pct": 7.066982139383003
+  },
+  {
+   "T_K": 2.5,
+   "control_band_K": 0.3,
+   "ullage": 0.08,
+   "rho_table": 69.3,
+   "rho_scaling": 69.3,
+   "rho_spread_pct": 0.0,
+   "expansion_table_pct": 7.1428571428571175,
+   "expansion_scaling_pct": 3.389527960943961,
+   "needed_ullage": 0.08142857142857117,
+   "passes": false,
+   "P_kPa": 43.0354251704008,
+   "P_top_kPa": 65.76364278208598,
+   "linear_beta_estimate_pct": 4.341253151379382
+  }
+ ],
+ "adopted": {
+  "T_K": 3.0,
+  "control_band_K": 0.15,
+  "ullage": 0.08,
+  "rho_table": 61.6,
+  "rho_scaling": 64.18798951804379,
+  "rho_spread_pct": 4.201281685136027,
+  "expansion_table_pct": 3.5843879989379657,
+  "expansion_scaling_pct": 6.228093732950168,
+  "needed_ullage": 0.07228093732950168,
+  "passes": true,
+  "P_kPa": 83.23324782892828,
+  "P_top_kPa": 97.38771168980708,
+  "linear_beta_estimate_pct": 3.5334910696915016
+ },
+ "findings": [
+  "The +0.3 K allowance of the earlier H1 (8 % ullage, linear beta 0.24 /K) is NOT valid: 3.3 K is 15 mK from the critical point; the non-linear expansion from 3.0 to 3.3 K is 39 % (table) / 28 % (scaling).",
+  "With the control band cut to +0.15 K the worst-case expansion is 6.2 %, so 8 % ullage holds (1 % kept for dynamics and the dip tube).",
+  "The 3.0 K density itself is uncertain by 4.2 % between the two representations; 61.6 kg/m3 (the lower) is kept for the vessel volume, which is conservative.",
+  "Vapour pressure 83-97 kPa in the band: below one atmosphere, so feed needs a cold pump or a He-3 gas pressurant (no He-4), as before; vessel design pressure is set by the warm-up case, not the band."
+ ],
+ "hold": "Halving the band halves the one-head-lost hold time of the earlier H1 (about 1 year -> about 6 months, bulk); stratification shortens it further unless the destratification pumps run (pump heat is inside the 3 K stage budget, PROTOTYPE).",
+ "status": "BOUNDED (two independent representations); verification against a reference He-3 EOS remains OPEN (WSI-P09).",
+ "he3_loaded_t": 3501.49259228177
+}

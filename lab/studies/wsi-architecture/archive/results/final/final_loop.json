@@ -1,0 +1,86 @@
+{
+ "start": "../../primary-structural-architecture/results/p3_closure/WSI10J_it1.json",
+ "history": [
+  {
+   "it": 0,
+   "sized_for_structure_t": 1383.7529586377493,
+   "point": {
+    "structure_total_t": 1383.7529586377493,
+    "departure_t": 13882.286597832323,
+    "propellant_t": 8771.43272564035,
+    "loaded_t": 8946.840165251471,
+    "carried_t": 175.4282385343431,
+    "tankage_t": 1225.7149088460526,
+    "end_t": 5110.853872191972,
+    "ship_length_m": 341.9115846138314,
+    "farm_added_m": 52.41158461383139,
+    "farm_x": [
+     109.25,
+     190.2615846138314
+    ],
+    "loaded_by_species_t": {
+     "helium-3": 3500.46827631093,
+     "deuterium": 2337.5142931285523,
+     "hydrogen": 3108.8575958119895
+    },
+    "a_start_g": 0.15991601847628437,
+    "a_end_g": 0.4343696876467145,
+    "wsi_rows_t": 13.193,
+    "cryo_input_W": 1275290.7209269365
+   },
+   "closure": {
+    "tag": "WSI10K_it0",
+    "structure_fe_t": 1337.5790651093907,
+    "members_t": 1242.4225238345275,
+    "joints_t": 95.15654127486314,
+    "stiffening_t": 1.5778050682201865,
+    "closed": true,
+    "lam_min": 2.066433281963691,
+    "f1_Hz": {
+     "1.0": 0.0950000000118024,
+     "0.5": 0.1214515204156568,
+     "0.0": 0.1405211543804524
+    },
+    "strength_refix": {
+     "thickness": [],
+     "radius": [],
+     "max_util_after": 0.9355432169594199,
+     "failing_after": []
+    },
+    "start_max_util": 0.9355432169146105,
+    "passes": 8
+   },
+   "structure_new_t": 1384.807386557311,
+   "delta_t": 1.0544279195617037
+  }
+ ],
+ "final": {
+  "closure_tag": "WSI10K_it0",
+  "point": {
+   "structure_total_t": 1384.807386557311,
+   "departure_t": 13886.348883525703,
+   "propellant_t": 8773.999454501674,
+   "loaded_t": 8949.458212480138,
+   "carried_t": 175.47957279373077,
+   "tankage_t": 1226.0999181752509,
+   "end_t": 5112.349429024029,
+   "ship_length_m": 341.93448571868237,
+   "farm_added_m": 52.43448571868235,
+   "farm_x": [
+    109.25,
+    190.28448571868233
+   ],
+   "loaded_by_species_t": {
+    "helium-3": 3501.49259228177,
+    "deuterium": 2338.198302533444,
+    "hydrogen": 3109.767317664923
+   },
+   "a_start_g": 0.15986923695297342,
+   "a_end_g": 0.43424261797688524,
+   "wsi_rows_t": 13.193,
+   "cryo_input_W": 1275609.7425208914
+  },
+  "converged": true
+ },
+ "seconds": 1227.9262490272522
+}

@@ -2,11 +2,11 @@
 | Lab entry | |
 | --- | --- |
 | Kind | Study |
-| Status | ACTIVE (production change in the issue #22 pull request; evidence references/evidence/hardening_reconcile_22.json) |
+| Status | PROMOTED into main 72f6af6 (issue #22; evidence references/evidence/hardening_reconcile_22.json) |
 | Question | Structural follow-through 2 (issue #22): does the drawn production structure after the FDA release (#21) match the PSA hardened verification record of WSI-1.1, and does it pass that verification as drawn? |
 | Model base | main d5869fd (FDA release); PSA archive d6c7861 (record 23b015f, hardening 53c7a74); WSI-1.1 it2 snapshot 56bcb3c |
-| Salvaged from | none; tools import the PSA archive on `claude/cloud/primary-structural-architecture` @ d6c7861 |
-| Open owner questions | authorize the protected PR; the FDA 46 MN rating needs Fortress-F before production may fly above the verified thrust |
+| Salvaged from | none; tools import the PSA archive d6c7861 from lab/studies/primary-structural-architecture (issue #34) |
+| Open owner questions | the FDA 46 MN rating needs Fortress-F before production may fly above the verified thrust (SR-22-1); SR-22-2 f1 with the Fiji district; SR-22-3 pickups |
 | Review | REPORT.md |
 
 # Hardening reconcile
@@ -25,10 +25,9 @@ Result: [REPORT.md](REPORT.md). Data: `results/diff_main.json` / `diff_branch.js
 ## Reproduce
 
 ```
-git worktree add ../psa d6c7861 && git fetch origin claude/cloud/wayfarer-systems-integration   # PSA archive + hardening 53c7a74
 pip install scipy
-python3 lab/studies/hardening-reconcile/scripts/diff_hardening.py                    # PSA_ROOT defaults to ../psa/work/primary-structural-architecture
-PSA_ROOT=<psa>/work/primary-structural-architecture python3 lab/studies/hardening-reconcile/scripts/verify_fe.py <branch commit> [main prod fda_s1 fda_s2]
+python3 lab/studies/hardening-reconcile/scripts/diff_hardening.py                    # reads the PSA archive (PSA_ROOT overrides)
+python3 lab/studies/hardening-reconcile/scripts/verify_fe.py 72f6af6 [main prod fda_s1 fda_s2]   # 72f6af6: the #22 squash on main
 ```
 
 `verify_fe.py` reads the hardening from a commit of this repository (git worktree) and maps it with the production frame shift

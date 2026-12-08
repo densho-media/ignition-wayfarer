@@ -196,11 +196,11 @@ current ship. Work below starts only as an authorized goal (Goal Driver issue) o
       #15 packet and #17 Drive write-back and register rows, c25ba40.)
 
 **D — external dependencies**
-- [ ] **XD-1 Fiji Drive journey step** (issue #24). The FDA release (#21, d5869fd) delivered the Distributed Fiji Crown as production and
-      its research record (`engineering/vertex/#fiji-crown`, lab entry fiji-drive-architecture), but no educational journey page; the canon
-      amendment (UJ-009) expects the crown and hub explainer in this journey work. Needs an authorized goal for a short Fiji Drive explainer
-      page (four engines, hub, lattice, partner trip, from `data/architecture/fiji_crown.json`); then one `JOURNEY` line between Fusion
-      and Spacecraft in `tools/wos.py`.
+- [ ] **XD-1 Fiji Drive journey step** (issue #42; authorized, queued behind #34; not started). The FDA release (#21, d5869fd)
+      delivered the Distributed Fiji Crown as production and its research record (`engineering/vertex/#fiji-crown`, lab entry
+      fiji-drive-architecture), but no educational journey page; #24 was narrowed to the couch work (author 2026-12-08). #42 owns a short
+      Fiji Drive explainer page (four engines, hub, lattice, partner trip, from `data/architecture/fiji_crown.json`) and one `JOURNEY`
+      line between Fusion and Spacecraft in `tools/wos.py`; the canon amendment (UJ-009) expects the crown and hub explainer there.
 
 **R — research carried forward (Track R unless named)**
 - [ ] **XR-1 Fortress-F structure.** Shell and joint FE with damage and post-buckling; fatigue of core, joints and deck cone above the
@@ -228,25 +228,22 @@ current ship. Work below starts only as an authorized goal (Goal Driver issue) o
 ## A — WSI-1.1 production configuration: remaining problems
 
 WSI-1.1 is the common production development baseline, released on main as d4fbf6e and deployed on 2026-12-04 (owner release gate; record
-`lab/studies/wsi-architecture/REPORT.md`). ISSA, PSA and WSI are closed as architectural initiatives (owner 2026-12-04 13:36Z), and their
-branches are kept. Wayfarer now develops through its individual engineering systems, and Track R research stays separate from the Track F
-ship. There is no further WSI convergence phase. Each item below is a real gap, declared in `data/architecture/deviations.toml` where a
+`lab/studies/wsi-architecture/REPORT.md`). ISSA, PSA and WSI are closed as architectural initiatives (owner 2026-12-04 13:36Z). Wayfarer now develops through its individual engineering systems, and Track R research stays separate from the Track F
+ship. There is no further WSI convergence phase. The ISSA, PSA and WSI workspaces are archived in `lab/` (issue #34; lab entries
+ship-systems-architecture, primary-structural-architecture and wsi-architecture/archive), so no branch is needed for them. Each item below is a real gap, declared in `data/architecture/deviations.toml` where a
 production check reports it. None is silently accepted, and none changes canon or Drive data without the owner.
 
-- [ ] **Fiji Drive initiative: Distributed Fiji Crown release (FDA Phase VI, Goal Driver issue #21; branch claude/cloud/21-fda-release,
-      one release PR).** Concept D, treatment D2, root R3 are integrated on the branch with main merged (couch #6, burn care #18, Burn Stack
-      #17): four self-contained Fiji engines (`WF_FIJI_ENGINE`, `fiji_crown.py`) linked into `WF_PROPULSION_CLUSTER` with the hub banks,
-      cradles, pickups and the MRU rail extension, the R3 25 m chamfer in the radiator generator, and one mass owner
-      `data/architecture/fiji_crown.json` (lab phase6/fda6.py) with three configurations: ENGINEERING_REFERENCE (Track R, 3,725 t district),
-      FICTIONAL_PRODUCTION (1,100 t, 0.25 g sizing, FT-P3-02, selected) and LIGHTWEIGHT_DEVELOPMENT (800 t + MAT2, never the baseline).
-      WSI-1.1's ledger, operating point and thermal ledger stay released. The register carries FT-P3-02/03, FT-15 and FT-P6-D as PROPOSED
-      (version 1.7). Open for the owner: the protected release PR (authorization and merge); adopting the register revisions; the canon
-      amendment (`phase6/CANON_AMENDMENT_P6.md`, its own authorized goal and Drive write); accepting 0.0157 c four-burn full return as the
-      release compromise (0.016 c needs FORTRESS at most ~734 t on WSI-1.1 or ve 24.07 Mm/s above the 23.77 ceiling); the FT-15 ceiling (2,614 K
-      before margin for the 800 t point, so 2,600 K is not enough). Kept open, not closed: the 1,843x radiation gap with curtain confinement
-      and energy transport (FT-12, FT-13, FT-P3-03), field dump (FT-P6-D), HOT and mission findings. Follow-ups stay where they are: MAT2
-      (#19 to #23), GFX-9 (TODO W), the First Ignition interactive experience (#25, uses `fiji_crown.json` operations) and XD-1 (TODO X).
-      History: Phases I-V and Concepts A, B, C in `lab/studies/fiji-drive-architecture/` (REPORT_P6.md is the concise review).
+- [ ] **Distributed Fiji Crown: open items after the release** (FDA Phase VI, released as production by #21, d5869fd). Concept D,
+      treatment D2, root R3: four `WF_FIJI_ENGINE` in `WF_PROPULSION_CLUSTER`, one mass owner `data/architecture/fiji_crown.json` with
+      ENGINEERING_REFERENCE (Track R, 3,725 t district), FICTIONAL_PRODUCTION (1,100 t, 0.25 g sizing, selected) and
+      LIGHTWEIGHT_DEVELOPMENT (800 t + MAT2, never the baseline). Open for the owner: adopting the register revisions (FT-P3-02/03, FT-15,
+      FT-P6-D stay PROPOSED, register 1.7); the canon amendment (`phase6/CANON_AMENDMENT_P6.md`, its own authorized goal and Drive write);
+      accepting 0.0157 c four-burn full return as the mission compromise (0.016 c needs FORTRESS at most ~734 t on WSI-1.1 or ve 24.07
+      Mm/s above the 23.77 ceiling); the FT-15 ceiling (2,614 K before margin for the 800 t point). Kept open, not closed: the 1,843x
+      radiation gap with curtain confinement and energy transport (FT-12, FT-13, FT-P3-03), field dump (FT-P6-D), HOT and mission
+      findings. Wording still says "candidate" in the `fiji_crown.json` status (written by `fda6.py`; changes with the next FDA data
+      revision, not by hand) and on the public Fiji Crown section heading (`tools/story.py`); found by #34. Follow-ups: MAT2 (#23 decision), GFX-9 (TODO W), First Ignition (#25),
+      XD-1 (#42). History: `lab/studies/fiji-drive-architecture/` (REPORT_P6.md is the concise review).
 
 - [ ] **D2 vessel seat margins (from the WSI-1.1 closeout).** Skirt struts r 0.14 m (D2 vessels at 1.5 g, margin +0.04; ledger row first
       order); slide 0.60 m against contraction 0.374 m plus 0.20 m dishing (margin 0.026 m).
@@ -269,7 +266,8 @@ production check reports it. None is silently accepted, and none changes canon o
 - [ ] **WSI-P20 Overall length envelope (DEV-10).** Owner 2026-12-03: the 341.93 m body and ~373.7 m overall hardware (12 m Lance,
       19.73 m Vertex overhang) are accepted working prototype dimensions; do not shorten the ship. The deviation from the Drive WORKING
       220-360 m envelope stays until an explicit canon reconciliation.
-- [ ] **PROP-WSI Propulsion capability initiative (owner 2026-12-03, proposal only).** 21.8 MN / ~0.16 g at 13,886 t is the current WSI
+- [ ] **PROP-WSI Propulsion capability initiative (owner 2026-12-03, proposal only; 2026-12-08: the FDA release #21 recorded the drive's
+      capability in `fiji_crown.json`, and the structure's limit is SR-22-1; no separate task has started).** 21.8 MN / ~0.16 g at 13,886 t is the current WSI
       operating point, not the final Track F capability; 0.016 c stays the maximum reference velocity. A separate task (not started) covers
       thrust and acceleration profiles, Fiji capability, engine mass, power, exhaust velocity, propellant, heat, radiation, structural load
       envelopes, crew tolerance and whole-ship coupling; no proportional enlargement assumed.
@@ -355,7 +353,8 @@ owner-approved (2026-11-21); extend them, do not reopen the Overview redesign. P
 - [ ] **Mission clock.** A canonical mission epoch before any clock is shown (none until then).
 - [ ] **WOS-UX follow-ups.** Simulation pages: a short "what this shows" intro and labelled presets on Ignition and Dust beyond the
   current guide strip; result-to-record links where a result names an open problem; Explore Ship part panel linking the part's
-  Engineering record. Thumbnails: rerun `tools/thumbs.py` when the ship or a simulation changes visibly.
+  Engineering record. Thumbnails: rerun `tools/thumbs.py` when the ship or a simulation changes visibly; the ship pictures
+  (`web/thumbs/ship-side*`, `ship-3d*`, `engineering*`) date from 01a58ff, before WSI-1.1 and the Fiji Crown (found by #34).
 - [ ] **WOS-2 — Checks.** Make the viewport matrix (7 viewports, overflow, ship line, modules reachable, control parity, 44 px shell
   targets) and the axe-core WCAG 2.1 A/AA pass a `web_check.py` part (axe injected, never shipped).
 - [ ] **WOS-3 — Workspaces.** Ship (docked panels, Engine drawer as a side panel on a workstation), Build, Compare and Breakthrough
@@ -391,7 +390,7 @@ go. Evidence classes: HW (real device), EMU (emulation), SW (software WebGL/llvm
     resize correct.
   - 2B Render on demand: done in the viewer (#37, docs/WEB_GRAPHICS.md §7). Left: the Engineering pages that still draw every frame
     when idle (`fortress.js`; `first-ignition.js`, `flight.js` and `burn.js` before a run starts and after it ends), each with its own
-    before/after count, after #24 settles the journey pages.
+    before/after count (the journey pages settled with #24, 1b79fbf).
   - 2C Depth: bounded near/far per framing, then `reverseDepthBuffer` where `EXT_clip_control` exists, against logarithmic depth;
     verify overlapping shells, distant parts, picking and the ghost, hologram, outline and shield shaders. Keep log depth as the fallback.
 - [ ] **GFX-3 — High-fidelity reference prototype. AFTER GFX-1; OWNER review before it spreads.** One interior corridor (spine or a ring A

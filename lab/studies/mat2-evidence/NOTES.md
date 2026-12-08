@@ -5,7 +5,7 @@
 | Status | ACTIVE |
 | Question | Structural follow-through 1 (issue #20): is the hardened MAT2 candidate a reliable engineering input? Like-for-like with the current materials on WSI-1.1, full damage sweep, R9 slide and stops, damaged shutdown (R8), R3 fittings, R4 junction, post-buckling, control, and a Luna Yard HM-CFRP qualification plan |
 | Model base | main baa38f2; WSI-1.1 it3 snapshot (WSI 56bcb3c); PSA archive d6c7861 (hardening 53c7a74) |
-| Salvaged from | none; tools import the PSA archive on `claude/cloud/primary-structural-architecture` @ d6c7861 |
+| Salvaged from | none; tools import the PSA archive d6c7861 from lab/studies/primary-structural-architecture (issue #34) |
 | Open owner questions | R9-2 datum cone (X 88.8-93.6): extend the R9-D sleeve or record it as residual risk; whether to adopt MAT2-F as the next structure candidate |
 | Review | REPORT.md |
 
@@ -32,10 +32,9 @@ files beside it (`r3_fittings_*`, `r3_mass_*`, `r4_*`, `pb_*`).
 ## Reproduce
 
 ```
-git worktree add ../psa d6c7861            # PSA archive; also fetch 53c7a74 (wayfarer-systems-integration)
-cd ../psa/work/primary-structural-architecture
-PSA_ROOT=$PWD python3 <repo>/lab/studies/mat2-evidence/scripts/<script>.py <closure json>
-PSA_ROOT=$PWD python3 <repo>/lab/studies/mat2-evidence/scripts/summarize.py
+python3 lab/studies/mat2-evidence/scripts/<script>.py results/p3_closure/<closure json>   # PSA archive: lab/studies/primary-structural-architecture
+python3 lab/studies/primary-structural-architecture/run.py phase4/<tool>.py <closure json> [args]   # the archived analyses
+python3 lab/studies/mat2-evidence/scripts/summarize.py
 ```
 
 The archived analyses (damage_geo3, transient4, joints4, robust4, dyn4, r9_4) run from the archive with the closure name; their

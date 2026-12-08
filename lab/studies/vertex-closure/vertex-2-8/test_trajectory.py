@@ -23,7 +23,7 @@ import protect as P  # noqa: E402
 
 TB = 466.85*P.DAY
 VE = 0.072*P.C
-DUST_BRANCH = 'origin/claude/project-thread-6ryvmv'
+DUST_BRANCH = 'HEAD'   # dust-impacts is on main since 3532857 (its branch claude/project-thread-6ryvmv is gone; issue #34)
 
 
 def phase(segs, name):
