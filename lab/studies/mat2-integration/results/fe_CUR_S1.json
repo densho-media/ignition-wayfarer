@@ -1,0 +1,214 @@
+{
+ "design": "CUR",
+ "case": "S1",
+ "closure": "P4_WSI11i2h_byp.json",
+ "closure_copy": "P23_CUR_S1.json",
+ "snapshot": "/home/user/psa/work/primary-structural-architecture/inputs/psa_input_CUR_FDA-S1.json",
+ "thrust_MN": 21.770763000706356,
+ "members_t": 1651.0728256610596,
+ "departure_fe_t": 17076.62678386617,
+ "stability": [
+  {
+   "left": 1.0,
+   "mass_t": 15425.553958205111,
+   "lam_static": 3.498944927332923,
+   "lam_follower": 3.4993267890997233,
+   "f1_Hz": 0.09508749462839447
+  },
+  {
+   "left": 0.75,
+   "mass_t": 12847.004103021338,
+   "lam_static": 3.630992348631844,
+   "lam_follower": 3.6311050680465993,
+   "f1_Hz": 0.09656393485454697
+  },
+  {
+   "left": 0.5,
+   "mass_t": 10268.454247837566,
+   "lam_static": 3.8084323718212545,
+   "lam_follower": 3.808514200011268,
+   "f1_Hz": 0.09758085992934855
+  },
+  {
+   "left": 0.25,
+   "mass_t": 7689.9043926537925,
+   "lam_static": 3.922327822353691,
+   "lam_follower": 3.9224150595255196,
+   "f1_Hz": 0.09950637421494184
+  },
+  {
+   "left": 0.0,
+   "mass_t": 5111.354537470019,
+   "lam_static": 3.8968577227089556,
+   "lam_follower": 3.89697639523074,
+   "f1_Hz": 0.104688852744782
+  }
+ ],
+ "lam_min": 3.498944927332923,
+ "f1_full_Hz": 0.09508749462839447,
+ "f1_min_Hz": 0.09508749462839447,
+ "verification": {
+  "mass_placement": {
+   "ok": true,
+   "rule": "mass to 0.05 t, CG to 0.10 m, inertia to 1 % (FE point masses + rotary inertia vs WSI bodies)"
+  },
+  "thrust": {
+   "T_N": 21770763.000706356,
+   "applied_N": 21770763.000706356,
+   "nodes": [
+    900,
+    901,
+    902,
+    903
+   ],
+   "at": "four nozzle pickups (actual thrust points)",
+   "inertia_relief_residual": 1.1981850774564312e-10,
+   "accel_ms2": 1.2748866199544255,
+   "ok": true
+  },
+  "attachment_reactions": {
+   "by_mount_type": {
+    "bearing": {
+     "n": 2,
+     "Fx_MN": 0.4717287101534823,
+     "Fmax_MN": 0.2358643551898206
+    },
+    "anchor": {
+     "n": 3,
+     "Fx_MN": 0.36224936858189616,
+     "Fmax_MN": 0.12380440979260551
+    },
+    "slide": {
+     "n": 3,
+     "Fx_MN": -7.674577858471297e-06,
+     "Fmax_MN": 0.027293310522305495
+    },
+    "skirt": {
+     "n": 78,
+     "Fx_MN": 13.825409035115202,
+     "Fmax_MN": 2.1137668192878554
+    },
+    "guide": {
+     "n": 52,
+     "Fx_MN": -0.0012632139310711013,
+     "Fmax_MN": 0.08680071873402498
+    },
+    "saddle": {
+     "n": 78,
+     "Fx_MN": 1.4482618644471172,
+     "Fmax_MN": 1.019190174894857
+    }
+   },
+   "ok": true,
+   "rule": "each vessel: sum of its skirt + guide + saddle axial reactions = its mass x a within 2 %"
+  },
+  "member_utilisation": {
+   "max": 0.9038486781093258,
+   "by_family": {
+    "ring": 0.7566168623168197,
+    "frame": 0.8059242020349796,
+    "trans": 0.785275797684035,
+    "modframe": 0.45750127691450543,
+    "diag": 0.8977744588242806,
+    "rail": 0.81283983268838,
+    "pickup": 0.9038486781093258,
+    "spine": 0.583937394840669,
+    "tie": 0.22967229758928404,
+    "keel": 0.8048416898286854,
+    "collar": 0.7451944943952963,
+    "deck": 0.8022117763424624,
+    "guide": 0.6303806940312268,
+    "cone": 0.47685508957593065,
+    "hard": 0.5799391763592988
+   },
+   "governing": "pickup",
+   "mode": "strength",
+   "ok": true
+  },
+  "stability_normalisation": {
+   "lam_at_T": 3.498944927332923,
+   "lam_at_2T": 1.7494724637363106,
+   "ratio": 1.9999999999201485,
+   "T_ref_N": 21770763.000706356,
+   "ok": true,
+   "rule": "lambda is a multiple of operating thrust 21.77 MN"
+  }
+ },
+ "verification_ok": true,
+ "thrust_limit_MN": {
+  "strength": 24.086734348327557,
+  "governing": "pickup",
+  "robust_lambda_2_2": 34.62486398431309
+ },
+ "fda_rating": {
+  "thrust_MN": 46.117779903310854,
+  "utilisation": 1.9146547322017111,
+  "lam_min": 1.6517425800893792,
+  "resize": {
+   "factor": 2.1183354897490068,
+   "added_t": 146.7698459964219,
+   "groups": 45,
+   "top": [
+    [
+     "spine",
+     29.67378476323899
+    ],
+    [
+     "deck:15-d",
+     18.376863339636756
+    ],
+    [
+     "keel:15",
+     15.674835758556224
+    ],
+    [
+     "trans:00",
+     14.658899284808074
+    ],
+    [
+     "pickup",
+     12.853543402694317
+    ],
+    [
+     "deck:15-t4",
+     10.80141958905048
+    ],
+    [
+     "deck:15-b4",
+     4.851051495309332
+    ],
+    [
+     "collar:15",
+     4.085898487282849
+    ]
+   ]
+  }
+ },
+ "groups_over_0_8": [
+  [
+   "pickup",
+   0.904
+  ],
+  [
+   "diag:16-hp",
+   0.898
+  ],
+  [
+   "rail:02",
+   0.813
+  ],
+  [
+   "frame:15",
+   0.806
+  ],
+  [
+   "keel:19",
+   0.805
+  ],
+  [
+   "deck:15-t4",
+   0.802
+  ]
+ ],
+ "seconds": 846.4457061290741
+}

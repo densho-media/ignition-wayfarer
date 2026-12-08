@@ -1,0 +1,141 @@
+{
+ "schema": "mat2-integration/r8/1",
+ "cases": {
+  "CUR_tr_fda": {
+   "design": "CUR",
+   "td": 0.3,
+   "ts": 1.4,
+   "full_thrust_s": 1.0,
+   "events": [
+    {
+     "event": "sphere R 2.5 X -55.2 (frame node) on one rail",
+     "u_static_damaged": 0.9112490786306295,
+     "u_dyn": 0.5982932971898367,
+     "newly_over": []
+    },
+    {
+     "event": "sphere R 2.5 X -53.2 (mid-bay) on one rail",
+     "u_static_damaged": 0.7161082935228918,
+     "u_dyn": 0.42460130721431644,
+     "newly_over": []
+    },
+    {
+     "event": "sphere R 3.5 X -55.2 (frame node) between pair",
+     "u_static_damaged": 0.8777920653014117,
+     "u_dyn": 0.5220594661371286,
+     "newly_over": []
+    },
+    {
+     "event": "sphere R 2.5 X +0.8 (frame node) between pair",
+     "u_static_damaged": 0.8274420469673702,
+     "u_dyn": 0.4527229788572293,
+     "newly_over": []
+    }
+   ],
+   "u_dyn_max": 0.5982932971898367,
+   "newly_over": []
+  },
+  "CUR_tr_r8": {
+   "design": "CUR",
+   "td": 0.5,
+   "ts": 2.0,
+   "full_thrust_s": 1.5,
+   "events": [
+    {
+     "event": "sphere R 2.5 X -55.2 (frame node) on one rail",
+     "u_static_damaged": 0.9112490786306295,
+     "u_dyn": 0.6728958304607386,
+     "newly_over": []
+    },
+    {
+     "event": "sphere R 2.5 X -53.2 (mid-bay) on one rail",
+     "u_static_damaged": 0.7161082935228918,
+     "u_dyn": 0.501774347264761,
+     "newly_over": []
+    },
+    {
+     "event": "sphere R 3.5 X -55.2 (frame node) between pair",
+     "u_static_damaged": 0.8777920653014117,
+     "u_dyn": 0.6116797794042365,
+     "newly_over": []
+    },
+    {
+     "event": "sphere R 2.5 X +0.8 (frame node) between pair",
+     "u_static_damaged": 0.8274420469673702,
+     "u_dyn": 0.5304519339179158,
+     "newly_over": []
+    }
+   ],
+   "u_dyn_max": 0.6728958304607386,
+   "newly_over": []
+  },
+  "MAT2_tr_fda": {
+   "design": "MAT2",
+   "td": 0.3,
+   "ts": 1.4,
+   "full_thrust_s": 1.0,
+   "events": [
+    {
+     "event": "sphere R 2.5 X -55.2 (frame node) on one rail",
+     "u_static_damaged": 0.9123006510952414,
+     "u_dyn": 0.6079186367924562,
+     "newly_over": []
+    },
+    {
+     "event": "sphere R 2.5 X -53.2 (mid-bay) on one rail",
+     "u_static_damaged": 0.7234771766945625,
+     "u_dyn": 0.4285437405384222,
+     "newly_over": []
+    },
+    {
+     "event": "sphere R 3.5 X -55.2 (frame node) between pair",
+     "u_static_damaged": 0.8898814221713219,
+     "u_dyn": 0.5580747958813124,
+     "newly_over": []
+    },
+    {
+     "event": "sphere R 2.5 X +0.8 (frame node) between pair",
+     "u_static_damaged": 0.787904964598036,
+     "u_dyn": 0.4350645916374479,
+     "newly_over": []
+    }
+   ],
+   "u_dyn_max": 0.6079186367924562,
+   "newly_over": []
+  },
+  "MAT2_tr_r8": {
+   "design": "MAT2",
+   "td": 0.5,
+   "ts": 2.0,
+   "full_thrust_s": 1.5,
+   "events": [
+    {
+     "event": "sphere R 2.5 X -55.2 (frame node) on one rail",
+     "u_static_damaged": 0.9123006510952414,
+     "u_dyn": 0.6700220450795805,
+     "newly_over": []
+    },
+    {
+     "event": "sphere R 2.5 X -53.2 (mid-bay) on one rail",
+     "u_static_damaged": 0.7234771766945625,
+     "u_dyn": 0.49309774552896596,
+     "newly_over": []
+    },
+    {
+     "event": "sphere R 3.5 X -55.2 (frame node) between pair",
+     "u_static_damaged": 0.8898814221713219,
+     "u_dyn": 0.6076832945414853,
+     "newly_over": []
+    },
+    {
+     "event": "sphere R 2.5 X +0.8 (frame node) between pair",
+     "u_static_damaged": 0.787904964598036,
+     "u_dyn": 0.48846081472411834,
+     "newly_over": []
+    }
+   ],
+   "u_dyn_max": 0.6700220450795805,
+   "newly_over": []
+  }
+ }
+}

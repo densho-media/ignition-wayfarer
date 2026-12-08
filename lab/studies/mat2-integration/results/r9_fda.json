@@ -1,0 +1,160 @@
+{
+ "schema": "mat2-integration/r9/1",
+ "stop_case_kN": 502.0,
+ "k_stop": 50000000.0,
+ "designs": {
+  "MAT2": {
+   "worst_cut_x": 90.75,
+   "freed_mass_t": 109.34630719071151,
+   "stations": 45,
+   "gap_m": 1.6543612251060553e-24,
+   "recovered_gap_note": "zero: #20 reported the rate-lock force",
+   "max_accel_g_rate_lock": 0.23407170853155407,
+   "rows": [
+    {
+     "case": "released WSI-1.1 (21.77 MN, #20)",
+     "accel_m_s2": 1.3644113086278995,
+     "accel_g": 0.1391312332578301,
+     "rate_lock_kN": 298.3866761754139,
+     "ok_rate_lock": true,
+     "rigid_gap_0_05_kN": 5944.946932044564,
+     "rigid_gap_0_30_kN": 14341.912072373052
+    },
+    {
+     "case": "FDA ship at 21.77 MN (structural rating)",
+     "accel_m_s2": 1.157353267121509,
+     "accel_g": 0.11801718906267777,
+     "rate_lock_kN": 253.10461174968424,
+     "ok_rate_lock": true,
+     "rigid_gap_0_05_kN": 5464.181396394501,
+     "rigid_gap_0_30_kN": 13197.957296049351
+    },
+    {
+     "case": "FDA economy 0.25 g (46.1 MN)",
+     "accel_m_s2": 2.4516625,
+     "accel_g": 0.25,
+     "rate_lock_kN": 536.1604817058956,
+     "ok_rate_lock": false,
+     "rigid_gap_0_05_kN": 8039.175479456641,
+     "rigid_gap_0_30_kN": 19293.85728587834
+    },
+    {
+     "case": "FDA ordinary 0.5 g (FD-S1)",
+     "accel_m_s2": 4.903325,
+     "accel_g": 0.5,
+     "rate_lock_kN": 1072.3209634117911,
+     "ok_rate_lock": false,
+     "rigid_gap_0_05_kN": 11532.686135109772,
+     "rigid_gap_0_30_kN": 27445.343270581187
+    },
+    {
+     "case": "FDA performance 1.5 g",
+     "accel_m_s2": 14.709975,
+     "accel_g": 1.5,
+     "rate_lock_kN": 3216.962890235373,
+     "ok_rate_lock": false,
+     "rigid_gap_0_05_kN": 20700.24767327917,
+     "rigid_gap_0_30_kN": 48235.05287673986
+    },
+    {
+     "case": "FDA surge 3 g",
+     "accel_m_s2": 29.41995,
+     "accel_g": 3.0,
+     "rate_lock_kN": 6433.925780470746,
+     "ok_rate_lock": false,
+     "rigid_gap_0_05_kN": 30312.451454572245,
+     "rigid_gap_0_30_kN": 69196.11681065863
+    },
+    {
+     "case": "FDA emergency 10 g",
+     "accel_m_s2": 98.06649999999999,
+     "accel_g": 10.0,
+     "rate_lock_kN": 21446.41926823582,
+     "ok_rate_lock": false,
+     "rigid_gap_0_05_kN": 60999.53997488332,
+     "rigid_gap_0_30_kN": 131517.7468902224
+    }
+   ]
+  },
+  "current materials (control)": {
+   "worst_cut_x": 90.75,
+   "freed_mass_t": 109.34630719071151,
+   "stations": 45,
+   "gap_m": 1.6543612251060553e-24,
+   "recovered_gap_note": "zero: #20 reported the rate-lock force",
+   "max_accel_g_rate_lock": 0.23407170853155407,
+   "rows": [
+    {
+     "case": "released WSI-1.1 (21.77 MN, #20)",
+     "accel_m_s2": 1.338270025244147,
+     "accel_g": 0.13646556420838382,
+     "rate_lock_kN": 292.6697705689355,
+     "ok_rate_lock": true,
+     "rigid_gap_0_05_kN": 5886.261983049426,
+     "rigid_gap_0_30_kN": 14202.419298544184
+    },
+    {
+     "case": "FDA ship at 21.77 MN (structural rating)",
+     "accel_m_s2": 1.157353267121509,
+     "accel_g": 0.11801718906267777,
+     "rate_lock_kN": 253.10461174968424,
+     "ok_rate_lock": true,
+     "rigid_gap_0_05_kN": 5464.181396394501,
+     "rigid_gap_0_30_kN": 13197.957296049351
+    },
+    {
+     "case": "FDA economy 0.25 g (46.1 MN)",
+     "accel_m_s2": 2.4516625,
+     "accel_g": 0.25,
+     "rate_lock_kN": 536.1604817058956,
+     "ok_rate_lock": false,
+     "rigid_gap_0_05_kN": 8039.175479456641,
+     "rigid_gap_0_30_kN": 19293.85728587834
+    },
+    {
+     "case": "FDA ordinary 0.5 g (FD-S1)",
+     "accel_m_s2": 4.903325,
+     "accel_g": 0.5,
+     "rate_lock_kN": 1072.3209634117911,
+     "ok_rate_lock": false,
+     "rigid_gap_0_05_kN": 11532.686135109772,
+     "rigid_gap_0_30_kN": 27445.343270581187
+    },
+    {
+     "case": "FDA performance 1.5 g",
+     "accel_m_s2": 14.709975,
+     "accel_g": 1.5,
+     "rate_lock_kN": 3216.962890235373,
+     "ok_rate_lock": false,
+     "rigid_gap_0_05_kN": 20700.24767327917,
+     "rigid_gap_0_30_kN": 48235.05287673986
+    },
+    {
+     "case": "FDA surge 3 g",
+     "accel_m_s2": 29.41995,
+     "accel_g": 3.0,
+     "rate_lock_kN": 6433.925780470746,
+     "ok_rate_lock": false,
+     "rigid_gap_0_05_kN": 30312.451454572245,
+     "rigid_gap_0_30_kN": 69196.11681065863
+    },
+    {
+     "case": "FDA emergency 10 g",
+     "accel_m_s2": 98.06649999999999,
+     "accel_g": 10.0,
+     "rate_lock_kN": 21446.41926823582,
+     "ok_rate_lock": false,
+     "rigid_gap_0_05_kN": 60999.53997488332,
+     "rigid_gap_0_30_kN": 131517.7468902224
+    }
+   ]
+  }
+ },
+ "slide_travel": {
+  "at_21_77MN_m": 0.052357327910579406,
+  "at_FDA_46_1MN_m": 0.11091038586500505,
+  "tie_budget_m": 0.238,
+  "gap_m": 0.3,
+  "note": "linear in thrust at a fixed structure; MAT2 (control not reported in #20)"
+ }
+}
