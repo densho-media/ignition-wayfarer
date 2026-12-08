@@ -42,9 +42,9 @@ Drive workbooks → data/wayfarer_3d.toml → shared formulas (src/wayfarer/*.py
 | --- | --- | --- | --- |
 | Code | `web/viewer/viewer.js`, `appearance.js`, `inspect.js`, `shield.js` | `godot/scenes/excursion.tscn`, `scripts/excursion/` | `godot/scenes/eva_ops.tscn`, `scripts/eva/` |
 | Asset | `model/wayfarer-<hash>.glb`, Draco, COAST | `walk-<hash>.pck` (DOCKED scene), shared by both Godot experiences | same pack |
-| Renderer | WebGL 2, `antialias`, `logarithmicDepthBuffer`, `stencil`; pixel ratio `min(devicePixelRatio, 2)`; ACES filmic; RoomEnvironment PMREM at 0.35 + hemisphere + two directional lights; no shadows; continuous `setAnimationLoop` | `gl_compatibility`, MSAA 3D ×2; AgX tonemap; colour ambient 0.18; one OmniLight per manifest emitter, the 16 nearest within 14 m on (checked every 0.25 s); a dim inspection key light | same project settings; colour ambient 0.6; a key and a fill DirectionalLight; no shadows set |
+| Renderer | WebGL 2, `antialias`, `logarithmicDepthBuffer`, `stencil`; pixel ratio `min(devicePixelRatio, 2)`; ACES filmic; RoomEnvironment PMREM at 0.35 + hemisphere + two directional lights; no shadows; render on demand (`RENDER_BUDGET`, §7) | `gl_compatibility`, MSAA 3D ×2; AgX tonemap; colour ambient 0.18; one OmniLight per manifest emitter, the 16 nearest within 14 m on (checked every 0.25 s); a dim inspection key light | same project settings; colour ambient 0.6; a key and a fill DirectionalLight; no shadows set |
 | Materials | the exported glTF PBR factors (no image textures in the ship exports); presentation overrides: ghost, hologram, engine holo, outlines (stencil-limited layers) | the exported factors, the Phase 4 runtime grammar (`look.exterior.grammar`), the fractal-shield shader | same |
-| Existing optimizations | Draco; content-named files; click-to-load isolation; context release on `pagehide`; one ghost layer and ≤ 2 hologram layers per pixel by stencil; engine edges made once per geometry and disposed; always-on `stats` and `?diag` | RT-005 shared meshes (2,740 meshes for 3,989 nodes, Phase 4 S11); production-layer visibility ranges (28 m interior, per-tier exterior, `production_layer.gd`); nearest-16 lamp culling; touch-first 3-D resolution `RENDER_DENSITY` 1.25 with an adaptive 0.35–1.0 scale in a 24–45 fps band (`wf_touch.gd`); S3TC/BPTC desktop texture compression in the web export | same pack and touch scale |
+| Existing optimizations | Draco; content-named files; click-to-load isolation; context release on `pagehide`; render on demand (a still page draws one frame per 2 s); one ghost layer and ≤ 2 hologram layers per pixel by stencil; engine edges made once per geometry and disposed; always-on `stats` and `?diag` | RT-005 shared meshes (2,740 meshes for 3,989 nodes, Phase 4 S11); production-layer visibility ranges (28 m interior, per-tier exterior, `production_layer.gd`); nearest-16 lamp culling; touch-first 3-D resolution `RENDER_DENSITY` 1.25 with an adaptive 0.35–1.0 scale in a 24–45 fps band (`wf_touch.gd`); S3TC/BPTC desktop texture compression in the web export | same pack and touch scale |
 
 Delivery (WEB-002): GitHub Pages from Actions, every file content-named, gzip by Pages, `Cache-Control: max-age=600`, no custom
 headers. Budgets in `tools/web_export.py` (raw bytes): start page 76 kB (`index.html`, `site.css`, `wos.js`; docs/WOS.md), viewer 12 MB, play 90 MB, engine inspection 600 kB. CI
@@ -198,8 +198,13 @@ Candidates, in the order the evidence suggests; each becomes a TODO task with it
 
 1. **Pixel cost.** Viewer pixel ratio policy (today `min(dpr, 2)`: a DPR 3 phone shades 4× the CSS pixels with log depth on every
    fragment). Godot already scales the 3-D view on touch devices.
-2. **Idle cost.** Render on demand in the viewer: stop drawing when nothing moves, resume on input, damping, drive animation, appearance
-   or resize. Saves battery and heat; does not raise the frame rate during interaction.
+2. **Idle cost. Done (GFX-2B, #37).** The viewer draws on demand: while input, camera damping, the drive warm-up, flowing fuel dots,
+   a resize, a finished fetch or a call into `window.wayfarer` changes something, and for `RENDER_BUDGET.active_ms` (1.5 s) after;
+   a still page draws one frame `idle_ms` (2 s) after the last one. `?diag` draws every frame. `web_check.py` gates it ("viewer: a
+   still page draws at most one frame per 2000 ms"); evidence in `references/evidence/gfx_render_on_demand.json`. Saves battery, heat
+   and a busy GPU on a page left open; does not change the frame rate during interaction. Other pages: compare, build, dust, ignition
+   and fusion-ignition already draw on demand; fortress and the Human Systems simulations (first-ignition, flight, burn) still draw
+   every frame when idle (TODO W GFX-2B).
 3. **Depth.** Bounded near/far per framing, then reverse-Z where `EXT_clip_control` exists, instead of logarithmic depth, verified
    against z-fighting on overlapping shells, distant parts, picking and the ghost/hologram/outline shaders.
 4. **Draw calls.** Instancing or `BatchedMesh` of shared geometry with an ID map in the viewer; MultiMesh or merged static detail in
@@ -278,12 +283,12 @@ Kept results go to `references/evidence/gfx_<task>.json` with the evidence class
 
 | Proven here (built and checked) | Experimental (needs a task and evidence) | Incompatible with the current renderer or hosting |
 | --- | --- | --- |
-| Draco GLB; content naming; click-to-load isolation; a Cycles equirectangular panorama of the saved interior as a three.js background (The Burn station: 24 kB WebP, one cube conversion at load, no per-frame cost); instanced engine parts with per-part state textures and scissor split views (ignition page); procedural shader impact plates and timeline-driven particle clouds (dust page); context release; RT-005 mesh sharing; production-layer visibility ranges; nearest-lamp culling; touch 3-D scale; stencil-limited ghost/hologram layers; S3TC desktop textures | viewer DPR policy, render on demand, reverse-Z; instancing/batching; LightmapGI bake and web rendering; reflection probes; SSAO on WebGL; normal/roughness maps and trim sheets; decals for wear; render LODs; quality profiles; meshopt/KTX2 | in Godot Compatibility: VoxelGI, SDFGI, SSIL, SSR, volumetric fog, TAA, FSR2, FXAA, SMAA, DOF, HDR output, compute; on Pages: threaded Godot (COOP/COEP), custom headers; any WebGPU-only path as production |
+| Draco GLB; content naming; click-to-load isolation; viewer render on demand; a Cycles equirectangular panorama of the saved interior as a three.js background (The Burn station: 24 kB WebP, one cube conversion at load, no per-frame cost); instanced engine parts with per-part state textures and scissor split views (ignition page); procedural shader impact plates and timeline-driven particle clouds (dust page); context release; RT-005 mesh sharing; production-layer visibility ranges; nearest-lamp culling; touch 3-D scale; stencil-limited ghost/hologram layers; S3TC desktop textures | viewer DPR policy, reverse-Z; instancing/batching; LightmapGI bake and web rendering; reflection probes; SSAO on WebGL; normal/roughness maps and trim sheets; decals for wear; render LODs; quality profiles; meshopt/KTX2 | in Godot Compatibility: VoxelGI, SDFGI, SSIL, SSR, volumetric fog, TAA, FSR2, FXAA, SMAA, DOF, HDR output, compute; on Pages: threaded Godot (COOP/COEP), custom headers; any WebGPU-only path as production |
 
 ## 12. Known bottlenecks and open evidence
 
 - **No real-hardware frame time** for any experience (TODO P05, P4 S11, FSH, WEB-003/004). Every bottleneck below is a hypothesis.
-- **Viewer:** 5,374 draw calls (FPS V1.1, SW measurement 2026-11-19; 5,241 earlier); continuous rendering when idle; log depth on every fragment; DPR up to 2; download at 97.5 % of budget.
+- **Viewer:** 5,374 draw calls (FPS V1.1, SW measurement 2026-11-19; 5,241 earlier); log depth on every fragment; DPR up to 2; download at 97.5 % of budget.
 - **Godot:** lights beyond 8 per mesh are dropped; LDR buffer; no baked light or probes yet; single-threaded physics plus rendering;
   `profile_views.gd` covers the walk only; no frame-time readout in the web build.
 - **Delivery:** engine wasm 39.5 MB (10 MB gzip), pack 23 MB (2026-10-22 numbers; current sizes in each `release.json`).

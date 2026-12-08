@@ -166,8 +166,9 @@ class Page:
         return False
 
     def frames(self, n=2):
-        """Let the render loop run (software WebGL on a CI runner can take seconds per frame)."""
-        self.js(f'new Promise(r => {{ let k = {n}; const f = () => --k ? requestAnimationFrame(f) : r(1); requestAnimationFrame(f); }})', timeout=180)
+        """Let the render loop run (software WebGL on a CI runner can take seconds per frame). The viewer draws on demand
+        (viewer.js RENDER_BUDGET), so it is told first that something changed."""
+        self.js(f'window.wayfarer?.wake?.(); new Promise(r => {{ let k = {n}; const f = () => --k ? requestAnimationFrame(f) : r(1); requestAnimationFrame(f); }})', timeout=180)
 
     def mouse(self, kind, x, y, button='none', buttons=0, **extra):
         self.send('Input.dispatchMouseEvent', {'type': kind, 'x': x, 'y': y, 'button': button, 'buttons': buttons, **extra})
@@ -195,6 +196,8 @@ class Page:
     def screenshot(self, path, timeout=240):
         # A capture waits for the next compositor frame; a software-rendered Godot frame on a runner that also runs the touch
         # journey's browser can take minutes (main run 66 timed out twice at 60 s). Screenshots are evidence, not checks.
+        # The viewer draws on demand (viewer.js RENDER_BUDGET): it draws the current state before the capture.
+        self.js('window.wayfarer?.wake ? (window.wayfarer.wake(), new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))) : 0', timeout)
         Path(path).write_bytes(base64.b64decode(self.send('Page.captureScreenshot', {'format': 'png'}, timeout)['data']))
 
     def centre_of(self, selector):
@@ -203,6 +206,16 @@ class Page:
                        f"e.scrollIntoView({{block: 'center', behavior: 'instant'}}); const r = e.getBoundingClientRect(); "
                        f'return [r.x + r.width / 2, r.y + r.height / 2]; }})()')
 
+
+# Cost-Efficient Design: a still viewer draws on demand (viewer.js RENDER_BUDGET). After the active time runs out, a page nobody
+# touches draws at most one frame per idle_ms (plus one at the window's edge) and skips the animation frames between; the continuous
+# loop it replaced drew on every animation frame and skipped none. Counting skips keeps the check meaningful under software WebGL,
+# where one drawn frame can itself take about a second.
+STILL_DRAWS = ('new Promise(r => { const w = window.wayfarer, b = w.budget, ms = 6000; '
+               'setTimeout(() => { const n0 = w.stats.renders, k0 = w.stats.skipped, t0 = performance.now(); '
+               'setTimeout(() => { const drawn = w.stats.renders - n0, skipped = w.stats.skipped - k0, most = Math.ceil(ms / b.idle_ms) + 1; '
+               'r({ok: drawn <= most && drawn >= 1 && skipped > 0, drawn, skipped, seconds: +((performance.now() - t0) / 1000).toFixed(2), most, '
+               'idle_ms: b.idle_ms, active_ms: b.active_ms}); }, ms); }, b.active_ms + 300); })')
 
 # WEB-004 viewer checks (window.wayfarer exposes the records, the resolved states and the state).
 details = lambda result: {k: v for k, v in result.items() if k != 'ok'}
@@ -1094,7 +1107,10 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
             record_check('viewer: Reset appearance restores materials, visibility and transforms', snap1 == {**snap0, 'style': 'standard'} and
                          snap1['original_materials'] == snap1['meshes'] == snap1['original_visibility'] and not snap1['added_lines'],
                          before=snap0, after=snap1)
+            page.js('window.wayfarer.wake(4500)')        # the frame rate of drawing frames, as before the viewer drew on demand
             fps = page.js(RAF_FPS.replace('{ms}', '4000'), timeout=120)
+            still = page.js(STILL_DRAWS, timeout=120)
+            record_check(f"viewer: a still page draws at most one frame per {still['idle_ms']} ms (RENDER_BUDGET)", still['ok'], **details(still))
             stats = page.js('(() => { const s = window.wayfarer.stats; return {calls: s.calls, triangles: s.triangles, ready_ms: s.ready_ms}; })()')
             reqs, lines = traffic.since(mark)
             engine = [u for u, *_ in reqs if '/play/' in u]

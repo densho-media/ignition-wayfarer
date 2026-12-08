@@ -487,3 +487,26 @@ capture, conflicts, Controls menu, the Controls button). A playable scene sets `
 `WfInput.strength(id)` / `held(id)` and writes help text with `WfInput.keys("{exc.use}: …")`. A new action is a new row in
 `SCENE_ACTIONS`; mark it `setup` only if the experience cannot start without it. `key_of` remains only for the retired review guide.
 `--controls-profile=<path>` points a run at another profile; the `controls` check (`scripts/check_controls.gd`) needs no package.
+
+## Cost-Efficient Design
+
+Wayfarer follows Cost-Efficient Design (CED; doctrine and adoption guide in the public
+[ApeDevil/v10r](https://github.com/ApeDevil/v10r/blob/main/docs/foundation/cost-efficient-design.md) repository): eliminate
+unnecessary work, minimize necessary work, bound resource consumption, verify cost efficiency. Here it is computation and delivery
+cost, not the spacecraft's energy engineering. A change that adds repeated work (a render loop, a CI job, a download, a retained
+artifact) states its bound next to the code and keeps or adds the check that holds it; there is no separate cost report or dashboard.
+
+The site is static (GitHub Pages): no server, function, database or metered API runs per visitor, so per-visit server cost is zero
+by placement. What remains, with its bound and the check that holds it (#37 inventory, 2026-12-08; measured, not billed):
+
+| Workload | Trigger, amplification | Units (measured) | Bound and check | Funding, failure | Exposure left |
+| --- | --- | --- | --- | --- | --- |
+| CI "Web explorer" | every push to `main`, `claude/**`, `local/**`; 7 jobs on a branch, 12 on `main` | 61–76 runner-min a branch run, 95–127 on `main`, of which 36–54 are the live browser checks (last 10 successful runs) | per-ref `cancel-in-progress`; job timeouts; docs-only pushes skipped (`paths-ignore`); Blender, Godot, three.js, MPFB and the headless shell cached by pinned hash | GitHub-hosted runners, free for a public repository; a failed or timed-out run never deploys | the squash onto `main` rebuilds and rechecks a tree its branch run already passed (about 70 runner-min); the live checks repeat the browser walk on the same files (about 43). Both are `.github` changes for the owner, not made here |
+| CI artifacts and caches | per run: the site three times (117 MB: unchecked 1 day, site 14 days, Pages), the walk zip (65 MB, 14 days), checks and logs (≤ 30 days) | about 440 MB uploaded per `main` run | `retention-days` per upload; GitHub's 10 GB cache eviction | free for a public repository | the 14-day site copy duplicates the Pages artifact on `main` |
+| GitHub Pages | every visit; one page loads only its own files | start page 96 kB raw, viewer 12 MB, play 90 MB, engine inspection 600 kB (budgets) | `tools/web_export.py` budgets, file and site limits (`verify_site`, fails the build) | Pages soft limits (1 GB site, 100 GB/month, no billing) | monthly transfer is not visible from the repository: unknown, not zero |
+| Explore Ship on a visitor's device | every animation frame while the page is open | a still page drew every animation frame; now one per 2 s (`references/evidence/gfx_render_on_demand.json`) | `RENDER_BUDGET` in `web/viewer/viewer.js`; `web_check.py` "viewer: a still page draws at most one frame per 2000 ms" | the visitor's battery and GPU | fortress and the Human Systems simulations still draw every frame when idle (TODO W GFX-2B) |
+| Godot walk and EVA | every frame while playing | engine wasm and pack within the play budget | play budget; touch 3-D scale (`wf_touch.gd`) | the visitor's device | a game loop by design; the Web build has no frame-time readout yet (GFX-1C) |
+| Local pipeline | each modeling edit | quick build 328 s, web export without the Godot walk 251 s, full unit suite 486 s single-process (cloud container, 4 vCPU, 2026-12-08) | write lock, `STEP_TIMEOUT` 1,800 s, change-selected checks, `--quick`, `runtime-check` reuse against `build_identity.json`, `prune` only with approval | the workstation or cloud session | the unit-test runner and the repeated `layout.origins` computation are #38's |
+| External downloads | first run per pin | Blender, Godot, MPFB (281 MB), three.js | pinned SHA-256/512, cached per pin, CI timeout 45 min for MPFB | free public sources | a source that disappears fails the build, it does not fall back |
+
+Not here: paid services, credentials, scheduled monitoring and production load tests; adding any of them is an owner decision.

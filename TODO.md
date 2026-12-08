@@ -390,8 +390,9 @@ go. Evidence classes: HW (real device), EMU (emulation), SW (software WebGL/llvm
   adopt only if better.
   - 2A Pixel density: review `min(devicePixelRatio, 2)`; evaluate a cap or preset with input coordinates, picking, canvas size and
     resize correct.
-  - 2B Render on demand: draw only while the camera moves (damping included), the drive animates, an appearance or panel state changes or
-    the canvas resizes; idle stops drawing. Keep `stats` meaningful (measure only drawn frames).
+  - 2B Render on demand: done in the viewer (#37, docs/WEB_GRAPHICS.md §7). Left: the Engineering pages that still draw every frame
+    when idle (`fortress.js`; `first-ignition.js`, `flight.js` and `burn.js` before a run starts and after it ends), each with its own
+    before/after count, after #24 settles the journey pages.
   - 2C Depth: bounded near/far per framing, then `reverseDepthBuffer` where `EXT_clip_control` exists, against logarithmic depth;
     verify overlapping shells, distant parts, picking and the ghost, hologram, outline and shield shaders. Keep log depth as the fallback.
 - [ ] **GFX-3 — High-fidelity reference prototype. AFTER GFX-1; OWNER review before it spreads.** One interior corridor (spine or a ring A
