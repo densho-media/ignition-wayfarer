@@ -103,6 +103,10 @@ def run(ref, case):
 
 
 if __name__ == '__main__':
-    ref = sys.argv[1]
-    for c in (sys.argv[2:] or ['main', 'prod', 'fda_s1', 'fda_s2']):
-        run(ref, c)
+    ref, cases = sys.argv[1], sys.argv[2:] or ['main', 'prod', 'fda_s1', 'fda_s2']
+    if len(cases) == 1:
+        run(ref, cases[0])
+    else:                   # one case per process: harden4 caches the hardening and translates SH-09/10 member numbers in place
+        import subprocess
+        for c in cases:
+            subprocess.run([sys.executable, __file__, ref, c], check=True)

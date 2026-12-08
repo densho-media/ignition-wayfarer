@@ -1,0 +1,290 @@
+{
+ "case": "fda_s2",
+ "ref": "960fa18",
+ "closure": "P22_fda_s2.json",
+ "snapshot": "/home/user/psa/work/primary-structural-architecture/inputs/psa_input_WSI-1.1_it2_FDA-S2.json",
+ "thrust_MN": 21.770763000706356,
+ "dx": -33.24379999999999,
+ "sections_match_production": true,
+ "members_t": 1651.2065669332874,
+ "stability": [
+  {
+   "left": 1.0,
+   "mass_t": 17030.446654247567,
+   "lam_static": 4.031512273522095,
+   "lam_follower": 4.064565617311746,
+   "f1_Hz": 0.09135898136071767
+  },
+  {
+   "left": 0.75,
+   "mass_t": 14451.896799063794,
+   "lam_static": 4.203952855663374,
+   "lam_follower": 4.216279132431374,
+   "f1_Hz": 0.0948154013943197
+  },
+  {
+   "left": 0.5,
+   "mass_t": 11873.346943880022,
+   "lam_static": 4.450106586143375,
+   "lam_follower": 4.463436885969713,
+   "f1_Hz": 0.09590336214640077
+  },
+  {
+   "left": 0.25,
+   "mass_t": 9294.797088696247,
+   "lam_static": 4.9252532781567435,
+   "lam_follower": 4.940864816168325,
+   "f1_Hz": 0.09795430634342962
+  },
+  {
+   "left": 0.0,
+   "mass_t": 6716.247233512474,
+   "lam_static": 6.05543635999784,
+   "lam_follower": 6.056600269954651,
+   "f1_Hz": 0.10342486997315967
+  }
+ ],
+ "verification": {
+  "mass_placement": {
+   "rows": [
+    {
+     "left": 1.0,
+     "mass_src_t": 17030.446654247567,
+     "mass_fe_t": 17030.44665424757,
+     "dcg_m": 0.11093925142763326,
+     "dJ_rel": 0.03163651749600012,
+     "cg_src": [
+      97.55256324342764,
+      -0.040002497256518235,
+      -0.002789769886836773
+     ]
+    },
+    {
+     "left": 0.75,
+     "mass_src_t": 14451.896799063794,
+     "mass_fe_t": 14451.896799063796,
+     "dcg_m": 0.13073335836599687,
+     "dJ_rel": 0.037272575968494176,
+     "cg_src": [
+      81.30780074945314,
+      -0.03802784298001449,
+      -0.0013448143032823536
+     ]
+    },
+    {
+     "left": 0.5,
+     "mass_src_t": 11873.346943880022,
+     "mass_fe_t": 11873.346943880024,
+     "dcg_m": 0.15912488805650188,
+     "dJ_rel": 0.04436346538705756,
+     "cg_src": [
+      62.82074149154438,
+      -0.035195512342702684,
+      0.0007277469635419762
+     ]
+    },
+    {
+     "left": 0.25,
+     "mass_src_t": 9294.797088696247,
+     "mass_fe_t": 9294.797088696248,
+     "dcg_m": 0.20326909616979608,
+     "dJ_rel": 0.05422226095691212,
+     "cg_src": [
+      40.22522079475023,
+      -0.030791699146927875,
+      0.003950242436232007
+     ]
+    },
+    {
+     "left": 0.0,
+     "mass_src_t": 6716.247233512474,
+     "mass_fe_t": 6716.247233512476,
+     "dcg_m": 0.28130962688113365,
+     "dJ_rel": 0.07125795815476274,
+     "cg_src": [
+      8.789188625799708,
+      -0.02300639879518246,
+      0.009647145102562222
+     ]
+    }
+   ],
+   "ok": false,
+   "rule": "mass to 0.05 t, CG to 0.10 m, inertia to 1 % (FE point masses + rotary inertia vs WSI bodies)"
+  },
+  "thrust": {
+   "T_N": 21770763.000706356,
+   "applied_N": 21770763.000706356,
+   "nodes": [
+    900,
+    901,
+    902,
+    903
+   ],
+   "at": "four nozzle pickups (actual thrust points)",
+   "inertia_relief_residual": 8.34100695819907e-11,
+   "accel_ms2": 1.1653552682384198,
+   "ok": true
+  },
+  "attachment_reactions": {
+   "by_mount_type": {
+    "bearing": {
+     "n": 2,
+     "Fx_MN": 0.4312003177499302,
+     "Fmax_MN": 0.21560015899775659
+    },
+    "anchor": {
+     "n": 3,
+     "Fx_MN": 0.33112757801101456,
+     "Fmax_MN": 0.11314106910686489
+    },
+    "slide": {
+     "n": 3,
+     "Fx_MN": -7.741132541571591e-06,
+     "Fmax_MN": 0.02484175666640923
+    },
+    "skirt": {
+     "n": 78,
+     "Fx_MN": 12.673897352018885,
+     "Fmax_MN": 1.9189986112279398
+    },
+    "guide": {
+     "n": 52,
+     "Fx_MN": -0.0011601573675772432,
+     "Fmax_MN": 0.07736257003306478
+    },
+    "saddle": {
+     "n": 78,
+     "Fx_MN": 1.2875478951546453,
+     "Fmax_MN": 0.9301713960396678
+    }
+   },
+   "vessels": [
+    {
+     "vessel": "O1",
+     "mass_t": 804.1933530929947,
+     "inertia_load_MN": 0.9371709607092411,
+     "mount_reaction_MN": 0.9372614782713785
+    },
+    {
+     "vessel": "O2",
+     "mass_t": 804.1933530929947,
+     "inertia_load_MN": 0.9371709607092411,
+     "mount_reaction_MN": 0.9372231727464057
+    },
+    {
+     "vessel": "O3",
+     "mass_t": 942.7988318476438,
+     "inertia_load_MN": 1.0986955855826799,
+     "mount_reaction_MN": 1.0987038803346927
+    },
+    {
+     "vessel": "O4",
+     "mass_t": 804.1933530929947,
+     "inertia_load_MN": 0.9371709607092411,
+     "mount_reaction_MN": 0.9371310006365458
+    },
+    {
+     "vessel": "O5",
+     "mass_t": 804.1933530929947,
+     "inertia_load_MN": 0.9371709607092411,
+     "mount_reaction_MN": 0.9370858231272429
+    },
+    {
+     "vessel": "O6",
+     "mass_t": 942.7988318476438,
+     "inertia_load_MN": 1.0986955855826799,
+     "mount_reaction_MN": 1.0986047533019236
+    },
+    {
+     "vessel": "O7",
+     "mass_t": 804.1933530929947,
+     "inertia_load_MN": 0.9371709607092411,
+     "mount_reaction_MN": 0.937128643659365
+    },
+    {
+     "vessel": "O8",
+     "mass_t": 804.1933530929947,
+     "inertia_load_MN": 0.9371709607092411,
+     "mount_reaction_MN": 0.9371847053341352
+    },
+    {
+     "vessel": "O9",
+     "mass_t": 942.7988318476438,
+     "inertia_load_MN": 1.0986955855826799,
+     "mount_reaction_MN": 1.098778424255292
+    },
+    {
+     "vessel": "I1",
+     "mass_t": 1473.1877098286716,
+     "inertia_load_MN": 1.716787058752935,
+     "mount_reaction_MN": 1.7168040272115923
+    },
+    {
+     "vessel": "I2",
+     "mass_t": 689.746420593555,
+     "inertia_load_MN": 0.8037996249872922,
+     "mount_reaction_MN": 0.803772822903516
+    },
+    {
+     "vessel": "I3",
+     "mass_t": 1473.1877098286716,
+     "inertia_load_MN": 1.716787058752935,
+     "mount_reaction_MN": 1.7167705514414817
+    },
+    {
+     "vessel": "I4",
+     "mass_t": 689.746420593555,
+     "inertia_load_MN": 0.8037996249872922,
+     "mount_reaction_MN": 0.8038358065823826
+    }
+   ],
+   "ok": true,
+   "rule": "each vessel: sum of its skirt + guide + saddle axial reactions = its mass x a within 2 %"
+  },
+  "member_utilisation": {
+   "max": 0.9253655465053467,
+   "by_family": {
+    "ring": 0.7785189083510687,
+    "frame": 0.7234681454222666,
+    "trans": 0.8190820848659375,
+    "modframe": 0.4951311283998263,
+    "diag": 0.8215422155000048,
+    "rail": 0.8534310252551234,
+    "pickup": 0.9253655465053467,
+    "spine": 0.5741945593517556,
+    "tie": 0.2236683235867651,
+    "keel": 0.8277634087126893,
+    "collar": 0.6778259024723496,
+    "deck": 0.7262232438868971,
+    "guide": 0.5586362235648332,
+    "cone": 0.46051440201435534,
+    "hard": 0.5326536058341151
+   },
+   "governing": "pickup",
+   "mode": "strength",
+   "ok": true
+  },
+  "stability_normalisation": {
+   "lam_at_T": 4.031512256897987,
+   "lam_at_2T": 2.015756124816835,
+   "ratio": 2.0000000036037675,
+   "T_ref_N": 21770763.000706356,
+   "ok": true,
+   "rule": "lambda is a multiple of operating thrust 21.77 MN"
+  }
+ },
+ "verification_ok": false,
+ "production_overrides": {
+  "keel:17-hp": {
+   "record_t": 0.003128056620554162,
+   "production_t": 0.003221898
+  }
+ },
+ "thrust_limit_MN": {
+  "strength": 23.526662606927484,
+  "governing": "pickup",
+  "robust_lambda_2_2": 39.89504465513108,
+  "note": "at this mass distribution; above it the structure needs re-sizing or Fortress-F"
+ },
+ "seconds": 254.10286784172058
+}
