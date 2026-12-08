@@ -1,0 +1,122 @@
+{
+ "task": "GFX-2B viewer render on demand, Cost-Efficient Design adoption (#37)",
+ "evidence_class": "SW",
+ "machine": "Claude Code cloud container, 4 vCPU, Chromium (Playwright) with SwiftShader software WebGL (ANGLE Vulkan SwiftShader), 1280x800, DPR 1; numbers are relative only, never device performance",
+ "build": "site built from main b698231 on 2026-12-08 (pipeline --quick PASS, geometry diff PASS; web export without the Godot walk); before = main viewer.js/fuel.js, after = branch claude/cloud/37-cost-efficient-design, same GLB and site",
+ "view": "Explore Ship /viewer/, default three-quarter whole-ship view, 3 s settle after ready; three fresh browsers per state, medians",
+ "method": "frames drawn = three.js renderer.info.render.frame delta; browser CPU = utime+stime of every Chromium process from /proc over the same window; orbit = 10 pointer moves of a left drag 50 ms apart, then 3 s for damping and the active window",
+ "before": {
+  "still_20s": {
+   "frames_drawn_median": 18,
+   "browser_cpu_s_median": 21.84,
+   "runs": [
+    {
+     "seconds": 20.006,
+     "frames": 18,
+     "cpu_s": 21.84
+    },
+    {
+     "seconds": 20.017,
+     "frames": 19,
+     "cpu_s": 22.06
+    },
+    {
+     "seconds": 20.016,
+     "frames": 18,
+     "cpu_s": 21.84
+    }
+   ]
+  },
+  "orbit_drag_then_3s": {
+   "frames_drawn_median": 36,
+   "browser_cpu_s_median": 41.52,
+   "runs": [
+    {
+     "seconds": 38.22,
+     "frames": 37,
+     "cpu_s": 41.17
+    },
+    {
+     "seconds": 39.429,
+     "frames": 36,
+     "cpu_s": 41.77
+    },
+    {
+     "seconds": 39.429,
+     "frames": 36,
+     "cpu_s": 41.52
+    }
+   ]
+  },
+  "ready_s": [
+   5.254,
+   4.608,
+   4.633
+  ],
+  "draw_calls": 5795,
+  "triangles": 1798638
+ },
+ "after": {
+  "still_20s": {
+   "frames_drawn_median": 10,
+   "browser_cpu_s_median": 12.71,
+   "runs": [
+    {
+     "seconds": 20.005,
+     "frames": 10,
+     "cpu_s": 12.61
+    },
+    {
+     "seconds": 20.018,
+     "frames": 10,
+     "cpu_s": 13.08
+    },
+    {
+     "seconds": 20.016,
+     "frames": 10,
+     "cpu_s": 12.71
+    }
+   ]
+  },
+  "orbit_drag_then_3s": {
+   "frames_drawn_median": 34,
+   "browser_cpu_s_median": 40.1,
+   "runs": [
+    {
+     "seconds": 38.44,
+     "frames": 35,
+     "cpu_s": 41.17
+    },
+    {
+     "seconds": 37.888,
+     "frames": 34,
+     "cpu_s": 40.04
+    },
+    {
+     "seconds": 37.785,
+     "frames": 34,
+     "cpu_s": 40.1
+    }
+   ]
+  },
+  "ready_s": [
+   4.976,
+   4.646,
+   5.035
+  ],
+  "draw_calls": 5795,
+  "triangles": 1798638
+ },
+ "result": {
+  "still_frames_drawn": "18 -> 10 per 20 s (44 % fewer)",
+  "still_browser_cpu_s": "21.84 -> 12.71 per 20 s (42 % less)",
+  "orbit": "unchanged within run-to-run spread (frames 36 -> 34, CPU 41.5 -> 40.1 s)",
+  "why_sw_understates": "SwiftShader takes about one second per whole-ship frame, so the continuous loop already drew only about 1 frame/s; on a GPU at 60 Hz the same rule takes a still page from about 60 draws/s to 0.5 draws/s. That HW figure is derived from the rule, not measured: PENDING (HW)."
+ },
+ "browser_check": {
+  "after": "tools/web_check.py --part main-viewer on the after site: PASS 69/69, including \"viewer: a still page draws at most one frame per 2000 ms (RENDER_BUDGET)\": drawn 3, skipped 211 animation frames in 6.09 s (most 4)",
+  "before": "the same checker on the before site: the 27 checks ahead of the new gate PASS; the gate fails (the old viewer has no RENDER_BUDGET or wake), so the check tells the two apart"
+ },
+ "visual_review": "the 10 screenshots both runs took (start, three-quarter, side, top, front, pick, both holograms, hybrid focus, hidden assembly) are pixel-identical before and after",
+ "hw": "PENDING (HW)"
+}

@@ -72,6 +72,21 @@ controls.dampingFactor = 0.12;
 controls.screenSpacePanning = true;
 controls.zoomToCursor = true;
 
+// Resource contract (Cost-Efficient Design, docs/WEB_GRAPHICS.md §7 "Idle cost"): the ship is drawn while something changes and for
+// active_ms after the last change; a still page draws one frame idle_ms after the end of the last draw, so a change nothing signalled
+// still shows within idle_ms. A change is input on the page, the camera moving (damping included), the drive warming or cooling,
+// flowing fuel dots, a resize, a finished fetch (the inspector and fuel data arrive after their click) or any call into window.wayfarer.
+// ?diag draws every frame: it measures what a frame costs. The browser check (tools/web_check.py STILL_DRAWS) counts the frames a still
+// page draws and the animation frames it skips against this declaration.
+export const RENDER_BUDGET = { active_ms: 1500, idle_ms: 2000 };
+const continuous = new URLSearchParams(location.search).has('diag');
+let activeUntil = 0;
+function wake(ms = RENDER_BUDGET.active_ms) { activeUntil = Math.max(activeUntil, performance.now() + ms); }
+for (const type of ['pointerdown', 'pointermove', 'pointerup', 'wheel', 'keydown', 'keyup', 'touchstart', 'touchmove', 'click', 'input', 'change'])
+  window.addEventListener(type, () => wake(), { capture: true, passive: true });
+const fetchOnce = window.fetch.bind(window);
+window.fetch = (...a) => fetchOnce(...a).finally(() => wake());
+
 let model = null, box = null, radius = 1;
 const groups = new Map();            // assembly name -> THREE.Object3D
 let labels = {};                     // node -> [component_id, kind, canon_status, geometry_status]
@@ -542,6 +557,7 @@ function resize() {
   renderer.setSize(w, h, false);
   camera.aspect = w / h;
   camera.updateProjectionMatrix();
+  wake();
 }
 
 function nodeOf(object) {
@@ -957,17 +973,24 @@ async function load() {
                       drive: () => ({ engines: { ...driveState.engines }, chosen: [...driveState.chosen], schedule: schedule.length,
                                       hot: Object.fromEntries(hotLevel), clock: driveClock }),
                       chooseEngines: list => { driveState.chosen = new Set(list); syncDrive(); },
-                      inspect: () => inspector, openEngine, openFuel, fuel: () => fuel };
+                      inspect: () => inspector, openEngine, openFuel, fuel: () => fuel, wake, budget: RENDER_BUDGET };
+  // Any call into the page from outside (the checks, the console) is a change: draw now, and again when an asynchronous call settles.
+  for (const [k, f] of Object.entries(window.wayfarer)) {
+    if (typeof f !== 'function' || k === 'wake') continue;
+    window.wayfarer[k] = (...a) => { wake(); const r = f(...a); if (r && typeof r.then === 'function') r.then(() => wake(), () => wake()); return r; };
+  }
+  wake();
 }
 
 // Diagnostics (always measured, shown with ?diag): frame time over the last 120 frames, draw calls, GPU objects and transfer sizes.
-const stats = { ready_ms: null, frame_ms: [], calls: 0, triangles: 0 };
+const stats = { ready_ms: null, frame_ms: [], calls: 0, triangles: 0, renders: 0, skipped: 0 };   // frames drawn and skipped (RENDER_BUDGET)
 const diag = document.getElementById('diag');
 if (new URLSearchParams(location.search).has('diag')) diag.hidden = false;
 let last = performance.now(), shown = 0;
-function measure() {
+function measure(paused) {
   const now = performance.now();
-  stats.frame_ms.push(now - last); last = now;
+  if (!paused) stats.frame_ms.push(now - last);         // a pause between draws (RENDER_BUDGET) is not a frame time
+  last = now;
   if (stats.frame_ms.length > 120) stats.frame_ms.shift();
   stats.calls = renderer.info.render.calls; stats.triangles = renderer.info.render.triangles;
   if (diag.hidden || now - shown < 500) return;
@@ -989,11 +1012,16 @@ window.addEventListener('pageshow', e => { if (e.persisted) location.reload(); }
 
 resize();
 let lastFrame = performance.now(), readoutAt = 0;
+let drawnAt = -Infinity, paused = false;
 renderer.setAnimationLoop(() => {
   const now = performance.now(), dt = Math.min(0.25, (now - lastFrame) / 1000); lastFrame = now;
-  if (drive && !window.wayfarer?.frozenDrive && driveTick(dt) && now - readoutAt > 200) { readoutAt = now; syncDrive(); }
-  if (fuel && !window.wayfarer?.frozenFuel) fuel.tick(dt);
-  controls.update(); renderer.render(scene, camera); measure();
+  if (drive && !window.wayfarer?.frozenDrive && driveTick(dt)) { wake(); if (now - readoutAt > 200) { readoutAt = now; syncDrive(); } }
+  if (fuel && !window.wayfarer?.frozenFuel && fuel.tick(dt)) wake();
+  if (controls.update()) wake();
+  if (!continuous && now >= activeUntil && now - drawnAt < RENDER_BUDGET.idle_ms) { paused = true; stats.skipped++; return; }   // still: nothing to draw
+  stats.renders++;
+  renderer.render(scene, camera); measure(paused); paused = false;
+  drawnAt = performance.now();                     // the idle pause counts from the end of a draw (a software frame can take a second)
 });
 load().catch(err => {
   console.error(err);

@@ -103,12 +103,15 @@ export function createFuel({ THREE, scene, byId, records, panel, update, changed
   }
 
   let clock = 0;
+  // Moves the flow dots; returns true while any dot moves, so the viewer keeps drawing (viewer.js RENDER_BUDGET).
   function tick(dt) {
-    if (!dots || !dots.visible) return;
+    if (!dots || !dots.visible) return false;
     clock += dt;
+    let moving = false;
     const st = current();
     for (const l of lines) {
       const [speed, rgb] = flowOf(l, st);
+      moving ||= speed > 0;
       for (let k = 0; k < l.n; k++) {
         const i = l.offset + k;
         if (speed <= 0) { tmp.scale.setScalar(0); tmp.updateMatrix(); dots.setMatrixAt(i, tmp.matrix); continue; }
@@ -123,6 +126,7 @@ export function createFuel({ THREE, scene, byId, records, panel, update, changed
     }
     dots.instanceMatrix.needsUpdate = true;
     if (dots.instanceColor) dots.instanceColor.needsUpdate = true;
+    return moving;
   }
 
   function linkDrive() {
