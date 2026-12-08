@@ -121,6 +121,30 @@ def engine(c, s):
     camera(cams, 'CAM_VTX_ENGINE_REAR', (env['x0']-38, -12, 10), (mid, 0, 0), 35, purpose='engine rear: burn face, loops and armour')
 
 
+def fiji_engine(c, s):
+    """The Distributed Fiji Crown engine (FDA Phase VI) in its own frame: the Vertex generator on the Fiji overrides plus the Fiji machinery
+    (fiji_crown.parts). Mass is never read from this geometry: the stamp carries the selected configuration's ledger values."""
+    import fiji_crown as fc
+    f = fc.config(s); groups = category_groups(c, 'DFC')
+    for name, ps in ve.families(fc.parts(s), prefix='DFC'):
+        family(groups, name, ps, 'WF.DFC.ENGINE', f['id'], f['version'])
+    for i in fc.interfaces(s):
+        obj = empty(groups['SERVICE'] if i['kind'] == 'service' else groups['STRUCTURE'], i['name'].replace('IF_VTX_', 'IF_DFC_'), i['at'],
+                    ident=f'WF.DFC.ENGINE.{i["name"]}', kind='interface')
+        obj['note'] = i['note']; obj['interface_kind'] = i['kind']; obj.empty_display_size = 0.5
+    root = bpy.data.collections['WF_FIJI_ENGINE']
+    env = fc.envelope(s); sm = fc.summary(s); cfg = fc.configuration(s)
+    stamp(root, dict(wf_asset_id=f['id'], wf_asset_version=f['version'], wf_derived_from=f"{s['vertex_engine']['id']} {s['vertex_engine']['version']} (production Vertex generator on the Fiji overrides)",
+                     wf_evidence='PROTOTYPE (geometry); masses from data/architecture/fiji_crown.json', envelope_length_m=env['length'], envelope_radius_m=env['max_radius'],
+                     configuration=sm['selected'], configuration_track=sm['track'], engine_installed_t=cfg['ledger']['engine_t'],
+                     mass_owner='data/architecture/fiji_crown.json (lab/studies/fiji-drive-architecture/phase6/fda6.py)', register=', '.join(f['register'])),
+          f['status'])
+    cams = review_collection('REVIEW_FIJI_ENGINE'); mid = env['x0']/2
+    camera(cams, 'CAM_DFC_ENGINE_PERSPECTIVE', (mid+30, -34, 18), (mid, 0, 0), 35, purpose='engine perspective (D2 open technological)')
+    camera(cams, 'CAM_DFC_ENGINE_CUTAWAY', (mid, -40, 0), (mid, 0, 0), 30, clip=(40.0, 400.0), purpose='cutaway: the near half is clipped at the axis plane')
+    camera(cams, 'CAM_DFC_ENGINE_REAR', (env['x0']-38, -12, 10), (mid, 0, 0), 35, purpose='engine rear: crown, loops and armour')
+
+
 def research(c, s):
     """Asset A: the Vertex Research Demonstrator V4 (reference only; Gate 2 BLOCKED)."""
     r = s['vertex_research']; groups = category_groups(c, 'VRD')
@@ -138,12 +162,12 @@ def research(c, s):
 
 def cluster(c, s, asset_dir):
     """Asset C: four linked engines, frame, distribution, cross-fire baffle, interfaces, per-engine effects and the drive control."""
-    k = vc.config(s); groups = category_groups(c, 'CL'); e = ve.config(s)
+    k = vc.config(s); groups = category_groups(c, 'CL'); e = ve.config(vc.engine_spec(s)); ea = vc.engine_asset(s); dfc = vc.active(s) == vc.DFC
     engines_g = group(c, 'CL_ENGINES', 'COLOR_07')
     root = bpy.data.collections['WF_PROPULSION_CLUSTER']
     pls = vc.placements(s)
     for pl in pls:
-        obj = link_instance(engines_g, asset_dir/'components/WF_VERTEX_ENGINE.blend', 'WF_VERTEX_ENGINE', pl['name'], ident=pl['ident'])
+        obj = link_instance(engines_g, asset_dir/f'components/{ea}.blend', ea, pl['name'], ident=pl['ident'])
         obj.matrix_world = Matrix(vc.matrix(pl))
         obj['engine'] = pl['label']; obj['azimuth_deg'] = pl['azimuth_deg']; obj['polarity'] = pl['polarity']
         obj['engine_asset'] = e['id']; obj['engine_version'] = e['version']; obj['owner_label'] = pl['label']
@@ -151,7 +175,12 @@ def cluster(c, s, asset_dir):
     def ship_frame(p):
         j = p.get('placement')
         return (lambda v, pl=pls[j-1]: vc.to_ship(pl, v)) if j else None
-    for name, ps in ve.families(vc.frame(s)+vc.distribution(s), prefix='CL'):
+    extra = []
+    if dfc:
+        # Distributed Fiji Crown: the shared hub machinery and the MRU rail extension (ship frame), PROTOTYPE
+        import fiji_crown as fcm
+        extra = fcm.hub_parts(s)+fcm.mru_parts(s, fcm.config(s)['hub']['mru_extension']['hull_radius_m'])
+    for name, ps in ve.families(vc.frame(s)+vc.distribution(s)+extra, prefix='CL'):
         family(groups, name, ps, 'WF.VTX.CL4', k['id'], k['version'], transform_of=ship_frame)
     for i in vc.interfaces(s):
         obj = empty(groups['STRUCTURE'], i['name'], i['at'], ident=f'WF.VTX.CL4.{i["name"]}', kind='interface')
@@ -196,6 +225,11 @@ def cluster(c, s, asset_dir):
     build_actions(s, ctrl)
     bpy.context.scene.render.fps = s['drive_manifold']['fps']
     gp = vc.gaps(s)
+    if dfc:
+        import fiji_crown as fcm
+        for key, v in fcm.summary(s).items():
+            root[f'dfc_{key}'] = v
+        root['dfc_mass_owner'] = 'data/architecture/fiji_crown.json'; root['dfc_topology'] = 'four independent local Fiji cores, one shared hub, no plasma manifold'
     stamp(root, dict(wf_asset_id=k['id'], wf_asset_version=k['version'], engine_asset=e['id'], engine_version=e['version'], engine_count=k['engine_count'],
                      pitch_radius_m=k['pitch_radius_m'], cant_deg=k['cant_deg'], adjacent_gap_m=gp['adjacent_gap_m'], central_opening_m=gp['central_opening_m'],
                      outer_radius_m=gp['outer_radius_m'], wf_evidence='ENGINEERING_PROTOTYPE (layout); SPECULATIVE (performance)'), k['status'])

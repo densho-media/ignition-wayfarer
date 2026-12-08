@@ -1,0 +1,28 @@
+ENGINEERING_REFERENCE    RESEARCH  district   3,725 t  departure   21,945 t  dry  11,404 t  FORTRESS 1,238 t  a 0.50 g  thrust  107.6 MN  v4 0.0102 c  closes False  allowance None  HOT 2,581 K
+    standard mission (emergency reserve held)                              reserve    182 t  v 0.0099, 0.0099, 0.0099, 0.0099  ok False
+    maximum-velocity mission (0.016 c out and back, emergency reserve)     reserve    182 t  v 0.0160, 0.0160, 0.0039, 0.0039  ok False
+    reference four-burn 0.016 c full return (no reserve)                   reserve      0 t  v 0.0102, 0.0102, 0.0102, 0.0102  ok False
+    high-performance mission (emergency + surge + 6 h at 1.5 g held)       reserve   2070 t  v 0.0076, 0.0076, 0.0076, 0.0076  ok False
+    one-way 0.016 c with full emergency and surge reserves                 reserve    946 t  v 0.0160, 0.0160  ok True
+    needed to close: ve 33.53 Mm/s or FORTRESS None t at WSI-1.1
+    reduced engine: 4 engines 21 d of burns, diagonal pair 43 d
+    dump: drawn ring rise 44,920 K; charge 2.0 h each
+FICTIONAL_PRODUCTION     FICTIONAL district   1,100 t  departure   18,811 t  dry   8,269 t  FORTRESS 1,062 t  a 0.25 g  thrust   46.1 MN  v4 0.0157 c  closes False  allowance 885  HOT 2,227 K
+    standard mission (emergency reserve held)                              reserve    252 t  v 0.0151, 0.0151, 0.0151, 0.0151  ok False
+    maximum-velocity mission (0.016 c out and back, emergency reserve)     reserve    252 t  v 0.0160, 0.0160, 0.0143, 0.0143  ok False
+    reference four-burn 0.016 c full return (no reserve)                   reserve      0 t  v 0.0157, 0.0157, 0.0157, 0.0157  ok False
+    high-performance mission (emergency + surge + 6 h at 1.5 g held)       reserve   2811 t  v 0.0101, 0.0101, 0.0101, 0.0101  ok False
+    one-way 0.016 c with full emergency and surge reserves                 reserve   1293 t  v 0.0160, 0.0160  ok True
+    needed to close: ve 24.07 Mm/s or FORTRESS 733.6840275340674 t at WSI-1.1
+    reduced engine: 4 engines 61 d of burns, diagonal pair 123 d
+    dump: drawn ring rise 30,602 K; charge 2.0 h each
+LIGHTWEIGHT_DEVELOPMENT  FICTIONAL district     800 t  departure   18,808 t  dry   8,267 t  FORTRESS   959 t  a 0.50 g  thrust   92.2 MN  v4 0.0157 c  closes False  allowance 602  HOT 2,614 K
+    standard mission (emergency reserve held)                              reserve    127 t  v 0.0154, 0.0154, 0.0154, 0.0154  ok False
+    maximum-velocity mission (0.016 c out and back, emergency reserve)     reserve    127 t  v 0.0160, 0.0160, 0.0148, 0.0148  ok False
+    reference four-burn 0.016 c full return (no reserve)                   reserve      0 t  v 0.0157, 0.0157, 0.0157, 0.0157  ok False
+    high-performance mission (emergency + surge + 6 h at 1.5 g held)       reserve   1454 t  v 0.0126, 0.0126, 0.0126, 0.0126  ok False
+    one-way 0.016 c with full emergency and surge reserves                 reserve    663 t  v 0.0160, 0.0160  ok True
+    needed to close: ve 24.13 Mm/s or FORTRESS 730.1713849726366 t at WSI-1.1
+    reduced engine: 4 engines 31 d of burns, diagonal pair 61 d
+    dump: drawn ring rise 46,404 K; charge 2.0 h each
+radiation: 93.69 TW, 0.508 kg/s -> 1.843e+14 J/kg = (19.20 Mm/s)^2/2; residence 35 h; energy turnover 0.197 s; share of exhaust flow 0.26

@@ -1,6 +1,6 @@
 {
  "version": "1.5.0",
- "input_hash": "972898a30b883aeb",
+ "input_hash": "f0e878431db350aa",
  "audit": {
   "yield_J": 1567464833.1328669,
   "pulse_Hz": 5697.064655767655,
@@ -1176,7 +1176,7 @@
      }
     },
     "stat_error": 0.015152184983415203,
-    "wall_s": 0.43149852752685547
+    "wall_s": 0.419339656829834
    },
    "4096": {
     "rays": 4096,
@@ -1312,7 +1312,7 @@
      }
     },
     "stat_error": 0.0075722346075218225,
-    "wall_s": 0.6290709972381592
+    "wall_s": 0.6050903797149658
    },
    "16384": {
     "rays": 16384,
@@ -1448,7 +1448,7 @@
      }
     },
     "stat_error": 0.00379790568169117,
-    "wall_s": 1.1628139019012451
+    "wall_s": 1.5994648933410645
    },
    "65536": {
     "rays": 65536,
@@ -1584,7 +1584,7 @@
      }
     },
     "stat_error": 0.0018966626359368164,
-    "wall_s": 3.597946882247925
+    "wall_s": 5.407121658325195
    }
   },
   "legacy_sky": {
@@ -1665,7 +1665,7 @@
     "OTHER_ENGINE": 0.00189208984375
    }
   },
-  "cpu_s": 3.084671619,
+  "cpu_s": 3.5730812809999986,
   "closed_parts": 261
  },
  "transport": {
@@ -2447,7 +2447,7 @@
   "rays": 16384,
   "triangles": 107780,
   "source": [
-   -179.605797547959,
+   -186.632347547959,
    17.43450295910986,
    17.434502959109857
   ],
@@ -2461,11 +2461,11 @@
   },
   "behind_first": {
    "RADIATORS": 0.03533935546875,
-   "CLUSTER_FRAME": 0.129150390625,
    "DISTRIBUTION": 0.00506591796875,
+   "CLUSTER_FRAME": 0.12908935546875,
    "NEIGHBOUR_ENGINES": 0.03253173828125
   },
-  "wall_s": 3.5099403858184814,
+  "wall_s": 4.539415597915649,
   "note": "First hit from engine N1 (the four engines are symmetric); behind_first: the next owner a ray meets after leaving its first one (what transmitted photons and neutrons can reach). Hull and habitat beyond the radiator roots are not in the scene."
  },
  "thermal": {
@@ -3466,15 +3466,15 @@
  "verdict": "PROPULSION_FEASIBILITY_BLOCKED",
  "thermal_verdict": "THERMAL_CLOSURE_FAILED",
  "cost": {
-  "wall_s": 24.556798934936523,
-  "cpu_s_main": 15.025512355000002,
+  "wall_s": 29.76357865333557,
+  "cpu_s_main": 16.21905874,
   "workers": 4,
-  "peak_rss_MB": 121.73828125,
+  "peak_rss_MB": 118.92578125,
   "python": "3.13.18",
   "commands": [
    "python3 src/wayfarer/vertex_radiation.py --evidence",
    "python3 -m unittest discover -s tests -k vertex_radiation"
   ]
  },
- "wall_s": 24.556798934936523
+ "wall_s": 29.76357865333557
 }

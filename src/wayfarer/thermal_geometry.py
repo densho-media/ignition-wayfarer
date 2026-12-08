@@ -91,9 +91,86 @@ def seam_width(s):
 
 
 def emitting_planform(s):
-    """Planform of a blade's cells: the gross rectangle less its interior bay joints (AFT-009); the root band is still in it."""
+    """Planform of a blade's cells: the gross rectangle less its interior bay joints (AFT-009) and, with the Distributed Fiji Crown, less the
+    R3 aft-outer chamfer (exact: the clipped cells); the root band is still in it."""
     r=s['radiators'];area=hot_area(s);width=blade(area,r['root_radius']['value'],r['outer_radius']['value'])['width_m']
-    return area-(r['geometry']['major_bays']-1)*seam_width(s)*width
+    return area-(r['geometry']['major_bays']-1)*seam_width(s)*width-chamfer_cells(s)['removed_m2']
+
+
+def chamfer(s,d=None):
+    """R3 blade-root chamfer (FDA Phase VI) in blade-local coordinates: dict(u_aft, w, a), the cut running from the aft edge at the root
+    (u_aft, 0) to the outer edge a metres forward (u_aft + a, w). None unless the Distributed Fiji Crown is the active representation."""
+    if (s.get('propulsion_representation') or {}).get('active')!='DISTRIBUTED_FIJI_CROWN':
+        return None
+    d=d or blade_of(s)
+    return dict(u_aft=-d['blade_length_m']/2,w=d['radial_pack_width_m'],a=s['fiji_crown']['root']['chamfer_axial_m'])
+
+
+def chamfer_keep(c,u,v):
+    """>= 0 on the kept side of the chamfer cut (forward of the line), < 0 in the removed aft-outer corner."""
+    return (u-c['u_aft'])*c['w']-c['a']*v
+
+
+def chamfer_clip(c,pts):
+    """Sutherland-Hodgman clip of a blade-local polygon [(u, v, ...), ...] to the kept side; the input unchanged without a chamfer."""
+    if c is None:
+        return list(pts)
+    out=[];n=len(pts)
+    for i in range(n):
+        p,q=pts[i],pts[(i+1)%n];fp,fq=chamfer_keep(c,p[0],p[1]),chamfer_keep(c,q[0],q[1])
+        if fp>=0:out.append(p)
+        if (fp>=0)!=(fq>=0):
+            k=fp/(fp-fq);out.append(tuple(p[i_]+k*(q[i_]-p[i_]) for i_ in range(len(p))))
+    return out
+
+
+def chamfer_segment(c,p,q):
+    """The kept part of a blade-local segment (p, q), or None."""
+    if c is None:
+        return p,q
+    fp,fq=chamfer_keep(c,p[0],p[1]),chamfer_keep(c,q[0],q[1])
+    if fp>=0 and fq>=0:return p,q
+    if fp<0 and fq<0:return None
+    k=fp/(fp-fq);m=tuple(p[i]+k*(q[i]-p[i]) for i in range(len(p)))
+    return (p,m) if fp>=0 else (m,q)
+
+
+def poly_area(pts):
+    n=len(pts)
+    return 0.5*abs(sum(pts[i][0]*pts[(i+1)%n][1]-pts[(i+1)%n][0]*pts[i][1] for i in range(n)))
+
+
+def cell_rect(s,d,ribbon,j,k):
+    """Blade-local corners of thermal cell (ribbon, j, k): the radiator generator, the health markers and the chamfer share it."""
+    p=s['prototype'];n=p['radiator_ribbon_count'];ny=p['radiator_transverse_cells']//n;w=d['ribbon_width_m']
+    v0=ribbon*(w+d['gap_m']);y0=v0+w*k/ny;y1=v0+w*(k+1)/ny;x0,x1=cell_span(s,d,j)
+    return [(x0,y0),(x1,y0),(x1,y1),(x0,y1)]
+
+
+_CH={}
+def chamfer_cells(s):
+    """Per cell (ribbon, j, k) the kept polygon (None when the chamfer removes it all) and the removed areas: all cells and the root band."""
+    c=chamfer(s)
+    if c is None:
+        return dict(cells=None,removed_m2=0.0,removed_root_m2=0.0,removed_cells=[],removed_root_cells=0)
+    key=(id(s),);hit=_CH.get(key)
+    if hit and hit[0] is s:return hit[1]
+    p=s['prototype'];d=blade_of(s);n=p['radiator_ribbon_count'];ny=p['radiator_transverse_cells']//n;rows=p['radiator_root_band_cell_rows']
+    cells={};removed=0.0;removed_root=0.0;gone=[];gone_root=0
+    for ribbon in range(n):
+        for j in range(p['radiator_longitudinal_cells']):
+            for k in range(ny):
+                rect=cell_rect(s,d,ribbon,j,k);kept=chamfer_clip(c,rect);a0=poly_area(rect)
+                a1=poly_area(kept) if len(kept)>=3 else 0.0
+                if a1<1e-6:
+                    kept=None;a1=0.0;gone.append((ribbon,j,k))
+                    if ribbon==0 and k<rows:gone_root+=1
+                cells[(ribbon,j,k)]=kept;removed+=a0-a1
+                if ribbon==0 and k<rows:removed_root+=a0-a1
+    out=dict(cells=cells,removed_m2=removed,removed_root_m2=removed_root,removed_cells=gone,removed_root_cells=gone_root,chamfer=c,
+             gross_triangle_m2=0.5*c['a']*c['w'])
+    _CH[key]=(s,out)
+    return out
 
 
 def root_band(s):
@@ -101,9 +178,10 @@ def root_band(s):
     physical sheet, so it lies inside the equivalent rectangle; width and planform follow from the cell grid, never from a typed size.
     Since AFT-009 the cells stop at the bay joints, so the planforms share the emitting planform, not the gross rectangle."""
     p=s['prototype'];r=s['radiators'];n=p['radiator_transverse_cells'];rows=p['radiator_root_band_cell_rows']
-    area=hot_area(s);net=blade(area,r['root_radius']['value'],r['outer_radius']['value'])['width_m'];cells=emitting_planform(s)
-    return dict(rows=rows,width_m=rows*net/n,planform_m2=rows/n*cells,hot_face_planform_m2=(n-rows)/n*cells,
-                cells_per_blade=rows*p['radiator_longitudinal_cells'])
+    area=hot_area(s);net=blade(area,r['root_radius']['value'],r['outer_radius']['value'])['width_m'];ch=chamfer_cells(s)
+    cells=emitting_planform(s)+ch['removed_m2']
+    return dict(rows=rows,width_m=rows*net/n,planform_m2=rows/n*cells-ch['removed_root_m2'],hot_face_planform_m2=(n-rows)/n*cells-(ch['removed_m2']-ch['removed_root_m2']),
+                cells_per_blade=rows*p['radiator_longitudinal_cells']-ch['removed_root_cells'])
 
 
 def bay_joints(s,d):
@@ -408,14 +486,16 @@ def compliance(s,d):
     loops=[q for local in lines.values() for q in local[2:]]
     spacing=min((abs(a['u']-b['u']) for i,a in enumerate(ms) for b in ms[i+1:]),default=float('inf'))
     # Q13/Q52 option D: the cells' net of the 3 m root band is the as-built net area at the working seam.
-    width=d['ribbon_width_m']*d['ribbons'];cells=emitting_planform(s)
+    # R3 (Distributed Fiji Crown): the chamfer is accounted apart (chamfer_cells); the as-built identity holds for the uncut rectangle.
+    width=d['ribbon_width_m']*d['ribbons'];ch=chamfer_cells(s);cells=emitting_planform(s)+ch['removed_m2']
     net=cells*(width-s['radiators']['root_band']['width_m'])/width
     import radiator_net_area                 # the built (HOT) sheet: canon as-built, or the WSI-1.0 HOT sheet when sections are converted
     ab=radiator_net_area.as_built(s,hot=True);want=ab['net_area_m2'][ab['joint_width_m'].index(seam_width(s))]
     # The aggregate free-growth envelope (Q12) if it all accumulated from the datum: a diagnostic bound, not a solved motion (CTE OPEN).
     dc=s['radiators']['thermal_expansion']['distributed_compliance'];L=d['blade_length_m']
     front=(L/2-aft['u'])/L*dc['aggregate_envelope_m'];back=(aft['u']+L/2)/L*dc['aggregate_envelope_m']
-    rows=dict(root_band_width_m=band['width_m'],root_band_planform_m2=band['planform_m2'],emitting_planform_m2=cells,
+    rows=dict(root_band_width_m=band['width_m'],root_band_planform_m2=band['planform_m2'],emitting_planform_m2=cells-ch['removed_m2'],
+              r3_chamfer_removed_m2=ch['removed_m2'],r3_chamfer_removed_cells=len(ch['removed_cells']),
               net_of_root_band_m2=net,as_built_net_area_m2=want,seam_width_m=seam_width(s),
               feed_loop_max_v_m=max(q[1] for q in loops),feed_loop_offset_bounds_m=[lower,upper],feed_legs_to_mount_block_m=block_gap,
               feed_loop_to_post_and_truss_m=later,feed_lead_in_to_post_and_truss_m=lead,chase_to_post_and_truss_m=chase,

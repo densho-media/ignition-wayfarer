@@ -42,13 +42,19 @@ def runtime(v):
 
 def display_name(name):
     """'VTX_L2_Segment_03' -> 'L2 segment 03'; 'VTX_Shield_Tie_Rod_4' -> 'Shield tie rod 4'; 'VTX_C1_LiH_Nose' -> 'C1 LiH nose'."""
-    words = name.removeprefix('VTX_').split('_')
+    words = name.removeprefix('VTX_').removeprefix('DFC_').split('_')
     out = [w if (w in TAGS or w.isdigit() or w.isupper() and len(w) <= 4 or any(c.isupper() for c in w[1:])) else w.lower() for w in words]
     text = ' '.join(out)
     return text[0].upper()+text[1:]
 
 
+def dfc(s):
+    return vc.active(s) == vc.DFC
+
+
 def part_mass(s, p):
+    if dfc(s):
+        return None          # Distributed Fiji Crown: masses come only from the configuration ledger (data/architecture/fiji_crown.json)
     mt = ve.config(s)['materials']
     key = p['material'] if p['material'] in mt['density_kg_m3'] else 'sensor'
     return ve._volume(p)*mt['density_kg_m3'][key]*mt['solid_fraction'][key]
@@ -65,8 +71,8 @@ def tag_of(name):
 
 def records(s):
     """One record per logical part of the compact engine, in vertex_engine.parts order."""
-    parts = ve.parts(s)
-    family_of = {p['name']: fam for fam, ps in ve.families(parts) for p in ps}
+    parts = vc.engine_parts(s)
+    family_of = {p['name']: fam for fam, ps in ve.families(parts, prefix='DFC' if dfc(s) else 'VTX') for p in ps}
     by_stem, by_tag = {}, {}
     by_cat = {p['name']: p['category'] for p in parts}
     for p in parts:
@@ -83,10 +89,10 @@ def records(s):
             related = [n for n in by_tag[tag_of(p['name'])] if stem(n) != stem(p['name'])]
         else:
             related = [ns[0] for st_, ns in by_stem.items() if st_ != stem(p['name']) and by_cat[ns[0]] == p['category']]
-        related = list(dict.fromkeys(stem(n) if len(by_stem[stem(n)]) > 1 else n for n in related))[:10]
+        related = list(dict.fromkeys(stem(n) if len(by_stem[stem(n)]) > 1 else n for n in related))[:6 if dfc(s) else 10]     # the Fiji engine has 405 parts: six related links keep the inspection inside its 600 kB budget
         out.append(dict(
-            index=i, id=f'WF.VTX.CE.{p["name"]}', name=p['name'], label=display_name(p['name']), category=p['category'],
-            material=p['material'], evidence=p['evidence'], note=p['note'], mass_kg=round(part_mass(s, p), 1),
+            index=i, id=f'{"WF.DFC.ENGINE" if dfc(s) else "WF.VTX.CE"}.{p["name"]}', name=p['name'], label=display_name(p['name']), category=p['category'],
+            material=p['material'], evidence=p['evidence'], note=p['note'], mass_kg=None if dfc(s) else round(part_mass(s, p), 1),
             render_object=family_of[p['name']], units=len(units), stem=stem(p['name']),
             bounds=[[round(lo[0], 3), round(lo[2], 3), round(-hi[1], 3)], [round(hi[0], 3), round(hi[2], 3), round(-lo[1], 3)]], related=related))
     return out
@@ -95,7 +101,10 @@ def records(s):
 def categories(s):
     """The functional categories with their anatomy text, functional colour (review only) and part counts."""
     e = ve.config(s); counts = {}
-    for p in ve.parts(s):
+    if dfc(s):
+        import fiji_crown
+        e = dict(e, anatomy={k: (dict(v, **fiji_crown.ANATOMY.get(k, {})) if isinstance(v, dict) else v) for k, v in e['anatomy'].items()})
+    for p in vc.engine_parts(s):
         counts[p['category']] = counts.get(p['category'], 0)+1
     out = []
     for cat, (_coll, fkey) in ve.CATEGORIES.items():
@@ -104,7 +113,7 @@ def categories(s):
         a = e['anatomy'][cat]
         out.append(dict(id=cat, title=a['title'], color=list(functional_colors.PALETTE[fkey][1][:3]), function_key=fkey, parts=counts[cat],
                         purpose=a['purpose'], how=a['how'], physics=a['physics'], speculative=a['speculative'], open=a['open'],
-                        interfaces=a['interfaces'], weakest_links=a['weakest_links'], breakthroughs=a['breakthroughs']))
+                        interfaces=[('IF_DFC_FUSION_REGION' if dfc(s) and i == 'IF_VTX_BURN_POINT' else i) for i in a['interfaces']], weakest_links=a['weakest_links'], breakthroughs=a['breakthroughs']))
     return out
 
 
@@ -123,12 +132,20 @@ def engines(s):
     return out
 
 
+MAT_NAMES_DFC = {'lattice': 'Fiji lattice (FT-12)', 'hoop': 'Hoop band (FT-14B field cage)', 'rim': 'Rim radiator, 3,000 K'}
+
+
+def fiji_ifaces(s):
+    import fiji_crown
+    return fiji_crown.interfaces(s)
+
+
 def geometry(s):
     """The parts' own meshes as one raw little-endian buffer, and each part's [first vertex, vertices, first index, indices]: all
     positions first (int16 x, y, z in QUANTUM steps: engine frame, runtime axes; the engine lies within +-32.7 m), then every part's
     triangle indices (uint16, local to the part). No normals or materials: the viewer picks with these meshes and draws the highlight."""
     pos, idx, ranges = [], [], {}
-    for p in ve.parts(s):
+    for p in vc.engine_parts(s):
         vs, fs = ve.mesh_of(p)[:2]
         assert len(vs) < 65536, p['name']
         tris = [(f[0], f[j], f[j+1]) for f in fs for j in range(1, len(f)-1)]
@@ -142,17 +159,22 @@ def geometry(s):
 
 def manifest(s):
     """(manifest, geometry bytes): the manifest's part records carry their geo ranges into the geometry buffer."""
-    e = ve.config(s)
+    e = ve.config(vc.engine_spec(s))
     data, ranges, nverts = geometry(s)
-    eng, recs = vs.inspection(s)
+    if dfc(s):
+        import fiji_crown
+        eng, recs = fiji_crown.inspection(s)
+    else:
+        eng, recs = vs.inspection(s)
     parts_ = [dict(r, geo=ranges[r['name']], eng=x) for r, x in zip(records(s), recs)]
     return dict(contract=CONTRACT, version=VERSION, asset=e['id'], asset_version=e['version'], name=e['name'], status=e['status'],
                 axes='runtime: metres, bow +X, dorsal +Y (Blender (x, y, z) -> (x, z, -y)); part geometry in the engine frame',
                 picking='Rays meet the source part meshes (the geometry buffer), not the Draco render mesh: a pick can be about 1.5 cm off the drawn surface.',
-                interfaces={i['name']: dict(at=[round(v, 3) for v in runtime(i['at'])], kind=i['kind'], note=i['note']) for i in ve.interfaces(s)},
-                mass_basis='ENGINEERING_PROTOTYPE estimate per part: drawn volume x assumed density x solid fraction (vertex_engine.materials)',
-                materials={k: dict(name=v, color=[round(c, 3) for c in ve.MATERIALS[k][0]]) for k, v in e['material_names'].items()},
-                engines=engines(s), categories=categories(s), parts=parts_, speculative=e['speculative']['items'], engineering=eng, magnet=vm.inspection(s),
+                interfaces={i['name']: dict(at=[round(v, 3) for v in runtime(i['at'])], kind=i['kind'], note=i['note']) for i in (fiji_ifaces(s) if dfc(s) else ve.interfaces(s))},
+                mass_basis=('Not from geometry: the configuration ledger (data/architecture/fiji_crown.json) owns every installed mass' if dfc(s) else
+                            'ENGINEERING_PROTOTYPE estimate per part: drawn volume x assumed density x solid fraction (vertex_engine.materials)'),
+                materials={k: dict(name=v, color=[round(c, 3) for c in ve.MATERIALS[k][0]]) for k, v in {**e['material_names'], **(MAT_NAMES_DFC if dfc(s) else {})}.items()},
+                engines=engines(s), categories=categories(s), parts=parts_, speculative=e['speculative']['items'], engineering=eng, magnet=None if dfc(s) else vm.inspection(s),
                 geometry=dict(quantum_m=QUANTUM, vertices=nverts, layout='int16 positions (x, y, z) for every vertex, then uint16 indices; '
                               'part.geo = [first vertex, vertices, first index, indices]')), data
 

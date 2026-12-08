@@ -723,7 +723,7 @@ def gates(s, L, V, C, NE, I, CB, FE, N, MI):
          dict(id='R16B-7', name='Propulsion and mission', status='PASS' if any(r.get('status') == 'PASS' for r in MI['rows']) else 'FAIL',
               note='held at the B01 thrust and exhaust speed'),
          dict(id='R16B-8', name='Architecture preservation', status='PASS' if (s['propulsion_cluster']['engine_count'] == 4 and
-              s['propulsion_representation']['active'] == 'VERTEX_CLUSTER') else 'FAIL', note='four engines, D-3He, Fiji one property, no single core, no pusher plate'),
+              s['propulsion_representation']['active'] in ('VERTEX_CLUSTER', 'DISTRIBUTED_FIJI_CROWN')) else 'FAIL', note='four engines, D-3He, Fiji one property, no single core, no pusher plate'),
          dict(id='R16B-9', name='Verdict', status=verdict(C, I, CB, FE)['outcome'], note=verdict(C, I, CB, FE)['label'])]
     return G
 

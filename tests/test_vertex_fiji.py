@@ -160,7 +160,7 @@ class Limits(unittest.TestCase):
 
 class Unchanged(unittest.TestCase):
     def test_engine_and_canon_unchanged(self):
-        self.assertEqual(S['propulsion_representation']['active'], 'VERTEX_CLUSTER')
+        self.assertIn(S['propulsion_representation']['active'], ('VERTEX_CLUSTER', 'DISTRIBUTED_FIJI_CROWN'))     # FDA Phase VI keeps the four-engine cluster
         self.assertEqual(vr.config(S)['verdict'], 'PROPULSION_FEASIBILITY_BLOCKED')
         self.assertEqual(json.loads(vr.EVIDENCE_PATH.read_text())['outcome'], 'C')
 

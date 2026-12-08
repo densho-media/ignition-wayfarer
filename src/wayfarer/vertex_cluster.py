@@ -42,21 +42,53 @@ def arrangement(n=4):
 def polarities(s, n=None):
     c = config(s); n = n or c['engine_count']
     return list(c['polarity']) if n == len(c['polarity']) else [1 if k % 2 else -1 for k in range(n)]
-FIJI, VERTEX = 'FIJI_FOUR_NOZZLE', 'VERTEX_CLUSTER'
+FIJI, VERTEX, DFC = 'FIJI_FOUR_NOZZLE', 'VERTEX_CLUSTER', 'DISTRIBUTED_FIJI_CROWN'
 SERVICES = [('TARGET_FEED', 'FUEL', 'fuel'), ('LITHIUM_SUPPLY', 'HOT_THERMAL', 'hot'), ('LITHIUM_RETURN', 'HOT_THERMAL', 'hot'),
             ('CRYOGEN', 'CRYOGENIC', 'cryo'), ('POWER', 'ELECTRICAL', 'power'), ('DATA', 'INSTRUMENTATION', 'sensor')]
 
 
 def active(s):
-    """The active propulsion representation: 'VERTEX_CLUSTER' or 'FIJI_FOUR_NOZZLE'."""
+    """The active propulsion representation: 'DISTRIBUTED_FIJI_CROWN', 'VERTEX_CLUSTER' or 'FIJI_FOUR_NOZZLE'."""
     r = s.get('propulsion_representation', {}).get('active', FIJI)
-    assert r in (FIJI, VERTEX), r
+    assert r in (FIJI, VERTEX, DFC), r
     return r
+
+
+def cluster_active(s):
+    """True when the vehicle links WF_PROPULSION_CLUSTER: the Vertex cluster or the Distributed Fiji Crown (same placements, frame, hub)."""
+    return active(s) in (VERTEX, DFC)
 
 
 def propulsion_asset(s):
     """The propulsion subsystem file the vehicle links (sim rig, ride-through and inspection references follow it)."""
-    return 'WF_PROPULSION_CLUSTER' if active(s) == VERTEX else 'WF_PROPULSION'
+    return 'WF_PROPULSION_CLUSTER' if cluster_active(s) else 'WF_PROPULSION'
+
+
+def engine_asset(s):
+    """The engine component the cluster links four times: WF_FIJI_ENGINE (Distributed Fiji Crown) or WF_VERTEX_ENGINE."""
+    return 'WF_FIJI_ENGINE' if active(s) == DFC else 'WF_VERTEX_ENGINE'
+
+
+def engine_spec(s):
+    """The parameters whose vertex_engine section is the linked engine (fiji_crown.engine_spec for the Distributed Fiji Crown)."""
+    if s.get('propulsion_representation', {}).get('active') == DFC:
+        import fiji_crown
+        return fiji_crown.engine_spec(s)
+    return s
+
+
+def engine_parts(s):
+    if active(s) == DFC:
+        import fiji_crown
+        return fiji_crown.parts(s)
+    return ve.parts(s)
+
+
+def engine_effects(s):
+    if active(s) == DFC:
+        import fiji_crown
+        return fiji_crown.effects(s)
+    return ve.effects(s)
 
 
 def config(s):
@@ -125,7 +157,7 @@ def strut_foot(s, node, radius):
 
 def stations(s):
     """Ship-frame stations of the cluster."""
-    c = config(s); est = ve.stations(s); pl = placements(s)[0]
+    c = config(s); est = ve.stations(engine_spec(s)); pl = placements(s)[0]
     collar = to_ship(pl, ((est['collar_fwd']+est['collar_aft'])/2, 0, 0))[0]
     burn = to_ship(pl, (est['burn'], 0, 0))[0]
     p = s['prototype']
@@ -154,7 +186,7 @@ def clear_of_keepouts(s, a, b, radius):
 
 
 def cradle_point(s, pl, az_deg, r=None):
-    c = config(s); est = ve.stations(s)
+    c = config(s); est = ve.stations(engine_spec(s))
     return to_ship(pl, ve.pol((est['collar_fwd']+est['collar_aft'])/2, c['cradle_radius_m'] if r is None else r, az_deg))
 
 
@@ -163,14 +195,14 @@ def removal_sweep(s, extra=()):
     withdrawn and the panel lines are released. Every engine part (and every engine-mounted extra, (name, engine-frame points, radius))
     with any vertex forward of the cradle's aft face must pass through the cradle bore (cradle radius minus member radius): its largest
     radius there is compared with the bore and with the engine's removal passage radius. Returns the parts in order of least clearance."""
-    c = config(s); g = ve.config(s)['geometry']; est = ve.stations(s)
+    c = config(s); g = ve.config(engine_spec(s))['geometry']; est = ve.stations(engine_spec(s))
     x_cr = (est['collar_fwd']+est['collar_aft'])/2; bore = c['cradle_radius_m']-c['member_radius_m']; x_plane = x_cr-c['member_radius_m']
     rows = []
     def add(name, vs):
         fwd = [math.hypot(v[1], v[2]) for v in vs if v[0] > x_plane]
         if fwd:
             r = max(fwd); rows.append(dict(name=name, r_max=r, clearance=bore-r, in_passage=r <= g['removal_passage_radius_m']+1e-9))
-    for p in ve.parts(s):
+    for p in engine_parts(s):
         if p['shape'] in ('plume', 'markers'):
             continue
         add(p['name'], ve.mesh_of(p)[0])
@@ -185,7 +217,7 @@ def removal_sweep(s, extra=()):
 def frame(s):
     """Cluster frame members (ship frame): hub, thrust struts, cradles, trunnion pins, spokes, chords, cross-fire baffle. Each carries its
     load-path role; sizes are ENGINEERING_PROTOTYPE (unsized: joint and member design OPEN)."""
-    c = config(s); st = stations(s); pls = placements(s); est = ve.stations(s); nodes = ring_nodes(s); out = []
+    c = config(s); st = stations(s); pls = placements(s); est = ve.stations(engine_spec(s)); nodes = ring_nodes(s); out = []
     P = lambda name, cat, shape, mat, note, **g: out.append(ve.part(name, cat, shape, mat, note=note, **g))
     rh = c['hub_radius_m']
     P('CL_Reaction_Hub', 'STRUCTURE', 'revolve', 'structure', 'Central reaction hub: engine spokes meet here; carries the net magnetic and thrust loads to the thrust struts',
@@ -203,9 +235,9 @@ def frame(s):
         X = pl['axes'][0]; ctr = to_ship(pl, ((est['collar_fwd']+est['collar_aft'])/2, 0, 0))
         P(f'CL_N{j}_Cradle', 'STRUCTURE', 'torus', 'structure', f'N{j} cradle ring: trunnion seats, spokes and thrust struts meet here',
           x=(est['collar_fwd']+est['collar_aft'])/2, R=c['cradle_radius_m'], a=c['member_radius_m'], nu=48, nv=8, placement=j)
-        for k, az in enumerate(ve.config(s)['geometry']['trunnion_azimuths_deg'], 1):
+        for k, az in enumerate(ve.config(engine_spec(s))['geometry']['trunnion_azimuths_deg'], 1):
             P(f'CL_N{j}_Trunnion_Pin_{k}', 'SERVICE', 'tube', 'service', f'N{j} trunnion pin {k}: released for engine exchange (load: thrust and field)',
-              points=[ve.pol((est['collar_fwd']+est['collar_aft'])/2, ve.config(s)['geometry']['collar_outer_radius_m']+0.1, az),   # into the lug socket
+              points=[ve.pol((est['collar_fwd']+est['collar_aft'])/2, ve.config(engine_spec(s))['geometry']['collar_outer_radius_m']+0.1, az),   # into the lug socket
                       ve.pol((est['collar_fwd']+est['collar_aft'])/2, c['cradle_radius_m']+c['member_radius_m'], az)], radius=0.22, placement=j)
         # spokes: hub outer rim to the cradle's hub-facing side
         az_e = math.radians(pl['azimuth_deg'])
@@ -243,6 +275,11 @@ def frame(s):
         qb = min((cradle_point(s, pb, k*10) for k in range(36)), key=lambda q: math.dist(q, cb))
         P(f'CL_Chord_N{a}_N{b}', 'STRUCTURE', 'tube', 'structure', f'Chord N{a}-N{b}: ties neighbouring cradles (opposite-polarity neighbours attract: the chord takes compression)',
           points=[qa, qb], radius=c['member_radius_m'])
+    if active(s) == DFC:
+        # Distributed Fiji Crown: each engine's local shadow crown blocks its own burn's view of the neighbours' loops, so the cross-fire
+        # baffle is not built; the FORTRESS pickup pads sit on the cradles (fiji_crown.pickup_parts)
+        import fiji_crown
+        return out+fiji_crown.pickup_parts(s)
     # cross-fire baffle: cruciform vanes in the four planes between neighbouring engines, and a core post on the axis
     r0, r1 = 6.0, c['pitch_radius_m']+4.0
     for k, az in enumerate((0, 90, 180, 270)):
@@ -258,12 +295,12 @@ def frame(s):
 def distribution(s):
     """Service distribution: the power and conditioning bay on the old reactor mount, the axial trunk through the thrust ring and hub, and
     six lines per engine along its spokes to the quick-disconnect panel (category, material and service per line)."""
-    c = config(s); st = stations(s); pls = placements(s); est = ve.stations(s); g = ve.config(s)['geometry']; out = []
+    c = config(s); st = stations(s); pls = placements(s); est = ve.stations(engine_spec(s)); g = ve.config(engine_spec(s))['geometry']; out = []
     x0, x1 = st['bay']+st['bay_length']/2, st['bay']-st['bay_length']/2
     out.append(ve.part('CL_Power_Conditioning_Bay', 'ELECTRICAL', 'revolve', 'power',
                        note='Cluster power and conditioning bay (on the old reactor mount): pulsed-power primary, cryoplant, lithium heat exchanger to the hot radiator loop; an annulus round the FPS target-fabrication core (V1.1)',
                        profile=[(x0, c['bay_core_radius_m']), (x0, st['bay_radius']), (x1, st['bay_radius']), (x1, c['bay_core_radius_m'])], closed=True, n=32))
-    sp = ve.service_panel(s); rl = c['service_line_radius_m']    # the engine's panel: one slot pitch for both (FPS V1.1)
+    sp = ve.service_panel(engine_spec(s)); rl = c['service_line_radius_m']    # the engine's panel: one slot pitch for both (FPS V1.1)
     for i, (svc, cat, mat) in enumerate(SERVICES):
         a = math.radians(60*i+30); rr = 1.0
         out.append(ve.part(f'CL_Trunk_{svc}', cat, 'tube', mat, note=f'Axial {svc.replace("_", " ").lower()} trunk from the bay through the thrust ring to the hub',
@@ -290,13 +327,13 @@ def distribution(s):
 def interfaces(s):
     """Ship-frame interfaces: per engine (mount, thrust, exit/nozzle, service panel, removal axis) and cluster level (power bay = the old
     IF_REACTOR_MOUNT, heat rejection, hub, thrust-ring seats)."""
-    st = stations(s); est = ve.stations(s); out = []; g = ve.config(s)['geometry']
+    st = stations(s); est = ve.stations(engine_spec(s)); out = []; g = ve.config(engine_spec(s))['geometry']
     for pl in placements(s):
         j = pl['n']; mid = (est['collar_fwd']+est['collar_aft'])/2
         out += [dict(name=f'IF_VTX_ENGINE_{j:02}_MOUNT', at=to_ship(pl, (mid, 0, 0)), axis=pl['axes'][0], note=f'N{j} trunnion plane: engine to cradle'),
                 dict(name=f'IF_VTX_ENGINE_{j:02}_THRUST', at=to_ship(pl, (est['burn'], 0, 0)), axis=pl['axes'][0], note=f'N{j} thrust line (force on the ship along the engine +X)'),
                 dict(name=f'IF_NOZZLE_{j:02}', at=to_ship(pl, (est['exit'], 0, 0)), axis=pl['axes'][0], note=f'N{j} exit plane (L4): the simulation nozzle vector anchor'),
-                dict(name=f'IF_VTX_ENGINE_{j:02}_SERVICE', at=to_ship(pl, (ve.service_panel(s)['x'], -ve.service_panel(s)['r_out'], 0)), axis=pl['axes'][1], note=f'N{j} quick-disconnect panel'),
+                dict(name=f'IF_VTX_ENGINE_{j:02}_SERVICE', at=to_ship(pl, (ve.service_panel(engine_spec(s))['x'], -ve.service_panel(engine_spec(s))['r_out'], 0)), axis=pl['axes'][1], note=f'N{j} quick-disconnect panel'),
                 dict(name=f'IF_VTX_ENGINE_{j:02}_REMOVAL', at=to_ship(pl, (est['exit']-2, 0, 0)), axis=mul(pl['axes'][0], -1), note=f'N{j} removal axis: aft along the engine axis')]
     out += [dict(name='IF_REACTOR_MOUNT', at=(st['bay'], 0.0, 0.0), axis=(1.0, 0.0, 0.0), note='Cluster power and conditioning bay centre (same station as the Fiji reactor mount)'),
             dict(name='IF_CLUSTER_POWER_BAY', at=(st['bay'], 0.0, 0.0), axis=(1.0, 0.0, 0.0), note='Main bus and pulsed-power primary feed into the cluster'),
@@ -316,7 +353,7 @@ def effect_objects(s):
     """One record per engine and effect of vertex_engine.effects: the shared definition, placed per engine, named N<j>_<effect>."""
     out = []
     for pl in placements(s):
-        for e in ve.effects(s):
+        for e in engine_effects(s):
             out.append(dict(e, object=f'N{pl["n"]}_{e["name"]}', engine=pl['n'], placement=pl))
     return out
 
@@ -356,7 +393,7 @@ def display(s, values):
 def field_envelope(s):
     """Magnetic-nozzle field envelope (debug layer, hidden unless magnetic_field_debug): the loop-guided surface from the shield rim through
     each loop's bore. A display of the loop positions, not a field solution."""
-    st = ve.stations(s); g = ve.config(s)['geometry']
+    st = ve.stations(engine_spec(s)); g = ve.config(engine_spec(s))['geometry']
     prof = [(st['shield_aft'], g['shield_aft_radius_m']*0.9)]+[(l['x'], l['r']*0.86) for l in st['loops']]+[(st['exit']-12.0, st['loops'][-1]['r']*1.25)]
     return ve.part('FX_FIELD_ENVELOPE', 'VISUAL_EFFECTS', 'revolve', 'field', note='Magnetic nozzle envelope (debug display; fields are invisible in normal views)', profile=prof, closed=False, n=48)
 
@@ -388,8 +425,8 @@ def effect_states(s):
         out[name] = dict(description=st['description'], opacity={o: round(v, 4) for (o, p, i), v in d.items() if p == 'color'},
                          scale_x={o: round(v, 4) for (o, p, i), v in d.items() if p == 'scale' and i == 0})
     return dict(states=out, engines={f'N{pl["n"]}': [o['object'] for o in effect_objects(s) if o['engine'] == pl['n']] for pl in placements(s)},
-                layers={o['name']: o['layer'] for o in ve.effects(s)},
-                colors={o['name']: [round(c, 3) for c in o['color']] for o in ve.effects(s)}, rule='Per-engine level = 4 x flux_share_n / sum(shares); colours are a display, not a spectrum',
+                layers={o['name']: o['layer'] for o in engine_effects(s)},
+                colors={o['name']: [round(c, 3) for c in o['color']] for o in engine_effects(s)}, rule='Per-engine level = 4 x flux_share_n / sum(shares); colours are a display, not a spectrum',
                 evidence='SPECULATIVE display')
 
 
@@ -403,13 +440,13 @@ def gaps(s, pitch=None, cant=None, front_x=None, scale=1.0, n=None):
     opening, outer radius and the radiators' aft edge."""
     key = (id(s), scale)
     if key not in _ENV:
-        _ENV[key] = ve.envelope(s, scale)
-    env = _ENV[key]; est = ve.stations(s, scale); c = config(s)
+        _ENV[key] = ve.envelope(engine_spec(s), scale)
+    env = _ENV[key]; est = ve.stations(engine_spec(s), scale); c = config(s)
     pls = placements(s, pitch, cant, front_x, n)
     adjacent = arrangement(len(pls))[1]
     # envelope samples along each engine: (local x, radius) at the collar and at every loop
-    prof = [(est['collar_fwd'], ve.config(s)['geometry']['collar_outer_radius_m']*scale+0.8), (est['shield_aft'], ve.config(s)['geometry']['shield_aft_radius_m']*scale)]
-    prof += [(x, r) for x, r in ve.cage_points(s, scale)[1:]]
+    prof = [(est['collar_fwd'], ve.config(engine_spec(s))['geometry']['collar_outer_radius_m']*scale+0.8), (est['shield_aft'], ve.config(engine_spec(s))['geometry']['shield_aft_radius_m']*scale)]
+    prof += [(x, r) for x, r in ve.cage_points(engine_spec(s), scale)[1:]]
     prof = [(x, min(r+0.45, env['max_radius'])) for x, r in prof]
     def axis_pts(pl): return [(to_ship(pl, (x, 0, 0)), r) for x, r in prof]
     adj = min(math.dist(pa, pb)-ra-rb for a, b in adjacent for (pa, ra), (pb, rb) in zip(axis_pts(pls[a-1]), axis_pts(pls[b-1])))
@@ -424,7 +461,7 @@ def magnetics(s, pitch=None):
     I = 2 B R / mu0 at the C-07 stopping field. Side by side, neighbours with opposite polarity attract and the diagonal pair (same polarity)
     repels. vertex_structure.inter_engine computes the exact coil-set forces (1.2); this estimate is kept as the 1.1 record."""
     c = config(s); pitch = c['pitch_radius_m'] if pitch is None else pitch
-    calc = {r['id']: r for r in ve.calculations(s)}; B = calc['C-07']['compact']; st = ve.stations(s)
+    calc = {r['id']: r for r in ve.calculations(s)}; B = calc['C-07']['compact']; st = ve.stations(engine_spec(s))
     m = sum(2*B*l['r']/MU0*math.pi*l['r']**2 for l in st['loops'])          # A m^2
     d_adj, d_diag = pitch*math.sqrt(2), 2*pitch
     # two parallel coaxial-normal dipoles side by side (broadside): F = 3 mu0 m^2 / (4 pi d^4)
@@ -448,7 +485,7 @@ def _sphere_dirs(n=4000):
 def radiation(s, n=6000):
     """Line of sight from each burn point (CALCULATED geometric screen, point source): the fraction of its emission that would reach the
     radiator blades, the hull and the neighbouring engines' loops, with and without the cross-fire baffle and the own shield."""
-    pls = placements(s); est = ve.stations(s); g = ve.config(s)['geometry']; st = stations(s); c = config(s)
+    pls = placements(s); est = ve.stations(engine_spec(s)); g = ve.config(engine_spec(s))['geometry']; st = stations(s); c = config(s)
     th = s['thermal_radiators'] if 'thermal_radiators' in s else None
     shield_r, shield_x = g['shield_aft_radius_m'], est['shield_aft']
     burn = to_ship(pls[0], (est['burn'], 0, 0))
@@ -566,13 +603,13 @@ def check(s):
 
 
 def _screen(s):
-    c = config(s); gp = gaps(s); st = study(s); mg = magnetics(s); env = ve.envelope(s)
+    c = config(s); gp = gaps(s); st = study(s); mg = magnetics(s); env = ve.envelope(engine_spec(s))
     problems = []
     need = lambda ok, msg: ok or problems.append(msg)
     need(st['selection'] is not None and st['selection']['passes'], f'selected layout is not a passing candidate: {st["selection"]}')
     need(gp['adjacent_gap_m'] >= c['min_engine_gap_m'], f'adjacent gap {gp["adjacent_gap_m"]:.2f} < {c["min_engine_gap_m"]}')
     need(gp['central_opening_m'] >= c['min_central_opening_m'], f'central opening {gp["central_opening_m"]:.2f} < {c["min_central_opening_m"]}')
-    need(env['max_radius'] <= ve.config(s)['geometry']['max_radius_m']+1e-9, f'engine envelope {env["max_radius"]:.2f} exceeds its limit')
+    need(env['max_radius'] <= ve.config(engine_spec(s))['geometry']['max_radius_m']+1e-9, f'engine envelope {env["max_radius"]:.2f} exceeds its limit')
     need(c['front_x_m'] < -133.25, 'engine fronts must sit aft of the radiator blades (X -133.25)')
     need(c['engine_count'] == len(c['polarity']) == 4, 'four engines, four polarities')
     need(sum(c['polarity']) == 0 and all(c['polarity'][a-1] != c['polarity'][b-1] for a, b in ADJACENT), 'neighbours must have opposite polarity')
@@ -587,7 +624,7 @@ def _screen(s):
 
 
 def report(s):
-    return dict(cluster=config(s)['id'], engine=ve.config(s)['id'], active=active(s), placements=[{k: v for k, v in pl.items()} for pl in placements(s)],
+    return dict(cluster=config(s)['id'], engine=ve.config(engine_spec(s))['id'], active=active(s), placements=[{k: v for k, v in pl.items()} for pl in placements(s)],
                 check=check(s), radiation=radiation(s), engine_fit=ve.fit_screen(s), stations={k: round(v, 3) for k, v in stations(s).items()})
 
 

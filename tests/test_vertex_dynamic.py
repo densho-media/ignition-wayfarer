@@ -89,7 +89,7 @@ class Verdict(unittest.TestCase):
 class Unchanged(unittest.TestCase):
     def test_architecture_and_history(self):
         self.assertEqual(S['propulsion_cluster']['engine_count'], 4)
-        self.assertEqual(S['propulsion_representation']['active'], 'VERTEX_CLUSTER')
+        self.assertIn(S['propulsion_representation']['active'], ('VERTEX_CLUSTER', 'DISTRIBUTED_FIJI_CROWN'))     # FDA Phase VI keeps the four-engine cluster
         self.assertEqual(json.loads(vso.EVIDENCE_PATH.read_text())['input_hash'], vso.input_hash(S))
         self.assertEqual(json.loads(vf.EVIDENCE_PATH.read_text())['input_hash'], vf.input_hash(S))
         self.assertEqual(json.loads(va.EVIDENCE_PATH.read_text())['input_hash'], va.input_hash(S))

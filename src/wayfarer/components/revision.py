@@ -3,6 +3,7 @@ import math
 import bpy
 from common import empty, material, mesh, cylinder, cylinder_mesh, annulus, line, ring, link_instance, cut, loft
 from spec import derived, station_x, RADIATOR_STATES
+import thermal_geometry
 from thermal_geometry import root_construction, local_to_ship, supports, stations as blade_stations, blade_of, root_band, bay_joints, mounts, mount_block_box, cell_span, joint_shoes, datum_lugs, seam_width, chase_radius, TRUNK_RADIUS_M, FEED_TRUNK_V, FEED_TRUNK_Z, FRAME_R, CHORD_R, DIAG_R, POST_R
 import rotor as rotor_parts
 import rotor_interface
@@ -65,6 +66,12 @@ def radiator(c,s):
     half=g['truss_depth_m']/2
     band=root_band(s);blade=blade_of(s);joints=bay_joints(s,blade)
     seam=material('ExpansionJoint',(.93,.93,.80));bellows=material('TrunkBellows',(.55,.95,.15))
+    # R3 (FDA Phase VI, Distributed Fiji Crown only): the aft-outer corner of the blade is cut back along a straight chamfer so the blade
+    # leaves the Fiji crown's direct view; cells, members and trunks stop at the cut (thermal_geometry.chamfer_cells owns the area).
+    ch=thermal_geometry.chamfer(s,blade);kept=thermal_geometry.chamfer_cells(s)['cells']
+    def seg(name,pts,r,m,**kw):
+        cut_=thermal_geometry.chamfer_segment(ch,*pts)
+        return line(c,name,list(cut_),r,m,**kw) if cut_ else None
     for ribbon in range(n):
         v0=ribbon*(width+d['gap_m']);v1=v0+width
         for j in range(nx):
@@ -75,8 +82,11 @@ def radiator(c,s):
                 # variable-emissivity surface is permitted, 40_THERMAL A57). The cell stays a radiating sheet: its planform still counts.
                 zone='ROOT_TRANSITION' if ribbon==0 and k<band['rows'] else 'HOT_FACE'
                 tint=material('RadiatorRoot',(.62,.30,.70)) if zone=='ROOT_TRANSITION' else material('RadiatorA' if (j+k)%2 else 'RadiatorB',(.11,.23,.29) if (j+k)%2 else (.14,.28,.34))
-                obj=mesh(c,f'Blade_Cell_{ribbon}_{j:02}_{k:02}',[(x0,y0,0),(x1,y0,0),(x1,y1,0),(x0,y1,0)],[(0,1,2,3)],tint,kind='radiator_cell')
-                obj['planform_m2']=(x1-x0)*(y1-y0);obj['structural_bay']=j//(nx//g['major_bays'])
+                poly=[(x0,y0),(x1,y0),(x1,y1),(x0,y1)] if kept is None else kept[(ribbon,j,k)]
+                if poly is None:continue     # wholly inside the R3 chamfer
+                obj=mesh(c,f'Blade_Cell_{ribbon}_{j:02}_{k:02}',[(u,v,0) for u,v in poly],[tuple(range(len(poly)))],tint,kind='radiator_cell')
+                obj['planform_m2']=thermal_geometry.poly_area(poly);obj['structural_bay']=j//(nx//g['major_bays'])
+                if kept is not None and abs(obj['planform_m2']-(x1-x0)*(y1-y0))>1e-6:obj['r3_chamfer_clipped']=True
                 obj['thermal_cell_id']=f'R{ribbon}.CELL.{j:02}.{k:02}'
                 obj['thermal_zone']=zone;obj['variable_emissivity_permitted']=zone=='ROOT_TRANSITION'
                 obj['isolatable']=True;obj['isolation_group']=obj['thermal_cell_id']
@@ -84,30 +94,39 @@ def radiator(c,s):
         for j in range(g['major_bays']+1):
             x=-length/2+length*j/g['major_bays']
             for z in [-half,half]:
-                line(c,f'Blade_Frame_{ribbon}_{j}_{z}',[(x,v0,z),(x,v1,z)],FRAME_R,frame)
+                seg(f'Blade_Frame_{ribbon}_{j}_{z}',[(x,v0,z),(x,v1,z)],FRAME_R,frame)
             for edge,v in enumerate([v0,v1]):
-                line(c,f'Blade_Depth_{ribbon}_{j}_{edge}',[(x,v,-half),(x,v,half)],FRAME_R,metal)
+                seg(f'Blade_Depth_{ribbon}_{j}_{edge}',[(x,v,-half),(x,v,half)],FRAME_R,metal)
             if j==g['major_bays']:continue
             x2=-length/2+length*(j+1)/g['major_bays']
             for edge,v in enumerate([v0,v1]):
                 for z in [-half,half]:
-                    line(c,f'Blade_Chord_{ribbon}_{j}_{edge}_{z}',[(x,v,z),(x2,v,z)],CHORD_R,frame)
-                line(c,f'Blade_Diagonal_{ribbon}_{j}_{edge}',[(x,v,-half),(x2,v,half)],DIAG_R,metal)
-            line(c,f'Blade_PlaneBrace_{ribbon}_{j}',[(x,v0,-half),(x2,v1,-half)],.075,metal)
+                    seg(f'Blade_Chord_{ribbon}_{j}_{edge}_{z}',[(x,v,z),(x2,v,z)],CHORD_R,frame)
+                seg(f'Blade_Diagonal_{ribbon}_{j}_{edge}',[(x,v,-half),(x2,v,half)],DIAG_R,metal)
+            seg(f'Blade_PlaneBrace_{ribbon}_{j}',[(x,v0,-half),(x2,v1,-half)],.075,metal)
         line(c,f'Forward_Leading_Spar_{ribbon}',[(length/2,v0,0),(length/2,v1,0)],p['radiator_leading_spar_radius_m'],lock,kind='leading_edge_proxy')
         # AFT-009 (Q16): feed trunk A on the +z side, return trunk B on the -z side, each with its own bellows at every joint.
         for name,zt in (('Coolant_Trunk',FEED_TRUNK_Z),('Coolant_Return_Trunk',-FEED_TRUNK_Z)):
-            line(c,f'{name}_{ribbon}',[(-length/2,v0+FEED_TRUNK_V,zt),(length/2,v0+FEED_TRUNK_V,zt)],TRUNK_RADIUS_M,material('Coolant',(.15,.43,.51)),kind='coolant_proxy')
+            seg(f'{name}_{ribbon}',[(-length/2,v0+FEED_TRUNK_V,zt),(length/2,v0+FEED_TRUNK_V,zt)],TRUNK_RADIUS_M,material('Coolant',(.15,.43,.51)),kind='coolant_proxy')
         # R6/MEC-013 expansion joints (AFT-009, Q13): a seam_width non-emitting gap across the sheet with a bead in it, and a bellows on each
         # trunk at every interior bay boundary. The truss chords run unbroken through them (07!A37); actual growth is OPEN (OD-007).
         for jt in joints:
             b=jt['index']
-            obj=line(c,f'Blade_Expansion_Joint_{ribbon}_{b}',[(jt['u'],v0,0),(jt['u'],v1,0)],p['radiator_expansion_joint_radius_m'],seam,kind='expansion_joint')
+            obj=seg(f'Blade_Expansion_Joint_{ribbon}_{b}',[(jt['u'],v0,0),(jt['u'],v1,0)],p['radiator_expansion_joint_radius_m'],seam,kind='expansion_joint')
+            if obj is None:continue
             obj['planform_m2']=0.0;obj['joint_u']=jt['u'];obj['bay_boundary']=b;obj['gap_m']=seam_width(s);obj['emitting']=False
             obj['gap_status']='WORKING width (Q13, 07!A42); actual growth OPEN (OD-007)';obj['source_ref']='radiator_joint_width'
             for name,zt in (('Coolant_Trunk_Bellows',FEED_TRUNK_Z),('Coolant_Return_Bellows',-FEED_TRUNK_Z)):
-                obj=line(c,f'{name}_{ribbon}_{b}',[(jt['u']-p['coolant_trunk_bellows_length_m']/2,v0+FEED_TRUNK_V,zt),(jt['u']+p['coolant_trunk_bellows_length_m']/2,v0+FEED_TRUNK_V,zt)],p['coolant_trunk_bellows_radius_m'],bellows,kind='expansion_joint')
+                obj=seg(f'{name}_{ribbon}_{b}',[(jt['u']-p['coolant_trunk_bellows_length_m']/2,v0+FEED_TRUNK_V,zt),(jt['u']+p['coolant_trunk_bellows_length_m']/2,v0+FEED_TRUNK_V,zt)],p['coolant_trunk_bellows_radius_m'],bellows,kind='expansion_joint')
+                if obj is None:continue
                 obj['planform_m2']=0.0;obj['joint_u']=jt['u'];obj['bay_boundary']=b;obj['source_ref']='radiator_coolant_chases'
+    if ch is not None:
+        a0=(ch['u_aft'],0.0);a1=(ch['u_aft']+ch['a'],ch['w'])
+        for z in [-half,half]:
+            obj=line(c,f'Blade_R3_Chamfer_Chord_{z}',[(a0[0],a0[1],z),(a1[0],a1[1],z)],CHORD_R,frame,kind='r3_chamfer_edge')
+            obj['geometry_status']='PROTOTYPE';obj['source_ref']='fiji_crown.root';obj['planform_m2']=0.0
+            obj['geometry_basis']='R3 chamfer edge chord (FDA Phase VI): %.0f m axial cut of the aft-outer corner; not globally fail-safe'%ch['a']
+
     # Root stations attach to the innermost longitudinal chord; no hull-length clipping.
     for sign in [-1,1]:
         xr=d['mount_x_m']+sign*g['root_station_separation_m']/2
@@ -146,6 +165,7 @@ def radiator(c,s):
         if q['kind']=='slide_stop':obj['mount']=q['mount'];obj['local_travel_m']=travel
     su,sv,sz=p['radiator_joint_shoe_m']
     for g_ in joint_shoes(s,blade):
+        if ch is not None and thermal_geometry.chamfer_keep(ch,g_['u'],g_['v'])<0:continue     # inside the R3 chamfer
         obj=box(c,g_['name'],(g_['u']-su/2,g_['v']-sv/2,-sz/2),(g_['u']+su/2,g_['v']+sv/2,sz/2),slide_mat,kind='joint_shoe')
         obj['mount_role']='JOINT_SLIDE';obj['bay_boundary']=g_['bay_boundary'];obj['local_travel_m']=travel;obj['source_ref']='radiator_local_travel'
         obj['geometry_basis']='PROTOTYPE guided sliding shoe across the joint; WORKING local travel (Q12), actual growth OPEN (OD-007)'
@@ -371,7 +391,7 @@ def radiator_health(c,s,parents):
             obj=mesh(c,rh.glow_name(blade,step),vs,fs,glow_mats[step],ident=f'WF.THERMAL.GLOW.{blade+1:02}.{step}',kind='radiator_thermal_glow')
             obj.parent=parent;flags(obj,'radiator_operations','Display colour for one thermal-state step; not a temperature, emissivity or flux. Hot face only; the root band never glows.')
             obj['blade']=blade+1;obj['glow_step']=rh.steps(s)[step]
-    for cell in rh.cells(s):
+    for cell in rh.live_cells(s):
         for resurfaced in (False,True):
             vs,fs=(geo['resurfaced'] if resurfaced else geo['markers'])[(cell['ribbon'],cell['j'],cell['k'])]
             name=cell['resurfaced_name'] if resurfaced else cell['name']

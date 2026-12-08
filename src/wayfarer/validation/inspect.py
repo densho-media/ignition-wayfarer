@@ -46,7 +46,7 @@ forward_inspect=importlib.util.module_from_spec(_spec);_spec.loader.exec_module(
 _spec=importlib.util.spec_from_file_location('radiator_inspect',Path(__file__).resolve().with_name('radiator_inspect.py'))
 radiator_inspect=importlib.util.module_from_spec(_spec);_spec.loader.exec_module(radiator_inspect)
 import time
-PROPULSION_CLUSTER_LIBS={'WF_PROPULSION_CLUSTER.blend','WF_VERTEX_ENGINE.blend'}
+PROPULSION_CLUSTER_LIBS={'WF_PROPULSION_CLUSTER.blend','WF_VERTEX_ENGINE.blend','WF_FIJI_ENGINE.blend'}
 _STAGE=[time.monotonic()]
 def stage(name):
     """Print the seconds spent since the previous stage (WF_INSPECT_STAGE), for profiling the inspection."""
@@ -176,7 +176,7 @@ def drive_mismatch(s,values):
 
 
 def vertex_active(s):
-    return vertex_cluster.active(s)=='VERTEX_CLUSTER'
+    return vertex_cluster.cluster_active(s)
 
 
 def drive_display(s,values):
@@ -185,21 +185,28 @@ def drive_display(s,values):
 
 
 def vertex_engine_checks(s,objects):
-    """Asset B: every part of vertex_engine.parts is in the file, in its functional sub-collection, with its evidence class; the drawn
-    envelope stays inside the engine's declared limit."""
-    fam=vertex_engine.families(vertex_engine.parts(s))
+    """Asset B: every part of the linked engine (vertex_engine.parts, or fiji_crown.parts for the Distributed Fiji Crown) is in the file, in its
+    functional sub-collection, with its evidence class; the drawn envelope stays inside the engine's declared limit."""
+    dfc=vertex_cluster.active(s)==vertex_cluster.DFC;es=vertex_cluster.engine_spec(s);prefix='DFC' if dfc else 'VTX'
+    fam=vertex_engine.families(vertex_cluster.engine_parts(s),prefix=prefix)
     want={name:ps[0] for name,ps in fam};by={o.name:o for o in objects}
     assert set(want)<=set(by),f'Missing engine parts: {sorted(set(want)-set(by))[:6]}'
     for name,p in want.items():
-        o=by[name];assert o['wf_category']==p['category'] and o['wf_evidence']==p['evidence'] and o.users_collection[0].name==vertex_engine.CATEGORIES[p['category']][0],name
+        o=by[name];assert o['wf_category']==p['category'] and o['wf_evidence']==p['evidence'] and o.users_collection[0].name==prefix+vertex_engine.CATEGORIES[p['category']][0][3:],name
         assert o.get('wf_function')==vertex_engine.CATEGORIES[p['category']][1],(name,o.get('wf_function'))
     rr=max(math.hypot(v.co.y,v.co.z) for n in want for v in by[n].data.vertices)
-    assert rr<=vertex_engine.config(s)['geometry']['max_radius_m']+1e-5,rr
-    assert all(i['name'] in by for i in vertex_engine.interfaces(s)),'Engine interfaces'
-    root=bpy.data.collections['WF_VERTEX_ENGINE'];e=vertex_engine.config(s)
+    assert rr<=vertex_engine.config(es)['geometry']['max_radius_m']+1e-5,rr
+    if dfc:
+        import fiji_crown
+        assert all(i['name'].replace('IF_VTX_','IF_DFC_') in by for i in fiji_crown.interfaces(s)),'Engine interfaces'
+        root=bpy.data.collections['WF_FIJI_ENGINE'];e=fiji_crown.config(s)
+        assert not any(n.startswith(tuple(e['core']['removed'])) for n in by),'Vertex pulse machinery in the Fiji engine'
+    else:
+        assert all(i['name'] in by for i in vertex_engine.interfaces(s)),'Engine interfaces'
+        root=bpy.data.collections['WF_VERTEX_ENGINE'];e=vertex_engine.config(s)
     assert root['wf_asset_id']==e['id'] and root['wf_asset_version']==e['version'],'Engine identity'
     assert all(by[name].get('wf_units',1)==len(ps) for name,ps in fam),'Engine exchange-unit families'
-    return {'parts':sum(len(ps) for _,ps in fam),'objects':len(want),'max_radius_m':round(rr,4),'categories':sorted({p['category'] for p in want.values()})}
+    return {'asset':root.name,'parts':sum(len(ps) for _,ps in fam),'objects':len(want),'max_radius_m':round(rr,4),'categories':sorted({p['category'] for p in want.values()})}
 
 
 def vertex_cluster_checks(s,objects):
@@ -208,7 +215,8 @@ def vertex_cluster_checks(s,objects):
     ob=bpy.data.objects;by={o.name:o for o in objects}
     for pl in vertex_cluster.placements(s):
         inst=ob[pl['name']];col=inst.instance_collection
-        assert inst.instance_type=='COLLECTION' and col.name=='WF_VERTEX_ENGINE' and col.library and col.library.filepath.endswith('WF_VERTEX_ENGINE.blend'),pl['name']
+        ea=vertex_cluster.engine_asset(s)
+        assert inst.instance_type=='COLLECTION' and col.name==ea and col.library and col.library.filepath.endswith(ea+'.blend'),pl['name']
         assert inst['component_id']==pl['ident'],pl['name']
         assert all(math.isclose(a,b,abs_tol=1e-6) for r1,r2 in zip(inst.matrix_world,Matrix(vertex_cluster.matrix(pl))) for a,b in zip(r1,r2)),f'{pl["name"]} placement'
     fx=vertex_cluster.effect_objects(s)
@@ -826,7 +834,8 @@ def inspect(root=ROOT, output=None, scope=None):
             # AFT-001 thermal compliance, in the blade-local frame of the library: isolatable cells, the root band, expansion joints and mounts.
             p=s['prototype'];blade=thermal_geometry.blade_of(s);band=thermal_geometry.root_band(s);joints=thermal_geometry.bay_joints(s,blade)
             ribbons=p['radiator_ribbon_count'];bays=s['radiators']['geometry']['major_bays']
-            assert len(cells)==p['radiator_longitudinal_cells']*p['radiator_transverse_cells'],len(cells)
+            r3=thermal_geometry.chamfer_cells(s)     # R3 (FDA Phase VI): cells wholly inside the chamfer are not built
+            assert len(cells)==p['radiator_longitudinal_cells']*p['radiator_transverse_cells']-len(r3['removed_cells']),len(cells)
             assert len({o['thermal_cell_id'] for o in cells})==len(cells) and all(o['isolatable'] and o['isolation_group']==o['thermal_cell_id'] for o in cells),'Thermal cells must be unique and isolatable'
             zone=[o for o in cells if o['thermal_zone']=='ROOT_TRANSITION']
             assert {o['thermal_zone'] for o in cells}<={'ROOT_TRANSITION','HOT_FACE'} and len(zone)==band['cells_per_blade'],len(zone)
@@ -834,12 +843,12 @@ def inspect(root=ROOT, output=None, scope=None):
             assert all(bool(o['variable_emissivity_permitted'])==(o['thermal_zone']=='ROOT_TRANSITION') for o in cells),'Variable emissivity only in the root transition'
             assert math.isclose(sum(o['planform_m2'] for o in zone),band['planform_m2'],rel_tol=1e-6),'Root band planform'
             seams=[o for o in objects if o.get('kind')=='expansion_joint']
-            assert len(seams)==3*(bays-1)*ribbons and not any(o.get('kind')=='radiator_cell' for o in seams),len(seams)     # bead + feed and return bellows
+            assert (len(seams)==3*(bays-1)*ribbons if r3['chamfer'] is None else len(seams)<=3*(bays-1)*ribbons) and not any(o.get('kind')=='radiator_cell' for o in seams),len(seams)     # bead + feed and return bellows
             # AFT-009: no cell reaches into a joint's gap; two lugs carry the datum; two guided shoes cross every joint.
             half=thermal_geometry.seam_width(s)/2
             assert all(min(abs(v.co.x-jt['u']) for jt in joints)>=half-1e-5 for o in cells for v in o.data.vertices),'A cell enters a bay joint'
             assert len([o for o in objects if o.get('kind')=='datum_lug'])==len(thermal_geometry.datum_lugs(s,blade)),'Datum lugs'
-            assert len([o for o in objects if o.get('kind')=='joint_shoe'])==len(thermal_geometry.joint_shoes(s,blade)),'Joint shoes'
+            assert len([o for o in objects if o.get('kind')=='joint_shoe'])==len([g for g in thermal_geometry.joint_shoes(s,blade) if r3['chamfer'] is None or thermal_geometry.chamfer_keep(r3['chamfer'],g['u'],g['v'])>=0]),'Joint shoes'
             # M4 slice 2: saddles and slide stops as thermal_geometry.root_construction defines them, none on the sheet side of the root edge.
             want={q['name']:q for q in thermal_geometry.root_construction(s,blade) if q['kind']!='casing_boot'}
             got={o.name:o for o in objects if o.get('kind') in ('root_saddle','slide_stop')}
@@ -982,7 +991,7 @@ def inspect(root=ROOT, output=None, scope=None):
             assert len([o for o in objects if o.get('component_id','').startswith('WF.FLUX.')])==4
             drive_report=propulsion_checks(s,objects)
             hot_report[path.name]=hot_section_checks(s,objects,path.name)
-        if path.name=='WF_VERTEX_ENGINE.blend':
+        if path.name==vertex_cluster.engine_asset(s)+'.blend':
             vertex_report['engine']=vertex_engine_checks(s,objects)
         if path.name=='WF_PROPULSION_CLUSTER.blend':
             vertex_report['cluster']=vertex_cluster_checks(s,objects)
@@ -1159,7 +1168,7 @@ def inspect(root=ROOT, output=None, scope=None):
         library=library_of(obj.original.library)
         if library in PROPULSION_CLUSTER_LIBS:
             propulsion_points.extend(transformed)
-            if library=='WF_VERTEX_ENGINE.blend':engine_points.extend(transformed)
+            if library in ('WF_VERTEX_ENGINE.blend','WF_FIJI_ENGINE.blend'):engine_points.extend(transformed)
             continue
         if library not in excluded:
             # Service fittings are radial tubes on the stationary structure (collar to r ~6.8 m); the body zone excludes them and they are
@@ -1261,9 +1270,9 @@ def inspect(root=ROOT, output=None, scope=None):
     # WSI-1.0: forward sections cut from the canon blade (the L2 section and its joint, radiators.zones from_blade) carry the rest of the canon
     # physical area, so HOT cells plus converted sections equal radiators.physical_area exactly (never shrunk to fit).
     converted=thermal_geometry.converted_length_m(s)*rd['net_width_m']*s['radiators']['count']
-    assert math.isclose(measured_total+converted,rd['total_planform_m2'],rel_tol=1e-6),(measured_total,converted)
+    assert math.isclose(measured_total+converted,rd['total_planform_m2'],rel_tol=1e-6),(measured_total,converted)     # bounding planform; R3 cuts inside it
     assert len(stay_names)==len(s['prototype']['radiator_stay_bays'])*s['radiators']['count'],stay_names
-    assert counts['radiator_cell']==3*s['prototype']['radiator_longitudinal_cells']*s['prototype']['radiator_transverse_cells']
+    assert counts['radiator_cell']==3*(s['prototype']['radiator_longitudinal_cells']*s['prototype']['radiator_transverse_cells']-len(thermal_geometry.chamfer_cells(s)['removed_cells']))
     assert counts['eye_facet']==4 and counts['sector_pressure']==habitat_ring.ring_count(s)*s['habitat_ring']['sectors_per_ring']
     # Evaluated sector skins (HUM-001 zone 5): each the closed-form envelope less its cavity and the hatch opening; the envelopes (the gross volume,
     # molded to the skin's outer face) stay inside the BASELINE gross range.

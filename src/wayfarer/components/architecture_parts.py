@@ -232,9 +232,15 @@ def thermal_hardware(c, s):
         _stamp(o, s, role='section branches: pair A to the -z root header, pair B through the root transition band to the +z header',
                blade_az=a_deg, branches=len(br), mass_owner='architecture ledger TH-H6A-TRUNKS')
         man, x = [], lay['manifold_x'][0]
+        import thermal_geometry
+        ch = thermal_geometry.chamfer(s)       # R3 (FDA Phase VI): manifolds stop 0.3 m inside the chamfer edge of the aft-outer corner
         while x <= lay['hot_x'][1]+1e-6:
-            for sgn in (-1, 1):
-                man.append(dict(p0=_P(x, a, lay['r_root']+0.4, sgn*0.12), p1=_P(x, a, lay['r_outer']-0.3, sgn*0.12), r=0.05))
+            r_top = lay['r_outer']-0.3
+            if ch is not None and x-lay['hot_x'][0] < ch['a']:
+                r_top = min(r_top, lay['r_root']+(lay['r_outer']-lay['r_root'])*(x-lay['hot_x'][0])/ch['a']-0.3)
+            if r_top > lay['r_root']+0.4+0.2:
+                for sgn in (-1, 1):
+                    man.append(dict(p0=_P(x, a, lay['r_root']+0.4, sgn*0.12), p1=_P(x, a, r_top, sgn*0.12), r=0.05))
             x += lay['manifold_pitch_m']
         o = mesh(c, f'Arch_Hot_Fin_Manifolds_{tag_}', *_segments(man, 6), m_man, kind='radiator_manifold')
         _stamp(o, s, role='HOT fin manifolds (DR-3D-04): Li heat-pipe fins point forward 1.47 m from each radial manifold', blade_az=a_deg,

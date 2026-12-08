@@ -1,0 +1,2470 @@
+{
+ "study": "FDA Phase III",
+ "version": 1,
+ "brief": "owner 2026-12-05 10:10Z",
+ "philosophy": "Design-led Hard Science Fiction",
+ "params": {
+  "a_ordinary_g": 0.5,
+  "departure_cap_factor": 1.1,
+  "drive_budget_t": {
+   "core_field": 420.0,
+   "shield": 260.0,
+   "assemblies": 320.0,
+   "distribution": 60.0,
+   "service": 60.0
+  },
+  "T_lattice_K": 1000.0,
+  "beta": 0.5,
+  "build_up": 2.4503,
+  "s_work_ft14b": 6000000.0,
+  "s_work_today": 1200000.0,
+  "f_abs_canon": 4e-05,
+  "hot_T_canon": 1800.0,
+  "hot_T_ft15": 2400.0,
+  "hot_T_fds2b": 2600.0,
+  "hot_T_ceiling": 3000.0,
+  "hot_reserve": 1.1,
+  "hot_area_factor": 0.8839233894370284,
+  "channel_B_T": 40.0,
+  "channel_r_m": 1.4,
+  "nozzle_B_T": 20.0,
+  "nozzle_r_m": 3.0,
+  "nozzle_L_m": 13.0,
+  "eta_mix_10g": 0.92,
+  "regen_J_kg": 40000000.0,
+  "li_latent_J_kg": 20000000.0,
+  "dose_budget_Sv": 0.05,
+  "neutron_h_Sv_cm2": 4e-10,
+  "LiH_removal_per_cm": 0.1,
+  "surge_reserve": {
+   "emergency_10g_60s": 1,
+   "surge_3g_1h": 1
+  }
+ },
+ "reference": {
+  "evidence": "WSI (data/architecture/wsi_1_0.json, WSI-1.1) + production vertex_cluster fit screen (main c1a7672)",
+  "frame": {
+   "dx_prod_minus_wsi_m": -33.24379999999999,
+   "note": "production x = WSI x + dx"
+  },
+  "ship": {
+   "departure_t": 16355.927779217669,
+   "dry_t": 5814.59107234105,
+   "propellant_loaded_t": 10541.336706876618,
+   "body_length_m": 355.9875587850851,
+   "overall_hardware_m": 387.72,
+   "envelope_m": [
+    390,
+    90,
+    90
+   ],
+   "farm_length_m": 95.0875587850851,
+   "hot_length_m": 172.27056207739443,
+   "blades": 3,
+   "occupancy": 12,
+   "thrust_MN": 21.770763000706356,
+   "jet_TW": 209.01208334472994,
+   "fusion_TW": 261.26510418091243,
+   "accel_g": [
+    0.13573060666682735,
+    0.3686763951712083
+   ]
+  },
+  "stations_prod": {
+   "thrust_ring": -168.4938,
+   "body_aft": -177.9938,
+   "hot_x": [
+    -166.4938,
+    5.77676207739443
+   ],
+   "farm_x": [
+    76.0062,
+    171.0937587850851
+   ],
+   "rings_x": [
+    60.40620000000001,
+    73.70620000000001
+   ],
+   "brow_x": [
+    174.99375878508513,
+    177.99375878508513
+   ]
+  },
+  "radii": {
+   "body": 6.5,
+   "casing": 6.0,
+   "radiator_root": 6.5,
+   "radiator_outer": 37.0,
+   "ring": 30.0,
+   "brow": 45.0,
+   "keepout_brow": 37.0
+  },
+  "vertex_cluster": {
+   "pitch_m": 24.0,
+   "cant_deg": 2.0,
+   "azimuth_deg": [
+    45,
+    135,
+    225,
+    315
+   ],
+   "engine_length_m": 31.93,
+   "engine_max_radius_m": 11.44,
+   "front_x_prod": -167.84,
+   "collar_x_prod": -177.74,
+   "burn_x_prod": -186.63,
+   "aft_x_prod": -200.02,
+   "outer_radius_m": 36.46,
+   "central_opening_m": 13.58,
+   "adjacent_gap_m": 12.51,
+   "drawn_mass_t_each": 1241.7,
+   "evidence": "WSI-1.1 production (vertex_cluster fit screen)"
+  },
+  "propulsion_district": {
+   "x_prod": [
+    -200.02,
+    -168.4938
+   ],
+   "length_m": 31.526200000000017,
+   "radius_m": 37.0,
+   "volume_envelope_m3": 135589.15281405995,
+   "central_bay": {
+    "radius_m": 12.56,
+    "note": "clear radius on the axis between the four assemblies"
+   },
+   "rules": [
+    "nothing outside r 37 m (radiator and Brow-shadow keepout K-BROW) without an owner proposal",
+    "aft of the thrust ring only; forward of it the HOT blades start at the root (x -166.5 prod)",
+    "plume cones 15 deg (K-PLUME) clear of every blade and assembly",
+    "the four assemblies keep the owner nozzle order N1..N4 = +Y+Z, -Y+Z, +Y-Z, -Y-Z (canon one core -> four nozzles)"
+   ]
+  },
+  "budgets": {
+   "drive_package_wsi_t": 250.0,
+   "hot_system_wsi_t": 716.1969905792661,
+   "hot_capacity_W": 15353525562.03283,
+   "hot_planform_m2": 15762.75643008159,
+   "hot_T_K": 1800.0,
+   "other_hot_load_W": 3074249000.0094533,
+   "propellant_loaded_t": 10541.336706876618,
+   "tankage_t": 1458.0935437013604,
+   "structure_ultimate_g": 0.19002284933355826,
+   "electrical_L1_W": 100000000.0,
+   "note": "The WSI ledger carries the whole drive as a 250 t lumped package; the drawn Vertex cluster has a drawn-volume mass of 4 x 1,242 t that is not in the ledger (finding F3-01)."
+  },
+  "maintenance": {
+   "mru_lane_r_m": 2.9,
+   "mru_x_wsi": [
+    -92.7,
+    92.0
+   ],
+   "yard_lane_r_m": 3.6,
+   "note": "MRU rails stop at WSI x -92.7: the drive district has no in-flight carriage today (finding F3-02)"
+  }
+ },
+ "fortress": {
+  "source": {
+   "evidence": "IMPORTED lab/studies/fortress-wsi (main c1a7672) + ESTIMATE integration",
+   "source_added_t": 830.783392894047,
+   "parts_t": {
+    "braced_core": 734.3217554990712,
+    "tank_compartments": 67.94776952744411,
+    "equipment_mounts": 25.332329096865045,
+    "burn_stays": 3.1815387706666654
+   },
+   "surge_only_added_t": 253.04293776620148,
+   "wsi_departure_t": 16355.927779217669
+  },
+  "compact": {
+   "scale": 1.2034853832853742,
+   "parts_t": {
+    "braced_core": 883.7454993715885,
+    "tank_compartments": 81.77414745312234,
+    "equipment_mounts": 30.487087792651867,
+    "burn_stays": 3.8289354068530503
+   },
+   "integration_credit_t": 168.76182490573825,
+   "mat2_credit_t": 0.0,
+   "net_t": 831.0738451184775,
+   "reconciliation": "831 t (fortress-wsi at 16356 t, added on top of the rails) -> 1000 t at 19684 t -> 831 t net once the rails serve as the core's battens and stays"
+  },
+  "compact_mat2": {
+   "scale": 1.2034853832853742,
+   "parts_t": {
+    "braced_core": 883.7454993715885,
+    "tank_compartments": 81.77414745312234,
+    "equipment_mounts": 30.487087792651867,
+    "burn_stays": 3.8289354068530503
+   },
+   "integration_credit_t": 168.76182490573825,
+   "mat2_credit_t": 98.97949592961791,
+   "net_t": 732.0943491888596,
+   "reconciliation": "831 t (fortress-wsi at 16356 t, added on top of the rails) -> 1000 t at 19684 t -> 732 t net once the rails serve as the core's battens and stays and the core is MAT2"
+  }
+ },
+ "ship": {
+  "departure_t": 19684.120012359675,
+  "dry_t": 9142.784955207988,
+  "end_t": 9349.765370544044,
+  "propellant_loaded_t": 10541.336706876618,
+  "thrust_N": 96517637.7596035,
+  "jet_W": 926625885688626.1,
+  "fusion_W": 1158282357110782.5,
+  "a_departure_g": 0.5,
+  "a_end_g": 1.0526531539696966,
+  "hot": {
+   "T_K": 2546.296133995917,
+   "capacity_W": 54346097612.88482,
+   "total_t": 1413.8254916996432,
+   "added_t": 697.6285011203771,
+   "items_t": {
+    "radiating_sheet": 147.34901074182443,
+    "vapour_transport": 1100.329149035017,
+    "machinery": 88.02633192280136,
+    "bulkhead_P13": 45.0,
+    "s0_section": 33.121
+   }
+  },
+  "hot_T_needed_K": 2546.296133995917,
+  "other_hot_W": 3074249000.0094533,
+  "beta": 0.9,
+  "four_burn_v_c": 0.011920349253066606,
+  "mission_fusion_J": 2.381333446518457e+21,
+  "ledger_t": {
+   "wsi_dry": 5814.59107234105,
+   "minus_lumped_drive": -250.0,
+   "drive_district": 1999.4915366280848,
+   "fortress_f_net": 831.0738451184775,
+   "hot_upgrade_ft15": 697.6285011203771,
+   "surge_injection_system": 50.0,
+   "propellant_wsi": 10541.336706876618
+  },
+  "mat2_option": {
+   "fortress_net_t": 732.0943491888596,
+   "psa_wsi12m_departure_change_t": -1173.2000000000007,
+   "note": "WSI-1.2m it0 (WSI thread, f6bc71f): 15,036.5 t vs 16,209.7 t on the same loop; not converged"
+  }
+ },
+ "design_scan": [
+  {
+   "a_g": 0.13573060666682735,
+   "departure_t": 19022.92616192653,
+   "dry_t": 8481.591200056555,
+   "thrust_MN": 25.32070467915995,
+   "fusion_TW": 303.86700483213207,
+   "a_end_g": 0.29717120636518757,
+   "hot_T_needed_K": 1897.283949345237,
+   "ledger_t": {
+    "wsi_dry": 5814.59107234105,
+    "minus_lumped_drive": -250.0,
+    "drive_district": 1617.8869884628182,
+    "fortress_f_net": 801.941929001639,
+    "hot_upgrade_ft15": 447.1712102510488,
+    "surge_injection_system": 50.0,
+    "propellant_wsi": 10541.336706876618
+   },
+   "four_burn_v_c": 0.01254762733064039,
+   "return_c_with_0016_out": 0.009095254661280782
+  },
+  {
+   "a_g": 0.25,
+   "departure_t": 19162.221749700137,
+   "dry_t": 8620.887675518432,
+   "thrust_MN": 46.97930048042421,
+   "fusion_TW": 563.7860204516574,
+   "a_end_g": 0.5426627797472374,
+   "hot_T_needed_K": 2160.896082063298,
+   "ledger_t": {
+    "wsi_dry": 5814.59107234105,
+    "minus_lumped_drive": -250.0,
+    "drive_district": 1751.0461603550864,
+    "fortress_f_net": 808.0792325712473,
+    "hot_upgrade_ft15": 447.1712102510488,
+    "surge_injection_system": 50.0,
+    "propellant_wsi": 10541.336706876618
+   },
+   "four_burn_v_c": 0.012409776999395002,
+   "return_c_with_0016_out": 0.008819553998790005
+  },
+  {
+   "a_g": 0.35,
+   "departure_t": 19268.848886683143,
+   "dry_t": 8727.512420829711,
+   "thrust_MN": 66.13699992710693,
+   "fusion_TW": 793.6924477845796,
+   "a_end_g": 0.7548382693911617,
+   "hot_T_needed_K": 2333.0725990101755,
+   "ledger_t": {
+    "wsi_dry": 5814.59107234105,
+    "minus_lumped_drive": -250.0,
+    "drive_district": 1852.9729599605294,
+    "fortress_f_net": 812.7771782770833,
+    "hot_upgrade_ft15": 447.1712102510488,
+    "surge_injection_system": 50.0,
+    "propellant_wsi": 10541.336706876618
+   },
+   "four_burn_v_c": 0.012306390076455093,
+   "return_c_with_0016_out": 0.008612780152910187
+  },
+  {
+   "a_g": 0.5,
+   "departure_t": 19684.120012359675,
+   "dry_t": 9142.784955207988,
+   "thrust_MN": 96.5176377596035,
+   "fusion_TW": 1158.2823571107824,
+   "a_end_g": 1.0526531539696966,
+   "hot_T_needed_K": 2546.296133995917,
+   "ledger_t": {
+    "wsi_dry": 5814.59107234105,
+    "minus_lumped_drive": -250.0,
+    "drive_district": 1999.4915366280848,
+    "fortress_f_net": 831.0738451184775,
+    "hot_upgrade_ft15": 697.6285011203771,
+    "surge_injection_system": 50.0,
+    "propellant_wsi": 10541.336706876618
+   },
+   "four_burn_v_c": 0.011920349253066606,
+   "return_c_with_0016_out": 0.007840698506133215
+  }
+ ],
+ "reverse_sizing": {
+  "evidence": "THEORY (F = m a, P = F ve / 2) + CANON (ve, eta, f_abs) + FICTION FT-14B/15 + PROTOTYPE allocation",
+  "budget_t": {
+   "core_field": 420.0,
+   "shield": 260.0,
+   "assemblies": 320.0,
+   "distribution": 60.0,
+   "service": 60.0
+  },
+  "budget_total_t": 1120.0,
+  "rows": [
+   {
+    "accel_g": 0.13573060666682735,
+    "departure_t": 19052.49106438471,
+    "thrust_MN": 25.36005741373033,
+    "jet_TW": 243.4714131798579,
+    "fusion_TW": 304.33926647482235,
+    "mass_flow_kg_s": 1.320755696999635,
+    "burn1_days": 36.907210417583535,
+    "specific_jet_power_needed_GW_kg": 0.21738519033915885,
+    "factor_vs_canon_package": 0.2600150991995746,
+    "factor_vs_phase2_accounting": 0.5816027219402263,
+    "field_energy_TJ": 1.7632083177982698,
+    "field_energy_saturation_TJ": 1.5873032466918373,
+    "plasma_volume_m3": 111.7050235775484,
+    "plasma_length_m": 9.3509042317231,
+    "plasma_radius_m": 1.95,
+    "cage_working_needed_MJ_kg": 10.286641288335954,
+    "cage_factor_vs_ft14b": 1.7144402147226587,
+    "cage_factor_vs_today": 8.572201073613295,
+    "beta_needed_at_ft14b": 0.7,
+    "field_energy_beta09_TJ": 0.6918454317017816,
+    "cage_t_beta05_ft14b": 720.0648901835167,
+    "cage_t_beta09_ft14b": 282.5381435498126,
+    "drive_district_t": 1618.318229797519,
+    "dry_t": 8511.154357508094,
+    "four_burn_v_c": 0.012518104426368366,
+    "beta_needed_at_ft14b_saturation": 0.67,
+    "absorbed_at_canon_GW": 12.173570658992896,
+    "hot_T_needed_at_canon_K": 1897.8720392446248,
+    "f_abs_allowed_1800K": 3.0437522071449328e-05,
+    "f_abs_allowed_2400K": 0.00011802158693919908,
+    "f_abs_allowed_2600K": 0.0001663704622542003,
+    "neutron_TW": 2.2807833683894896,
+    "verdict": "heat closes on FT-15 as approved (HOT <= 2,400 K)"
+   },
+   {
+    "accel_g": 0.25,
+    "departure_t": 19185.6627309502,
+    "thrust_MN": 47.03676985511209,
+    "jet_TW": 451.58055603768196,
+    "fusion_TW": 564.4756950471024,
+    "mass_flow_kg_s": 2.4496822203945423,
+    "burn1_days": 20.037752241437655,
+    "specific_jet_power_needed_GW_kg": 0.4031969250336446,
+    "factor_vs_canon_package": 0.4822650903496328,
+    "factor_vs_phase2_accounting": 1.0787323124985446,
+    "field_energy_TJ": 2.7633679098212114,
+    "field_energy_saturation_TJ": 2.4523501093998887,
+    "plasma_volume_m3": 207.1857882637239,
+    "plasma_length_m": 12.466783493596393,
+    "plasma_radius_m": 2.3,
+    "cage_working_needed_MJ_kg": 16.121619974845032,
+    "cage_factor_vs_ft14b": 2.686936662474172,
+    "cage_factor_vs_today": 13.434683312370861,
+    "beta_needed_at_ft14b": 0.9,
+    "field_energy_beta09_TJ": 1.016175626657442,
+    "cage_t_beta05_ft14b": 1128.5133982391524,
+    "cage_t_beta09_ft14b": 414.989189666455,
+    "drive_district_t": 1751.4898963630071,
+    "dry_t": 8644.326024073582,
+    "four_burn_v_c": 0.012386896119336235,
+    "beta_needed_at_ft14b_saturation": 0.86,
+    "absorbed_at_canon_GW": 22.5790278018841,
+    "hot_T_needed_at_canon_K": 2161.4774181668204,
+    "f_abs_allowed_1800K": 1.6410508409512885e-05,
+    "f_abs_allowed_2400K": 6.363179763527837e-05,
+    "f_abs_allowed_2600K": 8.969928181105368e-05,
+    "neutron_TW": 4.2303012425445194,
+    "verdict": "heat closes on FT-15 as approved (HOT <= 2,400 K)"
+   },
+   {
+    "accel_g": 0.5,
+    "departure_t": 19684.121805078823,
+    "thrust_MN": 96.5176461043672,
+    "jet_TW": 926.625965803248,
+    "fusion_TW": 1158.28245725406,
+    "mass_flow_kg_s": 5.026653878327578,
+    "burn1_days": 10.01887616696419,
+    "specific_jet_power_needed_GW_kg": 0.8273446123243285,
+    "factor_vs_canon_package": 0.9895894522994684,
+    "factor_vs_phase2_accounting": 2.2135172950819553,
+    "field_energy_TJ": 4.7545622014211055,
+    "field_energy_saturation_TJ": 4.155276149201756,
+    "plasma_volume_m3": 425.13728410963836,
+    "plasma_length_m": 17.26089292314093,
+    "plasma_radius_m": 2.8,
+    "cage_working_needed_MJ_kg": 27.738342290814607,
+    "cage_factor_vs_ft14b": 4.623057048469102,
+    "cage_factor_vs_today": 23.115285242345507,
+    "beta_needed_at_ft14b": null,
+    "field_energy_beta09_TJ": 1.6168475895528642,
+    "cage_t_beta05_ft14b": 1941.6839603570224,
+    "cage_t_beta09_ft14b": 660.2936081135639,
+    "drive_district_t": 1999.4915832721313,
+    "dry_t": 9142.785098202206,
+    "four_burn_v_c": 0.01192035046646805,
+    "beta_needed_at_ft14b_saturation": null,
+    "absorbed_at_canon_GW": 46.33129829016241,
+    "hot_T_needed_at_canon_K": 2546.296185608432,
+    "f_abs_allowed_1800K": 7.997473399102225e-06,
+    "f_abs_allowed_2400K": 3.10102280944689e-05,
+    "f_abs_allowed_2600K": 4.371391807621453e-05,
+    "neutron_TW": 8.680415757724521,
+    "verdict": "heat closes with FT-15 extended to 2546 K (below the FD-S2b 2,600 K)"
+   },
+   {
+    "accel_g": 1.0,
+    "departure_t": 21239.552840289536,
+    "thrust_MN": 208.288860835422,
+    "jet_TW": 1999.695129624055,
+    "fusion_TW": 2499.6189120300687,
+    "mass_flow_kg_s": 10.847715960650982,
+    "burn1_days": 5.009438060979347,
+    "specific_jet_power_needed_GW_kg": 1.7854420800214776,
+    "factor_vs_canon_package": 2.1355727997274374,
+    "factor_vs_phase2_accounting": 4.776857025020875,
+    "field_energy_TJ": 8.684995790360164,
+    "field_energy_saturation_TJ": 7.47691204016347,
+    "plasma_volume_m3": 917.4629114981593,
+    "plasma_length_m": 24.53581305917482,
+    "plasma_radius_m": 3.45,
+    "cage_working_needed_MJ_kg": 50.66867901218931,
+    "cage_factor_vs_ft14b": 8.444779835364884,
+    "cage_factor_vs_today": 42.223899176824425,
+    "beta_needed_at_ft14b": null,
+    "field_energy_beta09_TJ": 2.7079286930268376,
+    "cage_t_beta05_ft14b": 3546.8075308532516,
+    "cage_t_beta09_ft14b": 1105.8729460872767,
+    "drive_district_t": 2453.4876926451043,
+    "dry_t": 10698.216133412918,
+    "four_burn_v_c": 0.010674047015909162,
+    "beta_needed_at_ft14b_saturation": null,
+    "absorbed_at_canon_GW": 99.98475648120274,
+    "hot_T_needed_at_canon_K": 3060.1060508588725,
+    "f_abs_allowed_1800K": 3.7058981654979067e-06,
+    "f_abs_allowed_2400K": 1.436963171641992e-05,
+    "f_abs_allowed_2600K": 2.0256313553172285e-05,
+    "neutron_TW": 18.73267721219817,
+    "verdict": "not a sustained mode: no blade temperature closes (flown as surge or emergency through FD-S1)"
+   },
+   {
+    "accel_g": 1.5,
+    "departure_t": 21615.10007012827,
+    "thrust_MN": 317.9575815643215,
+    "jet_TW": 3052.579118878586,
+    "fusion_TW": 3815.7238985982326,
+    "mass_flow_kg_s": 16.55927983143837,
+    "burn1_days": 3.3396253745153297,
+    "specific_jet_power_needed_GW_kg": 2.725517070427309,
+    "factor_vs_canon_package": 3.2599994062688133,
+    "factor_vs_phase2_accounting": 7.291978558345836,
+    "field_energy_TJ": 12.203633465786767,
+    "field_energy_saturation_TJ": 10.426041697753469,
+    "plasma_volume_m3": 1400.5275526731693,
+    "plasma_length_m": 30.076017263529053,
+    "plasma_radius_m": 3.85,
+    "cage_working_needed_MJ_kg": 71.19657876480314,
+    "cage_factor_vs_ft14b": 11.866096460800524,
+    "cage_factor_vs_today": 59.330482304002615,
+    "beta_needed_at_ft14b": null,
+    "field_energy_beta09_TJ": 3.622547466043928,
+    "cage_t_beta05_ft14b": 4983.760513536219,
+    "cage_t_beta09_ft14b": 1479.3880093412392,
+    "drive_district_t": 2829.034922483834,
+    "dry_t": 11073.763363251648,
+    "four_burn_v_c": 0.010412558098775232,
+    "beta_needed_at_ft14b_saturation": null,
+    "absorbed_at_canon_GW": 152.62895594392933,
+    "hot_T_needed_at_canon_K": 3392.65250384576,
+    "f_abs_allowed_1800K": 2.427673853430312e-06,
+    "f_abs_allowed_2400K": 9.413312952351086e-06,
+    "f_abs_allowed_2600K": 1.3269582860573667e-05,
+    "neutron_TW": 28.59584866289059,
+    "verdict": "not a sustained mode: no blade temperature closes (flown as surge or emergency through FD-S1)"
+   },
+   {
+    "accel_g": 3.0,
+    "departure_t": 22629.518868443134,
+    "thrust_MN": 665.7593083726688,
+    "jet_TW": 6391.679521962698,
+    "fusion_TW": 7989.599402453372,
+    "mass_flow_kg_s": 34.67284734488296,
+    "burn1_days": 1.669812699981503,
+    "specific_jet_power_needed_GW_kg": 5.706856716038123,
+    "factor_vs_canon_package": 6.825988986753498,
+    "factor_vs_phase2_accounting": 15.268397054059765,
+    "field_energy_TJ": 22.41816138378383,
+    "field_energy_saturation_TJ": 18.916642917013196,
+    "plasma_volume_m3": 2932.51146972865,
+    "plasma_length_m": 43.1701880986004,
+    "plasma_radius_m": 4.65,
+    "cage_working_needed_MJ_kg": 130.78862104448933,
+    "cage_factor_vs_ft14b": 21.798103507414886,
+    "cage_factor_vs_today": 108.99051753707444,
+    "beta_needed_at_ft14b": null,
+    "field_energy_beta09_TJ": 6.09309285617094,
+    "cage_t_beta05_ft14b": 9155.203473114252,
+    "cage_t_beta09_ft14b": 2488.317570912609,
+    "drive_district_t": 3843.4537207987028,
+    "dry_t": 12088.182161566516,
+    "four_burn_v_c": 0.009768142322177384,
+    "beta_needed_at_ft14b_saturation": null,
+    "absorbed_at_canon_GW": 319.5839760981349,
+    "hot_T_needed_at_canon_K": 4070.5273389220292,
+    "f_abs_allowed_1800K": 1.1594239803426947e-06,
+    "f_abs_allowed_2400K": 4.4956701065939266e-06,
+    "f_abs_allowed_2600K": 6.337372112796107e-06,
+    "neutron_TW": 59.875761837382846,
+    "verdict": "not a sustained mode: no blade temperature closes (flown as surge or emergency through FD-S1)"
+   },
+   {
+    "accel_g": 10.0,
+    "departure_t": 26970.348098434144,
+    "thrust_MN": 2644.8785453446876,
+    "jet_TW": 25392.384039931712,
+    "fusion_TW": 31740.48004991464,
+    "mass_flow_kg_s": 137.74568210341707,
+    "burn1_days": 0.5009455289166851,
+    "specific_jet_power_needed_GW_kg": 22.671771464224744,
+    "factor_vs_canon_package": 27.11777604124388,
+    "factor_vs_phase2_accounting": 60.65714032417506,
+    "field_energy_TJ": 72.76754906980307,
+    "field_energy_saturation_TJ": 60.17770928900161,
+    "plasma_volume_m3": 11650.06117484265,
+    "plasma_length_m": 83.8561738164591,
+    "plasma_radius_m": 6.65,
+    "cage_working_needed_MJ_kg": 424.52934639461535,
+    "cage_factor_vs_ft14b": 70.75489106576923,
+    "cage_factor_vs_today": 353.7744553288461,
+    "beta_needed_at_ft14b": null,
+    "field_energy_beta09_TJ": 16.664877306296777,
+    "cage_t_beta05_ft14b": 29717.05424762307,
+    "cage_t_beta09_ft14b": 6805.658143936499,
+    "drive_district_t": 8184.2829507897095,
+    "dry_t": 16429.011391557524,
+    "four_burn_v_c": 0.007736536348088136,
+    "beta_needed_at_ft14b_saturation": null,
+    "absorbed_at_canon_GW": 1269.6192019965856,
+    "hot_T_needed_at_canon_K": 5736.486067889482,
+    "f_abs_allowed_1800K": 2.9184603150200356e-07,
+    "f_abs_allowed_2400K": 1.1316338990710042e-06,
+    "f_abs_allowed_2600K": 1.595220499686696e-06,
+    "neutron_TW": 237.86992668109332,
+    "verdict": "not a sustained mode: no blade temperature closes (flown as surge or emergency through FD-S1)"
+   }
+  ],
+  "note": "Sustained acceleration at the canon exhaust velocity is a power problem: every row needs P_jet = a g m ve / 2. The drive district allocation is fixed (1,120 t), so the required specific power, cage strength and absorbed fraction are the outputs."
+ },
+ "modes": {
+  "evidence": "THEORY (F = 2P/ve, mdot = 2P/ve^2, rocket equation) + FICTION FD-S1 + PROPOSED eta_mix",
+  "jet_W": 926625885688626.1,
+  "rows": [
+   {
+    "mode": "cruise",
+    "mass_case": "departure",
+    "accel_g": 0.5,
+    "thrust_MN": 96.5176377596035,
+    "ve_km_s": 19201.172079999997,
+    "ve_over_canon": 1.0,
+    "mass_flow_kg_s": 5.026653443730999,
+    "duration_s": null,
+    "propellant_t": null,
+    "dv_km_s": null,
+    "fusion_TW": 1158.2823571107824,
+    "jet_TW": 926.6258856886261,
+    "eta_mix": 1.0,
+    "exhaust_loss_TW": 0.0,
+    "core_absorbed_GW": 46.33129428443131,
+    "regen_capacity_GW": 0.20106613774923995,
+    "wall_fraction_allowed": 2.1698739572747503e-07,
+    "force_per_assembly_MN": 24.129409439900876,
+    "throat_B_T_r1p5m": 2.929051993159463,
+    "neutron_TW": 8.680415007229442,
+    "note": "canon ve, efficient: the burn the mission is planned on"
+   },
+   {
+    "mode": "cruise",
+    "mass_case": "end of mission",
+    "accel_g": 1.0526531539696966,
+    "thrust_MN": 96.5176377596035,
+    "ve_km_s": 19201.172079999997,
+    "ve_over_canon": 1.0,
+    "mass_flow_kg_s": 5.026653443730999,
+    "duration_s": null,
+    "propellant_t": null,
+    "dv_km_s": null,
+    "fusion_TW": 1158.2823571107824,
+    "jet_TW": 926.6258856886261,
+    "eta_mix": 1.0,
+    "exhaust_loss_TW": 0.0,
+    "core_absorbed_GW": 46.33129428443131,
+    "regen_capacity_GW": 0.20106613774923995,
+    "wall_fraction_allowed": 2.1698739572747503e-07,
+    "force_per_assembly_MN": 24.129409439900876,
+    "throat_B_T_r1p5m": 2.929051993159463,
+    "neutron_TW": 8.680415007229442,
+    "note": "canon ve, efficient: the burn the mission is planned on"
+   },
+   {
+    "mode": "ordinary 1.5 g",
+    "mass_case": "departure",
+    "accel_g": 1.5,
+    "thrust_MN": 289.5529132788105,
+    "ve_km_s": 5888.359437866667,
+    "ve_over_canon": 0.3066666666666667,
+    "mass_flow_kg_s": 49.17378368867281,
+    "duration_s": 21600.0,
+    "propellant_t": 1062.1537276753327,
+    "dv_km_s": 326.6293764924791,
+    "fusion_TW": 1158.2823571107824,
+    "jet_TW": 926.6258856886261,
+    "eta_mix": 0.92,
+    "exhaust_loss_TW": 74.13007085509005,
+    "core_absorbed_GW": 46.33129428443131,
+    "regen_capacity_GW": 1.9669513475469125,
+    "wall_fraction_allowed": 2.1227027842905166e-06,
+    "force_per_assembly_MN": 72.38822831970262,
+    "throat_B_T_r1p5m": 5.073266870163077,
+    "neutron_TW": 8.680415007229442,
+    "note": "any time a lighter ship or a short leg calls for it"
+   },
+   {
+    "mode": "ordinary 1.5 g",
+    "mass_case": "end of mission",
+    "accel_g": 1.5,
+    "thrust_MN": 137.53481485656863,
+    "ve_km_s": 12396.800267955152,
+    "ve_over_canon": 0.6456272677680807,
+    "mass_flow_kg_s": 11.094380153246991,
+    "duration_s": 21600.0,
+    "propellant_t": 239.63861131013502,
+    "dv_km_s": 321.8782510105092,
+    "fusion_TW": 1158.2823571107824,
+    "jet_TW": 926.6258856886261,
+    "eta_mix": 0.92,
+    "exhaust_loss_TW": 74.13007085509005,
+    "core_absorbed_GW": 46.33129428443131,
+    "regen_capacity_GW": 0.44377520612987964,
+    "wall_fraction_allowed": 4.789151835533778e-07,
+    "force_per_assembly_MN": 34.38370371414216,
+    "throat_B_T_r1p5m": 3.4964720613983795,
+    "neutron_TW": 8.680415007229442,
+    "note": "any time a lighter ship or a short leg calls for it"
+   },
+   {
+    "mode": "surge 3 g",
+    "mass_case": "departure",
+    "accel_g": 3.0,
+    "thrust_MN": 579.105826557621,
+    "ve_km_s": 2944.1797189333333,
+    "ve_over_canon": 0.15333333333333335,
+    "mass_flow_kg_s": 196.69513475469125,
+    "duration_s": 3600.0,
+    "propellant_t": 708.1024851168885,
+    "dv_km_s": 107.86377331843998,
+    "fusion_TW": 1158.2823571107824,
+    "jet_TW": 926.6258856886261,
+    "eta_mix": 0.92,
+    "exhaust_loss_TW": 74.13007085509005,
+    "core_absorbed_GW": 46.33129428443131,
+    "regen_capacity_GW": 7.86780539018765,
+    "wall_fraction_allowed": 8.490811137162066e-06,
+    "force_per_assembly_MN": 144.77645663940524,
+    "throat_B_T_r1p5m": 7.174682813322728,
+    "neutron_TW": 8.680415007229442,
+    "note": "about an hour (owner envelope)"
+   },
+   {
+    "mode": "surge 3 g",
+    "mass_case": "end of mission",
+    "accel_g": 3.0,
+    "thrust_MN": 275.06962971313726,
+    "ve_km_s": 6198.400133977576,
+    "ve_over_canon": 0.32281363388404033,
+    "mass_flow_kg_s": 44.377520612987965,
+    "duration_s": 3600.0,
+    "propellant_t": 159.75907420675665,
+    "dv_km_s": 106.82711696942754,
+    "fusion_TW": 1158.2823571107824,
+    "jet_TW": 926.6258856886261,
+    "eta_mix": 0.92,
+    "exhaust_loss_TW": 74.13007085509005,
+    "core_absorbed_GW": 46.33129428443131,
+    "regen_capacity_GW": 1.7751008245195186,
+    "wall_fraction_allowed": 1.9156607342135114e-06,
+    "force_per_assembly_MN": 68.76740742828432,
+    "throat_B_T_r1p5m": 4.944758209688201,
+    "neutron_TW": 8.680415007229442,
+    "note": "about an hour (owner envelope)"
+   },
+   {
+    "mode": "emergency 10 g",
+    "mass_case": "departure",
+    "accel_g": 10.0,
+    "thrust_MN": 1930.3527551920697,
+    "ve_km_s": 883.2539156800001,
+    "ve_over_canon": 0.046000000000000006,
+    "mass_flow_kg_s": 2185.5014972743465,
+    "duration_s": 60.0,
+    "propellant_t": 131.1300898364608,
+    "dv_km_s": 5.9036762241284,
+    "fusion_TW": 1158.2823571107824,
+    "jet_TW": 926.6258856886261,
+    "eta_mix": 0.92,
+    "exhaust_loss_TW": 74.13007085509005,
+    "core_absorbed_GW": 46.33129428443131,
+    "regen_capacity_GW": 87.42005989097386,
+    "wall_fraction_allowed": 9.434234596846737e-05,
+    "force_per_assembly_MN": 482.5881887980174,
+    "throat_B_T_r1p5m": 13.099118732671615,
+    "neutron_TW": 8.680415007229442,
+    "note": "about 60 s (owner envelope)"
+   },
+   {
+    "mode": "emergency 10 g",
+    "mass_case": "end of mission",
+    "accel_g": 10.0,
+    "thrust_MN": 916.8987657104575,
+    "ve_km_s": 1859.520040193273,
+    "ve_over_canon": 0.0968440901652121,
+    "mass_flow_kg_s": 493.0835623665329,
+    "duration_s": 60.0,
+    "propellant_t": 29.585013741991975,
+    "dv_km_s": 5.893318898073727,
+    "fusion_TW": 1158.2823571107824,
+    "jet_TW": 926.6258856886261,
+    "eta_mix": 0.92,
+    "exhaust_loss_TW": 74.13007085509005,
+    "core_absorbed_GW": 46.33129428443131,
+    "regen_capacity_GW": 19.723342494661317,
+    "wall_fraction_allowed": 2.1285119269039012e-05,
+    "force_per_assembly_MN": 229.22469142761437,
+    "throat_B_T_r1p5m": 9.027852042850293,
+    "neutron_TW": 8.680415007229442,
+    "note": "about 60 s (owner envelope)"
+   }
+  ],
+  "overdrive": {
+   "fusion_factor": 1.5,
+   "duration_s": 60.0,
+   "extra_heat_TJ": 1.3899388285329393,
+   "lithium_accumulator_t": 69.49694142664696,
+   "graphite_sink_t": 772.1882380738551,
+   "recovery_s_on_hot_reserve": 281.3325663743224,
+   "recovery_s_at_30pct_throttle": 42.85714285714286,
+   "thrust_gain": 1.5,
+   "note": "Not needed for 10 g at the design power (FD-S1 alone gives it). Kept as the transient-storage case the brief asks for: storage is finite and must be recovered before the next event."
+  },
+  "findings": [
+   "Surge and emergency do not add core heat at constant jet power; the cost is reaction mass, nozzle force and structure.",
+   "Mixing losses (1 - eta_mix) leave as hotter, more divergent exhaust, not as wall heat; the walls may take only the fraction the injected hydrogen can carry regeneratively (wall_fraction_allowed, ~1e-4 of jet power at 10 g).",
+   "10 g at departure needs ve 883 km/s and 2186 kg/s: 131 t of hydrogen for 60 s; each assembly carries 483 MN.",
+   "An hour at 3 g costs 708 t at departure, 160 t at the end of the mission.",
+   "No thermal storage is needed for FD-S1 at constant power; storage only enters if the core is overdriven (overdrive)."
+  ]
+ },
+ "mission": {
+  "evidence": "THEORY (rocket equation) + WSI tanks (fixed) + CANON ve and 0.016 c",
+  "reserve": [
+   {
+    "mode": "surge 3 g",
+    "count": 1,
+    "t": 708.1024851168885
+   },
+   {
+    "mode": "emergency 10 g",
+    "count": 1,
+    "t": 131.1300898364608
+   }
+  ],
+  "reserve_t": 839.2325749533493,
+  "cases": [
+   {
+    "case": "WSI-1.1 (reference)",
+    "dry_t": 5814.59107234105,
+    "departure_t": 16355.958346052554,
+    "reserve_t": 0.0,
+    "mission_dv_Mm_s": 19.186655726483032,
+    "four_burn_v_c": 0.015999948643206887,
+    "full_burns_at_0016c": 3.999987160801722,
+    "ve_needed_for_four_burns_Mm_s": 19.2012337121117,
+    "ve_uplift": 3.209809872339875e-06,
+    "outbound_c": 0.016,
+    "return_c": 0.015999897286413777,
+    "ve_needed_over_ceiling": 0.807789031058606,
+    "farm_growth_for_four_burns": {
+     "propellant_extra_t": 0.06879024720183224,
+     "tankage_extra_t": 0.009515203277431132,
+     "departure_t": 16356.036651503033,
+     "propellant_share_of_wsi": 6.525761306624147e-06
+    }
+   },
+   {
+    "case": "compact, no surge reserve",
+    "dry_t": 9142.784955207988,
+    "departure_t": 19684.15222891949,
+    "reserve_t": 0.0,
+    "mission_dv_Mm_s": 14.294554637285207,
+    "four_burn_v_c": 0.011920375459616472,
+    "full_burns_at_0016c": 2.980093864904118,
+    "ve_needed_for_four_burns_Mm_s": 25.772573550286847,
+    "ve_uplift": 0.3422396009424675,
+    "outbound_c": 0.016,
+    "return_c": 0.007840750919232945,
+    "ve_needed_over_ceiling": 1.0842429464800922,
+    "farm_growth_for_four_burns": {
+     "propellant_extra_t": 7490.123968413063,
+     "tankage_extra_t": 1036.0487864435404,
+     "departure_t": 28210.324983776096,
+     "propellant_share_of_wsi": 0.7105478343678081
+    }
+   },
+   {
+    "case": "compact, surge reserve held",
+    "dry_t": 9142.784955207988,
+    "departure_t": 19684.152228919495,
+    "reserve_t": 839.2325749533493,
+    "mission_dv_Mm_s": 12.644074565113842,
+    "four_burn_v_c": 0.010544023229825417,
+    "full_burns_at_0016c": 2.636005807456354,
+    "ve_needed_for_four_burns_Mm_s": 29.13676749222097,
+    "ve_uplift": 0.517447339715783,
+    "outbound_c": 0.016,
+    "return_c": 0.0050880464596508345,
+    "ve_needed_over_ceiling": 1.2257733817319698,
+    "farm_growth_for_four_burns": {
+     "propellant_extra_t": 10479.284237154145,
+     "tankage_extra_t": 1449.5153568200237,
+     "departure_t": 31612.95182289366,
+     "propellant_share_of_wsi": 0.9941134154568847
+    }
+   }
+  ],
+  "ve_ceiling_Mm_s": 23.77010948879625,
+  "ve_ceiling_note": "pure reacted D-He3 exhaust at the canon directed efficiency (sqrt(2 eta eps), no hydrogen, full burn-up): no exhaust velocity of this drive can exceed it; the canon 19.2 Mm/s is 81 % of it",
+  "options": [
+   "A: cruise exhaust velocity uplift: bounded by the D-He3 ceiling (see ve_ceiling): only a few per cent are available",
+   "B: mission-dependent loading: the maximum reference velocity stays 0.016 c; a full-return mission carries the surge reserve only on the legs that need it (the reserve is spent or kept per leg)",
+   "C: a lighter dry ship (MAT2, smaller FORTRESS-F) recovers part of the gap"
+  ],
+  "note": "The tank envelope is fixed (brief 5, 18): the propellant is the WSI-1.1 load. A heavier dry ship reaches a lower four-burn velocity; this is reported, not hidden, and 0.016 c is not reduced."
+ },
+ "concepts": {
+  "A": {
+   "name": "Crown Core",
+   "idea": "One Fiji Lattice Core on the axis just aft of the thrust ring, closed aft by a shadow crown (collar) with four channel ports; the four full-size Vertex assemblies keep their 24 m pitch and move aft into the collar's shadow; each takes its channel at the nose, where the target launcher was, and mixes it with reaction mass in the former burn chamber",
+   "lattice_state_K": 1000.0,
+   "field": {
+    "core_TJ": 1.616847497886717,
+    "channels_TJ": 0.39123564216545687,
+    "nozzles_TJ": 0.234,
+    "B_T": 131.70096021947873,
+    "beta": 0.9,
+    "plasma_length_m": 9.938630651758128,
+    "plasma_radius_m": 2.05,
+    "plasma_volume_m3": 131.21519980028955
+   },
+   "geometry": {
+    "key": "A",
+    "plasma_x": [
+     -188.1324306517581,
+     -178.19379999999998
+    ],
+    "plasma_radius_m": 2.05,
+    "radii": {
+     "tip": 2.5,
+     "lattice": [
+      2.95,
+      3.5
+     ],
+     "root": 3.6,
+     "band": [
+      3.6,
+      3.95
+     ],
+     "seed": 4.5
+    },
+    "beta": 0.9,
+    "B_T": 131.70096021947873,
+    "shield_x": [
+     -173.19379999999998,
+     -169.4938
+    ],
+    "collar_x": [
+     -193.6324306517581,
+     -192.1324306517581
+    ],
+    "manifold_x": [
+     -197.6324306517581,
+     -193.6324306517581
+    ],
+    "assembly": {
+     "pitch_m": 24.0,
+     "cant_deg": 2.0,
+     "scale": 1.0,
+     "front_x": -200.6324306517581,
+     "collar_x": -210.53243065175812,
+     "mixing_x": -219.4224306517581,
+     "aft_x": -232.81243065175812,
+     "max_radius_m": 11.44,
+     "length_m": 31.93,
+     "azimuth_deg": [
+      45,
+      135,
+      225,
+      315
+     ],
+     "shift_from_wsi_m": -32.79243065175811
+    },
+    "arm": "straight",
+    "arm_entry_x": -200.6324306517581,
+    "sleeve_r_m": null,
+    "outer_radius_m": 35.44,
+    "aft_x": -232.81243065175812,
+    "overall_length_m": 420.5124306517581,
+    "envelope": {
+     "length_m": 390.0,
+     "excess_m": 30.51243065175811,
+     "width_m": 90.0,
+     "stern_diameter_m": 70.88,
+     "note": "WSI-1.1 envelope 390 x 90 x 90 m (brief); the core, its shield, the shadow collar and the 32 m assemblies stand in series behind the thrust ring, which costs length; growth here is quantified, not adopted"
+    },
+    "shield_radius_m": 8.0,
+    "collar_radius_m": 10.0,
+    "shield_core_radius_m": 4.168276161532857,
+    "blade_sweep_m": 40.0
+   },
+   "shield": {
+    "ship_cone": [
+     {
+      "item": "habitat rings",
+      "r_needed_m": 3.8201178747971216
+     },
+     {
+      "item": "T-A farm",
+      "r_needed_m": 3.868276161532857
+     },
+     {
+      "item": "Brow",
+      "r_needed_m": 3.816917961736838
+     }
+    ],
+    "r_core_m": 4.168276161532857,
+    "blade_share_target": 2.966068990159944e-05,
+    "chosen": {
+     "R_core_m": 4.168276161532857,
+     "R_outer_m": 8.0,
+     "sweep_m": 40.0,
+     "blade_share": 1e-05,
+     "shield_t": 357.42562952627964,
+     "blade_area_lost_m2": 1830.0,
+     "blade_area_lost_share": 0.11607661056297155,
+     "cost_kg": 606826.7870118048
+    },
+    "trials": [
+     {
+      "R_outer_m": 4.168276161532857,
+      "sweep_m": 0.0,
+      "blade_share": 0.00392,
+      "shield_t": 182.09116895697184,
+      "blade_area_lost_m2": 0.0
+     },
+     {
+      "R_outer_m": 4.168276161532857,
+      "sweep_m": 10.0,
+      "blade_share": 0.00276,
+      "shield_t": 182.09116895697184,
+      "blade_area_lost_m2": 457.5
+     },
+     {
+      "R_outer_m": 4.168276161532857,
+      "sweep_m": 20.0,
+      "blade_share": 0.00187,
+      "shield_t": 182.09116895697184,
+      "blade_area_lost_m2": 915.0
+     },
+     {
+      "R_outer_m": 4.168276161532857,
+      "sweep_m": 30.0,
+      "blade_share": 0.00129,
+      "shield_t": 182.09116895697184,
+      "blade_area_lost_m2": 1372.5
+     },
+     {
+      "R_outer_m": 4.168276161532857,
+      "sweep_m": 40.0,
+      "blade_share": 0.00085,
+      "shield_t": 182.09116895697184,
+      "blade_area_lost_m2": 1830.0
+     },
+     {
+      "R_outer_m": 4.168276161532857,
+      "sweep_m": 55.0,
+      "blade_share": 0.00044,
+      "shield_t": 182.09116895697184,
+      "blade_area_lost_m2": 2516.25
+     },
+     {
+      "R_outer_m": 4.168276161532857,
+      "sweep_m": 70.0,
+      "blade_share": 0.00022,
+      "shield_t": 182.09116895697184,
+      "blade_area_lost_m2": 3202.5
+     },
+     {
+      "R_outer_m": 8.0,
+      "sweep_m": 0.0,
+      "blade_share": 0.00163,
+      "shield_t": 357.42562952627964,
+      "blade_area_lost_m2": 0.0
+     },
+     {
+      "R_outer_m": 8.0,
+      "sweep_m": 10.0,
+      "blade_share": 0.00071,
+      "shield_t": 357.42562952627964,
+      "blade_area_lost_m2": 457.5
+     },
+     {
+      "R_outer_m": 8.0,
+      "sweep_m": 20.0,
+      "blade_share": 0.00024,
+      "shield_t": 357.42562952627964,
+      "blade_area_lost_m2": 915.0
+     },
+     {
+      "R_outer_m": 8.0,
+      "sweep_m": 30.0,
+      "blade_share": 6e-05,
+      "shield_t": 357.42562952627964,
+      "blade_area_lost_m2": 1372.5
+     },
+     {
+      "R_outer_m": 8.0,
+      "sweep_m": 40.0,
+      "blade_share": 1e-05,
+      "shield_t": 357.42562952627964,
+      "blade_area_lost_m2": 1830.0
+     },
+     {
+      "R_outer_m": 10.0,
+      "sweep_m": 0.0,
+      "blade_share": 0.00085,
+      "shield_t": 492.803140154771,
+      "blade_area_lost_m2": 0.0
+     },
+     {
+      "R_outer_m": 10.0,
+      "sweep_m": 10.0,
+      "blade_share": 0.00026,
+      "shield_t": 492.803140154771,
+      "blade_area_lost_m2": 457.5
+     },
+     {
+      "R_outer_m": 10.0,
+      "sweep_m": 20.0,
+      "blade_share": 4e-05,
+      "shield_t": 492.803140154771,
+      "blade_area_lost_m2": 915.0
+     },
+     {
+      "R_outer_m": 10.0,
+      "sweep_m": 30.0,
+      "blade_share": 0.0,
+      "shield_t": 492.803140154771,
+      "blade_area_lost_m2": 1372.5
+     },
+     {
+      "R_outer_m": 12.0,
+      "sweep_m": 0.0,
+      "blade_share": 0.00051,
+      "shield_t": 658.2645420340382,
+      "blade_area_lost_m2": 0.0
+     },
+     {
+      "R_outer_m": 12.0,
+      "sweep_m": 10.0,
+      "blade_share": 0.00011,
+      "shield_t": 658.2645420340382,
+      "blade_area_lost_m2": 457.5
+     },
+     {
+      "R_outer_m": 12.0,
+      "sweep_m": 20.0,
+      "blade_share": 0.0,
+      "shield_t": 658.2645420340382,
+      "blade_area_lost_m2": 915.0
+     },
+     {
+      "R_outer_m": 14.0,
+      "sweep_m": 0.0,
+      "blade_share": 0.00028,
+      "shield_t": 853.8098351640813,
+      "blade_area_lost_m2": 0.0
+     },
+     {
+      "R_outer_m": 14.0,
+      "sweep_m": 10.0,
+      "blade_share": 2e-05,
+      "shield_t": 853.8098351640813,
+      "blade_area_lost_m2": 457.5
+     }
+    ],
+    "areal_kg_m2": {
+     "crew_grade": 3336.0,
+     "heat_grade": 1197.0
+    }
+   },
+   "channel_length_m": 24.95125268912353,
+   "exposure_bare": {
+    "forward_shield": 0.120425,
+    "aft_collar": 0.1758375,
+    "hot_blades": 0.0015375,
+    "assemblies": 0.00025625,
+    "forward_ship_unshielded": 0.0,
+    "open_sky": 0.70194375
+   },
+   "exposure": {
+    "forward_shield": 0.120425,
+    "aft_collar": 0.1758375,
+    "hot_blades": 1.25e-05,
+    "assemblies": 0.00025625,
+    "forward_ship_unshielded": 0.0,
+    "open_sky": 0.70346875
+   },
+   "radiation": {
+    "radiated_TW": 156.2043716384794,
+    "in_sight_share": 0.29653125,
+    "intercept_TW": {
+     "forward_shield": 18.81091145456388,
+     "aft_collar": 27.466586197981115,
+     "hot_blades": 0.0019525546454809922,
+     "assemblies": 0.040027370232360346
+    },
+    "intercept_total_TW": 46.31947757742284,
+    "budget_GW": 46.33129428443131,
+    "rim_radiator_m2": 2060.884780754904,
+    "rim_radiator_GW": 8.045802972984383,
+    "gap_factor_drawn": 999.7449519338717,
+    "gap_factor_after_rims": 999.5712938676068,
+    "note": "Phase II drew 7.1 % of fusion power deposited (gap 1,775 x); FT-12/13 (approved working Track F) carry the remainder."
+   },
+   "masses_t": {
+    "core_field_system": 660.2935706786371,
+    "forward_shield": 357.42562952627964,
+    "aft_collar": 376.04864063469824,
+    "curtain_sleeve": 0.0,
+    "distribution": 219.65712212023297,
+    "assemblies": 326.07669500226683,
+    "pylons": 0.0,
+    "barrel": 0.0,
+    "service": 60.0
+   },
+   "drive_total_t": 1999.5016579621147,
+   "allocation_t": 1120.0,
+   "over_allocation_t": 879.5016579621147,
+   "assembly_each_t": {
+    "structure": 26.628748750566707,
+    "nozzle_coils": 23.890425,
+    "mixing_injector": 22.0,
+    "shadow_collar": 3.0,
+    "services": 6.0
+   },
+   "silhouette": {
+    "outer_radius_m": 35.44,
+    "within_r37": true,
+    "overall_length_m": 420.5124306517581,
+    "length_change_m": 32.79243065175808,
+    "aft_x_prod": -232.81243065175812
+   },
+   "reuse": {
+    "direct": [
+     "L1-L4 magnetic nozzle loops, joints and segments",
+     "cage hoops and longerons (nozzle reaction structure)",
+     "lithium supply/return and armour panels",
+     "cryo feeds and coil leads",
+     "exchange rail, trunnions, handling posts, status lamps",
+     "cluster frame and cross-fire baffle (moved aft with the assemblies)"
+    ],
+    "adapted": [
+     "C1/C2 compression coils -> flux-receiver (throat) coils",
+     "LiH shield and shadow -> core-facing shadow collar",
+     "thrust structure -> FORTRESS nozzle pickup"
+    ],
+    "reinterpreted": [
+     "burn chamber -> FD-S1 mixing and exhaust-conditioning chamber",
+     "target launcher bore -> channel receiver: the core plasma enters where the targets did",
+     "driver optics -> reaction-mass injector head and gating optics"
+    ],
+    "replaced": [
+     "per-engine fusion (target, fuel, sabot, pulse pods): fusion happens only in the central core"
+    ]
+   },
+   "maintenance": "Each assembly keeps its own exchange rail and trunnions; the core is reached from the drive service bay at the thrust ring through a removable shield sector; the channels unbolt at the collar ports. Needs a drive-district MRU extension (none today, F3-02).",
+   "advantages": [
+    "the four big assemblies keep their pitch, size and look: the WSI-1.1 stern image stays",
+    "reuses the most production geometry",
+    "the core is visible between ring and crown; the shadow crown is a strong new element"
+   ],
+   "limitations": [
+    "the stern grows aft by the core length (local adjustment, within the brief)",
+    "the shadow crown is large and in sight of the burn",
+    "splayed channels turn the plasma flow ~60 deg outward (a fictional distribution requirement)"
+   ],
+   "fiction": [
+    "FT-P3-01 splayed magnetic channels (~60 deg, wall loss <= 5e-6 of the jet)",
+    "FT-P3-03 shadow crown with hot-faced rims"
+   ]
+  },
+  "B": {
+   "name": "Integrated Barrel",
+   "idea": "A shorter core (Fiji saturation state) forward, four 0.8-scale Vertex-derived assemblies pulled in close aft of it inside one armoured drive barrel; short straight channels from the manifold",
+   "lattice_state_K": 1100.0,
+   "field": {
+    "core_TJ": 1.4958915105246566,
+    "channels_TJ": 0.25280912351147383,
+    "nozzles_TJ": 0.11980800000000007,
+    "B_T": 150.0,
+    "beta": 0.9,
+    "plasma_length_m": 8.104923224739133,
+    "plasma_radius_m": 1.75,
+    "plasma_volume_m3": 77.97849973604613
+   },
+   "geometry": {
+    "key": "B",
+    "plasma_x": [
+     -182.79872322473912,
+     -174.69379999999998
+    ],
+    "plasma_radius_m": 1.75,
+    "radii": {
+     "tip": 2.2,
+     "lattice": [
+      2.6500000000000004,
+      3.2
+     ],
+     "root": 3.3000000000000003,
+     "band": [
+      3.3000000000000003,
+      3.6500000000000004
+     ],
+     "seed": 4.2
+    },
+    "beta": 0.9,
+    "B_T": 150.0,
+    "shield_x": [
+     -173.19379999999998,
+     -169.4938
+    ],
+    "collar_x": [
+     -184.79872322473912,
+     -183.59872322473913
+    ],
+    "manifold_x": [
+     -187.79872322473912,
+     -184.79872322473912
+    ],
+    "assembly": {
+     "pitch_m": 15.5,
+     "cant_deg": 4.0,
+     "scale": 0.8,
+     "front_x": -188.79872322473912,
+     "collar_x": -196.71872322473914,
+     "mixing_x": -203.8307232247391,
+     "aft_x": -214.54272322473912,
+     "max_radius_m": 9.152,
+     "length_m": 25.544,
+     "azimuth_deg": [
+      45,
+      135,
+      225,
+      315
+     ],
+     "shift_from_wsi_m": -20.958723224739117
+    },
+    "arm": "straight",
+    "arm_entry_x": -188.79872322473912,
+    "sleeve_r_m": null,
+    "outer_radius_m": 24.652,
+    "aft_x": -214.54272322473912,
+    "overall_length_m": 402.24272322473917,
+    "envelope": {
+     "length_m": 390.0,
+     "excess_m": 12.242723224739166,
+     "width_m": 90.0,
+     "stern_diameter_m": 49.304,
+     "note": "WSI-1.1 envelope 390 x 90 x 90 m (brief); the core, its shield, the shadow collar and the 32 m assemblies stand in series behind the thrust ring, which costs length; growth here is quantified, not adopted"
+    },
+    "shield_radius_m": 8.0,
+    "collar_radius_m": 6.0,
+    "shield_core_radius_m": 3.2543038237419113,
+    "blade_sweep_m": 30.0
+   },
+   "shield": {
+    "ship_cone": [
+     {
+      "item": "habitat rings",
+      "r_needed_m": 2.924920565534517
+     },
+     {
+      "item": "T-A farm",
+      "r_needed_m": 2.9543038237419115
+     },
+     {
+      "item": "Brow",
+      "r_needed_m": 2.9110443213800155
+     }
+    ],
+    "r_core_m": 3.2543038237419113,
+    "blade_share_target": 2.966068990159944e-05,
+    "chosen": {
+     "R_core_m": 3.2543038237419113,
+     "R_outer_m": 8.0,
+     "sweep_m": 30.0,
+     "blade_share": 0.0,
+     "shield_t": 311.8378336404019,
+     "blade_area_lost_m2": 1372.5,
+     "blade_area_lost_share": 0.08705745792222867,
+     "cost_kg": 498888.70175454573
+    },
+    "trials": [
+     {
+      "R_outer_m": 3.2543038237419113,
+      "sweep_m": 0.0,
+      "blade_share": 0.00353,
+      "shield_t": 110.99211001574325,
+      "blade_area_lost_m2": 0.0
+     },
+     {
+      "R_outer_m": 3.2543038237419113,
+      "sweep_m": 10.0,
+      "blade_share": 0.00232,
+      "shield_t": 110.99211001574325,
+      "blade_area_lost_m2": 457.5
+     },
+     {
+      "R_outer_m": 3.2543038237419113,
+      "sweep_m": 20.0,
+      "blade_share": 0.00148,
+      "shield_t": 110.99211001574325,
+      "blade_area_lost_m2": 915.0
+     },
+     {
+      "R_outer_m": 3.2543038237419113,
+      "sweep_m": 30.0,
+      "blade_share": 0.00099,
+      "shield_t": 110.99211001574325,
+      "blade_area_lost_m2": 1372.5
+     },
+     {
+      "R_outer_m": 3.2543038237419113,
+      "sweep_m": 40.0,
+      "blade_share": 0.00062,
+      "shield_t": 110.99211001574325,
+      "blade_area_lost_m2": 1830.0
+     },
+     {
+      "R_outer_m": 3.2543038237419113,
+      "sweep_m": 55.0,
+      "blade_share": 0.0003,
+      "shield_t": 110.99211001574325,
+      "blade_area_lost_m2": 2516.25
+     },
+     {
+      "R_outer_m": 3.2543038237419113,
+      "sweep_m": 70.0,
+      "blade_share": 0.00018,
+      "shield_t": 110.99211001574325,
+      "blade_area_lost_m2": 3202.5
+     },
+     {
+      "R_outer_m": 8.0,
+      "sweep_m": 0.0,
+      "blade_share": 0.00068,
+      "shield_t": 311.8378336404019,
+      "blade_area_lost_m2": 0.0
+     },
+     {
+      "R_outer_m": 8.0,
+      "sweep_m": 10.0,
+      "blade_share": 0.00017,
+      "shield_t": 311.8378336404019,
+      "blade_area_lost_m2": 457.5
+     },
+     {
+      "R_outer_m": 8.0,
+      "sweep_m": 20.0,
+      "blade_share": 7e-05,
+      "shield_t": 311.8378336404019,
+      "blade_area_lost_m2": 915.0
+     },
+     {
+      "R_outer_m": 8.0,
+      "sweep_m": 30.0,
+      "blade_share": 0.0,
+      "shield_t": 311.8378336404019,
+      "blade_area_lost_m2": 1372.5
+     },
+     {
+      "R_outer_m": 10.0,
+      "sweep_m": 0.0,
+      "blade_share": 0.00029,
+      "shield_t": 447.2153442688934,
+      "blade_area_lost_m2": 0.0
+     },
+     {
+      "R_outer_m": 10.0,
+      "sweep_m": 10.0,
+      "blade_share": 3e-05,
+      "shield_t": 447.2153442688934,
+      "blade_area_lost_m2": 457.5
+     },
+     {
+      "R_outer_m": 10.0,
+      "sweep_m": 20.0,
+      "blade_share": 0.0,
+      "shield_t": 447.2153442688934,
+      "blade_area_lost_m2": 915.0
+     },
+     {
+      "R_outer_m": 12.0,
+      "sweep_m": 0.0,
+      "blade_share": 0.00012,
+      "shield_t": 612.6767461481605,
+      "blade_area_lost_m2": 0.0
+     },
+     {
+      "R_outer_m": 12.0,
+      "sweep_m": 10.0,
+      "blade_share": 0.0,
+      "shield_t": 612.6767461481605,
+      "blade_area_lost_m2": 457.5
+     },
+     {
+      "R_outer_m": 14.0,
+      "sweep_m": 0.0,
+      "blade_share": 3e-05,
+      "shield_t": 808.2220392782036,
+      "blade_area_lost_m2": 0.0
+     },
+     {
+      "R_outer_m": 14.0,
+      "sweep_m": 10.0,
+      "blade_share": 0.0,
+      "shield_t": 808.2220392782036,
+      "blade_area_lost_m2": 457.5
+     }
+    ],
+    "areal_kg_m2": {
+     "crew_grade": 3336.0,
+     "heat_grade": 1197.0
+    }
+   },
+   "channel_length_m": 16.123030836190935,
+   "exposure_bare": {
+    "forward_shield": 0.22901875,
+    "aft_collar": 0.2061,
+    "hot_blades": 0.00084375,
+    "assemblies": 0.000225,
+    "forward_ship_unshielded": 0.0,
+    "open_sky": 0.5638125
+   },
+   "exposure": {
+    "forward_shield": 0.22901875,
+    "aft_collar": 0.2061,
+    "hot_blades": 0.0,
+    "assemblies": 0.000225,
+    "forward_ship_unshielded": 0.0,
+    "open_sky": 0.56465625
+   },
+   "radiation": {
+    "radiated_TW": 156.2043716384794,
+    "in_sight_share": 0.43534375,
+    "intercept_TW": {
+     "forward_shield": 35.77372993718,
+     "aft_collar": 32.1937209946906,
+     "hot_blades": 0.0,
+     "assemblies": 0.03514598361865786
+    },
+    "intercept_total_TW": 68.00259691548926,
+    "budget_GW": 46.33129428443131,
+    "rim_radiator_m2": 1256.6370614359173,
+    "rim_radiator_GW": 4.905977422551453,
+    "gap_factor_drawn": 1467.7465407725542,
+    "gap_factor_after_rims": 1467.6406517077585,
+    "note": "Phase II drew 7.1 % of fusion power deposited (gap 1,775 x); FT-12/13 (approved working Track F) carry the remainder."
+   },
+   "masses_t": {
+    "core_field_system": 610.8971613730944,
+    "forward_shield": 311.8378336404019,
+    "aft_collar": 135.37751062849136,
+    "curtain_sleeve": 0.0,
+    "distribution": 141.9383065635523,
+    "assemblies": 222.1395864018135,
+    "pylons": 0.0,
+    "barrel": 160.56751972365572,
+    "service": 60.0
+   },
+   "drive_total_t": 1642.7579183310093,
+   "allocation_t": 1120.0,
+   "over_allocation_t": 522.7579183310093,
+   "assembly_each_t": {
+    "structure": 21.30299900045337,
+    "nozzle_coils": 12.231897600000005,
+    "mixing_injector": 14.080000000000004,
+    "shadow_collar": 1.9200000000000004,
+    "services": 6.0
+   },
+   "silhouette": {
+    "outer_radius_m": 24.652,
+    "within_r37": true,
+    "overall_length_m": 402.24272322473917,
+    "length_change_m": 14.522723224739138,
+    "aft_x_prod": -214.54272322473912
+   },
+   "reuse": {
+    "direct": [
+     "L1-L4 nozzle loops (scaled 0.8)",
+     "lithium armour panels",
+     "cryo and leads"
+    ],
+    "adapted": [
+     "C1/C2 -> throat coils",
+     "cage hoops -> barrel frames"
+    ],
+    "reinterpreted": [
+     "burn chamber -> mixing chamber",
+     "launcher -> injector"
+    ],
+    "replaced": [
+     "per-engine fusion",
+     "individual cage longerons (the barrel carries them)",
+     "cross-fire baffle (inside the barrel)"
+    ]
+   },
+   "maintenance": "One barrel: access through four service doors between the assemblies; whole-assembly exchange needs the barrel opened. Tightest.",
+   "advantages": [
+    "shortest channels and least stored field in the distribution",
+    "the barrel and aft collar keep the assemblies out of the core's sight",
+    "smallest district"
+   ],
+   "limitations": [
+    "assemblies smaller, close together and partly hidden: the four-engine image weakens",
+    "the saturation state removes the Fiji margin (heat-controlled law at its plateau)",
+    "tightest maintenance access"
+   ],
+   "fiction": [
+    "FT-P3-01 (straight channels, easiest)",
+    "operation at the Fiji saturation plateau (no amplification margin)"
+   ]
+  },
+  "C": {
+   "name": "Open Lattice Crown",
+   "idea": "The core as an open lantern (lattice vanes, hoop bands and seed rings visible, no sleeve) forward of four full-size assemblies carried aft on canted thrust pylons; distribution arcs as coil trains",
+   "lattice_state_K": 1000.0,
+   "field": {
+    "core_TJ": 1.616847497886717,
+    "channels_TJ": 0.42534944765564464,
+    "nozzles_TJ": 0.234,
+    "B_T": 131.70096021947873,
+    "beta": 0.9,
+    "plasma_length_m": 9.938630651758128,
+    "plasma_radius_m": 2.05,
+    "plasma_volume_m3": 131.21519980028955
+   },
+   "geometry": {
+    "key": "C",
+    "plasma_x": [
+     -193.1324306517581,
+     -183.19379999999998
+    ],
+    "plasma_radius_m": 2.05,
+    "radii": {
+     "tip": 2.5,
+     "lattice": [
+      2.95,
+      3.5
+     ],
+     "root": 3.6,
+     "band": [
+      3.6,
+      3.95
+     ],
+     "seed": 4.5
+    },
+    "beta": 0.9,
+    "B_T": 131.70096021947873,
+    "shield_x": [
+     -173.19379999999998,
+     -169.4938
+    ],
+    "collar_x": [
+     -202.6324306517581,
+     -201.1324306517581
+    ],
+    "manifold_x": [
+     -206.6324306517581,
+     -202.6324306517581
+    ],
+    "assembly": {
+     "pitch_m": 26.0,
+     "cant_deg": 3.0,
+     "scale": 1.0,
+     "front_x": -210.6324306517581,
+     "collar_x": -220.53243065175812,
+     "mixing_x": -229.4224306517581,
+     "aft_x": -242.81243065175812,
+     "max_radius_m": 11.44,
+     "length_m": 31.93,
+     "azimuth_deg": [
+      45,
+      135,
+      225,
+      315
+     ],
+     "shift_from_wsi_m": -42.79243065175811
+    },
+    "arm": "arc",
+    "arm_entry_x": -210.6324306517581,
+    "sleeve_r_m": null,
+    "outer_radius_m": 37.44,
+    "aft_x": -242.81243065175812,
+    "overall_length_m": 430.5124306517581,
+    "envelope": {
+     "length_m": 390.0,
+     "excess_m": 40.51243065175811,
+     "width_m": 90.0,
+     "stern_diameter_m": 74.88,
+     "note": "WSI-1.1 envelope 390 x 90 x 90 m (brief); the core, its shield, the shadow collar and the 32 m assemblies stand in series behind the thrust ring, which costs length; growth here is quantified, not adopted"
+    },
+    "shield_radius_m": 8.0,
+    "collar_radius_m": 12.0,
+    "shield_core_radius_m": 4.731772449022588,
+    "blade_sweep_m": 55.0
+   },
+   "shield": {
+    "ship_cone": [
+     {
+      "item": "habitat rings",
+      "r_needed_m": 4.365988972508104
+     },
+     {
+      "item": "T-A farm",
+      "r_needed_m": 4.4317724490225885
+     },
+     {
+      "item": "Brow",
+      "r_needed_m": 4.376278898556691
+     }
+    ],
+    "r_core_m": 4.731772449022588,
+    "blade_share_target": 2.966068990159944e-05,
+    "chosen": {
+     "R_core_m": 4.731772449022588,
+     "R_outer_m": 8.0,
+     "sweep_m": 55.0,
+     "blade_share": 0.0,
+     "shield_t": 391.1267309730046,
+     "blade_area_lost_m2": 2516.25,
+     "blade_area_lost_share": 0.1596053395240859,
+     "cost_kg": 734053.3225156015
+    },
+    "trials": [
+     {
+      "R_outer_m": 4.731772449022588,
+      "sweep_m": 0.0,
+      "blade_share": 0.00309,
+      "shield_t": 234.65165255971817,
+      "blade_area_lost_m2": 0.0
+     },
+     {
+      "R_outer_m": 4.731772449022588,
+      "sweep_m": 10.0,
+      "blade_share": 0.00224,
+      "shield_t": 234.65165255971817,
+      "blade_area_lost_m2": 457.5
+     },
+     {
+      "R_outer_m": 4.731772449022588,
+      "sweep_m": 20.0,
+      "blade_share": 0.00158,
+      "shield_t": 234.65165255971817,
+      "blade_area_lost_m2": 915.0
+     },
+     {
+      "R_outer_m": 4.731772449022588,
+      "sweep_m": 30.0,
+      "blade_share": 0.00116,
+      "shield_t": 234.65165255971817,
+      "blade_area_lost_m2": 1372.5
+     },
+     {
+      "R_outer_m": 4.731772449022588,
+      "sweep_m": 40.0,
+      "blade_share": 0.00071,
+      "shield_t": 234.65165255971817,
+      "blade_area_lost_m2": 1830.0
+     },
+     {
+      "R_outer_m": 4.731772449022588,
+      "sweep_m": 55.0,
+      "blade_share": 0.00044,
+      "shield_t": 234.65165255971817,
+      "blade_area_lost_m2": 2516.25
+     },
+     {
+      "R_outer_m": 4.731772449022588,
+      "sweep_m": 70.0,
+      "blade_share": 0.00025,
+      "shield_t": 234.65165255971817,
+      "blade_area_lost_m2": 3202.5
+     },
+     {
+      "R_outer_m": 8.0,
+      "sweep_m": 0.0,
+      "blade_share": 0.00189,
+      "shield_t": 391.1267309730046,
+      "blade_area_lost_m2": 0.0
+     },
+     {
+      "R_outer_m": 8.0,
+      "sweep_m": 10.0,
+      "blade_share": 0.00113,
+      "shield_t": 391.1267309730046,
+      "blade_area_lost_m2": 457.5
+     },
+     {
+      "R_outer_m": 8.0,
+      "sweep_m": 20.0,
+      "blade_share": 0.00055,
+      "shield_t": 391.1267309730046,
+      "blade_area_lost_m2": 915.0
+     },
+     {
+      "R_outer_m": 8.0,
+      "sweep_m": 30.0,
+      "blade_share": 0.00025,
+      "shield_t": 391.1267309730046,
+      "blade_area_lost_m2": 1372.5
+     },
+     {
+      "R_outer_m": 8.0,
+      "sweep_m": 40.0,
+      "blade_share": 3e-05,
+      "shield_t": 391.1267309730046,
+      "blade_area_lost_m2": 1830.0
+     },
+     {
+      "R_outer_m": 8.0,
+      "sweep_m": 55.0,
+      "blade_share": 0.0,
+      "shield_t": 391.1267309730046,
+      "blade_area_lost_m2": 2516.25
+     },
+     {
+      "R_outer_m": 10.0,
+      "sweep_m": 0.0,
+      "blade_share": 0.00117,
+      "shield_t": 526.504241601496,
+      "blade_area_lost_m2": 0.0
+     },
+     {
+      "R_outer_m": 10.0,
+      "sweep_m": 10.0,
+      "blade_share": 0.00056,
+      "shield_t": 526.504241601496,
+      "blade_area_lost_m2": 457.5
+     },
+     {
+      "R_outer_m": 10.0,
+      "sweep_m": 20.0,
+      "blade_share": 0.00018,
+      "shield_t": 526.504241601496,
+      "blade_area_lost_m2": 915.0
+     },
+     {
+      "R_outer_m": 10.0,
+      "sweep_m": 30.0,
+      "blade_share": 5e-05,
+      "shield_t": 526.504241601496,
+      "blade_area_lost_m2": 1372.5
+     },
+     {
+      "R_outer_m": 10.0,
+      "sweep_m": 40.0,
+      "blade_share": 0.0,
+      "shield_t": 526.504241601496,
+      "blade_area_lost_m2": 1830.0
+     },
+     {
+      "R_outer_m": 12.0,
+      "sweep_m": 0.0,
+      "blade_share": 0.00083,
+      "shield_t": 691.9656434807632,
+      "blade_area_lost_m2": 0.0
+     },
+     {
+      "R_outer_m": 12.0,
+      "sweep_m": 10.0,
+      "blade_share": 0.00029,
+      "shield_t": 691.9656434807632,
+      "blade_area_lost_m2": 457.5
+     },
+     {
+      "R_outer_m": 12.0,
+      "sweep_m": 20.0,
+      "blade_share": 6e-05,
+      "shield_t": 691.9656434807632,
+      "blade_area_lost_m2": 915.0
+     },
+     {
+      "R_outer_m": 12.0,
+      "sweep_m": 30.0,
+      "blade_share": 1e-05,
+      "shield_t": 691.9656434807632,
+      "blade_area_lost_m2": 1372.5
+     },
+     {
+      "R_outer_m": 14.0,
+      "sweep_m": 0.0,
+      "blade_share": 0.00052,
+      "shield_t": 887.5109366108063,
+      "blade_area_lost_m2": 0.0
+     },
+     {
+      "R_outer_m": 14.0,
+      "sweep_m": 10.0,
+      "blade_share": 0.00015,
+      "shield_t": 887.5109366108063,
+      "blade_area_lost_m2": 457.5
+     },
+     {
+      "R_outer_m": 14.0,
+      "sweep_m": 20.0,
+      "blade_share": 0.0,
+      "shield_t": 887.5109366108063,
+      "blade_area_lost_m2": 915.0
+     }
+    ],
+    "areal_kg_m2": {
+     "crew_grade": 3336.0,
+     "heat_grade": 1197.0
+    }
+   },
+   "channel_length_m": 27.126878039263055,
+   "exposure_bare": {
+    "forward_shield": 0.062525,
+    "aft_collar": 0.13794375,
+    "hot_blades": 0.001675,
+    "assemblies": 0.00025625,
+    "forward_ship_unshielded": 0.0,
+    "open_sky": 0.7976
+   },
+   "exposure": {
+    "forward_shield": 0.062525,
+    "aft_collar": 0.13794375,
+    "hot_blades": 6.25e-06,
+    "assemblies": 0.00025625,
+    "forward_ship_unshielded": 0.0,
+    "open_sky": 0.79926875
+   },
+   "radiation": {
+    "radiated_TW": 156.2043716384794,
+    "in_sight_share": 0.20073125,
+    "intercept_TW": {
+     "forward_shield": 9.766678336695922,
+     "aft_collar": 21.54741679020549,
+     "hot_blades": 0.0009762773227404961,
+     "assemblies": 0.040027370232360346
+    },
+    "intercept_total_TW": 31.35509877445651,
+    "budget_GW": 46.33129428443131,
+    "rim_radiator_m2": 2613.805087786708,
+    "rim_radiator_GW": 10.204433038907027,
+    "gap_factor_drawn": 676.7585334863559,
+    "gap_factor_after_rims": 676.5382842315809,
+    "note": "Phase II drew 7.1 % of fusion power deposited (gap 1,775 x); FT-12/13 (approved working Track F) carry the remainder."
+   },
+   "masses_t": {
+    "core_field_system": 660.2935706786371,
+    "forward_shield": 391.1267309730046,
+    "aft_collar": 541.5100425139655,
+    "curtain_sleeve": 0.0,
+    "distribution": 238.81013255933567,
+    "assemblies": 326.07669500226683,
+    "pylons": 112.08593273022754,
+    "barrel": 0.0,
+    "service": 60.0
+   },
+   "drive_total_t": 2329.903104457437,
+   "allocation_t": 1120.0,
+   "over_allocation_t": 1209.9031044574372,
+   "assembly_each_t": {
+    "structure": 26.628748750566707,
+    "nozzle_coils": 23.890425,
+    "mixing_injector": 22.0,
+    "shadow_collar": 3.0,
+    "services": 6.0
+   },
+   "silhouette": {
+    "outer_radius_m": 37.44,
+    "within_r37": false,
+    "overall_length_m": 430.5124306517581,
+    "length_change_m": 42.79243065175808,
+    "aft_x_prod": -242.81243065175812
+   },
+   "reuse": {
+    "direct": [
+     "complete assemblies at full scale",
+     "L1-L4 loops",
+     "cage hoops and longerons",
+     "lithium, cryo, service hardware"
+    ],
+    "adapted": [
+     "C1/C2 -> throat coils",
+     "trunnions -> pylon heads"
+    ],
+    "reinterpreted": [
+     "burn chamber -> mixing chamber",
+     "launcher -> injector"
+    ],
+    "replaced": [
+     "per-engine fusion",
+     "cluster hub and baffle (open lattice instead)"
+    ]
+   },
+   "maintenance": "Everything open: lattice vanes and hoop bands replaceable from outside by drones and the MRU; pylons give free access to each assembly. Best access.",
+   "advantages": [
+    "most expressive: the Fiji core is visible as a lantern of lattice vanes and cage hoops",
+    "the assemblies sit in the aft collar's shadow: least hardware in sight of the burn",
+    "best maintenance access"
+   ],
+   "limitations": [
+    "the ship grows aft (assemblies behind the core)",
+    "pylons carry the full emergency thrust in bending-free struts only if canted along the load",
+    "open core needs the largest forward shield ring"
+   ],
+   "fiction": [
+    "FT-P3-01 long arcs",
+    "FT-P3-03 (smallest: the standoff does most of the work)",
+    "open-cage stability without shroud"
+   ]
+  }
+ },
+ "dose": {
+  "evidence": "THEORY + LITERATURE (ICRP 74 recalled) + ESTIMATE",
+  "mission_fusion_J": 2.381333446518457e+21,
+  "by_concept": {
+   "A": {
+    "distance_m": 243.56931532587907,
+    "unshielded_Sv": 2439353597646.097,
+    "attenuation_needed": 1.8447510046687634e-14,
+    "LiH_m": 3.162384699035074
+   },
+   "B": {
+    "distance_m": 239.15246161236956,
+    "unshielded_Sv": 2530289410764.6357,
+    "attenuation_needed": 1.7784526864221955e-14,
+    "LiH_m": 3.1660447592944148
+   },
+   "C": {
+    "distance_m": 248.56931532587907,
+    "unshielded_Sv": 2342204854359.2817,
+    "attenuation_needed": 1.9212666183423957e-14,
+    "LiH_m": 3.1583206636328067
+   }
+  },
+  "note": "The design acceleration does not change the dose: the same propellant releases the same fusion energy at any power."
+ },
+ "crew": {
+  "evidence": "IMPORTED lab/studies/human-acceleration (headline limits, main c1a7672)",
+  "rows": [
+   {
+    "regime": "cruise 0.5 g (days)",
+    "accel_g": 0.5,
+    "upright:natural": {
+     "limit_g": 1.28,
+     "ok": true
+    },
+    "couch:natural": {
+     "limit_g": 1.84,
+     "ok": true
+    },
+    "couch:stack": {
+     "limit_g": 5.16,
+     "ok": true
+    },
+    "upright:stack": {
+     "limit_g": 2.85,
+     "ok": true
+    }
+   },
+   {
+    "regime": "ordinary 1.5 g (days)",
+    "accel_g": 1.5,
+    "upright:natural": {
+     "limit_g": 1.28,
+     "ok": false
+    },
+    "couch:natural": {
+     "limit_g": 1.84,
+     "ok": true
+    },
+    "couch:stack": {
+     "limit_g": 5.16,
+     "ok": true
+    },
+    "upright:stack": {
+     "limit_g": 2.85,
+     "ok": true
+    }
+   },
+   {
+    "regime": "surge 3 g (1 h)",
+    "accel_g": 3.0,
+    "upright:natural": {
+     "limit_g": 2.11,
+     "ok": false
+    },
+    "couch:natural": {
+     "limit_g": 4.11,
+     "ok": true
+    },
+    "couch:stack": {
+     "limit_g": 8.49,
+     "ok": true
+    },
+    "upright:stack": {
+     "limit_g": 8.14,
+     "ok": true
+    }
+   },
+   {
+    "regime": "emergency 10 g (60 s)",
+    "accel_g": 10.0,
+    "upright:natural": {
+     "limit_g": 3.89,
+     "ok": false
+    },
+    "couch:natural": {
+     "limit_g": 9.6,
+     "ok": false
+    },
+    "couch:stack": {
+     "limit_g": 18.01,
+     "ok": true
+    },
+    "upright:stack": {
+     "limit_g": 10.47,
+     "ok": true
+    }
+   }
+  ],
+  "requirements": [
+   "Cruise to 0.5 g: unmodified crew, ordinary work upright (limit 1.28 g for a week).",
+   "Ordinary 1.5 g for days: crew on couches (natural 1.84 g a week lying) or Burn Stack upright (2.85 g); rings stopped and locked, burn stays set.",
+   "Surge 3 g for an hour: natural crew on couches (4.1 g for an hour); upright work needs the Burn Stack (8.1 g).",
+   "Emergency 10 g for 60 s: beyond the natural couch limit (9.6 g for 60 s): the Burn Stack crew on couches (18 g). This is a fictional capability, not a medical fact.",
+   "Onset: the ship ramps 0.5 g/s (20 s to 10 g), the structure carries the DLF (FORTRESS-F); the crew is in couches before the ramp (emergency procedure: 60 s warning at 1.5 g, couch, lock, ramp)."
+  ],
+  "procedure": [
+   "ALERT: Burn Watch, rings to lock (spin-down already part of every burn: the rings are stopped in any burn)",
+   "CREW: couches in the refuge and the rings' couch bays, restraint, Burnmod readiness check",
+   "FORTRESS: burn stays tensioned, tank compartments isolated, mounts at 10 g limit",
+   "DRIVE: FD-S1 injectors primed (hydrogen manifold pressurised), nozzle field to emergency current",
+   "RAMP: 0.5 g/s to 10 g, hold <= 60 s, ramp down; recovery before the next event"
+  ]
+ },
+ "proposals": [
+  {
+   "id": "FT-P3-01",
+   "name": "Splayed magnetic distribution",
+   "klass": "SPECULATIVE future engineering",
+   "requirement": "carry the core plasma from one aft manifold through the collar ports into four assemblies at their pitch (splay up to ~60 deg)",
+   "principles": "guiding-centre transport along curved field; curvature and grad-B drifts; magnetic mirror losses",
+   "today": "laboratory plasma bends (tokamak divertor legs, curved solenoids) at kW-MW and m scale",
+   "limit": "curvature drifts scale with the ion energy (MeV products): losses to the wall grow with the bend",
+   "required": "<= 5.0e-06 of jet power lost to the walls in all four elbows together (a tenth of the absorbed-heat budget) at 391 GJ stored in the channels; 40 T guide field",
+   "factor": "no contemporary reference at this power (open)",
+   "mechanism": "a lattice-backed elbow: Fiji lattice segments lining the bend hold a curvature-matched field (heat-controlled law, D5) so the drifts close on themselves",
+   "energy": "losses become wall heat (HOT tier)",
+   "thermal": "every 1e-3 of the 927 TW jet lost in the elbows is 927 GW of wall heat, 20 x the whole absorbed-heat budget",
+   "structural": "elbow coils react the plasma's centrifugal force",
+   "depends": [
+    "FT-12",
+    "FT-14B",
+    "D5"
+   ],
+   "failure": "a lost elbow takes its assembly out (3 of 4: 75 % thrust, differential trim)",
+   "model": "WORK_FDA3 channel coils",
+   "uncertainty": "no transport model of a 90 deg MeV-ion bend at PW"
+  },
+  {
+   "id": "FT-P3-02",
+   "name": "Compact drive specific mass",
+   "klass": "Advanced extrapolation (Track F) on FT-12..15 and FT-P3-04",
+   "requirement": "the drive district (core, cage, shield, collar, distribution, four assemblies) at 927 TW of jet power within the dry-mass budget that keeps four 0.016 c burns on the WSI-1.1 farm",
+   "principles": "virial theorem (field structure >= 2.45 W / s_work), rocket equation, energy conservation",
+   "today": "best fusion concepts far below 1 W/kg of jet power",
+   "limit": "Concept A as drawn: 2,000 t (0.46 GW/kg); Phase II honest accounting 0.37 GW/kg",
+   "required": "at the D-He3 exhaust ceiling (FT-P3-06): 0.5 g needs the district <= 780 t (x2.7 lighter than Concept A), 0.25 g <= 1,224 t (x1.5); at the canon exhaust velocity no drive fits",
+   "factor": "2.7",
+   "mechanism": "lighter shield and collar faces (FT-P3-03 rims carry the heat, not mass), the high-beta core (FT-P3-04) and an FT-14B cage at its full working stress",
+   "energy": "none new",
+   "thermal": "none new",
+   "structural": "FORTRESS-F carries it",
+   "depends": [
+    "FT-14B",
+    "FT-P3-04",
+    "FT-P3-06"
+   ],
+   "failure": "a heavier drive lowers the ordinary acceleration in proportion or costs mission delta-v (outbound 0.016 c, slower return)",
+   "model": "mass ledger, fictional_closure()",
+   "uncertainty": "component masses first-order"
+  },
+  {
+   "id": "FT-P3-03",
+   "name": "Shadow crown radiation-management assembly",
+   "klass": "Advanced extrapolation + the declared FT-12/13 gap",
+   "requirement": "keep the forward ship and the four assemblies out of the burn's sight, and radiate what the shield and collar stop",
+   "principles": "photons and neutrons travel in straight lines and are stopped only by matter (no magnetic deflection); what is stopped is heat; the ship cone (Brow r 45 m at ~380 m) sets a floor on the shield's solid angle",
+   "today": "LiH/W shadow shields (space reactors), refractory radiators to ~2,000 K",
+   "limit": "Concept A puts 29.7% of all lines of sight on hardware: 46 TW against a 46 GW budget (gap 1000 x; Phase II drew 1,775 x)",
+   "required": "forward shield (crew-grade core, heat-grade ring), aft collar (shadow crown) and swept HOT blade roots; hot-faced rims radiating at 3,000 K take 8 GW; the remaining 1000 x is the unresolved FT-12/13 requirement",
+   "factor": "1000",
+   "mechanism": "a shield and a collar whose plasma-facing faces are tungsten-armoured, HOT-cooled and carry FT-13 edge curtains, with refractory rim fins that radiate to space; the HOT blades lose their aft root corner (sweep) to the umbra",
+   "energy": "none new",
+   "thermal": "rims at 3,000 K (beyond today's refractory practice)",
+   "structural": "collar in the thrust path (FORTRESS pickup)",
+   "depends": [
+    "FT-12",
+    "FT-13",
+    "FT-15",
+    "FT-16"
+   ],
+   "failure": "loss of rim cooling: the drive throttles to the HOT budget",
+   "model": "WORK_FDA3 forward shield, shadow crown, swept blade roots",
+   "uncertainty": "RP-RAD (Phase II, kept): the absorbed fraction of a geometric drive is 10^2-10^3 x the canon 4e-5; a gas sleeve cannot close it (sleeve_negative)"
+  },
+  {
+   "id": "FT-P3-04",
+   "name": "High-beta Fiji core",
+   "klass": "Advanced extrapolation (fusion technology)",
+   "requirement": "hold the 0.5 g core field inside the 420 t allocation at the approved cage allowable (FT-14B 6 MJ/kg)",
+   "principles": "fusion power density ~ beta^2 B^4 (THEORY); the virial theorem binds the cage to the stored field",
+   "today": "beta ~0.05-0.1 in tokamaks, ~0.5-0.9 in field-reversed configurations at small scale",
+   "limit": "Phase I/II assumed beta 0.5",
+   "required": "beta 0.90 at 0.5 g (field 4.75 TJ at beta 0.5)",
+   "factor": "1.80 x beta, 3.2 x power density",
+   "mechanism": "the lattice field shapes a high-beta column (FRC-like) inside the vanes; less field is stored for the same fusion power",
+   "energy": "none new",
+   "thermal": "higher power density: more heat per m2 of tip blanket",
+   "structural": "a smaller cage",
+   "depends": [
+    "FT-12",
+    "FT-14B",
+    "D5"
+   ],
+   "failure": "lower beta: power falls as beta^2 at the same field",
+   "model": "core field system",
+   "uncertainty": "stability of a PW high-beta column (open)"
+  },
+  {
+   "id": "FT-P3-05",
+   "name": "Mixing efficiency of the surge injector",
+   "klass": "SPECULATIVE (sub-requirement of FD-S1)",
+   "requirement": "10 g for 60 s at 883 km/s and 2186 kg/s with the wall heat inside the injected mass's regenerative capacity",
+   "principles": "momentum and energy conservation in mixing; heat exchange to cryogenic hydrogen",
+   "today": "rocket regenerative cooling at ~1-10 GW per engine",
+   "limit": "MW-GW in contemporary engines",
+   "required": "eta_mix >= 0.92 at 10 g and a wall-deposited share <= 9e-05 of jet power (87 GW regen)",
+   "factor": "~10 x the largest regen-cooled engines per assembly",
+   "mechanism": "the old Vertex burn chamber as a magnetically lined mixing chamber",
+   "energy": "jet power conserved at eta_mix",
+   "thermal": "wall heat -> reaction mass",
+   "structural": "483 MN per assembly into its pickup",
+   "depends": [
+    "FD-S1"
+   ],
+   "failure": "poor mixing loses the thrust gain, never the conservation laws",
+   "model": "mixing chamber",
+   "uncertainty": "mixing of MeV ions into a dense hydrogen flow"
+  },
+  {
+   "id": "FT-P3-06",
+   "name": "Cruise exhaust-velocity uplift",
+   "klass": "Advanced extrapolation of a canon value, bounded by physics (owner decision)",
+   "requirement": "keep four burns of 0.016 c on the WSI-1.1 farm while the ship carries FORTRESS and a real drive district",
+   "principles": "rocket equation; the exhaust cannot carry more than the directed share of the fuel's reaction energy: ve <= sqrt(2 eta eps) for fully burnt D-He3 without added hydrogen",
+   "today": "canon ve 19.2 Mm/s (64!B9) = 0.81 of that ceiling",
+   "limit": "ceiling 23.77 Mm/s",
+   "required": "ve at the ceiling (1.24 x canon) opens a dry budget of 8,117 t (WSI-1.1 5,815 t); at canon ve no dry mass may be added",
+   "factor": "1.24",
+   "mechanism": "near-complete burn-up of the D-He3 charge in cruise and no hydrogen dilution: the core runs hotter and the assemblies condition a lighter, faster exhaust",
+   "energy": "jet power per thrust rises with ve (P = F ve / 2): 24 % more power for the same thrust",
+   "thermal": "the HOT load rises with the power (see fictional_closure: 2,644 K at 0.5 g)",
+   "structural": "none",
+   "depends": [
+    "canon 64!B9",
+    "FT-16"
+   ],
+   "failure": "burn-up below the ceiling: the return leg slows (outbound stays 0.016 c)",
+   "model": "mission, fictional_closure",
+   "uncertainty": "full burn-up at PW in a magnetic column is unproven; canon value: proposal only"
+  }
+ ],
+ "fictional_closure": {
+  "evidence": "THEORY (rocket equation, T^4 radiation) + PROTOTYPE masses + PROPOSED FT-P3-02/FT-P3-06",
+  "rows": [
+   {
+    "a_g": 0.13573060666682735,
+    "ve_case": "canon",
+    "ve_Mm_s": 19.20117208,
+    "dry_max_t": 5814.5605055061615,
+    "departure_t": 16355.89721238278,
+    "thrust_MN": 21.770722314337043,
+    "fusion_TW": 261.2646159146758,
+    "hot_T_needed_K": 2400.0,
+    "hot_closes": true,
+    "hot_added_t": 447.1712102510488,
+    "drive_allowance_t": -1078.2756222044145,
+    "concept_A_drive_t": 1578.6838638966515,
+    "specific_mass_factor_needed": null,
+    "verdict": "no drive fits: the fixed ship, FORTRESS and HOT already exceed the dry budget"
+   },
+   {
+    "a_g": 0.13573060666682735,
+    "ve_case": "0.90 ceiling",
+    "ve_Mm_s": 21.393098539916625,
+    "dry_max_t": 6910.837142857787,
+    "departure_t": 17452.173849734405,
+    "thrust_MN": 23.229935094997483,
+    "fusion_TW": 310.60018160196796,
+    "hot_T_needed_K": 2400.0,
+    "hot_closes": true,
+    "hot_added_t": 447.1712102510488,
+    "drive_allowance_t": 18.001015147210524,
+    "concept_A_drive_t": 1613.2547366288773,
+    "specific_mass_factor_needed": 89.62020882910433,
+    "verdict": "drive district must weigh <= 18 t (Concept A today 1,613 t: x89.6 lighter)"
+   },
+   {
+    "a_g": 0.13573060666682735,
+    "ve_case": "0.95 ceiling",
+    "ve_Mm_s": 22.581604014356436,
+    "dry_max_t": 7511.845386857949,
+    "departure_t": 18053.18209373457,
+    "thrust_MN": 24.02991466315281,
+    "fusion_TW": 339.1462608888088,
+    "hot_T_needed_K": 2400.0,
+    "hot_closes": true,
+    "hot_added_t": 447.1712102510488,
+    "drive_allowance_t": 619.009259147373,
+    "concept_A_drive_t": 1632.2493380476947,
+    "specific_mass_factor_needed": 2.6368738656606925,
+    "verdict": "drive district must weigh <= 619 t (Concept A today 1,632 t: x2.6 lighter)"
+   },
+   {
+    "a_g": 0.13573060666682735,
+    "ve_case": "ceiling",
+    "ve_Mm_s": 23.77010948879625,
+    "dry_max_t": 8116.636405727593,
+    "departure_t": 18657.97311260421,
+    "thrust_MN": 24.834929341286614,
+    "fusion_TW": 368.9556184930633,
+    "hot_T_needed_K": 2400.0,
+    "hot_closes": true,
+    "hot_added_t": 447.1712102510488,
+    "drive_allowance_t": 1223.8002780170173,
+    "concept_A_drive_t": 1651.5976397718473,
+    "specific_mass_factor_needed": 1.3495646875060454,
+    "verdict": "drive district must weigh <= 1,224 t (Concept A today 1,652 t: x1.3 lighter)"
+   },
+   {
+    "a_g": 0.25,
+    "ve_case": "canon",
+    "ve_Mm_s": 19.20117208,
+    "dry_max_t": 5814.5605055061615,
+    "departure_t": 16355.89721238278,
+    "thrust_MN": 40.09913984945339,
+    "fusion_TW": 481.21905281833733,
+    "hot_T_needed_K": 2400.0,
+    "hot_closes": true,
+    "hot_added_t": 447.1712102510488,
+    "drive_allowance_t": -1078.2756222044145,
+    "concept_A_drive_t": 1696.3666375288867,
+    "specific_mass_factor_needed": null,
+    "verdict": "no drive fits: the fixed ship, FORTRESS and HOT already exceed the dry budget"
+   },
+   {
+    "a_g": 0.25,
+    "ve_case": "0.90 ceiling",
+    "ve_Mm_s": 21.393098539916625,
+    "dry_max_t": 6910.837142857787,
+    "departure_t": 17452.173849734405,
+    "thrust_MN": 42.78684017087447,
+    "fusion_TW": 572.0894299919879,
+    "hot_T_needed_K": 2400.0,
+    "hot_closes": true,
+    "hot_added_t": 447.1712102510488,
+    "drive_allowance_t": 18.001015147210524,
+    "concept_A_drive_t": 1745.6079768143318,
+    "specific_mass_factor_needed": 96.97275195531597,
+    "verdict": "drive district must weigh <= 18 t (Concept A today 1,746 t: x97.0 lighter)"
+   },
+   {
+    "a_g": 0.25,
+    "ve_case": "0.95 ceiling",
+    "ve_Mm_s": 22.581604014356436,
+    "dry_max_t": 7511.845386857949,
+    "departure_t": 18053.18209373457,
+    "thrust_MN": 44.26030954488053,
+    "fusion_TW": 624.6679898095829,
+    "hot_T_needed_K": 2400.0,
+    "hot_closes": true,
+    "hot_added_t": 447.1712102510488,
+    "drive_allowance_t": 619.009259147373,
+    "concept_A_drive_t": 1772.9887189383483,
+    "specific_mass_factor_needed": 2.864236185062035,
+    "verdict": "drive district must weigh <= 619 t (Concept A today 1,773 t: x2.9 lighter)"
+   },
+   {
+    "a_g": 0.25,
+    "ve_case": "ceiling",
+    "ve_Mm_s": 23.77010948879625,
+    "dry_max_t": 8116.636405727593,
+    "departure_t": 18657.97311260421,
+    "thrust_MN": 45.74305300618002,
+    "fusion_TW": 679.5733614429435,
+    "hot_T_needed_K": 2400.0,
+    "hot_closes": true,
+    "hot_added_t": 447.1712102510488,
+    "drive_allowance_t": 1223.8002780170173,
+    "concept_A_drive_t": 1800.6822228969154,
+    "specific_mass_factor_needed": 1.471385695233415,
+    "verdict": "drive district must weigh <= 1,224 t (Concept A today 1,801 t: x1.5 lighter)"
+   },
+   {
+    "a_g": 0.5,
+    "ve_case": "canon",
+    "ve_Mm_s": 19.20117208,
+    "dry_max_t": 5814.5605055061615,
+    "departure_t": 16355.89721238278,
+    "thrust_MN": 80.19827969890677,
+    "fusion_TW": 962.4381056366747,
+    "hot_T_needed_K": 2438.7350956153687,
+    "hot_closes": true,
+    "hot_added_t": 509.2022038416004,
+    "drive_allowance_t": -1140.306615794966,
+    "concept_A_drive_t": 1905.9979628069614,
+    "specific_mass_factor_needed": null,
+    "verdict": "no drive fits: the fixed ship, FORTRESS and HOT already exceed the dry budget"
+   },
+   {
+    "a_g": 0.5,
+    "ve_case": "0.90 ceiling",
+    "ve_Mm_s": 21.393098539916625,
+    "dry_max_t": 6910.837142857787,
+    "departure_t": 17452.173849734405,
+    "thrust_MN": 85.57368034174894,
+    "fusion_TW": 1144.1788599839758,
+    "hot_T_needed_K": 2538.9960452861137,
+    "hot_closes": true,
+    "hot_added_t": 684.0591993804309,
+    "drive_allowance_t": -218.88697398217153,
+    "concept_A_drive_t": 1982.1419171627385,
+    "specific_mass_factor_needed": null,
+    "verdict": "no drive fits: the fixed ship, FORTRESS and HOT already exceed the dry budget"
+   },
+   {
+    "a_g": 0.5,
+    "ve_case": "0.95 ceiling",
+    "ve_Mm_s": 22.581604014356436,
+    "dry_max_t": 7511.845386857949,
+    "departure_t": 18053.18209373457,
+    "thrust_MN": 88.52061908976106,
+    "fusion_TW": 1249.3359796191658,
+    "hot_T_needed_K": 2591.9797625093174,
+    "hot_closes": true,
+    "hot_added_t": 785.2333034770212,
+    "drive_allowance_t": 280.9471659214006,
+    "concept_A_drive_t": 2024.5017802597724,
+    "specific_mass_factor_needed": 7.205987551503398,
+    "verdict": "drive district must weigh <= 281 t (Concept A today 2,025 t: x7.2 lighter)"
+   },
+   {
+    "a_g": 0.5,
+    "ve_case": "ceiling",
+    "ve_Mm_s": 23.77010948879625,
+    "dry_max_t": 8116.636405727593,
+    "departure_t": 18657.97311260421,
+    "thrust_MN": 91.48610601236004,
+    "fusion_TW": 1359.146722885887,
+    "hot_T_needed_K": 2644.04487349058,
+    "hot_closes": true,
+    "hot_added_t": 890.8847668181046,
+    "drive_allowance_t": 780.0867214499614,
+    "concept_A_drive_t": 2067.611591500467,
+    "specific_mass_factor_needed": 2.650489406687195,
+    "verdict": "drive district must weigh <= 780 t (Concept A today 2,068 t: x2.7 lighter)"
+   }
+  ],
+  "note": "The four-burn 0.016 c mission at the WSI-1.1 farm does not admit any added dry mass at the canon exhaust velocity. Only an exhaust-velocity uplift toward the D-He3 ceiling (FT-P3-06) opens a dry-mass budget for FORTRESS and a heavier drive; the drive district must then also become lighter than Concept A by the factor shown (FT-P3-02)."
+ },
+ "sleeve_negative": {
+  "intercept_TW": 153.08028420570977,
+  "column_kg_m2": 293.1521670190761,
+  "e_folds": 8.208260676534131,
+  "cruise_flow_kg_s": 5.026653443730999,
+  "keV_per_proton": 317.95810222839367,
+  "layer_pressure_Pa_1m": 1.7855146588140798e+16,
+  "confining_field_T": 211836.91340287603,
+  "verdict": "needs ~2e+05 T to hold the layer: rejected (no Fiction Delta can supply it without new physics)"
+ },
+ "drive_model": {
+  "T_lattice_K": 1000.0,
+  "beta": 0.9,
+  "m_ref_t": 19681.003838158806,
+  "assembly_t": 106.498132715346,
+  "fixed_t": 1232.6829709471808
+ },
+ "phase2_research_configuration": {
+  "departure_t": 61173.190465449006,
+  "thrust_MN": 298.8578109021505,
+  "fusion_TW": 3586.5126591151816,
+  "length_m": 764.0,
+  "status": "research configuration, not selected for artistic development (owner 2026-12-05)"
+ },
+ "inputs_hash": "1d36db8a8e5f2dc7"
+}

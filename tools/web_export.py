@@ -287,7 +287,7 @@ def _assemble(root, run_dir, work, site, built, revision, dirty, draco, with_pla
     # the GLB nodes that carry each effect object (vertex_cluster.effect_states); none when the Fiji representation is active.
     drive_file = engine_file = geometry_file = None
     spec = load_spec(root)[0]
-    if vertex_cluster.active(spec) == vertex_cluster.VERTEX:
+    if vertex_cluster.cluster_active(spec):
         effects = vertex_cluster.effect_states(spec)
         effects['nodes'] = {}
         for r in manifest['nodes']:
@@ -310,10 +310,12 @@ def _assemble(root, run_dir, work, site, built, revision, dirty, draco, with_pla
         (viewer / geometry_file).write_bytes(geometry)
         inspect['geometry']['file'] = geometry_file
         # Vertex Engine 1.3: the vacuum field lines for the optional field overlay, fetched only when someone switches it on
-        field_text = json.dumps(vertex_magnet.overlay(spec), separators=(',', ':'))
-        field_file = f'model/field-{hashlib.sha256(field_text.encode()).hexdigest()[:12]}.json'
-        (viewer / field_file).write_text(field_text)
-        inspect['magnet']['field_file'] = field_file
+        # (the Distributed Fiji Crown has no Vertex closure-coil field: its manifest carries magnet None and no overlay is written)
+        if inspect.get('magnet') is not None:
+            field_text = json.dumps(vertex_magnet.overlay(spec), separators=(',', ':'))
+            field_file = f'model/field-{hashlib.sha256(field_text.encode()).hexdigest()[:12]}.json'
+            (viewer / field_file).write_text(field_text)
+            inspect['magnet']['field_file'] = field_file
         engine_text = json.dumps(inspect, separators=(',', ':'))
         engine_file = f'model/engine-{hashlib.sha256(engine_text.encode()).hexdigest()[:12]}.json'
         (viewer / engine_file).write_text(engine_text)
@@ -332,7 +334,7 @@ def _assemble(root, run_dir, work, site, built, revision, dirty, draco, with_pla
                 n = r['source_name']
                 if n.startswith('CL_') and not n.startswith('CL_Power'):
                     fuel['objects'].setdefault(n, dict(species='structure', kind=r['kind'], group='cluster', owner='CLUSTER'))
-                elif n.startswith('VTX_') and r['kind'] != 'vtx_visual_effects':
+                elif n.startswith(('VTX_', 'DFC_')) and r['kind'] != 'vtx_visual_effects':
                     fuel['objects'].setdefault(n, dict(species='engine', kind=r['kind'], group='engine', owner='ENGINE'))
         for r in manifest['nodes']:
             if r['source_name'] in fuel['objects']:

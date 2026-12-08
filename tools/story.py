@@ -1191,10 +1191,16 @@ def vertex_page(spec, out_dir, revision, built):
                    for f, a in (('vertex_engine.jpg', 'The Compact Vertex Engine, cut away: cartridge, collar, shield, closure coils, four nozzle loops'),
                                 ('vertex_cluster.jpg', 'The four-engine cluster at the aft end of the ship, N1..N4 in the owner nozzle order'))
                    if (ROOT / 'web/engineering' / f).exists())
+    if spec['propulsion_representation']['active'] == 'DISTRIBUTED_FIJI_CROWN':
+        lead = (f'<p class="lead">The ship now shows the Distributed Fiji Crown candidate: four self-contained Fiji engines, built from the Vertex '
+                f'engine source, in the cluster positions behind the {spec["forward_shield"]["diameter"]["value"]:.0f} m shield. It is {tag("PROTOTYPE")} '
+                'and waits for owner approval; the Vertex sections below are its history.</p>')
+    else:
+        lead = (f'<p class="lead">The ship now shows a {tag(spec["propulsion_representation"]["status"])} drive: four copies of one reusable Compact Vertex Engine, '
+                f'linked from a single source into a Propulsion Cluster behind the {spec["forward_shield"]["diameter"]["value"]:.0f} m shield. It is a working representation, '
+                'not canon: the Fiji Drive canon and every mission number stay as they are, and the research demonstrator it comes from stays BLOCKED.</p>')
     body = f"""<header><p class="eyebrow">Engineering · propulsion</p><h1>From the Vertex demonstrator to the four-engine cluster</h1>
-<p class="lead">The ship now shows a {tag(spec["propulsion_representation"]["status"])} drive: four copies of one reusable Compact Vertex Engine,
-  linked from a single source into a Propulsion Cluster behind the {spec["forward_shield"]["diameter"]["value"]:.0f} m shield. It is a working representation,
-  not canon: the Fiji Drive canon and every mission number stay as they are, and the research demonstrator it comes from stays BLOCKED.</p>
+{lead}
   <p><a class="go" href="../../viewer/#drive=SUSTAINED">See the cluster firing in Explore Ship</a> · <a href="../ignition/">Ignition: what breaks</a> ·
   <a href="../breakthrough-lab/">Breakthrough Lab</a></p></header>
 {f'<section class="figs">{figs}</section>' if figs else ''}
@@ -1245,6 +1251,7 @@ def vertex_page(spec, out_dir, revision, built):
 <div class="scroll" tabindex="0"><table><thead><tr><th>Item</th><th>Status</th><th>What it assumes</th><th>Breakthrough Lab</th></tr></thead>
 <tbody>{spec_rows}</tbody></table></div>
 <p class="note">{esc(spec["propulsion_representation"]["authority"])}</p></section>
+{fiji_crown_section(spec)}
 {anatomy}
 {structure_section(spec, vs)}
 {magnet_section(spec)}
@@ -2379,6 +2386,47 @@ def fiji_a_section(spec):
 <p class="meta">Prepared workbook changes are listed in the evidence file with their cells and current contents. None has been written.</p>
 <div class="scroll" tabindex="0"><table><thead><tr><th>Item</th><th>Decision</th><th>Action</th><th>Finding / cells</th></tr></thead><tbody>{recs}</tbody></table></div>
 </section>"""
+
+def fiji_crown_section(spec):
+    """engineering/vertex/ section 0 when the Distributed Fiji Crown is linked (FDA Phase VI): the five layers, the three configurations, the
+    gaps and the FDA history, every number from data/architecture/fiji_crown.json (the one mass owner)."""
+    import json
+    if spec.get('propulsion_representation', {}).get('active') != 'DISTRIBUTED_FIJI_CROWN':
+        return ''
+    D = json.loads((ROOT / spec['fiji_crown']['configurations']).read_text()); C = D['configurations']; R = D['radiation']
+    t = lambda v: '—' if v is None else f'{v:,.0f} t'
+    rows = ''.join(f'<tr><td>{esc(c["label"] if "label" in c else n)}</td><td>{tag(c["track"])}</td><td class="num">{t(c["district_t"])}</td>'
+                   f'<td class="num">{t(c["ship"]["departure_t"])}</td><td class="num">{t(c["ship"]["fortress_t"])}</td><td class="num">{c["design_accel_g"]:g} g</td>'
+                   f'<td class="num">{c["ship"]["thrust_MN"]:,.1f} MN</td><td class="num">{c["verdicts"]["four_burn_v_c"]:.4f} c</td>'
+                   f'<td class="num">{c["ship"]["hot_T_needed_K"]:,.0f} K</td></tr>' for n, c in C.items())
+    trs = ''.join(f'<tr><td><code>{esc(r["id"])}</code> {esc(r["name"])}</td><td>{esc(r["research"])}</td><td>{esc(r["fictional"])}</td><td>{esc(r["register"])}</td></tr>'
+                  for r in D['technology_requirements'])
+    regs = ''.join(f'<li><code>{esc(r["id"])}</code> {esc(r["action"])}: {esc(r.get("text") or r.get("reason", ""))}</li>' for r in D['register_revisions'])
+    fp = C['FICTIONAL_PRODUCTION']; need = fp['needed']
+    hist = [('I', 'Acceleration costs on WSI-1.1, 0.136-1.5 g'), ('II', '61 kt / 764 m full-closure ship (research, not selected)'),
+            ('III', 'Compact concepts A Crown Core, B Integrated Barrel, C Open Lattice Crown'), ('IV', 'Concept D Distributed Fiji Crown'),
+            ('V', 'D2 open technological treatment, hub, maintenance route, blade roots R1-R3'),
+            ('VI', 'D2 + R3 production candidate in the pipeline (this page)')]
+    hl = ''.join(f'<li><b>Phase {p}</b> {esc(x)}</li>' for p, x in hist)
+    return f"""<section id="fiji-crown"><h2>0 · Distributed Fiji Crown (FDA Phase VI candidate)</h2>
+<p>Four self-contained Fiji engines in the cluster positions, one hub, no plasma manifold. {tag("PROTOTYPE")} geometry, Track F, waiting
+ for owner approval; the released WSI-1.1 ledger is unchanged.</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Configuration</th><th>Track</th><th>District</th><th>Departure</th><th>FORTRESS</th>
+<th>Design</th><th>Thrust</th><th>Four burns</th><th>HOT needed</th></tr></thead><tbody>{rows}</tbody></table></div>
+<details><summary>Five layers: science, research, gap, IGNITION technology, Wayfarer</summary>
+<ol><li><b>Scientific foundation.</b> D-He3 fusion, P = F·ve/2, the rocket equation, σT⁴, the virial bound on field cages; photons and neutrons stop only in matter.</li>
+<li><b>Engineering research.</b> The calculated district is {t(C["ENGINEERING_REFERENCE"]["district_t"])}; with it the ship reaches {C["ENGINEERING_REFERENCE"]["verdicts"]["four_burn_v_c"]:.4f} c on four burns.</li>
+<li><b>Technological gap.</b> 0.016 c four-burn full return does not close at fixed tanks: {fp["verdicts"]["four_burn_v_c"]:.4f} c at 1,100 t. Closing needs
+ FORTRESS ≤ {need["fortress_at_wsi_t"]:,.0f} t at WSI-1.1 or ve {need["ve_Mm_s"]:.2f} Mm/s. Radiation reaching machinery is 1,843× the budget.
+ The curtain's {R["intercepted_TW"]:.2f} TW leaves as exhaust ({R["replenishment_kg_s"]:.2f} kg/s, {100*R["curtain_share_of_exhaust_flow"]:.0f} % of the flow), but its energy must
+ leave the layer ~10⁶× faster than its mass, and its gas pressure ({R["gas_pressure_GPa_at_1eV"]:.0f} GPa) exceeds the magnetic pressure ({R["magnetic_pressure_GPa"]:.1f} GPa).</li>
+<li><b>IGNITION technology.</b> The declared advances, each a named requirement:</li></ol>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Requirement</th><th>Research</th><th>Fictional</th><th>Register</th></tr></thead><tbody>{trs}</tbody></table></div>
+<ol start="5"><li><b>Wayfarer implementation.</b> <code>WF_FIJI_ENGINE</code> ×4 in <code>WF_PROPULSION_CLUSTER</code>, hub banks, cradles, MRU rail extension and the R3 25 m chamfer
+ of each HOT blade (92.7 % of the cell area kept; not globally fail-safe).</li></ol></details>
+<details><summary>Proposed register revisions (not applied)</summary><ul>{regs}</ul></details>
+<details><summary>FDA history</summary><ul>{hl}</ul><p class="meta">Concepts A, B, C and the Phase II ship stay research in lab/studies/fiji-drive-architecture.</p></details></section>"""
+
 
 def fiji_section(spec):
     """Section 9 of engineering/vertex/: Engine 1.6 Fiji-assisted advanced fusion and nanomaterials, read from

@@ -1,0 +1,2181 @@
+{
+ "study": "FDA Phase VI: Distributed Fiji Crown production integration",
+ "brief": "owner brief 2026-12-05 15:36Z",
+ "version": "1.0.0",
+ "id": "WF-DFC",
+ "status": "CANDIDATE (production integration branch; awaiting owner approval; not canon)",
+ "decisions": {
+  "concept": "D (Distributed Fiji Crown)",
+  "treatment": "D2 open technological",
+  "blade_root": "R3 (25 m chamfer, 9 m shields)",
+  "topology": "four independent local Fiji cores, one shared hub, no plasma manifold",
+  "envelope_m": 390,
+  "accelerations_g": {
+   "economy": 0.25,
+   "ordinary": 0.5,
+   "performance": 1.5,
+   "surge": 3.0,
+   "emergency": 10.0
+  },
+  "durations_s": {
+   "surge": 3600.0,
+   "emergency": 60.0,
+   "performance": 21600.0
+  },
+  "max_velocity_c": 0.016,
+  "history": "Concepts A, B, C and the Phase II ship kept as research (lab/studies/fiji-drive-architecture)"
+ },
+ "selected": "FICTIONAL_PRODUCTION",
+ "fortress": {
+  "total_wsi_t": 923.0,
+  "departure_wsi_t": 16355.93,
+  "partner_lag_s": 0.05,
+  "source": "FORTRESS thread FX-S8 (relay 2026-12-05): integrated slice qualified at 923 t on WSI-1.1 with the 0.05 s direct engine-to-engine partner trip; FORTRESS owns this number, the district only carries the pickups"
+ },
+ "root": {
+  "id": "R3",
+  "shield_outer_radius_m": 9.0,
+  "chamfer_m": 25.0,
+  "hot_area_share": 0.9274521183981428,
+  "blade_deposition_GW": 3.6447686715645187,
+  "blade_target_GW": 4.63312942844313,
+  "scope": "R3 meets the blade-irradiation requirement by geometry alone (curtain lost); it is not a globally fail-safe propulsion configuration: curtain loss still trips the engine and the crown and shield take the transient"
+ },
+ "configurations": {
+  "ENGINEERING_REFERENCE": {
+   "track": "RESEARCH",
+   "label": "Engineering reference",
+   "ve_m_s": 19201172.08,
+   "design_accel_g": 0.5,
+   "fortress_mat2": false,
+   "district_t": 3725.415048338106,
+   "district_reference_point_t": 3633.259893107171,
+   "ledger": {
+    "per_engine_t": {
+     "fusion_region_field_system": 292.88527786959656,
+     "shield_core": 113.65354832604076,
+     "shield_ring": 263.81903400215384,
+     "local_shadow_crown": 146.01028594243743,
+     "nozzle_coils": 23.890425,
+     "thrust_structure": 29.687843087899584,
+     "reaction_mass_injection": 22.0,
+     "local_services": 14.0,
+     "hub_trunk_lines": 3.0
+    },
+    "engine_t": 908.9464142281282,
+    "hub_t": 45.0,
+    "cradle_t": 44.629391425592864,
+    "district_t": 3725.415048338106
+   },
+   "ship": {
+    "departure_t": 21945.419656185742,
+    "dry_t": 11404.084382863783,
+    "end_t": 11611.064798199839,
+    "thrust_MN": 107.60552483566696,
+    "fusion_TW": 1291.3451244552218,
+    "jet_TW": 1033.0760995641774,
+    "hot_T_needed_K": 2581.061033923616,
+    "drive_t": 3725.415048338106,
+    "fortress_t": 1238.4269859883364,
+    "four_burn_v_c": 0.01019327261284817,
+    "a_end_g": 0.9450218407009547
+   },
+   "ship_ledger_t": {
+    "wsi_dry": 5814.59107234105,
+    "minus_lumped_drive": -250.0,
+    "drive_district": 3725.415048338106,
+    "fortress_f_net": 1238.4269859883364,
+    "hot_upgrade_ft15": 825.6512761962891,
+    "surge_injection_system": 50.0,
+    "propellant_wsi": 10541.336706876618
+   },
+   "fortress": {
+    "scale": 1.341741046574579,
+    "parts_t": {
+     "braced_core": 1069.0900744821538,
+     "tank_compartments": 119.28125777502699,
+     "equipment_mounts": 44.470511660055635,
+     "burn_stays": 5.585142071099975
+    },
+    "integration_credit_t": 0.0,
+    "mat2_credit_t": 0.0,
+    "net_t": 1238.4269859883364,
+    "reconciliation": "923 t at 16356 t (FX-S8) -> 1238 t at 21945 t"
+   },
+   "closure": {
+    "closes": false,
+    "allowance_t": null,
+    "v4_massless_c": 0.013981277429642405
+   },
+   "needed": {
+    "ve_Mm_s": 33.525992107325145,
+    "fortress_at_wsi_t": null,
+    "note": "the calculated district does not close at canon ve even with a massless FORTRESS; the reference is a research value"
+   },
+   "register": "none (calculated, Track R)",
+   "missions": {
+    "evidence": "THEORY (integrated burns at constant jet power; rocket equation on fixed tanks)",
+    "emergency": {
+     "a_peak_g": 10.0,
+     "hold_s": 60.0,
+     "ramp_up_s": 20.0,
+     "ramp_down_s": 20.0,
+     "shape": "smoothstep",
+     "engines": 4,
+     "propellant_t": 182.21366832621734,
+     "peak_thrust_MN": 2150.2735143388245,
+     "peak_per_engine_MN": 537.5683785847061,
+     "ve_min_km_s": 884.0084810245972,
+     "duration_s": 100.0
+    },
+    "surge": {
+     "a_peak_g": 3.0,
+     "hold_s": 3600.0,
+     "ramp_up_s": 10.0,
+     "ramp_down_s": 10.0,
+     "shape": "linear",
+     "engines": 4,
+     "propellant_t": 763.6658698689146,
+     "peak_thrust_MN": 645.6074726023766,
+     "peak_per_engine_MN": 161.40186815059414,
+     "ve_min_km_s": 2944.2968117080763,
+     "duration_s": 3620.0
+    },
+    "high_performance": {
+     "a_peak_g": 1.5,
+     "hold_s": 21600.0,
+     "ramp_up_s": 20.0,
+     "ramp_down_s": 20.0,
+     "shape": "linear",
+     "engines": 4,
+     "propellant_t": 1124.5017083049893,
+     "peak_thrust_MN": 322.8088148998805,
+     "peak_per_engine_MN": 80.70220372497012,
+     "ve_min_km_s": 5888.500980952582,
+     "duration_s": 21640.0
+    },
+    "reserves_t": {
+     "none": 0.0,
+     "emergency_only": 182.21366832621734,
+     "emergency_and_surge": 945.8795381951319,
+     "high_performance": 2070.381246500121
+    },
+    "profiles": [
+     {
+      "profile": "standard mission (emergency reserve held)",
+      "reserve": "emergency_only",
+      "reserve_t": 182.21366832621734,
+      "mission_dv_Mm_s": 11.924506902424024,
+      "v_c": [
+       0.00994396838897797,
+       0.00994396838897797,
+       0.00994396838897797,
+       0.00994396838897797
+      ],
+      "reaches_reference": false
+     },
+     {
+      "profile": "maximum-velocity mission (0.016 c out and back, emergency reserve)",
+      "reserve": "emergency_only",
+      "reserve_t": 182.21366832621734,
+      "mission_dv_Mm_s": 11.924506902424024,
+      "v_c": [
+       0.016,
+       0.016,
+       0.0038879367779559434,
+       0.0038879367779559434
+      ],
+      "reaches_reference": false
+     },
+     {
+      "profile": "reference four-burn 0.016 c full return (no reserve)",
+      "reserve": "none",
+      "reserve_t": 0.0,
+      "mission_dv_Mm_s": 12.223493005439352,
+      "v_c": [
+       0.010193295961300794,
+       0.010193295961300794,
+       0.010193295961300794,
+       0.010193295961300794
+      ],
+      "reaches_reference": false
+     },
+     {
+      "profile": "high-performance mission (emergency + surge + 6 h at 1.5 g held)",
+      "reserve": "high_performance",
+      "reserve_t": 2070.381246500121,
+      "mission_dv_Mm_s": 9.072924248256264,
+      "v_c": [
+       0.007566004419177437,
+       0.007566004419177437,
+       0.007566004419177437,
+       0.007566004419177437
+      ],
+      "reaches_reference": false
+     },
+     {
+      "profile": "one-way 0.016 c with full emergency and surge reserves",
+      "reserve": "emergency_and_surge",
+      "reserve_t": 945.8795381951319,
+      "mission_dv_Mm_s": 10.719746671509672,
+      "v_c": [
+       0.016,
+       0.016
+      ],
+      "reaches_reference": true
+     }
+    ],
+    "rule": "Reserves are chosen per mission (owner: not every mission carries every maximum-performance scenario). The emergency minute is held on every crewed leg; surge and high-performance reserves only on missions that plan them. Nothing is removed silently: each profile states what it holds.",
+    "reduced_engine": {
+     "rule": "one engine tripped -> its diagonal partner trips (0.05 s); the ship continues on the other diagonal pair at half thrust and half jet power, same exhaust velocity: the mission delta-v is unchanged, every burn takes twice as long, the reserve is unchanged",
+     "four_engines": {
+      "engines": 4,
+      "thrust_MN": 107.60552483566696,
+      "days": [
+       6.6685157523067025,
+       5.687366571862587,
+       4.850575409010791,
+       4.136902642235506
+      ],
+      "total_days": 21.343360375415585,
+      "a_start_g": 0.5,
+      "a_end_g": 0.9450218407009547
+     },
+     "diagonal_pair": {
+      "engines": 2,
+      "thrust_MN": 53.80276241783348,
+      "days": [
+       13.337031504613405,
+       11.374733143725175,
+       9.701150818021581,
+       8.273805284471011
+      ],
+      "total_days": 42.68672075083117,
+      "a_start_g": 0.25,
+      "a_end_g": 0.47251092035047737
+     },
+     "reaches_reference": false,
+     "note": "a three-engine set is not a balanced operating set (asymmetric thrust and a net dipole); it exists only for the 0.05 s of a trip"
+    },
+    "configuration": "ENGINEERING_REFERENCE"
+   },
+   "operations": {
+    "evidence": "FICTIONAL operating specification (Track F) on THEORY (F = 2 eta P / ve); not certified, not analysed dynamically",
+    "rating": {
+     "jet_TW": 1033.0760995641774,
+     "plain_thrust_MN": 107.60552483566696,
+     "plain_accel_departure_g": 0.5,
+     "plain_accel_end_g": 0.9450218407009547
+    },
+    "modes": [
+     {
+      "mode": "ignition",
+      "accel_g": null,
+      "duration_s": null,
+      "rules": [
+       "seed field charged per engine from its own hub bank (0.72 TJ field, 0.71 TJ bank, 2.0 h at 100 MW)",
+       "lattice at field and curtain established before fuel; one engine charges at a time; lit as a diagonal pair, then the second pair",
+       "polarity set at each charge: quadrupole for four, anti-parallel for a planned pair"
+      ]
+     },
+     {
+      "mode": "four-engine",
+      "accel_g": null,
+      "duration_s": null,
+      "rules": [
+       "the normal set: thrust matched within 0.5 % per engine, ripple phases 90 deg apart, one burn plan from the hub clock"
+      ]
+     },
+     {
+      "mode": "diagonal pair",
+      "accel_g": null,
+      "duration_s": null,
+      "rules": [
+       "N1+N4 or N2+N3 at full power: 50 % thrust, balanced, no vectoring; the other pair isolated, safed or in service"
+      ]
+     },
+     {
+      "mode": "economy",
+      "accel_g": 0.25,
+      "duration_s": null,
+      "rules": [
+       "the full-return design point of the fictional production configuration"
+      ],
+      "departure": {
+       "thrust_MN": 53.80276241783348,
+       "per_engine_MN": 13.45069060445837,
+       "ve_km_s": 19201.172079999997,
+       "flow_kg_s": 2.802056155409107,
+       "power_share": 0.5,
+       "fd_s1": false,
+       "propellant_t": null
+      },
+      "end": {
+       "thrust_MN": 28.466412150816613,
+       "per_engine_MN": 7.116603037704153,
+       "ve_km_s": 19201.172079999997,
+       "flow_kg_s": 1.4825351302625591,
+       "power_share": 0.2645441504447839,
+       "fd_s1": false,
+       "propellant_t": null
+      }
+     },
+     {
+      "mode": "ordinary",
+      "accel_g": 0.5,
+      "duration_s": null,
+      "rules": [
+       "the owner ordinary acceleration; above the rating it is reached by FD-S1 (hydrogen loaded into the jet, lower ve)"
+      ],
+      "departure": {
+       "thrust_MN": 107.60552483566696,
+       "per_engine_MN": 26.90138120891674,
+       "ve_km_s": 19201.172079999997,
+       "flow_kg_s": 5.604112310818214,
+       "power_share": 1.0,
+       "fd_s1": false,
+       "propellant_t": null
+      },
+      "end": {
+       "thrust_MN": 56.932824301633225,
+       "per_engine_MN": 14.233206075408306,
+       "ve_km_s": 19201.172079999997,
+       "flow_kg_s": 2.9650702605251182,
+       "power_share": 0.5290883008895678,
+       "fd_s1": false,
+       "propellant_t": null
+      }
+     },
+     {
+      "mode": "performance",
+      "accel_g": 1.5,
+      "duration_s": 21600.0,
+      "rules": [
+       "up to 6 h per event; crew on couches"
+      ],
+      "departure": {
+       "thrust_MN": 322.81657450700084,
+       "per_engine_MN": 80.70414362675021,
+       "ve_km_s": 5888.359437866667,
+       "flow_kg_s": 54.822837823221654,
+       "power_share": 1.0,
+       "fd_s1": true,
+       "propellant_t": 1184.1732969815878
+      },
+      "end": {
+       "thrust_MN": 170.79847290489968,
+       "per_engine_MN": 42.69961822622492,
+       "ve_km_s": 11129.256549363192,
+       "flow_kg_s": 15.346799864603053,
+       "power_share": 1.0,
+       "fd_s1": true,
+       "propellant_t": 331.49087707542594
+      }
+     },
+     {
+      "mode": "surge",
+      "accel_g": 3.0,
+      "duration_s": 3600.0,
+      "rules": [
+       "about 1 h, excluding ramps; nozzle and crown soak 10 min after; inspection before the next surge"
+      ],
+      "departure": {
+       "thrust_MN": 645.6331490140017,
+       "per_engine_MN": 161.40828725350042,
+       "ve_km_s": 2944.1797189333333,
+       "flow_kg_s": 219.29135129288662,
+       "power_share": 1.0,
+       "fd_s1": true,
+       "propellant_t": 789.4488646543917
+      },
+      "end": {
+       "thrust_MN": 341.59694580979937,
+       "per_engine_MN": 85.39923645244984,
+       "ve_km_s": 5564.628274681596,
+       "flow_kg_s": 61.38719945841221,
+       "power_share": 1.0,
+       "fd_s1": true,
+       "propellant_t": 220.99391805028398
+      }
+     },
+     {
+      "mode": "emergency",
+      "accel_g": 10.0,
+      "duration_s": 60.0,
+      "rules": [
+       "about 60 s, excluding ramps (smoothstep 20 s up and down, FORTRESS DLF 1.02)",
+       "crew in the Burn Stack (FORTRESS); full inspection before any further surge"
+      ],
+      "departure": {
+       "thrust_MN": 2152.1104967133388,
+       "per_engine_MN": 538.0276241783347,
+       "ve_km_s": 883.2539156800001,
+       "flow_kg_s": 2436.5705699209616,
+       "power_share": 1.0,
+       "fd_s1": true,
+       "propellant_t": 146.19423419525768
+      },
+      "end": {
+       "thrust_MN": 1138.6564860326646,
+       "per_engine_MN": 284.66412150816615,
+       "ve_km_s": 1669.3884824044787,
+       "flow_kg_s": 682.0799939823579,
+       "power_share": 1.0,
+       "fd_s1": true,
+       "propellant_t": 40.92479963894148
+      }
+     },
+     {
+      "mode": "controlled shutdown",
+      "accel_g": null,
+      "duration_s": null,
+      "rules": [
+       "fuel gating closes (burn-down 0.10 s), thrust ramps out over 1.4 s (R8)",
+       "field held, then ramped down into the hub bank over 2.0 h at 100 MW (energy recovered, no dump)"
+      ]
+     },
+     {
+      "mode": "failed-engine isolation",
+      "accel_g": null,
+      "duration_s": null,
+      "rules": [
+       "local trip: own fuel gating and own field protection, independent of the hub",
+       "trip above 1.5 g: the diagonal partner trips within 0.05 s over a direct hardwired engine-to-engine link (FORTRESS FX-S8)",
+       "hub isolation valves and breakers close the engine's half of the manifold; the other pair continues",
+       "each engine carries an independent absolute protection reference (FX-E12 lesson): a drift of the hub clock or set-point cannot blind every local trip"
+      ]
+     }
+    ],
+    "envelope": [
+     {
+      "regime": "efficient cruise",
+      "requirement": "mission-dependent",
+      "mass_case": "departure",
+      "accel_g": 0.5,
+      "thrust_MN": 107.60552483566696,
+      "thrust_per_engine_MN": 26.90138120891674,
+      "ve_km_s": 19201.172079999997,
+      "flow_kg_s": 5.604112310818214,
+      "mixing_eff": 1.0,
+      "jet_power_lost_TW": 0.0,
+      "duration_s": null,
+      "propellant_t": null,
+      "note": "plain drive at full power"
+     },
+     {
+      "regime": "efficient cruise",
+      "requirement": "mission-dependent",
+      "mass_case": "end",
+      "accel_g": 0.9450218407009547,
+      "thrust_MN": 107.60552483566696,
+      "thrust_per_engine_MN": 26.90138120891674,
+      "ve_km_s": 19201.172079999997,
+      "flow_kg_s": 5.604112310818214,
+      "mixing_eff": 1.0,
+      "jet_power_lost_TW": 0.0,
+      "duration_s": null,
+      "propellant_t": null,
+      "note": "plain drive at full power"
+     },
+     {
+      "regime": "ordinary 0.5 g",
+      "requirement": "target",
+      "mass_case": "departure",
+      "accel_g": 0.5,
+      "thrust_MN": 107.60552483566696,
+      "thrust_per_engine_MN": 26.90138120891674,
+      "ve_km_s": 19201.172079999997,
+      "flow_kg_s": 5.604112310818214,
+      "mixing_eff": 1.0,
+      "jet_power_lost_TW": 0.0,
+      "duration_s": null,
+      "propellant_t": null,
+      "note": "plain drive at full power"
+     },
+     {
+      "regime": "ordinary 0.5 g",
+      "requirement": "target",
+      "mass_case": "end",
+      "accel_g": 0.5,
+      "thrust_MN": 56.932824301633225,
+      "thrust_per_engine_MN": 14.233206075408306,
+      "ve_km_s": 19201.172079999997,
+      "flow_kg_s": 2.9650702605251182,
+      "mixing_eff": 1.0,
+      "jet_power_lost_TW": 0.0,
+      "duration_s": null,
+      "propellant_t": null,
+      "note": "throttled at canon ve (power 53 % of rating)"
+     },
+     {
+      "regime": "lower-performance 0.25 g",
+      "requirement": "alternative",
+      "mass_case": "departure",
+      "accel_g": 0.25,
+      "thrust_MN": 53.80276241783348,
+      "thrust_per_engine_MN": 13.45069060445837,
+      "ve_km_s": 19201.172079999997,
+      "flow_kg_s": 2.802056155409107,
+      "mixing_eff": 1.0,
+      "jet_power_lost_TW": 0.0,
+      "duration_s": null,
+      "propellant_t": null,
+      "note": "throttled at canon ve (power 50 % of rating)"
+     },
+     {
+      "regime": "lower-performance 0.25 g",
+      "requirement": "alternative",
+      "mass_case": "end",
+      "accel_g": 0.25,
+      "thrust_MN": 28.466412150816613,
+      "thrust_per_engine_MN": 7.116603037704153,
+      "ve_km_s": 19201.172079999997,
+      "flow_kg_s": 1.4825351302625591,
+      "mixing_eff": 1.0,
+      "jet_power_lost_TW": 0.0,
+      "duration_s": null,
+      "propellant_t": null,
+      "note": "throttled at canon ve (power 26 % of rating)"
+     },
+     {
+      "regime": "high-performance 1.5 g",
+      "requirement": "target",
+      "mass_case": "departure",
+      "accel_g": 1.5,
+      "thrust_MN": 322.81657450700084,
+      "thrust_per_engine_MN": 80.70414362675021,
+      "ve_km_s": 5888.359437866667,
+      "flow_kg_s": 54.822837823221654,
+      "mixing_eff": 0.92,
+      "jet_power_lost_TW": 82.64608796513416,
+      "duration_s": 21600.0,
+      "propellant_t": 1184.1732969815878,
+      "note": "FD-S1: hydrogen loaded into the jet, mixing loss 8 %"
+     },
+     {
+      "regime": "high-performance 1.5 g",
+      "requirement": "target",
+      "mass_case": "end",
+      "accel_g": 1.5,
+      "thrust_MN": 170.79847290489968,
+      "thrust_per_engine_MN": 42.69961822622492,
+      "ve_km_s": 11129.256549363192,
+      "flow_kg_s": 15.346799864603053,
+      "mixing_eff": 0.92,
+      "jet_power_lost_TW": 82.64608796513416,
+      "duration_s": 21600.0,
+      "propellant_t": 331.49087707542594,
+      "note": "FD-S1: hydrogen loaded into the jet, mixing loss 8 %"
+     },
+     {
+      "regime": "surge 3 g",
+      "requirement": "target, ~1 h",
+      "mass_case": "departure",
+      "accel_g": 3.0,
+      "thrust_MN": 645.6331490140017,
+      "thrust_per_engine_MN": 161.40828725350042,
+      "ve_km_s": 2944.1797189333333,
+      "flow_kg_s": 219.29135129288662,
+      "mixing_eff": 0.92,
+      "jet_power_lost_TW": 82.64608796513416,
+      "duration_s": 3600.0,
+      "propellant_t": 789.4488646543917,
+      "note": "FD-S1: hydrogen loaded into the jet, mixing loss 8 %"
+     },
+     {
+      "regime": "surge 3 g",
+      "requirement": "target, ~1 h",
+      "mass_case": "end",
+      "accel_g": 3.0,
+      "thrust_MN": 341.59694580979937,
+      "thrust_per_engine_MN": 85.39923645244984,
+      "ve_km_s": 5564.628274681596,
+      "flow_kg_s": 61.38719945841221,
+      "mixing_eff": 0.92,
+      "jet_power_lost_TW": 82.64608796513416,
+      "duration_s": 3600.0,
+      "propellant_t": 220.99391805028398,
+      "note": "FD-S1: hydrogen loaded into the jet, mixing loss 8 %"
+     },
+     {
+      "regime": "emergency 10 g",
+      "requirement": "target, ~60 s",
+      "mass_case": "departure",
+      "accel_g": 10.0,
+      "thrust_MN": 2152.1104967133388,
+      "thrust_per_engine_MN": 538.0276241783347,
+      "ve_km_s": 883.2539156800001,
+      "flow_kg_s": 2436.5705699209616,
+      "mixing_eff": 0.92,
+      "jet_power_lost_TW": 82.64608796513416,
+      "duration_s": 60.0,
+      "propellant_t": 146.19423419525768,
+      "note": "FD-S1: hydrogen loaded into the jet, mixing loss 8 %"
+     },
+     {
+      "regime": "emergency 10 g",
+      "requirement": "target, ~60 s",
+      "mass_case": "end",
+      "accel_g": 10.0,
+      "thrust_MN": 1138.6564860326646,
+      "thrust_per_engine_MN": 284.66412150816615,
+      "ve_km_s": 1669.3884824044787,
+      "flow_kg_s": 682.0799939823579,
+      "mixing_eff": 0.92,
+      "jet_power_lost_TW": 82.64608796513416,
+      "duration_s": 60.0,
+      "propellant_t": 40.92479963894148,
+      "note": "FD-S1: hydrogen loaded into the jet, mixing loss 8 %"
+     }
+    ],
+    "energy": {
+     "field_each_TJ": 0.7171822500173772,
+     "bank_each_TJ": 0.71,
+     "charge_h_each": 1.9722222222222223,
+     "charge_h_all_sequential": 7.888888888888889,
+     "ramp_down_h": 1.9921729167149367,
+     "dump": {
+      "drawn_ring_mass_t": 38.014115721310695,
+      "drawn_ring_temperature_rise_K": 44919.54510462,
+      "graphite_needed_t_at_2000K": 210.93595588746388,
+      "verdict": "a fast dump of the whole field into the drawn ring is not thermally credible (rise 44920 K); the ring is a fast protection dump for a fraction of the field (a quench segment, 1/45 of the energy at 1,000 K rise), the rest is recovered into the hub bank or, on a hub loss, ramped down through the rim radiators over minutes. FICTIONAL requirement FT-P6-D: field energy recovery at the engine"
+     },
+     "heat": {
+      "rim_radiators": "3,000 K crown and shield rims carry the 4e-5 machinery deposition and the slow ramp-down"
+     }
+    },
+    "research_items": [
+     "flexible-body dynamics of cradle, thrust ring and braced core with four thrust sources and the pair-trip transient",
+     "transients: ignition sequencing, charge and ramp-down, quench propagation in a lattice segment",
+     "stray field at the habitat in every balanced and unbalanced set (planned anti-parallel pair 37 uT, unplanned pair 251 uT)",
+     "physiology of the surge and emergency envelopes (FORTRESS Burn Stack; human-acceleration studies)"
+    ],
+    "interactive_note": "prepared for a later interactive experience: each mode names its thrust, flow, duration and rules; no state machine is implemented"
+   },
+   "wsi_substitution": {
+    "wsi_departure_t": 16355.927779217669,
+    "wsi_dry_t": 5814.59107234105,
+    "minus_drive_package_t": -250.0,
+    "plus_district_t": 3725.415048338106,
+    "plus_fortress_t": 1238.4269859883364,
+    "plus_hot_upgrade_t": 825.6512761962891,
+    "plus_surge_injection_t": 50.0,
+    "propellant_loaded_t": 10541.336706876618,
+    "departure_t": 21945.419656185742,
+    "rule": "WSI-1.1 dry - the lumped 250 t drive package (HISTORICAL row, superseded) + district + FORTRESS (FX-S8) + HOT upgrade + surge injection; tanks and propellant fixed (no growth to force closure)"
+   },
+   "verdicts": {
+    "four_burn_v_c": 0.01019327261284817,
+    "closes_reference": false,
+    "allowance_t": null,
+    "margin_t": null
+   }
+  },
+  "FICTIONAL_PRODUCTION": {
+   "track": "FICTIONAL",
+   "label": "Fictional production",
+   "ve_m_s": 23622924.73313831,
+   "design_accel_g": 0.25,
+   "fortress_mat2": false,
+   "district_t": 1100.0,
+   "ledger": {
+    "per_engine_t": {
+     "fusion_region_field_system": 53.62072066322477,
+     "shield_core": 61.08497500524217,
+     "shield_ring": 70.89694662105099,
+     "local_shadow_crown": 31.390255029137485,
+     "nozzle_coils": 6.42015157240472,
+     "thrust_structure": 9.118063368100051,
+     "reaction_mass_injection": 15.765684044873355,
+     "local_services": 10.74933003059547,
+     "hub_trunk_lines": 3.224799009178641
+    },
+    "engine_t": 262.2709253438077,
+    "hub_t": 37.209219336676625,
+    "cradle_t": 13.707079288092782,
+    "district_t": 1100.0,
+    "scale_from_fictional_ledger": 1.074933003059547
+   },
+   "ship": {
+    "departure_t": 18810.819149581504,
+    "dry_t": 8269.483768383507,
+    "end_t": 8476.464183719563,
+    "thrust_MN": 46.117779903310854,
+    "fusion_TW": 680.8980271970944,
+    "jet_TW": 544.7184217576755,
+    "hot_T_needed_K": 2226.603391703817,
+    "drive_t": 1100.0,
+    "fortress_t": 1061.5347725565832,
+    "four_burn_v_c": 0.01570315486504215,
+    "a_end_g": 0.5547955710622468
+   },
+   "ship_ledger_t": {
+    "wsi_dry": 5814.59107234105,
+    "minus_lumped_drive": -250.0,
+    "drive_district": 1100.0,
+    "fortress_f_net": 1061.5347725565832,
+    "hot_upgrade_ft15": 493.3579234858727,
+    "surge_injection_system": 50.0,
+    "propellant_wsi": 10541.336706876618
+   },
+   "fortress": {
+    "scale": 1.1500918445900143,
+    "parts_t": {
+     "braced_core": 916.3853032096332,
+     "tank_compartments": 102.24357533797232,
+     "equipment_mounts": 38.11851244735121,
+     "burn_stays": 4.78738156162656
+    },
+    "integration_credit_t": 0.0,
+    "mat2_credit_t": 0.0,
+    "net_t": 1061.5347725565832,
+    "reconciliation": "923 t at 16356 t (FX-S8) -> 1062 t at 18811 t"
+   },
+   "closure": {
+    "closes": true,
+    "allowance_t": 884.9072036173311
+   },
+   "needed": {
+    "ve_Mm_s": 24.069481513666876,
+    "fortress_at_wsi_t": 733.6840275340674,
+    "note": "either advance alone closes the reference mission at the fixed tanks; neither is adopted (owner)"
+   },
+   "register": "FT-P3-02 (1,100 t), FT-P3-06 (ve), FT-15 (HOT)",
+   "missions": {
+    "evidence": "THEORY (integrated burns at constant jet power; rocket equation on fixed tanks)",
+    "emergency": {
+     "a_peak_g": 10.0,
+     "hold_s": 60.0,
+     "ramp_up_s": 20.0,
+     "ramp_down_s": 20.0,
+     "shape": "smoothstep",
+     "engines": 4,
+     "propellant_t": 251.64921026130475,
+     "peak_thrust_MN": 1842.2051146428348,
+     "peak_per_engine_MN": 460.5512786607087,
+     "ve_min_km_s": 544.0663952496107,
+     "duration_s": 100.0
+    },
+    "surge": {
+     "a_peak_g": 3.0,
+     "hold_s": 3600.0,
+     "ramp_up_s": 10.0,
+     "ramp_down_s": 10.0,
+     "shape": "linear",
+     "engines": 4,
+     "propellant_t": 1041.260667392245,
+     "peak_thrust_MN": 553.3807173590762,
+     "peak_per_engine_MN": 138.34517933976906,
+     "ve_min_km_s": 1811.1977244479317,
+     "duration_s": 3620.0
+    },
+    "high_performance": {
+     "a_peak_g": 1.5,
+     "hold_s": 21600.0,
+     "ramp_up_s": 20.0,
+     "ramp_down_s": 20.0,
+     "shape": "linear",
+     "engines": 4,
+     "propellant_t": 1518.0374412377892,
+     "peak_thrust_MN": 276.6977675611863,
+     "peak_per_engine_MN": 69.17444189029658,
+     "ve_min_km_s": 3622.2984553443785,
+     "duration_s": 21640.0
+    },
+    "reserves_t": {
+     "none": 0.0,
+     "emergency_only": 251.64921026130475,
+     "emergency_and_surge": 1292.9098776535498,
+     "high_performance": 2810.947318891339
+    },
+    "profiles": [
+     {
+      "profile": "standard mission (emergency reserve held)",
+      "reserve": "emergency_only",
+      "reserve_t": 251.64921026130475,
+      "mission_dv_Mm_s": 18.13968119609495,
+      "v_c": [
+       0.015126865863395863,
+       0.015126865863395863,
+       0.015126865863395863,
+       0.015126865863395863
+      ],
+      "reaches_reference": false
+     },
+     {
+      "profile": "maximum-velocity mission (0.016 c out and back, emergency reserve)",
+      "reserve": "emergency_only",
+      "reserve_t": 251.64921026130475,
+      "mission_dv_Mm_s": 18.13968119609495,
+      "v_c": [
+       0.016,
+       0.016,
+       0.014253731726791728,
+       0.014253731726791728
+      ],
+      "reaches_reference": false
+     },
+     {
+      "profile": "reference four-burn 0.016 c full return (no reserve)",
+      "reserve": "none",
+      "reserve_t": 0.0,
+      "mission_dv_Mm_s": 18.8307896324724,
+      "v_c": [
+       0.015703188264055996,
+       0.015703188264055996,
+       0.015703188264055996,
+       0.015703188264055996
+      ],
+      "reaches_reference": false
+     },
+     {
+      "profile": "high-performance mission (emergency + surge + 6 h at 1.5 g held)",
+      "reserve": "high_performance",
+      "reserve_t": 2810.947318891339,
+      "mission_dv_Mm_s": 12.065309780335452,
+      "v_c": [
+       0.010061385350407525,
+       0.010061385350407525,
+       0.010061385350407525,
+       0.010061385350407525
+      ],
+      "reaches_reference": false
+     },
+     {
+      "profile": "one-way 0.016 c with full emergency and surge reserves",
+      "reserve": "emergency_and_surge",
+      "reserve_t": 1292.9098776535498,
+      "mission_dv_Mm_s": 15.4773030208202,
+      "v_c": [
+       0.016,
+       0.016
+      ],
+      "reaches_reference": true
+     }
+    ],
+    "rule": "Reserves are chosen per mission (owner: not every mission carries every maximum-performance scenario). The emergency minute is held on every crewed leg; surge and high-performance reserves only on missions that plan them. Nothing is removed silently: each profile states what it holds.",
+    "reduced_engine": {
+     "rule": "one engine tripped -> its diagonal partner trips (0.05 s); the ship continues on the other diagonal pair at half thrust and half jet power, same exhaust velocity: the mission delta-v is unchanged, every burn takes twice as long, the reserve is unchanged",
+     "four_engines": {
+      "engines": 4,
+      "thrust_MN": 46.117779903310854,
+      "days": [
+       20.150113001829293,
+       16.509322139331008,
+       13.526361736803233,
+       11.08237275223877
+      ],
+      "total_days": 61.26816963020231,
+      "a_start_g": 0.25,
+      "a_end_g": 0.5547955710622468
+     },
+     "diagonal_pair": {
+      "engines": 2,
+      "thrust_MN": 23.058889951655427,
+      "days": [
+       40.30022600365859,
+       33.018644278662016,
+       27.052723473606466,
+       22.16474550447754
+      ],
+      "total_days": 122.53633926040462,
+      "a_start_g": 0.125,
+      "a_end_g": 0.2773977855311234
+     },
+     "reaches_reference": false,
+     "note": "a three-engine set is not a balanced operating set (asymmetric thrust and a net dipole); it exists only for the 0.05 s of a trip"
+    },
+    "configuration": "FICTIONAL_PRODUCTION"
+   },
+   "operations": {
+    "evidence": "FICTIONAL operating specification (Track F) on THEORY (F = 2 eta P / ve); not certified, not analysed dynamically",
+    "rating": {
+     "jet_TW": 544.7184217576755,
+     "plain_thrust_MN": 46.117779903310854,
+     "plain_accel_departure_g": 0.25,
+     "plain_accel_end_g": 0.5547955710622468
+    },
+    "modes": [
+     {
+      "mode": "ignition",
+      "accel_g": null,
+      "duration_s": null,
+      "rules": [
+       "seed field charged per engine from its own hub bank (0.49 TJ field, 0.71 TJ bank, 2.0 h at 100 MW)",
+       "lattice at field and curtain established before fuel; one engine charges at a time; lit as a diagonal pair, then the second pair",
+       "polarity set at each charge: quadrupole for four, anti-parallel for a planned pair"
+      ]
+     },
+     {
+      "mode": "four-engine",
+      "accel_g": null,
+      "duration_s": null,
+      "rules": [
+       "the normal set: thrust matched within 0.5 % per engine, ripple phases 90 deg apart, one burn plan from the hub clock"
+      ]
+     },
+     {
+      "mode": "diagonal pair",
+      "accel_g": null,
+      "duration_s": null,
+      "rules": [
+       "N1+N4 or N2+N3 at full power: 50 % thrust, balanced, no vectoring; the other pair isolated, safed or in service"
+      ]
+     },
+     {
+      "mode": "economy",
+      "accel_g": 0.25,
+      "duration_s": null,
+      "rules": [
+       "the full-return design point of the fictional production configuration"
+      ],
+      "departure": {
+       "thrust_MN": 46.117779903310854,
+       "per_engine_MN": 11.529444975827714,
+       "ve_km_s": 23622.924733138312,
+       "flow_kg_s": 1.9522468290565518,
+       "power_share": 1.0,
+       "fd_s1": false,
+       "propellant_t": null
+      },
+      "end": {
+       "thrust_MN": 20.78142937181836,
+       "per_engine_MN": 5.19535734295459,
+       "ve_km_s": 23622.924733138312,
+       "flow_kg_s": 0.8797144979540195,
+       "power_share": 0.4506164306995713,
+       "fd_s1": false,
+       "propellant_t": null
+      }
+     },
+     {
+      "mode": "ordinary",
+      "accel_g": 0.5,
+      "duration_s": null,
+      "rules": [
+       "the owner ordinary acceleration; above the rating it is reached by FD-S1 (hydrogen loaded into the jet, lower ve)"
+      ],
+      "departure": {
+       "thrust_MN": 92.23555980662171,
+       "per_engine_MN": 23.058889951655427,
+       "ve_km_s": 10866.545377243623,
+       "flow_kg_s": 8.488029691550226,
+       "power_share": 1.0,
+       "fd_s1": true,
+       "propellant_t": null
+      },
+      "end": {
+       "thrust_MN": 41.56285874363672,
+       "per_engine_MN": 10.39071468590918,
+       "ve_km_s": 23622.924733138312,
+       "flow_kg_s": 1.759428995908039,
+       "power_share": 0.9012328613991426,
+       "fd_s1": false,
+       "propellant_t": null
+      }
+     },
+     {
+      "mode": "performance",
+      "accel_g": 1.5,
+      "duration_s": 21600.0,
+      "rules": [
+       "up to 6 h per event; crew on couches"
+      ],
+      "departure": {
+       "thrust_MN": 276.70667941986517,
+       "per_engine_MN": 69.17666985496629,
+       "ve_km_s": 3622.1817924145407,
+       "flow_kg_s": 76.39226722395205,
+       "power_share": 1.0,
+       "fd_s1": true,
+       "propellant_t": 1650.0729720373643
+      },
+      "end": {
+       "thrust_MN": 124.68857623091017,
+       "per_engine_MN": 31.172144057727543,
+       "ve_km_s": 8038.281664055591,
+       "flow_kg_s": 15.511844625758046,
+       "power_share": 1.0,
+       "fd_s1": true,
+       "propellant_t": 335.0558439163738
+      }
+     },
+     {
+      "mode": "surge",
+      "accel_g": 3.0,
+      "duration_s": 3600.0,
+      "rules": [
+       "about 1 h, excluding ramps; nozzle and crown soak 10 min after; inspection before the next surge"
+      ],
+      "departure": {
+       "thrust_MN": 553.4133588397303,
+       "per_engine_MN": 138.35333970993258,
+       "ve_km_s": 1811.0908962072704,
+       "flow_kg_s": 305.5690688958082,
+       "power_share": 1.0,
+       "fd_s1": true,
+       "propellant_t": 1100.0486480249094
+      },
+      "end": {
+       "thrust_MN": 249.37715246182034,
+       "per_engine_MN": 62.344288115455086,
+       "ve_km_s": 4019.1408320277956,
+       "flow_kg_s": 62.047378503032185,
+       "power_share": 1.0,
+       "fd_s1": true,
+       "propellant_t": 223.37056261091587
+      }
+     },
+     {
+      "mode": "emergency",
+      "accel_g": 10.0,
+      "duration_s": 60.0,
+      "rules": [
+       "about 60 s, excluding ramps (smoothstep 20 s up and down, FORTRESS DLF 1.02)",
+       "crew in the Burn Stack (FORTRESS); full inspection before any further surge"
+      ],
+      "departure": {
+       "thrust_MN": 1844.7111961324345,
+       "per_engine_MN": 461.1777990331086,
+       "ve_km_s": 543.3272688621812,
+       "flow_kg_s": 3395.2118766200897,
+       "power_share": 1.0,
+       "fd_s1": true,
+       "propellant_t": 203.71271259720538
+      },
+      "end": {
+       "thrust_MN": 831.2571748727345,
+       "per_engine_MN": 207.81429371818362,
+       "ve_km_s": 1205.7422496083386,
+       "flow_kg_s": 689.4153167003576,
+       "power_share": 1.0,
+       "fd_s1": true,
+       "propellant_t": 41.36491900202146
+      }
+     },
+     {
+      "mode": "controlled shutdown",
+      "accel_g": null,
+      "duration_s": null,
+      "rules": [
+       "fuel gating closes (burn-down 0.10 s), thrust ramps out over 1.4 s (R8)",
+       "field held, then ramped down into the hub bank over 1.4 h at 100 MW (energy recovered, no dump)"
+      ]
+     },
+     {
+      "mode": "failed-engine isolation",
+      "accel_g": null,
+      "duration_s": null,
+      "rules": [
+       "local trip: own fuel gating and own field protection, independent of the hub",
+       "trip above 1.5 g: the diagonal partner trips within 0.05 s over a direct hardwired engine-to-engine link (FORTRESS FX-S8)",
+       "hub isolation valves and breakers close the engine's half of the manifold; the other pair continues",
+       "each engine carries an independent absolute protection reference (FX-E12 lesson): a drift of the hub clock or set-point cannot blind every local trip"
+      ]
+     }
+    ],
+    "envelope": [
+     {
+      "regime": "efficient cruise",
+      "requirement": "mission-dependent",
+      "mass_case": "departure",
+      "accel_g": 0.25,
+      "thrust_MN": 46.117779903310854,
+      "thrust_per_engine_MN": 11.529444975827714,
+      "ve_km_s": 23622.924733138312,
+      "flow_kg_s": 1.9522468290565518,
+      "mixing_eff": 1.0,
+      "jet_power_lost_TW": 0.0,
+      "duration_s": null,
+      "propellant_t": null,
+      "note": "plain drive at full power"
+     },
+     {
+      "regime": "efficient cruise",
+      "requirement": "mission-dependent",
+      "mass_case": "end",
+      "accel_g": 0.5547955710622468,
+      "thrust_MN": 46.117779903310854,
+      "thrust_per_engine_MN": 11.529444975827714,
+      "ve_km_s": 23622.924733138312,
+      "flow_kg_s": 1.9522468290565518,
+      "mixing_eff": 1.0,
+      "jet_power_lost_TW": 0.0,
+      "duration_s": null,
+      "propellant_t": null,
+      "note": "plain drive at full power"
+     },
+     {
+      "regime": "ordinary 0.5 g",
+      "requirement": "target",
+      "mass_case": "departure",
+      "accel_g": 0.5,
+      "thrust_MN": 92.23555980662171,
+      "thrust_per_engine_MN": 23.058889951655427,
+      "ve_km_s": 10866.545377243623,
+      "flow_kg_s": 8.488029691550226,
+      "mixing_eff": 0.92,
+      "jet_power_lost_TW": 43.57747374061402,
+      "duration_s": null,
+      "propellant_t": null,
+      "note": "FD-S1: hydrogen loaded into the jet, mixing loss 8 %"
+     },
+     {
+      "regime": "ordinary 0.5 g",
+      "requirement": "target",
+      "mass_case": "end",
+      "accel_g": 0.5,
+      "thrust_MN": 41.56285874363672,
+      "thrust_per_engine_MN": 10.39071468590918,
+      "ve_km_s": 23622.924733138312,
+      "flow_kg_s": 1.759428995908039,
+      "mixing_eff": 1.0,
+      "jet_power_lost_TW": 0.0,
+      "duration_s": null,
+      "propellant_t": null,
+      "note": "throttled at canon ve (power 90 % of rating)"
+     },
+     {
+      "regime": "lower-performance 0.25 g",
+      "requirement": "alternative",
+      "mass_case": "departure",
+      "accel_g": 0.25,
+      "thrust_MN": 46.117779903310854,
+      "thrust_per_engine_MN": 11.529444975827714,
+      "ve_km_s": 23622.924733138312,
+      "flow_kg_s": 1.9522468290565518,
+      "mixing_eff": 1.0,
+      "jet_power_lost_TW": 0.0,
+      "duration_s": null,
+      "propellant_t": null,
+      "note": "plain drive at full power"
+     },
+     {
+      "regime": "lower-performance 0.25 g",
+      "requirement": "alternative",
+      "mass_case": "end",
+      "accel_g": 0.25,
+      "thrust_MN": 20.78142937181836,
+      "thrust_per_engine_MN": 5.19535734295459,
+      "ve_km_s": 23622.924733138312,
+      "flow_kg_s": 0.8797144979540195,
+      "mixing_eff": 1.0,
+      "jet_power_lost_TW": 0.0,
+      "duration_s": null,
+      "propellant_t": null,
+      "note": "throttled at canon ve (power 45 % of rating)"
+     },
+     {
+      "regime": "high-performance 1.5 g",
+      "requirement": "target",
+      "mass_case": "departure",
+      "accel_g": 1.5000000000000002,
+      "thrust_MN": 276.70667941986517,
+      "thrust_per_engine_MN": 69.17666985496629,
+      "ve_km_s": 3622.1817924145407,
+      "flow_kg_s": 76.39226722395205,
+      "mixing_eff": 0.92,
+      "jet_power_lost_TW": 43.57747374061402,
+      "duration_s": 21600.0,
+      "propellant_t": 1650.0729720373643,
+      "note": "FD-S1: hydrogen loaded into the jet, mixing loss 8 %"
+     },
+     {
+      "regime": "high-performance 1.5 g",
+      "requirement": "target",
+      "mass_case": "end",
+      "accel_g": 1.5,
+      "thrust_MN": 124.68857623091017,
+      "thrust_per_engine_MN": 31.172144057727543,
+      "ve_km_s": 8038.281664055591,
+      "flow_kg_s": 15.511844625758046,
+      "mixing_eff": 0.92,
+      "jet_power_lost_TW": 43.57747374061402,
+      "duration_s": 21600.0,
+      "propellant_t": 335.0558439163738,
+      "note": "FD-S1: hydrogen loaded into the jet, mixing loss 8 %"
+     },
+     {
+      "regime": "surge 3 g",
+      "requirement": "target, ~1 h",
+      "mass_case": "departure",
+      "accel_g": 3.0000000000000004,
+      "thrust_MN": 553.4133588397303,
+      "thrust_per_engine_MN": 138.35333970993258,
+      "ve_km_s": 1811.0908962072704,
+      "flow_kg_s": 305.5690688958082,
+      "mixing_eff": 0.92,
+      "jet_power_lost_TW": 43.57747374061402,
+      "duration_s": 3600.0,
+      "propellant_t": 1100.0486480249094,
+      "note": "FD-S1: hydrogen loaded into the jet, mixing loss 8 %"
+     },
+     {
+      "regime": "surge 3 g",
+      "requirement": "target, ~1 h",
+      "mass_case": "end",
+      "accel_g": 3.0,
+      "thrust_MN": 249.37715246182034,
+      "thrust_per_engine_MN": 62.344288115455086,
+      "ve_km_s": 4019.1408320277956,
+      "flow_kg_s": 62.047378503032185,
+      "mixing_eff": 0.92,
+      "jet_power_lost_TW": 43.57747374061402,
+      "duration_s": 3600.0,
+      "propellant_t": 223.37056261091587,
+      "note": "FD-S1: hydrogen loaded into the jet, mixing loss 8 %"
+     },
+     {
+      "regime": "emergency 10 g",
+      "requirement": "target, ~60 s",
+      "mass_case": "departure",
+      "accel_g": 10.0,
+      "thrust_MN": 1844.7111961324345,
+      "thrust_per_engine_MN": 461.1777990331086,
+      "ve_km_s": 543.3272688621812,
+      "flow_kg_s": 3395.2118766200897,
+      "mixing_eff": 0.92,
+      "jet_power_lost_TW": 43.57747374061402,
+      "duration_s": 60.0,
+      "propellant_t": 203.71271259720538,
+      "note": "FD-S1: hydrogen loaded into the jet, mixing loss 8 %"
+     },
+     {
+      "regime": "emergency 10 g",
+      "requirement": "target, ~60 s",
+      "mass_case": "end",
+      "accel_g": 10.0,
+      "thrust_MN": 831.2571748727345,
+      "thrust_per_engine_MN": 207.81429371818362,
+      "ve_km_s": 1205.7422496083386,
+      "flow_kg_s": 689.4153167003576,
+      "mixing_eff": 0.92,
+      "jet_power_lost_TW": 43.57747374061402,
+      "duration_s": 60.0,
+      "propellant_t": 41.36491900202146,
+      "note": "FD-S1: hydrogen loaded into the jet, mixing loss 8 %"
+     }
+    ],
+    "energy": {
+     "field_each_TJ": 0.4885884894495927,
+     "bank_each_TJ": 0.71,
+     "charge_h_each": 1.9722222222222223,
+     "charge_h_all_sequential": 7.888888888888889,
+     "ramp_down_h": 1.357190248471091,
+     "dump": {
+      "drawn_ring_mass_t": 38.014115721310695,
+      "drawn_ring_temperature_rise_K": 30601.946281990884,
+      "graphite_needed_t_at_2000K": 143.70249689693904,
+      "verdict": "a fast dump of the whole field into the drawn ring is not thermally credible (rise 30602 K); the ring is a fast protection dump for a fraction of the field (a quench segment, 1/31 of the energy at 1,000 K rise), the rest is recovered into the hub bank or, on a hub loss, ramped down through the rim radiators over minutes. FICTIONAL requirement FT-P6-D: field energy recovery at the engine"
+     },
+     "heat": {
+      "rim_radiators": "3,000 K crown and shield rims carry the 4e-5 machinery deposition and the slow ramp-down"
+     }
+    },
+    "research_items": [
+     "flexible-body dynamics of cradle, thrust ring and braced core with four thrust sources and the pair-trip transient",
+     "transients: ignition sequencing, charge and ramp-down, quench propagation in a lattice segment",
+     "stray field at the habitat in every balanced and unbalanced set (planned anti-parallel pair 37 uT, unplanned pair 251 uT)",
+     "physiology of the surge and emergency envelopes (FORTRESS Burn Stack; human-acceleration studies)"
+    ],
+    "interactive_note": "prepared for a later interactive experience: each mode names its thrust, flow, duration and rules; no state machine is implemented"
+   },
+   "wsi_substitution": {
+    "wsi_departure_t": 16355.927779217669,
+    "wsi_dry_t": 5814.59107234105,
+    "minus_drive_package_t": -250.0,
+    "plus_district_t": 1100.0,
+    "plus_fortress_t": 1061.5347725565832,
+    "plus_hot_upgrade_t": 493.3579234858727,
+    "plus_surge_injection_t": 50.0,
+    "propellant_loaded_t": 10541.336706876618,
+    "departure_t": 18810.819149581504,
+    "rule": "WSI-1.1 dry - the lumped 250 t drive package (HISTORICAL row, superseded) + district + FORTRESS (FX-S8) + HOT upgrade + surge injection; tanks and propellant fixed (no growth to force closure)"
+   },
+   "verdicts": {
+    "four_burn_v_c": 0.01570315486504215,
+    "closes_reference": false,
+    "allowance_t": 884.9072036173311,
+    "margin_t": -215.0927963826689
+   }
+  },
+  "LIGHTWEIGHT_DEVELOPMENT": {
+   "track": "FICTIONAL",
+   "label": "Lightweight development",
+   "ve_m_s": 23622924.73313831,
+   "design_accel_g": 0.5,
+   "fortress_mat2": true,
+   "district_t": 800.0,
+   "ledger": {
+    "per_engine_t": {
+     "fusion_region_field_system": 59.00577321723865,
+     "shield_core": 27.70560018264264,
+     "shield_ring": 42.874535723052006,
+     "local_shadow_crown": 17.796640159749515,
+     "nozzle_coils": 5.823826646789817,
+     "thrust_structure": 8.269868018912474,
+     "reaction_mass_injection": 14.301315134061834,
+     "local_services": 9.750896682314888,
+     "hub_trunk_lines": 2.9252690046944663
+    },
+    "engine_t": 188.4537247694563,
+    "hub_t": 33.75310390032077,
+    "cradle_t": 12.431997021854018,
+    "district_t": 800.0,
+    "scale_from_fictional_ledger": 0.9750896682314888
+   },
+   "ship": {
+    "departure_t": 18807.90934168612,
+    "dry_t": 8266.573436177037,
+    "end_t": 8473.553851513094,
+    "thrust_MN": 92.22129207282309,
+    "fusion_TW": 1361.5854008931656,
+    "jet_TW": 1089.2683207145324,
+    "hot_T_needed_K": 2613.568163854824,
+    "drive_t": 800.0,
+    "fortress_t": 958.7512883378589,
+    "four_burn_v_c": 0.015706872175239615,
+    "a_end_g": 1.1098005436247778
+   },
+   "ship_ledger_t": {
+    "wsi_dry": 5814.59107234105,
+    "minus_lumped_drive": -250.0,
+    "drive_district": 800.0,
+    "fortress_f_net": 958.7512883378589,
+    "hot_upgrade_ft15": 893.2310754981298,
+    "surge_injection_system": 50.0,
+    "propellant_wsi": 10541.336706876618
+   },
+   "fortress": {
+    "scale": 1.1499139391887028,
+    "parts_t": {
+     "braced_core": 916.2435494045867,
+     "tank_compartments": 102.22775948431888,
+     "equipment_mounts": 38.112615971094776,
+     "burn_stays": 4.7866410111723
+    },
+    "integration_credit_t": 0.0,
+    "mat2_credit_t": 102.6192775333137,
+    "net_t": 958.7512883378589,
+    "reconciliation": "923 t at 16356 t (FX-S8) -> 959 t at 18808 t with a MAT2 core"
+   },
+   "closure": {
+    "closes": true,
+    "allowance_t": 602.100732139661
+   },
+   "needed": {
+    "ve_Mm_s": 24.125965228650486,
+    "fortress_at_wsi_t": 730.1713849726366,
+    "note": "either advance alone closes the reference mission at the fixed tanks; neither is adopted (owner)"
+   },
+   "register": "FT-P3-02 stretch (800 t), MAT2 core (research candidate), FT-P3-06, FT-15 revision",
+   "rule": "development target only: never replaces the 1,100 t baseline; MAT2 is not adopted automatically",
+   "missions": {
+    "evidence": "THEORY (integrated burns at constant jet power; rocket equation on fixed tanks)",
+    "emergency": {
+     "a_peak_g": 10.0,
+     "hold_s": 60.0,
+     "ramp_up_s": 20.0,
+     "ramp_down_s": 20.0,
+     "shape": "smoothstep",
+     "engines": 4,
+     "propellant_t": 127.12961448586192,
+     "peak_thrust_MN": 1843.1444406752455,
+     "peak_per_engine_MN": 460.7861101688114,
+     "ve_min_km_s": 1087.4100075306476,
+     "duration_s": 100.0
+    },
+    "surge": {
+     "a_peak_g": 3.0,
+     "hold_s": 3600.0,
+     "ramp_up_s": 10.0,
+     "ramp_down_s": 10.0,
+     "shape": "linear",
+     "engines": 4,
+     "propellant_t": 535.4658445692493,
+     "peak_thrust_MN": 553.3098658275087,
+     "peak_per_engine_MN": 138.32746645687718,
+     "ve_min_km_s": 3622.2988851233586,
+     "duration_s": 3620.0
+    },
+    "high_performance": {
+     "a_peak_g": 1.5,
+     "hold_s": 21600.0,
+     "ramp_up_s": 20.0,
+     "ramp_down_s": 20.0,
+     "shape": "linear",
+     "engines": 4,
+     "propellant_t": 790.9262757489065,
+     "peak_thrust_MN": 276.6584707648946,
+     "peak_per_engine_MN": 69.16461769122365,
+     "ve_min_km_s": 7244.505127833088,
+     "duration_s": 21640.0
+    },
+    "reserves_t": {
+     "none": 0.0,
+     "emergency_only": 127.12961448586192,
+     "emergency_and_surge": 662.5954590551112,
+     "high_performance": 1453.5217348040178
+    },
+    "profiles": [
+     {
+      "profile": "standard mission (emergency reserve held)",
+      "reserve": "emergency_only",
+      "reserve_t": 127.12961448586192,
+      "mission_dv_Mm_s": 18.48346183904577,
+      "v_c": [
+       0.015413548061177184,
+       0.015413548061177184,
+       0.015413548061177184,
+       0.015413548061177184
+      ],
+      "reaches_reference": false
+     },
+     {
+      "profile": "maximum-velocity mission (0.016 c out and back, emergency reserve)",
+      "reserve": "emergency_only",
+      "reserve_t": 127.12961448586192,
+      "mission_dv_Mm_s": 18.48346183904577,
+      "v_c": [
+       0.016,
+       0.016,
+       0.014827096122354371,
+       0.014827096122354371
+      ],
+      "reaches_reference": false
+     },
+     {
+      "profile": "reference four-burn 0.016 c full return (no reserve)",
+      "reserve": "none",
+      "reserve_t": 0.0,
+      "mission_dv_Mm_s": 18.835246666374836,
+      "v_c": [
+       0.01570690503025833,
+       0.01570690503025833,
+       0.01570690503025833,
+       0.01570690503025833
+      ],
+      "reaches_reference": false
+     },
+     {
+      "profile": "high-performance mission (emergency + surge + 6 h at 1.5 g held)",
+      "reserve": "high_performance",
+      "reserve_t": 1453.5217348040178,
+      "mission_dv_Mm_s": 15.095361366101518,
+      "v_c": [
+       0.012588176389431983,
+       0.012588176389431983,
+       0.012588176389431983,
+       0.012588176389431983
+      ],
+      "reaches_reference": false
+     },
+     {
+      "profile": "one-way 0.016 c with full emergency and surge reserves",
+      "reserve": "emergency_and_surge",
+      "reserve_t": 662.5954590551112,
+      "mission_dv_Mm_s": 17.056700424003335,
+      "v_c": [
+       0.016,
+       0.016
+      ],
+      "reaches_reference": true
+     }
+    ],
+    "rule": "Reserves are chosen per mission (owner: not every mission carries every maximum-performance scenario). The emergency minute is held on every crewed leg; surge and high-performance reserves only on missions that plan them. Nothing is removed silently: each profile states what it holds.",
+    "reduced_engine": {
+     "rule": "one engine tripped -> its diagonal partner trips (0.05 s); the ship continues on the other diagonal pair at half thrust and half jet power, same exhaust velocity: the mission delta-v is unchanged, every burn takes twice as long, the reserve is unchanged",
+     "four_engines": {
+      "engines": 4,
+      "thrust_MN": 92.22129207282309,
+      "days": [
+       10.0772116960368,
+       8.256037365537102,
+       6.763989388845725,
+       5.541587377425954
+      ],
+      "total_days": 30.63882582784558,
+      "a_start_g": 0.5,
+      "a_end_g": 1.1098005436247778
+     },
+     "diagonal_pair": {
+      "engines": 2,
+      "thrust_MN": 46.110646036411545,
+      "days": [
+       20.1544233920736,
+       16.512074731074204,
+       13.52797877769145,
+       11.083174754851909
+      ],
+      "total_days": 61.27765165569116,
+      "a_start_g": 0.25,
+      "a_end_g": 0.5549002718123889
+     },
+     "reaches_reference": false,
+     "note": "a three-engine set is not a balanced operating set (asymmetric thrust and a net dipole); it exists only for the 0.05 s of a trip"
+    },
+    "configuration": "LIGHTWEIGHT_DEVELOPMENT"
+   },
+   "operations": {
+    "evidence": "FICTIONAL operating specification (Track F) on THEORY (F = 2 eta P / ve); not certified, not analysed dynamically",
+    "rating": {
+     "jet_TW": 1089.2683207145324,
+     "plain_thrust_MN": 92.22129207282309,
+     "plain_accel_departure_g": 0.5,
+     "plain_accel_end_g": 1.1098005436247778
+    },
+    "modes": [
+     {
+      "mode": "ignition",
+      "accel_g": null,
+      "duration_s": null,
+      "rules": [
+       "seed field charged per engine from its own hub bank (0.74 TJ field, 0.71 TJ bank, 2.0 h at 100 MW)",
+       "lattice at field and curtain established before fuel; one engine charges at a time; lit as a diagonal pair, then the second pair",
+       "polarity set at each charge: quadrupole for four, anti-parallel for a planned pair"
+      ]
+     },
+     {
+      "mode": "four-engine",
+      "accel_g": null,
+      "duration_s": null,
+      "rules": [
+       "the normal set: thrust matched within 0.5 % per engine, ripple phases 90 deg apart, one burn plan from the hub clock"
+      ]
+     },
+     {
+      "mode": "diagonal pair",
+      "accel_g": null,
+      "duration_s": null,
+      "rules": [
+       "N1+N4 or N2+N3 at full power: 50 % thrust, balanced, no vectoring; the other pair isolated, safed or in service"
+      ]
+     },
+     {
+      "mode": "economy",
+      "accel_g": 0.25,
+      "duration_s": null,
+      "rules": [
+       "the full-return design point of the fictional production configuration"
+      ],
+      "departure": {
+       "thrust_MN": 46.110646036411545,
+       "per_engine_MN": 11.527661509102886,
+       "ve_km_s": 23622.924733138312,
+       "flow_kg_s": 1.9519448399091492,
+       "power_share": 0.5,
+       "fd_s1": false,
+       "propellant_t": null
+      },
+      "end": {
+       "thrust_MN": 20.77429421948522,
+       "per_engine_MN": 5.193573554871305,
+       "ve_km_s": 23622.924733138312,
+       "flow_kg_s": 0.8794124543919397,
+       "power_share": 0.22526570331589665,
+       "fd_s1": false,
+       "propellant_t": null
+      }
+     },
+     {
+      "mode": "ordinary",
+      "accel_g": 0.5,
+      "duration_s": null,
+      "rules": [
+       "the owner ordinary acceleration; above the rating it is reached by FD-S1 (hydrogen loaded into the jet, lower ve)"
+      ],
+      "departure": {
+       "thrust_MN": 92.22129207282309,
+       "per_engine_MN": 23.055323018205772,
+       "ve_km_s": 23622.924733138312,
+       "flow_kg_s": 3.9038896798182985,
+       "power_share": 1.0,
+       "fd_s1": false,
+       "propellant_t": null
+      },
+      "end": {
+       "thrust_MN": 41.54858843897044,
+       "per_engine_MN": 10.38714710974261,
+       "ve_km_s": 23622.924733138312,
+       "flow_kg_s": 1.7588249087838794,
+       "power_share": 0.4505314066317933,
+       "fd_s1": false,
+       "propellant_t": null
+      }
+     },
+     {
+      "mode": "performance",
+      "accel_g": 1.5,
+      "duration_s": 21600.0,
+      "rules": [
+       "up to 6 h per event; crew on couches"
+      ],
+      "departure": {
+       "thrust_MN": 276.66387621846934,
+       "per_engine_MN": 69.16596905461734,
+       "ve_km_s": 7244.363584829081,
+       "flow_kg_s": 38.190225128657275,
+       "power_share": 1.0,
+       "fd_s1": true,
+       "propellant_t": 824.9088627789972
+      },
+      "end": {
+       "thrust_MN": 124.64576531691131,
+       "per_engine_MN": 31.161441329227827,
+       "ve_km_s": 16079.59728931772,
+       "flow_kg_s": 7.751796458218402,
+       "power_share": 1.0,
+       "fd_s1": true,
+       "propellant_t": 167.43880349751748
+      }
+     },
+     {
+      "mode": "surge",
+      "accel_g": 3.0,
+      "duration_s": 3600.0,
+      "rules": [
+       "about 1 h, excluding ramps; nozzle and crown soak 10 min after; inspection before the next surge"
+      ],
+      "departure": {
+       "thrust_MN": 553.3277524369387,
+       "per_engine_MN": 138.33193810923467,
+       "ve_km_s": 3622.1817924145407,
+       "flow_kg_s": 152.7609005146291,
+       "power_share": 1.0,
+       "fd_s1": true,
+       "propellant_t": 549.9392418526647
+      },
+      "end": {
+       "thrust_MN": 249.29153063382262,
+       "per_engine_MN": 62.322882658455654,
+       "ve_km_s": 8039.79864465886,
+       "flow_kg_s": 31.007185832873606,
+       "power_share": 1.0,
+       "fd_s1": true,
+       "propellant_t": 111.62586899834498
+      }
+     },
+     {
+      "mode": "emergency",
+      "accel_g": 10.0,
+      "duration_s": 60.0,
+      "rules": [
+       "about 60 s, excluding ramps (smoothstep 20 s up and down, FORTRESS DLF 1.02)",
+       "crew in the Burn Stack (FORTRESS); full inspection before any further surge"
+      ],
+      "departure": {
+       "thrust_MN": 1844.425841456462,
+       "per_engine_MN": 461.1064603641155,
+       "ve_km_s": 1086.6545377243624,
+       "flow_kg_s": 1697.343339051434,
+       "power_share": 1.0,
+       "fd_s1": true,
+       "propellant_t": 101.84060034308604
+      },
+      "end": {
+       "thrust_MN": 830.9717687794086,
+       "per_engine_MN": 207.74294219485216,
+       "ve_km_s": 2411.939593397658,
+       "flow_kg_s": 344.52428703192896,
+       "power_share": 1.0,
+       "fd_s1": true,
+       "propellant_t": 20.671457221915738
+      }
+     },
+     {
+      "mode": "controlled shutdown",
+      "accel_g": null,
+      "duration_s": null,
+      "rules": [
+       "fuel gating closes (burn-down 0.10 s), thrust ramps out over 1.4 s (R8)",
+       "field held, then ramped down into the hub bank over 2.1 h at 100 MW (energy recovered, no dump)"
+      ]
+     },
+     {
+      "mode": "failed-engine isolation",
+      "accel_g": null,
+      "duration_s": null,
+      "rules": [
+       "local trip: own fuel gating and own field protection, independent of the hub",
+       "trip above 1.5 g: the diagonal partner trips within 0.05 s over a direct hardwired engine-to-engine link (FORTRESS FX-S8)",
+       "hub isolation valves and breakers close the engine's half of the manifold; the other pair continues",
+       "each engine carries an independent absolute protection reference (FX-E12 lesson): a drift of the hub clock or set-point cannot blind every local trip"
+      ]
+     }
+    ],
+    "envelope": [
+     {
+      "regime": "efficient cruise",
+      "requirement": "mission-dependent",
+      "mass_case": "departure",
+      "accel_g": 0.5,
+      "thrust_MN": 92.22129207282309,
+      "thrust_per_engine_MN": 23.055323018205772,
+      "ve_km_s": 23622.924733138312,
+      "flow_kg_s": 3.9038896798182985,
+      "mixing_eff": 1.0,
+      "jet_power_lost_TW": 0.0,
+      "duration_s": null,
+      "propellant_t": null,
+      "note": "plain drive at full power"
+     },
+     {
+      "regime": "efficient cruise",
+      "requirement": "mission-dependent",
+      "mass_case": "end",
+      "accel_g": 1.1098005436247778,
+      "thrust_MN": 92.22129207282309,
+      "thrust_per_engine_MN": 23.055323018205772,
+      "ve_km_s": 23622.924733138312,
+      "flow_kg_s": 3.9038896798182985,
+      "mixing_eff": 1.0,
+      "jet_power_lost_TW": 0.0,
+      "duration_s": null,
+      "propellant_t": null,
+      "note": "plain drive at full power"
+     },
+     {
+      "regime": "ordinary 0.5 g",
+      "requirement": "target",
+      "mass_case": "departure",
+      "accel_g": 0.5,
+      "thrust_MN": 92.22129207282309,
+      "thrust_per_engine_MN": 23.055323018205772,
+      "ve_km_s": 23622.924733138312,
+      "flow_kg_s": 3.9038896798182985,
+      "mixing_eff": 1.0,
+      "jet_power_lost_TW": 0.0,
+      "duration_s": null,
+      "propellant_t": null,
+      "note": "plain drive at full power"
+     },
+     {
+      "regime": "ordinary 0.5 g",
+      "requirement": "target",
+      "mass_case": "end",
+      "accel_g": 0.5,
+      "thrust_MN": 41.54858843897044,
+      "thrust_per_engine_MN": 10.38714710974261,
+      "ve_km_s": 23622.924733138312,
+      "flow_kg_s": 1.7588249087838794,
+      "mixing_eff": 1.0,
+      "jet_power_lost_TW": 0.0,
+      "duration_s": null,
+      "propellant_t": null,
+      "note": "throttled at canon ve (power 45 % of rating)"
+     },
+     {
+      "regime": "lower-performance 0.25 g",
+      "requirement": "alternative",
+      "mass_case": "departure",
+      "accel_g": 0.25,
+      "thrust_MN": 46.110646036411545,
+      "thrust_per_engine_MN": 11.527661509102886,
+      "ve_km_s": 23622.924733138312,
+      "flow_kg_s": 1.9519448399091492,
+      "mixing_eff": 1.0,
+      "jet_power_lost_TW": 0.0,
+      "duration_s": null,
+      "propellant_t": null,
+      "note": "throttled at canon ve (power 50 % of rating)"
+     },
+     {
+      "regime": "lower-performance 0.25 g",
+      "requirement": "alternative",
+      "mass_case": "end",
+      "accel_g": 0.25,
+      "thrust_MN": 20.77429421948522,
+      "thrust_per_engine_MN": 5.193573554871305,
+      "ve_km_s": 23622.924733138312,
+      "flow_kg_s": 0.8794124543919397,
+      "mixing_eff": 1.0,
+      "jet_power_lost_TW": 0.0,
+      "duration_s": null,
+      "propellant_t": null,
+      "note": "throttled at canon ve (power 23 % of rating)"
+     },
+     {
+      "regime": "high-performance 1.5 g",
+      "requirement": "target",
+      "mass_case": "departure",
+      "accel_g": 1.5,
+      "thrust_MN": 276.66387621846934,
+      "thrust_per_engine_MN": 69.16596905461734,
+      "ve_km_s": 7244.363584829081,
+      "flow_kg_s": 38.190225128657275,
+      "mixing_eff": 0.92,
+      "jet_power_lost_TW": 87.14146565716254,
+      "duration_s": 21600.0,
+      "propellant_t": 824.9088627789972,
+      "note": "FD-S1: hydrogen loaded into the jet, mixing loss 8 %"
+     },
+     {
+      "regime": "high-performance 1.5 g",
+      "requirement": "target",
+      "mass_case": "end",
+      "accel_g": 1.5,
+      "thrust_MN": 124.64576531691131,
+      "thrust_per_engine_MN": 31.161441329227827,
+      "ve_km_s": 16079.59728931772,
+      "flow_kg_s": 7.751796458218402,
+      "mixing_eff": 0.92,
+      "jet_power_lost_TW": 87.14146565716254,
+      "duration_s": 21600.0,
+      "propellant_t": 167.43880349751748,
+      "note": "FD-S1: hydrogen loaded into the jet, mixing loss 8 %"
+     },
+     {
+      "regime": "surge 3 g",
+      "requirement": "target, ~1 h",
+      "mass_case": "departure",
+      "accel_g": 3.0,
+      "thrust_MN": 553.3277524369387,
+      "thrust_per_engine_MN": 138.33193810923467,
+      "ve_km_s": 3622.1817924145407,
+      "flow_kg_s": 152.7609005146291,
+      "mixing_eff": 0.92,
+      "jet_power_lost_TW": 87.14146565716254,
+      "duration_s": 3600.0,
+      "propellant_t": 549.9392418526647,
+      "note": "FD-S1: hydrogen loaded into the jet, mixing loss 8 %"
+     },
+     {
+      "regime": "surge 3 g",
+      "requirement": "target, ~1 h",
+      "mass_case": "end",
+      "accel_g": 3.0,
+      "thrust_MN": 249.29153063382262,
+      "thrust_per_engine_MN": 62.322882658455654,
+      "ve_km_s": 8039.79864465886,
+      "flow_kg_s": 31.007185832873606,
+      "mixing_eff": 0.92,
+      "jet_power_lost_TW": 87.14146565716254,
+      "duration_s": 3600.0,
+      "propellant_t": 111.62586899834498,
+      "note": "FD-S1: hydrogen loaded into the jet, mixing loss 8 %"
+     },
+     {
+      "regime": "emergency 10 g",
+      "requirement": "target, ~60 s",
+      "mass_case": "departure",
+      "accel_g": 10.0,
+      "thrust_MN": 1844.425841456462,
+      "thrust_per_engine_MN": 461.1064603641155,
+      "ve_km_s": 1086.6545377243624,
+      "flow_kg_s": 1697.343339051434,
+      "mixing_eff": 0.92,
+      "jet_power_lost_TW": 87.14146565716254,
+      "duration_s": 60.0,
+      "propellant_t": 101.84060034308604,
+      "note": "FD-S1: hydrogen loaded into the jet, mixing loss 8 %"
+     },
+     {
+      "regime": "emergency 10 g",
+      "requirement": "target, ~60 s",
+      "mass_case": "end",
+      "accel_g": 10.0,
+      "thrust_MN": 830.9717687794086,
+      "thrust_per_engine_MN": 207.74294219485216,
+      "ve_km_s": 2411.939593397658,
+      "flow_kg_s": 344.52428703192896,
+      "mixing_eff": 0.92,
+      "jet_power_lost_TW": 87.14146565716254,
+      "duration_s": 60.0,
+      "propellant_t": 20.671457221915738,
+      "note": "FD-S1: hydrogen loaded into the jet, mixing loss 8 %"
+     }
+    ],
+    "energy": {
+     "field_each_TJ": 0.7408869508313678,
+     "bank_each_TJ": 0.71,
+     "charge_h_each": 1.9722222222222223,
+     "charge_h_all_sequential": 7.888888888888889,
+     "ramp_down_h": 2.0580193078649107,
+     "dump": {
+      "drawn_ring_mass_t": 38.014115721310695,
+      "drawn_ring_temperature_rise_K": 46404.25052974698,
+      "graphite_needed_t_at_2000K": 217.90792671510818,
+      "verdict": "a fast dump of the whole field into the drawn ring is not thermally credible (rise 46404 K); the ring is a fast protection dump for a fraction of the field (a quench segment, 1/46 of the energy at 1,000 K rise), the rest is recovered into the hub bank or, on a hub loss, ramped down through the rim radiators over minutes. FICTIONAL requirement FT-P6-D: field energy recovery at the engine"
+     },
+     "heat": {
+      "rim_radiators": "3,000 K crown and shield rims carry the 4e-5 machinery deposition and the slow ramp-down"
+     }
+    },
+    "research_items": [
+     "flexible-body dynamics of cradle, thrust ring and braced core with four thrust sources and the pair-trip transient",
+     "transients: ignition sequencing, charge and ramp-down, quench propagation in a lattice segment",
+     "stray field at the habitat in every balanced and unbalanced set (planned anti-parallel pair 37 uT, unplanned pair 251 uT)",
+     "physiology of the surge and emergency envelopes (FORTRESS Burn Stack; human-acceleration studies)"
+    ],
+    "interactive_note": "prepared for a later interactive experience: each mode names its thrust, flow, duration and rules; no state machine is implemented"
+   },
+   "wsi_substitution": {
+    "wsi_departure_t": 16355.927779217669,
+    "wsi_dry_t": 5814.59107234105,
+    "minus_drive_package_t": -250.0,
+    "plus_district_t": 800.0,
+    "plus_fortress_t": 958.7512883378589,
+    "plus_hot_upgrade_t": 893.2310754981298,
+    "plus_surge_injection_t": 50.0,
+    "propellant_loaded_t": 10541.336706876618,
+    "departure_t": 18807.90934168612,
+    "rule": "WSI-1.1 dry - the lumped 250 t drive package (HISTORICAL row, superseded) + district + FORTRESS (FX-S8) + HOT upgrade + surge injection; tanks and propellant fixed (no growth to force closure)"
+   },
+   "verdicts": {
+    "four_burn_v_c": 0.015706872175239615,
+    "closes_reference": false,
+    "allowance_t": 602.100732139661,
+    "margin_t": -197.89926786033902
+   }
+  }
+ },
+ "radiation": {
+  "evidence": "THEORY (energy and mass bookkeeping) on the Phase V ledger; the curtain itself stays SPECULATIVE (FT-13, FT-P3-03)",
+  "intercepted_TW": 93.68743081941336,
+  "inventory_t": 64.22556499830799,
+  "replenishment_kg_s": 0.5082868425532409,
+  "energy_per_kg_J": 184320000000000.0,
+  "equivalent_velocity_Mm_s": 19.2,
+  "canon_ve_Mm_s": 23.622924733138312,
+  "residence_h": 35.0991472298115,
+  "energy_turnover_s_at_1eV": 0.19697825147141107,
+  "ship_exhaust_flow_kg_s": 1.9522468290565518,
+  "curtain_share_of_exhaust_flow": 0.2603599273350476,
+  "gas_pressure_GPa_at_1eV": 165.4222538584876,
+  "magnetic_pressure_GPa": 6.901413086970794,
+  "reconciliation": [
+   "The 0.51 kg/s is defined so that the curtain hydrogen that leaves carries the intercepted 93.69 TW as exhaust kinetic energy: 1.84e+14 J/kg is (19.2 Mm/s)^2/2, the canon exhaust velocity. It is part of the exhaust flow (26 % of the ship's 1.95 kg/s at the design point), not an extra flow, and its energy is part of the jet power: no double counting.",
+   "The 64 t is the standing inventory (optical depth 7.5 over 248 m2). At 0.51 kg/s it is replaced once every 35 h, but at 1 eV it holds only 0.20 s of the intercepted power: the energy must leave the layer about 6e+05 times faster than its mass does. Energy transport out of the layer into the outflowing hydrogen and on into the nozzle is therefore a separate requirement, not a consequence of the flow.",
+   "The curtain temperature is not assumed to hold: at 1 eV its gas pressure (165 GPa) is already 24 times the magnetic pressure (6.9 GPa). If transfer to the exhaust stops, the layer reaches 1 eV content in 0.20 s and the machinery sees the uncurtained flux: R3 keeps the blades inside their target by geometry, the engine trips (1.4 s)."
+  ],
+  "requirements": [
+   {
+    "id": "RAD-1",
+    "name": "confinement beyond magnetic pressure",
+    "need": "hold a dense hydrogen layer at 165 GPa against 6.9 GPa of field pressure"
+   },
+   {
+    "id": "RAD-2",
+    "name": "absorption and transport",
+    "need": "optical depth >= 7.5 (26 g/cm2) for ~100 keV photons; 39 neutron mean free paths"
+   },
+   {
+    "id": "RAD-3",
+    "name": "transfer into the exhaust",
+    "need": "move 93.7 TW from the standing layer into the leaving hydrogen and the nozzle flow, turnover 0.20 s"
+   },
+   {
+    "id": "RAD-4",
+    "name": "thermodynamic state control",
+    "need": "keep the layer cold and dense while it absorbs (no assumed temperature)"
+   },
+   {
+    "id": "RAD-5",
+    "name": "neutron and gamma interactions",
+    "need": "n-p moderation in the layer; capture gammas and activation counted in the machinery ledger"
+   },
+   {
+    "id": "RAD-6",
+    "name": "machinery protection",
+    "need": "lattice, seed rings, loops and blades at <= 4e-5 of fusion power with the curtain; R3 meets the blade target without it"
+   },
+   {
+    "id": "RAD-7",
+    "name": "controlled failure",
+    "need": "curtain loss -> local trip, 1.4 s ramp-out, partner trip at 0.05 s; no blade damage (R3), crown and shield rated for the transient"
+   }
+  ],
+  "gap": {
+   "photons_and_neutrons": 1843.2357068550198,
+   "photons_phase4": 1736.9859948193307
+  },
+  "register": [
+   "FT-12",
+   "FT-13",
+   "FT-P3-03"
+  ]
+ },
+ "technology_requirements": [
+  {
+   "id": "TR-1",
+   "name": "compact drive specific mass",
+   "research": "3.61 t/TW jet (calculated district 3,725 t)",
+   "fictional": "2.02 t/TW (1,100 t), 0.73 t/TW (800 t)",
+   "register": "FT-P3-02 (PROPOSED)"
+  },
+  {
+   "id": "TR-2",
+   "name": "field-cage materials",
+   "research": "FT-14B 6 MJ/kg working",
+   "fictional": "24 MJ/kg working (x4), stretch 30 MJ/kg",
+   "register": "FT-14B, FT-P3-02"
+  },
+  {
+   "id": "TR-3",
+   "name": "local high-beta confinement",
+   "research": "beta <= 0.5 demonstrated class",
+   "fictional": "beta 0.9 at 132 T, 1.40 m column, 1,000 K lattice",
+   "register": "FT-P3-04"
+  },
+  {
+   "id": "TR-4",
+   "name": "radiation management",
+   "research": "gap 1,843x (photons + neutrons)",
+   "fictional": "FT-13 curtain, RAD-1..7",
+   "register": "FT-12, FT-13, FT-P3-03"
+  },
+  {
+   "id": "TR-5",
+   "name": "surge mixing",
+   "research": "not demonstrated",
+   "fictional": "eta_mix >= 0.92 from the rating to 10 g",
+   "register": "FT-P3-05"
+  },
+  {
+   "id": "TR-6",
+   "name": "cruise exhaust velocity",
+   "research": "canon 19.20 Mm/s",
+   "fictional": "23.62 Mm/s (95 % unburnt recovery)",
+   "register": "FT-P3-06"
+  },
+  {
+   "id": "TR-7",
+   "name": "refractory HOT radiator",
+   "research": "WSI-1.1 HOT 1,800 K; FT-15 2,400 K",
+   "fictional": "2,227 K (1,100 t at 0.25 g), 2,614 K (800 t at 0.5 g), 2,581 K (reference)",
+   "register": "FT-15 revision proposed"
+  },
+  {
+   "id": "TR-8",
+   "name": "structural load paths",
+   "research": "FORTRESS 923 t at WSI-1.1 (FX-S8), cradle at 1.6 GPa",
+   "fictional": "cradle and core at 4.8 GPa class (x3); MAT2 core only in the lightweight configuration",
+   "register": "FT-14B in structure, MAT2 (research candidate)"
+  },
+  {
+   "id": "TR-9",
+   "name": "field energy recovery at the engine",
+   "research": "a 0.67 TJ field cannot be dumped into a drawn ring",
+   "fictional": "local recovery and segmented quench dump (FT-P6-D)",
+   "register": "FT-P6-D (new, PROPOSED)"
+  }
+ ],
+ "register_revisions": [
+  {
+   "id": "FT-P3-01",
+   "action": "WITHDRAW for Concept D",
+   "keep": "historical record of Concept A (Phase III/IV)",
+   "reason": "D carries no plasma between components"
+  },
+  {
+   "id": "FT-P3-02",
+   "action": "REVISE (proposed)",
+   "text": "compact propulsion mass: fictional production district 1,100 t (component ledger, 0.25 g sizing); lightweight development 800 t with MAT2, conditional and never the baseline; research value 3,725 t calculated (Phase V point 3,633 t kept as history)"
+  },
+  {
+   "id": "FT-P3-03",
+   "action": "KEEP PROPOSED",
+   "text": "distributed radiation management with the FT-13 curtain; requirements RAD-1..7; the 1,843x gap, curtain confinement and energy transport stay open; R3 is not globally fail-safe"
+  },
+  {
+   "id": "FT-15",
+   "action": "KEEP 2,400 K; record requirements (proposed)",
+   "text": "refractory HOT: the 2,400 K baseline stays. It covers the 1,100 t economy point (2,227 K) only; the research reference needs 2,581 K and the 800 t 0.5 g point 2,614 K before margin, so a 2,600 K ceiling would not be sufficient. Sustained operation above the rating stays limited to FD-S1 (constant jet power, unchanged heat)"
+  },
+  {
+   "id": "FT-P6-D",
+   "action": "ADD (proposed)",
+   "text": "magnetic field-energy recovery at the engine: a 0.67 TJ seed field ramps back into the hub bank; a segmented quench dump protects one lattice segment at a time; an independent emergency protection path in each engine does not depend on the hub"
+  }
+ ],
+ "geometry": {
+  "pitch_m": 24.0,
+  "cant_deg": 2.0,
+  "max_radius_m": 11.44,
+  "overall_length_m": 387.72,
+  "engine_frame": {
+   "nose": -1.2,
+   "cartridge": [
+    0.0,
+    -9.2
+   ],
+   "cartridge_r": 3.4,
+   "collar": [
+    -9.2,
+    -10.6
+   ],
+   "collar_r": 5.6,
+   "shield": [
+    -13.26,
+    -10.6
+   ],
+   "plasma": [
+    -20.58743562678744,
+    -15.26
+   ],
+   "crown": [
+    -23.217435626787438,
+    -22.58743562678744
+   ],
+   "exit": -31.200000000000003,
+   "loops": [
+    {
+     "name": "L1",
+     "x": -24.01743562678744,
+     "r": 6.4,
+     "minor": 0.62,
+     "winding_minor": 0.34
+    },
+    {
+     "name": "L2",
+     "x": -25.141238215793486,
+     "r": 7.6,
+     "minor": 0.66,
+     "winding_minor": 0.36
+    },
+    {
+     "name": "L3",
+     "x": -27.877453215112556,
+     "r": 8.9,
+     "minor": 0.64,
+     "winding_minor": 0.34
+    },
+    {
+     "name": "L4",
+     "x": -31.200000000000003,
+     "r": 9.9,
+     "minor": 0.6,
+     "winding_minor": 0.3
+    }
+   ],
+   "seed_rings": [
+    {
+     "name": "S1 (was C1)",
+     "x": -13.61,
+     "r": 3.8499999999999996,
+     "minor": 0.45
+    },
+    {
+     "name": "S2 (was C2)",
+     "x": -22.237435626787438,
+     "r": 3.8499999999999996,
+     "minor": 0.45
+    }
+   ],
+   "bands": [
+    -16.147905937797905,
+    -17.92371781339372,
+    -19.699529688989532
+   ]
+  },
+  "plasma_radius_m": 1.4,
+  "B_T": 131.70096021947873,
+  "beta": 0.9
+ },
+ "inputs_hash": "3940e6e3b638701d",
+ "provenance": {
+  "generator": "lab/studies/fiji-drive-architecture/phase6/fda6.py",
+  "inputs_hash": "3940e6e3b638701d",
+  "rule": "pinned snapshot: production reads it, never runs the study (AGENTS.md lab rule)"
+ }
+}

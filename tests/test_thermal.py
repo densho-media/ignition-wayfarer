@@ -49,11 +49,11 @@ class GeometryTests(unittest.TestCase):
         b=tg.root_band(self.s);area=self.s['radiators']['physical_area']['value'];cells=area-9*.125*30.5
         self.assertAlmostEqual(cells*(30.5-3.0)/30.5,4978.1699681238615,delta=1e-6)          # the canon blade
         # WSI-1.0: the built HOT sheet is the canon blade less L2 and its joint (9.8794 m x 30.5 m); same nine seams and root band
-        hot=tg.hot_area(self.s)-9*.125*30.5
+        hot=tg.hot_area(self.s)-9*.125*30.5-tg.chamfer_cells(self.s)['removed_m2']     # FDA Phase VI R3: the chamfer cuts outside the root band
         self.assertAlmostEqual(tg.emitting_planform(self.s),hot,delta=1e-9)
         self.assertAlmostEqual(b['planform_m2']+b['hot_face_planform_m2'],hot,delta=1e-9)
         self.assertAlmostEqual(b['width_m'],3.8125,delta=1e-12)
-        self.assertAlmostEqual(b['planform_m2'],hot/8,delta=1e-9)
+        self.assertAlmostEqual(b['planform_m2'],(hot+tg.chamfer_cells(self.s)['removed_m2'])/8-tg.chamfer_cells(self.s)['removed_root_m2'],delta=1e-9)     # one of 8 uncut rows less its R3 tip
         self.assertEqual(b['cells_per_blade'],20)
         # Independent: one row of 8 equal rows of a 30.5 m wide blade.
         self.assertAlmostEqual(b['width_m']*8,30.5,delta=1e-12)

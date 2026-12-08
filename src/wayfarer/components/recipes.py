@@ -20,6 +20,7 @@ import vertex
 
 def build_component(kind, c, s):
     if kind=='VERTEX_ENGINE':return vertex.engine(c,s)
+    if kind=='FIJI_ENGINE':return vertex.fiji_engine(c,s)
     if kind=='VERTEX_RESEARCH':return vertex.research(c,s)
     if kind=='RING_SECTOR':return revision.sector(c,s)
     if kind=='RADIATOR':return revision.radiator(c,s)

@@ -257,11 +257,11 @@ status = "ADOPTED (Fortress-F research variant)"
 [[row]]
 id = "FD-D1"
 kind = "DELTA"
-title = "Concept D drive: four Fiji engines round a service hub (Distributed Fiji Crown), with the district mass, curtain, high-beta columns, surge mixing and edge recovery of FT-P3-02..06"
+title = "Concept D drive: four Fiji engines round a service hub (Distributed Fiji Crown), with the district mass, curtain, high-beta columns, surge mixing, edge recovery and field-energy recovery of FT-P3-02..06 and FT-P6-D"
 evidence = "SPECULATIVE"
 maturity = "M2"
 source = "Owner selection 2026-12-05 14:14Z (Concept D, D2 look); Fiji Drive study Phase V"
-where = "data/technology_register.toml:FT-P3-02..06 (values: claude/cloud/fiji-drive-architecture f786957 phase5/results/fda5.json)"
+where = "data/technology_register.toml:FT-P3-02..06, FT-P6-D (values: data/architecture/fiji_crown.json, lab/studies/fiji-drive-architecture/phase6/fda6.py; Phase V history phase5/results/fda5.json)"
 status = "PROPOSED"
 
 [[row]]

@@ -125,9 +125,9 @@ class InspectionTests(unittest.TestCase):
         cls.m, cls.geo = vi.manifest(S)
 
     def test_every_part_has_one_record_and_a_render_object(self):
-        parts = ve.parts(S)
+        parts = vc.engine_parts(S); prefix = 'DFC' if vc.active(S) == vc.DFC else 'VTX'     # the linked engine (FDA Phase VI: the Fiji engine)
         self.assertEqual([r['name'] for r in self.m['parts']], [p['name'] for p in parts])
-        self.assertEqual({r['render_object'] for r in self.m['parts']}, {name for name, _ in ve.families(parts)})
+        self.assertEqual({r['render_object'] for r in self.m['parts']}, {name for name, _ in ve.families(parts, prefix=prefix)})
         self.assertEqual(len({r['id'] for r in self.m['parts']}), len(parts))
 
     def test_geometry_ranges_cover_the_buffer(self):
