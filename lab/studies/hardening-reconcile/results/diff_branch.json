@@ -1,6 +1,6 @@
 {
  "production": {
-  "commit": "31c9bba",
+  "commit": "64304b7",
   "base_closure": "P4_WSI11i2_robust_byp",
   "base_structure_t": 1764.2872283854874,
   "base_equals_psa_it2_package": {
@@ -371,7 +371,7 @@
    "prod": {
     "n": 24,
     "L": 92.17,
-    "t": 0.826,
+    "t": 0.827,
     "sec": [
      [
       "AL6061",
@@ -381,7 +381,7 @@
      [
       "AL6061",
       0.1835,
-      0.00313
+      0.00322
      ]
     ]
    },
