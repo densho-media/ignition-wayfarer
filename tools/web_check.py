@@ -210,11 +210,12 @@ class Page:
 # Cost-Efficient Design: a still viewer draws on demand (viewer.js RENDER_BUDGET). After the active time runs out, a page nobody
 # touches draws at most one frame per idle_ms (plus one at the window's edge) and skips the animation frames between; the continuous
 # loop it replaced drew on every animation frame and skipped none. Counting skips keeps the check meaningful under software WebGL,
-# where one drawn frame can itself take about a second.
+# where one drawn frame can itself take about a second; on a runner whose frames take longer than idle_ms there is nothing to skip,
+# so there every drawn frame must be at least idle_ms apart (the renderer, not the page, sets the pace).
 STILL_DRAWS = ('new Promise(r => { const w = window.wayfarer, b = w.budget, ms = 6000; '
                'setTimeout(() => { const n0 = w.stats.renders, k0 = w.stats.skipped, t0 = performance.now(); '
                'setTimeout(() => { const drawn = w.stats.renders - n0, skipped = w.stats.skipped - k0, most = Math.ceil(ms / b.idle_ms) + 1; '
-               'r({ok: drawn <= most && drawn >= 1 && skipped > 0, drawn, skipped, seconds: +((performance.now() - t0) / 1000).toFixed(2), most, '
+               'r({ok: drawn <= most && drawn >= 1 && (skipped > 0 || ms / drawn >= b.idle_ms), drawn, skipped, seconds: +((performance.now() - t0) / 1000).toFixed(2), most, '
                'idle_ms: b.idle_ms, active_ms: b.active_ms}); }, ms); }, b.active_ms + 300); })')
 
 # WEB-004 viewer checks (window.wayfarer exposes the records, the resolved states and the state).
