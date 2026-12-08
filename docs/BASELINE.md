@@ -77,7 +77,8 @@ project files by rule. The branch retirement inventory is in `lab/README.md` "Br
 
 Verification for this record: the full build of `1b79fbf` against the geometry baseline (0 changes); the PSA archive reruns
 (`r3_mass` on the MAT2 closure: totals within 2e-8 t of the committed file; `fe_fda CUR S1`: every number identical; `diff_hardening`: identical member diff;
-`verify_fe 72f6af6 prod`: see the pull request); the vertex-2-8 tests; the unit tests.
+`verify_fe 72f6af6 prod`: members 1,650.99 t identical, lambda and f1 within 2e-10, bypass 1.75 / 1.50 / 1.54; it checks out the named
+commit, so it needs main's history); the vertex-2-8 tests (8 OK); the unit tests (538 OK, 1 skipped).
 
 Review images, all repository-backed (`references/evidence/baseline-2/`, `lab/studies/*/figures`), are listed with their configuration,
 commit, view and limits in `references/evidence/baseline-2/README.md`.
