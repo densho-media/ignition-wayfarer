@@ -179,15 +179,10 @@ method (AGENTS.md). Ship configurations stay apart: **WSI-1.1** is the released 
 research configuration until production integration is done; **Fortress-S** is a future technology requirement, not a target for the
 current ship. Work below starts only as an authorized goal (Goal Driver issue) or an owner brief.
 
-**P — protected integrations, prepared and waiting for the owner's `authorized` label**
-- [ ] **XP-1 Concept D register entries and fiction deltas** (issue #5): technology register entries from the Fiji Drive study's Phase V
-      reconciliation plus the partner trip and per-engine trip reference; delta rows for the drive interface, Fortress-F, the couch and the
-      First Ignition candidate.
-- [ ] **XP-2 Acceleration couch into production geometry** (issue #6): built on `claude/6-couch-production` (body-proportioned couch,
-      0.74 m blocks, stowed COAST pose, standing occupant clears it, burn reach 0.29 m leaving 0.46 m of passage, casualty access
-      tied to the ring state: deploy only after the ring lock, stow in 6-16 s, casualties move in 0 g); waits for the owner's
-      authorization of its pull request. Open: PMDS materials for shell and gel. After it lands: rerender The Burn panorama, show the
-      6 degree emergency trim in the station. (Litter evacuation, the thrust-reduction procedure and floor-level hygiene: XP-3.)
+**P — production integrations: open follow-ups** (XP-1 landed with #5 / PR #7, fc40539; the couch with #6 / PR #9, b0e426c)
+- [ ] **XP-2 Acceleration couch, open items** (issue #6 landed): PMDS materials for shell and gel. The Burn and First Ignition stations draw the
+      production couch in its burn pose (`tools/story_human.py` publishes `acceleration_couch.couch(..., 'burn')`), the berth panorama looks
+      from its eye (`presentation/couch_view.py`), and The Burn's "Emergency trim" shows the study's 6 degree head-down trim (#24).
 - [ ] **XP-3 Burn care and habitability** (issue #18): on main (23a3805); the author accepted the hold and trigger values as PROTOTYPE and kept
       ring A as the FAIL comparator (2026-12-06). `burn_care.py` (`[burn_care]`, PROTOTYPE): wrap litter with vacuum mattress, 9:1 haul kit and a powered capstan; the
       aft-down litter route to the refuge from every sector (spine-port sectors through their own hatch, the others along the corridor);
@@ -196,13 +191,16 @@ current ship. Work below starts only as an authorized goal (Goal Driver issue) o
       capstan ratings, suited casualties (no route: stabilize in place), medical acceptance of the class limits and postures.
 
 **A — author decisions**
-- [ ] **XA-1 First Ignition canon reconciliation.** Decision packet delivered (#14): `lab/studies/first-ignition-d/DECISION_PACKET.md`
-      (three endings with margins and uncertainty; corrected return figures; the S&E 0 to 1.5 g ramp exceeds the 1.67x saturation).
-      Waiting for the author on A1 to A5; write no day number to canon before the FDA production plant is accepted. Not canon.
+- [ ] **XA-1 First Ignition canon reconciliation** (decision packet #14, `lab/studies/first-ignition-d/DECISION_PACKET.md`; the decision and
+      its integration are issue #25): waiting for the author on A1 to A5; write no day number to canon. Not canon. (XA-2 Burn Stack: done,
+      #15 packet and #17 Drive write-back and register rows, c25ba40.)
 
 **D — external dependencies**
-- [ ] **XD-1 Fiji Drive journey step.** Owned by the Fiji Drive study (FDA): when its accepted page lands through the normal workflow,
-      add it to `JOURNEY` between Fusion and Spacecraft. Do not duplicate FDA work.
+- [ ] **XD-1 Fiji Drive journey step** (issue #24). The FDA release (#21, d5869fd) delivered the Distributed Fiji Crown as production and
+      its research record (`engineering/vertex/#fiji-crown`, lab entry fiji-drive-architecture), but no educational journey page; the canon
+      amendment (UJ-009) expects the crown and hub explainer in this journey work. Needs an authorized goal for a short Fiji Drive explainer
+      page (four engines, hub, lattice, partner trip, from `data/architecture/fiji_crown.json`); then one `JOURNEY` line between Fusion
+      and Spacecraft in `tools/wos.py`.
 
 **R — research carried forward (Track R unless named)**
 - [ ] **XR-1 Fortress-F structure.** Shell and joint FE with damage and post-buckling; fatigue of core, joints and deck cone above the

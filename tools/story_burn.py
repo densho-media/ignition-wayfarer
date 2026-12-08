@@ -31,9 +31,11 @@ def couch_html():
     rows = ''.join(f'<tr><td>{esc(i["item"])}</td><td>{esc(i["verdict"])}</td><td>{esc(i["basis"])}</td></tr>' for i in C['items'])
     bands = ''.join(f'<li>{"up to " + str(b["up_to_g"]) + " G" if b["up_to_g"] != "any" else "at any load"}: {esc(b["what"])}</li>' for b in hl['bands'])
     return f'''<section id="couch"><h2>The couch you lie on</h2>
-<p>The couch in the station is Wayfarer's acceleration couch, drawn from the same part list as its Blender model in the berth sector {cls("MODEL")}. It is sized as a human system against the ship's
-loads: the load goes straight through the chest, and for a 10 G emergency it trims {o["emergency_trim_deg"] - 90:.0f} degrees head-down, which in the model buys an unmodified crew member
-{o["natural_10g_operate_s"][1]:.0f} s of useful work out of the minute instead of {o["natural_10g_operate_s"][0]:.0f} s {cls("ESTIMATE")}.</p>
+<p>The couch in the station is the production FX-C1 couch that stands in every berth sector, in its burn pose: the same parts the ship's Blender model
+draws, slid headward on its yoke with the legrest raised and the display arch clipped in front of the face {cls("MODEL")}. It is sized as a human system against the ship's
+loads: the load goes straight through the chest, and for a 10 G emergency it trims {o["emergency_trim_deg"] - 90:.0f} degrees head-down on its trunnions, which in the model buys an
+unmodified crew member {o["natural_10g_operate_s"][1]:.0f} s of useful work out of the minute instead of {o["natural_10g_operate_s"][0]:.0f} s {cls("ESTIMATE")}. <b>Emergency trim</b>
+shows that setting in the station; the run itself keeps the chapter's back angle, and the trim is the couch study's value, not a mechanism the production model checks.</p>
 <ul>{bands}</ul>
 <details><summary>Every requirement and its verdict</summary><table><thead><tr><th>Item</th><th>Verdict</th><th>Basis</th></tr></thead><tbody>{rows}</tbody></table>
 <p class="meta">The burn warning has to come {er["warning_needed_s"]:.0f} s ahead of an emergency burn. Skin pressure follows a fit to the Reswick and Rogers curve, strengths are recalled
@@ -71,7 +73,8 @@ def build(d, out_dir, revision, built, page):
   <div class="b-med"><canvas id="b-inst" aria-label="Medical instruments: heart rate, breathing, blood oxygen, pressure at the eye, breathing-muscle reserve, ability to work"></canvas></div>
   <p class="b-set"><span id="b-clock">Simulated time 00:00 · clock ×1</span>
     <button id="t-sound" class="secondary" aria-pressed="false">Sound</button> <button id="t-voice" class="secondary" aria-pressed="false">Voice</button>
-    <button id="t-vision" class="secondary" aria-pressed="true">Vision effects</button> <button id="t-motion" class="secondary" aria-pressed="true">Motion</button></p>
+    <button id="t-vision" class="secondary" aria-pressed="true">Vision effects</button> <button id="t-motion" class="secondary" aria-pressed="true">Motion</button>
+    <button id="t-trim" class="secondary" aria-pressed="false" title="Lying only: the couch turns on its trunnions as for a 10 G emergency. The run keeps the chapter's back angle.">Emergency trim</button></p>
 </section>
 <section><h2>What this chapter shows</h2>
 <p><b>Lying down protects the eyes and the brain, not the lungs.</b> On a couch the blood column between heart and eye is short, so vision holds far beyond the 4 G at which a

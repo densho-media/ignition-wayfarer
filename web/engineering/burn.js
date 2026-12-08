@@ -4,7 +4,7 @@
 // what is seen and heard comes from senses.js. three.js loads when the page starts the scene; the page text reads without it.
 // The 3D station and the anatomy are generated here (no model file): ILLUSTRATIVE geometry, SIM numbers.
 import { init, params, newState, step, hold, envelope, column } from './human-model.js';
-import { couchParts, panoTurn } from './couch-scene.js';
+import { couchParts, panoTurn, couchEye, archGroup, stationFov, trimRoom } from './couch-scene.js';
 import { perceive, applyVision, Sound, Voice } from './senses.js';
 import { buildAnatomy } from './anatomy.js';
 
@@ -227,7 +227,7 @@ const stopped = why => why === 'heart' ? 'the heart' : why === 'bone' ? 'the loa
 const mmss = t => `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
 
 let D, K, THREE, OrbitControls, renderer, station, anatomy, controls;
-const ui = { stage: 'intro', sound: false, voice: false, vision: true, motion: !matchMedia('(prefers-reduced-motion: reduce)').matches,
+const ui = { stage: 'intro', sound: false, voice: false, vision: true, trim: false, motion: !matchMedia('(prefers-reduced-motion: reduce)').matches,
   run: null, results: {}, mods: [], view: 'station', raf: 0, last: 0, said: new Set(), anat: { load: 1, mod: 0, t: 0 }, phases: { beat: 0, breath: 0 }, trace: [] };
 const sound = new Sound(), voice = new Voice();
 
@@ -270,21 +270,26 @@ function buildStation() {
   const me = S.me = new THREE.Group(); sc.add(me);
   S.chest = ball(0.215, 0.135, 0.25, suit, 0, 0.09, -0.13); me.add(S.chest);
   me.add(ball(0.19, 0.115, 0.2, suit, 0, 0.07, 0.2));
+  // legs and hands: the production couch's burn pose (joints and side-stick grip of acceleration_couch.py) or the study's
+  const J = D.couch && D.couch.joints, G = D.couch && D.couch.grip;
+  const hip = J ? [J.hip[0], J.hip[1]] : [0.1, 0.36], knee = J ? J.knee : [0.5, 0.74], ankle = J ? J.ankle : [0.27, 1.2], toe = J ? J.toe : [0.31, 1.4];
+  const hand0 = G ? [G[0] - 0.015, G[1] - 0.035, G[2] - 0.02] : [0.31, 0.175, 0.41], elbow = G ? [0.35, 0.085, G[2] - 0.27] : [0.345, 0.085, 0.07];
   for (const sx of [-1, 1]) {
-    me.add(limb([sx * 0.11, 0.1, 0.36], [sx * 0.135, 0.5, 0.74], 0.075, suit), limb([sx * 0.135, 0.5, 0.74], [sx * 0.13, 0.27, 1.2], 0.06, suit));
-    me.add(box(0.11, 0.13, 0.26, suitDark, sx * 0.13, 0.31, 1.3), ball(0.062, 0.062, 0.062, trim, sx * 0.135, 0.5, 0.74, 14));
-    me.add(limb([sx * 0.25, 0.1, -0.24], [sx * 0.345, 0.085, 0.07], 0.052, suit), limb([sx * 0.345, 0.085, 0.07], [sx * 0.31, 0.15, 0.36], 0.044, suit));
-    const hand = new THREE.Group(); hand.position.set(sx * 0.31, 0.175, 0.41);
+    me.add(limb([sx * 0.11, hip[0], hip[1]], [sx * 0.135, knee[0], knee[1]], 0.075, suit), limb([sx * 0.135, knee[0], knee[1]], [sx * 0.13, ankle[0], ankle[1]], 0.06, suit));
+    const foot = limb([sx * 0.13, ankle[0], ankle[1] + 0.02], [sx * 0.13, toe[0], toe[1]], 0.05, suitDark);
+    me.add(foot, ball(0.062, 0.062, 0.062, trim, sx * 0.135, knee[0], knee[1], 14));
+    me.add(limb([sx * 0.25, 0.1, -0.24], [sx * elbow[0], elbow[1], elbow[2]], 0.052, suit), limb([sx * elbow[0], elbow[1], elbow[2]], [sx * hand0[0], hand0[1] - 0.025, hand0[2] - 0.05], 0.044, suit));
+    const hand = new THREE.Group(); hand.position.set(sx * hand0[0], hand0[1], hand0[2]);
     hand.add(box(0.085, 0.05, 0.1, glove, 0, 0, 0)); for (let f = 0; f < 4; f++) hand.add(limb([-0.032 + f * 0.021, 0.0, 0.05], [-0.032 + f * 0.021, -0.045, 0.075], 0.011, glove));
     hand.add(limb([sx * -0.045, 0, 0.0], [sx * -0.05, -0.03, 0.06], 0.013, glove)); me.add(hand); (S.hands ||= []).push(hand);
     if (!D.couch) {
       const stick = new THREE.Group(); stick.position.set(sx * 0.31, 0.07, 0.44); stick.add(limb([0, 0, 0], [0, 0.12, 0], 0.017, frame), ball(0.026, 0.026, 0.026, trim, 0, 0.14, 0, 12)); sc.add(stick);
       sc.add(box(0.17, 0.09, 0.66, pad, sx * 0.37, 0.01, 0.18), box(0.2, 0.05, 0.4, frame, sx * 0.39, -0.05, 0.3));
     }
-    me.add(limb([sx * 0.105, 0.2, -0.36], [sx * 0.02, 0.232, -0.04], 0.021, strap));      // shoulder straps to the buckle
+    if (!J) me.add(limb([sx * 0.105, 0.2, -0.36], [sx * 0.02, 0.232, -0.04], 0.021, strap));      // shoulder straps to the buckle (the production couch draws its own harness)
   }
-  me.add(limb([-0.2, 0.15, 0.17], [0.2, 0.15, 0.17], 0.021, strap));
-  const buckle = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.02, 20), frame); buckle.position.set(0, 0.235, -0.03); me.add(buckle);
+  if (!J) me.add(limb([-0.2, 0.15, 0.17], [0.2, 0.15, 0.17], 0.021, strap));
+  if (!J) { const buckle = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.02, 20), frame); buckle.position.set(0, 0.235, -0.03); me.add(buckle); }
   // the couch: the acceleration couch of lab/studies/acceleration-couch, from the same part list the Blender variant draws (MODEL)
   if (D.couch) S.couch = couchParts(THREE, D.couch.parts, { shell: mat('#C9CED4', { roughness: 0.5 }), gel: mat('#29384A', { roughness: 0.9 }), pad, frame, accent: trim, strap,
     sensor: mat('#4FB8B2', { roughness: 0.6 }), screen: null });
@@ -297,9 +302,12 @@ function buildStation() {
   S.screen = document.createElement('canvas'); S.screen.width = 1024; S.screen.height = 448;
   S.tex = new THREE.CanvasTexture(S.screen); S.tex.colorSpace = THREE.SRGBColorSpace;
   const panel = new THREE.Mesh(new THREE.PlaneGeometry(0.96, 0.42), new THREE.MeshBasicMaterial({ map: S.tex, toneMapped: false }));
-  const arch = new THREE.Group(); arch.position.set(0, D.couch ? 0.74 : 0.84, 0.3); arch.up.set(0, 0.25, -1); arch.lookAt(0, 0.3, -0.5); sc.add(arch);
-  if (D.couch) panel.scale.set(0.70 / 0.96, 0.36 / 0.42, 1);          // the couch's arch panel between its legs, inside the 15 degree gaze cone
-  arch.add(panel, box(D.couch ? 0.74 : 1.06, D.couch ? 0.40 : 0.5, 0.05, frame, 0, 0, -0.04));
+  const V = couchEye(THREE, D.couch), arch = D.couch ? archGroup(THREE, D.couch, V.eye) : new THREE.Group();
+  if (!D.couch) { arch.position.set(0, 0.84, 0.3); arch.up.set(0, 0.25, -1); arch.lookAt(0, 0.3, -0.5); }
+  sc.add(arch);
+  const aw = D.couch ? (D.couch.arch ? D.couch.arch.size[0] : 0.70) : 0.96, ah = D.couch ? (D.couch.arch ? D.couch.arch.size[1] : 0.36) : 0.42;
+  if (D.couch) panel.scale.set(aw / 0.96, ah / 0.42, 1);          // the couch's arch panel between its legs, inside the 15 degree gaze cone
+  arch.add(panel); if (!D.couch || !D.couch.arch) arch.add(box(aw + 0.04, ah + 0.04, 0.05, frame, 0, 0, -0.04));
   if (!D.couch) for (const sx of [-1, 1]) { sc.add(limb([sx * 0.47, -0.05, 0.5], [sx * 0.56, 0.84, 0.36], 0.028, frame)); arch.add(box(0.12, 0.34, 0.04, pad, sx * 0.62, 0, 0.0)); }
   for (let i = 0; i < 5; i++) { const led = new THREE.Mesh(new THREE.CircleGeometry(0.012, 12), new THREE.MeshBasicMaterial({ color: i < 3 ? '#7FD39B' : '#3A4654' })); led.position.set(-0.62, 0.12 - i * 0.06, 0.022); arch.add(led); }
   // the plumb tag: a card on a cord. It hangs along the load, straight toward the engine, and swings faster as the load rises
@@ -329,15 +337,15 @@ function buildStation() {
     tex.mapping = THREE.EquirectangularReflectionMapping; tex.colorSpace = THREE.SRGBColorSpace; S.pano = tex; S.useShip = true;
     sc.background = tex; sc.backgroundIntensity = 0.85; sc.fog = null; room.visible = false; S.panoTurn(false);
   }, undefined, () => {});
-  S.panoTurn = upright => panoTurn(THREE, sc, upright);
-  S.camera.position.set(0, 0.3, -0.5); S.camera.up.set(0, 0.25, -1); S.look = new THREE.Vector3(0, 0.72, 0.66); S.camera.lookAt(S.look);
+  S.panoTurn = (upright, trim = 0) => panoTurn(THREE, sc, upright, trim);
+  S.eye = V.eye; S.look = V.look; S.camera.position.copy(S.eye); S.camera.up.copy(V.up); S.camera.lookAt(S.look); S.trim = 0;
   return S;
 }
 function drawScreen(S, R) {
   const c = S.screen.getContext('2d'), w = 1024, h = 448, r = R && R.r, g = R ? R.gNow : RUN.base;
   c.fillStyle = '#081019'; c.fillRect(0, 0, w, h);
   c.strokeStyle = '#27405A'; c.lineWidth = 2; c.strokeRect(8, 8, w - 16, h - 16);
-  c.fillStyle = '#7F93AA'; c.font = '600 26px system-ui, sans-serif'; c.textBaseline = 'top'; c.fillText('ACCELERATION', 36, 30); c.fillText(C.posture === 'upright' ? 'COUCH 4 · RAISED' : 'COUCH 4 · BURN DECK', 600, 30);
+  c.fillStyle = '#7F93AA'; c.font = '600 26px system-ui, sans-serif'; c.textBaseline = 'top'; c.fillText('ACCELERATION', 36, 30); c.fillText(C.posture === 'upright' ? 'COUCH 4 · RAISED' : S.trim > 0.05 ? `COUCH 4 · TRIM ${S.trim.toFixed(0)}° HEAD-DOWN` : 'COUCH 4 · BURN DECK', 600, 30);
   c.fillStyle = g > 0.75 * RUN.g ? '#FFB14A' : '#DCE8F5'; c.font = '700 150px ui-monospace, monospace'; c.fillText(g.toFixed(1), 30, 70); const gw = c.measureText(g.toFixed(1)).width;
   c.font = '600 54px system-ui, sans-serif'; c.fillText('G', 46 + gw, 150);
   // load bar with the canon ship's own ceiling marked
@@ -371,13 +379,16 @@ function updateStation(S, R, P, dt) {
   const depth = P ? P.breath.depth : 1, lift = Math.sin(2 * Math.PI * ph.breath - 0.6);
   S.chest.scale.y = 0.135 * (1 + 0.075 * depth * lift - 0.05 * clamp((g - 1) / 9));        // your own chest: shallower and faster under load
   const sink = ui.motion ? 0.022 * clamp((g - 1) / 8) : 0, shake = ui.motion ? 0.0012 * thrust : 0;   // the couch pad gives; the structure hums
-  S.camera.position.set(shake * Math.sin(S.t * 71), 0.3 - sink + shake * Math.sin(S.t * 93), -0.5); S.camera.lookAt(S.look);
+  S.camera.position.set(S.eye.x + shake * Math.sin(S.t * 71), S.eye.y - sink + shake * Math.sin(S.t * 93), S.eye.z); S.camera.lookAt(S.look);
   S.me.position.y = -sink * 0.8;
   const k = 9.81 * Math.max(0.05, g) / 0.25; S.swing.v += (-k * Math.sin(S.swing.a) - 0.9 * S.swing.v) * Math.min(dt, 0.03); S.swing.a += S.swing.v * Math.min(dt, 0.03);
   if (ui.motion) S.swing.v += 0.6 * thrust * (Math.sin(S.t * 31) * 0.5) * dt;
-  S.tag.rotation.z = S.swing.a; S.tag.rotation.x = C.posture === 'upright' ? -Math.PI / 2 : 0;
-  if (S.pano && S.upright !== (C.posture === 'upright')) { S.upright = C.posture === 'upright'; S.panoTurn(S.upright); }
-  S.room.rotation.x = C.posture === 'upright' ? -Math.PI / 2 : 0; S.room.position.set(0, C.posture === 'upright' ? 0.75 : 0, C.posture === 'upright' ? 1.75 : 0);
+  S.tag.rotation.z = S.swing.a; S.tag.rotation.x = C.posture === 'upright' ? -Math.PI / 2 : trimRoom(S.trim || 0);
+  // the emergency trim (FX-C1 study): the couch turns head-down on its trunnions at about 2 degrees a second; lying only
+  const want = ui.trim && C.posture !== 'upright' ? (D.couch && D.couch.trim_deg) || 6 : 0, was = S.trim;
+  S.trim += Math.sign(want - S.trim) * Math.min(Math.abs(want - S.trim), (ui.motion ? 2 : 90) * dt);
+  if (S.pano && (S.upright !== (C.posture === 'upright') || S.trim !== was)) { S.upright = C.posture === 'upright'; S.panoTurn(S.upright, trimRoom(S.trim)); }
+  S.room.rotation.x = C.posture === 'upright' ? -Math.PI / 2 : trimRoom(S.trim); S.room.position.set(0, C.posture === 'upright' ? 0.75 : 0, C.posture === 'upright' ? 1.75 : 0);
   const heavy = P ? P.heavy : 0; S.hands.forEach((h, i) => { h.rotation.z = ui.motion ? 0.03 * heavy * Math.sin(S.t * 17 + i) : 0; });
   const alarm = R && R.r ? clamp((0.7 - R.r.capability) / 0.25) : 0; S.warn.intensity = 9 * alarm * (0.6 + 0.4 * Math.sin(S.t * 5)); S.key.intensity = 22 - 8 * alarm;
   if ((S.n = (S.n || 0) + 1) % 4 === 0) drawScreen(S, R);
@@ -599,7 +610,7 @@ function intro() {
 function resize() {
   const cv = $('#b-gl'), box = $('#b-stage').getBoundingClientRect(); if (!renderer || !box.width) return;
   renderer.setPixelRatio(Math.min(box.width < 600 ? 1.5 : 1.75, devicePixelRatio || 1)); renderer.setSize(box.width, box.height, false);
-  for (const S of [station, anatomy]) { S.camera.aspect = box.width / box.height; S.camera.fov = S === station ? (box.width < box.height ? 100 : 82) : (box.width < box.height ? 58 : 38); S.camera.updateProjectionMatrix(); }
+  for (const S of [station, anatomy]) { S.camera.aspect = box.width / box.height; S.camera.fov = S === station ? stationFov(box.width / box.height) : (box.width < box.height ? 58 : 38); S.camera.updateProjectionMatrix(); }
   cv.style.width = '100%'; cv.style.height = '100%';
 }
 function frame(now) {
@@ -627,7 +638,7 @@ async function boot() {
   station = buildStation(); anatomy = buildAnatomy(THREE, css('--accent') || '#8C83C5'); renderer.localClippingEnabled = true;
   controls = new OrbitControls(anatomy.camera, $('#b-gl')); controls.target.copy(anatomy.target); controls.enablePan = false; controls.minDistance = 0.35; controls.maxDistance = 2.2; controls.enableDamping = true; controls.enabled = false;
   const tog = (id, key, fn) => { const b = $(id); b.setAttribute('aria-pressed', String(ui[key])); b.onclick = () => { ui[key] = !ui[key]; if (fn) ui[key] = fn(ui[key]); b.setAttribute('aria-pressed', String(ui[key])); }; };
-  tog('#t-sound', 'sound', on => sound.enable(on)); tog('#t-voice', 'voice', on => voice.enable(on)); tog('#t-vision', 'vision'); tog('#t-motion', 'motion');
+  tog('#t-sound', 'sound', on => sound.enable(on)); tog('#t-voice', 'voice', on => voice.enable(on)); tog('#t-vision', 'vision'); tog('#t-motion', 'motion'); tog('#t-trim', 'trim');
   $('#a-load').oninput = e => { ui.anat.load = +e.target.value; ui.anat.goal = undefined; };
   $$('#a-layers input').forEach(i => { i.onchange = () => anatomy.show(i.value, i.checked); });
   $('#a-cut').oninput = e => { ui.anat.cut = +e.target.value; }; $('#a-explode').oninput = e => { ui.anat.explode = +e.target.value; };

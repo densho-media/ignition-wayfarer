@@ -161,6 +161,37 @@ KEEP = ('study', 'version', 'body', 'channels', 'order', 'mods', 'mod_order', 'c
         'targets', 'anchors', 'checks', 'headline')
 
 
+def production_couch():
+    """XP-2: the production FX-C1 couch (src/wayfarer/acceleration_couch.py, [acceleration_couch]) in its BURN pose, as the first-person
+    stations draw it: every part as kind, centre, size and its three unit axes (couch frame: x across, y out of the backrest, z head to
+    feet), the occupant's eye and joints, the display arch and the trunnion axis. None when the module or the spec cannot be read."""
+    import math
+    try:
+        import acceleration_couch as A
+        import habitat_interior as hi
+        import spec
+        s = spec.load()[0]
+    except Exception:
+        return None
+    b = next((q for f in s['sector_whitebox']['functions'] for q in hi.zones(s, f) if q['zone'] == 'burn_couch'), None)
+    if b is None:
+        return None
+    kinds = {p[0]: p[1] for p in A.PARTS}
+    sub = lambda p, q: [p[k] - q[k] for k in range(3)]
+    parts = []
+    for name, m, c in A.couch(s, 'burn', b['max'][0] - b['min'][0], b['max'][2] - b['min'][2]):
+        e = [sub(c[i], c[0]) for i in (4, 2, 1)]; L = [math.sqrt(sum(v * v for v in x)) for x in e]
+        kind = kinds.get(name, 'box'); size = L if kind == 'box' else [L[0] / 2, L[1], L[2] / 2] if kind == 'cyl' else [x / 2 for x in L]
+        parts.append({'name': name, 'kind': kind, 'mat': m, 'pos': [round(sum(p[k] for p in c) / 8, 4) for k in range(3)],
+                      'size': [round(x, 4) for x in size], 'axes': [[round(v / l, 5) for v in x] for x, l in zip(e, L)]})
+    j = A.body(s); arch = next(p for p in parts if p['name'] == 'Arch_Panel'); tr = next(p for p in parts if p['name'] == 'Trunnion_1')
+    grip = next(p for p in parts if p['name'] == 'Stick_Grip_1')
+    return {'source': 'src/wayfarer/acceleration_couch.py BURN pose', 'parts': parts, 'eye': list(A.eye(s)),
+            'joints': {k: [round(v, 4) for v in j[k]] for k in ('hip', 'knee', 'ankle', 'toe', 'head')}, 'grip': [abs(grip['pos'][0])] + grip['pos'][1:],
+            'arch': {'pos': arch['pos'], 'axes': arch['axes'], 'size': arch['size'][:2]}, 'trunnion_yz': tr['pos'][1:],
+            'burn_slide_m': round(A.burn_slide(s), 3)}
+
+
 def cls(c):
     return f'<span class="cls {c}">{c}</span>'
 
@@ -182,6 +213,9 @@ def build(e, d, out_dir, revision, built, page):
         keep['couch'] = {'parts': C['parts'], 'eye': C['eye'], 'trim_deg': C['orientation']['emergency_trim_deg'] - 90,
                          'bands': C['head_limbs']['bands'], 'items': [{'item': i['item'], 'verdict': i['verdict']} for i in C['items']],
                          'warning_s': round(C['entry_recovery']['warning_needed_s']), 'turn_g': round(C['head_limbs']['turn_30deg_max_g'], 1)}
+        P = production_couch()          # XP-2: the stations draw the production couch the ship carries, not the study's
+        if P:
+            keep['couch'].update(P)
     # the doctrine as a staircase: emergency, the two surges (the manoeuvres flown on this page), then the cruise burns of the propulsion study
     keep['regimes'] = [{'g': m['g'], 't_s': m['hold_s']} for m in S['manoeuvres']] + [{'g': max(c['g_end'] for c in S['cruise']), 't_s': 86400.0 * sum(c['days'] for c in S['cruise'])}]
     (out_dir / 'human_g.json').write_text(json.dumps(keep, separators=(',', ':')))

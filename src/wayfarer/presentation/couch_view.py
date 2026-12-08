@@ -5,8 +5,10 @@ as the room around its procedural couch, body and instruments. Saves nothing int
   /snap/bin/blender -b --factory-startup --python src/wayfarer/presentation/couch_view.py -- --out runs/couch-view [--size 2048] [--samples 64]
 
 Sector frame (component files): +x toward the bow, deck at y = 0 and the overhead at y = -2.9 (spin 'up' is -y), z across the sector.
-Under thrust the couch's face (x = -1.15) carries the back; the head is toward the overhead, the eye 0.2 m off the face. The panorama is
-rendered in the Burn station's frame: the camera looks toward the bow with the head end up, so the page needs no rotation table."""
+The eye is the production FX-C1 couch's BURN-pose eye (acceleration_couch.eye) placed in the Burn_Couch_1 block the way the generator
+places the couch. That couch itself is hidden: the pages draw it, deployed, in front of the room. The panorama is rendered in the Burn
+station's frame: the camera looks toward the bow with the head end up, so the page needs no rotation table. The room is the COAST model, so
+the other couches stand stowed."""
 from pathlib import Path
 import argparse
 import json
@@ -17,8 +19,15 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path[:0] = [str(ROOT / 'src/wayfarer'), str(ROOT / 'src/wayfarer/build')]
 from common import apply_look, pose_configuration  # noqa: E402
 from spec import load  # noqa: E402
+import acceleration_couch  # noqa: E402
+import habitat_interior  # noqa: E402
 
-EYE_LOCAL = Vector((-0.95, -1.78, 0.90))       # PROTOTYPE eye point on Burn_Couch_1 (couch x -1.6..-1.15, y -2.0..0, z 0.55..1.25)
+
+def eye_local(s):
+    """The BURN-pose eye of the couch in the first Burn_Couch_1 block, in the sector frame (acceleration_couch.place's transform)."""
+    b = next(q for f in s['sector_whitebox']['functions'] for q in habitat_interior.zones(s, f) if q['name'] == 'Burn_Couch_1')
+    c = s['acceleration_couch']; ex, ey, ez = acceleration_couch.eye(s); (x0, _, z0), (_, y1, z1) = b['min'], b['max']
+    return Vector((x0 + c['back_y_m'] + ey, y1 - c['foot_z_m'] + ez, (z0 + z1) / 2 + b.get('side', 1) * ex))
 
 
 def couch_frame(index=0):
@@ -47,6 +56,7 @@ def main():
     scene = bpy.context.scene; pose_configuration(s, 'COAST'); scene.frame_set(scene.frame_current)
     apply_look(s)
     (M, name), n = couch_frame(a.placement)
+    EYE_LOCAL = eye_local(s)
     R = M.to_3x3().normalized()
     bow, head = (R @ Vector((1, 0, 0))).normalized(), (R @ Vector((0, -1, 0))).normalized()
     eye = M @ EYE_LOCAL
@@ -61,8 +71,8 @@ def main():
     z = -bow; y = (head - head.dot(bow) * bow).normalized(); x = y.cross(z)
     ob.matrix_world = Matrix((x, y, z)).transposed().to_4x4(); ob.location = eye
     for o in bpy.data.objects:                       # review figures and helpers out of the room
-        if o.name.startswith(('HUMAN_', 'Human_', 'Mannequin', 'REVIEW_', 'IND_')):
-            o.hide_render = True
+        if o.name.startswith(('HUMAN_', 'Human_', 'Mannequin', 'REVIEW_', 'IND_')) or o.name.split('.')[0] == name.split('.')[0]:
+            o.hide_render = True     # the figures, and the couch the eye lies on (every instance shares its mesh; the room has its mirror couch)
     scene.camera = ob
     scene.render.engine = 'CYCLES'; scene.cycles.device = 'CPU'; scene.cycles.samples = a.samples; scene.cycles.use_denoising = True; scene.cycles.seed = 0
     scene.view_settings.view_transform = 'AgX'; scene.render.resolution_x = a.size; scene.render.resolution_y = a.size // 2

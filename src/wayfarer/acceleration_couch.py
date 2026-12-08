@@ -180,6 +180,16 @@ def couch(s, pose='coast', depth=0.45, width=0.70):
     return out
 
 
+EYE_FORWARD_M = 0.085      # eye in front of the head centre, toward the face (ESTIMATE, adult head ~0.19 m deep)
+
+
+def eye(s, H=None):
+    """The occupant's eye point in the BURN pose, couch frame (x, y, z): 0.085 m in front of the head centre, on the centre line. The
+    first-person views on the website (The Burn, First Ignition) and the berth panorama (presentation/couch_view.py) look from here."""
+    hy, hz = body(s, H)['head']
+    return (0.0, round(hy+EYE_FORWARD_M, 4), round(hz, 4))
+
+
 def gel_y(s):
     """Depth of the backrest gel's face from the block's aft face (the standing occupant's back rests on it in coast)."""
     _, _, pos, size, _, _, _ = next(p for p in PARTS if p[0] == 'Gel_Back')
