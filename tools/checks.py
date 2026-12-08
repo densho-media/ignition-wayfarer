@@ -377,11 +377,11 @@ def stale_stages(root, loop, stage_scripts, skipped, g=None):
 
 
 def run_tests(root, names):
-    """Run the named test modules in one process; returns the unittest exit code."""
+    """Run the named test modules (tools/testrun.py: every core, one spec validation); returns the unittest-style exit code."""
     if not names:
         return 0
-    argv = [sys.executable, '-m', 'unittest', '-q', *names]
-    return subprocess.call(argv, cwd=root/'tests')
+    argv = [sys.executable, Path(__file__).resolve().parent/'testrun.py', '--root', root, *names]
+    return subprocess.call(argv, cwd=root)
 
 
 if __name__ == '__main__':

@@ -13,7 +13,9 @@ Cloud sessions (Claude Code on the web) install the toolchain themselves: the Se
 
 ```bash
 python3 src/wayfarer/spec.py                      # validate inputs + print derived quantities; run before any build
-python3 -m unittest discover -s tests              # owner-number and invariant tests (132 tests, ~57 s measured 2026-10-14)
+python3 -m unittest discover -s tests              # owner-number and invariant tests (536 tests, ~272 s on one core, measured 2026-12-08)
+python3 tools/testrun.py [test_<module> ...]       # the same modules and pass/fail on every core, spec validated once (~77 s on 4 cores);
+                                                   # the pipeline and `checks --run` use it; runs/.test-seconds.json only orders the queue
 python3 -m unittest discover -s tests -k view_factor   # single test by name substring
 
 # Full build: components → subsystems → the vehicle (then retires listed files, see RETIRED in build.py)

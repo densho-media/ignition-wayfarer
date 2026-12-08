@@ -13,8 +13,8 @@ import layout
 
 
 def stations(s):
-    R=s['ship']['body_diameter']['value']/2
-    return [dict(id=x['id'],x=layout.at(s,x['x']),r=casing_radius(s) if x.get('radius_rule')=='RADIATOR_CASING' else x['radius_fraction']*R,section=x.get('section','CIRCLE'),sides=x.get('sides',0),role=x['role'])
+    R=s['ship']['body_diameter']['value']/2;o=layout.origins(s)
+    return [dict(id=x['id'],x=layout.at(s,x['x'],o),r=casing_radius(s) if x.get('radius_rule')=='RADIATOR_CASING' else x['radius_fraction']*R,section=x.get('section','CIRCLE'),sides=x.get('sides',0),role=x['role'])
             for x in s['layout']['stations']]
 
 
