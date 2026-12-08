@@ -261,6 +261,10 @@ production check reports it. None is silently accepted, and none changes canon o
       end stiffness in the sizing loop (R3-1/R3-2, R4-1, PB-1 L/1000), size the repair spares, owner decision R9-2 (datum cone X 88.8-93.6),
       R8-1 shutdown impulse agreed with FDA, a WSI re-convergence with the future propulsion architecture (Fiji Drive initiative), and the
       coupon -> element -> cassette -> assembly ladder (REPORT section 9, PLAN only); cage dose behind the shield stays OPEN.
+      Propulsion-informed decision packet (issue #23, lab/studies/mat2-integration): on the FDA FICTIONAL_PRODUCTION ship MAT2-F is -267 t
+      against the released ledger, four-burn 0.01607 c at the released tanks (0.016 c closes, 52 t margin) or -874 t at the same mission; the
+      FDA shutdown (1.0 full-thrust s) meets R8-1; R9-A stops reach 502 kN at 0.234 g (R9-3: >= 540 kN for 0.25 g). Owner decision open:
+      option B (adopt MAT2-F at the verified 21.8 MN rating, scope in REPORT section 10, its own protected goal) vs A (keep) vs C (defer).
 - [ ] **WSI-1.1 explicit fittings (from mat2-evidence).** With explicit flange ends the current-material structure falls to lambda 1.99 /
       f1 0.102 Hz (closure target 2.2 / 0.105) and R3 costs +192 t, not the +110 t booked; the WSI-1.1 known structure is about 53 t light.
       The next structure promotion carries explicit end stiffness and the corrected R3 row.
