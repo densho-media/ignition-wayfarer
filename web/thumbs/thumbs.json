@@ -1,6 +1,6 @@
 {
  "contract": "WF_WOS_THUMBS",
- "git_revision": "3a6f0e5",
+ "git_revision": "54b3020",
  "thumbs": {
   "ship-side": {
    "class": "MODEL",
@@ -453,6 +453,33 @@
     },
     "sim-first-ignition-960.webp": {
      "bytes": 11726,
+     "quality": 78,
+     "size": [
+      960,
+      540
+     ]
+    }
+   }
+  },
+  "sim-fiji": {
+   "class": "SCHEMATIC",
+   "alt": "The Fiji Drive: a schematic cutaway of one Fiji engine with its fusion region, lattice, shield and magnetic nozzle",
+   "method": "Chrome: engineering/fiji-drive/, the engine cutaway with the energy flow, stage",
+   "source_size": [
+    757,
+    428
+   ],
+   "files": {
+    "sim-fiji-480.webp": {
+     "bytes": 6960,
+     "quality": 78,
+     "size": [
+      480,
+      270
+     ]
+    },
+    "sim-fiji-960.webp": {
+     "bytes": 14332,
      "quality": 78,
      "size": [
       960,

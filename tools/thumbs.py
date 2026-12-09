@@ -48,6 +48,7 @@ PACK = {
     'sim-first-ignition': ('capture/sim-first-ignition.png', None, CARD, 'Chrome: engineering/first-ignition/, day 3 of the candidate runaway after the failed shutdown, the couch view'),
     'sim-fortress': ('capture/sim-fortress.png', None, CARD, 'Chrome: engineering/fortress/, Fortress-F at 1.5 G, the 3D view'),
     'sim-fusion': ('capture/sim-fusion.png', None, CARD, 'Chrome: engineering/fusion/#budget, stage'),
+    'sim-fiji': ('capture/sim-fiji.png', None, CARD, 'Chrome: engineering/fiji-drive/, the engine cutaway with the energy flow, stage'),
     'sim-ignition': ('capture/sim-ignition.png', None, CARD, 'Chrome: engineering/ignition/#autostart, overload, stage'),
     'sim-build': ('../../web/engineering/build_preview.jpg', (0, 40, 443, 290), CARD, 'existing build_preview.jpg, left panel (Build sequence page)'),
     'sim-compare': ('../../web/engineering/compare_preview.jpg', None, CARD, 'existing compare_preview.jpg (Compare page)'),
@@ -123,6 +124,8 @@ def capture(site, chrome_bin, only=()):
         shot('sim-fusion', 'engineering/fusion/#budget', 1600, 900, '!!(window.__fusion && window.__fusion.ready)', '', '#stage', 4)
         shot('sim-ignition', 'engineering/ignition/#autostart', 1600, 900, '!!(window.__ign && window.__ign.ready)',
              'window.__ign.mode("overload"); window.__ign.seek(window.__ign.run.V + 3)', '#stage', 8)
+        shot('sim-fiji', 'engineering/fiji-drive/', 1600, 900, '!!(window.__fiji && window.__fiji.ready)',
+             "window.__fiji.flow('energy'); document.querySelectorAll('.fj-tag').forEach(e => e.style.display = 'none')", '#p-engine .fj-stage', 4)
         shot('sim-lab', 'engineering/breakthrough-lab/', 1280, 720, 'document.readyState === "complete"', top='#builder')
         chrome.close()
     server.shutdown()

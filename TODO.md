@@ -196,11 +196,9 @@ current ship. Work below starts only as an authorized goal (Goal Driver issue) o
       #15 packet and #17 Drive write-back and register rows, c25ba40.)
 
 **D — external dependencies**
-- [ ] **XD-1 Fiji Drive journey step** (issue #42; authorized, queued behind #34; not started). The FDA release (#21, d5869fd)
-      delivered the Distributed Fiji Crown as production and its research record (`engineering/vertex/#fiji-crown`, lab entry
-      fiji-drive-architecture), but no educational journey page; #24 was narrowed to the couch work (author 2026-12-08). #42 owns a short
-      Fiji Drive explainer page (four engines, hub, lattice, partner trip, from `data/architecture/fiji_crown.json`) and one `JOURNEY`
-      line between Fusion and Spacecraft in `tools/wos.py`; the canon amendment (UJ-009) expects the crown and hub explainer there.
+- [ ] **XD-1 Fiji Drive journey step** (issue #42): built on `claude/cloud/42-fiji-drive-journey` as journey step 3 of 8
+      (`engineering/fiji-drive/`, `tools/story_fiji.py`, `web/engineering/fiji.js`), waiting for the author's revision-specific release
+      authorization on its pull request. Not covered: the First Ignition beat "Control fight" still tells the locked one-core canon (#25).
 
 **R — research carried forward (Track R unless named)**
 - [ ] **XR-1 Fortress-F structure.** Shell and joint FE with damage and post-buckling; fatigue of core, joints and deck cone above the
