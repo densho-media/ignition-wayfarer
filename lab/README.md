@@ -15,16 +15,16 @@ Status: ACTIVE, PARKED, SUPERSEDED (by which entry) or PROMOTED (into which `mai
 
 | Entry | Kind | Status | Question | Model base | Open owner question |
 | --- | --- | --- | --- | --- | --- |
-| [fiji-drive-architecture](studies/fiji-drive-architecture/NOTES.md) | Study | PROMOTED | Compact Fiji drive inside 390 m: Concepts A-D, D2 + R3 integrated (FDA VI), release PR for issue #21 | f4280a5 | release authorization; register revisions; canon amendment; 0.0157 c compromise; FT-15 ceiling |
-| [fdp1](variants/fdp1/NOTES.md) | Variant | ACTIVE | Pulsed D-3He drive, one Fiji nozzle, four 0.016 c burns | 92b83f0 | target gain; 6.0 y vs 6.35 y; drive topology |
+| [fiji-drive-architecture](studies/fiji-drive-architecture/NOTES.md) | Study | PROMOTED into d5869fd (#21) | Compact Fiji drive inside 390 m: Concepts A-D, D2 + R3 integrated (FDA VI) and released as the Distributed Fiji Crown | f4280a5 | register revisions; canon amendment (own goal); 0.0157 c compromise; FT-15 ceiling |
+| [fdp1](variants/fdp1/NOTES.md) | Variant | SUPERSEDED by fiji-drive-architecture (2026-12-08) | Pulsed D-3He drive, one Fiji nozzle, four 0.016 c burns | 92b83f0 | none (6.0 y vs 6.35 y moved to #25) |
 | [fortress](variants/fortress/NOTES.md) | Variant | ACTIVE | Fortress-F braced core (705 t) inside WSI-1.1: struts, battens, stays, nodes, tank bulkheads, ring burn stays | c1a7672 | none |
 | [acceleration-couch](variants/acceleration-couch/NOTES.md) | Variant | ACTIVE | The acceleration couch in the ring A berth sector in place of the generated burn couches; fit clear; review file in the project files | 45ff7f7 | none blocking |
 | [fiji-drive](variants/fiji-drive/NOTES.md) | Variant | SUPERSEDED by fdp1 | Integrated Fiji Drive v2-v4 | 5a913f9 | none |
 | [redesign-layout](variants/redesign-layout/NOTES.md) | Variant | SUPERSEDED by TANK-AXIAL (90df1a9) | 343.5 m split-storage layout | 702ff62 | none |
-| [four-burn-mission](studies/four-burn-mission/NOTES.md) | Study | ACTIVE, engine of fdp1 | What drive and ship fly four 0.016 c burns, by tier | 92b83f0 | which tier to design to |
+| [four-burn-mission](studies/four-burn-mission/NOTES.md) | Study | SUPERSEDED by fiji-drive-architecture (2026-12-08) | What drive and ship fly four 0.016 c burns, by tier | 92b83f0 | none |
 | [graded-thermal-blade](studies/graded-thermal-blade/NOTES.md) | Study | PROMOTED 1f9eba1, kept as a tool | Radiator view-factor Monte Carlo and blade concepts | 90df1a9 | none |
-| [fdp1-requirements](problems/fdp1-requirements/NOTES.md) | Problem map | ACTIVE | Where FDP-1 fails: 0.016 c x4 closes, 1 g does not | e251f7c | V3 review; P11; shield mass OD-014 |
-| [breakthrough-lab](studies/breakthrough-lab/NOTES.md) | Study | ACTIVE | Which declared breakthroughs, and how few, make the Vertex drive close? | 279a612 (T00 030fc14, T05 f497778 imports, Gate 2) | which breakthroughs to select for experiment; spine stiffness criterion |
+| [fdp1-requirements](problems/fdp1-requirements/NOTES.md) | Problem map | SUPERSEDED by fiji-drive-architecture (2026-12-08) | Where FDP-1 fails: 0.016 c x4 closes, 1 g does not | e251f7c | none (OD-014 stays in TODO) |
+| [breakthrough-lab](studies/breakthrough-lab/NOTES.md) | Study | SUPERSEDED by fiji-drive-architecture (2026-12-08) | Which declared breakthroughs, and how few, make the Vertex drive close? | 279a612 (T00 030fc14, T05 f497778 imports, Gate 2) | none |
 | [assembly-sequence](studies/assembly-sequence/NOTES.md) | Study | ACTIVE | In what order could the approved ship be assembled in orbit, from the first structure to first ignition? | WSI-1.0 hardening (2026-12-03); first 0aa94a3 | is the order right; the assembly yard |
 | [deadship](studies/deadship/NOTES.md) | Study | PROMOTED into main 2026-11-16 | How should Deadship teach the ship's real systems, and what do its gate and sensitivity studies say? | c77026d | Phase 4 PARKED; sourced power values; cabin hull exchange and heaters |
 | [ignition-failures](studies/ignition-failures/NOTES.md) | Study | ACTIVE | What breaks first when the drawn Vertex cluster ignites at the mission point, and what would a visitor have to change? | bbe1d7e (Vertex b87a9c1 imports) | is the training page right; squash order with the engine studies |
@@ -41,7 +41,9 @@ Status: ACTIVE, PARKED, SUPERSEDED (by which entry) or PROMOTED (into which `mai
 | [fortress-envelopes](studies/fortress-envelopes/NOTES.md) | Study | ACTIVE | Project FORTRESS: what acceleration can today's Wayfarer hold, by structure, drive, radiators, crew and direction, and what separates it from 3 G sustained and 10 G for a minute? | 11f1e94 | none blocking |
 | [fortress-architecture](studies/fortress-architecture/NOTES.md) | Study | ACTIVE | Project FORTRESS: what does a Wayfarer built for 10 G cost, load path by load path, and which layout carries it? | d6357e9 | none blocking |
 | [fortress-propulsion](studies/fortress-propulsion/NOTES.md) | Study | ACTIVE | Project FORTRESS: what must the drive and the radiators do for cruise, for short high-G surges and for 3 G held for days, and can the crew fly each? | d6357e9 | none blocking |
-| [wsi-architecture](studies/wsi-architecture/NOTES.md) | Study | PROMOTED as WSI-1.1 (release gate 2026-12-04), WSI closed | What spacecraft do the ship systems, the primary structure and their integration converge on, and what stays open? | e4532dc; ISSA 8b30b71, PSA b17226d | none for the release; open items in TODO A |
+| [wsi-architecture](studies/wsi-architecture/NOTES.md) | Study | PROMOTED as WSI-1.1 (release gate 2026-12-04), WSI closed; workspace in archive/ (#34) | What spacecraft do the ship systems, the primary structure and their integration converge on, and what stays open? | e4532dc; ISSA 8b30b71, PSA b17226d | none for the release; open items in TODO A |
+| [ship-systems-architecture](studies/ship-systems-architecture/NOTES.md) | Study | SUPERSEDED by WSI-1.1 (d4fbf6e); archive (#34) | ISSA Phases I-VI and 3D integration: which ship systems are missing, and where do they fit (WF-F1-C1.1)? | 8b30b71 | none |
+| [primary-structural-architecture](studies/primary-structural-architecture/NOTES.md) | Study | SUPERSEDED by WSI-1.1 and the #22 hardening (72f6af6); runnable tool archive (#34) | PSA Phases I-IV: what multi-material primary structure carries the loads, hardened on the WSI snapshots? | d6c7861 | none (structure decisions in #23) |
 | [fortress-manoeuvre](studies/fortress-manoeuvre/NOTES.md) | Study | ACTIVE | Project FORTRESS: how does a 290 m ship manoeuvre at 0.016 c, what does an emergency 10 G push buy, and does the crew stay in control of it? | d6357e9 | none blocking |
 | [fortress-wsi](studies/fortress-wsi/NOTES.md) | Study | ACTIVE | Project FORTRESS (FX-S4b): what do cruise, surge and emergency loads demand of the released WSI-1.1 ship, and which structural principle carries them best? | 01e395b | none blocking |
 | [fortress-sprint](studies/fortress-sprint/NOTES.md) | Study | ACTIVE | Project FORTRESS (FD-S2): what would 3 G held for days take on WSI-1.1, which advances close it, and what do they cost elsewhere? | 01e395b | none blocking |
@@ -56,8 +58,8 @@ Status: ACTIVE, PARKED, SUPERSEDED (by which entry) or PROMOTED (into which `mai
 | [fortress-s](studies/fortress-s/NOTES.md) | Study | ACTIVE | Project FORTRESS (FX-S7): beyond the 12.7x finding, does any lever close 3 G for days, and is it worth it? No: power and heat, under 1 % of the trip | c1a7672 + FDA f02bb7a | none blocking |
 | [human-sensitivity](studies/human-sensitivity/NOTES.md) | Study | ACTIVE | Project FORTRESS: which limits and statements of the human acceleration model survive when every estimated number is moved, and is the model's arithmetic sound? | b5384f2 | none blocking |
 | [mat2-evidence](studies/mat2-evidence/NOTES.md) | Study | ACTIVE | Structural follow-through 1: is MAT2 a reliable input? Like for like on WSI-1.1 it saves 320 t of known structure, damage tolerance equal or better; R3 needs flange ends (+179 t, WSI ledger 82 t light); Luna Yard qualification plan | baa38f2; WSI-1.1 it3 56bcb3c; PSA d6c7861 | R9-2 datum cone; adopt MAT2-F |
-| [hardening-reconcile](studies/hardening-reconcile/NOTES.md) | Study | ACTIVE | Structural follow-through 2: production now draws the PSA hardened record (SH-03 collar fix) and passes it as drawn at 21.77 MN (lambda 2.97, f1 0.106 Hz, bypass >= 1.50); the Fiji district lowers f1 to 0.091-0.095 Hz and the structure carries ~22.5 MN, not the FDA 46 MN rating | d5869fd; PSA d6c7861 (record 23b015f) | protected PR authorization; Fortress-F before flight above ~22 MN |
-| [mat2-integration](studies/mat2-integration/NOTES.md) | Study | ACTIVE | Structural follow-through 3: MAT2-F on the released FDA ship saves 267 t of structure, lifts the four-burn return to 0.01607 c at the released tanks (closes 0.016 c, 52 t margin) or saves 874 t for the same mission; neither structure carries the 46.1 MN rating or keeps f1 0.105 Hz with the Fiji district; R8 passes, R9 stops reach 502 kN at 0.234 g | 3335d32; fiji_crown 3940e6e3; PSA d6c7861 | adopt MAT2-F (option B) as the next structure configuration |
+| [hardening-reconcile](studies/hardening-reconcile/NOTES.md) | Study | PROMOTED into 72f6af6 (#22) | Structural follow-through 2: production now draws the PSA hardened record (SH-03 collar fix) and passes it as drawn at 21.77 MN (lambda 2.97, f1 0.106 Hz, bypass >= 1.50); the Fiji district lowers f1 to 0.091-0.095 Hz and the structure carries ~22.5 MN, not the FDA 46 MN rating | d5869fd; PSA d6c7861 (record 23b015f) | Fortress-F before flight above ~22 MN (SR-22-1..3) |
+| [mat2-integration](studies/mat2-integration/NOTES.md) | Study | ACTIVE | Structural follow-through 3: MAT2-F on the released FDA ship saves 267 t of structure, lifts the four-burn return to 0.01607 c at the released tanks (closes 0.016 c, 52 t margin) or saves 874 t for the same mission; neither structure carries the 46.1 MN rating or keeps f1 0.105 Hz with the Fiji district; R8 passes, R9 stops reach 502 kN at 0.234 g | 3335d32; fiji_crown 3940e6e3; PSA d6c7861 | owner decision A/B/C on #23 (recommended B: adopt MAT2-F as its own protected goal) |
 
 Each entry's `NOTES.md` opens with the same table: kind, status, question, model base, the branch it came from, open owner
 questions and where its review file is.
@@ -84,3 +86,32 @@ questions and where its review file is.
 | Work | Last commit | Why |
 | --- | --- | --- |
 | retired `src/wayfarer/studies/` (57 scripts) | 038ae90 | cleanup 2026-10-29 |
+
+## Branches (retirement inventory, issue #34, 2026-12-08)
+
+Every remote branch except `main`, with its head, what of it is not on `main` and where that went. "Not on main" counts file versions
+whose exact content is in no commit of `main`'s history and not in this tree. No branch has been deleted; deletion is the owner's
+action (the cloud cannot delete remote branches). Once this consolidation is on `main`, no listed branch is needed to reproduce or cite
+any kept result: the pinned commits resolve through the archives named here.
+
+| Branch | Head | Landed as | Not on main | Where it went / why it can go |
+| --- | --- | --- | --- | --- |
+| claude/cloud/primary-structural-architecture | d6c7861 | archive (#34) | 36 raw dumps | lab/studies/primary-structural-architecture (frozen/ + pins/); the 36 superseded review JSONs, handoffs and HTML are listed in its manifest |
+| claude/cloud/ship-systems-architecture | 8b30b71 | archive (#34) | 50 renders | lab/studies/ship-systems-architecture/archive; four renders in references/evidence/baseline-2, the rest listed in the manifest |
+| claude/cloud/wayfarer-systems-integration | 6a7e6e6 | WSI-1.1 d4fbf6e; archive (#34) | 0 | workspace (6067e91) in lab/studies/wsi-architecture/archive; pins 53c7a74, 5a4d7c1, 90b3dfd, 2bc640a in lab/studies/primary-structural-architecture/pins |
+| claude/cloud/wsi-mat2 | 6c392f9 | archive (#34) | 165 | its WSI-MAT2 it0 additions in lab/studies/wsi-architecture/archive (mat2/, results/mat2/); the rest are older copies of the PSA (11 files older than d6c7861), ISSA and WSI workspaces and their dumps |
+| claude/cloud/fiji-drive-architecture | f786957 | FDA d5869fd (#21) | 26 | intermediate versions of the files main holds in lab/studies/fiji-drive-architecture; the result states that studies cite (f02bb7a, a262613, f786957) are in its pins/ |
+| claude/cloud/fda-production-integration | 5ec0568 | FDA d5869fd (#21) | 0 | all on main |
+| claude/project-thread-492erk | bba94e7 | superseded by 4542bb6 (#14 / PR #16) | 7 | MISSION_CONSEQUENCES.md and its JSON were replaced by DECISION_PACKET.md; TODO and lab versions replaced later |
+| claude/project-thread-ae02qr | 78ec2ae | 250a756 | 0 | all on main (squashed before a history rewrite, so Git shows no merge base) |
+| claude/project-thread-1p6mtu, -ck8gnc, -ifjyhu, -p5e343, -sh0isp, -urdlqp | 3c976d6, 6549d31, 410765e, e8f22c7, b06b01c, 306dbb5 | 11f1e94, PR #16, ddd6da6, d016d5d, cab00b1 (#20), 2ecadda (#15) | 0 | all on main |
+| claude/project-thread-149lml, -ckbfas, -ug2uc9 | 91b829e, f83135e, 3dd0fa0 | 7d2e87c (#23), PR #40, PR #41 | 0 | all on main |
+| claude/18-burn-habitability, claude/6-couch-production | d8f1ca5, cc033bf | PR #28, PR #9 | 1 each (TODO.md) | work/ scratch was committed to main and removed; the TODO versions were replaced |
+| claude/5-concept-d-register, claude/27-design-targets | 683fa71, 8705c3a | PR #7, PR #30 | 0 | all on main |
+| claude/cloud/17-burn-stack-integration, -17-burn-stack-canon, -21-fda-release, -22-hardening-reconcile, -37-cost-efficient-design | 234a184, ea7f633, 5e63533, f71911e, 183a60d | PR #26, #31, #35, #36, #39 | 0 | all on main |
+| claude/cloud/goal-driver-dispatch, -handoff, -programs, -human-attention; goal-driver-setup, goal-driver-skill | a7aa561, e059ff5, 8675e45, 0cdde8d, 7169b4b, c4d95e3 | PR #10, #13, #12, #29, #2, #8 | 0 | all on main (Goal Driver infrastructure) |
+| goal-driver-check | 934994d | PR #4 (closed, throwaway) | 1 (README.md) | a test edit; nothing to keep |
+
+Already deleted before #34 (commits no longer fetchable): fefi5d, 9rsgog, ctwplp, oeqad4, 6qwiwi, dqcppt, 6ryvmv, 8e13aa. Their kept results
+are in `lab/`; two tools still name them and are documented: `breakthrough-lab/compute.py` (T00 030fc14) and
+`problems/fdp1-requirements/check.py` (record branch 8e13aa) skip or need that commit. The runaway story (39f34d5) is replaced by #25.

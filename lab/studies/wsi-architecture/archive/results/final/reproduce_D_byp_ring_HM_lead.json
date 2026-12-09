@@ -1,0 +1,121 @@
+{
+ "tag": "D_byp_ring_HM_lead",
+ "source": "WSI-0.1 (WSI 2bc640a)",
+ "members_t": 1192.5214890502414,
+ "joints_t": 90.51240194455698,
+ "structure_t": 1283.0338909947984,
+ "saved_structure_t": 1283.0338909945538,
+ "stability": [
+  {
+   "left": 1.0,
+   "case": "static",
+   "partial": 0.0,
+   "lam": 1.991771566076204,
+   "kind": "divergence",
+   "f1": 0.09779995733125203
+  },
+  {
+   "left": 1.0,
+   "case": "follower",
+   "partial": 1.0,
+   "lam": 1.990905848331749,
+   "kind": "divergence",
+   "f1": 0.0977999573310932
+  },
+  {
+   "left": 0.5,
+   "case": "static",
+   "partial": 0.0,
+   "lam": 2.0398440484888845,
+   "kind": "divergence",
+   "f1": 0.12493741873980198
+  },
+  {
+   "left": 0.5,
+   "case": "follower",
+   "partial": 1.0,
+   "lam": 2.0388526378199456,
+   "kind": "divergence",
+   "f1": 0.12493741873862776
+  },
+  {
+   "left": 0.0,
+   "case": "static",
+   "partial": 0.0,
+   "lam": 2.155136080970988,
+   "kind": "divergence",
+   "f1": 0.14517497038200372
+  },
+  {
+   "left": 0.0,
+   "case": "follower",
+   "partial": 1.0,
+   "lam": 2.15345021886751,
+   "kind": "divergence",
+   "f1": 0.14517497037984053
+  }
+ ],
+ "saved_stability": [
+  {
+   "left": 1.0,
+   "case": "static",
+   "partial": 0.0,
+   "lam": 1.9917715662159023,
+   "kind": "divergence",
+   "f1": 0.09779995732966061
+  },
+  {
+   "left": 1.0,
+   "case": "follower",
+   "partial": 1.0,
+   "lam": 1.990905848331749,
+   "kind": "divergence",
+   "f1": 0.09779995733179421
+  },
+  {
+   "left": 0.5,
+   "case": "static",
+   "partial": 0.0,
+   "lam": 2.0398440484888845,
+   "kind": "divergence",
+   "f1": 0.12493741873893519
+  },
+  {
+   "left": 0.5,
+   "case": "follower",
+   "partial": 1.0,
+   "lam": 2.0388526378199456,
+   "kind": "divergence",
+   "f1": 0.12493741873776941
+  },
+  {
+   "left": 0.0,
+   "case": "static",
+   "partial": 0.0,
+   "lam": 2.155136080970988,
+   "kind": "divergence",
+   "f1": 0.14517497038389499
+  },
+  {
+   "left": 0.0,
+   "case": "follower",
+   "partial": 1.0,
+   "lam": 2.15345021886751,
+   "kind": "divergence",
+   "f1": 0.1451749703832588
+  }
+ ],
+ "f1_Hz": {
+  "1.0": 0.09779995732911975,
+  "0.5": 0.12493741873980313,
+  "0.0": 0.145174970380559
+ },
+ "saved_f1_Hz": {
+  "1.0": 0.09779995733087955,
+  "0.5": 0.12493741873753635,
+  "0.0": 0.14517497038412375
+ },
+ "max_utilisation": 0.9806577433310611,
+ "failing": [],
+ "seconds": 81.42696928977966
+}

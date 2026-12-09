@@ -1,0 +1,1323 @@
+{
+ "baseline": "references/baseline_fuel_propellant_v1_1_rr/geometry_fingerprint.json",
+ "candidate": "runs/20261203-wsi-full-2/fingerprint.json",
+ "totals": {
+  "MOVED": 5,
+  "SHIFT_X": 3771,
+  "RESHAPED": 1555,
+  "REMOVED": 754,
+  "ADDED": 930
+ },
+ "shift_x_m": {
+  "-26.217": 2398,
+  "26.217": 980,
+  "-31.157": 85,
+  "-36.097": 74,
+  "-28.193": 18,
+  "-30.169": 18,
+  "-32.145": 18,
+  "-34.121": 18,
+  "-34.217": 15,
+  "2.964": 13,
+  "0.988": 13,
+  "-0.988": 13
+ },
+ "property_only_keys": {},
+ "classes": {
+  "MOVED": [
+   {
+    "file": "subsystems/WF_STRUCTURE.blend",
+    "prefix": "IF_SECTOR",
+    "count": 3
+   },
+   {
+    "file": "WF_WAYFARER_001.blend",
+    "prefix": "CAM",
+    "count": 2
+   }
+  ],
+  "SHIFT_X": [
+   {
+    "file": "subsystems/WF_FORWARD_SHIELD.blend",
+    "prefix": "EYE",
+    "count": 152
+   },
+   {
+    "file": "WF_WAYFARER_001.blend",
+    "prefix": "Human",
+    "count": 146
+   },
+   {
+    "file": "subsystems/WF_HABITAT_A.blend",
+    "prefix": "Crew_Tube",
+    "count": 141
+   },
+   {
+    "file": "subsystems/WF_HABITAT_B.blend",
+    "prefix": "Crew_Tube",
+    "count": 141
+   },
+   {
+    "file": "subsystems/WF_STORAGE.blend",
+    "prefix": "FPS",
+    "count": 136
+   },
+   {
+    "file": "subsystems/WF_FORWARD_SHIELD.blend",
+    "prefix": "Crown",
+    "count": 134
+   },
+   {
+    "file": "subsystems/WF_HABITAT_A.blend",
+    "prefix": "Ring",
+    "count": 128
+   },
+   {
+    "file": "subsystems/WF_HABITAT_B.blend",
+    "prefix": "Ring",
+    "count": 128
+   },
+   {
+    "file": "subsystems/WF_CREW_TRANSFER.blend",
+    "prefix": "Trunk",
+    "count": 116
+   },
+   {
+    "file": "subsystems/WF_FORWARD_SHIELD.blend",
+    "prefix": "Shield",
+    "count": 116
+   },
+   {
+    "file": "subsystems/WF_FORWARD_SHIELD.blend",
+    "prefix": "Alt",
+    "count": 112
+   },
+   {
+    "file": "subsystems/WF_CREW_TRANSFER.blend",
+    "prefix": "Crew_Trunk",
+    "count": 110
+   },
+   {
+    "file": "subsystems/WF_FORWARD_SHIELD.blend",
+    "prefix": "Truss",
+    "count": 110
+   },
+   {
+    "file": "subsystems/WF_SERVICE.blend",
+    "prefix": "Dock",
+    "count": 95
+   },
+   {
+    "file": "subsystems/WF_FORWARD_SHIELD.blend",
+    "prefix": "Brow",
+    "count": 84
+   },
+   {
+    "file": "components/WF_RADIATOR.blend",
+    "prefix": "Blade",
+    "count": 80
+   },
+   {
+    "file": "subsystems/WF_THERMAL.blend",
+    "prefix": "Radiator_Bulkhead",
+    "count": 68
+   },
+   {
+    "file": "subsystems/WF_FORWARD_SHIELD.blend",
+    "prefix": "Disruptor",
+    "count": 61
+   },
+   {
+    "file": "subsystems/WF_PROPULSION.blend",
+    "prefix": "Nozzle",
+    "count": 60
+   },
+   {
+    "file": "subsystems/WF_HULL.blend",
+    "prefix": "IF_HULL",
+    "count": 57
+   },
+   {
+    "file": "subsystems/WF_HABITAT_B.blend",
+    "prefix": "Crew_Vestibule",
+    "count": 54
+   },
+   {
+    "file": "subsystems/WF_STORAGE.blend",
+    "prefix": "Dry",
+    "count": 54
+   },
+   {
+    "file": "subsystems/WF_HABITAT_A.blend",
+    "prefix": "Crew_Vestibule",
+    "count": 51
+   },
+   {
+    "file": "subsystems/WF_SERVICE.blend",
+    "prefix": "Storeroom",
+    "count": 48
+   },
+   {
+    "file": "subsystems/WF_DRONES.blend",
+    "prefix": "Drone",
+    "count": 47
+   },
+   {
+    "file": "subsystems/WF_SERVICE.blend",
+    "prefix": "Casing",
+    "count": 45
+   },
+   {
+    "file": "subsystems/WF_THERMAL.blend",
+    "prefix": "Casing",
+    "count": 45
+   },
+   {
+    "file": "WF_WAYFARER_001.blend",
+    "prefix": "WF",
+    "count": 41
+   },
+   {
+    "file": "subsystems/WF_STRUCTURE.blend",
+    "prefix": "Thrust",
+    "count": 40
+   },
+   {
+    "file": "subsystems/WF_PROPULSION.blend",
+    "prefix": "OPTICAL",
+    "count": 38
+   },
+   {
+    "file": "subsystems/WF_FORWARD_SHIELD.blend",
+    "prefix": "Rim",
+    "count": 36
+   },
+   {
+    "file": "subsystems/WF_CREW_TRANSFER.blend",
+    "prefix": "Refuge",
+    "count": 35
+   },
+   {
+    "file": "subsystems/WF_DEBUG_OPTICS.blend",
+    "prefix": "DBG",
+    "count": 34
+   },
+   {
+    "file": "subsystems/WF_STORAGE.blend",
+    "prefix": "IF_FPS",
+    "count": 32
+   },
+   {
+    "file": "subsystems/WF_THERMAL.blend",
+    "prefix": "IF_RAD",
+    "count": 30
+   },
+   {
+    "file": "subsystems/WF_SERVICE.blend",
+    "prefix": "Survival",
+    "count": 29
+   },
+   {
+    "file": "WF_WAYFARER_001.blend",
+    "prefix": "CAM",
+    "count": 28
+   },
+   {
+    "file": "subsystems/WF_ROTOR_INTERFACE.blend",
+    "prefix": "Hub1",
+    "count": 26
+   },
+   {
+    "file": "subsystems/WF_ROTOR_INTERFACE.blend",
+    "prefix": "Hub2",
+    "count": 26
+   },
+   {
+    "file": "subsystems/WF_FORWARD_SHIELD.blend",
+    "prefix": "Eye",
+    "count": 24
+   },
+   {
+    "file": "subsystems/WF_FORWARD_SHIELD.blend",
+    "prefix": "Ext_RCS",
+    "count": 20
+   },
+   {
+    "file": "subsystems/WF_STORAGE.blend",
+    "prefix": "Body",
+    "count": 20
+   },
+   {
+    "file": "subsystems/WF_DEBUG_MAGNETICS.blend",
+    "prefix": "DBG",
+    "count": 18
+   },
+   {
+    "file": "subsystems/WF_SERVICE.blend",
+    "prefix": "Ext_Dock",
+    "count": 18
+   },
+   {
+    "file": "subsystems/WF_HABITAT_A.blend",
+    "prefix": "Detail",
+    "count": 17
+   },
+   {
+    "file": "components/WF_RADIATOR.blend",
+    "prefix": "Coolant",
+    "count": 16
+   },
+   {
+    "file": "subsystems/WF_HABITAT_B.blend",
+    "prefix": "Detail",
+    "count": 16
+   },
+   {
+    "file": "subsystems/WF_PROPULSION_CLUSTER.blend",
+    "prefix": "IF_VTX",
+    "count": 16
+   },
+   {
+    "file": "subsystems/WF_PROPULSION_CLUSTER.blend",
+    "prefix": "IF_CLUSTER",
+    "count": 15
+   },
+   {
+    "file": "subsystems/WF_SERVICE.blend",
+    "prefix": "Ext_RCS",
+    "count": 15
+   },
+   {
+    "file": "subsystems/WF_STRUCTURE.blend",
+    "prefix": "IF_SECTOR",
+    "count": 15
+   },
+   {
+    "file": "subsystems/WF_FORWARD_SHIELD.blend",
+    "prefix": "Bumper",
+    "count": 14
+   },
+   {
+    "file": "subsystems/WF_PROPULSION.blend",
+    "prefix": "IF_OPTICAL",
+    "count": 14
+   },
+   {
+    "file": "subsystems/WF_PROPULSION_CLUSTER.blend",
+    "prefix": "N1",
+    "count": 14
+   },
+   {
+    "file": "subsystems/WF_PROPULSION_CLUSTER.blend",
+    "prefix": "N2",
+    "count": 14
+   },
+   {
+    "file": "subsystems/WF_PROPULSION_CLUSTER.blend",
+    "prefix": "N3",
+    "count": 14
+   },
+   {
+    "file": "subsystems/WF_PROPULSION_CLUSTER.blend",
+    "prefix": "N4",
+    "count": 14
+   },
+   {
+    "file": "subsystems/WF_ROTOR_INTERFACE.blend",
+    "prefix": "IF_HUB1",
+    "count": 14
+   },
+   {
+    "file": "subsystems/WF_ROTOR_INTERFACE.blend",
+    "prefix": "IF_HUB2",
+    "count": 14
+   },
+   {
+    "file": "subsystems/WF_STORAGE.blend",
+    "prefix": "Fuel_Fwd",
+    "count": 13
+   },
+   {
+    "file": "subsystems/WF_STORAGE.blend",
+    "prefix": "Fuel_Outlet",
+    "count": 13
+   },
+   {
+    "file": "subsystems/WF_STORAGE.blend",
+    "prefix": "Fuel_Skirt",
+    "count": 13
+   },
+   {
+    "file": "subsystems/WF_STORAGE.blend",
+    "prefix": "Fuel_Valve",
+    "count": 13
+   },
+   {
+    "file": "subsystems/WF_STRUCTURE.blend",
+    "prefix": "IF_THRUST",
+    "count": 13
+   },
+   {
+    "file": "subsystems/WF_FORWARD_SHIELD.blend",
+    "prefix": "IF_CROWN",
+    "count": 12
+   },
+   {
+    "file": "subsystems/WF_PROPULSION.blend",
+    "prefix": "GATE",
+    "count": 12
+   },
+   {
+    "file": "subsystems/WF_PROPULSION.blend",
+    "prefix": "IF_NOZZLE",
+    "count": 12
+   },
+   {
+    "file": "subsystems/WF_SERVICE.blend",
+    "prefix": "Ext_EVA",
+    "count": 12
+   },
+   {
+    "file": "subsystems/WF_STORAGE.blend",
+    "prefix": "Fuel_Transfer",
+    "count": 12
+   },
+   {
+    "file": "subsystems/WF_STORAGE.blend",
+    "prefix": "IF_FUEL",
+    "count": 12
+   },
+   {
+    "file": "subsystems/WF_STRUCTURE.blend",
+    "prefix": "Ring",
+    "count": 12
+   },
+   {
+    "file": "subsystems/WF_THERMAL.blend",
+    "prefix": "Blade",
+    "count": 12
+   },
+   {
+    "file": "subsystems/WF_THERMAL.blend",
+    "prefix": "Coolant",
+    "count": 12
+   },
+   {
+    "file": "subsystems/WF_THERMAL.blend",
+    "prefix": "Radiator_Zone",
+    "count": 12
+   },
+   {
+    "file": "subsystems/WF_CREW_TRANSFER.blend",
+    "prefix": "IF_CREW",
+    "count": 11
+   },
+   {
+    "file": "subsystems/WF_HABITAT_A.blend",
+    "prefix": "Hub1",
+    "count": 10
+   },
+   {
+    "file": "subsystems/WF_HABITAT_A.blend",
+    "prefix": "IF_VESTIBULE",
+    "count": 10
+   },
+   {
+    "file": "subsystems/WF_HABITAT_B.blend",
+    "prefix": "Hub2",
+    "count": 10
+   },
+   {
+    "file": "subsystems/WF_HABITAT_B.blend",
+    "prefix": "IF_VESTIBULE",
+    "count": 10
+   },
+   {
+    "file": "subsystems/WF_PROPULSION.blend",
+    "prefix": "PLASMA",
+    "count": 10
+   },
+   {
+    "file": "subsystems/WF_PROPULSION_CLUSTER.blend",
+    "prefix": "CL",
+    "count": 9
+   },
+   {
+    "file": "subsystems/WF_SERVICE.blend",
+    "prefix": "Ext_Nav",
+    "count": 9
+   },
+   {
+    "file": "subsystems/WF_THERMAL.blend",
+    "prefix": "IF_RADIATOR",
+    "count": 9
+   },
+   {
+    "file": "subsystems/WF_EYE.blend",
+    "prefix": "EYE",
+    "count": 8
+   },
+   {
+    "file": "subsystems/WF_FORWARD_SHIELD.blend",
+    "prefix": "IF_SHIELD",
+    "count": 8
+   },
+   {
+    "file": "subsystems/WF_PROPULSION.blend",
+    "prefix": "LATTICE",
+    "count": 8
+   },
+   {
+    "file": "subsystems/WF_SERVICE.blend",
+    "prefix": "Ext_HGA",
+    "count": 8
+   },
+   {
+    "file": "detail/WF_DETAIL_M8_BROW_AFT.blend",
+    "prefix": "Prod",
+    "count": 7
+   },
+   {
+    "file": "subsystems/WF_POWER_STORAGE.blend",
+    "prefix": "IF_RIDE",
+    "count": 7
+   },
+   {
+    "file": "subsystems/WF_HABITAT_A.blend",
+    "prefix": "IF_CREW",
+    "count": 6
+   },
+   {
+    "file": "subsystems/WF_HABITAT_B.blend",
+    "prefix": "IF_CREW",
+    "count": 6
+   },
+   {
+    "file": "subsystems/WF_ROTOR_INTERFACE.blend",
+    "prefix": "IF_RING",
+    "count": 6
+   },
+   {
+    "file": "subsystems/WF_ROTOR_INTERFACE.blend",
+    "prefix": "Ring",
+    "count": 6
+   },
+   {
+    "file": "subsystems/WF_STORAGE.blend",
+    "prefix": "Fuel_Cryocooler",
+    "count": 6
+   },
+   {
+    "file": "subsystems/WF_THERMAL.blend",
+    "prefix": "Radiator_Root",
+    "count": 6
+   },
+   {
+    "file": "detail/WF_DETAIL_M7_ENT.blend",
+    "prefix": "Prod",
+    "count": 5
+   },
+   {
+    "file": "detail/WF_DETAIL_M8_CROWN_RIM.blend",
+    "prefix": "Prod",
+    "count": 5
+   },
+   {
+    "file": "subsystems/WF_EYE.blend",
+    "prefix": "IF_EYE",
+    "count": 5
+   },
+   {
+    "file": "subsystems/WF_PROPULSION.blend",
+    "prefix": "Magnetic",
+    "count": 5
+   },
+   {
+    "file": "detail/WF_DETAIL_M7_TRK.blend",
+    "prefix": "Prod",
+    "count": 4
+   },
+   {
+    "file": "subsystems/WF_CREW_TRANSFER.blend",
+    "prefix": "Survival",
+    "count": 4
+   },
+   {
+    "file": "subsystems/WF_DEBUG_SEPARATRICES.blend",
+    "prefix": "SEP",
+    "count": 4
+   },
+   {
+    "file": "subsystems/WF_FORWARD_SHIELD.blend",
+    "prefix": "Ext_Beacon",
+    "count": 4
+   },
+   {
+    "file": "subsystems/WF_POWER_STORAGE.blend",
+    "prefix": "IF_SURVIVAL",
+    "count": 4
+   },
+   {
+    "file": "subsystems/WF_PROPULSION_CLUSTER.blend",
+    "prefix": "ENGINE",
+    "count": 4
+   },
+   {
+    "file": "subsystems/WF_PROPULSION_CLUSTER.blend",
+    "prefix": "IF_NOZZLE",
+    "count": 4
+   },
+   {
+    "file": "subsystems/WF_SERVICE.blend",
+    "prefix": "IF_DOCK",
+    "count": 4
+   },
+   {
+    "file": "subsystems/WF_STORAGE.blend",
+    "prefix": "Feed",
+    "count": 4
+   },
+   {
+    "file": "subsystems/WF_STORAGE.blend",
+    "prefix": "Fuel_Ring",
+    "count": 4
+   },
+   {
+    "file": "subsystems/WF_STRUCTURE.blend",
+    "prefix": "Hub",
+    "count": 4
+   },
+   {
+    "file": "subsystems/WF_STRUCTURE.blend",
+    "prefix": "IF_ROTOR",
+    "count": 4
+   },
+   {
+    "file": "detail/WF_DETAIL_M7_EXT_PORT.blend",
+    "prefix": "Prod",
+    "count": 3
+   },
+   {
+    "file": "subsystems/WF_CREW_TRANSFER.blend",
+    "prefix": "Crew_Connector",
+    "count": 3
+   },
+   {
+    "file": "subsystems/WF_CREW_TRANSFER.blend",
+    "prefix": "Crew_Port",
+    "count": 3
+   },
+   {
+    "file": "subsystems/WF_DRONES.blend",
+    "prefix": "IF_DRONE",
+    "count": 3
+   },
+   {
+    "file": "subsystems/WF_HABITAT_A.blend",
+    "prefix": "IF_SECTOR",
+    "count": 3
+   },
+   {
+    "file": "subsystems/WF_HABITAT_A.blend",
+    "prefix": "Interior",
+    "count": 3
+   },
+   {
+    "file": "subsystems/WF_HABITAT_A.blend",
+    "prefix": "Sector",
+    "count": 3
+   },
+   {
+    "file": "subsystems/WF_HABITAT_B.blend",
+    "prefix": "IF_SECTOR",
+    "count": 3
+   },
+   {
+    "file": "subsystems/WF_HABITAT_B.blend",
+    "prefix": "Interior",
+    "count": 3
+   },
+   {
+    "file": "subsystems/WF_HABITAT_B.blend",
+    "prefix": "Sector",
+    "count": 3
+   },
+   {
+    "file": "subsystems/WF_POWER_STORAGE.blend",
+    "prefix": "IF_PULSE",
+    "count": 3
+   },
+   {
+    "file": "subsystems/WF_SERVICE.blend",
+    "prefix": "Ext_Beacon",
+    "count": 3
+   },
+   {
+    "file": "subsystems/WF_SERVICE.blend",
+    "prefix": "Ext_Optical",
+    "count": 3
+   },
+   {
+    "file": "subsystems/WF_STRUCTURE.blend",
+    "prefix": "Forward",
+    "count": 3
+   },
+   {
+    "file": "subsystems/WF_FORWARD_SHIELD.blend",
+    "prefix": "Dust",
+    "count": 2
+   },
+   {
+    "file": "subsystems/WF_HABITAT_A.blend",
+    "prefix": "IF_HUB1",
+    "count": 2
+   },
+   {
+    "file": "subsystems/WF_HABITAT_B.blend",
+    "prefix": "IF_HUB2",
+    "count": 2
+   },
+   {
+    "file": "subsystems/WF_POWER_STORAGE.blend",
+    "prefix": "IF_MAIN",
+    "count": 2
+   },
+   {
+    "file": "subsystems/WF_POWER_STORAGE.blend",
+    "prefix": "Survival",
+    "count": 2
+   },
+   {
+    "file": "subsystems/WF_PROPULSION.blend",
+    "prefix": "IF_LASER",
+    "count": 2
+   },
+   {
+    "file": "subsystems/WF_PROPULSION.blend",
+    "prefix": "LASER",
+    "count": 2
+   },
+   {
+    "file": "subsystems/WF_PROPULSION.blend",
+    "prefix": "PFC",
+    "count": 2
+   },
+   {
+    "file": "subsystems/WF_PROPULSION.blend",
+    "prefix": "SEED",
+    "count": 2
+   },
+   {
+    "file": "subsystems/WF_SERVICE.blend",
+    "prefix": "Ext_Airlock",
+    "count": 2
+   },
+   {
+    "file": "subsystems/WF_SERVICE.blend",
+    "prefix": "Refuge",
+    "count": 2
+   },
+   {
+    "file": "subsystems/WF_STRUCTURE.blend",
+    "prefix": "IF_POWER",
+    "count": 2
+   },
+   {
+    "file": "components/WF_RADIATOR.blend",
+    "prefix": "Forward",
+    "count": 1
+   },
+   {
+    "file": "detail/WF_DETAIL_RAD_FRAME.blend",
+    "prefix": "Prod",
+    "count": 1
+   },
+   {
+    "file": "subsystems/WF_CREW_TRANSFER.blend",
+    "prefix": "CREW",
+    "count": 1
+   },
+   {
+    "file": "subsystems/WF_CREW_TRANSFER.blend",
+    "prefix": "Crew_Store",
+    "count": 1
+   },
+   {
+    "file": "subsystems/WF_FORWARD_SHIELD.blend",
+    "prefix": "FORWARD",
+    "count": 1
+   },
+   {
+    "file": "subsystems/WF_FORWARD_SHIELD.blend",
+    "prefix": "IF_DISRUPTOR",
+    "count": 1
+   },
+   {
+    "file": "subsystems/WF_FORWARD_SHIELD.blend",
+    "prefix": "IF_DUST",
+    "count": 1
+   },
+   {
+    "file": "subsystems/WF_FORWARD_SHIELD.blend",
+    "prefix": "IF_FIELD",
+    "count": 1
+   },
+   {
+    "file": "subsystems/WF_HABITAT_A.blend",
+    "prefix": "Drum",
+    "count": 1
+   },
+   {
+    "file": "subsystems/WF_HABITAT_A.blend",
+    "prefix": "ROTOR",
+    "count": 1
+   },
+   {
+    "file": "subsystems/WF_HABITAT_A.blend",
+    "prefix": "Rotor",
+    "count": 1
+   },
+   {
+    "file": "subsystems/WF_HABITAT_A.blend",
+    "prefix": "TRANSFER",
+    "count": 1
+   },
+   {
+    "file": "subsystems/WF_HABITAT_B.blend",
+    "prefix": "Drum",
+    "count": 1
+   },
+   {
+    "file": "subsystems/WF_HABITAT_B.blend",
+    "prefix": "ROTOR",
+    "count": 1
+   },
+   {
+    "file": "subsystems/WF_HABITAT_B.blend",
+    "prefix": "Rotor",
+    "count": 1
+   },
+   {
+    "file": "subsystems/WF_HABITAT_B.blend",
+    "prefix": "TRANSFER",
+    "count": 1
+   },
+   {
+    "file": "subsystems/WF_POWER_STORAGE.blend",
+    "prefix": "Main",
+    "count": 1
+   },
+   {
+    "file": "subsystems/WF_POWER_STORAGE.blend",
+    "prefix": "POWER",
+    "count": 1
+   },
+   {
+    "file": "subsystems/WF_POWER_STORAGE.blend",
+    "prefix": "Pulse",
+    "count": 1
+   },
+   {
+    "file": "subsystems/WF_PROPULSION.blend",
+    "prefix": "Common",
+    "count": 1
+   },
+   {
+    "file": "subsystems/WF_PROPULSION.blend",
+    "prefix": "Core",
+    "count": 1
+   },
+   {
+    "file": "subsystems/WF_PROPULSION.blend",
+    "prefix": "DRIVE",
+    "count": 1
+   },
+   {
+    "file": "subsystems/WF_PROPULSION.blend",
+    "prefix": "Fusion",
+    "count": 1
+   },
+   {
+    "file": "subsystems/WF_PROPULSION.blend",
+    "prefix": "H2",
+    "count": 1
+   },
+   {
+    "file": "subsystems/WF_PROPULSION.blend",
+    "prefix": "IF_CONVERGENCE",
+    "count": 1
+   },
+   {
+    "file": "subsystems/WF_PROPULSION.blend",
+    "prefix": "IF_H2",
+    "count": 1
+   },
+   {
+    "file": "subsystems/WF_PROPULSION.blend",
+    "prefix": "IF_MANIFOLD",
+    "count": 1
+   },
+   {
+    "file": "subsystems/WF_PROPULSION.blend",
+    "prefix": "IF_REACTOR",
+    "count": 1
+   },
+   {
+    "file": "subsystems/WF_PROPULSION.blend",
+    "prefix": "IF_SPINE",
+    "count": 1
+   },
+   {
+    "file": "subsystems/WF_PROPULSION.blend",
+    "prefix": "SPINE",
+    "count": 1
+   },
+   {
+    "file": "subsystems/WF_PROPULSION_CLUSTER.blend",
+    "prefix": "DRIVE",
+    "count": 1
+   },
+   {
+    "file": "subsystems/WF_PROPULSION_CLUSTER.blend",
+    "prefix": "IF_REACTOR",
+    "count": 1
+   },
+   {
+    "file": "subsystems/WF_SERVICE.blend",
+    "prefix": "Airlock",
+    "count": 1
+   },
+   {
+    "file": "subsystems/WF_SERVICE.blend",
+    "prefix": "DOCK",
+    "count": 1
+   },
+   {
+    "file": "subsystems/WF_SERVICE.blend",
+    "prefix": "IF_AIRLOCK",
+    "count": 1
+   },
+   {
+    "file": "subsystems/WF_SERVICE.blend",
+    "prefix": "IF_CREW",
+    "count": 1
+   },
+   {
+    "file": "subsystems/WF_SERVICE.blend",
+    "prefix": "IF_STOREROOM",
+    "count": 1
+   },
+   {
+    "file": "subsystems/WF_SERVICE.blend",
+    "prefix": "STOREROOM",
+    "count": 1
+   },
+   {
+    "file": "subsystems/WF_SHIELDING.blend",
+    "prefix": "Reactor",
+    "count": 1
+   },
+   {
+    "file": "subsystems/WF_STRUCTURE.blend",
+    "prefix": "Body",
+    "count": 1
+   },
+   {
+    "file": "subsystems/WF_STRUCTURE.blend",
+    "prefix": "Central",
+    "count": 1
+   },
+   {
+    "file": "subsystems/WF_STRUCTURE.blend",
+    "prefix": "Engineering",
+    "count": 1
+   },
+   {
+    "file": "subsystems/WF_THERMAL.blend",
+    "prefix": "RADIATOR",
+    "count": 1
+   },
+   {
+    "file": "subsystems/WF_THERMAL.blend",
+    "prefix": "Radiator_01",
+    "count": 1
+   },
+   {
+    "file": "subsystems/WF_THERMAL.blend",
+    "prefix": "Radiator_02",
+    "count": 1
+   },
+   {
+    "file": "subsystems/WF_THERMAL.blend",
+    "prefix": "Radiator_03",
+    "count": 1
+   }
+  ],
+  "RESHAPED": [
+   {
+    "file": "subsystems/WF_THERMAL.blend",
+    "prefix": "Radiator_Health",
+    "count": 960
+   },
+   {
+    "file": "components/WF_RADIATOR.blend",
+    "prefix": "Blade",
+    "count": 230
+   },
+   {
+    "file": "subsystems/WF_THERMAL.blend",
+    "prefix": "Radiator_Zone",
+    "count": 177
+   },
+   {
+    "file": "subsystems/WF_THERMAL.blend",
+    "prefix": "Radiator_Bulkhead",
+    "count": 127
+   },
+   {
+    "file": "subsystems/WF_STORAGE.blend",
+    "prefix": "Fuel_Tank",
+    "count": 13
+   },
+   {
+    "file": "subsystems/WF_THERMAL.blend",
+    "prefix": "Radiator_Thermal",
+    "count": 12
+   },
+   {
+    "file": "subsystems/WF_SERVICE.blend",
+    "prefix": "Survival",
+    "count": 6
+   },
+   {
+    "file": "WF_WAYFARER_001.blend",
+    "prefix": "WF",
+    "count": 4
+   },
+   {
+    "file": "detail/WF_DETAIL_SP_CASING.blend",
+    "prefix": "Prod",
+    "count": 4
+   },
+   {
+    "file": "subsystems/WF_SERVICE.blend",
+    "prefix": "Casing",
+    "count": 4
+   },
+   {
+    "file": "subsystems/WF_FORWARD_SHIELD.blend",
+    "prefix": "Shield",
+    "count": 3
+   },
+   {
+    "file": "components/WF_RADIATOR.blend",
+    "prefix": "Coolant",
+    "count": 2
+   },
+   {
+    "file": "detail/WF_DETAIL_RAD_FRAME.blend",
+    "prefix": "Prod",
+    "count": 2
+   },
+   {
+    "file": "subsystems/WF_DRONES.blend",
+    "prefix": "Drone",
+    "count": 2
+   },
+   {
+    "file": "subsystems/WF_HULL.blend",
+    "prefix": "Hull",
+    "count": 2
+   },
+   {
+    "file": "subsystems/WF_SERVICE.blend",
+    "prefix": "Ext_EVA",
+    "count": 2
+   },
+   {
+    "file": "subsystems/WF_CREW_TRANSFER.blend",
+    "prefix": "Crew_Port",
+    "count": 1
+   },
+   {
+    "file": "subsystems/WF_CREW_TRANSFER.blend",
+    "prefix": "Crew_Refuge",
+    "count": 1
+   },
+   {
+    "file": "subsystems/WF_SERVICE.blend",
+    "prefix": "Storeroom",
+    "count": 1
+   },
+   {
+    "file": "subsystems/WF_STORAGE.blend",
+    "prefix": "FPS",
+    "count": 1
+   },
+   {
+    "file": "subsystems/WF_STRUCTURE.blend",
+    "prefix": "Structural",
+    "count": 1
+   }
+  ],
+  "REMOVED": [
+   {
+    "file": "subsystems/WF_STRUCTURE.blend",
+    "prefix": "Primary",
+    "count": 456
+   },
+   {
+    "file": "subsystems/WF_STRUCTURE.blend",
+    "prefix": "IF_SECTOR",
+    "count": 180
+   },
+   {
+    "file": "subsystems/WF_FORWARD_SHIELD.blend",
+    "prefix": "Bypass",
+    "count": 78
+   },
+   {
+    "file": "subsystems/WF_STORAGE.blend",
+    "prefix": "Fuel_Deck",
+    "count": 27
+   },
+   {
+    "file": "subsystems/WF_STORAGE.blend",
+    "prefix": "Fuel_Keel",
+    "count": 9
+   },
+   {
+    "file": "subsystems/WF_STORAGE.blend",
+    "prefix": "Fuel_Forward",
+    "count": 2
+   },
+   {
+    "file": "subsystems/WF_STRUCTURE.blend",
+    "prefix": "Brayton",
+    "count": 2
+   }
+  ],
+  "ADDED": [
+   {
+    "file": "subsystems/WF_THERMAL.blend",
+    "prefix": "Arch_H6A",
+    "count": 261
+   },
+   {
+    "file": "subsystems/WF_POWER_STORAGE.blend",
+    "prefix": "Arch_EL",
+    "count": 109
+   },
+   {
+    "file": "subsystems/WF_THERMAL.blend",
+    "prefix": "Radiator_Zone",
+    "count": 96
+   },
+   {
+    "file": "subsystems/WF_SERVICE.blend",
+    "prefix": "Ext_EVA",
+    "count": 58
+   },
+   {
+    "file": "subsystems/WF_SERVICE.blend",
+    "prefix": "Arch_Path",
+    "count": 48
+   },
+   {
+    "file": "subsystems/WF_THERMAL.blend",
+    "prefix": "Arch_L2",
+    "count": 39
+   },
+   {
+    "file": "subsystems/WF_SERVICE.blend",
+    "prefix": "Arch_LOG",
+    "count": 32
+   },
+   {
+    "file": "subsystems/WF_THERMAL.blend",
+    "prefix": "Arch_NaK",
+    "count": 24
+   },
+   {
+    "file": "subsystems/WF_STRUCTURE.blend",
+    "prefix": "Arch_deck",
+    "count": 23
+   },
+   {
+    "file": "subsystems/WF_STRUCTURE.blend",
+    "prefix": "Arch_diag",
+    "count": 21
+   },
+   {
+    "file": "subsystems/WF_STRUCTURE.blend",
+    "prefix": "Arch_frame",
+    "count": 21
+   },
+   {
+    "file": "subsystems/WF_SERVICE.blend",
+    "prefix": "Arch_ECLSS",
+    "count": 20
+   },
+   {
+    "file": "subsystems/WF_STRUCTURE.blend",
+    "prefix": "Arch_modframe",
+    "count": 15
+   },
+   {
+    "file": "subsystems/WF_STRUCTURE.blend",
+    "prefix": "Arch_rail",
+    "count": 15
+   },
+   {
+    "file": "subsystems/WF_STORAGE.blend",
+    "prefix": "Arch_Cryo",
+    "count": 13
+   },
+   {
+    "file": "subsystems/WF_STRUCTURE.blend",
+    "prefix": "Arch_tie",
+    "count": 13
+   },
+   {
+    "file": "subsystems/WF_POWER_STORAGE.blend",
+    "prefix": "Arch_RideThrough",
+    "count": 12
+   },
+   {
+    "file": "subsystems/WF_POWER_STORAGE.blend",
+    "prefix": "Arch_U1",
+    "count": 11
+   },
+   {
+    "file": "subsystems/WF_POWER_STORAGE.blend",
+    "prefix": "Arch_U2",
+    "count": 11
+   },
+   {
+    "file": "subsystems/WF_POWER_STORAGE.blend",
+    "prefix": "Arch_U3",
+    "count": 11
+   },
+   {
+    "file": "subsystems/WF_SERVICE.blend",
+    "prefix": "Arch_X",
+    "count": 9
+   },
+   {
+    "file": "subsystems/WF_THERMAL.blend",
+    "prefix": "Arch_H6a",
+    "count": 9
+   },
+   {
+    "file": "subsystems/WF_STRUCTURE.blend",
+    "prefix": "Arch_collar",
+    "count": 7
+   },
+   {
+    "file": "subsystems/WF_STRUCTURE.blend",
+    "prefix": "Arch_guide",
+    "count": 7
+   },
+   {
+    "file": "subsystems/WF_STRUCTURE.blend",
+    "prefix": "Arch_keel",
+    "count": 6
+   },
+   {
+    "file": "subsystems/WF_THERMAL.blend",
+    "prefix": "Arch_LOW",
+    "count": 6
+   },
+   {
+    "file": "subsystems/WF_POWER_STORAGE.blend",
+    "prefix": "Arch_DefenseBuffer",
+    "count": 4
+   },
+   {
+    "file": "subsystems/WF_HABITAT_A.blend",
+    "prefix": "Arch_ECLSS",
+    "count": 3
+   },
+   {
+    "file": "subsystems/WF_HABITAT_B.blend",
+    "prefix": "Arch_ECLSS",
+    "count": 3
+   },
+   {
+    "file": "subsystems/WF_POWER_STORAGE.blend",
+    "prefix": "Arch_RestartPack",
+    "count": 3
+   },
+   {
+    "file": "subsystems/WF_POWER_STORAGE.blend",
+    "prefix": "Arch_Switchgear",
+    "count": 3
+   },
+   {
+    "file": "subsystems/WF_SERVICE.blend",
+    "prefix": "Arch_Manipulator",
+    "count": 3
+   },
+   {
+    "file": "subsystems/WF_THERMAL.blend",
+    "prefix": "Arch_Hot",
+    "count": 3
+   },
+   {
+    "file": "subsystems/WF_POWER_STORAGE.blend",
+    "prefix": "Arch_L1",
+    "count": 1
+   },
+   {
+    "file": "subsystems/WF_POWER_STORAGE.blend",
+    "prefix": "Arch_SurvivalBridge",
+    "count": 1
+   },
+   {
+    "file": "subsystems/WF_SERVICE.blend",
+    "prefix": "Arch_GNC",
+    "count": 1
+   },
+   {
+    "file": "subsystems/WF_SERVICE.blend",
+    "prefix": "Arch_HubStore",
+    "count": 1
+   },
+   {
+    "file": "subsystems/WF_SERVICE.blend",
+    "prefix": "Arch_MRU",
+    "count": 1
+   },
+   {
+    "file": "subsystems/WF_SERVICE.blend",
+    "prefix": "Arch_RemovalRoute",
+    "count": 1
+   },
+   {
+    "file": "subsystems/WF_SERVICE.blend",
+    "prefix": "Arch_Workshop",
+    "count": 1
+   },
+   {
+    "file": "subsystems/WF_STRUCTURE.blend",
+    "prefix": "Arch_Node",
+    "count": 1
+   },
+   {
+    "file": "subsystems/WF_STRUCTURE.blend",
+    "prefix": "Arch_Radiator",
+    "count": 1
+   },
+   {
+    "file": "subsystems/WF_STRUCTURE.blend",
+    "prefix": "Arch_cone",
+    "count": 1
+   },
+   {
+    "file": "subsystems/WF_STRUCTURE.blend",
+    "prefix": "Arch_trans",
+    "count": 1
+   }
+  ]
+ }
+}

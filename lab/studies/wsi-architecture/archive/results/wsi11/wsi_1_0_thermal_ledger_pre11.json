@@ -1,0 +1,52 @@
+{
+ "cryo_input_W": 1275963.4522735355,
+ "cryo_reject_W": 1286330.722695819,
+ "low": {
+  "capacity_W": 1845210.6390702296,
+  "one_loop_W": 1585974.1390327585,
+  "nominal_margin_W": 259236.50003747107,
+  "one_loop_margin_W": 0.0,
+  "recovery_load_W": 1907467.6737909482,
+  "recovery_both_loops_margin_W": -62257.03472071863,
+  "recovery_rule": "both loops: the 125 % re-cool fits only partly; one loop lost: coolers capped at 100 % (no surge), re-cool at the operating rate"
+ },
+ "T_low_K": 320.00000000000455,
+ "T_warm_K": 489.7795682615865,
+ "hot_reserve_nominal_issa_W": 388250832.18047684,
+ "hot_reserve_reactive_issa_W": 243872919.4467692,
+ "hot_reserve_nominal_W": 1828672394.786878,
+ "hot_reserve_reactive_W": 1684294482.0531704,
+ "hot_reserve_items": [
+  [
+   "L2/WARM joint: HOT front 0.5 m aft",
+   -44505424.87605569
+  ],
+  [
+   "H6a trunk column clear of the blade truss (root shading bound)",
+   -123027308.41109031
+  ],
+  [
+   "Aft HOT sheet connected as H6a section S0 (WSI-P21; capacity / 1.2, conditional on WSI-P21b)",
+   1607954295.8935473
+  ]
+ ],
+ "hardening": {
+  "skirt_conduction_W": {
+   "before": 16.04339122516239,
+   "after": 19.68961650360839
+  },
+  "store_heat_W": {
+   "before": 13149.652939579844,
+   "after": 13153.29916485829
+  },
+  "cryo_input_W": {
+   "before": 1275609.7425208916,
+   "after": 1275963.4522735355
+  },
+  "cryo_reject_W": {
+   "before": 1285974.1390327585,
+   "after": 1286330.722695819
+  },
+  "note": "WSI-P18 skirts r 0.11 -> 0.135 m: conduction scales with the section; cryocooler input and LOW rejection scale with the store heat (first order). Inside the LOW section margin."
+ }
+}

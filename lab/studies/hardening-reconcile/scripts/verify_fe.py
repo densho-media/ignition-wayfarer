@@ -8,7 +8,7 @@ ultimate member utilisation <= 1, damaged lambda >= 1.35 after a rail-pair loss 
   fda_s2     fda_s1 + the FDA ledger rows that are not geometry (FORTRESS 1,061.5 t as non-structural core mass, HOT upgrade 493.4 t on
              the radiators, surge injection 50 t at the drive): departure 18,811 t, the FICTIONAL_PRODUCTION ship, as mass without stiffness
 
-    PSA_ROOT=<psa worktree>/work/primary-structural-architecture python3 lab/studies/hardening-reconcile/scripts/verify_fe.py <branch commit> [cases]
+    python3 lab/studies/hardening-reconcile/scripts/verify_fe.py <commit> [cases]     # PSA_ROOT overrides the archive
 Writes lab/studies/hardening-reconcile/results/verify_<case>.json."""
 import copy, json, math, sys, time
 from pathlib import Path

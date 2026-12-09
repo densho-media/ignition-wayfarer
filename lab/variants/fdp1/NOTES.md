@@ -2,11 +2,11 @@
 | Lab entry | |
 | --- | --- |
 | Kind | Variant |
-| Status | ACTIVE |
+| Status | SUPERSEDED by fiji-drive-architecture (the Distributed Fiji Crown, production since d5869fd, 2026-12-08) |
 | Question | Can a pulsed D-3He drive with one Fiji magnetic nozzle fly four 0.016 c burns without refuelling? |
 | Model base | main 92b83f0 |
 | Salvaged from | claude/project-thread-8e13aa @ ec5717d, 2026-11-06 |
-| Open owner questions | Target gain (closure needs about 1,100 or more); canon LOCKED 6.0 y mission vs FDP-1 minimum 6.35 y; whether the canon drive topology (one core, four nozzles) changes to one axial nozzle. |
+| Open owner questions | none here (history). The 6.0 vs 6.35 y mission conflict moved to the First Ignition decision (#25); the drive topology question to the canon amendment of the Fiji Crown. |
 | Review | project files review/fdp1_2026-11-04/ |
 
 # FDP-1 notes

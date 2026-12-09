@@ -1,0 +1,1272 @@
+{
+ "schema": "wayfarer-archive/1",
+ "note": "ISSA workspace (WF-F1-C1.1, closeout 8b30b71) from branch claude/cloud/ship-systems-architecture, archived by issue #34",
+ "files": [
+  {
+   "path": "NOTES.md",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/NOTES.md",
+   "sha256": "f84d152565349098639d4b2ee881d35b8c2fb8f2245d8315d7fb3eea5cf5c9aa",
+   "bytes": 20123,
+   "kept": true
+  },
+  {
+   "path": "build_report.py",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/build_report.py",
+   "sha256": "740f2f9276a38e67499b905af454b3ddfa4bf294cf6772b66bbfba6b188a5390",
+   "bytes": 10177,
+   "kept": true
+  },
+  {
+   "path": "districts.py",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/districts.py",
+   "sha256": "ffa9960bb4b9edfcf2e0f9f45b2ce46355b17fc64bca218b8bc20995e758a59b",
+   "bytes": 1795,
+   "kept": true
+  },
+  {
+   "path": "eps_study.py",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/eps_study.py",
+   "sha256": "a2bfd5fa9300dc649649267d403d18fe13313e8c757b2fd6d461fbeefa411974",
+   "bytes": 22374,
+   "kept": true
+  },
+  {
+   "path": "figures.py",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/figures.py",
+   "sha256": "cf10a4784eae082ed5bb44e6e4815fa9f616980fdc1c0fe35014ca100994792e",
+   "bytes": 3124,
+   "kept": true
+  },
+  {
+   "path": "integration3d/consolidate.py",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/integration3d/consolidate.py",
+   "sha256": "5ad05661f4186c749f53a5bfbcfecc09ea2627abb0a700957e79303c1fb8f355",
+   "bytes": 96655,
+   "kept": true
+  },
+  {
+   "path": "integration3d/electrical3d.py",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/integration3d/electrical3d.py",
+   "sha256": "3e847d99ba24c38160d1a7541559f67a6941359020b28da87a4b3084b0b725fe",
+   "bytes": 19732,
+   "kept": true
+  },
+  {
+   "path": "integration3d/f1_integration.toml",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/integration3d/f1_integration.toml",
+   "sha256": "d27d68d764d958de2833c9ba93a62ae5ff6df372c3c8b7517d29a89923d04be3",
+   "bytes": 11165,
+   "kept": true
+  },
+  {
+   "path": "integration3d/h6a3d.py",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/integration3d/h6a3d.py",
+   "sha256": "ed46299e3a56a0dcc031baa7570b9e3ca7f77730d43400dbf8ee4400d8b1f1bf",
+   "bytes": 14314,
+   "kept": true
+  },
+  {
+   "path": "integration3d/ledger3d.py",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/integration3d/ledger3d.py",
+   "sha256": "b7194fd5f9d20a34d9c3edb28c791d82d39115405d24f40a12ad1dbc6f215058",
+   "bytes": 2902,
+   "kept": true
+  },
+  {
+   "path": "integration3d/make_review_i3d.py",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/integration3d/make_review_i3d.py",
+   "sha256": "a72d81ea3342b04f3f6e3bff94244b83d963c953d920e8509269408d1a89abb4",
+   "bytes": 50049,
+   "kept": true
+  },
+  {
+   "path": "integration3d/masterplan.py",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/integration3d/masterplan.py",
+   "sha256": "59a83d7a8f65b171353db48559f1b2fad94c7f638efbb16ecaed49698d391613",
+   "bytes": 16690,
+   "kept": true
+  },
+  {
+   "path": "integration3d/power_unit.py",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/integration3d/power_unit.py",
+   "sha256": "8d4368607f2567fd86be1d4d089cd3fc0404d662827d357a78106970554f53fb",
+   "bytes": 17245,
+   "kept": true
+  },
+  {
+   "path": "integration3d/radiators3d.py",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/integration3d/radiators3d.py",
+   "sha256": "044ad682a735327b4003ba5b118c9e02734393d91e4d2014ab565379aba36fd2",
+   "bytes": 38522,
+   "kept": true
+  },
+  {
+   "path": "integration3d/report_i3d.py",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/integration3d/report_i3d.py",
+   "sha256": "75c8052c6e10c551723a468dd9424bbc0516037d90c27ea76b1fd63226fb7793",
+   "bytes": 49058,
+   "kept": true
+  },
+  {
+   "path": "integration3d/systems3d.py",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/integration3d/systems3d.py",
+   "sha256": "bdd800020c968a13a8044c57761a1ecce2353711e95e1d02ae30ec8ae0d3f39d",
+   "bytes": 25686,
+   "kept": true
+  },
+  {
+   "path": "integration3d/tanks3d.py",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/integration3d/tanks3d.py",
+   "sha256": "f4b42d77756208dfb2b70199f60514494cc53393359d757f4594d72a653d854b",
+   "bytes": 11144,
+   "kept": true
+  },
+  {
+   "path": "make_review.py",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/make_review.py",
+   "sha256": "713387bd69c5b3f998dd9778db312f6c5d14de79fd6155159661f521131d4e66",
+   "bytes": 14513,
+   "kept": true
+  },
+  {
+   "path": "make_review3.py",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/make_review3.py",
+   "sha256": "6f08002017557ca1ab6c32f9c3644e0d2f7bd7d93081fcdf93abf36271589689",
+   "bytes": 10450,
+   "kept": true
+  },
+  {
+   "path": "make_review4.py",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/make_review4.py",
+   "sha256": "5a5517238bcabe5ceae2a3e6fe2d3321025e637f6f8284f4bbcdfbc0f273318d",
+   "bytes": 8644,
+   "kept": true
+  },
+  {
+   "path": "make_review5.py",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/make_review5.py",
+   "sha256": "4f0eb57f66c69f6aee755491f1b74f83ab0ca14783a20caa327e324c688fc343",
+   "bytes": 12188,
+   "kept": true
+  },
+  {
+   "path": "make_review6.py",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/make_review6.py",
+   "sha256": "3c7d8e4aaf33a1a1266188192d4b90a8d000bf1260a9fb50095a90f26841cc20",
+   "bytes": 12044,
+   "kept": true
+  },
+  {
+   "path": "phase2/eclss_mass.py",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/phase2/eclss_mass.py",
+   "sha256": "5ab150a3f8ccc1ac0d9046e0fa2764ff48f4e76f5a51b83d74a6e6b310a352c5",
+   "bytes": 15089,
+   "kept": true
+  },
+  {
+   "path": "phase2/eps_b.py",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/phase2/eps_b.py",
+   "sha256": "7a627fbcd388b7949e035a6768b6552a0c6c5b631ccdc6a11c25968b0ea85c82",
+   "bytes": 25860,
+   "kept": true
+  },
+  {
+   "path": "phase2/fmea.py",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/phase2/fmea.py",
+   "sha256": "8723659370ea8ee6de5125d40a6a585369f75d93f549380a04124a530d1632b0",
+   "bytes": 11444,
+   "kept": true
+  },
+  {
+   "path": "phase2/mission.py",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/phase2/mission.py",
+   "sha256": "982dd3fc83c920a498f15e7f924c87f2b25a59979bd0245c33d93f2da3ad2589",
+   "bytes": 15379,
+   "kept": true
+  },
+  {
+   "path": "phase2/placement.py",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/phase2/placement.py",
+   "sha256": "b236428f091d222bd633a3202791f33d6b81f006c7b872f84a171497e396d6f4",
+   "bytes": 15019,
+   "kept": true
+  },
+  {
+   "path": "phase2/report2.py",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/phase2/report2.py",
+   "sha256": "e3530d3219d179ecb07d3f06bb614620d149da0844466c2c698d0635a42041de",
+   "bytes": 40483,
+   "kept": true
+  },
+  {
+   "path": "phase3/eps_g1.py",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/phase3/eps_g1.py",
+   "sha256": "838628f3ea8795e0a28ec9897b4d60e3f414a253083fd90f4e3cf565432193c8",
+   "bytes": 16173,
+   "kept": true
+  },
+  {
+   "path": "phase3/report3.py",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/phase3/report3.py",
+   "sha256": "66cf7af05b3633205fe1861ed0fafd434e7b166c98419e58b12ce05f4cf57fa3",
+   "bytes": 30792,
+   "kept": true
+  },
+  {
+   "path": "phase3/study.py",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/phase3/study.py",
+   "sha256": "79735675269bc37ca811c32bd585869d4de26b674abab8fd8231a65005b70f31",
+   "bytes": 72960,
+   "kept": true
+  },
+  {
+   "path": "phase4/report4.py",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/phase4/report4.py",
+   "sha256": "589ed7005d9e8079ae71199f53c561df70f9b6b82ab1d0bb18eb841b7d57a117",
+   "bytes": 27700,
+   "kept": true
+  },
+  {
+   "path": "phase4/study4.py",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/phase4/study4.py",
+   "sha256": "044d535a50f5d8bdcee78f3b3fa78121115baa498b729b2eb909494f077e93a2",
+   "bytes": 62355,
+   "kept": true
+  },
+  {
+   "path": "phase4/viewfactor.py",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/phase4/viewfactor.py",
+   "sha256": "8a6fcf717279c7cd7f79e3bf51819b71d1117f3e0086db8edde45d8fdfa7f777",
+   "bytes": 3472,
+   "kept": true
+  },
+  {
+   "path": "phase5/hot.py",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/phase5/hot.py",
+   "sha256": "f5a470e046eb03341ca20fb00d76e39da285fefc5b16995ab4a49fa6eafb9902",
+   "bytes": 20445,
+   "kept": true
+  },
+  {
+   "path": "phase5/rad3d.py",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/phase5/rad3d.py",
+   "sha256": "cf97c1fb485066ebe7286f1672a71fdec8a5f95b13799d07779b0aa4ea0ec25a",
+   "bytes": 11962,
+   "kept": true
+  },
+  {
+   "path": "phase5/report5.py",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/phase5/report5.py",
+   "sha256": "e60024c1f60d435f19d599c669849e73b823a23ee89177d8280ce6915ce264f5",
+   "bytes": 28282,
+   "kept": true
+  },
+  {
+   "path": "phase5/study5.py",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/phase5/study5.py",
+   "sha256": "955aa219e61cf96d8e4796be43c637dcc2b64a8774f70a28ebc7530fe8df4f38",
+   "bytes": 63237,
+   "kept": true
+  },
+  {
+   "path": "phase6/rad6.py",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/phase6/rad6.py",
+   "sha256": "30312857d2a9e54e41434ae62050c371d8431d59347c233b54501f77a2cfa5d1",
+   "bytes": 15981,
+   "kept": true
+  },
+  {
+   "path": "phase6/report6.py",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/phase6/report6.py",
+   "sha256": "5a8ddf008f1c95299644160316be225acc893fc0dbe235804279550e33005014",
+   "bytes": 17414,
+   "kept": true
+  },
+  {
+   "path": "phase6/study6.py",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/phase6/study6.py",
+   "sha256": "49bea0e096caf76c1b57bf18946f3f9e4733d8bc4ac2a9c318c28ed238f23f18",
+   "bytes": 63019,
+   "kept": true
+  },
+  {
+   "path": "radiation/README.md",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/radiation/README.md",
+   "sha256": "ae5ae01fdf142722ef071d7f61e25be5f99a00610c9dc8b068e1d06101d2de26",
+   "bytes": 4806,
+   "kept": true
+  },
+  {
+   "path": "radiation/bench.py",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/radiation/bench.py",
+   "sha256": "c044c0af7eb1dd4162391d5ba43afbae4a92132ba413b31a8a107533ff7e31dd",
+   "bytes": 5816,
+   "kept": true
+  },
+  {
+   "path": "radiation/data_manifest.json",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/radiation/data_manifest.json",
+   "sha256": "08a766edf6266888a031eff6555e5a1b3a5387dbeacd3c22a6c4f2321df825db",
+   "bytes": 6440,
+   "kept": true
+  },
+  {
+   "path": "radiation/fetch_data.py",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/radiation/fetch_data.py",
+   "sha256": "362fd710078f98cb55efd152aeed258bf76ce99e6b6ac6da1d886f14060efb6b",
+   "bytes": 2362,
+   "kept": true
+  },
+  {
+   "path": "radiation/wayfarer_rt.py",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/radiation/wayfarer_rt.py",
+   "sha256": "3254bae3526c8ecca318305137c3cebc8dd6c40b42d54a3a5c99a8f9126372c0",
+   "bytes": 10734,
+   "kept": true
+  },
+  {
+   "path": "report_template.html",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/report_template.html",
+   "sha256": "493f2acff8d12d560851736ae23f4c0607cb67d4f42fb87c2456883d4d3439dc",
+   "bytes": 46919,
+   "kept": true
+  },
+  {
+   "path": "results/cam_i3d_aft_manifold.jpg",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/cam_i3d_aft_manifold.jpg",
+   "sha256": "ae85ec6954991ea864625a417c9f6c9fd02f050192e7f0a4572f2011151c9e65",
+   "bytes": 90342,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/cam_i3d_cp2_ship.jpg",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/cam_i3d_cp2_ship.jpg",
+   "sha256": "12228f64ef07e17c4e8dba74214dadf9faf6ba98ec4eae9dad19858352b2b8d2",
+   "bytes": 141302,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/cam_i3d_cp3_ship.jpg",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/cam_i3d_cp3_ship.jpg",
+   "sha256": "26e4b3e6fb52716ed70fcd7f7df2bb8d3ce731f3942f3f7bc6ca496a1b1e1b75",
+   "bytes": 141313,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/cam_i3d_cryo.jpg",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/cam_i3d_cryo.jpg",
+   "sha256": "5c6e95c58f14fc3af298d6f8f6b4ae1dce58ea8b66194eaa4e5bc3c2a1f96a6d",
+   "bytes": 68722,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/cam_i3d_district_end.jpg",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/cam_i3d_district_end.jpg",
+   "sha256": "8aa486449d34c197b35d0a861c7e2c92a7b3f05c1aaff639324dcb798365232d",
+   "bytes": 75928,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/cam_i3d_eclss_hub.jpg",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/cam_i3d_eclss_hub.jpg",
+   "sha256": "62d73f55a04c8a17d53d9030df3a0f264b35358fd6b006d2a622c8b66f84f34f",
+   "bytes": 58591,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/cam_i3d_elec_overview.jpg",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/cam_i3d_elec_overview.jpg",
+   "sha256": "ecd6b8a59f965cd9971a39bc0ed3a73dd64148f6e5f127190bd08d319585aed9",
+   "bytes": 74204,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/cam_i3d_elec_section.jpg",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/cam_i3d_elec_section.jpg",
+   "sha256": "d54e8a73d2f5bedeff80b7fcf272777b99a566172cf2bd2aa1a0393276bec202",
+   "bytes": 61922,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/cam_i3d_farm_34_ta.jpg",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/cam_i3d_farm_34_ta.jpg",
+   "sha256": "5378843b8da56c076793cd452740aa01c8ee4611bb1f2824173da6ece8457ab3",
+   "bytes": 145642,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/cam_i3d_farm_34_tb.jpg",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/cam_i3d_farm_34_tb.jpg",
+   "sha256": "19cb6d675d2cd96ed63c85f5d106ff3b7ce2c7b93b6a492e231faec4b6ee1782",
+   "bytes": 144493,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/cam_i3d_farm_34_tc.jpg",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/cam_i3d_farm_34_tc.jpg",
+   "sha256": "882f9a5413ada9a85d37a91e1503a5ca2261aa6027bb1629c33615ae8face719",
+   "bytes": 145707,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/cam_i3d_farm_side_ta.jpg",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/cam_i3d_farm_side_ta.jpg",
+   "sha256": "cbed90a3535c2f87fd982eb9c5ba570cc42172fd4fadb1da2b897a1967aa1ffc",
+   "bytes": 128922,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/cam_i3d_farm_side_tb.jpg",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/cam_i3d_farm_side_tb.jpg",
+   "sha256": "2056ed482b60ec71895d6d12fb8df0cf0e5aeb49c61f1b6b6837c2fc32fae19e",
+   "bytes": 128299,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/cam_i3d_farm_side_tc.jpg",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/cam_i3d_farm_side_tc.jpg",
+   "sha256": "77ae6909361b9dd6fdcca7d153eb1f55cc27e912854a30967c2b35c806c59078",
+   "bytes": 129846,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/cam_i3d_h6a_section.jpg",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/cam_i3d_h6a_section.jpg",
+   "sha256": "a75937b511587857314c8bbef4c551bcf8fa4052fa3200b9a2d977da0f9cd5be",
+   "bytes": 56630,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/cam_i3d_l2_chord_cut.jpg",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/cam_i3d_l2_chord_cut.jpg",
+   "sha256": "5cc42830fefd6080b011b255303a1f623adc82176da80b7aee88089cfc573e22",
+   "bytes": 36086,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/cam_i3d_l2_cutaway.jpg",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/cam_i3d_l2_cutaway.jpg",
+   "sha256": "4622ecd38c1a7b24379b172e5c773c0a38160f727e55768c18340813f6d5c312",
+   "bytes": 103035,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/cam_i3d_l2_evap_detail.jpg",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/cam_i3d_l2_evap_detail.jpg",
+   "sha256": "e1eb19d020dfd3c03880cc5be3b7bd74d5e4468ae5df9043cef845d0823050e5",
+   "bytes": 49320,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/cam_i3d_log_g1.jpg",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/cam_i3d_log_g1.jpg",
+   "sha256": "c2bcb42c06dd336d783322ff5181cf0290e2b372a49bc8463df901e22531d632",
+   "bytes": 91192,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/cam_i3d_loops.jpg",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/cam_i3d_loops.jpg",
+   "sha256": "68d7e1a81529073c3fdbea5e231eaa87682e9a2b7af34417b0a555ce72900904",
+   "bytes": 77086,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/cam_i3d_module10.jpg",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/cam_i3d_module10.jpg",
+   "sha256": "e30db90b332c4130f6019593f3c708208e9feceefba0bf02cff2a3266483f08a",
+   "bytes": 86934,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/cam_i3d_mro_route.jpg",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/cam_i3d_mro_route.jpg",
+   "sha256": "0cf39d850acd4f216f0a8d69a1afe1c904b2f3ce36cb8e6cce72d13757db16d8",
+   "bytes": 47626,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/cam_i3d_unit.jpg",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/cam_i3d_unit.jpg",
+   "sha256": "dbef4f69f88f0f792a605fec18bddcc829c4ef0ef812ee17aa41fe374bf4e827",
+   "bytes": 57380,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/cam_i3d_x_hotfins.jpg",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/cam_i3d_x_hotfins.jpg",
+   "sha256": "7d852e97cf32be9a6e047df1d2db241204e56d2a2373226ed6b2c6b61d1f1472",
+   "bytes": 199008,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/cam_i3d_x_long.jpg",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/cam_i3d_x_long.jpg",
+   "sha256": "5d84cf971871136aaf79b62992714210409f353d63ff599eebfbed5c697c66fb",
+   "bytes": 116567,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/cam_i3d_x_lowtabs.jpg",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/cam_i3d_x_lowtabs.jpg",
+   "sha256": "8162f2413a39242dccc7978622f144f781e865de3df11758bc5cd67a37bf553d",
+   "bytes": 193036,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/cam_i3d_x_m84.jpg",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/cam_i3d_x_m84.jpg",
+   "sha256": "43f05c655d337d0c72edcdce6f653bf5e7c9aba93a9a4305d25f4874534db880",
+   "bytes": 68539,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/cam_i3d_x_mru.jpg",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/cam_i3d_x_mru.jpg",
+   "sha256": "7e6ae51598cdb5603e7b282b791b38d73a2ef716d388361305cc871ba94f83e6",
+   "bytes": 97405,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/cam_i3d_x_p28.jpg",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/cam_i3d_x_p28.jpg",
+   "sha256": "3318bcc5ca0d9e1b1c417996b46815c28d7ac1f4d7ac69192178faaaa79d78ee",
+   "bytes": 71144,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/cam_i3d_x_p60.jpg",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/cam_i3d_x_p60.jpg",
+   "sha256": "26c27ca8bbd3393fdab35a2c2864209e522f7ffe6516c2378ab3fcbb974c0043",
+   "bytes": 38144,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/cam_i3d_x_ship.jpg",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/cam_i3d_x_ship.jpg",
+   "sha256": "6a56dca7886f37be54a858ad919436ea21ed96a2f76c5cc157130bad592d8583",
+   "bytes": 137926,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/cam_issa3_district.jpg",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/cam_issa3_district.jpg",
+   "sha256": "6b312c683d412506b26bb61c5763268a53ecbb568d4de33007a80fd103758f6e",
+   "bytes": 36574,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/cam_issa3_tank_sightlines.jpg",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/cam_issa3_tank_sightlines.jpg",
+   "sha256": "fc07413ee119da808b9081500928dcfc75c315f5b2d3c2be740a2811e24c211d",
+   "bytes": 31833,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/cam_issa3_unit.jpg",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/cam_issa3_unit.jpg",
+   "sha256": "93167b93f8ba9055f2eac2a542544985245c5342d112a27ef4542c0c9a4642f4",
+   "bytes": 44187,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/cam_issa4_baffle.jpg",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/cam_issa4_baffle.jpg",
+   "sha256": "d0f30845cd2971e85ccd82f98d84f1102bf38cf183e2856b54c32226fb0c7252",
+   "bytes": 89177,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/cam_issa4_sightlines.jpg",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/cam_issa4_sightlines.jpg",
+   "sha256": "af4eece3c4004faff5a0b585c622ce510e2ac25532906ae74ac1941807e0d1f1",
+   "bytes": 70526,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/cam_issa5_district.jpg",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/cam_issa5_district.jpg",
+   "sha256": "44789c75dc6e6a0063490b0639224b82fe6f4ec0436b8656c5c9abbb739b3a4b",
+   "bytes": 100754,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/cam_issa5_overview.jpg",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/cam_issa5_overview.jpg",
+   "sha256": "a8b5261c72c6e31c8acf9f1974bb52b8985f516cfa1263824e15e2fe8436dbfc",
+   "bytes": 80773,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/cam_issa5_rad3d.jpg",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/cam_issa5_rad3d.jpg",
+   "sha256": "c6d9d6b04aa6cf02f5a4cd59eb8694e012cf2ac8c962bd8607d237671a6e0606",
+   "bytes": 65127,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/cam_issa6_district.jpg",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/cam_issa6_district.jpg",
+   "sha256": "82d8b562eca2dd0fe1ce6a30802103d0dcc86c07ad39ba730311fa964773729b",
+   "bytes": 140593,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/cam_issa6_hot_network.jpg",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/cam_issa6_hot_network.jpg",
+   "sha256": "87f5a3bc01c569b03ca15640b5f5e271e4977ea4ccba46c296f0cccf16330af3",
+   "bytes": 132961,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/cam_issa6_hub.jpg",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/cam_issa6_hub.jpg",
+   "sha256": "9f003bb2859416ae140a6e30b9d767117cc92ff8b628c26e9ebe706a9690d9b1",
+   "bytes": 186514,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/cam_issa6_overview.jpg",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/cam_issa6_overview.jpg",
+   "sha256": "6e1602c9b85ad8db45fce3cffb1b8fa9a828c6613c91b078b4bfc6ef27ac7a63",
+   "bytes": 130065,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/cam_issa6_section_long.jpg",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/cam_issa6_section_long.jpg",
+   "sha256": "bf23f347191e2de8235f73a01b9d2fb26ef2ec0b8fce0fa0d617ed8ba9339dd7",
+   "bytes": 105126,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/cam_issa6_section_x40.jpg",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/cam_issa6_section_x40.jpg",
+   "sha256": "de0d7333b5a0ded24c1ef75dff86c86427e3abf6554bc79aa09f84c562e63247",
+   "bytes": 202598,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/cam_issa6_section_x86.jpg",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/cam_issa6_section_x86.jpg",
+   "sha256": "731c40e07a87b37aaaa47240b09a51b9e41d60a09d7424bbb747d106b9861b76",
+   "bytes": 110880,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/cam_issa_power_district.jpg",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/cam_issa_power_district.jpg",
+   "sha256": "dde2ed574ab645254953579ab63c647332654319456f65fdc05fa50da564c573",
+   "bytes": 83954,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/cam_issa_whole_ship.jpg",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/cam_issa_whole_ship.jpg",
+   "sha256": "2fb8e67a003a46416550788ac745aa3b14a67dd7ea3400ee126ac09388744501",
+   "bytes": 62604,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/districts.json",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/districts.json",
+   "sha256": "1635370cc3f76e1d337458cbf6e37ef8124c4f2111c4345257322cfeaccf461b",
+   "bytes": 1690,
+   "kept": true
+  },
+  {
+   "path": "results/eps_study.json",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/eps_study.json",
+   "sha256": "cc7642c9fbb97e6c4f80f1bfdc54c8066cd3b1a534fd81e019d03fe4f4ac43c2",
+   "bytes": 27574,
+   "kept": true
+  },
+  {
+   "path": "results/fig_longitudinal.svg",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/fig_longitudinal.svg",
+   "sha256": "7d66569f6b99953ab435b9d2d0371c16828701b1ac85671df42c397ecf83a067",
+   "bytes": 103651,
+   "kept": true
+  },
+  {
+   "path": "results/fig_sections.svg",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/fig_sections.svg",
+   "sha256": "ac930ce8388765989af2525bbd0597cb31e113745c01efe693e2a43da392d9dd",
+   "bytes": 196826,
+   "kept": true
+  },
+  {
+   "path": "results/i3d_blade_sections.svg",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/i3d_blade_sections.svg",
+   "sha256": "2947cb92512e1130b5bc740b1e41909c42f89a4b88a06600f79eb248ad67fbc0",
+   "bytes": 3929,
+   "kept": true
+  },
+  {
+   "path": "results/i3d_c_longitudinal.svg",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/i3d_c_longitudinal.svg",
+   "sha256": "d6488783126296f2a22870164948ce8b71bce38d5c404fc3d56b9b02da1225e6",
+   "bytes": 3866,
+   "kept": true
+  },
+  {
+   "path": "results/i3d_c_transverse.svg",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/i3d_c_transverse.svg",
+   "sha256": "a9b4020475e140c9bc19c8c42c2526a92aa945777ba71c502b2e3cd18ba7e932",
+   "bytes": 6042,
+   "kept": true
+  },
+  {
+   "path": "results/i3d_consolidated.json",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/i3d_consolidated.json",
+   "sha256": "dfa8ee0f32a900798065ab11fdc8a8e80f214e5039197742aa3378d0a6f98775",
+   "bytes": 61435,
+   "kept": true
+  },
+  {
+   "path": "results/i3d_district.svg",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/i3d_district.svg",
+   "sha256": "2e75d42b26fcd3f00c56f98cc18f7af6c59119048c519202283d088b4ed6fa6b",
+   "bytes": 2157,
+   "kept": true
+  },
+  {
+   "path": "results/i3d_eclss.json",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/i3d_eclss.json",
+   "sha256": "058b4f608aad18511ee8f95655f4bc40962800627d06fbac41c5f93a94e0b2ab",
+   "bytes": 5029,
+   "kept": true
+  },
+  {
+   "path": "results/i3d_eclss_hub.svg",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/i3d_eclss_hub.svg",
+   "sha256": "04ec468146109ecdaeddbc57fb5cd893030ca5ee01d6c4f656aed5b98521377c",
+   "bytes": 2671,
+   "kept": true
+  },
+  {
+   "path": "results/i3d_electrical.json",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/i3d_electrical.json",
+   "sha256": "ce9f1916dd5b1eaa8963c3e5f537c1ed8a52ca4de859fd7251b0ad2da79a215a",
+   "bytes": 42110,
+   "kept": true
+  },
+  {
+   "path": "results/i3d_electrical_oneline.svg",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/i3d_electrical_oneline.svg",
+   "sha256": "130a304a2bc3e645e7d87b8cc5ba3d1c25f0fc5193e4539c843a24fe34c9bc22",
+   "bytes": 4661,
+   "kept": true
+  },
+  {
+   "path": "results/i3d_electrical_section.svg",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/i3d_electrical_section.svg",
+   "sha256": "1252c835321c62e94ad715fa4c6e07ea33b321a2153cbd2751d3b2ec20ed2440",
+   "bytes": 2087,
+   "kept": true
+  },
+  {
+   "path": "results/i3d_farm_section.svg",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/i3d_farm_section.svg",
+   "sha256": "3936f6385c9055ddbade11ef5b86c709ca0389789163f5f80eefe921941f029d",
+   "bytes": 4435,
+   "kept": true
+  },
+  {
+   "path": "results/i3d_h6a.json",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/i3d_h6a.json",
+   "sha256": "f2ed64bededfc2aa975cf8f83f85f9e10f0b9f9ed9f58e9e678476eddc2516aa",
+   "bytes": 156541,
+   "kept": true
+  },
+  {
+   "path": "results/i3d_h6a_section.svg",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/i3d_h6a_section.svg",
+   "sha256": "54adf92c1a0a9c54c8f057a3672c0a92adfbe65dcc3d12f16e29c3b1679a6993",
+   "bytes": 1555,
+   "kept": true
+  },
+  {
+   "path": "results/i3d_heat_sinks.svg",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/i3d_heat_sinks.svg",
+   "sha256": "5df6ed1ccf853264a83806b0ea45a99101ef8e1b0fba9846326d73b364e6397b",
+   "bytes": 1087,
+   "kept": true
+  },
+  {
+   "path": "results/i3d_l2_plan.svg",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/i3d_l2_plan.svg",
+   "sha256": "7daea06e340dd155048c0e69dbab0be1079e68c10b32d6f6fc8d6f643ad9824d",
+   "bytes": 9970,
+   "kept": true
+  },
+  {
+   "path": "results/i3d_l2_section.svg",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/i3d_l2_section.svg",
+   "sha256": "bfb7f1295ea738f5221a5d07a3ee95f424cd0a20b84df640376ab10a6c57d143",
+   "bytes": 3461,
+   "kept": true
+  },
+  {
+   "path": "results/i3d_ledger.json",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/i3d_ledger.json",
+   "sha256": "354dbfd74530bb527b549fc0d35edcad6e06511236a0c10f88ccd1be9171c095",
+   "bytes": 3288,
+   "kept": true
+  },
+  {
+   "path": "results/i3d_log_g1.svg",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/i3d_log_g1.svg",
+   "sha256": "9adc06133129715c63e5856e3b492abd309cef5ff7ddd480b775e00cf37b5116",
+   "bytes": 2206,
+   "kept": true
+  },
+  {
+   "path": "results/i3d_logistics.json",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/i3d_logistics.json",
+   "sha256": "a1f4a8b514888f023029b250dbf7e322495821fd1318dfb5a3b54573f3c21f02",
+   "bytes": 5999,
+   "kept": true
+  },
+  {
+   "path": "results/i3d_masterplan.json",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/i3d_masterplan.json",
+   "sha256": "7ce85095f9c3f1a005dc24a4603bb7f51ce9dedb8df1125b49975c22a8080026",
+   "bytes": 12003,
+   "kept": true
+  },
+  {
+   "path": "results/i3d_masterplan_side.svg",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/i3d_masterplan_side.svg",
+   "sha256": "ca7c8646d81720da6835aff6e1017bd4225b52abab3a2973d3c04a3788357c49",
+   "bytes": 8529,
+   "kept": true
+  },
+  {
+   "path": "results/i3d_maturity.svg",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/i3d_maturity.svg",
+   "sha256": "008c98204ab9a173ff91ef8d2b9fb825b5cdbc9689c143d50adec70b071b92cc",
+   "bytes": 6495,
+   "kept": true
+  },
+  {
+   "path": "results/i3d_mro_routes.svg",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/i3d_mro_routes.svg",
+   "sha256": "698e2e0da4b6170ce07c9aebaddf8623099035f71c2b05fb9d0115c6515887b3",
+   "bytes": 2045,
+   "kept": true
+  },
+  {
+   "path": "results/i3d_power.json",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/i3d_power.json",
+   "sha256": "623198356145316bc35afe2a25d099977d3efd32d803afa393b2086a9ce3f091",
+   "bytes": 16030,
+   "kept": true
+  },
+  {
+   "path": "results/i3d_power_unit.svg",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/i3d_power_unit.svg",
+   "sha256": "7c4626c69d069e58775964bf2f5e078c82914b811f1d24af897585d5074c2e26",
+   "bytes": 3813,
+   "kept": true
+  },
+  {
+   "path": "results/i3d_radiators.json",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/i3d_radiators.json",
+   "sha256": "97b8792fa53044751e63524deca4dd883ed126fd2bd621d0b1cbb954c816794f",
+   "bytes": 26553,
+   "kept": true
+  },
+  {
+   "path": "results/i3d_remaining.json",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/i3d_remaining.json",
+   "sha256": "691bcc68dedbed387e771c8e848f46195f16cce71ee773d578950ad2971363b3",
+   "bytes": 5576,
+   "kept": true
+  },
+  {
+   "path": "results/i3d_structure_interface.json",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/i3d_structure_interface.json",
+   "sha256": "9b6c241650cb69a3cd29f3919beeb26ab4ac328d3a1bf5ce4c491fd78db27809",
+   "bytes": 69459,
+   "kept": true
+  },
+  {
+   "path": "results/i3d_tanks.json",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/i3d_tanks.json",
+   "sha256": "e7f4000b0ca7e3fc5e509093cc78752405b80cf46734805ac574fbd5622abeae",
+   "bytes": 5904,
+   "kept": true
+  },
+  {
+   "path": "results/i3d_validation.json",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/i3d_validation.json",
+   "sha256": "b271f63488fcb5c8bce116db6fc84b6ccd9f385fcdb74ed00e68b71328444658",
+   "bytes": 582,
+   "kept": true
+  },
+  {
+   "path": "results/issa.html",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/issa.html",
+   "sha256": "c54a9a9a2acf375a1fd1e79ff8829d14b95cf7b437e654aeee09901b3829690d",
+   "bytes": 1001544,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/phase2_eclss_mass.json",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/phase2_eclss_mass.json",
+   "sha256": "537ddc4b4439d9c163f53fda9096a282b4382bb0e11146dab3a1b8a40bebb6a6",
+   "bytes": 10363,
+   "kept": true
+  },
+  {
+   "path": "results/phase2_eps_b.json",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/phase2_eps_b.json",
+   "sha256": "824d9e9412c3a8488b10dc609c10f92d34c9e83510764bd16754db88cff4cb5c",
+   "bytes": 117357,
+   "kept": true
+  },
+  {
+   "path": "results/phase2_fmea.json",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/phase2_fmea.json",
+   "sha256": "72e618cf474c7b0ffbfd84724bd42e685ced03967a603ba0e11d03ab29b05067",
+   "bytes": 12015,
+   "kept": true
+  },
+  {
+   "path": "results/phase2_mission.json",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/phase2_mission.json",
+   "sha256": "137cd7d9376271f111fb13767b3cfb941433aef07430bdb517326dd642da877c",
+   "bytes": 50460,
+   "kept": true
+  },
+  {
+   "path": "results/phase2_placement.json",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/phase2_placement.json",
+   "sha256": "582627d3dcf02c41a6c993e3c0383929d83878fe228aef8e78abc9813a7bc8db",
+   "bytes": 32170,
+   "kept": true
+  },
+  {
+   "path": "results/phase3.json",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/phase3.json",
+   "sha256": "8ebf68825205f3bd6110c0cb123604813e6cf2d6fe98f1b5fb78c13ccb0019dc",
+   "bytes": 522241,
+   "kept": false,
+   "reason": "excluded: 522 kB raw dump above the 300 kB archive limit; regenerable by the archived code, retrievable with git show <source_commit>:<source_path> while the branch exists"
+  },
+  {
+   "path": "results/phase3_eps_g1.json",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/phase3_eps_g1.json",
+   "sha256": "427964975377eb1b5e7c65f014daae977515b848cb0a559928c1c4bca161265b",
+   "bytes": 54762,
+   "kept": true
+  },
+  {
+   "path": "results/phase4.json",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/phase4.json",
+   "sha256": "c5d78eacbeb54623463f6d868d3e75ede83cd0b09d585694505afdbd0f90f7ba",
+   "bytes": 116930,
+   "kept": true
+  },
+  {
+   "path": "results/phase4_rad_bench.json",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/phase4_rad_bench.json",
+   "sha256": "0e6f6fdabed8327f25afa3a05c52df90f0e8d33bc107ae5203a732238d4b008a",
+   "bytes": 1262,
+   "kept": true
+  },
+  {
+   "path": "results/phase4_rad_wayfarer.json",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/phase4_rad_wayfarer.json",
+   "sha256": "e81c3bfb4159cac92a63f60653bc8f0c946aa75f79c944ade315b7ff39ec7d2c",
+   "bytes": 6316,
+   "kept": true
+  },
+  {
+   "path": "results/phase5.json",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/phase5.json",
+   "sha256": "7f0f73db526e7757885c94e1f2a69ae30be08c2a6af522f588e3fe54b672b14d",
+   "bytes": 242378,
+   "kept": true
+  },
+  {
+   "path": "results/phase5_config.json",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/phase5_config.json",
+   "sha256": "65998f5c2ff330c3c47cc2a1e5e425cf40c447a21bd0ff19d392261f60afd11b",
+   "bytes": 2876,
+   "kept": true
+  },
+  {
+   "path": "results/phase5_rad3d.json",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/phase5_rad3d.json",
+   "sha256": "35a621ccb8264a9bb1afb216dafa2ebf2fa1cd33b3ee7d4cd1a7c776dfb7c530",
+   "bytes": 18781,
+   "kept": true
+  },
+  {
+   "path": "results/phase5_review_checks.json",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/phase5_review_checks.json",
+   "sha256": "aa5db96b3ab227de4331d0af9cd86adedc7c255fa771854c012665f91b152e2f",
+   "bytes": 17350,
+   "kept": true
+  },
+  {
+   "path": "results/phase6.json",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/phase6.json",
+   "sha256": "e6adb32d3520283dd8127fed5ad4c6e71fef3a65d8517dd4e6cc3f0748d7f23b",
+   "bytes": 213628,
+   "kept": true
+  },
+  {
+   "path": "results/phase6_config_F.json",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/phase6_config_F.json",
+   "sha256": "0f9d3bf9ca59d3a07fe0e12279a56f114145c2a286cf250d429ba906712e9707",
+   "bytes": 5710,
+   "kept": true
+  },
+  {
+   "path": "results/phase6_config_R.json",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/phase6_config_R.json",
+   "sha256": "9938824d7e2ff636b77556200486039035ec38b233d4f9b0ed1eba18019bab81",
+   "bytes": 2723,
+   "kept": true
+  },
+  {
+   "path": "results/phase6_rad.json",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/phase6_rad.json",
+   "sha256": "dfd3321e7d1f8409f9185abeac7f231fb19c3ebe0df11fac4fb5feea0ca01967",
+   "bytes": 36820,
+   "kept": true
+  },
+  {
+   "path": "results/phase6_review_checks.json",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/phase6_review_checks.json",
+   "sha256": "5229ed4aada3eb60022ce9984055150b9557fab107e9c8e16410e7daaf338c40",
+   "bytes": 42673,
+   "kept": true
+  },
+  {
+   "path": "results/survey.json",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/results/survey.json",
+   "sha256": "65fbef97611d7c14a16121d6964eb49f7596c5ed88f5654db1c5bfa8e5ad662c",
+   "bytes": 234710,
+   "kept": true
+  },
+  {
+   "path": "survey_blender.py",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/survey_blender.py",
+   "sha256": "4756856be725a44105620c07b095dcc04ef166ea375fa8f6f132c8ef267d5788",
+   "bytes": 6566,
+   "kept": true
+  },
+  {
+   "path": "systems.toml",
+   "source_commit": "8b30b7171bcaef9bcead9f4ebb638aaeaeeec5ec",
+   "source_path": "work/ship-systems-architecture/systems.toml",
+   "sha256": "d9d1d3ef64e9d96130f88f5c17cda6b77826c1e262e3ac3dde5c920cd6444385",
+   "bytes": 33450,
+   "kept": true
+  }
+ ]
+}

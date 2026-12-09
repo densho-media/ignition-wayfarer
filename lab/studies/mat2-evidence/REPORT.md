@@ -38,7 +38,7 @@ tools, **PLAN** proposed, not performed.
 | --- | --- |
 | Released configuration | WSI-1.1 (main d4fbf6e), unchanged |
 | Body snapshot | `psa_input_WSI-1.1_it3_2026-12-04.json`, WSI sha 56bcb3c, frame `wsi-research`, production pin 6b863dd |
-| PSA archive (tools and Phase IV results) | `claude/cloud/primary-structural-architecture` @ d6c7861; hardening ref 53c7a74 |
+| PSA archive (tools and Phase IV results) | `claude/cloud/primary-structural-architecture` @ d6c7861, archived in lab/studies/primary-structural-architecture (issue #34); hardening ref 53c7a74 (pinned there) |
 | MAT2 closure (reused, not re-closed) | `P4_MAT2_WSI11h_byp`, handoff `P4_MAT2_WSI11h_byp@56bcb3c.json` (sha256 f5ab4195…), members export 50587723… |
 | Control closure (new, same chain) | `P4_CUR_WSI11h_byp`: current materials re-closed on it3 from `P4_WSI11i2h_byp` with the archived Phase IV chain (hardening, SH-03 collar fix, strength sizing, bypass, handoff); handoff 259858b9…, members 9819ddd5… |
 

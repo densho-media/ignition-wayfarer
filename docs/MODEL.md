@@ -215,7 +215,7 @@ Released on main as d4fbf6e on 2026-12-04, and the common production development
 
 The production ship is WSI-1.1: the corrected three-blade WSI-1.0 configuration (owner brief 2026-12-02 21:43Z; source WSI e7871cd) with
 the production hardening, utility separation and R9 measures, converged with PSA (owner brief 2026-12-03 20:58Z; structure
-P4_WSI11i2_robust_byp, three WSI-PSA rounds, last departure step 0.34 %, `wsi/wsi11.py` (WSI branch, lab/studies/wsi-architecture), `promote11.py`). It is the fiction
+P4_WSI11i2_robust_byp, three WSI-PSA rounds, last departure step 0.34 %, `wsi/wsi11.py` (archived in lab/studies/wsi-architecture/archive), `promote11.py`). It is the fiction
 development reference of Track F. `data/architecture/` holds it (file names keep `wsi_1_0`) and `src/wayfarer/architecture.py` reads
 it into the production frame (AFT at -L/2; the WSI frame is shifted -33.244 m; the longer farm moved the centred frame 7.027 m aft):
 
@@ -224,7 +224,7 @@ it into the production frame (AFT at -L/2; the WSI frame is shifted -33.244 m; t
   generic joints; PSA 6534fd5: lambda 2.97-3.18, f1 0.105 Hz full rising to 0.157 Hz dry, max utilisation 0.97).
 - `wsi_1_0_bodies.json`: placed rigid bodies in five depletion states (psa-input/1), the mass model's parts.
 - `wsi_1_0_assemblies.json`: the ISSA engineering assemblies at their ISSA maturity (M2-M3), exported from the ISSA 3D integration
-  with the WSI-1.0 placement corrections (`wsi/export_assemblies.py` (WSI branch, lab/studies/wsi-architecture)).
+  with the WSI-1.0 placement corrections (`wsi/export_assemblies.py` (archived in lab/studies/wsi-architecture/archive)).
 - `deviations.toml`: every difference between the architecture and an older production model or a Drive envelope, declared.
 - `clashes.toml`: every surface contact the vehicle inspection finds between a checked production part and other geometry, declared:
   designed penetrations and mounts (casing crossings, boom roots, the ring A duct at its fluid coupling) and OPEN conflicts where the
@@ -249,14 +249,14 @@ it into the production frame (AFT at -L/2; the WSI frame is shifted -33.244 m; t
   hardening: `[[resize]]` entries in `structure_hardening.toml` carry the SH-03 farm-collar fix (collar:18-20 radius x 1.5, without it
   the shelter links drop the robust lambda below 2.2), the re-sized deck:15-b4 and frame:16 groups, the portal-landed diag:16 and keel:17
   spans and the 39.9 mm SH-03 ring wall (issue #22; members +5.3 t, inside the booked hardening rows; the keel:17 portal spans carry 3 % more wall than the record for the drawn span lengths).
-- Utility separation (owner brief 2026-12-03 section 7, `wsi/separation.py` (WSI branch, lab/studies/wsi-architecture)): three trunk hatches (between the ring ports,
+- Utility separation (owner brief 2026-12-03 section 7, `wsi/separation.py` (archived in lab/studies/wsi-architecture/archive)): three trunk hatches (between the ring ports,
   between ring B and the refuge, 2 m forward of the store port; 0.938 m clear, `crew_transfer.trunk_hatches`), ring A fed from the aft
   manifold and ring B back-fed from the forward manifold (isolation at both, `hub_services.toml` houses), local ring stores (138 kWh,
   72 h at 1.6 kW each), the refuge energy store (72 kWh, `Survival_Refuge_Energy_Store_*` at 240 deg), ring caches, survival comms and
   suited egress. These give isolation and time, not functional redundancy: one coupling and one crew port per ring, all generation
   aft and the hub spine (S-HUB) stay common modes. Spine thermal control (278-330 K band, 10.7 kW from the LOW loop) is the spine's
   thermal owner (`spine_thermal.py`). The full-revolution swept-volume check of both hubs is
-  `wsi/rotor_sweep.py` (WSI branch, lab/studies/wsi-architecture).
+  `wsi/rotor_sweep.py` (archived in lab/studies/wsi-architecture/archive).
 
 Reference values: departure 16,356 t, dry 5,815 t, loaded propellant 10,541 t (usable 10,334 t), structure 1,811.5 t installed
 (1,764.3 t members and joints + casing and ring structure) plus R3 fittings 110 t and the hardening rows, tankage 1,458 t, body 355.99 m
@@ -929,7 +929,7 @@ ride-through, and the 800 Wh/kg figure is pack-level (2.5 t pack, installed mass
 ride-through about 10 minutes. Report `references/p1_power_loads.json`; `data/systems.toml` (`systems.py`) is the systems registry, EPS
 and TMS first: one physical owner and one mass-budget owner per assembly (a `physics.mass_budget` line or a PROPOSED line), its load ids,
 heat loop, interfaces, failure domain, sources and maturity; OPEN masses are listed with their planning bands, never summed. Studies and
-the proposal: the ISSA workspace (Phase II in `phase2/`, Phase III in `phase3/`; branch claude/cloud/ship-systems-architecture, record lab/studies/wsi-architecture). HIGH_THRUST_PROACTIVE (ISSA Phase III, DR-01 working doctrine) is the burn with defense proactive: 4.1 MW nominal on L1, warm heat inside the WARM section, no heat-pump lift. `storage()` splits the protected reserve into pulse-bank recharge and restart services and reports it in kWh; `engagement()` takes charge/discharge efficiencies and a discharge-power limit.
+the proposal: the ISSA workspace (Phase II in `phase2/`, Phase III in `phase3/`; archived in lab/studies/ship-systems-architecture/archive, record lab/studies/wsi-architecture). HIGH_THRUST_PROACTIVE (ISSA Phase III, DR-01 working doctrine) is the burn with defense proactive: 4.1 MW nominal on L1, warm heat inside the WARM section, no heat-pump lift. `storage()` splits the protected reserve into pulse-bank recharge and restart services and reports it in kWh; `engagement()` takes charge/discharge efficiencies and a discharge-power limit.
 
 ## Radiator zoning (RAD-ZONE): the Graded Thermal Blade
 
@@ -2456,11 +2456,11 @@ Controller prompts are text, not glyphs. The keyboard-layout labels were checked
 reports the position's US name for keys it has no captured character for). The controller and accessibility review stays OPEN
 (49 NAV-019). Audit, library decision and stages: [references/ACI_PLAN_2026-10-17.md](../references/ACI_PLAN_2026-10-17.md).
 
-## Distributed Fiji Crown (FDA Phase VI candidate)
+## Distributed Fiji Crown (FDA Phase VI, released by #21)
 
 `propulsion_representation.active = "DISTRIBUTED_FIJI_CROWN"` links four instances of `WF_FIJI_ENGINE` (`components/`, build target
 `FIJI_ENGINE`, source `src/wayfarer/fiji_crown.py` + `[fiji_crown]`) into `WF_PROPULSION_CLUSTER`. Concept D, treatment D2, root R3;
-the owner selected them on 2026-12-05; the release candidate (issue #21) waits for the owner's authorization. The status is PROTOTYPE
+the owner selected them on 2026-12-05, and issue #21 released them as the production propulsion on main (d5869fd). The status is PROTOTYPE
 geometry, Track F; the LOCKED one-core canon chain (`[propulsion]`) stays until the proposed four-engine canon amendment
 (`phase6/CANON_AMENDMENT_P6.md`) is authorized and written.
 

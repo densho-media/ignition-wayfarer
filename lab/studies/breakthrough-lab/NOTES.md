@@ -2,11 +2,11 @@
 | Lab entry | |
 | --- | --- |
 | Kind | Study |
-| Status | ACTIVE |
+| Status | SUPERSEDED by fiji-drive-architecture (the Distributed Fiji Crown, production since d5869fd, 2026-12-08); the Vertex drive it tested is PARKED (vertex-closure, vertex-compact-engine) |
 | Question | Which declared breakthroughs, and how few, make the Vertex drive close? |
 | Model base | main 279a612; T00 calculators and results at 030fc14 (claude/project-thread-9rsgog, Feasibility Gate 2), T05 results at f497778 (claude/project-thread-ctwplp, Gate 2), as versioned read-only imports |
 | Branch | claude/project-thread-oul6bx, 2026-11-10 |
-| Open owner questions | Which breakthroughs to select for experiment (none is selected); the spine stiffness criterion (decides whether the coupled ship closes); D-21 (MHD) and the 1D target implosion that would replace the two largest assumptions |
+| Open owner questions | none here (history; nothing was selected). compute.py needs a checkout of the T00 commit 030fc14, whose branch (claude/project-thread-9rsgog) was deleted before issue #34; the imported files and MANIFEST.json stay here. |
 | Review | GitHub Pages /engineering/breakthrough-lab/ after a squash; preview screenshots in the project files review/engineering2_2026-11-10/ |
 
 # breakthrough-lab: notes

@@ -1,0 +1,307 @@
+# Track F1 3D systems integration (owner brief 2026-11-28 07:03Z). Working config for work/ship-systems-architecture/integration3d/.
+# NONCANON, PROTOTYPE. Nothing in src/, tests/, tools/, godot/, web/ or CI reads this file. The production ship (data/wayfarer_3d.toml) is unchanged.
+# Reference configuration: WF-F1-P6.0 (results/phase6_config_F.json). Comparisons: WF-F0-P6.0 and WF-R-P6.0.
+
+[config]
+reference = "WF-F1-P6.0"
+working = "WF-F1-C1.1"                # closeout (owner 2026-11-28 10:51Z, C1.0 accepted): integration3d/consolidate.py supersedes C1.0 and the CP4 ledger
+comparisons = ["WF-F0-P6.0", "WF-R-P6.0"]
+mass_note = "8,190 t nominal departure is a working estimate (owner 2026-11-28), recomputed by each checkpoint's ledger"
+hsfp = "research -> physics -> constraint -> engineering -> adaptation -> culture -> identity -> style"
+
+# Maturity scale (owner brief): what a level promises.
+[maturity]
+M0 = "reservation: a volume held for a function; no internal arrangement"
+M1 = "functional envelope: outer envelope, mass, interfaces and keep-outs named"
+M2 = "arrangement: major components placed, routes, access and failure domains; clearances screened"
+M3 = "engineering assembly: parts, supports, maintenance clearances and replacement paths; regenerable from parameters"
+M4 = "production detail: not in scope of this brief"
+
+# Registry: every system the brief names, its level now and the level this integration targets (most M2, selected M3).
+# stage = brief stage (A masterplan .. I remaining); colour = functional_colors.PALETTE key (engineering colour, not a final material).
+[[system]]
+id = "PWR-L2U"
+name = "L2 power unit (reusable assembly)"
+stage = "C"
+now = "M3"
+target = "M3"
+colour = "POWER"
+track = "F1"
+register = ["FT-03"]
+[[system]]
+id = "PWR-DIST"
+name = "Power district (three L2 units, shields, PMAD, restart packs)"
+stage = "C"
+now = "M2"
+target = "M2"
+colour = "POWER"
+track = "F1"
+register = ["FT-03"]
+[[system]]
+id = "TH-H6A"
+name = "H6a hot network (trunks, EM pumps, accumulators, drain/recovery)"
+stage = "D"
+now = "M2"
+target = "M2"
+colour = "HOT_RADIATOR"
+track = "F1"
+register = ["FT-01", "FT-02"]
+[[system]]
+id = "TH-H6A-AFT"
+name = "H6a aft manifold and section valves"
+stage = "D"
+now = "M3"
+target = "M3"
+colour = "HOT_RADIATOR"
+track = "F1"
+register = ["FT-01", "FT-02"]
+[[system]]
+id = "RAD-HOT"
+name = "HOT blades (production)"
+stage = "E"
+now = "M2"
+target = "M2"
+colour = "HOT_RADIATOR"
+track = "R/F"
+register = []
+[[system]]
+id = "RAD-L2"
+name = "L2 radiator section, 950 K (F1, 7.4 m) with internal blade cross-section"
+stage = "E"
+now = "M3"
+target = "M3"
+colour = "WARM_RADIATOR"
+track = "F1"
+register = ["FT-03", "FT-06"]
+[[system]]
+id = "RAD-WL"
+name = "WARM and LOW sections (production)"
+stage = "E"
+now = "M2"
+target = "M2"
+colour = "WARM_RADIATOR"
+track = "R/F"
+register = []
+[[system]]
+id = "EPS-L1"
+name = "L1 burn power (direct conversion, conditional)"
+stage = "F"
+now = "M2"
+target = "M2"
+colour = "POWER"
+track = "F1"
+register = ["FT-04"]
+[[system]]
+id = "EPS-BUS"
+name = "Buses, switchgear, ride-through and data trunks"
+stage = "F"
+now = "M2"
+target = "M2"
+colour = "POWER"
+track = "R/F"
+register = []
+[[system]]
+id = "EPS-STOR"
+name = "Restart, defense and survival storage; L3 survival source"
+stage = "F"
+now = "M2"
+target = "M2"
+colour = "POWER"
+track = "R/F"
+register = ["FT-05"]
+[[system]]
+id = "ECLSS-RING"
+name = "ECLSS ring units (3 + 3)"
+stage = "G"
+now = "M2"
+target = "M2"
+colour = "HABITAT"
+track = "R/F"
+register = []
+[[system]]
+id = "ECLSS-HUB"
+name = "ECLSS hub unit and rotary couplings"
+stage = "G"
+now = "M3"
+target = "M3"
+colour = "HABITAT"
+track = "R/F"
+register = []
+[[system]]
+id = "LOG-G1"
+name = "LOG-G1 parametric container (3 t)"
+stage = "H"
+now = "M3"
+target = "M3"
+colour = "SERVICE"
+track = "R/F"
+register = ["FT-07"]
+[[system]]
+id = "MRO-WS"
+name = "Workshop and fabrication cell"
+stage = "H"
+now = "M2"
+target = "M2"
+colour = "SERVICE"
+track = "R/F"
+register = ["FT-07"]
+[[system]]
+id = "MRO-ROB"
+name = "Robotics: rail, manipulators, drones"
+stage = "H"
+now = "M2"
+target = "M2"
+colour = "SERVICE"
+track = "F1"
+register = ["FT-07"]
+[[system]]
+id = "PROP-FARM"
+name = "Propellant farm (F1 volume, alternatives T-A/T-B/T-C)"
+stage = "B"
+now = "M2"
+target = "M2"
+colour = "HELIUM3"
+track = "F1"
+register = []
+[[system]]
+id = "PROP-CRYO"
+name = "Cryocoolers and cold boxes"
+stage = "I"
+now = "M2"
+target = "M2"
+colour = "LOW_RADIATOR"
+track = "R/F"
+register = []
+[[system]]
+id = "GNC-CDH"
+name = "CDH, GNC and comms equipment"
+stage = "I"
+now = "M1"
+target = "M1"
+colour = "SENSORS_COMMS"
+track = "R/F"
+register = []
+[[system]]
+id = "STRUCT-F1"
+name = "Structure changes for F1 (spine stretch, Brow translation, deck)"
+stage = "I"
+now = "M2"
+target = "M2"
+colour = "STRUCTURE"
+track = "F1"
+register = ["FT-08"]
+
+# Stage A masterplan: functional zones along the ship. Production zones are resolved from the pure modules by masterplan.py; these are
+# the F1 additions and reservations. x in m (ship frame, +X bow), r = radial band. ref = how masterplan.py resolves the band.
+[[zone]]
+id = "Z-DIST"
+name = "Power district"
+ref = "layout:POWER_DISTRICT"
+colour = "POWER"
+maturity = "M1"
+[[zone]]
+id = "Z-H6A"
+name = "H6a hot network"
+ref = "layout:THERMAL_H6A"
+colour = "HOT_RADIATOR"
+maturity = "M1"
+[[zone]]
+id = "Z-L2RAD"
+name = "L2 950 K section (F1)"
+ref = "layout:RADIATOR_F1"
+colour = "WARM_RADIATOR"
+maturity = "M1"
+[[zone]]
+id = "Z-ECLSS"
+name = "ECLSS hub and ring units"
+ref = "layout:ECLSS"
+colour = "HABITAT"
+maturity = "M1"
+[[zone]]
+id = "Z-LOG"
+name = "Logistics, workshop, rail"
+ref = "layout:LOGISTICS"
+colour = "SERVICE"
+maturity = "M1"
+[[zone]]
+id = "Z-FARM-X"
+name = "Propellant extension (T-A reference)"
+ref = "tanks:T-A"
+colour = "HELIUM3"
+maturity = "M0"
+
+# ---------------------------------------------------------------------------------------------------------------------- Stage C
+# Reusable L2 power unit (PWR-L2U, target M3). Unit frame: +u along the ship +X (reactor aft, shield forward of it), origin = reactor centre.
+# Performance from WF-F1-P6.0 (3.5 MWe, 1500 K turbine inlet FT-03, 950 K reject, eta 0.154). Every dimension PROTOTYPE; the reactor and
+# the shadow shield are ADJUSTABLE envelopes (no core design, final shielding OPEN, DR5-08).
+[power_unit]
+Pe_W = 3.5e6
+eta = 0.154
+turbine_inlet_K = 1500.0
+reject_K = 950.0
+generator_eff = 0.95
+recuperator_duty_per_Pt = 1.5          # recuperated low-pressure-ratio Brayton (He-Xe), first order
+hx_power_density_W_m3 = 2.5e7          # compact refractory plate-fin cores (FT-01 materials), PROTOTYPE
+shield_density_kg_m3 = 1900.0          # LiH + 6 vol% W (rad6 material)
+shield = { r_front_m = 1.0, length_m = 2.54, half_angle_deg = 12.5, gap_m = 0.5 }
+reactor = { length_m = 1.6, radius_m = 0.75 }
+oru_limit_t = 3.0                      # FT-07 robot / LOG-G1 handling class
+clearance_m = 1.0                      # maintenance envelope around the power conversion unit
+mount = { ring_radius_m = 1.35, struts = 6, strut_radius_m = 0.06, frame_radius_m = 5.6 }
+# component mass fractions of the non-shield unit mass (sum 1.0); the shield mass is computed from its geometry
+fractions = { reactor_ihx = 0.30, tac = 0.11, recuperator = 0.15, gas_cooler = 0.10, pmad = 0.10, structure = 0.10, ducts = 0.08, ic = 0.03, restart = 0.03 }
+
+[district]
+reactor_x = -90.7
+azimuths_deg = [90.0, 210.0, 330.0]
+unit_radius_m = 2.9
+hull_radius_m = 6.0
+l1_bus = { azimuth_deg = 30.0, radius_m = 3.6 }    # dedicated slot between units 330 and 90 (Phase VI ran it through unit 90)
+removal_route = { azimuth_deg = 270.0, radius_m = 3.6, clear_m = 1.2 }
+
+# ---------------------------------------------------------------------------------------------------------------------- Stage D
+[h6a]
+sectors_deg = [90.0, 210.0, 330.0]
+trunk_radius_m = 5.9
+trunk_offset_m = 0.9
+manifold = { x_m = -138.5, ring_radius_m = 5.9, tube_radius_m = 0.30, bellows = 2 }
+pump = { x_m = -134.0, length_m = 2.4, radius_m = 0.55, mass_t = 2.6 }
+
+# ---------------------------------------------------------------------------------------------------------------------- Stage E
+[radiators]
+# L2 section (RAD-L2, M3): pumped NaK transport loops from each unit's gas cooler to dual header pairs at the aft edge of two chord bays;
+# potassium heat pipes (dual-saddle evaporators) bonded to both face sheets; aft evaporators so that burn acceleration drains the
+# condensate back to them (thermosyphon in burns, capillary in coast). Every value PROTOTYPE unless a source is named.
+bays = 2
+span_active_m = 27.42                  # = FACE_PER_M / 6 (the Phase III-VI area relation), centred on the blade
+root_r_m = 6.5
+tip_r_m = 36.1
+blade_t_m = 0.45
+heat_pipe = { od_m = 0.025, wall_m = 0.0008, wick_m = 0.0010, pitch_m = 0.05, fluid = "K", artery_d_m = 0.002, arteries = 2, r_pore_m = 2.5e-5, dT_K = 10.0, kg_per_m = 0.60 }
+face = { k_W_mK = 250.0, t_m = 0.0012, rho_kg_m3 = 1800.0 }      # high-conductivity C-C face sheet (in-plane), pipe crown armour included
+nak = { cp = 880.0, rho = 760.0, v_m_s = 6.0, wall_m = 0.003, wall_rho = 8970.0, insul_kg_m = 3.0, eps_eff = 0.004, env_K = 400.0, pump_eff = 0.25 }
+loop = { radius_m = 5.8, offset_deg = 20.0, branch_m = 14.0, dp_fixed_Pa = 1.0e5 }   # casing-hull annulus at the azimuth between a unit's two blades
+cycle = { eta_t = 0.92, eta_c = 0.88, recup_eff = 0.95, dp_frac = 0.03, pinch_K = 20.0 }   # contemporary-class row; the ADOPTED set is FT-03 (DR-3D-02): 0.94 / 0.90 / 0.97 / 2 %, 872 K inlet, 896 K L2
+bus_duct_radius_m = 0.25
+# WARM / LOW pumped panels (M2): interleaved A/B tubes, radial U-tubes from root manifolds
+warm = { fluid = "pressurised water 1.1 MPa", tube_od_m = 0.012, pitch_m = 0.10, k_W_mK = 200.0, t_m = 0.0006, dT_K = 40.0, cp = 4300.0 }
+low = { fluid = "ammonia (ISS heritage)", tube_od_m = 0.010, pitch_m = 0.12, k_W_mK = 200.0, t_m = 0.0005, dT_K = 20.0, cp = 4700.0 }
+hot = { rho_li = 450.0, sigma_li = 0.25, r_pore_m = 2.5e-5 }
+
+# ---------------------------------------------------------------------------------------------------------------------- Stage F
+[electrical]
+voltage_V = 3000.0                     # HVDC pole-to-pole, PROTOTYPE
+J_A_mm2 = 1.5
+rho_al = 2.82e-8
+duct_factor = 1.6                      # insulation, duct, supports per conductor mass
+bus_x = [-92.0, 100.0]
+bus_radius_m = 5.0
+bus_az_deg = [30.0, 150.0, 270.0]
+unit_to_bus = { 1 = 1, 2 = 2, 3 = 3 }  # unit 90 -> bus 30, 210 -> 150, 330 -> 270
+tie_x = [-78.0, 14.0, 98.0]            # tie breakers: aft (district), main switchgear, forward (habitat)
+load_centres = [ { id = "LC-DRIVE", x = -120.0, what = "drive services (L1 in burns, L2 in coast)" },
+                 { id = "LC-DIST", x = -80.0, what = "district auxiliaries, H6a trace heat, L2 loop pumps" },
+                 { id = "LC-MID", x = 14.0, what = "main switchgear, defense bus feed, WARM/LOW pumps" },
+                 { id = "LC-HAB", x = 100.0, what = "rings A/B, hub, ECLSS, LOG-G1, workshop" },
+                 { id = "LC-FWD", x = 130.0, what = "Brow, EYE, forward sensors" } ]
+l3 = { x = 103.0, what = "refuge source L3 (type OPEN: radioisotope-Stirling or fuel cell, Phase IV)", t = 12.0 }

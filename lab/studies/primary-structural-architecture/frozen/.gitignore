@@ -1,0 +1,4 @@
+# Reruns of the archived tools write here (closures, snapshots, analysis outputs). The archived files stay tracked;
+# only new outputs are ignored (issue #34).
+work/primary-structural-architecture/results/
+work/primary-structural-architecture/inputs/

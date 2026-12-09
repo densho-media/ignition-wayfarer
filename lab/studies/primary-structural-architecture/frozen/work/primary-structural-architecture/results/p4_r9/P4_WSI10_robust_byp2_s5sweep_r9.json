@@ -1,0 +1,739 @@
+{
+ "provenance": {
+  "wsi_sha": "9c94eafaa27f6d8f4d7f8a344472a50a738015da",
+  "wsi_config_id": "WSI-1.0",
+  "wsi_sources": null,
+  "psa_code_sha": "912695c3b62a849a0e69bba88b575b81b1fc66a2",
+  "psa_code_dirty": false,
+  "body_snapshot": "work/wayfarer-systems-integration/results/final/psa_input_WSI-1.0.json",
+  "body_snapshot_commit": null,
+  "interface": "psa-input/1",
+  "frame": "wsi-research",
+  "production_spec_sha": "a979dab90a12f48ef3c224fd494a5ed093dc1aba",
+  "production_pin": "6b863dd",
+  "build": {
+   "deck_shift": 0.65,
+   "mru_lanes": true
+  },
+  "closure": "P4_WSI10_robust_byp2.json"
+ },
+ "method": "Present load path (the closure model): the spine is one AL6061 tube (r 0.95 m) from X -87 to X 118.5, tied to the cage frames by three\nradial ties per station (az 90/210/330). Every tie carries the spine laterally and in rotation but SLIDES axially (thermal and strain\ncompliance, 1 N/m); the only axial datum is the cone at X 93.6 (spine to the cage end, one bay aft). The rotor-bay segment\n(X 93.6-107.7) carries the hub masses (46 t) and reaches the deck through the tie:15 stations at X 107.65 / 109.25 (also sliding).\nConsequence: a spine cut anywhere leaves the piece on the far side of the cut from the datum axially free -> a mechanism under\nthrust (the radial-track result of the SC-06 sweep), whatever the cage can carry.",
+ "k_stop": 50000000.0,
+ "rows": [
+  {
+   "n_off": 3,
+   "groups": [
+    "spine"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 2.4568071371410043,
+     "lam_static": 2.4581691887229677,
+     "lam_follower": 2.4568071371410043,
+     "u_ult": 0.8670501865328291,
+     "f_strength": 1.0,
+     "chain": [],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 2.4568071371410043
+    },
+    {
+     "left": 0.0,
+     "lam": 2.6612352917902165,
+     "lam_static": 2.6637371440418054,
+     "lam_follower": 2.6612352917902165,
+     "u_ult": 0.8306005496440912,
+     "f_strength": 1.0,
+     "chain": [],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 2.6612352917902165
+    }
+   ],
+   "failover_springs": 0,
+   "lam_min": 2.4568071371410043,
+   "lam_residual_min": 2.4568071371410043,
+   "f_reduced": 1.0,
+   "chain": [],
+   "cls": "NOMINAL",
+   "name": "S5 multi-path, 1.5 m sphere on the axis X -53.2",
+   "cls_damage": "S5",
+   "x": -53.25,
+   "concept": "A",
+   "stops_engaged": 30
+  },
+  {
+   "n_off": 3,
+   "groups": [
+    "spine"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 2.4568071371410043,
+     "lam_static": 2.458169188862666,
+     "lam_follower": 2.4568071371410043,
+     "u_ult": 0.8670501865328291,
+     "f_strength": 1.0,
+     "chain": [],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 2.4568071371410043
+    },
+    {
+     "left": 0.0,
+     "lam": 2.6612352916505184,
+     "lam_static": 2.6637371439021074,
+     "lam_follower": 2.6612352916505184,
+     "u_ult": 0.8306005496440912,
+     "f_strength": 1.0,
+     "chain": [],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 2.6612352916505184
+    }
+   ],
+   "failover_springs": 0,
+   "lam_min": 2.4568071371410043,
+   "lam_residual_min": 2.4568071371410043,
+   "f_reduced": 1.0,
+   "chain": [],
+   "cls": "NOMINAL",
+   "name": "S5 multi-path, 2.5 m sphere on the axis X -53.2",
+   "cls_damage": "S5",
+   "x": -53.25,
+   "concept": "A",
+   "stops_engaged": 30
+  },
+  {
+   "n_off": 3,
+   "groups": [
+    "spine"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 2.4568071371410043,
+     "lam_static": 2.458169188862666,
+     "lam_follower": 2.4568071371410043,
+     "u_ult": 0.8670501865328291,
+     "f_strength": 1.0,
+     "chain": [],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 2.4568071371410043
+    },
+    {
+     "left": 0.0,
+     "lam": 2.6612352917902165,
+     "lam_static": 2.6637371439021074,
+     "lam_follower": 2.6612352917902165,
+     "u_ult": 0.8306005496440912,
+     "f_strength": 1.0,
+     "chain": [],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 2.6612352917902165
+    }
+   ],
+   "failover_springs": 0,
+   "lam_min": 2.4568071371410043,
+   "lam_residual_min": 2.4568071371410043,
+   "f_reduced": 1.0,
+   "chain": [],
+   "cls": "NOMINAL",
+   "name": "S5 multi-path, 3.5 m sphere on the axis X -53.2",
+   "cls_damage": "S5",
+   "x": -53.25,
+   "concept": "A",
+   "stops_engaged": 30
+  },
+  {
+   "n_off": 9,
+   "groups": [
+    "rail:05",
+    "spine"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 2.0191200650297114,
+     "lam_static": 2.0191200650297114,
+     "lam_follower": 2.1447162942029525,
+     "u_ult": 4.039580456943726,
+     "f_strength": 0.4143206099374534,
+     "chain": [
+      "diag:05",
+      "diag:05",
+      "diag:05",
+      "diag:05",
+      "diag:05",
+      "diag:05"
+     ],
+     "primary_in_chain": [],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 0.6425624962896108
+    },
+    {
+     "left": 0.0,
+     "lam": 2.393863628944383,
+     "lam_static": 2.394891793141142,
+     "lam_follower": 2.393863628944383,
+     "u_ult": 3.036009384896682,
+     "f_strength": 0.5274288776133623,
+     "chain": [
+      "diag:05",
+      "diag:05",
+      "diag:05",
+      "diag:05",
+      "diag:05",
+      "diag:05"
+     ],
+     "primary_in_chain": [],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 0.7699970246292653
+    }
+   ],
+   "failover_springs": 0,
+   "lam_min": 2.0191200650297114,
+   "lam_residual_min": 0.6425624962896108,
+   "f_reduced": 0.4143206099374534,
+   "chain": [
+    "diag:05",
+    "diag:05",
+    "diag:05",
+    "diag:05",
+    "diag:05",
+    "diag:05"
+   ],
+   "cls": "CATASTROPHIC",
+   "name": "S5 multi-path, 4.5 m sphere on the axis X -53.2",
+   "cls_damage": "S5",
+   "x": -53.25,
+   "concept": "A",
+   "stops_engaged": 30
+  },
+  {
+   "n_off": 98,
+   "groups": [
+    "diag:04",
+    "diag:05",
+    "frame:05",
+    "modframe:05",
+    "rail:04",
+    "rail:05",
+    "spine"
+   ],
+   "states": [],
+   "failover_springs": 25,
+   "lam_min": 0.0,
+   "lam_residual_min": 0.0,
+   "f_reduced": 0.0,
+   "cls": "CATASTROPHIC",
+   "note": "no load path: LinAlgError",
+   "name": "S5 multi-path, 5.5 m sphere on the axis X -53.2",
+   "cls_damage": "S5",
+   "x": -53.25,
+   "concept": "A",
+   "stops_engaged": 30
+  },
+  {
+   "n_off": 3,
+   "groups": [
+    "spine"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 2.3158323498442765,
+     "lam_static": 2.3170709298457957,
+     "lam_follower": 2.3158323498442765,
+     "u_ult": 0.8670502291858848,
+     "f_strength": 1.0,
+     "chain": [],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 2.3158323498442765
+    },
+    {
+     "left": 0.0,
+     "lam": 2.5264281234238295,
+     "lam_static": 2.528666731389239,
+     "lam_follower": 2.5264281234238295,
+     "u_ult": 0.8306006231185079,
+     "f_strength": 1.0,
+     "chain": [],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 2.5264281234238295
+    }
+   ],
+   "failover_springs": 0,
+   "lam_min": 2.3158323498442765,
+   "lam_residual_min": 2.3158323498442765,
+   "f_reduced": 1.0,
+   "chain": [],
+   "cls": "NOMINAL",
+   "name": "S5 multi-path, 1.5 m sphere on the axis X +42.8",
+   "cls_damage": "S5",
+   "x": 42.75,
+   "concept": "A",
+   "stops_engaged": 102
+  },
+  {
+   "n_off": 3,
+   "groups": [
+    "spine"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 2.315832349983975,
+     "lam_static": 2.3170709298457957,
+     "lam_follower": 2.315832349983975,
+     "u_ult": 0.8670502291858848,
+     "f_strength": 1.0,
+     "chain": [],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 2.315832349983975
+    },
+    {
+     "left": 0.0,
+     "lam": 2.5264281234238295,
+     "lam_static": 2.528666731389239,
+     "lam_follower": 2.5264281234238295,
+     "u_ult": 0.8306006231185079,
+     "f_strength": 1.0,
+     "chain": [],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 2.5264281234238295
+    }
+   ],
+   "failover_springs": 0,
+   "lam_min": 2.315832349983975,
+   "lam_residual_min": 2.315832349983975,
+   "f_reduced": 1.0,
+   "chain": [],
+   "cls": "NOMINAL",
+   "name": "S5 multi-path, 2.5 m sphere on the axis X +42.8",
+   "cls_damage": "S5",
+   "x": 42.75,
+   "concept": "A",
+   "stops_engaged": 102
+  },
+  {
+   "n_off": 3,
+   "groups": [
+    "spine"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 2.3158323498442765,
+     "lam_static": 2.3170709298457957,
+     "lam_follower": 2.3158323498442765,
+     "u_ult": 0.8670502291858848,
+     "f_strength": 1.0,
+     "chain": [],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 2.3158323498442765
+    },
+    {
+     "left": 0.0,
+     "lam": 2.526428123563528,
+     "lam_static": 2.5286667315289373,
+     "lam_follower": 2.526428123563528,
+     "u_ult": 0.8306006231185079,
+     "f_strength": 1.0,
+     "chain": [],
+     "primary_in_chain": [],
+     "arrested": true,
+     "mechanism": false,
+     "lam_residual": 2.526428123563528
+    }
+   ],
+   "failover_springs": 0,
+   "lam_min": 2.3158323498442765,
+   "lam_residual_min": 2.3158323498442765,
+   "f_reduced": 1.0,
+   "chain": [],
+   "cls": "NOMINAL",
+   "name": "S5 multi-path, 3.5 m sphere on the axis X +42.8",
+   "cls_damage": "S5",
+   "x": 42.75,
+   "concept": "A",
+   "stops_engaged": 102
+  },
+  {
+   "n_off": 9,
+   "groups": [
+    "rail:11",
+    "spine"
+   ],
+   "states": [
+    {
+     "left": 1.0,
+     "lam": 1.9642340547870845,
+     "lam_static": 1.9642340547870845,
+     "lam_follower": 2.228251523477957,
+     "u_ult": 2.595226701431144,
+     "f_strength": 0.5988075816649324,
+     "chain": [
+      "diag:11",
+      "diag:11",
+      "diag:11",
+      "diag:11",
+      "diag:11",
+      "diag:10"
+     ],
+     "primary_in_chain": [],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 0.6471969697158785
+    },
+    {
+     "left": 0.0,
+     "lam": 2.451480243634432,
+     "lam_static": 2.453447127901018,
+     "lam_follower": 2.451480243634432,
+     "u_ult": 1.571059062074119,
+     "f_strength": 0.9491286641318734,
+     "chain": [
+      "diag:11",
+      "diag:11",
+      "diag:11",
+      "diag:11",
+      "diag:11",
+      "diag:10"
+     ],
+     "primary_in_chain": [],
+     "arrested": false,
+     "mechanism": false,
+     "lam_residual": 1.0194541268516328
+    }
+   ],
+   "failover_springs": 0,
+   "lam_min": 1.9642340547870845,
+   "lam_residual_min": 0.6471969697158785,
+   "f_reduced": 0.5988075816649324,
+   "chain": [
+    "diag:11",
+    "diag:11",
+    "diag:11",
+    "diag:11",
+    "diag:11",
+    "diag:10"
+   ],
+   "cls": "CATASTROPHIC",
+   "name": "S5 multi-path, 4.5 m sphere on the axis X +42.8",
+   "cls_damage": "S5",
+   "x": 42.75,
+   "concept": "A",
+   "stops_engaged": 102
+  },
+  {
+   "n_off": 98,
+   "groups": [
+    "diag:10",
+    "diag:11",
+    "frame:11",
+    "modframe:11",
+    "rail:10",
+    "rail:11",
+    "spine"
+   ],
+   "states": [],
+   "failover_springs": 13,
+   "lam_min": 0.0,
+   "lam_residual_min": 0.0,
+   "f_reduced": 0.0,
+   "cls": "CATASTROPHIC",
+   "note": "no load path: LinAlgError",
+   "name": "S5 multi-path, 5.5 m sphere on the axis X +42.8",
+   "cls_damage": "S5",
+   "x": 42.75,
+   "concept": "A",
+   "stops_engaged": 102
+  }
+ ],
+ "drops": [
+  {
+   "x_cut": -53.25,
+   "freed_mass_t": 19.47511279106387,
+   "stations": 9,
+   "kind": "rigid stop after gap",
+   "gap_m": 0.05,
+   "a": 1.5626525069716266,
+   "F_peak_kN": 1201.0752555624201,
+   "F_static_kN": 30.432833826511153
+  },
+  {
+   "x_cut": -53.25,
+   "freed_mass_t": 19.47511279106387,
+   "stations": 9,
+   "kind": "absorber stroke 0.1 m after gap",
+   "gap_m": 0.05,
+   "a": 1.5626525069716266,
+   "F_peak_kN": 45.64925073976673,
+   "F_static_kN": 30.432833826511153
+  },
+  {
+   "x_cut": -53.25,
+   "freed_mass_t": 19.47511279106387,
+   "stations": 9,
+   "kind": "absorber stroke 0.3 m after gap",
+   "gap_m": 0.05,
+   "a": 1.5626525069716266,
+   "F_peak_kN": 35.504972797596345,
+   "F_static_kN": 30.432833826511153
+  },
+  {
+   "x_cut": -53.25,
+   "freed_mass_t": 19.47511279106387,
+   "stations": 9,
+   "kind": "rigid stop after gap",
+   "gap_m": 0.15,
+   "a": 1.5626525069716266,
+   "F_peak_kN": 2057.5881618548588,
+   "F_static_kN": 30.432833826511153
+  },
+  {
+   "x_cut": -53.25,
+   "freed_mass_t": 19.47511279106387,
+   "stations": 9,
+   "kind": "absorber stroke 0.1 m after gap",
+   "gap_m": 0.15,
+   "a": 1.5626525069716266,
+   "F_peak_kN": 76.08208456627789,
+   "F_static_kN": 30.432833826511153
+  },
+  {
+   "x_cut": -53.25,
+   "freed_mass_t": 19.47511279106387,
+   "stations": 9,
+   "kind": "absorber stroke 0.3 m after gap",
+   "gap_m": 0.15,
+   "a": 1.5626525069716266,
+   "F_peak_kN": 45.64925073976673,
+   "F_static_kN": 30.432833826511153
+  },
+  {
+   "x_cut": -53.25,
+   "freed_mass_t": 19.47511279106387,
+   "stations": 9,
+   "kind": "rigid stop after gap",
+   "gap_m": 0.3,
+   "a": 1.5626525069716266,
+   "F_peak_kN": 2897.1018573680717,
+   "F_static_kN": 30.432833826511153
+  },
+  {
+   "x_cut": -53.25,
+   "freed_mass_t": 19.47511279106387,
+   "stations": 9,
+   "kind": "absorber stroke 0.1 m after gap",
+   "gap_m": 0.3,
+   "a": 1.5626525069716266,
+   "F_peak_kN": 121.7313353060446,
+   "F_static_kN": 30.432833826511153
+  },
+  {
+   "x_cut": -53.25,
+   "freed_mass_t": 19.47511279106387,
+   "stations": 9,
+   "kind": "absorber stroke 0.3 m after gap",
+   "gap_m": 0.3,
+   "a": 1.5626525069716266,
+   "F_peak_kN": 60.86566765302231,
+   "F_static_kN": 30.432833826511153
+  },
+  {
+   "x_cut": -53.25,
+   "freed_mass_t": 19.47511279106387,
+   "stations": 9,
+   "kind": "rigid stop after gap",
+   "gap_m": 0.6,
+   "a": 1.5626525069716266,
+   "F_peak_kN": 4084.400818861757,
+   "F_static_kN": 30.432833826511153
+  },
+  {
+   "x_cut": -53.25,
+   "freed_mass_t": 19.47511279106387,
+   "stations": 9,
+   "kind": "absorber stroke 0.1 m after gap",
+   "gap_m": 0.6,
+   "a": 1.5626525069716266,
+   "F_peak_kN": 213.02983678557806,
+   "F_static_kN": 30.432833826511153
+  },
+  {
+   "x_cut": -53.25,
+   "freed_mass_t": 19.47511279106387,
+   "stations": 9,
+   "kind": "absorber stroke 0.3 m after gap",
+   "gap_m": 0.6,
+   "a": 1.5626525069716266,
+   "F_peak_kN": 91.29850147953346,
+   "F_static_kN": 30.432833826511153
+  },
+  {
+   "x_cut": -53.25,
+   "freed_mass_t": 19.47511279106387,
+   "stations": 9,
+   "kind": "shock-transmission unit (rate lock, no gap)",
+   "gap_m": 0.0,
+   "a": 1.5626525069716266,
+   "F_peak_kN": 60.86566765302231,
+   "F_static_kN": 30.432833826511153
+  },
+  {
+   "x_cut": 44.75,
+   "freed_mass_t": 80.3348402631384,
+   "stations": 33,
+   "kind": "rigid stop after gap",
+   "gap_m": 0.05,
+   "a": 1.5626525069716266,
+   "F_peak_kN": 4678.45831058634,
+   "F_static_kN": 125.5354395343584
+  },
+  {
+   "x_cut": 44.75,
+   "freed_mass_t": 80.3348402631384,
+   "stations": 33,
+   "kind": "absorber stroke 0.1 m after gap",
+   "gap_m": 0.05,
+   "a": 1.5626525069716266,
+   "F_peak_kN": 188.30315930153762,
+   "F_static_kN": 125.5354395343584
+  },
+  {
+   "x_cut": 44.75,
+   "freed_mass_t": 80.3348402631384,
+   "stations": 33,
+   "kind": "absorber stroke 0.3 m after gap",
+   "gap_m": 0.05,
+   "a": 1.5626525069716266,
+   "F_peak_kN": 146.4580127900848,
+   "F_static_kN": 125.5354395343584
+  },
+  {
+   "x_cut": 44.75,
+   "freed_mass_t": 80.3348402631384,
+   "stations": 33,
+   "kind": "rigid stop after gap",
+   "gap_m": 0.15,
+   "a": 1.5626525069716266,
+   "F_peak_kN": 8009.4305248387345,
+   "F_static_kN": 125.5354395343584
+  },
+  {
+   "x_cut": 44.75,
+   "freed_mass_t": 80.3348402631384,
+   "stations": 33,
+   "kind": "absorber stroke 0.1 m after gap",
+   "gap_m": 0.15,
+   "a": 1.5626525069716266,
+   "F_peak_kN": 313.838598835896,
+   "F_static_kN": 125.5354395343584
+  },
+  {
+   "x_cut": 44.75,
+   "freed_mass_t": 80.3348402631384,
+   "stations": 33,
+   "kind": "absorber stroke 0.3 m after gap",
+   "gap_m": 0.15,
+   "a": 1.5626525069716266,
+   "F_peak_kN": 188.30315930153762,
+   "F_static_kN": 125.5354395343584
+  },
+  {
+   "x_cut": 44.75,
+   "freed_mass_t": 80.3348402631384,
+   "stations": 33,
+   "kind": "rigid stop after gap",
+   "gap_m": 0.3,
+   "a": 1.5626525069716266,
+   "F_peak_kN": 11274.340051939847,
+   "F_static_kN": 125.5354395343584
+  },
+  {
+   "x_cut": 44.75,
+   "freed_mass_t": 80.3348402631384,
+   "stations": 33,
+   "kind": "absorber stroke 0.1 m after gap",
+   "gap_m": 0.3,
+   "a": 1.5626525069716266,
+   "F_peak_kN": 502.14175813743356,
+   "F_static_kN": 125.5354395343584
+  },
+  {
+   "x_cut": 44.75,
+   "freed_mass_t": 80.3348402631384,
+   "stations": 33,
+   "kind": "absorber stroke 0.3 m after gap",
+   "gap_m": 0.3,
+   "a": 1.5626525069716266,
+   "F_peak_kN": 251.0708790687168,
+   "F_static_kN": 125.5354395343584
+  },
+  {
+   "x_cut": 44.75,
+   "freed_mass_t": 80.3348402631384,
+   "stations": 33,
+   "kind": "rigid stop after gap",
+   "gap_m": 0.6,
+   "a": 1.5626525069716266,
+   "F_peak_kN": 15891.826361136964,
+   "F_static_kN": 125.5354395343584
+  },
+  {
+   "x_cut": 44.75,
+   "freed_mass_t": 80.3348402631384,
+   "stations": 33,
+   "kind": "absorber stroke 0.1 m after gap",
+   "gap_m": 0.6,
+   "a": 1.5626525069716266,
+   "F_peak_kN": 878.7480767405086,
+   "F_static_kN": 125.5354395343584
+  },
+  {
+   "x_cut": 44.75,
+   "freed_mass_t": 80.3348402631384,
+   "stations": 33,
+   "kind": "absorber stroke 0.3 m after gap",
+   "gap_m": 0.6,
+   "a": 1.5626525069716266,
+   "F_peak_kN": 376.60631860307524,
+   "F_static_kN": 125.5354395343584
+  },
+  {
+   "x_cut": 44.75,
+   "freed_mass_t": 80.3348402631384,
+   "stations": 33,
+   "kind": "shock-transmission unit (rate lock, no gap)",
+   "gap_m": 0.0,
+   "a": 1.5626525069716266,
+   "F_peak_kN": 251.0708790687168,
+   "F_static_kN": 125.5354395343584
+  }
+ ],
+ "seconds": 675.1942923069
+}

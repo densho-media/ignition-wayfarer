@@ -1,0 +1,1697 @@
+{
+ "schema": "wayfarer-archive/1",
+ "note": "WSI workspace as archived at 6067e91 (branch claude/cloud/wayfarer-systems-integration) plus the WSI-MAT2 it0 additions of 6c392f9 (branch claude/cloud/wsi-mat2), archived by issue #34. Superseded loop iterations, raw member dumps, renders and logs are listed but not copied.",
+ "files": [
+  {
+   "path": ".gitignore",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/.gitignore",
+   "sha256": "fbb68286a5b7d5fdf33e760672ff167105d778046e1e0024e5008f4c1be5fc26",
+   "bytes": 11,
+   "kept": true
+  },
+  {
+   "path": "NOTES.md",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/NOTES.md",
+   "sha256": "1c9920b481ea69347c37931ffc6fd7e780e31a10d84b273284e736724776820f",
+   "bytes": 11073,
+   "kept": true
+  },
+  {
+   "path": "RELEASE_WSI_1_1.md",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/RELEASE_WSI_1_1.md",
+   "sha256": "fcb4f772ef98bbd0d73a73477c85bd7d6f8938b816e59f5299c88752b22fef63",
+   "bytes": 30905,
+   "kept": true
+  },
+  {
+   "path": "mat2/INDUSTRIAL.md",
+   "source_commit": "6c392f9477f629123d0a4bf7a7e0e1c476612f90",
+   "source_path": "work/wayfarer-systems-integration/mat2/INDUSTRIAL.md",
+   "sha256": "4224d9531fd284e93924cd96e47fc8a46c74b3565af46517cfa74eadd6a6eda8",
+   "bytes": 8869,
+   "kept": true
+  },
+  {
+   "path": "r9/R9_ASSESSMENT.md",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/r9/R9_ASSESSMENT.md",
+   "sha256": "4df788f87cee810149cad7f1f7111c23fe742a04e25d68896969ffc509377ef0",
+   "bytes": 6967,
+   "kept": false,
+   "reason": "identical file already on main: lab/studies/wsi-architecture/R9_ASSESSMENT.md"
+  },
+  {
+   "path": "r9/R9_INPUT_PACKAGE.md",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/r9/R9_INPUT_PACKAGE.md",
+   "sha256": "04b3389f7d0926f67d21c498c00c6c41754846d8ba670ca2e26bac988ed62a5e",
+   "bytes": 13872,
+   "kept": true
+  },
+  {
+   "path": "r9/r9_inputs.py",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/r9/r9_inputs.py",
+   "sha256": "35de195656b688effe7a64ccf9a2b1c3b0d1965441e44499e73376c5cc00b7c9",
+   "bytes": 3722,
+   "kept": true
+  },
+  {
+   "path": "r9/results/r9_inputs.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/r9/results/r9_inputs.json",
+   "sha256": "72ebf7d0009e8ffd15820be24b27d1d120f26d46f8a431542c92aa6826c32634",
+   "bytes": 6433,
+   "kept": true
+  },
+  {
+   "path": "results/cam_wsi_wsi_01_complete_complete.jpg",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/cam_wsi_wsi_01_complete_complete.jpg",
+   "sha256": "cafb32896497271327534558029ab1e44c65e17614efd16a9398b6de78105d37",
+   "bytes": 116964,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/cam_wsi_wsi_03_primary_structure_aft.jpg",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/cam_wsi_wsi_03_primary_structure_aft.jpg",
+   "sha256": "78af72c79233fefef3bafce8359971658a3f78ddc21c00f41e1b083bc3671692",
+   "bytes": 158506,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/cam_wsi_wsi_03_primary_structure_hub.jpg",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/cam_wsi_wsi_03_primary_structure_hub.jpg",
+   "sha256": "77deaa8f2db34f9cb17f87a152cf84e471f49dbf118012c2b932c319355d282f",
+   "bytes": 315836,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/cam_wsi_wsi_06_propellant_farm.jpg",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/cam_wsi_wsi_06_propellant_farm.jpg",
+   "sha256": "45960c80ccb2f98f16272898287b458fb18468f26c56713ed3f2be2d35713548",
+   "bytes": 160823,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/cam_wsi_wsi_12_clearance_envelopes_hub.jpg",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/cam_wsi_wsi_12_clearance_envelopes_hub.jpg",
+   "sha256": "17b7399825770697a56e4a714383260e3bf6d8729dcc1c4ffaa4f835aebb94b3",
+   "bytes": 309632,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/cam_wsi_wsi_13_research_alternatives_aft.jpg",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/cam_wsi_wsi_13_research_alternatives_aft.jpg",
+   "sha256": "1106d4289c1b4a8c6b9ea66a5411f2b0af5c114f8e7b17195bec1c2e392d685e",
+   "bytes": 52765,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/cam_wsi_wsi_15_section_longitudinal_long.jpg",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/cam_wsi_wsi_15_section_longitudinal_long.jpg",
+   "sha256": "e19de8357d4827759f240eb8a3300a53776a580f24fb21eceee917e7a4812366",
+   "bytes": 96338,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/cam_wsi_wsi_16_section_transverse_trans.jpg",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/cam_wsi_wsi_16_section_transverse_trans.jpg",
+   "sha256": "73dac74c9eca9014fb0e2c273bb744b09e8591d77721fe68bb979ad7a2c533b0",
+   "bytes": 41742,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/final/WSI10F_it0_start.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/WSI10F_it0_start.json",
+   "sha256": "08522cc75a91e747ed0dc5d4bb8e2a0c6d558b34ffc1ecb5256d6401ca7d2b5b",
+   "bytes": 11305,
+   "kept": true
+  },
+  {
+   "path": "results/final/WSI10G_it0_start.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/WSI10G_it0_start.json",
+   "sha256": "2fc52b116be4f6883342e24030a55c71f9a3a893588a72ca3aaa6e53b719cbe3",
+   "bytes": 11305,
+   "kept": true
+  },
+  {
+   "path": "results/final/WSI10G_it1_start.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/WSI10G_it1_start.json",
+   "sha256": "6c3f9ad5be19464276be5cabdbd50ff880b9fdcee9c28f3ecf702b1c09d84c2a",
+   "bytes": 11305,
+   "kept": true
+  },
+  {
+   "path": "results/final/WSI10H_it0_start.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/WSI10H_it0_start.json",
+   "sha256": "768add370c9398c38fc0c8811951c6a1133e7344d550c0a44db29ca1ad3527d8",
+   "bytes": 11317,
+   "kept": true
+  },
+  {
+   "path": "results/final/WSI10H_it1_start.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/WSI10H_it1_start.json",
+   "sha256": "8e07b814d1ddc8b804df44e2f221b8216385d17da57b6b94bcbc024e29edb9b0",
+   "bytes": 11319,
+   "kept": true
+  },
+  {
+   "path": "results/final/WSI10H_it2_start.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/WSI10H_it2_start.json",
+   "sha256": "20b9847be0161f1c53f1cb435411e7a221b0dfeab271c3a963f520bc7fdb4371",
+   "bytes": 11323,
+   "kept": true
+  },
+  {
+   "path": "results/final/WSI10H_it3_start.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/WSI10H_it3_start.json",
+   "sha256": "10b31881000955e442921f8afb64f43eab085bdbf8e637c9cffaa6ff16e92bf4",
+   "bytes": 11316,
+   "kept": true
+  },
+  {
+   "path": "results/final/WSI10J_it0_start.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/WSI10J_it0_start.json",
+   "sha256": "c585d05eb6faaeef90d19369dd3a2bcba42869250a3f146cba799772436bda72",
+   "bytes": 11316,
+   "kept": true
+  },
+  {
+   "path": "results/final/WSI10J_it1_start.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/WSI10J_it1_start.json",
+   "sha256": "01570aa6240d753726e65d1e455aa6bb0c0fc38b4b48026352587871053884c6",
+   "bytes": 11318,
+   "kept": true
+  },
+  {
+   "path": "results/final/WSI10K_it0_start.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/WSI10K_it0_start.json",
+   "sha256": "7309bf1ad8ecb891c466f7c2ca07ed0cc6e489b34268d7bf70709a286b040f5a",
+   "bytes": 11320,
+   "kept": true
+  },
+  {
+   "path": "results/final/WSI10_it0_start.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/WSI10_it0_start.json",
+   "sha256": "766d2a60bfb01bf7e9068d9969c6b1bfd515c030642e9cda0606573b8845492e",
+   "bytes": 11306,
+   "kept": true
+  },
+  {
+   "path": "results/final/WSI10_it1_start.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/WSI10_it1_start.json",
+   "sha256": "594bcfd54ce8e0d731104ca69a32614170a34098b116099073c4e3812c8a534d",
+   "bytes": 11305,
+   "kept": true
+  },
+  {
+   "path": "results/final/before/before_section_radx.jpg",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/before/before_section_radx.jpg",
+   "sha256": "8272b66a99a993e4c9062ee406d6bce8fb9c7d641ebc1eacac3d2d20f6e43a81",
+   "bytes": 59967,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/final/before/before_section_root.jpg",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/before/before_section_root.jpg",
+   "sha256": "22e3a432677e35d13573f21cfd734cd9e4d85c5561835137585bf28c1da6fd59",
+   "bytes": 105379,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/final/before/cam_wsi_wsi_01_complete_complete.jpg",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/before/cam_wsi_wsi_01_complete_complete.jpg",
+   "sha256": "c1e0f3eb13607dc2052b9812a80f7a29b04dca4e449ff08832b91e63051f1ede",
+   "bytes": 120916,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/final/before/cam_wsi_wsi_02_exterior_complete.jpg",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/before/cam_wsi_wsi_02_exterior_complete.jpg",
+   "sha256": "e43e3813667cfc1ee060ecd9fc1c4e0094b82f79fcfdbeb7b515ad5d49c8b722",
+   "bytes": 102152,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/final/before/cam_wsi_wsi_07_thermal_complete.jpg",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/before/cam_wsi_wsi_07_thermal_complete.jpg",
+   "sha256": "8b122ec756eda72a153ab7f56b25070393890126aeaca729f5bb063b64d51c54",
+   "bytes": 47274,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/final/before/cam_wsi_wsi_16_section_transverse_trans.jpg",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/before/cam_wsi_wsi_16_section_transverse_trans.jpg",
+   "sha256": "0d89bf4b577291ed08f2258cf7782f9be82b030438de8e0d347ad344579982eb",
+   "bytes": 41651,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/final/cam_wsi_wsi_01_complete_complete.jpg",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/cam_wsi_wsi_01_complete_complete.jpg",
+   "sha256": "3397f0796fe42455bc877ebb53e7040650219b87bd820c7ccc67c45674351c38",
+   "bytes": 128628,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/final/cam_wsi_wsi_02_exterior_complete.jpg",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/cam_wsi_wsi_02_exterior_complete.jpg",
+   "sha256": "b20d6c61266bbe5695abf4eecdd3203f55a2687b9d87b45b080276fa775ef4bf",
+   "bytes": 115981,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/final/cam_wsi_wsi_02_exterior_therm.jpg",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/cam_wsi_wsi_02_exterior_therm.jpg",
+   "sha256": "53ff9349f30b92c61a5aadc3b3a8fed08634f31110b0b4ac68921d4844556480",
+   "bytes": 143581,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/final/cam_wsi_wsi_03_primary_structure_aft.jpg",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/cam_wsi_wsi_03_primary_structure_aft.jpg",
+   "sha256": "f29a0de9e4a16ed533c819a7dc553704a734da2164e5b12a13cdc17cffffb423",
+   "bytes": 149699,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/final/cam_wsi_wsi_03_primary_structure_hub.jpg",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/cam_wsi_wsi_03_primary_structure_hub.jpg",
+   "sha256": "8892d4d9ea7901f68b4452388ba6360ad7b815846ab900bcd373c75d7533d427",
+   "bytes": 341358,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/final/cam_wsi_wsi_06_propellant_farm.jpg",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/cam_wsi_wsi_06_propellant_farm.jpg",
+   "sha256": "9553cd6dc2e9b37d42cccdbc4649ba71718196f6c529ab2a02fd4ff83446891a",
+   "bytes": 174562,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/final/cam_wsi_wsi_07_thermal_bulk.jpg",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/cam_wsi_wsi_07_thermal_bulk.jpg",
+   "sha256": "e2aff583652ae724da2dbbbfd0baa1b89b96cd1c7bd799177962ca93cce64753",
+   "bytes": 187638,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/final/cam_wsi_wsi_07_thermal_complete.jpg",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/cam_wsi_wsi_07_thermal_complete.jpg",
+   "sha256": "def9a97840f3bf7cddea457f914a108b9347b544fcb73d341f511467f16fbb2e",
+   "bytes": 76587,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/final/cam_wsi_wsi_07_thermal_therm.jpg",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/cam_wsi_wsi_07_thermal_therm.jpg",
+   "sha256": "ad59dc18da877fe257da4a2d8de5f18251dcbf4cde411ea8856f2f6d2014f466",
+   "bytes": 133396,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/final/cam_wsi_wsi_07b_thermal_engineering_radx.jpg",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/cam_wsi_wsi_07b_thermal_engineering_radx.jpg",
+   "sha256": "e72c2287f14be1e64cd6e4ad7e71a7ea20d1d53ce10a39f26c12ed9cf3a0d6de",
+   "bytes": 28256,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/final/cam_wsi_wsi_07b_thermal_engineering_therm.jpg",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/cam_wsi_wsi_07b_thermal_engineering_therm.jpg",
+   "sha256": "1027503263427d8a2baec6afc221c8357d70e6c09065e844865734d5b23e861e",
+   "bytes": 52809,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/final/cam_wsi_wsi_12_clearance_envelopes_hub.jpg",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/cam_wsi_wsi_12_clearance_envelopes_hub.jpg",
+   "sha256": "d30b24801a4cea72901cad924f50dfdfd31cb18b8dc7bd433af05847f9376047",
+   "bytes": 335914,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/final/cam_wsi_wsi_13_research_alternatives_aft.jpg",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/cam_wsi_wsi_13_research_alternatives_aft.jpg",
+   "sha256": "ccffa358a8c8147bf87d60ef14f18cfeb16741f5bda0fbf1127459f511392bef",
+   "bytes": 154586,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/final/cam_wsi_wsi_15_section_longitudinal_long.jpg",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/cam_wsi_wsi_15_section_longitudinal_long.jpg",
+   "sha256": "afce64f121f18c8765726ff326c75e6c1a7fda5ae70accd96ef922ab4abe3cb8",
+   "bytes": 91249,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/final/cam_wsi_wsi_16_section_transverse_trans.jpg",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/cam_wsi_wsi_16_section_transverse_trans.jpg",
+   "sha256": "702aa34fe17fe6b8f44b25683de1c0fd9429b7bbf4ba349cfaf7c78910cea136",
+   "bytes": 44223,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/final/cam_wsi_wsi_16b_section_radiator_planes_radroot.jpg",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/cam_wsi_wsi_16b_section_radiator_planes_radroot.jpg",
+   "sha256": "a00bbea4393d112a1ddee8333c06e4a4412ffd81269b674dc6756fe442eeb854",
+   "bytes": 95969,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/final/cam_wsi_wsi_16b_section_radiator_planes_radx.jpg",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/cam_wsi_wsi_16b_section_radiator_planes_radx.jpg",
+   "sha256": "45ef54301a73ed052a350778eef5e03a5f8052fef895f0e925e984f81ea7cb23",
+   "bytes": 54784,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/final/cam_wsi_wsi_17_habitat_interface_bypass.jpg",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/cam_wsi_wsi_17_habitat_interface_bypass.jpg",
+   "sha256": "6c4863ef6da74c4803bd76eb59fda99127561453af85385c71a5bc3b2fedec14",
+   "bytes": 310062,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/final/cam_wsi_wsi_17_habitat_interface_habcut.jpg",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/cam_wsi_wsi_17_habitat_interface_habcut.jpg",
+   "sha256": "505e523b0cd27064af011b543120644c4fbf4aedad959587abdb4de8c64d484f",
+   "bytes": 200977,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/final/cam_wsi_wsi_17_habitat_interface_habx.jpg",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/cam_wsi_wsi_17_habitat_interface_habx.jpg",
+   "sha256": "0ef9f46856d8414c48aa4de2e215122bf37f54bb30a205eee753886b01445c73",
+   "bytes": 121385,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/final/cam_wsi_wsi_18_bypass_vs_hub_bypass.jpg",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/cam_wsi_wsi_18_bypass_vs_hub_bypass.jpg",
+   "sha256": "37b5daeef93a8e1d0b705b706d68a1d22d5df2ddae757d819c1aecb21c0a90a2",
+   "bytes": 300302,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/final/cfg_it0.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/cfg_it0.json",
+   "sha256": "cca4193bc2eae3cd92b4c46a49c3ea0d88aa8cf2724e9528b5b87b3295962665",
+   "bytes": 140442,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/final/cfg_it1.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/cfg_it1.json",
+   "sha256": "66753446d91d2af620e571be925f9492c30083ae5fc5380eb7eccf26cd5dd71b",
+   "bytes": 112233,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/final/cfg_it2.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/cfg_it2.json",
+   "sha256": "a7e70a7b286f5badad8b4c2b1ae5032353a7cc00f50ee942f58c75e8e3b9e49f",
+   "bytes": 112221,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/final/cfg_it3.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/cfg_it3.json",
+   "sha256": "651407c278f9f041f9abeeb493cefb520cd879386caf4c3a966ea79297c9dcf0",
+   "bytes": 112274,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/final/cfg_itdbg.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/cfg_itdbg.json",
+   "sha256": "3133e574d81bb0a0bf9bfe712578a449d7f615afa92da777a81ccedbf9229d4e",
+   "bytes": 112223,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/final/cfg_itdyn.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/cfg_itdyn.json",
+   "sha256": "a86c5a44e989d34000f86a8d5005f39ea4830ad370559c123bd0a4a75dc46c48",
+   "bytes": 140603,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/final/cfg_itfinal.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/cfg_itfinal.json",
+   "sha256": "89eb8f60bc228ae01bd2d9b0448facee4327309ba97eb46f7cd90365cb2e8ace",
+   "bytes": 140609,
+   "kept": true
+  },
+  {
+   "path": "results/final/cfg_itfinal_WSI10J.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/cfg_itfinal_WSI10J.json",
+   "sha256": "191d20c1400b6c24868c9d33278e52327e390579823d56410df92f6950cb78c4",
+   "bytes": 112159,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/final/cfg_itmat2_it0.json",
+   "source_commit": "6c392f9477f629123d0a4bf7a7e0e1c476612f90",
+   "source_path": "work/wayfarer-systems-integration/results/final/cfg_itmat2_it0.json",
+   "sha256": "b0c269c351c919a3c541b81a99ecf69c53ad9c371044863b64f539e8e27cb11a",
+   "bytes": 143119,
+   "kept": true
+  },
+  {
+   "path": "results/final/cfg_itmat2_ref_cur.json",
+   "source_commit": "6c392f9477f629123d0a4bf7a7e0e1c476612f90",
+   "source_path": "work/wayfarer-systems-integration/results/final/cfg_itmat2_ref_cur.json",
+   "sha256": "8db08ca365d72f3c3e3bf7c9d24fa93d727d3ea3046b60f5b88671480acdc3bc",
+   "bytes": 142980,
+   "kept": true
+  },
+  {
+   "path": "results/final/cfg_itmembers.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/cfg_itmembers.json",
+   "sha256": "73f34e478321f77613dbf81e2edb365f3409c915e89c5f2420a870b27c80d113",
+   "bytes": 140503,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/final/cfg_itwsi11_byp4.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/cfg_itwsi11_byp4.json",
+   "sha256": "8965fd116fddc8d3cd2024ccc97792bf01a7500be764f992d79ead99d57753a1",
+   "bytes": 142169,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/final/cfg_itwsi11_it1.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/cfg_itwsi11_it1.json",
+   "sha256": "182e70eddbc413a2570863d089b6271ab9bf9f2f2ca04bb2629a580a0c8d94da",
+   "bytes": 142604,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/final/cfg_itwsi11_it2.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/cfg_itwsi11_it2.json",
+   "sha256": "efd195e88c44898a795b3de6125edb73d32e949b3d111bd1341b1536ecb61fc5",
+   "bytes": 142595,
+   "kept": true
+  },
+  {
+   "path": "results/final/cfg_itwsi11_it3.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/cfg_itwsi11_it3.json",
+   "sha256": "e2689f9585493977831a050cf6d89a13bb7d16a3774981bead37c08153cde1ba",
+   "bytes": 142506,
+   "kept": true
+  },
+  {
+   "path": "results/final/dynamics.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/dynamics.json",
+   "sha256": "aa603ac56bdc1c9f7e851df40b13234f9e00750de4b300082d20499fa41123b3",
+   "bytes": 37066,
+   "kept": true
+  },
+  {
+   "path": "results/final/dynamics.log",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/dynamics.log",
+   "sha256": "6bbc7e407fbbcf2533077417cae602ca3c2a3df4920a8a1249d0bb8d1f491283",
+   "bytes": 1120,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/final/dynamics_WSI10J.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/dynamics_WSI10J.json",
+   "sha256": "12a26a4797607948e2520a5e9658b6d5d97b65285d0d31a64ac9eaf329015f5e",
+   "bytes": 37044,
+   "kept": true
+  },
+  {
+   "path": "results/final/final_loop.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/final_loop.json",
+   "sha256": "007bf01e8d882ae6b1f4f3cc0d2eb4431b047f01ec281b9bfaf83fb0e98908c2",
+   "bytes": 2301,
+   "kept": true
+  },
+  {
+   "path": "results/final/final_loop.log",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/final_loop.log",
+   "sha256": "b0de92e326b40c548eda40c941fa0051f247886ff582a8070620b2083812e0bf",
+   "bytes": 5971,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/final/final_loop_WSI10F.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/final_loop_WSI10F.json",
+   "sha256": "a4c5558c70be78739c93b2874f55f05564f58638070884e81d36e3fa2794e9b5",
+   "bytes": 2285,
+   "kept": true
+  },
+  {
+   "path": "results/final/final_loop_WSI10G.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/final_loop_WSI10G.json",
+   "sha256": "2d7d20cac8d05e56b38f4faba1dff568adaf980b58543d4ae83e1de7a7426471",
+   "bytes": 3772,
+   "kept": true
+  },
+  {
+   "path": "results/final/final_loop_WSI10H.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/final_loop_WSI10H.json",
+   "sha256": "cd1830aee1e9d9d20158e7a6a8479fac4da1aafc241a2b30dfb981438a6f9848",
+   "bytes": 6589,
+   "kept": true
+  },
+  {
+   "path": "results/final/final_loop_WSI10J.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/final_loop_WSI10J.json",
+   "sha256": "c2430460faa28c7e81cbc08272cc90a8df7b8e1a64f6bdc5de8163a0905bb59a",
+   "bytes": 3719,
+   "kept": true
+  },
+  {
+   "path": "results/final/final_loop_WSI10K.log",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/final_loop_WSI10K.log",
+   "sha256": "7d1e6ddc63704fe271eb029a4eb161a5005c080a952b3c07d152f53f1cddedd0",
+   "bytes": 3060,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/final/final_point.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/final_point.json",
+   "sha256": "fa4bbe4af159fb14d58db7cb8b5c93e2afa8b05827ea0a316a575cd7b10db16d",
+   "bytes": 622,
+   "kept": true
+  },
+  {
+   "path": "results/final/final_point_WSI10F.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/final_point_WSI10F.json",
+   "sha256": "371c9bae0db9e1e6d4638aa26d9c00d56b49810810772b3afdb06002e74fcd88",
+   "bytes": 619,
+   "kept": true
+  },
+  {
+   "path": "results/final/final_point_WSI10J.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/final_point_WSI10J.json",
+   "sha256": "3f2beed3cdcc43d4e35a9106340db490e9844fe8f6681cb4bcabcc379e464d10",
+   "bytes": 624,
+   "kept": true
+  },
+  {
+   "path": "results/final/he3.log",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/he3.log",
+   "sha256": "4079379fc3e78d153cbe5cae5c3a2a55c43f7af286c743f80c5af9984c956b8d",
+   "bytes": 1495,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/final/he3_eos.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/he3_eos.json",
+   "sha256": "a28438365e69456dc5b2c6fb170f6abe6e561d53d552ec0492dfa1c5c715d4ec",
+   "bytes": 4668,
+   "kept": true
+  },
+  {
+   "path": "results/final/members.log",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/members.log",
+   "sha256": "27ddffa1f51e8aa5d02ffd6526e3f586d485fc54c1d3e08635b61d3255ade3f4",
+   "bytes": 1699,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/final/members_hub.log",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/members_hub.log",
+   "sha256": "6c52278dfe6062896a5589c65efe5ad81e5a6f0cc7fa4283ad3b27aa5bfb547f",
+   "bytes": 1538,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/final/profiles.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/profiles.json",
+   "sha256": "49bf16c670a363734fd87d24e422aff733117ec0faf2799a47ac436cf25b9195",
+   "bytes": 7186,
+   "kept": true
+  },
+  {
+   "path": "results/final/profiles.log",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/profiles.log",
+   "sha256": "3f41a109afe4c7e2772ce2b3f87b55ac5fc4532a4fdfb75137d1274e868df6cb",
+   "bytes": 826,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/final/psa_input_WSI-1.0.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/psa_input_WSI-1.0.json",
+   "sha256": "47ed49fe9ceeb8d8441c027a69a59a83a7c81c44a4598f84103a56c66cd4879b",
+   "bytes": 178811,
+   "kept": true
+  },
+  {
+   "path": "results/final/radiators.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/radiators.json",
+   "sha256": "f5e098716c47a51261286a93cad1df40ba1b79189046e074e1c9070f1c7f6aa1",
+   "bytes": 12845,
+   "kept": true
+  },
+  {
+   "path": "results/final/reproduce.log",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/reproduce.log",
+   "sha256": "001b2cc1dce165b0145b6925725d6d7c7d2bc49943985d8b205799281d17c0e1",
+   "bytes": 706,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/final/reproduce_D_byp_ring_HM_lead.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/reproduce_D_byp_ring_HM_lead.json",
+   "sha256": "31240b61feed6e0ac155d4911a21d04d4142ade2150fcd4a799615650991a5d4",
+   "bytes": 2346,
+   "kept": true
+  },
+  {
+   "path": "results/final/review.log",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/review.log",
+   "sha256": "48f23ce2790e27d4ca18175794cb78c313e7c5163dee07d35538a6d07b1b63d5",
+   "bytes": 17974,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/final/review_radiator_checks.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/review_radiator_checks.json",
+   "sha256": "657e5d7b724d3981584caea7402a6f4b986cb222aff8aa5f9d0af940f1afa5a2",
+   "bytes": 2705,
+   "kept": true
+  },
+  {
+   "path": "results/final/systems.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/systems.json",
+   "sha256": "c78e1d90d6fa0c2e53751f1ac5fceb8f45f6c684cdc4c29d32c27f25c037c33b",
+   "bytes": 7075,
+   "kept": true
+  },
+  {
+   "path": "results/final/systems.log",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/systems.log",
+   "sha256": "46d293a10823bab4f3831435fa8ec1f71b530677da43a066d9c8f9a307d1af8f",
+   "bytes": 408,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/final/validation.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/validation.json",
+   "sha256": "d83f5e13a373d56f409fb7456f49115c4859d5fd0a7ccabcedb80901a43529c4",
+   "bytes": 500,
+   "kept": true
+  },
+  {
+   "path": "results/final/wsi_members_final.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/wsi_members_final.json",
+   "sha256": "1d06333845ec9329ef9a184d04f1274334dc5ef3d23291501bdd7e540cfd48e2",
+   "bytes": 1316332,
+   "kept": false,
+   "reason": "excluded: 1316 kB raw dump above the 300 kB archive limit; regenerable by the archived code, retrievable with git show <source_commit>:<source_path> while the branch exists"
+  },
+  {
+   "path": "results/final/wsi_members_final_WSI10J.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/wsi_members_final_WSI10J.json",
+   "sha256": "8460e662f716b8f333c5d715360d36a575934e09e7d53defa15111331fc118c8",
+   "bytes": 1316627,
+   "kept": false,
+   "reason": "excluded: 1317 kB raw dump above the 300 kB archive limit; regenerable by the archived code, retrievable with git show <source_commit>:<source_path> while the branch exists"
+  },
+  {
+   "path": "results/final/wsi_members_hub.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/wsi_members_hub.json",
+   "sha256": "3afef9f021bef9348643b6c49c22d8edf11b20c75eca3a5f50a14d5745c992dc",
+   "bytes": 1313635,
+   "kept": false,
+   "reason": "excluded: 1314 kB raw dump above the 300 kB archive limit; regenerable by the archived code, retrievable with git show <source_commit>:<source_path> while the branch exists"
+  },
+  {
+   "path": "results/final/wsi_members_test.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/final/wsi_members_test.json",
+   "sha256": "077f43a89455239b60a3494be6db519de420ce84ef8e2541ed98a571187fe9b3",
+   "bytes": 1316508,
+   "kept": false,
+   "reason": "excluded: 1317 kB raw dump above the 300 kB archive limit; regenerable by the archived code, retrievable with git show <source_commit>:<source_path> while the branch exists"
+  },
+  {
+   "path": "results/hardening/eva_fit_coverage_full.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/hardening/eva_fit_coverage_full.json",
+   "sha256": "24da124e6a1370fc3464f1cff6bf4730d3848fb7d5b52a89a7af721e585e6036",
+   "bytes": 27103,
+   "kept": true
+  },
+  {
+   "path": "results/hardening/eva_fit_coverage_step4.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/hardening/eva_fit_coverage_step4.json",
+   "sha256": "bcae6dda93991b1fa1884cbf8f09b14b8871a92f8cc850ea90a692973cdf89b0",
+   "bytes": 27055,
+   "kept": true
+  },
+  {
+   "path": "results/hardening/mass_inputs.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/hardening/mass_inputs.json",
+   "sha256": "d393ec3c58cfc67ebd20e84a445ad42511f42eca64eee1fc8e08f24e59ad3f23",
+   "bytes": 5229,
+   "kept": true
+  },
+  {
+   "path": "results/hardening/p17_roots.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/hardening/p17_roots.json",
+   "sha256": "d1fd0065ded72cee963f52ae1c3363d66f3eea95ac41e1791a3e17d8bb281f8a",
+   "bytes": 1409,
+   "kept": true
+  },
+  {
+   "path": "results/hardening/p18_p19.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/hardening/p18_p19.json",
+   "sha256": "4738be7f35f39c6f0e0724261a64315d9ba4ab8b137dce43f6b509f1c20938bf",
+   "bytes": 3852,
+   "kept": true
+  },
+  {
+   "path": "results/hardening/p1_eva_envelopes.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/hardening/p1_eva_envelopes.json",
+   "sha256": "c24bdf210acd75480a7e6223d97de0c46a9c8fc653c6433cbf00594a8b33cbc0",
+   "bytes": 946541,
+   "kept": false,
+   "reason": "excluded: 947 kB raw dump above the 300 kB archive limit; regenerable by the archived code, retrievable with git show <source_commit>:<source_path> while the branch exists"
+  },
+  {
+   "path": "results/hardening/p21_aft_section.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/hardening/p21_aft_section.json",
+   "sha256": "8dffc3d91bfce1099ca3a9f1aaeee1774d6548f74f053a27c5fbf5bafa5d01fb",
+   "bytes": 1791,
+   "kept": true
+  },
+  {
+   "path": "results/hardening/rotor_sweep_cp1.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/hardening/rotor_sweep_cp1.json",
+   "sha256": "77953ffc7f4bda683d1a8fcac77bdad0a88edc9bea882f4db4b5a5abd986faea",
+   "bytes": 39540,
+   "kept": true
+  },
+  {
+   "path": "results/hardening/rotor_sweep_cp1_disposition.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/hardening/rotor_sweep_cp1_disposition.json",
+   "sha256": "926feffffb0a60564e574a314a4e45d720ca93735ab32aacfb011ccc5e53f0cb",
+   "bytes": 18485,
+   "kept": true
+  },
+  {
+   "path": "results/hardening/rotor_sweep_cp1_zero.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/hardening/rotor_sweep_cp1_zero.json",
+   "sha256": "1533d9b644c00eb34b152d7bd7ab74768d35ab3275d33747191827eb9600bdd6",
+   "bytes": 22956,
+   "kept": true
+  },
+  {
+   "path": "results/hardening/rotor_sweep_cp2.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/hardening/rotor_sweep_cp2.json",
+   "sha256": "f723248057960aba7fde562346a1f18cf2a3363fe45c88679b1e94cca83264a8",
+   "bytes": 39541,
+   "kept": true
+  },
+  {
+   "path": "results/hardening/rotor_sweep_cp2_disposition.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/hardening/rotor_sweep_cp2_disposition.json",
+   "sha256": "42ff9c0f681000cddef48cf1e6b55e6afbca30f6fc2c88b7586ec8d32c363226",
+   "bytes": 18486,
+   "kept": true
+  },
+  {
+   "path": "results/hardening/rotor_sweep_cp2_zero.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/hardening/rotor_sweep_cp2_zero.json",
+   "sha256": "1533d9b644c00eb34b152d7bd7ab74768d35ab3275d33747191827eb9600bdd6",
+   "bytes": 22956,
+   "kept": true
+  },
+  {
+   "path": "results/hardening/rotor_sweep_cp3.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/hardening/rotor_sweep_cp3.json",
+   "sha256": "64383b62aa11bc63192ea5f1ae798bdb8259e8d391da262d77da79119c2f9040",
+   "bytes": 39296,
+   "kept": true
+  },
+  {
+   "path": "results/hardening/rotor_sweep_cp3_disposition.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/hardening/rotor_sweep_cp3_disposition.json",
+   "sha256": "0e3c0368caa2a33f538d024f22718ccc9f8c40f434afca75c2f16ccd591a8afe",
+   "bytes": 18113,
+   "kept": true
+  },
+  {
+   "path": "results/hardening/rotor_sweep_cp3_zero.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/hardening/rotor_sweep_cp3_zero.json",
+   "sha256": "1533d9b644c00eb34b152d7bd7ab74768d35ab3275d33747191827eb9600bdd6",
+   "bytes": 22956,
+   "kept": true
+  },
+  {
+   "path": "results/historical_vs_wsi.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/historical_vs_wsi.json",
+   "sha256": "54c174966bb06d2109fa38106c86f150a41cc6ac78d743cac60e5a8a3042813d",
+   "bytes": 25754,
+   "kept": true
+  },
+  {
+   "path": "results/history/wsi_config_WSI-0.1.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/history/wsi_config_WSI-0.1.json",
+   "sha256": "74e85de8910b24a1f12455712f19799f9884bccc8a4c4ba298badf04db3b116e",
+   "bytes": 60281,
+   "kept": true
+  },
+  {
+   "path": "results/history/wsi_cp1_WSI-0.1.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/history/wsi_cp1_WSI-0.1.json",
+   "sha256": "16229cad2cbaf27c6b8d0a311f33acf87c62d3ff17a251816dbc79070212aa61",
+   "bytes": 75689,
+   "kept": true
+  },
+  {
+   "path": "results/history/wsi_members_WSI-0.1.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/history/wsi_members_WSI-0.1.json",
+   "sha256": "6db4519cd66c04ab9194eb7bc954324399cffa330dd0bc08f8e3308e95cd9fcc",
+   "bytes": 1190627,
+   "kept": false,
+   "reason": "excluded: 1191 kB raw dump above the 300 kB archive limit; regenerable by the archived code, retrievable with git show <source_commit>:<source_path> while the branch exists"
+  },
+  {
+   "path": "results/mat2/material_split_it0.json",
+   "source_commit": "6c392f9477f629123d0a4bf7a7e0e1c476612f90",
+   "source_path": "work/wayfarer-systems-integration/results/mat2/material_split_it0.json",
+   "sha256": "819a29505e90c8907fba6b26b0fa98b5dab0ed2ea648fab5ecdaa6672cebd53c",
+   "bytes": 1794,
+   "kept": true
+  },
+  {
+   "path": "results/mat2/point_it0.json",
+   "source_commit": "6c392f9477f629123d0a4bf7a7e0e1c476612f90",
+   "source_path": "work/wayfarer-systems-integration/results/mat2/point_it0.json",
+   "sha256": "ed670f8563117c2508d9c34f21fc0dabf525d42790a800836b7ce371407a8199",
+   "bytes": 183323,
+   "kept": true
+  },
+  {
+   "path": "results/mat2/point_ref_cur.json",
+   "source_commit": "6c392f9477f629123d0a4bf7a7e0e1c476612f90",
+   "source_path": "work/wayfarer-systems-integration/results/mat2/point_ref_cur.json",
+   "sha256": "0ef59f823c425e9d63a499d3ae069693f81ff58f18a3ee815b898b94070cdb9f",
+   "bytes": 183298,
+   "kept": true
+  },
+  {
+   "path": "results/mat2/psa_input_WSI-1.2m_it0.json",
+   "source_commit": "6c392f9477f629123d0a4bf7a7e0e1c476612f90",
+   "source_path": "work/wayfarer-systems-integration/results/mat2/psa_input_WSI-1.2m_it0.json",
+   "sha256": "86d24175caab2107dd4dc1a0e475f8132fc275bd4e5660476f1598668fe26207",
+   "bytes": 192708,
+   "kept": true
+  },
+  {
+   "path": "results/mat2/psa_input_WSI-1.2m_ref_cur.json",
+   "source_commit": "6c392f9477f629123d0a4bf7a7e0e1c476612f90",
+   "source_path": "work/wayfarer-systems-integration/results/mat2/psa_input_WSI-1.2m_ref_cur.json",
+   "sha256": "a8488fd75029428b7e3467823e5819ebbe4adf07a40a1e2991a18a61f0266145",
+   "bytes": 192689,
+   "kept": true
+  },
+  {
+   "path": "results/wsi.html",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/wsi.html",
+   "sha256": "a3266a0567e38c9490ed6e76a4437a0c1b76d1f1a113821c9f914db40120f0d7",
+   "bytes": 80546,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/wsi11/closure_P4_WSI11_robust_byp.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/wsi11/closure_P4_WSI11_robust_byp.json",
+   "sha256": "a04dcdde79360e62037c0ff27436a767932effff3366758f1478aaa2d9214d98",
+   "bytes": 657,
+   "kept": true
+  },
+  {
+   "path": "results/wsi11/closure_P4_WSI11i1_robust_byp.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/wsi11/closure_P4_WSI11i1_robust_byp.json",
+   "sha256": "6f47d160faabfa86466ece741829f18c2abef0cdd9345ebcfee4931f1e722a32",
+   "bytes": 661,
+   "kept": true
+  },
+  {
+   "path": "results/wsi11/closure_P4_WSI11i2_robust_byp.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/wsi11/closure_P4_WSI11i2_robust_byp.json",
+   "sha256": "286d169965b1d55064d587e6efdbeeb5b361bade9bcfc4b09eaec5a7952546f8",
+   "bytes": 663,
+   "kept": true
+  },
+  {
+   "path": "results/wsi11/point_byp4.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/wsi11/point_byp4.json",
+   "sha256": "629f7ddc7f6a39c563ba09caa2d39f1b10c51d4c735e25a09799aee6eed19b38",
+   "bytes": 182009,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/wsi11/point_it1.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/wsi11/point_it1.json",
+   "sha256": "39a49952e86ddd23be8fd76192250e52bce2f6d222b55d35005e8c51fc28f53f",
+   "bytes": 182532,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/wsi11/point_it2.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/wsi11/point_it2.json",
+   "sha256": "a8ec5be21d265cadb4c704832e29b472442bf31b33606b8f480d701b9407f78d",
+   "bytes": 182516,
+   "kept": true
+  },
+  {
+   "path": "results/wsi11/psa_P4_WSI11_robust_byp_handoff.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/wsi11/psa_P4_WSI11_robust_byp_handoff.json",
+   "sha256": "d1a5cd7dc6fdafe1270b41b41475962091ae9bc841bf7a07bbd0734aefc5f9fd",
+   "bytes": 463955,
+   "kept": false,
+   "reason": "excluded: 464 kB raw dump above the 300 kB archive limit; regenerable by the archived code, retrievable with git show <source_commit>:<source_path> while the branch exists"
+  },
+  {
+   "path": "results/wsi11/psa_P4_WSI11i1_robust_byp_handoff.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/wsi11/psa_P4_WSI11i1_robust_byp_handoff.json",
+   "sha256": "64ac6c1e87720cd939e32c356dd19e5105ac7f6b855d44cc07807e5a2a270f6a",
+   "bytes": 465829,
+   "kept": false,
+   "reason": "excluded: 466 kB raw dump above the 300 kB archive limit; regenerable by the archived code, retrievable with git show <source_commit>:<source_path> while the branch exists"
+  },
+  {
+   "path": "results/wsi11/psa_P4_WSI11i2_robust_byp_handoff.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/wsi11/psa_P4_WSI11i2_robust_byp_handoff.json",
+   "sha256": "844ae9bd177af6a967a9fb356e9106fceea863629ede1b95cee9207c7a81064c",
+   "bytes": 466278,
+   "kept": false,
+   "reason": "excluded: 466 kB raw dump above the 300 kB archive limit; regenerable by the archived code, retrievable with git show <source_commit>:<source_path> while the branch exists"
+  },
+  {
+   "path": "results/wsi11/psa_P4_WSI11i2_robust_byp_members.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/wsi11/psa_P4_WSI11i2_robust_byp_members.json",
+   "sha256": "1d37b8c23eecafdc219822e18db828c6df64c96f0c6716e7f393f63deffea921",
+   "bytes": 1338208,
+   "kept": false,
+   "reason": "excluded: 1338 kB raw dump above the 300 kB archive limit; regenerable by the archived code, retrievable with git show <source_commit>:<source_path> while the branch exists"
+  },
+  {
+   "path": "results/wsi11/psa_byp4_structure_import.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/wsi11/psa_byp4_structure_import.json",
+   "sha256": "dd14aa5ce0ad235ed26adc2c9c266e865b9bb37d35c47775c6a51aa0d06bac91",
+   "bytes": 898849,
+   "kept": false,
+   "reason": "excluded: 899 kB raw dump above the 300 kB archive limit; regenerable by the archived code, retrievable with git show <source_commit>:<source_path> while the branch exists"
+  },
+  {
+   "path": "results/wsi11/psa_exchange.md",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/wsi11/psa_exchange.md",
+   "sha256": "304af12ba698c6824bc4062d6b8d2fbdf50c484e0ae950ba4b969edac723fe4b",
+   "bytes": 1300,
+   "kept": true
+  },
+  {
+   "path": "results/wsi11/psa_input_WSI-1.1_byp4.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/wsi11/psa_input_WSI-1.1_byp4.json",
+   "sha256": "aed8bf5d46a0ffbfc2ee797780b665e10364526b57eacfe115769709c82a2088",
+   "bytes": 193777,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/wsi11/psa_input_WSI-1.1_it1.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/wsi11/psa_input_WSI-1.1_it1.json",
+   "sha256": "38d2f9ef6613abab13c086cba8d4cf23af1f33f9932365cb195e8b55b863fe9a",
+   "bytes": 193959,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/wsi11/psa_input_WSI-1.1_it2.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/wsi11/psa_input_WSI-1.1_it2.json",
+   "sha256": "c60f36108141fd728b9e2db2f781b2a5c1d2e34358d375e8167f8168a4e2274d",
+   "bytes": 194001,
+   "kept": true
+  },
+  {
+   "path": "results/wsi11/wsi_1_0_thermal_ledger_pre11.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/wsi11/wsi_1_0_thermal_ledger_pre11.json",
+   "sha256": "ec66b5f2272c1e2169a61c8069e297142c2b3fa7a0f08f3b687149858e06166a",
+   "bytes": 1633,
+   "kept": true
+  },
+  {
+   "path": "results/wsi_closeout.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/wsi_closeout.json",
+   "sha256": "7a3ca7a7f3697c7bbb6cb8397a1c47b04c99edf4b6ee8a8da077bd3f4dc8c37c",
+   "bytes": 59190,
+   "kept": true
+  },
+  {
+   "path": "results/wsi_config.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/wsi_config.json",
+   "sha256": "8f6d399ade00726cd5c99b85fa98216e49daf4112cf00c3b97d8c5c33670278c",
+   "bytes": 90375,
+   "kept": true
+  },
+  {
+   "path": "results/wsi_cp1.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/wsi_cp1.json",
+   "sha256": "9dfa778597b49106625a89eacbe1007b9eb6541f44f7d0fe3ee320b7ce7a398b",
+   "bytes": 113165,
+   "kept": true
+  },
+  {
+   "path": "results/wsi_cp2.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/wsi_cp2.json",
+   "sha256": "1ef045bc560876bf674b3ca085b0fa5c140f45297d704d9d3e79ee2a530a9ee8",
+   "bytes": 23957,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/wsi_cp4.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/wsi_cp4.json",
+   "sha256": "65e0c0f6bc5f8c9d49caf1c69f855813ad61d3006b03b07798c5206fa41e04db",
+   "bytes": 196648,
+   "kept": false,
+   "reason": "excluded: generated report, render or log (see the review package for kept renders)"
+  },
+  {
+   "path": "results/wsi_members.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/wsi_members.json",
+   "sha256": "1d06333845ec9329ef9a184d04f1274334dc5ef3d23291501bdd7e540cfd48e2",
+   "bytes": 1316332,
+   "kept": false,
+   "reason": "excluded: 1316 kB raw dump above the 300 kB archive limit; regenerable by the archived code, retrievable with git show <source_commit>:<source_path> while the branch exists"
+  },
+  {
+   "path": "results/wsi_register.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/wsi_register.json",
+   "sha256": "b079ffefac551660aa187b75f5ee854dac1c3bb4d987650b57814689dda879d0",
+   "bytes": 18598,
+   "kept": true
+  },
+  {
+   "path": "results/wsi_remaining.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/wsi_remaining.json",
+   "sha256": "5a20fc9ce1f2943c200195db7d3865d8fec48a490560ed7b4b4e677254ff8dea",
+   "bytes": 9844,
+   "kept": true
+  },
+  {
+   "path": "results/wsi_validation.json",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/results/wsi_validation.json",
+   "sha256": "f3167d955a98e43ad254dcb5794bdcb38773010e1cc83e0f077e215d7234faf0",
+   "bytes": 530,
+   "kept": true
+  },
+  {
+   "path": "wsi/blades.py",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/wsi/blades.py",
+   "sha256": "22a06eb7473082c6a18ef1c9fbd9d7e10b7d0eb148eddc80cd50a14fbde8d4ae",
+   "bytes": 29433,
+   "kept": true
+  },
+  {
+   "path": "wsi/build_page.py",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/wsi/build_page.py",
+   "sha256": "b0c13ee4b8cae27648cf1dbddcf7e04a2e14922bee0db903cac9233fb7f75104",
+   "bytes": 52940,
+   "kept": true
+  },
+  {
+   "path": "wsi/closeout.py",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/wsi/closeout.py",
+   "sha256": "f798fdd8ccda6df09e4431d837bfa7c42deb0d6b1fecdc2eee2ae991ca2b9f12",
+   "bytes": 15510,
+   "kept": true
+  },
+  {
+   "path": "wsi/common.py",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/wsi/common.py",
+   "sha256": "c3a5a2a52d9e908422263b5ab1feca47af2e3ab91601cc9df42407be56fa6fe2",
+   "bytes": 3304,
+   "kept": true
+  },
+  {
+   "path": "wsi/compare_baseline.py",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/wsi/compare_baseline.py",
+   "sha256": "34c624e9d394d892fb112e723bebeb49ebdef141e73a9a449b8ac8b929c026f5",
+   "bytes": 4154,
+   "kept": true
+  },
+  {
+   "path": "wsi/coupled.py",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/wsi/coupled.py",
+   "sha256": "bf83824a4752e6d57a6d686a4bb9acb3f5939f65322ba212317cfbb168087bd7",
+   "bytes": 17649,
+   "kept": true
+  },
+  {
+   "path": "wsi/dynamics.py",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/wsi/dynamics.py",
+   "sha256": "3c234442370159480334b9d222501c974c2b56827793269775c23ed268c2a38b",
+   "bytes": 6551,
+   "kept": true
+  },
+  {
+   "path": "wsi/export_assemblies.py",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/wsi/export_assemblies.py",
+   "sha256": "d0af0a5c0014ef88fdf5eae74d003884439577cd3c6cddc5a6efe9df654b83bc",
+   "bytes": 11757,
+   "kept": true
+  },
+  {
+   "path": "wsi/final.py",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/wsi/final.py",
+   "sha256": "28d73f06db135ef8a61201a34d82af293780ae598511df272092b52356d66956",
+   "bytes": 16357,
+   "kept": true
+  },
+  {
+   "path": "wsi/foundation.py",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/wsi/foundation.py",
+   "sha256": "de1d271e200ed93e8c9ba4a3be4a925ce75c2e35cdbe252f9892c3e4cc5e3920",
+   "bytes": 15950,
+   "kept": true
+  },
+  {
+   "path": "wsi/free_boxes.py",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/wsi/free_boxes.py",
+   "sha256": "d12a754bfb16206b03517e82c00e82672de3b4ddbfe0f6a8f5a542c2a96fb429",
+   "bytes": 3245,
+   "kept": true
+  },
+  {
+   "path": "wsi/harden.py",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/wsi/harden.py",
+   "sha256": "ad97b7d95fb76a52f601f0b94a2fb4a48061622b97eac9d1d8297ada8532cfb5",
+   "bytes": 12450,
+   "kept": true
+  },
+  {
+   "path": "wsi/hardening_mass_dump.py",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/wsi/hardening_mass_dump.py",
+   "sha256": "45e5c3f8a96140235b57408043ef8ecd9df3fb2d3695e2810d536e1c20e5f864",
+   "bytes": 1205,
+   "kept": true
+  },
+  {
+   "path": "wsi/he3.py",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/wsi/he3.py",
+   "sha256": "7003db281bcfbdbadfed2932d93d02a7c5e2f968630c2ff6db4824371117a342",
+   "bytes": 5106,
+   "kept": true
+  },
+  {
+   "path": "wsi/interfaces.py",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/wsi/interfaces.py",
+   "sha256": "87ebbe4b0dae7ad856224f730b3d79015173a244c28044981e07dc5a8dc18517",
+   "bytes": 8581,
+   "kept": true
+  },
+  {
+   "path": "wsi/low11.py",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/wsi/low11.py",
+   "sha256": "a16a8f971cc6b60df6aa4419f000ab365a1ed6ff9032b4a9e460b045e7d1a08d",
+   "bytes": 3077,
+   "kept": true
+  },
+  {
+   "path": "wsi/make_review_hardening.py",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/wsi/make_review_hardening.py",
+   "sha256": "69bc697e08de945f09560bdc6f118c345dcb1a655b944dbd66df58fcb683e971",
+   "bytes": 8627,
+   "kept": true
+  },
+  {
+   "path": "wsi/make_review_promotion.py",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/wsi/make_review_promotion.py",
+   "sha256": "56bc4c9e0b35208c60ccf376313eb31e63ba5df82dadf503c982915f291e1aa1",
+   "bytes": 8416,
+   "kept": true
+  },
+  {
+   "path": "wsi/make_review_wsi.py",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/wsi/make_review_wsi.py",
+   "sha256": "9436113a525458f395c0529aa04fe4257d84356f1c1666fffbd939a834dc8dcd",
+   "bytes": 40434,
+   "kept": true
+  },
+  {
+   "path": "wsi/make_review_wsi11.py",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/wsi/make_review_wsi11.py",
+   "sha256": "443160a6c503d7b9e01f8718991618ddec48c785b970f0e60a5b529a18bb4a5c",
+   "bytes": 9779,
+   "kept": true
+  },
+  {
+   "path": "wsi/mat2.py",
+   "source_commit": "6c392f9477f629123d0a4bf7a7e0e1c476612f90",
+   "source_path": "work/wayfarer-systems-integration/wsi/mat2.py",
+   "sha256": "441820eed8dafc31a3006625ccaa19c7392a68f92070965dad992ddccfb537a3",
+   "bytes": 5393,
+   "kept": true
+  },
+  {
+   "path": "wsi/matlib.py",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/wsi/matlib.py",
+   "sha256": "a2c8a38633e36a7b6d4334322295aa9adbaae16231b79196474372461ca42afc",
+   "bytes": 2393,
+   "kept": true
+  },
+  {
+   "path": "wsi/members.py",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/wsi/members.py",
+   "sha256": "435d9113a4362ea7c796181e02d6c38d1f8b26c69fd270805a98d3d6ee98ccc9",
+   "bytes": 17993,
+   "kept": true
+  },
+  {
+   "path": "wsi/memory_probe.py",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/wsi/memory_probe.py",
+   "sha256": "40cab009451d564b9045497b1c4d01d3a618c7fa6dc2b394280c618e9e0a62e2",
+   "bytes": 7573,
+   "kept": true
+  },
+  {
+   "path": "wsi/p13.py",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/wsi/p13.py",
+   "sha256": "3d490f9d99f4f676389709129bf761fee77e0416bfaf4f2e04a75762dbbc6ab8",
+   "bytes": 4189,
+   "kept": true
+  },
+  {
+   "path": "wsi/p17_roots.py",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/wsi/p17_roots.py",
+   "sha256": "7911a1aeb158ccb4272ae4ebea74c5d766b905f5ef2c1130bda5c32419456d94",
+   "bytes": 3109,
+   "kept": true
+  },
+  {
+   "path": "wsi/p18_p19.py",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/wsi/p18_p19.py",
+   "sha256": "291129df07ede1ac2099205abfe37034419b70de3d8db5deeb847cb90ebfa922",
+   "bytes": 3796,
+   "kept": true
+  },
+  {
+   "path": "wsi/p21_aft_section.py",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/wsi/p21_aft_section.py",
+   "sha256": "38951c67cddea9902d79f837e0ab4b787b7a9f3955b7d4c771096927ad79f0ca",
+   "bytes": 6329,
+   "kept": true
+  },
+  {
+   "path": "wsi/p21b.py",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/wsi/p21b.py",
+   "sha256": "0bc91f58642e985cb39820071863e07a328b65efce40b2ea1d3be17900c2e6f1",
+   "bytes": 7636,
+   "kept": true
+  },
+  {
+   "path": "wsi/p28.py",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/wsi/p28.py",
+   "sha256": "a0126cdb5a4d8cd029e51b9e10eb0ad0ac70cafefff24d1818cc34a9e0bd14b6",
+   "bytes": 7158,
+   "kept": true
+  },
+  {
+   "path": "wsi/pin.py",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/wsi/pin.py",
+   "sha256": "5923bbf275d84c3f7fcd48c30a6d2621d972cdcacc3d36501193ad042204dd12",
+   "bytes": 2948,
+   "kept": true
+  },
+  {
+   "path": "wsi/profiles.py",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/wsi/profiles.py",
+   "sha256": "a8ffbf657a08767e0e73948f44d4f03dc3a8f4e3a51b91aa917d2fec9dde01d8",
+   "bytes": 3937,
+   "kept": true
+  },
+  {
+   "path": "wsi/promote11.py",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/wsi/promote11.py",
+   "sha256": "fd95bf288b287721dfad4144bdf4acf97eb68b77f0c00c9471824baa0919fcfd",
+   "bytes": 11120,
+   "kept": true
+  },
+  {
+   "path": "wsi/relocate_fit.py",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/wsi/relocate_fit.py",
+   "sha256": "226a2dfdaa481936c80f650fbcea7cea419a303438b04c323447cd8d6bbada6f",
+   "bytes": 4349,
+   "kept": true
+  },
+  {
+   "path": "wsi/remaining.py",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/wsi/remaining.py",
+   "sha256": "b0501180da8cd8b87010b22f90d17dba9314195e7a983be10b251126b679fbe4",
+   "bytes": 11831,
+   "kept": true
+  },
+  {
+   "path": "wsi/reproduce.py",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/wsi/reproduce.py",
+   "sha256": "ab35a3fd523de11c17237ecfc87a8c608e8ea0cbec1c1aaa092339af3aed753f",
+   "bytes": 1814,
+   "kept": true
+  },
+  {
+   "path": "wsi/review.py",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/wsi/review.py",
+   "sha256": "3e59647f2d1aa1886383dbd94ce868eb1d3238c55c6efe37f9ef6961ed649eb0",
+   "bytes": 6767,
+   "kept": true
+  },
+  {
+   "path": "wsi/rom.py",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/wsi/rom.py",
+   "sha256": "188ce79705726089dbfc546fface8f39401009b297ebc0130bb91b338c53f1b9",
+   "bytes": 6593,
+   "kept": true
+  },
+  {
+   "path": "wsi/rotor_sweep.py",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/wsi/rotor_sweep.py",
+   "sha256": "7c445c441ee8bb66784153e5037158fb3645761f405e8f0bb58e9863173245c5",
+   "bytes": 6589,
+   "kept": true
+  },
+  {
+   "path": "wsi/separation.py",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/wsi/separation.py",
+   "sha256": "b46c4069e2b9cff3df474a3606565633846829a7e56993abc072ac36ecbd9f54",
+   "bytes": 14225,
+   "kept": true
+  },
+  {
+   "path": "wsi/snapshot.py",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/wsi/snapshot.py",
+   "sha256": "ba44edaf75fc519213740ad93a413128790be5f7e61603c27e37eb41a0fa537c",
+   "bytes": 2076,
+   "kept": true
+  },
+  {
+   "path": "wsi/space_query.py",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/wsi/space_query.py",
+   "sha256": "23649a5a2a9ec771fcac28cce8eb6e80c2966309af6b88d0a031c4f460e39422",
+   "bytes": 4571,
+   "kept": true
+  },
+  {
+   "path": "wsi/spine_thermal.py",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/wsi/spine_thermal.py",
+   "sha256": "9993462b1c1067a62e794835d69c3e0495af919d5826f98c16202dd5bfc4f2ee",
+   "bytes": 10239,
+   "kept": true
+  },
+  {
+   "path": "wsi/structure.py",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/wsi/structure.py",
+   "sha256": "e702dafbb36e495315da1d44fb8658d2a644ba89e3c92522b9512363fb566b3a",
+   "bytes": 5000,
+   "kept": true
+  },
+  {
+   "path": "wsi/sweep_disposition.py",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/wsi/sweep_disposition.py",
+   "sha256": "7f5ea80e41c03212a430ccb98556e99b1c179bf25b8b49dc4c739440088133c1",
+   "bytes": 2150,
+   "kept": true
+  },
+  {
+   "path": "wsi/systems.py",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/wsi/systems.py",
+   "sha256": "f3b05ffca90fabb6ac385f54212290496dc98d54ae2b8a2bbc0a243adcea2282",
+   "bytes": 7810,
+   "kept": true
+  },
+  {
+   "path": "wsi/t1b.py",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/wsi/t1b.py",
+   "sha256": "9b461c68824c45eccb89f281c0206db388c30eb7cb185d47738f26656bd8bf55",
+   "bytes": 8684,
+   "kept": true
+  },
+  {
+   "path": "wsi/t1b_apply.py",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/wsi/t1b_apply.py",
+   "sha256": "15af779ef4453964306c5724e03b7e714b4801b0402e768153eb3fd26867c32a",
+   "bytes": 7469,
+   "kept": true
+  },
+  {
+   "path": "wsi/wsi11.py",
+   "source_commit": "6067e917be7cb418841a3eafed053c39efec08f0",
+   "source_path": "work/wayfarer-systems-integration/wsi/wsi11.py",
+   "sha256": "aba6a39458ccd8082a73d45153d08da605dc22ed01c3b07c94bcd511438c899d",
+   "bytes": 7134,
+   "kept": true
+  }
+ ]
+}

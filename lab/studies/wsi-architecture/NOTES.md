@@ -5,7 +5,7 @@
 | Status | PROMOTED into main as WSI-1.1 (owner release gate 2026-12-04); WSI closed as an initiative, kept as the architecture record |
 | Question | What spacecraft do the ship systems (ISSA), the primary structure (PSA) and their joint integration (WSI) converge on, and what stays open? |
 | Model base | main e4532dc (pre-release); released configuration WSI-1.1 |
-| Salvaged from | claude/cloud/wayfarer-systems-integration @ 6067e91 (full WSI workspace); ISSA claude/cloud/ship-systems-architecture @ 8b30b71; PSA claude/cloud/primary-structural-architecture @ b17226d |
+| Salvaged from | WSI workspace 6067e91 and the WSI-MAT2 it0 additions 6c392f9 in archive/ (issue #34); ISSA 8b30b71 in lab/studies/ship-systems-architecture; PSA d6c7861 (b17226d is its ancestor) in lab/studies/primary-structural-architecture |
 | Open owner questions | none for the release; open engineering items are single TODO A entries (WSI-P09, P13, P17-P21b, P28, R9, MAT2, PSA hardened record) |
 | Review | REPORT.md (the release record); project files review/REVIEW_WSI_1_1.blend (not in Git) |
 
@@ -13,9 +13,12 @@
 
 Full release record: [REPORT.md](REPORT.md). The R9 damage-tolerance assessment is in [R9_ASSESSMENT.md](R9_ASSESSMENT.md).
 
-The development code and every intermediate result (ISSA phases I-VI, PSA phases I-IV, the WSI convergence iterations, the CP1-CP3
-checkpoints and the review-file scripts) stay on the three branches named above. They are not on `main`: `work/` holds only unapproved
-work, and the squash takes the released model, not the workspace. The `results/` folder keeps the records the release cites:
+The WSI development code and its kept results are in [archive/](archive/) (issue #34): the `wsi/` scripts, `r9/`, the release note
+`RELEASE_WSI_1_1.md`, the workspace notes, the `results/` records and the WSI-MAT2 it0 additions (`mat2/INDUSTRIAL.md`, `wsi/mat2.py`,
+`results/mat2/`). `archive/ARCHIVE_MANIFEST.json` lists every file of the workspace with its source commit, path and sha256; superseded
+loop iterations, raw member dumps above 300 kB, renders, `wsi.html` and logs are listed but not copied. ISSA and PSA have their own
+entries (ship-systems-architecture, primary-structural-architecture). The `results/` folder of this entry keeps the records the release
+cites (files identical to them are not duplicated in the archive):
 
 | File | What |
 | --- | --- |
@@ -26,8 +29,12 @@ work, and the squash takes the released model, not the workspace. The `results/`
 | `results/interfaces.json`, `separation.json`, `spine_thermal.json` | rotor gaps, utility separation, spine thermal owner |
 | `results/low_growth.json` | the LOW options that led to T1-B |
 
-Data provenance in `data/architecture/*.json` that cites `work/wayfarer-systems-integration/...`, `work/ship-systems-architecture/...` or
-`work/primary-structural-architecture/...` resolves on those branches at the commits above.
+Data provenance in `data/architecture/*.json` that cites `work/wayfarer-systems-integration/<path>` resolves as `archive/<path>` (or in
+this entry's `results/` where the manifest says so), `work/ship-systems-architecture/<path>` as
+`lab/studies/ship-systems-architecture/archive/<path>`, and `work/primary-structural-architecture/<path>` as
+`lab/studies/primary-structural-architecture/frozen/work/primary-structural-architecture/<path>`. Not archived: `wsi/p27_structure.py`
+(cited by `structure_hardening.toml`) was never committed to any branch, and the scripts expect the workspace beside a checkout of
+their base commit, so they are kept as evidence rather than made runnable against today's main.
 
 ## Findings
 

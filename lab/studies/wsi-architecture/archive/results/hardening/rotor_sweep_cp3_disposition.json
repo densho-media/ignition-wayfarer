@@ -1,0 +1,670 @@
+{
+ "allowance_m": 0.1,
+ "zero_allowance_conflicts": 0,
+ "conflicts_at_allowance": 32,
+ "designed": 32,
+ "undesigned": [],
+ "rows": [
+  {
+   "stationary": "Crew_Vestibule_1",
+   "kind": "crew_vestibule",
+   "ring": "A",
+   "cells": 35,
+   "rotating": [
+    "Crew_Tube_1_1_Hatch",
+    "Crew_Tube_1_1"
+   ],
+   "x": [
+    67.75,
+    69.45
+   ],
+   "r": [
+    2.05,
+    2.05
+   ],
+   "disposition": "DESIGNED: despun transfer drum (doors, guards, hatch frames) against the rotating crew-tube collars across the drum running gap (30 mm, Q46 PROTOTYPE): OPEN REQUIREMENT, the drum bearings must hold the gap under spin and thrust, or the gap grows",
+   "zero_allowance_clear": true
+  },
+  {
+   "stationary": "Crew_Vestibule_1_Door_1",
+   "kind": "transfer_closure",
+   "ring": "A",
+   "cells": 70,
+   "rotating": [
+    "Crew_Tube_1_1_Hatch",
+    "Crew_Tube_1_1"
+   ],
+   "x": [
+    67.75,
+    69.45
+   ],
+   "r": [
+    2.05,
+    2.1
+   ],
+   "disposition": "DESIGNED: despun transfer drum (doors, guards, hatch frames) against the rotating crew-tube collars across the drum running gap (30 mm, Q46 PROTOTYPE): OPEN REQUIREMENT, the drum bearings must hold the gap under spin and thrust, or the gap grows",
+   "zero_allowance_clear": true
+  },
+  {
+   "stationary": "Crew_Vestibule_1_Door_2",
+   "kind": "transfer_closure",
+   "ring": "A",
+   "cells": 70,
+   "rotating": [
+    "Crew_Tube_1_1_Hatch",
+    "Crew_Tube_1_1"
+   ],
+   "x": [
+    67.75,
+    69.45
+   ],
+   "r": [
+    2.05,
+    2.1
+   ],
+   "disposition": "DESIGNED: despun transfer drum (doors, guards, hatch frames) against the rotating crew-tube collars across the drum running gap (30 mm, Q46 PROTOTYPE): OPEN REQUIREMENT, the drum bearings must hold the gap under spin and thrust, or the gap grows",
+   "zero_allowance_clear": true
+  },
+  {
+   "stationary": "Crew_Vestibule_1_Door_3",
+   "kind": "transfer_closure",
+   "ring": "A",
+   "cells": 70,
+   "rotating": [
+    "Crew_Tube_1_1_Hatch",
+    "Crew_Tube_1_1"
+   ],
+   "x": [
+    67.75,
+    69.45
+   ],
+   "r": [
+    2.05,
+    2.1
+   ],
+   "disposition": "DESIGNED: despun transfer drum (doors, guards, hatch frames) against the rotating crew-tube collars across the drum running gap (30 mm, Q46 PROTOTYPE): OPEN REQUIREMENT, the drum bearings must hold the gap under spin and thrust, or the gap grows",
+   "zero_allowance_clear": true
+  },
+  {
+   "stationary": "Crew_Vestibule_1_Guard_Aft",
+   "kind": "crew_vestibule",
+   "ring": "A",
+   "cells": 1,
+   "rotating": [
+    "Crew_Tube_1_1"
+   ],
+   "x": [
+    67.75,
+    67.75
+   ],
+   "r": [
+    2.05,
+    2.05
+   ],
+   "disposition": "DESIGNED: despun transfer drum (doors, guards, hatch frames) against the rotating crew-tube collars across the drum running gap (30 mm, Q46 PROTOTYPE): OPEN REQUIREMENT, the drum bearings must hold the gap under spin and thrust, or the gap grows",
+   "zero_allowance_clear": true
+  },
+  {
+   "stationary": "Crew_Vestibule_1_Guard_Fwd",
+   "kind": "crew_vestibule",
+   "ring": "A",
+   "cells": 1,
+   "rotating": [
+    "Crew_Tube_1_1"
+   ],
+   "x": [
+    69.45,
+    69.45
+   ],
+   "r": [
+    2.05,
+    2.05
+   ],
+   "disposition": "DESIGNED: despun transfer drum (doors, guards, hatch frames) against the rotating crew-tube collars across the drum running gap (30 mm, Q46 PROTOTYPE): OPEN REQUIREMENT, the drum bearings must hold the gap under spin and thrust, or the gap grows",
+   "zero_allowance_clear": true
+  },
+  {
+   "stationary": "Crew_Vestibule_1_Hatch_Frame_1",
+   "kind": "entry_fixture",
+   "ring": "A",
+   "cells": 35,
+   "rotating": [
+    "Crew_Tube_1_1_Hatch",
+    "Crew_Tube_1_1"
+   ],
+   "x": [
+    67.75,
+    69.45
+   ],
+   "r": [
+    2.05,
+    2.05
+   ],
+   "disposition": "DESIGNED: despun transfer drum (doors, guards, hatch frames) against the rotating crew-tube collars across the drum running gap (30 mm, Q46 PROTOTYPE): OPEN REQUIREMENT, the drum bearings must hold the gap under spin and thrust, or the gap grows",
+   "zero_allowance_clear": true
+  },
+  {
+   "stationary": "Crew_Vestibule_1_Hatch_Frame_2",
+   "kind": "entry_fixture",
+   "ring": "A",
+   "cells": 35,
+   "rotating": [
+    "Crew_Tube_1_1_Hatch",
+    "Crew_Tube_1_1"
+   ],
+   "x": [
+    67.75,
+    69.45
+   ],
+   "r": [
+    2.05,
+    2.05
+   ],
+   "disposition": "DESIGNED: despun transfer drum (doors, guards, hatch frames) against the rotating crew-tube collars across the drum running gap (30 mm, Q46 PROTOTYPE): OPEN REQUIREMENT, the drum bearings must hold the gap under spin and thrust, or the gap grows",
+   "zero_allowance_clear": true
+  },
+  {
+   "stationary": "Crew_Vestibule_1_Hatch_Frame_3",
+   "kind": "entry_fixture",
+   "ring": "A",
+   "cells": 35,
+   "rotating": [
+    "Crew_Tube_1_1_Hatch",
+    "Crew_Tube_1_1"
+   ],
+   "x": [
+    67.75,
+    69.45
+   ],
+   "r": [
+    2.05,
+    2.05
+   ],
+   "disposition": "DESIGNED: despun transfer drum (doors, guards, hatch frames) against the rotating crew-tube collars across the drum running gap (30 mm, Q46 PROTOTYPE): OPEN REQUIREMENT, the drum bearings must hold the gap under spin and thrust, or the gap grows",
+   "zero_allowance_clear": true
+  },
+  {
+   "stationary": "Crew_Vestibule_2",
+   "kind": "crew_vestibule",
+   "ring": "B",
+   "cells": 21,
+   "rotating": [
+    "Crew_Tube_2_1",
+    "Crew_Tube_2_1_Hatch"
+   ],
+   "x": [
+    74.45,
+    75.45
+   ],
+   "r": [
+    2.05,
+    2.05
+   ],
+   "disposition": "DESIGNED: despun transfer drum (doors, guards, hatch frames) against the rotating crew-tube collars across the drum running gap (30 mm, Q46 PROTOTYPE): OPEN REQUIREMENT, the drum bearings must hold the gap under spin and thrust, or the gap grows",
+   "zero_allowance_clear": true
+  },
+  {
+   "stationary": "Crew_Vestibule_2_Door_1",
+   "kind": "transfer_closure",
+   "ring": "B",
+   "cells": 46,
+   "rotating": [
+    "Crew_Tube_2_1",
+    "Crew_Tube_2_3",
+    "Crew_Tube_2_1_Hatch"
+   ],
+   "x": [
+    74.35,
+    75.55
+   ],
+   "r": [
+    2.05,
+    2.1
+   ],
+   "disposition": "DESIGNED: despun transfer drum (doors, guards, hatch frames) against the rotating crew-tube collars across the drum running gap (30 mm, Q46 PROTOTYPE): OPEN REQUIREMENT, the drum bearings must hold the gap under spin and thrust, or the gap grows",
+   "zero_allowance_clear": true
+  },
+  {
+   "stationary": "Crew_Vestibule_2_Door_2",
+   "kind": "transfer_closure",
+   "ring": "B",
+   "cells": 46,
+   "rotating": [
+    "Crew_Tube_2_1",
+    "Crew_Tube_2_3",
+    "Crew_Tube_2_1_Hatch"
+   ],
+   "x": [
+    74.35,
+    75.55
+   ],
+   "r": [
+    2.05,
+    2.1
+   ],
+   "disposition": "DESIGNED: despun transfer drum (doors, guards, hatch frames) against the rotating crew-tube collars across the drum running gap (30 mm, Q46 PROTOTYPE): OPEN REQUIREMENT, the drum bearings must hold the gap under spin and thrust, or the gap grows",
+   "zero_allowance_clear": true
+  },
+  {
+   "stationary": "Crew_Vestibule_2_Door_3",
+   "kind": "transfer_closure",
+   "ring": "B",
+   "cells": 46,
+   "rotating": [
+    "Crew_Tube_2_1",
+    "Crew_Tube_2_3",
+    "Crew_Tube_2_1_Hatch"
+   ],
+   "x": [
+    74.35,
+    75.55
+   ],
+   "r": [
+    2.05,
+    2.1
+   ],
+   "disposition": "DESIGNED: despun transfer drum (doors, guards, hatch frames) against the rotating crew-tube collars across the drum running gap (30 mm, Q46 PROTOTYPE): OPEN REQUIREMENT, the drum bearings must hold the gap under spin and thrust, or the gap grows",
+   "zero_allowance_clear": true
+  },
+  {
+   "stationary": "Crew_Vestibule_2_Guard_Aft",
+   "kind": "crew_vestibule",
+   "ring": "B",
+   "cells": 1,
+   "rotating": [
+    "Crew_Tube_2_1"
+   ],
+   "x": [
+    74.45,
+    74.45
+   ],
+   "r": [
+    2.05,
+    2.05
+   ],
+   "disposition": "DESIGNED: despun transfer drum (doors, guards, hatch frames) against the rotating crew-tube collars across the drum running gap (30 mm, Q46 PROTOTYPE): OPEN REQUIREMENT, the drum bearings must hold the gap under spin and thrust, or the gap grows",
+   "zero_allowance_clear": true
+  },
+  {
+   "stationary": "Crew_Vestibule_2_Guard_Fwd",
+   "kind": "crew_vestibule",
+   "ring": "B",
+   "cells": 1,
+   "rotating": [
+    "Crew_Tube_2_1"
+   ],
+   "x": [
+    75.45,
+    75.45
+   ],
+   "r": [
+    2.05,
+    2.05
+   ],
+   "disposition": "DESIGNED: despun transfer drum (doors, guards, hatch frames) against the rotating crew-tube collars across the drum running gap (30 mm, Q46 PROTOTYPE): OPEN REQUIREMENT, the drum bearings must hold the gap under spin and thrust, or the gap grows",
+   "zero_allowance_clear": true
+  },
+  {
+   "stationary": "Crew_Vestibule_2_Hatch_Frame_1",
+   "kind": "entry_fixture",
+   "ring": "B",
+   "cells": 21,
+   "rotating": [
+    "Crew_Tube_2_1",
+    "Crew_Tube_2_1_Hatch"
+   ],
+   "x": [
+    74.45,
+    75.45
+   ],
+   "r": [
+    2.05,
+    2.05
+   ],
+   "disposition": "DESIGNED: despun transfer drum (doors, guards, hatch frames) against the rotating crew-tube collars across the drum running gap (30 mm, Q46 PROTOTYPE): OPEN REQUIREMENT, the drum bearings must hold the gap under spin and thrust, or the gap grows",
+   "zero_allowance_clear": true
+  },
+  {
+   "stationary": "Crew_Vestibule_2_Hatch_Frame_2",
+   "kind": "entry_fixture",
+   "ring": "B",
+   "cells": 21,
+   "rotating": [
+    "Crew_Tube_2_1",
+    "Crew_Tube_2_1_Hatch"
+   ],
+   "x": [
+    74.45,
+    75.45
+   ],
+   "r": [
+    2.05,
+    2.05
+   ],
+   "disposition": "DESIGNED: despun transfer drum (doors, guards, hatch frames) against the rotating crew-tube collars across the drum running gap (30 mm, Q46 PROTOTYPE): OPEN REQUIREMENT, the drum bearings must hold the gap under spin and thrust, or the gap grows",
+   "zero_allowance_clear": true
+  },
+  {
+   "stationary": "Crew_Vestibule_2_Hatch_Frame_3",
+   "kind": "entry_fixture",
+   "ring": "B",
+   "cells": 21,
+   "rotating": [
+    "Crew_Tube_2_1",
+    "Crew_Tube_2_1_Hatch"
+   ],
+   "x": [
+    74.45,
+    75.45
+   ],
+   "r": [
+    2.05,
+    2.05
+   ],
+   "disposition": "DESIGNED: despun transfer drum (doors, guards, hatch frames) against the rotating crew-tube collars across the drum running gap (30 mm, Q46 PROTOTYPE): OPEN REQUIREMENT, the drum bearings must hold the gap under spin and thrust, or the gap grows",
+   "zero_allowance_clear": true
+  },
+  {
+   "stationary": "Hub1_FLUID_COUPLING_Stator",
+   "kind": "rotor_mechanism",
+   "ring": "A",
+   "cells": 12,
+   "rotating": [
+    "Hub1_FLUID_COUPLING_Rotor",
+    "Hub1_Drum",
+    "Hub1_TOUCHDOWN_B_Rotor",
+    "Prod_RA_EXT_TRAY060_IN_trays"
+   ],
+   "x": [
+    73.05,
+    73.1
+   ],
+   "r": [
+    1.2,
+    1.55
+   ],
+   "disposition": "DESIGNED: rotor interface stator against its own rotor and drum: designed bearing, touchdown and coupling running gaps (15-30 mm, rotor_interface PROTOTYPE), below the 0.10 m deflection/play/assembly allowance by design",
+   "zero_allowance_clear": true
+  },
+  {
+   "stationary": "Hub1_TOUCHDOWN_A_S1",
+   "kind": "rotor_mechanism",
+   "ring": "A",
+   "cells": 16,
+   "rotating": [
+    "Hub1_Drum",
+    "Hub1_TOUCHDOWN_A_Rotor",
+    "Hub1_MAGNETIC_A_Rotor"
+   ],
+   "x": [
+    70.4,
+    70.7
+   ],
+   "r": [
+    1.2,
+    1.3
+   ],
+   "disposition": "DESIGNED: rotor interface stator against its own rotor and drum: designed bearing, touchdown and coupling running gaps (15-30 mm, rotor_interface PROTOTYPE), below the 0.10 m deflection/play/assembly allowance by design",
+   "zero_allowance_clear": true
+  },
+  {
+   "stationary": "Hub1_TOUCHDOWN_A_S2",
+   "kind": "rotor_mechanism",
+   "ring": "A",
+   "cells": 16,
+   "rotating": [
+    "Hub1_Drum",
+    "Hub1_TOUCHDOWN_A_Rotor",
+    "Hub1_MAGNETIC_A_Rotor"
+   ],
+   "x": [
+    70.4,
+    70.7
+   ],
+   "r": [
+    1.2,
+    1.3
+   ],
+   "disposition": "DESIGNED: rotor interface stator against its own rotor and drum: designed bearing, touchdown and coupling running gaps (15-30 mm, rotor_interface PROTOTYPE), below the 0.10 m deflection/play/assembly allowance by design",
+   "zero_allowance_clear": true
+  },
+  {
+   "stationary": "Hub1_TOUCHDOWN_A_S3",
+   "kind": "rotor_mechanism",
+   "ring": "A",
+   "cells": 16,
+   "rotating": [
+    "Hub1_Drum",
+    "Hub1_TOUCHDOWN_A_Rotor",
+    "Hub1_MAGNETIC_A_Rotor"
+   ],
+   "x": [
+    70.4,
+    70.7
+   ],
+   "r": [
+    1.2,
+    1.3
+   ],
+   "disposition": "DESIGNED: rotor interface stator against its own rotor and drum: designed bearing, touchdown and coupling running gaps (15-30 mm, rotor_interface PROTOTYPE), below the 0.10 m deflection/play/assembly allowance by design",
+   "zero_allowance_clear": true
+  },
+  {
+   "stationary": "Hub1_TOUCHDOWN_B_S1",
+   "kind": "rotor_mechanism",
+   "ring": "A",
+   "cells": 16,
+   "rotating": [
+    "Hub1_Drum",
+    "Hub1_TOUCHDOWN_B_Rotor",
+    "Hub1_MAGNETIC_B_Rotor",
+    "Hub1_FLUID_COUPLING_Rotor"
+   ],
+   "x": [
+    72.8,
+    73.1
+   ],
+   "r": [
+    1.2,
+    1.3
+   ],
+   "disposition": "DESIGNED: rotor interface stator against its own rotor and drum: designed bearing, touchdown and coupling running gaps (15-30 mm, rotor_interface PROTOTYPE), below the 0.10 m deflection/play/assembly allowance by design",
+   "zero_allowance_clear": true
+  },
+  {
+   "stationary": "Hub1_TOUCHDOWN_B_S2",
+   "kind": "rotor_mechanism",
+   "ring": "A",
+   "cells": 16,
+   "rotating": [
+    "Hub1_Drum",
+    "Hub1_TOUCHDOWN_B_Rotor",
+    "Hub1_MAGNETIC_B_Rotor",
+    "Hub1_FLUID_COUPLING_Rotor"
+   ],
+   "x": [
+    72.8,
+    73.1
+   ],
+   "r": [
+    1.2,
+    1.3
+   ],
+   "disposition": "DESIGNED: rotor interface stator against its own rotor and drum: designed bearing, touchdown and coupling running gaps (15-30 mm, rotor_interface PROTOTYPE), below the 0.10 m deflection/play/assembly allowance by design",
+   "zero_allowance_clear": true
+  },
+  {
+   "stationary": "Hub1_TOUCHDOWN_B_S3",
+   "kind": "rotor_mechanism",
+   "ring": "A",
+   "cells": 16,
+   "rotating": [
+    "Hub1_Drum",
+    "Hub1_TOUCHDOWN_B_Rotor",
+    "Hub1_MAGNETIC_B_Rotor",
+    "Hub1_FLUID_COUPLING_Rotor"
+   ],
+   "x": [
+    72.8,
+    73.1
+   ],
+   "r": [
+    1.2,
+    1.3
+   ],
+   "disposition": "DESIGNED: rotor interface stator against its own rotor and drum: designed bearing, touchdown and coupling running gaps (15-30 mm, rotor_interface PROTOTYPE), below the 0.10 m deflection/play/assembly allowance by design",
+   "zero_allowance_clear": true
+  },
+  {
+   "stationary": "Hub2_FLUID_COUPLING_Stator",
+   "kind": "rotor_mechanism",
+   "ring": "B",
+   "cells": 12,
+   "rotating": [
+    "Hub2_Drum",
+    "Hub2_FLUID_COUPLING_Rotor",
+    "Prod_RB_EXT_TRAY060_IN_trays",
+    "Hub2_TOUCHDOWN_B_Rotor"
+   ],
+   "x": [
+    79.05,
+    79.1
+   ],
+   "r": [
+    1.2,
+    1.55
+   ],
+   "disposition": "DESIGNED: rotor interface stator against its own rotor and drum: designed bearing, touchdown and coupling running gaps (15-30 mm, rotor_interface PROTOTYPE), below the 0.10 m deflection/play/assembly allowance by design",
+   "zero_allowance_clear": true
+  },
+  {
+   "stationary": "Hub2_TOUCHDOWN_A_S1",
+   "kind": "rotor_mechanism",
+   "ring": "B",
+   "cells": 16,
+   "rotating": [
+    "Hub2_Drum",
+    "Hub2_TOUCHDOWN_A_Rotor",
+    "Hub2_MAGNETIC_A_Rotor"
+   ],
+   "x": [
+    76.4,
+    76.7
+   ],
+   "r": [
+    1.2,
+    1.3
+   ],
+   "disposition": "DESIGNED: rotor interface stator against its own rotor and drum: designed bearing, touchdown and coupling running gaps (15-30 mm, rotor_interface PROTOTYPE), below the 0.10 m deflection/play/assembly allowance by design",
+   "zero_allowance_clear": true
+  },
+  {
+   "stationary": "Hub2_TOUCHDOWN_A_S2",
+   "kind": "rotor_mechanism",
+   "ring": "B",
+   "cells": 16,
+   "rotating": [
+    "Hub2_Drum",
+    "Hub2_TOUCHDOWN_A_Rotor",
+    "Hub2_MAGNETIC_A_Rotor"
+   ],
+   "x": [
+    76.4,
+    76.7
+   ],
+   "r": [
+    1.2,
+    1.3
+   ],
+   "disposition": "DESIGNED: rotor interface stator against its own rotor and drum: designed bearing, touchdown and coupling running gaps (15-30 mm, rotor_interface PROTOTYPE), below the 0.10 m deflection/play/assembly allowance by design",
+   "zero_allowance_clear": true
+  },
+  {
+   "stationary": "Hub2_TOUCHDOWN_A_S3",
+   "kind": "rotor_mechanism",
+   "ring": "B",
+   "cells": 16,
+   "rotating": [
+    "Hub2_Drum",
+    "Hub2_TOUCHDOWN_A_Rotor",
+    "Hub2_MAGNETIC_A_Rotor"
+   ],
+   "x": [
+    76.4,
+    76.7
+   ],
+   "r": [
+    1.2,
+    1.3
+   ],
+   "disposition": "DESIGNED: rotor interface stator against its own rotor and drum: designed bearing, touchdown and coupling running gaps (15-30 mm, rotor_interface PROTOTYPE), below the 0.10 m deflection/play/assembly allowance by design",
+   "zero_allowance_clear": true
+  },
+  {
+   "stationary": "Hub2_TOUCHDOWN_B_S1",
+   "kind": "rotor_mechanism",
+   "ring": "B",
+   "cells": 16,
+   "rotating": [
+    "Hub2_TOUCHDOWN_B_Rotor",
+    "Hub2_Drum",
+    "Hub2_MAGNETIC_B_Rotor",
+    "Hub2_FLUID_COUPLING_Rotor"
+   ],
+   "x": [
+    78.8,
+    79.1
+   ],
+   "r": [
+    1.2,
+    1.3
+   ],
+   "disposition": "DESIGNED: rotor interface stator against its own rotor and drum: designed bearing, touchdown and coupling running gaps (15-30 mm, rotor_interface PROTOTYPE), below the 0.10 m deflection/play/assembly allowance by design",
+   "zero_allowance_clear": true
+  },
+  {
+   "stationary": "Hub2_TOUCHDOWN_B_S2",
+   "kind": "rotor_mechanism",
+   "ring": "B",
+   "cells": 16,
+   "rotating": [
+    "Hub2_TOUCHDOWN_B_Rotor",
+    "Hub2_Drum",
+    "Hub2_MAGNETIC_B_Rotor",
+    "Hub2_FLUID_COUPLING_Rotor"
+   ],
+   "x": [
+    78.8,
+    79.1
+   ],
+   "r": [
+    1.2,
+    1.3
+   ],
+   "disposition": "DESIGNED: rotor interface stator against its own rotor and drum: designed bearing, touchdown and coupling running gaps (15-30 mm, rotor_interface PROTOTYPE), below the 0.10 m deflection/play/assembly allowance by design",
+   "zero_allowance_clear": true
+  },
+  {
+   "stationary": "Hub2_TOUCHDOWN_B_S3",
+   "kind": "rotor_mechanism",
+   "ring": "B",
+   "cells": 16,
+   "rotating": [
+    "Hub2_TOUCHDOWN_B_Rotor",
+    "Hub2_Drum",
+    "Hub2_MAGNETIC_B_Rotor",
+    "Hub2_FLUID_COUPLING_Rotor"
+   ],
+   "x": [
+    78.8,
+    79.1
+   ],
+   "r": [
+    1.2,
+    1.3
+   ],
+   "disposition": "DESIGNED: rotor interface stator against its own rotor and drum: designed bearing, touchdown and coupling running gaps (15-30 mm, rotor_interface PROTOTYPE), below the 0.10 m deflection/play/assembly allowance by design",
+   "zero_allowance_clear": true
+  }
+ ]
+}

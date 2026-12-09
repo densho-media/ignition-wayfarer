@@ -12,7 +12,7 @@ import json
 import os
 from pathlib import Path
 
-ROOT = Path(os.environ.get('PSA_ROOT', '.')).resolve()
+ROOT = Path(os.environ.get('PSA_ROOT', Path(__file__).resolve().parents[2]/'primary-structural-architecture'/'frozen'/'work'/'primary-structural-architecture')).resolve()
 R = ROOT/'results'
 OUT = Path(__file__).resolve().parents[1]/'results'
 DESIGNS = {'MAT2': ('P4_MAT2_WSI11h_byp', '56bcb3c'), 'current materials (control)': ('P4_CUR_WSI11h_byp', '56bcb3c')}
