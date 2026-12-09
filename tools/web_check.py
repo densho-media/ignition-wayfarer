@@ -1564,8 +1564,10 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                 page.send('Page.navigate', {'url': url + 'engineering/fiji-drive/'})
                 if page.wait('!!(window.__fiji && window.__fiji.ready)', 60):
                     page.js("localStorage.setItem('wf-burnstack', JSON.stringify(['probe']))")
+                    page.send('Page.navigate', {'url': url + 'engineering/fusion/'})            # a real page change, then back by its deep link
+                    page.wait('document.readyState === "complete" && !window.__fiji', 60)
                     page.send('Page.navigate', {'url': url + 'engineering/fiji-drive/#crown'})
-                    page.wait('!!(window.__fiji && window.__fiji.ready)', 60)
+                    page.wait('!!(window.__fiji && window.__fiji.ready && window.__fiji.state().tab === "crown")', 60)
                     fj = page.js("(() => { const F = window.__fiji, m = F.data.modes.filter(x => x.departure); "
                                  "const plain = m.flatMap(x => ['departure', 'end'].map(c => F.thrust(x.id, c))).filter(x => !x.fd_s1); "
                                  "const surge = m.flatMap(x => ['departure', 'end'].map(c => F.thrust(x.id, c))).filter(x => x.fd_s1); "

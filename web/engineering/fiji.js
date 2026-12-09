@@ -155,6 +155,7 @@ for (const b of $$('[data-case]')) b.addEventListener('click', () => { ui.mass =
 
 // ---- start ----------------------------------------------------------------------------------------------------------------------
 showCrown(); showThrust();
-const asked = location.hash.slice(1);
-if (['crown', 'thrust'].includes(asked)) tab(asked);
+const fromHash = () => { const h = location.hash.slice(1); if (['engine', 'crown', 'thrust'].includes(h) && h !== ui.tab) tab(h); };
+fromHash();
+addEventListener('hashchange', fromHash);
 window.__fiji = { ready: true, data: D, crown, thrust, trip, setEngines, tab, part, flow, state: () => ({ ...ui }) };
