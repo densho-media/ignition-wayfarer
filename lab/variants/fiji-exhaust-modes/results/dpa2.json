@@ -1,0 +1,2049 @@
+{
+ "variant": "DPA-2 reconfigurable Fiji exhaust assembly (issue #47, program #45)",
+ "status": "CANDIDATE (lab variant; no production change)",
+ "inputs_hash": "1d355552535d58b4",
+ "dpa1_inputs_hash": "1fff304ea7bbaf74",
+ "dpa1_model_base": {
+  "fiji_crown_json": "3940e6e3b638701d",
+  "configuration": "FICTIONAL_PRODUCTION",
+  "baseline": "references/baseline_hardening_reconcile_22"
+ },
+ "assumptions": {
+  "clearance_m": {
+   "value": 0.1,
+   "note": "minimum gap between moving L4 hardware and any fixed part (DPA-1 stroke clearance)",
+   "cls": "CANDIDATE"
+  },
+  "wide_margin_m": {
+   "value": 0.1,
+   "note": "the WIDE pose stops this far short of the computed stroke limit (positioning tolerance and thermal growth)",
+   "cls": "CANDIDATE"
+  },
+  "theta_narrow_deg": {
+   "value": 10.0,
+   "note": "narrow plume half-angle, 90 % jet power inside (D6: display and screening only)",
+   "cls": "CANDIDATE"
+  },
+  "theta_wide_deg": {
+   "value": 30.0,
+   "note": "wide braking plume half-angle, 90 % jet power inside (D6: display and screening only)",
+   "cls": "CANDIDATE"
+  },
+  "plume_r0_m": {
+   "value": 3.0,
+   "note": "plume radius at the L4 plane (DPA-1 candidate)",
+   "cls": "CANDIDATE"
+  },
+  "plume_display_len_m": {
+   "value": 140.0,
+   "note": "drawn plume length aft of the L4 plane (display only; a real plume has no edge)",
+   "cls": "CANDIDATE"
+  },
+  "flip_window_s": {
+   "value": 300.0,
+   "note": "engines-off flip at cruise (DPA-1 / dust-impacts value)",
+   "cls": "CANDIDATE"
+  },
+  "t_unlatch_s": {
+   "value": 20.0,
+   "note": "release eight latch pins (carriage held by the strut brakes)",
+   "cls": "CANDIDATE"
+  },
+  "t_travel_s": {
+   "value": 120.0,
+   "note": "carriage travel over the full stroke (about 8 mm/s, quasi-static)",
+   "cls": "CANDIDATE"
+  },
+  "t_latch_s": {
+   "value": 20.0,
+   "note": "engage eight latch pins at the new station",
+   "cls": "CANDIDATE"
+  },
+  "t_verify_s": {
+   "value": 30.0,
+   "note": "position, latch and field-map check before thrust is permitted",
+   "cls": "CANDIDATE"
+  },
+  "endpoint_tolerance_m": {
+   "value": 0.005,
+   "note": "carriage must be within this of a latch station before its pins can engage",
+   "cls": "CANDIDATE"
+  },
+  "strut_min_overlap_frac": {
+   "value": 0.25,
+   "note": "telescoping strut: inner rod kept inside the sleeve by at least this share of the closed length",
+   "cls": "CANDIDATE"
+  }
+ },
+ "moving_set": {
+  "count": 39,
+  "roles": {
+   "carriage": 27,
+   "strut": 8,
+   "service": 4
+  },
+  "parts": {
+   "carriage": [
+    "VTX_L4_Armour_01",
+    "VTX_L4_Armour_02",
+    "VTX_L4_Armour_03",
+    "VTX_L4_Armour_04",
+    "VTX_L4_Armour_05",
+    "VTX_L4_Armour_06",
+    "VTX_L4_Armour_07",
+    "VTX_L4_Armour_08",
+    "VTX_L4_Winding",
+    "VTX_L4_Segment_01",
+    "VTX_L4_Segment_02",
+    "VTX_L4_Segment_03",
+    "VTX_L4_Segment_04",
+    "VTX_L4_Segment_05",
+    "VTX_L4_Segment_06",
+    "VTX_L4_Segment_07",
+    "VTX_L4_Segment_08",
+    "VTX_L4_Joint_01",
+    "VTX_L4_Joint_02",
+    "VTX_L4_Joint_03",
+    "VTX_L4_Joint_04",
+    "VTX_L4_Joint_05",
+    "VTX_L4_Joint_06",
+    "VTX_L4_Joint_07",
+    "VTX_L4_Joint_08",
+    "VTX_L4_Lead_Turret",
+    "VTX_L4_Armour_Header"
+   ],
+   "strut": [
+    "VTX_Loop_Seat_L4_1",
+    "VTX_Loop_Seat_L4_2",
+    "VTX_Loop_Seat_L4_3",
+    "VTX_Loop_Seat_L4_4",
+    "VTX_Loop_Seat_L4_5",
+    "VTX_Loop_Seat_L4_6",
+    "VTX_Loop_Seat_L4_7",
+    "VTX_Loop_Seat_L4_8"
+   ],
+   "service": [
+    "VTX_L4_Lead_Branch",
+    "VTX_L4_Cryo_Branch",
+    "VTX_L4_Lithium_Supply_Jumper",
+    "VTX_L4_Lithium_Return_Jumper"
+   ]
+  },
+  "fixed_guide": "VTX_Cage_Hoop_L4 and VTX_Cage_Longeron_1..8 (unchanged)",
+  "cls": "MODEL"
+ },
+ "stroke": {
+  "limit_m": 1.09,
+  "limiting_moving": "VTX_L4_Lead_Turret",
+  "limiting_fixed": "VTX_Cage_Hoop_L4",
+  "gap_at_rest_m": 0.98,
+  "pair_at_rest": [
+   "VTX_L4_Joint_01",
+   "VTX_Cage_Hoop_L4"
+  ],
+  "l3_only_limit_m": 1.4556,
+  "hoop_inner_r": 10.8269,
+  "coil_outer_r": 10.57,
+  "coil_hoop_radial_gap_m": 0.2569,
+  "dpa1_coil_vs_l3_m": 1.456,
+  "wide_m": 0.99,
+  "cls": "MODEL + CANDIDATE margin",
+  "note": "The lead turret (r to 10.93 m) reaches cage hoop L4 (inner r 10.83 m) before the coil reaches L3; the coil body itself passes inside the hoop with 0.26 m radial gap. WIDE is the limit less the margin, rounded down to 1 cm."
+ },
+ "sweep": [
+  {
+   "stroke_m": 0.0,
+   "min_gap_m": 0.98,
+   "pair": [
+    "VTX_L4_Joint_01",
+    "VTX_Cage_Hoop_L4"
+   ]
+  },
+  {
+   "stroke_m": 0.198,
+   "min_gap_m": 0.782,
+   "pair": [
+    "VTX_L4_Joint_01",
+    "VTX_Cage_Hoop_L4"
+   ]
+  },
+  {
+   "stroke_m": 0.396,
+   "min_gap_m": 0.584,
+   "pair": [
+    "VTX_L4_Joint_01",
+    "VTX_Cage_Hoop_L4"
+   ]
+  },
+  {
+   "stroke_m": 0.594,
+   "min_gap_m": 0.386,
+   "pair": [
+    "VTX_L4_Joint_01",
+    "VTX_Cage_Hoop_L4"
+   ]
+  },
+  {
+   "stroke_m": 0.792,
+   "min_gap_m": 0.2569,
+   "pair": [
+    "VTX_L4_Joint_08",
+    "VTX_Cage_Hoop_L4"
+   ]
+  },
+  {
+   "stroke_m": 0.99,
+   "min_gap_m": 0.21,
+   "pair": [
+    "VTX_L4_Lead_Turret",
+    "VTX_Cage_Hoop_L4"
+   ]
+  }
+ ],
+ "struts": {
+  "count": 8,
+  "length_narrow_m": 2.0969,
+  "length_wide_m": 1.1904,
+  "stroke_ratio": 0.5677,
+  "stages": 3,
+  "reach_m": 2.9759,
+  "incline_narrow_deg": 17.4844,
+  "incline_wide_deg": 31.9544,
+  "note": "The seats lean outward from the coil to the hoop. As the coil moves forward they steepen toward radial and shorten; a telescoping strut (stages as listed) with a brake carries them (CANDIDATE). Struts guide and hold position; the eight latch pins carry thrust."
+ },
+ "services": [
+  {
+   "name": "VTX_L4_Lead_Branch",
+   "category": "ELECTRICAL",
+   "length_m": 4.6755,
+   "slack_needed_m": 0.99,
+   "note": "fixed at the hoop end; the carriage end moves with the coil; the existing loop (jumpers) or a new service loop takes the stroke"
+  },
+  {
+   "name": "VTX_L4_Cryo_Branch",
+   "category": "CRYOGENIC",
+   "length_m": 4.1804,
+   "slack_needed_m": 0.99,
+   "note": "fixed at the hoop end; the carriage end moves with the coil; the existing loop (jumpers) or a new service loop takes the stroke"
+  },
+  {
+   "name": "VTX_L4_Lithium_Supply_Jumper",
+   "category": "HOT_THERMAL",
+   "length_m": 3.6996,
+   "slack_needed_m": 0.99,
+   "note": "fixed at the hoop end; the carriage end moves with the coil; the existing loop (jumpers) or a new service loop takes the stroke"
+  },
+  {
+   "name": "VTX_L4_Lithium_Return_Jumper",
+   "category": "HOT_THERMAL",
+   "length_m": 3.6996,
+   "slack_needed_m": 0.99,
+   "note": "fixed at the hoop end; the carriage end moves with the coil; the existing loop (jumpers) or a new service loop takes the stroke"
+  }
+ ],
+ "envelope": {
+  "engine_aft_narrow": -31.87,
+  "engine_aft_wide": -30.88,
+  "fixed_aft": -29.55,
+  "max_radius_unchanged": true,
+  "ship_length_narrow_m": 389.69,
+  "ship_envelope_m": 390.0,
+  "note": "Retraction moves hardware forward only: the ship gets shorter, never longer; the radial envelope is unchanged."
+ },
+ "poses": {
+  "NARROW": {
+   "stroke_m": 0.0,
+   "l4_plane_engine_x": -31.2,
+   "theta_deg": 10.0,
+   "plume_profile": [
+    [
+     -30.7,
+     2.4
+    ],
+    [
+     -31.2,
+     3.0
+    ],
+    [
+     -52.2,
+     6.7029
+    ],
+    [
+     -171.2,
+     27.6858
+    ]
+   ],
+   "clearance": {
+    "stroke_m": 0.0,
+    "min_gap_m": 0.98,
+    "pair": [
+     "VTX_L4_Joint_01",
+     "VTX_Cage_Hoop_L4"
+    ]
+   },
+   "engines": [
+    {
+     "engine": "N1",
+     "l4_centre": [
+      -199.0248,
+      17.7405,
+      17.7405
+     ],
+     "axis": [
+      0.9994,
+      -0.0247,
+      -0.0247
+     ],
+     "exhaust_dir": [
+      -0.9994,
+      0.0247,
+      0.0247
+     ]
+    },
+    {
+     "engine": "N2",
+     "l4_centre": [
+      -199.0248,
+      -17.7405,
+      17.7405
+     ],
+     "axis": [
+      0.9994,
+      0.0247,
+      -0.0247
+     ],
+     "exhaust_dir": [
+      -0.9994,
+      -0.0247,
+      0.0247
+     ]
+    },
+    {
+     "engine": "N3",
+     "l4_centre": [
+      -199.0248,
+      17.7405,
+      -17.7405
+     ],
+     "axis": [
+      0.9994,
+      -0.0247,
+      0.0247
+     ],
+     "exhaust_dir": [
+      -0.9994,
+      0.0247,
+      -0.0247
+     ]
+    },
+    {
+     "engine": "N4",
+     "l4_centre": [
+      -199.0248,
+      -17.7405,
+      -17.7405
+     ],
+     "axis": [
+      0.9994,
+      0.0247,
+      0.0247
+     ],
+     "exhaust_dir": [
+      -0.9994,
+      -0.0247,
+      -0.0247
+     ]
+    }
+   ]
+  },
+  "WIDE": {
+   "stroke_m": 0.99,
+   "l4_plane_engine_x": -30.21,
+   "theta_deg": 30.0,
+   "plume_profile": [
+    [
+     -29.71,
+     2.4
+    ],
+    [
+     -30.21,
+     3.0
+    ],
+    [
+     -51.21,
+     15.1244
+    ],
+    [
+     -170.21,
+     83.829
+    ]
+   ],
+   "clearance": {
+    "stroke_m": 0.99,
+    "min_gap_m": 0.21,
+    "pair": [
+     "VTX_L4_Lead_Turret",
+     "VTX_Cage_Hoop_L4"
+    ]
+   },
+   "engines": [
+    {
+     "engine": "N1",
+     "l4_centre": [
+      -198.0354,
+      17.7161,
+      17.7161
+     ],
+     "axis": [
+      0.9994,
+      -0.0247,
+      -0.0247
+     ],
+     "exhaust_dir": [
+      -0.9994,
+      0.0247,
+      0.0247
+     ]
+    },
+    {
+     "engine": "N2",
+     "l4_centre": [
+      -198.0354,
+      -17.7161,
+      17.7161
+     ],
+     "axis": [
+      0.9994,
+      0.0247,
+      -0.0247
+     ],
+     "exhaust_dir": [
+      -0.9994,
+      -0.0247,
+      0.0247
+     ]
+    },
+    {
+     "engine": "N3",
+     "l4_centre": [
+      -198.0354,
+      17.7161,
+      -17.7161
+     ],
+     "axis": [
+      0.9994,
+      -0.0247,
+      0.0247
+     ],
+     "exhaust_dir": [
+      -0.9994,
+      0.0247,
+      -0.0247
+     ]
+    },
+    {
+     "engine": "N4",
+     "l4_centre": [
+      -198.0354,
+      -17.7161,
+      -17.7161
+     ],
+     "axis": [
+      0.9994,
+      0.0247,
+      0.0247
+     ],
+     "exhaust_dir": [
+      -0.9994,
+      -0.0247,
+      -0.0247
+     ]
+    }
+   ]
+  },
+  "MID": {
+   "stroke_m": 0.495,
+   "l4_plane_engine_x": -30.705,
+   "theta_deg": null,
+   "plume_profile": null,
+   "clearance": {
+    "stroke_m": 0.495,
+    "min_gap_m": 0.485,
+    "pair": [
+     "VTX_L4_Joint_01",
+     "VTX_Cage_Hoop_L4"
+    ]
+   },
+   "engines": [
+    {
+     "engine": "N1",
+     "l4_centre": [
+      -198.5301,
+      17.7283,
+      17.7283
+     ],
+     "axis": [
+      0.9994,
+      -0.0247,
+      -0.0247
+     ],
+     "exhaust_dir": [
+      -0.9994,
+      0.0247,
+      0.0247
+     ]
+    },
+    {
+     "engine": "N2",
+     "l4_centre": [
+      -198.5301,
+      -17.7283,
+      17.7283
+     ],
+     "axis": [
+      0.9994,
+      0.0247,
+      -0.0247
+     ],
+     "exhaust_dir": [
+      -0.9994,
+      -0.0247,
+      0.0247
+     ]
+    },
+    {
+     "engine": "N3",
+     "l4_centre": [
+      -198.5301,
+      17.7283,
+      -17.7283
+     ],
+     "axis": [
+      0.9994,
+      -0.0247,
+      0.0247
+     ],
+     "exhaust_dir": [
+      -0.9994,
+      0.0247,
+      -0.0247
+     ]
+    },
+    {
+     "engine": "N4",
+     "l4_centre": [
+      -198.5301,
+      -17.7283,
+      -17.7283
+     ],
+     "axis": [
+      0.9994,
+      0.0247,
+      0.0247
+     ],
+     "exhaust_dir": [
+      -0.9994,
+      -0.0247,
+      -0.0247
+     ]
+    }
+   ]
+  }
+ },
+ "directions": [
+  {
+   "state": "DOCKED / STOWED",
+   "body_axis": [
+    1,
+    0,
+    0
+   ],
+   "thrust_on_ship": null,
+   "exhaust": null,
+   "velocity": null,
+   "incoming_dust": null,
+   "l4_pose": "NARROW",
+   "plume": "OFF",
+   "leading_face": "broadside / none",
+   "plume_runs_with_velocity": false
+  },
+  {
+   "state": "ACCELERATION",
+   "body_axis": [
+    1,
+    0,
+    0
+   ],
+   "thrust_on_ship": [
+    1,
+    0,
+    0
+   ],
+   "exhaust": [
+    -1,
+    0,
+    0
+   ],
+   "velocity": [
+    1,
+    0,
+    0
+   ],
+   "incoming_dust": [
+    -1,
+    0,
+    0
+   ],
+   "l4_pose": "NARROW",
+   "plume": "NARROW",
+   "leading_face": "Brow (bow first)",
+   "plume_runs_with_velocity": false
+  },
+  {
+   "state": "COAST",
+   "body_axis": [
+    1,
+    0,
+    0
+   ],
+   "thrust_on_ship": null,
+   "exhaust": null,
+   "velocity": [
+    1,
+    0,
+    0
+   ],
+   "incoming_dust": [
+    -1,
+    0,
+    0
+   ],
+   "l4_pose": "NARROW",
+   "plume": "OFF",
+   "leading_face": "Brow (bow first)",
+   "plume_runs_with_velocity": false
+  },
+  {
+   "state": "FLIP",
+   "body_axis": [
+    1,
+    0,
+    0
+   ],
+   "thrust_on_ship": null,
+   "exhaust": null,
+   "velocity": null,
+   "incoming_dust": null,
+   "l4_pose": "TRANSIT_TO_WIDE",
+   "plume": "OFF",
+   "leading_face": "broadside",
+   "plume_runs_with_velocity": false
+  },
+  {
+   "state": "BRAKING",
+   "body_axis": [
+    1,
+    0,
+    0
+   ],
+   "thrust_on_ship": [
+    1,
+    0,
+    0
+   ],
+   "exhaust": [
+    -1,
+    0,
+    0
+   ],
+   "velocity": [
+    -1,
+    0,
+    0
+   ],
+   "incoming_dust": [
+    1,
+    0,
+    0
+   ],
+   "l4_pose": "WIDE",
+   "plume": "WIDE",
+   "leading_face": "engine fronts and stern disc (engine first)",
+   "plume_runs_with_velocity": true
+  },
+  {
+   "state": "BRAKING, FD-DPA-P declined",
+   "body_axis": [
+    1,
+    0,
+    0
+   ],
+   "thrust_on_ship": [
+    1,
+    0,
+    0
+   ],
+   "exhaust": [
+    -1,
+    0,
+    0
+   ],
+   "velocity": [
+    -1,
+    0,
+    0
+   ],
+   "incoming_dust": [
+    1,
+    0,
+    0
+   ],
+   "l4_pose": "NARROW",
+   "plume": "NARROW",
+   "leading_face": "engine fronts and stern disc (engine first)",
+   "plume_runs_with_velocity": true
+  },
+  {
+   "state": "POST-BRAKE / REST",
+   "body_axis": [
+    1,
+    0,
+    0
+   ],
+   "thrust_on_ship": null,
+   "exhaust": null,
+   "velocity": null,
+   "incoming_dust": null,
+   "l4_pose": "TRANSIT_TO_NARROW",
+   "plume": "OFF",
+   "leading_face": "broadside / none",
+   "plume_runs_with_velocity": false
+  }
+ ],
+ "states": [
+  {
+   "id": "NARROW_LATCHED",
+   "stroke": "0",
+   "latch": "LATCHED",
+   "thrust": "permitted",
+   "plume": "NARROW",
+   "note": "The released production pose. Default and safe state."
+  },
+  {
+   "id": "UNLATCHING",
+   "stroke": "0",
+   "latch": "FREE",
+   "thrust": "inhibited",
+   "plume": "OFF",
+   "note": "Pins withdraw; strut brakes hold the carriage."
+  },
+  {
+   "id": "TRANSIT_TO_WIDE",
+   "stroke": "0 -> WIDE",
+   "latch": "FREE",
+   "thrust": "inhibited",
+   "plume": "OFF",
+   "note": "Carriage drives forward on the struts, engines off."
+  },
+  {
+   "id": "WIDE_LATCHED",
+   "stroke": "WIDE",
+   "latch": "LATCHED",
+   "thrust": "permitted",
+   "plume": "WIDE",
+   "note": "Braking pose (FD-DPA-P candidate). Thrust 0.94 of narrow."
+  },
+  {
+   "id": "TRANSIT_TO_NARROW",
+   "stroke": "WIDE -> 0",
+   "latch": "FREE",
+   "thrust": "inhibited",
+   "plume": "OFF",
+   "note": "Return for acceleration, docking, service."
+  },
+  {
+   "id": "FAULT_HELD",
+   "stroke": "any",
+   "latch": "BRAKED",
+   "thrust": "inhibited",
+   "plume": "OFF",
+   "note": "Drive or position fault mid-stroke: strut brakes hold. Recovery: drive to the nearer latch station on the backup drive; else the engine is safed and the ship flies the DPA-1 engine-out case."
+  },
+  {
+   "id": "FAULT_LATCHED",
+   "stroke": "0 or WIDE",
+   "latch": "LATCHED",
+   "thrust": "permitted (that pose)",
+   "plume": "as latched",
+   "note": "A transit that cannot start: the engine stays latched where it is and keeps thrusting in that pose."
+  },
+  {
+   "id": "LATCH_UNCONFIRMED",
+   "stroke": "0 or WIDE",
+   "latch": "PARTIAL",
+   "thrust": "inhibited (that engine)",
+   "plume": "OFF",
+   "note": "Fewer than eight pins confirmed: the engine is not lit; its diagonal partner is safed with it to keep the thrust central (DPA-1 engine-out pair)."
+  },
+  {
+   "id": "POWER_LOSS",
+   "stroke": "any",
+   "latch": "as is",
+   "thrust": "down",
+   "plume": "OFF",
+   "note": "Pins are spring-engaged and powered open, struts brake on loss of power: the carriage cannot move uncommanded. Field decay with the engines down (stored energy OPEN, OD-018)."
+  }
+ ],
+ "interlocks": [
+  "Thrust permitted only with eight pins confirmed and the carriage within the endpoint tolerance of a latch station.",
+  "Carriage drive permitted only at zero engine thrust and with the L4 coil current at its standby value (field forces on the coil OPEN).",
+  "All four engines in the same pose before thrust; a mixed pose is a fault (thrust imbalance below), except the deliberate diagonal pair.",
+  "Pose changes in the engines-off flip window, or with the ship at rest; never during a burn.",
+  "Docking, EVA and engine removal: NARROW_LATCHED (the released geometry and the removal path)."
+ ],
+ "sequence": {
+  "steps": [
+   {
+    "step": "engines off, cut-off confirmed",
+    "t_end_s": 0.0,
+    "state": "NARROW_LATCHED"
+   },
+   {
+    "step": "unlatch",
+    "t_end_s": 20.0,
+    "state": "UNLATCHING"
+   },
+   {
+    "step": "travel to WIDE",
+    "t_end_s": 140.0,
+    "state": "TRANSIT_TO_WIDE"
+   },
+   {
+    "step": "latch",
+    "t_end_s": 160.0,
+    "state": "WIDE_LATCHED"
+   },
+   {
+    "step": "verify",
+    "t_end_s": 190.0,
+    "state": "WIDE_LATCHED"
+   }
+  ],
+  "total_s": 190.0,
+  "window_s": 300.0,
+  "margin_s": 110.0,
+  "rate_mm_s": 8.25,
+  "note": "CANDIDATE timing inside the flip; the flip attitude manoeuvre and the pose change run together (attitude control by the CMGs/RCS, engines off)."
+ },
+ "replay": {
+  "fps": 24,
+  "frames": [
+   1,
+   290
+  ],
+  "phases": [
+   {
+    "first": 1,
+    "last": 48,
+    "phase": "ACCELERATION",
+    "caption": "ACCELERATION, bow first. L4 NARROW and latched. White plume (10 deg display). Thrust +X, velocity +X."
+   },
+   {
+    "first": 49,
+    "last": 60,
+    "phase": "CUT-OFF",
+    "caption": "ENGINES OFF. Cut-off confirmed: the L4 carriage may now move. It never moves under thrust."
+   },
+   {
+    "first": 61,
+    "last": 72,
+    "phase": "UNLATCH",
+    "caption": "FLIP begins (engines off, 300 s window). Eight latch pins release; the strut brakes hold the carriage."
+   },
+   {
+    "first": 73,
+    "last": 132,
+    "phase": "TRANSIT",
+    "caption": "The L4 carriage travels 0.99 m forward toward L3 on telescoping struts. The ship turns: velocity swings in the body frame."
+   },
+   {
+    "first": 133,
+    "last": 156,
+    "phase": "LATCH + VERIFY",
+    "caption": "Pins engage at the WIDE station; position and field check. The pose change takes 190 s of the 300 s flip."
+   },
+   {
+    "first": 157,
+    "last": 240,
+    "phase": "BRAKING",
+    "caption": "BRAKING, engine first: thrust +X, velocity -X. Cyan wide plume = proposed Fiction Delta FD-DPA-P: protection OPEN, no credit. Thrust 0.94 of narrow."
+   },
+   {
+    "first": 250,
+    "last": 266,
+    "phase": "FAULT_HELD",
+    "caption": "FAULT: N1 stopped mid-stroke in the flip. Strut brakes hold it (red); N1 and its diagonal N4 are safed. N2 and N3 brake wide as the engine-out pair: half thrust, braking time x2."
+   },
+   {
+    "first": 267,
+    "last": 290,
+    "phase": "SAFE",
+    "caption": "SAFE STATE for docking, EVA, service and power-loss recovery: all four NARROW and latched, the released production pose."
+   }
+  ],
+  "keyframes": [
+   {
+    "frame": 1,
+    "phase": "ACCELERATION",
+    "velocity_body_deg": 0.0,
+    "thrusting": true,
+    "engines": {
+     "N1": {
+      "stroke_frac": 0.0,
+      "stroke_m": 0.0,
+      "lamp": "LATCHED",
+      "plume": "NARROW"
+     },
+     "N2": {
+      "stroke_frac": 0.0,
+      "stroke_m": 0.0,
+      "lamp": "LATCHED",
+      "plume": "NARROW"
+     },
+     "N3": {
+      "stroke_frac": 0.0,
+      "stroke_m": 0.0,
+      "lamp": "LATCHED",
+      "plume": "NARROW"
+     },
+     "N4": {
+      "stroke_frac": 0.0,
+      "stroke_m": 0.0,
+      "lamp": "LATCHED",
+      "plume": "NARROW"
+     }
+    }
+   },
+   {
+    "frame": 48,
+    "phase": "ACCELERATION",
+    "velocity_body_deg": 0.0,
+    "thrusting": true,
+    "engines": {
+     "N1": {
+      "stroke_frac": 0.0,
+      "stroke_m": 0.0,
+      "lamp": "LATCHED",
+      "plume": "NARROW"
+     },
+     "N2": {
+      "stroke_frac": 0.0,
+      "stroke_m": 0.0,
+      "lamp": "LATCHED",
+      "plume": "NARROW"
+     },
+     "N3": {
+      "stroke_frac": 0.0,
+      "stroke_m": 0.0,
+      "lamp": "LATCHED",
+      "plume": "NARROW"
+     },
+     "N4": {
+      "stroke_frac": 0.0,
+      "stroke_m": 0.0,
+      "lamp": "LATCHED",
+      "plume": "NARROW"
+     }
+    }
+   },
+   {
+    "frame": 49,
+    "phase": "CUT-OFF",
+    "velocity_body_deg": 0.0,
+    "thrusting": false,
+    "engines": {
+     "N1": {
+      "stroke_frac": 0.0,
+      "stroke_m": 0.0,
+      "lamp": "LATCHED",
+      "plume": "OFF"
+     },
+     "N2": {
+      "stroke_frac": 0.0,
+      "stroke_m": 0.0,
+      "lamp": "LATCHED",
+      "plume": "OFF"
+     },
+     "N3": {
+      "stroke_frac": 0.0,
+      "stroke_m": 0.0,
+      "lamp": "LATCHED",
+      "plume": "OFF"
+     },
+     "N4": {
+      "stroke_frac": 0.0,
+      "stroke_m": 0.0,
+      "lamp": "LATCHED",
+      "plume": "OFF"
+     }
+    }
+   },
+   {
+    "frame": 60,
+    "phase": "CUT-OFF",
+    "velocity_body_deg": 0.0,
+    "thrusting": false,
+    "engines": {
+     "N1": {
+      "stroke_frac": 0.0,
+      "stroke_m": 0.0,
+      "lamp": "LATCHED",
+      "plume": "OFF"
+     },
+     "N2": {
+      "stroke_frac": 0.0,
+      "stroke_m": 0.0,
+      "lamp": "LATCHED",
+      "plume": "OFF"
+     },
+     "N3": {
+      "stroke_frac": 0.0,
+      "stroke_m": 0.0,
+      "lamp": "LATCHED",
+      "plume": "OFF"
+     },
+     "N4": {
+      "stroke_frac": 0.0,
+      "stroke_m": 0.0,
+      "lamp": "LATCHED",
+      "plume": "OFF"
+     }
+    }
+   },
+   {
+    "frame": 61,
+    "phase": "UNLATCH",
+    "velocity_body_deg": 0.0,
+    "thrusting": false,
+    "engines": {
+     "N1": {
+      "stroke_frac": 0.0,
+      "stroke_m": 0.0,
+      "lamp": "FREE",
+      "plume": "OFF"
+     },
+     "N2": {
+      "stroke_frac": 0.0,
+      "stroke_m": 0.0,
+      "lamp": "FREE",
+      "plume": "OFF"
+     },
+     "N3": {
+      "stroke_frac": 0.0,
+      "stroke_m": 0.0,
+      "lamp": "FREE",
+      "plume": "OFF"
+     },
+     "N4": {
+      "stroke_frac": 0.0,
+      "stroke_m": 0.0,
+      "lamp": "FREE",
+      "plume": "OFF"
+     }
+    }
+   },
+   {
+    "frame": 72,
+    "phase": "UNLATCH",
+    "velocity_body_deg": 6.681,
+    "thrusting": false,
+    "engines": {
+     "N1": {
+      "stroke_frac": 0.0,
+      "stroke_m": 0.0,
+      "lamp": "FREE",
+      "plume": "OFF"
+     },
+     "N2": {
+      "stroke_frac": 0.0,
+      "stroke_m": 0.0,
+      "lamp": "FREE",
+      "plume": "OFF"
+     },
+     "N3": {
+      "stroke_frac": 0.0,
+      "stroke_m": 0.0,
+      "lamp": "FREE",
+      "plume": "OFF"
+     },
+     "N4": {
+      "stroke_frac": 0.0,
+      "stroke_m": 0.0,
+      "lamp": "FREE",
+      "plume": "OFF"
+     }
+    }
+   },
+   {
+    "frame": 73,
+    "phase": "TRANSIT",
+    "velocity_body_deg": 7.8905,
+    "thrusting": false,
+    "engines": {
+     "N1": {
+      "stroke_frac": 0.0,
+      "stroke_m": 0.0,
+      "lamp": "FREE",
+      "plume": "OFF"
+     },
+     "N2": {
+      "stroke_frac": 0.0,
+      "stroke_m": 0.0,
+      "lamp": "FREE",
+      "plume": "OFF"
+     },
+     "N3": {
+      "stroke_frac": 0.0,
+      "stroke_m": 0.0,
+      "lamp": "FREE",
+      "plume": "OFF"
+     },
+     "N4": {
+      "stroke_frac": 0.0,
+      "stroke_m": 0.0,
+      "lamp": "FREE",
+      "plume": "OFF"
+     }
+    }
+   },
+   {
+    "frame": 77,
+    "phase": "TRANSIT",
+    "velocity_body_deg": 13.5976,
+    "thrusting": false,
+    "engines": {
+     "N1": {
+      "stroke_frac": 0.0132,
+      "stroke_m": 0.013,
+      "lamp": "FREE",
+      "plume": "OFF"
+     },
+     "N2": {
+      "stroke_frac": 0.0132,
+      "stroke_m": 0.013,
+      "lamp": "FREE",
+      "plume": "OFF"
+     },
+     "N3": {
+      "stroke_frac": 0.0132,
+      "stroke_m": 0.013,
+      "lamp": "FREE",
+      "plume": "OFF"
+     },
+     "N4": {
+      "stroke_frac": 0.0132,
+      "stroke_m": 0.013,
+      "lamp": "FREE",
+      "plume": "OFF"
+     }
+    }
+   },
+   {
+    "frame": 81,
+    "phase": "TRANSIT",
+    "velocity_body_deg": 20.5744,
+    "thrusting": false,
+    "engines": {
+     "N1": {
+      "stroke_frac": 0.0502,
+      "stroke_m": 0.0497,
+      "lamp": "FREE",
+      "plume": "OFF"
+     },
+     "N2": {
+      "stroke_frac": 0.0502,
+      "stroke_m": 0.0497,
+      "lamp": "FREE",
+      "plume": "OFF"
+     },
+     "N3": {
+      "stroke_frac": 0.0502,
+      "stroke_m": 0.0497,
+      "lamp": "FREE",
+      "plume": "OFF"
+     },
+     "N4": {
+      "stroke_frac": 0.0502,
+      "stroke_m": 0.0497,
+      "lamp": "FREE",
+      "plume": "OFF"
+     }
+    }
+   },
+   {
+    "frame": 85,
+    "phase": "TRANSIT",
+    "velocity_body_deg": 28.6598,
+    "thrusting": false,
+    "engines": {
+     "N1": {
+      "stroke_frac": 0.1073,
+      "stroke_m": 0.1062,
+      "lamp": "FREE",
+      "plume": "OFF"
+     },
+     "N2": {
+      "stroke_frac": 0.1073,
+      "stroke_m": 0.1062,
+      "lamp": "FREE",
+      "plume": "OFF"
+     },
+     "N3": {
+      "stroke_frac": 0.1073,
+      "stroke_m": 0.1062,
+      "lamp": "FREE",
+      "plume": "OFF"
+     },
+     "N4": {
+      "stroke_frac": 0.1073,
+      "stroke_m": 0.1062,
+      "lamp": "FREE",
+      "plume": "OFF"
+     }
+    }
+   },
+   {
+    "frame": 89,
+    "phase": "TRANSIT",
+    "velocity_body_deg": 37.6924,
+    "thrusting": false,
+    "engines": {
+     "N1": {
+      "stroke_frac": 0.1807,
+      "stroke_m": 0.1789,
+      "lamp": "FREE",
+      "plume": "OFF"
+     },
+     "N2": {
+      "stroke_frac": 0.1807,
+      "stroke_m": 0.1789,
+      "lamp": "FREE",
+      "plume": "OFF"
+     },
+     "N3": {
+      "stroke_frac": 0.1807,
+      "stroke_m": 0.1789,
+      "lamp": "FREE",
+      "plume": "OFF"
+     },
+     "N4": {
+      "stroke_frac": 0.1807,
+      "stroke_m": 0.1789,
+      "lamp": "FREE",
+      "plume": "OFF"
+     }
+    }
+   },
+   {
+    "frame": 93,
+    "phase": "TRANSIT",
+    "velocity_body_deg": 47.511,
+    "thrusting": false,
+    "engines": {
+     "N1": {
+      "stroke_frac": 0.2668,
+      "stroke_m": 0.2642,
+      "lamp": "FREE",
+      "plume": "OFF"
+     },
+     "N2": {
+      "stroke_frac": 0.2668,
+      "stroke_m": 0.2642,
+      "lamp": "FREE",
+      "plume": "OFF"
+     },
+     "N3": {
+      "stroke_frac": 0.2668,
+      "stroke_m": 0.2642,
+      "lamp": "FREE",
+      "plume": "OFF"
+     },
+     "N4": {
+      "stroke_frac": 0.2668,
+      "stroke_m": 0.2642,
+      "lamp": "FREE",
+      "plume": "OFF"
+     }
+    }
+   },
+   {
+    "frame": 97,
+    "phase": "TRANSIT",
+    "velocity_body_deg": 57.9544,
+    "thrusting": false,
+    "engines": {
+     "N1": {
+      "stroke_frac": 0.3618,
+      "stroke_m": 0.3582,
+      "lamp": "FREE",
+      "plume": "OFF"
+     },
+     "N2": {
+      "stroke_frac": 0.3618,
+      "stroke_m": 0.3582,
+      "lamp": "FREE",
+      "plume": "OFF"
+     },
+     "N3": {
+      "stroke_frac": 0.3618,
+      "stroke_m": 0.3582,
+      "lamp": "FREE",
+      "plume": "OFF"
+     },
+     "N4": {
+      "stroke_frac": 0.3618,
+      "stroke_m": 0.3582,
+      "lamp": "FREE",
+      "plume": "OFF"
+     }
+    }
+   },
+   {
+    "frame": 101,
+    "phase": "TRANSIT",
+    "velocity_body_deg": 68.8614,
+    "thrusting": false,
+    "engines": {
+     "N1": {
+      "stroke_frac": 0.4619,
+      "stroke_m": 0.4573,
+      "lamp": "FREE",
+      "plume": "OFF"
+     },
+     "N2": {
+      "stroke_frac": 0.4619,
+      "stroke_m": 0.4573,
+      "lamp": "FREE",
+      "plume": "OFF"
+     },
+     "N3": {
+      "stroke_frac": 0.4619,
+      "stroke_m": 0.4573,
+      "lamp": "FREE",
+      "plume": "OFF"
+     },
+     "N4": {
+      "stroke_frac": 0.4619,
+      "stroke_m": 0.4573,
+      "lamp": "FREE",
+      "plume": "OFF"
+     }
+    }
+   },
+   {
+    "frame": 105,
+    "phase": "TRANSIT",
+    "velocity_body_deg": 80.0706,
+    "thrusting": false,
+    "engines": {
+     "N1": {
+      "stroke_frac": 0.5634,
+      "stroke_m": 0.5578,
+      "lamp": "FREE",
+      "plume": "OFF"
+     },
+     "N2": {
+      "stroke_frac": 0.5634,
+      "stroke_m": 0.5578,
+      "lamp": "FREE",
+      "plume": "OFF"
+     },
+     "N3": {
+      "stroke_frac": 0.5634,
+      "stroke_m": 0.5578,
+      "lamp": "FREE",
+      "plume": "OFF"
+     },
+     "N4": {
+      "stroke_frac": 0.5634,
+      "stroke_m": 0.5578,
+      "lamp": "FREE",
+      "plume": "OFF"
+     }
+    }
+   },
+   {
+    "frame": 109,
+    "phase": "TRANSIT",
+    "velocity_body_deg": 91.421,
+    "thrusting": false,
+    "engines": {
+     "N1": {
+      "stroke_frac": 0.6626,
+      "stroke_m": 0.656,
+      "lamp": "FREE",
+      "plume": "OFF"
+     },
+     "N2": {
+      "stroke_frac": 0.6626,
+      "stroke_m": 0.656,
+      "lamp": "FREE",
+      "plume": "OFF"
+     },
+     "N3": {
+      "stroke_frac": 0.6626,
+      "stroke_m": 0.656,
+      "lamp": "FREE",
+      "plume": "OFF"
+     },
+     "N4": {
+      "stroke_frac": 0.6626,
+      "stroke_m": 0.656,
+      "lamp": "FREE",
+      "plume": "OFF"
+     }
+    }
+   },
+   {
+    "frame": 113,
+    "phase": "TRANSIT",
+    "velocity_body_deg": 102.7512,
+    "thrusting": false,
+    "engines": {
+     "N1": {
+      "stroke_frac": 0.7557,
+      "stroke_m": 0.7481,
+      "lamp": "FREE",
+      "plume": "OFF"
+     },
+     "N2": {
+      "stroke_frac": 0.7557,
+      "stroke_m": 0.7481,
+      "lamp": "FREE",
+      "plume": "OFF"
+     },
+     "N3": {
+      "stroke_frac": 0.7557,
+      "stroke_m": 0.7481,
+      "lamp": "FREE",
+      "plume": "OFF"
+     },
+     "N4": {
+      "stroke_frac": 0.7557,
+      "stroke_m": 0.7481,
+      "lamp": "FREE",
+      "plume": "OFF"
+     }
+    }
+   },
+   {
+    "frame": 117,
+    "phase": "TRANSIT",
+    "velocity_body_deg": 113.9,
+    "thrusting": false,
+    "engines": {
+     "N1": {
+      "stroke_frac": 0.839,
+      "stroke_m": 0.8306,
+      "lamp": "FREE",
+      "plume": "OFF"
+     },
+     "N2": {
+      "stroke_frac": 0.839,
+      "stroke_m": 0.8306,
+      "lamp": "FREE",
+      "plume": "OFF"
+     },
+     "N3": {
+      "stroke_frac": 0.839,
+      "stroke_m": 0.8306,
+      "lamp": "FREE",
+      "plume": "OFF"
+     },
+     "N4": {
+      "stroke_frac": 0.839,
+      "stroke_m": 0.8306,
+      "lamp": "FREE",
+      "plume": "OFF"
+     }
+    }
+   },
+   {
+    "frame": 121,
+    "phase": "TRANSIT",
+    "velocity_body_deg": 124.7062,
+    "thrusting": false,
+    "engines": {
+     "N1": {
+      "stroke_frac": 0.9087,
+      "stroke_m": 0.8996,
+      "lamp": "FREE",
+      "plume": "OFF"
+     },
+     "N2": {
+      "stroke_frac": 0.9087,
+      "stroke_m": 0.8996,
+      "lamp": "FREE",
+      "plume": "OFF"
+     },
+     "N3": {
+      "stroke_frac": 0.9087,
+      "stroke_m": 0.8996,
+      "lamp": "FREE",
+      "plume": "OFF"
+     },
+     "N4": {
+      "stroke_frac": 0.9087,
+      "stroke_m": 0.8996,
+      "lamp": "FREE",
+      "plume": "OFF"
+     }
+    }
+   },
+   {
+    "frame": 125,
+    "phase": "TRANSIT",
+    "velocity_body_deg": 135.0086,
+    "thrusting": false,
+    "engines": {
+     "N1": {
+      "stroke_frac": 0.9611,
+      "stroke_m": 0.9515,
+      "lamp": "FREE",
+      "plume": "OFF"
+     },
+     "N2": {
+      "stroke_frac": 0.9611,
+      "stroke_m": 0.9515,
+      "lamp": "FREE",
+      "plume": "OFF"
+     },
+     "N3": {
+      "stroke_frac": 0.9611,
+      "stroke_m": 0.9515,
+      "lamp": "FREE",
+      "plume": "OFF"
+     },
+     "N4": {
+      "stroke_frac": 0.9611,
+      "stroke_m": 0.9515,
+      "lamp": "FREE",
+      "plume": "OFF"
+     }
+    }
+   },
+   {
+    "frame": 129,
+    "phase": "TRANSIT",
+    "velocity_body_deg": 144.6458,
+    "thrusting": false,
+    "engines": {
+     "N1": {
+      "stroke_frac": 0.9925,
+      "stroke_m": 0.9826,
+      "lamp": "FREE",
+      "plume": "OFF"
+     },
+     "N2": {
+      "stroke_frac": 0.9925,
+      "stroke_m": 0.9826,
+      "lamp": "FREE",
+      "plume": "OFF"
+     },
+     "N3": {
+      "stroke_frac": 0.9925,
+      "stroke_m": 0.9826,
+      "lamp": "FREE",
+      "plume": "OFF"
+     },
+     "N4": {
+      "stroke_frac": 0.9925,
+      "stroke_m": 0.9826,
+      "lamp": "FREE",
+      "plume": "OFF"
+     }
+    }
+   },
+   {
+    "frame": 132,
+    "phase": "TRANSIT",
+    "velocity_body_deg": 151.3402,
+    "thrusting": false,
+    "engines": {
+     "N1": {
+      "stroke_frac": 1.0,
+      "stroke_m": 0.99,
+      "lamp": "FREE",
+      "plume": "OFF"
+     },
+     "N2": {
+      "stroke_frac": 1.0,
+      "stroke_m": 0.99,
+      "lamp": "FREE",
+      "plume": "OFF"
+     },
+     "N3": {
+      "stroke_frac": 1.0,
+      "stroke_m": 0.99,
+      "lamp": "FREE",
+      "plume": "OFF"
+     },
+     "N4": {
+      "stroke_frac": 1.0,
+      "stroke_m": 0.99,
+      "lamp": "FREE",
+      "plume": "OFF"
+     }
+    }
+   },
+   {
+    "frame": 133,
+    "phase": "LATCH + VERIFY",
+    "velocity_body_deg": 153.4567,
+    "thrusting": false,
+    "engines": {
+     "N1": {
+      "stroke_frac": 1.0,
+      "stroke_m": 0.99,
+      "lamp": "LATCHED",
+      "plume": "OFF"
+     },
+     "N2": {
+      "stroke_frac": 1.0,
+      "stroke_m": 0.99,
+      "lamp": "LATCHED",
+      "plume": "OFF"
+     },
+     "N3": {
+      "stroke_frac": 1.0,
+      "stroke_m": 0.99,
+      "lamp": "LATCHED",
+      "plume": "OFF"
+     },
+     "N4": {
+      "stroke_frac": 1.0,
+      "stroke_m": 0.99,
+      "lamp": "LATCHED",
+      "plume": "OFF"
+     }
+    }
+   },
+   {
+    "frame": 156,
+    "phase": "LATCH + VERIFY",
+    "velocity_body_deg": 180.0,
+    "thrusting": false,
+    "engines": {
+     "N1": {
+      "stroke_frac": 1.0,
+      "stroke_m": 0.99,
+      "lamp": "LATCHED",
+      "plume": "OFF"
+     },
+     "N2": {
+      "stroke_frac": 1.0,
+      "stroke_m": 0.99,
+      "lamp": "LATCHED",
+      "plume": "OFF"
+     },
+     "N3": {
+      "stroke_frac": 1.0,
+      "stroke_m": 0.99,
+      "lamp": "LATCHED",
+      "plume": "OFF"
+     },
+     "N4": {
+      "stroke_frac": 1.0,
+      "stroke_m": 0.99,
+      "lamp": "LATCHED",
+      "plume": "OFF"
+     }
+    }
+   },
+   {
+    "frame": 157,
+    "phase": "BRAKING",
+    "velocity_body_deg": 180.0,
+    "thrusting": true,
+    "engines": {
+     "N1": {
+      "stroke_frac": 1.0,
+      "stroke_m": 0.99,
+      "lamp": "LATCHED",
+      "plume": "WIDE"
+     },
+     "N2": {
+      "stroke_frac": 1.0,
+      "stroke_m": 0.99,
+      "lamp": "LATCHED",
+      "plume": "WIDE"
+     },
+     "N3": {
+      "stroke_frac": 1.0,
+      "stroke_m": 0.99,
+      "lamp": "LATCHED",
+      "plume": "WIDE"
+     },
+     "N4": {
+      "stroke_frac": 1.0,
+      "stroke_m": 0.99,
+      "lamp": "LATCHED",
+      "plume": "WIDE"
+     }
+    }
+   },
+   {
+    "frame": 240,
+    "phase": "BRAKING",
+    "velocity_body_deg": 180.0,
+    "thrusting": true,
+    "engines": {
+     "N1": {
+      "stroke_frac": 1.0,
+      "stroke_m": 0.99,
+      "lamp": "LATCHED",
+      "plume": "WIDE"
+     },
+     "N2": {
+      "stroke_frac": 1.0,
+      "stroke_m": 0.99,
+      "lamp": "LATCHED",
+      "plume": "WIDE"
+     },
+     "N3": {
+      "stroke_frac": 1.0,
+      "stroke_m": 0.99,
+      "lamp": "LATCHED",
+      "plume": "WIDE"
+     },
+     "N4": {
+      "stroke_frac": 1.0,
+      "stroke_m": 0.99,
+      "lamp": "LATCHED",
+      "plume": "WIDE"
+     }
+    }
+   },
+   {
+    "frame": 241,
+    "phase": null,
+    "velocity_body_deg": 180.0,
+    "thrusting": false,
+    "engines": {
+     "N1": {
+      "stroke_frac": 1.0,
+      "stroke_m": 0.99,
+      "lamp": "LATCHED",
+      "plume": "OFF"
+     },
+     "N2": {
+      "stroke_frac": 1.0,
+      "stroke_m": 0.99,
+      "lamp": "LATCHED",
+      "plume": "OFF"
+     },
+     "N3": {
+      "stroke_frac": 1.0,
+      "stroke_m": 0.99,
+      "lamp": "LATCHED",
+      "plume": "OFF"
+     },
+     "N4": {
+      "stroke_frac": 1.0,
+      "stroke_m": 0.99,
+      "lamp": "LATCHED",
+      "plume": "OFF"
+     }
+    }
+   },
+   {
+    "frame": 249,
+    "phase": null,
+    "velocity_body_deg": 180.0,
+    "thrusting": false,
+    "engines": {
+     "N1": {
+      "stroke_frac": 1.0,
+      "stroke_m": 0.99,
+      "lamp": "LATCHED",
+      "plume": "OFF"
+     },
+     "N2": {
+      "stroke_frac": 1.0,
+      "stroke_m": 0.99,
+      "lamp": "LATCHED",
+      "plume": "OFF"
+     },
+     "N3": {
+      "stroke_frac": 1.0,
+      "stroke_m": 0.99,
+      "lamp": "LATCHED",
+      "plume": "OFF"
+     },
+     "N4": {
+      "stroke_frac": 1.0,
+      "stroke_m": 0.99,
+      "lamp": "LATCHED",
+      "plume": "OFF"
+     }
+    }
+   },
+   {
+    "frame": 250,
+    "phase": "FAULT_HELD",
+    "velocity_body_deg": 180.0,
+    "thrusting": true,
+    "engines": {
+     "N1": {
+      "stroke_frac": 0.5,
+      "stroke_m": 0.495,
+      "lamp": "FAULT",
+      "plume": "OFF"
+     },
+     "N2": {
+      "stroke_frac": 1.0,
+      "stroke_m": 0.99,
+      "lamp": "LATCHED",
+      "plume": "WIDE"
+     },
+     "N3": {
+      "stroke_frac": 1.0,
+      "stroke_m": 0.99,
+      "lamp": "LATCHED",
+      "plume": "WIDE"
+     },
+     "N4": {
+      "stroke_frac": 1.0,
+      "stroke_m": 0.99,
+      "lamp": "LATCHED",
+      "plume": "OFF"
+     }
+    }
+   },
+   {
+    "frame": 266,
+    "phase": "FAULT_HELD",
+    "velocity_body_deg": 180.0,
+    "thrusting": true,
+    "engines": {
+     "N1": {
+      "stroke_frac": 0.5,
+      "stroke_m": 0.495,
+      "lamp": "FAULT",
+      "plume": "OFF"
+     },
+     "N2": {
+      "stroke_frac": 1.0,
+      "stroke_m": 0.99,
+      "lamp": "LATCHED",
+      "plume": "WIDE"
+     },
+     "N3": {
+      "stroke_frac": 1.0,
+      "stroke_m": 0.99,
+      "lamp": "LATCHED",
+      "plume": "WIDE"
+     },
+     "N4": {
+      "stroke_frac": 1.0,
+      "stroke_m": 0.99,
+      "lamp": "LATCHED",
+      "plume": "OFF"
+     }
+    }
+   },
+   {
+    "frame": 267,
+    "phase": "SAFE",
+    "velocity_body_deg": 180.0,
+    "thrusting": false,
+    "engines": {
+     "N1": {
+      "stroke_frac": 0.0,
+      "stroke_m": 0.0,
+      "lamp": "LATCHED",
+      "plume": "OFF"
+     },
+     "N2": {
+      "stroke_frac": 0.0,
+      "stroke_m": 0.0,
+      "lamp": "LATCHED",
+      "plume": "OFF"
+     },
+     "N3": {
+      "stroke_frac": 0.0,
+      "stroke_m": 0.0,
+      "lamp": "LATCHED",
+      "plume": "OFF"
+     },
+     "N4": {
+      "stroke_frac": 0.0,
+      "stroke_m": 0.0,
+      "lamp": "LATCHED",
+      "plume": "OFF"
+     }
+    }
+   },
+   {
+    "frame": 290,
+    "phase": "SAFE",
+    "velocity_body_deg": 180.0,
+    "thrusting": false,
+    "engines": {
+     "N1": {
+      "stroke_frac": 0.0,
+      "stroke_m": 0.0,
+      "lamp": "LATCHED",
+      "plume": "OFF"
+     },
+     "N2": {
+      "stroke_frac": 0.0,
+      "stroke_m": 0.0,
+      "lamp": "LATCHED",
+      "plume": "OFF"
+     },
+     "N3": {
+      "stroke_frac": 0.0,
+      "stroke_m": 0.0,
+      "lamp": "LATCHED",
+      "plume": "OFF"
+     },
+     "N4": {
+      "stroke_frac": 0.0,
+      "stroke_m": 0.0,
+      "lamp": "LATCHED",
+      "plume": "OFF"
+     }
+    }
+   }
+  ],
+  "time_compression": "burns of 17-20 days and the 300 s flip shown in seconds (DISPLAY timeline, not a mission clock)",
+  "note": "display sequence for review and DPA-5; DPA-4 replaces the frame clock with mission time and keeps the per-engine fields"
+ },
+ "thermal": {
+  "armour_x_narrow": -30.4144,
+  "armour_x_wide": -29.4244,
+  "armour_r": 9.3142,
+  "distance_narrow_m": 13.5397,
+  "distance_wide_m": 12.8392,
+  "flux_ratio_wide": 1.1121,
+  "note": "point-source inverse-square screen from the plasma column aft end (x -20.59 m); OPEN: view factor, curtain and loop shadowing, the plume wing radiation of the wider flare, armour cooling margin"
+ },
+ "imbalance": {
+  "thrust_ratio_wide": 0.9402,
+  "pitch_radius_m": 24.0,
+  "offset_m": 0.3646,
+  "couple_MNm": 16.561,
+  "note": "Resultant thrust line off the cluster axis by this much with one engine in the other pose. Steering authority to trim it is OPEN (06!E52); the interlock forbids a mixed pose, the diagonal pair keeps it central."
+ },
+ "thrust": {
+  "thrust_ratio_wide": 0.9402,
+  "braking": {
+   "NARROW": {
+    "ve_eff_Mm_s": 23.623,
+    "braking_propellant_t": 2821.5,
+    "braking_days": 16.728,
+    "end_t": 12533.0,
+    "thrust_start_MN": 46.118,
+    "accel_start_g": 0.3063
+   },
+   "WIDE": {
+    "ve_eff_Mm_s": 22.209,
+    "braking_propellant_t": 2982.5,
+    "braking_days": 17.682,
+    "end_t": 12372.0,
+    "thrust_start_MN": 43.358,
+    "accel_start_g": 0.2879
+   }
+  },
+  "cls": "THEORY (DPA-1, conical divergence factor)",
+  "loads": "WIDE thrust is 0.94 of NARROW at the same flow and power: no load case rises; the 21.77 MN verification envelope, the 0.25 g sizing and the 2,400 K ceiling are untouched. The L4 share of the thrust, which the eight pins carry, is OPEN."
+ },
+ "interfaces": {
+  "DFC_L4_CARRIAGE": {
+   "parts": [
+    "VTX_L4_Armour_01",
+    "VTX_L4_Armour_02",
+    "VTX_L4_Armour_03",
+    "VTX_L4_Armour_04",
+    "VTX_L4_Armour_05",
+    "VTX_L4_Armour_06",
+    "VTX_L4_Armour_07",
+    "VTX_L4_Armour_08",
+    "VTX_L4_Winding",
+    "VTX_L4_Segment_01",
+    "VTX_L4_Segment_02",
+    "VTX_L4_Segment_03",
+    "VTX_L4_Segment_04",
+    "VTX_L4_Segment_05",
+    "VTX_L4_Segment_06",
+    "VTX_L4_Segment_07",
+    "VTX_L4_Segment_08",
+    "VTX_L4_Joint_01",
+    "VTX_L4_Joint_02",
+    "VTX_L4_Joint_03",
+    "VTX_L4_Joint_04",
+    "VTX_L4_Joint_05",
+    "VTX_L4_Joint_06",
+    "VTX_L4_Joint_07",
+    "VTX_L4_Joint_08",
+    "VTX_L4_Lead_Turret",
+    "VTX_L4_Armour_Header"
+   ],
+   "axis": "engine +X (forward), 2 deg cant per placement",
+   "stroke_m": [
+    0.0,
+    0.99
+   ],
+   "states": [
+    "NARROW_LATCHED",
+    "UNLATCHING",
+    "TRANSIT_TO_WIDE",
+    "WIDE_LATCHED",
+    "TRANSIT_TO_NARROW",
+    "FAULT_HELD",
+    "FAULT_LATCHED",
+    "LATCH_UNCONFIRMED",
+    "POWER_LOSS"
+   ],
+   "latch_stations": [
+    0.0,
+    0.99
+   ],
+   "latches": 8,
+   "struts": 8,
+   "services": [
+    "VTX_L4_Lead_Branch",
+    "VTX_L4_Cryo_Branch",
+    "VTX_L4_Lithium_Supply_Jumper",
+    "VTX_L4_Lithium_Return_Jumper"
+   ]
+  },
+  "PROTECTION_STATE": {
+   "fields": [
+    "attitude",
+    "thrust_on_ship",
+    "velocity",
+    "incoming_dust",
+    "l4_pose",
+    "plume"
+   ],
+   "rows": "directions"
+  },
+  "consumers": "DPA-3 (EYE/Lance coordination), DPA-4 (mission replay: one row per flight state), DPA-5 (render sequence: poses and sequence)"
+ },
+ "open": [
+  "stroke-to-plume-angle mapping (field solve)",
+  "L4 share of the thrust and the pin rating",
+  "field forces on the coil while it moves (standby current)",
+  "armour heat load in the WIDE pose (view factor, curtain shadow)",
+  "plume wings and radiation onto the stern with the wider flare",
+  "strut, pin and drive masses (DPA-1 band 20-50 t for all mechanisms)",
+  "cycle life of the service loops",
+  "FD-DPA-P effectiveness (D2: declared, OPEN, no credit)"
+ ],
+ "configuration": {
+  "selected": "FICTIONAL_PRODUCTION",
+  "source": "data/architecture/fiji_crown.json"
+ }
+}
