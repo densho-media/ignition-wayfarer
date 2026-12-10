@@ -10,6 +10,8 @@ Writes <site>/engineering/:
                               from the assembly-sequence study's `site.py --json`, drawn by web/engineering/build.js over the Explore Ship model
   fusion/                     the Fusion engine explainer: where a D-3He burn's energy goes (thrust, neutrons, X-rays, heat), from the
                               selective-fusion study's `site.py --json`, drawn by web/engineering/fusion.js (2D canvas, no model file)
+  fiji-drive/                 the Fiji Drive journey step (tools/story_fiji.py, #42): one engine's parts and flows, the four-engine crown and its
+                              pair trip, thrust against reaction mass, from data/architecture/fiji_crown.json (SVG, no model file)
   dust/                       the dust-impacts training simulation: one grain on the Brow stack at any speed, the Vertex research trip
                               through the T02 dust and the visitor's stand-offs, from the dust-impacts study's `site.py --json`, drawn
                               by web/engineering/dust.js (procedural, no model file)
@@ -2956,6 +2958,9 @@ def build(root, site, revision=None, built=None, play=True):
             import story_flight
             if story_flight.build(data, out / 'flight', revision, built, page):
                 pages.append('engineering/flight/index.html')
+            import story_fiji
+            if story_fiji.build(spec, out / 'fiji-drive', revision, built, page):
+                pages.append('engineering/fiji-drive/index.html')
             import story_fortress
             if story_fortress.build(out / 'fortress', revision, built, page):
                 pages.append('engineering/fortress/index.html')

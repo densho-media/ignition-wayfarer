@@ -126,7 +126,8 @@ technical user; nothing is gated by experience level.
   card and its launch page.
 - **The journey** is the one guided path (`JOURNEY` in `tools/wos.py`): a one-line strip under the section row on each of its pages
   with the step, the step before and after and the visited steps, closed with "Hide" like any guidance and never a second
-  navigation. A new step is an existing module page added to that list.
+  navigation. A new step is an existing module page added to that list; the visited marks are kept by page (`data-j`), so a new step
+  never shifts them.
 - **Section row**: when tabs do not fit, the hidden side fades out and an arrow button scrolls the row (mouse users have no sideways
   wheel); the current tab is centred. Anchor jumps land below the sticky ship line and row (`scroll-padding`), and nothing in the
   workspace sits under the bottom bar or side rail on a terminal.

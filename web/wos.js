@@ -40,9 +40,16 @@
     if (guides[g.dataset.guide]) g.hidden = true;
     g.querySelector('[data-wos-dismiss]')?.addEventListener('click', () => { g.hidden = true; guides[g.dataset.guide] = 1; save(); });
   }
-  // The journey strip: the steps already visited in this browser are marked on its dots.
+  // The journey strip: the steps already visited in this browser are marked on its dots. Steps are keyed by their page, so a new step
+  // keeps the marks; marks kept by position before the Fiji Drive step (#42) are moved to their pages once.
   const jr = document.querySelector('.wos-journey[data-step]');
-  if (jr) { const seen = prefs.journey ||= {}; seen[jr.dataset.step] = 1; save(); for (const d of jr.querySelectorAll('[data-j]')) if (seen[d.dataset.j]) d.classList.add('seen'); }
+  if (jr) {
+    const seen = prefs.journey ||= {};
+    const before = ['fusion-ignition', 'fusion', 'fortress', 'human-g', 'burn', 'flight', 'first-ignition'];
+    for (const k of Object.keys(seen)) if (/^\d+$/.test(k)) { if (before[k]) seen[before[k]] = 1; delete seen[k]; }
+    seen[jr.dataset.step] = 1; save();
+    for (const d of jr.querySelectorAll('[data-j]')) if (seen[d.dataset.j]) d.classList.add('seen');
+  }
   document.querySelector('[data-wos-reset-guides]')?.addEventListener('click', () => {
     prefs.guides = {}; save();
     for (const g of document.querySelectorAll('[data-guide]')) g.hidden = false;

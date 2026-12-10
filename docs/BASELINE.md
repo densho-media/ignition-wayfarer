@@ -39,7 +39,6 @@ story adjusts later (2026-11-09). The four-engine canon amendment, the register 
 | MAT2-F adoption: option A keep / B adopt at 21.8 MN as its own protected goal (recommended) / C defer | #23 (decision packet; owner decision open) |
 | SR-22-1 structural rating above ~22.5 MN, SR-22-2 f1 with the Fiji district, SR-22-3 pickups, R3 flange ends and the explicit-fittings shortfall | successor goals of #22 (TODO A) |
 | First Ignition canon (A1-A5) and the 6.0 vs 6.35 y conflict | #25 (author decision pending; not a dependency of #34) |
-| Fiji Drive educational journey step (XD-1) | #42 (authorized, queued behind #34; not implemented) |
 | Canon amendment (four engines), register revisions FT-P3-02/03, FT-15, FT-P6-D, the 0.0157 c compromise, FT-15 ceiling, radiation gap 1,843x, field dump | owner; TODO A "Distributed Fiji Crown: open items after the release" (each needs its own authorized goal) |
 | WSI-1.1 engineering gaps (WSI-P09, P13/P15, P17, P18, P19, P21b, P28, D2 seats, T1-B) | TODO A |
 | Site ship thumbnails still show the pre-WSI-1.1 ship (01a58ff) | TODO O, WOS-UX follow-ups |

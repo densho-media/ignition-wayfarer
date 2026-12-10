@@ -30,11 +30,12 @@ MODULES = [
              {'label': 'Interior', 'icon': 'interior', 'href': 'interior/', 'paths': ['interior/']},
              {'label': 'Exterior', 'icon': 'eva', 'href': 'exterior/', 'paths': ['exterior/']}]},
     {'id': 'sims', 'label': 'Simulations', 'icon': 'sim', 'key': 'm', 'href': 'simulations/', 'station': 'Simulation Workstation',
-     'paths': ['simulations/', 'engineering/fusion-ignition/', 'engineering/fusion/', 'engineering/ignition/', 'engineering/dust/', 'engineering/human-g/', 'engineering/burn/', 'engineering/flight/', 'engineering/fortress/', 'engineering/first-ignition/', 'engineering/build/', 'engineering/compare/',
+     'paths': ['simulations/', 'engineering/fusion-ignition/', 'engineering/fusion/', 'engineering/fiji-drive/', 'engineering/ignition/', 'engineering/dust/', 'engineering/human-g/', 'engineering/burn/', 'engineering/flight/', 'engineering/fortress/', 'engineering/first-ignition/', 'engineering/build/', 'engineering/compare/',
                'engineering/breakthrough-lab/'],
      'sub': [{'label': 'All', 'href': 'simulations/', 'paths': ['simulations/']},
              {'label': 'Fusion Ignition', 'href': 'engineering/fusion-ignition/', 'paths': ['engineering/fusion-ignition/']},
              {'label': 'Fusion engine', 'href': 'engineering/fusion/', 'paths': ['engineering/fusion/']},
+             {'label': 'Fiji Drive', 'href': 'engineering/fiji-drive/', 'paths': ['engineering/fiji-drive/']},
              {'label': 'Ignition', 'href': 'engineering/ignition/', 'paths': ['engineering/ignition/']},
              {'label': 'Dust', 'href': 'engineering/dust/', 'paths': ['engineering/dust/']},
              {'label': 'The Burn', 'href': 'engineering/burn/', 'paths': ['engineering/burn/']},
@@ -67,6 +68,8 @@ SIMS = [
      'line': 'Six chapters from one nuclear reaction to the running engine, and where the drive still fails.', 'meta': '2-D stages at once · 3D engine on request, about 1.2 MB'},
     {'href': 'engineering/fusion/', 'thumb': 'sim-fusion', 'title': 'Fusion engine', 'icon': 'propulsion',
      'line': 'Where the energy of a fusion burn goes: thrust, neutrons, X-rays or heat.', 'meta': 'Drawn live · no model download'},
+    {'href': 'engineering/fiji-drive/', 'thumb': 'sim-fiji', 'title': 'The Fiji Drive', 'icon': 'propulsion',
+     'line': 'Open a Fiji engine, light the four-engine crown and trip one, and see what a harder push costs.', 'meta': 'Drawn live · no model download'},
     {'href': 'engineering/ignition/', 'thumb': 'sim-ignition', 'title': 'Ignition', 'icon': 'propulsion',
      'line': 'Switch the drive on and see what breaks first.', 'meta': 'Engine parts in 3D · about 0.4 MB'},
     {'href': 'engineering/dust/', 'thumb': 'sim-dust', 'title': 'Dust', 'icon': 'alert',
@@ -271,6 +274,7 @@ THUMBS = {
     'exterior': ('MODEL', 'The bow of Wayfarer at close range: the shield and the forward structure'),
     'sim-fusion-ignition': ('SIM', 'The Fusion Ignition simulation: the Vertex engine cluster with its field lines and particle paths'),
     'sim-fusion': ('SIM', 'The Fusion engine explainer: the energy budget of a D-3He burn, from fusion power to thrust and heat'),
+    'sim-fiji': ('SCHEMATIC', 'The Fiji Drive: a schematic cutaway of one Fiji engine with its fusion region, lattice, shield and magnetic nozzle'),
     'sim-ignition': ('SIM', 'The Ignition simulation: the engine cluster at the moment of overload'),
     'sim-dust': ('SIM', 'The Dust simulation: one grain hitting the shield layer at test speed and at cruise speed'),
     'sim-burn': ('ILLUSTRATIVE', 'The Burn: a chest lying on a burn couch at 6 G in 3D, ribs, lungs with air and blood, heart and vessels'),
@@ -343,6 +347,7 @@ def sims_cards(prefix):
 JOURNEY = [
     ('engineering/fusion-ignition/', 'Fusion', 'how a fusion burn becomes thrust'),
     ('engineering/fusion/', 'The engine', 'where the energy of the burn goes'),
+    ('engineering/fiji-drive/', 'The Fiji Drive', 'four engines turn the burn into a push'),
     ('engineering/fortress/', 'Spacecraft', 'what a harder push asks of the ship'),
     ('engineering/human-g/', 'Human limits', 'the whole envelope, and the working week'),
     ('engineering/burn/', 'The Burn Stack', 'feel a hard burn, then change the body'),
@@ -362,11 +367,12 @@ def journey(prefix, rel):
     i = next((k for k, x in enumerate(JOURNEY) if x[0] == here), None)
     if i is None:
         return ''
-    dots = ''.join(f'<i data-j="{k}"{" class=cur" if k == i else ""}></i>' for k in range(n))
+    key = lambda k: JOURNEY[k][0].rstrip('/').rsplit('/', 1)[-1]          # a step is keyed by its page, not its position (wos.js)
+    dots = ''.join(f'<i data-j="{key(k)}"{" class=cur" if k == i else ""}></i>' for k in range(n))
     prev = f'<a class="jp" href="{prefix}{JOURNEY[i - 1][0]}" aria-label="Previous step: {esc(JOURNEY[i - 1][1])}">{icon("arrow")}</a> ' if i else ''
     nxt = (f'<a class="jn" href="{prefix}{JOURNEY[i + 1][0]}">Next: {esc(JOURNEY[i + 1][1])} {icon("arrow")}</a>' if i + 1 < n
            else f'<a class="jn" href="{prefix}simulations/">End of the journey: all simulations {icon("arrow")}</a>')
-    return (f'<aside class="wos-guide wos-journey" data-guide="journey" data-step="{i}" aria-label="Journey"><p>{prev}<b>Journey {i + 1} of {n}</b> '
+    return (f'<aside class="wos-guide wos-journey" data-guide="journey" data-step="{key(i)}" aria-label="Journey"><p>{prev}<b>Journey {i + 1} of {n}</b> '
             f'<span class="dots" aria-hidden="true">{dots}</span> <span class="jl">{esc(JOURNEY[i][1])}: {esc(JOURNEY[i][2])}.</span> {nxt}</p>'
             '<button type="button" class="secondary" data-wos-dismiss>Hide</button></aside>')
 

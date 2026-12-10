@@ -1,0 +1,71 @@
+/* Engineering · The Fiji Drive (web/engineering/fiji.js, tools/story_fiji.py). Shares the simulation layout of ignition.css; SVG only. */
+.fj { display: grid; gap: 10px; }
+.fj-panel { display: grid; gap: 10px; }
+.fj-panel[hidden] { display: none; }
+.fj-main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 340px); gap: 10px; }
+@media (max-width: 820px) { .fj-main { grid-template-columns: 1fr; } }
+.fj-stage { display: grid; align-content: center; position: relative; background: #05070B; border: 1px solid var(--line-strong); border-radius: 6px; padding: 10px 10px 34px; min-width: 0; }
+.fj-stage svg { display: block; width: 100%; height: auto; max-height: 62vh; }
+.fj-stage-sq svg { max-width: 440px; margin: 0 auto; }
+.fj-tag { position: absolute; left: 10px; bottom: 5px; margin: 0; font: 11px var(--mono); color: var(--muted); pointer-events: none; }
+.fj-side { border: 1px solid var(--line-strong); border-radius: 6px; padding: 10px 12px; background: var(--surface-1); min-width: 0; }
+.fj-side h3 { margin: 0 0 6px; } .fj-side p { margin: 6px 0; font-size: 14px; }
+.fj-side dl { margin: 6px 0; } .fj-side dt { margin-top: 8px; } .fj-side dd { margin: 2px 0 0; font-size: 13px; }
+.fj-side table { width: 100%; border-collapse: collapse; } .fj-side th { width: 40%; text-align: left; font-weight: 400; color: var(--muted); vertical-align: top; padding: 3px 8px 3px 0; font-size: 13px; }
+.fj-side td { font-size: 13px; padding: 3px 0; overflow-wrap: anywhere; }
+.fj .presets { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0; }
+.fj .presets button { min-height: 40px; }
+.fj .presets button b { font-family: var(--mono); font-weight: 600; margin-left: 4px; }
+.fj-flowtext { min-height: 1.4em; margin: 0; }
+.fj .sw { display: inline-block; width: 14px; height: 3px; margin-right: 6px; vertical-align: 3px; border-radius: 2px; }
+.sw.f-energy { background: #D99AC9; } .sw.f-mass { background: #8FC1F0; } .sw.f-heat { background: #E9B85A; }
+
+/* the cutaway (metres; engine frame drawn bow right, jet left) */
+.fj-engine .axis { stroke: var(--line-strong); stroke-width: 0.06; stroke-dasharray: 0.4 0.4; }
+.fj-engine .jet { fill: url(#fj-jet); }
+.fj-engine .part { cursor: pointer; outline: none; }
+.fj-engine .part > * { stroke-width: 0.08; transition: opacity 0.2s; }
+.fj-engine.picked .part:not(.on) > * { opacity: 0.35; }
+.fj-engine .part.on > *, .fj-engine .part:focus-visible > * { stroke: #FFFFFF; stroke-width: 0.16; }
+.fj-engine .part:hover > * { stroke: #FFFFFF; }
+.p-struct { fill: #3B4B60; stroke: #6F8399; } .p-strut { fill: none; stroke: #6F8399; stroke-width: 0.14 !important; }
+.p-fuel { fill: #1F3A52; stroke: #8FC1F0; } .p-fuelring { fill: #8FC1F0; stroke: #8FC1F0; }
+.p-shield { fill: #4A3F35; stroke: #B49A7A; }
+.p-heat { fill: #6B4A1C; stroke: #E9B85A; }
+.p-lattice { fill: #2E2A4D; stroke: #8C83C5; } .p-band { fill: #8C83C5; stroke: #8C83C5; } .p-seed { fill: #5D56A0; stroke: #B6AEF0; }
+.p-plasma { fill: #D99AC9; stroke: #F3C9E6; } .p-curtain { fill: #8FC1F0; fill-opacity: 0.25; stroke: #8FC1F0; stroke-dasharray: 0.2 0.2; }
+.p-loop { fill: #3E6E8E; stroke: #A9D4F5; }
+.p-dump { fill: #7FD39B; stroke: #7FD39B; }
+.fj-engine .lbl, .fj-crown .lbl { font: 1.1px var(--mono); fill: var(--muted); letter-spacing: 0.04em; pointer-events: none; }
+.fj-engine .flow { display: none; fill: none; stroke-width: 0.22; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#fj-arrow); pointer-events: none; }
+.fj-engine .flow path { stroke-dasharray: 0.8 0.5; }
+.fj-engine .f-energy path { stroke: #D99AC9; } .fj-engine .f-mass path { stroke: #8FC1F0; } .fj-engine .f-heat path { stroke: #E9B85A; }
+.fj-engine[data-flow="energy"] .f-energy, .fj-engine[data-flow="mass"] .f-mass, .fj-engine[data-flow="heat"] .f-heat { display: inline; }
+.fj-engine.moving .flow path { animation: fj-flow 1.2s linear infinite; }
+@keyframes fj-flow { to { stroke-dashoffset: -2.6; } }
+
+/* the crown, seen from behind */
+.fj-crown .hub { fill: #1F2A38; stroke: #6F8399; stroke-width: 0.3; }
+.fj-crown .lbl { font-size: 3px; } .fj-crown .lbl.c { text-anchor: middle; }
+.fj-crown .pair { stroke: var(--line-strong); stroke-width: 0.4; stroke-dasharray: 1.4 1; }
+.fj-crown .pair.lit { stroke: #D99AC9; }
+.fj-crown .eng { cursor: pointer; outline: none; }
+.fj-crown .env { fill: #0D141D; stroke: #3B4B60; stroke-width: 0.3; }
+.fj-crown .core { fill: #2E2A4D; stroke: #8C83C5; stroke-width: 0.3; }
+.fj-crown .glow { fill: #3B4B60; transition: fill 0.3s; }
+.fj-crown .eng.lit .glow { fill: #D99AC9; } .fj-crown .eng.lit .env { stroke: #D99AC9; }
+.fj-crown .eng.trip .env { stroke: #FF7F73; stroke-dasharray: 1 0.8; } .fj-crown .eng.trip .glow { fill: #2A1C1C; }
+.fj-crown .eng:focus-visible .env, .fj-crown .eng:hover .env { stroke: #FFFFFF; stroke-width: 0.5; }
+
+/* thrust bars */
+.fj-bars { display: grid; gap: 12px; align-content: center; padding: 16px 14px 28px; }
+.fj-bar { display: grid; grid-template-columns: 9.5em minmax(0, 1fr) 8.5em; gap: 10px; align-items: center; font-size: 13px; }
+.fj-bar i { display: block; height: 14px; border-radius: 3px; width: var(--w); min-width: 2px; transition: width 0.4s; }
+.fj-bar b { font: 600 13px var(--mono); color: var(--ink-strong); text-align: right; }
+.b-thrust i { background: #D99AC9; } .b-ve i { background: #8C83C5; } .b-flow i { background: #8FC1F0; }
+@media (max-width: 520px) { .fj-bar { grid-template-columns: 1fr auto; } .fj-bar i { grid-column: 1 / -1; grid-row: 2; } }
+@media (prefers-reduced-motion: reduce) { .fj-bar i, .fj-crown .glow, .fj-engine .part > * { transition: none; } }
+@media (max-width: 600px) {
+  .fj-stage { padding-bottom: 10px; } .fj-tag { position: static; margin-top: 6px; }
+  .fj-engine .lbl { font-size: 1.8px; } .fj-crown .lbl { font-size: 4px; }
+}

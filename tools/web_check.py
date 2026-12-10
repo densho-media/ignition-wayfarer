@@ -1557,6 +1557,33 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                     record_check('three ships: the page gives the study answers for each ship, no overflow', ok, **(fx or {}))
                 else:
                     record_check('three ships: the page starts', False)
+            # The Fiji Drive (journey step 3, #42): the plain modes give F = 2P / v from the study's jet power, FD-S1 never makes thrust from
+            # more than the jet power, a tripped engine takes its diagonal partner and leaves a balanced half-thrust pair, the strip says step 3
+            # of the journey, a Burn Stack built in The Burn survives the visit, and nothing overflows on the phone
+            if 'engineering/fiji-drive/index.html' in release.get('files', {}):
+                page.send('Page.navigate', {'url': url + 'engineering/fiji-drive/'})
+                if page.wait('!!(window.__fiji && window.__fiji.ready)', 60):
+                    page.js("localStorage.setItem('wf-burnstack', JSON.stringify(['probe']))")
+                    page.send('Page.navigate', {'url': url + 'engineering/fusion/'})            # a real page change, then back by its deep link
+                    page.wait('document.readyState === "complete" && !window.__fiji', 60)
+                    page.send('Page.navigate', {'url': url + 'engineering/fiji-drive/#crown'})
+                    page.wait('!!(window.__fiji && window.__fiji.ready && window.__fiji.state().tab === "crown")', 60)
+                    fj = page.js("(() => { const F = window.__fiji, m = F.data.modes.filter(x => x.departure); "
+                                 "const plain = m.flatMap(x => ['departure', 'end'].map(c => F.thrust(x.id, c))).filter(x => !x.fd_s1); "
+                                 "const surge = m.flatMap(x => ['departure', 'end'].map(c => F.thrust(x.id, c))).filter(x => x.fd_s1); "
+                                 "F.setEngines(['N1', 'N2', 'N3', 'N4']); F.trip('N1'); "
+                                 "return {plain: plain.length > 0 && plain.every(x => Math.abs(x.thrust_MN / x.study_thrust_MN - 1) < 1e-6), "
+                                 "surge_eta: surge.length > 0 && surge.every(x => x.eta > 0.5 && x.eta <= 1 + 1e-9), "
+                                 "pair: F.crown(['N2', 'N3']).balanced && Math.abs(F.crown(['N2', 'N3']).share - 0.5) < 1e-9 && !F.crown(['N2', 'N3', 'N4']).balanced, "
+                                 "tab: F.state().tab === 'crown', strip: (document.querySelector('.wos-journey .jl')?.textContent || '').startsWith('The Fiji Drive') "
+                                 "&& /Journey 3 of/.test(document.querySelector('.wos-journey')?.textContent || ''), "
+                                 "stack: localStorage.getItem('wf-burnstack') === JSON.stringify(['probe']), overflow: document.documentElement.scrollWidth > innerWidth}; })()")
+                    page.js("localStorage.removeItem('wf-burnstack')")
+                    ok = bool(fj) and all(v for k, v in fj.items() if k != 'overflow') and not fj['overflow']
+                    page.screenshot(out / 'phone_fiji.png')
+                    record_check('fiji drive: thrust follows F = 2P/v, a trip leaves a balanced pair, journey step 3 keeps the Burn Stack, no overflow', ok, **(fj or {}))
+                else:
+                    record_check('fiji drive: the page starts', False)
             # First Ignition (candidate): the page's plant reproduces lab/studies/first-ignition-d (S2 to 0.016 c, the pair cut on day 4), the failed
             # shutdown fails, and a crew that diagnoses and pulls both trip lines stops the drive; no overflow on the phone
             if 'engineering/first-ignition/index.html' in release.get('files', {}):
