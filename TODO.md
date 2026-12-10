@@ -192,13 +192,8 @@ current ship. Work below starts only as an authorized goal (Goal Driver issue) o
 
 **A — author decisions**
 - [ ] **XA-1 First Ignition canon reconciliation** (decision packet #14, `lab/studies/first-ignition-d/DECISION_PACKET.md`; the decision and
-      its integration are issue #25): waiting for the author on A1 to A5; write no day number to canon. Not canon. (XA-2 Burn Stack: done,
-      #15 packet and #17 Drive write-back and register rows, c25ba40.)
-
-**D — external dependencies**
-- [ ] **XD-1 Fiji Drive journey step** (issue #42): built on `claude/cloud/42-fiji-drive-journey` as journey step 3 of 8
-      (`engineering/fiji-drive/`, `tools/story_fiji.py`, `web/engineering/fiji.js`), waiting for the author's revision-specific release
-      authorization on its pull request. Not covered: the First Ignition beat "Control fight" still tells the locked one-core canon (#25).
+      its integration are issue #25): waiting for the author on A1 to A5; write no day number to canon. Not canon. The
+      First Ignition beat "Control fight" still tells the locked one-core canon; it changes with this decision. (XA-2 Burn Stack: done, #15 packet and #17 Drive write-back and register rows, c25ba40.)
 
 **R — research carried forward (Track R unless named)**
 - [ ] **XR-1 Fortress-F structure.** Shell and joint FE with damage and post-buckling; fatigue of core, joints and deck cone above the
@@ -240,8 +235,8 @@ production check reports it. None is silently accepted, and none changes canon o
       Mm/s above the 23.77 ceiling); the FT-15 ceiling (2,614 K before margin for the 800 t point). Kept open, not closed: the 1,843x
       radiation gap with curtain confinement and energy transport (FT-12, FT-13, FT-P3-03), field dump (FT-P6-D), HOT and mission
       findings. Wording still says "candidate" in the `fiji_crown.json` status (written by `fda6.py`; changes with the next FDA data
-      revision, not by hand) and on the public Fiji Crown section heading (`tools/story.py`); found by #34. Follow-ups: MAT2 (#23 decision), GFX-9 (TODO W), First Ignition (#25),
-      XD-1 (#42). History: `lab/studies/fiji-drive-architecture/` (REPORT_P6.md is the concise review).
+      revision, not by hand) and on the public Fiji Crown section heading (`tools/story.py`); found by #34. Follow-ups: MAT2 (#23 decision), GFX-9 (TODO W), First Ignition (#25).
+      Explainer: journey page `engineering/fiji-drive/` (#42). History: `lab/studies/fiji-drive-architecture/` (REPORT_P6.md is the concise review).
 
 - [ ] **D2 vessel seat margins (from the WSI-1.1 closeout).** Skirt struts r 0.14 m (D2 vessels at 1.5 g, margin +0.04; ledger row first
       order); slide 0.60 m against contraction 0.374 m plus 0.20 m dishing (margin 0.026 m).
