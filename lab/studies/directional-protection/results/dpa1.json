@@ -1,0 +1,2190 @@
+{
+ "study": "lab/studies/directional-protection (DPA-1, issue #46)",
+ "inputs_hash": "1fff304ea7bbaf74",
+ "model_base": {
+  "fiji_crown_json": "3940e6e3b638701d",
+  "configuration": "FICTIONAL_PRODUCTION",
+  "baseline": "references/baseline_hardening_reconcile_22"
+ },
+ "assumptions": {
+  "theta_narrow_deg": {
+   "value": 10.0,
+   "why": "nominal narrow plume half-angle (90 % jet power inside); display/screening value, OPEN"
+  },
+  "theta_wide_deg": {
+   "value": 30.0,
+   "why": "wide braking plume half-angle (90 % jet power inside); display/screening value, OPEN"
+  },
+  "plume_r0_m": {
+   "value": 3.0,
+   "why": "plume radius where it leaves the L4 plane (plasma column 1.4 m expanded through the nozzle), OPEN"
+  },
+  "destination_au": {
+   "value": 324.33,
+   "why": "reference single-leg end point: the dust-impacts study turn-around, a comparison distance, not a destination"
+  },
+  "start_au": {
+   "value": 1.0,
+   "why": "ignition at 1 AU, outward and radial (T02 path ASSUMPTION)"
+  },
+  "t_flip_s": {
+   "value": 300.0,
+   "why": "flip duration at cruise, engines off (dust-impacts / Vertex 2.6 value)"
+  },
+  "attitude_deg": {
+   "value": 0.2,
+   "why": "attitude error during burns (dust-impacts PROTOTYPE)"
+  },
+  "proton_range_m": {
+   "value": 0.0001,
+   "why": "CSDA range of 4 MeV protons in silicate grain material (~100 um, PSTAR-class order of magnitude)"
+  },
+  "h_vap_J_kg": {
+   "value": 10000000.0,
+   "why": "heat to vaporise silicate from cold, incl. melting (dust-impacts NOTES ~10 MJ/kg)"
+  },
+  "stroke_clearance_m": {
+   "value": 0.1,
+   "why": "minimum gap kept between moving L4 hardware and L3 hardware"
+  },
+  "eye_aperture_m": {
+   "value": 2.5,
+   "why": "EYE clear aperture (SOURCE via forward_defense eye wells: 2.5 m facet aperture)"
+  },
+  "eye_deploy_r_m": {
+   "value": 47.5,
+   "why": "aft-of-Brow EYE turret radius when deployed for forward survey (2.5 m outside the rim)"
+  },
+  "eye_stow_r_m": {
+   "value": 39.0,
+   "why": "aft-of-Brow EYE turret radius stowed: behind the Brow, inside the Crown housing (r 41 m), outside the blades"
+  },
+  "eye_stow_dx_m": {
+   "value": 2.5,
+   "why": "turret stowed this far aft of the Brow rim aft face"
+  },
+  "stern_lance_beyond_exit_m": {
+   "value": 8.0,
+   "why": "stern Dust Lance tip this far aft of the engines' L4 aft faces when deployed"
+  },
+  "optic_fail_J": {
+   "value": 100.0,
+   "why": "grain energy that ruins an exposed EYE window (dust-impacts optics class)"
+  },
+  "added_mass_t": {
+   "value": [
+    20.0,
+    50.0
+   ],
+   "why": "mechanism mass band: four L4 carriages and latches, four EYE turrets with booms, one stern lance"
+  }
+ },
+ "engine": {
+  "stations": {
+   "front": 0.0,
+   "nose": -1.2,
+   "cartridge_aft": -9.2,
+   "collar_fwd": -9.2,
+   "collar_aft": -10.6,
+   "shield_fwd": -10.6,
+   "shield_aft": -13.26,
+   "burn": -17.924,
+   "exit": -31.2,
+   "plasma_aft": -20.587,
+   "plasma_fwd": -15.26,
+   "plasma_centre": -17.924,
+   "crown_aft": -23.217,
+   "crown_fwd": -22.587
+  },
+  "loops": [
+   {
+    "name": "L1",
+    "x": -24.017,
+    "r": 6.4
+   },
+   {
+    "name": "L2",
+    "x": -25.141,
+    "r": 7.6
+   },
+   {
+    "name": "L3",
+    "x": -27.877,
+    "r": 8.9
+   },
+   {
+    "name": "L4",
+    "x": -31.2,
+    "r": 9.9
+   }
+  ],
+  "part_count": 405,
+  "aftmost_part": {
+   "name": "VTX_L4_Joint_01",
+   "category": "MAGNETIC_NOZZLE",
+   "shape": "torus_section",
+   "x_aft": -31.87,
+   "x_fwd": -30.53,
+   "r_in": 9.23,
+   "r_out": 10.57
+  },
+  "l4": {
+   "parts": 39,
+   "families": {
+    "VTX_Loop_Seat_L4": {
+     "category": "STRUCTURE",
+     "count": 8
+    },
+    "VTX_L4_Armour": {
+     "category": "SHIELDING",
+     "count": 8
+    },
+    "VTX_L4_Winding": {
+     "category": "MAGNETIC_NOZZLE",
+     "count": 1
+    },
+    "VTX_L4_Segment": {
+     "category": "MAGNETIC_NOZZLE",
+     "count": 8
+    },
+    "VTX_L4_Joint": {
+     "category": "MAGNETIC_NOZZLE",
+     "count": 8
+    },
+    "VTX_L4_Lead_Turret": {
+     "category": "ELECTRICAL",
+     "count": 1
+    },
+    "VTX_L4_Lead_Branch": {
+     "category": "ELECTRICAL",
+     "count": 1
+    },
+    "VTX_L4_Cryo_Branch": {
+     "category": "CRYOGENIC",
+     "count": 1
+    },
+    "VTX_L4_Armour_Header": {
+     "category": "HOT_THERMAL",
+     "count": 1
+    },
+    "VTX_L4_Lithium_Supply_Jumper": {
+     "category": "HOT_THERMAL",
+     "count": 1
+    },
+    "VTX_L4_Lithium_Return_Jumper": {
+     "category": "HOT_THERMAL",
+     "count": 1
+    }
+   },
+   "x_aft": -31.87,
+   "x_fwd": -29.116,
+   "r_in": 9.094,
+   "r_out": 11.395,
+   "note": "the aftmost annular assembly: collimating loop L4 (eight segments and joints, winding, armour ring and header, lead turret and branch, lithium and cryogen jumpers, eight inclined seats); the cage hoop L4 and the longerons stay put and become the guide"
+  },
+  "l3": {
+   "parts": 39,
+   "x_aft": -28.587,
+   "x_fwd": -26.748,
+   "r_in": 8.0,
+   "r_out": 10.376
+  },
+  "cage_hoop_l4": {
+   "x_aft": -29.55,
+   "x_fwd": -28.85,
+   "r_in": 10.827,
+   "r_out": 11.433
+  },
+  "envelope": {
+   "max_radius": 11.433,
+   "x0": -31.87,
+   "x1": 0.06,
+   "length": 31.93,
+   "limit": 11.44
+  },
+  "top_aft": [
+   {
+    "name": "VTX_L4_Joint_01",
+    "category": "MAGNETIC_NOZZLE",
+    "shape": "torus_section",
+    "x_aft": -31.87,
+    "x_fwd": -30.53,
+    "r_in": 9.23,
+    "r_out": 10.57
+   },
+   {
+    "name": "VTX_L4_Joint_02",
+    "category": "MAGNETIC_NOZZLE",
+    "shape": "torus_section",
+    "x_aft": -31.87,
+    "x_fwd": -30.53,
+    "r_in": 9.23,
+    "r_out": 10.57
+   },
+   {
+    "name": "VTX_L4_Joint_03",
+    "category": "MAGNETIC_NOZZLE",
+    "shape": "torus_section",
+    "x_aft": -31.87,
+    "x_fwd": -30.53,
+    "r_in": 9.23,
+    "r_out": 10.57
+   },
+   {
+    "name": "VTX_L4_Joint_04",
+    "category": "MAGNETIC_NOZZLE",
+    "shape": "torus_section",
+    "x_aft": -31.87,
+    "x_fwd": -30.53,
+    "r_in": 9.23,
+    "r_out": 10.57
+   },
+   {
+    "name": "VTX_L4_Joint_05",
+    "category": "MAGNETIC_NOZZLE",
+    "shape": "torus_section",
+    "x_aft": -31.87,
+    "x_fwd": -30.53,
+    "r_in": 9.23,
+    "r_out": 10.57
+   },
+   {
+    "name": "VTX_L4_Joint_06",
+    "category": "MAGNETIC_NOZZLE",
+    "shape": "torus_section",
+    "x_aft": -31.87,
+    "x_fwd": -30.53,
+    "r_in": 9.23,
+    "r_out": 10.57
+   }
+  ]
+ },
+ "ship": {
+  "engines": [
+   {
+    "engine": "N1",
+    "azimuth_deg": 45.0,
+    "exit": [
+     -199.03,
+     17.741,
+     17.741
+    ],
+    "exit_r": 25.089,
+    "l4_aft_x": -199.69,
+    "axis": [
+     0.99939,
+     -0.02468,
+     -0.02468
+    ]
+   },
+   {
+    "engine": "N2",
+    "azimuth_deg": 135.0,
+    "exit": [
+     -199.03,
+     -17.741,
+     17.741
+    ],
+    "exit_r": 25.089,
+    "l4_aft_x": -199.69,
+    "axis": [
+     0.99939,
+     0.02468,
+     -0.02468
+    ]
+   },
+   {
+    "engine": "N3",
+    "azimuth_deg": -45.0,
+    "exit": [
+     -199.03,
+     17.741,
+     -17.741
+    ],
+    "exit_r": 25.089,
+    "l4_aft_x": -199.69,
+    "axis": [
+     0.99939,
+     -0.02468,
+     0.02468
+    ]
+   },
+   {
+    "engine": "N4",
+    "azimuth_deg": -135.0,
+    "exit": [
+     -199.03,
+     -17.741,
+     -17.741
+    ],
+    "exit_r": 25.089,
+    "l4_aft_x": -199.69,
+    "axis": [
+     0.99939,
+     0.02468,
+     0.02468
+    ]
+   }
+  ],
+  "pitch_radius_m": 24.0,
+  "cant_deg": 2.0,
+  "engine_envelope_r": 11.433,
+  "brow": {
+   "radius": 45.0,
+   "face_x": 177.99,
+   "rim_aft_x": 171.39,
+   "crown_x": [
+    171.93,
+    174.93
+   ],
+   "crown_r": [
+    41.0,
+    44.5
+   ],
+   "crown_bays": 12,
+   "crown_bay_azimuths_deg": [
+    0.0,
+    30.0,
+    60.0,
+    90.0,
+    120.0,
+    150.0,
+    180.0,
+    210.0,
+    240.0,
+    270.0,
+    300.0,
+    330.0
+   ]
+  },
+  "eye": {
+   "x": 174.12,
+   "r": 31.098,
+   "azimuths_deg": [
+    45.0,
+    135.0,
+    225.0,
+    315.0
+   ],
+   "well_depth_m": 2.0,
+   "aperture_m": 2.5
+  },
+  "lance": {
+   "root_x": 177.99,
+   "tip_x": 189.99,
+   "length_m": 12.0
+  },
+  "blades": {
+   "azimuths_deg": [
+    30.0,
+    150.0,
+    270.0
+   ],
+   "r_root": 6.5,
+   "r_outer": 37.0,
+   "hot_aft_x": -166.49,
+   "chamfer_m": 25.0
+  },
+  "rings": {
+   "radius": 30.0,
+   "x": [
+    64.056,
+    70.056
+   ]
+  },
+  "overall": {
+   "aft_x": -199.69,
+   "fwd_x": 189.99,
+   "length_m": 389.69,
+   "envelope_m": 390.0
+  }
+ },
+ "stroke": {
+  "l4_coil_x": [
+   -31.87,
+   -30.143
+  ],
+  "l3_x": [
+   -28.587,
+   -26.748
+  ],
+  "forward_stroke_whole_group_m": 0.429,
+  "forward_stroke_coil_m": 1.456,
+  "aft_stroke_within_envelope_m": 0.312,
+  "envelope_m": 390.0,
+  "overall_length_m": 389.69,
+  "note": "Forward (retract toward L3) shortens the nozzle; aft (extend) lengthens it and is limited by the released envelope. The seats already lean forward to the hoop, so a translating L4 rides on carriages along the eight longeron ends or on new guide rails (DPA-2). Negative stroke means the group as drawn already overlaps that limit."
+ },
+ "fiji": {
+  "config": "FICTIONAL_PRODUCTION",
+  "inputs_hash": "3940e6e3b638701d",
+  "ve": 23623000.0,
+  "departure_t": 18811.0,
+  "dry_t": 8269.5,
+  "thrust_MN": 46.118,
+  "jet_TW": 544.72,
+  "flow_kg_s": 1.9522,
+  "four_burn_v_c": 0.015703,
+  "margin_t": -215.09,
+  "district_t": 1100.0
+ },
+ "plume": {
+  "lambda_narrow": 0.9924,
+  "lambda_wide": 0.93301,
+  "thrust_ratio_wide": 0.94015,
+  "accelerate": {
+   "propellant_t": 3456.8,
+   "days": 20.494,
+   "end_t": 15354.0
+  },
+  "braking": {
+   "NARROW": {
+    "ve_eff_Mm_s": 23.623,
+    "braking_propellant_t": 2821.5,
+    "braking_days": 16.728,
+    "end_t": 12533.0,
+    "thrust_start_MN": 46.118,
+    "accel_start_g": 0.30628
+   },
+   "WIDE": {
+    "ve_eff_Mm_s": 22.209,
+    "braking_propellant_t": 2982.5,
+    "braking_days": 17.682,
+    "end_t": 12372.0,
+    "thrust_start_MN": 43.358,
+    "accel_start_g": 0.28795
+   }
+  },
+  "braking_extra_propellant_t": 160.94,
+  "single_leg": {
+   "departure_t": 18811.0,
+   "end_t_narrow": 12533.0,
+   "end_t_wide": 12372.0,
+   "closes": "a single leg at 0.016 c closes in both modes (it uses about a third of the four-burn budget)"
+  },
+  "four_burn": {
+   "released_v_c": 0.015703,
+   "wide_braking_v_c": 0.015219,
+   "delta_v_c": -0.00048438,
+   "note": "the unadopted 0.0157 c four-burn compromise with both braking burns in wide mode; not a target change"
+  }
+ },
+ "mass_sensitivity": {
+  "v_c_from_ledger": 0.015703,
+  "dv_c_per_t": -1.2768e-06,
+  "band_t": [
+   20.0,
+   50.0
+  ],
+  "v_c_change": [
+   -2.5535e-05,
+   -6.3839e-05
+  ],
+  "released_margin_t": -215.09,
+  "note": "each added tonne of dry mass lowers the four-burn speed; the released compromise already misses 0.016 c by 215 t (FDA)"
+ },
+ "dust": {
+  "LOW": {
+   "case": "LOW",
+   "target_events": 0.1,
+   "legs": {
+    "nominal": {
+     "meta": {
+      "direction": "outbound",
+      "accelerate_days": 20.494,
+      "brake_days": 16.728,
+      "accelerate_AU": 27.427,
+      "brake_AU": 23.954,
+      "coast_AU": 271.95,
+      "start_AU": 1.0,
+      "end_AU": 324.33,
+      "trip_days": 135.39
+     },
+     "brow": {
+      "events": 16.607,
+      "by_phase": {
+       "accelerate": 16.607
+      },
+      "fail_energy_J": 753980.0
+     },
+     "engine_fronts": {
+      "events": 0.0,
+      "by_phase": {},
+      "fail_energy_J": 7757.0
+     },
+     "stern_disc": {
+      "events": 0.0,
+      "by_phase": {},
+      "fail_energy_J": 7757.0
+     },
+     "braking_all_grains": 3112000.0,
+     "flip": {
+      "radiator_faces": {
+       "events": 0.0,
+       "area_m2": 7073.5
+      },
+      "hull": {
+       "events": 0.0,
+       "area_m2": 3159.9
+      },
+      "shield_edge": {
+       "events": 0.0,
+       "area_m2": 343.77
+      }
+     }
+    },
+    "engine_out_pair": {
+     "meta": {
+      "direction": "outbound",
+      "accelerate_days": 20.494,
+      "brake_days": 33.455,
+      "accelerate_AU": 27.427,
+      "brake_AU": 47.908,
+      "coast_AU": 247.99,
+      "start_AU": 1.0,
+      "end_AU": 324.33,
+      "trip_days": 143.47
+     },
+     "brow": {
+      "events": 16.607,
+      "by_phase": {
+       "accelerate": 16.607
+      },
+      "fail_energy_J": 753980.0
+     },
+     "engine_fronts": {
+      "events": 0.0,
+      "by_phase": {},
+      "fail_energy_J": 7757.0
+     },
+     "stern_disc": {
+      "events": 0.0,
+      "by_phase": {},
+      "fail_energy_J": 7757.0
+     },
+     "braking_all_grains": 6224100.0,
+     "flip": {
+      "radiator_faces": {
+       "events": 0.0,
+       "area_m2": 7073.5
+      },
+      "hull": {
+       "events": 0.0,
+       "area_m2": 3159.9
+      },
+      "shield_edge": {
+       "events": 0.0,
+       "area_m2": 343.77
+      }
+     }
+    },
+    "wide_braking": {
+     "meta": {
+      "direction": "outbound",
+      "accelerate_days": 20.494,
+      "brake_days": 17.682,
+      "accelerate_AU": 27.427,
+      "brake_AU": 25.373,
+      "coast_AU": 270.53,
+      "start_AU": 1.0,
+      "end_AU": 324.33,
+      "trip_days": 135.83
+     },
+     "brow": {
+      "events": 16.607,
+      "by_phase": {
+       "accelerate": 16.607
+      },
+      "fail_energy_J": 753980.0
+     },
+     "engine_fronts": {
+      "events": 0.0,
+      "by_phase": {},
+      "fail_energy_J": 7757.0
+     },
+     "stern_disc": {
+      "events": 0.0,
+      "by_phase": {},
+      "fail_energy_J": 7757.0
+     },
+     "braking_all_grains": 3296400.0,
+     "flip": {
+      "radiator_faces": {
+       "events": 0.0,
+       "area_m2": 7073.5
+      },
+      "hull": {
+       "events": 0.0,
+       "area_m2": 3159.9
+      },
+      "shield_edge": {
+       "events": 0.0,
+       "area_m2": 343.77
+      }
+     }
+    },
+    "inbound": {
+     "meta": {
+      "direction": "inbound",
+      "accelerate_days": 20.494,
+      "brake_days": 16.728,
+      "accelerate_AU": 27.427,
+      "brake_AU": 23.954,
+      "coast_AU": 271.95,
+      "start_AU": 324.33,
+      "end_AU": 1.0,
+      "trip_days": 135.39
+     },
+     "brow": {
+      "events": 3.1954,
+      "by_phase": {
+       "coast": 3.1954
+      },
+      "fail_energy_J": 753980.0
+     },
+     "engine_fronts": {
+      "events": 792.69,
+      "by_phase": {
+       "brake": 792.69
+      },
+      "fail_energy_J": 7757.0
+     },
+     "stern_disc": {
+      "events": 2277.4,
+      "by_phase": {
+       "brake": 2277.4
+      },
+      "fail_energy_J": 7757.0
+     },
+     "braking_all_grains": 118900000.0,
+     "flip": {
+      "radiator_faces": {
+       "events": 49.537,
+       "area_m2": 7073.5
+      },
+      "hull": {
+       "events": 0.54948,
+       "area_m2": 3159.9
+      },
+      "shield_edge": {
+       "events": 0.05978,
+       "area_m2": 343.77
+      }
+     }
+    },
+    "inbound_engine_out_pair": {
+     "meta": {
+      "direction": "inbound",
+      "accelerate_days": 20.494,
+      "brake_days": 33.455,
+      "accelerate_AU": 27.427,
+      "brake_AU": 47.908,
+      "coast_AU": 247.99,
+      "start_AU": 324.33,
+      "end_AU": 1.0,
+      "trip_days": 143.47
+     },
+     "brow": {
+      "events": 0.0,
+      "by_phase": {},
+      "fail_energy_J": 753980.0
+     },
+     "engine_fronts": {
+      "events": 632.48,
+      "by_phase": {
+       "brake": 632.48
+      },
+      "fail_energy_J": 7757.0
+     },
+     "stern_disc": {
+      "events": 1817.1,
+      "by_phase": {
+       "brake": 1817.1
+      },
+      "fail_energy_J": 7757.0
+     },
+     "braking_all_grains": 671760000.0,
+     "flip": {
+      "radiator_faces": {
+       "events": 57.647,
+       "area_m2": 7073.5
+      },
+      "hull": {
+       "events": 0.19223,
+       "area_m2": 3159.9
+      },
+      "shield_edge": {
+       "events": 0.020913,
+       "area_m2": 343.77
+      }
+     }
+    },
+    "inbound_wide_braking": {
+     "meta": {
+      "direction": "inbound",
+      "accelerate_days": 20.494,
+      "brake_days": 17.682,
+      "accelerate_AU": 27.427,
+      "brake_AU": 25.373,
+      "coast_AU": 270.53,
+      "start_AU": 324.33,
+      "end_AU": 1.0,
+      "trip_days": 135.83
+     },
+     "brow": {
+      "events": 2.9771,
+      "by_phase": {
+       "coast": 2.9771
+      },
+      "fail_energy_J": 753980.0
+     },
+     "engine_fronts": {
+      "events": 794.01,
+      "by_phase": {
+       "brake": 794.01
+      },
+      "fail_energy_J": 7757.0
+     },
+     "stern_disc": {
+      "events": 2281.2,
+      "by_phase": {
+       "brake": 2281.2
+      },
+      "fail_energy_J": 7757.0
+     },
+     "braking_all_grains": 138500000.0,
+     "flip": {
+      "radiator_faces": {
+       "events": 50.155,
+       "area_m2": 7073.5
+      },
+      "hull": {
+       "events": 0.52488,
+       "area_m2": 3159.9
+      },
+      "shield_edge": {
+       "events": 0.057104,
+       "area_m2": 343.77
+      }
+     }
+    }
+   },
+   "required_removal": {
+    "nominal:engine_fronts": {
+     "events": 0.0,
+     "removal_needed": 0.0,
+     "note": "fraction of the braking grains above the 5 mm failure energy a Fiction Delta must remove (not merely vaporise) to reach the dust-impacts design rule of 0.1 expected events"
+    },
+    "nominal:stern_disc": {
+     "events": 0.0,
+     "removal_needed": 0.0,
+     "note": "fraction of the braking grains above the 5 mm failure energy a Fiction Delta must remove (not merely vaporise) to reach the dust-impacts design rule of 0.1 expected events"
+    },
+    "inbound:engine_fronts": {
+     "events": 792.69,
+     "removal_needed": 0.99987,
+     "note": "fraction of the braking grains above the 5 mm failure energy a Fiction Delta must remove (not merely vaporise) to reach the dust-impacts design rule of 0.1 expected events"
+    },
+    "inbound:stern_disc": {
+     "events": 2277.4,
+     "removal_needed": 0.99996,
+     "note": "fraction of the braking grains above the 5 mm failure energy a Fiction Delta must remove (not merely vaporise) to reach the dust-impacts design rule of 0.1 expected events"
+    }
+   }
+  },
+  "NOMINAL": {
+   "case": "NOMINAL",
+   "target_events": 0.1,
+   "legs": {
+    "nominal": {
+     "meta": {
+      "direction": "outbound",
+      "accelerate_days": 20.494,
+      "brake_days": 16.728,
+      "accelerate_AU": 27.427,
+      "brake_AU": 23.954,
+      "coast_AU": 271.95,
+      "start_AU": 1.0,
+      "end_AU": 324.33,
+      "trip_days": 135.39
+     },
+     "brow": {
+      "events": 8156.2,
+      "by_phase": {
+       "accelerate": 1050.5,
+       "coast": 7105.7
+      },
+      "fail_energy_J": 83776.0
+     },
+     "engine_fronts": {
+      "events": 9.4843,
+      "by_phase": {
+       "brake": 9.4843
+      },
+      "fail_energy_J": 2585.7
+     },
+     "stern_disc": {
+      "events": 27.248,
+      "by_phase": {
+       "brake": 27.248
+      },
+      "fail_energy_J": 2585.7
+     },
+     "braking_all_grains": 4360000.0,
+     "flip": {
+      "radiator_faces": {
+       "events": 0.3287,
+       "area_m2": 7073.5
+      },
+      "hull": {
+       "events": 0.013133,
+       "area_m2": 3159.9
+      },
+      "shield_edge": {
+       "events": 0.0014288,
+       "area_m2": 343.77
+      }
+     }
+    },
+    "engine_out_pair": {
+     "meta": {
+      "direction": "outbound",
+      "accelerate_days": 20.494,
+      "brake_days": 33.455,
+      "accelerate_AU": 27.427,
+      "brake_AU": 47.908,
+      "coast_AU": 247.99,
+      "start_AU": 1.0,
+      "end_AU": 324.33,
+      "trip_days": 143.47
+     },
+     "brow": {
+      "events": 8161.1,
+      "by_phase": {
+       "accelerate": 1050.5,
+       "coast": 7110.6
+      },
+      "fail_energy_J": 83776.0
+     },
+     "engine_fronts": {
+      "events": 18.969,
+      "by_phase": {
+       "brake": 18.969
+      },
+      "fail_energy_J": 2585.7
+     },
+     "stern_disc": {
+      "events": 54.496,
+      "by_phase": {
+       "brake": 54.496
+      },
+      "fail_energy_J": 2585.7
+     },
+     "braking_all_grains": 8719900.0,
+     "flip": {
+      "radiator_faces": {
+       "events": 0.3287,
+       "area_m2": 7073.5
+      },
+      "hull": {
+       "events": 0.013133,
+       "area_m2": 3159.9
+      },
+      "shield_edge": {
+       "events": 0.0014288,
+       "area_m2": 343.77
+      }
+     }
+    },
+    "wide_braking": {
+     "meta": {
+      "direction": "outbound",
+      "accelerate_days": 20.494,
+      "brake_days": 17.682,
+      "accelerate_AU": 27.427,
+      "brake_AU": 25.373,
+      "coast_AU": 270.53,
+      "start_AU": 1.0,
+      "end_AU": 324.33,
+      "trip_days": 135.83
+     },
+     "brow": {
+      "events": 8157.1,
+      "by_phase": {
+       "accelerate": 1050.5,
+       "coast": 7106.6
+      },
+      "fail_energy_J": 83776.0
+     },
+     "engine_fronts": {
+      "events": 10.063,
+      "by_phase": {
+       "brake": 10.063
+      },
+      "fail_energy_J": 2585.7
+     },
+     "stern_disc": {
+      "events": 28.91,
+      "by_phase": {
+       "brake": 28.91
+      },
+      "fail_energy_J": 2585.7
+     },
+     "braking_all_grains": 4618300.0,
+     "flip": {
+      "radiator_faces": {
+       "events": 0.3287,
+       "area_m2": 7073.5
+      },
+      "hull": {
+       "events": 0.013133,
+       "area_m2": 3159.9
+      },
+      "shield_edge": {
+       "events": 0.0014288,
+       "area_m2": 343.77
+      }
+     }
+    },
+    "inbound": {
+     "meta": {
+      "direction": "inbound",
+      "accelerate_days": 20.494,
+      "brake_days": 16.728,
+      "accelerate_AU": 27.427,
+      "brake_AU": 23.954,
+      "coast_AU": 271.95,
+      "start_AU": 324.33,
+      "end_AU": 1.0,
+      "trip_days": 135.39
+     },
+     "brow": {
+      "events": 7429.8,
+      "by_phase": {
+       "accelerate": 0.90303,
+       "coast": 7428.9
+      },
+      "fail_energy_J": 83776.0
+     },
+     "engine_fronts": {
+      "events": 6268.6,
+      "by_phase": {
+       "brake": 6268.6
+      },
+      "fail_energy_J": 2585.7
+     },
+     "stern_disc": {
+      "events": 18010.0,
+      "by_phase": {
+       "brake": 18010.0
+      },
+      "fail_energy_J": 2585.7
+     },
+     "braking_all_grains": 296020000.0,
+     "flip": {
+      "radiator_faces": {
+       "events": 759.87,
+       "area_m2": 7073.5
+      },
+      "hull": {
+       "events": 7.8718,
+       "area_m2": 3159.9
+      },
+      "shield_edge": {
+       "events": 0.8564,
+       "area_m2": 343.77
+      }
+     }
+    },
+    "inbound_engine_out_pair": {
+     "meta": {
+      "direction": "inbound",
+      "accelerate_days": 20.494,
+      "brake_days": 33.455,
+      "accelerate_AU": 27.427,
+      "brake_AU": 47.908,
+      "coast_AU": 247.99,
+      "start_AU": 324.33,
+      "end_AU": 1.0,
+      "trip_days": 143.47
+     },
+     "brow": {
+      "events": 4581.8,
+      "by_phase": {
+       "accelerate": 0.90303,
+       "coast": 4580.9
+      },
+      "fail_energy_J": 83776.0
+     },
+     "engine_fronts": {
+      "events": 14645.0,
+      "by_phase": {
+       "brake": 14645.0
+      },
+      "fail_energy_J": 2585.7
+     },
+     "stern_disc": {
+      "events": 42076.0,
+      "by_phase": {
+       "brake": 42076.0
+      },
+      "fail_energy_J": 2585.7
+     },
+     "braking_all_grains": 1700400000.0,
+     "flip": {
+      "radiator_faces": {
+       "events": 1576.0,
+       "area_m2": 7073.5
+      },
+      "hull": {
+       "events": 12.797,
+       "area_m2": 3159.9
+      },
+      "shield_edge": {
+       "events": 1.3922,
+       "area_m2": 343.77
+      }
+     }
+    },
+    "inbound_wide_braking": {
+     "meta": {
+      "direction": "inbound",
+      "accelerate_days": 20.494,
+      "brake_days": 17.682,
+      "accelerate_AU": 27.427,
+      "brake_AU": 25.373,
+      "coast_AU": 270.53,
+      "start_AU": 324.33,
+      "end_AU": 1.0,
+      "trip_days": 135.83
+     },
+     "brow": {
+      "events": 7347.7,
+      "by_phase": {
+       "accelerate": 0.90303,
+       "coast": 7346.8
+      },
+      "fail_energy_J": 83776.0
+     },
+     "engine_fronts": {
+      "events": 6603.5,
+      "by_phase": {
+       "brake": 6603.5
+      },
+      "fail_energy_J": 2585.7
+     },
+     "stern_disc": {
+      "events": 18972.0,
+      "by_phase": {
+       "brake": 18972.0
+      },
+      "fail_energy_J": 2585.7
+     },
+     "braking_all_grains": 345670000.0,
+     "flip": {
+      "radiator_faces": {
+       "events": 818.0,
+       "area_m2": 7073.5
+      },
+      "hull": {
+       "events": 8.2257,
+       "area_m2": 3159.9
+      },
+      "shield_edge": {
+       "events": 0.89491,
+       "area_m2": 343.77
+      }
+     }
+    }
+   },
+   "required_removal": {
+    "nominal:engine_fronts": {
+     "events": 9.4843,
+     "removal_needed": 0.98946,
+     "note": "fraction of the braking grains above the 5 mm failure energy a Fiction Delta must remove (not merely vaporise) to reach the dust-impacts design rule of 0.1 expected events"
+    },
+    "nominal:stern_disc": {
+     "events": 27.248,
+     "removal_needed": 0.99633,
+     "note": "fraction of the braking grains above the 5 mm failure energy a Fiction Delta must remove (not merely vaporise) to reach the dust-impacts design rule of 0.1 expected events"
+    },
+    "inbound:engine_fronts": {
+     "events": 6268.6,
+     "removal_needed": 0.99998,
+     "note": "fraction of the braking grains above the 5 mm failure energy a Fiction Delta must remove (not merely vaporise) to reach the dust-impacts design rule of 0.1 expected events"
+    },
+    "inbound:stern_disc": {
+     "events": 18010.0,
+     "removal_needed": 0.99999,
+     "note": "fraction of the braking grains above the 5 mm failure energy a Fiction Delta must remove (not merely vaporise) to reach the dust-impacts design rule of 0.1 expected events"
+    }
+   }
+  },
+  "HIGH": {
+   "case": "HIGH",
+   "target_events": 0.1,
+   "legs": {
+    "nominal": {
+     "meta": {
+      "direction": "outbound",
+      "accelerate_days": 20.494,
+      "brake_days": 16.728,
+      "accelerate_AU": 27.427,
+      "brake_AU": 23.954,
+      "coast_AU": 271.95,
+      "start_AU": 1.0,
+      "end_AU": 324.33,
+      "trip_days": 135.39
+     },
+     "brow": {
+      "events": 1126900.0,
+      "by_phase": {
+       "accelerate": 106600.0,
+       "coast": 1020300.0
+      },
+      "fail_energy_J": 5413.3
+     },
+     "engine_fronts": {
+      "events": 409.12,
+      "by_phase": {
+       "brake": 409.12
+      },
+      "fail_energy_J": 775.7
+     },
+     "stern_disc": {
+      "events": 1175.4,
+      "by_phase": {
+       "brake": 1175.4
+      },
+      "fail_energy_J": 775.7
+     },
+     "braking_all_grains": 12926000.0,
+     "flip": {
+      "radiator_faces": {
+       "events": 12.002,
+       "area_m2": 7073.5
+      },
+      "hull": {
+       "events": 0.47956,
+       "area_m2": 3159.9
+      },
+      "shield_edge": {
+       "events": 0.052173,
+       "area_m2": 343.77
+      }
+     }
+    },
+    "engine_out_pair": {
+     "meta": {
+      "direction": "outbound",
+      "accelerate_days": 20.494,
+      "brake_days": 33.455,
+      "accelerate_AU": 27.427,
+      "brake_AU": 47.908,
+      "coast_AU": 247.99,
+      "start_AU": 1.0,
+      "end_AU": 324.33,
+      "trip_days": 143.47
+     },
+     "brow": {
+      "events": 1127200.0,
+      "by_phase": {
+       "accelerate": 106600.0,
+       "coast": 1020600.0
+      },
+      "fail_energy_J": 5413.3
+     },
+     "engine_fronts": {
+      "events": 818.24,
+      "by_phase": {
+       "brake": 818.24
+      },
+      "fail_energy_J": 775.7
+     },
+     "stern_disc": {
+      "events": 2350.8,
+      "by_phase": {
+       "brake": 2350.8
+      },
+      "fail_energy_J": 775.7
+     },
+     "braking_all_grains": 25851000.0,
+     "flip": {
+      "radiator_faces": {
+       "events": 12.002,
+       "area_m2": 7073.5
+      },
+      "hull": {
+       "events": 0.47956,
+       "area_m2": 3159.9
+      },
+      "shield_edge": {
+       "events": 0.052173,
+       "area_m2": 343.77
+      }
+     }
+    },
+    "wide_braking": {
+     "meta": {
+      "direction": "outbound",
+      "accelerate_days": 20.494,
+      "brake_days": 17.682,
+      "accelerate_AU": 27.427,
+      "brake_AU": 25.373,
+      "coast_AU": 270.53,
+      "start_AU": 1.0,
+      "end_AU": 324.33,
+      "trip_days": 135.83
+     },
+     "brow": {
+      "events": 1127000.0,
+      "by_phase": {
+       "accelerate": 106600.0,
+       "coast": 1020400.0
+      },
+      "fail_energy_J": 5413.3
+     },
+     "engine_fronts": {
+      "events": 433.88,
+      "by_phase": {
+       "brake": 433.88
+      },
+      "fail_energy_J": 775.7
+     },
+     "stern_disc": {
+      "events": 1246.5,
+      "by_phase": {
+       "brake": 1246.5
+      },
+      "fail_energy_J": 775.7
+     },
+     "braking_all_grains": 13691000.0,
+     "flip": {
+      "radiator_faces": {
+       "events": 12.002,
+       "area_m2": 7073.5
+      },
+      "hull": {
+       "events": 0.47956,
+       "area_m2": 3159.9
+      },
+      "shield_edge": {
+       "events": 0.052173,
+       "area_m2": 343.77
+      }
+     }
+    },
+    "inbound": {
+     "meta": {
+      "direction": "inbound",
+      "accelerate_days": 20.494,
+      "brake_days": 16.728,
+      "accelerate_AU": 27.427,
+      "brake_AU": 23.954,
+      "coast_AU": 271.95,
+      "start_AU": 324.33,
+      "end_AU": 1.0,
+      "trip_days": 135.39
+     },
+     "brow": {
+      "events": 1058000.0,
+      "by_phase": {
+       "accelerate": 367.85,
+       "coast": 1057700.0
+      },
+      "fail_energy_J": 5413.3
+     },
+     "engine_fronts": {
+      "events": 88492.0,
+      "by_phase": {
+       "brake": 88492.0
+      },
+      "fail_energy_J": 775.7
+     },
+     "stern_disc": {
+      "events": 254240.0,
+      "by_phase": {
+       "brake": 254240.0
+      },
+      "fail_energy_J": 775.7
+     },
+     "braking_all_grains": 776000000.0,
+     "flip": {
+      "radiator_faces": {
+       "events": 11373.0,
+       "area_m2": 7073.5
+      },
+      "hull": {
+       "events": 180.78,
+       "area_m2": 3159.9
+      },
+      "shield_edge": {
+       "events": 19.668,
+       "area_m2": 343.77
+      }
+     }
+    },
+    "inbound_engine_out_pair": {
+     "meta": {
+      "direction": "inbound",
+      "accelerate_days": 20.494,
+      "brake_days": 33.455,
+      "accelerate_AU": 27.427,
+      "brake_AU": 47.908,
+      "coast_AU": 247.99,
+      "start_AU": 324.33,
+      "end_AU": 1.0,
+      "trip_days": 143.47
+     },
+     "brow": {
+      "events": 659500.0,
+      "by_phase": {
+       "accelerate": 367.85,
+       "coast": 659140.0
+      },
+      "fail_energy_J": 5413.3
+     },
+     "engine_fronts": {
+      "events": 395610.0,
+      "by_phase": {
+       "brake": 395610.0
+      },
+      "fail_energy_J": 775.7
+     },
+     "stern_disc": {
+      "events": 1136600.0,
+      "by_phase": {
+       "brake": 1136600.0
+      },
+      "fail_energy_J": 775.7
+     },
+     "braking_all_grains": 4494300000.0,
+     "flip": {
+      "radiator_faces": {
+       "events": 25677.0,
+       "area_m2": 7073.5
+      },
+      "hull": {
+       "events": 390.9,
+       "area_m2": 3159.9
+      },
+      "shield_edge": {
+       "events": 42.528,
+       "area_m2": 343.77
+      }
+     }
+    },
+    "inbound_wide_braking": {
+     "meta": {
+      "direction": "inbound",
+      "accelerate_days": 20.494,
+      "brake_days": 17.682,
+      "accelerate_AU": 27.427,
+      "brake_AU": 25.373,
+      "coast_AU": 270.53,
+      "start_AU": 324.33,
+      "end_AU": 1.0,
+      "trip_days": 135.83
+     },
+     "brow": {
+      "events": 1046900.0,
+      "by_phase": {
+       "accelerate": 367.85,
+       "coast": 1046500.0
+      },
+      "fail_energy_J": 5413.3
+     },
+     "engine_fronts": {
+      "events": 99600.0,
+      "by_phase": {
+       "brake": 99600.0
+      },
+      "fail_energy_J": 775.7
+     },
+     "stern_disc": {
+      "events": 286150.0,
+      "by_phase": {
+       "brake": 286150.0
+      },
+      "fail_energy_J": 775.7
+     },
+     "braking_all_grains": 907400000.0,
+     "flip": {
+      "radiator_faces": {
+       "events": 12390.0,
+       "area_m2": 7073.5
+      },
+      "hull": {
+       "events": 195.73,
+       "area_m2": 3159.9
+      },
+      "shield_edge": {
+       "events": 21.295,
+       "area_m2": 343.77
+      }
+     }
+    }
+   },
+   "required_removal": {
+    "nominal:engine_fronts": {
+     "events": 409.12,
+     "removal_needed": 0.99976,
+     "note": "fraction of the braking grains above the 5 mm failure energy a Fiction Delta must remove (not merely vaporise) to reach the dust-impacts design rule of 0.1 expected events"
+    },
+    "nominal:stern_disc": {
+     "events": 1175.4,
+     "removal_needed": 0.99991,
+     "note": "fraction of the braking grains above the 5 mm failure energy a Fiction Delta must remove (not merely vaporise) to reach the dust-impacts design rule of 0.1 expected events"
+    },
+    "inbound:engine_fronts": {
+     "events": 88492.0,
+     "removal_needed": 1.0,
+     "note": "fraction of the braking grains above the 5 mm failure energy a Fiction Delta must remove (not merely vaporise) to reach the dust-impacts design rule of 0.1 expected events"
+    },
+    "inbound:stern_disc": {
+     "events": 254240.0,
+     "removal_needed": 1.0,
+     "note": "fraction of the braking grains above the 5 mm failure energy a Fiction Delta must remove (not merely vaporise) to reach the dust-impacts design rule of 0.1 expected events"
+    }
+   }
+  }
+ },
+ "eye_exposure": {
+  "area_m2": 19.635,
+  "fail_J": 100.0,
+  "rows": [
+   {
+    "r_AU": 5.0,
+    "per_hour": 10.61,
+    "threshold_kg": 8.6926e-12
+   },
+   {
+    "r_AU": 40.0,
+    "per_hour": 13.127,
+    "threshold_kg": 8.6926e-12
+   },
+   {
+    "r_AU": 100.0,
+    "per_hour": 0.0049796,
+    "threshold_kg": 8.6926e-12
+   },
+   {
+    "r_AU": 300.0,
+    "per_hour": 0.0049796,
+    "threshold_kg": 8.6926e-12
+   }
+  ],
+  "note": "bare windows, no port, lid or layer; the Brow wells sit behind the 2 m disruptor and a 4.5 m port, which the deployed turret gives up"
+ },
+ "plume_screen": {
+  "P_jet_per_engine_TW": 136.18,
+  "V": 4796700.0,
+  "evidence": "EXTRAPOLATION (ballistic plume; MeV ion stopping in grains at 4,800 km/s untested)",
+  "modes": {
+   "NARROW": {
+    "theta_deg": 10.0,
+    "rows": [
+     {
+      "point": "L4 face of N1 (10 m off its axis, outboard)",
+      "nearest_axis_m": 10.0,
+      "fluence_J_m2": 14544000.0,
+      "enters_m_ahead": 33.136,
+      "vaporise_threshold_J_m2": 1666700.0,
+      "d_max_m": 0.00087266,
+      "m_max_kg": 8.6991e-07,
+      "residue": [
+       {
+        "d_m": 5.5581e-05,
+        "grain_J": 2585.7,
+        "vaporised": true,
+        "absorbed_J_kg": 87266000.0,
+        "expansion_m_s": 12431.0,
+        "cloud_radius_m": 0.085877,
+        "arrival_J_m2": 111600.0,
+        "arrives_concentrated": true,
+        "momentum_removed": 1.2803e-06
+       },
+       {
+        "d_m": 0.00011116,
+        "grain_J": 20685.0,
+        "vaporised": true,
+        "absorbed_J_kg": 78503000.0,
+        "expansion_m_s": 11705.0,
+        "cloud_radius_m": 0.08086,
+        "arrival_J_m2": 1007000.0,
+        "arrives_concentrated": true,
+        "momentum_removed": 1.1518e-06
+       },
+       {
+        "d_m": 0.00022232,
+        "grain_J": 165480.0,
+        "vaporised": true,
+        "absorbed_J_kg": 39252000.0,
+        "expansion_m_s": 7648.7,
+        "cloud_radius_m": 0.052839,
+        "arrival_J_m2": 18867000.0,
+        "arrives_concentrated": true,
+        "momentum_removed": 5.7588e-07
+       }
+      ]
+     },
+     {
+      "point": "hub axis between the four engines",
+      "nearest_axis_m": 25.09,
+      "fluence_J_m2": 14227000.0,
+      "enters_m_ahead": 104.57,
+      "vaporise_threshold_J_m2": 1666700.0,
+      "d_max_m": 0.00085364,
+      "m_max_kg": 8.1426e-07,
+      "residue": [
+       {
+        "d_m": 5.5581e-05,
+        "grain_J": 2585.7,
+        "vaporised": true,
+        "absorbed_J_kg": 85364000.0,
+        "expansion_m_s": 12277.0,
+        "cloud_radius_m": 0.26764,
+        "arrival_J_m2": 11490.0,
+        "arrives_concentrated": true,
+        "momentum_removed": 1.2524e-06
+       },
+       {
+        "d_m": 0.00011116,
+        "grain_J": 20685.0,
+        "vaporised": true,
+        "absorbed_J_kg": 76792000.0,
+        "expansion_m_s": 11558.0,
+        "cloud_radius_m": 0.25196,
+        "arrival_J_m2": 103720.0,
+        "arrives_concentrated": true,
+        "momentum_removed": 1.1266e-06
+       },
+       {
+        "d_m": 0.00022232,
+        "grain_J": 165480.0,
+        "vaporised": true,
+        "absorbed_J_kg": 38396000.0,
+        "expansion_m_s": 7536.0,
+        "cloud_radius_m": 0.16429,
+        "arrival_J_m2": 1951700.0,
+        "arrives_concentrated": true,
+        "momentum_removed": 5.6332e-07
+       }
+      ]
+     },
+     {
+      "point": "HOT blade aft edge (r 20 m, 30 deg)",
+      "nearest_axis_m": 7.7524,
+      "fluence_J_m2": 19209000.0,
+      "enters_m_ahead": 22.497,
+      "vaporise_threshold_J_m2": 1666700.0,
+      "d_max_m": 0.0011525,
+      "m_max_kg": 2.0041e-06,
+      "residue": [
+       {
+        "d_m": 5.5581e-05,
+        "grain_J": 2585.7,
+        "vaporised": true,
+        "absorbed_J_kg": 115250000.0,
+        "expansion_m_s": 14509.0,
+        "cloud_radius_m": 0.068048,
+        "arrival_J_m2": 177740.0,
+        "arrives_concentrated": true,
+        "momentum_removed": 1.6909e-06
+       },
+       {
+        "d_m": 0.00011116,
+        "grain_J": 20685.0,
+        "vaporised": true,
+        "absorbed_J_kg": 103680000.0,
+        "expansion_m_s": 13688.0,
+        "cloud_radius_m": 0.064198,
+        "arrival_J_m2": 1597600.0,
+        "arrives_concentrated": true,
+        "momentum_removed": 1.5211e-06
+       },
+       {
+        "d_m": 0.00022232,
+        "grain_J": 165480.0,
+        "vaporised": true,
+        "absorbed_J_kg": 51840000.0,
+        "expansion_m_s": 9147.7,
+        "cloud_radius_m": 0.042904,
+        "arrival_J_m2": 28616000.0,
+        "arrives_concentrated": true,
+        "momentum_removed": 7.6057e-07
+       }
+      ]
+     },
+     {
+      "point": "Brow aft face behind N1 (r 44 m, 45 deg)",
+      "nearest_axis_m": 18.91,
+      "fluence_J_m2": 9534400.0,
+      "enters_m_ahead": 75.316,
+      "vaporise_threshold_J_m2": 1666700.0,
+      "d_max_m": 0.00057206,
+      "m_max_kg": 2.4506e-07,
+      "residue": [
+       {
+        "d_m": 5.5581e-05,
+        "grain_J": 2585.7,
+        "vaporised": true,
+        "absorbed_J_kg": 57206000.0,
+        "expansion_m_s": 9716.6,
+        "cloud_radius_m": 0.15257,
+        "arrival_J_m2": 35358.0,
+        "arrives_concentrated": true,
+        "momentum_removed": 8.393e-07
+       },
+       {
+        "d_m": 0.00011116,
+        "grain_J": 20685.0,
+        "vaporised": true,
+        "absorbed_J_kg": 51462000.0,
+        "expansion_m_s": 9106.3,
+        "cloud_radius_m": 0.14298,
+        "arrival_J_m2": 322060.0,
+        "arrives_concentrated": true,
+        "momentum_removed": 7.5502e-07
+       },
+       {
+        "d_m": 0.00022232,
+        "grain_J": 165480.0,
+        "vaporised": true,
+        "absorbed_J_kg": 25731000.0,
+        "expansion_m_s": 5609.1,
+        "cloud_radius_m": 0.088073,
+        "arrival_J_m2": 6790800.0,
+        "arrives_concentrated": true,
+        "momentum_removed": 3.7751e-07
+       }
+      ]
+     }
+    ]
+   },
+   "WIDE": {
+    "theta_deg": 30.0,
+    "rows": [
+     {
+      "point": "L4 face of N1 (10 m off its axis, outboard)",
+      "nearest_axis_m": 10.0,
+      "fluence_J_m2": 4441900.0,
+      "enters_m_ahead": 11.433,
+      "vaporise_threshold_J_m2": 1666700.0,
+      "d_max_m": 0.00026652,
+      "m_max_kg": 2.4781e-08,
+      "residue": [
+       {
+        "d_m": 5.5581e-05,
+        "grain_J": 2585.7,
+        "vaporised": true,
+        "absorbed_J_kg": 26652000.0,
+        "expansion_m_s": 5770.9,
+        "cloud_radius_m": 0.013755,
+        "arrival_J_m2": 4350200.0,
+        "arrives_concentrated": true,
+        "momentum_removed": 3.9102e-07
+       },
+       {
+        "d_m": 0.00011116,
+        "grain_J": 20685.0,
+        "vaporised": true,
+        "absorbed_J_kg": 23975000.0,
+        "expansion_m_s": 5286.9,
+        "cloud_radius_m": 0.012601,
+        "arrival_J_m2": 41466000.0,
+        "arrives_concentrated": true,
+        "momentum_removed": 3.5175e-07
+       },
+       {
+        "d_m": 0.00022232,
+        "grain_J": 165480.0,
+        "vaporised": true,
+        "absorbed_J_kg": 11988000.0,
+        "expansion_m_s": 1993.9,
+        "cloud_radius_m": 0.0047523,
+        "arrival_J_m2": 2332300000.0,
+        "arrives_concentrated": true,
+        "momentum_removed": 1.7588e-07
+       }
+      ]
+     },
+     {
+      "point": "hub axis between the four engines",
+      "nearest_axis_m": 25.09,
+      "fluence_J_m2": 4345100.0,
+      "enters_m_ahead": 36.078,
+      "vaporise_threshold_J_m2": 1666700.0,
+      "d_max_m": 0.00026071,
+      "m_max_kg": 2.3195e-08,
+      "residue": [
+       {
+        "d_m": 5.5581e-05,
+        "grain_J": 2585.7,
+        "vaporised": true,
+        "absorbed_J_kg": 26071000.0,
+        "expansion_m_s": 5669.3,
+        "cloud_radius_m": 0.042642,
+        "arrival_J_m2": 452640.0,
+        "arrives_concentrated": true,
+        "momentum_removed": 3.8249e-07
+       },
+       {
+        "d_m": 0.00011116,
+        "grain_J": 20685.0,
+        "vaporised": true,
+        "absorbed_J_kg": 23453000.0,
+        "expansion_m_s": 5187.1,
+        "cloud_radius_m": 0.039014,
+        "arrival_J_m2": 4325800.0,
+        "arrives_concentrated": true,
+        "momentum_removed": 3.4409e-07
+       },
+       {
+        "d_m": 0.00022232,
+        "grain_J": 165480.0,
+        "vaporised": true,
+        "absorbed_J_kg": 11726000.0,
+        "expansion_m_s": 1858.2,
+        "cloud_radius_m": 0.013976,
+        "arrival_J_m2": 269660000.0,
+        "arrives_concentrated": true,
+        "momentum_removed": 1.7204e-07
+       }
+      ]
+     },
+     {
+      "point": "HOT blade aft edge (r 20 m, 30 deg)",
+      "nearest_axis_m": 7.7524,
+      "fluence_J_m2": 5866600.0,
+      "enters_m_ahead": 7.7619,
+      "vaporise_threshold_J_m2": 1666700.0,
+      "d_max_m": 0.00035199,
+      "m_max_kg": 5.7088e-08,
+      "residue": [
+       {
+        "d_m": 5.5581e-05,
+        "grain_J": 2585.7,
+        "vaporised": true,
+        "absorbed_J_kg": 35199000.0,
+        "expansion_m_s": 7099.2,
+        "cloud_radius_m": 0.011488,
+        "arrival_J_m2": 6236500.0,
+        "arrives_concentrated": true,
+        "momentum_removed": 5.1643e-07
+       },
+       {
+        "d_m": 0.00011116,
+        "grain_J": 20685.0,
+        "vaporised": true,
+        "absorbed_J_kg": 31665000.0,
+        "expansion_m_s": 6582.5,
+        "cloud_radius_m": 0.010652,
+        "arrival_J_m2": 58032000.0,
+        "arrives_concentrated": true,
+        "momentum_removed": 4.6457e-07
+       },
+       {
+        "d_m": 0.00022232,
+        "grain_J": 165480.0,
+        "vaporised": true,
+        "absorbed_J_kg": 15832000.0,
+        "expansion_m_s": 3415.4,
+        "cloud_radius_m": 0.0055268,
+        "arrival_J_m2": 1724500000.0,
+        "arrives_concentrated": true,
+        "momentum_removed": 2.3228e-07
+       }
+      ]
+     },
+     {
+      "point": "Brow aft face behind N1 (r 44 m, 45 deg)",
+      "nearest_axis_m": 18.91,
+      "fluence_J_m2": 2911900.0,
+      "enters_m_ahead": 25.986,
+      "vaporise_threshold_J_m2": 1666700.0,
+      "d_max_m": 0.00017471,
+      "m_max_kg": 6.9809e-09,
+      "residue": [
+       {
+        "d_m": 5.5581e-05,
+        "grain_J": 2585.7,
+        "vaporised": true,
+        "absorbed_J_kg": 17471000.0,
+        "expansion_m_s": 3865.6,
+        "cloud_radius_m": 0.020942,
+        "arrival_J_m2": 1876700.0,
+        "arrives_concentrated": true,
+        "momentum_removed": 2.5633e-07
+       },
+       {
+        "d_m": 0.00011116,
+        "grain_J": 20685.0,
+        "vaporised": true,
+        "absorbed_J_kg": 15717000.0,
+        "expansion_m_s": 3381.4,
+        "cloud_radius_m": 0.018319,
+        "arrival_J_m2": 19621000.0,
+        "arrives_concentrated": true,
+        "momentum_removed": 2.3059e-07
+       },
+       {
+        "d_m": 0.00022232,
+        "grain_J": 165480.0,
+        "vaporised": false,
+        "absorbed_J_kg": 7858400.0,
+        "expansion_m_s": 0.0,
+        "cloud_radius_m": 0.0,
+        "arrival_J_m2": null,
+        "arrives_concentrated": true,
+        "momentum_removed": 1.1529e-07
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "allow_J_m2": 10000.0,
+  "finding": "A real ballistic plume heats every grain it crosses; the energy per grain falls as 1/tan(theta), so widening lowers it. The vapour keeps its momentum (removed fraction below 1e-3) and spreads only by its own expansion over the short distance to the ship, so it arrives concentrated far above the 1e4 J/m2 wall allowance. Destroyed is not removed."
+ },
+ "observation": {
+  "modes": {
+   "NARROW": {
+    "theta_deg": 10.0,
+    "aft_line_enters_plume_m": 51.65,
+    "min_offaxis_clear_deg": 12.0,
+    "plumes_reach_axis_m": 156.21
+   },
+   "WIDE": {
+    "theta_deg": 30.0,
+    "aft_line_enters_plume_m": 17.821,
+    "min_offaxis_clear_deg": 32.0,
+    "plumes_reach_axis_m": 40.722
+   }
+  },
+  "brow_wells": {
+   "x": 174.12,
+   "r": 31.098,
+   "bow_first": "looks along the velocity through its 4.5 m port; the Brow is between it and the dust",
+   "engine_first": "looks backward (away from the velocity); the ship and plumes are behind it"
+  },
+  "aft_turret": {
+   "stowed_r": 39.0,
+   "deployed_r": 47.5,
+   "forward_view_stowed_min_deg": 67.38,
+   "note": "stowed behind the rim it sees forward only beyond this angle from the axis (the rim blocks the rest); deployed to r 47.5 m it sees forward along the axis, outside the Brow shadow. Facing aft at r 39.0 m it clears the blades (r 37.0 m) and engine envelopes (r 36.5 m) but its line enters the plumes downstream; along the velocity it always looks into the plumes while they burn."
+  }
+ },
+ "concepts": {
+  "engine_end": [
+   {
+    "id": "X0",
+    "name": "Fixed L4 (released)",
+    "what": "no motion; one plume shape",
+    "verdict": "baseline; protected"
+   },
+   {
+    "id": "X1",
+    "name": "L4 retracts forward (wide)",
+    "what": "the L4 assembly slides forward toward L3 on carriages along the cage; a shorter nozzle opens the field lines sooner and widens the plume",
+    "verdict": "RECOMMENDED candidate: inside the released envelope; physics trend right (shorter expansion, wider plume); stroke limited by L3"
+   },
+   {
+    "id": "X2",
+    "name": "L4 extends aft (narrow/long)",
+    "what": "slides aft: a longer nozzle collimates further",
+    "verdict": "rejected for the wide mode (wrong trend); aft stroke is limited by the 390 m envelope"
+   },
+   {
+    "id": "X3",
+    "name": "Current shaping without motion",
+    "what": "change L4/L3 currents only",
+    "verdict": "kept as the fall-back and fine trim; no moving cryostat, but the brief asks for visible motion and the field-only reach is OPEN"
+   }
+  ],
+  "eye": [
+   {
+    "id": "E0",
+    "name": "Brow wells (released)",
+    "what": "four fixed wells at r 31 m in the Brow face",
+    "verdict": "best protected bow first; blind along the velocity in braking"
+   },
+   {
+    "id": "E1",
+    "name": "Aft-of-Brow turrets",
+    "what": "four turrets stowed behind the Brow rim (r 39 m, inside the Crown housing, at the EYE azimuths between Crown bays) that deploy outboard past the rim for forward survey and swing aft for braking views",
+    "verdict": "RECOMMENDED: one set serves both attitudes; protected when stowed bow first; exposed when deployed"
+   },
+   {
+    "id": "E2",
+    "name": "Stern EYE",
+    "what": "fixed sensors at the thrust ring looking aft",
+    "verdict": "rejected: inside the plume glare and heat; trailing (useless) bow first"
+   },
+   {
+    "id": "E3",
+    "name": "Mid-body masts",
+    "what": "deployable masts outboard of the blades",
+    "verdict": "rejected: exposed in both attitudes, long booms through the ring sweep"
+   }
+  ],
+  "lance": [
+   {
+    "id": "L0",
+    "name": "Forward Lance (released)",
+    "what": "12 m mast and charged-matter field ahead of the Brow",
+    "verdict": "kept; useful bow first only"
+   },
+   {
+    "id": "L1",
+    "name": "Stern Lance",
+    "what": "a telescoping mast on the cluster axis from the hub, between the four engines, deployed past the L4 faces for braking, retracted for service and engine removal",
+    "verdict": "RECOMMENDED: sits in the clear lane between the plumes; its field meets the residue the plumes ionise"
+   },
+   {
+    "id": "L2",
+    "name": "Plume-field umbrella only",
+    "what": "use the reconfigured nozzle field as the charged-matter diverter, no mast",
+    "verdict": "kept as part of the Fiction Delta; not enough alone (neutral residue)"
+   },
+   {
+    "id": "L3",
+    "name": "Pivoting forward Lance",
+    "what": "swing the forward Lance aft",
+    "verdict": "rejected: the ship is in the way"
+   }
+  ]
+ },
+ "matrix": {
+  "columns": [
+   "state",
+   "leading face",
+   "engines / plume",
+   "L4",
+   "Brow wells",
+   "aft turrets",
+   "forward Lance field",
+   "stern Lance",
+   "exposure gap"
+  ],
+  "rows": [
+   [
+    "STOWED / docked / EVA",
+    "none (low speed)",
+    "off",
+    "NARROW latch",
+    "lids closed",
+    "stowed, lids closed",
+    "off, lances folded (canon DOCKED/EVA)",
+    "retracted (engine removal and MRU clear)",
+    "none at docking speeds"
+   ],
+   [
+    "ACCELERATION (bow first)",
+    "Brow",
+    "four engines, NARROW",
+    "NARROW latch, thrust on",
+    "open (survey ahead)",
+    "stowed behind the rim",
+    "on (canon)",
+    "retracted (trailing)",
+    "blades and rings rely on the Brow shadow and attitude (0.2 deg)"
+   ],
+   [
+    "COAST (bow first, engines off)",
+    "Brow",
+    "off",
+    "free to move (no thrust load)",
+    "open",
+    "deployed for windows only (exposed)",
+    "on",
+    "retracted",
+    "deployed turret exposure per hour (eye_exposure)"
+   ],
+   [
+    "FLIP (engines off)",
+    "broadside",
+    "off",
+    "MOVES to WIDE here: the only zero-thrust window",
+    "lids closed",
+    "stowed",
+    "on",
+    "DEPLOYS here",
+    "whole side exposed for the flip duration; no protection mode works broadside"
+   ],
+   [
+    "BRAKING (engine first)",
+    "engine fronts and stern disc",
+    "four engines, WIDE (candidate)",
+    "WIDE latch, thrust on",
+    "closed (look backward only)",
+    "aft view outside the plume cone",
+    "on (trailing, no use)",
+    "deployed, field on",
+    "the whole stern disc leads with no Brow: the gap this programme is about"
+   ],
+   [
+    "OFF-AXIS OBSERVATION",
+    "either",
+    "NARROW in braking (smaller exclusion cone) or a short engines-off pause",
+    "NARROW",
+    "bow first: open",
+    "deployed to the target side",
+    "on",
+    "as braking",
+    "along the velocity in braking is never visible through burning plumes"
+   ],
+   [
+    "ENGINE-OUT (diagonal pair)",
+    "engine fronts",
+    "two engines, other pair safed",
+    "lit pair WIDE, safed pair latched",
+    "closed",
+    "aft view",
+    "on",
+    "deployed",
+    "half the plume cover, twice the braking time; the safed pair's fronts lead unprotected"
+   ],
+   [
+    "FAULT / POWER LOSS",
+    "whatever leads",
+    "engines down or holding",
+    "latched where it is; carriages never drive under thrust",
+    "lids fail CLOSED",
+    "retract on stored energy, else latch",
+    "field decays (stored energy OPEN)",
+    "retract on stored energy, else latch",
+    "no active protection: only the passive Brow (bow first) or stern armour (engine first) remains"
+   ]
+  ]
+ },
+ "interfaces": {
+  "DFC_L4_CARRIAGE (DPA-2)": {
+   "parts": "VTX_L4_* (segments, joints, winding, armour, armour header, lead turret and branch, jumpers) and VTX_Loop_Seat_L4_1..8",
+   "guide": "eight longeron ends at the cage hoop L4 (VTX_Cage_Hoop_L4 stays fixed)",
+   "axis": "engine -X (canted 2 deg outward)",
+   "state": {
+    "l4_position": {
+     "unit": "m",
+     "range": "[-stroke, 0]",
+     "meaning": "0 = released position; negative = toward L3"
+    },
+    "plume_mode": {
+     "values": [
+      "NARROW",
+      "WIDE",
+      "TRANSIT",
+      "FAULT_LATCHED"
+     ]
+    },
+    "latch": {
+     "values": [
+      "LATCHED",
+      "FREE"
+     ]
+    },
+    "thrust_interlock": "carriage moves only at engine thrust 0 (flip or shutdown)"
+   },
+   "loads": "L4 reacts its share of the nozzle thrust (OPEN; up to MN class per engine at the rating); latches carry it, the drive never does",
+   "services": "flexible lithium, cryogen and current leads over the stroke (the jumpers already loop)",
+   "protected": "production geometry unchanged"
+  },
+  "EYE_TURRET_0j (DPA-3)": {
+   "location": "Brow rim aft face, r 39 m stowed, EYE azimuths 45/135/225/315 deg (15 deg from the nearest Crown bays)",
+   "state": {
+    "eye_mode": {
+     "values": [
+      "STOWED",
+      "FORWARD",
+      "AFT",
+      "OFF_AXIS",
+      "FAULT_STOWED"
+     ]
+    },
+    "azimuth_deg": "target side",
+    "elevation_deg": "pointing",
+    "lid": {
+     "values": [
+      "OPEN",
+      "CLOSED"
+     ]
+    }
+   },
+   "clearances": "Crown housing r 41-44.5 m x 171.9-174.9 m; bypass collar chords r 33-35 m in the blade planes; ring sweep r 30 m",
+   "loads": "OPEN",
+   "protected": "Brow wells stay in the production model until DPA-3 shows the turret survey"
+  },
+  "STERN_LANCE (DPA-3)": {
+   "location": "cluster axis from the hub aft face, between the four engines (clear lane r < 12.6 m)",
+   "state": {
+    "lance_extension": {
+     "unit": "m",
+     "range": "[0, deployed length]"
+    },
+    "field_on": "bool",
+    "field_strength": "OPEN (OD-018 class)"
+   },
+   "clearances": "engine removal passage and MRU rail, hub crawlers; retracted inside the hub when stowed",
+   "loads": "OPEN"
+  },
+  "PROTECTION_STATE (DPA-4)": {
+   "state": {
+    "attitude": {
+     "values": [
+      "BOW_FIRST",
+      "BROADSIDE",
+      "ENGINE_FIRST"
+     ]
+    },
+    "velocity_vs_body": "angle between velocity and body +X",
+    "thrust_vs_body": "thrust direction (body +X when accelerating, -X... the exhaust always leaves along body -X)",
+    "dust_incidence": "velocity direction in the body frame",
+    "protection_mode": {
+     "values": [
+      "STOWED / docked / EVA",
+      "ACCELERATION (bow first)",
+      "COAST (bow first, engines off)",
+      "FLIP (engines off)",
+      "BRAKING (engine first)",
+      "OFF-AXIS OBSERVATION",
+      "ENGINE-OUT (diagonal pair)",
+      "FAULT / POWER LOSS"
+     ]
+    }
+   },
+   "rule": "keep body axis, thrust/exhaust direction and velocity/dust direction as three separate vectors"
+  }
+ },
+ "decisions": [
+  [
+   "D1",
+   "Accept X1 (L4 retracts forward toward L3) as the DPA-2 candidate, with the mode change only in the engines-off flip window",
+   "X1"
+  ],
+  [
+   "D2",
+   "Accept the wide braking plume as a declared Fiction Delta (plume-coupled field mode, FD-DPA-P) with effectiveness OPEN; it is not credited until a model supports it",
+   "declare, effectiveness OPEN"
+  ],
+  [
+   "D3",
+   "Accept E1 (four aft-of-Brow turrets) for DPA-3 and keep the Brow wells in the production model until DPA-3 shows the survey",
+   "E1, wells kept"
+  ],
+  [
+   "D4",
+   "Accept L1 (telescoping stern Lance) for DPA-3, retracted for engine removal and docking",
+   "L1"
+  ],
+  [
+   "D5",
+   "Choose the braking leading-face passive protection: stern armour or petals on the engine fronts and the Brow aft face (mass) or accept residual risk; no active mode removes the need today",
+   "passive stern protection study in DPA-3/DPA-4"
+  ],
+  [
+   "D6",
+   "Confirm the plume half-angles 10 and 30 deg as display/screening values for DPA-2 and DPA-5 (not physics results)",
+   "confirm"
+  ]
+ ]
+}
