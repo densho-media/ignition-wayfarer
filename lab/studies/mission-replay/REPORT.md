@@ -6,14 +6,17 @@ Fiji drive, the EYE turrets or the Lance is FICTIONAL (Track F) and names its re
 
 ## 1. Answer
 
-Wayfarer can fly one 0.016 c leg from rest to rest at the **verified 21.77 MN** structural rating: 43.4 d of acceleration bow first, a
-76.3 d coast, a 1,000 s engines-off flip window, 37.5 d of braking engine first with the wide plume, 157.2 d in all, 323 AU covered.
-It burns 6,439 t of propellant (departure 18,811 t, arrival 12,372 t) and peaks at 0.169 g. That is **one leg**: the released ledger's
-four-burn profile (accelerate, brake, return, brake) still does not close at 0.016 c, and this replay neither claims nor implies a return.
+In this model one 0.016 c leg closes from rest to rest at the **verified 21.77 MN** structural rating: 43.4 d of acceleration bow
+first, a 76.3 d coast, a 300 s engines-off flip (a candidate timing), 37.5 d of braking engine first with the wide plume, 157.2 d in all,
+323 AU covered. It burns 6,439 t of propellant (departure 18,811 t, arrival 12,372 t) and peaks at 0.169 g. That is modeled propellant
+closure for **one leg**, not a claim that the ship or its crew survive the leg: the dust counts below stay far above the 0.1 rule on
+several faces. The released ledger's four-burn profile (accelerate, brake, return, brake) still does not close at 0.016 c, and this
+replay neither claims nor implies a return.
 
 The leading faces meet the dust as DPA-1 found, with one correction: at the verified rating braking lasts longer, so the engine fronts
 see about 21 expected breaching grains (DPA-1, at the unthrottled flow: 9.5) and the stern disc about 61 (27). The flip turns the ship
-broadside for 300 s (0.35 expected), and the survey windows cost 0.64 expected window hits. The plume's protective effect FD-DPA-P is
+broadside for 300 s (0.35 expected; the 300 s is the dust-impacts / DPA-1 assumption, not verified attitude performance), and the
+survey windows cost 0.64 expected window hits. The bow-first Brow count stays the existing OPEN gap of the dust-impacts study. The plume's protective effect FD-DPA-P is
 drawn on request and counted nowhere.
 
 ## 2. Frame and clock
@@ -50,8 +53,9 @@ sizing. DPA-4 therefore does not reuse it as the reference; the tests still fly 
 
 - Engine out: under the cap the remaining diagonal pair (N2+N3) runs at 94 % power and carries the full flow, so the thrust and the braking
   time are unchanged; the throttle ramp is not modelled. The pair is balanced (DPA-2 crown rule).
-- Power loss: the engines, turrets and Lance stop for 1 h (5 h until the drive is relit with its seed-field charge); the ship drifts
-  0.55 AU further and arrives 5 h later. The Lance field decays (stored energy OPEN, OD-018).
+- Power loss: ship-wide power is out for 1 h (an assumed outage). When the buses return, the first diagonal pair recharges its seed
+  fields one engine at a time (2 h each), so the drive stays unlit for 5 h in all from the fault; the ship drifts 0.55 AU further and
+  arrives 5 h later. The Lance field decays (stored energy OPEN, OD-018).
 - Energy: the reference leg's jet carries 1,797 EJ; at the D-3He specific energy that is 6,380 t burned, nearly all of the propellant.
   The thermal ledger (2,400 K ceiling) is unchanged; this replay changes no thermal value.
 
@@ -65,19 +69,21 @@ sizing. DPA-4 therefore does not reuse it as the reference; the tests still fly 
 | Inbound | 3,723 | 17,239 | 49,529 | 1,639 | 1,209 |
 | Drive rating | 8,067 | 12.1 | 34.7 | 0.35 | 0.37 |
 
-- The Brow numbers are bare 5 mm skin (dust-impacts PROTOTYPE) against grains it is built to stop; they show where the shield works, not
-  a failure. The engine fronts and stern disc lead only during braking and have no passive protection in this model (D5 not modelled).
+- The Brow numbers are the existing bow-first gap of the dust-impacts study (DPA-1 section 4): grains above about 7 µg defeat the
+  2 m stand-off at cruise. They stay OPEN. This replay does not change them, and nothing here shows that the Brow stops these grains.
+- The engine fronts and stern disc lead only during braking and have no passive protection in this model (D5 not modelled).
 - Braking where the dust is (short leg, inbound) is three orders of magnitude worse than braking far out: the leg's geometry, not the
   plume, sets the stern hazard.
 - The wide plume costs 6 % thrust and adds about 6 % exposure time; its protective effect FD-DPA-P is PROPOSED, effectiveness OPEN,
   credited zero. A narrow-braking leg is therefore slightly safer by the counted numbers.
-- Gaps: the flip (300 s broadside, engines off, no plume), the two survey windows (F1 forward in the coast, F1/F2 off axis in braking)
+- Gaps: the flip (300 s broadside, engines off, no plume; candidate timing), the two survey windows (F1 forward in the coast, F1/F2 off axis in braking)
   and the power-loss hour, when no plume or field is present. Each is shown on the page.
 
 ## 6. States and interlocks
 
 The timeline drives the DPA-2 L4 sequence (unlatch 20 s, travel 120 s, latch 20 s, verify 30 s) and the DPA-3 turret, lid, gimbal and
-Lance motions. Checked over every scenario (`results/dpa4.json` checks, tests):
+Lance motions; the 300 s flip and the sequence timings inside it are candidate assumptions from those studies, not verified
+attitude or mechanism performance. Checked over every scenario (`results/dpa4.json` checks, tests):
 
 - 0 interlock violations: the arm and Lance move only with the engines off, a lid opens only latched and deployed, at most two turrets are
   out, the field is on only with the Lance deployed, no field at rest.
@@ -92,6 +98,9 @@ Flown on DPA-1's own unthrottled profile, this integration reproduces DPA-1: eng
 profile, not from the integration.
 
 ## 8. Owner questions
+
+Candidate directions recorded on PR #56 (2026-12-11; directions only, not a release): P1 yes, P2 yes (no extra fault cases), P3 yes,
+with the flip timing labelled as assumed and zero protective credit. P4 stays open.
 
 - **P1.** Adopt the verified 21.77 MN profile as the demonstration profile for the leg (and for DPA-5), with the 0.25 g drive rating shown
   only as a labelled comparison until Fortress-F or a re-sized structure verifies it?

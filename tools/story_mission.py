@@ -104,7 +104,8 @@ scenario runs only as a labelled comparison.</p>
 <div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Scenario</th><th scope="col">Accelerate</th><th scope="col">Coast</th><th scope="col">Brake</th>
 <th scope="col">Trip</th><th scope="col">Distance</th><th scope="col">Peak thrust</th><th scope="col">Acceleration</th><th scope="col">Propellant</th>
 <th scope="col">End mass</th><th scope="col">Within 21.77 MN</th></tr></thead><tbody>{rows}</tbody></table></div>
-<p class="meta">The flip takes {num(ref["flip_s"])} s with the engines off. The reference leg ends at {num(ref["r_end_AU"], 1)} AU, and its ship clock runs
+<p class="meta">The flip takes {num(ref["flip_s"])} s with the engines off (a candidate timing, not verified attitude performance).
+The table shows propellant closing for one modeled leg, not that the ship survives it. The reference leg ends at {num(ref["r_end_AU"], 1)} AU, and its ship clock runs
 {num(ref["ship_clock_behind_min"], 0)} min behind the departure frame (special relativity at 0.016 c). The leg uses {energy}. Propellant left: {num(ref["propellant_left_t"])} t
 above the dry mass. That is a single-leg figure, not a reserve.</p>
 <details><summary>Compared with DPA-1</summary><p>{esc(cmp.get("note", ""))} DPA-1 had {num(cmp.get("accelerate_days", 0), 1)} and
@@ -118,11 +119,12 @@ its 2 m stand-off, and no credit for any field or plume. The design rule is {d["
 {cnt(ref["exposure"]["engine_fronts"])} and {cnt(ref["exposure"]["stern_disc"])} on the reference leg, braking far out at about 270–324 AU.
 Braking inbound through the Kuiper belt raises that to {cnt(sc["inbound"]["summary"]["exposure"]["engine_fronts"])} and {cnt(sc["inbound"]["summary"]["exposure"]["stern_disc"])}.
 The shortest leg stops inside the belt: {cnt(sc["short"]["summary"]["exposure"]["engine_fronts"])} and {cnt(sc["short"]["summary"]["exposure"]["stern_disc"])}.</li>
-<li>{st("OPEN")} The bow-first Brow count ({cnt(ref["exposure"]["brow"])}) is the existing gap of the dust-impacts study. This replay does not change it.</li>
+<li>{st("OPEN")} The bow-first Brow count ({cnt(ref["exposure"]["brow"])}) is the existing gap of the dust-impacts study: grains above about 7 µg defeat the 2 m stand-off. It stays open; this replay does not change it
+and does not show that the Brow stops these grains.</li>
 <li>{st("CANDIDATE")} Engine out keeps the thrust: at the verified rating one diagonal pair at {100 * 2 * dr["cap_power_share"]:.0f} % power carries the whole flow, so the
 braking time and the dust count stay the same. Only the plume cover halves, and that cover is credited zero anyway.</li>
-<li>{st("CANDIDATE")} In the power loss the ship falls engine first, unlit and without a field, for {sc["power_loss"]["summary"]["unlit_fault_h"]:.0f} h while the
-first pair recharges. It overshoots the stop by {num(sc["power_loss"]["summary"]["r_end_AU"] - ref["r_end_AU"], 1)} AU, and its engine-front count rises only to
+<li>{st("CANDIDATE")} In the power loss ship-wide power is out for {A["power_loss_h"]["value"]:g} h. The first pair then recharges its seed fields, so the ship falls engine
+first, unlit and without a field, for {sc["power_loss"]["summary"]["unlit_fault_h"]:.0f} h in all. It overshoots the stop by {num(sc["power_loss"]["summary"]["r_end_AU"] - ref["r_end_AU"], 1)} AU, and its engine-front count rises only to
 {cnt(sc["power_loss"]["summary"]["exposure"]["engine_fronts"])}.</li>
 <li>{st("PROPOSED")} With the plume and the stern Lance credited zero, the stern needs passive protection (DPA-1 D5). The proposed Fiction Delta FD-DPA-P would
 have to remove most of these grains, not just vaporise them. The display option above draws that proposal. It is never counted.</li>

@@ -107,6 +107,11 @@ def _r(x, n=5):
     return x
 
 
+def _span(sp):
+    """A display span with its mission times kept to 0.1 s (5 significant digits would move a 300 s flip by 100 s at day 80)."""
+    return {**_r(dict(sp)), 't0': round(sp['t0'], 1), 't1': round(sp['t1'], 1)}
+
+
 def ease(u):
     u = min(max(u, 0.0), 1.0)
     return u * u * (3 - 2 * u)
@@ -784,12 +789,12 @@ def build():
                                 monotonic_mass=all(b['m'] <= a['m'] + 1e-6 for a, b in zip(rows, rows[1:])),
                                 v_end_zero=abs(rows[-1]['v']) < 1e-3, reaches_target=sm['reaches_target'])
         scen.append(dict(id=sc['id'], title=sc['title'], line=sc['line'], profile=sc['profile'], brake=sc['brake'], leg=sc['leg'], fault=sc['fault'],
-                         spans=[_r(dict(sp)) for sp in T.spans], marks={k: round(v, 1) for k, v in T.marks},
+                         spans=[_span(sp) for sp in T.spans], marks={k: round(v, 1) for k, v in T.marks},
                          clock=[[round(t, 1), round(d, 3)] for t, d in knots], summary=_r(sm), rows=None))
         cols[sc['id']] = columns(rows, knots)
         if sc['id'] == 'ref':
             film = dict(scenario='ref', fps_keys=4, film_fps=24, knots=[[round(t, 1), round(d, 3)] for t, d in knots],
-                        spans=[_r(dict(sp)) for sp in T.spans], rows=film_rows(T, rows, knots))
+                        spans=[_span(sp) for sp in T.spans], rows=film_rows(T, rows, knots))
     ref = next(x for x in scen if x['id'] == 'ref')['summary']
     dpa1_leg = dpa1['plume']
     out = dict(
@@ -816,9 +821,12 @@ def build():
         headline=_r(dict(v_c=ref['v_max_c'], trip_days=ref['trip_days'], accelerate_days=ref['accelerate']['days'], brake_days=ref['brake']['days'],
                          propellant_t=ref['propellant_t'], end_t=ref['end_t'], engine_fronts=ref['exposure'].get('engine_fronts', 0.0),
                          stern_disc=ref['exposure'].get('stern_disc', 0.0), max_thrust_MN=ref['max_thrust_MN'], max_accel_g=ref['max_accel_g'])))
+    keep = {x['id']: {k: x[k] for k in ('spans', 'marks', 'clock')} for x in scen}
     out = _r(out)
     for x in out['scenarios']:
         x['rows'] = cols[x['id']]                 # rounded per column in columns(); the 5-digit rounding would merge mission times
+        for k, v in keep[x['id']].items():        # mission times stay at 0.1 s for the same reason (a 300 s flip at day 80)
+            x[k] = v
     return out, film
 
 

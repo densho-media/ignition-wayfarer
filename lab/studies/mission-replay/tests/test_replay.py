@@ -91,6 +91,12 @@ class DPA4(unittest.TestCase):
             self.assertTrue(all(b > a for a, b in zip(t, t[1:])))
         f = [r['display_s'] for r in self.film['rows']]
         self.assertTrue(all(b > a for a, b in zip(f, f[1:])))
+        for x in self.sc.values():                  # exported mission times keep their durations (the flip is 300 s, not rounded away)
+            c = x['clock']
+            self.assertTrue(all(b[0] > a[0] and b[1] > a[1] for a, b in zip(c, c[1:])))
+            flip = [sp for sp in x['spans'] if sp['phase'] == 'FLIP']
+            self.assertEqual(len(flip), 1)
+            self.assertAlmostEqual(flip[0]['t1'] - flip[0]['t0'], R.SRC['t_flip_s'][0], delta=0.2)
 
     def test_results_current(self):
         d = json.loads((HERE / 'results' / 'dpa4.json').read_text())
