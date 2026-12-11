@@ -3,6 +3,7 @@
 // clock and draws them on a 2-D canvas. It computes no physics of its own: every number shown is a study row or a straight line between
 // two rows. The dust particles are illustrative; their density follows the study's breach rate (log scale). No WebGL, no model download.
 // window.__mission is the hook for the browser checks.
+const DATA = 'mission.json';                        // written by tools/story_mission.py next to the page (engineering/mission/)
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -239,7 +240,7 @@ function frame(now) {
 
 async function start() {
   try {
-    D = await (await fetch('mission.json')).json();
+    D = await (await fetch(DATA)).json();
   } catch (err) { cap.textContent = 'The replay data could not be loaded; the tables below hold every number.'; return; }
   E = D.enums;
   stage.classList.add('live');
