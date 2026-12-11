@@ -32,7 +32,7 @@ SHOTS = [
     (23.0, 31.0, 'CAM_DPA3_BROW', 'A survey window: turret F1 swings out past the Brow rim and opens its lid along the velocity.'),
     (31.0, 36.5, 'CAM_DPA5_TOP', 'Every turret back in its cradle. Seen from above: the velocity points right and will not change.'),
     (36.5, 40.5, 'CAM_DPA5_TOP', 'The flip starts: the ship turns end over end, engines off. The velocity arrow stays where it is.'),
-    (40.5, 45.5, 'CAM_DPA2_ENGINE_END', 'Close-up of one engine: the end assembly slides aft from the NARROW to the WIDE latch station.'),
+    (40.5, 45.5, 'CAM_DPA2_ENGINE_END', 'Close-up of one engine: the end assembly retracts forward, toward L3, from NARROW to the WIDE latch station.'),
     (45.5, 50.5, 'CAM_DPA5_TOP', 'Broadside for a moment: the long side takes the dust. The stern Dust Lance is out and on standby.'),
     (50.5, 58.0, 'CAM_DPA3_BROW', 'Turrets F1 and F2 swing out aft of the Brow; the Brow no longer leads, so they look off-axis.'),
     (58.0, 66.0, 'CAM_DPA5_SIDE', 'Braking engine first: the thrust on the ship now points against the velocity. Wide cyan plumes lead.'),

@@ -111,6 +111,7 @@ def main():
         (640, 400))
     add(1.0, T0 - 0.2, 'Small', 'Not production, not qualified. Time is compressed: the factor is shown on every frame.', (640, 430))
     add(1.0, T0 - 0.2, 'Small', 'Dust streaks and plume envelopes are illustrative; the dust counts are the Science Baseline numbers.', (640, 460))
+    add(1.0, T0 - 0.2, 'Small', 'The Brow wells still drawn are legacy production geometry, not the intended telescope architecture.', (640, 490))
 
     # HUD every 0.25 display s
     step = 0.25; t = 0.0; prev = None
@@ -140,6 +141,7 @@ def main():
         ('End', 'The wide cyan plume as dust protection (FD-DPA-P) is a proposed Fiction Delta: drawn, counted nowhere. Lance field strength OPEN.'),
         ('End', 'Single leg only: the four-burn return does not close at 0.016 c. The 300 s flip time and the 1 h outage are assumptions.'),
         ('End', 'Engine ends, turrets and Lance are candidates (DPA-2, DPA-3), not production. Dust streaks are illustrative, not to scale.'),
+        ('End', 'The Brow wells still drawn are legacy production geometry: the deployable turrets are meant to replace them (#51).'),
         ('Small', f'Source: lab/studies/mission-replay/results/dpa4_film.json (inputs {S.FILM["inputs_hash"]}), scene and shots at commit '
                   f'{a.source_commit[:10]}'),
     ]
@@ -179,7 +181,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 
     vtt = ['WEBVTT', '']
     cues = [(0.3, T0 - 0.2, 'G.U. WAYFARER 001. One 0.016 c leg: accelerate, coast, flip, brake, come to rest. Candidate mechanisms; '
-             'not production. Time is compressed.')]
+             'not production. Time is compressed. The Brow wells still drawn are legacy production geometry.')]
     cues += [(T0 + s0, min(T0 + s1, T1), f'{S.span_at(s0 + 0.01)["phase"]} ({comp(s0 + 0.01)}): {cap}') for s0, s1, _, cap in S.SHOTS]
     cues += [(E + 0.3, total - 0.2, ' '.join(tx for st, tx in lines if st != 'Small'))]
     for i, (c0, c1, tx) in enumerate(cues, 1):

@@ -134,13 +134,18 @@ card's totals are `results/dpa4.json` headline values (checked in `tests/test_fi
 | Title | 5 | what is shown and its standing: candidate, not production; time compressed; dust and plumes illustrative |
 | Departure, acceleration | 0-19 | bow first: thrust and velocity agree; narrow white plumes aft; the Brow meets the dust; turrets stowed |
 | Coast, survey | 19-36 | engines off at 0.016 c; turret F1 swings out and opens its lid for a budgeted forward window, then stows |
-| Flip | 36-58 | seen from above, the ship turns end over end while the velocity arrow does not move; close-up of the L4 end assembly sliding from NARROW to WIDE; broadside moment; stern Lance out; F1 and F2 swing out aft of the Brow |
+| Flip | 36-58 | seen from above, the ship turns end over end while the velocity arrow does not move; close-up of the L4 end assembly retracting forward (toward L3) from NARROW to WIDE; broadside moment; stern Lance out; F1 and F2 swing out aft of the Brow |
 | Braking, arrival | 58-83 | engine first: thrust against velocity, wide cyan plumes and Lance field lead into the dust; at rest everything returns to the safe state |
 | End card | 11 | what the leg does not solve: the Brow bow-first count (OPEN gap), engine fronts and stern disc, flip and window exposure, FD-DPA-P counted nowhere, no four-burn return, assumed flip and outage timings |
 
 - Frames: the whole ship turns on one root in the non-rotating departure frame (velocity fixed on world +X, from `velocity_body` of each
   row); the flip pivot is drawn at mid-stack (x = -20 m), not at a modelled mass centre. World cameras (quarter, side, top) keep the
   velocity fixed on screen; the bow, stern, Brow and engine-end cameras ride on the ship.
+- Legacy geometry: the Brow EYE wells of the production ship are still drawn. They are not the intended telescope architecture; the
+  author wants the deployable turrets to replace them, assigned to #51 with the shield closure. Title and end card say so.
+- Revision 2 (author review on PR #58): the engine close-up caption said the end assembly slides aft; DPA-2 moves the L4 carriage
+  forward along engine +X, toward L3 (0.99 m, REPORT of fiji-exhaust-modes), and so does the rendered shape key. Only the captions,
+  title and end card were re-encoded from the same frames; no frame was re-rendered.
 - Display only: dust streaks flow along -X at a speed and length proportional to the ship speed; grain size, density and flux are not
   to scale. The plume cones are the DPA-2 display envelopes. Neither is evidence of protection.
 - Render: Blender 5.2.2 Workbench, 1280×720, 997 frames (every second frame of 1,993) shown at 24 fps output, on 4 software
