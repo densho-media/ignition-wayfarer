@@ -1,0 +1,46 @@
+/* Simulations · The 0.016 c leg (web/engineering/mission.js, tools/story_mission.py). Shares the simulation workspace of ignition.css; one
+   2-D canvas. Plume colours follow the author's brief for program #45: narrow white propulsion plume, wide cyan braking plume. */
+.mr { gap: 10px; }
+.mr .presets { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+.mr .presets button.stress { border-style: dashed; }
+.mr .presets button[aria-pressed="true"] { border-color: var(--selected); color: var(--ink-strong); background: var(--surface-3); }
+.mr-line { margin: 0; min-height: 1.4em; }
+.mr .mr-stage { height: min(68vh, 640px); min-height: 380px; }
+.mr .mr-stage.live::after { display: none; }   /* one view, no split line */
+.mr .mr-stage:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.mr .hud { width: min(290px, 42%); max-height: calc(100% - 20px); overflow: auto; }
+.mr .hud .hrow i { white-space: normal; }
+.mr .mr-cap { left: 10px; bottom: 30px; max-width: min(520px, calc(58% - 20px)); }
+.mr-tag { position: absolute; left: 10px; bottom: 6px; margin: 0; font: 11px var(--mono); color: var(--muted); pointer-events: none; }
+.mr-key { position: absolute; left: 10px; top: 44px; margin: 0; padding: 0; list-style: none; font: 11px var(--mono); color: var(--muted); pointer-events: none; }
+.mr-key li { display: flex; align-items: center; gap: 6px; }
+.mr-key i { display: inline-block; width: 16px; height: 3px; border-radius: 2px; }
+.mr-key .k-body { background: #D8EAFF; } .mr-key .k-thrust { background: #FF843C; } .mr-key .k-vel { background: #8FC1F0; } .mr-key .k-dust { background: #C9A27A; }
+.mr-phases { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.mr-phases button { font: 12px var(--mono); color: var(--muted); background: var(--surface-1); border: 1px solid var(--line-strong); border-radius: 4px;
+  padding: 4px 8px; min-height: 34px; cursor: pointer; text-transform: capitalize; }
+.mr-phases button small { display: block; font-size: 10px; text-transform: none; }
+.mr-phases button.past { color: var(--ink); }
+.mr-phases button[aria-current] { border-color: var(--selected); color: var(--ink-strong); background: var(--surface-3); }
+.mr-opts label { font-size: 13px; color: var(--muted); display: flex; gap: 8px; align-items: flex-start; }
+.mr-opts input { accent-color: #5FE1F0; min-width: 18px; min-height: 18px; }
+.mr-dust td small { display: block; font-size: 10px; color: var(--muted); }
+@media (max-width: 760px) {
+  .mr .mr-stage { height: 64vh; min-height: 400px; }
+  .mr .hud { width: 56%; max-height: 50%; }
+  .mr .mr-cap { max-width: 42%; bottom: 26px; }
+  .mr-key { top: 40px; font-size: 10px; }
+}
+@media (max-width: 699px) {
+  /* phone: the canvas keeps the top of the stage; telemetry and caption follow it instead of covering the ship */
+  .mr .mr-stage { position: relative; top: auto; z-index: auto; height: auto; min-height: 0; padding-top: max(300px, 50dvh); }
+  .mr .mr-stage canvas { bottom: auto; height: max(300px, 50dvh); }
+  .mr .hud { position: static; width: auto; max-height: none; margin: 0; border-width: 1px 0 0; border-radius: 0; }
+  .mr .mr-cap { position: static; max-width: none; margin: 0; border-radius: 0; }
+  .mr-tag { position: static; padding: 4px 10px 6px; }
+  .mr-phases button { min-height: 44px; }
+}
+@media (min-width: 1100px) {
+  .story section.ign.mr { grid-template-columns: minmax(0, 1fr); }
+  .mr .mr-stage { height: max(440px, calc(100dvh - var(--bar-h) - 230px)); }
+}

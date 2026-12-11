@@ -1,6 +1,6 @@
 {
  "contract": "WF_WOS_THUMBS",
- "git_revision": "54b3020",
+ "git_revision": "228b198",
  "thumbs": {
   "ship-side": {
    "class": "MODEL",
@@ -480,6 +480,33 @@
     },
     "sim-fiji-960.webp": {
      "bytes": 14332,
+     "quality": 78,
+     "size": [
+      960,
+      540
+     ]
+    }
+   }
+  },
+  "sim-mission": {
+   "class": "SIM",
+   "alt": "The 0.016 c leg: Wayfarer braking engine first, the wide cyan plumes leading, turrets out and the stern Lance deployed",
+   "method": "Chrome: engineering/mission/, the reference leg braking engine first, stage without the HUD",
+   "source_size": [
+    1543,
+    626
+   ],
+   "files": {
+    "sim-mission-480.webp": {
+     "bytes": 3054,
+     "quality": 78,
+     "size": [
+      480,
+      270
+     ]
+    },
+    "sim-mission-960.webp": {
+     "bytes": 6928,
      "quality": 78,
      "size": [
       960,

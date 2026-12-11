@@ -1584,6 +1584,22 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                     record_check('fiji drive: thrust follows F = 2P/v, a trip leaves a balanced pair, journey step 3 keeps the Burn Stack, no overflow', ok, **(fj or {}))
                 else:
                     record_check('fiji drive: the page starts', False)
+            # The 0.016 c leg (DPA-4, #49): the reference brakes engine first (bow 180 deg from the velocity, thrust against it) at no more
+            # than the verified 21.77 MN, ends at rest with the Lance stowed, a scenario switch reloads its own timeline, no phone overflow
+            if 'engineering/mission/index.html' in release.get('files', {}):
+                page.send('Page.navigate', {'url': url + 'engineering/mission/'})
+                if page.wait('!!(window.__mission && window.__mission.ready)', 60):
+                    mr = page.js("(() => { const M = window.__mission, S = M.data.scenarios[0], b = S.spans.findIndex(x => x.phase === 'BRAKING'); "
+                                 "M.seekSpan(b); M.seek(M.state().disp + 4); const s = M.state(); M.seek(M.total() + 1); const e = M.state(); "
+                                 "document.querySelector('[data-scn=\"narrow\"]').click(); const n = M.scn; "
+                                 "return {brake: s.attitude === 'ENGINE_FIRST' && Math.abs(s.body_deg - 180) < 1 && s.F > 0 && s.F <= M.data.drive.cap_MN + 1e-6, "
+                                 "rest: e.v === 0 && e.lance === 0, switch: n === 'narrow', "
+                                 "cap: S.summary.max_thrust_MN <= M.data.drive.cap_MN + 1e-6, overflow: document.documentElement.scrollWidth > innerWidth}; })()")
+                    ok = bool(mr) and all(v for k, v in mr.items() if k != 'overflow') and not mr['overflow']
+                    page.screenshot(out / 'phone_mission.png')
+                    record_check('mission leg: brakes engine first within 21.77 MN, ends at rest, scenarios switch, no overflow', ok, **(mr or {}))
+                else:
+                    record_check('mission leg: the page starts', False)
             # First Ignition (candidate): the page's plant reproduces lab/studies/first-ignition-d (S2 to 0.016 c, the pair cut on day 4), the failed
             # shutdown fails, and a crew that diagnoses and pulls both trip lines stops the drive; no overflow on the phone
             if 'engineering/first-ignition/index.html' in release.get('files', {}):

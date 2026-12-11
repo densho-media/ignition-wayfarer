@@ -49,6 +49,7 @@ PACK = {
     'sim-fortress': ('capture/sim-fortress.png', None, CARD, 'Chrome: engineering/fortress/, Fortress-F at 1.5 G, the 3D view'),
     'sim-fusion': ('capture/sim-fusion.png', None, CARD, 'Chrome: engineering/fusion/#budget, stage'),
     'sim-fiji': ('capture/sim-fiji.png', None, CARD, 'Chrome: engineering/fiji-drive/, the engine cutaway with the energy flow, stage'),
+    'sim-mission': ('capture/sim-mission.png', None, CARD, 'Chrome: engineering/mission/, the reference leg braking engine first, stage without the HUD'),
     'sim-ignition': ('capture/sim-ignition.png', None, CARD, 'Chrome: engineering/ignition/#autostart, overload, stage'),
     'sim-build': ('../../web/engineering/build_preview.jpg', (0, 40, 443, 290), CARD, 'existing build_preview.jpg, left panel (Build sequence page)'),
     'sim-compare': ('../../web/engineering/compare_preview.jpg', None, CARD, 'existing compare_preview.jpg (Compare page)'),
@@ -126,6 +127,9 @@ def capture(site, chrome_bin, only=()):
              'window.__ign.mode("overload"); window.__ign.seek(window.__ign.run.V + 3)', '#stage', 8)
         shot('sim-fiji', 'engineering/fiji-drive/', 1600, 900, '!!(window.__fiji && window.__fiji.ready)',
              "window.__fiji.flow('energy'); document.querySelectorAll('.fj-tag').forEach(e => e.style.display = 'none')", '#p-engine .fj-stage', 4)
+        shot('sim-mission', 'engineering/mission/', 1600, 900, '!!(window.__mission && window.__mission.ready)',
+             "const M = window.__mission; M.seekSpan(M.data.scenarios[0].spans.findIndex(s => s.phase === 'BRAKING')); M.seek(M.state().disp + 6); "
+             "document.querySelectorAll('.mr .hud, .mr-tag, .mr-key, .mr-cap').forEach(e => e.style.display = 'none')", '#stage', 2)
         shot('sim-lab', 'engineering/breakthrough-lab/', 1280, 720, 'document.readyState === "complete"', top='#builder')
         chrome.close()
     server.shutdown()

@@ -201,6 +201,8 @@ current ship. Work below starts only as an authorized goal (Goal Driver issue) o
       the qualified study (deck cone, thickened aft core).
 - [ ] **XR-2 Fortress-F mission.** Arrival and departure near a station, abort and capture, surge reserve in the four-burn budget,
       braking and return margins; propellant management and equipment protection beyond the qualification.
+      DPA-4 (#49, `lab/studies/mission-replay`, CANDIDATE) flies one rest-to-rest 0.016 c leg at the verified 21.77 MN (157 d, 6,439 t);
+      DPA-1/DPA-3 used the unthrottled 46.1 MN profile, above the verified rating. Owner P1-P4 in its REPORT section 8.
 - [ ] **XR-3 Fortress-S.** Beamed power at departure as a research direction (with the Fiji Drive study); register the requirement pair
       only if the story needs Fortress-S.
 - [ ] **XR-4 Human model.** Originals still unread (DTIC Chambers, Bondurant, Clark; Pollock 2021, Whinnery and Forster 2013, Webb and

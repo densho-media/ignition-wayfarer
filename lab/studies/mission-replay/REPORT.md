@@ -1,0 +1,129 @@
+# DPA-4: the 0.016 c leg, replayed (issue #49, program #45)
+
+Status: CANDIDATE study, nothing promoted. Every value below comes from `results/dpa4.json` (inputs_hash in the file); the page
+engineering/mission/ draws the same rows. Labels: RESEARCH values follow released Science Baseline inputs; anything that depends on the
+Fiji drive, the EYE turrets or the Lance is FICTIONAL (Track F) and names its register or delta entry in the sources.
+
+## 1. Answer
+
+In this model one 0.016 c leg closes from rest to rest at the **verified 21.77 MN** structural rating: 43.4 d of acceleration bow
+first, a 76.3 d coast, a 300 s engines-off flip (a candidate timing), 37.5 d of braking engine first with the wide plume, 157.2 d in all,
+323 AU covered. It burns 6,439 t of propellant (departure 18,811 t, arrival 12,372 t) and peaks at 0.169 g. That is modeled propellant
+closure for **one leg**, not a claim that the ship or its crew survive the leg: the dust counts below stay far above the 0.1 rule on
+several faces. The released ledger's four-burn profile (accelerate, brake, return, brake) still does not close at 0.016 c, and this
+replay neither claims nor implies a return.
+
+The leading faces meet the dust as DPA-1 found, with one correction: at the verified rating braking lasts longer, so the engine fronts
+see about 21 expected breaching grains (DPA-1, at the unthrottled flow: 9.5) and the stern disc about 61 (27). The flip turns the ship
+broadside for 300 s (0.35 expected; the 300 s is the dust-impacts / DPA-1 assumption, not verified attitude performance), and the
+survey windows cost 0.64 expected window hits. The bow-first Brow count stays the existing OPEN gap of the dust-impacts study. The plume's protective effect FD-DPA-P is
+drawn on request and counted nowhere.
+
+## 2. Frame and clock
+
+- Frame: the non-rotating departure frame. Speed, distance and "rest" are relative to the departure point; the ship clock is reported
+  (19 min behind at 0.016 c, special relativity) but the timeline runs on the departure clock.
+- Path: radially outward from 1 AU, the dust-impacts and DPA-1 path. The end point (324.33 AU) is a comparison distance, the
+  dust-impacts turn-around, not a destination: there is no destination canon.
+- Display: time is compressed per span (3 to 22 display seconds each, `assumptions.display_s`); the page and the film export state the
+  factor on every frame. The rows are sampled densely at every event and interpolated only between them.
+
+## 3. Profiles
+
+| Profile | Rule | Why |
+| --- | --- | --- |
+| CAP (reference) | constant flow 0.92156 kg/s at the Fiji exhaust speed, 21.77 MN narrow, 47.2 % power | #22 SR-22-1 verified the primary structure to 21.77 MN; the structural trip R8-1 enforces it |
+| RATING (comparison) | constant 0.25 g by throttling, 46.1 MN at departure | production sizing FT-P3-02; above the verified rating, so labelled "unverified load path" |
+
+Wide braking keeps the same flow and power and gives 0.940 of the narrow thrust (DPA-1, DPA-2). DPA-1 and DPA-3 used the unthrottled
+1.952 kg/s; that profile is above the verified rating from its first second and reaches 0.306 g at the braking start, past the 0.25 g
+sizing. DPA-4 therefore does not reuse it as the reference; the tests still fly it to reproduce DPA-1's numbers.
+
+## 4. Scenarios
+
+| Scenario | Accel | Coast | Brake | Trip | Distance | Max thrust | Max g | Propellant | End mass |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Reference leg (wide braking) | 43.4 d | 76.3 d | 37.5 d | 157.2 d | 323.3 AU | 21.77 MN | 0.169 | 6,439 t | 12,372 t |
+| No protective mode (narrow braking) | 43.4 d | 77.4 d | 35.4 d | 156.3 d | 323.3 AU | 21.77 MN | 0.176 | 6,278 t | 12,533 t |
+| Engine out in braking (N1+N4 trip at day 3) | 43.4 d | 76.3 d | 37.5 d | 157.2 d | 323.3 AU | 21.77 MN | 0.169 | 6,439 t | 12,372 t |
+| Power loss in braking (1 h, day 2) | 43.4 d | 76.3 d | 37.5 d | 157.4 d | 323.9 AU | 21.77 MN | 0.169 | 6,439 t | 12,372 t |
+| Shortest leg, no coast | 43.4 d | 0 | 37.5 d | 80.9 d | 111.9 AU | 21.77 MN | 0.168 | 6,439 t | 12,372 t |
+| Inbound through the Kuiper belt | 43.4 d | 76.3 d | 37.5 d | 157.2 d | 323.3 AU | 21.77 MN | 0.169 | 6,439 t | 12,372 t |
+| Drive rating 0.25 g (unverified load path) | 22.6 d | 94.1 d | 22.6 d | 139.4 d | 323.3 AU | 46.12 MN | 0.250 | 6,439 t | 12,372 t |
+
+- Engine out: under the cap the remaining diagonal pair (N2+N3) runs at 94 % power and carries the full flow, so the thrust and the braking
+  time are unchanged; the throttle ramp is not modelled. The pair is balanced (DPA-2 crown rule).
+- Power loss: ship-wide power is out for 1 h (an assumed outage). When the buses return, the first diagonal pair recharges its seed
+  fields one engine at a time (2 h each), so the drive stays unlit for 5 h in all from the fault; the ship drifts 0.55 AU further and
+  arrives 5 h later. The Lance field decays (stored energy OPEN, OD-018).
+- Energy: the reference leg's jet carries 1,797 EJ; at the D-3He specific energy that is 6,380 t burned, nearly all of the propellant.
+  The thermal ledger (2,400 K ceiling) is unchanged; this replay changes no thermal value.
+
+## 5. Dust (expected breaching grains, NOMINAL population; LOW–HIGH on the page)
+
+| Scenario | Brow | Engine fronts | Stern disc | Flip side | EYE windows |
+| --- | --- | --- | --- | --- | --- |
+| Reference leg | 6,714 | 21.3 | 61.2 | 0.35 | 0.64 |
+| No protective mode | 6,715 | 20.1 | 57.7 | 0.35 | 0.61 |
+| Shortest leg | 3,631 | 11,445 | 32,881 | 1,590 | 833 |
+| Inbound | 3,723 | 17,239 | 49,529 | 1,639 | 1,209 |
+| Drive rating | 8,067 | 12.1 | 34.7 | 0.35 | 0.37 |
+
+- The Brow numbers are the existing bow-first gap of the dust-impacts study (DPA-1 section 4): grains above about 7 µg defeat the
+  2 m stand-off at cruise. They stay OPEN. This replay does not change them, and nothing here shows that the Brow stops these grains.
+- The engine fronts and stern disc lead only during braking and have no passive protection in this model (D5 not modelled).
+- Braking where the dust is (short leg, inbound) is three orders of magnitude worse than braking far out: the leg's geometry, not the
+  plume, sets the stern hazard.
+- The wide plume costs 6 % thrust and adds about 6 % exposure time; its protective effect FD-DPA-P is PROPOSED, effectiveness OPEN,
+  credited zero. A narrow-braking leg is therefore slightly safer by the counted numbers.
+- Gaps: the flip (300 s broadside, engines off, no plume; candidate timing), the two survey windows (F1 forward in the coast, F1/F2 off axis in braking)
+  and the power-loss fault, when no plume or field is present for 5 h (1 h without power, then the 4 h recharge before the relight).
+  Each is shown on the page.
+
+## 6. States and interlocks
+
+The timeline drives the DPA-2 L4 sequence (unlatch 20 s, travel 120 s, latch 20 s, verify 30 s) and the DPA-3 turret, lid, gimbal and
+Lance motions; the 300 s flip and the sequence timings inside it are candidate assumptions from those studies, not verified
+attitude or mechanism performance. Checked over every scenario (`results/dpa4.json` checks, tests):
+
+- 0 interlock violations: the arm and Lance move only with the engines off, a lid opens only latched and deployed, at most two turrets are
+  out, the field is on only with the Lance deployed, no field at rest.
+- Continuity with the DPA-3 keyframes (pose and timing) holds; mass falls monotonically; the speed at the end is 0; every leg reaches
+  0.016 c.
+- Body orientation, thrust direction and dust direction are three separate fields in the rows.
+
+## 7. Comparison with DPA-1
+
+Flown on DPA-1's own unthrottled profile, this integration reproduces DPA-1: engine fronts 9.48 vs 9.48, stern 27.25 vs 27.25, Brow
+8,193 vs 8,156, inbound engine fronts 6,271 vs 6,269 (all within 1 %). The differences in section 5 come from the verified-rating
+profile, not from the integration.
+
+## 8. Owner questions
+
+Candidate directions recorded on PR #56 (2026-12-11; directions only, not a release): P1 yes, P2 yes (no extra fault cases), P3 yes,
+with the flip timing labelled as assumed and zero protective credit. P4 stays open.
+
+- **P1.** Adopt the verified 21.77 MN profile as the demonstration profile for the leg (and for DPA-5), with the 0.25 g drive rating shown
+  only as a labelled comparison until Fortress-F or a re-sized structure verifies it?
+- **P2.** Is the scenario set right (reference, narrow, engine out, power loss, shortest, inbound, rating), or should another fault join?
+- **P3.** Should the film (DPA-5) use the reference scenario as exported in `results/dpa4_film.json`?
+- **P4.** Release: the page and study stay CANDIDATE until the owner authorizes the pull request.
+
+## 9. Open
+
+- FD-DPA-P effectiveness (OPEN, zero credit); Lance field strength and stored energy (OD-018); passive stern protection (D5).
+- The engine-out throttle ramp, the 1 h power outage, the 4 h recharge before the relight and the 300 s flip are timed by assumption,
+  not modelled; no attitude-control performance is verified.
+- A return leg is not shown: the four-burn compromise at 0.0157 c (margin −215 t) remains unadopted.
+
+## 10. Web graphics cost
+
+One 2-D canvas, no new runtime or asset. Data: `mission.json` about 0.33 MB, loaded only on the page. Draw cost in the cloud container
+about 1.5 ms per frame on desktop and phone (SW, relative only); device pixel ratio capped (2 desktop, 1.5 touch); dust particles capped
+(220 desktop, 110 touch); reduced motion stops autoplay and particle drift. Visual: plumes narrow white and wide cyan per the program brief.
+
+## Sources
+
+`lab/studies/directional-protection` (DPA-1), `lab/variants/fiji-exhaust-modes` (DPA-2), `lab/variants/eye-lance-modes` (DPA-3),
+`lab/studies/dust-impacts`, `data/architecture/fiji_crown.json`, `lab/studies/hardening-reconcile` REPORT SR-22-1, `docs/BASELINE.md`;
+the full list with values is in `results/dpa4.json` "sources" and "assumptions".
