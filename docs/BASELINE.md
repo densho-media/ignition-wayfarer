@@ -29,6 +29,7 @@ story adjusts later (2026-11-09). The four-engine canon amendment, the register 
 | --- | --- | --- |
 | Production | the configuration in section 1 | `data/`, `src/`, the geometry baseline |
 | Model candidate | MAT2-F structure (recommended option B on #23, not adopted); LIGHTWEIGHT_DEVELOPMENT (800 t + MAT2, never the baseline); Fortress-F braced core (conditionally qualified research configuration) | lab/studies/mat2-integration, `fiji_crown.json`, lab/variants/fortress |
+| Model candidate (directional protection) | program #45: L4 exhaust poses (DPA-2), deployable EYE turrets and stern Lance (DPA-3), the 0.016 c replay and film (DPA-4, DPA-5), the Brow closure behind the turrets (DPA-6); none selected for production | lab/variants/fiji-exhaust-modes, eye-lance-modes, brow-eye-closure; lab/studies/directional-protection, mission-replay, dpa-integration |
 | Model candidate (story) | First Ignition endings A1-A5 (CANDIDATE, author decision) | lab/studies/first-ignition-d/DECISION_PACKET.md, #25 |
 | History | ISSA (8b30b71), PSA (d6c7861), the WSI convergence and WSI-MAT2 it0; FDP-1, the four-burn tiers, the FDP-1 problem map and Breakthrough Lab (SUPERSEDED by the Fiji Crown, decision D2 below); the Vertex studies (PARKED); the earlier variants | `lab/README.md` |
 
@@ -40,6 +41,7 @@ story adjusts later (2026-11-09). The four-engine canon amendment, the register 
 | SR-22-1 structural rating above ~22.5 MN, SR-22-2 f1 with the Fiji district, SR-22-3 pickups, R3 flange ends and the explicit-fittings shortfall | successor goals of #22 (TODO A) |
 | First Ignition canon (A1-A5) and the 6.0 vs 6.35 y conflict | #25 (author decision pending; not a dependency of #34) |
 | Canon amendment (four engines), register revisions FT-P3-02/03, FT-15, FT-P6-D, the 0.0157 c compromise, FT-15 ceiling, radiation gap 1,843x, field dump | owner; TODO A "Distributed Fiji Crown: open items after the release" (each needs its own authorized goal) |
+| Directional protection integration: Brow closure B1-B5, options I1-I5 (EYE canon move, L4 mechanism, stern Lance, Fiction Delta rows), passive stern protection | #51 decision packet (lab/studies/dpa-integration); TODO H05, XR-2 |
 | WSI-1.1 engineering gaps (WSI-P09, P13/P15, P17, P18, P19, P21b, P28, D2 seats, T1-B) | TODO A |
 | Site ship thumbnails still show the pre-WSI-1.1 ship (01a58ff) | TODO O, WOS-UX follow-ups |
 | "Candidate" wording left in `fiji_crown.json` status and the public Fiji Crown heading | TODO A (next FDA data revision) |

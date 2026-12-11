@@ -1,0 +1,283 @@
+{
+ "bvh": {
+  "candidate_objects": 63,
+  "retained_objects": 5542,
+  "tris": 1755426,
+  "verts": 1115927
+ },
+ "candidate_vs_ship": {
+  "note": "nearest distance from each added or replaced candidate part to any retained object outside the forward-shield generator (vertices sampled, at most 4,000 per part)",
+  "rows": [
+   {
+    "kind": "shield_skin",
+    "min_gap_m": 0.05,
+    "name": "Shield_Skin",
+    "nearest": "Prod_CROWN_RIM_markings",
+    "production_min_gap_m": 0.05,
+    "production_nearest": "Prod_CROWN_RIM_markings"
+   },
+   {
+    "kind": "truss_node",
+    "min_gap_m": 0.372,
+    "name": "Truss_Node_11_fwd_R35",
+    "nearest": "Prod_BROW_AFT_panels"
+   },
+   {
+    "kind": "truss_node",
+    "min_gap_m": 0.372,
+    "name": "Truss_Node_08_fwd_R35",
+    "nearest": "Prod_BROW_AFT_panels"
+   },
+   {
+    "kind": "truss_node",
+    "min_gap_m": 0.372,
+    "name": "Truss_Node_05_fwd_R35",
+    "nearest": "Prod_BROW_AFT_panels"
+   },
+   {
+    "kind": "truss_node",
+    "min_gap_m": 0.372,
+    "name": "Truss_Node_02_fwd_R35",
+    "nearest": "Prod_BROW_AFT_panels"
+   },
+   {
+    "kind": "truss_node",
+    "min_gap_m": 0.375,
+    "name": "Truss_Node_11_fwd_R25",
+    "nearest": "Prod_BROW_AFT_panels"
+   },
+   {
+    "kind": "truss_node",
+    "min_gap_m": 0.375,
+    "name": "Truss_Node_08_fwd_R25",
+    "nearest": "Prod_BROW_AFT_panels"
+   },
+   {
+    "kind": "truss_node",
+    "min_gap_m": 0.375,
+    "name": "Truss_Node_05_fwd_R25",
+    "nearest": "Prod_BROW_AFT_panels"
+   },
+   {
+    "kind": "truss_node",
+    "min_gap_m": 0.375,
+    "name": "Truss_Node_02_fwd_R25",
+    "nearest": "Prod_BROW_AFT_panels"
+   },
+   {
+    "kind": "truss_node",
+    "min_gap_m": 0.38,
+    "name": "Truss_Node_11_fwd_R15",
+    "nearest": "Prod_BROW_AFT_panels"
+   },
+   {
+    "kind": "truss_node",
+    "min_gap_m": 0.38,
+    "name": "Truss_Node_08_fwd_R15",
+    "nearest": "Prod_BROW_AFT_panels"
+   },
+   {
+    "kind": "truss_node",
+    "min_gap_m": 0.38,
+    "name": "Truss_Node_05_fwd_R15",
+    "nearest": "Prod_BROW_AFT_panels"
+   }
+  ],
+  "worst": {
+   "kind": "shield_skin",
+   "min_gap_m": 0.05,
+   "name": "Shield_Skin",
+   "nearest": "Prod_CROWN_RIM_markings",
+   "production_min_gap_m": 0.05,
+   "production_nearest": "Prod_CROWN_RIM_markings"
+  }
+ },
+ "dpa3_turret_sweep": [
+  {
+   "azimuth_deg": 45.0,
+   "pylon_min_gap_m": 0.428,
+   "worst": {
+    "hinge_deg": 0,
+    "min_gap_m": 0.9,
+    "nearest": [
+     "Alt_Eye1_Spoke_out_aft",
+     "15_FORWARD"
+    ],
+    "part": "head"
+   }
+  },
+  {
+   "azimuth_deg": 135.0,
+   "pylon_min_gap_m": 0.428,
+   "worst": {
+    "hinge_deg": 0,
+    "min_gap_m": 0.9,
+    "nearest": [
+     "Alt_Eye2_Spoke_out_aft",
+     "15_FORWARD"
+    ],
+    "part": "head"
+   }
+  },
+  {
+   "azimuth_deg": 225.0,
+   "pylon_min_gap_m": 0.428,
+   "worst": {
+    "hinge_deg": 0,
+    "min_gap_m": 0.9,
+    "nearest": [
+     "Alt_Eye4_Spoke_out_aft",
+     "15_FORWARD"
+    ],
+    "part": "head"
+   }
+  },
+  {
+   "azimuth_deg": 315.0,
+   "pylon_min_gap_m": 0.428,
+   "worst": {
+    "hinge_deg": 0,
+    "min_gap_m": 0.9,
+    "nearest": [
+     "Alt_Eye3_Spoke_out_aft",
+     "15_FORWARD"
+    ],
+    "part": "head"
+   }
+  }
+ ],
+ "provenance": {
+  "excluded_in_vehicle": 275,
+  "in_forward_generator": 299,
+  "missing_in_vehicle": [],
+  "not_found": [
+   "EYE_Lance_Frame_01_1",
+   "EYE_Lance_Frame_01_2",
+   "EYE_Lance_Frame_01_3",
+   "EYE_Lance_Frame_01_4",
+   "EYE_Lance_Frame_01_5",
+   "EYE_Lance_Frame_01_6",
+   "EYE_Lance_Frame_02_1",
+   "EYE_Lance_Frame_02_2",
+   "EYE_Lance_Frame_02_3",
+   "EYE_Lance_Frame_02_4",
+   "EYE_Lance_Frame_02_5",
+   "EYE_Lance_Frame_02_6",
+   "EYE_Lance_Frame_03_1",
+   "EYE_Lance_Frame_03_2",
+   "EYE_Lance_Frame_03_3",
+   "EYE_Lance_Frame_03_4",
+   "EYE_Lance_Frame_03_5",
+   "EYE_Lance_Frame_03_6",
+   "EYE_Lance_Frame_04_1",
+   "EYE_Lance_Frame_04_2",
+   "EYE_Lance_Frame_04_3",
+   "EYE_Lance_Frame_04_4",
+   "EYE_Lance_Frame_04_5",
+   "EYE_Lance_Frame_04_6",
+   "EYE_Lid_Frame_01",
+   "EYE_Lid_Frame_02",
+   "EYE_Lid_Frame_03",
+   "EYE_Lid_Frame_04",
+   "EYE_Shutter_Frame_01",
+   "EYE_Shutter_Frame_02",
+   "EYE_Shutter_Frame_03",
+   "EYE_Shutter_Frame_04"
+  ],
+  "replaced_parts": 299
+ },
+ "turret_sweep": [
+  {
+   "azimuth_deg": 45.0,
+   "deployed": {
+    "hinge_deg": 180,
+    "min_gap_m": 1.965,
+    "nearest": "Shield_Rim",
+    "part": "head"
+   },
+   "pylon_min_gap_m": 0.428,
+   "pylon_nearest": "Crown_Housing_Rib_02",
+   "stowed": {
+    "hinge_deg": 0,
+    "min_gap_m": 0.888,
+    "nearest": "CAND:Truss_Node_02_aft_Housing",
+    "part": "head"
+   },
+   "worst": {
+    "hinge_deg": 0,
+    "min_gap_m": 0.888,
+    "nearest": "CAND:Truss_Node_02_aft_Housing",
+    "part": "head"
+   }
+  },
+  {
+   "azimuth_deg": 135.0,
+   "deployed": {
+    "hinge_deg": 180,
+    "min_gap_m": 1.965,
+    "nearest": "Shield_Rim",
+    "part": "head"
+   },
+   "pylon_min_gap_m": 0.428,
+   "pylon_nearest": "Crown_Housing_Rib_05",
+   "stowed": {
+    "hinge_deg": 0,
+    "min_gap_m": 0.888,
+    "nearest": "CAND:Truss_Node_05_aft_Housing",
+    "part": "head"
+   },
+   "worst": {
+    "hinge_deg": 0,
+    "min_gap_m": 0.888,
+    "nearest": "CAND:Truss_Node_05_aft_Housing",
+    "part": "head"
+   }
+  },
+  {
+   "azimuth_deg": 225.0,
+   "deployed": {
+    "hinge_deg": 180,
+    "min_gap_m": 1.965,
+    "nearest": "Shield_Rim",
+    "part": "head"
+   },
+   "pylon_min_gap_m": 0.428,
+   "pylon_nearest": "Crown_Housing_Rib_08",
+   "stowed": {
+    "hinge_deg": 0,
+    "min_gap_m": 0.888,
+    "nearest": "CAND:Truss_Node_08_aft_Housing",
+    "part": "head"
+   },
+   "worst": {
+    "hinge_deg": 0,
+    "min_gap_m": 0.888,
+    "nearest": "CAND:Truss_Node_08_aft_Housing",
+    "part": "head"
+   }
+  },
+  {
+   "azimuth_deg": 315.0,
+   "deployed": {
+    "hinge_deg": 180,
+    "min_gap_m": 1.965,
+    "nearest": "Shield_Rim",
+    "part": "head"
+   },
+   "pylon_min_gap_m": 0.428,
+   "pylon_nearest": "Crown_Housing_Rib_11",
+   "stowed": {
+    "hinge_deg": 0,
+    "min_gap_m": 0.888,
+    "nearest": "CAND:Truss_Node_11_aft_Housing",
+    "part": "head"
+   },
+   "worst": {
+    "hinge_deg": 0,
+    "min_gap_m": 0.888,
+    "nearest": "CAND:Truss_Node_11_aft_Housing",
+    "part": "head"
+   }
+  }
+ ]
+}

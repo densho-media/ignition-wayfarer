@@ -1,0 +1,428 @@
+{
+ "budgets": {
+  "exposure": {
+   "note": "FD-DPA-P and OD-018 stay OPEN and credited zero everywhere; passive stern protection (D5) remains necessary",
+   "ram_face_open_fraction": {
+    "after": 0.00418,
+    "before": 0.01521,
+    "note": "DIAGNOSTIC share of the projected shield disc left open (EYE ports, Crown ports, Lance hole); after: Crown and Lance only"
+   },
+   "reference_leg_breaches": {
+    "cls": "CANDIDATE",
+    "engine_fronts": 21.317,
+    "note": "Science Baseline, zero protection credit, design rule 0.1",
+    "stern_disc": 61.243
+   }
+  },
+  "mass": {
+   "all_mechanisms_band_t": {
+    "cls": "CANDIDATE",
+    "note": "DPA-1 band for L4 carriages, turrets and Lance together; L4 strut, pin and drive masses still OPEN (DPA-2)",
+    "src": "dpa1.json mass_sensitivity.band_t",
+    "value": [
+     20.0,
+     50.0
+    ]
+   },
+   "brow_closure_and_turrets_t": {
+    "cls": "CANDIDATE",
+    "src": "closure.json ledger.net_vs_production_t",
+    "value": [
+     -0.83,
+     15.58
+    ]
+   },
+   "four_burn_change_c": {
+    "cls": "THEORY",
+    "note": "closure+turrets upper band, then the DPA-1 upper band for every mechanism",
+    "value": [
+     -1.989e-05,
+     -6.384e-05
+    ]
+   },
+   "four_burn_dv_c_per_t": {
+    "cls": "THEORY",
+    "src": "dpa1.json mass_sensitivity.dv_c_per_t",
+    "value": -1.2768e-06
+   },
+   "passive_stern_protection_t": {
+    "cls": "OPEN",
+    "src": "DPA-1 D5, DPA-3 section 7",
+    "value": "OPEN"
+   }
+  },
+  "mission": {
+   "finding": "Wide braking on both braking burns costs about as much four-burn speed as several hundred tonnes of dry mass. Even if MAT2-F were adopted, its 52 t margin would not carry wide braking or the upper DPA mechanism band: a four-burn 0.016 c mission with the protective plume does not close on any released or candidate ledger. The single-leg replay (DPA-4) is unaffected.",
+   "four_burn_released_v_c": {
+    "cls": "THEORY",
+    "src": "dpa1.json plume.four_burn",
+    "value": 0.015703
+   },
+   "four_burn_wide_braking_v_c": {
+    "cls": "THEORY",
+    "src": "dpa1.json plume.four_burn",
+    "value": 0.015219
+   },
+   "mat2_four_burn_v_c": {
+    "cls": "CANDIDATE",
+    "margin_t": 52.1,
+    "note": "MAT2-F (not adopted) would close 0.016 c with this margin at the released tanks",
+    "src": "mat2-integration mission_trade.json MAT2-F",
+    "value": 0.01607
+   },
+   "reference_leg": {
+    "cls": "CANDIDATE",
+    "src": "dpa4.json headline (verified 21.77 MN, assumed 300 s flip)",
+    "value": {
+     "accelerate_days": 43.414,
+     "brake_days": 37.457,
+     "end_t": 12372.0,
+     "engine_fronts": 21.317,
+     "max_accel_g": 0.1687,
+     "max_thrust_MN": 21.77,
+     "propellant_t": 6439.2,
+     "stern_disc": 61.243,
+     "trip_days": 157.21,
+     "v_c": 0.016
+    }
+   },
+   "wide_braking_equivalent_t": {
+    "cls": "THEORY",
+    "note": "the four-burn speed lost by flying both braking burns wide, expressed as dry mass at the same sensitivity",
+    "value": 379.0
+   }
+  },
+  "observation": {
+   "gaps": [
+    "Stowed turrets are blind 70 deg forward. With the wells gone, bow-first observation and Crown/AVA cueing need at least one turret DEPLOYED and latched before a burn (DPA-3 interlock: latched at 0 or 180 deg before any burn; the gimbal may slew under thrust).",
+    "No turret sees along the velocity while the engines burn in braking (inside the plume exclusion cone); unchanged from DPA-3.",
+    "During the flip the turrets are stowed until its end; the wells used to watch the turning velocity while the bow still led. With them gone the flip has no forward watch: an observation gap of the assumed 300 s flip (DPA-4 timing assumption).",
+    "Power loss stows every turret (spring) and closes the lids: the ship is blind until power returns. The wells kept a passive view through open eyelids; the closure removes that passive fallback."
+   ],
+   "turrets_deployed_off": {
+    "blind_cone_aft_deg": 0,
+    "blind_cone_fwd_deg": 0,
+    "half_ring_aft_deg": 0,
+    "half_ring_fwd_deg": 0,
+    "visible_fraction": 0.7171
+   },
+   "turrets_stowed": {
+    "blind_cone_aft_deg": 0,
+    "blind_cone_fwd_deg": 70,
+    "half_ring_aft_deg": 0,
+    "half_ring_fwd_deg": 84,
+    "visible_fraction": 0.4045
+   },
+   "wells": {
+    "blind_aft_deg": 68,
+    "note": "DPA-3 section 3: the wells see 11 % of the sky and cannot see aft",
+    "visible": 0.111
+   }
+  },
+  "thermal": {
+   "hot_ceiling_K": {
+    "cls": "SOURCE",
+    "note": "unchanged by every DPA piece",
+    "value": 2400.0
+   },
+   "l4_armour_flux_ratio_wide": {
+    "cls": "THEORY",
+    "note": "view factor OPEN",
+    "src": "dpa2.json thermal",
+    "value": 1.1121
+   },
+   "open": [
+    "plume wings and radiation onto the stern with the wider flare (DPA-2)",
+    "plume glare and radiation on deployed turret heads (DPA-1 s8)",
+    "Brow closure: four fewer stack penetrations; thermal path of the turret heads OPEN"
+   ]
+  },
+  "thrust_structure": {
+   "brow_truss": {
+    "cls": "MODEL",
+    "note": "member sizing and FEA OPEN for both (14!G26)",
+    "value": "alternate outer-Eye truss -> base 12-spoke truss"
+   },
+   "candidate_thrusts_MN": {
+    "cls": "CANDIDATE",
+    "note": "DPA-1/2/3 unthrottled cases; above the verified rating; reduced thrust is not proof of adequacy",
+    "value": [
+     43.358,
+     46.118
+    ]
+   },
+   "fortress": "Fortress-F (lab/variants/fortress) is the route above ~22 MN; not adopted; #57 compares at 21.77 and 43.4-46.1 MN",
+   "l4_pins": "OPEN (share of thrust, rating)",
+   "lance_tension_kN": {
+    "cls": "THEORY",
+    "value": 7.1553
+   },
+   "mixed_pose_couple_MNm": {
+    "cls": "THEORY",
+    "note": "forbidden by interlock; diagonal pairs keep it central",
+    "value": 16.561
+   },
+   "turret_arm_root_moment_kNm": {
+    "cls": "THEORY",
+    "src": "dpa3.json at 0.306 g",
+    "value": 91.9191
+   },
+   "verified_rating_MN": {
+    "cls": "SOURCE",
+    "src": "#22 SR-22-1, R8-1 trip",
+    "value": 21.77
+   }
+  }
+ },
+ "dependencies": [
+  {
+   "effect": "its 52 t four-burn margin is smaller than the DPA mechanism band and far smaller than wide braking",
+   "id": "MAT2",
+   "state": "approved as a future candidate, not adopted (#23 option B open)"
+  },
+  {
+   "effect": "the only modelled route to the 43.4-46.1 MN candidate thrusts",
+   "id": "FORTRESS / Fortress-F",
+   "state": "lab variant, not adopted"
+  },
+  {
+   "effect": "the reference leg flies at it; DPA-1/2/3 unthrottled numbers stay comparison only",
+   "id": "21.77 MN verified rating",
+   "state": "SOURCE (#22)"
+  },
+  {
+   "effect": "shield, layer, plate, cowl and lid materials and areal masses: every closure and cowl tonne is a band",
+   "id": "OD-014",
+   "state": "OPEN"
+  },
+  {
+   "effect": "forward and stern Lance fields; zero credit",
+   "id": "OD-018",
+   "state": "OPEN"
+  },
+  {
+   "effect": "window, shutter and baffle solution: moves from the wells to the turret heads",
+   "id": "OD-020",
+   "state": "OPEN"
+  },
+  {
+   "effect": "Crown and AVA cueing now needs a deployed turret",
+   "id": "OD-021 / AG-015 / H04",
+   "state": "OPEN"
+  },
+  {
+   "effect": "aft thrust structure and ring bay; must keep L4 travel, stern Lance root and the 390 m envelope (0.01 m Lance margin)",
+   "id": "#57",
+   "state": "queued after #51"
+  },
+  {
+   "effect": "second film edition on the reconciled geometry; edition 1 and 2 of DPA-5 stay as dated evidence",
+   "id": "#59",
+   "state": "queued after #51 and #57"
+  },
+  {
+   "effect": "none: no DPA piece touches First Ignition canon",
+   "id": "#25 First Ignition",
+   "state": "author decisions open"
+  }
+ ],
+ "handoff_57": {
+  "keep": [
+   "L4 carriage travel 0.99 m and the 1.09 m hoop limit (DPA-2)",
+   "engine removal passages along each engine axis at r 24 m",
+   "stern Lance root on the hub aft face, tip 0.01 m inside the 390 m envelope",
+   "plume exclusion cones (10 and 30 deg display values)",
+   "deployed EYE turret line of sight past the rings and radiators (DPA-3 blockers list)"
+  ],
+  "note": "#57 owns the ring bay and the aft Crown structure; the Brow closure lies outside its Area and needs no change from it"
+ },
+ "headline": {
+  "closure": {
+   "net_t": [
+    -0.83,
+    15.58
+   ],
+   "open_fraction": [
+    0.01521,
+    0.00418
+   ],
+   "removed": 288,
+   "replaced": 11,
+   "restored": 52,
+   "turret_sweep_gap_m": 0.888,
+   "vs_dpa3_review_t": [
+    -34.51,
+    -7.89
+   ]
+  },
+  "mat2_margin_t": 52.1,
+  "recommendation": "I1 now; I2 after closure B1-B4 and the EYE canon change; I3-I5 each as its own protected release",
+  "wide_braking_equivalent_t": 379.0
+ },
+ "inputs_hash": "93ab42dc438b92fc",
+ "interfaces": [
+  {
+   "consumers": [
+    "DPA-4 replay",
+    "DPA-5 film",
+    "#57 aft thrust structure"
+   ],
+   "id": "DFC_L4_CARRIAGE",
+   "producer": "DPA-2 fiji-exhaust-modes",
+   "reconciliation": "WIDE thrust 0.94 x NARROW at the same flow: no load case rises. The L4 share of the thrust on the eight pins is OPEN; #57 must keep the L4 travel and the engine removal passages when it reshapes the aft thrust structure.",
+   "state": "NARROW_LATCHED / TRANSIT / WIDE_LATCHED / FAULT_HELD / SAFE; stroke 0.99 m forward toward L3; moves engines off only"
+  },
+  {
+   "consumers": [
+    "DPA-4",
+    "DPA-5",
+    "Brow closure (this review)",
+    "#59 film"
+   ],
+   "id": "EYE_TURRET_0j",
+   "producer": "DPA-3 eye-lance-modes",
+   "reconciliation": "with the Brow closure the turrets carry the only EYE optics: observation continuity becomes an owner rule (closure B3).",
+   "state": "STOWED / DEPLOYING / FORWARD / AFT / OFF_AXIS / FAULT_HELD / POWER_LOSS; swing engines off; latched before any burn"
+  },
+  {
+   "consumers": [
+    "DPA-4",
+    "DPA-5",
+    "#57 (hub aft face, cluster axis)"
+   ],
+   "id": "STERN_LANCE",
+   "producer": "DPA-3",
+   "reconciliation": "an aft shift of the Crown in #57 moves the hub aft face and so the Lance root and tip: the envelope margin is 0.01 m.",
+   "state": "STOWED / DEPLOYING / DEPLOYED / FIELD_ON / FAULT_HELD / POWER_LOSS; tip 0.01 m inside the 390 m envelope"
+  },
+  {
+   "consumers": [
+    "engineering/mission/ page",
+    "DPA-5 film"
+   ],
+   "id": "PROTECTION_STATE",
+   "producer": "DPA-3 (rows), DPA-4 (timeline)",
+   "reconciliation": "DPA-4 and the film still carry a `wells` channel (legacy Brow wells). With the closure adopted that channel retires; the replay and film stay as dated evidence of the earlier candidate until #59 re-renders on the reconciled geometry.",
+   "state": "attitude, velocity_body, incoming_dust_body, thrust_on_ship, l4_stroke_frac, plumes, eye, lance (+ wells in DPA-4)"
+  },
+  {
+   "consumers": [
+    "#57 (Brow side is outside its Area)",
+    "#59 film",
+    "H02-H04"
+   ],
+   "id": "BROW_CLOSURE",
+   "producer": "DPA-6 brow-eye-closure (this review)",
+   "reconciliation": "touches no #57 region (the ring bay and the aft Crown); retires the H02 service path the TODO calls owner-accepted.",
+   "state": "wells retired; skin, layer and plates continuous; base 12-spoke truss; EYE optics on the turrets"
+  }
+ ],
+ "issue": 51,
+ "model_base": "main ba6c184",
+ "options": [
+  {
+   "blocks": "nothing; #57 and #59 proceed on the candidate geometry",
+   "evidence": "this review",
+   "id": "I1",
+   "name": "Keep every DPA result and the Brow closure as lab candidates (no production change)",
+   "owner_action": "none beyond reading; recommended now"
+  },
+  {
+   "blocks": "turret optics mass, FOV and pointing (G3); observation rule (B3)",
+   "evidence": "brow-eye-closure, eye-lance-modes",
+   "id": "I2",
+   "name": "Promote the Brow closure with the DPA-3 turrets as the production EYE",
+   "owner_action": "answer closure B1-B4, authorize the EYE canon change in the owner workbooks (G1, G2), then a protected-path production goal"
+  },
+  {
+   "blocks": "pin share of thrust, strut and drive mass; #57 aft structure",
+   "evidence": "fiji-exhaust-modes",
+   "id": "I3",
+   "name": "Promote the L4 carriage mechanism (narrow and wide poses) without any protection claim",
+   "owner_action": "accept the mechanism mass band and pin rating as OPEN, register FD-DPA-P as PROPOSED only, protected-path goal"
+  },
+  {
+   "blocks": "field OPEN; #57 aft shift would move its root",
+   "evidence": "eye-lance-modes",
+   "id": "I4",
+   "name": "Promote the stern Lance",
+   "owner_action": "OD-018 field, envelope rule (inside 390 m)"
+  },
+  {
+   "blocks": "nothing physical; status stays PROPOSED",
+   "evidence": "DPA-1 to DPA-4",
+   "id": "I5",
+   "name": "Register the program Fiction Delta rows (drafted in REPORT section 7)",
+   "owner_action": "authorize a protected-path change to references/fiction_deltas.toml"
+  }
+ ],
+ "program": 45,
+ "proposed_register_rows": [
+  {
+   "evidence": "CANON",
+   "id": "REQ-DPA1",
+   "kind": "REQUIREMENT",
+   "status": "PROPOSED",
+   "title": "Protect the leading face in every flight state: bow first in acceleration and coast, engine first in braking",
+   "where": "lab/studies/directional-protection/model.py"
+  },
+  {
+   "evidence": "EXTRAPOLATION",
+   "id": "SB-DPA1",
+   "kind": "BASELINE",
+   "maturity": "M2",
+   "title": "A fusion plume vaporises small grains but removes under 1e-5 of their momentum; the vapour still arrives",
+   "where": "lab/studies/directional-protection/results/dpa1.json:plume_screen"
+  },
+  {
+   "evidence": "ESTIMATE",
+   "id": "GAP-DPA1",
+   "kind": "GAP",
+   "maturity": "M2",
+   "title": "Engine-first braking has no stand-off protection: thousands of breaching grains inbound against the 0.1 rule",
+   "where": "lab/studies/directional-protection/results/dpa1.json:dust"
+  },
+  {
+   "evidence": "SPECULATIVE",
+   "id": "FD-DPA-P",
+   "kind": "DELTA",
+   "maturity": "M1",
+   "note": "effectiveness OPEN, zero Science Baseline credit; it must remove 99 % (outbound) to 99.998 % (inbound) of breaching grains",
+   "status": "PROPOSED",
+   "title": "Plume-coupled umbrella: in WIDE mode the reconfigured nozzle field turns the ionised residue aside",
+   "where": "lab/variants/fiji-exhaust-modes/results/dpa2.json"
+  }
+ ],
+ "sources": {
+  "closure": {
+   "file": "lab/variants/brow-eye-closure/results/closure.json",
+   "inputs_hash": "acf6d7262a930491"
+  },
+  "dpa1": {
+   "file": "lab/studies/directional-protection/results/dpa1.json",
+   "inputs_hash": "1fff304ea7bbaf74"
+  },
+  "dpa2": {
+   "file": "lab/variants/fiji-exhaust-modes/results/dpa2.json",
+   "inputs_hash": "1d355552535d58b4"
+  },
+  "dpa3": {
+   "file": "lab/variants/eye-lance-modes/results/dpa3.json",
+   "inputs_hash": "de25c79a27ecd07e"
+  },
+  "dpa4": {
+   "file": "lab/studies/mission-replay/results/dpa4.json",
+   "inputs_hash": "d9f05f0d9d3053e4"
+  },
+  "film": {
+   "file": "lab/studies/mission-replay/film/renders/dpa5_mission_film.mp4",
+   "note": "DPA-5 edition 2 on main (ba6c184); edition 1 at 31ecd9b4d418ada10cea6fcb3aa8552f7b74aeec, kept as history"
+  },
+  "mat2": {
+   "file": "lab/studies/mat2-integration/results/mission_trade.json",
+   "inputs_hash": null
+  }
+ },
+ "status": "REVIEW (decision packet; nothing promoted)",
+ "study": "dpa-integration"
+}

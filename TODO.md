@@ -50,7 +50,7 @@ close-up, regression check, MODEL/TODO and Model Status update.
 - [ ] **FSE — Forward shield and EYE refinement, remainder (built and squashed 2026-11-03; docs/MODEL.md "Bumper facing and EYE well
   hardware", evidence `references/evidence/forward_shield_eye.json`).** **Open:** `runtime-export` (the Godot fractal shader now lands on
   the plates; the backing is plain); plate/layer material, thickness and
-  mass (OD-014); EYE lance field strength, coils and power (OD-018).
+  mass (OD-014); EYE lance field strength, coils and power (OD-018). The EYE lances and well hardware retire if H05 is adopted.
 - [ ] **MOD — Modular detail (docs/MODULES.md).** Every production assembly is a detail pack (phase 2, 2026-10-23: `m7_spine`,
   `ring_a_transfer`, `m8_forward` migrated with geometry, motion, runtime and pixel equivalence), packs carry their own contracts, and
   approved authored meshes travel as committed glTF data; each ring is its own engineering asset (phase 3, `WF_HABITAT_A`/`_B`).
@@ -203,6 +203,8 @@ current ship. Work below starts only as an authorized goal (Goal Driver issue) o
       braking and return margins; propellant management and equipment protection beyond the qualification.
       DPA-4 (#49, `lab/studies/mission-replay`, CANDIDATE) flies one rest-to-rest 0.016 c leg at the verified 21.77 MN (157 d, 6,439 t);
       DPA-1/DPA-3 used the unthrottled 46.1 MN profile, above the verified rating. Owner P1-P4 in its REPORT section 8.
+      DPA-6 (#51, `lab/studies/dpa-integration`): wide braking on both braking burns costs about 379 t-equivalent of four-burn speed
+      (0.0157 to 0.0152 c), more than the 52 t MAT2-F margin; passive stern protection (D5) stays unsized; options I1-I5 open.
 - [ ] **XR-3 Fortress-S.** Beamed power at departure as a research direction (with the Fiji Drive study); register the requirement pair
       only if the story needs Fortress-S.
 - [ ] **XR-4 Human model.** Originals still unread (DTIC Chambers, Bondurant, Clark; Pollock 2021, Whinnery and Forster 2013, Webb and
@@ -660,6 +662,7 @@ the Drive owner rows (FD-B07) keep r4 / B_array 8 m and stay as they are (user 2
   hand-off station, a parked raceway sled on two captured rails along the aft leg, the hull-side service station; the hand-off margins
   are positive at r30 (carrier 0.33 m, sled 1.50 m). A second crawler on the same DS-10 track stays the stranded-sled recovery (15!C191).
   **Open:** the in-well carrier and hatch, rail supports, mass, tow load, latches and the flight-time safe state (owner gates).
+  The Brow closure candidate (H05) would retire this path with the wells.
 
 - [ ] **H03 — Review/publish the r24 variant and apply any geometry release. AFTER H02.** For a requested r24 showing, run its full
   geometry gate and runtime export as a labelled study. Change the default only after coupled Eye 02 + S&E 14 / mass / optics release.
@@ -673,6 +676,14 @@ the Drive owner rows (FD-B07) keep r4 / B_array 8 m and stay as they are (user 2
   scenario rows. Resolve FD-E13's unsupported timing/range references before displaying them.
   **Done when:** accepted scenarios replay source-bound states and failures; engaged beams only with an engaged case, no invented
   effectiveness/range. Review physical/explainer views and closed/shutter/jam behavior together.
+
+- [ ] **H05 — Replace the Brow EYE telescopes with the deployable turrets. CANDIDATE (DPA-6, #51); OWNER.** The author wants the DPA-3
+  turrets (`lab/variants/eye-lance-modes`) to replace, not duplicate, the four Brow-well telescopes. `lab/variants/brow-eye-closure`
+  generates the closed Brow with the production forward generator (288 parts out, 52 in, 11 replaced; ram-face open share 1.52 % to
+  0.42 %; turret sweep 0.888 m; -0.8 to +15.6 t against production, optics counted once) and lists the production footprint.
+  **Open:** owner decisions B1-B5 (closure, EYE canon move in the owner workbooks, observation rule, turret-head service, release);
+  turret optics mass, FOV and pointing; then one protected-path production change with the full pipeline. Packet:
+  `lab/studies/dpa-integration` (options I1-I5).
 
 ## I — Finish maintenance drone function at the selected maturity
 
