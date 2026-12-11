@@ -4,7 +4,7 @@
 
 Adds a title card, the HUD (phase, mission clock, speed, acceleration, distance, mass, time compression, mechanism states and the
 running Science Baseline dust exposure, all from dpa4_film.json rows), one caption per shot (shots.SHOTS) and an end card with the
-open gaps. Writes OUT.mp4 (H.264, yuv420p), OUT.vtt (captions sidecar) and OUT.ass (the burnt-in subtitle script, for review).
+open gaps. Writes OUT.mp4 (H.264, yuv420p), OUT.vtt (captions sidecar) and OUT_DIR/stills/*.jpg (light review stills).
 """
 import argparse
 import json
@@ -148,7 +148,7 @@ def main():
         add(E + 0.3, total - 0.2, style, text, (640, y)); y += 62 if style == 'EndHead' else 40
     assert D4['inputs_hash'] == S.FILM['inputs_hash'], 'dpa4.json and dpa4_film.json disagree'
 
-    ass = a.out.with_suffix('.ass')
+    ass = Path(tempfile.mkdtemp()) / 'film.ass'               # burnt-in subtitle script (temporary)
     hdr = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: 1280

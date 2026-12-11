@@ -58,7 +58,7 @@ python3 lab/studies/mission-replay/tests/test_film.py     # film timeline checks
 /snap/bin/blender -b --factory-startup --python lab/studies/mission-replay/film/make_scene.py -- --dpa2 runs/dpa5-film/REVIEW_DPA2.blend \
     --dpa3 runs/dpa5-film/REVIEW_DPA3.blend --out runs/dpa5-film/REVIEW_DPA5.blend                                                      # ~40 s
 R="/snap/bin/blender -b runs/dpa5-film/REVIEW_DPA5.blend --python lab/studies/mission-replay/film/render.py -- --out runs/dpa5-film --step 2 --frames"
-$R 1 665 & $R 667 1331 & $R 1333 1993 & wait                                                                                          # ~65 min, 4 cores (SW)
+$R 1 665 & $R 667 1331 & $R 1333 1993 & wait                                                                                          # ~50 min, 4 cores (SW)
 python3 lab/studies/mission-replay/film/make_film.py lab/studies/mission-replay/film/renders/dpa5_mission_film.mp4 runs/dpa5-film/frames \
     --source-commit <commit of the scene code>
 ```
