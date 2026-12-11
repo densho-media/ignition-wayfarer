@@ -12,6 +12,8 @@ Writes <site>/engineering/:
                               selective-fusion study's `site.py --json`, drawn by web/engineering/fusion.js (2D canvas, no model file)
   fiji-drive/                 the Fiji Drive journey step (tools/story_fiji.py, #42): one engine's parts and flows, the four-engine crown and its
                               pair trip, thrust against reaction mass, from data/architecture/fiji_crown.json (SVG, no model file)
+  mission/                    the 0.016 c mission replay (tools/story_mission.py, DPA-4 #49): one leg from rest to rest on one clock, with the
+                              protective modes and the dust, from the mission-replay study's `site.py --json`, drawn by web/engineering/mission.js
   dust/                       the dust-impacts training simulation: one grain on the Brow stack at any speed, the Vertex research trip
                               through the T02 dust and the visitor's stand-offs, from the dust-impacts study's `site.py --json`, drawn
                               by web/engineering/dust.js (procedural, no model file)
@@ -2967,6 +2969,10 @@ def build(root, site, revision=None, built=None, play=True):
             import story_first_ignition
             if story_first_ignition.build(out / 'first-ignition', revision, built, page):
                 pages.append('engineering/first-ignition/index.html')
+        if data and data.get('contract') == 'WF_MISSION_REPLAY':
+            import story_mission
+            if story_mission.build(e, data, out / 'mission', revision, built, page):
+                pages.append('engineering/mission/index.html')
         if data and data.get('contract') == 'WF_SELECTIVE_FUSION' and not fusion:
             fusion = fusion_page(e, data, out / 'fusion', revision, built)
             pages.append('engineering/fusion/index.html')
