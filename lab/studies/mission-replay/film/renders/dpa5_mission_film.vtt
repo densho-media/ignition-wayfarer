@@ -2,7 +2,7 @@ WEBVTT
 
 1
 00:00:00.300 --> 00:00:04.800
-G.U. WAYFARER 001. One 0.016 c leg: accelerate, coast, flip, brake, come to rest. Candidate mechanisms; not production. Time is compressed.
+G.U. WAYFARER 001. One 0.016 c leg: accelerate, coast, flip, brake, come to rest. Candidate mechanisms; not production. Time is compressed. The Brow wells still drawn are legacy production geometry.
 
 2
 00:00:05.000 --> 00:00:08.000
@@ -38,7 +38,7 @@ FLIP (x14): The flip starts: the ship turns end over end, engines off. The veloc
 
 10
 00:00:45.500 --> 00:00:50.500
-FLIP (x14): Close-up of one engine: the end assembly slides aft from the NARROW to the WIDE latch station.
+FLIP (x14): Close-up of one engine: the end assembly retracts forward, toward L3, from NARROW to the WIDE latch station.
 
 11
 00:00:50.500 --> 00:00:55.500
@@ -62,4 +62,4 @@ ARRIVAL (x44): At rest: field off, lids shut, turrets home, Lance in, end assemb
 
 16
 00:01:28.383 --> 00:01:38.883
-What this leg shows, and what it does not One 0.016 c leg closes on propellant in this model: 157.2 d, 6,439 t burned, 323 AU, peak 0.169 g at 21.77 MN (the verified rating). Dust is not solved. Expected breaching grains: Brow 6,714 bow first (OPEN gap), engine fronts 21, stern disc 61, flip side 0.35, EYE windows 0.64: far above the 0.1 rule on several faces. The wide cyan plume as dust protection (FD-DPA-P) is a proposed Fiction Delta: drawn, counted nowhere. Lance field strength OPEN. Single leg only: the four-burn return does not close at 0.016 c. The 300 s flip time and the 1 h outage are assumptions. Engine ends, turrets and Lance are candidates (DPA-2, DPA-3), not production. Dust streaks are illustrative, not to scale.
+What this leg shows, and what it does not One 0.016 c leg closes on propellant in this model: 157.2 d, 6,439 t burned, 323 AU, peak 0.169 g at 21.77 MN (the verified rating). Dust is not solved. Expected breaching grains: Brow 6,714 bow first (OPEN gap), engine fronts 21, stern disc 61, flip side 0.35, EYE windows 0.64: far above the 0.1 rule on several faces. The wide cyan plume as dust protection (FD-DPA-P) is a proposed Fiction Delta: drawn, counted nowhere. Lance field strength OPEN. Single leg only: the four-burn return does not close at 0.016 c. The 300 s flip time and the 1 h outage are assumptions. Engine ends, turrets and Lance are candidates (DPA-2, DPA-3), not production. Dust streaks are illustrative, not to scale. The Brow wells still drawn are legacy production geometry: the deployable turrets are meant to replace them (#51).
