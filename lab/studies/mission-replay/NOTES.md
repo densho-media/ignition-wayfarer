@@ -6,7 +6,7 @@
 | Question | DPA-4 (issue #49, program #45): on one deterministic clock, how do propulsion, observation and dust protection change across a single 0.016 c leg from rest to rest (accelerate bow first, coast, flip, brake engine first, arrive), and what does the ship meet on the way? |
 | Model base | main 228b198; `data/architecture/fiji_crown.json` inputs_hash 3940e6e3b638701d (FICTIONAL_PRODUCTION); geometry baseline `references/baseline_hardening_reconcile_22`; DPA-1 1fff304ea7bbaf74, DPA-2 1d355552535d58b4, DPA-3 de25c79a27ecd07e |
 | Salvaged from | none |
-| Open owner questions | P1-P4 in REPORT.md section 8 (verified rating as the demonstration profile, scenario set, the film's reference scenario, release of the candidate) |
+| Open owner questions | P4 in REPORT.md section 8 (release of the candidate); P1-P3 have candidate directions (verified rating as the demonstration profile, the seven scenarios, the reference export for the film) |
 | Review | the page engineering/mission/ (task-branch preview and screenshots), REPORT.md, `results/dpa4_film.json` for DPA-5 |
 
 # The 0.016 c mission replay (DPA-4)

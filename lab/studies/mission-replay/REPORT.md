@@ -77,7 +77,8 @@ sizing. DPA-4 therefore does not reuse it as the reference; the tests still fly 
 - The wide plume costs 6 % thrust and adds about 6 % exposure time; its protective effect FD-DPA-P is PROPOSED, effectiveness OPEN,
   credited zero. A narrow-braking leg is therefore slightly safer by the counted numbers.
 - Gaps: the flip (300 s broadside, engines off, no plume; candidate timing), the two survey windows (F1 forward in the coast, F1/F2 off axis in braking)
-  and the power-loss hour, when no plume or field is present. Each is shown on the page.
+  and the power-loss fault, when no plume or field is present for 5 h (1 h without power, then the 4 h recharge before the relight).
+  Each is shown on the page.
 
 ## 6. States and interlocks
 
@@ -111,7 +112,8 @@ with the flip timing labelled as assumed and zero protective credit. P4 stays op
 ## 9. Open
 
 - FD-DPA-P effectiveness (OPEN, zero credit); Lance field strength and stored energy (OD-018); passive stern protection (D5).
-- The engine-out throttle ramp and the relight after power loss are timed by assumption, not modelled.
+- The engine-out throttle ramp, the 1 h power outage, the 4 h recharge before the relight and the 300 s flip are timed by assumption,
+  not modelled; no attitude-control performance is verified.
 - A return leg is not shown: the four-burn compromise at 0.0157 c (margin −215 t) remains unadopted.
 
 ## 10. Web graphics cost

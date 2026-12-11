@@ -59,7 +59,8 @@ SRC = {
     'design_accel_g': (0.25, 'production sizing of the Fiji district (FT-P3-02, economy mode): 46.1 MN at departure mass, above the verified '
                              'structural rating'),
     'hot_ceiling_K': (2400.0, 'HOT radiator ceiling (FT-15); this replay changes no thermal value'),
-    't_flip_s': (300.0, 'engines-off flip at cruise (dust-impacts / DPA-1 value)'),
+    't_flip_s': (300.0, 'engines-off flip at cruise, counted broadside throughout: a candidate timing assumption carried from the '
+                        'dust-impacts study and DPA-1, not a verified attitude-control performance'),
     'charge_h_per_engine': (2.0, 'seed field charge per engine from its own hub bank, one engine at a time (fiji_crown.json operations)'),
 }
 
@@ -251,9 +252,9 @@ def build_timeline(s, sc):
                             caption='COAST: F1 back in its cradle. Every turret is stowed before the flip.'))
         _turret(T, 'F1', tsv, 'FORWARD', open_s=cv('survey_window_h') * 3600)
     T.spans.append(dict(phase='FLIP', t0=tf0, t1=tf1, display_s=disp['FLIP'],
-                        caption='FLIP, engines off (300 s): the ship turns end over end while the velocity stays put. Stern Lance runs out, '
+                        caption='FLIP, engines off (300 s, assumed timing): the ship turns end over end while the velocity stays put. Stern Lance runs out, '
                                 'L4 to WIDE, F1 and F2 swing out last.' if sc['brake'] == 'WIDE' else
-                                'FLIP, engines off (300 s): the ship turns end over end while the velocity stays put. Stern Lance runs out; '
+                                'FLIP, engines off (300 s, assumed timing): the ship turns end over end while the velocity stays put. Stern Lance runs out; '
                                 'L4 stays NARROW (no protective mode); F1 and F2 swing out last.'))
     # inside the flip (DPA-2 and DPA-3 timings, engines off)
     if sc['brake'] == 'WIDE':
@@ -281,7 +282,8 @@ def build_timeline(s, sc):
                             caption='BRAKING, engine first: thrust on the ship along the bow, velocity along the stern. The four wide plumes lead into the dust.'))
         T.spans.append(dict(phase='FAULT', t0=tp, t1=tr, display_s=disp['FAULT'],
                             caption=f'FAULT: ship-wide power lost for {cv("power_loss_h"):g} h. Engines down, turrets spring-stow, Lance braked, its field decays. '
-                                    f'Then the first pair recharges ({2 * sv("charge_h_per_engine"):g} h) while the ship falls engine first, unlit.'))
+                                    f'Power returns, then the first pair recharges ({2 * sv("charge_h_per_engine"):g} h) while the ship falls engine first, unlit: '
+                                    f'{cv("power_loss_h") + 2 * sv("charge_h_per_engine"):g} h from the loss to the relight.'))
         T.spans.append(dict(phase='BRAKING', t0=tr, t1=tend, display_s=disp['BRAKING'] * 0.6,
                             caption='BRAKING resumes on the recharged pair at the same thrust, then on all four. Turrets back out, Lance field on.'))
         for j in ('F1', 'F2'):
