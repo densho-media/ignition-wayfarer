@@ -1,0 +1,1376 @@
+[
+ {
+  "tag": "godot-ext-desk-1",
+  "runtime": "godot",
+  "view": "exterior",
+  "profile": "desktop",
+  "cpu_throttle": 1,
+  "seconds": 20,
+  "date": "2026-12-12T16:05:35.220Z",
+  "class": "SW",
+  "url": "/ignition-wayfarer/play/walk-69b93f900451.html?arg=--&arg=--touch-probe#exterior",
+  "control_s": 2.288,
+  "frames": {
+   "n": 89,
+   "p50_ms": 250,
+   "p95_ms": 266.7,
+   "max_ms": 283.3,
+   "fps_mean": 4.03
+  },
+  "moved": {
+   "before": "{\"active\":\"suit\",\"boots\":true,\"cam_yaw\":0.6,\"docked\":true,\"held\":false,\"pos\":[132.606,3.34,-6.85],\"scenario\":false,\"scene\":\"eva_ops\",\"standing\":false,\"v_suit\":0}",
+   "after": "{\"active\":\"suit\",\"boots\":true,\"cam_yaw\":0.6,\"docked\":true,\"held\":false,\"pos\":[132.606,3.34,-6.85],\"scenario\":false,\"scene\":\"eva_ops\",\"standing\":false,\"v_suit\":0}"
+  },
+  "runtime_state": {
+   "scale_3d": 1,
+   "fps": 4,
+   "mode": ""
+  },
+  "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "webgpu_adapter": "no adapter",
+  "js_heap_used": 11767484,
+  "pss_bytes": {
+   "browser": 45144064,
+   "zygote": 22056960,
+   "gpu-process": 301641728,
+   "utility": 47355904,
+   "renderer": 457083904
+  },
+  "pss_total": 873282560,
+  "requests": 4,
+  "bytes_by_kind": {
+   "html": 13053,
+   "js": 279815,
+   "wasm": 39514754,
+   "pck": 42593712
+  },
+  "bytes_total": 82401334,
+  "ready_line_s": 2.26,
+  "wall_s": 35.292
+ },
+ {
+  "tag": "godot-ext-desk-2",
+  "runtime": "godot",
+  "view": "exterior",
+  "profile": "desktop",
+  "cpu_throttle": 1,
+  "seconds": 20,
+  "date": "2026-12-12T16:08:19.904Z",
+  "class": "SW",
+  "url": "/ignition-wayfarer/play/walk-69b93f900451.html?arg=--&arg=--touch-probe#exterior",
+  "control_s": 2.544,
+  "frames": {
+   "n": 73,
+   "p50_ms": 266.7,
+   "p95_ms": 366.7,
+   "max_ms": 383.4,
+   "fps_mean": 3.45
+  },
+  "moved": {
+   "before": "{\"active\":\"suit\",\"boots\":true,\"cam_yaw\":0.6,\"docked\":true,\"held\":false,\"pos\":[132.606,3.34,-6.85],\"scenario\":false,\"scene\":\"eva_ops\",\"standing\":false,\"v_suit\":0}",
+   "after": "{\"active\":\"suit\",\"boots\":true,\"cam_yaw\":0.6,\"docked\":true,\"held\":false,\"pos\":[132.606,3.34,-6.85],\"scenario\":false,\"scene\":\"eva_ops\",\"standing\":false,\"v_suit\":0}"
+  },
+  "runtime_state": {
+   "scale_3d": 1,
+   "fps": 3,
+   "mode": ""
+  },
+  "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "webgpu_adapter": "no adapter",
+  "js_heap_used": 11742320,
+  "pss_bytes": {
+   "browser": 45081600,
+   "zygote": 22119424,
+   "gpu-process": 308412416,
+   "utility": 47258624,
+   "renderer": 455968768
+  },
+  "pss_total": 878840832,
+  "requests": 4,
+  "bytes_by_kind": {
+   "html": 13053,
+   "js": 279815,
+   "wasm": 39514754,
+   "pck": 42593712
+  },
+  "bytes_total": 82401334,
+  "ready_line_s": 2.532,
+  "wall_s": 35.148
+ },
+ {
+  "tag": "godot-ext-desk-3",
+  "runtime": "godot",
+  "view": "exterior",
+  "profile": "desktop",
+  "cpu_throttle": 1,
+  "seconds": 20,
+  "date": "2026-12-12T16:11:05.889Z",
+  "class": "SW",
+  "url": "/ignition-wayfarer/play/walk-69b93f900451.html?arg=--&arg=--touch-probe#exterior",
+  "control_s": 2.537,
+  "frames": {
+   "n": 85,
+   "p50_ms": 250,
+   "p95_ms": 283.3,
+   "max_ms": 300.1,
+   "fps_mean": 3.9
+  },
+  "moved": {
+   "before": "{\"active\":\"suit\",\"boots\":true,\"cam_yaw\":0.6,\"docked\":true,\"held\":false,\"pos\":[132.606,3.34,-6.85],\"scenario\":false,\"scene\":\"eva_ops\",\"standing\":false,\"v_suit\":0}",
+   "after": "{\"active\":\"suit\",\"boots\":true,\"cam_yaw\":0.6,\"docked\":true,\"held\":false,\"pos\":[132.606,3.34,-6.85],\"scenario\":false,\"scene\":\"eva_ops\",\"standing\":false,\"v_suit\":0}"
+  },
+  "runtime_state": {
+   "scale_3d": 1,
+   "fps": 4,
+   "mode": ""
+  },
+  "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "webgpu_adapter": "no adapter",
+  "js_heap_used": 11901940,
+  "pss_bytes": {
+   "browser": 44898304,
+   "zygote": 22032384,
+   "gpu-process": 306564096,
+   "utility": 46851072,
+   "renderer": 461906944
+  },
+  "pss_total": 882252800,
+  "requests": 4,
+  "bytes_by_kind": {
+   "html": 13053,
+   "js": 279815,
+   "wasm": 39514754,
+   "pck": 42593712
+  },
+  "bytes_total": 82401334,
+  "ready_line_s": 2.336,
+  "wall_s": 35.137
+ },
+ {
+  "tag": "godot-ext-desk-setup-1",
+  "runtime": "godot",
+  "view": "exterior",
+  "profile": "desktop",
+  "cpu_throttle": 1,
+  "seconds": 20,
+  "date": "2026-12-12T16:17:50.313Z",
+  "class": "SW",
+  "url": "/ignition-wayfarer/play/walk-69b93f900451.html?arg=--&arg=--touch-probe#exterior",
+  "control_s": 2.288,
+  "setup_answers": 12,
+  "setup_done_s": 25.679,
+  "setup_state": {
+   "state": "listen",
+   "missing": [
+    "evaops.yaw_right",
+    "evaops.boots"
+   ]
+  },
+  "frames": {
+   "n": 87,
+   "p50_ms": 250,
+   "p95_ms": 266.7,
+   "max_ms": 283.3,
+   "fps_mean": 4.03
+  },
+  "moved": {
+   "before": "{\"active\":\"suit\",\"boots\":true,\"cam_yaw\":0.6,\"docked\":true,\"held\":false,\"pos\":[132.606,3.34,-6.85],\"scenario\":false,\"scene\":\"eva_ops\",\"standing\":false,\"v_suit\":0}",
+   "after": "{\"active\":\"suit\",\"boots\":true,\"cam_yaw\":0.6,\"docked\":true,\"held\":false,\"pos\":[132.606,3.34,-6.85],\"scenario\":false,\"scene\":\"eva_ops\",\"standing\":false,\"v_suit\":0}"
+  },
+  "runtime_state": {
+   "scale_3d": 1,
+   "fps": 4,
+   "mode": ""
+  },
+  "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "webgpu_adapter": "no adapter",
+  "js_heap_used": 11489860,
+  "pss_bytes": {
+   "browser": 46056448,
+   "zygote": 22036480,
+   "gpu-process": 311201792,
+   "utility": 47474688,
+   "renderer": 380404736
+  },
+  "pss_total": 807174144,
+  "requests": 4,
+  "bytes_by_kind": {
+   "html": 13053,
+   "js": 279815,
+   "wasm": 39514754,
+   "pck": 42593712
+  },
+  "bytes_total": 82401334,
+  "ready_line_s": 2.267,
+  "wall_s": 58.098
+ },
+ {
+  "tag": "godot-ext-desk-setup-2",
+  "runtime": "godot",
+  "view": "exterior",
+  "profile": "desktop",
+  "cpu_throttle": 1,
+  "seconds": 20,
+  "date": "2026-12-12T16:18:48.705Z",
+  "class": "SW",
+  "url": "/ignition-wayfarer/play/walk-69b93f900451.html?arg=--&arg=--touch-probe#exterior",
+  "control_s": 2.28,
+  "setup_answers": 12,
+  "setup_done_s": 24.977,
+  "setup_state": {
+   "state": "listen",
+   "missing": [
+    "evaops.yaw_right",
+    "evaops.boots"
+   ]
+  },
+  "frames": {
+   "n": 88,
+   "p50_ms": 250,
+   "p95_ms": 266.6,
+   "max_ms": 266.7,
+   "fps_mean": 4.04
+  },
+  "moved": {
+   "before": "{\"active\":\"suit\",\"boots\":true,\"cam_yaw\":0.6,\"docked\":true,\"held\":false,\"pos\":[132.606,3.34,-6.85],\"scenario\":false,\"scene\":\"eva_ops\",\"standing\":false,\"v_suit\":0}",
+   "after": "{\"active\":\"suit\",\"boots\":true,\"cam_yaw\":0.6,\"docked\":true,\"held\":false,\"pos\":[132.606,3.34,-6.85],\"scenario\":false,\"scene\":\"eva_ops\",\"standing\":false,\"v_suit\":0}"
+  },
+  "runtime_state": {
+   "scale_3d": 1,
+   "fps": 4,
+   "mode": ""
+  },
+  "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "webgpu_adapter": "no adapter",
+  "js_heap_used": 11490408,
+  "pss_bytes": {
+   "browser": 45971456,
+   "zygote": 22094848,
+   "gpu-process": 314187776,
+   "utility": 47716352,
+   "renderer": 382405632
+  },
+  "pss_total": 812376064,
+  "requests": 4,
+  "bytes_by_kind": {
+   "html": 13053,
+   "js": 279815,
+   "wasm": 39514754,
+   "pck": 42593712
+  },
+  "bytes_total": 82401334,
+  "ready_line_s": 2.2,
+  "wall_s": 57.705
+ },
+ {
+  "tag": "godot-ext-desk-setup-3",
+  "runtime": "godot",
+  "view": "exterior",
+  "profile": "desktop",
+  "cpu_throttle": 1,
+  "seconds": 20,
+  "date": "2026-12-12T16:19:46.729Z",
+  "class": "SW",
+  "url": "/ignition-wayfarer/play/walk-69b93f900451.html?arg=--&arg=--touch-probe#exterior",
+  "control_s": 2.287,
+  "setup_answers": 12,
+  "setup_done_s": 25.198,
+  "setup_state": {
+   "state": "listen",
+   "missing": [
+    "evaops.yaw_right",
+    "evaops.boots"
+   ]
+  },
+  "frames": {
+   "n": 85,
+   "p50_ms": 250,
+   "p95_ms": 316.7,
+   "max_ms": 366.7,
+   "fps_mean": 3.87
+  },
+  "moved": {
+   "before": "{\"active\":\"suit\",\"boots\":true,\"cam_yaw\":0.6,\"docked\":true,\"held\":false,\"pos\":[132.606,3.34,-6.85],\"scenario\":false,\"scene\":\"eva_ops\",\"standing\":false,\"v_suit\":0}",
+   "after": "{\"active\":\"suit\",\"boots\":true,\"cam_yaw\":0.6,\"docked\":true,\"held\":false,\"pos\":[132.606,3.34,-6.85],\"scenario\":false,\"scene\":\"eva_ops\",\"standing\":false,\"v_suit\":0}"
+  },
+  "runtime_state": {
+   "scale_3d": 1,
+   "fps": 4,
+   "mode": ""
+  },
+  "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "webgpu_adapter": "no adapter",
+  "js_heap_used": 11450168,
+  "pss_bytes": {
+   "browser": 46121984,
+   "zygote": 22315008,
+   "gpu-process": 312169472,
+   "utility": 47087616,
+   "renderer": 381044736
+  },
+  "pss_total": 808738816,
+  "requests": 4,
+  "bytes_by_kind": {
+   "html": 13053,
+   "js": 279815,
+   "wasm": 39514754,
+   "pck": 42593712
+  },
+  "bytes_total": 82401334,
+  "ready_line_s": 2.253,
+  "wall_s": 58.501
+ },
+ {
+  "tag": "godot-ext-phone-1",
+  "runtime": "godot",
+  "view": "exterior",
+  "profile": "phone",
+  "cpu_throttle": 1,
+  "seconds": 20,
+  "date": "2026-12-12T16:13:34.345Z",
+  "class": "SW",
+  "url": "/ignition-wayfarer/play/walk-69b93f900451.html?arg=--&arg=--touch-probe#exterior",
+  "control_s": 2.284,
+  "frames": {
+   "n": 82,
+   "p50_ms": 266.7,
+   "p95_ms": 283.3,
+   "max_ms": 300,
+   "fps_mean": 3.76
+  },
+  "moved": {
+   "before": "{\"active\":\"suit\",\"boots\":true,\"cam_yaw\":0.6,\"docked\":true,\"held\":false,\"pos\":[132.606,3.334,-6.838],\"scenario\":false,\"scene\":\"eva_ops\",\"standing\":false,\"v_suit\":0.266}",
+   "after": "{\"active\":\"suit\",\"boots\":true,\"cam_yaw\":0.6,\"docked\":true,\"held\":false,\"pos\":[132.606,3.334,-6.838],\"scenario\":false,\"scene\":\"eva_ops\",\"standing\":false,\"v_suit\":0.266}"
+  },
+  "runtime_state": {
+   "scale_3d": 0.42,
+   "fps": 3,
+   "mode": "welcome"
+  },
+  "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "webgpu_adapter": "no adapter",
+  "js_heap_used": 11794512,
+  "pss_bytes": {
+   "browser": 45900800,
+   "zygote": 22225920,
+   "gpu-process": 372958208,
+   "utility": 47746048,
+   "renderer": 476968960
+  },
+  "pss_total": 965799936,
+  "requests": 4,
+  "bytes_by_kind": {
+   "html": 13053,
+   "js": 279815,
+   "wasm": 39514754,
+   "pck": 42593712
+  },
+  "bytes_total": 82401334,
+  "ready_line_s": 2.247,
+  "wall_s": 36.332
+ },
+ {
+  "tag": "godot-int-desk-1",
+  "runtime": "godot",
+  "view": "interior",
+  "profile": "desktop",
+  "cpu_throttle": 1,
+  "seconds": 20,
+  "date": "2026-12-12T16:12:20.353Z",
+  "class": "SW",
+  "url": "/ignition-wayfarer/play/walk-69b93f900451.html?arg=--&arg=--touch-probe",
+  "control_s": 3.944,
+  "control_state": {
+   "mode": "",
+   "scale_3d": 1
+  },
+  "after_welcome_s": 4.172,
+  "frames": {
+   "n": 97,
+   "p50_ms": 216.7,
+   "p95_ms": 233.4,
+   "max_ms": 250,
+   "fps_mean": 4.55
+  },
+  "moved": {
+   "before": "{\"line\":\"\",\"mode\":\"COAST\",\"move\":\"WALK\",\"pitch\":-0.12,\"pos\":[63.281,27.244,-1.119],\"s\":34.27,\"scene\":\"excursion\",\"use\":\"Use \u00b7 ladder\",\"yaw\":1.571,\"zone\":\"RING_A\"}",
+   "after": "{\"line\":\"\",\"mode\":\"COAST\",\"move\":\"WALK\",\"pitch\":-0.12,\"pos\":[63.281,27.244,-1.119],\"s\":34.27,\"scene\":\"excursion\",\"use\":\"Use \u00b7 ladder\",\"yaw\":1.571,\"zone\":\"RING_A\"}"
+  },
+  "runtime_state": {
+   "scale_3d": 1,
+   "fps": 5,
+   "mode": ""
+  },
+  "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "webgpu_adapter": "no adapter",
+  "js_heap_used": 10892516,
+  "pss_bytes": {
+   "browser": 44734464,
+   "zygote": 21783552,
+   "gpu-process": 297220096,
+   "utility": 47764480,
+   "renderer": 430770176
+  },
+  "pss_total": 842272768,
+  "requests": 4,
+  "bytes_by_kind": {
+   "html": 13053,
+   "js": 279815,
+   "wasm": 39514754,
+   "pck": 42593712
+  },
+  "bytes_total": 82401334,
+  "ready_line_s": 2.095,
+  "wall_s": 35.835
+ },
+ {
+  "tag": "godot-int-phone-1",
+  "runtime": "godot",
+  "view": "interior",
+  "profile": "phone",
+  "cpu_throttle": 1,
+  "seconds": 20,
+  "date": "2026-12-12T16:04:05.207Z",
+  "class": "SW",
+  "url": "/ignition-wayfarer/play/walk-69b93f900451.html?arg=--&arg=--touch-probe",
+  "control_s": 3.928,
+  "control_state": {
+   "mode": "welcome",
+   "scale_3d": 0.42
+  },
+  "after_welcome_s": 16.852,
+  "frames": {
+   "n": 63,
+   "p50_ms": 350,
+   "p95_ms": 400,
+   "max_ms": 450,
+   "fps_mean": 2.8
+  },
+  "moved": {
+   "before": "{\"line\":\"\",\"mode\":\"COAST\",\"move\":\"WALK\",\"pitch\":-0.12,\"pos\":[63.281,27.146,-1.119],\"s\":34.27,\"scene\":\"excursion\",\"use\":\"Use \u00b7 ladder\",\"yaw\":1.571,\"zone\":\"RING_A\"}",
+   "after": "{\"line\":\"\",\"mode\":\"COAST\",\"move\":\"WALK\",\"pitch\":-0.12,\"pos\":[63.281,27.148,2.608],\"s\":34.27,\"scene\":\"excursion\",\"use\":\"Use \u00b7 open door\",\"yaw\":1.571,\"zone\":\"RING_A\"}"
+  },
+  "runtime_state": {
+   "scale_3d": 0.35,
+   "fps": 3,
+   "mode": ""
+  },
+  "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "webgpu_adapter": "no adapter",
+  "js_heap_used": 13266712,
+  "pss_bytes": {
+   "browser": 46143488,
+   "zygote": 22323200,
+   "gpu-process": 398086144,
+   "utility": 47617024,
+   "renderer": 470336512
+  },
+  "pss_total": 984506368,
+  "requests": 4,
+  "bytes_by_kind": {
+   "html": 13053,
+   "js": 279815,
+   "wasm": 39514754,
+   "pck": 42593712
+  },
+  "bytes_total": 82401334,
+  "ready_line_s": 2.06,
+  "wall_s": 53.448
+ },
+ {
+  "tag": "godot-int-phone-2",
+  "runtime": "godot",
+  "view": "interior",
+  "profile": "phone",
+  "cpu_throttle": 1,
+  "seconds": 20,
+  "date": "2026-12-12T16:06:49.529Z",
+  "class": "SW",
+  "url": "/ignition-wayfarer/play/walk-69b93f900451.html?arg=--&arg=--touch-probe",
+  "control_s": 4.024,
+  "control_state": {
+   "mode": "welcome",
+   "scale_3d": 0.42
+  },
+  "after_welcome_s": 16.718,
+  "frames": {
+   "n": 64,
+   "p50_ms": 350,
+   "p95_ms": 433.3,
+   "max_ms": 550,
+   "fps_mean": 2.83
+  },
+  "moved": {
+   "before": "{\"line\":\"\",\"mode\":\"COAST\",\"move\":\"WALK\",\"pitch\":-0.12,\"pos\":[63.281,27.146,-1.119],\"s\":34.27,\"scene\":\"excursion\",\"use\":\"Use \u00b7 ladder\",\"yaw\":1.571,\"zone\":\"RING_A\"}",
+   "after": "{\"line\":\"\",\"mode\":\"COAST\",\"move\":\"WALK\",\"pitch\":-0.12,\"pos\":[63.281,27.148,2.608],\"s\":34.27,\"scene\":\"excursion\",\"use\":\"Use \u00b7 open door\",\"yaw\":1.571,\"zone\":\"RING_A\"}"
+  },
+  "runtime_state": {
+   "scale_3d": 0.35,
+   "fps": 3,
+   "mode": ""
+  },
+  "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "webgpu_adapter": "no adapter",
+  "js_heap_used": 14801288,
+  "pss_bytes": {
+   "browser": 46286848,
+   "zygote": 22119424,
+   "gpu-process": 399096832,
+   "utility": 47504384,
+   "renderer": 474349568
+  },
+  "pss_total": 989357056,
+  "requests": 4,
+  "bytes_by_kind": {
+   "html": 13053,
+   "js": 279815,
+   "wasm": 39514754,
+   "pck": 42593712
+  },
+  "bytes_total": 82401334,
+  "ready_line_s": 2.22,
+  "wall_s": 53.541
+ },
+ {
+  "tag": "godot-int-phone-3",
+  "runtime": "godot",
+  "view": "interior",
+  "profile": "phone",
+  "cpu_throttle": 1,
+  "seconds": 20,
+  "date": "2026-12-12T16:09:36.061Z",
+  "class": "SW",
+  "url": "/ignition-wayfarer/play/walk-69b93f900451.html?arg=--&arg=--touch-probe",
+  "control_s": 4.404,
+  "control_state": {
+   "mode": "welcome",
+   "scale_3d": 0.42
+  },
+  "after_welcome_s": 16.394,
+  "frames": {
+   "n": 63,
+   "p50_ms": 366.6,
+   "p95_ms": 433.3,
+   "max_ms": 483.2,
+   "fps_mean": 2.72
+  },
+  "moved": {
+   "before": "{\"line\":\"\",\"mode\":\"COAST\",\"move\":\"WALK\",\"pitch\":-0.12,\"pos\":[63.281,27.146,-1.119],\"s\":34.27,\"scene\":\"excursion\",\"use\":\"Use \u00b7 ladder\",\"yaw\":1.571,\"zone\":\"RING_A\"}",
+   "after": "{\"line\":\"\",\"mode\":\"COAST\",\"move\":\"WALK\",\"pitch\":-0.12,\"pos\":[63.281,27.148,2.609],\"s\":34.27,\"scene\":\"excursion\",\"use\":\"Use \u00b7 open door\",\"yaw\":1.571,\"zone\":\"RING_A\"}"
+  },
+  "runtime_state": {
+   "scale_3d": 0.35,
+   "fps": 2,
+   "mode": ""
+  },
+  "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "webgpu_adapter": "no adapter",
+  "js_heap_used": 13386020,
+  "pss_bytes": {
+   "browser": 46204928,
+   "zygote": 22216704,
+   "gpu-process": 398528512,
+   "utility": 47545344,
+   "renderer": 469053440
+  },
+  "pss_total": 983548928,
+  "requests": 4,
+  "bytes_by_kind": {
+   "html": 13053,
+   "js": 279815,
+   "wasm": 39514754,
+   "pck": 42593712
+  },
+  "bytes_total": 82401334,
+  "ready_line_s": 2.197,
+  "wall_s": 53.476
+ },
+ {
+  "tag": "godot-int-phone-cpu4-1",
+  "runtime": "godot",
+  "view": "interior",
+  "profile": "phone",
+  "cpu_throttle": 4,
+  "seconds": 20,
+  "date": "2026-12-12T16:16:04.766Z",
+  "class": "SW",
+  "url": "/ignition-wayfarer/play/walk-69b93f900451.html?arg=--&arg=--touch-probe",
+  "control_s": 10.714,
+  "control_state": {
+   "mode": "welcome",
+   "scale_3d": 0.42
+  },
+  "after_welcome_s": 22.334,
+  "frames": {
+   "n": 52,
+   "p50_ms": 433.3,
+   "p95_ms": 483.3,
+   "max_ms": 516.7,
+   "fps_mean": 2.33
+  },
+  "moved": {
+   "before": "{\"line\":\"\",\"mode\":\"COAST\",\"move\":\"WALK\",\"pitch\":-0.12,\"pos\":[63.281,27.146,-1.119],\"s\":34.27,\"scene\":\"excursion\",\"use\":\"Use \u00b7 ladder\",\"yaw\":1.571,\"zone\":\"RING_A\"}",
+   "after": "{\"line\":\"\",\"mode\":\"COAST\",\"move\":\"WALK\",\"pitch\":-0.12,\"pos\":[63.281,27.148,2.609],\"s\":34.27,\"scene\":\"excursion\",\"use\":\"Use \u00b7 open door\",\"yaw\":1.571,\"zone\":\"RING_A\"}"
+  },
+  "runtime_state": {
+   "scale_3d": 0.35,
+   "fps": 3,
+   "mode": ""
+  },
+  "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "webgpu_adapter": "no adapter",
+  "js_heap_used": 13150808,
+  "pss_bytes": {
+   "browser": 45708288,
+   "zygote": 22078464,
+   "gpu-process": 395923456,
+   "utility": 47096832,
+   "renderer": 466889728
+  },
+  "pss_total": 977696768,
+  "requests": 4,
+  "bytes_by_kind": {
+   "html": 13053,
+   "js": 279815,
+   "wasm": 39514754,
+   "pck": 42593712
+  },
+  "bytes_total": 82401334,
+  "ready_line_s": 8.282,
+  "wall_s": 60.327
+ },
+ {
+  "tag": "proto-ext-desk-1",
+  "runtime": "proto",
+  "view": "exterior",
+  "profile": "desktop",
+  "cpu_throttle": 1,
+  "seconds": 20,
+  "date": "2026-12-12T16:06:10.813Z",
+  "class": "SW",
+  "url": "/proto/index.html?mode=exterior&asset=assets%2Fdocked-meshopt.glb",
+  "control_s": 1.501,
+  "proto": {
+   "load_ms": 339,
+   "ready_ms": 419,
+   "error": null,
+   "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "webgpu": true
+  },
+  "frames": {
+   "n": 53,
+   "p50_ms": 416.7,
+   "p95_ms": 516.7,
+   "max_ms": 566.7,
+   "fps_mean": 2.32
+  },
+  "moved": {
+   "before": {},
+   "after": {}
+  },
+  "runtime_state": {
+   "info": {
+    "calls": 5337,
+    "triangles": 1806678,
+    "geometries": 2292,
+    "textures": 0,
+    "programs": 3
+   },
+   "scale": 0.6141249999999999,
+   "fps": 9.999999999999998,
+   "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "webgpu": true
+  },
+  "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "webgpu_adapter": "no adapter",
+  "js_heap_used": 55040928,
+  "pss_bytes": {
+   "browser": 44596224,
+   "zygote": 24654848,
+   "gpu-process": 211336192,
+   "utility": 28351488,
+   "renderer": 251684864
+  },
+  "pss_total": 560623616,
+  "requests": 11,
+  "bytes_by_kind": {
+   "html": 1054,
+   "js": 914670,
+   "json": 29068,
+   "glb": 15327152
+  },
+  "bytes_total": 16271944,
+  "ready_line_s": null,
+  "wall_s": 38.391
+ },
+ {
+  "tag": "proto-ext-desk-2",
+  "runtime": "proto",
+  "view": "exterior",
+  "profile": "desktop",
+  "cpu_throttle": 1,
+  "seconds": 20,
+  "date": "2026-12-12T16:08:55.444Z",
+  "class": "SW",
+  "url": "/proto/index.html?mode=exterior&asset=assets%2Fdocked-meshopt.glb",
+  "control_s": 2.102,
+  "proto": {
+   "load_ms": 467,
+   "ready_ms": 595,
+   "error": null,
+   "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "webgpu": true
+  },
+  "frames": {
+   "n": 53,
+   "p50_ms": 416.7,
+   "p95_ms": 550,
+   "max_ms": 616.6,
+   "fps_mean": 2.26
+  },
+  "moved": {
+   "before": {},
+   "after": {}
+  },
+  "runtime_state": {
+   "info": {
+    "calls": 5337,
+    "triangles": 1806678,
+    "geometries": 2292,
+    "textures": 0,
+    "programs": 3
+   },
+   "scale": 0.6141249999999999,
+   "fps": 9.999999999999998,
+   "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "webgpu": true
+  },
+  "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "webgpu_adapter": "no adapter",
+  "js_heap_used": 55482788,
+  "pss_bytes": {
+   "browser": 44313600,
+   "zygote": 24770560,
+   "gpu-process": 211629056,
+   "utility": 28448768,
+   "renderer": 250190848
+  },
+  "pss_total": 559352832,
+  "requests": 11,
+  "bytes_by_kind": {
+   "html": 1054,
+   "js": 914670,
+   "json": 29068,
+   "glb": 15327152
+  },
+  "bytes_total": 16271944,
+  "ready_line_s": null,
+  "wall_s": 40.242
+ },
+ {
+  "tag": "proto-ext-desk-3",
+  "runtime": "proto",
+  "view": "exterior",
+  "profile": "desktop",
+  "cpu_throttle": 1,
+  "seconds": 20,
+  "date": "2026-12-12T16:11:41.331Z",
+  "class": "SW",
+  "url": "/proto/index.html?mode=exterior&asset=assets%2Fdocked-meshopt.glb",
+  "control_s": 1.458,
+  "proto": {
+   "load_ms": 337,
+   "ready_ms": 413,
+   "error": null,
+   "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "webgpu": true
+  },
+  "frames": {
+   "n": 53,
+   "p50_ms": 416.7,
+   "p95_ms": 533.3,
+   "max_ms": 600,
+   "fps_mean": 2.31
+  },
+  "moved": {
+   "before": {},
+   "after": {}
+  },
+  "runtime_state": {
+   "info": {
+    "calls": 5337,
+    "triangles": 1806678,
+    "geometries": 2292,
+    "textures": 0,
+    "programs": 3
+   },
+   "scale": 0.6141249999999999,
+   "fps": 9.999999999999998,
+   "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "webgpu": true
+  },
+  "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "webgpu_adapter": "no adapter",
+  "js_heap_used": 47676512,
+  "pss_bytes": {
+   "browser": 45082624,
+   "zygote": 24245248,
+   "gpu-process": 211407872,
+   "utility": 28576768,
+   "renderer": 257353728
+  },
+  "pss_total": 566666240,
+  "requests": 11,
+  "bytes_by_kind": {
+   "html": 1054,
+   "js": 914670,
+   "json": 29068,
+   "glb": 15327152
+  },
+  "bytes_total": 16271944,
+  "ready_line_s": null,
+  "wall_s": 38.757
+ },
+ {
+  "tag": "proto-ext-phone-1",
+  "runtime": "proto",
+  "view": "exterior",
+  "profile": "phone",
+  "cpu_throttle": 1,
+  "seconds": 20,
+  "date": "2026-12-12T16:14:11.016Z",
+  "class": "SW",
+  "url": "/proto/index.html?mode=exterior&asset=assets%2Fdocked-meshopt.glb",
+  "control_s": 1.306,
+  "proto": {
+   "load_ms": 296,
+   "ready_ms": 371,
+   "error": null,
+   "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "webgpu": true
+  },
+  "frames": {
+   "n": 66,
+   "p50_ms": 350,
+   "p95_ms": 383.3,
+   "max_ms": 399.9,
+   "fps_mean": 2.81
+  },
+  "moved": {
+   "before": {},
+   "after": {}
+  },
+  "runtime_state": {
+   "info": {
+    "calls": 5450,
+    "triangles": 1807828,
+    "geometries": 2490,
+    "textures": 0,
+    "programs": 3
+   },
+   "scale": 0.35,
+   "fps": 9.999999999999998,
+   "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "webgpu": true
+  },
+  "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "webgpu_adapter": "no adapter",
+  "js_heap_used": 79364532,
+  "pss_bytes": {
+   "browser": 44488704,
+   "zygote": 25047040,
+   "gpu-process": 215415808,
+   "utility": 27879424,
+   "renderer": 281207808
+  },
+  "pss_total": 594038784,
+  "requests": 11,
+  "bytes_by_kind": {
+   "html": 1054,
+   "js": 914670,
+   "json": 29068,
+   "glb": 15327152
+  },
+  "bytes_total": 16271944,
+  "ready_line_s": null,
+  "wall_s": 38.956
+ },
+ {
+  "tag": "proto-int-desk-1",
+  "runtime": "proto",
+  "view": "interior",
+  "profile": "desktop",
+  "cpu_throttle": 1,
+  "seconds": 20,
+  "date": "2026-12-12T16:12:56.522Z",
+  "class": "SW",
+  "url": "/proto/index.html?mode=interior&asset=assets%2Fdocked-meshopt.glb",
+  "control_s": 1.543,
+  "proto": {
+   "load_ms": 331,
+   "ready_ms": 404,
+   "error": null,
+   "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "webgpu": true
+  },
+  "frames": {
+   "n": 68,
+   "p50_ms": 300,
+   "p95_ms": 649.9,
+   "max_ms": 699.9,
+   "fps_mean": 2.91
+  },
+  "moved": {
+   "before": {
+    "s": 2.874980004369744
+   },
+   "after": {
+    "s": 11.554980004369751
+   }
+  },
+  "runtime_state": {
+   "info": {
+    "calls": 189,
+    "triangles": 279237,
+    "geometries": 163,
+    "textures": 0,
+    "programs": 3
+   },
+   "scale": 0.5220062499999999,
+   "fps": 9.999999999999998,
+   "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "webgpu": true
+  },
+  "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "webgpu_adapter": "no adapter",
+  "js_heap_used": 48726816,
+  "pss_bytes": {
+   "browser": 45173760,
+   "zygote": 24880128,
+   "gpu-process": 122252288,
+   "utility": 28185600,
+   "renderer": 268097536
+  },
+  "pss_total": 488589312,
+  "requests": 11,
+  "bytes_by_kind": {
+   "html": 1054,
+   "js": 914670,
+   "json": 29068,
+   "glb": 15327152
+  },
+  "bytes_total": 16271944,
+  "ready_line_s": null,
+  "wall_s": 37.531
+ },
+ {
+  "tag": "proto-int-phone-1",
+  "runtime": "proto",
+  "view": "interior",
+  "profile": "phone",
+  "cpu_throttle": 1,
+  "seconds": 20,
+  "date": "2026-12-12T16:04:59.012Z",
+  "class": "SW",
+  "url": "/proto/index.html?mode=interior&asset=assets%2Fdocked-meshopt.glb",
+  "control_s": 1.1,
+  "proto": {
+   "load_ms": 303,
+   "ready_ms": 408,
+   "error": null,
+   "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "webgpu": true
+  },
+  "frames": {
+   "n": 94,
+   "p50_ms": 233.3,
+   "p95_ms": 283.4,
+   "max_ms": 350,
+   "fps_mean": 4.15
+  },
+  "moved": {
+   "before": {
+    "s": 2.874980004369744
+   },
+   "after": {
+    "s": 14.774980004369764
+   }
+  },
+  "runtime_state": {
+   "info": {
+    "calls": 267,
+    "triangles": 532729,
+    "geometries": 229,
+    "textures": 0,
+    "programs": 3
+   },
+   "scale": 0.35,
+   "fps": 9.999999999999998,
+   "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "webgpu": true
+  },
+  "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "webgpu_adapter": "no adapter",
+  "js_heap_used": 25941080,
+  "pss_bytes": {
+   "browser": 45292544,
+   "zygote": 24622080,
+   "gpu-process": 131426304,
+   "utility": 28633088,
+   "renderer": 238515200
+  },
+  "pss_total": 468489216,
+  "requests": 11,
+  "bytes_by_kind": {
+   "html": 1054,
+   "js": 914670,
+   "json": 29068,
+   "glb": 15327152
+  },
+  "bytes_total": 16271944,
+  "ready_line_s": null,
+  "wall_s": 35.892
+ },
+ {
+  "tag": "proto-int-phone-2",
+  "runtime": "proto",
+  "view": "interior",
+  "profile": "phone",
+  "cpu_throttle": 1,
+  "seconds": 20,
+  "date": "2026-12-12T16:07:43.429Z",
+  "class": "SW",
+  "url": "/proto/index.html?mode=interior&asset=assets%2Fdocked-meshopt.glb",
+  "control_s": 1.252,
+  "proto": {
+   "load_ms": 319,
+   "ready_ms": 398,
+   "error": null,
+   "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "webgpu": true
+  },
+  "frames": {
+   "n": 93,
+   "p50_ms": 233.4,
+   "p95_ms": 283.3,
+   "max_ms": 283.4,
+   "fps_mean": 4.12
+  },
+  "moved": {
+   "before": {
+    "s": 2.874980004369744
+   },
+   "after": {
+    "s": 14.634980004369764
+   }
+  },
+  "runtime_state": {
+   "info": {
+    "calls": 267,
+    "triangles": 532729,
+    "geometries": 229,
+    "textures": 0,
+    "programs": 3
+   },
+   "scale": 0.35,
+   "fps": 9.999999999999998,
+   "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "webgpu": true
+  },
+  "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "webgpu_adapter": "no adapter",
+  "js_heap_used": 17488564,
+  "pss_bytes": {
+   "browser": 45543424,
+   "zygote": 24790016,
+   "gpu-process": 126816256,
+   "utility": 28361728,
+   "renderer": 150625280
+  },
+  "pss_total": 376136704,
+  "requests": 11,
+  "bytes_by_kind": {
+   "html": 1054,
+   "js": 914670,
+   "json": 29068,
+   "glb": 15327152
+  },
+  "bytes_total": 16271944,
+  "ready_line_s": null,
+  "wall_s": 36.193
+ },
+ {
+  "tag": "proto-int-phone-3",
+  "runtime": "proto",
+  "view": "interior",
+  "profile": "phone",
+  "cpu_throttle": 1,
+  "seconds": 20,
+  "date": "2026-12-12T16:10:29.883Z",
+  "class": "SW",
+  "url": "/proto/index.html?mode=interior&asset=assets%2Fdocked-meshopt.glb",
+  "control_s": 1.144,
+  "proto": {
+   "load_ms": 344,
+   "ready_ms": 427,
+   "error": null,
+   "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "webgpu": true
+  },
+  "frames": {
+   "n": 92,
+   "p50_ms": 233.3,
+   "p95_ms": 300,
+   "max_ms": 383.3,
+   "fps_mean": 4.1
+  },
+  "moved": {
+   "before": {
+    "s": 2.874980004369744
+   },
+   "after": {
+    "s": 14.494980004369763
+   }
+  },
+  "runtime_state": {
+   "info": {
+    "calls": 269,
+    "triangles": 533597,
+    "geometries": 229,
+    "textures": 0,
+    "programs": 3
+   },
+   "scale": 0.35,
+   "fps": 9.999999999999998,
+   "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "webgpu": true
+  },
+  "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "webgpu_adapter": "no adapter",
+  "js_heap_used": 52874740,
+  "pss_bytes": {
+   "browser": 45429760,
+   "zygote": 24581120,
+   "gpu-process": 127502336,
+   "utility": 28903424,
+   "renderer": 271470592
+  },
+  "pss_total": 497887232,
+  "requests": 11,
+  "bytes_by_kind": {
+   "html": 1054,
+   "js": 914670,
+   "json": 29068,
+   "glb": 15327152
+  },
+  "bytes_total": 16271944,
+  "ready_line_s": null,
+  "wall_s": 35.706
+ },
+ {
+  "tag": "proto-int-phone-cpu4-1",
+  "runtime": "proto",
+  "view": "interior",
+  "profile": "phone",
+  "cpu_throttle": 4,
+  "seconds": 20,
+  "date": "2026-12-12T16:17:05.487Z",
+  "class": "SW",
+  "url": "/proto/index.html?mode=interior&asset=assets%2Fdocked-meshopt.glb",
+  "control_s": 2.648,
+  "proto": {
+   "load_ms": 1399,
+   "ready_ms": 1744,
+   "error": null,
+   "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "webgpu": true
+  },
+  "frames": {
+   "n": 85,
+   "p50_ms": 266.6,
+   "p95_ms": 316.7,
+   "max_ms": 366.6,
+   "fps_mean": 3.73
+  },
+  "moved": {
+   "before": {
+    "s": 2.874980004369744
+   },
+   "after": {
+    "s": 13.51498000436976
+   }
+  },
+  "runtime_state": {
+   "info": {
+    "calls": 265,
+    "triangles": 531885,
+    "geometries": 227,
+    "textures": 0,
+    "programs": 3
+   },
+   "scale": 0.35,
+   "fps": 9.999999999999998,
+   "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "webgpu": true
+  },
+  "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "webgpu_adapter": "no adapter",
+  "js_heap_used": 26536356,
+  "pss_bytes": {
+   "browser": 45538304,
+   "zygote": 24645632,
+   "gpu-process": 127081472,
+   "utility": 28366848,
+   "renderer": 240037888
+  },
+  "pss_total": 465670144,
+  "requests": 11,
+  "bytes_by_kind": {
+   "html": 1054,
+   "js": 914670,
+   "json": 29068,
+   "glb": 15327152
+  },
+  "bytes_total": 16271944,
+  "ready_line_s": null,
+  "wall_s": 38.41
+ },
+ {
+  "tag": "proto-int-phone-draco-1",
+  "runtime": "proto",
+  "view": "interior",
+  "profile": "phone",
+  "cpu_throttle": 1,
+  "seconds": 20,
+  "date": "2026-12-12T16:14:50.317Z",
+  "class": "SW",
+  "url": "/proto/index.html?mode=interior&asset=assets%2Fdocked-draco.glb",
+  "control_s": 1.356,
+  "proto": {
+   "load_ms": 508,
+   "ready_ms": 585,
+   "error": null,
+   "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "webgpu": true
+  },
+  "frames": {
+   "n": 76,
+   "p50_ms": 299.9,
+   "p95_ms": 333.3,
+   "max_ms": 516.7,
+   "fps_mean": 3.34
+  },
+  "moved": {
+   "before": {
+    "s": 2.874980004369744
+   },
+   "after": {
+    "s": 12.254980004369754
+   }
+  },
+  "runtime_state": {
+   "info": {
+    "calls": 269,
+    "triangles": 532796,
+    "geometries": 293,
+    "textures": 0,
+    "programs": 3
+   },
+   "scale": 0.35,
+   "fps": 9.999999999999998,
+   "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "webgpu": true
+  },
+  "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "webgpu_adapter": "no adapter",
+  "js_heap_used": 31834448,
+  "pss_bytes": {
+   "browser": 46542848,
+   "zygote": 24988672,
+   "gpu-process": 133969920,
+   "utility": 28021760,
+   "renderer": 360784896
+  },
+  "pss_total": 594308096,
+  "requests": 17,
+  "bytes_by_kind": {
+   "html": 1054,
+   "js": 973126,
+   "json": 29068,
+   "glb": 8024608,
+   "wasm": 192420,
+   "other": -236
+  },
+  "bytes_total": 9220040,
+  "ready_line_s": null,
+  "wall_s": 37.812
+ },
+ {
+  "tag": "proto-int-phone-raw-1",
+  "runtime": "proto",
+  "view": "interior",
+  "profile": "phone",
+  "cpu_throttle": 1,
+  "seconds": 20,
+  "date": "2026-12-12T16:15:28.419Z",
+  "class": "SW",
+  "url": "/proto/index.html?mode=interior&asset=assets%2Fdocked-raw.glb",
+  "control_s": 1.194,
+  "proto": {
+   "load_ms": 439,
+   "ready_ms": 524,
+   "error": null,
+   "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "webgpu": true
+  },
+  "frames": {
+   "n": 93,
+   "p50_ms": 233.4,
+   "p95_ms": 283.4,
+   "max_ms": 300.1,
+   "fps_mean": 4.14
+  },
+  "moved": {
+   "before": {
+    "s": 2.874980004369744
+   },
+   "after": {
+    "s": 14.634980004369764
+   }
+  },
+  "runtime_state": {
+   "info": {
+    "calls": 267,
+    "triangles": 532729,
+    "geometries": 297,
+    "textures": 0,
+    "programs": 3
+   },
+   "scale": 0.35,
+   "fps": 9.999999999999998,
+   "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "webgpu": true
+  },
+  "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "webgpu_adapter": "no adapter",
+  "js_heap_used": 33385540,
+  "pss_bytes": {
+   "browser": 45763584,
+   "zygote": 24392704,
+   "gpu-process": 131227648,
+   "utility": 28037120,
+   "renderer": 277763072
+  },
+  "pss_total": 507184128,
+  "requests": 11,
+  "bytes_by_kind": {
+   "html": 1054,
+   "js": 914670,
+   "json": 29068,
+   "glb": 71463852
+  },
+  "bytes_total": 72408644,
+  "ready_line_s": null,
+  "wall_s": 36.01
+ }
+]

@@ -1,0 +1,914 @@
+{
+ "workflow": "web-explorer.yml",
+ "runs_read": 40,
+ "first_run": "2026-12-08T16:33:12Z",
+ "last_run": "2026-12-12T15:07:58Z",
+ "runner": "GitHub-hosted ubuntu-24.04 (4 vCPU, public repository); software WebGL in the browser checks",
+ "jobs": {
+  "branch | Browser check (equivalence)": {
+   "duration": {
+    "n": 25,
+    "median_s": 323,
+    "p90_s": 379,
+    "min_s": 221,
+    "max_s": 386
+   },
+   "queue": {
+    "n": 25,
+    "median_s": 2,
+    "p90_s": 3,
+    "min_s": 1,
+    "max_s": 3
+   },
+   "steps": {
+    "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1": {
+     "n": 25,
+     "median_s": 6,
+     "p90_s": 8,
+     "min_s": 5,
+     "max_s": 10
+    },
+    "Run actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c": {
+     "n": 25,
+     "median_s": 3,
+     "p90_s": 6,
+     "min_s": 2,
+     "max_s": 11
+    },
+    "Browser check, equivalence (headless Chrome, served under /ignition-wayfarer/)": {
+     "n": 25,
+     "median_s": 299,
+     "p90_s": 363,
+     "min_s": 210,
+     "max_s": 368
+    }
+   }
+  },
+  "branch | Browser check (main-play)": {
+   "duration": {
+    "n": 25,
+    "median_s": 875,
+    "p90_s": 1209,
+    "min_s": 745,
+    "max_s": 1453
+   },
+   "queue": {
+    "n": 25,
+    "median_s": 2,
+    "p90_s": 3,
+    "min_s": 1,
+    "max_s": 4
+   },
+   "steps": {
+    "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1": {
+     "n": 25,
+     "median_s": 7,
+     "p90_s": 9,
+     "min_s": 5,
+     "max_s": 14
+    },
+    "Run actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c": {
+     "n": 25,
+     "median_s": 3,
+     "p90_s": 6,
+     "min_s": 2,
+     "max_s": 12
+    },
+    "Browser check, main-play (headless Chrome, served under /ignition-wayfarer/)": {
+     "n": 25,
+     "median_s": 857,
+     "p90_s": 1191,
+     "min_s": 727,
+     "max_s": 1434
+    }
+   }
+  },
+  "branch | Browser check (main-viewer)": {
+   "duration": {
+    "n": 25,
+    "median_s": 898,
+    "p90_s": 1103,
+    "min_s": 640,
+    "max_s": 1206
+   },
+   "queue": {
+    "n": 25,
+    "median_s": 2,
+    "p90_s": 3,
+    "min_s": 1,
+    "max_s": 7
+   },
+   "steps": {
+    "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1": {
+     "n": 25,
+     "median_s": 6,
+     "p90_s": 10,
+     "min_s": 5,
+     "max_s": 10
+    },
+    "Run actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c": {
+     "n": 25,
+     "median_s": 3,
+     "p90_s": 8,
+     "min_s": 2,
+     "max_s": 10
+    },
+    "Browser check, main-viewer (headless Chrome, served under /ignition-wayfarer/)": {
+     "n": 25,
+     "median_s": 884,
+     "p90_s": 1089,
+     "min_s": 626,
+     "max_s": 1185
+    }
+   }
+  },
+  "branch | Browser check (walk)": {
+   "duration": {
+    "n": 25,
+    "median_s": 683,
+    "p90_s": 1054,
+    "min_s": 558,
+    "max_s": 1144
+   },
+   "queue": {
+    "n": 25,
+    "median_s": 2,
+    "p90_s": 3,
+    "min_s": 2,
+    "max_s": 4
+   },
+   "steps": {
+    "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1": {
+     "n": 25,
+     "median_s": 6,
+     "p90_s": 10,
+     "min_s": 4,
+     "max_s": 12
+    },
+    "Run actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c": {
+     "n": 25,
+     "median_s": 3,
+     "p90_s": 7,
+     "min_s": 2,
+     "max_s": 9
+    },
+    "Browser check, walk (headless Chrome, served under /ignition-wayfarer/)": {
+     "n": 25,
+     "median_s": 664,
+     "p90_s": 1040,
+     "min_s": 544,
+     "max_s": 1127
+    }
+   }
+  },
+  "branch | Build and export": {
+   "duration": {
+    "n": 25,
+    "median_s": 573,
+    "p90_s": 699,
+    "min_s": 462,
+    "max_s": 713
+   },
+   "queue": {
+    "n": 25,
+    "median_s": 2,
+    "p90_s": 3,
+    "min_s": 1,
+    "max_s": 5
+   },
+   "steps": {
+    "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1": {
+     "n": 25,
+     "median_s": 7,
+     "p90_s": 9,
+     "min_s": 5,
+     "max_s": 10
+    },
+    "Blender (cached unpacked; the tarball is SHA-256 checked when the cache is filled)": {
+     "n": 25,
+     "median_s": 6,
+     "p90_s": 9,
+     "min_s": 3,
+     "max_s": 14
+    },
+    "Install Blender 5.2.2 (SHA-256 pinned)": {
+     "n": 25,
+     "median_s": 22,
+     "p90_s": 31,
+     "min_s": 5,
+     "max_s": 96
+    },
+    "MPFB and its CC0 assets (cached; SHA-256 checked by tools/external.py)": {
+     "n": 25,
+     "median_s": 3,
+     "p90_s": 5,
+     "min_s": 1,
+     "max_s": 7
+    },
+    "Build the vehicle (geometry diff against the baseline) and the experiences' characters, in parallel": {
+     "n": 25,
+     "median_s": 195,
+     "p90_s": 268,
+     "min_s": 170,
+     "max_s": 274
+    },
+    "Export the viewer GLB and the Godot Web build, assemble the site": {
+     "n": 25,
+     "median_s": 307,
+     "p90_s": 389,
+     "min_s": 248,
+     "max_s": 401
+    },
+    "Upload the site for the browser check (its release.json gets the results in the site job)": {
+     "n": 25,
+     "median_s": 6,
+     "p90_s": 6,
+     "min_s": 4,
+     "max_s": 6
+    },
+    "Upload the native Linux build of the walk": {
+     "n": 25,
+     "median_s": 3,
+     "p90_s": 4,
+     "min_s": 2,
+     "max_s": 4
+    }
+   }
+  },
+  "branch | Record the browser check, package the site": {
+   "duration": {
+    "n": 25,
+    "median_s": 23,
+    "p90_s": 36,
+    "min_s": 18,
+    "max_s": 38
+   },
+   "queue": {
+    "n": 25,
+    "median_s": 3,
+    "p90_s": 3,
+    "min_s": 1,
+    "max_s": 6
+   },
+   "steps": {
+    "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1": {
+     "n": 25,
+     "median_s": 8,
+     "p90_s": 11,
+     "min_s": 5,
+     "max_s": 12
+    },
+    "Upload the site (downloadable, every branch)": {
+     "n": 25,
+     "median_s": 6,
+     "p90_s": 6,
+     "min_s": 5,
+     "max_s": 7
+    }
+   }
+  },
+  "branch | Unit tests": {
+   "duration": {
+    "n": 26,
+    "median_s": 274,
+    "p90_s": 354,
+    "min_s": 185,
+    "max_s": 511
+   },
+   "queue": {
+    "n": 26,
+    "median_s": 2,
+    "p90_s": 3,
+    "min_s": 1,
+    "max_s": 3
+   },
+   "steps": {
+    "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1": {
+     "n": 26,
+     "median_s": 6,
+     "p90_s": 9,
+     "min_s": 4,
+     "max_s": 10
+    },
+    "Run python3 --version && python3 -m unittest discover -s tests": {
+     "n": 26,
+     "median_s": 264,
+     "p90_s": 345,
+     "min_s": 176,
+     "max_s": 503
+    }
+   }
+  },
+  "main | Browser check (equivalence)": {
+   "duration": {
+    "n": 14,
+    "median_s": 331,
+    "p90_s": 382,
+    "min_s": 306,
+    "max_s": 398
+   },
+   "queue": {
+    "n": 14,
+    "median_s": 2,
+    "p90_s": 2,
+    "min_s": 2,
+    "max_s": 3
+   },
+   "steps": {
+    "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1": {
+     "n": 14,
+     "median_s": 6,
+     "p90_s": 8,
+     "min_s": 5,
+     "max_s": 9
+    },
+    "Run actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c": {
+     "n": 14,
+     "median_s": 4,
+     "p90_s": 7,
+     "min_s": 2,
+     "max_s": 17
+    },
+    "Browser check, equivalence (headless Chrome, served under /ignition-wayfarer/)": {
+     "n": 14,
+     "median_s": 304,
+     "p90_s": 364,
+     "min_s": 289,
+     "max_s": 382
+    }
+   }
+  },
+  "main | Browser check (main-play)": {
+   "duration": {
+    "n": 14,
+    "median_s": 883,
+    "p90_s": 1132,
+    "min_s": 768,
+    "max_s": 1267
+   },
+   "queue": {
+    "n": 14,
+    "median_s": 2,
+    "p90_s": 2,
+    "min_s": 2,
+    "max_s": 3
+   },
+   "steps": {
+    "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1": {
+     "n": 14,
+     "median_s": 6,
+     "p90_s": 10,
+     "min_s": 4,
+     "max_s": 11
+    },
+    "Run actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c": {
+     "n": 14,
+     "median_s": 5,
+     "p90_s": 8,
+     "min_s": 2,
+     "max_s": 14
+    },
+    "Browser check, main-play (headless Chrome, served under /ignition-wayfarer/)": {
+     "n": 14,
+     "median_s": 860,
+     "p90_s": 1116,
+     "min_s": 757,
+     "max_s": 1251
+    }
+   }
+  },
+  "main | Browser check (main-viewer)": {
+   "duration": {
+    "n": 14,
+    "median_s": 802,
+    "p90_s": 1148,
+    "min_s": 712,
+    "max_s": 1254
+   },
+   "queue": {
+    "n": 14,
+    "median_s": 2,
+    "p90_s": 3,
+    "min_s": 2,
+    "max_s": 3
+   },
+   "steps": {
+    "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1": {
+     "n": 14,
+     "median_s": 8,
+     "p90_s": 9,
+     "min_s": 5,
+     "max_s": 9
+    },
+    "Run actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c": {
+     "n": 14,
+     "median_s": 6,
+     "p90_s": 12,
+     "min_s": 2,
+     "max_s": 17
+    },
+    "Browser check, main-viewer (headless Chrome, served under /ignition-wayfarer/)": {
+     "n": 14,
+     "median_s": 774,
+     "p90_s": 1134,
+     "min_s": 698,
+     "max_s": 1234
+    }
+   }
+  },
+  "main | Browser check (walk)": {
+   "duration": {
+    "n": 14,
+    "median_s": 642,
+    "p90_s": 790,
+    "min_s": 564,
+    "max_s": 1163
+   },
+   "queue": {
+    "n": 14,
+    "median_s": 2,
+    "p90_s": 3,
+    "min_s": 1,
+    "max_s": 3
+   },
+   "steps": {
+    "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1": {
+     "n": 14,
+     "median_s": 8,
+     "p90_s": 11,
+     "min_s": 5,
+     "max_s": 12
+    },
+    "Run actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c": {
+     "n": 14,
+     "median_s": 6,
+     "p90_s": 8,
+     "min_s": 2,
+     "max_s": 11
+    },
+    "Browser check, walk (headless Chrome, served under /ignition-wayfarer/)": {
+     "n": 14,
+     "median_s": 614,
+     "p90_s": 777,
+     "min_s": 550,
+     "max_s": 1146
+    }
+   }
+  },
+  "main | Build and export": {
+   "duration": {
+    "n": 14,
+    "median_s": 555,
+    "p90_s": 615,
+    "min_s": 434,
+    "max_s": 715
+   },
+   "queue": {
+    "n": 14,
+    "median_s": 2,
+    "p90_s": 3,
+    "min_s": 2,
+    "max_s": 6
+   },
+   "steps": {
+    "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1": {
+     "n": 14,
+     "median_s": 7,
+     "p90_s": 10,
+     "min_s": 4,
+     "max_s": 13
+    },
+    "Blender (cached unpacked; the tarball is SHA-256 checked when the cache is filled)": {
+     "n": 14,
+     "median_s": 6,
+     "p90_s": 9,
+     "min_s": 4,
+     "max_s": 9
+    },
+    "Install Blender 5.2.2 (SHA-256 pinned)": {
+     "n": 14,
+     "median_s": 18,
+     "p90_s": 28,
+     "min_s": 5,
+     "max_s": 43
+    },
+    "MPFB and its CC0 assets (cached; SHA-256 checked by tools/external.py)": {
+     "n": 14,
+     "median_s": 3,
+     "p90_s": 5,
+     "min_s": 1,
+     "max_s": 6
+    },
+    "Build the vehicle (geometry diff against the baseline) and the experiences' characters, in parallel": {
+     "n": 14,
+     "median_s": 192,
+     "p90_s": 223,
+     "min_s": 158,
+     "max_s": 277
+    },
+    "Export the viewer GLB and the Godot Web build, assemble the site": {
+     "n": 14,
+     "median_s": 299,
+     "p90_s": 339,
+     "min_s": 239,
+     "max_s": 395
+    },
+    "Upload the site for the browser check (its release.json gets the results in the site job)": {
+     "n": 14,
+     "median_s": 5,
+     "p90_s": 6,
+     "min_s": 5,
+     "max_s": 6
+    },
+    "Upload the native Linux build of the walk": {
+     "n": 14,
+     "median_s": 3,
+     "p90_s": 4,
+     "min_s": 2,
+     "max_s": 4
+    }
+   }
+  },
+  "main | Deploy to GitHub Pages": {
+   "duration": {
+    "n": 14,
+    "median_s": 22,
+    "p90_s": 78,
+    "min_s": 9,
+    "max_s": 115
+   },
+   "queue": {
+    "n": 14,
+    "median_s": 4,
+    "p90_s": 4,
+    "min_s": 3,
+    "max_s": 5
+   },
+   "steps": {
+    "Run actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346": {
+     "n": 14,
+     "median_s": 18,
+     "p90_s": 75,
+     "min_s": 7,
+     "max_s": 112
+    }
+   }
+  },
+  "main | Live browser check (main-play)": {
+   "duration": {
+    "n": 13,
+    "median_s": 875,
+    "p90_s": 889,
+    "min_s": 745,
+    "max_s": 1428
+   },
+   "queue": {
+    "n": 13,
+    "median_s": 3,
+    "p90_s": 3,
+    "min_s": 2,
+    "max_s": 5
+   },
+   "steps": {
+    "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1": {
+     "n": 13,
+     "median_s": 9,
+     "p90_s": 10,
+     "min_s": 4,
+     "max_s": 11
+    },
+    "Browser check against the live site, main-play": {
+     "n": 13,
+     "median_s": 857,
+     "p90_s": 874,
+     "min_s": 736,
+     "max_s": 1421
+    }
+   }
+  },
+  "main | Live browser check (main-viewer)": {
+   "duration": {
+    "n": 14,
+    "median_s": 840,
+    "p90_s": 1118,
+    "min_s": 689,
+    "max_s": 1126
+   },
+   "queue": {
+    "n": 14,
+    "median_s": 2,
+    "p90_s": 3,
+    "min_s": 2,
+    "max_s": 3
+   },
+   "steps": {
+    "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1": {
+     "n": 14,
+     "median_s": 7,
+     "p90_s": 9,
+     "min_s": 4,
+     "max_s": 11
+    },
+    "Browser check against the live site, main-viewer": {
+     "n": 14,
+     "median_s": 828,
+     "p90_s": 1105,
+     "min_s": 676,
+     "max_s": 1116
+    }
+   }
+  },
+  "main | Live browser check (walk)": {
+   "duration": {
+    "n": 14,
+    "median_s": 786,
+    "p90_s": 1043,
+    "min_s": 629,
+    "max_s": 1161
+   },
+   "queue": {
+    "n": 14,
+    "median_s": 3,
+    "p90_s": 3,
+    "min_s": 2,
+    "max_s": 5
+   },
+   "steps": {
+    "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1": {
+     "n": 14,
+     "median_s": 6,
+     "p90_s": 9,
+     "min_s": 5,
+     "max_s": 10
+    },
+    "Browser check against the live site, walk": {
+     "n": 14,
+     "median_s": 774,
+     "p90_s": 1030,
+     "min_s": 613,
+     "max_s": 1148
+    }
+   }
+  },
+  "main | Record the browser check, package the site": {
+   "duration": {
+    "n": 14,
+    "median_s": 30,
+    "p90_s": 42,
+    "min_s": 22,
+    "max_s": 48
+   },
+   "queue": {
+    "n": 14,
+    "median_s": 2,
+    "p90_s": 3,
+    "min_s": 2,
+    "max_s": 4
+   },
+   "steps": {
+    "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1": {
+     "n": 14,
+     "median_s": 6,
+     "p90_s": 9,
+     "min_s": 5,
+     "max_s": 12
+    },
+    "Upload the site (downloadable, every branch)": {
+     "n": 14,
+     "median_s": 6,
+     "p90_s": 6,
+     "min_s": 5,
+     "max_s": 6
+    },
+    "Package for GitHub Pages (main only)": {
+     "n": 14,
+     "median_s": 6,
+     "p90_s": 6,
+     "min_s": 4,
+     "max_s": 9
+    }
+   }
+  },
+  "main | Unit tests": {
+   "duration": {
+    "n": 14,
+    "median_s": 249,
+    "p90_s": 329,
+    "min_s": 185,
+    "max_s": 357
+   },
+   "queue": {
+    "n": 14,
+    "median_s": 2,
+    "p90_s": 3,
+    "min_s": 1,
+    "max_s": 7
+   },
+   "steps": {
+    "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1": {
+     "n": 14,
+     "median_s": 6,
+     "p90_s": 9,
+     "min_s": 4,
+     "max_s": 11
+    },
+    "Run python3 --version && python3 -m unittest discover -s tests": {
+     "n": 14,
+     "median_s": 238,
+     "p90_s": 313,
+     "min_s": 178,
+     "max_s": 347
+    }
+   }
+  },
+  "main | Verify the live site": {
+   "duration": {
+    "n": 14,
+    "median_s": 16,
+    "p90_s": 21,
+    "min_s": 11,
+    "max_s": 22
+   },
+   "queue": {
+    "n": 14,
+    "median_s": 2,
+    "p90_s": 3,
+    "min_s": 2,
+    "max_s": 3
+   },
+   "steps": {
+    "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1": {
+     "n": 14,
+     "median_s": 8,
+     "p90_s": 10,
+     "min_s": 4,
+     "max_s": 10
+    },
+    "Wait for this commit on the live site, record its headers": {
+     "n": 14,
+     "median_s": 4,
+     "p90_s": 6,
+     "min_s": 4,
+     "max_s": 6
+    }
+   }
+  }
+ },
+ "per_run": {
+  "branch": {
+   "wall_s": {
+    "n": 25,
+    "median_s": 1716,
+    "p90_s": 1949,
+    "min_s": 1344,
+    "max_s": 2149
+   },
+   "to_build_s": {
+    "n": 25,
+    "median_s": 575,
+    "p90_s": 702,
+    "min_s": 464,
+    "max_s": 716
+   },
+   "to_site_s": {
+    "n": 25,
+    "median_s": 1716,
+    "p90_s": 1948,
+    "min_s": 1344,
+    "max_s": 2149
+   },
+   "to_live_s": null,
+   "runner_min_median": 65.0
+  },
+  "main": {
+   "wall_s": {
+    "n": 13,
+    "median_s": 2736,
+    "p90_s": 3004,
+    "min_s": 2290,
+    "max_s": 3210
+   },
+   "to_build_s": {
+    "n": 13,
+    "median_s": 556,
+    "p90_s": 617,
+    "min_s": 439,
+    "max_s": 721
+   },
+   "to_site_s": {
+    "n": 13,
+    "median_s": 1697,
+    "p90_s": 1902,
+    "min_s": 1392,
+    "max_s": 1918
+   },
+   "to_live_s": {
+    "n": 13,
+    "median_s": 1750,
+    "p90_s": 1956,
+    "min_s": 1418,
+    "max_s": 2047
+   },
+   "runner_min_median": 108.0
+  }
+ },
+ "build_split": [
+  {
+   "run": 48989522164,
+   "vehicle_spec_s": 8.2,
+   "vehicle_build_s": 195.5,
+   "vehicle_fingerprint_s": 9.5,
+   "characters_s": {
+    "build": 41.8,
+    "rig": 59.4,
+    "export": 10.7,
+    "godot": 1.0,
+    "eva-build": 81.7,
+    "eva-drone": 9.2,
+    "eva-system": 1.9,
+    "eva-export": 43.8,
+    "total": 250.1
+   },
+   "pipeline_seconds": 214.0,
+   "character_seconds": 261.0,
+   "web_seconds": 377.0,
+   "web_viewer_export_s": 146.1,
+   "play_steps_s": {
+    "export-docked": 136.2,
+    "import": 11.1,
+    "export-web": 3.8,
+    "export-linux": 2.9
+   },
+   "native_walk_check_s": 93.8,
+   "native_eva_ops_check_s": 118.3
+  },
+  {
+   "run": 48983276433,
+   "vehicle_spec_s": 6.4,
+   "vehicle_build_s": 162.8,
+   "vehicle_fingerprint_s": 9.5,
+   "characters_s": {
+    "build": 33.1,
+    "rig": 60.6,
+    "export": 9.8,
+    "godot": 1.0,
+    "eva-build": 75.1,
+    "eva-drone": 7.6,
+    "eva-system": 2.0,
+    "eva-export": 42.7,
+    "total": 232.4
+   },
+   "pipeline_seconds": 179.0,
+   "character_seconds": 244.0,
+   "web_seconds": 379.0,
+   "web_viewer_export_s": 123.4,
+   "play_steps_s": {
+    "export-docked": 113.2,
+    "import": 13.3,
+    "export-web": 4.0,
+    "export-linux": 3.1
+   },
+   "native_walk_check_s": 103.3,
+   "native_eva_ops_check_s": 132.3
+  },
+  {
+   "run": 48983070929,
+   "vehicle_spec_s": 4.6,
+   "vehicle_build_s": 121.5,
+   "vehicle_fingerprint_s": 7.9,
+   "characters_s": {
+    "build": 25.7,
+    "rig": 43.8,
+    "export": 7.6,
+    "godot": 0.9,
+    "eva-build": 57.2,
+    "eva-drone": 5.9,
+    "eva-system": 1.7,
+    "eva-export": 33.1,
+    "total": 176.4
+   },
+   "pipeline_seconds": 134.0,
+   "character_seconds": 188.0,
+   "web_seconds": 301.0,
+   "web_viewer_export_s": 111.1,
+   "play_steps_s": {
+    "export-docked": 102.3,
+    "import": 10.1,
+    "export-web": 3.4,
+    "export-linux": 2.6
+   },
+   "native_walk_check_s": 78.7,
+   "native_eva_ops_check_s": 95.6
+  }
+ ],
+ "cancelled": {
+  "of_newest_runs": 200,
+  "count": 47,
+  "main": 15,
+  "runner_min": {
+   "main": 703,
+   "branch": 614
+  },
+  "since": "2026-12-02T12:34:30Z"
+ }
+}

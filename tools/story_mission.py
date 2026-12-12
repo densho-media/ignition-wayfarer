@@ -7,6 +7,7 @@ file (mission.json); web/engineering/mission.js replays it on a 2-D canvas, inte
 model download and no 3D runtime of its own. Nothing here is a production, canon or register change: the page states each standing.
 """
 import json
+import shutil
 from html import escape as esc
 
 HEAD = '''
@@ -30,6 +31,36 @@ def num(v, p=0):
 
 def cnt(v):
     return f'{v:,.0f}' if v >= 10 else (f'{v:.2g}' if v > 0 else '0')
+
+
+FILMS = (  # (file stem in the study's film/renders/, poster still, title, one-sentence description)
+    ('dpa5_cinema_film', 'stills_cinema/flip.jpg', 'Cinematic edition',
+     'The leg as a film: the selected candidate ship, long shots of the flip and the mechanisms, captions and quiet original music.'),
+    ('dpa5_mission_film', 'stills/flip_top.jpg', 'Engineering edition',
+     'The same clock with full telemetry: every state, the mechanism status and the running dust counts on screen.'),
+)
+
+
+def films(e, out_dir):
+    """Copy the committed films (MP4, captions, one poster each) beside the page; they load only when played (preload none)."""
+    src = e['folder'] / 'film' / 'renders'; fd = out_dir / 'film'; cards = ''
+    for stem, poster, title, line in FILMS:
+        mp4, vtt, img = src / f'{stem}.mp4', src / f'{stem}.vtt', src / poster
+        if not (mp4.exists() and vtt.exists() and img.exists()):
+            continue
+        fd.mkdir(parents=True, exist_ok=True)
+        for f, name in ((mp4, mp4.name), (vtt, vtt.name), (img, f'{stem}.jpg')):
+            shutil.copyfile(f, fd / name)
+        mb = mp4.stat().st_size / 1e6
+        cards += (f'<figure class="mr-film"><video controls preload="none" playsinline poster="film/{stem}.jpg" aria-label="{esc(title)}">'
+                  f'<source src="film/{mp4.name}" type="video/mp4"><track kind="captions" src="film/{vtt.name}" srclang="en" label="English" default>'
+                  f'</video><figcaption><b>{esc(title)}</b> · {esc(line)} <span class="meta">MP4, {mb:.1f} MB, loads when played · '
+                  f'<a href="film/{vtt.name}">captions</a></span></figcaption></figure>')
+    if not cards:
+        return ''
+    return (f'<section id="films"><h2>The leg as a film</h2><p>{st("CANDIDATE")} Both films play the reference leg of this page on the same rows; neither adds a number. '
+            f'{st("ILLUSTRATIVE")} Dust, plume looks and the cyan protective spread are drawn, not simulated; time is compressed.</p>'
+            f'<div class="mr-films">{cards}</div></section>')
 
 
 def build(e, d, out_dir, revision, built, page):
@@ -93,6 +124,7 @@ stern Dust Lance and the dust count all follow that clock.</p>
   <p class="presets mr-opts" role="group" aria-label="Display"><label><input type="checkbox" id="fd"> Draw the proposed Fiction Delta FD-DPA-P
     (charged residue turned aside by the wide plume; effectiveness OPEN, never counted)</label></p>
 </section>
+{films(e, out_dir)}
 <section id="numbers"><h2>The leg in numbers</h2>
 <p>{st("PHYSICS")} The rocket equation fixes the propellant: each 0.016 c burn at {dr["ve_m_s"] / 1e6:.2f} Mm/s needs a mass ratio of
 {2.718281828 ** (0.016 * 299792458 / dr["ve_m_s"]):.4f}. That costs {num(ref["accelerate"]["propellant_t"])} t to speed up from {num(dr["departure_t"])} t and
@@ -146,7 +178,7 @@ ones those studies set, and the replay checks every interlock on every row. The 
 <details><summary>Released values it rests on</summary><div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Name</th><th scope="col">Value</th><th scope="col">Source</th></tr></thead>
 <tbody>{sources}</tbody></table></div></details></section>
 <section id="export"><h2>Timeline export</h2>
-<p>The same clock drives the cinematic film (DPA-5). Its export holds the reference scenario's protection state on the display clock, four keyframes per display
+<p>The same clock drives both films (DPA-5 and #59). Its export holds the reference scenario's protection state on the display clock, four keyframes per display
 second, with the knots that map display seconds to mission time: <a href="{REPO}lab/studies/mission-replay/results/dpa4_film.json" rel="noopener">dpa4_film.json</a>.
 The data on this page come from <a href="{REPO}lab/studies/mission-replay/results/dpa4.json" rel="noopener">dpa4.json</a> (inputs {esc(d["inputs_hash"])}; Fiji ledger
 {esc(mb["fiji_crown_json"])}, DPA-1 {esc(mb["dpa1"])}, DPA-2 {esc(mb["dpa2"])}, DPA-3 {esc(mb["dpa3"])}).</p></section>'''
