@@ -2,18 +2,18 @@
 | Lab entry | |
 | --- | --- |
 | Kind | Study |
-| Status | ACTIVE (issue #85, WF-1 of program #84; nothing promoted, no production edit) |
+| Status | ACTIVE (issue #85, WF-1 of program #84; nothing promoted, no production edit; REPORT section 10 adds the WF-5 session measurements, #89) |
 | Question | Issue #85: on the same pinned ship scene (ring A deck at the walk's spawn, the exterior, the touch path), how do the production Godot Web build and a small browser-native three.js prototype compare in cold bytes, time to control, sustained frame times, memory, visuals and iteration time; what do WebGL 2 / WebGPU availability, GitHub Pages, licences and authoring cost add; which path should the program take, and at which measured thresholds would that change? |
 | Model base | main 4a4dc1f; geometry baseline `baseline_hardening_reconcile_22` (diff 0); DOCKED package `wayfarer_docked.glb` sha256 `81a8fb79bfb3e23c`; Godot 4.7.2, three.js 0.170.0 |
 | Salvaged from | none |
 | Open owner questions | none blocking; D1-D3 in REPORT.md section 9 are decisions for later program pieces |
-| Review | REPORT.md; data `results/summary.json`, `results/runs.json`; stills `results/stills/` |
+| Review | REPORT.md; data `results/summary.json`, `results/runs.json`, `results/session/`; stills `results/stills/` |
 
 # Mobile browser runtime: Godot Web against a browser-native prototype (#85, WF-1)
 
 Result: [REPORT.md](REPORT.md). Data: `results/summary.json` (medians, payload bytes, delivery estimate), `results/runs.json` (every
 cold run). Code: `prep.py` (stages the prototype beside a built site from the walk's own DOCKED package), `prototype/` (the
-browser-native page), `bench.mjs` (one cold Chromium run of either runtime, the same protocol for both), `summarize.py`. Lab code: the
+browser-native page), `bench.mjs` (one cold Chromium run of either runtime, the same protocol for both), `summarize.py`, `session_bench.mjs` (the WF-5 visitor session, REPORT section 10). Lab code: the
 build, CI and the site never read it.
 
 ## Function, fixed constraints, freedom

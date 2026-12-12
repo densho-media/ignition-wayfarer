@@ -197,6 +197,37 @@ study's `bench.mjs` views):
   ring, moving, after the touch welcome.
 - Babylon.js was sized from its full UMD bundle only; Bevy and PlayCanvas were not built against the ship.
 
+## 10. Follow-up: one ship session on the phone (WF-5, #89)
+
+#89 made the walk and EVA Operations one ship session in the production Godot build (no engine or packaging change, so section 8
+stands): `WfSession` (godot/scripts/session.gd) keeps one clock, names the visitor's place by its manifest component ID and loads the
+ship scene once for both perspectives; the walk has a touch **Outside** button and EVA an **Inside** button. `session_bench.mjs`
+follows one visitor on the emulated phone (844 x 390, DPR 3, touch, SwiftShader; **EMU + SW**, local uncompressed server): Overview,
+the Interior card, Start, three round trips walk -> spacewalk -> walk, Exit, then a second Start in the same browser profile. Results
+in `results/session/` (`session-touch`, `session-keys`: this build by taps and by F9/F8; `main-keys`: main 07838d0 by F9/F8, the
+only way the earlier build changes perspective; its walk has no touch control for it).
+
+| Run (phone, EMU + SW) | Cold wire | Engine ready | First control | Switch out / in, median of 3 (ready line) | Renderer PSS over 3 round trips | Repeat visit wire / control |
+| --- | --- | --- | --- | --- | --- | --- |
+| #85 interior phone (3 runs) | 82.4 MB (47.0 gzip) | 2.2 s | 4.0 s | not measured | 470 MB (one view) | not measured |
+| main 07838d0, keys | 82.41 MB | 2.49 s | 5.04 s | 0.82 / 0.88 s | 511-546 MB | 0 MB / 5.6 s |
+| session build, keys | 82.41 MB (47.05 gzip) | 2.33 s | 4.80 s | 0.71 / 0.56 s | 486-514 MB | 0 MB / 5.1 s |
+| session build, taps | 82.41 MB | 2.92 s | 5.75 s | 3.29 / 3.04 s (tap, then the scene's 2 s touch cycle) | 539-572 MB | 0 MB / 3.9 s |
+
+- **Cold start is unchanged** (the pack grows by 448 bytes): the session adds no download, and the other perspective costs nothing on
+  the wire because both scenes are in the one pack. The repeat visit takes nothing from the network (cache) and reaches control in
+  3.9-5.6 s; the difference to cold here is only parsing, because loopback hides the download. On a phone network the cold 47 MB
+  gzip still dominates (section 8 thresholds; D2 remains the lever).
+- **Switching is faster and quiet.** Reusing the ship scene cuts the key-driven switch by about a quarter (0.71/0.56 against
+  0.82/0.88 s, SW). The engine's own switch time (request to the new scene ready) is 284-664 ms. The earlier build also logs an
+  engine error (`set_input_as_handled` outside the tree) on every switch; the session defers the scene change, and its runs log none.
+- **Memory stays in one band.** Over three round trips renderer PSS stays within about 30 MB per build and total PSS within
+  1.05-1.13 GB (the Emscripten heap keeps its high-water mark, so nothing shrinks mid-session); Exit releases the engine (renderer
+  114-435 MB two seconds later). Longer sessions and real phones are **PENDING (HW)**.
+- **The shared state holds.** The session clock ran through every switch and continued after Exit and the repeat Start
+  (`restored: true`); EVA named the walk's last part (`Ring_1_Circ_Light_3_16`, HABITAT, INTERIOR:RING_A) and the walk named EVA's.
+  The place lookup over 5,668 parts costs 6-7 ms of CPU every 2 s (SW); spread it or index it if a phone shows the hitch.
+
 ## Run it
 
 ```bash
@@ -206,4 +237,6 @@ ln -s <site> <bench>/ignition-wayfarer; (cd <bench> && python3 -m http.server 87
 NODE_PATH=<playwright node_modules> node lab/studies/mobile-runtime/bench.mjs --base http://127.0.0.1:8765 --entry ignition-wayfarer/play/<walk entry> \
     --runtime godot|proto --view interior|exterior --profile phone|desktop [--cpu 4] --seconds 20 --out <runs> --tag <name>-<n>
 python3 lab/studies/mobile-runtime/summarize.py --runs <runs> --bench <bench>
+# section 10: a built site served under <base>, one visitor session on the emulated phone
+node lab/studies/mobile-runtime/session_bench.mjs --base http://127.0.0.1:8765/ignition-wayfarer/ --out <dir> --tag <name> --switch touch|keys [--rounds 3]
 ```
