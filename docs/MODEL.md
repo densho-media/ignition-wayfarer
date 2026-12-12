@@ -2212,6 +2212,11 @@ utility row.
   trunk handhold (rig `stages.trunk.handholds`), recovers onto the rail and checks in at the storeroom-port work station (PROTOTYPE
   placement), held on; the trunk's hatch frames are colliders from `stages.trunk.hatch_frames`. Steps and profile persist in the
   session ([LOCOMOTION.md](LOCOMOTION.md)); check `worker`.
+- **Inspection by suit and drone (WF-7, #91).** After check-in the work station offers one inspection: the Brow fixture nearest the
+  EVA hatch with a truss-clear drone leg. Suit up at the trunk's EVA airlock connector, go outside (EVA Operations at the hatch), hand
+  control to the drone, observe the fixture from aft, take control back, recover the drone, re-enter at the airlock; steps on the
+  session clock, the result (fixture, manifest component ID, range, finding) kept in the session and shown at the work station
+  ([LOCOMOTION.md](LOCOMOTION.md)); check `inspection`. PROTOTYPE task and suit-up point, SIMULATION_ONLY.
 - **Check** (`-- --check-excursion`, WF_GODOT_EXCURSION, in `runtime-export`): both excursions driven through the player's own actions:
   the shut outer hatch and spine-port gate stop the body, the inner hatch refuses while the outer is open, a shut corridor door blocks a
   body walking into it, both circuits are walked completely (72 of 72 bins, out of the landing well onto the passage and back), the

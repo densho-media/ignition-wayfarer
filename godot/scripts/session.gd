@@ -25,6 +25,7 @@ var place := {}                         # {id, label, perspective, clock_s}: the
 var arrived_from := {}                  # the place the last perspective was left from (the new perspective names it on arrival)
 var restored := false                   # the clock came back from the page's session store (a reload)
 var worker := {}                        # WF-6 (#90): the worker's shift steps and measured gravity profile (WfWorker), kept across perspectives
+var inspection := {}                    # WF-7 (#91): the inspection task's target, steps (session clock) and result (WfInspection)
 
 var _ship: PackedScene
 var _manifest := {}
@@ -134,7 +135,8 @@ func component(node: String) -> Array:
 func _collect(n: Node) -> void:
 	for c in n.get_children():
 		if c is Node3D and _labels.has(String(c.name)):
-			_index.append([c, (c as MeshInstance3D).get_aabb().get_center() if c is MeshInstance3D else Vector3.ZERO])
+			var bb := (c as MeshInstance3D).get_aabb() if c is MeshInstance3D else AABB()
+			_index.append([c, bb.get_center(), bb])
 		_collect(c)
 
 func _locate() -> void:
@@ -144,6 +146,16 @@ func _locate() -> void:
 	if not p is Vector3:
 		return
 	var t0 := Time.get_ticks_usec()
+	var near := part_near(p)
+	if not near.is_empty():
+		place = near
+		place["perspective"] = perspective
+		place["clock_s"] = snappedf(clock_s, 0.01)
+	locate_ms = (Time.get_ticks_usec() - t0) / 1000.0
+
+## The exported part of the current perspective's ship nearest a world point, by its manifest component ID ({} without a ship index).
+## WF-7: the inspection names the component the drone observed with this.
+func part_near(p: Vector3) -> Dictionary:
 	var best: Node3D = null
 	var bd := INF
 	for e in _index:
@@ -154,21 +166,46 @@ func _locate() -> void:
 		if d < bd:
 			bd = d
 			best = n
-	if best != null:
-		var node := String(best.name)
-		var c := component(node)
-		place = {"node": node, "id": c[0], "zone": c[1], "assembly": c[2], "perspective": perspective,
-			"clock_s": snappedf(clock_s, 0.01), "distance_m": snappedf(sqrt(bd), 0.01)}
-	locate_ms = (Time.get_ticks_usec() - t0) / 1000.0
+	if best == null:
+		return {}
+	var node := String(best.name)
+	var c := component(node)
+	return {"node": node, "id": c[0], "zone": c[1], "assembly": c[2], "distance_m": snappedf(sqrt(bd), 0.01)}
+
+## WF-7: the exported part a world point lies on: the part whose bounds are nearest the point (0 inside), the smallest of those within
+## 5 cm. A point on a panel names the panel, not the nearest small part's centre. `prefix` limits it to component IDs that begin so.
+func part_at(p: Vector3, prefix := "") -> Dictionary:
+	var best: Node3D = null
+	var bd := INF
+	var bv := INF
+	for e in _index:
+		var n = e[0]
+		if not is_instance_valid(n) or not (n as Node3D).is_inside_tree() or (e[2] as AABB).size == Vector3.ZERO:
+			continue
+		if prefix != "" and not str(component(String(n.name))[0]).begins_with(prefix):
+			continue
+		var bb: AABB = (n as Node3D).global_transform * (e[2] as AABB)
+		var q := p.clamp(bb.position, bb.end)
+		var d := q.distance_to(p)
+		var v := bb.get_volume()
+		if (d < 0.05 and (bd >= 0.05 or v < bv)) or (bd >= 0.05 and d < bd):
+			best = n
+			bd = d
+			bv = v
+	if best == null:
+		return {}
+	var node := String(best.name)
+	var c := component(node)
+	return {"node": node, "id": c[0], "zone": c[1], "assembly": c[2], "distance_m": snappedf(bd, 0.01)}
 
 ## window.wayfarerSession for the page and the checks, and the page's session store (the clock and place outlive a reload).
 func publish() -> void:
 	var rec := {"schema": SCHEMA, "clock_s": snappedf(clock_s, 0.01), "perspective": perspective, "place": place,
 		"arrived_from": arrived_from, "switches": switches, "loads": loads, "restored": restored, "parts": _index.size(), "locate_ms": snappedf(locate_ms, 0.1),
-		"worker_steps": (worker.get("done", {}) as Dictionary).keys()}
+		"worker_steps": (worker.get("done", {}) as Dictionary).keys(), "inspection": inspection}
 	WfWebPage.publish("wayfarerSession", rec)
 	if OS.has_feature("web") and Engine.has_singleton("JavaScriptBridge"):
-		var keep := JSON.stringify({"schema": SCHEMA, "clock_s": rec["clock_s"], "place": place, "switches": switches.size(), "worker": worker})
+		var keep := JSON.stringify({"schema": SCHEMA, "clock_s": rec["clock_s"], "place": place, "switches": switches.size(), "worker": worker, "inspection": inspection})
 		JavaScriptBridge.eval("try { sessionStorage.setItem(%s, %s); } catch (e) {}" % [JSON.stringify(STORE), JSON.stringify(keep)], true)
 
 func _restore() -> void:
@@ -179,4 +216,5 @@ func _restore() -> void:
 	if d is Dictionary and int(d.get("schema", 0)) == SCHEMA:
 		clock_s = maxf(0.0, float(d.get("clock_s", 0.0)))
 		worker = d.get("worker", {}) if d.get("worker", {}) is Dictionary else {}
+		inspection = d.get("inspection", {}) if d.get("inspection", {}) is Dictionary else {}
 		restored = true

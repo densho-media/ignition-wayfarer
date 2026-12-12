@@ -864,7 +864,9 @@ candidates of all nine classes are separate accessory assets (docs/ACCESSORIES.m
     GLBs in the web package (proxies today); Interior: a free-roam mode switch that hides the guided goal once a ring is done.
   - Real-hardware frame rates and Firefox/Safari coverage: tracked in section W (GFX-1D, GFX-8).
   - Ship session (WF-5, #89; lab/studies/mobile-runtime REPORT section 10): the walk's ring phase follows the session clock since
-    WF-6 (#90); EVA's rings are still static; the walk restarts at the ring A landing after a switch (the worker's steps persist); the 2 s place lookup scans every
+    WF-6 (#90); EVA's rings are still static; the walk restarts at the ring A landing after a switch (the worker's steps persist; since WF-7, #91,
+    a visitor back in from the inspection starts at the trunk's EVA airlock); the trunk-to-EVA-hatch passage is not modelled (the
+    inspection goes outside at the EVA hatch handhold); the 2 s place lookup scans every
     part (6-7 ms SW), to be indexed if a real phone shows the hitch; real-phone switch times and long-session memory are PENDING (HW).
   - Navigator glyphs ▶ ◆ ○ render as boxes on Web: ship a font with them or use drawn markers (Godot presentation only).
   - Build time: the site walk (5-8 min under software WebGL) is the longest step.

@@ -122,6 +122,8 @@ var resets := 0
 var cam_close := false             # the follow camera had no room this frame (the view fell back to the eyes)
 var worker: WfWorker = null        # WF-6 (#90): the generic worker's shift route on the default ring start
 var handholds: Array = []          # WF-6: the trunk's marked handholds (rig dynamics.stages.trunk.handholds) a free-floating hand closes on
+var airlock_x := INF               # WF-7 (#91): the trunk's EVA airlock connector (WfInspection.AIRLOCK_OPENING), where the worker suits up
+var inspection_check: Node = null  # WF-7: the inspection check (-- --check-inspection) spans both perspectives, so it lives on the tree root
 
 ## EVA Operations (EVA-OPS-001) is a sibling scene: `-- --eva` (native) or `#exterior` (`#eva`) on the browser page, the Explore
 ## Exterior experience, opens it instead of the walk (WfWebPage).
@@ -158,6 +160,11 @@ static func requested_start() -> String:
 	var args := OS.get_cmdline_user_args()
 	if "--check-excursion" in args or "--excursion" in args or WfWebPage.start_variant() == "excursion":
 		return "STATION"
+	# WF-7 (#91): the inspection check starts at the trunk work station; a visitor coming back in from the inspection at the EVA airlock
+	if "--check-inspection" in args and WfSession.inspection.is_empty():
+		return "TRUNK_STATION"
+	if WfInspection.wants_airlock():
+		return "EVA_AIRLOCK"
 	return "RING"
 
 ## The walk's member nodes are made with the script but enter the tree only in _ready; when EVA Operations opens instead, free
@@ -217,8 +224,13 @@ func _ready() -> void:
 		progress[r] = {"boarded": false, "entered": false, "bins": bins, "circuit": false, "back": false, "returned": false}
 	start_mode = requested_start()
 	_spawn()
+	for o in stages["trunk"]["openings"]:
+		if str(o["name"]) == WfInspection.AIRLOCK_OPENING:
+			airlock_x = float(o["x_m"])
 	if start_mode == "RING":
 		_ring_start()
+	elif start_mode in ["EVA_AIRLOCK", "TRUNK_STATION"]:
+		_trunk_start(start_mode)
 	_hud()
 	learning = WfLearning.new(by_name, layer, self, manifest)
 	if learning.welcome() != "":
@@ -258,8 +270,14 @@ func _ready() -> void:
 			push_error("SYS-001: the runtime CO2 model does not reproduce its reference: %s" % str(equipment.air.errors))
 		elif equipment.ready():
 			say("SYSTEMS PROOF (simulation): ring A's CO2-removal unit lives in the sector 3 ECLSS bay. Walk there and press %s." % key("exc.ops"))
-	if start_mode == "RING" and equipment == null and deadship == null and shared_air == null and ship_ops == null:
+	if start_mode in ["RING", "EVA_AIRLOCK", "TRUNK_STATION"] and equipment == null and deadship == null and shared_air == null and ship_ops == null:
+		if start_mode == "TRUNK_STATION":           # the inspection check: the shift route itself is the worker check's (#90)
+			var dn := {}
+			for st in WfWorker.STEPS:
+				dn[st] = 0.0
+			WfSession.worker = {"done": dn, "profile": {}, "catch": {}, "log": {}}
 		worker = WfWorker.new(self)
+		_airlock_marker()
 	WfInput.context = "excursion"
 	WfInput.touch_provider = touch_state            # MOB-001: the stick, the look drag and the contextual buttons on a touch device
 	tree_exiting.connect(func(): WfInput.touch_provider = Callable(); WfInput.release_touch())
@@ -267,6 +285,8 @@ func _ready() -> void:
 	WfSession.enter("interior", ship, func(): return actor.global_position if is_instance_valid(actor) else null)
 	if not WfSession.arrived_from.is_empty():
 		say(WfSession.arrival_line())
+	if start_mode == "EVA_AIRLOCK":
+		WfInspection.on_interior(self)
 	WfInput.begin("interior")                        # CTRL-001: the controls setup opens first if Move forward, run or jump has no key yet
 	print("WF_EXCURSION ready")                      # the web check waits for this line
 	if "--check-excursion" in OS.get_cmdline_user_args():
@@ -293,6 +313,10 @@ func _ready() -> void:
 	elif "--check-worker" in OS.get_cmdline_user_args():
 		worker_check = WfWorkerCheck.new()
 		worker_check.run(self)
+	if "--check-inspection" in OS.get_cmdline_user_args() and get_tree().root.get_node_or_null("WfInspectionCheck") == null:
+		inspection_check = WfInspectionCheck.new()
+		inspection_check.name = "WfInspectionCheck"
+		get_tree().root.add_child.call_deferred(inspection_check)
 
 # ---- package ---------------------------------------------------------------------------------------------------------------------------------
 
@@ -609,6 +633,83 @@ func _ring_start() -> void:
 	_apply_mechanisms()
 	_log("ring_start", {"pos": _vec(actor.global_position)})
 	say("Ring A, Wayfarer in COAST: the rings turn at 4 rpm and the deck presses up at about 0.50 g. Walk, run, jump. The ladder (%s) leads to the full excursion." % key("exc.use"))
+
+## WF-7 (#91): in the stationary trunk with Wayfarer in COAST, held on the rail: at the EVA airlock's node (back in from the inspection)
+## or at the work station (the inspection check). The rings' phase follows the session clock, as on the ring start.
+func _trunk_start(kind: String) -> void:
+	ctl = WfModeController.new(dyn, WfFrameField.new(dyn, "SHIP", "DOCKED"), "COAST")
+	for k in 2:
+		frames[ring_ids[k]]["angle"] = fposmod(float(frames[ring_ids[k]]["rate"]) * WfSession.clock_s, TAU)
+	station_offset = 1.0
+	station_target = 1.0
+	progress["RING_A"]["boarded"] = true
+	var B: WfLine = lines["BOARD"]
+	var x := airlock_x - WfInspection.AIRLOCK_REACH_X_M + 0.5
+	if kind == "TRUNK_STATION":
+		for o in stages["trunk"]["openings"]:
+			if str(o["name"]) == WfWorker.STATION_PORT:
+				x = float(o["x_m"])
+	enter_line("BOARD", B.nearest_s(Vector3(x, 0, 0)))
+	var d := ref_basis().inverse() * B.tangent(ls)
+	yaw = atan2(-d.x, -d.z)
+	pitch = 0.0
+	_last_pos = Vector3.ZERO
+	_closure_colliders()
+	_apply_mechanisms()
+	_log("trunk_start", {"kind": kind, "s": snappedf(ls, 0.001), "pos": _vec(actor.global_position)})
+
+## WF-7: the suit rack's tag at the trunk's EVA airlock connector (PROTOTYPE placement, as the work station's).
+func _airlock_marker() -> void:
+	if airlock_x == INF:
+		return
+	for o in stages["trunk"]["openings"]:
+		if str(o["name"]) == WfInspection.AIRLOCK_OPENING:
+			var th := deg_to_rad(float(o["theta_deg"]))
+			var m := Label3D.new()
+			m.text = "EVA AIRLOCK
+suits · go outside"
+			m.font_size = 40
+			m.pixel_size = 0.0025
+			m.modulate = Color(1.0, 0.82, 0.35)
+			m.outline_size = 8
+			m.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+			m.position = Vector3(airlock_x - 0.6, 0, 0) + Vector3(0, sin(th), -cos(th)) * 0.45
+			world.add_child(m)
+
+## WF-7: held on the trunk rail at its forward node, within reach of the EVA airlock's suit rack.
+func airlock_in_reach() -> bool:
+	return airlock_x < INF and move == "LINE" and line.id == "BOARD" and absf(lv) < 1e-6 and where() == "trunk" \
+		and absf(actor.global_position.x - airlock_x) <= WfInspection.AIRLOCK_REACH_X_M
+
+## WF-7: what Use does for the inspection now ("" when nothing): select it at the work station after check-in, suit up and go outside
+## at the EVA airlock.
+func inspection_use_label() -> String:
+	if worker == null:
+		return ""
+	if not WfInspection.selected() and worker.complete() and worker.station_in_reach():
+		return "Use · select inspection"
+	if WfInspection.active() and airlock_in_reach():
+		match WfInspection.next_step():
+			"suit":
+				return "Use · suit up"
+			"exit":
+				return "Use · go outside"
+	return ""
+
+func _inspection_use() -> String:
+	match inspection_use_label():
+		"Use · select inspection":
+			say(WfInspection.select(WfEvaPkg.load_package()))
+			return "select inspection"
+		"Use · suit up":
+			WfInspection.mark("suit")
+			say("SUITED UP at the EVA airlock (ship time %s): suit sealed and checked, the drone docked on your back. %s goes outside." % [WfSession.clock_text(), key("exc.use")])
+			return "suit up"
+		"Use · go outside":
+			WfInspection.set_flag("egress", true)
+			WfSession.switch("exterior")
+			return "go outside"
+	return ""
 
 ## TRAINING RESET (R): back to the ring A landing, standing still. A training aid, not a crew capability; counted.
 func training_reset() -> void:
@@ -1122,6 +1223,9 @@ func _step_walk(dt: float) -> void:
 func use() -> String:
 	if move == "FLOAT":
 		return _float_use()
+	var iu := _inspection_use()
+	if iu != "":
+		return iu
 	if worker != null and worker.station_in_reach():
 		var r := worker.use_station()
 		say(r)
@@ -1421,6 +1525,9 @@ func _float_use() -> String:
 			worker.on_catch(hh.anchor_id, speed, j)
 		say("Caught %s at %.2f m/s: your hand took %.0f N s to stop you." % [hh.anchor_id.replace("_", " "), speed, j])
 		return "catch " + hh.anchor_id
+	var iu := _inspection_use()
+	if iu != "":
+		return iu
 	if worker != null and worker.station_in_reach():
 		say(worker.use_station())
 		return "work station"
@@ -1472,6 +1579,7 @@ func _process(dt: float) -> void:
 			rec["shipOps"] = ship_ops.record()
 		if worker != null:
 			rec["worker"] = worker.record()
+			rec["inspection"] = WfInspection.record()
 		WfWebPage.publish("wayfarerWalk", rec)
 	var rc: Dictionary = learning.remote_camera() if learning != null else {}
 	var f: Dictionary = _frame_pivot() if rc.is_empty() else frames["STATIONARY"]     # a station's remote camera rides the stationary ship
@@ -1985,6 +2093,8 @@ func _goal_text() -> String:
 		return "STATION. Wayfarer is undocked; the station hatch stays shut until it docks again."
 	if w == "airlock":
 		return "AIRLOCK. The two hatches are never open together: close the outer hatch behind you, open the inner hatch (%s), then float on into the trunk." % key("exc.use")
+	if worker != null and worker.complete() and WfInspection.selected() and WfInspection.walk_goal(self) != "" and not ctl.busy() and not w in ["station", "airlock"]:
+		return WfInspection.walk_goal(self)
 	if worker != null and not ctl.busy() and not w in ["station", "airlock"]:
 		return worker.goal_text()
 	if ctl.busy():
@@ -2031,8 +2141,12 @@ func _goal_text() -> String:
 func use_label() -> String:
 	if move == "FLOAT":
 		if actor.grip != null:
+			if inspection_use_label() != "":
+				return inspection_use_label()
 			return "Use · work station" if worker != null and worker.station_in_reach() else "Use · back to the rail"
 		return "Use · catch rail" if actor.nearest_reachable(handholds) != null else ""
+	if inspection_use_label() != "":
+		return inspection_use_label()
 	if worker != null and worker.station_in_reach():
 		return "Use · work station"
 	if move == "LINE":
@@ -2175,6 +2289,7 @@ func _update_hud() -> void:
 			"[x]" if rec["boarded"] else "[ ]", "[x]" if rec["circuit"] else "[ ]", int(100.0 * rec["bins"].count(1) / BINS), "[x]" if rec["returned"] else "[ ]"])     # ASCII: the web font has no ballot boxes
 	if worker != null:
 		lines_out.append_array(worker.lines())
+		lines_out.append_array(WfInspection.walk_lines())
 	if learning != null and not learning.stations.is_empty() and not training_only:
 		lines_out.append("Learning points %d/%d (ring A)" % [learning.done.size(), learning.stations.size()])
 	if equipment != null:
