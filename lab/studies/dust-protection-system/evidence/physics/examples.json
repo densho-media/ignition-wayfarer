@@ -1,0 +1,437 @@
+{
+ "study": "DUST-1 (#62): dust hazard evidence, unit-checked examples",
+ "status": "RESEARCH record; not canon; supporting evidence for lab/studies/dust-protection-system (synthesis owns the entry)",
+ "model_base": "main 3eeb8ab",
+ "inputs": {
+  "dust_environment": "lab/studies/dust-impacts/imports/vertex_2_6_874dca7/t02_environment.py (unchanged import)",
+  "dpa4": "lab/studies/mission-replay/results/dpa4.json inputs_hash d9f05f0d9d3053e4"
+ },
+ "speed_and_scale": {
+  "class": "CONSTANT / THEORY",
+  "speed_km_s": 4797.0,
+  "gamma_minus_1": 0.000128,
+  "relativistic_over_classical_KE": 1.00019,
+  "energy_per_kg_J": 11510000000000.0,
+  "tnt_equivalent_per_kg_of_grain": 2750000.0,
+  "energy_per_nucleon_keV": 119.3,
+  "per_atom_MeV": {
+   "H": 0.1202,
+   "C": 1.432,
+   "O": 1.908,
+   "Si": 3.349,
+   "Fe": 6.66
+  },
+  "chemical_bond_eV_for_comparison": "about 1-10 eV per bond (textbook)",
+  "crossing_time_us": {
+   "Wayfarer 390 m envelope": 81.31,
+   "2.0 m Brow stand-off": 0.417
+  },
+  "warning_time": {
+   "1 km ahead (ms)": 0.2085,
+   "1,000 km ahead (s)": 0.2085,
+   "Earth diameter, 12,742 km (s)": 2.656
+  },
+  "note": "Special relativity changes the energy by 0.02 %: the hazard at 0.016 c is a classical hypervelocity problem, not a relativistic one. The per-atom energies are those of an ion beam (MeV), not of a collision between solids (eV)."
+ },
+ "grain_table": {
+  "class": "THEORY (E = (gamma-1) m c^2, p = gamma m v); grain density 2,500 kg/m3 (MODEL input)",
+  "rows": [
+   {
+    "grain": "0.3 µm interstellar grain",
+    "diameter_um": 0.3,
+    "mass_kg": 3.534e-17,
+    "energy_J": 0.0004067,
+    "tnt_g": 9.72e-08,
+    "momentum_N_s": 1.695e-10,
+    "what": "typical of the grains Ulysses measured (mean mass ~3e-16 kg)"
+   },
+   {
+    "grain": "1 µm grain",
+    "diameter_um": 1.0,
+    "mass_kg": 1.309e-15,
+    "energy_J": 0.01506,
+    "tnt_g": 3.6e-06,
+    "momentum_N_s": 6.279e-09,
+    "what": "the \"big\" interstellar grains of Krüger & Strub 2015; New Horizons SDC lower limit is 1.26 µm"
+   },
+   {
+    "grain": "10 µm grain",
+    "diameter_um": 10.0,
+    "mass_kg": 1.309e-12,
+    "energy_J": 15.06,
+    "tnt_g": 0.0036,
+    "momentum_N_s": 6.279e-06,
+    "what": "a typical zodiacal-cloud grain"
+   },
+   {
+    "grain": "56 µm grain",
+    "diameter_um": 56.0,
+    "mass_kg": 2.299e-10,
+    "energy_J": 2645.0,
+    "tnt_g": 0.6322,
+    "momentum_N_s": 0.001103,
+    "what": "the smallest grain that breaches a bare 5 mm face at cruise in the dust-impacts rules"
+   },
+   {
+    "grain": "180 µm grain",
+    "diameter_um": 180.0,
+    "mass_kg": 7.634e-09,
+    "energy_J": 87840.0,
+    "tnt_g": 20.99,
+    "momentum_N_s": 0.03662,
+    "what": "about 7.6 µg: the largest grain the 2 m Brow stand-off stops at cruise (dust-impacts, NOMINAL)"
+   },
+   {
+    "grain": "1 mm grain",
+    "diameter_um": 1000.0,
+    "mass_kg": 1.309e-06,
+    "energy_J": 15060000.0,
+    "tnt_g": 3600.0,
+    "momentum_N_s": 6.279,
+    "what": "coarse sand; a visual meteor at Earth"
+   }
+  ]
+ },
+ "scale_illustrations": {
+  "class": "THEORY (energy equivalence only; a grain concentrates it on a spot microns wide in under a microsecond)",
+  "rows": [
+   {
+    "grain": "1 µm grain",
+    "energy_J": 0.01506,
+    "1 g mass dropped from (m)": 1.535,
+    "1 kg mass dropped from (m)": 0.001535,
+    "1 t car at (km/h)": 0.01976,
+    "40 t truck at (km/h)": 0.003124
+   },
+   {
+    "grain": "10 µm grain",
+    "energy_J": 15.06,
+    "1 g mass dropped from (m)": 1535.0,
+    "1 kg mass dropped from (m)": 1.535,
+    "1 t car at (km/h)": 0.6248,
+    "40 t truck at (km/h)": 0.09879
+   },
+   {
+    "grain": "56 µm grain",
+    "energy_J": 2645.0,
+    "1 g mass dropped from (m)": 269600.0,
+    "1 kg mass dropped from (m)": 269.6,
+    "1 t car at (km/h)": 8.28,
+    "40 t truck at (km/h)": 1.309
+   },
+   {
+    "grain": "180 µm grain",
+    "energy_J": 87840.0,
+    "1 g mass dropped from (m)": 8954000.0,
+    "1 kg mass dropped from (m)": 8954.0,
+    "1 t car at (km/h)": 47.72,
+    "40 t truck at (km/h)": 7.545
+   },
+   {
+    "grain": "1 mm grain",
+    "energy_J": 15060000.0,
+    "1 g mass dropped from (m)": 1535000000.0,
+    "1 kg mass dropped from (m)": 1535000.0,
+    "1 t car at (km/h)": 624.8,
+    "40 t truck at (km/h)": 98.79
+   }
+  ]
+ },
+ "hypervelocity_test_gap": {
+  "class": "THEORY on SOURCE test regimes",
+  "1 mm aluminium sphere at 7 km/s (typical Whipple-shield test point)": {
+   "mass_kg": 1.414e-06,
+   "energy_J": 34.64
+  },
+  "56 µm grain at 0.016 c": {
+   "mass_kg": 2.299e-10,
+   "energy_J": 2645.0
+  },
+  "energy_ratio": 76.37,
+  "mass_ratio": 0.0001626,
+  "specific_energy_ratio_cruise_over_7_km_s": 469600.0,
+  "speed_ratio_cruise_over_fastest_lab_dust_115_km_s": 41.71,
+  "speed_ratio_cruise_over_light_gas_gun_10_km_s": 479.7,
+  "note": "The smallest breaching grain is 6,000 times lighter than the test sphere and carries 76 times its energy. No ballistic-limit equation is calibrated anywhere near this specific energy (470,000 times the 7 km/s value)."
+ },
+ "momentum_accounting": {
+  "class": "THEORY (conservation laws)",
+  "grain": "56 µm silicate grain at 0.016 c",
+  "momentum_N_s": 0.001103,
+  "kinetic_energy_J": 2645.0,
+  "energy_to_vaporise_J": 0.002299,
+  "vaporise_share_of_KE": 8.691e-07,
+  "energy_to_singly_ionise_every_atom_J": 0.01109,
+  "ionise_share_of_KE": 4.193e-06,
+  "note": "Breaking, melting, vaporising or ionising the grain uses at most a few parts per million of its kinetic energy and changes none of its momentum: the vapour or plasma keeps moving at 4,797 km/s toward the same face. Only a force from outside the grain (a bumper that is itself hit, or a field acting on charges) changes the momentum, and the bumper then receives that momentum and the energy.",
+  "transverse_impulse_to_miss_a_45_m_disc": [
+   {
+    "acted_on_m_ahead": 10.0,
+    "deflection_rad": 4.5,
+    "transverse_impulse_N_s": 0.004962,
+    "share_of_grain_momentum": 4.5
+   },
+   {
+    "acted_on_m_ahead": 100.0,
+    "deflection_rad": 0.45,
+    "transverse_impulse_N_s": 0.0004962,
+    "share_of_grain_momentum": 0.45
+   },
+   {
+    "acted_on_m_ahead": 1000.0,
+    "deflection_rad": 0.045,
+    "transverse_impulse_N_s": 4.962e-05,
+    "share_of_grain_momentum": 0.045
+   }
+  ]
+ },
+ "charge_and_rigidity": {
+  "class": "THEORY; +5 V grain potential is a typical interplanetary value (SOURCE class: textbook dusty-plasma physics)",
+  "naturally_charged_grains": [
+   {
+    "diameter_um": 0.3,
+    "charge_C": 8.345e-17,
+    "elementary_charges": 520.8,
+    "rigidity_T_m": 2032000.0
+   },
+   {
+    "diameter_um": 1.0,
+    "charge_C": 2.782e-16,
+    "elementary_charges": 1736.0,
+    "rigidity_T_m": 22570000.0
+   },
+   {
+    "diameter_um": 56.0,
+    "charge_C": 1.558e-14,
+    "elementary_charges": 97220.0,
+    "rigidity_T_m": 70790000000.0
+   }
+  ],
+  "singly_ionised_20_u_ion_rigidity_T_m": 0.9943,
+  "proton_rigidity_T_m": 0.05008,
+  "note": "A grain carrying its natural few-volt charge has a magnetic rigidity of 1e7 to 1e11 T m: no field bends it. For a field to matter, the grain must first be broken into ions (about 1 T m each). That residue is charged matter; the intact grain is, for every practical purpose, neutral."
+ },
+ "environment_scales": {
+  "class": "MODEL (T02 environment, pinned import) and THEORY",
+  "rows": [
+   {
+    "population": "IPD",
+    "where": "zodiacal cloud at 1 AU",
+    "case": "LOW",
+    "mass_density_kg_m3": 4.832e-20,
+    "mean_energy_flux_W_m2": 2.667,
+    "energy_per_m2_per_AU_J": 83160.0,
+    "grains_above_1e-18_kg_per_m2_per_AU": 15920.0,
+    "grains_above_56_um_per_m2_per_AU": 2.449
+   },
+   {
+    "population": "IPD",
+    "where": "zodiacal cloud at 1 AU",
+    "case": "NOMINAL",
+    "mass_density_kg_m3": 9.665e-20,
+    "mean_energy_flux_W_m2": 5.333,
+    "energy_per_m2_per_AU_J": 166300.0,
+    "grains_above_1e-18_kg_per_m2_per_AU": 31850.0,
+    "grains_above_56_um_per_m2_per_AU": 4.899
+   },
+   {
+    "population": "IPD",
+    "where": "zodiacal cloud at 1 AU",
+    "case": "HIGH",
+    "mass_density_kg_m3": 1.933e-19,
+    "mean_energy_flux_W_m2": 10.67,
+    "energy_per_m2_per_AU_J": 332700.0,
+    "grains_above_1e-18_kg_per_m2_per_AU": 63700.0,
+    "grains_above_56_um_per_m2_per_AU": 9.798
+   },
+   {
+    "population": "IPD",
+    "where": "zodiacal cloud at 5 AU",
+    "case": "LOW",
+    "mass_density_kg_m3": 5.963e-21,
+    "mean_energy_flux_W_m2": 0.3291,
+    "energy_per_m2_per_AU_J": 10260.0,
+    "grains_above_1e-18_kg_per_m2_per_AU": 1965.0,
+    "grains_above_56_um_per_m2_per_AU": 0.3023
+   },
+   {
+    "population": "IPD",
+    "where": "zodiacal cloud at 5 AU",
+    "case": "NOMINAL",
+    "mass_density_kg_m3": 1.193e-20,
+    "mean_energy_flux_W_m2": 0.6581,
+    "energy_per_m2_per_AU_J": 20530.0,
+    "grains_above_1e-18_kg_per_m2_per_AU": 3931.0,
+    "grains_above_56_um_per_m2_per_AU": 0.6045
+   },
+   {
+    "population": "IPD",
+    "where": "zodiacal cloud at 5 AU",
+    "case": "HIGH",
+    "mass_density_kg_m3": 2.385e-20,
+    "mean_energy_flux_W_m2": 1.316,
+    "energy_per_m2_per_AU_J": 41050.0,
+    "grains_above_1e-18_kg_per_m2_per_AU": 7861.0,
+    "grains_above_56_um_per_m2_per_AU": 1.209
+   },
+   {
+    "population": "KB",
+    "where": "Kuiper-belt dust peak at 42 AU",
+    "case": "LOW",
+    "mass_density_kg_m3": 7.054e-22,
+    "mean_energy_flux_W_m2": 0.03892,
+    "energy_per_m2_per_AU_J": 1214.0,
+    "grains_above_1e-18_kg_per_m2_per_AU": 4573000.0,
+    "grains_above_56_um_per_m2_per_AU": 0.01942
+   },
+   {
+    "population": "KB",
+    "where": "Kuiper-belt dust peak at 42 AU",
+    "case": "NOMINAL",
+    "mass_density_kg_m3": 1.278e-20,
+    "mean_energy_flux_W_m2": 0.7052,
+    "energy_per_m2_per_AU_J": 21990.0,
+    "grains_above_1e-18_kg_per_m2_per_AU": 3599000.0,
+    "grains_above_56_um_per_m2_per_AU": 0.4126
+   },
+   {
+    "population": "KB",
+    "where": "Kuiper-belt dust peak at 42 AU",
+    "case": "HIGH",
+    "mass_density_kg_m3": 1.916e-18,
+    "mean_energy_flux_W_m2": 105.7,
+    "energy_per_m2_per_AU_J": 3297000.0,
+    "grains_above_1e-18_kg_per_m2_per_AU": 3881000.0,
+    "grains_above_56_um_per_m2_per_AU": 5.441
+   },
+   {
+    "population": "ISD",
+    "where": "interstellar dust (any r > 4 AU)",
+    "case": "LOW",
+    "mass_density_kg_m3": 1.5e-24,
+    "mean_energy_flux_W_m2": 8.277e-05,
+    "energy_per_m2_per_AU_J": 2.582,
+    "grains_above_1e-18_kg_per_m2_per_AU": 748.0,
+    "grains_above_56_um_per_m2_per_AU": 0.0
+   },
+   {
+    "population": "ISD",
+    "where": "interstellar dust (any r > 4 AU)",
+    "case": "NOMINAL",
+    "mass_density_kg_m3": 8.187e-24,
+    "mean_energy_flux_W_m2": 0.0004517,
+    "energy_per_m2_per_AU_J": 14.09,
+    "grains_above_1e-18_kg_per_m2_per_AU": 1047.0,
+    "grains_above_56_um_per_m2_per_AU": 0.0004271
+   },
+   {
+    "population": "ISD",
+    "where": "interstellar dust (any r > 4 AU)",
+    "case": "HIGH",
+    "mass_density_kg_m3": 1.279e-22,
+    "mean_energy_flux_W_m2": 0.007059,
+    "energy_per_m2_per_AU_J": 220.2,
+    "grains_above_1e-18_kg_per_m2_per_AU": 3092.0,
+    "grains_above_56_um_per_m2_per_AU": 0.008543
+   }
+  ],
+  "interstellar_gas_energy_flux_W_m2": 0.01846,
+  "kuiper_belt_tail_extrapolation": [
+   {
+    "cumulative_mass_index": 0.7,
+    "N(>2.3e-10 kg)/N(>2.62e-15 kg)": 0.0003464
+   },
+   {
+    "cumulative_mass_index": 0.83,
+    "N(>2.3e-10 kg)/N(>2.62e-15 kg)": 7.888e-05
+   },
+   {
+    "cumulative_mass_index": 1.0,
+    "N(>2.3e-10 kg)/N(>2.62e-15 kg)": 1.139e-05
+   }
+  ],
+  "tail_spread_factor_0.70_vs_1.00": 30.41,
+  "isd_core_mass_density_inputs_kg_m3": {
+   "LOW": 1.5e-24,
+   "NOMINAL": 2.1e-24,
+   "HIGH": 6.2e-24
+  },
+  "note": "Even at cruise the mean dust energy flux is at most watts per m2 (sunlight at 1 AU is 1,361 W/m2): bulk heating is not the hazard. The hazard is the rare large grain. In the outer solar system its number rests on extrapolating a measured small-grain density over five decades of mass with an assumed index: the choice of index alone moves the count by a factor of about 30. The model interstellar mass density (core plus extrapolated tail) is about 4x the Ulysses value in NOMINAL and about 60x in HIGH, so the large-grain tail, not the measured core, sets it."
+ },
+ "exposure_gaps": {
+  "class": "MODEL (lab/studies/mission-replay/results/dpa4.json, inputs_hash d9f05f0d9d3053e4); NOMINAL environment; zero credit",
+  "labels": {
+   "brow": "Brow (2 m stand-off), bow first",
+   "engine_fronts": "engine fronts (L4 loops lead), engine first",
+   "stern_disc": "rest of the stern disc, engine first",
+   "flip_side": "whole side in the flip (blades, hull, Brow edge)",
+   "eye_windows": "open EYE windows (grains above 100 J)"
+  },
+  "design_rule_expected_breaches": 0.1,
+  "rows": [
+   {
+    "scenario": "ref",
+    "title": "Reference leg",
+    "brow": 6714.0,
+    "engine_fronts": 21.32,
+    "stern_disc": 61.24,
+    "eye_windows": 0.6432,
+    "flip_side": 0.3538
+   },
+   {
+    "scenario": "narrow",
+    "title": "No protective mode",
+    "brow": 6715.0,
+    "engine_fronts": 20.09,
+    "stern_disc": 57.72,
+    "eye_windows": 0.607,
+    "flip_side": 0.3528
+   },
+   {
+    "scenario": "engine_out",
+    "title": "Engine out in braking",
+    "brow": 6714.0,
+    "engine_fronts": 21.32,
+    "stern_disc": 61.24,
+    "eye_windows": 0.6493,
+    "flip_side": 0.3538
+   },
+   {
+    "scenario": "power_loss",
+    "title": "Power loss in braking",
+    "brow": 6714.0,
+    "engine_fronts": 21.69,
+    "stern_disc": 62.31,
+    "eye_windows": 0.6389,
+    "flip_side": 0.3538
+   },
+   {
+    "scenario": "short",
+    "title": "Shortest leg, no coast",
+    "brow": 3631.0,
+    "engine_fronts": 11440.0,
+    "stern_disc": 32880.0,
+    "flip_side": 1590.0,
+    "eye_windows": 833.4
+   },
+   {
+    "scenario": "inbound",
+    "title": "Inbound through the Kuiper belt",
+    "brow": 3722.0,
+    "engine_fronts": 17240.0,
+    "stern_disc": 49530.0,
+    "eye_windows": 1209.0,
+    "flip_side": 1639.0
+   },
+   {
+    "scenario": "rating",
+    "title": "Drive rating 0.25 g (unverified load path)",
+    "brow": 8067.0,
+    "engine_fronts": 12.09,
+    "stern_disc": 34.74,
+    "eye_windows": 0.3718,
+    "flip_side": 0.3538
+   }
+  ]
+ }
+}

@@ -1,0 +1,19 @@
+id,claim,value,unit,evidence_class,source,where
+D1-01,"At 0.016 c Wayfarer moves 4,797 km every second.",4797,km/s,CANON,mission.target_speed (LOCKED),examples.json speed_and_scale
+D1-02,"Every kilogram of dust it meets carries the energy of 2.75 million kilograms of TNT.",2.75e6,kg TNT per kg,THEORY,E = (gamma-1) m c^2,examples.json speed_and_scale
+D1-03,"Relativity changes that energy by only 0.02 %: the danger is speed, not relativity.",1.00019,ratio,THEORY,special relativity,examples.json speed_and_scale
+D1-04,"Each atom of a grain arrives with about 119 keV per nucleon, a million times a chemical bond.",119,keV per nucleon,THEORY,kinetic energy per atomic mass unit,examples.json speed_and_scale
+D1-05,"A grain 56 micrometres wide, lighter than a quarter of a microgram, carries 2.6 kJ: enough to punch through 5 mm of bare wall.",2645,J,EXTRAPOLATION,dust-impacts rules (Vertex T02/2.6),examples.json grain_table
+D1-06,"A 1 mm grain carries 15 MJ, as much as a 40 t truck at 99 km/h.",1.506e7,J,THEORY,kinetic energy,examples.json scale_illustrations
+D1-07,"The fastest dust ever made in a laboratory reached about 115 km/s; Wayfarer's dust arrives 42 times faster.",41.7,ratio,MEASURED,IMPACT dust accelerator [SHU12],examples.json hypervelocity_test_gap
+D1-08,"Space-station shields are tested near 7 km/s; at cruise each kilogram of dust carries 470,000 times more energy.",4.696e5,ratio,MEASURED test range + THEORY,Christiansen 2003 [CHR03],examples.json hypervelocity_test_gap
+D1-09,"Giotto met Halley's dust at 68 km/s behind a 1 mm aluminium bumper; one grain still tipped the probe's spin axis by about 1 degree.",1,degree,MEASURED,ESA Giotto [GIO],REPORT.md section 5
+D1-10,"Interstellar dust streams through the solar system at about 26 km/s; Ulysses measured its mass density at 2.1e-24 kg per cubic metre.",2.1e-24,kg/m3,MEASURED,Kruger & Strub 2015 [KS15],REPORT.md section 3
+D1-11,"New Horizons found more Kuiper-belt dust than models predicted, out to 55 AU.",55,AU,MEASURED,Doner et al. 2024 [SDC24],REPORT.md section 3
+D1-12,"Beyond Jupiter no grain larger than about 10 micrometres has ever been counted; the dangerous grains there are extrapolated.",10,um,MEASURED (absence),REPORT.md section 4,REPORT.md section 4
+D1-13,"How fast the number of grains falls with size is assumed, and that assumption alone changes the count of dangerous grains about 30 times.",30.4,ratio,EXTRAPOLATION,T02 model slopes 0.70 to 1.00,examples.json environment_scales
+D1-14,"Shattering, melting, vaporising or ionising a grain uses a few millionths of its energy and removes none of its momentum.",4.2e-6,share of kinetic energy,THEORY,conservation of momentum and energy,examples.json momentum_accounting
+D1-15,"A shield bumper does not stop a grain: it spreads the same energy over a larger area so the wall behind can survive it.",,,THEORY + MEASURED,Whipple shield principle [CHR03],REPORT.md section 5
+D1-16,"A natural dust grain carries a few volts of charge, far too little for any magnetic field to bend its path; only its ionised debris can be steered.",7.1e10,T m (56 um grain),THEORY,rigidity p/q,examples.json charge_and_rigidity
+D1-17,"A grain 1,000 km ahead arrives in a fifth of a second, and no instrument has yet shown it can see a single dark grain that far away.",0.21,s,THEORY + OPEN,REPORT.md section 4,examples.json speed_and_scale
+D1-18,"With no protection credit, every flight state of the reference leg still expects more breaching grains than the 0.1 design rule.",82.5,grains (stern in braking),EXTRAPOLATION (MODEL),DPA-4 replay dpa4.json,examples.json exposure_gaps
