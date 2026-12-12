@@ -2207,6 +2207,11 @@ utility row.
   is a remote camera: a fixed ship-frame eye and target per station (`show_me.camera`), shown from the stationary ship while the step
   is open; the walk resumes where the trainee stood. The open station stays in reach until 1.5 reaches; stations not yet learned are
   offered first.
+- **Worker shift (WF-6, #90).** On the default ring A start a generic worker climbs the crew tube (the goal panel shows apparent
+  gravity ω²r and the Coriolis push), crosses the drum into the trunk, lets go into free float (a 0.4 m/s push, PROTOTYPE), catches a
+  trunk handhold (rig `stages.trunk.handholds`), recovers onto the rail and checks in at the storeroom-port work station (PROTOTYPE
+  placement), held on; the trunk's hatch frames are colliders from `stages.trunk.hatch_frames`. Steps and profile persist in the
+  session ([LOCOMOTION.md](LOCOMOTION.md)); check `worker`.
 - **Check** (`-- --check-excursion`, WF_GODOT_EXCURSION, in `runtime-export`): both excursions driven through the player's own actions:
   the shut outer hatch and spine-port gate stop the body, the inner hatch refuses while the outer is open, a shut corridor door blocks a
   body walking into it, both circuits are walked completely (72 of 72 bins, out of the landing well onto the passage and back), the

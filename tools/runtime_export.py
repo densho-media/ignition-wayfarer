@@ -36,6 +36,10 @@ CHECKS = [
     # LOCO-001: Explore Interior on ring A's deck with the newcomer model (walk, run, jump, landing, camera); WF_GODOT_LOCOMOTION.
     dict(name='locomotion', args=['--fixed-fps', '60', 'res://scenes/excursion.tscn', '--quit-after', '60000', '--', '--check-locomotion'],
          scene='scenes/excursion.tscn', marker='"result":"PASS"'),
+    # WF-6 (#90): the worker's route from ring A's deck up the crew tube, through the drum into the trunk, free float, a handhold catch,
+    # recovery and the work station, by touch actions and desktop keys; WF_GODOT_WORKER.
+    dict(name='worker', args=['--fixed-fps', '60', 'res://scenes/excursion.tscn', '--quit-after', '60000', '--', '--check-worker'],
+         scene='scenes/excursion.tscn', marker='"result":"PASS"'),
     # SYS-001 Phase 0: the ring A CO2 model reproduces its reference; Ops at the ECLSS bay isolates and restores it; WF_GODOT_SYSTEMS.
     dict(name='systems', args=['--fixed-fps', '60', 'res://scenes/excursion.tscn', '--quit-after', '120000', '--', '--systems', '--check-systems'],
          scene='scenes/excursion.tscn', marker='"result":"PASS"'),

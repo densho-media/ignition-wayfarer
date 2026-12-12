@@ -24,6 +24,7 @@ var loads: Array = []                   # [{what, ms, reused}] the shared ship r
 var place := {}                         # {id, label, perspective, clock_s}: the nearest exported part to the visitor
 var arrived_from := {}                  # the place the last perspective was left from (the new perspective names it on arrival)
 var restored := false                   # the clock came back from the page's session store (a reload)
+var worker := {}                        # WF-6 (#90): the worker's shift steps and measured gravity profile (WfWorker), kept across perspectives
 
 var _ship: PackedScene
 var _manifest := {}
@@ -163,10 +164,11 @@ func _locate() -> void:
 ## window.wayfarerSession for the page and the checks, and the page's session store (the clock and place outlive a reload).
 func publish() -> void:
 	var rec := {"schema": SCHEMA, "clock_s": snappedf(clock_s, 0.01), "perspective": perspective, "place": place,
-		"arrived_from": arrived_from, "switches": switches, "loads": loads, "restored": restored, "parts": _index.size(), "locate_ms": snappedf(locate_ms, 0.1)}
+		"arrived_from": arrived_from, "switches": switches, "loads": loads, "restored": restored, "parts": _index.size(), "locate_ms": snappedf(locate_ms, 0.1),
+		"worker_steps": (worker.get("done", {}) as Dictionary).keys()}
 	WfWebPage.publish("wayfarerSession", rec)
 	if OS.has_feature("web") and Engine.has_singleton("JavaScriptBridge"):
-		var keep := JSON.stringify({"schema": SCHEMA, "clock_s": rec["clock_s"], "place": place, "switches": switches.size()})
+		var keep := JSON.stringify({"schema": SCHEMA, "clock_s": rec["clock_s"], "place": place, "switches": switches.size(), "worker": worker})
 		JavaScriptBridge.eval("try { sessionStorage.setItem(%s, %s); } catch (e) {}" % [JSON.stringify(STORE), JSON.stringify(keep)], true)
 
 func _restore() -> void:
@@ -176,4 +178,5 @@ func _restore() -> void:
 	var d = JSON.parse_string(str(raw)) if raw != null and str(raw) != "" else null
 	if d is Dictionary and int(d.get("schema", 0)) == SCHEMA:
 		clock_s = maxf(0.0, float(d.get("clock_s", 0.0)))
+		worker = d.get("worker", {}) if d.get("worker", {}) is Dictionary else {}
 		restored = true

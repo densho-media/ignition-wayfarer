@@ -27,6 +27,7 @@ const LADDER_LOOK_DOWN := 0.5    # LOCO-003: forward descends the ladder only wi
 const LOOK_SENS := 0.0035
 const EYE_UP := 0.62             # eye above the body centre, along the body axis (display)
 const STATION_MOVE_S := 4.0      # PROTOTYPE display: the station's stand-off move at undock / dock
+const FLOAT_PUSH_DV := 0.4       # WF-6 PROTOTYPE: a gentle push off a trunk rail into free float (m/s; DYN-024's 1.0 m/s is a test value, not a habit)
 
 var manifest: Dictionary
 var rig: Dictionary
@@ -106,6 +107,7 @@ var shared_air: WfSharedAir = null   # Deadship DS-2B "Shared Air" (`--shared-ai
 var shared_air_check: WfSharedAirCheck = null
 var ship_ops: WfShipOps = null   # Deadship DS-2C "Borrowed Air" / DS-3 "Dark Bus" (`--borrowed-air`, `--dark-bus`): owns `equipment` (its bay and console)
 var ship_ops_check: WfShipOpsCheck = null
+var worker_check: WfWorkerCheck = null
 # LOCO-001 (docs/LOCOMOTION.md): the start (RING: on ring A's deck with the rings turning, the default; STATION: the full excursion from the
 # development station), the trainee's visible MPFB body and its locomotion on the decks.
 var start_mode := "RING"
@@ -118,6 +120,8 @@ var cam_target := Vector3.INF
 var cam_clipped := 0.0             # how far the camera was pulled in by geometry in the last frame (m)
 var resets := 0
 var cam_close := false             # the follow camera had no room this frame (the view fell back to the eyes)
+var worker: WfWorker = null        # WF-6 (#90): the generic worker's shift route on the default ring start
+var handholds: Array = []          # WF-6: the trunk's marked handholds (rig dynamics.stages.trunk.handholds) a free-floating hand closes on
 
 ## EVA Operations (EVA-OPS-001) is a sibling scene: `-- --eva` (native) or `#exterior` (`#eva`) on the browser page, the Explore
 ## Exterior experience, opens it instead of the walk (WfWebPage).
@@ -254,6 +258,8 @@ func _ready() -> void:
 			push_error("SYS-001: the runtime CO2 model does not reproduce its reference: %s" % str(equipment.air.errors))
 		elif equipment.ready():
 			say("SYSTEMS PROOF (simulation): ring A's CO2-removal unit lives in the sector 3 ECLSS bay. Walk there and press %s." % key("exc.ops"))
+	if start_mode == "RING" and equipment == null and deadship == null and shared_air == null and ship_ops == null:
+		worker = WfWorker.new(self)
 	WfInput.context = "excursion"
 	WfInput.touch_provider = touch_state            # MOB-001: the stick, the look drag and the contextual buttons on a touch device
 	tree_exiting.connect(func(): WfInput.touch_provider = Callable(); WfInput.release_touch())
@@ -284,6 +290,9 @@ func _ready() -> void:
 	elif "--check-ship-ops" in OS.get_cmdline_user_args():
 		ship_ops_check = WfShipOpsCheck.new()
 		ship_ops_check.run(self)
+	elif "--check-worker" in OS.get_cmdline_user_args():
+		worker_check = WfWorkerCheck.new()
+		worker_check.run(self)
 
 # ---- package ---------------------------------------------------------------------------------------------------------------------------------
 
@@ -400,6 +409,17 @@ func _build_world() -> void:
 	for k in 2:
 		open.append("Crew_Port_%d_%d" % [k + 1, int(stages["circuit"]["RING_" + "AB"[k]]["landing_sector"])])
 	builder.trunk(stages["trunk"], open)
+	builder.hatch_frames(stages["trunk"].get("hatch_frames", []))
+	for hh in stages["trunk"]["handholds"]:
+		var h := WfHandhold.new()
+		h.anchor_id = str(hh["anchor_id"])
+		h.seg_a = WfLine.g(hh["rail_start"])
+		h.seg_b = WfLine.g(hh["rail_end"])
+		h.anchor_local = (h.seg_a + h.seg_b) * 0.5
+		h.collision_layer = 0                 # a grip anchor only: the rail itself is too thin to matter to the capsule
+		h.collision_mask = 0
+		world.add_child(h)
+		handholds.append(h)
 	hatch_colliders = builder.boarding(stages["boarding"], float(stages["trunk"]["clear_radius_m"]))
 	for h in stages["boarding"]["hatches"]:
 		hatch[h["id"]] = {"value": 0.0, "target": 0.0, "gate": [float(h["s"][0]), float(h["s"][1])], "kind": h["kind"]}
@@ -550,6 +570,9 @@ func _character() -> void:
 ## Coriolis; no other gravity exists. The ladder (E) leads back up into the full excursion.
 func _ring_start() -> void:
 	ctl = WfModeController.new(dyn, WfFrameField.new(dyn, "SHIP", "DOCKED"), "COAST")
+	# WF-6: the rings' phase follows the session clock, so the spin the worker sees outside continues across a perspective switch
+	for k in 2:
+		frames[ring_ids[k]]["angle"] = fposmod(float(frames[ring_ids[k]]["rate"]) * WfSession.clock_s, TAU)
 	station_offset = 1.0
 	station_target = 1.0
 	var w: float = ctl.omega_full(0)
@@ -693,7 +716,11 @@ func _unhandled_input(e: InputEvent) -> void:
 		"exc.use": use()
 		"exc.ops": ops()
 		"exc.view": view_out = not view_out
-		"exc.jump": jump_queued = true
+		"exc.jump":
+			if move == "WALK":
+				jump_queued = true
+			else:
+				float_push()
 		"exc.reset": training_reset()
 		"exc.eva":
 			WfSession.switch("exterior")             # WF-5: one session; the clock, the loaded ship and the place carry over
@@ -741,8 +768,12 @@ func _physics_process(dt: float) -> void:
 	_step_closures(dt)
 	if move == "LINE":
 		_step_line(dt)
+	elif move == "FLOAT":
+		_step_float(dt)
 	else:
 		_step_walk(dt)
+	if worker != null:
+		worker.step()
 	_record()
 
 func _step_modes(dt: float) -> void:
@@ -1089,6 +1120,12 @@ func _step_walk(dt: float) -> void:
 ## E: the nearest thing in reach, in this order: the drum's transfer cycle at the restraint pose; a line closure ahead (or the airlock's other
 ## hatch, when the rule needs it shut first); the trunk's ring B branch; a corridor or sector door; the ladder foot in a landing well.
 func use() -> String:
+	if move == "FLOAT":
+		return _float_use()
+	if worker != null and worker.station_in_reach():
+		var r := worker.use_station()
+		say(r)
+		return "work station"
 	if move == "LINE":
 		if line.zone != "SHIP" and absf(ls - float(line.marks["hold"])) < 1e-6 and absf(lv) < 1e-9:
 			return _cycle_drum(WfFrames.ring_index(line.zone))
@@ -1321,9 +1358,84 @@ func ops() -> String:
 		return "DOCKED"
 	return ""
 
+# ---- free float (WF-6, #90) ---------------------------------------------------------------------------------------------------------------
+
+## Where a push into free float is offered: holding still or moving on the trunk's line inside Wayfarer (the SHIP frame), with no field to
+## speak of (drive off) and no operating change running (an occupant is then to be secured on the rail); or holding a handhold afloat.
+func float_push_label() -> String:
+	if move == "FLOAT":
+		return "Push off" if actor.grip != null else ""
+	if move == "LINE" and line.id == "BOARD" and where() == "trunk" and not ctl.busy() and not ctl.drive_on and not coasting:
+		return "Let go"
+	return ""
+
+## Space / Jump off the walk: let go of the trunk's rail with a push along the view, or push off a gripped handhold. The push is the only
+## input that changes the body's motion in free fall (DYN-016): it is an impulse m dv through the centre of mass, so it adds no spin.
+func float_push() -> String:
+	var lbl := float_push_label()
+	var dir := -look_basis().z
+	if lbl == "":
+		if move == "FLOAT":
+			say("Nothing to push from: in free fall only a push from a hold changes your motion. Catch a rail (%s)." % key("exc.use"))
+		elif move == "LINE":
+			say("Let go only in Wayfarer's trunk, with the drive off and no operating change running.")
+		return ""
+	if lbl == "Push off":
+		actor.push(dir, float(actor.profile["mass_kg"]) * FLOAT_PUSH_DV, Vector3.ZERO)
+		_log("float", {"push": _vec(dir), "dv": FLOAT_PUSH_DV})
+		return "push off"
+	var v := line.tangent(ls) * lv + dir * FLOAT_PUSH_DV
+	move = "FLOAT"
+	coasting = false
+	lv = 0.0
+	actor.off_ladder()
+	actor.release()
+	field.set_state("SHIP", ctl.mode)
+	actor.linear_velocity = v
+	actor.angular_velocity = Vector3.ZERO
+	PhysicsServer3D.body_set_state(actor.get_rid(), PhysicsServer3D.BODY_STATE_LINEAR_VELOCITY, v)
+	PhysicsServer3D.body_set_state(actor.get_rid(), PhysicsServer3D.BODY_STATE_ANGULAR_VELOCITY, Vector3.ZERO)
+	_log("float", {"let_go": _vec(actor.global_position), "v": _vec(v)})
+	say("Free float: you drift at %.2f m/s and nothing will slow you. Catch a rail (%s) to stop." % [v.length(), key("exc.use")])
+	return "let go"
+
+func _step_float(_dt: float) -> void:
+	ls = line.nearest_s(actor.global_position)          # the view keeps the trunk line's reference (its up), not the body's attitude
+	lv = 0.0
+	if cmd_override == INF and absf(WfInput.strength("player.move_forward") - WfInput.strength("player.move_back")) > 0.1:
+		prompt = "No thrust in free fall: push off a hold (%s) or catch a rail (%s)." % [key("exc.jump"), key("exc.use")]
+
+## E afloat: catch the nearest handhold in reach (the grip stops the body; the hand takes m v), or, holding one, the work station in reach
+## or back onto the trunk's line (the hands draw the body onto it at the line's pace, as from the ladder foot).
+func _float_use() -> String:
+	if actor.grip == null:
+		var hh := actor.nearest_reachable(handholds)
+		if hh == null:
+			say("No handhold within reach (%.2f m): you keep drifting at %.2f m/s." % [actor.reach(), actor.linear_velocity.length()])
+			return ""
+		var speed := actor.linear_velocity.length()
+		actor.grab(hh)
+		var j := float(actor.profile["mass_kg"]) * speed
+		_log("float", {"catch": hh.anchor_id, "speed": snappedf(speed, 0.001), "impulse": snappedf(j, 0.01)})
+		if worker != null:
+			worker.on_catch(hh.anchor_id, speed, j)
+		say("Caught %s at %.2f m/s: your hand took %.0f N s to stop you." % [hh.anchor_id.replace("_", " "), speed, j])
+		return "catch " + hh.anchor_id
+	if worker != null and worker.station_in_reach():
+		say(worker.use_station())
+		return "work station"
+	actor.release()
+	enter_line("BOARD", lines["BOARD"].nearest_s(actor.global_position), false)
+	if worker != null:
+		worker.on_recover()
+	say("Back on the trunk's rail: hand over hand again (%s/%s)." % [key("player.move_forward"), key("player.move_back")])
+	return "recover"
+
 # ---- display ---------------------------------------------------------------------------------------------------------------------------------
 
 func _frame_pivot() -> Dictionary:
+	if move == "FLOAT":
+		return frames["STATIONARY"]
 	if move == "WALK":
 		return frames[ring_ids[WfFrames.ring_index(walk_zone)]]
 	if line.zone == "SHIP":
@@ -1358,6 +1470,8 @@ func _process(dt: float) -> void:
 			rec["sharedAir"] = shared_air.record()
 		if ship_ops != null:
 			rec["shipOps"] = ship_ops.record()
+		if worker != null:
+			rec["worker"] = worker.record()
 		WfWebPage.publish("wayfarerWalk", rec)
 	var rc: Dictionary = learning.remote_camera() if learning != null else {}
 	var f: Dictionary = _frame_pivot() if rc.is_empty() else frames["STATIONARY"]     # a station's remote camera rides the stationary ship
@@ -1393,6 +1507,12 @@ func _body_visual(up: Vector3) -> void:
 	if move == "WALK":
 		loco.animate(get_process_delta_time())
 		body_vis.transform = loco.model_transform()
+		return
+	if move == "FLOAT":                                # WF-6: the free body's own attitude (no field defines an up)
+		var bb := actor.global_transform.basis.orthonormalized()
+		body_vis.transform = Transform3D(bb, actor.global_position - bb.y * float(actor.profile["height_m"]) * 0.5)
+		if char_rig != null and char_rig.ok:
+			char_rig.play("fall", 0.5, 0.4)
 		return
 	var t := line.tangent(ls)
 	var fwd := t - up * t.dot(up)
@@ -1828,6 +1948,8 @@ func key(id: String) -> String:
 	return "[" + WfInput.label(id) + "]"
 
 func where() -> String:
+	if move == "FLOAT":
+		return "trunk"
 	if move == "WALK":
 		return "ring " + walk_zone.right(1)
 	if line.id == "BOARD":
@@ -1863,6 +1985,8 @@ func _goal_text() -> String:
 		return "STATION. Wayfarer is undocked; the station hatch stays shut until it docks again."
 	if w == "airlock":
 		return "AIRLOCK. The two hatches are never open together: close the outer hatch behind you, open the inner hatch (%s), then float on into the trunk." % key("exc.use")
+	if worker != null and not ctl.busy() and not w in ["station", "airlock"]:
+		return worker.goal_text()
 	if ctl.busy():
 		return "OPERATIONS %s -> %s: %s. Hold still on the rail (you are an occupant to be secured)." % [ctl.mode, ctl.target, ", ".join(ctl.queue)]
 	if move == "WALK":
@@ -1905,6 +2029,12 @@ func _goal_text() -> String:
 
 ## The short label of what E (the Use button) works now, "" when nothing is in reach (the same order as use()).
 func use_label() -> String:
+	if move == "FLOAT":
+		if actor.grip != null:
+			return "Use · work station" if worker != null and worker.station_in_reach() else "Use · back to the rail"
+		return "Use · catch rail" if actor.nearest_reachable(handholds) != null else ""
+	if worker != null and worker.station_in_reach():
+		return "Use · work station"
 	if move == "LINE":
 		if line.zone != "SHIP" and absf(ls - float(line.marks["hold"])) < 1e-6 and absf(lv) < 1e-9:
 			return "Use · cycle drum"
@@ -1944,6 +2074,8 @@ func touch_state() -> Dictionary:
 		acts.append(["exc.use", u, "primary_game"])
 	if move == "WALK":
 		acts.append(["exc.jump", "Jump", "game"])     # LOCO-003: the phone had no jump; running is the stick pushed to its rim
+	elif float_push_label() != "":
+		acts.append(["exc.jump", float_push_label(), "game"])     # WF-6: let go / push off in the trunk
 	if ship_ops != null:
 		if ship_ops.ops_label() != "":
 			acts.append(["exc.ops", ship_ops.ops_label(), "game"])
@@ -1958,7 +2090,7 @@ func touch_state() -> Dictionary:
 	if move == "LINE" and line.id == "BOARD" and ls > float(hatch["OUTER_HATCH"]["gate"][1]) and not ctl.busy():
 		acts.append(["exc.ops", "Ops · undock" if ctl.mode == "DOCKED" else "Ops · dock", "game"])
 	acts.append(["exc.view", "View", "nav"])
-	return {"move": "1d" if move == "LINE" else "2d", "look": true, "actions": acts, "utility": [["exc.map", "Map"], ["exc.eva", "Outside"]],
+	return {"move": "1d" if move == "LINE" else ("" if move == "FLOAT" else "2d"), "look": true, "actions": acts, "utility": [["exc.map", "Map"], ["exc.eva", "Outside"]],
 		"stick_hint": ("climb / down" if on_ladder() else "up / down") if move == "LINE" else "move · rim runs",
 		"probe": touch_probe, "panels": [hud_goal, hud_prompt, ring_map] + ([_page()] if _page() != null else [])}
 
@@ -1982,6 +2114,14 @@ func _prompt_text() -> String:
 			out.append("%s cycle the transfer drum" % key("exc.use"))
 		if coasting:
 			out.append("coasting %.2f m/s (no rail in reach)" % absf(lv))
+		if float_push_label() != "":
+			out.append("%s let go" % key("exc.jump"))
+	elif move == "FLOAT":
+		if use_label() != "":
+			out.append("%s %s" % [key("exc.use"), use_label().trim_prefix("Use · ")])
+		if float_push_label() != "":
+			out.append("%s push off" % key("exc.jump"))
+		out.append("drifting %.2f m/s" % actor.linear_velocity.length() if actor.grip == null else "holding %s" % actor.grip.anchor_id)
 	else:
 		var d := _walk_target()
 		var ls_i := _learning_in_reach()
@@ -2033,6 +2173,8 @@ func _update_hud() -> void:
 		var rec: Dictionary = progress[r]
 		lines_out.append("%s  %s board  %s circuit (%d%%)  %s back aboard the station" % [("Ring A" if r == "RING_A" else "Ring B"),
 			"[x]" if rec["boarded"] else "[ ]", "[x]" if rec["circuit"] else "[ ]", int(100.0 * rec["bins"].count(1) / BINS), "[x]" if rec["returned"] else "[ ]"])     # ASCII: the web font has no ballot boxes
+	if worker != null:
+		lines_out.append_array(worker.lines())
 	if learning != null and not learning.stations.is_empty() and not training_only:
 		lines_out.append("Learning points %d/%d (ring A)" % [learning.done.size(), learning.stations.size()])
 	if equipment != null:
@@ -2059,5 +2201,5 @@ func _update_hud() -> void:
 	var rings := "rings %s %.0f %%" % [ctl.ring_state, 100.0 * ctl.spin_frac]
 	var drums := "drums A %s, B %s" % [drum[0]["mode"], drum[1]["mode"]]
 	hud_status.text = "SIMULATION_ONLY · PROTOTYPE geometry · %s · %s · field %.3f g · mode %s · %s · %s · %s%s" % [where(),
-		"walking" if move == "WALK" else ("coasting" if coasting else "hand over hand"), g, ctl.mode, rings, drums,
+		"walking" if move == "WALK" else ("free float" if move == "FLOAT" else ("coasting" if coasting else "hand over hand")), g, ctl.mode, rings, drums,
 		"station docked" if ctl.docked else "station stand-off (display)", " · ramp x%d time-lapse" % int(TIMELAPSE) if ctl.busy() else ""]

@@ -155,10 +155,10 @@ const SCENE_ACTIONS := [
 		["body.drop_tool", "Drop the tool", [KEY_T], "Drop a tool on a ring deck and watch where it lands (Coriolis)."]]],
 	[["body", "demo"], [["body.view", "View from outside", [KEY_V], "Switch between first person and a view of the body from outside."]]],
 	# EXC-001: the station-to-ring excursion (one continuous player-controlled run; the moves are player.move_*).
-	[["excursion"], [["exc.use", "Use / operate", [KEY_E], "Operate what is in reach: a hatch or door, the transfer drum's cycle at its restraint station, the ladder foot, the trunk's ring B branch; in Deadship training, inspect equipment or take and fit a part.", [{"t": "joyb", "b": JOY_BUTTON_X}]],
+	[["excursion"], [["exc.use", "Use / operate", [KEY_E], "Operate what is in reach: a hatch or door, the transfer drum's cycle at its restraint station, the ladder foot, the trunk's ring B branch, the trunk work station; floating free, catch a handrail, then back to the rail; in Deadship training, inspect equipment or take and fit a part.", [{"t": "joyb", "b": JOY_BUTTON_X}]],
 		["exc.ops", "Ship operations", [KEY_O], "At a trunk panel: ask Wayfarer to undock and spin up its rings, or to spin down, lock and dock. At equipment that has an operating state (the systems proof, Deadship training): isolate or restore it, or start a stability watch.", [{"t": "joyb", "b": JOY_BUTTON_Y}]],
 		["exc.view", "Camera: third / first person", [KEY_C, KEY_V], "Switch between the third-person follow camera and the trainee's own eyes."],
-		["exc.jump", "Jump", [KEY_SPACE], "On a ring deck: jump. The legs give one push; then spin gravity and the Coriolis effect carry you until the deck stops you.", [{"t": "joyb", "b": JOY_BUTTON_RIGHT_SHOULDER}], "press",
+		["exc.jump", "Jump", [KEY_SPACE], "On a ring deck: jump. The legs give one push; then spin gravity and the Coriolis effect carry you until the deck stops you. In the trunk: let go of the rail, or push off a handrail, into free float.", [{"t": "joyb", "b": JOY_BUTTON_RIGHT_SHOULDER}], "press",
 			{"setup": ["interior"], "ask": "jump"}],
 		["exc.run", "Run", [KEY_SHIFT], "Hold while walking forward on a ring deck to run (LOCO-001; the feet's friction limits how fast you speed up).", [{"t": "joyb", "b": JOY_BUTTON_LEFT_STICK}], "hold",
 			{"setup": ["interior"], "ask": "run (held while you walk forward)"}],
