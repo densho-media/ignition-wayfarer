@@ -56,6 +56,14 @@ try {
   await page.goto(new URL(`play/${entry}?arg=--&arg=--touch-probe#helm`, page.url()).href, { waitUntil: 'commit' });
   await until(() => window.wayfarerTouch?.scene?.scene === 'helm', 900000);
   rec.helm_ready_s = (Date.now() - t0) / 1000;
+  for (let k = 0; k < 4; k++) {                     // the first-visit touch welcome, as session_bench.mjs taps it through
+    const st = await page.evaluate(() => window.wayfarerTouch || {});
+    const r = (st.panel || []).find(([t]) => String(t).startsWith('Start with tips'));
+    if (!r) break;
+    await sleep(800);
+    await tap(r[1][0] + r[1][2] / 2, r[1][1] + r[1][3] / 2);
+    await sleep(2500);
+  }
   for (let i = 0; i < 4; i++) { await press('helm.warp_up'); await sleep(600); }
   await sleep(5000);
   const end = Date.now() + MINUTES * 60000;

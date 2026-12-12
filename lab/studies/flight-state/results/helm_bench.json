@@ -1,0 +1,618 @@
+{
+ "date": "2026-12-12T23:43:54.992Z",
+ "class": "EMU+SW",
+ "profile": "phone 844x390 DPR 3, touch",
+ "minutes": 10,
+ "samples": [
+  {
+   "t_s": 43,
+   "fps": 7.5,
+   "warp": 10000,
+   "phase": "BURN 1",
+   "met_s": 39842.667,
+   "step_us": 54.8,
+   "lag_ticks": 0,
+   "pss_mb": 1042
+  },
+  {
+   "t_s": 53,
+   "fps": 7.5,
+   "warp": 10000,
+   "phase": "BURN 1",
+   "met_s": 61176,
+   "step_us": 65.1,
+   "lag_ticks": 0,
+   "pss_mb": 1019
+  },
+  {
+   "t_s": 63,
+   "fps": 7.6,
+   "warp": 10000,
+   "phase": "COAST",
+   "met_s": 102509.333,
+   "step_us": 65.5,
+   "lag_ticks": 0,
+   "pss_mb": 1007
+  },
+  {
+   "t_s": 74,
+   "fps": 7.4,
+   "warp": 10000,
+   "phase": "COAST",
+   "met_s": 142509.333,
+   "step_us": 61.5,
+   "lag_ticks": 0,
+   "pss_mb": 1003
+  },
+  {
+   "t_s": 84,
+   "fps": 7.6,
+   "warp": 10000,
+   "phase": "COAST",
+   "met_s": 163842.667,
+   "step_us": 65.9,
+   "lag_ticks": 0,
+   "pss_mb": 956
+  },
+  {
+   "t_s": 94,
+   "fps": 7.6,
+   "warp": 10000,
+   "phase": "COAST",
+   "met_s": 205176,
+   "step_us": 54.7,
+   "lag_ticks": 0,
+   "pss_mb": 964
+  },
+  {
+   "t_s": 104,
+   "fps": 7.5,
+   "warp": 10000,
+   "phase": "COAST",
+   "met_s": 225176,
+   "step_us": 53,
+   "lag_ticks": 0,
+   "pss_mb": 951
+  },
+  {
+   "t_s": 114,
+   "fps": 7.4,
+   "warp": 10000,
+   "phase": "COAST",
+   "met_s": 266509.333,
+   "step_us": 60.4,
+   "lag_ticks": 0,
+   "pss_mb": 952
+  },
+  {
+   "t_s": 124,
+   "fps": 7.4,
+   "warp": 10000,
+   "phase": "COAST",
+   "met_s": 306509.333,
+   "step_us": 84.9,
+   "lag_ticks": 0,
+   "pss_mb": 953
+  },
+  {
+   "t_s": 134,
+   "fps": 7.4,
+   "warp": 10000,
+   "phase": "COAST",
+   "met_s": 327842.667,
+   "step_us": 63.1,
+   "lag_ticks": 0,
+   "pss_mb": 948
+  },
+  {
+   "t_s": 144,
+   "fps": 7.5,
+   "warp": 10000,
+   "phase": "COAST",
+   "met_s": 347842.667,
+   "step_us": 54.2,
+   "lag_ticks": 0,
+   "pss_mb": 954
+  },
+  {
+   "t_s": 154,
+   "fps": 7.6,
+   "warp": 10000,
+   "phase": "COAST",
+   "met_s": 389176,
+   "step_us": 56.6,
+   "lag_ticks": 0,
+   "pss_mb": 961
+  },
+  {
+   "t_s": 165,
+   "fps": 7.5,
+   "warp": 10000,
+   "phase": "COAST",
+   "met_s": 409176,
+   "step_us": 74.7,
+   "lag_ticks": 0,
+   "pss_mb": 967
+  },
+  {
+   "t_s": 175,
+   "fps": 7.5,
+   "warp": 10000,
+   "phase": "COAST",
+   "met_s": 430509.333,
+   "step_us": 92.1,
+   "lag_ticks": 0,
+   "pss_mb": 954
+  },
+  {
+   "t_s": 185,
+   "fps": 7.5,
+   "warp": 10000,
+   "phase": "COAST",
+   "met_s": 471842.667,
+   "step_us": 62.3,
+   "lag_ticks": 0,
+   "pss_mb": 950
+  },
+  {
+   "t_s": 195,
+   "fps": 7.6,
+   "warp": 10000,
+   "phase": "COAST",
+   "met_s": 493176,
+   "step_us": 71,
+   "lag_ticks": 0,
+   "pss_mb": 958
+  },
+  {
+   "t_s": 205,
+   "fps": 7.5,
+   "warp": 10000,
+   "phase": "COAST",
+   "met_s": 535842.667,
+   "step_us": 55.2,
+   "lag_ticks": 0,
+   "pss_mb": 956
+  },
+  {
+   "t_s": 216,
+   "fps": 7.5,
+   "warp": 10000,
+   "phase": "COAST",
+   "met_s": 577176,
+   "step_us": 50.9,
+   "lag_ticks": 0,
+   "pss_mb": 965
+  },
+  {
+   "t_s": 226,
+   "fps": 7.4,
+   "warp": 10000,
+   "phase": "COAST",
+   "met_s": 617176,
+   "step_us": 61.9,
+   "lag_ticks": 0,
+   "pss_mb": 957
+  },
+  {
+   "t_s": 236,
+   "fps": 7.5,
+   "warp": 10000,
+   "phase": "COAST",
+   "met_s": 638509.333,
+   "step_us": 61.8,
+   "lag_ticks": 0,
+   "pss_mb": 953
+  },
+  {
+   "t_s": 246,
+   "fps": 7.5,
+   "warp": 10000,
+   "phase": "COAST",
+   "met_s": 679842.667,
+   "step_us": 46.3,
+   "lag_ticks": 0,
+   "pss_mb": 955
+  },
+  {
+   "t_s": 257,
+   "fps": 7.6,
+   "warp": 10000,
+   "phase": "COAST",
+   "met_s": 701176,
+   "step_us": 51.9,
+   "lag_ticks": 0,
+   "pss_mb": 962
+  },
+  {
+   "t_s": 267,
+   "fps": 7.5,
+   "warp": 10000,
+   "phase": "BRAKING BURN",
+   "met_s": 742509.333,
+   "step_us": 66.5,
+   "lag_ticks": 0,
+   "pss_mb": 959
+  },
+  {
+   "t_s": 277,
+   "fps": 7.5,
+   "warp": 10000,
+   "phase": "BRAKING BURN",
+   "met_s": 763842.667,
+   "step_us": 68,
+   "lag_ticks": 0,
+   "pss_mb": 968
+  },
+  {
+   "t_s": 287,
+   "fps": 7.4,
+   "warp": 10000,
+   "phase": "MARS ORBIT",
+   "met_s": 805176,
+   "step_us": 47.3,
+   "lag_ticks": 0,
+   "pss_mb": 974
+  },
+  {
+   "t_s": 298,
+   "fps": 7.4,
+   "warp": 10000,
+   "phase": "MARS ORBIT",
+   "met_s": 846509.333,
+   "step_us": 48.6,
+   "lag_ticks": 0,
+   "pss_mb": 968
+  },
+  {
+   "t_s": 308,
+   "fps": 7.5,
+   "warp": 10000,
+   "phase": "MARS ORBIT",
+   "met_s": 867842.667,
+   "step_us": 49.9,
+   "lag_ticks": 0,
+   "pss_mb": 957
+  },
+  {
+   "t_s": 318,
+   "fps": 7.6,
+   "warp": 10000,
+   "phase": "MARS ORBIT",
+   "met_s": 887842.667,
+   "step_us": 45.8,
+   "lag_ticks": 0,
+   "pss_mb": 958
+  },
+  {
+   "t_s": 329,
+   "fps": 7.5,
+   "warp": 10000,
+   "phase": "MARS ORBIT",
+   "met_s": 930509.333,
+   "step_us": 60.9,
+   "lag_ticks": 0,
+   "pss_mb": 953
+  },
+  {
+   "t_s": 339,
+   "fps": 7.4,
+   "warp": 10000,
+   "phase": "MARS ORBIT",
+   "met_s": 950509.333,
+   "step_us": 58.8,
+   "lag_ticks": 0,
+   "pss_mb": 960
+  },
+  {
+   "t_s": 349,
+   "fps": 7.5,
+   "warp": 10000,
+   "phase": "MARS ORBIT",
+   "met_s": 991842.667,
+   "step_us": 62.5,
+   "lag_ticks": 0,
+   "pss_mb": 968
+  },
+  {
+   "t_s": 359,
+   "fps": 7.6,
+   "warp": 10000,
+   "phase": "MARS ORBIT",
+   "met_s": 1013176,
+   "step_us": 43.4,
+   "lag_ticks": 0,
+   "pss_mb": 956
+  },
+  {
+   "t_s": 369,
+   "fps": 7.6,
+   "warp": 10000,
+   "phase": "MARS ORBIT",
+   "met_s": 1053176,
+   "step_us": 52.6,
+   "lag_ticks": 0,
+   "pss_mb": 959
+  },
+  {
+   "t_s": 379,
+   "fps": 7.5,
+   "warp": 10000,
+   "phase": "MARS ORBIT",
+   "met_s": 1095842.667,
+   "step_us": 53.1,
+   "lag_ticks": 0,
+   "pss_mb": 960
+  },
+  {
+   "t_s": 390,
+   "fps": 7.4,
+   "warp": 10000,
+   "phase": "MARS ORBIT",
+   "met_s": 1137176,
+   "step_us": 53.6,
+   "lag_ticks": 0,
+   "pss_mb": 956
+  },
+  {
+   "t_s": 400,
+   "fps": 7.5,
+   "warp": 10000,
+   "phase": "MARS ORBIT",
+   "met_s": 1157176,
+   "step_us": 54.7,
+   "lag_ticks": 0,
+   "pss_mb": 964
+  },
+  {
+   "t_s": 410,
+   "fps": 7.6,
+   "warp": 10000,
+   "phase": "MARS ORBIT",
+   "met_s": 1198509.333,
+   "step_us": 125.6,
+   "lag_ticks": 0,
+   "pss_mb": 973
+  },
+  {
+   "t_s": 420,
+   "fps": 7.6,
+   "warp": 10000,
+   "phase": "MARS ORBIT",
+   "met_s": 1238509.333,
+   "step_us": 51.5,
+   "lag_ticks": 0,
+   "pss_mb": 959
+  },
+  {
+   "t_s": 430,
+   "fps": 7.4,
+   "warp": 10000,
+   "phase": "MARS ORBIT",
+   "met_s": 1258509.333,
+   "step_us": 48.4,
+   "lag_ticks": 0,
+   "pss_mb": 960
+  },
+  {
+   "t_s": 441,
+   "fps": 7.5,
+   "warp": 10000,
+   "phase": "MARS ORBIT",
+   "met_s": 1299842.667,
+   "step_us": 178.7,
+   "lag_ticks": 0,
+   "pss_mb": 959
+  },
+  {
+   "t_s": 451,
+   "fps": 7.5,
+   "warp": 10000,
+   "phase": "MARS ORBIT",
+   "met_s": 1341176,
+   "step_us": 52.9,
+   "lag_ticks": 0,
+   "pss_mb": 965
+  },
+  {
+   "t_s": 461,
+   "fps": 7.4,
+   "warp": 10000,
+   "phase": "MARS ORBIT",
+   "met_s": 1362509.333,
+   "step_us": 63.8,
+   "lag_ticks": 0,
+   "pss_mb": 972
+  },
+  {
+   "t_s": 472,
+   "fps": 7.5,
+   "warp": 10000,
+   "phase": "MARS ORBIT",
+   "met_s": 1405176,
+   "step_us": 57,
+   "lag_ticks": 0,
+   "pss_mb": 963
+  },
+  {
+   "t_s": 482,
+   "fps": 7.5,
+   "warp": 10000,
+   "phase": "MARS ORBIT",
+   "met_s": 1425176,
+   "step_us": 55.5,
+   "lag_ticks": 0,
+   "pss_mb": 962
+  },
+  {
+   "t_s": 492,
+   "fps": 7.6,
+   "warp": 10000,
+   "phase": "MARS ORBIT",
+   "met_s": 1466509.333,
+   "step_us": 48,
+   "lag_ticks": 0,
+   "pss_mb": 961
+  },
+  {
+   "t_s": 502,
+   "fps": 7.4,
+   "warp": 10000,
+   "phase": "MARS ORBIT",
+   "met_s": 1486509.333,
+   "step_us": 48,
+   "lag_ticks": 0,
+   "pss_mb": 969
+  },
+  {
+   "t_s": 513,
+   "fps": 7.4,
+   "warp": 10000,
+   "phase": "MARS ORBIT",
+   "met_s": 1527842.667,
+   "step_us": 55.3,
+   "lag_ticks": 0,
+   "pss_mb": 960
+  },
+  {
+   "t_s": 523,
+   "fps": 7.4,
+   "warp": 10000,
+   "phase": "MARS ORBIT",
+   "met_s": 1549176,
+   "step_us": 68,
+   "lag_ticks": 0,
+   "pss_mb": 960
+  },
+  {
+   "t_s": 533,
+   "fps": 7.4,
+   "warp": 10000,
+   "phase": "MARS ORBIT",
+   "met_s": 1590509.333,
+   "step_us": 48.2,
+   "lag_ticks": 0,
+   "pss_mb": 961
+  },
+  {
+   "t_s": 544,
+   "fps": 7.6,
+   "warp": 10000,
+   "phase": "MARS ORBIT",
+   "met_s": 1610509.333,
+   "step_us": 49.7,
+   "lag_ticks": 0,
+   "pss_mb": 969
+  },
+  {
+   "t_s": 554,
+   "fps": 7.4,
+   "warp": 10000,
+   "phase": "MARS ORBIT",
+   "met_s": 1651842.667,
+   "step_us": 61.1,
+   "lag_ticks": 0,
+   "pss_mb": 964
+  },
+  {
+   "t_s": 564,
+   "fps": 7.5,
+   "warp": 10000,
+   "phase": "MARS ORBIT",
+   "met_s": 1691842.667,
+   "step_us": 55.8,
+   "lag_ticks": 0,
+   "pss_mb": 973
+  },
+  {
+   "t_s": 574,
+   "fps": 7.4,
+   "warp": 10000,
+   "phase": "MARS ORBIT",
+   "met_s": 1713176,
+   "step_us": 48,
+   "lag_ticks": 0,
+   "pss_mb": 962
+  },
+  {
+   "t_s": 584,
+   "fps": 7.5,
+   "warp": 10000,
+   "phase": "MARS ORBIT",
+   "met_s": 1754509.333,
+   "step_us": 48,
+   "lag_ticks": 0,
+   "pss_mb": 964
+  },
+  {
+   "t_s": 594,
+   "fps": 7.5,
+   "warp": 10000,
+   "phase": "MARS ORBIT",
+   "met_s": 1795842.667,
+   "step_us": 42.8,
+   "lag_ticks": 0,
+   "pss_mb": 965
+  },
+  {
+   "t_s": 604,
+   "fps": 7.5,
+   "warp": 10000,
+   "phase": "MARS ORBIT",
+   "met_s": 1817176,
+   "step_us": 53.2,
+   "lag_ticks": 0,
+   "pss_mb": 962
+  },
+  {
+   "t_s": 615,
+   "fps": 7.5,
+   "warp": 10000,
+   "phase": "MARS ORBIT",
+   "met_s": 1859842.667,
+   "step_us": 56.6,
+   "lag_ticks": 0,
+   "pss_mb": 971
+  },
+  {
+   "t_s": 625,
+   "fps": 7.5,
+   "warp": 10000,
+   "phase": "MARS ORBIT",
+   "met_s": 1901176,
+   "step_us": 49.6,
+   "lag_ticks": 0,
+   "pss_mb": 980
+  },
+  {
+   "t_s": 635,
+   "fps": 7.5,
+   "warp": 10000,
+   "phase": "MARS ORBIT",
+   "met_s": 1921176,
+   "step_us": 64.3,
+   "lag_ticks": 0,
+   "pss_mb": 967
+  }
+ ],
+ "helm_ready_s": 4.817,
+ "to_walk_s": 4.93,
+ "to_helm_s": 4.07,
+ "continuity": {
+  "left_met_s": 1921176,
+  "back_met_s": 2034509.333,
+  "left_steps": 32024,
+  "back_steps": 33913,
+  "back_phase": "MARS ORBIT"
+ },
+ "fps": {
+  "min": 7.4,
+  "median": 7.5,
+  "max": 7.6
+ },
+ "pss_mb": {
+  "first": 1042,
+  "last": 967
+ },
+ "console_errors": []
+}

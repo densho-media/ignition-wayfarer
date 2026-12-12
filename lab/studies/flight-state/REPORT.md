@@ -142,6 +142,14 @@ Native check (`check_flight.gd`, runtime-export `flight`, headless, `--fixed-fps
 | Cost at 100,000x for 300 ticks | 27.8 steps per tick, 31 µs per step, tick median 1.5 ms, no lag |
 | Perspective switches helm ↔ walk ↔ helm ↔ EVA ↔ helm | 139-235 ms |
 
+Sustained, on an emulated phone (`helm_bench.mjs`, Chromium 844 x 390 CSS px at DPR 3, touch, SwiftShader on 4 container cores;
+EMU+SW, relative only; `results/helm_bench.json`): ten minutes at the helm at 10,000x through burn 1, coast, braking and the Mars
+orbit held 7.4-7.6 fps with no drift, 55 µs median per physics step, no flight lag, and 950-1,040 MB browser PSS with no growth.
+At that frame rate Godot's per-frame physics cap lets the mission clock run at about 3,200 s per wall second instead of 10,000; the
+flight stays exact because it steps on mission time, not on frames. Helm to walk 4.9 s, walk to helm 4.1 s, and back at the helm the
+flight had moved on 113,000 s in the Mars orbit. The browser walk check (CI) runs the same touch flow on every push: Helm, Warp + to
+10,000x, Inside while the ship flies on, Helm again to the same flight.
+
 The Python prototype of the port and the guidance (`guidance_proto.py`) gives the same: replay 2 mm, the deviated flight misses Mars by
 15.5 million km without guidance and arrives within 1 mm and 2 mm/s with it.
 
