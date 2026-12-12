@@ -1,0 +1,504 @@
+{
+ "pinned": {
+  "main": "4a4dc1f980ae306f57b6437201166d8f72def8d9",
+  "geometry_baseline": "baseline_hardening_reconcile_22 (diff 0)",
+  "docked_package": {
+   "wayfarer_docked.glb": "81a8fb79bfb3e23c03ea451aad1c4e0b785d9d904ecf1f266c35a89bba4ff988",
+   "manifest_docked.json": "a65320e81ca3eb4106c67aa90d73ea86724670c3ace2c989e6069724ae66e2a8",
+   "wf_sim_rig.json": "2d2df6023310264328cd0ef6466c86e128457c7769f164a48290c8dfd98a9b49",
+   "manifest_git_revision": null,
+   "manifest_triangles": 1828214
+  },
+  "play_entry": "walk-69b93f900451.html"
+ },
+ "views": {
+  "godot-ext-desk": {
+   "runs": 3,
+   "class": "SW (SwiftShader, 4-core cloud container); bytes, counters and memory are renderer independent",
+   "control_s": 2.54,
+   "engine_ready_s": 2.34,
+   "frame_p50_ms": 250,
+   "frame_p95_ms": 283.3,
+   "fps_mean": 3.9,
+   "pss_total_mb": 878.84,
+   "pss_renderer_mb": 457.08,
+   "pss_gpu_mb": 306.56,
+   "js_heap_mb": 11.77,
+   "bytes_local_mb": 82.4,
+   "requests": 4,
+   "end_state": {
+    "scale_3d": 1,
+    "fps": 4,
+    "mode": ""
+   },
+   "errors": []
+  },
+  "godot-ext-desk-setup": {
+   "runs": 3,
+   "class": "SW (SwiftShader, 4-core cloud container); bytes, counters and memory are renderer independent",
+   "control_s": 2.29,
+   "engine_ready_s": 2.25,
+   "frame_p50_ms": 250,
+   "frame_p95_ms": 266.7,
+   "fps_mean": 4.03,
+   "pss_total_mb": 808.74,
+   "pss_renderer_mb": 381.04,
+   "pss_gpu_mb": 312.17,
+   "js_heap_mb": 11.49,
+   "bytes_local_mb": 82.4,
+   "requests": 4,
+   "end_state": {
+    "scale_3d": 1,
+    "fps": 4,
+    "mode": ""
+   },
+   "errors": []
+  },
+  "godot-ext-phone": {
+   "runs": 1,
+   "class": "SW (SwiftShader, 4-core cloud container); bytes, counters and memory are renderer independent",
+   "control_s": 2.28,
+   "engine_ready_s": 2.25,
+   "frame_p50_ms": 266.7,
+   "frame_p95_ms": 283.3,
+   "fps_mean": 3.76,
+   "pss_total_mb": 965.8,
+   "pss_renderer_mb": 476.97,
+   "pss_gpu_mb": 372.96,
+   "js_heap_mb": 11.79,
+   "bytes_local_mb": 82.4,
+   "requests": 4,
+   "end_state": {
+    "scale_3d": 0.42,
+    "fps": 3,
+    "mode": "welcome"
+   },
+   "errors": []
+  },
+  "godot-int-desk": {
+   "runs": 1,
+   "class": "SW (SwiftShader, 4-core cloud container); bytes, counters and memory are renderer independent",
+   "control_s": 3.94,
+   "engine_ready_s": 2.1,
+   "frame_p50_ms": 216.7,
+   "frame_p95_ms": 233.4,
+   "fps_mean": 4.55,
+   "pss_total_mb": 842.27,
+   "pss_renderer_mb": 430.77,
+   "pss_gpu_mb": 297.22,
+   "js_heap_mb": 10.89,
+   "bytes_local_mb": 82.4,
+   "requests": 4,
+   "end_state": {
+    "scale_3d": 1,
+    "fps": 5,
+    "mode": ""
+   },
+   "errors": []
+  },
+  "godot-int-phone": {
+   "runs": 3,
+   "class": "SW (SwiftShader, 4-core cloud container); bytes, counters and memory are renderer independent",
+   "control_s": 4.02,
+   "engine_ready_s": 2.2,
+   "frame_p50_ms": 350,
+   "frame_p95_ms": 433.3,
+   "fps_mean": 2.8,
+   "pss_total_mb": 984.51,
+   "pss_renderer_mb": 470.34,
+   "pss_gpu_mb": 398.53,
+   "js_heap_mb": 13.39,
+   "bytes_local_mb": 82.4,
+   "requests": 4,
+   "end_state": {
+    "scale_3d": 0.35,
+    "fps": 2,
+    "mode": ""
+   },
+   "errors": []
+  },
+  "godot-int-phone-cpu4": {
+   "runs": 1,
+   "class": "SW (SwiftShader, 4-core cloud container); bytes, counters and memory are renderer independent",
+   "control_s": 10.71,
+   "engine_ready_s": 8.28,
+   "frame_p50_ms": 433.3,
+   "frame_p95_ms": 483.3,
+   "fps_mean": 2.33,
+   "pss_total_mb": 977.7,
+   "pss_renderer_mb": 466.89,
+   "pss_gpu_mb": 395.92,
+   "js_heap_mb": 13.15,
+   "bytes_local_mb": 82.4,
+   "requests": 4,
+   "end_state": {
+    "scale_3d": 0.35,
+    "fps": 3,
+    "mode": ""
+   },
+   "errors": []
+  },
+  "proto-ext-desk": {
+   "runs": 3,
+   "class": "SW (SwiftShader, 4-core cloud container); bytes, counters and memory are renderer independent",
+   "control_s": 1.5,
+   "engine_ready_s": null,
+   "frame_p50_ms": 416.7,
+   "frame_p95_ms": 533.3,
+   "fps_mean": 2.31,
+   "pss_total_mb": 560.62,
+   "pss_renderer_mb": 251.68,
+   "pss_gpu_mb": 211.41,
+   "js_heap_mb": 55.04,
+   "bytes_local_mb": 16.27,
+   "requests": 11,
+   "end_state": {
+    "info": {
+     "calls": 5337,
+     "triangles": 1806678,
+     "geometries": 2292,
+     "textures": 0,
+     "programs": 3
+    },
+    "scale": 0.6141249999999999,
+    "fps": 9.999999999999998,
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "webgpu": true
+   },
+   "errors": []
+  },
+  "proto-ext-phone": {
+   "runs": 1,
+   "class": "SW (SwiftShader, 4-core cloud container); bytes, counters and memory are renderer independent",
+   "control_s": 1.31,
+   "engine_ready_s": null,
+   "frame_p50_ms": 350,
+   "frame_p95_ms": 383.3,
+   "fps_mean": 2.81,
+   "pss_total_mb": 594.04,
+   "pss_renderer_mb": 281.21,
+   "pss_gpu_mb": 215.42,
+   "js_heap_mb": 79.36,
+   "bytes_local_mb": 16.27,
+   "requests": 11,
+   "end_state": {
+    "info": {
+     "calls": 5450,
+     "triangles": 1807828,
+     "geometries": 2490,
+     "textures": 0,
+     "programs": 3
+    },
+    "scale": 0.35,
+    "fps": 9.999999999999998,
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "webgpu": true
+   },
+   "errors": []
+  },
+  "proto-int-desk": {
+   "runs": 1,
+   "class": "SW (SwiftShader, 4-core cloud container); bytes, counters and memory are renderer independent",
+   "control_s": 1.54,
+   "engine_ready_s": null,
+   "frame_p50_ms": 300,
+   "frame_p95_ms": 649.9,
+   "fps_mean": 2.91,
+   "pss_total_mb": 488.59,
+   "pss_renderer_mb": 268.1,
+   "pss_gpu_mb": 122.25,
+   "js_heap_mb": 48.73,
+   "bytes_local_mb": 16.27,
+   "requests": 11,
+   "end_state": {
+    "info": {
+     "calls": 189,
+     "triangles": 279237,
+     "geometries": 163,
+     "textures": 0,
+     "programs": 3
+    },
+    "scale": 0.5220062499999999,
+    "fps": 9.999999999999998,
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "webgpu": true
+   },
+   "errors": []
+  },
+  "proto-int-phone": {
+   "runs": 3,
+   "class": "SW (SwiftShader, 4-core cloud container); bytes, counters and memory are renderer independent",
+   "control_s": 1.14,
+   "engine_ready_s": null,
+   "frame_p50_ms": 233.3,
+   "frame_p95_ms": 283.4,
+   "fps_mean": 4.12,
+   "pss_total_mb": 468.49,
+   "pss_renderer_mb": 238.52,
+   "pss_gpu_mb": 127.5,
+   "js_heap_mb": 25.94,
+   "bytes_local_mb": 16.27,
+   "requests": 11,
+   "end_state": {
+    "info": {
+     "calls": 269,
+     "triangles": 533597,
+     "geometries": 229,
+     "textures": 0,
+     "programs": 3
+    },
+    "scale": 0.35,
+    "fps": 9.999999999999998,
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "webgpu": true
+   },
+   "errors": []
+  },
+  "proto-int-phone-cpu4": {
+   "runs": 1,
+   "class": "SW (SwiftShader, 4-core cloud container); bytes, counters and memory are renderer independent",
+   "control_s": 2.65,
+   "engine_ready_s": null,
+   "frame_p50_ms": 266.6,
+   "frame_p95_ms": 316.7,
+   "fps_mean": 3.73,
+   "pss_total_mb": 465.67,
+   "pss_renderer_mb": 240.04,
+   "pss_gpu_mb": 127.08,
+   "js_heap_mb": 26.54,
+   "bytes_local_mb": 16.27,
+   "requests": 11,
+   "end_state": {
+    "info": {
+     "calls": 265,
+     "triangles": 531885,
+     "geometries": 227,
+     "textures": 0,
+     "programs": 3
+    },
+    "scale": 0.35,
+    "fps": 9.999999999999998,
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "webgpu": true
+   },
+   "errors": []
+  },
+  "proto-int-phone-draco": {
+   "runs": 1,
+   "class": "SW (SwiftShader, 4-core cloud container); bytes, counters and memory are renderer independent",
+   "control_s": 1.36,
+   "engine_ready_s": null,
+   "frame_p50_ms": 299.9,
+   "frame_p95_ms": 333.3,
+   "fps_mean": 3.34,
+   "pss_total_mb": 594.31,
+   "pss_renderer_mb": 360.78,
+   "pss_gpu_mb": 133.97,
+   "js_heap_mb": 31.83,
+   "bytes_local_mb": 9.22,
+   "requests": 17,
+   "end_state": {
+    "info": {
+     "calls": 269,
+     "triangles": 532796,
+     "geometries": 293,
+     "textures": 0,
+     "programs": 3
+    },
+    "scale": 0.35,
+    "fps": 9.999999999999998,
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "webgpu": true
+   },
+   "errors": []
+  },
+  "proto-int-phone-raw": {
+   "runs": 1,
+   "class": "SW (SwiftShader, 4-core cloud container); bytes, counters and memory are renderer independent",
+   "control_s": 1.19,
+   "engine_ready_s": null,
+   "frame_p50_ms": 233.4,
+   "frame_p95_ms": 283.4,
+   "fps_mean": 4.14,
+   "pss_total_mb": 507.18,
+   "pss_renderer_mb": 277.76,
+   "pss_gpu_mb": 131.23,
+   "js_heap_mb": 33.39,
+   "bytes_local_mb": 72.41,
+   "requests": 11,
+   "end_state": {
+    "info": {
+     "calls": 267,
+     "triangles": 532729,
+     "geometries": 297,
+     "textures": 0,
+     "programs": 3
+    },
+    "scale": 0.35,
+    "fps": 9.999999999999998,
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "webgpu": true
+   },
+   "errors": []
+  }
+ },
+ "payload_bytes": {
+  "godot": {
+   "play/engine-d85698ef7ee6.audio.position.worklet.js": {
+    "raw": 2973,
+    "gzip": 1167
+   },
+   "play/engine-d85698ef7ee6.audio.worklet.js": {
+    "raw": 7298,
+    "gzip": 2204
+   },
+   "play/engine-d85698ef7ee6.js": {
+    "raw": 279815,
+    "gzip": 68740
+   },
+   "play/engine-d85698ef7ee6.wasm": {
+    "raw": 39514754,
+    "gzip": 10114291
+   },
+   "play/walk-69b93f900451.html": {
+    "raw": 13053,
+    "gzip": 5176
+   },
+   "play/walk-69b93f900451.pck": {
+    "raw": 42593712,
+    "gzip": 36840698
+   }
+  },
+  "proto_code": {
+   "index.html": {
+    "raw": 1054,
+    "gzip": 599
+   },
+   "proto.js": {
+    "raw": 10298,
+    "gzip": 4104
+   },
+   "vendor/three/three.module.min.js": {
+    "raw": 691648,
+    "gzip": 171496
+   },
+   "vendor/three/addons/loaders/GLTFLoader.js": {
+    "raw": 110273,
+    "gzip": 23657
+   },
+   "vendor/three/addons/loaders/DRACOLoader.js": {
+    "raw": 13699,
+    "gzip": 4184
+   },
+   "vendor/three/addons/libs/meshopt_decoder.module.js": {
+    "raw": 24850,
+    "gzip": 6445
+   },
+   "vendor/three/addons/controls/OrbitControls.js": {
+    "raw": 32134,
+    "gzip": 6833
+   },
+   "assets/path.json": {
+    "raw": 10416,
+    "gzip": 2857
+   },
+   "assets/lights.json": {
+    "raw": 18652,
+    "gzip": 1786
+   }
+  },
+  "proto_docked-meshopt.glb": {
+   "raw": 15327152,
+   "gzip": 4769253
+  },
+  "proto_docked-draco.glb": {
+   "raw": 8024608,
+   "gzip": 3777935
+  },
+  "proto_docked-raw.glb": {
+   "raw": 71463852,
+   "gzip": 16317076
+  },
+  "proto_draco_decoder": {
+   "raw": 250876,
+   "gzip": 75095
+  }
+ },
+ "payload_totals": {
+  "godot_walk": {
+   "raw": 82411605,
+   "gzip": 47032276
+  },
+  "proto_meshopt": {
+   "raw": 16240176,
+   "gzip": 4991214
+  },
+  "proto_draco": {
+   "raw": 9188508,
+   "gzip": 4074991
+  },
+  "proto_code_only": {
+   "raw": 913024,
+   "gzip": 221961
+  }
+ },
+ "delivery_estimate_s": {
+  "class": "ESTIMATE from measured gzip bytes and stated link profiles",
+  "links": [
+   [
+    "slow 4G",
+    4.0,
+    150
+   ],
+   [
+    "typical 4G",
+    12.0,
+    70
+   ],
+   [
+    "fast 4G / 5G",
+    40.0,
+    40
+   ],
+   [
+    "home broadband",
+    100.0,
+    20
+   ]
+  ],
+  "rows": {
+   "slow 4G": {
+    "godot_walk": 94.7,
+    "proto_meshopt": 10.6,
+    "proto_draco": 8.7,
+    "proto_code_only": 1.0
+   },
+   "typical 4G": {
+    "godot_walk": 31.6,
+    "proto_meshopt": 3.6,
+    "proto_draco": 3.0,
+    "proto_code_only": 0.4
+   },
+   "fast 4G / 5G": {
+    "godot_walk": 9.6,
+    "proto_meshopt": 1.2,
+    "proto_draco": 1.0,
+    "proto_code_only": 0.2
+   },
+   "home broadband": {
+    "godot_walk": 3.8,
+    "proto_meshopt": 0.5,
+    "proto_draco": 0.4,
+    "proto_code_only": 0.1
+   }
+  }
+ },
+ "prep": {
+  "tool": "@gltf-transform/cli@4.2.1",
+  "times": {
+   "meshopt_s": 3.1,
+   "draco_s": 3.0
+  },
+  "lamps": 235
+ }
+}
