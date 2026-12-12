@@ -104,6 +104,8 @@ func refresh() -> void:
 	top.text = "EVA OPERATIONS · %s · %s · %s\nControl: %s · camera %s" % [
 		"TRAINING SIMULATION" if ops.training else "OPERATIONAL RULES (FLIGHT_EVA HOLD: simulation only)", md["label"],
 		"%.2f g" % float(md["accel_g"]), "ASTRONAUT" if ops.active == "suit" else "DRONE", ops.CAMS[ops.active][ops.cam_mode[ops.active]]]
+	if WfSession.flight_line() != "":
+		top.text += "\n" + WfSession.flight_line()             # WF-9: the ship flies on while the visitor is outside
 	# ---- astronaut
 	var feed := "drone vessels (docked; reserve isolated)" if ops.docked else ("RC-1 cartridge, then reserve" if ops.cartridge_seated != null else "suit reserve")
 	var lines := ["ASTRONAUT %s" % ("< CONTROL" if ops.active == "suit" else ""), "Status: " + ops.suit_status(), "Feed: " + feed]
@@ -203,6 +205,8 @@ func _refresh_compact() -> void:
 			d.global_position.distance_to(s.global_position)])
 	if s.gas_short:
 		lines.append("!! THRUSTERS STARVED: no gas in the feed")
+	if WfSession.flight_line() != "":
+		lines.append(WfSession.flight_line())                   # WF-9: the ship flies on while the visitor is outside
 	left.text = "\n".join(lines)
 	card.text = WfKeyText.rich(WfInspection.card(ops) if WfInspection.active() and not ops.scenario.running else ops.scenario.card())
 	left.position.y = card.position.y + card.get_combined_minimum_size().y + 4.0

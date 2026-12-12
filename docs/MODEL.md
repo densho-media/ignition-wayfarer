@@ -2223,6 +2223,16 @@ utility row.
   Luna Lift, by tug through Luna Harbor to Luna Yard, through yard inspection and installation (the shield step) to the proving ground
   and service, on the same exported geometry. No yard, freighter or position is modelled (canon leaves them OPEN); `[trace]` in
   `lab/studies/assembly-sequence/sequence.toml`.
+- **Fly while exploring (WF-9, #93).** The session holds the ship's flight (`godot/scripts/flight/flight_model.gd`), the #88 flight
+  state ported to the runtime and fed by `data/simulations/wf_flight_v1.json` (exported from `lab/studies/flight-state`): one
+  heliocentric float64 state on a fixed 60 s RK4 grid, planets on the scenario's Kepler orbits, the released ship mass, thrust and
+  exhaust speed. It advances every tick in every perspective at the helm's time warp (1x to 100,000x); the crew clock stays 1x. The
+  helm (`scenes/helm.tscn`, Helm on the walk's and EVA's top row, `#helm`) sets throttle (0-100 % at constant exhaust speed), course
+  (yaw and pitch offsets of the burn) and warp, and hands the burns to a guidance law (zero-effort miss to the #88 arrival point at
+  the arrival time). It shows the ship with the Sun, Earth, Mars and Jupiter drawn ship-centred at their true angular size
+  (`solar_view.gd`, also outside in EVA) and a map of the inner solar system. A spacewalk is held while the engine thrusts. The
+  distance test places the ship at Jupiter, 40 AU, 324 AU and 4.24 ly in sector coordinates with a marker 120 m ahead. CANDIDATE
+  flight; helm controls and guidance PROTOTYPE; check `flight`.
 - **Check** (`-- --check-excursion`, WF_GODOT_EXCURSION, in `runtime-export`): both excursions driven through the player's own actions:
   the shut outer hatch and spine-port gate stop the body, the inner hatch refuses while the outer is open, a shut corridor door blocks a
   body walking into it, both circuits are walked completely (72 of 72 bins, out of the landing well onto the passage and back), the

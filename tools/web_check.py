@@ -672,9 +672,53 @@ def session_leg(page, state, until, button, tap_at, centre, scene, record_check,
     page.screenshot(out / 'touch_walk_5_inside.png')
     metrics['session'] = {'outside_s': out_seconds, 'inside_s': back_seconds, 'switches': back.get('switches'), 'loads': back.get('loads'),
                           'locate_ms': [s0.get('locate_ms'), out_s.get('locate_ms'), back.get('locate_ms')]}
+    helm_leg(page, state, until, button, tap_at, centre, scene, record_check, need, out, metrics, sess, wait_sess)
     tap_at(page.centre_of('#exit'))
     home = page.wait("location.pathname.endsWith('/interior/') && document.readyState === 'complete' && !!document.querySelector('#wos-bar .wos-nav')", 60)
     record_check('session: Exit returns to the launcher under the ship line, navigation intact', home, at=page.js('location.pathname'))
+
+
+def helm_leg(page, state, until, button, tap_at, centre, scene, record_check, need, out, metrics, sess, wait_sess):
+    """WF-9 (#93): fly while exploring, on the phone. Helm (the walk's utility row) opens the helm; Warp + four times runs the mission
+    clock at 10,000x; Inside leaves the controls for the walk while the ship flies on; Helm again comes back to the same flight, its
+    mission time moved on by the warp. Behaviour and the helm's sustained frame rate (EMU+SW: relative only)."""
+    b = button(state(), 'exc.helm')
+    need('helm: Helm is a touch button of the walk', b, buttons=[x[0] for x in state().get('buttons', [])])
+    tap_at(centre(b[2]))
+    s = until(lambda s: scene(s).get('scene') == 'helm' and button(s, 'helm.warp_up'), 600)
+    h0 = wait_sess(lambda s_: s_.get('perspective') == 'helm' and s_.get('flight', {}).get('phase'), 60)
+    need('helm: the helm opens in the same session with the flight', s and h0, session=h0 or sess())
+    for _ in range(4):
+        tap_at(centre(button(state(), 'helm.warp_up')[2]))
+        time.sleep(0.6)
+    h1 = wait_sess(lambda s_: s_.get('flight', {}).get('warp') == 10000 and s_['flight']['met_s'] > h0['flight']['met_s'] + 20000, 60)
+    record_check('helm: Warp + runs the mission clock at 10,000x', h1, flight=(h1 or sess()).get('flight', {}))
+    fps = []
+    for _ in range(10):                                  # the helm's own frame counter over ~10 s at 10,000x
+        time.sleep(1.0)
+        fps.append((scene(state()) or {}).get('fps'))
+    page.screenshot(out / 'touch_walk_6_helm.png')
+    t_left = time.monotonic()
+    left = sess().get('flight', {})
+    tap_at(centre(button(state(), 'helm.inside')[2]))
+    s = until(lambda s: scene(s).get('scene') == 'excursion' and button(s, 'exc.helm'), 600)
+    w = wait_sess(lambda s_: s_.get('perspective') == 'interior' and s_.get('flight', {}).get('met_s', 0) > left.get('met_s', 0), 60)
+    record_check('helm: the ship flies on while the visitor walks', s and w, flight=(w or sess()).get('flight', {}))
+    time.sleep(3)
+    tap_at(centre(button(state(), 'exc.helm')[2]))
+    s = until(lambda s: scene(s).get('scene') == 'helm' and button(s, 'helm.warp_up'), 600)
+    back = wait_sess(lambda s_: s_.get('perspective') == 'helm', 60)
+    away = time.monotonic() - t_left
+    f0, f1 = left, (back or {}).get('flight', {})
+    moved = (f1.get('met_s', 0) - f0.get('met_s', 0))
+    record_check('helm: back at the helm, the same flight has moved on by the warp (no reset, no jump past the wall time)',
+                 back and f1.get('warp') == 10000 and 0 < moved <= 10000 * (away + 2) and f1.get('steps', 0) > f0.get('steps', 0),
+                 left=f0.get('met_s'), back=f1.get('met_s'), wall_s=round(away, 1), moved_s=moved)
+    page.screenshot(out / 'touch_walk_7_helm_back.png')
+    metrics['helm'] = {'fps_10000x': fps, 'step_us': f1.get('step_us'), 'lag_ticks': f1.get('lag_ticks'), 'away_s': round(away, 1),
+                       'moved_s': moved, 'class': 'EMU+SW'}
+    tap_at(centre(button(state(), 'helm.inside')[2]))
+    until(lambda s: scene(s).get('scene') == 'excursion' and button(s, 'exc.eva'), 600)
 
 
 def run_touch_walk(url, play_release, binary, sandbox, out, record_check, metrics, timeout=150):

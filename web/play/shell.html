@@ -84,9 +84,12 @@ const GODOT_THREADS_ENABLED = $GODOT_THREADS_ENABLED;
     exterior: { title: 'EXPLORE EXTERIOR', back: '../exterior/', hash: '#exterior',
                 hint: 'Your walking keys from Explore Interior carry over; you choose the keys still missing (turning and the magnetic boots). The key list on screen shows your keys; Controls (bottom left) shows and changes them.',
                 touch: 'Touch controls: the left stick thrusts (or walks on the boots), the right stick turns, buttons appear when they can act; Inside (top) returns to the walk in the same session; More holds the rest.' },
+    helm: { title: 'FLY THE SHIP', back: '../exterior/', hash: '#helm',
+            hint: 'Arrow keys: throttle and course; . and , : time warp; G: guidance. The ship flies on when you leave: F8 walks, F9 goes outside (in a coast). Right-drag turns the view.',
+            touch: 'Warp + speeds up the mission clock; Thr and the arrows change the burn; Guide flies to Mars. Inside and Outside (top) leave the helm while the ship flies on.' },
   };
   const touchFirst = matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches;
-  const experienceOf = h => /eva|exterior/i.test(h || '') ? 'exterior' : 'interior';
+  const experienceOf = h => /helm/i.test(h || '') ? 'helm' : (/eva|exterior/i.test(h || '') ? 'exterior' : 'interior');
   let experience = experienceOf(location.hash);
   function showExperience(name) {
     const x = EXPERIENCES[name] || EXPERIENCES.interior;
@@ -107,7 +110,7 @@ const GODOT_THREADS_ENABLED = $GODOT_THREADS_ENABLED;
                    '--strategy=purge', '--strategy=separate', '--strategy=separate_late', '--strategy=nocontain',
                    '--borrowed-air', '--dark-bus', '--check-ship-ops', '--strategy=borrow_fan_pump', '--strategy=relocate', '--strategy=cannibalize',
                    '--strategy=shed_dark_b', '--strategy=shed_economy', '--strategy=keep_garden', '--strategy=short_reserve',
-                   '--await-player'];   // SYS-001 / DS-1 / SYS-002 browser checks
+                   '--await-player', '--helm', '--check-flight'];   // SYS-001 / DS-1 / SYS-002 browser checks
   const asked = new URLSearchParams(location.search).getAll('arg');
   const args = asked.filter(a => ALLOWED.includes(a));
   function fail(err) {

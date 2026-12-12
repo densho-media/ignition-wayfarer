@@ -500,6 +500,18 @@ once by the first perspective (`WfSession.ship_scene()`, `manifest()`) and reuse
 (the walk's Outside touch button or `exc.eva`, EVA's Inside or `evaops.exit`). It publishes `window.wayfarerSession` every 2 s (clock,
 perspective, place, the place left from, switch times, loads); the `walk` part of `web_check.py` checks the round trip on a phone.
 
+**Flight and helm (WF-9, #93).** `WfSession.flight` (`scripts/flight/flight_model.gd`, `WfFlightModel`) is the ship's flight: it reads
+`generated/wf_flight_v1.json` (copied from `data/simulations/` by `runtime-export` and the web package; written by
+`python3 lab/studies/flight-state/runtime_scenario.py` from the #88 study), integrates on the scenario's fixed 60 s grid in float64
+and is advanced by `WfSession` every tick (`tick(dt)`: mission time += dt x warp, at most 48 steps a tick). Helm commands
+(`command_helm`) act from the next step not yet integrated and are logged at that grid time, so a flight depends only on its
+commands, never on the warp or the perspective. `sample()` interpolates for presentation; `rel_body()` gives a body relative to the
+ship in float64 (the floating origin); `save()`/`restore()` keep it in the session store at full precision. `scenes/helm.tscn`
+(`scripts/flight/helm.gd`, input context `helm`) is the third perspective (`WfSession.switch("helm")`, `exc.helm`, `evaops.helm`);
+`WfSession.eva_hold()` refuses the spacewalk while the engine thrusts. `solar_view.gd` draws the bodies, `flight_map.gd` the map,
+`distance_test.gd` the far-coordinate test. Check `flight` (`scripts/flight/check_flight.gd`, `res://scenes/helm.tscn -- --check-flight`,
+WF_GODOT_FLIGHT) in `runtime-export` and the web package; the `walk` part of `web_check.py` flies the helm leg on a phone.
+
 ## Cost-Efficient Design
 
 Wayfarer follows Cost-Efficient Design (CED; doctrine and adoption guide in the public

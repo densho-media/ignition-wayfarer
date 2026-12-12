@@ -2,12 +2,12 @@
 | Lab entry | |
 | --- | --- |
 | Kind | Study |
-| Status | ACTIVE (issue #88, WF-4 of program #84; nothing promoted, no production edit) |
+| Status | ACTIVE (issue #88, WF-4 of program #84; flown in the play build by #93, WF-9, as a CANDIDATE scenario; nothing promoted to canon) |
 | Question | Issue #88: can one engine-independent flight state carry G.U. WAYFARER 001 from an Earth parking orbit through departure, burn, coast, flip, braking and arrival in a Mars orbit, with consistent coordinates, units, clock and resource accounting, continuous across reference frames, repeatable without a renderer, unchanged by accelerated time, and still exact at a coordinate far beyond the planets? |
 | Model base | main 47f0a68; `data/architecture/fiji_crown.json` FICTIONAL_PRODUCTION, inputs_hash 3940e6e3b638701d (as the mission replay flies it); verified rating 21.77 MN (#22) |
 | Salvaged from | none |
 | Open owner questions | none blocking; E1-E3 in REPORT.md section 7 are inputs for later program pieces (#89, #93) |
-| Review | REPORT.md; data `results/flight.json` |
+| Review | REPORT.md (section 9 for the helm, #93); data `results/flight.json`, `data/simulations/wf_flight_v1.json` |
 
 # Headless flight from Earth to Mars (#88, WF-4)
 
@@ -39,3 +39,5 @@ library only, about 10 s), lab tests in `tests/` (outside CI). Lab code: the bui
   A guidance law is a later choice; this shows the state and the ledger close, not optimal steering.
 - Far from the Sun, positions are an integer sector (2^32 m cells) plus a float64 offset; presentation is float32 relative to a floating
   origin at the ship. Plain float64 metres keep 1 cm to about 300 AU and 2 m at one light-year.
+- #93 runtime: the Godot port integrates the single heliocentric frame (the reference of section 5), which matches the checkpoints to
+  1.5 cm in float64 and needs no frame handover; the player steers with throttle, a course offset and E-guidance to the fixed arrival.

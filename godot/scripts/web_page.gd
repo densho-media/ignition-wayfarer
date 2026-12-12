@@ -14,6 +14,8 @@ static func requested() -> String:
 		return ""
 	var h = JavaScriptBridge.eval("location.hash", true)
 	var s := String(h).to_lower() if h != null else ""
+	if s.contains("helm"):                       # WF-9 (#93): #helm, fly the ship
+		return "helm"
 	if s.contains("eva") or s.contains("exterior"):
 		return "exterior"
 	if s.contains("interior"):
