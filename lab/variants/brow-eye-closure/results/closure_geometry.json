@@ -1,0 +1,835 @@
+{
+ "added": {
+  "shield_truss": {
+   "area_m2": 484.877,
+   "count": 12,
+   "examples": [
+    "Truss_Spoke_02_aft",
+    "Truss_Spoke_02_diagonal",
+    "Truss_Spoke_02_fwd"
+   ],
+   "length_m": 404.065,
+   "source_refs": [
+    "bow_form"
+   ],
+   "statuses": [
+    "OPEN"
+   ]
+  },
+  "truss_node": {
+   "area_m2": 136.6,
+   "count": 40,
+   "examples": [
+    "Truss_Node_02_aft_Housing",
+    "Truss_Node_02_aft_Hub",
+    "Truss_Node_02_aft_R15"
+   ],
+   "length_m": 0.0,
+   "source_refs": [
+    "bow_form"
+   ],
+   "statuses": [
+    "OPEN"
+   ]
+  }
+ },
+ "added_names": [
+  "Truss_Node_02_aft_Housing",
+  "Truss_Node_02_aft_Hub",
+  "Truss_Node_02_aft_R15",
+  "Truss_Node_02_aft_R25",
+  "Truss_Node_02_aft_R35",
+  "Truss_Node_02_fwd_Housing",
+  "Truss_Node_02_fwd_Hub",
+  "Truss_Node_02_fwd_R15",
+  "Truss_Node_02_fwd_R25",
+  "Truss_Node_02_fwd_R35",
+  "Truss_Node_05_aft_Housing",
+  "Truss_Node_05_aft_Hub",
+  "Truss_Node_05_aft_R15",
+  "Truss_Node_05_aft_R25",
+  "Truss_Node_05_aft_R35",
+  "Truss_Node_05_fwd_Housing",
+  "Truss_Node_05_fwd_Hub",
+  "Truss_Node_05_fwd_R15",
+  "Truss_Node_05_fwd_R25",
+  "Truss_Node_05_fwd_R35",
+  "Truss_Node_08_aft_Housing",
+  "Truss_Node_08_aft_Hub",
+  "Truss_Node_08_aft_R15",
+  "Truss_Node_08_aft_R25",
+  "Truss_Node_08_aft_R35",
+  "Truss_Node_08_fwd_Housing",
+  "Truss_Node_08_fwd_Hub",
+  "Truss_Node_08_fwd_R15",
+  "Truss_Node_08_fwd_R25",
+  "Truss_Node_08_fwd_R35",
+  "Truss_Node_11_aft_Housing",
+  "Truss_Node_11_aft_Hub",
+  "Truss_Node_11_aft_R15",
+  "Truss_Node_11_aft_R25",
+  "Truss_Node_11_aft_R35",
+  "Truss_Node_11_fwd_Housing",
+  "Truss_Node_11_fwd_Hub",
+  "Truss_Node_11_fwd_R15",
+  "Truss_Node_11_fwd_R25",
+  "Truss_Node_11_fwd_R35",
+  "Truss_Spoke_02_aft",
+  "Truss_Spoke_02_diagonal",
+  "Truss_Spoke_02_fwd",
+  "Truss_Spoke_05_aft",
+  "Truss_Spoke_05_diagonal",
+  "Truss_Spoke_05_fwd",
+  "Truss_Spoke_08_aft",
+  "Truss_Spoke_08_diagonal",
+  "Truss_Spoke_08_fwd",
+  "Truss_Spoke_11_aft",
+  "Truss_Spoke_11_diagonal",
+  "Truss_Spoke_11_fwd"
+ ],
+ "counts": {
+  "added": 52,
+  "baseline": 885,
+  "candidate": 649,
+  "modified": 11,
+  "removed": 288,
+  "unchanged": 586
+ },
+ "method": "components/forward.py run twice on the released spec in one Blender session (BASELINE; CANDIDATE with forward_shield.wells -> [] and forward_shield.alternate -> None); objects compared by name and by a world-space vertex hash (1 mm)",
+ "modified": {
+  "Bumper_Plates_02": {
+   "area_after_m2": 886.8744,
+   "area_before_m2": 760.1627,
+   "kind": "bumper_plate",
+   "verts_after": 378,
+   "verts_before": 324
+  },
+  "Bumper_Plates_03": {
+   "area_after_m2": 844.7201,
+   "area_before_m2": 675.7706,
+   "kind": "bumper_plate",
+   "verts_after": 360,
+   "verts_before": 288
+  },
+  "Bumper_Plates_05": {
+   "area_after_m2": 844.7202,
+   "area_before_m2": 675.7705,
+   "kind": "bumper_plate",
+   "verts_after": 360,
+   "verts_before": 288
+  },
+  "Bumper_Plates_06": {
+   "area_after_m2": 886.8744,
+   "area_before_m2": 760.1627,
+   "kind": "bumper_plate",
+   "verts_after": 378,
+   "verts_before": 324
+  },
+  "Bumper_Plates_08": {
+   "area_after_m2": 886.8744,
+   "area_before_m2": 760.1627,
+   "kind": "bumper_plate",
+   "verts_after": 378,
+   "verts_before": 324
+  },
+  "Bumper_Plates_09": {
+   "area_after_m2": 844.7202,
+   "area_before_m2": 675.7706,
+   "kind": "bumper_plate",
+   "verts_after": 360,
+   "verts_before": 288
+  },
+  "Bumper_Plates_11": {
+   "area_after_m2": 844.7202,
+   "area_before_m2": 675.7706,
+   "kind": "bumper_plate",
+   "verts_after": 360,
+   "verts_before": 288
+  },
+  "Bumper_Plates_12": {
+   "area_after_m2": 886.8744,
+   "area_before_m2": 760.1627,
+   "kind": "bumper_plate",
+   "verts_after": 378,
+   "verts_before": 324
+  },
+  "Bumper_Sockets": {
+   "area_after_m2": 48.2159,
+   "area_before_m2": 42.728,
+   "kind": "bumper_socket",
+   "verts_after": 1968,
+   "verts_before": 1744
+  },
+  "Disruptor_Layer_01": {
+   "area_after_m2": 12763.1912,
+   "area_before_m2": 12625.5668,
+   "kind": "disruptor_layer",
+   "verts_after": 2496,
+   "verts_before": 2336
+  },
+  "Shield_Skin": {
+   "area_after_m2": 12410.0547,
+   "area_before_m2": 12337.3614,
+   "kind": "shield_skin",
+   "verts_after": 2400,
+   "verts_before": 2944
+  }
+ },
+ "modified_names": [
+  "Bumper_Plates_02",
+  "Bumper_Plates_03",
+  "Bumper_Plates_05",
+  "Bumper_Plates_06",
+  "Bumper_Plates_08",
+  "Bumper_Plates_09",
+  "Bumper_Plates_11",
+  "Bumper_Plates_12",
+  "Bumper_Sockets",
+  "Disruptor_Layer_01",
+  "Shield_Skin"
+ ],
+ "removed": {
+  "disruptor_post": {
+   "area_m2": 9.6,
+   "count": 8,
+   "examples": [
+    "Alt_Eye1_Post_01_in",
+    "Alt_Eye1_Post_01_out",
+    "Alt_Eye2_Post_01_in"
+   ],
+   "length_m": 16.0,
+   "source_refs": [
+    "eye_disruptor_layer"
+   ],
+   "statuses": [
+    "OPEN"
+   ]
+  },
+  "eye_baffle": {
+   "area_m2": 46.924,
+   "count": 12,
+   "examples": [
+    "EYE_Baffle_01_1",
+    "EYE_Baffle_01_2",
+    "EYE_Baffle_01_3"
+   ],
+   "length_m": 0.0,
+   "source_refs": [
+    "eye_wells"
+   ],
+   "statuses": [
+    "OPEN"
+   ]
+  },
+  "eye_cartridge_ring": {
+   "area_m2": 37.188,
+   "count": 4,
+   "examples": [
+    "EYE_Cartridge_Ring_01",
+    "EYE_Cartridge_Ring_02",
+    "EYE_Cartridge_Ring_03"
+   ],
+   "length_m": 0.0,
+   "source_refs": [
+    "eye_wells"
+   ],
+   "statuses": [
+    "OPEN"
+   ]
+  },
+  "eye_facet_frame": {
+   "area_m2": 111.158,
+   "count": 20,
+   "examples": [
+    "Alt_Eye1_Facet_Frame_Plate",
+    "Alt_Eye1_Facet_Frame_Strut_135",
+    "Alt_Eye1_Facet_Frame_Strut_225"
+   ],
+   "length_m": 17.925,
+   "source_refs": [
+    "eye_layout"
+   ],
+   "statuses": [
+    "OPEN"
+   ]
+  },
+  "eye_lance": {
+   "area_m2": 50.064,
+   "count": 24,
+   "examples": [
+    "EYE_Lance_01_1",
+    "EYE_Lance_01_2",
+    "EYE_Lance_01_3"
+   ],
+   "length_m": 0.0,
+   "source_refs": [
+    "dust_lance"
+   ],
+   "statuses": [
+    "OPEN"
+   ]
+  },
+  "eye_lance_frame": {
+   "area_m2": 0.0,
+   "count": 24,
+   "examples": [
+    "EYE_Lance_Frame_01_1",
+    "EYE_Lance_Frame_01_2",
+    "EYE_Lance_Frame_01_3"
+   ],
+   "length_m": 0.0,
+   "source_refs": [
+    "eye_wells"
+   ],
+   "statuses": [
+    "OPEN"
+   ]
+  },
+  "eye_lance_housing": {
+   "area_m2": 34.883,
+   "count": 4,
+   "examples": [
+    "EYE_Lance_Housings_01",
+    "EYE_Lance_Housings_02",
+    "EYE_Lance_Housings_03"
+   ],
+   "length_m": 0.0,
+   "source_refs": [
+    "eye_wells"
+   ],
+   "statuses": [
+    "OPEN"
+   ]
+  },
+  "eye_lance_panel": {
+   "area_m2": 1013.696,
+   "count": 4,
+   "examples": [
+    "EYE_Lance_Panels_01",
+    "EYE_Lance_Panels_02",
+    "EYE_Lance_Panels_03"
+   ],
+   "length_m": 0.0,
+   "source_refs": [
+    "eye_disruptor_layer"
+   ],
+   "statuses": [
+    "OPEN"
+   ]
+  },
+  "eye_lance_tip": {
+   "area_m2": 4.122,
+   "count": 24,
+   "examples": [
+    "EYE_Lance_Tip_01_1",
+    "EYE_Lance_Tip_01_2",
+    "EYE_Lance_Tip_01_3"
+   ],
+   "length_m": 0.0,
+   "source_refs": [
+    "dust_lance"
+   ],
+   "statuses": [
+    "OPEN"
+   ]
+  },
+  "eye_lid": {
+   "area_m2": 236.712,
+   "count": 8,
+   "examples": [
+    "EYE_Lid_01_A",
+    "EYE_Lid_01_B",
+    "EYE_Lid_02_A"
+   ],
+   "length_m": 0.0,
+   "source_refs": [
+    "eye_wells"
+   ],
+   "statuses": [
+    "OPEN"
+   ]
+  },
+  "eye_lid_frame": {
+   "area_m2": 0.0,
+   "count": 4,
+   "examples": [
+    "EYE_Lid_Frame_01",
+    "EYE_Lid_Frame_02",
+    "EYE_Lid_Frame_03"
+   ],
+   "length_m": 0.0,
+   "source_refs": [
+    "eye_wells"
+   ],
+   "statuses": [
+    "OPEN"
+   ]
+  },
+  "eye_port_coaming": {
+   "area_m2": 31.192,
+   "count": 4,
+   "examples": [
+    "EYE_Port_Coaming_01",
+    "EYE_Port_Coaming_02",
+    "EYE_Port_Coaming_03"
+   ],
+   "length_m": 0.0,
+   "source_refs": [
+    "fwd_eye_optics"
+   ],
+   "statuses": [
+    "OPEN"
+   ]
+  },
+  "eye_raceway": {
+   "area_m2": 123.476,
+   "count": 4,
+   "examples": [
+    "Alt_Eye1_Raceway",
+    "Alt_Eye2_Raceway",
+    "Alt_Eye3_Raceway"
+   ],
+   "length_m": 103.994,
+   "source_refs": [
+    "eye_layout"
+   ],
+   "statuses": [
+    "OPEN"
+   ]
+  },
+  "eye_service": {
+   "area_m2": 88.0,
+   "count": 24,
+   "examples": [
+    "Eye_Service_F1_Carrier_Guide",
+    "Eye_Service_F1_Handoff_Station",
+    "Eye_Service_F1_Service_Station"
+   ],
+   "length_m": 161.21,
+   "source_refs": [
+    "eye_layout"
+   ],
+   "statuses": [
+    "OPEN"
+   ]
+  },
+  "eye_shell": {
+   "area_m2": 100.651,
+   "count": 4,
+   "examples": [
+    "EYE_Shell_01",
+    "EYE_Shell_02",
+    "EYE_Shell_03"
+   ],
+   "length_m": 0.0,
+   "source_refs": [
+    "eye_wells"
+   ],
+   "statuses": [
+    "PROTOTYPE"
+   ]
+  },
+  "eye_shutter": {
+   "area_m2": 115.536,
+   "count": 8,
+   "examples": [
+    "EYE_Shutter_01_A",
+    "EYE_Shutter_01_B",
+    "EYE_Shutter_02_A"
+   ],
+   "length_m": 0.0,
+   "source_refs": [
+    "eye_wells"
+   ],
+   "statuses": [
+    "WORKING"
+   ]
+  },
+  "eye_shutter_drive": {
+   "area_m2": 45.824,
+   "count": 8,
+   "examples": [
+    "EYE_Shutter_Drive_01_A",
+    "EYE_Shutter_Drive_01_B",
+    "EYE_Shutter_Drive_02_A"
+   ],
+   "length_m": 0.0,
+   "source_refs": [
+    "eye_wells"
+   ],
+   "statuses": [
+    "OPEN"
+   ]
+  },
+  "eye_shutter_frame": {
+   "area_m2": 0.0,
+   "count": 4,
+   "examples": [
+    "EYE_Shutter_Frame_01",
+    "EYE_Shutter_Frame_02",
+    "EYE_Shutter_Frame_03"
+   ],
+   "length_m": 0.0,
+   "source_refs": [
+    "eye_wells"
+   ],
+   "statuses": [
+    "WORKING"
+   ]
+  },
+  "eye_shutter_rail": {
+   "area_m2": 48.73,
+   "count": 8,
+   "examples": [
+    "EYE_Shutter_Rail_01_N",
+    "EYE_Shutter_Rail_01_P",
+    "EYE_Shutter_Rail_02_N"
+   ],
+   "length_m": 0.0,
+   "source_refs": [
+    "eye_wells"
+   ],
+   "statuses": [
+    "OPEN"
+   ]
+  },
+  "eye_well": {
+   "area_m2": 87.823,
+   "count": 4,
+   "examples": [
+    "EYE_Well_01",
+    "EYE_Well_02",
+    "EYE_Well_03"
+   ],
+   "length_m": 0.0,
+   "source_refs": [
+    "eye_wells"
+   ],
+   "statuses": [
+    "WORKING"
+   ]
+  },
+  "eye_window": {
+   "area_m2": 47.204,
+   "count": 4,
+   "examples": [
+    "EYE_Window_01",
+    "EYE_Window_02",
+    "EYE_Window_03"
+   ],
+   "length_m": 0.0,
+   "source_refs": [
+    "eye_wells"
+   ],
+   "statuses": [
+    "WORKING"
+   ]
+  },
+  "shield_truss": {
+   "area_m2": 746.001,
+   "count": 80,
+   "examples": [
+    "Alt_Eye1_Branch_in_120_aft",
+    "Alt_Eye1_Branch_in_120_fwd",
+    "Alt_Eye1_Branch_in_240_aft"
+   ],
+   "length_m": 622.254,
+   "source_refs": [
+    "eye_layout"
+   ],
+   "statuses": [
+    "OPEN"
+   ]
+  }
+ },
+ "removed_names": [
+  "Alt_Eye1_Branch_in_120_aft",
+  "Alt_Eye1_Branch_in_120_fwd",
+  "Alt_Eye1_Branch_in_240_aft",
+  "Alt_Eye1_Branch_in_240_fwd",
+  "Alt_Eye1_Branch_out_300_aft",
+  "Alt_Eye1_Branch_out_300_fwd",
+  "Alt_Eye1_Branch_out_60_aft",
+  "Alt_Eye1_Branch_out_60_fwd",
+  "Alt_Eye1_Collar_Vertical_0",
+  "Alt_Eye1_Collar_Vertical_180",
+  "Alt_Eye1_Collar_Vertical_270",
+  "Alt_Eye1_Collar_Vertical_90",
+  "Alt_Eye1_Collar_aft",
+  "Alt_Eye1_Collar_fwd",
+  "Alt_Eye1_Facet_Frame_Plate",
+  "Alt_Eye1_Facet_Frame_Strut_135",
+  "Alt_Eye1_Facet_Frame_Strut_225",
+  "Alt_Eye1_Facet_Frame_Strut_315",
+  "Alt_Eye1_Facet_Frame_Strut_45",
+  "Alt_Eye1_Post_01_in",
+  "Alt_Eye1_Post_01_out",
+  "Alt_Eye1_Raceway",
+  "Alt_Eye1_Spoke_in_aft",
+  "Alt_Eye1_Spoke_in_diagonal",
+  "Alt_Eye1_Spoke_in_fwd",
+  "Alt_Eye1_Spoke_out_aft",
+  "Alt_Eye1_Spoke_out_diagonal",
+  "Alt_Eye1_Spoke_out_fwd",
+  "Alt_Eye2_Branch_in_120_aft",
+  "Alt_Eye2_Branch_in_120_fwd",
+  "Alt_Eye2_Branch_in_240_aft",
+  "Alt_Eye2_Branch_in_240_fwd",
+  "Alt_Eye2_Branch_out_300_aft",
+  "Alt_Eye2_Branch_out_300_fwd",
+  "Alt_Eye2_Branch_out_60_aft",
+  "Alt_Eye2_Branch_out_60_fwd",
+  "Alt_Eye2_Collar_Vertical_0",
+  "Alt_Eye2_Collar_Vertical_180",
+  "Alt_Eye2_Collar_Vertical_270",
+  "Alt_Eye2_Collar_Vertical_90",
+  "Alt_Eye2_Collar_aft",
+  "Alt_Eye2_Collar_fwd",
+  "Alt_Eye2_Facet_Frame_Plate",
+  "Alt_Eye2_Facet_Frame_Strut_135",
+  "Alt_Eye2_Facet_Frame_Strut_225",
+  "Alt_Eye2_Facet_Frame_Strut_315",
+  "Alt_Eye2_Facet_Frame_Strut_45",
+  "Alt_Eye2_Post_01_in",
+  "Alt_Eye2_Post_01_out",
+  "Alt_Eye2_Raceway",
+  "Alt_Eye2_Spoke_in_aft",
+  "Alt_Eye2_Spoke_in_diagonal",
+  "Alt_Eye2_Spoke_in_fwd",
+  "Alt_Eye2_Spoke_out_aft",
+  "Alt_Eye2_Spoke_out_diagonal",
+  "Alt_Eye2_Spoke_out_fwd",
+  "Alt_Eye3_Branch_in_120_aft",
+  "Alt_Eye3_Branch_in_120_fwd",
+  "Alt_Eye3_Branch_in_240_aft",
+  "Alt_Eye3_Branch_in_240_fwd",
+  "Alt_Eye3_Branch_out_300_aft",
+  "Alt_Eye3_Branch_out_300_fwd",
+  "Alt_Eye3_Branch_out_60_aft",
+  "Alt_Eye3_Branch_out_60_fwd",
+  "Alt_Eye3_Collar_Vertical_0",
+  "Alt_Eye3_Collar_Vertical_180",
+  "Alt_Eye3_Collar_Vertical_270",
+  "Alt_Eye3_Collar_Vertical_90",
+  "Alt_Eye3_Collar_aft",
+  "Alt_Eye3_Collar_fwd",
+  "Alt_Eye3_Facet_Frame_Plate",
+  "Alt_Eye3_Facet_Frame_Strut_135",
+  "Alt_Eye3_Facet_Frame_Strut_225",
+  "Alt_Eye3_Facet_Frame_Strut_315",
+  "Alt_Eye3_Facet_Frame_Strut_45",
+  "Alt_Eye3_Post_01_in",
+  "Alt_Eye3_Post_01_out",
+  "Alt_Eye3_Raceway",
+  "Alt_Eye3_Spoke_in_aft",
+  "Alt_Eye3_Spoke_in_diagonal",
+  "Alt_Eye3_Spoke_in_fwd",
+  "Alt_Eye3_Spoke_out_aft",
+  "Alt_Eye3_Spoke_out_diagonal",
+  "Alt_Eye3_Spoke_out_fwd",
+  "Alt_Eye4_Branch_in_120_aft",
+  "Alt_Eye4_Branch_in_120_fwd",
+  "Alt_Eye4_Branch_in_240_aft",
+  "Alt_Eye4_Branch_in_240_fwd",
+  "Alt_Eye4_Branch_out_300_aft",
+  "Alt_Eye4_Branch_out_300_fwd",
+  "Alt_Eye4_Branch_out_60_aft",
+  "Alt_Eye4_Branch_out_60_fwd",
+  "Alt_Eye4_Collar_Vertical_0",
+  "Alt_Eye4_Collar_Vertical_180",
+  "Alt_Eye4_Collar_Vertical_270",
+  "Alt_Eye4_Collar_Vertical_90",
+  "Alt_Eye4_Collar_aft",
+  "Alt_Eye4_Collar_fwd",
+  "Alt_Eye4_Facet_Frame_Plate",
+  "Alt_Eye4_Facet_Frame_Strut_135",
+  "Alt_Eye4_Facet_Frame_Strut_225",
+  "Alt_Eye4_Facet_Frame_Strut_315",
+  "Alt_Eye4_Facet_Frame_Strut_45",
+  "Alt_Eye4_Post_01_in",
+  "Alt_Eye4_Post_01_out",
+  "Alt_Eye4_Raceway",
+  "Alt_Eye4_Spoke_in_aft",
+  "Alt_Eye4_Spoke_in_diagonal",
+  "Alt_Eye4_Spoke_in_fwd",
+  "Alt_Eye4_Spoke_out_aft",
+  "Alt_Eye4_Spoke_out_diagonal",
+  "Alt_Eye4_Spoke_out_fwd",
+  "EYE_Baffle_01_1",
+  "EYE_Baffle_01_2",
+  "EYE_Baffle_01_3",
+  "EYE_Baffle_02_1",
+  "EYE_Baffle_02_2",
+  "EYE_Baffle_02_3",
+  "EYE_Baffle_03_1",
+  "EYE_Baffle_03_2",
+  "EYE_Baffle_03_3",
+  "EYE_Baffle_04_1",
+  "EYE_Baffle_04_2",
+  "EYE_Baffle_04_3",
+  "EYE_Cartridge_Ring_01",
+  "EYE_Cartridge_Ring_02",
+  "EYE_Cartridge_Ring_03",
+  "EYE_Cartridge_Ring_04",
+  "EYE_Lance_01_1",
+  "EYE_Lance_01_2",
+  "EYE_Lance_01_3",
+  "EYE_Lance_01_4",
+  "EYE_Lance_01_5",
+  "EYE_Lance_01_6",
+  "EYE_Lance_02_1",
+  "EYE_Lance_02_2",
+  "EYE_Lance_02_3",
+  "EYE_Lance_02_4",
+  "EYE_Lance_02_5",
+  "EYE_Lance_02_6",
+  "EYE_Lance_03_1",
+  "EYE_Lance_03_2",
+  "EYE_Lance_03_3",
+  "EYE_Lance_03_4",
+  "EYE_Lance_03_5",
+  "EYE_Lance_03_6",
+  "EYE_Lance_04_1",
+  "EYE_Lance_04_2",
+  "EYE_Lance_04_3",
+  "EYE_Lance_04_4",
+  "EYE_Lance_04_5",
+  "EYE_Lance_04_6",
+  "EYE_Lance_Frame_01_1",
+  "EYE_Lance_Frame_01_2",
+  "EYE_Lance_Frame_01_3",
+  "EYE_Lance_Frame_01_4",
+  "EYE_Lance_Frame_01_5",
+  "EYE_Lance_Frame_01_6",
+  "EYE_Lance_Frame_02_1",
+  "EYE_Lance_Frame_02_2",
+  "EYE_Lance_Frame_02_3",
+  "EYE_Lance_Frame_02_4",
+  "EYE_Lance_Frame_02_5",
+  "EYE_Lance_Frame_02_6",
+  "EYE_Lance_Frame_03_1",
+  "EYE_Lance_Frame_03_2",
+  "EYE_Lance_Frame_03_3",
+  "EYE_Lance_Frame_03_4",
+  "EYE_Lance_Frame_03_5",
+  "EYE_Lance_Frame_03_6",
+  "EYE_Lance_Frame_04_1",
+  "EYE_Lance_Frame_04_2",
+  "EYE_Lance_Frame_04_3",
+  "EYE_Lance_Frame_04_4",
+  "EYE_Lance_Frame_04_5",
+  "EYE_Lance_Frame_04_6",
+  "EYE_Lance_Housings_01",
+  "EYE_Lance_Housings_02",
+  "EYE_Lance_Housings_03",
+  "EYE_Lance_Housings_04",
+  "EYE_Lance_Panels_01",
+  "EYE_Lance_Panels_02",
+  "EYE_Lance_Panels_03",
+  "EYE_Lance_Panels_04",
+  "EYE_Lance_Tip_01_1",
+  "EYE_Lance_Tip_01_2",
+  "EYE_Lance_Tip_01_3",
+  "EYE_Lance_Tip_01_4",
+  "EYE_Lance_Tip_01_5",
+  "EYE_Lance_Tip_01_6",
+  "EYE_Lance_Tip_02_1",
+  "EYE_Lance_Tip_02_2",
+  "EYE_Lance_Tip_02_3",
+  "EYE_Lance_Tip_02_4",
+  "EYE_Lance_Tip_02_5",
+  "EYE_Lance_Tip_02_6",
+  "EYE_Lance_Tip_03_1",
+  "EYE_Lance_Tip_03_2",
+  "EYE_Lance_Tip_03_3",
+  "EYE_Lance_Tip_03_4",
+  "EYE_Lance_Tip_03_5",
+  "EYE_Lance_Tip_03_6",
+  "EYE_Lance_Tip_04_1",
+  "EYE_Lance_Tip_04_2",
+  "EYE_Lance_Tip_04_3",
+  "EYE_Lance_Tip_04_4",
+  "EYE_Lance_Tip_04_5",
+  "EYE_Lance_Tip_04_6",
+  "EYE_Lid_01_A",
+  "EYE_Lid_01_B",
+  "EYE_Lid_02_A",
+  "EYE_Lid_02_B",
+  "EYE_Lid_03_A",
+  "EYE_Lid_03_B",
+  "EYE_Lid_04_A",
+  "EYE_Lid_04_B",
+  "EYE_Lid_Frame_01",
+  "EYE_Lid_Frame_02",
+  "EYE_Lid_Frame_03",
+  "EYE_Lid_Frame_04",
+  "EYE_Port_Coaming_01",
+  "EYE_Port_Coaming_02",
+  "EYE_Port_Coaming_03",
+  "EYE_Port_Coaming_04",
+  "EYE_Shell_01",
+  "EYE_Shell_02",
+  "EYE_Shell_03",
+  "EYE_Shell_04",
+  "EYE_Shutter_01_A",
+  "EYE_Shutter_01_B",
+  "EYE_Shutter_02_A",
+  "EYE_Shutter_02_B",
+  "EYE_Shutter_03_A",
+  "EYE_Shutter_03_B",
+  "EYE_Shutter_04_A",
+  "EYE_Shutter_04_B",
+  "EYE_Shutter_Drive_01_A",
+  "EYE_Shutter_Drive_01_B",
+  "EYE_Shutter_Drive_02_A",
+  "EYE_Shutter_Drive_02_B",
+  "EYE_Shutter_Drive_03_A",
+  "EYE_Shutter_Drive_03_B",
+  "EYE_Shutter_Drive_04_A",
+  "EYE_Shutter_Drive_04_B",
+  "EYE_Shutter_Frame_01",
+  "EYE_Shutter_Frame_02",
+  "EYE_Shutter_Frame_03",
+  "EYE_Shutter_Frame_04",
+  "EYE_Shutter_Rail_01_N",
+  "EYE_Shutter_Rail_01_P",
+  "EYE_Shutter_Rail_02_N",
+  "EYE_Shutter_Rail_02_P",
+  "EYE_Shutter_Rail_03_N",
+  "EYE_Shutter_Rail_03_P",
+  "EYE_Shutter_Rail_04_N",
+  "EYE_Shutter_Rail_04_P",
+  "EYE_Well_01",
+  "EYE_Well_02",
+  "EYE_Well_03",
+  "EYE_Well_04",
+  "EYE_Window_01",
+  "EYE_Window_02",
+  "EYE_Window_03",
+  "EYE_Window_04",
+  "Eye_Service_F1_Carrier_Guide",
+  "Eye_Service_F1_Handoff_Station",
+  "Eye_Service_F1_Service_Station",
+  "Eye_Service_F1_Sled",
+  "Eye_Service_F1_Sled_Rail_A",
+  "Eye_Service_F1_Sled_Rail_B",
+  "Eye_Service_F2_Carrier_Guide",
+  "Eye_Service_F2_Handoff_Station",
+  "Eye_Service_F2_Service_Station",
+  "Eye_Service_F2_Sled",
+  "Eye_Service_F2_Sled_Rail_A",
+  "Eye_Service_F2_Sled_Rail_B",
+  "Eye_Service_F3_Carrier_Guide",
+  "Eye_Service_F3_Handoff_Station",
+  "Eye_Service_F3_Service_Station",
+  "Eye_Service_F3_Sled",
+  "Eye_Service_F3_Sled_Rail_A",
+  "Eye_Service_F3_Sled_Rail_B",
+  "Eye_Service_F4_Carrier_Guide",
+  "Eye_Service_F4_Handoff_Station",
+  "Eye_Service_F4_Service_Station",
+  "Eye_Service_F4_Sled",
+  "Eye_Service_F4_Sled_Rail_A",
+  "Eye_Service_F4_Sled_Rail_B"
+ ]
+}
