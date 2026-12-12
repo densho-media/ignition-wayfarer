@@ -202,7 +202,7 @@ def route(s, data, suit_r=0.55):
                            label='CRAWLER CAMERA FEED (simulated): radiator blade 1 from its root rail'),
         drive_cutaway=dict(eye=radial(-102.25, 22.0, th), look=radial(-140.25, 0.0, th), label='REMOTE VIEW (simulated): drive section, nozzles aft'),
         forward_feed=dict(eye=(sh['lance_tip']+18.0, 12.0, 20.0), look=(sh['face'], 0.0, 0.0),
-                          label='REMOTE CAMERA (simulated): Brow, Dust Lance and EYE from ahead; no person goes here'),
+                          label='REMOTE CAMERA (simulated): Bow Shield, Dust Lance and EYE from ahead; no person goes here'),
         suit_cutaway=dict(eye=None, look=None, label='Suit cutaway: layers and backpack'),
         tether_handoff=dict(eye=None, look=None, label='Tether handoff demonstration'),
         repress=dict(eye=None, look=None, label='Airlock repressurization'))

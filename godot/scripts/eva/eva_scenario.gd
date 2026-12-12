@@ -15,9 +15,9 @@ var finished := false
 const STAGES := [
 	{"title": "1 PREPARATION", "goal": "You are at the EVA hatch, holding the rail. The drone is docked on your back: docked, the pair flies on its gas and the suit reserve is isolated. Read both gas panels, then press %s."},
 	{"title": "2 SURFACE", "goal": "Clip your tether (%s) and move hand over hand along the rail: release (%s), drift a little with a light thrust or push, and grip the next anchor. Reach the forward hold."},
-	{"title": "3 FREE FLIGHT", "goal": "Push off or thrust towards the Brow's aft face, brake (%s, assisted) and grip a Brow panel fixture. Whatever speed you build you must take off again with gas."},
+	{"title": "3 FREE FLIGHT", "goal": "Push off or thrust towards the Bow Shield's aft face, brake (%s, assisted) and grip a Bow Shield panel fixture. Whatever speed you build you must take off again with gas."},
 	{"title": "4 DRONE DEPLOYMENT", "goal": "Release the drone (%s): its tongue spring pushes it off your back. Your own 16 nozzles and reserve take over."},
-	{"title": "5 DRONE FLIGHT", "goal": "Take the drone (%s), fly to a Brow fixture and inspect it: sensor nose on it within 2.5 m, then %s."},
+	{"title": "5 DRONE FLIGHT", "goal": "Take the drone (%s), fly to a Bow Shield fixture and inspect it: sensor nose on it within 2.5 m, then %s."},
 	{"title": "6 PROPELLANT", "goal": "Bring the drone back to within 3 m of the astronaut and stop relative to it, on less than 0.20 kg of gas for this stage. Every metre per second you build you pay for twice."},
 	{"title": "7 RESUPPLY", "goal": "TRAINING: the suit reserve has been vented to its emergency level. Ask the drone for nitrogen (%s), or fly it yourself: arms (%s), take an RC-1 at the station rack (%s), bring it behind the astronaut and seat it (%s)."},
 	{"title": "8 RETURN", "goal": "Return to the EVA hatch. Stow the cartridge at the rack (%s) if one is seated, dock the drone (%s) and grip the hatch hold (%s)."},

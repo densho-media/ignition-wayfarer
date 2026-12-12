@@ -14,7 +14,7 @@ It is implemented as `[look]` in `data/wayfarer_3d.toml` (`look.py`; docs/MODEL.
 
 1. The playable S004A–D induction (DOCKED and COAST): the boarding route, the crew-transfer walk, and close-ups of the instructor's and the
    newcomer's technical gear. This includes a representative outfit, material and lighting pass for the pair.
-2. The First Ignition exterior hero views: Brow/EYE, drive, radiators and the fixed silhouette.
+2. The First Ignition exterior hero views: Bow Shield/EYE, drive, radiators and the fixed silhouette.
 3. Later: other interior hero zones, the remaining crew, survival damage over the six years, and route scenes. There is no six-crew
    production this sprint.
 

@@ -36,7 +36,7 @@ S&E (modified 2026-10-24T09:24Z), Technology, Eye, Tale, Art Style Bible (modifi
 | Fleet inventory, stations, L2 dock proxies, keep-outs, route gap matrix, crawler demo | existing and reusable (drone_fleet.py, drone_routes.py, drone_demo.py; docs/MODEL.md) |
 | Drone bodies, mechanisms, tool interfaces, per-class actions, GLB | missing → added here as accessory assets |
 | Mass, power, speed, reach, payload, latch rating, endurance, thermal duty | blocked by owner data (OPEN) |
-| Conduits for DR-IVA-03, deck guide for DR-IVA-02, Brow/root/aft rails as released hardware | blocked (CAD / CONDUIT / HEAT HOLD) |
+| Conduits for DR-IVA-03, deck guide for DR-IVA-02, Bow Shield/root/aft rails as released hardware | blocked (CAD / CONDUIT / HEAT HOLD) |
 
 ## Evidence: demonstrated → extrapolated → IGNITION
 
@@ -74,7 +74,7 @@ envelope classes, OPEN values).
 | DR-IVA-01 free-flyer | chamfered cube, two fan modules, sensor band, perching arm, rear GU-SIF-S | undock_survey, perch, fault_hold | 0.34 × 0.33 × 0.35 |
 | DR-IVA-02 rover | four wheels + captive guide shoe, cartridge cradle, 4-axis arm, sensor mast | drive, arm_pick, fault_hold | 0.46 × 0.35 × 0.38 |
 | DR-IVA-03 micro crawler | two tracked segments, articulated waist, probe, tether eye | crawl, probe_inspect, jam_recover | 0.20 × 0.07 × 0.06 |
-| DR-EVA-01 Brow crawler | twin-rail trucks, ORU bay with clamshell latches, guide posts and seat, 4-axis arm, periscope with a Brow inspection head (stereo cameras, light bar) | traverse, oru_exchange, periscope, fault_hold | 0.53 × 0.51 × 0.48 |
+| DR-EVA-01 Bow Shield crawler | twin-rail trucks, ORU bay with clamshell latches, guide posts and seat, 4-axis arm, periscope with a Bow Shield inspection head (stereo cameras, light bar) | traverse, oru_exchange, periscope, fault_hold | 0.53 × 0.51 × 0.48 |
 | DR-EVA-02 radiator crawler | twin-rail trucks, three-layer heat-shield wall, upper deflector, silvered blade-side faces, IR radiometer turret, RELL-type boom, valve arm, IR camera | traverse, leak_scan, thermal_survey, valve_service, fault_hold | 0.54 × 0.51 × 0.39 |
 | DR-EVA-03 spine crawler | twin-rail trucks, radiator lid, 5-axis tool-changer arm parking a cartridge (with a crew handle) in a cradle, three-slot tool magazine, crew handrail and tether anchor, pan-tilt head, tow fittings both ends | traverse, inspect, tool_present, handoff, fault_hold | 0.61 × 0.51 × 0.46 |
 | DR-EVA-04 aft crawler | mono-rail C-trucks, shielded vault in gold MLI, two-stage telescoping non-contact sensor boom, no manipulator | traverse, boom_survey, fault_hold | 0.39 × 0.24 × 0.35 |
@@ -91,8 +91,8 @@ and every stowed body stays inside its owner envelope class.
 DR-EVA-01, -02 and -03 share one GU family (white vault, captive trucks, GU-SIF ends, GU stripe and plate) and read as one body with
 different tools; each carries equipment for its own job:
 
-- **DR-EVA-01 (Brow inspection, module handling)**: four guide posts with lead-in cones and a connector seat frame the ORU bay, so a
-  module is led into the clamshell latches; the periscope ends in a Brow inspection head with stereo cameras and a light bar that looks
+- **DR-EVA-01 (Bow Shield inspection, module handling)**: four guide posts with lead-in cones and a connector seat frame the ORU bay, so a
+  module is led into the clamshell latches; the periscope ends in a Bow Shield inspection head with stereo cameras and a light bar that looks
   round truss members and into EYE apertures from the safe side.
 - **DR-EVA-02 (radiator shielding, thermal monitoring, leak investigation)**: an upper deflector on low-conductance standoffs shades the
   deck from the blade root, the blade-side vault faces are silvered, and an IR radiometer turret with a sunshade cone pans across root
@@ -175,7 +175,7 @@ holds them. A new review package goes in `work/<task>/` as one REVIEW file (AGEN
 The owner review and handoff register (`accessories/review/HANDOFF.md` at the archive tag) lists the decisions still open: visual decisions,
 the engineering decisions for the canonical Drive sheets (DGT-017, DGT-012, clearances, rail section, docking stations, suit readbacks,
 the deferred compact PLSS, every OPEN physics value, FLIGHT_EVA) and the ship-session requests. Also HOLD: DS-13 operations while blades
-are hot, radiator cooldown and view factor (DGT-007); Brow ram face and live drive never.
+are hot, radiator cooldown and view factor (DGT-007); Bow Shield ram face and live drive never.
 
 - Not done: glove finger mobility limits from owner data, owner Art / Fashion markings (the lettering here is PROTOTYPE text only),
   image textures (wear is a soft vertex colour), the handoff scene's suit actions animated in the viewer (the suit entry plays them on

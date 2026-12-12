@@ -410,7 +410,7 @@ faces (0.007–0.015; `view_factor_readback`, not 45 H-05) and the suit's convex
 instructor, 0.43–1.18 m² newcomer; `projected_area`, for H-06).
 
 Hazardous hardware is shown remotely (EVA-030/031, Tale 26!16): the ring sweep from the aft hold, a crawler camera along blade 1, a remote
-view of the drive section, and a camera ahead of the Brow and EYE.
+view of the drive section, and a camera ahead of the Bow Shield and EYE.
 
 ## Runtime (Godot)
 

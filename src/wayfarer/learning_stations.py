@@ -98,24 +98,24 @@ def ops_stations(s):
     faces = r['count']*r['emitting_faces']
     eye = dict(id='LS-UJ006-EYE', journey='UJ-006', title='The Eyes: sensing before defense', ring='RING_A', node='Prod_RA2_WRK_Ops_1', reach_m=2.3,
                objective='Know what the four Eyes look through, and why the ship must see a hazard before it can do anything about it.',
-               instructor='This screen is the forward station. We never go to the Brow face: we look through the Eyes from here.',
-               what=[f"OPS 1 shows the {e['facet_count']} Eye facets set in wells in the forward shield (the Brow), each behind its own shutter.",
+               instructor='This screen is the forward station. We never go to the Bow Shield face: we look through the Eyes from here.',
+               what=[f"OPS 1 shows the {e['facet_count']} Eye facets set in wells in the Bow Shield, the forward shield, each behind its own shutter.",
                      f"Each Eye has a {_v(e['aperture'])} aperture. There is no fifth, central Eye: the mast on the axis is the Dust Lance."],
                why=[f"At {m['target_speed']['value']:g} c a one-milligram grain arrives with {0.5e-6*(m['target_speed']['value']*299792458)**2/1e6:.1f} MJ, "
                     f"about {0.5e-6*(m['target_speed']['value']*299792458)**2/4.184e6:.1f} kg of TNT. A hazard the ship has not seen cannot be avoided, steered round or met.",
                     'Four facets far apart give a long baseline: range and direction from parallax, and the ship keeps seeing if one facet is shuttered or lost.',
                     f"The saved model sets the Eyes at r30, two thirds of the shield radius ({fd['eye_layout']['status']}: the owner rows keep r4 as a study alternative)."],
-               show_me=dict(kind='remote', text='Remote camera ahead of the Brow: find the four Eye wells and the Dust Lance between them. Press Use again to come back.', camera=dict(eye=[195.0, 25.0, 30.0], target=[112.0, 0.0, 0.0])),
+               show_me=dict(kind='remote', text='Remote camera ahead of the Bow Shield: find the four Eye wells and the Dust Lance between them. Press Use again to come back.', camera=dict(eye=[195.0, 25.0, 30.0], target=[112.0, 0.0, 0.0])),
                sources=[f"facets: eye.facet_count ({e['canon_status']}, {e['source_ref']})", f"aperture: eye.aperture ({e['aperture']['canon_status']}, {e['aperture']['source_ref']})",
                         f"target speed: mission.target_speed ({m['target_speed']['canon_status']})", 'grain energy: 1/2 m v^2, derived', 'layout r30: user 2026-10-29 (STUDY vs owner r4)', 'Tale 30 UJ-006'],
                status='facets LOCKED; layout STUDY; station placement PROTOTYPE')
     aegis = dict(id='LS-UJ007-AEGIS', journey='UJ-007', title='Aegis: three hazard sizes, three answers', ring='RING_A', node='Prod_RA2_WRK_Ops_2', reach_m=2.3,
                  objective='Know that forward defense is a ladder for different hazard sizes, not one weapon.',
                  instructor='Next screen, same watch. Different sizes of trouble get different answers.',
-                 what=['OPS 2 shows the forward defense: the Brow shield, the Crown of twelve protected bays round its rim, and the Dust Lance on the axis.',
+                 what=['OPS 2 shows the forward defense: the Bow Shield, the Crown of twelve protected bays round its rim, and the Dust Lance on the axis.',
                        f"The Dust Lance is a {_v(fd['dust_lance']['length'])} structural and field mast with a replaceable sacrificial tip."],
                  why=['Microdust: too small and too many to see one by one. The shield and its disruptor layers take it; nothing intercepts single microns.',
-                      'Centimetre-class: seen early enough by the Eyes, met by the Crown inside the Brow silhouette, or simply avoided.',
+                      'Centimetre-class: seen early enough by the Eyes, met by the Crown inside the Bow Shield silhouette, or simply avoided.',
                       'Metre-scale: no defense stops it. The only answer is to see it very early and change course first.',
                       'The Crown is active mitigation, not armour and not a substitute for avoidance.'],
                  show_me=dict(kind='remote', text='Remote camera at the shield rim: the Crown bays round the edge, the Lance on the axis. Press Use again to come back.', camera=dict(eye=[150.0, 62.0, 42.0], target=[108.0, 25.0, 15.0])),
@@ -140,7 +140,7 @@ def ops_stations(s):
                  objective='Know the drive\'s parts in order, from fuel to the four nozzles, and why it is never visited live.',
                  instructor='Basics only. The propulsion team owns the rest; their notes come later.',
                  what=[f"{p['core_count']} reactor core, {p['manifold_count']} magnetic manifold, {p['channel_count']} channels, {p['nozzle_count']} nozzles at the aft end.",
-                       'The fuel stores (He-3, hydrogen and deuterium in separate long tanks behind the Brow) feed four run tanks next to the drive.'],
+                       'The fuel stores (He-3, hydrogen and deuterium in separate long tanks behind the Bow Shield) feed four run tanks next to the drive.'],
                  why=[f"The structure is sized for {_v(p['design_thrust'])} (a proof load at 1.5 g, {p['design_thrust']['canon_status']}), not normal flight thrust.",
                       'Field strengths, exhaust speed and waste heat are not released: no number is shown for them.',
                       'No one enters the core or a nozzle while it can be live. This bench is where the parts are explained, not touched.'],
@@ -178,9 +178,9 @@ def ops_stations(s):
                   instructor='Look up at the cable trays. The smallest crawler is meant to live in spaces like these.',
                   what=[f"Inside: a survey free-flyer, a habitat rover and the {crawler['name'].lower()} "
                         f"({crawler['envelope_m'][0]:g}-{crawler['envelope_m'][1]:g} m class) for ducts and trays.",
-                        f"Outside: crawlers on rails for the Brow and Eyes ({brow['envelope_m'][0]:g}-{brow['envelope_m'][1]:g} m class), "
+                        f"Outside: crawlers on rails for the Bow Shield and Eyes ({brow['envelope_m'][0]:g}-{brow['envelope_m'][1]:g} m class), "
                         f"the radiators, the spine and the drive, plus two fixed service arms."],
-                  why=['Hot radiators, the Brow face and the drive are places a person should never be; a crawler on a rail can be.',
+                  why=['Hot radiators, the Bow Shield face and the drive are places a person should never be; a crawler on a rail can be.',
                        'Every crawl is still HOLD: the raceways, payloads and power are not designed yet, so no drone task is promised.',
                        'Drones never become the only way to fix something the crew depends on to stay alive.'],
                   show_me=dict(kind='remote', text='Remote camera on a radiator blade: the crawler track runs along its casing. Press Use again to come back.', camera=dict(eye=[5.0, 42.0, 44.0], target=[-20.0, 17.3, 10.0])),
@@ -191,7 +191,7 @@ def ops_stations(s):
 
 # UJ-014: every mandatory component, the station that teaches it and how it is shown, or OPEN.
 COVERAGE = [
-    ('Brow (forward shield)', 'LS-UJ007-AEGIS', 'remote camera'), ('4 Eyes', 'LS-UJ006-EYE', 'remote camera'),
+    ('Bow Shield (forward shield)', 'LS-UJ007-AEGIS', 'remote camera'), ('4 Eyes', 'LS-UJ006-EYE', 'remote camera'),
     ('Crown 12 bays', 'LS-UJ007-AEGIS', 'remote camera'), ('Dust Lance', 'LS-UJ007-AEGIS', 'remote camera'),
     ('3 radiators', 'LS-UJ008-RADIATORS', 'remote camera'), ('reactor / four nozzles', 'LS-UJ009-DRIVE', 'remote camera'),
     ('rings / spine', 'LS-UJ003-SPIN', 'remote camera; physical walk'), ('Garden', 'LS-UJ004-LIFE', 'physical + overlay'),

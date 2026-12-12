@@ -11,6 +11,8 @@ no new render, no model download, no 3D runtime. Nothing here is a production, c
 import json
 from html import escape as esc
 
+import shield_terms
+
 HEAD = '''
 <link rel="stylesheet" href="../ignition.css">
 <link rel="stylesheet" href="../protection.css">
@@ -56,7 +58,7 @@ def build(e, d, out_dir, revision, built, page):
     # ---- 1. the hazard, in four steps (DUST-3 frames 1-5) ----
     ladder = ''.join(
         f'<tr><th scope="row">{esc(r["grain"])}</th><td class="num">{r["mass_kg"]:.2g} kg</td><td class="num">{g(r["energy_J"])} J</td>'
-        f'<td class="num">{g(scale[r["grain"]]["1 t car at (km/h)"])} km/h</td><td>{esc(r["what"])}</td></tr>'
+        f'<td class="num">{g(scale[r["grain"]]["1 t car at (km/h)"])} km/h</td><td>{esc(shield_terms.viewer(r["what"]))}</td></tr>'
         for r in H['grains']['rows'] if r['grain'] in scale)
     steps = f'''<ol class="dp-steps" aria-label="Why dust is the hazard">
 <li><b>A grain of dust.</b> Most grains between the stars are about {grains[0.3]["diameter_um"]:g} µm across, too small to see. {cl("MEASURED")} The ones that
@@ -182,7 +184,7 @@ for when anything may move. Step through a leg and see which face leads, what pr
 <p class="meta">{cl("CANDIDATE")} {esc(mass)} The ship's mass budget does not read these numbers.</p></section>
 <section id="left"><h2>What still gets through</h2>{left}</section>
 <section id="standing"><h2>What this is, and what it is not</h2>
-<ul><li><b>A candidate on the real ship.</b> The geometry is the DUST-5 variant, laid on the released ship with the accepted Brow closure, the EYE turrets and the #57 Crown
+<ul><li><b>A candidate on the real ship.</b> The geometry is the DUST-5 variant, laid on the released ship with the accepted Bow Shield closure (#51), the EYE turrets and the #57 Crown
   girder. The production model has none of it yet.</li>
 <li><b>States, not a simulation.</b> Each state is a row of the DPA-4 mission replay with the DUST-4 state matrix; nothing here is simulated again. The flip is drawn
   mid-turn; time is not to scale.</li>

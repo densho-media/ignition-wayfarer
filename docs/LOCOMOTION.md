@@ -105,7 +105,7 @@ and a settling step instead of the blend from idle); motion-captured clips retar
   plate with the legs (0.30 m/s, the same push as at a hold). From then on everything is the existing EVA physics: thrusters and gas,
   holds, tether, drone, rescue. V again re-arms the pads; drifting slowly back onto the plate they catch.
 - **The walkway.** A ferritic steel plate bonded to the hull collar (the collar skin is not magnetic): x 128.6–138.2 m, 18–30° round
-  the hull from the rail line, 3 mm. It clears the airlock fitting, ends before the Brow truss (x 138.7 m) and lies outside every
+  the hull from the rail line, 3 mm. It clears the airlock fitting, ends before the Bow Shield truss (x 138.7 m) and lies outside every
   keep-out (`tests/test_eva_ops.py MagneticWalkway`). The runtime draws it (grey plate, yellow edge band); it is not in the engineering model.
 - **Suit clips** (`eva_suit.py`, `[mag_gait]` in `data/eva_suit.toml`): eva_mag_stand, eva_mag_walk (root motion, 0.24 m/s, 0.30 m
   steps, 45 mm lift), eva_mag_attach, eva_mag_release, eva_float. Pressure coverage and suit mobility pass for all of them
