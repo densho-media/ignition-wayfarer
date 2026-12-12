@@ -131,7 +131,8 @@ func _hud() -> void:
 
 func _layout() -> void:
 	var vs := get_viewport().get_visible_rect().size
-	var side := clampf(minf(vs.x, vs.y) * 0.38, 150.0, 300.0)
+	hud.position = Vector2(12, 64.0 if OS.has_feature("web") else 10.0)   # below the web shell's Exit button
+	var side := clampf(minf(vs.x, vs.y) * 0.38, 120.0, 300.0) if vs.y >= 500.0 else 120.0
 	map.size = Vector2(side, side)
 	map.position = Vector2(12, vs.y - side - 12)
 	note.position = Vector2(12, map.position.y - 52)
@@ -294,7 +295,7 @@ func touch_state() -> Dictionary:
 		return {}
 	var acts := [["helm.warp_up", "Warp +", "primary"], ["helm.warp_down", "Warp −", "nav"],
 		["helm.throttle_up", "Thr +", "game"], ["helm.throttle_down", "Thr −", "game"],
-		["helm.yaw_left", "◀", "game"], ["helm.yaw_right", "▶", "game"],
+		["helm.yaw_left", "Left", "game"], ["helm.yaw_right", "Right", "game"],
 		["helm.guide", "Plan" if model.mode == "GUIDE" else "Guide", "game"]]
 	var util := [["helm.camera", "Cam"], ["helm.map", "Map"], ["helm.outside", "Outside"], ["helm.inside", "Inside"]]
 	var menu := [["helm.pitch_up", "Course up"], ["helm.pitch_down", "Course down"],

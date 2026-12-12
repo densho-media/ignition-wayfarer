@@ -846,7 +846,7 @@ const TOUCH_LABELS := {"ui.confirm": "Next", "ui.codex": "Help", "player.move_fo
 	"evaops.arms": "Arms", "evaops.gripper": "Gripper", "evaops.interact": "Use", "evaops.help": "Call drone", "evaops.frame": "More > Drift / burn",
 	"evaops.training": "More > Training", "evaops.scenario": "More > First Flight", "evaops.reset": "More > Reset", "evaops.checkpoint": "More > Checkpoint",
 	"evaops.fault": "More > Valve fault", "evaops.exit": "Inside", "evaops.helm": "Helm", "exc.helm": "Helm",
-	"helm.throttle_up": "Thr +", "helm.throttle_down": "Thr −", "helm.yaw_left": "◀", "helm.yaw_right": "▶", "helm.pitch_up": "More > Course up",
+	"helm.throttle_up": "Thr +", "helm.throttle_down": "Thr −", "helm.yaw_left": "Left", "helm.yaw_right": "Right", "helm.pitch_up": "More > Course up",
 	"helm.pitch_down": "More > Course down", "helm.warp_up": "Warp +", "helm.warp_down": "Warp −", "helm.guide": "Guide", "helm.camera": "Cam",
 	"helm.map": "Map", "helm.test": "More > Distance test", "helm.reset": "More > New flight", "helm.outside": "Outside", "helm.inside": "Inside"}
 

@@ -133,7 +133,7 @@ Native check (`check_flight.gd`, runtime-export `flight`, headless, `--fixed-fps
 | --- | --- |
 | Plan replay vs the #88 checkpoints (14,764 steps) | worst 1.5 cm (1.6 mm or less to arrival; the 1.5 cm is in the Mars orbit after it) |
 | Warp invariance: the same commands at 1x, 1,000x and 100,000x, then replayed in one call | three hash pairs equal |
-| Helm by touch: Warp +, Throttle −, ◀, Guide; EVA refused while thrusting | throttle 0.7, yaw 2°, 130,000 km off the plan after burn 1 |
+| Helm by touch: Warp +, Thr −, Left, Guide; EVA refused while thrusting | throttle 0.7, yaw 2°, 130,000 km off the plan after burn 1 |
 | Walk away at 100,000x for 248 ticks, back at the helm | bitwise the same as a reference flown without the walk; Mars 54.6 → 15.5 million km meanwhile |
 | Guided arrival after the deviation | 4.1 cm and 2.0 mm/s from the target state, periapsis 19,999.8 km, circular; propellant 164.1 t (plan 129.0 t) |
 | Spacewalk in the Mars orbit, back at the helm | Mars 9.6° across at 19,999.8 km in the EVA sky; flight bitwise the same |
