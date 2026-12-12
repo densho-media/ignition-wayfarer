@@ -16,14 +16,15 @@ used outside the range its data cover), SPECULATIVE. Values read from other Wayf
 
 - **Energy, not speed, is the problem, and it is extreme.** At 0.016 c (4,797 km/s) every kilogram of dust carries 1.15e13 J, 2.75
   million times the energy of a kilogram of TNT. A 56 µm grain (0.23 µg) carries 2.6 kJ, enough to breach a bare 5 mm face in the existing
-  rules; a 1 mm grain carries 15 MJ, a 40 t truck at 99 km/h. Each atom arrives with 119 keV per nucleon (3.3 MeV for silicon), the
-  energy of an ion beam, a million times a chemical bond. Relativity changes the energy by only 0.02 %: this is a classical
+  (extrapolated) model rules; a 1 mm grain carries 15 MJ, a 40 t truck at 99 km/h. The incoming matter carries 119 keV per nucleon, so a silicon atom
+  arrives with 3.3 MeV: the energy of an ion beam, about 1e5 to 1e6 times a chemical bond (1-10 eV) per atom. Relativity changes the energy by only 0.02 %: this is a classical
   hypervelocity problem far outside any tested regime, not a relativistic one. (THEORY)
 - **Nobody has tested this regime.** The smallest breaching grain carries 470,000 times the energy per kilogram of a 7 km/s Whipple-shield
   test and 76 times the energy of a 1 mm aluminium test sphere. Cruise is 480 times the speed of a light-gas gun and 42 times the
   fastest laboratory dust (115 km/s, sub-micron grains). Every Wayfarer damage rule above about 100 km/s is an EXTRAPOLATION.
-- **The hazard is the rare large grain, and that is the least measured part of the environment.** The mean dust energy flux at cruise is
-  watts per m² at most, so bulk heating is not the hazard. In the outer solar system the number of grains large enough to breach comes from
+- **The hazard is the rare large grain, and that is the least measured part of the environment.** In the NOMINAL case the mean dust energy flux at cruise
+  is at most about 5 W/m² (zodiacal cloud at 1 AU); the HIGH stress case reaches about 100 W/m² at the Kuiper-belt peak. Sunlight at 1 AU is
+  1,361 W/m², so in NOMINAL bulk heating is not the leading hazard. In the outer solar system the number of grains large enough to breach comes from
   stretching a measured small-grain density (New Horizons SDC, grains above about 1.3 µm) over five decades of mass with an assumed slope.
   The slope alone moves that number by a factor of about 30.
 - **Breaking a grain up does not remove it.** Fragmenting, melting, vaporising or ionising a grain uses a few parts per million of its
@@ -56,12 +57,14 @@ used outside the range its data cover), SPECULATIVE. Values read from other Wayf
 | 0.3 µm interstellar grain | 3.5e-17 kg | 0.41 mJ | 1.7e-10 N s | |
 | 1 µm grain | 1.3e-15 kg | 15 mJ | 6.3e-9 N s | a 1 g mass dropped 1.5 m |
 | 10 µm zodiacal grain | 1.3e-12 kg | 15 J | 6.3e-6 N s | a 1 kg book dropped 1.5 m |
-| 56 µm, smallest grain that breaches 5 mm | 2.3e-10 kg | 2.6 kJ | 1.1e-3 N s | a 1 t car at 8 km/h |
-| about 180 µm, largest the 2 m Brow stand-off stops | 7.6e-9 kg | 88 kJ | 3.7e-2 N s | a 1 t car at 48 km/h |
+| 56 µm, smallest grain that breaches 5 mm (model threshold) | 2.3e-10 kg | 2.6 kJ | 1.1e-3 N s | a 1 t car at 8 km/h |
+| about 180 µm, near the largest the 2 m Brow stand-off stops (model output) | 7.6e-9 kg | 88 kJ | 3.7e-2 N s | a 1 t car at 48 km/h |
 | 1 mm grain | 1.3e-6 kg | 15 MJ | 6.3 N s | a 40 t truck at 99 km/h |
 
 The comparison objects carry the same energy over a metre-wide body for a fraction of a second. A grain delivers it to a spot microns
-wide in under a microsecond, so the "same energy" understates what the grain does locally.
+wide in under a microsecond, so the "same energy" understates what the grain does locally. The breach and stop thresholds in the
+table are outputs of the dust-impacts rules applied far above their tested range (section 5): extrapolated model values, not
+demonstrated shield performance.
 
 ## 3. Dust populations: what is measured and what is extrapolated
 
@@ -95,7 +98,8 @@ illustration, not a flight plan):
 | Interstellar dust, beyond 4 AU | 8.2e-24 kg/m³ | 8.3e-5 / 4.5e-4 / 7.1e-3 W/m² | 4.3e-4 |
 | Interstellar gas (for comparison) | 3.3e-22 kg/m³ of H | 0.018 W/m² | not dust |
 
-Sunlight at 1 AU is 1,361 W/m². The mean flux is not what breaks the ship; single grains are. A 45 m radius face is 6,400 m²: at the 42
+Sunlight at 1 AU is 1,361 W/m². In NOMINAL the mean flux is not what breaks the ship; single grains are. The HIGH stress case at
+the Kuiper-belt peak (106 W/m²) comes from unmeasured large grains up to 1 g and is a conditional stress test, not a design case. A 45 m radius face is 6,400 m²: at the 42
 AU peak it meets about 2,600 grains above 56 µm per AU in NOMINAL, between 120 (LOW) and 35,000 (HIGH).
 
 ## 4. Limits of observation
@@ -105,11 +109,13 @@ AU peak it meets about 2,600 grains above 56 µm per AU in NOMINAL, between 120 
   Their calibration stops at the accelerator limit, about 100 km/s, for sub-micron grains.
 - **Collecting area limits what can be counted.** Spacecraft detectors have areas of 0.01 to 0.1 m² and count the small, numerous grains.
   Grains of 50 µm and larger are rare enough that only very large "detectors" see them: the Earth's atmosphere (meteors), the Moon's
-  surface (microcraters) and returned surfaces. **Outside about 5 AU, no grain above about 10 µm has ever been counted.**
+  surface (microcraters) and returned surfaces. **None of the sources reviewed here gives a measured abundance of grains of 50 µm and larger beyond about 5 AU;** the New Horizons
+  SDC, the measurement the Kuiper-belt model is normalised to, counts grains above 0.63 µm radius. Earlier outer-solar-system detectors
+  (Pioneer 10/11, Voyager) were not reviewed for this record; the synthesis should check them before the statement is widened.
 - **Interstellar meteoroids are not confirmed.** A 2019 review finds no irrefutable detection [HAJ19]. The AMOR radar flux used in the
   HIGH case [BAG00] exceeds the optical upper limit of Musci et al. (2012, mass above 2e-7 kg) [MUS12], and the 2020 CMOR candidates
   give a flux an order of magnitude below earlier radar estimates [FRO20].
-- **No instrument has detected an individual sub-millimetre grain at a distance.** A grain 1,000 km ahead arrives in 0.21 s. Whether any
+- **None of the reviewed sources reports detecting an individual sub-millimetre grain at a distance.** A grain 1,000 km ahead arrives in 0.21 s. Whether any
   remote sensing could see a dark 50 µm grain at that range, in time and with a usable position, is OPEN; nothing in the public literature
   demonstrates it. Warning-based protection is therefore unproven at the first step (ESTIMATE on THEORY).
 
@@ -161,8 +167,8 @@ Take the 56 µm grain (2.3e-10 kg, 2.6 kJ, 1.1e-3 N s):
 - **So "destroyed" is not "removed".** DPA-1 showed this for the braking plume (it removes less than 1e-5 of the momentum, and its residue
   arrives above the wall allowance; `lab/studies/directional-protection` section 5).
 - **What does change the momentum.** Only an external body or field: a bumper, which receives the momentum and energy itself (a sacrificial
-  layer, not a disposal), or a field acting on charged material. To make the residue miss a 45 m radius face, a sideways impulse of
-  0.045 (acting 1 km ahead) to 4.5 (10 m ahead) of the grain's momentum is needed; for the 56 µm grain that is 5e-5 to 5e-3 N s per grain.
+  layer, not a disposal), or a field acting on charged material. Any such action must supply a sideways impulse that is a sizeable
+  fraction of the grain's own momentum, and its source takes the reaction.
 - **Neutral vs charged.** A grain in sunlight sits at a few volts. At +5 V a 0.3 µm grain carries about 500 electrons, a 56 µm grain about
   100,000; their magnetic rigidities are 2e6 and 7e10 T m. For comparison a singly ionised 20 u ion at 4,797 km/s has 0.99 T m and a
   proton 0.05 T m. Intact grains are neutral for every practical purpose; ionised residue is charged matter that a field can in principle
@@ -219,7 +225,7 @@ forward as decisions or OPEN items.
 
 Ranked by how much they move the hazard:
 
-1. **The large-grain tail beyond 5 AU** (C4, C2). Minimum evidence: any measurement of grains above about 10 µm outside Jupiter's orbit,
+1. **The large-grain tail beyond 5 AU** (C4, C2). Minimum evidence: a measured abundance of grains of tens of µm and larger beyond about 5 AU,
    or a physically derived (not assumed) collisional slope for Kuiper-belt dust tied to observed debris-disc infrared excess. Until then the
    honest range is LOW to JUSTIFIED, not one number.
 2. **Damage at MeV per atom** (C6). Minimum evidence: impact or ion-beam experiments with clusters at hundreds to thousands of km/s, or

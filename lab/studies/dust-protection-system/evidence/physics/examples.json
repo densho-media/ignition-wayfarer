@@ -14,6 +14,7 @@
   "energy_per_kg_J": 11510000000000.0,
   "tnt_equivalent_per_kg_of_grain": 2750000.0,
   "energy_per_nucleon_keV": 119.3,
+  "bond_ratio_note": "A chemical bond is about 1-10 eV. Per nucleon (119 keV) that is 1e4-1e5 times a bond; per atom (silicon 3.3 MeV) about 1e5-1e6 times.",
   "per_atom_MeV": {
    "H": 0.1202,
    "C": 1.432,
@@ -70,7 +71,7 @@
     "energy_J": 2645.0,
     "tnt_g": 0.6322,
     "momentum_N_s": 0.001103,
-    "what": "the smallest grain that breaches a bare 5 mm face at cruise in the dust-impacts rules"
+    "what": "the smallest grain that breaches a bare 5 mm face at cruise in the dust-impacts rules: an extrapolated model threshold, not a measured one"
    },
    {
     "grain": "180 µm grain",
@@ -79,7 +80,7 @@
     "energy_J": 87840.0,
     "tnt_g": 20.99,
     "momentum_N_s": 0.03662,
-    "what": "about 7.6 µg: the largest grain the 2 m Brow stand-off stops at cruise (dust-impacts, NOMINAL)"
+    "what": "about 7.6 µg: near the largest grain the 2 m Brow stand-off stops at cruise in the dust-impacts rules (NOMINAL): an extrapolated model output, not demonstrated shield performance"
    },
    {
     "grain": "1 mm grain",
@@ -163,27 +164,7 @@
   "vaporise_share_of_KE": 8.691e-07,
   "energy_to_singly_ionise_every_atom_J": 0.01109,
   "ionise_share_of_KE": 4.193e-06,
-  "note": "Breaking, melting, vaporising or ionising the grain uses at most a few parts per million of its kinetic energy and changes none of its momentum: the vapour or plasma keeps moving at 4,797 km/s toward the same face. Only a force from outside the grain (a bumper that is itself hit, or a field acting on charges) changes the momentum, and the bumper then receives that momentum and the energy.",
-  "transverse_impulse_to_miss_a_45_m_disc": [
-   {
-    "acted_on_m_ahead": 10.0,
-    "deflection_rad": 4.5,
-    "transverse_impulse_N_s": 0.004962,
-    "share_of_grain_momentum": 4.5
-   },
-   {
-    "acted_on_m_ahead": 100.0,
-    "deflection_rad": 0.45,
-    "transverse_impulse_N_s": 0.0004962,
-    "share_of_grain_momentum": 0.45
-   },
-   {
-    "acted_on_m_ahead": 1000.0,
-    "deflection_rad": 0.045,
-    "transverse_impulse_N_s": 4.962e-05,
-    "share_of_grain_momentum": 0.045
-   }
-  ]
+  "note": "Breaking, melting, vaporising or ionising the grain uses at most a few parts per million of its kinetic energy and changes none of its momentum: the vapour or plasma keeps moving at 4,797 km/s toward the same face. Only a force from outside the grain (a bumper that is itself hit, or a field acting on charges) changes the momentum, and the bumper then receives that momentum and the energy."
  },
  "charge_and_rigidity": {
   "class": "THEORY; +5 V grain potential is a typical interplanetary value (SOURCE class: textbook dusty-plasma physics)",
@@ -356,7 +337,7 @@
    "NOMINAL": 2.1e-24,
    "HIGH": 6.2e-24
   },
-  "note": "Even at cruise the mean dust energy flux is at most watts per m2 (sunlight at 1 AU is 1,361 W/m2): bulk heating is not the hazard. The hazard is the rare large grain. In the outer solar system its number rests on extrapolating a measured small-grain density over five decades of mass with an assumed index: the choice of index alone moves the count by a factor of about 30. The model interstellar mass density (core plus extrapolated tail) is about 4x the Ulysses value in NOMINAL and about 60x in HIGH, so the large-grain tail, not the measured core, sets it."
+  "note": "At cruise the mean dust energy flux is at most about 5 W/m2 in the NOMINAL case (zodiacal cloud at 1 AU); the HIGH stress case reaches about 100 W/m2 at the Kuiper-belt peak (sunlight at 1 AU is 1,361 W/m2). Bulk heating is not the leading hazard in NOMINAL; the rare large grain is. In the outer solar system its number rests on extrapolating a measured small-grain density over five decades of mass with an assumed index: the choice of index alone moves the count by a factor of about 30. The model interstellar mass density (core plus extrapolated tail) is about 4x the Ulysses value in NOMINAL and about 60x in HIGH, so the large-grain tail, not the measured core, sets it."
  },
  "exposure_gaps": {
   "class": "MODEL (lab/studies/mission-replay/results/dpa4.json, inputs_hash d9f05f0d9d3053e4); NOMINAL environment; zero credit",

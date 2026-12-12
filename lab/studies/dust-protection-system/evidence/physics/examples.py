@@ -159,6 +159,8 @@ def speed_and_scale():
         'energy_per_kg_J': r(e_kg.to('J/kg')),
         'tnt_equivalent_per_kg_of_grain': r((e_kg * kg_).to('kg TNT')),
         'energy_per_nucleon_keV': r((kinetic(AMU, V_SHIP)).to('keV')),
+        'bond_ratio_note': 'A chemical bond is about 1-10 eV. Per nucleon (119 keV) that is 1e4-1e5 times a bond; per atom (silicon '
+                           '3.3 MeV) about 1e5-1e6 times.',
         'per_atom_MeV': {el: r(kinetic(A * AMU, V_SHIP).to('MeV')) for el, A in
                          (('H', 1.008), ('C', 12.011), ('O', 15.999), ('Si', 28.085), ('Fe', 55.845))},
         'chemical_bond_eV_for_comparison': 'about 1-10 eV per bond (textbook)',
@@ -176,8 +178,10 @@ GRAINS = [  # label, diameter (m), what it is
     ('0.3 µm interstellar grain', 0.3e-6, 'typical of the grains Ulysses measured (mean mass ~3e-16 kg)'),
     ('1 µm grain', 1e-6, 'the "big" interstellar grains of Krüger & Strub 2015; New Horizons SDC lower limit is 1.26 µm'),
     ('10 µm grain', 10e-6, 'a typical zodiacal-cloud grain'),
-    ('56 µm grain', 56e-6, 'the smallest grain that breaches a bare 5 mm face at cruise in the dust-impacts rules'),
-    ('180 µm grain', 180e-6, 'about 7.6 µg: the largest grain the 2 m Brow stand-off stops at cruise (dust-impacts, NOMINAL)'),
+    ('56 µm grain', 56e-6, 'the smallest grain that breaches a bare 5 mm face at cruise in the dust-impacts rules: an extrapolated '
+                          'model threshold, not a measured one'),
+    ('180 µm grain', 180e-6, 'about 7.6 µg: near the largest grain the 2 m Brow stand-off stops at cruise in the dust-impacts rules '
+                            '(NOMINAL): an extrapolated model output, not demonstrated shield performance'),
     ('1 mm grain', 1e-3, 'coarse sand; a visual meteor at Earth'),
 ]
 
@@ -228,13 +232,6 @@ def momentum_accounting():
                    'changes none of its momentum: the vapour or plasma keeps moving at 4,797 km/s toward the same face. Only a force '
                    'from outside the grain (a bumper that is itself hit, or a field acting on charges) changes the momentum, and the '
                    'bumper then receives that momentum and the energy.'}
-    # Transverse impulse needed so that the residue misses a 45 m radius disc when acted on L metres ahead (small-angle).
-    miss = []
-    for L in (10.0, 100.0, 1000.0):
-        theta = 45.0 / L
-        miss.append({'acted_on_m_ahead': L, 'deflection_rad': r(theta), 'transverse_impulse_N_s': r((p * theta).to('N s')),
-                     'share_of_grain_momentum': r(theta)})
-    out['transverse_impulse_to_miss_a_45_m_disc'] = miss
     return out
 
 
@@ -289,8 +286,9 @@ def environment_scales():
             'kuiper_belt_tail_extrapolation': tail,
             'tail_spread_factor_0.70_vs_1.00': r(tail[0]['N(>2.3e-10 kg)/N(>2.62e-15 kg)'] / tail[2]['N(>2.3e-10 kg)/N(>2.62e-15 kg)']),
             'isd_core_mass_density_inputs_kg_m3': {'LOW': 1.5e-24, 'NOMINAL': 2.1e-24, 'HIGH': 6.2e-24},
-            'note': 'Even at cruise the mean dust energy flux is at most watts per m2 (sunlight at 1 AU is 1,361 W/m2): bulk heating is '
-                    'not the hazard. The hazard is the rare large grain. In the outer solar system its number rests on extrapolating a '
+            'note': 'At cruise the mean dust energy flux is at most about 5 W/m2 in the NOMINAL case (zodiacal cloud at 1 AU); the HIGH '
+                    'stress case reaches about 100 W/m2 at the Kuiper-belt peak (sunlight at 1 AU is 1,361 W/m2). Bulk heating is not '
+                    'the leading hazard in NOMINAL; the rare large grain is. In the outer solar system its number rests on extrapolating a '
                     'measured small-grain density over five decades of mass with an assumed index: the choice of index alone moves the '
                     'count by a factor of about 30. The model interstellar mass density (core plus extrapolated tail) is about 4x the '
                     'Ulysses value in NOMINAL and about 60x in HIGH, so the large-grain tail, not the measured core, sets it.'}
