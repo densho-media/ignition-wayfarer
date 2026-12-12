@@ -2,12 +2,12 @@
 | Lab entry | |
 | --- | --- |
 | Kind | Variant |
-| Status | ACTIVE (issue #66, DUST-5 candidate; nothing promoted) |
+| Status | ACTIVE (issue #66, DUST-5 candidate; nothing promoted; DUST-6 #67 publishes it as the Dust Protection System page) |
 | Question | Issue #66 (program #61): how does the DUST-4 layered protection architecture sit on the actual Wayfarer, with the accepted Brow closure and deployable EYE turrets (#51) and the #57 Crown girder; how does each layer fit its neighbours and change through acceleration, coast, flip, braking and degraded operation; what does the optimized passive stern cost in installed mass, coverage, radiator view and access? |
 | Model base | main 6e76aaf; DUST-4 `bff1fb3d27319da6`, DPA-1 `1fff304ea7bbaf74`, DPA-2 `1d355552535d58b4`, DPA-3 `de25c79a27ecd07e`, DPA-4 `d9f05f0d9d3053e4`, #57 `4b7f181340080b31`, #51 `acf6d7262a930491`; inputs hash `f14e305bf64a351b` (`results/dws.json`) |
 | Salvaged from | none |
 | Open owner questions | W1-W6 in REPORT.md section 10 (Stern Brow and skirt as the DUST-6 basis, the combined 0.1 reading, cowl armour on a fixed ring, the bore residual, the Strike Net, K9 timing) |
-| Review | REPORT.md, `figures/dws_*`; review file `REVIEW_DWS.blend` in the project files `dws_66/` (opens on its own: frame 1 before, 2 after, 10-80 the eight states, 110-180 the same with the fiction overlay) |
+| Review | REPORT.md, `figures/dws_*`; review file `REVIEW_DWS.blend` in the project files `dws_66/` (opens on its own: frame 1 before, 2 after, 10-80 the eight states, 110-180 the same with the fiction overlay); DUST-6 page `engineering/protection/` (Simulations), drawn live from `site.py --json` in the viewer names Bow Shield, Stern Shield, Shield Skirt, Engine Armour and Strike Net |
 
 # Whole-ship dust protection candidate (#66, DUST-5)
 
