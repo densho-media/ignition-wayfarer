@@ -69,7 +69,7 @@ function marks() {
   }
   for (const b of document.querySelectorAll('#massbar i')) b.classList.toggle('on', !none && +b.dataset.i <= cur);
   const st = seq.steps[cur];
-  $('masstext').textContent = `${fmtT(st.mass.cumulative_t)} of ${fmtT(seq.ledger.total_t)} when complete`;
+  $('masstext').textContent = none ? `Nothing built yet: the part is still freight` : `${fmtT(st.mass.cumulative_t)} of ${fmtT(seq.ledger.total_t)} when complete`;
   $('scrub').value = String(cur + 1);
   $('step-label').innerHTML = `<b>${st.n}</b> ${esc(st.title)}`;
 }
@@ -95,7 +95,7 @@ function traceCaption() {
       <dt>Source</dt><dd><span class="st st-${esc(sg.status)}">${esc(sg.status)}</span> ${esc(sg.ref)}</dd>
       <dt>Origin</dt><dd><span class="og og-${esc(sg.origin)}">${esc(sg.origin)}</span></dd>
       ${open ? `<dt>Open</dt><dd><ul class="plain">${open}</ul></dd>` : ''}
-      <dt>Part</dt><dd><code>${esc(tr.component)}</code>${loaded ? `, ${n ? `${n.toLocaleString('en')} meshes` : 'not in this model'}` : ''}</dd></dl>`;
+      <dt>Part</dt><dd><code>${esc(tr.component)}</code>${loaded ? `, ${n ? `${n.toLocaleString('en')} mesh${n === 1 ? '' : 'es'}` : 'not in this model'}` : ''}</dd></dl>`;
 }
 function traceMarks() {
   for (const li of document.querySelectorAll('#tstages .tstage')) {
@@ -123,7 +123,7 @@ function trace(i, push) {
   traceMarks();
   if (push) history.replaceState(null, '', '#trace-' + sg.id);
   if (loaded) show(true);
-  if (loaded && matchMedia('(max-width: 760px)').matches) stage.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  if (loaded && matchMedia('(max-width: 760px)').matches) stage.scrollIntoView({ block: 'nearest' });
 }
 function leaveTrace() {
   tracing = -1;
@@ -139,6 +139,8 @@ const hot = new THREE.MeshStandardMaterial({ color: 0xD99AC9, emissive: 0x6b2d5c
                                              side: THREE.DoubleSide });   // the step's new parts: plasma pink, the site's selected colour
 const partMat = new THREE.MeshStandardMaterial({ color: 0xE9B85A, emissive: 0x6a4410, emissiveIntensity: 0.7, roughness: 0.45, metalness: 0.3,
                                                  side: THREE.DoubleSide });   // the followed part: amber, distinct from the step's pink
+// On the ship the part is small and sits behind the tank farm from most views: it is drawn through what stands in front of it.
+partMat.depthTest = false;
 const VIEWS = { threequarter: [-0.5, 0.62, 0.6], side: [0, 0.05, 1], top: [0, 1, 0.0001], front: [0.85, 0.3, 0.45], aft: [-1, 0.25, 0.35] };
 let view = 'auto';
 
@@ -208,17 +210,15 @@ function showTrace(animate) {
   for (const m of meshes) {
     const o = m.o;
     if (!m.visible) { o.visible = false; continue; }
-    if (m.part) { o.material = partMat; o.visible = true; o.renderOrder = 2; box.expandByObject(o); continue; }
+    if (m.part) { o.material = partMat; o.visible = true; o.renderOrder = 10; box.expandByObject(o); continue; }
     if (sg.view === 'part') { o.visible = false; continue; }
     if (m.step < cur || sg.view === 'ship') { o.material = m.material; o.visible = true; o.renderOrder = 0; }
     else if (m.step === cur) { o.material = hot; o.visible = true; o.renderOrder = 0; }
     else { o.material = ghost; o.visible = ghosted; o.renderOrder = 1; }
   }
-  const whole = new THREE.Box3().setFromObject(ship), span = whole.getSize(new THREE.Vector3()).length();
-  if (box.isEmpty()) box.copy(whole);
+  if (box.isEmpty()) box.setFromObject(ship);
   const r = box.getSize(new THREE.Vector3()).length() / 2;
-  frame(box.getCenter(new THREE.Vector3()), sg.view === 'part' ? Math.max(r * 1.3, 2) : Math.max(r, span * (sg.view === 'install' ? 0.09 : 0.16)), animate,
-        sg.view === 'part' ? 'aft' : 'threequarter');
+  frame(box.getCenter(new THREE.Vector3()), Math.max(r * (sg.view === 'part' ? 0.9 : 1.15), 2), animate, 'aft');
   dirty = true;
 }
 
