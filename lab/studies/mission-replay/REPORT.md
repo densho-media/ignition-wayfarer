@@ -153,6 +153,42 @@ card's totals are `results/dpa4.json` headline values (checked in `tests/test_fi
 - Reproduce: NOTES.md "The film". The scene is rebuilt from the released ship, the DPA-2 and DPA-3 review builders and `film/`; no .blend
   is committed.
 
+## 12. The cinematic edition (issue #59)
+
+`film/renders/dpa5_cinema_film.mp4` (captions `dpa5_cinema_film.vtt`, provenance `dpa5_cinema_film.json`, stills `film/renders/stills_cinema/`)
+plays the same reference leg as section 11 for a first-time viewer. It keeps the engineering edition beside it and adds no number: every
+state (L4 pose, plume, turrets, Lance, attitude, telemetry line) is a `results/dpa4_film.json` row at the shot's display second.
+
+| Shot | Film s | Display s | What it shows |
+| --- | --- | --- | --- |
+| Title | 7 | | standing: Track F ship, candidate mechanisms, DPA-4 timeline, time compressed, illustrative dust and plumes, unverified protection, music only |
+| Establish, ignition, climb | 25 | 0-15 | at rest, then bow-first ignition: white core streams with a fading halo |
+| Brow, coast, survey | 17 | 15-31 | the Brow meets the dust; engines off; one EYE turret swings out past the Brow rim and returns |
+| Pre-flip, flip | 25 | 31-58 | one continuous shot of the whole turn; the flight arrow in the inset never moves |
+| L4, turrets (REPLAY) | 11 | 36.6-58 | close replays: each engine end slides forward toward L3 (NARROW to WIDE); two turrets swing out aft of the Brow |
+| Brake, pass, arrival | 26 | 58-83 | engine first: white streams inside the broad cyan proposed envelope; some grains still pass; at rest everything stows |
+| End summary | 18 | | the unresolved requirements (below) and the sources |
+
+- Geometry: the #51 Brow closure (wells, Brow telescopes and outer-Eye truss hidden, 63 closure parts added; optics only in the turret
+  heads) and the #57 selected direction (collar legs on the x 55.51 nodes, Crown girder, A-frames and flank struts at the released
+  station). Not shown, per the #57 approval: the LOW radiator-tab move (conditional on a thermal check), the 2 m shift and any rating above
+  21.77 MN. Lab candidates only; nothing adopted in production, the register or Drive.
+- Mass mismatch, disclosed: the closure nets -0.83 to +15.58 t against production and the Crown girder adds 2.64 t dry, at most about
+  18 t or 0.10 % of the 18,811 t departure mass. The DPA-4 leg is not re-run for it; the title, end card and JSON say so.
+- Unresolved requirements on the end card: dust is not solved (Brow 6,714 breaching grains bow first, an OPEN gap; engine fronts 21;
+  stern disc 61); the cyan spread and the Lance field are proposed protection (FD-DPA-P, OD-018) with zero credit; single leg only, the
+  four-burn return does not close at 0.016 c; the flip and outage timings are assumed.
+- Illustrative: dust grain size, density and flux; plume core and halo; the cyan envelope; the grain fade at its boundary (SPECULATIVE,
+  25 % drawn passing); the Lance zone. The rings are not shown spinning under thrust (STOPPED_LOCKED above 0.1 g).
+- Audio: original score synthesized by `make_cinema_film.py` (sine partials, no samples), mean -26.8 dB, peak -15.6 dB; no sound is given
+  to the exterior. No narration: the no-cost local tooling has no acceptable voice, so captions and the VTT carry the text (disclosed).
+- Render (SW, relative only): Blender 5.2.2 Eevee, 1 sample at 2560x1440, lanczos to 1280x720; 2,496 frames in four passes of 624 frames,
+  two processes at a time, 2 h 34 min to 2 h 41 min each (about 15 s a frame per process, 5 h 20 min wall). Frame time is geometry and
+  shadow bound in the software renderer, so the 4x supersampling cost almost nothing. A 12 fps draft was checked before the fill.
+- Result: 129.0 s (7 s title, 104 s leg, 18 s end), 1280x720 H.264 CRF 26 at 24 fps, AAC 96 kbit/s, 23.2 MB (the dust streaks cost
+  bits); eleven stills, 476 kB. Full decode clean (ffmpeg); 15 captions.
+- Reproduce: NOTES.md "Reproduce" (cinematic block). No .blend is committed.
+
 ## Sources
 
 `lab/studies/directional-protection` (DPA-1), `lab/variants/fiji-exhaust-modes` (DPA-2), `lab/variants/eye-lance-modes` (DPA-3),
