@@ -492,6 +492,14 @@ capture, conflicts, Controls menu, the Controls button). A playable scene sets `
 `SCENE_ACTIONS`; mark it `setup` only if the experience cannot start without it. `key_of` remains only for the retired review guide.
 `--controls-profile=<path>` points a run at another profile; the `controls` check (`scripts/check_controls.gd`) needs no package.
 
+**Ship session (WF-5, #89).** The `WfSession` autoload (`scripts/session.gd`) is what the walk and EVA Operations share: the session
+clock (ship time since boarding; it survives a perspective change and, in the browser, a reload through `sessionStorage`), the
+visitor's place as the manifest `component_id` (and `WF_` node) of the nearest exported part, and the ship scene and manifest, loaded
+once by the first perspective (`WfSession.ship_scene()`, `manifest()`) and reused by the other. A scene calls
+`WfSession.enter(name, ship, locator)` in `_ready` and changes perspective only with `WfSession.switch("interior" | "exterior")`
+(the walk's Outside touch button or `exc.eva`, EVA's Inside or `evaops.exit`). It publishes `window.wayfarerSession` every 2 s (clock,
+perspective, place, the place left from, switch times, loads); the `walk` part of `web_check.py` checks the round trip on a phone.
+
 ## Cost-Efficient Design
 
 Wayfarer follows Cost-Efficient Design (CED; doctrine and adoption guide in the public

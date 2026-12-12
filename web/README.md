@@ -85,7 +85,10 @@ measurements and the open items are in [docs/wayfarer-web-experience-plan.md](..
 - `play/shell.html`: the Godot HTML shell. It is an export input, not a site file. It reads the hash (`#interior`, `#exterior`) for the
   title, the loading hint and the Exit link, and `window.wayfarerScene(name)` (called by `godot/scripts/web_page.gd` on F8/F9) keeps
   them and the hash in step with the running scene. The scenes publish `window.wayfarerWalk` and `window.wayfarerEva` once a second
-  for the browser check.
+  for the browser check. Interior and exterior are one ship session (WF-5, `godot/scripts/session.gd`): the walk's **Outside** and
+  EVA's **Inside** touch buttons (F9, F8) change perspective without leaving the page, the ship clock keeps running (a reload keeps
+  it through `sessionStorage`), each side names the part the visitor left by its component ID, and the ship is loaded once;
+  `window.wayfarerSession` publishes that state.
 - `status/`: the status page.
 - `engineering/story.css`: the Engineering pages' stylesheet. `tools/story.py` writes the pages from `data/`, the pure modules and
   `lab/` (the index, NOTES, REPORT summaries, figures, a problem map's `site.py --json`); `python3 tools/story.py --out DIR` builds

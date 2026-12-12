@@ -626,6 +626,57 @@ class JourneyStop(Exception):
     pass
 
 
+def session_leg(page, state, until, button, tap_at, centre, scene, record_check, need, out, metrics):
+    """WF-5 (#89): one ship session across perspectives on the phone. Outside (the walk's touch utility row) opens EVA Operations,
+    Inside brings the walk back; the session clock keeps running through both, the place is an export ID of the same package, the
+    ship scene is loaded once and reused, and Exit returns to the launcher under the WOS ship line. Behaviour only."""
+    def sess():
+        return page.js('window.wayfarerSession || null') or {}
+
+    def wait_sess(pred, limit):
+        end = time.monotonic() + limit
+        while time.monotonic() < end:
+            s_ = sess()
+            if s_ and pred(s_):
+                return s_
+            time.sleep(0.5)
+        return None
+
+    s0 = wait_sess(lambda s_: s_.get('perspective') == 'interior' and s_.get('place', {}).get('node', '').startswith('WF_') and s_['place'].get('id'), 30)
+    need('session: the walk reports the shared clock and its place as a component ID of the ship', s0, session=s0 or sess())
+    b = button(state(), 'exc.eva')
+    need('session: Outside is a touch button of the walk', b, buttons=[x[0] for x in state().get('buttons', [])])
+    t_switch = time.monotonic()
+    tap_at(centre(b[2]))
+    s = until(lambda s: scene(s).get('scene') == 'eva_ops' and button(s, 'evaops.exit'), 600)
+    out_s = wait_sess(lambda s_: s_.get('perspective') == 'exterior' and s_.get('place', {}).get('node', '').startswith('WF_') and s_['place'].get('id'), 60)
+    out_seconds = round(time.monotonic() - t_switch, 1)
+    need('session: Outside opens EVA Operations in the same session', s and out_s, session=out_s or sess(), seconds=out_seconds)
+    page.screenshot(out / 'touch_walk_4_outside.png')
+    record_check('session: the clock runs on across the switch (no reset)', out_s['clock_s'] > s0['clock_s'],
+                 clock=[s0['clock_s'], out_s['clock_s']])
+    record_check('session: EVA names the part the walk was left from by its component ID',
+                 out_s.get('arrived_from', {}).get('node', '').startswith('WF_') and out_s['arrived_from'].get('id') and out_s['arrived_from'].get('perspective') == 'interior',
+                 arrived_from=out_s.get('arrived_from'))
+    t_back = time.monotonic()
+    tap_at(centre(button(s, 'evaops.exit')[2]))
+    s = until(lambda s: scene(s).get('scene') == 'excursion' and button(s, 'exc.eva'), 600)
+    back = wait_sess(lambda s_: s_.get('perspective') == 'interior' and len(s_.get('switches', [])) >= 2, 60)
+    back_seconds = round(time.monotonic() - t_back, 1)
+    need('session: Inside brings the walk back in the same session', s and back, session=back or sess(), seconds=back_seconds)
+    ship = [x for x in back.get('loads', []) if x.get('what') == 'ship']
+    record_check('session: the ship scene is loaded once and reused by every perspective',
+                 len([x for x in ship if not x['reused']]) == 1 and len([x for x in ship if x['reused']]) >= 2, loads=back.get('loads'))
+    record_check('session: the clock is still the same session clock', back['clock_s'] > out_s['clock_s'],
+                 clock=[s0['clock_s'], out_s['clock_s'], back['clock_s']])
+    page.screenshot(out / 'touch_walk_5_inside.png')
+    metrics['session'] = {'outside_s': out_seconds, 'inside_s': back_seconds, 'switches': back.get('switches'), 'loads': back.get('loads'),
+                          'locate_ms': [s0.get('locate_ms'), out_s.get('locate_ms'), back.get('locate_ms')]}
+    tap_at(page.centre_of('#exit'))
+    home = page.wait("location.pathname.endsWith('/interior/') && document.readyState === 'complete' && !!document.querySelector('#wos-bar .wos-nav')", 60)
+    record_check('session: Exit returns to the launcher under the ship line, navigation intact', home, at=page.js('location.pathname'))
+
+
 def run_touch_walk(url, play_release, binary, sandbox, out, record_check, metrics, timeout=150):
     """EXC-001 on an emulated phone (844 x 390 CSS px, DPR 3, landscape): the walk starts as the package's main scene, the
     touch welcome is tapped through, the 1-D stick carries the trainee down the boarding line to the shut outer hatch (the push-off
@@ -730,6 +781,7 @@ def run_touch_walk(url, play_release, binary, sandbox, out, record_check, metric
         s = until(lambda s: s['triggered'][-4:] == ['exc.map', 'exc.view', 'exc.view', 'exc.map'], 20)
         record_check('touch walk: Map and View answer by touch', s, triggered=(s or state()).get('triggered', [])[-4:])
         page.screenshot(out / 'touch_walk_3_after.png')
+        session_leg(page, state, until, button, tap_at, centre, scene, record_check, need, out, metrics)
         errors = [t_ for k, t_ in traffic.since((0, 0))[1] if k in ('error', 'exception') and not t_.startswith('   at:')]
         record_check('touch walk: no engine or script errors', not errors and not traffic.crashed, errors=errors[:5])
         metrics['touch_walk'] = {'seconds': round(time.monotonic() - t_start, 1)}
