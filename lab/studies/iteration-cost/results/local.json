@@ -1,0 +1,244 @@
+{
+ "revision": "4a4dc1f980ae306f57b6437201166d8f72def8d9",
+ "machine": {
+  "python": "3.13.18",
+  "cpus": 4,
+  "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39"
+ },
+ "evidence_class": "measured in the Claude cloud container (4 vCPU); relative to CI runners, not a workstation number",
+ "scenarios": {
+  "formula": {
+   "edit": "src/wayfarer/heat_rejection.py",
+   "note": "a pure formula module with importers",
+   "tests_selected": 60,
+   "tests_total": 64,
+   "widened_by": [],
+   "build_target": "all",
+   "inspect_groups": [
+    "drive",
+    "forward",
+    "hull",
+    "rotation",
+    "route",
+    "thermal"
+   ],
+   "samples": [
+    {
+     "kind": "cold",
+     "select_s": 0.31,
+     "tests_s": 51.61,
+     "tests_result": "Ran 514 tests in 51.5s (60 modules, 4 workers, 190.8 module-seconds)  OK (failures=0, errors=0, skipped=1)",
+     "feedback": null,
+     "total_s": 51.92
+    },
+    {
+     "kind": "warm",
+     "select_s": 0.2,
+     "tests_s": 49.92,
+     "tests_result": "Ran 514 tests in 49.9s (60 modules, 4 workers, 184.4 module-seconds)  OK (failures=0, errors=0, skipped=1)",
+     "feedback": null,
+     "total_s": 50.12
+    },
+    {
+     "kind": "warm",
+     "select_s": 0.19,
+     "tests_s": 49.83,
+     "tests_result": "Ran 514 tests in 49.8s (60 modules, 4 workers, 183.9 module-seconds)  OK (failures=0, errors=0, skipped=1)",
+     "feedback": null,
+     "total_s": 50.02
+    }
+   ]
+  },
+  "shared_formula": {
+   "edit": "src/wayfarer/spec.py",
+   "note": "the spec loader every module reads",
+   "tests_selected": 64,
+   "tests_total": 64,
+   "widened_by": [
+    "shared module src/wayfarer/spec.py"
+   ],
+   "build_target": "all",
+   "inspect_groups": [
+    "drive",
+    "forward",
+    "hull",
+    "rotation",
+    "route",
+    "thermal",
+    "timeline"
+   ],
+   "samples": [
+    {
+     "kind": "cold",
+     "select_s": 0.3,
+     "tests_s": 54.77,
+     "tests_result": "Ran 538 tests in 54.7s (64 modules, 4 workers, 203.8 module-seconds)  OK (failures=0, errors=0, skipped=1)",
+     "feedback": null,
+     "total_s": 55.07
+    },
+    {
+     "kind": "warm",
+     "select_s": 0.18,
+     "tests_s": 56.33,
+     "tests_result": "Ran 538 tests in 56.3s (64 modules, 4 workers, 209.4 module-seconds)  OK (failures=0, errors=0, skipped=1)",
+     "feedback": null,
+     "total_s": 56.51
+    },
+    {
+     "kind": "warm",
+     "select_s": 0.2,
+     "tests_s": 54.27,
+     "tests_result": "Ran 538 tests in 54.2s (64 modules, 4 workers, 201.6 module-seconds)  OK (failures=0, errors=0, skipped=1)",
+     "feedback": null,
+     "total_s": 54.47
+    }
+   ]
+  },
+  "study": {
+   "edit": "lab/studies/dust-impacts/model.py",
+   "note": "an isolated lab study (dust impacts): its own tests and model run",
+   "tests_selected": 0,
+   "tests_total": 64,
+   "widened_by": [],
+   "build_target": null,
+   "inspect_groups": [],
+   "samples": [
+    {
+     "kind": "cold",
+     "select_s": 0.27,
+     "tests_s": 0.0,
+     "tests_result": "none selected",
+     "feedback": {
+      "study_tests_s": 0.21,
+      "study_model_s": 0.58,
+      "ok": true
+     },
+     "total_s": 1.06
+    },
+    {
+     "kind": "warm",
+     "select_s": 0.15,
+     "tests_s": 0.0,
+     "tests_result": "none selected",
+     "feedback": {
+      "study_tests_s": 0.2,
+      "study_model_s": 0.58,
+      "ok": true
+     },
+     "total_s": 0.93
+    },
+    {
+     "kind": "warm",
+     "select_s": 0.16,
+     "tests_s": 0.0,
+     "tests_result": "none selected",
+     "feedback": {
+      "study_tests_s": 0.2,
+      "study_model_s": 0.57,
+      "ok": true
+     },
+     "total_s": 0.93
+    }
+   ]
+  },
+  "component": {
+   "edit": "src/wayfarer/components/drive.py",
+   "note": "a Blender generator; the build itself needs Blender (CI)",
+   "tests_selected": 0,
+   "tests_total": 64,
+   "widened_by": [],
+   "build_target": "DEBUG_MAGNETICS+DEBUG_OPTICS+DEBUG_SEPARATRICES+FIJI_ENGINE+NOZZLE+PROPULSION+PROPULSION_CLUSTER+STORAGE+VERTEX_ENGINE+VERTEX_RESEARCH",
+   "inspect_groups": [
+    "drive",
+    "hull",
+    "route"
+   ],
+   "samples": [
+    {
+     "kind": "cold",
+     "select_s": 0.24,
+     "tests_s": 0.0,
+     "tests_result": "none selected",
+     "feedback": null,
+     "total_s": 0.24
+    },
+    {
+     "kind": "warm",
+     "select_s": 0.15,
+     "tests_s": 0.0,
+     "tests_result": "none selected",
+     "feedback": null,
+     "total_s": 0.15
+    },
+    {
+     "kind": "warm",
+     "select_s": 0.15,
+     "tests_s": 0.0,
+     "tests_result": "none selected",
+     "feedback": null,
+     "total_s": 0.15
+    }
+   ]
+  },
+  "web": {
+   "edit": "web/wos.js",
+   "note": "the shell script of every page; WOS preview build without Blender",
+   "tests_selected": 64,
+   "tests_total": 64,
+   "widened_by": [
+    "unplaced change web/wos.js"
+   ],
+   "build_target": "all",
+   "inspect_groups": [
+    "drive",
+    "forward",
+    "hull",
+    "rotation",
+    "route",
+    "thermal",
+    "timeline"
+   ],
+   "samples": [
+    {
+     "kind": "cold",
+     "select_s": 0.24,
+     "tests_s": 56.91,
+     "tests_result": "Ran 538 tests in 56.8s (64 modules, 4 workers, 211.2 module-seconds)  OK (failures=0, errors=0, skipped=1)",
+     "feedback": {
+      "wos_preview_s": 14.48,
+      "ok": true
+     },
+     "total_s": 71.63
+    },
+    {
+     "kind": "warm",
+     "select_s": 0.16,
+     "tests_s": 54.71,
+     "tests_result": "Ran 538 tests in 54.6s (64 modules, 4 workers, 203.2 module-seconds)  OK (failures=0, errors=0, skipped=1)",
+     "feedback": {
+      "wos_preview_s": 11.87,
+      "ok": true
+     },
+     "total_s": 66.74
+    },
+    {
+     "kind": "warm",
+     "select_s": 0.15,
+     "tests_s": 57.15,
+     "tests_result": "Ran 538 tests in 57.1s (64 modules, 4 workers, 209.9 module-seconds)  OK (failures=0, errors=0, skipped=1)",
+     "feedback": {
+      "wos_preview_s": 11.47,
+      "ok": true
+     },
+     "total_s": 68.77
+    }
+   ]
+  }
+ },
+ "full_suite": {
+  "serial_unittest_s": 205.84,
+  "serial_ok": true,
+  "testrun_parallel_s": 72.81,
+  "parallel_ok": true
+ }
+}
