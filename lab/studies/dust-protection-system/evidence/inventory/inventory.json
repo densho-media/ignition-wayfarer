@@ -1,0 +1,1493 @@
+{
+ "record": "DUST-2 (#63) whole-ship protection inventory, program #61",
+ "status": "RESEARCH RECORD (supporting evidence for the DUST synthesis #65; nothing adopted, no geometry change)",
+ "model_base": "main 3eeb8ab",
+ "sources": {
+  "dpa1": {
+   "path": "lab/studies/directional-protection/results/dpa1.json",
+   "inputs_hash": "1fff304ea7bbaf74"
+  },
+  "dpa2": {
+   "path": "lab/variants/fiji-exhaust-modes/results/dpa2.json",
+   "inputs_hash": "1d355552535d58b4"
+  },
+  "dpa3": {
+   "path": "lab/variants/eye-lance-modes/results/dpa3.json",
+   "inputs_hash": "de25c79a27ecd07e"
+  },
+  "dpa4": {
+   "path": "lab/studies/mission-replay/results/dpa4.json",
+   "inputs_hash": "d9f05f0d9d3053e4"
+  },
+  "dpa6": {
+   "path": "lab/studies/dpa-integration/results/dpa6.json",
+   "inputs_hash": "93ab42dc438b92fc"
+  },
+  "closure": {
+   "path": "lab/variants/brow-eye-closure/results/closure.json",
+   "inputs_hash": "acf6d7262a930491"
+  }
+ },
+ "toml": {
+  "path": "data/wayfarer_3d.toml",
+  "sha256_16": "3ea1695dd4d09113",
+  "order": [
+   "EYE_SERAPH_CUE_AND_AVOIDANCE",
+   "DUSTBREAK_VEIL",
+   "DISRUPTOR_LAYERS",
+   "DUST_LANCE",
+   "MAGNETIC_DIVERSION",
+   "RECESSED_EYE_AND_REGENERATIVE_SHIELD",
+   "PROTECTED_SHADOW"
+  ],
+  "field_states": {
+   "COAST": true,
+   "LOW_THRUST": true,
+   "HIGH_POWER": true,
+   "FIRST_IGNITION": true,
+   "DOCKED": false,
+   "EVA": false
+  }
+ },
+ "states": [
+  "STOWED",
+  "ACCELERATION",
+  "COAST",
+  "COAST_SURVEY",
+  "FLIP",
+  "BRAKING",
+  "OFF_AXIS_OBSERVATION",
+  "ENGINE_OUT",
+  "FAULT_POWER_LOSS"
+ ],
+ "state_lead": {
+  "STOWED": "none (docking speeds)",
+  "ACCELERATION": "Brow (BOW_FIRST)",
+  "COAST": "Brow (BOW_FIRST)",
+  "COAST_SURVEY": "Brow (BOW_FIRST)",
+  "FLIP": "whole side (BROADSIDE, 300 s, engines off)",
+  "BRAKING": "engine fronts and stern disc (ENGINE_FIRST)",
+  "OFF_AXIS_OBSERVATION": "either (braking case shown)",
+  "ENGINE_OUT": "engine fronts and stern disc (ENGINE_FIRST)",
+  "FAULT_POWER_LOSS": "whatever leads at the fault"
+ },
+ "standings": [
+  "PRODUCTION",
+  "CANDIDATE",
+  "PROPOSED_FD",
+  "OPEN",
+  "RETIRES_IN_CANDIDATE"
+ ],
+ "credit_rule": "Science Baseline: zero active protection efficacy credit for every field, plume, Crown, Veil and avoidance element.",
+ "elements": [
+  {
+   "id": "E01",
+   "name": "EYE/Seraph cue and avoidance",
+   "layer": "SENSE_AND_AVOID",
+   "order": "EYE_SERAPH_CUE_AND_AVOIDANCE",
+   "function": "Detect resolvable objects early and change course or attitude first; cue the Crown and the Veil.",
+   "acts_on": "INFORMATION (resolvable objects only; unresolved grains are not seen)",
+   "released": "PRODUCTION",
+   "candidate": "PRODUCTION",
+   "status_keys": [
+    "order"
+   ],
+   "interfaces": [
+    "EYE_OPTICS",
+    "CROWN_CUE",
+    "PROTECTION_STATE"
+   ],
+   "areas": [
+    "Brow wells (released)",
+    "turret heads (candidate)",
+    "bridge"
+   ],
+   "evidence": [
+    "docs/MODEL.md EYE row",
+    "TODO H04 (Crown/AVA cases, AG-015)",
+    "dpa3.json turret line of sight"
+   ],
+   "gates": [
+    "H04/AG-015 detection and timing cases OPEN",
+    "FD-E13 timing references unresolved (TODO H04)"
+   ],
+   "states": {
+    "STOWED": "standby",
+    "ACCELERATION": "wells watch forward",
+    "COAST": "wells watch forward",
+    "COAST_SURVEY": "wells watch forward",
+    "FLIP": "wells watch the turning velocity while the bow leads",
+    "BRAKING": "blind along the velocity (wells look aft of it)",
+    "OFF_AXIS_OBSERVATION": "wells: bow-first only",
+    "ENGINE_OUT": "as BRAKING",
+    "FAULT_POWER_LOSS": "passive view through open eyelids only"
+   },
+   "states_candidate": {
+    "ACCELERATION": "needs >=1 turret DEPLOYED and latched before the burn (B3)",
+    "COAST": "turrets stowed: blind 70 deg forward",
+    "COAST_SURVEY": "turret FORWARD, lid open",
+    "FLIP": "no forward watch until the turrets swing out at its end",
+    "BRAKING": "turrets OFF_AXIS outside the plume cone; never along the velocity while burning",
+    "OFF_AXIS_OBSERVATION": "turret OFF_AXIS (145 deg polar)",
+    "ENGINE_OUT": "as BRAKING (30 deg cone)",
+    "FAULT_POWER_LOSS": "blind: turrets spring-stow, lids close"
+   },
+   "canon_status": {
+    "order": "BASELINE"
+   }
+  },
+  {
+   "id": "E02",
+   "name": "Dustbreak Veil",
+   "layer": "STANDOFF_CLOUD",
+   "order": "DUSTBREAK_VEIL",
+   "function": "Crown canisters seed a sacrificial particulate cloud far ahead so unresolved grains meet it before the Brow stack.",
+   "acts_on": "NEUTRAL grains (fragments them; momentum still arrives as a spread cloud)",
+   "released": "PRODUCTION",
+   "candidate": "PRODUCTION",
+   "status_keys": [
+    "dustbreak_veil",
+    "dustbreak_veil.open"
+   ],
+   "interfaces": [
+    "CROWN_CUE",
+    "EYE_OPTICS (interference OPEN)"
+   ],
+   "areas": [
+    "ahead of the Brow, bow first only"
+   ],
+   "evidence": [
+    "data/wayfarer_3d.toml [forward_defense.dustbreak_veil]"
+   ],
+   "gates": [
+    "particle size, mass, distance, dispersion, replenishment and EYE interference OPEN (Eye 40!E34)",
+    "no stern equivalent in either record"
+   ],
+   "states": {
+    "STOWED": "not deployed",
+    "ACCELERATION": "pre-positioned where the mission state permits (OPEN)",
+    "COAST": "pre-positioned where the mission state permits (OPEN)",
+    "COAST_SURVEY": "trade: cloud in the EYE view (OPEN)",
+    "FLIP": "none (does not cover the side)",
+    "BRAKING": "none (trails the ship)",
+    "OFF_AXIS_OBSERVATION": "none",
+    "ENGINE_OUT": "none",
+    "FAULT_POWER_LOSS": "whatever was laid stays; no reseeding"
+   },
+   "states_candidate": {},
+   "canon_status": {
+    "dustbreak_veil": "WORKING",
+    "dustbreak_veil.open": "OPEN"
+   }
+  },
+  {
+   "id": "E03",
+   "name": "Aegis Dustbreak Crown",
+   "layer": "CLOSE_IN_ACTIVE",
+   "order": null,
+   "function": "Twelve concealed rim bays: local pulsed ablation/ionisation of tracked small threats and Veil canister launch.",
+   "acts_on": "tracked NEUTRAL threats (ablation/ionisation); seeds E02",
+   "released": "PRODUCTION",
+   "candidate": "PRODUCTION",
+   "status_keys": [
+    "crown",
+    "crown.engagement",
+    "crown.open",
+    "crown_mass",
+    "power_thermal_closure"
+   ],
+   "interfaces": [
+    "CROWN_CUE",
+    "CROWN_PORTS (disruptor layer)",
+    "DEFENSE_POWER_HEAT (warm loop)",
+    "EYE_TURRET_0j (sector keep-out)"
+   ],
+   "areas": [
+    "Brow rim r 41-44.5 m, x 171.9-174.9 m"
+   ],
+   "evidence": [
+    "data/wayfarer_3d.toml [forward_defense.crown*]",
+    "docs/MODEL.md Aegis Dustbreak Crown row"
+   ],
+   "gates": [
+    "OD-021 radius, travel, effectors, envelope, mass, power OPEN",
+    "OD-022 defence power/heat closure OPEN",
+    "outside the canon engagement chain (forward_defense.order note)"
+   ],
+   "states": {
+    "STOWED": "shuttered",
+    "ACCELERATION": "shuttered; engages tracked threats bow first",
+    "COAST": "shuttered; engages tracked threats bow first",
+    "COAST_SURVEY": "shuttered",
+    "FLIP": "faces the side, not the velocity",
+    "BRAKING": "trails the ship: no stern reach",
+    "OFF_AXIS_OBSERVATION": "shuttered",
+    "ENGINE_OUT": "trails",
+    "FAULT_POWER_LOSS": "sector banks only, then none"
+   },
+   "states_candidate": {
+    "ACCELERATION": "engages only with a turret deployed for cueing (B3, G4)",
+    "COAST": "engages only with a turret deployed for cueing (B3, G4)",
+    "COAST_SURVEY": "shuttered; turrets stowed in engaged sectors (DPA-3 interlock)"
+   },
+   "canon_status": {
+    "crown": "WORKING",
+    "crown.engagement": "LOCKED",
+    "crown.open": "OPEN",
+    "crown_mass": "WORKING",
+    "power_thermal_closure": "OPEN"
+   }
+  },
+  {
+   "id": "E04",
+   "name": "Disruptor layer (full-area stand-off)",
+   "layer": "PASSIVE_STANDOFF",
+   "order": "DISRUPTOR_LAYERS",
+   "function": "Sacrificial full-diameter layer 2.0 m ahead of the Brow turns a breaching grain into a spreading cloud.",
+   "acts_on": "NEUTRAL grains (Whipple-type spreading; vaporisation is not removal)",
+   "released": "PRODUCTION",
+   "candidate": "PRODUCTION",
+   "status_keys": [
+    "disruptor_layer",
+    "disruptor_layer.stack"
+   ],
+   "interfaces": [
+    "BUMPER_PLATES",
+    "EYE_PORTS (released)",
+    "CROWN_PORTS",
+    "LANCE_HOLE"
+   ],
+   "areas": [
+    "Brow, ahead of the shield face"
+   ],
+   "evidence": [
+    "dust-impacts NOTES: the 2 m stand-off stops grains up to 7.3 ug at cruise",
+    "closure.json open share"
+   ],
+   "gates": [
+    "OD-014 stack, thickness, count and spacing OPEN",
+    "grains above about 7 ug defeat it at cruise (dust-impacts)"
+   ],
+   "states": {
+    "STOWED": "passive, always",
+    "ACCELERATION": "leads (bow first)",
+    "COAST": "leads (bow first)",
+    "COAST_SURVEY": "leads (bow first)",
+    "FLIP": "edge-on",
+    "BRAKING": "trails",
+    "OFF_AXIS_OBSERVATION": "trails",
+    "ENGINE_OUT": "trails",
+    "FAULT_POWER_LOSS": "passive, always"
+   },
+   "states_candidate": {},
+   "canon_status": {
+    "disruptor_layer": "WORKING",
+    "disruptor_layer.stack": "OPEN"
+   }
+  },
+  {
+   "id": "E05",
+   "name": "Bumper facing plates",
+   "layer": "PASSIVE_STANDOFF",
+   "order": "DISRUPTOR_LAYERS",
+   "function": "Replaceable hexagonal plates on the disruptor layer, crawler- or EVA-serviceable; the first-contact surface.",
+   "acts_on": "NEUTRAL grains",
+   "released": "PRODUCTION",
+   "candidate": "PRODUCTION",
+   "status_keys": [
+    "forward_shield.bumper_facing"
+   ],
+   "interfaces": [
+    "BUMPER_PLATES",
+    "BROW_SERVICE (crawler, drones)"
+   ],
+   "areas": [
+    "Brow ram face"
+   ],
+   "evidence": [
+    "docs/MODEL.md \"Bumper facing and EYE well hardware\"",
+    "closure.json plates 242 -> 246"
+   ],
+   "gates": [
+    "material, thickness, areal mass, erosion life OPEN; no impact rating"
+   ],
+   "states": {
+    "STOWED": "passive",
+    "ACCELERATION": "first contact (bow first)",
+    "COAST": "first contact (bow first)",
+    "COAST_SURVEY": "first contact (bow first)",
+    "FLIP": "passive",
+    "BRAKING": "passive",
+    "OFF_AXIS_OBSERVATION": "passive",
+    "ENGINE_OUT": "passive",
+    "FAULT_POWER_LOSS": "passive"
+   },
+   "states_candidate": {},
+   "canon_status": {
+    "forward_shield.bumper_facing": "PROTOTYPE"
+   }
+  },
+  {
+   "id": "E06",
+   "name": "Regenerative Brow (conical shield, truss, laminate)",
+   "layer": "PASSIVE_STRUCTURE",
+   "order": "RECESSED_EYE_AND_REGENERATIVE_SHIELD",
+   "function": "90 m segmented laminate behind the layer; heals survivable damage, carries the shadow; repair escalates to panels.",
+   "acts_on": "NEUTRAL cloud from the layer; does not erase impact energy",
+   "released": "PRODUCTION",
+   "candidate": "PRODUCTION",
+   "status_keys": [
+    "regenerative",
+    "regenerative.escalation",
+    "regenerative.repair"
+   ],
+   "interfaces": [
+    "SHIELD_LOAD_PATH",
+    "BROW_SERVICE",
+    "BROW_CLOSURE (candidate)"
+   ],
+   "areas": [
+    "Brow x 115.9-122.5 m, r 45 m"
+   ],
+   "evidence": [
+    "data/wayfarer_3d.toml [forward_defense.regenerative]",
+    "dpa4.json Brow exposure"
+   ],
+   "gates": [
+    "OD-014 stack and mass OPEN",
+    "OD-019 repair rate and feedstock OPEN"
+   ],
+   "states": {
+    "STOWED": "passive",
+    "ACCELERATION": "leads behind the layer",
+    "COAST": "leads behind the layer",
+    "COAST_SURVEY": "leads behind the layer",
+    "FLIP": "passive",
+    "BRAKING": "aft face leads, no stand-off",
+    "OFF_AXIS_OBSERVATION": "passive",
+    "ENGINE_OUT": "aft face leads, no stand-off",
+    "FAULT_POWER_LOSS": "passive"
+   },
+   "states_candidate": {},
+   "canon_status": {
+    "regenerative": "WORKING",
+    "regenerative.escalation": "BASELINE",
+    "regenerative.repair": "OPEN"
+   }
+  },
+  {
+   "id": "E07",
+   "name": "Forward Dust Lance (mast and tip cartridge)",
+   "layer": "STANDOFF_STRUCTURE",
+   "order": "DUST_LANCE",
+   "function": "12 m axial mast ahead of the Brow; sacrificial tip; carries the diversion field coils (E08).",
+   "acts_on": "first contact on the axis only; field via E08",
+   "released": "PRODUCTION",
+   "candidate": "PRODUCTION",
+   "status_keys": [
+    "dust_lance"
+   ],
+   "interfaces": [
+    "LANCE_HOLE",
+    "SHIELD_SPINE"
+   ],
+   "areas": [
+    "bow axis, x to the 390 m envelope"
+   ],
+   "evidence": [
+    "data/wayfarer_3d.toml [forward_defense.dust_lance]"
+   ],
+   "gates": [
+    "OD-017 material and taper OPEN"
+   ],
+   "states": {
+    "STOWED": "passive",
+    "ACCELERATION": "leads",
+    "COAST": "leads",
+    "COAST_SURVEY": "leads",
+    "FLIP": "passive",
+    "BRAKING": "trails",
+    "OFF_AXIS_OBSERVATION": "passive",
+    "ENGINE_OUT": "trails",
+    "FAULT_POWER_LOSS": "passive"
+   },
+   "states_candidate": {},
+   "canon_status": {
+    "dust_lance": "WORKING"
+   }
+  },
+  {
+   "id": "E08",
+   "name": "Forward magnetic diversion field",
+   "layer": "FIELD",
+   "order": "MAGNETIC_DIVERSION",
+   "function": "Pre-energised elongated axial/cusp-like zone around and behind the Lance turns charged and ionised debris.",
+   "acts_on": "CHARGED/ionised matter only; neutral dust is not diverted (LOCKED)",
+   "released": "PRODUCTION",
+   "candidate": "PRODUCTION",
+   "status_keys": [
+    "magnetic_diversion",
+    "magnetic_diversion.boundary",
+    "magnetic_diversion.field",
+    "field_states",
+    "fiji_assistance"
+   ],
+   "interfaces": [
+    "DEFENSE_POWER_HEAT",
+    "FIELD_STATES"
+   ],
+   "areas": [
+    "around and behind the forward Lance"
+   ],
+   "evidence": [
+    "data/wayfarer_3d.toml [forward_defense.field_states]"
+   ],
+   "gates": [
+    "OD-018 strength, coils, power, ionisation OPEN; credited zero"
+   ],
+   "states": {
+    "STOWED": "off (DOCKED/EVA)",
+    "ACCELERATION": "on (HIGH_POWER)",
+    "COAST": "on",
+    "COAST_SURVEY": "on",
+    "FLIP": "on (faces the side)",
+    "BRAKING": "on, trailing",
+    "OFF_AXIS_OBSERVATION": "on",
+    "ENGINE_OUT": "on, trailing",
+    "FAULT_POWER_LOSS": "decays (stored energy OPEN)"
+   },
+   "states_candidate": {},
+   "canon_status": {
+    "magnetic_diversion": "WORKING",
+    "magnetic_diversion.boundary": "LOCKED",
+    "magnetic_diversion.field": "OPEN",
+    "field_states": "WORKING",
+    "fiji_assistance": "WORKING"
+   }
+  },
+  {
+   "id": "E09",
+   "name": "Recessed EYE wells (eyelids, port lids, windows)",
+   "layer": "SENSOR_HOUSING",
+   "order": "RECESSED_EYE_AND_REGENERATIVE_SHIELD",
+   "function": "Four protected 2.0 m recesses in the Brow for the LOCKED EYE facets, with eyelids and port lids.",
+   "acts_on": "protects the optics; four open ports in the ram face",
+   "released": "PRODUCTION",
+   "candidate": "RETIRES_IN_CANDIDATE",
+   "status_keys": [
+    "eye_wells"
+   ],
+   "interfaces": [
+    "EYE_OPTICS",
+    "EYE_PORTS",
+    "H02_SERVICE_PATH"
+   ],
+   "areas": [
+    "Brow at r 31 m (r30 layout)"
+   ],
+   "evidence": [
+    "closure.json wells and inventory",
+    "dpa3.json observation (11.1 % sky)"
+   ],
+   "gates": [
+    "OD-020 window/shutter/baffle OPEN",
+    "G1/G2: LOCKED facets in PHYSICS_LOCKED wells (owner workbooks)"
+   ],
+   "states": {
+    "STOWED": "lids closed",
+    "ACCELERATION": "open",
+    "COAST": "open",
+    "COAST_SURVEY": "open",
+    "FLIP": "lids closed (DPA-1)",
+    "BRAKING": "closed (they look away from the velocity)",
+    "OFF_AXIS_OBSERVATION": "open bow first only",
+    "ENGINE_OUT": "closed",
+    "FAULT_POWER_LOSS": "fail closed (DPA-1); released eyelids passive view (closure G4)"
+   },
+   "states_candidate": {
+    "STOWED": "retired (closure)",
+    "ACCELERATION": "retired (closure)",
+    "COAST": "retired (closure)",
+    "COAST_SURVEY": "retired (closure)",
+    "FLIP": "retired (closure)",
+    "BRAKING": "retired (closure)",
+    "OFF_AXIS_OBSERVATION": "retired (closure)",
+    "ENGINE_OUT": "retired (closure)",
+    "FAULT_POWER_LOSS": "retired (closure)"
+   },
+   "canon_status": {
+    "eye_wells": "WORKING"
+   }
+  },
+  {
+   "id": "E10",
+   "name": "Local EYE dust lances (24, flux counters)",
+   "layer": "FIELD",
+   "order": "MAGNETIC_DIVERSION",
+   "function": "Six short lances fence each EYE port with a charged-matter field; their tips count impact plasma to cue the lids.",
+   "acts_on": "CHARGED matter near the ports; INFORMATION (local flux record)",
+   "released": "PRODUCTION",
+   "candidate": "RETIRES_IN_CANDIDATE",
+   "status_keys": [
+    "forward_shield.eye_lances",
+    "magnetic_diversion.field"
+   ],
+   "interfaces": [
+    "EYE_PORTS",
+    "FIELD_STATES"
+   ],
+   "areas": [
+    "lance panels round each EYE cell"
+   ],
+   "evidence": [
+    "docs/MODEL.md \"EYE dust lances\"",
+    "closure.json removed parts"
+   ],
+   "gates": [
+    "OD-018 field OPEN",
+    "retiring them removes the only modelled dust-flux counter (gap GAP-AWARE)"
+   ],
+   "states": {
+    "STOWED": "folded (DOCKED/EVA)",
+    "ACCELERATION": "deployed, field per field_states; counters live",
+    "COAST": "deployed, field per field_states; counters live",
+    "COAST_SURVEY": "deployed, field per field_states; counters live",
+    "FLIP": "deployed, field per field_states; counters live",
+    "BRAKING": "deployed, field per field_states; counters live",
+    "OFF_AXIS_OBSERVATION": "deployed, field per field_states; counters live",
+    "ENGINE_OUT": "deployed, field per field_states; counters live",
+    "FAULT_POWER_LOSS": "deployed, field per field_states; counters live"
+   },
+   "states_candidate": {
+    "STOWED": "retired (closure)",
+    "ACCELERATION": "retired (closure)",
+    "COAST": "retired (closure)",
+    "COAST_SURVEY": "retired (closure)",
+    "FLIP": "retired (closure)",
+    "BRAKING": "retired (closure)",
+    "OFF_AXIS_OBSERVATION": "retired (closure)",
+    "ENGINE_OUT": "retired (closure)",
+    "FAULT_POWER_LOSS": "retired (closure)"
+   },
+   "canon_status": {
+    "forward_shield.eye_lances": "PROTOTYPE",
+    "magnetic_diversion.field": "OPEN"
+   }
+  },
+  {
+   "id": "E11",
+   "name": "Deployable EYE turrets (4)",
+   "layer": "SENSOR_HOUSING",
+   "order": "EYE_SERAPH_CUE_AND_AVOIDANCE",
+   "function": "Pylon-hinged heads stowed in cowls behind the Brow rim; deploy to r 48.5 m and point forward, aft or off-axis.",
+   "acts_on": "INFORMATION; the stowed cowls are exposed in braking",
+   "released": null,
+   "candidate": "CANDIDATE",
+   "status_keys": [],
+   "interfaces": [
+    "EYE_TURRET_0j",
+    "EYE_OPTICS",
+    "PROTECTION_STATE",
+    "CROWN_CUE"
+   ],
+   "areas": [
+    "Brow aft face, r 38.5-48.5 m at 45/135/225/315 deg"
+   ],
+   "evidence": [
+    "dpa3.json turret, eye_states, eye_interlocks"
+   ],
+   "gates": [
+    "G3 optics mass, FOV, pointing, jitter OPEN",
+    "B2 EYE canon move",
+    "B3 observation rule"
+   ],
+   "states": {
+    "STOWED": null,
+    "ACCELERATION": null,
+    "COAST": null,
+    "COAST_SURVEY": null,
+    "FLIP": null,
+    "BRAKING": null,
+    "OFF_AXIS_OBSERVATION": null,
+    "ENGINE_OUT": null,
+    "FAULT_POWER_LOSS": null
+   },
+   "states_candidate": {
+    "STOWED": "STOWED, lid closed",
+    "ACCELERATION": ">=1 DEPLOYED latched before the burn (B3)",
+    "COAST": "STOWED (default)",
+    "COAST_SURVEY": "FORWARD, lid open (budgeted window)",
+    "FLIP": "STOWED; F1/F2 swing out at its end (engines off)",
+    "BRAKING": "OFF_AXIS outside the plume cone",
+    "OFF_AXIS_OBSERVATION": "OFF_AXIS 145 deg polar",
+    "ENGINE_OUT": "OFF_AXIS (30 deg cone)",
+    "FAULT_POWER_LOSS": "spring-stow, lid spring-closed"
+   },
+   "canon_status": {}
+  },
+  {
+   "id": "E12",
+   "name": "Brow closure (wells removed, plates and truss restored)",
+   "layer": "PASSIVE_STRUCTURE",
+   "order": "RECESSED_EYE_AND_REGENERATIVE_SHIELD",
+   "function": "Closes the four well holes and 24 lance cells with standard plates; ram-face open share 1.52 % to 0.42 %.",
+   "acts_on": "NEUTRAL grains (removes four open ports)",
+   "released": null,
+   "candidate": "CANDIDATE",
+   "status_keys": [],
+   "interfaces": [
+    "BROW_CLOSURE",
+    "BUMPER_PLATES",
+    "SHIELD_LOAD_PATH"
+   ],
+   "areas": [
+    "Brow hub band"
+   ],
+   "evidence": [
+    "closure.json",
+    "dpa6.json headline.closure"
+   ],
+   "gates": [
+    "B1-B5",
+    "G1/G2 canon",
+    "G5 release"
+   ],
+   "states": {
+    "STOWED": null,
+    "ACCELERATION": null,
+    "COAST": null,
+    "COAST_SURVEY": null,
+    "FLIP": null,
+    "BRAKING": null,
+    "OFF_AXIS_OBSERVATION": null,
+    "ENGINE_OUT": null,
+    "FAULT_POWER_LOSS": null
+   },
+   "states_candidate": {
+    "STOWED": "closed surface, passive",
+    "ACCELERATION": "closed surface, passive",
+    "COAST": "closed surface, passive",
+    "COAST_SURVEY": "closed surface, passive",
+    "FLIP": "closed surface, passive",
+    "BRAKING": "closed surface, passive",
+    "OFF_AXIS_OBSERVATION": "closed surface, passive",
+    "ENGINE_OUT": "closed surface, passive",
+    "FAULT_POWER_LOSS": "closed surface, passive"
+   },
+   "canon_status": {}
+  },
+  {
+   "id": "E13",
+   "name": "Protected shadow and attitude hold",
+   "layer": "GEOMETRY",
+   "order": "PROTECTED_SHADOW",
+   "function": "Rings, blades and hull sit inside the Brow shadow when the bow leads; attitude held near the velocity.",
+   "acts_on": "NEUTRAL grains (geometric)",
+   "released": "PRODUCTION",
+   "candidate": "PRODUCTION",
+   "status_keys": [
+    "order"
+   ],
+   "interfaces": [
+    "PROTECTION_STATE",
+    "EYE_TURRET_0j (deployed heads stand outside the shadow)"
+   ],
+   "areas": [
+    "everything aft of the Brow"
+   ],
+   "evidence": [
+    "forward_defense.shadow_angle (DIAGNOSTIC 2.29 deg)",
+    "dpa1.json flip rows"
+   ],
+   "gates": [
+    "OD-015 attitude limit OPEN; 0.2 deg is a DPA assumption",
+    "no shadow exists engine first"
+   ],
+   "states": {
+    "STOWED": "n/a",
+    "ACCELERATION": "holds",
+    "COAST": "holds",
+    "COAST_SURVEY": "holds (deployed heads outside it)",
+    "FLIP": "lost for 300 s",
+    "BRAKING": "none: the stern leads",
+    "OFF_AXIS_OBSERVATION": "bow first only",
+    "ENGINE_OUT": "none",
+    "FAULT_POWER_LOSS": "holds only if attitude holds"
+   },
+   "states_candidate": {},
+   "canon_status": {
+    "order": "BASELINE"
+   }
+  },
+  {
+   "id": "E14",
+   "name": "Fiji L4 carriage (narrow/wide nozzle pose)",
+   "layer": "ENGINE_MECHANISM",
+   "order": null,
+   "function": "The 39 aftmost L4 parts of each engine translate 0.99 m forward on latched carriages to widen the plume.",
+   "acts_on": "plume shape only (no protection credit)",
+   "released": "PRODUCTION",
+   "candidate": "CANDIDATE",
+   "status_keys": [],
+   "interfaces": [
+    "DFC_L4_CARRIAGE",
+    "PROTECTION_STATE"
+   ],
+   "areas": [
+    "four engine ends, x -199.7 m"
+   ],
+   "evidence": [
+    "dpa2.json",
+    "dpa1.json stroke"
+   ],
+   "gates": [
+    "pin load share OPEN",
+    "stroke-to-angle field solve OPEN",
+    "I3"
+   ],
+   "states": {
+    "STOWED": "fixed (released pose = NARROW)",
+    "ACCELERATION": "fixed (released pose = NARROW)",
+    "COAST": "fixed (released pose = NARROW)",
+    "COAST_SURVEY": "fixed (released pose = NARROW)",
+    "FLIP": "fixed (released pose = NARROW)",
+    "BRAKING": "fixed (released pose = NARROW)",
+    "OFF_AXIS_OBSERVATION": "fixed (released pose = NARROW)",
+    "ENGINE_OUT": "fixed (released pose = NARROW)",
+    "FAULT_POWER_LOSS": "fixed (released pose = NARROW)"
+   },
+   "states_candidate": {
+    "STOWED": "NARROW_LATCHED",
+    "ACCELERATION": "NARROW_LATCHED",
+    "COAST": "NARROW_LATCHED (free, no load)",
+    "COAST_SURVEY": "NARROW_LATCHED",
+    "FLIP": "moves to WIDE (190 s, engines off)",
+    "BRAKING": "WIDE_LATCHED",
+    "OFF_AXIS_OBSERVATION": "NARROW for a 12 deg cone (trade)",
+    "ENGINE_OUT": "lit pair WIDE, safed pair latched",
+    "FAULT_POWER_LOSS": "FAULT_LATCHED where it is"
+   },
+   "canon_status": {}
+  },
+  {
+   "id": "E15",
+   "name": "Protective plume (FD-DPA-P, plume-coupled umbrella)",
+   "layer": "FIELD",
+   "order": null,
+   "function": "Proposed: the wide magnetised flare ionises incoming grains and turns the charged residue aside ahead of the stern.",
+   "acts_on": "claimed CHARGED residue; a real plume vaporises grains but removes under 1e-5 of their momentum",
+   "released": null,
+   "candidate": "PROPOSED_FD",
+   "status_keys": [],
+   "interfaces": [
+    "DFC_L4_CARRIAGE",
+    "STERN_LANCE",
+    "PLUME_EXCLUSION_CONE"
+   ],
+   "areas": [
+    "ahead of the stern in braking"
+   ],
+   "evidence": [
+    "dpa1.json plume_screen (EXTRAPOLATION)",
+    "dpa1.json required_removal",
+    "dpa6.json proposed_register_rows"
+   ],
+   "gates": [
+    "effectiveness OPEN, zero credit",
+    "not registered (I5)",
+    "costs the four-burn mission (379 t-equivalent)"
+   ],
+   "states": {
+    "STOWED": null,
+    "ACCELERATION": null,
+    "COAST": null,
+    "COAST_SURVEY": null,
+    "FLIP": null,
+    "BRAKING": null,
+    "OFF_AXIS_OBSERVATION": null,
+    "ENGINE_OUT": null,
+    "FAULT_POWER_LOSS": null
+   },
+   "states_candidate": {
+    "STOWED": "n/a",
+    "ACCELERATION": "n/a",
+    "COAST": "n/a",
+    "COAST_SURVEY": "n/a",
+    "FLIP": "n/a",
+    "BRAKING": "drawn, credited zero",
+    "OFF_AXIS_OBSERVATION": "n/a",
+    "ENGINE_OUT": "drawn, credited zero",
+    "FAULT_POWER_LOSS": "n/a"
+   },
+   "canon_status": {}
+  },
+  {
+   "id": "E16",
+   "name": "Stern Dust Lance and field",
+   "layer": "STANDOFF_STRUCTURE",
+   "order": null,
+   "function": "Four-stage mast on the cluster axis, 20.76 m deployed, tip 0.01 m inside the 390 m envelope; field coils.",
+   "acts_on": "CHARGED matter (field, OPEN); tip is negligible first-contact area",
+   "released": null,
+   "candidate": "CANDIDATE",
+   "status_keys": [],
+   "interfaces": [
+    "STERN_LANCE",
+    "ENGINE_REMOVAL",
+    "PROTECTION_STATE"
+   ],
+   "areas": [
+    "cluster hub aft face, x -179.2 to -200.0 m"
+   ],
+   "evidence": [
+    "dpa3.json lance, lance_states, lance_interlocks"
+   ],
+   "gates": [
+    "OD-018 field",
+    "#57 aft Crown shift moves root and tip",
+    "I4"
+   ],
+   "states": {
+    "STOWED": null,
+    "ACCELERATION": null,
+    "COAST": null,
+    "COAST_SURVEY": null,
+    "FLIP": null,
+    "BRAKING": null,
+    "OFF_AXIS_OBSERVATION": null,
+    "ENGINE_OUT": null,
+    "FAULT_POWER_LOSS": null
+   },
+   "states_candidate": {
+    "STOWED": "STOWED (engine removal, MRU clear)",
+    "ACCELERATION": "STOWED",
+    "COAST": "STOWED",
+    "COAST_SURVEY": "STOWED",
+    "FLIP": "DEPLOYING (engines off)",
+    "BRAKING": "DEPLOYED, FIELD_ON",
+    "OFF_AXIS_OBSERVATION": "DEPLOYED",
+    "ENGINE_OUT": "DEPLOYED, FIELD_ON",
+    "FAULT_POWER_LOSS": "braked in place, field decays"
+   },
+   "canon_status": {}
+  },
+  {
+   "id": "E17",
+   "name": "Passive stern protection (DPA-1 D5)",
+   "layer": "PASSIVE_STANDOFF",
+   "order": null,
+   "function": "Armour or petals on the engine fronts and Brow aft face: the only element that could carry the Science Baseline in braking.",
+   "acts_on": "NEUTRAL grains",
+   "released": null,
+   "candidate": "OPEN",
+   "status_keys": [],
+   "interfaces": [
+    "DFC_L4_CARRIAGE",
+    "ENGINE_REMOVAL"
+   ],
+   "areas": [
+    "engine fronts, stern disc"
+   ],
+   "evidence": [
+    "dpa1.json decisions D5",
+    "dpa3.json exposure note"
+   ],
+   "gates": [
+    "unsized; mass OPEN",
+    "required in both records"
+   ],
+   "states": {
+    "STOWED": null,
+    "ACCELERATION": null,
+    "COAST": null,
+    "COAST_SURVEY": null,
+    "FLIP": null,
+    "BRAKING": null,
+    "OFF_AXIS_OBSERVATION": null,
+    "ENGINE_OUT": null,
+    "FAULT_POWER_LOSS": null
+   },
+   "states_candidate": {
+    "STOWED": "does not exist (OPEN)",
+    "ACCELERATION": "does not exist (OPEN)",
+    "COAST": "does not exist (OPEN)",
+    "COAST_SURVEY": "does not exist (OPEN)",
+    "FLIP": "does not exist (OPEN)",
+    "BRAKING": "does not exist (OPEN)",
+    "OFF_AXIS_OBSERVATION": "does not exist (OPEN)",
+    "ENGINE_OUT": "does not exist (OPEN)",
+    "FAULT_POWER_LOSS": "does not exist (OPEN)"
+   },
+   "canon_status": {}
+  },
+  {
+   "id": "E18",
+   "name": "Emergency awareness (terminals, trackers, alarms)",
+   "layer": "SENSE_AND_AVOID",
+   "order": null,
+   "function": "Hull-mounted lasercom, RF and A29 star trackers; SP-54 hazard alarms inside. None of it senses dust or the velocity cone.",
+   "acts_on": "INFORMATION (attitude, communication, crew alarm); no dust flux",
+   "released": "PRODUCTION",
+   "candidate": "PRODUCTION",
+   "status_keys": [],
+   "interfaces": [
+    "PROTECTION_STATE",
+    "CREW_ALARM"
+   ],
+   "areas": [
+    "hull X 30 m between blades; refuge; sector bulkheads"
+   ],
+   "evidence": [
+    "docs/MODEL.md survival envelopes (SP-53/SP-54, Eye 50!A25:A30, A29 trackers)",
+    "closure.json gaps"
+   ],
+   "gates": [
+    "no independent forward dust sensing in either record (GAP-AWARE)",
+    "size, power and contents OPEN"
+   ],
+   "states": {
+    "STOWED": "available (no dust sensing)",
+    "ACCELERATION": "available (no dust sensing)",
+    "COAST": "available (no dust sensing)",
+    "COAST_SURVEY": "available (no dust sensing)",
+    "FLIP": "available (no dust sensing)",
+    "BRAKING": "available (no dust sensing)",
+    "OFF_AXIS_OBSERVATION": "available (no dust sensing)",
+    "ENGINE_OUT": "available (no dust sensing)",
+    "FAULT_POWER_LOSS": "available (no dust sensing)"
+   },
+   "states_candidate": {
+    "FAULT_POWER_LOSS": "only awareness left; blind to the velocity cone"
+   },
+   "canon_status": {}
+  },
+  {
+   "id": "E19",
+   "name": "Repair escalation (microrepair, patch, crawler/drone/crew)",
+   "layer": "RECOVERY",
+   "order": null,
+   "function": "Automatic microrepair, then local patch, then panel replacement by crawler, drone or crew.",
+   "acts_on": "damage after the fact",
+   "released": "PRODUCTION",
+   "candidate": "PRODUCTION",
+   "status_keys": [
+    "regenerative.escalation",
+    "regenerative.repair"
+   ],
+   "interfaces": [
+    "BROW_SERVICE",
+    "BUMPER_PLATES"
+   ],
+   "areas": [
+    "Brow; turret heads need a new service item (B4)"
+   ],
+   "evidence": [
+    "data/wayfarer_3d.toml [forward_defense.regenerative.escalation]"
+   ],
+   "gates": [
+    "OD-019 rate and feedstock OPEN",
+    "B4 turret-head service replaces H02"
+   ],
+   "states": {
+    "STOWED": "available",
+    "ACCELERATION": "drones docked (HIGH_POWER)",
+    "COAST": "available",
+    "COAST_SURVEY": "available",
+    "FLIP": "available",
+    "BRAKING": "drones docked (HIGH_POWER)",
+    "OFF_AXIS_OBSERVATION": "available",
+    "ENGINE_OUT": "drones docked (HIGH_POWER)",
+    "FAULT_POWER_LOSS": "available"
+   },
+   "states_candidate": {},
+   "canon_status": {
+    "regenerative.escalation": "BASELINE",
+    "regenerative.repair": "OPEN"
+   }
+  }
+ ],
+ "interfaces": [
+  {
+   "id": "PROTECTION_STATE",
+   "producer": "DPA-3 rows, DPA-4 timeline",
+   "consumers": "E01 E11 E14 E15 E16 E08 E13, mission page, film",
+   "carries": "attitude, velocity, thrust and dust-incidence vectors kept separate; one mode per DPA-4 enum",
+   "rule": "coordinated by state, never by shared hardware; each subsystem holds its own latch and safe state",
+   "standing": "CANDIDATE",
+   "gap": "DPA-4 and the film still carry a legacy `wells` channel that retires with the closure"
+  },
+  {
+   "id": "DFC_L4_CARRIAGE",
+   "producer": "DPA-2",
+   "consumers": "E14 E15 E17, #57",
+   "carries": "l4_position, plume_mode, latch",
+   "rule": "moves only at zero thrust; all four in one pose except a diagonal pair",
+   "standing": "CANDIDATE",
+   "gap": "L4 thrust share on the pins OPEN; armour flux x1.11 in WIDE (view factor OPEN)"
+  },
+  {
+   "id": "EYE_TURRET_0j",
+   "producer": "DPA-3",
+   "consumers": "E01 E03 E11 E12, #59",
+   "carries": "eye_mode, pointing, lid",
+   "rule": "arm swings engines off; latched 0 or 180 before a burn; lid open only latched deployed",
+   "standing": "CANDIDATE",
+   "gap": "with the closure the turrets carry the only EYE optics (B3)"
+  },
+  {
+   "id": "STERN_LANCE",
+   "producer": "DPA-3",
+   "consumers": "E15 E16, #57",
+   "carries": "lance_extension, field_on, field_strength (OPEN)",
+   "rule": "moves engines off; field only deployed and latched; never DOCKED/EVA; STOWED for engine removal",
+   "standing": "CANDIDATE",
+   "gap": "envelope margin 0.01 m; an aft Crown shift in #57 moves root and tip"
+  },
+  {
+   "id": "BROW_CLOSURE",
+   "producer": "DPA-6",
+   "consumers": "E06 E09 E10 E12, #59, TODO H02-H05",
+   "carries": "which Brow parts exist",
+   "rule": "retires the wells, EYE lances, H02 path and outer-Eye truss together",
+   "standing": "CANDIDATE",
+   "gap": "retires the H02 path TODO calls owner-accepted; G1/G2 canon change"
+  },
+  {
+   "id": "FIELD_STATES",
+   "producer": "data/wayfarer_3d.toml [forward_defense.field_states]",
+   "consumers": "E08 E10",
+   "carries": "field on per configuration",
+   "rule": "on in COAST, LOW_THRUST, HIGH_POWER, FIRST_IGNITION; off DOCKED/EVA",
+   "standing": "PRODUCTION",
+   "gap": "the configurations are not the DPA-4 modes: FLIP and BRAKING map by judgement only"
+  },
+  {
+   "id": "CROWN_CUE",
+   "producer": "E01 (Eye/Seraph)",
+   "consumers": "E02 E03",
+   "carries": "track, sector, engage",
+   "rule": "up to four cooperating sectors; engaged hardware inside r 45 m, moving forward",
+   "standing": "PRODUCTION",
+   "gap": "cueing source moves from the wells to a deployed turret in the candidate (G4); cases OPEN (H04, AG-015)"
+  },
+  {
+   "id": "EYE_OPTICS",
+   "producer": "LOCKED EYE facets",
+   "consumers": "E01 E09 E11",
+   "carries": "2.5 m aperture x4, 8 m baseline",
+   "rule": "four facets, no fifth sensor",
+   "standing": "PRODUCTION",
+   "gap": "candidate moves them to the turret heads (G1, B2)"
+  },
+  {
+   "id": "DEFENSE_POWER_HEAT",
+   "producer": "[forward_defense.power]",
+   "consumers": "E03 E08 E16",
+   "carries": "Crown 10-20 MW electrical, field services 0.5-2 MW OPEN; heat to the warm ~450 K loop",
+   "rule": "never the hot blades; radiator area unchanged by defence",
+   "standing": "PRODUCTION",
+   "gap": "OD-022 closure OPEN; the stern Lance field has no power line in either record"
+  },
+  {
+   "id": "PLUME_EXCLUSION_CONE",
+   "producer": "DPA-2/DPA-3 display cones",
+   "consumers": "E01 E11 E15",
+   "carries": "12 deg NARROW, 32 deg WIDE, 30 deg WIDE_PAIR blind cones (half-angle + cant)",
+   "rule": "the 10/30 deg half-angles are display and screening values (D6)",
+   "standing": "CANDIDATE",
+   "gap": "no observation along the velocity while braking under thrust"
+  },
+  {
+   "id": "ENGINE_REMOVAL",
+   "producer": "released cluster",
+   "consumers": "E14 E16 E17, #57",
+   "carries": "removal passage along each engine axis at r 24 m",
+   "rule": "stern Lance STOWED for engine removal and MRU work",
+   "standing": "PRODUCTION",
+   "gap": "passive stern protection must keep the passages (unsized)"
+  },
+  {
+   "id": "BROW_SERVICE",
+   "producer": "crawler, drones, EVA",
+   "consumers": "E05 E06 E19, H02 path (released)",
+   "carries": "plate and panel replacement",
+   "rule": "no hot-blade, live-drive or ram-face work (DOP)",
+   "standing": "PRODUCTION",
+   "gap": "turret heads need a new service item (B4)"
+  }
+ ],
+ "gaps": [
+  {
+   "id": "GAP-BOW",
+   "states": "ACCELERATION COAST COAST_SURVEY",
+   "face": "Brow",
+   "record": "BOTH",
+   "what": "Grains above about 7 ug defeat the 2 m stand-off at cruise; the existing bow-first gap of the dust-impacts study.",
+   "numbers": {
+    "reference_leg_brow": {
+     "value": 6714.1,
+     "source": "lab/studies/mission-replay/results/dpa4.json:scenarios.[id=ref].summary.exposure.brow",
+     "inputs_hash": "d9f05f0d9d3053e4"
+    }
+   },
+   "elements": "E04 E05 E06",
+   "cls": "MODEL",
+   "decision": "OD-014 stack; HIGH dust as residual risk or gate (dust-impacts)"
+  },
+  {
+   "id": "GAP-FLIP",
+   "states": "FLIP",
+   "face": "whole side (radiator faces, hull, shield edge)",
+   "record": "BOTH",
+   "what": "300 s broadside, engines off: no stand-off on the side; the 300 s is an assumption, not attitude performance.",
+   "numbers": {
+    "reference_leg_flip_side": {
+     "value": 0.35375,
+     "source": "lab/studies/mission-replay/results/dpa4.json:scenarios.[id=ref].summary.exposure.flip_side",
+     "inputs_hash": "d9f05f0d9d3053e4"
+    },
+    "inbound_flip_side": {
+     "value": 1638.7,
+     "source": "lab/studies/mission-replay/results/dpa4.json:scenarios.[id=inbound].summary.exposure.flip_side",
+     "inputs_hash": "d9f05f0d9d3053e4"
+    },
+    "dpa1_inbound_flip_radiator_faces": {
+     "value": 759.87,
+     "source": "lab/studies/directional-protection/results/dpa1.json:dust.NOMINAL.legs.inbound.flip.radiator_faces.events",
+     "inputs_hash": "1fff304ea7bbaf74"
+    }
+   },
+   "elements": "E13",
+   "cls": "MODEL",
+   "decision": "flip timing and attitude authority OPEN (OD-015)"
+  },
+  {
+   "id": "GAP-STERN",
+   "states": "BRAKING ENGINE_OUT",
+   "face": "engine fronts and stern disc",
+   "record": "BOTH",
+   "what": "Engine first, nothing has a stand-off; plume and stern Lance field credited zero; passive stern protection unsized.",
+   "numbers": {
+    "reference_engine_fronts": {
+     "value": 21.317,
+     "source": "lab/studies/mission-replay/results/dpa4.json:scenarios.[id=ref].summary.exposure.engine_fronts",
+     "inputs_hash": "d9f05f0d9d3053e4"
+    },
+    "reference_stern_disc": {
+     "value": 61.243,
+     "source": "lab/studies/mission-replay/results/dpa4.json:scenarios.[id=ref].summary.exposure.stern_disc",
+     "inputs_hash": "d9f05f0d9d3053e4"
+    },
+    "inbound_engine_fronts": {
+     "value": 17239.0,
+     "source": "lab/studies/mission-replay/results/dpa4.json:scenarios.[id=inbound].summary.exposure.engine_fronts",
+     "inputs_hash": "d9f05f0d9d3053e4"
+    },
+    "inbound_stern_disc": {
+     "value": 49529.0,
+     "source": "lab/studies/mission-replay/results/dpa4.json:scenarios.[id=inbound].summary.exposure.stern_disc",
+     "inputs_hash": "d9f05f0d9d3053e4"
+    },
+    "dpa1_unthrottled_leg_required_removal_inbound_engine_fronts": {
+     "value": 0.99998,
+     "source": "lab/studies/directional-protection/results/dpa1.json:dust.NOMINAL.required_removal.inbound:engine_fronts.removal_needed",
+     "inputs_hash": "1fff304ea7bbaf74"
+    }
+   },
+   "elements": "E14 E15 E16 E17",
+   "cls": "MODEL",
+   "decision": "D5 passive stern protection; FD-DPA-P effectiveness; OD-018"
+  },
+  {
+   "id": "GAP-COWL",
+   "states": "BRAKING",
+   "face": "stowed turret cowls (lead in braking)",
+   "record": "CANDIDATE",
+   "what": "The turret cowls sit in the leading stern disc when the ship brakes.",
+   "numbers": {
+    "inbound_5mm_breaches": {
+     "value": 155.3801,
+     "source": "lab/variants/eye-lance-modes/results/dpa3.json:exposure.stowed_braking.[case=NOMINAL,leg=inbound,thickness_m=0.005].events",
+     "inputs_hash": "de25c79a27ecd07e"
+    }
+   },
+   "elements": "E11",
+   "cls": "MODEL",
+   "decision": "cowl thickness (CANDIDATE band); part of D5"
+  },
+  {
+   "id": "GAP-WINDOW",
+   "states": "COAST_SURVEY ACCELERATION",
+   "face": "open EYE windows and deployed heads",
+   "record": "BOTH",
+   "what": "Any open 2.5 m window takes hits; deployed heads stand outside the Brow shadow. Observation costs exposure.",
+   "numbers": {
+    "windows_per_hour_5AU": {
+     "value": 10.6095,
+     "source": "lab/variants/eye-lance-modes/results/dpa3.json:exposure.deployed_per_hour.[case=NOMINAL,r_AU=5.0,item=four open windows].per_hour",
+     "inputs_hash": "de25c79a27ecd07e"
+    },
+    "heads_5mm_per_hour_5AU": {
+     "value": 2.0286,
+     "source": "lab/variants/eye-lance-modes/results/dpa3.json:exposure.deployed_per_hour.[case=NOMINAL,r_AU=5.0,item=four head rings and arms, 5 mm].per_hour",
+     "inputs_hash": "de25c79a27ecd07e"
+    },
+    "reference_leg_window_hits": {
+     "value": 0.64321,
+     "source": "lab/studies/mission-replay/results/dpa4.json:scenarios.[id=ref].summary.exposure.eye_windows",
+     "inputs_hash": "d9f05f0d9d3053e4"
+    }
+   },
+   "elements": "E01 E09 E11",
+   "cls": "MODEL",
+   "decision": "lid duty and survey budget OPEN (OD-020)"
+  },
+  {
+   "id": "GAP-VELOCITY",
+   "states": "BRAKING ENGINE_OUT",
+   "face": "observation along the velocity",
+   "record": "BOTH",
+   "what": "No sensor sees along the velocity while braking under thrust: released wells look away, turrets are blocked by the plume cone.",
+   "numbers": {
+    "turret_blind_cone_wide_deg": {
+     "value": 32,
+     "source": "lab/variants/brow-eye-closure/results/closure.json:observation.turrets_deployed.WIDE.blind_cone_aft_deg",
+     "inputs_hash": "acf6d7262a930491"
+    }
+   },
+   "elements": "E01 E09 E11 E15",
+   "cls": "MODEL",
+   "decision": "engines-off look windows or narrow-mode off-axis survey"
+  },
+  {
+   "id": "GAP-AWARE",
+   "states": "FLIP FAULT_POWER_LOSS COAST",
+   "face": "independent emergency awareness",
+   "record": "CANDIDATE",
+   "what": "With the closure, stowed turrets are blind forward and power loss leaves no forward view; the 24 EYE-lance flux counters retire. No element in either record senses dust independently of the EYE.",
+   "numbers": {
+    "stowed_turret_blind_fwd_deg": {
+     "value": 70,
+     "source": "lab/variants/brow-eye-closure/results/closure.json:observation.turrets_stowed.blind_cone_fwd_deg",
+     "inputs_hash": "acf6d7262a930491"
+    },
+    "stowed_visible_fraction": {
+     "value": 0.4045,
+     "source": "lab/variants/brow-eye-closure/results/closure.json:observation.turrets_stowed.visible_fraction",
+     "inputs_hash": "acf6d7262a930491"
+    }
+   },
+   "elements": "E01 E10 E11 E18",
+   "cls": "MODEL",
+   "decision": "B3 observation rule; G4; whether a stowed or passive forward sensor is studied (DUST-4)"
+  },
+  {
+   "id": "GAP-POWER",
+   "states": "FAULT_POWER_LOSS",
+   "face": "every active element",
+   "record": "BOTH",
+   "what": "Fields decay, turrets stow, carriages latch: only passive protection remains; stored field energy OPEN.",
+   "numbers": {
+    "power_loss_unlit_h": {
+     "value": 5.0,
+     "source": "lab/studies/mission-replay/results/dpa4.json:scenarios.[id=power_loss].summary.unlit_fault_h",
+     "inputs_hash": "d9f05f0d9d3053e4"
+    },
+    "power_loss_engine_fronts": {
+     "value": 21.688,
+     "source": "lab/studies/mission-replay/results/dpa4.json:scenarios.[id=power_loss].summary.exposure.engine_fronts",
+     "inputs_hash": "d9f05f0d9d3053e4"
+    }
+   },
+   "elements": "E08 E11 E14 E16",
+   "cls": "MODEL",
+   "decision": "OD-018 stored energy; OD-022"
+  },
+  {
+   "id": "GAP-VEIL-STERN",
+   "states": "BRAKING ENGINE_OUT FLIP",
+   "face": "stand-off cloud and close-in active defence",
+   "record": "BOTH",
+   "what": "Veil and Crown work bow first only; neither reaches the stern or the side.",
+   "numbers": {},
+   "elements": "E02 E03",
+   "cls": "OPEN",
+   "decision": "none recorded; DUST-4 to decide whether a stern role exists"
+  },
+  {
+   "id": "GAP-MISSION",
+   "states": "BRAKING",
+   "face": "mission budget",
+   "record": "CANDIDATE",
+   "what": "Wide braking on both burns of the unadopted four-burn compromise costs the equivalent of hundreds of tonnes.",
+   "numbers": {
+    "wide_braking_equivalent_t": {
+     "value": 379.0,
+     "source": "lab/studies/dpa-integration/results/dpa6.json:headline.wide_braking_equivalent_t",
+     "inputs_hash": "93ab42dc438b92fc"
+    },
+    "mat2_margin_t": {
+     "value": 52.1,
+     "source": "lab/studies/dpa-integration/results/dpa6.json:headline.mat2_margin_t",
+     "inputs_hash": "93ab42dc438b92fc"
+    },
+    "dpa_mechanism_added_t": {
+     "value": [
+      9.6818,
+      15.4734
+     ],
+     "source": "lab/variants/eye-lance-modes/results/dpa3.json:mass_loads.total_t",
+     "inputs_hash": "de25c79a27ecd07e"
+    }
+   },
+   "elements": "E14 E15 E11 E16",
+   "cls": "MODEL",
+   "decision": "four-burn vs single-leg remains separate; MAT2 #23"
+  },
+  {
+   "id": "GAP-CANON-ORDER",
+   "states": "all",
+   "face": "canon engagement chain",
+   "record": "CANDIDATE",
+   "what": "The BASELINE order names RECESSED_EYE_AND_REGENERATIVE_SHIELD; the closure removes the recessed EYE (G1/G2).",
+   "numbers": {},
+   "elements": "E09 E12",
+   "cls": "SOURCE",
+   "decision": "B2 owner-workbook canon change"
+  }
+ ],
+ "decisions": [
+  {
+   "id": "FD-DPA-P",
+   "subject": "protective plume effectiveness",
+   "state": "OPEN, zero credit; proposed row not registered (I5)"
+  },
+  {
+   "id": "D5",
+   "subject": "passive stern protection",
+   "state": "unsized; necessary in both records"
+  },
+  {
+   "id": "OD-014",
+   "subject": "Brow and layer stack, mass",
+   "state": "OPEN"
+  },
+  {
+   "id": "OD-015",
+   "subject": "attitude limit",
+   "state": "OPEN"
+  },
+  {
+   "id": "OD-017",
+   "subject": "Lance material and taper",
+   "state": "OPEN"
+  },
+  {
+   "id": "OD-018",
+   "subject": "Lance fields: strength, coils, power, stored energy",
+   "state": "OPEN"
+  },
+  {
+   "id": "OD-019",
+   "subject": "repair rate and feedstock",
+   "state": "OPEN"
+  },
+  {
+   "id": "OD-020",
+   "subject": "EYE window, shutter, baffle",
+   "state": "OPEN"
+  },
+  {
+   "id": "OD-021",
+   "subject": "Crown performance",
+   "state": "OPEN"
+  },
+  {
+   "id": "OD-022",
+   "subject": "defence power and heat closure",
+   "state": "OPEN"
+  },
+  {
+   "id": "B1-B5",
+   "subject": "Brow closure, EYE canon move, observation rule, turret service, release",
+   "state": "owner, open"
+  },
+  {
+   "id": "I1-I5",
+   "subject": "integration options",
+   "state": "I1 (keep all as lab candidates) recommended"
+  },
+  {
+   "id": "G1-G5",
+   "subject": "closure gates",
+   "state": "G1/G2 SOURCE, G3/G4 PHYSICAL, G5 RELEASE"
+  },
+  {
+   "id": "H04 / AG-015",
+   "subject": "Crown and AVA cueing cases",
+   "state": "OPEN"
+  }
+ ],
+ "observation": {
+  "wells_visible_fraction": {
+   "value": 0.111,
+   "source": "lab/variants/brow-eye-closure/results/closure.json:observation.wells_released.visible",
+   "inputs_hash": "acf6d7262a930491"
+  },
+  "turrets_deployed_off_visible_fraction": {
+   "value": 0.7171,
+   "source": "lab/variants/brow-eye-closure/results/closure.json:observation.turrets_deployed.OFF.visible_fraction",
+   "inputs_hash": "acf6d7262a930491"
+  },
+  "turrets_deployed_wide_visible_fraction": {
+   "value": 0.6635,
+   "source": "lab/variants/brow-eye-closure/results/closure.json:observation.turrets_deployed.WIDE.visible_fraction",
+   "inputs_hash": "acf6d7262a930491"
+  },
+  "turrets_stowed_visible_fraction": {
+   "value": 0.4045,
+   "source": "lab/variants/brow-eye-closure/results/closure.json:observation.turrets_stowed.visible_fraction",
+   "inputs_hash": "acf6d7262a930491"
+  }
+ },
+ "closure": {
+  "open_fraction_before_after": {
+   "value": [
+    0.01521,
+    0.00418
+   ],
+   "source": "lab/studies/dpa-integration/results/dpa6.json:headline.closure.open_fraction",
+   "inputs_hash": "93ab42dc438b92fc"
+  },
+  "net_mass_t_band": {
+   "value": [
+    -0.83,
+    15.58
+   ],
+   "source": "lab/studies/dpa-integration/results/dpa6.json:headline.closure.net_t",
+   "inputs_hash": "93ab42dc438b92fc"
+  }
+ },
+ "reference_leg": {
+  "trip_days": {
+   "value": 157.21,
+   "source": "lab/studies/mission-replay/results/dpa4.json:headline.trip_days",
+   "inputs_hash": "d9f05f0d9d3053e4"
+  },
+  "max_thrust_MN": {
+   "value": 21.77,
+   "source": "lab/studies/mission-replay/results/dpa4.json:headline.max_thrust_MN",
+   "inputs_hash": "d9f05f0d9d3053e4"
+  },
+  "max_accel_g": {
+   "value": 0.1687,
+   "source": "lab/studies/mission-replay/results/dpa4.json:headline.max_accel_g",
+   "inputs_hash": "d9f05f0d9d3053e4"
+  },
+  "propellant_t": {
+   "value": 6439.2,
+   "source": "lab/studies/mission-replay/results/dpa4.json:headline.propellant_t",
+   "inputs_hash": "d9f05f0d9d3053e4"
+  }
+ }
+}

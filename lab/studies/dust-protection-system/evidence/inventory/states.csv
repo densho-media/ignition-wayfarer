@@ -1,0 +1,40 @@
+id,record,STOWED,ACCELERATION,COAST,COAST_SURVEY,FLIP,BRAKING,OFF_AXIS_OBSERVATION,ENGINE_OUT,FAULT_POWER_LOSS
+LEAD,both,none (docking speeds),Brow (BOW_FIRST),Brow (BOW_FIRST),Brow (BOW_FIRST),"whole side (BROADSIDE, 300 s, engines off)",engine fronts and stern disc (ENGINE_FIRST),either (braking case shown),engine fronts and stern disc (ENGINE_FIRST),whatever leads at the fault
+E01,RELEASED,standby,wells watch forward,wells watch forward,wells watch forward,wells watch the turning velocity while the bow leads,blind along the velocity (wells look aft of it),wells: bow-first only,as BRAKING,passive view through open eyelids only
+E01,CANDIDATE,standby,needs >=1 turret DEPLOYED and latched before the burn (B3),turrets stowed: blind 70 deg forward,"turret FORWARD, lid open",no forward watch until the turrets swing out at its end,turrets OFF_AXIS outside the plume cone; never along the velocity while burning,turret OFF_AXIS (145 deg polar),as BRAKING (30 deg cone),"blind: turrets spring-stow, lids close"
+E02,RELEASED,not deployed,pre-positioned where the mission state permits (OPEN),pre-positioned where the mission state permits (OPEN),trade: cloud in the EYE view (OPEN),none (does not cover the side),none (trails the ship),none,none,whatever was laid stays; no reseeding
+E02,CANDIDATE,not deployed,pre-positioned where the mission state permits (OPEN),pre-positioned where the mission state permits (OPEN),trade: cloud in the EYE view (OPEN),none (does not cover the side),none (trails the ship),none,none,whatever was laid stays; no reseeding
+E03,RELEASED,shuttered,shuttered; engages tracked threats bow first,shuttered; engages tracked threats bow first,shuttered,"faces the side, not the velocity",trails the ship: no stern reach,shuttered,trails,"sector banks only, then none"
+E03,CANDIDATE,shuttered,"engages only with a turret deployed for cueing (B3, G4)","engages only with a turret deployed for cueing (B3, G4)",shuttered; turrets stowed in engaged sectors (DPA-3 interlock),"faces the side, not the velocity",trails the ship: no stern reach,shuttered,trails,"sector banks only, then none"
+E04,RELEASED,"passive, always",leads (bow first),leads (bow first),leads (bow first),edge-on,trails,trails,trails,"passive, always"
+E04,CANDIDATE,"passive, always",leads (bow first),leads (bow first),leads (bow first),edge-on,trails,trails,trails,"passive, always"
+E05,RELEASED,passive,first contact (bow first),first contact (bow first),first contact (bow first),passive,passive,passive,passive,passive
+E05,CANDIDATE,passive,first contact (bow first),first contact (bow first),first contact (bow first),passive,passive,passive,passive,passive
+E06,RELEASED,passive,leads behind the layer,leads behind the layer,leads behind the layer,passive,"aft face leads, no stand-off",passive,"aft face leads, no stand-off",passive
+E06,CANDIDATE,passive,leads behind the layer,leads behind the layer,leads behind the layer,passive,"aft face leads, no stand-off",passive,"aft face leads, no stand-off",passive
+E07,RELEASED,passive,leads,leads,leads,passive,trails,passive,trails,passive
+E07,CANDIDATE,passive,leads,leads,leads,passive,trails,passive,trails,passive
+E08,RELEASED,off (DOCKED/EVA),on (HIGH_POWER),on,on,on (faces the side),"on, trailing",on,"on, trailing",decays (stored energy OPEN)
+E08,CANDIDATE,off (DOCKED/EVA),on (HIGH_POWER),on,on,on (faces the side),"on, trailing",on,"on, trailing",decays (stored energy OPEN)
+E09,RELEASED,lids closed,open,open,open,lids closed (DPA-1),closed (they look away from the velocity),open bow first only,closed,fail closed (DPA-1); released eyelids passive view (closure G4)
+E09,CANDIDATE,retired (closure),retired (closure),retired (closure),retired (closure),retired (closure),retired (closure),retired (closure),retired (closure),retired (closure)
+E10,RELEASED,folded (DOCKED/EVA),"deployed, field per field_states; counters live","deployed, field per field_states; counters live","deployed, field per field_states; counters live","deployed, field per field_states; counters live","deployed, field per field_states; counters live","deployed, field per field_states; counters live","deployed, field per field_states; counters live","deployed, field per field_states; counters live"
+E10,CANDIDATE,retired (closure),retired (closure),retired (closure),retired (closure),retired (closure),retired (closure),retired (closure),retired (closure),retired (closure)
+E11,RELEASED,-,-,-,-,-,-,-,-,-
+E11,CANDIDATE,"STOWED, lid closed",>=1 DEPLOYED latched before the burn (B3),STOWED (default),"FORWARD, lid open (budgeted window)",STOWED; F1/F2 swing out at its end (engines off),OFF_AXIS outside the plume cone,OFF_AXIS 145 deg polar,OFF_AXIS (30 deg cone),"spring-stow, lid spring-closed"
+E12,RELEASED,-,-,-,-,-,-,-,-,-
+E12,CANDIDATE,"closed surface, passive","closed surface, passive","closed surface, passive","closed surface, passive","closed surface, passive","closed surface, passive","closed surface, passive","closed surface, passive","closed surface, passive"
+E13,RELEASED,n/a,holds,holds,holds (deployed heads outside it),lost for 300 s,none: the stern leads,bow first only,none,holds only if attitude holds
+E13,CANDIDATE,n/a,holds,holds,holds (deployed heads outside it),lost for 300 s,none: the stern leads,bow first only,none,holds only if attitude holds
+E14,RELEASED,fixed (released pose = NARROW),fixed (released pose = NARROW),fixed (released pose = NARROW),fixed (released pose = NARROW),fixed (released pose = NARROW),fixed (released pose = NARROW),fixed (released pose = NARROW),fixed (released pose = NARROW),fixed (released pose = NARROW)
+E14,CANDIDATE,NARROW_LATCHED,NARROW_LATCHED,"NARROW_LATCHED (free, no load)",NARROW_LATCHED,"moves to WIDE (190 s, engines off)",WIDE_LATCHED,NARROW for a 12 deg cone (trade),"lit pair WIDE, safed pair latched",FAULT_LATCHED where it is
+E15,RELEASED,-,-,-,-,-,-,-,-,-
+E15,CANDIDATE,n/a,n/a,n/a,n/a,n/a,"drawn, credited zero",n/a,"drawn, credited zero",n/a
+E16,RELEASED,-,-,-,-,-,-,-,-,-
+E16,CANDIDATE,"STOWED (engine removal, MRU clear)",STOWED,STOWED,STOWED,DEPLOYING (engines off),"DEPLOYED, FIELD_ON",DEPLOYED,"DEPLOYED, FIELD_ON","braked in place, field decays"
+E17,RELEASED,-,-,-,-,-,-,-,-,-
+E17,CANDIDATE,does not exist (OPEN),does not exist (OPEN),does not exist (OPEN),does not exist (OPEN),does not exist (OPEN),does not exist (OPEN),does not exist (OPEN),does not exist (OPEN),does not exist (OPEN)
+E18,RELEASED,available (no dust sensing),available (no dust sensing),available (no dust sensing),available (no dust sensing),available (no dust sensing),available (no dust sensing),available (no dust sensing),available (no dust sensing),available (no dust sensing)
+E18,CANDIDATE,available (no dust sensing),available (no dust sensing),available (no dust sensing),available (no dust sensing),available (no dust sensing),available (no dust sensing),available (no dust sensing),available (no dust sensing),only awareness left; blind to the velocity cone
+E19,RELEASED,available,drones docked (HIGH_POWER),available,available,available,drones docked (HIGH_POWER),available,drones docked (HIGH_POWER),available
+E19,CANDIDATE,available,drones docked (HIGH_POWER),available,available,available,drones docked (HIGH_POWER),available,drones docked (HIGH_POWER),available
