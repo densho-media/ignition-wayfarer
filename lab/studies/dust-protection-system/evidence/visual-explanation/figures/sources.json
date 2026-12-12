@@ -1,0 +1,21 @@
+{
+ "pin": "3eeb8ab",
+ "blobs": {
+  "dust": "ac5bc0f7cfbbae5abaa6ed32e509eb031be7fa25",
+  "dpa1": "bb275d6d343f8ea8be39348a22f8bfe76ea948e7",
+  "dpa4": "74f2cb2805cb4a5f04312c2052b16b83160d15aa",
+  "dpa6": "cb2462aace7161845affda0ec87d0e6058426bdd",
+  "brow": "f582a5526e6575ae2d57fcf5c54b633b929c8d30",
+  "flip": "402fddd78855db3cb504b52efa15582a50e9e208",
+  "brake": "c2c3fcf6c95abc2c81177fe6f6860e29b1674a3a"
+ },
+ "paths": {
+  "dust": "lab/studies/dust-impacts/results/dust.json",
+  "dpa1": "lab/studies/directional-protection/results/dpa1.json",
+  "dpa4": "lab/studies/mission-replay/results/dpa4.json",
+  "dpa6": "lab/studies/dpa-integration/results/dpa6.json",
+  "brow": "lab/variants/brow-eye-closure/figures/closure_brow.png",
+  "flip": "lab/studies/mission-replay/film/renders/stills/flip_top.jpg",
+  "brake": "lab/studies/mission-replay/film/renders/stills/braking_stern.jpg"
+ }
+}
