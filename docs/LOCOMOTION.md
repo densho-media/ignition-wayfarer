@@ -123,6 +123,39 @@ fall, a let-go at 0.40 m/s that keeps its velocity for a second (no field, the m
 push and catch, the recovery onto the line within 0.05 m, the work station, the session holding the steps and a fresh worker
 resuming them, the rings' phase on the session clock, and no step moving the body beyond its own velocity.
 
+
+## Inspection by suit and drone (WF-7, #91)
+
+After the shift check-in, the work station offers one inspection task outside (`scripts/inspection.gd`, `WfInspection`), carried by
+the ship session (`WfSession.inspection`, kept in the page's session store) across the walk and EVA Operations. Eight steps, each
+stamped with the one session clock: select, suit up, go outside, hand control to the drone, observe, take control back, recover the
+drone, re-enter. SIMULATION_ONLY (FLIGHT_EVA is HOLD, 45 O-07); the task, the suit-up point and the finding are PROTOTYPE.
+
+- **Target.** The Brow panel fixture (EVA package `ship.shield.fixtures`) nearest the EVA hatch handhold whose straight drone leg from
+  the hatch to its stand-off (1.6 m aft of it: the Brow is serviced only from aft) clears every Brow truss member by 0.6 m plus the
+  member radius. Pure geometry from the package, so both perspectives name the same fixture.
+- **Walk.** Use at the work station after check-in selects it ("Use · select inspection"). The suit rack is the trunk's EVA airlock
+  connector (`Crew_Connector_Airlock_EVA`, yellow tag), worked held on the rail at the trunk's forward node, within 3.5 m of it along
+  the trunk (PROTOTYPE): Use suits up, Use again goes outside.
+- **Outside.** EVA Operations opens at the hatch handhold with the drone docked on the suit; the card names the next step and the
+  target's range. Drone (touch "Drone") hands the stick over, Undock releases it, the visitor flies it to the yellow-tagged fixture and
+  Use observes it with the sensor nose (within 2.5 m and 20°, as every Brow inspection). Only the selected fixture counts; the result
+  names it and the exported fixture set it lies on by manifest component ID (`WfSession.part_at`, the `Brow_Panel_Fixtures_*`
+  part whose bounds hold the point; for fixture 18 `Brow_Panel_Fixtures_02`, FORWARD_SHIELD), the range, the angle off the nose, the ship
+  time and a visual finding. Astronaut takes control back, Dock sends the drone home on its docking autopilot (the touch recovery), and
+  Inside re-enters; re-entry counts with the drone docked and the astronaut holding the hatch. The drone gas used is counted.
+- **Back in.** The walk opens at the trunk's forward node by the EVA airlock (COAST, rings phased by the session clock), the suit comes
+  off, and the work station's Use shows the inspection log with the clock times out and in. A reload keeps all of it.
+- **Limits.** The EVA hatch handhold (x 134.1 m) is the exterior egress point; the passage from the trunk's EVA connector (x 100.9 m) to
+  it is not modelled. One inspection per session; no fleet, no adopted drone counts.
+
+**Check** `-- --check-inspection` (`check_inspection.gd`, WF_GODOT_INSPECTION, runtime-export check `inspection`, and natively on the
+web package in `web_play.build`): starts at the work station (the route itself is the worker check's), presses each step's touch button
+after finding it in the scene's touch controls (one step by the desktop key), flies the drone to the stand-off through its own thrusters
+and gas (the EVA check's goto), and asserts the selected fixture is the one observed and named by its `Brow_Panel_Fixtures_*` component, the eight steps are in order
+on a clock that never runs back, the drone used gas and docked again, the astronaut kept hold of the hatch, the result survives the
+session store's JSON round trip, and the work station shows it after re-entry.
+
 ## Explore Exterior: magnetic boots in drift
 
 - **Start.** `#exterior` starts on the **magnetic walkway** (below) in DRIFT (no field at all): standing, both boots attached, the

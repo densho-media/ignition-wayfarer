@@ -136,8 +136,8 @@ func use_station() -> String:
 	var parts: Array = []
 	for r in rows:
 		parts.append("%.0f m %.2f g" % [r[0], r[1]])
-	return "WORK STATION (storeroom port): checked in at ship time %s. Mode %s, rings %.1f rpm, drums A %s and B %s. Your transfer: %s." % [
-		WfSession.clock_text(), host.ctl.mode, log_rec["ring_rpm"], host.drum[0]["mode"], host.drum[1]["mode"], ", ".join(parts)]
+	return "WORK STATION (storeroom port): checked in at ship time %s. Mode %s, rings %.1f rpm, drums A %s and B %s. Your transfer: %s.%s" % [
+		WfSession.clock_text(), host.ctl.mode, log_rec["ring_rpm"], host.drum[0]["mode"], host.drum[1]["mode"], ", ".join(parts), WfInspection.station_text()]
 
 ## A few points of the measured profile, deck to trunk: [radius m, g at rest].
 func profile_rows() -> Array:
@@ -191,7 +191,10 @@ func goal_text() -> String:
 		"station":
 			todo = "Float to the work station at the storeroom port (yellow tag), stop there holding on and press %s." % host.key("exc.use")
 		"":
-			todo = "SHIFT CHECK-IN DONE. The ladder leads back down to the ring; Outside steps out of the ship."
+			if not WfInspection.selected():
+				todo = "SHIFT CHECK-IN DONE. Use at the work station again to take today's inspection outside (WF-7). The ladder leads back down to the ring."
+			else:
+				todo = "SHIFT CHECK-IN DONE. The ladder leads back down to the ring; Outside steps out of the ship."
 	return "WORKER SHIFT %d/%d. %s\n%s." % [done.size(), STEPS.size(), todo, here]
 
 func lines() -> Array:
