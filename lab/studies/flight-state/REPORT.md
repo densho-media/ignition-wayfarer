@@ -1,0 +1,118 @@
+# Headless flight from Earth to Mars (#88, WF-4)
+
+Program #84, depends on #85. Study, CANDIDATE: nothing here is canon or production. Numbers come from `results/flight.json`, written
+by `python3 lab/studies/flight-state/flight_state.py` (state hash `45b2d4dc777f3694`).
+
+## 1. Result
+
+One headless flight state carries G.U. WAYFARER 001 from a lunar-distance Earth parking orbit to a 20,000 km Mars orbit in 9 days on
+the released ship numbers at the verified 21.77 MN, with no renderer. All 16 checks pass: arrival within 1.2 mm and 1.2e-8 m/s of the
+target orbit, the mass and thrust-impulse ledgers closed to 2 mg and 1.4e-11, patched Earth/Sun/Mars frames within 1.9 mm of a single
+heliocentric integration after 10.25 days, bitwise identical physics at time warps from 1x to 86,400x and in a fresh process, and
+millimetre positions at 4.24 light-years with sector coordinates.
+
+## 2. Inputs and their classes
+
+| Input | Value | Class |
+| --- | --- | --- |
+| Ship | FICTIONAL_PRODUCTION, departure 18,811 t, dry 8,269 t, exhaust 23.62 Mm/s (`fiji_crown.json` 3940e6e3) | SOURCE (the released ledger, itself a candidate awaiting approval) |
+| Thrust | 21.77 MN at constant flow 0.922 kg/s, narrow plume; 0.118 g at departure | SOURCE (#22 verified rating, as the mission replay) |
+| Crew | rated occupancy 12, O2 0.84 kg per person-day | SOURCE (`wayfarer_3d.toml`) |
+| Ephemeris | JPL approximate planetary elements (Standish, Table 1), GM values, Sun, Earth-Moon barycentre, Mars, Jupiter | REFERENCE |
+| Body radii | NASA fact sheets via `data/space_navigator.toml` | REFERENCE |
+| Epoch, orbits, timing | 2035-09-01 00:00 TDB; parking orbit 384,400 km; 6 h hold; 9 d transfer; 300 s flip 1 h before braking; 20,000 km arrival orbit; 1 d after arrival | CANDIDATE |
+
+No epoch, route or destination is released: the space navigator is SCHEMATIC ("EPOCH / SHIP POSITION UNRESOLVED") and
+`wf_route_v1.json` is a 1D diagnostic of the first ignition, not a heliocentric path. The flight is therefore a demonstration of the
+state machinery on approved ship inputs, not a mission plan.
+
+## 3. The flight
+
+| Phase | Duration | Frame | Sun distance (AU) | Speed vs Sun (km/s) |
+| --- | --- | --- | --- | --- |
+| DEPARTURE (parking orbit) | 6.0 h | Earth | 1.009 | 29.5 |
+| BURN_1 | 19.42 h | Earth, then Sun at 16.35 h | 1.009 to 1.027 | 29.5 to 91.7 |
+| COAST | 176.0 h | Sun | 1.027 to 1.363 | 91.7 to 89.3 |
+| FLIP (engines off, 176.9 deg) | 300 s | Sun | 1.363 | 89.3 |
+| COAST | 1.0 h | Sun | 1.363 to 1.365 | 89.3 |
+| BURN_2 (engine first) | 19.48 h | Sun, then Mars at 213.42 h | 1.365 to 1.384 | 89.3 to 25.2 |
+| ARRIVAL (Mars orbit) | 24.0 h | Mars | 1.384 | 25.2 |
+
+Peak speed 81.0 km/s relative to the Earth (beta 2.7e-4); path 0.456 AU; Earth-Mars distance at arrival 0.381 AU, one-way light
+time 3.16 min. Thrust delta-v 162.6 km/s. Spheres of influence: Earth 929,184 km, Mars 577,242 km.
+
+## 4. Resource accounting
+
+| Quantity | Value | Check |
+| --- | --- | --- |
+| Exhaust (propellant) | 129.04 t, 1.22 % of the 10,541 t above dry mass | flow x burn time to 1.9 mg |
+| Thrust delta-v | 162.61 km/s | integrated F/m = ve ln(m0/m1) to 1.4e-11 |
+| Jet energy / fusion energy | 36.0 EJ / 45.0 EJ at 257 TW jet power (47 % of the drive rating) | 0.5 ve^2 per kg; fusion/jet from the ledger |
+| D-3He burned | 127.8 t | fusion energy / 18.353 MeV per reaction |
+| Crew O2 demand | 103 kg (12 persons, 10.25 days) | occupancy x rate x days |
+| Ship clock | 0.039 s behind mission time | velocity and solar potential, first order |
+
+At this exhaust speed nearly all exhaust mass is fusion products (fusion energy per kg exhausted is 99 % of the D-3He specific
+energy), so the D-3He burned and the exhaust are almost the same mass; that is the ledger's own property, not a new result.
+
+## 5. Checks
+
+| Check | Value | Limit |
+| --- | --- | --- |
+| Arrival position / velocity | 1.16 mm / 1.2e-8 m/s | 1 m / 1 mm/s |
+| Mars orbit holds (lowest periapsis over the arrival day) | 19,999.5 km | bound, above 3,596 km |
+| Departure orbit bound | e = 0 | e < 1 |
+| Mass = flow x burn time | 1.9e-6 kg | 1 g |
+| Thrust impulse = rocket equation | 1.4e-11 relative | 1e-9 |
+| Propellant within the tanks | 129 t | 10,541 t |
+| Clock monotonic, lag within the bound | 0.039 s | speed and potential bound |
+| Patched frames = single Sun-frame integration | 1.9 mm, under 1 mm/s | 50 m, 1 mm/s |
+| Frame handovers continuous (Earth to Sun, Sun to Mars) | 0 mm | 1 mm |
+| Frame round trips | 4.8e-7 m | 1 mm |
+| Attitude continuous | 35.4 deg per minute, only in the flip | flip rate |
+| Time warp leaves physics unchanged (1,054 frames, 1x to 86,400x) | hash equal | bitwise |
+| Presentation sampling (Hermite between 60 s knots) | 1.1 mm, 3.0e-5 m/s | 1 cm, 1e-4 m/s |
+| Repeatable in a fresh process | hash equal | bitwise |
+| Distant coordinate, sector + offset | 7.6e-6 m at 4.24 ly | 1 mm |
+
+Independent ephemeris check (lab tests): at the published Mars oppositions of 2018, 2020, 2022 and 2025 the Earth and Mars
+heliocentric longitudes agree within 1 degree; the Mars period is 687 days.
+
+## 6. Distant coordinates
+
+One hour of the same burn at 0.016 c, stored three ways:
+
+| Where | float64 step (ulp) | Plain float64 error | Sector + offset error | float32 absolute error for a part 120 m ahead |
+| --- | --- | --- | --- | --- |
+| 1 AU | 3.1e-5 m | 8.8e-5 m | 0 | 120 m (the part collapses onto the ship) |
+| 324.33 AU (mission replay end) | 7.8 mm | 6.4 mm | 3.8e-6 m | 120 m |
+| 1 light-year | 2 m | 1.95 m | 3.8e-6 m | 120 m |
+| 4.24 light-years | 8 m | 0.05 m (by chance; ulp 8 m) | 7.6e-6 m | 120 m |
+
+Float32 relative to a floating origin at the ship is exact for the same part at every distance. Rules for a runtime: never hand an
+engine absolute heliocentric coordinates; rebase to the ship every frame; keep the authoritative state in float64 inside the solar
+system and in sector + offset beyond a few hundred AU. A naive per-step rocket formula also loses about 5 cm per second-long step at
+this exhaust speed (cancellation); `burn_gap` evaluates it as a series.
+
+## 7. Approximations and what later pieces need
+
+Approximations (also in `results/flight.json`):
+
+- Planets on fixed Kepler orbits osculating at the epoch (JPL approximate elements; Mars thousands of km from a DE ephemeris); the
+  Earth is the Earth-Moon barycentre; the Sun fixed at the origin; gravity from Sun, Earth-Moon, Mars and Jupiter only; no radiation
+  pressure or oblateness.
+- The ship is a point mass; the flip is a prescribed 300 s turn with the engines off; each burn holds one inertial direction.
+- Newtonian path (relativistic path corrections below a metre at beta 2.7e-4); proper time to first order; light time straight-line.
+- Crew resources are O2 only; water, food and power stay OPEN for this flight.
+
+Inputs for later program pieces (not owner gates):
+
+- E1 (#89, #93): the runtime takes this state model (fixed physics grid, sampled presentation, floating origin, dominant-frame
+  handover) rather than engine physics; ports must reproduce the state hash.
+- E2: a released epoch and route would replace the candidate epoch and orbits; the solver needs only target states.
+- E3: a steering law (and attitude dynamics) replaces the fixed-direction burns when the player flies (#93).
+
+## 8. Repeat
+
+    python3 lab/studies/flight-state/flight_state.py            # about 10 s, writes results/flight.json
+    python3 -m unittest discover -s lab/studies/flight-state/tests
