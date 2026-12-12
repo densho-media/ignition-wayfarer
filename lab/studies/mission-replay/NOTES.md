@@ -7,7 +7,7 @@
 | Model base | main 228b198; `data/architecture/fiji_crown.json` inputs_hash 3940e6e3b638701d (FICTIONAL_PRODUCTION); geometry baseline `references/baseline_hardening_reconcile_22`; DPA-1 1fff304ea7bbaf74, DPA-2 1d355552535d58b4, DPA-3 de25c79a27ecd07e |
 | Salvaged from | none |
 | Open owner questions | P4 in REPORT.md section 8 (release of the candidate); P1-P3 have candidate directions (verified rating as the demonstration profile, the seven scenarios, the reference export for the film) |
-| Review | the page engineering/mission/, REPORT.md, the film `film/renders/dpa5_mission_film.mp4` (REPORT section 11) |
+| Review | the page engineering/mission/, REPORT.md, the engineering film `film/renders/dpa5_mission_film.mp4` (REPORT section 11) and the cinematic edition `film/renders/dpa5_cinema_film.mp4` (#59, REPORT section 12) |
 
 # The 0.016 c mission replay (DPA-4)
 
@@ -45,6 +45,23 @@ Function: show why each mode exists. Fixed: the DPA-4 rows, the DPA-2/DPA-3 geom
 caption wording, the dust display scale. Decisions: the flip pivot is drawn at mid-stack (x = -20 m; the mass centre is not modelled
 here); dust streaks scale with speed for display only; frames render at 12 fps and play at 24 fps output (each frame shown twice).
 
+## The cinematic edition (#59)
+
+`film/cinema.py` (shot list: each shot plays a stretch of the DPA-4 display clock over its own film time, so the film can hold, play the
+flip as one continuous shot and replay a mechanism, labelled REPLAY), `film/make_cinema.py` (REVIEW_DPA5C.blend: the DPA-5 scene with the
+selected candidates of #51 and #57 and the cinematic look), `film/render_cinema.py` (Eevee frames; every DPA-4 curve is evaluated by hand
+at the shot's display frame so the render engine stays alive across frames) and `film/make_cinema_film.py` (title, phase labels, captions,
+telemetry line, attitude inset, original synthesized score, end summary; MP4, VTT, JSON provenance, stills).
+Function: explain the leg to a first-time viewer while keeping every state the engineering edition's. Fixed: the DPA-4 rows; the DPA-2/3
+mechanisms; the selected candidates as their lab results give them. Freedom: cameras, shot timing, look, captions, music.
+Decisions: the selected configuration is the #51 Brow closure (no wells, optics only in the turret heads) and the #57 collar-leg reroute and
+Crown girder at the released station; the LOW tab move (conditional on a thermal check), the 2 m shift and ratings above 21.77 MN are not
+shown. The candidates change the departure mass by at most about 18 t (0.1 %), far below what moves the timeline, so the DPA-4 leg is not
+re-run; the end card says so. Dust fades inside the hull capsule and, while the wide envelope burns, 75 % of the grains entering it fade at
+its edge with a faint glint (a SPECULATIVE visualization; zero credit). Narration: none, because the existing no-cost tooling has no
+acceptable voice; captions and the VTT carry the text. Eevee renders 1 sample at 2560×1440 and the encoder downsamples to 1280×720
+(supersampling costs nothing here: frame time is geometry-bound, not pixel-bound, in the software renderer).
+
 ## Reproduce
 
 ```
@@ -62,3 +79,18 @@ $R 1 665 & $R 667 1331 & $R 1333 1993 & wait                                    
 python3 lab/studies/mission-replay/film/make_film.py lab/studies/mission-replay/film/renders/dpa5_mission_film.mp4 runs/dpa5-film/frames \
     --source-commit <commit of the scene code>
 ```
+
+Cinematic edition (#59), after the steps above and the #51/#57 candidates:
+```
+/snap/bin/blender -b --factory-startup --python lab/variants/brow-eye-closure/gen_closure.py -- --out runs/brow-closure                   # ~20 s
+/snap/bin/blender -b --factory-startup --python lab/variants/habitat-crown-bracing/make_review.py -- --out runs/hcb/REVIEW_HCB.blend     # ~3 min
+/snap/bin/blender -b --factory-startup --python lab/studies/mission-replay/film/make_cinema.py -- --dpa5 runs/dpa5-film/REVIEW_DPA5.blend \
+    --closure runs/brow-closure/FWD_CANDIDATE.blend --hcb runs/hcb/REVIEW_HCB.blend --out runs/dpa5-film/REVIEW_DPA5C.blend               # ~1 min
+R="/snap/bin/blender -b runs/dpa5-film/REVIEW_DPA5C.blend --python lab/studies/mission-replay/film/render_cinema.py -- --out runs/dpa5c \
+    --samples 1 --shadow-scale 0.5 --size 2560 1440 --step 2 --frames"
+$R 1 1248 & $R 1249 2496 & wait; $R 2 1248 & $R 1250 2496 & wait                                                                     # see REPORT 12
+python3 lab/studies/mission-replay/film/make_cinema_film.py lab/studies/mission-replay/film/renders/dpa5_cinema_film.mp4 runs/dpa5c/frames \
+    --source-commit <commit of the film code>
+python3 lab/studies/mission-replay/tests/test_cinema.py
+```
+

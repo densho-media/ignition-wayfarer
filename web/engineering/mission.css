@@ -44,3 +44,8 @@
   .story section.ign.mr { grid-template-columns: minmax(0, 1fr); }
   .mr .mr-stage { height: max(440px, calc(100dvh - var(--bar-h) - 230px)); }
 }
+/* #59: the two films of the leg, side by side where there is room; each loads only when played */
+.mr-films { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 1rem; }
+.mr-film { margin: 0; }
+.mr-film video { width: 100%; aspect-ratio: 16 / 9; background: #000; display: block; }
+.mr-film figcaption { margin-top: .4rem; }
