@@ -1,0 +1,92 @@
+/* Simulations · Dust Protection System (web/engineering/protection.js, tools/story_protection.py). Shares the simulation workspace of
+   ignition.css; two 2-D canvases (side view, view from behind). Colours follow the DUST-3 visual language: passive interception gold,
+   sensing cyan, charged matter violet, fiction pink and always dashed; velocity yellow, thrust green, the leading face red. */
+.dp { gap: 10px; }
+.dp-h { margin: 0; }
+.dp-states { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; }
+.dp-states button { width: 100%; font: 13px var(--mono); color: var(--ink); background: var(--surface-1); border: 1px solid var(--line-strong);
+  border-radius: 4px; padding: 5px 6px; min-height: 44px; cursor: pointer; text-align: left; }
+.dp-states button small { display: block; font-size: 10px; color: var(--muted); }
+.dp-states button:hover { border-color: var(--accent); background: var(--surface-2); }
+.dp-states button[aria-selected="true"] { border-color: var(--selected); color: var(--ink-strong); background: var(--surface-3); }
+.dp-states li:nth-child(n+7) button { border-style: dashed; }      /* degraded states */
+.dp-bar { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+.dp-bar .nav, .dp-bar .seg { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+.dp-bar button { font: 13px var(--mono); color: var(--ink); background: var(--surface-1); border: 1px solid var(--line-strong); min-height: 36px;
+  border-radius: 4px; padding: 4px 10px; cursor: pointer; }
+.dp-bar button:hover { border-color: var(--accent); background: var(--surface-2); }
+.dp-bar button[aria-checked="true"] { border-color: var(--selected); color: var(--ink-strong); background: var(--surface-3); }
+.dp-bar button[data-view="fiction"] { border-style: dashed; }
+.dp-bar #play { color: var(--action-ink); background: var(--action); border-color: var(--action); font-weight: 600; }
+.dp-bar #play:hover { background: var(--action-hover); }
+.dp .dp-stage { height: min(70vh, 660px); min-height: 400px; background: radial-gradient(ellipse at 60% 45%, #0D141D, #05070B 70%); }
+.dp .dp-stage.live::after { display: none; }
+.dp .dp-stage:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.dp .dp-stage > canvas { visibility: visible; }
+.dp-side { position: absolute; top: 10px; right: 10px; bottom: 10px; width: min(300px, 36%); display: flex; flex-direction: column; gap: 8px; }
+.dp .dp-side .hud { position: static; width: auto; flex: 1 1 auto; min-height: 0; overflow: auto; pointer-events: auto; }
+.dp .hud .hrow i { white-space: normal; }
+.dp .hud .hsub { margin-top: 4px; padding-top: 4px; border-top: 1px solid var(--line); color: var(--bad); font: 11px var(--mono); text-transform: uppercase; }
+.dp .dp-cap { left: 10px; bottom: 74px; max-width: min(460px, calc(60% - 20px)); border-left-color: var(--selected); }
+.dp-aft { position: relative; flex: 0 0 auto; width: 100%; max-width: 230px; margin-left: auto; aspect-ratio: 1; pointer-events: none;
+  background: rgba(10, 15, 21, 0.78); border: 1px solid var(--line); border-radius: 6px; }
+.dp .dp-aft canvas { position: absolute; inset: 6px 6px 20px; width: calc(100% - 12px); height: calc(100% - 26px); }
+.dp-aft span.lead { color: #FF7F73; }
+.dp-aft span { position: absolute; left: 0; right: 0; bottom: 3px; text-align: center; font: 10px var(--mono); color: var(--muted); }
+.dp-key { position: absolute; left: 10px; top: 40px; margin: 0; padding: 0; list-style: none; font: 11px var(--mono); color: var(--muted); pointer-events: none; }
+.dp-key li { display: flex; align-items: center; gap: 6px; }
+.dp-key i { display: inline-block; width: 16px; height: 3px; border-radius: 2px; }
+.dp-key .k-vel { background: #E7D36A; } .dp-key .k-thrust { background: #86DA95; } .dp-key .k-dust { background: #C5C5C8; } .dp-key .k-lead { background: #FF7F73; }
+.dp-key .k-fd { background: none; border-top: 2px dashed #D99AC9; height: 0; }
+.dp-key .fo { display: none; }
+.dp-stage[data-view="fiction"] .dp-key .fo { display: flex; }
+.dp-banner { position: absolute; left: 10px; top: 10px; margin: 0; font: 12px var(--mono); padding: 3px 8px; border-radius: 4px; pointer-events: none;
+  background: rgba(10, 15, 21, 0.78); color: var(--ink-strong); border: 1px solid var(--line-strong); }
+.dp-banner[data-view="fiction"] { border: 1px dashed #D99AC9; color: #E7B9DA; }
+.dp-tag { position: absolute; left: 10px; bottom: 6px; margin: 0; font: 11px var(--mono); color: var(--muted); pointer-events: none; }
+.dp-layers { display: flex; flex-wrap: wrap; gap: 6px 14px; border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; margin: 0; }
+.dp-layers legend { font-size: 13px; color: var(--muted); padding: 0 4px; }
+.dp-layers label { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; min-height: 36px; cursor: pointer; }
+.dp-layers input { accent-color: #E7C876; width: 18px; height: 18px; }
+.sw { display: inline-block; width: 12px; height: 12px; border-radius: 2px; vertical-align: -1px; margin-right: 4px; }
+.sw-bow, .sw-skirt, .sw-stern { background: #E7C876; } .sw-armour { background: #F0A860; } .sw-net, .sw-eye { background: #59E7EF; }
+.sw-lance { background: #C5C5C8; } .sw-fiction { background: none; border: 2px dashed #D99AC9; }
+/* claim labels (DUST-3 section 5): text chips; colour and border only reinforce them */
+.cl { display: inline-block; font: 11px var(--mono); padding: 0 6px; border: 1px solid; border-radius: 3px; white-space: nowrap; vertical-align: 1px; }
+.cl-MEASURED { color: #86DA95; } .cl-THEORY { color: #8FC1F0; } .cl-EXTRAPOLATION { color: #8FC1F0; border-style: dotted; }
+.cl-MODEL { color: var(--ink); } .cl-CANDIDATE, .cl-ESTIMATE { color: #E7C876; } .cl-FICTIONAL { color: #E7B9DA; border-style: dashed; }
+.cl-OPEN { color: var(--muted); } .cl-OPEN::before { content: "○ "; }
+.dp-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; list-style: none; padding: 0; counter-reset: s; }
+.dp-steps li { background: var(--surface-1); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; counter-increment: s; }
+.dp-steps li::before { content: counter(s); display: block; font: 600 12px var(--mono); color: var(--accent); }
+.dp-steps b { color: var(--ink-strong); }
+.dp-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+.dp-card h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 6px; font-size: 16px; }
+.dp-card[data-comp="fiction"] { border-style: dashed; }
+/* the DUST-5 renders are before/after pairs; show the after half (the candidate) without copying the file */
+.dp-crop { margin: 0 0 8px; aspect-ratio: 800 / 486; overflow: hidden; border-radius: 4px; background: #1F2630; }
+.dp-crop img { width: 200%; max-width: none; height: 100%; transform: translateX(-50%); display: block; }
+.dp-gaps li { margin-bottom: 6px; }
+@media (max-width: 900px) { .dp-states { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .dp-side { width: 44%; }
+  .dp .dp-cap { max-width: 50%; }
+  .dp-aft { max-width: 150px; }
+}
+@media (max-width: 699px) {
+  /* phone: the canvas keeps the top of the stage; the HUD, the view from behind and the caption follow it */
+  .dp .dp-stage { position: relative; height: auto; min-height: 0; padding-top: max(300px, 52dvh); }
+  .dp .dp-stage > canvas { bottom: auto; height: max(300px, 52dvh); }
+  .dp-side { position: static; width: auto; display: flex; flex-direction: column-reverse; }
+  .dp-aft { width: 200px; margin: 8px auto 0; }
+  .dp .dp-side .hud { max-height: none; margin: 0; border-width: 1px 0 0; border-radius: 0; }
+  .dp .dp-cap { position: static; max-width: none; margin: 0; border-radius: 0; }
+  .dp-tag { position: static; padding: 4px 10px 6px; }
+  .dp-key { display: none; }
+  .dp-banner { right: 10px; font-size: 11px; }
+  .dp-states button { font-size: 12px; padding: 4px; overflow-wrap: anywhere; }
+}
+@media (min-width: 1100px) {
+  .story section.ign.dp { grid-template-columns: minmax(0, 1fr); }
+  .dp .dp-stage { height: max(460px, calc(100dvh - var(--bar-h) - 260px)); }
+}

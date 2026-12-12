@@ -1600,6 +1600,25 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                     record_check('mission leg: brakes engine first within 21.77 MN, ends at rest, scenarios switch, no overflow', ok, **(mr or {}))
                 else:
                     record_check('mission leg: the page starts', False)
+            # Dust Protection System (DUST-6, #67): eight states from the DUST-5 track, braking engine first with the Stern Shield leading,
+            # every fiction row at zero credit, the bore residual equal to the DUST-5 combined sizing, the Science Baseline by default,
+            # a layer switch explains what it leaves bare, keyboard state change, no phone overflow
+            if 'engineering/protection/index.html' in release.get('files', {}):
+                page.send('Page.navigate', {'url': url + 'engineering/protection/'})
+                if page.wait('!!(window.__protection && window.__protection.ready)', 60):
+                    dp = page.js("(() => { const P = window.__protection, D = P.data, base = P.state().view === 'baseline'; P.select('BRAKING'); const s = P.state(), b = D.states[s.i]; "
+                                 "const bore = b.uncovered.find(u => u.zone === 'ENGINE_BORES'); P.layer('stern', false); const note = document.getElementById('layer-note').textContent; "
+                                 "P.layer('stern', true); P.view('fiction'); const fic = P.state().view === 'fiction'; P.view('baseline'); "
+                                 "document.querySelector('#states [aria-selected=true]').dispatchEvent(new KeyboardEvent('keydown', {key: 'ArrowRight', bubbles: true})); "
+                                 "return {states: D.states.length === 8, braking: b.attitude === 'ENGINE_FIRST' && /Stern Shield/.test(b.leads), "
+                                 "zero: D.states.every(x => x.fiction.every(f => f.credit === 0)), bore: !!bore && bore.events_leg === D.residual.ref_NOMINAL.bores, "
+                                 "base, fic, note: note.includes('Stern Shield'), key: P.state().id === 'ENGINE_OUT', stowed: D.states[0].uncovered.length === 0, "
+                                 "overflow: document.documentElement.scrollWidth > innerWidth}; })()")
+                    ok = bool(dp) and all(v for k, v in dp.items() if k != 'overflow') and not dp['overflow']
+                    page.screenshot(out / 'phone_protection.png')
+                    record_check('dust protection: eight states, braking leads with the Stern Shield, zero fiction credit, bores match DUST-5, no overflow', ok, **(dp or {}))
+                else:
+                    record_check('dust protection: the page starts', False)
             # First Ignition (candidate): the page's plant reproduces lab/studies/first-ignition-d (S2 to 0.016 c, the pair cut on day 4), the failed
             # shutdown fails, and a crew that diagnoses and pulls both trip lines stops the drive; no overflow on the phone
             if 'engineering/first-ignition/index.html' in release.get('files', {}):

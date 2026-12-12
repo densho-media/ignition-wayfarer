@@ -17,6 +17,9 @@ Writes <site>/engineering/:
   dust/                       the dust-impacts training simulation: one grain on the Brow stack at any speed, the Vertex research trip
                               through the T02 dust and the visitor's stand-offs, from the dust-impacts study's `site.py --json`, drawn
                               by web/engineering/dust.js (procedural, no model file)
+  protection/                 the Dust Protection System (tools/story_protection.py, DUST-6 #67): the hazard, the layered passive protection
+                              through every flight state and what still gets through, from the whole-ship-dust-protection variant's
+                              `site.py --json`, drawn by web/engineering/protection.js (2-D canvas, no model file)
   ignition/                   the ignition-failures training simulation: the Vertex cluster as budgeted beside the measured physics, from the
                               ignition-failures study's `site.py --json`, drawn by web/engineering/ignition.js over the engine inspection parts
   baseline/ weakest-links/    Engineering 2.0 (tools/story_lab.py): the scientific reference, the ranked bottlenecks, the Breakthrough
@@ -2973,6 +2976,10 @@ def build(root, site, revision=None, built=None, play=True):
             import story_mission
             if story_mission.build(e, data, out / 'mission', revision, built, page):
                 pages.append('engineering/mission/index.html')
+        if data and data.get('contract') == 'WF_DUST_PROTECTION_SYSTEM':
+            import story_protection
+            if story_protection.build(e, data, out / 'protection', revision, built, page):
+                pages.append('engineering/protection/index.html')
         if data and data.get('contract') == 'WF_SELECTIVE_FUSION' and not fusion:
             fusion = fusion_page(e, data, out / 'fusion', revision, built)
             pages.append('engineering/fusion/index.html')

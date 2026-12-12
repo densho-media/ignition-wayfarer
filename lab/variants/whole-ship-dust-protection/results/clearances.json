@@ -1,0 +1,4114 @@
+{
+ "report": {
+  "hidden": [
+   "Alt_Eye1_Branch_in_120_aft",
+   "Alt_Eye1_Branch_in_120_fwd",
+   "Alt_Eye1_Branch_in_240_aft",
+   "Alt_Eye1_Branch_in_240_fwd",
+   "Alt_Eye1_Branch_out_300_aft",
+   "Alt_Eye1_Branch_out_300_fwd",
+   "Alt_Eye1_Branch_out_60_aft",
+   "Alt_Eye1_Branch_out_60_fwd",
+   "Alt_Eye1_Collar_Vertical_0",
+   "Alt_Eye1_Collar_Vertical_180",
+   "Alt_Eye1_Collar_Vertical_270",
+   "Alt_Eye1_Collar_Vertical_90",
+   "Alt_Eye1_Collar_aft",
+   "Alt_Eye1_Collar_fwd",
+   "Alt_Eye1_Facet_Frame_Plate",
+   "Alt_Eye1_Facet_Frame_Strut_135",
+   "Alt_Eye1_Facet_Frame_Strut_225",
+   "Alt_Eye1_Facet_Frame_Strut_315",
+   "Alt_Eye1_Facet_Frame_Strut_45",
+   "Alt_Eye1_Post_01_in",
+   "Alt_Eye1_Post_01_out",
+   "Alt_Eye1_Raceway",
+   "Alt_Eye1_Spoke_in_aft",
+   "Alt_Eye1_Spoke_in_diagonal",
+   "Alt_Eye1_Spoke_in_fwd",
+   "Alt_Eye1_Spoke_out_aft",
+   "Alt_Eye1_Spoke_out_diagonal",
+   "Alt_Eye1_Spoke_out_fwd",
+   "Alt_Eye2_Branch_in_120_aft",
+   "Alt_Eye2_Branch_in_120_fwd",
+   "Alt_Eye2_Branch_in_240_aft",
+   "Alt_Eye2_Branch_in_240_fwd",
+   "Alt_Eye2_Branch_out_300_aft",
+   "Alt_Eye2_Branch_out_300_fwd",
+   "Alt_Eye2_Branch_out_60_aft",
+   "Alt_Eye2_Branch_out_60_fwd",
+   "Alt_Eye2_Collar_Vertical_0",
+   "Alt_Eye2_Collar_Vertical_180",
+   "Alt_Eye2_Collar_Vertical_270",
+   "Alt_Eye2_Collar_Vertical_90",
+   "Alt_Eye2_Collar_aft",
+   "Alt_Eye2_Collar_fwd",
+   "Alt_Eye2_Facet_Frame_Plate",
+   "Alt_Eye2_Facet_Frame_Strut_135",
+   "Alt_Eye2_Facet_Frame_Strut_225",
+   "Alt_Eye2_Facet_Frame_Strut_315",
+   "Alt_Eye2_Facet_Frame_Strut_45",
+   "Alt_Eye2_Post_01_in",
+   "Alt_Eye2_Post_01_out",
+   "Alt_Eye2_Raceway",
+   "Alt_Eye2_Spoke_in_aft",
+   "Alt_Eye2_Spoke_in_diagonal",
+   "Alt_Eye2_Spoke_in_fwd",
+   "Alt_Eye2_Spoke_out_aft",
+   "Alt_Eye2_Spoke_out_diagonal",
+   "Alt_Eye2_Spoke_out_fwd",
+   "Alt_Eye3_Branch_in_120_aft",
+   "Alt_Eye3_Branch_in_120_fwd",
+   "Alt_Eye3_Branch_in_240_aft",
+   "Alt_Eye3_Branch_in_240_fwd",
+   "Alt_Eye3_Branch_out_300_aft",
+   "Alt_Eye3_Branch_out_300_fwd",
+   "Alt_Eye3_Branch_out_60_aft",
+   "Alt_Eye3_Branch_out_60_fwd",
+   "Alt_Eye3_Collar_Vertical_0",
+   "Alt_Eye3_Collar_Vertical_180",
+   "Alt_Eye3_Collar_Vertical_270",
+   "Alt_Eye3_Collar_Vertical_90",
+   "Alt_Eye3_Collar_aft",
+   "Alt_Eye3_Collar_fwd",
+   "Alt_Eye3_Facet_Frame_Plate",
+   "Alt_Eye3_Facet_Frame_Strut_135",
+   "Alt_Eye3_Facet_Frame_Strut_225",
+   "Alt_Eye3_Facet_Frame_Strut_315",
+   "Alt_Eye3_Facet_Frame_Strut_45",
+   "Alt_Eye3_Post_01_in",
+   "Alt_Eye3_Post_01_out",
+   "Alt_Eye3_Raceway",
+   "Alt_Eye3_Spoke_in_aft",
+   "Alt_Eye3_Spoke_in_diagonal",
+   "Alt_Eye3_Spoke_in_fwd",
+   "Alt_Eye3_Spoke_out_aft",
+   "Alt_Eye3_Spoke_out_diagonal",
+   "Alt_Eye3_Spoke_out_fwd",
+   "Alt_Eye4_Branch_in_120_aft",
+   "Alt_Eye4_Branch_in_120_fwd",
+   "Alt_Eye4_Branch_in_240_aft",
+   "Alt_Eye4_Branch_in_240_fwd",
+   "Alt_Eye4_Branch_out_300_aft",
+   "Alt_Eye4_Branch_out_300_fwd",
+   "Alt_Eye4_Branch_out_60_aft",
+   "Alt_Eye4_Branch_out_60_fwd",
+   "Alt_Eye4_Collar_Vertical_0",
+   "Alt_Eye4_Collar_Vertical_180",
+   "Alt_Eye4_Collar_Vertical_270",
+   "Alt_Eye4_Collar_Vertical_90",
+   "Alt_Eye4_Collar_aft",
+   "Alt_Eye4_Collar_fwd",
+   "Alt_Eye4_Facet_Frame_Plate",
+   "Alt_Eye4_Facet_Frame_Strut_135",
+   "Alt_Eye4_Facet_Frame_Strut_225",
+   "Alt_Eye4_Facet_Frame_Strut_315",
+   "Alt_Eye4_Facet_Frame_Strut_45",
+   "Alt_Eye4_Post_01_in",
+   "Alt_Eye4_Post_01_out",
+   "Alt_Eye4_Raceway",
+   "Alt_Eye4_Spoke_in_aft",
+   "Alt_Eye4_Spoke_in_diagonal",
+   "Alt_Eye4_Spoke_in_fwd",
+   "Alt_Eye4_Spoke_out_aft",
+   "Alt_Eye4_Spoke_out_diagonal",
+   "Alt_Eye4_Spoke_out_fwd",
+   "Bumper_Plates_02",
+   "Bumper_Plates_03",
+   "Bumper_Plates_05",
+   "Bumper_Plates_06",
+   "Bumper_Plates_08",
+   "Bumper_Plates_09",
+   "Bumper_Plates_11",
+   "Bumper_Plates_12",
+   "Bumper_Sockets",
+   "CL_STRUCTURE_structure",
+   "Disruptor_Layer_01",
+   "EYE_Aperture_01",
+   "EYE_Aperture_02",
+   "EYE_Aperture_03",
+   "EYE_Aperture_04",
+   "EYE_Baffle_01_1",
+   "EYE_Baffle_01_2",
+   "EYE_Baffle_01_3",
+   "EYE_Baffle_02_1",
+   "EYE_Baffle_02_2",
+   "EYE_Baffle_02_3",
+   "EYE_Baffle_03_1",
+   "EYE_Baffle_03_2",
+   "EYE_Baffle_03_3",
+   "EYE_Baffle_04_1",
+   "EYE_Baffle_04_2",
+   "EYE_Baffle_04_3",
+   "EYE_Cartridge_Ring_01",
+   "EYE_Cartridge_Ring_02",
+   "EYE_Cartridge_Ring_03",
+   "EYE_Cartridge_Ring_04",
+   "EYE_Facet_01",
+   "EYE_Facet_02",
+   "EYE_Facet_03",
+   "EYE_Facet_04",
+   "EYE_Lance_01_1",
+   "EYE_Lance_01_2",
+   "EYE_Lance_01_3",
+   "EYE_Lance_01_4",
+   "EYE_Lance_01_5",
+   "EYE_Lance_01_6",
+   "EYE_Lance_02_1",
+   "EYE_Lance_02_2",
+   "EYE_Lance_02_3",
+   "EYE_Lance_02_4",
+   "EYE_Lance_02_5",
+   "EYE_Lance_02_6",
+   "EYE_Lance_03_1",
+   "EYE_Lance_03_2",
+   "EYE_Lance_03_3",
+   "EYE_Lance_03_4",
+   "EYE_Lance_03_5",
+   "EYE_Lance_03_6",
+   "EYE_Lance_04_1",
+   "EYE_Lance_04_2",
+   "EYE_Lance_04_3",
+   "EYE_Lance_04_4",
+   "EYE_Lance_04_5",
+   "EYE_Lance_04_6",
+   "EYE_Lance_Frame_01_1",
+   "EYE_Lance_Frame_01_2",
+   "EYE_Lance_Frame_01_3",
+   "EYE_Lance_Frame_01_4",
+   "EYE_Lance_Frame_01_5",
+   "EYE_Lance_Frame_01_6",
+   "EYE_Lance_Frame_02_1",
+   "EYE_Lance_Frame_02_2",
+   "EYE_Lance_Frame_02_3",
+   "EYE_Lance_Frame_02_4",
+   "EYE_Lance_Frame_02_5",
+   "EYE_Lance_Frame_02_6",
+   "EYE_Lance_Frame_03_1",
+   "EYE_Lance_Frame_03_2",
+   "EYE_Lance_Frame_03_3",
+   "EYE_Lance_Frame_03_4",
+   "EYE_Lance_Frame_03_5",
+   "EYE_Lance_Frame_03_6",
+   "EYE_Lance_Frame_04_1",
+   "EYE_Lance_Frame_04_2",
+   "EYE_Lance_Frame_04_3",
+   "EYE_Lance_Frame_04_4",
+   "EYE_Lance_Frame_04_5",
+   "EYE_Lance_Frame_04_6",
+   "EYE_Lance_Housings_01",
+   "EYE_Lance_Housings_02",
+   "EYE_Lance_Housings_03",
+   "EYE_Lance_Housings_04",
+   "EYE_Lance_Panels_01",
+   "EYE_Lance_Panels_02",
+   "EYE_Lance_Panels_03",
+   "EYE_Lance_Panels_04",
+   "EYE_Lance_Tip_01_1",
+   "EYE_Lance_Tip_01_2",
+   "EYE_Lance_Tip_01_3",
+   "EYE_Lance_Tip_01_4",
+   "EYE_Lance_Tip_01_5",
+   "EYE_Lance_Tip_01_6",
+   "EYE_Lance_Tip_02_1",
+   "EYE_Lance_Tip_02_2",
+   "EYE_Lance_Tip_02_3",
+   "EYE_Lance_Tip_02_4",
+   "EYE_Lance_Tip_02_5",
+   "EYE_Lance_Tip_02_6",
+   "EYE_Lance_Tip_03_1",
+   "EYE_Lance_Tip_03_2",
+   "EYE_Lance_Tip_03_3",
+   "EYE_Lance_Tip_03_4",
+   "EYE_Lance_Tip_03_5",
+   "EYE_Lance_Tip_03_6",
+   "EYE_Lance_Tip_04_1",
+   "EYE_Lance_Tip_04_2",
+   "EYE_Lance_Tip_04_3",
+   "EYE_Lance_Tip_04_4",
+   "EYE_Lance_Tip_04_5",
+   "EYE_Lance_Tip_04_6",
+   "EYE_Lid_01_A",
+   "EYE_Lid_01_B",
+   "EYE_Lid_02_A",
+   "EYE_Lid_02_B",
+   "EYE_Lid_03_A",
+   "EYE_Lid_03_B",
+   "EYE_Lid_04_A",
+   "EYE_Lid_04_B",
+   "EYE_Lid_Frame_01",
+   "EYE_Lid_Frame_02",
+   "EYE_Lid_Frame_03",
+   "EYE_Lid_Frame_04",
+   "EYE_Port_Coaming_01",
+   "EYE_Port_Coaming_02",
+   "EYE_Port_Coaming_03",
+   "EYE_Port_Coaming_04",
+   "EYE_Shell_01",
+   "EYE_Shell_02",
+   "EYE_Shell_03",
+   "EYE_Shell_04",
+   "EYE_Shutter_01_A",
+   "EYE_Shutter_01_B",
+   "EYE_Shutter_02_A",
+   "EYE_Shutter_02_B",
+   "EYE_Shutter_03_A",
+   "EYE_Shutter_03_B",
+   "EYE_Shutter_04_A",
+   "EYE_Shutter_04_B",
+   "EYE_Shutter_Drive_01_A",
+   "EYE_Shutter_Drive_01_B",
+   "EYE_Shutter_Drive_02_A",
+   "EYE_Shutter_Drive_02_B",
+   "EYE_Shutter_Drive_03_A",
+   "EYE_Shutter_Drive_03_B",
+   "EYE_Shutter_Drive_04_A",
+   "EYE_Shutter_Drive_04_B",
+   "EYE_Shutter_Frame_01",
+   "EYE_Shutter_Frame_02",
+   "EYE_Shutter_Frame_03",
+   "EYE_Shutter_Frame_04",
+   "EYE_Shutter_Rail_01_N",
+   "EYE_Shutter_Rail_01_P",
+   "EYE_Shutter_Rail_02_N",
+   "EYE_Shutter_Rail_02_P",
+   "EYE_Shutter_Rail_03_N",
+   "EYE_Shutter_Rail_03_P",
+   "EYE_Shutter_Rail_04_N",
+   "EYE_Shutter_Rail_04_P",
+   "EYE_Well_01",
+   "EYE_Well_02",
+   "EYE_Well_03",
+   "EYE_Well_04",
+   "EYE_Window_01",
+   "EYE_Window_02",
+   "EYE_Window_03",
+   "EYE_Window_04",
+   "Eye_Service_F1_Carrier_Guide",
+   "Eye_Service_F1_Handoff_Station",
+   "Eye_Service_F1_Service_Station",
+   "Eye_Service_F1_Sled",
+   "Eye_Service_F1_Sled_Rail_A",
+   "Eye_Service_F1_Sled_Rail_B",
+   "Eye_Service_F2_Carrier_Guide",
+   "Eye_Service_F2_Handoff_Station",
+   "Eye_Service_F2_Service_Station",
+   "Eye_Service_F2_Sled",
+   "Eye_Service_F2_Sled_Rail_A",
+   "Eye_Service_F2_Sled_Rail_B",
+   "Eye_Service_F3_Carrier_Guide",
+   "Eye_Service_F3_Handoff_Station",
+   "Eye_Service_F3_Service_Station",
+   "Eye_Service_F3_Sled",
+   "Eye_Service_F3_Sled_Rail_A",
+   "Eye_Service_F3_Sled_Rail_B",
+   "Eye_Service_F4_Carrier_Guide",
+   "Eye_Service_F4_Handoff_Station",
+   "Eye_Service_F4_Service_Station",
+   "Eye_Service_F4_Sled",
+   "Eye_Service_F4_Sled_Rail_A",
+   "Eye_Service_F4_Sled_Rail_B",
+   "Shield_Skin"
+  ],
+  "added": 1703
+ },
+ "clearances": {
+  "stern_segments": [
+   {
+    "part": "VAR_DWS_SB_HUB_0_00",
+    "kind": "stern_segment",
+    "min_clearance_m": 0.791,
+    "nearest": "VAR_DWS_LANCE_STAGE_1",
+    "at": [
+     -185.97,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "part": "VAR_DWS_SB_HUB_0_01",
+    "kind": "stern_segment",
+    "min_clearance_m": 0.791,
+    "nearest": "VAR_DWS_LANCE_STAGE_1",
+    "at": [
+     -185.97,
+     0.0,
+     1.0
+    ]
+   },
+   {
+    "part": "VAR_DWS_SB_HUB_0_02",
+    "kind": "stern_segment",
+    "min_clearance_m": 0.791,
+    "nearest": "VAR_DWS_LANCE_STAGE_1",
+    "at": [
+     -185.97,
+     -1.0,
+     0.0
+    ]
+   },
+   {
+    "part": "VAR_DWS_SB_HUB_0_03",
+    "kind": "stern_segment",
+    "min_clearance_m": 0.791,
+    "nearest": "VAR_DWS_LANCE_STAGE_1",
+    "at": [
+     -185.97,
+     -0.0,
+     -1.0
+    ]
+   },
+   {
+    "part": "VAR_DWS_SB_HUB_1_00",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_HUB_1_01",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_HUB_1_02",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_HUB_1_03",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_HUB_1_04",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_HUB_1_05",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_HUB_1_06",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_HUB_1_07",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_HUB_1_08",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_HUB_1_09",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_HUB_1_10",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_HUB_1_11",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_2_00",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_2_01",
+    "kind": "stern_segment",
+    "min_clearance_m": 2.931,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -185.97,
+     13.11,
+     6.42
+    ]
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_2_02",
+    "kind": "stern_segment",
+    "min_clearance_m": 2.931,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -185.97,
+     6.42,
+     13.11
+    ]
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_2_03",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_2_04",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_2_05",
+    "kind": "stern_segment",
+    "min_clearance_m": 2.931,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -185.97,
+     -6.42,
+     13.11
+    ]
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_2_06",
+    "kind": "stern_segment",
+    "min_clearance_m": 2.931,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -185.97,
+     -13.11,
+     6.42
+    ]
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_2_07",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_2_08",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_2_09",
+    "kind": "stern_segment",
+    "min_clearance_m": 2.931,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -185.97,
+     -13.11,
+     -6.42
+    ]
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_2_10",
+    "kind": "stern_segment",
+    "min_clearance_m": 2.931,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -185.97,
+     -6.42,
+     -13.11
+    ]
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_2_11",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_2_12",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_2_13",
+    "kind": "stern_segment",
+    "min_clearance_m": 2.931,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -185.97,
+     6.42,
+     -13.11
+    ]
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_2_14",
+    "kind": "stern_segment",
+    "min_clearance_m": 2.931,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -185.97,
+     13.11,
+     -6.42
+    ]
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_2_15",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_3_00",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_3_01",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_3_04",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_3_05",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_3_06",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_3_07",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_3_10",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_3_11",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_3_12",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_3_13",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_3_16",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_3_17",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_3_18",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_3_19",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_3_22",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_3_23",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_4_00",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_4_01",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_4_05",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_4_06",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_4_07",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_4_08",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_4_12",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_4_13",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_4_14",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_4_15",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_4_19",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_4_20",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_4_21",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_4_22",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_4_26",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_4_27",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_5_00",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_5_01",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_5_02",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_5_03",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_5_04",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_5_05",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_5_06",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_5_07",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_5_08",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_5_09",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_5_10",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_5_11",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_5_12",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_5_13",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_5_14",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_5_15",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_5_16",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_5_17",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_5_18",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_5_19",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_5_20",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_5_21",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_5_22",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_5_23",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_5_24",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_5_25",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_5_26",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_5_27",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_5_28",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_5_29",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_5_30",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_5_31",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_5_32",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_5_33",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_5_34",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_WEB_5_35",
+    "kind": "stern_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   }
+  ],
+  "stern_frame": [
+   {
+    "part": "VAR_DWS_SB_Hoop_r6.5_0_000",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r6.5_0_004",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r6.5_0_008",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r6.5_0_012",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r6.5_0_016",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r6.5_0_020",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r6.5_0_024",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r6.5_0_028",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r6.5_0_032",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r6.5_0_036",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r6.5_0_040",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r6.5_0_044",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r6.5_0_048",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r6.5_0_052",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r6.5_0_056",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r6.5_0_060",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r6.5_0_064",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r6.5_0_068",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r6.5_0_072",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r6.5_0_076",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r6.5_0_080",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r6.5_0_084",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r6.5_0_088",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r6.5_0_092",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r6.5_0_096",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r6.5_0_100",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r6.5_0_104",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r6.5_0_108",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r6.5_0_112",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r6.5_0_116",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r6.5_0_120",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r6.5_0_124",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r6.5_0_128",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r6.5_0_132",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r6.5_0_136",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r6.5_0_140",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r6.5_0_144",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r6.5_0_148",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r6.5_0_152",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r6.5_0_156",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r6.5_0_160",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r6.5_0_164",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r6.5_0_168",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r6.5_0_172",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r6.5_0_176",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r12.6_0_000",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r12.6_0_004",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r12.6_0_008",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r12.6_0_012",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r12.6_0_016",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r12.6_0_020",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r12.6_0_024",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r12.6_0_028",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r12.6_0_032",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r12.6_0_036",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r12.6_0_040",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r12.6_0_044",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r12.6_0_048",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r12.6_0_052",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r12.6_0_056",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r12.6_0_060",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r12.6_0_064",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r12.6_0_068",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r12.6_0_072",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r12.6_0_076",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r12.6_0_080",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r12.6_0_084",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r12.6_0_088",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r12.6_0_092",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r12.6_0_096",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r12.6_0_100",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r12.6_0_104",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r12.6_0_108",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r12.6_0_112",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r12.6_0_116",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r12.6_0_120",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r12.6_0_124",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r12.6_0_128",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r12.6_0_132",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r12.6_0_136",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r12.6_0_140",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r12.6_0_144",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r12.6_0_148",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r12.6_0_152",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r12.6_0_156",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r12.6_0_160",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r12.6_0_164",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r12.6_0_168",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r12.6_0_172",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r12.6_0_176",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r18.6_0_000",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r18.6_0_004",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r18.6_1_000",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r18.6_1_004",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r18.6_1_008",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r18.6_1_012",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r18.6_2_000",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r18.6_2_004",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r18.6_2_008",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r18.6_2_012",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r18.6_3_000",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r18.6_3_004",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r18.6_3_008",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r18.6_3_012",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r18.6_4_000",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r18.6_4_004",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r24.6_0_000",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r24.6_0_004",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r24.6_1_000",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r24.6_1_004",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r24.6_1_008",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r24.6_1_012",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r24.6_2_000",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r24.6_2_004",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r24.6_2_008",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r24.6_2_012",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r24.6_3_000",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r24.6_3_004",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r24.6_3_008",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r24.6_3_012",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r24.6_4_000",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r24.6_4_004",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r30.8_0_000",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r30.8_0_004",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r30.8_0_008",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r30.8_1_001",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r30.8_1_005",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r30.8_1_009",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r30.8_1_013",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r30.8_1_017",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r30.8_1_021",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r30.8_2_002",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r30.8_2_006",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r30.8_2_010",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r30.8_2_014",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r30.8_2_018",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r30.8_2_022",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r30.8_3_003",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r30.8_3_007",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r30.8_3_011",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r30.8_3_015",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r30.8_3_019",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r30.8_4_000",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r30.8_4_004",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r30.8_4_008",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r37.6_0_001",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r37.6_0_005",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r37.6_0_009",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r37.6_0_013",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r37.6_0_017",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r37.6_0_021",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r37.6_0_025",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r37.6_0_029",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r37.6_0_033",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r37.6_0_037",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r37.6_0_041",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r37.6_0_045",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r37.6_0_049",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r37.6_0_053",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r37.6_0_057",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r37.6_0_061",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r37.6_0_065",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r37.6_0_069",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r37.6_0_073",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r37.6_0_077",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r37.6_0_081",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r37.6_0_085",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r37.6_0_089",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r37.6_0_093",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r37.6_0_097",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r37.6_0_101",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r37.6_0_105",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r37.6_0_109",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r37.6_0_113",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r37.6_0_117",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r37.6_0_121",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r37.6_0_125",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r37.6_0_129",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r37.6_0_133",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r37.6_0_137",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r37.6_0_141",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r37.6_0_145",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r37.6_0_149",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r37.6_0_153",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r37.6_0_157",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r37.6_0_161",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r37.6_0_165",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r37.6_0_169",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r37.6_0_173",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Hoop_r37.6_0_177",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Spoke_0",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Spoke_1",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Spoke_2",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Spoke_3",
+    "kind": "stern_frame",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SB_Post_0",
+    "kind": "stern_frame",
+    "min_clearance_m": 0.954,
+    "nearest": "VAR_DWS_Cluster_kept",
+    "at": [
+     -180.19,
+     4.49,
+     1.89
+    ]
+   },
+   {
+    "part": "VAR_DWS_SB_Post_1",
+    "kind": "stern_frame",
+    "min_clearance_m": 0.954,
+    "nearest": "VAR_DWS_Cluster_kept",
+    "at": [
+     -180.19,
+     1.89,
+     4.49
+    ]
+   },
+   {
+    "part": "VAR_DWS_SB_Post_2",
+    "kind": "stern_frame",
+    "min_clearance_m": 0.954,
+    "nearest": "VAR_DWS_Cluster_kept",
+    "at": [
+     -180.19,
+     -1.84,
+     4.51
+    ]
+   },
+   {
+    "part": "VAR_DWS_SB_Post_3",
+    "kind": "stern_frame",
+    "min_clearance_m": 0.954,
+    "nearest": "VAR_DWS_Cluster_kept",
+    "at": [
+     -180.19,
+     -4.51,
+     1.84
+    ]
+   },
+   {
+    "part": "VAR_DWS_SB_Post_4",
+    "kind": "stern_frame",
+    "min_clearance_m": 0.954,
+    "nearest": "VAR_DWS_Cluster_kept",
+    "at": [
+     -180.19,
+     -4.49,
+     -1.89
+    ]
+   },
+   {
+    "part": "VAR_DWS_SB_Post_5",
+    "kind": "stern_frame",
+    "min_clearance_m": 0.954,
+    "nearest": "VAR_DWS_Cluster_kept",
+    "at": [
+     -180.19,
+     -1.89,
+     -4.49
+    ]
+   },
+   {
+    "part": "VAR_DWS_SB_Post_6",
+    "kind": "stern_frame",
+    "min_clearance_m": 0.954,
+    "nearest": "VAR_DWS_Cluster_kept",
+    "at": [
+     -180.19,
+     1.84,
+     -4.51
+    ]
+   },
+   {
+    "part": "VAR_DWS_SB_Post_7",
+    "kind": "stern_frame",
+    "min_clearance_m": 0.954,
+    "nearest": "VAR_DWS_Cluster_kept",
+    "at": [
+     -180.19,
+     4.51,
+     -1.84
+    ]
+   }
+  ],
+  "cowl_armour": [
+   {
+    "part": "VAR_DWS_N1_COWL_00",
+    "kind": "cowl_armour",
+    "min_clearance_m": 0.97,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.43,
+     28.37,
+     22.03
+    ]
+   },
+   {
+    "part": "VAR_DWS_N1_COWL_01",
+    "kind": "cowl_armour",
+    "min_clearance_m": 0.979,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.43,
+     28.28,
+     22.25
+    ]
+   },
+   {
+    "part": "VAR_DWS_N1_COWL_02",
+    "kind": "cowl_armour",
+    "min_clearance_m": 0.978,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.43,
+     22.24,
+     28.28
+    ]
+   },
+   {
+    "part": "VAR_DWS_N1_COWL_03",
+    "kind": "cowl_armour",
+    "min_clearance_m": 0.971,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.43,
+     22.02,
+     28.37
+    ]
+   },
+   {
+    "part": "VAR_DWS_N1_COWL_04",
+    "kind": "cowl_armour",
+    "min_clearance_m": 1.002,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.64,
+     13.49,
+     28.37
+    ]
+   },
+   {
+    "part": "VAR_DWS_N1_COWL_05",
+    "kind": "cowl_armour",
+    "min_clearance_m": 0.609,
+    "nearest": "DFC_ELECTRICAL_power",
+    "at": [
+     -199.8,
+     9.75,
+     25.93
+    ]
+   },
+   {
+    "part": "VAR_DWS_N1_COWL_06",
+    "kind": "cowl_armour",
+    "min_clearance_m": 0.609,
+    "nearest": "DFC_ELECTRICAL_power",
+    "at": [
+     -199.8,
+     9.58,
+     25.76
+    ]
+   },
+   {
+    "part": "VAR_DWS_N1_COWL_07",
+    "kind": "cowl_armour",
+    "min_clearance_m": 1.003,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.96,
+     7.15,
+     22.03
+    ]
+   },
+   {
+    "part": "VAR_DWS_N1_COWL_08",
+    "kind": "cowl_armour",
+    "min_clearance_m": 0.97,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -200.17,
+     7.15,
+     13.49
+    ]
+   },
+   {
+    "part": "VAR_DWS_N1_COWL_09",
+    "kind": "cowl_armour",
+    "min_clearance_m": 0.978,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -200.17,
+     7.24,
+     13.27
+    ]
+   },
+   {
+    "part": "VAR_DWS_N1_COWL_10",
+    "kind": "cowl_armour",
+    "min_clearance_m": 0.977,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -200.17,
+     13.28,
+     7.24
+    ]
+   },
+   {
+    "part": "VAR_DWS_N1_COWL_11",
+    "kind": "cowl_armour",
+    "min_clearance_m": 0.97,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -200.17,
+     13.5,
+     7.15
+    ]
+   },
+   {
+    "part": "VAR_DWS_N1_COWL_12",
+    "kind": "cowl_armour",
+    "min_clearance_m": 1.002,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.96,
+     22.03,
+     7.15
+    ]
+   },
+   {
+    "part": "VAR_DWS_N1_COWL_13",
+    "kind": "cowl_armour",
+    "min_clearance_m": 0.982,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.95,
+     22.25,
+     7.24
+    ]
+   },
+   {
+    "part": "VAR_DWS_N1_COWL_14",
+    "kind": "cowl_armour",
+    "min_clearance_m": 0.982,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.65,
+     28.28,
+     13.27
+    ]
+   },
+   {
+    "part": "VAR_DWS_N1_COWL_15",
+    "kind": "cowl_armour",
+    "min_clearance_m": 1.003,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.64,
+     28.37,
+     13.49
+    ]
+   },
+   {
+    "part": "VAR_DWS_N1_CROWNFACE_00",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.031,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.25,
+     19.34,
+     18.74
+    ]
+   },
+   {
+    "part": "VAR_DWS_N1_CROWNFACE_01",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.031,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.25,
+     18.73,
+     19.34
+    ]
+   },
+   {
+    "part": "VAR_DWS_N1_CROWNFACE_02",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.032,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.29,
+     17.12,
+     19.66
+    ]
+   },
+   {
+    "part": "VAR_DWS_N1_CROWNFACE_03",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.032,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.34,
+     15.76,
+     18.74
+    ]
+   },
+   {
+    "part": "VAR_DWS_N1_CROWNFACE_04",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.032,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.39,
+     15.45,
+     17.12
+    ]
+   },
+   {
+    "part": "VAR_DWS_N1_CROWNFACE_05",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.032,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.39,
+     17.12,
+     15.44
+    ]
+   },
+   {
+    "part": "VAR_DWS_N1_CROWNFACE_06",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.032,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.34,
+     18.74,
+     15.76
+    ]
+   },
+   {
+    "part": "VAR_DWS_N1_CROWNFACE_07",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.032,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.29,
+     19.66,
+     17.12
+    ]
+   },
+   {
+    "part": "VAR_DWS_N2_COWL_00",
+    "kind": "cowl_armour",
+    "min_clearance_m": 1.003,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.96,
+     -7.15,
+     22.03
+    ]
+   },
+   {
+    "part": "VAR_DWS_N2_COWL_01",
+    "kind": "cowl_armour",
+    "min_clearance_m": 0.982,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.95,
+     -7.24,
+     22.25
+    ]
+   },
+   {
+    "part": "VAR_DWS_N2_COWL_02",
+    "kind": "cowl_armour",
+    "min_clearance_m": 0.982,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.65,
+     -13.27,
+     28.28
+    ]
+   },
+   {
+    "part": "VAR_DWS_N2_COWL_03",
+    "kind": "cowl_armour",
+    "min_clearance_m": 1.002,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.64,
+     -13.49,
+     28.37
+    ]
+   },
+   {
+    "part": "VAR_DWS_N2_COWL_04",
+    "kind": "cowl_armour",
+    "min_clearance_m": 0.971,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.43,
+     -22.02,
+     28.37
+    ]
+   },
+   {
+    "part": "VAR_DWS_N2_COWL_05",
+    "kind": "cowl_armour",
+    "min_clearance_m": 0.978,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.43,
+     -22.24,
+     28.28
+    ]
+   },
+   {
+    "part": "VAR_DWS_N2_COWL_06",
+    "kind": "cowl_armour",
+    "min_clearance_m": 0.979,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.43,
+     -28.28,
+     22.25
+    ]
+   },
+   {
+    "part": "VAR_DWS_N2_COWL_07",
+    "kind": "cowl_armour",
+    "min_clearance_m": 0.97,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.43,
+     -28.37,
+     22.03
+    ]
+   },
+   {
+    "part": "VAR_DWS_N2_COWL_08",
+    "kind": "cowl_armour",
+    "min_clearance_m": 1.003,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.64,
+     -28.37,
+     13.49
+    ]
+   },
+   {
+    "part": "VAR_DWS_N2_COWL_09",
+    "kind": "cowl_armour",
+    "min_clearance_m": 0.609,
+    "nearest": "DFC_ELECTRICAL_power",
+    "at": [
+     -199.8,
+     -25.94,
+     9.76
+    ]
+   },
+   {
+    "part": "VAR_DWS_N2_COWL_10",
+    "kind": "cowl_armour",
+    "min_clearance_m": 0.609,
+    "nearest": "DFC_ELECTRICAL_power",
+    "at": [
+     -199.8,
+     -25.77,
+     9.59
+    ]
+   },
+   {
+    "part": "VAR_DWS_N2_COWL_11",
+    "kind": "cowl_armour",
+    "min_clearance_m": 1.002,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.96,
+     -22.03,
+     7.15
+    ]
+   },
+   {
+    "part": "VAR_DWS_N2_COWL_12",
+    "kind": "cowl_armour",
+    "min_clearance_m": 0.97,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -200.17,
+     -13.5,
+     7.15
+    ]
+   },
+   {
+    "part": "VAR_DWS_N2_COWL_13",
+    "kind": "cowl_armour",
+    "min_clearance_m": 0.977,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -200.17,
+     -13.28,
+     7.24
+    ]
+   },
+   {
+    "part": "VAR_DWS_N2_COWL_14",
+    "kind": "cowl_armour",
+    "min_clearance_m": 0.978,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -200.17,
+     -7.24,
+     13.27
+    ]
+   },
+   {
+    "part": "VAR_DWS_N2_COWL_15",
+    "kind": "cowl_armour",
+    "min_clearance_m": 0.97,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -200.17,
+     -7.15,
+     13.49
+    ]
+   },
+   {
+    "part": "VAR_DWS_N2_CROWNFACE_00",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.032,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.34,
+     -15.76,
+     18.74
+    ]
+   },
+   {
+    "part": "VAR_DWS_N2_CROWNFACE_01",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.032,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.29,
+     -17.12,
+     19.66
+    ]
+   },
+   {
+    "part": "VAR_DWS_N2_CROWNFACE_02",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.031,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.25,
+     -18.73,
+     19.34
+    ]
+   },
+   {
+    "part": "VAR_DWS_N2_CROWNFACE_03",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.031,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.25,
+     -19.34,
+     18.74
+    ]
+   },
+   {
+    "part": "VAR_DWS_N2_CROWNFACE_04",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.032,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.29,
+     -19.66,
+     17.12
+    ]
+   },
+   {
+    "part": "VAR_DWS_N2_CROWNFACE_05",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.032,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.34,
+     -18.74,
+     15.76
+    ]
+   },
+   {
+    "part": "VAR_DWS_N2_CROWNFACE_06",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.032,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.39,
+     -17.12,
+     15.44
+    ]
+   },
+   {
+    "part": "VAR_DWS_N2_CROWNFACE_07",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.032,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.39,
+     -15.45,
+     17.12
+    ]
+   },
+   {
+    "part": "VAR_DWS_N3_COWL_00",
+    "kind": "cowl_armour",
+    "min_clearance_m": 1.003,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.64,
+     28.37,
+     -13.49
+    ]
+   },
+   {
+    "part": "VAR_DWS_N3_COWL_01",
+    "kind": "cowl_armour",
+    "min_clearance_m": 0.609,
+    "nearest": "DFC_ELECTRICAL_power",
+    "at": [
+     -199.8,
+     25.94,
+     -9.76
+    ]
+   },
+   {
+    "part": "VAR_DWS_N3_COWL_02",
+    "kind": "cowl_armour",
+    "min_clearance_m": 0.609,
+    "nearest": "DFC_ELECTRICAL_power",
+    "at": [
+     -199.8,
+     25.77,
+     -9.59
+    ]
+   },
+   {
+    "part": "VAR_DWS_N3_COWL_03",
+    "kind": "cowl_armour",
+    "min_clearance_m": 1.002,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.96,
+     22.03,
+     -7.15
+    ]
+   },
+   {
+    "part": "VAR_DWS_N3_COWL_04",
+    "kind": "cowl_armour",
+    "min_clearance_m": 0.97,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -200.17,
+     13.5,
+     -7.15
+    ]
+   },
+   {
+    "part": "VAR_DWS_N3_COWL_05",
+    "kind": "cowl_armour",
+    "min_clearance_m": 0.977,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -200.17,
+     13.28,
+     -7.24
+    ]
+   },
+   {
+    "part": "VAR_DWS_N3_COWL_06",
+    "kind": "cowl_armour",
+    "min_clearance_m": 0.978,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -200.17,
+     7.24,
+     -13.27
+    ]
+   },
+   {
+    "part": "VAR_DWS_N3_COWL_07",
+    "kind": "cowl_armour",
+    "min_clearance_m": 0.97,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -200.17,
+     7.15,
+     -13.49
+    ]
+   },
+   {
+    "part": "VAR_DWS_N3_COWL_08",
+    "kind": "cowl_armour",
+    "min_clearance_m": 1.003,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.96,
+     7.15,
+     -22.03
+    ]
+   },
+   {
+    "part": "VAR_DWS_N3_COWL_09",
+    "kind": "cowl_armour",
+    "min_clearance_m": 0.982,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.95,
+     7.24,
+     -22.25
+    ]
+   },
+   {
+    "part": "VAR_DWS_N3_COWL_10",
+    "kind": "cowl_armour",
+    "min_clearance_m": 0.982,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.65,
+     13.27,
+     -28.28
+    ]
+   },
+   {
+    "part": "VAR_DWS_N3_COWL_11",
+    "kind": "cowl_armour",
+    "min_clearance_m": 1.002,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.64,
+     13.49,
+     -28.37
+    ]
+   },
+   {
+    "part": "VAR_DWS_N3_COWL_12",
+    "kind": "cowl_armour",
+    "min_clearance_m": 0.971,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.43,
+     22.02,
+     -28.37
+    ]
+   },
+   {
+    "part": "VAR_DWS_N3_COWL_13",
+    "kind": "cowl_armour",
+    "min_clearance_m": 0.978,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.43,
+     22.24,
+     -28.28
+    ]
+   },
+   {
+    "part": "VAR_DWS_N3_COWL_14",
+    "kind": "cowl_armour",
+    "min_clearance_m": 0.979,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.43,
+     28.28,
+     -22.25
+    ]
+   },
+   {
+    "part": "VAR_DWS_N3_COWL_15",
+    "kind": "cowl_armour",
+    "min_clearance_m": 0.97,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.43,
+     28.37,
+     -22.03
+    ]
+   },
+   {
+    "part": "VAR_DWS_N3_CROWNFACE_00",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.032,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.29,
+     19.66,
+     -17.12
+    ]
+   },
+   {
+    "part": "VAR_DWS_N3_CROWNFACE_01",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.032,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.34,
+     18.74,
+     -15.76
+    ]
+   },
+   {
+    "part": "VAR_DWS_N3_CROWNFACE_02",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.032,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.39,
+     17.12,
+     -15.44
+    ]
+   },
+   {
+    "part": "VAR_DWS_N3_CROWNFACE_03",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.032,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.39,
+     15.45,
+     -17.12
+    ]
+   },
+   {
+    "part": "VAR_DWS_N3_CROWNFACE_04",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.032,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.34,
+     15.76,
+     -18.74
+    ]
+   },
+   {
+    "part": "VAR_DWS_N3_CROWNFACE_05",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.032,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.29,
+     17.12,
+     -19.66
+    ]
+   },
+   {
+    "part": "VAR_DWS_N3_CROWNFACE_06",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.031,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.25,
+     18.73,
+     -19.34
+    ]
+   },
+   {
+    "part": "VAR_DWS_N3_CROWNFACE_07",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.031,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.25,
+     19.34,
+     -18.74
+    ]
+   },
+   {
+    "part": "VAR_DWS_N4_COWL_00",
+    "kind": "cowl_armour",
+    "min_clearance_m": 0.97,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -200.17,
+     -7.15,
+     -13.49
+    ]
+   },
+   {
+    "part": "VAR_DWS_N4_COWL_01",
+    "kind": "cowl_armour",
+    "min_clearance_m": 0.978,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -200.17,
+     -7.24,
+     -13.27
+    ]
+   },
+   {
+    "part": "VAR_DWS_N4_COWL_02",
+    "kind": "cowl_armour",
+    "min_clearance_m": 0.977,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -200.17,
+     -13.28,
+     -7.24
+    ]
+   },
+   {
+    "part": "VAR_DWS_N4_COWL_03",
+    "kind": "cowl_armour",
+    "min_clearance_m": 0.97,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -200.17,
+     -13.5,
+     -7.15
+    ]
+   },
+   {
+    "part": "VAR_DWS_N4_COWL_04",
+    "kind": "cowl_armour",
+    "min_clearance_m": 1.002,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.96,
+     -22.03,
+     -7.15
+    ]
+   },
+   {
+    "part": "VAR_DWS_N4_COWL_05",
+    "kind": "cowl_armour",
+    "min_clearance_m": 0.982,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.95,
+     -22.25,
+     -7.24
+    ]
+   },
+   {
+    "part": "VAR_DWS_N4_COWL_06",
+    "kind": "cowl_armour",
+    "min_clearance_m": 0.982,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.65,
+     -28.28,
+     -13.27
+    ]
+   },
+   {
+    "part": "VAR_DWS_N4_COWL_07",
+    "kind": "cowl_armour",
+    "min_clearance_m": 1.003,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.64,
+     -28.37,
+     -13.49
+    ]
+   },
+   {
+    "part": "VAR_DWS_N4_COWL_08",
+    "kind": "cowl_armour",
+    "min_clearance_m": 0.97,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.43,
+     -28.37,
+     -22.03
+    ]
+   },
+   {
+    "part": "VAR_DWS_N4_COWL_09",
+    "kind": "cowl_armour",
+    "min_clearance_m": 0.979,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.43,
+     -28.28,
+     -22.25
+    ]
+   },
+   {
+    "part": "VAR_DWS_N4_COWL_10",
+    "kind": "cowl_armour",
+    "min_clearance_m": 0.978,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.43,
+     -22.24,
+     -28.28
+    ]
+   },
+   {
+    "part": "VAR_DWS_N4_COWL_11",
+    "kind": "cowl_armour",
+    "min_clearance_m": 0.971,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.43,
+     -22.02,
+     -28.37
+    ]
+   },
+   {
+    "part": "VAR_DWS_N4_COWL_12",
+    "kind": "cowl_armour",
+    "min_clearance_m": 1.002,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.64,
+     -13.49,
+     -28.37
+    ]
+   },
+   {
+    "part": "VAR_DWS_N4_COWL_13",
+    "kind": "cowl_armour",
+    "min_clearance_m": 0.609,
+    "nearest": "DFC_ELECTRICAL_power",
+    "at": [
+     -199.8,
+     -9.75,
+     -25.93
+    ]
+   },
+   {
+    "part": "VAR_DWS_N4_COWL_14",
+    "kind": "cowl_armour",
+    "min_clearance_m": 0.609,
+    "nearest": "DFC_ELECTRICAL_power",
+    "at": [
+     -199.8,
+     -9.58,
+     -25.76
+    ]
+   },
+   {
+    "part": "VAR_DWS_N4_COWL_15",
+    "kind": "cowl_armour",
+    "min_clearance_m": 1.003,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.96,
+     -7.15,
+     -22.03
+    ]
+   },
+   {
+    "part": "VAR_DWS_N4_CROWNFACE_00",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.032,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.39,
+     -15.45,
+     -17.12
+    ]
+   },
+   {
+    "part": "VAR_DWS_N4_CROWNFACE_01",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.032,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.39,
+     -17.12,
+     -15.44
+    ]
+   },
+   {
+    "part": "VAR_DWS_N4_CROWNFACE_02",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.032,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.34,
+     -18.74,
+     -15.76
+    ]
+   },
+   {
+    "part": "VAR_DWS_N4_CROWNFACE_03",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.032,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.29,
+     -19.66,
+     -17.12
+    ]
+   },
+   {
+    "part": "VAR_DWS_N4_CROWNFACE_04",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.031,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.25,
+     -19.34,
+     -18.74
+    ]
+   },
+   {
+    "part": "VAR_DWS_N4_CROWNFACE_05",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.031,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.25,
+     -18.73,
+     -19.34
+    ]
+   },
+   {
+    "part": "VAR_DWS_N4_CROWNFACE_06",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.032,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.29,
+     -17.12,
+     -19.66
+    ]
+   },
+   {
+    "part": "VAR_DWS_N4_CROWNFACE_07",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.032,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.34,
+     -15.76,
+     -18.74
+    ]
+   },
+   {
+    "part": "VAR_DWS_N1_COWL_LIP",
+    "kind": "cowl_lip",
+    "min_clearance_m": 0.626,
+    "nearest": "DFC_ELECTRICAL_power",
+    "at": [
+     -199.83,
+     9.67,
+     25.85
+    ]
+   },
+   {
+    "part": "VAR_DWS_N2_COWL_LIP",
+    "kind": "cowl_lip",
+    "min_clearance_m": 0.626,
+    "nearest": "DFC_ELECTRICAL_power",
+    "at": [
+     -199.83,
+     -25.85,
+     9.67
+    ]
+   },
+   {
+    "part": "VAR_DWS_N3_COWL_LIP",
+    "kind": "cowl_lip",
+    "min_clearance_m": 0.626,
+    "nearest": "DFC_ELECTRICAL_power",
+    "at": [
+     -199.83,
+     25.85,
+     -9.67
+    ]
+   },
+   {
+    "part": "VAR_DWS_N4_COWL_LIP",
+    "kind": "cowl_lip",
+    "min_clearance_m": 0.626,
+    "nearest": "DFC_ELECTRICAL_power",
+    "at": [
+     -199.83,
+     -9.67,
+     -25.85
+    ]
+   }
+  ],
+  "brow_skirt": [
+   {
+    "part": "VAR_DWS_SK_SKIRT_0_00",
+    "kind": "skirt_segment",
+    "min_clearance_m": 2.501,
+    "nearest": "Fuel_Tank_O1_He3",
+    "at": [
+     155.03,
+     36.76,
+     4.18
+    ]
+   },
+   {
+    "part": "VAR_DWS_SK_SKIRT_0_03",
+    "kind": "skirt_segment",
+    "min_clearance_m": 0.894,
+    "nearest": "Arch_collar_20",
+    "at": [
+     155.03,
+     32.08,
+     18.43
+    ]
+   },
+   {
+    "part": "VAR_DWS_SK_SKIRT_0_06",
+    "kind": "skirt_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SK_SKIRT_0_09",
+    "kind": "skirt_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SK_SKIRT_0_12",
+    "kind": "skirt_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SK_SKIRT_0_15",
+    "kind": "skirt_segment",
+    "min_clearance_m": 2.718,
+    "nearest": "Fuel_Tank_O4_He3",
+    "at": [
+     154.97,
+     -26.16,
+     26.16
+    ]
+   },
+   {
+    "part": "VAR_DWS_SK_SKIRT_0_18",
+    "kind": "skirt_segment",
+    "min_clearance_m": 2.675,
+    "nearest": "Fuel_Tank_O5_He3",
+    "at": [
+     155.03,
+     -36.54,
+     5.79
+    ]
+   },
+   {
+    "part": "VAR_DWS_SK_SKIRT_0_21",
+    "kind": "skirt_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SK_SKIRT_0_24",
+    "kind": "skirt_segment",
+    "min_clearance_m": 2.618,
+    "nearest": "Fuel_Tank_O6_H2",
+    "at": [
+     155.03,
+     -26.16,
+     -26.16
+    ]
+   },
+   {
+    "part": "VAR_DWS_SK_SKIRT_0_27",
+    "kind": "skirt_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SK_SKIRT_0_30",
+    "kind": "skirt_segment",
+    "min_clearance_m": 0.896,
+    "nearest": "Arch_collar_20",
+    "at": [
+     155.03,
+     -0.0,
+     -37.0
+    ]
+   },
+   {
+    "part": "VAR_DWS_SK_SKIRT_0_33",
+    "kind": "skirt_segment",
+    "min_clearance_m": 2.651,
+    "nearest": "Fuel_Tank_O8_He3",
+    "at": [
+     154.97,
+     16.8,
+     -32.97
+    ]
+   },
+   {
+    "part": "VAR_DWS_SK_SKIRT_0_36",
+    "kind": "skirt_segment",
+    "min_clearance_m": 2.651,
+    "nearest": "Fuel_Tank_O9_H2",
+    "at": [
+     155.03,
+     32.97,
+     -16.8
+    ]
+   },
+   {
+    "part": "VAR_DWS_SK_SKIRT_0_39",
+    "kind": "skirt_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SK_SKIRT_1_02",
+    "kind": "skirt_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SK_SKIRT_1_05",
+    "kind": "skirt_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SK_SKIRT_1_08",
+    "kind": "skirt_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SK_SKIRT_1_11",
+    "kind": "skirt_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SK_SKIRT_1_14",
+    "kind": "skirt_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SK_SKIRT_1_17",
+    "kind": "skirt_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SK_SKIRT_1_20",
+    "kind": "skirt_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SK_SKIRT_1_23",
+    "kind": "skirt_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SK_SKIRT_1_26",
+    "kind": "skirt_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SK_SKIRT_1_29",
+    "kind": "skirt_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SK_SKIRT_1_32",
+    "kind": "skirt_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SK_SKIRT_1_35",
+    "kind": "skirt_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SK_SKIRT_1_38",
+    "kind": "skirt_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   },
+   {
+    "part": "VAR_DWS_SK_SKIRT_1_41",
+    "kind": "skirt_segment",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null
+   }
+  ],
+  "skirt_frame": [
+   {
+    "part": "VAR_DWS_SK_Strut_00",
+    "kind": "skirt_frame",
+    "min_clearance_m": 1.158,
+    "nearest": "Shield_Rim",
+    "at": [
+     170.34,
+     43.74,
+     5.74
+    ]
+   },
+   {
+    "part": "VAR_DWS_SK_Strut_01",
+    "kind": "skirt_frame",
+    "min_clearance_m": 1.16,
+    "nearest": "Shield_Rim",
+    "at": [
+     170.34,
+     40.74,
+     16.92
+    ]
+   },
+   {
+    "part": "VAR_DWS_SK_Strut_02",
+    "kind": "skirt_frame",
+    "min_clearance_m": 1.158,
+    "nearest": "Shield_Rim",
+    "at": [
+     170.34,
+     34.99,
+     26.87
+    ]
+   },
+   {
+    "part": "VAR_DWS_SK_Strut_03",
+    "kind": "skirt_frame",
+    "min_clearance_m": 1.158,
+    "nearest": "Shield_Rim",
+    "at": [
+     170.34,
+     26.87,
+     34.99
+    ]
+   },
+   {
+    "part": "VAR_DWS_SK_Strut_04",
+    "kind": "skirt_frame",
+    "min_clearance_m": 1.16,
+    "nearest": "Shield_Rim",
+    "at": [
+     170.34,
+     16.92,
+     40.74
+    ]
+   },
+   {
+    "part": "VAR_DWS_SK_Strut_05",
+    "kind": "skirt_frame",
+    "min_clearance_m": 1.158,
+    "nearest": "Shield_Rim",
+    "at": [
+     170.34,
+     5.74,
+     43.74
+    ]
+   },
+   {
+    "part": "VAR_DWS_SK_Strut_06",
+    "kind": "skirt_frame",
+    "min_clearance_m": 1.158,
+    "nearest": "Shield_Rim",
+    "at": [
+     170.34,
+     -5.74,
+     43.74
+    ]
+   },
+   {
+    "part": "VAR_DWS_SK_Strut_07",
+    "kind": "skirt_frame",
+    "min_clearance_m": 1.16,
+    "nearest": "Shield_Rim",
+    "at": [
+     170.34,
+     -16.92,
+     40.74
+    ]
+   },
+   {
+    "part": "VAR_DWS_SK_Strut_08",
+    "kind": "skirt_frame",
+    "min_clearance_m": 1.158,
+    "nearest": "Shield_Rim",
+    "at": [
+     170.34,
+     -26.87,
+     34.99
+    ]
+   },
+   {
+    "part": "VAR_DWS_SK_Strut_09",
+    "kind": "skirt_frame",
+    "min_clearance_m": 1.158,
+    "nearest": "Shield_Rim",
+    "at": [
+     170.34,
+     -34.99,
+     26.87
+    ]
+   },
+   {
+    "part": "VAR_DWS_SK_Strut_10",
+    "kind": "skirt_frame",
+    "min_clearance_m": 1.16,
+    "nearest": "Shield_Rim",
+    "at": [
+     170.34,
+     -40.74,
+     16.92
+    ]
+   },
+   {
+    "part": "VAR_DWS_SK_Strut_11",
+    "kind": "skirt_frame",
+    "min_clearance_m": 1.158,
+    "nearest": "Shield_Rim",
+    "at": [
+     170.34,
+     -43.74,
+     5.74
+    ]
+   },
+   {
+    "part": "VAR_DWS_SK_Strut_12",
+    "kind": "skirt_frame",
+    "min_clearance_m": 1.158,
+    "nearest": "Shield_Rim",
+    "at": [
+     170.34,
+     -43.74,
+     -5.74
+    ]
+   },
+   {
+    "part": "VAR_DWS_SK_Strut_13",
+    "kind": "skirt_frame",
+    "min_clearance_m": 1.16,
+    "nearest": "Shield_Rim",
+    "at": [
+     170.34,
+     -40.74,
+     -16.92
+    ]
+   },
+   {
+    "part": "VAR_DWS_SK_Strut_14",
+    "kind": "skirt_frame",
+    "min_clearance_m": 1.158,
+    "nearest": "Shield_Rim",
+    "at": [
+     170.34,
+     -34.99,
+     -26.87
+    ]
+   },
+   {
+    "part": "VAR_DWS_SK_Strut_15",
+    "kind": "skirt_frame",
+    "min_clearance_m": 1.158,
+    "nearest": "Shield_Rim",
+    "at": [
+     170.34,
+     -26.87,
+     -34.99
+    ]
+   },
+   {
+    "part": "VAR_DWS_SK_Strut_16",
+    "kind": "skirt_frame",
+    "min_clearance_m": 1.16,
+    "nearest": "Shield_Rim",
+    "at": [
+     170.34,
+     -16.92,
+     -40.74
+    ]
+   },
+   {
+    "part": "VAR_DWS_SK_Strut_17",
+    "kind": "skirt_frame",
+    "min_clearance_m": 1.158,
+    "nearest": "Shield_Rim",
+    "at": [
+     170.34,
+     -5.74,
+     -43.74
+    ]
+   },
+   {
+    "part": "VAR_DWS_SK_Strut_18",
+    "kind": "skirt_frame",
+    "min_clearance_m": 1.158,
+    "nearest": "Shield_Rim",
+    "at": [
+     170.34,
+     5.74,
+     -43.74
+    ]
+   },
+   {
+    "part": "VAR_DWS_SK_Strut_19",
+    "kind": "skirt_frame",
+    "min_clearance_m": 1.16,
+    "nearest": "Shield_Rim",
+    "at": [
+     170.34,
+     16.92,
+     -40.74
+    ]
+   },
+   {
+    "part": "VAR_DWS_SK_Strut_20",
+    "kind": "skirt_frame",
+    "min_clearance_m": 1.158,
+    "nearest": "Shield_Rim",
+    "at": [
+     170.34,
+     26.87,
+     -34.99
+    ]
+   },
+   {
+    "part": "VAR_DWS_SK_Strut_21",
+    "kind": "skirt_frame",
+    "min_clearance_m": 1.158,
+    "nearest": "Shield_Rim",
+    "at": [
+     170.34,
+     34.99,
+     -26.87
+    ]
+   },
+   {
+    "part": "VAR_DWS_SK_Strut_22",
+    "kind": "skirt_frame",
+    "min_clearance_m": 1.16,
+    "nearest": "Shield_Rim",
+    "at": [
+     170.34,
+     40.74,
+     -16.92
+    ]
+   },
+   {
+    "part": "VAR_DWS_SK_Strut_23",
+    "kind": "skirt_frame",
+    "min_clearance_m": 1.158,
+    "nearest": "Shield_Rim",
+    "at": [
+     170.34,
+     43.74,
+     -5.74
+    ]
+   }
+  ]
+ },
+ "note": "BVH distance from each new part to the nearest visible built mesh within 3 m at frame 2 (all stowed). Members ignore 1 m at each end (designed joints). Segments skip the #57 members (they sit forward of the plane by design). None = nothing within 3 m."
+}

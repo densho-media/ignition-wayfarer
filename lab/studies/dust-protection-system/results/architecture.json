@@ -1,0 +1,934 @@
+{
+ "study": "lab/studies/dust-protection-system (DUST-4, issue #65, program #61)",
+ "contract": "WF_DUST_PROTECTION_ARCHITECTURE",
+ "status": "CANDIDATE architecture; nothing promoted; zero protection credit for every field, plume, Crown or Veil",
+ "model_base": {
+  "main": "35b21ef",
+  "dpa1": "1fff304ea7bbaf74",
+  "dpa4": "d9f05f0d9d3053e4",
+  "dpa6": "93ab42dc438b92fc",
+  "evidence": {
+   "physics": "9bb87c606e03c7da",
+   "inventory": "3e98ee77271d580b",
+   "visual": "8958b94e41823841"
+  },
+  "evidence_model_base": {
+   "physics": "main 3eeb8ab",
+   "inventory": "main 3eeb8ab"
+  }
+ },
+ "rule_expected_breaches": 0.1,
+ "threats": [
+  {
+   "id": "T1",
+   "name": "Gas and fine dust",
+   "size": "interstellar gas; grains below about 1e-12 kg (10 µm)",
+   "hazard": "erosion, sputtering and window pitting summed over the leg; no single breach",
+   "evidence": "MEASURED density, THEORY consequence; gas erosion uncounted (DUST-1 C9)",
+   "response": [
+    "L01",
+    "L06",
+    "L12"
+   ],
+   "residual": "uncounted surface erosion (gas 0.018 W/m2 at cruise)"
+  },
+  {
+   "id": "T2",
+   "name": "Breaching grains",
+   "size": "56 µm (0.23 µg) up to the 2 m stand-off limit, about 7 µg at cruise",
+   "hazard": "perforates a bare 5 mm face; thousands on a leg, untrackable",
+   "evidence": "EXTRAPOLATION (damage rules 40-480x above tests)",
+   "response": [
+    "L01",
+    "L02",
+    "L03",
+    "L04",
+    "L12"
+   ],
+   "residual": "bow first above the 2 m Brow limit; stern by D5 sizing"
+  },
+  {
+   "id": "T3",
+   "name": "Grains beyond the stand-off",
+   "size": "about 7 µg to 1 mg",
+   "hazard": "defeat the 2 m Brow stand-off; rare; no detection evidence at useful range",
+   "evidence": "EXTRAPOLATION; Kuiper-belt tail slope moves counts about 30x (DUST-1 C4)",
+   "response": [
+    "L05",
+    "L12",
+    "L13"
+   ],
+   "residual": "GAP-BOW: 6,714 on the reference leg; no credited response exists"
+  },
+  {
+   "id": "T4",
+   "name": "Resolvable objects",
+   "size": "large enough to be tracked in time (detection range OPEN)",
+   "hazard": "structural loss",
+   "evidence": "THEORY for avoidance; detection range and close-in mitigation OPEN (OD-021)",
+   "response": [
+    "L07",
+    "L08",
+    "L09"
+   ],
+   "residual": "forward only: nothing tracks or acts aft while braking under thrust"
+  },
+  {
+   "id": "T5",
+   "name": "Charged and ionised matter",
+   "size": "impact residue, plume residue, natural plasma",
+   "hazard": "the part of T2-T4 after a disruption; still carries the grain momentum",
+   "evidence": "THEORY (rigidity about 1 T m for a 20 u ion); field OPEN (OD-018)",
+   "response": [
+    "L10",
+    "L11",
+    "L14"
+   ],
+   "residual": "credited zero everywhere"
+  },
+  {
+   "id": "T6",
+   "name": "Unknowns and faults",
+   "size": "sensor loss, power loss, hung flip, damage beyond repair",
+   "hazard": "protection or awareness lost when it is needed",
+   "evidence": "MODEL (DPA-4 fault scenarios)",
+   "response": [
+    "L06",
+    "L12",
+    "L13",
+    "L15"
+   ],
+   "residual": "awareness after the Brow closure rests on L06 alone when the turrets are stowed or unpowered"
+  }
+ ],
+ "roles": {
+  "PASSIVE": "Passive interception",
+  "SENSING": "Environmental sensing",
+  "CHARGED": "Charged matter",
+  "NEUTRAL": "Neutral material",
+  "FICTION": "Fictional active mitigation",
+  "OPS": "Operations and leg geometry"
+ },
+ "layers": [
+  {
+   "id": "L01",
+   "name": "Brow stand-off stack (disruptor layer, bumper plates, regenerative Brow)",
+   "role": "PASSIVE",
+   "standing": "SCIENCE_BASELINE",
+   "elements": [
+    "E04",
+    "E05",
+    "E06"
+   ],
+   "acts_on": "neutral and charged grains, bow first",
+   "states": "DEPARTURE ACCELERATION COAST COAST_SURVEY",
+   "note": "stops grains to about 7 µg at cruise; stack OD-014; credited by the extrapolated rules only (MODEL)"
+  },
+  {
+   "id": "L02",
+   "name": "Stern annulus (new, CANDIDATE)",
+   "role": "PASSIVE",
+   "standing": "SCIENCE_BASELINE",
+   "elements": [
+    "E17"
+   ],
+   "acts_on": "neutral and charged grains, engine first",
+   "states": "BRAKING ENGINE_OUT FAULT_POWER_LOSS",
+   "note": "segmented bumper petals over the stern disc outside the plume cones, a stand-off ahead of the blade and hull aft ends, sized here (D5)"
+  },
+  {
+   "id": "L03",
+   "name": "Engine-front sacrificial armour (new, CANDIDATE)",
+   "role": "PASSIVE",
+   "standing": "SCIENCE_BASELINE",
+   "elements": [
+    "E17"
+   ],
+   "acts_on": "grains on the L4 loops, seats and cowls",
+   "states": "BRAKING ENGINE_OUT FAULT_POWER_LOSS",
+   "note": "no stand-off is possible: the volume ahead of the engine fronts is the plume; replaceable plates, sized here (D5)"
+  },
+  {
+   "id": "L04",
+   "name": "Protected shadow and attitude",
+   "role": "PASSIVE",
+   "standing": "SCIENCE_BASELINE",
+   "elements": [
+    "E13"
+   ],
+   "acts_on": "geometry: keeps everything else behind L01 or L02",
+   "states": "all but FLIP",
+   "note": "0.2 deg attitude; OD-015"
+  },
+  {
+   "id": "L05",
+   "name": "Dustbreak Veil (far stand-off cloud)",
+   "role": "FICTION",
+   "standing": "FICTION_DELTA_ZERO_CREDIT",
+   "elements": [
+    "E02"
+   ],
+   "acts_on": "neutral grains, bow first, far ahead",
+   "states": "ACCELERATION COAST (where the mission state permits)",
+   "note": "physically a Whipple stand-off of kilometres; its parameters are OPEN (Eye 40!E34); never aft: the braking plume fills the volume ahead of the stern"
+  },
+  {
+   "id": "L06",
+   "name": "Strike Net: fixed passive impact sensing (new, CANDIDATE)",
+   "role": "SENSING",
+   "standing": "SCIENCE_BASELINE",
+   "elements": [
+    "E10 (replaces its flux counters)",
+    "E18"
+   ],
+   "acts_on": "information: impact rate, location and size class on the leading face",
+   "states": "all",
+   "note": "PVDF and impact-plasma tiles on the disruptor layer, the Brow rim, the stern annulus and the cowls (the principle of the New Horizons Student Dust Counter); self-powered signal, battery-backed logging; measures, never warns"
+  },
+  {
+   "id": "L07",
+   "name": "EYE/Seraph cue and avoidance",
+   "role": "SENSING",
+   "standing": "SCIENCE_BASELINE",
+   "elements": [
+    "E01",
+    "E11"
+   ],
+   "acts_on": "resolvable objects; course and attitude decisions",
+   "states": "ACCELERATION COAST COAST_SURVEY (turrets deployed)",
+   "note": "with the closure the EYE lives in the turrets (B3): forward watch needs a deployed turret"
+  },
+  {
+   "id": "L08",
+   "name": "Aegis Dustbreak Crown: the \"dust gun\" role",
+   "role": "FICTION",
+   "standing": "FICTION_DELTA_ZERO_CREDIT",
+   "elements": [
+    "E03"
+   ],
+   "acts_on": "tracked small threats, bow first, close in; seeds L05",
+   "states": "ACCELERATION COAST (cued by a deployed turret)",
+   "note": "canon LOCKED engagement: local pulsed ablation/ionisation; its effect needs detection in time (OPEN) and a sideways impulse source (ablation recoil): proposed Fiction Delta FD-DUST-D, zero credit"
+  },
+  {
+   "id": "L09",
+   "name": "Course and leg geometry",
+   "role": "OPS",
+   "standing": "SCIENCE_BASELINE",
+   "elements": [],
+   "acts_on": "all populations: where and how the ship meets dust",
+   "states": "planning; flip timing",
+   "note": "brake beyond the Kuiper-belt dust peak and away from the ecliptic where the destination allows; shortest flip"
+  },
+  {
+   "id": "L10",
+   "name": "Forward Lance field",
+   "role": "CHARGED",
+   "standing": "FICTION_DELTA_ZERO_CREDIT",
+   "elements": [
+    "E07",
+    "E08"
+   ],
+   "acts_on": "charged and ionised matter only (LOCKED boundary)",
+   "states": "per field_states: COAST, LOW_THRUST, HIGH_POWER",
+   "note": "OD-018; the Lance tip is also a sacrificial first contact on the axis"
+  },
+  {
+   "id": "L11",
+   "name": "Stern Lance field",
+   "role": "CHARGED",
+   "standing": "FICTION_DELTA_ZERO_CREDIT",
+   "elements": [
+    "E16"
+   ],
+   "acts_on": "charged and ionised residue ahead of the stern",
+   "states": "BRAKING ENGINE_OUT",
+   "note": "DPA-3 candidate; no power line yet"
+  },
+  {
+   "id": "L12",
+   "name": "Repair escalation and spares",
+   "role": "PASSIVE",
+   "standing": "SCIENCE_BASELINE",
+   "elements": [
+    "E19"
+   ],
+   "acts_on": "accumulated damage",
+   "states": "after the fact; no ram-face work under drive",
+   "note": "OD-019; turret heads and stern petals need service items"
+  },
+  {
+   "id": "L13",
+   "name": "Emergency rules",
+   "role": "OPS",
+   "standing": "CANDIDATE",
+   "elements": [],
+   "acts_on": "faults: hung flip, power loss, sensor loss, damage",
+   "states": "FAULT",
+   "note": "section 6 of the report"
+  },
+  {
+   "id": "L14",
+   "name": "Protective plume FD-DPA-P (selectable WIDE braking)",
+   "role": "FICTION",
+   "standing": "FICTION_DELTA_ZERO_CREDIT",
+   "elements": [
+    "E14",
+    "E15"
+   ],
+   "acts_on": "claimed: ionised residue ahead of the stern",
+   "states": "BRAKING (selected at the flip)",
+   "note": "selectable per leg; vaporising is not removal (DUST-1 section 6); costs 6 % thrust and four-burn speed"
+  },
+  {
+   "id": "L15",
+   "name": "Protection-state interlocks",
+   "role": "OPS",
+   "standing": "CANDIDATE",
+   "elements": [
+    "PROTECTION_STATE"
+   ],
+   "acts_on": "coordination",
+   "states": "all",
+   "note": "engines-off reconfiguration only (the flip); latched before a burn; fail-safe stow"
+  }
+ ],
+ "states": {
+  "order": [
+   "STOWED",
+   "ACCELERATION",
+   "COAST",
+   "COAST_SURVEY",
+   "FLIP",
+   "BRAKING",
+   "ENGINE_OUT",
+   "FAULT_POWER_LOSS"
+  ],
+  "cells": {
+   "A": "acts",
+   "S": "standby",
+   "T": "trails or blind",
+   "F": "fiction, zero credit",
+   "X": "absent",
+   "P": "passive, at rest"
+  },
+  "matrix": {
+   "L01": [
+    "P",
+    "A",
+    "A",
+    "A",
+    "T",
+    "T",
+    "T",
+    "T"
+   ],
+   "L02": [
+    "P",
+    "T",
+    "T",
+    "T",
+    "T",
+    "A",
+    "A",
+    "A"
+   ],
+   "L03": [
+    "P",
+    "T",
+    "T",
+    "T",
+    "T",
+    "A",
+    "A",
+    "A"
+   ],
+   "L04": [
+    "X",
+    "A",
+    "A",
+    "A",
+    "T",
+    "A",
+    "A",
+    "A"
+   ],
+   "L05": [
+    "X",
+    "F",
+    "F",
+    "F",
+    "X",
+    "X",
+    "X",
+    "X"
+   ],
+   "L06": [
+    "S",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+   ],
+   "L07": [
+    "S",
+    "A",
+    "S",
+    "A",
+    "T",
+    "T",
+    "T",
+    "T"
+   ],
+   "L08": [
+    "S",
+    "F",
+    "F",
+    "S",
+    "X",
+    "X",
+    "X",
+    "X"
+   ],
+   "L09": [
+    "X",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+   ],
+   "L10": [
+    "X",
+    "F",
+    "F",
+    "F",
+    "F",
+    "T",
+    "T",
+    "T"
+   ],
+   "L11": [
+    "X",
+    "X",
+    "X",
+    "X",
+    "S",
+    "F",
+    "F",
+    "T"
+   ],
+   "L12": [
+    "A",
+    "S",
+    "A",
+    "A",
+    "A",
+    "S",
+    "S",
+    "S"
+   ],
+   "L13": [
+    "S",
+    "S",
+    "S",
+    "S",
+    "S",
+    "S",
+    "A",
+    "A"
+   ],
+   "L14": [
+    "X",
+    "X",
+    "X",
+    "X",
+    "S",
+    "F",
+    "F",
+    "X"
+   ],
+   "L15": [
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+   ]
+  }
+ },
+ "emergencies": [
+  {
+   "id": "M1",
+   "event": "Tracked object ahead, bow first",
+   "response": "EYE cue, Crown engagement if cued (FD, zero credit), attitude or course change if the warning allows; Strike Net logs",
+   "safe": "Crown shuttered without a cue; turrets latched",
+   "gap": "no cue with turrets stowed"
+  },
+  {
+   "id": "M2",
+   "event": "Tracked object ahead while braking",
+   "response": "none can act along the velocity under thrust; cut the engines only if a turret look and a course change could follow in time",
+   "safe": "stay latched; no switching under thrust",
+   "gap": "GAP-VELOCITY"
+  },
+  {
+   "id": "M3",
+   "event": "Flip hangs broadside",
+   "response": "finish the turn on the attitude reserve; the side has no stand-off",
+   "safe": "engines stay off; L4 and the Lance complete or latch where they are",
+   "gap": "exposure per hour in section 5"
+  },
+  {
+   "id": "M4",
+   "event": "Engine out in braking",
+   "response": "diagonal pair lit, safed pair latched; braking time unchanged under the cap",
+   "safe": "DPA-2 interlocks",
+   "gap": "half the plume cover (fiction only); passive layers unchanged"
+  },
+  {
+   "id": "M5",
+   "event": "Power loss",
+   "response": "passive layers L01-L04 unchanged; Strike Net logs on its battery; fields decay",
+   "safe": "turrets spring-stow, lids close, L4 latched, Lance braked",
+   "gap": "blind forward; fields gone (no credit lost: none was given)"
+  },
+  {
+   "id": "M6",
+   "event": "Sensor loss (turrets)",
+   "response": "Strike Net gives rate and location; Crown stays shuttered (no cue)",
+   "safe": "turret stows, lid closes",
+   "gap": "no forward view until a turret returns"
+  },
+  {
+   "id": "M7",
+   "event": "Damage beyond repair rate",
+   "response": "repair escalation; if a leading face loses its stand-off, re-plan the leg (thinner dust, different braking point)",
+   "safe": "no ram-face work under drive",
+   "gap": "OD-019 repair rate OPEN"
+  }
+ ],
+ "alternatives": [
+  {
+   "id": "A0",
+   "name": "Released forward chain only",
+   "verdict": "not enough",
+   "why": "every engine-first state has no stand-off; leaves GAP-STERN (21 and 61 on the reference leg, thousands inbound)"
+  },
+  {
+   "id": "A1",
+   "name": "Passive-first layered (recommended)",
+   "verdict": "RECOMMENDED",
+   "why": "keeps the forward chain, adds the stern annulus, engine-front armour and the Strike Net, uses leg geometry, and draws every active effect as fiction with zero credit; the only option whose protection rests on the Science Baseline"
+  },
+  {
+   "id": "A2",
+   "name": "Active-heavy (fields and plume umbrella carry the stern)",
+   "verdict": "rejected as a baseline",
+   "why": "zero credit by rule; FD-DPA-P must remove 99 % to 99.998 %; fails at power loss; costs four-burn speed and Heat Debt"
+  },
+  {
+   "id": "A3",
+   "name": "Detect and deflect everywhere (\"dust guns\" fore and aft)",
+   "verdict": "rejected",
+   "why": "breaching grains are untrackable (no detection evidence for 50 µm grains); aft the plume blinds 12-32 deg around the velocity and fills the volume where an effector would act"
+  },
+  {
+   "id": "A4",
+   "name": "Veil everywhere",
+   "verdict": "forward only",
+   "why": "a released cloud ahead of the braking stern lies in the exhaust"
+  },
+  {
+   "id": "A5",
+   "name": "Operations only (leg geometry, short flip)",
+   "verdict": "part of A1",
+   "why": "the cheapest lever, but bow first it cannot reach 0.1 without a far stand-off"
+  },
+  {
+   "id": "A6",
+   "name": "Monolithic armour, no stand-off",
+   "verdict": "rejected for the disc",
+   "why": "several times the stand-off annulus mass on the same disc (section 4)"
+  }
+ ],
+ "decisions": [
+  {
+   "id": "K1",
+   "decision": "Adopt the passive-first layered architecture A1 as the DUST program direction for DUST-5 and DUST-6",
+   "recommended": "yes",
+   "owner": "author",
+   "blocks": "DUST-5 geometry"
+  },
+  {
+   "id": "K2",
+   "decision": "Passive stern protection (D5): stern annulus plus engine-front armour, sized on the reference leg, NOMINAL dust",
+   "recommended": "yes, as a CANDIDATE band; inbound Kuiper-belt braking stays a residual handled by K3",
+   "owner": "author",
+   "blocks": "DUST-5"
+  },
+  {
+   "id": "K3",
+   "decision": "Brake beyond the Kuiper-belt dust peak and away from the ecliptic where a destination allows (leg-geometry rule)",
+   "recommended": "yes, as a mission rule; the destination is OPEN in canon",
+   "owner": "author / canon",
+   "blocks": "none"
+  },
+  {
+   "id": "K4",
+   "decision": "\"Dust guns\" are the Crown role: forward, close in, cued, fiction with zero credit (FD-DUST-D); no stern effector",
+   "recommended": "yes",
+   "owner": "author",
+   "blocks": "DUST-6 wording"
+  },
+  {
+   "id": "K5",
+   "decision": "Strike Net: fixed passive impact sensors replace the retired EYE-lance flux counters; not an EYE optic, so not a fifth sensor under the LOCKED four-facet rule",
+   "recommended": "yes; confirm the reading of the rule",
+   "owner": "author",
+   "blocks": "DUST-5"
+  },
+  {
+   "id": "K6",
+   "decision": "Wide braking plume selectable per leg: NARROW default for four-burn accounting, WIDE allowed on the single leg, FD-DPA-P drawn and never counted",
+   "recommended": "yes",
+   "owner": "author",
+   "blocks": "none"
+  },
+  {
+   "id": "K7",
+   "decision": "Design dust case: size to NOMINAL, report LOW and HIGH as the band, HIGH as a conditional stress test",
+   "recommended": "yes (as dust-impacts and DUST-1 C2/C3)",
+   "owner": "author",
+   "blocks": "DUST-5 sizing"
+  },
+  {
+   "id": "K8",
+   "decision": "Engine-front armour on the moving L4 carriage or on a fixed cowl ring",
+   "recommended": "fixed cowl ring for DUST-5 to study (keeps the carriage load unchanged); OPEN",
+   "owner": "DUST-5",
+   "blocks": "DUST-5"
+  },
+  {
+   "id": "K9",
+   "decision": "Register the proposed rows (GAP-DUST-BOW, FD-DUST-D, FD-DUST-V) with the DPA rows of option I5",
+   "recommended": "later, as its own protected-path change",
+   "owner": "author",
+   "blocks": "nothing physical"
+  }
+ ],
+ "proposed_fiction_delta_rows": [
+  {
+   "id": "FD-DUST-D",
+   "title": "Crown close-in deflection: a tracked grain is pushed aside early by ablation recoil",
+   "principle": "ablation recoil (laser-ablation propulsion is demonstrated on small targets at low speed)",
+   "today": "no detection of 50 µm grains at range; no coupling data at these energies",
+   "needs": "detection range and a sideways impulse of about 45 m over the range (section 5)",
+   "failure": "no cue, no effect; power and Heat Debt",
+   "evidence": "SPECULATIVE",
+   "maturity": "M0"
+  },
+  {
+   "id": "FD-DUST-V",
+   "title": "Dustbreak Veil: a released cloud kilometres ahead acts as a far stand-off",
+   "principle": "Whipple stand-off",
+   "today": "stand-off bumpers tested to about 10 km/s at centimetres to metres",
+   "needs": "cloud density, size and placement (OPEN, Eye 40!E34)",
+   "failure": "bow first only; consumable; interferes with the EYE (OPEN)",
+   "evidence": "EXTRAPOLATION",
+   "maturity": "M0"
+  }
+ ],
+ "exposure": {
+  "cls": "MODEL (DPA-4 reproduced) and ESTIMATE",
+  "reference": {
+   "brow": 6714.0,
+   "engine_fronts": 21.32,
+   "stern_disc": 61.24,
+   "flip_side": 0.3538
+  },
+  "inbound": {
+   "brow": 3723.0,
+   "engine_fronts": 17240.0,
+   "stern_disc": 49530.0,
+   "flip_side": 1639.0
+  },
+  "with_d5": {
+   "ref": {
+    "brow": 6714.0,
+    "engine_fronts": 0.1,
+    "stern_disc": 0.1
+   },
+   "inbound": {
+    "brow": 3723.0,
+    "engine_fronts": 245.1,
+    "stern_disc": 285.3
+   },
+   "short": {
+    "brow": 3631.0,
+    "engine_fronts": 180.7,
+    "stern_disc": 214.0
+   }
+  },
+  "with_d5_band_reference": {
+   "LOW": {
+    "brow": 6.747,
+    "engine_fronts": 0.0,
+    "stern_disc": 0.0
+   },
+   "HIGH": {
+    "brow": 971000.0,
+    "engine_fronts": 7.539,
+    "stern_disc": 41.09
+   }
+  },
+  "out_of_ecliptic_reference": {
+   "brow": 724.6,
+   "engine_fronts": 21.32,
+   "stern_disc": 61.24
+  },
+  "out_of_ecliptic_inbound": {
+   "brow": 387.5,
+   "engine_fronts": 2225.0,
+   "stern_disc": 6391.0
+  },
+  "flip_per_hour": {
+   "reference": 4.245,
+   "inbound": 19660.0,
+   "note": "if the 300 s flip hangs broadside at cruise (DPA-4 flip counts per hour)"
+  }
+ },
+ "passive_stern": {
+  "cls": "ESTIMATE on the dust-impacts rules (EXTRAPOLATION)",
+  "design_leg": "DPA-4 reference leg",
+  "by_case": {
+   "LOW": {
+    "standoff_m": 0.05,
+    "fits_before_exit_plane": true,
+    "room_m": 32.54,
+    "bumper_kg_m2": 0.005672,
+    "wall_kg_m2": 2.0,
+    "annulus_panel_t": 9.465,
+    "engine_armour_m": 0.0002643,
+    "engine_armour_t": 0.7815,
+    "disc_monolithic_m": 0.0002643,
+    "disc_monolithic_t": 2.245,
+    "total_panel_t": 10.25
+   },
+   "NOMINAL": {
+    "standoff_m": 6.594,
+    "fits_before_exit_plane": true,
+    "room_m": 32.54,
+    "bumper_kg_m2": 0.1766,
+    "wall_kg_m2": 5.0,
+    "annulus_panel_t": 24.43,
+    "engine_armour_m": 0.0257,
+    "engine_armour_t": 75.97,
+    "disc_monolithic_m": 0.03531,
+    "disc_monolithic_t": 299.9,
+    "total_panel_t": 100.4
+   },
+   "HIGH": {
+    "standoff_m": 93.93,
+    "fits_before_exit_plane": false,
+    "room_m": 32.54,
+    "bumper_kg_m2": 1.666,
+    "wall_kg_m2": 10.0,
+    "annulus_panel_t": 55.05,
+    "engine_armour_m": 0.09336,
+    "engine_armour_t": 276.0,
+    "disc_monolithic_m": 0.1244,
+    "disc_monolithic_t": 1056.0,
+    "total_panel_t": 331.1
+   }
+  },
+  "inbound_nominal": {
+   "standoff_m": 40.83,
+   "fits_before_exit_plane": false,
+   "room_m": 32.54,
+   "bumper_kg_m2": 0.5956,
+   "wall_kg_m2": 5.0,
+   "annulus_panel_t": 26.41,
+   "engine_armour_m": 0.09091,
+   "engine_armour_t": 268.8,
+   "disc_monolithic_m": 0.1191,
+   "disc_monolithic_t": 1011.0,
+   "total_panel_t": 295.2
+  },
+  "note": "stand-off annulus over the stern disc (r 45 m less the four engine envelopes) and monolithic armour on the engine fronts; bumper density for the design grain, wall 5 kg/m2 (NOMINAL band); support structure OPEN"
+ },
+ "brow_standoff": {
+  "cls": "ESTIMATE",
+  "reference": {
+   "LOW": {
+    "standoff_m": 10.43,
+    "fits_in_envelope": true,
+    "note": "the forward Lance (12 m) is the only structure ahead of the Brow inside the 390 m envelope"
+   },
+   "NOMINAL": {
+    "standoff_m": 43.11,
+    "fits_in_envelope": false,
+    "note": "the forward Lance (12 m) is the only structure ahead of the Brow inside the 390 m envelope"
+   },
+   "HIGH": {
+    "standoff_m": null,
+    "fits_in_envelope": null,
+    "note": "the forward Lance (12 m) is the only structure ahead of the Brow inside the 390 m envelope"
+   }
+  }
+ },
+ "deflection": {
+  "rows": [
+   {
+    "range_km": 1.0,
+    "warning_s": 0.0002085,
+    "sideways_m_s": 215900.0,
+    "share_of_momentum": 0.045,
+    "impulse_56um_N_s": 4.962e-05
+   },
+   {
+    "range_km": 100.0,
+    "warning_s": 0.02085,
+    "sideways_m_s": 2159.0,
+    "share_of_momentum": 0.00045,
+    "impulse_56um_N_s": 4.962e-07
+   },
+   {
+    "range_km": 1000.0,
+    "warning_s": 0.2085,
+    "sideways_m_s": 215.9,
+    "share_of_momentum": 4.5e-05,
+    "impulse_56um_N_s": 4.962e-08
+   },
+   {
+    "range_km": 10000.0,
+    "warning_s": 2.085,
+    "sideways_m_s": 21.59,
+    "share_of_momentum": 4.5e-06,
+    "impulse_56um_N_s": 4.962e-09
+   }
+  ],
+  "note": "A push early enough needs little momentum (45 m over the range); the gate is detection at that range, which no reviewed source demonstrates for grains of 50 µm (DUST-1 section 4). Momentum goes into whatever pushes (ablation vapour or a field source); this sets no effector value."
+ },
+ "budgets": {
+  "mass": {
+   "passive_stern_panels_t": {
+    "value": [
+     10.25,
+     100.4,
+     331.1
+    ],
+    "cls": "ESTIMATE",
+    "note": "LOW / NOMINAL / HIGH; panels and armour only, support structure OPEN"
+   },
+   "dpa_mechanisms_t": {
+    "value": [
+     20.0,
+     50.0
+    ],
+    "cls": "CANDIDATE",
+    "src": "DPA-1"
+   },
+   "brow_closure_t": {
+    "value": [
+     -0.83,
+     15.58
+    ],
+    "cls": "CANDIDATE",
+    "src": "closure"
+   },
+   "crown_share_t": {
+    "value": 25.0,
+    "cls": "SOURCE",
+    "note": "inside the 100 t forward envelope"
+   },
+   "strike_net_t": {
+    "value": "OPEN",
+    "cls": "OPEN",
+    "note": "sensor tiles cover a small share of the faces; mass not sized here"
+   },
+   "four_burn_dv_c_per_t": {
+    "value": -1.277e-06,
+    "cls": "THEORY",
+    "src": "DPA-1 via DPA-6"
+   },
+   "four_burn_change_c": {
+    "value": [
+     -1.308e-05,
+     -0.0001282
+    ],
+    "cls": "THEORY",
+    "note": "passive stern panels LOW and NOMINAL; the four-burn compromise is unadopted and already 215 t short"
+   },
+   "single_leg_share_of_departure": {
+    "value": 0.005337,
+    "cls": "THEORY",
+    "note": "of the 18811 t departure mass; burns lengthen by about this share at the verified cap; the single leg keeps its propellant margin"
+   }
+  },
+  "power": {
+   "passive_layers_W": {
+    "value": 0.0,
+    "cls": "THEORY"
+   },
+   "strike_net": {
+    "value": "OPEN (instrument class, far below the defence bands)",
+    "cls": "OPEN"
+   },
+   "defence_bands_W": {
+    "proactive": [
+     1500000.0,
+     3500000.0
+    ],
+    "normal_active": [
+     15000000.0,
+     30000000.0
+    ],
+    "severe": [
+     30000000.0,
+     50000000.0
+    ],
+    "extreme_burst": [
+     50000000.0,
+     80000000.0
+    ]
+   },
+   "field_services_W": {
+    "value": [
+     500000.0,
+     2000000.0
+    ],
+    "cls": "OPEN"
+   },
+   "stern_lance_field": {
+    "value": "OPEN: no power line in either record",
+    "cls": "OPEN"
+   },
+   "root_thermal_margin_W": {
+    "value": -1598000000.0,
+    "cls": "SOURCE (DIAGNOSTIC)",
+    "note": "before any defence load: every active watt is Heat Debt to the warm loop"
+   }
+  },
+  "heat": {
+   "note": "the dust itself brings little heat: NOMINAL mean flux at most about 5 W/m2 at 1 AU (34 kW on the Brow disc), HIGH 106 W/m2 at the Kuiper-belt peak (0.67 MW); the stern annulus sits beside the plumes, so plume radiation and backflow onto it are OPEN with the L4 armour flux (x1.11 in WIDE)",
+   "cls": "MODEL / OPEN",
+   "hot_ceiling_K": 2400.0
+  },
+  "envelope": {
+   "room_aft_m": 32.54,
+   "standoff_nominal_m": 6.594,
+   "fits": true,
+   "note": "the annulus stands between the hull and blade aft end and the engine exit plane, inside the 390 m envelope; the stern Lance margin (0.01 m) and the engine removal passages are untouched"
+  }
+ },
+ "inputs_hash": "bff1fb3d27319da6"
+}
