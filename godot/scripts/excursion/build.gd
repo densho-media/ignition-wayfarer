@@ -194,6 +194,21 @@ func trunk(t: Dictionary, open: Array) -> void:
 	for xe in [minf(a.x, b.x) - SLAB * 0.5, maxf(a.x, b.x) + SLAB * 0.5]:
 		slab(Vector3(xe, 0, 0), Basis.IDENTITY, Vector3(SLAB, side, side))
 
+## WF-6: the trunk's pressure-hatch frames as rings of slabs about X between r_in and r_out (a body on the axis passes, a drifting one meets them).
+func hatch_frames(frames: Array) -> void:
+	var k := SIDES * 2
+	for f in frames:
+		var x0: float = f["x_m"][0]
+		var x1: float = f["x_m"][1]
+		var r_in: float = f["r_in_m"]
+		var r_out: float = f["r_out_m"]
+		for i in k:
+			var psi := TAU * (i + 0.5) / k
+			var e := Vector3(0, cos(psi), sin(psi))
+			var t := Vector3.RIGHT.cross(e)
+			slab(Vector3((x0 + x1) * 0.5, 0, 0) + e * (r_in + r_out) * 0.5, Basis(Vector3.RIGHT, e, t),
+				Vector3(maxf(x1 - x0, 0.02), r_out - r_in, 2.0 * r_out * tan(PI / k) * 1.04))
+
 ## The boarding area: coaxial bores about the port axis and their end walls (station.bores), the inboard neck opening from the trunk wall.
 func boarding(b: Dictionary, trunk_r: float) -> Dictionary:
 	var c := g(b["axis"]["origin_m"])

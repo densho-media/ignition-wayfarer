@@ -88,6 +88,41 @@ surface); the head turning toward where the camera looks (a LookAtModifier3D on 
 and a settling step instead of the blend from idle); motion-captured clips retargeted through the existing solver
 (`build/human.py` reads any armature through a bone map), for example a CC0 library, which would replace the procedural source.
 
+## Worker shift: from spin gravity into free fall (WF-6, #90)
+
+The default ring A start is also a generic worker's shift route (`scripts/excursion/worker.gd`, `WfWorker`; any of the twelve, no named
+crew). The goal panel names the next step and what the body feels there; the checklist (desktop) and the page record
+(`wayfarerWalk.worker`) list seven steps: climb the crew tube, cross the transfer drum, reach the trunk, let go, catch a handhold,
+recover onto the rail, check in at the work station. Everything is the walk's existing physics; SIMULATION_ONLY.
+
+- **Apparent gravity.** The panel shows the field at rest at the body (`WfFrameField`, ω²r in the ring frame, the ship's acceleration
+  in the SHIP frame) with the radius and the spin, and, while the body moves in the ring frame, the Coriolis part (2ω×v; about 0.04 g
+  on the ladder at 0.5 m/s). Climbing the 28 m tube takes it from 0.50 g at the deck through 0.25 g half way to about 0.03 g in the
+  synchronized drum; the despun drum and the trunk are free fall. The measured profile (per metre of radius) is kept for the shift.
+- **Let go** (Space; touch button "Let go" on the trunk's line, inside Wayfarer, drive off, no operating change running). A push
+  through the centre of mass along the view, 0.4 m/s (PROTOTYPE; DYN-024's 1.0 m/s test push is not a habit in a 1.6 m bore), plus
+  the line speed. From then on `WfCrewBody` is a free body in the SHIP frame: no field, no input changes its motion (the move keys
+  say so), the trunk wall and the three pressure-hatch frames (r 0.55–0.80 m, now in the rig's `stages.trunk.hatch_frames`) stop it.
+  The view keeps the trunk's reference; the body model shows the free body's own attitude.
+- **Catch** (E; touch "Catch rail"): the nearest of the trunk's marked handholds (rig `stages.trunk.handholds`, the handrails and
+  the refuge and storeroom port rails) within reach (0.75 m) closes the hand: the grip joint stops the body and the hand takes m·v
+  (30 N·s at 0.4 m/s). Holding, Space pushes off again.
+- **Recover** (E holding a rail; touch "Back to the rail"): the hands draw the body onto the trunk's line at the line's pace, as from
+  the ladder foot, and hand over hand resumes.
+- **Work station** (PROTOTYPE placement): the storeroom port (`Crew_Store_Port`, its two port rails are the holds), tagged in yellow.
+  Used only while holding on (stopped on the rail, or gripping a rail within 0.6 m): in free fall a press would push the worker away.
+  Its check-in shows the ship time, the mode, the rings' rpm, both drums and the worker's measured gravity profile.
+- **Continuity.** The steps, the profile and the last catch live in the session (`WfSession.worker`, kept in the page's session
+  store), so Outside and back, or a reload, resume them; the rings' phase on the ring start is the session clock times their rate, so
+  the spin outside continues across a switch. The walk itself restarts at the ring A landing.
+
+**Check** `-- --check-worker` (`check_worker.gd`, WF_GODOT_WORKER, runtime-export check `worker`, and on the web package natively in
+`web_play.build`): the whole route through the touch actions (the buttons' InputEventAction, the stick's virtual hold) and the desktop
+keys bound to them: the deck at 0.50 g, the climb with a Coriolis push, the profile equal to ω²r/g₀ within 2 %, the trunk in free
+fall, a let-go at 0.40 m/s that keeps its velocity for a second (no field, the move keys add nothing), the catch to rest, a second
+push and catch, the recovery onto the line within 0.05 m, the work station, the session holding the steps and a fresh worker
+resuming them, the rings' phase on the session clock, and no step moving the body beyond its own velocity.
+
 ## Explore Exterior: magnetic boots in drift
 
 - **Start.** `#exterior` starts on the **magnetic walkway** (below) in DRIFT (no field at all): standing, both boots attached, the
