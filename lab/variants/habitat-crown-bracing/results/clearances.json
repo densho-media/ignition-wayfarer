@@ -1,0 +1,2609 @@
+{
+ "report": {
+  "hidden": [
+   "Arch_LOW_Tab_150_A",
+   "Arch_LOW_Tab_150_B",
+   "Arch_LOW_Tab_270_A",
+   "Arch_LOW_Tab_270_B",
+   "Arch_LOW_Tab_30_A",
+   "Arch_LOW_Tab_30_B",
+   "Arch_collar_14",
+   "CL_STRUCTURE_structure"
+  ],
+  "added": [
+   "VAR_HD_Arch_LOW_Tab_150_A",
+   "VAR_HD_Arch_LOW_Tab_150_B",
+   "VAR_HD_Arch_LOW_Tab_270_A",
+   "VAR_HD_Arch_LOW_Tab_270_B",
+   "VAR_HD_Arch_LOW_Tab_30_A",
+   "VAR_HD_Arch_LOW_Tab_30_B",
+   "VAR_HD_Collar_Leg_00",
+   "VAR_HD_Collar_Leg_01",
+   "VAR_HD_Collar_Leg_02",
+   "VAR_HD_Collar_Leg_03",
+   "VAR_HD_Collar_Leg_04",
+   "VAR_HD_Collar_Leg_05",
+   "VAR_HD_Collar_Leg_06",
+   "VAR_HD_Collar_Leg_07",
+   "VAR_HD_Collar_Leg_08",
+   "VAR_HD_Collar_Leg_09",
+   "VAR_HD_Collar_Leg_10",
+   "VAR_HD_Collar_Leg_11",
+   "VAR_CT_N1_AFrame_A_TR02_0",
+   "VAR_CT_N1_AFrame_A_AR02_0",
+   "VAR_CT_N1_AFrame_B_TR01_0",
+   "VAR_CT_N1_AFrame_B_AR01_0",
+   "VAR_CT_N1_Flank_A_AR02_0",
+   "VAR_CT_N1_Flank_B_AR00_0",
+   "VAR_CT_N2_AFrame_A_TR05_0",
+   "VAR_CT_N2_AFrame_A_AR05_0",
+   "VAR_CT_N2_AFrame_B_TR04_0",
+   "VAR_CT_N2_AFrame_B_AR04_0",
+   "VAR_CT_N2_Flank_A_AR06_0",
+   "VAR_CT_N2_Flank_B_AR04_0",
+   "VAR_CT_N3_AFrame_A_AR10_0",
+   "VAR_CT_N3_AFrame_A_TR09_0",
+   "VAR_CT_N3_AFrame_B_TR10_0",
+   "VAR_CT_N3_AFrame_B_AR10_0",
+   "VAR_CT_N3_Flank_A_AR00_0",
+   "VAR_CT_N3_Flank_B_AR10_0",
+   "VAR_CT_N4_AFrame_A_TR08_0",
+   "VAR_CT_N4_AFrame_A_AR08_0",
+   "VAR_CT_N4_AFrame_B_AR08_0",
+   "VAR_CT_N4_AFrame_B_TR09_0",
+   "VAR_CT_N4_Flank_A_AR08_0",
+   "VAR_CT_N4_Flank_B_AR05_0",
+   "VAR_CT_AftRing_00_0",
+   "VAR_CT_Post_00_0",
+   "VAR_CT_Diag_00_0",
+   "VAR_CT_AftRing_01_0",
+   "VAR_CT_Post_01_0",
+   "VAR_CT_Diag_01_0",
+   "VAR_CT_AftRing_02_0",
+   "VAR_CT_Post_02_0",
+   "VAR_CT_Diag_02_0",
+   "VAR_CT_AftRing_03_0",
+   "VAR_CT_Post_03_0",
+   "VAR_CT_Diag_03_0",
+   "VAR_CT_AftRing_04_0",
+   "VAR_CT_Post_04_0",
+   "VAR_CT_Diag_04_0",
+   "VAR_CT_AftRing_05_0",
+   "VAR_CT_Post_05_0",
+   "VAR_CT_Diag_05_0",
+   "VAR_CT_AftRing_06_0",
+   "VAR_CT_Post_06_0",
+   "VAR_CT_Diag_06_0",
+   "VAR_CT_AftRing_07_0",
+   "VAR_CT_Post_07_0",
+   "VAR_CT_Diag_07_0",
+   "VAR_CT_AftRing_08_0",
+   "VAR_CT_Post_08_0",
+   "VAR_CT_Diag_08_0",
+   "VAR_CT_AftRing_09_0",
+   "VAR_CT_Post_09_0",
+   "VAR_CT_Diag_09_0",
+   "VAR_CT_AftRing_10_0",
+   "VAR_CT_Post_10_0",
+   "VAR_CT_Diag_10_0",
+   "VAR_CT_AftRing_11_0",
+   "VAR_CT_Post_11_0",
+   "VAR_CT_Diag_11_0",
+   "VAR_CT_N1_AFrame_A_TR02_S2",
+   "VAR_CT_N1_AFrame_A_AR02_S2",
+   "VAR_CT_N1_AFrame_B_TR01_S2",
+   "VAR_CT_N1_AFrame_B_AR01_S2",
+   "VAR_CT_N1_Flank_A_AR02_S2",
+   "VAR_CT_N1_Flank_B_AR00_S2",
+   "VAR_CT_N2_AFrame_A_TR05_S2",
+   "VAR_CT_N2_AFrame_A_AR05_S2",
+   "VAR_CT_N2_AFrame_B_TR04_S2",
+   "VAR_CT_N2_AFrame_B_AR04_S2",
+   "VAR_CT_N2_Flank_A_AR06_S2",
+   "VAR_CT_N2_Flank_B_AR04_S2",
+   "VAR_CT_N3_AFrame_A_TR10_S2",
+   "VAR_CT_N3_AFrame_A_AR10_S2",
+   "VAR_CT_N3_AFrame_B_TR10_S2",
+   "VAR_CT_N3_AFrame_B_AR10_S2",
+   "VAR_CT_N3_Flank_A_AR00_S2",
+   "VAR_CT_N3_Flank_B_AR09_S2",
+   "VAR_CT_N4_AFrame_A_TR08_S2",
+   "VAR_CT_N4_AFrame_A_AR08_S2",
+   "VAR_CT_N4_AFrame_B_AR08_S2",
+   "VAR_CT_N4_AFrame_B_TR09_S2",
+   "VAR_CT_N4_Flank_A_AR08_S2",
+   "VAR_CT_N4_Flank_B_AR06_S2",
+   "VAR_CT_AftRing_00_S2",
+   "VAR_CT_Post_00_S2",
+   "VAR_CT_Diag_00_S2",
+   "VAR_CT_AftRing_01_S2",
+   "VAR_CT_Post_01_S2",
+   "VAR_CT_Diag_01_S2",
+   "VAR_CT_AftRing_02_S2",
+   "VAR_CT_Post_02_S2",
+   "VAR_CT_Diag_02_S2",
+   "VAR_CT_AftRing_03_S2",
+   "VAR_CT_Post_03_S2",
+   "VAR_CT_Diag_03_S2",
+   "VAR_CT_AftRing_04_S2",
+   "VAR_CT_Post_04_S2",
+   "VAR_CT_Diag_04_S2",
+   "VAR_CT_AftRing_05_S2",
+   "VAR_CT_Post_05_S2",
+   "VAR_CT_Diag_05_S2",
+   "VAR_CT_AftRing_06_S2",
+   "VAR_CT_Post_06_S2",
+   "VAR_CT_Diag_06_S2",
+   "VAR_CT_AftRing_07_S2",
+   "VAR_CT_Post_07_S2",
+   "VAR_CT_Diag_07_S2",
+   "VAR_CT_AftRing_08_S2",
+   "VAR_CT_Post_08_S2",
+   "VAR_CT_Diag_08_S2",
+   "VAR_CT_AftRing_09_S2",
+   "VAR_CT_Post_09_S2",
+   "VAR_CT_Diag_09_S2",
+   "VAR_CT_AftRing_10_S2",
+   "VAR_CT_Post_10_S2",
+   "VAR_CT_Diag_10_S2",
+   "VAR_CT_AftRing_11_S2",
+   "VAR_CT_Post_11_S2",
+   "VAR_CT_Diag_11_S2"
+  ],
+  "removed_faces": {
+   "Arch_collar_14": 153,
+   "CL_STRUCTURE_structure": 798
+  }
+ },
+ "clearances": {
+  "habitat": [
+   {
+    "part": "VAR_HD_Arch_LOW_Tab_150_A",
+    "min_clearance_m": 0.385,
+    "nearest": "Arch_deck_15_t3",
+    "at": {
+     "x": 76.6,
+     "r": 31.51,
+     "az": 148.2
+    },
+    "ends_clearance_m": 0.385,
+    "ends_nearest": "Arch_deck_15_t3",
+    "ends_at": {
+     "x": 76.6,
+     "r": 31.51,
+     "az": 148.2
+    }
+   },
+   {
+    "part": "VAR_HD_Arch_LOW_Tab_150_B",
+    "min_clearance_m": 0.419,
+    "nearest": "Arch_deck_15_t3",
+    "at": {
+     "x": 76.6,
+     "r": 31.52,
+     "az": 151.9
+    },
+    "ends_clearance_m": 0.419,
+    "ends_nearest": "Arch_deck_15_t3",
+    "ends_at": {
+     "x": 76.6,
+     "r": 31.52,
+     "az": 151.9
+    }
+   },
+   {
+    "part": "VAR_HD_Arch_LOW_Tab_270_A",
+    "min_clearance_m": 0.234,
+    "nearest": "Fuel_Tank_O7_He3",
+    "at": {
+     "x": 89.65,
+     "r": 31.51,
+     "az": 268.2
+    },
+    "ends_clearance_m": 0.234,
+    "ends_nearest": "Fuel_Tank_O7_He3",
+    "ends_at": {
+     "x": 89.65,
+     "r": 31.51,
+     "az": 268.2
+    }
+   },
+   {
+    "part": "VAR_HD_Arch_LOW_Tab_270_B",
+    "min_clearance_m": 0.696,
+    "nearest": "Arch_deck_15_t3",
+    "at": {
+     "x": 76.6,
+     "r": 31.51,
+     "az": 271.8
+    },
+    "ends_clearance_m": 0.696,
+    "ends_nearest": "Arch_deck_15_t3",
+    "ends_at": {
+     "x": 76.6,
+     "r": 31.51,
+     "az": 271.8
+    }
+   },
+   {
+    "part": "VAR_HD_Arch_LOW_Tab_30_A",
+    "min_clearance_m": 0.41,
+    "nearest": "Arch_deck_15_t3",
+    "at": {
+     "x": 76.6,
+     "r": 31.52,
+     "az": 28.1
+    },
+    "ends_clearance_m": 0.41,
+    "ends_nearest": "Arch_deck_15_t3",
+    "ends_at": {
+     "x": 76.6,
+     "r": 31.52,
+     "az": 28.1
+    }
+   },
+   {
+    "part": "VAR_HD_Arch_LOW_Tab_30_B",
+    "min_clearance_m": 0.933,
+    "nearest": "Arch_collar_15",
+    "at": {
+     "x": 76.6,
+     "r": 37.0,
+     "az": 31.5
+    },
+    "ends_clearance_m": 0.933,
+    "ends_nearest": "Arch_collar_15",
+    "ends_at": {
+     "x": 76.6,
+     "r": 37.0,
+     "az": 31.5
+    }
+   },
+   {
+    "part": "VAR_HD_Collar_Leg_00",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.002,
+    "ends_nearest": "Radiator_Zone_LOW_1_Cell_5_3",
+    "ends_at": {
+     "x": 59.61,
+     "r": 34.08,
+     "az": 29.9
+    }
+   },
+   {
+    "part": "VAR_HD_Collar_Leg_01",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.002,
+    "ends_nearest": "Radiator_Zone_LOW_1_Cell_5_3",
+    "ends_at": {
+     "x": 59.61,
+     "r": 34.08,
+     "az": 29.9
+    }
+   },
+   {
+    "part": "VAR_HD_Collar_Leg_02",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.004,
+    "ends_nearest": "Arch_EL_Bus1_P1",
+    "ends_at": {
+     "x": 54.95,
+     "r": 5.03,
+     "az": 32.8
+    }
+   },
+   {
+    "part": "VAR_HD_Collar_Leg_03",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.004,
+    "ends_nearest": "Arch_EL_Bus1_P1",
+    "ends_at": {
+     "x": 54.95,
+     "r": 5.03,
+     "az": 32.8
+    }
+   },
+   {
+    "part": "VAR_HD_Collar_Leg_04",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.004,
+    "ends_nearest": "Arch_EL_Bus2_P1",
+    "ends_at": {
+     "x": 54.95,
+     "r": 5.03,
+     "az": 147.2
+    }
+   },
+   {
+    "part": "VAR_HD_Collar_Leg_05",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.004,
+    "ends_nearest": "Arch_EL_Bus2_P1",
+    "ends_at": {
+     "x": 54.95,
+     "r": 5.03,
+     "az": 147.2
+    }
+   },
+   {
+    "part": "VAR_HD_Collar_Leg_06",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.002,
+    "ends_nearest": "Radiator_Zone_LOW_2_Cell_5_3",
+    "ends_at": {
+     "x": 59.61,
+     "r": 34.08,
+     "az": 150.1
+    }
+   },
+   {
+    "part": "VAR_HD_Collar_Leg_07",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.002,
+    "ends_nearest": "Radiator_Zone_LOW_2_Cell_5_3",
+    "ends_at": {
+     "x": 59.61,
+     "r": 34.08,
+     "az": 150.1
+    }
+   },
+   {
+    "part": "VAR_HD_Collar_Leg_08",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.012,
+    "ends_nearest": "Arch_rail_14",
+    "ends_at": {
+     "x": 56.04,
+     "r": 4.85,
+     "az": 267.5
+    }
+   },
+   {
+    "part": "VAR_HD_Collar_Leg_09",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.012,
+    "ends_nearest": "Arch_rail_14",
+    "ends_at": {
+     "x": 56.04,
+     "r": 4.85,
+     "az": 267.5
+    }
+   },
+   {
+    "part": "VAR_HD_Collar_Leg_10",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.006,
+    "ends_nearest": "Arch_diag_13",
+    "ends_at": {
+     "x": 54.77,
+     "r": 5.1,
+     "az": 277.0
+    }
+   },
+   {
+    "part": "VAR_HD_Collar_Leg_11",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.006,
+    "ends_nearest": "Arch_diag_13",
+    "ends_at": {
+     "x": 54.77,
+     "r": 5.1,
+     "az": 277.0
+    }
+   }
+  ],
+  "crown_0": [
+   {
+    "part": "VAR_CT_0_CL_Hub_Thrust_Strut_00A",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.0,
+    "ends_nearest": "CL_INSTRUMENTATION_sensor",
+    "ends_at": {
+     "x": -169.6,
+     "r": 5.47,
+     "az": 5.0
+    }
+   },
+   {
+    "part": "VAR_CT_0_CL_Hub_Thrust_Strut_00B",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.0,
+    "ends_nearest": "CL_INSTRUMENTATION_sensor",
+    "ends_at": {
+     "x": -169.6,
+     "r": 5.47,
+     "az": 355.0
+    }
+   },
+   {
+    "part": "VAR_CT_0_CL_Hub_Thrust_Strut_01A",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.036,
+    "ends_nearest": "Arch_EL_Barrier_L1_Bus1",
+    "ends_at": {
+     "x": -169.47,
+     "r": 4.5,
+     "az": 29.3
+    }
+   },
+   {
+    "part": "VAR_CT_0_CL_Hub_Thrust_Strut_01B",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.038,
+    "ends_nearest": "Arch_EL_Barrier_L1_Bus1",
+    "ends_at": {
+     "x": -169.49,
+     "r": 4.5,
+     "az": 29.3
+    }
+   },
+   {
+    "part": "VAR_CT_0_CL_Hub_Thrust_Strut_02A",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.548,
+    "ends_nearest": "CL_ELECTRICAL_power",
+    "ends_at": {
+     "x": -169.6,
+     "r": 5.37,
+     "az": 65.7
+    }
+   },
+   {
+    "part": "VAR_CT_0_CL_Hub_Thrust_Strut_02B",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.583,
+    "ends_nearest": "CL_ELECTRICAL_power",
+    "ends_at": {
+     "x": -169.58,
+     "r": 5.56,
+     "az": 55.9
+    }
+   },
+   {
+    "part": "VAR_CT_0_CL_Hub_Thrust_Strut_03A",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.294,
+    "ends_nearest": "CL_SERVICE_service",
+    "ends_at": {
+     "x": -169.57,
+     "r": 5.6,
+     "az": 93.5
+    }
+   },
+   {
+    "part": "VAR_CT_0_CL_Hub_Thrust_Strut_03B",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.294,
+    "ends_nearest": "CL_SERVICE_service",
+    "ends_at": {
+     "x": -169.57,
+     "r": 5.6,
+     "az": 86.5
+    }
+   },
+   {
+    "part": "VAR_CT_0_CL_Hub_Thrust_Strut_04A",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.943,
+    "ends_nearest": "CL_ELECTRICAL_power",
+    "ends_at": {
+     "x": -176.18,
+     "r": 4.65,
+     "az": 100.4
+    }
+   },
+   {
+    "part": "VAR_CT_0_CL_Hub_Thrust_Strut_04B",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 1.068,
+    "ends_nearest": "CL_SERVICE_service",
+    "ends_at": {
+     "x": -169.61,
+     "r": 5.2,
+     "az": 113.5
+    }
+   },
+   {
+    "part": "VAR_CT_0_CL_Hub_Thrust_Strut_05A",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.414,
+    "ends_nearest": "Ext_RCS_Aft_2_Axial",
+    "ends_at": {
+     "x": -169.5,
+     "r": 5.7,
+     "az": 149.4
+    }
+   },
+   {
+    "part": "VAR_CT_0_CL_Hub_Thrust_Strut_05B",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.425,
+    "ends_nearest": "Ext_RCS_Aft_2_Axial",
+    "ends_at": {
+     "x": -169.48,
+     "r": 5.69,
+     "az": 151.3
+    }
+   },
+   {
+    "part": "VAR_CT_0_CL_Hub_Thrust_Strut_06A",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.05,
+    "ends_nearest": "Arch_EL_DataB_P1",
+    "ends_at": {
+     "x": -169.48,
+     "r": 4.5,
+     "az": 180.0
+    }
+   },
+   {
+    "part": "VAR_CT_0_CL_Hub_Thrust_Strut_06B",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.05,
+    "ends_nearest": "Arch_EL_DataB_P1",
+    "ends_at": {
+     "x": -169.48,
+     "r": 4.5,
+     "az": 180.0
+    }
+   },
+   {
+    "part": "VAR_CT_0_CL_Hub_Thrust_Strut_07A",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.145,
+    "ends_nearest": "CL_SERVICE_service",
+    "ends_at": {
+     "x": -169.6,
+     "r": 5.43,
+     "az": 215.4
+    }
+   },
+   {
+    "part": "VAR_CT_0_CL_Hub_Thrust_Strut_07B",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.148,
+    "ends_nearest": "CL_SERVICE_service",
+    "ends_at": {
+     "x": -169.59,
+     "r": 5.51,
+     "az": 205.4
+    }
+   },
+   {
+    "part": "VAR_CT_0_CL_Hub_Thrust_Strut_08A",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.174,
+    "ends_nearest": "CL_SERVICE_service",
+    "ends_at": {
+     "x": -169.56,
+     "r": 5.63,
+     "az": 242.9
+    }
+   },
+   {
+    "part": "VAR_CT_0_CL_Hub_Thrust_Strut_08B",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.142,
+    "ends_nearest": "CL_SERVICE_service",
+    "ends_at": {
+     "x": -169.6,
+     "r": 5.42,
+     "az": 234.6
+    }
+   },
+   {
+    "part": "VAR_CT_0_CL_Hub_Thrust_Strut_09A",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.418,
+    "ends_nearest": "Ext_RCS_Aft_3_Axial",
+    "ends_at": {
+     "x": -169.51,
+     "r": 5.7,
+     "az": 270.0
+    }
+   },
+   {
+    "part": "VAR_CT_0_CL_Hub_Thrust_Strut_09B",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.418,
+    "ends_nearest": "Ext_RCS_Aft_3_Axial",
+    "ends_at": {
+     "x": -169.51,
+     "r": 5.7,
+     "az": 270.0
+    }
+   },
+   {
+    "part": "VAR_CT_0_CL_Hub_Thrust_Strut_10A",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.943,
+    "ends_nearest": "CL_ELECTRICAL_power",
+    "ends_at": {
+     "x": -176.18,
+     "r": 4.65,
+     "az": 280.4
+    }
+   },
+   {
+    "part": "VAR_CT_0_CL_Hub_Thrust_Strut_10B",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 1.116,
+    "ends_nearest": "FPS_Supports_B",
+    "ends_at": {
+     "x": -169.38,
+     "r": 5.07,
+     "az": 306.6
+    }
+   },
+   {
+    "part": "VAR_CT_0_CL_Hub_Thrust_Strut_11A",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.548,
+    "ends_nearest": "CL_ELECTRICAL_power",
+    "ends_at": {
+     "x": -169.59,
+     "r": 5.51,
+     "az": 334.6
+    }
+   },
+   {
+    "part": "VAR_CT_0_CL_Hub_Thrust_Strut_11B",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.582,
+    "ends_nearest": "CL_ELECTRICAL_power",
+    "ends_at": {
+     "x": -169.58,
+     "r": 5.56,
+     "az": 326.0
+    }
+   },
+   {
+    "part": "VAR_CT_N1_AFrame_A_TR02_0",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.284,
+    "ends_nearest": "CL_ELECTRICAL_power",
+    "ends_at": {
+     "x": -169.89,
+     "r": 5.36,
+     "az": 67.2
+    }
+   },
+   {
+    "part": "VAR_CT_N1_AFrame_A_AR02_0",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.011,
+    "ends_nearest": "CL_ELECTRICAL_power",
+    "ends_at": {
+     "x": -171.78,
+     "r": 5.5,
+     "az": 67.8
+    }
+   },
+   {
+    "part": "VAR_CT_N1_AFrame_B_TR01_0",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.017,
+    "ends_nearest": "Ext_RCS_Aft_1",
+    "ends_at": {
+     "x": -168.92,
+     "r": 5.83,
+     "az": 34.6
+    }
+   },
+   {
+    "part": "VAR_CT_N1_AFrame_B_AR01_0",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.243,
+    "ends_nearest": "CL_HOT_THERMAL_hot",
+    "ends_at": {
+     "x": -172.08,
+     "r": 5.3,
+     "az": 24.6
+    }
+   },
+   {
+    "part": "VAR_CT_N1_Flank_A_AR02_0",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.001,
+    "ends_nearest": "CL_ELECTRICAL_power",
+    "ends_at": {
+     "x": -171.57,
+     "r": 5.5,
+     "az": 66.2
+    }
+   },
+   {
+    "part": "VAR_CT_N1_Flank_B_AR00_0",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.029,
+    "ends_nearest": "DFC_CRYOGENIC_cryo",
+    "ends_at": {
+     "x": -177.8,
+     "r": 25.19,
+     "az": 30.7
+    }
+   },
+   {
+    "part": "VAR_CT_N2_AFrame_A_TR05_0",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.017,
+    "ends_nearest": "Ext_RCS_Aft_2",
+    "ends_at": {
+     "x": -168.92,
+     "r": 5.83,
+     "az": 145.4
+    }
+   },
+   {
+    "part": "VAR_CT_N2_AFrame_A_AR05_0",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.025,
+    "ends_nearest": "CL_ELECTRICAL_power",
+    "ends_at": {
+     "x": -171.71,
+     "r": 5.53,
+     "az": 158.0
+    }
+   },
+   {
+    "part": "VAR_CT_N2_AFrame_B_TR04_0",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.609,
+    "ends_nearest": "DFC_STRUCTURE_structure",
+    "ends_at": {
+     "x": -177.55,
+     "r": 19.01,
+     "az": 126.5
+    }
+   },
+   {
+    "part": "VAR_CT_N2_AFrame_B_AR04_0",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.249,
+    "ends_nearest": "CL_HOT_THERMAL_hot",
+    "ends_at": {
+     "x": -171.97,
+     "r": 5.37,
+     "az": 113.4
+    }
+   },
+   {
+    "part": "VAR_CT_N2_Flank_A_AR06_0",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.135,
+    "ends_nearest": "CL_HOT_THERMAL_hot",
+    "ends_at": {
+     "x": -172.02,
+     "r": 5.53,
+     "az": 183.0
+    }
+   },
+   {
+    "part": "VAR_CT_N2_Flank_B_AR04_0",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.09,
+    "ends_nearest": "DFC_CRYOGENIC_cryo",
+    "ends_at": {
+     "x": -177.84,
+     "r": 25.25,
+     "az": 120.7
+    }
+   },
+   {
+    "part": "VAR_CT_N3_AFrame_A_AR10_0",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.041,
+    "ends_nearest": "CL_HOT_THERMAL_hot",
+    "ends_at": {
+     "x": -172.13,
+     "r": 5.51,
+     "az": 294.9
+    }
+   },
+   {
+    "part": "VAR_CT_N3_AFrame_A_TR09_0",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.0,
+    "ends_nearest": "Ext_RCS_Aft_3",
+    "ends_at": {
+     "x": -168.99,
+     "r": 6.12,
+     "az": 270.6
+    }
+   },
+   {
+    "part": "VAR_CT_N3_AFrame_B_TR10_0",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.609,
+    "ends_nearest": "DFC_STRUCTURE_structure",
+    "ends_at": {
+     "x": -177.55,
+     "r": 19.01,
+     "az": 306.5
+    }
+   },
+   {
+    "part": "VAR_CT_N3_AFrame_B_AR10_0",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.249,
+    "ends_nearest": "CL_HOT_THERMAL_hot",
+    "ends_at": {
+     "x": -171.97,
+     "r": 5.37,
+     "az": 293.4
+    }
+   },
+   {
+    "part": "VAR_CT_N3_Flank_A_AR00_0",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.135,
+    "ends_nearest": "CL_HOT_THERMAL_hot",
+    "ends_at": {
+     "x": -172.02,
+     "r": 5.53,
+     "az": 3.0
+    }
+   },
+   {
+    "part": "VAR_CT_N3_Flank_B_AR10_0",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.09,
+    "ends_nearest": "DFC_CRYOGENIC_cryo",
+    "ends_at": {
+     "x": -177.84,
+     "r": 25.25,
+     "az": 300.7
+    }
+   },
+   {
+    "part": "VAR_CT_N4_AFrame_A_TR08_0",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.159,
+    "ends_nearest": "CL_SERVICE_service",
+    "ends_at": {
+     "x": -169.7,
+     "r": 5.33,
+     "az": 232.0
+    }
+   },
+   {
+    "part": "VAR_CT_N4_AFrame_A_AR08_0",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.011,
+    "ends_nearest": "CL_ELECTRICAL_power",
+    "ends_at": {
+     "x": -171.78,
+     "r": 5.5,
+     "az": 247.8
+    }
+   },
+   {
+    "part": "VAR_CT_N4_AFrame_B_AR08_0",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.015,
+    "ends_nearest": "CL_SERVICE_service",
+    "ends_at": {
+     "x": -170.96,
+     "r": 6.02,
+     "az": 242.9
+    }
+   },
+   {
+    "part": "VAR_CT_N4_AFrame_B_TR09_0",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.0,
+    "ends_nearest": "Ext_RCS_Aft_3",
+    "ends_at": {
+     "x": -168.99,
+     "r": 6.12,
+     "az": 269.4
+    }
+   },
+   {
+    "part": "VAR_CT_N4_Flank_A_AR08_0",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.001,
+    "ends_nearest": "CL_ELECTRICAL_power",
+    "ends_at": {
+     "x": -171.57,
+     "r": 5.5,
+     "az": 246.2
+    }
+   },
+   {
+    "part": "VAR_CT_N4_Flank_B_AR05_0",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.006,
+    "ends_nearest": "CL_ELECTRICAL_power",
+    "ends_at": {
+     "x": -170.92,
+     "r": 5.5,
+     "az": 151.7
+    }
+   },
+   {
+    "part": "VAR_CT_AftRing_00_0",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.277,
+    "ends_nearest": "CL_HOT_THERMAL_hot",
+    "ends_at": {
+     "x": -171.84,
+     "r": 5.61,
+     "az": 29.7
+    }
+   },
+   {
+    "part": "VAR_CT_Post_00_0",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.043,
+    "ends_nearest": "CL_INSTRUMENTATION_sensor",
+    "ends_at": {
+     "x": -169.49,
+     "r": 5.41,
+     "az": 3.0
+    }
+   },
+   {
+    "part": "VAR_CT_Diag_00_0",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.032,
+    "ends_nearest": "CL_INSTRUMENTATION_sensor",
+    "ends_at": {
+     "x": -169.72,
+     "r": 5.42,
+     "az": 358.1
+    }
+   },
+   {
+    "part": "VAR_CT_AftRing_01_0",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.021,
+    "ends_nearest": "CL_ELECTRICAL_power",
+    "ends_at": {
+     "x": -171.85,
+     "r": 5.5,
+     "az": 60.0
+    }
+   },
+   {
+    "part": "VAR_CT_Post_01_0",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.351,
+    "ends_nearest": "Ext_RCS_Aft_1_Axial",
+    "ends_at": {
+     "x": -169.49,
+     "r": 5.8,
+     "az": 30.3
+    }
+   },
+   {
+    "part": "VAR_CT_Diag_01_0",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.021,
+    "ends_nearest": "CL_ELECTRICAL_power",
+    "ends_at": {
+     "x": -171.73,
+     "r": 5.52,
+     "az": 58.1
+    }
+   },
+   {
+    "part": "VAR_CT_AftRing_02_0",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.021,
+    "ends_nearest": "CL_ELECTRICAL_power",
+    "ends_at": {
+     "x": -171.85,
+     "r": 5.5,
+     "az": 60.0
+    }
+   },
+   {
+    "part": "VAR_CT_Post_02_0",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.001,
+    "ends_nearest": "CL_ELECTRICAL_power",
+    "ends_at": {
+     "x": -171.49,
+     "r": 5.73,
+     "az": 58.0
+    }
+   },
+   {
+    "part": "VAR_CT_Diag_02_0",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.022,
+    "ends_nearest": "CL_SERVICE_service",
+    "ends_at": {
+     "x": -171.32,
+     "r": 5.33,
+     "az": 91.9
+    }
+   },
+   {
+    "part": "VAR_CT_AftRing_03_0",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.043,
+    "ends_nearest": "CL_SERVICE_service",
+    "ends_at": {
+     "x": -171.15,
+     "r": 5.39,
+     "az": 89.7
+    }
+   },
+   {
+    "part": "VAR_CT_Post_03_0",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.026,
+    "ends_nearest": "CL_SERVICE_service",
+    "ends_at": {
+     "x": -171.49,
+     "r": 5.33,
+     "az": 92.6
+    }
+   },
+   {
+    "part": "VAR_CT_Diag_03_0",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.135,
+    "ends_nearest": "CL_SERVICE_service",
+    "ends_at": {
+     "x": -169.71,
+     "r": 5.67,
+     "az": 88.9
+    }
+   },
+   {
+    "part": "VAR_CT_AftRing_04_0",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.021,
+    "ends_nearest": "CL_ELECTRICAL_power",
+    "ends_at": {
+     "x": -171.13,
+     "r": 5.5,
+     "az": 150.0
+    }
+   },
+   {
+    "part": "VAR_CT_Post_04_0",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.604,
+    "ends_nearest": "CL_HOT_THERMAL_hot",
+    "ends_at": {
+     "x": -171.49,
+     "r": 5.71,
+     "az": 117.8
+    }
+   },
+   {
+    "part": "VAR_CT_Diag_04_0",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.008,
+    "ends_nearest": "CL_ELECTRICAL_power",
+    "ends_at": {
+     "x": -171.25,
+     "r": 5.52,
+     "az": 151.8
+    }
+   },
+   {
+    "part": "VAR_CT_AftRing_05_0",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.021,
+    "ends_nearest": "CL_ELECTRICAL_power",
+    "ends_at": {
+     "x": -171.85,
+     "r": 5.5,
+     "az": 150.0
+    }
+   },
+   {
+    "part": "VAR_CT_Post_05_0",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.001,
+    "ends_nearest": "CL_ELECTRICAL_power",
+    "ends_at": {
+     "x": -171.49,
+     "r": 5.73,
+     "az": 148.0
+    }
+   },
+   {
+    "part": "VAR_CT_Diag_05_0",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.309,
+    "ends_nearest": "Ext_RCS_Aft_2",
+    "ends_at": {
+     "x": -169.28,
+     "r": 5.6,
+     "az": 151.9
+    }
+   },
+   {
+    "part": "VAR_CT_AftRing_06_0",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.05,
+    "ends_nearest": "CL_SERVICE_service",
+    "ends_at": {
+     "x": -171.85,
+     "r": 5.5,
+     "az": 210.0
+    }
+   },
+   {
+    "part": "VAR_CT_Post_06_0",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.55,
+    "ends_nearest": "Arch_EL_DataB_P1",
+    "ends_at": {
+     "x": -169.49,
+     "r": 5.2,
+     "az": 180.0
+    }
+   },
+   {
+    "part": "VAR_CT_Diag_06_0",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.03,
+    "ends_nearest": "CL_SERVICE_service",
+    "ends_at": {
+     "x": -171.74,
+     "r": 5.42,
+     "az": 208.4
+    }
+   },
+   {
+    "part": "VAR_CT_AftRing_07_0",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.021,
+    "ends_nearest": "CL_ELECTRICAL_power",
+    "ends_at": {
+     "x": -171.85,
+     "r": 5.5,
+     "az": 240.0
+    }
+   },
+   {
+    "part": "VAR_CT_Post_07_0",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.012,
+    "ends_nearest": "CL_SERVICE_service",
+    "ends_at": {
+     "x": -171.49,
+     "r": 5.45,
+     "az": 206.9
+    }
+   },
+   {
+    "part": "VAR_CT_Diag_07_0",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.0,
+    "ends_nearest": "CL_SERVICE_service",
+    "ends_at": {
+     "x": -169.74,
+     "r": 5.52,
+     "az": 208.2
+    }
+   },
+   {
+    "part": "VAR_CT_AftRing_08_0",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.021,
+    "ends_nearest": "CL_ELECTRICAL_power",
+    "ends_at": {
+     "x": -171.85,
+     "r": 5.5,
+     "az": 240.0
+    }
+   },
+   {
+    "part": "VAR_CT_Post_08_0",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.001,
+    "ends_nearest": "CL_ELECTRICAL_power",
+    "ends_at": {
+     "x": -171.49,
+     "r": 5.73,
+     "az": 238.0
+    }
+   },
+   {
+    "part": "VAR_CT_Diag_08_0",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.001,
+    "ends_nearest": "CL_SERVICE_service",
+    "ends_at": {
+     "x": -169.74,
+     "r": 5.59,
+     "az": 238.4
+    }
+   },
+   {
+    "part": "VAR_CT_AftRing_09_0",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.277,
+    "ends_nearest": "CL_HOT_THERMAL_hot",
+    "ends_at": {
+     "x": -171.84,
+     "r": 5.61,
+     "az": 299.7
+    }
+   },
+   {
+    "part": "VAR_CT_Post_09_0",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.349,
+    "ends_nearest": "Ext_RCS_Aft_3_Axial",
+    "ends_at": {
+     "x": -169.49,
+     "r": 5.8,
+     "az": 270.0
+    }
+   },
+   {
+    "part": "VAR_CT_Diag_09_0",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.309,
+    "ends_nearest": "Ext_RCS_Aft_3",
+    "ends_at": {
+     "x": -169.27,
+     "r": 5.59,
+     "az": 271.9
+    }
+   },
+   {
+    "part": "VAR_CT_AftRing_10_0",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.021,
+    "ends_nearest": "CL_ELECTRICAL_power",
+    "ends_at": {
+     "x": -171.85,
+     "r": 5.5,
+     "az": 330.0
+    }
+   },
+   {
+    "part": "VAR_CT_Post_10_0",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.604,
+    "ends_nearest": "CL_HOT_THERMAL_hot",
+    "ends_at": {
+     "x": -171.49,
+     "r": 5.71,
+     "az": 297.8
+    }
+   },
+   {
+    "part": "VAR_CT_Diag_10_0",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.008,
+    "ends_nearest": "CL_ELECTRICAL_power",
+    "ends_at": {
+     "x": -171.25,
+     "r": 5.52,
+     "az": 331.8
+    }
+   },
+   {
+    "part": "VAR_CT_AftRing_11_0",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.021,
+    "ends_nearest": "CL_ELECTRICAL_power",
+    "ends_at": {
+     "x": -171.13,
+     "r": 5.5,
+     "az": 330.0
+    }
+   },
+   {
+    "part": "VAR_CT_Post_11_0",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.001,
+    "ends_nearest": "CL_ELECTRICAL_power",
+    "ends_at": {
+     "x": -171.49,
+     "r": 5.73,
+     "az": 328.0
+    }
+   },
+   {
+    "part": "VAR_CT_Diag_11_0",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.396,
+    "ends_nearest": "CL_HOT_THERMAL_hot",
+    "ends_at": {
+     "x": -171.72,
+     "r": 5.58,
+     "az": 358.1
+    }
+   }
+  ],
+  "crown_S2": [
+   {
+    "part": "VAR_CT_S2_CL_Hub_Thrust_Strut_00A",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.05,
+    "ends_nearest": "Arch_EL_DataA_P1",
+    "ends_at": {
+     "x": -169.48,
+     "r": 4.5,
+     "az": 0.0
+    }
+   },
+   {
+    "part": "VAR_CT_S2_CL_Hub_Thrust_Strut_00B",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.05,
+    "ends_nearest": "Arch_EL_DataA_P1",
+    "ends_at": {
+     "x": -169.48,
+     "r": 4.5,
+     "az": 0.0
+    }
+   },
+   {
+    "part": "VAR_CT_S2_CL_Hub_Thrust_Strut_01A",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.039,
+    "ends_nearest": "Arch_EL_Barrier_L1_Bus1",
+    "ends_at": {
+     "x": -169.47,
+     "r": 4.5,
+     "az": 29.3
+    }
+   },
+   {
+    "part": "VAR_CT_S2_CL_Hub_Thrust_Strut_01B",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.04,
+    "ends_nearest": "Arch_EL_Barrier_L1_Bus1",
+    "ends_at": {
+     "x": -169.49,
+     "r": 4.5,
+     "az": 29.2
+    }
+   },
+   {
+    "part": "VAR_CT_S2_CL_Hub_Thrust_Strut_02A",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 1.224,
+    "ends_nearest": "CL_FUEL_fuel",
+    "ends_at": {
+     "x": -178.17,
+     "r": 5.54,
+     "az": 40.6
+    }
+   },
+   {
+    "part": "VAR_CT_S2_CL_Hub_Thrust_Strut_02B",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 1.227,
+    "ends_nearest": "CL_FUEL_fuel",
+    "ends_at": {
+     "x": -178.16,
+     "r": 5.5,
+     "az": 79.8
+    }
+   },
+   {
+    "part": "VAR_CT_S2_CL_Hub_Thrust_Strut_03A",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.722,
+    "ends_nearest": "Ext_HGA_1_Boom",
+    "ends_at": {
+     "x": -169.51,
+     "r": 5.7,
+     "az": 90.0
+    }
+   },
+   {
+    "part": "VAR_CT_S2_CL_Hub_Thrust_Strut_03B",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.722,
+    "ends_nearest": "Ext_HGA_1_Boom",
+    "ends_at": {
+     "x": -169.51,
+     "r": 5.7,
+     "az": 90.0
+    }
+   },
+   {
+    "part": "VAR_CT_S2_CL_Hub_Thrust_Strut_04A",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.957,
+    "ends_nearest": "CL_ELECTRICAL_power",
+    "ends_at": {
+     "x": -178.19,
+     "r": 4.65,
+     "az": 100.4
+    }
+   },
+   {
+    "part": "VAR_CT_S2_CL_Hub_Thrust_Strut_04B",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 1.225,
+    "ends_nearest": "CL_FUEL_fuel",
+    "ends_at": {
+     "x": -178.17,
+     "r": 5.54,
+     "az": 139.4
+    }
+   },
+   {
+    "part": "VAR_CT_S2_CL_Hub_Thrust_Strut_05A",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.414,
+    "ends_nearest": "Ext_RCS_Aft_2_Axial",
+    "ends_at": {
+     "x": -169.5,
+     "r": 5.7,
+     "az": 149.4
+    }
+   },
+   {
+    "part": "VAR_CT_S2_CL_Hub_Thrust_Strut_05B",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.426,
+    "ends_nearest": "Ext_RCS_Aft_2_Axial",
+    "ends_at": {
+     "x": -169.49,
+     "r": 5.69,
+     "az": 151.3
+    }
+   },
+   {
+    "part": "VAR_CT_S2_CL_Hub_Thrust_Strut_06A",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.05,
+    "ends_nearest": "Arch_EL_DataB_P1",
+    "ends_at": {
+     "x": -169.48,
+     "r": 4.5,
+     "az": 180.0
+    }
+   },
+   {
+    "part": "VAR_CT_S2_CL_Hub_Thrust_Strut_06B",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.05,
+    "ends_nearest": "Arch_EL_DataB_P1",
+    "ends_at": {
+     "x": -169.48,
+     "r": 4.5,
+     "az": 180.0
+    }
+   },
+   {
+    "part": "VAR_CT_S2_CL_Hub_Thrust_Strut_07A",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.724,
+    "ends_nearest": "Ext_HGA_2_Boom",
+    "ends_at": {
+     "x": -169.49,
+     "r": 5.69,
+     "az": 208.7
+    }
+   },
+   {
+    "part": "VAR_CT_S2_CL_Hub_Thrust_Strut_07B",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.719,
+    "ends_nearest": "Ext_HGA_2_Boom",
+    "ends_at": {
+     "x": -169.5,
+     "r": 5.7,
+     "az": 210.6
+    }
+   },
+   {
+    "part": "VAR_CT_S2_CL_Hub_Thrust_Strut_08A",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 1.134,
+    "ends_nearest": "FPS_Supports_A",
+    "ends_at": {
+     "x": -169.4,
+     "r": 5.07,
+     "az": 233.3
+    }
+   },
+   {
+    "part": "VAR_CT_S2_CL_Hub_Thrust_Strut_08B",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 1.228,
+    "ends_nearest": "CL_FUEL_fuel",
+    "ends_at": {
+     "x": -178.16,
+     "r": 5.5,
+     "az": 259.8
+    }
+   },
+   {
+    "part": "VAR_CT_S2_CL_Hub_Thrust_Strut_09A",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.415,
+    "ends_nearest": "Ext_RCS_Aft_3_Axial",
+    "ends_at": {
+     "x": -169.51,
+     "r": 5.7,
+     "az": 270.0
+    }
+   },
+   {
+    "part": "VAR_CT_S2_CL_Hub_Thrust_Strut_09B",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.415,
+    "ends_nearest": "Ext_RCS_Aft_3_Axial",
+    "ends_at": {
+     "x": -169.51,
+     "r": 5.7,
+     "az": 270.0
+    }
+   },
+   {
+    "part": "VAR_CT_S2_CL_Hub_Thrust_Strut_10A",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.957,
+    "ends_nearest": "CL_ELECTRICAL_power",
+    "ends_at": {
+     "x": -178.19,
+     "r": 4.65,
+     "az": 280.4
+    }
+   },
+   {
+    "part": "VAR_CT_S2_CL_Hub_Thrust_Strut_10B",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 1.134,
+    "ends_nearest": "FPS_Supports_B",
+    "ends_at": {
+     "x": -169.4,
+     "r": 5.07,
+     "az": 306.7
+    }
+   },
+   {
+    "part": "VAR_CT_S2_CL_Hub_Thrust_Strut_11A",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.586,
+    "ends_nearest": "Ext_Optical_Boom",
+    "ends_at": {
+     "x": -169.5,
+     "r": 5.7,
+     "az": 329.4
+    }
+   },
+   {
+    "part": "VAR_CT_S2_CL_Hub_Thrust_Strut_11B",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.596,
+    "ends_nearest": "Ext_Optical_Boom",
+    "ends_at": {
+     "x": -169.49,
+     "r": 5.69,
+     "az": 331.3
+    }
+   },
+   {
+    "part": "VAR_CT_N1_AFrame_A_TR02_S2",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.578,
+    "ends_nearest": "DFC_STRUCTURE_structure",
+    "ends_at": {
+     "x": -179.46,
+     "r": 19.14,
+     "az": 53.9
+    }
+   },
+   {
+    "part": "VAR_CT_N1_AFrame_A_AR02_S2",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.284,
+    "ends_nearest": "CL_ELECTRICAL_power",
+    "ends_at": {
+     "x": -171.89,
+     "r": 5.36,
+     "az": 67.2
+    }
+   },
+   {
+    "part": "VAR_CT_N1_AFrame_B_TR01_S2",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.011,
+    "ends_nearest": "Ext_RCS_Aft_1",
+    "ends_at": {
+     "x": -168.95,
+     "r": 5.9,
+     "az": 34.3
+    }
+   },
+   {
+    "part": "VAR_CT_N1_AFrame_B_AR01_S2",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.269,
+    "ends_nearest": "Arch_EL_Barrier_L1_Bus1",
+    "ends_at": {
+     "x": -172.17,
+     "r": 5.07,
+     "az": 30.0
+    }
+   },
+   {
+    "part": "VAR_CT_N1_Flank_A_AR02_S2",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.255,
+    "ends_nearest": "CL_ELECTRICAL_power",
+    "ends_at": {
+     "x": -172.02,
+     "r": 5.28,
+     "az": 61.8
+    }
+   },
+   {
+    "part": "VAR_CT_N1_Flank_B_AR00_S2",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.009,
+    "ends_nearest": "CL_INSTRUMENTATION_sensor",
+    "ends_at": {
+     "x": -172.02,
+     "r": 5.47,
+     "az": 356.9
+    }
+   },
+   {
+    "part": "VAR_CT_N2_AFrame_A_TR05_S2",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.011,
+    "ends_nearest": "Ext_RCS_Aft_2",
+    "ends_at": {
+     "x": -168.95,
+     "r": 5.9,
+     "az": 145.7
+    }
+   },
+   {
+    "part": "VAR_CT_N2_AFrame_A_AR05_S2",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.271,
+    "ends_nearest": "CL_ELECTRICAL_power",
+    "ends_at": {
+     "x": -171.92,
+     "r": 5.34,
+     "az": 156.9
+    }
+   },
+   {
+    "part": "VAR_CT_N2_AFrame_B_TR04_S2",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.578,
+    "ends_nearest": "DFC_STRUCTURE_structure",
+    "ends_at": {
+     "x": -179.46,
+     "r": 19.14,
+     "az": 126.1
+    }
+   },
+   {
+    "part": "VAR_CT_N2_AFrame_B_AR04_S2",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.609,
+    "ends_nearest": "DFC_STRUCTURE_structure",
+    "ends_at": {
+     "x": -179.55,
+     "r": 19.01,
+     "az": 126.5
+    }
+   },
+   {
+    "part": "VAR_CT_N2_Flank_A_AR06_S2",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.524,
+    "ends_nearest": "Arch_EL_DataB_P1",
+    "ends_at": {
+     "x": -171.96,
+     "r": 5.16,
+     "az": 178.3
+    }
+   },
+   {
+    "part": "VAR_CT_N2_Flank_B_AR04_S2",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.078,
+    "ends_nearest": "DFC_CRYOGENIC_cryo",
+    "ends_at": {
+     "x": -179.9,
+     "r": 25.22,
+     "az": 120.7
+    }
+   },
+   {
+    "part": "VAR_CT_N3_AFrame_A_TR10_S2",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.521,
+    "ends_nearest": "DFC_STRUCTURE_structure",
+    "ends_at": {
+     "x": -179.59,
+     "r": 19.15,
+     "az": 323.6
+    }
+   },
+   {
+    "part": "VAR_CT_N3_AFrame_A_AR10_S2",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.544,
+    "ends_nearest": "DFC_STRUCTURE_structure",
+    "ends_at": {
+     "x": -179.59,
+     "r": 19.11,
+     "az": 323.5
+    }
+   },
+   {
+    "part": "VAR_CT_N3_AFrame_B_TR10_S2",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.578,
+    "ends_nearest": "DFC_STRUCTURE_structure",
+    "ends_at": {
+     "x": -179.46,
+     "r": 19.14,
+     "az": 306.1
+    }
+   },
+   {
+    "part": "VAR_CT_N3_AFrame_B_AR10_S2",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.609,
+    "ends_nearest": "DFC_STRUCTURE_structure",
+    "ends_at": {
+     "x": -179.55,
+     "r": 19.01,
+     "az": 306.5
+    }
+   },
+   {
+    "part": "VAR_CT_N3_Flank_A_AR00_S2",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.009,
+    "ends_nearest": "CL_INSTRUMENTATION_sensor",
+    "ends_at": {
+     "x": -172.02,
+     "r": 5.47,
+     "az": 3.1
+    }
+   },
+   {
+    "part": "VAR_CT_N3_Flank_B_AR09_S2",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.031,
+    "ends_nearest": "DFC_CRYOGENIC_cryo",
+    "ends_at": {
+     "x": -179.82,
+     "r": 25.17,
+     "az": 300.7
+    }
+   },
+   {
+    "part": "VAR_CT_N4_AFrame_A_TR08_S2",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.578,
+    "ends_nearest": "DFC_STRUCTURE_structure",
+    "ends_at": {
+     "x": -179.46,
+     "r": 19.14,
+     "az": 233.9
+    }
+   },
+   {
+    "part": "VAR_CT_N4_AFrame_A_AR08_S2",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.159,
+    "ends_nearest": "CL_SERVICE_service",
+    "ends_at": {
+     "x": -171.7,
+     "r": 5.33,
+     "az": 232.0
+    }
+   },
+   {
+    "part": "VAR_CT_N4_AFrame_B_AR08_S2",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.063,
+    "ends_nearest": "CL_ELECTRICAL_power",
+    "ends_at": {
+     "x": -172.08,
+     "r": 5.48,
+     "az": 245.7
+    }
+   },
+   {
+    "part": "VAR_CT_N4_AFrame_B_TR09_S2",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.014,
+    "ends_nearest": "Ext_RCS_Aft_3",
+    "ends_at": {
+     "x": -169.01,
+     "r": 6.13,
+     "az": 268.9
+    }
+   },
+   {
+    "part": "VAR_CT_N4_Flank_A_AR08_S2",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.06,
+    "ends_nearest": "CL_SERVICE_service",
+    "ends_at": {
+     "x": -171.81,
+     "r": 5.4,
+     "az": 234.7
+    }
+   },
+   {
+    "part": "VAR_CT_N4_Flank_B_AR06_S2",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.029,
+    "ends_nearest": "DFC_CRYOGENIC_cryo",
+    "ends_at": {
+     "x": -179.76,
+     "r": 25.2,
+     "az": 210.7
+    }
+   },
+   {
+    "part": "VAR_CT_AftRing_00_S2",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.05,
+    "ends_nearest": "CL_INSTRUMENTATION_sensor",
+    "ends_at": {
+     "x": -171.13,
+     "r": 5.5,
+     "az": 0.0
+    }
+   },
+   {
+    "part": "VAR_CT_Post_00_S2",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.043,
+    "ends_nearest": "CL_INSTRUMENTATION_sensor",
+    "ends_at": {
+     "x": -171.49,
+     "r": 5.41,
+     "az": 3.0
+    }
+   },
+   {
+    "part": "VAR_CT_Diag_00_S2",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.408,
+    "ends_nearest": "Arch_EL_Barrier_L1_Bus1",
+    "ends_at": {
+     "x": -171.54,
+     "r": 5.21,
+     "az": 30.5
+    }
+   },
+   {
+    "part": "VAR_CT_AftRing_01_S2",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.285,
+    "ends_nearest": "CL_ELECTRICAL_power",
+    "ends_at": {
+     "x": -171.85,
+     "r": 5.5,
+     "az": 60.0
+    }
+   },
+   {
+    "part": "VAR_CT_Post_01_S2",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.351,
+    "ends_nearest": "Ext_RCS_Aft_1_Axial",
+    "ends_at": {
+     "x": -169.49,
+     "r": 5.8,
+     "az": 30.3
+    }
+   },
+   {
+    "part": "VAR_CT_Diag_01_S2",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.31,
+    "ends_nearest": "Ext_RCS_Aft_1",
+    "ends_at": {
+     "x": -169.27,
+     "r": 5.58,
+     "az": 31.9
+    }
+   },
+   {
+    "part": "VAR_CT_AftRing_02_S2",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.059,
+    "ends_nearest": "CL_SERVICE_service",
+    "ends_at": {
+     "x": -171.79,
+     "r": 5.7,
+     "az": 89.4
+    }
+   },
+   {
+    "part": "VAR_CT_Post_02_S2",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.644,
+    "ends_nearest": "CL_ELECTRICAL_power",
+    "ends_at": {
+     "x": -171.49,
+     "r": 5.76,
+     "az": 61.5
+    }
+   },
+   {
+    "part": "VAR_CT_Diag_02_S2",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.171,
+    "ends_nearest": "CL_SERVICE_service",
+    "ends_at": {
+     "x": -171.71,
+     "r": 5.59,
+     "az": 88.1
+    }
+   },
+   {
+    "part": "VAR_CT_AftRing_03_S2",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.059,
+    "ends_nearest": "CL_SERVICE_service",
+    "ends_at": {
+     "x": -171.79,
+     "r": 5.7,
+     "az": 90.6
+    }
+   },
+   {
+    "part": "VAR_CT_Post_03_S2",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.35,
+    "ends_nearest": "CL_SERVICE_service",
+    "ends_at": {
+     "x": -171.49,
+     "r": 5.8,
+     "az": 90.0
+    }
+   },
+   {
+    "part": "VAR_CT_Diag_03_S2",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.606,
+    "ends_nearest": "Ext_HGA_1_Boom",
+    "ends_at": {
+     "x": -169.32,
+     "r": 5.67,
+     "az": 91.7
+    }
+   },
+   {
+    "part": "VAR_CT_AftRing_04_S2",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.285,
+    "ends_nearest": "CL_ELECTRICAL_power",
+    "ends_at": {
+     "x": -171.85,
+     "r": 5.5,
+     "az": 150.0
+    }
+   },
+   {
+    "part": "VAR_CT_Post_04_S2",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 1.257,
+    "ends_nearest": "CL_SERVICE_rail",
+    "ends_at": {
+     "x": -171.49,
+     "r": 5.8,
+     "az": 120.3
+    }
+   },
+   {
+    "part": "VAR_CT_Diag_04_S2",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.403,
+    "ends_nearest": "CL_ELECTRICAL_power",
+    "ends_at": {
+     "x": -171.74,
+     "r": 5.49,
+     "az": 148.2
+    }
+   },
+   {
+    "part": "VAR_CT_AftRing_05_S2",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.285,
+    "ends_nearest": "CL_ELECTRICAL_power",
+    "ends_at": {
+     "x": -171.85,
+     "r": 5.5,
+     "az": 150.0
+    }
+   },
+   {
+    "part": "VAR_CT_Post_05_S2",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.351,
+    "ends_nearest": "Ext_RCS_Aft_2_Axial",
+    "ends_at": {
+     "x": -169.49,
+     "r": 5.8,
+     "az": 149.7
+    }
+   },
+   {
+    "part": "VAR_CT_Diag_05_S2",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.309,
+    "ends_nearest": "Ext_RCS_Aft_2",
+    "ends_at": {
+     "x": -169.28,
+     "r": 5.6,
+     "az": 151.9
+    }
+   },
+   {
+    "part": "VAR_CT_AftRing_06_S2",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.032,
+    "ends_nearest": "CL_SERVICE_service",
+    "ends_at": {
+     "x": -171.71,
+     "r": 5.78,
+     "az": 209.3
+    }
+   },
+   {
+    "part": "VAR_CT_Post_06_S2",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.55,
+    "ends_nearest": "Arch_EL_DataB_P1",
+    "ends_at": {
+     "x": -169.49,
+     "r": 5.2,
+     "az": 180.0
+    }
+   },
+   {
+    "part": "VAR_CT_Diag_06_S2",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.003,
+    "ends_nearest": "CL_SERVICE_service",
+    "ends_at": {
+     "x": -171.73,
+     "r": 5.51,
+     "az": 208.1
+    }
+   },
+   {
+    "part": "VAR_CT_AftRing_07_S2",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.032,
+    "ends_nearest": "CL_SERVICE_service",
+    "ends_at": {
+     "x": -171.71,
+     "r": 5.78,
+     "az": 210.7
+    }
+   },
+   {
+    "part": "VAR_CT_Post_07_S2",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.244,
+    "ends_nearest": "CL_SERVICE_service",
+    "ends_at": {
+     "x": -171.49,
+     "r": 5.54,
+     "az": 206.9
+    }
+   },
+   {
+    "part": "VAR_CT_Diag_07_S2",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.004,
+    "ends_nearest": "CL_SERVICE_service",
+    "ends_at": {
+     "x": -171.73,
+     "r": 5.52,
+     "az": 238.1
+    }
+   },
+   {
+    "part": "VAR_CT_AftRing_08_S2",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.032,
+    "ends_nearest": "CL_SERVICE_service",
+    "ends_at": {
+     "x": -171.71,
+     "r": 5.78,
+     "az": 240.7
+    }
+   },
+   {
+    "part": "VAR_CT_Post_08_S2",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.244,
+    "ends_nearest": "CL_SERVICE_service",
+    "ends_at": {
+     "x": -171.49,
+     "r": 5.48,
+     "az": 236.9
+    }
+   },
+   {
+    "part": "VAR_CT_Diag_08_S2",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.849,
+    "ends_nearest": "CL_HOT_THERMAL_hot",
+    "ends_at": {
+     "x": -171.53,
+     "r": 5.78,
+     "az": 269.0
+    }
+   },
+   {
+    "part": "VAR_CT_AftRing_09_S2",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.777,
+    "ends_nearest": "CL_HOT_THERMAL_hot",
+    "ends_at": {
+     "x": -171.49,
+     "r": 5.85,
+     "az": 270.9
+    }
+   },
+   {
+    "part": "VAR_CT_Post_09_S2",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.349,
+    "ends_nearest": "Ext_RCS_Aft_3_Axial",
+    "ends_at": {
+     "x": -169.49,
+     "r": 5.8,
+     "az": 270.0
+    }
+   },
+   {
+    "part": "VAR_CT_Diag_09_S2",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.309,
+    "ends_nearest": "Ext_RCS_Aft_3",
+    "ends_at": {
+     "x": -169.27,
+     "r": 5.59,
+     "az": 271.9
+    }
+   },
+   {
+    "part": "VAR_CT_AftRing_10_S2",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.285,
+    "ends_nearest": "CL_ELECTRICAL_power",
+    "ends_at": {
+     "x": -171.85,
+     "r": 5.5,
+     "az": 330.0
+    }
+   },
+   {
+    "part": "VAR_CT_Post_10_S2",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 1.257,
+    "ends_nearest": "CL_SERVICE_rail",
+    "ends_at": {
+     "x": -171.49,
+     "r": 5.8,
+     "az": 300.3
+    }
+   },
+   {
+    "part": "VAR_CT_Diag_10_S2",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.403,
+    "ends_nearest": "CL_ELECTRICAL_power",
+    "ends_at": {
+     "x": -171.74,
+     "r": 5.49,
+     "az": 328.2
+    }
+   },
+   {
+    "part": "VAR_CT_AftRing_11_S2",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.05,
+    "ends_nearest": "CL_INSTRUMENTATION_sensor",
+    "ends_at": {
+     "x": -171.85,
+     "r": 5.5,
+     "az": 0.0
+    }
+   },
+   {
+    "part": "VAR_CT_Post_11_S2",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.509,
+    "ends_nearest": "Ext_Optical_Boom",
+    "ends_at": {
+     "x": -169.49,
+     "r": 5.8,
+     "az": 329.7
+    }
+   },
+   {
+    "part": "VAR_CT_Diag_11_S2",
+    "min_clearance_m": null,
+    "nearest": null,
+    "at": null,
+    "ends_clearance_m": 0.032,
+    "ends_nearest": "CL_INSTRUMENTATION_sensor",
+    "ends_at": {
+     "x": -171.27,
+     "r": 5.42,
+     "az": 1.9
+    }
+   }
+  ]
+ },
+ "note": "BVH distance from each new part's surface vertices to the nearest visible built mesh within 3 m: min_clearance_m along the member span (1.2 m end fittings excluded), ends_* including the fittings; members ending on the thrust ring, cradles and collar nodes skip those parts (their contact is the designed joint). None = nothing within 3 m."
+}
