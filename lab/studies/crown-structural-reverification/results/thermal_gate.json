@@ -1,0 +1,50 @@
+{
+ "issue": 74,
+ "cls": "ESTIMATE",
+ "inputs": {
+  "mli_flux_W_m2": 0.24,
+  "shield_W_per_W": 60.0,
+  "T_tab_K": 320.0,
+  "T_environment_K": 150.0,
+  "emissivity": 0.9,
+  "tab_face_m2": 430.0,
+  "low_zone": {
+   "id": "LOW",
+   "T_K": 320.0,
+   "load_W": 1585974.0,
+   "length_m": 26.38967509674788,
+   "net_factor": 0.836,
+   "circuit": "low-temperature (cryocooler and avionics rejection)"
+  }
+ },
+ "cases": {
+  "low": {
+   "vessel_patch_m2": 10.0,
+   "view_factor": 0.2,
+   "blocked_face_fraction": 0.05,
+   "shield_leak_W": 9.462053925925925,
+   "cryo_input_W": 567.7232355555556,
+   "rejection_lost_W": 10949.692515212933,
+   "low_deficit_W": 11517.415750768489
+  },
+  "mid": {
+   "vessel_patch_m2": 25.0,
+   "view_factor": 0.4,
+   "blocked_face_fraction": 0.1,
+   "shield_leak_W": 47.31026962962963,
+   "cryo_input_W": 2838.616177777778,
+   "rejection_lost_W": 21899.385030425867,
+   "low_deficit_W": 24738.001208203645
+  },
+  "high": {
+   "vessel_patch_m2": 50.0,
+   "view_factor": 0.6,
+   "blocked_face_fraction": 0.2,
+   "shield_leak_W": 141.9308088888889,
+   "cryo_input_W": 8515.848533333334,
+   "rejection_lost_W": 43798.77006085173,
+   "low_deficit_W": 52314.61859418507
+  }
+ },
+ "reading": "Every case is a positive LOW deficit against a 0 W one-loop-lost margin: the tab move cannot be accepted on structure grounds alone. Gate: a WSI thermal check (view factors of the moved tabs to deck 15 and vessel O7, the O7 shield heat leak with its actual MLI and intercepts, the one-loop-lost case) before the tabs move; the leg reroute does not depend on it."
+}

@@ -1,0 +1,34 @@
+[
+ {
+  "radius_factor": 1.05,
+  "groups": [
+   "collar:15",
+   "collar:16",
+   "collar:17",
+   "collar:18",
+   "collar:19",
+   "collar:20",
+   "collar:21"
+  ],
+  "added_t": 0.9039916431884921,
+  "lam_static": 2.279940915852785,
+  "lam_follower": 2.279963125800714,
+  "state": "departure (governing: lambda rises as propellant is used)"
+ },
+ {
+  "radius_factor": 1.1,
+  "groups": [
+   "collar:15",
+   "collar:16",
+   "collar:17",
+   "collar:18",
+   "collar:19",
+   "collar:20",
+   "collar:21"
+  ],
+  "added_t": 1.8079832863770025,
+  "lam_static": 2.648197743063792,
+  "lam_follower": 2.6482458698563285,
+  "state": "departure (governing: lambda rises as propellant is used)"
+ }
+]

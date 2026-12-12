@@ -1,0 +1,3017 @@
+{
+ "tag": "C_narrow_released_T46.1",
+ "info": {
+  "design": "C",
+  "rating_frame": "narrow",
+  "legs": "released",
+  "shield": true,
+  "closure": "P4_WSI11i2h_byp.json",
+  "snapshot": "psa_input_CSR_FDA-S2.json",
+  "thrust_MN": 46.1,
+  "states": [
+   1.0,
+   0.75,
+   0.5,
+   0.25,
+   0.0
+  ],
+  "crown": {
+   "nodes_added": 150,
+   "groups": 100,
+   "district_links_off": 4,
+   "engine_t": 262.2709253438077,
+   "cradle_row_removed_t": 13.707079288092782,
+   "shield": {
+    "engine_armour_t": 20.268749999999997,
+    "stern_shield_t": 5.912601787592187,
+    "skirt_t": 1.659398212407813,
+    "installed_t": 88.79,
+    "engines": [
+     {
+      "engine": "N1",
+      "exit": [
+       -199.0,
+       17.74,
+       17.74
+      ],
+      "axis": [
+       0.9994,
+       -0.02468,
+       -0.02468
+      ],
+      "az": 45.0
+     },
+     {
+      "engine": "N2",
+      "exit": [
+       -199.0,
+       -17.74,
+       17.74
+      ],
+      "axis": [
+       0.9994,
+       0.02468,
+       -0.02468
+      ],
+      "az": 135.0
+     },
+     {
+      "engine": "N3",
+      "exit": [
+       -199.0,
+       17.74,
+       -17.74
+      ],
+      "axis": [
+       0.9994,
+       -0.02468,
+       0.02468
+      ],
+      "az": -45.0
+     },
+     {
+      "engine": "N4",
+      "exit": [
+       -199.0,
+       -17.74,
+       -17.74
+      ],
+      "axis": [
+       0.9994,
+       0.02468,
+       0.02468
+      ],
+      "az": -135.0
+     }
+    ],
+    "stern_x": -186.0
+   },
+   "crown_mass_t": 195.21567555220517,
+   "crown_mass_by_family_t": {
+    "cradle": 38.93666126488103,
+    "hub_strut": 16.32784143923213,
+    "spoke": 31.205957669971227,
+    "chord": 6.644360894833513,
+    "aframe": 26.894221513748928,
+    "flankstrut": 59.692723832182956,
+    "girder_ring": 9.141382118036752,
+    "girder_web": 6.372526819318629
+   }
+  }
+ },
+ "inputs": {
+  "crown_frames": "4b7f181340080b31",
+  "dws": "f14e305bf64a351b",
+  "closure": "P4_WSI11i2h_byp.json"
+ },
+ "check": {
+  "thrust_MN": 46.1,
+  "structure_t": 1962.7806868889404,
+  "structure_by_family_t": {
+   "ring": 5.114689441743042,
+   "frame": 132.75215124510967,
+   "trans": 22.094038251115936,
+   "modframe": 143.3925185239136,
+   "diag": 224.03117093125346,
+   "rail": 179.8751916921923,
+   "pickup": 14.052891162279247,
+   "spine": 125.2188892737934,
+   "tie": 9.653123074748384,
+   "keel": 37.38765771323892,
+   "collar": 275.26960689111223,
+   "deck": 431.5964252959212,
+   "guide": 14.372051050362389,
+   "cone": 10.4040752002525,
+   "hard": 25.858345914031716,
+   "crown": 311.7078612278801
+  },
+  "crown_sizing": {
+   "mass_57_walls_t": 195.2156755522052,
+   "passes": [
+    {
+     "mass_t": 284.7801885895081,
+     "failing": []
+    },
+    {
+     "mass_t": 305.16401410674956,
+     "failing": []
+    },
+    {
+     "mass_t": 310.1947411050439,
+     "failing": []
+    },
+    {
+     "mass_t": 311.70786122788013,
+     "failing": []
+    }
+   ],
+   "groups": {
+    "crown:CL_N1_Cradle": {
+     "r": 0.68,
+     "t": 0.024042193738873088,
+     "r_drawn": 0.68,
+     "util": 0.9164868600597692,
+     "passes": true
+    },
+    "crown:CL_N2_Cradle": {
+     "r": 0.68,
+     "t": 0.021918525317695156,
+     "r_drawn": 0.68,
+     "util": 0.8050241165425047,
+     "passes": true
+    },
+    "crown:CL_N3_Cradle": {
+     "r": 0.68,
+     "t": 0.021918525317695156,
+     "r_drawn": 0.68,
+     "util": 0.8521389309711314,
+     "passes": true
+    },
+    "crown:CL_N4_Cradle": {
+     "r": 0.68,
+     "t": 0.021918525317695156,
+     "r_drawn": 0.68,
+     "util": 0.9578510178074404,
+     "passes": true
+    },
+    "crown:CL_Hub_Thrust_Strut_00A": {
+     "r": 0.6,
+     "t": 0.011472868177045395,
+     "r_drawn": 0.6,
+     "util": 0.6377514837085327,
+     "passes": true
+    },
+    "crown:CL_Hub_Thrust_Strut_00B": {
+     "r": 0.6,
+     "t": 0.0086932810466518,
+     "r_drawn": 0.6,
+     "util": 0.8872418554217815,
+     "passes": true
+    },
+    "crown:CL_Hub_Thrust_Strut_01A": {
+     "r": 0.6,
+     "t": 0.011472868177045395,
+     "r_drawn": 0.6,
+     "util": 0.8290995235653389,
+     "passes": true
+    },
+    "crown:CL_Hub_Thrust_Strut_01B": {
+     "r": 0.6,
+     "t": 0.010459459495934312,
+     "r_drawn": 0.6,
+     "util": 0.9229410855774927,
+     "passes": true
+    },
+    "crown:CL_Hub_Thrust_Strut_02A": {
+     "r": 0.6,
+     "t": 0.009535566107695336,
+     "r_drawn": 0.6,
+     "util": 0.9303235326672514,
+     "passes": true
+    },
+    "crown:CL_Hub_Thrust_Strut_02B": {
+     "r": 0.6,
+     "t": 0.011472868177045395,
+     "r_drawn": 0.6,
+     "util": 0.7284383719543654,
+     "passes": true
+    },
+    "crown:CL_Hub_Thrust_Strut_03A": {
+     "r": 0.6,
+     "t": 0.003781976885379262,
+     "r_drawn": 0.6,
+     "util": 0.6613605629369448,
+     "passes": true
+    },
+    "crown:CL_Hub_Thrust_Strut_03B": {
+     "r": 0.6,
+     "t": 0.004550345702031524,
+     "r_drawn": 0.6,
+     "util": 0.43831190255702335,
+     "passes": true
+    },
+    "crown:CL_Hub_Thrust_Strut_04A": {
+     "r": 0.6,
+     "t": 0.007225338497218851,
+     "r_drawn": 0.6,
+     "util": 0.9332902582799087,
+     "passes": true
+    },
+    "crown:CL_Hub_Thrust_Strut_04B": {
+     "r": 0.6,
+     "t": 0.0086932810466518,
+     "r_drawn": 0.6,
+     "util": 0.6923253069278242,
+     "passes": true
+    },
+    "crown:CL_Hub_Thrust_Strut_05A": {
+     "r": 0.6,
+     "t": 0.009535566107695336,
+     "r_drawn": 0.6,
+     "util": 0.8686241265451579,
+     "passes": true
+    },
+    "crown:CL_Hub_Thrust_Strut_05B": {
+     "r": 0.6,
+     "t": 0.009535566107695336,
+     "r_drawn": 0.6,
+     "util": 0.8940630937679142,
+     "passes": true
+    },
+    "crown:CL_Hub_Thrust_Strut_06A": {
+     "r": 0.6,
+     "t": 0.009535566107695336,
+     "r_drawn": 0.6,
+     "util": 0.5505185698155972,
+     "passes": true
+    },
+    "crown:CL_Hub_Thrust_Strut_06B": {
+     "r": 0.6,
+     "t": 0.0065871179019802726,
+     "r_drawn": 0.6,
+     "util": 0.8049664374550871,
+     "passes": true
+    },
+    "crown:CL_Hub_Thrust_Strut_07A": {
+     "r": 0.6,
+     "t": 0.0049912250647067904,
+     "r_drawn": 0.6,
+     "util": 0.5719493630342812,
+     "passes": true
+    },
+    "crown:CL_Hub_Thrust_Strut_07B": {
+     "r": 0.6,
+     "t": 0.004550345702031524,
+     "r_drawn": 0.6,
+     "util": 0.7499153203582736,
+     "passes": true
+    },
+    "crown:CL_Hub_Thrust_Strut_08A": {
+     "r": 0.6,
+     "t": 0.011472868177045395,
+     "r_drawn": 0.6,
+     "util": 0.8914099163517445,
+     "passes": true
+    },
+    "crown:CL_Hub_Thrust_Strut_08B": {
+     "r": 0.6,
+     "t": 0.011472868177045395,
+     "r_drawn": 0.6,
+     "util": 0.8926456597034174,
+     "passes": true
+    },
+    "crown:CL_Hub_Thrust_Strut_09A": {
+     "r": 0.6,
+     "t": 0.007225338497218851,
+     "r_drawn": 0.6,
+     "util": 0.9533448580559993,
+     "passes": true
+    },
+    "crown:CL_Hub_Thrust_Strut_09B": {
+     "r": 0.6,
+     "t": 0.007225338497218851,
+     "r_drawn": 0.6,
+     "util": 0.9712840701652192,
+     "passes": true
+    },
+    "crown:CL_Hub_Thrust_Strut_10A": {
+     "r": 0.6,
+     "t": 0.007925395776459135,
+     "r_drawn": 0.6,
+     "util": 0.7645467459298122,
+     "passes": true
+    },
+    "crown:CL_Hub_Thrust_Strut_10B": {
+     "r": 0.6,
+     "t": 0.009535566107695336,
+     "r_drawn": 0.6,
+     "util": 0.629557359985618,
+     "passes": true
+    },
+    "crown:CL_Hub_Thrust_Strut_11A": {
+     "r": 0.6,
+     "t": 0.005474820876891853,
+     "r_drawn": 0.6,
+     "util": 0.6721247181819903,
+     "passes": true
+    },
+    "crown:CL_Hub_Thrust_Strut_11B": {
+     "r": 0.6,
+     "t": 0.004550345702031524,
+     "r_drawn": 0.6,
+     "util": 0.8177736219484684,
+     "passes": true
+    },
+    "crown:CL_N1_Spoke_A": {
+     "r": 0.68,
+     "t": 0.0166082184310382,
+     "r_drawn": 0.68,
+     "util": 0.6414259159840581,
+     "passes": true
+    },
+    "crown:CL_N1_Spoke_B": {
+     "r": 0.68,
+     "t": 0.0166082184310382,
+     "r_drawn": 0.68,
+     "util": 0.6446280456221546,
+     "passes": true
+    },
+    "crown:CL_N2_Spoke_A": {
+     "r": 0.68,
+     "t": 0.013803764005331188,
+     "r_drawn": 0.68,
+     "util": 0.8748619518348089,
+     "passes": true
+    },
+    "crown:CL_N2_Spoke_B": {
+     "r": 0.68,
+     "t": 0.013803764005331188,
+     "r_drawn": 0.68,
+     "util": 0.901417261204622,
+     "passes": true
+    },
+    "crown:CL_N3_Spoke_A": {
+     "r": 0.68,
+     "t": 0.015141199680707044,
+     "r_drawn": 0.68,
+     "util": 0.7660080043165522,
+     "passes": true
+    },
+    "crown:CL_N3_Spoke_B": {
+     "r": 0.68,
+     "t": 0.013803764005331188,
+     "r_drawn": 0.68,
+     "util": 0.9504224704775834,
+     "passes": true
+    },
+    "crown:CL_N4_Spoke_A": {
+     "r": 0.68,
+     "t": 0.0166082184310382,
+     "r_drawn": 0.68,
+     "util": 0.6851021769983132,
+     "passes": true
+    },
+    "crown:CL_N4_Spoke_B": {
+     "r": 0.68,
+     "t": 0.0166082184310382,
+     "r_drawn": 0.68,
+     "util": 0.6717721510071498,
+     "passes": true
+    },
+    "crown:CL_Chord_N1_N2": {
+     "r": 0.68,
+     "t": 0.012584465216297785,
+     "r_drawn": 0.68,
+     "util": 0.8665636727912389,
+     "passes": true
+    },
+    "crown:CL_Chord_N2_N4": {
+     "r": 0.68,
+     "t": 0.013803764005331188,
+     "r_drawn": 0.68,
+     "util": 0.8804397476234183,
+     "passes": true
+    },
+    "crown:CL_Chord_N4_N3": {
+     "r": 0.68,
+     "t": 0.012584465216297785,
+     "r_drawn": 0.68,
+     "util": 0.9796017299601864,
+     "passes": true
+    },
+    "crown:CL_Chord_N3_N1": {
+     "r": 0.68,
+     "t": 0.012584465216297785,
+     "r_drawn": 0.68,
+     "util": 0.9111397282206779,
+     "passes": true
+    },
+    "crown:VAR_CT_N1_AFrame_A_TR02": {
+     "r": 0.8,
+     "t": 0.015141199680707044,
+     "r_drawn": 0.8,
+     "util": 0.894819471104034,
+     "passes": true
+    },
+    "crown:VAR_CT_N1_AFrame_A_AR02": {
+     "r": 0.8,
+     "t": 0.011472868177045395,
+     "r_drawn": 0.8,
+     "util": 0.8986381419638233,
+     "passes": true
+    },
+    "crown:VAR_CT_N1_AFrame_B_TR01": {
+     "r": 0.8,
+     "t": 0.015141199680707044,
+     "r_drawn": 0.8,
+     "util": 0.9104208853550709,
+     "passes": true
+    },
+    "crown:VAR_CT_N1_AFrame_B_AR01": {
+     "r": 0.8,
+     "t": 0.011472868177045395,
+     "r_drawn": 0.8,
+     "util": 0.9319397987926685,
+     "passes": true
+    },
+    "crown:VAR_CT_N1_Flank_A_AR02": {
+     "r": 0.6,
+     "t": 0.02892674816972597,
+     "r_drawn": 0.6,
+     "util": 0.8217230433119478,
+     "passes": true
+    },
+    "crown:VAR_CT_N1_Flank_B_AR00": {
+     "r": 0.6,
+     "t": 0.021918525317695156,
+     "r_drawn": 0.6,
+     "util": 0.7488956608250664,
+     "passes": true
+    },
+    "crown:VAR_CT_N2_AFrame_A_TR05": {
+     "r": 0.8,
+     "t": 0.013803764005331188,
+     "r_drawn": 0.8,
+     "util": 0.8770287532846404,
+     "passes": true
+    },
+    "crown:VAR_CT_N2_AFrame_A_AR05": {
+     "r": 0.8,
+     "t": 0.009535566107695336,
+     "r_drawn": 0.8,
+     "util": 0.8830490578192269,
+     "passes": true
+    },
+    "crown:VAR_CT_N2_AFrame_B_TR04": {
+     "r": 0.8,
+     "t": 0.012584465216297785,
+     "r_drawn": 0.8,
+     "util": 0.9209018211463418,
+     "passes": true
+    },
+    "crown:VAR_CT_N2_AFrame_B_AR04": {
+     "r": 0.8,
+     "t": 0.011472868177045395,
+     "r_drawn": 0.8,
+     "util": 0.9416117703040395,
+     "passes": true
+    },
+    "crown:VAR_CT_N2_Flank_A_AR06": {
+     "r": 0.6,
+     "t": 0.02892674816972597,
+     "r_drawn": 0.6,
+     "util": 0.6878553320253054,
+     "passes": true
+    },
+    "crown:VAR_CT_N2_Flank_B_AR04": {
+     "r": 0.6,
+     "t": 0.026371622698122772,
+     "r_drawn": 0.6,
+     "util": 0.7560574537383916,
+     "passes": true
+    },
+    "crown:VAR_CT_N3_AFrame_A_AR10": {
+     "r": 0.8,
+     "t": 0.011472868177045395,
+     "r_drawn": 0.8,
+     "util": 0.9667816398316642,
+     "passes": true
+    },
+    "crown:VAR_CT_N3_AFrame_A_TR09": {
+     "r": 0.8,
+     "t": 0.013803764005331188,
+     "r_drawn": 0.8,
+     "util": 0.9095270734947355,
+     "passes": true
+    },
+    "crown:VAR_CT_N3_AFrame_B_TR10": {
+     "r": 0.8,
+     "t": 0.013803764005331188,
+     "r_drawn": 0.8,
+     "util": 0.8902786375422864,
+     "passes": true
+    },
+    "crown:VAR_CT_N3_AFrame_B_AR10": {
+     "r": 0.8,
+     "t": 0.011472868177045395,
+     "r_drawn": 0.8,
+     "util": 0.9252938737533356,
+     "passes": true
+    },
+    "crown:VAR_CT_N3_Flank_A_AR00": {
+     "r": 0.6,
+     "t": 0.026371622698122772,
+     "r_drawn": 0.6,
+     "util": 0.7388364472820086,
+     "passes": true
+    },
+    "crown:VAR_CT_N3_Flank_B_AR10": {
+     "r": 0.6,
+     "t": 0.021918525317695156,
+     "r_drawn": 0.6,
+     "util": 0.7791057886652653,
+     "passes": true
+    },
+    "crown:VAR_CT_N4_AFrame_A_TR08": {
+     "r": 0.8,
+     "t": 0.015141199680707044,
+     "r_drawn": 0.8,
+     "util": 0.9341058625337939,
+     "passes": true
+    },
+    "crown:VAR_CT_N4_AFrame_A_AR08": {
+     "r": 0.8,
+     "t": 0.011472868177045395,
+     "r_drawn": 0.8,
+     "util": 0.9075915957375567,
+     "passes": true
+    },
+    "crown:VAR_CT_N4_AFrame_B_AR08": {
+     "r": 0.8,
+     "t": 0.011472868177045395,
+     "r_drawn": 0.8,
+     "util": 0.9074782523868786,
+     "passes": true
+    },
+    "crown:VAR_CT_N4_AFrame_B_TR09": {
+     "r": 0.8,
+     "t": 0.015141199680707044,
+     "r_drawn": 0.8,
+     "util": 0.9925357530555337,
+     "passes": true
+    },
+    "crown:VAR_CT_N4_Flank_A_AR08": {
+     "r": 0.6,
+     "t": 0.026371622698122772,
+     "r_drawn": 0.6,
+     "util": 0.7896189355383473,
+     "passes": true
+    },
+    "crown:VAR_CT_N4_Flank_B_AR05": {
+     "r": 0.6,
+     "t": 0.031729437708598346,
+     "r_drawn": 0.6,
+     "util": 0.7605114709812069,
+     "passes": true
+    },
+    "crown:VAR_CT_AftRing_00": {
+     "r": 0.36,
+     "t": 0.03817577813956391,
+     "r_drawn": 0.36,
+     "util": 0.7974169278113832,
+     "passes": true
+    },
+    "crown:VAR_CT_Post_00": {
+     "r": 0.3,
+     "t": 0.04593179526047094,
+     "r_drawn": 0.3,
+     "util": 0.7481360770899532,
+     "passes": true
+    },
+    "crown:VAR_CT_Diag_00": {
+     "r": 0.3,
+     "t": 0.004550345702031524,
+     "r_drawn": 0.3,
+     "util": 0.7851324988659256,
+     "passes": true
+    },
+    "crown:VAR_CT_AftRing_01": {
+     "r": 0.36,
+     "t": 0.026371622698122772,
+     "r_drawn": 0.36,
+     "util": 0.7629631548914397,
+     "passes": true
+    },
+    "crown:VAR_CT_Post_01": {
+     "r": 0.3,
+     "t": 0.009535566107695336,
+     "r_drawn": 0.3,
+     "util": 0.8948896583586545,
+     "passes": true
+    },
+    "crown:VAR_CT_Diag_01": {
+     "r": 0.3,
+     "t": 0.0065871179019802726,
+     "r_drawn": 0.3,
+     "util": 0.9147922771793238,
+     "passes": true
+    },
+    "crown:VAR_CT_AftRing_02": {
+     "r": 0.36,
+     "t": 0.04593179526047094,
+     "r_drawn": 0.36,
+     "util": 0.8050227753447504,
+     "passes": true
+    },
+    "crown:VAR_CT_Post_02": {
+     "r": 0.3,
+     "t": 0.03817577813956391,
+     "r_drawn": 0.3,
+     "util": 0.6678159916340134,
+     "passes": true
+    },
+    "crown:VAR_CT_Diag_02": {
+     "r": 0.3,
+     "t": 0.005474820876891853,
+     "r_drawn": 0.3,
+     "util": 0.6767068933565044,
+     "passes": true
+    },
+    "crown:VAR_CT_AftRing_03": {
+     "r": 0.36,
+     "t": 0.03817577813956391,
+     "r_drawn": 0.36,
+     "util": 0.8177708700556925,
+     "passes": true
+    },
+    "crown:VAR_CT_Post_03": {
+     "r": 0.3,
+     "t": 0.009535566107695336,
+     "r_drawn": 0.3,
+     "util": 0.595281146291141,
+     "passes": true
+    },
+    "crown:VAR_CT_Diag_03": {
+     "r": 0.3,
+     "t": 0.0065871179019802726,
+     "r_drawn": 0.3,
+     "util": 0.8901682127923154,
+     "passes": true
+    },
+    "crown:VAR_CT_AftRing_04": {
+     "r": 0.36,
+     "t": 0.01998244242270057,
+     "r_drawn": 0.36,
+     "util": 0.7439191803671698,
+     "passes": true
+    },
+    "crown:VAR_CT_Post_04": {
+     "r": 0.3,
+     "t": 0.024042193738873088,
+     "r_drawn": 0.3,
+     "util": 0.5491956664395503,
+     "passes": true
+    },
+    "crown:VAR_CT_Diag_04": {
+     "r": 0.3,
+     "t": 0.0049912250647067904,
+     "r_drawn": 0.3,
+     "util": 0.9467002836401517,
+     "passes": true
+    },
+    "crown:VAR_CT_AftRing_05": {
+     "r": 0.36,
+     "t": 0.009535566107695336,
+     "r_drawn": 0.36,
+     "util": 0.8751088330198238,
+     "passes": true
+    },
+    "crown:VAR_CT_Post_05": {
+     "r": 0.3,
+     "t": 0.021918525317695156,
+     "r_drawn": 0.3,
+     "util": 0.696157699642002,
+     "passes": true
+    },
+    "crown:VAR_CT_Diag_05": {
+     "r": 0.3,
+     "t": 0.006005271901280543,
+     "r_drawn": 0.3,
+     "util": 0.8869894591198396,
+     "passes": true
+    },
+    "crown:VAR_CT_AftRing_06": {
+     "r": 0.36,
+     "t": 0.02892674816972597,
+     "r_drawn": 0.36,
+     "util": 0.8679812927713025,
+     "passes": true
+    },
+    "crown:VAR_CT_Post_06": {
+     "r": 0.3,
+     "t": 0.02892674816972597,
+     "r_drawn": 0.3,
+     "util": 0.6413588224889438,
+     "passes": true
+    },
+    "crown:VAR_CT_Diag_06": {
+     "r": 0.3,
+     "t": 0.005474820876891853,
+     "r_drawn": 0.3,
+     "util": 0.7999278008002958,
+     "passes": true
+    },
+    "crown:VAR_CT_AftRing_07": {
+     "r": 0.36,
+     "t": 0.031729437708598346,
+     "r_drawn": 0.36,
+     "util": 0.8234424558548539,
+     "passes": true
+    },
+    "crown:VAR_CT_Post_07": {
+     "r": 0.3,
+     "t": 0.007925395776459135,
+     "r_drawn": 0.3,
+     "util": 0.8956686708255516,
+     "passes": true
+    },
+    "crown:VAR_CT_Diag_07": {
+     "r": 0.3,
+     "t": 0.0086932810466518,
+     "r_drawn": 0.3,
+     "util": 0.9040335183645578,
+     "passes": true
+    },
+    "crown:VAR_CT_AftRing_08": {
+     "r": 0.36,
+     "t": 0.04187459880901083,
+     "r_drawn": 0.36,
+     "util": 0.7555416249112135,
+     "passes": true
+    },
+    "crown:VAR_CT_Post_08": {
+     "r": 0.3,
+     "t": 0.04593179526047094,
+     "r_drawn": 0.3,
+     "util": 0.7194680147710157,
+     "passes": true
+    },
+    "crown:VAR_CT_Diag_08": {
+     "r": 0.3,
+     "t": 0.00414840960677319,
+     "r_drawn": 0.3,
+     "util": 0.6301139374936662,
+     "passes": true
+    },
+    "crown:VAR_CT_AftRing_09": {
+     "r": 0.36,
+     "t": 0.026371622698122772,
+     "r_drawn": 0.36,
+     "util": 0.8152061153561341,
+     "passes": true
+    },
+    "crown:VAR_CT_Post_09": {
+     "r": 0.3,
+     "t": 0.007925395776459135,
+     "r_drawn": 0.3,
+     "util": 0.8375460845782705,
+     "passes": true
+    },
+    "crown:VAR_CT_Diag_09": {
+     "r": 0.3,
+     "t": 0.0065871179019802726,
+     "r_drawn": 0.3,
+     "util": 0.8505088924456644,
+     "passes": true
+    },
+    "crown:VAR_CT_AftRing_10": {
+     "r": 0.36,
+     "t": 0.031729437708598346,
+     "r_drawn": 0.36,
+     "util": 0.862030591575281,
+     "passes": true
+    },
+    "crown:VAR_CT_Post_10": {
+     "r": 0.3,
+     "t": 0.02892674816972597,
+     "r_drawn": 0.3,
+     "util": 0.4782410549686642,
+     "passes": true
+    },
+    "crown:VAR_CT_Diag_10": {
+     "r": 0.3,
+     "t": 0.006005271901280543,
+     "r_drawn": 0.3,
+     "util": 0.9534329027887243,
+     "passes": true
+    },
+    "crown:VAR_CT_AftRing_11": {
+     "r": 0.36,
+     "t": 0.034803677599595184,
+     "r_drawn": 0.36,
+     "util": 0.841302246610416,
+     "passes": true
+    },
+    "crown:VAR_CT_Post_11": {
+     "r": 0.3,
+     "t": 0.009535566107695336,
+     "r_drawn": 0.3,
+     "util": 0.7917825589380837,
+     "passes": true
+    },
+    "crown:VAR_CT_Diag_11": {
+     "r": 0.3,
+     "t": 0.007225338497218851,
+     "r_drawn": 0.3,
+     "util": 0.9696603976990797,
+     "passes": true
+    }
+   }
+  },
+  "crown_mass_t": 311.70786122788013,
+  "crown_mass_by_group_t": {
+   "crown:CL_N1_Cradle": 19.04444199098619,
+   "crown:CL_N2_Cradle": 17.38982882863313,
+   "crown:CL_N3_Cradle": 17.389828828633135,
+   "crown:CL_N4_Cradle": 17.389828828633135,
+   "crown:CL_Hub_Thrust_Strut_00A": 1.3086460810589926,
+   "crown:CL_Hub_Thrust_Strut_00B": 0.993913104049118,
+   "crown:CL_Hub_Thrust_Strut_01A": 1.3086460810589926,
+   "crown:CL_Hub_Thrust_Strut_01B": 1.1940694722929062,
+   "crown:CL_Hub_Thrust_Strut_02A": 1.0894417424556226,
+   "crown:CL_Hub_Thrust_Strut_02B": 1.3086460810589926,
+   "crown:CL_Hub_Thrust_Strut_03A": 0.4341805023626318,
+   "crown:CL_Hub_Thrust_Strut_03B": 0.5220556355082331,
+   "crown:CL_Hub_Thrust_Strut_04A": 0.8270994037742321,
+   "crown:CL_Hub_Thrust_Strut_04B": 0.9939131040491181,
+   "crown:CL_Hub_Thrust_Strut_05A": 1.0894417424556226,
+   "crown:CL_Hub_Thrust_Strut_05B": 1.0894417424556226,
+   "crown:CL_Hub_Thrust_Strut_06A": 1.0894417424556226,
+   "crown:CL_Hub_Thrust_Strut_06B": 0.7544444419617651,
+   "crown:CL_Hub_Thrust_Strut_07A": 0.5724260018800873,
+   "crown:CL_Hub_Thrust_Strut_07B": 0.5220556355082331,
+   "crown:CL_Hub_Thrust_Strut_08A": 1.3086460810589926,
+   "crown:CL_Hub_Thrust_Strut_08B": 1.3086460810589926,
+   "crown:CL_Hub_Thrust_Strut_09A": 0.8270994037742322,
+   "crown:CL_Hub_Thrust_Strut_09B": 0.8270994037742321,
+   "crown:CL_Hub_Thrust_Strut_10A": 0.9067039341511344,
+   "crown:CL_Hub_Thrust_Strut_10B": 1.0894417424556226,
+   "crown:CL_Hub_Thrust_Strut_11A": 0.6276338067555582,
+   "crown:CL_Hub_Thrust_Strut_11B": 0.5220556355082332,
+   "crown:CL_N1_Spoke_A": 4.780320295475318,
+   "crown:CL_N1_Spoke_B": 4.780320295475317,
+   "crown:CL_N2_Spoke_A": 3.981412349290644,
+   "crown:CL_N2_Spoke_B": 3.9814123492906432,
+   "crown:CL_N3_Spoke_A": 4.362829465325465,
+   "crown:CL_N3_Spoke_B": 3.9814123492906432,
+   "crown:CL_N4_Spoke_A": 4.780320295475317,
+   "crown:CL_N4_Spoke_B": 4.780320295475317,
+   "crown:CL_Chord_N1_N2": 4.916546965125422,
+   "crown:CL_Chord_N2_N4": 5.388027144120725,
+   "crown:CL_Chord_N4_N3": 4.9165469651254226,
+   "crown:CL_Chord_N3_N1": 4.916546965125422,
+   "crown:VAR_CT_N1_AFrame_A_TR02": 5.261002792968052,
+   "crown:VAR_CT_N1_AFrame_A_AR02": 3.7480617530459823,
+   "crown:VAR_CT_N1_AFrame_B_TR01": 5.261002792968052,
+   "crown:VAR_CT_N1_AFrame_B_AR01": 3.7480617530459823,
+   "crown:VAR_CT_N1_Flank_A_AR02": 9.777887406361451,
+   "crown:VAR_CT_N1_Flank_B_AR00": 7.7570847966036345,
+   "crown:VAR_CT_N2_AFrame_A_TR05": 4.800341234456905,
+   "crown:VAR_CT_N2_AFrame_A_AR05": 3.118965280862298,
+   "crown:VAR_CT_N2_AFrame_B_TR04": 4.379686861840471,
+   "crown:VAR_CT_N2_AFrame_B_AR04": 3.7480617530459828,
+   "crown:VAR_CT_N2_Flank_A_AR06": 10.176432517422153,
+   "crown:VAR_CT_N2_Flank_B_AR04": 8.93364747838313,
+   "crown:VAR_CT_N3_AFrame_A_AR10": 3.910684255685788,
+   "crown:VAR_CT_N3_AFrame_A_TR09": 5.592676055827994,
+   "crown:VAR_CT_N3_AFrame_B_TR10": 4.800341234456905,
+   "crown:VAR_CT_N3_AFrame_B_AR10": 3.7480617530459823,
+   "crown:VAR_CT_N3_Flank_A_AR00": 9.29778150636682,
+   "crown:VAR_CT_N3_Flank_B_AR10": 7.453289904191492,
+   "crown:VAR_CT_N4_AFrame_A_TR08": 5.261002792968052,
+   "crown:VAR_CT_N4_AFrame_A_AR08": 3.7480617530459823,
+   "crown:VAR_CT_N4_AFrame_B_AR08": 3.9106842556857875,
+   "crown:VAR_CT_N4_AFrame_B_TR09": 6.1293734992582145,
+   "crown:VAR_CT_N4_Flank_A_AR08": 8.93364747838313,
+   "crown:VAR_CT_N4_Flank_B_AR05": 12.280172007764477,
+   "crown:VAR_CT_AftRing_00": 1.0313423183829604,
+   "crown:VAR_CT_Post_00": 0.7083701362201555,
+   "crown:VAR_CT_Diag_00": 0.13119997201410816,
+   "crown:VAR_CT_AftRing_01": 0.7247800334142422,
+   "crown:VAR_CT_Post_01": 0.15671978216126173,
+   "crown:VAR_CT_Diag_01": 0.18927650555632353,
+   "crown:VAR_CT_AftRing_02": 1.2267604813401305,
+   "crown:VAR_CT_Post_02": 0.5969967290185485,
+   "crown:VAR_CT_Diag_02": 0.15761025424502223,
+   "crown:VAR_CT_AftRing_03": 1.0313423183829602,
+   "crown:VAR_CT_Post_03": 0.15671978216126173,
+   "crown:VAR_CT_Diag_03": 0.18927650555632344,
+   "crown:VAR_CT_AftRing_04": 0.554242746197359,
+   "crown:VAR_CT_Post_04": 0.38543252130780997,
+   "crown:VAR_CT_Diag_04": 0.14380527820950514,
+   "crown:VAR_CT_AftRing_05": 0.2684301770671605,
+   "crown:VAR_CT_Post_05": 0.352682554761809,
+   "crown:VAR_CT_Diag_05": 0.17272673699432922,
+   "crown:VAR_CT_AftRing_06": 0.7920748307016243,
+   "crown:VAR_CT_Post_06": 0.4598064173697603,
+   "crown:VAR_CT_Diag_06": 0.1576102542450222,
+   "crown:VAR_CT_AftRing_07": 0.8652947832683522,
+   "crown:VAR_CT_Post_07": 0.13061137066122983,
+   "crown:VAR_CT_Diag_07": 0.2489091356002757,
+   "crown:VAR_CT_AftRing_08": 1.1251312477113249,
+   "crown:VAR_CT_Post_08": 0.7083701362201555,
+   "crown:VAR_CT_Diag_08": 0.11969170036293925,
+   "crown:VAR_CT_AftRing_09": 0.7247800334142425,
+   "crown:VAR_CT_Post_09": 0.13061137066122983,
+   "crown:VAR_CT_Diag_09": 0.1892765055563236,
+   "crown:VAR_CT_AftRing_10": 0.8652947832683517,
+   "crown:VAR_CT_Post_10": 0.4598064173697603,
+   "crown:VAR_CT_Diag_10": 0.17272673699432914,
+   "crown:VAR_CT_AftRing_11": 0.9448930942254845,
+   "crown:VAR_CT_Post_11": 0.15671978216126173,
+   "crown:VAR_CT_Diag_11": 0.20739206300841756
+  },
+  "psa_envelope": {
+   "util_hull_max": 148.15662102627593,
+   "util_hull_governing": "deck:19-s",
+   "governing_case": "engine-out, 3 of 4",
+   "governing_mode": "column",
+   "util_crown_max": 10.196575440618567,
+   "util_crown_governing": "crown:CL_Hub_Thrust_Strut_03A",
+   "strength_limit_MN": 0.31115720431977223,
+   "aft_groups": {
+    "ring": 2.515,
+    "frame:00": 0.5645,
+    "trans:00": 2.0603,
+    "diag:00": 5.4247,
+    "rail:00": 3.9958,
+    "pickup": 0.7087,
+    "collar:14": 0.5749
+   },
+   "over_1": [
+    [
+     "deck:19-s",
+     148.157,
+     "engine-out, 3 of 4"
+    ],
+    [
+     "deck:17-s",
+     86.114,
+     "steady x DLF 1.00"
+    ],
+    [
+     "guide:21-g3",
+     75.107,
+     "engine-out, 3 of 4"
+    ],
+    [
+     "tie:08",
+     52.63,
+     "engine-out, 3 of 4"
+    ],
+    [
+     "tie:09",
+     51.684,
+     "engine-out, 3 of 4"
+    ],
+    [
+     "deck:15-t1",
+     37.556,
+     "steady + TVC y 2 %"
+    ],
+    [
+     "diag:17",
+     37.44,
+     "engine-out, 3 of 4"
+    ],
+    [
+     "tie:10",
+     30.673,
+     "engine-out, 3 of 4"
+    ],
+    [
+     "crown:CL_Hub_Thrust_Strut_03A",
+     10.197,
+     "engine-out, 3 of 4"
+    ],
+    [
+     "crown:CL_Hub_Thrust_Strut_11B",
+     6.269,
+     "engine-out, 3 of 4"
+    ],
+    [
+     "crown:CL_Hub_Thrust_Strut_03B",
+     5.903,
+     "shutdown reversal"
+    ],
+    [
+     "diag:00",
+     5.425,
+     "engine-out, 3 of 4"
+    ],
+    [
+     "deck:17-sf",
+     4.194,
+     "steady + TVC z 2 %"
+    ],
+    [
+     "modframe:00",
+     4.157,
+     "engine-out, 3 of 4"
+    ],
+    [
+     "rail:03",
+     4.133,
+     "engine-out, 3 of 4"
+    ],
+    [
+     "rail:02",
+     4.002,
+     "engine-out, 3 of 4"
+    ],
+    [
+     "rail:00",
+     3.996,
+     "engine-out, 3 of 4"
+    ],
+    [
+     "crown:CL_Hub_Thrust_Strut_09B",
+     3.93,
+     "engine-out, 3 of 4"
+    ],
+    [
+     "crown:CL_Hub_Thrust_Strut_07B",
+     3.882,
+     "shutdown reversal"
+    ],
+    [
+     "crown:CL_Hub_Thrust_Strut_07A",
+     3.577,
+     "engine-out, 3 of 4"
+    ],
+    [
+     "crown:CL_Hub_Thrust_Strut_09A",
+     3.436,
+     "engine-out, 3 of 4"
+    ],
+    [
+     "crown:CL_Hub_Thrust_Strut_11A",
+     3.426,
+     "shutdown reversal"
+    ],
+    [
+     "crown:CL_Hub_Thrust_Strut_04A",
+     3.181,
+     "engine-out, 3 of 4"
+    ],
+    [
+     "deck:15-b4",
+     2.915,
+     "engine-out, 3 of 4"
+    ],
+    [
+     "rail:01",
+     2.896,
+     "engine-out, 3 of 4"
+    ]
+   ],
+   "group_util": {
+    "ring": 2.515,
+    "frame:00": 0.5645,
+    "trans:00": 2.0603,
+    "modframe:00": 4.1566,
+    "diag:00": 5.4247,
+    "rail:00": 3.9958,
+    "modframe:01": 0.245,
+    "frame:01": 0.3006,
+    "diag:01": 1.7088,
+    "rail:01": 2.8957,
+    "modframe:02": 0.2846,
+    "frame:02": 0.4319,
+    "diag:02": 0.5902,
+    "rail:02": 4.0024,
+    "modframe:03": 0.3184,
+    "frame:03": 0.4863,
+    "diag:03": 0.4435,
+    "rail:03": 4.1328,
+    "modframe:04": 0.3197,
+    "frame:04": 0.3801,
+    "diag:04": 0.2477,
+    "rail:04": 0.8456,
+    "modframe:05": 0.2823,
+    "frame:05": 0.4104,
+    "diag:05": 0.2414,
+    "rail:05": 0.8337,
+    "modframe:06": 0.3877,
+    "frame:06": 0.4744,
+    "diag:06": 0.3645,
+    "rail:06": 1.5171,
+    "modframe:07": 0.3857,
+    "frame:07": 0.403,
+    "diag:07": 0.7602,
+    "rail:07": 1.0983,
+    "modframe:08": 0.318,
+    "frame:08": 0.4189,
+    "diag:08": 0.2712,
+    "rail:08": 0.7272,
+    "modframe:09": 0.2782,
+    "frame:09": 0.4396,
+    "diag:09": 0.5313,
+    "rail:09": 0.6474,
+    "modframe:10": 0.3272,
+    "frame:10": 0.43,
+    "diag:10": 1.0056,
+    "rail:10": 0.5485,
+    "modframe:11": 0.4313,
+    "frame:11": 0.5398,
+    "diag:11": 0.2998,
+    "rail:11": 0.5513,
+    "modframe:12": 0.4564,
+    "frame:12": 0.49,
+    "diag:12": 0.2854,
+    "rail:12": 0.4695,
+    "modframe:13": 1.0322,
+    "frame:13": 0.4613,
+    "diag:13": 0.5446,
+    "rail:13": 0.3631,
+    "modframe:14": 0.5381,
+    "frame:14": 0.6807,
+    "diag:14": 0.6024,
+    "rail:14": 0.4696,
+    "pickup": 0.7087,
+    "spine": 1.9206,
+    "tie:03": 0.2414,
+    "tie:04": 0.6052,
+    "tie:05": 0.1286,
+    "tie:06": 0.1571,
+    "tie:07": 0.1996,
+    "tie:08": 52.6297,
+    "tie:09": 51.684,
+    "tie:10": 30.6731,
+    "tie:11": 0.1274,
+    "tie:12": 0.7675,
+    "tie:13": 0.6307,
+    "tie:14": 0.4804,
+    "frame:15": 1.7481,
+    "keel:15": 1.3307,
+    "diag:15": 0.3191,
+    "frame:16": 1.4428,
+    "keel:16": 1.2541,
+    "diag:16": 1.2055,
+    "frame:17": 1.481,
+    "keel:17": 1.1346,
+    "diag:17": 37.4397,
+    "frame:18": 0.9867,
+    "keel:18": 0.7877,
+    "diag:18": 1.514,
+    "frame:19": 1.2541,
+    "keel:19": 1.6623,
+    "diag:19": 0.4893,
+    "frame:20": 1.2486,
+    "keel:20": 0.3456,
+    "diag:20": 0.4631,
+    "frame:21": 0.4277,
+    "keel:21": 1.3276,
+    "diag:21": 1.0543,
+    "collar:15": 1.7551,
+    "collar:16": 0.3428,
+    "collar:17": 0.7742,
+    "collar:18": 0.1377,
+    "collar:19": 0.2661,
+    "collar:20": 0.2666,
+    "collar:21": 0.2661,
+    "collar:14": 0.5749,
+    "deck:15-s": 1.1696,
+    "deck:15-sf": 0.9755,
+    "deck:16-s": 1.4534,
+    "deck:16-sf": 1.3448,
+    "deck:17-s": 86.114,
+    "deck:17-sf": 4.1941,
+    "deck:18-s": 0.5258,
+    "deck:18-sf": 0.4272,
+    "deck:19-s": 148.1566,
+    "deck:19-sf": 0.5819,
+    "deck:20-s": 0.536,
+    "deck:20-sf": 0.318,
+    "deck:15-t0": 0.6393,
+    "deck:15-t1": 37.5564,
+    "deck:15-t4": 1.6743,
+    "deck:15-t3": 0.9382,
+    "deck:15-t2": 0.8226,
+    "deck:15-b0": 0.482,
+    "deck:15-b1": 1.1931,
+    "deck:15-b4": 2.9146,
+    "deck:15-b3": 0.7632,
+    "deck:15-b2": 0.9969,
+    "deck:15-v": 0.8419,
+    "deck:15-d": 1.1762,
+    "guide:21-g0": 0.7119,
+    "guide:21-g1": 0.692,
+    "guide:21-g4": 0.3279,
+    "guide:21-g3": 75.1073,
+    "guide:21-g2": 0.7329,
+    "deck:15-sr": 0.9238,
+    "guide:21-st": 1.2733,
+    "guide:21-tr": 2.2951,
+    "cone": 0.8979,
+    "tie:15": 0.2944,
+    "frame:16-hp": 0.9258,
+    "keel:16-hp": 0.767,
+    "diag:16-hp": 1.8829,
+    "keel:17-hp": 1.5654,
+    "diag:17-hp": 0.5826,
+    "deck:16-s-hp": 0.141,
+    "deck:16-sf-hp": 0.7077,
+    "hard:SH-09": 0.0136,
+    "hard:SH-10": 0.041,
+    "hard:SH-03": 1.0521,
+    "hard:SH-04": 0.2318,
+    "hard:SH-05": 0.147,
+    "hard:SH-06": 0.0638,
+    "hard:SH-08": 0.1359,
+    "crown:CL_N1_Cradle": 0.9164,
+    "crown:CL_N2_Cradle": 0.8279,
+    "crown:CL_N3_Cradle": 1.1485,
+    "crown:CL_N4_Cradle": 0.959,
+    "crown:CL_Hub_Thrust_Strut_00A": 1.1065,
+    "crown:CL_Hub_Thrust_Strut_00B": 1.7473,
+    "crown:CL_Hub_Thrust_Strut_01A": 1.4225,
+    "crown:CL_Hub_Thrust_Strut_01B": 1.5657,
+    "crown:CL_Hub_Thrust_Strut_02A": 1.7249,
+    "crown:CL_Hub_Thrust_Strut_02B": 1.2632,
+    "crown:CL_Hub_Thrust_Strut_03A": 10.1966,
+    "crown:CL_Hub_Thrust_Strut_03B": 5.903,
+    "crown:CL_Hub_Thrust_Strut_04A": 3.1806,
+    "crown:CL_Hub_Thrust_Strut_04B": 1.8328,
+    "crown:CL_Hub_Thrust_Strut_05A": 2.8561,
+    "crown:CL_Hub_Thrust_Strut_05B": 2.4597,
+    "crown:CL_Hub_Thrust_Strut_06A": 1.7048,
+    "crown:CL_Hub_Thrust_Strut_06B": 2.6409,
+    "crown:CL_Hub_Thrust_Strut_07A": 3.5772,
+    "crown:CL_Hub_Thrust_Strut_07B": 3.8817,
+    "crown:CL_Hub_Thrust_Strut_08A": 1.3836,
+    "crown:CL_Hub_Thrust_Strut_08B": 1.5182,
+    "crown:CL_Hub_Thrust_Strut_09A": 3.436,
+    "crown:CL_Hub_Thrust_Strut_09B": 3.93,
+    "crown:CL_Hub_Thrust_Strut_10A": 2.8468,
+    "crown:CL_Hub_Thrust_Strut_10B": 2.5931,
+    "crown:CL_Hub_Thrust_Strut_11A": 3.4256,
+    "crown:CL_Hub_Thrust_Strut_11B": 6.2693,
+    "crown:CL_N1_Spoke_A": 0.7834,
+    "crown:CL_N1_Spoke_B": 0.789,
+    "crown:CL_N2_Spoke_A": 0.8571,
+    "crown:CL_N2_Spoke_B": 0.9527,
+    "crown:CL_N3_Spoke_A": 1.0719,
+    "crown:CL_N3_Spoke_B": 1.1266,
+    "crown:CL_N4_Spoke_A": 0.6849,
+    "crown:CL_N4_Spoke_B": 0.6723,
+    "crown:CL_Chord_N1_N2": 0.9626,
+    "crown:CL_Chord_N2_N4": 0.9019,
+    "crown:CL_Chord_N4_N3": 0.9792,
+    "crown:CL_Chord_N3_N1": 1.1492,
+    "crown:VAR_CT_N1_AFrame_A_TR02": 0.8946,
+    "crown:VAR_CT_N1_AFrame_A_AR02": 1.1138,
+    "crown:VAR_CT_N1_AFrame_B_TR01": 0.9104,
+    "crown:VAR_CT_N1_AFrame_B_AR01": 1.0248,
+    "crown:VAR_CT_N1_Flank_A_AR02": 0.8216,
+    "crown:VAR_CT_N1_Flank_B_AR00": 0.7489,
+    "crown:VAR_CT_N2_AFrame_A_TR05": 0.958,
+    "crown:VAR_CT_N2_AFrame_A_AR05": 0.9158,
+    "crown:VAR_CT_N2_AFrame_B_TR04": 0.9825,
+    "crown:VAR_CT_N2_AFrame_B_AR04": 1.0616,
+    "crown:VAR_CT_N2_Flank_A_AR06": 0.7733,
+    "crown:VAR_CT_N2_Flank_B_AR04": 0.7805,
+    "crown:VAR_CT_N3_AFrame_A_AR10": 1.5317,
+    "crown:VAR_CT_N3_AFrame_A_TR09": 1.2172,
+    "crown:VAR_CT_N3_AFrame_B_TR10": 1.0384,
+    "crown:VAR_CT_N3_AFrame_B_AR10": 0.9987,
+    "crown:VAR_CT_N3_Flank_A_AR00": 0.8206,
+    "crown:VAR_CT_N3_Flank_B_AR10": 0.8855,
+    "crown:VAR_CT_N4_AFrame_A_TR08": 0.9565,
+    "crown:VAR_CT_N4_AFrame_A_AR08": 0.9074,
+    "crown:VAR_CT_N4_AFrame_B_AR08": 0.9779,
+    "crown:VAR_CT_N4_AFrame_B_TR09": 1.0356,
+    "crown:VAR_CT_N4_Flank_A_AR08": 0.7895,
+    "crown:VAR_CT_N4_Flank_B_AR05": 0.7655,
+    "crown:VAR_CT_AftRing_00": 0.7973,
+    "crown:VAR_CT_Post_00": 0.7479,
+    "crown:VAR_CT_Diag_00": 1.0725,
+    "crown:VAR_CT_AftRing_01": 0.763,
+    "crown:VAR_CT_Post_01": 1.1226,
+    "crown:VAR_CT_Diag_01": 0.9219,
+    "crown:VAR_CT_AftRing_02": 0.8143,
+    "crown:VAR_CT_Post_02": 0.6943,
+    "crown:VAR_CT_Diag_02": 0.8294,
+    "crown:VAR_CT_AftRing_03": 0.8184,
+    "crown:VAR_CT_Post_03": 0.8464,
+    "crown:VAR_CT_Diag_03": 0.9356,
+    "crown:VAR_CT_AftRing_04": 1.109,
+    "crown:VAR_CT_Post_04": 0.6889,
+    "crown:VAR_CT_Diag_04": 1.6589,
+    "crown:VAR_CT_AftRing_05": 0.8707,
+    "crown:VAR_CT_Post_05": 0.7017,
+    "crown:VAR_CT_Diag_05": 0.9891,
+    "crown:VAR_CT_AftRing_06": 0.892,
+    "crown:VAR_CT_Post_06": 0.8789,
+    "crown:VAR_CT_Diag_06": 0.8203,
+    "crown:VAR_CT_AftRing_07": 0.8285,
+    "crown:VAR_CT_Post_07": 0.9105,
+    "crown:VAR_CT_Diag_07": 0.9035,
+    "crown:VAR_CT_AftRing_08": 0.7703,
+    "crown:VAR_CT_Post_08": 0.7249,
+    "crown:VAR_CT_Diag_08": 0.6301,
+    "crown:VAR_CT_AftRing_09": 0.9646,
+    "crown:VAR_CT_Post_09": 1.1006,
+    "crown:VAR_CT_Diag_09": 1.6963,
+    "crown:VAR_CT_AftRing_10": 0.8619,
+    "crown:VAR_CT_Post_10": 0.7089,
+    "crown:VAR_CT_Diag_10": 0.9534,
+    "crown:VAR_CT_AftRing_11": 0.8412,
+    "crown:VAR_CT_Post_11": 0.7917,
+    "crown:VAR_CT_Diag_11": 0.9695
+   }
+  },
+  "fda_operations": {
+   "util_hull_max": 86.11397157102776,
+   "util_hull_governing": "deck:17-s",
+   "governing_case": "steady x DLF 1.00",
+   "governing_mode": "column",
+   "util_crown_max": 0.9922523037184152,
+   "util_crown_governing": "crown:VAR_CT_N4_AFrame_B_TR09",
+   "strength_limit_MN": 0.5353370557526337,
+   "aft_groups": {
+    "ring": 0.7915,
+    "frame:00": 0.2175,
+    "trans:00": 0.9362,
+    "diag:00": 0.9168,
+    "rail:00": 1.5847,
+    "pickup": 0.7087,
+    "collar:14": 0.4246
+   },
+   "over_1": [
+    [
+     "deck:17-s",
+     86.114,
+     "steady x DLF 1.00"
+    ],
+    [
+     "deck:15-t1",
+     37.556,
+     "steady + TVC y 2 %"
+    ],
+    [
+     "diag:17",
+     37.32,
+     "steady x DLF 1.00"
+    ],
+    [
+     "deck:17-sf",
+     4.194,
+     "steady + TVC z 2 %"
+    ],
+    [
+     "deck:19-s",
+     3.417,
+     "steady x DLF 1.00"
+    ],
+    [
+     "guide:21-tr",
+     2.295,
+     "steady + TVC z 2 %"
+    ],
+    [
+     "diag:16-hp",
+     1.881,
+     "steady x DLF 1.12"
+    ],
+    [
+     "rail:02",
+     1.864,
+     "differential thrust 10 %"
+    ],
+    [
+     "rail:03",
+     1.75,
+     "differential thrust 10 %"
+    ],
+    [
+     "frame:15",
+     1.748,
+     "shutdown reversal"
+    ],
+    [
+     "rail:00",
+     1.585,
+     "differential thrust 10 %"
+    ],
+    [
+     "deck:15-t4",
+     1.585,
+     "steady + TVC y 2 %"
+    ],
+    [
+     "keel:17-hp",
+     1.565,
+     "steady x DLF 1.00"
+    ],
+    [
+     "keel:19",
+     1.525,
+     "steady x DLF 1.12"
+    ],
+    [
+     "frame:17",
+     1.481,
+     "shutdown reversal"
+    ],
+    [
+     "deck:16-s",
+     1.453,
+     "steady x DLF 1.00"
+    ],
+    [
+     "deck:15-b4",
+     1.446,
+     "steady + TVC y 2 %"
+    ],
+    [
+     "frame:16",
+     1.443,
+     "shutdown reversal"
+    ],
+    [
+     "collar:15",
+     1.425,
+     "shutdown reversal"
+    ],
+    [
+     "deck:16-sf",
+     1.345,
+     "shutdown reversal"
+    ],
+    [
+     "keel:15",
+     1.331,
+     "shutdown reversal"
+    ],
+    [
+     "modframe:00",
+     1.322,
+     "steady + TVC y 2 %"
+    ],
+    [
+     "guide:21-g3",
+     1.306,
+     "steady x DLF 1.00"
+    ],
+    [
+     "keel:16",
+     1.254,
+     "steady + TVC y 2 %"
+    ],
+    [
+     "rail:01",
+     1.251,
+     "differential thrust 10 %"
+    ]
+   ],
+   "group_util": {
+    "ring": 0.7915,
+    "frame:00": 0.2175,
+    "trans:00": 0.9362,
+    "modframe:00": 1.3223,
+    "diag:00": 0.9168,
+    "rail:00": 1.5847,
+    "modframe:01": 0.1552,
+    "frame:01": 0.1656,
+    "diag:01": 0.8304,
+    "rail:01": 1.251,
+    "modframe:02": 0.1369,
+    "frame:02": 0.1878,
+    "diag:02": 0.2747,
+    "rail:02": 1.8639,
+    "modframe:03": 0.1108,
+    "frame:03": 0.1464,
+    "diag:03": 0.2106,
+    "rail:03": 1.7497,
+    "modframe:04": 0.087,
+    "frame:04": 0.0956,
+    "diag:04": 0.0745,
+    "rail:04": 0.4084,
+    "modframe:05": 0.0455,
+    "frame:05": 0.0663,
+    "diag:05": 0.066,
+    "rail:05": 0.4008,
+    "modframe:06": 0.0641,
+    "frame:06": 0.0865,
+    "diag:06": 0.1309,
+    "rail:06": 0.7618,
+    "modframe:07": 0.0679,
+    "frame:07": 0.0604,
+    "diag:07": 0.217,
+    "rail:07": 0.5846,
+    "modframe:08": 0.0539,
+    "frame:08": 0.0683,
+    "diag:08": 0.073,
+    "rail:08": 0.4094,
+    "modframe:09": 0.0405,
+    "frame:09": 0.0743,
+    "diag:09": 0.1056,
+    "rail:09": 0.3754,
+    "modframe:10": 0.0578,
+    "frame:10": 0.0797,
+    "diag:10": 0.2291,
+    "rail:10": 0.2984,
+    "modframe:11": 0.08,
+    "frame:11": 0.1054,
+    "diag:11": 0.0652,
+    "rail:11": 0.3797,
+    "modframe:12": 0.0927,
+    "frame:12": 0.0915,
+    "diag:12": 0.0659,
+    "rail:12": 0.3159,
+    "modframe:13": 0.2139,
+    "frame:13": 0.1763,
+    "diag:13": 0.1963,
+    "rail:13": 0.2602,
+    "modframe:14": 0.2818,
+    "frame:14": 0.573,
+    "diag:14": 0.5398,
+    "rail:14": 0.2863,
+    "pickup": 0.7087,
+    "spine": 1.1017,
+    "tie:03": 0.1021,
+    "tie:04": 0.0601,
+    "tie:05": 0.0372,
+    "tie:06": 0.0552,
+    "tie:07": 0.0376,
+    "tie:08": 0.331,
+    "tie:09": 0.2327,
+    "tie:10": 0.1373,
+    "tie:11": 0.0513,
+    "tie:12": 0.0649,
+    "tie:13": 0.1401,
+    "tie:14": 0.4255,
+    "frame:15": 1.7481,
+    "keel:15": 1.3307,
+    "diag:15": 0.3191,
+    "frame:16": 1.4428,
+    "keel:16": 1.2541,
+    "diag:16": 1.2055,
+    "frame:17": 1.4807,
+    "keel:17": 1.1328,
+    "diag:17": 37.3201,
+    "frame:18": 0.9867,
+    "keel:18": 0.7877,
+    "diag:18": 1.0873,
+    "frame:19": 1.2423,
+    "keel:19": 1.525,
+    "diag:19": 0.4893,
+    "frame:20": 1.2486,
+    "keel:20": 0.3024,
+    "diag:20": 0.4631,
+    "frame:21": 0.4277,
+    "keel:21": 1.1993,
+    "diag:21": 1.0543,
+    "collar:15": 1.4252,
+    "collar:16": 0.3422,
+    "collar:17": 0.7742,
+    "collar:18": 0.1377,
+    "collar:19": 0.2654,
+    "collar:20": 0.2666,
+    "collar:21": 0.2661,
+    "collar:14": 0.4246,
+    "deck:15-s": 1.1696,
+    "deck:15-sf": 0.9755,
+    "deck:16-s": 1.4534,
+    "deck:16-sf": 1.3448,
+    "deck:17-s": 86.114,
+    "deck:17-sf": 4.1941,
+    "deck:18-s": 0.5202,
+    "deck:18-sf": 0.4272,
+    "deck:19-s": 3.4173,
+    "deck:19-sf": 0.5819,
+    "deck:20-s": 0.299,
+    "deck:20-sf": 0.318,
+    "deck:15-t0": 0.6393,
+    "deck:15-t1": 37.5564,
+    "deck:15-t4": 1.5845,
+    "deck:15-t3": 0.9233,
+    "deck:15-t2": 0.8226,
+    "deck:15-b0": 0.482,
+    "deck:15-b1": 1.1931,
+    "deck:15-b4": 1.4456,
+    "deck:15-b3": 0.7403,
+    "deck:15-b2": 0.9969,
+    "deck:15-v": 0.8419,
+    "deck:15-d": 1.1762,
+    "guide:21-g0": 0.7119,
+    "guide:21-g1": 0.692,
+    "guide:21-g4": 0.1738,
+    "guide:21-g3": 1.3056,
+    "guide:21-g2": 0.7329,
+    "deck:15-sr": 0.9238,
+    "guide:21-st": 0.7423,
+    "guide:21-tr": 2.2951,
+    "cone": 0.8779,
+    "tie:15": 0.2944,
+    "frame:16-hp": 0.9258,
+    "keel:16-hp": 0.767,
+    "diag:16-hp": 1.8806,
+    "keel:17-hp": 1.5654,
+    "diag:17-hp": 0.5826,
+    "deck:16-s-hp": 0.141,
+    "deck:16-sf-hp": 0.7077,
+    "hard:SH-09": 0.011,
+    "hard:SH-10": 0.0382,
+    "hard:SH-03": 1.0521,
+    "hard:SH-04": 0.2318,
+    "hard:SH-05": 0.147,
+    "hard:SH-06": 0.0638,
+    "hard:SH-08": 0.0762,
+    "crown:CL_N1_Cradle": 0.9164,
+    "crown:CL_N2_Cradle": 0.8114,
+    "crown:CL_N3_Cradle": 0.852,
+    "crown:CL_N4_Cradle": 0.9576,
+    "crown:CL_Hub_Thrust_Strut_00A": 0.6375,
+    "crown:CL_Hub_Thrust_Strut_00B": 0.8871,
+    "crown:CL_Hub_Thrust_Strut_01A": 0.8287,
+    "crown:CL_Hub_Thrust_Strut_01B": 0.9228,
+    "crown:CL_Hub_Thrust_Strut_02A": 0.9304,
+    "crown:CL_Hub_Thrust_Strut_02B": 0.7284,
+    "crown:CL_Hub_Thrust_Strut_03A": 0.6595,
+    "crown:CL_Hub_Thrust_Strut_03B": 0.4389,
+    "crown:CL_Hub_Thrust_Strut_04A": 0.9351,
+    "crown:CL_Hub_Thrust_Strut_04B": 0.6937,
+    "crown:CL_Hub_Thrust_Strut_05A": 0.869,
+    "crown:CL_Hub_Thrust_Strut_05B": 0.8953,
+    "crown:CL_Hub_Thrust_Strut_06A": 0.5502,
+    "crown:CL_Hub_Thrust_Strut_06B": 0.8044,
+    "crown:CL_Hub_Thrust_Strut_07A": 0.5721,
+    "crown:CL_Hub_Thrust_Strut_07B": 0.7502,
+    "crown:CL_Hub_Thrust_Strut_08A": 0.8911,
+    "crown:CL_Hub_Thrust_Strut_08B": 0.8924,
+    "crown:CL_Hub_Thrust_Strut_09A": 0.9529,
+    "crown:CL_Hub_Thrust_Strut_09B": 0.9706,
+    "crown:CL_Hub_Thrust_Strut_10A": 0.7652,
+    "crown:CL_Hub_Thrust_Strut_10B": 0.6301,
+    "crown:CL_Hub_Thrust_Strut_11A": 0.6716,
+    "crown:CL_Hub_Thrust_Strut_11B": 0.817,
+    "crown:CL_N1_Spoke_A": 0.6414,
+    "crown:CL_N1_Spoke_B": 0.6445,
+    "crown:CL_N2_Spoke_A": 0.8571,
+    "crown:CL_N2_Spoke_B": 0.8837,
+    "crown:CL_N3_Spoke_A": 0.7659,
+    "crown:CL_N3_Spoke_B": 0.9502,
+    "crown:CL_N4_Spoke_A": 0.6849,
+    "crown:CL_N4_Spoke_B": 0.6717,
+    "crown:CL_Chord_N1_N2": 0.8685,
+    "crown:CL_Chord_N2_N4": 0.8729,
+    "crown:CL_Chord_N4_N3": 0.9792,
+    "crown:CL_Chord_N3_N1": 0.9109,
+    "crown:VAR_CT_N1_AFrame_A_TR02": 0.8946,
+    "crown:VAR_CT_N1_AFrame_A_AR02": 0.8984,
+    "crown:VAR_CT_N1_AFrame_B_TR01": 0.9104,
+    "crown:VAR_CT_N1_AFrame_B_AR01": 0.9318,
+    "crown:VAR_CT_N1_Flank_A_AR02": 0.8216,
+    "crown:VAR_CT_N1_Flank_B_AR00": 0.7489,
+    "crown:VAR_CT_N2_AFrame_A_TR05": 0.8826,
+    "crown:VAR_CT_N2_AFrame_A_AR05": 0.8934,
+    "crown:VAR_CT_N2_AFrame_B_TR04": 0.928,
+    "crown:VAR_CT_N2_AFrame_B_AR04": 0.9551,
+    "crown:VAR_CT_N2_Flank_A_AR06": 0.6872,
+    "crown:VAR_CT_N2_Flank_B_AR04": 0.7534,
+    "crown:VAR_CT_N3_AFrame_A_AR10": 0.9668,
+    "crown:VAR_CT_N3_AFrame_A_TR09": 0.9094,
+    "crown:VAR_CT_N3_AFrame_B_TR10": 0.8903,
+    "crown:VAR_CT_N3_AFrame_B_AR10": 0.9252,
+    "crown:VAR_CT_N3_Flank_A_AR00": 0.7387,
+    "crown:VAR_CT_N3_Flank_B_AR10": 0.779,
+    "crown:VAR_CT_N4_AFrame_A_TR08": 0.9339,
+    "crown:VAR_CT_N4_AFrame_A_AR08": 0.9074,
+    "crown:VAR_CT_N4_AFrame_B_AR08": 0.9075,
+    "crown:VAR_CT_N4_AFrame_B_TR09": 0.9923,
+    "crown:VAR_CT_N4_Flank_A_AR08": 0.7895,
+    "crown:VAR_CT_N4_Flank_B_AR05": 0.7605,
+    "crown:VAR_CT_AftRing_00": 0.7973,
+    "crown:VAR_CT_Post_00": 0.7479,
+    "crown:VAR_CT_Diag_00": 0.785,
+    "crown:VAR_CT_AftRing_01": 0.763,
+    "crown:VAR_CT_Post_01": 0.8942,
+    "crown:VAR_CT_Diag_01": 0.9149,
+    "crown:VAR_CT_AftRing_02": 0.8049,
+    "crown:VAR_CT_Post_02": 0.6679,
+    "crown:VAR_CT_Diag_02": 0.6777,
+    "crown:VAR_CT_AftRing_03": 0.8184,
+    "crown:VAR_CT_Post_03": 0.5946,
+    "crown:VAR_CT_Diag_03": 0.89,
+    "crown:VAR_CT_AftRing_04": 0.7437,
+    "crown:VAR_CT_Post_04": 0.549,
+    "crown:VAR_CT_Diag_04": 0.9463,
+    "crown:VAR_CT_AftRing_05": 0.8707,
+    "crown:VAR_CT_Post_05": 0.6961,
+    "crown:VAR_CT_Diag_05": 0.8869,
+    "crown:VAR_CT_AftRing_06": 0.868,
+    "crown:VAR_CT_Post_06": 0.6415,
+    "crown:VAR_CT_Diag_06": 0.801,
+    "crown:VAR_CT_AftRing_07": 0.8236,
+    "crown:VAR_CT_Post_07": 0.8955,
+    "crown:VAR_CT_Diag_07": 0.9035,
+    "crown:VAR_CT_AftRing_08": 0.7553,
+    "crown:VAR_CT_Post_08": 0.7193,
+    "crown:VAR_CT_Diag_08": 0.6301,
+    "crown:VAR_CT_AftRing_09": 0.815,
+    "crown:VAR_CT_Post_09": 0.8378,
+    "crown:VAR_CT_Diag_09": 0.8504,
+    "crown:VAR_CT_AftRing_10": 0.8619,
+    "crown:VAR_CT_Post_10": 0.4782,
+    "crown:VAR_CT_Diag_10": 0.9534,
+    "crown:VAR_CT_AftRing_11": 0.8412,
+    "crown:VAR_CT_Post_11": 0.7917,
+    "crown:VAR_CT_Diag_11": 0.9695
+   }
+  },
+  "stability": [
+   {
+    "left": 1.0,
+    "lam_static": 1.8265797665342687,
+    "lam_follower": 1.827828099997714,
+    "f1_Hz": 0.06648218047025423
+   },
+   {
+    "left": 0.75,
+    "lam_static": 1.9450217457488184,
+    "lam_follower": 1.9451673061586916,
+    "f1_Hz": 0.0673750783810954
+   },
+   {
+    "left": 0.5,
+    "lam_static": 2.078310356196017,
+    "lam_follower": 2.07838837117888,
+    "f1_Hz": 0.06880287638275442
+   },
+   {
+    "left": 0.25,
+    "lam_static": 2.24013243522495,
+    "lam_follower": 2.2402122292667634,
+    "f1_Hz": 0.07148676825966051
+   },
+   {
+    "left": 0.0,
+    "lam_static": 2.335156786954031,
+    "lam_follower": 2.3352859629783773,
+    "f1_Hz": 0.0784844884221524
+   }
+  ],
+  "lam_min": 1.8265797665342687,
+  "f1_full_Hz": 0.06648218047025423,
+  "robust_lambda_limit_MN": 38.27514874419535,
+  "node_loads": {
+   "steady": {
+    "tr_node_peak_MN": 7.862450189277253,
+    "tr_node_mean_MN": 2.9872933867688203,
+    "peak_to_mean": 2.631964514801676,
+    "engine_axial_rel_ring_mm": {
+     "1": 183.6003390454294,
+     "2": 185.89638040328953,
+     "3": 187.16837818209987,
+     "4": 162.24315994644806
+    },
+    "engine_lateral_mm": {
+     "1": 80.24285051700545,
+     "2": 34.32593004545931,
+     "3": 83.34823404074363,
+     "4": 41.11668286844912
+    }
+   },
+   "engine_out": {
+    "tr_node_peak_MN": 14.269774094182079,
+    "tr_node_mean_MN": 4.595070105113644,
+    "peak_to_mean": 3.105452967584085,
+    "engine_axial_rel_ring_mm": {
+     "1": -1237.5041154521414,
+     "2": 196.91936852679245,
+     "3": 207.14217089539596,
+     "4": 1381.1022228518118
+    },
+    "engine_lateral_mm": {
+     "1": 1502.5558635355637,
+     "2": 1751.3802664127945,
+     "3": 1206.9690020247194,
+     "4": 1507.6937789936649
+    }
+   }
+  },
+  "field_case": {
+   "steady": {
+    "ring": 0.6451730430963084,
+    "trans:00": 0.7544675198424491,
+    "pickup": 0.4271808580306495,
+    "crown": 0.8980162841167431
+   },
+   "steady_plus_field": {
+    "ring": 0.6354417310004704,
+    "trans:00": 0.7541094110073072,
+    "pickup": 0.41992364579674485,
+    "crown": 0.9303590837347755
+   }
+  },
+  "seconds": 649.551194190979
+ },
+ "upgrade": {
+  "thrust_MN": 46.1,
+  "envelope": "fda_operations",
+  "added_hull_t": 94.91070636453757,
+  "added_by_family_t": {
+   "keel": 6.472370254595359,
+   "deck": 52.86492869537306,
+   "guide": 0.4658086220245131,
+   "frame": 1.9328486330960788,
+   "spine": 23.40636386921788,
+   "diag": 0.3341396056217628,
+   "rail": 7.4117395759095,
+   "modframe": 0.3309264342845422,
+   "hard": 0.036448981495788756,
+   "collar": 1.6551316929190933
+  },
+  "groups": 38,
+  "top": [
+   [
+    "deck:15-d",
+    27.54405988018887
+   ],
+   [
+    "spine",
+    23.40636386921788
+   ],
+   [
+    "keel:15",
+    5.1280584974031225
+   ],
+   [
+    "deck:15-sf",
+    4.967366625447921
+   ],
+   [
+    "deck:15-t4",
+    4.731048703901015
+   ],
+   [
+    "deck:16-sf",
+    4.563933357835103
+   ],
+   [
+    "deck:17-sf",
+    4.028417385625048
+   ],
+   [
+    "rail:02",
+    3.191678198825896
+   ],
+   [
+    "deck:15-b4",
+    3.0746527279833864
+   ],
+   [
+    "deck:16-s",
+    2.137711245168686
+   ],
+   [
+    "collar:15",
+    1.6551316929190933
+   ],
+   [
+    "rail:03",
+    1.550192194267257
+   ]
+  ],
+  "crown_mass_t": 311.70786122788013,
+  "log": [
+   {
+    "it": 0,
+    "over": 37,
+    "worst": [
+     [
+      "deck:17-s",
+      86.114
+     ],
+     [
+      "deck:15-t1",
+      37.556
+     ],
+     [
+      "diag:17",
+      37.32
+     ],
+     [
+      "deck:17-sf",
+      4.194
+     ],
+     [
+      "deck:19-s",
+      3.417
+     ],
+     [
+      "guide:21-tr",
+      2.295
+     ],
+     [
+      "diag:16-hp",
+      1.881
+     ],
+     [
+      "rail:02",
+      1.864
+     ]
+    ]
+   },
+   {
+    "it": 1,
+    "over": 23,
+    "worst": [
+     [
+      "deck:17-sf",
+      1.767
+     ],
+     [
+      "frame:17",
+      1.5
+     ],
+     [
+      "deck:19-s",
+      1.361
+     ],
+     [
+      "diag:16",
+      1.351
+     ],
+     [
+      "deck:16-sf",
+      1.339
+     ],
+     [
+      "diag:16-hp",
+      1.313
+     ],
+     [
+      "frame:15",
+      1.282
+     ],
+     [
+      "deck:16-s",
+      1.211
+     ]
+    ]
+   },
+   {
+    "it": 2,
+    "over": 16,
+    "worst": [
+     [
+      "frame:15",
+      1.366
+     ],
+     [
+      "deck:16-sf",
+      1.26
+     ],
+     [
+      "deck:19-s",
+      1.169
+     ],
+     [
+      "frame:17",
+      1.141
+     ],
+     [
+      "deck:16-s",
+      1.121
+     ],
+     [
+      "keel:16",
+      1.12
+     ],
+     [
+      "keel:15",
+      1.091
+     ],
+     [
+      "deck:15-d",
+      1.076
+     ]
+    ]
+   }
+  ],
+  "recheck": {
+   "util_hull_max": 1.2029830165105309,
+   "governing": "deck:17-sf",
+   "governing_case": "steady + TVC z 2 %",
+   "util_crown_max": 0.9982545472931269,
+   "lam_min": 1.9719063660129907,
+   "f1_full_Hz": 0.06819505917148588,
+   "strength_closes": false,
+   "lambda_closes": false,
+   "psa_envelope_util": 52.52894612244469,
+   "over_1": [
+    [
+     "deck:17-sf",
+     1.203,
+     "steady + TVC z 2 %"
+    ],
+    [
+     "deck:15-s",
+     1.164,
+     "steady + TVC y 2 %"
+    ],
+    [
+     "deck:16-sf",
+     1.108,
+     "shutdown reversal"
+    ],
+    [
+     "keel:15",
+     1.076,
+     "shutdown reversal"
+    ],
+    [
+     "frame:16",
+     1.074,
+     "shutdown reversal"
+    ],
+    [
+     "keel:17",
+     1.052,
+     "steady x DLF 1.02"
+    ],
+    [
+     "keel:16",
+     1.041,
+     "steady x DLF 1.02"
+    ],
+    [
+     "deck:19-s",
+     1.018,
+     "steady x DLF 1.02"
+    ],
+    [
+     "frame:15",
+     1.009,
+     "shutdown reversal"
+    ]
+   ]
+  },
+  "recheck_full": {
+   "thrust_MN": 46.1,
+   "structure_t": 2057.691393253484,
+   "structure_by_family_t": {
+    "ring": 5.114689441743042,
+    "frame": 134.68499987820604,
+    "trans": 22.094038251115936,
+    "modframe": 143.72344495819812,
+    "diag": 224.365310536875,
+    "rail": 187.28693126810177,
+    "pickup": 14.052891162279247,
+    "spine": 148.62525314301126,
+    "tie": 9.653123074748384,
+    "keel": 43.86002796783431,
+    "collar": 276.9247385840313,
+    "deck": 484.46135399129366,
+    "guide": 14.8378596723869,
+    "cone": 10.4040752002525,
+    "hard": 25.894794895527507,
+    "crown": 311.7078612278801
+   },
+   "crown_sizing": null,
+   "crown_mass_t": 311.70786122788013,
+   "crown_mass_by_group_t": {
+    "crown:CL_N1_Cradle": 19.04444199098619,
+    "crown:CL_N2_Cradle": 17.38982882863313,
+    "crown:CL_N3_Cradle": 17.389828828633135,
+    "crown:CL_N4_Cradle": 17.389828828633135,
+    "crown:CL_Hub_Thrust_Strut_00A": 1.3086460810589926,
+    "crown:CL_Hub_Thrust_Strut_00B": 0.993913104049118,
+    "crown:CL_Hub_Thrust_Strut_01A": 1.3086460810589926,
+    "crown:CL_Hub_Thrust_Strut_01B": 1.1940694722929062,
+    "crown:CL_Hub_Thrust_Strut_02A": 1.0894417424556226,
+    "crown:CL_Hub_Thrust_Strut_02B": 1.3086460810589926,
+    "crown:CL_Hub_Thrust_Strut_03A": 0.4341805023626318,
+    "crown:CL_Hub_Thrust_Strut_03B": 0.5220556355082331,
+    "crown:CL_Hub_Thrust_Strut_04A": 0.8270994037742321,
+    "crown:CL_Hub_Thrust_Strut_04B": 0.9939131040491181,
+    "crown:CL_Hub_Thrust_Strut_05A": 1.0894417424556226,
+    "crown:CL_Hub_Thrust_Strut_05B": 1.0894417424556226,
+    "crown:CL_Hub_Thrust_Strut_06A": 1.0894417424556226,
+    "crown:CL_Hub_Thrust_Strut_06B": 0.7544444419617651,
+    "crown:CL_Hub_Thrust_Strut_07A": 0.5724260018800873,
+    "crown:CL_Hub_Thrust_Strut_07B": 0.5220556355082331,
+    "crown:CL_Hub_Thrust_Strut_08A": 1.3086460810589926,
+    "crown:CL_Hub_Thrust_Strut_08B": 1.3086460810589926,
+    "crown:CL_Hub_Thrust_Strut_09A": 0.8270994037742322,
+    "crown:CL_Hub_Thrust_Strut_09B": 0.8270994037742321,
+    "crown:CL_Hub_Thrust_Strut_10A": 0.9067039341511344,
+    "crown:CL_Hub_Thrust_Strut_10B": 1.0894417424556226,
+    "crown:CL_Hub_Thrust_Strut_11A": 0.6276338067555582,
+    "crown:CL_Hub_Thrust_Strut_11B": 0.5220556355082332,
+    "crown:CL_N1_Spoke_A": 4.780320295475318,
+    "crown:CL_N1_Spoke_B": 4.780320295475317,
+    "crown:CL_N2_Spoke_A": 3.981412349290644,
+    "crown:CL_N2_Spoke_B": 3.9814123492906432,
+    "crown:CL_N3_Spoke_A": 4.362829465325465,
+    "crown:CL_N3_Spoke_B": 3.9814123492906432,
+    "crown:CL_N4_Spoke_A": 4.780320295475317,
+    "crown:CL_N4_Spoke_B": 4.780320295475317,
+    "crown:CL_Chord_N1_N2": 4.916546965125422,
+    "crown:CL_Chord_N2_N4": 5.388027144120725,
+    "crown:CL_Chord_N4_N3": 4.9165469651254226,
+    "crown:CL_Chord_N3_N1": 4.916546965125422,
+    "crown:VAR_CT_N1_AFrame_A_TR02": 5.261002792968052,
+    "crown:VAR_CT_N1_AFrame_A_AR02": 3.7480617530459823,
+    "crown:VAR_CT_N1_AFrame_B_TR01": 5.261002792968052,
+    "crown:VAR_CT_N1_AFrame_B_AR01": 3.7480617530459823,
+    "crown:VAR_CT_N1_Flank_A_AR02": 9.777887406361451,
+    "crown:VAR_CT_N1_Flank_B_AR00": 7.7570847966036345,
+    "crown:VAR_CT_N2_AFrame_A_TR05": 4.800341234456905,
+    "crown:VAR_CT_N2_AFrame_A_AR05": 3.118965280862298,
+    "crown:VAR_CT_N2_AFrame_B_TR04": 4.379686861840471,
+    "crown:VAR_CT_N2_AFrame_B_AR04": 3.7480617530459828,
+    "crown:VAR_CT_N2_Flank_A_AR06": 10.176432517422153,
+    "crown:VAR_CT_N2_Flank_B_AR04": 8.93364747838313,
+    "crown:VAR_CT_N3_AFrame_A_AR10": 3.910684255685788,
+    "crown:VAR_CT_N3_AFrame_A_TR09": 5.592676055827994,
+    "crown:VAR_CT_N3_AFrame_B_TR10": 4.800341234456905,
+    "crown:VAR_CT_N3_AFrame_B_AR10": 3.7480617530459823,
+    "crown:VAR_CT_N3_Flank_A_AR00": 9.29778150636682,
+    "crown:VAR_CT_N3_Flank_B_AR10": 7.453289904191492,
+    "crown:VAR_CT_N4_AFrame_A_TR08": 5.261002792968052,
+    "crown:VAR_CT_N4_AFrame_A_AR08": 3.7480617530459823,
+    "crown:VAR_CT_N4_AFrame_B_AR08": 3.9106842556857875,
+    "crown:VAR_CT_N4_AFrame_B_TR09": 6.1293734992582145,
+    "crown:VAR_CT_N4_Flank_A_AR08": 8.93364747838313,
+    "crown:VAR_CT_N4_Flank_B_AR05": 12.280172007764477,
+    "crown:VAR_CT_AftRing_00": 1.0313423183829604,
+    "crown:VAR_CT_Post_00": 0.7083701362201555,
+    "crown:VAR_CT_Diag_00": 0.13119997201410816,
+    "crown:VAR_CT_AftRing_01": 0.7247800334142422,
+    "crown:VAR_CT_Post_01": 0.15671978216126173,
+    "crown:VAR_CT_Diag_01": 0.18927650555632353,
+    "crown:VAR_CT_AftRing_02": 1.2267604813401305,
+    "crown:VAR_CT_Post_02": 0.5969967290185485,
+    "crown:VAR_CT_Diag_02": 0.15761025424502223,
+    "crown:VAR_CT_AftRing_03": 1.0313423183829602,
+    "crown:VAR_CT_Post_03": 0.15671978216126173,
+    "crown:VAR_CT_Diag_03": 0.18927650555632344,
+    "crown:VAR_CT_AftRing_04": 0.554242746197359,
+    "crown:VAR_CT_Post_04": 0.38543252130780997,
+    "crown:VAR_CT_Diag_04": 0.14380527820950514,
+    "crown:VAR_CT_AftRing_05": 0.2684301770671605,
+    "crown:VAR_CT_Post_05": 0.352682554761809,
+    "crown:VAR_CT_Diag_05": 0.17272673699432922,
+    "crown:VAR_CT_AftRing_06": 0.7920748307016243,
+    "crown:VAR_CT_Post_06": 0.4598064173697603,
+    "crown:VAR_CT_Diag_06": 0.1576102542450222,
+    "crown:VAR_CT_AftRing_07": 0.8652947832683522,
+    "crown:VAR_CT_Post_07": 0.13061137066122983,
+    "crown:VAR_CT_Diag_07": 0.2489091356002757,
+    "crown:VAR_CT_AftRing_08": 1.1251312477113249,
+    "crown:VAR_CT_Post_08": 0.7083701362201555,
+    "crown:VAR_CT_Diag_08": 0.11969170036293925,
+    "crown:VAR_CT_AftRing_09": 0.7247800334142425,
+    "crown:VAR_CT_Post_09": 0.13061137066122983,
+    "crown:VAR_CT_Diag_09": 0.1892765055563236,
+    "crown:VAR_CT_AftRing_10": 0.8652947832683517,
+    "crown:VAR_CT_Post_10": 0.4598064173697603,
+    "crown:VAR_CT_Diag_10": 0.17272673699432914,
+    "crown:VAR_CT_AftRing_11": 0.9448930942254845,
+    "crown:VAR_CT_Post_11": 0.15671978216126173,
+    "crown:VAR_CT_Diag_11": 0.20739206300841756
+   },
+   "psa_envelope": {
+    "util_hull_max": 52.52894612244469,
+    "util_hull_governing": "tie:08",
+    "governing_case": "engine-out, 3 of 4",
+    "governing_mode": "column",
+    "util_crown_max": 10.267917921707678,
+    "util_crown_governing": "crown:CL_Hub_Thrust_Strut_03A",
+    "strength_limit_MN": 0.8776113629338984,
+    "aft_groups": {
+     "ring": 2.5132,
+     "frame:00": 0.5515,
+     "trans:00": 2.0784,
+     "diag:00": 1.9756,
+     "rail:00": 2.2865,
+     "pickup": 0.7122,
+     "collar:14": 0.5623
+    },
+    "over_1": [
+     [
+      "tie:08",
+      52.529,
+      "engine-out, 3 of 4"
+     ],
+     [
+      "tie:09",
+      51.62,
+      "engine-out, 3 of 4"
+     ],
+     [
+      "tie:10",
+      30.6,
+      "engine-out, 3 of 4"
+     ],
+     [
+      "crown:CL_Hub_Thrust_Strut_03A",
+      10.268,
+      "engine-out, 3 of 4"
+     ],
+     [
+      "crown:CL_Hub_Thrust_Strut_11B",
+      6.307,
+      "engine-out, 3 of 4"
+     ],
+     [
+      "crown:CL_Hub_Thrust_Strut_03B",
+      5.945,
+      "shutdown reversal"
+     ],
+     [
+      "crown:CL_Hub_Thrust_Strut_09B",
+      3.962,
+      "engine-out, 3 of 4"
+     ],
+     [
+      "crown:CL_Hub_Thrust_Strut_07B",
+      3.915,
+      "shutdown reversal"
+     ],
+     [
+      "crown:CL_Hub_Thrust_Strut_07A",
+      3.611,
+      "engine-out, 3 of 4"
+     ],
+     [
+      "crown:CL_Hub_Thrust_Strut_09A",
+      3.467,
+      "engine-out, 3 of 4"
+     ],
+     [
+      "crown:CL_Hub_Thrust_Strut_11A",
+      3.447,
+      "shutdown reversal"
+     ],
+     [
+      "crown:CL_Hub_Thrust_Strut_04A",
+      3.195,
+      "engine-out, 3 of 4"
+     ],
+     [
+      "crown:CL_Hub_Thrust_Strut_05A",
+      2.881,
+      "engine-out, 3 of 4"
+     ],
+     [
+      "crown:CL_Hub_Thrust_Strut_10A",
+      2.865,
+      "shutdown reversal"
+     ],
+     [
+      "modframe:00",
+      2.674,
+      "steady + TVC z 2 %"
+     ],
+     [
+      "crown:CL_Hub_Thrust_Strut_06B",
+      2.657,
+      "differential thrust 10 %"
+     ],
+     [
+      "crown:CL_Hub_Thrust_Strut_10B",
+      2.607,
+      "engine-out, 3 of 4"
+     ],
+     [
+      "ring",
+      2.513,
+      "diagonal pair N1+N4"
+     ],
+     [
+      "crown:CL_Hub_Thrust_Strut_05B",
+      2.483,
+      "differential thrust 10 %"
+     ],
+     [
+      "rail:01",
+      2.308,
+      "engine-out, 3 of 4"
+     ],
+     [
+      "rail:00",
+      2.286,
+      "engine-out, 3 of 4"
+     ],
+     [
+      "rail:03",
+      2.198,
+      "engine-out, 3 of 4"
+     ],
+     [
+      "rail:02",
+      2.08,
+      "engine-out, 3 of 4"
+     ],
+     [
+      "trans:00",
+      2.078,
+      "engine-out, 3 of 4"
+     ],
+     [
+      "diag:00",
+      1.976,
+      "engine-out, 3 of 4"
+     ]
+    ],
+    "group_util": {
+     "ring": 2.5132,
+     "frame:00": 0.5515,
+     "trans:00": 2.0784,
+     "modframe:00": 2.6739,
+     "diag:00": 1.9756,
+     "rail:00": 2.2865,
+     "modframe:01": 0.2198,
+     "frame:01": 0.2738,
+     "diag:01": 1.3817,
+     "rail:01": 2.3076,
+     "modframe:02": 0.2762,
+     "frame:02": 0.415,
+     "diag:02": 0.363,
+     "rail:02": 2.0796,
+     "modframe:03": 0.3175,
+     "frame:03": 0.4458,
+     "diag:03": 0.3564,
+     "rail:03": 2.1976,
+     "modframe:04": 0.3274,
+     "frame:04": 0.3888,
+     "diag:04": 0.2496,
+     "rail:04": 0.852,
+     "modframe:05": 0.2857,
+     "frame:05": 0.4147,
+     "diag:05": 0.2437,
+     "rail:05": 0.8478,
+     "modframe:06": 0.39,
+     "frame:06": 0.4778,
+     "diag:06": 0.3669,
+     "rail:06": 1.5388,
+     "modframe:07": 0.3872,
+     "frame:07": 0.4044,
+     "diag:07": 0.7652,
+     "rail:07": 1.1189,
+     "modframe:08": 0.3195,
+     "frame:08": 0.421,
+     "diag:08": 0.2727,
+     "rail:08": 0.7415,
+     "modframe:09": 0.28,
+     "frame:09": 0.4423,
+     "diag:09": 0.5349,
+     "rail:09": 0.6599,
+     "modframe:10": 0.3294,
+     "frame:10": 0.4346,
+     "diag:10": 1.0152,
+     "rail:10": 0.5589,
+     "modframe:11": 0.439,
+     "frame:11": 0.5494,
+     "diag:11": 0.3051,
+     "rail:11": 0.5621,
+     "modframe:12": 0.4658,
+     "frame:12": 0.4994,
+     "diag:12": 0.2909,
+     "rail:12": 0.4786,
+     "modframe:13": 1.0595,
+     "frame:13": 0.4699,
+     "diag:13": 0.5563,
+     "rail:13": 0.3654,
+     "modframe:14": 0.5462,
+     "frame:14": 0.6895,
+     "diag:14": 0.6141,
+     "rail:14": 0.4679,
+     "pickup": 0.7122,
+     "spine": 1.7229,
+     "tie:03": 0.1944,
+     "tie:04": 0.4326,
+     "tie:05": 0.1297,
+     "tie:06": 0.1599,
+     "tie:07": 0.1994,
+     "tie:08": 52.5289,
+     "tie:09": 51.6201,
+     "tie:10": 30.5996,
+     "tie:11": 0.1306,
+     "tie:12": 0.7915,
+     "tie:13": 0.6114,
+     "tie:14": 0.4968,
+     "frame:15": 1.0089,
+     "keel:15": 1.0764,
+     "diag:15": 0.2664,
+     "frame:16": 1.0736,
+     "keel:16": 1.0413,
+     "diag:16": 0.887,
+     "frame:17": 0.9943,
+     "keel:17": 1.0526,
+     "diag:17": 0.9436,
+     "frame:18": 0.9465,
+     "keel:18": 0.9711,
+     "diag:18": 0.9134,
+     "frame:19": 0.9168,
+     "keel:19": 1.0174,
+     "diag:19": 0.4432,
+     "frame:20": 0.8579,
+     "keel:20": 0.3259,
+     "diag:20": 0.4126,
+     "frame:21": 0.2849,
+     "keel:21": 0.9801,
+     "diag:21": 0.2263,
+     "collar:15": 1.0794,
+     "collar:16": 0.2943,
+     "collar:17": 0.5875,
+     "collar:18": 0.1046,
+     "collar:19": 0.1988,
+     "collar:20": 0.2058,
+     "collar:21": 0.2326,
+     "collar:14": 0.5623,
+     "deck:15-s": 1.1636,
+     "deck:15-sf": 0.8693,
+     "deck:16-s": 0.9753,
+     "deck:16-sf": 1.1078,
+     "deck:17-s": 0.9129,
+     "deck:17-sf": 1.203,
+     "deck:18-s": 0.4958,
+     "deck:18-sf": 0.3557,
+     "deck:19-s": 1.0177,
+     "deck:19-sf": 0.5388,
+     "deck:20-s": 0.489,
+     "deck:20-sf": 0.3362,
+     "deck:15-t0": 0.6281,
+     "deck:15-t1": 0.796,
+     "deck:15-t4": 0.8748,
+     "deck:15-t3": 0.7347,
+     "deck:15-t2": 0.7452,
+     "deck:15-b0": 0.4538,
+     "deck:15-b1": 0.8786,
+     "deck:15-b4": 1.634,
+     "deck:15-b3": 0.6474,
+     "deck:15-b2": 0.8226,
+     "deck:15-v": 0.795,
+     "deck:15-d": 0.8741,
+     "guide:21-g0": 0.6174,
+     "guide:21-g1": 0.6645,
+     "guide:21-g4": 0.2618,
+     "guide:21-g3": 1.0221,
+     "guide:21-g2": 0.6461,
+     "deck:15-sr": 0.8773,
+     "guide:21-st": 0.9433,
+     "guide:21-tr": 0.7261,
+     "cone": 0.9245,
+     "tie:15": 0.2882,
+     "frame:16-hp": 0.8004,
+     "keel:16-hp": 0.8654,
+     "diag:16-hp": 0.9195,
+     "keel:17-hp": 0.983,
+     "diag:17-hp": 0.5319,
+     "deck:16-s-hp": 0.1685,
+     "deck:16-sf-hp": 0.9747,
+     "hard:SH-09": 0.0232,
+     "hard:SH-10": 0.0463,
+     "hard:SH-03": 0.9458,
+     "hard:SH-04": 0.2571,
+     "hard:SH-05": 0.1984,
+     "hard:SH-06": 0.0697,
+     "hard:SH-08": 0.138,
+     "crown:CL_N1_Cradle": 0.918,
+     "crown:CL_N2_Cradle": 0.8352,
+     "crown:CL_N3_Cradle": 1.1578,
+     "crown:CL_N4_Cradle": 0.9661,
+     "crown:CL_Hub_Thrust_Strut_00A": 1.111,
+     "crown:CL_Hub_Thrust_Strut_00B": 1.7554,
+     "crown:CL_Hub_Thrust_Strut_01A": 1.4271,
+     "crown:CL_Hub_Thrust_Strut_01B": 1.5711,
+     "crown:CL_Hub_Thrust_Strut_02A": 1.7336,
+     "crown:CL_Hub_Thrust_Strut_02B": 1.2695,
+     "crown:CL_Hub_Thrust_Strut_03A": 10.2679,
+     "crown:CL_Hub_Thrust_Strut_03B": 5.9446,
+     "crown:CL_Hub_Thrust_Strut_04A": 3.195,
+     "crown:CL_Hub_Thrust_Strut_04B": 1.8423,
+     "crown:CL_Hub_Thrust_Strut_05A": 2.8812,
+     "crown:CL_Hub_Thrust_Strut_05B": 2.4827,
+     "crown:CL_Hub_Thrust_Strut_06A": 1.7169,
+     "crown:CL_Hub_Thrust_Strut_06B": 2.6572,
+     "crown:CL_Hub_Thrust_Strut_07A": 3.6108,
+     "crown:CL_Hub_Thrust_Strut_07B": 3.9146,
+     "crown:CL_Hub_Thrust_Strut_08A": 1.3944,
+     "crown:CL_Hub_Thrust_Strut_08B": 1.5288,
+     "crown:CL_Hub_Thrust_Strut_09A": 3.4675,
+     "crown:CL_Hub_Thrust_Strut_09B": 3.9619,
+     "crown:CL_Hub_Thrust_Strut_10A": 2.8653,
+     "crown:CL_Hub_Thrust_Strut_10B": 2.6066,
+     "crown:CL_Hub_Thrust_Strut_11A": 3.4471,
+     "crown:CL_Hub_Thrust_Strut_11B": 6.3075,
+     "crown:CL_N1_Spoke_A": 0.7879,
+     "crown:CL_N1_Spoke_B": 0.7935,
+     "crown:CL_N2_Spoke_A": 0.8628,
+     "crown:CL_N2_Spoke_B": 0.9584,
+     "crown:CL_N3_Spoke_A": 1.0783,
+     "crown:CL_N3_Spoke_B": 1.1335,
+     "crown:CL_N4_Spoke_A": 0.691,
+     "crown:CL_N4_Spoke_B": 0.6761,
+     "crown:CL_Chord_N1_N2": 0.9699,
+     "crown:CL_Chord_N2_N4": 0.9114,
+     "crown:CL_Chord_N4_N3": 0.9888,
+     "crown:CL_Chord_N3_N1": 1.1602,
+     "crown:VAR_CT_N1_AFrame_A_TR02": 0.8968,
+     "crown:VAR_CT_N1_AFrame_A_AR02": 1.1158,
+     "crown:VAR_CT_N1_AFrame_B_TR01": 0.9153,
+     "crown:VAR_CT_N1_AFrame_B_AR01": 1.0261,
+     "crown:VAR_CT_N1_Flank_A_AR02": 0.8238,
+     "crown:VAR_CT_N1_Flank_B_AR00": 0.7529,
+     "crown:VAR_CT_N2_AFrame_A_TR05": 0.9644,
+     "crown:VAR_CT_N2_AFrame_A_AR05": 0.9225,
+     "crown:VAR_CT_N2_AFrame_B_TR04": 0.9883,
+     "crown:VAR_CT_N2_AFrame_B_AR04": 1.0693,
+     "crown:VAR_CT_N2_Flank_A_AR06": 0.7797,
+     "crown:VAR_CT_N2_Flank_B_AR04": 0.7872,
+     "crown:VAR_CT_N3_AFrame_A_AR10": 1.5417,
+     "crown:VAR_CT_N3_AFrame_A_TR09": 1.2277,
+     "crown:VAR_CT_N3_AFrame_B_TR10": 1.0445,
+     "crown:VAR_CT_N3_AFrame_B_AR10": 1.0048,
+     "crown:VAR_CT_N3_Flank_A_AR00": 0.8276,
+     "crown:VAR_CT_N3_Flank_B_AR10": 0.8933,
+     "crown:VAR_CT_N4_AFrame_A_TR08": 0.9622,
+     "crown:VAR_CT_N4_AFrame_A_AR08": 0.9135,
+     "crown:VAR_CT_N4_AFrame_B_AR08": 0.9842,
+     "crown:VAR_CT_N4_AFrame_B_TR09": 1.0419,
+     "crown:VAR_CT_N4_Flank_A_AR08": 0.7955,
+     "crown:VAR_CT_N4_Flank_B_AR05": 0.7721,
+     "crown:VAR_CT_AftRing_00": 0.799,
+     "crown:VAR_CT_Post_00": 0.7487,
+     "crown:VAR_CT_Diag_00": 1.0769,
+     "crown:VAR_CT_AftRing_01": 0.7674,
+     "crown:VAR_CT_Post_01": 1.1284,
+     "crown:VAR_CT_Diag_01": 0.9266,
+     "crown:VAR_CT_AftRing_02": 0.8187,
+     "crown:VAR_CT_Post_02": 0.6979,
+     "crown:VAR_CT_Diag_02": 0.8374,
+     "crown:VAR_CT_AftRing_03": 0.8238,
+     "crown:VAR_CT_Post_03": 0.8536,
+     "crown:VAR_CT_Diag_03": 0.9423,
+     "crown:VAR_CT_AftRing_04": 1.1164,
+     "crown:VAR_CT_Post_04": 0.6928,
+     "crown:VAR_CT_Diag_04": 1.6756,
+     "crown:VAR_CT_AftRing_05": 0.8772,
+     "crown:VAR_CT_Post_05": 0.7059,
+     "crown:VAR_CT_Diag_05": 0.9981,
+     "crown:VAR_CT_AftRing_06": 0.8974,
+     "crown:VAR_CT_Post_06": 0.8845,
+     "crown:VAR_CT_Diag_06": 0.8247,
+     "crown:VAR_CT_AftRing_07": 0.8336,
+     "crown:VAR_CT_Post_07": 0.9153,
+     "crown:VAR_CT_Diag_07": 0.9089,
+     "crown:VAR_CT_AftRing_08": 0.7745,
+     "crown:VAR_CT_Post_08": 0.729,
+     "crown:VAR_CT_Diag_08": 0.6328,
+     "crown:VAR_CT_AftRing_09": 0.9699,
+     "crown:VAR_CT_Post_09": 1.0969,
+     "crown:VAR_CT_Diag_09": 1.7032,
+     "crown:VAR_CT_AftRing_10": 0.8676,
+     "crown:VAR_CT_Post_10": 0.7122,
+     "crown:VAR_CT_Diag_10": 0.9556,
+     "crown:VAR_CT_AftRing_11": 0.8468,
+     "crown:VAR_CT_Post_11": 0.7966,
+     "crown:VAR_CT_Diag_11": 0.9735
+    }
+   },
+   "fda_operations": {
+    "util_hull_max": 1.2029830165105309,
+    "util_hull_governing": "deck:17-sf",
+    "governing_case": "steady + TVC z 2 %",
+    "governing_mode": "shell",
+    "util_crown_max": 0.9982545472931269,
+    "util_crown_governing": "crown:VAR_CT_N4_AFrame_B_TR09",
+    "strength_limit_MN": 38.321405512208614,
+    "aft_groups": {
+     "ring": 0.7911,
+     "frame:00": 0.2184,
+     "trans:00": 0.9356,
+     "diag:00": 0.7265,
+     "rail:00": 0.9012,
+     "pickup": 0.7122,
+     "collar:14": 0.4164
+    },
+    "over_1": [
+     [
+      "deck:17-sf",
+      1.203,
+      "steady + TVC z 2 %"
+     ],
+     [
+      "deck:15-s",
+      1.164,
+      "steady + TVC y 2 %"
+     ],
+     [
+      "deck:16-sf",
+      1.108,
+      "shutdown reversal"
+     ],
+     [
+      "keel:15",
+      1.076,
+      "shutdown reversal"
+     ],
+     [
+      "frame:16",
+      1.074,
+      "shutdown reversal"
+     ],
+     [
+      "keel:17",
+      1.052,
+      "steady x DLF 1.02"
+     ],
+     [
+      "keel:16",
+      1.041,
+      "steady x DLF 1.02"
+     ],
+     [
+      "deck:19-s",
+      1.018,
+      "steady x DLF 1.02"
+     ],
+     [
+      "frame:15",
+      1.009,
+      "shutdown reversal"
+     ]
+    ],
+    "group_util": {
+     "ring": 0.7911,
+     "frame:00": 0.2184,
+     "trans:00": 0.9356,
+     "modframe:00": 0.9518,
+     "diag:00": 0.7265,
+     "rail:00": 0.9012,
+     "modframe:01": 0.1664,
+     "frame:01": 0.1595,
+     "diag:01": 0.724,
+     "rail:01": 0.9628,
+     "modframe:02": 0.1474,
+     "frame:02": 0.1905,
+     "diag:02": 0.2026,
+     "rail:02": 0.9373,
+     "modframe:03": 0.1125,
+     "frame:03": 0.1381,
+     "diag:03": 0.1641,
+     "rail:03": 0.9459,
+     "modframe:04": 0.0839,
+     "frame:04": 0.0909,
+     "diag:04": 0.0738,
+     "rail:04": 0.4043,
+     "modframe:05": 0.0468,
+     "frame:05": 0.0665,
+     "diag:05": 0.066,
+     "rail:05": 0.4089,
+     "modframe:06": 0.0647,
+     "frame:06": 0.0882,
+     "diag:06": 0.1335,
+     "rail:06": 0.7742,
+     "modframe:07": 0.0692,
+     "frame:07": 0.0607,
+     "diag:07": 0.2192,
+     "rail:07": 0.5965,
+     "modframe:08": 0.055,
+     "frame:08": 0.0684,
+     "diag:08": 0.0745,
+     "rail:08": 0.4178,
+     "modframe:09": 0.0408,
+     "frame:09": 0.0746,
+     "diag:09": 0.1064,
+     "rail:09": 0.3831,
+     "modframe:10": 0.0586,
+     "frame:10": 0.0802,
+     "diag:10": 0.2325,
+     "rail:10": 0.3044,
+     "modframe:11": 0.0802,
+     "frame:11": 0.1074,
+     "diag:11": 0.0666,
+     "rail:11": 0.3854,
+     "modframe:12": 0.0951,
+     "frame:12": 0.0925,
+     "diag:12": 0.0676,
+     "rail:12": 0.3223,
+     "modframe:13": 0.2194,
+     "frame:13": 0.1771,
+     "diag:13": 0.2009,
+     "rail:13": 0.2574,
+     "modframe:14": 0.2866,
+     "frame:14": 0.5882,
+     "diag:14": 0.5559,
+     "rail:14": 0.2843,
+     "pickup": 0.7122,
+     "spine": 0.9723,
+     "tie:03": 0.0852,
+     "tie:04": 0.0435,
+     "tie:05": 0.0382,
+     "tie:06": 0.0571,
+     "tie:07": 0.0373,
+     "tie:08": 0.3788,
+     "tie:09": 0.2798,
+     "tie:10": 0.144,
+     "tie:11": 0.0513,
+     "tie:12": 0.0604,
+     "tie:13": 0.139,
+     "tie:14": 0.4387,
+     "frame:15": 1.0089,
+     "keel:15": 1.0764,
+     "diag:15": 0.2664,
+     "frame:16": 1.0736,
+     "keel:16": 1.0413,
+     "diag:16": 0.887,
+     "frame:17": 0.9943,
+     "keel:17": 1.0524,
+     "diag:17": 0.9436,
+     "frame:18": 0.9465,
+     "keel:18": 0.9711,
+     "diag:18": 0.8651,
+     "frame:19": 0.9165,
+     "keel:19": 0.9345,
+     "diag:19": 0.4272,
+     "frame:20": 0.8579,
+     "keel:20": 0.292,
+     "diag:20": 0.4126,
+     "frame:21": 0.2832,
+     "keel:21": 0.8693,
+     "diag:21": 0.2263,
+     "collar:15": 0.9119,
+     "collar:16": 0.2795,
+     "collar:17": 0.5875,
+     "collar:18": 0.102,
+     "collar:19": 0.1929,
+     "collar:20": 0.2058,
+     "collar:21": 0.2326,
+     "collar:14": 0.4164,
+     "deck:15-s": 1.1636,
+     "deck:15-sf": 0.8693,
+     "deck:16-s": 0.9753,
+     "deck:16-sf": 1.1078,
+     "deck:17-s": 0.9129,
+     "deck:17-sf": 1.203,
+     "deck:18-s": 0.4957,
+     "deck:18-sf": 0.3557,
+     "deck:19-s": 1.0177,
+     "deck:19-sf": 0.5388,
+     "deck:20-s": 0.2671,
+     "deck:20-sf": 0.3362,
+     "deck:15-t0": 0.6281,
+     "deck:15-t1": 0.796,
+     "deck:15-t4": 0.8465,
+     "deck:15-t3": 0.7162,
+     "deck:15-t2": 0.7452,
+     "deck:15-b0": 0.4538,
+     "deck:15-b1": 0.8786,
+     "deck:15-b4": 0.8795,
+     "deck:15-b3": 0.6441,
+     "deck:15-b2": 0.8226,
+     "deck:15-v": 0.795,
+     "deck:15-d": 0.8741,
+     "guide:21-g0": 0.6174,
+     "guide:21-g1": 0.6645,
+     "guide:21-g4": 0.1197,
+     "guide:21-g3": 0.9632,
+     "guide:21-g2": 0.6461,
+     "deck:15-sr": 0.8773,
+     "guide:21-st": 0.6729,
+     "guide:21-tr": 0.6506,
+     "cone": 0.9042,
+     "tie:15": 0.2882,
+     "frame:16-hp": 0.8004,
+     "keel:16-hp": 0.8654,
+     "diag:16-hp": 0.9185,
+     "keel:17-hp": 0.983,
+     "diag:17-hp": 0.5319,
+     "deck:16-s-hp": 0.1685,
+     "deck:16-sf-hp": 0.9747,
+     "hard:SH-09": 0.0231,
+     "hard:SH-10": 0.0463,
+     "hard:SH-03": 0.9458,
+     "hard:SH-04": 0.2571,
+     "hard:SH-05": 0.1984,
+     "hard:SH-06": 0.0697,
+     "hard:SH-08": 0.0777,
+     "crown:CL_N1_Cradle": 0.918,
+     "crown:CL_N2_Cradle": 0.8187,
+     "crown:CL_N3_Cradle": 0.8597,
+     "crown:CL_N4_Cradle": 0.9647,
+     "crown:CL_Hub_Thrust_Strut_00A": 0.6375,
+     "crown:CL_Hub_Thrust_Strut_00B": 0.8875,
+     "crown:CL_Hub_Thrust_Strut_01A": 0.8288,
+     "crown:CL_Hub_Thrust_Strut_01B": 0.9227,
+     "crown:CL_Hub_Thrust_Strut_02A": 0.937,
+     "crown:CL_Hub_Thrust_Strut_02B": 0.7336,
+     "crown:CL_Hub_Thrust_Strut_03A": 0.6692,
+     "crown:CL_Hub_Thrust_Strut_03B": 0.4424,
+     "crown:CL_Hub_Thrust_Strut_04A": 0.9441,
+     "crown:CL_Hub_Thrust_Strut_04B": 0.7009,
+     "crown:CL_Hub_Thrust_Strut_05A": 0.8759,
+     "crown:CL_Hub_Thrust_Strut_05B": 0.9019,
+     "crown:CL_Hub_Thrust_Strut_06A": 0.5545,
+     "crown:CL_Hub_Thrust_Strut_06B": 0.8102,
+     "crown:CL_Hub_Thrust_Strut_07A": 0.5766,
+     "crown:CL_Hub_Thrust_Strut_07B": 0.7559,
+     "crown:CL_Hub_Thrust_Strut_08A": 0.8971,
+     "crown:CL_Hub_Thrust_Strut_08B": 0.8986,
+     "crown:CL_Hub_Thrust_Strut_09A": 0.9629,
+     "crown:CL_Hub_Thrust_Strut_09B": 0.9784,
+     "crown:CL_Hub_Thrust_Strut_10A": 0.772,
+     "crown:CL_Hub_Thrust_Strut_10B": 0.6345,
+     "crown:CL_Hub_Thrust_Strut_11A": 0.6764,
+     "crown:CL_Hub_Thrust_Strut_11B": 0.8233,
+     "crown:CL_N1_Spoke_A": 0.6449,
+     "crown:CL_N1_Spoke_B": 0.6501,
+     "crown:CL_N2_Spoke_A": 0.8628,
+     "crown:CL_N2_Spoke_B": 0.8896,
+     "crown:CL_N3_Spoke_A": 0.7708,
+     "crown:CL_N3_Spoke_B": 0.9568,
+     "crown:CL_N4_Spoke_A": 0.691,
+     "crown:CL_N4_Spoke_B": 0.6754,
+     "crown:CL_Chord_N1_N2": 0.875,
+     "crown:CL_Chord_N2_N4": 0.8822,
+     "crown:CL_Chord_N4_N3": 0.9888,
+     "crown:CL_Chord_N3_N1": 0.9182,
+     "crown:VAR_CT_N1_AFrame_A_TR02": 0.8968,
+     "crown:VAR_CT_N1_AFrame_A_AR02": 0.8995,
+     "crown:VAR_CT_N1_AFrame_B_TR01": 0.9153,
+     "crown:VAR_CT_N1_AFrame_B_AR01": 0.933,
+     "crown:VAR_CT_N1_Flank_A_AR02": 0.8238,
+     "crown:VAR_CT_N1_Flank_B_AR00": 0.7529,
+     "crown:VAR_CT_N2_AFrame_A_TR05": 0.8886,
+     "crown:VAR_CT_N2_AFrame_A_AR05": 0.9008,
+     "crown:VAR_CT_N2_AFrame_B_TR04": 0.9343,
+     "crown:VAR_CT_N2_AFrame_B_AR04": 0.9621,
+     "crown:VAR_CT_N2_Flank_A_AR06": 0.6929,
+     "crown:VAR_CT_N2_Flank_B_AR04": 0.76,
+     "crown:VAR_CT_N3_AFrame_A_AR10": 0.9742,
+     "crown:VAR_CT_N3_AFrame_A_TR09": 0.9164,
+     "crown:VAR_CT_N3_AFrame_B_TR10": 0.8962,
+     "crown:VAR_CT_N3_AFrame_B_AR10": 0.9313,
+     "crown:VAR_CT_N3_Flank_A_AR00": 0.7451,
+     "crown:VAR_CT_N3_Flank_B_AR10": 0.786,
+     "crown:VAR_CT_N4_AFrame_A_TR08": 0.9394,
+     "crown:VAR_CT_N4_AFrame_A_AR08": 0.9135,
+     "crown:VAR_CT_N4_AFrame_B_AR08": 0.9137,
+     "crown:VAR_CT_N4_AFrame_B_TR09": 0.9983,
+     "crown:VAR_CT_N4_Flank_A_AR08": 0.7955,
+     "crown:VAR_CT_N4_Flank_B_AR05": 0.7669,
+     "crown:VAR_CT_AftRing_00": 0.799,
+     "crown:VAR_CT_Post_00": 0.7487,
+     "crown:VAR_CT_Diag_00": 0.7869,
+     "crown:VAR_CT_AftRing_01": 0.7674,
+     "crown:VAR_CT_Post_01": 0.8986,
+     "crown:VAR_CT_Diag_01": 0.92,
+     "crown:VAR_CT_AftRing_02": 0.8093,
+     "crown:VAR_CT_Post_02": 0.6716,
+     "crown:VAR_CT_Diag_02": 0.6841,
+     "crown:VAR_CT_AftRing_03": 0.8238,
+     "crown:VAR_CT_Post_03": 0.6005,
+     "crown:VAR_CT_Diag_03": 0.8952,
+     "crown:VAR_CT_AftRing_04": 0.7499,
+     "crown:VAR_CT_Post_04": 0.5512,
+     "crown:VAR_CT_Diag_04": 0.9589,
+     "crown:VAR_CT_AftRing_05": 0.8772,
+     "crown:VAR_CT_Post_05": 0.7014,
+     "crown:VAR_CT_Diag_05": 0.8944,
+     "crown:VAR_CT_AftRing_06": 0.8738,
+     "crown:VAR_CT_Post_06": 0.6456,
+     "crown:VAR_CT_Diag_06": 0.8062,
+     "crown:VAR_CT_AftRing_07": 0.829,
+     "crown:VAR_CT_Post_07": 0.9004,
+     "crown:VAR_CT_Diag_07": 0.9089,
+     "crown:VAR_CT_AftRing_08": 0.7596,
+     "crown:VAR_CT_Post_08": 0.7234,
+     "crown:VAR_CT_Diag_08": 0.6328,
+     "crown:VAR_CT_AftRing_09": 0.8202,
+     "crown:VAR_CT_Post_09": 0.8453,
+     "crown:VAR_CT_Diag_09": 0.8573,
+     "crown:VAR_CT_AftRing_10": 0.8676,
+     "crown:VAR_CT_Post_10": 0.4799,
+     "crown:VAR_CT_Diag_10": 0.9556,
+     "crown:VAR_CT_AftRing_11": 0.8468,
+     "crown:VAR_CT_Post_11": 0.7966,
+     "crown:VAR_CT_Diag_11": 0.9735
+    }
+   },
+   "stability": [
+    {
+     "left": 1.0,
+     "lam_static": 1.9719063660129907,
+     "lam_follower": 3.0263100898358974,
+     "f1_Hz": 0.06819505917148588
+    },
+    {
+     "left": 0.75,
+     "lam_static": 2.3499062710907315,
+     "lam_follower": 3.5606946734245857,
+     "f1_Hz": 0.0691055230058616
+    },
+    {
+     "left": 0.5,
+     "lam_static": 2.798673951392994,
+     "lam_follower": 4.395340404147282,
+     "f1_Hz": 0.07055723357706373
+    },
+    {
+     "left": 0.25,
+     "lam_static": 3.270899460185319,
+     "lam_follower": 5.706740148738027,
+     "f1_Hz": 0.07327334497638181
+    },
+    {
+     "left": 0.0,
+     "lam_static": 3.6444564700126643,
+     "lam_follower": 5.32519297725521,
+     "f1_Hz": 0.08027948892430822
+    }
+   ],
+   "lam_min": 1.9719063660129907,
+   "f1_full_Hz": 0.06819505917148588,
+   "robust_lambda_limit_MN": 41.32040157872676,
+   "node_loads": {
+    "steady": {
+     "tr_node_peak_MN": 7.863476821386053,
+     "tr_node_mean_MN": 2.987899992430207,
+     "peak_to_mean": 2.6317737679668114,
+     "engine_axial_rel_ring_mm": {
+      "1": 181.44871242213787,
+      "2": 185.7809655116591,
+      "3": 187.41270081698417,
+      "4": 164.51075250040955
+     },
+     "engine_lateral_mm": {
+      "1": 71.82701929882874,
+      "2": 30.38630846860139,
+      "3": 73.30663778580329,
+      "4": 33.88345207615406
+     }
+    },
+    "engine_out": {
+     "tr_node_peak_MN": 14.256414968786187,
+     "tr_node_mean_MN": 4.595022554348578,
+     "peak_to_mean": 3.1025778002535347,
+     "engine_axial_rel_ring_mm": {
+      "1": -1070.1969756135197,
+      "2": 196.25304921234203,
+      "3": 207.91852361342916,
+      "4": 1213.8984398495284
+     },
+     "engine_lateral_mm": {
+      "1": 1353.9864525258733,
+      "2": 1597.2313946906468,
+      "3": 1060.243756151691,
+      "4": 1359.4072627650019
+     }
+    }
+   },
+   "field_case": {
+    "steady": {
+     "ring": 0.6453339582849613,
+     "trans:00": 0.7546314887976312,
+     "pickup": 0.42724905084402665,
+     "crown": 0.8984185074315428
+    },
+    "steady_plus_field": {
+     "ring": 0.6355714027459236,
+     "trans:00": 0.7542077380277741,
+     "pickup": 0.4200075104093857,
+     "crown": 0.9307598222618545
+    }
+   },
+   "seconds": 260.8288185596466
+  }
+ },
+ "seconds": 1163.0955290794373
+}
