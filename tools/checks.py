@@ -376,13 +376,52 @@ def stale_stages(root, loop, stage_scripts, skipped, g=None):
     return [n for n in skipped if recorded.get(n) != stage_inputs(root, stage_scripts[n], g)]
 
 
-def run_tests(root, names):
-    """Run the named test modules (tools/testrun.py: every core, one spec validation); returns the unittest-style exit code."""
+def own_tests(result):
+    """Tier one of `checks --run`: the changed Python modules' own test files (tests/test_<stem>.py) and changed test files, limited to the
+    selection. Empty when nothing maps (an unplaced, data or documentation change), so the run stays one tier."""
+    selected = set(result['tests']); own = set()
+    for rel in result['changed']:
+        p = Path(rel)
+        if p.suffix == '.py':
+            name = p.stem if p.parts[0] == 'tests' else f'test_{p.stem}'
+            if name in selected:
+                own.add(name)
+    return sorted(own)
+
+
+def tree_identity(root):
+    """What the tests can read that a developer edits: HEAD, the working-tree diff against it and the untracked files. Ignored files
+    (runs/, caches) are left out, as changed_paths leaves them out. Changes whenever a tracked or untracked file changes."""
+    git = lambda *a: subprocess.check_output(['git', '-C', str(root), *a])
+    import hashlib
+    h = hashlib.sha256(git('rev-parse', 'HEAD') + git('diff', '--binary', 'HEAD'))
+    for rel in sorted(git('ls-files', '-o', '--exclude-standard', '-z').split(b'\0')):
+        f = Path(root)/rel.decode()
+        if rel and f.is_file():
+            h.update(rel + b'\0' + hashlib.sha256(f.read_bytes()).digest())
+    return h.hexdigest()
+
+
+def run_tests(root, names, first=()):
+    """Run the named test modules (tools/testrun.py: every core, one spec validation); returns the unittest-style exit code.
+
+    `first` (own_tests: the changed modules' own tests) is dispatched before the rest and its verdict printed as soon as it ends
+    (iteration-cost study, #86/#87). The same modules run once each in the same process, so the exit code equals a run without it. If a
+    tracked or untracked file changed while the tests ran, their results describe no single tree and are not reused: the selection runs
+    again once, as one tier, and that run's exit code is returned."""
     if not names:
         return 0
+    first = [n for n in first if n in names]
     argv = [sys.executable, Path(__file__).resolve().parent/'testrun.py', '--root', root, *names]
-    return subprocess.call(argv, cwd=root)
-
+    if first and len(first) < len(names):
+        argv[4:4] = [x for n in first for x in ('--first', n)]
+    before = tree_identity(root)
+    code = subprocess.call(argv, cwd=root)
+    if tree_identity(root) != before:
+        sys.stderr.write('checks: files changed while the tests ran, so this result is not reused; running the selection again\n')
+        sys.stderr.flush()
+        code = subprocess.call([sys.executable, Path(__file__).resolve().parent/'testrun.py', '--root', root, *names], cwd=root)
+    return code
 
 if __name__ == '__main__':
     print(json.dumps(plan(paths=sys.argv[1:] or None), indent=1))

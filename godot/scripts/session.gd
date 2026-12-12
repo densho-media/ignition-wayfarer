@@ -1,0 +1,179 @@
+extends Node
+## WF-5 (#89): the one ship session the visitor's perspectives share (autoload WfSession). The walk (interior) and EVA Operations
+## (exterior) are separate scenes of one package; this node outlives the scene change, so both read the same:
+##  - clock: ship time since boarding, seconds. It runs in both perspectives, survives a switch and, in the browser, a reload of the
+##    page (sessionStorage), so a visitor who steps outside and back finds the time moved on, not reset.
+##  - component IDs: where the visitor is, as the component ID (and export node WF_...) of the nearest part of the one exported
+##    ship, resolved against the same manifest in either perspective.
+##  - loading: the ship scene and its manifest are loaded once, on the first perspective that needs them, and kept while the session
+##    lives; each perspective's own scene and characters are loaded when it opens and freed when it closes. Every load is timed.
+## Presentation and session plumbing only: no spacecraft fact is computed here (positions, IDs and labels come from the package).
+
+const SHIP := "res://generated/wayfarer_docked.glb"
+const MANIFEST := "res://generated/manifest_docked.json"
+const SCENES := {"interior": "res://scenes/excursion.tscn", "exterior": "res://scenes/eva_ops.tscn"}
+const STORE := "wayfarerSession"        # sessionStorage key (web): the clock, place and switches survive a page reload
+const PUBLISH_S := 2.0                  # window.wayfarerSession and the place lookup, every two seconds (a ~6k-part scan)
+const SCHEMA := 1
+const NOT_A_PLACE := ["character", "drone_proxy"]   # the visitor's own body and the drones move with them: never "where" they are
+
+var clock_s := 0.0                      # ship time since boarding (s), shared by every perspective
+var perspective := ""                   # "interior" | "exterior" | "" before the first scene reports
+var switches: Array = []                # [{from, to, clock_s, ms}] one per perspective change, ms = request to the new scene ready
+var loads: Array = []                   # [{what, ms, reused}] the shared ship resources: loaded once, reused afterwards
+var place := {}                         # {id, label, perspective, clock_s}: the nearest exported part to the visitor
+var arrived_from := {}                  # the place the last perspective was left from (the new perspective names it on arrival)
+var restored := false                   # the clock came back from the page's session store (a reload)
+
+var _ship: PackedScene
+var _manifest := {}
+var _labels := {}                       # export node (WF_...) -> [component ID, zone, assembly] from the manifest (places only)
+var _index: Array = []                  # [[Node3D, local centre]] the exported parts of the current perspective's ship instance
+var locate_ms := 0.0                    # the last place lookup's cost
+var _locator := Callable()              # the current perspective: returns the visitor's world position
+var _switch_t0 := -1
+var _switch_from := ""
+var _since_publish := 0.0
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	_restore()
+
+func _physics_process(dt: float) -> void:
+	clock_s += dt
+
+func _process(dt: float) -> void:
+	_since_publish += dt
+	if _since_publish >= PUBLISH_S:
+		_since_publish = 0.0
+		_locate()
+		publish()
+
+## The ship scene of the package, loaded on first use and kept for the session (the other perspective reuses it).
+func ship_scene() -> PackedScene:
+	if _ship != null:
+		_note({"what": "ship", "ms": 0, "reused": true})
+		return _ship
+	if not ResourceLoader.exists(SHIP):
+		return null
+	var t0 := Time.get_ticks_usec()
+	_ship = load(SHIP)
+	_note({"what": "ship", "ms": roundi((Time.get_ticks_usec() - t0) / 1000.0), "reused": false})
+	return _ship
+
+## The export manifest, parsed once for the session.
+func manifest() -> Dictionary:
+	if not _manifest.is_empty():
+		_note({"what": "manifest", "ms": 0, "reused": true})
+		return _manifest
+	if not FileAccess.file_exists(MANIFEST):
+		return {}
+	var t0 := Time.get_ticks_usec()
+	var m = JSON.parse_string(FileAccess.get_file_as_string(MANIFEST))
+	_manifest = m if m is Dictionary else {}
+	for r in _manifest.get("nodes", []):
+		if str(r.get("kind", "")) in NOT_A_PLACE:
+			continue
+		var lin: Array = r.get("lineage", [])
+		_labels[str(r.get("node", ""))] = [str(r.get("component_id", r.get("source_name", ""))), str(r.get("zone", "")),
+			str(lin[0]).trim_prefix("Assembly_") if not lin.is_empty() else ""]
+	_note({"what": "manifest", "ms": roundi((Time.get_ticks_usec() - t0) / 1000.0), "reused": false})
+	return _manifest
+
+func _note(rec: Dictionary) -> void:
+	loads.append(rec)
+	loads = loads.slice(-20)
+
+## A perspective has opened: it names itself, its ship instance (for the component index) and how to find the visitor.
+func enter(name: String, ship: Node, locator: Callable) -> void:
+	if perspective != "" and perspective != name and not place.is_empty():
+		arrived_from = place.duplicate()
+	perspective = name
+	_locator = locator
+	_index.clear()
+	if ship != null:
+		_collect(ship)
+	if _switch_t0 >= 0:
+		switches.append({"from": _switch_from, "to": name, "clock_s": snappedf(clock_s, 0.01),
+			"ms": roundi((Time.get_ticks_usec() - _switch_t0) / 1000.0)})
+		switches = switches.slice(-20)
+		_switch_t0 = -1
+	_locate()
+	publish()
+
+## Change perspective (the walk's Outside, EVA's Inside): the session, its clock and the loaded ship stay; the scene changes.
+func switch(to: String) -> void:
+	if not SCENES.has(to) or to == perspective:
+		return
+	_locate()
+	_switch_from = perspective
+	_switch_t0 = Time.get_ticks_usec()
+	_locator = Callable()
+	_index.clear()
+	WfWebPage.scene(to)
+	# deferred: a switch arrives inside the old scene's input handler, which still marks the event handled after this returns
+	get_tree().change_scene_to_file.call_deferred(SCENES[to])
+
+## The line a perspective shows on arrival: the shared clock and the part the visitor came from, by its export ID.
+func arrival_line() -> String:
+	var t := "Ship time %s." % clock_text()
+	if not arrived_from.is_empty():
+		t += " You left the %s at %s (%s, %s)." % ["walk" if arrived_from.get("perspective") == "interior" else "spacewalk",
+			str(arrived_from.get("id", "")), str(arrived_from.get("assembly", "")).to_lower().replace("_", " "),
+			str(arrived_from.get("zone", "")).to_lower().replace("_", " ")]
+	return t
+
+func clock_text() -> String:
+	var s := int(clock_s)
+	return "%02d:%02d:%02d" % [s / 3600, (s / 60) % 60, s % 60]
+
+func component(node: String) -> Array:
+	return _labels.get(node, [node, "", ""])
+
+func _collect(n: Node) -> void:
+	for c in n.get_children():
+		if c is Node3D and _labels.has(String(c.name)):
+			_index.append([c, (c as MeshInstance3D).get_aabb().get_center() if c is MeshInstance3D else Vector3.ZERO])
+		_collect(c)
+
+func _locate() -> void:
+	if not _locator.is_valid() or _index.is_empty():
+		return
+	var p = _locator.call()
+	if not p is Vector3:
+		return
+	var t0 := Time.get_ticks_usec()
+	var best: Node3D = null
+	var bd := INF
+	for e in _index:
+		var n = e[0]
+		if not is_instance_valid(n) or not (n as Node3D).is_inside_tree():
+			continue
+		var d := ((n as Node3D).global_transform * (e[1] as Vector3)).distance_squared_to(p)
+		if d < bd:
+			bd = d
+			best = n
+	if best != null:
+		var node := String(best.name)
+		var c := component(node)
+		place = {"node": node, "id": c[0], "zone": c[1], "assembly": c[2], "perspective": perspective,
+			"clock_s": snappedf(clock_s, 0.01), "distance_m": snappedf(sqrt(bd), 0.01)}
+	locate_ms = (Time.get_ticks_usec() - t0) / 1000.0
+
+## window.wayfarerSession for the page and the checks, and the page's session store (the clock and place outlive a reload).
+func publish() -> void:
+	var rec := {"schema": SCHEMA, "clock_s": snappedf(clock_s, 0.01), "perspective": perspective, "place": place,
+		"arrived_from": arrived_from, "switches": switches, "loads": loads, "restored": restored, "parts": _index.size(), "locate_ms": snappedf(locate_ms, 0.1)}
+	WfWebPage.publish("wayfarerSession", rec)
+	if OS.has_feature("web") and Engine.has_singleton("JavaScriptBridge"):
+		var keep := JSON.stringify({"schema": SCHEMA, "clock_s": rec["clock_s"], "place": place, "switches": switches.size()})
+		JavaScriptBridge.eval("try { sessionStorage.setItem(%s, %s); } catch (e) {}" % [JSON.stringify(STORE), JSON.stringify(keep)], true)
+
+func _restore() -> void:
+	if not (OS.has_feature("web") and Engine.has_singleton("JavaScriptBridge")):
+		return
+	var raw = JavaScriptBridge.eval("(function () { try { return sessionStorage.getItem(%s) || ''; } catch (e) { return ''; } })()" % JSON.stringify(STORE), true)
+	var d = JSON.parse_string(str(raw)) if raw != null and str(raw) != "" else null
+	if d is Dictionary and int(d.get("schema", 0)) == SCHEMA:
+		clock_s = maxf(0.0, float(d.get("clock_s", 0.0)))
+		restored = true

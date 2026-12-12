@@ -80,10 +80,10 @@ const GODOT_THREADS_ENABLED = $GODOT_THREADS_ENABLED;
   const EXPERIENCES = {
     interior: { title: 'EXPLORE INTERIOR', back: '../interior/', hash: '#interior',
                 hint: 'First you choose your own keys for walking, running and jumping; they are kept in this browser. Click the view to look. The goal at the top left says what to do next, with your keys; Controls (bottom left) shows and changes them.',
-                touch: 'Touch controls: the left thumb walks, the right thumb looks, buttons appear when they can act. ? explains them.' },
+                touch: 'Touch controls: the left thumb walks, the right thumb looks, buttons appear when they can act. Outside (top) steps out in the same session; ? explains them.' },
     exterior: { title: 'EXPLORE EXTERIOR', back: '../exterior/', hash: '#exterior',
                 hint: 'Your walking keys from Explore Interior carry over; you choose the keys still missing (turning and the magnetic boots). The key list on screen shows your keys; Controls (bottom left) shows and changes them.',
-                touch: 'Touch controls: the left stick thrusts (or walks on the boots), the right stick turns, buttons appear when they can act; More holds the rest.' },
+                touch: 'Touch controls: the left stick thrusts (or walks on the boots), the right stick turns, buttons appear when they can act; Inside (top) returns to the walk in the same session; More holds the rest.' },
   };
   const touchFirst = matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches;
   const experienceOf = h => /eva|exterior/i.test(h || '') ? 'exterior' : 'interior';

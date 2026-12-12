@@ -817,7 +817,7 @@ const TOUCH_LABELS := {"ui.confirm": "Next", "ui.codex": "Help", "player.move_fo
 	"player.move_left": "stick left", "player.move_right": "stick right", "player.grab": "Grab", "player.release": "Release",
 	"player.push": "Push off", "ship.map": "Map", "ship.card": "Systems", "demo.pause": "Pause", "demo.autoplay": "Auto",
 	"demo.occupants": "Occupant", "body.view": "View", "body.drop_tool": "Drop", "exc.use": "Use", "exc.ops": "Ops", "exc.view": "View",
-	"exc.map": "Map",
+	"exc.map": "Map", "exc.eva": "Outside",
 	# MOB-002 Explore Exterior: the left stick translates (shared moves), the right stick turns, buttons for the rest
 	"evaops.fwd": "stick up", "evaops.back": "stick down", "evaops.left": "stick left", "evaops.right": "stick right",
 	"evaops.up": "Up", "evaops.down": "Down", "evaops.pitch_up": "turn stick up", "evaops.pitch_down": "turn stick down",
@@ -827,7 +827,7 @@ const TOUCH_LABELS := {"ui.confirm": "Next", "ui.codex": "Help", "player.move_fo
 	"evaops.tether": "Tether", "evaops.push": "Push off", "evaops.boots": "Boots", "evaops.dock": "Dock", "evaops.autopilot": "Drone mode",
 	"evaops.arms": "Arms", "evaops.gripper": "Gripper", "evaops.interact": "Use", "evaops.help": "Call drone", "evaops.frame": "More > Drift / burn",
 	"evaops.training": "More > Training", "evaops.scenario": "More > First Flight", "evaops.reset": "More > Reset", "evaops.checkpoint": "More > Checkpoint",
-	"evaops.fault": "More > Valve fault", "evaops.exit": "More > Back to the walk"}
+	"evaops.fault": "More > Valve fault", "evaops.exit": "Inside"}
 
 static func describe(d: Dictionary) -> String:
 	match str(d.t):

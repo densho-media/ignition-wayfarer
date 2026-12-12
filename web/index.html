@@ -38,7 +38,7 @@
         <strong><svg class="wos-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3.5" width="12" height="17" rx="5"/><circle cx="12" cy="12" r="2.2"/><path d="M3.5 20.5h17"/></svg>Walk inside</strong>
         <span class="l">Walk the rotating habitat ring in half Earth gravity.</span>
         <span class="act">Enter the ship <svg class="wos-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        <span class="meta" id="interior-meta"><span class="wos-av-d" aria-hidden="true"></span><span>Interactive · keyboard and mouse or touch</span></span></span></a></li>
+        <span class="meta" id="interior-meta"><span class="wos-av-d" aria-hidden="true"></span><span>Interactive · touch or keyboard · inside and out in one session</span></span></span></a></li>
       <li><a class="wos-card" href="exterior/" id="go-exterior" data-av="live"><!--wos:thumb exterior--><span class="wos-card-b">
         <strong><svg class="wos-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9.5" r="6"/><rect x="8.5" y="7.5" width="7" height="4.5" rx="2"/><path d="M5 20.5c.6-3 2.2-4.6 4-5.2M19 20.5c-.6-3-2.2-4.6-4-5.2"/></svg>Go outside</strong>
         <span class="l">Fly along the hull on a training spacewalk.</span>
@@ -86,7 +86,7 @@ fetch('release.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).t
   // Each card says what it is: interactive (with its download), reading, or not in this release. A card never promises an action it
   // cannot give: without the play package the Interior and Exterior cards say so and offer the description instead of a start.
   // (No WebGL probe here: the Overview creates no graphics context; the launch page checks the device before Start.)
-  for (const [id, what] of [['interior', 'keyboard and mouse or touch'], ['exterior', 'training simulation']]) {
+  for (const [id, what] of [['interior', 'touch or keyboard · inside and out in one session'], ['exterior', 'training simulation']]) {
     const card = document.getElementById('go-' + id), line = card.querySelector('.meta > span:last-child'), act = card.querySelector('.act');
     if (!p?.download_bytes) {
       card.dataset.av = 'none'; line.textContent = 'Not in this release · the page describes it';

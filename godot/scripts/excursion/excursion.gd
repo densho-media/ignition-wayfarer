@@ -178,14 +178,14 @@ func _ready() -> void:
 		layer.add_child(missing)
 		add_child(layer)
 		return
-	manifest = JSON.parse_string(FileAccess.get_file_as_string("res://generated/manifest_docked.json"))
+	manifest = WfSession.manifest()                  # WF-5: parsed once per session, shared with EVA Operations
 	rig = JSON.parse_string(FileAccess.get_file_as_string("res://generated/wf_sim_rig.json"))
 	dyn = rig["dynamics"]
 	stages = dyn["stages"]
 	if not stages.has("boarding") or not stages.has("circuit") or not stages.has("access_b"):
 		push_error("EXC-001: the rig carries no excursion stages (contract 43); run runtime-export")
 		return
-	ship = load("res://generated/wayfarer_docked.glb").instantiate()
+	ship = WfSession.ship_scene().instantiate()      # WF-5: the session's one ship scene (loaded once, reused by every perspective)
 	add_child(ship)
 	WfProductionLayer.apply(ship, manifest)
 	WfFractalShield.apply(ship, manifest.get("look", {}).get("exterior", {}).get("grammar", {}).get("fractal_shield", {}))
@@ -258,6 +258,9 @@ func _ready() -> void:
 	WfInput.touch_provider = touch_state            # MOB-001: the stick, the look drag and the contextual buttons on a touch device
 	tree_exiting.connect(func(): WfInput.touch_provider = Callable(); WfInput.release_touch())
 	WfWebPage.scene("interior")
+	WfSession.enter("interior", ship, func(): return actor.global_position if is_instance_valid(actor) else null)
+	if not WfSession.arrived_from.is_empty():
+		say(WfSession.arrival_line())
 	WfInput.begin("interior")                        # CTRL-001: the controls setup opens first if Move forward, run or jump has no key yet
 	print("WF_EXCURSION ready")                      # the web check waits for this line
 	if "--check-excursion" in OS.get_cmdline_user_args():
@@ -693,8 +696,7 @@ func _unhandled_input(e: InputEvent) -> void:
 		"exc.jump": jump_queued = true
 		"exc.reset": training_reset()
 		"exc.eva":
-			WfWebPage.scene("exterior")
-			get_tree().change_scene_to_file("res://scenes/eva_ops.tscn")
+			WfSession.switch("exterior")             # WF-5: one session; the clock, the loaded ship and the place carry over
 		"exc.map":
 			if ring_map != null:
 				if map_hidden_by_page:
@@ -1956,7 +1958,7 @@ func touch_state() -> Dictionary:
 	if move == "LINE" and line.id == "BOARD" and ls > float(hatch["OUTER_HATCH"]["gate"][1]) and not ctl.busy():
 		acts.append(["exc.ops", "Ops · undock" if ctl.mode == "DOCKED" else "Ops · dock", "game"])
 	acts.append(["exc.view", "View", "nav"])
-	return {"move": "1d" if move == "LINE" else "2d", "look": true, "actions": acts, "utility": [["exc.map", "Map"]],
+	return {"move": "1d" if move == "LINE" else "2d", "look": true, "actions": acts, "utility": [["exc.map", "Map"], ["exc.eva", "Outside"]],
 		"stick_hint": ("climb / down" if on_ladder() else "up / down") if move == "LINE" else "move · rim runs",
 		"probe": touch_probe, "panels": [hud_goal, hud_prompt, ring_map] + ([_page()] if _page() != null else [])}
 
