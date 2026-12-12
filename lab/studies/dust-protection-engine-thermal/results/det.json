@@ -1,0 +1,2051 @@
+{
+ "study": "lab/studies/dust-protection-engine-thermal (DUST-7, issue #78, program #61)",
+ "contract": "WF_DUST7_ENGINE_THERMAL",
+ "status": "STUDY; nothing promoted; zero protection credit for plume, curtain, fields; every flux a bounded screen",
+ "model_base": {
+  "dws": "f14e305bf64a351b",
+  "dpa2": "1d355552535d58b4",
+  "fiji_crown": "3940e6e3b638701d",
+  "fda5": "1ae0a9913015c93a"
+ },
+ "params": {
+  "curtain_tau": {
+   "value": 7.5,
+   "cls": "MODEL",
+   "note": "FT-13 curtain optical depth (FDA-5 radiation ledger); SPECULATIVE premise, Track F only"
+  },
+  "trip_s": {
+   "value": 1.4,
+   "cls": "MODEL",
+   "note": "curtain-loss transient the FDA-5 shield ring is rated for (trip to shutdown)"
+  },
+  "rim_T_K": {
+   "value": 3000.0,
+   "cls": "MODEL",
+   "note": "crown and shield rim radiators (fiji_crown.py, FDA-5)"
+  },
+  "rim_eps": {
+   "value": 0.85,
+   "cls": "ESTIMATE",
+   "note": "rim and fin envelope emissivity (refractory, roughened)"
+  },
+  "blade_T_K": {
+   "value": 943.0,
+   "cls": "MODEL",
+   "note": "DUST-5 Stern Brow segment temperature from the HOT blades alone (dws.json radiator)"
+  },
+  "ceiling_K": {
+   "value": 2400.0,
+   "cls": "MODEL",
+   "note": "the program 2,400 K ceiling: no new part may need a hotter one"
+  },
+  "cc_cp": {
+   "value": 1400.0,
+   "cls": "ESTIMATE",
+   "note": "C/C specific heat near 1,500 K, J/kg K (carbon, handbook class)"
+  },
+  "bumper_kg_m2": {
+   "value": 0.35,
+   "cls": "MODEL",
+   "note": "DUST-5 Stern Brow bumper areal mass"
+  },
+  "cowl_kg_m2": {
+   "value": 48.0,
+   "cls": "MODEL",
+   "note": "DUST-5 cowl armour: 26.6 mm C/C at 1,800 kg/m3"
+  },
+  "pvdf_melt_K": {
+   "value": 450.0,
+   "cls": "ESTIMATE",
+   "note": "PVDF melting point about 177 C (polymer handbook); the Strike Net film (DUST-5 tile_kg note)"
+  },
+  "cfrp_limit_K": {
+   "value": 450.0,
+   "cls": "ESTIMATE",
+   "note": "epoxy CFRP service ceiling about 180 C; polyimide CFRP about 590 K"
+  },
+  "csic_E": {
+   "value": 90000000000.0,
+   "cls": "ESTIMATE",
+   "note": "C/SiC tube modulus, Pa (ceramic-matrix composite class, usable above 1,500 K in vacuum)"
+  },
+  "csic_rho": {
+   "value": 2000.0,
+   "cls": "ESTIMATE",
+   "note": "C/SiC density, kg/m3"
+  },
+  "csic_cte": {
+   "value": 3e-06,
+   "cls": "ESTIMATE",
+   "note": "C/SiC in-plane CTE, 1/K"
+  },
+  "cc_cte": {
+   "value": 1e-06,
+   "cls": "ESTIMATE",
+   "note": "C/C in-plane CTE, 1/K"
+  },
+  "cryo_jacket_eps": {
+   "value": 0.1,
+   "cls": "ESTIMATE",
+   "note": "L4 cryostat outer jacket emissivity (polished metal / outer MLI layer)"
+  },
+  "mli_pass": {
+   "value": 0.002,
+   "cls": "ESTIMATE",
+   "note": "share of the heat on the jacket that reaches the cold mass through good MLI and intercepts (order of magnitude)"
+  },
+  "plume_len_m": {
+   "value": 40.0,
+   "cls": "PROTOTYPE",
+   "note": "plume line source length aft of the L4 plane for the view screen (emission per metre uniform)"
+  },
+  "grain_um": {
+   "value": 100.0,
+   "cls": "PROTOTYPE",
+   "note": "grain diameter for the exhaust-crossing screen"
+  },
+  "n_column": {
+   "value": 240000,
+   "cls": "CANDIDATE",
+   "note": "Monte Carlo rays from the plasma column (seeded)"
+  },
+  "n_rim": {
+   "value": 120000,
+   "cls": "CANDIDATE",
+   "note": "rays from each rim radiator"
+  },
+  "n_plume": {
+   "value": 120000,
+   "cls": "CANDIDATE",
+   "note": "rays from the plume line source"
+  }
+ },
+ "power": {
+  "column_trackF_W": 23713492370.088367,
+  "column_trackR_W": 42875000000000.0,
+  "fusion_TW": 1271.382245914561,
+  "photons_TW": 171.5,
+  "neutrons_TW": 9.5,
+  "curtain_transmission": 0.0005530843701478336,
+  "scale_to_0p25g": 0.4824,
+  "crown_rim_W": 160842457.9132443,
+  "shield_rim_W": 294358623.60209453,
+  "rim_note": "drawn rim envelopes (fin tips) at 3,000 K: 0.46 GW per engine; FDA-5 states a 0.01 TW rim capability for the ship, which the drawn envelopes do not reach (1.8 GW for four engines)",
+  "jet_W_per_engine": {
+   "NARROW": 136180689250000.0,
+   "WIDE": 120367227750000.0
+  }
+ },
+ "view": {
+  "C37K_NARROW": {
+   "stern_x": -186.0,
+   "pose": "NARROW",
+   "stern_bin_edges": [
+    11.94,
+    12.5,
+    13.5,
+    15.0,
+    18.0,
+    22.0,
+    28.0,
+    40.0
+   ],
+   "stern_bin_area_m2": [
+    172.9,
+    313.2,
+    447.1,
+    879.3,
+    633.5,
+    201.4,
+    0.0
+   ],
+   "cowl_bin_edges": [
+    4.348,
+    5.0,
+    6.0,
+    7.5,
+    9.0,
+    10.5,
+    11.44,
+    12.44
+   ],
+   "column": {
+    "n": 120000,
+    "shares": {
+     "hoop_band": 0.21574166666666666,
+     "lattice_vane": 0.16761666666666666,
+     "lattice_end_plug": 0.16005833333333333,
+     "lattice_aft_ring": 0.08581666666666667,
+     "aft_open": 0.07578333333333333,
+     "crown": 0.050725,
+     "forward": 0.047716666666666664,
+     "lattice_longeron": 0.043675,
+     "neighbour_engine": 0.0386,
+     "dump_ring": 0.020675,
+     "seed_S2": 0.014616666666666667,
+     "cage_longeron": 0.013675,
+     "seed_S1": 0.013483333333333333,
+     "shield": 0.013025,
+     "crown_rim": 0.012616666666666667,
+     "cowl_armour": 0.012475,
+     "stern_brow": 0.00705,
+     "shield_rim": 0.005158333333333333,
+     "injector_ring": 0.0006666666666666666,
+     "cowl_lip": 0.00065,
+     "loop_L4": 0.000175
+    },
+    "stern_bins": {
+     "fwd": [
+      0.00046666666666666666,
+      0.000675,
+      0.0009833333333333332,
+      0.0014083333333333333,
+      0.000725,
+      0.00015833333333333332,
+      0.0
+     ],
+     "aft": [
+      0.00020833333333333335,
+      0.000425,
+      0.00046666666666666666,
+      0.000925,
+      0.00044166666666666665,
+      0.00016666666666666666,
+      0.0
+     ]
+    },
+    "cowl_bins": {
+     "own_fwd": [
+      0.00385,
+      0.004291666666666667,
+      0.003266666666666667,
+      0.0010666666666666667,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "nbr_fwd": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.00065
+     ]
+    }
+   },
+   "crown_rim": {
+    "n": 60000,
+    "shares": {
+     "aft_open": 0.3661,
+     "forward": 0.22376666666666667,
+     "stern_brow": 0.19271666666666668,
+     "neighbour_engine": 0.10855,
+     "cage_longeron": 0.06911666666666667,
+     "cowl_lip": 0.013383333333333334,
+     "loop_L3": 0.011,
+     "loop_L2": 0.009683333333333334,
+     "shield_rim": 0.003933333333333333,
+     "shield": 0.0010333333333333334,
+     "cowl_armour": 0.0007166666666666667
+    },
+    "stern_bins": {
+     "aft": [
+      0.019183333333333333,
+      0.03503333333333333,
+      0.04155,
+      0.06183333333333333,
+      0.029233333333333333,
+      0.005883333333333333,
+      0.0
+     ]
+    },
+    "cowl_bins": {
+     "own_fwd": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0006,
+      0.00915
+     ],
+     "nbr_fwd": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.00011666666666666667,
+      0.004233333333333334
+     ]
+    }
+   },
+   "shield_rim": {
+    "n": 60000,
+    "shares": {
+     "forward": 0.37848333333333334,
+     "stern_brow": 0.21948333333333334,
+     "aft_open": 0.19606666666666667,
+     "neighbour_engine": 0.13756666666666667,
+     "cage_longeron": 0.06726666666666667,
+     "cowl_lip": 0.0008166666666666667,
+     "cowl_armour": 0.00025,
+     "loop_L4": 6.666666666666667e-05
+    },
+    "stern_bins": {
+     "fwd": [
+      0.014216666666666667,
+      0.030033333333333332,
+      0.04665,
+      0.08158333333333333,
+      0.039266666666666665,
+      0.007733333333333333,
+      0.0
+     ]
+    },
+    "cowl_bins": {
+     "own_fwd": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.00025,
+      0.0008
+     ],
+     "nbr_fwd": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.6666666666666667e-05
+     ]
+    }
+   },
+   "plume": {
+    "n": 60000,
+    "shares": {
+     "aft_open": 0.49948333333333333,
+     "forward": 0.2944,
+     "cowl_armour": 0.07331666666666667,
+     "neighbour_engine": 0.03431666666666667,
+     "stern_brow": 0.0275,
+     "loop_L2": 0.013183333333333333,
+     "cowl_lip": 0.0129,
+     "loop_L3": 0.010416666666666666,
+     "loop_L1": 0.00985,
+     "loop_L4": 0.0084,
+     "crown_facing": 0.006733333333333333,
+     "crown": 0.00525,
+     "injector_ring": 0.0017,
+     "lattice_end_plug": 0.0015833333333333333,
+     "lattice_aft_ring": 0.0005333333333333334,
+     "cage_longeron": 0.0004166666666666667,
+     "lattice_vane": 1.6666666666666667e-05
+    },
+    "stern_bins": {
+     "aft": [
+      0.0010666666666666667,
+      0.0020166666666666666,
+      0.003833333333333333,
+      0.0094,
+      0.00845,
+      0.0027333333333333333,
+      0.0
+     ]
+    },
+    "cowl_bins": {
+     "own_aft": [
+      0.0075,
+      0.010183333333333334,
+      0.015566666666666666,
+      0.01395,
+      0.009616666666666667,
+      0.008616666666666667,
+      0.00915
+     ],
+     "nbr_aft": [
+      0.00035,
+      0.00085,
+      0.0014333333333333333,
+      0.0016666666666666668,
+      0.0016166666666666666,
+      0.0014666666666666667,
+      0.0037333333333333333
+     ],
+     "own_fwd": [
+      0.00018333333333333334,
+      0.00016666666666666666,
+      3.3333333333333335e-05,
+      6.666666666666667e-05,
+      3.3333333333333335e-05,
+      1.6666666666666667e-05,
+      1.6666666666666667e-05
+     ]
+    }
+   }
+  },
+  "C37K_WIDE": {
+   "stern_x": -186.0,
+   "pose": "WIDE",
+   "stern_bin_edges": [
+    11.94,
+    12.5,
+    13.5,
+    15.0,
+    18.0,
+    22.0,
+    28.0,
+    40.0
+   ],
+   "stern_bin_area_m2": [
+    172.8,
+    313.2,
+    447.1,
+    879.3,
+    633.5,
+    201.4,
+    0.0
+   ],
+   "cowl_bin_edges": [
+    4.348,
+    5.0,
+    6.0,
+    7.5,
+    9.0,
+    10.5,
+    11.44,
+    12.44
+   ],
+   "column": {
+    "n": 240000,
+    "shares": {
+     "hoop_band": 0.21386666666666668,
+     "lattice_vane": 0.16865416666666666,
+     "lattice_end_plug": 0.15961666666666666,
+     "lattice_aft_ring": 0.08785416666666666,
+     "aft_open": 0.07642083333333333,
+     "crown": 0.050570833333333336,
+     "forward": 0.048275,
+     "lattice_longeron": 0.0436875,
+     "neighbour_engine": 0.038533333333333336,
+     "dump_ring": 0.020441666666666667,
+     "seed_S2": 0.0141625,
+     "seed_S1": 0.0133875,
+     "crown_rim": 0.013383333333333334,
+     "cage_longeron": 0.0131875,
+     "shield": 0.012454166666666667,
+     "cowl_armour": 0.012041666666666668,
+     "stern_brow": 0.007258333333333334,
+     "shield_rim": 0.0048916666666666666,
+     "injector_ring": 0.0006833333333333333,
+     "cowl_lip": 0.0006041666666666667,
+     "loop_L4": 2.0833333333333333e-05,
+     "crown_facing": 4.166666666666667e-06
+    },
+    "stern_bins": {
+     "aft": [
+      0.0003375,
+      0.00047916666666666664,
+      0.0005625,
+      0.0008791666666666667,
+      0.00040416666666666666,
+      0.00012916666666666667,
+      0.0
+     ],
+     "fwd": [
+      0.0005083333333333333,
+      0.0008625,
+      0.0009208333333333333,
+      0.0014125,
+      0.0006208333333333334,
+      0.00014166666666666668,
+      0.0
+     ]
+    },
+    "cowl_bins": {
+     "own_fwd": [
+      0.0034958333333333334,
+      0.00405,
+      0.0032875,
+      0.0010625,
+      0.00014166666666666668,
+      0.0,
+      0.0
+     ],
+     "nbr_fwd": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      4.166666666666667e-06,
+      0.0006041666666666667
+     ]
+    }
+   },
+   "crown_rim": {
+    "n": 120000,
+    "shares": {
+     "aft_open": 0.3666583333333333,
+     "forward": 0.22290833333333335,
+     "stern_brow": 0.19248333333333334,
+     "neighbour_engine": 0.10894166666666667,
+     "cage_longeron": 0.07005833333333333,
+     "cowl_lip": 0.013075,
+     "loop_L3": 0.011125,
+     "loop_L2": 0.009441666666666666,
+     "shield_rim": 0.003533333333333333,
+     "shield": 0.0009,
+     "loop_L4": 0.00044166666666666665,
+     "cowl_armour": 0.0004333333333333333
+    },
+    "stern_bins": {
+     "aft": [
+      0.020491666666666665,
+      0.03424166666666666,
+      0.04003333333333333,
+      0.06241666666666667,
+      0.029425,
+      0.005875,
+      0.0
+     ]
+    },
+    "cowl_bins": {
+     "own_fwd": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.00036666666666666667,
+      0.00905
+     ],
+     "nbr_fwd": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      6.666666666666667e-05,
+      0.004025
+     ]
+    }
+   },
+   "shield_rim": {
+    "n": 120000,
+    "shares": {
+     "forward": 0.379325,
+     "stern_brow": 0.22010833333333332,
+     "aft_open": 0.194525,
+     "neighbour_engine": 0.138325,
+     "cage_longeron": 0.06673333333333334,
+     "cowl_lip": 0.0007833333333333334,
+     "cowl_armour": 0.00018333333333333334,
+     "loop_L4": 1.6666666666666667e-05
+    },
+    "stern_bins": {
+     "fwd": [
+      0.01385,
+      0.029808333333333333,
+      0.04599166666666667,
+      0.08271666666666666,
+      0.03970833333333333,
+      0.008033333333333333,
+      0.0
+     ]
+    },
+    "cowl_bins": {
+     "own_fwd": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.00018333333333333334,
+      0.0007833333333333334
+     ]
+    }
+   },
+   "plume": {
+    "n": 120000,
+    "shares": {
+     "aft_open": 0.49919166666666664,
+     "forward": 0.283725,
+     "cowl_armour": 0.08124166666666667,
+     "neighbour_engine": 0.03286666666666667,
+     "stern_brow": 0.026275,
+     "loop_L2": 0.015275,
+     "loop_L3": 0.012816666666666667,
+     "cowl_lip": 0.012116666666666666,
+     "loop_L1": 0.011158333333333333,
+     "crown_facing": 0.008358333333333334,
+     "loop_L4": 0.005966666666666667,
+     "crown": 0.005658333333333333,
+     "injector_ring": 0.00225,
+     "lattice_end_plug": 0.001825,
+     "cage_longeron": 0.000725,
+     "lattice_aft_ring": 0.0005083333333333333,
+     "lattice_vane": 4.1666666666666665e-05
+    },
+    "stern_bins": {
+     "aft": [
+      0.0010166666666666666,
+      0.0024666666666666665,
+      0.004075,
+      0.00875,
+      0.007533333333333334,
+      0.0024333333333333334,
+      0.0
+     ]
+    },
+    "cowl_bins": {
+     "own_aft": [
+      0.0071,
+      0.0111,
+      0.015083333333333334,
+      0.014458333333333333,
+      0.014291666666666666,
+      0.008691666666666667,
+      0.008525
+     ],
+     "nbr_aft": [
+      0.00035,
+      0.0008833333333333333,
+      0.0014833333333333332,
+      0.002,
+      0.0016833333333333333,
+      0.0013416666666666666,
+      0.0034583333333333332
+     ],
+     "own_fwd": [
+      0.000525,
+      0.0005166666666666667,
+      0.0007333333333333333,
+      0.000475,
+      0.00040833333333333336,
+      0.00011666666666666667,
+      0.000125
+     ],
+     "nbr_fwd": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      8.333333333333334e-06
+     ]
+    }
+   }
+  },
+  "AFT_WIDE": {
+   "stern_x": -196.5,
+   "pose": "WIDE",
+   "stern_bin_edges": [
+    11.94,
+    12.5,
+    13.5,
+    15.0,
+    18.0,
+    22.0,
+    28.0,
+    40.0
+   ],
+   "stern_bin_area_m2": [
+    172.1,
+    297.7,
+    434.7,
+    878.8,
+    655.7,
+    208.0,
+    0.0
+   ],
+   "cowl_bin_edges": [
+    4.348,
+    5.0,
+    6.0,
+    7.5,
+    9.0,
+    10.5,
+    11.44,
+    12.44
+   ],
+   "column": {
+    "n": 120000,
+    "shares": {
+     "hoop_band": 0.21661666666666668,
+     "lattice_vane": 0.16781666666666667,
+     "lattice_end_plug": 0.15995833333333334,
+     "lattice_aft_ring": 0.0879,
+     "aft_open": 0.065225,
+     "crown": 0.050508333333333336,
+     "forward": 0.049933333333333337,
+     "lattice_longeron": 0.043508333333333336,
+     "neighbour_engine": 0.03765,
+     "dump_ring": 0.020141666666666665,
+     "stern_brow": 0.015683333333333334,
+     "seed_S2": 0.014525,
+     "cage_longeron": 0.014075,
+     "crown_rim": 0.013583333333333333,
+     "seed_S1": 0.013333333333333334,
+     "shield": 0.012291666666666666,
+     "cowl_armour": 0.011791666666666667,
+     "shield_rim": 0.004733333333333333,
+     "injector_ring": 0.0007166666666666667,
+     "loop_L4": 8.333333333333334e-06
+    },
+    "stern_bins": {
+     "fwd": [
+      0.00046666666666666666,
+      0.000975,
+      0.0016333333333333334,
+      0.0055583333333333335,
+      0.0056,
+      0.00145,
+      0.0
+     ]
+    },
+    "cowl_bins": {
+     "own_fwd": [
+      0.0035,
+      0.004258333333333334,
+      0.0028583333333333334,
+      0.001075,
+      0.0001,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "crown_rim": {
+    "n": 60000,
+    "shares": {
+     "forward": 0.34965,
+     "aft_open": 0.19781666666666667,
+     "stern_brow": 0.1922,
+     "neighbour_engine": 0.15555,
+     "cage_longeron": 0.06953333333333334,
+     "loop_L3": 0.01095,
+     "cowl_lip": 0.0098,
+     "loop_L2": 0.009483333333333333,
+     "shield_rim": 0.0034333333333333334,
+     "shield": 0.0009,
+     "loop_L4": 0.00045,
+     "cowl_armour": 0.00023333333333333333
+    },
+    "stern_bins": {
+     "fwd": [
+      0.017466666666666665,
+      0.028733333333333333,
+      0.039433333333333334,
+      0.06495,
+      0.03435,
+      0.007266666666666667,
+      0.0
+     ]
+    },
+    "cowl_bins": {
+     "own_fwd": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.00023333333333333333,
+      0.0098
+     ]
+    }
+   },
+   "shield_rim": {
+    "n": 60000,
+    "shares": {
+     "forward": 0.3787,
+     "aft_open": 0.2676,
+     "neighbour_engine": 0.1896,
+     "stern_brow": 0.0955,
+     "cage_longeron": 0.06761666666666667,
+     "cowl_lip": 0.0007166666666666667,
+     "cowl_armour": 0.00023333333333333333,
+     "loop_L4": 3.3333333333333335e-05
+    },
+    "stern_bins": {
+     "fwd": [
+      0.003766666666666667,
+      0.007916666666666667,
+      0.013566666666666666,
+      0.035166666666666666,
+      0.027616666666666668,
+      0.007466666666666667,
+      0.0
+     ]
+    },
+    "cowl_bins": {
+     "own_fwd": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.00023333333333333333,
+      0.0005333333333333334
+     ],
+     "nbr_fwd": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.00018333333333333334
+     ]
+    }
+   },
+   "plume": {
+    "n": 60000,
+    "shares": {
+     "aft_open": 0.4981833333333333,
+     "forward": 0.2649,
+     "cowl_armour": 0.07935,
+     "stern_brow": 0.05875,
+     "neighbour_engine": 0.021816666666666668,
+     "loop_L2": 0.015416666666666667,
+     "cowl_lip": 0.012833333333333334,
+     "loop_L3": 0.012566666666666667,
+     "loop_L1": 0.011166666666666667,
+     "crown_facing": 0.007833333333333333,
+     "loop_L4": 0.006183333333333333,
+     "crown": 0.00605,
+     "lattice_end_plug": 0.0019166666666666666,
+     "injector_ring": 0.0017666666666666666,
+     "cage_longeron": 0.00065,
+     "lattice_aft_ring": 0.0005666666666666667,
+     "lattice_vane": 5e-05
+    },
+    "stern_bins": {
+     "aft": [
+      0.00145,
+      0.0029,
+      0.00765,
+      0.023616666666666668,
+      0.0182,
+      0.004933333333333333,
+      0.0
+     ]
+    },
+    "cowl_bins": {
+     "own_aft": [
+      0.00675,
+      0.010216666666666667,
+      0.0154,
+      0.013816666666666666,
+      0.014,
+      0.009066666666666667,
+      0.009283333333333333
+     ],
+     "nbr_aft": [
+      0.0005,
+      0.00105,
+      0.0012666666666666666,
+      0.0015666666666666667,
+      0.00165,
+      0.0012166666666666667,
+      0.003416666666666667
+     ],
+     "own_fwd": [
+      0.00055,
+      0.0005833333333333334,
+      0.00065,
+      0.00046666666666666666,
+      0.0004166666666666667,
+      0.00018333333333333334,
+      8.333333333333333e-05
+     ],
+     "nbr_fwd": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      5e-05
+     ]
+    }
+   }
+  },
+  "UMBRA_WIDE": {
+   "stern_x": -176.0,
+   "pose": "WIDE",
+   "stern_bin_edges": [
+    11.94,
+    12.5,
+    13.5,
+    15.0,
+    18.0,
+    22.0,
+    28.0,
+    40.0
+   ],
+   "stern_bin_area_m2": [
+    171.7,
+    323.7,
+    461.3,
+    876.2,
+    617.1,
+    196.4,
+    0.0
+   ],
+   "cowl_bin_edges": [
+    4.348,
+    5.0,
+    6.0,
+    7.5,
+    9.0,
+    10.5,
+    11.44,
+    12.44
+   ],
+   "column": {
+    "n": 120000,
+    "shares": {
+     "hoop_band": 0.213375,
+     "lattice_vane": 0.17134166666666667,
+     "lattice_end_plug": 0.15998333333333334,
+     "lattice_aft_ring": 0.08656666666666667,
+     "aft_open": 0.07928333333333333,
+     "crown": 0.0501,
+     "lattice_longeron": 0.043258333333333336,
+     "forward": 0.042708333333333334,
+     "neighbour_engine": 0.039316666666666666,
+     "dump_ring": 0.020483333333333333,
+     "seed_S2": 0.014191666666666667,
+     "seed_S1": 0.013358333333333333,
+     "crown_rim": 0.013266666666666666,
+     "cage_longeron": 0.013116666666666667,
+     "cowl_armour": 0.012483333333333334,
+     "shield": 0.012391666666666667,
+     "stern_brow": 0.0086,
+     "shield_rim": 0.004758333333333333,
+     "injector_ring": 0.0007083333333333334,
+     "cowl_lip": 0.0006833333333333333,
+     "loop_L4": 2.5e-05
+    },
+    "stern_bins": {
+     "aft": [
+      0.00031666666666666665,
+      0.0005583333333333333,
+      0.0011416666666666667,
+      0.002608333333333333,
+      0.0031583333333333333,
+      0.0008166666666666667,
+      0.0
+     ]
+    },
+    "cowl_bins": {
+     "own_fwd": [
+      0.004008333333333333,
+      0.004166666666666667,
+      0.0032833333333333334,
+      0.0008916666666666667,
+      0.00011666666666666667,
+      0.0,
+      0.0
+     ],
+     "nbr_fwd": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.6666666666666667e-05,
+      0.0006833333333333333
+     ]
+    }
+   },
+   "crown_rim": {
+    "n": 60000,
+    "shares": {
+     "aft_open": 0.36491666666666667,
+     "forward": 0.26488333333333336,
+     "neighbour_engine": 0.15683333333333332,
+     "stern_brow": 0.10285,
+     "cage_longeron": 0.07081666666666667,
+     "cowl_lip": 0.013316666666666666,
+     "loop_L3": 0.011933333333333334,
+     "loop_L2": 0.00915,
+     "shield_rim": 0.0036,
+     "shield": 0.0009833333333333332,
+     "loop_L4": 0.00038333333333333334,
+     "cowl_armour": 0.0003333333333333333
+    },
+    "stern_bins": {
+     "aft": [
+      0.005066666666666666,
+      0.0099,
+      0.018116666666666666,
+      0.03715,
+      0.026533333333333332,
+      0.006083333333333333,
+      0.0
+     ]
+    },
+    "cowl_bins": {
+     "nbr_fwd": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.6666666666666667e-05,
+      0.004016666666666667
+     ],
+     "own_fwd": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.00031666666666666665,
+      0.0093
+     ]
+    }
+   },
+   "shield_rim": {
+    "n": 60000,
+    "shares": {
+     "aft_open": 0.34651666666666664,
+     "stern_brow": 0.23593333333333333,
+     "forward": 0.19271666666666668,
+     "neighbour_engine": 0.15188333333333334,
+     "cage_longeron": 0.06793333333333333,
+     "cowl_lip": 0.0046,
+     "cowl_armour": 0.00038333333333333334,
+     "loop_L4": 3.3333333333333335e-05
+    },
+    "stern_bins": {
+     "aft": [
+      0.020866666666666665,
+      0.040216666666666664,
+      0.05165,
+      0.08073333333333334,
+      0.03525,
+      0.007216666666666666,
+      0.0
+     ]
+    },
+    "cowl_bins": {
+     "nbr_fwd": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      3.3333333333333335e-05,
+      0.00385
+     ],
+     "own_fwd": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.00035,
+      0.00075
+     ]
+    }
+   },
+   "plume": {
+    "n": 60000,
+    "shares": {
+     "aft_open": 0.5019666666666667,
+     "forward": 0.28941666666666666,
+     "cowl_armour": 0.08046666666666667,
+     "neighbour_engine": 0.03895,
+     "loop_L2": 0.014566666666666667,
+     "stern_brow": 0.013483333333333333,
+     "loop_L3": 0.013283333333333333,
+     "cowl_lip": 0.012733333333333333,
+     "loop_L1": 0.011283333333333333,
+     "crown_facing": 0.0077,
+     "loop_L4": 0.006066666666666666,
+     "crown": 0.005433333333333333,
+     "injector_ring": 0.00165,
+     "lattice_end_plug": 0.0016333333333333334,
+     "cage_longeron": 0.00075,
+     "lattice_aft_ring": 0.0006,
+     "lattice_vane": 1.6666666666666667e-05
+    },
+    "stern_bins": {
+     "aft": [
+      0.0006166666666666666,
+      0.0011,
+      0.0022833333333333334,
+      0.004966666666666667,
+      0.0032,
+      0.0013166666666666667,
+      0.0
+     ]
+    },
+    "cowl_bins": {
+     "own_aft": [
+      0.006983333333333334,
+      0.0109,
+      0.015666666666666666,
+      0.014766666666666668,
+      0.013666666666666667,
+      0.008666666666666666,
+      0.008866666666666667
+     ],
+     "nbr_aft": [
+      0.00055,
+      0.0007666666666666667,
+      0.0013,
+      0.0017,
+      0.0017166666666666667,
+      0.0011833333333333333,
+      0.0036166666666666665
+     ],
+     "own_fwd": [
+      0.0005,
+      0.00055,
+      0.0005,
+      0.0004333333333333333,
+      0.00048333333333333334,
+      0.00013333333333333334,
+      0.00025
+     ]
+    }
+   }
+  }
+ },
+ "thermal": {
+  "C37K_NARROW": {
+   "stern_total_W_trackF": 1051135822,
+   "stern_total_W_trackR": 1209457415337,
+   "stern_flux_W_m2_trackF": [
+    538506,
+    518011,
+    490265,
+    406194,
+    277356,
+    217071,
+    0
+   ],
+   "stern_T_K_trackF": [
+    1534,
+    1521,
+    1504,
+    1446,
+    1341,
+    1282,
+    943
+   ],
+   "stern_trip_dT_K_trackR": [
+    1913436,
+    1721473,
+    1589652,
+    1300718,
+    902687,
+    790898,
+    0
+   ],
+   "cowl_flux_W_m2_trackF": [
+    4768042,
+    2944957,
+    1217658,
+    325311,
+    0,
+    2915,
+    237356
+   ],
+   "cowl_T_K_trackF": [
+    2546,
+    2257,
+    1810,
+    1301,
+    0,
+    400,
+    1203
+   ],
+   "cowl_trip_dT_K_trackR": [
+    179600,
+    110929,
+    45866,
+    12254,
+    0,
+    0,
+    7740
+   ],
+   "cowl_bin_area_m2": [
+    19.1,
+    34.6,
+    63.6,
+    77.8,
+    91.9,
+    64.8,
+    75.0
+   ],
+   "stern_trip_survive_s": [
+    0.00063,
+    0.00072,
+    0.00079,
+    0.001,
+    0.0016,
+    0.002,
+    null
+   ],
+   "cowl_trip_survive_s": [
+    0.0,
+    0.0018,
+    0.018,
+    0.13,
+    null,
+    null,
+    0.22
+   ],
+   "plume_unit_share": {
+    "cowl_armour": 0.073317,
+    "stern_brow": 0.0275,
+    "cowl_lip": 0.0129,
+    "crown_facing": 0.006733
+   },
+   "plume_cowl_bins": {
+    "own_aft": [
+     0.0075,
+     0.010183333333333334,
+     0.015566666666666666,
+     0.01395,
+     0.009616666666666667,
+     0.008616666666666667,
+     0.00915
+    ],
+    "nbr_aft": [
+     0.00035,
+     0.00085,
+     0.0014333333333333333,
+     0.0016666666666666668,
+     0.0016166666666666666,
+     0.0014666666666666667,
+     0.0037333333333333333
+    ],
+    "own_fwd": [
+     0.00018333333333333334,
+     0.00016666666666666666,
+     3.3333333333333335e-05,
+     6.666666666666667e-05,
+     3.3333333333333335e-05,
+     1.6666666666666667e-05,
+     1.6666666666666667e-05
+    ]
+   },
+   "plume_stern_bins": {
+    "aft": [
+     0.0010666666666666667,
+     0.0020166666666666666,
+     0.003833333333333333,
+     0.0094,
+     0.00845,
+     0.0027333333333333333,
+     0.0
+    ]
+   }
+  },
+  "C37K_WIDE": {
+   "stern_total_W_trackF": 1071482842,
+   "stern_total_W_trackR": 1245187167781,
+   "stern_flux_W_m2_trackF": [
+    634964,
+    588729,
+    493421,
+    403644,
+    257159,
+    193288,
+    0
+   ],
+   "stern_T_K_trackF": [
+    1590,
+    1564,
+    1506,
+    1444,
+    1322,
+    1257,
+    943
+   ],
+   "stern_trip_dT_K_trackR": [
+    2398973,
+    2099553,
+    1626172,
+    1277504,
+    793114,
+    659117,
+    0
+   ],
+   "cowl_flux_W_m2_trackF": [
+    4329423,
+    2779124,
+    1225424,
+    324041,
+    36558,
+    3434,
+    222077
+   ],
+   "cowl_T_K_trackF": [
+    2486,
+    2225,
+    1813,
+    1300,
+    754,
+    417,
+    1183
+   ],
+   "cowl_trip_dT_K_trackR": [
+    163079,
+    104683,
+    46159,
+    12206,
+    1377,
+    57,
+    7194
+   ],
+   "cowl_bin_area_m2": [
+    19.1,
+    34.6,
+    63.6,
+    77.8,
+    91.9,
+    64.8,
+    75.0
+   ],
+   "stern_trip_survive_s": [
+    0.00047,
+    0.00056,
+    0.00077,
+    0.001,
+    0.0019,
+    0.0024,
+    null
+   ],
+   "cowl_trip_survive_s": [
+    0.0,
+    0.0023,
+    0.018,
+    0.13,
+    1.7,
+    48.0,
+    0.24
+   ],
+   "plume_unit_share": {
+    "cowl_armour": 0.081242,
+    "stern_brow": 0.026275,
+    "cowl_lip": 0.012117,
+    "crown_facing": 0.008358
+   },
+   "plume_cowl_bins": {
+    "own_aft": [
+     0.0071,
+     0.0111,
+     0.015083333333333334,
+     0.014458333333333333,
+     0.014291666666666666,
+     0.008691666666666667,
+     0.008525
+    ],
+    "nbr_aft": [
+     0.00035,
+     0.0008833333333333333,
+     0.0014833333333333332,
+     0.002,
+     0.0016833333333333333,
+     0.0013416666666666666,
+     0.0034583333333333332
+    ],
+    "own_fwd": [
+     0.000525,
+     0.0005166666666666667,
+     0.0007333333333333333,
+     0.000475,
+     0.00040833333333333336,
+     0.00011666666666666667,
+     0.000125
+    ],
+    "nbr_fwd": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     8.333333333333334e-06
+    ]
+   },
+   "plume_stern_bins": {
+    "aft": [
+     0.0010166666666666666,
+     0.0024666666666666665,
+     0.004075,
+     0.00875,
+     0.007533333333333334,
+     0.0024333333333333334,
+     0.0
+    ]
+   }
+  },
+  "AFT_WIDE": {
+   "stern_total_W_trackF": 1723727097,
+   "stern_total_W_trackR": 2689927767343,
+   "stern_flux_W_m2_trackF": [
+    348273,
+    404065,
+    451512,
+    694610,
+    893395,
+    725985,
+    0
+   ],
+   "stern_T_K_trackF": [
+    1402,
+    1444,
+    1478,
+    1622,
+    1716,
+    1638,
+    943
+   ],
+   "stern_trip_dT_K_trackR": [
+    1328945,
+    1605070,
+    1841388,
+    3099478,
+    4185079,
+    3416050,
+    0
+   ],
+   "cowl_flux_W_m2_trackF": [
+    4334584,
+    2922083,
+    1065451,
+    327853,
+    25806,
+    1639,
+    23823
+   ],
+   "cowl_T_K_trackF": [
+    2486,
+    2253,
+    1751,
+    1304,
+    691,
+    347,
+    677
+   ],
+   "cowl_trip_dT_K_trackR": [
+    163273,
+    110068,
+    40133,
+    12349,
+    972,
+    0,
+    0
+   ],
+   "cowl_bin_area_m2": [
+    19.1,
+    34.6,
+    63.6,
+    77.8,
+    91.9,
+    64.8,
+    75.0
+   ],
+   "stern_trip_survive_s": [
+    0.0011,
+    0.00083,
+    0.0007,
+    0.00035,
+    0.00023,
+    0.00031,
+    null
+   ],
+   "cowl_trip_survive_s": [
+    0.0,
+    0.0019,
+    0.023,
+    0.12,
+    2.5,
+    null,
+    null
+   ],
+   "plume_unit_share": {
+    "cowl_armour": 0.07935,
+    "stern_brow": 0.05875,
+    "cowl_lip": 0.012833,
+    "crown_facing": 0.007833
+   },
+   "plume_cowl_bins": {
+    "own_aft": [
+     0.00675,
+     0.010216666666666667,
+     0.0154,
+     0.013816666666666666,
+     0.014,
+     0.009066666666666667,
+     0.009283333333333333
+    ],
+    "nbr_aft": [
+     0.0005,
+     0.00105,
+     0.0012666666666666666,
+     0.0015666666666666667,
+     0.00165,
+     0.0012166666666666667,
+     0.003416666666666667
+    ],
+    "own_fwd": [
+     0.00055,
+     0.0005833333333333334,
+     0.00065,
+     0.00046666666666666666,
+     0.0004166666666666667,
+     0.00018333333333333334,
+     8.333333333333333e-05
+    ],
+    "nbr_fwd": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     5e-05
+    ]
+   },
+   "plume_stern_bins": {
+    "aft": [
+     0.00145,
+     0.0029,
+     0.00765,
+     0.023616666666666668,
+     0.0182,
+     0.004933333333333333,
+     0.0
+    ]
+   }
+  },
+  "UMBRA_WIDE": {
+   "stern_total_W_trackF": 1159710770,
+   "stern_total_W_trackR": 1475243966632,
+   "stern_flux_W_m2_trackF": [
+    337018,
+    329571,
+    391853,
+    418135,
+    580385,
+    457612,
+    0
+   ],
+   "stern_T_K_trackF": [
+    1393,
+    1387,
+    1435,
+    1455,
+    1559,
+    1482,
+    943
+   ],
+   "stern_trip_dT_K_trackR": [
+    904171,
+    845650,
+    1213145,
+    1459054,
+    2508104,
+    2037689,
+    0
+   ],
+   "cowl_flux_W_m2_trackF": [
+    4964130,
+    2859181,
+    1223871,
+    271940,
+    30107,
+    8669,
+    262594
+   ],
+   "cowl_T_K_trackF": [
+    2572,
+    2241,
+    1812,
+    1244,
+    718,
+    526,
+    1234
+   ],
+   "cowl_trip_dT_K_trackR": [
+    186987,
+    107698,
+    46100,
+    10243,
+    1134,
+    230,
+    8137
+   ],
+   "cowl_bin_area_m2": [
+    19.1,
+    34.6,
+    63.6,
+    77.8,
+    91.9,
+    64.8,
+    75.0
+   ],
+   "stern_trip_survive_s": [
+    0.0016,
+    0.0017,
+    0.0011,
+    0.00091,
+    0.00047,
+    0.00063,
+    null
+   ],
+   "cowl_trip_survive_s": [
+    0.0,
+    0.0021,
+    0.018,
+    0.16,
+    2.1,
+    11.0,
+    0.2
+   ],
+   "plume_unit_share": {
+    "cowl_armour": 0.080467,
+    "stern_brow": 0.013483,
+    "cowl_lip": 0.012733,
+    "crown_facing": 0.0077
+   },
+   "plume_cowl_bins": {
+    "own_aft": [
+     0.006983333333333334,
+     0.0109,
+     0.015666666666666666,
+     0.014766666666666668,
+     0.013666666666666667,
+     0.008666666666666666,
+     0.008866666666666667
+    ],
+    "nbr_aft": [
+     0.00055,
+     0.0007666666666666667,
+     0.0013,
+     0.0017,
+     0.0017166666666666667,
+     0.0011833333333333333,
+     0.0036166666666666665
+    ],
+    "own_fwd": [
+     0.0005,
+     0.00055,
+     0.0005,
+     0.0004333333333333333,
+     0.00048333333333333334,
+     0.00013333333333333334,
+     0.00025
+    ]
+   },
+   "plume_stern_bins": {
+    "aft": [
+     0.0006166666666666666,
+     0.0011,
+     0.0022833333333333334,
+     0.004966666666666667,
+     0.0032,
+     0.0013166666666666667,
+     0.0
+    ]
+   }
+  }
+ },
+ "plume_allowance": {
+  "C37K_WIDE": {
+   "jet_W_per_engine": 120367227750000.0,
+   "limiting": [
+    {
+     "part": "cowl",
+     "bin_from_m": 4.348,
+     "max_plume_radiated_share": 0.0
+    },
+    {
+     "part": "cowl",
+     "bin_from_m": 5.0,
+     "max_plume_radiated_share": 2.26e-05
+    },
+    {
+     "part": "cowl",
+     "bin_from_m": 6.0,
+     "max_plume_radiated_share": 7.75e-05
+    },
+    {
+     "part": "cowl",
+     "bin_from_m": 7.5,
+     "max_plume_radiated_share": 0.000131
+    }
+   ]
+  },
+  "C37K_NARROW": {
+   "jet_W_per_engine": 136180689250000.0,
+   "limiting": [
+    {
+     "part": "cowl",
+     "bin_from_m": 4.348,
+     "max_plume_radiated_share": 0.0
+    },
+    {
+     "part": "cowl",
+     "bin_from_m": 5.0,
+     "max_plume_radiated_share": 1.85e-05
+    },
+    {
+     "part": "cowl",
+     "bin_from_m": 6.0,
+     "max_plume_radiated_share": 6.98e-05
+    },
+    {
+     "part": "cowl",
+     "bin_from_m": 7.5,
+     "max_plume_radiated_share": 0.000125
+    }
+   ]
+  },
+  "AFT_WIDE": {
+   "jet_W_per_engine": 120367227750000.0,
+   "limiting": [
+    {
+     "part": "cowl",
+     "bin_from_m": 4.348,
+     "max_plume_radiated_share": 0.0
+    },
+    {
+     "part": "cowl",
+     "bin_from_m": 5.0,
+     "max_plume_radiated_share": 2.04e-05
+    },
+    {
+     "part": "cowl",
+     "bin_from_m": 6.0,
+     "max_plume_radiated_share": 8.23e-05
+    },
+    {
+     "part": "cowl",
+     "bin_from_m": 7.5,
+     "max_plume_radiated_share": 0.00014
+    }
+   ]
+  }
+ },
+ "halo": {
+  "NARROW": {
+   "l4_to_cowl_m": 0.775,
+   "plume_theta_deg": 10.0,
+   "cowl_edge_angle_deg": 60.1,
+   "margin_deg": 50.1,
+   "display_rule": "90 % of jet power inside theta (DPA-2 D6): up to 10 % may lie beyond, distribution OPEN",
+   "edge_band_m2": 30.5,
+   "max_share_beyond_edge": 8.4e-07,
+   "jet_W_per_engine": 136180689250000.0
+  },
+  "WIDE": {
+   "l4_to_cowl_m": 1.765,
+   "plume_theta_deg": 30.0,
+   "cowl_edge_angle_deg": 37.4,
+   "margin_deg": 7.4,
+   "display_rule": "90 % of jet power inside theta (DPA-2 D6): up to 10 % may lie beyond, distribution OPEN",
+   "edge_band_m2": 30.5,
+   "max_share_beyond_edge": 9.5e-07,
+   "jet_W_per_engine": 120367227750000.0
+  }
+ },
+ "bore": {
+  "first_hit_m2": {
+   "lattice_end_plug": 10.85,
+   "injector_ring": 7.12,
+   "crown_facing": 5.64,
+   "crown": 3.72
+  },
+  "residual_split": {
+   "lattice_end_plug": 0.61,
+   "injector_ring": 0.4
+  },
+  "injector_guard": {
+   "area_m2_per_engine": 7.12,
+   "mass_t": 1.37,
+   "residual_removed": 0.4,
+   "column_share": 0.0006833333333333333,
+   "column_W_per_engine_trackF": 16204220,
+   "note": "an inward extension of the Crown-face facing over the injector ring (r 1.95-2.64 m) with twelve injector ports; it takes the column light the ring takes now, and the exhaust contact at the throat is OPEN"
+  },
+  "exhaust": {
+   "exhaust_density_kg_m3": 7.77e-10,
+   "relative_speed_m_s": 27005679,
+   "grain_um": 100.0,
+   "grain_dv_m_s": 28.4,
+   "grain_dv_over_v": 5.91e-06,
+   "heat_on_grain_J": 0.501,
+   "grain_vaporise_J": 0.0131,
+   "note": "momentum drag is negligible; the heat may vaporise grains below about a millimetre, but vapour keeps its momentum: zero credit (program rule), and the vapour still reaches the bore parts"
+  },
+  "ingestion": {
+   "zodiacal 1 AU": {
+    "kg_s": 9.1e-12,
+    "share_of_flow": 1.9e-11
+   },
+   "Kuiper-belt peak 42 AU": {
+    "kg_s": 1.2e-12,
+    "share_of_flow": 2.5e-12
+   },
+   "interstellar": {
+    "kg_s": 7.7e-16,
+    "share_of_flow": 1.6e-15
+   }
+  },
+  "bore_area_m2_per_engine": 19.52
+ },
+ "eye_states": {
+  "rows": [
+   {
+    "state": "STOWED",
+    "attitude": "docked, EVA near the Brow",
+    "dust4": "stowed",
+    "dust5": "stowed, latched",
+    "dpa3_rule": "STOWED for docking and EVA",
+    "proposed": "all STOWED, lids closed",
+    "finding": "consistent",
+    "dust5_track": [
+     "STOWED",
+     "STOWED",
+     "STOWED",
+     "STOWED"
+    ]
+   },
+   {
+    "state": "ACCELERATION",
+    "attitude": "bow first, thrust",
+    "dust4": "L07: a turret deployed and latched before the burn",
+    "dust5": "all stowed (DPA-4 replay)",
+    "dpa3_rule": "STOWED listed for acceleration; arm moves only engines off; a latched arm may stay out under thrust",
+    "proposed": "F1 FORWARD, deployed and latched before the burn (engines off), lid closed except budgeted windows; others STOWED",
+    "finding": "conflict: DUST-5 and the DPA-3 use column against B3 and DUST-4; B3 governs (the closure removed the wells)",
+    "dust5_track": [
+     "STOWED",
+     "STOWED",
+     "STOWED",
+     "STOWED"
+    ]
+   },
+   {
+    "state": "COAST",
+    "attitude": "bow first, engines off",
+    "dust4": "not stated (L01, L04, L06)",
+    "dust5": "all stowed in the Brow shadow",
+    "dpa3_rule": "arm may move (engines off)",
+    "proposed": "F1 stays FORWARD latched, lid closed; Strike Net logs",
+    "finding": "gap: DUST-4 M1 needs a cue, which stowed turrets cannot give",
+    "dust5_track": [
+     "STOWED",
+     "STOWED",
+     "STOWED",
+     "STOWED"
+    ]
+   },
+   {
+    "state": "SURVEY",
+    "attitude": "coast window",
+    "dust4": "one turret forward, lid open",
+    "dust5": "F1 FORWARD, lid open",
+    "dpa3_rule": "lid open only with the arm latched deployed",
+    "proposed": "F1 FORWARD, lid open for the budgeted window",
+    "finding": "consistent",
+    "dust5_track": [
+     "FORWARD/lid open",
+     "STOWED",
+     "STOWED",
+     "STOWED"
+    ]
+   },
+   {
+    "state": "FLIP",
+    "attitude": "broadside, engines off, 300 s",
+    "dust4": "turrets swing (reconfiguration)",
+    "dust5": "table: broadside; state track: engine first with F1/F2 OFF_AXIS (the end-of-flip pose)",
+    "dpa3_rule": "F1/F2 swing out last, engines off",
+    "proposed": "F1 leaves FORWARD at the flip start; F1/F2 OFF_AXIS last, lids closed until the burn; label the DUST-5 snapshot \"end of flip\"",
+    "finding": "label conflict only",
+    "dust5_track": [
+     "OFF_AXIS/lid closed",
+     "OFF_AXIS/lid closed",
+     "STOWED",
+     "STOWED"
+    ]
+   },
+   {
+    "state": "BRAKING",
+    "attitude": "engine first, thrust",
+    "dust4": "not stated",
+    "dust5": "F1/F2 OFF_AXIS, lids open",
+    "dpa3_rule": "OFF_AXIS braking survey outside the exclusion cone",
+    "proposed": "F1/F2 OFF_AXIS latched, lids open; never along the velocity under thrust (GAP-VELOCITY)",
+    "finding": "consistent",
+    "dust5_track": [
+     "OFF_AXIS/lid open",
+     "OFF_AXIS/lid open",
+     "STOWED",
+     "STOWED"
+    ]
+   },
+   {
+    "state": "ENGINE_OUT",
+    "attitude": "engine first, diagonal pair",
+    "dust4": "as braking",
+    "dust5": "as braking",
+    "dpa3_rule": "exclusion cone of the lit pair",
+    "proposed": "as braking",
+    "finding": "consistent",
+    "dust5_track": [
+     "OFF_AXIS/lid open",
+     "OFF_AXIS/lid open",
+     "STOWED",
+     "STOWED"
+    ]
+   },
+   {
+    "state": "POWER_LOSS",
+    "attitude": "any",
+    "dust4": "turrets spring-stow, lids close: blind forward",
+    "dust5": "F1/F2 shown DEPLOYING at hinge 28 deg (mid-retract snapshot)",
+    "dpa3_rule": "POWER_LOSS: stored-energy retract, spring-closed lid",
+    "proposed": "POWER_LOSS (retracting to STOWED), lids closed; Strike Net on battery gives rate and location, never a view",
+    "finding": "label conflict: the snapshot is POWER_LOSS, not DEPLOYING",
+    "dust5_track": [
+     "DEPLOYING/lid closed",
+     "DEPLOYING/lid closed",
+     "STOWED",
+     "STOWED"
+    ]
+   },
+   {
+    "state": "SENSOR_LOSS",
+    "attitude": "any (M6)",
+    "dust4": "turret stows, lid closes; Strike Net gives rate and location",
+    "dust5": "not shown",
+    "dpa3_rule": "FAULT_HELD on an arm jam (edge-on, lid closed)",
+    "proposed": "failed turret STOWED or FAULT_HELD; one other turret may deploy engines off",
+    "finding": "consistent",
+    "dust5_track": null
+   }
+  ],
+  "rules_kept": [
+   "arm moves only with the engines off",
+   "latched at 0 or 180 deg before any burn",
+   "lid open only with the arm latched deployed",
+   "fail-stowed and fail-closed on power or command loss",
+   "at most two turrets deployed outside budgeted survey windows",
+   "no switching under thrust"
+  ],
+  "strike_net": "impact monitoring only (rate and location), never emergency observation; stern tiles need a refractory sensor class",
+  "open": [
+   "blind 300 s flip until F1/F2 deploy (B3)",
+   "blind interval after power loss (no passive optic remains after the closure)",
+   "no look along the velocity while braking (GAP-VELOCITY)"
+  ]
+ },
+ "cryostat": {
+  "l4_annulus_m2": 74.6,
+  "cowl_T_behind_l4_K": 754,
+  "to_jacket_W": 131061,
+  "to_cold_mass_W": 262,
+  "at_ceiling_to_jacket_W": 13795891,
+  "at_ceiling_to_cold_mass_W": 27592,
+  "note": "per engine; the cowl armour forward face looks at the L4 cryostat across 0.16 m (NARROW) or 1.15 m (WIDE)"
+ },
+ "service": {
+  "stern_cool_s": 6,
+  "cowl_cool_s": 897,
+  "note": "radiative cool-down to 600 K after cut-off, both faces to cold sky, once the HOT blades no longer load the Stern Shield; drones and EVA approach after that"
+ },
+ "relay": {
+  "C37K_NARROW": {
+   "absorbed_W": 1051135822,
+   "onto_hot_blades_W": 87980068,
+   "share_of_allowance": 0.0207
+  },
+  "C37K_WIDE": {
+   "absorbed_W": 1071482842,
+   "onto_hot_blades_W": 89683114,
+   "share_of_allowance": 0.0211
+  },
+  "AFT_WIDE": {
+   "absorbed_W": 1723727097,
+   "onto_hot_blades_W": 144275958,
+   "share_of_allowance": 0.0339
+  },
+  "UMBRA_WIDE": {
+   "absorbed_W": 1159710770,
+   "onto_hot_blades_W": 97067791,
+   "share_of_allowance": 0.0228
+  },
+  "note": "the Stern Brow re-radiates what it absorbs from both faces; its forward face sees the HOT blades with F 0.167 (DUST-5). R3 (FDA-5) keeps the blades out of each crown's direct view; the Stern Brow relays part of that light back. share_of_allowance: absorbed power against the 4e-5 machinery deposition allowance of the whole ship"
+ },
+ "cowl_alt": {
+  "NARROW": {
+   "edge_angle_deg": 68.8,
+   "margin_deg": 58.8
+  },
+  "WIDE": {
+   "edge_angle_deg": 48.6,
+   "margin_deg": 18.6
+  },
+  "r_in_m": 5.0,
+  "band_m2_per_engine": 19.1,
+  "moved_mass_t": 3.68,
+  "hottest_T_K_trackF": 2225,
+  "note": "the band leaves the cowl and joins the Crown-face facing (x -191.3), which the crown body hides from the column; same areal mass, 8.5 m deeper behind the exit plane; the facing grows from r 4.35 to 5.0 m"
+ },
+ "supports": {
+  "cfrp_t": 2.136,
+  "stern_edge_frames_t": 0.98,
+  "edge_frames_csic_t": 1.23,
+  "cfrp_limit_K": 450.0,
+  "frame_T_K": 1590,
+  "csic_t": 3.56,
+  "mass_scale": 1.67,
+  "verdict": "CFRP is not tenable at the frame temperature; a C/SiC (or C/C) frame screens at about 1.42 t more on the same stiffness rule, edge frames 0.25 t more on density"
+ },
+ "growth": {
+  "frame_T_K": 1590,
+  "frame_dT_K": 1390,
+  "rim_growth_csic_m": 0.157,
+  "rim_growth_cc_m": 0.052,
+  "port_centre_shift_m": 0.103,
+  "port_margin_m": 0.5,
+  "note": "C/SiC frame against C/C segments: slotted or sliding joints take the difference; the engines (on the Crown) do not grow with the frame, so the port centres move against the engines by the shift"
+ },
+ "sensors": {
+  "pvdf_melt_K": 450.0,
+  "stern_T_K": [
+   943,
+   1590
+  ],
+  "cowl_T_K": [
+   417,
+   2486
+  ],
+  "verdict": "PVDF film tiles cannot sit on the stern faces; use refractory impact sensors (acoustic emission on the cool side of the edge frames, impact-plasma grids) or move the stern tiles behind the segments"
+ },
+ "rays": {
+  "column": 240000,
+  "rim": 120000,
+  "plume": 120000,
+  "mode": "full"
+ },
+ "inputs_hash": "e228e817fe626fba"
+}
