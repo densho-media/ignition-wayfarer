@@ -190,7 +190,7 @@ def main(argv=None):
     checks_parser = commands.add_parser('checks', help='which tests, build target, inspection groups and Godot checks a change needs')
     checks_parser.add_argument('paths', nargs='*', help='changed paths (default: working tree against --base, plus untracked files)')
     checks_parser.add_argument('--base', default='HEAD')
-    checks_parser.add_argument('--run', action='store_true', help='run the selected unit tests')
+    checks_parser.add_argument('--run', action='store_true', help='run the selected unit tests: the changed modules\' own tests first (their verdict is printed), then the rest of the selection')
     report_parser = commands.add_parser('report', help='compact scene report of a saved inspect JSON (no Blender)')
     report_parser.add_argument('--validation', type=Path, help='default references/p1_validation.json')
     module_parser = commands.add_parser('module', help='modular detail (docs/MODULES.md): list, show, contracts, build, validate, preview, '
@@ -313,7 +313,7 @@ def main(argv=None):
             emit(result)
             if args.run:
                 sys.stdout.flush()
-                return checks.run_tests(root, result['tests'])
+                return checks.run_tests(root, result['tests'], checks.own_tests(result))
         elif args.action in ('module', 'assembly'):
             import module_flow
             if args.action == 'assembly':

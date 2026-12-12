@@ -124,7 +124,9 @@ Each command prints short JSON:
 
 ```bash
 python3 tools/workflow.py checks [paths] [--base REV] [--run]
-                                                     # what a change selects: tests, build target, inspection groups, Godot checks, with reasons; --run runs the tests
+                                                     # what a change selects: tests, build target, inspection groups, Godot checks, with reasons; --run runs the tests,
+                                                     # the changed modules' own tests (tests/test_<module>.py) dispatched first with their verdict printed as
+                                                     # soon as they end, then the rest in the same run; a file edited during the run voids it and reruns once
 python3 tools/workflow.py pipeline --quick [--target T|auto] [--tests auto|all|none] [--inspect auto|all|none|<groups>] [--quality draft|material|review|look] [--expect PREFIX...]
                                                      # the modeling loop: spec -> selected tests -> build -> [scoped inspection] -> fingerprint diff -> draft COAST previews
 python3 tools/workflow.py pipeline [--target T] [--previews auto|none|<preset>...] [--quality Q] [--expect PREFIX...]
