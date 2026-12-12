@@ -1687,6 +1687,43 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                     record_check('first ignition: the page reproduces the study, the shutdown fails and the trip lines stop the drive, no overflow', ok, **(ig or {}))
                 else:
                     record_check('first ignition: the page starts', False)
+            # Engineering · How Wayfarer is built, on the phone (WF-8, #92): the overview reads without WebGL, plays and scrubs by touch, and
+            # the followed part goes from lunar freight to service on the same exported geometry: alone while it is freight, on the
+            # ship built to its step at installation, on the finished ship in service
+            if 'engineering/build/index.html' in release.get('files', {}):
+                page.send('Page.navigate', {'url': url + 'engineering/build/'})
+                def tap(sel):
+                    x, y = page.centre_of(sel)
+                    page.touch('touchStart', [(x, y)]); page.touch('touchEnd', [])
+                    time.sleep(0.3)
+                ready = page.wait("!!(window.buildSeq && document.querySelectorAll('#tstages .tstage').length && document.querySelector('#caption h3'))", 60)
+                text = page.js("(() => ({stages: document.querySelectorAll('#tstages .tstage').length, origins: document.querySelectorAll('#steps .og').length, "
+                               "steps: document.querySelectorAll('#steps .step').length, caption: document.querySelector('#caption h3')?.textContent || ''}))()") if ready else None
+                record_check('build: steps, origins and the followed part read before the 3D view loads', bool(text) and text['stages'] >= 5
+                             and text['origins'] == text['steps'] > 0 and bool(text['caption']), **(text or {}))
+                if ready:
+                    tap('#load')
+                    if page.wait('!!(window.buildSeq && window.buildSeq.ready)', 300):
+                        page.js("(() => { const r = document.querySelector('#scrub'); r.value = '5'; r.dispatchEvent(new Event('input')); })()")
+                        scrub = page.js('window.buildSeq.step()')
+                        placed = page.js("(() => ({unplaced: window.buildSeq.unplaced, shield: window.buildSeq.counts.shield || 0}))()")
+                        record_check('build: every exported part lands in a step', placed['unplaced'] == 0 and placed['shield'] > 0, **placed)
+                        tap('#play'); time.sleep(3.6); played = page.js('window.buildSeq.step()'); tap('#play')
+                        record_check('build: the overview scrubs and plays by touch', scrub != 'spine' and played not in (None, scrub), scrubbed=scrub, played=played)
+                        seen = {}
+                        tap('#tnext')
+                        for sid in ('surface', 'install', 'service'):
+                            if sid != 'surface':
+                                page.js(f"window.buildSeq.trace('{sid}')")
+                            page.frames()
+                            seen[sid] = page.js("(() => ({stage: window.buildSeq.stage(), step: window.buildSeq.step(), parts: window.buildSeq.traceParts(), "
+                                                "shown: window.buildSeq.visibleParts(), overflow: document.documentElement.scrollWidth > innerWidth}))()")
+                            page.screenshot(out / f'phone_build_trace_{sid}.png')
+                        ok = all(v and v['parts'] > 0 and v['shown'] == v['parts'] and not v['overflow'] for v in seen.values()) \
+                            and seen['surface']['stage'] == 'surface' and seen['install']['step'] == 'shield' and seen['service']['stage'] == 'service'
+                        record_check('build: the followed part is shown alone as freight, at its installation step and on the finished ship, no overflow', ok, **seen)
+                    else:
+                        record_check('build: the 3D build sequence loads on the phone', False)
             # Experience · High-G flight: the page's coupled model reproduces the study's scripted runs (lab/studies/fortress-flight), and a
             # visitor flight on the phone ends as the study says: a natural pilot cannot extend the burn at 10 G, the full Burn Stack can
             if 'engineering/flight/index.html' in release.get('files', {}):

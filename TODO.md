@@ -886,6 +886,9 @@ candidates of all nine classes are separate accessory assets (docs/ACCESSORIES.m
   - Build sequence (`engineering/build/`, lab/studies/assembly-sequence): owner review of the ten-stage order (revised for the WSI
     hardening 2026-12-03, habitat before the propellant vessels); a `web` run to check per-part coverage of the Arch_ selectors; then grow
     it with the design (split steps as parts gain detail, the assembly yard once it is designed).
+    WF-8 (#92) added the step origins and the followed part from Luna Harbor to service; open there: the origin split is INFERRED
+    (no owner row says which modules are imported), the yard and the freight chain have no geometry or positions (ISM-30 numerics
+    OPEN); a later step could show the transfer to the ISM-31 proving ground once canon places it.
   - Visual identity (WEB-005, docs/WEB_IDENTITY.md): owner answer on a radiation-shielding function of its own (the site files WL-008 and P05 under
     SHIELD). Real-GPU check that the fixed scene layer costs nothing while scrolling.
 - [ ] **P03 — Optional compliant-tether stress study. PARKED, owner-led.** Do only when OD-038/required interaction needs it; do not

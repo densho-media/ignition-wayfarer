@@ -2217,6 +2217,12 @@ utility row.
   control to the drone, observe the fixture from aft, take control back, recover the drone, re-enter at the airlock; steps on the
   session clock, the result (fixture, manifest component ID, range, finding) kept in the session and shown at the work station
   ([LOCOMOTION.md](LOCOMOTION.md)); check `inspection`. PROTOTYPE task and suit-up point, SIMULATION_ONLY.
+- **From freight to service (WF-8, #92).** The build page (`engineering/build/`) places the assembly sequence at Luna Yard and marks
+  each step's origin (yard-made from lunar stock, imported finished module, mixed, open), an INFERRED reading of Technology 43
+  ISM-30 to ISM-36. It follows the fixture set the inspection above observes (`Brow_Panel_Fixtures_02`) from the lunar surface up the
+  Luna Lift, by tug through Luna Harbor to Luna Yard, through yard inspection and installation (the shield step) to the proving ground
+  and service, on the same exported geometry. No yard, freighter or position is modelled (canon leaves them OPEN); `[trace]` in
+  `lab/studies/assembly-sequence/sequence.toml`.
 - **Check** (`-- --check-excursion`, WF_GODOT_EXCURSION, in `runtime-export`): both excursions driven through the player's own actions:
   the shut outer hatch and spine-port gate stop the body, the inner hatch refuses while the outer is open, a shut corridor door blocks a
   body walking into it, both circuits are walked completely (72 of 72 bins, out of the landing well onto the passage and back), the

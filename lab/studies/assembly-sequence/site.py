@@ -34,9 +34,11 @@ def story():
         m = mass[st['id']]
         rec['mass'] = {'added_t': round(m['added_kg'] / 1e3, 1), 'cumulative_t': round(m['cumulative_kg'] / 1e3, 1),
                        'parts': [[n, round(kg / 1e3, 1)] for n, kg in m['parts']]}
+        rec['supply'] = seq['supply']['origin'][st['id']]
         steps.append(rec)
-    return {'contract': 'WF_ASSEMBLY_SEQUENCE', 'version': 1, 'status': 'PROTOTYPE',
+    return {'contract': 'WF_ASSEMBLY_SEQUENCE', 'version': 2, 'status': 'PROTOTYPE',
             'phases': seq['phase'], 'steps': steps,
+            'supply': {k: v for k, v in seq['supply'].items() if k != 'origin'}, 'trace': seq['trace'],
             'ledger': dict({k[:-3] + '_t': round(led[k] / 1e3, 1) for k in ('dry_kg', 'propellant_kg', 'total_kg', 'departure_kg', 'circulation_kg')},
                            architecture=led['architecture'])}
 

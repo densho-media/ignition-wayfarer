@@ -3,10 +3,10 @@
 | --- | --- |
 | Kind | Study |
 | Status | ACTIVE |
-| Question | In what order could the approved ship be assembled in orbit, from the first structure to first ignition? |
+| Question | In what order could the approved ship be assembled at Luna Yard, where does each step's hardware come from, and how does one part get from lunar freight to service? |
 | Model base | WSI-1.0 production hardening, branch claude/cloud/wayfarer-systems-integration (2026-12-03); first version main 0aa94a3 |
 | Branch | claude/project-thread-mi3h1k, 2026-11-10 |
-| Open owner questions | Is the order right (phase by phase); the assembly yard and its fixture; where the ship is built (orbit, station) |
+| Open owner questions | Is the order right (phase by phase); the assembly yard and its fixture; which step hardware is imported (origin split INFERRED) |
 | Review | GitHub Pages /engineering/build/ after a squash; preview screenshots in the project files review/build_sequence_2026-11-10/ |
 
 # assembly-sequence: notes
@@ -100,3 +100,20 @@ model change to see where new parts land.
 - 2026-12-03: revised into the ten stages of the WSI hardening brief, with WSI selectors and open items per step.
 
 - 2026-11-10: kept as a lab study (not canon, no workbook owns an assembly sequence); published read-only as `engineering/build/`.
+
+## Supply chain and the followed part (WF-8, #92, 2026-12-12)
+
+Where the ship is built is canon now: IGNITION Technology 43 ISM-30 (read 2026-12-12) routes local lunar metals, oxygen and bulk
+structure up the Luna Lift (ISM-29), on by freighter and tug through Luna Harbor to an independent Luna Yard (ISM-32), where the ship is
+assembled in microgravity; specialty subsystems may be imported, and ISM-36 names the delivered modules (drive assemblies,
+superconducting magnets, avionics, sensors, optics). First Ignition happens at a separate proving ground (ISM-31). Canon leaves
+distances, coordinates, throughput, tug delta-v and docking capacity OPEN; this study supplies none of them.
+
+- `[supply.origin]`: every step is local, import, mixed or open, with its basis. INFERRED (Claude's reading of ISM-30 to ISM-36),
+  not canon; masses are not split by origin because the mixed steps carry no split.
+- `[trace]`: one part, `Brow_Panel_Fixtures_02`, the fixture set the WF-7 inspection observes, followed through nine stages (lunar
+  surface, Luna Lift, freighter and tug, Luna Harbor, Luna Yard, yard inspection, installation in the shield step, proving ground,
+  in service). Each stage names its ISM row and whether the row states it (CANON), Claude infers it for this part (INFERRED) or the
+  site simulates it (SIMULATION). The page shows the part alone while it is freight, on the ship built to its step at installation and
+  on the finished ship afterwards: the same exported geometry, no new meshes.
+- `sequence.py --manifest` checks that the traced part is exported and lands in its step.
