@@ -1,0 +1,8165 @@
+{
+ "variant": "lab/variants/whole-ship-dust-protection (DUST-5, issue #66, program #61)",
+ "contract": "WF_DUST5_CANDIDATE",
+ "status": "CANDIDATE; nothing promoted; zero protection credit for every field, plume, Crown or Veil; every count an ESTIMATE on the dust-impacts rules: a ranking on extrapolated rules, not a demonstrated protection or capability",
+ "model_base": {
+  "main": "6e76aaf",
+  "architecture": "bff1fb3d27319da6",
+  "dpa1": "1fff304ea7bbaf74",
+  "dpa2": "1d355552535d58b4",
+  "dpa3": "de25c79a27ecd07e",
+  "dpa4": "d9f05f0d9d3053e4",
+  "hcb": "4b7f181340080b31",
+  "closure": "acf6d7262a930491",
+  "stern_map": "d326e5b66786e30a"
+ },
+ "params": {
+  "stern_x": {
+   "value": -186.0,
+   "cls": "CANDIDATE",
+   "note": "Stern Brow plane: 6.76 m aft of the aftmost Crown part it shadows (hub aft face, x -179.24, MODEL), so the nearest shadowed part keeps the DUST-4 NOMINAL stand-off (6.59 m); aft of the stowed Lance tip (-186.74 sits in the Lance port) and 13 m forward of the engine exit plane"
+  },
+  "port_margin": {
+   "value": 0.5,
+   "cls": "PROTOTYPE",
+   "note": "engine port radius = engine envelope (11.44 m, MODEL) plus this: the engine leaves aft through it"
+  },
+  "lance_port_r": {
+   "value": 1.0,
+   "cls": "PROTOTYPE",
+   "note": "central port for the stern Lance (stage 1 radius 0.70 m, DPA-3) and its free lane (0.82 m)"
+  },
+  "rim_r": {
+   "value": 45.0,
+   "cls": "MODEL",
+   "note": "Brow radius: the silhouette the stern protection must cover engine first"
+  },
+  "blade_r": {
+   "value": 37.0,
+   "cls": "MODEL",
+   "note": "radiator blade outer radius: inside it the disc shadows the V-groove bulkhead, outside it the Brow aft face"
+  },
+  "bands": {
+   "value": [
+    1.0,
+    6.5,
+    12.6,
+    18.6,
+    24.6,
+    30.8,
+    37.6
+   ],
+   "cls": "CANDIDATE",
+   "note": "Stern Brow ring boundaries (m): hub frame ring at 6.5, outer hoop 0.6 m past the blade radius (the bulkhead edge at r 37 is shadowed with margin)"
+  },
+  "rim_bands": {
+   "value": [
+    37.6,
+    41.0,
+    45.0
+   ],
+   "cls": "CANDIDATE",
+   "note": "option C45 only: the stern rim rings out to the Brow radius"
+  },
+  "skirt_bands": {
+   "value": [
+    37.0,
+    41.0,
+    45.0
+   ],
+   "cls": "CANDIDATE",
+   "note": "Brow skirt rings (m): 0.6 m overlap with the Stern Brow edge; the inner edge keeps 1 m from the arch collars and tanks at x 155 (BVH, results/clearances.json)"
+  },
+  "lip_r": {
+   "value": 12.44,
+   "cls": "CANDIDATE",
+   "note": "cowl lip: a bumper-grade ring on each cowl armour edge from the engine envelope (11.44 m) to this radius, closing the port margin (the engine axes converge 0.45 m between the cowl and the Stern Brow planes)"
+  },
+  "skirt_x": {
+   "value": 155.0,
+   "cls": "CANDIDATE",
+   "note": "Brow skirt plane: 16.4 m aft of the Brow rim aft face (x 171.39) and 6.9 m aft of the turret swing (head window at x 161.9 in DEPLOYING, DPA-3): the stowed turrets sit in its shadow"
+  },
+  "skirt_struts": {
+   "value": 24,
+   "cls": "CANDIDATE",
+   "note": "struts from the Brow rim girder aft face to the skirt, between the turret pylons"
+  },
+  "seg_arc_m": {
+   "value": 6.5,
+   "cls": "PROTOTYPE",
+   "note": "largest segment arc: a segment is one EVA-drone or crawler lift (B4), most 15-35 m2"
+  },
+  "cowl_x": {
+   "value": -199.8,
+   "cls": "CANDIDATE",
+   "note": "engine cowl armour plane: 0.16 m aft of the L4 aft face in NARROW (-199.69, DPA-2), inside the 390 m envelope (-200.0); the L4 carriage only moves forward (WIDE), so the fixed ring never fouls it"
+  },
+  "cowl_gap": {
+   "value": 0.3,
+   "cls": "PROTOTYPE",
+   "note": "clearance between the cowl inner edge and the WIDE plume display envelope at the cowl plane"
+  },
+  "wall_F_foil": {
+   "value": 0.1,
+   "cls": "PROTOTYPE",
+   "note": "the V-groove bulkhead sheets are thin specular foils: allowed cloud fluence taken as 0.1 of the NOMINAL 5 kg/m2 wall (1e3 J/m2)"
+  },
+  "crown_tube_wall_kg_m2": {
+   "value": 17.7,
+   "cls": "MODEL",
+   "note": "thinnest #57 Crown member wall: Ti-6Al-4V at t_min 4 mm (hcb.json params), above the NOMINAL 5 kg/m2 wall, so Crown members act as their own rear wall"
+  },
+  "support_f_req_hz": {
+   "value": 0.5,
+   "cls": "PROTOTYPE",
+   "note": "first out-of-plane mode of every support member: far above the attitude loop and the 300 s flip"
+  },
+  "support_E": {
+   "value": 120000000000.0,
+   "cls": "PROTOTYPE",
+   "note": "quasi-isotropic CFRP tube modulus (Pa)"
+  },
+  "support_rho": {
+   "value": 1600.0,
+   "cls": "PROTOTYPE",
+   "note": "CFRP density (kg/m3)"
+  },
+  "support_sigma": {
+   "value": 500000000.0,
+   "cls": "PROTOTYPE",
+   "note": "CFRP allowable (Pa); FS 1.4 and DLF 1.25 as #57"
+  },
+  "support_t_min": {
+   "value": 0.0015,
+   "cls": "PROTOTYPE",
+   "note": "minimum tube wall (m)"
+  },
+  "spokes": {
+   "value": 4,
+   "cls": "CANDIDATE",
+   "note": "main radial spokes at az 0/90/180/270: the only lanes between the four engine ports"
+  },
+  "edge_frame_kg_m": {
+   "value": 0.45,
+   "cls": "PROTOTYPE",
+   "note": "segment edge frame (CFRP channel, fasteners, handling points) per metre of segment perimeter"
+  },
+  "hub_posts": {
+   "value": 8,
+   "cls": "CANDIDATE",
+   "note": "posts from the Crown hub aft face (r 4.5 m, x -179.24; its annulus spans r 3.4-5.6 m) to the hub frame ring (r 6.5 m, x -185.65): a first route from the #57 aft ring crossed the cluster fuel and power runs (BVH)"
+  },
+  "hub_post_r": {
+   "value": 4.5,
+   "cls": "CANDIDATE",
+   "note": "radius of the post feet on the Crown hub aft face"
+  },
+  "tile_kg": {
+   "value": 0.6,
+   "cls": "ESTIMATE",
+   "note": "Strike Net tile with harness (PVDF film and impact-plasma grid on a 0.5 m plate; New Horizons SDC class)"
+  },
+  "tile_w": {
+   "value": 0.15,
+   "cls": "ESTIMATE",
+   "note": "Strike Net average power per tile with its share of the battery-backed logger"
+  },
+  "hinge_kg": {
+   "value": 6.0,
+   "cls": "PROTOTYPE",
+   "note": "deployable option: hinge, latch, spring and actuator per segment"
+  },
+  "radiator_rays": {
+   "value": 40000,
+   "cls": "CANDIDATE",
+   "note": "Monte Carlo rays per view-factor estimate (seeded)"
+  }
+ },
+ "map": {
+  "cells": 39728,
+  "grid_m": 0.4,
+  "hot_blade_fwd_x": 5.7,
+  "coverage": [
+   {
+    "zone": "BULKHEAD",
+    "covered_by": "L02 Stern Brow",
+    "area_m2": 2060.0
+   },
+   {
+    "zone": "BROW_AFT",
+    "covered_by": "L02 skirt",
+    "area_m2": 1912.0
+   },
+   {
+    "zone": "ENGINE",
+    "covered_by": "COWL",
+    "area_m2": 1315.0
+   },
+   {
+    "zone": "CROWN",
+    "covered_by": "L02 Stern Brow",
+    "area_m2": 460.5
+   },
+   {
+    "zone": "ENGINE",
+    "covered_by": "CROWN_FACE",
+    "area_m2": 159.4
+   },
+   {
+    "zone": "BROW_AFT",
+    "covered_by": "L02 Stern Brow",
+    "area_m2": 121.6
+   },
+   {
+    "zone": "BULKHEAD",
+    "covered_by": "L02 cowl lip",
+    "area_m2": 101.8
+   },
+   {
+    "zone": "BULKHEAD",
+    "covered_by": "COWL",
+    "area_m2": 79.68
+   },
+   {
+    "zone": "ENGINE",
+    "covered_by": "BORE",
+    "area_m2": 78.08
+   },
+   {
+    "zone": "CROWN",
+    "covered_by": "L02 cowl lip",
+    "area_m2": 44.16
+   },
+   {
+    "zone": "CROWN",
+    "covered_by": "COWL",
+    "area_m2": 13.76
+   },
+   {
+    "zone": "CROWN",
+    "covered_by": "UNCOVERED",
+    "area_m2": 4.48
+   },
+   {
+    "zone": "ENGINE",
+    "covered_by": "L02 cowl lip",
+    "area_m2": 3.84
+   },
+   {
+    "zone": "NONE",
+    "covered_by": "L02 skirt",
+    "area_m2": 1.28
+   },
+   {
+    "zone": "BULKHEAD",
+    "covered_by": "UNCOVERED",
+    "area_m2": 0.64
+   }
+  ],
+  "uncovered_disc_m2": 5.12,
+  "zones": {
+   "BULKHEAD": 2243.0,
+   "BROW_AFT": 2034.0,
+   "ENGINE": 1556.0,
+   "NONE": 1.28,
+   "CROWN": 522.9
+  },
+  "engine_parts": {
+   "COWL": 1408.0,
+   "CROWN_FACE": 159.4,
+   "BORE": 78.08
+  },
+  "disc_area_m2": 4705.0
+ },
+ "geometry": {
+  "stern_x": -186.0,
+  "rim_r": 45.0,
+  "port_r": 11.94,
+  "lance_port_r": 1.0,
+  "segments": [
+   {
+    "id": "SB_HUB_0_00",
+    "family": "HUB",
+    "ring": 0,
+    "r": [
+     1.0,
+     6.5
+    ],
+    "az": [
+     0.0,
+     90.0
+    ],
+    "n_cells": 528,
+    "area_m2": 32.4,
+    "perimeter_m": 22.78,
+    "centroid": [
+     -186.0,
+     2.652,
+     2.652
+    ]
+   },
+   {
+    "id": "SB_HUB_0_01",
+    "family": "HUB",
+    "ring": 0,
+    "r": [
+     1.0,
+     6.5
+    ],
+    "az": [
+     90.0,
+     180.0
+    ],
+    "n_cells": 528,
+    "area_m2": 32.4,
+    "perimeter_m": 22.78,
+    "centroid": [
+     -186.0,
+     -2.652,
+     2.652
+    ]
+   },
+   {
+    "id": "SB_HUB_0_02",
+    "family": "HUB",
+    "ring": 0,
+    "r": [
+     1.0,
+     6.5
+    ],
+    "az": [
+     180.0,
+     270.0
+    ],
+    "n_cells": 528,
+    "area_m2": 32.4,
+    "perimeter_m": 22.78,
+    "centroid": [
+     -186.0,
+     -2.652,
+     -2.652
+    ]
+   },
+   {
+    "id": "SB_HUB_0_03",
+    "family": "HUB",
+    "ring": 0,
+    "r": [
+     1.0,
+     6.5
+    ],
+    "az": [
+     270.0,
+     360.0
+    ],
+    "n_cells": 528,
+    "area_m2": 32.4,
+    "perimeter_m": 22.78,
+    "centroid": [
+     -186.0,
+     2.652,
+     -2.652
+    ]
+   },
+   {
+    "id": "SB_HUB_1_00",
+    "family": "HUB",
+    "ring": 1,
+    "r": [
+     6.5,
+     12.6
+    ],
+    "az": [
+     0.0,
+     30.0
+    ],
+    "n_cells": 480,
+    "area_m2": 30.5,
+    "perimeter_m": 22.2,
+    "centroid": [
+     -186.0,
+     9.225,
+     2.472
+    ]
+   },
+   {
+    "id": "SB_HUB_1_01",
+    "family": "HUB",
+    "ring": 1,
+    "r": [
+     6.5,
+     12.6
+    ],
+    "az": [
+     30.0,
+     60.0
+    ],
+    "n_cells": 480,
+    "area_m2": 30.5,
+    "perimeter_m": 22.2,
+    "centroid": [
+     -186.0,
+     6.753,
+     6.753
+    ]
+   },
+   {
+    "id": "SB_HUB_1_02",
+    "family": "HUB",
+    "ring": 1,
+    "r": [
+     6.5,
+     12.6
+    ],
+    "az": [
+     60.0,
+     90.0
+    ],
+    "n_cells": 480,
+    "area_m2": 30.5,
+    "perimeter_m": 22.2,
+    "centroid": [
+     -186.0,
+     2.472,
+     9.225
+    ]
+   },
+   {
+    "id": "SB_HUB_1_03",
+    "family": "HUB",
+    "ring": 1,
+    "r": [
+     6.5,
+     12.6
+    ],
+    "az": [
+     90.0,
+     120.0
+    ],
+    "n_cells": 480,
+    "area_m2": 30.5,
+    "perimeter_m": 22.2,
+    "centroid": [
+     -186.0,
+     -2.472,
+     9.225
+    ]
+   },
+   {
+    "id": "SB_HUB_1_04",
+    "family": "HUB",
+    "ring": 1,
+    "r": [
+     6.5,
+     12.6
+    ],
+    "az": [
+     120.0,
+     150.0
+    ],
+    "n_cells": 480,
+    "area_m2": 30.5,
+    "perimeter_m": 22.2,
+    "centroid": [
+     -186.0,
+     -6.753,
+     6.753
+    ]
+   },
+   {
+    "id": "SB_HUB_1_05",
+    "family": "HUB",
+    "ring": 1,
+    "r": [
+     6.5,
+     12.6
+    ],
+    "az": [
+     150.0,
+     180.0
+    ],
+    "n_cells": 480,
+    "area_m2": 30.5,
+    "perimeter_m": 22.2,
+    "centroid": [
+     -186.0,
+     -9.225,
+     2.472
+    ]
+   },
+   {
+    "id": "SB_HUB_1_06",
+    "family": "HUB",
+    "ring": 1,
+    "r": [
+     6.5,
+     12.6
+    ],
+    "az": [
+     180.0,
+     210.0
+    ],
+    "n_cells": 480,
+    "area_m2": 30.5,
+    "perimeter_m": 22.2,
+    "centroid": [
+     -186.0,
+     -9.225,
+     -2.472
+    ]
+   },
+   {
+    "id": "SB_HUB_1_07",
+    "family": "HUB",
+    "ring": 1,
+    "r": [
+     6.5,
+     12.6
+    ],
+    "az": [
+     210.0,
+     240.0
+    ],
+    "n_cells": 480,
+    "area_m2": 30.5,
+    "perimeter_m": 22.2,
+    "centroid": [
+     -186.0,
+     -6.753,
+     -6.753
+    ]
+   },
+   {
+    "id": "SB_HUB_1_08",
+    "family": "HUB",
+    "ring": 1,
+    "r": [
+     6.5,
+     12.6
+    ],
+    "az": [
+     240.0,
+     270.0
+    ],
+    "n_cells": 480,
+    "area_m2": 30.5,
+    "perimeter_m": 22.2,
+    "centroid": [
+     -186.0,
+     -2.472,
+     -9.225
+    ]
+   },
+   {
+    "id": "SB_HUB_1_09",
+    "family": "HUB",
+    "ring": 1,
+    "r": [
+     6.5,
+     12.6
+    ],
+    "az": [
+     270.0,
+     300.0
+    ],
+    "n_cells": 480,
+    "area_m2": 30.5,
+    "perimeter_m": 22.2,
+    "centroid": [
+     -186.0,
+     2.472,
+     -9.225
+    ]
+   },
+   {
+    "id": "SB_HUB_1_10",
+    "family": "HUB",
+    "ring": 1,
+    "r": [
+     6.5,
+     12.6
+    ],
+    "az": [
+     300.0,
+     330.0
+    ],
+    "n_cells": 480,
+    "area_m2": 30.5,
+    "perimeter_m": 22.2,
+    "centroid": [
+     -186.0,
+     6.753,
+     -6.753
+    ]
+   },
+   {
+    "id": "SB_HUB_1_11",
+    "family": "HUB",
+    "ring": 1,
+    "r": [
+     6.5,
+     12.6
+    ],
+    "az": [
+     330.0,
+     360.0
+    ],
+    "n_cells": 480,
+    "area_m2": 30.5,
+    "perimeter_m": 22.2,
+    "centroid": [
+     -186.0,
+     9.225,
+     -2.472
+    ]
+   },
+   {
+    "id": "SB_WEB_2_00",
+    "family": "WEB",
+    "ring": 2,
+    "r": [
+     12.6,
+     18.6
+    ],
+    "az": [
+     0.0,
+     22.5
+    ],
+    "n_cells": 554,
+    "area_m2": 33.6,
+    "perimeter_m": 24.07,
+    "centroid": [
+     -186.0,
+     15.3,
+     3.043
+    ]
+   },
+   {
+    "id": "SB_WEB_2_01",
+    "family": "WEB",
+    "ring": 2,
+    "r": [
+     12.6,
+     18.6
+    ],
+    "az": [
+     22.5,
+     45.0
+    ],
+    "n_cells": 90,
+    "area_m2": 4.737,
+    "perimeter_m": 14.56,
+    "centroid": [
+     -186.0,
+     12.97,
+     8.667
+    ]
+   },
+   {
+    "id": "SB_WEB_2_02",
+    "family": "WEB",
+    "ring": 2,
+    "r": [
+     12.6,
+     18.6
+    ],
+    "az": [
+     45.0,
+     67.5
+    ],
+    "n_cells": 90,
+    "area_m2": 4.737,
+    "perimeter_m": 14.56,
+    "centroid": [
+     -186.0,
+     8.667,
+     12.97
+    ]
+   },
+   {
+    "id": "SB_WEB_2_03",
+    "family": "WEB",
+    "ring": 2,
+    "r": [
+     12.6,
+     18.6
+    ],
+    "az": [
+     67.5,
+     90.0
+    ],
+    "n_cells": 554,
+    "area_m2": 33.6,
+    "perimeter_m": 24.07,
+    "centroid": [
+     -186.0,
+     3.043,
+     15.3
+    ]
+   },
+   {
+    "id": "SB_WEB_2_04",
+    "family": "WEB",
+    "ring": 2,
+    "r": [
+     12.6,
+     18.6
+    ],
+    "az": [
+     90.0,
+     112.5
+    ],
+    "n_cells": 554,
+    "area_m2": 33.6,
+    "perimeter_m": 24.07,
+    "centroid": [
+     -186.0,
+     -3.043,
+     15.3
+    ]
+   },
+   {
+    "id": "SB_WEB_2_05",
+    "family": "WEB",
+    "ring": 2,
+    "r": [
+     12.6,
+     18.6
+    ],
+    "az": [
+     112.5,
+     135.0
+    ],
+    "n_cells": 90,
+    "area_m2": 4.737,
+    "perimeter_m": 14.56,
+    "centroid": [
+     -186.0,
+     -8.667,
+     12.97
+    ]
+   },
+   {
+    "id": "SB_WEB_2_06",
+    "family": "WEB",
+    "ring": 2,
+    "r": [
+     12.6,
+     18.6
+    ],
+    "az": [
+     135.0,
+     157.5
+    ],
+    "n_cells": 90,
+    "area_m2": 4.737,
+    "perimeter_m": 14.56,
+    "centroid": [
+     -186.0,
+     -12.97,
+     8.667
+    ]
+   },
+   {
+    "id": "SB_WEB_2_07",
+    "family": "WEB",
+    "ring": 2,
+    "r": [
+     12.6,
+     18.6
+    ],
+    "az": [
+     157.5,
+     180.0
+    ],
+    "n_cells": 554,
+    "area_m2": 33.6,
+    "perimeter_m": 24.07,
+    "centroid": [
+     -186.0,
+     -15.3,
+     3.043
+    ]
+   },
+   {
+    "id": "SB_WEB_2_08",
+    "family": "WEB",
+    "ring": 2,
+    "r": [
+     12.6,
+     18.6
+    ],
+    "az": [
+     180.0,
+     202.5
+    ],
+    "n_cells": 554,
+    "area_m2": 33.6,
+    "perimeter_m": 24.07,
+    "centroid": [
+     -186.0,
+     -15.3,
+     -3.043
+    ]
+   },
+   {
+    "id": "SB_WEB_2_09",
+    "family": "WEB",
+    "ring": 2,
+    "r": [
+     12.6,
+     18.6
+    ],
+    "az": [
+     202.5,
+     225.0
+    ],
+    "n_cells": 90,
+    "area_m2": 4.737,
+    "perimeter_m": 14.56,
+    "centroid": [
+     -186.0,
+     -12.97,
+     -8.667
+    ]
+   },
+   {
+    "id": "SB_WEB_2_10",
+    "family": "WEB",
+    "ring": 2,
+    "r": [
+     12.6,
+     18.6
+    ],
+    "az": [
+     225.0,
+     247.5
+    ],
+    "n_cells": 90,
+    "area_m2": 4.737,
+    "perimeter_m": 14.56,
+    "centroid": [
+     -186.0,
+     -8.667,
+     -12.97
+    ]
+   },
+   {
+    "id": "SB_WEB_2_11",
+    "family": "WEB",
+    "ring": 2,
+    "r": [
+     12.6,
+     18.6
+    ],
+    "az": [
+     247.5,
+     270.0
+    ],
+    "n_cells": 554,
+    "area_m2": 33.6,
+    "perimeter_m": 24.07,
+    "centroid": [
+     -186.0,
+     -3.043,
+     -15.3
+    ]
+   },
+   {
+    "id": "SB_WEB_2_12",
+    "family": "WEB",
+    "ring": 2,
+    "r": [
+     12.6,
+     18.6
+    ],
+    "az": [
+     270.0,
+     292.5
+    ],
+    "n_cells": 554,
+    "area_m2": 33.6,
+    "perimeter_m": 24.07,
+    "centroid": [
+     -186.0,
+     3.043,
+     -15.3
+    ]
+   },
+   {
+    "id": "SB_WEB_2_13",
+    "family": "WEB",
+    "ring": 2,
+    "r": [
+     12.6,
+     18.6
+    ],
+    "az": [
+     292.5,
+     315.0
+    ],
+    "n_cells": 90,
+    "area_m2": 4.737,
+    "perimeter_m": 14.56,
+    "centroid": [
+     -186.0,
+     8.667,
+     -12.97
+    ]
+   },
+   {
+    "id": "SB_WEB_2_14",
+    "family": "WEB",
+    "ring": 2,
+    "r": [
+     12.6,
+     18.6
+    ],
+    "az": [
+     315.0,
+     337.5
+    ],
+    "n_cells": 90,
+    "area_m2": 4.737,
+    "perimeter_m": 14.56,
+    "centroid": [
+     -186.0,
+     12.97,
+     -8.667
+    ]
+   },
+   {
+    "id": "SB_WEB_2_15",
+    "family": "WEB",
+    "ring": 2,
+    "r": [
+     12.6,
+     18.6
+    ],
+    "az": [
+     337.5,
+     360.0
+    ],
+    "n_cells": 554,
+    "area_m2": 33.6,
+    "perimeter_m": 24.07,
+    "centroid": [
+     -186.0,
+     15.3,
+     -3.043
+    ]
+   },
+   {
+    "id": "SB_WEB_3_00",
+    "family": "WEB",
+    "ring": 3,
+    "r": [
+     18.6,
+     24.6
+    ],
+    "az": [
+     0.0,
+     15.0
+    ],
+    "n_cells": 552,
+    "area_m2": 33.93,
+    "perimeter_m": 23.31,
+    "centroid": [
+     -186.0,
+     21.42,
+     2.819
+    ]
+   },
+   {
+    "id": "SB_WEB_3_01",
+    "family": "WEB",
+    "ring": 3,
+    "r": [
+     18.6,
+     24.6
+    ],
+    "az": [
+     15.0,
+     30.0
+    ],
+    "n_cells": 53,
+    "area_m2": 3.251,
+    "perimeter_m": 13.97,
+    "centroid": [
+     -186.0,
+     19.96,
+     8.266
+    ]
+   },
+   {
+    "id": "SB_WEB_3_04",
+    "family": "WEB",
+    "ring": 3,
+    "r": [
+     18.6,
+     24.6
+    ],
+    "az": [
+     60.0,
+     75.0
+    ],
+    "n_cells": 53,
+    "area_m2": 3.251,
+    "perimeter_m": 13.97,
+    "centroid": [
+     -186.0,
+     8.266,
+     19.96
+    ]
+   },
+   {
+    "id": "SB_WEB_3_05",
+    "family": "WEB",
+    "ring": 3,
+    "r": [
+     18.6,
+     24.6
+    ],
+    "az": [
+     75.0,
+     90.0
+    ],
+    "n_cells": 552,
+    "area_m2": 33.93,
+    "perimeter_m": 23.31,
+    "centroid": [
+     -186.0,
+     2.819,
+     21.42
+    ]
+   },
+   {
+    "id": "SB_WEB_3_06",
+    "family": "WEB",
+    "ring": 3,
+    "r": [
+     18.6,
+     24.6
+    ],
+    "az": [
+     90.0,
+     105.0
+    ],
+    "n_cells": 552,
+    "area_m2": 33.93,
+    "perimeter_m": 23.31,
+    "centroid": [
+     -186.0,
+     -2.819,
+     21.42
+    ]
+   },
+   {
+    "id": "SB_WEB_3_07",
+    "family": "WEB",
+    "ring": 3,
+    "r": [
+     18.6,
+     24.6
+    ],
+    "az": [
+     105.0,
+     120.0
+    ],
+    "n_cells": 53,
+    "area_m2": 3.251,
+    "perimeter_m": 13.97,
+    "centroid": [
+     -186.0,
+     -8.266,
+     19.96
+    ]
+   },
+   {
+    "id": "SB_WEB_3_10",
+    "family": "WEB",
+    "ring": 3,
+    "r": [
+     18.6,
+     24.6
+    ],
+    "az": [
+     150.0,
+     165.0
+    ],
+    "n_cells": 53,
+    "area_m2": 3.251,
+    "perimeter_m": 13.97,
+    "centroid": [
+     -186.0,
+     -19.96,
+     8.266
+    ]
+   },
+   {
+    "id": "SB_WEB_3_11",
+    "family": "WEB",
+    "ring": 3,
+    "r": [
+     18.6,
+     24.6
+    ],
+    "az": [
+     165.0,
+     180.0
+    ],
+    "n_cells": 552,
+    "area_m2": 33.93,
+    "perimeter_m": 23.31,
+    "centroid": [
+     -186.0,
+     -21.42,
+     2.819
+    ]
+   },
+   {
+    "id": "SB_WEB_3_12",
+    "family": "WEB",
+    "ring": 3,
+    "r": [
+     18.6,
+     24.6
+    ],
+    "az": [
+     180.0,
+     195.0
+    ],
+    "n_cells": 552,
+    "area_m2": 33.93,
+    "perimeter_m": 23.31,
+    "centroid": [
+     -186.0,
+     -21.42,
+     -2.819
+    ]
+   },
+   {
+    "id": "SB_WEB_3_13",
+    "family": "WEB",
+    "ring": 3,
+    "r": [
+     18.6,
+     24.6
+    ],
+    "az": [
+     195.0,
+     210.0
+    ],
+    "n_cells": 53,
+    "area_m2": 3.251,
+    "perimeter_m": 13.97,
+    "centroid": [
+     -186.0,
+     -19.96,
+     -8.266
+    ]
+   },
+   {
+    "id": "SB_WEB_3_16",
+    "family": "WEB",
+    "ring": 3,
+    "r": [
+     18.6,
+     24.6
+    ],
+    "az": [
+     240.0,
+     255.0
+    ],
+    "n_cells": 53,
+    "area_m2": 3.251,
+    "perimeter_m": 13.97,
+    "centroid": [
+     -186.0,
+     -8.266,
+     -19.96
+    ]
+   },
+   {
+    "id": "SB_WEB_3_17",
+    "family": "WEB",
+    "ring": 3,
+    "r": [
+     18.6,
+     24.6
+    ],
+    "az": [
+     255.0,
+     270.0
+    ],
+    "n_cells": 552,
+    "area_m2": 33.93,
+    "perimeter_m": 23.31,
+    "centroid": [
+     -186.0,
+     -2.819,
+     -21.42
+    ]
+   },
+   {
+    "id": "SB_WEB_3_18",
+    "family": "WEB",
+    "ring": 3,
+    "r": [
+     18.6,
+     24.6
+    ],
+    "az": [
+     270.0,
+     285.0
+    ],
+    "n_cells": 552,
+    "area_m2": 33.93,
+    "perimeter_m": 23.31,
+    "centroid": [
+     -186.0,
+     2.819,
+     -21.42
+    ]
+   },
+   {
+    "id": "SB_WEB_3_19",
+    "family": "WEB",
+    "ring": 3,
+    "r": [
+     18.6,
+     24.6
+    ],
+    "az": [
+     285.0,
+     300.0
+    ],
+    "n_cells": 53,
+    "area_m2": 3.251,
+    "perimeter_m": 13.97,
+    "centroid": [
+     -186.0,
+     8.266,
+     -19.96
+    ]
+   },
+   {
+    "id": "SB_WEB_3_22",
+    "family": "WEB",
+    "ring": 3,
+    "r": [
+     18.6,
+     24.6
+    ],
+    "az": [
+     330.0,
+     345.0
+    ],
+    "n_cells": 53,
+    "area_m2": 3.251,
+    "perimeter_m": 13.97,
+    "centroid": [
+     -186.0,
+     19.96,
+     -8.266
+    ]
+   },
+   {
+    "id": "SB_WEB_3_23",
+    "family": "WEB",
+    "ring": 3,
+    "r": [
+     18.6,
+     24.6
+    ],
+    "az": [
+     345.0,
+     360.0
+    ],
+    "n_cells": 552,
+    "area_m2": 33.93,
+    "perimeter_m": 23.31,
+    "centroid": [
+     -186.0,
+     21.42,
+     -2.819
+    ]
+   },
+   {
+    "id": "SB_WEB_4_00",
+    "family": "WEB",
+    "ring": 4,
+    "r": [
+     24.6,
+     30.8
+    ],
+    "az": [
+     0.0,
+     12.86
+    ],
+    "n_cells": 625,
+    "area_m2": 38.54,
+    "perimeter_m": 24.83,
+    "centroid": [
+     -186.0,
+     27.53,
+     3.101
+    ]
+   },
+   {
+    "id": "SB_WEB_4_01",
+    "family": "WEB",
+    "ring": 4,
+    "r": [
+     24.6,
+     30.8
+    ],
+    "az": [
+     12.86,
+     25.71
+    ],
+    "n_cells": 335,
+    "area_m2": 21.03,
+    "perimeter_m": 23.27,
+    "centroid": [
+     -186.0,
+     26.15,
+     9.149
+    ]
+   },
+   {
+    "id": "SB_WEB_4_05",
+    "family": "WEB",
+    "ring": 4,
+    "r": [
+     24.6,
+     30.8
+    ],
+    "az": [
+     64.29,
+     77.14
+    ],
+    "n_cells": 335,
+    "area_m2": 21.03,
+    "perimeter_m": 23.27,
+    "centroid": [
+     -186.0,
+     9.149,
+     26.15
+    ]
+   },
+   {
+    "id": "SB_WEB_4_06",
+    "family": "WEB",
+    "ring": 4,
+    "r": [
+     24.6,
+     30.8
+    ],
+    "az": [
+     77.14,
+     90.0
+    ],
+    "n_cells": 625,
+    "area_m2": 38.54,
+    "perimeter_m": 24.83,
+    "centroid": [
+     -186.0,
+     3.101,
+     27.53
+    ]
+   },
+   {
+    "id": "SB_WEB_4_07",
+    "family": "WEB",
+    "ring": 4,
+    "r": [
+     24.6,
+     30.8
+    ],
+    "az": [
+     90.0,
+     102.9
+    ],
+    "n_cells": 625,
+    "area_m2": 38.54,
+    "perimeter_m": 24.83,
+    "centroid": [
+     -186.0,
+     -3.101,
+     27.53
+    ]
+   },
+   {
+    "id": "SB_WEB_4_08",
+    "family": "WEB",
+    "ring": 4,
+    "r": [
+     24.6,
+     30.8
+    ],
+    "az": [
+     102.9,
+     115.7
+    ],
+    "n_cells": 335,
+    "area_m2": 21.03,
+    "perimeter_m": 23.27,
+    "centroid": [
+     -186.0,
+     -9.149,
+     26.15
+    ]
+   },
+   {
+    "id": "SB_WEB_4_12",
+    "family": "WEB",
+    "ring": 4,
+    "r": [
+     24.6,
+     30.8
+    ],
+    "az": [
+     154.3,
+     167.1
+    ],
+    "n_cells": 335,
+    "area_m2": 21.03,
+    "perimeter_m": 23.27,
+    "centroid": [
+     -186.0,
+     -26.15,
+     9.149
+    ]
+   },
+   {
+    "id": "SB_WEB_4_13",
+    "family": "WEB",
+    "ring": 4,
+    "r": [
+     24.6,
+     30.8
+    ],
+    "az": [
+     167.1,
+     180.0
+    ],
+    "n_cells": 625,
+    "area_m2": 38.54,
+    "perimeter_m": 24.83,
+    "centroid": [
+     -186.0,
+     -27.53,
+     3.101
+    ]
+   },
+   {
+    "id": "SB_WEB_4_14",
+    "family": "WEB",
+    "ring": 4,
+    "r": [
+     24.6,
+     30.8
+    ],
+    "az": [
+     180.0,
+     192.9
+    ],
+    "n_cells": 625,
+    "area_m2": 38.54,
+    "perimeter_m": 24.83,
+    "centroid": [
+     -186.0,
+     -27.53,
+     -3.101
+    ]
+   },
+   {
+    "id": "SB_WEB_4_15",
+    "family": "WEB",
+    "ring": 4,
+    "r": [
+     24.6,
+     30.8
+    ],
+    "az": [
+     192.9,
+     205.7
+    ],
+    "n_cells": 335,
+    "area_m2": 21.03,
+    "perimeter_m": 23.27,
+    "centroid": [
+     -186.0,
+     -26.15,
+     -9.149
+    ]
+   },
+   {
+    "id": "SB_WEB_4_19",
+    "family": "WEB",
+    "ring": 4,
+    "r": [
+     24.6,
+     30.8
+    ],
+    "az": [
+     244.3,
+     257.1
+    ],
+    "n_cells": 335,
+    "area_m2": 21.03,
+    "perimeter_m": 23.27,
+    "centroid": [
+     -186.0,
+     -9.149,
+     -26.15
+    ]
+   },
+   {
+    "id": "SB_WEB_4_20",
+    "family": "WEB",
+    "ring": 4,
+    "r": [
+     24.6,
+     30.8
+    ],
+    "az": [
+     257.1,
+     270.0
+    ],
+    "n_cells": 625,
+    "area_m2": 38.54,
+    "perimeter_m": 24.83,
+    "centroid": [
+     -186.0,
+     -3.101,
+     -27.53
+    ]
+   },
+   {
+    "id": "SB_WEB_4_21",
+    "family": "WEB",
+    "ring": 4,
+    "r": [
+     24.6,
+     30.8
+    ],
+    "az": [
+     270.0,
+     282.9
+    ],
+    "n_cells": 625,
+    "area_m2": 38.54,
+    "perimeter_m": 24.83,
+    "centroid": [
+     -186.0,
+     3.101,
+     -27.53
+    ]
+   },
+   {
+    "id": "SB_WEB_4_22",
+    "family": "WEB",
+    "ring": 4,
+    "r": [
+     24.6,
+     30.8
+    ],
+    "az": [
+     282.9,
+     295.7
+    ],
+    "n_cells": 335,
+    "area_m2": 21.03,
+    "perimeter_m": 23.27,
+    "centroid": [
+     -186.0,
+     9.149,
+     -26.15
+    ]
+   },
+   {
+    "id": "SB_WEB_4_26",
+    "family": "WEB",
+    "ring": 4,
+    "r": [
+     24.6,
+     30.8
+    ],
+    "az": [
+     334.3,
+     347.1
+    ],
+    "n_cells": 335,
+    "area_m2": 21.03,
+    "perimeter_m": 23.27,
+    "centroid": [
+     -186.0,
+     26.15,
+     -9.149
+    ]
+   },
+   {
+    "id": "SB_WEB_4_27",
+    "family": "WEB",
+    "ring": 4,
+    "r": [
+     24.6,
+     30.8
+    ],
+    "az": [
+     347.1,
+     360.0
+    ],
+    "n_cells": 625,
+    "area_m2": 38.54,
+    "perimeter_m": 24.83,
+    "centroid": [
+     -186.0,
+     27.53,
+     -3.101
+    ]
+   },
+   {
+    "id": "SB_WEB_5_00",
+    "family": "WEB",
+    "ring": 5,
+    "r": [
+     30.8,
+     37.6
+    ],
+    "az": [
+     0.0,
+     10.0
+    ],
+    "n_cells": 648,
+    "area_m2": 40.59,
+    "perimeter_m": 25.54,
+    "centroid": [
+     -186.0,
+     34.07,
+     2.981
+    ]
+   },
+   {
+    "id": "SB_WEB_5_01",
+    "family": "WEB",
+    "ring": 5,
+    "r": [
+     30.8,
+     37.6
+    ],
+    "az": [
+     10.0,
+     20.0
+    ],
+    "n_cells": 648,
+    "area_m2": 40.59,
+    "perimeter_m": 25.54,
+    "centroid": [
+     -186.0,
+     33.03,
+     8.852
+    ]
+   },
+   {
+    "id": "SB_WEB_5_02",
+    "family": "WEB",
+    "ring": 5,
+    "r": [
+     30.8,
+     37.6
+    ],
+    "az": [
+     20.0,
+     30.0
+    ],
+    "n_cells": 545,
+    "area_m2": 34.58,
+    "perimeter_m": 25.73,
+    "centroid": [
+     -186.0,
+     31.0,
+     14.45
+    ]
+   },
+   {
+    "id": "SB_WEB_5_03",
+    "family": "WEB",
+    "ring": 5,
+    "r": [
+     30.8,
+     37.6
+    ],
+    "az": [
+     30.0,
+     40.0
+    ],
+    "n_cells": 220,
+    "area_m2": 14.64,
+    "perimeter_m": 19.77,
+    "centroid": [
+     -186.0,
+     28.01,
+     19.62
+    ]
+   },
+   {
+    "id": "SB_WEB_5_04",
+    "family": "WEB",
+    "ring": 5,
+    "r": [
+     30.8,
+     37.6
+    ],
+    "az": [
+     40.0,
+     50.0
+    ],
+    "n_cells": 106,
+    "area_m2": 7.19,
+    "perimeter_m": 15.95,
+    "centroid": [
+     -186.0,
+     24.18,
+     24.18
+    ]
+   },
+   {
+    "id": "SB_WEB_5_05",
+    "family": "WEB",
+    "ring": 5,
+    "r": [
+     30.8,
+     37.6
+    ],
+    "az": [
+     50.0,
+     60.0
+    ],
+    "n_cells": 220,
+    "area_m2": 14.64,
+    "perimeter_m": 19.77,
+    "centroid": [
+     -186.0,
+     19.62,
+     28.01
+    ]
+   },
+   {
+    "id": "SB_WEB_5_06",
+    "family": "WEB",
+    "ring": 5,
+    "r": [
+     30.8,
+     37.6
+    ],
+    "az": [
+     60.0,
+     70.0
+    ],
+    "n_cells": 545,
+    "area_m2": 34.58,
+    "perimeter_m": 25.73,
+    "centroid": [
+     -186.0,
+     14.45,
+     31.0
+    ]
+   },
+   {
+    "id": "SB_WEB_5_07",
+    "family": "WEB",
+    "ring": 5,
+    "r": [
+     30.8,
+     37.6
+    ],
+    "az": [
+     70.0,
+     80.0
+    ],
+    "n_cells": 648,
+    "area_m2": 40.59,
+    "perimeter_m": 25.54,
+    "centroid": [
+     -186.0,
+     8.852,
+     33.03
+    ]
+   },
+   {
+    "id": "SB_WEB_5_08",
+    "family": "WEB",
+    "ring": 5,
+    "r": [
+     30.8,
+     37.6
+    ],
+    "az": [
+     80.0,
+     90.0
+    ],
+    "n_cells": 648,
+    "area_m2": 40.59,
+    "perimeter_m": 25.54,
+    "centroid": [
+     -186.0,
+     2.981,
+     34.07
+    ]
+   },
+   {
+    "id": "SB_WEB_5_09",
+    "family": "WEB",
+    "ring": 5,
+    "r": [
+     30.8,
+     37.6
+    ],
+    "az": [
+     90.0,
+     100.0
+    ],
+    "n_cells": 648,
+    "area_m2": 40.59,
+    "perimeter_m": 25.54,
+    "centroid": [
+     -186.0,
+     -2.981,
+     34.07
+    ]
+   },
+   {
+    "id": "SB_WEB_5_10",
+    "family": "WEB",
+    "ring": 5,
+    "r": [
+     30.8,
+     37.6
+    ],
+    "az": [
+     100.0,
+     110.0
+    ],
+    "n_cells": 648,
+    "area_m2": 40.59,
+    "perimeter_m": 25.54,
+    "centroid": [
+     -186.0,
+     -8.852,
+     33.03
+    ]
+   },
+   {
+    "id": "SB_WEB_5_11",
+    "family": "WEB",
+    "ring": 5,
+    "r": [
+     30.8,
+     37.6
+    ],
+    "az": [
+     110.0,
+     120.0
+    ],
+    "n_cells": 545,
+    "area_m2": 34.58,
+    "perimeter_m": 25.73,
+    "centroid": [
+     -186.0,
+     -14.45,
+     31.0
+    ]
+   },
+   {
+    "id": "SB_WEB_5_12",
+    "family": "WEB",
+    "ring": 5,
+    "r": [
+     30.8,
+     37.6
+    ],
+    "az": [
+     120.0,
+     130.0
+    ],
+    "n_cells": 220,
+    "area_m2": 14.64,
+    "perimeter_m": 19.77,
+    "centroid": [
+     -186.0,
+     -19.62,
+     28.01
+    ]
+   },
+   {
+    "id": "SB_WEB_5_13",
+    "family": "WEB",
+    "ring": 5,
+    "r": [
+     30.8,
+     37.6
+    ],
+    "az": [
+     130.0,
+     140.0
+    ],
+    "n_cells": 106,
+    "area_m2": 7.19,
+    "perimeter_m": 15.95,
+    "centroid": [
+     -186.0,
+     -24.18,
+     24.18
+    ]
+   },
+   {
+    "id": "SB_WEB_5_14",
+    "family": "WEB",
+    "ring": 5,
+    "r": [
+     30.8,
+     37.6
+    ],
+    "az": [
+     140.0,
+     150.0
+    ],
+    "n_cells": 220,
+    "area_m2": 14.64,
+    "perimeter_m": 19.77,
+    "centroid": [
+     -186.0,
+     -28.01,
+     19.62
+    ]
+   },
+   {
+    "id": "SB_WEB_5_15",
+    "family": "WEB",
+    "ring": 5,
+    "r": [
+     30.8,
+     37.6
+    ],
+    "az": [
+     150.0,
+     160.0
+    ],
+    "n_cells": 545,
+    "area_m2": 34.58,
+    "perimeter_m": 25.73,
+    "centroid": [
+     -186.0,
+     -31.0,
+     14.45
+    ]
+   },
+   {
+    "id": "SB_WEB_5_16",
+    "family": "WEB",
+    "ring": 5,
+    "r": [
+     30.8,
+     37.6
+    ],
+    "az": [
+     160.0,
+     170.0
+    ],
+    "n_cells": 648,
+    "area_m2": 40.59,
+    "perimeter_m": 25.54,
+    "centroid": [
+     -186.0,
+     -33.03,
+     8.852
+    ]
+   },
+   {
+    "id": "SB_WEB_5_17",
+    "family": "WEB",
+    "ring": 5,
+    "r": [
+     30.8,
+     37.6
+    ],
+    "az": [
+     170.0,
+     180.0
+    ],
+    "n_cells": 648,
+    "area_m2": 40.59,
+    "perimeter_m": 25.54,
+    "centroid": [
+     -186.0,
+     -34.07,
+     2.981
+    ]
+   },
+   {
+    "id": "SB_WEB_5_18",
+    "family": "WEB",
+    "ring": 5,
+    "r": [
+     30.8,
+     37.6
+    ],
+    "az": [
+     180.0,
+     190.0
+    ],
+    "n_cells": 648,
+    "area_m2": 40.59,
+    "perimeter_m": 25.54,
+    "centroid": [
+     -186.0,
+     -34.07,
+     -2.981
+    ]
+   },
+   {
+    "id": "SB_WEB_5_19",
+    "family": "WEB",
+    "ring": 5,
+    "r": [
+     30.8,
+     37.6
+    ],
+    "az": [
+     190.0,
+     200.0
+    ],
+    "n_cells": 648,
+    "area_m2": 40.59,
+    "perimeter_m": 25.54,
+    "centroid": [
+     -186.0,
+     -33.03,
+     -8.852
+    ]
+   },
+   {
+    "id": "SB_WEB_5_20",
+    "family": "WEB",
+    "ring": 5,
+    "r": [
+     30.8,
+     37.6
+    ],
+    "az": [
+     200.0,
+     210.0
+    ],
+    "n_cells": 545,
+    "area_m2": 34.58,
+    "perimeter_m": 25.73,
+    "centroid": [
+     -186.0,
+     -31.0,
+     -14.45
+    ]
+   },
+   {
+    "id": "SB_WEB_5_21",
+    "family": "WEB",
+    "ring": 5,
+    "r": [
+     30.8,
+     37.6
+    ],
+    "az": [
+     210.0,
+     220.0
+    ],
+    "n_cells": 220,
+    "area_m2": 14.64,
+    "perimeter_m": 19.77,
+    "centroid": [
+     -186.0,
+     -28.01,
+     -19.62
+    ]
+   },
+   {
+    "id": "SB_WEB_5_22",
+    "family": "WEB",
+    "ring": 5,
+    "r": [
+     30.8,
+     37.6
+    ],
+    "az": [
+     220.0,
+     230.0
+    ],
+    "n_cells": 106,
+    "area_m2": 7.19,
+    "perimeter_m": 15.95,
+    "centroid": [
+     -186.0,
+     -24.18,
+     -24.18
+    ]
+   },
+   {
+    "id": "SB_WEB_5_23",
+    "family": "WEB",
+    "ring": 5,
+    "r": [
+     30.8,
+     37.6
+    ],
+    "az": [
+     230.0,
+     240.0
+    ],
+    "n_cells": 220,
+    "area_m2": 14.64,
+    "perimeter_m": 19.77,
+    "centroid": [
+     -186.0,
+     -19.62,
+     -28.01
+    ]
+   },
+   {
+    "id": "SB_WEB_5_24",
+    "family": "WEB",
+    "ring": 5,
+    "r": [
+     30.8,
+     37.6
+    ],
+    "az": [
+     240.0,
+     250.0
+    ],
+    "n_cells": 545,
+    "area_m2": 34.58,
+    "perimeter_m": 25.73,
+    "centroid": [
+     -186.0,
+     -14.45,
+     -31.0
+    ]
+   },
+   {
+    "id": "SB_WEB_5_25",
+    "family": "WEB",
+    "ring": 5,
+    "r": [
+     30.8,
+     37.6
+    ],
+    "az": [
+     250.0,
+     260.0
+    ],
+    "n_cells": 648,
+    "area_m2": 40.59,
+    "perimeter_m": 25.54,
+    "centroid": [
+     -186.0,
+     -8.852,
+     -33.03
+    ]
+   },
+   {
+    "id": "SB_WEB_5_26",
+    "family": "WEB",
+    "ring": 5,
+    "r": [
+     30.8,
+     37.6
+    ],
+    "az": [
+     260.0,
+     270.0
+    ],
+    "n_cells": 648,
+    "area_m2": 40.59,
+    "perimeter_m": 25.54,
+    "centroid": [
+     -186.0,
+     -2.981,
+     -34.07
+    ]
+   },
+   {
+    "id": "SB_WEB_5_27",
+    "family": "WEB",
+    "ring": 5,
+    "r": [
+     30.8,
+     37.6
+    ],
+    "az": [
+     270.0,
+     280.0
+    ],
+    "n_cells": 648,
+    "area_m2": 40.59,
+    "perimeter_m": 25.54,
+    "centroid": [
+     -186.0,
+     2.981,
+     -34.07
+    ]
+   },
+   {
+    "id": "SB_WEB_5_28",
+    "family": "WEB",
+    "ring": 5,
+    "r": [
+     30.8,
+     37.6
+    ],
+    "az": [
+     280.0,
+     290.0
+    ],
+    "n_cells": 648,
+    "area_m2": 40.59,
+    "perimeter_m": 25.54,
+    "centroid": [
+     -186.0,
+     8.852,
+     -33.03
+    ]
+   },
+   {
+    "id": "SB_WEB_5_29",
+    "family": "WEB",
+    "ring": 5,
+    "r": [
+     30.8,
+     37.6
+    ],
+    "az": [
+     290.0,
+     300.0
+    ],
+    "n_cells": 545,
+    "area_m2": 34.58,
+    "perimeter_m": 25.73,
+    "centroid": [
+     -186.0,
+     14.45,
+     -31.0
+    ]
+   },
+   {
+    "id": "SB_WEB_5_30",
+    "family": "WEB",
+    "ring": 5,
+    "r": [
+     30.8,
+     37.6
+    ],
+    "az": [
+     300.0,
+     310.0
+    ],
+    "n_cells": 220,
+    "area_m2": 14.64,
+    "perimeter_m": 19.77,
+    "centroid": [
+     -186.0,
+     19.62,
+     -28.01
+    ]
+   },
+   {
+    "id": "SB_WEB_5_31",
+    "family": "WEB",
+    "ring": 5,
+    "r": [
+     30.8,
+     37.6
+    ],
+    "az": [
+     310.0,
+     320.0
+    ],
+    "n_cells": 106,
+    "area_m2": 7.19,
+    "perimeter_m": 15.95,
+    "centroid": [
+     -186.0,
+     24.18,
+     -24.18
+    ]
+   },
+   {
+    "id": "SB_WEB_5_32",
+    "family": "WEB",
+    "ring": 5,
+    "r": [
+     30.8,
+     37.6
+    ],
+    "az": [
+     320.0,
+     330.0
+    ],
+    "n_cells": 220,
+    "area_m2": 14.64,
+    "perimeter_m": 19.77,
+    "centroid": [
+     -186.0,
+     28.01,
+     -19.62
+    ]
+   },
+   {
+    "id": "SB_WEB_5_33",
+    "family": "WEB",
+    "ring": 5,
+    "r": [
+     30.8,
+     37.6
+    ],
+    "az": [
+     330.0,
+     340.0
+    ],
+    "n_cells": 545,
+    "area_m2": 34.58,
+    "perimeter_m": 25.73,
+    "centroid": [
+     -186.0,
+     31.0,
+     -14.45
+    ]
+   },
+   {
+    "id": "SB_WEB_5_34",
+    "family": "WEB",
+    "ring": 5,
+    "r": [
+     30.8,
+     37.6
+    ],
+    "az": [
+     340.0,
+     350.0
+    ],
+    "n_cells": 648,
+    "area_m2": 40.59,
+    "perimeter_m": 25.54,
+    "centroid": [
+     -186.0,
+     33.03,
+     -8.852
+    ]
+   },
+   {
+    "id": "SB_WEB_5_35",
+    "family": "WEB",
+    "ring": 5,
+    "r": [
+     30.8,
+     37.6
+    ],
+    "az": [
+     350.0,
+     360.0
+    ],
+    "n_cells": 648,
+    "area_m2": 40.59,
+    "perimeter_m": 25.54,
+    "centroid": [
+     -186.0,
+     34.07,
+     -2.981
+    ]
+   }
+  ],
+  "n_segments": 100,
+  "segment_area_m2": 2648.0,
+  "segment_area_range_m2": [
+   3.251,
+   40.59
+  ],
+  "families": {
+   "HUB": 16,
+   "WEB": 84,
+   "SKIRT": 84
+  },
+  "cowl": {
+   "x": -199.8,
+   "r_in": 4.348,
+   "r_out": 11.44,
+   "lip_r": 12.44,
+   "lip_area_m2": 300.1,
+   "thickness_m": 0.02661,
+   "area_m2": 1408.0,
+   "crown_face_area_m2": 159.4
+  },
+  "engines": [
+   {
+    "engine": "N1",
+    "exit": [
+     -199.0,
+     17.74,
+     17.74
+    ],
+    "axis": [
+     0.9994,
+     -0.02468,
+     -0.02468
+    ],
+    "az": 45.0
+   },
+   {
+    "engine": "N2",
+    "exit": [
+     -199.0,
+     -17.74,
+     17.74
+    ],
+    "axis": [
+     0.9994,
+     0.02468,
+     -0.02468
+    ],
+    "az": 135.0
+   },
+   {
+    "engine": "N3",
+    "exit": [
+     -199.0,
+     17.74,
+     -17.74
+    ],
+    "axis": [
+     0.9994,
+     -0.02468,
+     0.02468
+    ],
+    "az": -45.0
+   },
+   {
+    "engine": "N4",
+    "exit": [
+     -199.0,
+     -17.74,
+     -17.74
+    ],
+    "axis": [
+     0.9994,
+     0.02468,
+     0.02468
+    ],
+    "az": -135.0
+   }
+  ],
+  "strike_net": [
+   {
+    "id": "SN_BROW_F_000",
+    "face": "Brow front (disruptor layer)",
+    "p": [
+     178.0,
+     21.25,
+     5.694
+    ],
+    "n": [
+     1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_BROW_F_001",
+    "face": "Brow front (disruptor layer)",
+    "p": [
+     178.0,
+     38.64,
+     10.35
+    ],
+    "n": [
+     1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_BROW_F_002",
+    "face": "Brow front (disruptor layer)",
+    "p": [
+     178.0,
+     15.56,
+     15.56
+    ],
+    "n": [
+     1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_BROW_F_003",
+    "face": "Brow front (disruptor layer)",
+    "p": [
+     178.0,
+     28.28,
+     28.28
+    ],
+    "n": [
+     1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_BROW_F_004",
+    "face": "Brow front (disruptor layer)",
+    "p": [
+     178.0,
+     5.694,
+     21.25
+    ],
+    "n": [
+     1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_BROW_F_005",
+    "face": "Brow front (disruptor layer)",
+    "p": [
+     178.0,
+     10.35,
+     38.64
+    ],
+    "n": [
+     1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_BROW_F_006",
+    "face": "Brow front (disruptor layer)",
+    "p": [
+     178.0,
+     -5.694,
+     21.25
+    ],
+    "n": [
+     1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_BROW_F_007",
+    "face": "Brow front (disruptor layer)",
+    "p": [
+     178.0,
+     -10.35,
+     38.64
+    ],
+    "n": [
+     1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_BROW_F_008",
+    "face": "Brow front (disruptor layer)",
+    "p": [
+     178.0,
+     -15.56,
+     15.56
+    ],
+    "n": [
+     1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_BROW_F_009",
+    "face": "Brow front (disruptor layer)",
+    "p": [
+     178.0,
+     -28.28,
+     28.28
+    ],
+    "n": [
+     1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_BROW_F_010",
+    "face": "Brow front (disruptor layer)",
+    "p": [
+     178.0,
+     -21.25,
+     5.694
+    ],
+    "n": [
+     1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_BROW_F_011",
+    "face": "Brow front (disruptor layer)",
+    "p": [
+     178.0,
+     -38.64,
+     10.35
+    ],
+    "n": [
+     1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_BROW_F_012",
+    "face": "Brow front (disruptor layer)",
+    "p": [
+     178.0,
+     -21.25,
+     -5.694
+    ],
+    "n": [
+     1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_BROW_F_013",
+    "face": "Brow front (disruptor layer)",
+    "p": [
+     178.0,
+     -38.64,
+     -10.35
+    ],
+    "n": [
+     1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_BROW_F_014",
+    "face": "Brow front (disruptor layer)",
+    "p": [
+     178.0,
+     -15.56,
+     -15.56
+    ],
+    "n": [
+     1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_BROW_F_015",
+    "face": "Brow front (disruptor layer)",
+    "p": [
+     178.0,
+     -28.28,
+     -28.28
+    ],
+    "n": [
+     1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_BROW_F_016",
+    "face": "Brow front (disruptor layer)",
+    "p": [
+     178.0,
+     -5.694,
+     -21.25
+    ],
+    "n": [
+     1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_BROW_F_017",
+    "face": "Brow front (disruptor layer)",
+    "p": [
+     178.0,
+     -10.35,
+     -38.64
+    ],
+    "n": [
+     1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_BROW_F_018",
+    "face": "Brow front (disruptor layer)",
+    "p": [
+     178.0,
+     5.694,
+     -21.25
+    ],
+    "n": [
+     1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_BROW_F_019",
+    "face": "Brow front (disruptor layer)",
+    "p": [
+     178.0,
+     10.35,
+     -38.64
+    ],
+    "n": [
+     1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_BROW_F_020",
+    "face": "Brow front (disruptor layer)",
+    "p": [
+     178.0,
+     15.56,
+     -15.56
+    ],
+    "n": [
+     1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_BROW_F_021",
+    "face": "Brow front (disruptor layer)",
+    "p": [
+     178.0,
+     28.28,
+     -28.28
+    ],
+    "n": [
+     1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_BROW_F_022",
+    "face": "Brow front (disruptor layer)",
+    "p": [
+     178.0,
+     21.25,
+     -5.694
+    ],
+    "n": [
+     1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_BROW_F_023",
+    "face": "Brow front (disruptor layer)",
+    "p": [
+     178.0,
+     38.64,
+     -10.35
+    ],
+    "n": [
+     1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_BROW_RIM_00",
+    "face": "Brow rim",
+    "p": [
+     174.7,
+     45.05,
+     0.0
+    ],
+    "n": [
+     0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "SN_BROW_RIM_01",
+    "face": "Brow rim",
+    "p": [
+     174.7,
+     39.01,
+     22.52
+    ],
+    "n": [
+     0,
+     0.866,
+     0.5
+    ]
+   },
+   {
+    "id": "SN_BROW_RIM_02",
+    "face": "Brow rim",
+    "p": [
+     174.7,
+     22.53,
+     39.01
+    ],
+    "n": [
+     0,
+     0.5,
+     0.866
+    ]
+   },
+   {
+    "id": "SN_BROW_RIM_03",
+    "face": "Brow rim",
+    "p": [
+     174.7,
+     2.759e-15,
+     45.05
+    ],
+    "n": [
+     0,
+     6.123e-17,
+     1.0
+    ]
+   },
+   {
+    "id": "SN_BROW_RIM_04",
+    "face": "Brow rim",
+    "p": [
+     174.7,
+     -22.52,
+     39.01
+    ],
+    "n": [
+     0,
+     -0.5,
+     0.866
+    ]
+   },
+   {
+    "id": "SN_BROW_RIM_05",
+    "face": "Brow rim",
+    "p": [
+     174.7,
+     -39.01,
+     22.52
+    ],
+    "n": [
+     0,
+     -0.866,
+     0.5
+    ]
+   },
+   {
+    "id": "SN_BROW_RIM_06",
+    "face": "Brow rim",
+    "p": [
+     174.7,
+     -45.05,
+     5.517e-15
+    ],
+    "n": [
+     0,
+     -1.0,
+     1.225e-16
+    ]
+   },
+   {
+    "id": "SN_BROW_RIM_07",
+    "face": "Brow rim",
+    "p": [
+     174.7,
+     -39.01,
+     -22.53
+    ],
+    "n": [
+     0,
+     -0.866,
+     -0.5
+    ]
+   },
+   {
+    "id": "SN_BROW_RIM_08",
+    "face": "Brow rim",
+    "p": [
+     174.7,
+     -22.53,
+     -39.01
+    ],
+    "n": [
+     0,
+     -0.5,
+     -0.866
+    ]
+   },
+   {
+    "id": "SN_BROW_RIM_09",
+    "face": "Brow rim",
+    "p": [
+     174.7,
+     -8.276e-15,
+     -45.05
+    ],
+    "n": [
+     0,
+     -1.837e-16,
+     -1.0
+    ]
+   },
+   {
+    "id": "SN_BROW_RIM_10",
+    "face": "Brow rim",
+    "p": [
+     174.7,
+     22.53,
+     -39.01
+    ],
+    "n": [
+     0,
+     0.5,
+     -0.866
+    ]
+   },
+   {
+    "id": "SN_BROW_RIM_11",
+    "face": "Brow rim",
+    "p": [
+     174.7,
+     39.01,
+     -22.53
+    ],
+    "n": [
+     0,
+     0.866,
+     -0.5
+    ]
+   },
+   {
+    "id": "SN_SB_HUB_0_00",
+    "face": "Stern Brow HUB",
+    "p": [
+     -186.1,
+     3.873,
+     0.1268
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_HUB_0_01",
+    "face": "Stern Brow HUB",
+    "p": [
+     -186.1,
+     -0.1268,
+     3.873
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_HUB_0_02",
+    "face": "Stern Brow HUB",
+    "p": [
+     -186.1,
+     -3.873,
+     -0.1268
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_HUB_0_03",
+    "face": "Stern Brow HUB",
+    "p": [
+     -186.1,
+     0.1268,
+     -3.873
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_HUB_1_00",
+    "face": "Stern Brow HUB",
+    "p": [
+     -186.1,
+     9.676,
+     0.1267
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_HUB_1_01",
+    "face": "Stern Brow HUB",
+    "p": [
+     -186.1,
+     8.317,
+     4.948
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_HUB_1_02",
+    "face": "Stern Brow HUB",
+    "p": [
+     -186.1,
+     4.728,
+     8.443
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_HUB_1_03",
+    "face": "Stern Brow HUB",
+    "p": [
+     -186.1,
+     -0.1267,
+     9.676
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_HUB_1_04",
+    "face": "Stern Brow HUB",
+    "p": [
+     -186.1,
+     -4.948,
+     8.317
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_HUB_1_05",
+    "face": "Stern Brow HUB",
+    "p": [
+     -186.1,
+     -8.443,
+     4.728
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_HUB_1_06",
+    "face": "Stern Brow HUB",
+    "p": [
+     -186.1,
+     -9.676,
+     -0.1267
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_HUB_1_07",
+    "face": "Stern Brow HUB",
+    "p": [
+     -186.1,
+     -8.317,
+     -4.948
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_HUB_1_08",
+    "face": "Stern Brow HUB",
+    "p": [
+     -186.1,
+     -4.728,
+     -8.443
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_HUB_1_09",
+    "face": "Stern Brow HUB",
+    "p": [
+     -186.1,
+     0.1267,
+     -9.676
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_HUB_1_10",
+    "face": "Stern Brow HUB",
+    "p": [
+     -186.1,
+     4.948,
+     -8.317
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_HUB_1_11",
+    "face": "Stern Brow HUB",
+    "p": [
+     -186.1,
+     8.443,
+     -4.728
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_2_00",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     15.46,
+     0.6075
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_2_01",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     11.54,
+     6.462
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_2_02",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     6.096,
+     11.74
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_2_03",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     5.356,
+     14.52
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_2_04",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     -0.6075,
+     15.46
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_2_05",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     -6.462,
+     11.54
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_2_06",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     -11.74,
+     6.096
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_2_07",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     -14.52,
+     5.356
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_2_08",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     -15.46,
+     -0.6075
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_2_09",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     -11.54,
+     -6.462
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_2_10",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     -6.096,
+     -11.74
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_2_11",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     -5.356,
+     -14.52
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_2_12",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     0.6075,
+     -15.46
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_2_13",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     6.462,
+     -11.54
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_2_14",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     11.74,
+     -6.096
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_2_15",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     14.52,
+     -5.356
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_3_00",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     21.72,
+     0.1236
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_3_01",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     20.65,
+     5.911
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_3_04",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     5.676,
+     20.71
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_3_05",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     5.503,
+     21.02
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_3_06",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     -0.1236,
+     21.72
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_3_07",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     -5.911,
+     20.65
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_3_10",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     -20.71,
+     5.676
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_3_11",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     -21.02,
+     5.503
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_3_12",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     -21.72,
+     -0.1236
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_3_13",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     -20.65,
+     -5.911
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_3_16",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     -5.676,
+     -20.71
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_3_17",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     -5.503,
+     -21.02
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_3_18",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     0.1236,
+     -21.72
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_3_19",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     5.911,
+     -20.65
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_3_22",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     20.71,
+     -5.676
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_3_23",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     21.02,
+     -5.503
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_4_00",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     27.53,
+     3.101
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_4_01",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     27.24,
+     8.18
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_4_05",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     8.18,
+     27.24
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_4_06",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     3.101,
+     27.53
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_4_07",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     -3.101,
+     27.53
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_4_08",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     -8.18,
+     27.24
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_4_12",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     -27.24,
+     8.18
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_4_13",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     -27.53,
+     3.101
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_4_14",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     -27.53,
+     -3.101
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_4_15",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     -27.24,
+     -8.18
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_4_19",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     -8.18,
+     -27.24
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_4_20",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     -3.101,
+     -27.53
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_4_21",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     3.101,
+     -27.53
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_4_22",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     8.18,
+     -27.24
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_4_26",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     27.24,
+     -8.18
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_4_27",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     27.53,
+     -3.101
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_5_00",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     34.06,
+     3.105
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_5_01",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     33.0,
+     8.972
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_5_02",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     31.07,
+     15.46
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_5_03",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     30.1,
+     20.59
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_5_04",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     24.68,
+     27.53
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_5_05",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     21.24,
+     29.64
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_5_06",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     13.86,
+     31.82
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_5_07",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     8.731,
+     33.07
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_5_08",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     2.857,
+     34.08
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_5_09",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     -3.105,
+     34.06
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_5_10",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     -8.972,
+     33.0
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_5_11",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     -15.46,
+     31.07
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_5_12",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     -20.59,
+     30.1
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_5_13",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     -27.53,
+     24.68
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_5_14",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     -29.64,
+     21.24
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_5_15",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     -31.82,
+     13.86
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_5_16",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     -33.07,
+     8.731
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_5_17",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     -34.08,
+     2.857
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_5_18",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     -34.06,
+     -3.105
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_5_19",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     -33.0,
+     -8.972
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_5_20",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     -31.07,
+     -15.46
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_5_21",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     -30.1,
+     -20.59
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_5_22",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     -24.68,
+     -27.53
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_5_23",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     -21.24,
+     -29.64
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_5_24",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     -13.86,
+     -31.82
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_5_25",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     -8.731,
+     -33.07
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_5_26",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     -2.857,
+     -34.08
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_5_27",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     3.105,
+     -34.06
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_5_28",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     8.972,
+     -33.0
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_5_29",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     15.46,
+     -31.07
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_5_30",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     20.59,
+     -30.1
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_5_31",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     27.53,
+     -24.68
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_5_32",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     29.64,
+     -21.24
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_5_33",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     31.82,
+     -13.86
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_5_34",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     33.07,
+     -8.731
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SB_WEB_5_35",
+    "face": "Stern Brow WEB",
+    "p": [
+     -186.1,
+     34.08,
+     -2.857
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_0_00",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     39.12,
+     0.1229
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_0_01",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     38.62,
+     6.242
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_0_02",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     37.17,
+     12.21
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_0_03",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     34.8,
+     17.87
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_0_04",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     31.58,
+     23.1
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_0_05",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     27.58,
+     27.75
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_0_06",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     22.9,
+     31.72
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_0_07",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     17.65,
+     34.92
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_0_08",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     11.97,
+     37.25
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_0_09",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     5.999,
+     38.66
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_0_10",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     -0.1229,
+     39.12
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_0_11",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     -6.242,
+     38.62
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_0_12",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     -12.21,
+     37.17
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_0_13",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     -17.87,
+     34.8
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_0_14",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     -23.1,
+     31.58
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_0_15",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     -27.75,
+     27.58
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_0_16",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     -31.72,
+     22.9
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_0_17",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     -34.92,
+     17.65
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_0_18",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     -37.25,
+     11.97
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_0_19",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     -38.66,
+     5.999
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_0_20",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     -39.12,
+     -0.1229
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_0_21",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     -38.62,
+     -6.242
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_0_22",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     -37.17,
+     -12.21
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_0_23",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     -34.8,
+     -17.87
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_0_24",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     -31.58,
+     -23.1
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_0_25",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     -27.58,
+     -27.75
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_0_26",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     -22.9,
+     -31.72
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_0_27",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     -17.65,
+     -34.92
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_0_28",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     -11.97,
+     -37.25
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_0_29",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     -5.999,
+     -38.66
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_0_30",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     0.1229,
+     -39.12
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_0_31",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     6.242,
+     -38.62
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_0_32",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     12.21,
+     -37.17
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_0_33",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     17.87,
+     -34.8
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_0_34",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     23.1,
+     -31.58
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_0_35",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     27.75,
+     -27.58
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_0_36",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     31.72,
+     -22.9
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_0_37",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     34.92,
+     -17.65
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_0_38",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     37.25,
+     -11.97
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_0_39",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     38.66,
+     -5.999
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_1_00",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     43.12,
+     0.1232
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_1_01",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     42.67,
+     6.259
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_1_02",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     41.34,
+     12.27
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_1_03",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     39.18,
+     18.03
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_1_04",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     36.21,
+     23.42
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_1_05",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     32.51,
+     28.33
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_1_06",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     28.15,
+     32.67
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_1_07",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     23.21,
+     36.35
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_1_08",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     17.8,
+     39.28
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_1_09",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     12.03,
+     41.41
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_1_10",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     6.015,
+     42.7
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_1_11",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     -0.1232,
+     43.12
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_1_12",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     -6.259,
+     42.67
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_1_13",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     -12.27,
+     41.34
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_1_14",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     -18.03,
+     39.18
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_1_15",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     -23.42,
+     36.21
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_1_16",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     -28.33,
+     32.51
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_1_17",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     -32.67,
+     28.15
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_1_18",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     -36.35,
+     23.21
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_1_19",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     -39.28,
+     17.8
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_1_20",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     -41.41,
+     12.03
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_1_21",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     -42.7,
+     6.015
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_1_22",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     -43.12,
+     -0.1232
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_1_23",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     -42.67,
+     -6.259
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_1_24",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     -41.34,
+     -12.27
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_1_25",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     -39.18,
+     -18.03
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_1_26",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     -36.21,
+     -23.42
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_1_27",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     -32.51,
+     -28.33
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_1_28",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     -28.15,
+     -32.67
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_1_29",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     -23.21,
+     -36.35
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_1_30",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     -17.8,
+     -39.28
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_1_31",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     -12.03,
+     -41.41
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_1_32",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     -6.015,
+     -42.7
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_1_33",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     0.1232,
+     -43.12
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_1_34",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     6.259,
+     -42.67
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_1_35",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     12.27,
+     -41.34
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_1_36",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     18.03,
+     -39.18
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_1_37",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     23.42,
+     -36.21
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_1_38",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     28.33,
+     -32.51
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_1_39",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     32.67,
+     -28.15
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_1_40",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     36.35,
+     -23.21
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_1_41",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     39.28,
+     -17.8
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_1_42",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     41.41,
+     -12.03
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_SK_SKIRT_1_43",
+    "face": "Brow skirt",
+    "p": [
+     154.9,
+     42.7,
+     -6.015
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_COWL_N1_0",
+    "face": "engine cowl",
+    "p": [
+     -199.9,
+     23.93,
+     23.93
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_COWL_N1_1",
+    "face": "engine cowl",
+    "p": [
+     -199.9,
+     11.6,
+     23.93
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_COWL_N1_2",
+    "face": "engine cowl",
+    "p": [
+     -199.9,
+     11.6,
+     11.6
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_COWL_N1_3",
+    "face": "engine cowl",
+    "p": [
+     -199.9,
+     23.93,
+     11.6
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_COWL_N2_0",
+    "face": "engine cowl",
+    "p": [
+     -199.9,
+     -11.6,
+     23.93
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_COWL_N2_1",
+    "face": "engine cowl",
+    "p": [
+     -199.9,
+     -23.93,
+     23.93
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_COWL_N2_2",
+    "face": "engine cowl",
+    "p": [
+     -199.9,
+     -23.93,
+     11.6
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_COWL_N2_3",
+    "face": "engine cowl",
+    "p": [
+     -199.9,
+     -11.6,
+     11.6
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_COWL_N3_0",
+    "face": "engine cowl",
+    "p": [
+     -199.9,
+     23.93,
+     -11.6
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_COWL_N3_1",
+    "face": "engine cowl",
+    "p": [
+     -199.9,
+     11.6,
+     -11.6
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_COWL_N3_2",
+    "face": "engine cowl",
+    "p": [
+     -199.9,
+     11.6,
+     -23.93
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_COWL_N3_3",
+    "face": "engine cowl",
+    "p": [
+     -199.9,
+     23.93,
+     -23.93
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_COWL_N4_0",
+    "face": "engine cowl",
+    "p": [
+     -199.9,
+     -11.6,
+     -11.6
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_COWL_N4_1",
+    "face": "engine cowl",
+    "p": [
+     -199.9,
+     -23.93,
+     -11.6
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_COWL_N4_2",
+    "face": "engine cowl",
+    "p": [
+     -199.9,
+     -23.93,
+     -23.93
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "SN_COWL_N4_3",
+    "face": "engine cowl",
+    "p": [
+     -199.9,
+     -11.6,
+     -23.93
+    ],
+    "n": [
+     -1,
+     0,
+     0
+    ]
+   }
+  ],
+  "skirt": {
+   "x": 155.0,
+   "r": [
+    37.0,
+    45.0
+   ],
+   "segments": [
+    {
+     "id": "SK_SKIRT_0_00",
+     "family": "SKIRT",
+     "ring": 0,
+     "r": [
+      37.0,
+      41.0
+     ],
+     "az": [
+      0.0,
+      9.0
+     ],
+     "n_cells": 400,
+     "area_m2": 24.5,
+     "perimeter_m": 20.25,
+     "centroid": [
+      155.0,
+      38.88,
+      3.06
+     ]
+    },
+    {
+     "id": "SK_SKIRT_0_01",
+     "family": "SKIRT",
+     "ring": 0,
+     "r": [
+      37.0,
+      41.0
+     ],
+     "az": [
+      9.0,
+      18.0
+     ],
+     "n_cells": 400,
+     "area_m2": 24.5,
+     "perimeter_m": 20.25,
+     "centroid": [
+      155.0,
+      37.92,
+      9.104
+     ]
+    },
+    {
+     "id": "SK_SKIRT_0_02",
+     "family": "SKIRT",
+     "ring": 0,
+     "r": [
+      37.0,
+      41.0
+     ],
+     "az": [
+      18.0,
+      27.0
+     ],
+     "n_cells": 400,
+     "area_m2": 24.5,
+     "perimeter_m": 20.25,
+     "centroid": [
+      155.0,
+      36.03,
+      14.92
+     ]
+    },
+    {
+     "id": "SK_SKIRT_0_03",
+     "family": "SKIRT",
+     "ring": 0,
+     "r": [
+      37.0,
+      41.0
+     ],
+     "az": [
+      27.0,
+      36.0
+     ],
+     "n_cells": 400,
+     "area_m2": 24.5,
+     "perimeter_m": 20.25,
+     "centroid": [
+      155.0,
+      33.25,
+      20.38
+     ]
+    },
+    {
+     "id": "SK_SKIRT_0_04",
+     "family": "SKIRT",
+     "ring": 0,
+     "r": [
+      37.0,
+      41.0
+     ],
+     "az": [
+      36.0,
+      45.0
+     ],
+     "n_cells": 400,
+     "area_m2": 24.5,
+     "perimeter_m": 20.25,
+     "centroid": [
+      155.0,
+      29.66,
+      25.33
+     ]
+    },
+    {
+     "id": "SK_SKIRT_0_05",
+     "family": "SKIRT",
+     "ring": 0,
+     "r": [
+      37.0,
+      41.0
+     ],
+     "az": [
+      45.0,
+      54.0
+     ],
+     "n_cells": 400,
+     "area_m2": 24.5,
+     "perimeter_m": 20.25,
+     "centroid": [
+      155.0,
+      25.33,
+      29.66
+     ]
+    },
+    {
+     "id": "SK_SKIRT_0_06",
+     "family": "SKIRT",
+     "ring": 0,
+     "r": [
+      37.0,
+      41.0
+     ],
+     "az": [
+      54.0,
+      63.0
+     ],
+     "n_cells": 400,
+     "area_m2": 24.5,
+     "perimeter_m": 20.25,
+     "centroid": [
+      155.0,
+      20.38,
+      33.25
+     ]
+    },
+    {
+     "id": "SK_SKIRT_0_07",
+     "family": "SKIRT",
+     "ring": 0,
+     "r": [
+      37.0,
+      41.0
+     ],
+     "az": [
+      63.0,
+      72.0
+     ],
+     "n_cells": 400,
+     "area_m2": 24.5,
+     "perimeter_m": 20.25,
+     "centroid": [
+      155.0,
+      14.92,
+      36.03
+     ]
+    },
+    {
+     "id": "SK_SKIRT_0_08",
+     "family": "SKIRT",
+     "ring": 0,
+     "r": [
+      37.0,
+      41.0
+     ],
+     "az": [
+      72.0,
+      81.0
+     ],
+     "n_cells": 400,
+     "area_m2": 24.5,
+     "perimeter_m": 20.25,
+     "centroid": [
+      155.0,
+      9.104,
+      37.92
+     ]
+    },
+    {
+     "id": "SK_SKIRT_0_09",
+     "family": "SKIRT",
+     "ring": 0,
+     "r": [
+      37.0,
+      41.0
+     ],
+     "az": [
+      81.0,
+      90.0
+     ],
+     "n_cells": 400,
+     "area_m2": 24.5,
+     "perimeter_m": 20.25,
+     "centroid": [
+      155.0,
+      3.06,
+      38.88
+     ]
+    },
+    {
+     "id": "SK_SKIRT_0_10",
+     "family": "SKIRT",
+     "ring": 0,
+     "r": [
+      37.0,
+      41.0
+     ],
+     "az": [
+      90.0,
+      99.0
+     ],
+     "n_cells": 400,
+     "area_m2": 24.5,
+     "perimeter_m": 20.25,
+     "centroid": [
+      155.0,
+      -3.06,
+      38.88
+     ]
+    },
+    {
+     "id": "SK_SKIRT_0_11",
+     "family": "SKIRT",
+     "ring": 0,
+     "r": [
+      37.0,
+      41.0
+     ],
+     "az": [
+      99.0,
+      108.0
+     ],
+     "n_cells": 400,
+     "area_m2": 24.5,
+     "perimeter_m": 20.25,
+     "centroid": [
+      155.0,
+      -9.104,
+      37.92
+     ]
+    },
+    {
+     "id": "SK_SKIRT_0_12",
+     "family": "SKIRT",
+     "ring": 0,
+     "r": [
+      37.0,
+      41.0
+     ],
+     "az": [
+      108.0,
+      117.0
+     ],
+     "n_cells": 400,
+     "area_m2": 24.5,
+     "perimeter_m": 20.25,
+     "centroid": [
+      155.0,
+      -14.92,
+      36.03
+     ]
+    },
+    {
+     "id": "SK_SKIRT_0_13",
+     "family": "SKIRT",
+     "ring": 0,
+     "r": [
+      37.0,
+      41.0
+     ],
+     "az": [
+      117.0,
+      126.0
+     ],
+     "n_cells": 400,
+     "area_m2": 24.5,
+     "perimeter_m": 20.25,
+     "centroid": [
+      155.0,
+      -20.38,
+      33.25
+     ]
+    },
+    {
+     "id": "SK_SKIRT_0_14",
+     "family": "SKIRT",
+     "ring": 0,
+     "r": [
+      37.0,
+      41.0
+     ],
+     "az": [
+      126.0,
+      135.0
+     ],
+     "n_cells": 400,
+     "area_m2": 24.5,
+     "perimeter_m": 20.25,
+     "centroid": [
+      155.0,
+      -25.33,
+      29.66
+     ]
+    },
+    {
+     "id": "SK_SKIRT_0_15",
+     "family": "SKIRT",
+     "ring": 0,
+     "r": [
+      37.0,
+      41.0
+     ],
+     "az": [
+      135.0,
+      144.0
+     ],
+     "n_cells": 400,
+     "area_m2": 24.5,
+     "perimeter_m": 20.25,
+     "centroid": [
+      155.0,
+      -29.66,
+      25.33
+     ]
+    },
+    {
+     "id": "SK_SKIRT_0_16",
+     "family": "SKIRT",
+     "ring": 0,
+     "r": [
+      37.0,
+      41.0
+     ],
+     "az": [
+      144.0,
+      153.0
+     ],
+     "n_cells": 400,
+     "area_m2": 24.5,
+     "perimeter_m": 20.25,
+     "centroid": [
+      155.0,
+      -33.25,
+      20.38
+     ]
+    },
+    {
+     "id": "SK_SKIRT_0_17",
+     "family": "SKIRT",
+     "ring": 0,
+     "r": [
+      37.0,
+      41.0
+     ],
+     "az": [
+      153.0,
+      162.0
+     ],
+     "n_cells": 400,
+     "area_m2": 24.5,
+     "perimeter_m": 20.25,
+     "centroid": [
+      155.0,
+      -36.03,
+      14.92
+     ]
+    },
+    {
+     "id": "SK_SKIRT_0_18",
+     "family": "SKIRT",
+     "ring": 0,
+     "r": [
+      37.0,
+      41.0
+     ],
+     "az": [
+      162.0,
+      171.0
+     ],
+     "n_cells": 400,
+     "area_m2": 24.5,
+     "perimeter_m": 20.25,
+     "centroid": [
+      155.0,
+      -37.92,
+      9.104
+     ]
+    },
+    {
+     "id": "SK_SKIRT_0_19",
+     "family": "SKIRT",
+     "ring": 0,
+     "r": [
+      37.0,
+      41.0
+     ],
+     "az": [
+      171.0,
+      180.0
+     ],
+     "n_cells": 400,
+     "area_m2": 24.5,
+     "perimeter_m": 20.25,
+     "centroid": [
+      155.0,
+      -38.88,
+      3.06
+     ]
+    },
+    {
+     "id": "SK_SKIRT_0_20",
+     "family": "SKIRT",
+     "ring": 0,
+     "r": [
+      37.0,
+      41.0
+     ],
+     "az": [
+      180.0,
+      189.0
+     ],
+     "n_cells": 400,
+     "area_m2": 24.5,
+     "perimeter_m": 20.25,
+     "centroid": [
+      155.0,
+      -38.88,
+      -3.06
+     ]
+    },
+    {
+     "id": "SK_SKIRT_0_21",
+     "family": "SKIRT",
+     "ring": 0,
+     "r": [
+      37.0,
+      41.0
+     ],
+     "az": [
+      189.0,
+      198.0
+     ],
+     "n_cells": 400,
+     "area_m2": 24.5,
+     "perimeter_m": 20.25,
+     "centroid": [
+      155.0,
+      -37.92,
+      -9.104
+     ]
+    },
+    {
+     "id": "SK_SKIRT_0_22",
+     "family": "SKIRT",
+     "ring": 0,
+     "r": [
+      37.0,
+      41.0
+     ],
+     "az": [
+      198.0,
+      207.0
+     ],
+     "n_cells": 400,
+     "area_m2": 24.5,
+     "perimeter_m": 20.25,
+     "centroid": [
+      155.0,
+      -36.03,
+      -14.92
+     ]
+    },
+    {
+     "id": "SK_SKIRT_0_23",
+     "family": "SKIRT",
+     "ring": 0,
+     "r": [
+      37.0,
+      41.0
+     ],
+     "az": [
+      207.0,
+      216.0
+     ],
+     "n_cells": 400,
+     "area_m2": 24.5,
+     "perimeter_m": 20.25,
+     "centroid": [
+      155.0,
+      -33.25,
+      -20.38
+     ]
+    },
+    {
+     "id": "SK_SKIRT_0_24",
+     "family": "SKIRT",
+     "ring": 0,
+     "r": [
+      37.0,
+      41.0
+     ],
+     "az": [
+      216.0,
+      225.0
+     ],
+     "n_cells": 400,
+     "area_m2": 24.5,
+     "perimeter_m": 20.25,
+     "centroid": [
+      155.0,
+      -29.66,
+      -25.33
+     ]
+    },
+    {
+     "id": "SK_SKIRT_0_25",
+     "family": "SKIRT",
+     "ring": 0,
+     "r": [
+      37.0,
+      41.0
+     ],
+     "az": [
+      225.0,
+      234.0
+     ],
+     "n_cells": 400,
+     "area_m2": 24.5,
+     "perimeter_m": 20.25,
+     "centroid": [
+      155.0,
+      -25.33,
+      -29.66
+     ]
+    },
+    {
+     "id": "SK_SKIRT_0_26",
+     "family": "SKIRT",
+     "ring": 0,
+     "r": [
+      37.0,
+      41.0
+     ],
+     "az": [
+      234.0,
+      243.0
+     ],
+     "n_cells": 400,
+     "area_m2": 24.5,
+     "perimeter_m": 20.25,
+     "centroid": [
+      155.0,
+      -20.38,
+      -33.25
+     ]
+    },
+    {
+     "id": "SK_SKIRT_0_27",
+     "family": "SKIRT",
+     "ring": 0,
+     "r": [
+      37.0,
+      41.0
+     ],
+     "az": [
+      243.0,
+      252.0
+     ],
+     "n_cells": 400,
+     "area_m2": 24.5,
+     "perimeter_m": 20.25,
+     "centroid": [
+      155.0,
+      -14.92,
+      -36.03
+     ]
+    },
+    {
+     "id": "SK_SKIRT_0_28",
+     "family": "SKIRT",
+     "ring": 0,
+     "r": [
+      37.0,
+      41.0
+     ],
+     "az": [
+      252.0,
+      261.0
+     ],
+     "n_cells": 400,
+     "area_m2": 24.5,
+     "perimeter_m": 20.25,
+     "centroid": [
+      155.0,
+      -9.104,
+      -37.92
+     ]
+    },
+    {
+     "id": "SK_SKIRT_0_29",
+     "family": "SKIRT",
+     "ring": 0,
+     "r": [
+      37.0,
+      41.0
+     ],
+     "az": [
+      261.0,
+      270.0
+     ],
+     "n_cells": 400,
+     "area_m2": 24.5,
+     "perimeter_m": 20.25,
+     "centroid": [
+      155.0,
+      -3.06,
+      -38.88
+     ]
+    },
+    {
+     "id": "SK_SKIRT_0_30",
+     "family": "SKIRT",
+     "ring": 0,
+     "r": [
+      37.0,
+      41.0
+     ],
+     "az": [
+      270.0,
+      279.0
+     ],
+     "n_cells": 400,
+     "area_m2": 24.5,
+     "perimeter_m": 20.25,
+     "centroid": [
+      155.0,
+      3.06,
+      -38.88
+     ]
+    },
+    {
+     "id": "SK_SKIRT_0_31",
+     "family": "SKIRT",
+     "ring": 0,
+     "r": [
+      37.0,
+      41.0
+     ],
+     "az": [
+      279.0,
+      288.0
+     ],
+     "n_cells": 400,
+     "area_m2": 24.5,
+     "perimeter_m": 20.25,
+     "centroid": [
+      155.0,
+      9.104,
+      -37.92
+     ]
+    },
+    {
+     "id": "SK_SKIRT_0_32",
+     "family": "SKIRT",
+     "ring": 0,
+     "r": [
+      37.0,
+      41.0
+     ],
+     "az": [
+      288.0,
+      297.0
+     ],
+     "n_cells": 400,
+     "area_m2": 24.5,
+     "perimeter_m": 20.25,
+     "centroid": [
+      155.0,
+      14.92,
+      -36.03
+     ]
+    },
+    {
+     "id": "SK_SKIRT_0_33",
+     "family": "SKIRT",
+     "ring": 0,
+     "r": [
+      37.0,
+      41.0
+     ],
+     "az": [
+      297.0,
+      306.0
+     ],
+     "n_cells": 400,
+     "area_m2": 24.5,
+     "perimeter_m": 20.25,
+     "centroid": [
+      155.0,
+      20.38,
+      -33.25
+     ]
+    },
+    {
+     "id": "SK_SKIRT_0_34",
+     "family": "SKIRT",
+     "ring": 0,
+     "r": [
+      37.0,
+      41.0
+     ],
+     "az": [
+      306.0,
+      315.0
+     ],
+     "n_cells": 400,
+     "area_m2": 24.5,
+     "perimeter_m": 20.25,
+     "centroid": [
+      155.0,
+      25.33,
+      -29.66
+     ]
+    },
+    {
+     "id": "SK_SKIRT_0_35",
+     "family": "SKIRT",
+     "ring": 0,
+     "r": [
+      37.0,
+      41.0
+     ],
+     "az": [
+      315.0,
+      324.0
+     ],
+     "n_cells": 400,
+     "area_m2": 24.5,
+     "perimeter_m": 20.25,
+     "centroid": [
+      155.0,
+      29.66,
+      -25.33
+     ]
+    },
+    {
+     "id": "SK_SKIRT_0_36",
+     "family": "SKIRT",
+     "ring": 0,
+     "r": [
+      37.0,
+      41.0
+     ],
+     "az": [
+      324.0,
+      333.0
+     ],
+     "n_cells": 400,
+     "area_m2": 24.5,
+     "perimeter_m": 20.25,
+     "centroid": [
+      155.0,
+      33.25,
+      -20.38
+     ]
+    },
+    {
+     "id": "SK_SKIRT_0_37",
+     "family": "SKIRT",
+     "ring": 0,
+     "r": [
+      37.0,
+      41.0
+     ],
+     "az": [
+      333.0,
+      342.0
+     ],
+     "n_cells": 400,
+     "area_m2": 24.5,
+     "perimeter_m": 20.25,
+     "centroid": [
+      155.0,
+      36.03,
+      -14.92
+     ]
+    },
+    {
+     "id": "SK_SKIRT_0_38",
+     "family": "SKIRT",
+     "ring": 0,
+     "r": [
+      37.0,
+      41.0
+     ],
+     "az": [
+      342.0,
+      351.0
+     ],
+     "n_cells": 400,
+     "area_m2": 24.5,
+     "perimeter_m": 20.25,
+     "centroid": [
+      155.0,
+      37.92,
+      -9.104
+     ]
+    },
+    {
+     "id": "SK_SKIRT_0_39",
+     "family": "SKIRT",
+     "ring": 0,
+     "r": [
+      37.0,
+      41.0
+     ],
+     "az": [
+      351.0,
+      360.0
+     ],
+     "n_cells": 400,
+     "area_m2": 24.5,
+     "perimeter_m": 20.25,
+     "centroid": [
+      155.0,
+      38.88,
+      -3.06
+     ]
+    },
+    {
+     "id": "SK_SKIRT_1_00",
+     "family": "SKIRT",
+     "ring": 1,
+     "r": [
+      41.0,
+      45.0
+     ],
+     "az": [
+      0.0,
+      8.182
+     ],
+     "n_cells": 400,
+     "area_m2": 24.56,
+     "perimeter_m": 20.28,
+     "centroid": [
+      155.0,
+      42.89,
+      3.068
+     ]
+    },
+    {
+     "id": "SK_SKIRT_1_01",
+     "family": "SKIRT",
+     "ring": 1,
+     "r": [
+      41.0,
+      45.0
+     ],
+     "az": [
+      8.182,
+      16.36
+     ],
+     "n_cells": 400,
+     "area_m2": 24.56,
+     "perimeter_m": 20.28,
+     "centroid": [
+      155.0,
+      42.02,
+      9.14
+     ]
+    },
+    {
+     "id": "SK_SKIRT_1_02",
+     "family": "SKIRT",
+     "ring": 1,
+     "r": [
+      41.0,
+      45.0
+     ],
+     "az": [
+      16.36,
+      24.55
+     ],
+     "n_cells": 400,
+     "area_m2": 24.56,
+     "perimeter_m": 20.28,
+     "centroid": [
+      155.0,
+      40.29,
+      15.03
+     ]
+    },
+    {
+     "id": "SK_SKIRT_1_03",
+     "family": "SKIRT",
+     "ring": 1,
+     "r": [
+      41.0,
+      45.0
+     ],
+     "az": [
+      24.55,
+      32.73
+     ],
+     "n_cells": 400,
+     "area_m2": 24.56,
+     "perimeter_m": 20.28,
+     "centroid": [
+      155.0,
+      37.74,
+      20.61
+     ]
+    },
+    {
+     "id": "SK_SKIRT_1_04",
+     "family": "SKIRT",
+     "ring": 1,
+     "r": [
+      41.0,
+      45.0
+     ],
+     "az": [
+      32.73,
+      40.91
+     ],
+     "n_cells": 400,
+     "area_m2": 24.56,
+     "perimeter_m": 20.28,
+     "centroid": [
+      155.0,
+      34.42,
+      25.77
+     ]
+    },
+    {
+     "id": "SK_SKIRT_1_05",
+     "family": "SKIRT",
+     "ring": 1,
+     "r": [
+      41.0,
+      45.0
+     ],
+     "az": [
+      40.91,
+      49.09
+     ],
+     "n_cells": 400,
+     "area_m2": 24.56,
+     "perimeter_m": 20.28,
+     "centroid": [
+      155.0,
+      30.41,
+      30.41
+     ]
+    },
+    {
+     "id": "SK_SKIRT_1_06",
+     "family": "SKIRT",
+     "ring": 1,
+     "r": [
+      41.0,
+      45.0
+     ],
+     "az": [
+      49.09,
+      57.27
+     ],
+     "n_cells": 400,
+     "area_m2": 24.56,
+     "perimeter_m": 20.28,
+     "centroid": [
+      155.0,
+      25.77,
+      34.42
+     ]
+    },
+    {
+     "id": "SK_SKIRT_1_07",
+     "family": "SKIRT",
+     "ring": 1,
+     "r": [
+      41.0,
+      45.0
+     ],
+     "az": [
+      57.27,
+      65.45
+     ],
+     "n_cells": 400,
+     "area_m2": 24.56,
+     "perimeter_m": 20.28,
+     "centroid": [
+      155.0,
+      20.61,
+      37.74
+     ]
+    },
+    {
+     "id": "SK_SKIRT_1_08",
+     "family": "SKIRT",
+     "ring": 1,
+     "r": [
+      41.0,
+      45.0
+     ],
+     "az": [
+      65.45,
+      73.64
+     ],
+     "n_cells": 400,
+     "area_m2": 24.56,
+     "perimeter_m": 20.28,
+     "centroid": [
+      155.0,
+      15.03,
+      40.29
+     ]
+    },
+    {
+     "id": "SK_SKIRT_1_09",
+     "family": "SKIRT",
+     "ring": 1,
+     "r": [
+      41.0,
+      45.0
+     ],
+     "az": [
+      73.64,
+      81.82
+     ],
+     "n_cells": 400,
+     "area_m2": 24.56,
+     "perimeter_m": 20.28,
+     "centroid": [
+      155.0,
+      9.14,
+      42.02
+     ]
+    },
+    {
+     "id": "SK_SKIRT_1_10",
+     "family": "SKIRT",
+     "ring": 1,
+     "r": [
+      41.0,
+      45.0
+     ],
+     "az": [
+      81.82,
+      90.0
+     ],
+     "n_cells": 400,
+     "area_m2": 24.56,
+     "perimeter_m": 20.28,
+     "centroid": [
+      155.0,
+      3.068,
+      42.89
+     ]
+    },
+    {
+     "id": "SK_SKIRT_1_11",
+     "family": "SKIRT",
+     "ring": 1,
+     "r": [
+      41.0,
+      45.0
+     ],
+     "az": [
+      90.0,
+      98.18
+     ],
+     "n_cells": 400,
+     "area_m2": 24.56,
+     "perimeter_m": 20.28,
+     "centroid": [
+      155.0,
+      -3.068,
+      42.89
+     ]
+    },
+    {
+     "id": "SK_SKIRT_1_12",
+     "family": "SKIRT",
+     "ring": 1,
+     "r": [
+      41.0,
+      45.0
+     ],
+     "az": [
+      98.18,
+      106.4
+     ],
+     "n_cells": 400,
+     "area_m2": 24.56,
+     "perimeter_m": 20.28,
+     "centroid": [
+      155.0,
+      -9.14,
+      42.02
+     ]
+    },
+    {
+     "id": "SK_SKIRT_1_13",
+     "family": "SKIRT",
+     "ring": 1,
+     "r": [
+      41.0,
+      45.0
+     ],
+     "az": [
+      106.4,
+      114.5
+     ],
+     "n_cells": 400,
+     "area_m2": 24.56,
+     "perimeter_m": 20.28,
+     "centroid": [
+      155.0,
+      -15.03,
+      40.29
+     ]
+    },
+    {
+     "id": "SK_SKIRT_1_14",
+     "family": "SKIRT",
+     "ring": 1,
+     "r": [
+      41.0,
+      45.0
+     ],
+     "az": [
+      114.5,
+      122.7
+     ],
+     "n_cells": 400,
+     "area_m2": 24.56,
+     "perimeter_m": 20.28,
+     "centroid": [
+      155.0,
+      -20.61,
+      37.74
+     ]
+    },
+    {
+     "id": "SK_SKIRT_1_15",
+     "family": "SKIRT",
+     "ring": 1,
+     "r": [
+      41.0,
+      45.0
+     ],
+     "az": [
+      122.7,
+      130.9
+     ],
+     "n_cells": 400,
+     "area_m2": 24.56,
+     "perimeter_m": 20.28,
+     "centroid": [
+      155.0,
+      -25.77,
+      34.42
+     ]
+    },
+    {
+     "id": "SK_SKIRT_1_16",
+     "family": "SKIRT",
+     "ring": 1,
+     "r": [
+      41.0,
+      45.0
+     ],
+     "az": [
+      130.9,
+      139.1
+     ],
+     "n_cells": 400,
+     "area_m2": 24.56,
+     "perimeter_m": 20.28,
+     "centroid": [
+      155.0,
+      -30.41,
+      30.41
+     ]
+    },
+    {
+     "id": "SK_SKIRT_1_17",
+     "family": "SKIRT",
+     "ring": 1,
+     "r": [
+      41.0,
+      45.0
+     ],
+     "az": [
+      139.1,
+      147.3
+     ],
+     "n_cells": 400,
+     "area_m2": 24.56,
+     "perimeter_m": 20.28,
+     "centroid": [
+      155.0,
+      -34.42,
+      25.77
+     ]
+    },
+    {
+     "id": "SK_SKIRT_1_18",
+     "family": "SKIRT",
+     "ring": 1,
+     "r": [
+      41.0,
+      45.0
+     ],
+     "az": [
+      147.3,
+      155.5
+     ],
+     "n_cells": 400,
+     "area_m2": 24.56,
+     "perimeter_m": 20.28,
+     "centroid": [
+      155.0,
+      -37.74,
+      20.61
+     ]
+    },
+    {
+     "id": "SK_SKIRT_1_19",
+     "family": "SKIRT",
+     "ring": 1,
+     "r": [
+      41.0,
+      45.0
+     ],
+     "az": [
+      155.5,
+      163.6
+     ],
+     "n_cells": 400,
+     "area_m2": 24.56,
+     "perimeter_m": 20.28,
+     "centroid": [
+      155.0,
+      -40.29,
+      15.03
+     ]
+    },
+    {
+     "id": "SK_SKIRT_1_20",
+     "family": "SKIRT",
+     "ring": 1,
+     "r": [
+      41.0,
+      45.0
+     ],
+     "az": [
+      163.6,
+      171.8
+     ],
+     "n_cells": 400,
+     "area_m2": 24.56,
+     "perimeter_m": 20.28,
+     "centroid": [
+      155.0,
+      -42.02,
+      9.14
+     ]
+    },
+    {
+     "id": "SK_SKIRT_1_21",
+     "family": "SKIRT",
+     "ring": 1,
+     "r": [
+      41.0,
+      45.0
+     ],
+     "az": [
+      171.8,
+      180.0
+     ],
+     "n_cells": 400,
+     "area_m2": 24.56,
+     "perimeter_m": 20.28,
+     "centroid": [
+      155.0,
+      -42.89,
+      3.068
+     ]
+    },
+    {
+     "id": "SK_SKIRT_1_22",
+     "family": "SKIRT",
+     "ring": 1,
+     "r": [
+      41.0,
+      45.0
+     ],
+     "az": [
+      180.0,
+      188.2
+     ],
+     "n_cells": 400,
+     "area_m2": 24.56,
+     "perimeter_m": 20.28,
+     "centroid": [
+      155.0,
+      -42.89,
+      -3.068
+     ]
+    },
+    {
+     "id": "SK_SKIRT_1_23",
+     "family": "SKIRT",
+     "ring": 1,
+     "r": [
+      41.0,
+      45.0
+     ],
+     "az": [
+      188.2,
+      196.4
+     ],
+     "n_cells": 400,
+     "area_m2": 24.56,
+     "perimeter_m": 20.28,
+     "centroid": [
+      155.0,
+      -42.02,
+      -9.14
+     ]
+    },
+    {
+     "id": "SK_SKIRT_1_24",
+     "family": "SKIRT",
+     "ring": 1,
+     "r": [
+      41.0,
+      45.0
+     ],
+     "az": [
+      196.4,
+      204.5
+     ],
+     "n_cells": 400,
+     "area_m2": 24.56,
+     "perimeter_m": 20.28,
+     "centroid": [
+      155.0,
+      -40.29,
+      -15.03
+     ]
+    },
+    {
+     "id": "SK_SKIRT_1_25",
+     "family": "SKIRT",
+     "ring": 1,
+     "r": [
+      41.0,
+      45.0
+     ],
+     "az": [
+      204.5,
+      212.7
+     ],
+     "n_cells": 400,
+     "area_m2": 24.56,
+     "perimeter_m": 20.28,
+     "centroid": [
+      155.0,
+      -37.74,
+      -20.61
+     ]
+    },
+    {
+     "id": "SK_SKIRT_1_26",
+     "family": "SKIRT",
+     "ring": 1,
+     "r": [
+      41.0,
+      45.0
+     ],
+     "az": [
+      212.7,
+      220.9
+     ],
+     "n_cells": 400,
+     "area_m2": 24.56,
+     "perimeter_m": 20.28,
+     "centroid": [
+      155.0,
+      -34.42,
+      -25.77
+     ]
+    },
+    {
+     "id": "SK_SKIRT_1_27",
+     "family": "SKIRT",
+     "ring": 1,
+     "r": [
+      41.0,
+      45.0
+     ],
+     "az": [
+      220.9,
+      229.1
+     ],
+     "n_cells": 400,
+     "area_m2": 24.56,
+     "perimeter_m": 20.28,
+     "centroid": [
+      155.0,
+      -30.41,
+      -30.41
+     ]
+    },
+    {
+     "id": "SK_SKIRT_1_28",
+     "family": "SKIRT",
+     "ring": 1,
+     "r": [
+      41.0,
+      45.0
+     ],
+     "az": [
+      229.1,
+      237.3
+     ],
+     "n_cells": 400,
+     "area_m2": 24.56,
+     "perimeter_m": 20.28,
+     "centroid": [
+      155.0,
+      -25.77,
+      -34.42
+     ]
+    },
+    {
+     "id": "SK_SKIRT_1_29",
+     "family": "SKIRT",
+     "ring": 1,
+     "r": [
+      41.0,
+      45.0
+     ],
+     "az": [
+      237.3,
+      245.5
+     ],
+     "n_cells": 400,
+     "area_m2": 24.56,
+     "perimeter_m": 20.28,
+     "centroid": [
+      155.0,
+      -20.61,
+      -37.74
+     ]
+    },
+    {
+     "id": "SK_SKIRT_1_30",
+     "family": "SKIRT",
+     "ring": 1,
+     "r": [
+      41.0,
+      45.0
+     ],
+     "az": [
+      245.5,
+      253.6
+     ],
+     "n_cells": 400,
+     "area_m2": 24.56,
+     "perimeter_m": 20.28,
+     "centroid": [
+      155.0,
+      -15.03,
+      -40.29
+     ]
+    },
+    {
+     "id": "SK_SKIRT_1_31",
+     "family": "SKIRT",
+     "ring": 1,
+     "r": [
+      41.0,
+      45.0
+     ],
+     "az": [
+      253.6,
+      261.8
+     ],
+     "n_cells": 400,
+     "area_m2": 24.56,
+     "perimeter_m": 20.28,
+     "centroid": [
+      155.0,
+      -9.14,
+      -42.02
+     ]
+    },
+    {
+     "id": "SK_SKIRT_1_32",
+     "family": "SKIRT",
+     "ring": 1,
+     "r": [
+      41.0,
+      45.0
+     ],
+     "az": [
+      261.8,
+      270.0
+     ],
+     "n_cells": 400,
+     "area_m2": 24.56,
+     "perimeter_m": 20.28,
+     "centroid": [
+      155.0,
+      -3.068,
+      -42.89
+     ]
+    },
+    {
+     "id": "SK_SKIRT_1_33",
+     "family": "SKIRT",
+     "ring": 1,
+     "r": [
+      41.0,
+      45.0
+     ],
+     "az": [
+      270.0,
+      278.2
+     ],
+     "n_cells": 400,
+     "area_m2": 24.56,
+     "perimeter_m": 20.28,
+     "centroid": [
+      155.0,
+      3.068,
+      -42.89
+     ]
+    },
+    {
+     "id": "SK_SKIRT_1_34",
+     "family": "SKIRT",
+     "ring": 1,
+     "r": [
+      41.0,
+      45.0
+     ],
+     "az": [
+      278.2,
+      286.4
+     ],
+     "n_cells": 400,
+     "area_m2": 24.56,
+     "perimeter_m": 20.28,
+     "centroid": [
+      155.0,
+      9.14,
+      -42.02
+     ]
+    },
+    {
+     "id": "SK_SKIRT_1_35",
+     "family": "SKIRT",
+     "ring": 1,
+     "r": [
+      41.0,
+      45.0
+     ],
+     "az": [
+      286.4,
+      294.5
+     ],
+     "n_cells": 400,
+     "area_m2": 24.56,
+     "perimeter_m": 20.28,
+     "centroid": [
+      155.0,
+      15.03,
+      -40.29
+     ]
+    },
+    {
+     "id": "SK_SKIRT_1_36",
+     "family": "SKIRT",
+     "ring": 1,
+     "r": [
+      41.0,
+      45.0
+     ],
+     "az": [
+      294.5,
+      302.7
+     ],
+     "n_cells": 400,
+     "area_m2": 24.56,
+     "perimeter_m": 20.28,
+     "centroid": [
+      155.0,
+      20.61,
+      -37.74
+     ]
+    },
+    {
+     "id": "SK_SKIRT_1_37",
+     "family": "SKIRT",
+     "ring": 1,
+     "r": [
+      41.0,
+      45.0
+     ],
+     "az": [
+      302.7,
+      310.9
+     ],
+     "n_cells": 400,
+     "area_m2": 24.56,
+     "perimeter_m": 20.28,
+     "centroid": [
+      155.0,
+      25.77,
+      -34.42
+     ]
+    },
+    {
+     "id": "SK_SKIRT_1_38",
+     "family": "SKIRT",
+     "ring": 1,
+     "r": [
+      41.0,
+      45.0
+     ],
+     "az": [
+      310.9,
+      319.1
+     ],
+     "n_cells": 400,
+     "area_m2": 24.56,
+     "perimeter_m": 20.28,
+     "centroid": [
+      155.0,
+      30.41,
+      -30.41
+     ]
+    },
+    {
+     "id": "SK_SKIRT_1_39",
+     "family": "SKIRT",
+     "ring": 1,
+     "r": [
+      41.0,
+      45.0
+     ],
+     "az": [
+      319.1,
+      327.3
+     ],
+     "n_cells": 400,
+     "area_m2": 24.56,
+     "perimeter_m": 20.28,
+     "centroid": [
+      155.0,
+      34.42,
+      -25.77
+     ]
+    },
+    {
+     "id": "SK_SKIRT_1_40",
+     "family": "SKIRT",
+     "ring": 1,
+     "r": [
+      41.0,
+      45.0
+     ],
+     "az": [
+      327.3,
+      335.5
+     ],
+     "n_cells": 400,
+     "area_m2": 24.56,
+     "perimeter_m": 20.28,
+     "centroid": [
+      155.0,
+      37.74,
+      -20.61
+     ]
+    },
+    {
+     "id": "SK_SKIRT_1_41",
+     "family": "SKIRT",
+     "ring": 1,
+     "r": [
+      41.0,
+      45.0
+     ],
+     "az": [
+      335.5,
+      343.6
+     ],
+     "n_cells": 400,
+     "area_m2": 24.56,
+     "perimeter_m": 20.28,
+     "centroid": [
+      155.0,
+      40.29,
+      -15.03
+     ]
+    },
+    {
+     "id": "SK_SKIRT_1_42",
+     "family": "SKIRT",
+     "ring": 1,
+     "r": [
+      41.0,
+      45.0
+     ],
+     "az": [
+      343.6,
+      351.8
+     ],
+     "n_cells": 400,
+     "area_m2": 24.56,
+     "perimeter_m": 20.28,
+     "centroid": [
+      155.0,
+      42.02,
+      -9.14
+     ]
+    },
+    {
+     "id": "SK_SKIRT_1_43",
+     "family": "SKIRT",
+     "ring": 1,
+     "r": [
+      41.0,
+      45.0
+     ],
+     "az": [
+      351.8,
+      360.0
+     ],
+     "n_cells": 400,
+     "area_m2": 24.56,
+     "perimeter_m": 20.28,
+     "centroid": [
+      155.0,
+      42.89,
+      -3.068
+     ]
+    }
+   ],
+   "n_segments": 84,
+   "area_m2": 2061.0,
+   "struts": {
+    "n": 24,
+    "R_m": 0.12,
+    "t_m": 0.0015,
+    "mass_kg": 29.66,
+    "f_hz": 0.7289,
+    "stress_MPa": 32.67,
+    "L_m": 16.39
+   },
+   "hoops": [
+    {
+     "r": 37.0,
+     "span_m": 9.687,
+     "tube": {
+      "R_m": 0.08,
+      "t_m": 0.0015,
+      "mass_kg": 11.69,
+      "f_hz": 12.52,
+      "stress_MPa": 1.425,
+      "L_m": 9.687
+     }
+    },
+    {
+     "r": 41.0,
+     "span_m": 10.73,
+     "tube": {
+      "R_m": 0.08,
+      "t_m": 0.0015,
+      "mass_kg": 12.95,
+      "f_hz": 8.203,
+      "stress_MPa": 2.705,
+      "L_m": 10.73
+     }
+    },
+    {
+     "r": 45.0,
+     "span_m": 11.78,
+     "tube": {
+      "R_m": 0.08,
+      "t_m": 0.0015,
+      "mass_kg": 14.21,
+      "f_hz": 8.467,
+      "stress_MPa": 2.107,
+      "L_m": 11.78
+     }
+    }
+   ]
+  },
+  "supports": {
+   "C37K": {
+    "option": "C37K",
+    "spokes": {
+     "n": 4,
+     "R_m": 0.4,
+     "t_m": 0.0015,
+     "mass_kg": 187.6,
+     "f_hz": 0.5459,
+     "stress_MPa": 53.92,
+     "L_m": 31.1
+    },
+    "hoops": [
+     {
+      "r": 12.6,
+      "span_m": 19.79,
+      "panel_line_kg_m": 4.388,
+      "tube": {
+       "R_m": 0.08,
+       "t_m": 0.0015,
+       "mass_kg": 23.88,
+       "f_hz": 2.068,
+       "stress_MPa": 12.52,
+       "L_m": 19.79
+      }
+     },
+     {
+      "r": 18.6,
+      "span_m": 29.22,
+      "panel_line_kg_m": 4.351,
+      "tube": {
+       "R_m": 0.08,
+       "t_m": 0.0015,
+       "mass_kg": 35.25,
+       "f_hz": 0.952,
+       "stress_MPa": 27.11,
+       "L_m": 29.22
+      }
+     },
+     {
+      "r": 24.6,
+      "span_m": 38.64,
+      "panel_line_kg_m": 4.424,
+      "tube": {
+       "R_m": 0.08,
+       "t_m": 0.0015,
+       "mass_kg": 46.62,
+       "f_hz": 0.5407,
+       "stress_MPa": 48.04,
+       "L_m": 38.64
+      }
+     },
+     {
+      "r": 30.8,
+      "span_m": 48.38,
+      "panel_line_kg_m": 4.714,
+      "tube": {
+       "R_m": 0.12,
+       "t_m": 0.0015,
+       "mass_kg": 87.55,
+       "f_hz": 0.5887,
+       "stress_MPa": 38.78,
+       "L_m": 48.38
+      }
+     },
+     {
+      "r": 37.6,
+      "span_m": 59.06,
+      "panel_line_kg_m": 2.466,
+      "tube": {
+       "R_m": 0.12,
+       "t_m": 0.00175,
+       "mass_kg": 124.7,
+       "f_hz": 0.5093,
+       "stress_MPa": 34.76,
+       "L_m": 59.06
+      }
+     }
+    ],
+    "hub_ring": {
+     "R_m": 0.08,
+     "t_m": 0.0015,
+     "mass_kg": 6.159,
+     "f_hz": 66.92,
+     "stress_MPa": 0.1797,
+     "L_m": 5.105
+    },
+    "posts": {
+     "n": 8,
+     "R_m": 0.08,
+     "t_m": 0.0015,
+     "mass_kg": 8.101,
+     "f_hz": 6.08,
+     "stress_MPa": 1.865,
+     "L_m": 6.715
+    },
+    "mass_t": {
+     "spokes": 0.7504,
+     "hoops": 1.272,
+     "hub_ring": 0.04927,
+     "posts": 0.0648,
+     "total": 2.136
+    }
+   },
+   "C45": {
+    "option": "C45",
+    "spokes": {
+     "n": 4,
+     "R_m": 0.5,
+     "t_m": 0.002204,
+     "mass_kg": 426.5,
+     "f_hz": 0.5083,
+     "stress_MPa": 50.73,
+     "L_m": 38.5
+    },
+    "hoops": [
+     {
+      "r": 12.6,
+      "span_m": 19.79,
+      "panel_line_kg_m": 4.431,
+      "tube": {
+       "R_m": 0.08,
+       "t_m": 0.0015,
+       "mass_kg": 23.88,
+       "f_hz": 2.06,
+       "stress_MPa": 12.62,
+       "L_m": 19.79
+      }
+     },
+     {
+      "r": 18.6,
+      "span_m": 29.22,
+      "panel_line_kg_m": 4.395,
+      "tube": {
+       "R_m": 0.08,
+       "t_m": 0.0015,
+       "mass_kg": 35.25,
+       "f_hz": 0.9483,
+       "stress_MPa": 27.32,
+       "L_m": 29.22
+      }
+     },
+     {
+      "r": 24.6,
+      "span_m": 38.64,
+      "panel_line_kg_m": 4.468,
+      "tube": {
+       "R_m": 0.08,
+       "t_m": 0.0015,
+       "mass_kg": 46.62,
+       "f_hz": 0.5386,
+       "stress_MPa": 48.41,
+       "L_m": 38.64
+      }
+     },
+     {
+      "r": 30.8,
+      "span_m": 48.38,
+      "panel_line_kg_m": 4.761,
+      "tube": {
+       "R_m": 0.12,
+       "t_m": 0.0015,
+       "mass_kg": 87.55,
+       "f_hz": 0.5866,
+       "stress_MPa": 39.06,
+       "L_m": 48.38
+      }
+     },
+     {
+      "r": 37.6,
+      "span_m": 59.06,
+      "panel_line_kg_m": 3.735,
+      "tube": {
+       "R_m": 0.16,
+       "t_m": 0.0015,
+       "mass_kg": 142.5,
+       "f_hz": 0.6265,
+       "stress_MPa": 30.64,
+       "L_m": 59.06
+      }
+     },
+     {
+      "r": 41.0,
+      "span_m": 64.4,
+      "panel_line_kg_m": 2.71,
+      "tube": {
+       "R_m": 0.16,
+       "t_m": 0.0015,
+       "mass_kg": 155.4,
+       "f_hz": 0.5772,
+       "stress_MPa": 30.35,
+       "L_m": 64.4
+      }
+     },
+     {
+      "r": 45.0,
+      "span_m": 70.69,
+      "panel_line_kg_m": 1.465,
+      "tube": {
+       "R_m": 0.16,
+       "t_m": 0.0015,
+       "mass_kg": 170.5,
+       "f_hz": 0.5507,
+       "stress_MPa": 27.68,
+       "L_m": 70.69
+      }
+     }
+    ],
+    "hub_ring": {
+     "R_m": 0.08,
+     "t_m": 0.0015,
+     "mass_kg": 6.159,
+     "f_hz": 66.92,
+     "stress_MPa": 0.1797,
+     "L_m": 5.105
+    },
+    "posts": {
+     "n": 8,
+     "R_m": 0.08,
+     "t_m": 0.0015,
+     "mass_kg": 8.101,
+     "f_hz": 6.08,
+     "stress_MPa": 1.865,
+     "L_m": 6.715
+    },
+    "mass_t": {
+     "spokes": 1.706,
+     "hoops": 2.647,
+     "hub_ring": 0.04927,
+     "posts": 0.0648,
+     "total": 4.467
+    }
+   },
+   "U": {
+    "option": "U",
+    "spokes": {
+     "n": 4,
+     "R_m": 0.5,
+     "t_m": 0.01198,
+     "mass_kg": 2319.0,
+     "f_hz": 0.5115,
+     "stress_MPa": 50.1,
+     "L_m": 38.5
+    },
+    "hoops": [
+     {
+      "r": 12.6,
+      "span_m": 19.79,
+      "panel_line_kg_m": 33.61,
+      "tube": {
+       "R_m": 0.08,
+       "t_m": 0.0015,
+       "mass_kg": 23.88,
+       "f_hz": 0.8288,
+       "stress_MPa": 77.93,
+       "L_m": 19.79
+      }
+     },
+     {
+      "r": 18.6,
+      "span_m": 29.22,
+      "panel_line_kg_m": 33.33,
+      "tube": {
+       "R_m": 0.12,
+       "t_m": 0.0015,
+       "mass_kg": 52.87,
+       "f_hz": 0.6955,
+       "stress_MPa": 76.18,
+       "L_m": 29.22
+      }
+     },
+     {
+      "r": 24.6,
+      "span_m": 38.64,
+      "panel_line_kg_m": 33.89,
+      "tube": {
+       "R_m": 0.16,
+       "t_m": 0.0015,
+       "mass_kg": 93.23,
+       "f_hz": 0.6023,
+       "stress_MPa": 77.43,
+       "L_m": 38.64
+      }
+     },
+     {
+      "r": 30.8,
+      "span_m": 48.38,
+      "panel_line_kg_m": 36.11,
+      "tube": {
+       "R_m": 0.2,
+       "t_m": 0.0015,
+       "mass_kg": 145.9,
+       "f_hz": 0.5172,
+       "stress_MPa": 83.73,
+       "L_m": 48.38
+      }
+     },
+     {
+      "r": 37.6,
+      "span_m": 59.06,
+      "panel_line_kg_m": 28.33,
+      "tube": {
+       "R_m": 0.25,
+       "t_m": 0.0015,
+       "mass_kg": 222.7,
+       "f_hz": 0.5355,
+       "stress_MPa": 65.52,
+       "L_m": 59.06
+      }
+     },
+     {
+      "r": 41.0,
+      "span_m": 64.4,
+      "panel_line_kg_m": 20.55,
+      "tube": {
+       "R_m": 0.25,
+       "t_m": 0.0015,
+       "mass_kg": 242.8,
+       "f_hz": 0.5173,
+       "stress_MPa": 59.03,
+       "L_m": 64.4
+      }
+     },
+     {
+      "r": 45.0,
+      "span_m": 70.69,
+      "panel_line_kg_m": 11.11,
+      "tube": {
+       "R_m": 0.25,
+       "t_m": 0.0015,
+       "mass_kg": 266.5,
+       "f_hz": 0.5491,
+       "stress_MPa": 43.5,
+       "L_m": 70.69
+      }
+     }
+    ],
+    "hub_ring": {
+     "R_m": 0.08,
+     "t_m": 0.0015,
+     "mass_kg": 6.159,
+     "f_hz": 66.92,
+     "stress_MPa": 0.1797,
+     "L_m": 5.105
+    },
+    "posts": {
+     "n": 8,
+     "R_m": 0.08,
+     "t_m": 0.0015,
+     "mass_kg": 8.101,
+     "f_hz": 6.08,
+     "stress_MPa": 1.865,
+     "L_m": 6.715
+    },
+    "mass_t": {
+     "spokes": 9.275,
+     "hoops": 4.191,
+     "hub_ring": 0.04927,
+     "posts": 0.0648,
+     "total": 13.58
+    }
+   }
+  }
+ },
+ "criterion": {
+  "rule": "dust-impacts TARGET 0.1: \"<= 0.1 expected critical events per mission (P >= 0.9)\"",
+  "reading": "The rule is written per mission, so taken literally it is one budget for the whole ship. DUST-4 applied it per region (Brow 0.1, engine fronts 0.1, stern disc 0.1), which lets the stern alone reach 0.2. This variant sizes the stern to one combined 0.1 (disc plus armoured engine fronts, split for the least mass) and reports the parts that cannot meet any budget separately: the Brow bow first (GAP-BOW) and the four exhaust bores. Whole-ship 0.1 is not met by any architecture here; no efficacy is claimed.",
+  "per_region": {
+   "target_disc": 0.1,
+   "target_armour": 0.1,
+   "disc_share": null,
+   "bumper": {
+    "E_J": 914600.0,
+    "grain_um": 393.1,
+    "kg_m2": 0.1769,
+    "events": 0.1,
+    "wall_limited": false
+   },
+   "armour": {
+    "t_m": 0.02533,
+    "kg_m2": 45.6,
+    "mass_t": 71.47
+   },
+   "bumper_t": 0.8322,
+   "armour_t": 71.47,
+   "stern_events": 0.2,
+   "bores_events": 1.013
+  },
+  "combined_stern": {
+   "target_disc": 0.015,
+   "target_armour": 0.085,
+   "disc_share": 0.15,
+   "bumper": {
+    "E_J": 7317000.0,
+    "grain_um": 786.2,
+    "kg_m2": 0.3538,
+    "events": 0.015,
+    "wall_limited": false
+   },
+   "armour": {
+    "t_m": 0.02661,
+    "kg_m2": 47.89,
+    "mass_t": 75.07
+   },
+   "bumper_t": 1.664,
+   "armour_t": 75.07,
+   "stern_events": 0.1,
+   "bores_events": 1.013
+  }
+ },
+ "residual": {
+  "ref_LOW": {
+   "disc": 0.0,
+   "armoured": 0.0,
+   "bores": 0.0
+  },
+  "ref_NOMINAL": {
+   "disc": 0.015,
+   "armoured": 0.085,
+   "bores": 1.013
+  },
+  "ref_HIGH": {
+   "disc": 4.528,
+   "armoured": 6.41,
+   "bores": 43.69
+  },
+  "inbound_NOMINAL": {
+   "disc": 27.45,
+   "armoured": 212.5,
+   "bores": 819.5
+  },
+  "short_NOMINAL": {
+   "disc": 21.13,
+   "armoured": 157.0,
+   "bores": 544.0
+  }
+ },
+ "options": {
+  "U": {
+   "name": "Uniform annulus (DUST-4 D5 as sized)",
+   "plane_x": -173.1,
+   "panels_t": 25.38,
+   "supports_t": 13.58,
+   "armour_t": 75.97,
+   "cowl_frame_t": 6.078,
+   "net_t": 0.1416,
+   "hinges_t": 0.0,
+   "coverage": "whole disc with a new 5 kg/m2 rear wall, and the engine fronts as one 26 mm plate including the four exhaust bores, which cannot carry armour: not buildable as drawn",
+   "access": "a ring 6.6 m aft of the blade ends cuts through the #57 Crown frame volume (A-frames and flank struts reach x -178): the girder, cradles and hub are reached only by removing ring panels",
+   "installed_t": 121.1,
+   "radiator_view_blocked": 0.0373
+  },
+  "C45": {
+   "name": "Component-shaped Stern Brow to the Brow radius",
+   "plane_x": -186.0,
+   "panels_t": 3.722,
+   "supports_t": 4.467,
+   "armour_t": 75.07,
+   "cowl_frame_t": 6.005,
+   "net_t": 0.1416,
+   "hinges_t": 0.0,
+   "coverage": "disc to r 45 m outside the four engine ports (closed by the cowl lips) and the Lance port (no new rear wall: every shadowed part is its own wall); cowl armour rings and Crown aft-face armour; the four exhaust bores uncovered (named)",
+   "access": "184 segments, each one lift; the 70 m rim hoop spans between the four spokes",
+   "installed_t": 89.41,
+   "radiator_view_blocked": 0.02363
+  },
+  "C37K": {
+   "name": "Component-shaped Stern Brow to the blade radius plus a Brow skirt (recommended)",
+   "plane_x": -186.0,
+   "panels_t": 3.792,
+   "supports_t": 3.78,
+   "armour_t": 75.07,
+   "cowl_frame_t": 6.005,
+   "net_t": 0.1416,
+   "hinges_t": 0.0,
+   "coverage": "as C45, with the r 37-45 m band (the Brow aft face and the stowed turrets) shadowed by a skirt hung from the Brow rim girder 16.4 m aft of the rim instead of a stern rim 357 m away",
+   "access": "184 segments (100 Stern Brow, 84 skirt), each one lift; the skirt is reached from the Brow service routes and hangs 6.9 m aft of the turret swing; engine ports keep the aft removal path; the Lance runs out through its port; the Crown hub is reached by lifting two HUB segments",
+   "installed_t": 88.79,
+   "radiator_view_blocked": 0.01448
+  },
+  "D": {
+   "name": "Deployable Stern Brow (C37K on hinges)",
+   "plane_x": -186.0,
+   "panels_t": 3.792,
+   "supports_t": 4.347,
+   "armour_t": 75.07,
+   "cowl_frame_t": 6.005,
+   "net_t": 0.1416,
+   "hinges_t": 0.6,
+   "coverage": "as C37K when deployed; a sector bare for the whole burn if a segment fails stowed at the flip",
+   "access": "as C37K plus hinge, latch and actuator service on every Stern Brow segment",
+   "installed_t": 89.96,
+   "radiator_view_blocked": 0.01448
+  }
+ },
+ "deployable": {
+  "radiator_view_gain_in_acceleration": 0.01448,
+  "verdict": "no meaningful advantage: the segments are needed for the whole braking burn (no switching under thrust), so a deployable disc pays the same radiator view while it matters, gains about 1.45% of the HOT view in acceleration only, adds 0.6 t of hinges and a failure mode (a segment stuck stowed at the flip leaves its sector bare for 37 days), and loses power-loss independence unless spring-deployed. Fixed segments recommended."
+ },
+ "radiator": {
+  "hot_view_blocked": {
+   "U": 0.0373,
+   "C45": 0.02363,
+   "C37K": 0.01448,
+   "D": 0.01448
+  },
+  "net_rejection_loss_share": {
+   "U": 0.03449,
+   "C45": 0.02185,
+   "C37K": 0.01338,
+   "D": 0.01338
+  },
+  "segment_view_to_hot_blades": 0.1674,
+  "segment_T_K_estimate": 943.0,
+  "note": "share of the HOT blades' cosine-weighted view that lands on the disc (both faces, other blockers ignored); segment temperature from the blades alone (grey, two-sided); nozzle and plume radiation onto the cowls and the disc stay OPEN"
+ },
+ "budgets": {
+  "dust4_band_t": {
+   "LOW": 10.25,
+   "NOMINAL": 100.4,
+   "HIGH": 331.1
+  },
+  "installed_C_t": 88.79,
+  "four_burn_change_c": -0.0001136,
+  "single_leg_share": 0.00472,
+  "power": {
+   "passive_W": 0.0,
+   "strike_net_W": 35.4,
+   "cls": "ESTIMATE"
+  },
+  "heat": "passive layers add no load to the -1.6 GW root margin; Strike Net adds about 35 W"
+ },
+ "checks": {
+  "envelope": {
+   "stern_x": -186.0,
+   "cowl_aft_face_x": -199.9,
+   "envelope_aft_x": -200.0,
+   "ok": true
+  },
+  "hub_standoff_m": 6.76,
+  "min_disc_standoff_m": 2.25,
+  "lance": {
+   "port_r": 1.0,
+   "stage1_r": 0.7,
+   "free_lane_r": 0.82,
+   "stowed_tip_x": -186.7,
+   "ok": true
+  },
+  "engine_ports": {
+   "port_r": 11.94,
+   "envelope_r": 11.44,
+   "removal": "aft along each engine axis (MODEL.md): the port radius exceeds the envelope at the Stern Brow plane, so the removal path is unchanged",
+   "ok": true
+  },
+  "plume": {
+   "cowl_inner_r": 4.348,
+   "wide_plume_r_at_cowl": 4.048,
+   "stern_x_forward_of_exit_m": 13.03,
+   "note": "the Stern Brow stands 13 m forward of the exit plane; no plume display envelope reaches forward of its L4 plane"
+  },
+  "turrets": {
+   "deployed_head_outer_r": 50.1,
+   "rim_r": 45.0,
+   "note": "the turrets stand at the Brow (x 164-171) and look aft from r 48.5 m, outside the r 45 m Stern Brow 357 m away: their aft and off-axis lines of sight pass the disc (OFF_AXIS leans further out)"
+  }
+ },
+ "open": [
+  "Support structure is a screening estimate (stiffness and braking load only): no joint, thermal-distortion or plume-loading case",
+  "Nozzle and plume radiation and backflow onto the cowls and the Stern Brow (DUST-4, DPA-2 x1.11 in WIDE)",
+  "Capability of the injector ring and lattice ends inside the exhaust bores: the bare 5 mm rule is a placeholder",
+  "Foil wall allowance of the V-groove bulkhead (0.1 of the NOMINAL wall) and its own damage tolerance (thermal leak through a hole)",
+  "Strike Net tile mass, power and electronics (SDC-class estimate); its data path into PROTECTION_STATE",
+  "Emergency observation (B3) stays a separate item: the Strike Net measures impacts and is not a view",
+  "Whole-ship PSA re-verification with the #57 girder (#74) now also carries the Stern Brow on the Crown hub aft face"
+ ],
+ "inputs_hash": "f14e305bf64a351b"
+}

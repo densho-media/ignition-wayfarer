@@ -1,0 +1,1187 @@
+{
+ "contract": "WF_DUST5_STATES",
+ "variant": "lab/variants/whole-ship-dust-protection (DUST-5, issue #66, program #61)",
+ "inputs_hash": "f14e305bf64a351b",
+ "note": "One row per protection state, read from the DPA-4 replay rows (scenario and phase named) and the DUST-4 state matrix; nothing is simulated here. Fiction rows carry zero credit and are drawn only on request.",
+ "incoming_note": "incoming_body: direction the material moves relative to the ship, body frame (+X bow)",
+ "states": [
+  {
+   "id": "STOWED",
+   "scenario": "ref",
+   "dpa4_phase": "DEPARTURE",
+   "dust4_state": "STOWED",
+   "caption": "Docked or at rest: every mechanism stowed and latched; the passive layers simply sit there.",
+   "attitude": "BOW_FIRST",
+   "leads": "none (docking speeds)",
+   "incoming_body": null,
+   "mechanisms": {
+    "l4": "NARROW_LATCHED",
+    "plumes": [
+     "OFF",
+     "OFF",
+     "OFF",
+     "OFF"
+    ],
+    "turrets": [
+     {
+      "state": "STOWED",
+      "hinge_deg": 0.0,
+      "polar_deg": 180.0,
+      "lid": "CLOSED"
+     },
+     {
+      "state": "STOWED",
+      "hinge_deg": 0.0,
+      "polar_deg": 180.0,
+      "lid": "CLOSED"
+     },
+     {
+      "state": "STOWED",
+      "hinge_deg": 0.0,
+      "polar_deg": 180.0,
+      "lid": "CLOSED"
+     },
+     {
+      "state": "STOWED",
+      "hinge_deg": 0.0,
+      "polar_deg": 180.0,
+      "lid": "CLOSED"
+     }
+    ],
+    "lance": "STOWED",
+    "field": "OFF",
+    "forward_field": "OFF"
+   },
+   "dpa4_row": {
+    "t_s": -300.0,
+    "v_m_s": 0.0,
+    "body_deg": 0.0,
+    "hazard_rate": 0.0
+   },
+   "layers": [
+    {
+     "layer": "L01",
+     "name": "Brow stand-off stack (disruptor layer, bumper plates, regenerative Brow)",
+     "cell": "P",
+     "meaning": "passive, at rest"
+    },
+    {
+     "layer": "L02",
+     "name": "Stern annulus (new, CANDIDATE)",
+     "cell": "P",
+     "meaning": "passive, at rest"
+    },
+    {
+     "layer": "L03",
+     "name": "Engine-front sacrificial armour (new, CANDIDATE)",
+     "cell": "P",
+     "meaning": "passive, at rest"
+    },
+    {
+     "layer": "L06",
+     "name": "Strike Net: fixed passive impact sensing (new, CANDIDATE)",
+     "cell": "S",
+     "meaning": "standby"
+    },
+    {
+     "layer": "L07",
+     "name": "EYE/Seraph cue and avoidance",
+     "cell": "S",
+     "meaning": "standby"
+    },
+    {
+     "layer": "L08",
+     "name": "Aegis Dustbreak Crown: the \"dust gun\" role",
+     "cell": "S",
+     "meaning": "standby"
+    },
+    {
+     "layer": "L12",
+     "name": "Repair escalation and spares",
+     "cell": "A",
+     "meaning": "acts"
+    },
+    {
+     "layer": "L13",
+     "name": "Emergency rules",
+     "cell": "S",
+     "meaning": "standby"
+    },
+    {
+     "layer": "L15",
+     "name": "Protection-state interlocks",
+     "cell": "A",
+     "meaning": "acts"
+    }
+   ],
+   "fiction": [],
+   "uncovered": [],
+   "passive_unchanged": true
+  },
+  {
+   "id": "ACCELERATION",
+   "scenario": "ref",
+   "dpa4_phase": "ACCELERATION",
+   "dust4_state": "ACCELERATION",
+   "caption": "Bow first under thrust: the dust comes at the Brow; the Stern Brow trails in the dark.",
+   "attitude": "BOW_FIRST",
+   "leads": "Brow",
+   "incoming_body": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "mechanisms": {
+    "l4": "NARROW_LATCHED",
+    "plumes": [
+     "NARROW",
+     "NARROW",
+     "NARROW",
+     "NARROW"
+    ],
+    "turrets": [
+     {
+      "state": "STOWED",
+      "hinge_deg": 0.0,
+      "polar_deg": 180.0,
+      "lid": "CLOSED"
+     },
+     {
+      "state": "STOWED",
+      "hinge_deg": 0.0,
+      "polar_deg": 180.0,
+      "lid": "CLOSED"
+     },
+     {
+      "state": "STOWED",
+      "hinge_deg": 0.0,
+      "polar_deg": 180.0,
+      "lid": "CLOSED"
+     },
+     {
+      "state": "STOWED",
+      "hinge_deg": 0.0,
+      "polar_deg": 180.0,
+      "lid": "CLOSED"
+     }
+    ],
+    "lance": "STOWED",
+    "field": "OFF",
+    "forward_field": "ON"
+   },
+   "dpa4_row": {
+    "t_s": 1875000.0,
+    "v_m_s": 2277000.0,
+    "body_deg": 0.0,
+    "hazard_rate": 0.8136
+   },
+   "layers": [
+    {
+     "layer": "L01",
+     "name": "Brow stand-off stack (disruptor layer, bumper plates, regenerative Brow)",
+     "cell": "A",
+     "meaning": "acts"
+    },
+    {
+     "layer": "L02",
+     "name": "Stern annulus (new, CANDIDATE)",
+     "cell": "T",
+     "meaning": "trails or blind"
+    },
+    {
+     "layer": "L03",
+     "name": "Engine-front sacrificial armour (new, CANDIDATE)",
+     "cell": "T",
+     "meaning": "trails or blind"
+    },
+    {
+     "layer": "L04",
+     "name": "Protected shadow and attitude",
+     "cell": "A",
+     "meaning": "acts"
+    },
+    {
+     "layer": "L06",
+     "name": "Strike Net: fixed passive impact sensing (new, CANDIDATE)",
+     "cell": "A",
+     "meaning": "acts"
+    },
+    {
+     "layer": "L07",
+     "name": "EYE/Seraph cue and avoidance",
+     "cell": "A",
+     "meaning": "acts"
+    },
+    {
+     "layer": "L09",
+     "name": "Course and leg geometry",
+     "cell": "A",
+     "meaning": "acts"
+    },
+    {
+     "layer": "L12",
+     "name": "Repair escalation and spares",
+     "cell": "S",
+     "meaning": "standby"
+    },
+    {
+     "layer": "L13",
+     "name": "Emergency rules",
+     "cell": "S",
+     "meaning": "standby"
+    },
+    {
+     "layer": "L15",
+     "name": "Protection-state interlocks",
+     "cell": "A",
+     "meaning": "acts"
+    }
+   ],
+   "fiction": [
+    {
+     "layer": "L05",
+     "name": "Dustbreak Veil (far stand-off cloud)",
+     "credit": 0
+    },
+    {
+     "layer": "L08",
+     "name": "Aegis Dustbreak Crown: the \"dust gun\" role",
+     "credit": 0
+    },
+    {
+     "layer": "L10",
+     "name": "Forward Lance field",
+     "credit": 0
+    }
+   ],
+   "uncovered": [
+    {
+     "zone": "GAP-BOW",
+     "where": "Brow face beyond its 2 m stand-off",
+     "events_leg": 6714.0,
+     "cls": "ESTIMATE",
+     "note": "bow first over the whole reference leg; a plain stand-off would need 43 m (DUST-4)"
+    }
+   ],
+   "passive_unchanged": true
+  },
+  {
+   "id": "COAST",
+   "scenario": "ref",
+   "dpa4_phase": "COAST",
+   "dust4_state": "COAST",
+   "caption": "Coast at 0.016 c: engines off, the Brow still leads; turrets stowed in its shadow.",
+   "attitude": "BOW_FIRST",
+   "leads": "Brow",
+   "incoming_body": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "mechanisms": {
+    "l4": "NARROW_LATCHED",
+    "plumes": [
+     "OFF",
+     "OFF",
+     "OFF",
+     "OFF"
+    ],
+    "turrets": [
+     {
+      "state": "STOWED",
+      "hinge_deg": 0.0,
+      "polar_deg": 180.0,
+      "lid": "CLOSED"
+     },
+     {
+      "state": "STOWED",
+      "hinge_deg": 0.0,
+      "polar_deg": 180.0,
+      "lid": "CLOSED"
+     },
+     {
+      "state": "STOWED",
+      "hinge_deg": 0.0,
+      "polar_deg": 180.0,
+      "lid": "CLOSED"
+     },
+     {
+      "state": "STOWED",
+      "hinge_deg": 0.0,
+      "polar_deg": 180.0,
+      "lid": "CLOSED"
+     }
+    ],
+    "lance": "STOWED",
+    "field": "OFF",
+    "forward_field": "ON"
+   },
+   "dpa4_row": {
+    "t_s": 7049000.0,
+    "v_m_s": 4797000.0,
+    "body_deg": 0.0,
+    "hazard_rate": 0.008222
+   },
+   "layers": [
+    {
+     "layer": "L01",
+     "name": "Brow stand-off stack (disruptor layer, bumper plates, regenerative Brow)",
+     "cell": "A",
+     "meaning": "acts"
+    },
+    {
+     "layer": "L02",
+     "name": "Stern annulus (new, CANDIDATE)",
+     "cell": "T",
+     "meaning": "trails or blind"
+    },
+    {
+     "layer": "L03",
+     "name": "Engine-front sacrificial armour (new, CANDIDATE)",
+     "cell": "T",
+     "meaning": "trails or blind"
+    },
+    {
+     "layer": "L04",
+     "name": "Protected shadow and attitude",
+     "cell": "A",
+     "meaning": "acts"
+    },
+    {
+     "layer": "L06",
+     "name": "Strike Net: fixed passive impact sensing (new, CANDIDATE)",
+     "cell": "A",
+     "meaning": "acts"
+    },
+    {
+     "layer": "L07",
+     "name": "EYE/Seraph cue and avoidance",
+     "cell": "S",
+     "meaning": "standby"
+    },
+    {
+     "layer": "L09",
+     "name": "Course and leg geometry",
+     "cell": "A",
+     "meaning": "acts"
+    },
+    {
+     "layer": "L12",
+     "name": "Repair escalation and spares",
+     "cell": "A",
+     "meaning": "acts"
+    },
+    {
+     "layer": "L13",
+     "name": "Emergency rules",
+     "cell": "S",
+     "meaning": "standby"
+    },
+    {
+     "layer": "L15",
+     "name": "Protection-state interlocks",
+     "cell": "A",
+     "meaning": "acts"
+    }
+   ],
+   "fiction": [
+    {
+     "layer": "L05",
+     "name": "Dustbreak Veil (far stand-off cloud)",
+     "credit": 0
+    },
+    {
+     "layer": "L08",
+     "name": "Aegis Dustbreak Crown: the \"dust gun\" role",
+     "credit": 0
+    },
+    {
+     "layer": "L10",
+     "name": "Forward Lance field",
+     "credit": 0
+    }
+   ],
+   "uncovered": [
+    {
+     "zone": "GAP-BOW",
+     "where": "Brow face beyond its 2 m stand-off",
+     "events_leg": 6714.0,
+     "cls": "ESTIMATE",
+     "note": "bow first over the whole reference leg; a plain stand-off would need 43 m (DUST-4)"
+    }
+   ],
+   "passive_unchanged": true
+  },
+  {
+   "id": "SURVEY",
+   "scenario": "ref",
+   "dpa4_phase": "SURVEY",
+   "dust4_state": "COAST_SURVEY",
+   "caption": "Coast survey: one turret swings past the rim and opens its lid for a budgeted look ahead.",
+   "attitude": "BOW_FIRST",
+   "leads": "Brow",
+   "incoming_body": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "mechanisms": {
+    "l4": "NARROW_LATCHED",
+    "plumes": [
+     "OFF",
+     "OFF",
+     "OFF",
+     "OFF"
+    ],
+    "turrets": [
+     {
+      "state": "FORWARD",
+      "hinge_deg": 180.0,
+      "polar_deg": 0.0,
+      "lid": "OPEN"
+     },
+     {
+      "state": "STOWED",
+      "hinge_deg": 0.0,
+      "polar_deg": 180.0,
+      "lid": "CLOSED"
+     },
+     {
+      "state": "STOWED",
+      "hinge_deg": 0.0,
+      "polar_deg": 180.0,
+      "lid": "CLOSED"
+     },
+     {
+      "state": "STOWED",
+      "hinge_deg": 0.0,
+      "polar_deg": 180.0,
+      "lid": "CLOSED"
+     }
+    ],
+    "lance": "STOWED",
+    "field": "OFF",
+    "forward_field": "ON"
+   },
+   "dpa4_row": {
+    "t_s": 7063000.0,
+    "v_m_s": 4797000.0,
+    "body_deg": 0.0,
+    "hazard_rate": 0.008222
+   },
+   "layers": [
+    {
+     "layer": "L01",
+     "name": "Brow stand-off stack (disruptor layer, bumper plates, regenerative Brow)",
+     "cell": "A",
+     "meaning": "acts"
+    },
+    {
+     "layer": "L02",
+     "name": "Stern annulus (new, CANDIDATE)",
+     "cell": "T",
+     "meaning": "trails or blind"
+    },
+    {
+     "layer": "L03",
+     "name": "Engine-front sacrificial armour (new, CANDIDATE)",
+     "cell": "T",
+     "meaning": "trails or blind"
+    },
+    {
+     "layer": "L04",
+     "name": "Protected shadow and attitude",
+     "cell": "A",
+     "meaning": "acts"
+    },
+    {
+     "layer": "L06",
+     "name": "Strike Net: fixed passive impact sensing (new, CANDIDATE)",
+     "cell": "A",
+     "meaning": "acts"
+    },
+    {
+     "layer": "L07",
+     "name": "EYE/Seraph cue and avoidance",
+     "cell": "A",
+     "meaning": "acts"
+    },
+    {
+     "layer": "L08",
+     "name": "Aegis Dustbreak Crown: the \"dust gun\" role",
+     "cell": "S",
+     "meaning": "standby"
+    },
+    {
+     "layer": "L09",
+     "name": "Course and leg geometry",
+     "cell": "A",
+     "meaning": "acts"
+    },
+    {
+     "layer": "L12",
+     "name": "Repair escalation and spares",
+     "cell": "A",
+     "meaning": "acts"
+    },
+    {
+     "layer": "L13",
+     "name": "Emergency rules",
+     "cell": "S",
+     "meaning": "standby"
+    },
+    {
+     "layer": "L15",
+     "name": "Protection-state interlocks",
+     "cell": "A",
+     "meaning": "acts"
+    }
+   ],
+   "fiction": [
+    {
+     "layer": "L05",
+     "name": "Dustbreak Veil (far stand-off cloud)",
+     "credit": 0
+    },
+    {
+     "layer": "L10",
+     "name": "Forward Lance field",
+     "credit": 0
+    }
+   ],
+   "uncovered": [
+    {
+     "zone": "GAP-BOW",
+     "where": "Brow face beyond its 2 m stand-off",
+     "events_leg": 6714.0,
+     "cls": "ESTIMATE",
+     "note": "bow first over the whole reference leg; a plain stand-off would need 43 m (DUST-4)"
+    }
+   ],
+   "passive_unchanged": true
+  },
+  {
+   "id": "FLIP",
+   "scenario": "ref",
+   "dpa4_phase": "FLIP",
+   "dust4_state": "FLIP",
+   "caption": "Flip, engines off: the ship turns end over end; for 300 s the whole side leads.",
+   "attitude": "ENGINE_FIRST",
+   "leads": "Stern Brow, cowl armour, Crown face, engine bores",
+   "incoming_body": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "mechanisms": {
+    "l4": "WIDE_LATCHED",
+    "plumes": [
+     "OFF",
+     "OFF",
+     "OFF",
+     "OFF"
+    ],
+    "turrets": [
+     {
+      "state": "OFF_AXIS",
+      "hinge_deg": 180.0,
+      "polar_deg": 145.0,
+      "lid": "CLOSED"
+     },
+     {
+      "state": "OFF_AXIS",
+      "hinge_deg": 180.0,
+      "polar_deg": 145.0,
+      "lid": "CLOSED"
+     },
+     {
+      "state": "STOWED",
+      "hinge_deg": 0.0,
+      "polar_deg": 180.0,
+      "lid": "CLOSED"
+     },
+     {
+      "state": "STOWED",
+      "hinge_deg": 0.0,
+      "polar_deg": 180.0,
+      "lid": "CLOSED"
+     }
+    ],
+    "lance": "DEPLOYED",
+    "field": "STANDBY",
+    "forward_field": "ON"
+   },
+   "dpa4_row": {
+    "t_s": 10350000.0,
+    "v_m_s": 4797000.0,
+    "body_deg": 180.0,
+    "hazard_rate": 4.119
+   },
+   "layers": [
+    {
+     "layer": "L01",
+     "name": "Brow stand-off stack (disruptor layer, bumper plates, regenerative Brow)",
+     "cell": "T",
+     "meaning": "trails or blind"
+    },
+    {
+     "layer": "L02",
+     "name": "Stern annulus (new, CANDIDATE)",
+     "cell": "T",
+     "meaning": "trails or blind"
+    },
+    {
+     "layer": "L03",
+     "name": "Engine-front sacrificial armour (new, CANDIDATE)",
+     "cell": "T",
+     "meaning": "trails or blind"
+    },
+    {
+     "layer": "L04",
+     "name": "Protected shadow and attitude",
+     "cell": "T",
+     "meaning": "trails or blind"
+    },
+    {
+     "layer": "L06",
+     "name": "Strike Net: fixed passive impact sensing (new, CANDIDATE)",
+     "cell": "A",
+     "meaning": "acts"
+    },
+    {
+     "layer": "L07",
+     "name": "EYE/Seraph cue and avoidance",
+     "cell": "T",
+     "meaning": "trails or blind"
+    },
+    {
+     "layer": "L09",
+     "name": "Course and leg geometry",
+     "cell": "A",
+     "meaning": "acts"
+    },
+    {
+     "layer": "L11",
+     "name": "Stern Lance field",
+     "cell": "S",
+     "meaning": "standby"
+    },
+    {
+     "layer": "L12",
+     "name": "Repair escalation and spares",
+     "cell": "A",
+     "meaning": "acts"
+    },
+    {
+     "layer": "L13",
+     "name": "Emergency rules",
+     "cell": "S",
+     "meaning": "standby"
+    },
+    {
+     "layer": "L14",
+     "name": "Protective plume FD-DPA-P (selectable WIDE braking)",
+     "cell": "S",
+     "meaning": "standby"
+    },
+    {
+     "layer": "L15",
+     "name": "Protection-state interlocks",
+     "cell": "A",
+     "meaning": "acts"
+    }
+   ],
+   "fiction": [
+    {
+     "layer": "L10",
+     "name": "Forward Lance field",
+     "credit": 0
+    }
+   ],
+   "uncovered": [
+    {
+     "zone": "ENGINE_BORES",
+     "where": "the four exhaust bores (the jet path, cannot be covered)",
+     "events_leg": 1.013,
+     "cls": "ESTIMATE",
+     "note": "bare 5 mm rule on the injector ring and lattice ends; their real capability OPEN"
+    },
+    {
+     "zone": "STERN_BUDGET",
+     "where": "Stern Brow and the parts behind it",
+     "events_leg": 0.015,
+     "cls": "ESTIMATE",
+     "note": "the budget the disc is sized to, not a demonstrated value"
+    },
+    {
+     "zone": "FLIP_SIDE",
+     "where": "radiator faces, hull side and shield edge",
+     "events_leg": 0.3538,
+     "cls": "MODEL (DPA-4)",
+     "note": "300 s assumed; 4.2 per hour if the flip hangs (DUST-4)"
+    }
+   ],
+   "passive_unchanged": true
+  },
+  {
+   "id": "BRAKING",
+   "scenario": "ref",
+   "dpa4_phase": "BRAKING",
+   "dust4_state": "BRAKING",
+   "caption": "Braking, engine first: the Stern Brow, cowl armour and Crown face lead into the dust.",
+   "attitude": "ENGINE_FIRST",
+   "leads": "Stern Brow, cowl armour, Crown face, engine bores",
+   "incoming_body": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "mechanisms": {
+    "l4": "WIDE_LATCHED",
+    "plumes": [
+     "WIDE",
+     "WIDE",
+     "WIDE",
+     "WIDE"
+    ],
+    "turrets": [
+     {
+      "state": "OFF_AXIS",
+      "hinge_deg": 180.0,
+      "polar_deg": 145.0,
+      "lid": "OPEN"
+     },
+     {
+      "state": "OFF_AXIS",
+      "hinge_deg": 180.0,
+      "polar_deg": 145.0,
+      "lid": "OPEN"
+     },
+     {
+      "state": "STOWED",
+      "hinge_deg": 0.0,
+      "polar_deg": 180.0,
+      "lid": "CLOSED"
+     },
+     {
+      "state": "STOWED",
+      "hinge_deg": 0.0,
+      "polar_deg": 180.0,
+      "lid": "CLOSED"
+     }
+    ],
+    "lance": "DEPLOYED",
+    "field": "ON",
+    "forward_field": "ON"
+   },
+   "dpa4_row": {
+    "t_s": 11800000.0,
+    "v_m_s": 2765000.0,
+    "body_deg": 180.0,
+    "hazard_rate": 0.06475
+   },
+   "layers": [
+    {
+     "layer": "L01",
+     "name": "Brow stand-off stack (disruptor layer, bumper plates, regenerative Brow)",
+     "cell": "T",
+     "meaning": "trails or blind"
+    },
+    {
+     "layer": "L02",
+     "name": "Stern annulus (new, CANDIDATE)",
+     "cell": "A",
+     "meaning": "acts"
+    },
+    {
+     "layer": "L03",
+     "name": "Engine-front sacrificial armour (new, CANDIDATE)",
+     "cell": "A",
+     "meaning": "acts"
+    },
+    {
+     "layer": "L04",
+     "name": "Protected shadow and attitude",
+     "cell": "A",
+     "meaning": "acts"
+    },
+    {
+     "layer": "L06",
+     "name": "Strike Net: fixed passive impact sensing (new, CANDIDATE)",
+     "cell": "A",
+     "meaning": "acts"
+    },
+    {
+     "layer": "L07",
+     "name": "EYE/Seraph cue and avoidance",
+     "cell": "T",
+     "meaning": "trails or blind"
+    },
+    {
+     "layer": "L09",
+     "name": "Course and leg geometry",
+     "cell": "A",
+     "meaning": "acts"
+    },
+    {
+     "layer": "L10",
+     "name": "Forward Lance field",
+     "cell": "T",
+     "meaning": "trails or blind"
+    },
+    {
+     "layer": "L12",
+     "name": "Repair escalation and spares",
+     "cell": "S",
+     "meaning": "standby"
+    },
+    {
+     "layer": "L13",
+     "name": "Emergency rules",
+     "cell": "S",
+     "meaning": "standby"
+    },
+    {
+     "layer": "L15",
+     "name": "Protection-state interlocks",
+     "cell": "A",
+     "meaning": "acts"
+    }
+   ],
+   "fiction": [
+    {
+     "layer": "L11",
+     "name": "Stern Lance field",
+     "credit": 0
+    },
+    {
+     "layer": "L14",
+     "name": "Protective plume FD-DPA-P (selectable WIDE braking)",
+     "credit": 0
+    }
+   ],
+   "uncovered": [
+    {
+     "zone": "ENGINE_BORES",
+     "where": "the four exhaust bores (the jet path, cannot be covered)",
+     "events_leg": 1.013,
+     "cls": "ESTIMATE",
+     "note": "bare 5 mm rule on the injector ring and lattice ends; their real capability OPEN"
+    },
+    {
+     "zone": "STERN_BUDGET",
+     "where": "Stern Brow and the parts behind it",
+     "events_leg": 0.015,
+     "cls": "ESTIMATE",
+     "note": "the budget the disc is sized to, not a demonstrated value"
+    }
+   ],
+   "passive_unchanged": true
+  },
+  {
+   "id": "ENGINE_OUT",
+   "scenario": "engine_out",
+   "dpa4_phase": "ENGINE-OUT",
+   "dust4_state": "ENGINE_OUT",
+   "caption": "Engine out: the diagonal pair burns, the safed pair stays latched; the passive stern is unchanged.",
+   "attitude": "ENGINE_FIRST",
+   "leads": "Stern Brow, cowl armour, Crown face, engine bores",
+   "incoming_body": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "mechanisms": {
+    "l4": "WIDE_LATCHED",
+    "plumes": [
+     "OFF",
+     "WIDE",
+     "WIDE",
+     "OFF"
+    ],
+    "turrets": [
+     {
+      "state": "OFF_AXIS",
+      "hinge_deg": 180.0,
+      "polar_deg": 145.0,
+      "lid": "OPEN"
+     },
+     {
+      "state": "OFF_AXIS",
+      "hinge_deg": 180.0,
+      "polar_deg": 145.0,
+      "lid": "OPEN"
+     },
+     {
+      "state": "STOWED",
+      "hinge_deg": 0.0,
+      "polar_deg": 180.0,
+      "lid": "CLOSED"
+     },
+     {
+      "state": "STOWED",
+      "hinge_deg": 0.0,
+      "polar_deg": 180.0,
+      "lid": "CLOSED"
+     }
+    ],
+    "lance": "DEPLOYED",
+    "field": "ON",
+    "forward_field": "ON"
+   },
+   "dpa4_row": {
+    "t_s": 12210000.0,
+    "v_m_s": 2164000.0,
+    "body_deg": 180.0,
+    "hazard_rate": 0.02956
+   },
+   "layers": [
+    {
+     "layer": "L01",
+     "name": "Brow stand-off stack (disruptor layer, bumper plates, regenerative Brow)",
+     "cell": "T",
+     "meaning": "trails or blind"
+    },
+    {
+     "layer": "L02",
+     "name": "Stern annulus (new, CANDIDATE)",
+     "cell": "A",
+     "meaning": "acts"
+    },
+    {
+     "layer": "L03",
+     "name": "Engine-front sacrificial armour (new, CANDIDATE)",
+     "cell": "A",
+     "meaning": "acts"
+    },
+    {
+     "layer": "L04",
+     "name": "Protected shadow and attitude",
+     "cell": "A",
+     "meaning": "acts"
+    },
+    {
+     "layer": "L06",
+     "name": "Strike Net: fixed passive impact sensing (new, CANDIDATE)",
+     "cell": "A",
+     "meaning": "acts"
+    },
+    {
+     "layer": "L07",
+     "name": "EYE/Seraph cue and avoidance",
+     "cell": "T",
+     "meaning": "trails or blind"
+    },
+    {
+     "layer": "L09",
+     "name": "Course and leg geometry",
+     "cell": "A",
+     "meaning": "acts"
+    },
+    {
+     "layer": "L10",
+     "name": "Forward Lance field",
+     "cell": "T",
+     "meaning": "trails or blind"
+    },
+    {
+     "layer": "L12",
+     "name": "Repair escalation and spares",
+     "cell": "S",
+     "meaning": "standby"
+    },
+    {
+     "layer": "L13",
+     "name": "Emergency rules",
+     "cell": "A",
+     "meaning": "acts"
+    },
+    {
+     "layer": "L15",
+     "name": "Protection-state interlocks",
+     "cell": "A",
+     "meaning": "acts"
+    }
+   ],
+   "fiction": [
+    {
+     "layer": "L11",
+     "name": "Stern Lance field",
+     "credit": 0
+    },
+    {
+     "layer": "L14",
+     "name": "Protective plume FD-DPA-P (selectable WIDE braking)",
+     "credit": 0
+    }
+   ],
+   "uncovered": [
+    {
+     "zone": "ENGINE_BORES",
+     "where": "the four exhaust bores (the jet path, cannot be covered)",
+     "events_leg": 1.013,
+     "cls": "ESTIMATE",
+     "note": "bare 5 mm rule on the injector ring and lattice ends; their real capability OPEN"
+    },
+    {
+     "zone": "STERN_BUDGET",
+     "where": "Stern Brow and the parts behind it",
+     "events_leg": 0.015,
+     "cls": "ESTIMATE",
+     "note": "the budget the disc is sized to, not a demonstrated value"
+    }
+   ],
+   "passive_unchanged": true
+  },
+  {
+   "id": "POWER_LOSS",
+   "scenario": "power_loss",
+   "dpa4_phase": "FAULT",
+   "dust4_state": "FAULT_POWER_LOSS",
+   "caption": "Power loss: fields decay, turrets and Lance go to their own safe states; every passive segment keeps working, Strike Net logs on battery.",
+   "attitude": "ENGINE_FIRST",
+   "leads": "Stern Brow, cowl armour, Crown face, engine bores",
+   "incoming_body": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "mechanisms": {
+    "l4": "WIDE_LATCHED",
+    "plumes": [
+     "OFF",
+     "OFF",
+     "OFF",
+     "OFF"
+    ],
+    "turrets": [
+     {
+      "state": "DEPLOYING",
+      "hinge_deg": 28.07,
+      "polar_deg": 180.0,
+      "lid": "CLOSED"
+     },
+     {
+      "state": "DEPLOYING",
+      "hinge_deg": 28.07,
+      "polar_deg": 180.0,
+      "lid": "CLOSED"
+     },
+     {
+      "state": "STOWED",
+      "hinge_deg": 0.0,
+      "polar_deg": 180.0,
+      "lid": "CLOSED"
+     },
+     {
+      "state": "STOWED",
+      "hinge_deg": 0.0,
+      "polar_deg": 180.0,
+      "lid": "CLOSED"
+     }
+    ],
+    "lance": "POWER_LOSS",
+    "field": "OFF",
+    "forward_field": "ON"
+   },
+   "dpa4_row": {
+    "t_s": 10520000.0,
+    "v_m_s": 4565000.0,
+    "body_deg": 180.0,
+    "hazard_rate": 0.2874
+   },
+   "layers": [
+    {
+     "layer": "L01",
+     "name": "Brow stand-off stack (disruptor layer, bumper plates, regenerative Brow)",
+     "cell": "T",
+     "meaning": "trails or blind"
+    },
+    {
+     "layer": "L02",
+     "name": "Stern annulus (new, CANDIDATE)",
+     "cell": "A",
+     "meaning": "acts"
+    },
+    {
+     "layer": "L03",
+     "name": "Engine-front sacrificial armour (new, CANDIDATE)",
+     "cell": "A",
+     "meaning": "acts"
+    },
+    {
+     "layer": "L04",
+     "name": "Protected shadow and attitude",
+     "cell": "A",
+     "meaning": "acts"
+    },
+    {
+     "layer": "L06",
+     "name": "Strike Net: fixed passive impact sensing (new, CANDIDATE)",
+     "cell": "A",
+     "meaning": "acts"
+    },
+    {
+     "layer": "L07",
+     "name": "EYE/Seraph cue and avoidance",
+     "cell": "T",
+     "meaning": "trails or blind"
+    },
+    {
+     "layer": "L09",
+     "name": "Course and leg geometry",
+     "cell": "A",
+     "meaning": "acts"
+    },
+    {
+     "layer": "L10",
+     "name": "Forward Lance field",
+     "cell": "T",
+     "meaning": "trails or blind"
+    },
+    {
+     "layer": "L11",
+     "name": "Stern Lance field",
+     "cell": "T",
+     "meaning": "trails or blind"
+    },
+    {
+     "layer": "L12",
+     "name": "Repair escalation and spares",
+     "cell": "S",
+     "meaning": "standby"
+    },
+    {
+     "layer": "L13",
+     "name": "Emergency rules",
+     "cell": "A",
+     "meaning": "acts"
+    },
+    {
+     "layer": "L15",
+     "name": "Protection-state interlocks",
+     "cell": "A",
+     "meaning": "acts"
+    }
+   ],
+   "fiction": [],
+   "uncovered": [
+    {
+     "zone": "ENGINE_BORES",
+     "where": "the four exhaust bores (the jet path, cannot be covered)",
+     "events_leg": 1.013,
+     "cls": "ESTIMATE",
+     "note": "bare 5 mm rule on the injector ring and lattice ends; their real capability OPEN"
+    },
+    {
+     "zone": "STERN_BUDGET",
+     "where": "Stern Brow and the parts behind it",
+     "events_leg": 0.015,
+     "cls": "ESTIMATE",
+     "note": "the budget the disc is sized to, not a demonstrated value"
+    }
+   ],
+   "passive_unchanged": true
+  }
+ ]
+}
