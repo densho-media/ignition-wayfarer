@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 660" font-family="sans-serif" font-size="12">
+<rect width="1180" height="660" fill="#fbfaf7"/>
+<text x="20" y="28" font-size="17" font-weight="bold">Wayfarer dust protection as one system (SCHEMATIC, not to scale)</text>
+<text x="20" y="47" fill="#444">Released ship and DPA lab candidate side by side. Arrows: canon engagement order (forward_defense.order); the Crown acts outside it. Zero active efficacy credit (Science Baseline).</text>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs>
+<text x="20" y="85" font-size="14" font-weight="bold">Bow first: acceleration and coast (dust arrives along +X onto the Brow)</text>
+<rect x="20" y="98" width="118" height="104" rx="6" fill="white" stroke="#3b6e8f" stroke-width="2.5"/>
+<text x="28" y="115" font-weight="bold" fill="#3b6e8f">E01</text>
+<text x="28" y="131">EYE/Seraph cue</text>
+<text x="28" y="145">and avoidance</text>
+<text x="28" y="194" fill="#555" font-size="10.5">sense, avoid</text>
+<rect x="148" y="98" width="118" height="104" rx="6" fill="white" stroke="#3b6e8f" stroke-width="2.5"/>
+<text x="156" y="115" font-weight="bold" fill="#3b6e8f">E02</text>
+<text x="156" y="131">Dustbreak Veil</text>
+<text x="156" y="194" fill="#555" font-size="10.5">cloud far ahead</text>
+<line x1="138" y1="150" x2="146" y2="150" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="276" y="98" width="118" height="104" rx="6" fill="white" stroke="#3b6e8f" stroke-width="2.5"/>
+<text x="284" y="115" font-weight="bold" fill="#3b6e8f">E03</text>
+<text x="284" y="131">Aegis Dustbreak</text>
+<text x="284" y="145">Crown</text>
+<text x="284" y="194" fill="#555" font-size="10.5">tracked threats</text>
+<line x1="266" y1="150" x2="274" y2="150" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="404" y="98" width="118" height="104" rx="6" fill="white" stroke="#3b6e8f" stroke-width="2.5"/>
+<text x="412" y="115" font-weight="bold" fill="#3b6e8f">E07</text>
+<text x="412" y="131">Forward Dust</text>
+<text x="412" y="145">Lance (mast and</text>
+<text x="412" y="159">tip cartridge)</text>
+<text x="412" y="194" fill="#555" font-size="10.5">axis first contact</text>
+<line x1="394" y1="150" x2="402" y2="150" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="532" y="98" width="118" height="104" rx="6" fill="white" stroke="#3b6e8f" stroke-width="2.5"/>
+<text x="540" y="115" font-weight="bold" fill="#3b6e8f">E08</text>
+<text x="540" y="131">Forward magnetic</text>
+<text x="540" y="145">diversion field</text>
+<text x="540" y="194" fill="#555" font-size="10.5">charged only</text>
+<line x1="522" y1="150" x2="530" y2="150" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="660" y="98" width="118" height="104" rx="6" fill="white" stroke="#3b6e8f" stroke-width="2.5"/>
+<text x="668" y="115" font-weight="bold" fill="#3b6e8f">E05</text>
+<text x="668" y="131">Bumper facing</text>
+<text x="668" y="145">plates</text>
+<text x="668" y="194" fill="#555" font-size="10.5">first contact</text>
+<line x1="650" y1="150" x2="658" y2="150" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="788" y="98" width="118" height="104" rx="6" fill="white" stroke="#3b6e8f" stroke-width="2.5"/>
+<text x="796" y="115" font-weight="bold" fill="#3b6e8f">E04</text>
+<text x="796" y="131">Disruptor layer</text>
+<text x="796" y="145">(full-area</text>
+<text x="796" y="159">stand-off)</text>
+<text x="796" y="194" fill="#555" font-size="10.5">2 m stand-off</text>
+<line x1="778" y1="150" x2="786" y2="150" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="916" y="98" width="118" height="104" rx="6" fill="white" stroke="#3b6e8f" stroke-width="2.5"/>
+<text x="924" y="115" font-weight="bold" fill="#3b6e8f">E06</text>
+<text x="924" y="131">Regenerative</text>
+<text x="924" y="145">Brow (conical</text>
+<text x="924" y="159">shield, truss,</text>
+<text x="924" y="173">laminate)</text>
+<text x="924" y="194" fill="#555" font-size="10.5">heals, carries</text>
+<line x1="906" y1="150" x2="914" y2="150" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="1044" y="98" width="118" height="104" rx="6" fill="white" stroke="#3b6e8f" stroke-width="2.5"/>
+<text x="1052" y="115" font-weight="bold" fill="#3b6e8f">E13</text>
+<text x="1052" y="131">Protected shadow</text>
+<text x="1052" y="145">and attitude</text>
+<text x="1052" y="159">hold</text>
+<text x="1052" y="194" fill="#555" font-size="10.5">shadow aft</text>
+<line x1="1034" y1="150" x2="1042" y2="150" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="20" y="222" fill="#555" font-size="11">Sensor housing: E09 wells (released, retire) / E11 turrets + E12 closure (candidate); E10 local EYE lances retire with the wells. Canon order: forward_defense.order (BASELINE).</text>
+<rect x="20" y="232" width="150" height="92" rx="6" fill="white" stroke="#8a8a8a" stroke-width="2.5"/>
+<text x="28" y="249" font-weight="bold" fill="#8a8a8a">E09</text>
+<text x="28" y="265">Recessed EYE wells</text>
+<text x="28" y="279">(eyelids, port lids,</text>
+<text x="28" y="293">windows)</text>
+<text x="28" y="316" fill="#555" font-size="10.5">released</text>
+<rect x="180" y="232" width="150" height="92" rx="6" fill="white" stroke="#8a8a8a" stroke-width="2.5"/>
+<text x="188" y="249" font-weight="bold" fill="#8a8a8a">E10</text>
+<text x="188" y="265">Local EYE dust lances</text>
+<text x="188" y="279">(24, flux counters)</text>
+<text x="188" y="316" fill="#555" font-size="10.5">released</text>
+<rect x="340" y="232" width="150" height="92" rx="6" fill="white" stroke="#b07a1f" stroke-width="2.5" stroke-dasharray="6 4"/>
+<text x="348" y="249" font-weight="bold" fill="#b07a1f">E11</text>
+<text x="348" y="265">Deployable EYE</text>
+<text x="348" y="279">turrets (4)</text>
+<text x="348" y="316" fill="#555" font-size="10.5">candidate</text>
+<rect x="500" y="232" width="150" height="92" rx="6" fill="white" stroke="#b07a1f" stroke-width="2.5" stroke-dasharray="6 4"/>
+<text x="508" y="249" font-weight="bold" fill="#b07a1f">E12</text>
+<text x="508" y="265">Brow closure (wells</text>
+<text x="508" y="279">removed, plates and</text>
+<text x="508" y="293">truss restored)</text>
+<text x="508" y="316" fill="#555" font-size="10.5">candidate</text>
+<text x="20" y="352" font-size="14" font-weight="bold">Engine first: braking (dust arrives along -X onto the stern)</text>
+<rect x="20" y="364" width="170" height="92" rx="6" fill="white" stroke="#2aa1a1" stroke-width="2.5" stroke-dasharray="6 4"/>
+<text x="28" y="381" font-weight="bold" fill="#2aa1a1">E15</text>
+<text x="28" y="397">Protective plume</text>
+<text x="28" y="411">(FD-DPA-P, plume-coupled</text>
+<text x="28" y="425">umbrella)</text>
+<text x="28" y="448" fill="#555" font-size="10.5">proposed, zero credit</text>
+<rect x="210" y="364" width="170" height="92" rx="6" fill="white" stroke="#b07a1f" stroke-width="2.5" stroke-dasharray="6 4"/>
+<text x="218" y="381" font-weight="bold" fill="#b07a1f">E16</text>
+<text x="218" y="397">Stern Dust Lance and</text>
+<text x="218" y="411">field</text>
+<text x="218" y="448" fill="#555" font-size="10.5">charged only, OPEN</text>
+<line x1="200" y1="410" x2="208" y2="410" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="400" y="364" width="170" height="92" rx="6" fill="white" stroke="#3b6e8f" stroke-width="2.5"/>
+<text x="408" y="381" font-weight="bold" fill="#3b6e8f">E14</text>
+<text x="408" y="397">Fiji L4 carriage</text>
+<text x="408" y="411">(narrow/wide nozzle</text>
+<text x="408" y="425">pose)</text>
+<text x="408" y="448" fill="#555" font-size="10.5">carriage is the candidate</text>
+<rect x="590" y="364" width="170" height="92" rx="6" fill="white" stroke="#b03a3a" stroke-width="2.5" stroke-dasharray="6 4"/>
+<text x="598" y="381" font-weight="bold" fill="#b03a3a">E17</text>
+<text x="598" y="397">Passive stern protection</text>
+<text x="598" y="411">(DPA-1 D5)</text>
+<text x="598" y="448" fill="#555" font-size="10.5">unsized: the gap</text>
+<line x1="580" y1="410" x2="588" y2="410" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="790" y="393" fill="#b03a3a" font-weight="bold">Leading stern disc: no stand-off.</text>
+<text x="790" y="411" fill="#333">Brow, Veil, Crown, forward field all trail.</text>
+<text x="790" y="429" fill="#333">Turrets: off-axis only (plume cone).</text>
+<text x="20" y="490" font-size="14" font-weight="bold">Across every state</text>
+<rect x="20" y="502" width="230" height="84" rx="6" fill="white" stroke="#3b6e8f" stroke-width="2.5"/>
+<text x="28" y="519" font-weight="bold" fill="#3b6e8f">E18</text>
+<text x="28" y="535">Emergency awareness (terminals,</text>
+<text x="28" y="549">trackers, alarms)</text>
+<text x="28" y="578" fill="#555" font-size="10.5">no dust sensing</text>
+<rect x="270" y="502" width="230" height="84" rx="6" fill="white" stroke="#3b6e8f" stroke-width="2.5"/>
+<text x="278" y="519" font-weight="bold" fill="#3b6e8f">E19</text>
+<text x="278" y="535">Repair escalation (microrepair,</text>
+<text x="278" y="549">patch, crawler/drone/crew)</text>
+<text x="278" y="578" fill="#555" font-size="10.5">after the fact</text>
+<rect x="520" y="502" width="640" height="84" rx="6" fill="#f1efe8" stroke="#777"/>
+<text x="532" y="523" font-weight="bold">PROTECTION_STATE (candidate): coordinated by state, never by shared hardware</text>
+<text x="532" y="541">Interlocks: L4, turret arms and stern Lance move only with engines off; latched before any burn;</text>
+<text x="532" y="557">no mixed L4 pose (16.6 MN m couple); fail-safe: L4 latched, turrets spring-stow, Lance braked, fields decay.</text>
+<text x="532" y="573">FLIP (300 s, engines off) is the only reconfiguration window.</text>
+<rect x="20" y="612" width="18" height="12" fill="white" stroke="#3b6e8f" stroke-width="2.5"/>
+<text x="44" y="623">production (released)</text>
+<rect x="250" y="612" width="18" height="12" fill="white" stroke="#b07a1f" stroke-width="2.5"/>
+<text x="274" y="623">lab candidate (DPA)</text>
+<rect x="480" y="612" width="18" height="12" fill="white" stroke="#2aa1a1" stroke-width="2.5"/>
+<text x="504" y="623">proposed Fiction Delta</text>
+<rect x="710" y="612" width="18" height="12" fill="white" stroke="#b03a3a" stroke-width="2.5"/>
+<text x="734" y="623">open, does not exist</text>
+<rect x="940" y="612" width="18" height="12" fill="white" stroke="#8a8a8a" stroke-width="2.5"/>
+<text x="964" y="623">production, retires in candidate</text>
+<text x="20" y="648" fill="#777" font-size="10.5">DUST-2 #63, model base main 3eeb8ab; data inventory.json.</text>
+</svg>
