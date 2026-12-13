@@ -1,0 +1,1923 @@
+{
+ "dws_review_reproduced": true,
+ "report": {
+  "removed": 97,
+  "added": 178,
+  "restyled": 887,
+  "rekeyed": [
+   "F1 FORWARD latched, lid closed @ 20",
+   "F1 FORWARD latched, lid closed @ 120",
+   "F1 FORWARD latched, lid closed @ 30",
+   "F1 FORWARD latched, lid closed @ 130",
+   "all STOWED, lids closed @ 80",
+   "all STOWED, lids closed @ 180"
+  ],
+  "tiles_moved": []
+ },
+ "summary": {
+  "engine_armour": 0.031,
+  "collar_legs": 0.0,
+  "pending": 0.001
+ },
+ "clearances": {
+  "engine_armour": [
+   {
+    "part": "VAR_RWC_N1_ARMOUR_00",
+    "kind": "engine_armour",
+    "min_clearance_m": 0.97,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.43,
+     28.37,
+     22.03
+    ]
+   },
+   {
+    "part": "VAR_RWC_N1_ARMOUR_01",
+    "kind": "engine_armour",
+    "min_clearance_m": 0.979,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.43,
+     28.28,
+     22.25
+    ]
+   },
+   {
+    "part": "VAR_RWC_N1_ARMOUR_02",
+    "kind": "engine_armour",
+    "min_clearance_m": 0.978,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.43,
+     22.24,
+     28.28
+    ]
+   },
+   {
+    "part": "VAR_RWC_N1_ARMOUR_03",
+    "kind": "engine_armour",
+    "min_clearance_m": 0.971,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.43,
+     22.02,
+     28.37
+    ]
+   },
+   {
+    "part": "VAR_RWC_N1_ARMOUR_04",
+    "kind": "engine_armour",
+    "min_clearance_m": 1.002,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.64,
+     13.49,
+     28.37
+    ]
+   },
+   {
+    "part": "VAR_RWC_N1_ARMOUR_05",
+    "kind": "engine_armour",
+    "min_clearance_m": 0.609,
+    "nearest": "DFC_ELECTRICAL_power",
+    "at": [
+     -199.8,
+     9.75,
+     25.93
+    ]
+   },
+   {
+    "part": "VAR_RWC_N1_ARMOUR_06",
+    "kind": "engine_armour",
+    "min_clearance_m": 0.609,
+    "nearest": "DFC_ELECTRICAL_power",
+    "at": [
+     -199.8,
+     9.58,
+     25.76
+    ]
+   },
+   {
+    "part": "VAR_RWC_N1_ARMOUR_07",
+    "kind": "engine_armour",
+    "min_clearance_m": 1.003,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.96,
+     7.15,
+     22.03
+    ]
+   },
+   {
+    "part": "VAR_RWC_N1_ARMOUR_08",
+    "kind": "engine_armour",
+    "min_clearance_m": 0.97,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -200.17,
+     7.15,
+     13.49
+    ]
+   },
+   {
+    "part": "VAR_RWC_N1_ARMOUR_09",
+    "kind": "engine_armour",
+    "min_clearance_m": 0.978,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -200.17,
+     7.24,
+     13.27
+    ]
+   },
+   {
+    "part": "VAR_RWC_N1_ARMOUR_10",
+    "kind": "engine_armour",
+    "min_clearance_m": 0.977,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -200.17,
+     13.28,
+     7.24
+    ]
+   },
+   {
+    "part": "VAR_RWC_N1_ARMOUR_11",
+    "kind": "engine_armour",
+    "min_clearance_m": 0.97,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -200.17,
+     13.5,
+     7.15
+    ]
+   },
+   {
+    "part": "VAR_RWC_N1_ARMOUR_12",
+    "kind": "engine_armour",
+    "min_clearance_m": 1.002,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.96,
+     22.03,
+     7.15
+    ]
+   },
+   {
+    "part": "VAR_RWC_N1_ARMOUR_13",
+    "kind": "engine_armour",
+    "min_clearance_m": 0.982,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.95,
+     22.25,
+     7.24
+    ]
+   },
+   {
+    "part": "VAR_RWC_N1_ARMOUR_14",
+    "kind": "engine_armour",
+    "min_clearance_m": 0.982,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.65,
+     28.28,
+     13.27
+    ]
+   },
+   {
+    "part": "VAR_RWC_N1_ARMOUR_15",
+    "kind": "engine_armour",
+    "min_clearance_m": 1.003,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.64,
+     28.37,
+     13.49
+    ]
+   },
+   {
+    "part": "VAR_RWC_N1_FACING_00",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.031,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.26,
+     19.47,
+     18.52
+    ]
+   },
+   {
+    "part": "VAR_RWC_N1_FACING_01",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.031,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.25,
+     19.17,
+     18.96
+    ]
+   },
+   {
+    "part": "VAR_RWC_N1_FACING_02",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.032,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.27,
+     17.71,
+     19.69
+    ]
+   },
+   {
+    "part": "VAR_RWC_N1_FACING_03",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.032,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.29,
+     16.86,
+     19.59
+    ]
+   },
+   {
+    "part": "VAR_RWC_N1_FACING_04",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.032,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.35,
+     15.63,
+     18.52
+    ]
+   },
+   {
+    "part": "VAR_RWC_N1_FACING_05",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.032,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.4,
+     15.63,
+     16.59
+    ]
+   },
+   {
+    "part": "VAR_RWC_N1_FACING_06",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.032,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.39,
+     16.87,
+     15.51
+    ]
+   },
+   {
+    "part": "VAR_RWC_N1_FACING_07",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.032,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.38,
+     17.72,
+     15.41
+    ]
+   },
+   {
+    "part": "VAR_RWC_N1_FACING_08",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.032,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.32,
+     19.17,
+     16.14
+    ]
+   },
+   {
+    "part": "VAR_RWC_N1_FACING_09",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.032,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.3,
+     19.47,
+     16.59
+    ]
+   },
+   {
+    "part": "VAR_RWC_N2_ARMOUR_00",
+    "kind": "engine_armour",
+    "min_clearance_m": 1.003,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.96,
+     -7.15,
+     22.03
+    ]
+   },
+   {
+    "part": "VAR_RWC_N2_ARMOUR_01",
+    "kind": "engine_armour",
+    "min_clearance_m": 0.982,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.95,
+     -7.24,
+     22.25
+    ]
+   },
+   {
+    "part": "VAR_RWC_N2_ARMOUR_02",
+    "kind": "engine_armour",
+    "min_clearance_m": 0.982,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.65,
+     -13.27,
+     28.28
+    ]
+   },
+   {
+    "part": "VAR_RWC_N2_ARMOUR_03",
+    "kind": "engine_armour",
+    "min_clearance_m": 1.002,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.64,
+     -13.49,
+     28.37
+    ]
+   },
+   {
+    "part": "VAR_RWC_N2_ARMOUR_04",
+    "kind": "engine_armour",
+    "min_clearance_m": 0.971,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.43,
+     -22.02,
+     28.37
+    ]
+   },
+   {
+    "part": "VAR_RWC_N2_ARMOUR_05",
+    "kind": "engine_armour",
+    "min_clearance_m": 0.978,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.43,
+     -22.24,
+     28.28
+    ]
+   },
+   {
+    "part": "VAR_RWC_N2_ARMOUR_06",
+    "kind": "engine_armour",
+    "min_clearance_m": 0.979,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.43,
+     -28.28,
+     22.25
+    ]
+   },
+   {
+    "part": "VAR_RWC_N2_ARMOUR_07",
+    "kind": "engine_armour",
+    "min_clearance_m": 0.97,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.43,
+     -28.37,
+     22.03
+    ]
+   },
+   {
+    "part": "VAR_RWC_N2_ARMOUR_08",
+    "kind": "engine_armour",
+    "min_clearance_m": 1.003,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.64,
+     -28.37,
+     13.49
+    ]
+   },
+   {
+    "part": "VAR_RWC_N2_ARMOUR_09",
+    "kind": "engine_armour",
+    "min_clearance_m": 0.609,
+    "nearest": "DFC_ELECTRICAL_power",
+    "at": [
+     -199.8,
+     -25.94,
+     9.76
+    ]
+   },
+   {
+    "part": "VAR_RWC_N2_ARMOUR_10",
+    "kind": "engine_armour",
+    "min_clearance_m": 0.609,
+    "nearest": "DFC_ELECTRICAL_power",
+    "at": [
+     -199.8,
+     -25.77,
+     9.59
+    ]
+   },
+   {
+    "part": "VAR_RWC_N2_ARMOUR_11",
+    "kind": "engine_armour",
+    "min_clearance_m": 1.002,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.96,
+     -22.03,
+     7.15
+    ]
+   },
+   {
+    "part": "VAR_RWC_N2_ARMOUR_12",
+    "kind": "engine_armour",
+    "min_clearance_m": 0.97,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -200.17,
+     -13.5,
+     7.15
+    ]
+   },
+   {
+    "part": "VAR_RWC_N2_ARMOUR_13",
+    "kind": "engine_armour",
+    "min_clearance_m": 0.977,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -200.17,
+     -13.28,
+     7.24
+    ]
+   },
+   {
+    "part": "VAR_RWC_N2_ARMOUR_14",
+    "kind": "engine_armour",
+    "min_clearance_m": 0.978,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -200.17,
+     -7.24,
+     13.27
+    ]
+   },
+   {
+    "part": "VAR_RWC_N2_ARMOUR_15",
+    "kind": "engine_armour",
+    "min_clearance_m": 0.97,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -200.17,
+     -7.15,
+     13.49
+    ]
+   },
+   {
+    "part": "VAR_RWC_N2_FACING_00",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.032,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.35,
+     -15.63,
+     18.52
+    ]
+   },
+   {
+    "part": "VAR_RWC_N2_FACING_01",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.032,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.29,
+     -16.86,
+     19.59
+    ]
+   },
+   {
+    "part": "VAR_RWC_N2_FACING_02",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.032,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.27,
+     -17.71,
+     19.69
+    ]
+   },
+   {
+    "part": "VAR_RWC_N2_FACING_03",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.031,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.25,
+     -19.17,
+     18.96
+    ]
+   },
+   {
+    "part": "VAR_RWC_N2_FACING_04",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.031,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.26,
+     -19.47,
+     18.52
+    ]
+   },
+   {
+    "part": "VAR_RWC_N2_FACING_05",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.032,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.3,
+     -19.47,
+     16.59
+    ]
+   },
+   {
+    "part": "VAR_RWC_N2_FACING_06",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.032,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.32,
+     -19.17,
+     16.14
+    ]
+   },
+   {
+    "part": "VAR_RWC_N2_FACING_07",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.032,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.38,
+     -17.72,
+     15.41
+    ]
+   },
+   {
+    "part": "VAR_RWC_N2_FACING_08",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.032,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.39,
+     -16.87,
+     15.51
+    ]
+   },
+   {
+    "part": "VAR_RWC_N2_FACING_09",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.032,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.4,
+     -15.63,
+     16.59
+    ]
+   },
+   {
+    "part": "VAR_RWC_N3_ARMOUR_00",
+    "kind": "engine_armour",
+    "min_clearance_m": 1.003,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.64,
+     28.37,
+     -13.49
+    ]
+   },
+   {
+    "part": "VAR_RWC_N3_ARMOUR_01",
+    "kind": "engine_armour",
+    "min_clearance_m": 0.609,
+    "nearest": "DFC_ELECTRICAL_power",
+    "at": [
+     -199.8,
+     25.94,
+     -9.76
+    ]
+   },
+   {
+    "part": "VAR_RWC_N3_ARMOUR_02",
+    "kind": "engine_armour",
+    "min_clearance_m": 0.609,
+    "nearest": "DFC_ELECTRICAL_power",
+    "at": [
+     -199.8,
+     25.77,
+     -9.59
+    ]
+   },
+   {
+    "part": "VAR_RWC_N3_ARMOUR_03",
+    "kind": "engine_armour",
+    "min_clearance_m": 1.002,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.96,
+     22.03,
+     -7.15
+    ]
+   },
+   {
+    "part": "VAR_RWC_N3_ARMOUR_04",
+    "kind": "engine_armour",
+    "min_clearance_m": 0.97,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -200.17,
+     13.5,
+     -7.15
+    ]
+   },
+   {
+    "part": "VAR_RWC_N3_ARMOUR_05",
+    "kind": "engine_armour",
+    "min_clearance_m": 0.977,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -200.17,
+     13.28,
+     -7.24
+    ]
+   },
+   {
+    "part": "VAR_RWC_N3_ARMOUR_06",
+    "kind": "engine_armour",
+    "min_clearance_m": 0.978,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -200.17,
+     7.24,
+     -13.27
+    ]
+   },
+   {
+    "part": "VAR_RWC_N3_ARMOUR_07",
+    "kind": "engine_armour",
+    "min_clearance_m": 0.97,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -200.17,
+     7.15,
+     -13.49
+    ]
+   },
+   {
+    "part": "VAR_RWC_N3_ARMOUR_08",
+    "kind": "engine_armour",
+    "min_clearance_m": 1.003,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.96,
+     7.15,
+     -22.03
+    ]
+   },
+   {
+    "part": "VAR_RWC_N3_ARMOUR_09",
+    "kind": "engine_armour",
+    "min_clearance_m": 0.982,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.95,
+     7.24,
+     -22.25
+    ]
+   },
+   {
+    "part": "VAR_RWC_N3_ARMOUR_10",
+    "kind": "engine_armour",
+    "min_clearance_m": 0.982,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.65,
+     13.27,
+     -28.28
+    ]
+   },
+   {
+    "part": "VAR_RWC_N3_ARMOUR_11",
+    "kind": "engine_armour",
+    "min_clearance_m": 1.002,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.64,
+     13.49,
+     -28.37
+    ]
+   },
+   {
+    "part": "VAR_RWC_N3_ARMOUR_12",
+    "kind": "engine_armour",
+    "min_clearance_m": 0.971,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.43,
+     22.02,
+     -28.37
+    ]
+   },
+   {
+    "part": "VAR_RWC_N3_ARMOUR_13",
+    "kind": "engine_armour",
+    "min_clearance_m": 0.978,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.43,
+     22.24,
+     -28.28
+    ]
+   },
+   {
+    "part": "VAR_RWC_N3_ARMOUR_14",
+    "kind": "engine_armour",
+    "min_clearance_m": 0.979,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.43,
+     28.28,
+     -22.25
+    ]
+   },
+   {
+    "part": "VAR_RWC_N3_ARMOUR_15",
+    "kind": "engine_armour",
+    "min_clearance_m": 0.97,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.43,
+     28.37,
+     -22.03
+    ]
+   },
+   {
+    "part": "VAR_RWC_N3_FACING_00",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.032,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.3,
+     19.47,
+     -16.59
+    ]
+   },
+   {
+    "part": "VAR_RWC_N3_FACING_01",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.032,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.32,
+     19.17,
+     -16.14
+    ]
+   },
+   {
+    "part": "VAR_RWC_N3_FACING_02",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.032,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.38,
+     17.72,
+     -15.41
+    ]
+   },
+   {
+    "part": "VAR_RWC_N3_FACING_03",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.032,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.39,
+     16.87,
+     -15.51
+    ]
+   },
+   {
+    "part": "VAR_RWC_N3_FACING_04",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.032,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.4,
+     15.63,
+     -16.59
+    ]
+   },
+   {
+    "part": "VAR_RWC_N3_FACING_05",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.032,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.35,
+     15.63,
+     -18.52
+    ]
+   },
+   {
+    "part": "VAR_RWC_N3_FACING_06",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.032,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.29,
+     16.86,
+     -19.59
+    ]
+   },
+   {
+    "part": "VAR_RWC_N3_FACING_07",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.032,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.27,
+     17.71,
+     -19.69
+    ]
+   },
+   {
+    "part": "VAR_RWC_N3_FACING_08",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.031,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.25,
+     19.17,
+     -18.96
+    ]
+   },
+   {
+    "part": "VAR_RWC_N3_FACING_09",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.031,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.26,
+     19.47,
+     -18.52
+    ]
+   },
+   {
+    "part": "VAR_RWC_N4_ARMOUR_00",
+    "kind": "engine_armour",
+    "min_clearance_m": 0.97,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -200.17,
+     -7.15,
+     -13.49
+    ]
+   },
+   {
+    "part": "VAR_RWC_N4_ARMOUR_01",
+    "kind": "engine_armour",
+    "min_clearance_m": 0.978,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -200.17,
+     -7.24,
+     -13.27
+    ]
+   },
+   {
+    "part": "VAR_RWC_N4_ARMOUR_02",
+    "kind": "engine_armour",
+    "min_clearance_m": 0.977,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -200.17,
+     -13.28,
+     -7.24
+    ]
+   },
+   {
+    "part": "VAR_RWC_N4_ARMOUR_03",
+    "kind": "engine_armour",
+    "min_clearance_m": 0.97,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -200.17,
+     -13.5,
+     -7.15
+    ]
+   },
+   {
+    "part": "VAR_RWC_N4_ARMOUR_04",
+    "kind": "engine_armour",
+    "min_clearance_m": 1.002,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.96,
+     -22.03,
+     -7.15
+    ]
+   },
+   {
+    "part": "VAR_RWC_N4_ARMOUR_05",
+    "kind": "engine_armour",
+    "min_clearance_m": 0.982,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.95,
+     -22.25,
+     -7.24
+    ]
+   },
+   {
+    "part": "VAR_RWC_N4_ARMOUR_06",
+    "kind": "engine_armour",
+    "min_clearance_m": 0.982,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.65,
+     -28.28,
+     -13.27
+    ]
+   },
+   {
+    "part": "VAR_RWC_N4_ARMOUR_07",
+    "kind": "engine_armour",
+    "min_clearance_m": 1.003,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.64,
+     -28.37,
+     -13.49
+    ]
+   },
+   {
+    "part": "VAR_RWC_N4_ARMOUR_08",
+    "kind": "engine_armour",
+    "min_clearance_m": 0.97,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.43,
+     -28.37,
+     -22.03
+    ]
+   },
+   {
+    "part": "VAR_RWC_N4_ARMOUR_09",
+    "kind": "engine_armour",
+    "min_clearance_m": 0.979,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.43,
+     -28.28,
+     -22.25
+    ]
+   },
+   {
+    "part": "VAR_RWC_N4_ARMOUR_10",
+    "kind": "engine_armour",
+    "min_clearance_m": 0.978,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.43,
+     -22.24,
+     -28.28
+    ]
+   },
+   {
+    "part": "VAR_RWC_N4_ARMOUR_11",
+    "kind": "engine_armour",
+    "min_clearance_m": 0.971,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.43,
+     -22.02,
+     -28.37
+    ]
+   },
+   {
+    "part": "VAR_RWC_N4_ARMOUR_12",
+    "kind": "engine_armour",
+    "min_clearance_m": 1.002,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.64,
+     -13.49,
+     -28.37
+    ]
+   },
+   {
+    "part": "VAR_RWC_N4_ARMOUR_13",
+    "kind": "engine_armour",
+    "min_clearance_m": 0.609,
+    "nearest": "DFC_ELECTRICAL_power",
+    "at": [
+     -199.8,
+     -9.75,
+     -25.93
+    ]
+   },
+   {
+    "part": "VAR_RWC_N4_ARMOUR_14",
+    "kind": "engine_armour",
+    "min_clearance_m": 0.609,
+    "nearest": "DFC_ELECTRICAL_power",
+    "at": [
+     -199.8,
+     -9.58,
+     -25.76
+    ]
+   },
+   {
+    "part": "VAR_RWC_N4_ARMOUR_15",
+    "kind": "engine_armour",
+    "min_clearance_m": 1.003,
+    "nearest": "DFC_STRUCTURE_structure",
+    "at": [
+     -199.96,
+     -7.15,
+     -22.03
+    ]
+   },
+   {
+    "part": "VAR_RWC_N4_FACING_00",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.032,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.4,
+     -15.63,
+     -16.59
+    ]
+   },
+   {
+    "part": "VAR_RWC_N4_FACING_01",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.032,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.39,
+     -16.87,
+     -15.51
+    ]
+   },
+   {
+    "part": "VAR_RWC_N4_FACING_02",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.032,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.38,
+     -17.72,
+     -15.41
+    ]
+   },
+   {
+    "part": "VAR_RWC_N4_FACING_03",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.032,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.32,
+     -19.17,
+     -16.14
+    ]
+   },
+   {
+    "part": "VAR_RWC_N4_FACING_04",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.032,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.3,
+     -19.47,
+     -16.59
+    ]
+   },
+   {
+    "part": "VAR_RWC_N4_FACING_05",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.031,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.26,
+     -19.47,
+     -18.52
+    ]
+   },
+   {
+    "part": "VAR_RWC_N4_FACING_06",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.031,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.25,
+     -19.17,
+     -18.96
+    ]
+   },
+   {
+    "part": "VAR_RWC_N4_FACING_07",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.032,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.27,
+     -17.71,
+     -19.69
+    ]
+   },
+   {
+    "part": "VAR_RWC_N4_FACING_08",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.032,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.29,
+     -16.86,
+     -19.59
+    ]
+   },
+   {
+    "part": "VAR_RWC_N4_FACING_09",
+    "kind": "crown_face_armour",
+    "min_clearance_m": 0.032,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.35,
+     -15.63,
+     -18.52
+    ]
+   }
+  ],
+  "collar_legs": [
+   {
+    "part": "VAR_RWC_Collar_Leg_00",
+    "kind": "collar_leg",
+    "min_clearance_m": 0.003,
+    "nearest": "Radiator_Zone_LOW_1_Cell_5_0",
+    "at": [
+     57.46,
+     11.85,
+     6.92
+    ]
+   },
+   {
+    "part": "VAR_RWC_Collar_Leg_01",
+    "kind": "collar_leg",
+    "min_clearance_m": 0.003,
+    "nearest": "Radiator_Zone_LOW_1_Cell_5_0",
+    "at": [
+     57.46,
+     11.85,
+     6.92
+    ]
+   },
+   {
+    "part": "VAR_RWC_Collar_Leg_02",
+    "kind": "collar_leg",
+    "min_clearance_m": 0.0,
+    "nearest": "Radiator_Zone_LOW_1_Cell_5_2",
+    "at": [
+     58.64,
+     24.42,
+     14.18
+    ]
+   },
+   {
+    "part": "VAR_RWC_Collar_Leg_03",
+    "kind": "collar_leg",
+    "min_clearance_m": 0.0,
+    "nearest": "Radiator_Zone_LOW_1_Cell_5_2",
+    "at": [
+     58.64,
+     24.42,
+     14.18
+    ]
+   },
+   {
+    "part": "VAR_RWC_Collar_Leg_04",
+    "kind": "collar_leg",
+    "min_clearance_m": 0.0,
+    "nearest": "Radiator_Zone_LOW_2_Cell_5_2",
+    "at": [
+     58.64,
+     -24.42,
+     14.18
+    ]
+   },
+   {
+    "part": "VAR_RWC_Collar_Leg_05",
+    "kind": "collar_leg",
+    "min_clearance_m": 0.0,
+    "nearest": "Radiator_Zone_LOW_2_Cell_5_2",
+    "at": [
+     58.64,
+     -24.42,
+     14.18
+    ]
+   },
+   {
+    "part": "VAR_RWC_Collar_Leg_06",
+    "kind": "collar_leg",
+    "min_clearance_m": 0.003,
+    "nearest": "Radiator_Zone_LOW_2_Cell_5_0",
+    "at": [
+     57.46,
+     -11.85,
+     6.92
+    ]
+   },
+   {
+    "part": "VAR_RWC_Collar_Leg_07",
+    "kind": "collar_leg",
+    "min_clearance_m": 0.003,
+    "nearest": "Radiator_Zone_LOW_2_Cell_5_0",
+    "at": [
+     57.46,
+     -11.85,
+     6.92
+    ]
+   },
+   {
+    "part": "VAR_RWC_Collar_Leg_08",
+    "kind": "collar_leg",
+    "min_clearance_m": 0.0,
+    "nearest": "Radiator_Zone_LOW_3_Cell_5_1",
+    "at": [
+     57.93,
+     0.08,
+     -16.18
+    ]
+   },
+   {
+    "part": "VAR_RWC_Collar_Leg_09",
+    "kind": "collar_leg",
+    "min_clearance_m": 0.0,
+    "nearest": "Radiator_Zone_LOW_3_Cell_5_1",
+    "at": [
+     57.93,
+     0.08,
+     -16.18
+    ]
+   },
+   {
+    "part": "VAR_RWC_Collar_Leg_10",
+    "kind": "collar_leg",
+    "min_clearance_m": 0.0,
+    "nearest": "Radiator_Zone_LOW_3_Cell_5_0",
+    "at": [
+     55.88,
+     0.08,
+     -10.44
+    ]
+   },
+   {
+    "part": "VAR_RWC_Collar_Leg_11",
+    "kind": "collar_leg",
+    "min_clearance_m": 0.0,
+    "nearest": "Radiator_Zone_LOW_3_Cell_5_0",
+    "at": [
+     55.88,
+     0.08,
+     -10.44
+    ]
+   }
+  ],
+  "pending": [
+   {
+    "part": "VAR_RWC_N1_FOIL_00",
+    "kind": "pending_foil",
+    "min_clearance_m": 0.098,
+    "nearest": "VAR_DWS_N1_COWL_LIP",
+    "at": [
+     -199.36,
+     28.32,
+     22.13
+    ]
+   },
+   {
+    "part": "VAR_RWC_N1_FOIL_01",
+    "kind": "pending_foil",
+    "min_clearance_m": 0.098,
+    "nearest": "VAR_DWS_N1_COWL_LIP",
+    "at": [
+     -199.34,
+     24.94,
+     26.66
+    ]
+   },
+   {
+    "part": "VAR_RWC_N1_FOIL_02",
+    "kind": "pending_foil",
+    "min_clearance_m": 0.098,
+    "nearest": "VAR_DWS_N1_COWL_LIP",
+    "at": [
+     -199.45,
+     17.63,
+     29.19
+    ]
+   },
+   {
+    "part": "VAR_RWC_N1_FOIL_03",
+    "kind": "pending_foil",
+    "min_clearance_m": 0.098,
+    "nearest": "VAR_DWS_N1_COWL_LIP",
+    "at": [
+     -199.88,
+     7.19,
+     22.13
+    ]
+   },
+   {
+    "part": "VAR_RWC_N1_FOIL_04",
+    "kind": "pending_foil",
+    "min_clearance_m": 0.098,
+    "nearest": "VAR_DWS_N1_COWL_LIP",
+    "at": [
+     -200.13,
+     8.87,
+     10.57
+    ]
+   },
+   {
+    "part": "VAR_RWC_N1_FOIL_05",
+    "kind": "pending_foil",
+    "min_clearance_m": 0.098,
+    "nearest": "VAR_DWS_N1_COWL_LIP",
+    "at": [
+     -200.11,
+     12.4,
+     7.66
+    ]
+   },
+   {
+    "part": "VAR_RWC_N1_FOIL_06",
+    "kind": "pending_foil",
+    "min_clearance_m": 0.098,
+    "nearest": "VAR_DWS_N1_COWL_LIP",
+    "at": [
+     -199.81,
+     24.07,
+     8.22
+    ]
+   },
+   {
+    "part": "VAR_RWC_N1_FOIL_07",
+    "kind": "pending_foil",
+    "min_clearance_m": 0.098,
+    "nearest": "VAR_DWS_N1_COWL_LIP",
+    "at": [
+     -199.51,
+     28.96,
+     15.47
+    ]
+   },
+   {
+    "part": "VAR_RWC_N1_INJGUARD_00",
+    "kind": "pending_guard",
+    "min_clearance_m": 0.001,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.23,
+     19.43,
+     19.41
+    ]
+   },
+   {
+    "part": "VAR_RWC_N1_INJGUARD_01",
+    "kind": "pending_guard",
+    "min_clearance_m": 0.001,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.25,
+     18.22,
+     20.1
+    ]
+   },
+   {
+    "part": "VAR_RWC_N1_INJGUARD_02",
+    "kind": "pending_guard",
+    "min_clearance_m": 0.002,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.33,
+     15.67,
+     19.41
+    ]
+   },
+   {
+    "part": "VAR_RWC_N1_INJGUARD_03",
+    "kind": "pending_guard",
+    "min_clearance_m": 0.002,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.41,
+     15.01,
+     16.85
+    ]
+   },
+   {
+    "part": "VAR_RWC_N1_INJGUARD_04",
+    "kind": "pending_guard",
+    "min_clearance_m": 0.002,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.37,
+     18.22,
+     15.0
+    ]
+   },
+   {
+    "part": "VAR_RWC_N1_INJGUARD_05",
+    "kind": "pending_guard",
+    "min_clearance_m": 0.001,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.28,
+     20.1,
+     16.85
+    ]
+   },
+   {
+    "part": "VAR_RWC_N2_FOIL_00",
+    "kind": "pending_foil",
+    "min_clearance_m": 0.098,
+    "nearest": "VAR_DWS_N2_COWL_LIP",
+    "at": [
+     -199.88,
+     -7.19,
+     22.13
+    ]
+   },
+   {
+    "part": "VAR_RWC_N2_FOIL_01",
+    "kind": "pending_foil",
+    "min_clearance_m": 0.098,
+    "nearest": "VAR_DWS_N2_COWL_LIP",
+    "at": [
+     -199.65,
+     -11.45,
+     27.3
+    ]
+   },
+   {
+    "part": "VAR_RWC_N2_FOIL_02",
+    "kind": "pending_foil",
+    "min_clearance_m": 0.098,
+    "nearest": "VAR_DWS_N2_COWL_LIP",
+    "at": [
+     -199.36,
+     -22.13,
+     28.32
+    ]
+   },
+   {
+    "part": "VAR_RWC_N2_FOIL_03",
+    "kind": "pending_foil",
+    "min_clearance_m": 0.098,
+    "nearest": "VAR_DWS_N2_COWL_LIP",
+    "at": [
+     -199.36,
+     -28.32,
+     22.13
+    ]
+   },
+   {
+    "part": "VAR_RWC_N2_FOIL_04",
+    "kind": "pending_foil",
+    "min_clearance_m": 0.098,
+    "nearest": "VAR_DWS_N2_COWL_LIP",
+    "at": [
+     -199.51,
+     -28.96,
+     15.47
+    ]
+   },
+   {
+    "part": "VAR_RWC_N2_FOIL_05",
+    "kind": "pending_foil",
+    "min_clearance_m": 0.098,
+    "nearest": "VAR_DWS_N2_COWL_LIP",
+    "at": [
+     -199.95,
+     -20.06,
+     6.55
+    ]
+   },
+   {
+    "part": "VAR_RWC_N2_FOIL_06",
+    "kind": "pending_foil",
+    "min_clearance_m": 0.098,
+    "nearest": "VAR_DWS_N2_COWL_LIP",
+    "at": [
+     -200.02,
+     -17.65,
+     6.32
+    ]
+   },
+   {
+    "part": "VAR_RWC_N2_FOIL_07",
+    "kind": "pending_foil",
+    "min_clearance_m": 0.098,
+    "nearest": "VAR_DWS_N2_COWL_LIP",
+    "at": [
+     -200.12,
+     -8.22,
+     11.45
+    ]
+   },
+   {
+    "part": "VAR_RWC_N2_INJGUARD_00",
+    "kind": "pending_guard",
+    "min_clearance_m": 0.002,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.33,
+     -15.67,
+     19.41
+    ]
+   },
+   {
+    "part": "VAR_RWC_N2_INJGUARD_01",
+    "kind": "pending_guard",
+    "min_clearance_m": 0.001,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.25,
+     -18.22,
+     20.1
+    ]
+   },
+   {
+    "part": "VAR_RWC_N2_INJGUARD_02",
+    "kind": "pending_guard",
+    "min_clearance_m": 0.001,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.23,
+     -19.43,
+     19.41
+    ]
+   },
+   {
+    "part": "VAR_RWC_N2_INJGUARD_03",
+    "kind": "pending_guard",
+    "min_clearance_m": 0.001,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.28,
+     -20.1,
+     16.85
+    ]
+   },
+   {
+    "part": "VAR_RWC_N2_INJGUARD_04",
+    "kind": "pending_guard",
+    "min_clearance_m": 0.002,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.37,
+     -18.22,
+     15.0
+    ]
+   },
+   {
+    "part": "VAR_RWC_N2_INJGUARD_05",
+    "kind": "pending_guard",
+    "min_clearance_m": 0.002,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.41,
+     -15.01,
+     16.85
+    ]
+   },
+   {
+    "part": "VAR_RWC_N3_FOIL_00",
+    "kind": "pending_foil",
+    "min_clearance_m": 0.098,
+    "nearest": "VAR_DWS_N3_COWL_LIP",
+    "at": [
+     -199.51,
+     28.96,
+     -15.47
+    ]
+   },
+   {
+    "part": "VAR_RWC_N3_FOIL_01",
+    "kind": "pending_foil",
+    "min_clearance_m": 0.098,
+    "nearest": "VAR_DWS_N3_COWL_LIP",
+    "at": [
+     -199.95,
+     20.06,
+     -6.55
+    ]
+   },
+   {
+    "part": "VAR_RWC_N3_FOIL_02",
+    "kind": "pending_foil",
+    "min_clearance_m": 0.098,
+    "nearest": "VAR_DWS_N3_COWL_LIP",
+    "at": [
+     -200.02,
+     17.65,
+     -6.32
+    ]
+   },
+   {
+    "part": "VAR_RWC_N3_FOIL_03",
+    "kind": "pending_foil",
+    "min_clearance_m": 0.098,
+    "nearest": "VAR_DWS_N3_COWL_LIP",
+    "at": [
+     -200.12,
+     8.22,
+     -11.45
+    ]
+   },
+   {
+    "part": "VAR_RWC_N3_FOIL_04",
+    "kind": "pending_foil",
+    "min_clearance_m": 0.098,
+    "nearest": "VAR_DWS_N3_COWL_LIP",
+    "at": [
+     -199.88,
+     7.19,
+     -22.13
+    ]
+   },
+   {
+    "part": "VAR_RWC_N3_FOIL_05",
+    "kind": "pending_foil",
+    "min_clearance_m": 0.098,
+    "nearest": "VAR_DWS_N3_COWL_LIP",
+    "at": [
+     -199.65,
+     11.45,
+     -27.3
+    ]
+   },
+   {
+    "part": "VAR_RWC_N3_FOIL_06",
+    "kind": "pending_foil",
+    "min_clearance_m": 0.098,
+    "nearest": "VAR_DWS_N3_COWL_LIP",
+    "at": [
+     -199.36,
+     22.13,
+     -28.32
+    ]
+   },
+   {
+    "part": "VAR_RWC_N3_FOIL_07",
+    "kind": "pending_foil",
+    "min_clearance_m": 0.098,
+    "nearest": "VAR_DWS_N3_COWL_LIP",
+    "at": [
+     -199.36,
+     28.32,
+     -22.13
+    ]
+   },
+   {
+    "part": "VAR_RWC_N3_INJGUARD_00",
+    "kind": "pending_guard",
+    "min_clearance_m": 0.001,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.28,
+     20.1,
+     -16.85
+    ]
+   },
+   {
+    "part": "VAR_RWC_N3_INJGUARD_01",
+    "kind": "pending_guard",
+    "min_clearance_m": 0.002,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.37,
+     18.22,
+     -15.0
+    ]
+   },
+   {
+    "part": "VAR_RWC_N3_INJGUARD_02",
+    "kind": "pending_guard",
+    "min_clearance_m": 0.002,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.41,
+     15.01,
+     -16.85
+    ]
+   },
+   {
+    "part": "VAR_RWC_N3_INJGUARD_03",
+    "kind": "pending_guard",
+    "min_clearance_m": 0.002,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.33,
+     15.67,
+     -19.41
+    ]
+   },
+   {
+    "part": "VAR_RWC_N3_INJGUARD_04",
+    "kind": "pending_guard",
+    "min_clearance_m": 0.001,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.25,
+     18.22,
+     -20.1
+    ]
+   },
+   {
+    "part": "VAR_RWC_N3_INJGUARD_05",
+    "kind": "pending_guard",
+    "min_clearance_m": 0.001,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.23,
+     19.43,
+     -19.41
+    ]
+   },
+   {
+    "part": "VAR_RWC_N4_FOIL_00",
+    "kind": "pending_foil",
+    "min_clearance_m": 0.098,
+    "nearest": "VAR_DWS_N4_COWL_LIP",
+    "at": [
+     -200.13,
+     -8.87,
+     -10.57
+    ]
+   },
+   {
+    "part": "VAR_RWC_N4_FOIL_01",
+    "kind": "pending_foil",
+    "min_clearance_m": 0.098,
+    "nearest": "VAR_DWS_N4_COWL_LIP",
+    "at": [
+     -200.11,
+     -12.4,
+     -7.66
+    ]
+   },
+   {
+    "part": "VAR_RWC_N4_FOIL_02",
+    "kind": "pending_foil",
+    "min_clearance_m": 0.098,
+    "nearest": "VAR_DWS_N4_COWL_LIP",
+    "at": [
+     -199.81,
+     -24.07,
+     -8.22
+    ]
+   },
+   {
+    "part": "VAR_RWC_N4_FOIL_03",
+    "kind": "pending_foil",
+    "min_clearance_m": 0.098,
+    "nearest": "VAR_DWS_N4_COWL_LIP",
+    "at": [
+     -199.51,
+     -28.96,
+     -15.47
+    ]
+   },
+   {
+    "part": "VAR_RWC_N4_FOIL_04",
+    "kind": "pending_foil",
+    "min_clearance_m": 0.098,
+    "nearest": "VAR_DWS_N4_COWL_LIP",
+    "at": [
+     -199.36,
+     -28.32,
+     -22.13
+    ]
+   },
+   {
+    "part": "VAR_RWC_N4_FOIL_05",
+    "kind": "pending_foil",
+    "min_clearance_m": 0.098,
+    "nearest": "VAR_DWS_N4_COWL_LIP",
+    "at": [
+     -199.34,
+     -24.94,
+     -26.66
+    ]
+   },
+   {
+    "part": "VAR_RWC_N4_FOIL_06",
+    "kind": "pending_foil",
+    "min_clearance_m": 0.098,
+    "nearest": "VAR_DWS_N4_COWL_LIP",
+    "at": [
+     -199.45,
+     -17.63,
+     -29.19
+    ]
+   },
+   {
+    "part": "VAR_RWC_N4_FOIL_07",
+    "kind": "pending_foil",
+    "min_clearance_m": 0.098,
+    "nearest": "VAR_DWS_N4_COWL_LIP",
+    "at": [
+     -199.88,
+     -7.19,
+     -22.13
+    ]
+   },
+   {
+    "part": "VAR_RWC_N4_INJGUARD_00",
+    "kind": "pending_guard",
+    "min_clearance_m": 0.002,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.41,
+     -15.01,
+     -16.85
+    ]
+   },
+   {
+    "part": "VAR_RWC_N4_INJGUARD_01",
+    "kind": "pending_guard",
+    "min_clearance_m": 0.002,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.37,
+     -18.22,
+     -15.0
+    ]
+   },
+   {
+    "part": "VAR_RWC_N4_INJGUARD_02",
+    "kind": "pending_guard",
+    "min_clearance_m": 0.001,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.28,
+     -20.1,
+     -16.85
+    ]
+   },
+   {
+    "part": "VAR_RWC_N4_INJGUARD_03",
+    "kind": "pending_guard",
+    "min_clearance_m": 0.001,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.23,
+     -19.43,
+     -19.41
+    ]
+   },
+   {
+    "part": "VAR_RWC_N4_INJGUARD_04",
+    "kind": "pending_guard",
+    "min_clearance_m": 0.001,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.25,
+     -18.22,
+     -20.1
+    ]
+   },
+   {
+    "part": "VAR_RWC_N4_INJGUARD_05",
+    "kind": "pending_guard",
+    "min_clearance_m": 0.002,
+    "nearest": "DFC_FUEL_fuel",
+    "at": [
+     -191.33,
+     -15.67,
+     -19.41
+    ]
+   }
+  ]
+ },
+ "note": "BVH distance from each reconciled part to the nearest visible built mesh within 3 m at frame 2 (pending parts at frame 3). Members ignore 1 m at each end (designed joints). None = nothing within 3 m. The #51, #57 and #66 parts keep the clearances their own entries recorded."
+}

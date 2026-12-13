@@ -1,0 +1,207 @@
+{
+ "note": "member envelope (radius r) of each collar:14 ring-side leg against the LOW radiator zone cells, sampled at 401 points along the axis in REVIEW_RWC.blend frame 2 (Blender BVH). Negative = the member envelope overlaps the cell. The released legs already overlap the front cells where their heads meet the collar node in the blade plane; the reroute keeps that overlap at the same place (t about 0.9 from the foot).",
+ "summary": {
+  "released": [
+   -0.682,
+   -0.557
+  ],
+  "rerouted": [
+   -0.757,
+   -0.757
+  ]
+ },
+ "rows": [
+  {
+   "legs": "rerouted",
+   "leg": 0,
+   "surface_gap_m": -0.757,
+   "cell": "Radiator_Zone_LOW_1_Cell_5_3",
+   "t": 0.9,
+   "length": 29.42
+  },
+  {
+   "legs": "rerouted",
+   "leg": 1,
+   "surface_gap_m": -0.757,
+   "cell": "Radiator_Zone_LOW_1_Cell_5_3",
+   "t": 0.9,
+   "length": 29.42
+  },
+  {
+   "legs": "rerouted",
+   "leg": 2,
+   "surface_gap_m": -0.757,
+   "cell": "Radiator_Zone_LOW_1_Cell_5_3",
+   "t": 0.9,
+   "length": 29.42
+  },
+  {
+   "legs": "rerouted",
+   "leg": 3,
+   "surface_gap_m": -0.757,
+   "cell": "Radiator_Zone_LOW_1_Cell_5_3",
+   "t": 0.9,
+   "length": 29.42
+  },
+  {
+   "legs": "rerouted",
+   "leg": 4,
+   "surface_gap_m": -0.757,
+   "cell": "Radiator_Zone_LOW_2_Cell_5_3",
+   "t": 0.9,
+   "length": 29.42
+  },
+  {
+   "legs": "rerouted",
+   "leg": 5,
+   "surface_gap_m": -0.757,
+   "cell": "Radiator_Zone_LOW_2_Cell_5_3",
+   "t": 0.9,
+   "length": 29.42
+  },
+  {
+   "legs": "rerouted",
+   "leg": 6,
+   "surface_gap_m": -0.757,
+   "cell": "Radiator_Zone_LOW_2_Cell_5_3",
+   "t": 0.9,
+   "length": 29.42
+  },
+  {
+   "legs": "rerouted",
+   "leg": 7,
+   "surface_gap_m": -0.757,
+   "cell": "Radiator_Zone_LOW_2_Cell_5_3",
+   "t": 0.9,
+   "length": 29.42
+  },
+  {
+   "legs": "rerouted",
+   "leg": 8,
+   "surface_gap_m": -0.757,
+   "cell": "Radiator_Zone_LOW_3_Cell_5_3",
+   "t": 0.9,
+   "length": 29.42
+  },
+  {
+   "legs": "rerouted",
+   "leg": 9,
+   "surface_gap_m": -0.757,
+   "cell": "Radiator_Zone_LOW_3_Cell_5_3",
+   "t": 0.9,
+   "length": 29.42
+  },
+  {
+   "legs": "rerouted",
+   "leg": 10,
+   "surface_gap_m": -0.757,
+   "cell": "Radiator_Zone_LOW_3_Cell_5_3",
+   "t": 0.9,
+   "length": 29.42
+  },
+  {
+   "legs": "rerouted",
+   "leg": 11,
+   "surface_gap_m": -0.757,
+   "cell": "Radiator_Zone_LOW_3_Cell_5_3",
+   "t": 0.9,
+   "length": 29.42
+  },
+  {
+   "legs": "released",
+   "leg": 0,
+   "surface_gap_m": -0.557,
+   "cell": "Radiator_Zone_LOW_1_Cell_5_3",
+   "t": 0.9,
+   "length": 29.02
+  },
+  {
+   "legs": "released",
+   "leg": 1,
+   "surface_gap_m": -0.682,
+   "cell": "Radiator_Zone_LOW_1_Cell_5_2",
+   "t": 0.823,
+   "length": 29.03
+  },
+  {
+   "legs": "released",
+   "leg": 2,
+   "surface_gap_m": -0.557,
+   "cell": "Radiator_Zone_LOW_1_Cell_5_3",
+   "t": 0.902,
+   "length": 29.02
+  },
+  {
+   "legs": "released",
+   "leg": 3,
+   "surface_gap_m": -0.682,
+   "cell": "Radiator_Zone_LOW_1_Cell_5_2",
+   "t": 0.823,
+   "length": 29.03
+  },
+  {
+   "legs": "released",
+   "leg": 4,
+   "surface_gap_m": -0.557,
+   "cell": "Radiator_Zone_LOW_2_Cell_5_3",
+   "t": 0.9,
+   "length": 29.02
+  },
+  {
+   "legs": "released",
+   "leg": 5,
+   "surface_gap_m": -0.682,
+   "cell": "Radiator_Zone_LOW_2_Cell_5_2",
+   "t": 0.823,
+   "length": 29.03
+  },
+  {
+   "legs": "released",
+   "leg": 6,
+   "surface_gap_m": -0.557,
+   "cell": "Radiator_Zone_LOW_2_Cell_5_3",
+   "t": 0.902,
+   "length": 29.02
+  },
+  {
+   "legs": "released",
+   "leg": 7,
+   "surface_gap_m": -0.682,
+   "cell": "Radiator_Zone_LOW_2_Cell_5_2",
+   "t": 0.823,
+   "length": 29.03
+  },
+  {
+   "legs": "released",
+   "leg": 8,
+   "surface_gap_m": -0.557,
+   "cell": "Radiator_Zone_LOW_3_Cell_5_3",
+   "t": 0.902,
+   "length": 29.02
+  },
+  {
+   "legs": "released",
+   "leg": 9,
+   "surface_gap_m": -0.682,
+   "cell": "Radiator_Zone_LOW_3_Cell_5_2",
+   "t": 0.823,
+   "length": 29.03
+  },
+  {
+   "legs": "released",
+   "leg": 10,
+   "surface_gap_m": -0.557,
+   "cell": "Radiator_Zone_LOW_3_Cell_5_3",
+   "t": 0.912,
+   "length": 29.02
+  },
+  {
+   "legs": "released",
+   "leg": 11,
+   "surface_gap_m": -0.682,
+   "cell": "Radiator_Zone_LOW_3_Cell_5_2",
+   "t": 0.823,
+   "length": 29.03
+  }
+ ]
+}
