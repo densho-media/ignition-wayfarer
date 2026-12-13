@@ -1,0 +1,86 @@
+{
+ "tag": "main-keys",
+ "switch": "keys",
+ "rounds": 3,
+ "date": "2026-12-12T17:42:56.939Z",
+ "class": "EMU+SW",
+ "profile": "phone 844x390 DPR 3, touch",
+ "overview_wire_mb": 0.159,
+ "cold": {
+  "visit": "cold",
+  "ready_s": 2.494,
+  "control_s": 5.035,
+  "wire_mb": 82.41,
+  "served_from_cache": 0
+ },
+ "after_boarding": {
+  "total_mb": 1016,
+  "renderer_mb": 492
+ },
+ "rounds_detail": [
+  {
+   "round": 1,
+   "outside_s": 0.822,
+   "outside": {
+    "total_mb": 1092,
+    "renderer_mb": 532
+   },
+   "inside_s": 0.831,
+   "inside": {
+    "total_mb": 1083,
+    "renderer_mb": 546
+   }
+  },
+  {
+   "round": 2,
+   "outside_s": 1.075,
+   "outside": {
+    "total_mb": 1073,
+    "renderer_mb": 511
+   },
+   "inside_s": 0.879,
+   "inside": {
+    "total_mb": 1070,
+    "renderer_mb": 520
+   }
+  },
+  {
+   "round": 3,
+   "outside_s": 0.794,
+   "outside": {
+    "total_mb": 1091,
+    "renderer_mb": 527
+   },
+   "inside_s": 0.955,
+   "inside": {
+    "total_mb": 1087,
+    "renderer_mb": 537
+   }
+  }
+ ],
+ "session": null,
+ "exit": {
+  "at": "/main/interior/",
+  "nav": true
+ },
+ "after_exit": {
+  "total_mb": 337,
+  "renderer_mb": 114
+ },
+ "repeat": {
+  "visit": "repeat",
+  "ready_s": 2.606,
+  "control_s": 5.615,
+  "wire_mb": 0,
+  "served_from_cache": 1
+ },
+ "repeat_session": null,
+ "console_errors": [
+  "ERROR: Condition \"!is_inside_tree()\" is true.",
+  "ERROR: Condition \"!is_inside_tree()\" is true.",
+  "ERROR: Condition \"!is_inside_tree()\" is true.",
+  "ERROR: Condition \"!is_inside_tree()\" is true.",
+  "ERROR: Condition \"!is_inside_tree()\" is true.",
+  "ERROR: Condition \"!is_inside_tree()\" is true."
+ ]
+}

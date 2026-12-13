@@ -713,8 +713,13 @@ def stages(s):
     openings = [{'name': q['name'], 'role': q['role'], 'x_m': q['points'][0][0], 'theta_deg': math.degrees(math.atan2(q['points'][0][2], q['points'][0][1])),
                  'radius_m': q.get('hollow', q['radius'])}
                 for q in crew_transfer.stationary(s)[1:] if q['points'][0][0] and abs(math.hypot(q['points'][0][1], q['points'][0][2])-trunk['hollow']) < 1e-6]
+    # WF-6 (#90): the trunk's pressure-hatch frames (WSI-1.1 separation) narrow the bore to their inner radius; a free-floating body meets
+    # them, a body on the axis line passes them
+    hatch_frames = [{'name': q['name'], 'x_m': sorted([q['a'][0], q['b'][0]]), 'r_in_m': q['r0'], 'r_out_m': q['r1']}
+                    for q in human_entry.trunk_fixtures(s) if str(q.get('role', '')).startswith('trunk pressure hatch frame')]
     return {'trunk': {'frame': 'SHIP', 'zone': 'trunk', 'axis_m': [list(trunk['points'][0]), list(trunk['points'][1])], 'clear_radius_m': trunk['hollow'],
-                      'handholds': rails, 'openings': openings, 'source': 'crew_transfer.stationary, human_entry.trunk_fixtures', 'status': 'PROTOTYPE geometry'},
+                      'handholds': rails, 'openings': openings, 'hatch_frames': hatch_frames,
+                      'source': 'crew_transfer.stationary, human_entry.trunk_fixtures', 'status': 'PROTOTYPE geometry'},
             'ring_rooms': {'frame': 'RING', 'ring': 0, 'source': 'induction_route.rooms', 'status': 'PROTOTYPE geometry',
                            'note': 'boxes in the vehicle frame at the index pose = ring-frame coordinates; deck at the floor radius',
                            # J01 (v41): ring B's sector clear volumes on its own rotor (same functions and sector frames as ring A).

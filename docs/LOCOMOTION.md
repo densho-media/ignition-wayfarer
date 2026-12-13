@@ -88,6 +88,74 @@ surface); the head turning toward where the camera looks (a LookAtModifier3D on 
 and a settling step instead of the blend from idle); motion-captured clips retargeted through the existing solver
 (`build/human.py` reads any armature through a bone map), for example a CC0 library, which would replace the procedural source.
 
+## Worker shift: from spin gravity into free fall (WF-6, #90)
+
+The default ring A start is also a generic worker's shift route (`scripts/excursion/worker.gd`, `WfWorker`; any of the twelve, no named
+crew). The goal panel names the next step and what the body feels there; the checklist (desktop) and the page record
+(`wayfarerWalk.worker`) list seven steps: climb the crew tube, cross the transfer drum, reach the trunk, let go, catch a handhold,
+recover onto the rail, check in at the work station. Everything is the walk's existing physics; SIMULATION_ONLY.
+
+- **Apparent gravity.** The panel shows the field at rest at the body (`WfFrameField`, ω²r in the ring frame, the ship's acceleration
+  in the SHIP frame) with the radius and the spin, and, while the body moves in the ring frame, the Coriolis part (2ω×v; about 0.04 g
+  on the ladder at 0.5 m/s). Climbing the 28 m tube takes it from 0.50 g at the deck through 0.25 g half way to about 0.03 g in the
+  synchronized drum; the despun drum and the trunk are free fall. The measured profile (per metre of radius) is kept for the shift.
+- **Let go** (Space; touch button "Let go" on the trunk's line, inside Wayfarer, drive off, no operating change running). A push
+  through the centre of mass along the view, 0.4 m/s (PROTOTYPE; DYN-024's 1.0 m/s test push is not a habit in a 1.6 m bore), plus
+  the line speed. From then on `WfCrewBody` is a free body in the SHIP frame: no field, no input changes its motion (the move keys
+  say so), the trunk wall and the three pressure-hatch frames (r 0.55–0.80 m, now in the rig's `stages.trunk.hatch_frames`) stop it.
+  The view keeps the trunk's reference; the body model shows the free body's own attitude.
+- **Catch** (E; touch "Catch rail"): the nearest of the trunk's marked handholds (rig `stages.trunk.handholds`, the handrails and
+  the refuge and storeroom port rails) within reach (0.75 m) closes the hand: the grip joint stops the body and the hand takes m·v
+  (30 N·s at 0.4 m/s). Holding, Space pushes off again.
+- **Recover** (E holding a rail; touch "Back to the rail"): the hands draw the body onto the trunk's line at the line's pace, as from
+  the ladder foot, and hand over hand resumes.
+- **Work station** (PROTOTYPE placement): the storeroom port (`Crew_Store_Port`, its two port rails are the holds), tagged in yellow.
+  Used only while holding on (stopped on the rail, or gripping a rail within 0.6 m): in free fall a press would push the worker away.
+  Its check-in shows the ship time, the mode, the rings' rpm, both drums and the worker's measured gravity profile.
+- **Continuity.** The steps, the profile and the last catch live in the session (`WfSession.worker`, kept in the page's session
+  store), so Outside and back, or a reload, resume them; the rings' phase on the ring start is the session clock times their rate, so
+  the spin outside continues across a switch. The walk itself restarts at the ring A landing.
+
+**Check** `-- --check-worker` (`check_worker.gd`, WF_GODOT_WORKER, runtime-export check `worker`, and on the web package natively in
+`web_play.build`): the whole route through the touch actions (the buttons' InputEventAction, the stick's virtual hold) and the desktop
+keys bound to them: the deck at 0.50 g, the climb with a Coriolis push, the profile equal to ω²r/g₀ within 2 %, the trunk in free
+fall, a let-go at 0.40 m/s that keeps its velocity for a second (no field, the move keys add nothing), the catch to rest, a second
+push and catch, the recovery onto the line within 0.05 m, the work station, the session holding the steps and a fresh worker
+resuming them, the rings' phase on the session clock, and no step moving the body beyond its own velocity.
+
+
+## Inspection by suit and drone (WF-7, #91)
+
+After the shift check-in, the work station offers one inspection task outside (`scripts/inspection.gd`, `WfInspection`), carried by
+the ship session (`WfSession.inspection`, kept in the page's session store) across the walk and EVA Operations. Eight steps, each
+stamped with the one session clock: select, suit up, go outside, hand control to the drone, observe, take control back, recover the
+drone, re-enter. SIMULATION_ONLY (FLIGHT_EVA is HOLD, 45 O-07); the task, the suit-up point and the finding are PROTOTYPE.
+
+- **Target.** The Brow panel fixture (EVA package `ship.shield.fixtures`) nearest the EVA hatch handhold whose straight drone leg from
+  the hatch to its stand-off (1.6 m aft of it: the Brow is serviced only from aft) clears every Brow truss member by 0.6 m plus the
+  member radius. Pure geometry from the package, so both perspectives name the same fixture.
+- **Walk.** Use at the work station after check-in selects it ("Use · select inspection"). The suit rack is the trunk's EVA airlock
+  connector (`Crew_Connector_Airlock_EVA`, yellow tag), worked held on the rail at the trunk's forward node, within 3.5 m of it along
+  the trunk (PROTOTYPE): Use suits up, Use again goes outside.
+- **Outside.** EVA Operations opens at the hatch handhold with the drone docked on the suit; the card names the next step and the
+  target's range. Drone (touch "Drone") hands the stick over, Undock releases it, the visitor flies it to the yellow-tagged fixture and
+  Use observes it with the sensor nose (within 2.5 m and 20°, as every Brow inspection). Only the selected fixture counts; the result
+  names it and the exported fixture set it lies on by manifest component ID (`WfSession.part_at`, the `Brow_Panel_Fixtures_*`
+  part whose bounds hold the point; for fixture 18 `Brow_Panel_Fixtures_02`, FORWARD_SHIELD), the range, the angle off the nose, the ship
+  time and a visual finding. Astronaut takes control back, Dock sends the drone home on its docking autopilot (the touch recovery), and
+  Inside re-enters; re-entry counts with the drone docked and the astronaut holding the hatch. The drone gas used is counted.
+- **Back in.** The walk opens at the trunk's forward node by the EVA airlock (COAST, rings phased by the session clock), the suit comes
+  off, and the work station's Use shows the inspection log with the clock times out and in. A reload keeps all of it.
+- **Limits.** The EVA hatch handhold (x 134.1 m) is the exterior egress point; the passage from the trunk's EVA connector (x 100.9 m) to
+  it is not modelled. One inspection per session; no fleet, no adopted drone counts.
+
+**Check** `-- --check-inspection` (`check_inspection.gd`, WF_GODOT_INSPECTION, runtime-export check `inspection`, and natively on the
+web package in `web_play.build`): starts at the work station (the route itself is the worker check's), presses each step's touch button
+after finding it in the scene's touch controls (one step by the desktop key), flies the drone to the stand-off through its own thrusters
+and gas (the EVA check's goto), and asserts the selected fixture is the one observed and named by its `Brow_Panel_Fixtures_*` component, the eight steps are in order
+on a clock that never runs back, the drone used gas and docked again, the astronaut kept hold of the hatch, the result survives the
+session store's JSON round trip, and the work station shows it after re-entry.
+
 ## Explore Exterior: magnetic boots in drift
 
 - **Start.** `#exterior` starts on the **magnetic walkway** (below) in DRIFT (no field at all): standing, both boots attached, the

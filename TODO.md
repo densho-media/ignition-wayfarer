@@ -863,6 +863,11 @@ candidates of all nine classes are separate accessory assets (docs/ACCESSORIES.m
   - Explore Exterior follow-ups (the two homepage experiences, 2026-11-07): an in-game "back to the hatch" assist and a clearer end-of-session card; the canonical suit and drone
     GLBs in the web package (proxies today); Interior: a free-roam mode switch that hides the guided goal once a ring is done.
   - Real-hardware frame rates and Firefox/Safari coverage: tracked in section W (GFX-1D, GFX-8).
+  - Ship session (WF-5, #89; lab/studies/mobile-runtime REPORT section 10): the walk's ring phase follows the session clock since
+    WF-6 (#90); EVA's rings are still static; the walk restarts at the ring A landing after a switch (the worker's steps persist; since WF-7, #91,
+    a visitor back in from the inspection starts at the trunk's EVA airlock); the trunk-to-EVA-hatch passage is not modelled (the
+    inspection goes outside at the EVA hatch handhold); the 2 s place lookup scans every
+    part (6-7 ms SW), to be indexed if a real phone shows the hitch; real-phone switch times and long-session memory are PENDING (HW).
   - Navigator glyphs ▶ ◆ ○ render as boxes on Web: ship a font with them or use drawn markers (Godot presentation only).
   - Build time: the site walk (5-8 min under software WebGL) is the longest step.
   - Touch (MOB-001, branch `claude/mobile-touch-controls`, docs/wayfarer-mobile-controls-plan.md): test on a real Android phone
@@ -881,6 +886,9 @@ candidates of all nine classes are separate accessory assets (docs/ACCESSORIES.m
   - Build sequence (`engineering/build/`, lab/studies/assembly-sequence): owner review of the ten-stage order (revised for the WSI
     hardening 2026-12-03, habitat before the propellant vessels); a `web` run to check per-part coverage of the Arch_ selectors; then grow
     it with the design (split steps as parts gain detail, the assembly yard once it is designed).
+    WF-8 (#92) added the step origins and the followed part from Luna Harbor to service; open there: the origin split is INFERRED
+    (no owner row says which modules are imported), the yard and the freight chain have no geometry or positions (ISM-30 numerics
+    OPEN); a later step could show the transfer to the ISM-31 proving ground once canon places it.
   - Visual identity (WEB-005, docs/WEB_IDENTITY.md): owner answer on a radiation-shielding function of its own (the site files WL-008 and P05 under
     SHIELD). Real-GPU check that the fixed scene layer costs nothing while scrolling.
 - [ ] **P03 — Optional compliant-tether stress study. PARKED, owner-led.** Do only when OD-038/required interaction needs it; do not

@@ -163,7 +163,7 @@ func refresh() -> void:
 	for m in ops.messages.slice(maxi(0, ops.messages.size() - 3)):
 		w.append(("" if m["ok"] else "✖ ") + m["t"])
 	mid.text = WfKeyText.rich("\n".join(w))
-	card.text = WfKeyText.rich(ops.scenario.card())
+	card.text = WfKeyText.rich(WfInspection.card(ops) if WfInspection.active() and not ops.scenario.running else ops.scenario.card())
 	keys.text = WfKeyText.rich(_keys(), "now")
 
 ## The compact status: who is controlled and the numbers that decide the next move (gas, delta-v, velocity, contact), the drone in
@@ -204,7 +204,7 @@ func _refresh_compact() -> void:
 	if s.gas_short:
 		lines.append("!! THRUSTERS STARVED: no gas in the feed")
 	left.text = "\n".join(lines)
-	card.text = WfKeyText.rich(ops.scenario.card())
+	card.text = WfKeyText.rich(WfInspection.card(ops) if WfInspection.active() and not ops.scenario.running else ops.scenario.card())
 	left.position.y = card.position.y + card.get_combined_minimum_size().y + 4.0
 	var w := []
 	for k in ["suit", "drone"]:

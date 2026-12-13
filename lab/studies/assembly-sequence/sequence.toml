@@ -505,9 +505,161 @@ after = ["fitout", "drones", "cryo", "eyes_crown", "avionics", "radiator_zones"]
 rests_on = "the whole ship"
 why = """No new hardware: the ship is finished. The vessels are filled with D2, He-3 and H2 reaction mass, food and consumables come
 aboard, the rings are spun up to 4 rpm, and the drive is lit for the first time on the 0 to 1.5 g ramp that is the ship's design load
-case. Only now does the ship carry its full departure mass."""
-detail = ["Propellant load", "Consumables and operating inventory", "Ring spin-up", "First ignition ramp"]
+case. Only now does the ship carry its full departure mass.
+First ignition is not lit at the yard: the finished ship moves to a separate, remote proving ground first (ISM-31)."""
+detail = ["Propellant load", "Consumables and operating inventory", "Ring spin-up", "Transfer from Luna Yard to the separate proving ground (ISM-31)", "First ignition ramp"]
 mass = ["food_consumables", "operating_inventory", "design_margin", "propellant"]
 wsi_mass = ["food_consumables", "operating_inventory", "design_margin", "vessel * helium-3", "vessel * hydrogen", "vessel * deuterium"]
 open = ["P18/P19: future-propulsion and design-envelope dependencies kept as interface requirements, not relaxed", "No step of this sequence is a structural, thermal or safety certification"]
 view = "threequarter"
+
+# ---------------------------------------------------------------------------------------------------------------- Supply chain (WF-8, #92)
+# Where each step's hardware comes from, and one part followed from freight to service. Canon frame (IGNITION Technology
+# 43_SPACE_MANUFACTURING, read 2026-12-12; paraphrased, never quoted): ISM-30 is the cargo chain (local lunar metals, oxygen and bulk
+# structure up the Luna Lift (ISM-29), on by freighter and tug through Luna Harbor to an independent Luna Yard, the ship assembled in
+# microgravity; specialty subsystems may be imported), ISM-32 the yard, ISM-33..36 its heads (metal deposition, polymer and composite,
+# ceramic, joining delivered modules), ISM-37 its inspection, ISM-31 the separate First Ignition proving ground. Canon leaves distances,
+# coordinates, throughput, tug delta-v and docking capacity OPEN: nothing here supplies them.
+#
+#   origin   local  made at Luna Yard from lunar feedstock delivered through Luna Harbor
+#            import a finished module made elsewhere and fitted at the yard (ISM-36 names drive assemblies, superconducting magnets,
+#                   avionics, sensors and optics)
+#            mixed  yard-made structure carrying delivered modules
+#            open   no source decided (the propellant)
+#   status   CANON the row states it; INFERRED Claude's reading of the rows for this ship (PROTOTYPE); SIMULATION a site experience
+# Every [supply.origin] entry is INFERRED unless its basis names the ISM row that lists the item.
+
+[supply]
+status = "INFERRED"
+note = "Which steps are yard-made from lunar stock and which fit delivered modules is a reading of the ISM-30 to ISM-36 doctrine for this ship, not canon; masses are not split by origin."
+
+[supply.origin]
+spine = ["local", "truss runs and nodes from yard metal deposition and joining (ISM-33); primary load paths need qualification"]
+thrust_ring = ["local", "yard-made primary structure (ISM-33, qualification OPEN)"]
+forward_structure = ["local", "yard-made primary structure (ISM-33)"]
+shadow_shield = ["mixed", "bulk shielding could be lunar stock; the shield material is OPEN (OD-014 family)"]
+drive_core = ["import", "fusion and lattice drive assemblies are delivered finished modules (ISM-36)"]
+nozzles = ["import", "superconducting magnets are delivered finished modules (ISM-36)"]
+power = ["import", "precision power machinery and storage come finished, like the drive (ISM-36 doctrine)"]
+coolant = ["mixed", "yard-made chases and lines; pumps and valves delivered"]
+casing = ["local", "service sections and panels from yard heads (ISM-32, ISM-33)"]
+radiator_roots = ["local", "booms and mounts are yard structure (ISM-33)"]
+radiator_blades = ["mixed", "yard-made blade structure with coatings from ceramic heads (ISM-35); heat-transport hardware delivered"]
+radiator_zones = ["mixed", "yard-made sections with delivered heat-transport hardware"]
+electrical = ["mixed", "yard-made trays and supports (ISM-33); switchgear and load centres delivered"]
+rotors = ["mixed", "yard-made drums; precision bearings delivered (ISM-36)"]
+hub_services = ["mixed", "yard-made crossings; life-support plant delivered"]
+ring_frames = ["local", "frames and spokes are yard structure (ISM-33)"]
+ring_sectors = ["local", "pressure shells from yard stock; printed pressure structure needs full qualification (ISM-33)"]
+crew_route = ["local", "trunk and refuge structure from yard stock"]
+tank_farm = ["local", "ISM-33 names tank shells as candidate yard parts, after machining and qualification"]
+cryo = ["import", "cryocoolers and cryogenic valves are precision modules"]
+shield = ["local", "truss, keels, Brow panels and their fixtures are yard structure (ISM-33)"]
+eyes_crown = ["import", "sensors and optics are delivered finished (ISM-36)"]
+ports = ["mixed", "yard-made collars; capture mechanisms and hatches delivered"]
+logistics = ["mixed", "yard-made frames and rails; manipulators delivered"]
+drones = ["import", "robots arrive finished with their avionics (ISM-36)"]
+avionics = ["import", "avionics and sensors are delivered finished (ISM-36)"]
+fitout = ["mixed", "ducting, trays and interior fittings from polymer heads (ISM-34); life-support equipment delivered"]
+commission = ["open", "no new hardware; the propellant source is not decided"]
+
+[trace]
+component = "Brow_Panel_Fixtures_02"
+name = "a Brow panel fixture set"
+step = "shield"
+why = "It is the part the Explore Interior shift inspects by suit and drone (WF-7), so its whole life can be followed on this site."
+
+[[trace.stage]]
+id = "surface"
+name = "Lunar surface"
+ref = "ISM-30"
+status = "INFERRED"
+origin = "local"
+chain = "Metals, oxygen and bulk structural stock are produced on the Moon, so no assembled spacecraft has to leave a gravity well."
+part = "The fixture's metal starts as lunar regolith; its alloy is not specified in the model."
+view = "part"
+
+[[trace.stage]]
+id = "lift"
+name = "Luna Lift"
+ref = "ISM-29, ISM-30"
+status = "CANON"
+origin = "local"
+chain = "Freight rides a climber up the lunar elevator to its transfer terminal."
+part = "It rides up as bulk wire or bar stock, not as a finished part (the form is inferred)."
+open = ["Climber capacity and the terminal's position are OPEN"]
+view = "part"
+
+[[trace.stage]]
+id = "freight"
+name = "Freighter and tug"
+ref = "ISM-30"
+status = "CANON"
+origin = "local"
+chain = "Docked freighters, tugs and shuttles carry cargo on through cislunar space; no tether reaches the yard."
+part = "A tug carries the stock on with the rest of the shipment."
+open = ["Distance, orbital coordinates, throughput, tug delta-v and docking capacity are OPEN"]
+view = "part"
+
+[[trace.stage]]
+id = "harbor"
+name = "Luna Harbor"
+ref = "ISM-30"
+status = "CANON"
+origin = "both"
+chain = "Cargo passes through Luna Harbor on its way to the yard; finished specialty modules may arrive from elsewhere."
+part = "The stock is received with the lunar freight; the imported modules of other steps join here (inferred)."
+view = "part"
+
+[[trace.stage]]
+id = "yard"
+name = "Luna Yard"
+ref = "ISM-32, ISM-33"
+status = "CANON"
+origin = "local"
+chain = "An independent robotic yard in microgravity: truss gantries with exchangeable print, process and tool heads make the ship's structural and service sections."
+part = "A metal deposition head builds the brackets and they are machined to fit (applied to this part: inferred)."
+open = ["Yard throughput and position are OPEN"]
+view = "part"
+
+[[trace.stage]]
+id = "qa"
+name = "Yard inspection"
+ref = "ISM-37"
+status = "CANON"
+origin = "local"
+chain = "Inspection robots check layers and joints, record lot, tool and process, and quarantine parts that fail."
+part = "The set is inspected and its record kept before release; a failed bracket never reaches the ship."
+view = "part"
+
+[[trace.stage]]
+id = "install"
+name = "Installation"
+ref = "ISM-36"
+status = "INFERRED"
+origin = "local"
+chain = "Assembly robots join and align parts on the growing ship; the order is this page's assembly sequence (PROTOTYPE)."
+part = "It goes on with the Brow panels when the forward shield is built from the hub outward."
+view = "install"
+
+[[trace.stage]]
+id = "proving"
+name = "Proving ground"
+ref = "ISM-31"
+status = "CANON"
+origin = "local"
+chain = "The finished ship leaves the yard for a separate, remote proving ground for First Ignition; the yard is not the test stand."
+part = "The fixture travels in place on the shield."
+open = ["Separation distance and the test envelope are OPEN"]
+view = "ship"
+
+[[trace.stage]]
+id = "service"
+name = "In service"
+ref = "WF-7"
+status = "SIMULATION"
+origin = "local"
+chain = "Crew and drones inspect installed parts in operation."
+part = "On an Explore Interior shift a suited worker hands control to a drone, which observes this fixture set from its aft stand-off."
+link = ["../../interior/", "Do the inspection in Explore Interior"]
+view = "ship"

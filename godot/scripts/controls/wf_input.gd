@@ -155,10 +155,10 @@ const SCENE_ACTIONS := [
 		["body.drop_tool", "Drop the tool", [KEY_T], "Drop a tool on a ring deck and watch where it lands (Coriolis)."]]],
 	[["body", "demo"], [["body.view", "View from outside", [KEY_V], "Switch between first person and a view of the body from outside."]]],
 	# EXC-001: the station-to-ring excursion (one continuous player-controlled run; the moves are player.move_*).
-	[["excursion"], [["exc.use", "Use / operate", [KEY_E], "Operate what is in reach: a hatch or door, the transfer drum's cycle at its restraint station, the ladder foot, the trunk's ring B branch; in Deadship training, inspect equipment or take and fit a part.", [{"t": "joyb", "b": JOY_BUTTON_X}]],
+	[["excursion"], [["exc.use", "Use / operate", [KEY_E], "Operate what is in reach: a hatch or door, the transfer drum's cycle at its restraint station, the ladder foot, the trunk's ring B branch, the trunk work station; floating free, catch a handrail, then back to the rail; in Deadship training, inspect equipment or take and fit a part.", [{"t": "joyb", "b": JOY_BUTTON_X}]],
 		["exc.ops", "Ship operations", [KEY_O], "At a trunk panel: ask Wayfarer to undock and spin up its rings, or to spin down, lock and dock. At equipment that has an operating state (the systems proof, Deadship training): isolate or restore it, or start a stability watch.", [{"t": "joyb", "b": JOY_BUTTON_Y}]],
 		["exc.view", "Camera: third / first person", [KEY_C, KEY_V], "Switch between the third-person follow camera and the trainee's own eyes."],
-		["exc.jump", "Jump", [KEY_SPACE], "On a ring deck: jump. The legs give one push; then spin gravity and the Coriolis effect carry you until the deck stops you.", [{"t": "joyb", "b": JOY_BUTTON_RIGHT_SHOULDER}], "press",
+		["exc.jump", "Jump", [KEY_SPACE], "On a ring deck: jump. The legs give one push; then spin gravity and the Coriolis effect carry you until the deck stops you. In the trunk: let go of the rail, or push off a handrail, into free float.", [{"t": "joyb", "b": JOY_BUTTON_RIGHT_SHOULDER}], "press",
 			{"setup": ["interior"], "ask": "jump"}],
 		["exc.run", "Run", [KEY_SHIFT], "Hold while walking forward on a ring deck to run (LOCO-001; the feet's friction limits how fast you speed up).", [{"t": "joyb", "b": JOY_BUTTON_LEFT_STICK}], "hold",
 			{"setup": ["interior"], "ask": "run (held while you walk forward)"}],
@@ -817,7 +817,7 @@ const TOUCH_LABELS := {"ui.confirm": "Next", "ui.codex": "Help", "player.move_fo
 	"player.move_left": "stick left", "player.move_right": "stick right", "player.grab": "Grab", "player.release": "Release",
 	"player.push": "Push off", "ship.map": "Map", "ship.card": "Systems", "demo.pause": "Pause", "demo.autoplay": "Auto",
 	"demo.occupants": "Occupant", "body.view": "View", "body.drop_tool": "Drop", "exc.use": "Use", "exc.ops": "Ops", "exc.view": "View",
-	"exc.map": "Map",
+	"exc.map": "Map", "exc.eva": "Outside",
 	# MOB-002 Explore Exterior: the left stick translates (shared moves), the right stick turns, buttons for the rest
 	"evaops.fwd": "stick up", "evaops.back": "stick down", "evaops.left": "stick left", "evaops.right": "stick right",
 	"evaops.up": "Up", "evaops.down": "Down", "evaops.pitch_up": "turn stick up", "evaops.pitch_down": "turn stick down",
@@ -827,7 +827,7 @@ const TOUCH_LABELS := {"ui.confirm": "Next", "ui.codex": "Help", "player.move_fo
 	"evaops.tether": "Tether", "evaops.push": "Push off", "evaops.boots": "Boots", "evaops.dock": "Dock", "evaops.autopilot": "Drone mode",
 	"evaops.arms": "Arms", "evaops.gripper": "Gripper", "evaops.interact": "Use", "evaops.help": "Call drone", "evaops.frame": "More > Drift / burn",
 	"evaops.training": "More > Training", "evaops.scenario": "More > First Flight", "evaops.reset": "More > Reset", "evaops.checkpoint": "More > Checkpoint",
-	"evaops.fault": "More > Valve fault", "evaops.exit": "More > Back to the walk"}
+	"evaops.fault": "More > Valve fault", "evaops.exit": "Inside"}
 
 static func describe(d: Dictionary) -> String:
 	match str(d.t):

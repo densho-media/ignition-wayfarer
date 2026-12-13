@@ -588,6 +588,49 @@ BUILD_HEAD = '''
 <script type="module" src="../build.js"></script>'''
 
 
+BUILD_ORIGINS = {'local': 'made at Luna Yard from lunar stock delivered through Luna Harbor',
+                 'import': 'a finished module made elsewhere and fitted at the yard',
+                 'mixed': 'yard-made structure carrying delivered modules',
+                 'open': 'no source decided',
+                 'both': 'lunar freight and imported modules both pass here'}
+
+
+def build_trace(seq):
+    """WF-8 (#92): one part followed from lunar freight through Luna Harbor and Luna Yard to its installation and its inspection in
+    service (lab/studies/assembly-sequence [trace], the ISM-30 chain). Written into the page so it reads without WebGL or script;
+    web/engineering/build.js shows each stage on the same Explore Ship geometry."""
+    tr = seq.get('trace')
+    if not tr:
+        return ''
+    step = next(s for s in seq['steps'] if s['id'] == tr['step'])
+    cards = []
+    for i, sg in enumerate(tr['stage'], 1):
+        opens = ''.join(f'<li>{tag("OPEN")} {esc(o)}</li>' for o in sg.get('open', []))
+        part = esc(sg['part'])
+        if sg['id'] == 'install':
+            part += f' <a href="#{step["id"]}">Step {step["n"]}, {esc(step["title"])}</a>.'
+        link = f' <a href="{sg["link"][0]}">{esc(sg["link"][1])}</a>.' if sg.get('link') else ''
+        og = sg.get('origin', '')
+        cards.append(f'<li class="tstage" id="trace-{sg["id"]}" data-stage="{sg["id"]}">'
+                     f'<button type="button" aria-controls="build-view"><b>{i}</b><span class="t">{esc(sg["name"])}</span>'
+                     f'<span class="og og-{og}" title="{esc(BUILD_ORIGINS.get(og, ""))}">{esc(og)}</span></button>'
+                     f'<p>{part}{link}</p>'
+                     f'<details><summary>{tag(sg["status"])} {esc(sg["ref"])}</summary><p>{esc(sg["chain"])}</p>'
+                     + (f'<ul class="plain">{opens}</ul>' if opens else '') + '</details></li>')
+    sup = seq.get('supply', {})
+    legend = ' '.join(f'<span class="og og-{k}">{k}</span> {esc(v)}.' for k, v in BUILD_ORIGINS.items() if k != 'both')
+    return f'''<section class="trace" id="trace" aria-labelledby="trace-h">
+    <h2 id="trace-h">From freight to service: follow {esc(tr["name"])}</h2>
+    <p>{esc(tr["why"])} The model part is <code>{esc(tr["component"])}</code>; every stage shows that same geometry.</p>
+    <div class="tnav" role="toolbar" aria-label="Stage"><button id="tprev" aria-label="Previous stage">◀</button>
+      <button id="tnext">Follow ▶</button><button id="texit" hidden>Back to the sequence</button></div>
+    <ol class="tstages" id="tstages">{"".join(cards)}</ol>
+    <details class="meta"><summary>Where each step's hardware comes from</summary><p>{legend}</p>
+      <p>{tag(sup.get("status", "INFERRED"))} {esc(sup.get("note", ""))} The chain stages paraphrase IGNITION Technology 43 (ISM-29 to
+      ISM-37); canon leaves the yard's position, distances and throughput open, and none are given here.</p></details>
+  </section>'''
+
+
 def build_page(e, seq, out_dir, revision, built):
     """engineering/build/: the assembly sequence, step by step on the Explore Ship model (web/engineering/build.js). The step list
     is written into the page, so it reads without WebGL; the 3D view adds the parts of each step to the ship built so far."""
@@ -615,14 +658,17 @@ def build_page(e, seq, out_dir, revision, built):
             last = st['phase']
         m = st['mass']
         mass = f'+{m["added_t"]:,.0f} t' if m['added_t'] >= 0.5 else ''
+        og = st.get('supply', ['', ''])[0]
+        origin = f' <span class="og og-{og}" title="{esc(BUILD_ORIGINS.get(og, ""))}">{esc(og)}</span>' if og else ''
         items.append(f'<li class="step" id="{st["id"]}" data-step="{st["id"]}"><button type="button" aria-controls="build-view">'
-                     f'<b>{st["n"]}</b><span class="t">{esc(st["title"])}</span><span class="m">{mass}</span></button></li>')
+                     f'<b>{st["n"]}</b><span class="t">{esc(st["title"])}{origin}</span><span class="m">{mass}</span></button></li>')
     items.append('</ol></li>')
     n = len(seq['steps'])
     body = f'''<header><p class="eyebrow">Engineering · assembly</p><h1>How Wayfarer is built</h1>
-<p class="lead">The approved ship, put together in the order its load paths allow: first the spine everything hangs from, then the
-drive at the open aft end, the radiators, the habitat rings, the tank farm and the shield that closes the bow, and last the insides,
-the propellant and the first burn. {n} steps in {len(seq["phases"])} phases, each shown on the Explore Ship model.</p></header>
+<p class="lead">The approved ship, put together in microgravity at Luna Yard in the order its load paths allow: first the spine everything
+hangs from, then the drive at the open aft end, the radiators, the habitat rings, the tank farm and the shield that closes the bow, and
+last the insides and the propellant. {n} steps in {len(seq["phases"])} phases, each shown on the Explore Ship model; below them, one part
+followed from lunar freight to service.</p></header>
 <section class="build">
   <div class="stage" id="stage">
     <canvas id="build-view" aria-label="The ship as built up to the selected step"></canvas>
@@ -644,6 +690,7 @@ the propellant and the first burn. {n} steps in {len(seq["phases"])} phases, eac
     <ol class="phases" id="steps">{"".join(items)}</ol>
     <article class="caption" id="caption" aria-live="polite"></article>
   </div>
+  {build_trace(seq)}
   <p class="note">The order is a {tag(seq["status"])} judgment from the model's load paths, not canon: no workbook owns an assembly
     sequence yet. {mass_note} The sequence will gain detail as the ship does;
     the reasoning is in the <a href="../{e["kind_dir"]}/{e["folder"].name}/">assembly-sequence study</a>.</p>
@@ -651,7 +698,7 @@ the propellant and the first burn. {n} steps in {len(seq["phases"])} phases, eac
     (out_dir / 'index.html').write_text(page('How Wayfarer is built · Wayfarer engineering',
                                              'The assembly sequence of G.U. Wayfarer 001, step by step from the spine to first ignition.',
                                              body, 2, revision, built, BUILD_HEAD, crumb=('Simulations', 'simulations/'),
-                                             guide=('build', 'How the ship would be assembled in orbit, step by step.', 'Load the 3D view, then step through with Next or the slider.')))
+                                             guide=('build', 'How the ship would be assembled at Luna Yard, step by step, and where its parts come from.', 'Load the 3D view, then step through with Next or the slider, or Follow one part from the Moon to service.')))
     return True
 
 IGNITION_HEAD = '''

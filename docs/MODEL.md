@@ -2108,7 +2108,9 @@ cartridge or SHARE by docking, success only when the astronaut's Δv rises, refu
 `data/simulations/wf_eva_ops.json` comes from `src/wayfarer/eva_ops.py` and `data/eva_ops.toml` (PROTOTYPE: the RC-1 dock-channel
 cartridge, the station rack, burn presets at the rig's 1.5 g bound and 1.1 g, assist gains, reach and tether). Its Δv matches the
 canonical budget (34.9 / 5.12 / 2.67 m/s). The guided "EVA — First Flight" has eight stages driven by the scene's state. The walk's F9
-and the website's Explore Exterior (`/exterior/`, `#exterior`) open it. `eva_check.gd` checks movement, gas, drone and a full scripted First Flight
+(Outside on touch) and the website's Explore Exterior (`/exterior/`, `#exterior`) open it; F8 (Inside) returns to the walk. Walk and
+EVA are one ship session (`WfSession`, WF-5): one session clock, the visitor's place named by its manifest component ID, the ship
+scene loaded once. `eva_check.gd` checks movement, gas, drone and a full scripted First Flight
 (34 checks, runtime-export `eva-ops`).
 
 ## Crew physics
@@ -2206,6 +2208,22 @@ utility row.
   is a remote camera: a fixed ship-frame eye and target per station (`show_me.camera`), shown from the stationary ship while the step
   is open; the walk resumes where the trainee stood. The open station stays in reach until 1.5 reaches; stations not yet learned are
   offered first.
+- **Worker shift (WF-6, #90).** On the default ring A start a generic worker climbs the crew tube (the goal panel shows apparent
+  gravity ω²r and the Coriolis push), crosses the drum into the trunk, lets go into free float (a 0.4 m/s push, PROTOTYPE), catches a
+  trunk handhold (rig `stages.trunk.handholds`), recovers onto the rail and checks in at the storeroom-port work station (PROTOTYPE
+  placement), held on; the trunk's hatch frames are colliders from `stages.trunk.hatch_frames`. Steps and profile persist in the
+  session ([LOCOMOTION.md](LOCOMOTION.md)); check `worker`.
+- **Inspection by suit and drone (WF-7, #91).** After check-in the work station offers one inspection: the Brow fixture nearest the
+  EVA hatch with a truss-clear drone leg. Suit up at the trunk's EVA airlock connector, go outside (EVA Operations at the hatch), hand
+  control to the drone, observe the fixture from aft, take control back, recover the drone, re-enter at the airlock; steps on the
+  session clock, the result (fixture, manifest component ID, range, finding) kept in the session and shown at the work station
+  ([LOCOMOTION.md](LOCOMOTION.md)); check `inspection`. PROTOTYPE task and suit-up point, SIMULATION_ONLY.
+- **From freight to service (WF-8, #92).** The build page (`engineering/build/`) places the assembly sequence at Luna Yard and marks
+  each step's origin (yard-made from lunar stock, imported finished module, mixed, open), an INFERRED reading of Technology 43
+  ISM-30 to ISM-36. It follows the fixture set the inspection above observes (`Brow_Panel_Fixtures_02`) from the lunar surface up the
+  Luna Lift, by tug through Luna Harbor to Luna Yard, through yard inspection and installation (the shield step) to the proving ground
+  and service, on the same exported geometry. No yard, freighter or position is modelled (canon leaves them OPEN); `[trace]` in
+  `lab/studies/assembly-sequence/sequence.toml`.
 - **Check** (`-- --check-excursion`, WF_GODOT_EXCURSION, in `runtime-export`): both excursions driven through the player's own actions:
   the shut outer hatch and spine-port gate stop the body, the inner hatch refuses while the outer is open, a shut corridor door blocks a
   body walking into it, both circuits are walked completely (72 of 72 bins, out of the landing well onto the passage and back), the

@@ -21817,6 +21817,35 @@
       "radius_m": 0.45
      }
     ],
+    "hatch_frames": [
+     {
+      "name": "Crew_Trunk_Hatch_1_Frame",
+      "x_m": [
+       64.72056247723134,
+       64.84056247723134
+      ],
+      "r_in_m": 0.55,
+      "r_out_m": 0.8
+     },
+     {
+      "name": "Crew_Trunk_Hatch_2_Frame",
+      "x_m": [
+       71.19556247723135,
+       71.31556247723135
+      ],
+      "r_in_m": 0.55,
+      "r_out_m": 0.8
+     },
+     {
+      "name": "Crew_Trunk_Hatch_3_Frame",
+      "x_m": [
+       79.04556247723134,
+       79.16556247723135
+      ],
+      "r_in_m": 0.55,
+      "r_out_m": 0.8
+     }
+    ],
     "source": "crew_transfer.stationary, human_entry.trunk_fixtures",
     "status": "PROTOTYPE geometry"
    },

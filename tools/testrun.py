@@ -7,6 +7,7 @@ order, never a skipped test). Without fork (or with --jobs 1) the modules run in
 
     python3 tools/testrun.py                 # every tests/test*.py module, as unittest discover
     python3 tools/testrun.py test_spec ...   # named modules, as `python3 -m unittest test_spec ...` from tests/
+    python3 tools/testrun.py --first test_x test_x test_y ...   # test_x is dispatched first and its verdict printed when it ends
 """
 import argparse
 import io
@@ -48,6 +49,24 @@ def run_module(name):
             'seconds': round(time.monotonic() - t0, 2), 'report': '' if result.wasSuccessful() else stream.getvalue()}
 
 
+def tier_report(results, first, t0):
+    """Collect the results, printing the verdict of the `first` modules as soon as all of them have ended."""
+    out, waiting = [], set(first)
+    for r in results:
+        out.append(r)
+        if waiting and r['module'] in waiting:
+            waiting.discard(r['module'])
+            if not waiting:
+                done = [x for x in out if x['module'] in first]
+                ok = all(x['ok'] for x in done)
+                sys.stderr.write(f'tier 1 (own tests {", ".join(first)}): {"PASS" if ok else "FAIL"} after {time.monotonic() - t0:.1f}s, '
+                                 f'{sum(x["ran"] for x in done)} tests; the rest of the selection continues\n')
+                if not ok:
+                    sys.stderr.write(''.join(f'\n===== {x["module"]} =====\n{x["report"]}' for x in done if x['report']))
+                sys.stderr.flush()
+    return out
+
+
 def prepare(root):
     """Import paths as `unittest discover -s tests` sets them, and the validated spec cached before any fork."""
     for p in (str(root / 'tests'), str(root / 'src/wayfarer')):
@@ -67,19 +86,24 @@ def main(argv=None):
     ap.add_argument('--jobs', type=int, default=0, help='worker processes (default: the usable cores)')
     ap.add_argument('--root', type=Path, default=ROOT)
     ap.add_argument('--json', type=Path, help='also write the per-module results here')
+    ap.add_argument('--first', action='append', default=[], metavar='NAME',
+                    help='dispatch this named module before the others and print its tier verdict as soon as the --first modules end '
+                         '(checks --run: the changed modules\' own tests); the same modules run, once each')
     a = ap.parse_args(argv)
     root = a.root.resolve()
     names = order(root, a.names or modules(root))
+    first = [n for n in dict.fromkeys(a.first) if n in names]
+    names = first + [n for n in names if n not in first]
     cores = len(os.sched_getaffinity(0)) if hasattr(os, 'sched_getaffinity') else os.cpu_count() or 1
     jobs = max(1, min(a.jobs or cores, len(names) or 1))
     t0 = time.monotonic()
     prepare(root)
     if jobs > 1 and 'fork' in multiprocessing.get_all_start_methods():
         with multiprocessing.get_context('fork').Pool(jobs) as pool:
-            results = list(pool.imap_unordered(run_module, names, chunksize=1))
+            results = tier_report(pool.imap_unordered(run_module, names, chunksize=1), first, t0)
     else:
         jobs = 1
-        results = [run_module(n) for n in names]
+        results = tier_report(map(run_module, names), first, t0)
     wall = time.monotonic() - t0
     for r in sorted(results, key=lambda r: r['module']):
         if r['report']:

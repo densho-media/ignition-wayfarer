@@ -56,6 +56,39 @@
 .build .caption ul.mass { margin-top: 4px; font-size: 12px; color: var(--muted); }
 .story section.build-teaser { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
 .build-teaser .pick { flex-direction: row; flex-wrap: wrap; gap: 4px 14px; }
+/* WF-8: where a step's hardware comes from, and the followed part (#trace). */
+.og { font: 10px var(--mono); text-transform: uppercase; letter-spacing: 0.04em; padding: 0 5px; border-radius: 3px; border: 1px solid var(--line-strong);
+  color: var(--muted); white-space: nowrap; vertical-align: 1px; }
+.og-local { color: var(--good); border-color: var(--good); }
+.og-import { color: var(--info); border-color: var(--info); }
+.og-mixed { color: var(--ink); border-style: dashed; }
+.og-open { color: var(--bad); border-color: var(--bad); }
+.og-both { color: var(--ink); }
+.st-CANON { color: var(--good); border-color: var(--good); }
+.st-INFERRED { color: var(--warn); border-color: var(--warn); }
+.build .trace { border-top: 1px solid var(--line); padding-top: 10px; }
+.build .trace h2 { margin: 0 0 4px; font-size: 17px; }
+.tnav { display: flex; gap: 6px; margin: 6px 0 8px; }
+.tnav button { font: 13px var(--mono); color: var(--ink); background: var(--surface-1); border: 1px solid var(--line-strong); min-height: 34px;
+  border-radius: 4px; padding: 4px 12px; cursor: pointer; }
+.tnav button:disabled { opacity: 0.45; cursor: default; }
+.tnav button[hidden] { display: none; }
+.tstages { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
+.tstage { background: var(--surface-1); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px 8px; }
+.tstage button { width: 100%; display: grid; grid-template-columns: 22px 1fr auto; gap: 6px; align-items: baseline; text-align: left; font: inherit;
+  font-size: 14px; font-weight: 600; color: var(--ink); background: transparent; border: 0; padding: 4px 0; cursor: pointer; min-height: 32px; }
+.tstage button b { font-family: var(--mono); color: var(--muted); }
+.tstage p { margin: 2px 0 4px; font-size: 13px; }
+.tstage details { font-size: 12px; color: var(--muted); }
+.tstage details summary { cursor: pointer; }
+.tstage.done b { color: var(--accent-2); }
+.tstage.current { border-color: var(--warn); background: var(--surface-3); }
+.tstage.current b { color: var(--warn); }
+@media (pointer: coarse) {
+  .btools button, .tnav button { min-height: 44px; min-width: 44px; }
+  .steps button { min-height: 44px; }
+  .btools input[type="range"] { min-height: 44px; }
+}
 @media (max-width: 760px) {
   .bgrid { grid-template-columns: 1fr; }
   .build .caption { position: static; order: -1; }

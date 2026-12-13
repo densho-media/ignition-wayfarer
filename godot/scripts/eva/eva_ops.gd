@@ -102,6 +102,10 @@ func _ready() -> void:
 	if start_kind == "WALKWAY":
 		start_walkway(false)
 	WfWebPage.scene("exterior")
+	WfSession.enter("exterior", ship, func(): return (suit.global_position if active == "suit" else drone.global_position) if is_instance_valid(suit) else null)
+	if not WfSession.arrived_from.is_empty():
+		say(WfSession.arrival_line())
+	WfInspection.on_exterior(self)                   # WF-7 (#91): the inspection task carried out of the walk
 	WfInput.begin("exterior")                        # CTRL-001: asks only what Explore Exterior still needs (turn, boots; moves are shared)
 	print("WF_EVA_OPS ready")
 	if "--check-eva-ops" in OS.get_cmdline_user_args():
@@ -181,9 +185,9 @@ func _environment() -> void:
 func _ship() -> void:
 	for p in ["res://generated/wayfarer_docked.glb"]:
 		if ResourceLoader.exists(p):
-			ship = load(p).instantiate()
+			ship = WfSession.ship_scene().instantiate()   # WF-5: the session's one ship scene, shared with the walk
 			add_child(ship)
-			var man := _json(["res://generated/manifest_docked.json"])
+			var man := WfSession.manifest()
 			if not man.is_empty():
 				WfProductionLayer.apply(ship, man)
 				WfFractalShield.apply(ship, man.get("look", {}).get("exterior", {}).get("grammar", {}).get("fractal_shield", {}))
@@ -712,6 +716,7 @@ func _physics_process(dt: float) -> void:
 	hazard_now["suit"] = world.hazard_at(suit.global_position, float(pkg["rules"]["hazard_margin_m"]), op)
 	hazard_now["drone"] = world.hazard_at(drone.global_position, float(pkg["rules"]["hazard_margin_m"]), op) if not docked else {}
 	scenario.step(dt)
+	WfInspection.step_exterior(self)
 	if check != null:
 		check.tick(dt)
 
@@ -774,7 +779,7 @@ func _process(dt: float) -> void:
 			"v_suit": snappedf(suit.linear_velocity.length(), 0.001), "v_drone": snappedf(drone.linear_velocity.length(), 0.001),
 			"scenario": scenario.running, "training": training, "t": snappedf(t_sim, 0.1), "start": start_kind, "model": suit_model_ok,
 			"clip": suit_rig.current if suit_model_ok else "", "boots": suit.boots.record() if suit.boots != null else {},
-			"tether": suit.tether_on, "standing": suit.standing})
+			"tether": suit.tether_on, "standing": suit.standing, "inspection": WfInspection.record()})
 
 # -------------------------------------------------------------------------------------------------------------------------- camera
 const CAMS := {"suit": ["THIRD PERSON", "HELMET"], "drone": ["CHASE", "SENSOR", "STABILIZED INSPECTION"]}
@@ -923,8 +928,8 @@ func do_action(id: String) -> void:
 			faults += 1
 			say("TRAINING FAULT: drone valve %s failed closed (%d failed). Its share of every manoeuvre is lost." % [a.names[n % a.count()], faults], false)
 		"evaops.exit":
-			WfWebPage.scene("interior")            # the page follows (its Exit link, title and hash), so a reload keeps the walk
-			get_tree().change_scene_to_file("res://scenes/excursion.tscn")
+			WfInspection.on_exterior_exit(self)     # WF-7: back in from the inspection at the hatch, the drone recovered
+			WfSession.switch("interior")           # WF-5: one session; the page follows (title, Exit, hash), so a reload keeps the walk
 
 # --------------------------------------------------------------------------------------------------------------------------- touch
 ## MOB-002 touch controls now (wf_touch.gd draws and routes them; every button sends the same registry action as its key, so the
@@ -964,7 +969,8 @@ func touch_state() -> Dictionary:
 		acts.append(["evaops.up", "Up", "hold"])
 		if assisted:
 			acts.append(["evaops.brake", "Brake", "hold"])
-	var util := [["evaops.camera", "Cam"], ["evaops.astronaut", "Astronaut"] if active == "drone" else ["evaops.drone", "Drone"]]
+	var util := [["evaops.camera", "Cam"], ["evaops.astronaut", "Astronaut"] if active == "drone" else ["evaops.drone", "Drone"],
+		["evaops.exit", "Inside"]]                  # WF-5: back to the walk in the same session, one tap
 	var menu := [
 		["evaops.scenario", "Free exploration" if scenario.running else "Start First Flight"],
 		["evaops.assist", "Assisted -> manual" if assisted else "Manual -> assisted"],
@@ -1109,6 +1115,8 @@ func interact() -> void:
 				scenario_event("seated")
 			return
 		var tgt := _inspect_target()
+		if not tgt.is_empty() and WfInspection.drone_observe(self, tgt):
+			return
 		if not tgt.is_empty():
 			scenario_event("inspect:" + tgt["id"])
 			say("Inspection recorded: %s." % tgt["label"])
@@ -1274,6 +1282,8 @@ func start_free(announce: bool) -> void:
 static func requested_start() -> String:
 	var args := OS.get_cmdline_user_args()
 	if "--check-eva-ops" in args or "--hatch" in args or "--first-flight" in args or WfWebPage.start_variant() in ["hatch", "first_flight"]:
+		return "HATCH"
+	if WfInspection.wants_hatch():                   # WF-7 (#91): out through the EVA airlock for the inspection
 		return "HATCH"
 	return "WALKWAY"
 

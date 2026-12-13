@@ -18,6 +18,9 @@ sys.path.insert(0, str(ROOT / 'src/wayfarer'))
 
 FIELDS = ('id', 'kind', 'sub', 'group')
 VIEWS = ('threequarter', 'side', 'top', 'front', 'aft')
+ORIGINS = ('local', 'import', 'mixed', 'open')
+STATUSES = ('CANON', 'INFERRED', 'SIMULATION')
+TRACE_VIEWS = ('part', 'install', 'ship')
 
 
 def load():
@@ -61,6 +64,31 @@ def validate(seq):
             if not st.get(k):
                 errors.append(f'{sid}: no {k}')
         seen.append(sid)
+    errors += validate_supply(seq, seen)
+    return errors
+
+
+def validate_supply(seq, steps):
+    """WF-8: every step has one origin, and the traced part names a step and an ordered chain from the Moon to service."""
+    errors = []
+    origin = seq.get('supply', {}).get('origin', {})
+    for sid in steps:
+        o = origin.get(sid)
+        if not o or len(o) != 2 or o[0] not in ORIGINS or not o[1]:
+            errors.append(f'{sid}: supply origin must be [one of {ORIGINS}, basis]')
+    for sid in origin:
+        if sid not in steps:
+            errors.append(f'supply origin for unknown step {sid!r}')
+    tr = seq.get('trace')
+    if tr:
+        if tr.get('step') not in steps:
+            errors.append(f'trace: step {tr.get("step")!r} is not a step')
+        stages = tr.get('stage', [])
+        if [s['id'] for s in stages][:1] != ['surface'] or 'install' not in [s['id'] for s in stages]:
+            errors.append('trace: the chain starts at the lunar surface and includes the installation')
+        for s in stages:
+            if s.get('status') not in STATUSES or s.get('view') not in TRACE_VIEWS or not s.get('chain') or not s.get('part') or not s.get('ref'):
+                errors.append(f'trace {s.get("id")}: needs ref, chain, part, status in {STATUSES} and view in {TRACE_VIEWS}')
     return errors
 
 
@@ -166,6 +194,13 @@ def main():
         cov = coverage(seq, items(json.loads(a.manifest.read_text()), json.loads(a.holo.read_text()) if a.holo else {'nodes': {}}))
         print(json.dumps(cov['by_step']))
         print(f'{cov["select"]} parts by select, {cov["fallback"]} by subsystem fallback, {len(cov["unplaced"])} unplaced {cov["unplaced"][:20]}')
+        tr = seq.get('trace')
+        if tr:
+            hit = [it for it in items(json.loads(a.manifest.read_text()), {'nodes': {}}) if it['id'] == tr['component']]
+            where = {classify(seq, dict(it, sub=(json.loads(a.holo.read_text())['nodes'].get(it['node'], 'CTX') if a.holo else 'CTX')))[0] for it in hit}
+            print(f'trace {tr["component"]}: {len(hit)} nodes, step {sorted(w or "-" for w in where)}')
+            if not hit or where != {tr['step']}:
+                errors.append(f'trace: {tr["component"]} must be exported and land in step {tr["step"]}')
         if cov['empty_steps']:
             errors.append(f'steps with selectors but no parts: {cov["empty_steps"]}')
     for e in errors:

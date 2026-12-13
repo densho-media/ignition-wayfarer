@@ -10,6 +10,8 @@ config/features=PackedStringArray("4.7", "GL Compatibility")
 
 ; ACI-02: the one player-action registry (references/ACI_PLAN_2026-10-17.md); bindings live in user://wayfarer_controls.cfg.
 WfInput="*res://scripts/controls/wf_input.gd"
+; WF-5 (#89): the one ship session the perspectives share (clock, component IDs, the ship loaded once).
+WfSession="*res://scripts/session.gd"
 
 [display]
 window/size/viewport_width=1280

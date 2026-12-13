@@ -49,6 +49,8 @@ SCENE = 'res://scenes/excursion.tscn'
 WALK_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '300000', '--', '--check-excursion']
 EVA_CHECK = ['res://scenes/eva_ops.tscn', '--', '--check-eva-ops']
 LOCO_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-locomotion']
+WORKER_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-worker']   # WF-6 (#90): habitat to microgravity
+INSPECTION_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '90000', '--', '--check-inspection']   # WF-7 (#91): suit and drone
 PRESETS = '''[preset.0]
 
 name="Web"
@@ -187,6 +189,26 @@ def loco_result(log):
     return {'result': data.get('result'), 'fails': data.get('fails', []), 'notes': data.get('notes', {})}
 
 
+def worker_result(log):
+    """The worker route check (check_worker.gd, WF-6) from its log: result, failures and its measured notes."""
+    text = Path(log).read_text(errors='replace')
+    line = next((l for l in text.splitlines() if l.startswith('WF_GODOT_WORKER ')), None)
+    if line is None:
+        return {'result': 'FAIL', 'reason': 'no WF_GODOT_WORKER line'}
+    data = json.loads(line.split(' ', 1)[1])
+    return {'result': data.get('result') if 'ERROR:' not in text else 'FAIL', 'fails': data.get('fails', []), 'notes': data.get('notes', {})}
+
+
+def inspection_result(log):
+    """The inspection check (check_inspection.gd, WF-7) from its log: result, failures and its measured notes."""
+    text = Path(log).read_text(errors='replace')
+    line = next((l for l in text.splitlines() if l.startswith('WF_GODOT_INSPECTION ')), None)
+    if line is None:
+        return {'result': 'FAIL', 'reason': 'no WF_GODOT_INSPECTION line'}
+    data = json.loads(line.split(' ', 1)[1])
+    return {'result': data.get('result') if 'ERROR:' not in text else 'FAIL', 'fails': data.get('fails', []), 'notes': data.get('notes', {})}
+
+
 def eva_result(log):
     """The EVA Operations check (eva_check.gd) from its log: result, failures and the number of checks."""
     text = Path(log).read_text(errors='replace')
@@ -288,6 +310,18 @@ def build(root, run_dir, out, identity, native=False, native_check=True, charact
         native_ref['locomotion'] = {**loco_result(log), 'seconds': round(time.monotonic() - s, 1)}
         if native_ref['locomotion']['result'] != 'PASS' and characters:
             raise RuntimeError(f'native locomotion check failed on the web package: {native_ref["locomotion"]}')
+        s = time.monotonic()
+        log = run_dir / 'play-native-worker-check.log'
+        run_logged([godot, '--headless', '--path', str(project), *WORKER_CHECK], log, root)
+        native_ref['worker'] = {**worker_result(log), 'seconds': round(time.monotonic() - s, 1)}
+        if native_ref['worker']['result'] != 'PASS':
+            raise RuntimeError(f'native worker check failed on the web package: {native_ref["worker"]}')
+        s = time.monotonic()
+        log = run_dir / 'play-native-inspection-check.log'
+        run_logged([godot, '--headless', '--path', str(project), *INSPECTION_CHECK], log, root)
+        native_ref['inspection'] = {**inspection_result(log), 'seconds': round(time.monotonic() - s, 1)}
+        if native_ref['inspection']['result'] != 'PASS':
+            raise RuntimeError(f'native inspection check failed on the web package: {native_ref["inspection"]}')
         s = time.monotonic()
         log = run_dir / 'play-native-eva-ops-check.log'
         run_logged([godot, '--headless', '--fixed-fps', '60', '--path', str(project), *EVA_CHECK], log, root)

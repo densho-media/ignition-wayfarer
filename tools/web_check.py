@@ -626,6 +626,57 @@ class JourneyStop(Exception):
     pass
 
 
+def session_leg(page, state, until, button, tap_at, centre, scene, record_check, need, out, metrics):
+    """WF-5 (#89): one ship session across perspectives on the phone. Outside (the walk's touch utility row) opens EVA Operations,
+    Inside brings the walk back; the session clock keeps running through both, the place is an export ID of the same package, the
+    ship scene is loaded once and reused, and Exit returns to the launcher under the WOS ship line. Behaviour only."""
+    def sess():
+        return page.js('window.wayfarerSession || null') or {}
+
+    def wait_sess(pred, limit):
+        end = time.monotonic() + limit
+        while time.monotonic() < end:
+            s_ = sess()
+            if s_ and pred(s_):
+                return s_
+            time.sleep(0.5)
+        return None
+
+    s0 = wait_sess(lambda s_: s_.get('perspective') == 'interior' and s_.get('place', {}).get('node', '').startswith('WF_') and s_['place'].get('id'), 30)
+    need('session: the walk reports the shared clock and its place as a component ID of the ship', s0, session=s0 or sess())
+    b = button(state(), 'exc.eva')
+    need('session: Outside is a touch button of the walk', b, buttons=[x[0] for x in state().get('buttons', [])])
+    t_switch = time.monotonic()
+    tap_at(centre(b[2]))
+    s = until(lambda s: scene(s).get('scene') == 'eva_ops' and button(s, 'evaops.exit'), 600)
+    out_s = wait_sess(lambda s_: s_.get('perspective') == 'exterior' and s_.get('place', {}).get('node', '').startswith('WF_') and s_['place'].get('id'), 60)
+    out_seconds = round(time.monotonic() - t_switch, 1)
+    need('session: Outside opens EVA Operations in the same session', s and out_s, session=out_s or sess(), seconds=out_seconds)
+    page.screenshot(out / 'touch_walk_4_outside.png')
+    record_check('session: the clock runs on across the switch (no reset)', out_s['clock_s'] > s0['clock_s'],
+                 clock=[s0['clock_s'], out_s['clock_s']])
+    record_check('session: EVA names the part the walk was left from by its component ID',
+                 out_s.get('arrived_from', {}).get('node', '').startswith('WF_') and out_s['arrived_from'].get('id') and out_s['arrived_from'].get('perspective') == 'interior',
+                 arrived_from=out_s.get('arrived_from'))
+    t_back = time.monotonic()
+    tap_at(centre(button(s, 'evaops.exit')[2]))
+    s = until(lambda s: scene(s).get('scene') == 'excursion' and button(s, 'exc.eva'), 600)
+    back = wait_sess(lambda s_: s_.get('perspective') == 'interior' and len(s_.get('switches', [])) >= 2, 60)
+    back_seconds = round(time.monotonic() - t_back, 1)
+    need('session: Inside brings the walk back in the same session', s and back, session=back or sess(), seconds=back_seconds)
+    ship = [x for x in back.get('loads', []) if x.get('what') == 'ship']
+    record_check('session: the ship scene is loaded once and reused by every perspective',
+                 len([x for x in ship if not x['reused']]) == 1 and len([x for x in ship if x['reused']]) >= 2, loads=back.get('loads'))
+    record_check('session: the clock is still the same session clock', back['clock_s'] > out_s['clock_s'],
+                 clock=[s0['clock_s'], out_s['clock_s'], back['clock_s']])
+    page.screenshot(out / 'touch_walk_5_inside.png')
+    metrics['session'] = {'outside_s': out_seconds, 'inside_s': back_seconds, 'switches': back.get('switches'), 'loads': back.get('loads'),
+                          'locate_ms': [s0.get('locate_ms'), out_s.get('locate_ms'), back.get('locate_ms')]}
+    tap_at(page.centre_of('#exit'))
+    home = page.wait("location.pathname.endsWith('/interior/') && document.readyState === 'complete' && !!document.querySelector('#wos-bar .wos-nav')", 60)
+    record_check('session: Exit returns to the launcher under the ship line, navigation intact', home, at=page.js('location.pathname'))
+
+
 def run_touch_walk(url, play_release, binary, sandbox, out, record_check, metrics, timeout=150):
     """EXC-001 on an emulated phone (844 x 390 CSS px, DPR 3, landscape): the walk starts as the package's main scene, the
     touch welcome is tapped through, the 1-D stick carries the trainee down the boarding line to the shut outer hatch (the push-off
@@ -730,6 +781,7 @@ def run_touch_walk(url, play_release, binary, sandbox, out, record_check, metric
         s = until(lambda s: s['triggered'][-4:] == ['exc.map', 'exc.view', 'exc.view', 'exc.map'], 20)
         record_check('touch walk: Map and View answer by touch', s, triggered=(s or state()).get('triggered', [])[-4:])
         page.screenshot(out / 'touch_walk_3_after.png')
+        session_leg(page, state, until, button, tap_at, centre, scene, record_check, need, out, metrics)
         errors = [t_ for k, t_ in traffic.since((0, 0))[1] if k in ('error', 'exception') and not t_.startswith('   at:')]
         record_check('touch walk: no engine or script errors', not errors and not traffic.crashed, errors=errors[:5])
         metrics['touch_walk'] = {'seconds': round(time.monotonic() - t_start, 1)}
@@ -1635,6 +1687,43 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                     record_check('first ignition: the page reproduces the study, the shutdown fails and the trip lines stop the drive, no overflow', ok, **(ig or {}))
                 else:
                     record_check('first ignition: the page starts', False)
+            # Engineering · How Wayfarer is built, on the phone (WF-8, #92): the overview reads without WebGL, plays and scrubs by touch, and
+            # the followed part goes from lunar freight to service on the same exported geometry: alone while it is freight, on the
+            # ship built to its step at installation, on the finished ship in service
+            if 'engineering/build/index.html' in release.get('files', {}):
+                page.send('Page.navigate', {'url': url + 'engineering/build/'})
+                def tap(sel):
+                    x, y = page.centre_of(sel)
+                    page.touch('touchStart', [(x, y)]); page.touch('touchEnd', [])
+                    time.sleep(0.3)
+                ready = page.wait("!!(window.buildSeq && document.querySelectorAll('#tstages .tstage').length && document.querySelector('#caption h3'))", 60)
+                text = page.js("(() => ({stages: document.querySelectorAll('#tstages .tstage').length, origins: document.querySelectorAll('#steps .og').length, "
+                               "steps: document.querySelectorAll('#steps .step').length, caption: document.querySelector('#caption h3')?.textContent || ''}))()") if ready else None
+                record_check('build: steps, origins and the followed part read before the 3D view loads', bool(text) and text['stages'] >= 5
+                             and text['origins'] == text['steps'] > 0 and bool(text['caption']), **(text or {}))
+                if ready:
+                    tap('#load')
+                    if page.wait('!!(window.buildSeq && window.buildSeq.ready)', 300):
+                        page.js("(() => { const r = document.querySelector('#scrub'); r.value = '5'; r.dispatchEvent(new Event('input')); })()")
+                        scrub = page.js('window.buildSeq.step()')
+                        placed = page.js("(() => ({unplaced: window.buildSeq.unplaced, shield: window.buildSeq.counts.shield || 0}))()")
+                        record_check('build: every exported part lands in a step', placed['unplaced'] == 0 and placed['shield'] > 0, **placed)
+                        tap('#play'); time.sleep(3.6); played = page.js('window.buildSeq.step()'); tap('#play')
+                        record_check('build: the overview scrubs and plays by touch', scrub != 'spine' and played not in (None, scrub), scrubbed=scrub, played=played)
+                        seen = {}
+                        tap('#tnext')
+                        for sid in ('surface', 'install', 'service'):
+                            if sid != 'surface':
+                                page.js(f"window.buildSeq.trace('{sid}')")
+                            page.frames()
+                            seen[sid] = page.js("(() => ({stage: window.buildSeq.stage(), step: window.buildSeq.step(), parts: window.buildSeq.traceParts(), "
+                                                "shown: window.buildSeq.visibleParts(), overflow: document.documentElement.scrollWidth > innerWidth}))()")
+                            page.screenshot(out / f'phone_build_trace_{sid}.png')
+                        ok = all(v and v['parts'] > 0 and v['shown'] == v['parts'] and not v['overflow'] for v in seen.values()) \
+                            and seen['surface']['stage'] == 'surface' and seen['install']['step'] == 'shield' and seen['service']['stage'] == 'service'
+                        record_check('build: the followed part is shown alone as freight, at its installation step and on the finished ship, no overflow', ok, **seen)
+                    else:
+                        record_check('build: the 3D build sequence loads on the phone', False)
             # Experience · High-G flight: the page's coupled model reproduces the study's scripted runs (lab/studies/fortress-flight), and a
             # visitor flight on the phone ends as the study says: a natural pilot cannot extend the burn at 10 G, the full Burn Stack can
             if 'engineering/flight/index.html' in release.get('files', {}):

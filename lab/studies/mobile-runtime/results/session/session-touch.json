@@ -1,0 +1,244 @@
+{
+ "tag": "session-touch",
+ "switch": "touch",
+ "rounds": 3,
+ "date": "2026-12-12T17:40:39.403Z",
+ "class": "EMU+SW",
+ "profile": "phone 844x390 DPR 3, touch",
+ "overview_wire_mb": 0.159,
+ "cold": {
+  "visit": "cold",
+  "ready_s": 2.921,
+  "control_s": 5.754,
+  "wire_mb": 82.41,
+  "served_from_cache": 0
+ },
+ "after_boarding": {
+  "total_mb": 1026,
+  "renderer_mb": 501
+ },
+ "rounds_detail": [
+  {
+   "round": 1,
+   "outside_s": 3.293,
+   "outside": {
+    "total_mb": 1108,
+    "renderer_mb": 539
+   },
+   "inside_s": 3.599,
+   "inside": {
+    "total_mb": 1100,
+    "renderer_mb": 545
+   }
+  },
+  {
+   "round": 2,
+   "outside_s": 3.632,
+   "outside": {
+    "total_mb": 1107,
+    "renderer_mb": 555
+   },
+   "inside_s": 3.042,
+   "inside": {
+    "total_mb": 1110,
+    "renderer_mb": 563
+   }
+  },
+  {
+   "round": 3,
+   "outside_s": 2.371,
+   "outside": {
+    "total_mb": 1129,
+    "renderer_mb": 572
+   },
+   "inside_s": 2.972,
+   "inside": {
+    "total_mb": 1096,
+    "renderer_mb": 550
+   }
+  }
+ ],
+ "session": {
+  "arrived_from": {
+   "assembly": "SERVICE",
+   "clock_s": 13.73,
+   "distance_m": 3.16,
+   "id": "Ext_EVA_Standoff_Forward_20",
+   "node": "WF_d8b8fbba94aa11be",
+   "perspective": "exterior",
+   "zone": "EXTERIOR"
+  },
+  "clock_s": 14.53,
+  "loads": [
+   {
+    "ms": 77,
+    "reused": false,
+    "what": "manifest"
+   },
+   {
+    "ms": 422,
+    "reused": false,
+    "what": "ship"
+   },
+   {
+    "ms": 0,
+    "reused": true,
+    "what": "ship"
+   },
+   {
+    "ms": 0,
+    "reused": true,
+    "what": "manifest"
+   },
+   {
+    "ms": 0,
+    "reused": true,
+    "what": "manifest"
+   },
+   {
+    "ms": 0,
+    "reused": true,
+    "what": "ship"
+   },
+   {
+    "ms": 0,
+    "reused": true,
+    "what": "ship"
+   },
+   {
+    "ms": 0,
+    "reused": true,
+    "what": "manifest"
+   },
+   {
+    "ms": 0,
+    "reused": true,
+    "what": "manifest"
+   },
+   {
+    "ms": 0,
+    "reused": true,
+    "what": "ship"
+   },
+   {
+    "ms": 0,
+    "reused": true,
+    "what": "ship"
+   },
+   {
+    "ms": 0,
+    "reused": true,
+    "what": "manifest"
+   },
+   {
+    "ms": 0,
+    "reused": true,
+    "what": "manifest"
+   },
+   {
+    "ms": 0,
+    "reused": true,
+    "what": "ship"
+   }
+  ],
+  "locate_ms": 6.3,
+  "parts": 5668,
+  "perspective": "interior",
+  "place": {
+   "assembly": "HABITAT",
+   "clock_s": 14.53,
+   "distance_m": 1.73,
+   "id": "Ring_1_Circ_Light_3_16",
+   "node": "WF_9c964906c0f2dfa0",
+   "perspective": "interior",
+   "zone": "INTERIOR:RING_A"
+  },
+  "restored": false,
+  "schema": 1,
+  "switches": [
+   {
+    "clock_s": 4,
+    "from": "interior",
+    "ms": 458,
+    "to": "exterior"
+   },
+   {
+    "clock_s": 5.47,
+    "from": "exterior",
+    "ms": 291,
+    "to": "interior"
+   },
+   {
+    "clock_s": 7.6,
+    "from": "interior",
+    "ms": 392,
+    "to": "exterior"
+   },
+   {
+    "clock_s": 9.47,
+    "from": "exterior",
+    "ms": 246,
+    "to": "interior"
+   },
+   {
+    "clock_s": 11.73,
+    "from": "interior",
+    "ms": 396,
+    "to": "exterior"
+   },
+   {
+    "clock_s": 13.87,
+    "from": "exterior",
+    "ms": 359,
+    "to": "interior"
+   }
+  ]
+ },
+ "exit": {
+  "at": "/ignition-wayfarer/interior/",
+  "nav": true
+ },
+ "after_exit": {
+  "total_mb": 652,
+  "renderer_mb": 435
+ },
+ "repeat": {
+  "visit": "repeat",
+  "ready_s": 1.385,
+  "control_s": 3.879,
+  "wire_mb": 0,
+  "served_from_cache": 0
+ },
+ "repeat_session": {
+  "arrived_from": {},
+  "clock_s": 16.67,
+  "loads": [
+   {
+    "ms": 45,
+    "reused": false,
+    "what": "manifest"
+   },
+   {
+    "ms": 226,
+    "reused": false,
+    "what": "ship"
+   }
+  ],
+  "locate_ms": 3.8,
+  "parts": 5668,
+  "perspective": "interior",
+  "place": {
+   "assembly": "HABITAT",
+   "clock_s": 16.67,
+   "distance_m": 0.66,
+   "id": "Burn_Couch_2",
+   "node": "WF_f67ec5a0607c972f",
+   "perspective": "interior",
+   "zone": "INTERIOR:RING_A"
+  },
+  "restored": true,
+  "schema": 1,
+  "switches": []
+ },
+ "console_errors": []
+}
