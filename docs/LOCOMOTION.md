@@ -131,15 +131,15 @@ the ship session (`WfSession.inspection`, kept in the page's session store) acro
 stamped with the one session clock: select, suit up, go outside, hand control to the drone, observe, take control back, recover the
 drone, re-enter. SIMULATION_ONLY (FLIGHT_EVA is HOLD, 45 O-07); the task, the suit-up point and the finding are PROTOTYPE.
 
-- **Target.** The Brow panel fixture (EVA package `ship.shield.fixtures`) nearest the EVA hatch handhold whose straight drone leg from
-  the hatch to its stand-off (1.6 m aft of it: the Brow is serviced only from aft) clears every Brow truss member by 0.6 m plus the
+- **Target.** The Bow Shield panel fixture (EVA package `ship.shield.fixtures`) nearest the EVA hatch handhold whose straight drone leg from
+  the hatch to its stand-off (1.6 m aft of it: the Bow Shield is serviced only from aft) clears every Bow Shield truss member by 0.6 m plus the
   member radius. Pure geometry from the package, so both perspectives name the same fixture.
 - **Walk.** Use at the work station after check-in selects it ("Use · select inspection"). The suit rack is the trunk's EVA airlock
   connector (`Crew_Connector_Airlock_EVA`, yellow tag), worked held on the rail at the trunk's forward node, within 3.5 m of it along
   the trunk (PROTOTYPE): Use suits up, Use again goes outside.
 - **Outside.** EVA Operations opens at the hatch handhold with the drone docked on the suit; the card names the next step and the
   target's range. Drone (touch "Drone") hands the stick over, Undock releases it, the visitor flies it to the yellow-tagged fixture and
-  Use observes it with the sensor nose (within 2.5 m and 20°, as every Brow inspection). Only the selected fixture counts; the result
+  Use observes it with the sensor nose (within 2.5 m and 20°, as every Bow Shield inspection). Only the selected fixture counts; the result
   names it and the exported fixture set it lies on by manifest component ID (`WfSession.part_at`, the `Brow_Panel_Fixtures_*`
   part whose bounds hold the point; for fixture 18 `Brow_Panel_Fixtures_02`, FORWARD_SHIELD), the range, the angle off the nose, the ship
   time and a visual finding. Astronaut takes control back, Dock sends the drone home on its docking autopilot (the touch recovery), and
@@ -173,7 +173,7 @@ session store's JSON round trip, and the work station shows it after re-entry.
   plate with the legs (0.30 m/s, the same push as at a hold). From then on everything is the existing EVA physics: thrusters and gas,
   holds, tether, drone, rescue. V again re-arms the pads; drifting slowly back onto the plate they catch.
 - **The walkway.** A ferritic steel plate bonded to the hull collar (the collar skin is not magnetic): x 128.6–138.2 m, 18–30° round
-  the hull from the rail line, 3 mm. It clears the airlock fitting, ends before the Brow truss (x 138.7 m) and lies outside every
+  the hull from the rail line, 3 mm. It clears the airlock fitting, ends before the Bow Shield truss (x 138.7 m) and lies outside every
   keep-out (`tests/test_eva_ops.py MagneticWalkway`). The runtime draws it (grey plate, yellow edge band); it is not in the engineering model.
 - **Suit clips** (`eva_suit.py`, `[mag_gait]` in `data/eva_suit.toml`): eva_mag_stand, eva_mag_walk (root motion, 0.24 m/s, 0.30 m
   steps, 45 mm lift), eva_mag_attach, eva_mag_release, eva_float. Pressure coverage and suit mobility pass for all of them

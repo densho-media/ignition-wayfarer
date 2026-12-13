@@ -87,7 +87,7 @@ function build() {
   parts.tankMat = mat(0x7fa8d8, 0.85); parts.tanks = new THREE.Group();
   for (const v of G.vessels) { const a = v.az * Math.PI / 180; parts.tanks.add(cyl(v.a, v.x[0], v.x[1], parts.tankMat, v.R * Math.cos(a), v.R * Math.sin(a), 20)); }
   root.add(parts.tanks);
-  // Brow
+  // Bow Shield (Brow)
   const brow = cyl(G.brow_r, G.brow_x[0], G.brow_x[1], mat(COL.neutral, 0.5), 0, 0, 48); root.add(brow);
   // drive: four nozzles aft
   parts.driveMat = mat(0xd2553c); parts.drive = new THREE.Group();

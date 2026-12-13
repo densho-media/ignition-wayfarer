@@ -150,8 +150,8 @@ def ship(s):
                             spine_end_x=st['spine_end'], hub_r=st['hub_r'], lance=dict(x0=st['face'], x1=st['lance_tip'], r0=p['lance_base_radius_m'],
                                                                                      r1=p['lance_tip_radius_m']),
                             truss_member_radius_m=t['member_radius'], truss_segments=segs, fixtures=fixtures,
-                            fixture_status='S04 Brow panel handling fixtures on the skin aft face (forward_shield.brow_panel_fixtures, PROTOTYPE)',
-                            service_rule='Brow service only from the protected aft side (14 regenerative_brow, 50!AG-A02); the ram face is never a work site'),
+                            fixture_status='S04 Bow Shield panel handling fixtures on the skin aft face (forward_shield.brow_panel_fixtures, PROTOTYPE)',
+                            service_rule='Bow Shield service only from the protected aft side (14 regenerative_brow, 50!AG-A02); the ram face is never a work site'),
                 route=route)
 
 
@@ -174,7 +174,7 @@ def hazards(rig, sh, route):
                             label='EYE optics: sensitive, keep plumes and hands off'))
     L = sh['shield']['lance']
     out.append(dict(id='DUST_LANCE', kind='cylinder_x', x0=L['x0'], x1=L['x1'], r=L['r0']+1.0, label='Dust Lance and field zone: keep out'))
-    out.append(dict(id='RAM_FACE', kind='ahead_of_face', label='Brow ram face: exposed to incoming dust in flight; training simulation only',
+    out.append(dict(id='RAM_FACE', kind='ahead_of_face', label='Bow Shield ram face: exposed to incoming dust in flight; training simulation only',
                     operational=False))
     th = next(a for a in rig['anchors'] if a['name'] == 'WF_SIM_THRUST_CENTER')['position_m'][0]
     out.append(dict(id='DRIVE_PLUME', kind='behind_x', x=th-8.0, label='Drive exhaust: lethal, keep out'))

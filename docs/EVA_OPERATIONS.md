@@ -11,7 +11,7 @@ physics while the other is controlled, and switching control resets nothing. It 
   It starts standing on the magnetic training walkway (LOCO-002, [LOCOMOTION.md](LOCOMOTION.md)); `#exterior-hatch` (`-- --hatch`)
   starts in free exploration at the hatch, and **F4** (or `#exterior-first-flight`) starts the guided First Flight.
 - Package: `data/simulations/wf_eva_ops.json` (contract `wf_eva_ops v1`), written by `src/wayfarer/eva_ops.py` from the canonical EVA
-  system (`data/eva_suit.toml`, `data/eva_drone.toml`, `validation/eva_system.py` and its `runtime_layout`), the Brow
+  system (`data/eva_suit.toml`, `data/eva_drone.toml`, `validation/eva_system.py` and its `runtime_layout`), the Bow Shield
   (`forward_shield.py`), the training route (`eva_route.py`), the rig (`wf_sim_rig.json`) and the operations choices in
   `data/eva_ops.toml` (all PROTOTYPE). Godot computes no spacecraft geometry and no nozzle layout.
 
@@ -19,7 +19,7 @@ physics while the other is controlled, and switching control resets nothing. It 
 
 - **Frame.** The ship frame of the rig (`dynamics`, `WfFrameField` SHIP): weightless with the drive off (DRIFT, rig mode EVA, 0 g), or
   the burn presets, which are training only: **BURN_HP** at the rig's HIGH_POWER demonstration bound (1.5 g) and **BURNBROW_11** at
-  1.1 g. Under a burn the astronaut stands on the Brow's ram face. Cold gas cannot lift the pair: about 1900 N of weight against about
+  1.1 g. Under a burn the astronaut stands on the Bow Shield's ram face. Cold gas cannot lift the pair: about 1900 N of weight against about
   18 N of thrust.
 - **Bodies.** Each body is a `WfEvaBody` (a `WfFreeBody`: Jolt for contact only, no gravity, no damping). The origin sits at the mass
   centre. Mass is the dry mass plus the gas carried. The inertia tensor comes from `eva_system.drone_inertia` for the drone and a box
@@ -43,7 +43,7 @@ physics while the other is controlled, and switching control resets nothing. It 
 - **Modes.** In **MANUAL**, the keys are direct body-axis thrust and torque. **ASSISTED** adds the flight software: rate damping,
   attitude hold, brake and position hold. All four fire the same valves and use gas. Nothing is damped unless gas is spent to damp it.
 - **Contact.** The colliders come from the package, never from the visual mesh:
-  - the hull collar, the Brow's front, aft face and rim, its 412 truss members (as capsules) and the Dust Lance;
+  - the hull collar, the Bow Shield's front, aft face and rim, its 412 truss members (as capsules) and the Dust Lance;
   - the airlock fitting, the rail, the station rack.
 
   Standing exists only when the apparent acceleration presses the body into a surface. Walking is a friction-limited foot force, not
@@ -86,7 +86,7 @@ station socket) and RESCUE.
 - **Manipulators.** The arms deploy in 2 s. The arm B gripper picks up, carries, releases and re-grips a cartridge, which keeps the
   drone's velocity when released.
 - **Transit.** Transits fly at the economy speed of 0.3 m/s. The drone never builds more speed than its gas can take off twice, with
-  the nozzle losses included. A ray look-ahead puts in a detour waypoint before the Brow, the truss or the hull.
+  the nozzle losses included. A ray look-ahead puts in a detour waypoint before the Bow Shield, the truss or the hull.
 - **Rescue state machine.** The astronaut presses Q to request it. The drone then:
   1. Checks its gas, the cartridges and the astronaut's speed.
   2. Chooses one of two plans:
@@ -115,7 +115,7 @@ station socket) and RESCUE.
 - **EVA — First Flight (F4).** Eight stages that advance on the scene's real state, never on a timer:
   1. Preparation.
   2. Surface: tether, then hand over hand to the forward hold.
-  3. Free flight to a Brow aft-face fixture.
+  3. Free flight to a Bow Shield aft-face fixture.
   4. Drone deployment.
   5. Drone flight and inspection.
   6. Propellant: back within 3 m on ≤ 0.20 kg.

@@ -10,6 +10,8 @@ import json
 import shutil
 from html import escape as esc
 
+import shield_terms
+
 HEAD = '''
 <link rel="stylesheet" href="../ignition.css">
 <link rel="stylesheet" href="../mission.css">
@@ -59,12 +61,14 @@ def films(e, out_dir):
     if not cards:
         return ''
     return (f'<section id="films"><h2>The leg as a film</h2><p>{st("CANDIDATE")} Both films play the reference leg of this page on the same rows; neither adds a number. '
-            f'{st("ILLUSTRATIVE")} Dust, plume looks and the cyan protective spread are drawn, not simulated; time is compressed.</p>'
+            f'{st("ILLUSTRATIVE")} Dust, plume looks and the cyan protective spread are drawn, not simulated; time is compressed. '
+            f'The films were made before the shield names changed: their captions say Brow for the Bow Shield.</p>'
             f'<div class="mr-films">{cards}</div></section>')
 
 
 def build(e, d, out_dir, revision, built, page):
     out_dir.mkdir(parents=True, exist_ok=True)
+    d = shield_terms.apply(d)                      # lab sentences under the current shield names (#77)
     keep = ('study', 'status', 'contract', 'inputs_hash', 'model_base', 'sources', 'assumptions', 'drive', 'ship', 'enums', 'exposure_keys',
             'exposure_labels', 'target_events', 'scenarios', 'headline')
     (out_dir / 'mission.json').write_text(json.dumps({k: d[k] for k in keep}, separators=(',', ':')))
@@ -144,15 +148,15 @@ above the dry mass. That is a single-leg figure, not a reserve.</p>
 {num(cmp.get("brake_days_wide", 0), 1)} days. DPA-3 sized the turret arm at the braking start ({cmp.get("brake_start_g_wide", 0):.3f} g); at the verified rating it is
 {ref["brake"]["a_start_g"]:.3f} g, so those loads are bounding.</p></details></section>
 <section id="dust"><h2>Dust met on the way</h2>
-<p>{st("PHYSICS")} Expected numbers of grains that would breach each face, from the dust-impacts environment through the DPA-1 faces: bare 5 mm faces, the Brow behind
+<p>{st("PHYSICS")} Expected numbers of grains that would breach each face, from the dust-impacts environment through the DPA-1 faces: bare 5 mm faces, the Bow Shield behind
 its 2 m stand-off, and no credit for any field or plume. The design rule is {d["target_events"]:g} per mission. The small figures give the LOW to HIGH dust bracket.</p>
 <div class="scroll" tabindex="0"><table class="mr-dust"><thead><tr><th scope="col">Scenario (NOMINAL dust)</th>{dust_head}</tr></thead><tbody>{dust_rows}</tbody></table></div>
 <ul><li>{st("PHYSICS")} Braking lasts longer at the verified rating, so the engine fronts and stern disc take about twice DPA-1's counts:
 {cnt(ref["exposure"]["engine_fronts"])} and {cnt(ref["exposure"]["stern_disc"])} on the reference leg, braking far out at about 270–324 AU.
 Braking inbound through the Kuiper belt raises that to {cnt(sc["inbound"]["summary"]["exposure"]["engine_fronts"])} and {cnt(sc["inbound"]["summary"]["exposure"]["stern_disc"])}.
 The shortest leg stops inside the belt: {cnt(sc["short"]["summary"]["exposure"]["engine_fronts"])} and {cnt(sc["short"]["summary"]["exposure"]["stern_disc"])}.</li>
-<li>{st("OPEN")} The bow-first Brow count ({cnt(ref["exposure"]["brow"])}) is the existing gap of the dust-impacts study: grains above about 7 µg defeat the 2 m stand-off. It stays open; this replay does not change it
-and does not show that the Brow stops these grains.</li>
+<li>{st("OPEN")} The bow-first Bow Shield count ({cnt(ref["exposure"]["brow"])}) is the existing gap of the dust-impacts study: grains above about 7 µg defeat the 2 m stand-off. It stays open; this replay does not change it
+and does not show that the Bow Shield stops these grains.</li>
 <li>{st("CANDIDATE")} Engine out keeps the thrust: at the verified rating one diagonal pair at {100 * 2 * dr["cap_power_share"]:.0f} % power carries the whole flow, so the
 braking time and the dust count stay the same. Only the plume cover halves, and that cover is credited zero anyway.</li>
 <li>{st("CANDIDATE")} In the power loss ship-wide power is out for {A["power_loss_h"]["value"]:g} h. The first pair then recharges its seed fields, so the ship falls engine
@@ -168,15 +172,16 @@ replay does not change that. It does not claim reserves or qualification.</li>
 <li><b>Frame of reference.</b> {esc(A["frame"]["why"])}. The Sun's gravity (escape speed 42 km/s at 1 AU) and Earth's 30 km/s orbit change the cruise speed by under 1 %
 and are left out. The path is radial; the end point at {num(A["reference_end_au"]["value"], 0)} AU is a comparison distance, not a destination.</li>
 <li><b>Three directions.</b> The body axis points to the bow. Thrust on the ship always points along it. The velocity, and the incoming dust with it, points along the
-bow before the flip and along the stern after it. The Brow does not lead after the flip.</li>
+bow before the flip and along the stern after it. The Bow Shield does not lead after the flip.</li>
 <li><b>Candidate hardware.</b> The L4 carriage (DPA-2), the EYE turrets and the stern Lance (DPA-3) are candidates. Their timings and interlocks are the
-ones those studies set, and the replay checks every interlock on every row. The production model still has the narrow engines, the Brow wells and no stern Lance.</li>
+ones those studies set, and the replay checks every interlock on every row. The production model still has the narrow engines, the Bow Shield's EYE wells and no stern Lance.</li>
 <li><b>Open.</b> The stroke-to-angle field solve; plume wings, glare and heating on the stern; FD-DPA-P effectiveness; Lance field strength and stored energy
 (OD-018); passive stern protection mass; Fortress-F or a re-sized structure above 21.77 MN (SR-22-1).</li></ul>
 <details><summary>Assumptions of this replay</summary><div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Name</th><th scope="col">Value</th><th scope="col">Why</th></tr></thead>
 <tbody>{assumptions}</tbody></table></div></details>
 <details><summary>Released values it rests on</summary><div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Name</th><th scope="col">Value</th><th scope="col">Source</th></tr></thead>
-<tbody>{sources}</tbody></table></div></details></section>
+<tbody>{sources}</tbody></table></div></details>
+{shield_terms.legend_html(esc)}</section>
 <section id="export"><h2>Timeline export</h2>
 <p>The same clock drives both films (DPA-5 and #59). Its export holds the reference scenario's protection state on the display clock, four keyframes per display
 second, with the knots that map display seconds to mission time: <a href="{REPO}lab/studies/mission-replay/results/dpa4_film.json" rel="noopener">dpa4_film.json</a>.

@@ -131,7 +131,7 @@ func refresh() -> void:
 		var b := s.boots
 		lines.append("Mag boots %s · L %s · R %s%s%s" % ["ON" if b.armed else "OFF", b.state_name(0), b.state_name(1),
 			" · SLIPPING" if b.slipping else "", (" · " + b.blocked) if b.blocked != "" else ""])
-	lines.append("Hatch %.1f m · Brow aft face %.1f m" % [s.global_position.distance_to(ops.world.hatch), maxf(0.0, ops.world.face_x(ops.world.radius_of(s.global_position)) - 0.1 - s.global_position.x)])
+	lines.append("Hatch %.1f m · Bow Shield aft face %.1f m" % [s.global_position.distance_to(ops.world.hatch), maxf(0.0, ops.world.face_x(ops.world.radius_of(s.global_position)) - 0.1 - s.global_position.x)])
 	if s.gas_short:
 		lines.append("!! THRUSTERS STARVED: no gas in the feed")
 	left.text = "\n".join(lines)

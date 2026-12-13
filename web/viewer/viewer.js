@@ -306,6 +306,9 @@ function pruneMissing() {
 const pretty = name => name.replace(/^Assembly_/, '').replace(/[._]?\d{3}$/, '').split('_')
   .map((w, i) => i ? w.toLowerCase() : w[0] + w.slice(1).toLowerCase()).join(' ');
 
+// Stable identifiers keep the earlier word "brow"; the pick box names the part by its current name too (issue #77).
+const shieldName = id => /^brow_/.test(id || '') ? `${id} (Bow Shield)` : id;
+
 function targetName(kind, id) {
   if (kind === 'assembly') return pretty(id);
   if (kind === 'group') {             // WF.RADIATOR.01 -> Radiator 01, WF.DRIVE.NODE.DRIVE_NOZZLE_1 -> Drive nozzle 1
@@ -348,10 +351,10 @@ function showPick() {
   const [component, kind, canon, geometry] = labels[r.id] || [r.id, '', '', ''];
   pickBox.innerHTML = '';
   const title = document.createElement('b');
-  title.textContent = component;
+  title.textContent = shieldName(component);
   const info = document.createElement('span');
   const sub = holo ? classOf(r.id).sub : null;
-  info.textContent = [pretty(r.assembly), r.group && targetName('group', r.group), kind, canon && `canon ${canon}`, geometry && `geometry ${geometry}`,
+  info.textContent = [pretty(r.assembly), r.group && targetName('group', r.group), shieldName(kind), canon && `canon ${canon}`, geometry && `geometry ${geometry}`,
                       sub && `${sub.id} ${sub.name} (overlay colour)`, r.res && `shown ${r.res.state.toLowerCase()} (${r.res.why})`]
     .filter(Boolean).join(' · ');
   const scopes = document.createElement('div');

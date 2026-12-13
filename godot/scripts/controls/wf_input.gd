@@ -266,7 +266,7 @@ const SCENE_ACTIONS := [
 		["evaops.assist", "Manual / assisted", [KEY_M], "EVA Operations: switch between manual and assisted flight control.", [], "press"],
 		["evaops.att_hold", "Attitude hold", [KEY_H], "EVA Operations (assisted): attitude hold on or off.", [], "press"],
 		["evaops.pos_hold", "Position hold", [KEY_P], "EVA Operations (assisted): keep station here (uses gas).", [], "press"],
-		["evaops.grab", "Grab / release hold", [KEY_G], "EVA Operations: grip the hold in reach or let go (rail anchor, Brow fixture, station).", [], "press"],
+		["evaops.grab", "Grab / release hold", [KEY_G], "EVA Operations: grip the hold in reach or let go (rail anchor, Bow Shield fixture, station).", [], "press"],
 		["evaops.tether", "Clip / unclip tether", [KEY_T], "EVA Operations: clip the tether to the anchor in reach, or unclip it.", [], "press"],
 		["evaops.push", "Push off", [KEY_SPACE], "EVA Operations: push off the hold you grip, along your view; on magnetic boots, release them and push off the walkway with the legs.", [], "press"],
 		["evaops.boots", "Magnetic boots", [KEY_V], "EVA Operations: switch the boot magnets on (they attach on the walkway) or off (release, float free). PROTOTYPE, training only.", [], "press",

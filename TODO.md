@@ -43,10 +43,10 @@ close-up, regression check, MODEL/TODO and Model Status update.
   sectors by one definition `rb_fitout` BUILT, owner review); S7 waits on engineering releases. **Owner review:** the ram-face look and the wear layer (P4-LOCKED (b), P4-STATE) with the other candidates. Every new asset
   stays `L4_VISUAL_CANDIDATE` until the owner reviews it; nothing reaches `main` without the owner's squash approval.
   **Done when:** the plan's S11 whole-ship review is accepted by the owner.
-- [ ] **FSH — Fractal shielding on the Brow's ram faces (user brief 2026-10-27), BUILT as shading, on main (owner squash 2026-10-29).** The
+- [ ] **FSH — Fractal shielding on the Bow Shield's ram faces (user brief 2026-10-27), BUILT as shading, on main (owner squash 2026-10-29).** The
   hexagonal plate and Sierpiński pattern (`[production.exterior.fractal_shield]`, docs/MODEL.md) replaces the S9 running-bond ram tiles by
   default in the Blender grammar look, the walk and Explore Ship. **Open:** `runtime-check excursion`, the Blender grammar stills
-  (`p4_review.py` ram_face, ram_close) and a desktop-GPU frame-time comparison of the Brow view with `pattern` fractal_hex against running_bond.
+  (`p4_review.py` ram_face, ram_close) and a desktop-GPU frame-time comparison of the Bow Shield view with `pattern` fractal_hex against running_bond.
 - [ ] **FSE — Forward shield and EYE refinement, remainder (built and squashed 2026-11-03; docs/MODEL.md "Bumper facing and EYE well
   hardware", evidence `references/evidence/forward_shield_eye.json`).** **Open:** `runtime-export` (the Godot fractal shader now lands on
   the plates; the backing is plain); plate/layer material, thickness and
@@ -63,7 +63,7 @@ close-up, regression check, MODEL/TODO and Model Status update.
   **Done when:** the owner has accepted or replaced the candidates.
 
 - [ ] **M8 — Exterior production identity. M8.2 BUILT 2026-10-24 (Phase 4 S3, the owner's REVISE of M8.1), awaiting owner review.** The accepted M7 standard on the
-  exterior as `[production.m8]` (its own switch and maturity). M8.1: the Brow aft face (`M8.BROW.AFT`) and the Aegis Crown rim
+  exterior as `[production.m8]` (its own switch and maturity). M8.1: the Bow Shield aft face (`M8.BROW.AFT`) and the Aegis Crown rim
   (`M8.CROWN.RIM`, all 12 bays after bay 1 passed its gates), all `L4_VISUAL_CANDIDATE`. Report and evidence:
   [M8_EXTERIOR_2026-10-20](references/M8_EXTERIOR_2026-10-20.md) (off-diff empty, 0 BVH clashes, r 45.0043 m, runtime-export 31/31,
   exterior +0.22 ms within noise; stills `runs/20261020T1445Z-m8-stills`).
@@ -138,7 +138,7 @@ close-up, regression check, MODEL/TODO and Model Status update.
   set. Remaining: the owner's review. The COAST exposure stays the owner's call (C01).
 - [ ] **Exterior production refinement (2026-11-01).** Built on `claude/project-thread-sogbnr`: the bulkhead construction, the three hero
   cameras and the production families (docs/MODEL.md "Radiator zoning", "Hero cameras", S9). Left: the owner's review; then the next
-  milestone: ring-exterior bearing and transfer hardware close-ups, Brow panel mounting and EYE shutters in the hero views, nozzle and coil
+  milestone: ring-exterior bearing and transfer hardware close-ups, Bow Shield panel mounting and EYE shutters in the hero views, nozzle and coil
   housing detail, tank dome closeouts and inspection ports, the First Ignition
   sequence on CAM_HERO_PROPULSION.
 - [ ] **Thermal bulkhead mechanisms: follow-ups.** The gates, doors, bridge rail, interlock and panel mounts are built (docs/MODEL.md
@@ -148,12 +148,12 @@ close-up, regression check, MODEL/TODO and Model Status update.
 - [ ] **S04 — Construction detail across the remaining ship (M4 method).** Casing and access panels, drive section, thrust ring and
   nozzles, shield assemblies, internal framing and equipment mounts; L2 → L3 → L4 per assembly.
   Slice 1 built 2026-10-18 (`casing_panels.py`, `[casing_panels]`): aft body casing joint straps at the frame stations, longitudinal
-  straps and access panels beside the keel lanes, screened. Slice 2 (`forward_shield.brow_panel_joints`): the Brow's replaceable-panel
+  straps and access panels beside the keel lanes, screened. Slice 2 (`forward_shield.brow_panel_joints`): the Bow Shield's replaceable-panel
   joints on the skin's aft face (owner allowance 15!G202). Slice 3: forward collar straps broken round its openings and aids. Slice 4: thrust-ring node diaphragm plates. Left: drive section (physics-locked
   magnetic nozzles, Q40: no validated shell to detail), thrust ring and nozzles, further shield
   assemblies, internal framing and equipment mounts. Slice 5 (2026-10-30): cryocoolers on every fuel station and lobe hangers to the
   frames (S01). Slice 6 (2026-10-30): internal ring frames in the body module gaps, utility-frame beams (equipment mounts) and the
-  thrust ring's bay splice sleeves. Slice 7 (2026-10-31): two handling fixtures on every replaceable Brow panel (`brow_panel_fixtures`).
+  thrust ring's bay splice sleeves. Slice 7 (2026-10-31): two handling fixtures on every replaceable Bow Shield panel (`brow_panel_fixtures`).
   Left: drive section (physics-locked), nozzles; further shield detail only where a function needs it.
   Nozzle construction slice (2026-11-02, owner-approved; evidence references/evidence/propulsion_detail.json): segmented warm coil casings,
   handling posts, strike-module inspection covers, per-nozzle service header and umbilical to the thrust hub, pin-jointed pickup lugs
@@ -313,7 +313,7 @@ production check reports it. None is silently accepted, and none changes canon o
       future alternative. OD4: IVA suit family (no PLSS, >= 60 min breathing and bounded vacuum exposure, passage circle <= 0.80 m,
       donning < 2 min, never EVA-qualified); suit pattern and sizing, glove dexterity, leak rate and casualty transfer (RESCUE blocked at
       the 0.90 m ring-B port) are human-systems development items.
-- [ ] **Brow and guide-plane displacement (PSA P3 note).** The 412 mm was the farm forward guide plane (X 190.28) binned as Brow; the Brow moves
+- [ ] **Bow Shield and guide-plane displacement (PSA P3 note).** The 412 mm was the farm forward guide plane (X 190.28) binned as Bow Shield; the Bow Shield moves
       ~160 mm aft at departure, tilt 0.04 deg steady / 0.3 deg engine-out. Function limits agreed as PROTOTYPE; open: Eye jitter under TVC (IV.4),
       shutdown profile (IV.4), IMU + star-tracker co-mount plate at the bending node (WSI to place).
 - [ ] **PSA Phase IV return (c089494, 2026-12-03).** Taken into the hardened WSI-1.0: robust target lambda >= 2.2 / f1 >= 0.105 and the
@@ -662,7 +662,7 @@ the Drive owner rows (FD-B07) keep r4 / B_array 8 m and stay as they are (user 2
   hand-off station, a parked raceway sled on two captured rails along the aft leg, the hull-side service station; the hand-off margins
   are positive at r30 (carrier 0.33 m, sled 1.50 m). A second crawler on the same DS-10 track stays the stranded-sled recovery (15!C191).
   **Open:** the in-well carrier and hatch, rail supports, mass, tow load, latches and the flight-time safe state (owner gates).
-  The Brow closure candidate (H05) would retire this path with the wells.
+  The Bow Shield closure candidate (H05) would retire this path with the wells.
 
 - [ ] **H03 — Review/publish the r24 variant and apply any geometry release. AFTER H02.** For a requested r24 showing, run its full
   geometry gate and runtime export as a labelled study. Change the default only after coupled Eye 02 + S&E 14 / mass / optics release.
@@ -677,9 +677,9 @@ the Drive owner rows (FD-B07) keep r4 / B_array 8 m and stay as they are (user 2
   **Done when:** accepted scenarios replay source-bound states and failures; engaged beams only with an engaged case, no invented
   effectiveness/range. Review physical/explainer views and closed/shutter/jam behavior together.
 
-- [ ] **H05 — Replace the Brow EYE telescopes with the deployable turrets. CANDIDATE (DPA-6, #51); OWNER.** The author wants the DPA-3
-  turrets (`lab/variants/eye-lance-modes`) to replace, not duplicate, the four Brow-well telescopes. `lab/variants/brow-eye-closure`
-  generates the closed Brow with the production forward generator (288 parts out, 52 in, 11 replaced; ram-face open share 1.52 % to
+- [ ] **H05 — Replace the Bow Shield EYE telescopes with the deployable turrets. CANDIDATE (DPA-6, #51); OWNER.** The author wants the DPA-3
+  turrets (`lab/variants/eye-lance-modes`) to replace, not duplicate, the four Bow Shield-well telescopes. `lab/variants/brow-eye-closure`
+  generates the closed Bow Shield with the production forward generator (288 parts out, 52 in, 11 replaced; ram-face open share 1.52 % to
   0.42 %; turret sweep 0.888 m; -0.8 to +15.6 t against production, optics counted once) and lists the production footprint.
   **Open:** owner decisions B1-B5 (closure, EYE canon move in the owner workbooks, observation rule, turret-head service, release);
   turret optics mass, FOV and pointing; then one protected-path production change with the full pipeline. Packet:

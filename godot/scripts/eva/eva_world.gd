@@ -123,7 +123,7 @@ func build(p: Dictionary) -> void:
 			"label": {"airlock": "EVA hatch handhold", "rail_mid": "Rail handhold (mid)", "aft_hold": "Aft rail handhold", "forward_hold": "Forward rail handhold"}.get(k, k)})
 	for i in s["fixtures"].size():
 		holds.append({"id": "BROW_FIX_%03d" % i, "p": WfEvaPkg.v(s["fixtures"][i]), "kind": "brow_fixture",
-			"label": "Brow panel fixture %d (aft face)" % i})
+			"label": "Bow Shield panel fixture %d (aft face)" % i})
 	for h in holds:
 		_marker(h["p"], 0.05 if h["kind"] == "brow_fixture" else 0.07)
 	# ---- the EVA equipment station beside the hatch: cartridge rack and drone service socket

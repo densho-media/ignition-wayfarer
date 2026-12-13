@@ -131,7 +131,7 @@ All three experiences are REP_PROXY, SIMULATION_ONLY representations of one ship
 | --- | --- | --- |
 | **Engineering viewer** | complete visibility of the model, faithful geometry, stable selection and picking, readable materials and annotations, consistent hologram and ghost states, responsive camera, efficient repeated geometry | whole ship (side, top, three-quarter), the aft cluster, an engine drawer; each style (Standard, Subsystems, Engine holo, Hybrid); a pick, a hide, a focus |
 | **Interior walk** | convincing human-scale materials, atmospheric but readable lighting, plausible construction, spatial orientation, smooth movement and gravity transitions | station boarding line, spine corridor, a hub transfer, a ring A sector at eye height, a ring B sector |
-| **Exterior EVA** | strong silhouette, realistic light response on metal, coatings and radiators, detail that holds at each viewing distance, clear component identity, convincing scale, smooth flight around the whole ship | the hatch at suit distance, the Brow and ram faces, a radiator blade root, the propulsion cluster, a whole-ship view from the drone |
+| **Exterior EVA** | strong silhouette, realistic light response on metal, coatings and radiators, detail that holds at each viewing distance, clear component identity, convincing scale, smooth flight around the whole ship | the hatch at suit distance, the Bow Shield and ram faces, a radiator blade root, the propulsion cluster, a whole-ship view from the drone |
 
 Rules for every review:
 - Screenshots or an interactive session at the named views (§9.2), before and after, at the same resolution. Automated checks prove

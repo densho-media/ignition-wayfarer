@@ -1,5 +1,5 @@
 // Engineering · Dust: what hits at speed (tools/story.py writes engineering/dust/ and its dust.json from the dust-impacts study).
-// Three views of one open problem. One grain: a grain strikes the Brow stack (sacrificial disruptor layer, the 2.0 m stand-off, the
+// Three views of one open problem. One grain: a grain strikes the Bow Shield stack (sacrificial disruptor layer, the 2.0 m stand-off, the
 // shield skin) twice with one camera, on the left at 7 km/s where shields are tested, on the right at the visitor's speed. The trip:
 // a schematic Wayfarer flies the Vertex research mission through the T02 dust environment, bow first while accelerating and engine
 // first while braking. Your shield: the same trip with the visitor's stand-offs and attitude accuracy. The page computes no new
@@ -193,7 +193,7 @@ function buildGrain() {
   const plate = (t, c, r) => new THREE.Mesh(new THREE.BoxGeometry(t, P, Z1 - Z0).translate(0, 0, (Z0 + Z1) / 2), plateMaterial(c, r));
   G.wall = plate(0.06, 0x6b7480, 0.55); s.add(G.wall);
   G.bump = plate(0.035, 0xa08a55, 0.7); G.bump.position.x = S; s.add(G.bump);
-  // the plates' edges and the stand-off rails, so the stack reads as a section of the Brow
+  // the plates' edges and the stand-off rails, so the stack reads as a section of the Bow Shield
   const rail = new THREE.MeshStandardMaterial({ color: 0x39404a, metalness: 0.6, roughness: 0.5 });
   for (const [y, z] of [[-P / 2, Z0], [-P / 2, Z1], [P / 2, Z0], [P / 2, Z1]]) {
     const r = new THREE.Mesh(new THREE.BoxGeometry(S, 0.05, 0.05), rail); r.position.set(S / 2, y, z); s.add(r);
@@ -279,7 +279,7 @@ function buildTrip() {
   lights(s, 400, 1.2);
   const ship = new THREE.Group(); s.add(ship); TR.ship = ship;
   const metal = (c, r = 0.5, m = 0.5) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m });
-  // the Brow: flat hub to r 7.4 m at x 122.5, cone to r 45 m at x 119.5, a conical truss behind it (MODEL.md, Forward defense)
+  // the Bow Shield (Brow): flat hub to r 7.4 m at x 122.5, cone to r 45 m at x 119.5, a conical truss behind it (MODEL.md, Forward defense)
   const lathe = new THREE.LatheGeometry([new THREE.Vector2(0.01, 122.5), new THREE.Vector2(7.4, 122.5), new THREE.Vector2(45, 119.5), new THREE.Vector2(45, 116.4),
     new THREE.Vector2(7, 112), new THREE.Vector2(0.01, 112)].map(p => new THREE.Vector2(p.x, p.y)), 72);
   lathe.rotateZ(-Math.PI / 2);
@@ -505,10 +505,10 @@ function paintHud(info) {
   } else if (info) {
     const ix = TRIP.ix, a = info.row, sc = TRIP.scale;
     const cum = k => tripValue(`cum_${k}`, u) * sc[k];
-    const lead = a[ix.orient] === 'BOW_FIRST' ? 'the Brow' : a[ix.orient] === 'ENGINE_FIRST' ? 'engine fronts' : 'the side';
+    const lead = a[ix.orient] === 'BOW_FIRST' ? 'the Bow Shield' : a[ix.orient] === 'ENGINE_FIRST' ? 'engine fronts' : 'the side';
     hud.innerHTML = row('Mission day', `${Math.round(info.day).toLocaleString('en')}`, a[ix.phase]) + row('Speed', KMS(info.v), `${sig(100 * info.v / K.c, 2)} % of light, ${sig(info.r, 3)} AU from the Sun`)
       + row('Leading face', esc(lead), `${N(lerp(a[ix.lead_per_s], info.row === a ? a[ix.lead_per_s] : a[ix.lead_per_s], 0))} grains/s, ${N(info.rate)} above 1 J, ${N(info.W)} W`)
-      + row(mode === 'shield' ? `Grains through the ${sig(lv.brow, 2)} m layer` : 'Grains through the 2 m layer', CNT(cum('brow')), 'each one breaches the Brow skin', cum('brow') > 0.1 ? 'bad' : '')
+      + row(mode === 'shield' ? `Grains through the ${sig(lv.brow, 2)} m layer` : 'Grains through the 2 m layer', CNT(cum('brow')), 'each one breaches the Bow Shield skin', cum('brow') > 0.1 ? 'bad' : '')
       + row('Engine-front breaches', CNT(cum('engines')), mode === 'shield' && lv.eng > 0 ? `${sig(lv.eng, 2)} m bumper` : 'bare 5 mm face', cum('engines') > 0.1 ? 'bad' : '')
       + row('Radiator blade punctures', CNT(cum('blades')), `${mode === 'shield' ? lv.att : 0.2}° attitude error`, cum('blades') > 0.1 ? 'bad' : '');
     const ph = TRIP.t.phases.findIndex(p => info.row && TRIP.rows.indexOf(info.row) >= p.i0 && TRIP.rows.indexOf(info.row) <= p.i1);
@@ -532,7 +532,7 @@ function paintGrainPanel() {
     ${tr('Energy', J(gRef.E_J), J(gRes.E_J))}${tr('As TNT', TNTF(gRef.tnt_kg), TNTF(gRes.tnt_kg))}
     ${tr('Per atom', EV(gRef.keV_per_u), EV(gRes.keV_per_u))}${tr('The grain', esc(gRef.regime), esc(gRes.regime))}
     ${tr('Crater it would dig in a thick plate', M_(gRef.crater_m), M_(gRes.crater_m))}
-    ${tr('Outcome on the Brow stack', `<b class="${gRef.breach ? 'bad' : 'ok'}">${OUT[gRef.outcome]}</b>`, `<b class="${gRes.breach ? 'bad' : 'ok'}">${OUT[gRes.outcome]}</b>`)}
+    ${tr('Outcome on the Bow Shield stack', `<b class="${gRef.breach ? 'bad' : 'ok'}">${OUT[gRef.outcome]}</b>`, `<b class="${gRes.breach ? 'bad' : 'ok'}">${OUT[gRes.outcome]}</b>`)}
     ${tr('Largest grain the stack stops', KG(lr), KG(ls))}</tbody></table>`;
   window.__dust.grain = { m: gm, v: gv, r: gRes };
   for (const b of document.querySelectorAll('[data-speed]')) b.setAttribute('aria-pressed', String(Math.abs(D.speeds[+b.dataset.speed][1] / gv - 1) < 0.01));
@@ -545,18 +545,18 @@ function paintShield() {
   $('lv-eng').value = lv.eng > 0 ? Math.round(1000 * Math.log(lv.eng / 0.5) / Math.log(600)) : 0;
   $('lv-att').value = Math.round(1000 * Math.log(lv.att / 0.05) / Math.log(60));
   const tr = (l, v, note, ok) => `<tr class="${ok ? 'ok' : 'bad'}"><td>${l}</td><td class="num">${v}</td><td>${note}</td></tr>`;
-  const fails = [['brow', 'the Brow'], ['engines', 'the engine fronts'], ['blades', 'the radiator blades'], ['rings', 'the habitat rings'], ['body', 'the body']].filter(([k]) => o[k] > tgt);
+  const fails = [['brow', 'the Bow Shield'], ['engines', 'the engine fronts'], ['blades', 'the radiator blades'], ['rings', 'the habitat rings'], ['body', 'the body']].filter(([k]) => o[k] > tgt);
   $('s-read').innerHTML = `<p class="first ${fails.length ? 'bad' : 'ok'}">${fails.length ? `Still failing: <b>${fails.map(f => f[1]).join(', ')}</b>.`
     : '<b>Every critical part holds</b> at the 0.1-events target.'}</p>
     <table><thead><tr><th>Over one trip</th><th>Expected</th><th>Target ≤ ${tgt}</th></tr></thead><tbody>
-    ${tr('Grains through the Brow layer', CNT(o.brow), `layer at ${sig(lv.brow, 2)} m`, o.brow <= tgt)}
+    ${tr('Grains through the Bow Shield layer', CNT(o.brow), `layer at ${sig(lv.brow, 2)} m`, o.brow <= tgt)}
     ${tr('Engine-front breaches', CNT(o.engines), lv.eng > 0 ? `bumper at ${sig(lv.eng, 2)} m: it would sit in the exhaust` : 'bare 5 mm face', o.engines <= tgt)}
     ${tr('Radiator blade punctures', CNT(o.blades), `${lv.att}° attitude`, o.blades <= tgt)}
-    ${tr('Habitat ring breaches', CNT(o.rings), 'in the Brow\'s shadow', o.rings <= tgt)}
-    ${tr('Body and tank breaches', CNT(o.body), 'in the Brow\'s shadow', o.body <= tgt)}
+    ${tr('Habitat ring breaches', CNT(o.rings), 'in the Bow Shield\'s shadow', o.rings <= tgt)}
+    ${tr('Body and tank breaches', CNT(o.body), 'in the Bow Shield\'s shadow', o.body <= tgt)}
     ${tr('Driver optics hit', CNT(o.optics), 'sacrificial, replaced in service', true)}
     </tbody></table>
-    <p class="meta">Brow layer ${sig(o.brow_kg_m2, 3)} kg/m² (${T(o.brow_t)}); engine bumpers ${sig(o.eng_kg_m2, 3)} kg/m² (${T(o.eng_t)}).
+    <p class="meta">Bow Shield layer ${sig(o.brow_kg_m2, 3)} kg/m² (${T(o.brow_t)}); engine bumpers ${sig(o.eng_kg_m2, 3)} kg/m² (${T(o.eng_t)}).
     A layer 10 m or more ahead lengthens the ship by that much and must survive the dust itself. Dust: ${esc(D.case_labels[dcase][0].toLowerCase())}.</p>`;
   window.__dust.shield = { levers: { ...lv }, case: dcase, ...o };
 }

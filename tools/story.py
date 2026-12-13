@@ -14,7 +14,7 @@ Writes <site>/engineering/:
                               pair trip, thrust against reaction mass, from data/architecture/fiji_crown.json (SVG, no model file)
   mission/                    the 0.016 c mission replay (tools/story_mission.py, DPA-4 #49): one leg from rest to rest on one clock, with the
                               protective modes and the dust, from the mission-replay study's `site.py --json`, drawn by web/engineering/mission.js
-  dust/                       the dust-impacts training simulation: one grain on the Brow stack at any speed, the Vertex research trip
+  dust/                       the dust-impacts training simulation: one grain on the Bow Shield stack at any speed, the Vertex research trip
                               through the T02 dust and the visitor's stand-offs, from the dust-impacts study's `site.py --json`, drawn
                               by web/engineering/dust.js (procedural, no model file)
   protection/                 the Dust Protection System (tools/story_protection.py, DUST-6 #67): the hazard, the layered passive protection
@@ -45,6 +45,7 @@ import subprocess
 import sys
 import tomllib
 
+import shield_terms
 import web_identity
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -273,7 +274,8 @@ def open_in_canon(spec):
     def walk(node, path):
         if isinstance(node, dict):
             if node.get('known') is False:
-                out.setdefault(path.split('.')[0], []).append((path, node.get('canon_status', ''), node.get('reason') or node.get('note') or ''))
+                out.setdefault(path.split('.')[0], []).append((path, node.get('canon_status', ''),
+                                                                shield_terms.viewer(node.get('reason') or node.get('note') or '')))
             for k, v in node.items():
                 walk(v, f'{path}.{k}' if path else k)
     walk(spec, '')
@@ -633,6 +635,7 @@ def build_page(e, seq, out_dir, revision, built):
     """engineering/build/: the assembly sequence, step by step on the Explore Ship model (web/engineering/build.js). The step list
     is written into the page, so it reads without WebGL; the 3D view adds the parts of each step to the ship built so far."""
     out_dir.mkdir(parents=True, exist_ok=True)
+    seq = shield_terms.apply(seq)                  # step text under the current shield names (#77); part ids unchanged
     (out_dir / 'sequence.json').write_text(json.dumps(seq, separators=(',', ':')))
     phases = {p['id']: p for p in seq['phases']}
     led = seq['ledger']
@@ -910,10 +913,11 @@ DUST_HEAD = '''
 
 
 def dust_page(e, d, out_dir, revision, built):
-    """engineering/dust/: the dust-impacts training simulation (web/engineering/dust.js). One grain on the Brow stack at 7 km/s beside the
+    """engineering/dust/: the dust-impacts training simulation (web/engineering/dust.js). One grain on the Bow Shield stack at 7 km/s beside the
     visitor's speed, the Vertex research trip through the T02 dust, and the visitor's stand-offs and attitude. Every number is written into
     the page from the study's result, so it reads without WebGL; the 3D view is procedural and loads no model file."""
     out_dir.mkdir(parents=True, exist_ok=True)
+    d = shield_terms.apply(d)                      # lab sentences under the current shield names (#77)
     keep = ('study', 'provenance', 'constants', 'stack', 'regimes', 'regime_sources', 'speeds', 'masses', 'largest_stopped_kg', 'trip',
             'trip_items', 'levers', 'headline', 'vertex_2_6', 'cases', 'case_labels', 'checks', 'proto', 'contract')
     (out_dir / 'dust.json').write_text(json.dumps({k: d[k] for k in keep if k in d}, separators=(',', ':')))
@@ -950,7 +954,7 @@ def dust_page(e, d, out_dir, revision, built):
     case_rows = ''.join(f'<tr><td><b>{esc(cl[c][0])}</b></td><td>{esc(cl[c][1])}.</td></tr>' for c in d['cases'])
     body = f'''<header><p class="eyebrow">Engineering · open problem · training simulation</p><h1>Dust: what hits at speed</h1>
 <p class="lead">At 0.016 c, {sig(vc / 1e3, 4)} km/s, a grain of fine sand carries the energy of {sig(0.5e-9 * vc * vc / K["tnt"] * 1e3, 3)} g of TNT,
-and every one of its atoms arrives with {sig(0.5 * K["amu"] * vc * vc / K["ev"] / 1e3, 3)} keV. Wayfarer's 90 m Brow and its
+and every one of its atoms arrives with {sig(0.5 * K["amu"] * vc * vc / K["ev"] / 1e3, 3)} keV. Wayfarer's 90 m Bow Shield and its
 sacrificial layer {sig(st["standoff_m"])} m ahead stop grains up to {kg(lsk(7e3))} at the 7 km/s that shields are tested at, but only up to
 {kg(lsk(vc))} at cruise. Over the Vertex research trip the model expects {cnt(h["brow_breaches"])} grains to get through that layer and about
 {cnt(h["engine_breaches"])} to breach the engine fronts on the way home. Nothing on this page is canon: it is the open problem, shown so that you can
@@ -965,7 +969,7 @@ try to solve it.</p>
   <p class="cases" role="group" aria-label="Dust environment">Dust: {case_btns}</p>
   <p class="assumes case-note" id="case-note"></p>
   <div class="stage" id="stage" data-view="grain">
-    <canvas id="dust-view" aria-label="A dust grain striking the Brow stack, or the ship flying through the dust"></canvas>
+    <canvas id="dust-view" aria-label="A dust grain striking the Bow Shield stack, or the ship flying through the dust"></canvas>
     <div class="side side-a" id="side-a">At 7 km/s, where shields are tested<small></small></div><div class="side side-b" id="side-b">At your speed<small></small></div>
     <div class="hud" id="hud" hidden></div>
     <div class="evcap" id="evcap" aria-live="polite"></div>
@@ -990,15 +994,15 @@ try to solve it.</p>
   <ol class="phases" id="phases">{phases}</ol>
   <div class="design" id="design">
     <div class="levers">
-      <div class="lever"><label for="lv-brow">Brow layer stand-off <output id="lo-brow"></output></label>
-        <input type="range" id="lv-brow" min="0" max="1000" step="1"><span class="meta">How far the sacrificial layer sits ahead of the Brow. Farther
+      <div class="lever"><label for="lv-brow">Bow Shield layer stand-off <output id="lo-brow"></output></label>
+        <input type="range" id="lv-brow" min="0" max="1000" step="1"><span class="meta">How far the sacrificial layer sits ahead of the Bow Shield. Farther
         spreads each grain's cloud over more skin.</span></div>
       <div class="lever"><label for="lv-eng">Engine-front bumper <output id="lo-eng"></output></label>
         <input type="range" id="lv-eng" min="0" max="1000" step="1"><span class="meta">A layer ahead of the four engine fronts for the braking burns.
         Where it would sit, the exhaust leaves the engines.</span></div>
       <div class="lever"><label for="lv-att">Attitude accuracy <output id="lo-att"></output></label>
         <input type="range" id="lv-att" min="0" max="1000" step="1"><span class="meta">How far the ship's axis may stray from the dust's direction. The
-        radiator blades sit only 2° inside the Brow's shadow.</span></div>
+        radiator blades sit only 2° inside the Bow Shield's shadow.</span></div>
       <p class="presets"><button data-preset="drawn">As drawn</button><button data-preset="wide">A 30 m layer</button>
         <button data-preset="all">Everything at its limit</button><button id="share">Copy a link to this design</button></p></div>
     <div class="readouts" id="s-read" aria-live="polite"></div>
@@ -1028,7 +1032,7 @@ try to solve it.</p>
 <p class="meta">Design rule: at most {K["target_events"]} expected critical events per trip. One correction to the Vertex 2.6 path: a braking
   burn covers more distance than the accelerating burn of the same length, and Vertex 2.6 started both braking burns too late, so its home braking
   ran through the Sun ({sig(d["vertex_2_6"]["min_r_AU"])} AU). Corrected, the engine-front breaches fall from {cnt(d["vertex_2_6"]["engine_breaches"])}
-  to {cnt(h["engine_breaches"])}; the Brow's numbers are unchanged. Copied unchanged from <code>{esc(pv["branch"])}</code> at
+  to {cnt(h["engine_breaches"])}; the Bow Shield's numbers are unchanged. Copied unchanged from <code>{esc(pv["branch"])}</code> at
   <code>{esc(pv["commit"])}</code>: {", ".join(f"<code>{esc(f)}</code>" for f in pv["files"])}.</p></section>
 <section><h2>How the simulation works</h2>
 <p>The page does not run a physics code. One grain: the energy, size and energy per atom are exact; the outcome follows the order-of-magnitude
@@ -1038,7 +1042,8 @@ try to solve it.</p>
   about 100 km/s, so everything above that is an extrapolation. The trip: the dust model integrates the published dust densities along the
   path. Sparks stand for many grains each; red sparks for breaches; the counters are the model's numbers. The ship is a schematic of the
   Explore Ship proportions.</p>
-<details><summary>Display choices (PROTOTYPE)</summary><ul class="plain meta">{proto}</ul></details></section>'''
+<details><summary>Display choices (PROTOTYPE)</summary><ul class="plain meta">{proto}</ul></details>
+{shield_terms.legend_html(esc)}</section>'''
     (out_dir / 'index.html').write_text(page('Dust: what hits at speed · Wayfarer engineering',
                                              'A training simulation of the open problem: what dust does to Wayfarer at speeds up to 0.016 c.',
                                              body, 2, revision, built, DUST_HEAD, kind='sim', crumb=('Simulations', 'simulations/'),
@@ -1202,7 +1207,7 @@ what the drive's radiators can reject.</p>
 def dust_teaser():
     return """<section id="dust" class="teaser"><div>
     <h2>Dust: what hits at speed · a training simulation</h2>
-    <p>At 0.016 c a grain of sand carries grams of TNT. See one grain hit the Brow at 7 km/s and at cruise, fly the whole trip through the solar
+    <p>At 0.016 c a grain of sand carries grams of TNT. See one grain hit the Bow Shield at 7 km/s and at cruise, fly the whole trip through the solar
       system's dust, and try to build a shield that holds.</p>
     <p><a class="go" href="dust/">Open the simulation</a> · open problem, not canon</p></div></section>"""
 

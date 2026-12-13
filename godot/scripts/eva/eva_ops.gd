@@ -1100,7 +1100,7 @@ func tether() -> bool:
 		return true
 	var h := world.hold_near(suit.global_position, float(pkg["rules"]["reach_m"]))
 	if h.is_empty() or h["kind"] == "station":
-		say("Clip the tether to a rail anchor or Brow fixture in reach.", false)
+		say("Clip the tether to a rail anchor or Bow Shield fixture in reach.", false)
 		return false
 	suit.tether_on = true
 	suit.tether_anchor = h["p"]
@@ -1121,7 +1121,7 @@ func interact() -> void:
 			scenario_event("inspect:" + tgt["id"])
 			say("Inspection recorded: %s." % tgt["label"])
 		else:
-			say("Nothing to inspect here: point the sensor nose at a Brow fixture within 2.5 m.", false)
+			say("Nothing to inspect here: point the sensor nose at a Bow Shield fixture within 2.5 m.", false)
 		return
 	if cartridge_seated != null and stow_cartridge():
 		return
@@ -1181,7 +1181,7 @@ func set_frame(m: String) -> void:
 	field.set_state("SHIP", "EVA")
 	field.a_ship = WfFrames.v3(float(md["accel_g"]) * float(pkg["standard_gravity_m_s2"]), 0.0, 0.0)
 	if m == "DRIFT":
-		say("DRIFT: drive off. Microgravity: the Brow is not a floor, only holds and thrust move you.")
+		say("DRIFT: drive off. Microgravity: the Bow Shield is not a floor, only holds and thrust move you.")
 	else:
 		# training restart for the burn exercise: standing on the forward (ram) face, drone docked
 		if not docked:
@@ -1193,7 +1193,7 @@ func set_frame(m: String) -> void:
 		var frame := Transform3D(Basis(up.cross(fwd), up, fwd), Vector3(x, r, 0.0))
 		place_suit(frame)
 		suit.held = false
-		say("TRAINING SIMULATION %s: %.2f g toward the engines. Standing on the Brow's ram face, repositioned for the exercise. Cold gas "
+		say("TRAINING SIMULATION %s: %.2f g toward the engines. Standing on the Bow Shield's ram face, repositioned for the exercise. Cold gas "
 			% [md["label"], float(md["accel_g"])] + "cannot lift you: %.0f N of weight against about 18 N of thrust." % (suit.total_mass() * float(md["accel_g"]) * 9.81), false)
 	scenario_event("frame:" + m)
 

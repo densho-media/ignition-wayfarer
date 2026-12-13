@@ -76,7 +76,7 @@ function paintHud(s) {
     hudRow('EYE turrets', '', esc(eyes)),
     hudRow('Stern Lance', `${(7.5 + s.lance * (20.7582 - 7.5)).toFixed(1)} m`, `field ${s.field.toLowerCase()} (strength OPEN)`),
     hudRow('Dust, leading stern', sig(lead), `expected breaching grains so far · now ${sig(s.haz)} per h`, lead > D.target_events ? 'bad' : ''),
-    hudRow('Dust, Brow', sig(s.cum.brow), `flip side ${sig(s.cum.flip_side)} · EYE windows ${sig(s.cum.eye_windows)}`),
+    hudRow('Dust, Bow Shield', sig(s.cum.brow), `flip side ${sig(s.cum.flip_side)} · EYE windows ${sig(s.cum.eye_windows)}`),
   ].join('');
 }
 
@@ -142,7 +142,7 @@ function draw(s) {
   rect(g.hub_aft_x, g.hull.fwd_x, -6.5, 6.5, COL.hull, COL.hullEdge);                     // body
   rect(g.hub_aft_x, -150, -9, 9, COL.hull, COL.hullEdge);                                  // engine hub
   for (const x of g.rings.x) rect(x - 2, x + 2, -30, 30, 'rgba(134,218,149,0.35)', 'rgba(134,218,149,0.7)');
-  rect(g.brow.rim_aft_x, g.brow.face_x, -45, 45, 'rgba(231,200,118,0.55)', COL.brow);    // the Brow
+  rect(g.brow.rim_aft_x, g.brow.face_x, -45, 45, 'rgba(231,200,118,0.55)', COL.brow);    // the Bow Shield
   ctx.strokeStyle = '#C5C5C8'; ctx.lineWidth = 0.8 / k * 1.6; ctx.beginPath(); ctx.moveTo(g.fwd_lance.root_x, 0); ctx.lineTo(g.fwd_lance.tip_x, 0); ctx.stroke();
   for (const zc of [17.74, -17.74]) {                                                       // engine pairs (N1/N2 above, N3/N4 below)
     ctx.fillStyle = '#3B4B60'; ctx.strokeStyle = '#8C9DB2'; ctx.lineWidth = 1 / k;

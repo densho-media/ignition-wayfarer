@@ -612,7 +612,7 @@ sensitive surface). The current result is in `references/p1_eva_system.json` (`s
 | Cold N₂ only; momentum conserved; gas crosses only the physical dry-break coupling | V1 | inert, storable, no contamination of optics or radiators |
 | Independent suit reserve with full 6-DOF | V1 | the suit must get home without the drone |
 | Regulated feed 1.4 MPa (drone) over 1.2 MPa (reserve), check valves | V1 | passive priority of drone gas, no software |
-| Mechanical boot restraints, not magnets | V1 | the Brow skin material is not established |
+| Mechanical boot restraints, not magnets | V1 | the Bow Shield skin material is not established |
 | Burnbrow: no hover, stand on a rear-facing surface and hold on | V1 | 1.1-1.5 g is beyond cold gas |
 | Chase is a push-off glide; a reserve floor ends a race | V1 | the reserve is for rescue |
 | Hybrid rear-entry suit: rigid torso, integral helmet, one bladder, patterned restraint | V2 | fast donning, a back that can take a dock |
