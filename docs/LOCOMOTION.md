@@ -131,15 +131,15 @@ the ship session (`WfSession.inspection`, kept in the page's session store) acro
 stamped with the one session clock: select, suit up, go outside, hand control to the drone, observe, take control back, recover the
 drone, re-enter. SIMULATION_ONLY (FLIGHT_EVA is HOLD, 45 O-07); the task, the suit-up point and the finding are PROTOTYPE.
 
-- **Target.** The Brow panel fixture (EVA package `ship.shield.fixtures`) nearest the EVA hatch handhold whose straight drone leg from
-  the hatch to its stand-off (1.6 m aft of it: the Brow is serviced only from aft) clears every Brow truss member by 0.6 m plus the
+- **Target.** The Bow Shield panel fixture (EVA package `ship.shield.fixtures`) nearest the EVA hatch handhold whose straight drone leg from
+  the hatch to its stand-off (1.6 m aft of it: the Bow Shield is serviced only from aft) clears every Bow Shield truss member by 0.6 m plus the
   member radius. Pure geometry from the package, so both perspectives name the same fixture.
 - **Walk.** Use at the work station after check-in selects it ("Use · select inspection"). The suit rack is the trunk's EVA airlock
   connector (`Crew_Connector_Airlock_EVA`, yellow tag), worked held on the rail at the trunk's forward node, within 3.5 m of it along
   the trunk (PROTOTYPE): Use suits up, Use again goes outside.
 - **Outside.** EVA Operations opens at the hatch handhold with the drone docked on the suit; the card names the next step and the
   target's range. Drone (touch "Drone") hands the stick over, Undock releases it, the visitor flies it to the yellow-tagged fixture and
-  Use observes it with the sensor nose (within 2.5 m and 20°, as every Brow inspection). Only the selected fixture counts; the result
+  Use observes it with the sensor nose (within 2.5 m and 20°, as every Bow Shield inspection). Only the selected fixture counts; the result
   names it and the exported fixture set it lies on by manifest component ID (`WfSession.part_at`, the `Brow_Panel_Fixtures_*`
   part whose bounds hold the point; for fixture 18 `Brow_Panel_Fixtures_02`, FORWARD_SHIELD), the range, the angle off the nose, the ship
   time and a visual finding. Astronaut takes control back, Dock sends the drone home on its docking autopilot (the touch recovery), and

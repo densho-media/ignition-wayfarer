@@ -87,7 +87,7 @@ static func pick_target(pkg: Dictionary) -> Dictionary:
 				break
 		if clear:
 			bd = d
-			best = {"id": "BROW_FIX_%03d" % i, "label": "Brow panel fixture %d (aft face)" % i, "p": [p.x, p.y, p.z],
+			best = {"id": "BROW_FIX_%03d" % i, "label": "Bow Shield panel fixture %d (aft face)" % i, "p": [p.x, p.y, p.z],
 				"standoff": [stand.x, stand.y, stand.z], "range_from_hatch_m": snappedf(d, 0.01)}
 	return best
 
@@ -98,7 +98,7 @@ static func select(pkg: Dictionary) -> String:
 		return "No inspection available: the EVA package is missing from this build."
 	WfSession.inspection = {"target": t}
 	mark("select")
-	return "INSPECTION SELECTED at ship time %s: %s, visual check by the drone from the aft side (the Brow is serviced only from aft). Suit up at the EVA airlock at the forward end of the trunk." % [
+	return "INSPECTION SELECTED at ship time %s: %s, visual check by the drone from the aft side (the Bow Shield is serviced only from aft). Suit up at the EVA airlock at the forward end of the trunk." % [
 		WfSession.clock_text(), t["label"]]
 
 static func target() -> Dictionary:
