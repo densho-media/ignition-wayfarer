@@ -13,10 +13,10 @@ qualifies a part.
   (section 2); the full pipeline passes (546 unit tests, whole-ship inspection, fingerprint) and is the new baseline
   `ec1_reconciled_105_viewer`. Inspection caught three faults the #79 lab had not screened, fixed here (section 3, I7-I9).
 - Habitat rings: every object in the ring bay was identified by component ID and function. The collar:14 legs that crowded ring A
-  move to the x 55.51 m nodes (ring A side 0.94 to 1.60 m). The LOW radiator tabs that hang over both rings stay: moved over the farm
-  they would lose 16 points of view factor (27.5 % to 43.5 % of their hemisphere blocked, mostly by the propellant tanks and the O7
-  He-3 tank), so the move cannot keep heat rejection without about +24 % tab area and a cryo heat-leak check. That is owner decision
-  H-TAB (section 4); the camera does not hide them.
+  move to the x 55.51 m nodes (ring A side 0.94 to 1.60 m). The LOW radiator tabs that hung over both rings move over the farm as an
+  outward-facing canopy (EC-H, #111, section 10): same six panels and face area, 99.3 % view to space against 70.7 % over the rings,
+  +12.9 W of 20 K blanket leak. The released farm move (same panels turned edge-on to the tanks) was rejected: it loses rejection,
+  adds 31 kW of cryo load and comes within 0.07 m of the vessels.
 - Masses are #79's CANDIDATE figures and are not booked: +233.8 to +302.9 t against the production ledger, mostly the Crown frame (U5).
 - Section 7 is the owner's packet: U1-U9 from #79, B2, T4, T6, K9, G1-G4, E1-E7 and H-TAB, separated from the implementation choices
   this change made (section 3).
@@ -39,7 +39,7 @@ qualifies a part.
 | `crown_frame` | GIRDER (released STRUTS) | `WF_PROPULSION_CLUSTER` `CL_STRUCTURE_structure`: 16 thrust struts and flank ties out, 60 girder, A-frame and flank members in (`reconciled.crown_frame`) |
 | `collar_legs` | REROUTED (released RELEASED) | `WF_STRUCTURE` `Arch_collar_14..21`, fittings and sleeves: 12 legs rerouted, 183 members x1.10, +4.38 t drawn (#79: 2.5 + 1.81 t) |
 | `dust_protection` | true | `WF_SHIELDING`: `SB_*` Stern Shield 100 segments in one object per ring band, and frame, `SK_*` Skirt 84 segments per band, hoops, 24 struts, ribs, `EA_N*` Engine Armour 64 plates, 40 facing plates, 4 lips in one object per engine and kind, `SN_*` 236 Strike Net tiles in one object per face, `Stern_Lance_Stage_1..4`, `Stern_Lance_Tip` |
-| `low_tabs` | RELEASED | unchanged (section 4) |
+| `low_tabs` | CANOPY (released RELEASED) | `WF_THERMAL` `Arch_LOW_Tab_{30,150,270}_{A,B}`: the six panels move from the ring bay to the farm, outward-facing (EC-H, section 10) |
 
 ## 3. Implementation choices made here (not owner decisions)
 
@@ -63,7 +63,7 @@ Rings A x 62.06-66.06 m, B x 68.06-72.06 m, r 24.49-30 m. Survey of the saved sh
 
 | Position | Component | Function | Action |
 | --- | --- | --- | --- |
-| Overhead | `Arch_LOW_Tab_{30,150,270}_{A,B}` (RAD-LOWTAB) | LOW radiator forward tip extensions, x 60.16-73.21 m, r 31.51-37 m, 1.51 m above the ring outer surface | kept; owner decision H-TAB |
+| Overhead | `Arch_LOW_Tab_{30,150,270}_{A,B}` (RAD-LOWTAB) | LOW radiator forward tip extensions, x 60.16-73.21 m, r 31.51-37 m, 1.51 m above the ring outer surface | moved over the farm as an outward canopy by EC-H (section 10) |
 | Overhead | `Arch_collar_14` chords | TD-F bypass collar, the Bow Shield's load path round the rotor bay | kept (load path) |
 | Overhead | `Fuel_Transfer_*_Ext` | propellant trunks past the rings | kept |
 | Aft | `Radiator_Zone_LOW_n` cells and supports | LOW blade front, 1.90 m from ring A | kept (radiator area) |
@@ -127,7 +127,7 @@ ledger. The mission effect is #79's linear estimate and is not copied into missi
 | T6 | Book the Dust Protection System and Crown masses in the ledger | after U5 |
 | K9 | Technology register rows for the fiction items | its own protected change |
 | G1-G3 | Engine-out transient, single-member fail-safety, first mode; turret optics, FOV, pointing, mass | research goals |
-| G4 / H-TAB | LOW tabs: (a) keep, (b) farm with +24 % area and an O7 cryo check, (c) outward band with a larger Stern Shield | (a) now; (b) as a sized follow-up if the rings must be clear overhead |
+| G4 / H-TAB | LOW tabs: (a) keep, (b) farm with +24 % area and an O7 cryo check, (c) outward band with a larger Stern Shield | owner chose clear rings (#111): EC-H builds (d), an outward canopy over the farm inside the Brow shadow (section 10); release with EC-H |
 | E1-E7 | Curtain loss, plume radiation and wings, bores, ledgers, joints and cryostat, structure | research goals; nothing here credits protection |
 
 ## 8. Discrepancy inventory for EC-2 (#106)
@@ -147,4 +147,61 @@ ledger. The mission effect is #79's linear estimate and is not copied into missi
 python3 tools/workflow.py pipeline --expect EYE_ IF_EYE SB_ SK_ SN_ EA_ Stern_Lance CL_ Truss_ Alt_Eye Bumper_ Disruptor_Layer Shield_Skin Prod_BROW_AFT Arch_collar Arch_Casing_Sleeves Arch_Node_Fittings WF_SIM_EYE
 /snap/bin/blender -b assets/wayfarer/WF_WAYFARER_001.blend --python lab/studies/production-integration/owner_views.py -- --out <dir>
 /snap/bin/blender -b assets/wayfarer/WF_WAYFARER_001.blend --python lab/studies/production-integration/tab_view.py
+```
+
+## 10. EC-H: the LOW tabs leave the ring bay (#111)
+
+Owner instruction 2026-12-14 (#111): remove the panels above the habitat rings. The six LOW forward tabs (RAD-LOWTAB, two single-face
+panels per blade) were the only panels over the rings. EC-H moves them; nothing else in the bay changes (the collar:14 chords stay the
+Bow Shield's load path round the rotor bay, the propellant trunks stay).
+
+**Layouts compared** on the built ship (`tab_relocation.py`, `results/tab_relocation.json`; MODEL ray cast, 20,000 cosine-weighted rays
+per white face and 10,000 per back face, every visible mesh but the tabs; ESTIMATE blanket response):
+
+| Layout | Station | White face to space | Rejection to space | 20 K blanket leak added by the tabs | LOW load from it (x61) | Net LOW vs released | Nearest part |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| RELEASED | over the rings, x 60.16-73.21, panels radial | 70.7 % | 162.6 kW | 33.6 W | 2.05 kW | 0 | collar node fitting 0.08 m, ring hoop 1.52 m |
+| FARM (#57 HD) | over the farm, x 76.60-89.65, panels radial | 56.6 % | 130.1 kW | 514.6 W (O7 130.6 W) | 31.4 kW | -61.9 kW | vessel 0.07 m |
+| **CANOPY (built)** | over the farm, x 77.50-92.00, panel plane at 36.0 m, white face outward | **99.3 %** | **228.4 kW** | **46.5 W** (O7 11.3 W) | **2.83 kW** | **+65.0 kW** | collar node fitting 0.34 m, vessel O7 2.12 m |
+| CANOPY, back emittance 0.10 | as built | 99.3 % | 228.4 kW | 94.1 W | 5.74 kW | +62.0 kW | as built |
+
+The radial farm panels look straight at the vessels: they would need 25 % more area for the released rejection and still add 31 kW of
+cryo load (G4 fails). Turned to face outward at 36.0 m, a panel sees only what reaches above that plane: the collar truss beside it and
+the Shield Skirt rim at grazing angles. The vessels (r 34.5 m) and the rings (r 30 m) cannot see the white face at all; they see only
+the low-e back.
+
+**What CANOPY is** (`[reconciled.low_tab_canopy]`, `reconciled.low_tab_panels`): six panels, 14.50 m along x by 4.94 m across, one either
+side of each blade plane with the inner edge 1.0 m off it (the released offset, clear of the collar truss), the panel plane 36.0 m from
+the axis and normal to the blade azimuth; corners at r 36.49 m. Face area 71.60 m² each, the released RAD-LOWTAB area exactly; same
+construction (white face, low-e back), same panel IDs `Arch_LOW_Tab_{30,150,270}_{A,B}`.
+
+**Constraints, each checked:**
+
+| Constraint | Result | Class |
+| --- | --- | --- |
+| Heat rejection and margins | rejection to space +65.8 kW on the same 430 m²; the ledger counts the tabs at 90 % view (WSI area convention), which RELEASED did not reach (70.7 %) and CANOPY does (99.3 %). The ledger capacity, margins and mass rows are unchanged: the gain is not booked | MODEL |
+| O7 / G4 cryogenic heat leak | +12.9 W at the 20 K blanket over RELEASED (+0.79 kW of LOW load), O7 11.3 W; peak irradiance on a vessel 23.7 W/m² (released 32.9). The 3 K stage sits inside the 20 K shield and does not see the tabs | MODEL + ESTIMATE (bounded high: design flux taken at the 150 K environment) |
+| Brow shadow (K-BROW r 37.0 m) and Stern Shield shadow (r 37.6 m) | r max 36.49 m | geometry |
+| Rotor clearance and habitat | nothing over either ring but the collar:14 chords and the propellant trunks; nearest tab 5.44 m forward of ring B's forward face (released: 1.52 m over the ring hoop); the tabs' 34.4 kW of IR onto the rings falls to 0.5 kW | geometry, MODEL |
+| Vessels, farm deck, refuel panel | vessel O7 2.12 m below the back face, farm deck outer band 1.02 m aft (x 76.48), refuel lines 4.07 m | geometry |
+| Structure | the panels hang from the collar:15/16 truss nodes at x 76.0, 84.0 (fixed) and 92.0 instead of collar:14: per panel 1.19 t, 8.6 kN axial at the 0.736 g LC-ENV envelope and 0.6 kN lateral (0.05 g); collar:15 carries 0.62 MN, collar:16 0.03 MN at present. Clevises, outrigger arms and joints are not sized | SCREEN |
+| Service access | 63 m of open arc between neighbouring blades' canopies at r 36 m; the vessels stay reachable from outside between the panels; LOG-G1 container path and the MRU lanes are elsewhere (x 61.8-72.8 m, r < 4.5 m) | geometry |
+| Tank and radiator interfaces | the LOW feed to the tabs grows from the blade's forward header (x 60.16) along the collar to x 77.5-92: about 25 m per run, six runs, about 0.75 t of lines (ESTIMATE, not drawn, not booked); the WSI RAD-LOWTAB mount records stay the released record, as every EC switch keeps its released values | ESTIMATE |
+| Rating, envelope, ring stations | unchanged: no thrust, ring, envelope or station parameter moved | data |
+
+**Not done here:** no mass, heat or ledger booking (the feed lines and the margin gain wait for the T6 ledger decision); no clevis,
+joint or thermal-stress sizing; no PMDS change (the panel keeps its released display material); no Drive, register or canon write.
+
+**Before and after** (Workbench; the before stills redraw only the six tab meshes at the released station, `ech_views.py --tabs RELEASED`):
+the owner's habitat poses `figures/ech_owner_habitat_below.jpg`, `figures/ech_owner_habitat_side.jpg`, and `figures/ech_habitat_overhead.jpg`,
+`figures/ech_habitat_tab_broadside.jpg` (looking straight at the released 150 A tab over the rings), `figures/ech_habitat_forward_quarter.jpg`.
+
+**Reproduce:**
+
+```
+python3 tools/workflow.py pipeline --expect Arch_LOW_Tab
+/snap/bin/blender -b assets/wayfarer/WF_WAYFARER_001.blend --python lab/studies/production-integration/tab_relocation.py -- \
+    --out lab/studies/production-integration/results/tab_relocation.json
+/snap/bin/blender -b assets/wayfarer/WF_WAYFARER_001.blend --python lab/studies/production-integration/ech_views.py -- --out runs/ech/after
+/snap/bin/blender -b assets/wayfarer/WF_WAYFARER_001.blend --python lab/studies/production-integration/ech_views.py -- --out runs/ech/before --tabs RELEASED
 ```

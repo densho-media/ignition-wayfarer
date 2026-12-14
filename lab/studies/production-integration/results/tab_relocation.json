@@ -1,0 +1,2374 @@
+{
+ "issue": 111,
+ "cls": "MODEL (ray cast on the built ship, Monte Carlo, seeded) + ESTIMATE (blanket response)",
+ "rays_per_front_face": 20000,
+ "assumptions": {
+  "T_tab_K": 320.0,
+  "emissivity_white_face": 0.9,
+  "emissivity_low_e_back": 0.05,
+  "emissivity_low_e_back_bound": 0.1,
+  "vessel_environment_K": 150.0,
+  "mli_radiative_exponent": 4.67,
+  "cooler_W_per_W_20K": 60.0,
+  "note": "T_tab and the white-face emissivity as #74 thermal_gate.json. The 20 K blanket radiative flux scales with its outer temperature to the power 4.67 (Lockheed MLI radiation term) from its design flux taken at the 150 K vessel environment of #74: a warmer true reference would make the tab increment smaller, so this bounds it from above. A gray blanket cover (absorptance = emittance) facing space settles at T^4 = T_env^4 + E/sigma for added irradiance E. Supports are unchanged. The 3 K stage sits inside the 20 K shield and does not see the tabs. A blocked ray rejects nothing in every layout."
+ },
+ "low_tabs_built": "CANOPY",
+ "layouts": {
+  "RELEASED": {
+   "layout": "RELEASED",
+   "eps_back": 0.05,
+   "tabs": [
+    {
+     "tab": "Arch_LOW_Tab_30_A",
+     "x": [
+      60.16,
+      73.21
+     ],
+     "r": [
+      31.52,
+      37.0
+     ],
+     "face_area_m2": 71.6,
+     "front": {
+      "LOW_blade": 0.0036,
+      "collar": 0.00445,
+      "farm_deck": 0.082,
+      "fuel_lines": 0.0241,
+      "other": 0.02125,
+      "ring": 0.13985,
+      "space": 0.7017,
+      "vessel_I4": 0.001,
+      "vessel_O1": 0.02155,
+      "vessel_O8": 0.0001,
+      "vessel_O9": 0.0004
+     },
+     "back": {
+      "LOW_blade": 0.0053,
+      "collar": 0.6729,
+      "farm_deck": 0.0047,
+      "fuel_lines": 0.0081,
+      "other": 0.0049,
+      "ring": 0.0935,
+      "space": 0.1934,
+      "vessel_I1": 0.0023,
+      "vessel_O2": 0.0141,
+      "vessel_O3": 0.0006,
+      "vessel_O4": 0.0002
+     },
+     "other_front": [
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_32",
+       43
+      ],
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_33",
+       41
+      ],
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_31",
+       41
+      ],
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_34",
+       34
+      ],
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_30",
+       32
+      ]
+     ],
+     "other_back": [
+      [
+       "Hull_Forward_Collar",
+       8
+      ],
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_11",
+       7
+      ],
+      [
+       "SK_SKIRT_1",
+       4
+      ],
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_06",
+       3
+      ],
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_10",
+       3
+      ]
+     ],
+     "clearance_m": {
+      "collar": [
+       0.083,
+       "Arch_Node_Fittings"
+      ],
+      "ring": [
+       1.521,
+       "Ring_1_Hoop_Outer"
+      ],
+      "farm_deck": [
+       1.088,
+       "Arch_deck_15_b3"
+      ]
+     },
+     "rejection_to_space_W": 26885.013938927626,
+     "incident_on_vessels_W": 919.7515971537873,
+     "incident_on_rings_W": 5557.249409509623
+    },
+    {
+     "tab": "Arch_LOW_Tab_30_B",
+     "x": [
+      60.16,
+      73.21
+     ],
+     "r": [
+      31.52,
+      37.0
+     ],
+     "face_area_m2": 71.6,
+     "front": {
+      "LOW_blade": 0.00465,
+      "collar": 0.00365,
+      "farm_deck": 0.0126,
+      "fuel_lines": 0.02555,
+      "other": 0.0246,
+      "ring": 0.1414,
+      "space": 0.7401,
+      "vessel_I1": 0.0056,
+      "vessel_I2": 0.00015,
+      "vessel_O2": 0.04065,
+      "vessel_O3": 0.0004,
+      "vessel_O4": 0.00065
+     },
+     "back": {
+      "LOW_blade": 0.0044,
+      "collar": 0.6785,
+      "farm_deck": 0.03,
+      "fuel_lines": 0.0085,
+      "other": 0.0027,
+      "ring": 0.089,
+      "space": 0.1742,
+      "vessel_I4": 0.0018,
+      "vessel_O1": 0.0109
+     },
+     "other_front": [
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_06",
+       49
+      ],
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_05",
+       40
+      ],
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_04",
+       37
+      ],
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_07",
+       33
+      ],
+      [
+       "SK_SKIRT_1",
+       31
+      ]
+     ],
+     "other_back": [
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_30",
+       3
+      ],
+      [
+       "SK_SKIRT_1",
+       3
+      ],
+      [
+       "SK_SKIRT_0",
+       2
+      ],
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_25",
+       2
+      ],
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_29",
+       2
+      ]
+     ],
+     "clearance_m": {
+      "collar": [
+       0.083,
+       "Arch_Node_Fittings"
+      ],
+      "ring": [
+       1.521,
+       "Ring_1_Hoop_Outer"
+      ]
+     },
+     "rejection_to_space_W": 28356.275924469624,
+     "incident_on_vessels_W": 1845.0374552485603,
+     "incident_on_rings_W": 5607.057757978492
+    },
+    {
+     "tab": "Arch_LOW_Tab_150_A",
+     "x": [
+      60.16,
+      73.21
+     ],
+     "r": [
+      31.52,
+      37.0
+     ],
+     "face_area_m2": 71.6,
+     "front": {
+      "LOW_blade": 0.00365,
+      "collar": 0.0065,
+      "farm_deck": 0.0775,
+      "fuel_lines": 0.02565,
+      "other": 0.02155,
+      "ring": 0.1451,
+      "space": 0.6991,
+      "vessel_I1": 0.0002,
+      "vessel_O3": 0.00095,
+      "vessel_O4": 0.0198
+     },
+     "back": {
+      "LOW_blade": 0.0058,
+      "collar": 0.6703,
+      "farm_deck": 0.0305,
+      "fuel_lines": 0.0081,
+      "other": 0.0029,
+      "ring": 0.0906,
+      "space": 0.1807,
+      "vessel_I2": 0.001,
+      "vessel_I3": 0.0005,
+      "vessel_O5": 0.0093,
+      "vessel_O6": 0.0001,
+      "vessel_O7": 0.0002
+     },
+     "other_front": [
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_08",
+       48
+      ],
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_07",
+       39
+      ],
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_10",
+       37
+      ],
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_05",
+       34
+      ],
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_06",
+       34
+      ]
+     ],
+     "other_back": [
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_21",
+       4
+      ],
+      [
+       "Arch_L2_270_HPRow_B2_M",
+       2
+      ],
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_19",
+       2
+      ],
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_18",
+       2
+      ],
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_15",
+       2
+      ]
+     ],
+     "clearance_m": {
+      "collar": [
+       0.083,
+       "Arch_Node_Fittings"
+      ],
+      "ring": [
+       1.521,
+       "Ring_1_Hoop_Outer"
+      ],
+      "farm_deck": [
+       1.068,
+       "Arch_deck_15_b3"
+      ]
+     },
+     "rejection_to_space_W": 26785.39724198989,
+     "incident_on_vessels_W": 826.307729727147,
+     "incident_on_rings_W": 5752.225679584344
+    },
+    {
+     "tab": "Arch_LOW_Tab_150_B",
+     "x": [
+      60.16,
+      73.21
+     ],
+     "r": [
+      31.52,
+      37.0
+     ],
+     "face_area_m2": 71.6,
+     "front": {
+      "LOW_blade": 0.0034,
+      "collar": 0.00475,
+      "farm_deck": 0.0781,
+      "fuel_lines": 0.02615,
+      "other": 0.0205,
+      "ring": 0.1449,
+      "space": 0.7032,
+      "vessel_I2": 0.0005,
+      "vessel_I3": 0.0004,
+      "vessel_O5": 0.0181
+     },
+     "back": {
+      "LOW_blade": 0.0042,
+      "collar": 0.6717,
+      "farm_deck": 0.032,
+      "fuel_lines": 0.0079,
+      "other": 0.0034,
+      "ring": 0.091,
+      "space": 0.18,
+      "vessel_I2": 0.0007,
+      "vessel_O2": 0.0002,
+      "vessel_O3": 0.0001,
+      "vessel_O4": 0.0088
+     },
+     "other_front": [
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_16",
+       46
+      ],
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_18",
+       43
+      ],
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_20",
+       32
+      ],
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_17",
+       30
+      ],
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_19",
+       29
+      ]
+     ],
+     "other_back": [
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_06",
+       5
+      ],
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_04",
+       4
+      ],
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_05",
+       4
+      ],
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_07",
+       4
+      ],
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_09",
+       3
+      ]
+     ],
+     "clearance_m": {
+      "collar": [
+       0.083,
+       "Arch_Node_Fittings"
+      ],
+      "ring": [
+       1.521,
+       "Ring_1_Hoop_Outer"
+      ],
+      "farm_deck": [
+       1.095,
+       "Arch_deck_15_b3"
+      ]
+     },
+     "rejection_to_space_W": 26942.48511023786,
+     "incident_on_vessels_W": 748.8280765533497,
+     "incident_on_rings_W": 5745.414281503131
+    },
+    {
+     "tab": "Arch_LOW_Tab_270_A",
+     "x": [
+      60.16,
+      73.21
+     ],
+     "r": [
+      31.52,
+      37.0
+     ],
+     "face_area_m2": 71.6,
+     "front": {
+      "LOW_blade": 0.0035,
+      "collar": 0.0093,
+      "farm_deck": 0.07215,
+      "fuel_lines": 0.02435,
+      "other": 0.02115,
+      "ring": 0.1465,
+      "space": 0.7046,
+      "vessel_I2": 0.0002,
+      "vessel_I3": 0.0001,
+      "vessel_O4": 5e-05,
+      "vessel_O5": 0.0002,
+      "vessel_O6": 0.00335,
+      "vessel_O7": 0.01455
+     },
+     "back": {
+      "LOW_blade": 0.0049,
+      "collar": 0.6739,
+      "farm_deck": 0.0303,
+      "fuel_lines": 0.0068,
+      "other": 0.0026,
+      "ring": 0.0926,
+      "space": 0.1789,
+      "vessel_I4": 0.0003,
+      "vessel_O7": 0.0004,
+      "vessel_O8": 0.0093
+     },
+     "other_front": [
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_20",
+       46
+      ],
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_21",
+       40
+      ],
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_17",
+       38
+      ],
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_22",
+       37
+      ],
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_18",
+       31
+      ]
+     ],
+     "other_back": [
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_28",
+       5
+      ],
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_30",
+       3
+      ],
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_27",
+       3
+      ],
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_33",
+       2
+      ],
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_29",
+       2
+      ]
+     ],
+     "clearance_m": {
+      "collar": [
+       0.083,
+       "Arch_Node_Fittings"
+      ],
+      "ring": [
+       1.521,
+       "Ring_1_Hoop_Outer"
+      ],
+      "farm_deck": [
+       1.255,
+       "Arch_deck_15_b3"
+      ]
+     },
+     "rejection_to_space_W": 26996.124870127413,
+     "incident_on_vessels_W": 728.1810261196729,
+     "incident_on_rings_W": 5810.122563274654
+    },
+    {
+     "tab": "Arch_LOW_Tab_270_B",
+     "x": [
+      60.16,
+      73.21
+     ],
+     "r": [
+      31.52,
+      37.0
+     ],
+     "face_area_m2": 71.6,
+     "front": {
+      "LOW_blade": 0.00445,
+      "collar": 0.0045,
+      "farm_deck": 0.08405,
+      "fuel_lines": 0.0239,
+      "other": 0.02155,
+      "ring": 0.1492,
+      "space": 0.69595,
+      "vessel_I3": 0.00155,
+      "vessel_I4": 0.00015,
+      "vessel_O8": 0.0144,
+      "vessel_O9": 0.0003
+     },
+     "back": {
+      "LOW_blade": 0.0046,
+      "collar": 0.6685,
+      "farm_deck": 0.0333,
+      "fuel_lines": 0.0091,
+      "other": 0.0027,
+      "ring": 0.0922,
+      "space": 0.1852,
+      "vessel_O6": 0.0004,
+      "vessel_O7": 0.004
+     },
+     "other_front": [
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_32",
+       43
+      ],
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_28",
+       40
+      ],
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_29",
+       38
+      ],
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_31",
+       33
+      ],
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_30",
+       31
+      ]
+     ],
+     "other_back": [
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_18",
+       5
+      ],
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_20",
+       3
+      ],
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_21",
+       3
+      ],
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_16",
+       3
+      ],
+      [
+       "SK_SKIRT_1",
+       2
+      ]
+     ],
+     "clearance_m": {
+      "collar": [
+       0.083,
+       "Arch_Node_Fittings"
+      ],
+      "ring": [
+       1.521,
+       "Ring_1_Hoop_Outer"
+      ],
+      "farm_deck": [
+       1.263,
+       "Arch_deck_15_b3"
+      ]
+     },
+     "rejection_to_space_W": 26664.70778223839,
+     "incident_on_vessels_W": 637.7171453535633,
+     "incident_on_rings_W": 5912.7192468729245
+    }
+   ],
+   "face_area_m2": 429.6,
+   "space_view_front": 0.7074,
+   "rejection_to_space_W": 162630.0048679908,
+   "incident_on_vessels_W": 5705.823030156081,
+   "incident_on_rings_W": 34384.78893872317,
+   "blanket_leak_20K_W": {
+    "I1": 1.314,
+    "I2": 0.209,
+    "I3": 0.46,
+    "I4": 0.28,
+    "O1": 5.048,
+    "O2": 9.312,
+    "O3": 0.308,
+    "O4": 4.779,
+    "O5": 4.266,
+    "O6": 0.751,
+    "O7": 3.365,
+    "O8": 3.378,
+    "O9": 0.155
+   },
+   "peak_irradiance_W_m2": {
+    "I1": 5.73,
+    "I2": 3.82,
+    "I3": 3.82,
+    "I4": 3.82,
+    "O1": 31.62,
+    "O2": 24.57,
+    "O3": 4.88,
+    "O4": 32.7,
+    "O5": 32.88,
+    "O6": 6.5,
+    "O7": 24.57,
+    "O8": 28.73,
+    "O9": 3.25
+   },
+   "blanket_design_flux_W_m2": 0.14120161146013782,
+   "low_load_from_leak_W": 2051.1208265368746,
+   "low_net_W": 160578.88404145392,
+   "r_max_m": 37.0,
+   "x_min_m": 60.16,
+   "vs_released": {
+    "rejection_W": 0.0,
+    "leak_low_W": 0.0,
+    "net_low_W": 0.0,
+    "area_for_released_rejection": 1.0
+   }
+  },
+  "FARM": {
+   "layout": "FARM",
+   "eps_back": 0.05,
+   "tabs": [
+    {
+     "tab": "Arch_LOW_Tab_30_A",
+     "x": [
+      76.6,
+      89.65
+     ],
+     "r": [
+      31.52,
+      37.0
+     ],
+     "face_area_m2": 71.6,
+     "front": {
+      "LOW_blade": 0.0011,
+      "collar": 0.00405,
+      "farm_deck": 0.0914,
+      "fuel_lines": 0.00815,
+      "other": 0.00515,
+      "ring": 0.0136,
+      "space": 0.5683,
+      "vessel_I4": 0.01485,
+      "vessel_O1": 0.29335,
+      "vessel_O8": 5e-05
+     },
+     "back": {
+      "LOW_blade": 0.003,
+      "collar": 0.4571,
+      "farm_deck": 0.026,
+      "fuel_lines": 0.0078,
+      "other": 0.0139,
+      "ring": 0.0303,
+      "space": 0.337,
+      "vessel_I1": 0.0285,
+      "vessel_I2": 0.0013,
+      "vessel_O2": 0.0889,
+      "vessel_O3": 0.0054,
+      "vessel_O4": 0.0008
+     },
+     "other_front": [
+      [
+       "SK_SKIRT_1",
+       33
+      ],
+      [
+       "SK_SKIRT_0",
+       20
+      ],
+      [
+       "Hull_Aft_Body",
+       9
+      ],
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_33",
+       7
+      ],
+      [
+       "Prod_BROW_AFT_panels",
+       6
+      ]
+     ],
+     "other_back": [
+      [
+       "Hull_Forward_Collar",
+       50
+      ],
+      [
+       "SK_SKIRT_1",
+       12
+      ],
+      [
+       "SK_SKIRT_0",
+       9
+      ],
+      [
+       "Arch_deck_17_sf",
+       9
+      ],
+      [
+       "Prod_BROW_AFT_panels",
+       9
+      ]
+     ],
+     "clearance_m": {
+      "farm_deck": [
+       0.157,
+       "Arch_deck_15_t4"
+      ],
+      "collar": [
+       0.351,
+       "Arch_Node_Fittings"
+      ]
+     },
+     "rejection_to_space_W": 21773.911103737453,
+     "incident_on_vessels_W": 12076.183085610495,
+     "incident_on_rings_W": 585.5673787942765
+    },
+    {
+     "tab": "Arch_LOW_Tab_30_B",
+     "x": [
+      76.6,
+      89.65
+     ],
+     "r": [
+      31.52,
+      37.0
+     ],
+     "face_area_m2": 71.6,
+     "front": {
+      "LOW_blade": 0.0038,
+      "collar": 0.007,
+      "farm_deck": 0.02775,
+      "fuel_lines": 0.01085,
+      "other": 0.0158,
+      "ring": 0.04345,
+      "space": 0.68615,
+      "vessel_I1": 0.0332,
+      "vessel_I2": 0.00075,
+      "vessel_O2": 0.16605,
+      "vessel_O3": 0.0018,
+      "vessel_O4": 0.0034
+     },
+     "back": {
+      "LOW_blade": 0.0021,
+      "collar": 0.47,
+      "farm_deck": 0.0464,
+      "fuel_lines": 0.0071,
+      "other": 0.0052,
+      "ring": 0.0127,
+      "space": 0.2694,
+      "vessel_I4": 0.024,
+      "vessel_O1": 0.163,
+      "vessel_O8": 0.0001
+     },
+     "other_front": [
+      [
+       "Hull_Forward_Collar",
+       55
+      ],
+      [
+       "SK_SKIRT_1",
+       43
+      ],
+      [
+       "SK_SKIRT_0",
+       37
+      ],
+      [
+       "Prod_BROW_AFT_panels",
+       27
+      ],
+      [
+       "Arch_deck_17_sf",
+       24
+      ]
+     ],
+     "other_back": [
+      [
+       "Hull_Forward_Collar",
+       7
+      ],
+      [
+       "SK_SKIRT_0",
+       7
+      ],
+      [
+       "SK_SKIRT_1",
+       7
+      ],
+      [
+       "Hull_Aft_Body",
+       6
+      ],
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_33",
+       3
+      ]
+     ],
+     "clearance_m": {
+      "farm_deck": [
+       1.822,
+       "Arch_deck_15_d"
+      ],
+      "collar": [
+       0.351,
+       "Arch_Node_Fittings"
+      ]
+     },
+     "rejection_to_space_W": 26289.229463011532,
+     "incident_on_vessels_W": 8260.310166800977,
+     "incident_on_rings_W": 1691.7809984212688
+    },
+    {
+     "tab": "Arch_LOW_Tab_150_A",
+     "x": [
+      76.6,
+      89.65
+     ],
+     "r": [
+      31.52,
+      37.0
+     ],
+     "face_area_m2": 71.6,
+     "front": {
+      "LOW_blade": 0.00025,
+      "collar": 0.00475,
+      "farm_deck": 0.0749,
+      "fuel_lines": 0.006,
+      "other": 0.0041,
+      "ring": 0.0101,
+      "space": 0.54085,
+      "vessel_I2": 0.0025,
+      "vessel_O4": 0.35655
+     },
+     "back": {
+      "LOW_blade": 0.001,
+      "collar": 0.4584,
+      "farm_deck": 0.0638,
+      "fuel_lines": 0.0049,
+      "other": 0.0059,
+      "ring": 0.0118,
+      "space": 0.268,
+      "vessel_I2": 0.0163,
+      "vessel_I3": 0.0039,
+      "vessel_O5": 0.1618,
+      "vessel_O7": 0.0042
+     },
+     "other_front": [
+      [
+       "SK_SKIRT_1",
+       32
+      ],
+      [
+       "SK_SKIRT_0",
+       13
+      ],
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_09",
+       7
+      ],
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_11",
+       6
+      ],
+      [
+       "Prod_BROW_AFT_panels",
+       6
+      ]
+     ],
+     "other_back": [
+      [
+       "Arch_deck_17_sf",
+       15
+      ],
+      [
+       "SK_SKIRT_1",
+       15
+      ],
+      [
+       "SK_SKIRT_0",
+       8
+      ],
+      [
+       "Arch_deck_18_sf",
+       6
+      ],
+      [
+       "Prod_BROW_AFT_panels",
+       4
+      ]
+     ],
+     "clearance_m": {
+      "farm_deck": [
+       0.13,
+       "Arch_deck_15_t4"
+      ],
+      "collar": [
+       0.351,
+       "Arch_Node_Fittings"
+      ]
+     },
+     "rejection_to_space_W": 20722.188668760165,
+     "incident_on_vessels_W": 14153.020931810333,
+     "incident_on_rings_W": 412.089583913384
+    },
+    {
+     "tab": "Arch_LOW_Tab_150_B",
+     "x": [
+      76.6,
+      89.65
+     ],
+     "r": [
+      31.52,
+      37.0
+     ],
+     "face_area_m2": 71.6,
+     "front": {
+      "LOW_blade": 0.00055,
+      "collar": 0.0037,
+      "farm_deck": 0.09285,
+      "fuel_lines": 0.0082,
+      "other": 0.00545,
+      "ring": 0.01385,
+      "space": 0.5655,
+      "vessel_I2": 0.0087,
+      "vessel_I3": 0.0057,
+      "vessel_O5": 0.2954,
+      "vessel_O7": 0.0001
+     },
+     "back": {
+      "LOW_blade": 0.0005,
+      "collar": 0.4473,
+      "farm_deck": 0.0506,
+      "fuel_lines": 0.0037,
+      "other": 0.0028,
+      "ring": 0.0096,
+      "space": 0.261,
+      "vessel_I1": 0.0006,
+      "vessel_I2": 0.0133,
+      "vessel_O4": 0.2106
+     },
+     "other_front": [
+      [
+       "SK_SKIRT_1",
+       36
+      ],
+      [
+       "SK_SKIRT_0",
+       18
+      ],
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_17",
+       7
+      ],
+      [
+       "Arch_deck_18_sf",
+       5
+      ],
+      [
+       "Arch_deck_19_sf",
+       4
+      ]
+     ],
+     "other_back": [
+      [
+       "SK_SKIRT_1",
+       10
+      ],
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_08",
+       4
+      ],
+      [
+       "SK_SKIRT_0",
+       4
+      ],
+      [
+       "Arch_deck_17_s",
+       2
+      ],
+      [
+       "Arch_EL_LC-HAB_1",
+       1
+      ]
+     ],
+     "clearance_m": {
+      "farm_deck": [
+       0.158,
+       "Arch_deck_15_t4"
+      ],
+      "collar": [
+       0.351,
+       "Arch_Node_Fittings"
+      ]
+     },
+     "rejection_to_space_W": 21666.631583958348,
+     "incident_on_vessels_W": 12351.406139329505,
+     "incident_on_rings_W": 551.084676008136
+    },
+    {
+     "tab": "Arch_LOW_Tab_270_A",
+     "x": [
+      76.6,
+      89.65
+     ],
+     "r": [
+      31.52,
+      37.0
+     ],
+     "face_area_m2": 71.6,
+     "front": {
+      "collar": 0.0067,
+      "farm_deck": 0.04895,
+      "fuel_lines": 0.0126,
+      "other": 0.00315,
+      "ring": 0.00215,
+      "space": 0.4732,
+      "vessel_O7": 0.45325
+     },
+     "back": {
+      "collar": 0.4573,
+      "farm_deck": 0.0504,
+      "fuel_lines": 0.0051,
+      "other": 0.0023,
+      "ring": 0.0088,
+      "space": 0.247,
+      "vessel_I3": 0.0041,
+      "vessel_I4": 0.0071,
+      "vessel_O7": 0.0723,
+      "vessel_O8": 0.1456
+     },
+     "other_front": [
+      [
+       "SK_SKIRT_1",
+       26
+      ],
+      [
+       "SK_SKIRT_0",
+       12
+      ],
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_19",
+       5
+      ],
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_20",
+       5
+      ],
+      [
+       "Prod_BROW_AFT_panels",
+       3
+      ]
+     ],
+     "other_back": [
+      [
+       "SK_SKIRT_1",
+       7
+      ],
+      [
+       "SK_SKIRT_0",
+       6
+      ],
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_28",
+       3
+      ],
+      [
+       "Arch_deck_18_sf",
+       2
+      ],
+      [
+       "Prod_BROW_AFT_panels",
+       2
+      ]
+     ],
+     "clearance_m": {
+      "farm_deck": [
+       0.153,
+       "Arch_deck_15_t4"
+      ],
+      "collar": [
+       0.351,
+       "Arch_Node_Fittings"
+      ],
+      "vessel": [
+       0.073,
+       "Fuel_Tank_O7_He3"
+      ]
+     },
+     "rejection_to_space_W": 18130.238842668594,
+     "incident_on_vessels_W": 17853.525795619345,
+     "incident_on_rings_W": 101.10669026800487
+    },
+    {
+     "tab": "Arch_LOW_Tab_270_B",
+     "x": [
+      76.6,
+      89.65
+     ],
+     "r": [
+      31.52,
+      37.0
+     ],
+     "face_area_m2": 71.6,
+     "front": {
+      "LOW_blade": 0.0004,
+      "collar": 0.0046,
+      "farm_deck": 0.0924,
+      "fuel_lines": 0.0074,
+      "other": 0.0053,
+      "ring": 0.01125,
+      "space": 0.56145,
+      "vessel_I3": 0.0145,
+      "vessel_I4": 0.0046,
+      "vessel_O8": 0.2981
+     },
+     "back": {
+      "LOW_blade": 0.0001,
+      "collar": 0.4518,
+      "farm_deck": 0.0361,
+      "fuel_lines": 0.0026,
+      "other": 0.0016,
+      "ring": 0.0013,
+      "space": 0.2278,
+      "vessel_I3": 0.0001,
+      "vessel_O7": 0.2786
+     },
+     "other_front": [
+      [
+       "SK_SKIRT_1",
+       37
+      ],
+      [
+       "SK_SKIRT_0",
+       19
+      ],
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_27",
+       10
+      ],
+      [
+       "Prod_BROW_AFT_panels",
+       8
+      ],
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_30",
+       5
+      ]
+     ],
+     "other_back": [
+      [
+       "SK_SKIRT_1",
+       6
+      ],
+      [
+       "SK_SKIRT_0",
+       5
+      ],
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_22",
+       2
+      ],
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_23",
+       1
+      ],
+      [
+       "Hull_Aft_Body",
+       1
+      ]
+     ],
+     "clearance_m": {
+      "farm_deck": [
+       0.158,
+       "Arch_deck_15_t4"
+      ],
+      "collar": [
+       0.351,
+       "Arch_Node_Fittings"
+      ],
+      "vessel": [
+       1.336,
+       "Fuel_Tank_O7_He3"
+      ]
+     },
+     "rejection_to_space_W": 21511.459421420714,
+     "incident_on_vessels_W": 12746.467228039859,
+     "incident_on_rings_W": 433.8009152972503
+    }
+   ],
+   "face_area_m2": 429.6,
+   "space_view_front": 0.5659,
+   "rejection_to_space_W": 130093.6590835568,
+   "incident_on_vessels_W": 77440.91334721052,
+   "incident_on_rings_W": 3775.4302427023204,
+   "blanket_leak_20K_W": {
+    "I1": 7.77,
+    "I2": 3.042,
+    "I3": 4.6,
+    "I4": 4.729,
+    "O1": 75.206,
+    "O2": 39.506,
+    "O3": 0.464,
+    "O4": 96.915,
+    "O5": 75.553,
+    "O7": 130.574,
+    "O8": 76.199
+   },
+   "peak_irradiance_W_m2": {
+    "I1": 15.7,
+    "I2": 15.27,
+    "I3": 13.36,
+    "I4": 17.39,
+    "O1": 155.2,
+    "O2": 53.12,
+    "O3": 3.25,
+    "O4": 264.15,
+    "O5": 154.84,
+    "O7": 420.98,
+    "O8": 162.79
+   },
+   "blanket_design_flux_W_m2": 0.14120161146013782,
+   "low_load_from_leak_W": 31388.06590812353,
+   "low_net_W": 98705.59317543327,
+   "r_max_m": 37.0,
+   "x_min_m": 76.6,
+   "vs_released": {
+    "rejection_W": -32536.345784433986,
+    "leak_low_W": 29336.94508158666,
+    "net_low_W": -61873.290866020645,
+    "area_for_released_rejection": 1.2500993977234238
+   }
+  },
+  "CANOPY": {
+   "layout": "CANOPY",
+   "eps_back": 0.05,
+   "tabs": [
+    {
+     "tab": "Arch_LOW_Tab_30_A",
+     "x": [
+      77.5,
+      92.0
+     ],
+     "r": [
+      36.01,
+      36.49
+     ],
+     "face_area_m2": 71.6,
+     "front": {
+      "collar": 0.005,
+      "other": 0.0012,
+      "space": 0.9938
+     },
+     "back": {
+      "LOW_blade": 0.0092,
+      "collar": 0.1138,
+      "farm_deck": 0.1384,
+      "fuel_lines": 0.0177,
+      "other": 0.083,
+      "ring": 0.0456,
+      "space": 0.0605,
+      "vessel_I1": 0.0762,
+      "vessel_I2": 0.0069,
+      "vessel_I4": 0.0357,
+      "vessel_O1": 0.3498,
+      "vessel_O2": 0.0563,
+      "vessel_O3": 0.0056,
+      "vessel_O4": 0.0013
+     },
+     "other_front": [
+      [
+       "SK_SKIRT_1",
+       20
+      ],
+      [
+       "SK_SKIRT_0",
+       3
+      ],
+      [
+       "SK_Hoop_r37",
+       1
+      ]
+     ],
+     "other_back": [
+      [
+       "Hull_Forward_Collar",
+       480
+      ],
+      [
+       "Arch_deck_17_sf",
+       55
+      ],
+      [
+       "Hull_Aft_Body",
+       51
+      ],
+      [
+       "Arch_deck_18_sf",
+       35
+      ],
+      [
+       "Arch_deck_17_s",
+       19
+      ]
+     ],
+     "clearance_m": {
+      "collar": [
+       0.335,
+       "Arch_Node_Fittings"
+      ],
+      "farm_deck": [
+       1.171,
+       "Arch_deck_15_t4"
+      ],
+      "vessel": [
+       5.107,
+       "Fuel_Tank_O1_He3"
+      ]
+     },
+     "rejection_to_space_W": 38076.56669874059,
+     "incident_on_vessels_W": 1131.9692186215784,
+     "incident_on_rings_W": 97.06242265728466
+    },
+    {
+     "tab": "Arch_LOW_Tab_30_B",
+     "x": [
+      77.5,
+      92.0
+     ],
+     "r": [
+      36.01,
+      36.49
+     ],
+     "face_area_m2": 71.6,
+     "front": {
+      "collar": 0.00555,
+      "other": 0.001,
+      "space": 0.99345
+     },
+     "back": {
+      "LOW_blade": 0.0164,
+      "collar": 0.1203,
+      "farm_deck": 0.101,
+      "fuel_lines": 0.0244,
+      "other": 0.1091,
+      "ring": 0.1003,
+      "space": 0.0763,
+      "vessel_I1": 0.09,
+      "vessel_I2": 0.0025,
+      "vessel_I4": 0.097,
+      "vessel_O1": 0.1027,
+      "vessel_O2": 0.1596,
+      "vessel_O4": 0.0004
+     },
+     "other_front": [
+      [
+       "SK_SKIRT_1",
+       17
+      ],
+      [
+       "SK_SKIRT_0",
+       2
+      ],
+      [
+       "SN_Shield_Skirt",
+       1
+      ]
+     ],
+     "other_back": [
+      [
+       "Hull_Forward_Collar",
+       646
+      ],
+      [
+       "Hull_Aft_Body",
+       72
+      ],
+      [
+       "Arch_deck_17_sf",
+       58
+      ],
+      [
+       "Arch_deck_18_sf",
+       27
+      ],
+      [
+       "Arch_deck_17_s",
+       24
+      ]
+     ],
+     "clearance_m": {
+      "collar": [
+       0.335,
+       "Arch_Node_Fittings"
+      ],
+      "fuel_lines": [
+       4.071,
+       "Fuel_Transfer_D2_A_Ext"
+      ]
+     },
+     "rejection_to_space_W": 38063.15675876821,
+     "incident_on_vessels_W": 962.5356913514061,
+     "incident_on_rings_W": 213.49475860801866
+    },
+    {
+     "tab": "Arch_LOW_Tab_150_A",
+     "x": [
+      77.5,
+      92.0
+     ],
+     "r": [
+      36.01,
+      36.49
+     ],
+     "face_area_m2": 71.6,
+     "front": {
+      "collar": 0.00565,
+      "other": 0.00165,
+      "space": 0.9927
+     },
+     "back": {
+      "LOW_blade": 0.003,
+      "collar": 0.1031,
+      "farm_deck": 0.1217,
+      "fuel_lines": 0.0132,
+      "other": 0.0113,
+      "ring": 0.0232,
+      "space": 0.0551,
+      "vessel_I2": 0.0842,
+      "vessel_I3": 0.0081,
+      "vessel_O4": 0.4622,
+      "vessel_O5": 0.0956,
+      "vessel_O7": 0.0193
+     },
+     "other_front": [
+      [
+       "SK_SKIRT_1",
+       29
+      ],
+      [
+       "SK_SKIRT_0",
+       3
+      ],
+      [
+       "SN_Shield_Skirt",
+       1
+      ]
+     ],
+     "other_back": [
+      [
+       "Arch_deck_17_sf",
+       22
+      ],
+      [
+       "Arch_deck_18_sf",
+       14
+      ],
+      [
+       "Prod_BROW_AFT_panels",
+       11
+      ],
+      [
+       "Hull_Aft_Body",
+       10
+      ],
+      [
+       "SK_SKIRT_1",
+       6
+      ]
+     ],
+     "clearance_m": {
+      "collar": [
+       0.335,
+       "Arch_Node_Fittings"
+      ],
+      "farm_deck": [
+       1.167,
+       "Arch_deck_15_t4"
+      ],
+      "vessel": [
+       3.356,
+       "Fuel_Tank_O4_He3"
+      ]
+     },
+     "rejection_to_space_W": 38034.421173113085,
+     "incident_on_vessels_W": 1424.8593361137364,
+     "incident_on_rings_W": 49.382636088793944
+    },
+    {
+     "tab": "Arch_LOW_Tab_150_B",
+     "x": [
+      77.5,
+      92.0
+     ],
+     "r": [
+      36.01,
+      36.49
+     ],
+     "face_area_m2": 71.6,
+     "front": {
+      "collar": 0.00535,
+      "other": 0.00105,
+      "space": 0.9936
+     },
+     "back": {
+      "LOW_blade": 0.0027,
+      "collar": 0.1115,
+      "farm_deck": 0.1436,
+      "fuel_lines": 0.0117,
+      "other": 0.0126,
+      "ring": 0.0259,
+      "space": 0.047,
+      "vessel_I1": 0.007,
+      "vessel_I2": 0.1504,
+      "vessel_I3": 0.0049,
+      "vessel_O4": 0.1416,
+      "vessel_O5": 0.3411
+     },
+     "other_front": [
+      [
+       "SK_SKIRT_1",
+       19
+      ],
+      [
+       "SK_SKIRT_0",
+       2
+      ]
+     ],
+     "other_back": [
+      [
+       "Hull_Aft_Body",
+       24
+      ],
+      [
+       "Arch_deck_17_sf",
+       18
+      ],
+      [
+       "Arch_deck_18_sf",
+       10
+      ],
+      [
+       "Arch_deck_17_s",
+       9
+      ],
+      [
+       "SK_SKIRT_0",
+       6
+      ]
+     ],
+     "clearance_m": {
+      "collar": [
+       0.335,
+       "Arch_Node_Fittings"
+      ],
+      "farm_deck": [
+       1.171,
+       "Arch_deck_15_t4"
+      ],
+      "vessel": [
+       5.218,
+       "Fuel_Tank_O5_He3"
+      ]
+     },
+     "rejection_to_space_W": 38068.90387589923,
+     "incident_on_vessels_W": 1372.9224257444869,
+     "incident_on_rings_W": 55.129753219817374
+    },
+    {
+     "tab": "Arch_LOW_Tab_270_A",
+     "x": [
+      77.5,
+      92.0
+     ],
+     "r": [
+      36.01,
+      36.49
+     ],
+     "face_area_m2": 71.6,
+     "front": {
+      "LOW_blade": 5e-05,
+      "collar": 0.00505,
+      "other": 0.00135,
+      "space": 0.99355
+     },
+     "back": {
+      "LOW_blade": 0.0004,
+      "collar": 0.1036,
+      "farm_deck": 0.073,
+      "fuel_lines": 0.0067,
+      "other": 0.0049,
+      "ring": 0.0084,
+      "space": 0.055,
+      "vessel_I3": 0.004,
+      "vessel_I4": 0.0091,
+      "vessel_O6": 0.0082,
+      "vessel_O7": 0.6402,
+      "vessel_O8": 0.0865
+     },
+     "other_front": [
+      [
+       "SK_SKIRT_1",
+       24
+      ],
+      [
+       "SK_SKIRT_0",
+       3
+      ]
+     ],
+     "other_back": [
+      [
+       "SK_SKIRT_0",
+       6
+      ],
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_19",
+       5
+      ],
+      [
+       "SK_SKIRT_1",
+       5
+      ],
+      [
+       "Prod_BROW_AFT_panels",
+       4
+      ],
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_22",
+       4
+      ]
+     ],
+     "clearance_m": {
+      "collar": [
+       0.335,
+       "Arch_Node_Fittings"
+      ],
+      "farm_deck": [
+       1.177,
+       "Arch_deck_15_t4"
+      ],
+      "vessel": [
+       2.116,
+       "Fuel_Tank_O7_He3"
+      ]
+     },
+     "rejection_to_space_W": 38066.98817018889,
+     "incident_on_vessels_W": 1592.1643014835297,
+     "incident_on_rings_W": 17.879919963184012
+    },
+    {
+     "tab": "Arch_LOW_Tab_270_B",
+     "x": [
+      77.5,
+      92.0
+     ],
+     "r": [
+      36.01,
+      36.49
+     ],
+     "face_area_m2": 71.6,
+     "front": {
+      "LOW_blade": 5e-05,
+      "collar": 0.00545,
+      "other": 0.00125,
+      "space": 0.99325
+     },
+     "back": {
+      "LOW_blade": 0.0023,
+      "collar": 0.1068,
+      "farm_deck": 0.1175,
+      "fuel_lines": 0.0098,
+      "other": 0.0066,
+      "ring": 0.0167,
+      "space": 0.0433,
+      "vessel_I2": 0.0001,
+      "vessel_I3": 0.1212,
+      "vessel_I4": 0.0021,
+      "vessel_O7": 0.2387,
+      "vessel_O8": 0.3349
+     },
+     "other_front": [
+      [
+       "SK_SKIRT_1",
+       20
+      ],
+      [
+       "SK_SKIRT_0",
+       3
+      ],
+      [
+       "SK_Hoop_r45",
+       1
+      ],
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_25",
+       1
+      ]
+     ],
+     "other_back": [
+      [
+       "Hull_Aft_Body",
+       15
+      ],
+      [
+       "Prod_BROW_AFT_panels",
+       7
+      ],
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_30",
+       4
+      ],
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_32",
+       4
+      ],
+      [
+       "Arch_deck_17_sf",
+       3
+      ]
+     ],
+     "clearance_m": {
+      "collar": [
+       0.335,
+       "Arch_Node_Fittings"
+      ],
+      "farm_deck": [
+       1.171,
+       "Arch_deck_15_t4"
+      ],
+      "vessel": [
+       5.218,
+       "Fuel_Tank_O8_He3"
+      ]
+     },
+     "rejection_to_space_W": 38055.49393592684,
+     "incident_on_vessels_W": 1483.6076445641975,
+     "incident_on_rings_W": 35.54698373633013
+    }
+   ],
+   "face_area_m2": 429.6,
+   "space_view_front": 0.9934,
+   "rejection_to_space_W": 228365.53061263685,
+   "incident_on_vessels_W": 7968.0586178789345,
+   "incident_on_rings_W": 468.49647427342876,
+   "blanket_leak_20K_W": {
+    "I1": 2.123,
+    "I2": 3.001,
+    "I3": 1.695,
+    "I4": 1.764,
+    "O1": 5.603,
+    "O2": 2.65,
+    "O3": 0.068,
+    "O4": 7.542,
+    "O5": 5.403,
+    "O6": 0.1,
+    "O7": 11.298,
+    "O8": 5.215
+   },
+   "peak_irradiance_W_m2": {
+    "I1": 2.76,
+    "I2": 4.88,
+    "I3": 3.61,
+    "I4": 2.97,
+    "O1": 9.94,
+    "O2": 3.43,
+    "O3": 0.36,
+    "O4": 15.0,
+    "O5": 10.12,
+    "O6": 0.54,
+    "O7": 23.67,
+    "O8": 10.3
+   },
+   "blanket_design_flux_W_m2": 0.14120161146013782,
+   "low_load_from_leak_W": 2834.2657048149185,
+   "low_net_W": 225531.26490782193,
+   "r_max_m": 36.49,
+   "x_min_m": 77.5,
+   "vs_released": {
+    "rejection_W": 65735.52574464606,
+    "leak_low_W": 783.144878278044,
+    "net_low_W": 64952.38086636801,
+    "area_for_released_rejection": 0.7121477765567458
+   }
+  },
+  "CANOPY_back_bound": {
+   "layout": "CANOPY",
+   "eps_back": 0.1,
+   "tabs": [
+    {
+     "tab": "Arch_LOW_Tab_30_A",
+     "x": [
+      77.5,
+      92.0
+     ],
+     "r": [
+      36.01,
+      36.49
+     ],
+     "face_area_m2": 71.6,
+     "front": {
+      "collar": 0.005,
+      "other": 0.0012,
+      "space": 0.9938
+     },
+     "back": {
+      "LOW_blade": 0.0092,
+      "collar": 0.1138,
+      "farm_deck": 0.1384,
+      "fuel_lines": 0.0177,
+      "other": 0.083,
+      "ring": 0.0456,
+      "space": 0.0605,
+      "vessel_I1": 0.0762,
+      "vessel_I2": 0.0069,
+      "vessel_I4": 0.0357,
+      "vessel_O1": 0.3498,
+      "vessel_O2": 0.0563,
+      "vessel_O3": 0.0056,
+      "vessel_O4": 0.0013
+     },
+     "other_front": [
+      [
+       "SK_SKIRT_1",
+       20
+      ],
+      [
+       "SK_SKIRT_0",
+       3
+      ],
+      [
+       "SK_Hoop_r37",
+       1
+      ]
+     ],
+     "other_back": [
+      [
+       "Hull_Forward_Collar",
+       480
+      ],
+      [
+       "Arch_deck_17_sf",
+       55
+      ],
+      [
+       "Hull_Aft_Body",
+       51
+      ],
+      [
+       "Arch_deck_18_sf",
+       35
+      ],
+      [
+       "Arch_deck_17_s",
+       19
+      ]
+     ],
+     "clearance_m": {
+      "collar": [
+       0.335,
+       "Arch_Node_Fittings"
+      ],
+      "farm_deck": [
+       1.171,
+       "Arch_deck_15_t4"
+      ],
+      "vessel": [
+       5.107,
+       "Fuel_Tank_O1_He3"
+      ]
+     },
+     "rejection_to_space_W": 38076.56669874059,
+     "incident_on_vessels_W": 2263.938437243157,
+     "incident_on_rings_W": 194.1248453145693
+    },
+    {
+     "tab": "Arch_LOW_Tab_30_B",
+     "x": [
+      77.5,
+      92.0
+     ],
+     "r": [
+      36.01,
+      36.49
+     ],
+     "face_area_m2": 71.6,
+     "front": {
+      "collar": 0.00555,
+      "other": 0.001,
+      "space": 0.99345
+     },
+     "back": {
+      "LOW_blade": 0.0164,
+      "collar": 0.1203,
+      "farm_deck": 0.101,
+      "fuel_lines": 0.0244,
+      "other": 0.1091,
+      "ring": 0.1003,
+      "space": 0.0763,
+      "vessel_I1": 0.09,
+      "vessel_I2": 0.0025,
+      "vessel_I4": 0.097,
+      "vessel_O1": 0.1027,
+      "vessel_O2": 0.1596,
+      "vessel_O4": 0.0004
+     },
+     "other_front": [
+      [
+       "SK_SKIRT_1",
+       17
+      ],
+      [
+       "SK_SKIRT_0",
+       2
+      ],
+      [
+       "SN_Shield_Skirt",
+       1
+      ]
+     ],
+     "other_back": [
+      [
+       "Hull_Forward_Collar",
+       646
+      ],
+      [
+       "Hull_Aft_Body",
+       72
+      ],
+      [
+       "Arch_deck_17_sf",
+       58
+      ],
+      [
+       "Arch_deck_18_sf",
+       27
+      ],
+      [
+       "Arch_deck_17_s",
+       24
+      ]
+     ],
+     "clearance_m": {
+      "collar": [
+       0.335,
+       "Arch_Node_Fittings"
+      ],
+      "fuel_lines": [
+       4.071,
+       "Fuel_Transfer_D2_A_Ext"
+      ]
+     },
+     "rejection_to_space_W": 38063.15675876821,
+     "incident_on_vessels_W": 1925.0713827028121,
+     "incident_on_rings_W": 426.9895172160373
+    },
+    {
+     "tab": "Arch_LOW_Tab_150_A",
+     "x": [
+      77.5,
+      92.0
+     ],
+     "r": [
+      36.01,
+      36.49
+     ],
+     "face_area_m2": 71.6,
+     "front": {
+      "collar": 0.00565,
+      "other": 0.00165,
+      "space": 0.9927
+     },
+     "back": {
+      "LOW_blade": 0.003,
+      "collar": 0.1031,
+      "farm_deck": 0.1217,
+      "fuel_lines": 0.0132,
+      "other": 0.0113,
+      "ring": 0.0232,
+      "space": 0.0551,
+      "vessel_I2": 0.0842,
+      "vessel_I3": 0.0081,
+      "vessel_O4": 0.4622,
+      "vessel_O5": 0.0956,
+      "vessel_O7": 0.0193
+     },
+     "other_front": [
+      [
+       "SK_SKIRT_1",
+       29
+      ],
+      [
+       "SK_SKIRT_0",
+       3
+      ],
+      [
+       "SN_Shield_Skirt",
+       1
+      ]
+     ],
+     "other_back": [
+      [
+       "Arch_deck_17_sf",
+       22
+      ],
+      [
+       "Arch_deck_18_sf",
+       14
+      ],
+      [
+       "Prod_BROW_AFT_panels",
+       11
+      ],
+      [
+       "Hull_Aft_Body",
+       10
+      ],
+      [
+       "SK_SKIRT_1",
+       6
+      ]
+     ],
+     "clearance_m": {
+      "collar": [
+       0.335,
+       "Arch_Node_Fittings"
+      ],
+      "farm_deck": [
+       1.167,
+       "Arch_deck_15_t4"
+      ],
+      "vessel": [
+       3.356,
+       "Fuel_Tank_O4_He3"
+      ]
+     },
+     "rejection_to_space_W": 38034.421173113085,
+     "incident_on_vessels_W": 2849.718672227473,
+     "incident_on_rings_W": 98.76527217758789
+    },
+    {
+     "tab": "Arch_LOW_Tab_150_B",
+     "x": [
+      77.5,
+      92.0
+     ],
+     "r": [
+      36.01,
+      36.49
+     ],
+     "face_area_m2": 71.6,
+     "front": {
+      "collar": 0.00535,
+      "other": 0.00105,
+      "space": 0.9936
+     },
+     "back": {
+      "LOW_blade": 0.0027,
+      "collar": 0.1115,
+      "farm_deck": 0.1436,
+      "fuel_lines": 0.0117,
+      "other": 0.0126,
+      "ring": 0.0259,
+      "space": 0.047,
+      "vessel_I1": 0.007,
+      "vessel_I2": 0.1504,
+      "vessel_I3": 0.0049,
+      "vessel_O4": 0.1416,
+      "vessel_O5": 0.3411
+     },
+     "other_front": [
+      [
+       "SK_SKIRT_1",
+       19
+      ],
+      [
+       "SK_SKIRT_0",
+       2
+      ]
+     ],
+     "other_back": [
+      [
+       "Hull_Aft_Body",
+       24
+      ],
+      [
+       "Arch_deck_17_sf",
+       18
+      ],
+      [
+       "Arch_deck_18_sf",
+       10
+      ],
+      [
+       "Arch_deck_17_s",
+       9
+      ],
+      [
+       "SK_SKIRT_0",
+       6
+      ]
+     ],
+     "clearance_m": {
+      "collar": [
+       0.335,
+       "Arch_Node_Fittings"
+      ],
+      "farm_deck": [
+       1.171,
+       "Arch_deck_15_t4"
+      ],
+      "vessel": [
+       5.218,
+       "Fuel_Tank_O5_He3"
+      ]
+     },
+     "rejection_to_space_W": 38068.90387589923,
+     "incident_on_vessels_W": 2745.8448514889737,
+     "incident_on_rings_W": 110.25950643963475
+    },
+    {
+     "tab": "Arch_LOW_Tab_270_A",
+     "x": [
+      77.5,
+      92.0
+     ],
+     "r": [
+      36.01,
+      36.49
+     ],
+     "face_area_m2": 71.6,
+     "front": {
+      "LOW_blade": 5e-05,
+      "collar": 0.00505,
+      "other": 0.00135,
+      "space": 0.99355
+     },
+     "back": {
+      "LOW_blade": 0.0004,
+      "collar": 0.1036,
+      "farm_deck": 0.073,
+      "fuel_lines": 0.0067,
+      "other": 0.0049,
+      "ring": 0.0084,
+      "space": 0.055,
+      "vessel_I3": 0.004,
+      "vessel_I4": 0.0091,
+      "vessel_O6": 0.0082,
+      "vessel_O7": 0.6402,
+      "vessel_O8": 0.0865
+     },
+     "other_front": [
+      [
+       "SK_SKIRT_1",
+       24
+      ],
+      [
+       "SK_SKIRT_0",
+       3
+      ]
+     ],
+     "other_back": [
+      [
+       "SK_SKIRT_0",
+       6
+      ],
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_19",
+       5
+      ],
+      [
+       "SK_SKIRT_1",
+       5
+      ],
+      [
+       "Prod_BROW_AFT_panels",
+       4
+      ],
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_22",
+       4
+      ]
+     ],
+     "clearance_m": {
+      "collar": [
+       0.335,
+       "Arch_Node_Fittings"
+      ],
+      "farm_deck": [
+       1.177,
+       "Arch_deck_15_t4"
+      ],
+      "vessel": [
+       2.116,
+       "Fuel_Tank_O7_He3"
+      ]
+     },
+     "rejection_to_space_W": 38066.98817018889,
+     "incident_on_vessels_W": 3184.3286029670594,
+     "incident_on_rings_W": 35.759839926368024
+    },
+    {
+     "tab": "Arch_LOW_Tab_270_B",
+     "x": [
+      77.5,
+      92.0
+     ],
+     "r": [
+      36.01,
+      36.49
+     ],
+     "face_area_m2": 71.6,
+     "front": {
+      "LOW_blade": 5e-05,
+      "collar": 0.00545,
+      "other": 0.00125,
+      "space": 0.99325
+     },
+     "back": {
+      "LOW_blade": 0.0023,
+      "collar": 0.1068,
+      "farm_deck": 0.1175,
+      "fuel_lines": 0.0098,
+      "other": 0.0066,
+      "ring": 0.0167,
+      "space": 0.0433,
+      "vessel_I2": 0.0001,
+      "vessel_I3": 0.1212,
+      "vessel_I4": 0.0021,
+      "vessel_O7": 0.2387,
+      "vessel_O8": 0.3349
+     },
+     "other_front": [
+      [
+       "SK_SKIRT_1",
+       20
+      ],
+      [
+       "SK_SKIRT_0",
+       3
+      ],
+      [
+       "SK_Hoop_r45",
+       1
+      ],
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_25",
+       1
+      ]
+     ],
+     "other_back": [
+      [
+       "Hull_Aft_Body",
+       15
+      ],
+      [
+       "Prod_BROW_AFT_panels",
+       7
+      ],
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_30",
+       4
+      ],
+      [
+       "Radiator_Bulkhead_Layer_3_Gore_32",
+       4
+      ],
+      [
+       "Arch_deck_17_sf",
+       3
+      ]
+     ],
+     "clearance_m": {
+      "collar": [
+       0.335,
+       "Arch_Node_Fittings"
+      ],
+      "farm_deck": [
+       1.171,
+       "Arch_deck_15_t4"
+      ],
+      "vessel": [
+       5.218,
+       "Fuel_Tank_O8_He3"
+      ]
+     },
+     "rejection_to_space_W": 38055.49393592684,
+     "incident_on_vessels_W": 2967.215289128395,
+     "incident_on_rings_W": 71.09396747266025
+    }
+   ],
+   "face_area_m2": 429.6,
+   "space_view_front": 0.9934,
+   "rejection_to_space_W": 228365.53061263685,
+   "incident_on_vessels_W": 15936.117235757869,
+   "incident_on_rings_W": 936.9929485468575,
+   "blanket_leak_20K_W": {
+    "I1": 4.257,
+    "I2": 6.033,
+    "I3": 3.403,
+    "I4": 3.539,
+    "O1": 11.337,
+    "O2": 5.32,
+    "O3": 0.137,
+    "O4": 15.328,
+    "O5": 10.924,
+    "O6": 0.201,
+    "O7": 23.117,
+    "O8": 10.547
+   },
+   "peak_irradiance_W_m2": {
+    "I1": 5.51,
+    "I2": 9.76,
+    "I3": 7.21,
+    "I4": 5.94,
+    "O1": 19.87,
+    "O2": 6.87,
+    "O3": 0.72,
+    "O4": 29.99,
+    "O5": 20.24,
+    "O6": 1.08,
+    "O7": 47.34,
+    "O8": 20.6
+   },
+   "blanket_design_flux_W_m2": 0.14120161146013782,
+   "low_load_from_leak_W": 5742.749404891503,
+   "low_net_W": 222622.78120774534,
+   "r_max_m": 36.49,
+   "x_min_m": 77.5,
+   "vs_released": {
+    "rejection_W": 65735.52574464606,
+    "leak_low_W": 3691.6285783546286,
+    "net_low_W": 62043.89716629143,
+    "area_for_released_rejection": 0.7121477765567458
+   }
+  }
+ }
+}

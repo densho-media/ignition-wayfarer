@@ -6398,7 +6398,7 @@ eye_mount = "TURRET"           # released "WELL": the four EYE telescopes in Bow
 crown_frame = "GIRDER"         # released "STRUTS": thrust struts and flank ties. GIRDER: A-frames and flank struts to a two-ring thrust girder (#57 H1/H3, #74 C; U1)
 collar_legs = "REROUTED"       # released "RELEASED": collar:14 ring-side legs land at x 59.51/60.36. REROUTED: on the x 55.51 nodes with collar:15-21 stiffened (#57 H2, #74; U4)
 dust_protection = true         # released false. true: Stern Shield, Shield Skirt, Engine Armour (inner edge r 5.0 m), Strike Net, stern Lance (#66 W1-W3, W5; #78 A6-A8; U2)
-low_tabs = "RELEASED"          # the six LOW forward tabs over the ring bay. FARM (#57 HD) is gated: G4 thermal check (lab/studies/production-integration, H-TAB)
+low_tabs = "CANOPY"            # released "RELEASED": the six LOW forward tabs over the ring bay. CANOPY: the same six panels and face area over the farm, facing outward (#111 EC-H, H-TAB)
 
 [reconciled.turrets]
 status = "CANDIDATE"
@@ -6489,6 +6489,14 @@ foot_r_max_m = 5.6             # the ring-side legs: the end on the hull
 land_x_m = 55.51               # the existing x 55.51 body nodes
 stiffen_groups = ["collar:15", "collar:16", "collar:17", "collar:18", "collar:19", "collar:20", "collar:21"]
 stiffen_radius_factor = 1.10   # outer radius, wall kept (+1.81 t)
+
+[reconciled.low_tab_canopy]
+status = "CANDIDATE"
+source = "#111 EC-H (lab/studies/production-integration REPORT section 10, results/tab_relocation.json): the LOW forward tabs leave the ring bay"
+x_m = [77.5, 92.0]             # hung from the collar:15/16 truss nodes at x 76.0, 84.0 (fixed) and 92.0; 1.0 m forward of the farm thrust deck's outer band (x 76.48)
+r_normal_m = 36.0              # panel plane distance from the axis: 1.5 m over the vessel envelope (r 34.5), corners inside the Brow shadow (r 37.0)
+t_inner_m = 1.0                # inner edge off the blade plane, the released tab offset: clear of the collar truss
+# Panel width follows from the released panel face area (WSI RAD-LOWTAB, unchanged): width = area / (x_m[1] - x_m[0]).
 
 [reconciled.mass]
 status = "CANDIDATE (not booked: U5 and T6 decide the ledger; the FDA S2 ledger and mission data are unchanged)"

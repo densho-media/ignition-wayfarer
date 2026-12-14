@@ -196,6 +196,28 @@ def _P(x, a, u, t):
     return (x, u*math.cos(a)-t*math.sin(a), u*math.sin(a)+t*math.cos(a))
 
 
+LOW_TAB_THICKNESS_M = 0.06
+LOW_TAB_ROLE = {
+    'RELEASED': 'LOW forward tab: single-face panel 1.0 m off the blade plane, straddling the bypass collar truss (outer face white, inner face '
+                'low-e), hung from the collar truss nodes on sliding clevises',
+    'CANOPY': 'LOW forward tab over the farm (EC-H, #111): single-face panel beside the collar truss, white face outward to space, low-e back '
+              'toward the vessels, hung from the collar:15/16 truss nodes on sliding clevises; same face area as the released tab'}
+
+
+def _quad_normal(corners):
+    a, b = ([corners[k][i]-corners[0][i] for i in range(3)] for k in (1, 3))
+    return (a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0])
+
+
+def _slab(corners, normal, thickness_m):
+    """A thin box on a planar quad: the emitting face on the normal side, the back face behind it."""
+    h = thickness_m/2
+    if sum(u*v for u, v in zip(_quad_normal(corners), normal)) < 0:
+        corners = corners[::-1]
+    vs = [tuple(p[i]-normal[i]*h for i in range(3)) for p in corners]+[tuple(p[i]+normal[i]*h for i in range(3)) for p in corners]
+    return vs, [(0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)]
+
+
 def thermal_hardware(c, s):
     """The WSI-1.0 blade hardware the production radiator generator has no parameters for, on the three production blade planes:
     the H6a four-trunk column on the -z face with its shared saddles and section branches, the forward-pointing HOT fin manifolds and the
@@ -204,6 +226,8 @@ def thermal_hardware(c, s):
     CF = architecture.config(s)
     m_tr = material('H6a_Trunk', (.42, .40, .38)); m_sad = material('H6a_Saddle', (.30, .31, .33)); m_man = material('Hot_Fin_Manifold', (.20, .22, .24))
     m_tab = material('RadiatorZoneLOW_Tab', (.66, .84, .98))
+    import reconciled
+    low_tab_mode = reconciled.low_tabs_mode(s); low_tab_panels = reconciled.low_tab_panels(s)
     r_tr = h['r_outer_m']; x0, x1 = h['x'][0]+d, h['x'][1]+d
     for a_deg in architecture.blades(s):
         a = math.radians(a_deg); tag_ = f'{a_deg:.0f}'
@@ -247,15 +271,11 @@ def thermal_hardware(c, s):
         _stamp(o, s, role='HOT fin manifolds (DR-3D-04): Li heat-pipe fins point forward 1.47 m from each radial manifold', blade_az=a_deg,
                manifolds=len(man)//2, pitch_m=lay['manifold_pitch_m'], planform_m2=0.0, emitting=False,
                mass_owner='architecture ledger HOT fin manifolds')
-        lt = lay['low_tabs']; tx0, tx1 = lt['x'][0]+d, lt['x'][1]+d; r0, r1 = lt['r']
-        for sgn, side in ((-1, 'A'), (1, 'B')):
-            w = sgn*lt['t_offset_m']; th = 0.03
-            vs = [_P(xx, a, rr, w+dt) for dt in (-th, th) for xx, rr in ((tx0, r0), (tx1, r0), (tx1, r1), (tx0, r1))]
-            fs = [(0, 1, 2, 3), (7, 6, 5, 4), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)]
-            o = mesh(c, f'Arch_LOW_Tab_{tag_}_{side}', vs, fs, m_tab, kind='radiator_tab')      # own kind: not a blade cell (FGR-005 blade measures)
-            _stamp(o, s, role='LOW forward tab: single-face panel 1.0 m off the blade plane, straddling the bypass collar truss (outer face white, '
-                   'inner face low-e), hung from the collar truss nodes on sliding clevises', blade_az=a_deg, thermal_zone='LOW', radiator_section='LOW',
-                   planform_m2=(tx1-tx0)*(r1-r0), emitting_faces=1, mass_owner='architecture ledger RAD-LOWTAB + WSI split-panel row', note=lt['note'])
+        for panel in (q for q in low_tab_panels if q['az_deg'] == a_deg):
+            o = mesh(c, panel['name'], *_slab(panel['corners'], panel['normal'], LOW_TAB_THICKNESS_M), m_tab, kind='radiator_tab')      # own kind: not a blade cell (FGR-005 blade measures)
+            _stamp(o, s, role=LOW_TAB_ROLE[low_tab_mode], blade_az=a_deg, thermal_zone='LOW', radiator_section='LOW',
+                   planform_m2=panel['face_area_m2'], emitting_faces=1, emitting_normal=[round(v, 6) for v in panel['normal']],
+                   low_tabs=low_tab_mode, mass_owner='architecture ledger RAD-LOWTAB + WSI split-panel row', note=lay['low_tabs']['note'])
 
 
 ASSEMBLIES = 'data/architecture/wsi_1_0_assemblies.json'
