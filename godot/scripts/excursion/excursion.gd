@@ -178,6 +178,10 @@ func _free_unused() -> void:
 		n.free()
 
 func _ready() -> void:
+	if WfSession.perspective == "" and ("--helm" in OS.get_cmdline_user_args() or WfWebPage.requested() == "helm") and not "--check-excursion" in OS.get_cmdline_user_args():
+		_free_unused()
+		get_tree().change_scene_to_file.call_deferred("res://scenes/helm.tscn")   # WF-9 (#93): #helm opens at the helm
+		return
 	if eva_requested() and not "--check-excursion" in OS.get_cmdline_user_args():
 		get_tree().change_scene_to_file.call_deferred("res://scenes/eva_ops.tscn")
 		_free_unused()
@@ -824,7 +828,12 @@ func _unhandled_input(e: InputEvent) -> void:
 				float_push()
 		"exc.reset": training_reset()
 		"exc.eva":
-			WfSession.switch("exterior")             # WF-5: one session; the clock, the loaded ship and the place carry over
+			if WfSession.eva_hold() != "":            # WF-9: no spacewalk while the main engine thrusts
+				say(WfSession.eva_hold())
+			else:
+				WfSession.switch("exterior")             # WF-5: one session; the clock, the loaded ship and the place carry over
+		"exc.helm":
+			WfSession.switch("helm")                 # WF-9: to the helm; the flight has been flying all along
 		"exc.map":
 			if ring_map != null:
 				if map_hidden_by_page:
@@ -2204,7 +2213,7 @@ func touch_state() -> Dictionary:
 	if move == "LINE" and line.id == "BOARD" and ls > float(hatch["OUTER_HATCH"]["gate"][1]) and not ctl.busy():
 		acts.append(["exc.ops", "Ops · undock" if ctl.mode == "DOCKED" else "Ops · dock", "game"])
 	acts.append(["exc.view", "View", "nav"])
-	return {"move": "1d" if move == "LINE" else ("" if move == "FLOAT" else "2d"), "look": true, "actions": acts, "utility": [["exc.map", "Map"], ["exc.eva", "Outside"]],
+	return {"move": "1d" if move == "LINE" else ("" if move == "FLOAT" else "2d"), "look": true, "actions": acts, "utility": [["exc.map", "Map"], ["exc.eva", "Outside"], ["exc.helm", "Helm"]],
 		"stick_hint": ("climb / down" if on_ladder() else "up / down") if move == "LINE" else "move · rim runs",
 		"probe": touch_probe, "panels": [hud_goal, hud_prompt, ring_map] + ([_page()] if _page() != null else [])}
 
@@ -2318,3 +2327,5 @@ func _update_hud() -> void:
 	hud_status.text = "SIMULATION_ONLY · PROTOTYPE geometry · %s · %s · field %.3f g · mode %s · %s · %s · %s%s" % [where(),
 		"walking" if move == "WALK" else ("free float" if move == "FLOAT" else ("coasting" if coasting else "hand over hand")), g, ctl.mode, rings, drums,
 		"station docked" if ctl.docked else "station stand-off (display)", " · ramp x%d time-lapse" % int(TIMELAPSE) if ctl.busy() else ""]
+	if WfSession.flight_line() != "":
+		hud_status.text += "\n" + WfSession.flight_line()      # WF-9: the ship flies on while the visitor walks

@@ -6,6 +6,7 @@ package the walk reads, all from the saved assets and tracked inputs:
   wayfarer_docked.glb, manifest_docked.json, wf_sim_rig.json   export/godot.py --preset DOCKED (the same exporter as runtime-export)
   wf_route_v1.json                                             data/simulations/ (NAV-001 import, unchanged)
   wf_eva_ops.json                                              data/simulations/ (EVA-OPS-001, src/wayfarer/eva_ops.py)
+  wf_flight_v1.json                                            data/simulations/ (WF-9 #93: the #88 flight, imported for the helm)
   characters/                                                  `workflow.py play-characters` (LOCO-001/002): the player and the Y155
                                                                suit and drone, copied from the directory `--characters` names
 Without that directory the experiences show their CHARACTER MISSING labels and the browser check fails (no silent proxy). In the workspace copy
@@ -51,6 +52,7 @@ EVA_CHECK = ['res://scenes/eva_ops.tscn', '--', '--check-eva-ops']
 LOCO_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-locomotion']
 WORKER_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-worker']   # WF-6 (#90): habitat to microgravity
 INSPECTION_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '90000', '--', '--check-inspection']   # WF-7 (#91): suit and drone
+FLIGHT_CHECK = ['--fixed-fps', '60', 'res://scenes/helm.tscn', '--quit-after', '90000', '--', '--check-flight']   # WF-9 (#93): fly while exploring
 PRESETS = '''[preset.0]
 
 name="Web"
@@ -199,6 +201,16 @@ def worker_result(log):
     return {'result': data.get('result') if 'ERROR:' not in text else 'FAIL', 'fails': data.get('fails', []), 'notes': data.get('notes', {})}
 
 
+def flight_result(log):
+    """The flight check (flight/check_flight.gd, WF-9) from its log: result, failures and its measured notes."""
+    text = Path(log).read_text(errors='replace')
+    line = next((l for l in text.splitlines() if l.startswith('WF_GODOT_FLIGHT ')), None)
+    if line is None:
+        return {'result': 'FAIL', 'reason': 'no WF_GODOT_FLIGHT line'}
+    data = json.loads(line.split(' ', 1)[1])
+    return {'result': data.get('result') if 'ERROR:' not in text else 'FAIL', 'fails': data.get('fails', []), 'notes': data.get('notes', {})}
+
+
 def inspection_result(log):
     """The inspection check (check_inspection.gd, WF-7) from its log: result, failures and its measured notes."""
     text = Path(log).read_text(errors='replace')
@@ -273,6 +285,7 @@ def build(root, run_dir, out, identity, native=False, native_check=True, charact
                                            '--out', generated, '--identity', identity))
     shutil.copy2(root / 'data/simulations/wf_route_v1.json', generated / 'wf_route_v1.json')
     shutil.copy2(root / 'data/simulations/wf_eva_ops.json', generated / 'wf_eva_ops.json')
+    shutil.copy2(root / 'data/simulations/wf_flight_v1.json', generated / 'wf_flight_v1.json')
     reduced = list(REDUCED_FIDELITY)
     if characters:
         src = Path(characters)
@@ -322,6 +335,12 @@ def build(root, run_dir, out, identity, native=False, native_check=True, charact
         native_ref['inspection'] = {**inspection_result(log), 'seconds': round(time.monotonic() - s, 1)}
         if native_ref['inspection']['result'] != 'PASS':
             raise RuntimeError(f'native inspection check failed on the web package: {native_ref["inspection"]}')
+        s = time.monotonic()
+        log = run_dir / 'play-native-flight-check.log'
+        run_logged([godot, '--headless', '--path', str(project), *FLIGHT_CHECK], log, root)
+        native_ref['flight'] = {**flight_result(log), 'seconds': round(time.monotonic() - s, 1)}
+        if native_ref['flight']['result'] != 'PASS':
+            raise RuntimeError(f'native flight check failed on the web package: {native_ref["flight"]}')
         s = time.monotonic()
         log = run_dir / 'play-native-eva-ops-check.log'
         run_logged([godot, '--headless', '--fixed-fps', '60', '--path', str(project), *EVA_CHECK], log, root)

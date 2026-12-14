@@ -26,7 +26,7 @@ const CONTEXTS := {"ui": "Everywhere", "menu": "Review menu", "walk": "Induction
 	"demo": "Demonstrator 01 chapters", "inspector": "Ship inspector", "flight": "First Ignition timeline",
 	"thermal": "Heat balance explorer (timeline)", "life": "Life-support simulator", "lab": "Physics lab", "eva": "EVA drift and tethers",
 	"holo": "Subsystem hologram (M5 / M6)", "excursion": "Explore Interior (the walk)",
-	"evaops": "Explore Exterior (EVA Operations)"}
+	"evaops": "Explore Exterior (EVA Operations)", "helm": "Helm (fly the ship)"}
 
 # CTRL-001: the two playable experiences. Each names its scene context; an action whose "setup" lists the experience is essential to
 # start it: a fresh keyboard profile has no key for it, and the experience opens the controls setup until the player has chosen one.
@@ -164,7 +164,24 @@ const SCENE_ACTIONS := [
 			{"setup": ["interior"], "ask": "run (held while you walk forward)"}],
 		["exc.reset", "Training reset", [KEY_R], "TRAINING: back to the ring A landing (on ring A's deck only)."],
 		["exc.map", "Ring map", [KEY_M], "Show or hide the ring map (sectors, corridors, doors, the stretch walked)."],
-		["exc.eva", "EVA Operations", [KEY_F9], "Leave the walk for EVA Operations: the astronaut and the companion drone outside the hull (F8 there comes back)."]]],
+		["exc.eva", "EVA Operations", [KEY_F9], "Leave the walk for EVA Operations: the astronaut and the companion drone outside the hull (F8 there comes back)."],
+		["exc.helm", "Helm", [KEY_H], "WF-9: go to the helm and fly the ship (the flight keeps going while you walk)."]]],
+	# WF-9 (#93): the helm. The flight runs on in every perspective; these keys act only at the helm.
+	[["helm"], [["helm.throttle_up", "Throttle up", [KEY_UP], "Helm: throttle up 10 % (the burn acts from the next physics step, at most 60 s of mission time later)."],
+		["helm.throttle_down", "Throttle down", [KEY_DOWN], "Helm: throttle down 10 %."],
+		["helm.yaw_left", "Course left", [KEY_LEFT], "Helm: turn the burn direction 1 degree left (about the ecliptic pole)."],
+		["helm.yaw_right", "Course right", [KEY_RIGHT], "Helm: turn the burn direction 1 degree right."],
+		["helm.pitch_up", "Course up", [KEY_PAGEUP], "Helm: tilt the burn direction 1 degree out of the ecliptic, north."],
+		["helm.pitch_down", "Course down", [KEY_PAGEDOWN], "Helm: tilt the burn direction 1 degree south."],
+		["helm.warp_up", "Time warp up", [KEY_PERIOD], "Helm: run the mission clock 10 times faster (up to 100,000x); the physics steps stay the same."],
+		["helm.warp_down", "Time warp down", [KEY_COMMA], "Helm: run the mission clock 10 times slower (down to 1x)."],
+		["helm.guide", "Guidance / plan", [KEY_G], "Helm: hand the burns to the guidance law (it flies to the Mars arrival point at the arrival time) or back to the plan's burns."],
+		["helm.camera", "Camera", [KEY_C], "Helm: next camera distance around the ship."],
+		["helm.map", "Map", [KEY_M], "Helm: show or hide the solar system map."],
+		["helm.test", "Distance test", [KEY_F6], "Helm: the floating-origin test at Jupiter, 40 AU, 324 AU and 4.24 light-years (then back to the flight)."],
+		["helm.reset", "New flight", [KEY_F5], "Helm: start the flight again in the Earth parking orbit."],
+		["helm.outside", "EVA Operations", [KEY_F9], "Helm: go outside (only in a coast)."],
+		["helm.inside", "Back to the walk", [KEY_F8], "Helm: leave the controls for the walk; the ship keeps flying."]]],
 	[["demo"], [["demo.pause", "Pause chapter", [KEY_P], "Pause or resume the demonstrator chapter."],
 		["demo.autoplay", "Autoplay", [KEY_F2], "Let the chapter's body actions run by themselves (review aid; was A, which also walks left)."],
 		["demo.occupants", "Occupant not secured", [KEY_O], "Fault drill: an occupant is not secured, so the ring sequence holds."],
@@ -283,7 +300,8 @@ const SCENE_ACTIONS := [
 		["evaops.reset", "Training reset", [KEY_F5], "EVA Operations: TRAINING RESET, refill every vessel (not an in-world resupply).", [], "press"],
 		["evaops.checkpoint", "Return to checkpoint", [KEY_F6], "EVA Operations: back to the last checkpoint (training).", [], "press"],
 		["evaops.fault", "Inject valve fault", [KEY_F7], "EVA Operations (training): fail one drone valve closed.", [], "press"],
-		["evaops.exit", "Back to the walk", [KEY_F8], "EVA Operations: leave and open the station-to-ring walk.", [], "press"]]],
+		["evaops.exit", "Back to the walk", [KEY_F8], "EVA Operations: leave and open the station-to-ring walk.", [], "press"],
+		["evaops.helm", "Helm", [KEY_F11], "WF-9: back inside to the helm and fly the ship.", [], "press"]]],
 ]
 
 static func _expand(table: Array) -> Array:
@@ -827,7 +845,10 @@ const TOUCH_LABELS := {"ui.confirm": "Next", "ui.codex": "Help", "player.move_fo
 	"evaops.tether": "Tether", "evaops.push": "Push off", "evaops.boots": "Boots", "evaops.dock": "Dock", "evaops.autopilot": "Drone mode",
 	"evaops.arms": "Arms", "evaops.gripper": "Gripper", "evaops.interact": "Use", "evaops.help": "Call drone", "evaops.frame": "More > Drift / burn",
 	"evaops.training": "More > Training", "evaops.scenario": "More > First Flight", "evaops.reset": "More > Reset", "evaops.checkpoint": "More > Checkpoint",
-	"evaops.fault": "More > Valve fault", "evaops.exit": "Inside"}
+	"evaops.fault": "More > Valve fault", "evaops.exit": "Inside", "evaops.helm": "Helm", "exc.helm": "Helm",
+	"helm.throttle_up": "Thr +", "helm.throttle_down": "Thr −", "helm.yaw_left": "Left", "helm.yaw_right": "Right", "helm.pitch_up": "More > Course up",
+	"helm.pitch_down": "More > Course down", "helm.warp_up": "Warp +", "helm.warp_down": "Warp −", "helm.guide": "Guide", "helm.camera": "Cam",
+	"helm.map": "Map", "helm.test": "More > Distance test", "helm.reset": "More > New flight", "helm.outside": "Outside", "helm.inside": "Inside"}
 
 static func describe(d: Dictionary) -> String:
 	match str(d.t):

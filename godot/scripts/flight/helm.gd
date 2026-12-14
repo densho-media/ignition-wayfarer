@@ -1,0 +1,331 @@
+extends Node3D
+## WF-9 (#93): the helm. The visitor flies G.U. WAYFARER 001 from the Earth parking orbit toward Mars: throttle, course and time warp
+## act on the session's one flight state (WfSession.flight, WfFlightModel), which keeps flying while the visitor walks the ship or goes
+## outside, and is the same when they come back. The view is the ship from outside, with the Sun, the Earth, Mars and Jupiter drawn
+## around it from the flight state (WfSolarView: ship-centred, float64 until relative), and a map of the inner solar system.
+## Presentation and input only: the flight's physics lives in WfFlightModel; the ship geometry is the session's one exported ship.
+
+const CAM_DIST := [520.0, 1000.0, 1900.0]
+
+var model: WfFlightModel = null
+var ship: Node3D = null
+var cam: Camera3D = null
+var solar: WfSolarView = null
+var map: WfFlightMap = null
+var hud: Label = null
+var note: Label = null
+var layer: CanvasLayer = null
+var marker: MeshInstance3D = null
+var cam_i := 0
+var yaw := 2.4
+var pitch := -0.32
+var test: WfDistanceTest = null
+var test_i := -1
+var tests_done: Array = []
+var message := ""
+var message_t := 0.0
+var fps_frames := 0
+var fps_time := 0.0
+var fps := 0.0
+var check: Node = null
+
+func _ready() -> void:
+	model = WfSession.flight
+	_environment()
+	layer = CanvasLayer.new()
+	add_child(layer)
+	if model == null or not model.ok:
+		var l := Label.new()
+		l.text = "Helm: no flight scenario in the package (data/simulations/wf_flight_v1.json). Run runtime-export."
+		layer.add_child(l)
+		return
+	var ps := WfSession.ship_scene()
+	if ps != null:
+		ship = ps.instantiate()
+		add_child(ship)
+		var man := WfSession.manifest()
+		if not man.is_empty():                  # the exterior look EVA Operations applies (production layer, fractal shield)
+			WfProductionLayer.apply(ship, man)
+			WfFractalShield.apply(ship, man.get("look", {}).get("exterior", {}).get("grammar", {}).get("fractal_shield", {}))
+		_hide_station(ship)
+	cam = Camera3D.new()
+	cam.near = 1.0
+	cam.far = 5000.0
+	cam.fov = 55.0
+	add_child(cam)
+	cam.current = true
+	solar = WfSolarView.new()
+	solar.model = model
+	add_child(solar)
+	marker = MeshInstance3D.new()
+	var bm := BoxMesh.new()
+	bm.size = Vector3(4, 4, 4)
+	marker.mesh = bm
+	var mm := StandardMaterial3D.new()
+	mm.albedo_color = Color(0.95, 0.8, 0.3)
+	mm.emission_enabled = true
+	mm.emission = Color(0.4, 0.3, 0.05)
+	marker.material_override = mm
+	marker.visible = false
+	add_child(marker)
+	_hud()
+	solar.refresh()
+	aim("MARS")
+	WfInput.context = "helm"
+	WfInput.touch_provider = touch_state
+	tree_exiting.connect(func(): WfInput.touch_provider = Callable(); WfInput.release_touch())
+	WfWebPage.scene("helm")
+	WfSession.enter("helm", ship, func(): return null)
+	say(WfSession.arrival_line() if not WfSession.arrived_from.is_empty() else
+		"At the helm. %s burns toward Mars; Warp + runs the mission clock faster." % ("The plan" if model.mode == "PLAN" else "Guidance"))
+	print("WF_HELM ready")
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--shots="):
+			_shots(a.substr(8))
+	if "--check-flight" in OS.get_cmdline_user_args() and get_tree().root.get_node_or_null("WfFlightCheck") == null:
+		check = WfFlightCheck.new()                 # the check spans the walk and the spacewalk, so it lives on the tree root
+		check.name = "WfFlightCheck"
+		get_tree().root.add_child.call_deferred(check)
+
+func _environment() -> void:
+	var we := WorldEnvironment.new()
+	var env := Environment.new()
+	env.background_mode = Environment.BG_COLOR
+	env.background_color = Color(0.0, 0.0, 0.004)
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.ambient_light_color = Color(0.16, 0.18, 0.22)
+	env.ambient_light_energy = 0.35
+	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	we.environment = env
+	add_child(we)
+
+## In flight the ship is away from the station: the docking context of the exported scene (the station and its boom) is hidden.
+func _hide_station(n: Node) -> void:
+	for c in n.get_children():
+		var nm := String(c.name).to_lower()
+		if nm.contains("station") or nm.contains("stn_") or nm.contains("boarding_boom"):
+			(c as Node3D).visible = false if c is Node3D else true
+			continue
+		_hide_station(c)
+
+func _hud() -> void:
+	hud = Label.new()
+	hud.position = Vector2(12, 10)
+	hud.add_theme_font_size_override("font_size", 14)
+	hud.add_theme_color_override("font_color", Color(0.86, 0.93, 1.0))
+	hud.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
+	hud.add_theme_constant_override("outline_size", 4)
+	layer.add_child(hud)
+	note = Label.new()
+	note.add_theme_font_size_override("font_size", 14)
+	note.add_theme_color_override("font_color", Color(1.0, 0.92, 0.7))
+	note.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
+	note.add_theme_constant_override("outline_size", 4)
+	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	layer.add_child(note)
+	map = WfFlightMap.new()
+	map.setup(model)
+	layer.add_child(map)
+	_layout()
+	get_viewport().size_changed.connect(_layout)
+
+func _layout() -> void:
+	var vs := get_viewport().get_visible_rect().size
+	hud.position = Vector2(12, 64.0 if OS.has_feature("web") else 10.0)   # below the web shell's Exit button
+	var side := clampf(minf(vs.x, vs.y) * 0.38, 120.0, 300.0) if vs.y >= 500.0 else 120.0
+	map.size = Vector2(side, side)
+	map.position = Vector2(12, vs.y - side - 12)
+	note.position = Vector2(12, map.position.y - 52)
+	note.size = Vector2(minf(vs.x * 0.6, 520.0), 44)
+
+func say(t: String) -> void:
+	message = t
+	message_t = 8.0
+	print("WF_HELM ", t)
+
+func _process(dt: float) -> void:
+	if model == null or not model.ok:
+		return
+	fps_frames += 1
+	fps_time += dt
+	if fps_time >= 1.0:
+		fps = fps_frames / fps_time
+		fps_frames = 0
+		fps_time = 0.0
+	var lk := WfInput.take_look()
+	yaw -= lk.x
+	pitch = clampf(pitch - lk.y, -1.45, 1.45)
+	var d: float = CAM_DIST[cam_i]
+	var focus := Vector3(-5, 0, 0) if test == null else Vector3(100, 0, 0)
+	cam.position = focus + Vector3(cos(pitch) * cos(yaw), sin(pitch), cos(pitch) * sin(yaw)) * d
+	cam.look_at(focus, Vector3.UP)
+	solar.position = cam.position          # the sky follows the eye: bodies keep their true angular size and direction
+	if test != null:
+		test.advance(dt)
+		solar.override_sample = test.sample(model)
+		var rel := test.marker_rel()
+		var b := solar.basis_body * Vector3(rel[0], rel[1], rel[2])     # float32 only now: a 400 m offset
+		marker.position = Vector3(b.x, b.z, -b.y)
+		marker.visible = true
+	else:
+		solar.override_sample = {}
+		marker.visible = false
+	message_t -= dt
+	note.text = message if message_t > 0.0 else ""
+	hud.text = hud_text()
+
+func hud_text() -> String:
+	if test != null:
+		var r := test.record()
+		return "DISTANCE TEST · %s\nSun %s · sector cell %s\nTest marker 400 m ahead: error %.3f mm, frame jump %.3f mm\nNaive float32 frame would be off by %s\nF6 / More > Distance test: next place" % [
+			test.label, WfSolarView.dist_text(r["sun_m"]), str(r["cell"]), float(r["max_err_m"]) * 1000.0, float(r["max_jump_m"]) * 1000.0,
+			("%.1f m" % float(r["naive_err_m"])) if float(r["naive_err_m"]) >= 0.1 else ("%.1f mm" % (float(r["naive_err_m"]) * 1000.0))]
+	var smp := model.sample()
+	var v: Array = smp["v"]
+	var sp := sqrt(float(v[0]) * float(v[0]) + float(v[1]) * float(v[1]) + float(v[2]) * float(v[2]))
+	var on := model.off_nominal()
+	var lines := [
+		"T+%s · %s" % [WfFlightModel.met_text(model.met), model.phase_name()],
+		"Warp %sx%s · %s" % [WfFlightModel._num(model.warp()), " (held to %.0fx by this device)" % _eff_warp() if model.lag_ticks > 0 and _eff_warp() < model.warp() * 0.9 else "",
+			"PLAN burns" if model.mode == "PLAN" else ("GUIDANCE to the Mars arrival point" if model.mode == "GUIDE" else "engines safe")],
+		"Throttle %d %% · course %+.0f° / %+.0f° · thrust %s" % [roundi(model.throttle * 100.0), model.yaw_deg, model.pitch_deg,
+			"%d %%" % roundi(model.last_thrust * 100.0) if model.last_thrust > 0.0 else "off"],
+		"Speed vs Sun %.1f km/s · Mars %s · Earth %s" % [sp / 1000.0, WfSolarView.dist_text(model.dist_to("MARS")), WfSolarView.dist_text(model.dist_to("EARTH"))],
+		"Propellant used %.1f t" % (model.propellant_kg() / 1000.0),
+	]
+	if model.deviated:
+		lines.append("Off the #88 plan by %s, %.1f m/s" % [WfSolarView.dist_text(on[0]) if on[0] >= 1e6 else "%.1f km" % (on[0] / 1000.0), on[1]])
+	lines.append("Crew time %s · %.0f fps" % [WfSession.clock_text(), fps])
+	return "\n".join(lines)
+
+var _eff := 0.0
+var _eff_met := -1.0
+func _eff_warp() -> float:
+	return _eff
+
+func _physics_process(dt: float) -> void:
+	if model == null:
+		return
+	if _eff_met >= 0.0:
+		_eff = lerpf(_eff, (model.met - _eff_met) / dt, 0.1)
+	_eff_met = model.met
+
+func _unhandled_input(e: InputEvent) -> void:
+	if model == null or not model.ok:
+		return
+	if e is InputEventMouseMotion and Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):   # as EVA Operations: right drag turns the view
+		WfInput.add_look((e as InputEventMouseMotion).relative * 0.005)
+		return
+	if e is InputEventMouseButton and e.pressed and (e as InputEventMouseButton).button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
+		cam_i = clampi(cam_i + (1 if (e as InputEventMouseButton).button_index == MOUSE_BUTTON_WHEEL_DOWN else -1), 0, CAM_DIST.size() - 1)
+		return
+	if not WfInput.pressed(e):
+		return
+	match WfInput.action_of(e, ["helm"]):
+		"helm.throttle_up": _cmd("throttle", model.throttle + 0.1)
+		"helm.throttle_down": _cmd("throttle", model.throttle - 0.1)
+		"helm.yaw_left": _cmd("yaw", 1.0)
+		"helm.yaw_right": _cmd("yaw", -1.0)
+		"helm.pitch_up": _cmd("pitch", 1.0)
+		"helm.pitch_down": _cmd("pitch", -1.0)
+		"helm.warp_up": _cmd("warp", model.warp_i + 1)
+		"helm.warp_down": _cmd("warp", model.warp_i - 1)
+		"helm.guide": _cmd("plan" if model.mode == "GUIDE" else "guide")
+		"helm.camera":
+			cam_i = (cam_i + 1) % CAM_DIST.size()
+			aim("MARS")                           # each Cam press looks past the ship toward Mars
+		"helm.map": map.visible = not map.visible
+		"helm.test": next_test()
+		"helm.reset":
+			model.reset()
+			test = null
+			say("New flight: back in the Earth parking orbit at the epoch.")
+		"helm.outside": go("exterior")
+		"helm.inside": go("interior")
+		_: return
+	get_viewport().set_input_as_handled()
+
+## Put the camera on the far side of the ship from a body, a little above, so the body stands beyond the ship.
+func aim(body: String) -> void:
+	if solar == null or not solar.shown.has(body):
+		return
+	var d: Vector3 = solar.shown[body]["dir"]
+	var side := d.cross(Vector3.UP)
+	side = side.normalized() if side.length() > 0.1 else Vector3.FORWARD
+	var v: Vector3 = (-d * 0.75 + side * 0.6 + Vector3(0, 0.28, 0)).normalized()    # three-quarter view, the body beyond the ship
+	pitch = asin(clampf(v.y, -1.0, 1.0))
+	yaw = atan2(v.z, v.x)
+
+func _cmd(what: String, value = null) -> void:
+	var line := model.command_helm(what, value)
+	if line != "":
+		if what in ["throttle", "yaw", "pitch"] and model.mode == "PLAN" and not model.thrusting():
+			line += " (acts in the next burn)"
+		elif what in ["throttle", "yaw", "pitch"] and model.mode == "GUIDE":
+			line += " (guidance flies the burns; Plan hands them back)"
+		say(line)
+
+func go(to: String) -> void:
+	if to == "exterior" and WfSession.eva_hold() != "":
+		say(WfSession.eva_hold())
+		return
+	WfSession.switch(to)
+
+## The distance test: Jupiter, 40 AU, 324 AU, 4.24 ly, then back to the flight.
+func next_test() -> void:
+	if test != null:
+		tests_done.append(test.record())
+	test_i += 1
+	if test_i >= WfDistanceTest.CASES.size():
+		test_i = -1
+		test = null
+		map.visible = true
+		say("Distance test done: back to the flight.")
+		return
+	test = WfDistanceTest.create(WfDistanceTest.CASES[test_i][0], model)
+	map.visible = false
+	var v := Vector3(-0.55, 0.3, 0.78).normalized()                  # from behind and above the stern: the marker beyond the bow
+	pitch = asin(v.y)
+	yaw = atan2(v.z, v.x)
+	cam_i = 1
+	say("Distance test: %s. The ship is the origin; the yellow marker holds 400 m ahead." % test.label)
+
+func touch_state() -> Dictionary:
+	if model == null or not model.ok:
+		return {}
+	var acts := [["helm.warp_up", "Warp +", "primary"], ["helm.warp_down", "Warp −", "nav"],
+		["helm.throttle_up", "Thr +", "game"], ["helm.throttle_down", "Thr −", "game"],
+		["helm.yaw_left", "Left", "game"], ["helm.yaw_right", "Right", "game"],
+		["helm.guide", "Plan" if model.mode == "GUIDE" else "Guide", "game"]]
+	var util := [["helm.camera", "Cam"], ["helm.map", "Map"], ["helm.outside", "Outside"], ["helm.inside", "Inside"]]
+	var menu := [["helm.pitch_up", "Course up"], ["helm.pitch_down", "Course down"],
+		["helm.test", "Distance test" if test == null else "Next distance"], ["helm.reset", "New flight"]]
+	return {"move": "", "look": true, "actions": acts, "utility": util, "menu": menu, "probe": touch_probe, "panels": [hud, map, note]}
+
+func touch_probe() -> Dictionary:
+	return {"scene": "helm", "met": model.met, "warp": model.warp(), "mode": model.mode, "test": test.name if test != null else "",
+		"fps": snappedf(fps, 0.1)}
+
+## Review stills (-- --shots=<dir>, needs a rendering display): the parking orbit, burn 1, the coast with the map, the Mars orbit and
+## the distance test at 4.24 ly.
+func _shots(dir: String) -> void:
+	DirAccess.make_dir_recursive_absolute(dir)
+	var plan := model.plan
+	for st in [["1_parking", 3600.0, 1], ["2_burn_1", float(plan["t_ign"]) + 7200.0, 0], ["3_coast", 400000.0, 1],
+			["4_braking", float(plan["t_arr"]) - 30000.0, 2], ["5_mars_orbit", float(plan["t_arr"]) + 7200.0, 0]]:
+		model.advance_to(st[1])
+		model.met = st[1]
+		cam_i = st[2]
+		solar.refresh()
+		aim("MARS")
+		for i in 20:
+			await get_tree().process_frame
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_png(dir.path_join("helm_%s.png" % st[0]))
+	test_i = WfDistanceTest.CASES.size() - 2
+	next_test()
+	for i in 40:
+		await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png(dir.path_join("helm_6_distance_alpha.png"))
+	get_tree().quit()

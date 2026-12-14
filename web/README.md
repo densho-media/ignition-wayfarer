@@ -88,7 +88,9 @@ measurements and the open items are in [docs/wayfarer-web-experience-plan.md](..
   for the browser check. Interior and exterior are one ship session (WF-5, `godot/scripts/session.gd`): the walk's **Outside** and
   EVA's **Inside** touch buttons (F9, F8) change perspective without leaving the page, the ship clock keeps running (a reload keeps
   it through `sessionStorage`), each side names the part the visitor left by its component ID, and the ship is loaded once;
-  `window.wayfarerSession` publishes that state.
+  `window.wayfarerSession` publishes that state. WF-9 (#93): `#helm` (Explore Exterior's "Fly the ship", or **Helm** inside and
+  outside) opens the helm, the third perspective of the same session; the flight it sets keeps flying while the visitor walks or
+  goes outside (`window.wayfarerSession.flight`).
 - `status/`: the status page.
 - `engineering/story.css`: the Engineering pages' stylesheet. `tools/story.py` writes the pages from `data/`, the pure modules and
   `lab/` (the index, NOTES, REPORT summaries, figures, a problem map's `site.py --json`); `python3 tools/story.py --out DIR` builds

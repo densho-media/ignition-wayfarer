@@ -11,7 +11,7 @@ extends Node
 
 const SHIP := "res://generated/wayfarer_docked.glb"
 const MANIFEST := "res://generated/manifest_docked.json"
-const SCENES := {"interior": "res://scenes/excursion.tscn", "exterior": "res://scenes/eva_ops.tscn"}
+const SCENES := {"interior": "res://scenes/excursion.tscn", "exterior": "res://scenes/eva_ops.tscn", "helm": "res://scenes/helm.tscn"}
 const STORE := "wayfarerSession"        # sessionStorage key (web): the clock, place and switches survive a page reload
 const PUBLISH_S := 2.0                  # window.wayfarerSession and the place lookup, every two seconds (a ~6k-part scan)
 const SCHEMA := 1
@@ -26,6 +26,10 @@ var arrived_from := {}                  # the place the last perspective was lef
 var restored := false                   # the clock came back from the page's session store (a reload)
 var worker := {}                        # WF-6 (#90): the worker's shift steps and measured gravity profile (WfWorker), kept across perspectives
 var inspection := {}                    # WF-7 (#91): the inspection task's target, steps (session clock) and result (WfInspection)
+## WF-9 (#93): the ship's flight (WfFlightModel): one heliocentric state on its own mission clock, advanced here every tick in every
+## perspective (the helm sets throttle, course and time warp; walking away leaves it flying). clock_s stays the crew's own time
+## aboard (1x: the rings and the walk run on it); the flight's mission time runs at the helm's warp.
+var flight: WfFlightModel = null
 
 var _ship: PackedScene
 var _manifest := {}
@@ -39,10 +43,27 @@ var _since_publish := 0.0
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	flight = WfFlightModel.new().setup(WfFlightModel.load_scenario())
 	_restore()
 
 func _physics_process(dt: float) -> void:
 	clock_s += dt
+	if flight != null:
+		flight.tick(dt)
+
+## WF-9: why the crew may not go outside now ("" when they may): not while the main engine thrusts (0.1 g along the spine would carry
+## a suited worker off the hull). The walk and the helm ask before switching to the spacewalk.
+func eva_hold() -> String:
+	if flight != null and flight.thrusting():
+		return "EVA held: the main engine is thrusting (%s). Go outside in a coast." % flight.phase_name()
+	return ""
+
+## WF-9: one line on the flight for the walk and the spacewalk (mission time, phase, warp, Mars distance).
+func flight_line() -> String:
+	if flight == null or not flight.ok:
+		return ""
+	return "Flight T+%s · %s · warp %sx · Mars %s" % [WfFlightModel.met_text(flight.met), flight.phase_name(),
+		WfFlightModel._num(flight.warp()), WfSolarView.dist_text(flight.dist_to("MARS"))]
 
 func _process(dt: float) -> void:
 	_since_publish += dt
@@ -101,6 +122,9 @@ func enter(name: String, ship: Node, locator: Callable) -> void:
 		switches = switches.slice(-20)
 		_switch_t0 = -1
 	_locate()
+	if name == "helm":                      # WF-9: the helm is a station, not a part the visitor stands beside
+		place = {"node": "", "id": "the helm", "zone": "FLIGHT", "assembly": "helm", "distance_m": 0.0, "perspective": name,
+			"clock_s": snappedf(clock_s, 0.01)}
 	publish()
 
 ## Change perspective (the walk's Outside, EVA's Inside): the session, its clock and the loaded ship stay; the scene changes.
@@ -120,9 +144,14 @@ func switch(to: String) -> void:
 func arrival_line() -> String:
 	var t := "Ship time %s." % clock_text()
 	if not arrived_from.is_empty():
-		t += " You left the %s at %s (%s, %s)." % ["walk" if arrived_from.get("perspective") == "interior" else "spacewalk",
-			str(arrived_from.get("id", "")), str(arrived_from.get("assembly", "")).to_lower().replace("_", " "),
-			str(arrived_from.get("zone", "")).to_lower().replace("_", " ")]
+		if arrived_from.get("perspective") == "helm":
+			t += " You left the helm; the ship flies on (%s)." % flight_line().trim_prefix("Flight ")
+		else:
+			t += " You left the %s at %s (%s, %s)." % ["walk" if arrived_from.get("perspective") == "interior" else "spacewalk",
+				str(arrived_from.get("id", "")), str(arrived_from.get("assembly", "")).to_lower().replace("_", " "),
+				str(arrived_from.get("zone", "")).to_lower().replace("_", " ")]
+		if perspective == "helm" and flight != null:
+			t += " Flight T+%s, as you left it to run." % WfFlightModel.met_text(flight.met)
 	return t
 
 func clock_text() -> String:
@@ -202,10 +231,11 @@ func part_at(p: Vector3, prefix := "") -> Dictionary:
 func publish() -> void:
 	var rec := {"schema": SCHEMA, "clock_s": snappedf(clock_s, 0.01), "perspective": perspective, "place": place,
 		"arrived_from": arrived_from, "switches": switches, "loads": loads, "restored": restored, "parts": _index.size(), "locate_ms": snappedf(locate_ms, 0.1),
-		"worker_steps": (worker.get("done", {}) as Dictionary).keys(), "inspection": inspection}
+		"worker_steps": (worker.get("done", {}) as Dictionary).keys(), "inspection": inspection, "flight": flight_record()}
 	WfWebPage.publish("wayfarerSession", rec)
 	if OS.has_feature("web") and Engine.has_singleton("JavaScriptBridge"):
-		var keep := JSON.stringify({"schema": SCHEMA, "clock_s": rec["clock_s"], "place": place, "switches": switches.size(), "worker": worker, "inspection": inspection})
+		var keep := JSON.stringify({"schema": SCHEMA, "clock_s": rec["clock_s"], "place": place, "switches": switches.size(), "worker": worker, "inspection": inspection,
+			"flight": flight.save() if flight != null and flight.ok else {}}, "", true, true)   # full precision: the flight resumes bit for bit
 		JavaScriptBridge.eval("try { sessionStorage.setItem(%s, %s); } catch (e) {}" % [JSON.stringify(STORE), JSON.stringify(keep)], true)
 
 func _restore() -> void:
@@ -217,4 +247,18 @@ func _restore() -> void:
 		clock_s = maxf(0.0, float(d.get("clock_s", 0.0)))
 		worker = d.get("worker", {}) if d.get("worker", {}) is Dictionary else {}
 		inspection = d.get("inspection", {}) if d.get("inspection", {}) is Dictionary else {}
+		if d.get("flight", {}) is Dictionary and not (d.get("flight", {}) as Dictionary).is_empty() and flight != null:
+			flight.restore(d["flight"])
 		restored = true
+
+## WF-9: the flight as the page and the checks read it (window.wayfarerSession.flight).
+func flight_record() -> Dictionary:
+	if flight == null or not flight.ok:
+		return {}
+	var smp := flight.sample()
+	var on := flight.off_nominal()
+	return {"met_s": snappedf(flight.met, 0.001), "t_s": flight.t, "phase": flight.phase_name(), "mode": flight.mode, "warp": flight.warp(),
+		"throttle": flight.throttle, "yaw_deg": flight.yaw_deg, "pitch_deg": flight.pitch_deg, "thrusting": flight.thrusting(),
+		"r_m": smp["r"], "v_m_s": smp["v"], "mass_kg": smp["m"], "mars_m": flight.dist_to("MARS"), "off_nominal_m": on[0],
+		"off_nominal_m_s": on[1], "propellant_kg": flight.propellant_kg(), "hash": flight.state_hash(), "steps": flight.steps_total,
+		"step_us": snappedf(flight.step_us, 0.1), "lag_ticks": flight.lag_ticks, "log": flight.log.slice(-8)}

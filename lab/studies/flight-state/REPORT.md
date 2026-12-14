@@ -116,3 +116,47 @@ Inputs for later program pieces (not owner gates):
 
     python3 lab/studies/flight-state/flight_state.py            # about 10 s, writes results/flight.json
     python3 -m unittest discover -s lab/studies/flight-state/tests
+
+## 9. Flying it on a phone (#93, WF-9)
+
+The play build now flies this state. `runtime_scenario.py` exports the solved plan, the ship ledger, the Kepler elements and 13
+checkpoints to `data/simulations/wf_flight_v1.json` (CANDIDATE, state hash `45b2d4dc777f3694`); the Godot `WfFlightModel` integrates it
+on the same 60 s grid from the epoch (heliocentric single frame, the reference integration of section 5) and `WfSession` ticks it, so
+one mission clock runs while the visitor is at the helm, in the walk or outside. The helm (`#helm`, or Helm in the walk and EVA) has
+throttle, a course offset (yaw and pitch, ±30°), time warp 1x to 100,000x, Guide (E-guidance to the fixed arrival: a = 6 ZEM/tgo² −
+2 ZEV/tgo), a camera, a Sun-centred map and the distance test. Commands act from the next un-integrated grid step and are logged at
+that grid time, so a flight flown at any warp replays bitwise.
+
+Native check (`check_flight.gd`, runtime-export `flight`, headless, `--fixed-fps 60`; SW, times relative only):
+
+| Check | Result |
+| --- | --- |
+| Plan replay vs the #88 checkpoints (14,764 steps) | worst 1.5 cm (1.6 mm or less to arrival; the 1.5 cm is in the Mars orbit after it) |
+| Warp invariance: the same commands at 1x, 1,000x and 100,000x, then replayed in one call | three hash pairs equal |
+| Helm by touch: Warp +, Thr −, Left, Guide; EVA refused while thrusting | throttle 0.7, yaw 2°, 130,000 km off the plan after burn 1 |
+| Walk away at 100,000x for 248 ticks, back at the helm | bitwise the same as a reference flown without the walk; Mars 54.6 → 15.5 million km meanwhile |
+| Guided arrival after the deviation | 4.1 cm and 2.0 mm/s from the target state, periapsis 19,999.8 km, circular; propellant 164.1 t (plan 129.0 t) |
+| Spacewalk in the Mars orbit, back at the helm | Mars 9.6° across at 19,999.8 km in the EVA sky; flight bitwise the same |
+| Reload from the session store (1,947 bytes, float64 as hex) | same state now and a day later |
+| Distance test, 300 frames each: Jupiter, 40 AU, 324 AU, 4.24 ly | marker 400 m ahead: error ≤ 0.044 mm, frame jump ≤ 0.034 mm; plain float32 would be off by 65 km at Jupiter, 262 km at 40 AU, the whole 400 m beyond |
+| Cost at 100,000x for 300 ticks | 27.8 steps per tick, 31 µs per step, tick median 1.5 ms, no lag |
+| Perspective switches helm ↔ walk ↔ helm ↔ EVA ↔ helm | 139-235 ms |
+
+Sustained, on an emulated phone (`helm_bench.mjs`, Chromium 844 x 390 CSS px at DPR 3, touch, SwiftShader on 4 container cores;
+EMU+SW, relative only; `results/helm_bench.json`): ten minutes at the helm at 10,000x through burn 1, coast, braking and the Mars
+orbit held 7.4-7.6 fps with no drift, 55 µs median per physics step, no flight lag, and 950-1,040 MB browser PSS with no growth.
+At that frame rate Godot's per-frame physics cap lets the mission clock run at about 3,200 s per wall second instead of 10,000; the
+flight stays exact because it steps on mission time, not on frames. Helm to walk 4.9 s, walk to helm 4.1 s, and back at the helm the
+flight had moved on 113,000 s in the Mars orbit. The browser walk check (CI) runs the same touch flow on every push: Helm, Warp + to
+10,000x, Inside while the ship flies on, Helm again to the same flight.
+
+The Python prototype of the port and the guidance (`guidance_proto.py`) gives the same: replay 2 mm, the deviated flight misses Mars by
+15.5 million km without guidance and arrives within 1 mm and 2 mm/s with it.
+
+Limits: the walk and EVA keep their gravity while the drive burns (EVA is held during thrust instead, and E-guidance thrusts until
+arrival); the solar scene shows only the Sun, Earth, Mars and Jupiter as impostors at true angular size, with no stars or moons; the
+walk keeps its 1x crew clock; guidance, epoch and orbits stay CANDIDATE/PROTOTYPE. Real-phone frame rate and heat are PENDING (HW).
+
+    python3 lab/studies/flight-state/runtime_scenario.py        # writes data/simulations/wf_flight_v1.json
+    python3 lab/studies/flight-state/guidance_proto.py          # the port and guidance in Python, about 1 min
+    node lab/studies/flight-state/helm_bench.mjs --base <site>/ignition-wayfarer/ --out <dir> --minutes 10

@@ -63,6 +63,7 @@ var suit_rig: WfCharacterRig = null
 var suit_model_ok := false
 var _boot_events_seen := 0
 var _oneshot := ""
+var solar: WfSolarView = null                  # WF-9 (#93): the solar system around the ship from the session's flight
 
 func _ready() -> void:
 	pkg = WfEvaPkg.load_package()
@@ -77,6 +78,10 @@ func _ready() -> void:
 	field = WfFrameField.new(rig["dynamics"], "SHIP", "EVA")
 	_environment()
 	_ship()
+	solar = WfSolarView.new()                       # WF-9 (#93): the Sun, Earth, Mars and Jupiter where the flight has the ship now
+	solar.with_light = false                        # EVA keeps its own lighting (its training presets set the scene)
+	solar.model = WfSession.flight
+	add_child(solar)
 	world = WfEvaWorld.new()
 	world.show_surfaces = ship == null
 	world.name = "EvaWorld"
@@ -770,6 +775,8 @@ func _process(dt: float) -> void:
 	if pkg.is_empty():
 		return
 	_camera()
+	if solar != null and is_instance_valid(cam):
+		solar.position = cam.global_position           # WF-9: the sky follows the eye (true angular sizes)
 	_animate_suit()
 	hud.refresh()
 	_page_t += dt
@@ -831,7 +838,7 @@ func _unhandled_input(e: InputEvent) -> void:
 		return
 	for id in ["evaops.astronaut", "evaops.drone", "evaops.camera", "evaops.assist", "evaops.att_hold", "evaops.pos_hold", "evaops.grab",
 			"evaops.tether", "evaops.push", "evaops.boots", "evaops.dock", "evaops.autopilot", "evaops.arms", "evaops.gripper", "evaops.interact", "evaops.help",
-			"evaops.frame", "evaops.training", "evaops.scenario", "evaops.reset", "evaops.checkpoint", "evaops.fault", "evaops.exit"]:
+			"evaops.frame", "evaops.training", "evaops.scenario", "evaops.reset", "evaops.checkpoint", "evaops.fault", "evaops.exit", "evaops.helm"]:
 		if e.is_action_pressed(id):
 			do_action(id)
 			get_viewport().set_input_as_handled()
@@ -930,6 +937,9 @@ func do_action(id: String) -> void:
 		"evaops.exit":
 			WfInspection.on_exterior_exit(self)     # WF-7: back in from the inspection at the hatch, the drone recovered
 			WfSession.switch("interior")           # WF-5: one session; the page follows (title, Exit, hash), so a reload keeps the walk
+		"evaops.helm":
+			WfInspection.on_exterior_exit(self)
+			WfSession.switch("helm")               # WF-9: back in to the helm; the flight has been flying all along
 
 # --------------------------------------------------------------------------------------------------------------------------- touch
 ## MOB-002 touch controls now (wf_touch.gd draws and routes them; every button sends the same registry action as its key, so the
@@ -970,7 +980,7 @@ func touch_state() -> Dictionary:
 		if assisted:
 			acts.append(["evaops.brake", "Brake", "hold"])
 	var util := [["evaops.camera", "Cam"], ["evaops.astronaut", "Astronaut"] if active == "drone" else ["evaops.drone", "Drone"],
-		["evaops.exit", "Inside"]]                  # WF-5: back to the walk in the same session, one tap
+		["evaops.exit", "Inside"], ["evaops.helm", "Helm"]]   # WF-5: back to the walk in the same session, one tap; WF-9: or to the helm
 	var menu := [
 		["evaops.scenario", "Free exploration" if scenario.running else "Start First Flight"],
 		["evaops.assist", "Assisted -> manual" if assisted else "Manual -> assisted"],
