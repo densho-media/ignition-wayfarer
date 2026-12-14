@@ -1,0 +1,116 @@
+{
+ "question": "Do the overview, construction, interior, drone, EVA and flight paths name one exported component, and does it survive the #79 candidate?",
+ "method": "shared pure formulas run twice in one process (released; #79 A1 closure patch as gen_closure.py); inspection.gd pick_target ported",
+ "traced_component": "Brow_Panel_Fixtures_02",
+ "production": {
+  "fixtures": 216,
+  "truss_segments": 412,
+  "target": {
+   "id": "BROW_FIX_018",
+   "index": 18,
+   "p": [
+    177.2401,
+    8.6134,
+    -10.265
+   ],
+   "range_from_hatch_m": 75.05,
+   "mesh": "Brow_Panel_Fixtures_02"
+  },
+  "target_in_traced_component": true
+ },
+ "candidate": {
+  "fixtures": 216,
+  "truss_segments": 36,
+  "target": {
+   "id": "BROW_FIX_024",
+   "index": 24,
+   "p": [
+    177.2401,
+    10.265,
+    -8.6134
+   ],
+   "range_from_hatch_m": 75.03,
+   "mesh": "Brow_Panel_Fixtures_02"
+  },
+  "target_in_traced_component": true
+ },
+ "discrepancies": {
+  "target_id_changes": true,
+  "target_place_changes": true,
+  "production_fixture_index_in_candidate": 18,
+  "production_fixture_id_in_candidate": "BROW_FIX_018",
+  "fixture_meshes_changed": [],
+  "traced_component_changed": false,
+  "note": "BROW_FIX_NNN is a list position, not a stored identity: any change in the fixture count before the target renumbers it. The exported component (Brow_Panel_Fixtures_NN) is the stable identity the session, build page and viewer share."
+ },
+ "candidate_scope": {
+  "closure_counts": {
+   "added": 52,
+   "baseline": 885,
+   "candidate": 649,
+   "modified": 11,
+   "removed": 288,
+   "unchanged": 586
+  },
+  "applied": [
+   "A1",
+   "A2",
+   "A3",
+   "A4",
+   "A5",
+   "A6",
+   "A7",
+   "A8",
+   "A9"
+  ],
+  "pending": [
+   "P1",
+   "P2",
+   "P3"
+  ],
+  "mass_nominal_t": 302.87,
+  "mass_band_t": [
+   233.79,
+   302.87
+  ]
+ },
+ "site": {
+  "viewer_nodes_file": "viewer/model/nodes-2e50eecb0613.json",
+  "viewer_nodes": 5807,
+  "play_nodes": 5809,
+  "play_preset": "DOCKED",
+  "viewer_preset": "COAST (web_export: the engineering viewer)",
+  "nodes_only_in_viewer": 206,
+  "nodes_only_in_play": 208,
+  "components_only_in_viewer": {
+   "Field": 1,
+   "Shield": 29,
+   "WF.THERMAL": 60
+  },
+  "components_only_in_play": {
+   "Instructor": 38,
+   "Newcomer": 27,
+   "S004B": 27
+  },
+  "note": "node IDs of posed mechanisms (EYE lances) differ between the COAST and DOCKED presets; the damage cells and field zone are COAST displays and the instructor figure a DOCKED fit-out; every other component carries the same node in both",
+  "traced": {
+   "component": "Brow_Panel_Fixtures_02",
+   "viewer_nodes": [
+    "WF_a5a1c22dcf381d66"
+   ],
+   "play_nodes": [
+    "WF_a5a1c22dcf381d66"
+   ],
+   "same_nodes": true
+  },
+  "same_component_for_shared_nodes": true,
+  "closure_exposure": {
+   "removed_nodes_viewer": 248,
+   "removed_nodes_play": 248,
+   "modified_nodes_viewer": 3,
+   "modified_nodes_play": 3,
+   "removed_names_exported": 248,
+   "removed_names": 288
+  }
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "source": "lab/studies/flight-state flight_state.run (#88), unchanged code; mass patched in memory only",
+ "dm_t": 302.87,
+ "status": "ESTIMATE: the candidate mass is a lab figure, not a ledger change",
+ "production": {
+  "m0_t": 18810.82,
+  "transfer_days": 9.0,
+  "burn_h": [
+   19.41599055785656,
+   19.480466826422084
+  ],
+  "coast_h": 177.10354261572132,
+  "peak_speed_vs_earth_km_s": 80.98056097488185,
+  "propellant_t": 129.0438500990756,
+  "dhe3_burned_kg": 127848.49087882214,
+  "ship_clock_behind_s": 0.039380975416861475,
+  "checks": "15/15 PASS",
+  "fails": []
+ },
+ "reconciled_nominal": {
+  "m0_t": 19113.69,
+  "transfer_days": 9.0,
+  "burn_h": [
+   19.76389066852182,
+   19.829980306551395
+  ],
+  "coast_h": 176.4061290249268,
+  "peak_speed_vs_earth_km_s": 81.12194018134916,
+  "propellant_t": 131.3576066959426,
+  "dhe3_burned_kg": 130140.81468149272,
+  "ship_clock_behind_s": 0.039408779819495976,
+  "checks": "15/15 PASS",
+  "fails": []
+ },
+ "delta": {
+  "burn_h": [
+   0.348,
+   0.35
+  ],
+  "coast_h": -0.697,
+  "propellant_t": 2.314
+ }
+}

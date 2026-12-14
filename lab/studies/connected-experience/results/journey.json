@@ -1,0 +1,578 @@
+{
+ "release": "20261214-43a2523-dirty",
+ "git_revision": "43a25237509fc4a09dbb50158c97cd34f7ee51ec",
+ "served": "/ignition-wayfarer/",
+ "browser": "headless Chromium, SwiftShader software WebGL",
+ "classes": {
+  "links": "local site built with CI commands, headless Chromium, phone emulation (EMU)",
+  "cold": "EMU+SW, local loopback: relative only",
+  "logic": "browser runtime (Wasm, Web build) with frames on demand in a headless shell, drawing off: behaviour, not speed"
+ },
+ "links": {
+  "overview_links": 32,
+  "trace": {
+   "component": "Brow_Panel_Fixtures_02",
+   "stages": [
+    "surface",
+    "lift",
+    "freight",
+    "harbor",
+    "yard",
+    "qa",
+    "install",
+    "proving",
+    "service"
+   ],
+   "last": [
+    "http://127.0.0.1:36161/ignition-wayfarer/interior/"
+   ]
+  },
+  "follow": {
+   "model_ready_s": 1.9,
+   "stages": [
+    {
+     "stage": "surface",
+     "step": "spine",
+     "parts": 1,
+     "shown": 1,
+     "overflow": false
+    },
+    {
+     "stage": "lift",
+     "step": "spine",
+     "parts": 1,
+     "shown": 1,
+     "overflow": false
+    },
+    {
+     "stage": "freight",
+     "step": "spine",
+     "parts": 1,
+     "shown": 1,
+     "overflow": false
+    },
+    {
+     "stage": "harbor",
+     "step": "spine",
+     "parts": 1,
+     "shown": 1,
+     "overflow": false
+    },
+    {
+     "stage": "yard",
+     "step": "spine",
+     "parts": 1,
+     "shown": 1,
+     "overflow": false
+    },
+    {
+     "stage": "qa",
+     "step": "spine",
+     "parts": 1,
+     "shown": 1,
+     "overflow": false
+    },
+    {
+     "stage": "install",
+     "step": "shield",
+     "parts": 1,
+     "shown": 1,
+     "overflow": false
+    },
+    {
+     "stage": "proving",
+     "step": "commission",
+     "parts": 1,
+     "shown": 1,
+     "overflow": false
+    },
+    {
+     "stage": "service",
+     "step": "commission",
+     "parts": 1,
+     "shown": 1,
+     "overflow": false
+    },
+    {
+     "stage": "service",
+     "step": "commission",
+     "parts": 1,
+     "shown": 1,
+     "overflow": false
+    }
+   ]
+  },
+  "exterior_starts": [
+   [
+    "Start \u00b7 Explore Exterior",
+    "#exterior",
+    false
+   ],
+   [
+    "At the EVA hatch",
+    "#exterior-hatch",
+    false
+   ],
+   [
+    "EVA First Flight (guided)",
+    "#exterior-first-flight",
+    false
+   ],
+   [
+    "Fly the ship (helm)",
+    "#helm",
+    false
+   ]
+  ],
+  "viewer_records_for_component": 0,
+  "steps": [
+   {
+    "page": "overview",
+    "path": "/ignition-wayfarer/",
+    "ok": true,
+    "seconds": 0.31,
+    "requests": 9,
+    "transfer": 281084,
+    "decoded": 278384
+   },
+   {
+    "page": "simulations",
+    "path": "/ignition-wayfarer/simulations/",
+    "ok": true,
+    "seconds": 0.31,
+    "requests": 8,
+    "transfer": 77744,
+    "decoded": 154050
+   },
+   {
+    "page": "build sequence",
+    "path": "/ignition-wayfarer/engineering/build/",
+    "ok": true,
+    "seconds": 0.31,
+    "requests": 13,
+    "transfer": 1005992,
+    "decoded": 1072948
+   },
+   {
+    "page": "interior launcher",
+    "path": "/ignition-wayfarer/interior/",
+    "ok": true,
+    "seconds": 0.31,
+    "requests": 6,
+    "transfer": 23211,
+    "decoded": 98165
+   },
+   {
+    "page": "exterior launcher",
+    "path": "/ignition-wayfarer/exterior/",
+    "ok": true,
+    "seconds": 0.31,
+    "requests": 6,
+    "transfer": 20876,
+    "decoded": 98823
+   },
+   {
+    "page": "viewer (Explore Ship)",
+    "path": "/ignition-wayfarer/viewer/",
+    "ok": true,
+    "seconds": 0.68,
+    "requests": 14,
+    "transfer": 105635,
+    "decoded": 1057219
+   }
+  ],
+  "requests": {
+   "count": 50,
+   "outside_subpath": [],
+   "errors": []
+  }
+ },
+ "cold": {
+  "engine_running_s": 5.1,
+  "first_touch_control_s": 5.4,
+  "fps": {
+   "frames": 29,
+   "p50_ms": 299.9,
+   "p95_ms": 300.1
+  },
+  "transfer_mb": 82.52,
+  "decoded_mb": 82.52,
+  "requests": 4,
+  "heap_mb": 99.9,
+  "cls": "EMU+SW"
+ },
+ "logic": {
+  "interior walk": {
+   "web": {
+    "result": "PASS",
+    "fails": [],
+    "physics_frames": 97770,
+    "wall_s": 226.1
+   },
+   "native": {
+    "result": "PASS",
+    "fails": [],
+    "physics_frames": 97770,
+    "seconds": 203.5
+   },
+   "seconds": 228.6,
+   "errors": [],
+   "allowlist_widened": false,
+   "steps": null,
+   "detail": {}
+  },
+  "worker route": {
+   "web": {
+    "result": "PASS",
+    "fails": [],
+    "physics_frames": 9636,
+    "wall_s": 27.2
+   },
+   "native": {
+    "result": "PASS",
+    "fails": [],
+    "seconds": 23.7
+   },
+   "seconds": 30.0,
+   "errors": [],
+   "allowlist_widened": true,
+   "steps": [
+    "climb",
+    "drum",
+    "trunk",
+    "float",
+    "catch",
+    "recover",
+    "station"
+   ],
+   "detail": {}
+  },
+  "suit and drone inspection": {
+   "web": {
+    "result": "PASS",
+    "fails": [],
+    "physics_frames": 11492,
+    "wall_s": 30.7
+   },
+   "native": {
+    "result": "PASS",
+    "fails": [],
+    "seconds": 27.1
+   },
+   "seconds": 33.0,
+   "errors": [],
+   "allowlist_widened": true,
+   "steps": null,
+   "detail": {
+    "inspection": {
+     "next": "",
+     "result": {
+      "clock_s": 90.98,
+      "component_assembly": "FORWARD_SHIELD",
+      "component_id": "Brow_Panel_Fixtures_02",
+      "component_node": "WF_a5a1c22dcf381d66",
+      "finding": "post and target flange in view, no visible damage (visual check from the aft side; no load test)",
+      "label": "Bow Shield panel fixture 18 (aft face)",
+      "off_nose_deg": 0.9,
+      "range_m": 1.54,
+      "ship_time": "00:01:30",
+      "target": "BROW_FIX_018"
+     },
+     "steps": {
+      "exit": 52.27,
+      "handoff": 52.9,
+      "observe": 90.98,
+      "recover": 138.55,
+      "reenter": 138.67,
+      "return": 91.05,
+      "select": 0.53,
+      "suit": 52.2
+     },
+     "target": "BROW_FIX_018"
+    }
+   }
+  },
+  "EVA and drone": {
+   "web": {
+    "result": "PASS",
+    "fail": [],
+    "sim_s": 1144.9,
+    "wall_s": 200.3
+   },
+   "native": {
+    "result": "PASS",
+    "fails": [],
+    "sim_s": 1144.9,
+    "seconds": 161.1,
+    "checks": 44
+   },
+   "seconds": 202.6,
+   "errors": [],
+   "allowlist_widened": false,
+   "steps": null,
+   "detail": {}
+  },
+  "flight": {
+   "web": {
+    "result": "PASS",
+    "fails": [],
+    "physics_frames": 2121,
+    "wall_s": 7.0
+   },
+   "native": {
+    "result": "PASS",
+    "fails": [],
+    "seconds": 5.5
+   },
+   "seconds": 9.5,
+   "errors": [],
+   "allowlist_widened": false,
+   "steps": null,
+   "detail": {}
+  }
+ },
+ "logic_frames": "on demand (headless shell)",
+ "checks": [
+  {
+   "check": "links: the overview links to Simulations under the subpath",
+   "ok": true,
+   "href": "http://127.0.0.1:36161/ignition-wayfarer/simulations/"
+  },
+  {
+   "check": "links: Simulations links to the build sequence (construction)",
+   "ok": true,
+   "href": "http://127.0.0.1:36161/ignition-wayfarer/engineering/build/"
+  },
+  {
+   "check": "construction: the freight-to-service trace names one exported component and nine stages",
+   "ok": true,
+   "trace": {
+    "component": "Brow_Panel_Fixtures_02",
+    "stages": [
+     "surface",
+     "lift",
+     "freight",
+     "harbor",
+     "yard",
+     "qa",
+     "install",
+     "proving",
+     "service"
+    ],
+    "last": [
+     "http://127.0.0.1:36161/ignition-wayfarer/interior/"
+    ]
+   }
+  },
+  {
+   "check": "construction: Follow walks every stage on the Explore Ship geometry with the traced part shown",
+   "ok": true,
+   "model_ready_s": 1.9,
+   "stages": [
+    "surface",
+    "lift",
+    "freight",
+    "harbor",
+    "yard",
+    "qa",
+    "install",
+    "proving",
+    "service",
+    "service"
+   ],
+   "parts": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "check": "construction: the last stage links to the inspection in Explore Interior under the subpath",
+   "ok": true,
+   "href": "http://127.0.0.1:36161/ignition-wayfarer/interior/"
+  },
+  {
+   "check": "interior: Start opens the play page under the subpath with #interior",
+   "ok": true,
+   "href": "http://127.0.0.1:36161/ignition-wayfarer/play/walk-22a3ccdd5d1b.html#interior"
+  },
+  {
+   "check": "flight: Fly the ship opens the play page under the subpath with #helm",
+   "ok": true,
+   "href": "http://127.0.0.1:36161/ignition-wayfarer/play/walk-22a3ccdd5d1b.html#helm"
+  },
+  {
+   "check": "links: every request of the path stays under the subpath and answers",
+   "ok": true,
+   "outside": [],
+   "errors": []
+  },
+  {
+   "check": "cold: the interior reaches its first touch control on an emulated phone (EMU+SW)",
+   "ok": true,
+   "engine_running_s": 5.1,
+   "first_touch_control_s": 5.4,
+   "fps": {
+    "frames": 29,
+    "p50_ms": 299.9,
+    "p95_ms": 300.1
+   },
+   "transfer_mb": 82.52,
+   "decoded_mb": 82.52,
+   "requests": 4,
+   "heap_mb": 99.9,
+   "cls": "EMU+SW"
+  },
+  {
+   "check": "logic: the interior walk check passes in the browser under the subpath as natively",
+   "ok": true,
+   "web": {
+    "result": "PASS",
+    "fails": [],
+    "physics_frames": 97770,
+    "wall_s": 226.1
+   },
+   "native": {
+    "result": "PASS",
+    "fails": [],
+    "physics_frames": 97770,
+    "seconds": 203.5
+   },
+   "seconds": 228.6,
+   "errors": [],
+   "allowlist_widened": false,
+   "steps": null,
+   "detail": {}
+  },
+  {
+   "check": "logic: the worker route check passes in the browser under the subpath as natively",
+   "ok": true,
+   "web": {
+    "result": "PASS",
+    "fails": [],
+    "physics_frames": 9636,
+    "wall_s": 27.2
+   },
+   "native": {
+    "result": "PASS",
+    "fails": [],
+    "seconds": 23.7
+   },
+   "seconds": 30.0,
+   "errors": [],
+   "allowlist_widened": true,
+   "steps": [
+    "climb",
+    "drum",
+    "trunk",
+    "float",
+    "catch",
+    "recover",
+    "station"
+   ],
+   "detail": {}
+  },
+  {
+   "check": "logic: the suit and drone inspection check passes in the browser under the subpath as natively",
+   "ok": true,
+   "web": {
+    "result": "PASS",
+    "fails": [],
+    "physics_frames": 11492,
+    "wall_s": 30.7
+   },
+   "native": {
+    "result": "PASS",
+    "fails": [],
+    "seconds": 27.1
+   },
+   "seconds": 33.0,
+   "errors": [],
+   "allowlist_widened": true,
+   "steps": null,
+   "detail": {
+    "inspection": {
+     "next": "",
+     "result": {
+      "clock_s": 90.98,
+      "component_assembly": "FORWARD_SHIELD",
+      "component_id": "Brow_Panel_Fixtures_02",
+      "component_node": "WF_a5a1c22dcf381d66",
+      "finding": "post and target flange in view, no visible damage (visual check from the aft side; no load test)",
+      "label": "Bow Shield panel fixture 18 (aft face)",
+      "off_nose_deg": 0.9,
+      "range_m": 1.54,
+      "ship_time": "00:01:30",
+      "target": "BROW_FIX_018"
+     },
+     "steps": {
+      "exit": 52.27,
+      "handoff": 52.9,
+      "observe": 90.98,
+      "recover": 138.55,
+      "reenter": 138.67,
+      "return": 91.05,
+      "select": 0.53,
+      "suit": 52.2
+     },
+     "target": "BROW_FIX_018"
+    }
+   }
+  },
+  {
+   "check": "logic: the EVA and drone check passes in the browser under the subpath as natively",
+   "ok": true,
+   "web": {
+    "result": "PASS",
+    "fail": [],
+    "sim_s": 1144.9,
+    "wall_s": 200.3
+   },
+   "native": {
+    "result": "PASS",
+    "fails": [],
+    "sim_s": 1144.9,
+    "seconds": 161.1,
+    "checks": 44
+   },
+   "seconds": 202.6,
+   "errors": [],
+   "allowlist_widened": false,
+   "steps": null,
+   "detail": {}
+  },
+  {
+   "check": "logic: the flight check passes in the browser under the subpath as natively",
+   "ok": true,
+   "web": {
+    "result": "PASS",
+    "fails": [],
+    "physics_frames": 2121,
+    "wall_s": 7.0
+   },
+   "native": {
+    "result": "PASS",
+    "fails": [],
+    "seconds": 5.5
+   },
+   "seconds": 9.5,
+   "errors": [],
+   "allowlist_widened": false,
+   "steps": null,
+   "detail": {}
+  }
+ ],
+ "result": "PASS",
+ "seconds": {
+  "links": 29,
+  "cold": 16,
+  "logic": 504
+ }
+}
