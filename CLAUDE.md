@@ -24,6 +24,11 @@ and keep the full pipeline as the pre-commit gate. Use `runtime-check` for
 Godot-only work and `runtime-export` when it reports STALE. Keep Python and
 physical-invariant coverage; report measured savings rather than estimates.
 
+## Self-expressive code
+
+Apply AGENTS.md "Self-expressive code" in every change: write new code comment-free and self-expressive, improve only
+what the authorized work already touches, and report larger refactoring as a separate candidate.
+
 ## Web graphics
 
 Apply AGENTS.md "Web Graphics Engineering". Before graphics-related work (Blender visual detail and export, Godot
