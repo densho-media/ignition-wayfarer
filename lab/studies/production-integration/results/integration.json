@@ -3,8 +3,8 @@
  "cls": "MODEL (production generators, full pipeline)",
  "main": "f89ff92",
  "candidate_merge": "43a2523",
- "baseline": "references/baseline_ec1_reconciled_105",
- "fingerprint_sha256": "8985b79067a26730",
+ "baseline": "references/baseline_ec1_reconciled_105_viewer",
+ "fingerprint_sha256": "bdc4e98ab0b27f2b",
  "pipeline": {
   "verification": "FULL: all unit tests, whole-ship inspection, fingerprint diff",
   "input_sha256": {

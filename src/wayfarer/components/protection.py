@@ -22,9 +22,46 @@ def tube(c, name, p0, p1, radius_m, mat, sides=16, kind='geometry'):
     return mesh(c, name, vs, fs, mat, kind=kind)
 
 
-def _panel(c, segment, mat, thickness_m):
+DISPLAY_ARC_STEP_M = 2.0
+
+
+def _display_spans(cells):
+    """The segment's polar cells merged into (r0, r1, a0, a1) spans: contiguous cells of a ring row join, and rows with the same spans join."""
+    rows = {}
+    for ra, rb, aa, ab in cells:
+        rows.setdefault((ra, rb), []).append((aa, ab))
+    merged = []
+    for (ra, rb), arcs in sorted(rows.items()):
+        spans = []
+        for aa, ab in sorted(arcs):
+            if spans and abs(spans[-1][1]-aa) < 1e-9:
+                spans[-1][1] = ab
+            else:
+                spans.append([aa, ab])
+        spans = tuple(tuple(sp) for sp in spans)
+        if merged and abs(merged[-1][1]-ra) < 1e-9 and merged[-1][2] == spans:
+            merged[-1][1] = rb
+        else:
+            merged.append([ra, rb, spans])
+    return [(r0, r1, a0, a1) for r0, r1, spans in merged for a0, a1 in spans]
+
+
+def _merged(parts):
+    """One vertex and face list from (vertices, faces) parts."""
+    vs, fs = [], []
+    for part_vs, part_fs in parts:
+        base = len(vs); vs += part_vs; fs += [tuple(base+i for i in f) for f in part_fs]
+    return vs, fs
+
+
+def _band_key(segment):
+    return segment['id'].rsplit('_', 1)[0]
+
+
+def _band(c, name, segments, mat, thickness_m):
+    """The segments of one shield ring band as one display object; each segment stays a separate span of faces."""
     vs, fs, index = [], [], {}
-    x = segment['x']
+    x = segments[0]['x']
 
     def vertex(r, az_deg):
         key = (round(r, 4), round(az_deg, 4))
@@ -32,12 +69,25 @@ def _panel(c, segment, mat, thickness_m):
             index[key] = len(vs)
             vs.append((x, r*math.cos(math.radians(az_deg)), r*math.sin(math.radians(az_deg))))
         return index[key]
-    for ra, rb, aa, ab in segment['cells']:
-        fs.append((vertex(ra, aa), vertex(rb, aa), vertex(rb, ab), vertex(ra, ab)))
-    obj = mesh(c, segment['id'], vs, fs, mat, kind='protection_segment')
+    for segment in segments:
+        for r0, r1, a0, a1 in _display_spans(segment['cells']):
+            steps = max(1, math.ceil(math.radians(a1-a0)*r1/DISPLAY_ARC_STEP_M))
+            arcs = [a0+(a1-a0)*i/steps for i in range(steps+1)]
+            for aa, ab in zip(arcs, arcs[1:]):
+                fs.append((vertex(r0, aa), vertex(r1, aa), vertex(r1, ab), vertex(r0, ab)))
+    obj = mesh(c, name, vs, fs, mat, kind='protection_segment')
     solid = obj.modifiers.new('Panel_Thickness', 'SOLIDIFY'); solid.thickness = thickness_m; solid.offset = 0
-    obj['area_m2'] = round(segment['area_m2'], 2); obj['family'] = segment['family']
+    obj['area_m2'] = round(sum(sg['area_m2'] for sg in segments), 2); obj['family'] = segments[0]['family']
+    obj['segments'] = len(segments)
     return obj
+
+
+def _bands(c, segments, mat, thickness_m, role, note):
+    bands = {}
+    for segment in segments:
+        bands.setdefault(_band_key(segment), []).append(segment)
+    for name, members in bands.items():
+        _candidate(_band(c, name, members, mat, thickness_m), role, note)
 
 
 def _frame(c, members, mat, role):
@@ -45,7 +95,7 @@ def _frame(c, members, mat, role):
         _candidate(line(c, m['name'], m['points'], m['r'], mat, kind='protection_frame'), role, 'Edge frame carrying the segments; unbolts per segment')
 
 
-def _annular_plates(c, item, prefix, mat):
+def _annular_plates(item):
     centre, axis = Vector(item['centre']), Vector(item['axis']).normalized()
     turn = Matrix.Translation(centre) @ axis.to_track_quat('X', 'Z').to_matrix().to_4x4()
     steps, gap_deg = 8, 0.6
@@ -61,17 +111,17 @@ def _annular_plates(c, item, prefix, mat):
             b = 4*i
             fs += [(b, b+4, b+6, b+2), (b+1, b+3, b+7, b+5), (b, b+1, b+5, b+4), (b+2, b+6, b+7, b+3)]
         fs += [(0, 2, 3, 1), (4*steps, 4*steps+1, 4*steps+3, 4*steps+2)]
-        yield mesh(c, f'{prefix}_{k:02}', vs, fs, mat, kind='engine_armour')
+        yield vs, fs
 
 
-def _tile(c, tile, edge_m, thickness_m, mat):
+def _tile(tile, edge_m, thickness_m):
     n = Vector(tile['n']).normalized()
     u = n.orthogonal().normalized(); v = n.cross(u)
     p = Vector(tile['p']); h = edge_m/2; t = thickness_m
     corners = [p+u*a*h+v*b*h for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
     vs = [tuple(q) for q in corners]+[tuple(q+n*t) for q in corners]
     fs = [(3, 2, 1, 0), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)]
-    return mesh(c, tile['id'], vs, fs, mat, kind='strike_net_tile')
+    return vs, fs
 
 
 def stern_protection(c, s):
@@ -83,23 +133,26 @@ def stern_protection(c, s):
     armour = material('EngineArmour', (.22, .21, .20))
     refractory = material('StrikeNetRefractory', (.55, .30, .18))
     lance_mat = material('SternLance', (.34, .38, .42))
-    for seg in reconciled.stern_shield_segments(s):
-        _candidate(_panel(c, seg, panel, cfg['stern_shield']['panel_thickness_m']), 'Stern Shield segment',
-                   'Fixed stern dust bumper on the hub, engine ports cut around each Vertex envelope')
+    _bands(c, reconciled.stern_shield_segments(s), panel, cfg['stern_shield']['panel_thickness_m'], 'Stern Shield segments',
+           'Fixed stern dust bumper on the hub, engine ports cut around each Vertex envelope; one object per ring band')
     _frame(c, reconciled.stern_frame(s), frame, 'Stern Shield frame')
-    for seg in reconciled.shield_skirt_segments(s):
-        _candidate(_panel(c, seg, panel, cfg['shield_skirt']['panel_thickness_m']), 'Shield Skirt segment',
-                   'Skirt aft of the Bow Shield rim, shadowing the rim aft face and the stowed EYE turrets engine first')
+    _bands(c, reconciled.shield_skirt_segments(s), panel, cfg['shield_skirt']['panel_thickness_m'], 'Shield Skirt segments',
+           'Skirt aft of the Bow Shield rim, shadowing the rim aft face and the stowed EYE turrets engine first; one object per ring band')
     _frame(c, reconciled.skirt_frame(s), frame, 'Shield Skirt frame')
     for item in reconciled.engine_armour(s):
-        prefix = f"EA_{item['engine']}_{item['kind']}"
-        for obj in _annular_plates(c, item, prefix, armour):
-            _candidate(obj, f"Engine Armour {item['kind'].lower()}", 'Thin C/C plates on the fixed engine cowl face, inner edge outside the plasma envelope')
-    edge = cfg['strike_net']['tile_m']
+        vs, fs = _merged(_annular_plates(item))
+        obj = _candidate(mesh(c, f"EA_{item['engine']}_{item['kind']}", vs, fs, armour, kind='engine_armour'), f"Engine Armour {item['kind'].lower()}",
+                         'Thin C/C plates on the fixed engine cowl face, inner edge outside the plasma envelope')
+        obj['plates'] = item['plates']
+    edge, thickness = cfg['strike_net']['tile_m'], reconciled.tile_thickness_m(s)
+    faces = {}
     for tile in reconciled.strike_net(s):
-        obj = _candidate(_tile(c, tile, edge, reconciled.tile_thickness_m(s), refractory if reconciled.refractory_tile(tile['face']) else panel), 'Strike Net witness tile',
-                         'Impact witness and sacrificial tile; records strikes, gives no protection credit')
-        obj['face'] = tile['face']
+        faces.setdefault(tile['face'], []).append(tile)
+    for face, tiles in faces.items():
+        vs, fs = _merged(_tile(tile, edge, thickness) for tile in tiles)
+        obj = _candidate(mesh(c, 'SN_' + face.replace(' ', '_'), vs, fs, refractory if reconciled.refractory_tile(face) else panel, kind='strike_net_tile'),
+                         'Strike Net witness tiles', 'Impact witness and sacrificial tiles; record strikes, give no protection credit')
+        obj['face'] = face; obj['tiles'] = len(tiles)
     lance = reconciled.stern_lance(s)
     for st in lance['stages']:
         _candidate(tube(c, f"Stern_Lance_Stage_{st['stage']}", st['p0'], st['p1'], st['r'], lance_mat, kind='stern_lance'), 'stern Lance stage',

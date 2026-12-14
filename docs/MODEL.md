@@ -315,7 +315,9 @@ added part carries `configuration` (CANDIDATE), `protection_credit = none` and a
 - **Dust Protection System** (`dust_protection = true`, `WF_SHIELDING`): Stern Shield (100 segments at x -186 m to r 37.6 m with engine
   ports, C/SiC frame), Shield Skirt (84 segments r 37-45 m behind the Bow Shield rim, 24 struts), Engine Armour (16 plates of 26.6 mm
   per engine from r 5.0 m, Crown-face facing, lips), Strike Net (236 witness tiles, refractory on the stern), stern Lance (four
-  telescoping stages, stowed, tip x -186.74 m).
+  telescoping stages, stowed, tip x -186.74 m). The model draws one object per shield ring band (`SB_*`, `SK_*`, segment count and
+  area as properties), per engine armour item (`EA_*`) and per Strike Net face (`SN_*`), with the panels' 0.25 m cells merged
+  into spans, which keeps Explore Ship's viewer inside its 12 MB budget.
 - **LOW radiator tabs** (`low_tabs = "RELEASED"`): the tabs stay over the rings. Moved over the farm they lose 16 points of view
   factor (27.5 to 43.5 % blocked, mostly by the tanks and the O7 He-3 tank), so a move needs about +24 % tab area and a cryo heat-leak
   check (owner decision H-TAB, `lab/studies/production-integration`).

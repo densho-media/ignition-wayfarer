@@ -11,7 +11,7 @@ qualifies a part.
   stiffened. Each released form is one switch value away.
 - Geometry against baseline `hardening_reconcile_22`: 678 parts added, 264 removed, 39 changed, all in the expected families
   (section 2); the full pipeline passes (546 unit tests, whole-ship inspection, fingerprint) and is the new baseline
-  `ec1_reconciled_105`. Inspection caught three faults the #79 lab had not screened, fixed here (section 3, I7-I9).
+  `ec1_reconciled_105_viewer`. Inspection caught three faults the #79 lab had not screened, fixed here (section 3, I7-I9).
 - Habitat rings: every object in the ring bay was identified by component ID and function. The collar:14 legs that crowded ring A
   move to the x 55.51 m nodes (ring A side 0.94 to 1.60 m). The LOW radiator tabs that hang over both rings stay: moved over the farm
   they would lose 16 points of view factor (27.5 % to 43.5 % of their hemisphere blocked, mostly by the propellant tanks and the O7
@@ -28,7 +28,7 @@ qualifies a part.
 | main | f89ff92 |
 | #79 candidate | merge 43a2523, `lab/variants/reconciled-wayfarer` (#51 acf6d726, #57 4b7f1813, #66 f14e305b, #78 e228e817) |
 | Baseline compared | `references/baseline_hardening_reconcile_22` |
-| New baseline | `references/baseline_ec1_reconciled_105`, fingerprint sha256 8985b79067a26730, `wayfarer_3d.toml` sha256 e54bba10498a915f (`results/integration.json`) |
+| New baseline | `references/baseline_ec1_reconciled_105_viewer`, fingerprint sha256 bdc4e98ab0b27f2b, `wayfarer_3d.toml` sha256 e54bba10498a915f (`results/integration.json`) |
 | Parity with #79 | `reconciled.py` reproduces the #79 layout: Stern Shield 100 segments 2,648.3 m² (lab 2,648.0), Skirt 84 segments 2,060.9 m² (2,061.0), Strike Net 236 tiles (max 0.044 m), Crown girder 60 members (max deviation 0), Lance stowed tip x -186.74 m |
 
 ## 2. What production builds
@@ -38,7 +38,7 @@ qualifies a part.
 | `eye_mount` | TURRET (released WELL) | `WF_FORWARD_SHIELD`: wells, windows, shells, eyelids, lids, baffles, cartridge rings, coamings, EYE lances and the outer-Eye `Alt_Eye*` truss removed (264); base truss `Truss_Node_*`, `Truss_Spoke_*` back (52); skin, disruptor layer, bumper plates and the M8 Brow aft panels close. `WF_EYE`: `EYE_Facet_0j` (same `WF.EYE.FACET.0j`, owner facet Fj) is the turret head; `EYE_Aperture_0j`, `EYE_Pylon_0j`, `EYE_Arm_0j`, `EYE_Lid_0j`; `IF_EYE_FACET_0j` and rig `WF_SIM_EYE_FACET_Fj` at the window, boresight -X stowed |
 | `crown_frame` | GIRDER (released STRUTS) | `WF_PROPULSION_CLUSTER` `CL_STRUCTURE_structure`: 16 thrust struts and flank ties out, 60 girder, A-frame and flank members in (`reconciled.crown_frame`) |
 | `collar_legs` | REROUTED (released RELEASED) | `WF_STRUCTURE` `Arch_collar_14..21`, fittings and sleeves: 12 legs rerouted, 183 members x1.10, +4.38 t drawn (#79: 2.5 + 1.81 t) |
-| `dust_protection` | true | `WF_SHIELDING`: `SB_*` Stern Shield 100 segments and frame, `SK_*` Skirt 84 segments, hoops, 24 struts, ribs, `EA_N*` Engine Armour 64 plates, 40 facing plates, 4 lips, `SN_*` 236 Strike Net tiles, `Stern_Lance_Stage_1..4`, `Stern_Lance_Tip` |
+| `dust_protection` | true | `WF_SHIELDING`: `SB_*` Stern Shield 100 segments in one object per ring band, and frame, `SK_*` Skirt 84 segments per band, hoops, 24 struts, ribs, `EA_N*` Engine Armour 64 plates, 40 facing plates, 4 lips in one object per engine and kind, `SN_*` 236 Strike Net tiles in one object per face, `Stern_Lance_Stage_1..4`, `Stern_Lance_Tip` |
 | `low_tabs` | RELEASED | unchanged (section 4) |
 
 ## 3. Implementation choices made here (not owner decisions)
@@ -53,6 +53,7 @@ qualifies a part.
 | I6 | Fractal-shield keep-out with no wells: radius 0 | no opening to keep out |
 | I8 | Engine Armour plates and lips face the flight axis instead of the 2° canted engine axis | on the canted axis the lip's edge reached x -200.37 m, 0.36 m aft of the nozzle exit (-200.01 m), lengthening the approved 389.7 m hardware envelope; the dust arrives along the flight axis, so the flat ring faces it squarely |
 | I9 | Crown girder landings on the thrust ring use the released strut foot (pulled inboard of the node fitting) | three A-frames landed on nodes 01, 05 and 09 under the aft RCS pods; whole-ship inspection found the clash, which #57 and #79 did not screen |
+| I10 | Protection drawn as one object per shield ring band, armour item and Strike Net face, the panel cells merged into spans (2 m arc steps) | per-segment and per-tile objects with 0.25 m cells pushed Explore Ship's viewer to 13.16 MB against its 12 MB budget; merged it is 11.91 MB (main 11.8 MB). Segment and tile counts stay properties; areas are unchanged |
 | I7 | Each turret takes its facet's `eye.facet_map` quadrant: F3 at 315°, F4 at 225° | #79 and DPA-3 list F1-F4 as 45/135/225/315, which swaps F3 and F4 against the BASELINE facet map; whole-ship inspection caught it |
 
 ## 4. Habitat ring bay (owner requirement)
