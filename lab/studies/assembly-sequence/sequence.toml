@@ -413,14 +413,31 @@ select = ["kind:eye_*", "id:EYE_*", "id:WF.EYE.*", "kind:crown_*", "id:M8.CROWN.
 fallback = ["sub:S01"]
 after = ["shield"]
 rests_on = "the shield hub and rim"
-why = """The four EYE facets sit recessed in wells in the finished hub, the twelve Crown bays in the rim, and the Dust Lance on the
-axis ahead of everything. They are sensors and effectors, so they go in last on the bow, after the heavy panel work that could
+why = """The four EYE turrets stow behind the closed Bow Shield (EC-1 CANDIDATE), the twelve Crown bays sit in the rim, and the Dust
+Lance on the axis ahead of everything. They are sensors and effectors, so they go in last on the bow, after the heavy panel work that could
 damage them."""
-detail = ["Four EYE facets, shells, shutters and lids", "Twelve Crown bays with launchers and shutters", "Dust Lance and tip cartridge"]
+detail = ["Four EYE turrets: pylons, deploy arms, facet heads and lids", "Twelve Crown bays with launchers and shutters", "Dust Lance and tip cartridge"]
 open = ["OD-018: lance field and power"]
 mass = ["eye_sensors"]
 wsi_mass = ["eye_sensors"]
 view = "front"
+
+[[step]]
+id = "dust_protection"
+phase = "P8"
+title = "Stern Shield, Shield Skirt, Engine Armour and Strike Net"
+select = ["kind:protection_*", "kind:engine_armour", "kind:strike_net_tile", "kind:stern_lance"]
+after = ["eyes_crown", "nozzles"]
+rests_on = "the thrust hub, the Bow Shield aft truss and the fixed engine cowls"
+why = """The EC-1 Dust Protection System (CANDIDATE, #105) closes the stern and the shield rim against dust arriving engine first in
+coast: the fixed Stern Shield on the hub with ports round each engine, the Skirt behind the Bow Shield rim, thin armour plates on the
+engine cowls, the Strike Net witness tiles and the stowed stern Lance. It goes in after the nozzles and the bow sensors because it
+covers both from behind."""
+detail = ["Stern Shield frame and segments", "Shield Skirt struts, hoops and segments", "Engine Armour plates and lips", "Strike Net witness tiles", "Stern Lance stages"]
+open = ["No protection credit: impact performance, mass booking and materials are open (lab/studies/production-integration)"]
+mass = []
+wsi_mass = []
+view = "aft"
 
 # ---------------------------------------------------------------------------------------------------------------- P9 Logistics infrastructure
 [[step]]
@@ -556,6 +573,7 @@ tank_farm = ["local", "ISM-33 names tank shells as candidate yard parts, after m
 cryo = ["import", "cryocoolers and cryogenic valves are precision modules"]
 shield = ["local", "truss, keels, Brow panels and their fixtures are yard structure (ISM-33)"]
 eyes_crown = ["import", "sensors and optics are delivered finished (ISM-36)"]
+dust_protection = ["mixed", "yard-made frames and struts (ISM-33); C/C and C/SiC panels, armour and refractory tiles delivered; materials OPEN"]
 ports = ["mixed", "yard-made collars; capture mechanisms and hatches delivered"]
 logistics = ["mixed", "yard-made frames and rails; manipulators delivered"]
 drones = ["import", "robots arrive finished with their avionics (ISM-36)"]

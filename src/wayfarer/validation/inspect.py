@@ -20,6 +20,7 @@ from spec import load,digest,derived,buildable_configurations
 from common import pose_drive_state, pose_configuration, pose_timeline, pose_transfer
 from build import COMPONENTS, SUBSYSTEMS, RETIRED, RING_FAMILY
 import sim_rig
+import reconciled
 import hull_geometry
 import ring_circulation
 import layout
@@ -1151,7 +1152,7 @@ def inspect(root=ROOT, output=None, scope=None):
             data=obj.to_mesh();vs=[instance.matrix_world@v.co for v in data.vertices];faces=len(data.polygons);obj.to_mesh_clear()
             if faces:out.extend(vs)
         return out
-    points=[];body=[];arch_outboard=[];forward_points=[];fitting_points=[];appendage_points=[];thermal_points=[];propulsion_points=[];engine_points=[];blade_cells=[];stay_names=set();counts=collections.Counter();sector_centers=[];sector_volume=0.0;spinning=[];refuge_mesh=[];capture_centres={}
+    points=[];body=[];protection_points=[];arch_outboard=[];forward_points=[];fitting_points=[];appendage_points=[];thermal_points=[];propulsion_points=[];engine_points=[];blade_cells=[];stay_names=set();counts=collections.Counter();sector_centers=[];sector_volume=0.0;spinning=[];refuge_mesh=[];capture_centres={}
     for instance in bpy.context.evaluated_depsgraph_get().object_instances:
         obj=instance.object
         if obj.type not in {'MESH','CURVE'} or obj.get('kind')=='scale_reference':continue
@@ -1198,6 +1199,9 @@ def inspect(root=ROOT, output=None, scope=None):
             # FPS: the hydrogen branches and their sensors run out to the engines aft of the hull, inside the cluster (bounded with it).
             elif obj.name.startswith(('FPS_H2_Branch','FPS_Sensors_N','FPS_N')):propulsion_points.extend(transformed)  # FPS V1 engine-side candidates (target feeds, injection trains) belong to the propulsion envelope
             elif obj.get('kind')=='drone_proxy':(forward_points if obj.get('station') in ('DS-10','DS-15') else fitting_points).extend(transformed)
+            # EC-1 (#105): the reconciled protection (Stern Shield, Skirt, Engine Armour, Strike Net, stern Lance) stands outside the body
+            # by design and is bounded below: inside the shield radius, the existing hardware length (cluster aft end to Lance tip) and clear of the rotor sweeps.
+            elif library=='WF_SHIELDING.blend' and obj.get('configuration'):protection_points.extend(transformed)
             else:body.extend(transformed)
         elif library not in {'WF_RADIATOR.blend','WF_THERMAL.blend'}:spinning.extend(transformed)
         if library in {'WF_RADIATOR.blend','WF_THERMAL.blend'}:thermal_points.extend(transformed)
@@ -1242,6 +1246,15 @@ def inspect(root=ROOT, output=None, scope=None):
         lim=next(d['limit_m'] for d in tomllib.loads((architecture.ROOT/architecture.DEVIATIONS).read_text())['deviation'] if d['check']=='inspect.shield_shadow')
         assert out_r<=lim,f'{msg}, past the declared DEV-11 limit {lim} m'
         vertex_report['declared_shadow_deviation']={'id':'DEV-11','outboard_r_m':round(out_r,3),'shadow_r_m':shadow_r,'limit_m':lim}
+    if protection_points:
+        L=s['ship']['length'];r_max=max(math.hypot(v.y,v.z) for v in protection_points);aft_x=min(v.x for v in protection_points)
+        assert r_max<=forward_shield.shield_radius(s)+reconciled.frame_tube_max_m(s)+1e-3,f'EC-1 protection leaves the shield radius: r {r_max:.2f} m'
+        hardware_aft_x=min(v.x for v in propulsion_points) if propulsion_points else -L['value']/2;hardware_fore_x=L['value']/2+s['forward_defense']['dust_lance']['length']['value']
+        assert aft_x>=hardware_aft_x-1e-3 and max(v.x for v in protection_points)<=hardware_fore_x,f'EC-1 protection lengthens the hardware: x {aft_x:.2f} m aft of {hardware_aft_x:.2f} m'
+        for v in protection_points:
+            if any(abs(v.x-x)<habitat_ring.sweep_half(s) for x in habitat_ring.centers(s)):
+                assert math.hypot(v.y,v.z)>habitat_ring.outer(s)+s['prototype']['radiator_member_clearance_m'],'EC-1 protection intersects a rotor swept envelope'
+        vertex_report['ec1_protection']={'outer_radius_m':round(r_max,3),'aft_x_m':round(aft_x,3),'fore_x_m':round(max(v.x for v in protection_points),3)}
     for v in arch_outboard:
         if any(abs(v.x-x)<habitat_ring.sweep_half(s) for x in habitat_ring.centers(s)):
             assert math.hypot(v.y,v.z)>habitat_ring.outer(s)+s['prototype']['radiator_member_clearance_m'],f'WSI structure intersects rotor swept envelope at {tuple(round(q,2) for q in v)}'

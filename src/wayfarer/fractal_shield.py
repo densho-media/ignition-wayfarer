@@ -40,17 +40,20 @@ def params(s):
 
 def interfaces(s):
     """Keep-outs of the pattern, derived from the forward geometry: every opening in the skin or the layer plus closeout_m. The EYE wells sit
-    in the four quadrants at one radius (eye.facet_map), so one offset q and one radius describe them; the Crown bays are a regular ring."""
+    in the four quadrants at one radius (eye.facet_map), so one offset q and one radius describe them (a closed Bow Shield has none: radius 0);
+    the Crown bays are a regular ring."""
     p = params(s); c = p['closeout_m']; layer = forward_shield.disruptor_layers(s)[0]
     wells = forward_shield.wells(s); ports = forward_shield.eye_ports(s, layer)
-    q, qz = abs(wells[0]['y']), abs(wells[0]['z'])
-    if any(abs(abs(w['y'])-q) > 1e-9 or abs(abs(w['z'])-qz) > 1e-9 for w in wells):
-        raise ValueError('fractal_shield: the EYE wells are not one mirror-symmetric set; the shader keep-out assumes it')
-    shell = forward_shield.eye_shell(s)
-    if shell:          # hexagonal EYE shells (forward_defense.eye_shell): each Eye is one cell of the tiling; the keep-out is that cell
-        well_hex, well_r = 1.0, shell['apothem']
-    else:
-        well_hex, well_r = 0.0, max(max(w['radius'] for w in wells), max(o['radius'] for o in ports))+c
+    q, qz, well_r, well_hex = 0.0, 0.0, 0.0, 0.0
+    if wells:
+        q, qz = abs(wells[0]['y']), abs(wells[0]['z'])
+        if any(abs(abs(w['y'])-q) > 1e-9 or abs(abs(w['z'])-qz) > 1e-9 for w in wells):
+            raise ValueError('fractal_shield: the EYE wells are not one mirror-symmetric set; the shader keep-out assumes it')
+        shell = forward_shield.eye_shell(s)
+        if shell:          # hexagonal EYE shells (forward_defense.eye_shell): each Eye is one cell of the tiling; the keep-out is that cell
+            well_hex, well_r = 1.0, shell['apothem']
+        else:
+            well_r = max(max(w['radius'] for w in wells), max(o['radius'] for o in ports))+c
     lance_r = max(forward_shield.lance_radius_at(s, forward_shield.stations(s)['face'])+forward_shield.clearance(s),
                   forward_shield.lance_hole_radius(s, layer))+c
     openings = forward_shield.crown_skin_windows(s)+forward_shield.crown_ports(s)

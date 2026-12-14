@@ -22,6 +22,7 @@ import human_entry
 import route_fitout
 import flight_timeline
 import forward_shield
+import reconciled
 import radiator_health
 import habitat_ring
 import layout
@@ -161,10 +162,9 @@ def anchors(s):
     for j,position in enumerate(bearings,1):
         out.append(anchor(f'WF_SIM_ROTOR_{j}_AXIS','rotor spin axis along +X',position,X,Z,'COINCIDENT',[('WF_STRUCTURE.blend',f'IF_ROTOR_BEARING_{j}')],'PROTOTYPE'))
     # Owner facet map (BASELINE): one boresight frame per facet Fj at its aperture centre.
-    # The facet face is the well bottom: length/2 - inset in the flat hub, further aft on the cone for an outer Eye layout (forward_defense.eye_layout).
-    for j,(w,label) in enumerate(zip(forward_shield.wells(s),s['eye']['facet_map']['labels']),1):
-        front,y,z=w['x0'],w['y'],w['z']
-        out.append(anchor(f'WF_SIM_EYE_FACET_F{j}',f'EYE facet {label}; boresight +X',(front,y,z),X,Z,'COINCIDENT',[('WF_EYE.blend',f'IF_EYE_FACET_{j:02}')],'PROTOTYPE',
+    # The facet face is the well bottom, or the turret window of the closed Bow Shield (reconciled.eye_facet_frames).
+    for j,((position,boresight),label) in enumerate(zip(reconciled.eye_facet_frames(s),s['eye']['facet_map']['labels']),1):
+        out.append(anchor(f'WF_SIM_EYE_FACET_F{j}',f'EYE facet {label}; boresight {"+X" if boresight[0]>0 else "-X (turret stowed)"}',position,boresight,Z,'COINCIDENT',[('WF_EYE.blend',f'IF_EYE_FACET_{j:02}')],'PROTOTYPE',
                           facet_map={'known':True,'value':label,'canon_status':'BASELINE','source_ref':'eye_facet_map'},field_of_view=quantity(s['eye']['field_of_view'])))
     out+=forward_anchors(s,X,Z)
     for f in hull_geometry.service_fittings(s):

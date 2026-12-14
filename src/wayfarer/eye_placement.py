@@ -18,8 +18,10 @@ STATUS = {4.0: 'WORKING (14!A28)', 16.0: 'STUDY (Eye 45 FD-E01/E02)', 24.0: 'STU
 
 
 def variant(s, r):
-    """Copy of the spec with only the well centre radius moved to r (in memory)."""
+    """Copy of the spec with the EYE in its Bow Shield wells (eye_mount WELL) and the well centre radius moved to r (in memory)."""
     v = copy.deepcopy(s)
+    if 'reconciled' in v:
+        v['reconciled']['eye_mount'] = 'WELL'
     v['forward_defense']['eye_wells']['centre_radius_m'] = float(r)
     if not math.isclose(r, s['forward_defense']['eye_wells']['centre_radius_m']):
         v['forward_defense']['eye_wells']['study'] = f'FWD-V2 r{r:g}'

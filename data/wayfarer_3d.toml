@@ -6384,3 +6384,117 @@ track = "F"
 config = "data/architecture/wsi_1_0.json"
 structure = "data/architecture/wsi_1_0_structure.json"
 source = "claude/cloud/wayfarer-systems-integration 9c94eaf (closure WSI10K_it0)"
+
+# EC-1 (#105, program #104): the reconciled Wayfarer (#79, lab/variants/reconciled-wayfarer at 43a2523) as the production representation.
+# Owner instruction 2026-12-14 (#104): bring the reconciled candidate into the production model. Every switch below is CANDIDATE: the
+# #79 owner decisions U1-U9 stay open, and the released value of each switch is named, so one revision restores any item. Geometry only:
+# no canon, Drive, register, fiction-delta or authoritative ledger change. Zero protection credit for any layer (#66, #79).
+[reconciled]
+id = "EC-1"
+status = "CANDIDATE"
+track = "F"
+source = "lab/variants/reconciled-wayfarer (#79, 43a2523): #51 Bow Shield closure, #57 Crown and collar legs, #66 Dust Protection System, #74 collar stiffening, #78 forced items"
+eye_mount = "TURRET"           # released "WELL": the four EYE telescopes in Bow Shield wells. TURRET: closed Bow Shield, telescopes on deployable turrets (#51 B1/B4; U1, B2)
+crown_frame = "GIRDER"         # released "STRUTS": thrust struts and flank ties. GIRDER: A-frames and flank struts to a two-ring thrust girder (#57 H1/H3, #74 C; U1)
+collar_legs = "REROUTED"       # released "RELEASED": collar:14 ring-side legs land at x 59.51/60.36. REROUTED: on the x 55.51 nodes with collar:15-21 stiffened (#57 H2, #74; U4)
+dust_protection = true         # released false. true: Stern Shield, Shield Skirt, Engine Armour (inner edge r 5.0 m), Strike Net, stern Lance (#66 W1-W3, W5; #78 A6-A8; U2)
+low_tabs = "RELEASED"          # the six LOW forward tabs over the ring bay. FARM (#57 HD) is gated: G4 thermal check (lab/studies/production-integration, H-TAB)
+
+[reconciled.turrets]
+status = "CANDIDATE"
+source = "lab/variants/eye-lance-modes results/dpa3.json assumptions (DPA-3, #51 B4)"
+azimuths_deg = [45.0, 135.0, 225.0, 315.0]   # F1-F4, the released EYE facet order
+hinge_aft_of_rim_m = 2.5
+hinge_r_m = 43.5
+arm_len_m = 5.0
+arm_radius_m = 0.4
+pylon_radius_m = 0.45
+head_radius_m = 1.6
+head_len_m = 4.0
+aperture_m = 2.5
+lid_thickness_m = 0.25
+rest_pose = "STOWED"           # hinge 0 deg, head axis aft (polar 180 deg), lid closed; the B3 turret table (A9) is a state rule, not geometry
+
+[reconciled.stern_lance]
+status = "CANDIDATE"
+source = "lab/variants/eye-lance-modes results/dpa3.json lance (DPA-3): root on the Crown hub aft face, four telescoping stages"
+stage_radii_m = [0.7, 0.58, 0.46, 0.34]
+stage_len_m = 6.0
+tip_len_m = 1.5
+tip_radius_m = 0.25
+rest_pose = "STOWED"           # all stages nested aft of the hub; deployed tip x -199.996 stays inside the 390 m envelope (DPA-3)
+
+[reconciled.stern_shield]
+status = "CANDIDATE"
+source = "lab/variants/whole-ship-dust-protection variant.py PARAMS (#66 C37K) with #78 A7 (C/SiC frame)"
+x_m = -186.0                   # 6.76 m aft of the Crown hub aft face (DUST-4 NOMINAL stand-off), aft of the stowed Lance tip
+bands_m = [1.0, 6.5, 12.6, 18.6, 24.6, 30.8, 37.6]
+segment_arc_m = 6.5            # one EVA-drone or crawler lift per segment (B4)
+panel_thickness_m = 0.06       # drawn C/C bumper panel with its edge frame
+engine_envelope_r_m = 11.44    # MODEL (#66): the engine leaves aft through its port
+port_margin_m = 0.5
+lance_port_r_m = 1.0
+frame_offset_m = 0.35          # hoops, spokes and the hub ring stand forward of the panels
+hub_ring = { r_m = 6.5, tube_r_m = 0.08 }
+hoops = [{ r_m = 12.6, tube_r_m = 0.08 }, { r_m = 18.6, tube_r_m = 0.08 }, { r_m = 24.6, tube_r_m = 0.08 }, { r_m = 30.8, tube_r_m = 0.12 }, { r_m = 37.6, tube_r_m = 0.12 }]
+spokes = { n = 4, tube_r_m = 0.4 }
+posts = { n = 8, tube_r_m = 0.08, foot_r_m = 4.5 }
+frame_material = "C/SiC"       # #78 A7: CFRP is not tenable at about 1,590 K
+
+[reconciled.shield_skirt]
+status = "CANDIDATE"
+source = "lab/variants/whole-ship-dust-protection variant.py PARAMS (#66 C37K skirt)"
+aft_of_rim_m = 16.394          # x 155.0: 16.4 m aft of the Bow Shield rim aft face, 6.9 m aft of the turret swing
+bands_m = [37.0, 41.0, 45.0]
+panel_thickness_m = 0.06
+hoops = [{ r_m = 37.0, tube_r_m = 0.08 }, { r_m = 41.0, tube_r_m = 0.08 }, { r_m = 45.0, tube_r_m = 0.08 }]
+struts = { n = 24, tube_r_m = 0.12, r_m = 44.0, phase_deg = 7.5 }
+rib_tube_r_m = 0.08
+
+[reconciled.engine_armour]
+status = "CANDIDATE"
+source = "#66 C37K cowl armour with #78 R1 A6 (inner edge r 4.35 to 5.0 m; the band joins the Crown-face facing)"
+cowl_x_m = -199.85             # 0.16 m aft of the L4 aft face in NARROW; inside the 390 m envelope
+r_in_m = 5.0                   # hottest band 2,225 K against the 2,400 K ceiling (Track F, #78)
+r_out_m = 11.44
+thickness_m = 0.02661
+plates = 16
+lip = { r_out_m = 12.44, thickness_m = 0.04 }
+crown_face = { x_m = -191.30, r_in_m = 2.15, plates = 10 }
+
+[reconciled.strike_net]
+status = "CANDIDATE"
+source = "lab/variants/whole-ship-dust-protection variant.py strike_net (#66 W5) with #78 A8 (refractory class on the stern and the Engine Armour)"
+tile_m = 0.5
+bow_face_rings_m = [22.0, 40.0]
+bow_face_tiles_per_ring = 12
+bow_rim_tiles = 12
+cowl_tiles_per_engine = 4
+role = "impact monitoring: rate and location only, never a warning or a view (W5)"
+
+[reconciled.crown_girder]
+status = "CANDIDATE"
+source = "lab/variants/habitat-crown-bracing variant.py PARAMS (#57 CT, design C at the released station; #74 verified at 21.77 MN, not qualified)"
+depth_m = 2.0                  # aft ring this far aft of the strut-foot plane
+ring_tube_r_m = 0.36
+post_tube_r_m = 0.30
+aframe_tube_r_m = 0.80
+flank_tube_r_m = 0.60
+
+[reconciled.collar]
+status = "CANDIDATE"
+source = "#57 HD legs (habitat-crown-bracing hcb.json) and #74 collar_fix.json (lambda 1.95 with the reroute alone, 2.65 with x1.10)"
+group = "collar:14"
+foot_r_max_m = 5.6             # the ring-side legs: the end on the hull
+land_x_m = 55.51               # the existing x 55.51 body nodes
+stiffen_groups = ["collar:15", "collar:16", "collar:17", "collar:18", "collar:19", "collar:20", "collar:21"]
+stiffen_radius_factor = 1.10   # outer radius, wall kept (+1.81 t)
+
+[reconciled.mass]
+status = "CANDIDATE (not booked: U5 and T6 decide the ledger; the FDA S2 ledger and mission data are unchanged)"
+source = "lab/variants/reconciled-wayfarer results/reconciled.json mass ledger"
+closure_t = [-0.83, 15.58]
+crown_frame_over_cradle_row_t = [140.75, 192.52]
+collar_legs_t = 2.5
+collar_stiffening_t = 1.81
+dust_protection_t = 90.46

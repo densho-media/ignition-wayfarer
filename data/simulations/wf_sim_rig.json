@@ -3,7 +3,7 @@
  "contract_version": 43,
  "asset_id": "WF.WAYFARER.001",
  "spec_schema": 5,
- "spec_hash": "3ea1695dd4d09113ece1366126dca1974935d134aaa48e1881d24cd220cd860f",
+ "spec_hash": "e54bba10498a915ffbe372ae4cfd019226d5b0b271848cb2020dcfbeabf328d8",
  "source_map_hash": "fc3d72d053f9141c26c8248844df7159101221c41e998ab051243dc008137806",
  "generated_by": "WF_PROXY_P1_001",
  "coordinates": {
@@ -1019,21 +1019,21 @@
   {
    "name": "WF_SIM_EYE_FACET_F1",
    "id": "WF.SIM.EYE_FACET_F1",
-   "role": "EYE facet F1 upper-left; boresight +X",
+   "role": "EYE facet F1 upper-left; boresight -X (turret stowed)",
    "known": true,
    "position_m": [
-    174.10301172200448,
-    21.5625,
-    22.408407322922347
+    166.8938,
+    27.223611075682083,
+    27.223611075682076
    ],
    "axis": [
-    1.0,
+    -1.0,
     0.0,
     0.0
    ],
    "side": [
     0.0,
-    1.0,
+    -1.0,
     0.0
    ],
    "up": [
@@ -1068,21 +1068,21 @@
   {
    "name": "WF_SIM_EYE_FACET_F2",
    "id": "WF.SIM.EYE_FACET_F2",
-   "role": "EYE facet F2 upper-right; boresight +X",
+   "role": "EYE facet F2 upper-right; boresight -X (turret stowed)",
    "known": true,
    "position_m": [
-    174.10301172200448,
-    -21.5625,
-    22.408407322922347
+    166.8938,
+    -27.223611075682076,
+    27.223611075682083
    ],
    "axis": [
-    1.0,
+    -1.0,
     0.0,
     0.0
    ],
    "side": [
     0.0,
-    1.0,
+    -1.0,
     0.0
    ],
    "up": [
@@ -1117,21 +1117,21 @@
   {
    "name": "WF_SIM_EYE_FACET_F3",
    "id": "WF.SIM.EYE_FACET_F3",
-   "role": "EYE facet F3 lower-left; boresight +X",
+   "role": "EYE facet F3 lower-left; boresight -X (turret stowed)",
    "known": true,
    "position_m": [
-    174.10301172200448,
-    21.5625,
-    -22.408407322922347
+    166.8938,
+    27.223611075682072,
+    -27.223611075682086
    ],
    "axis": [
-    1.0,
+    -1.0,
     0.0,
     0.0
    ],
    "side": [
     0.0,
-    1.0,
+    -1.0,
     0.0
    ],
    "up": [
@@ -1166,21 +1166,21 @@
   {
    "name": "WF_SIM_EYE_FACET_F4",
    "id": "WF.SIM.EYE_FACET_F4",
-   "role": "EYE facet F4 lower-right; boresight +X",
+   "role": "EYE facet F4 lower-right; boresight -X (turret stowed)",
    "known": true,
    "position_m": [
-    174.10301172200448,
-    -21.5625,
-    -22.408407322922347
+    166.8938,
+    -27.223611075682086,
+    -27.223611075682076
    ],
    "axis": [
-    1.0,
+    -1.0,
     0.0,
     0.0
    ],
    "side": [
     0.0,
-    1.0,
+    -1.0,
     0.0
    ],
    "up": [
@@ -3979,7 +3979,7 @@
    ],
    "disruptor_open_fraction": {
     "known": true,
-    "value": 0.01520573251159366,
+    "value": 0.004179154603157817,
     "canon_status": "DIAGNOSTIC",
     "basis": "EYE ports, Crown ports and the Lance hole over the projected shield disc; not a performance claim"
    },
@@ -3994,17 +3994,17 @@
     "basis": "RADIUS 2.25 m, diameter 4.50 m (FD-A04); ray/impact field OPEN"
    },
    "eye_baselines": {
-    "radius_m": 31.097879750876906,
+    "radius_m": 38.5,
     "geometric_opposite_m": {
      "known": true,
-     "value": 62.19575950175381,
+     "value": 77.0,
      "unit": "m",
      "canon_status": "DERIVED",
      "basis": "opposite facet centres, 2 r"
     },
     "geometric_adjacent_m": {
      "known": true,
-     "value": 43.97904330473777,
+     "value": 54.447222151364166,
      "unit": "m",
      "canon_status": "DERIVED",
      "basis": "adjacent facet centres, sqrt(2) r"
@@ -19575,7 +19575,7 @@
   "file": "data/simulations/wf_first_ignition_timeline.json",
   "schema": "WF_FLIGHT_TIMELINE",
   "timeline_version": 2,
-  "sha256": "aede7e5419124bd6da33899b0db7b184c8d570d4ce107e5eb2869871dab2a230",
+  "sha256": "9a8fa5949222ba8ca725253acb8857b8a8b613c5e6e13934c02b958621a2a639",
   "status": "PROTOTYPE",
   "fps": 24,
   "frame_range": [

@@ -117,7 +117,7 @@ def check_saved(s, ctx):
     for r in rec:
         kinds.setdefault(r['kind'], []).append(r)
     layers = fsh.disruptor_layers(s); keels = fsh.sector_keels(s); ties = fsh.sector_ties(s); posts = fsh.disruptor_posts(s); n_bays = len(fsh.crown(s)['bays'])
-    expected = {'shield_skin': 1, 'shield_hub': 1, 'shield_rim': 1, 'eye_well': 4, 'dust_lance': 1, 'dust_lance_tip': 1, 'shield_spine_column': 1, 'shield_mount': 2*len(fsh.mount_struts(s)),     # bevelled curves evaluate as two instances each
+    expected = {'shield_skin': 1, 'shield_hub': 1, 'shield_rim': 1, 'eye_well': len(fsh.wells(s)), 'dust_lance': 1, 'dust_lance_tip': 1, 'shield_spine_column': 1, 'shield_mount': 2*len(fsh.mount_struts(s)),     # bevelled curves evaluate as two instances each
                 'sector_keel': 2*len(keels), 'sector_tie': 2*len(ties), 'sector_frame': 4, 'disruptor_layer': len(layers), 'disruptor_post': 2*len(posts),
                 'crown_shutter': n_bays, 'crown_carriage': n_bays, 'crown_emitter': n_bays, 'crown_launcher': n_bays}
     for q in fsh.rear_construction(s):          # M4 slice 3: gussets, ribs and hatches as forward_shield.rear_construction defines them
@@ -169,15 +169,20 @@ def check_saved(s, ctx):
     layer_front = max(v.x for v in pts('disruptor_layer'))
     ring_b = max(v.x for v in ctx['spinning'])
     chain = [('Lance tip', tip_x), ('layer front', layer_front), ('shield face', face_x), ('EYE facet faces', facet_x), ('truss aft (rim girder)', rim_x), ('ring B sweep front', ring_b)]
+    if not fsh.wells(s):          # EC-1 closed Bow Shield: the facets ride turrets behind the rim girder, inside the shield silhouette
+        turret_pts = kind_points('eye_facet')
+        assert facet_x <= rim_x and max(radius(v) for v in turret_pts) <= st['shield_r'], 'EYE turrets stowed behind the rim girder, inside r 45'
+        chain = [c for c in chain if c[0] != 'EYE facet faces']
     assert all(a[1] > b[1] for a, b in zip(chain, chain[1:])), f'+X order: {chain}'
     assert tip_x >= st['field'][1]-1e-3 and st['field'][0] >= face_x-1e-3 and st['field'][1] > layer_front, 'Field zone spans the Brow face to the Lance tip'
-    local_face = max(w['x1'] for w in fsh.wells(s))          # the flat hub face, or the local cone face of an outer Eye layout
-    assert abs((local_face-facet_x)-st['well_depth']) <= 1e-3, ('Well depth', local_face-facet_x)
+    if fsh.wells(s):
+        local_face = max(w['x1'] for w in fsh.wells(s))          # the flat hub face, or the local cone face of an outer Eye layout
+        assert abs((local_face-facet_x)-st['well_depth']) <= 1e-3, ('Well depth', local_face-facet_x)
     assert abs(rim_x-st['truss_aft']) <= 1e-3, ('Truss aft at the rim', rim_x)
     # Wells clear each other and the Lance; the Lance root meets the EYE shared mount.
-    wells = [fsh.well_centres(s)]
+    wells = [fsh.well_centres(s)] if fsh.wells(s) else [[]]
     axes = []
-    for r in sorted(kinds['eye_well'], key=lambda r: r['name']):
+    for r in sorted(kinds.get('eye_well', []), key=lambda r: r['name']):
         ys = [v.y for v in r['vs']]; zs = [v.z for v in r['vs']]; axes.append(((max(ys)+min(ys))/2, (max(zs)+min(zs))/2))
         assert min(radius(v) for v in r['vs']) >= p['lance_base_radius_m']+clr, f"{r['name']} touches the Dust Lance"
     assert all(math.dist(a, b)-p['well_diameter_m'] >= clr for i, a in enumerate(axes) for b in axes[i+1:]), 'Wells overlap'
@@ -185,7 +190,7 @@ def check_saved(s, ctx):
     # Load path (14!H15, 15!I30): the column starts on the forward end of the Momentum Spine, passes through the EYE mount bore without touching it,
     # bears on the hub, and four struts tie it to the truss hub ring. Nothing here runs through the EYE mount or relies on the 0.10 m skin alone.
     spine = named_points('Structural_Spine'); column = pts('shield_spine_column')
-    mount = named_points('EYE_Shared_Mount') if not outer else None
+    mount = named_points('EYE_Shared_Mount') if fsh.wells(s) and not outer else None
     assert abs(max(v.x for v in spine)-min(v.x for v in column)) <= 1e-3 and abs(min(v.x for v in column)-st['spine_end']) <= 1e-3, 'The column must start on the spine end'
     assert abs(max(v.x for v in column)-st['face']) <= 1e-3 and max(radius(v) for v in column) <= p['lance_base_radius_m']+1e-3, 'The column bears on the hub and carries the Lance'
     assert (ctx['interfaces'][LIBRARY]['IF_SHIELD_SPINE_JOINT']-Vector((st['spine_end'], 0, 0))).length < 1e-5, 'Spine joint interface'
@@ -198,8 +203,8 @@ def check_saved(s, ctx):
     if mount is not None:
         assert min(radius(v) for v in mount) >= fsh.eye_mount_bore(s)-1e-3 and min(radius(v) for v in mount) >= p['lance_base_radius_m']+clr-1e-3, 'The EYE mount bore must clear the column'
         assert min(v.x for v in mount) < st['spine_end']+1.0 and max(v.x for v in column) > max(v.x for v in mount) > min(v.x for v in column), 'The column passes through the EYE mount'
-    else:          # outer Eye layout: no shared hub mount; each facet sits on its own frame plate directly behind it
-        assert not [o for o in bpy.data.objects if o.name == 'EYE_Shared_Mount'], 'An outer Eye layout has no shared hub mount'
+    else:          # outer Eye layout or closed Bow Shield: no shared hub mount; an outer facet sits on its own frame plate directly behind it
+        assert not [o for o in bpy.data.objects if o.name == 'EYE_Shared_Mount'], 'An outer Eye layout or a closed Bow Shield has no shared hub mount'
         plates = [r for r in kinds.get('eye_facet_frame', []) if r['name'].endswith('_Facet_Frame_Plate')]
         for w in outer:
             pv = [v for r in plates if r['name'] == f"Alt_Eye{w['index']}_Facet_Frame_Plate" for v in r['vs']]
@@ -269,7 +274,7 @@ def check_saved(s, ctx):
         if o.library is not None and str(o.get('kind', '')) in ('field_display', 'damage_cell'):
             assert o['canon_status'] in ('OPEN', 'WORKING') and o.get('geometry_status') == 'PROTOTYPE', o.name
     return {'measured_shield_radius_m': round(measured_r, 4), 'shield_face_x_m': round(face_x, 4), 'measured_crown_depth_m': round(measured_depth, 4), 'lance_tip_x_m': round(tip_x, 4),
-            'overall_length_m': round(overall, 4), 'layer_front_x_m': round(layer_front, 4), 'x_order': {k: round(v, 3) for k, v in chain}, 'wells': 4, 'crown_bays': n_bays,
+            'overall_length_m': round(overall, 4), 'layer_front_x_m': round(layer_front, 4), 'x_order': {k: round(v, 3) for k, v in chain}, 'wells': len(fsh.wells(s)), 'crown_bays': n_bays,
             'sector_keels': len(keels), 'sector_ties': len(ties), 'disruptor_layers': len(layers), 'disruptor_posts': len(posts), 'drivers': count, 'control_saved': 'NEUTRAL (all controls 0)'}
 
 
