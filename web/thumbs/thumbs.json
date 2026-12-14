@@ -1,6 +1,6 @@
 {
  "contract": "WF_WOS_THUMBS",
- "git_revision": "f8e0f71",
+ "git_revision": "9db9319",
  "thumbs": {
   "ship-side": {
    "class": "MODEL",
@@ -12,7 +12,7 @@
    ],
    "files": {
     "ship-side-960.webp": {
-     "bytes": 22722,
+     "bytes": 22904,
      "quality": 78,
      "size": [
       960,
@@ -20,7 +20,7 @@
      ]
     },
     "ship-side-1920.webp": {
-     "bytes": 67536,
+     "bytes": 66934,
      "quality": 78,
      "size": [
       1920,
@@ -28,7 +28,7 @@
      ]
     }
    },
-   "revision": "f8e0f71",
+   "revision": "9db9319",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -38,9 +38,9 @@
      "crown_frame": "GIRDER",
      "collar_legs": "REROUTED",
      "dust_protection": true,
-     "low_tabs": "RELEASED"
+     "low_tabs": "CANOPY"
     },
-    "baseline": "references/baseline_ec1_reconciled_105_viewer"
+    "baseline": "references/baseline_ech_low_tabs_111"
    }
   },
   "ship-3d": {
@@ -53,7 +53,7 @@
    ],
    "files": {
     "ship-3d-480.webp": {
-     "bytes": 7700,
+     "bytes": 7664,
      "quality": 78,
      "size": [
       480,
@@ -61,7 +61,7 @@
      ]
     },
     "ship-3d-960.webp": {
-     "bytes": 27522,
+     "bytes": 27168,
      "quality": 78,
      "size": [
       960,
@@ -69,7 +69,7 @@
      ]
     }
    },
-   "revision": "f8e0f71",
+   "revision": "9db9319",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -79,9 +79,9 @@
      "crown_frame": "GIRDER",
      "collar_legs": "REROUTED",
      "dust_protection": true,
-     "low_tabs": "RELEASED"
+     "low_tabs": "CANOPY"
     },
-    "baseline": "references/baseline_ec1_reconciled_105_viewer"
+    "baseline": "references/baseline_ech_low_tabs_111"
    }
   },
   "interior": {
@@ -325,7 +325,7 @@
    ],
    "files": {
     "engineering-480.webp": {
-     "bytes": 7482,
+     "bytes": 7460,
      "quality": 78,
      "size": [
       480,
@@ -333,7 +333,7 @@
      ]
     },
     "engineering-960.webp": {
-     "bytes": 26038,
+     "bytes": 25844,
      "quality": 78,
      "size": [
       960,
@@ -341,7 +341,7 @@
      ]
     }
    },
-   "revision": "f8e0f71",
+   "revision": "9db9319",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -351,9 +351,9 @@
      "crown_frame": "GIRDER",
      "collar_legs": "REROUTED",
      "dust_protection": true,
-     "low_tabs": "RELEASED"
+     "low_tabs": "CANOPY"
     },
-    "baseline": "references/baseline_ec1_reconciled_105_viewer"
+    "baseline": "references/baseline_ech_low_tabs_111"
    }
   },
   "sim-fusion": {

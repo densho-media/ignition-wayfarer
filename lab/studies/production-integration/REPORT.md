@@ -196,6 +196,12 @@ joint or thermal-stress sizing; no PMDS change (the panel keeps its released dis
 the owner's habitat poses `figures/ech_owner_habitat_below.jpg`, `figures/ech_owner_habitat_side.jpg`, and `figures/ech_habitat_overhead.jpg`,
 `figures/ech_habitat_tab_broadside.jpg` (looking straight at the released 150 A tab over the rings), `figures/ech_habitat_forward_quarter.jpg`.
 
+**Browser:** the Explore Ship viewer built from these assets at the owner's three poses, `figures/ech_viewer_below.jpg`,
+`figures/ech_viewer_side.jpg`, `figures/ech_viewer_stern.jpg`. The Overview band, the Ship 3D card and the Engineering card are
+recaptured from that viewer (`tools/thumbs.py capture` and `pack --only ship-side ship-3d engineering`; before above, after below in
+`figures/ech_thumb_*.jpg`); `web/thumbs/thumbs.json` records `low_tabs = CANOPY` and the baseline `ech_low_tabs_111`. The bow still
+(`exterior`) does not show the tabs and is unchanged.
+
 **Reproduce:**
 
 ```
