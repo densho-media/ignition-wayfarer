@@ -1,0 +1,1300 @@
+{
+ "variant": "lab/variants/reconciled-wayfarer",
+ "issue": 79,
+ "program": 61,
+ "status": "CANDIDATE; lab only; nothing promoted; zero protection credit for every field, plume, curtain or fiction layer; counts are ESTIMATEs on the dust-impacts rules; structure is a linear screen",
+ "main": "5139a6a",
+ "pins": {
+  "dws": "f14e305bf64a351b",
+  "det": "e228e817fe626fba",
+  "hcb": "4b7f181340080b31",
+  "closure": "acf6d7262a930491",
+  "dpa4": "d9f05f0d9d3053e4"
+ },
+ "pins_now": {
+  "dws": "f14e305bf64a351b",
+  "det": "e228e817fe626fba",
+  "hcb": "4b7f181340080b31",
+  "closure": "acf6d7262a930491",
+  "dpa4": "d9f05f0d9d3053e4"
+ },
+ "fixed": {
+  "v_target_c": 0.016,
+  "rating_MN": 21.77,
+  "unverified_g": 0.25,
+  "ceiling_K": 2400.0,
+  "envelope_m": 390.0,
+  "lambda_target": 2.2
+ },
+ "decisions": [
+  {
+   "id": "B1",
+   "src": "#51 (2026-12-12)",
+   "status": "ACCEPTED_DIRECTION",
+   "text": "Bow Shield closure and retirement of the obsolete well hardware"
+  },
+  {
+   "id": "B2",
+   "src": "#51",
+   "status": "DEFERRED",
+   "text": "EYE canon amendment: prepare only; no owner-workbook writes until the optics requirements are reconciled"
+  },
+  {
+   "id": "B3",
+   "src": "#51",
+   "status": "ACCEPTED_DIRECTION_WITH_CONDITION",
+   "text": "deployed-and-latched turret operating principle; investigate an independent compact protected emergency observation; blind flip and power-loss intervals are NOT accepted as a production requirement"
+  },
+  {
+   "id": "B4",
+   "src": "#51",
+   "status": "ACCEPTED_DIRECTION",
+   "text": "turret-head service by the existing EVA drone instead of the H02 window-cartridge path"
+  },
+  {
+   "id": "B5",
+   "src": "#51",
+   "status": "ACCEPTED_DIRECTION",
+   "text": "stays a lab candidate until a separate protected release"
+  },
+  {
+   "id": "H1",
+   "src": "#57 (2026-12-12)",
+   "status": "ACCEPTED_DIRECTION",
+   "text": "Crown thrust girder and A-frames at the released station, to whole-ship re-verification"
+  },
+  {
+   "id": "H2",
+   "src": "#57",
+   "status": "ACCEPTED_DIRECTION_WITH_CONDITION",
+   "text": "collar-leg reroute accepted; LOW radiator-tab move only after a thermal check"
+  },
+  {
+   "id": "H3",
+   "src": "#57",
+   "status": "ACCEPTED_DIRECTION",
+   "text": "keep the Crown station; preserve the stern Lance and the envelope"
+  },
+  {
+   "id": "H4",
+   "src": "#57",
+   "status": "PARKED",
+   "text": "higher-thrust successor (#74 later answered it as evidence; rating stays 21.77 MN)"
+  },
+  {
+   "id": "W1",
+   "src": "PR #76 (2026-12-12)",
+   "status": "ACCEPTED_DIRECTION",
+   "text": "fixed segments and the optimized Shield Skirt"
+  },
+  {
+   "id": "W2",
+   "src": "PR #76",
+   "status": "ACCEPTED_DIRECTION",
+   "text": "combined stern 0.1 allocation, without implying whole-mission closure"
+  },
+  {
+   "id": "W3",
+   "src": "PR #76",
+   "status": "ACCEPTED_DIRECTION",
+   "text": "fixed, removable Engine Armour"
+  },
+  {
+   "id": "W4",
+   "src": "PR #76",
+   "status": "ROUTED",
+   "text": "bore survivability investigated in #78, not resolved"
+  },
+  {
+   "id": "W5",
+   "src": "PR #76",
+   "status": "ACCEPTED_DIRECTION",
+   "text": "Strike Net is impact monitoring, separate from emergency observation"
+  },
+  {
+   "id": "W6",
+   "src": "PR #76",
+   "status": "DEFERRED",
+   "text": "K9 register rows deferred to their own protected authorization"
+  },
+  {
+   "id": "T1-T6",
+   "src": "#78 / PR #81 (2026-12-12)",
+   "status": "OPEN",
+   "text": "release of the study authorized; R1, curtain loss, plume requirements, injector guard, turret table and ledger booking not answered"
+  },
+  {
+   "id": "C1-C6",
+   "src": "#74 / PR #83 (2026-12-13)",
+   "status": "EVIDENCE_ACCEPTED",
+   "text": "structural research accepted as candidate evidence; 21.77 MN retained; not a qualification, a higher-thrust release or a fictional-material adoption; C1-C6 not answered individually"
+  },
+  {
+   "id": "TERMS",
+   "src": "PR #95 (2026-12-13)",
+   "status": "ACCEPTED",
+   "text": "Bow Shield, Stern Shield, Shield Skirt, Engine Armour, Strike Net, Dust Protection System"
+  }
+ ],
+ "applied": [
+  {
+   "id": "A1",
+   "what": "Bow Shield closure: wells, eyelids, lids, windows, EYE lances, H02 path and outer-Eye truss out; skin, layer, plates and base truss restored; four DPA-3 EYE turrets on the Bow Shield rim; stern Lance",
+   "source": "#51 gen_closure.py (production generator run without wells)",
+   "basis": "B1, B4 accepted",
+   "geometry": "drawn (VAR_DWS_BROW_CLOSURE, VAR_DWS_TURRETS, VAR_DWS_LANCE)"
+  },
+  {
+   "id": "A2",
+   "what": "Crown thrust girder, A-frames and flank struts at the released station (candidate C)",
+   "source": "#57 hcb.json C, dx 0",
+   "basis": "H1, H3 accepted; #74 evidence",
+   "geometry": "drawn (VAR_DWS_CROWN_57); member OD as #57 drew it: #74 sized walls inside it"
+  },
+  {
+   "id": "A3",
+   "what": "Collar-leg reroute: the twelve ring-side collar:14 legs land on the x 55.51 nodes",
+   "source": "#57 hcb.json habitat.legs",
+   "basis": "H2 accepted (leg part)",
+   "geometry": "drawn (VAR_RWC_COLLAR); was in the #59 film, not in the #66 review file"
+  },
+  {
+   "id": "A4",
+   "what": "Collar:15-21 stiffened, member radius x1.10 (x1.05 is the floor)",
+   "source": "#74 collar_fix.json",
+   "basis": "forced: the accepted reroute alone drops lambda to 1.95 (robust limit 19.3 MN, below the retained 21.77 MN); x1.05 gives 2.28, x1.10 2.65",
+   "geometry": "not drawn: +10 % member radius on collar:15-21; the farm-deck clearance (0.39-0.70 m in #57) is the check before adoption"
+  },
+  {
+   "id": "A5",
+   "what": "Dust Protection System C37K: Stern Shield (100 segments, x -186, r 1-37.6 m), Shield Skirt (84 segments, x 155), Engine Armour (cowl rings, lips, Crown-face facing), Strike Net (236 tiles)",
+   "source": "#66 dws.json C37K",
+   "basis": "W1-W3, W5 accepted",
+   "geometry": "drawn (VAR_DWS_STERN_BROW, _BROW_SKIRT, _STERN_FRAME, _COWL_ARMOUR, _STRIKE_NET)"
+  },
+  {
+   "id": "A6",
+   "what": "Engine Armour inner edge from r 4.35 to r 5.0 m; the band joins the Crown-face facing (facing r 2.15-5.0 m), same areal mass (3.68 t moved)",
+   "source": "#78 det.json cowl_alt (R1 part)",
+   "basis": "forced by the retained 2400 K ceiling: the r 4.35-5.0 m band runs at 2486 K (Track F, WIDE); at r 5.0 m the hottest band is 2225 K",
+   "geometry": "drawn (VAR_RWC_ENGINE_ARMOUR replaces the #66 cowl and facing plates)"
+  },
+  {
+   "id": "A7",
+   "what": "Stern Shield frame and edge frames in C/SiC instead of CFRP, with sliding joints and flexure posts",
+   "source": "#78 det.json supports, growth (R1 part)",
+   "basis": "forced: the frame runs at about 1590 K against a 450 K CFRP limit",
+   "geometry": "same members, material changed (VAR_RWC_CSiC); joints not drawn"
+  },
+  {
+   "id": "A8",
+   "what": "Strike Net tiles on the Stern Shield and Engine Armour become a refractory sensor class (acoustic emission on the shaded edge frames, impact-plasma grids)",
+   "source": "#78 det.json sensors (R1 part)",
+   "basis": "forced: PVDF melts near 450 K, the stern runs at 943-1590 K",
+   "geometry": "same tile positions, class changed; mass neutral (#78)"
+  },
+  {
+   "id": "A9",
+   "what": "EYE turret table: F1 FORWARD and latched through acceleration and coast (engines off to move), lid closed except budgeted windows; power loss ends STOWED with lids closed",
+   "source": "#78 det.json eye_states (T5 proposal)",
+   "basis": "B3 accepted (deployed-and-latched principle); the #66 states kept every turret stowed in acceleration and coast",
+   "geometry": "turret poses re-keyed in the review file (frames 20, 30, 80 and their fiction twins)"
+  }
+ ],
+ "pending": [
+  {
+   "id": "P1",
+   "what": "Two-foil refractory shield between each Engine Armour ring and its L4 cryostat",
+   "mass_t": 0.9,
+   "source": "#78 R1",
+   "why_pending": "T1 unanswered; needed only if plume light brings the band behind L4 near the ceiling (E2 OPEN)",
+   "geometry": "frame 3 only"
+  },
+  {
+   "id": "P2",
+   "what": "Injector-ring guard (facing extended over r 1.95-2.64 m, twelve injector ports)",
+   "mass_t": 1.37,
+   "source": "#78 R1+G",
+   "why_pending": "T4 unanswered; removes 0.40 of the 1.01 bore residual; throat contact OPEN",
+   "geometry": "frame 3 only"
+  },
+  {
+   "id": "P3",
+   "what": "LOW radiator tabs moved forward over the farm (x 76.60-89.65, 430 m2 kept)",
+   "mass_t": 0.0,
+   "source": "#57 hcb.json tabs_after",
+   "why_pending": "H2 condition: WSI thermal check open; deficit 11.5-52.3 kW against a 0 W one-loop-lost margin (#74)",
+   "geometry": "frame 3 only (ghost)"
+  }
+ ],
+ "mass": {
+  "rows": [
+   {
+    "item": "Bow Shield closure, turrets and stern Lance (#51)",
+    "low": -0.83,
+    "high": 15.58,
+    "cls": "CANDIDATE band; OPEN removals only lower it"
+   },
+   {
+    "item": "Crown frame over the FDA cradle row (#74, candidate C)",
+    "low": 140.75,
+    "high": 192.52,
+    "cls": "THEORY (PSA check): 154.5 t free radius to 206.2 t drawn radii, less the 13.7 t cradle row the frame replaces; upper bounds (hub row unbroken)"
+   },
+   {
+    "item": "Collar-leg reroute (#57)",
+    "low": 2.5,
+    "high": 2.5,
+    "cls": "ESTIMATE (#57 section 3)"
+   },
+   {
+    "item": "Collar:15-21 stiffening (#74)",
+    "low": 0.9,
+    "high": 1.81,
+    "cls": "THEORY (#74 collar_fix)"
+   },
+   {
+    "item": "Dust Protection System, #66 C37K + forced #78 items",
+    "low": 90.46,
+    "high": 90.46,
+    "cls": "ESTIMATE: 88.79 t (#66) + 1.67 t C/SiC frame and edge frames (#78); armour band moved, mass neutral"
+   }
+  ],
+  "applied_low_t": 233.79,
+  "applied_high_t": 302.87,
+  "applied_nominal_t": 302.87,
+  "pending_t": 2.27,
+  "note": "against the production ledger (FDA S2, 18,811 t departure): the #59 film disclosed at most about 18 t (closure band plus 2.64 t of girder at the #57 screen), the #66 shield 88.8 t sat outside that disclosure, and #74 moved the Crown from a 13.7 t ledger row to a 154-206 t frame. The Crown term dominates; C3 (titanium at the rating or a FICTIONAL frame with a register entry) decides it.",
+  "mission_nominal": {
+   "dm_t": 302.9,
+   "departure_share": 0.0161,
+   "single_leg_extra_propellant_t": 103.7,
+   "single_leg_propellant_t": 6542.9,
+   "propellant_onboard_t": 10541.5,
+   "single_leg_closes": true,
+   "four_burn_c": 0.0153
+  },
+  "mission_low": {
+   "dm_t": 233.8,
+   "departure_share": 0.0124,
+   "single_leg_extra_propellant_t": 80.0,
+   "single_leg_propellant_t": 6519.2,
+   "propellant_onboard_t": 10541.5,
+   "single_leg_closes": true,
+   "four_burn_c": 0.01539
+  },
+  "mission_high": {
+   "dm_t": 305.1,
+   "departure_share": 0.0162,
+   "single_leg_extra_propellant_t": 104.5,
+   "single_leg_propellant_t": 6543.7,
+   "propellant_onboard_t": 10541.5,
+   "single_leg_closes": true,
+   "four_burn_c": 0.0153
+  },
+  "four_burn_baseline_c": 0.015703,
+  "four_burn_margin_t": -215.09,
+  "trade": {
+   "dm_struct_t": 182.0,
+   "dm_departure_t": 193.0,
+   "dv_c": -0.0002399999999999989,
+   "source": "lab/studies/mat2-integration (#23) via #74 REPORT section 9"
+  },
+  "fictional_crown_alternative": {
+   "note": "indicative only: if C3 made the frame FICTIONAL with the FDA divisor 3 (its 4.8 GPa strength class), the Crown term would fall to about a third; the PSA sizing is shell-buckling (stiffness) governed, so that divisor would also need a stiffness advance",
+   "crown_t": 68.7,
+   "over_cradle_row_t": 55.0,
+   "nominal_t": 165.39,
+   "mission": {
+    "dm_t": 165.4,
+    "departure_share": 0.0088,
+    "single_leg_extra_propellant_t": 56.6,
+    "single_leg_propellant_t": 6495.8,
+    "propellant_onboard_t": 10541.5,
+    "single_leg_closes": true,
+    "four_burn_c": 0.01548
+   },
+   "standing": "Track F; needs a technology-register entry (K9-like protected change); not applied"
+  }
+ },
+ "structure": {
+  "rating_MN": 21.77,
+  "lambda_target": 2.2,
+  "runs": [
+   {
+    "run": "PSA control (rigid district)",
+    "crown_t": null,
+    "hull_u": 0.931,
+    "governing": "pickup",
+    "lam_min": 3.81,
+    "robust_limit_MN": 37.7,
+    "f1_Hz": 0.091
+   },
+   {
+    "run": "B released frame, released legs",
+    "crown_t": 161.4,
+    "hull_u": 0.887,
+    "governing": "rail:02",
+    "lam_min": 3.83,
+    "robust_limit_MN": 37.9,
+    "f1_Hz": 0.068
+   },
+   {
+    "run": "C candidate, released legs",
+    "crown_t": 206.2,
+    "hull_u": 0.885,
+    "governing": "rail:02",
+    "lam_min": 3.84,
+    "robust_limit_MN": 38.0,
+    "f1_Hz": 0.067
+   },
+   {
+    "run": "C candidate, free radius",
+    "crown_t": 154.5,
+    "hull_u": 0.887,
+    "governing": "rail:02",
+    "lam_min": 3.83,
+    "robust_limit_MN": 37.9,
+    "f1_Hz": 0.068
+   },
+   {
+    "run": "C candidate, legs rerouted (A3 alone)",
+    "crown_t": 206.2,
+    "hull_u": 0.885,
+    "governing": "rail:02",
+    "lam_min": 1.95,
+    "robust_limit_MN": 19.3,
+    "f1_Hz": 0.067
+   }
+  ],
+  "stiffening": [
+   {
+    "factor": 1.05,
+    "added_t": 0.9,
+    "lam": 2.28,
+    "robust_limit_MN": 22.6
+   },
+   {
+    "factor": 1.1,
+    "added_t": 1.81,
+    "lam": 2.65,
+    "robust_limit_MN": 26.2
+   }
+  ],
+  "reconciled": {
+   "config": "C at the released station, legs rerouted, collar:15-21 x1.10",
+   "hull_u": 0.885,
+   "lam": 2.65,
+   "robust_limit_MN": 26.2,
+   "f1_Hz": 0.067,
+   "note": "hull utilisation from the released-leg C run (the reroute leaves the strength envelope unchanged, #74 section 7); lambda from the stiffening run; f1 below the 0.105/0.095 Hz targets (G3)"
+  },
+  "shield_loads": {
+   "engine_armour_t": 20.27,
+   "stern_shield_t": 5.91,
+   "skirt_t": 1.66,
+   "note": "#74 carried the #66 masses; the forced #78 frame mass (+1.67 t) is not in its model: 0.2 % of the 1,860 t structure, within the screen, not re-run"
+  },
+  "gates": [
+   "G1 engine-out isolation transient",
+   "G2 single-member fail-safety",
+   "G3 first mode (engine radius in the FDA snapshot)",
+   "G4 WSI thermal check of the LOW tab move",
+   "joints, fittings, thermal stress, fatigue"
+  ]
+ },
+ "thermal": {
+  "hot_view_blocked": 0.01448,
+  "net_rejection_loss": 0.01338,
+  "stern_absorbed_GW_trackF": 1.07,
+  "relayed_onto_hot_MW": 89.7,
+  "stern_T_K_trackF": [
+   1257,
+   1590
+  ],
+  "armour_hottest_K": {
+   "dws66": 2486,
+   "reconciled": 2225
+  },
+  "wide_plume_margin_deg": {
+   "dws66": 7.4,
+   "reconciled": 18.6
+  },
+  "curtain_loss_ms": [
+   0.47,
+   2.4
+  ],
+  "plume_requirement_share": 2.26e-05,
+  "plume_wing_requirement_share": 9.5e-07,
+  "strike_net_W": 35.4,
+  "passive_W": 0.0,
+  "root_margin": "-1.6 GW (unchanged; noted by #66)",
+  "low_tab_move": "not applied (P3)",
+  "ledgers_booked": false,
+  "note": "the 1.07 GW on the stern and 90 MW relayed onto the HOT blades are in no ledger yet (T6, E5); the radiator area is unchanged"
+ },
+ "states": [
+  {
+   "id": "STOWED",
+   "attitude": "BOW_FIRST",
+   "leads": "none (docking speeds)",
+   "turrets": [
+    {
+     "state": "STOWED",
+     "hinge_deg": 0.0,
+     "polar_deg": 180.0,
+     "lid": "CLOSED"
+    },
+    {
+     "state": "STOWED",
+     "hinge_deg": 0.0,
+     "polar_deg": 180.0,
+     "lid": "CLOSED"
+    },
+    {
+     "state": "STOWED",
+     "hinge_deg": 0.0,
+     "polar_deg": 180.0,
+     "lid": "CLOSED"
+    },
+    {
+     "state": "STOWED",
+     "hinge_deg": 0.0,
+     "polar_deg": 180.0,
+     "lid": "CLOSED"
+    }
+   ],
+   "turret_change": null,
+   "l4": "NARROW_LATCHED",
+   "plumes": [
+    "OFF",
+    "OFF",
+    "OFF",
+    "OFF"
+   ],
+   "lance": "STOWED",
+   "uncovered": [],
+   "fiction": [],
+   "residual_risks": [],
+   "eye_finding": "consistent"
+  },
+  {
+   "id": "ACCELERATION",
+   "attitude": "BOW_FIRST",
+   "leads": "Brow",
+   "turrets": [
+    {
+     "state": "FORWARD",
+     "hinge_deg": 180.0,
+     "polar_deg": 0.0,
+     "lid": "CLOSED"
+    },
+    {
+     "state": "STOWED",
+     "hinge_deg": 0.0,
+     "polar_deg": 180.0,
+     "lid": "CLOSED"
+    },
+    {
+     "state": "STOWED",
+     "hinge_deg": 0.0,
+     "polar_deg": 180.0,
+     "lid": "CLOSED"
+    },
+    {
+     "state": "STOWED",
+     "hinge_deg": 0.0,
+     "polar_deg": 180.0,
+     "lid": "CLOSED"
+    }
+   ],
+   "turret_change": "F1 FORWARD and latched (B3; #78 T5)",
+   "l4": "NARROW_LATCHED",
+   "plumes": [
+    "NARROW",
+    "NARROW",
+    "NARROW",
+    "NARROW"
+   ],
+   "lance": "STOWED",
+   "uncovered": [
+    {
+     "zone": "GAP-BOW",
+     "where": "Brow face beyond its 2 m stand-off",
+     "events_leg": 6714.0,
+     "cls": "ESTIMATE",
+     "note": "bow first over the whole reference leg; a plain stand-off would need 43 m (DUST-4)"
+    }
+   ],
+   "fiction": [
+    {
+     "layer": "L05",
+     "name": "Dustbreak Veil (far stand-off cloud)",
+     "credit": 0
+    },
+    {
+     "layer": "L08",
+     "name": "Aegis Dustbreak Crown: the \"dust gun\" role",
+     "credit": 0
+    },
+    {
+     "layer": "L10",
+     "name": "Forward Lance field",
+     "credit": 0
+    }
+   ],
+   "residual_risks": [],
+   "eye_finding": "conflict: DUST-5 and the DPA-3 use column against B3 and DUST-4; B3 governs (the closure removed the wells)"
+  },
+  {
+   "id": "COAST",
+   "attitude": "BOW_FIRST",
+   "leads": "Brow",
+   "turrets": [
+    {
+     "state": "FORWARD",
+     "hinge_deg": 180.0,
+     "polar_deg": 0.0,
+     "lid": "CLOSED"
+    },
+    {
+     "state": "STOWED",
+     "hinge_deg": 0.0,
+     "polar_deg": 180.0,
+     "lid": "CLOSED"
+    },
+    {
+     "state": "STOWED",
+     "hinge_deg": 0.0,
+     "polar_deg": 180.0,
+     "lid": "CLOSED"
+    },
+    {
+     "state": "STOWED",
+     "hinge_deg": 0.0,
+     "polar_deg": 180.0,
+     "lid": "CLOSED"
+    }
+   ],
+   "turret_change": "F1 FORWARD and latched (B3; #78 T5)",
+   "l4": "NARROW_LATCHED",
+   "plumes": [
+    "OFF",
+    "OFF",
+    "OFF",
+    "OFF"
+   ],
+   "lance": "STOWED",
+   "uncovered": [
+    {
+     "zone": "GAP-BOW",
+     "where": "Brow face beyond its 2 m stand-off",
+     "events_leg": 6714.0,
+     "cls": "ESTIMATE",
+     "note": "bow first over the whole reference leg; a plain stand-off would need 43 m (DUST-4)"
+    }
+   ],
+   "fiction": [
+    {
+     "layer": "L05",
+     "name": "Dustbreak Veil (far stand-off cloud)",
+     "credit": 0
+    },
+    {
+     "layer": "L08",
+     "name": "Aegis Dustbreak Crown: the \"dust gun\" role",
+     "credit": 0
+    },
+    {
+     "layer": "L10",
+     "name": "Forward Lance field",
+     "credit": 0
+    }
+   ],
+   "residual_risks": [],
+   "eye_finding": "gap: DUST-4 M1 needs a cue, which stowed turrets cannot give"
+  },
+  {
+   "id": "SURVEY",
+   "attitude": "BOW_FIRST",
+   "leads": "Brow",
+   "turrets": [
+    {
+     "state": "FORWARD",
+     "hinge_deg": 180.0,
+     "polar_deg": 0.0,
+     "lid": "OPEN"
+    },
+    {
+     "state": "STOWED",
+     "hinge_deg": 0.0,
+     "polar_deg": 180.0,
+     "lid": "CLOSED"
+    },
+    {
+     "state": "STOWED",
+     "hinge_deg": 0.0,
+     "polar_deg": 180.0,
+     "lid": "CLOSED"
+    },
+    {
+     "state": "STOWED",
+     "hinge_deg": 0.0,
+     "polar_deg": 180.0,
+     "lid": "CLOSED"
+    }
+   ],
+   "turret_change": null,
+   "l4": "NARROW_LATCHED",
+   "plumes": [
+    "OFF",
+    "OFF",
+    "OFF",
+    "OFF"
+   ],
+   "lance": "STOWED",
+   "uncovered": [
+    {
+     "zone": "GAP-BOW",
+     "where": "Brow face beyond its 2 m stand-off",
+     "events_leg": 6714.0,
+     "cls": "ESTIMATE",
+     "note": "bow first over the whole reference leg; a plain stand-off would need 43 m (DUST-4)"
+    }
+   ],
+   "fiction": [
+    {
+     "layer": "L05",
+     "name": "Dustbreak Veil (far stand-off cloud)",
+     "credit": 0
+    },
+    {
+     "layer": "L10",
+     "name": "Forward Lance field",
+     "credit": 0
+    }
+   ],
+   "residual_risks": [],
+   "eye_finding": "consistent"
+  },
+  {
+   "id": "FLIP",
+   "attitude": "ENGINE_FIRST",
+   "leads": "Stern Brow, cowl armour, Crown face, engine bores",
+   "turrets": [
+    {
+     "state": "OFF_AXIS",
+     "hinge_deg": 180.0,
+     "polar_deg": 145.0,
+     "lid": "CLOSED"
+    },
+    {
+     "state": "OFF_AXIS",
+     "hinge_deg": 180.0,
+     "polar_deg": 145.0,
+     "lid": "CLOSED"
+    },
+    {
+     "state": "STOWED",
+     "hinge_deg": 0.0,
+     "polar_deg": 180.0,
+     "lid": "CLOSED"
+    },
+    {
+     "state": "STOWED",
+     "hinge_deg": 0.0,
+     "polar_deg": 180.0,
+     "lid": "CLOSED"
+    }
+   ],
+   "turret_change": null,
+   "l4": "WIDE_LATCHED",
+   "plumes": [
+    "OFF",
+    "OFF",
+    "OFF",
+    "OFF"
+   ],
+   "lance": "DEPLOYED",
+   "uncovered": [
+    {
+     "zone": "ENGINE_BORES",
+     "where": "the four exhaust bores (the jet path, cannot be covered)",
+     "events_leg": 1.013,
+     "cls": "ESTIMATE",
+     "note": "bare 5 mm rule on the injector ring and lattice ends; their real capability OPEN"
+    },
+    {
+     "zone": "STERN_BUDGET",
+     "where": "Stern Brow and the parts behind it",
+     "events_leg": 0.015,
+     "cls": "ESTIMATE",
+     "note": "the budget the disc is sized to, not a demonstrated value"
+    },
+    {
+     "zone": "FLIP_SIDE",
+     "where": "radiator faces, hull side and shield edge",
+     "events_leg": 0.3538,
+     "cls": "MODEL (DPA-4)",
+     "note": "300 s assumed; 4.2 per hour if the flip hangs (DUST-4)"
+    }
+   ],
+   "fiction": [
+    {
+     "layer": "L10",
+     "name": "Forward Lance field",
+     "credit": 0
+    }
+   ],
+   "residual_risks": [
+    "E1: an FT-13 curtain loss under thrust strips the inner Stern Shield and inner Engine Armour in 0.5-2.4 ms (no passive stern survives)",
+    "no forward or independent observation in this state (B3 condition: not accepted as a production requirement)"
+   ],
+   "eye_finding": "label conflict only"
+  },
+  {
+   "id": "BRAKING",
+   "attitude": "ENGINE_FIRST",
+   "leads": "Stern Brow, cowl armour, Crown face, engine bores",
+   "turrets": [
+    {
+     "state": "OFF_AXIS",
+     "hinge_deg": 180.0,
+     "polar_deg": 145.0,
+     "lid": "OPEN"
+    },
+    {
+     "state": "OFF_AXIS",
+     "hinge_deg": 180.0,
+     "polar_deg": 145.0,
+     "lid": "OPEN"
+    },
+    {
+     "state": "STOWED",
+     "hinge_deg": 0.0,
+     "polar_deg": 180.0,
+     "lid": "CLOSED"
+    },
+    {
+     "state": "STOWED",
+     "hinge_deg": 0.0,
+     "polar_deg": 180.0,
+     "lid": "CLOSED"
+    }
+   ],
+   "turret_change": null,
+   "l4": "WIDE_LATCHED",
+   "plumes": [
+    "WIDE",
+    "WIDE",
+    "WIDE",
+    "WIDE"
+   ],
+   "lance": "DEPLOYED",
+   "uncovered": [
+    {
+     "zone": "ENGINE_BORES",
+     "where": "the four exhaust bores (the jet path, cannot be covered)",
+     "events_leg": 1.013,
+     "cls": "ESTIMATE",
+     "note": "bare 5 mm rule on the injector ring and lattice ends; their real capability OPEN"
+    },
+    {
+     "zone": "STERN_BUDGET",
+     "where": "Stern Brow and the parts behind it",
+     "events_leg": 0.015,
+     "cls": "ESTIMATE",
+     "note": "the budget the disc is sized to, not a demonstrated value"
+    }
+   ],
+   "fiction": [
+    {
+     "layer": "L11",
+     "name": "Stern Lance field",
+     "credit": 0
+    },
+    {
+     "layer": "L14",
+     "name": "Protective plume FD-DPA-P (selectable WIDE braking)",
+     "credit": 0
+    }
+   ],
+   "residual_risks": [
+    "E1: an FT-13 curtain loss under thrust strips the inner Stern Shield and inner Engine Armour in 0.5-2.4 ms (no passive stern survives)"
+   ],
+   "eye_finding": "consistent"
+  },
+  {
+   "id": "ENGINE_OUT",
+   "attitude": "ENGINE_FIRST",
+   "leads": "Stern Brow, cowl armour, Crown face, engine bores",
+   "turrets": [
+    {
+     "state": "OFF_AXIS",
+     "hinge_deg": 180.0,
+     "polar_deg": 145.0,
+     "lid": "OPEN"
+    },
+    {
+     "state": "OFF_AXIS",
+     "hinge_deg": 180.0,
+     "polar_deg": 145.0,
+     "lid": "OPEN"
+    },
+    {
+     "state": "STOWED",
+     "hinge_deg": 0.0,
+     "polar_deg": 180.0,
+     "lid": "CLOSED"
+    },
+    {
+     "state": "STOWED",
+     "hinge_deg": 0.0,
+     "polar_deg": 180.0,
+     "lid": "CLOSED"
+    }
+   ],
+   "turret_change": null,
+   "l4": "WIDE_LATCHED",
+   "plumes": [
+    "OFF",
+    "WIDE",
+    "WIDE",
+    "OFF"
+   ],
+   "lance": "DEPLOYED",
+   "uncovered": [
+    {
+     "zone": "ENGINE_BORES",
+     "where": "the four exhaust bores (the jet path, cannot be covered)",
+     "events_leg": 1.013,
+     "cls": "ESTIMATE",
+     "note": "bare 5 mm rule on the injector ring and lattice ends; their real capability OPEN"
+    },
+    {
+     "zone": "STERN_BUDGET",
+     "where": "Stern Brow and the parts behind it",
+     "events_leg": 0.015,
+     "cls": "ESTIMATE",
+     "note": "the budget the disc is sized to, not a demonstrated value"
+    }
+   ],
+   "fiction": [
+    {
+     "layer": "L11",
+     "name": "Stern Lance field",
+     "credit": 0
+    },
+    {
+     "layer": "L14",
+     "name": "Protective plume FD-DPA-P (selectable WIDE braking)",
+     "credit": 0
+    }
+   ],
+   "residual_risks": [
+    "E1: an FT-13 curtain loss under thrust strips the inner Stern Shield and inner Engine Armour in 0.5-2.4 ms (no passive stern survives)"
+   ],
+   "eye_finding": "consistent"
+  },
+  {
+   "id": "POWER_LOSS",
+   "attitude": "ENGINE_FIRST",
+   "leads": "Stern Brow, cowl armour, Crown face, engine bores",
+   "turrets": [
+    {
+     "state": "STOWED",
+     "hinge_deg": 0.0,
+     "polar_deg": 180.0,
+     "lid": "CLOSED"
+    },
+    {
+     "state": "STOWED",
+     "hinge_deg": 0.0,
+     "polar_deg": 180.0,
+     "lid": "CLOSED"
+    },
+    {
+     "state": "STOWED",
+     "hinge_deg": 0.0,
+     "polar_deg": 180.0,
+     "lid": "CLOSED"
+    },
+    {
+     "state": "STOWED",
+     "hinge_deg": 0.0,
+     "polar_deg": 180.0,
+     "lid": "CLOSED"
+    }
+   ],
+   "turret_change": "POWER_LOSS ends STOWED, lids closed (#78; the #66 snapshot was the retract at 28 deg)",
+   "l4": "WIDE_LATCHED",
+   "plumes": [
+    "OFF",
+    "OFF",
+    "OFF",
+    "OFF"
+   ],
+   "lance": "POWER_LOSS",
+   "uncovered": [
+    {
+     "zone": "ENGINE_BORES",
+     "where": "the four exhaust bores (the jet path, cannot be covered)",
+     "events_leg": 1.013,
+     "cls": "ESTIMATE",
+     "note": "bare 5 mm rule on the injector ring and lattice ends; their real capability OPEN"
+    },
+    {
+     "zone": "STERN_BUDGET",
+     "where": "Stern Brow and the parts behind it",
+     "events_leg": 0.015,
+     "cls": "ESTIMATE",
+     "note": "the budget the disc is sized to, not a demonstrated value"
+    }
+   ],
+   "fiction": [],
+   "residual_risks": [
+    "E1: an FT-13 curtain loss under thrust strips the inner Stern Shield and inner Engine Armour in 0.5-2.4 ms (no passive stern survives)",
+    "no forward or independent observation in this state (B3 condition: not accepted as a production requirement)"
+   ],
+   "eye_finding": "label conflict: the snapshot is POWER_LOSS, not DEPLOYING"
+  }
+ ],
+ "interfaces": [
+  {
+   "interface": "Stern Shield ports / engine removal",
+   "value": "port r 11.94 m vs engine envelope 11.44 m; C/SiC growth moves port centres 0.103 m against 0.5 m",
+   "status": "holds (#66, #78)"
+  },
+  {
+   "interface": "Stern Shield / Lance",
+   "value": "1.0 m port clears stage 1 (0.70 m) and its lane (0.82 m)",
+   "status": "holds (#66)"
+  },
+  {
+   "interface": "Engine Armour / WIDE plume",
+   "value": "inner edge r 5.0 m: WIDE edge angle 48.6 deg, margin 18.6 deg (was 7.4); wing share beyond the edge must stay under about 1e-6 (E3)",
+   "status": "geometry holds; E3 OPEN"
+  },
+  {
+   "interface": "Crown-face facing / injector feeds",
+   "value": "0.03 m to the fuel feed (#66); twelve insulated pass-throughs needed (#78)",
+   "status": "detail-stage cut-outs; OPEN"
+  },
+  {
+   "interface": "Engine Armour / L4 cryostat",
+   "value": "0.16 m (NARROW) to 1.15 m (WIDE); about 0.13 MW onto each jacket in Track F",
+   "status": "foil shield P1 pending"
+  },
+  {
+   "interface": "Stern Shield posts / Crown hub",
+   "value": "eight posts 6.7 m; flexure feet for growth",
+   "status": "load carried in #74; feet OPEN"
+  },
+  {
+   "interface": "Shield Skirt / turret swing",
+   "value": "skirt hangs 6.9 m aft of the swing; deployed heads look past it",
+   "status": "holds (#66)"
+  },
+  {
+   "interface": "Turret sweep / restored truss",
+   "value": "0.888 m at the stowed end (#51)",
+   "status": "holds"
+  },
+  {
+   "interface": "Collar-leg feet / busway",
+   "value": "feet straddle the hull rail and Bus1/Bus2 runs (0.004 m at the fitting)",
+   "status": "fittings as at x 55.51; detail OPEN (#57)"
+  },
+  {
+   "interface": "Collar:15-21 stiffening / farm deck",
+   "value": "+10 % member radius against 0.39-0.70 m (#57)",
+   "status": "to check before adoption"
+  },
+  {
+   "interface": "Ring A aft side",
+   "value": "0.94 -> 1.60 m to the nearest collar leg",
+   "status": "improves (#57)"
+  },
+  {
+   "interface": "Collar-leg heads / LOW blade front cells",
+   "value": "member envelope overlaps the front cell by 0.76 m rerouted against 0.56 to 0.68 m released, at the head end (leg_low_contact.json)",
+   "status": "existing interface (the legs meet the collar node in the blade plane); #57 reported no contact; blade-root detail OPEN"
+  },
+  {
+   "interface": "Envelope",
+   "value": "aft end x -200; stern x -186, cowl aft face x -199.9; Lance deployed tip x -200.0",
+   "status": "holds, 0.01 m Lance margin"
+  }
+ ],
+ "access": [
+  "Stern Shield: each segment one lift; cools to 600 K about 6 s after cut-off (#78); drones/EVA after the engines are off and the HOT blades no longer load it",
+  "Engine Armour: cools in about 15 min; leaves aft with each engine (removal path unchanged)",
+  "Crown hub: reached by lifting two HUB segments (#66)",
+  "Shield Skirt: from the Bow Shield service routes",
+  "Turret heads: EVA drone at the cradle (B4); the H02 window-cartridge path is removed with the wells",
+  "Collar-leg feet: on the existing x 55.51 node fittings beside the busway"
+ ],
+ "observation": {
+  "primary": "four EYE turrets (B3: one deployed and latched before every burn and every Crown engagement)",
+  "monitoring": "Strike Net (rate and location only, never a view; W5)",
+  "gaps": [
+   {
+    "state": "FLIP",
+    "duration": "the assumed 300 s turn until F1/F2 latch OFF_AXIS"
+   },
+   {
+    "state": "POWER_LOSS",
+    "duration": "until power returns (turrets fail stowed)"
+   },
+   {
+    "state": "BRAKING",
+    "duration": "no look along the velocity inside the plume exclusion cone"
+   }
+  ],
+  "independent": "OPEN: no piece delivered the independent compact protected emergency observation B3 asks for; the wells were the only passive forward view. Requirement, not a design: works with every turret stowed and without ship power, sees the leading hemisphere, shares no optics with the EYE turrets."
+ },
+ "conflicts": [
+  {
+   "id": "X1",
+   "between": "#57 H2 (accepted reroute) vs #74",
+   "finding": "the reroute alone drops lambda to 1.95; its robust limit 19.3 MN is below the retained 21.77 MN",
+   "handling": "A4 stiffening added as a forced companion; owner C2"
+  },
+  {
+   "id": "X2",
+   "between": "#66 W3 Engine Armour vs the 2,400 K ceiling (#78)",
+   "finding": "inner band 2,486 K in Track F",
+   "handling": "A6 inner edge to r 5.0 m (mass neutral); owner T1"
+  },
+  {
+   "id": "X3",
+   "between": "#66 CFRP frame and PVDF tiles vs #78 temperatures",
+   "finding": "1,590 K frame, 943-1,590 K stern faces",
+   "handling": "A7, A8; owner T1"
+  },
+  {
+   "id": "X4",
+   "between": "#66 states vs #51 B3",
+   "finding": "every turret stowed in acceleration and coast; power-loss snapshot mislabelled",
+   "handling": "A9; owner T5"
+  },
+  {
+   "id": "X5",
+   "between": "FDA ledger vs #57/#74 Crown",
+   "finding": "13.7 t cradle row vs a 154-206 t titanium frame",
+   "handling": "both carried; the candidate books titanium; owner C3 (register entry for a FICTIONAL frame)"
+  },
+  {
+   "id": "X6",
+   "between": "#59 film disclosure vs reconciled mass",
+   "finding": "film: at most about 18 t (0.10 %); reconciled: about 303 t (1.6 %) drawn nominal",
+   "handling": "disclosed here; film text update path F1-F3"
+  },
+  {
+   "id": "X7",
+   "between": "#59 and #67 presentation vs reconciled state",
+   "finding": "stale geometry, names, numbers and turret poses (section presentation)",
+   "handling": "bounded update path; no render or page change in this PR"
+  },
+  {
+   "id": "X9",
+   "between": "#57 clearance record vs this review file",
+   "finding": "the collar-leg member envelopes overlap the LOW blade front cells at the head end, released and rerouted alike; #57 recorded no contact",
+   "handling": "recorded as an existing blade-root interface (leg_low_contact.json); detail OPEN"
+  },
+  {
+   "id": "X8",
+   "between": "B3 condition vs every piece",
+   "finding": "no independent emergency observation exists; blind intervals remain",
+   "handling": "named requirement; owner O1"
+  }
+ ],
+ "residual": [
+  {
+   "id": "R1",
+   "risk": "GAP-BOW: Bow Shield beyond its 2 m stand-off, bow first",
+   "value": "6,714 expected critical events per reference leg",
+   "cls": "ESTIMATE, OPEN"
+  },
+  {
+   "id": "R2",
+   "risk": "exhaust bores (end plugs 0.61, injector rings 0.40)",
+   "value": "1.01 per reference leg",
+   "cls": "ESTIMATE, named"
+  },
+  {
+   "id": "R3",
+   "risk": "HIGH dust, inbound braking and short legs",
+   "value": "stern 27+212 inbound NOMINAL; handled only by the mission rule K3",
+   "cls": "ESTIMATE"
+  },
+  {
+   "id": "R4",
+   "risk": "E1 curtain loss",
+   "value": "inner Stern Shield and Engine Armour consumable; 0.5-2.4 ms to the ceiling against a 1.4 s trip",
+   "cls": "THEORY, OPEN"
+  },
+  {
+   "id": "R5",
+   "risk": "E2/E3 plume radiation and wings",
+   "value": "requirements 2.3e-5 and about 1e-6 of the jet power; unknown",
+   "cls": "OPEN"
+  },
+  {
+   "id": "R6",
+   "risk": "Crown not qualified",
+   "value": "G1-G4; no frame single-member fail-safe; f1 0.067 Hz",
+   "cls": "THEORY"
+  },
+  {
+   "id": "R7",
+   "risk": "observation gaps",
+   "value": "flip, power loss, along the velocity while braking",
+   "cls": "CANDIDATE rule"
+  },
+  {
+   "id": "R8",
+   "risk": "heat not booked",
+   "value": "1.07 GW stern, 90 MW onto HOT blades",
+   "cls": "THEORY"
+  },
+  {
+   "id": "R9",
+   "risk": "four-burn return",
+   "value": "does not close at 0.016 c before this candidate (0.0157 c); the candidate lowers it further",
+   "cls": "ESTIMATE"
+  }
+ ],
+ "presentation": {
+  "page": {
+   "route": "engineering/protection/",
+   "source": "lab/variants/whole-ship-dust-protection/site.py --json (#66)",
+   "stale": [
+    "installed mass 88.8 t (reconciled DPS 90.46 t; the page shows the shield alone, which is right, but not the forced #78 items)",
+    "Engine Armour drawn and described from r 4.35 m (reconciled r 5.0 m, band on the facing)",
+    "turret poses: all stowed in acceleration and coast; power loss shown at 28 deg (reconciled: F1 forward latched; stowed)",
+    "Strike Net described as PVDF and impact-plasma tiles everywhere (stern tiles refractory)",
+    "no curtain-loss (E1) or heat-ledger (E5) line; no Crown structure or mass context"
+   ],
+   "update_path": "point story_protection.py at a reconciled site.py --json with the same contract (WF_DUST_PROTECTION_SYSTEM), add an E1 row and the turret table; the page code is reused unchanged; one small web change, separately approved (every main push publishes)",
+   "uses_reconciled_names": true
+  },
+  "film": {
+   "file": "lab/studies/mission-replay/film/renders/dpa5_cinema_film.mp4",
+   "stale_geometry": [
+    "no Stern Shield, Shield Skirt, Engine Armour or Strike Net (the film predates #66): every engine-first shot shows the bare stern",
+    "turrets stowed in acceleration and coast (reconciled: F1 forward latched)",
+    "collar legs and Crown girder as reconciled (no change needed)"
+   ],
+   "stale_captions": [
+    "\"Brow\" appears in the VTT",
+    "\"stern disc 61\" appears in the VTT",
+    "\"engine fronts 21\" appears in the VTT",
+    "end card: \"engine fronts 21, stern disc 61\" are the zero-passive DPA-4 counts; with the reconciled stern the reference leg gives 0.015 (disc) and 0.085 (armoured) plus 1.01 in the bores",
+    "end card: \"candidates add at most 18 t (0.10 %)\"; reconciled nominal about 303 t (1.6 %)"
+   ],
+   "rerender": [
+    {
+     "shot": "climb",
+     "film_s": 10.0,
+     "frames": 240,
+     "why": "F1 stowed under thrust (reconciled: forward and latched)"
+    },
+    {
+     "shot": "brow",
+     "film_s": 6.0,
+     "frames": 144,
+     "why": "Bow Shield close: F1 stowed; Shield Skirt absent"
+    },
+    {
+     "shot": "coast",
+     "film_s": 4.0,
+     "frames": 96,
+     "why": "F1 stowed in coast"
+    },
+    {
+     "shot": "flip",
+     "film_s": 22.0,
+     "frames": 528,
+     "why": "the stern turns into view without the Stern Shield"
+    },
+    {
+     "shot": "l4",
+     "film_s": 6.0,
+     "frames": 144,
+     "why": "Engine Armour absent at the L4 close-up"
+    },
+    {
+     "shot": "turrets",
+     "film_s": 5.0,
+     "frames": 120,
+     "why": "Shield Skirt absent aft of the Bow Shield"
+    },
+    {
+     "shot": "brake",
+     "film_s": 7.0,
+     "frames": 168,
+     "why": "bare stern engine first"
+    },
+    {
+     "shot": "brakepass",
+     "film_s": 9.0,
+     "frames": 216,
+     "why": "bare stern; grains pass to the bare stern"
+    },
+    {
+     "shot": "arrival",
+     "film_s": 10.0,
+     "frames": 240,
+     "why": "bare stern at rest; power-loss/stow poses"
+    }
+   ],
+   "update_path": [
+    "F1 text only: a revised VTT and end card with the reconciled names and counts (no render)",
+    "F2 shot-bounded re-render of the shots listed under rerender with the reconciled geometry, reusing make_cinema.py and the DPA-4 rows; 1896 of 2496 frames at about 15 s per frame per process in the cloud (SW, relative only: about 4.0 h with two processes)",
+    "F3 a new final cinematic release: separately gated (issue #79); not started"
+   ],
+   "shots": 13
+  }
+ },
+ "adoption": [
+  {
+   "step": "canon: EYE telescopes from the Bow Shield wells to the turret heads (owner workbooks G1/G2)",
+   "needs": "B2 authorization and the optics gate G3"
+  },
+  {
+   "step": "technology register / fiction deltas: Crown frame class (C3), K9 rows",
+   "needs": "protected authorization (K9, W6)"
+  },
+  {
+   "step": "production geometry: forward generator without wells, Crown girder, collar legs and stiffening, Dust Protection System generators",
+   "needs": "one protected production change with the full pipeline (AGENTS.md step 4) and a new baseline"
+  },
+  {
+   "step": "ledgers: Crown mass, DPS mass, stern heat and the 90 MW relay in the WSI/FDA ledgers",
+   "needs": "T6 and C3 answers, then a ledger change"
+  },
+  {
+   "step": "mission: re-run DPA-4 with the reconciled mass (single leg and four-burn)",
+   "needs": "a goal; this record gives the linear estimate only"
+  },
+  {
+   "step": "gates before qualification: G1-G4, E1-E7, plume wing data, joints",
+   "needs": "research goals"
+  }
+ ],
+ "clearances_rwc": {
+  "engine_armour": 0.031,
+  "collar_legs": 0.0,
+  "pending": 0.001,
+  "dws_review_reproduced": true
+ },
+ "clearances_66": {
+  "stern_segments": 0.791,
+  "stern_frame": 0.954,
+  "cowl_armour": 0.031,
+  "brow_skirt": 0.894,
+  "skirt_frame": 1.158
+ },
+ "inputs_hash": "d5a5a3ed182ab0e8"
+}
