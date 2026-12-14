@@ -1,0 +1,358 @@
+"""The reconciled Wayfarer configuration (EC-1, #105; candidate #79) as production geometry: the [reconciled] switches and the pure layout
+of the parts they add. Ship frame, metres, +X bow, +Z dorsal. Blender draws what this module returns (components/protection.py, the EYE
+subsystem, crown_frame, architecture.hardened_members)."""
+import math
+import re
+
+FLIGHT_AXIS = (1.0, 0.0, 0.0)
+CANDIDATE = 'CANDIDATE (EC-1 reconciled configuration, #79; owner decisions U1-U9 open; zero protection credit)'
+
+
+def config(s):
+    return s.get('reconciled') or {}
+
+
+def eye_on_turrets(s):
+    return config(s).get('eye_mount') == 'TURRET'
+
+
+def crown_girder(s):
+    return config(s).get('crown_frame') == 'GIRDER'
+
+
+def collar_legs_rerouted(s):
+    return config(s).get('collar_legs') == 'REROUTED'
+
+
+def dust_protection(s):
+    return bool(config(s).get('dust_protection'))
+
+
+def _radial(az_deg):
+    a = math.radians(az_deg)
+    return (0.0, math.cos(a), math.sin(a))
+
+
+def _at(x, radial, r):
+    return (x, radial[1]*r, radial[2]*r)
+
+
+def _along(p, d, t):
+    return tuple(p[i]+d[i]*t for i in range(3))
+
+
+# ---------- EYE turrets and the stern Lance -----------------------------------------------------------------------------------------
+
+def turrets(s):
+    """The four EYE turrets on the Bow Shield rim girder's aft face in their rest pose (stowed: arm folded inboard, head axis aft, lid
+    closed). Each carries the released EYE telescope of its facet (F1-F4) in that facet's eye.facet_map quadrant."""
+    import forward_shield as fsh
+    t = config(s)['turrets']; labels = s['eye']['facet_map']['labels']
+    hinge_x = fsh.stations(s)['truss_aft']-t['hinge_aft_of_rim_m']
+    pylon_aft_x = fsh.stations(s)['truss_aft']
+    out = []
+    for j, (sign_y, sign_z) in enumerate(s['eye']['facet_map']['quadrants']):
+        az = next(a for a in t['azimuths_deg'] if math.copysign(1, math.cos(math.radians(a))) == sign_y and math.copysign(1, math.sin(math.radians(a))) == sign_z)
+        u = _radial(az); hinge = _at(hinge_x, u, t['hinge_r_m']); head_centre = _at(hinge_x, u, t['hinge_r_m']-t['arm_len_m'])
+        head_axis = (-1.0, 0.0, 0.0)
+        out.append(dict(index=j+1, label=labels[j], azimuth_deg=az, hinge=hinge,
+                        pylon=(hinge, _at(pylon_aft_x+0.05, u, t['hinge_r_m']), t['pylon_radius_m']),
+                        arm=(hinge, head_centre, t['arm_radius_m']),
+                        head=(_along(head_centre, head_axis, -t['head_len_m']/2), _along(head_centre, head_axis, t['head_len_m']/2), t['head_radius_m']),
+                        window=(_along(head_centre, head_axis, t['head_len_m']/2), _along(head_centre, head_axis, t['head_len_m']/2+0.03), t['aperture_m']/2),
+                        lid=(_along(head_centre, head_axis, t['head_len_m']/2+0.03), _along(head_centre, head_axis, t['head_len_m']/2+0.03+t['lid_thickness_m']),
+                             t['head_radius_m']*1.02)))
+    return out
+
+
+def eye_facet_frames(s):
+    """One frame per EYE facet F1-F4 at its aperture centre in the rest pose: the well bottom looking +X (eye_mount WELL), or the turret
+    window looking along the head axis, aft when stowed (eye_mount TURRET). (position, boresight)."""
+    import forward_shield as fsh
+    if not eye_on_turrets(s):
+        return [((w['x0'], w['y'], w['z']), (1.0, 0.0, 0.0)) for w in fsh.wells(s)]
+    frames = []
+    for t in turrets(s):
+        (a, b, _) = t['head']; length = math.dist(a, b)
+        frames.append((t['window'][0], tuple((b[i]-a[i])/length for i in range(3))))
+    return frames
+
+
+def turret_head_radius_m(s):
+    head_p0 = turrets(s)[0]['head'][0]
+    return math.hypot(head_p0[1], head_p0[2])
+
+
+def stern_lance(s):
+    """The stern Lance stowed: four nested telescoping stages from the Crown hub aft face, then the tip cartridge."""
+    import vertex_cluster as vc
+    L = config(s)['stern_lance']; root = vc.stations(s)['hub_aft']
+    stages = [dict(stage=k+1, p0=(root, 0.0, 0.0), p1=(root-L['stage_len_m'], 0.0, 0.0), r=r) for k, r in enumerate(L['stage_radii_m'])]
+    tip = dict(p0=(root-L['stage_len_m'], 0.0, 0.0), p1=(root-L['stage_len_m']-L['tip_len_m'], 0.0, 0.0), r=L['tip_radius_m'])
+    return dict(root_x=root, stages=stages, tip=tip, stowed_tip_x=tip['p1'][0])
+
+
+# ---------- engines at a station -----------------------------------------------------------------------------------------------------
+
+def engine_axes(s):
+    import vertex_cluster as vc
+    return [dict(engine=f"N{pl['n']}", origin=pl['origin'], axis=pl['axes'][0], azimuth_deg=pl['azimuth_deg']) for pl in vc.placements(s)]
+
+
+def engine_axis_at(e, x):
+    t = (x-e['origin'][0])/e['axis'][0]
+    return (e['origin'][1]+e['axis'][1]*t, e['origin'][2]+e['axis'][2]*t)
+
+
+def nearest_engine_distance(engines, y, z, x):
+    return min(math.hypot(y-cy, z-cz) for cy, cz in (engine_axis_at(e, x) for e in engines))
+
+
+# ---------- segmented shields -----------------------------------------------------------------------------------------------------------
+
+def segments(s, bands, x, family, ports):
+    """Annular segments of a shield plane: rings from `bands`, each cut into arcs no longer than the segment arc; a segment is the set of
+    0.25 m polar cells of its arc outside the engine ports and the Lance port (when `ports`). Cells are (r0, r1, a0, a1 in degrees)."""
+    sh = config(s)['stern_shield']; engines = engine_axes(s)
+    port_r = sh['engine_envelope_r_m']+sh['port_margin_m']; out = []
+    for i in range(len(bands)-1):
+        r0, r1 = bands[i], bands[i+1]; rm = 0.5*(r0+r1)
+        n_arcs = max(4, 4*math.ceil(2*math.pi*rm/sh['segment_arc_m']/4)); n_r = max(2, int(round((r1-r0)/0.25)))
+        for k in range(n_arcs):
+            a0, a1 = 360.0*k/n_arcs, 360.0*(k+1)/n_arcs; n_a = max(2, int(round(math.radians(a1-a0)*rm/0.25)))
+            cells, area = [], 0.0
+            for ir in range(n_r):
+                ra, rb = r0+(r1-r0)*ir/n_r, r0+(r1-r0)*(ir+1)/n_r
+                for ia in range(n_a):
+                    aa, ab = a0+(a1-a0)*ia/n_a, a0+(a1-a0)*(ia+1)/n_a
+                    rc, ac = 0.5*(ra+rb), math.radians(0.5*(aa+ab))
+                    if ports and (rc < sh['lance_port_r_m'] or nearest_engine_distance(engines, rc*math.cos(ac), rc*math.sin(ac), x) < port_r):
+                        continue
+                    cells.append((ra, rb, aa, ab)); area += 0.5*(rb*rb-ra*ra)*math.radians(ab-aa)
+            if area >= 1.0:
+                prefix = 'SK' if family == 'SKIRT' else 'SB'
+                fam = family or ('HUB' if r1 <= 12.6+1e-6 else 'WEB')
+                out.append(dict(id=f'{prefix}_{fam}_{i}_{k:02d}', family=fam, x=x, r=(r0, r1), az=(a0, a1), cells=cells, area_m2=area))
+    return out
+
+
+def stern_shield_segments(s):
+    sh = config(s)['stern_shield']
+    return segments(s, sh['bands_m'], sh['x_m'], None, ports=True)
+
+
+def skirt_x(s):
+    import forward_shield as fsh
+    return fsh.stations(s)['truss_aft']-config(s)['shield_skirt']['aft_of_rim_m']
+
+
+def shield_skirt_segments(s):
+    return segments(s, config(s)['shield_skirt']['bands_m'], skirt_x(s), 'SKIRT', ports=False)
+
+
+def _hoop_runs(s, r, tube_r, x, ports):
+    """Arcs of a hoop at radius r in the plane x, broken where it would enter an engine port (degrees)."""
+    if not ports:
+        return [(0.0, 360.0)]
+    sh = config(s)['stern_shield']; engines = engine_axes(s); port_r = sh['engine_envelope_r_m']+sh['port_margin_m']
+    runs, start = [], None
+    for k in range(721):
+        a = k*0.5; ok = nearest_engine_distance(engines, r*math.cos(math.radians(a)), r*math.sin(math.radians(a)), x) >= port_r+tube_r
+        if ok and start is None:
+            start = a
+        if (not ok or k == 720) and start is not None:
+            runs.append((start, a)); start = None
+    return [(a0, a1) for a0, a1 in runs if a1-a0 > 1.0]
+
+
+def arc_points(x, r, a0, a1, step_deg=2.0):
+    n = max(4, int(abs(a1-a0)/step_deg))
+    return [(x, r*math.cos(math.radians(a0+(a1-a0)*k/n)), r*math.sin(math.radians(a0+(a1-a0)*k/n))) for k in range(n+1)]
+
+
+def stern_frame(s):
+    """Stern Shield support frame: the hub ring, hoops on the band boundaries (broken at the engine ports), four spokes between the ports
+    and the posts to the Crown hub aft face. Members are polylines (name, points, tube radius)."""
+    import vertex_cluster as vc
+    sh = config(s)['stern_shield']; xf = sh['x_m']+sh['frame_offset_m']; out = []
+    for h in [sh['hub_ring']]+sh['hoops']:
+        for i, (a0, a1) in enumerate(_hoop_runs(s, h['r_m'], h['tube_r_m'], xf, ports=True)):
+            out.append(dict(name=f"SB_Hoop_r{h['r_m']:g}_{i}", points=arc_points(xf, h['r_m'], a0, a1), r=h['tube_r_m']))
+    r_hub, r_out = sh['hub_ring']['r_m'], sh['bands_m'][-1]
+    for k in range(sh['spokes']['n']):
+        u = _radial(360.0*k/sh['spokes']['n'])
+        out.append(dict(name=f'SB_Spoke_{k}', points=[_at(xf, u, r_hub), _at(xf, u, r_out)], r=sh['spokes']['tube_r_m']))
+    hub_aft = vc.stations(s)['hub_aft']; p = sh['posts']
+    for k in range(p['n']):
+        u = _radial(360.0*k/p['n']+180.0/p['n'])
+        out.append(dict(name=f'SB_Post_{k}', points=[_at(hub_aft-0.02, u, p['foot_r_m']), _at(xf, u, r_hub)], r=p['tube_r_m']))
+    return out
+
+
+def skirt_frame(s):
+    """Shield Skirt support: hoops, radial ribs and struts from the Bow Shield rim girder's aft face, between the turret pylons."""
+    import forward_shield as fsh
+    k_ = config(s)['shield_skirt']; xs = skirt_x(s); xf = xs+config(s)['stern_shield']['frame_offset_m']; rim_aft = fsh.stations(s)['truss_aft']
+    out = [dict(name=f"SK_Hoop_r{h['r_m']:g}", points=arc_points(xf, h['r_m'], 0.0, 360.0), r=h['tube_r_m']) for h in k_['hoops']]
+    st = k_['struts']
+    for k in range(st['n']):
+        u = _radial(st['phase_deg']+360.0*k/st['n'])
+        out.append(dict(name=f'SK_Strut_{k:02d}', points=[_at(rim_aft-0.05, u, st['r_m']), _at(xf, u, st['r_m'])], r=st['tube_r_m']))
+        out.append(dict(name=f'SK_Rib_{k:02d}', points=[_at(xf, u, k_['bands_m'][0]), _at(xf, u, k_['bands_m'][-1])], r=k_['rib_tube_r_m']))
+    return out
+
+
+# ---------- Engine Armour and the Strike Net -----------------------------------------------------------------------------------------
+
+def engine_armour(s):
+    """Per engine: the Engine Armour plates on the fixed cowl ring (inner edge r_in, #78 A6), the Crown-face facing that takes the band
+    moved off the cowl, and the bumper lip that closes the port margin. The plates face the dust stream along the flight axis, so a
+    canted engine does not push their edge aft of the nozzle exit (the hardware length). Each item: engine, kind, plane x, centre on the
+    engine axis, axis, r0, r1, plate count, thickness."""
+    A = config(s)['engine_armour']; out = []
+    for e in engine_axes(s):
+        for kind, x, r0, r1, n, t in (('ARMOUR', A['cowl_x_m'], A['r_in_m'], A['r_out_m'], A['plates'], A['thickness_m']),
+                                      ('FACING', A['crown_face']['x_m'], A['crown_face']['r_in_m'], A['r_in_m'], A['crown_face']['plates'], A['thickness_m']),
+                                      ('LIP', A['cowl_x_m']-0.05, A['r_out_m'], A['lip']['r_out_m'], 1, A['lip']['thickness_m'])):
+            cy, cz = engine_axis_at(e, x)
+            out.append(dict(engine=e['engine'], kind=kind, x=x, centre=(x, cy, cz), axis=FLIGHT_AXIS, r0=r0, r1=r1, plates=n, thickness=t))
+    return out
+
+
+def strike_net(s):
+    """Strike Net tile placements (centre, outward normal, face): the Bow Shield front (on the bumper facing) and rim, one tile per Stern Shield and Shield Skirt
+    segment, four per engine cowl."""
+    import forward_shield as fsh
+    N = config(s)['strike_net']; st = fsh.stations(s); A = config(s)['engine_armour']; out = []
+    layer = fsh.disruptor_layers(s)[0]; plate_m = s['forward_shield']['bumper_facing']['plate_thickness_m']
+    for k in range(N['bow_face_tiles_per_ring']):
+        for r in N['bow_face_rings_m']:
+            u = _radial(15.0+360.0*k/N['bow_face_tiles_per_ring'])
+            out.append(dict(id=f'SN_BOW_F_{len(out):03d}', face='Bow Shield front', p=_at(fsh.layer_x(s, layer, r)[1]+plate_m, u, r), n=(1.0, 0.0, 0.0)))
+    for k in range(N['bow_rim_tiles']):
+        u = _radial(360.0*k/N['bow_rim_tiles'])
+        out.append(dict(id=f'SN_BOW_RIM_{k:02d}', face='Bow Shield rim', p=_at(0.5*(st['face']+st['truss_aft']), u, st['shield_r']-tile_thickness_m(s)), n=u))
+    for seg in stern_shield_segments(s)+shield_skirt_segments(s):
+        c = seg['cells'][len(seg['cells'])//2]; rc, ac = 0.5*(c[0]+c[1]), 0.5*(c[2]+c[3])
+        face = 'Shield Skirt' if seg['family'] == 'SKIRT' else f"Stern Shield {seg['family']}"
+        out.append(dict(id=f"SN_{seg['id']}", face=face, p=_at(seg['x']-0.08, _radial(ac), rc), n=(-1.0, 0.0, 0.0)))
+    for e in engine_axes(s):
+        cy, cz = engine_axis_at(e, A['cowl_x_m']); r = 0.5*(A['r_out_m']+6.0)
+        for k in range(N['cowl_tiles_per_engine']):
+            a = math.radians(45.0+360.0*k/N['cowl_tiles_per_engine'])
+            out.append(dict(id=f"SN_COWL_{e['engine']}_{k}", face='Engine Armour', p=(A['cowl_x_m']-0.06, cy+r*math.cos(a), cz+r*math.sin(a)), n=(-1.0, 0.0, 0.0)))
+    return out
+
+
+def tile_thickness_m(s):
+    return 0.08*config(s)['strike_net']['tile_m']
+
+
+def frame_tube_max_m(s):
+    c = config(s)
+    return max(h['tube_r_m'] for h in c['stern_shield']['hoops']+c['shield_skirt']['hoops'])
+
+
+def refractory_tile(face):
+    """#78 A8: the stern and Engine Armour tiles are a refractory impact-sensor class (PVDF melts near 450 K)."""
+    return face.startswith(('Stern Shield', 'Engine Armour'))
+
+
+# ---------- Crown thrust girder (#57 design C at the released station) ----------------------------------------------------------------
+
+def _az(p):
+    return math.degrees(math.atan2(p[2], p[1])) % 360
+
+
+def _wrap(d):
+    return ((d+180) % 360)-180
+
+
+def girder_nodes(s):
+    """The thrust-ring nodes (strut-foot plane) and the girder's aft ring nodes, depth_m further aft."""
+    import vertex_cluster as vc
+    front = vc.ring_nodes(s); depth = config(s)['crown_girder']['depth_m']
+    return front, [(n[0]-depth, n[1], n[2]) for n in front]
+
+
+def crown_girder_members(s):
+    """Per engine two A-frames from the cradle's hub-side points to a thrust-ring node and an aft-ring node, and two flank struts to the
+    nearest clear aft-ring node on their own side; the girder's aft ring, posts and diagonals. Replaces the released thrust struts and flank
+    ties (vertex_cluster.frame). Landings clear the comms gimbal sweeps and never cross the engine body; thrust-ring landings use the released
+    strut foot (vertex_cluster.strut_foot), inboard of the node fitting where the aft RCS pods stand. (name, p0, p1, radius, role)."""
+    import vertex_cluster as vc
+    G = config(s)['crown_girder']; front, aft = girder_nodes(s); out = []
+    for pl in vc.placements(s):
+        j = pl['n']; az_e = pl['azimuth_deg'] % 360
+        for side, loc in (('A', 150), ('B', 210)):
+            c = vc.cradle_point(s, pl, loc)
+            order = sorted(range(12), key=lambda k: abs(_wrap(_az(front[k])-_az(c))))
+            picks = []
+            for k in order:
+                for ring, nodes in (('TR', front), ('AR', aft)):
+                    if len(picks) < 2 and all(p[0] != ring for p in picks) and vc.clear_of_keepouts(s, c, nodes[k], G['aframe_tube_r_m']*1.1):
+                        picks.append((ring, k))
+                if len(picks) == 2:
+                    break
+            for ring, k in picks:
+                node = vc.strut_foot(s, front[k], G['aframe_tube_r_m']) if ring == 'TR' else aft[k]
+                out.append(dict(name=f'CL_N{j}_AFrame_{side}_{ring}{k:02}', p0=c, p1=node, r=G['aframe_tube_r_m'], role='primary thrust path'))
+        used = {int(m['name'][-2:]) for m in out if m['name'].startswith(f'CL_N{j}_AFrame')}
+        for side, loc in (('A', 90), ('B', 270)):
+            c = vc.cradle_point(s, pl, loc)
+            sign = 1 if _wrap(_az(c)-az_e) > 0 else -1
+            own = [k for k in range(12) if _wrap(_az(aft[k])-az_e)*sign > 0 and abs(_wrap(_az(aft[k])-az_e)) < 75]
+            near = sorted(own, key=lambda k: (k in used, math.dist(c, aft[k])))
+            k = next((k for k in near if vc.clear_of_keepouts(s, c, aft[k], G['flank_tube_r_m']*1.1)), None)
+            if k is None:
+                k = next(k for k in sorted(range(12), key=lambda k: math.dist(c, aft[k])) if vc.clear_of_keepouts(s, c, aft[k], G['flank_tube_r_m']*1.1))
+            out.append(dict(name=f'CL_N{j}_Flank_Strut_{side}_AR{k:02}', p0=c, p1=aft[k], r=G['flank_tube_r_m'], role='flank thrust path'))
+    for k in range(12):
+        out.append(dict(name=f'CL_Girder_AftRing_{k:02}', p0=aft[k], p1=aft[(k+1) % 12], r=G['ring_tube_r_m'], role='thrust girder aft ring'))
+        foot = vc.strut_foot(s, front[k], G['post_tube_r_m'])
+        out.append(dict(name=f'CL_Girder_Post_{k:02}', p0=foot, p1=aft[k], r=G['post_tube_r_m'], role='thrust girder post'))
+        out.append(dict(name=f'CL_Girder_Diagonal_{k:02}', p0=foot, p1=aft[(k+1) % 12], r=G['post_tube_r_m'], role='thrust girder diagonal'))
+    return out
+
+
+# ---------- collar legs ---------------------------------------------------------------------------------------------------------------
+
+def crown_frame(s):
+    """The cluster frame members the ship draws: vertex_cluster.frame, with the per-engine thrust struts and flank ties replaced by the
+    Crown thrust girder when crown_frame is GIRDER. vertex_cluster.frame itself stays the released frame its pinned Vertex evidence audits."""
+    import vertex_cluster as vc
+    import vertex_engine as ve
+    released = vc.frame(s)
+    if not crown_girder(s):
+        return released
+    replaced = re.compile(r'^CL_N\d+_(Thrust_Strut_\d+|Flank_Tie_[AB])$')
+    kept = [p for p in released if not replaced.match(p['name'])]
+    girder = [ve.part(m['name'], 'STRUCTURE', 'tube', 'structure', note=f"Crown thrust girder ({m['role']}): {CANDIDATE}",
+                      points=[m['p0'], m['p1']], radius=m['r']) for m in crown_girder_members(s)]
+    return kept+girder
+
+
+def reroute_collar(s, members):
+    """#57 H2 with the #74 companion: the ring-side collar:14 legs (one end on the hull, r < foot_r_max) land on the x land_x nodes at the
+    same radius and azimuth, and the collar:15-21 groups take the stiffened outer radius (wall kept). Returns (members, report), the report
+    in the architecture hardening shape (problem, resized, added_kg)."""
+    from architecture import DENSITY
+    C = config(s)['collar']; out = []
+    rep = dict(problem='EC-1 collar legs rerouted and collar:15-21 stiffened (#57 H2, #74)', resized=0, rerouted=0, stiffened=0, added_kg=0.0)
+
+    def shell_kg(m, r):
+        return DENSITY[m['mat']]*2*math.pi*r*m['t']*math.dist(m['p0'], m['p1'])
+    for m in members:
+        if m['group'] == C['group']:
+            before = shell_kg(m, m['r'])
+            for end in ('p0', 'p1'):
+                q = m[end]
+                if math.hypot(q[1], q[2]) < C['foot_r_max_m']:
+                    m = dict(m, **{end: (C['land_x_m'], q[1], q[2])}, hardening='EC-1 collar legs'); rep['rerouted'] += 1
+            rep['added_kg'] += shell_kg(m, m['r'])-before
+        elif m['group'] in C['stiffen_groups']:
+            stiffened = dict(m, r=m['r']*C['stiffen_radius_factor'], hardening='EC-1 collar stiffening'); rep['stiffened'] += 1
+            rep['added_kg'] += shell_kg(stiffened, stiffened['r'])-shell_kg(m, m['r']); m = stiffened
+        out.append(m)
+    rep['resized'] = rep['rerouted']+rep['stiffened']
+    return out, rep

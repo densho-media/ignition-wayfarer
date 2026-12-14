@@ -15,6 +15,7 @@ modules that need hull_geometry import it lazily (hull_geometry imports this mod
 import math
 import layout
 import habitat_ring
+import reconciled
 
 SUBSYSTEM = 'WF_FORWARD_SHIELD'
 CONTROL = 'FORWARD_DEFENSE_CTRL'
@@ -146,7 +147,10 @@ def in_hub(s, w):
 
 
 def wells(s):
-    """Open tubes from each facet face to the local shield face (flat hub in production; on the cone for the FWD-V2 placement study)."""
+    """Open tubes from each facet face to the local shield face (flat hub in production; on the cone for the FWD-V2 placement study).
+    Empty when the EYE telescopes ride on turrets (reconciled eye_mount TURRET): the Bow Shield is closed."""
+    if reconciled.eye_on_turrets(s):
+        return []
     p = prototype(s); depth = stations(s)['well_depth']; out = []
     for j, ((y, z), label) in enumerate(zip(well_centres(s), s['eye']['facet_map']['labels']), 1):
         x1 = face_x_at(s, math.hypot(y, z))
@@ -231,7 +235,7 @@ def eye_layout_active(s):
 
 def alternate(s):
     """The FWD-V2 alternate truss of the selected outer Eye layout (eye_truss_study.alternate, names without the Study_ prefix), or None at r4."""
-    if not eye_layout_active(s):
+    if not eye_layout_active(s) or reconciled.eye_on_turrets(s):
         return None
     import eye_truss_study as ets
     alt = ets.alternate(s); R = body_radius(s)+clearance(s)
@@ -681,8 +685,10 @@ def crown_port_covers(s):
 def eye_baselines(s, radius=None):
     """FD-A03 / AG-A03: geometric facet separations follow the placement radius; B_array stays the r4 calibration input; the coherent baseline is OPEN."""
     r = s['forward_defense']['eye_wells']['centre_radius_m'] if radius is None else radius; b = s['eye']['array_baseline']
-    if radius is None:          # the built (possibly cell-snapped) wells: their polar radius
+    if radius is None and wells(s):          # the built (possibly cell-snapped) wells: their polar radius
         r = math.hypot(wells(s)[0]['y'], wells(s)[0]['z'])
+    elif radius is None:
+        r = reconciled.turret_head_radius_m(s)
     return {'radius_m': float(r),
             'geometric_opposite_m': {'known': True, 'value': float(2*r), 'unit': 'm', 'canon_status': 'DERIVED', 'basis': 'opposite facet centres, 2 r'},
             'geometric_adjacent_m': {'known': True, 'value': float(math.sqrt(2)*r), 'unit': 'm', 'canon_status': 'DERIVED', 'basis': 'adjacent facet centres, sqrt(2) r'},
@@ -1309,9 +1315,12 @@ def eye_hardware_screen(s):
         out.append(('open lids clear their own and the other ports', worst_port >= clr-1e-9, f'worst {worst_port:.3f} m'))
         out.append(('lids under the layer', worst_layer >= clr-1e-9, f'worst {worst_layer:.3f} m'))
         out.append(('open lids outside the unvignetted field at the layer', worst_cone >= 0, f'worst {worst_cone:.3f} m'))
-    worst = min(q['inner']-(r_ap+(q['well']['radius']-r_ap)*(q['x']-q['well']['x0'])/(q['well']['x1']-q['well']['x0'])) for q in eye_baffles(s) if q['kind'] == 'eye_baffle')
+    baffles = eye_baffles(s)
+    if not baffles:
+        return out
+    worst = min(q['inner']-(r_ap+(q['well']['radius']-r_ap)*(q['x']-q['well']['x0'])/(q['well']['x1']-q['well']['x0'])) for q in baffles if q['kind'] == 'eye_baffle')
     out.append(('baffle vanes outside the unvignetted cone', worst >= 0, f'worst {worst:.3f} m'))
-    ring = min(q['inner'] for q in eye_baffles(s) if q['kind'] == 'eye_cartridge_ring')
+    ring = min(q['inner'] for q in baffles if q['kind'] == 'eye_cartridge_ring')
     out.append(('cartridge ring outside the aperture', ring > r_ap, f'{ring:.3f} m > {r_ap} m'))
     return out
 

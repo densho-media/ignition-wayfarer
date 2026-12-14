@@ -14,6 +14,7 @@ from common import empty, material, driven_material, link_instance, tag, group, 
 import drive_manifold as dm
 import vertex_engine as ve
 import vertex_cluster as vc
+import reconciled
 from drive import add_driver, build_actions
 
 SMOOTH = {'torus', 'tube', 'sphere', 'revolve', 'torus_section', 'plume'}
@@ -180,7 +181,7 @@ def cluster(c, s, asset_dir):
         # Distributed Fiji Crown: the shared hub machinery and the MRU rail extension (ship frame), PROTOTYPE
         import fiji_crown as fcm
         extra = fcm.hub_parts(s)+fcm.mru_parts(s, fcm.config(s)['hub']['mru_extension']['hull_radius_m'])
-    for name, ps in ve.families(vc.frame(s)+vc.distribution(s)+extra, prefix='CL'):
+    for name, ps in ve.families(reconciled.crown_frame(s)+vc.distribution(s)+extra, prefix='CL'):
         family(groups, name, ps, 'WF.VTX.CL4', k['id'], k['version'], transform_of=ship_frame)
     for i in vc.interfaces(s):
         obj = empty(groups['STRUCTURE'], i['name'], i['at'], ident=f'WF.VTX.CL4.{i["name"]}', kind='interface')

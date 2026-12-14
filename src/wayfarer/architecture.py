@@ -268,6 +268,9 @@ def hardened_members(s):
                 continue
             R['added_kg'] += tube(m['p0'], m['p1'], e['r'], e['t'], m['mat'])-tube(m['p0'], m['p1'], m['r'], m['t'], m['mat'])
             R['resized'] += 1; M[k] = dict(m, r=e['r'], t=e['t'])
+    import reconciled
+    if reconciled.collar_legs_rerouted(s):
+        M, rep['EC-1'] = reconciled.reroute_collar(s, M)
     return M, rep
 
 

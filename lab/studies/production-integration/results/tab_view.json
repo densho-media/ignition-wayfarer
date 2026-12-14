@@ -1,0 +1,236 @@
+{
+ "issue": 105,
+ "cls": "MODEL (ray cast on the built ship, Monte Carlo, seeded)",
+ "rays_per_face": 3000,
+ "note": "fraction of each emitting face's cosine-weighted hemisphere that meets a built part first; 1 - space is the blocked fraction",
+ "released": {
+  "station": "released (over the rings)",
+  "dx_m": 0.0,
+  "tabs": [
+   {
+    "tab": "Arch_LOW_Tab_150_A",
+    "x": [
+     60.16,
+     73.21
+    ],
+    "view": {
+     "LOW_blade": 0.004,
+     "collar": 0.0003,
+     "farm_deck": 0.083,
+     "fuel_lines": 0.0253,
+     "fuel_tanks": 0.0157,
+     "other": 0.0047,
+     "ring": 0.1553,
+     "space": 0.7117
+    }
+   },
+   {
+    "tab": "Arch_LOW_Tab_150_B",
+    "x": [
+     60.16,
+     73.21
+    ],
+    "view": {
+     "LOW_blade": 0.004,
+     "collar": 0.0003,
+     "farm_deck": 0.0773,
+     "fuel_lines": 0.03,
+     "fuel_tanks": 0.021,
+     "other": 0.0023,
+     "ring": 0.1417,
+     "space": 0.7233
+    }
+   },
+   {
+    "tab": "Arch_LOW_Tab_270_A",
+    "x": [
+     60.16,
+     73.21
+    ],
+    "view": {
+     "He3_O7": 0.013,
+     "LOW_blade": 0.005,
+     "collar": 0.0007,
+     "farm_deck": 0.0853,
+     "fuel_lines": 0.023,
+     "fuel_tanks": 0.0033,
+     "other": 0.0017,
+     "ring": 0.137,
+     "space": 0.731
+    }
+   },
+   {
+    "tab": "Arch_LOW_Tab_270_B",
+    "x": [
+     60.16,
+     73.21
+    ],
+    "view": {
+     "LOW_blade": 0.006,
+     "farm_deck": 0.0897,
+     "fuel_lines": 0.0257,
+     "fuel_tanks": 0.0177,
+     "other": 0.0043,
+     "ring": 0.151,
+     "space": 0.7057
+    }
+   },
+   {
+    "tab": "Arch_LOW_Tab_30_A",
+    "x": [
+     60.16,
+     73.21
+    ],
+    "view": {
+     "LOW_blade": 0.0057,
+     "collar": 0.0003,
+     "farm_deck": 0.086,
+     "fuel_lines": 0.0233,
+     "fuel_tanks": 0.0203,
+     "other": 0.0027,
+     "ring": 0.135,
+     "space": 0.7267
+    }
+   },
+   {
+    "tab": "Arch_LOW_Tab_30_B",
+    "x": [
+     60.16,
+     73.21
+    ],
+    "view": {
+     "LOW_blade": 0.004,
+     "farm_deck": 0.0153,
+     "fuel_lines": 0.0287,
+     "fuel_tanks": 0.0417,
+     "other": 0.006,
+     "ring": 0.151,
+     "space": 0.7533
+    }
+   }
+  ],
+  "view": {
+   "He3_O7": 0.0022,
+   "LOW_blade": 0.0048,
+   "collar": 0.0003,
+   "farm_deck": 0.0728,
+   "fuel_lines": 0.026,
+   "fuel_tanks": 0.0199,
+   "other": 0.0036,
+   "ring": 0.1452,
+   "space": 0.7253
+  },
+  "blocked": 0.2747
+ },
+ "farm": {
+  "station": "farm (#57 HD, +16.44 m)",
+  "dx_m": 16.44,
+  "tabs": [
+   {
+    "tab": "Arch_LOW_Tab_150_A",
+    "x": [
+     76.6,
+     89.65
+    ],
+    "view": {
+     "farm_deck": 0.0843,
+     "fuel_lines": 0.005,
+     "fuel_tanks": 0.3663,
+     "ring": 0.0103,
+     "space": 0.534
+    }
+   },
+   {
+    "tab": "Arch_LOW_Tab_150_B",
+    "x": [
+     76.6,
+     89.65
+    ],
+    "view": {
+     "LOW_blade": 0.0003,
+     "farm_deck": 0.097,
+     "fuel_lines": 0.0083,
+     "fuel_tanks": 0.3067,
+     "other": 0.002,
+     "ring": 0.014,
+     "space": 0.5717
+    }
+   },
+   {
+    "tab": "Arch_LOW_Tab_270_A",
+    "x": [
+     76.6,
+     89.65
+    ],
+    "view": {
+     "He3_O7": 0.4533,
+     "farm_deck": 0.0593,
+     "fuel_lines": 0.0127,
+     "ring": 0.0013,
+     "space": 0.4733
+    }
+   },
+   {
+    "tab": "Arch_LOW_Tab_270_B",
+    "x": [
+     76.6,
+     89.65
+    ],
+    "view": {
+     "LOW_blade": 0.0003,
+     "farm_deck": 0.0883,
+     "fuel_lines": 0.0107,
+     "fuel_tanks": 0.3347,
+     "other": 0.0017,
+     "ring": 0.0113,
+     "space": 0.553
+    }
+   },
+   {
+    "tab": "Arch_LOW_Tab_30_A",
+    "x": [
+     76.6,
+     89.65
+    ],
+    "view": {
+     "LOW_blade": 0.001,
+     "farm_deck": 0.0957,
+     "fuel_lines": 0.0077,
+     "fuel_tanks": 0.3137,
+     "other": 0.003,
+     "ring": 0.0107,
+     "space": 0.5683
+    }
+   },
+   {
+    "tab": "Arch_LOW_Tab_30_B",
+    "x": [
+     76.6,
+     89.65
+    ],
+    "view": {
+     "LOW_blade": 0.0043,
+     "collar": 0.0003,
+     "farm_deck": 0.0303,
+     "fuel_lines": 0.0137,
+     "fuel_tanks": 0.204,
+     "other": 0.013,
+     "ring": 0.0473,
+     "space": 0.687
+    }
+   }
+  ],
+  "view": {
+   "He3_O7": 0.0756,
+   "LOW_blade": 0.001,
+   "collar": 0.0001,
+   "farm_deck": 0.0758,
+   "fuel_lines": 0.0097,
+   "fuel_tanks": 0.2542,
+   "other": 0.0033,
+   "ring": 0.0158,
+   "space": 0.5646
+  },
+  "blocked": 0.4354
+ }
+}

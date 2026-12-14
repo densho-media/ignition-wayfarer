@@ -341,6 +341,12 @@ production check reports it. None is silently accepted, and none changes canon o
       (`structure_hardening.toml` SH-01..06; first-order sizing, PSA re-verifies the cone saddle, shelter ring frames, portal cages and
       collar fittings). CL-09 closed by the SH-09 and SH-10 K-braces (az 66 and 4, r 5.30, first-order; PSA re-verifies).
 
+- [ ] **EC-1 reconciled candidate in production (#105).** `[reconciled]` builds the #79 candidate (closed Bow Shield and turrets,
+      Crown girder, rerouted collar legs, Stern Shield, Shield Skirt, Engine Armour, Strike Net, stern Lance) as CANDIDATE with zero
+      protection credit and no booked mass. **Open (owner):** U1-U9, T4, T6, K9, G4/H-TAB (the LOW tabs stay over the rings until a tab
+      area and cryo decision), E1-E7; PMDS bindings for the new display materials; the Vertex evidence stays on the released strut frame
+      until re-run; the public pages and thumbnails follow in EC-2 (#106). Record `lab/studies/production-integration/REPORT.md`.
+
 ## O — Wayfarer Operating System track (owner brief 2026-11-21)
 
 The website as the ship's interface: one ship, one operating system, multiple devices. Rules: AGENTS.md "Wayfarer Operating
@@ -677,13 +683,10 @@ the Drive owner rows (FD-B07) keep r4 / B_array 8 m and stay as they are (user 2
   **Done when:** accepted scenarios replay source-bound states and failures; engaged beams only with an engaged case, no invented
   effectiveness/range. Review physical/explainer views and closed/shutter/jam behavior together.
 
-- [ ] **H05 — Replace the Bow Shield EYE telescopes with the deployable turrets. CANDIDATE (DPA-6, #51); OWNER.** The author wants the DPA-3
-  turrets (`lab/variants/eye-lance-modes`) to replace, not duplicate, the four Bow Shield-well telescopes. `lab/variants/brow-eye-closure`
-  generates the closed Bow Shield with the production forward generator (288 parts out, 52 in, 11 replaced; ram-face open share 1.52 % to
-  0.42 %; turret sweep 0.888 m; -0.8 to +15.6 t against production, optics counted once) and lists the production footprint.
-  **Open:** owner decisions B1-B5 (closure, EYE canon move in the owner workbooks, observation rule, turret-head service, release);
-  turret optics mass, FOV and pointing; then one protected-path production change with the full pipeline. Packet:
-  `lab/studies/dpa-integration` (options I1-I5).
+- [ ] **H05 — Replace the Bow Shield EYE telescopes with the deployable turrets. CANDIDATE in production behind `[reconciled]` (#105); OWNER.**
+  The production generators build the closed Bow Shield and the four stowed turrets (`eye_mount = "TURRET"`; `"WELL"` restores the
+  wells and H02's path). **Open:** B2 (the EYE canon move in the owner workbooks), G1-G3 (turret optics, pointing, mass), the deployed
+  poses and the turret table A9 (U3), the turret-head service path; record `lab/studies/production-integration` section 7.
 
 ## I — Finish maintenance drone function at the selected maturity
 
