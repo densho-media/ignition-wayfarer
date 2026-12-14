@@ -427,6 +427,34 @@ display-driven bindings intact. Consider local static batching or exterior/inter
 the current feature and measurements justify it; never reduce physical radiator area or alter engineering geometry
 to meet a rendering budget.
 
+## Self-expressive code
+
+Every change leaves the code it touches at least as self-expressive as it found it (owner 2026-12-14). The procedure is
+Velociraptor's [Self-Expressive Refactoring](https://www.v10r.dev/docs/foundation/self-expressive-refactoring) (seven
+stages: Discover, Name, Express, Encode, Prune, Verify, Cultivate); the comment rule and its exception tables are its
+[Comment discipline](https://github.com/ApeDevil/v10r/blob/main/docs/foundation/self-expressive-project.md#comment-discipline).
+Apply them proportionately; this section only fixes how they meet Wayfarer's own rules.
+
+- **Three cases.** New code is written self-expressive. Code already touched by authorized work gets small, safe,
+  behaviour-preserving improvements in that area: one concept, one revertible step. Anything larger (a rename across
+  modules, a pruning pass, a restructure) is its own refactoring goal: report it as a candidate, never fold it into
+  the current task. No repository-wide rewrite, standalone comment purge, quota or recurring automation.
+- **Comment-free by default.** Before a comment, exhaust in order: a canonical name, a smaller function or clearer
+  structure, a type or declaration, a parameter or constraint in `data/`, an owner-number or invariant test where
+  "The loop" already allows one, and the document that owns the decision (`docs/MODEL.md`, `docs/IMPLEMENTATION.md`,
+  a lab `NOTES.md`). A comment stays only for what survives that, or where a tool, licence or external constraint
+  requires it.
+- **Engineering meaning in names.** Quantities carry their unit and frame in the name or declaration (`radius_m`,
+  `mass_kg`, `angle_deg`; +X bow, +Z dorsal); a number comes from its owner in `data/wayfarer_3d.toml` or a shared
+  pure formula, never a second literal. Geometry and simulation intent read from module, function and collection names.
+- **Preserve, don't conceal.** Refactoring keeps what the code does: canon, parameters, numerical baselines, geometry,
+  exported IDs, source records and public assets are unchanged. A comment, name or document that disagrees with the
+  code is a finding to report, never deleted to make them agree; in doubt, the comment stays. Comments that a test or
+  script reads are contracts.
+- **Self-review.** Before handing off a diff, check each comment against the exception tables, each new name against
+  the existing vocabulary, and each moved fact for one owner. Verification is the existing loop; Cultivate here means
+  review, not a new gate, test or tool, since tests protect owner numbers and physical invariants only.
+
 ## Documents
 
 README describes the project and stays stable. `docs/MODEL.md` describes the
