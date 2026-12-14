@@ -2,7 +2,7 @@
 | Lab entry | |
 | --- | --- |
 | Kind | Variant |
-| Status | ACTIVE (issue #66, DUST-5 candidate; nothing promoted; DUST-6 #67 publishes it as the Dust Protection System page) |
+| Status | ACTIVE (issue #66, DUST-5 candidate; nothing promoted; DUST-6 #67 publishes it as the Dust Protection System page; since EC-2 #106 `site.py` lays the #79 reconciled turret table, Engine Armour edge and limitations over it, as production builds them) |
 | Question | Issue #66 (program #61): how does the DUST-4 layered protection architecture sit on the actual Wayfarer, with the accepted Bow Shield closure and deployable EYE turrets (#51) and the #57 Crown girder; how does each layer fit its neighbours and change through acceleration, coast, flip, braking and degraded operation; what does the optimized passive stern cost in installed mass, coverage, radiator view and access? |
 | Model base | main 6e76aaf; DUST-4 `bff1fb3d27319da6`, DPA-1 `1fff304ea7bbaf74`, DPA-2 `1d355552535d58b4`, DPA-3 `de25c79a27ecd07e`, DPA-4 `d9f05f0d9d3053e4`, #57 `4b7f181340080b31`, #51 `acf6d7262a930491`; inputs hash `f14e305bf64a351b` (`results/dws.json`) |
 | Salvaged from | none |

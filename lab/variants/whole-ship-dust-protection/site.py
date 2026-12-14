@@ -1,5 +1,5 @@
 """What the website's Dust Protection System experience (tools/story_protection.py, engineering/protection/, DUST-6 #67) shows of
-the DUST-5 candidate. Standard library only.
+the DUST-5 candidate, as the production model now carries it (EC-1 #105: the #79 reconciled states and limitations). Standard library only.
 
 Returns the committed DUST-5 results (results/dws.json, results/states.json) with the evidence they rest on (DUST-1 hazard examples,
 DUST-4 architecture, the DPA-4 replay ship and the DPA-3 turret poses), under the viewer-facing names the author chose on 2026-12-12
@@ -21,6 +21,7 @@ ARCH = ROOT / 'lab/studies/dust-protection-system/results/architecture.json'
 PHYS = ROOT / 'lab/studies/dust-protection-system/evidence/physics/examples.json'
 DPA3 = ROOT / 'lab/variants/eye-lance-modes/results/dpa3.json'
 DPA4 = ROOT / 'lab/studies/mission-replay/results/dpa4.json'
+RECONCILED = ROOT / 'lab/variants/reconciled-wayfarer/results/reconciled.json'
 SOURCES = {'architecture': ARCH, 'dpa3': DPA3, 'dpa4': DPA4}
 
 # Viewer-facing names (author 2026-12-12, issue #67). The lab records keep their own terms until the legacy-label cleanup (#77).
@@ -110,6 +111,35 @@ def story():
         owner_questions=[viewer(' '.join(q.split())) for q in re.findall(r'^- (W\d\..+?)(?=\n- |\n\n)', (HERE / 'REPORT.md').read_text(), re.S | re.M)])
 
 
+def production(out):
+    """EC-1 (#105, #106): the production model builds the #79 reconciled candidate behind data/wayfarer_3d.toml [reconciled]. The page keeps
+    the DUST-5 counts and draws the reconciled turret table, the Engine Armour inner edge and the #79 limitations, all CANDIDATE."""
+    import tomllib
+    spec = tomllib.loads((ROOT / 'data/wayfarer_3d.toml').read_text())['reconciled']
+    rc = json.loads(RECONCILED.read_text())
+    if not spec['dust_protection'] or spec['eye_mount'] != 'TURRET':
+        return out
+    turrets = {s['id']: s for s in rc['states']}
+    for s in out['states']:
+        r = turrets[s['id']]
+        s['mechanisms'] = dict(s['mechanisms'], turrets=r['turrets'])
+        s['turret_change'] = r['turret_change']
+    ea = spec['engine_armour']
+    out['ship']['armour'] = dict(out['ship']['armour'], x=ea['cowl_x_m'], r_in=ea['r_in_m'], r_out=ea['r_out_m'], lip_r=ea['lip']['r_out_m'])
+    mass = {row['item']: row for row in rc['mass']['rows']}
+    dps = next(v for k, v in mass.items() if k.startswith('Dust Protection System'))
+    th = rc['thermal']
+    out['production'] = dict(
+        id=spec['id'], status=spec['status'], track=spec['track'], switches={k: spec[k] for k in ('eye_mount', 'crown_frame', 'collar_legs', 'dust_protection', 'low_tabs')},
+        dps_t=dps['high'], dps_basis=dps['cls'], applied_t=[rc['mass']['applied_low_t'], rc['mass']['applied_high_t']], ledgers_booked=th['ledgers_booked'],
+        armour_r_in_m=ea['r_in_m'], armour_hottest_K=th['armour_hottest_K']['reconciled'], curtain_loss_ms=th['curtain_loss_ms'],
+        stern_absorbed_GW=th['stern_absorbed_GW_trackF'], relayed_onto_hot_MW=th['relayed_onto_hot_MW'],
+        observation=dict(primary=viewer(rc['observation']['primary']), gaps=rc['observation']['gaps'], independent=rc['observation']['independent']),
+        residual=[dict(x, risk=viewer(x['risk'])) for x in rc['residual']], applied=[dict(id=a['id'], what=viewer(a['what'])) for a in rc['applied']])
+    out['model_base'] = dict(out['model_base'], reconciled=rc['inputs_hash'])
+    return out
+
+
 if __name__ == '__main__':
     if '--json' in sys.argv:
-        print(json.dumps(story(), separators=(',', ':')))
+        print(json.dumps(production(story()), separators=(',', ':')))
