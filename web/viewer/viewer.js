@@ -306,8 +306,10 @@ function pruneMissing() {
 const pretty = name => name.replace(/^Assembly_/, '').replace(/[._]?\d{3}$/, '').split('_')
   .map((w, i) => i ? w.toLowerCase() : w[0] + w.slice(1).toLowerCase()).join(' ');
 
-// Stable identifiers keep the earlier word "brow"; the pick box names the part by its current name too (issue #77).
-const shieldName = id => /^brow_/.test(id || '') ? `${id} (Bow Shield)` : id;
+// Stable identifiers keep their short prefixes; the pick box names the part by its current name too (issues #77, #106).
+const PART_NAMES = [[/^brow_/, 'Bow Shield'], [/^SB_/, 'Stern Shield'], [/^SK_/, 'Shield Skirt'], [/^EA_/, 'Engine Armour'], [/^SN_/, 'Strike Net'],
+                    [/^Stern_Lance/, 'stern Lance'], [/^EYE_(Facet|Aperture|Pylon|Arm|Lid)_/, 'EYE telescope turret']];
+const shieldName = id => { const hit = PART_NAMES.find(([re]) => re.test(id || '')); return hit ? `${id} (${hit[1]})` : id; };
 
 function targetName(kind, id) {
   if (kind === 'assembly') return pretty(id);

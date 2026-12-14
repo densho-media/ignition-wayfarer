@@ -120,7 +120,7 @@ ICONS = {
     'arrow': '<path d="M5 12h14M13 6l6 6-6 6"/>',
     'close': '<path d="M6 6l12 12M18 6L6 18"/>',
 }
-MARK = re.compile(r'<!--wos:(bar|state|advisories|facts|sims|thumb)(?: ([a-z0-9 -]+))?-->')
+MARK = re.compile(r'<!--wos:(bar|state|advisories|facts|sims-count|sims|thumb)(?: ([a-z0-9 -]+))?-->')
 CLASS_NAMES = {'SPEC': 'Specification', 'NOM': 'Nominal operating condition', 'SIM': 'Simulation state', 'SCENARIO': 'Scenario state',
                'EXAMPLE': 'Illustrative value'}
 ADVISORY_LEVEL = {'unresolved': 'warning', 'speculative': 'caution', 'assumed': 'caution', 'calculated': 'caution'}
@@ -186,6 +186,9 @@ def status(spec=None, register=None):
     h, atm, mission, crew = s['habitat'], s['habitat']['atmosphere'], s['mission'], s['crew']
     items = {
         'configuration': _item('Reference configuration', ref, None, cfg['canon_status'], cfg['source_ref'], 'NOM'),
+        'model': _item('Model geometry', f'{s["reconciled"]["id"]} reconciled ship', None, s['reconciled']['status'], None, 'NOM', None,
+                       'closed Bow Shield with EYE turrets, Crown girder, Stern Shield, Shield Skirt, Engine Armour, Strike Net and stern Lance '
+                       '(data/wayfarer_3d.toml [reconciled]); not canon, no mass booked'),
         'drive': _item('Drive', cfg['drive'], None, cfg['canon_status'], cfg['source_ref'], 'NOM'),
         'habitat': _item('Habitat rings', cfg['habitat'], None, cfg['canon_status'], cfg['source_ref'], 'NOM'),
         'thermal_load': _item('Thermal load', cfg['thermal_load'], None, cfg['canon_status'], cfg['source_ref'], 'NOM'),
@@ -274,10 +277,10 @@ def advisories_list(st, prefix):
 
 # Thumbnails (web/thumbs/, written by tools/thumbs.py): what each picture is, so an illustration is never read as the model.
 THUMBS = {
-    'ship-side': ('MODEL', 'Wayfarer from the side: engines on the left, radiators, the two habitat rings, the bow shield on the right'),
-    'ship-3d': ('MODEL', 'Wayfarer in the 3D viewer, seen from three-quarter view'),
+    'ship-side': ('MODEL', 'Wayfarer from the side: the engines behind the Stern Shield on the left, the radiators, the two habitat rings, the tank farm and the closed Bow Shield on the right'),
+    'ship-3d': ('MODEL', 'Wayfarer in the 3D viewer from three-quarter view: the closed Bow Shield in front, the tank farm, the rings and radiators, the Stern Shield behind'),
     'interior': ('MODEL', 'A habitat ring room cut open, showing the deck, rooms and a person for scale'),
-    'exterior': ('MODEL', 'The bow of Wayfarer at close range: the shield and the forward structure'),
+    'exterior': ('MODEL', 'The bow of Wayfarer at close range: the closed Bow Shield with the EYE telescope turrets at its rim, the Shield Skirt and the tank farm'),
     'sim-fusion-ignition': ('SIM', 'The Fusion Ignition simulation: the Vertex engine cluster with its field lines and particle paths'),
     'sim-fusion': ('SIM', 'The Fusion engine explainer: the energy budget of a D-3He burn, from fusion power to thrust and heat'),
     'sim-fiji': ('SCHEMATIC', 'The Fiji Drive: a schematic cutaway of one Fiji engine with its fusion region, lattice, shield and magnetic nozzle'),
@@ -453,7 +456,7 @@ def bake(site, st, skip=('play/',)):
         local = '<!--wos:state-->' in text
         out = MARK.sub(lambda m: {'bar': lambda: bar(prefix, module, st, local, sub, rel), 'state': lambda: state_table(st),
                                   'advisories': lambda: advisories_list(st, prefix), 'facts': lambda: facts(st, prefix),
-                                  'sims': lambda: sims_cards(prefix), 'thumb': lambda: _thumb_mark(prefix, m.group(2))}[m.group(1)](), text)
+                                  'sims': lambda: sims_cards(prefix), 'sims-count': lambda: str(len(SIMS)), 'thumb': lambda: _thumb_mark(prefix, m.group(2))}[m.group(1)](), text)
         if out.count('class="wos-bar"') != 1:
             problems.append(f'{rel}: {out.count(chr(60) + "header class=" + chr(34) + "wos-bar")} ship lines (one expected)')
         page.write_text(out)

@@ -54,6 +54,7 @@ def build(e, d, out_dir, revision, built, page):
     scale = {r['grain']: r for r in H['scale']['rows']}
     tg, mo = H['test_gap'], H['momentum']
     car = lambda k: scale[grains[k]['grain']]['1 t car at (km/h)']
+    P = d.get('production')
 
     # ---- 1. the hazard, in four steps (DUST-3 frames 1-5) ----
     ladder = ''.join(
@@ -122,13 +123,17 @@ def build(e, d, out_dir, revision, built, page):
          f'Crown, with a port for each engine and one for the Lance. It leads whenever the ship brakes. Every part behind it is its own rear wall, so it adds no back plate.',
          f'{C["panels_t"]:.1f} t of panels on {C["supports_t"]:.1f} t of supports; joints, heating and plume loads OPEN.', 'dws_stern.png', 'Stern Shield and Engine Armour'),
         ('armour', 'Engine Armour', 'CANDIDATE', f'The engine fronts cannot have a stand-off: the space ahead of them is the exhaust. So they carry '
-         f'{d["ship"]["armour"]["thickness_m"] * 1000:.1f} mm of replaceable plate on a ring that leaves with each engine, with a lip that closes the gap to the port.',
+         f'{d["ship"]["armour"]["thickness_m"] * 1000:.1f} mm of replaceable plate on a ring that leaves with each engine, with a lip that closes the gap to the port.'
+         + (f' The plate starts at r {P["armour_r_in_m"]:g} m, where its hottest band runs at {P["armour_hottest_K"]:,} K, under the 2,400 K ceiling.' if P else ''),
          f'{C["armour_t"]:.0f} t, the heaviest layer. The four exhaust bores stay bare.', 'dws_3q_aft.png', 'The stern from three-quarter aft'),
         ('net', 'Strike Net', 'CANDIDATE', f'{tiles} impact tiles on every leading face: they count hits and their size and place, on their own power, with a battery logger. '
-         'The principle of the New Horizons dust counter.', f'Measures; protects nothing. About {d["budgets"]["power"]["strike_net_W"]:.0f} W. Not an emergency view (W5).', None, None),
-        ('eye', 'EYE telescope turrets', 'CANDIDATE', 'Four telescopes in armoured turrets at the Bow Shield rim. Stowed and shuttered by default; one swings out past the rim '
-         'for a budgeted look ahead, and two lean out 35° to look past the plumes while braking. Arms move only with the engines off.',
-         'Fail-safe: spring-stowed, lid closed on power loss.', None, None),
+         'The principle of the New Horizons dust counter.' + (' On the hot Stern Shield and Engine Armour the tiles are a refractory class (acoustic sensors on the '
+         'shaded edge frames, impact-plasma grids), because plastic film melts there.' if P else ''), f'Measures; protects nothing. About {d["budgets"]["power"]["strike_net_W"]:.0f} W. Not an emergency view (W5).', None, None),
+        ('eye', 'EYE telescope turrets', 'CANDIDATE', ('Four telescopes in armoured turrets at the Bow Shield rim, where the old wells were. F1 swings out and latches '
+         'forward before every burn and stays there through the coast; F1 and F2 lean out 35° to look past the plumes while braking. Arms move only with the engines off.')
+         if P else ('Four telescopes in armoured turrets at the Bow Shield rim. Stowed and shuttered by default; one swings out past the rim '
+         'for a budgeted look ahead, and two lean out 35° to look past the plumes while braking. Arms move only with the engines off.'),
+         'Fail-safe: spring-stowed, lid closed on power loss.' + (' The turret table is a candidate until the owner confirms it (U3).' if P else ''), None, None),
         ('fiction', 'Fields, plume, Veil and Crown', 'FICTIONAL', 'The Lance fields can only turn charged or ionised matter; the wide braking plume and the Crown '
          'close-in role are proposed Fiction Deltas; the Veil is a far stand-off cloud. They appear only in the Fiction view, dashed.',
          'Zero protection credit in every count on this page.', None, None),
@@ -141,10 +146,20 @@ def build(e, d, out_dir, revision, built, page):
                f'</figure>') if img else ''
         lc += (f'<article class="card dp-card" data-comp="{key}"><h3><i class="sw sw-{key}"></i>{esc(title)} {cl(std)}</h3>{pic}<p>{esc(what)}</p>'
                f'<p class="meta">{esc(limit)}</p></article>')
-    mass = (f'{C["installed_t"]:.1f} t installed for the engine-first layers (DUST-4 band {d["budgets"]["dust4_band_t"]["LOW"]:.0f}-{d["budgets"]["dust4_band_t"]["HIGH"]:.0f} t), '
+    mass = (f'{P["dps_t"]:.2f} t for the whole system with the C/SiC stern frame; ' if P else '') + (f'{C["installed_t"]:.1f} t installed for the engine-first layers (DUST-4 band {d["budgets"]["dust4_band_t"]["LOW"]:.0f}-{d["budgets"]["dust4_band_t"]["HIGH"]:.0f} t), '
             f'{100 * d["radiator"]["hot_view_blocked"][d["chosen"]]:.2f} % of the hot radiators\' view, {d["budgets"]["power"]["passive_W"]:.0f} W for the passive layers.')
 
     # ---- 4. what still gets through ----
+    extra = ''
+    if P:
+        cm = P['curtain_loss_ms']
+        gaps = ', '.join(f'{STATE_TITLE.get(x["state"], x["state"]).lower()} ({esc(x["duration"])})' for x in P['observation']['gaps'])
+        extra = (f'<ul class="dp-gaps"><li>{cl("THEORY")} <b>If the exhaust curtain fails under thrust</b> (E1), the inner Stern Shield and inner Engine Armour reach their '
+                 f'ceiling in {cm[0]:g} to {cm[1]:g} ms: they are consumables after such a trip, not protection through it. {cl("OPEN")}</li>'
+                 f'<li>{cl("THEORY")} <b>Heat not yet booked.</b> In the fiction view the stern absorbs about {P["stern_absorbed_GW"]:g} GW from the plumes and relays about '
+                 f'{P["relayed_onto_hot_MW"]:.0f} MW onto the hot radiators; no ledger carries it yet.</li>'
+                 f'<li>{cl("CANDIDATE")} <b>Times with no look ahead:</b> {gaps}. An independent emergency view that works with every turret stowed and no ship power '
+                 f'is still a requirement, not a design. {cl("OPEN")}</li></ul>')
     rn, rl, rh = res['ref_NOMINAL'], res['ref_LOW'], res['ref_HIGH']
     rrow = lambda k, t: (f'<tr><th scope="row">{t}</th><td class="num">{g(rl[k])}</td><td class="num"><b>{g(rn[k])}</b></td><td class="num">{g(rh[k])}</td>'
                          f'<td class="num">{g(res["inbound_NOMINAL"][k])}</td></tr>')
@@ -161,9 +176,15 @@ def build(e, d, out_dir, revision, built, page):
 <li>{cl("OPEN")} <b>The rule.</b> The design aim is {d["rule"]:g} grains per mission. {esc(d["criterion"]["reading"])}</li>
 <li>{cl("THEORY")} <b>Fields and the plume count zero.</b> A grain's own few-volt charge gives it a magnetic rigidity of 10<sup>7</sup> to 10<sup>11</sup> T m: no field on the ship turns it.
   The Science Baseline credits nothing active, and every number above holds with all fiction switched off.</li></ul>
+{extra}
 <p class="meta">Every count is an estimate on the dust-impacts rules, extrapolated 40 to 480 times above any test speed: a ranking, not a capability. No count here shows
 that the ship survives a mission.</p>'''
 
+    standing = (f'The production model now builds this system as a candidate (EC-1): the closed Bow Shield with the EYE turrets, the Crown girder, the Stern Shield, '
+                f'Shield Skirt, Engine Armour, Strike Net and stern Lance, as in Explore Ship. The counts on this page are the DUST-5 counts on the same layout. '
+                f'Nothing is canon, no layer earns protection credit, and the {P["applied_t"][0]:.0f} to {P["applied_t"][1]:.0f} t the whole change adds is not in the ship\'s '
+                f'mass budget yet.' if P else 'The geometry is the DUST-5 variant, laid on the released ship with the accepted Bow Shield closure (#51), the EYE turrets '
+                f'and the #57 Crown girder. The production model has none of it yet.')
     oq = ''.join(f'<li>{esc(q)}</li>' for q in d['owner_questions'])
     op = ''.join(f'<li>{esc(o)}</li>' for o in d['open'])
     fd = ''.join(f'<li><code>{esc(f["id"])}</code> {esc(f["title"])}</li>' for f in d['fiction_deltas'])
@@ -173,7 +194,7 @@ that the ship survives a mission.</p>'''
     body = f'''<header><p class="eyebrow">Simulations · dust protection · candidate</p><h1>Dust Protection System</h1>
 <p class="lead">At 0.016 c a grain a fifth of a millimetre across carries the energy of a car at {g(car(180.0))} km/h. Wayfarer answers with passive walls, a net that feels every hit and strict rules
 for when anything may move. Step through a leg and see which face leads, what protects it, and what still gets through.</p>
-<p>{cl("CANDIDATE")} lab candidate, not the production ship · {cl("FICTIONAL")} fields and plume drawn only on request ·
+<p>{cl("CANDIDATE")} {"on the production model as a candidate (EC-1), not canon" if P else "lab candidate, not the production ship"} · {cl("FICTIONAL")} fields and plume drawn only on request ·
  {cl("OPEN")} the bow-first gap stays open · <a href="{lab}">the candidate behind this page</a> · <a href="../mission/">the whole 0.016 c leg</a></p></header>
 <section id="hazard"><h2>Why dust is the hazard</h2>{steps}
 <details><summary>Grain by grain at cruise</summary><div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Grain</th><th scope="col">Mass</th>
@@ -184,8 +205,7 @@ for when anything may move. Step through a leg and see which face leads, what pr
 <p class="meta">{cl("CANDIDATE")} {esc(mass)} The ship's mass budget does not read these numbers.</p></section>
 <section id="left"><h2>What still gets through</h2>{left}</section>
 <section id="standing"><h2>What this is, and what it is not</h2>
-<ul><li><b>A candidate on the real ship.</b> The geometry is the DUST-5 variant, laid on the released ship with the accepted Bow Shield closure (#51), the EYE turrets and the #57 Crown
-  girder. The production model has none of it yet.</li>
+<ul><li><b>A candidate on the real ship.</b> {standing}</li>
 <li><b>States, not a simulation.</b> Each state is a row of the DPA-4 mission replay with the DUST-4 state matrix; nothing here is simulated again. The flip is drawn
   mid-turn; time is not to scale.</li>
 <li><b>Environmental protection only.</b> Nothing on this page aims, fires or destroys. The Crown role appears only as a named, uncredited proposal.</li>

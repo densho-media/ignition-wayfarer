@@ -345,7 +345,8 @@ production check reports it. None is silently accepted, and none changes canon o
       Crown girder, rerouted collar legs, Stern Shield, Shield Skirt, Engine Armour, Strike Net, stern Lance) as CANDIDATE with zero
       protection credit and no booked mass. **Open (owner):** U1-U9, T4, T6, K9, G4/H-TAB (the LOW tabs stay over the rings until a tab
       area and cryo decision), E1-E7; PMDS bindings for the new display materials; the Vertex evidence stays on the released strut frame
-      until re-run; the public pages and thumbnails follow in EC-2 (#106). Record `lab/studies/production-integration/REPORT.md`.
+      until re-run; EC-2 (#106) synced the public pages and pictures; the DPA-4 mission replay and the DPA-5 films still show the earlier
+      candidate (EC-3 #107). Record `lab/studies/production-integration/REPORT.md`.
 
 ## O — Wayfarer Operating System track (owner brief 2026-11-21)
 
@@ -356,8 +357,8 @@ owner-approved (2026-11-21); extend them, do not reopen the Overview redesign. P
 - [ ] **Mission clock.** A canonical mission epoch before any clock is shown (none until then).
 - [ ] **WOS-UX follow-ups.** Simulation pages: a short "what this shows" intro and labelled presets on Ignition and Dust beyond the
   current guide strip; result-to-record links where a result names an open problem; Explore Ship part panel linking the part's
-  Engineering record. Thumbnails: rerun `tools/thumbs.py` when the ship or a simulation changes visibly; the ship pictures
-  (`web/thumbs/ship-side*`, `ship-3d*`, `engineering*`) date from 01a58ff, before WSI-1.1 and the Fiji Crown (found by #34).
+  Engineering record. Thumbnails: rerun `tools/thumbs.py` when the ship or a simulation changes visibly; `thumbs.json` names each
+  picture's revision and model configuration (the ship pictures show EC-1, #106).
 - [ ] **WOS-2 — Checks.** Make the viewport matrix (7 viewports, overflow, ship line, modules reachable, control parity, 44 px shell
   targets) and the axe-core WCAG 2.1 A/AA pass a `web_check.py` part (axe injected, never shipped).
 - [ ] **WOS-3 — Workspaces.** Ship (docked panels, Engine drawer as a side panel on a workstation), Build, Compare and Breakthrough

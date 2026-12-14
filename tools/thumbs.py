@@ -52,8 +52,8 @@ PACK = {
     'sim-protection': ('capture/sim-protection.png', None, CARD, 'Chrome: engineering/protection/, Braking engine first, Stern close, the stage without the panels'),
     'sim-mission': ('capture/sim-mission.png', None, CARD, 'Chrome: engineering/mission/, the reference leg braking engine first, stage without the HUD'),
     'sim-ignition': ('capture/sim-ignition.png', None, CARD, 'Chrome: engineering/ignition/#autostart, overload, stage'),
-    'sim-build': ('../../web/engineering/build_preview.jpg', (0, 40, 443, 290), CARD, 'existing build_preview.jpg, left panel (Build sequence page)'),
-    'sim-compare': ('../../web/engineering/compare_preview.jpg', None, CARD, 'existing compare_preview.jpg (Compare page)'),
+    'sim-build': ('../../web/engineering/build_preview.jpg', (0, 40, 443, 290), CARD, 'build_preview.jpg: Chrome, engineering/build/#radiator_blades (step 11, hot radiator blades), the stage; left half'),
+    'sim-compare': ('../../web/engineering/compare_preview.jpg', None, CARD, 'compare_preview.jpg: Chrome, engineering/compare/#P08, the stage'),
     'sim-lab': ('capture/sim-lab.png', None, CARD, 'Chrome: engineering/breakthrough-lab/, the builder'),
     'engineering': ('capture/eng-subsystems.png', (430, 230, 1410, 781), CARD, 'Chrome: viewer/, three-quarter view, Subsystems style (each '
                     'functional subsystem in its overlay colour), interface hidden'),
@@ -139,11 +139,22 @@ def capture(site, chrome_bin, only=()):
     server.shutdown()
 
 
+def model_identity():
+    """The configuration the model pictures show: the production switch table and the geometry baseline they were built against."""
+    import tomllib
+    rec = tomllib.loads((ROOT / 'data/wayfarer_3d.toml').read_text())['reconciled']
+    return {'configuration': rec['id'], 'status': rec['status'], 'track': rec['track'],
+            'switches': {k: rec[k] for k in ('eye_mount', 'crown_frame', 'collar_legs', 'dust_protection', 'low_tabs')},
+            'baseline': json.loads((ROOT / 'references/baselines.json').read_text())['current']}
+
+
 def pack(only=()):
     from PIL import Image
     import wos
     OUT.mkdir(parents=True, exist_ok=True)
     record = json.loads((OUT / 'thumbs.json').read_text())['thumbs'] if only else {}     # --only: the other pictures stay as packed
+    rev = subprocess.run(['git', 'rev-parse', '--short', 'HEAD'], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    model = model_identity()
     for name, (src, crop, sizes, method) in PACK.items():
         if only and name not in only:
             continue
@@ -170,8 +181,8 @@ def pack(only=()):
                 q -= 6
             files[path.name] = {'bytes': path.stat().st_size, 'quality': q, 'size': [tw, th]}
         record[name] = {'class': wos.THUMBS[name][0], 'alt': wos.THUMBS[name][1], 'method': method,
-                        'source_size': list(Image.open(SRC / src).size), 'files': files}
-    rev = subprocess.run(['git', 'rev-parse', '--short', 'HEAD'], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+                        'source_size': list(Image.open(SRC / src).size), 'files': files, 'revision': rev,
+                        **({'model': model} if wos.THUMBS[name][0] == 'MODEL' else {})}
     (OUT / 'thumbs.json').write_text(json.dumps({'contract': 'WF_WOS_THUMBS', 'git_revision': rev, 'thumbs': record}, indent=1) + '\n')
     total = sum(f['bytes'] for r in record.values() for f in r['files'].values())
     print(json.dumps({n: {k: v['bytes'] for k, v in r['files'].items()} for n, r in record.items()}, indent=1), f'\ntotal {total} bytes')

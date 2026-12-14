@@ -62,7 +62,8 @@ def films(e, out_dir):
         return ''
     return (f'<section id="films"><h2>The leg as a film</h2><p>{st("CANDIDATE")} Both films play the reference leg of this page on the same rows; neither adds a number. '
             f'{st("ILLUSTRATIVE")} Dust, plume looks and the cyan protective spread are drawn, not simulated; time is compressed. '
-            f'The films were made before the shield names changed: their captions say Brow for the Bow Shield.</p>'
+            f'The films were made before the shield names changed and before the reconciled ship: their captions say Brow for the Bow Shield, '
+            f'and every engine-first shot shows the stern without the Stern Shield, Shield Skirt or Engine Armour. Historical films of the DPA-5 candidate.</p>'
             f'<div class="mr-films">{cards}</div></section>')
 
 
@@ -106,7 +107,8 @@ def build(e, d, out_dir, revision, built, page):
 <p class="lead">Wayfarer speeds up bow first, turns end over end with its engines off, and brakes engine first, so after the flip its four engines lead
 into the dust. This replay runs one leg from rest to 0.016 c and back to rest on a single clock. Speed, mass, thrust, engine-end pose, EYE turrets,
 stern Dust Lance and the dust count all follow that clock.</p>
-<p>{st("CANDIDATE")} DPA candidate, not the production ship · {st("SOURCE")} 21.77 MN verified structural rating ·
+<p>{st("CANDIDATE")} DPA candidate drawn before the reconciled ship: no Stern Shield or Engine Armour, earlier turret poses. The current model is in
+ <a href="../../viewer/">Explore Ship</a> and its protection on <a href="../protection/">Dust protection</a> · {st("SOURCE")} 21.77 MN verified structural rating ·
  {st("OPEN")} protective plume effectiveness · <a href="{lab}">the study behind this page</a> · <a href="../../viewer/#eng=N1">the engines in 3D</a></p></header>
 <section class="ign mr" id="mr" aria-label="Mission replay">
   <p class="presets mr-scn" role="group" aria-label="Scenario">{buttons}</p>

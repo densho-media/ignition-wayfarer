@@ -1,10 +1,10 @@
 {
  "contract": "WF_WOS_THUMBS",
- "git_revision": "2e4e90d",
+ "git_revision": "f8e0f71",
  "thumbs": {
   "ship-side": {
    "class": "MODEL",
-   "alt": "Wayfarer from the side: engines on the left, radiators, the two habitat rings, the bow shield on the right",
+   "alt": "Wayfarer from the side: the engines behind the Stern Shield on the left, the radiators, the two habitat rings, the tank farm and the closed Bow Shield on the right",
    "method": "Chrome: viewer/, side view, Standard style, interface hidden",
    "source_size": [
     1920,
@@ -12,7 +12,7 @@
    ],
    "files": {
     "ship-side-960.webp": {
-     "bytes": 22486,
+     "bytes": 22722,
      "quality": 78,
      "size": [
       960,
@@ -20,18 +20,32 @@
      ]
     },
     "ship-side-1920.webp": {
-     "bytes": 63630,
+     "bytes": 67536,
      "quality": 78,
      "size": [
       1920,
       640
      ]
     }
+   },
+   "revision": "f8e0f71",
+   "model": {
+    "configuration": "EC-1",
+    "status": "CANDIDATE",
+    "track": "F",
+    "switches": {
+     "eye_mount": "TURRET",
+     "crown_frame": "GIRDER",
+     "collar_legs": "REROUTED",
+     "dust_protection": true,
+     "low_tabs": "RELEASED"
+    },
+    "baseline": "references/baseline_ec1_reconciled_105_viewer"
    }
   },
   "ship-3d": {
    "class": "MODEL",
-   "alt": "Wayfarer in the 3D viewer, seen from three-quarter view",
+   "alt": "Wayfarer in the 3D viewer from three-quarter view: the closed Bow Shield in front, the tank farm, the rings and radiators, the Stern Shield behind",
    "method": "Chrome: viewer/, three-quarter view, Standard style, interface hidden",
    "source_size": [
     1600,
@@ -39,7 +53,7 @@
    ],
    "files": {
     "ship-3d-480.webp": {
-     "bytes": 8102,
+     "bytes": 7700,
      "quality": 78,
      "size": [
       480,
@@ -47,13 +61,27 @@
      ]
     },
     "ship-3d-960.webp": {
-     "bytes": 27586,
+     "bytes": 27522,
      "quality": 78,
      "size": [
       960,
       540
      ]
     }
+   },
+   "revision": "f8e0f71",
+   "model": {
+    "configuration": "EC-1",
+    "status": "CANDIDATE",
+    "track": "F",
+    "switches": {
+     "eye_mount": "TURRET",
+     "crown_frame": "GIRDER",
+     "collar_legs": "REROUTED",
+     "dust_protection": true,
+     "low_tabs": "RELEASED"
+    },
+    "baseline": "references/baseline_ec1_reconciled_105_viewer"
    }
   },
   "interior": {
@@ -85,7 +113,7 @@
   },
   "exterior": {
    "class": "MODEL",
-   "alt": "The bow of Wayfarer at close range: the shield and the forward structure",
+   "alt": "The bow of Wayfarer at close range: the closed Bow Shield with the EYE telescope turrets at its rim, the Shield Skirt and the tank farm",
    "method": "Blender: hero_preview.py brow, COAST (bow shield and forward structure)",
    "source_size": [
     960,
@@ -93,7 +121,7 @@
    ],
    "files": {
     "exterior-480.webp": {
-     "bytes": 4932,
+     "bytes": 4872,
      "quality": 78,
      "size": [
       480,
@@ -101,13 +129,27 @@
      ]
     },
     "exterior-960.webp": {
-     "bytes": 11152,
+     "bytes": 10894,
      "quality": 78,
      "size": [
       960,
       540
      ]
     }
+   },
+   "revision": "f8e0f71",
+   "model": {
+    "configuration": "EC-1",
+    "status": "CANDIDATE",
+    "track": "F",
+    "switches": {
+     "eye_mount": "TURRET",
+     "crown_frame": "GIRDER",
+     "collar_legs": "REROUTED",
+     "dust_protection": true,
+     "low_tabs": "RELEASED"
+    },
+    "baseline": "references/baseline_ec1_reconciled_105_viewer"
    }
   },
   "sim-dust": {
@@ -167,14 +209,14 @@
   "sim-build": {
    "class": "MODEL",
    "alt": "The Build sequence: the ship partly assembled",
-   "method": "existing build_preview.jpg, left panel (Build sequence page)",
+   "method": "build_preview.jpg: Chrome, engineering/build/#radiator_blades (step 11, hot radiator blades), the stage; left half",
    "source_size": [
     886,
     383
    ],
    "files": {
     "sim-build-480.webp": {
-     "bytes": 4618,
+     "bytes": 9676,
      "quality": 78,
      "size": [
       480,
@@ -182,26 +224,40 @@
      ]
     },
     "sim-build-960.webp": {
-     "bytes": 10962,
+     "bytes": 21972,
      "quality": 78,
      "size": [
       960,
       540
      ]
     }
+   },
+   "revision": "f8e0f71",
+   "model": {
+    "configuration": "EC-1",
+    "status": "CANDIDATE",
+    "track": "F",
+    "switches": {
+     "eye_mount": "TURRET",
+     "crown_frame": "GIRDER",
+     "collar_legs": "REROUTED",
+     "dust_protection": true,
+     "low_tabs": "RELEASED"
+    },
+    "baseline": "references/baseline_ec1_reconciled_105_viewer"
    }
   },
   "sim-compare": {
    "class": "MODEL",
    "alt": "The Compare view: the ship next to what one problem needs, at one scale",
-   "method": "existing compare_preview.jpg (Compare page)",
+   "method": "compare_preview.jpg: Chrome, engineering/compare/#P08, the stage",
    "source_size": [
     672,
     408
    ],
    "files": {
     "sim-compare-480.webp": {
-     "bytes": 7234,
+     "bytes": 6466,
      "quality": 78,
      "size": [
       480,
@@ -209,13 +265,27 @@
      ]
     },
     "sim-compare-960.webp": {
-     "bytes": 16590,
+     "bytes": 15722,
      "quality": 78,
      "size": [
       960,
       540
      ]
     }
+   },
+   "revision": "f8e0f71",
+   "model": {
+    "configuration": "EC-1",
+    "status": "CANDIDATE",
+    "track": "F",
+    "switches": {
+     "eye_mount": "TURRET",
+     "crown_frame": "GIRDER",
+     "collar_legs": "REROUTED",
+     "dust_protection": true,
+     "low_tabs": "RELEASED"
+    },
+    "baseline": "references/baseline_ec1_reconciled_105_viewer"
    }
   },
   "sim-lab": {
@@ -255,7 +325,7 @@
    ],
    "files": {
     "engineering-480.webp": {
-     "bytes": 8064,
+     "bytes": 7482,
      "quality": 78,
      "size": [
       480,
@@ -263,13 +333,27 @@
      ]
     },
     "engineering-960.webp": {
-     "bytes": 27262,
+     "bytes": 26038,
      "quality": 78,
      "size": [
       960,
       540
      ]
     }
+   },
+   "revision": "f8e0f71",
+   "model": {
+    "configuration": "EC-1",
+    "status": "CANDIDATE",
+    "track": "F",
+    "switches": {
+     "eye_mount": "TURRET",
+     "crown_frame": "GIRDER",
+     "collar_legs": "REROUTED",
+     "dust_protection": true,
+     "low_tabs": "RELEASED"
+    },
+    "baseline": "references/baseline_ec1_reconciled_105_viewer"
    }
   },
   "sim-fusion": {
@@ -525,7 +609,7 @@
    ],
    "files": {
     "sim-protection-480.webp": {
-     "bytes": 4986,
+     "bytes": 5116,
      "quality": 78,
      "size": [
       480,
@@ -533,14 +617,15 @@
      ]
     },
     "sim-protection-960.webp": {
-     "bytes": 11782,
+     "bytes": 11568,
      "quality": 78,
      "size": [
       960,
       540
      ]
     }
-   }
+   },
+   "revision": "f8e0f71"
   }
  }
 }
