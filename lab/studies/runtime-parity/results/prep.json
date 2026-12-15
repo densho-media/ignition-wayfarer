@@ -1,0 +1,31 @@
+{
+ "inputs": {
+  "wayfarer_docked.glb": "0176ade6a77e49b0973a1a531ba1bb553b5c0c2368ae64e1c9db9ed9c2aa4b1a",
+  "manifest_docked.json": "08d56694415866e2013322b81d8d89bbd1195136eb2670fc99df02de2a3d0ad5",
+  "wf_sim_rig.json": "b261db174faad5dee41954e17d1af948f7b5caa5391e26d3f313ddea6bcbf635",
+  "newcomer.glb": "186c37a23de1dbbe60859ab9b8fc8f2b9bea2ef89eb7f9d39875929321c43fcf",
+  "manifest_git_revision": null,
+  "manifest_triangles": 1856870
+ },
+ "lamps": 235,
+ "doors": 9,
+ "tool": "@gltf-transform/cli@4.2.1",
+ "files": {
+  "assets/docked-meshopt.glb": 15524316,
+  "assets/lights.json": 18652,
+  "assets/newcomer.glb": 5304916,
+  "assets/ring.json": 36656,
+  "index.html": 3088,
+  "slice.js": 18577,
+  "vendor/three/LICENSE": 1081,
+  "vendor/three/addons/controls/OrbitControls.js": 32134,
+  "vendor/three/addons/environments/RoomEnvironment.js": 3606,
+  "vendor/three/addons/libs/meshopt_decoder.module.js": 24850,
+  "vendor/three/addons/loaders/DRACOLoader.js": 13699,
+  "vendor/three/addons/loaders/GLTFLoader.js": 110273,
+  "vendor/three/addons/utils/BufferGeometryUtils.js": 31768,
+  "vendor/three/draco/draco_decoder.wasm": 192420,
+  "vendor/three/draco/draco_wasm_wrapper.js": 58456,
+  "vendor/three/three.module.min.js": 691648
+ }
+}

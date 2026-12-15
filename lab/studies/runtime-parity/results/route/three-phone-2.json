@@ -1,0 +1,326 @@
+{
+ "tag": "three-phone-2",
+ "engine": "three",
+ "profile": "phone",
+ "cpu_throttle": 1,
+ "route": {
+  "approach_s": 7,
+  "open_wait_s": 2.5,
+  "through_s": 8
+ },
+ "preroll_s": 24,
+ "date": "2026-12-15T08:04:47.152Z",
+ "class": "SW+EMU",
+ "url": "/slice/index.html",
+ "control_s": 2.384,
+ "slice": {
+  "load_ms": 504,
+  "ready_ms": 626,
+  "error": null,
+  "missing_leaves": []
+ },
+ "bytes_before_control": 21764542,
+ "use_label": "Use · open door",
+ "use_tapped": true,
+ "scale": {
+  "start": 0.3541666666666667,
+  "end": 0.35
+ },
+ "frames": {
+  "approach": {
+   "n": 34,
+   "p50_ms": 316.6,
+   "p95_ms": 383.4,
+   "max_ms": 450.1,
+   "fps_mean": 3.28
+  },
+  "door": {
+   "n": 23,
+   "p50_ms": 366.7,
+   "p95_ms": 500,
+   "max_ms": 500,
+   "fps_mean": 2.61
+  },
+  "through": {
+   "n": 36,
+   "p50_ms": 299.9,
+   "p95_ms": 350.1,
+   "max_ms": 366.6,
+   "fps_mean": 3.38
+  },
+  "route": {
+   "n": 93,
+   "p50_ms": 316.6,
+   "p95_ms": 466.6,
+   "max_ms": 500,
+   "fps_mean": 3.12
+  }
+ },
+ "stopped_at_door_z_m": 2.59,
+ "through_door": true,
+ "end_walk": {
+  "x": 63.28,
+  "y": 25.77,
+  "z": 8.91,
+  "speed": 2.4,
+  "clip": "run",
+  "zone": "RING_A"
+ },
+ "runtime_info": {
+  "calls": 303,
+  "triangles": 590241,
+  "geometries": 303,
+  "textures": 11,
+  "programs": 10
+ },
+ "track": [
+  {
+   "t_s": 26.55,
+   "phase": "spawn",
+   "walk": {
+    "x": 63.28,
+    "y": 27.24,
+    "z": -1.12,
+    "speed": 0,
+    "clip": "idle"
+   },
+   "scale": 0.4166666666666667
+  },
+  {
+   "t_s": 31.97,
+   "phase": "approach",
+   "walk": {
+    "x": 63.28,
+    "y": 27.24,
+    "z": -1.12,
+    "speed": 0,
+    "clip": "idle"
+   },
+   "scale": 0.3541666666666667
+  },
+  {
+   "t_s": 33.14,
+   "phase": "approach",
+   "walk": {
+    "x": 63.28,
+    "y": 27.26,
+    "z": 0.08,
+    "speed": 2.4,
+    "clip": "run"
+   },
+   "scale": 0.35
+  },
+  {
+   "t_s": 34.42,
+   "phase": "approach",
+   "walk": {
+    "x": 63.28,
+    "y": 27.26,
+    "z": 0.08,
+    "speed": 2.4,
+    "clip": "run"
+   },
+   "scale": 0.35
+  },
+  {
+   "t_s": 35.71,
+   "phase": "approach",
+   "walk": {
+    "x": 63.28,
+    "y": 27.26,
+    "z": 0.08,
+    "speed": 2.4,
+    "clip": "run"
+   },
+   "scale": 0.35
+  },
+  {
+   "t_s": 36.75,
+   "phase": "approach",
+   "walk": {
+    "x": 63.28,
+    "y": 27.14,
+    "z": 2.59,
+    "speed": 1.17,
+    "clip": "walk"
+   },
+   "scale": 0.35
+  },
+  {
+   "t_s": 39.3,
+   "phase": "at_door",
+   "walk": {
+    "x": 63.28,
+    "y": 27.14,
+    "z": 2.59,
+    "speed": 1.17,
+    "clip": "walk"
+   },
+   "scale": 0.35
+  },
+  {
+   "t_s": 48.12,
+   "phase": "opened",
+   "walk": {
+    "x": 63.28,
+    "y": 27.14,
+    "z": 2.59,
+    "speed": 0,
+    "clip": "idle"
+   },
+   "scale": 0.35
+  },
+  {
+   "t_s": 51.36,
+   "phase": "through",
+   "walk": {
+    "x": 63.28,
+    "y": 27.14,
+    "z": 2.59,
+    "speed": 0,
+    "clip": "idle"
+   },
+   "scale": 0.35
+  },
+  {
+   "t_s": 52.57,
+   "phase": "through",
+   "walk": {
+    "x": 63.28,
+    "y": 27,
+    "z": 3.79,
+    "speed": 2.4,
+    "clip": "run"
+   },
+   "scale": 0.35
+  },
+  {
+   "t_s": 53.74,
+   "phase": "through",
+   "walk": {
+    "x": 63.28,
+    "y": 27,
+    "z": 3.79,
+    "speed": 2.4,
+    "clip": "run"
+   },
+   "scale": 0.35
+  },
+  {
+   "t_s": 54.81,
+   "phase": "through",
+   "walk": {
+    "x": 63.28,
+    "y": 27,
+    "z": 3.79,
+    "speed": 2.4,
+    "clip": "run"
+   },
+   "scale": 0.35
+  },
+  {
+   "t_s": 55.92,
+   "phase": "through",
+   "walk": {
+    "x": 63.28,
+    "y": 26.51,
+    "z": 6.38,
+    "speed": 2.4,
+    "clip": "run"
+   },
+   "scale": 0.35
+  },
+  {
+   "t_s": 57.13,
+   "phase": "through",
+   "walk": {
+    "x": 63.28,
+    "y": 26.51,
+    "z": 6.38,
+    "speed": 2.4,
+    "clip": "run"
+   },
+   "scale": 0.35
+  },
+  {
+   "t_s": 58.76,
+   "phase": "through",
+   "walk": {
+    "x": 63.28,
+    "y": 25.77,
+    "z": 8.91,
+    "speed": 2.4,
+    "clip": "run"
+   },
+   "scale": 0.35
+  }
+ ],
+ "js_heap_used": 27541640,
+ "pss_bytes": {
+  "browser": 46468096,
+  "zygote": 24945664,
+  "gpu-process": 174866432,
+  "utility": 27845632,
+  "renderer": 205982720
+ },
+ "pss_total": 480108544,
+ "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+ "requests": [
+  {
+   "url": "/slice/index.html",
+   "body": 3088
+  },
+  {
+   "url": "/slice/slice.js",
+   "body": 18577
+  },
+  {
+   "url": "/slice/vendor/three/addons/libs/meshopt_decoder.module.js",
+   "body": 24850
+  },
+  {
+   "url": "/slice/vendor/three/addons/loaders/GLTFLoader.js",
+   "body": 110273
+  },
+  {
+   "url": "/slice/vendor/three/addons/utils/BufferGeometryUtils.js",
+   "body": 31768
+  },
+  {
+   "url": "/slice/vendor/three/three.module.min.js",
+   "body": 691648
+  },
+  {
+   "url": "/slice/assets/ring.json",
+   "body": 36656
+  },
+  {
+   "url": "/slice/assets/lights.json",
+   "body": 18652
+  },
+  {
+   "url": "/slice/assets/newcomer.glb",
+   "body": 5304916
+  },
+  {
+   "url": "blob:/730b0aa2-bbe6-4ac7-b2f0-98844d5ce3ef",
+   "body": -67
+  },
+  {
+   "url": "blob:/796f75eb-13b1-475a-a51d-aa61918aeaef",
+   "body": -67
+  },
+  {
+   "url": "blob:/41acba96-1347-4abe-bb67-821998561e94",
+   "body": -68
+  },
+  {
+   "url": "/slice/assets/docked-meshopt.glb",
+   "body": 15524316
+  }
+ ],
+ "bytes_total": 21764542,
+ "ready_line_s": null,
+ "errors": [],
+ "wall_s": 61.815
+}
