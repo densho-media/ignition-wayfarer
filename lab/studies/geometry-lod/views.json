@@ -1,0 +1,12 @@
+{
+  "fov_deg": 70,
+  "views": [
+    {"id": "exterior_near", "eye": [30, 22, 62], "target": [0, 0, 0]},
+    {"id": "exterior_far", "eye": [300, 140, -260], "target": [0, 0, 0]},
+    {"id": "habitat_near", "eye": [92, 18, 58], "target": [66, 0, 0]},
+    {"id": "habitat_far", "eye": [216, 80, 180], "target": [66, 0, 0]},
+    {"id": "interior_near", "eye": [63.15, -26.4, 0], "target": [63.15, -25.4, 8], "lamp": true},
+    {"id": "interior_far", "eye": [62.0, 0.0, 0.0], "target": [101.0, 0.0, 0.0], "lamp": true}
+  ],
+  "dolly": {"target": [0, 0, 0], "eye_dir": [300, 140, -260], "near_m": 60, "far_m": 1500, "steps": 24}
+}
