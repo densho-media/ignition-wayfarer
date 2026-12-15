@@ -126,7 +126,10 @@ Each command prints short JSON:
 python3 tools/workflow.py checks [paths] [--base REV] [--run]
                                                      # what a change selects: tests, build target, inspection groups, Godot checks, with reasons; --run runs the tests,
                                                      # the changed modules' own tests (tests/test_<module>.py) dispatched first with their verdict printed as
-                                                     # soon as they end, then the rest in the same run; a file edited during the run voids it and reruns once
+                                                     # soon as they end, then the rest in the same run; a file edited during the run voids it and reruns once.
+                                                     # The web job's untracked output trees (_site/ with viewer/build.json, _characters/ with characters.json)
+                                                     # are generated, not inputs: they neither widen the selection nor void a run (generated_outputs_skipped);
+                                                     # such a folder without its manifest or with a tracked file still counts as an unplaced change
 python3 tools/workflow.py pipeline --quick [--target T|auto] [--tests auto|all|none] [--inspect auto|all|none|<groups>] [--quality draft|material|review|look] [--expect PREFIX...]
                                                      # the modeling loop: spec -> selected tests -> build -> [scoped inspection] -> fingerprint diff -> draft COAST previews
 python3 tools/workflow.py pipeline [--target T] [--previews auto|none|<preset>...] [--quality Q] [--expect PREFIX...]

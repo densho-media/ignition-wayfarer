@@ -58,10 +58,28 @@ NEIGHBOURS = {'drive': {'hull'}, 'rotation': {'hull', 'route'}, 'thermal': {'hul
 DOC_SUFFIXES = {'.md', '.txt', '.svg', '.png', '.jpg', '.webp', '.csv'}
 
 
+GENERATED_OUTPUT_MANIFESTS = {'_site': 'viewer/build.json', '_characters': 'characters.json'}
+
+
+def generated_outputs(root=ROOT):
+    """The web job's output trees (web-explorer.yml: `workflow.py web --out _site`, `workflow.py play-characters --out _characters`)
+    present in the working tree as generated: untracked as a whole and holding their producer's manifest. A tree without it stays an
+    unplaced change."""
+    tracked = lambda d: subprocess.check_output(['git', '-C', str(root), 'ls-files', '--', d], text=True).strip()
+    return sorted(d for d, manifest in GENERATED_OUTPUT_MANIFESTS.items() if (Path(root)/d/manifest).is_file() and not tracked(d))
+
+
+def untracked_inputs(root=ROOT):
+    """Untracked files (not ignored) outside the generated output trees."""
+    outputs = {Path(d) for d in generated_outputs(root)}
+    untracked = subprocess.check_output(['git', '-C', str(root), 'ls-files', '--others', '--exclude-standard', '-z'], text=True).split('\0')
+    return [rel for rel in untracked if rel and not outputs & {*Path(rel).parents}]
+
+
 def changed_paths(root=ROOT, base='HEAD'):
-    """Paths changed in the working tree against `base`, plus untracked files (not ignored)."""
-    git = lambda *a: subprocess.check_output(['git', '-C', str(root), *a], text=True).splitlines()
-    return sorted({*git('diff', '--name-only', base), *git('ls-files', '--others', '--exclude-standard')})
+    """Paths changed in the working tree against `base`, plus untracked inputs."""
+    tracked_changes = subprocess.check_output(['git', '-C', str(root), 'diff', '--name-only', base], text=True).splitlines()
+    return sorted({*tracked_changes, *untracked_inputs(root)})
 
 
 def modules(root=ROOT):
@@ -205,7 +223,8 @@ def material_targets(root, base='HEAD'):
 
 
 def plan(root=ROOT, paths=None, base='HEAD'):
-    root = Path(root).resolve(); paths = changed_paths(root, base) if paths is None else list(paths)
+    root = Path(root).resolve(); skipped_outputs = generated_outputs(root) if paths is None else []
+    paths = changed_paths(root, base) if paths is None else list(paths)
     g = graph(root); reverse = defaultdict(set)
     for p, ds in g.items():
         for d in ds:
@@ -327,7 +346,7 @@ def plan(root=ROOT, paths=None, base='HEAD'):
     runtime = godot_checks(root, godot_changed) if godot_changed else []
     export_inputs = target is not None
     return {
-        'changed': paths, 'reasons': reasons, 'widened_by': sorted(widen),
+        'changed': paths, 'generated_outputs_skipped': skipped_outputs, 'reasons': reasons, 'widened_by': sorted(widen),
         'tests': sorted(t.stem for t in selected), 'tests_total': len(tests),
         'build_target': target, 'inspect_groups': sorted(groups) if target and not (table_targets and target != 'all') else [],
         'runtime_checks': runtime,
@@ -390,15 +409,16 @@ def own_tests(result):
 
 
 def tree_identity(root):
-    """What the tests can read that a developer edits: HEAD, the working-tree diff against it and the untracked files. Ignored files
-    (runs/, caches) are left out, as changed_paths leaves them out. Changes whenever a tracked or untracked file changes."""
+    """What the tests can read that a developer edits: HEAD, the working-tree diff against it and the untracked inputs. Ignored files
+    (runs/, caches) and generated output trees are left out, as changed_paths leaves them out. Changes whenever a tracked file or an
+    untracked input changes."""
     git = lambda *a: subprocess.check_output(['git', '-C', str(root), *a])
     import hashlib
     h = hashlib.sha256(git('rev-parse', 'HEAD') + git('diff', '--binary', 'HEAD'))
-    for rel in sorted(git('ls-files', '-o', '--exclude-standard', '-z').split(b'\0')):
-        f = Path(root)/rel.decode()
-        if rel and f.is_file():
-            h.update(rel + b'\0' + hashlib.sha256(f.read_bytes()).digest())
+    for rel in sorted(untracked_inputs(root)):
+        f = Path(root)/rel
+        if f.is_file():
+            h.update(rel.encode() + b'\0' + hashlib.sha256(f.read_bytes()).digest())
     return h.hexdigest()
 
 
