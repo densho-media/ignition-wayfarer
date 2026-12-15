@@ -1,0 +1,18 @@
+{
+ "core": "walk-5fdf7f4af4ef.pck",
+ "packs_dir": "/home/user/pd/empty",
+ "checks": {
+  "walk": {
+   "result": "FAIL",
+   "seconds": 3.5,
+   "warnings_or_errors": 12,
+   "packs_mounted": 0
+  },
+  "locomotion": {
+   "result": "FAIL",
+   "seconds": 1.4,
+   "warnings_or_errors": 12,
+   "packs_mounted": 0
+  }
+ }
+}

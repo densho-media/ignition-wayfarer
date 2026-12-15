@@ -1,0 +1,218 @@
+{
+ "tag": "split-drone-2",
+ "path": "drone",
+ "date": "2026-12-15T08:36:38.097Z",
+ "class": "EMU+SW",
+ "profile": "phone 844x390 DPR 3, touch",
+ "base": "http://127.0.0.1:8766/ignition-wayfarer/",
+ "cold": {
+  "visit": "cold",
+  "entry": "walk-ee3163529942.html",
+  "engine_s": 1.498,
+  "ready_s": 6.037,
+  "control_s": 7.766,
+  "wire_to_control_mb": 74.4,
+  "files_to_control": {
+   "release.json": 0.09,
+   "engine-d85698ef7ee6.js": 0.28,
+   "walk-ee3163529942.pck": 6.12,
+   "engine-d85698ef7ee6.wasm": 39.51,
+   "interior-8ed11a55b484.pck": 3.91,
+   "ship-6e05d278be99.pck": 24.4
+  },
+  "served_from_cache": 0,
+  "memory_at_control": {
+   "total_mb": 1040,
+   "renderer_mb": 511
+  },
+  "outside_s": 15.457,
+  "outside_wire_mb": 8.68,
+  "outside_control_s": 21.34,
+  "drone_control_s": 4.884,
+  "drone_released_s": 2.432,
+  "memory_drone": {
+   "total_mb": 1161,
+   "renderer_mb": 575
+  },
+  "packs": [
+   {
+    "at_s": 1.882,
+    "bytes": 3909192,
+    "fetch_ms": 668,
+    "file": "interior-8ed11a55b484.pck",
+    "mount_ms": 1,
+    "ok": true,
+    "pack": "interior"
+   },
+   {
+    "at_s": 4.719,
+    "bytes": 24395184,
+    "fetch_ms": 3499,
+    "file": "ship-6e05d278be99.pck",
+    "mount_ms": 1,
+    "ok": true,
+    "pack": "ship"
+   },
+   {
+    "at_s": 4.769,
+    "ms": 3561,
+    "perspective": "interior"
+   },
+   {
+    "at_s": 35.382,
+    "bytes": 8676760,
+    "fetch_ms": 13165,
+    "file": "eva-7133fddbfeff.pck",
+    "mount_ms": 1,
+    "ok": true,
+    "pack": "eva"
+   }
+  ],
+  "session": {
+   "loads": [
+    {
+     "ms": 46,
+     "reused": false,
+     "what": "manifest"
+    },
+    {
+     "ms": 320,
+     "reused": false,
+     "what": "ship"
+    },
+    {
+     "ms": 0,
+     "reused": true,
+     "what": "ship"
+    },
+    {
+     "ms": 0,
+     "reused": true,
+     "what": "manifest"
+    }
+   ],
+   "switches": [
+    {
+     "clock_s": 14.18,
+     "from": "interior",
+     "ms": 13802,
+     "to": "exterior"
+    }
+   ],
+   "place": {
+    "assembly": "SERVICE",
+    "clock_s": 18.45,
+    "distance_m": 3.18,
+    "id": "Ext_EVA_Standoff_Forward_20",
+    "node": "WF_d8b8fbba94aa11be",
+    "perspective": "exterior",
+    "zone": "EXTERIOR"
+   }
+  },
+  "wire_total_mb": 83.08
+ },
+ "after_leave": {
+  "total_mb": 349,
+  "renderer_mb": 131
+ },
+ "repeat": {
+  "visit": "repeat",
+  "entry": "walk-ee3163529942.html",
+  "engine_s": 1.385,
+  "ready_s": 4.395,
+  "control_s": 6.995,
+  "wire_to_control_mb": 0,
+  "files_to_control": {},
+  "served_from_cache": 1,
+  "memory_at_control": {
+   "total_mb": 986,
+   "renderer_mb": 493
+  },
+  "outside_s": 13.341,
+  "outside_wire_mb": 0,
+  "outside_control_s": 17.646,
+  "drone_control_s": 5.087,
+  "drone_released_s": 2.505,
+  "memory_drone": {
+   "total_mb": 1124,
+   "renderer_mb": 575
+  },
+  "packs": [
+   {
+    "at_s": 1.767,
+    "bytes": 3909192,
+    "fetch_ms": 641,
+    "file": "interior-8ed11a55b484.pck",
+    "mount_ms": 1,
+    "ok": true,
+    "pack": "interior"
+   },
+   {
+    "at_s": 3.105,
+    "bytes": 24395184,
+    "fetch_ms": 1971,
+    "file": "ship-6e05d278be99.pck",
+    "mount_ms": 1,
+    "ok": true,
+    "pack": "ship"
+   },
+   {
+    "at_s": 3.153,
+    "ms": 2033,
+    "perspective": "interior"
+   },
+   {
+    "at_s": 23.083,
+    "bytes": 8676760,
+    "fetch_ms": 9746,
+    "file": "eva-7133fddbfeff.pck",
+    "mount_ms": 1,
+    "ok": true,
+    "pack": "eva"
+   }
+  ],
+  "session": {
+   "loads": [
+    {
+     "ms": 48,
+     "reused": false,
+     "what": "manifest"
+    },
+    {
+     "ms": 297,
+     "reused": false,
+     "what": "ship"
+    },
+    {
+     "ms": 0,
+     "reused": true,
+     "what": "ship"
+    },
+    {
+     "ms": 0,
+     "reused": true,
+     "what": "manifest"
+    }
+   ],
+   "switches": [
+    {
+     "clock_s": 28.71,
+     "from": "interior",
+     "ms": 10399,
+     "to": "exterior"
+    }
+   ],
+   "place": {
+    "assembly": "SERVICE",
+    "clock_s": 32.98,
+    "distance_m": 3.18,
+    "id": "Ext_EVA_Standoff_Forward_20",
+    "node": "WF_d8b8fbba94aa11be",
+    "perspective": "exterior",
+    "zone": "EXTERIOR"
+   }
+  },
+  "wire_total_mb": 0
+ },
+ "console_errors": []
+}

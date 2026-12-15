@@ -1,0 +1,81 @@
+{
+ "tag": "edited",
+ "groups": {
+  "ship": [
+   "res://generated/wayfarer_docked.glb"
+  ],
+  "interior": [
+   "res://generated/characters/newcomer.glb",
+   "res://generated/characters/newcomer_brown_eye.png",
+   "res://generated/characters/newcomer_eyebrow001.png",
+   "res://generated/characters/newcomer_eyelashes01.png"
+  ],
+  "eva": [
+   "res://generated/characters/eva_drone.glb",
+   "res://generated/characters/eva_instructor.glb",
+   "res://generated/characters/eva_instructor_brown_eye.png",
+   "res://generated/characters/eva_instructor_eyebrow001.png",
+   "res://generated/characters/eva_instructor_eyelashes01.png"
+  ]
+ },
+ "unassigned_characters": [],
+ "ship_import": [],
+ "edit_script": true,
+ "core": {
+  "file": "walk-a7ac4036f54f.pck",
+  "bytes": 6118568
+ },
+ "engine": {
+  "js": "engine-d85698ef7ee6.js",
+  "wasm": "engine-d85698ef7ee6.wasm"
+ },
+ "packs": {
+  "ship": {
+   "file": "ship-6e05d278be99.pck",
+   "bytes": 24395184,
+   "uids": {
+    "uid://becrb7h8kr2qv": "res://generated/wayfarer_docked.glb"
+   }
+  },
+  "interior": {
+   "file": "interior-8ed11a55b484.pck",
+   "bytes": 3909192,
+   "uids": {
+    "uid://bqrpeqsi5dml4": "res://generated/characters/newcomer.glb",
+    "uid://iywymoxys8mo": "res://generated/characters/newcomer_brown_eye.png",
+    "uid://on1j1uulhi4i": "res://generated/characters/newcomer_eyebrow001.png",
+    "uid://dcal27urc8fm6": "res://generated/characters/newcomer_eyelashes01.png"
+   }
+  },
+  "eva": {
+   "file": "eva-7133fddbfeff.pck",
+   "bytes": 8676760,
+   "uids": {
+    "uid://db5wl0uwj1u71": "res://generated/characters/eva_drone.glb",
+    "uid://c1ob1b7iaqnd5": "res://generated/characters/eva_instructor.glb",
+    "uid://cos8xgdmy126q": "res://generated/characters/eva_instructor_brown_eye.png",
+    "uid://dtt6kvyb0tnv0": "res://generated/characters/eva_instructor_eyebrow001.png",
+    "uid://o8vfeh86kp2i": "res://generated/characters/eva_instructor_eyelashes01.png"
+   }
+  }
+ },
+ "entry": "walk-a7ac4036f54f.html",
+ "contents": {
+  "core": {
+   "files": 179,
+   "bytes": 6103917
+  },
+  "ship": {
+   "files": 2,
+   "bytes": 24394841
+  },
+  "interior": {
+   "files": 8,
+   "bytes": 3908114
+  },
+  "eva": {
+   "files": 10,
+   "bytes": 8675425
+  }
+ }
+}
