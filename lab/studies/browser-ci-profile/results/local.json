@@ -1,0 +1,4074 @@
+{
+ "class": "LOCAL EMU+SW: Claude cloud container, 4 vCPU Intel Xeon 2.3 GHz, Google Chrome for Testing 158.0.8127.88 (the CI runners run Google Chrome 158.0.8127.88), SwiftShader",
+ "runs": {
+  "equivalence-baseline": {
+   "part": "equivalence",
+   "variant": "baseline",
+   "result": "PASS",
+   "seconds": 567,
+   "passed": 2,
+   "checks_total": 2,
+   "failed": [],
+   "time_by_kind_s": {
+    "sleep": 10.0
+   },
+   "raf": null
+  },
+  "keybreak-main-play-baseline": {
+   "part": "main-play",
+   "variant": "baseline",
+   "result": "FAIL",
+   "seconds": 2108,
+   "passed": 26,
+   "checks_total": 34,
+   "failed": [
+    "controls: the setup takes the chosen keys and closes",
+    "play: interior: the trainee stands on ring A at about 0.5 g as the newcomer model",
+    "play: interior: the trainee walks on the chosen Move forward (\u2191) with the walk clip",
+    "play: interior: the chosen Jump (Space) jumps once and the trainee lands",
+    "controls: the Controls menu changes Move forward to W and it works at once",
+    "controls: the changed key is in the browser storage at once",
+    "controls: after a reload the same profile keeps W and asks nothing",
+    "controls: Explore Exterior reuses the shared moves and asks only what it adds"
+   ],
+   "time_by_kind_s": {
+    "wait": 1998.2,
+    "sleep": 29.0,
+    "screenshot": 7.5,
+    "input": 37.8
+   },
+   "raf": {
+    "fps": 4.5,
+    "p95_ms": 283.3,
+    "frames": 36
+   }
+  },
+  "keybreak-main-play-pixels-half": {
+   "part": "main-play",
+   "variant": "pixels-half",
+   "result": "FAIL",
+   "seconds": 2064,
+   "passed": 26,
+   "checks_total": 34,
+   "failed": [
+    "controls: the setup takes the chosen keys and closes",
+    "play: interior: the trainee stands on ring A at about 0.5 g as the newcomer model",
+    "play: interior: the trainee walks on the chosen Move forward (\u2191) with the walk clip",
+    "play: interior: the chosen Jump (Space) jumps once and the trainee lands",
+    "controls: the Controls menu changes Move forward to W and it works at once",
+    "controls: the changed key is in the browser storage at once",
+    "controls: after a reload the same profile keeps W and asks nothing",
+    "controls: Explore Exterior reuses the shared moves and asks only what it adds"
+   ],
+   "time_by_kind_s": {
+    "wait": 1985.6,
+    "sleep": 29.0,
+    "screenshot": 3.8,
+    "input": 20.4
+   },
+   "raf": {
+    "fps": 10,
+    "p95_ms": 133.3,
+    "frames": 81
+   }
+  },
+  "main-play-baseline": {
+   "part": "main-play",
+   "variant": "baseline",
+   "result": "PASS",
+   "seconds": 190,
+   "passed": 34,
+   "checks_total": 34,
+   "failed": [],
+   "time_by_kind_s": {
+    "wait": 90.6,
+    "sleep": 29.0,
+    "screenshot": 10.1,
+    "input": 26.1
+   },
+   "raf": {
+    "fps": 2.3,
+    "p95_ms": 616.6,
+    "frames": 19
+   }
+  },
+  "main-play-pixels-half": {
+   "part": "main-play",
+   "variant": "pixels-half",
+   "result": "PASS",
+   "seconds": 143,
+   "passed": 34,
+   "checks_total": 34,
+   "failed": [],
+   "time_by_kind_s": {
+    "wait": 71.0,
+    "sleep": 29.0,
+    "screenshot": 4.6,
+    "input": 14.3
+   },
+   "raf": {
+    "fps": 4.7,
+    "p95_ms": 333.3,
+    "frames": 38
+   }
+  },
+  "main-viewer-baseline": {
+   "part": "main-viewer",
+   "variant": "baseline",
+   "result": "PASS",
+   "seconds": 332,
+   "passed": 76,
+   "checks_total": 76,
+   "failed": [],
+   "time_by_kind_s": {
+    "wait": 54.6,
+    "sleep": 86.6,
+    "screenshot": 36.3,
+    "input": 59.1,
+    "frames": 39.4
+   },
+   "raf": null
+  },
+  "main-viewer-pixels-half": {
+   "part": "main-viewer",
+   "variant": "pixels-half",
+   "result": "PASS",
+   "seconds": 276,
+   "passed": 76,
+   "checks_total": 76,
+   "failed": [],
+   "time_by_kind_s": {
+    "wait": 41.4,
+    "sleep": 86.6,
+    "screenshot": 29.9,
+    "input": 41.3,
+    "frames": 24.2
+   },
+   "raf": null
+  },
+  "r2-walk-baseline": {
+   "part": "walk",
+   "variant": "baseline",
+   "result": "PASS",
+   "seconds": 237,
+   "passed": 22,
+   "checks_total": 22,
+   "failed": [],
+   "time_by_kind_s": {
+    "sleep": 15.0,
+    "input": 53.7,
+    "frames": 49.0,
+    "screenshot": 15.2,
+    "wait": 0.0
+   },
+   "raf": null
+  },
+  "touchbreak-walk-baseline": {
+   "part": "walk",
+   "variant": "baseline",
+   "result": "FAIL",
+   "seconds": 117,
+   "passed": 1,
+   "checks_total": 2,
+   "failed": [
+    "touch walk: welcome completed by a tap"
+   ],
+   "time_by_kind_s": {
+    "sleep": 3.0,
+    "input": 6.2,
+    "frames": 5.7
+   },
+   "raf": null
+  },
+  "touchbreak-walk-pixels-1x": {
+   "part": "walk",
+   "variant": "pixels-1x",
+   "result": "FAIL",
+   "seconds": 107,
+   "passed": 1,
+   "checks_total": 2,
+   "failed": [
+    "touch walk: welcome completed by a tap"
+   ],
+   "time_by_kind_s": {
+    "sleep": 3.0,
+    "input": 2.9,
+    "frames": 2.2
+   },
+   "raf": null
+  },
+  "walk-baseline": {
+   "part": "walk",
+   "variant": "baseline",
+   "result": "FAIL",
+   "seconds": 224,
+   "passed": 20,
+   "checks_total": 21,
+   "failed": [
+    "touch walk: phone session"
+   ],
+   "time_by_kind_s": {
+    "sleep": 15.0,
+    "input": 53.3,
+    "frames": 45.6,
+    "screenshot": 13.8
+   },
+   "raf": null
+  },
+  "walk-pixels-1x": {
+   "part": "walk",
+   "variant": "pixels-1x",
+   "result": "PASS",
+   "seconds": 148,
+   "passed": 22,
+   "checks_total": 22,
+   "failed": [],
+   "time_by_kind_s": {
+    "sleep": 15.0,
+    "input": 24.3,
+    "frames": 29.4,
+    "screenshot": 6.4,
+    "wait": 0.0
+   },
+   "raf": null
+  }
+ },
+ "projection": {
+  "walk": {
+   "variant": "pixels-1x",
+   "local_baseline_s": 237.0,
+   "local_runs": 1,
+   "local_variant_s": 148,
+   "fixed_s": 15.0,
+   "frame_bound_ratio": 0.599,
+   "ci_checks_median_s": 976.4,
+   "ci_projected_s": 591,
+   "class": "PROJECTION (local EMU+SW ratio applied to CI medians)"
+  },
+  "main-play": {
+   "variant": "pixels-half",
+   "local_baseline_s": 190.0,
+   "local_runs": 1,
+   "local_variant_s": 143,
+   "fixed_s": 67.0,
+   "frame_bound_ratio": 0.618,
+   "ci_checks_median_s": 1114.2,
+   "ci_projected_s": 714,
+   "class": "PROJECTION (local EMU+SW ratio applied to CI medians)"
+  },
+  "main-viewer": {
+   "variant": "pixels-half",
+   "local_baseline_s": 332.0,
+   "local_runs": 1,
+   "local_variant_s": 276,
+   "fixed_s": 100.0,
+   "frame_bound_ratio": 0.759,
+   "ci_checks_median_s": 848.9,
+   "ci_projected_s": 668,
+   "class": "PROJECTION (local EMU+SW ratio applied to CI medians)"
+  }
+ },
+ "checks": {
+  "equivalence-baseline": [
+   {
+    "check": "play: the walk check passes in the browser as natively",
+    "verdict": "PASS",
+    "seconds": 298.97,
+    "split_s": {
+     "sleep": 5.0
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "play: the EVA Operations check passes in the browser as natively",
+    "verdict": "PASS",
+    "seconds": 268.1,
+    "split_s": {
+     "sleep": 5.0
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   }
+  ],
+  "keybreak-main-play-baseline": [
+   {
+    "check": "start: loads only the page, its stylesheet, the shell script, release.json and its thumbnails",
+    "verdict": "PASS",
+    "seconds": 1.56,
+    "split_s": {
+     "wait": 0.28,
+     "sleep": 1.0
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "start: no canvas or engine initialized",
+    "verdict": "PASS",
+    "seconds": 0.0,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "start: under its transfer budget (code and above-the-fold pictures)",
+    "verdict": "PASS",
+    "seconds": 0.0,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "start: every request served from the project subpath",
+    "verdict": "PASS",
+    "seconds": 0.0,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "switching: Explore Ship opens before the experiences",
+    "verdict": "PASS",
+    "seconds": 5.56,
+    "split_s": {
+     "screenshot": 0.12,
+     "sleep": 2.0,
+     "input": 0.02,
+     "wait": 3.4
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "play launcher: interior loads no engine or pack before Start",
+    "verdict": "PASS",
+    "seconds": 5.55,
+    "split_s": {
+     "input": 1.71,
+     "wait": 0.59,
+     "sleep": 2.0
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "play: interior starts the engine and its own scene",
+    "verdict": "PASS",
+    "seconds": 10.89,
+    "split_s": {
+     "screenshot": 0.12,
+     "input": 0.02,
+     "wait": 6.25,
+     "sleep": 3.0
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "controls: a new browser profile opens the controls setup, Move forward first",
+    "verdict": "PASS",
+    "seconds": 1.76,
+    "split_s": {
+     "wait": 0.31,
+     "screenshot": 1.15
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "controls: the setup takes the chosen keys and closes",
+    "verdict": "FAIL",
+    "seconds": 424.88,
+    "split_s": {
+     "input": 1.9,
+     "wait": 420.99
+    },
+    "waits_timed_out": 4,
+    "waits_timed_out_s": 420.4
+   },
+   {
+    "check": "play: interior: the trainee stands on ring A at about 0.5 g as the newcomer model",
+    "verdict": "FAIL",
+    "seconds": 63.29,
+    "split_s": {
+     "sleep": 3.0,
+     "wait": 60.09
+    },
+    "waits_timed_out": 1,
+    "waits_timed_out_s": 60.1
+   },
+   {
+    "check": "controls: the old default W does not move the trainee",
+    "verdict": "PASS",
+    "seconds": 30.88,
+    "split_s": {
+     "input": 0.25,
+     "wait": 30.11
+    },
+    "waits_timed_out": 1,
+    "waits_timed_out_s": 30.1
+   },
+   {
+    "check": "play: interior: the trainee walks on the chosen Move forward (\u2191) with the walk clip",
+    "verdict": "FAIL",
+    "seconds": 180.6,
+    "split_s": {
+     "input": 0.34,
+     "wait": 180.05
+    },
+    "waits_timed_out": 1,
+    "waits_timed_out_s": 180.1
+   },
+   {
+    "check": "play: interior: the chosen Jump (Space) jumps once and the trainee lands",
+    "verdict": "FAIL",
+    "seconds": 180.84,
+    "split_s": {
+     "wait": 180.16,
+     "input": 0.45
+    },
+    "waits_timed_out": 2,
+    "waits_timed_out_s": 180.2
+   },
+   {
+    "check": "controls: the Controls menu changes Move forward to W and it works at once",
+    "verdict": "FAIL",
+    "seconds": 856.21,
+    "split_s": {
+     "input": 17.48,
+     "wait": 829.39,
+     "screenshot": 0.83
+    },
+    "waits_timed_out": 45,
+    "waits_timed_out_s": 829.4
+   },
+   {
+    "check": "controls: the changed key is in the browser storage at once",
+    "verdict": "FAIL",
+    "seconds": 21.81,
+    "split_s": {
+     "wait": 20.21
+    },
+    "waits_timed_out": 1,
+    "waits_timed_out_s": 20.2
+   },
+   {
+    "check": "controls: after a reload the same profile keeps W and asks nothing",
+    "verdict": "FAIL",
+    "seconds": 250.32,
+    "split_s": {
+     "wait": 242.1,
+     "sleep": 5.0,
+     "input": 0.46
+    },
+    "waits_timed_out": 2,
+    "waits_timed_out_s": 240.6
+   },
+   {
+    "check": "play: interior requested no Explore Ship file",
+    "verdict": "PASS",
+    "seconds": 9.16,
+    "split_s": {
+     "screenshot": 0.94
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "play: interior: every request served from the project subpath",
+    "verdict": "PASS",
+    "seconds": 0.0,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "play: interior: no engine or script errors",
+    "verdict": "PASS",
+    "seconds": 0.0,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "play: Exit from interior returns to its launcher",
+    "verdict": "PASS",
+    "seconds": 1.52,
+    "split_s": {
+     "input": 0.59,
+     "wait": 0.58
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "switching: back on the start page with no canvas or engine left",
+    "verdict": "PASS",
+    "seconds": 2.38,
+    "split_s": {
+     "input": 0.02,
+     "wait": 0.27,
+     "sleep": 2.0
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "play launcher: exterior loads no engine or pack before Start",
+    "verdict": "PASS",
+    "seconds": 0.31,
+    "split_s": {
+     "input": 0.02,
+     "wait": 0.29
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "play: exterior starts the engine and its own scene",
+    "verdict": "PASS",
+    "seconds": 10.04,
+    "split_s": {
+     "screenshot": 0.09,
+     "input": 0.02,
+     "wait": 5.36,
+     "sleep": 3.0
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "controls: Explore Exterior reuses the shared moves and asks only what it adds",
+    "verdict": "FAIL",
+    "seconds": 1.61,
+    "split_s": {
+     "wait": 0.36,
+     "screenshot": 0.98
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "controls: the exterior setup takes the chosen keys",
+    "verdict": "PASS",
+    "seconds": 11.23,
+    "split_s": {
+     "input": 7.88,
+     "wait": 1.67
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "play: exterior starts on the magnetic walkway: both boots attached, suit model, drone docked, tether clipped",
+    "verdict": "PASS",
+    "seconds": 2.81,
+    "split_s": {
+     "sleep": 2.0,
+     "wait": 0.39
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "play: exterior: the astronaut walks on the boots, releases them, thrusts off, releases the drone and hands it control",
+    "verdict": "PASS",
+    "seconds": 21.68,
+    "split_s": {
+     "input": 4.34,
+     "wait": 10.9,
+     "screenshot": 3.41,
+     "sleep": 2.0
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "play: exterior requested no Explore Ship file",
+    "verdict": "PASS",
+    "seconds": 0.48,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "play: exterior: every request served from the project subpath",
+    "verdict": "PASS",
+    "seconds": 0.0,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "play: exterior: no engine or script errors",
+    "verdict": "PASS",
+    "seconds": 0.0,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "play: Exit from exterior returns to its launcher",
+    "verdict": "PASS",
+    "seconds": 2.23,
+    "split_s": {
+     "input": 0.99,
+     "wait": 0.77
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "switching: back on the start page after Explore Exterior with no canvas or engine left",
+    "verdict": "PASS",
+    "seconds": 2.33,
+    "split_s": {
+     "input": 0.0,
+     "wait": 0.27,
+     "sleep": 2.0
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "switching: Explore Ship starts again after the experiences",
+    "verdict": "PASS",
+    "seconds": 2.68,
+    "split_s": {
+     "input": 0.0,
+     "wait": 2.67
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "switching: renderer memory returns to the start-page level after each experience",
+    "verdict": "PASS",
+    "seconds": 4.89,
+    "split_s": {
+     "input": 1.27,
+     "wait": 0.33,
+     "sleep": 2.0
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   }
+  ],
+  "keybreak-main-play-pixels-half": [
+   {
+    "check": "start: loads only the page, its stylesheet, the shell script, release.json and its thumbnails",
+    "verdict": "PASS",
+    "seconds": 1.53,
+    "split_s": {
+     "wait": 0.28,
+     "sleep": 1.0
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "start: no canvas or engine initialized",
+    "verdict": "PASS",
+    "seconds": 0.0,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "start: under its transfer budget (code and above-the-fold pictures)",
+    "verdict": "PASS",
+    "seconds": 0.0,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "start: every request served from the project subpath",
+    "verdict": "PASS",
+    "seconds": 0.0,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "switching: Explore Ship opens before the experiences",
+    "verdict": "PASS",
+    "seconds": 4.39,
+    "split_s": {
+     "screenshot": 0.06,
+     "sleep": 2.0,
+     "input": 0.01,
+     "wait": 2.3
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "play launcher: interior loads no engine or pack before Start",
+    "verdict": "PASS",
+    "seconds": 4.51,
+    "split_s": {
+     "input": 0.82,
+     "wait": 0.64,
+     "sleep": 2.0
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "play: interior starts the engine and its own scene",
+    "verdict": "PASS",
+    "seconds": 8.79,
+    "split_s": {
+     "screenshot": 0.06,
+     "input": 0.02,
+     "wait": 5.11,
+     "sleep": 3.0
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "controls: a new browser profile opens the controls setup, Move forward first",
+    "verdict": "PASS",
+    "seconds": 0.69,
+    "split_s": {
+     "wait": 0.1,
+     "screenshot": 0.49
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "controls: the setup takes the chosen keys and closes",
+    "verdict": "FAIL",
+    "seconds": 423.94,
+    "split_s": {
+     "input": 1.11,
+     "wait": 421.27
+    },
+    "waits_timed_out": 4,
+    "waits_timed_out_s": 420.9
+   },
+   {
+    "check": "play: interior: the trainee stands on ring A at about 0.5 g as the newcomer model",
+    "verdict": "FAIL",
+    "seconds": 63.06,
+    "split_s": {
+     "sleep": 3.0,
+     "wait": 60.05
+    },
+    "waits_timed_out": 1,
+    "waits_timed_out_s": 60.0
+   },
+   {
+    "check": "controls: the old default W does not move the trainee",
+    "verdict": "PASS",
+    "seconds": 30.6,
+    "split_s": {
+     "input": 0.14,
+     "wait": 30.21
+    },
+    "waits_timed_out": 1,
+    "waits_timed_out_s": 30.2
+   },
+   {
+    "check": "play: interior: the trainee walks on the chosen Move forward (\u2191) with the walk clip",
+    "verdict": "FAIL",
+    "seconds": 180.43,
+    "split_s": {
+     "input": 0.23,
+     "wait": 180.09
+    },
+    "waits_timed_out": 1,
+    "waits_timed_out_s": 180.1
+   },
+   {
+    "check": "play: interior: the chosen Jump (Space) jumps once and the trainee lands",
+    "verdict": "FAIL",
+    "seconds": 180.71,
+    "split_s": {
+     "wait": 180.52,
+     "input": 0.14
+    },
+    "waits_timed_out": 2,
+    "waits_timed_out_s": 180.5
+   },
+   {
+    "check": "controls: the Controls menu changes Move forward to W and it works at once",
+    "verdict": "FAIL",
+    "seconds": 840.71,
+    "split_s": {
+     "input": 7.81,
+     "wait": 827.32,
+     "screenshot": 0.44
+    },
+    "waits_timed_out": 45,
+    "waits_timed_out_s": 827.3
+   },
+   {
+    "check": "controls: the changed key is in the browser storage at once",
+    "verdict": "FAIL",
+    "seconds": 20.71,
+    "split_s": {
+     "wait": 20.26
+    },
+    "waits_timed_out": 1,
+    "waits_timed_out_s": 20.3
+   },
+   {
+    "check": "controls: after a reload the same profile keeps W and asks nothing",
+    "verdict": "FAIL",
+    "seconds": 249.65,
+    "split_s": {
+     "wait": 241.75,
+     "sleep": 5.0,
+     "input": 0.14
+    },
+    "waits_timed_out": 2,
+    "waits_timed_out_s": 240.4
+   },
+   {
+    "check": "play: interior requested no Explore Ship file",
+    "verdict": "PASS",
+    "seconds": 8.64,
+    "split_s": {
+     "screenshot": 0.43
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "play: interior: every request served from the project subpath",
+    "verdict": "PASS",
+    "seconds": 0.0,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "play: interior: no engine or script errors",
+    "verdict": "PASS",
+    "seconds": 0.0,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "play: Exit from interior returns to its launcher",
+    "verdict": "PASS",
+    "seconds": 0.87,
+    "split_s": {
+     "input": 0.31,
+     "wait": 0.39
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "switching: back on the start page with no canvas or engine left",
+    "verdict": "PASS",
+    "seconds": 2.39,
+    "split_s": {
+     "input": 0.03,
+     "wait": 0.27,
+     "sleep": 2.0
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "play launcher: exterior loads no engine or pack before Start",
+    "verdict": "PASS",
+    "seconds": 0.31,
+    "split_s": {
+     "input": 0.02,
+     "wait": 0.28
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "play: exterior starts the engine and its own scene",
+    "verdict": "PASS",
+    "seconds": 8.8,
+    "split_s": {
+     "screenshot": 0.06,
+     "input": 0.01,
+     "wait": 4.87,
+     "sleep": 3.0
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "controls: Explore Exterior reuses the shared moves and asks only what it adds",
+    "verdict": "FAIL",
+    "seconds": 0.91,
+    "split_s": {
+     "wait": 0.16,
+     "screenshot": 0.59
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "controls: the exterior setup takes the chosen keys",
+    "verdict": "PASS",
+    "seconds": 8.66,
+    "split_s": {
+     "input": 6.62,
+     "wait": 0.89
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "play: exterior starts on the magnetic walkway: both boots attached, suit model, drone docked, tether clipped",
+    "verdict": "PASS",
+    "seconds": 2.66,
+    "split_s": {
+     "sleep": 2.0,
+     "wait": 0.32
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "play: exterior: the astronaut walks on the boots, releases them, thrusts off, releases the drone and hands it control",
+    "verdict": "PASS",
+    "seconds": 10.39,
+    "split_s": {
+     "input": 1.97,
+     "wait": 4.34,
+     "screenshot": 1.6,
+     "sleep": 2.0
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "play: exterior requested no Explore Ship file",
+    "verdict": "PASS",
+    "seconds": 0.18,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "play: exterior: every request served from the project subpath",
+    "verdict": "PASS",
+    "seconds": 0.0,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "play: exterior: no engine or script errors",
+    "verdict": "PASS",
+    "seconds": 0.0,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "play: Exit from exterior returns to its launcher",
+    "verdict": "PASS",
+    "seconds": 1.31,
+    "split_s": {
+     "input": 0.51,
+     "wait": 0.6
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "switching: back on the start page after Explore Exterior with no canvas or engine left",
+    "verdict": "PASS",
+    "seconds": 2.38,
+    "split_s": {
+     "input": 0.01,
+     "wait": 0.27,
+     "sleep": 2.0
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "switching: Explore Ship starts again after the experiences",
+    "verdict": "PASS",
+    "seconds": 2.31,
+    "split_s": {
+     "input": 0.0,
+     "wait": 2.3
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "switching: renderer memory returns to the start-page level after each experience",
+    "verdict": "PASS",
+    "seconds": 4.5,
+    "split_s": {
+     "input": 0.79,
+     "wait": 0.76,
+     "sleep": 2.0
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   }
+  ],
+  "main-play-baseline": [
+   {
+    "check": "start: loads only the page, its stylesheet, the shell script, release.json and its thumbnails",
+    "verdict": "PASS",
+    "seconds": 1.56,
+    "split_s": {
+     "wait": 0.29,
+     "sleep": 1.0
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "start: no canvas or engine initialized",
+    "verdict": "PASS",
+    "seconds": 0.0,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "start: under its transfer budget (code and above-the-fold pictures)",
+    "verdict": "PASS",
+    "seconds": 0.0,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "start: every request served from the project subpath",
+    "verdict": "PASS",
+    "seconds": 0.0,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "switching: Explore Ship opens before the experiences",
+    "verdict": "PASS",
+    "seconds": 5.33,
+    "split_s": {
+     "screenshot": 0.11,
+     "sleep": 2.0,
+     "input": 0.01,
+     "wait": 3.19
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "play launcher: interior loads no engine or pack before Start",
+    "verdict": "PASS",
+    "seconds": 6.75,
+    "split_s": {
+     "input": 2.05,
+     "wait": 1.21,
+     "sleep": 2.0
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "play: interior starts the engine and its own scene",
+    "verdict": "PASS",
+    "seconds": 10.04,
+    "split_s": {
+     "screenshot": 0.1,
+     "input": 0.02,
+     "wait": 5.64,
+     "sleep": 3.0
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "controls: a new browser profile opens the controls setup, Move forward first",
+    "verdict": "PASS",
+    "seconds": 1.43,
+    "split_s": {
+     "wait": 0.2,
+     "screenshot": 0.99
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "controls: the setup takes the chosen keys and closes",
+    "verdict": "PASS",
+    "seconds": 9.91,
+    "split_s": {
+     "input": 2.33,
+     "wait": 4.92
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "play: interior: the trainee stands on ring A at about 0.5 g as the newcomer model",
+    "verdict": "PASS",
+    "seconds": 4.13,
+    "split_s": {
+     "sleep": 3.0,
+     "wait": 0.59
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "controls: the old default W does not move the trainee",
+    "verdict": "PASS",
+    "seconds": 32.32,
+    "split_s": {
+     "input": 0.85,
+     "wait": 30.4
+    },
+    "waits_timed_out": 1,
+    "waits_timed_out_s": 30.4
+   },
+   {
+    "check": "play: interior: the trainee walks on the chosen Move forward (\u2191) with the walk clip",
+    "verdict": "PASS",
+    "seconds": 4.05,
+    "split_s": {
+     "input": 1.0,
+     "wait": 2.6
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "play: interior: the chosen Jump (Space) jumps once and the trainee lands",
+    "verdict": "PASS",
+    "seconds": 5.79,
+    "split_s": {
+     "wait": 4.69,
+     "input": 0.75
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "controls: the Controls menu changes Move forward to W and it works at once",
+    "verdict": "PASS",
+    "seconds": 14.58,
+    "split_s": {
+     "input": 4.02,
+     "wait": 6.22,
+     "screenshot": 1.54
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "controls: the changed key is in the browser storage at once",
+    "verdict": "PASS",
+    "seconds": 2.54,
+    "split_s": {
+     "wait": 0.46
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "controls: after a reload the same profile keeps W and asks nothing",
+    "verdict": "PASS",
+    "seconds": 15.72,
+    "split_s": {
+     "wait": 6.31,
+     "sleep": 5.0,
+     "input": 0.92
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "play: interior requested no Explore Ship file",
+    "verdict": "PASS",
+    "seconds": 11.01,
+    "split_s": {
+     "screenshot": 2.3
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "play: interior: every request served from the project subpath",
+    "verdict": "PASS",
+    "seconds": 0.0,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "play: interior: no engine or script errors",
+    "verdict": "PASS",
+    "seconds": 0.0,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "play: Exit from interior returns to its launcher",
+    "verdict": "PASS",
+    "seconds": 3.37,
+    "split_s": {
+     "input": 1.55,
+     "wait": 0.73
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "switching: back on the start page with no canvas or engine left",
+    "verdict": "PASS",
+    "seconds": 2.4,
+    "split_s": {
+     "input": 0.02,
+     "wait": 0.3,
+     "sleep": 2.0
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "play launcher: exterior loads no engine or pack before Start",
+    "verdict": "PASS",
+    "seconds": 0.29,
+    "split_s": {
+     "input": 0.01,
+     "wait": 0.28
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "play: exterior starts the engine and its own scene",
+    "verdict": "PASS",
+    "seconds": 10.08,
+    "split_s": {
+     "screenshot": 0.1,
+     "input": 0.01,
+     "wait": 5.29,
+     "sleep": 3.0
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "controls: Explore Exterior reuses the shared moves and asks only what it adds",
+    "verdict": "PASS",
+    "seconds": 1.58,
+    "split_s": {
+     "wait": 0.22,
+     "screenshot": 1.12
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "controls: the exterior setup takes the chosen keys",
+    "verdict": "PASS",
+    "seconds": 8.7,
+    "split_s": {
+     "input": 5.63,
+     "wait": 1.41
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "play: exterior starts on the magnetic walkway: both boots attached, suit model, drone docked, tether clipped",
+    "verdict": "PASS",
+    "seconds": 2.57,
+    "split_s": {
+     "sleep": 2.0,
+     "wait": 0.06
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "play: exterior: the astronaut walks on the boots, releases them, thrusts off, releases the drone and hands it control",
+    "verdict": "PASS",
+    "seconds": 22.41,
+    "split_s": {
+     "input": 4.8,
+     "wait": 10.84,
+     "screenshot": 3.9,
+     "sleep": 2.0
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "play: exterior requested no Explore Ship file",
+    "verdict": "PASS",
+    "seconds": 0.48,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "play: exterior: every request served from the project subpath",
+    "verdict": "PASS",
+    "seconds": 0.0,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "play: exterior: no engine or script errors",
+    "verdict": "PASS",
+    "seconds": 0.0,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "play: Exit from exterior returns to its launcher",
+    "verdict": "PASS",
+    "seconds": 2.02,
+    "split_s": {
+     "input": 0.87,
+     "wait": 0.75
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "switching: back on the start page after Explore Exterior with no canvas or engine left",
+    "verdict": "PASS",
+    "seconds": 2.34,
+    "split_s": {
+     "input": 0.01,
+     "wait": 0.27,
+     "sleep": 2.0
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "switching: Explore Ship starts again after the experiences",
+    "verdict": "PASS",
+    "seconds": 2.73,
+    "split_s": {
+     "input": 0.01,
+     "wait": 2.71
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "switching: renderer memory returns to the start-page level after each experience",
+    "verdict": "PASS",
+    "seconds": 6.0,
+    "split_s": {
+     "input": 1.59,
+     "wait": 1.09,
+     "sleep": 2.0
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   }
+  ],
+  "main-play-pixels-half": [
+   {
+    "check": "start: loads only the page, its stylesheet, the shell script, release.json and its thumbnails",
+    "verdict": "PASS",
+    "seconds": 1.57,
+    "split_s": {
+     "wait": 0.28,
+     "sleep": 1.0
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "start: no canvas or engine initialized",
+    "verdict": "PASS",
+    "seconds": 0.0,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "start: under its transfer budget (code and above-the-fold pictures)",
+    "verdict": "PASS",
+    "seconds": 0.0,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "start: every request served from the project subpath",
+    "verdict": "PASS",
+    "seconds": 0.0,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "switching: Explore Ship opens before the experiences",
+    "verdict": "PASS",
+    "seconds": 4.79,
+    "split_s": {
+     "screenshot": 0.06,
+     "sleep": 2.0,
+     "input": 0.01,
+     "wait": 2.69
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "play launcher: interior loads no engine or pack before Start",
+    "verdict": "PASS",
+    "seconds": 5.6,
+    "split_s": {
+     "input": 0.97,
+     "wait": 1.24,
+     "sleep": 2.0
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "play: interior starts the engine and its own scene",
+    "verdict": "PASS",
+    "seconds": 9.29,
+    "split_s": {
+     "screenshot": 0.07,
+     "input": 0.02,
+     "wait": 5.67,
+     "sleep": 3.0
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "controls: a new browser profile opens the controls setup, Move forward first",
+    "verdict": "PASS",
+    "seconds": 0.77,
+    "split_s": {
+     "wait": 0.1,
+     "screenshot": 0.57
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "controls: the setup takes the chosen keys and closes",
+    "verdict": "PASS",
+    "seconds": 6.72,
+    "split_s": {
+     "input": 1.01,
+     "wait": 3.78
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "play: interior: the trainee stands on ring A at about 0.5 g as the newcomer model",
+    "verdict": "PASS",
+    "seconds": 3.31,
+    "split_s": {
+     "sleep": 3.0,
+     "wait": 0.13
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "controls: the old default W does not move the trainee",
+    "verdict": "PASS",
+    "seconds": 30.94,
+    "split_s": {
+     "input": 0.31,
+     "wait": 30.27
+    },
+    "waits_timed_out": 1,
+    "waits_timed_out_s": 30.3
+   },
+   {
+    "check": "play: interior: the trainee walks on the chosen Move forward (\u2191) with the walk clip",
+    "verdict": "PASS",
+    "seconds": 2.11,
+    "split_s": {
+     "input": 0.33,
+     "wait": 1.61
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "play: interior: the chosen Jump (Space) jumps once and the trainee lands",
+    "verdict": "PASS",
+    "seconds": 2.43,
+    "split_s": {
+     "wait": 1.97,
+     "input": 0.31
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "controls: the Controls menu changes Move forward to W and it works at once",
+    "verdict": "PASS",
+    "seconds": 5.52,
+    "split_s": {
+     "input": 1.25,
+     "wait": 2.24,
+     "screenshot": 0.65
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "controls: the changed key is in the browser storage at once",
+    "verdict": "PASS",
+    "seconds": 1.41,
+    "split_s": {
+     "wait": 0.2
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "controls: after a reload the same profile keeps W and asks nothing",
+    "verdict": "PASS",
+    "seconds": 12.55,
+    "split_s": {
+     "wait": 4.27,
+     "sleep": 5.0,
+     "input": 0.25
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "play: interior requested no Explore Ship file",
+    "verdict": "PASS",
+    "seconds": 9.02,
+    "split_s": {
+     "screenshot": 0.76
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "play: interior: every request served from the project subpath",
+    "verdict": "PASS",
+    "seconds": 0.0,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "play: interior: no engine or script errors",
+    "verdict": "PASS",
+    "seconds": 0.0,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "play: Exit from interior returns to its launcher",
+    "verdict": "PASS",
+    "seconds": 1.27,
+    "split_s": {
+     "input": 0.62,
+     "wait": 0.27
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "switching: back on the start page with no canvas or engine left",
+    "verdict": "PASS",
+    "seconds": 2.36,
+    "split_s": {
+     "input": 0.03,
+     "wait": 0.26,
+     "sleep": 2.0
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "play launcher: exterior loads no engine or pack before Start",
+    "verdict": "PASS",
+    "seconds": 0.29,
+    "split_s": {
+     "input": 0.01,
+     "wait": 0.27
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "play: exterior starts the engine and its own scene",
+    "verdict": "PASS",
+    "seconds": 9.14,
+    "split_s": {
+     "screenshot": 0.07,
+     "input": 0.01,
+     "wait": 5.18,
+     "sleep": 3.0
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "controls: Explore Exterior reuses the shared moves and asks only what it adds",
+    "verdict": "PASS",
+    "seconds": 0.78,
+    "split_s": {
+     "wait": 0.17,
+     "screenshot": 0.51
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "controls: the exterior setup takes the chosen keys",
+    "verdict": "PASS",
+    "seconds": 7.43,
+    "split_s": {
+     "input": 5.54,
+     "wait": 0.8
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "play: exterior starts on the magnetic walkway: both boots attached, suit model, drone docked, tether clipped",
+    "verdict": "PASS",
+    "seconds": 2.53,
+    "split_s": {
+     "sleep": 2.0,
+     "wait": 0.31
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "play: exterior: the astronaut walks on the boots, releases them, thrusts off, releases the drone and hands it control",
+    "verdict": "PASS",
+    "seconds": 11.3,
+    "split_s": {
+     "input": 2.39,
+     "wait": 4.67,
+     "screenshot": 1.69,
+     "sleep": 2.0
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "play: exterior requested no Explore Ship file",
+    "verdict": "PASS",
+    "seconds": 0.24,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "play: exterior: every request served from the project subpath",
+    "verdict": "PASS",
+    "seconds": 0.0,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "play: exterior: no engine or script errors",
+    "verdict": "PASS",
+    "seconds": 0.0,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "play: Exit from exterior returns to its launcher",
+    "verdict": "PASS",
+    "seconds": 1.39,
+    "split_s": {
+     "input": 0.54,
+     "wait": 0.62
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "switching: back on the start page after Explore Exterior with no canvas or engine left",
+    "verdict": "PASS",
+    "seconds": 2.37,
+    "split_s": {
+     "input": 0.01,
+     "wait": 0.28,
+     "sleep": 2.0
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "switching: Explore Ship starts again after the experiences",
+    "verdict": "PASS",
+    "seconds": 2.57,
+    "split_s": {
+     "input": 0.02,
+     "wait": 2.56
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "switching: renderer memory returns to the start-page level after each experience",
+    "verdict": "PASS",
+    "seconds": 4.88,
+    "split_s": {
+     "input": 0.85,
+     "wait": 0.87,
+     "sleep": 2.0
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   }
+  ],
+  "main-viewer-baseline": [
+   {
+    "check": "start: loads only the page, its stylesheet, the shell script, release.json and its thumbnails",
+    "verdict": "PASS",
+    "seconds": 1.6,
+    "split_s": {
+     "wait": 0.27,
+     "sleep": 1.0
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "start: no canvas or engine initialized",
+    "verdict": "PASS",
+    "seconds": 0.0,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "start: under its transfer budget (code and above-the-fold pictures)",
+    "verdict": "PASS",
+    "seconds": 0.0,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "start: every request served from the project subpath",
+    "verdict": "PASS",
+    "seconds": 0.0,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "viewer: model loaded from the start page link",
+    "verdict": "PASS",
+    "seconds": 8.42,
+    "split_s": {
+     "screenshot": 0.12,
+     "sleep": 2.0,
+     "input": 0.01,
+     "wait": 3.39,
+     "frames": 0.81
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "viewer: every exported mesh node is in the scene",
+    "verdict": "PASS",
+    "seconds": 0.0,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "viewer: assembly groups present",
+    "verdict": "PASS",
+    "seconds": 0.0,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "viewer: whole ship framed on load",
+    "verdict": "PASS",
+    "seconds": 0.0,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "viewer: left drag orbits",
+    "verdict": "PASS",
+    "seconds": 7.45,
+    "split_s": {
+     "screenshot": 1.9,
+     "input": 3.89,
+     "frames": 1.13
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "viewer: wheel zooms in",
+    "verdict": "PASS",
+    "seconds": 2.88,
+    "split_s": {
+     "input": 0.56,
+     "frames": 1.57
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "viewer: right drag pans",
+    "verdict": "PASS",
+    "seconds": 7.59,
+    "split_s": {
+     "input": 5.04,
+     "frames": 1.54
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "viewer: Reset restores the whole-ship view",
+    "verdict": "PASS",
+    "seconds": 3.65,
+    "split_s": {
+     "input": 1.62,
+     "frames": 1.41
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "viewer: side preset frames the ship",
+    "verdict": "PASS",
+    "seconds": 3.81,
+    "split_s": {
+     "input": 1.23,
+     "frames": 1.81
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "viewer: top preset frames the ship",
+    "verdict": "PASS",
+    "seconds": 6.04,
+    "split_s": {
+     "screenshot": 2.37,
+     "input": 1.98,
+     "frames": 0.82
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "viewer: front preset frames the ship",
+    "verdict": "PASS",
+    "seconds": 6.74,
+    "split_s": {
+     "screenshot": 1.64,
+     "input": 1.78,
+     "frames": 2.39
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "viewer: click picks a part and names it",
+    "verdict": "PASS",
+    "seconds": 9.03,
+    "split_s": {
+     "screenshot": 2.25,
+     "input": 3.49,
+     "frames": 2.46
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "viewer: subsystem style draws every mesh in its look",
+    "verdict": "PASS",
+    "seconds": 9.49,
+    "split_s": {
+     "screenshot": 1.65,
+     "input": 2.8,
+     "wait": 2.03,
+     "frames": 1.01
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "viewer: subsystem colours are the exported classification",
+    "verdict": "PASS",
+    "seconds": 1.94,
+    "split_s": {
+     "screenshot": 1.94
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "viewer: engine style draws every mesh in its look",
+    "verdict": "PASS",
+    "seconds": 8.6,
+    "split_s": {
+     "input": 5.11,
+     "wait": 1.14,
+     "frames": 1.65
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "viewer: hybrid style draws every mesh in its look",
+    "verdict": "PASS",
+    "seconds": 6.25,
+    "split_s": {
+     "screenshot": 2.6,
+     "input": 1.65,
+     "wait": 0.65,
+     "frames": 0.76
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "viewer: standard style draws every mesh in its look",
+    "verdict": "PASS",
+    "seconds": 4.9,
+    "split_s": {
+     "input": 1.41,
+     "wait": 0.83,
+     "frames": 0.88
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "viewer: an assembly takes Solid, Hologram, Ghost and Hidden; Show all lifts Hidden",
+    "verdict": "PASS",
+    "seconds": 12.47,
+    "split_s": {
+     "input": 3.37,
+     "wait": 3.57,
+     "frames": 1.5,
+     "screenshot": 2.53
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "viewer: Hybrid click focuses the picked part solid, the rest ghost",
+    "verdict": "PASS",
+    "seconds": 6.46,
+    "split_s": {
+     "input": 4.68,
+     "wait": 0.64,
+     "frames": 0.79
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "viewer: changing the selection keeps unrelated assembly states",
+    "verdict": "PASS",
+    "seconds": 2.99,
+    "split_s": {
+     "screenshot": 2.23
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "viewer: hidden parts never take a pick",
+    "verdict": "PASS",
+    "seconds": 0.45,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "viewer: ghosts never take a pick from a visible subject behind them",
+    "verdict": "PASS",
+    "seconds": 1.98,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "viewer: Reset appearance restores materials, visibility and transforms",
+    "verdict": "PASS",
+    "seconds": 7.86,
+    "split_s": {
+     "input": 4.68,
+     "frames": 0.75
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "viewer: a still page draws at most one frame per 2000 ms (RENDER_BUDGET)",
+    "verdict": "PASS",
+    "seconds": 13.42,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "viewer: no Enter Wayfarer file requested",
+    "verdict": "PASS",
+    "seconds": 0.0,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "viewer: every request served from the project subpath",
+    "verdict": "PASS",
+    "seconds": 0.0,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "viewer: no script errors or WebGL warnings",
+    "verdict": "PASS",
+    "seconds": 0.0,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "viewer: #cam bookmark reopens the camera",
+    "verdict": "PASS",
+    "seconds": 6.72,
+    "split_s": {
+     "wait": 3.22,
+     "frames": 2.5
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "viewer: the bookmark restores style, focus and states",
+    "verdict": "PASS",
+    "seconds": 6.21,
+    "split_s": {
+     "wait": 6.19
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "viewer: engine part inspection (lazy records, placements, picks per engine, hidden, filter, search, keyboard, link, engineering overlay, coil data, lazy field overlay)",
+    "verdict": "PASS",
+    "seconds": 10.45,
+    "split_s": {
+     "wait": 3.56
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "viewer: per-engine drive control (single engine, sequence, shutdown, thermal ramp, bookmark)",
+    "verdict": "PASS",
+    "seconds": 5.6,
+    "split_s": {
+     "frames": 3.44,
+     "screenshot": 2.05
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "viewer: a part link opens that part on that engine, with the drive states",
+    "verdict": "PASS",
+    "seconds": 6.64,
+    "split_s": {
+     "wait": 6.63
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "viewer: inspection and drive run without script errors",
+    "verdict": "PASS",
+    "seconds": 2.27,
+    "split_s": {
+     "screenshot": 2.27
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "phone: start page has no horizontal overflow",
+    "verdict": "PASS",
+    "seconds": 4.95,
+    "split_s": {
+     "input": 1.42,
+     "wait": 1.42,
+     "sleep": 2.0
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "phone: whole ship framed",
+    "verdict": "PASS",
+    "seconds": 7.29,
+    "split_s": {
+     "screenshot": 0.14,
+     "wait": 3.55,
+     "frames": 1.62
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "phone: one-finger drag orbits",
+    "verdict": "PASS",
+    "seconds": 11.04,
+    "split_s": {
+     "screenshot": 3.09,
+     "input": 4.99,
+     "frames": 2.09
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "phone: pinch zooms in",
+    "verdict": "PASS",
+    "seconds": 8.79,
+    "split_s": {
+     "input": 5.64,
+     "frames": 2.41
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "phone: no horizontal overflow",
+    "verdict": "PASS",
+    "seconds": 0.0,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "phone: the Engine drawer fits the screen",
+    "verdict": "PASS",
+    "seconds": 14.27,
+    "split_s": {
+     "screenshot": 1.64,
+     "input": 1.57,
+     "wait": 7.84,
+     "frames": 1.64
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "status page renders release.json",
+    "verdict": "PASS",
+    "seconds": 2.5,
+    "split_s": {
+     "screenshot": 2.13,
+     "wait": 0.35
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "ignition: the page model reproduces the study check points",
+    "verdict": "PASS",
+    "seconds": 1.23,
+    "split_s": {
+     "screenshot": 0.11,
+     "wait": 1.06
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "ignition: draws both sides with few calls, Overload quenches, no horizontal overflow",
+    "verdict": "PASS",
+    "seconds": 0.16,
+    "split_s": {
+     "frames": 0.11
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "dust: the page impact rule reproduces the study check points",
+    "verdict": "PASS",
+    "seconds": 0.53,
+    "split_s": {
+     "screenshot": 0.11,
+     "wait": 0.4
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "dust: draws the split view with few calls, 1 mg at cruise breaches, no horizontal overflow",
+    "verdict": "PASS",
+    "seconds": 0.08,
+    "split_s": {
+     "frames": 0.07
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "human limits: the page model reproduces the study check points",
+    "verdict": "PASS",
+    "seconds": 0.47,
+    "split_s": {
+     "screenshot": 0.16,
+     "wait": 0.28
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "human limits: a natural human does not live through the 3 G burn, the full Burn Stack does, no horizontal overflow",
+    "verdict": "PASS",
+    "seconds": 0.02,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "human limits: the emergency manoeuvre flown on the page gives the ship study's crew outcome",
+    "verdict": "PASS",
+    "seconds": 0.02,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "human limits: the working week on the page gives the study verdicts, no overflow",
+    "verdict": "PASS",
+    "seconds": 1.67,
+    "split_s": {
+     "screenshot": 0.29,
+     "wait": 0.0,
+     "sleep": 1.0
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "three ships: the page gives the study answers for each ship, no overflow",
+    "verdict": "PASS",
+    "seconds": 0.55,
+    "split_s": {
+     "wait": 0.32,
+     "screenshot": 0.22
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "fiji drive: thrust follows F = 2P/v, a trip leaves a balanced pair, journey step 3 keeps the Burn Stack, no overflow",
+    "verdict": "PASS",
+    "seconds": 0.96,
+    "split_s": {
+     "wait": 0.83,
+     "screenshot": 0.11
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "mission leg: brakes engine first within 21.77 MN, ends at rest, scenarios switch, no overflow",
+    "verdict": "PASS",
+    "seconds": 0.41,
+    "split_s": {
+     "wait": 0.27,
+     "screenshot": 0.12
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "dust protection: eight states, braking leads with the Stern Shield, zero fiction credit, bores match DUST-5, no overflow",
+    "verdict": "PASS",
+    "seconds": 0.51,
+    "split_s": {
+     "wait": 0.31,
+     "screenshot": 0.19
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "first ignition: the page reproduces the study, the shutdown fails and the trip lines stop the drive, no overflow",
+    "verdict": "PASS",
+    "seconds": 1.36,
+    "split_s": {
+     "wait": 0.74,
+     "screenshot": 0.26
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "build: steps, origins and the followed part read before the 3D view loads",
+    "verdict": "PASS",
+    "seconds": 0.31,
+    "split_s": {
+     "wait": 0.29
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "build: every exported part lands in a step",
+    "verdict": "PASS",
+    "seconds": 4.23,
+    "split_s": {
+     "input": 0.24,
+     "wait": 2.08
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "build: the overview scrubs and plays by touch",
+    "verdict": "PASS",
+    "seconds": 7.15,
+    "split_s": {
+     "input": 1.95,
+     "sleep": 3.6
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "build: the followed part is shown alone as freight, at its installation step and on the finished ship, no overflow",
+    "verdict": "PASS",
+    "seconds": 5.44,
+    "split_s": {
+     "input": 0.03,
+     "frames": 3.85,
+     "screenshot": 0.37
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "high-g flight: the page model reproduces the study runs",
+    "verdict": "PASS",
+    "seconds": 0.59,
+    "split_s": {
+     "wait": 0.52
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "high-g flight: a natural pilot cannot extend the 10 G burn and the flight computer holds the plan, the Burn Stack pilot extends it, no overflow",
+    "verdict": "PASS",
+    "seconds": 2.56,
+    "split_s": {
+     "sleep": 2.0,
+     "screenshot": 0.41
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "the burn: the station room is the berth sector rendered from the saved ship",
+    "verdict": "PASS",
+    "seconds": 1.08,
+    "split_s": {
+     "wait": 1.01
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "the burn: a natural human stops on breathing, the Breath Mod moves the limit to another system, no horizontal overflow",
+    "verdict": "PASS",
+    "seconds": 24.62,
+    "split_s": {
+     "sleep": 23.0,
+     "screenshot": 1.44
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "the burn, chapter 2: sitting up at 4.5 G sight closes within seconds, the Burn Heart keeps it, no horizontal overflow",
+    "verdict": "PASS",
+    "seconds": 13.72,
+    "split_s": {
+     "sleep": 13.0,
+     "screenshot": 0.62
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "the burn, chapter vascular: the Burnmod moves the limit of the run before it, no horizontal overflow",
+    "verdict": "PASS",
+    "seconds": 7.39,
+    "split_s": {
+     "sleep": 7.0,
+     "screenshot": 0.25
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "the burn, chapter web: the Burnmod moves the limit of the run before it, no horizontal overflow",
+    "verdict": "PASS",
+    "seconds": 7.39,
+    "split_s": {
+     "sleep": 7.0,
+     "screenshot": 0.26
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "the burn, chapter bone: the Burnmod moves the limit of the run before it, no horizontal overflow",
+    "verdict": "PASS",
+    "seconds": 7.36,
+    "split_s": {
+     "sleep": 7.0,
+     "screenshot": 0.21
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "the burn, chapter metabolic: the Burnmod moves the limit of the run before it, no horizontal overflow",
+    "verdict": "PASS",
+    "seconds": 7.31,
+    "split_s": {
+     "sleep": 7.0,
+     "screenshot": 0.2
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "the burn, chapter neural: the Burnmod moves the limit of the run before it, no horizontal overflow",
+    "verdict": "PASS",
+    "seconds": 7.33,
+    "split_s": {
+     "sleep": 7.0,
+     "screenshot": 0.2
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "the burn, closing page: all seven Burnmods on one body, one row per chapter, no horizontal overflow",
+    "verdict": "PASS",
+    "seconds": 4.56,
+    "split_s": {
+     "sleep": 4.0,
+     "screenshot": 0.32
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "fusion: the page ledger reproduces the study check points",
+    "verdict": "PASS",
+    "seconds": 0.35,
+    "split_s": {
+     "wait": 0.34
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "fusion: the budget view reports a verdict, no horizontal overflow",
+    "verdict": "PASS",
+    "seconds": 0.0,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "fusion ignition: six chapters and twenty-four stages open on the phone without horizontal overflow",
+    "verdict": "PASS",
+    "seconds": 1.77,
+    "split_s": {
+     "screenshot": 0.12,
+     "wait": 1.11,
+     "frames": 0.27
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "fusion ignition: the Experiment readout matches the study and stays above the radiator share",
+    "verdict": "PASS",
+    "seconds": 0.0,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   }
+  ],
+  "main-viewer-pixels-half": [
+   {
+    "check": "start: loads only the page, its stylesheet, the shell script, release.json and its thumbnails",
+    "verdict": "PASS",
+    "seconds": 1.61,
+    "split_s": {
+     "wait": 0.32,
+     "sleep": 1.0
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "start: no canvas or engine initialized",
+    "verdict": "PASS",
+    "seconds": 0.0,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "start: under its transfer budget (code and above-the-fold pictures)",
+    "verdict": "PASS",
+    "seconds": 0.0,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "start: every request served from the project subpath",
+    "verdict": "PASS",
+    "seconds": 0.0,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "viewer: model loaded from the start page link",
+    "verdict": "PASS",
+    "seconds": 7.07,
+    "split_s": {
+     "screenshot": 0.06,
+     "sleep": 2.0,
+     "input": 0.01,
+     "wait": 2.23,
+     "frames": 1.19
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "viewer: every exported mesh node is in the scene",
+    "verdict": "PASS",
+    "seconds": 0.59,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "viewer: assembly groups present",
+    "verdict": "PASS",
+    "seconds": 0.0,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "viewer: whole ship framed on load",
+    "verdict": "PASS",
+    "seconds": 0.0,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "viewer: left drag orbits",
+    "verdict": "PASS",
+    "seconds": 4.82,
+    "split_s": {
+     "screenshot": 1.73,
+     "input": 1.94,
+     "frames": 0.8
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "viewer: wheel zooms in",
+    "verdict": "PASS",
+    "seconds": 3.27,
+    "split_s": {
+     "input": 0.82,
+     "frames": 1.64
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "viewer: right drag pans",
+    "verdict": "PASS",
+    "seconds": 5.38,
+    "split_s": {
+     "input": 3.45,
+     "frames": 1.31
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "viewer: Reset restores the whole-ship view",
+    "verdict": "PASS",
+    "seconds": 3.3,
+    "split_s": {
+     "input": 1.29,
+     "frames": 0.89
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "viewer: side preset frames the ship",
+    "verdict": "PASS",
+    "seconds": 2.05,
+    "split_s": {
+     "input": 0.82,
+     "frames": 0.83
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "viewer: top preset frames the ship",
+    "verdict": "PASS",
+    "seconds": 3.89,
+    "split_s": {
+     "screenshot": 2.32,
+     "input": 0.73,
+     "frames": 0.48
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "viewer: front preset frames the ship",
+    "verdict": "PASS",
+    "seconds": 4.51,
+    "split_s": {
+     "screenshot": 2.05,
+     "input": 0.95,
+     "frames": 0.79
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "viewer: click picks a part and names it",
+    "verdict": "PASS",
+    "seconds": 6.36,
+    "split_s": {
+     "screenshot": 1.91,
+     "input": 2.49,
+     "frames": 1.54
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "viewer: subsystem style draws every mesh in its look",
+    "verdict": "PASS",
+    "seconds": 6.62,
+    "split_s": {
+     "screenshot": 1.57,
+     "input": 1.68,
+     "wait": 1.26,
+     "frames": 0.9
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "viewer: subsystem colours are the exported classification",
+    "verdict": "PASS",
+    "seconds": 1.62,
+    "split_s": {
+     "screenshot": 1.38
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "viewer: engine style draws every mesh in its look",
+    "verdict": "PASS",
+    "seconds": 8.41,
+    "split_s": {
+     "input": 5.55,
+     "wait": 0.99,
+     "frames": 0.85
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "viewer: hybrid style draws every mesh in its look",
+    "verdict": "PASS",
+    "seconds": 5.28,
+    "split_s": {
+     "screenshot": 1.78,
+     "input": 1.85,
+     "wait": 0.62,
+     "frames": 0.52
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "viewer: standard style draws every mesh in its look",
+    "verdict": "PASS",
+    "seconds": 3.59,
+    "split_s": {
+     "input": 1.54,
+     "wait": 0.55,
+     "frames": 0.6
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "viewer: an assembly takes Solid, Hologram, Ghost and Hidden; Show all lifts Hidden",
+    "verdict": "PASS",
+    "seconds": 8.52,
+    "split_s": {
+     "input": 1.82,
+     "wait": 2.21,
+     "frames": 1.04,
+     "screenshot": 2.16
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "viewer: Hybrid click focuses the picked part solid, the rest ghost",
+    "verdict": "PASS",
+    "seconds": 5.07,
+    "split_s": {
+     "input": 2.92,
+     "wait": 0.57,
+     "frames": 0.9
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "viewer: changing the selection keeps unrelated assembly states",
+    "verdict": "PASS",
+    "seconds": 2.41,
+    "split_s": {
+     "screenshot": 1.58
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "viewer: hidden parts never take a pick",
+    "verdict": "PASS",
+    "seconds": 0.41,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "viewer: ghosts never take a pick from a visible subject behind them",
+    "verdict": "PASS",
+    "seconds": 1.6,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "viewer: Reset appearance restores materials, visibility and transforms",
+    "verdict": "PASS",
+    "seconds": 6.08,
+    "split_s": {
+     "input": 3.61,
+     "frames": 0.44
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "viewer: a still page draws at most one frame per 2000 ms (RENDER_BUDGET)",
+    "verdict": "PASS",
+    "seconds": 12.8,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "viewer: no Enter Wayfarer file requested",
+    "verdict": "PASS",
+    "seconds": 0.0,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "viewer: every request served from the project subpath",
+    "verdict": "PASS",
+    "seconds": 0.0,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "viewer: no script errors or WebGL warnings",
+    "verdict": "PASS",
+    "seconds": 0.0,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "viewer: #cam bookmark reopens the camera",
+    "verdict": "PASS",
+    "seconds": 5.42,
+    "split_s": {
+     "wait": 2.54,
+     "frames": 2.23
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "viewer: the bookmark restores style, focus and states",
+    "verdict": "PASS",
+    "seconds": 5.05,
+    "split_s": {
+     "wait": 4.3
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "viewer: engine part inspection (lazy records, placements, picks per engine, hidden, filter, search, keyboard, link, engineering overlay, coil data, lazy field overlay)",
+    "verdict": "PASS",
+    "seconds": 11.08,
+    "split_s": {
+     "wait": 3.11
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "viewer: per-engine drive control (single engine, sequence, shutdown, thermal ramp, bookmark)",
+    "verdict": "PASS",
+    "seconds": 4.9,
+    "split_s": {
+     "frames": 1.93,
+     "screenshot": 2.81
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "viewer: a part link opens that part on that engine, with the drive states",
+    "verdict": "PASS",
+    "seconds": 6.22,
+    "split_s": {
+     "wait": 5.59
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "viewer: inspection and drive run without script errors",
+    "verdict": "PASS",
+    "seconds": 1.78,
+    "split_s": {
+     "screenshot": 1.78
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "phone: start page has no horizontal overflow",
+    "verdict": "PASS",
+    "seconds": 4.51,
+    "split_s": {
+     "input": 1.24,
+     "wait": 1.15,
+     "sleep": 2.0
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "phone: whole ship framed",
+    "verdict": "PASS",
+    "seconds": 4.26,
+    "split_s": {
+     "screenshot": 0.05,
+     "wait": 2.34,
+     "frames": 0.78
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "phone: one-finger drag orbits",
+    "verdict": "PASS",
+    "seconds": 6.01,
+    "split_s": {
+     "screenshot": 1.83,
+     "input": 2.51,
+     "frames": 1.02
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "phone: pinch zooms in",
+    "verdict": "PASS",
+    "seconds": 5.26,
+    "split_s": {
+     "input": 3.82,
+     "frames": 1.11
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "phone: no horizontal overflow",
+    "verdict": "PASS",
+    "seconds": 0.42,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "phone: the Engine drawer fits the screen",
+    "verdict": "PASS",
+    "seconds": 7.86,
+    "split_s": {
+     "screenshot": 1.75,
+     "input": 0.83,
+     "wait": 3.64,
+     "frames": 0.61
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "status page renders release.json",
+    "verdict": "PASS",
+    "seconds": 1.83,
+    "split_s": {
+     "screenshot": 1.3,
+     "wait": 0.52
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "ignition: the page model reproduces the study check points",
+    "verdict": "PASS",
+    "seconds": 1.35,
+    "split_s": {
+     "screenshot": 0.07,
+     "wait": 1.22
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "ignition: draws both sides with few calls, Overload quenches, no horizontal overflow",
+    "verdict": "PASS",
+    "seconds": 0.17,
+    "split_s": {
+     "frames": 0.12
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "dust: the page impact rule reproduces the study check points",
+    "verdict": "PASS",
+    "seconds": 0.53,
+    "split_s": {
+     "screenshot": 0.06,
+     "wait": 0.46
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "dust: draws the split view with few calls, 1 mg at cruise breaches, no horizontal overflow",
+    "verdict": "PASS",
+    "seconds": 0.07,
+    "split_s": {
+     "frames": 0.06
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "human limits: the page model reproduces the study check points",
+    "verdict": "PASS",
+    "seconds": 0.42,
+    "split_s": {
+     "screenshot": 0.11,
+     "wait": 0.28
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "human limits: a natural human does not live through the 3 G burn, the full Burn Stack does, no horizontal overflow",
+    "verdict": "PASS",
+    "seconds": 0.02,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "human limits: the emergency manoeuvre flown on the page gives the ship study's crew outcome",
+    "verdict": "PASS",
+    "seconds": 0.01,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "human limits: the working week on the page gives the study verdicts, no overflow",
+    "verdict": "PASS",
+    "seconds": 1.62,
+    "split_s": {
+     "screenshot": 0.14,
+     "wait": 0.0,
+     "sleep": 1.0
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "three ships: the page gives the study answers for each ship, no overflow",
+    "verdict": "PASS",
+    "seconds": 0.44,
+    "split_s": {
+     "wait": 0.31,
+     "screenshot": 0.12
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "fiji drive: thrust follows F = 2P/v, a trip leaves a balanced pair, journey step 3 keeps the Burn Stack, no overflow",
+    "verdict": "PASS",
+    "seconds": 0.94,
+    "split_s": {
+     "wait": 0.85,
+     "screenshot": 0.05
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "mission leg: brakes engine first within 21.77 MN, ends at rest, scenarios switch, no overflow",
+    "verdict": "PASS",
+    "seconds": 0.37,
+    "split_s": {
+     "wait": 0.28,
+     "screenshot": 0.07
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "dust protection: eight states, braking leads with the Stern Shield, zero fiction credit, bores match DUST-5, no overflow",
+    "verdict": "PASS",
+    "seconds": 0.38,
+    "split_s": {
+     "wait": 0.28,
+     "screenshot": 0.09
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "first ignition: the page reproduces the study, the shutdown fails and the trip lines stop the drive, no overflow",
+    "verdict": "PASS",
+    "seconds": 1.17,
+    "split_s": {
+     "wait": 0.68,
+     "screenshot": 0.12
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "build: steps, origins and the followed part read before the 3D view loads",
+    "verdict": "PASS",
+    "seconds": 0.32,
+    "split_s": {
+     "wait": 0.31
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "build: every exported part lands in a step",
+    "verdict": "PASS",
+    "seconds": 4.21,
+    "split_s": {
+     "input": 0.23,
+     "wait": 2.13
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "build: the overview scrubs and plays by touch",
+    "verdict": "PASS",
+    "seconds": 6.62,
+    "split_s": {
+     "input": 1.52,
+     "sleep": 3.6
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "build: the followed part is shown alone as freight, at its installation step and on the finished ship, no overflow",
+    "verdict": "PASS",
+    "seconds": 3.39,
+    "split_s": {
+     "input": 0.03,
+     "frames": 1.54,
+     "screenshot": 0.86
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "high-g flight: the page model reproduces the study runs",
+    "verdict": "PASS",
+    "seconds": 0.61,
+    "split_s": {
+     "wait": 0.54
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "high-g flight: a natural pilot cannot extend the 10 G burn and the flight computer holds the plan, the Burn Stack pilot extends it, no overflow",
+    "verdict": "PASS",
+    "seconds": 2.39,
+    "split_s": {
+     "sleep": 2.0,
+     "screenshot": 0.24
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "the burn: the station room is the berth sector rendered from the saved ship",
+    "verdict": "PASS",
+    "seconds": 1.04,
+    "split_s": {
+     "wait": 0.99
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "the burn: a natural human stops on breathing, the Breath Mod moves the limit to another system, no horizontal overflow",
+    "verdict": "PASS",
+    "seconds": 23.87,
+    "split_s": {
+     "sleep": 23.0,
+     "screenshot": 0.7
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "the burn, chapter 2: sitting up at 4.5 G sight closes within seconds, the Burn Heart keeps it, no horizontal overflow",
+    "verdict": "PASS",
+    "seconds": 13.39,
+    "split_s": {
+     "sleep": 13.0,
+     "screenshot": 0.34
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "the burn, chapter vascular: the Burnmod moves the limit of the run before it, no horizontal overflow",
+    "verdict": "PASS",
+    "seconds": 7.21,
+    "split_s": {
+     "sleep": 7.0,
+     "screenshot": 0.12
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "the burn, chapter web: the Burnmod moves the limit of the run before it, no horizontal overflow",
+    "verdict": "PASS",
+    "seconds": 7.23,
+    "split_s": {
+     "sleep": 7.0,
+     "screenshot": 0.12
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "the burn, chapter bone: the Burnmod moves the limit of the run before it, no horizontal overflow",
+    "verdict": "PASS",
+    "seconds": 7.13,
+    "split_s": {
+     "sleep": 7.0,
+     "screenshot": 0.09
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "the burn, chapter metabolic: the Burnmod moves the limit of the run before it, no horizontal overflow",
+    "verdict": "PASS",
+    "seconds": 7.17,
+    "split_s": {
+     "sleep": 7.0,
+     "screenshot": 0.09
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "the burn, chapter neural: the Burnmod moves the limit of the run before it, no horizontal overflow",
+    "verdict": "PASS",
+    "seconds": 7.23,
+    "split_s": {
+     "sleep": 7.0,
+     "screenshot": 0.13
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "the burn, closing page: all seven Burnmods on one body, one row per chapter, no horizontal overflow",
+    "verdict": "PASS",
+    "seconds": 4.44,
+    "split_s": {
+     "sleep": 4.0,
+     "screenshot": 0.18
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "fusion: the page ledger reproduces the study check points",
+    "verdict": "PASS",
+    "seconds": 0.34,
+    "split_s": {
+     "wait": 0.33
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "fusion: the budget view reports a verdict, no horizontal overflow",
+    "verdict": "PASS",
+    "seconds": 0.0,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "fusion ignition: six chapters and twenty-four stages open on the phone without horizontal overflow",
+    "verdict": "PASS",
+    "seconds": 1.61,
+    "split_s": {
+     "screenshot": 0.07,
+     "wait": 0.94,
+     "frames": 0.28
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "fusion ignition: the Experiment readout matches the study and stays above the radiator share",
+    "verdict": "PASS",
+    "seconds": 0.0,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   }
+  ],
+  "r2-walk-baseline": [
+   {
+    "check": "touch walk: the walk starts on a phone with the touch welcome",
+    "verdict": "PASS",
+    "seconds": 7.01,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "touch walk: welcome completed by a tap",
+    "verdict": "PASS",
+    "seconds": 43.2,
+    "split_s": {
+     "sleep": 2.0,
+     "input": 3.19,
+     "frames": 6.8
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "touch walk: weightless line: 1-D stick, look, View and Map",
+    "verdict": "PASS",
+    "seconds": 3.92,
+    "split_s": {
+     "frames": 1.36,
+     "screenshot": 2.56
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "touch walk: the stick carries the body down the boarding line to the shut outer hatch",
+    "verdict": "PASS",
+    "seconds": 44.71,
+    "split_s": {
+     "input": 4.34,
+     "frames": 1.15
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "touch walk: Use opens the outer hatch",
+    "verdict": "PASS",
+    "seconds": 7.49,
+    "split_s": {
+     "screenshot": 2.18,
+     "input": 2.81,
+     "frames": 1.92
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "touch walk: a look drag turns the view",
+    "verdict": "PASS",
+    "seconds": 9.67,
+    "split_s": {
+     "input": 6.49,
+     "frames": 2.15
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "touch walk: Map and View answer by touch",
+    "verdict": "PASS",
+    "seconds": 20.67,
+    "split_s": {
+     "input": 9.42,
+     "frames": 8.37
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "session: the walk reports the shared clock and its place as a component ID of the ship",
+    "verdict": "PASS",
+    "seconds": 2.33,
+    "split_s": {
+     "screenshot": 2.0
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "session: Outside is a touch button of the walk",
+    "verdict": "PASS",
+    "seconds": 0.9,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "session: Outside opens EVA Operations in the same session",
+    "verdict": "PASS",
+    "seconds": 8.55,
+    "split_s": {
+     "input": 2.28,
+     "frames": 5.37
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "session: the clock runs on across the switch (no reset)",
+    "verdict": "PASS",
+    "seconds": 2.23,
+    "split_s": {
+     "screenshot": 2.23
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "session: EVA names the part the walk was left from by its component ID",
+    "verdict": "PASS",
+    "seconds": 0.0,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "session: Inside brings the walk back in the same session",
+    "verdict": "PASS",
+    "seconds": 5.21,
+    "split_s": {
+     "input": 1.83,
+     "frames": 2.42
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "session: the ship scene is loaded once and reused by every perspective",
+    "verdict": "PASS",
+    "seconds": 0.0,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "session: the clock is still the same session clock",
+    "verdict": "PASS",
+    "seconds": 0.0,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "helm: Helm is a touch button of the walk",
+    "verdict": "PASS",
+    "seconds": 2.63,
+    "split_s": {
+     "screenshot": 1.91
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "helm: the helm opens in the same session with the flight",
+    "verdict": "PASS",
+    "seconds": 6.23,
+    "split_s": {
+     "input": 2.8,
+     "frames": 2.47
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "helm: Warp + runs the mission clock at 10,000x",
+    "verdict": "PASS",
+    "seconds": 28.32,
+    "split_s": {
+     "input": 9.97,
+     "frames": 8.02
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "helm: the ship flies on while the visitor walks",
+    "verdict": "PASS",
+    "seconds": 21.28,
+    "split_s": {
+     "sleep": 10.0,
+     "screenshot": 2.24,
+     "input": 3.05,
+     "frames": 2.12
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "helm: back at the helm, the same flight has moved on by the warp (no reset, no jump past the wall time)",
+    "verdict": "PASS",
+    "seconds": 9.17,
+    "split_s": {
+     "sleep": 3.0,
+     "input": 2.66,
+     "frames": 2.27
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "session: Exit returns to the launcher under the ship line, navigation intact",
+    "verdict": "PASS",
+    "seconds": 12.91,
+    "split_s": {
+     "screenshot": 2.06,
+     "input": 4.88,
+     "frames": 4.59,
+     "wait": 0.0
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "touch walk: no engine or script errors",
+    "verdict": "PASS",
+    "seconds": 0.0,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   }
+  ],
+  "touchbreak-walk-baseline": [
+   {
+    "check": "touch walk: the walk starts on a phone with the touch welcome",
+    "verdict": "PASS",
+    "seconds": 7.45,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "touch walk: welcome completed by a tap",
+    "verdict": "FAIL",
+    "seconds": 107.26,
+    "split_s": {
+     "sleep": 3.0,
+     "input": 6.2,
+     "frames": 5.68
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   }
+  ],
+  "touchbreak-walk-pixels-1x": [
+   {
+    "check": "touch walk: the walk starts on a phone with the touch welcome",
+    "verdict": "PASS",
+    "seconds": 6.64,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "touch walk: welcome completed by a tap",
+    "verdict": "FAIL",
+    "seconds": 99.1,
+    "split_s": {
+     "sleep": 3.0,
+     "input": 2.93,
+     "frames": 2.25
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   }
+  ],
+  "walk-baseline": [
+   {
+    "check": "touch walk: the walk starts on a phone with the touch welcome",
+    "verdict": "PASS",
+    "seconds": 6.32,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "touch walk: welcome completed by a tap",
+    "verdict": "PASS",
+    "seconds": 44.45,
+    "split_s": {
+     "sleep": 2.0,
+     "input": 4.02,
+     "frames": 6.58
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "touch walk: weightless line: 1-D stick, look, View and Map",
+    "verdict": "PASS",
+    "seconds": 3.75,
+    "split_s": {
+     "frames": 1.22,
+     "screenshot": 2.53
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "touch walk: the stick carries the body down the boarding line to the shut outer hatch",
+    "verdict": "PASS",
+    "seconds": 40.44,
+    "split_s": {
+     "input": 4.22,
+     "frames": 1.26
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "touch walk: Use opens the outer hatch",
+    "verdict": "PASS",
+    "seconds": 6.31,
+    "split_s": {
+     "screenshot": 2.04,
+     "input": 2.01,
+     "frames": 1.83
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "touch walk: a look drag turns the view",
+    "verdict": "PASS",
+    "seconds": 9.24,
+    "split_s": {
+     "input": 6.45,
+     "frames": 1.82
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "touch walk: Map and View answer by touch",
+    "verdict": "PASS",
+    "seconds": 22.82,
+    "split_s": {
+     "input": 11.06,
+     "frames": 9.0
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "session: the walk reports the shared clock and its place as a component ID of the ship",
+    "verdict": "PASS",
+    "seconds": 2.28,
+    "split_s": {
+     "screenshot": 1.99
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "session: Outside is a touch button of the walk",
+    "verdict": "PASS",
+    "seconds": 0.99,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "session: Outside opens EVA Operations in the same session",
+    "verdict": "PASS",
+    "seconds": 8.29,
+    "split_s": {
+     "input": 2.74,
+     "frames": 4.8
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "session: the clock runs on across the switch (no reset)",
+    "verdict": "PASS",
+    "seconds": 1.99,
+    "split_s": {
+     "screenshot": 1.99
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "session: EVA names the part the walk was left from by its component ID",
+    "verdict": "PASS",
+    "seconds": 0.0,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "session: Inside brings the walk back in the same session",
+    "verdict": "PASS",
+    "seconds": 5.75,
+    "split_s": {
+     "input": 2.45,
+     "frames": 2.26
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "session: the ship scene is loaded once and reused by every perspective",
+    "verdict": "PASS",
+    "seconds": 0.0,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "session: the clock is still the same session clock",
+    "verdict": "PASS",
+    "seconds": 0.0,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "helm: Helm is a touch button of the walk",
+    "verdict": "PASS",
+    "seconds": 2.47,
+    "split_s": {
+     "screenshot": 1.84
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "helm: the helm opens in the same session with the flight",
+    "verdict": "PASS",
+    "seconds": 5.3,
+    "split_s": {
+     "input": 2.46,
+     "frames": 2.07
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "helm: Warp + runs the mission clock at 10,000x",
+    "verdict": "PASS",
+    "seconds": 24.54,
+    "split_s": {
+     "input": 8.15,
+     "frames": 7.54
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "helm: the ship flies on while the visitor walks",
+    "verdict": "PASS",
+    "seconds": 19.53,
+    "split_s": {
+     "sleep": 10.0,
+     "screenshot": 1.69,
+     "input": 1.96,
+     "frames": 2.24
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "helm: back at the helm, the same flight has moved on by the warp (no reset, no jump past the wall time)",
+    "verdict": "PASS",
+    "seconds": 8.34,
+    "split_s": {
+     "sleep": 3.0,
+     "input": 2.68,
+     "frames": 1.76
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "touch walk: phone session",
+    "verdict": "FAIL",
+    "seconds": 11.18,
+    "split_s": {
+     "screenshot": 1.76,
+     "input": 5.11,
+     "frames": 3.24
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   }
+  ],
+  "walk-pixels-1x": [
+   {
+    "check": "touch walk: the walk starts on a phone with the touch welcome",
+    "verdict": "PASS",
+    "seconds": 6.41,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "touch walk: welcome completed by a tap",
+    "verdict": "PASS",
+    "seconds": 39.7,
+    "split_s": {
+     "sleep": 2.0,
+     "input": 1.73,
+     "frames": 5.4
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "touch walk: weightless line: 1-D stick, look, View and Map",
+    "verdict": "PASS",
+    "seconds": 1.96,
+    "split_s": {
+     "frames": 0.6,
+     "screenshot": 1.37
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "touch walk: the stick carries the body down the boarding line to the shut outer hatch",
+    "verdict": "PASS",
+    "seconds": 25.1,
+    "split_s": {
+     "input": 2.12,
+     "frames": 0.76
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "touch walk: Use opens the outer hatch",
+    "verdict": "PASS",
+    "seconds": 3.45,
+    "split_s": {
+     "screenshot": 0.99,
+     "input": 1.28,
+     "frames": 0.99
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "touch walk: a look drag turns the view",
+    "verdict": "PASS",
+    "seconds": 4.1,
+    "split_s": {
+     "input": 2.55,
+     "frames": 1.06
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "touch walk: Map and View answer by touch",
+    "verdict": "PASS",
+    "seconds": 9.88,
+    "split_s": {
+     "input": 4.51,
+     "frames": 4.24
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "session: the walk reports the shared clock and its place as a component ID of the ship",
+    "verdict": "PASS",
+    "seconds": 0.9,
+    "split_s": {
+     "screenshot": 0.79
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "session: Outside is a touch button of the walk",
+    "verdict": "PASS",
+    "seconds": 0.36,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "session: Outside opens EVA Operations in the same session",
+    "verdict": "PASS",
+    "seconds": 4.96,
+    "split_s": {
+     "input": 0.83,
+     "frames": 3.85
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "session: the clock runs on across the switch (no reset)",
+    "verdict": "PASS",
+    "seconds": 0.68,
+    "split_s": {
+     "screenshot": 0.68
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "session: EVA names the part the walk was left from by its component ID",
+    "verdict": "PASS",
+    "seconds": 0.0,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "session: Inside brings the walk back in the same session",
+    "verdict": "PASS",
+    "seconds": 2.7,
+    "split_s": {
+     "input": 0.87,
+     "frames": 1.51
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "session: the ship scene is loaded once and reused by every perspective",
+    "verdict": "PASS",
+    "seconds": 0.0,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "session: the clock is still the same session clock",
+    "verdict": "PASS",
+    "seconds": 0.0,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "helm: Helm is a touch button of the walk",
+    "verdict": "PASS",
+    "seconds": 0.89,
+    "split_s": {
+     "screenshot": 0.65
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "helm: the helm opens in the same session with the flight",
+    "verdict": "PASS",
+    "seconds": 2.64,
+    "split_s": {
+     "input": 0.74,
+     "frames": 1.43
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "helm: Warp + runs the mission clock at 10,000x",
+    "verdict": "PASS",
+    "seconds": 16.08,
+    "split_s": {
+     "input": 5.57,
+     "frames": 4.66
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "helm: the ship flies on while the visitor walks",
+    "verdict": "PASS",
+    "seconds": 15.86,
+    "split_s": {
+     "sleep": 10.0,
+     "screenshot": 0.86,
+     "input": 1.09,
+     "frames": 1.33
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "helm: back at the helm, the same flight has moved on by the warp (no reset, no jump past the wall time)",
+    "verdict": "PASS",
+    "seconds": 5.99,
+    "split_s": {
+     "sleep": 3.0,
+     "input": 1.0,
+     "frames": 1.28
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "session: Exit returns to the launcher under the ship line, navigation intact",
+    "verdict": "PASS",
+    "seconds": 5.89,
+    "split_s": {
+     "screenshot": 1.01,
+     "input": 2.09,
+     "frames": 2.25,
+     "wait": 0.0
+    },
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   },
+   {
+    "check": "touch walk: no engine or script errors",
+    "verdict": "PASS",
+    "seconds": 0.0,
+    "split_s": {},
+    "waits_timed_out": 0,
+    "waits_timed_out_s": 0
+   }
+  ]
+ }
+}
