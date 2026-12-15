@@ -6,7 +6,6 @@
   "test_a": {
    "height_macro": 0.607178,
    "bisection_stature_m": 1.8,
-   "generate_s": 3.51,
    "stature_m": 1.8,
    "contract": {
     "bones": 53,
@@ -215,7 +214,6 @@
   "test_b": {
    "height_macro": 0.554016,
    "bisection_stature_m": 1.6181,
-   "generate_s": 4.59,
    "stature_m": 1.6181,
    "contract": {
     "bones": 53,
@@ -427,7 +425,6 @@
   "instructor": {
    "height_macro": 0.545044,
    "bisection_stature_m": 1.78,
-   "generate_s": 2.7,
    "outfit": {
     "name": "instructor",
     "faces": {
@@ -702,7 +699,6 @@
   "newcomer": {
    "height_macro": 0.538025,
    "bisection_stature_m": 1.6999,
-   "generate_s": 3.7,
    "outfit": {
     "name": "newcomer",
     "faces": {

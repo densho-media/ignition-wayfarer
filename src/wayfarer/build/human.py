@@ -2,13 +2,14 @@
 
 Run through `python3 tools/workflow.py characters` (it sets BLENDER_USER_RESOURCES to the isolated MPFB install), or directly:
   BLENDER_USER_RESOURCES=<cache>/blender/user blender --background --factory-startup --python-exit-code 1 \
-      --python src/wayfarer/build/human.py -- [--only test_a test_b ...] [--report references/p1_human_system.json]
+      --python src/wayfarer/build/human.py -- [--only test_a test_b ...] [--report references/p1_human_system.json] [--timings <run>/timings.json]
 
 For each [human.<id>] recipe of data/characters.toml: the MPFB height macro is bisected to the recipe's stature, the human is generated
 with the game_engine rig, baked (helpers removed, targets applied, at most four weights per vertex), given the review materials, checked
 against the rig contract (human_system.BONES), animated with the shared action library and saved as
 assets/characters/WF_CHAR_HUMAN_<ID>.blend (GEN_ content regenerated, ART_ kept). test_b's actions are retargeted from test_a's rig, the
 path an external animation library takes; every other character's come straight from the procedural source at its own stature.
+The tracked --report holds only what the inputs determine; elapsed times go to --timings, which belongs in the run folder.
 """
 import argparse
 import hashlib
@@ -183,8 +184,9 @@ def generate(sys_, key, q, outfits=None):
     ident = f'CHAR_{key.upper()}'; rig.name = rig.data.name = ident
     for o in rig.children:
         part = o.name.split('.', 1)[-1]; o.name = f'{ident}_{"Body" if part == "body" else part.title().replace("-", "_")}'
-    return rig, dict(height_macro=round(macro, 6), bisection_stature_m=round(reached, 4), generate_s=round(time.time()-t0, 2),
-                     **({'outfit': dict(name=q['outfit'], faces=dressed)} if q.get('outfit') else {}))
+    info = dict(height_macro=round(macro, 6), bisection_stature_m=round(reached, 4),
+                **({'outfit': dict(name=q['outfit'], faces=dressed)} if q.get('outfit') else {}))
+    return rig, info, dict(generate_s=round(time.time()-t0, 2))
 
 
 def contract(rig, sys_):
@@ -518,12 +520,14 @@ def act_curves(act):
 def main():
     argv = sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
     ap = argparse.ArgumentParser(); ap.add_argument('--only', nargs='*'); ap.add_argument('--root', type=Path, default=ROOT)
-    ap.add_argument('--report', type=Path, default=None); ap.add_argument('--no-save', action='store_true')
+    ap.add_argument('--report', type=Path, default=None); ap.add_argument('--timings', type=Path, default=None)
+    ap.add_argument('--no-save', action='store_true')
     args = ap.parse_args(argv); root = args.root
     data = hs.load(root); sys_ = data['human_system']; s, _, spec_text, source_text = load(root)
     _, version = mpfb(); assert version == sys_['mpfb'], f'installed MPFB {version}, contract {sys_["mpfb"]}'
     seat, pitch = s['sector_whitebox']['seat_height_m'], s['human_entry']['spoke_rung_pitch_m']
     keys = args.only or list(data['human']); report = dict(mpfb=version, rig=sys_['rig'], fps=sys_['fps'], characters={})
+    timings = dict(report=str(args.report) if args.report else None, characters={})
     if 'test_b' in keys and 'test_a' not in keys:
         keys = ['test_a']+keys                                   # test_b's actions are retargeted from test_a's rig
     keys = sorted(keys, key=lambda k: k != 'test_a')
@@ -534,7 +538,7 @@ def main():
         for a in list(bpy.data.actions):
             if a.get('wf_owner') == OWNER:
                 bpy.data.actions.remove(a)
-        rig, info = generate(sys_, key, q, data.get('outfit', {}))
+        rig, info, timings['characters'][key] = generate(sys_, key, q, data.get('outfit', {}))
         for o in [rig, *rig.children]:
             for c in list(o.users_collection):
                 c.objects.unlink(o)
@@ -605,8 +609,11 @@ def main():
             save(path, coll, spec_text, source_text)
         report['characters'][key] = info
         print(f'WF_HUMAN {key} {json.dumps(info)}', flush=True)
+        print(f"WF_HUMAN_TIMING {key} {json.dumps(timings['characters'][key])}", flush=True)
     if args.report:
         args.report.write_text(json.dumps(report, indent=1)+'\n')
+    if args.timings:
+        args.timings.write_text(json.dumps(timings, indent=1)+'\n')
 
 
 if __name__ == '__main__':

@@ -78,7 +78,9 @@ lock, because it reads the vehicle asset). For each recipe `build/human.py`:
 5. saves `WF_CHAR_HUMAN_<ID>.blend` with `GEN_`/`ART_` collections (`common.begin/save`, milestones backup) and writes a content
    fingerprint (vertex positions, weights, corrective offsets and drivers, bone heads, every key) to `references/p1_human_system.json`.
 
-Regeneration is deterministic: rebuilding gives the same fingerprints, and the reopened saved file matches the build.
+Regeneration is deterministic: rebuilding gives the same fingerprints, and the reopened saved file matches the build. The tracked
+report holds only what the inputs determine, so an unchanged rebuild leaves it byte-identical; elapsed generation times go to
+`runs/<stamp>-characters/timings.json` and the loop summary's `generate_s`.
 
 ## Outfits (FUT-003 S004 pass)
 

@@ -43,7 +43,8 @@ def run(root, only=None, fit=True, stages=None):
                                           'loop); include them in --stages or run the whole loop')
     stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ'); rd = root/'runs'/f'{stamp}-characters'; (rd/'glb').mkdir(parents=True)
     sel = ['--only', *only] if only else []; godot = os.environ.get('WAYFARER_GODOT', '/snap/bin/godot-4'); env = external.blender_env()
-    steps = [('build', pipeline.blender(root/'src/wayfarer/build/human.py', *sel, '--report', root/'references/p1_human_system.json')),
+    steps = [('build', pipeline.blender(root/'src/wayfarer/build/human.py', *sel, '--report', root/'references/p1_human_system.json',
+                                                 '--timings', rd/'timings.json')),
              ('rig', pipeline.blender(root/'src/wayfarer/validation/human_rig.py', *sel)),
              ('export', pipeline.blender(root/'src/wayfarer/export/human_gltf.py', *sel, '--out', rd/'glb')),
              ('godot', [godot, '--headless', '--path', str(root/'godot'), '--script', 'res://scripts/check_characters.gd', '--', f'--dir={rd/"glb"}'])]
@@ -58,6 +59,8 @@ def run(root, only=None, fit=True, stages=None):
         if code:
             return dict(out, result='FAIL', step=name, log=str(log.relative_to(root)), tail=pipeline.failure_tail(log))
     built = json.loads((root/'references/p1_human_system.json').read_text())['characters']
+    if (rd/'timings.json').exists():
+        out['generate_s'] = {k: v['generate_s'] for k, v in json.loads((rd/'timings.json').read_text())['characters'].items()}
     rig = json.loads((root/'references/p1_human_rig.json').read_text())['characters']
     g_out = next((json.loads(l.split(' ', 1)[1]) for l in (rd/'godot.log').read_text().splitlines() if l.startswith('WF_GODOT_CHARACTERS')), None) \
         if (rd/'godot.log').exists() else None
