@@ -1,0 +1,147 @@
+{
+ "tag": "split-interior-3",
+ "path": "interior",
+ "date": "2026-12-15T08:28:05.751Z",
+ "class": "EMU+SW",
+ "profile": "phone 844x390 DPR 3, touch",
+ "base": "http://127.0.0.1:8766/ignition-wayfarer/",
+ "cold": {
+  "visit": "cold",
+  "entry": "walk-ee3163529942.html",
+  "engine_s": 1.51,
+  "ready_s": 5.506,
+  "control_s": 7.702,
+  "wire_to_control_mb": 74.23,
+  "files_to_control": {
+   "engine-d85698ef7ee6.js": 0.28,
+   "walk-ee3163529942.pck": 6.12,
+   "engine-d85698ef7ee6.wasm": 39.51,
+   "interior-8ed11a55b484.pck": 3.91,
+   "ship-6e05d278be99.pck": 24.4
+  },
+  "served_from_cache": 0,
+  "memory_at_control": {
+   "total_mb": 1016,
+   "renderer_mb": 503
+  },
+  "packs": [
+   {
+    "at_s": 1.837,
+    "bytes": 3909192,
+    "fetch_ms": 610,
+    "file": "interior-8ed11a55b484.pck",
+    "mount_ms": 1,
+    "ok": true,
+    "pack": "interior"
+   },
+   {
+    "at_s": 4.219,
+    "bytes": 24395184,
+    "fetch_ms": 2982,
+    "file": "ship-6e05d278be99.pck",
+    "mount_ms": 2,
+    "ok": true,
+    "pack": "ship"
+   },
+   {
+    "at_s": 4.269,
+    "ms": 3049,
+    "perspective": "interior"
+   }
+  ],
+  "session": {
+   "loads": [
+    {
+     "ms": 44,
+     "reused": false,
+     "what": "manifest"
+    },
+    {
+     "ms": 299,
+     "reused": false,
+     "what": "ship"
+    }
+   ],
+   "switches": [],
+   "place": {
+    "assembly": "HABITAT",
+    "clock_s": 8.33,
+    "distance_m": 0.59,
+    "id": "Ring_1_Circ_Door_A3P",
+    "node": "WF_eeea47142ed6bc56",
+    "perspective": "interior",
+    "zone": "INTERIOR:RING_A"
+   }
+  },
+  "wire_total_mb": 74.23
+ },
+ "after_leave": {
+  "total_mb": 666,
+  "renderer_mb": 458
+ },
+ "repeat": {
+  "visit": "repeat",
+  "entry": "walk-ee3163529942.html",
+  "engine_s": 0.838,
+  "ready_s": 3.906,
+  "control_s": 6.117,
+  "wire_to_control_mb": 0,
+  "files_to_control": {},
+  "served_from_cache": 1,
+  "memory_at_control": {
+   "total_mb": 1223,
+   "renderer_mb": 731
+  },
+  "packs": [
+   {
+    "at_s": 1.327,
+    "bytes": 3909192,
+    "fetch_ms": 721,
+    "file": "interior-8ed11a55b484.pck",
+    "mount_ms": 1,
+    "ok": true,
+    "pack": "interior"
+   },
+   {
+    "at_s": 2.867,
+    "bytes": 24395184,
+    "fetch_ms": 2252,
+    "file": "ship-6e05d278be99.pck",
+    "mount_ms": 1,
+    "ok": true,
+    "pack": "ship"
+   },
+   {
+    "at_s": 2.912,
+    "ms": 2309,
+    "perspective": "interior"
+   }
+  ],
+  "session": {
+   "loads": [
+    {
+     "ms": 43,
+     "reused": false,
+     "what": "manifest"
+    },
+    {
+     "ms": 227,
+     "reused": false,
+     "what": "ship"
+    }
+   ],
+   "switches": [],
+   "place": {
+    "assembly": "HABITAT",
+    "clock_s": 10.76,
+    "distance_m": 1.33,
+    "id": "Ring_1_Circ_Light_1_15",
+    "node": "WF_8b2a53fc3f8f5fa3",
+    "perspective": "interior",
+    "zone": "INTERIOR:RING_A"
+   }
+  },
+  "wire_total_mb": 0
+ },
+ "console_errors": []
+}
