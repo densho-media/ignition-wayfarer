@@ -209,8 +209,8 @@ def main():
         ('End', 'The cyan spread and the Lance field are proposed protection (FD-DPA-P, OD-018): zero credit, effectiveness OPEN.'),
         ('End', f'Single leg only: the four-burn return does not close (about {cf["four_burn_c"]:.4f} c). The 300 s flip and 1 h outage are assumed.'),
         ('End', 'Turret poses follow the DPA-4 timeline; the reconciled turret table awaits an owner decision (U3). No thrust above 21.77 MN.'),
-        ('Small', f'Sources: production model {model["configuration"]} ({model["baseline"]}), results/dpa4_film.json (inputs {S.FILM["inputs_hash"]}), '
-                  f'reconciled.json ({cf["reconciled_inputs_hash"]}); film code {a.source_commit[:10]}. Original synthesized score.'),
+        ('Small', f'Sources: model {model["configuration"]} ({Path(model["baseline"]).name}), dpa4_film.json {S.FILM["inputs_hash"][:8]}, '
+                  f'reconciled.json {cf["reconciled_inputs_hash"][:8]}; film code {a.source_commit[:7]}. Original synthesized score.'),
     ]
     y = 168
     for style, text in lines:
