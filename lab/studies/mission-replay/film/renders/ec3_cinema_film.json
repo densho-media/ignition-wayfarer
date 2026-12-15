@@ -1,0 +1,295 @@
+{
+ "film": "ec3_cinema_film.mp4",
+ "edition": "cinematic, current production ship (EC-3, issue #107)",
+ "historical": {
+  "cinematic": "dpa5_cinema_film.mp4 (issue #59, lab candidates on the released ship)",
+  "engineering": "dpa5_mission_film.mp4 (issue #50, the DPA-2/DPA-3 candidates on the released ship)"
+ },
+ "source_commit": "10c588cd02ef75558e00fe316aa4aa1ddf68f6c9",
+ "model": {
+  "configuration": "EC-1",
+  "status": "CANDIDATE",
+  "track": "F",
+  "switches": {
+   "eye_mount": "TURRET",
+   "crown_frame": "GIRDER",
+   "collar_legs": "REROUTED",
+   "dust_protection": true,
+   "low_tabs": "CANOPY"
+  },
+  "baseline": "references/baseline_ech_low_tabs_111"
+ },
+ "duration_s": 129.0,
+ "title_s": 7.0,
+ "end_s": 18.0,
+ "fps": 24,
+ "frames": 2496,
+ "size": [
+  1280,
+  720
+ ],
+ "render_size": [
+  2560,
+  1440
+ ],
+ "timeline": {
+  "file": "lab/studies/mission-replay/results/dpa4_film.json",
+  "inputs_hash": "d9f05f0d9d3053e4",
+  "dpa4_inputs_hash": "d9f05f0d9d3053e4"
+ },
+ "geometry": {
+  "ship": "production assets built from the commit named in model (data/wayfarer_3d.toml [reconciled])",
+  "mechanisms": "DPA-2 engine ends, DPA-3 turrets, stern Lance and plume envelopes keyed on the DPA-4 rows; the production turret and Lance parts, identical at rest, are hidden so that only these move",
+  "not_shown": "the reconciled turret table A9 (F1 forward and latched in acceleration and coast; owner decision U3); thrust above 21.77 MN"
+ },
+ "configuration": {
+  "added_t": 302.87,
+  "added_low_t": 233.79,
+  "departure_t": 18811.0,
+  "share": 0.0161,
+  "leg_propellant_t": 6542.9,
+  "propellant_onboard_t": 10541.5,
+  "leg_closes": true,
+  "four_burn_c": 0.0153,
+  "bow_first_events": 6714.0,
+  "bore_events": 1.013,
+  "stern_budget_events": 0.015,
+  "reconciled_inputs_hash": "d5a5a3ed182ab0e8"
+ },
+ "shots": [
+  {
+   "id": "establish",
+   "film_s": 9.0,
+   "display_s": [
+    0.0,
+    2.6
+   ],
+   "mission_s": [
+    -600.0,
+    -80.0
+   ],
+   "phase_at_start": "DEPARTURE",
+   "replay": false,
+   "caption": "G.U. WAYFARER 001 at rest: the Bow Shield, two counter-rotating habitat rings, the Fiji drive behind the Stern Shield.",
+   "camera": "departure frame"
+  },
+  {
+   "id": "ignition",
+   "film_s": 6.0,
+   "display_s": [
+    2.6,
+    5.0
+   ],
+   "mission_s": [
+    -80.0,
+    468871.3
+   ],
+   "phase_at_start": "DEPARTURE",
+   "replay": false,
+   "caption": "Ignition. Four engines push the ship bow first; each exhaust is a narrow white stream.",
+   "camera": "departure frame"
+  },
+  {
+   "id": "climb",
+   "film_s": 10.0,
+   "display_s": [
+    5.0,
+    15.0
+   ],
+   "mission_s": [
+    468871.3,
+    2813227.8
+   ],
+   "phase_at_start": "ACCELERATION",
+   "replay": false,
+   "caption": "Six weeks of thrust at 0.12 to 0.17 g. Radiators shed the waste heat of the drive.",
+   "camera": "departure frame"
+  },
+  {
+   "id": "brow",
+   "film_s": 6.0,
+   "display_s": [
+    15.0,
+    19.6
+   ],
+   "mission_s": [
+    2813227.8,
+    4146684.2
+   ],
+   "phase_at_start": "ACCELERATION",
+   "replay": false,
+   "caption": "Bow first, the Bow Shield meets the oncoming dust. Engines off at 0.016 c.",
+   "camera": "departure frame"
+  },
+  {
+   "id": "coast",
+   "film_s": 4.0,
+   "display_s": [
+    19.6,
+    24.0
+   ],
+   "mission_s": [
+    4146684.2,
+    7048585.4
+   ],
+   "phase_at_start": "COAST",
+   "replay": false,
+   "caption": "Coasting. Nothing pushes now; ship and dust keep their speed.",
+   "camera": "departure frame"
+  },
+  {
+   "id": "survey",
+   "film_s": 7.0,
+   "display_s": [
+    24.0,
+    31.0
+   ],
+   "mission_s": [
+    7048585.4,
+    7070455.4
+   ],
+   "phase_at_start": "COAST",
+   "replay": false,
+   "caption": "Survey: one EYE turret swings out past the Bow Shield rim and opens its lid to look ahead, then returns.",
+   "camera": "rides on the ship"
+  },
+  {
+   "id": "preflip",
+   "film_s": 3.0,
+   "display_s": [
+    31.0,
+    36.2
+   ],
+   "mission_s": [
+    7070455.4,
+    10346203.1
+   ],
+   "phase_at_start": "SURVEY",
+   "replay": false,
+   "caption": "Halfway. To brake, the drive must face forward.",
+   "camera": "departure frame"
+  },
+  {
+   "id": "flip",
+   "film_s": 22.0,
+   "display_s": [
+    36.2,
+    58.0
+   ],
+   "mission_s": [
+    10346203.1,
+    10346500.4
+   ],
+   "phase_at_start": "COAST",
+   "replay": false,
+   "caption": "The flip: engines off, the ship turns end over end. Its flight direction does not change.",
+   "camera": "departure frame"
+  },
+  {
+   "id": "l4",
+   "film_s": 6.0,
+   "display_s": [
+    36.6,
+    46.0
+   ],
+   "mission_s": [
+    10346208.6,
+    10346336.8
+   ],
+   "phase_at_start": "FLIP",
+   "replay": true,
+   "caption": "Replay: during the flip each engine end slides forward toward L3, from the narrow to the wide station.",
+   "camera": "rides on the ship"
+  },
+  {
+   "id": "turrets",
+   "film_s": 5.0,
+   "display_s": [
+    50.5,
+    58.0
+   ],
+   "mission_s": [
+    10346398.1,
+    10346500.4
+   ],
+   "phase_at_start": "FLIP",
+   "replay": true,
+   "caption": "Replay: as the flip ends, two turrets swing out aft of the Bow Shield to keep watch off-axis.",
+   "camera": "rides on the ship"
+  },
+  {
+   "id": "brake",
+   "film_s": 7.0,
+   "display_s": [
+    58.0,
+    63.0
+   ],
+   "mission_s": [
+    10346500.4,
+    11357850.4
+   ],
+   "phase_at_start": "FLIP",
+   "replay": false,
+   "caption": "Braking, engine first: the Stern Shield and Engine Armour lead. Cyan: a proposed protective spread, unverified.",
+   "camera": "departure frame"
+  },
+  {
+   "id": "brakepass",
+   "film_s": 9.0,
+   "display_s": [
+    63.0,
+    74.0
+   ],
+   "mission_s": [
+    11357850.4,
+    13582820.4
+   ],
+   "phase_at_start": "BRAKING",
+   "replay": false,
+   "caption": "Dust now arrives from the engine end. Grains can still reach the engine bores: the protection is not solved.",
+   "camera": "departure frame"
+  },
+  {
+   "id": "arrival",
+   "film_s": 10.0,
+   "display_s": [
+    74.0,
+    83.0
+   ],
+   "mission_s": [
+    13582820.4,
+    13583220.4
+   ],
+   "phase_at_start": "BRAKING",
+   "replay": false,
+   "caption": "At rest. Lids shut, turrets home, Lance in, engine ends back to narrow: the safe state.",
+   "camera": "departure frame"
+  }
+ ],
+ "render": {
+  "engine": "Blender 5.2.2 Eevee, 1 sample at 2560x1440, downsampled to 1280x720 (lanczos)",
+  "evidence": "SW (software GL, cloud)"
+ },
+ "audio": {
+  "music": "original, synthesized by make_cinema_film.py score() (sine partials, no samples, no third-party material)",
+  "narration": "none: no acceptable narration voice is available in the existing no-cost local tooling; captions carry the text",
+  "vacuum": "music only; no sound is attributed to the exterior"
+ },
+ "illustrative": [
+  "dust grains (size, density, flux not to scale)",
+  "plume core and halo",
+  "cyan protection envelope (FD-DPA-P, zero credit)",
+  "grain fade at the envelope boundary (speculative; 25 % drawn passing)",
+  "Lance field zone (OD-018 OPEN)"
+ ],
+ "end_card": [
+  "What this leg shows, and what is still open",
+  "The pinned reference leg: 157 days, 6,439 t burned, peak 0.17 g at the verified 21.77 MN, flown on the lighter earlier ship.",
+  "This ship is about 303 t (1.6 %) heavier: one leg still closes on propellant (about 6,543 of 10,542 t, ESTIMATE). Not re-flown.",
+  "Dust is not solved. Expected critical events per leg: Bow Shield 6,714 bow first (OPEN gap); braking: engine bores 1.0, stern 0.015.",
+  "The cyan spread and the Lance field are proposed protection (FD-DPA-P, OD-018): zero credit, effectiveness OPEN.",
+  "Single leg only: the four-burn return does not close (about 0.0153 c). The 300 s flip and 1 h outage are assumed.",
+  "Turret poses follow the DPA-4 timeline; the reconciled turret table awaits an owner decision (U3). No thrust above 21.77 MN.",
+  "Sources: model EC-1 (baseline_ech_low_tabs_111), dpa4_film.json d9f05f0d, reconciled.json d5a5a3ed; film code 10c588c. Original synthesized score."
+ ]
+}

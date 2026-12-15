@@ -189,6 +189,33 @@ state (L4 pose, plume, turrets, Lance, attitude, telemetry line) is a `results/d
   bits); eleven stills, 476 kB. Full decode clean (ffmpeg); 15 captions.
 - Reproduce: NOTES.md "Reproduce" (cinematic block). No .blend is committed.
 
+## 13. The cinematic edition on the current ship (EC-3, issue #107)
+
+`film/renders/ec3_cinema_film.mp4` (captions `ec3_cinema_film.vtt`, provenance `ec3_cinema_film.json`, stills
+`film/renders/stills_ec3_cinema_film/`) is the current film on the mission page. It flies the same 13 shots, timings and DPA-4 rows as
+section 12, on the production ship instead of the lab candidates. Both section 11 and 12 films stay published, under "Earlier films
+(historical)".
+
+- Geometry: the production build of `main` (EC-1 `[reconciled]`, EC-H CANOPY tabs; baseline `ech_low_tabs_111`): turreted Bow Shield,
+  Crown girder, rerouted collar legs, Stern Shield, Shield Skirt, Engine Armour, stern Lance, the LOW tabs outside the ring bay. The
+  production turrets and Lance at rest coincide with the DPA-3 review parts; those 25 production twins are hidden (not deleted) so only
+  the DPA-3 copies move on the timeline (`make_cinema.py` production mode, no `--closure`/`--hcb`).
+- Timeline: pinned. The leg is the DPA-4 reference (157 d, 6,439 t, 0.17 g at 21.77 MN) of the 18,811 t ship. The reconciled ship is
+  302.87 t (1.61 %) heavier; one leg still closes on propellant (6,542.9 of 10,541.5 t, ESTIMATE, `reconciled-wayfarer`
+  `results/reconciled.json`), but it is not re-flown. The title, the status line, the end card and the JSON say so.
+- Mechanisms: turret, lid, Lance and L4 poses follow the DPA-4 rows; the reconciled turret table (A9) is owner decision U3 and is not
+  chosen here. No thrust above 21.77 MN.
+- Terminology: captions name the Bow Shield, Stern Shield and Engine Armour (no Brow, wells or eyelids); 15 captions.
+- Unresolved on the end card, unchanged from section 12: dust is not solved (Bow Shield 6,714 bow first, engine bores 1.0, stern 0.015
+  per leg), zero protection credit for the cyan spread and the Lance field, the four-burn return does not close (about 0.0153 c).
+- Render (SW, relative only): Blender 5.2.2 Eevee, 1 sample at 2560x1440, lanczos to 1280x720; 2,496 frames in two interleaved passes,
+  two processes each, 08:27-10:53 and 10:53-13:17 UTC (about 14 s a frame per process, 4 h 50 min wall). Only this film was rendered;
+  nothing earlier was re-rendered. A 12 fps draft was checked before the fill and its end-card sources line shortened.
+- Result: 129.0 s, 1280x720 H.264 at 24 fps with AAC, 23.2 MB; eleven stills, 480 kB. Full decode clean (ffmpeg).
+- Known: `tests/test_replay.py test_results_current` fails since #111 only because `results/dpa4.json` names the earlier baseline
+  (`hardening_reconcile_22`); its inputs hash is current. The timeline is pinned, so the file is left as is.
+- Reproduce: NOTES.md "Reproduce" (EC-3 block). No .blend is committed.
+
 ## Sources
 
 `lab/studies/directional-protection` (DPA-1), `lab/variants/fiji-exhaust-modes` (DPA-2), `lab/variants/eye-lance-modes` (DPA-3),
