@@ -1,0 +1,264 @@
+{
+ "issue": 120,
+ "inputs": {
+  "mobile-runtime (#85)": "lab/studies/mobile-runtime/results/summary.json",
+  "runtime-parity (#115)": "lab/studies/runtime-parity/results/summary.json",
+  "progressive-delivery (#116)": "lab/studies/progressive-delivery/results/summary.json",
+  "device-diagnostics (#118)": "lab/studies/device-diagnostics/results/sw_summary.json",
+  "live headers": "lab/studies/runtime-decision/results/live_headers.json"
+ },
+ "thresholds_85": {
+  "interior_frame_p50_ms": {
+   "keep": 33,
+   "godot_work": 50
+  },
+  "interior_frame_p95_ms": {
+   "keep": 50
+  },
+  "cold_gzip_before_control_mb": {
+   "keep": 25,
+   "godot_work": 50
+  },
+  "tab_pss_mb": {
+   "keep": 600,
+   "godot_work": 1000
+  }
+ },
+ "live_compression": [
+  {
+   "path": "play/engine-d85698ef7ee6.wasm",
+   "content_encoding": "gzip",
+   "live_wire_mb": 10.25,
+   "study_gzip6_mb": 10.11,
+   "live_over_study": 1.0133
+  },
+  {
+   "path": "play/walk-1a793d3d3450.pck",
+   "content_encoding": "gzip",
+   "live_wire_mb": 37.37,
+   "study_gzip6_mb": 37.35,
+   "live_over_study": 1.0006
+  }
+ ],
+ "position": {
+  "class": "frames and PSS EMU+SW (relative only; band shown for orientation, not a device verdict); bytes MEASURED",
+  "interior_frame_p50_ms": {
+   "value": 350,
+   "band": "PENDING (HW)"
+  },
+  "interior_frame_p95_ms": {
+   "value": 483.4,
+   "band": "PENDING (HW)"
+  },
+  "cold_gzip_before_control_mb": {
+   "production": 47.5,
+   "split_interior": 39.0,
+   "split_interior_without_lods": 33.9,
+   "band_production": "Godot-side work first",
+   "band_split": "Godot-side work first",
+   "band_split_without_lods": "Godot-side work first",
+   "interior_without_ship": 15.5,
+   "ship_budget_for_keep_band": 9.5,
+   "ship_smallest_in_godot_measured": 18.4
+  },
+  "tab_pss_mb": {
+   "phone_profile_range": [
+    712,
+    1094
+   ],
+   "band": "PENDING (HW); SW range above the Godot-side band",
+   "records": 10
+  }
+ },
+ "options": [
+  {
+   "id": "D1",
+   "name": "Production pack split (C1 design: core, ship, interior, eva packs, content-hashed)",
+   "kind": "delivery",
+   "engine": "same",
+   "effort": "M",
+   "reversible": true,
+   "first_visit_interior": {
+    "gzip_mb": 8.5,
+    "typical_4g_s": 5.7,
+    "class": "MEASURED bytes, ESTIMATE time"
+   },
+   "first_visit_exterior": {
+    "gzip_mb": 3.8,
+    "typical_4g_s": 2.5,
+    "class": "MEASURED bytes, ESTIMATE time"
+   },
+   "returning_after_code_fix": {
+    "gzip_mb": 35.8,
+    "typical_4g_s": 23.9,
+    "class": "MEASURED bytes, ESTIMATE time"
+   },
+   "cost": {
+    "first_outside_wait_typical_4g_s": 5.7,
+    "memory": "no change (EMU+SW)"
+   },
+   "gate": "#85 D2 packaging approval (owner); #122 stops before adoption without it"
+  },
+  {
+   "id": "D2",
+   "name": "Prefetch the other perspective's pack once the first one has control",
+   "kind": "delivery",
+   "engine": "same",
+   "effort": "S (after D1)",
+   "reversible": true,
+   "first_switch": {
+    "gzip_mb": 8.5,
+    "typical_4g_s": 5.7,
+    "class": "MEASURED bytes, ESTIMATE time"
+   },
+   "cost": {
+    "walk_only_visitor_extra_gzip_mb": 8.5
+   },
+   "gate": "visitor-flow choice of #85 D2; off by default until owner chooses"
+  },
+  {
+   "id": "D3",
+   "name": "Ship scene imported without LOD chains",
+   "kind": "delivery+memory",
+   "engine": "same",
+   "effort": "S",
+   "reversible": true,
+   "first_visit_any": {
+    "gzip_mb": 5.2,
+    "typical_4g_s": 3.4,
+    "class": "MEASURED bytes, ESTIMATE time"
+   },
+   "cost": {
+    "frames": "UNKNOWN: distant views lose LODs (exterior orbit); vertex order differs on 1,942 meshes"
+   },
+   "gate": "HW frame times with and without LODs on the reference phone (H4)"
+  },
+  {
+   "id": "D4",
+   "name": "Load the ship GLB at run time (GLTFDocument) instead of the imported scene",
+   "kind": "delivery",
+   "engine": "same",
+   "effort": "L",
+   "reversible": true,
+   "first_visit_any_upper_bound": {
+    "gzip_mb": 7.2,
+    "typical_4g_s": 4.8,
+    "class": "MEASURED bytes (raw GLB gzip), UNMEASURED in Godot"
+   },
+   "cost": {
+    "frames": "UNKNOWN",
+    "start": "run-time import on the phone CPU UNMEASURED; no import-time LODs; IDs and materials to re-verify"
+   },
+   "gate": "a lab measurement first; not a #122 candidate"
+  },
+  {
+   "id": "D5",
+   "name": "Size-optimised engine template (unused modules off)",
+   "kind": "delivery",
+   "engine": "same",
+   "effort": "L",
+   "reversible": true,
+   "first_visit_any": {
+    "gzip_mb": null,
+    "class": "SOURCE: Godot docs call module savings very low to moderate; wasm is 10.1 MB gzip"
+   },
+   "cost": {
+    "maintenance": "own template build per Godot release; CI workflow change (excluded from #122)"
+   },
+   "gate": "separate goal; needs a workflow change"
+  },
+  {
+   "id": "D6",
+   "name": "Brotli or precompressed files on Pages",
+   "kind": "delivery",
+   "engine": "same",
+   "effort": "-",
+   "reversible": true,
+   "first_visit_any": {
+    "gzip_mb": 0,
+    "class": "DEPLOY: Pages answered gzip to Accept-Encoding gzip, br"
+   },
+   "gate": "rejected: not offered by the host"
+  },
+  {
+   "id": "E1",
+   "name": "three.js first view before the Godot start (#85 D3)",
+   "kind": "engine/visitor flow",
+   "engine": "second runtime for the first view",
+   "effort": "M-L",
+   "reversible": true,
+   "first_view": {
+    "gzip_mb": 40.3,
+    "typical_4g_s": 26.9,
+    "class": "MEASURED bytes of a one-route slice, ESTIMATE time"
+   },
+   "cost": {
+    "maintenance": "a second runtime of the walk to keep in step; Godot still downloads for the full experience"
+   },
+   "gate": "owner decision #85 D3; escalate separately, not adopted"
+  },
+  {
+   "id": "E2",
+   "name": "Engine migration to three.js",
+   "kind": "engine",
+   "engine": "switch",
+   "effort": "XL (several months, ESTIMATE)",
+   "reversible": false,
+   "frames": {
+    "route_p50_ms": [
+     350,
+     316.7
+    ],
+    "class": "SW+EMU; parity gaps listed in #115"
+   },
+   "gate": "not proposed; only on HW numbers past the #85 section 8 thresholds, as a separate owner decision"
+  },
+  {
+   "id": "E3",
+   "name": "WebGPU or a threaded Godot web build",
+   "kind": "engine",
+   "engine": "same engine, other target",
+   "effort": "-",
+   "reversible": true,
+   "gate": "rejected for now: no official Godot WebGPU export; threads need COOP/COEP headers Pages cannot send"
+  },
+  {
+   "id": "Q1",
+   "name": "Adaptive quality with hysteresis (render scale, lamp count, frame cap) for #124",
+   "kind": "adaptive quality",
+   "engine": "same",
+   "effort": "M",
+   "reversible": true,
+   "benefit": {
+    "class": "UNKNOWN until HW: SW frames cannot rank quality levers"
+   },
+   "gate": "after #122; HW records from #118 PROCEDURE.md"
+  },
+  {
+   "id": "M1",
+   "name": "Memory: free page-side pack buffers after mount, measure MEMFS share",
+   "kind": "memory",
+   "engine": "same",
+   "effort": "S",
+   "reversible": true,
+   "benefit": {
+    "class": "UNMEASURED: the split showed no PSS change; the share held by MEMFS copies is not isolated"
+   },
+   "gate": "measure inside #122 with the D1 change"
+  }
+ ],
+ "ranking": [
+  "D1",
+  "D3",
+  "D2",
+  "M1",
+  "Q1",
+  "E1",
+  "D4",
+  "D5",
+  "E2",
+  "D6",
+  "E3"
+ ],
+ "selected_for_122": "D1"
+}

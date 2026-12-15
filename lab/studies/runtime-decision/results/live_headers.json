@@ -1,0 +1,55 @@
+{
+ "class": "DEPLOY (live GitHub Pages response headers recorded by CI)",
+ "source": "Web explorer run 49388955840 (#630), job 'verify', main 02bbba5, 2026-12-14; request header Accept-Encoding: gzip, br",
+ "cache_control": "max-age=600 on every path",
+ "rows": [
+  {
+   "path": "/",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "content_encoding": "gzip",
+   "wire_bytes": 6382,
+   "file_bytes": 25165
+  },
+  {
+   "path": "viewer/model/wayfarer-2418df7e526a.glb",
+   "status": 200,
+   "content_type": "model/gltf-binary",
+   "content_encoding": "gzip",
+   "wire_bytes": 6685437,
+   "file_bytes": 10264600
+  },
+  {
+   "path": "viewer/vendor/three/draco/draco_decoder.wasm",
+   "status": 200,
+   "content_type": "application/wasm",
+   "content_encoding": "gzip",
+   "wire_bytes": 64272,
+   "file_bytes": 192420
+  },
+  {
+   "path": "play/engine-d85698ef7ee6.js",
+   "status": 200,
+   "content_type": "application/javascript; charset=utf-8",
+   "content_encoding": "gzip",
+   "wire_bytes": 69442,
+   "file_bytes": 279815
+  },
+  {
+   "path": "play/engine-d85698ef7ee6.wasm",
+   "status": 200,
+   "content_type": "application/wasm",
+   "content_encoding": "gzip",
+   "wire_bytes": 10248949,
+   "file_bytes": 39514754
+  },
+  {
+   "path": "play/walk-1a793d3d3450.pck",
+   "status": 200,
+   "content_type": "application/octet-stream",
+   "content_encoding": "gzip",
+   "wire_bytes": 37371775,
+   "file_bytes": 43094176
+  }
+ ]
+}
