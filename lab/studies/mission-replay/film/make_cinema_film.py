@@ -1,11 +1,14 @@
-"""Join the cinematic edition (issue #59): frames from render_cinema.py, a title card, progressive phase labels, one caption per shot, a small
+"""Join the cinematic edition (EC-3 #107: the current production ship; #59 made the earlier dpa5_cinema_film.mp4 on lab candidates, kept as
+history and reproducible at its source commit): frames from render_cinema.py, a title card, progressive phase labels, one caption per shot, a small
 telemetry line, an attitude inset (flight versus thrust), an original synthesized score and the end summary. Standard library only (+ ffmpeg).
 
   python3 lab/studies/mission-replay/film/make_cinema_film.py OUT.mp4 FRAMES_DIR --source-commit SHA [--draft]
 
 Writes OUT.mp4 (1280x720 H.264 + AAC), OUT.vtt (captions sidecar), OUT_score.wav is not kept, OUT_DIR/stills_cinema/*.jpg and
 OUT.json (provenance: sources, shot list against the mission clock, render and audio record). Every number on screen is a row of
-results/dpa4_film.json (shots.lerp_row) or a headline of results/dpa4.json; the candidate figures come from the lab results named in OUT.json.
+results/dpa4_film.json (shots.lerp_row) or a headline of results/dpa4.json; the configuration figures come from the #79 reconciliation
+(lab/variants/reconciled-wayfarer/results/reconciled.json) that EC-1 put into production. The DPA-4 timeline is pinned: it was flown on the
+lighter released ship and is not re-flown here; the end card says how far the current ship's mass moves it.
 """
 import argparse
 import array
@@ -27,8 +30,7 @@ import cinema as C  # noqa: E402
 
 FONT_DIR = '/usr/share/fonts/truetype/dejavu'
 D4 = json.loads((HERE.parent / 'results' / 'dpa4.json').read_text())
-CLOSURE = json.loads((ROOT / 'lab/variants/brow-eye-closure/results/closure.json').read_text())
-HCB = json.loads((ROOT / 'lab/variants/habitat-crown-bracing/results/hcb.json').read_text())
+RECONCILED = json.loads((ROOT / 'lab/variants/reconciled-wayfarer/results/reconciled.json').read_text())
 W, H = 1280, 720
 PHASE_TXT = {'DEPARTURE': ('DEPARTURE', 'at rest, drive ready'), 'ACCELERATION': ('ACCELERATION', 'bow first'),
              'COAST': ('COAST', 'engines off'), 'SURVEY': ('FORWARD SURVEY', 'engines off'), 'FLIP': ('FLIP', 'engines off, turning'),
@@ -55,12 +57,24 @@ def clock(t_s):
     return f'day {d:,.1f}' if t_s > 7200 else f'T+{t_s / 60:,.0f} min'
 
 
-def candidates():
-    """The selected configuration and its mass against the reference timeline (disclosed on the end card)."""
-    clo = CLOSURE['ledger']['net_vs_production_t']['value']
-    ct = HCB['crown'][[r['design'] == 'C' and r['dx'] == 0.0 for r in HCB['crown']].index(True)]['consequences_at_narrow']['added_dry_t']
-    m0 = S.ROWS[0]['mass_t']; hi = clo[1] + ct
-    return dict(closure_t=clo, crown_added_dry_t=round(ct, 2), upper_t=round(hi, 1), departure_t=m0, share=hi / m0)
+def production_model():
+    """The production configuration the frames were rendered from (the switch table and geometry baseline the site pictures carry)."""
+    sys.path.insert(0, str(ROOT / 'tools'))
+    import thumbs
+    return thumbs.model_identity()
+
+
+def configuration():
+    """The current ship's mass against the pinned reference timeline and what dust it leaves uncovered (disclosed on the end card)."""
+    m = RECONCILED['mass']; leg = m['mission_nominal']
+    braking = next(st for st in RECONCILED['states'] if st['id'] == 'BRAKING')
+    uncovered = {u['zone']: u['events_leg'] for u in braking['uncovered']}
+    bow = next(u['events_leg'] for st in RECONCILED['states'] if st['id'] == 'ACCELERATION' for u in st['uncovered'])
+    return dict(added_t=m['applied_nominal_t'], added_low_t=m['applied_low_t'], departure_t=S.ROWS[0]['mass_t'], share=leg['departure_share'],
+                leg_propellant_t=leg['single_leg_propellant_t'], propellant_onboard_t=leg['propellant_onboard_t'],
+                leg_closes=leg['single_leg_closes'], four_burn_c=leg['four_burn_c'], bow_first_events=bow,
+                bore_events=uncovered['ENGINE_BORES'], stern_budget_events=uncovered['STERN_BUDGET'],
+                reconciled_inputs_hash=RECONCILED['inputs_hash'])
 
 
 def score(path, total, marks):
@@ -139,7 +153,7 @@ def main():
     if missing and not a.draft:
         raise SystemExit(f'{len(missing)} frames missing, first {missing[:5]}')
     T0 = C.TITLE_S; main_len = n / C.FPS; T1 = T0 + main_len; total = T1 + C.END_S
-    hl = D4['headline']; last = S.ROWS[-1]; ex = last['exposure_nominal']; cd = candidates()
+    hl = D4['headline']; cf = configuration(); model = production_model()
     ev = []
 
     def add(t0, t1, style, text, pos=None):
@@ -148,7 +162,8 @@ def main():
     # title card
     add(0.4, T0 - 0.3, 'Title', 'G.U. WAYFARER 001', (640, 250))
     add(0.8, T0 - 0.3, 'Sub', 'One leg at 0.016 c, from rest to rest', (640, 318))
-    add(1.4, T0 - 0.3, 'Small', 'Cinematic edition. The fictional (Track F) ship with candidate mechanisms, flown on the DPA-4 reference timeline.', (640, 404))
+    add(1.4, T0 - 0.3, 'Small', 'Cinematic edition. The current production model (Track F, candidate configuration) with candidate mechanisms,', (640, 376))
+    add(1.4, T0 - 0.3, 'Small', 'flown on the pinned DPA-4 reference timeline of the earlier, lighter ship.', (640, 404))
     add(1.4, T0 - 0.3, 'Small', 'Time is compressed and shown on screen. Dust and plume looks are illustrative; the protective spread is unverified.', (640, 432))
     add(1.4, T0 - 0.3, 'Small', 'Music only: space carries no sound. The engineering edition with full telemetry stays available beside this film.', (640, 460))
 
@@ -179,21 +194,23 @@ def main():
             yaw = S.yaw_deg(r)                                          # ship yaw in the departure frame; ASS frz turns the same way
             ev.extend(inset(b0, b1, yaw, r['thrust_MN'] > 0.01))
         t = a1
-    add(T0, T1, 'Status', 'CANDIDATE design, not production  ·  illustrative dust and plumes', (1256, 200))
+    add(T0, T1, 'Status', f'production model {model["configuration"]} ({model["status"]})  ·  pinned DPA-4 timeline  ·  illustrative dust and plumes', (1256, 200))
 
     # end summary
     E = T1
     lines = [
         ('EndHead', 'What this leg shows, and what is still open'),
-        ('End', f'One leg closes on propellant in this model: {hl["trip_days"]:.0f} days, {hl["propellant_t"]:,.0f} t burned, peak {hl["max_accel_g"]:.2f} g at the verified {hl["max_thrust_MN"]:.2f} MN.'),
-        ('End', f'Dust is not solved. Expected breaching grains: Brow {ex["brow"]:,.0f} while bow first (OPEN gap), engine fronts {ex["engine_fronts"]:.0f}, stern disc {ex["stern_disc"]:.0f}.'),
+        ('End', f'The pinned reference leg: {hl["trip_days"]:.0f} days, {hl["propellant_t"]:,.0f} t burned, peak {hl["max_accel_g"]:.2f} g at the verified '
+                f'{hl["max_thrust_MN"]:.2f} MN, flown on the lighter earlier ship.'),
+        ('End', f'This ship is about {cf["added_t"]:.0f} t ({cf["share"] * 100:.1f} %) heavier: one leg still closes on propellant '
+                f'(about {cf["leg_propellant_t"]:,.0f} of {cf["propellant_onboard_t"]:,.0f} t, ESTIMATE). Not re-flown.'),
+        ('End', f'Dust is not solved. Expected critical events per leg: Bow Shield {cf["bow_first_events"]:,.0f} bow first (OPEN gap); '
+                f'braking: engine bores {cf["bore_events"]:.1f}, stern {cf["stern_budget_events"]:.3f}.'),
         ('End', 'The cyan spread and the Lance field are proposed protection (FD-DPA-P, OD-018): zero credit, effectiveness OPEN.'),
-        ('End', 'Single leg only: the four-burn return does not close at 0.016 c. The 300 s flip and the 1 h outage are assumed timings.'),
-        ('End', 'Shown: the Brow closure with turret optics (#51), collar legs and Crown girder at the released station (#57). Lab candidates.'),
-        ('End', f'Not shown: the radiator-tab move (thermal check first) and thrust above 21.77 MN. Candidates add at most {cd["upper_t"]:.0f} t '
-                f'({cd["share"] * 100:.2f} % of departure): timeline not re-run.'),
-        ('Small', f'Sources: results/dpa4_film.json (inputs {S.FILM["inputs_hash"]}), lab/variants/brow-eye-closure, habitat-crown-bracing; '
-                  f'film code at {a.source_commit[:10]}. Score: original, synthesized.'),
+        ('End', f'Single leg only: the four-burn return does not close (about {cf["four_burn_c"]:.4f} c). The 300 s flip and 1 h outage are assumed.'),
+        ('End', 'Turret poses follow the DPA-4 timeline; the reconciled turret table awaits an owner decision (U3). No thrust above 21.77 MN.'),
+        ('Small', f'Sources: production model {model["configuration"]} ({model["baseline"]}), results/dpa4_film.json (inputs {S.FILM["inputs_hash"]}), '
+                  f'reconciled.json ({cf["reconciled_inputs_hash"]}); film code {a.source_commit[:10]}. Original synthesized score.'),
     ]
     y = 168
     for style, text in lines:
@@ -236,9 +253,10 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         body.append(f'Dialogue: {lay},{ts(t0)},{ts(t1)},{st},,0,0,0,,{pre}{tx}')
     ass = tmpd / 'cinema.ass'; ass.write_text(hdr + '\n'.join(body) + '\n')
 
-    vtt = ['WEBVTT', '', 'NOTE Cinematic edition of the DPA-4 reference leg (issue #59). Music only; no narration.', '']
-    allc = [(0.4, T0 - 0.3, 'G.U. WAYFARER 001. One leg at 0.016 c, from rest to rest. Cinematic edition: candidate mechanisms on the reference '
-             'timeline; time compressed; dust and plume looks illustrative; the protective spread is unverified. [quiet synthesized music]')]
+    vtt = ['WEBVTT', '', 'NOTE Cinematic edition of the DPA-4 reference leg on the current production ship (EC-3, issue #107). Music only; no narration.', '']
+    allc = [(0.4, T0 - 0.3, 'G.U. WAYFARER 001. One leg at 0.016 c, from rest to rest. Cinematic edition: the current production model with candidate '
+             'mechanisms on the pinned reference timeline of the earlier, lighter ship; time compressed; dust and plume looks illustrative; the '
+             'protective spread is unverified. [quiet synthesized music]')]
     allc += cues
     allc += [(E + 0.4, total - 0.3, ' '.join(tx for st, tx in lines if st != 'Small'))]
     for i, (c0, c1, tx) in enumerate(allc, 1):
@@ -271,7 +289,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
            '-map', '[o]', '-map', '[au]', '-r', str(C.FPS), '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '26', '-preset', 'slow',
            '-c:a', 'aac', '-b:a', '96k', '-shortest', '-movflags', '+faststart', str(a.out)]
     subprocess.run(cmd, check=True)
-    sd = a.out.parent / 'stills_cinema'; sd.mkdir(exist_ok=True)
+    sd = a.out.parent / f'stills_{a.out.stem}'; sd.mkdir(exist_ok=True)
     starts = {}; t = T0
     for s in C.SHOTS:
         starts[s['id']] = (t, s['dur']); t += s['dur']
@@ -286,16 +304,19 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                         '-q:v', '4', str(sd / f'{name}.jpg')], check=True)
 
     prov = dict(
-        film=a.out.name, edition='cinematic (issue #59)', engineering_edition='dpa5_mission_film.mp4 (issue #50)', source_commit=a.source_commit,
+        film=a.out.name, edition='cinematic, current production ship (EC-3, issue #107)',
+        historical=dict(cinematic='dpa5_cinema_film.mp4 (issue #59, lab candidates on the released ship)',
+                        engineering='dpa5_mission_film.mp4 (issue #50, the DPA-2/DPA-3 candidates on the released ship)'),
+        source_commit=a.source_commit, model=model,
         duration_s=round(total, 2), title_s=T0, end_s=C.END_S, fps=C.FPS, frames=n, size=[W, H], render_size=[2560, 1440],
         timeline=dict(file='lab/studies/mission-replay/results/dpa4_film.json', inputs_hash=S.FILM['inputs_hash'],
                       dpa4_inputs_hash=D4['inputs_hash']),
-        candidates=dict(brow_closure=dict(source='lab/variants/brow-eye-closure', inputs_hash=CLOSURE['inputs_hash'],
-                                          shown='wells, telescopes and outer-Eye truss hidden; generator closure parts added; optics only in the turret heads'),
-                        habitat_crown=dict(source='lab/variants/habitat-crown-bracing', inputs_hash=HCB['inputs_hash'],
-                                           shown='collar legs on the x 55.51 nodes; Crown girder, A-frames and flank struts at dx 0',
-                                           not_shown='LOW tab move (conditional on a thermal check); 2 m shift; ratings above 21.77 MN'),
-                        mass=cd),
+        geometry=dict(ship='production assets built from the commit named in model (data/wayfarer_3d.toml [reconciled])',
+                      mechanisms='DPA-2 engine ends, DPA-3 turrets, stern Lance and plume envelopes keyed on the DPA-4 rows; the production '
+                                 'turret and Lance parts, identical at rest, are hidden so that only these move',
+                      not_shown='the reconciled turret table A9 (F1 forward and latched in acceleration and coast; owner decision U3); '
+                                'thrust above 21.77 MN'),
+        configuration=cf,
         shots=[dict(id=s['id'], film_s=s['dur'], display_s=list(s['d']), mission_s=[round(C.mission_s(s['d'][0]), 1), round(C.mission_s(s['d'][1]), 1)],
                     phase_at_start=S.row_at(s['d'][0] + 1e-6)['phase'], replay=bool(s.get('replay')), caption=s['cap'],
                     camera='rides on the ship' if s.get('ride') else 'departure frame') for s in C.SHOTS],

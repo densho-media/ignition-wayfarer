@@ -1,8 +1,8 @@
 """Cinematic edition checks (issue #59, not part of the pipeline): python3 lab/studies/mission-replay/tests/test_cinema.py
 
 The cinematic film adds no number either: its shots run from rest to rest on the DPA-4 display clock, the flip is one continuous shot, replays
-are labelled and lie inside spans already shown, the dust advances only while the ship moves, and the candidate mass it discloses is the lab
-results' own."""
+are labelled and lie inside spans already shown, the dust advances only while the ship moves, and the mass it discloses against the pinned
+timeline is the #79 reconciliation's own."""
 import json
 import sys
 import unittest
@@ -39,12 +39,13 @@ class Cinema(unittest.TestCase):
         self.assertEqual(dt[0][1], 0.0)
         self.assertLess(dt[-1][1], 1e-9)
 
-    def test_candidate_mass_is_the_lab_results(self):
+    def test_disclosed_mass_is_the_reconciliation(self):
         import make_cinema_film as M
-        cd = M.candidates()
-        clo = json.loads((ROOT / 'lab/variants/brow-eye-closure/results/closure.json').read_text())['ledger']['net_vs_production_t']['value']
-        self.assertEqual(cd['closure_t'], clo)
-        self.assertLess(cd['share'], 0.002, 'the candidates stay far below the timeline resolution; otherwise the leg must be re-run')
+        cf = M.configuration()
+        rec = json.loads((ROOT / 'lab/variants/reconciled-wayfarer/results/reconciled.json').read_text())['mass']
+        self.assertEqual(cf['added_t'], rec['applied_nominal_t'])
+        self.assertEqual(cf['departure_t'], S.ROWS[0]['mass_t'], 'the pinned timeline starts from the released departure mass')
+        self.assertTrue(cf['leg_closes'], 'a pinned leg the current ship could not fly must not be shown as its mission')
 
 
 if __name__ == '__main__':

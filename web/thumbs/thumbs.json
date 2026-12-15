@@ -1,6 +1,6 @@
 {
  "contract": "WF_WOS_THUMBS",
- "git_revision": "9db9319",
+ "git_revision": "76187da",
  "thumbs": {
   "ship-side": {
    "class": "MODEL",
@@ -257,7 +257,7 @@
    ],
    "files": {
     "sim-compare-480.webp": {
-     "bytes": 6466,
+     "bytes": 6500,
      "quality": 78,
      "size": [
       480,
@@ -265,7 +265,7 @@
      ]
     },
     "sim-compare-960.webp": {
-     "bytes": 15722,
+     "bytes": 15678,
      "quality": 78,
      "size": [
       960,
@@ -273,7 +273,7 @@
      ]
     }
    },
-   "revision": "f8e0f71",
+   "revision": "76187da",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -283,9 +283,9 @@
      "crown_frame": "GIRDER",
      "collar_legs": "REROUTED",
      "dust_protection": true,
-     "low_tabs": "RELEASED"
+     "low_tabs": "CANOPY"
     },
-    "baseline": "references/baseline_ec1_reconciled_105_viewer"
+    "baseline": "references/baseline_ech_low_tabs_111"
    }
   },
   "sim-lab": {
