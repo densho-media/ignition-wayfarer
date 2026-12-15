@@ -1,0 +1,282 @@
+[
+ {
+  "profile": "phone",
+  "pose": "threequarter",
+  "page": "entry",
+  "file": "phone_threequarter_entry.png",
+  "camera": [
+   835.7001400649633,
+   520.7502146814147,
+   983.6393058423197,
+   -32.21688440406123,
+   0,
+   1.1444091796875e-05
+  ],
+  "renderer": {
+   "calls": 5731,
+   "triangles": 1826750,
+   "geometries": 2202
+  }
+ },
+ {
+  "profile": "phone",
+  "pose": "threequarter",
+  "page": "viewer",
+  "file": "phone_threequarter_viewer.png",
+  "camera": [
+   814.4807622510557,
+   508.01857911470785,
+   959.5906559388925,
+   -32.21686960679051,
+   0,
+   6.499999997799932e-06
+  ],
+  "calls": 5731,
+  "triangles": 1826750
+ },
+ {
+  "profile": "phone",
+  "pose": "habitat",
+  "page": "entry",
+  "file": "phone_habitat_entry.png",
+  "camera": [
+   64.69,
+   -155.21,
+   134.03000000000003,
+   67.65,
+   19.589999999999996,
+   -11.89
+  ],
+  "renderer": {
+   "calls": 2275,
+   "triangles": 819240,
+   "geometries": 1068
+  }
+ },
+ {
+  "profile": "phone",
+  "pose": "habitat",
+  "page": "viewer",
+  "file": "phone_habitat_viewer.png",
+  "camera": [
+   64.69,
+   -155.21,
+   134.03000000000003,
+   67.65,
+   19.589999999999996,
+   -11.89
+  ],
+  "calls": 2286,
+  "triangles": 833004
+ },
+ {
+  "profile": "phone",
+  "pose": "bow",
+  "page": "entry",
+  "file": "phone_bow_entry.png",
+  "camera": [
+   299.21000000000004,
+   -19.669999999999995,
+   150.34000000000003,
+   80.1,
+   19.36,
+   -14.65
+  ],
+  "renderer": {
+   "calls": 3149,
+   "triangles": 1413614,
+   "geometries": 1466
+  }
+ },
+ {
+  "profile": "phone",
+  "pose": "bow",
+  "page": "viewer",
+  "file": "phone_bow_viewer.png",
+  "camera": [
+   299.21000000000004,
+   -19.669999999999995,
+   150.34000000000003,
+   80.1,
+   19.36,
+   -14.65
+  ],
+  "calls": 3199,
+  "triangles": 1430920
+ },
+ {
+  "profile": "phone",
+  "pose": "aft",
+  "page": "entry",
+  "file": "phone_aft_entry.png",
+  "camera": [
+   -382.66999999999996,
+   2.3699999999999943,
+   101.54,
+   -21.51,
+   1.26,
+   2.06
+  ],
+  "renderer": {
+   "calls": 5557,
+   "triangles": 1742572,
+   "geometries": 2126
+  }
+ },
+ {
+  "profile": "phone",
+  "pose": "aft",
+  "page": "viewer",
+  "file": "phone_aft_viewer.png",
+  "camera": [
+   -382.66999999999996,
+   2.3699999999999943,
+   101.54,
+   -21.51,
+   1.26,
+   2.06
+  ],
+  "calls": 5575,
+  "triangles": 1756824
+ },
+ {
+  "profile": "desktop",
+  "pose": "threequarter",
+  "page": "entry",
+  "file": "desktop_threequarter_entry.png",
+  "camera": [
+   310.1119603919842,
+   205.39730687762724,
+   387.9727022129431,
+   -32.21688440406123,
+   0,
+   1.1444091796875e-05
+  ],
+  "renderer": {
+   "calls": 5731,
+   "triangles": 1826750,
+   "geometries": 2202
+  }
+ },
+ {
+  "profile": "desktop",
+  "pose": "threequarter",
+  "page": "viewer",
+  "file": "desktop_threequarter_viewer.png",
+  "camera": [
+   313.13310679722383,
+   207.2099858424086,
+   391.39664642454954,
+   -32.21686960679051,
+   0,
+   6.499999997799932e-06
+  ],
+  "calls": 5731,
+  "triangles": 1826750
+ },
+ {
+  "profile": "desktop",
+  "pose": "habitat",
+  "page": "entry",
+  "file": "desktop_habitat_entry.png",
+  "camera": [
+   64.69,
+   -155.21,
+   134.03000000000003,
+   67.65,
+   19.589999999999996,
+   -11.89
+  ],
+  "renderer": {
+   "calls": 4085,
+   "triangles": 1526348,
+   "geometries": 1763
+  }
+ },
+ {
+  "profile": "desktop",
+  "pose": "habitat",
+  "page": "viewer",
+  "file": "desktop_habitat_viewer.png",
+  "camera": [
+   64.69,
+   -155.21,
+   134.03000000000003,
+   67.65,
+   19.589999999999996,
+   -11.89
+  ],
+  "calls": 4004,
+  "triangles": 1520500
+ },
+ {
+  "profile": "desktop",
+  "pose": "bow",
+  "page": "entry",
+  "file": "desktop_bow_entry.png",
+  "camera": [
+   299.21000000000004,
+   -19.669999999999995,
+   150.34000000000003,
+   80.1,
+   19.36,
+   -14.65
+  ],
+  "renderer": {
+   "calls": 5731,
+   "triangles": 1826750,
+   "geometries": 2202
+  }
+ },
+ {
+  "profile": "desktop",
+  "pose": "bow",
+  "page": "viewer",
+  "file": "desktop_bow_viewer.png",
+  "camera": [
+   299.21000000000004,
+   -19.669999999999995,
+   150.34000000000003,
+   80.1,
+   19.36,
+   -14.65
+  ],
+  "calls": 5731,
+  "triangles": 1826750
+ },
+ {
+  "profile": "desktop",
+  "pose": "aft",
+  "page": "entry",
+  "file": "desktop_aft_entry.png",
+  "camera": [
+   -382.66999999999996,
+   2.3699999999999943,
+   101.54,
+   -21.51,
+   1.26,
+   2.06
+  ],
+  "renderer": {
+   "calls": 5731,
+   "triangles": 1826750,
+   "geometries": 2202
+  }
+ },
+ {
+  "profile": "desktop",
+  "pose": "aft",
+  "page": "viewer",
+  "file": "desktop_aft_viewer.png",
+  "camera": [
+   -382.66999999999996,
+   2.3699999999999943,
+   101.54,
+   -21.51,
+   1.26,
+   2.06
+  ],
+  "calls": 5731,
+  "triangles": 1826750
+ }
+]

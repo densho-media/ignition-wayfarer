@@ -1,0 +1,249 @@
+{
+ "tag": "entry_phone-landscape_r1",
+ "profile": "phone-landscape",
+ "viewport": {
+  "viewport": {
+   "width": 844,
+   "height": 390
+  },
+  "deviceScaleFactor": 3,
+  "isMobile": true,
+  "hasTouch": true
+ },
+ "cpu_throttle": 1,
+ "seconds": 12,
+ "date": "2026-12-15T14:20:42.011Z",
+ "class": "EMU + SW (emulated viewport, SwiftShader in a 4-core cloud container); bytes and the opt-in check are renderer independent",
+ "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+ "cold": {
+  "kind": "cold",
+  "ready_wall_s": 4.719,
+  "page_ready_ms": 1717,
+  "first_interaction_ms": 4601,
+  "error": null,
+  "ship": {
+   "glb_file": "ship-d8470c116b7a.glb",
+   "meshes": 5751,
+   "triangles": 1827542
+  },
+  "renderer": {
+   "calls": 5731,
+   "triangles": 1826750,
+   "geometries": 2202
+  },
+  "network_to_first_interaction": {
+   "requests": 10,
+   "wire_bytes": 4943562,
+   "from_cache": 0,
+   "files": [
+    {
+     "url": "/ignition-wayfarer/lab-entry/",
+     "wire": 1607,
+     "cached": false,
+     "encoding": "gzip"
+    },
+    {
+     "url": "/ignition-wayfarer/lab-entry/entry.js",
+     "wire": 2995,
+     "cached": false,
+     "encoding": "gzip"
+    },
+    {
+     "url": "/ignition-wayfarer/lab-entry/vendor/addons/loaders/GLTFLoader.js",
+     "wire": 23904,
+     "cached": false,
+     "encoding": "gzip"
+    },
+    {
+     "url": "/ignition-wayfarer/lab-entry/vendor/addons/controls/OrbitControls.js",
+     "wire": 7079,
+     "cached": false,
+     "encoding": "gzip"
+    },
+    {
+     "url": "/ignition-wayfarer/lab-entry/vendor/addons/libs/meshopt_decoder.module.js",
+     "wire": 6691,
+     "cached": false,
+     "encoding": "gzip"
+    },
+    {
+     "url": "/ignition-wayfarer/lab-entry/vendor/three.module.min.js",
+     "wire": 171744,
+     "cached": false,
+     "encoding": "gzip"
+    },
+    {
+     "url": "/ignition-wayfarer/lab-entry/vendor/addons/environments/RoomEnvironment.js",
+     "wire": 1406,
+     "cached": false,
+     "encoding": "gzip"
+    },
+    {
+     "url": "/ignition-wayfarer/lab-entry/vendor/addons/utils/BufferGeometryUtils.js",
+     "wire": 7158,
+     "cached": false,
+     "encoding": "gzip"
+    },
+    {
+     "url": "/ignition-wayfarer/lab-entry/ship.json",
+     "wire": 956,
+     "cached": false,
+     "encoding": "gzip"
+    },
+    {
+     "url": "/ignition-wayfarer/lab-entry/ship-d8470c116b7a.glb",
+     "wire": 4720022,
+     "cached": false,
+     "encoding": "gzip"
+    }
+   ],
+   "godot_or_eva": []
+  },
+  "idle_draws_5s": 0,
+  "orbit": {
+   "draws": 20,
+   "frames": {
+    "n": 19,
+    "p50_ms": 1016.7,
+    "p95_ms": 1449.9,
+    "max_ms": 1449.9
+   },
+   "camera_after": [
+    -382.57215054723156,
+    298.4924359851442,
+    151.278337995841,
+    -33.70167918425102,
+    0.10374429640853579,
+    -2.28738113649851
+   ]
+  },
+  "js_heap_used": 29911712,
+  "pss": {
+   "by_type": {
+    "browser": 46024704,
+    "zygote": 24866816,
+    "gpu-process": 265064448,
+    "utility": 28396544,
+    "renderer": 297433088
+   },
+   "total": 661785600
+  },
+  "godot_or_eva_before_opt_in": []
+ },
+ "repeat": {
+  "kind": "repeat",
+  "ready_wall_s": 3.863,
+  "page_ready_ms": 1640,
+  "first_interaction_ms": 3831,
+  "error": null,
+  "ship": {
+   "glb_file": "ship-d8470c116b7a.glb",
+   "meshes": 5751,
+   "triangles": 1827542
+  },
+  "renderer": {
+   "calls": 5731,
+   "triangles": 1826750,
+   "geometries": 2202
+  },
+  "network_to_first_interaction": {
+   "requests": 10,
+   "wire_bytes": 956,
+   "from_cache": 2,
+   "files": [
+    {
+     "url": "/ignition-wayfarer/lab-entry/entry.js",
+     "wire": 0,
+     "cached": false,
+     "encoding": "gzip"
+    },
+    {
+     "url": "/ignition-wayfarer/lab-entry/",
+     "wire": 0,
+     "cached": true,
+     "encoding": "gzip"
+    },
+    {
+     "url": "/ignition-wayfarer/lab-entry/vendor/three.module.min.js",
+     "wire": 0,
+     "cached": false,
+     "encoding": "gzip"
+    },
+    {
+     "url": "/ignition-wayfarer/lab-entry/vendor/addons/loaders/GLTFLoader.js",
+     "wire": 0,
+     "cached": false,
+     "encoding": "gzip"
+    },
+    {
+     "url": "/ignition-wayfarer/lab-entry/vendor/addons/controls/OrbitControls.js",
+     "wire": 0,
+     "cached": false,
+     "encoding": "gzip"
+    },
+    {
+     "url": "/ignition-wayfarer/lab-entry/vendor/addons/environments/RoomEnvironment.js",
+     "wire": 0,
+     "cached": false,
+     "encoding": "gzip"
+    },
+    {
+     "url": "/ignition-wayfarer/lab-entry/vendor/addons/libs/meshopt_decoder.module.js",
+     "wire": 0,
+     "cached": false,
+     "encoding": "gzip"
+    },
+    {
+     "url": "/ignition-wayfarer/lab-entry/vendor/addons/utils/BufferGeometryUtils.js",
+     "wire": 0,
+     "cached": false,
+     "encoding": "gzip"
+    },
+    {
+     "url": "/ignition-wayfarer/lab-entry/ship.json",
+     "wire": 956,
+     "cached": false,
+     "encoding": "gzip"
+    },
+    {
+     "url": "/ignition-wayfarer/lab-entry/ship-d8470c116b7a.glb",
+     "wire": 0,
+     "cached": true,
+     "encoding": "gzip"
+    }
+   ],
+   "godot_or_eva": []
+  },
+  "idle_draws_5s": 0,
+  "orbit": {
+   "draws": 22,
+   "frames": {
+    "n": 21,
+    "p50_ms": 966.6,
+    "p95_ms": 1066.6,
+    "max_ms": 1133.3
+   },
+   "camera_after": [
+    -415.67674311323697,
+    295.71362793510104,
+    -16.873185208686145,
+    -32.647438424355414,
+    0.044351904593554536,
+    -2.8347319276557954
+   ]
+  },
+  "js_heap_used": 22405544,
+  "pss": {
+   "by_type": {
+    "browser": 46189568,
+    "zygote": 24868864,
+    "gpu-process": 266972160,
+    "utility": 28138496,
+    "renderer": 221198336
+   },
+   "total": 587367424
+  },
+  "godot_or_eva_before_opt_in": []
+ },
+ "console_errors": []
+}

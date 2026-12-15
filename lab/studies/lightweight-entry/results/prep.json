@@ -1,0 +1,159 @@
+{
+ "release": "20261215-0e4d3e6-dirty",
+ "git_revision": "0e4d3e64aa207822da0418e81a3422742dd520f5",
+ "geometry_diff": {
+  "baseline": "baseline_ech_low_tabs_111",
+  "result": "PASS",
+  "changed": 0,
+  "added": 0,
+  "removed": 0,
+  "links_changed": 0
+ },
+ "viewer_build": {
+  "glb_file": "model/wayfarer-3e74248e1efd.glb",
+  "glb_sha256": "3e74248e1efdfe2d386b5eea9d78268384a0f183a14c75e15c78858a41987e2f",
+  "triangles": 1827542,
+  "three": "0.170.0",
+  "draco": true
+ },
+ "viewer_glb": {
+  "bytes": 10264556,
+  "gzip_bytes": 6668517,
+  "sha256": "3e74248e1efdfe2d386b5eea9d78268384a0f183a14c75e15c78858a41987e2f"
+ },
+ "entry_glb": {
+  "file": "ship-d8470c116b7a.glb",
+  "bytes": 14737400,
+  "gzip_bytes": 4719771,
+  "sha256": "d8470c116b7a95e8a5e63980cd10a936b937cc810cd3ae88d2a7854c39b3202a"
+ },
+ "page_files": {
+  "index.html": {
+   "bytes": 2893,
+   "gzip_bytes": 1367
+  },
+  "entry.js": {
+   "bytes": 6958,
+   "gzip_bytes": 2749
+  },
+  "vendor/three.module.min.js": {
+   "bytes": 691648,
+   "gzip_bytes": 171496
+  },
+  "vendor/addons/loaders/GLTFLoader.js": {
+   "bytes": 110273,
+   "gzip_bytes": 23657
+  },
+  "vendor/addons/controls/OrbitControls.js": {
+   "bytes": 32134,
+   "gzip_bytes": 6833
+  },
+  "vendor/addons/environments/RoomEnvironment.js": {
+   "bytes": 3606,
+   "gzip_bytes": 1160
+  },
+  "vendor/addons/utils/BufferGeometryUtils.js": {
+   "bytes": 31768,
+   "gzip_bytes": 6912
+  },
+  "vendor/addons/libs/meshopt_decoder.module.js": {
+   "bytes": 24850,
+   "gzip_bytes": 6445
+  }
+ },
+ "handoff_files": {
+  "play/engine-d85698ef7ee6.audio.position.worklet.js": {
+   "bytes": 2973,
+   "gzip_bytes": 1167
+  },
+  "play/engine-d85698ef7ee6.audio.worklet.js": {
+   "bytes": 7298,
+   "gzip_bytes": 2204
+  },
+  "play/engine-d85698ef7ee6.js": {
+   "bytes": 279815,
+   "gzip_bytes": 68740
+  },
+  "play/engine-d85698ef7ee6.wasm": {
+   "bytes": 39514754,
+   "gzip_bytes": 10114291
+  },
+  "play/play.json": {
+   "bytes": 357,
+   "gzip_bytes": 251
+  },
+  "play/walk-401051bd1789.html": {
+   "bytes": 13658,
+   "gzip_bytes": 5419
+  },
+  "play/walk-401051bd1789.pck": {
+   "bytes": 43093184,
+   "gzip_bytes": 37350388
+  }
+ },
+ "tool": "@gltf-transform/cli@4.2.1",
+ "ship_json": {
+  "glb_file": "ship-d8470c116b7a.glb",
+  "glb_bytes": 14737400,
+  "glb_gzip_bytes": 4719771,
+  "page_gzip_bytes": 220619,
+  "model_identity": "ech_low_tabs_111",
+  "hidden_nodes": [
+   "WF_0b98628fb0278cce",
+   "WF_1014d4da019e5dba",
+   "WF_12b5dc1c449bfb89",
+   "WF_17ed29c71c9c8716",
+   "WF_223024eef3ebc73f",
+   "WF_243ed235d51a284d",
+   "WF_268fc76746e89b9f",
+   "WF_304d8df1b37c67dc",
+   "WF_3c1f1b7f74fb07e5",
+   "WF_41f5cbd245d29566",
+   "WF_42854bd14bc6ce3f",
+   "WF_4405f5016ce9b455",
+   "WF_447e77b58dcefeb0",
+   "WF_4686c971fcd1e955",
+   "WF_4f248e45b15bd5ed",
+   "WF_50057bf1e32f9fb1",
+   "WF_51d8b6136ffeca35",
+   "WF_5d5e938231680ac9",
+   "WF_65aa9aff1ddd6295",
+   "WF_6e9ef0b873136c6a",
+   "WF_71633567736a7a90",
+   "WF_7648c1c89a0b8be0",
+   "WF_7c1360f98758a3d1",
+   "WF_7c24d59472e189ab",
+   "WF_7cbb6062f43d3681",
+   "WF_7d34c5b639d518e0",
+   "WF_8024af73a25f561f",
+   "WF_80cebff6dcc6f0eb",
+   "WF_8203f6210cb23be8",
+   "WF_82254a25071d6058",
+   "WF_82f6a3515e2ba9d2",
+   "WF_87aa68a2f68fb16f",
+   "WF_89013916ff835803",
+   "WF_8fd39ffdda2d309c",
+   "WF_9699afe6d9153ef6",
+   "WF_99632e7dadc342e2",
+   "WF_9ec2969f93ff6543",
+   "WF_ac347039ff50d0ba",
+   "WF_ad3e279c11311054",
+   "WF_ae97b28df877ac48",
+   "WF_b24257583f6bccc9",
+   "WF_b80de817b1d853a6",
+   "WF_bf0fa8d8f9017421",
+   "WF_c6cc8fb46e13fbed",
+   "WF_d132a71364576bc8",
+   "WF_d38dc534901e713c",
+   "WF_d8a153bf5fe120e6",
+   "WF_df49221dee0605a3",
+   "WF_e70f52c64d5e0685",
+   "WF_eade436ca4f95b85",
+   "WF_f922a4c87c7b2c11",
+   "WF_f9edf37457b15297"
+  ],
+  "handoff": {
+   "interior_gzip_bytes": 47542460
+  }
+ }
+}
