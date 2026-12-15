@@ -1,0 +1,381 @@
+{
+ "class": "SW+EMU frame times and times (relative only); bytes, PSS and counters MEASURED; delivery ESTIMATE",
+ "groups": {
+  "godot-phone-cpu1": {
+   "runs": [
+    "godot-phone-1",
+    "godot-phone-2",
+    "godot-phone-3"
+   ],
+   "control_s": 5.135,
+   "engine_ready_s": 2.931,
+   "bytes_total": 82893971,
+   "bytes_gzip": 47529461,
+   "largest": [
+    {
+     "url": "/ignition-wayfarer/play/walk-b5bd6db97911.pck",
+     "bytes": 43085744,
+     "gzip": 37341012
+    },
+    {
+     "url": "/ignition-wayfarer/play/engine-d85698ef7ee6.wasm",
+     "bytes": 39514754,
+     "gzip": 10114291
+    },
+    {
+     "url": "/ignition-wayfarer/play/engine-d85698ef7ee6.js",
+     "bytes": 279815,
+     "gzip": 68740
+    },
+    {
+     "url": "/ignition-wayfarer/play/walk-b5bd6db97911.html?arg=--&arg=--touch-probe",
+     "bytes": 13658,
+     "gzip": 5418
+    }
+   ],
+   "frames_route": {
+    "p50_ms": 350,
+    "p95_ms": 483.4,
+    "max_ms": 533.3,
+    "fps_mean": 2.73
+   },
+   "frames_by_phase": {
+    "approach": {
+     "p50_ms": 350,
+     "p95_ms": 450
+    },
+    "door": {
+     "p50_ms": 350,
+     "p95_ms": 399.9
+    },
+    "through": {
+     "p50_ms": 349.9,
+     "p95_ms": 450
+    }
+   },
+   "scale": [
+    {
+     "start": 0.35,
+     "end": 0.35
+    },
+    {
+     "start": 0.35,
+     "end": 0.35
+    },
+    {
+     "start": 0.35,
+     "end": 0.35
+    }
+   ],
+   "stopped_at_door_z_m": [
+    2.62,
+    2.61,
+    2.61
+   ],
+   "through_door": [
+    true,
+    true,
+    true
+   ],
+   "pss_total_mb": 943.399,
+   "pss_by_type_mb": {
+    "browser": 45.662,
+    "zygote": 22.07,
+    "gpu-process": 394.379,
+    "utility": 47.549,
+    "renderer": 433.505
+   },
+   "js_heap_mb": 15.11,
+   "errors": [],
+   "delivery_estimate_s": {
+    "slow_4g": 96.0,
+    "typical_4g": 32.1,
+    "fast_4g": 9.7,
+    "broadband": 3.9
+   }
+  },
+  "godot-phone-cpu4": {
+   "runs": [
+    "godot-phone-cpu4"
+   ],
+   "control_s": 14.848,
+   "engine_ready_s": 12.052,
+   "bytes_total": 82893971,
+   "bytes_gzip": 47529461,
+   "largest": [
+    {
+     "url": "/ignition-wayfarer/play/walk-b5bd6db97911.pck",
+     "bytes": 43085744,
+     "gzip": 37341012
+    },
+    {
+     "url": "/ignition-wayfarer/play/engine-d85698ef7ee6.wasm",
+     "bytes": 39514754,
+     "gzip": 10114291
+    },
+    {
+     "url": "/ignition-wayfarer/play/engine-d85698ef7ee6.js",
+     "bytes": 279815,
+     "gzip": 68740
+    },
+    {
+     "url": "/ignition-wayfarer/play/walk-b5bd6db97911.html?arg=--&arg=--touch-probe",
+     "bytes": 13658,
+     "gzip": 5418
+    }
+   ],
+   "frames_route": {
+    "p50_ms": 466.7,
+    "p95_ms": 616.6,
+    "max_ms": 699.9,
+    "fps_mean": 2.06
+   },
+   "frames_by_phase": {
+    "approach": {
+     "p50_ms": 450,
+     "p95_ms": 633.3
+    },
+    "door": {
+     "p50_ms": 466.7,
+     "p95_ms": 616.6
+    },
+    "through": {
+     "p50_ms": 483.2,
+     "p95_ms": 550.1
+    }
+   },
+   "scale": [
+    {
+     "start": 0.35,
+     "end": 0.35
+    }
+   ],
+   "stopped_at_door_z_m": [
+    2.33
+   ],
+   "through_door": [
+    true
+   ],
+   "pss_total_mb": 994.366,
+   "pss_by_type_mb": {
+    "browser": 46.383,
+    "zygote": 22.024,
+    "gpu-process": 393.763,
+    "utility": 47.126,
+    "renderer": 485.071
+   },
+   "js_heap_mb": 14.595,
+   "errors": [],
+   "delivery_estimate_s": {
+    "slow_4g": 96.0,
+    "typical_4g": 32.1,
+    "fast_4g": 9.7,
+    "broadband": 3.9
+   }
+  },
+  "three-phone-cpu1": {
+   "runs": [
+    "three-phone-1",
+    "three-phone-2",
+    "three-phone-3"
+   ],
+   "control_s": 2.384,
+   "engine_ready_s": 0.626,
+   "bytes_total": 21764542,
+   "bytes_gzip": 7190705,
+   "largest": [
+    {
+     "url": "/slice/assets/docked-meshopt.glb",
+     "bytes": 15524316,
+     "gzip": 4808432
+    },
+    {
+     "url": "/slice/assets/newcomer.glb",
+     "bytes": 5304916,
+     "gzip": 2157919
+    },
+    {
+     "url": "/slice/vendor/three/three.module.min.js",
+     "bytes": 691648,
+     "gzip": 171496
+    },
+    {
+     "url": "/slice/vendor/three/addons/loaders/GLTFLoader.js",
+     "bytes": 110273,
+     "gzip": 23657
+    },
+    {
+     "url": "/slice/assets/ring.json",
+     "bytes": 36656,
+     "gzip": 6359
+    }
+   ],
+   "frames_route": {
+    "p50_ms": 316.7,
+    "p95_ms": 466.6,
+    "max_ms": 500,
+    "fps_mean": 3.12
+   },
+   "frames_by_phase": {
+    "approach": {
+     "p50_ms": 316.6,
+     "p95_ms": 383.4
+    },
+    "door": {
+     "p50_ms": 333.4,
+     "p95_ms": 483.3
+    },
+    "through": {
+     "p50_ms": 299.9,
+     "p95_ms": 350.1
+    }
+   },
+   "scale": [
+    {
+     "start": 0.3541666666666667,
+     "end": 0.35
+    },
+    {
+     "start": 0.3541666666666667,
+     "end": 0.35
+    },
+    {
+     "start": 0.3541666666666667,
+     "end": 0.35
+    }
+   ],
+   "stopped_at_door_z_m": [
+    2.59,
+    2.59,
+    2.59
+   ],
+   "through_door": [
+    true,
+    true,
+    true
+   ],
+   "pss_total_mb": 480.109,
+   "pss_by_type_mb": {
+    "browser": 46.468,
+    "zygote": 24.654,
+    "gpu-process": 174.35,
+    "utility": 27.846,
+    "renderer": 206.092
+   },
+   "js_heap_mb": 27.542,
+   "errors": [],
+   "delivery_estimate_s": {
+    "slow_4g": 15.3,
+    "typical_4g": 5.2,
+    "fast_4g": 1.7,
+    "broadband": 0.7
+   }
+  },
+  "three-phone-cpu4": {
+   "runs": [
+    "three-phone-cpu4"
+   ],
+   "control_s": 5.102,
+   "engine_ready_s": 2.971,
+   "bytes_total": 21764542,
+   "bytes_gzip": 7190705,
+   "largest": [
+    {
+     "url": "/slice/assets/docked-meshopt.glb",
+     "bytes": 15524316,
+     "gzip": 4808432
+    },
+    {
+     "url": "/slice/assets/newcomer.glb",
+     "bytes": 5304916,
+     "gzip": 2157919
+    },
+    {
+     "url": "/slice/vendor/three/three.module.min.js",
+     "bytes": 691648,
+     "gzip": 171496
+    },
+    {
+     "url": "/slice/vendor/three/addons/loaders/GLTFLoader.js",
+     "bytes": 110273,
+     "gzip": 23657
+    },
+    {
+     "url": "/slice/assets/ring.json",
+     "bytes": 36656,
+     "gzip": 6359
+    }
+   ],
+   "frames_route": {
+    "p50_ms": 399.9,
+    "p95_ms": 500,
+    "max_ms": 516.8,
+    "fps_mean": 2.48
+   },
+   "frames_by_phase": {
+    "approach": {
+     "p50_ms": 433.2,
+     "p95_ms": 516.6
+    },
+    "door": {
+     "p50_ms": 416.7,
+     "p95_ms": 483.3
+    },
+    "through": {
+     "p50_ms": 350,
+     "p95_ms": 466.7
+    }
+   },
+   "scale": [
+    {
+     "start": 0.4166666666666667,
+     "end": 0.35
+    }
+   ],
+   "stopped_at_door_z_m": [
+    2.48
+   ],
+   "through_door": [
+    true
+   ],
+   "pss_total_mb": 563.671,
+   "pss_by_type_mb": {
+    "browser": 45.936,
+    "zygote": 24.936,
+    "gpu-process": 179.185,
+    "utility": 27.766,
+    "renderer": 285.849
+   },
+   "js_heap_mb": 45.197,
+   "errors": [],
+   "delivery_estimate_s": {
+    "slow_4g": 15.3,
+    "typical_4g": 5.2,
+    "fast_4g": 1.7,
+    "broadband": 0.7
+   }
+  }
+ },
+ "link_profiles": {
+  "slow_4g": {
+   "mbit_s": 4,
+   "rtt_s": 0.15,
+   "round_trips": 6
+  },
+  "typical_4g": {
+   "mbit_s": 12,
+   "rtt_s": 0.07,
+   "round_trips": 6
+  },
+  "fast_4g": {
+   "mbit_s": 40,
+   "rtt_s": 0.04,
+   "round_trips": 6
+  },
+  "broadband": {
+   "mbit_s": 100,
+   "rtt_s": 0.02,
+   "round_trips": 6
+  }
+ }
+}

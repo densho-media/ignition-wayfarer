@@ -1,0 +1,294 @@
+{
+ "schema": "wf-device-diagnostics/1",
+ "tool": "harness",
+ "label": "local chromium phone",
+ "notes": "driven through the bookmarklet harness",
+ "evidence_class": "EMU+SW",
+ "recorded": "2026-12-15T08:05:06.339Z",
+ "experience": "interior",
+ "url": "/ignition-wayfarer/play/walk-92f8fc86fcf6.html?arg=--&arg=--touch-probe#interior",
+ "settings": {
+  "touch_probe": true,
+  "seconds": 60,
+  "warm_up_s": 6,
+  "harness": "1",
+  "full_screen": true,
+  "frame": "iframe",
+  "stopped_early": false,
+  "reached_control": true
+ },
+ "build": {
+  "site_root": "http://127.0.0.1:8765/ignition-wayfarer/",
+  "play": {
+   "entry": "walk-92f8fc86fcf6.html",
+   "godot": "4.7.2",
+   "git_revision": "9fc1ba846ccc492a531a465eaf9f46623e487e9a",
+   "bytes": {
+    "html": 13658,
+    "js": 279815,
+    "wasm": 39514754,
+    "pck": 43085552,
+    "audio.position.worklet": 2973,
+    "audio.worklet": 7298
+   }
+  },
+  "viewer": {
+   "git_revision": "9fc1ba846ccc492a531a465eaf9f46623e487e9a",
+   "git_dirty": true,
+   "built_utc": "2026-12-15T07:44:27Z"
+  }
+ },
+ "device": {
+  "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.88 Safari/537.36",
+  "ua_data": {
+   "brands": [
+    {
+     "brand": "Chromium",
+     "version": "158"
+    },
+    {
+     "brand": "Not.A/Brand",
+     "version": "24"
+    },
+    {
+     "brand": "HeadlessChrome",
+     "version": "158"
+    }
+   ],
+   "fullVersionList": [
+    {
+     "brand": "Chromium",
+     "version": "158.0.8127.88"
+    },
+    {
+     "brand": "Not.A/Brand",
+     "version": "24.0.0.0"
+    },
+    {
+     "brand": "HeadlessChrome",
+     "version": "158.0.8127.88"
+    }
+   ],
+   "mobile": false,
+   "model": "",
+   "platform": "Linux",
+   "platformVersion": ""
+  },
+  "dpr": 3,
+  "screen_css": [
+   844,
+   390
+  ],
+  "viewport_css": [
+   844,
+   390
+  ],
+  "orientation": "landscape-primary",
+  "pointer": "coarse",
+  "cores": 4,
+  "device_memory_gb": 16,
+  "connection": {
+   "effective_type": "4g",
+   "downlink_mbps": 9.5,
+   "rtt_ms": 0,
+   "save_data": false
+  },
+  "webgpu_api": true,
+  "cross_origin_isolated": false,
+  "gl": {
+   "webgl2": true,
+   "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "vendor": "Google Inc. (Google)",
+   "max_texture_size": 8192
+  }
+ },
+ "cache": "cold",
+ "timeline_ms": {
+  "engine_running": 5292,
+  "scene_ready": 5292,
+  "first_dialog": 5292,
+  "control": 9919,
+  "measure_start": 19381,
+  "measure_end": 79640,
+  "installed": 6,
+  "wasm_response_end": 259,
+  "pck_response_end": 447
+ },
+ "setup_dialog_s": 4.63,
+ "bytes": {
+  "by_kind": {
+   "js": {
+    "count": 1,
+    "transfer": 69040,
+    "encoded": 68740,
+    "decoded": 279815,
+    "response_end_ms": 48
+   },
+   "wasm": {
+    "count": 1,
+    "transfer": 10114591,
+    "encoded": 10114291,
+    "decoded": 39514754,
+    "response_end_ms": 259
+   },
+   "pck": {
+    "count": 1,
+    "transfer": 37333794,
+    "encoded": 37333494,
+    "decoded": 43085552,
+    "response_end_ms": 447
+   },
+   "html": {
+    "count": 1,
+    "transfer": 5720,
+    "encoded": 5420,
+    "decoded": 13658,
+    "response_end_ms": 45
+   }
+  },
+  "transfer_total": 47523145,
+  "transfer_before_control": 47523145,
+  "sizes_reported": true
+ },
+ "frames": {
+  "window_s": 60.3,
+  "measured": {
+   "frames": 167,
+   "p50_ms": 350,
+   "p95_ms": 416.6,
+   "p99_ms": 449.9,
+   "max_ms": 516.7,
+   "fps_mean": 2.79,
+   "long_frames": 167,
+   "hitches": 167
+  },
+  "windows": [
+   {
+    "t0_s": 0,
+    "stats": {
+     "frames": 25,
+     "p50_ms": 383.4,
+     "p95_ms": 433.3,
+     "p99_ms": 433.3,
+     "max_ms": 433.3,
+     "fps_mean": 2.56,
+     "long_frames": 25,
+     "hitches": 25
+    },
+    "wasm_heap": 193986560,
+    "js_heap_used": 106055308
+   },
+   {
+    "t0_s": 10,
+    "stats": {
+     "frames": 28,
+     "p50_ms": 350,
+     "p95_ms": 383.3,
+     "p99_ms": 516.7,
+     "max_ms": 516.7,
+     "fps_mean": 2.77,
+     "long_frames": 28,
+     "hitches": 28
+    },
+    "wasm_heap": 193986560,
+    "js_heap_used": 106929267
+   },
+   {
+    "t0_s": 20,
+    "stats": {
+     "frames": 28,
+     "p50_ms": 350,
+     "p95_ms": 400,
+     "p99_ms": 416.7,
+     "max_ms": 416.7,
+     "fps_mean": 2.81,
+     "long_frames": 28,
+     "hitches": 28
+    },
+    "wasm_heap": 193986560,
+    "js_heap_used": 107172686
+   },
+   {
+    "t0_s": 30,
+    "stats": {
+     "frames": 28,
+     "p50_ms": 350,
+     "p95_ms": 383.3,
+     "p99_ms": 383.4,
+     "max_ms": 383.4,
+     "fps_mean": 2.83,
+     "long_frames": 28,
+     "hitches": 28
+    },
+    "wasm_heap": 193986560,
+    "js_heap_used": 108056002
+   },
+   {
+    "t0_s": 40,
+    "stats": {
+     "frames": 29,
+     "p50_ms": 349.9,
+     "p95_ms": 366.7,
+     "p99_ms": 366.7,
+     "max_ms": 366.7,
+     "fps_mean": 2.91,
+     "long_frames": 29,
+     "hitches": 29
+    },
+    "wasm_heap": 193986560,
+    "js_heap_used": 108525727
+   },
+   {
+    "t0_s": 50,
+    "stats": {
+     "frames": 29,
+     "p50_ms": 350,
+     "p95_ms": 383.4,
+     "p99_ms": 449.9,
+     "max_ms": 449.9,
+     "fps_mean": 2.83,
+     "long_frames": 29,
+     "hitches": 29
+    },
+    "wasm_heap": 193986560,
+    "js_heap_used": 108989424
+   }
+  ],
+  "drift": {
+   "windows": 6,
+   "p50_ratio": 0.91,
+   "p95_ratio": 0.88
+  }
+ },
+ "memory": {
+  "wasm_heap_hooked": true,
+  "wasm_heap_peak": 193986560,
+  "js_heap_used_peak": 109333791,
+  "js_heap": {
+   "used": 109333365,
+   "total": 111095645,
+   "limit": 4395630592
+  },
+  "samples": 15
+ },
+ "runtime": {
+  "engine_fps": 3,
+  "scale_3d": 0.35,
+  "perspective": "interior",
+  "blocked_by": "",
+  "play_start_ms": 4022
+ },
+ "extra": {
+  "wall_s": 82.109,
+  "dialog_answers": 2,
+  "pss_bytes": {
+   "browser": 47053824,
+   "zygote": 22248448,
+   "gpu-process": 126799872,
+   "utility": 47498240,
+   "renderer": 468803584
+  },
+  "pss_total": 712403968,
+  "requested_run": "cold"
+ }
+}

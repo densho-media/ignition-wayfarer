@@ -1,0 +1,107 @@
+{
+ "tag": "nolods",
+ "groups": {
+  "ship": [
+   "res://generated/wayfarer_docked.glb"
+  ],
+  "interior": [
+   "res://generated/characters/newcomer.glb",
+   "res://generated/characters/newcomer_brown_eye.png",
+   "res://generated/characters/newcomer_eyebrow001.png",
+   "res://generated/characters/newcomer_eyelashes01.png"
+  ],
+  "eva": [
+   "res://generated/characters/eva_drone.glb",
+   "res://generated/characters/eva_instructor.glb",
+   "res://generated/characters/eva_instructor_brown_eye.png",
+   "res://generated/characters/eva_instructor_eyebrow001.png",
+   "res://generated/characters/eva_instructor_eyelashes01.png"
+  ]
+ },
+ "unassigned_characters": [],
+ "ship_import": [
+  "meshes/generate_lods=false"
+ ],
+ "edit_script": false,
+ "reimported": {
+  "file": "res://.godot/imported/wayfarer_docked.glb-090e6c5a7968349e6900b8bbe133d396.scn",
+  "options": {
+   "meshes/generate_lods": "false"
+  },
+  "bytes_before": 24394664,
+  "bytes_after": 19739759,
+  "compare": {
+   "diff_count": 1942,
+   "diffs": [
+    "differs Characters/WF_ffc625b86041c4c0 [[2, \"[202, 1200, \\\"Runtime_WF_MAT_Char_glove_353\\\", [(0.468368, 0.53454, 1.032158), (0.389532, 0.485723, 1.011728), (0.477809, 0.514603, 1.061292), (0.390116, 0.519875, 1.05684), (0.404373, 0.467897, 1.07407\", \"[202, 1200, \\\"Runtime_WF_MAT_Char_glove_353\\\", [(0.50487, 0.510618, 1.026877), (0.501809, 0.509957, 1.017669), (0.502515, 0.507072, 1.018133), (0.497457, 0.503241, 1.010761), (0.503306, 0.504503, 1.0194\"]]",
+    "differs Characters/WF_fba82e60883e284a [[2, \"[320, 1920, \\\"Runtime_WF_MAT_Char_seam_362\\\", [(98.48729, -1.268262, 5.290473), (98.47783, -1.271721, 5.259464), (98.46852, -1.268521, 5.283909), (98.4818, -1.268854, 5.235595), (98.50499, -1.275719, 5.\", \"[320, 1920, \\\"Runtime_WF_MAT_Char_seam_362\\\", [(98.5585, -1.27316, 5.266432), (98.55637, -1.275602, 5.275689), (98.55724, -1.276688, 5.266856), (98.55331, -1.27779, 5.275353), (98.5576, -1.272047, 5.275\"]]",
+    "differs Characters/WF_fa45657b830d3651 [[2, \"[202, 1200, \\\"Runtime_WF_MAT_Char_issued_363\\\", [(1.014922, 0.939064, 1.019291), (1.033663, 1.027243, 0.989999), (1.0201, 0.963436, 0.942604), (0.709498, 1.023017, 1.019864), (0.714013, 1.044241, 0.9530\", \"[202, 1200, \\\"Runtime_WF_MAT_Char_issued_363\\\", [(1.072046, 0.968138, 0.989999), (1.069661, 0.968646, 0.974599), (1.068671, 0.96399, 0.975353), (1.060855, 0.961262, 0.96214), (1.067778, 0.959792, 0.9775\"]]"
+   ],
+   "equal": false,
+   "load_ms": [
+    416,
+    371
+   ],
+   "max_position_delta_m": 0.0,
+   "mesh_nodes": 5753,
+   "nodes": 5769
+  }
+ },
+ "core": {
+  "file": "walk-69123faf67b6.pck",
+  "bytes": 6118920
+ },
+ "engine": {
+  "js": "engine-d85698ef7ee6.js",
+  "wasm": "engine-d85698ef7ee6.wasm"
+ },
+ "packs": {
+  "ship": {
+   "file": "ship-d5f57b2b6117.pck",
+   "bytes": 19740272,
+   "uids": {
+    "uid://becrb7h8kr2qv": "res://generated/wayfarer_docked.glb"
+   }
+  },
+  "interior": {
+   "file": "interior-8ed11a55b484.pck",
+   "bytes": 3909192,
+   "uids": {
+    "uid://bqrpeqsi5dml4": "res://generated/characters/newcomer.glb",
+    "uid://iywymoxys8mo": "res://generated/characters/newcomer_brown_eye.png",
+    "uid://on1j1uulhi4i": "res://generated/characters/newcomer_eyebrow001.png",
+    "uid://dcal27urc8fm6": "res://generated/characters/newcomer_eyelashes01.png"
+   }
+  },
+  "eva": {
+   "file": "eva-7133fddbfeff.pck",
+   "bytes": 8676760,
+   "uids": {
+    "uid://db5wl0uwj1u71": "res://generated/characters/eva_drone.glb",
+    "uid://c1ob1b7iaqnd5": "res://generated/characters/eva_instructor.glb",
+    "uid://cos8xgdmy126q": "res://generated/characters/eva_instructor_brown_eye.png",
+    "uid://dtt6kvyb0tnv0": "res://generated/characters/eva_instructor_eyebrow001.png",
+    "uid://o8vfeh86kp2i": "res://generated/characters/eva_instructor_eyelashes01.png"
+   }
+  }
+ },
+ "entry": "walk-69123faf67b6.html",
+ "contents": {
+  "core": {
+   "files": 179,
+   "bytes": 6104256
+  },
+  "ship": {
+   "files": 2,
+   "bytes": 19739936
+  },
+  "interior": {
+   "files": 8,
+   "bytes": 3908114
+  },
+  "eva": {
+   "files": 10,
+   "bytes": 8675425
+  }
+ }
+}

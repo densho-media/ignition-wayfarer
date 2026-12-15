@@ -1,0 +1,90 @@
+{
+ "production_files": 192,
+ "identical": 185,
+ "identical_bytes": 43050919,
+ "production_bytes": 43077200,
+ "differs": [
+  {
+   "file": "res://.godot/exported/133200997/export-1c12724895b04dc4e9f1a892370c7c12-eva_ops.scn",
+   "packs": [
+    "core"
+   ]
+  },
+  {
+   "file": "res://.godot/exported/133200997/export-6b9fff486b02fcf504f5e1505770317d-excursion.scn",
+   "packs": [
+    "core"
+   ]
+  },
+  {
+   "file": "res://.godot/exported/133200997/export-fe6e98b1a2b8da62f07708322f6f5d78-helm.scn",
+   "packs": [
+    "core"
+   ]
+  },
+  {
+   "file": "res://.godot/global_script_class_cache.cfg",
+   "packs": [
+    "core"
+   ]
+  },
+  {
+   "file": "res://.godot/uid_cache.bin",
+   "packs": [
+    "core"
+   ]
+  },
+  {
+   "file": "res://project.binary",
+   "packs": [
+    "core"
+   ]
+  },
+  {
+   "file": "res://scripts/session.gdc",
+   "packs": [
+    "core"
+   ]
+  }
+ ],
+ "missing": [],
+ "extra": [
+  "res://.godot/exported/133200997/export-a2984d64eeb4b9c65ebd217d9f77c8ab-boot.scn",
+  "res://lab_packs/boot.gd.remap",
+  "res://lab_packs/boot.gdc",
+  "res://lab_packs/boot.tscn.remap",
+  "res://lab_packs/packs.gd.remap",
+  "res://lab_packs/packs.gdc",
+  "res://lab_packs/packs.json"
+ ],
+ "duplicated_large": [],
+ "heavy_in": {
+  "res://.godot/imported/eva_drone.glb-edc0a8d96431e076ab968a87ccf43166.scn": [
+   "eva"
+  ],
+  "res://.godot/imported/eva_instructor.glb-3ffeceebe943a0310cfaf1edc488ea25.scn": [
+   "eva"
+  ],
+  "res://.godot/imported/eva_instructor_brown_eye.png-a3e05c81b29df35511a669e80146c159.ctex": [
+   "eva"
+  ],
+  "res://.godot/imported/newcomer.glb-e85a9fe05012bd1c494833d2747dd249.scn": [
+   "interior"
+  ],
+  "res://.godot/imported/newcomer_brown_eye.png-9d802858d835f4b42b745a5838e20487.ctex": [
+   "interior"
+  ],
+  "res://.godot/imported/wayfarer_docked.glb-090e6c5a7968349e6900b8bbe133d396.scn": [
+   "ship"
+  ],
+  "res://generated/manifest_docked.json": [
+   "core"
+  ],
+  "res://generated/wf_deadship_ds2.json": [
+   "core"
+  ],
+  "res://generated/wf_sim_rig.json": [
+   "core"
+  ]
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "core": "walk-5fdf7f4af4ef.pck",
+ "packs_dir": "/home/user/pd/split/site/play/packs",
+ "checks": {
+  "walk": {
+   "result": "PASS",
+   "seconds": 194.7,
+   "warnings_or_errors": 0,
+   "packs_mounted": 3
+  },
+  "locomotion": {
+   "result": "PASS",
+   "seconds": 5.4,
+   "warnings_or_errors": 0,
+   "packs_mounted": 3
+  },
+  "worker": {
+   "result": "PASS",
+   "seconds": 22.3,
+   "warnings_or_errors": 0,
+   "packs_mounted": 3
+  },
+  "inspection": {
+   "result": "PASS",
+   "seconds": 26.6,
+   "warnings_or_errors": 0,
+   "packs_mounted": 3
+  },
+  "flight": {
+   "result": "PASS",
+   "seconds": 5.5,
+   "warnings_or_errors": 0,
+   "packs_mounted": 3
+  },
+  "eva_ops": {
+   "result": "PASS",
+   "seconds": 151.9,
+   "warnings_or_errors": 0,
+   "packs_mounted": 3
+  }
+ }
+}

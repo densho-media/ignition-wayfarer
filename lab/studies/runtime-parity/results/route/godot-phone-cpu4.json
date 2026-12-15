@@ -1,0 +1,303 @@
+{
+ "tag": "godot-phone-cpu4",
+ "engine": "godot",
+ "profile": "phone",
+ "cpu_throttle": 4,
+ "route": {
+  "approach_s": 7,
+  "open_wait_s": 2.5,
+  "through_s": 8
+ },
+ "preroll_s": 24,
+ "date": "2026-12-15T08:08:07.874Z",
+ "class": "SW+EMU",
+ "url": "/ignition-wayfarer/play/walk-b5bd6db97911.html?arg=--&arg=--touch-probe",
+ "control_s": 14.848,
+ "welcome_closed_s": 24.925,
+ "first_state": true,
+ "bytes_before_control": 82893971,
+ "use_label": "Use · open door",
+ "use_tapped": true,
+ "scale": {
+  "start": 0.35,
+  "end": 0.35
+ },
+ "frames": {
+  "approach": {
+   "n": 22,
+   "p50_ms": 450,
+   "p95_ms": 633.3,
+   "max_ms": 699.9,
+   "fps_mean": 2.04
+  },
+  "door": {
+   "n": 18,
+   "p50_ms": 466.7,
+   "p95_ms": 616.6,
+   "max_ms": 616.6,
+   "fps_mean": 2.07
+  },
+  "through": {
+   "n": 23,
+   "p50_ms": 483.2,
+   "p95_ms": 550.1,
+   "max_ms": 550.1,
+   "fps_mean": 2.08
+  },
+  "route": {
+   "n": 63,
+   "p50_ms": 466.7,
+   "p95_ms": 616.6,
+   "max_ms": 699.9,
+   "fps_mean": 2.06
+  }
+ },
+ "stopped_at_door_z_m": 2.33,
+ "through_door": true,
+ "end_walk": {
+  "clip": "run",
+  "g": 0.693,
+  "goal": "WORKER SHIFT 0/7. Go on shift in the spine: at the landing well face the ladder,",
+  "inspection": {
+   "next": "select",
+   "result": {},
+   "steps": {},
+   "target": ""
+  },
+  "jumps": 0,
+  "landings": 0,
+  "model": true,
+  "move": "WALK",
+  "rise": 0,
+  "speed": 2.4,
+  "standing": true,
+  "start": "RING",
+  "state": "GROUND",
+  "third_person": true,
+  "worker": {
+   "catch": {},
+   "coriolis_g": 0.2052,
+   "done": [],
+   "g": 0.4881,
+   "log": {},
+   "next": "climb",
+   "profile": {
+    "27": [
+     27.28,
+     0.4881,
+     0.5733,
+     0.0901
+    ]
+   },
+   "r_m": 27.28,
+   "station_in_reach": false
+  },
+  "x": 63.28,
+  "y": 26.44,
+  "z": 6.72,
+  "zone": "RING_A"
+ },
+ "runtime_info": null,
+ "track": [
+  {
+   "t_s": 49.32,
+   "phase": "spawn",
+   "walk": {
+    "x": 63.28,
+    "y": 27.15,
+    "z": -1.12,
+    "speed": 0,
+    "clip": "idle"
+   },
+   "scale": 0.42
+  },
+  {
+   "t_s": 58.26,
+   "phase": "approach",
+   "walk": {
+    "x": 63.28,
+    "y": 27.15,
+    "z": -1.12,
+    "speed": 0,
+    "clip": "idle"
+   },
+   "scale": 0.35
+  },
+  {
+   "t_s": 59.36,
+   "phase": "approach",
+   "walk": {
+    "x": 63.28,
+    "y": 27.15,
+    "z": -1.12,
+    "speed": 0,
+    "clip": "idle"
+   },
+   "scale": 0.35
+  },
+  {
+   "t_s": 60.61,
+   "phase": "approach",
+   "walk": {
+    "x": 63.28,
+    "y": 27.15,
+    "z": -0.2,
+    "speed": 2.4,
+    "clip": "run"
+   },
+   "scale": 0.35
+  },
+  {
+   "t_s": 61.71,
+   "phase": "approach",
+   "walk": {
+    "x": 63.28,
+    "y": 27.15,
+    "z": -0.2,
+    "speed": 2.4,
+    "clip": "run"
+   },
+   "scale": 0.35
+  },
+  {
+   "t_s": 63.03,
+   "phase": "approach",
+   "walk": {
+    "x": 63.28,
+    "y": 27.15,
+    "z": -0.2,
+    "speed": 2.4,
+    "clip": "run"
+   },
+   "scale": 0.35
+  },
+  {
+   "t_s": 64.88,
+   "phase": "at_door",
+   "walk": {
+    "x": 63.28,
+    "y": 27.15,
+    "z": 2.33,
+    "speed": 1.98,
+    "clip": "run"
+   },
+   "scale": 0.35
+  },
+  {
+   "t_s": 73.58,
+   "phase": "opened",
+   "walk": {
+    "x": 63.28,
+    "y": 27.15,
+    "z": 2.6,
+    "speed": 0,
+    "clip": "idle"
+   },
+   "scale": 0.35
+  },
+  {
+   "t_s": 76.7,
+   "phase": "through",
+   "walk": {
+    "x": 63.28,
+    "y": 27.15,
+    "z": 2.6,
+    "speed": 0,
+    "clip": "idle"
+   },
+   "scale": 0.35
+  },
+  {
+   "t_s": 78.14,
+   "phase": "through",
+   "walk": {
+    "x": 63.28,
+    "y": 27.15,
+    "z": 2.6,
+    "speed": 0,
+    "clip": "idle"
+   },
+   "scale": 0.35
+  },
+  {
+   "t_s": 79.5,
+   "phase": "through",
+   "walk": {
+    "x": 63.28,
+    "y": 26.95,
+    "z": 4.21,
+    "speed": 2.4,
+    "clip": "run"
+   },
+   "scale": 0.35
+  },
+  {
+   "t_s": 80.91,
+   "phase": "through",
+   "walk": {
+    "x": 63.28,
+    "y": 26.95,
+    "z": 4.21,
+    "speed": 2.4,
+    "clip": "run"
+   },
+   "scale": 0.35
+  },
+  {
+   "t_s": 81.94,
+   "phase": "through",
+   "walk": {
+    "x": 63.28,
+    "y": 26.95,
+    "z": 4.21,
+    "speed": 2.4,
+    "clip": "run"
+   },
+   "scale": 0.35
+  },
+  {
+   "t_s": 84.63,
+   "phase": "through",
+   "walk": {
+    "x": 63.28,
+    "y": 26.44,
+    "z": 6.72,
+    "speed": 2.4,
+    "clip": "run"
+   },
+   "scale": 0.35
+  }
+ ],
+ "js_heap_used": 14595068,
+ "pss_bytes": {
+  "browser": 46383104,
+  "zygote": 22024192,
+  "gpu-process": 393762816,
+  "utility": 47125504,
+  "renderer": 485070848
+ },
+ "pss_total": 994366464,
+ "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+ "requests": [
+  {
+   "url": "/ignition-wayfarer/play/walk-b5bd6db97911.html?arg=--&arg=--touch-probe",
+   "body": 13658
+  },
+  {
+   "url": "/ignition-wayfarer/play/engine-d85698ef7ee6.js",
+   "body": 279815
+  },
+  {
+   "url": "/ignition-wayfarer/play/walk-b5bd6db97911.pck",
+   "body": 43085744
+  },
+  {
+   "url": "/ignition-wayfarer/play/engine-d85698ef7ee6.wasm",
+   "body": 39514754
+  }
+ ],
+ "bytes_total": 82893971,
+ "ready_line_s": 12.052,
+ "errors": [],
+ "wall_s": 89.569
+}

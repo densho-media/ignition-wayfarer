@@ -1,0 +1,44 @@
+<!-- lab entry -->
+| Lab entry | |
+| --- | --- |
+| Kind | Study |
+| Status | ACTIVE (issue #118, piece of program #114; harness only, no public page or production change) |
+| Question | Issue #118: how can the owner measure the unchanged Pages experience on a real phone or computer, repeatably and without telemetry: cold and warm time to control, bytes, frame-time percentiles, memory where the browser exposes it and sustained drift across Explore Interior, Explore Exterior (EVA) and the helm? |
+| Model base | main 9fc1ba8 (EC-H, #111); geometry baseline `baseline_ech_low_tabs_111` (quick pipeline diff 0); Godot 4.7.2 |
+| Salvaged from | `lab/studies/mobile-runtime` (#85: bench protocol, process PSS, touch path) and `lab/studies/connected-experience` (#94) |
+| Open owner questions | D1 of #85 (the reference entry phone) still decides which device the HW rows come from |
+| Review | REPORT.md, PROCEDURE.md; data `results/` |
+
+# Device diagnostics: an opt-in benchmark harness for phones and desktops (#118)
+
+Result: [REPORT.md](REPORT.md). Procedure for a real device: [PROCEDURE.md](PROCEDURE.md).
+
+| File | Does |
+| --- | --- |
+| `probe.js` | the in-page recorder: frame intervals by `requestAnimationFrame`, milestones from the page states the game already publishes (`wayfarerPlay`, `wayfarerSession`, `wayfarerTouch`, `wayfarerControls`), resource timing bytes, the WebAssembly heap (by wrapping `WebAssembly.instantiate*`) and JS heap, device and build facts; `wfDiag.snapshot()` returns one JSON record |
+| `harness.js`, `build_bookmarklet.py` | the bookmarklet: on any page of the site it opens the chosen experience full screen in a same-origin frame, installs the probe there, guides the visitor through warm-up and the measured window, and offers Save, Copy or Share of the record; `build_bookmarklet.py` writes `harness.bundle.js` and `bookmarklet.txt` (`--check` reports them stale) |
+| `drive.mjs` | the same record with scripted input: launches local Chromium (phone or desktop profile, SwiftShader here) or attaches to a real Chrome over remote debugging (`--cdp`, Android by `adb forward`), runs cold then warm, adds process PSS when local; `--via harness` drives the bookmarklet path instead |
+| `serve.py` | serves a locally built site the way Pages does (prefix, `max-age=600`, gzip) so cold and warm runs and transferred bytes behave alike |
+| `summarize.py` | one table (and JSON) over any folders of records, grouped by evidence class |
+
+Lab code: the build, CI and the site never read it. Nothing in `web/`, `godot/` or `tools/` changed.
+
+## Function, fixed constraints, freedom
+
+- Function: the evidence collector program #114's later pieces (#120 selection, #122 optimisation, #124 quality) compare against.
+- Fixed: the public experience stays unchanged (no page, script or package edit); no telemetry, no server, no paid service; the
+  owner's device produces the HW numbers, this container only SW and EMU (docs/WEB_GRAPHICS.md 9.1).
+- Unknown: every real-device number (no phone here); whether iPhone Safari accepts the 33 kB bookmarklet; whether Playwright's
+  attach works against every Android Chrome version.
+- Freedom: the probe's signals and the harness protocol.
+
+## Decisions
+
+- Measure through the page states the game already publishes for its browser checks instead of adding any hook to the game. Time to
+  control is the first moment the session reports the chosen perspective with no dialog open; on touch devices the dialog state comes
+  from `--touch-probe`, an argument the public play page already accepts. Its cost was measured (REPORT section 3).
+- The bookmarklet runs the experience in a same-origin iframe so the measuring page stays in the foreground on a phone (a popup's
+  opener is throttled in the background); the driver runs it as the top page. Records name which (`settings.frame`).
+- Cold and warm are decided from the transfer sizes of the engine and pack, not from what the operator says.
+- The evidence class is forced to SW when the WebGL renderer is a software one and to EMU for emulated profiles; HW is never assumed
+  from a label.

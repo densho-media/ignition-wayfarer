@@ -1,0 +1,511 @@
+{
+ "class": "bytes MEASURED; times and memory EMU + SW (phone emulation, SwiftShader, local loopback); delivery ESTIMATE",
+ "payload": {
+  "production": {
+   "engine.wasm": {
+    "raw": 39514754,
+    "gzip": 10114291
+   },
+   "engine.js": {
+    "raw": 279815,
+    "gzip": 68740
+   },
+   "walk.pck": {
+    "raw": 43093552,
+    "gzip": 37350163
+   }
+  },
+  "split": {
+   "engine.wasm": {
+    "raw": 39514754,
+    "gzip": 10114291
+   },
+   "engine.js": {
+    "raw": 279815,
+    "gzip": 68740
+   },
+   "core.pck": {
+    "raw": 6118568,
+    "gzip": 1511453
+   },
+   "ship.pck": {
+    "raw": 24395184,
+    "gzip": 23543869
+   },
+   "interior.pck": {
+    "raw": 3909192,
+    "gzip": 3783312
+   },
+   "eva.pck": {
+    "raw": 8676760,
+    "gzip": 8512393
+   }
+  }
+ },
+ "first_control_bytes": {
+  "production, any path": {
+   "raw": 82888121,
+   "gzip": 47533194
+  },
+  "split, interior": {
+   "raw": 74217513,
+   "gzip": 39021665
+  },
+  "split, exterior": {
+   "raw": 78985081,
+   "gzip": 43750746
+  },
+  "split, interior then outside (drone path)": {
+   "raw": 82894273,
+   "gzip": 47534058
+  }
+ },
+ "delivery_estimate_s": {
+  "production, any path": {
+   "slow 4G": 95.7,
+   "typical 4G": 32.0,
+   "fast 4G / 5G": 9.7,
+   "home broadband": 3.9
+  },
+  "split, interior": {
+   "slow 4G": 78.6,
+   "typical 4G": 26.3,
+   "fast 4G / 5G": 8.0,
+   "home broadband": 3.2
+  },
+  "split, exterior": {
+   "slow 4G": 88.1,
+   "typical 4G": 29.4,
+   "fast 4G / 5G": 8.9,
+   "home broadband": 3.6
+  },
+  "split, interior then outside (drone path)": {
+   "slow 4G": 95.7,
+   "typical 4G": 32.0,
+   "fast 4G / 5G": 9.7,
+   "home broadband": 3.9
+  }
+ },
+ "code_fix_redownload": {
+  "production": {
+   "raw": 43093552,
+   "gzip": 37350163
+  },
+  "split": {
+   "raw": 6118568,
+   "gzip": 1511453
+  }
+ },
+ "packs": {
+  "ship": {
+   "file": "ship-6e05d278be99.pck",
+   "bytes": 24395184,
+   "uids": {
+    "uid://becrb7h8kr2qv": "res://generated/wayfarer_docked.glb"
+   }
+  },
+  "interior": {
+   "file": "interior-8ed11a55b484.pck",
+   "bytes": 3909192,
+   "uids": {
+    "uid://bqrpeqsi5dml4": "res://generated/characters/newcomer.glb",
+    "uid://iywymoxys8mo": "res://generated/characters/newcomer_brown_eye.png",
+    "uid://on1j1uulhi4i": "res://generated/characters/newcomer_eyebrow001.png",
+    "uid://dcal27urc8fm6": "res://generated/characters/newcomer_eyelashes01.png"
+   }
+  },
+  "eva": {
+   "file": "eva-7133fddbfeff.pck",
+   "bytes": 8676760,
+   "uids": {
+    "uid://db5wl0uwj1u71": "res://generated/characters/eva_drone.glb",
+    "uid://c1ob1b7iaqnd5": "res://generated/characters/eva_instructor.glb",
+    "uid://cos8xgdmy126q": "res://generated/characters/eva_instructor_brown_eye.png",
+    "uid://dtt6kvyb0tnv0": "res://generated/characters/eva_instructor_eyebrow001.png",
+    "uid://o8vfeh86kp2i": "res://generated/characters/eva_instructor_eyelashes01.png"
+   }
+  }
+ },
+ "core": {
+  "file": "walk-5fdf7f4af4ef.pck",
+  "bytes": 6118568
+ },
+ "runs": {
+  "prod-drone": {
+   "cold": {
+    "engine_s": 4.44,
+    "ready_s": 2.39,
+    "control_s": 4.75,
+    "wire_to_control_mb": 83.07,
+    "outside_s": 2.85,
+    "outside_wire_mb": 0.0,
+    "outside_control_s": 8.89,
+    "drone_control_s": 4.16,
+    "drone_released_s": 2.77,
+    "wire_total_mb": 83.07,
+    "memory_at_control_total_mb": 1018.0,
+    "memory_at_control_renderer_mb": 495.5,
+    "memory_drone_total_mb": 1106.5,
+    "memory_drone_renderer_mb": 536.0,
+    "ship_decode_ms": 285.5,
+    "engine_switch_ms": 307.0,
+    "packs": {},
+    "runs": 2
+   },
+   "repeat": {
+    "engine_s": 4.53,
+    "ready_s": 2.28,
+    "control_s": 4.91,
+    "wire_to_control_mb": 0.0,
+    "outside_s": 2.85,
+    "outside_wire_mb": 0.0,
+    "outside_control_s": 7.65,
+    "drone_control_s": 4.12,
+    "drone_released_s": 2.74,
+    "wire_total_mb": 0.0,
+    "memory_at_control_total_mb": 1002.0,
+    "memory_at_control_renderer_mb": 496.0,
+    "memory_drone_total_mb": 1049.5,
+    "memory_drone_renderer_mb": 502.0,
+    "ship_decode_ms": 294.5,
+    "engine_switch_ms": 306.5,
+    "packs": {},
+    "runs": 2
+   },
+   "errors": [],
+   "console_errors": []
+  },
+  "prod-exterior": {
+   "cold": {
+    "engine_s": 4.49,
+    "ready_s": 2.52,
+    "control_s": 4.78,
+    "wire_to_control_mb": 83.07,
+    "wire_total_mb": 83.07,
+    "memory_at_control_total_mb": 1029,
+    "memory_at_control_renderer_mb": 459,
+    "ship_decode_ms": 335,
+    "packs": {},
+    "runs": 3
+   },
+   "repeat": {
+    "engine_s": 3.87,
+    "ready_s": 1.62,
+    "control_s": 4.28,
+    "wire_to_control_mb": 0,
+    "wire_total_mb": 0,
+    "memory_at_control_total_mb": 1075,
+    "memory_at_control_renderer_mb": 522,
+    "ship_decode_ms": 238,
+    "packs": {},
+    "runs": 3
+   },
+   "errors": [],
+   "console_errors": []
+  },
+  "prod-interior": {
+   "cold": {
+    "engine_s": 4.46,
+    "ready_s": 2.33,
+    "control_s": 4.78,
+    "wire_to_control_mb": 82.9,
+    "wire_total_mb": 82.9,
+    "memory_at_control_total_mb": 1022,
+    "memory_at_control_renderer_mb": 499,
+    "ship_decode_ms": 289,
+    "packs": {},
+    "runs": 3
+   },
+   "repeat": {
+    "engine_s": 3.69,
+    "ready_s": 1.57,
+    "control_s": 4.09,
+    "wire_to_control_mb": 0,
+    "wire_total_mb": 0,
+    "memory_at_control_total_mb": 1006,
+    "memory_at_control_renderer_mb": 505,
+    "ship_decode_ms": 231,
+    "packs": {},
+    "runs": 3
+   },
+   "errors": [],
+   "console_errors": []
+  },
+  "split-codefix": {
+   "cold": {
+    "engine_s": 4.49,
+    "ready_s": 2.52,
+    "control_s": 4.8,
+    "wire_to_control_mb": 74.4,
+    "wire_total_mb": 74.4,
+    "memory_at_control_total_mb": 1029.5,
+    "memory_at_control_renderer_mb": 498.0,
+    "ship_decode_ms": 290.0,
+    "packs": {
+     "ship": {
+      "fetch_ms": 0.0,
+      "mount_ms": 1.0
+     },
+     "interior": {
+      "fetch_ms": 0.0,
+      "mount_ms": 1.0
+     }
+    },
+    "runs": 2
+   },
+   "repeat": {
+    "engine_s": 3.61,
+    "ready_s": 1.59,
+    "control_s": 4.02,
+    "wire_to_control_mb": 6.13,
+    "wire_total_mb": 6.13,
+    "memory_at_control_total_mb": 1023.0,
+    "memory_at_control_renderer_mb": 505.0,
+    "ship_decode_ms": 232.0,
+    "packs": {
+     "ship": {
+      "fetch_ms": 0.0,
+      "mount_ms": 1.0
+     },
+     "interior": {
+      "fetch_ms": 0.0,
+      "mount_ms": 0.5
+     }
+    },
+    "runs": 2
+   },
+   "errors": [],
+   "console_errors": []
+  },
+  "split-drone": {
+   "cold": {
+    "engine_s": 4.44,
+    "ready_s": 2.46,
+    "control_s": 4.75,
+    "wire_to_control_mb": 74.37,
+    "outside_s": 4.15,
+    "outside_wire_mb": 8.68,
+    "outside_control_s": 10.1,
+    "drone_control_s": 5.6,
+    "drone_released_s": 2.74,
+    "wire_total_mb": 83.05,
+    "memory_at_control_total_mb": 1018.5,
+    "memory_at_control_renderer_mb": 486.0,
+    "memory_drone_total_mb": 1149.0,
+    "memory_drone_renderer_mb": 571.0,
+    "ship_decode_ms": 299.5,
+    "engine_switch_ms": 2211.0,
+    "packs": {
+     "ship": {
+      "fetch_ms": 0.0,
+      "mount_ms": 1.5
+     },
+     "interior": {
+      "fetch_ms": 0.0,
+      "mount_ms": 2.0
+     },
+     "eva": {
+      "fetch_ms": 1919.5,
+      "mount_ms": 1.0
+     }
+    },
+    "runs": 2
+   },
+   "repeat": {
+    "engine_s": 4.4,
+    "ready_s": 2.35,
+    "control_s": 4.78,
+    "wire_to_control_mb": 0.0,
+    "outside_s": 5.13,
+    "outside_wire_mb": 0.0,
+    "outside_control_s": 9.84,
+    "drone_control_s": 5.65,
+    "drone_released_s": 2.82,
+    "wire_total_mb": 0.0,
+    "memory_at_control_total_mb": 1001.5,
+    "memory_at_control_renderer_mb": 485.5,
+    "memory_drone_total_mb": 1110.5,
+    "memory_drone_renderer_mb": 553.0,
+    "ship_decode_ms": 297.5,
+    "engine_switch_ms": 2377.5,
+    "packs": {
+     "ship": {
+      "fetch_ms": 0.0,
+      "mount_ms": 1.0
+     },
+     "interior": {
+      "fetch_ms": 0.0,
+      "mount_ms": 1.0
+     },
+     "eva": {
+      "fetch_ms": 2084.0,
+      "mount_ms": 1.0
+     }
+    },
+    "runs": 2
+   },
+   "errors": [],
+   "console_errors": []
+  },
+  "split-exterior": {
+   "cold": {
+    "engine_s": 4.21,
+    "ready_s": 2.6,
+    "control_s": 4.79,
+    "wire_to_control_mb": 79.1,
+    "wire_total_mb": 79.1,
+    "memory_at_control_total_mb": 1072,
+    "memory_at_control_renderer_mb": 513,
+    "ship_decode_ms": 311,
+    "packs": {
+     "ship": {
+      "fetch_ms": 0,
+      "mount_ms": 1
+     },
+     "eva": {
+      "fetch_ms": 0,
+      "mount_ms": 1
+     }
+    },
+    "runs": 3
+   },
+   "repeat": {
+    "engine_s": 2.7,
+    "ready_s": 1.73,
+    "control_s": 4.96,
+    "wire_to_control_mb": 0,
+    "wire_total_mb": 0,
+    "memory_at_control_total_mb": 1084,
+    "memory_at_control_renderer_mb": 551,
+    "ship_decode_ms": 246,
+    "packs": {
+     "ship": {
+      "fetch_ms": 0,
+      "mount_ms": 1
+     },
+     "eva": {
+      "fetch_ms": 0,
+      "mount_ms": 1
+     }
+    },
+    "runs": 3
+   },
+   "errors": [],
+   "console_errors": []
+  },
+  "split-interior": {
+   "cold": {
+    "engine_s": 4.31,
+    "ready_s": 2.42,
+    "control_s": 4.62,
+    "wire_to_control_mb": 74.4,
+    "wire_total_mb": 74.4,
+    "memory_at_control_total_mb": 1029,
+    "memory_at_control_renderer_mb": 496,
+    "ship_decode_ms": 298,
+    "packs": {
+     "ship": {
+      "fetch_ms": 0,
+      "mount_ms": 1
+     },
+     "interior": {
+      "fetch_ms": 0,
+      "mount_ms": 1
+     }
+    },
+    "runs": 3
+   },
+   "repeat": {
+    "engine_s": 3.56,
+    "ready_s": 1.58,
+    "control_s": 3.95,
+    "wire_to_control_mb": 0,
+    "wire_total_mb": 0,
+    "memory_at_control_total_mb": 1017,
+    "memory_at_control_renderer_mb": 501,
+    "ship_decode_ms": 227,
+    "packs": {
+     "ship": {
+      "fetch_ms": 0,
+      "mount_ms": 1
+     },
+     "interior": {
+      "fetch_ms": 0,
+      "mount_ms": 1
+     }
+    },
+    "runs": 3
+   },
+   "errors": [],
+   "console_errors": []
+  }
+ },
+ "ship_variants": {
+  "nolods": {
+   "ship_pack": {
+    "raw": 19740272,
+    "gzip": 18390749
+   },
+   "reimported": {
+    "file": "res://.godot/imported/wayfarer_docked.glb-090e6c5a7968349e6900b8bbe133d396.scn",
+    "options": {
+     "meshes/generate_lods": "false"
+    },
+    "bytes_before": 24394664,
+    "bytes_after": 19739759,
+    "compare": {
+     "diff_count": 1942,
+     "diffs": [
+      "differs Characters/WF_ffc625b86041c4c0 [[2, \"[202, 1200, \\\"Runtime_WF_MAT_Char_glove_353\\\", [(0.468368, 0.53454, 1.032158), (0.389532, 0.485723, 1.011728), (0.477809, 0.514603, 1.061292), (0.390116, 0.519875, 1.05684), (0.404373, 0.467897, 1.07407\", \"[202, 1200, \\\"Runtime_WF_MAT_Char_glove_353\\\", [(0.50487, 0.510618, 1.026877), (0.501809, 0.509957, 1.017669), (0.502515, 0.507072, 1.018133), (0.497457, 0.503241, 1.010761), (0.503306, 0.504503, 1.0194\"]]",
+      "differs Characters/WF_fba82e60883e284a [[2, \"[320, 1920, \\\"Runtime_WF_MAT_Char_seam_362\\\", [(98.48729, -1.268262, 5.290473), (98.47783, -1.271721, 5.259464), (98.46852, -1.268521, 5.283909), (98.4818, -1.268854, 5.235595), (98.50499, -1.275719, 5.\", \"[320, 1920, \\\"Runtime_WF_MAT_Char_seam_362\\\", [(98.5585, -1.27316, 5.266432), (98.55637, -1.275602, 5.275689), (98.55724, -1.276688, 5.266856), (98.55331, -1.27779, 5.275353), (98.5576, -1.272047, 5.275\"]]",
+      "differs Characters/WF_fa45657b830d3651 [[2, \"[202, 1200, \\\"Runtime_WF_MAT_Char_issued_363\\\", [(1.014922, 0.939064, 1.019291), (1.033663, 1.027243, 0.989999), (1.0201, 0.963436, 0.942604), (0.709498, 1.023017, 1.019864), (0.714013, 1.044241, 0.9530\", \"[202, 1200, \\\"Runtime_WF_MAT_Char_issued_363\\\", [(1.072046, 0.968138, 0.989999), (1.069661, 0.968646, 0.974599), (1.068671, 0.96399, 0.975353), (1.060855, 0.961262, 0.96214), (1.067778, 0.959792, 0.9775\"]]",
+      "differs Characters/WF_fa1564f152868678 [[2, \"[202, 1200, \\\"Runtime_WF_MAT_Char_boot_354\\\", [(97.29964, -1.472498, 5.059089), (97.11977, -1.586425, 5.23691), (97.25518, -1.52634, 5.007084), (97.187, -1.625076, 5.261538), (97.13261, -1.630913, 5.224\", \"[202, 1200, \\\"Runtime_WF_MAT_Char_boot_354\\\", [(97.31001, -1.493014, 4.998575), (97.3212, -1.496683, 5.00674), (97.32059, -1.492557, 5.008217), (97.32792, -1.493743, 5.02047), (97.31885, -1.488554, 5.00\"]]",
+      "differs Characters/WF_f47b2d289d49c074 [[2, \"[320, 1920, \\\"Runtime_WF_MAT_Char_metal_357\\\", [(0.945648, 0.793467, 1.094329), (0.926582, 0.820619, 1.091506), (0.935715, 0.80949, 1.106288), (0.912805, 0.779087, 1.094329), (0.90703, 0.770967, 1.10628\", \"[320, 1920, \\\"Runtime_WF_MAT_Char_metal_357\\\", [(0.947777, 0.799999, 1.098897), (0.945648, 0.806532, 1.103465), (0.946292, 0.799999, 1.103465), (0.941837, 0.805774, 1.106288), (0.947104, 0.806822, 1.098\"]]",
+      "differs Characters/WF_f9d6b45d97baf147 [[2, \"[320, 1920, \\\"Runtime_WF_MAT_Char_collar_356\\\", [(98.32469, -1.823605, 5.659552), (98.35186, -1.809265, 5.670427), (98.34957, -1.870041, 5.663843), (98.36003, -1.738083, 5.68876), (98.35388, -1.77654, 5\", \"[320, 1920, \\\"Runtime_WF_MAT_Char_collar_356\\\", [(98.49702, -1.805979, 5.65816), (98.49164, -1.819826, 5.645443), (98.49327, -1.803691, 5.649619), (98.48354, -1.817077, 5.641045), (98.49533, -1.822675, \"]]"
+     ],
+     "equal": false,
+     "load_ms": [
+      416,
+      371
+     ],
+     "max_position_delta_m": 0.0,
+     "mesh_nodes": 5753,
+     "nodes": 5769
+    }
+   }
+  },
+  "tangents": {
+   "ship_pack": {
+    "raw": 24398320,
+    "gzip": 23548149
+   },
+   "reimported": {
+    "file": "res://.godot/imported/wayfarer_docked.glb-090e6c5a7968349e6900b8bbe133d396.scn",
+    "options": {
+     "meshes/ensure_tangents": "false"
+    },
+    "bytes_before": 24394664,
+    "bytes_after": 24397801,
+    "compare": {
+     "diff_count": 20,
+     "diffs": [
+      "differs Assembly_THERMAL_001/WF_f913c8f72d4639d4 [[2, \"positions differ by at most 0.00266 m\"]]",
+      "differs Assembly_THERMAL_001/WF_e8ac5097af182a38 [[2, \"positions differ by at most 0.00266 m\"]]",
+      "differs Assembly_THERMAL_001/WF_d4e2dcc164c3126f [[2, \"positions differ by at most 0.00266 m\"]]",
+      "differs Assembly_THERMAL_001/WF_78d3a1a796616415 [[2, \"positions differ by at most 0.00264 m\"]]",
+      "differs Assembly_THERMAL_001/WF_61bb85ec41b050e8 [[2, \"positions differ by at most 0.00264 m\"]]",
+      "differs Assembly_THERMAL_001/WF_3d1018a60dd22c92 [[2, \"positions differ by at most 0.00264 m\"]]"
+     ],
+     "equal": false,
+     "load_ms": [
+      415,
+      384
+     ],
+     "max_position_delta_m": 0.0026638712733984,
+     "mesh_nodes": 5753,
+     "nodes": 5769
+    }
+   }
+  }
+ }
+}

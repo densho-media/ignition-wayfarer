@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Runtime parity slice (lab, not the site)</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #05080d; overflow: hidden; touch-action: none; font: 15px system-ui, sans-serif; color: #f2f2f2; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+  .panel { position: fixed; background: rgba(0, 0, 0, .42); padding: 6px; pointer-events: none; text-shadow: 0 0 3px #000; }
+  #goal { left: 12px; top: 64px; width: 390px; }
+  #hint { left: 12px; top: 168px; width: 390px; min-height: 64px; }
+  #map { position: fixed; right: 12px; top: 72px; width: 140px; height: 140px; background: rgba(0, 0, 0, .42); pointer-events: none; }
+  .btn { position: fixed; background: #22262c; color: #f2f2f2; border: 2px solid #3a4048; border-radius: 10px; font: 17px system-ui, sans-serif;
+         display: flex; align-items: center; justify-content: center; box-sizing: border-box; user-select: none; }
+  #top { position: fixed; right: 12px; top: 12px; display: flex; gap: 10px; flex-direction: row; }
+  #top .btn, #bottom .btn { position: static; height: 52px; padding: 0 14px; }
+  #bottom { position: fixed; right: 12px; bottom: 12px; display: flex; gap: 10px; align-items: flex-end; }
+  #use { height: 60px !important; border-color: #f0a030 !important; }
+  #use[hidden] { display: none; }
+  #stick { position: fixed; left: 32px; bottom: 36px; width: 110px; height: 110px; border-radius: 55px; border: 2px solid rgba(240, 240, 240, .5); pointer-events: none; }
+  #knob { position: absolute; left: 30px; top: 30px; width: 50px; height: 50px; border-radius: 25px; background: rgba(240, 160, 48, .6); }
+  #sticklabel { position: fixed; left: 40px; bottom: 8px; pointer-events: none; color: #ddd; }
+  #page { position: fixed; left: 10px; top: 10px; display: flex; gap: 20px; }
+  #page .btn { position: static; height: 44px; padding: 0 12px; font-size: 15px; }
+  #stats { position: fixed; left: 420px; top: 64px; font: 11px monospace; color: #9fb4c8; pointer-events: none; }
+</style>
+<script type="importmap">{"imports": {"three": "./vendor/three/three.module.min.js", "three/addons/": "./vendor/three/addons/"}}</script>
+</head>
+<body>
+<div id="page"><div class="btn">← Exit</div><div class="btn">Full screen</div></div>
+<div id="goal" class="panel">loading…</div>
+<div id="hint" class="panel"></div>
+<canvas id="map" width="140" height="140"></canvas>
+<div id="top"><div class="btn" data-id="exc.map">Map</div><div class="btn" data-id="exc.eva">Outside</div><div class="btn" data-id="exc.helm">Helm</div><div class="btn" data-id="touch.help">?</div></div>
+<div id="bottom"><div class="btn" data-id="exc.view">View</div><div class="btn" data-id="exc.jump">Jump</div><div class="btn" id="use" data-id="exc.use" hidden>Use</div></div>
+<div id="stick"><div id="knob"></div></div>
+<div id="sticklabel">move · rim runs</div>
+<div id="stats"></div>
+<script type="module" src="./slice.js"></script>
+</body>
+</html>
