@@ -746,7 +746,9 @@ def architecture_checks(s,arch_parts,interfaces):
     want=architecture.config(s)['radiators']['layout']['manifolds_per_blade']
     assert len(man)==3 and all(q['manifolds']==want for q in man),f"HOT fin manifolds {[q['manifolds'] for q in man]} != {want} per blade"
     tabs=[q for q in allp if q['name'].startswith('Arch_LOW_Tab_')]
-    assert len(tabs)==6 and all(abs(q['x'][0]-(lay['low_tabs']['x'][0]+architecture.dx(s)))<0.05 for q in tabs),'split LOW tabs: two panels per blade at the tab station'
+    import reconciled
+    tab_x0={q['name']:min(p[0] for p in q['corners']) for q in reconciled.low_tab_panels(s)}
+    assert len(tabs)==6 and all(abs(q['x'][0]-tab_x0[q['name']])<0.05 for q in tabs),'split LOW tabs: two panels per blade at the tab station'
     for f,n in (('power_unit',33),('electrical',1),('h6a_hardware',1),('l2_internals',1),('nak_loops',1),('eclss',1),('logistics',1),('cryo_gnc',13),('mru',1),('ext_ta',2)):
         assert len(fam(f))>=n,f'architecture family {f}: {len(fam(f))} parts (< {n})'
     assert all(abs(q['az']-210.0)<20.0 for q in fam('ext_ta')),f"EXT-TA azimuths {[round(q['az'],1) for q in fam('ext_ta')]} (WSI-1.0: 210)"

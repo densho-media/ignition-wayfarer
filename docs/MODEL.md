@@ -318,9 +318,13 @@ added part carries `configuration` (CANDIDATE), `protection_credit = none` and a
   telescoping stages, stowed, tip x -186.74 m). The model draws one object per shield ring band (`SB_*`, `SK_*`, segment count and
   area as properties), per engine armour item (`EA_*`) and per Strike Net face (`SN_*`), with the panels' 0.25 m cells merged
   into spans, which keeps Explore Ship's viewer inside its 12 MB budget.
-- **LOW radiator tabs** (`low_tabs = "RELEASED"`): the tabs stay over the rings. Moved over the farm they lose 16 points of view
-  factor (27.5 to 43.5 % blocked, mostly by the tanks and the O7 He-3 tank), so a move needs about +24 % tab area and a cryo heat-leak
-  check (owner decision H-TAB, `lab/studies/production-integration`).
+- **LOW radiator tabs** (`low_tabs = "CANOPY"`, EC-H #111): the six tab panels leave the ring bay. `reconciled.low_tab_panels` lays
+  them over the farm, x 77.5-92.0 m, beside the collar:15/16 truss of each blade (inner edge 1.0 m off the blade plane), the panel
+  plane 36.0 m from the axis and normal to the blade azimuth: the white face looks outward, the low-e back faces the vessels 2.1 m
+  below. Same six panels, same 71.6 m² face each (the released RAD-LOWTAB area), corners at r 36.49 m inside the Brow shadow. On the
+  built ship the white faces see 99.3 % space (released 70.7 %, the ledger assumes 90 %) and the 20 K blanket leak they add is 46 W
+  (released 34 W); nothing is booked. Over the rings only the collar:14 chords and the propellant trunks remain.
+  `lab/studies/production-integration` REPORT section 10.
 
 ## Sources and implementation
 

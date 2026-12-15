@@ -356,3 +356,36 @@ def reroute_collar(s, members):
         out.append(m)
     rep['resized'] = rep['rerouted']+rep['stiffened']
     return out, rep
+
+
+def low_tabs_mode(s):
+    return config(s).get('low_tabs', 'RELEASED')
+
+
+def low_tab_panels(s, mode=None):
+    """The six LOW forward tab panels, two per blade (side A at -t, side B at +t of the blade plane), each with its four corners in order
+    round the emitting face, the emitting face's unit normal and its face area. RELEASED: radial panels 1.0 m either side of the blade
+    plane over the ring bay, emitting away from the plane (WSI-1.0 split tabs). CANOPY: the same face area over the farm, the panel plane
+    normal to the blade azimuth at r_normal_m, emitting outward and facing the vessels with its low-e back."""
+    import architecture
+    mode = mode or low_tabs_mode(s)
+    tabs = architecture.radiator_layout(s)['low_tabs']
+    (x0, x1), (r0, r1) = (x+architecture.dx(s) for x in tabs['x']), tabs['r']
+    panel_area_m2 = (x1-x0)*(r1-r0)
+    panels = []
+    for az_deg in architecture.blades(s):
+        radial = _radial(az_deg)
+        across = (0.0, -radial[2], radial[1])
+        for sign, side in ((-1, 'A'), (1, 'B')):
+            if mode == 'CANOPY':
+                C = config(s)['low_tab_canopy']; cx0, cx1 = C['x_m']; r_n = C['r_normal_m']
+                t_in = sign*C['t_inner_m']; t_out = sign*(C['t_inner_m']+panel_area_m2/(cx1-cx0))
+                corners = [_along(_at(x, radial, r_n), across, t) for x, t in ((cx0, t_in), (cx1, t_in), (cx1, t_out), (cx0, t_out))]
+                normal = radial
+            else:
+                t_off = sign*tabs['t_offset_m']
+                corners = [_along(_at(x, radial, r), across, t_off) for x, r in ((x0, r0), (x1, r0), (x1, r1), (x0, r1))]
+                normal = tuple(sign*c for c in across)
+            panels.append(dict(name=f'Arch_LOW_Tab_{az_deg:.0f}_{side}', az_deg=az_deg, side=side, corners=corners, normal=normal,
+                               face_area_m2=panel_area_m2))
+    return panels
