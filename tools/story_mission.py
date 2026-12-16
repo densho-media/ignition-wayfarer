@@ -35,36 +35,44 @@ def cnt(v):
     return f'{v:,.0f}' if v >= 10 else (f'{v:.2g}' if v > 0 else '0')
 
 
-FILMS = (  # (file stem in the study's film/renders/, poster still, title, one-sentence description)
-    ('dpa5_cinema_film', 'stills_cinema/flip.jpg', 'Cinematic edition',
-     'The leg as a film: the selected candidate ship, long shots of the flip and the mechanisms, captions and quiet original music.'),
+CURRENT_FILM = ('ec3_cinema_film', 'stills_ec3_cinema_film/flip.jpg', 'Cinematic edition',
+                'The leg as a film on the current production ship: the turreted Bow Shield, the Stern Shield and Engine Armour, the rings clear overhead.')
+HISTORICAL_FILMS = (  # made on the earlier DPA candidate ship; kept as evidence of that configuration, not the current one
+    ('dpa5_cinema_film', 'stills_cinema/flip.jpg', 'Cinematic edition, December 12',
+     'The first cinematic cut, on lab candidates of the released ship: no Stern Shield or Engine Armour, captions say Brow.'),
     ('dpa5_mission_film', 'stills/flip_top.jpg', 'Engineering edition',
-     'The same clock with full telemetry: every state, the mechanism status and the running dust counts on screen.'),
+     'The same clock with full telemetry: every state, the mechanism status and the running dust counts, on the earlier DPA candidate ship.'),
 )
 
 
-def films(e, out_dir):
-    """Copy the committed films (MP4, captions, one poster each) beside the page; they load only when played (preload none)."""
-    src = e['folder'] / 'film' / 'renders'; fd = out_dir / 'film'; cards = ''
-    for stem, poster, title, line in FILMS:
-        mp4, vtt, img = src / f'{stem}.mp4', src / f'{stem}.vtt', src / poster
-        if not (mp4.exists() and vtt.exists() and img.exists()):
-            continue
-        fd.mkdir(parents=True, exist_ok=True)
-        for f, name in ((mp4, mp4.name), (vtt, vtt.name), (img, f'{stem}.jpg')):
-            shutil.copyfile(f, fd / name)
-        mb = mp4.stat().st_size / 1e6
-        cards += (f'<figure class="mr-film"><video controls preload="none" playsinline poster="film/{stem}.jpg" aria-label="{esc(title)}">'
-                  f'<source src="film/{mp4.name}" type="video/mp4"><track kind="captions" src="film/{vtt.name}" srclang="en" label="English" default>'
-                  f'</video><figcaption><b>{esc(title)}</b> · {esc(line)} <span class="meta">MP4, {mb:.1f} MB, loads when played · '
-                  f'<a href="film/{vtt.name}">captions</a></span></figcaption></figure>')
-    if not cards:
+def film_card(src, fd, stem, poster, title, line):
+    """Copy one committed film (MP4, captions, poster) beside the page; it loads only when played (preload none)."""
+    mp4, vtt, img = src / f'{stem}.mp4', src / f'{stem}.vtt', src / poster
+    if not (mp4.exists() and vtt.exists() and img.exists()):
         return ''
-    return (f'<section id="films"><h2>The leg as a film</h2><p>{st("CANDIDATE")} Both films play the reference leg of this page on the same rows; neither adds a number. '
-            f'{st("ILLUSTRATIVE")} Dust, plume looks and the cyan protective spread are drawn, not simulated; time is compressed. '
-            f'The films were made before the shield names changed and before the reconciled ship: their captions say Brow for the Bow Shield, '
-            f'and every engine-first shot shows the stern without the Stern Shield, Shield Skirt or Engine Armour. Historical films of the DPA-5 candidate.</p>'
-            f'<div class="mr-films">{cards}</div></section>')
+    fd.mkdir(parents=True, exist_ok=True)
+    for f, name in ((mp4, mp4.name), (vtt, vtt.name), (img, f'{stem}.jpg')):
+        shutil.copyfile(f, fd / name)
+    mb = mp4.stat().st_size / 1e6
+    return (f'<figure class="mr-film"><video controls preload="none" playsinline poster="film/{stem}.jpg" aria-label="{esc(title)}">'
+            f'<source src="film/{mp4.name}" type="video/mp4"><track kind="captions" src="film/{vtt.name}" srclang="en" label="English" default>'
+            f'</video><figcaption><b>{esc(title)}</b> · {esc(line)} <span class="meta">MP4, {mb:.1f} MB, loads when played · '
+            f'<a href="film/{vtt.name}">captions</a></span></figcaption></figure>')
+
+
+def films(e, out_dir):
+    src = e['folder'] / 'film' / 'renders'; fd = out_dir / 'film'
+    current = film_card(src, fd, *CURRENT_FILM)
+    history = ''.join(film_card(src, fd, *f) for f in HISTORICAL_FILMS)
+    if not (current or history):
+        return ''
+    old = (f'<details class="mr-history"><summary>Earlier films (historical)</summary><p>{st("CANDIDATE")} Made before the shield names changed and '
+           f'before the reconciled ship: their engine-first shots show the stern without the Stern Shield, Shield Skirt or Engine Armour. Kept as '
+           f'evidence of that configuration.</p><div class="mr-films">{history}</div></details>') if history else ''
+    return (f'<section id="films"><h2>The leg as a film</h2><p>{st("CANDIDATE")} The current ship, as production builds it, flies the reference leg of this '
+            f'page on the same rows; the film adds no number. The leg was flown on the lighter earlier ship and is not re-flown: the end card says how '
+            f'far the extra mass moves it. {st("ILLUSTRATIVE")} Dust, plume looks and the cyan protective spread are drawn, not simulated; time is compressed.</p>'
+            f'<div class="mr-films">{current}</div>{old}</section>')
 
 
 def build(e, d, out_dir, revision, built, page):
@@ -107,8 +115,8 @@ def build(e, d, out_dir, revision, built, page):
 <p class="lead">Wayfarer speeds up bow first, turns end over end with its engines off, and brakes engine first, so after the flip its four engines lead
 into the dust. This replay runs one leg from rest to 0.016 c and back to rest on a single clock. Speed, mass, thrust, engine-end pose, EYE turrets,
 stern Dust Lance and the dust count all follow that clock.</p>
-<p>{st("CANDIDATE")} DPA candidate drawn before the reconciled ship: no Stern Shield or Engine Armour, earlier turret poses. The current model is in
- <a href="../../viewer/">Explore Ship</a> and its protection on <a href="../protection/">Dust protection</a> · {st("SOURCE")} 21.77 MN verified structural rating ·
+<p>{st("CANDIDATE")} The replay draws the DPA candidate made before the reconciled ship: no Stern Shield or Engine Armour, earlier turret poses.
+ <a href="#films">The film</a> flies the current ship; the current model is in <a href="../../viewer/">Explore Ship</a> and its protection on <a href="../protection/">Dust protection</a> · {st("SOURCE")} 21.77 MN verified structural rating ·
  {st("OPEN")} protective plume effectiveness · <a href="{lab}">the study behind this page</a> · <a href="../../viewer/#eng=N1">the engines in 3D</a></p></header>
 <section class="ign mr" id="mr" aria-label="Mission replay">
   <p class="presets mr-scn" role="group" aria-label="Scenario">{buttons}</p>
@@ -176,7 +184,7 @@ and are left out. The path is radial; the end point at {num(A["reference_end_au"
 <li><b>Three directions.</b> The body axis points to the bow. Thrust on the ship always points along it. The velocity, and the incoming dust with it, points along the
 bow before the flip and along the stern after it. The Bow Shield does not lead after the flip.</li>
 <li><b>Candidate hardware.</b> The L4 carriage (DPA-2), the EYE turrets and the stern Lance (DPA-3) are candidates. Their timings and interlocks are the
-ones those studies set, and the replay checks every interlock on every row. The production model still has the narrow engines, the Bow Shield's EYE wells and no stern Lance.</li>
+ones those studies set, and the replay checks every interlock on every row. The production model carries the turrets and the Lance as candidates but draws them only at rest, with the engine ends at the narrow station; only the replay and the film move them.</li>
 <li><b>Open.</b> The stroke-to-angle field solve; plume wings, glare and heating on the stern; FD-DPA-P effectiveness; Lance field strength and stored energy
 (OD-018); passive stern protection mass; Fortress-F or a re-sized structure above 21.77 MN (SR-22-1).</li></ul>
 <details><summary>Assumptions of this replay</summary><div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Name</th><th scope="col">Value</th><th scope="col">Why</th></tr></thead>

@@ -211,3 +211,34 @@ python3 tools/workflow.py pipeline --expect Arch_LOW_Tab
 /snap/bin/blender -b assets/wayfarer/WF_WAYFARER_001.blend --python lab/studies/production-integration/ech_views.py -- --out runs/ech/after
 /snap/bin/blender -b assets/wayfarer/WF_WAYFARER_001.blend --python lab/studies/production-integration/ech_views.py -- --out runs/ech/before --tabs RELEASED
 ```
+
+## 11. EC-3: the films and the live experience (#107)
+
+**Deployment first.** #112 (9fc1ba8) never deployed: its main run 49482353827 failed the walk check on attempt 1, and the re-run of the
+failed jobs passed the walk but packaged the attempt-1 report, so Pages was skipped. The next completed main run, 49505158192 for
+0e4d3e6, built, passed every browser check, deployed and verified the live site (live `release.json` revision 0e4d3e6; live checks
+main-viewer 76/76, main-play 34/34, walk 22/22). `git diff 9fc1ba8 0e4d3e6 -- data src references assets godot web/viewer` is empty,
+so the live ship is #112's geometry: CANOPY tabs, turreted Bow Shield, Stern Shield and Engine Armour.
+
+**Discrepancy inventory** (every current-facing picture or film that showed an older ship, and what this piece did):
+
+| Where | Was | Now | Class |
+| --- | --- | --- | --- |
+| Mission film (`engineering/mission/#films`) | DPA-5 films on the #51/#57 lab candidates | new cinematic edition on the production ship (mission-replay REPORT section 13); both DPA-5 films kept under "Earlier films (historical)" | fixed; history kept |
+| Mission page text | "the production model still has the narrow engines, the Bow Shield's EYE wells and no stern Lance" | turrets and Lance are candidates drawn at rest; only the replay and the film move them | fixed |
+| Mission 2-D replay | DPA candidate before the reconciled ship | unchanged, labelled: it is the pinned DPA-4 timeline | intentionally historical |
+| Compare preview and `sim-compare` thumbnails | captured with the tabs over the rings (`low_tabs` RELEASED) | recaptured from the current viewer (CANOPY, `references/baseline_ech_low_tabs_111`) | fixed |
+| Build sequence preview (step 11) | the left half predates the tabs | unchanged: the tabs are not in that frame's view | accepted |
+| Exterior bow still | the tabs are out of frame | unchanged | accepted |
+| Protection and mission pages | legacy alias tables naming the Brow | kept: they map old names to current ones | intentionally historical |
+| Engineering index | "eyelids" in the #51 history entry | kept as history | intentionally historical |
+| Dust and Fortress simulations | simplified procedural ship, "released ship" | SIM schematics, labelled as such | illustrative |
+| Owner decisions U1-U9, T4, T6, K9 (incl. U3 turret table) | open | open; nothing chosen here | awaiting adoption |
+
+**Public paths, checked** (local site built from 76187da with CI's commands, served under `/ignition-wayfarer/`, Playwright Chromium
+with SwiftShader; desktop 1440x900, phone 390x844 at DPR 3 with touch): Overview, Ship 3D at the owner's front, habitat and stern poses
+and its identity probe, Interior, Exterior, Simulations, Engineering, Status, Dust Protection, the mission page, the build sequence and
+Compare, 28 loads in all. Every one returned 200 and became ready with no page error, no failed request and no stale term. The viewer
+probe reads revision 76187da, six LOW tabs at x 77.5-92.0 with r at most 36.03, the EYE pylon at x 168.9-171.4 and 36 Stern Shield
+parts at x -186.05 to -179.23, r 37.7. Sheets: `figures/ec3_verify_desktop.jpg`, `figures/ec3_verify_phone.jpg`. The live site itself
+is checked by CI after the merge (the cloud thread cannot reach Pages).

@@ -1,11 +1,21 @@
-"""Cinematic edition (issue #59): build REVIEW_DPA5C.blend from the engineering edition's scene (REVIEW_DPA5.blend, make_scene.py) and the two
-selected lab candidates, then give it the cinematic look. Production geometry, data and the DPA-4 keyframes are untouched; the file opens on
-the establishing view (frame 1); render_cinema.py renders the film from it.
+"""Cinematic edition: build REVIEW_DPA5C.blend from the engineering edition's scene (REVIEW_DPA5.blend, make_scene.py) and give it the
+cinematic look. Production geometry, data and the DPA-4 keyframes are untouched; the file opens on the establishing view (frame 1);
+render_cinema.py renders the film from it.
+
+EC-3 (#107), the current production ship: REVIEW_DPA5.blend is built on the production assets, which already carry the closed Bow Shield with
+its stowed EYE turrets, the stern Lance, the Crown girder, the rerouted collar legs, the Dust Protection System and the LOW tab canopy. The
+production turret parts (EYE_Facet/Aperture/Pylon/Arm/Lid) and Stern_Lance stages coincide with the DPA-3 ones at rest; they are hidden so
+that only the DPA-3 copies move on the DPA-4 timeline (no duplicate optics).
+
+  /snap/bin/blender -b --factory-startup --python lab/studies/mission-replay/film/make_cinema.py -- --dpa5 runs/ec3-film/REVIEW_DPA5.blend \
+      --out runs/ec3-film/REVIEW_DPA5C.blend
+
+#59, the earlier lab candidates on the released ship (the committed dpa5_cinema_film.mp4; reproduce at its source commit):
 
   /snap/bin/blender -b --factory-startup --python lab/studies/mission-replay/film/make_cinema.py -- --dpa5 runs/dpa5-film/REVIEW_DPA5.blend \
       --closure runs/brow-closure/FWD_CANDIDATE.blend --hcb runs/hcb/REVIEW_HCB.blend --out runs/dpa5-film/REVIEW_DPA5C.blend
 
-Selected configuration (the candidate directions accepted on #51 and #57, still lab candidates, not production):
+#59 selected configuration (the candidate directions accepted on #51 and #57, still lab candidates, not production):
 - Brow EYE closure (#51, B1): the four Brow wells, their telescopes and the outer-Eye truss are hidden; the forward generator's closure parts
   (lab/variants/brow-eye-closure, gen_closure.py) take their place. The optics live only in the DPA-3 turret heads: no duplicate optics.
 - Habitat district (#57, H2): the twelve ring-side collar legs land on the x 55.51 body nodes. The LOW radiator tabs stay at their released
@@ -35,9 +45,10 @@ import shots as S  # noqa: E402
 import cinema as C  # noqa: E402
 
 a = argparse.ArgumentParser()
-a.add_argument('--dpa5', type=Path, required=True); a.add_argument('--closure', type=Path, required=True)
-a.add_argument('--hcb', type=Path, required=True); a.add_argument('--out', type=Path, required=True)
+a.add_argument('--dpa5', type=Path, required=True); a.add_argument('--closure', type=Path); a.add_argument('--hcb', type=Path)
+a.add_argument('--out', type=Path, required=True)
 a = a.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else [])
+ON_PRODUCTION = a.closure is None and a.hcb is None
 
 LAB = 'lab.mission-replay.cinema'
 G = json.loads((ROOT / 'lab/variants/brow-eye-closure/results/closure_geometry.json').read_text())
@@ -73,51 +84,66 @@ def strip_anim(o):
     o.animation_data_clear()
 
 
-# ---------- the selected candidates -----------------------------------------------------------------------------------------------
-GONE = set(G['removed_names']) | set(G['modified_names'])
-NEW = set(G['added_names']) | set(G['modified_names'])
-OPTICS = {f'EYE_Facet_{j:02}' for j in range(1, 5)} | {f'EYE_Aperture_{j:02}' for j in range(1, 5)}
-n_hidden = 0
-for o in OB:
-    if o.name in GONE or o.name in OPTICS:
-        hide(o); o['dpa59'] = 'replaced by the #51 Brow closure candidate (hidden, not deleted)'; n_hidden += 1
-cc = sub('VAR_DPA5C_BROW_CLOSURE')
-with bpy.data.libraries.load(str(a.closure)) as (src, dst):
-    dst.objects = [n for n in src.objects if n in NEW]
-n_new = 0
-for o in dst.objects:
-    if o is None:
-        continue
-    o.name = 'VAR_CLOSE_' + o.name.split('.')[0]; cc.objects.link(o); strip_anim(o); show(o); ride(o); n_new += 1
-    o['wf_owner'] = LAB; o['dpa59'] = 'Brow closure part (forward generator without the EYE wells, #51); CANDIDATE'
-print('WF_CLOSURE hidden', n_hidden, 'added', n_new)
+# ---------- the configuration -------------------------------------------------------------------------------------------------------
+PRODUCTION_TWINS = tuple(f'EYE_{part}_{j:02}' for part in ('Facet', 'Aperture', 'Pylon', 'Arm', 'Lid') for j in range(1, 5))
 
-hc = sub('VAR_DPA5C_HABITAT_CROWN')
-want = lambda n: (n == 'VAR_HD_Arch_collar_14_kept' or n.startswith(('VAR_HD_Collar_Leg_', 'VAR_HD_Leg_Foot_', 'VAR_CT_0_'))
-                  or n == 'VAR_CT_Cluster_kept' or (n.startswith('VAR_CT_') and n.endswith('_0')) or n.startswith('VAR_CT_0_Node_'))
-with bpy.data.libraries.load(str(a.hcb)) as (src, dst):
-    dst.objects = [n for n in src.objects if want(n)]
-mat_struct = OB['CL_STRUCTURE_structure'].active_material if 'CL_STRUCTURE_structure' in OB else None
-mat_collar = OB['Arch_collar_14'].active_material if 'Arch_collar_14' in OB else None
-n_hcb = 0
-for o in dst.objects:
-    if o is None:
-        continue
-    hc.objects.link(o); strip_anim(o); show(o); ride(o); n_hcb += 1
-    o['wf_owner'] = LAB; o['dpa59'] = '#57 candidate (collar-leg reroute or Crown girder at the released station); CANDIDATE'
-    m = mat_collar if o.name.startswith('VAR_HD_') else mat_struct
-    if m is not None and o.type == 'MESH':
-        o.data.materials.clear(); o.data.materials.append(m)
-for n in ('Arch_collar_14', 'CL_STRUCTURE_structure'):
-    if n in OB:
-        hide(OB[n]); OB[n]['dpa59'] = 'replaced by its #57 candidate copy (hidden, not deleted)'
-print('WF_HCB added', n_hcb)
-for lib in list(bpy.data.libraries):
-    for idt in (bpy.data.meshes, bpy.data.materials, bpy.data.curves, bpy.data.node_groups, bpy.data.images):
-        for idb in list(idt):
-            if idb.library == lib:
-                idb.make_local()
-    bpy.data.libraries.remove(lib)
+
+def hide_production_twins():
+    """The production turrets and Lance at rest coincide with the DPA-3 ones; only the DPA-3 copies move on the timeline."""
+    twins = [o for o in OB if o.name in PRODUCTION_TWINS or o.name.startswith('Stern_Lance_')]
+    assert len([o for o in twins if o.name.startswith('EYE_Pylon_')]) == 4, 'the production ship must carry the four EYE turrets'
+    for o in twins:
+        hide(o); o['ec3'] = 'production part at rest; its DPA-3 twin moves on the DPA-4 timeline (hidden, not deleted)'
+    print('WF_PRODUCTION twins hidden', len(twins))
+
+
+if ON_PRODUCTION:
+    hide_production_twins()
+else:
+    GONE = set(G['removed_names']) | set(G['modified_names'])
+    NEW = set(G['added_names']) | set(G['modified_names'])
+    OPTICS = {f'EYE_Facet_{j:02}' for j in range(1, 5)} | {f'EYE_Aperture_{j:02}' for j in range(1, 5)}
+    n_hidden = 0
+    for o in OB:
+        if o.name in GONE or o.name in OPTICS:
+            hide(o); o['dpa59'] = 'replaced by the #51 Brow closure candidate (hidden, not deleted)'; n_hidden += 1
+    cc = sub('VAR_DPA5C_BROW_CLOSURE')
+    with bpy.data.libraries.load(str(a.closure)) as (src, dst):
+        dst.objects = [n for n in src.objects if n in NEW]
+    n_new = 0
+    for o in dst.objects:
+        if o is None:
+            continue
+        o.name = 'VAR_CLOSE_' + o.name.split('.')[0]; cc.objects.link(o); strip_anim(o); show(o); ride(o); n_new += 1
+        o['wf_owner'] = LAB; o['dpa59'] = 'Brow closure part (forward generator without the EYE wells, #51); CANDIDATE'
+    print('WF_CLOSURE hidden', n_hidden, 'added', n_new)
+
+    hc = sub('VAR_DPA5C_HABITAT_CROWN')
+    want = lambda n: (n == 'VAR_HD_Arch_collar_14_kept' or n.startswith(('VAR_HD_Collar_Leg_', 'VAR_HD_Leg_Foot_', 'VAR_CT_0_'))
+                      or n == 'VAR_CT_Cluster_kept' or (n.startswith('VAR_CT_') and n.endswith('_0')) or n.startswith('VAR_CT_0_Node_'))
+    with bpy.data.libraries.load(str(a.hcb)) as (src, dst):
+        dst.objects = [n for n in src.objects if want(n)]
+    mat_struct = OB['CL_STRUCTURE_structure'].active_material if 'CL_STRUCTURE_structure' in OB else None
+    mat_collar = OB['Arch_collar_14'].active_material if 'Arch_collar_14' in OB else None
+    n_hcb = 0
+    for o in dst.objects:
+        if o is None:
+            continue
+        hc.objects.link(o); strip_anim(o); show(o); ride(o); n_hcb += 1
+        o['wf_owner'] = LAB; o['dpa59'] = '#57 candidate (collar-leg reroute or Crown girder at the released station); CANDIDATE'
+        m = mat_collar if o.name.startswith('VAR_HD_') else mat_struct
+        if m is not None and o.type == 'MESH':
+            o.data.materials.clear(); o.data.materials.append(m)
+    for n in ('Arch_collar_14', 'CL_STRUCTURE_structure'):
+        if n in OB:
+            hide(OB[n]); OB[n]['dpa59'] = 'replaced by its #57 candidate copy (hidden, not deleted)'
+    print('WF_HCB added', n_hcb)
+    for lib in list(bpy.data.libraries):
+        for idt in (bpy.data.meshes, bpy.data.materials, bpy.data.curves, bpy.data.node_groups, bpy.data.images):
+            for idb in list(idt):
+                if idb.library == lib:
+                    idb.make_local()
+        bpy.data.libraries.remove(lib)
 
 # ---------- engineering overlays out (the film inset carries the directions) --------------------------------------------------------
 for o in OB:
@@ -379,9 +405,12 @@ scene.view_settings.exposure = 0.3
 r.resolution_x, r.resolution_y, r.resolution_percentage = 1280, 720, 100
 r.film_transparent = False
 
-top['review'] = ('Cinematic edition of the DPA-4 reference leg (issue #59). Selected candidates: #51 Brow closure, #57 collar-leg reroute and '
-                 'Crown girder at the released station (tabs not moved). Dust and plume looks are illustrative; the envelope fade is speculative. '
-                 'render_cinema.py renders the film; the DPA-4 keyframes are unchanged.')
+top['review'] = (('Cinematic edition of the DPA-4 reference leg on the current production ship (EC-3, issue #107): DPA-2/DPA-3 candidate '
+                  'mechanisms on the pinned DPA-4 timeline. ') if ON_PRODUCTION else
+                 ('Cinematic edition of the DPA-4 reference leg (issue #59). Selected candidates: #51 Brow closure, #57 collar-leg reroute and '
+                  'Crown girder at the released station (tabs not moved). ')) + (
+                 'Dust and plume looks are illustrative; the envelope fade is speculative. render_cinema.py renders the film; the DPA-4 keyframes '
+                 'are unchanged.')
 scene.frame_set(1)
 try:
     bpy.ops.file.pack_all()

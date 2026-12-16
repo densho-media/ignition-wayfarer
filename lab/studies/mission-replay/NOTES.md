@@ -7,7 +7,7 @@
 | Model base | main 228b198; `data/architecture/fiji_crown.json` inputs_hash 3940e6e3b638701d (FICTIONAL_PRODUCTION); geometry baseline `references/baseline_hardening_reconcile_22`; DPA-1 1fff304ea7bbaf74, DPA-2 1d355552535d58b4, DPA-3 de25c79a27ecd07e |
 | Salvaged from | none |
 | Open owner questions | P4 in REPORT.md section 8 (release of the candidate); P1-P3 have candidate directions (verified rating as the demonstration profile, the seven scenarios, the reference export for the film) |
-| Review | the page engineering/mission/, REPORT.md, the engineering film `film/renders/dpa5_mission_film.mp4` (REPORT section 11) and the cinematic edition `film/renders/dpa5_cinema_film.mp4` (#59, REPORT section 12) |
+| Review | the page engineering/mission/, REPORT.md, the current cinematic edition `film/renders/ec3_cinema_film.mp4` (EC-3 #107, REPORT section 13); historical: the engineering film `film/renders/dpa5_mission_film.mp4` (REPORT section 11) and the first cinematic edition `film/renders/dpa5_cinema_film.mp4` (#59, REPORT section 12) |
 
 # The 0.016 c mission replay (DPA-4)
 
@@ -80,7 +80,19 @@ python3 lab/studies/mission-replay/film/make_film.py lab/studies/mission-replay/
     --source-commit <commit of the scene code>
 ```
 
-Cinematic edition (#59), after the steps above and the #51/#57 candidates:
+Cinematic edition on the current production ship (EC-3, #107): build the production assets (`src/wayfarer/build/build.py`), run the
+DPA-2 and DPA-3 review builders and `make_scene.py` above into `runs/ec3-film/`, then (no closure or habitat inputs: production carries them):
+```
+/snap/bin/blender -b --factory-startup --python lab/studies/mission-replay/film/make_cinema.py -- --dpa5 runs/ec3-film/REVIEW_DPA5.blend \
+    --out runs/ec3-film/REVIEW_DPA5C.blend                                                                                            # ~1 min
+R="/snap/bin/blender -b runs/ec3-film/REVIEW_DPA5C.blend --python lab/studies/mission-replay/film/render_cinema.py -- --out runs/ec3-film/out \
+    --samples 1 --shadow-scale 0.5 --size 2560 1440 --step 2 --frames"
+$R 1 1248 & $R 1249 2496 & wait; $R 2 1248 & $R 1250 2496 & wait                                                                     # see REPORT 13
+python3 lab/studies/mission-replay/film/make_cinema_film.py lab/studies/mission-replay/film/renders/ec3_cinema_film.mp4 runs/ec3-film/out/frames \
+    --source-commit <commit of the film code>
+```
+
+Cinematic edition (#59, historical; reproduce at its source commit d212a6f), after the steps above and the #51/#57 candidates:
 ```
 /snap/bin/blender -b --factory-startup --python lab/variants/brow-eye-closure/gen_closure.py -- --out runs/brow-closure                   # ~20 s
 /snap/bin/blender -b --factory-startup --python lab/variants/habitat-crown-bracing/make_review.py -- --out runs/hcb/REVIEW_HCB.blend     # ~3 min

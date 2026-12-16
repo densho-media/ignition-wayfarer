@@ -1,4 +1,4 @@
-"""Cinematic edition (issue #59): the shot list of the second film, on the same DPA-4 reference rows as the engineering edition (shots.py).
+"""Cinematic edition (issue #59; EC-3 #107 on the current production ship): the shot list of the second film, on the same DPA-4 reference rows as the engineering edition (shots.py).
 Standard library only.
 
 Each shot plays a stretch of the DPA-4 display clock [d0, d1] over its own film duration, so the film can hold on the departure, play the
@@ -21,7 +21,7 @@ import shots as S  # noqa: E402
 FPS = 24
 TITLE_S, END_S = 7.0, 18.0                 # black title card and end summary, outside the rendered shots
 
-# Landmarks (ship coordinates, metres; read from the built ship and the DPA-2/3/6 results): Brow face, turret F1 hinge area, habitat
+# Landmarks (ship coordinates, metres; read from the built ship and the DPA-2/3/6 results): Bow Shield face, turret F1 hinge area, habitat
 # ring bay, Crown engine ends, stern Lance root.
 BROW_X, RING_X, CROWN_X = 176.0, 70.0, -178.0
 PIVOT = (-20.0, 0.0, 0.0)                  # the display flip pivot of make_scene.py (ship coordinates)
@@ -29,7 +29,7 @@ PIVOT = (-20.0, 0.0, 0.0)                  # the display flip pivot of make_scen
 SHOTS = [
     dict(id='establish', dur=9.0, d=(0.0, 2.6),
          cam=[(0.0, (700.0, 430.0, 160.0), (-10.0, 0.0, 0.0), 45), (1.0, (470.0, 300.0, 110.0), (-20.0, 0.0, 5.0), 38)],
-         cap='G.U. WAYFARER 001 at rest. Shield at the bow, two counter-rotating habitat rings, the Fiji drive at the stern.'),
+         cap='G.U. WAYFARER 001 at rest: the Bow Shield, two counter-rotating habitat rings, the Fiji drive behind the Stern Shield.'),
     dict(id='ignition', dur=6.0, d=(2.6, 5.0),
          cam=[(0.0, (-470.0, -170.0, 60.0), (-150.0, 0.0, 0.0), 32), (1.0, (-430.0, -210.0, 85.0), (-120.0, 0.0, 0.0), 32)],
          cap='Ignition. Four engines push the ship bow first; each exhaust is a narrow white stream.'),
@@ -39,13 +39,13 @@ SHOTS = [
          cap='Six weeks of thrust at 0.12 to 0.17 g. Radiators shed the waste heat of the drive.'),
     dict(id='brow', dur=6.0, d=(15.0, 19.6),
          cam=[(0.0, (420.0, 150.0, 80.0), (170.0, 0.0, 0.0), 40), (1.0, (380.0, 120.0, 55.0), (175.0, 0.0, 0.0), 45)],
-         cap='Bow first, the Brow shield meets the oncoming dust. Engines off at 0.016 c.'),
+         cap='Bow first, the Bow Shield meets the oncoming dust. Engines off at 0.016 c.'),
     dict(id='coast', dur=4.0, d=(19.6, 24.0),
          cam=[(0.0, (220.0, -620.0, 260.0), (-10.0, 0.0, 0.0), 38), (1.0, (150.0, -600.0, 280.0), (-20.0, 0.0, 0.0), 38)],
          cap='Coasting. Nothing pushes now; ship and dust keep their speed.'),
     dict(id='survey', dur=7.0, d=(24.0, 31.0), ride=True,
          cam=[(0.0, (198.0, 66.0, 60.0), (172.0, 31.0, 31.0), 40), (1.0, (194.0, 60.0, 64.0), (172.0, 31.0, 31.0), 40)],
-         cap='Survey: one EYE turret swings out past the Brow rim and opens its lid to look ahead, then returns.'),
+         cap='Survey: one EYE turret swings out past the Bow Shield rim and opens its lid to look ahead, then returns.'),
     dict(id='preflip', dur=3.0, d=(31.0, 36.2),
          cam=[(0.0, (-20.0, -520.0, 330.0), (-20.0, 0.0, 0.0), 30), (1.0, (-20.0, -470.0, 380.0), (-20.0, 0.0, 0.0), 30)],
          cap='Halfway. To brake, the drive must face forward.'),
@@ -58,14 +58,14 @@ SHOTS = [
          cap='Replay: during the flip each engine end slides forward toward L3, from the narrow to the wide station.'),
     dict(id='turrets', dur=5.0, d=(50.5, 58.0), ride=True, replay=True,
          cam=[(0.0, (118.0, -20.0, 105.0), (170.0, 0.0, 42.0), 30), (1.0, (114.0, 20.0, 108.0), (170.0, 0.0, 42.0), 30)],
-         cap='Replay: as the flip ends, two turrets swing out aft of the Brow to keep watch off-axis.'),
+         cap='Replay: as the flip ends, two turrets swing out aft of the Bow Shield to keep watch off-axis.'),
     dict(id='brake', dur=7.0, d=(58.0, 63.0),
          cam=[(0.0, (520.0, -260.0, 120.0), (-20.0, 0.0, 0.0), 32), (1.0, (480.0, -300.0, 140.0), (-20.0, 0.0, 0.0), 32)],
-         cap='Braking, engine first. White: the thrust streams. Cyan: a proposed protective spread, unverified.'),
+         cap='Braking, engine first: the Stern Shield and Engine Armour lead. Cyan: a proposed protective spread, unverified.'),
     dict(id='brakepass', dur=9.0, d=(63.0, 74.0),
          cam=[(0.0, (420.0, 330.0, -60.0), (100.0, 0.0, 0.0), 35), (0.5, (60.0, 400.0, -40.0), (-20.0, 0.0, 0.0), 33),
               (1.0, (-300.0, 340.0, -10.0), (-80.0, 0.0, 0.0), 35)],
-         cap='Dust now arrives from the engine end. Some grains still get through: the protection is not solved.'),
+         cap='Dust now arrives from the engine end. Grains can still reach the engine bores: the protection is not solved.'),
     dict(id='arrival', dur=10.0, d=(74.0, 83.0),
          cam=[(0.0, (-260.0, -380.0, 120.0), (-60.0, 0.0, 0.0), 35), (1.0, (-700.0, -760.0, 330.0), (-20.0, 0.0, 0.0), 45)],
          cap='At rest. Lids shut, turrets home, Lance in, engine ends back to narrow: the safe state.'),

@@ -345,8 +345,8 @@ production check reports it. None is silently accepted, and none changes canon o
       Crown girder, rerouted collar legs, Stern Shield, Shield Skirt, Engine Armour, Strike Net, stern Lance) as CANDIDATE with zero
       protection credit and no booked mass. **Open (owner):** U1-U9, T4, T6, K9, E1-E7; EC-H (#111) moved the LOW tabs over the farm
       as an outward canopy (no ledger change; the LOW capacity gain, the tab feed lines and the clevis joints are not booked or drawn); PMDS bindings for the new display materials; the Vertex evidence stays on the released strut frame
-      until re-run; EC-2 (#106) synced the public pages and pictures; the DPA-4 mission replay and the DPA-5 films still show the earlier
-      candidate (EC-3 #107). Record `lab/studies/production-integration/REPORT.md`.
+      until re-run; EC-2 (#106) synced the public pages and pictures; EC-3 (#107) filmed the production ship on the pinned DPA-4
+      timeline (the 2-D replay and the DPA-5 films stay as history; the leg is not re-flown for the +303 t). Record `lab/studies/production-integration/REPORT.md`.
 
 ## O — Wayfarer Operating System track (owner brief 2026-11-21)
 
