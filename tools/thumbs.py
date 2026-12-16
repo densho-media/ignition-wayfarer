@@ -7,7 +7,10 @@ needs neither Blender nor a browser; run this again when the ship or a simulatio
   python3 tools/thumbs.py capture runs/<site>        # headless Chrome frames of a built site (viewer, simulations, elevation)
   python3 tools/thumbs.py pack [--only <names>]      # crop, resize and encode into web/thumbs/, with web/thumbs/thumbs.json
 
-Each picture keeps its representation class (wos.THUMBS: model, simulation, schematic, illustrative), shown on its chip."""
+Each picture keeps its representation class (wos.THUMBS: model, simulation, schematic, illustrative), shown on its chip. A model picture
+records the model identity it was made from (tools/model_identity.py): capture reads it from the site's viewer/build.json, render from
+the current baseline the saved assets were built against; a release build fails while one is not the current model. A model picture
+kept on purpose from an earlier configuration gets `model.historical` (the configuration's name) in thumbs.json; its chip names it."""
 
 import argparse
 import base64
@@ -24,7 +27,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
+import model_identity  # noqa: E402
 SRC = ROOT / 'runs/wos-thumbs'
+SOURCE_IDENTITY = SRC / 'identity.json'
 OUT = ROOT / 'web/thumbs'
 BLENDER = os.environ.get('BLENDER', '/snap/bin/blender')
 
@@ -52,13 +57,16 @@ PACK = {
     'sim-protection': ('capture/sim-protection.png', None, CARD, 'Chrome: engineering/protection/, Braking engine first, Stern close, the stage without the panels'),
     'sim-mission': ('capture/sim-mission.png', None, CARD, 'Chrome: engineering/mission/, the reference leg braking engine first, stage without the HUD'),
     'sim-ignition': ('capture/sim-ignition.png', None, CARD, 'Chrome: engineering/ignition/#autostart, overload, stage'),
-    'sim-build': ('../../web/engineering/build_preview.jpg', (0, 40, 443, 290), CARD, 'build_preview.jpg: Chrome, engineering/build/#radiator_blades (step 11, hot radiator blades), the stage; left half'),
-    'sim-compare': ('../../web/engineering/compare_preview.jpg', None, CARD, 'compare_preview.jpg: Chrome, engineering/compare/#P08, the stage'),
+    'sim-build': ('capture/sim-build.png', (0, 40, 443, 290), CARD, 'Chrome: engineering/build/#radiator_blades (step 11, hot radiator blades), the stage; left half'),
+    'sim-compare': ('capture/sim-compare.png', None, CARD, 'Chrome: engineering/compare/#P08, the stage'),
     'sim-lab': ('capture/sim-lab.png', None, CARD, 'Chrome: engineering/breakthrough-lab/, the builder'),
     'engineering': ('capture/eng-subsystems.png', (430, 230, 1410, 781), CARD, 'Chrome: viewer/, three-quarter view, Subsystems style (each '
                     'functional subsystem in its overlay colour), interface hidden'),
 }
 LIFT = {'exterior': 1.5}
+# The engineering pages' own stills, written from the same captures as their cards: picture -> (file, crop of the capture, width).
+PAGE_STILLS = {'sim-build': (ROOT / 'web/engineering/build_preview.jpg', (8, 88, 1004, 522), 886),
+               'sim-compare': (ROOT / 'web/engineering/compare_preview.jpg', None, 672)}
 LIMIT = {480: 24_000, 960: 60_000, 1920: 120_000}       # bytes per width (band 960 shares the 960 limit)
 
 
@@ -68,6 +76,14 @@ def render():
                *args, '--out-dir', str(SRC / out)]
         print(' '.join(cmd), flush=True)
         subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL)
+        record_identity({f'{out}/{p.name}': model_identity.current(ROOT) for p in (SRC / out).glob('*.png')})
+
+
+def record_identity(sources):
+    """Which model each source image shows, for pack."""
+    SRC.mkdir(parents=True, exist_ok=True)
+    known = json.loads(SOURCE_IDENTITY.read_text()) if SOURCE_IDENTITY.exists() else {}
+    SOURCE_IDENTITY.write_text(json.dumps({**known, **sources}, indent=1) + '\n')
 
 
 def capture(site, chrome_bin, only=()):
@@ -84,7 +100,11 @@ def capture(site, chrome_bin, only=()):
         hide = ("const s = document.createElement('style'); s.textContent = '.wos-bar, .wos-sub, .wos-skip, .wos-guide, "
                 ".viewer-work > :not(canvas) { display: none !important }'; document.head.append(s);")
 
-        def shot(name, path, w, h, ready, setup='', clip=None, settle=4, top=None):
+        identity = (json.loads((site / 'viewer/build.json').read_text()).get('model_identity')
+                    if (site / 'viewer/build.json').exists() else None)
+        captured = {}
+
+        def shot(name, path, w, h, ready, setup='', clip=None, settle=4, top=None, then=None, finish=''):
             if only and name not in only:
                 return
             page.send('Emulation.setDeviceMetricsOverride', {'width': w, 'height': h, 'deviceScaleFactor': 1, 'mobile': False})
@@ -92,6 +112,10 @@ def capture(site, chrome_bin, only=()):
             if not page.wait(ready, 240):
                 raise SystemExit(f'{name}: {path} did not become ready')
             page.js(hide + (setup or ''))
+            if then:
+                if not page.wait(then, 240):
+                    raise SystemExit(f'{name}: {path} did not finish its setup')
+                page.js(finish)
             if top:
                 page.js(f'document.querySelector({json.dumps(top)}).scrollIntoView({{block: "start"}})')
             page.frames(settle)
@@ -102,6 +126,7 @@ def capture(site, chrome_bin, only=()):
                             'const r = e.getBoundingClientRect(); return {x: r.x + scrollX, y: r.y + scrollY, width: r.width, height: r.height}; })()')
                 params.update(clip={**r, 'scale': 1}, captureBeyondViewport=True)
             (out / f'{name}.png').write_bytes(base64.b64decode(page.send('Page.captureScreenshot', params, 240)['data']))
+            captured[f'capture/{name}.png'] = identity
             print(name, flush=True)
 
         viewer = '!!(window.wayfarer && window.wayfarer.model)'
@@ -135,17 +160,29 @@ def capture(site, chrome_bin, only=()):
              "window.__protection.select('BRAKING'); window.__protection.frame('stern'); window.__protection.settle(); "
              "document.querySelectorAll('.dp-side, .dp-key, .dp-cap, .dp-tag, .dp-banner').forEach(e => e.style.display = 'none'); dispatchEvent(new Event('resize'))", '#stage', 3)
         shot('sim-lab', 'engineering/breakthrough-lab/', 1280, 720, 'document.readyState === "complete"', top='#builder')
+        shot('sim-build', 'engineering/build/#radiator_blades', 1600, 900, '!!window.buildSeq', 'window.buildSeq.start()', '#build-view', 8,
+             then='!!window.buildSeq.ready', finish="window.buildSeq.select('radiator_blades')")
+        shot('sim-compare', 'engineering/compare/#P08', 1600, 900, '!!window.compare', 'window.compare.start()', '#stage', 8,
+             then='!!window.compare.ready', finish="window.compare.select('P08')")
         chrome.close()
+    record_identity(captured)
     server.shutdown()
 
 
-def model_identity():
-    """The configuration the model pictures show: the production switch table and the geometry baseline they were built against."""
+def configuration():
+    """The configuration the model pictures show: the production switch table."""
     import tomllib
     rec = tomllib.loads((ROOT / 'data/wayfarer_3d.toml').read_text())['reconciled']
     return {'configuration': rec['id'], 'status': rec['status'], 'track': rec['track'],
-            'switches': {k: rec[k] for k in ('eye_mount', 'crown_frame', 'collar_legs', 'dust_protection', 'low_tabs')},
-            'baseline': json.loads((ROOT / 'references/baselines.json').read_text())['current']}
+            'switches': {k: rec[k] for k in ('eye_mount', 'crown_frame', 'collar_legs', 'dust_protection', 'low_tabs')}}
+
+
+def picture_identity(name, src, sources):
+    """The identity a model picture records: the model its source image was made from."""
+    identity = sources.get(src)
+    if not identity:
+        raise SystemExit(f'{name}: no model identity recorded for {src}; capture it from a site with viewer/build.json or render it again')
+    return {'baseline': identity['baseline'], 'digest': identity['digest']}
 
 
 def pack(only=()):
@@ -154,11 +191,17 @@ def pack(only=()):
     OUT.mkdir(parents=True, exist_ok=True)
     record = json.loads((OUT / 'thumbs.json').read_text())['thumbs'] if only else {}     # --only: the other pictures stay as packed
     rev = subprocess.run(['git', 'rev-parse', '--short', 'HEAD'], cwd=ROOT, capture_output=True, text=True).stdout.strip()
-    model = model_identity()
+    model = configuration()
+    sources = json.loads(SOURCE_IDENTITY.read_text()) if SOURCE_IDENTITY.exists() else {}
     for name, (src, crop, sizes, method) in PACK.items():
         if only and name not in only:
             continue
         im = Image.open(SRC / src).convert('RGB')
+        if name in PAGE_STILLS:
+            still, still_crop, width = PAGE_STILLS[name]
+            im = im.crop(still_crop) if still_crop else im
+            im.resize((width, round(im.height * width / im.width)), Image.LANCZOS).save(still, 'JPEG', quality=82, optimize=True)
+            im = Image.open(still).convert('RGB')
         if crop:
             im = im.crop(crop)
         if name in LIFT:                            # a dark render, lifted for a small card (no change of content)
@@ -182,7 +225,7 @@ def pack(only=()):
             files[path.name] = {'bytes': path.stat().st_size, 'quality': q, 'size': [tw, th]}
         record[name] = {'class': wos.THUMBS[name][0], 'alt': wos.THUMBS[name][1], 'method': method,
                         'source_size': list(Image.open(SRC / src).size), 'files': files, 'revision': rev,
-                        **({'model': model} if wos.THUMBS[name][0] == 'MODEL' else {})}
+                        **({'model': {**model, 'identity': picture_identity(name, src, sources)}} if wos.THUMBS[name][0] == 'MODEL' else {})}
     (OUT / 'thumbs.json').write_text(json.dumps({'contract': 'WF_WOS_THUMBS', 'git_revision': rev, 'thumbs': record}, indent=1) + '\n')
     total = sum(f['bytes'] for r in record.values() for f in r['files'].values())
     print(json.dumps({n: {k: v['bytes'] for k, v in r['files'].items()} for n, r in record.items()}, indent=1), f'\ntotal {total} bytes')

@@ -74,6 +74,11 @@ Each purpose and development stage has one place. Add no top-level folder withou
    Explain any unexpected geometry change. For an intended one,
    `python3 tools/workflow.py accept <run_dir> <name>` makes it the new baseline.
    With an empty geometry diff, the quick run is enough.
+   The website is the owner's review surface, so a new baseline is a new model identity (`tools/model_identity.py`):
+   in the same change, capture the model pictures again (`tools/thumbs.py`) or label one with the configuration it
+   shows. A main build fails while a model picture shows another model, and the live check compares the deployed
+   identity with `main`. A model-affecting goal is complete only when its handoff links a browser view of the exact
+   candidate revision (or names why none exists) and, after landing, the live Status page shows its identity.
 5. Update `docs/MODEL.md` and TODO in the same change. Commit only when the user
    asks, one change per commit. Git is the undo.
    Branches: `main` is the approved, validated baseline; nobody commits to it

@@ -7,6 +7,7 @@ unknown stays OPEN. The ship line is static HTML written at build time (no layou
 `python3 tools/wos.py --out DIR` builds a preview of the site without Blender (the viewer opens without a model there)."""
 
 import argparse
+import functools
 import html
 import json
 import re
@@ -308,7 +309,18 @@ def thumb(prefix, name, sizes='(min-width: 1100px) 25vw, (min-width: 700px) 50vw
     load = 'loading="eager" fetchpriority="high"' if eager else 'loading="lazy"'
     return (f'<span class="wos-thumb{" band" if band else ""}"><img src="{prefix}thumbs/{name}-{w}.webp" '
             f'srcset="{prefix}thumbs/{name}-{w}.webp {w}w, {prefix}thumbs/{name}-{big}.webp {big}w" sizes="{sizes}" width="{w}" '
-            f'height="{h}" alt="{esc(alt)}" {load} decoding="async"><span class="wos-tc tc-{cls}">{THUMB_CLASS[cls]}</span></span>')
+            f'height="{h}" alt="{esc(alt)}" {load} decoding="async"><span class="wos-tc tc-{cls}">{chip_label(name, cls)}</span></span>')
+
+
+@functools.cache
+def thumb_records():
+    return json.loads((ROOT / 'web/thumbs/thumbs.json').read_text())['thumbs']
+
+
+def chip_label(name, cls):
+    """The class chip; a model picture kept from an earlier configuration names it (tools/model_identity.py, HISTORICAL)."""
+    historical = (thumb_records().get(name, {}).get('model') or {}).get('historical')
+    return f'{THUMB_CLASS[cls]} · {esc(historical)}' if historical else THUMB_CLASS[cls]
 
 
 def _thumb_mark(prefix, args):

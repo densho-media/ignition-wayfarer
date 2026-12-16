@@ -29,6 +29,7 @@ import threading
 import time
 import urllib.request
 
+import model_identity
 import pipeline
 import story
 import web_identity
@@ -186,6 +187,9 @@ def pipeline_record(root, run_dir):
               'steps': summary.get('steps'), 'seconds': summary.get('seconds'), 'geometry_diff': {
                   'baseline': Path(diff.get('baseline', '')).name, 'result': diff.get('result'),
                   **{k: diff.get(k) for k in ('changed', 'added', 'removed', 'links_changed')}}}
+    fingerprint = Path(run_dir) / 'fingerprint.json'
+    if fingerprint.exists():
+        record['built_digest'] = model_identity.fingerprint_digest(json.loads(fingerprint.read_text()))
     if summary.get('result') != 'PASS' or diff.get('result') != 'PASS':
         raise ValueError(f'pipeline run {record["run"]} is not a PASS with a passing geometry diff')
     if summary.get('input_sha256') != pipeline.input_hashes(root):
@@ -193,7 +197,7 @@ def pipeline_record(root, run_dir):
     return record
 
 
-def run(root, out=None, pipeline_run=None, draco=True, with_play=True, native=False, native_check=True, characters=None):
+def run(root, out=None, pipeline_run=None, draco=True, with_play=True, native=False, native_check=True, characters=None, release_build=False):
     started = time.monotonic()
     with write_lock(root) as lock:
         if lock is None:
@@ -227,13 +231,13 @@ def run(root, out=None, pipeline_run=None, draco=True, with_play=True, native=Fa
             play_job = threading.Thread(target=build_play, name='play-build')
             play_job.start()
         try:
-            return _assemble(root, run_dir, work, site, built, revision, dirty, draco, with_play, play_job, play_box, staged, started)
+            return _assemble(root, run_dir, work, site, built, revision, dirty, draco, with_play, play_job, play_box, staged, started, release_build)
         finally:
             if play_job:
                 play_job.join()
 
 
-def _assemble(root, run_dir, work, site, built, revision, dirty, draco, with_play, play_job, play_box, staged, started):
+def _assemble(root, run_dir, work, site, built, revision, dirty, draco, with_play, play_job, play_box, staged, started, release_build=False):
     """The viewer export and the site around it (run holds the write lock); the play build runs meanwhile in play_job."""
     log = run_dir / 'export.log'
     t0 = time.monotonic()
@@ -353,7 +357,7 @@ def _assemble(root, run_dir, work, site, built, revision, dirty, draco, with_pla
              'glb': {**{k: glb[k] for k in ('bytes', 'nodes', 'mesh_nodes', 'meshes', 'materials', 'extensions_required')}, 'json_chunk_bytes': {'export': slim[0], 'browser': slim[1]}},
              'glb_sha256': glb_sha, 'glb_file': glb_file, 'nodes_file': nodes_file, 'holo_file': holo_file, 'shield_file': shield_file, 'drive_file': drive_file,
              'engine_file': engine_file, 'engine_parts_file': geometry_file, 'fuel_file': fuel_file,
-             'shield': shield, 'pipeline': built}
+             'shield': shield, 'pipeline': built, 'model_identity': site_identity(root, built)}
     (viewer / 'build.json').write_text(json.dumps(build, indent=2) + '\n')
     play = None
     if with_play:
@@ -370,7 +374,7 @@ def _assemble(root, run_dir, work, site, built, revision, dirty, draco, with_pla
     else:
         shutil.rmtree(site / 'play')
     release = release_record(root, site, build, play, revision, dirty, built, engineering, shell)
-    problems = verify_site(site, release)
+    problems = verify_site(site, release, release_build)
     if problems:
         return {'result': 'FAIL', 'step': 'verify-site', 'problems': problems[:20], 'run_dir': str(run_dir)}
     files = release['files']
@@ -384,6 +388,8 @@ def _assemble(root, run_dir, work, site, built, revision, dirty, draco, with_pla
                                 'input_key': play['input_key'],
                                 'seconds': play['seconds'], 'step_seconds': play['step_seconds']},
               'mesh_nodes': glb['mesh_nodes'], 'assemblies': len(glb['assemblies']), 'triangles': manifest['triangles'],
+              'model': {'id': build['model_identity']['id'], 'verified': build['model_identity']['verified'],
+                        'pictures_fresh': release['model']['pictures']['fresh']},
               'pipeline': built and {'run': built['run'], 'geometry_diff': built['geometry_diff']}}
     (run_dir / 'web.json').write_text(json.dumps({**result, 'files': {k: v['bytes'] for k, v in files.items()}}, indent=2) + '\n')
     return result
@@ -416,7 +422,8 @@ def release_record(root, site, build, play, revision, dirty, built, engineering=
                       **({'godot': play['godot']} if play else {})},
         'inputs': pipeline.input_hashes(root),
         'model': {**{k: build[k] for k in ('representation', 'preset', 'spec_hash', 'source_map_hash', 'bounds_runtime_m', 'triangles')},
-                  'geometry_diff': (built or {}).get('geometry_diff')},
+                  'geometry_diff': (built or {}).get('geometry_diff'), 'identity': build['model_identity'],
+                  'pictures': model_identity.freshness(json.loads((site / 'thumbs/thumbs.json').read_text()), build['model_identity'])},
         'pipeline': built and {k: built[k] for k in ('run', 'result', 'verification', 'steps')},
         'experiences': {
             # The start page fetches release.json too; counted at a 4 kB allowance (it lists every file, but only once per visit).
@@ -466,9 +473,21 @@ def start_images(site):
 REFERENCE = re.compile(r"""\b(?:src|href)="([^"]+)"|\bfrom\s+'([^']+)'|"(\./vendor/[^"]+)"|\bfetch\('([^']+)'|url\(([^)]+)\)""")
 DATA_URI = re.compile(r"""url\((["']?)data:.*?\1\)""", re.S)       # an inline image, which may hold url(#id) of its own
 
-def verify_site(site, release):
-    """Every local reference resolves inside the site; file, site and start-page sizes stay within the budgets."""
+def site_identity(root, built):
+    """The model this site shows: the current baseline, verified when the pipeline run's empty geometry diff was taken against it."""
+    identity = model_identity.current(root)
+    verified = bool(built) and built['geometry_diff']['baseline'] == identity['baseline'] and built['geometry_diff']['result'] == 'PASS'
+    return {**identity, 'verified': verified, 'built_digest': (built or {}).get('built_digest')}
+
+
+def verify_site(site, release, release_build=False):
+    """Every local reference resolves inside the site; file, site and start-page sizes stay within the budgets; a release build also
+    needs the model verified by its pipeline run and every model picture current for it (or labelled with the configuration it shows)."""
     problems = [f'{rel}: the generated identity block is stale (run python3 tools/web_identity.py)' for rel in web_identity.stale()]
+    if release_build:
+        if not release['model']['identity']['verified']:
+            problems.append('model identity unverified: a release build needs --pipeline-run with an empty geometry diff against the current baseline')
+        problems += model_identity.problems(release['model']['pictures'])
     play_pages = set(release['experiences'].get('play', {}).get('files', {}).values())
     for page in sorted(p for p in site.rglob('*') if p.suffix in ('.html', '.js', '.css') and 'vendor' not in p.parts):
         if page.parent.name == 'play' and page.name in play_pages - {release['experiences']['play']['files']['html']}:

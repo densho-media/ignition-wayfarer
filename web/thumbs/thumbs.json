@@ -1,6 +1,6 @@
 {
  "contract": "WF_WOS_THUMBS",
- "git_revision": "76187da",
+ "git_revision": "d7e0d14",
  "thumbs": {
   "ship-side": {
    "class": "MODEL",
@@ -28,7 +28,7 @@
      ]
     }
    },
-   "revision": "9db9319",
+   "revision": "d7e0d14",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -40,7 +40,10 @@
      "dust_protection": true,
      "low_tabs": "CANOPY"
     },
-    "baseline": "references/baseline_ech_low_tabs_111"
+    "identity": {
+     "baseline": "baseline_ech_low_tabs_111",
+     "digest": "e43e2da0e673"
+    }
    }
   },
   "ship-3d": {
@@ -53,7 +56,7 @@
    ],
    "files": {
     "ship-3d-480.webp": {
-     "bytes": 7664,
+     "bytes": 7644,
      "quality": 78,
      "size": [
       480,
@@ -61,7 +64,7 @@
      ]
     },
     "ship-3d-960.webp": {
-     "bytes": 27168,
+     "bytes": 27442,
      "quality": 78,
      "size": [
       960,
@@ -69,7 +72,7 @@
      ]
     }
    },
-   "revision": "9db9319",
+   "revision": "d7e0d14",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -81,7 +84,10 @@
      "dust_protection": true,
      "low_tabs": "CANOPY"
     },
-    "baseline": "references/baseline_ech_low_tabs_111"
+    "identity": {
+     "baseline": "baseline_ech_low_tabs_111",
+     "digest": "e43e2da0e673"
+    }
    }
   },
   "interior": {
@@ -94,7 +100,7 @@
    ],
    "files": {
     "interior-480.webp": {
-     "bytes": 5598,
+     "bytes": 5778,
      "quality": 78,
      "size": [
       480,
@@ -102,12 +108,29 @@
      ]
     },
     "interior-960.webp": {
-     "bytes": 12688,
+     "bytes": 13116,
      "quality": 78,
      "size": [
       960,
       540
      ]
+    }
+   },
+   "revision": "d7e0d14",
+   "model": {
+    "configuration": "EC-1",
+    "status": "CANDIDATE",
+    "track": "F",
+    "switches": {
+     "eye_mount": "TURRET",
+     "crown_frame": "GIRDER",
+     "collar_legs": "REROUTED",
+     "dust_protection": true,
+     "low_tabs": "CANOPY"
+    },
+    "identity": {
+     "baseline": "baseline_ech_low_tabs_111",
+     "digest": "e43e2da0e673"
     }
    }
   },
@@ -121,7 +144,7 @@
    ],
    "files": {
     "exterior-480.webp": {
-     "bytes": 4872,
+     "bytes": 4892,
      "quality": 78,
      "size": [
       480,
@@ -129,7 +152,7 @@
      ]
     },
     "exterior-960.webp": {
-     "bytes": 10894,
+     "bytes": 10974,
      "quality": 78,
      "size": [
       960,
@@ -137,7 +160,7 @@
      ]
     }
    },
-   "revision": "f8e0f71",
+   "revision": "d7e0d14",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -147,9 +170,12 @@
      "crown_frame": "GIRDER",
      "collar_legs": "REROUTED",
      "dust_protection": true,
-     "low_tabs": "RELEASED"
+     "low_tabs": "CANOPY"
     },
-    "baseline": "references/baseline_ec1_reconciled_105_viewer"
+    "identity": {
+     "baseline": "baseline_ech_low_tabs_111",
+     "digest": "e43e2da0e673"
+    }
    }
   },
   "sim-dust": {
@@ -209,14 +235,14 @@
   "sim-build": {
    "class": "MODEL",
    "alt": "The Build sequence: the ship partly assembled",
-   "method": "build_preview.jpg: Chrome, engineering/build/#radiator_blades (step 11, hot radiator blades), the stage; left half",
+   "method": "Chrome: engineering/build/#radiator_blades (step 11, hot radiator blades), the stage; left half",
    "source_size": [
-    886,
-    383
+    1004,
+    574
    ],
    "files": {
     "sim-build-480.webp": {
-     "bytes": 9676,
+     "bytes": 9902,
      "quality": 78,
      "size": [
       480,
@@ -224,7 +250,7 @@
      ]
     },
     "sim-build-960.webp": {
-     "bytes": 21972,
+     "bytes": 21976,
      "quality": 78,
      "size": [
       960,
@@ -232,48 +258,7 @@
      ]
     }
    },
-   "revision": "f8e0f71",
-   "model": {
-    "configuration": "EC-1",
-    "status": "CANDIDATE",
-    "track": "F",
-    "switches": {
-     "eye_mount": "TURRET",
-     "crown_frame": "GIRDER",
-     "collar_legs": "REROUTED",
-     "dust_protection": true,
-     "low_tabs": "RELEASED"
-    },
-    "baseline": "references/baseline_ec1_reconciled_105_viewer"
-   }
-  },
-  "sim-compare": {
-   "class": "MODEL",
-   "alt": "The Compare view: the ship next to what one problem needs, at one scale",
-   "method": "compare_preview.jpg: Chrome, engineering/compare/#P08, the stage",
-   "source_size": [
-    672,
-    408
-   ],
-   "files": {
-    "sim-compare-480.webp": {
-     "bytes": 6500,
-     "quality": 78,
-     "size": [
-      480,
-      270
-     ]
-    },
-    "sim-compare-960.webp": {
-     "bytes": 15678,
-     "quality": 78,
-     "size": [
-      960,
-      540
-     ]
-    }
-   },
-   "revision": "76187da",
+   "revision": "d7e0d14",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -285,7 +270,54 @@
      "dust_protection": true,
      "low_tabs": "CANOPY"
     },
-    "baseline": "references/baseline_ech_low_tabs_111"
+    "identity": {
+     "baseline": "baseline_ech_low_tabs_111",
+     "digest": "e43e2da0e673"
+    }
+   }
+  },
+  "sim-compare": {
+   "class": "MODEL",
+   "alt": "The Compare view: the ship next to what one problem needs, at one scale",
+   "method": "Chrome: engineering/compare/#P08, the stage",
+   "source_size": [
+    1006,
+    612
+   ],
+   "files": {
+    "sim-compare-480.webp": {
+     "bytes": 6418,
+     "quality": 78,
+     "size": [
+      480,
+      270
+     ]
+    },
+    "sim-compare-960.webp": {
+     "bytes": 15920,
+     "quality": 78,
+     "size": [
+      960,
+      540
+     ]
+    }
+   },
+   "revision": "d7e0d14",
+   "model": {
+    "configuration": "EC-1",
+    "status": "CANDIDATE",
+    "track": "F",
+    "switches": {
+     "eye_mount": "TURRET",
+     "crown_frame": "GIRDER",
+     "collar_legs": "REROUTED",
+     "dust_protection": true,
+     "low_tabs": "CANOPY"
+    },
+    "identity": {
+     "baseline": "baseline_ech_low_tabs_111",
+     "digest": "e43e2da0e673"
+    }
    }
   },
   "sim-lab": {
@@ -325,7 +357,7 @@
    ],
    "files": {
     "engineering-480.webp": {
-     "bytes": 7460,
+     "bytes": 7492,
      "quality": 78,
      "size": [
       480,
@@ -333,7 +365,7 @@
      ]
     },
     "engineering-960.webp": {
-     "bytes": 25844,
+     "bytes": 25812,
      "quality": 78,
      "size": [
       960,
@@ -341,7 +373,7 @@
      ]
     }
    },
-   "revision": "9db9319",
+   "revision": "d7e0d14",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -353,7 +385,10 @@
      "dust_protection": true,
      "low_tabs": "CANOPY"
     },
-    "baseline": "references/baseline_ech_low_tabs_111"
+    "identity": {
+     "baseline": "baseline_ech_low_tabs_111",
+     "digest": "e43e2da0e673"
+    }
    }
   },
   "sim-fusion": {
