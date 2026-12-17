@@ -163,6 +163,8 @@ def main():
     args = ap.parse_args(argv); data = hs.load(ROOT); report = {}
     for key in args.only or list(data['human']):
         review(key, args, report)
+    if args.only:
+        report = hs.with_recorded_characters(report, args.report, list(data['human']))
     args.report.write_text(json.dumps(dict(flags=FLAGS, characters=report), indent=1)+'\n')
 
 

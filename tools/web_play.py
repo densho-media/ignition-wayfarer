@@ -145,7 +145,11 @@ def toolchain(native=False):
         archive.unlink()
     wanted = ['web_nothreads_release.zip', *(['linux_release.x86_64'] if native else [])]
     stamp = CACHE / 'templates.json'
-    known = json.loads(stamp.read_text()) if stamp.exists() else {}
+    try:
+        known = json.loads(stamp.read_text())
+    except (OSError, ValueError):
+        known = {}
+    known = known if isinstance(known, dict) else {}
     if any(not (CACHE / t).exists() or known.get(t) != sha(CACHE / t) for t in wanted):
         name, digest = GODOT['templates']
         archive = CACHE / name
