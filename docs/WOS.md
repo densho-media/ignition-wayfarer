@@ -143,6 +143,9 @@ technical user; nothing is gated by experience level.
   except the band, which is preloaded. A thumbnail is a picture, never a running simulation.
 - Each thumbnail carries a **class chip**: `MODEL` (a frame of the REP_PROXY ship), `SIM` (a simulation frame), `SCHEMATIC` (a diagram)
   or `ILLUSTRATIVE` (anything not a representation of the model). Update the pictures when the ship or a simulation changes visibly.
+  A `MODEL` picture records the model identity it was made from (`tools/model_identity.py`: the geometry baseline and its digest);
+  a main build fails while one shows another model, unless its `thumbs.json` record names the configuration it shows
+  (`model.historical`), which its chip then says.
 - **Icons** are one family in `tools/wos.py` `ICONS`: a 24 px grid, 1.75 px stroke, round caps, `currentColor`, no fill. One meaning
   per icon across the site (overview, ship, interior, eva, sim, engineering, status, help, records, propulsion, power, thermal,
   habitat, navigation, alert, settings, info, lock, arrow, close). An icon always sits next to its word, or carries an accessible

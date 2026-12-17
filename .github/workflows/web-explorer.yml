@@ -142,11 +142,14 @@ jobs:
           cat vehicle.env characters.env >> "$GITHUB_ENV"
           echo "PIPELINE_RUN=$(python3 -c 'import json; print(json.load(open("pipeline.json"))["run_dir"])')" >> "$GITHUB_ENV"
 
+      # On main the site is a release: every model picture must show the model this build verified (tools/model_identity.py, EC-4).
       - name: Export the viewer GLB and the Godot Web build, assemble the site
+        env:
+          RELEASE: ${{ github.ref == 'refs/heads/main' && '--release' || '' }}
         run: |
           set -euo pipefail
           SECONDS=0
-          python3 tools/workflow.py web --pipeline-run "$PIPELINE_RUN" --out _site --native --characters _characters | tee web.json
+          python3 tools/workflow.py web --pipeline-run "$PIPELINE_RUN" --out _site --native --characters _characters $RELEASE | tee web.json
           echo "WEB_SECONDS=$SECONDS" >> "$GITHUB_ENV"
           echo "WEB_RUN=$(python3 -c 'import json; print(json.load(open("web.json"))["run_dir"])')" >> "$GITHUB_ENV"
 
@@ -168,6 +171,9 @@ jobs:
           print(f"- Web export: **{web.get('result', 'not run')}** release `{web.get('release', '-')}`; start page {web.get('start_page_bytes', '-')} B, "
                 f"viewer {web.get('viewer_mb', '-')} MB (GLB {web.get('glb_mb', '-')} MB, {web.get('mesh_nodes', '-')} mesh nodes, "
                 f"{web.get('triangles', '-')} triangles), play {(web.get('play') or {}).get('mb', '-')} MB, site {web.get('site_mb', '-')} MB")
+          model = web.get('model') or {}
+          print(f"- Model `{model.get('id', '-')}`: geometry {'verified' if model.get('verified') else 'not verified'}, model pictures "
+                f"{'current' if model.get('pictures_fresh') else 'NOT current (a main build fails; see release.json model.pictures)'}")
           native = (web.get('play') or {}).get('native_reference') or {}
           print(f"- Native walk check on the web package: **{native.get('result', 'not run')}** ({native.get('physics_frames', '-')} physics frames, "
                 f"{native.get('seconds', '-')} s)")
@@ -384,6 +390,13 @@ jobs:
               bad += r.status != 200 or (p.endswith('.wasm') and 'wasm' not in h.get('Content-Type', ''))
           raise SystemExit(bad)
           EOF2
+      - name: The live site names this checkout's model and shows it in every model picture
+        env:
+          LIVE: https://densho-media.github.io/ignition-wayfarer/
+        run: |
+          set -euo pipefail
+          python3 tools/model_identity.py --live "$LIVE" | tee model-identity.json
+          python3 -c "import json; r = json.load(open('model-identity.json')); print(f\"- Live model {r['deployed_model']}: {r['result']}\")" >> "$GITHUB_STEP_SUMMARY"
 
   # The browser check against the live URL in the same parts as browser-check (equivalence needs the native reference, which a live check
   # leaves out); one runner for every part outgrew its time limit on slow runners.

@@ -139,6 +139,7 @@ def main(argv=None):
     web_parser.add_argument('--native', action='store_true', help='also export the same walk package as a native Linux build (zip in the run)')
     web_parser.add_argument('--characters', type=Path, help='LOCO-001/002: the play-characters directory (player and Y155 suit) for Enter Wayfarer')
     web_parser.add_argument('--no-native-check', action='store_true', help="skip the walk's native check on the web package")
+    web_parser.add_argument('--release', action='store_true', help='a release build (main): fail on a model picture that is not the current model (tools/model_identity.py)')
     prune_parser = commands.add_parser('prune', help='list run directories AGENTS.md step 6 would allow deleting (sizes); deletes nothing '
                                                      'unless --delete names approved candidates')
     prune_parser.add_argument('--delete', nargs='+', metavar='RUN', help='delete these listed candidates (only after the user approved them)')
@@ -244,7 +245,8 @@ def main(argv=None):
         elif args.action == 'web':
             import web_export
             result = web_export.run(root, args.out, args.pipeline_run, draco=not args.no_draco, with_play=not args.no_play,
-                                    native=args.native, native_check=not args.no_native_check, characters=args.characters)
+                                    native=args.native, native_check=not args.no_native_check, characters=args.characters,
+                                    release_build=args.release)
             emit(result)
             return {'PASS': 0, 'BUSY': 75}.get(result['result'], 1)
         elif args.action == 'runtime-check':

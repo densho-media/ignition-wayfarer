@@ -48,6 +48,7 @@ function render(rel) {
   const v = rel.experiences.viewer, p = rel.experiences.play, t = rel.tests || {};
   const commit = link(`https://github.com/densho-media/ignition-wayfarer/commit/${rel.git_revision}`, rel.git_revision.slice(0, 12));
   const diff = rel.model.geometry_diff || {};
+  const id = rel.model.identity || {}, pics = rel.model.pictures || {};
   const checks = (name, c) => c ? [name, tag(c.result), `${c.passed ?? '?'} / ${c.total ?? '?'} checks${c.browser ? ' · ' + c.browser : ''}`,
     c.failed?.length ? c.failed.join(', ') : ''] : [name, '—', 'not run for this release'];
   out.replaceChildren(
@@ -59,6 +60,8 @@ function render(rel) {
     section('Model', table([
       ['Representation', `${rel.model.representation} · ${rel.model.preset} (viewer) · DOCKED (play)`],
       ['Spec / source map', el('code', {}, rel.model.spec_hash.slice(0, 16)), el('code', {}, rel.model.source_map_hash.slice(0, 16))],
+      ['Model identity', id.id ? el('code', {}, id.id) : '—', id.verified ? 'geometry verified against the approved baseline by this build' : 'not verified by a pipeline run'],
+      ['Model pictures', pics.pictures ? tag(pics.fresh ? 'PASS' : 'FAIL') : '—', (pics.pictures || []).map(r => `${r.picture} ${r.state}`).join(' · ')],
       ['Geometry diff', diff.result ? tag(diff.result) : '—', `vs ${diff.baseline ?? '—'}: changed ${diff.changed ?? '—'}, added ${diff.added ?? '—'}, removed ${diff.removed ?? '—'}`],
       ['Viewer GLB', `${v.mesh_nodes} mesh nodes · ${v.assemblies} assemblies · ${(v.triangles / 1e6).toFixed(2)} M triangles`, el('code', {}, v.glb_sha256.slice(0, 16))],
     ])),

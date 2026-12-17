@@ -357,8 +357,8 @@ owner-approved (2026-11-21); extend them, do not reopen the Overview redesign. P
 - [ ] **Mission clock.** A canonical mission epoch before any clock is shown (none until then).
 - [ ] **WOS-UX follow-ups.** Simulation pages: a short "what this shows" intro and labelled presets on Ignition and Dust beyond the
   current guide strip; result-to-record links where a result names an open problem; Explore Ship part panel linking the part's
-  Engineering record. Thumbnails: rerun `tools/thumbs.py` when the ship or a simulation changes visibly; `thumbs.json` names each
-  picture's revision and model configuration (the ship pictures show EC-1, #106).
+  Engineering record. Thumbnails: rerun `tools/thumbs.py` when a simulation changes visibly (model pictures are held to the
+  model identity, EC-4 #108).
 - [ ] **WOS-2 — Checks.** Make the viewport matrix (7 viewports, overflow, ship line, modules reachable, control parity, 44 px shell
   targets) and the axe-core WCAG 2.1 A/AA pass a `web_check.py` part (axe injected, never shipped).
 - [ ] **WOS-3 — Workspaces.** Ship (docked panels, Engine drawer as a side panel on a workstation), Build, Compare and Breakthrough
