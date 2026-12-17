@@ -1,0 +1,13 @@
+{
+  "name": "wayfarer-meshopt",
+  "private": true,
+  "description": "Build tool: re-encodes the viewer's Draco GLB with meshopt for the Explore first look (tools/explore_preview.py).",
+  "type": "module",
+  "dependencies": {
+    "@gltf-transform/core": "4.2.1",
+    "@gltf-transform/extensions": "4.2.1",
+    "@gltf-transform/functions": "4.2.1",
+    "draco3dgltf": "1.5.7",
+    "meshoptimizer": "0.24.0"
+  }
+}

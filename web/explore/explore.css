@@ -1,0 +1,29 @@
+/* Explore · First look: the ship as a canvas over its own picture, and the three ways on beneath it. Tokens from site.css. */
+.explore-work { display: flex; flex-direction: column; position: relative; overflow: hidden; }
+.explore-stage { position: relative; flex: 1; min-height: 0; background: #05080c; }
+.explore-still { position: absolute; inset: 0; display: grid; place-items: center; transition: opacity var(--dur, 200ms); }
+.explore-still .wos-thumb { width: min(100%, 960px); border-radius: 0; }
+.explore-stage.drawn .explore-still { opacity: 0; visibility: hidden; }
+.explore-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; outline: none; }
+.explore-stage canvas:focus-visible { box-shadow: inset 0 0 0 2px var(--focus); }
+.explore-stage:not(.drawn) canvas { opacity: 0; }
+.explore-status, .explore-hint {
+  position: absolute; left: 50%; transform: translateX(-50%); margin: 0; padding: 5px 12px; font-size: var(--fs-s);
+  background: var(--surface-0); border: 1px solid var(--line); border-radius: 999px; color: var(--muted); pointer-events: none;
+  max-width: calc(100% - 24px); text-align: center;
+}
+.explore-status { bottom: 16px; }
+.explore-status.error { color: var(--bad); border-radius: var(--r-2); }
+.explore-hint { bottom: 16px; white-space: nowrap; }
+.explore-hint .coarse { display: none; }
+@media (pointer: coarse) { .explore-hint .fine { display: none; } .explore-hint .coarse { display: inline; } }
+.explore-go {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  background: var(--surface-1); border-top: 1px solid var(--line-strong);
+}
+.explore-go .note { flex-basis: 100%; }
+.explore-model { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: var(--fs-xs); }
+.explore-noscript { padding: 10px 16px; }
+@media (min-width: 1100px) { .explore-go .note { flex-basis: auto; margin-left: auto; } .explore-go .explore-model { flex-basis: auto; } }
+@media (max-width: 699px) and (min-height: 500px) { .explore-go .button { flex: 1 1 auto; text-align: center; } }
+@media (max-height: 499px) { .explore-go { padding-block: 6px; } .explore-go .note { flex-basis: auto; } .explore-go .explore-model { display: none; } }

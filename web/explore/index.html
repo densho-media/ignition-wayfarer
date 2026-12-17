@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>First look · Explore · G.U. Wayfarer 001</title>
+<meta name="description" content="The G.U. Wayfarer 001 in 3D in a few megabytes: turn it, zoom in, then walk inside, go outside or open the full engineering viewer.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231B2633'/%3E%3Ccircle cx='8' cy='8' r='4.6' fill='%238C83C5'/%3E%3Ccircle cx='8' cy='8' r='3' fill='%23D99AC9'/%3E%3Ccircle cx='8' cy='8' r='1.3' fill='%23D8EAFF'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0A0F15">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="explore.css">
+<script type="importmap">
+{ "imports": { "three": "../viewer/vendor/three/three.module.min.js", "three/addons/": "../viewer/vendor/three/addons/" } }
+</script>
+</head>
+<body class="wos" data-kind="app">
+<!--wos:bar-->
+<main class="wos-work explore-work" id="wos-work" aria-label="Explore · First look">
+<h1 class="sr-only">First look: G.U. WAYFARER 001 in 3D</h1>
+<div class="explore-stage" id="stage">
+  <div class="explore-still"><!--wos:thumb ship-3d small--></div>
+  <canvas id="view" tabindex="0" role="img" aria-label="The ship in 3D. Drag or use the arrow keys to turn it; pinch, scroll or plus and minus to zoom; Home resets the view." aria-describedby="hint"></canvas>
+  <p id="status" class="explore-status" role="status">Loading the ship…</p>
+  <p id="hint" class="explore-hint" hidden><span class="fine">Drag or arrow keys to turn · scroll or + − to zoom</span><span class="coarse">One finger turns · two fingers zoom</span></p>
+</div>
+<nav class="explore-go" aria-label="Go further">
+  <a class="button" id="go-walk" href="../interior/">Walk inside</a>
+  <a class="button secondary" id="go-outside" href="../exterior/">Go outside</a>
+  <a class="button secondary" id="go-full" href="../viewer/">Full 3D viewer</a>
+  <p id="cost" class="note">Nothing else loads until you choose: the walk and the spacewalk download their engine when you press Start.</p>
+  <p id="model" class="note explore-model" hidden></p>
+</nav>
+</main>
+<noscript><p class="note explore-noscript">The 3D view needs JavaScript; the picture above shows the ship, and the links still open every experience.</p></noscript>
+<script type="module" src="explore.js"></script>
+<script src="../wos.js" defer></script>
+</body>
+</html>

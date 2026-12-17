@@ -1,0 +1,300 @@
+#!/usr/bin/env python3
+"""Explore · First look (#133), checked on its own in headless Chrome against a built site, served as GitHub Pages serves it: under
+/ignition-wayfarer/, gzip -6 and `Cache-Control: max-age=600`. On demand, not part of CI's browser check.
+
+    python3 tools/explore_check.py <site dir> --out <dir> [--chrome <binary>] [--profiles phone landscape desktop]
+
+Per profile, cold and repeat: the ship loads with every exported mesh node and triangle of Explore Ship, within the 5 MB wire budget,
+without any Godot, EVA or Draco file; one finger (or the mouse) turns, two fingers (or the wheel) zoom, the keys turn, zoom and reset;
+a still view draws nothing. Then the three ways on (Walk inside, Go outside, Full 3D viewer with the pose carried), the Explore tab from
+another page, and the fallback without WebGL. Writes check.json and a screenshot per profile.
+"""
+import argparse
+import functools
+import gzip
+import http.server
+import json
+import math
+import shutil
+import sys
+import tempfile
+import threading
+import time
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import explore_preview
+from web_check import BASE, Chrome, Page, Site, Traffic
+
+PROFILES = {
+    'phone': {'width': 390, 'height': 844, 'deviceScaleFactor': 3, 'mobile': True, 'touch': True},
+    'landscape': {'width': 844, 'height': 390, 'deviceScaleFactor': 3, 'mobile': True, 'touch': True},
+    'desktop': {'width': 1280, 'height': 800, 'deviceScaleFactor': 1, 'mobile': False, 'touch': False},
+}
+GODOT_OR_EVA = ('/play/', '.pck', '.wasm', 'engine-', 'walk-', 'draco', '/viewer/model/', 'viewer.js')
+UNCOMPRESSED = ('.webp', '.png', '.jpg')
+READY_SECONDS = 240
+REPEAT_WIRE_LIMIT_BYTES = 50_000
+STILL_SECONDS = 4
+CAMERA = 'window.wayfarerExplore.camera()'
+NO_WEBGL = ("const getContext = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = "
+            "function (kind, ...options) { return /webgl/.test(kind) ? null : getContext.call(this, kind, ...options); };")
+
+
+class PagesSite(Site):
+    """The project subpath with gzip -6 for every compressible file and Pages' ten-minute cache."""
+
+    def send_head(self):
+        path = Path(self.translate_path(self.path.split('?')[0].split('#')[0]))
+        if path.is_dir():
+            if not self.path.split('?')[0].endswith('/'):
+                return super().send_head()
+            path = path / 'index.html'
+        if not path.is_file():
+            return super().send_head()
+        body = path.read_bytes()
+        compress = path.suffix not in UNCOMPRESSED and 'gzip' in self.headers.get('Accept-Encoding', '')
+        if compress:
+            body = gzip.compress(body, compresslevel=6, mtime=0)
+        self.send_response(200)
+        self.send_header('Content-Type', self.guess_type(str(path)))
+        self.send_header('Content-Length', str(len(body)))
+        self.send_header('Cache-Control', 'max-age=600')
+        if compress:
+            self.send_header('Content-Encoding', 'gzip')
+        self.end_headers()
+        return _Body(body)
+
+
+class _Body:
+    def __init__(self, data):
+        self.data = data
+
+    def read(self, *_):
+        data, self.data = self.data, b''
+        return data
+
+    def close(self):
+        pass
+
+
+def serve(site):
+    server = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(PagesSite, directory=str(site)))
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    return server, f'http://127.0.0.1:{server.server_address[1]}{BASE}'
+
+
+def emulate(page, profile):
+    metrics = {k: profile[k] for k in ('width', 'height', 'deviceScaleFactor', 'mobile')}
+    page.send('Emulation.setDeviceMetricsOverride', metrics)
+    page.send('Emulation.setTouchEmulationEnabled', {'enabled': profile['touch'], 'maxTouchPoints': 5})
+
+
+def canvas_centre(page):
+    return page.js("(() => { const r = document.getElementById('view').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()")
+
+
+def camera_distance(camera):
+    return math.dist(camera[:3], camera[3:])
+
+
+def settle(page, timeout_s=60):
+    """The camera once damping has stopped it: two reads a second apart that agree (software frames can take a second each)."""
+    end, last = time.monotonic() + timeout_s, None
+    while time.monotonic() < end:
+        page.js('new Promise(r => setTimeout(r, 1000))', timeout=120)
+        now = page.js(CAMERA)
+        if last and math.dist(now[:3], last[:3]) < 0.01:
+            return now
+        last = now
+    return last
+
+
+def touch_drag(page, start, end, steps=4):
+    page.touch('touchStart', [start])
+    for i in range(1, steps + 1):
+        t = i / steps
+        page.touch('touchMove', [(start[0] + (end[0] - start[0]) * t, start[1] + (end[1] - start[1]) * t)])
+    page.touch('touchEnd', [])
+
+
+def pinch(page, centre, spread_from, spread_to, steps=4):
+    x, y = centre
+    page.touch('touchStart', [(x - spread_from, y), (x + spread_from, y)])
+    for i in range(1, steps + 1):
+        s = spread_from + (spread_to - spread_from) * i / steps
+        page.touch('touchMove', [(x - s, y), (x + s, y)])
+    page.touch('touchEnd', [])
+
+
+def key(page, name, code, key_code):
+    for kind in ('rawKeyDown', 'keyUp'):
+        page.send('Input.dispatchKeyEvent', {'type': kind, 'key': name, 'code': code, 'windowsVirtualKeyCode': key_code})
+
+
+def open_first_look(page, traffic, url):
+    mark = traffic.mark()
+    started = time.monotonic()
+    page.send('Page.navigate', {'url': url + 'explore/'})
+    ready = page.wait('!!(window.wayfarerExplore && (window.wayfarerExplore.ready || window.wayfarerExplore.error))', READY_SECONDS)
+    seconds = round(time.monotonic() - started, 1)
+    requests, console = traffic.since(mark)
+    return ready and page.js('window.wayfarerExplore.ready'), seconds, requests, console
+
+
+def run_profile(name, profile, url, site, chrome, traffic, out, record):
+    viewer = json.loads((site / 'viewer/build.json').read_text())
+    page = Page(chrome)
+    page.send('Network.setCacheDisabled', {'cacheDisabled': False})
+    emulate(page, profile)
+    page.send('Network.clearBrowserCache')
+    ready, seconds, requests, console = open_first_look(page, traffic, url)
+    wire = sum(b for _, _, b, _ in requests)
+    record(f'{name}: the ship loads cold', ready, seconds=seconds, error=page.js('window.wayfarerExplore?.error'))
+    if not ready:
+        return
+    heavy = [u for u, _, _, _ in requests if any(h in u for h in GODOT_OR_EVA)]
+    outside = [u for u, _, _, _ in requests if BASE not in u and not u.startswith('data:')]
+    failed = [(u, s, f) for u, s, _, f in requests if f or (s and s >= 400)]
+    record(f'{name}: cold first look within {explore_preview.WIRE_BUDGET_BYTES} bytes on the wire', wire <= explore_preview.WIRE_BUDGET_BYTES,
+           wire_bytes=wire, requests=len(requests))
+    record(f'{name}: no Godot, EVA, Draco or Explore Ship file before a choice', not heavy, heavy=heavy[:5])
+    record(f'{name}: every request served from the project subpath and found', not outside and not failed, outside=outside[:3], failed=failed[:3])
+    errors = [text for kind, text in console if kind in ('error', 'assert', 'exception')]
+    record(f'{name}: no script errors', not errors, errors=errors[:3])
+    parity = page.js('(() => { let nodes = 0, triangles = 0; window.wayfarerExplore.model.traverse(o => { if (o.name.startsWith("WF_")) nodes++; '
+                     'if (o.isMesh) triangles += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; }); '
+                     'return [nodes, triangles]; })()')
+    record(f'{name}: every exported mesh node and triangle of Explore Ship', parity == [viewer['glb']['mesh_nodes'], viewer['triangles']],
+           first_look=parity, viewer=[viewer['glb']['mesh_nodes'], viewer['triangles']])
+    calls = page.js('window.wayfarerExplore.renderer.calls')
+
+    centre = canvas_centre(page)
+    before = settle(page)
+    if profile['touch']:
+        touch_drag(page, centre, (centre[0] + 120, centre[1] + 30))
+        turned = settle(page)
+        pinch(page, centre, 40, 130)
+        zoomed = settle(page)
+    else:
+        page.drag(centre, (centre[0] + 160, centre[1] + 40))
+        turned = settle(page)
+        page.mouse('mouseWheel', *centre, deltaX=0, deltaY=-600)
+        zoomed = settle(page)
+    record(f'{name}: {"one finger" if profile["touch"] else "the mouse"} turns the ship', math.dist(before[:3], turned[:3]) > 1, camera=turned)
+    record(f'{name}: {"two fingers" if profile["touch"] else "the wheel"} zoom', camera_distance(zoomed) < camera_distance(turned) * 0.98,
+           distance_m=[round(camera_distance(turned), 1), round(camera_distance(zoomed), 1)])
+    page.js("document.getElementById('view').focus()")
+    key(page, 'ArrowLeft', 'ArrowLeft', 37)
+    keyed = settle(page)
+    key(page, '-', 'Minus', 189)
+    farther = settle(page)
+    key(page, 'Home', 'Home', 36)
+    reset = settle(page)
+    record(f'{name}: arrow keys turn, minus zooms out, Home resets', math.dist(zoomed[:3], keyed[:3]) > 1
+           and camera_distance(farther) > camera_distance(keyed) * 1.05 and math.dist(reset[:3], before[:3]) < 0.5,
+           keyed=keyed, reset=reset, start=before)
+    page.js(f'new Promise(r => setTimeout(r, {STILL_SECONDS * 1000}))', timeout=120)
+    draws = page.js('window.wayfarerExplore.draws')
+    page.js(f'new Promise(r => setTimeout(r, {STILL_SECONDS * 1000}))', timeout=120)
+    record(f'{name}: a still view draws nothing', page.js('window.wayfarerExplore.draws') == draws, draws=[draws, page.js('window.wayfarerExplore.draws')])
+    record(f'{name}: the ways on are in view', page.js("['go-walk', 'go-outside', 'go-full'].every(id => { const r = document.getElementById(id)"
+                                                       ".getBoundingClientRect(); return r.bottom <= innerHeight && r.right <= innerWidth && r.width > 0; })"))
+    record(f'{name}: no horizontal overflow', not page.js('document.documentElement.scrollWidth > innerWidth'))
+    page.screenshot(out / f'{name}.png')
+
+    mark = traffic.mark()
+    page.send('Page.reload')
+    repeat_ready = page.wait('!!(window.wayfarerExplore && window.wayfarerExplore.ready)', READY_SECONDS)
+    repeat = sum(b for _, _, b, _ in traffic.since(mark)[0])
+    record(f'{name}: a repeat visit fetches under {REPEAT_WIRE_LIMIT_BYTES} bytes', repeat_ready and repeat < REPEAT_WIRE_LIMIT_BYTES, wire_bytes=repeat)
+    metrics = {'cold_wire_bytes': wire, 'requests': len(requests), 'cold_loads': [[u.split(BASE, 1)[-1], b] for u, _, b, _ in requests if not u.startswith('data:')], 'ready_s_sw': seconds, 'repeat_wire_bytes': repeat, 'draw_calls': calls,
+               'renderer': 'SwiftShader software WebGL (relative only)'}
+    return page, metrics
+
+
+def check_ways_on(page, traffic, url, record):
+    camera = page.js(CAMERA)
+    for link, path, ready in (('go-walk', 'interior/', "!!document.getElementById('start')"),
+                              ('go-outside', 'exterior/', "!!document.getElementById('start')")):
+        page.send('Page.navigate', {'url': url + 'explore/'})
+        page.wait('!!(window.wayfarerExplore && window.wayfarerExplore.ready)', READY_SECONDS)
+        mark = traffic.mark()
+        page.click(*page.centre_of(f'#{link}'))
+        arrived = page.wait(f"location.pathname === '{BASE}{path}' && document.readyState === 'complete' && {ready}", 60)
+        heavy = [u for u, _, _, _ in traffic.since(mark)[0] if any(h in u for h in ('.pck', '.wasm', 'engine-', 'walk-'))]
+        record(f'ways on: {link} opens {path} under the project subpath with no engine or pack before Start', arrived and not heavy, heavy=heavy[:3])
+    page.send('Page.navigate', {'url': url + 'explore/'})
+    page.wait('!!(window.wayfarerExplore && window.wayfarerExplore.ready)', READY_SECONDS)
+    page.drag(canvas_centre(page), (canvas_centre(page)[0] + 120, canvas_centre(page)[1]))
+    carried = settle(page)
+    page.click(*page.centre_of('#go-full'))
+    opened = page.wait(f"location.pathname === '{BASE}viewer/' && !!(window.wayfarer && window.wayfarer.model)", READY_SECONDS)
+    hash_pose = page.js("(/cam=([-\\d.,e]+)/.exec(location.hash) || [])[1] || ''")
+    pose = [float(v) for v in hash_pose.split(',')] if hash_pose else []
+    record('ways on: Full 3D viewer opens Explore Ship at the same pose', opened and len(pose) == 6 and math.dist(pose[:3], carried[:3]) < 0.5,
+           pose=pose, first_look=[round(v, 2) for v in carried], camera_before_turn=camera)
+    page.send('Page.navigate', {'url': url + 'status/'})
+    page.wait("document.readyState === 'complete'", 30)
+    explore_tab = page.js("[...document.querySelectorAll('.wos-bar a')].filter(a => a.textContent.trim() === 'Explore').map(a => a.href)")
+    record('shell: the Explore module opens the first look', bool(explore_tab) and all(h.endswith(f'{BASE}explore/') for h in explore_tab),
+           hrefs=explore_tab)
+
+
+def check_without_webgl(chrome, traffic, url, record, out):
+    page = Page(chrome)
+    emulate(page, PROFILES['phone'])
+    page.send('Page.addScriptToEvaluateOnNewDocument', {'source': NO_WEBGL})
+    page.send('Page.navigate', {'url': url + 'explore/'})
+    page.wait('!!(window.wayfarerExplore && window.wayfarerExplore.error)', 60)
+    state = page.js("({ status: document.getElementById('status').textContent, still: getComputedStyle(document.querySelector('.explore-still')).visibility, "
+                    "img: document.querySelector('.explore-still img').complete, links: ['go-walk', 'go-outside', 'go-full']"
+                    ".map(id => document.getElementById(id).getAttribute('href')) })")
+    record('fallback: without WebGL the picture, a plain message and every link stay', state['still'] == 'visible'
+           and 'cannot show 3D' in state['status'] and state['links'] == ['../interior/', '../exterior/', '../viewer/'], **state)
+    page.screenshot(out / 'phone_no_webgl.png')
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('site', type=Path)
+    ap.add_argument('--out', type=Path, required=True)
+    ap.add_argument('--chrome', default=shutil.which('google-chrome') or shutil.which('chromium') or '/opt/pw-browsers/chromium')
+    ap.add_argument('--profiles', nargs='+', choices=list(PROFILES), default=list(PROFILES))
+    a = ap.parse_args()
+    a.out.mkdir(parents=True, exist_ok=True)
+    site = a.site.resolve()
+    results, metrics = [], {}
+
+    def record(check, ok, **detail):
+        results.append({'check': check, 'ok': bool(ok), **detail})
+        print(('PASS ' if ok else 'FAIL ') + check + ('' if ok else f' {json.dumps(detail)[:600]}'), flush=True)
+
+    server, url = serve(site)
+    profile_dir = Path(tempfile.mkdtemp(prefix='explore-check-'))
+    with open(a.out / 'chrome.log', 'w') as log:
+        chrome = Chrome(a.chrome, profile_dir, log, extra=('--disable-features=BackForwardCache',))
+        traffic = Traffic(chrome)
+        try:
+            last = None
+            for name in a.profiles:
+                outcome = run_profile(name, PROFILES[name], url, site, chrome, traffic, a.out, record)
+                if outcome:
+                    last, metrics[name] = outcome
+            if last:
+                emulate(last, PROFILES['desktop'])
+                check_ways_on(last, traffic, url, record)
+            check_without_webgl(chrome, traffic, url, record, a.out)
+        finally:
+            chrome.close()
+            server.shutdown()
+            shutil.rmtree(profile_dir, ignore_errors=True)
+    report = {'result': 'PASS' if results and all(r['ok'] for r in results) else 'FAIL', 'url': BASE, 'metrics': metrics, 'checks': results,
+              'release': json.loads((site / 'release.json').read_text()).get('release')}
+    (a.out / 'check.json').write_text(json.dumps(report, indent=2) + '\n')
+    print(json.dumps({'result': report['result'], 'metrics': metrics}, indent=1))
+    return report['result'] == 'PASS'
+
+
+if __name__ == '__main__':
+    sys.exit(0 if main() else 1)

@@ -2,6 +2,8 @@
 
 `run()` (workflow.py web) assembles a static site from `web/`:
   index.html, site.css   start page: two choices, the release line; loads no engine, model or library
+  explore/               Explore · First look (#133): the viewer's GLB re-encoded with meshopt in a light three.js page, within 5 MB
+                         on the wire, with the ways into the walk, the spacewalk and the full viewer; no Godot file before Start
   viewer/                Explore Ship: the saved COAST vehicle as a Draco GLB (export/godot.py --out --draco, checked against its
                          manifest) in a pinned three.js viewer; build.json names the content-addressed model files
   interior/, exterior/   Explore Interior (the walk, EXC-001) and Explore Exterior (EVA Operations, EVA-OPS-001): one launcher each
@@ -29,6 +31,7 @@ import threading
 import time
 import urllib.request
 
+import explore_preview
 import model_identity
 import pipeline
 import story
@@ -378,7 +381,14 @@ def _assemble(root, run_dir, work, site, built, revision, dirty, draco, with_pla
             'scene': play['scene'], 'git_revision': revision}, indent=1) + '\n')
     else:
         shutil.rmtree(site / 'play')
-    release = release_record(root, site, build, play, revision, dirty, built, engineering, shell)
+    try:
+        first_look = explore_preview.build(site, CACHE, three_package())
+    except (subprocess.CalledProcessError, OSError, ValueError, KeyError) as error:
+        detail = getattr(error, 'stderr', None) or str(error)
+        return {'result': 'FAIL', 'step': 'explore', 'reason': detail[-2000:], 'run_dir': str(run_dir)}
+    if first_look['problems']:
+        return {'result': 'FAIL', 'step': 'explore', 'problems': first_look['problems'], 'run_dir': str(run_dir)}
+    release = release_record(root, site, build, play, revision, dirty, built, engineering, shell, first_look)
     problems = verify_site(site, release, release_build)
     if problems:
         return {'result': 'FAIL', 'step': 'verify-site', 'problems': problems[:20], 'run_dir': str(run_dir)}
@@ -388,6 +398,7 @@ def _assemble(root, run_dir, work, site, built, revision, dirty, draco, with_pla
               'glb_mb': round(glb['bytes'] / 1e6, 2), 'site_mb': round(release['site_bytes'] / 1e6, 2),
               'start_page_bytes': release['experiences']['start']['download_bytes'],
               'viewer_mb': round(release['experiences']['viewer']['download_bytes'] / 1e6, 2),
+              'explore_wire_mb': round(first_look['wire_gzip_bytes'] / 1e6, 2),
               'play': play and {'mb': round(release['experiences']['play']['download_bytes'] / 1e6, 2), 'entry': play['entry'],
                                 'native_reference': play['native_reference'], 'native_zip': play['native_zip'],
                                 'input_key': play['input_key'],
@@ -409,7 +420,7 @@ def tool_versions():
     return out
 
 
-def release_record(root, site, build, play, revision, dirty, built, engineering=None, shell=None):
+def release_record(root, site, build, play, revision, dirty, built, engineering=None, shell=None, first_look=None):
     """release.json: what this site is, what it was built from and what each experience downloads (the checks add `tests`)."""
     files = {p.relative_to(site).as_posix(): {'bytes': p.stat().st_size, 'sha256': pipeline.sha256(p)}
              for p in sorted(site.rglob('*')) if p.is_file()}
@@ -436,6 +447,10 @@ def release_record(root, site, build, play, revision, dirty, built, engineering=
                       'loads': ['index.html', 'site.css', 'wos.js', 'release.json'],
                       'images': start_images(site), 'image_bytes': size(start_images(site))},
             **({'wos': {k: shell[k] for k in ('entry', 'bytes', 'pages')}} if shell else {}),
+            **({'explore': {'entry': 'explore/', 'download_bytes': size(first_look['loads']), 'wire_gzip_bytes': first_look['wire_gzip_bytes'],
+                            'wire_budget_bytes': explore_preview.WIRE_BUDGET_BYTES, 'loads': first_look['loads'],
+                            'glb_file': f"explore/{first_look['record']['glb_file']}", 'glb_sha256': first_look['record']['glb_sha256'],
+                            'parity': first_look['record']['parity']}} if first_look else {}),
             'viewer': {'entry': 'viewer/', 'download_bytes': size(viewer_files), 'three': THREE['version'],
                        'glb_file': f"viewer/{build['glb_file']}", 'glb_sha256': build['glb_sha256'],
                        'mesh_nodes': build['glb']['mesh_nodes'], 'assemblies': 14, 'triangles': build['triangles'],
@@ -507,7 +522,7 @@ def verify_site(site, release, release_build=False):
             if not target.is_relative_to(site.resolve()) or not target.exists():
                 problems.append(f'{page.relative_to(site)}: {ref} does not resolve inside the site')
     ex = release['experiences']
-    named = [ex['viewer']['glb_file'], *(f'play/{f}' for f in ex.get('play', {}).get('files', {}).values())]
+    named = [ex['viewer']['glb_file'], *([ex['explore']['glb_file']] if 'explore' in ex else []), *(f'play/{f}' for f in ex.get('play', {}).get('files', {}).values())]
     problems += [f'missing {n}' for n in named if n not in release['files']]
     problems += [f'{n}: {f["bytes"]} bytes over the {GLB_LIMIT} file limit' for n, f in release['files'].items() if f['bytes'] > GLB_LIMIT]
     if release['site_bytes'] > SITE_LIMIT:

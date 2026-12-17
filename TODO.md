@@ -366,6 +366,9 @@ owner-approved (2026-11-21); extend them, do not reopen the Overview redesign. P
   rules now that it loads `site.css`.
 - [ ] **WOS-4 — Godot.** HUD configurations as in-world devices (Crew Cuff, slate) and the launch page under the shell; package
   becomes STALE, so a `runtime-export`.
+- [ ] **First look as the Overview's action.** The Explore module opens First look (#133); the Overview's "Explore the ship" still
+  opens Ship 3D, because CI's main browser check follows `#go-viewer` into the viewer. Pointing it at First look changes that shared
+  check: an owner decision.
 - [ ] **WOS-5 — Touch parity.** Controls under 44 px on coarse pointers outside the shell (viewer panels, sim levers, record tables).
 
 ## W — Web Graphics Engineering track (owner brief 2026-11-15, persistent)
@@ -427,6 +430,10 @@ go. Evidence classes: HW (real device), EMU (emulation), SW (software WebGL/llvm
 - [ ] **GFX-8 — Cross-browser and devices. AFTER GFX-1D, continuous.** Chromium, Firefox, Safari where accessible, desktop discrete and
   integrated GPUs, Android, iOS; record unsupported, untested and failing separately (absorbs the Firefox/Safari item of P05).
   8D WebGPU and other renderers as separate research only, never a production requirement.
+- [ ] **GFX-10 — Explore · First look follow-ups (#133).** The #128 hardware checks L1–L4 on the live page (orbit frame time on the
+  reference phone, Android tab memory, a real 4G cold load, the walk handoff); a portrait default framing; the Brow shield pattern (3 kB
+  GLSL) only if wire margin allows; draw calls with GFX-4. The wire headroom is 0.6 % of 5 MB: win margin before any growth, never raise
+  the budget silently. Evidence: `references/evidence/gfx_explore_first_look.json`.
 - [ ] **Fusion Ignition page (P08) follow-ups.** Render on demand while paused (it draws every frame today) and the Dust page's
   pixel-ratio policy; SW numbers in `references/evidence/gfx_fusion_ignition.json`, HW PENDING.
 
