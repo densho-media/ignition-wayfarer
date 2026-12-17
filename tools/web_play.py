@@ -10,9 +10,10 @@ package the walk reads, all from the saved assets and tracked inputs:
   characters/                                                  `workflow.py play-characters` (LOCO-001/002): the player and the Y155
                                                                suit and drone, copied from the directory `--characters` names
 Without that directory the experiences show their CHARACTER MISSING labels and the browser check fails (no silent proxy). In the workspace copy
-export_presets.cfg is written; the project's godot/ and godot/generated/ are never touched. It then runs the walk's own check
-natively in the same workspace (the native reference for this package), exports Web (no threads: no COOP/COEP headers needed)
-and, optionally, a native Linux build of the same package.
+export_presets.cfg is written; the project's godot/ and godot/generated/ are never touched. It then runs the native checks
+side by side in the same workspace (the walk's is the native reference for this package; a non-release build may reuse an earlier
+all-PASS verdict for the same input key), exports Web (no threads: no COOP/COEP headers needed) and, optionally, a native Linux
+build of the same package.
 
 The play record carries an input key (`input_key`: the staged files with the manifests' commit fields left out, the shell, this
 module and the pinned Godot), shown on the status page.
@@ -20,14 +21,17 @@ module and the pinned Godot), shown on the status page.
 Godot is the official 4.7.2 standard (not Mono) build and templates, SHA-512 checked against the release's SHA512-SUMS and kept
 in a cache; only the templates used are extracted from the 1.3 GB archive.
 """
+import concurrent.futures
 import hashlib
 import json
 import os
 from pathlib import Path
+import platform
 import re
 import shutil
 import subprocess
 import time
+from typing import Callable, NamedTuple
 import urllib.request
 import zipfile
 
@@ -261,13 +265,95 @@ def input_key(project, tools, shell):
     return h.hexdigest()
 
 
-def run_logged(command, log, root, timeout=pipeline.STEP_TIMEOUT):
-    return pipeline.subprocess_runner(command, log, root, timeout)
+def run_logged(command, log, root, timeout=pipeline.STEP_TIMEOUT, env=None):
+    return pipeline.subprocess_runner(command, log, root, timeout, env=env)
 
 
-def build(root, run_dir, out, identity, native=False, native_check=True, characters=None):
-    """Workspace -> package -> import -> native walk check -> Web export into `out` (the site's play/ directory).
-    Returns the play record for release.json; raises on any failure."""
+class NativeCheck(NamedTuple):
+    name: str
+    args_before_path: list
+    args_after_path: list
+    read_log: Callable
+    fails_build_only_with_characters: bool
+
+
+NATIVE_CHECKS_LONGEST_FIRST = (
+    NativeCheck('walk', WALK_CHECK[:2], WALK_CHECK[2:], walk_result, False),
+    NativeCheck('eva_ops', ['--fixed-fps', '60'], EVA_CHECK, eva_result, False),
+    NativeCheck('inspection', [], INSPECTION_CHECK, inspection_result, False),
+    NativeCheck('worker', [], WORKER_CHECK, worker_result, False),
+    NativeCheck('flight', [], FLIGHT_CHECK, flight_result, False),
+    NativeCheck('locomotion', [], LOCO_CHECK, loco_result, True),
+)
+NATIVE_LOGS = {'walk': 'walk', 'eva_ops': 'eva-ops'}
+CHECKS_CACHE = CACHE.parent / 'play-checks'
+
+
+def isolated_user_dirs(base):
+    """Environment giving one Godot process its own user:// (controls profile, logs) and config and cache dirs under `base`."""
+    dirs = {var: base / sub for var, sub in (('XDG_DATA_HOME', 'data'), ('XDG_CONFIG_HOME', 'config'), ('XDG_CACHE_HOME', 'cache'))}
+    for d in dirs.values():
+        d.mkdir(parents=True, exist_ok=True)
+    return {**os.environ, **{k: str(v) for k, v in dirs.items()}}
+
+
+def play_jobs():
+    return max(1, int(os.environ.get('WAYFARER_PLAY_JOBS') or min(len(NATIVE_CHECKS_LONGEST_FIRST), os.cpu_count() or 1)))
+
+
+def native_checks(godot, project, run_dir, root, tools, characters):
+    """Every native check on the imported package, side by side on `play_jobs()` workers, each Godot with its own user dirs so no
+    check sees another's profile or log; the record is the walk's with the others under their names. Raises on the first failure
+    in NATIVE_CHECKS_LONGEST_FIRST order."""
+    def one(check):
+        s = time.monotonic()
+        log = run_dir / f'play-native-{NATIVE_LOGS.get(check.name, check.name)}-check.log'
+        run_logged([godot, '--headless', *check.args_before_path, '--path', str(project), *check.args_after_path], log, root,
+                   env=isolated_user_dirs(run_dir / 'play-native-user' / check.name))
+        return check.name, {**check.read_log(log), 'seconds': round(time.monotonic() - s, 1)}
+    s = time.monotonic()
+    with concurrent.futures.ThreadPoolExecutor(play_jobs()) as pool:
+        results = dict(pool.map(one, NATIVE_CHECKS_LONGEST_FIRST))
+    for check in NATIVE_CHECKS_LONGEST_FIRST:
+        if results[check.name]['result'] != 'PASS' and (characters or not check.fails_build_only_with_characters):
+            raise RuntimeError(f'native {check.name} check failed on the web package: {results[check.name]}')
+    walk = results.pop('walk')
+    return {**walk, 'godot': tools['version'], 'jobs': play_jobs(), 'checks_seconds': round(time.monotonic() - s, 1),
+            'note': 'Godot 4.7.2 headless on Linux, --fixed-fps 60, same workspace and package as the Web export', **results}
+
+
+def checks_record_path(key):
+    return CHECKS_CACHE / f'{key}-{platform.system()}-{platform.machine()}.json'
+
+
+def verified_checks(key):
+    """The native checks' record of an earlier run whose package had this input key on this platform, if every check passed there;
+    None (run them) when there is none or it is unreadable, incomplete or not all PASS."""
+    try:
+        record = json.loads(checks_record_path(key).read_text())
+        native = record['native_reference']
+        complete = record['input_key'] == key and all(
+            (native if name == 'walk' else native[name])['result'] == 'PASS' for name, *_ in NATIVE_CHECKS_LONGEST_FIRST)
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+    return {**native, 'reused': {'input_key': key, 'checked_utc': record.get('checked_utc')}} if complete else None
+
+
+def remember_checks(key, native):
+    """Keep an all-PASS record for `verified_checks`; written whole or not at all."""
+    if not all((native if name == 'walk' else native[name])['result'] == 'PASS' for name, *_ in NATIVE_CHECKS_LONGEST_FIRST):
+        return
+    path = checks_record_path(key)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    part = path.with_name(path.name + '.part')
+    part.write_text(json.dumps({'input_key': key, 'checked_utc': pipeline.utc_now(), 'native_reference': native}, indent=1) + '\n')
+    part.replace(path)
+
+
+def build(root, run_dir, out, identity, native=False, native_check=True, characters=None, reuse=False):
+    """Workspace -> package -> import -> native checks -> Web export into `out` (the site's play/ directory).
+    reuse: take the native checks' verdict from an earlier all-PASS run of the same input key on this platform (`verified_checks`)
+    instead of running them again. Returns the play record for release.json; raises on any failure."""
     t0 = time.monotonic()
     tools = toolchain(native)
     work = run_dir / 'play'
@@ -314,43 +400,11 @@ def build(root, run_dir, out, identity, native=False, native_check=True, charact
         raise RuntimeError(f'play import reported errors: {pipeline.failure_tail(log)}')
     native_ref = None
     if native_check:
-        s = time.monotonic()
-        log = run_dir / 'play-native-walk-check.log'
-        run_logged([godot, '--headless', '--fixed-fps', '60', '--path', str(project), *WALK_CHECK[2:]], log, root)
-        native_ref = {**walk_result(log), 'seconds': round(time.monotonic() - s, 1), 'godot': tools['version'],
-                      'note': 'Godot 4.7.2 headless on Linux, --fixed-fps 60, same workspace and package as the Web export'}
-        if native_ref['result'] != 'PASS':
-            raise RuntimeError(f'native walk check failed on the web package: {native_ref}')
-        s = time.monotonic()
-        log = run_dir / 'play-native-locomotion-check.log'
-        run_logged([godot, '--headless', '--path', str(project), *LOCO_CHECK], log, root)
-        native_ref['locomotion'] = {**loco_result(log), 'seconds': round(time.monotonic() - s, 1)}
-        if native_ref['locomotion']['result'] != 'PASS' and characters:
-            raise RuntimeError(f'native locomotion check failed on the web package: {native_ref["locomotion"]}')
-        s = time.monotonic()
-        log = run_dir / 'play-native-worker-check.log'
-        run_logged([godot, '--headless', '--path', str(project), *WORKER_CHECK], log, root)
-        native_ref['worker'] = {**worker_result(log), 'seconds': round(time.monotonic() - s, 1)}
-        if native_ref['worker']['result'] != 'PASS':
-            raise RuntimeError(f'native worker check failed on the web package: {native_ref["worker"]}')
-        s = time.monotonic()
-        log = run_dir / 'play-native-inspection-check.log'
-        run_logged([godot, '--headless', '--path', str(project), *INSPECTION_CHECK], log, root)
-        native_ref['inspection'] = {**inspection_result(log), 'seconds': round(time.monotonic() - s, 1)}
-        if native_ref['inspection']['result'] != 'PASS':
-            raise RuntimeError(f'native inspection check failed on the web package: {native_ref["inspection"]}')
-        s = time.monotonic()
-        log = run_dir / 'play-native-flight-check.log'
-        run_logged([godot, '--headless', '--path', str(project), *FLIGHT_CHECK], log, root)
-        native_ref['flight'] = {**flight_result(log), 'seconds': round(time.monotonic() - s, 1)}
-        if native_ref['flight']['result'] != 'PASS':
-            raise RuntimeError(f'native flight check failed on the web package: {native_ref["flight"]}')
-        s = time.monotonic()
-        log = run_dir / 'play-native-eva-ops-check.log'
-        run_logged([godot, '--headless', '--fixed-fps', '60', '--path', str(project), *EVA_CHECK], log, root)
-        native_ref['eva_ops'] = {**eva_result(log), 'seconds': round(time.monotonic() - s, 1)}
-        if native_ref['eva_ops']['result'] != 'PASS':
-            raise RuntimeError(f'native EVA operations check failed on the web package: {native_ref["eva_ops"]}')
+        native_ref = verified_checks(key) if reuse else None
+        if native_ref is None:
+            native_ref = native_checks(godot, project, run_dir, root, tools, characters)
+            if reuse:
+                remember_checks(key, native_ref)
     export = work / 'web'
     export.mkdir()
     step('export-web', [godot, '--headless', '--path', str(project), '--export-release', 'Web', str(export / 'wayfarer.html')])
