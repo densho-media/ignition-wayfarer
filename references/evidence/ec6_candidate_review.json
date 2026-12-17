@@ -1,0 +1,56 @@
+{
+ "task": "EC-6 candidate review (#134)",
+ "evidence_class": "SW (SwiftShader software WebGL in a cloud container; behaviour only, no frame-rate claim)",
+ "tool": "tools/candidate_review.py",
+ "result": "PASS",
+ "checks_passed": 27,
+ "checks": 27,
+ "revisions": [
+  {
+   "file": "wayfarer-candidate-387aaf6-0b80dab79db1.html",
+   "revision": "387aaf6dc3916a01729f31c3945871aff11aca10",
+   "candidate": "baseline_ec6_fixture_revb@0b80dab79db1",
+   "geometry": "DIFFERS_FROM_RELEASED",
+   "released": "baseline_ech_low_tabs_111@e43e2da0e673",
+   "bytes": 7443533
+  },
+  {
+   "file": "wayfarer-candidate-eae9662-e43e2da0e673.html",
+   "revision": "eae9662a54c3168bf182bcf98097e445c6e27e65",
+   "candidate": "baseline_ech_low_tabs_111@e43e2da0e673",
+   "geometry": "SAME_AS_RELEASED",
+   "released": "baseline_ech_low_tabs_111@e43e2da0e673",
+   "bytes": 7443064
+  }
+ ],
+ "fixture_note": "387aaf6 is a local-only fixture revision (main eae9662 + bow truss rings 4x member radius, its quick-run fingerprint recorded as a local baseline); never pushed.",
+ "check_names": [
+  "387aaf6 desktop: the model passes its integrity check and draws",
+  "387aaf6 desktop: the header says CANDIDATE, not released, and names its own revision and model",
+  "387aaf6 desktop: the bow shield, propulsion cluster and habitat assemblies are found",
+  "387aaf6 desktop: Bow frames the bow from ahead, Stern the drive from behind, each view closer than the whole ship",
+  "387aaf6 desktop: the mouse turns, the wheel zoom",
+  "387aaf6 desktop: every view button is on screen, no horizontal overflow",
+  "387aaf6 phone: the model passes its integrity check and draws",
+  "387aaf6 phone: the header says CANDIDATE, not released, and names its own revision and model",
+  "387aaf6 phone: the bow shield, propulsion cluster and habitat assemblies are found",
+  "387aaf6 phone: Bow frames the bow from ahead, Stern the drive from behind, each view closer than the whole ship",
+  "387aaf6 phone: one finger turns, two fingers zoom",
+  "387aaf6 phone: every view button is on screen, no horizontal overflow",
+  "387aaf6 mismatch: a changed model byte is refused and named",
+  "eae9662 desktop: the model passes its integrity check and draws",
+  "eae9662 desktop: the header says CANDIDATE, not released, and names its own revision and model",
+  "eae9662 desktop: the bow shield, propulsion cluster and habitat assemblies are found",
+  "eae9662 desktop: Bow frames the bow from ahead, Stern the drive from behind, each view closer than the whole ship",
+  "eae9662 desktop: the mouse turns, the wheel zoom",
+  "eae9662 desktop: every view button is on screen, no horizontal overflow",
+  "eae9662 phone: the model passes its integrity check and draws",
+  "eae9662 phone: the header says CANDIDATE, not released, and names its own revision and model",
+  "eae9662 phone: the bow shield, propulsion cluster and habitat assemblies are found",
+  "eae9662 phone: Bow frames the bow from ahead, Stern the drive from behind, each view closer than the whole ship",
+  "eae9662 phone: one finger turns, two fingers zoom",
+  "eae9662 phone: every view button is on screen, no horizontal overflow",
+  "eae9662 mismatch: a changed model byte is refused and named",
+  "revisions: each file names a different revision"
+ ]
+}

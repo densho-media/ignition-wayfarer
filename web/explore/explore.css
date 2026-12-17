@@ -23,6 +23,7 @@
 }
 .explore-go .note { flex-basis: 100%; }
 .explore-model { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: var(--fs-xs); }
+.explore-model.candidate { color: var(--warn); }
 .explore-noscript { padding: 10px 16px; }
 @media (min-width: 1100px) { .explore-go .note { flex-basis: auto; margin-left: auto; } .explore-go .explore-model { flex-basis: auto; } }
 @media (max-width: 699px) and (min-height: 500px) { .explore-go .button { flex: 1 1 auto; text-align: center; } }
