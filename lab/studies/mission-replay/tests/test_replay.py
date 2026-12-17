@@ -99,10 +99,34 @@ class DPA4(unittest.TestCase):
             self.assertAlmostEqual(flip[0]['t1'] - flip[0]['t0'], R.SRC['t_flip_s'][0], delta=0.2)
 
     def test_results_current(self):
-        d = json.loads((HERE / 'results' / 'dpa4.json').read_text())
-        self.assertEqual(d['inputs_hash'], R.inputs_hash())
-        self.assertEqual(json.dumps(d, separators=(',', ':')), json.dumps(self.out, separators=(',', ':')))
+        committed = json.loads((HERE / 'results' / 'dpa4.json').read_text())
+        self.assertIsNone(replay_mismatch(committed, self.out))
 
+    def test_results_check_rejects_changes(self):
+        committed = json.loads((HERE / 'results' / 'dpa4.json').read_text())
+        changed_input = dict(committed, inputs_hash='0' * 16)
+        changed_identity = dict(committed, model_base=dict(committed['model_base'], baseline='references/baseline_never_recorded'))
+        changed_source = dict(committed, model_base=dict(committed['model_base'], dpa3='0' * 16))
+        changed_result = dict(committed, headline=dict(committed['headline'], trip_days=committed['headline']['trip_days'] + 1))
+        for case in (changed_input, changed_identity, changed_source, changed_result):
+            self.assertIsNotNone(replay_mismatch(case, self.out))
+
+
+def recorded_baselines():
+    register = json.loads((HERE.parents[2] / 'references' / 'baselines.json').read_text())
+    return {register['current'], *(entry['baseline'] for entry in register['history'])}
+
+
+def replay_mismatch(committed, rebuilt):
+    if committed['inputs_hash'] != R.inputs_hash():
+        return 'inputs changed'
+    pinned = committed['model_base']['baseline']
+    if pinned not in recorded_baselines():
+        return f'baseline {pinned} is not recorded in references/baselines.json'
+    expected = dict(rebuilt, model_base=dict(rebuilt['model_base'], baseline=pinned))
+    if json.dumps(committed, separators=(',', ':')) != json.dumps(expected, separators=(',', ':')):
+        return 'results differ'
+    return None
 
 if __name__ == '__main__':
     unittest.main()
