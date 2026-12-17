@@ -673,9 +673,31 @@ def session_leg(page, state, until, button, tap_at, centre, scene, record_check,
     metrics['session'] = {'outside_s': out_seconds, 'inside_s': back_seconds, 'switches': back.get('switches'), 'loads': back.get('loads'),
                           'locate_ms': [s0.get('locate_ms'), out_s.get('locate_ms'), back.get('locate_ms')]}
     helm_leg(page, state, until, button, tap_at, centre, scene, record_check, need, out, metrics, sess, wait_sess)
-    tap_at(page.centre_of('#exit'))
-    home = page.wait("location.pathname.endsWith('/interior/') && document.readyState === 'complete' && !!document.querySelector('#wos-bar .wos-nav')", 60)
+    leave_by_exit(page, tap_at, record_check)
+
+
+LAUNCHER_READY = "location.pathname.endsWith('/interior/') && document.readyState === 'complete' && !!document.querySelector('#wos-bar .wos-nav')"
+
+
+def leave_by_exit(page, tap_at, record_check, timeout=60):
+    """Exit is a link: nothing may wait inside the walk's document after the finger lifts, or the navigation it starts destroys
+    that wait mid-flight ('Inspected target navigated or closed', #132). The launcher is then awaited across the navigation."""
+    tap_at(page.centre_of('#exit'), navigates=True)
+    home = page.wait(LAUNCHER_READY, timeout)
     record_check('session: Exit returns to the launcher under the ship line, navigation intact', home, at=page.js('location.pathname'))
+
+
+def lost_session(chrome, traffic, last_check):
+    """Where a phone session that raised was lost, to tell an application failure (the walk crashed or left its page) from a
+    browser or infrastructure one (the browser exited, DevTools stopped answering)."""
+    browser_alive = chrome.process.poll() is None
+    try:
+        pages = [t['url'] for t in chrome.send('Target.getTargets', timeout=10)['targetInfos'] if t['type'] == 'page'] if browser_alive else []
+    except (OSError, RuntimeError, TimeoutError) as error:
+        pages = [f'unanswered: {error!r}']
+    traffic.drain()
+    return {'after': last_check, 'browser_alive': browser_alive, 'exit_code': chrome.process.poll(), 'renderer_crashed': traffic.crashed,
+            'pages': pages}
 
 
 def helm_leg(page, state, until, button, tap_at, centre, scene, record_check, need, out, metrics, sess, wait_sess):
@@ -728,10 +750,17 @@ def run_touch_walk(url, play_release, binary, sandbox, out, record_check, metric
     profile = tempfile.mkdtemp(prefix='wf-web-touch-walk-')
     log = open(out / 'chrome-touch-walk.log', 'w')
     chrome = Chrome(binary, profile, log, sandbox)
-    fingers = {}
+    fingers, checked = {}, []
     t_start = time.monotonic()
+    report_check = record_check
+
+    def record_check(name, ok, **detail):
+        checked.append(name)
+        report_check(name, ok, **detail)
+    traffic = Traffic(chrome)
     try:
-        page, traffic = Page(chrome), Traffic(chrome)
+        page = Page(chrome)
+        chrome.send('Target.setDiscoverTargets', {'discover': True})
 
         def touch(kind, fid, at=None):
             if at is not None:
@@ -761,11 +790,12 @@ def run_touch_walk(url, play_release, binary, sandbox, out, record_check, metric
         def button(s, bid):
             return next((b for b in (s or {}).get('buttons', []) if b[0] == bid), None)
 
-        def tap_at(at, fid=7):
+        def tap_at(at, fid=7, navigates=False):
             touch('touchStart', fid, at)
             page.frames(2)
             touch('touchEnd', fid)
-            page.frames(2)
+            if not navigates:
+                page.frames(2)
 
         def need(name, ok, **detail):
             record_check(name, ok, **detail)
@@ -837,7 +867,7 @@ def run_touch_walk(url, play_release, binary, sandbox, out, record_check, metric
             print(f'touch walk stopped at: {stop}', flush=True)
     except Exception as error:
         log.flush()
-        record_check('touch walk: phone session', False, error=repr(error),
+        report_check('touch walk: phone session', False, error=repr(error), **lost_session(chrome, traffic, checked[-1] if checked else None),
                      chrome_log=(out / 'chrome-touch-walk.log').read_text(errors='replace').splitlines()[-8:])
     finally:
         chrome.close()
