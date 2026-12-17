@@ -242,15 +242,21 @@ def package_state(root):
     path = root / 'godot/generated' / IDENTITY
     if not path.exists():
         return {'state': 'UNIDENTIFIED', 'reason': 'the published package carries no build_identity.json; run runtime-export once'}
-    recorded = json.loads(path.read_text()); now = package_inputs(root)
-    old = recorded['package_inputs']
+    try:
+        recorded = json.loads(path.read_text())
+        old, recorded_versions = dict(recorded['package_inputs']), dict(recorded['versions'])
+        built = {key: recorded[key] for key in ('git_revision', 'built_utc', 'run_dir')} | {'checks': list(recorded['checks'])}
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        return {'state': 'UNIDENTIFIED', 'reason': f'the published build_identity.json is unreadable or incomplete ({type(error).__name__}: {error}); '
+                                                   'run runtime-export once'}
+    now = package_inputs(root)
     changed = sorted(p for p in set(old) | set(now) if old.get(p) != now.get(p))
     current_versions = versions()
-    tools = sorted(k for k, v in recorded['versions'].items() if v != current_versions.get(k))
+    tools = sorted(k for k, v in recorded_versions.items() if v != current_versions.get(k))
     state = 'CURRENT' if not changed and not tools else 'STALE'
     if recorded.get('study'):
         state = 'STUDY'
-    return {'state': state, 'study': recorded.get('study'), 'git_revision': recorded['git_revision'], 'built_utc': recorded['built_utc'], 'run_dir': recorded['run_dir'],
+    return {'state': state, 'study': recorded.get('study'), **built,
             'changed_inputs': changed[:20], 'changed_input_count': len(changed), 'changed_tools': tools}
 
 
@@ -267,8 +273,7 @@ def check(root, names=None):
             return {'result': 'STALE' if state['state'] == 'STALE' else 'FAIL', 'package': state,
                     'reason': 'the published package does not match the current inputs; run `workflow.py runtime-export` (it rebuilds, '
                               'checks everything and republishes)'}
-        recorded = json.loads((root / 'godot/generated' / IDENTITY).read_text())
-        known = {c['name']: c for c in CHECKS if c['name'] in recorded['checks']}
+        known = {c['name']: c for c in CHECKS if c['name'] in state['checks']}
         names = list(known) if not names else names
         unknown = [n for n in names if n not in known]
         if unknown:

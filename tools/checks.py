@@ -372,19 +372,24 @@ def stage_inputs(root, scripts, g=None):
     return {str(f.relative_to(root)): hashlib.sha256(f.read_bytes()).hexdigest() for f in files if f.is_file()}
 
 
-def stage_state(root, loop):
+def recorded_stages(root):
+    """The stage-state file as {loop: {stage: identity}}; a missing, unreadable or malformed file records nothing, so every stage is stale."""
     try:
-        return json.loads((root/STAGE_STATE).read_text()).get(loop, {})
+        state = json.loads((root/STAGE_STATE).read_text())
     except (OSError, ValueError):
         return {}
+    if not isinstance(state, dict):
+        return {}
+    return {loop: stages for loop, stages in state.items() if isinstance(stages, dict)}
+
+
+def stage_state(root, loop):
+    return recorded_stages(root).get(loop, {})
 
 
 def save_stage_state(root, loop, identities):
     path = root/STAGE_STATE
-    try:
-        state = json.loads(path.read_text())
-    except (OSError, ValueError):
-        state = {}
+    state = recorded_stages(root)
     state[loop] = identities
     path.write_text(json.dumps(state, indent=1) + '\n')
 

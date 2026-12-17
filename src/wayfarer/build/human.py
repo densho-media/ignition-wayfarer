@@ -611,6 +611,8 @@ def main():
         print(f'WF_HUMAN {key} {json.dumps(info)}', flush=True)
         print(f"WF_HUMAN_TIMING {key} {json.dumps(timings['characters'][key])}", flush=True)
     if args.report:
+        if args.only:
+            report['characters'] = hs.with_recorded_characters(report['characters'], args.report, list(data['human']))
         args.report.write_text(json.dumps(report, indent=1)+'\n')
     if args.timings:
         args.timings.write_text(json.dumps(timings, indent=1)+'\n')

@@ -13,6 +13,7 @@ reads it from any armature (an MPFB rig, later an external library) through a bo
 long bones by two-bone IK to the source's wrists and ankles (poles from the elbows and knees), pelvis, chest and head by the change
 of their source frames from rest, feet by the ankle flexion change, everything else held at rest.
 """
+import json
 import math
 from pathlib import Path
 import tomllib
@@ -41,6 +42,18 @@ def sub(a, b): return tuple(x-y for x, y in zip(a, b))
 def mul(a, k): return tuple(x*k for x in a)
 def lerp(a, b, t): return add(a, mul(sub(b, a), t))
 def smooth(t): t = min(1.0, max(0.0, t)); return t*t*(3-2*t)
+
+
+def with_recorded_characters(rebuilt, report_path, order):
+    """A partial (--only) build's per-character entries: the rebuilt ones replace their recorded entries and every other character of
+    the data keeps the entry the report already holds, in the data's order, so rebuilding a subset never drops the rest from a tracked
+    report. An unreadable report contributes nothing."""
+    try:
+        recorded = json.loads(Path(report_path).read_text())['characters']
+    except (OSError, ValueError, KeyError, TypeError):
+        recorded = {}
+    merged = {**(recorded if isinstance(recorded, dict) else {}), **rebuilt}
+    return {k: merged[k] for k in order if k in merged}
 
 
 def load(root=ROOT):

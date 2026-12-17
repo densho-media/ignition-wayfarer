@@ -212,7 +212,12 @@ def run(root, out=None, pipeline_run=None, draco=True, with_play=True, native=Fa
         if not vehicle.exists():
             return {'result': 'FAIL', 'step': 'assets', 'reason': 'no saved vehicle; run the pipeline (full build) first'}
         built = pipeline_record(root, pipeline_run) if pipeline_run else None
-        revision, dirty = git(root, 'rev-parse', 'HEAD'), bool(git(root, 'status', '--porcelain', '--untracked-files=no'))
+        revision, changed_tracked = git(root, 'rev-parse', 'HEAD'), git(root, 'diff', '--name-only', 'HEAD').splitlines()
+        dirty = bool(changed_tracked)
+        if release_build and dirty:
+            return {'result': 'FAIL', 'step': 'clean-tree', 'changed': changed_tracked[:20],
+                    'reason': f'tracked files differ from {revision[:7]}, so release.json could not prove the site matches its commit; '
+                              'a build step wrote a tracked file'}
         identity = {'git_revision': revision, 'git_dirty': dirty, 'build': 'saved assets, browser copy (WEB-001)',
                     'inputs': pipeline.input_hashes(root)}
         (work / 'build_identity.json').write_text(json.dumps(identity, indent=2) + '\n')
