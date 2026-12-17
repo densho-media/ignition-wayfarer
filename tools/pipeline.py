@@ -71,13 +71,13 @@ def blender(script, *args):
             '--python', str(script), '--', *map(str, args)]
 
 
-def subprocess_runner(argv, log_path, cwd, timeout, pass_fds=()):
+def subprocess_runner(argv, log_path, cwd, timeout, pass_fds=(), env=None):
     """Run one step with its own process group so a timeout kills Blender too."""
     with open(log_path, 'w') as log:
         log.write('$ ' + ' '.join(map(str, argv)) + '\n')
         log.flush()
         process = subprocess.Popen(list(map(str, argv)), cwd=cwd, stdout=log, stderr=subprocess.STDOUT,
-                                   start_new_session=True, pass_fds=pass_fds)
+                                   start_new_session=True, pass_fds=pass_fds, env=env)
         try:
             return process.wait(timeout=timeout)
         except subprocess.TimeoutExpired:

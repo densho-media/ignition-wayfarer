@@ -232,7 +232,8 @@ def run(root, out=None, pipeline_run=None, draco=True, with_play=True, native=Fa
             def build_play():
                 try:
                     play_box['play'] = web_play.build(root, run_dir, staged, work / 'build_identity.json',
-                                                      native=native, native_check=native_check, characters=characters)
+                                                      native=native, native_check=native_check, characters=characters,
+                                                      reuse=not release_build)
                 except (RuntimeError, ValueError, OSError) as error:
                     play_box['error'] = error
             staged.mkdir()
