@@ -14,7 +14,7 @@ four layers, each in one place:
 | Layer | Where | What it holds |
 | --- | --- | --- |
 | Primary | the module bar | Overview, Explore, Simulations, Engineering, Status: one icon and one word each, the current one marked |
-| Secondary | the tab row under the ship line (`<nav class="wos-sub">`) | the sections of the current module (Explore: Ship 3D, Interior, Exterior); scrolls sideways on a phone |
+| Secondary | the tab row under the ship line (`<nav class="wos-sub">`) | the sections of the current module (Explore: First look, Ship 3D, Interior, Exterior); scrolls sideways on a phone |
 | Contextual | inside the workspace | actions on the current object: viewer toolbars, simulation controls, a card's action |
 | Utility | the `?` sheet at the end of the ship line | about the project, keyboard keys, "Show the guidance again", the device profile and station label, links |
 
@@ -28,7 +28,7 @@ four layers, each in one place:
 | Breadcrumb | record and simulation pages: `Module › page`, under the ship line |
 
 Pages mark where the shell goes with `<!--wos:bar-->`, and may place `<!--wos:state-->`, `<!--wos:advisories-->`, `<!--wos:facts-->`
-(the Overview's fact tiles), `<!--wos:sims-->` (the simulation cards) and `<!--wos:thumb <name> [band]-->`. `web_export.verify_site`
+(the Overview's fact tiles), `<!--wos:sims-->` (the simulation cards) and `<!--wos:thumb <name> [band|small]-->` (`small`: the 480 px picture at any density). `web_export.verify_site`
 requires exactly one ship line per page and no unreplaced marker.
 
 `web/wos.js` (classic script, deferred) adds behaviour only: `g` then o/e/m/n/t opens a module (the old letters s, r, a, y still work),
@@ -43,7 +43,7 @@ Primary navigation follows what a visitor wants to do, not how the files are org
 | Module | Intention | Sections (secondary) | Pages |
 | --- | --- | --- | --- |
 | Overview | discover: what is this, what can I do | — | `/` |
-| Explore | explore the spacecraft | Ship 3D, Interior, Exterior | `viewer/`, `interior/`, `exterior/`, `play/` |
+| Explore | explore the spacecraft | First look, Ship 3D, Interior, Exterior | `explore/` (the module's entry), `viewer/`, `interior/`, `exterior/`, `play/` |
 | Simulations | run something and see what breaks | All, Fusion Ignition, Fusion engine, Ignition, Dust, The Burn, Human limits, Build sequence, Compare, Breakthrough Lab | `simulations/`, `engineering/fusion-ignition/`, `fusion/`, `ignition/`, `dust/`, `human-g/`, `build/`, `compare/`, `breakthrough-lab/` |
 | Engineering | understand the design and its sources | Summary, Baseline, Weakest links, Ship evolution, Vertex drive, Open problems, Lab records | `engineering/` and its study pages, `studies/`, `variants/` |
 | Status | check the ship state, advisories and this release | Ship state, Advisories, System | `status/` |
@@ -64,7 +64,7 @@ Width, height, orientation and pointer choose the profile; never the feature set
 
 Coarse pointers get 44 px targets in the shell on every profile. `body.wos[data-kind]` names the workspace kind:
 
-- `app` (Ship): the canvas fills the workspace below the ship line; panels overlay it inside the workspace, never `position: fixed`
+- `app` (Ship, First look): the canvas fills the workspace below the ship line; panels overlay it inside the workspace, never `position: fixed`
   to the window. Picking uses the canvas rectangle.
 - `overview` (Overview, Simulations, Status): an identity band and card grids that use the width; the page scrolls; one column of
   horizontal cards on a terminal.

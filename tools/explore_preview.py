@@ -1,0 +1,125 @@
+"""Explore · First look (#133): the viewer's own ship, re-encoded with meshopt, for a light three.js view before any Godot download.
+
+`build(site, cache)` runs after the viewer and the play package are in the site. It encodes `viewer/<glb>` with the pinned
+gltf-transform tools in `tools/meshopt/` (installed once per lockfile into the cache), checks that the encoded copy holds the same
+nodes, meshes, materials and triangles, and writes `explore/model/ship-<sha12>.glb`, the meshopt decoder and `explore/build.json`.
+The first look's cold transfer (gzip, as Pages serves it) must stay within WIRE_BUDGET_BYTES.
+"""
+import gzip
+import hashlib
+import json
+import shutil
+import struct
+import subprocess
+import tarfile
+from pathlib import Path
+
+ENCODER_SOURCE = Path(__file__).resolve().parent / 'meshopt'
+ENCODER_FILES = ('package.json', 'package-lock.json', 'encode.mjs')
+MESHOPT_DECODER = 'package/examples/jsm/libs/meshopt_decoder.module.js'
+WIRE_BUDGET_BYTES = 5_000_000
+VIEW_PAGE_FILES = ('explore/index.html', 'explore/explore.css', 'explore/explore.js', 'explore/vendor/meshopt_decoder.module.js',
+                   'explore/build.json', 'site.css', 'wos.js')
+THREE_MODULES = ('three.module.min.js', 'addons/loaders/GLTFLoader.js', 'addons/controls/OrbitControls.js',
+                 'addons/environments/RoomEnvironment.js', 'addons/utils/BufferGeometryUtils.js')
+FIRST_LOOK_THUMB = 'thumbs/ship-3d-480.webp'
+
+
+def sha256(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def gzip_bytes(path):
+    return len(gzip.compress(Path(path).read_bytes(), compresslevel=6, mtime=0))
+
+
+def encoder(cache):
+    """The pinned encoder, installed with `npm ci` from the committed lockfile into a cache folder named by the lockfile's hash."""
+    lock_hash = sha256(ENCODER_SOURCE / 'package-lock.json')[:12]
+    home = Path(cache) / f'meshopt-{lock_hash}'
+    if not (home / 'node_modules/.package-lock.json').exists():
+        shutil.rmtree(home, ignore_errors=True)
+        home.mkdir(parents=True)
+        for name in ENCODER_FILES[:2]:
+            shutil.copy2(ENCODER_SOURCE / name, home / name)
+        subprocess.run(['npm', 'ci', '--ignore-scripts', '--no-audit', '--no-fund'], cwd=home, check=True, capture_output=True, text=True)
+    shutil.copy2(ENCODER_SOURCE / 'encode.mjs', home / 'encode.mjs')
+    return home
+
+
+def gltf_json(path):
+    data = Path(path).read_bytes()
+    length = struct.unpack('<I', data[12:16])[0]
+    return json.loads(data[20:20 + length])
+
+
+def model_summary(path):
+    gltf = gltf_json(path)
+    accessors = gltf.get('accessors', [])
+    triangles = sum(accessors[p['indices']]['count'] // 3 for m in gltf.get('meshes', []) for p in m['primitives'] if 'indices' in p)
+    return {'nodes': sorted(n.get('name', '') for n in gltf.get('nodes', [])), 'meshes': len(gltf.get('meshes', [])),
+            'materials': len(gltf.get('materials', [])), 'triangles': triangles,
+            'extensions_required': sorted(gltf.get('extensionsRequired', []))}
+
+
+def parity_problems(viewer_glb, explore_glb):
+    viewer, explore = model_summary(viewer_glb), model_summary(explore_glb)
+    problems = [f'{key}: viewer {viewer[key]}, first look {explore[key]}' for key in ('meshes', 'materials', 'triangles') if viewer[key] != explore[key]]
+    if viewer['nodes'] != explore['nodes']:
+        problems.append(f'node names differ: {len(set(viewer["nodes"]) ^ set(explore["nodes"]))} not shared')
+    if 'KHR_draco_mesh_compression' in explore['extensions_required']:
+        problems.append('the first look still needs the Draco decoder')
+    return problems, {k: explore[k] for k in ('meshes', 'materials', 'triangles', 'extensions_required')} | {'nodes': len(explore['nodes'])}
+
+
+def drive_effect_nodes(site, viewer_build):
+    if not viewer_build.get('drive_file'):
+        return []
+    drive = json.loads((site / 'viewer' / viewer_build['drive_file']).read_text())
+    return sorted({node for nodes in drive['nodes'].values() for node in nodes})
+
+
+def walk_files(site):
+    play = site / 'play/play.json'
+    if not play.exists():
+        return []
+    entry = json.loads(play.read_text())['entry']
+    stem = entry.rsplit('.', 1)[0]
+    engine = [p for p in (site / 'play').glob('engine-*') if p.suffix in ('.js', '.wasm')]
+    return sorted([play, site / 'play' / entry, site / 'play' / f'{stem}.pck', *engine])
+
+
+def view_files(site, glb_file):
+    three = [site / 'viewer/vendor/three' / m for m in THREE_MODULES]
+    return [site / f for f in VIEW_PAGE_FILES] + three + [site / FIRST_LOOK_THUMB, site / 'explore' / glb_file]
+
+
+def build(site, cache, three_tarball):
+    site = Path(site)
+    viewer_build = json.loads((site / 'viewer/build.json').read_text())
+    explore = site / 'explore'
+    (explore / 'model').mkdir(parents=True, exist_ok=True)
+    (explore / 'vendor').mkdir(exist_ok=True)
+    with tarfile.open(three_tarball) as tar:
+        (explore / 'vendor/meshopt_decoder.module.js').write_bytes(tar.extractfile(MESHOPT_DECODER).read())
+    viewer_glb = site / 'viewer' / viewer_build['glb_file']
+    staged = explore / 'model/ship.glb'
+    home = encoder(cache)
+    subprocess.run(['node', str(home / 'encode.mjs'), str(viewer_glb), str(staged)], cwd=home, check=True, capture_output=True, text=True)
+    glb_sha = sha256(staged)
+    glb_file = f'model/ship-{glb_sha[:12]}.glb'
+    staged.rename(explore / glb_file)
+    problems, parity = parity_problems(viewer_glb, explore / glb_file)
+    walk = walk_files(site)
+    record = {'contract': 'WF_EXPLORE_FIRST_LOOK', 'version': 1, 'glb_file': glb_file, 'glb_bytes': (explore / glb_file).stat().st_size,
+              'glb_sha256': glb_sha, 'source_glb': viewer_build['glb_file'], 'model_identity': viewer_build['model_identity'],
+              'hidden_nodes': drive_effect_nodes(site, viewer_build), 'parity': parity,
+              'wire': {'view_gzip_bytes': None, 'walk_gzip_bytes': sum(gzip_bytes(p) for p in walk) or None}}
+    loads = view_files(site, glb_file)
+    record['wire']['view_gzip_bytes'] = sum(gzip_bytes(p) for p in loads if p.name != 'build.json')
+    (explore / 'build.json').write_text(json.dumps(record, separators=(',', ':')))
+    wire_bytes = sum(gzip_bytes(p) for p in loads)
+    loads = [p.relative_to(site).as_posix() for p in loads]
+    if wire_bytes > WIRE_BUDGET_BYTES:
+        problems.append(f'first look {wire_bytes} bytes on the wire, over its {WIRE_BUDGET_BYTES} budget')
+    return {'problems': problems, 'record': record, 'loads': loads, 'wire_gzip_bytes': wire_bytes}

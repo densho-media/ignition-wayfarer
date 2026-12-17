@@ -11,6 +11,7 @@ at <https://densho-media.github.io/ignition-wayfarer/>. Its entry points each lo
 | `/simulations/` | **Simulations**: one card per simulation with its picture, what it shows and a link | `thumbs/*.webp` lazily |
 | `/interior/` | **Explore Interior**: launcher; Start opens the shared Godot page `play/walk-<hash>.html#interior`, the walk (EXC-001) | Godot 4.7.2 `engine-<hash>.{js,wasm}` and the ship pack `walk-<hash>.pck` (shared with Explore Exterior) |
 | `/exterior/` | **Explore Exterior**: launcher; Start opens the same Godot page with `#exterior`, EVA Operations (EVA-OPS-001), free exploration first | the same engine and pack: both scenes are in one package, nothing is downloaded twice |
+| `/explore/` | **Explore · First look** (#133, the Explore module's entry): the ship in three.js to turn and zoom, then Walk inside, Go outside or Full 3D viewer (which opens at the same pose) | the page, the viewer's three.js modules, the meshopt decoder and `model/ship-<hash>.glb` (the viewer's GLB re-encoded with meshopt by `tools/explore_preview.py`): at most 5 MB on the wire (gzip), checked by the build; no Godot file |
 | `/viewer/` | **Explore · Ship 3D**: three.js 0.170.0 engineering viewer | the viewer, three.js with the Draco decoder, `model/wayfarer-<hash>.glb` (5.9 MB) and its labels |
 | `/play/` | hub for older links (chooses Interior or Exterior; `play/#eva` forwards to `/exterior/`); holds the Godot export, `play.json` and the launchers' `launch.js` | nothing heavy |
 | `/status/` | **Status**: ship state, advisories, then System (release, model and its identity with the freshness of the model pictures, checks, limitations, layouts and this browser) | `release.json` |
@@ -80,6 +81,7 @@ measurements and the open items are in [docs/wayfarer-web-experience-plan.md](..
 ## Sources here
 
 - `index.html`, `site.css`: the start page and the stylesheet the launcher and status pages share.
+- `explore/`: the first look (`explore.js`, `explore.css`); the build adds `build.json`, the model and the meshopt decoder. `tools/explore_check.py` checks it on its own (on demand).
 - `viewer/`: the viewer (its own stylesheet).
 - `interior/index.html`, `exterior/index.html`: the click-to-load launchers (`play/launch.js` is their shared script); `play/index.html` the hub.
 - `play/shell.html`: the Godot HTML shell. It is an export input, not a site file. It reads the hash (`#interior`, `#exterior`) for the

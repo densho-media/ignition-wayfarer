@@ -25,9 +25,10 @@ sys.path.insert(0, str(ROOT / 'tools'))
 MODULES = [
     {'id': 'overview', 'label': 'Overview', 'icon': 'overview', 'key': 'o', 'href': '', 'station': 'OPS Console', 'paths': ['index.html'],
      'sub': []},
-    {'id': 'explore', 'label': 'Explore', 'icon': 'ship', 'key': 'e', 'alias': 'sa', 'href': 'viewer/', 'station': 'Engineering Workstation',
-     'paths': ['viewer/', 'interior/', 'exterior/', 'play/'],
-     'sub': [{'label': 'Ship 3D', 'icon': 'ship', 'href': 'viewer/', 'paths': ['viewer/']},
+    {'id': 'explore', 'label': 'Explore', 'icon': 'ship', 'key': 'e', 'alias': 'sa', 'href': 'explore/', 'station': 'Engineering Workstation',
+     'paths': ['explore/', 'viewer/', 'interior/', 'exterior/', 'play/'],
+     'sub': [{'label': 'First look', 'icon': 'ship', 'href': 'explore/', 'paths': ['explore/']},
+             {'label': 'Ship 3D', 'icon': 'ship', 'href': 'viewer/', 'paths': ['viewer/']},
              {'label': 'Interior', 'icon': 'interior', 'href': 'interior/', 'paths': ['interior/']},
              {'label': 'Exterior', 'icon': 'eva', 'href': 'exterior/', 'paths': ['exterior/']}]},
     {'id': 'sims', 'label': 'Simulations', 'icon': 'sim', 'key': 'm', 'href': 'simulations/', 'station': 'Simulation Workstation',
@@ -327,6 +328,8 @@ def _thumb_mark(prefix, args):
     name, *flags = args.split()
     if 'band' in flags:
         return thumb(prefix, name, sizes='(min-width: 1100px) 58vw, 100vw', band=True, eager=True)
+    if 'small' in flags:
+        return thumb(prefix, name, sizes='160px')
     return thumb(prefix, name)
 
 
