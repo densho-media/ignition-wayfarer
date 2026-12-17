@@ -22,6 +22,8 @@ body { color: #d9e0e6; background: #07090c; overflow: hidden; touch-action: none
 #bar span { display: block; height: 100%; width: 0; background: #e0a040; transition: width 0.2s; }
 #status.error #bar { display: none; }
 #status.error #detail { color: #ff8070; white-space: pre-line; }
+#retry[hidden] { display: none; }
+#retry { min-height: 44px; padding: 0 18px; font: inherit; color: #07090c; background: #e0a040; border: 0; border-radius: 6px; }
 #exit { position: fixed; bottom: 8px; left: 8px; z-index: 2; color: #d9e0e6; background: rgba(12, 16, 21, 0.86); border: 1px solid #26303a;
   border-radius: 4px; padding: 4px 10px; text-decoration: none; font-size: 12px; }
 #exit:hover, #exit:focus-visible, #full:hover, #full:focus-visible { border-color: #e0a040; outline: none; }
@@ -62,6 +64,7 @@ $GODOT_HEAD_INCLUDE
   <p id="detail">Loading the engine and the Wayfarer package…</p>
   <p id="hint"></p>
   <div id="bar"><span></span></div>
+  <button id="retry" type="button" hidden>Retry</button>
 </div>
 <script src="$GODOT_URL"></script>
 <script>
@@ -73,6 +76,7 @@ $GODOT_HEAD_INCLUDE
 // WebGL context at once (the back-forward cache may still keep the page until the browser evicts it).
 const GODOT_CONFIG = $GODOT_CONFIG;
 const GODOT_THREADS_ENABLED = $GODOT_THREADS_ENABLED;
+const WAYFARER_PACKS = {"files": {}, "needs": {}};
 (function () {
   const status = document.getElementById('status');
   const detail = document.getElementById('detail');
@@ -163,6 +167,41 @@ const GODOT_THREADS_ENABLED = $GODOT_THREADS_ENABLED;
   document.getElementById('turn-stay').addEventListener('click', () => { stayUpright = true; orient(); canvas.focus(); });
   document.addEventListener('visibilitychange', () => { if (document.hidden) canvas.blur(); else canvas.focus(); });
   const engine = new Engine(GODOT_CONFIG);
+  // #122 split package: the start experience's resource packs download with the engine; a later experience's packs download when
+  // the engine asks (WfPacks, godot/scripts/packs.gd) and are copied into its file system outside its frame loop. A failed download
+  // keeps the current scene and offers Retry. With one pack (WAYFARER_PACKS empty) nothing here runs.
+  const packState = {};
+  const packPath = name => '/tmp/wf_packs/' + WAYFARER_PACKS.files[name];
+  const retry = document.getElementById('retry');
+  window.wayfarerPacks = {
+    state: packState,
+    get(name) {
+      if (packState[name] === 'loading' || String(packState[name]).startsWith('ready')) return;
+      packState[name] = 'loading';
+      const t0 = performance.now();
+      fetch(WAYFARER_PACKS.files[name]).then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.arrayBuffer(); })
+        .then(b => { engine.copyToFS(packPath(name), b); packState[name] = 'ready ' + Math.round(performance.now() - t0); })
+        .catch(e => window.wayfarerPacks.fail(name, `the ${name} package did not download (${e.message || e})`));
+    },
+    fail(name, reason) {
+      packState[name] = 'failed';
+      status.classList.add('error');
+      status.hidden = false;
+      detail.textContent = `The next view needs more of the ship: ${reason}.`;
+      retry.hidden = false;
+      retry.onclick = () => {
+        retry.hidden = true;
+        status.classList.remove('error');
+        status.hidden = true;
+        window.wayfarerPacks.get(name);
+        canvas.focus();
+      };
+    },
+  };
+  for (const name of WAYFARER_PACKS.needs[experience] || []) {
+    engine.preloadFile(WAYFARER_PACKS.files[name], packPath(name));
+    packState[name] = 'ready with the engine';
+  }
   window.addEventListener('pagehide', () => {
     const gl = document.getElementById('canvas').getContext('webgl2');
     if (gl) gl.getExtension('WEBGL_lose_context')?.loseContext();

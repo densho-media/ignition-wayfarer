@@ -378,8 +378,8 @@ def _assemble(root, run_dir, work, site, built, revision, dirty, draco, with_pla
         for src in sorted(staged.iterdir()):
             shutil.copy2(src, site / 'play' / src.name)
         (site / 'play/play.json').write_text(json.dumps({
-            'entry': play['entry'], 'bytes': play['bytes'], 'godot': play['godot'], 'godot_short': web_play.GODOT['version'],
-            'scene': play['scene'], 'git_revision': revision}, indent=1) + '\n')
+            'entry': play['entry'], 'bytes': play['bytes'], 'loads': play['loads'], 'godot': play['godot'],
+            'godot_short': web_play.GODOT['version'], 'scene': play['scene'], 'git_revision': revision}, indent=1) + '\n')
     else:
         shutil.rmtree(site / 'play')
     try:
@@ -457,11 +457,14 @@ def release_record(root, site, build, play, revision, dirty, built, engineering=
                        'mesh_nodes': build['glb']['mesh_nodes'], 'assemblies': 14, 'triangles': build['triangles'],
                        # The engine part inspection loads only when someone opens it, so it is counted apart from the first view.
                        **({'inspection': {'loads': inspect_files, 'download_bytes': size(inspect_files)}} if build.get('engine_file') else {})},
-            # Explore Interior and Explore Exterior share the play package: one engine, one pack, the hash picks the scene.
+            # Explore Interior and Explore Exterior share the play package: one engine and core pack, the hash picks the scene and the
+            # resource packs it starts with (`loads`); the other experience's packs download on its first switch.
             **({'interior': {'entry': 'interior/', 'page': f"play/{play['entry']}#interior", 'scene': web_play.SCENE,
-                             'download_bytes': size([f'play/{f}' for f in play['files'].values()])},
+                             'loads': [f'play/{f}' for f in play['loads']['interior']],
+                             'download_bytes': size([f'play/{f}' for f in play['loads']['interior']])},
                 'exterior': {'entry': 'exterior/', 'page': f"play/{play['entry']}#exterior", 'scene': web_play.EVA_CHECK[0],
-                             'download_bytes': size([f'play/{f}' for f in play['files'].values()])}} if play else {}),
+                             'loads': [f'play/{f}' for f in play['loads']['exterior']],
+                             'download_bytes': size([f'play/{f}' for f in play['loads']['exterior']])}} if play else {}),
             **({'play': {'entry': 'play/', 'page': f"play/{play['entry']}", 'godot': play['godot'], 'godot_short': web_play.GODOT['version'],
                          'download_bytes': size([f'play/{f}' for f in play['files'].values()]), 'files': play['files'],
                          'variant': play['variant'], 'scene': play['scene'], 'package': play['package'],

@@ -8,6 +8,8 @@ config/features=PackedStringArray("4.7", "GL Compatibility")
 
 [autoload]
 
+; #122: mounts the split Web package's resource packs before a perspective opens (a no-op natively and for one pack).
+WfPacks="*res://scripts/packs.gd"
 ; ACI-02: the one player-action registry (references/ACI_PLAN_2026-10-17.md); bindings live in user://wayfarer_controls.cfg.
 WfInput="*res://scripts/controls/wf_input.gd"
 ; WF-5 (#89): the one ship session the perspectives share (clock, component IDs, the ship loaded once).
