@@ -259,8 +259,8 @@ jobs:
           shell=$dir/chrome-headless-shell-linux64/chrome-headless-shell
           "$shell" --version
           echo "FRAME_SHELL_ARGS=--frame-shell $shell" >> "$GITHUB_ENV"
-      - name: Mesa llvmpipe and lavapipe (software WebGL in real time on the runner's cores; web_check.py falls back to SwiftShader without them)
-        run: sudo apt-get install -y -qq --no-install-recommends libegl-mesa0 libgl1-mesa-dri mesa-vulkan-drivers || { sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends libegl-mesa0 libgl1-mesa-dri mesa-vulkan-drivers; }
+      - name: Mesa lavapipe (Vulkan on llvmpipe; software WebGL in real time on the runner's cores, web_check.py falls back to SwiftShader without it)
+        run: sudo apt-get install -y -qq --no-install-recommends mesa-vulkan-drivers || { sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends mesa-vulkan-drivers; }
       - name: Browser check, ${{ matrix.part }} (headless Chrome, served under /ignition-wayfarer/)
         run: python3 tools/web_check.py _site --part ${{ matrix.part }} --out web-check-${{ matrix.part }} --chrome google-chrome --no-sandbox $FRAME_SHELL_ARGS   # ubuntu-24.04 AppArmor blocks Chrome's sandbox; local content only
       - name: Upload this part's results and screenshots
@@ -446,8 +446,8 @@ jobs:
         part: [main-viewer, main-play, walk]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
-      - name: Mesa llvmpipe and lavapipe (software WebGL in real time on the runner's cores; web_check.py falls back to SwiftShader without them)
-        run: sudo apt-get install -y -qq --no-install-recommends libegl-mesa0 libgl1-mesa-dri mesa-vulkan-drivers || { sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends libegl-mesa0 libgl1-mesa-dri mesa-vulkan-drivers; }
+      - name: Mesa lavapipe (Vulkan on llvmpipe; software WebGL in real time on the runner's cores, web_check.py falls back to SwiftShader without it)
+        run: sudo apt-get install -y -qq --no-install-recommends mesa-vulkan-drivers || { sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends mesa-vulkan-drivers; }
       - name: Browser check against the live site, ${{ matrix.part }}
         run: python3 tools/web_check.py --live https://densho-media.github.io/ignition-wayfarer/ --part ${{ matrix.part }} --out live-check-${{ matrix.part }} --chrome google-chrome --no-sandbox --no-recording
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
