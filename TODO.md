@@ -432,10 +432,10 @@ go. Evidence classes: HW (real device), EMU (emulation), SW (software WebGL/llvm
 - [ ] **GFX-8 — Cross-browser and devices. AFTER GFX-1D, continuous.** Chromium, Firefox, Safari where accessible, desktop discrete and
   integrated GPUs, Android, iOS; record unsupported, untested and failing separately (absorbs the Firefox/Safari item of P05).
   8D WebGPU and other renderers as separate research only, never a production requirement.
-- [ ] **GFX-10 — Explore · First look follow-ups (#133).** The #128 hardware checks L1–L4 on the live page (orbit frame time on the
-  reference phone, Android tab memory, a real 4G cold load, the walk handoff); a portrait default framing; the Brow shield pattern (3 kB
-  GLSL) only if wire margin allows; draw calls with GFX-4. The wire headroom is 0.6 % of 5 MB: win margin before any growth, never raise
-  the budget silently. Evidence: `references/evidence/gfx_explore_first_look.json`.
+- [ ] **GFX-10 — Explore · First look follow-ups (#133, #146).** The #128 hardware checks L1–L4 on the live page (orbit frame time on the
+  reference phone, Android tab memory, a real 4G cold load, the walk handoff) and whether #146's batching (578 draw calls, +31 MB GPU
+  buffers, about 0.4 s SW of merging at load) pays on a phone (#145). The wire headroom is 0.45 % of 5 MB: win margin before any growth,
+  never raise the budget silently. Evidence: `references/evidence/gfx_explore_first_look.json`, `gfx_explore_draw_calls_146.json`.
 - [ ] **Fusion Ignition page (P08) follow-ups.** Render on demand while paused (it draws every frame today) and the Dust page's
   pixel-ratio policy; SW numbers in `references/evidence/gfx_fusion_ignition.json`, HW PENDING.
 

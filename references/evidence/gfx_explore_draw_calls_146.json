@@ -1,0 +1,328 @@
+{
+ "task": "#146 Reduce First Look draw calls; portrait framing and Bow Shield pattern (program #144, GFX-10)",
+ "date": "2026-12-18",
+ "revision_base": "9ae6ccd",
+ "classification": "performance (draw calls) and visual quality (portrait framing, Brow ram-face shield pattern), reported separately",
+ "evidence_classes": {
+  "draw calls, triangles, bytes, buffer sizes, parity": "MEASURED (renderer.info and the page; renderer independent)",
+  "frame time, ready time, batching time": "SW (headless Chromium, SwiftShader, cloud container; relative only, never device performance)",
+  "frame time and memory on a phone or desktop GPU": "PENDING (HW, #145)"
+ },
+ "model": {
+  "identity": "baseline_ech_low_tabs_111@e43e2da0e673",
+  "first_look_glb": "model/ship-6f0c7663762d.glb (unchanged by this task)",
+  "note": "batching happens in the browser after load: the GLB, its nodes, meshes, materials and triangles are byte for byte the #133 file"
+ },
+ "method": {
+  "batching": "opaque meshes merged per material and 40 m ship-axis cell (web/explore/batch.js); transparent, hidden drive-effect and single meshes stay as they are; positions Float32 baked in the model frame, normals Int8 normalized, mirrored placements re-wound; merged arrays released after GPU upload",
+  "component_map": "each batch keeps node names and first-triangle offsets (userData.components); explore_check verifies every batched placement maps to a triangle range of its own size",
+  "poses": "default framing and the #104 bookmarks habitat, bow, aft, plus brow_close (205,25,60 -> 150,0,0)",
+  "tools": "work/146-first-look-draw-calls/measure.mjs, gpu_bytes.mjs, viewer_still.mjs (task folder; not kept on main)"
+ },
+ "performance": {
+  "views_before_after": {
+   "phone default": {
+    "draw_calls": [
+     5731,
+     578
+    ],
+    "triangles_drawn": [
+     1826750,
+     1826750
+    ],
+    "key_orbit_frame_ms_p50_p95_SW": [
+     [
+      540,
+      632
+     ],
+     [
+      604,
+      674
+     ]
+    ]
+   },
+   "phone habitat": {
+    "draw_calls": [
+     2632,
+     276
+    ],
+    "triangles_drawn": [
+     1203924,
+     1173658
+    ]
+   },
+   "phone bow": {
+    "draw_calls": [
+     4109,
+     451
+    ],
+    "triangles_drawn": [
+     1549162,
+     1580372
+    ],
+    "key_orbit_frame_ms_p50_p95_SW": [
+     [
+      1265,
+      2680
+     ],
+     [
+      1167,
+      2539
+     ]
+    ]
+   },
+   "phone aft": {
+    "draw_calls": [
+     5711,
+     578
+    ],
+    "triangles_drawn": [
+     1817030,
+     1826750
+    ]
+   },
+   "phone brow_close": {
+    "draw_calls": [
+     583,
+     168
+    ],
+    "triangles_drawn": [
+     682878,
+     916031
+    ]
+   },
+   "landscape default": {
+    "draw_calls": [
+     5731,
+     578
+    ],
+    "triangles_drawn": [
+     1826750,
+     1826750
+    ],
+    "key_orbit_frame_ms_p50_p95_SW": [
+     [
+      431,
+      560
+     ],
+     [
+      394,
+      603
+     ]
+    ]
+   },
+   "landscape habitat": {
+    "draw_calls": [
+     5514,
+     575
+    ],
+    "triangles_drawn": [
+     1721832,
+     1826078
+    ]
+   },
+   "landscape bow": {
+    "draw_calls": [
+     5731,
+     578
+    ],
+    "triangles_drawn": [
+     1826750,
+     1826750
+    ],
+    "key_orbit_frame_ms_p50_p95_SW": [
+     [
+      960,
+      1575
+     ],
+     [
+      1023,
+      1328
+     ]
+    ]
+   },
+   "landscape aft": {
+    "draw_calls": [
+     5731,
+     578
+    ],
+    "triangles_drawn": [
+     1826750,
+     1826750
+    ]
+   },
+   "landscape brow_close": {
+    "draw_calls": [
+     5485,
+     578
+    ],
+    "triangles_drawn": [
+     1810322,
+     1826750
+    ]
+   },
+   "desktop default": {
+    "draw_calls": [
+     5731,
+     578
+    ],
+    "triangles_drawn": [
+     1826750,
+     1826750
+    ],
+    "key_orbit_frame_ms_p50_p95_SW": [
+     [
+      583,
+      706
+     ],
+     [
+      565,
+      753
+     ]
+    ]
+   },
+   "desktop habitat": {
+    "draw_calls": [
+     4244,
+     432
+    ],
+    "triangles_drawn": [
+     1534640,
+     1549668
+    ]
+   },
+   "desktop bow": {
+    "draw_calls": [
+     5731,
+     578
+    ],
+    "triangles_drawn": [
+     1826750,
+     1826750
+    ],
+    "key_orbit_frame_ms_p50_p95_SW": [
+     [
+      1171,
+      1740
+     ],
+     [
+      1154,
+      2176
+     ]
+    ]
+   },
+   "desktop aft": {
+    "draw_calls": [
+     5731,
+     578
+    ],
+    "triangles_drawn": [
+     1826750,
+     1826750
+    ]
+   },
+   "desktop brow_close": {
+    "draw_calls": [
+     3708,
+     440
+    ],
+    "triangles_drawn": [
+     1520632,
+     1573268
+    ]
+   }
+  },
+  "memory_default_view": {
+   "phone": {
+    "js_heap_after_gc_mb": [
+     81,
+     33
+    ],
+    "ready_ms_SW": [
+     930,
+     1609
+    ],
+    "batching_ms_SW": 447
+   },
+   "landscape": {
+    "js_heap_after_gc_mb": [
+     81,
+     33
+    ],
+    "ready_ms_SW": [
+     760,
+     1309
+    ],
+    "batching_ms_SW": 411
+   },
+   "desktop": {
+    "js_heap_after_gc_mb": [
+     81,
+     33
+    ],
+    "ready_ms_SW": [
+     1116,
+     1840
+    ],
+    "batching_ms_SW": 662
+   }
+  },
+  "drawn_vertex_index_buffers_mb": [
+   33.8,
+   64.6
+  ],
+  "buffer_note": "shared meshes are now one copy per placement and positions are Float32 instead of quantized Int16: +31 MB of GPU buffers; JS heap after GC falls 81 -> 33 MB because merged arrays are freed after upload",
+  "cell_size_comparison_calls": {
+   "40 m": {
+    "phone default calls": 578,
+    "phone habitat calls": 276,
+    "phone brow_close calls": 168,
+    "desktop default calls": 578,
+    "desktop habitat calls": 432,
+    "desktop brow_close calls": 440,
+    "phone brow_close triangles": 916031
+   },
+   "80 m": {
+    "phone default calls": 502,
+    "phone habitat calls": 255,
+    "phone brow_close calls": 161,
+    "desktop default calls": 502,
+    "desktop habitat calls": 385,
+    "desktop brow_close calls": 403,
+    "phone brow_close triangles": 925607
+   },
+   "one cell (material only)": {
+    "phone default calls": 402,
+    "phone habitat calls": 213,
+    "phone brow_close calls": 149,
+    "desktop default calls": 402,
+    "desktop habitat calls": 327,
+    "desktop brow_close calls": 329,
+    "phone brow_close triangles": 1025904
+   }
+  },
+  "reading": "draw calls -90 % at every whole-ship view (5,731 -> 578); SwiftShader frame time does not move because it is fill and vertex bound, so the CPU gain needs HW (#145); load costs about 0.4 s more of batching in SW"
+ },
+ "visual": {
+  "batched_vs_unbatched_pixels_over_24_of_255": {
+   "desktop bow": "0.07 %",
+   "desktop habitat": "0.04 %",
+   "landscape default": "0.0 %",
+   "phone brow_close (shield pattern added)": "0.11 %"
+  },
+  "portrait": "phone portrait opens at the steeper bow-quarter direction that needs the least distance (40 deg elevation, 20-50 deg azimuth candidates), so the ship fills the height instead of about a third of it; landscape and desktop keep the three-quarter view",
+  "bow_shield": "the viewer shield.js and its GLSL now patch the Brow ram faces; matched phone still at brow_close shows the same hexagon and Sierpinski pattern as Explore Ship"
+ },
+ "wire": {
+  "budget_bytes": 5000000,
+  "before_gzip_bytes": 4970463,
+  "after_gzip_bytes": 4977375,
+  "added": "batch.js, viewer/shield.js and the shield GLSL (about 6.9 kB gzip); headroom 22.6 kB"
+ },
+ "checks": {
+  "tool": "python3 tools/explore_check.py <site> --out <dir> --chrome <chromium>",
+  "result": "PASS",
+  "passed": 48,
+  "total": 48
+ }
+}
