@@ -2,17 +2,19 @@
   if (window.wfDiagHarness) { window.wfDiagHarness.show(); return; }
   (0, eval)(PROBE_SRC);
 
-  const HARNESS_VERSION = '1';
+  const HARNESS_VERSION = '2';
   const WARM_UP_S = 6;
   const CONTROL_TIMEOUT_S = 600;
   const POLL_MS = 250;
   const INSTALL_POLL_MS = 5;
   const EXPERIENCES = {
+    firstlook: { page: 'explore/', name: 'First look (3-D ship view)', task: 'Turn the ship slowly with one finger (or drag); pinch or scroll to zoom now and then.' },
     interior: { hash: '#interior', name: 'Explore Interior (walk)', task: 'Walk: hold the left stick (or your forward key) and keep walking; turn when you reach a wall.' },
     exterior: { hash: '#exterior', name: 'Explore Exterior (EVA)', task: 'Look around slowly with the right stick (or drag) and thrust a little now and then.' },
     helm: { hash: '#helm', name: 'Fly the ship (helm)', task: 'Leave the ship flying; tap Warp + once, then just watch.' },
   };
   const DURATIONS_S = [60, 180, 300, 600];
+  const GRAPHICS_SETTINGS = [['', 'As saved in the game (default)'], ['auto', 'Pin Auto'], ['high', 'Pin High'], ['medium', 'Pin Medium'], ['low', 'Pin Low']];
 
   const css = (el, style) => { Object.assign(el.style, style); return el; };
   const make = (tag, props, style) => css(Object.assign(document.createElement(tag), props || {}), style || {});
@@ -47,6 +49,7 @@
   };
   const experienceInput = select(Object.entries(EXPERIENCES).map(([k, v]) => [k, v.name]));
   const durationInput = select(DURATIONS_S.map((s) => [String(s), `${s / 60} min`]));
+  const graphicsInput = select(GRAPHICS_SETTINGS);
   const classInput = select([['HW', 'Real device (HW)'], ['EMU', 'Emulated device or devtools device mode (EMU)']]);
   const probeInput = make('input', { type: 'checkbox', checked: true });
   const labelInput = make('input', { type: 'text', placeholder: 'e.g. Pixel 7, Chrome 131, battery 80 %' }, { font: 'inherit', padding: '6px', width: '100%', marginTop: '4px' });
@@ -59,15 +62,17 @@
   panel.append(
     make('h2', { textContent: 'Wayfarer device diagnostics' }, { margin: '0 0 4px', fontSize: '20px' }),
     make('p', { textContent: 'Opt-in and local: the results stay on this device until you save or share them. Nothing is sent anywhere.' }, { margin: '0 0 8px', opacity: '.8' }),
-    field('Experience', experienceInput), field('Measured time after control', durationInput), field('Device', classInput),
+    field('Experience', experienceInput), field('Measured time after control', durationInput), field('Graphics (walk, EVA, helm; never saved)', graphicsInput), field('Device', classInput),
     field('Label', labelInput), field('Notes', notesInput), probeLabel, startButton, closeButton, output,
   );
 
   let run = null;
 
-  function playUrl(entry, experience, touchProbe) {
+  function playUrl(entry, experience, touchProbe, graphics) {
     const root = window.wfDiag.siteRoot(window);
-    const query = touchProbe ? '?arg=--&arg=--touch-probe' : '';
+    if (EXPERIENCES[experience].page) return root + EXPERIENCES[experience].page;
+    const args = (touchProbe ? ['--touch-probe'] : []).concat(graphics ? ['--graphics=' + graphics] : []);
+    const query = args.length ? '?' + ['--'].concat(args).map((a) => 'arg=' + a).join('&') : '';
     return root + 'play/' + entry + query + EXPERIENCES[experience].hash;
   }
 
@@ -105,7 +110,7 @@
   async function measure(options) {
     run = { stopped: false, options };
     const play = await fetch(window.wfDiag.siteRoot(window) + 'play/play.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : Promise.reject(new Error('play.json ' + r.status))));
-    const url = playUrl(play.entry, options.experience, options.touchProbe);
+    const url = playUrl(play.entry, options.experience, options.touchProbe, options.graphics);
     panel.style.display = 'none';
     stage.style.display = 'block';
     pill.style.display = 'block';
@@ -140,7 +145,7 @@
       notes: options.notes,
       declaredClass: options.declaredClass,
       emulated: options.declaredClass === 'EMU',
-      settings: { seconds: options.seconds, warm_up_s: WARM_UP_S, harness: HARNESS_VERSION, full_screen: fullScreen, frame: 'iframe', stopped_early: run.stopped, reached_control: reachedControl },
+      settings: { graphics_requested: options.graphics || 'default', seconds: options.seconds, warm_up_s: WARM_UP_S, harness: HARNESS_VERSION, full_screen: fullScreen, frame: 'iframe', stopped_early: run.stopped, reached_control: reachedControl },
     });
     child.wfDiag.stop(child);
     frame.src = 'about:blank';
@@ -171,6 +176,9 @@
       ['Drift last/first window p50', record.frames.drift ? `${record.frames.drift.p50_ratio}x over ${record.frames.drift.windows} windows` : 'n/a'],
       ['Wasm heap peak', mb(record.memory.wasm_heap_peak)],
       ['JS heap peak', mb(record.memory.js_heap_used_peak)],
+      ['Revision', [record.build.play && record.build.play.git_revision, record.build.first_look && record.build.first_look.git_revision].filter(Boolean).map((r) => r.slice(0, 7)).join(' / ') || 'n/a'],
+      ['Graphics', record.settings.graphics ? record.settings.graphics.setting + (record.settings.graphics.pinned ? ' (pinned)' : '') : 'n/a'],
+      ['First look draw calls / redraws', record.runtime.first_look ? `${record.runtime.first_look.draw_calls ?? 'n/a'} / ${record.runtime.first_look.draws_measured ?? 'n/a'}` : 'n/a'],
       ['Render scale / engine fps', `${record.runtime.scale_3d ?? 'n/a'} / ${record.runtime.engine_fps ?? 'n/a'}`],
     ];
     const table = make('table', {}, { borderCollapse: 'collapse', margin: '8px 0' });
@@ -198,6 +206,7 @@
     output.textContent = '';
     measure({
       experience: experienceInput.value,
+      graphics: graphicsInput.value,
       seconds: Number(durationInput.value),
       declaredClass: classInput.value,
       touchProbe: probeInput.checked,
