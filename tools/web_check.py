@@ -610,6 +610,22 @@ def run_equivalence(url, play_release, binary, sandbox, out, play_seconds, recor
                      exit_messages=exit_errors[:5], seconds=round(time.monotonic() - t0, 1))
         if exit_errors and os.environ.get('GITHUB_ACTIONS'):
             print(f'::warning title=web check::EVA Operations engine exit messages after PASS: {json.dumps(exit_errors[:5])}', flush=True)
+        for name, flag, prefix, record, limit_s in NATIVE_PAIRED_LEGS:
+            nat = native.get(record) or {}
+            mark = traffic.mark()
+            t0 = time.monotonic()
+            query = '&'.join(f'arg={a}' for a in ('--disable-render-loop', '--fixed-fps', '60', '--', flag))
+            page.send('Page.navigate', {'url': url + play_release['page'] + '?' + query})
+            line = traffic.wait_console(prefix, mark, limit_s)
+            time.sleep(TEARDOWN_SECONDS if line else 0)
+            texts = [text for kind, text in traffic.since(mark)[1]]
+            errors = [t for t in texts[:texts.index(line) if line in texts else len(texts)] if t.startswith('ERROR')]
+            web = json.loads(line.split(' ', 1)[1]) if line else {}
+            notes, native_notes = sorted(web.get('notes') or {}), sorted(nat.get('notes') or {})
+            record_check(f'play: the {name} check passes in the browser as natively',
+                         web.get('result') == nat.get('result') == 'PASS' and notes == native_notes and not errors,
+                         web={k: web.get(k) for k in ('result', 'fails')}, native={k: nat.get(k) for k in ('result', 'fails')},
+                         notes_differ=sorted(set(notes) ^ set(native_notes))[:8], errors=errors[:3], seconds=round(time.monotonic() - t0, 1))
     except Exception as error:
         log.flush()
         record_check('play: equivalence browser session', False, error=repr(error),
@@ -620,6 +636,11 @@ def run_equivalence(url, play_release, binary, sandbox, out, play_seconds, recor
         chrome.close()
         shutil.rmtree(profile, ignore_errors=True)
         log.close()
+
+
+# WF-6 and WF-7 (#90, #91; #94 F4): checks the native build runs on the same package, repeated in the browser with frames on demand.
+NATIVE_PAIRED_LEGS = (('worker route', '--check-worker', 'WF_GODOT_WORKER ', 'worker', 1200),
+                      ('suit and drone inspection', '--check-inspection', 'WF_GODOT_INSPECTION ', 'inspection', 1500))
 
 
 class JourneyStop(Exception):
@@ -1061,20 +1082,20 @@ def run_training(url, play_release, binary, sandbox, out, record_check, metrics,
 
 
 PARTS = ('main', 'equivalence', 'walk')     # the main visitor walk, browser-vs-native, the touch walk
-# CI splits the main walk across runners (software WebGL is CPU-bound): the viewer, the experiences, and the phone and review pages.
-# A site check runs the pages beside the frame-on-demand equivalence session, whose runner is otherwise idle after a few minutes;
-# a live check has no equivalence part, so there they stay with the viewer.
-MAIN_SECTIONS = ('viewer', 'play', 'pages')
-MAIN_SHARDS = {'main-viewer': ('viewer', 'pages'), 'main-play': ('play',)}
-SITE_SHARDS = MAIN_SHARDS | {'main-viewer': ('viewer',), 'equivalence': ('pages',)}
+# CI splits the main walk across runners (software WebGL is CPU-bound): the viewer, the experiences, the phone viewer and the review
+# pages. A site check runs the phone viewer after the experiences and the review pages beside the frame-on-demand equivalence session;
+# a live check has no equivalence part, so there both stay with the viewer.
+MAIN_SECTIONS = ('viewer', 'play', 'phone', 'pages')
+MAIN_SHARDS = {'main-viewer': ('viewer', 'phone', 'pages'), 'main-play': ('play',)}
+SITE_SHARDS = {'main-viewer': ('viewer',), 'main-play': ('play', 'phone'), 'equivalence': ('pages',)}
 # Once a key the player chose was not taken, the checks that depend on it wait this long instead of their full real-time limits.
 FAILED_INPUT_WAIT_S = 5
 
 
 def run_main(url, release, build, binary, sandbox, out, record_check, metrics, sections=MAIN_SECTIONS):
     """The visitor's walk in one browser: start page, Explore Ship, Explore Interior and Explore Exterior, switching and memory, phone, review.
-    sections: 'viewer' (Explore Ship's interaction checks), 'play' (the experiences and the switching chain) and 'pages' (the phone
-    and the review pages); each starts on the start page. CI runs them on separate runners (MAIN_SHARDS, SITE_SHARDS), `main` runs all in one browser."""
+    sections: 'viewer' (Explore Ship's interaction checks), 'play' (the experiences and the switching chain), 'phone' (the start page
+    and the viewer on a phone) and 'pages' (the review pages on a phone); each run starts on the start page. CI runs them on separate runners (MAIN_SHARDS, SITE_SHARDS), `main` runs all in one browser."""
     play_release = release['experiences'].get('play')
     profile = tempfile.mkdtemp(prefix='wf-web-check-')
     log = open(out / 'chrome.log', 'w')
@@ -1575,10 +1596,11 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                                  'note': 'page-renderer RSS on the start page after each experience, after one garbage collection, settled up to 30 s; Chrome runs with '
                                          'the back-forward cache off (with it on, Chrome keeps left pages until it evicts them)'}
 
-        if 'pages' in sections:
-            # Phone: the start page and the viewer at 390 x 844 with touch.
+        if 'phone' in sections or 'pages' in sections:
             page.send('Emulation.setDeviceMetricsOverride', {'width': 390, 'height': 844, 'deviceScaleFactor': 2, 'mobile': True})
             page.send('Emulation.setTouchEmulationEnabled', {'enabled': True, 'maxTouchPoints': 5})
+        if 'phone' in sections:
+            # Phone: the start page and the viewer at 390 x 844 with touch.
             page.send('Page.navigate', {'url': url})
             page.wait("document.readyState === 'complete'", 30)
             record_check('phone: start page has no horizontal overflow', not page.js('document.documentElement.scrollWidth > window.innerWidth'))
@@ -1621,6 +1643,7 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                     page.screenshot(out / 'phone_engine_inspect.png')
             else:
                 record_check('phone: model loaded', False)
+        if 'pages' in sections:
             page.send('Page.navigate', {'url': url + 'status/'})
             rendered = page.wait("document.querySelectorAll('section.panel').length >= 6", 30)
             record_check('status page renders release.json', rendered and release['release'] in page.js('document.body.innerText'))
