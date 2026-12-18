@@ -161,3 +161,67 @@ python3 lab/studies/browser-ci-profile/summarize.py <dir>                   # ->
 ```
 
 Name output folders `<part>-<variant>`, with a prefix for repeats (`r2-`) or regression probes (`touchbreak-`, `keybreak-`).
+
+## 10. B4 result (#123)
+
+#123 applied sections 7.1 to 7.6 in `tools/web_check.py` and `web/play/shell.html` (the workflow is unchanged). Numbers in
+`results/b4.json`. Classes: CI (GitHub runners, minutes), LOCAL-CI (this container running Chrome for Testing 158 directly with CI's
+switches and Chrome's own SwiftShader, one run each), LOCAL-FAST (the #125 LOCAL class, see below).
+
+**Why CI is slow (section 2 answered).** A fixed WebGL load in each configuration (a temporary probe at the start of every CI part, run
+50260116633) costs 76 ms a frame on the runner (Xeon Platinum 8573C, 4 vCPU) and 31 ms here with the same browser and switches. No
+switch helps: without `--use-angle=swiftshader` WebGL stops drawing on the runner, `--disable-gpu-vsync` only queues frames, more raster
+threads change nothing. The #125 LOCAL times were not CI's browser: this container's Chrome wrapper points Vulkan at an LLVM build of
+SwiftShader. Run as CI runs it, main-play takes 586 s here, not 190 s (171 s through the wrapper). So frames cost about 2 to 2.5 times
+more on the runner than LOCAL-CI, and every real-time wait scales with them. Fewer pixels is the lever that stays.
+
+**Changes.**
+- Each Godot session draws its first view and screenshot at the device's own ratio, then at 0.5 (desktop) or 1 (phone): CSS layout,
+  input positions, timeouts and real-time pacing are unchanged. The viewer keeps its full ratio (desktop 1, phone 2).
+- The phone viewer follows the experiences on the main-play runner; a site check runs the review pages beside the frame-on-demand
+  equivalence session (a live check keeps them after the viewer, since it has no equivalence part).
+- After a key the player chose is not taken, the checks that depend on it wait 5 s instead of their full limits.
+- #94 F4: the play page allows `--check-worker` and `--check-inspection`; the equivalence part runs both with frames on demand and
+  compares them with the native records of the same package (result, failures, note keys).
+- The run notice prints the viewer and interior frame rates, so the CI frame rate is readable from the job log.
+
+**CI (minutes).** Before: the last 10 successful main runs (browser checks unchanged since); after: the three branch runs of #123.
+
+| | main-play | main-viewer | walk | equivalence | Browser stage (slowest part) |
+| --- | --- | --- | --- | --- | --- |
+| Before, median of 10 | 14.6 | 14.5 | 16.6 | 6.0 | 19.8 |
+| After 84d5094 | 7.0 | 9.2 | 7.7 | 11.7 | 11.7 |
+| After 876edb5 | 14.7 | 10.4 | 10.9 | 10.7 | 14.7 |
+| After e3f578b | 9.3 | 9.4 | 8.0 | 9.1 | 9.4 |
+
+Full branch run to a recorded site: before 24.9 to 37.6 min (six branch runs, median 35.0, build 7.5 to 13.9 min); after 21.5, 24.5
+and 19.2 min (build 9.2 to 9.3 min). The second run's runner was slow throughout: its experiences alone took 10.5 min against 7.0 in the
+run before. Runner time of the four parts: before about 52 runner-min (sum of the main medians), after 35.6, 46.7 and 35.8. Live checks (on main, after
+deploy) are measured once this lands.
+
+**Incremental (LOCAL-CI, seconds, one run each).** The time a single part takes when rerun on a built site:
+
+| Part | Before | After | Checks |
+| --- | --- | --- | --- |
+| main-play | 586 | 330 | 34/34 both; interior 0.5 → 1.1 frames/s |
+| walk | 743 | 474 | 22/22 both |
+| main-viewer | 686 (with phone and pages) | 417 (viewer only) | 76/76 → 37/37, the rest moved |
+| equivalence | 409 | 426 (with phone and pages beside it) | 2/2 → 46/46 |
+
+**Regression detection (LOCAL-CI, after).** Touch blocked on the game canvas fails "touch walk: welcome completed by a tap" (139 s), the
+same first check as in section 5; Arrow Up swallowed fails the same 8 checks, same first, in 749 s (the old schedule needed 2108 s on
+the faster LOCAL-FAST browser). Both regressions act before the ratio drops, at the full ratio.
+
+**Real-time coverage kept (section 6).** Every item still runs in real time: viewer render budget, Godot under live input with physics
+catch-up, helm Warp wall-clock bound, session clock, IndexedDB persistence and renderer memory return. Full-ratio coverage: the first
+view of the interior (desktop 1) and the walk's welcome tap (phone 3), the viewer at desktop 1 and phone 2. Frames on demand stays limited
+to the equivalence part; no substitution was made.
+
+**Gaps.**
+- Godot after its first view is no longer drawn at full ratio in a real-time check: a fault that appears only at ratio 3 after the
+  welcome, or only at 1 on the desktop, would be missed.
+- Three CI samples after against medians before; runner speed varies by about 1.5 times between runs.
+- The 5 min incremental and 15 min complete targets of #113: a branch run now takes 19 to 25 min, of which the build is 9 min; the
+  browser stage is about 9 to 15 min. The rest needs the build (B3) or frames on demand for the real-time parts (owner decision).
+- A faster CI renderer (an LLVM SwiftShader build or Mesa lavapipe, as this container uses) would cut every real-time part, but needs a
+  workflow change (protected) and changes the renderer the checks name; not done.

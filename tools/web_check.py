@@ -11,15 +11,16 @@ and walks it as a visitor does, recording every request:
              the scene's published state follows; Exit returns to that experience's launcher
   switching  Exit back to the start page, Explore Ship again; page-renderer memory, read after a garbage collection, returns to the start-page
              level (Chrome runs with the back-forward cache off, so this measures what the pages retain)
-  equivalence  the walk's own check (both rings round and back to the station), drawing off, must pass in the browser as in the
-             native build of the same package (a second browser, alongside the main walk)
+  equivalence  the walk's own check (both rings round and back to the station), the EVA Operations, worker route and inspection checks,
+             drawing off, must pass in the browser as in the native build of the same package (a second browser, alongside the main walk)
   phone      the start page and the viewer at 390 x 844 with one-finger orbit and pinch zoom; the status page renders
-  touch walk the walk on an emulated phone (844 x 390, DPR 3): welcome, the 1-D stick down the boarding line to the shut outer
+  touch walk the walk on an emulated phone (844 x 390, DPR 3 for the welcome, then 1): welcome, the 1-D stick down the boarding line to the shut outer
              hatch, Use opens it, a look drag, Map and View (a side browser; emulation, not a phone's frame rate)
 Screenshots, metrics and check.json go to --out; --record writes the summary into the site's release.json. It checks behaviour,
 loading isolation and transfer sizes, not frame rates on real hardware. The viewer's camera damping is switched off before input.
 --part runs one part (main: start, viewer, play, switching, phone, review; equivalence; walk); CI splits main into main-viewer (start,
-viewer, phone, review) and main-play (start, play, switching) and runs each part on its own runner and --merge combines their check.json (a missing part fails), recording into
+viewer, and on a live check review) and main-play (start, play, switching, phone); a site check runs review with equivalence (SITE_SHARDS).
+Each part runs on its own runner and --merge combines their check.json (a missing part fails), recording into
 release.json with --record. On request only (not in CI): --part training plays the SYS-001 systems proof (#interior-systems) and the
 DS-1 Deadship tutorial (#interior-deadship) with every action answered by the player's own key, then on an emulated phone by its
 touch button, and saves their stills; --part training-scripted runs their scripted checks in the browser. --frame-shell runs the equivalence part in a Chrome headless shell with frames on demand (FramePump):

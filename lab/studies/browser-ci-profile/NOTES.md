@@ -5,7 +5,7 @@
 | Status | ACTIVE |
 | Question | B4a (#125, program #113): where do the main-viewer, main-play and walk browser checks spend their time, which waits are redundant, and does a faster schedule keep regression detection? |
 | Model base | main 0e4d3e6; CI runs 2026-12-12 16:00Z to 2026-12-15 (Web explorer workflow, 36 runs, 172 browser jobs) |
-| Open owner questions | None here. The schedule change itself belongs to #123 (REPORT section 7). |
+| Open owner questions | None here. #123 applied the schedule (REPORT section 10); frames on demand for the real-time parts stays an owner decision. |
 
 # browser-ci-profile: notes
 
