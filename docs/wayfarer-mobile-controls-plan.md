@@ -192,8 +192,8 @@ phone renders 2.9 × the desktop's pixels. The download is 62.9 MB uncompressed:
 **Changes (rendering only).**
 - On touch-first devices the 3-D view renders at `RENDER_DENSITY` = 1.25 device px per CSS px. At DPR 3 that is a
   `scaling_3d_scale` of 0.42, bilinear, about 18 % of the pixels. The 2-D interface stays at full resolution.
-- An adaptive step keeps the frame rate between 24 and 45 fps, using the 3-D scale only, within 0.35 to the cap. It waits 6 s
-  for loading and ignores paused time.
+- Since #124 the graphics quality setting (`wf_quality.gd`, WEB_GRAPHICS §8) adapts the 3-D scale and the LOD threshold on
+  frame-time p95 windows, Auto by default on a touch-first device; it waits 6 s for loading and ignores paused time.
 - MSAA, lights, materials, geometry and the simulation are unchanged.
 
 **Budget (initial).** A stable 30 fps on a reference mid-range phone (to be agreed; see §9) at the adaptive scale. It is not
