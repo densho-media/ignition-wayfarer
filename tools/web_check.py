@@ -122,6 +122,7 @@ def choose_webgl(binary, sandbox, wanted='auto'):
     """Pick the software WebGL backend for `binary`: the first of WEBGL_PREFERENCE that draws WebGL 2 under its own name, or `wanted`."""
     for backend in (WEBGL_PREFERENCE if wanted == 'auto' else (wanted,)):
         renderer = probe_webgl(binary, backend, sandbox)
+        print(f'WebGL probe {backend}: {renderer or "no WebGL 2"}', flush=True)
         if backend in renderer.lower():
             webgl_backend[binary] = (backend, renderer)
             return webgl_backend[binary]
