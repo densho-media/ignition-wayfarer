@@ -56,10 +56,15 @@ Explore · First look (`web/explore/explore.js`, #133 from the #128 study): the 
 pinned gltf-transform 4.2.1 `meshopt` (reorder, quantize, `EXT_meshopt_compression`; `tools/meshopt/`, installed by `npm ci` from its
 lockfile) into a file with the same nodes, meshes, materials and triangles (the build compares them), decoded by three.js's 6 kB meshopt
 module (no wasm fetch). Same lights, tone mapping, field of view, framing and `#cam=` bookmarks as the viewer; drive effect nodes hidden as
-with the drive off; no picking, panels or shield shader; panning off; arrow keys, + and − and Home as well as touch and mouse; render on
+with the drive off; no picking or panels; panning off; arrow keys, + and − and Home as well as touch and mouse; render on
 demand (1.5 s after a change, nothing while still); the viewer's thumbnail underneath until the first frame and as the no-WebGL fallback.
-The build fails above 5 MB of gzip on the wire for the page, the shell, the three.js modules, the picture and the GLB (4.97 MB on
-2026-12-17, 0.6 % headroom); SW and EMU numbers in `references/evidence/gfx_explore_first_look.json`, HW PENDING.
+After load the opaque meshes are merged in the browser per material and 40 m ship-axis cell (`web/explore/batch.js`, #146): 578 draw calls
+instead of 5,731 at the whole-ship view, the same triangles, each batch keeping its placements' node names and triangle ranges; the merged
+arrays are freed after upload (JS heap 81 → 33 MB), GPU buffers grow 34 → 65 MB (one copy per placement, Float32 positions). The viewer's
+`shield.js` and GLSL draw the Brow ram-face pattern; a portrait canvas opens at the steeper bow quarter that needs the least distance.
+The build fails above 5 MB of gzip on the wire for the page, the shell, the three.js modules, the picture, the shield pattern and the GLB
+(4.98 MB on 2026-12-18, 0.45 % headroom); SW and EMU numbers in `references/evidence/gfx_explore_first_look.json` and
+`gfx_explore_draw_calls_146.json`, HW PENDING.
 
 Engineering · Ignition: what breaks (`web/engineering/ignition.js`, the ignition-failures study): the four engines as one `InstancedMesh`
 of the 264 inspection parts (no ship GLB), per-part temperature, melt, vapour and fragment motion in two float `DataTexture`s read in the
@@ -299,12 +304,12 @@ Kept results go to `references/evidence/gfx_<task>.json` with the evidence class
 
 | Proven here (built and checked) | Experimental (needs a task and evidence) | Incompatible with the current renderer or hosting |
 | --- | --- | --- |
-| Draco GLB; content naming; click-to-load isolation; split Godot packs (core, ship and per-experience character packs named by input, a later experience's pack downloaded on its first switch, #122, `references/evidence/gfx_pack_split_122.json`); viewer render on demand; a Cycles equirectangular panorama of the saved interior as a three.js background (The Burn station: 24 kB WebP, one cube conversion at load, no per-frame cost); instanced engine parts with per-part state textures and scissor split views (ignition page); procedural shader impact plates and timeline-driven particle clouds (dust page); context release; RT-005 mesh sharing; production-layer visibility ranges; nearest-lamp culling; adaptive graphics quality (render scale and LOD threshold rungs, #124, `references/evidence/gfx_adaptive_quality_124.json`); stencil-limited ghost/hologram layers; S3TC desktop textures | viewer DPR policy, reverse-Z; instancing/batching; LightmapGI bake and web rendering; reflection probes; SSAO on WebGL; normal/roughness maps and trim sheets; decals for wear; render LODs; MSAA, light and visibility-range rungs; meshopt/KTX2 | in Godot Compatibility: VoxelGI, SDFGI, SSIL, SSR, volumetric fog, TAA, FSR2, FXAA, SMAA, DOF, HDR output, compute; on Pages: threaded Godot (COOP/COEP), custom headers; any WebGPU-only path as production |
+| Draco GLB; content naming; click-to-load isolation; split Godot packs (core, ship and per-experience character packs named by input, a later experience's pack downloaded on its first switch, #122, `references/evidence/gfx_pack_split_122.json`); viewer render on demand; a Cycles equirectangular panorama of the saved interior as a three.js background (The Burn station: 24 kB WebP, one cube conversion at load, no per-frame cost); instanced engine parts with per-part state textures and scissor split views (ignition page); static batching per material and ship-axis cell with a placement map (First look, #146, `references/evidence/gfx_explore_draw_calls_146.json`); procedural shader impact plates and timeline-driven particle clouds (dust page); context release; RT-005 mesh sharing; production-layer visibility ranges; nearest-lamp culling; adaptive graphics quality (render scale and LOD threshold rungs, #124, `references/evidence/gfx_adaptive_quality_124.json`); stencil-limited ghost/hologram layers; S3TC desktop textures | viewer DPR policy, reverse-Z; instancing/batching; LightmapGI bake and web rendering; reflection probes; SSAO on WebGL; normal/roughness maps and trim sheets; decals for wear; render LODs; MSAA, light and visibility-range rungs; meshopt/KTX2 | in Godot Compatibility: VoxelGI, SDFGI, SSIL, SSR, volumetric fog, TAA, FSR2, FXAA, SMAA, DOF, HDR output, compute; on Pages: threaded Godot (COOP/COEP), custom headers; any WebGPU-only path as production |
 
 ## 12. Known bottlenecks and open evidence
 
 - **No real-hardware frame time** for any experience (TODO P05, P4 S11, FSH, WEB-003/004). Every bottleneck below is a hypothesis.
-- **First look:** the whole ship in the same draw calls as the viewer (5,731 at the three-quarter view, #128) is the expected phone limit; 0.6 % wire headroom under 5 MB, so any growth needs margin first (#126, GFX-4).
+- **First look:** 578 draw calls at the whole-ship view since #146 (5,731 before); the CPU gain and the 65 MB of GPU buffers are unmeasured on hardware (#145). 0.45 % wire headroom under 5 MB, so any growth needs margin first (#126).
 - **Viewer:** 5,374 draw calls (FPS V1.1, SW measurement 2026-11-19; 5,241 earlier); log depth on every fragment; DPR up to 2; download at 97.5 % of budget.
 - **Godot:** lights beyond 8 per mesh are dropped; LDR buffer; no baked light or probes yet; single-threaded physics plus rendering;
   `profile_views.gd` covers the walk only; no frame-time readout in the web build.

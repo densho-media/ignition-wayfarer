@@ -3,8 +3,13 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { MeshoptDecoder } from './vendor/meshopt_decoder.module.js';
+import { patchShield } from '../viewer/shield.js';
+import { batchStaticMeshes } from './batch.js';
 
 const THREE_QUARTER_DIRECTION = new THREE.Vector3(0.75, 0.45, 0.85).normalize();
+const PORTRAIT_ELEVATION_RAD = THREE.MathUtils.degToRad(40);
+const PORTRAIT_AZIMUTHS_RAD = [20, 25, 30, 35, 40, 45, 50].map(THREE.MathUtils.degToRad);
+const BATCH_CELL_M = 40;
 const FRAME_MARGIN = 1.08;
 const ACTIVE_AFTER_CHANGE_MS = 1500;
 const KEY_TURN_RAD = THREE.MathUtils.degToRad(6);
@@ -90,10 +95,9 @@ if (renderer) {
     controls.enableDamping = true;
   }
 
-  function frameShip() {
-    const centre = shipBox.getCenter(new THREE.Vector3());
-    const right = new THREE.Vector3().crossVectors(camera.up, THREE_QUARTER_DIRECTION).normalize();
-    const up = new THREE.Vector3().crossVectors(THREE_QUARTER_DIRECTION, right).normalize();
+  function framingDistance(direction, centre) {
+    const right = new THREE.Vector3().crossVectors(camera.up, direction).normalize();
+    const up = new THREE.Vector3().crossVectors(direction, right).normalize();
     let halfWidth = 0, halfHeight = 0, depth = 0;
     for (let corner = 0; corner < 8; corner++) {
       const offset = new THREE.Vector3(
@@ -101,12 +105,28 @@ if (renderer) {
       ).sub(centre);
       halfWidth = Math.max(halfWidth, Math.abs(offset.dot(right)));
       halfHeight = Math.max(halfHeight, Math.abs(offset.dot(up)));
-      depth = Math.max(depth, offset.dot(THREE_QUARTER_DIRECTION));
+      depth = Math.max(depth, offset.dot(direction));
     }
     const halfVertical = THREE.MathUtils.degToRad(camera.fov) / 2;
     const halfHorizontal = Math.atan(Math.tan(halfVertical) * camera.aspect);
-    const distance = FRAME_MARGIN * Math.max(halfHeight / Math.tan(halfVertical), halfWidth / Math.tan(halfHorizontal)) + depth;
-    camera.position.copy(centre).addScaledVector(THREE_QUARTER_DIRECTION, distance);
+    return FRAME_MARGIN * Math.max(halfHeight / Math.tan(halfVertical), halfWidth / Math.tan(halfHorizontal)) + depth;
+  }
+
+  function portraitDirections() {
+    return PORTRAIT_AZIMUTHS_RAD.map((azimuth) => new THREE.Vector3(
+      Math.cos(PORTRAIT_ELEVATION_RAD) * Math.cos(azimuth), Math.sin(PORTRAIT_ELEVATION_RAD), Math.cos(PORTRAIT_ELEVATION_RAD) * Math.sin(azimuth)));
+  }
+
+  function closestFraming(centre) {
+    const candidates = camera.aspect < 1 ? [THREE_QUARTER_DIRECTION, ...portraitDirections()] : [THREE_QUARTER_DIRECTION];
+    return candidates.map((direction) => ({ direction, distance: framingDistance(direction, centre) }))
+      .reduce((best, next) => (next.distance < best.distance ? next : best));
+  }
+
+  function frameShip() {
+    const centre = shipBox.getCenter(new THREE.Vector3());
+    const { direction, distance } = closestFraming(centre);
+    camera.position.copy(centre).addScaledVector(direction, distance);
     controls.target.copy(centre);
     controls.minDistance = shipRadiusM * 0.15;
     controls.maxDistance = distance * 3;
@@ -200,6 +220,7 @@ if (renderer) {
       return response.json();
     });
     describeCosts(build);
+    const shieldGlsl = build.shield_file && fetch(build.shield_file).then((response) => (response.ok ? response.text() : null)).catch(() => null);
     const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(build.glb_file, (progress) => {
       status.textContent = `Loading the ship… ${Math.min(99, Math.round(100 * progress.loaded / build.glb_bytes))} %`;
     });
@@ -208,6 +229,10 @@ if (renderer) {
       if (driveEffects.has(object.name)) object.visible = false;
       if (object.isMesh) for (const material of [].concat(object.material)) material.side = THREE.DoubleSide;
     });
+    explore.shieldMaterials = patchShield(gltf.scene, build.shield, shieldGlsl ? await shieldGlsl : null);
+    const batchStartedMs = performance.now();
+    explore.batches = batchStaticMeshes(gltf.scene, driveEffects, BATCH_CELL_M);
+    explore.batchMs = Math.round(performance.now() - batchStartedMs);
     scene.add(gltf.scene);
     shipBox = new THREE.Box3().setFromObject(gltf.scene);
     shipRadiusM = shipBox.getSize(new THREE.Vector3()).length() / 2;
@@ -216,7 +241,7 @@ if (renderer) {
     openCameraBookmark();
     renderer.render(scene, camera);
     explore.model = gltf.scene;
-    explore.renderer = { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles };
+    explore.renderer = { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, ...renderer.info.memory };
     explore.camera = () => [...camera.position.toArray(), ...controls.target.toArray()];
     explore.readyMs = Math.round(performance.now() - explore.startedMs);
     explore.ready = true;
