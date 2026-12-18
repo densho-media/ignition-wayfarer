@@ -1965,6 +1965,60 @@ def merge(site, part_dirs, out, record=False):
     return report
 
 
+PROBE_PAGE = r'''<!doctype html><body style="margin:0;background:#123"><canvas id=c style="width:100vw;height:100vh;display:block"></canvas><script>
+const c=document.getElementById('c');c.width=innerWidth*devicePixelRatio;c.height=innerHeight*devicePixelRatio;
+const gl=c.getContext('webgl2');const d=gl.getExtension('WEBGL_debug_renderer_info');
+window.renderer=d?gl.getParameter(d.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER);
+const vs=`#version 300 es
+in vec2 p;void main(){gl_Position=vec4(p,0,1);}`;
+const fs=`#version 300 es
+precision highp float;uniform float t;out vec4 o;void main(){vec2 u=gl_FragCoord.xy*0.01;float a=0.;for(int i=0;i<WORK;i++){a+=sin(u.x*float(i)+t)*cos(u.y-float(i));}o=vec4(fract(a),0.3,0.5,1);}`;
+function sh(k,s){const x=gl.createShader(k);gl.shaderSource(x,s);gl.compileShader(x);return x}
+const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs.replace('WORK',String(WORKN))));gl.linkProgram(pr);gl.useProgram(pr);
+const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);const ut=gl.getUniformLocation(pr,'t');
+window.frames=0;window.draw=true;function f(ts){if(window.draw){gl.uniform1f(ut,ts*0.001);gl.drawArrays(gl.TRIANGLES,0,3);}window.frames++;requestAnimationFrame(f)}requestAnimationFrame(f);
+window.sync=(n)=>{const px=new Uint8Array(4);const t0=performance.now();for(let i=0;i<n;i++){gl.uniform1f(ut,i);gl.drawArrays(gl.TRIANGLES,0,3);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);}return (performance.now()-t0)/n};
+window.cpu=()=>{const t0=performance.now();let s=0;for(let i=0;i<3e7;i++)s+=Math.sqrt(i);return performance.now()-t0};
+</script>'''
+
+
+def render_probe(binary, sandbox):
+    """TEMPORARY #123 diagnostic: the runner's CPU and the frame rate of one fixed WebGL load under several Chrome switch sets."""
+    import base64, platform, tempfile
+    cpu = Path('/proc/cpuinfo').read_text()
+    flags = next((l.split(':', 1)[1].split() for l in cpu.splitlines() if l.startswith('flags')), [])
+    system = {'nproc': os.cpu_count(), 'affinity': len(os.sched_getaffinity(0)),
+              'model': next((l.split(':', 1)[1].strip() for l in cpu.splitlines() if l.startswith('model name')), ''),
+              'simd': [f for f in ('sse4_2', 'avx', 'avx2', 'fma', 'avx512f') if f in flags],
+              'cpu_max': Path('/sys/fs/cgroup/cpu.max').read_text().strip() if Path('/sys/fs/cgroup/cpu.max').exists() else None,
+              'load': os.getloadavg(), 'kernel': platform.release()}
+    print(f'::notice title=render probe system::{json.dumps(system)}', flush=True)
+    for label, extra, dpr in (('ci', (), 1), ('ci-dpr3', (), 3), ('angle-default', ('--use-angle=default',), 1),
+                              ('no-vsync', ('--disable-gpu-vsync', '--disable-frame-rate-limit'), 1), ('raster4', ('--num-raster-threads=4',), 1)):
+        profile = tempfile.mkdtemp()
+        chrome = Chrome(binary, profile, open(os.path.join(profile, 'chrome.log'), 'w'), sandbox, extra=extra)
+        r = {'label': label}
+        try:
+            page = Page(chrome)
+            page.send('Emulation.setDeviceMetricsOverride', {'width': 1280 // dpr, 'height': 800 // dpr, 'deviceScaleFactor': dpr, 'mobile': False})
+            page.send('Page.navigate', {'url': 'data:text/html;base64,' + base64.b64encode(PROBE_PAGE.replace('WORKN', '32').encode()).decode()})
+            page.wait('window.renderer !== undefined && window.frames > 2', 120)
+            status = chrome.send('SystemInfo.getInfo')['gpu']['featureStatus']
+            r |= {'renderer': page.js('window.renderer'), 'cpu_ms': round(page.js('cpu()')),
+                  'status': {k: status.get(k) for k in ('gpu_compositing', 'webgl', 'rasterization')}}
+            page.js('window.draw = false'); f0 = page.js('frames'); time.sleep(3); r['raf_idle_fps'] = round((page.js('frames') - f0) / 3, 1)
+            page.js('window.draw = true'); f0 = page.js('frames'); t0 = time.monotonic(); time.sleep(8)
+            r['raf_draw_fps'] = round((page.js('frames') - f0) / (time.monotonic() - t0), 2)
+            page.js('window.draw = false'); time.sleep(0.5)
+            r['sync_draw_ms'] = round(page.js('sync(5)', timeout=300), 1)
+        except Exception as e:
+            r['error'] = repr(e)[:200]
+        finally:
+            chrome.close()
+        print(f'::notice title=render probe {label}::{json.dumps(r)}', flush=True)
+
+
 def check(site, out, binary, sandbox=True, record=False, play_seconds=900, live=None, recording=True, touch=True, parts=PARTS,
           frame_shell=None, training_names=None, rotate=False, desktop=(1280, 720)):
     """site: the local site directory, or None with live=<deployed URL ending in />, which reads release.json from there.
@@ -1982,6 +2036,8 @@ def check(site, out, binary, sandbox=True, record=False, play_seconds=900, live=
         url = f'http://127.0.0.1:{server.server_port}' + BASE
     play_release = release['experiences'].get('play')
     results, metrics = [], {}
+    if os.environ.get('GITHUB_ACTIONS'):
+        render_probe(binary, sandbox)
 
     def record_check(name, ok, **detail):
         results.append({'check': name, 'ok': bool(ok), **detail})
