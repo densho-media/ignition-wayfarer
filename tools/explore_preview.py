@@ -83,10 +83,7 @@ def walk_files(site):
     play = site / 'play/play.json'
     if not play.exists():
         return []
-    entry = json.loads(play.read_text())['entry']
-    stem = entry.rsplit('.', 1)[0]
-    engine = [p for p in (site / 'play').glob('engine-*') if p.suffix in ('.js', '.wasm')]
-    return sorted([play, site / 'play' / entry, site / 'play' / f'{stem}.pck', *engine])
+    return sorted([play, *(site / 'play' / f for f in json.loads(play.read_text())['loads']['interior'])])
 
 
 def view_files(site, glb_file):

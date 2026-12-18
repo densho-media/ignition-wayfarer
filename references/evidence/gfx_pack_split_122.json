@@ -1,0 +1,490 @@
+{
+ "task": "#122 (C5 of program #114): the #116 pack split in production (D1 of #120), EVA and drone resources on demand, no prefetch",
+ "pinned": {
+  "commit": "main 872ac29 + this change",
+  "geometry_diff": "quick pipeline against baseline_ech_low_tabs_111: changed 0, added 0, removed 0",
+  "godot": "4.7.2 web_nothreads_release",
+  "builds": "one pipeline run and one character build; the one-pack build is web_play.SPLIT_PACKS = False, the code-fix build adds one GDScript constant"
+ },
+ "evidence_classes": {
+  "bytes": "MEASURED (gzip -6 computed; Pages serves .pck and .wasm gzip-compressed, #120)",
+  "times_memory": "EMU + SW: Chromium phone emulation 844x390 DPR 3 touch, SwiftShader, loopback server with max-age=600 (lab/studies/progressive-delivery/serve.py, path_bench.mjs); medians of 3 (drone, code fix 2); relative only",
+  "network_time": "ESTIMATE at 12 Mbit/s (typical 4G, #85 profile)",
+  "hardware": "PENDING (HW): #120 H3, H7"
+ },
+ "performance": {
+  "first_control_gzip_mb": {
+   "interior": {
+    "one_pack": 47.53,
+    "split": 39.03
+   },
+   "exterior": {
+    "one_pack": 47.53,
+    "split": 43.75
+   }
+  },
+  "first_control_raw_mb": {
+   "interior": {
+    "one_pack": 82.9,
+    "split": 74.23
+   },
+   "exterior": {
+    "one_pack": 82.9,
+    "split": 78.99
+   }
+  },
+  "first_outside_from_walk": {
+   "downloads_gzip_mb": 8.5,
+   "one_pack": {
+    "engine_s": 6.43,
+    "ready_s": 3.52,
+    "control_s": 6.88,
+    "wire_to_control_mb": 83.07,
+    "wire_total_mb": 83.07,
+    "outside_s": 4.08,
+    "outside_wire_mb": 0.0,
+    "outside_control_s": 12.64,
+    "drone_control_s": 4.01,
+    "pss_at_control_mb": 999.0,
+    "pss_drone_mb": 1101.5,
+    "files_downloaded": [
+     "engine-d85698ef7ee6.js",
+     "engine-d85698ef7ee6.wasm",
+     "release.json",
+     "walk-de9c6fd91e60.pck"
+    ]
+   },
+   "split": {
+    "engine_s": 7.84,
+    "ready_s": 4.16,
+    "control_s": 8.45,
+    "wire_to_control_mb": 74.41,
+    "wire_total_mb": 83.08,
+    "outside_s": 8.5,
+    "outside_wire_mb": 8.67,
+    "outside_control_s": 18.35,
+    "drone_control_s": 7.08,
+    "pss_at_control_mb": 1006.5,
+    "pss_drone_mb": 1142.0,
+    "files_downloaded": [
+     "engine-d85698ef7ee6.js",
+     "engine-d85698ef7ee6.wasm",
+     "interior-4e6181bf730d.pck",
+     "release.json",
+     "ship-487851c9f5e8.pck",
+     "walk-2cf9aa1c47fd.pck"
+    ],
+    "packs": [
+     [
+      "interior",
+      "with the engine"
+     ],
+     [
+      "ship",
+      "with the engine"
+     ],
+     [
+      "eva",
+      "on request"
+     ]
+    ]
+   }
+  },
+  "code_fix_revisit": {
+   "renamed": "only the core pack and its page (walk-<hash>); ship, interior and eva pack names unchanged",
+   "wire_raw_mb": 6.13,
+   "files": [
+    "walk-f256d3e5da87.pck"
+   ],
+   "one_pack_equivalent_raw_mb": 43.09
+  },
+  "paths": {
+   "one-interior": {
+    "runs": 3,
+    "errors": [],
+    "console_errors": 0,
+    "cold": {
+     "engine_s": 7.05,
+     "ready_s": 4.02,
+     "control_s": 7.5,
+     "wire_to_control_mb": 82.9,
+     "wire_total_mb": 82.9,
+     "pss_at_control_mb": 1020,
+     "files_downloaded": [
+      "engine-d85698ef7ee6.js",
+      "engine-d85698ef7ee6.wasm",
+      "release.json",
+      "walk-de9c6fd91e60.pck"
+     ]
+    },
+    "repeat": {
+     "engine_s": 6.02,
+     "ready_s": 2.18,
+     "control_s": 6.67,
+     "wire_to_control_mb": 0,
+     "wire_total_mb": 0,
+     "pss_at_control_mb": 1000
+    }
+   },
+   "split-interior": {
+    "runs": 3,
+    "errors": [],
+    "console_errors": 0,
+    "cold": {
+     "engine_s": 7.15,
+     "ready_s": 4.05,
+     "control_s": 7.81,
+     "wire_to_control_mb": 74.41,
+     "wire_total_mb": 74.41,
+     "pss_at_control_mb": 1000,
+     "files_downloaded": [
+      "engine-d85698ef7ee6.js",
+      "engine-d85698ef7ee6.wasm",
+      "interior-4e6181bf730d.pck",
+      "release.json",
+      "ship-487851c9f5e8.pck",
+      "walk-2cf9aa1c47fd.pck"
+     ],
+     "packs": [
+      [
+       "interior",
+       "with the engine"
+      ],
+      [
+       "ship",
+       "with the engine"
+      ]
+     ]
+    },
+    "repeat": {
+     "engine_s": 5.99,
+     "ready_s": 2.67,
+     "control_s": 6.6,
+     "wire_to_control_mb": 0,
+     "wire_total_mb": 0,
+     "pss_at_control_mb": 1030,
+     "packs": [
+      [
+       "interior",
+       "with the engine"
+      ],
+      [
+       "ship",
+       "with the engine"
+      ]
+     ]
+    }
+   },
+   "one-exterior": {
+    "runs": 3,
+    "errors": [],
+    "console_errors": 0,
+    "cold": {
+     "engine_s": 5.88,
+     "ready_s": 3.47,
+     "control_s": 6.28,
+     "wire_to_control_mb": 83.07,
+     "wire_total_mb": 83.07,
+     "pss_at_control_mb": 1078,
+     "files_downloaded": [
+      "engine-d85698ef7ee6.js",
+      "engine-d85698ef7ee6.wasm",
+      "release.json",
+      "walk-de9c6fd91e60.pck"
+     ]
+    },
+    "repeat": {
+     "engine_s": 6.45,
+     "ready_s": 2.66,
+     "control_s": 7.05,
+     "wire_to_control_mb": 0,
+     "wire_total_mb": 0,
+     "pss_at_control_mb": 1062
+    }
+   },
+   "split-exterior": {
+    "runs": 3,
+    "errors": [],
+    "console_errors": 0,
+    "cold": {
+     "engine_s": 5.87,
+     "ready_s": 3.42,
+     "control_s": 6.25,
+     "wire_to_control_mb": 79.17,
+     "wire_total_mb": 79.17,
+     "pss_at_control_mb": 1066,
+     "files_downloaded": [
+      "engine-d85698ef7ee6.js",
+      "engine-d85698ef7ee6.wasm",
+      "eva-747a8eb37264.pck",
+      "release.json",
+      "ship-487851c9f5e8.pck",
+      "walk-2cf9aa1c47fd.pck"
+     ],
+     "packs": [
+      [
+       "eva",
+       "with the engine"
+      ],
+      [
+       "ship",
+       "with the engine"
+      ]
+     ]
+    },
+    "repeat": {
+     "engine_s": 6.18,
+     "ready_s": 2.7,
+     "control_s": 6.79,
+     "wire_to_control_mb": 0,
+     "wire_total_mb": 0,
+     "pss_at_control_mb": 1103,
+     "packs": [
+      [
+       "eva",
+       "with the engine"
+      ],
+      [
+       "ship",
+       "with the engine"
+      ]
+     ]
+    }
+   },
+   "one-drone": {
+    "runs": 2,
+    "errors": [],
+    "console_errors": 0,
+    "cold": {
+     "engine_s": 6.43,
+     "ready_s": 3.52,
+     "control_s": 6.88,
+     "wire_to_control_mb": 83.07,
+     "wire_total_mb": 83.07,
+     "outside_s": 4.08,
+     "outside_wire_mb": 0.0,
+     "outside_control_s": 12.64,
+     "drone_control_s": 4.01,
+     "pss_at_control_mb": 999.0,
+     "pss_drone_mb": 1101.5,
+     "files_downloaded": [
+      "engine-d85698ef7ee6.js",
+      "engine-d85698ef7ee6.wasm",
+      "release.json",
+      "walk-de9c6fd91e60.pck"
+     ]
+    },
+    "repeat": {
+     "engine_s": 6.86,
+     "ready_s": 3.4,
+     "control_s": 7.47,
+     "wire_to_control_mb": 0.0,
+     "wire_total_mb": 0.0,
+     "outside_s": 4.67,
+     "outside_wire_mb": 0.0,
+     "outside_control_s": 12.71,
+     "drone_control_s": 6.95,
+     "pss_at_control_mb": 966.5,
+     "pss_drone_mb": 1044.5
+    }
+   },
+   "split-drone": {
+    "runs": 2,
+    "errors": [],
+    "console_errors": 0,
+    "cold": {
+     "engine_s": 7.84,
+     "ready_s": 4.16,
+     "control_s": 8.45,
+     "wire_to_control_mb": 74.41,
+     "wire_total_mb": 83.08,
+     "outside_s": 8.5,
+     "outside_wire_mb": 8.67,
+     "outside_control_s": 18.35,
+     "drone_control_s": 7.08,
+     "pss_at_control_mb": 1006.5,
+     "pss_drone_mb": 1142.0,
+     "files_downloaded": [
+      "engine-d85698ef7ee6.js",
+      "engine-d85698ef7ee6.wasm",
+      "interior-4e6181bf730d.pck",
+      "release.json",
+      "ship-487851c9f5e8.pck",
+      "walk-2cf9aa1c47fd.pck"
+     ],
+     "packs": [
+      [
+       "interior",
+       "with the engine"
+      ],
+      [
+       "ship",
+       "with the engine"
+      ],
+      [
+       "eva",
+       "on request"
+      ]
+     ]
+    },
+    "repeat": {
+     "engine_s": 8.53,
+     "ready_s": 4.41,
+     "control_s": 9.28,
+     "wire_to_control_mb": 0.0,
+     "wire_total_mb": 0.0,
+     "outside_s": 7.86,
+     "outside_wire_mb": 0.0,
+     "outside_control_s": 16.44,
+     "drone_control_s": 9.79,
+     "pss_at_control_mb": 967.5,
+     "pss_drone_mb": 1098.0,
+     "packs": [
+      [
+       "interior",
+       "with the engine"
+      ],
+      [
+       "ship",
+       "with the engine"
+      ],
+      [
+       "eva",
+       "on request"
+      ]
+     ]
+    }
+   },
+   "codefix-interior": {
+    "runs": 2,
+    "errors": [],
+    "console_errors": 0,
+    "cold": {
+     "engine_s": 8.09,
+     "ready_s": 4.49,
+     "control_s": 8.69,
+     "wire_to_control_mb": 74.32,
+     "wire_total_mb": 74.32,
+     "pss_at_control_mb": 1007.5,
+     "files_downloaded": [
+      "engine-d85698ef7ee6.js",
+      "engine-d85698ef7ee6.wasm",
+      "interior-4e6181bf730d.pck",
+      "release.json",
+      "ship-487851c9f5e8.pck",
+      "walk-2cf9aa1c47fd.pck"
+     ],
+     "packs": [
+      [
+       "interior",
+       "with the engine"
+      ],
+      [
+       "ship",
+       "with the engine"
+      ]
+     ]
+    },
+    "repeat": {
+     "engine_s": 8.21,
+     "ready_s": 4.0,
+     "control_s": 8.82,
+     "wire_to_control_mb": 6.13,
+     "wire_total_mb": 6.13,
+     "pss_at_control_mb": 974.0,
+     "files_downloaded": [
+      "walk-f256d3e5da87.pck"
+     ],
+     "packs": [
+      [
+       "interior",
+       "with the engine"
+      ],
+      [
+       "ship",
+       "with the engine"
+      ]
+     ]
+    }
+   }
+  }
+ },
+ "visual_parity": {
+  "method": "cold-visit still at touch control, one-pack against split, same run index",
+  "stills": {
+   "interior": [
+    {
+     "run": 1,
+     "mean_abs_of_255": 2.36,
+     "share_over_16": 0.0346
+    },
+    {
+     "run": 2,
+     "mean_abs_of_255": 0.009,
+     "share_over_16": 0.0
+    },
+    {
+     "run": 3,
+     "mean_abs_of_255": 0.012,
+     "share_over_16": 0.0
+    }
+   ],
+   "exterior": [
+    {
+     "run": 1,
+     "mean_abs_of_255": 2.957,
+     "share_over_16": 0.0166
+    },
+    {
+     "run": 2,
+     "mean_abs_of_255": 0.034,
+     "share_over_16": 0.0006
+    },
+    {
+     "run": 3,
+     "mean_abs_of_255": 0.131,
+     "share_over_16": 0.0014
+    }
+   ],
+   "drone": [
+    {
+     "run": 1,
+     "mean_abs_of_255": 1.375,
+     "share_over_16": 0.0339
+    },
+    {
+     "run": 2,
+     "mean_abs_of_255": 0.811,
+     "share_over_16": 0.0168
+    }
+   ]
+  },
+  "note": "run 1 interior and exterior differ by page timing only (exterior: the ship clock reads 00:04 against 00:05 and the Full screen button had not appeared yet); the scenes, HUD and IDs match"
+ },
+ "identity": {
+  "imported_resources": "every .godot/imported file in the four packs is byte-identical to the build's own import (33 of 33); no file in two packs; the one-pack and split packages hold the same 194 paths plus res://generated/packs.json",
+  "not_byte_reproducible": "Godot 4.7 imports write random node IDs into imported scenes, so two builds of the same inputs differ in bytes; packs are therefore named by their input key (sources, import settings, Godot version), not their bytes"
+ },
+ "native_checks_on_split": {
+  "with_packs": {
+   "walk": "PASS",
+   "locomotion": "PASS",
+   "worker": "PASS",
+   "inspection": "PASS",
+   "flight": "PASS",
+   "eva_ops": "PASS",
+   "warnings_or_errors": 0,
+   "packs_mounted_each": 3
+  },
+  "control_without_packs": {
+   "walk": "FAIL",
+   "eva_ops": "FAIL"
+  }
+ },
+ "memory": "tab PSS at control within 5 % of the one-pack build on every path (EMU + SW); M1 (freeing page-side copies) has nothing to free: the preloaded packs are released by the engine loader after start and a fetched pack buffer is dropped after copyToFS, while the mounted pack must stay in the engine file system",
+ "limitations": [
+  "no phone, GPU or real network: every time and memory figure is EMU + SW on loopback; network seconds are ESTIMATE",
+  "packs stay mounted for the session (nothing evicted)",
+  "the first Outside from the walk waits for the 8.5 MB gzip suit-and-drone pack (no prefetch, owner direction on #122)"
+ ]
+}

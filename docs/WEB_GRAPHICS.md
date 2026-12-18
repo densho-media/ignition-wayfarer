@@ -42,7 +42,7 @@ Drive workbooks → data/wayfarer_3d.toml → shared formulas (src/wayfarer/*.py
 | | Explore Ship (engineering viewer) | Explore Interior (walk, EXC-001) | Explore Exterior (EVA Operations) |
 | --- | --- | --- | --- |
 | Code | `web/viewer/viewer.js`, `appearance.js`, `inspect.js`, `shield.js` | `godot/scenes/excursion.tscn`, `scripts/excursion/` | `godot/scenes/eva_ops.tscn`, `scripts/eva/` |
-| Asset | `model/wayfarer-<hash>.glb`, Draco, COAST | `walk-<hash>.pck` (DOCKED scene), shared by both Godot experiences | same pack |
+| Asset | `model/wayfarer-<hash>.glb`, Draco, COAST | core `walk-<hash>.pck` (scripts, scenes, data) and the resource packs `ship-<key>.pck` (DOCKED scene) and `interior-<key>.pck` (the walk's character), downloaded with the engine (#122) | the same core and ship pack and `eva-<key>.pck` (suit and drone); a switch from the other experience downloads only its missing pack |
 | Renderer | WebGL 2, `antialias`, `logarithmicDepthBuffer`, `stencil`; pixel ratio `min(devicePixelRatio, 2)`; ACES filmic; RoomEnvironment PMREM at 0.35 + hemisphere + two directional lights; no shadows; render on demand (`RENDER_BUDGET`, §7) | `gl_compatibility`, MSAA 3D ×2; AgX tonemap; colour ambient 0.18; one OmniLight per manifest emitter, the 16 nearest within 14 m on (checked every 0.25 s); a dim inspection key light | same project settings; colour ambient 0.6; a key and a fill DirectionalLight; no shadows set |
 | Materials | the exported glTF PBR factors (no image textures in the ship exports); presentation overrides: ghost, hologram, engine holo, outlines (stencil-limited layers) | the exported factors, the Phase 4 runtime grammar (`look.exterior.grammar`), the fractal-shield shader | same |
 | Existing optimizations | Draco; content-named files; click-to-load isolation; context release on `pagehide`; render on demand (a still page draws one frame per 2 s); one ghost layer and ≤ 2 hologram layers per pixel by stencil; engine edges made once per geometry and disposed; always-on `stats` and `?diag` | RT-005 shared meshes (2,740 meshes for 3,989 nodes, Phase 4 S11); production-layer visibility ranges (28 m interior, per-tier exterior, `production_layer.gd`); nearest-16 lamp culling; touch-first 3-D resolution `RENDER_DENSITY` 1.25 with an adaptive 0.35–1.0 scale in a 24–45 fps band (`wf_touch.gd`); S3TC/BPTC desktop texture compression in the web export | same pack and touch scale |
@@ -286,14 +286,14 @@ Kept results go to `references/evidence/gfx_<task>.json` with the evidence class
 - GitHub Pages: static files, relative paths, no headers, ≤ 100 MB per file, ≤ 1 GB site, content-named assets.
 - Godot: 4.7.2 standard build, Compatibility renderer, single-threaded web export, official templates (no custom engine build).
 - three.js 0.170.0 pinned in `web_export.py`; an upgrade is its own task with the browser check.
-- Every experience loads only its own files (the start page loads four: page, stylesheet, `wos.js`, release record); the Godot experiences share one engine and one pack.
+- Every experience loads only its own files (the start page loads four: page, stylesheet, `wos.js`, release record); the Godot experiences share one engine, one core pack and the ship pack, and each downloads only its own character pack (#122).
 - Deterministic, reproducible exports; `godot/generated/` and `.godot/` are never edited; CI gates unchanged.
 
 ## 11. Proven, experimental, incompatible
 
 | Proven here (built and checked) | Experimental (needs a task and evidence) | Incompatible with the current renderer or hosting |
 | --- | --- | --- |
-| Draco GLB; content naming; click-to-load isolation; viewer render on demand; a Cycles equirectangular panorama of the saved interior as a three.js background (The Burn station: 24 kB WebP, one cube conversion at load, no per-frame cost); instanced engine parts with per-part state textures and scissor split views (ignition page); procedural shader impact plates and timeline-driven particle clouds (dust page); context release; RT-005 mesh sharing; production-layer visibility ranges; nearest-lamp culling; touch 3-D scale; stencil-limited ghost/hologram layers; S3TC desktop textures | viewer DPR policy, reverse-Z; instancing/batching; LightmapGI bake and web rendering; reflection probes; SSAO on WebGL; normal/roughness maps and trim sheets; decals for wear; render LODs; quality profiles; meshopt/KTX2 | in Godot Compatibility: VoxelGI, SDFGI, SSIL, SSR, volumetric fog, TAA, FSR2, FXAA, SMAA, DOF, HDR output, compute; on Pages: threaded Godot (COOP/COEP), custom headers; any WebGPU-only path as production |
+| Draco GLB; content naming; click-to-load isolation; split Godot packs (core, ship and per-experience character packs named by input, a later experience's pack downloaded on its first switch, #122, `references/evidence/gfx_pack_split_122.json`); viewer render on demand; a Cycles equirectangular panorama of the saved interior as a three.js background (The Burn station: 24 kB WebP, one cube conversion at load, no per-frame cost); instanced engine parts with per-part state textures and scissor split views (ignition page); procedural shader impact plates and timeline-driven particle clouds (dust page); context release; RT-005 mesh sharing; production-layer visibility ranges; nearest-lamp culling; touch 3-D scale; stencil-limited ghost/hologram layers; S3TC desktop textures | viewer DPR policy, reverse-Z; instancing/batching; LightmapGI bake and web rendering; reflection probes; SSAO on WebGL; normal/roughness maps and trim sheets; decals for wear; render LODs; quality profiles; meshopt/KTX2 | in Godot Compatibility: VoxelGI, SDFGI, SSIL, SSR, volumetric fog, TAA, FSR2, FXAA, SMAA, DOF, HDR output, compute; on Pages: threaded Godot (COOP/COEP), custom headers; any WebGPU-only path as production |
 
 ## 12. Known bottlenecks and open evidence
 
@@ -302,7 +302,9 @@ Kept results go to `references/evidence/gfx_<task>.json` with the evidence class
 - **Viewer:** 5,374 draw calls (FPS V1.1, SW measurement 2026-11-19; 5,241 earlier); log depth on every fragment; DPR up to 2; download at 97.5 % of budget.
 - **Godot:** lights beyond 8 per mesh are dropped; LDR buffer; no baked light or probes yet; single-threaded physics plus rendering;
   `profile_views.gd` covers the walk only; no frame-time readout in the web build.
-- **Delivery:** engine wasm 39.5 MB (10 MB gzip), pack 23 MB (2026-10-22 numbers; current sizes in each `release.json`).
+- **Delivery:** engine wasm 39.5 MB (10 MB gzip); since #122 a core pack (6.1 MB) and the ship (24.4 MB), walk (3.9 MB) and suit-and-drone
+  (8.7 MB) packs: 39.0 MB gzip before the walk's first control, 43.7 MB before EVA's (47.5 MB as one pack), a code fix 6.1 MB for a
+  returning visitor; the first Outside from the walk waits for 8.5 MB gzip (no prefetch). Current sizes in each `release.json`.
 - **Coverage:** Firefox, Safari, Android and iOS untested.
 
 ## 13. Roadmap and acceptance

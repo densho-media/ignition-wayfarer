@@ -137,8 +137,9 @@ func switch(to: String) -> void:
 	_locator = Callable()
 	_index.clear()
 	WfWebPage.scene(to)
-	# deferred: a switch arrives inside the old scene's input handler, which still marks the event handled after this returns
-	get_tree().change_scene_to_file.call_deferred(SCENES[to])
+	# deferred: a switch arrives inside the old scene's input handler, which still marks the event handled after this returns;
+	# in the split Web package the scene opens once its resource packs are mounted (WfPacks)
+	WfPacks.switch_to(SCENES[to], to)
 
 ## The line a perspective shows on arrival: the shared clock and the part the visitor came from, by its export ID.
 func arrival_line() -> String:

@@ -13,7 +13,8 @@ Without that directory the experiences show their CHARACTER MISSING labels and t
 export_presets.cfg is written; the project's godot/ and godot/generated/ are never touched. It then runs the native checks
 side by side in the same workspace (the walk's is the native reference for this package; a non-release build may reuse an earlier
 all-PASS verdict for the same input key), exports Web (no threads: no COOP/COEP headers needed) and, optionally, a native Linux
-build of the same package.
+build of the same package. With SPLIT_PACKS (#122) the Web package is a core pack and resource packs (`export_packs`): the page
+downloads the start experience's packs with the engine and another experience's on its first switch (godot/scripts/packs.gd).
 
 The play record carries an input key (`input_key`: the staged files with the manifests' commit fields left out, the shell, this
 module and the pinned Godot), shown on the status page.
@@ -35,6 +36,7 @@ from typing import Callable, NamedTuple
 import urllib.request
 import zipfile
 
+import godot_pck
 import pipeline
 
 GODOT = {'version': '4.7.2', 'tag': '4.7.2-stable', 'version_line': '4.7.2.stable.official.ed1daf0bf',
@@ -57,15 +59,23 @@ LOCO_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--chec
 WORKER_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-worker']   # WF-6 (#90): habitat to microgravity
 INSPECTION_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '90000', '--', '--check-inspection']   # WF-7 (#91): suit and drone
 FLIGHT_CHECK = ['--fixed-fps', '60', 'res://scenes/helm.tscn', '--quit-after', '90000', '--', '--check-flight']   # WF-9 (#93): fly while exploring
-PRESETS = '''[preset.0]
+SPLIT_PACKS = True                # #122: the Web package as a core pack and resource packs named by their inputs; False builds one pack
+# The resource packs and the experiences that need them (godot/scripts/packs.gd mounts them; the shell downloads them).
+PACK_NEEDS = {'interior': ['ship', 'interior'], 'exterior': ['ship', 'eva'], 'helm': ['ship']}
+PACK_INDEX = 'generated/packs.json'
+SHELL_PACKS = 'const WAYFARER_PACKS = {"files": {}, "needs": {}};'
+INTERIOR_CHARACTERS = ('newcomer',)
+EVA_CHARACTERS = ('eva_',)
+WEB_PRESET = '''[preset.{index}]
 
-name="Web"
+name="{name}"
 platform="Web"
-runnable=true
+runnable={runnable}
 dedicated_server=false
 custom_features=""
-export_filter="all_resources"
-include_filter="generated/*.json, generated/characters/*.json"
+export_filter="{export_filter}"
+export_files=PackedStringArray({export_files})
+include_filter="{include_filter}"
 exclude_filter=""
 export_path=""
 encryption_include_filters=""
@@ -73,23 +83,25 @@ encryption_exclude_filters=""
 encrypt_pck=false
 encrypt_directory=false
 
-[preset.0.options]
+[preset.{index}.options]
 
 custom_template/debug=""
-custom_template/release="{web}"
+custom_template/release="{{web}}"
 variant/extensions_support=false
 variant/thread_support=false
 vram_texture_compression/for_desktop=true
 vram_texture_compression/for_mobile=false
 html/export_icon=false
-html/custom_html_shell="{shell}"
+html/custom_html_shell="{{shell}}"
 html/head_include=""
 html/canvas_resize_policy=2
 html/focus_canvas_on_start=true
 html/experimental_virtual_keyboard=false
 progressive_web_app/enabled=false
 
-[preset.1]
+'''
+DATA_FILES = 'generated/*.json, generated/characters/*.json'
+LINUX_PRESET = '''[preset.{index}]
 
 name="Linux"
 platform="Linux"
@@ -97,7 +109,7 @@ runnable=false
 dedicated_server=false
 custom_features=""
 export_filter="all_resources"
-include_filter="generated/*.json, generated/characters/*.json"
+include_filter="{include_filter}"
 exclude_filter=""
 export_path=""
 encryption_include_filters=""
@@ -105,16 +117,78 @@ encryption_exclude_filters=""
 encrypt_pck=false
 encrypt_directory=false
 
-[preset.1.options]
+[preset.{index}.options]
 
 custom_template/debug=""
-custom_template/release="{linux}"
+custom_template/release="{{linux}}"
 debug/export_console_wrapper=0
 binary_format/embed_pck=false
 binary_format/architecture="x86_64"
 texture_format/s3tc_bptc=true
 texture_format/etc2_astc=false
 '''
+
+
+def export_presets(tools, shell, packs=None):
+    """export_presets.cfg: "Web" (the whole package, or with `packs` {name: [res:// files]} the core without them), "Linux" (always
+    the whole package) and one "pack-<name>" per resource pack."""
+    heavy = [f for files in (packs or {}).values() for f in files]
+    listed = lambda files: ', '.join(f'"{f}"' for f in files)
+    text = WEB_PRESET.format(index=0, name='Web', runnable='true', export_filter='exclude' if packs else 'all_resources',
+                             export_files=listed(heavy), include_filter=DATA_FILES)
+    text += LINUX_PRESET.format(index=1, include_filter=DATA_FILES)
+    for i, (name, files) in enumerate((packs or {}).items(), start=2):
+        text += '\n' + WEB_PRESET.format(index=i, name=f'pack-{name}', runnable='false', export_filter='resources',
+                                         export_files=listed(files), include_filter='')
+    return text.format(web=tools['web'], linux=tools['linux'], shell=shell)
+
+
+def pack_resources(project):
+    """{pack: [res:// files]}: the imported ship, the walk's character and the spacewalk's suit and drone (glTF and textures)."""
+    characters = project / 'generated/characters'
+    found = sorted(p for p in characters.iterdir() if p.suffix in ('.glb', '.png', '.jpg')) if characters.exists() else []
+    res = lambda p: 'res://' + p.relative_to(project).as_posix()
+    return {'ship': ['res://generated/wayfarer_docked.glb'],
+            'interior': [res(p) for p in found if p.name.startswith(INTERIOR_CHARACTERS)],
+            'eva': [res(p) for p in found if p.name.startswith(EVA_CHARACTERS)]}
+
+
+def resource_uids(project, resources):
+    """{uid://...: res:// path} of resources from their .import files: the core's UID cache lacks a pack's resources, so WfPacks
+    registers them when it mounts the pack."""
+    out = {}
+    for r in resources:
+        found = re.search(r'^uid="(uid://[^"]+)"', (project / (r[len('res://'):] + '.import')).read_text(), re.M)
+        if found:
+            out[found.group(1)] = r
+    return out
+
+
+def pack_input_key(project, resources, tools):
+    """SHA-256 over what decides a resource pack: each resource's source bytes and import settings, and the pinned Godot. A pack is
+    named by this key, not by its bytes, because Godot's import writes random node IDs into imported scenes: the same inputs give
+    interchangeable packs whose bytes differ, and a returning visitor keeps the cached one."""
+    h = hashlib.sha256(tools['version'].encode())
+    for r in sorted(resources):
+        rel = r[len('res://'):]
+        h.update(f'{rel}\0{sha(project / rel)}\0{hashlib.sha256((project / (rel + ".import")).read_bytes()).hexdigest()}\n'.encode())
+    return h.hexdigest()
+
+
+def export_packs(godot, project, export, step, tools):
+    """Export each resource pack, keep only its own imported files and name it by its input key; writes the index the core pack
+    carries (res://generated/packs.json). Returns {name: site file name}."""
+    packs = {name: resources for name, resources in pack_resources(project).items() if resources}
+    index = {'packs': {}, 'needs': {x: [n for n in needs if n in packs] for x, needs in PACK_NEEDS.items()}}
+    for name, resources in packs.items():
+        raw = export / f'pack-{name}.pck'
+        step(f'export-pack-{name}', [godot, '--headless', '--path', str(project), '--export-pack', f'pack-{name}', str(raw)])
+        godot_pck.repack(raw)
+        file = f'{name}-{pack_input_key(project, resources, tools)[:12]}.pck'
+        raw.rename(export / file)
+        index['packs'][name] = {'file': file, 'bytes': (export / file).stat().st_size, 'uids': resource_uids(project, resources)}
+    (project / PACK_INDEX).write_text(json.dumps(index, indent=1, sort_keys=True) + '\n')
+    return {name: p['file'] for name, p in index['packs'].items()}
 
 
 def sha(path, algorithm='sha256'):
@@ -391,13 +465,13 @@ def build(root, run_dir, out, identity, native=False, native_check=True, charact
         reduced.append('characters not packaged: the experiences show CHARACTER MISSING (python3 tools/workflow.py play-characters)')
     if f'run/main_scene="{SCENE}"' not in (project / 'project.godot').read_text():
         raise ValueError(f'project.godot: run/main_scene is not {SCENE}')
-    (project / 'export_presets.cfg').write_text(PRESETS.format(web=tools['web'], linux=tools['linux'],
-                                                               shell=root / 'web/play/shell.html'))
     key = input_key(project, tools, root / 'web/play/shell.html')
     godot = str(tools['editor'])
     log = step('import', [godot, '--headless', '--path', str(project), '--editor', '--import'])
     if 'ERROR:' in log.read_text(errors='replace'):
         raise RuntimeError(f'play import reported errors: {pipeline.failure_tail(log)}')
+    split = pack_resources(project) if SPLIT_PACKS else None      # after the import, which extracts the characters' textures
+    (project / 'export_presets.cfg').write_text(export_presets(tools, root / 'web/play/shell.html', split))
     native_ref = None
     if native_check:
         native_ref = verified_checks(key) if reuse else None
@@ -405,10 +479,14 @@ def build(root, run_dir, out, identity, native=False, native_check=True, charact
             native_ref = native_checks(godot, project, run_dir, root, tools, characters)
             if reuse:
                 remember_checks(key, native_ref)
+    packs = {}
+    if split:
+        (work / 'packs').mkdir()
+        packs = export_packs(godot, project, work / 'packs', step, tools)
     export = work / 'web'
     export.mkdir()
     step('export-web', [godot, '--headless', '--path', str(project), '--export-release', 'Web', str(export / 'wayfarer.html')])
-    files = content_named(export, out)
+    files = content_named(export, out, {name: work / 'packs' / file for name, file in packs.items()})
     for name in LICENSES:
         shutil.copy2(CACHE / name, out / f'GODOT_{name}')
     native_zip = None
@@ -424,9 +502,11 @@ def build(root, run_dir, out, identity, native=False, native_check=True, charact
             for p in sorted(linux.iterdir()):
                 z.write(p, f'wayfarer-walk/{p.name}')
     sizes = {k: (out / v).stat().st_size for k, v in files.items()}
-    if sizes['pck'] > PCK_LIMIT or sizes['wasm'] > PCK_LIMIT:
+    if any(b > PCK_LIMIT for b in sizes.values()):
         raise ValueError(f'play files over the Pages limit: {sizes}')
-    return {'entry': files['html'], 'files': files, 'bytes': sizes, 'godot': tools['version'], 'templates': tools['templates'],
+    start = [files[k] for k in ('html', 'js', 'wasm', 'pck')]
+    loads = {x: start + [packs[n] for n in needs if n in packs] for x, needs in PACK_NEEDS.items()}
+    return {'entry': files['html'], 'files': files, 'bytes': sizes, 'loads': loads, 'godot': tools['version'], 'templates': tools['templates'],
             'variant': VARIANT, 'scene': SCENE,
             'package': sorted(p.name for p in generated.iterdir() if not p.name.endswith('.import')),
             'reduced_fidelity': reduced, 'characters': sorted(p.name for p in (generated / 'characters').iterdir()
@@ -439,9 +519,10 @@ VARIANT = 'web_nothreads_release (single-threaded, no GDExtension, WebGL 2 / Com
 REDUCED_FIDELITY = []
 
 
-def content_named(export, out):
+def content_named(export, out, packs=None):
     """Give the export content-unique names (Pages caches every file for 10 minutes, and the shell, engine and pack must come from
-    one export): engine-<hash>.{js,wasm,audio*.js} and walk-<hash>.{pck,html}. Returns {kind: site file name}."""
+    one export): engine-<hash>.{js,wasm,audio*.js} and walk-<hash>.{pck,html}; the resource packs `packs` ({name: path}, already
+    named by their inputs) are copied beside them and listed in the shell's WAYFARER_PACKS. Returns {kind: site file name}."""
     out.mkdir(parents=True, exist_ok=True)
     html = (export / 'wayfarer.html').read_text()
     engine = 'engine-' + hashlib.sha256((export / 'wayfarer.wasm').read_bytes() + (export / 'wayfarer.js').read_bytes()).hexdigest()[:12]
@@ -454,7 +535,14 @@ def content_named(export, out):
         raise ValueError(f'unexpected export config {data.get("executable")}, {data.get("mainPack")}')
     data['executable'], data['mainPack'] = engine, f'{pack}.pck'
     data['fileSizes'] = {f'{pack}.pck': (export / 'wayfarer.pck').stat().st_size, f'{engine}.wasm': (export / 'wayfarer.wasm').stat().st_size}
+    packs = packs or {}
+    data['fileSizes'].update({p.name: p.stat().st_size for p in packs.values()})
     html = html.replace(config.group(1), json.dumps(data, separators=(',', ':')))
+    if html.count(SHELL_PACKS) != 1:
+        raise ValueError('shell: the WAYFARER_PACKS line not found')
+    needs = {x: [n for n in names if n in packs] for x, names in PACK_NEEDS.items()} if packs else {}
+    html = html.replace(SHELL_PACKS, 'const WAYFARER_PACKS = ' + json.dumps(
+        {'files': {n: p.name for n, p in packs.items()}, 'needs': needs}, separators=(',', ':')) + ';')
     if html.count('<script src="wayfarer.js">') != 1:
         raise ValueError('shell: engine script tag not found')
     html = html.replace('<script src="wayfarer.js">', f'<script src="{engine}.js">')
@@ -466,6 +554,9 @@ def content_named(export, out):
         target = engine + worklet.name[len('wayfarer'):]
         shutil.copy2(worklet, out / target)
         files[worklet.name[len('wayfarer.'):-3]] = target
+    for name, path in packs.items():
+        shutil.copy2(path, out / path.name)
+        files[f'pack_{name}'] = path.name
     unknown = sorted(p.name for p in export.iterdir() if p.suffix not in ('.html', '.js', '.wasm', '.pck', '.png'))   # the unused splash
     if unknown:
         raise ValueError(f'unexpected export files {unknown}')
