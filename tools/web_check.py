@@ -85,13 +85,16 @@ class Site(http.server.SimpleHTTPRequestHandler):
         pass
 
 
-# Software WebGL backends Chrome can draw with in a headless CI VM. Both draw every frame on the CPU in real time; llvmpipe (Mesa's
-# multithreaded LLVM rasterizer, through ANGLE's EGL backend) needs the system's Mesa EGL, SwiftShader ships with Chrome.
+# Software WebGL backends Chrome can draw with in a headless CI VM. All draw every frame on the CPU in real time. Mesa's multithreaded
+# LLVM rasterizer is reached through ANGLE's EGL backend (llvmpipe, needs the system's Mesa EGL) or its Vulkan backend (lavapipe, needs
+# Mesa's Vulkan drivers); SwiftShader ships with Chrome. Each names its rasterizer in the WebGL renderer string.
 WEBGL_SWITCHES = {
     'llvmpipe': ('--use-gl=angle', '--use-angle=gl-egl'),
+    'lavapipe': ('--use-angle=vulkan', '--enable-features=Vulkan'),
     'swiftshader': ('--use-angle=swiftshader', '--enable-unsafe-swiftshader'),
 }
-WEBGL_PREFERENCE = ('llvmpipe', 'swiftshader')
+WEBGL_RASTERIZER = {'llvmpipe': 'llvmpipe', 'lavapipe': 'llvmpipe', 'swiftshader': 'swiftshader'}
+WEBGL_PREFERENCE = ('llvmpipe', 'lavapipe', 'swiftshader')
 WEBGL_RENDERER_JS = """(() => { const gl = document.createElement('canvas').getContext('webgl2'); if (!gl) return '';
   const d = gl.getExtension('WEBGL_debug_renderer_info'); return gl.getParameter(d ? d.UNMASKED_RENDERER_WEBGL : gl.RENDERER); })()"""
 webgl_backend = {}          # binary -> (backend, renderer string); filled by choose_webgl, empty means SwiftShader
@@ -108,14 +111,20 @@ def webgl_label(binary):
 
 def probe_webgl(binary, backend, sandbox):
     """The WebGL 2 renderer string Chrome reports with this backend's switches, '' when it draws no WebGL 2 there."""
-    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile, open(os.devnull, 'w') as log:
-        chrome = Chrome(binary, profile, log, sandbox, webgl=backend)
-        try:
-            return Page(chrome).js(WEBGL_RENDERER_JS, timeout=30) or ''
-        except (RuntimeError, TimeoutError):
-            return ''
-        finally:
-            chrome.close()
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
+        log_path = Path(profile) / 'chrome.log'
+        with open(log_path, 'w') as log:
+            chrome = Chrome(binary, profile, log, sandbox, webgl=backend)
+            try:
+                renderer = Page(chrome).js(WEBGL_RENDERER_JS, timeout=30) or ''
+            except (RuntimeError, TimeoutError):
+                renderer = ''
+            finally:
+                chrome.close()
+        if not renderer:
+            gpu = [line for line in log_path.read_text(errors='replace').splitlines() if re.search(r'gpu|egl|vulkan|angle|gl_', line, re.I)]
+            print(*(f'  {line[:240]}' for line in gpu[-6:]), sep='\n', flush=True)
+        return renderer
 
 
 def choose_webgl(binary, sandbox, wanted='auto'):
@@ -123,7 +132,7 @@ def choose_webgl(binary, sandbox, wanted='auto'):
     for backend in (WEBGL_PREFERENCE if wanted == 'auto' else (wanted,)):
         renderer = probe_webgl(binary, backend, sandbox)
         print(f'WebGL probe {backend}: {renderer or "no WebGL 2"}', flush=True)
-        if backend in renderer.lower():
+        if WEBGL_RASTERIZER[backend] in renderer.lower():
             webgl_backend[binary] = (backend, renderer)
             return webgl_backend[binary]
     raise RuntimeError(f'{binary}: no software WebGL 2 backend draws ({wanted})')
