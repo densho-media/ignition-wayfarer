@@ -1,0 +1,310 @@
+{
+ "schema": "wf-device-diagnostics/1",
+ "tool": "driver",
+ "label": "local chromium phone",
+ "notes": "",
+ "evidence_class": "EMU+SW",
+ "recorded": "2026-12-18T09:37:42.842Z",
+ "experience": "helm",
+ "url": "/ignition-wayfarer/play/walk-90fe5e4cfacf.html?arg=--&arg=--touch-probe#helm",
+ "settings": {
+  "touch_probe": true,
+  "seconds": 60,
+  "warm_up_s": 6,
+  "profile": "phone",
+  "cpu_throttle": 1,
+  "frame": "top",
+  "reached_control": true,
+  "dialog_answers": 0
+ },
+ "build": {
+  "site_root": "http://127.0.0.1:8772/ignition-wayfarer/",
+  "play": {
+   "entry": "walk-90fe5e4cfacf.html",
+   "godot": "4.7.2",
+   "git_revision": "acc819eaaea6c0953f0c551eec6067ef742aebf9",
+   "bytes": {
+    "html": 16311,
+    "js": 279815,
+    "wasm": 39514754,
+    "pck": 6123076,
+    "audio.position.worklet": 2973,
+    "audio.worklet": 7298,
+    "pack_ship": 24395184,
+    "pack_interior": 3909192,
+    "pack_eva": 8675512
+   }
+  },
+  "viewer": {
+   "git_revision": "acc819eaaea6c0953f0c551eec6067ef742aebf9",
+   "git_dirty": true,
+   "built_utc": "2026-12-18T08:58:43Z"
+  }
+ },
+ "device": {
+  "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.88 Safari/537.36",
+  "ua_data": {
+   "brands": [
+    {
+     "brand": "Chromium",
+     "version": "158"
+    },
+    {
+     "brand": "Not.A/Brand",
+     "version": "24"
+    },
+    {
+     "brand": "HeadlessChrome",
+     "version": "158"
+    }
+   ],
+   "fullVersionList": [
+    {
+     "brand": "Chromium",
+     "version": "158.0.8127.88"
+    },
+    {
+     "brand": "Not.A/Brand",
+     "version": "24.0.0.0"
+    },
+    {
+     "brand": "HeadlessChrome",
+     "version": "158.0.8127.88"
+    }
+   ],
+   "mobile": false,
+   "model": "",
+   "platform": "Linux",
+   "platformVersion": ""
+  },
+  "dpr": 3,
+  "screen_css": [
+   844,
+   390
+  ],
+  "viewport_css": [
+   844,
+   390
+  ],
+  "orientation": "landscape-primary",
+  "pointer": "coarse",
+  "cores": 4,
+  "device_memory_gb": 16,
+  "connection": {
+   "effective_type": "4g",
+   "downlink_mbps": 10,
+   "rtt_ms": 0,
+   "save_data": false
+  },
+  "webgpu_api": true,
+  "cross_origin_isolated": false,
+  "gl": {
+   "webgl2": true,
+   "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "vendor": "Google Inc. (Google)",
+   "max_texture_size": 8192
+  }
+ },
+ "cache": "warm",
+ "timeline_ms": {
+  "engine_running": 4930,
+  "scene_ready": 4930,
+  "control": 4930,
+  "measure_start": 12881,
+  "measure_end": 76417,
+  "installed": 19,
+  "wasm_response_end": 304,
+  "pck_response_end": 402
+ },
+ "setup_dialog_s": null,
+ "bytes": {
+  "by_kind": {
+   "js": {
+    "count": 1,
+    "transfer": 0,
+    "encoded": 68740,
+    "decoded": 279815,
+    "response_end_ms": 20
+   },
+   "pck": {
+    "count": 2,
+    "transfer": 0,
+    "encoded": 25060783,
+    "decoded": 30518260,
+    "response_end_ms": 402
+   },
+   "wasm": {
+    "count": 1,
+    "transfer": 0,
+    "encoded": 10114291,
+    "decoded": 39514754,
+    "response_end_ms": 304
+   },
+   "html": {
+    "count": 1,
+    "transfer": 0,
+    "encoded": 6271,
+    "decoded": 16311,
+    "response_end_ms": 2
+   }
+  },
+  "transfer_total": 0,
+  "transfer_before_control": 0,
+  "sizes_reported": true
+ },
+ "frames": {
+  "window_s": 63.5,
+  "measured": {
+   "frames": 140,
+   "p50_ms": 450,
+   "p95_ms": 533.4,
+   "p99_ms": 566.6,
+   "max_ms": 566.6,
+   "fps_mean": 2.2,
+   "long_frames": 140,
+   "hitches": 140
+  },
+  "windows": [
+   {
+    "t0_s": 0,
+    "stats": {
+     "frames": 20,
+     "p50_ms": 483.3,
+     "p95_ms": 550,
+     "p99_ms": 550,
+     "max_ms": 550,
+     "fps_mean": 2.07,
+     "long_frames": 20,
+     "hitches": 20
+    },
+    "wasm_heap": 161611776,
+    "js_heap_used": 43671509
+   },
+   {
+    "t0_s": 10,
+    "stats": {
+     "frames": 22,
+     "p50_ms": 466.6,
+     "p95_ms": 500,
+     "p99_ms": 533.4,
+     "max_ms": 533.4,
+     "fps_mean": 2.17,
+     "long_frames": 22,
+     "hitches": 22
+    },
+    "wasm_heap": 161611776,
+    "js_heap_used": 43860732
+   },
+   {
+    "t0_s": 20,
+    "stats": {
+     "frames": 21,
+     "p50_ms": 450,
+     "p95_ms": 533.3,
+     "p99_ms": 549.9,
+     "max_ms": 549.9,
+     "fps_mean": 2.14,
+     "long_frames": 21,
+     "hitches": 21
+    },
+    "wasm_heap": 161611776,
+    "js_heap_used": 44242024
+   },
+   {
+    "t0_s": 30,
+    "stats": {
+     "frames": 22,
+     "p50_ms": 466.6,
+     "p95_ms": 550.1,
+     "p99_ms": 566.6,
+     "max_ms": 566.6,
+     "fps_mean": 2.19,
+     "long_frames": 22,
+     "hitches": 22
+    },
+    "wasm_heap": 161611776,
+    "js_heap_used": 44123743
+   },
+   {
+    "t0_s": 40,
+    "stats": {
+     "frames": 23,
+     "p50_ms": 433.2,
+     "p95_ms": 500,
+     "p99_ms": 500.1,
+     "max_ms": 500.1,
+     "fps_mean": 2.29,
+     "long_frames": 23,
+     "hitches": 23
+    },
+    "wasm_heap": 161611776,
+    "js_heap_used": 44517020
+   },
+   {
+    "t0_s": 50,
+    "stats": {
+     "frames": 23,
+     "p50_ms": 433.3,
+     "p95_ms": 516.6,
+     "p99_ms": 566.6,
+     "max_ms": 566.6,
+     "fps_mean": 2.28,
+     "long_frames": 23,
+     "hitches": 23
+    },
+    "wasm_heap": 161611776,
+    "js_heap_used": 45166656
+   },
+   {
+    "t0_s": 60,
+    "stats": {
+     "frames": 9,
+     "p50_ms": 433.3,
+     "p95_ms": 450.1,
+     "p99_ms": 450.1,
+     "max_ms": 450.1,
+     "fps_mean": 2.4,
+     "long_frames": 9,
+     "hitches": 9
+    },
+    "wasm_heap": 161611776,
+    "js_heap_used": 45166656
+   }
+  ],
+  "drift": {
+   "windows": 7,
+   "p50_ratio": 0.9,
+   "p95_ratio": 0.82
+  }
+ },
+ "memory": {
+  "wasm_heap_hooked": true,
+  "wasm_heap_peak": 161611776,
+  "js_heap_used_peak": 75593964,
+  "js_heap": {
+   "used": 45559936,
+   "total": 46857344,
+   "limit": 4395630592
+  },
+  "samples": 15
+ },
+ "runtime": {
+  "engine_fps": 2,
+  "scale_3d": 0.35,
+  "perspective": "helm",
+  "blocked_by": "",
+  "play_start_ms": 3230
+ },
+ "extra": {
+  "wall_s": 78.536,
+  "pss_bytes": {
+   "browser": 45877248,
+   "zygote": 22080512,
+   "gpu-process": 418965504,
+   "utility": 47647744,
+   "renderer": 398962688
+  },
+  "pss_total": 933533696,
+  "requested_run": "warm"
+ }
+}

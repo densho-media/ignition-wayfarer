@@ -391,6 +391,7 @@ var touch_look := 1.0                # look speed factor (drag across the short 
 var touch_stick := "floating"        # floating: the stick centres where the thumb lands; fixed: a fixed base in the lower left
 var touch_controls := "auto"         # auto: shown while touch is the device in use; on: always; off: never
 var touch_intro_done := false
+var quality: Node                    # #124 graphics quality (wf_quality.gd), stored apart from this profile
 const TOUCH_LOOKS := [0.5, 0.75, 1.0, 1.5, 2.0]
 var virtual := {}                    # hold action id -> 0..1 from the touch stick (strength() takes the larger of it and the device's)
 var look_acc := Vector2.ZERO         # touch look not yet taken, radians (x yaw, y pitch; the sign of a mouse drag)
@@ -406,8 +407,11 @@ func _ready() -> void:
 	load_profile()
 	overlay = load("res://scripts/controls/control_overlay.gd").new()
 	add_child(overlay)
+	quality = load("res://scripts/controls/wf_quality.gd").new()
+	add_child(quality)
 	touch = load("res://scripts/controls/wf_touch.gd").new()
 	add_child(touch)
+	quality.restart()
 	Input.joy_connection_changed.connect(_on_joy)
 
 # ---- registry -----------------------------------------------------------------------------------------------------------------------

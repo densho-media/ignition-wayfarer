@@ -11,8 +11,8 @@ extends CanvasLayer
 ## MOB-002 (Explore Exterior) adds, all optional: turn: [left, right, up, down] hold ids for a second stick under the right thumb
 ## (the right thumb then turns; the "Right" utility button switches it to looking), menu: [[id, label]] behind a More button,
 ## help: [lines] for the help panel, and the role "hold" for a button held like a key (Up, Down, Brake).
-## On a touch-first device (coarse pointer, no fine pointer, or -- --touch) the 2-D interface is scaled to CSS pixels, a mobile 3-D
-## resolution is chosen and adapted to the frame rate, and a touch welcome replaces the keyboard first launch. Desktop is unchanged.
+## On a touch-first device (coarse pointer, no fine pointer, or -- --touch) the 2-D interface is scaled to CSS pixels, the 3-D
+## quality adapts to the frame time (wf_quality.gd, #124), and a touch welcome replaces the keyboard first launch. Desktop is unchanged.
 
 const STICK_R := 58.0          # UI px (CSS px on a phone): stick travel at full strength
 const KNOB_R := 26.0
@@ -26,13 +26,7 @@ const TAP_SLOP := 14.0         # a button press slid farther than this off the b
 const HELP := {"demo.autoplay": "Let the chapter's body actions run by themselves (a review aid).",
 	"ui.confirm": "The next chapter (Skip before its goal is reached).", "demo.pause": "Pause or resume the guided camera or chapter."}
 const MOUSE_AFTER_TOUCH_MS := 700   # a real mouse click this soon after a touch at the same place is the browser's echo of it
-# Mobile 3-D resolution (PROTOTYPE display budget, docs/wayfarer-mobile-controls-plan.md §8): rendered pixels per CSS pixel, the
-# bounds of the adaptive scale and the frame-rate band it keeps. Rendering only: no geometry, material or simulation input changes.
 const PAGE_ROW := Vector2(232.0, 58.0)    # the web page's Exit and Full screen buttons over the canvas (shell.html, top left)
-const RENDER_DENSITY := 1.25
-const SCALE_MIN := 0.35
-const FPS_LOW := 24.0
-const FPS_HIGH := 45.0
 
 var I: Node
 var primary := false           # touch-first device: compact layout, CSS-pixel UI, mobile 3-D resolution
@@ -57,11 +51,6 @@ var rstick_rest := Vector2.ZERO
 var turn_ids: Array = []       # the hold ids the turn stick drives now (released when the scene changes them)
 var right_look := false        # the right thumb looks instead of turning (the "Right" utility button)
 var turned := false
-var scale_3d := 1.0
-var scale_cap := 1.0
-var fps_t := 0.0
-var fps_n := 0
-var warm := 0.0
 var probe := false             # -- --touch-probe: publish the touch state to the page (window.wayfarerTouch) for the browser check
 var probe_t := 0.0
 var log: Array = []            # [kind, detail] for the checks
@@ -116,8 +105,6 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(_on_resize)
 	_read_safe()
 	I.apply()                                    # the content scale now includes the touch density
-	if primary:
-		_start_quality()
 
 func _js(code: String, fallback):
 	if not OS.has_feature("web") or not Engine.has_singleton("JavaScriptBridge"):
@@ -143,7 +130,7 @@ func _on_resize() -> void:
 		if absf(d - dpr) > 0.01:                 # moved to another screen or zoomed: keep 1 UI px = 1 CSS px
 			dpr = d
 			I.apply()
-			_start_quality()
+			I.quality.restart()
 	_read_safe()
 	signature = ""
 
@@ -469,7 +456,6 @@ func _process(dt: float) -> void:
 	if welcome_due() and not state.is_empty():
 		open_welcome()                               # once the scene's controls exist, before the visitor needs them
 	_refresh(false)
-	_quality(dt)
 	if probe:
 		probe_t += dt
 		if probe_t > 0.25:
@@ -745,6 +731,7 @@ func _show_panel() -> void:
 			_panel_button("Stick: %s" % I.touch_stick, _cycle_stick)
 			_panel_button("Tips: %s" % ("on" if I.preference != "EXPERIENCED" else "off"), _cycle_tips)
 			_panel_button("Touch controls: %s" % I.touch_controls, _cycle_controls)
+			_panel_button("Graphics: %s" % I.quality.setting_label(), func(): I.quality.next_setting(); _show_panel())
 			_panel_button("Replay lessons", func(): I.replay_lessons(); _show_panel())
 			_panel_button("Keyboard / controller keys", func(): close_panel(); I.overlay.open_codex())
 		"menu":
@@ -782,47 +769,11 @@ func _cycle_controls() -> void:
 	I.save_profile()
 	_show_panel()
 
-# ---- mobile 3-D resolution ---------------------------------------------------------------------------------------------------------
-
-func _start_quality() -> void:
-	scale_cap = clampf(RENDER_DENSITY / dpr, SCALE_MIN, 1.0)
-	scale_3d = scale_cap
-	_set_scale(scale_3d)
-
-func _set_scale(s: float) -> void:
-	var vp := get_tree().root
-	vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR
-	vp.scaling_3d_scale = s
-
-## Keeps the frame rate in a band by the 3-D resolution only (2-D text stays sharp): below FPS_LOW for 2 s it drops a step, above
-## FPS_HIGH it climbs back toward the cap. Paused scenes and the first seconds (loading) do not count.
-func _quality(dt: float) -> void:
-	if not primary or get_tree().paused:
-		return
-	warm += dt
-	if warm < 6.0:
-		return
-	fps_t += dt
-	fps_n += 1
-	if fps_t < 2.0:
-		return
-	var fps := fps_n / fps_t
-	fps_t = 0.0
-	fps_n = 0
-	var before := scale_3d
-	if fps < FPS_LOW and scale_3d > SCALE_MIN + 1e-3:
-		scale_3d = maxf(SCALE_MIN, scale_3d * 0.85)
-	elif fps > FPS_HIGH and scale_3d < scale_cap - 1e-3:
-		scale_3d = minf(scale_cap, scale_3d / 0.9)
-	if scale_3d != before:
-		_set_scale(scale_3d)
-		log.append(["scale", snappedf(scale_3d, 0.01), snappedf(fps, 0.1)])
-
 # ---- check probe ---------------------------------------------------------------------------------------------------------------------
 
 func snapshot() -> Dictionary:
 	var out := {"device": I.device, "primary": primary, "shown": shown, "dpr": dpr, "density": ui_density(), "ui": [_size().x, _size().y],
-		"safe": safe, "scale_3d": snappedf(scale_3d, 0.01), "modal": I.modal(), "mode": mode, "move": state.get("move", ""),
+		"safe": safe, "scale_3d": snappedf(I.quality.ladder.current().scale, 0.01), "quality": I.quality.snapshot(), "modal": I.modal(), "mode": mode, "move": state.get("move", ""),
 		"look": I.look_wanted(), "stick": [snappedf(stick.x, 0.01), snappedf(stick.y, 0.01)], "claims": claims.size(),
 		"turn": [snappedf(rstick.x, 0.01), snappedf(rstick.y, 0.01)], "right_look": right_look,
 		"virtual": I.virtual, "fps": Engine.get_frames_per_second(), "triggered": I.triggered.slice(-12),
