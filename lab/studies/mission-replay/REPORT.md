@@ -212,9 +212,27 @@ section 12, on the production ship instead of the lab candidates. Both section 1
   two processes each, 08:27-10:53 and 10:53-13:17 UTC (about 14 s a frame per process, 4 h 50 min wall). Only this film was rendered;
   nothing earlier was re-rendered. A 12 fps draft was checked before the fill and its end-card sources line shortened.
 - Result: 129.0 s, 1280x720 H.264 at 24 fps with AAC, 23.2 MB; eleven stills, 480 kB. Full decode clean (ffmpeg).
-- Known: `tests/test_replay.py test_results_current` fails since #111 only because `results/dpa4.json` names the earlier baseline
-  (`hardening_reconcile_22`); its inputs hash is current. The timeline is pinned, so the file is left as is.
+- Known at the time: `tests/test_replay.py test_results_current` failed since #111 only because `results/dpa4.json` names the earlier
+  baseline (`hardening_reconcile_22`); its inputs hash was current. Resolved in section 14.
 - Reproduce: NOTES.md "Reproduce" (EC-3 block). No .blend is committed.
+
+## 14. Replay verification restored (EC-5, issue #131)
+
+- Cause: `replay.py` writes the geometry baseline that was current on the run into `model_base.baseline` as provenance. DPA-4 reads
+  no geometry: its inputs are `replay.py`, the DPA-1 model and results, the DPA-2 and DPA-3 results, `data/architecture/fiji_crown.json`
+  and the dust-impacts imports, all inside `inputs_hash` `d9f05f0d9d3053e4`. When #105 and #111 moved the production baseline to
+  `ech_low_tabs_111`, the check compared the committed label with the live one and failed, though every input and result was unchanged.
+- Reconciliation: the committed `results/dpa4.json` is unchanged (results, inputs hash and the 2026-12-11 run of #49/#56, label
+  `references/baseline_hardening_reconcile_22`). `test_results_current` now accepts the label pinned in the file when it names a
+  recorded baseline (`references/baselines.json`, current or history), and otherwise compares the rebuilt replay byte for byte.
+  `replay.py` is untouched, so its hash, and the pins on it in #59, #66, #74, #78/#79 and the EC-3 film, stay valid.
+- Verified: the pinned case passes (18 tests, about 1 s). `test_results_check_rejects_changes` confirms that a changed inputs hash,
+  an unrecorded baseline label, a changed source hash (DPA-3) and a changed result (trip days) each fail.
+- Distinction from #111: the #111 geometry (LOW tabs over the farm, the reconciled production ship in `baseline_ech_low_tabs_111`)
+  is what the EC-3 film renders; the 2-D replay and its numbers stay the DPA-4 timeline computed beside `hardening_reconcile_22`.
+  It is not re-flown for the reconciled mass (+303 t, section 13), and no trajectory, mass or film value changes here.
+- Re-running `replay.py` would rewrite the label to the current baseline with otherwise identical numbers; keep the committed
+  historical label unless the replay itself is re-flown.
 
 ## Sources
 

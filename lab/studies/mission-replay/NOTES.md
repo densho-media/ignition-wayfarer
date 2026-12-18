@@ -34,6 +34,9 @@ Result: [REPORT.md](REPORT.md). Data: `results/dpa4.json` (every scenario's rows
 - Dust counts reuse the DPA-1 faces and the dust-impacts rules unchanged, integrated along this timeline; checked against DPA-1's single
   leg to within 1 % when flown on DPA-1's profile (tests).
 - The page interpolates the study's rows and computes nothing physical itself.
+- EC-5 (#131): `model_base.baseline` in `results/dpa4.json` is provenance pinned at the 2026-12-11 run (DPA-4 reads no geometry).
+  The results check accepts a recorded baseline label and compares everything else; do not re-run `replay.py` only to relabel it
+  (REPORT section 14).
 
 ## The film (DPA-5)
 
