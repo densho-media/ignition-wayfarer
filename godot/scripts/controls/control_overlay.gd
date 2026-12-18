@@ -633,6 +633,12 @@ func _cycle_sensitivity() -> void:
 	I.save_profile()
 	_say("Stick sensitivity ×%.2f (full speed from %.0f %% deflection; a crew speed never exceeds its limit)." % [I.stick_sensitivity, 100.0 / maxf(I.stick_sensitivity, 1.0)], true)
 
+func _cycle_graphics() -> void:
+	I.quality.next_setting()
+	_say("Graphics %s: %s" % [I.quality.setting_label(), {"auto": "the 3-D resolution follows the frame time; text stays sharp.",
+		"high": "full 3-D resolution and detail.", "medium": "a lighter 3-D resolution and distant detail.",
+		"low": "the lightest 3-D resolution and distant detail."}[I.quality.mode]], true)
+
 func _rebind(id: String, add := false) -> void:
 	message = ""
 	codex_return = true
@@ -846,6 +852,7 @@ func _show_codex() -> void:
 	_button("Text %d %%" % roundi(I.ui_scale * 100.0), _cycle_scale)
 	_button("Dead zone %.2f" % I.stick_deadzone, _cycle_deadzone)
 	_button("Sensitivity ×%.2f" % I.stick_sensitivity, _cycle_sensitivity)
+	_button("Graphics: %s" % I.quality.setting_label(), _cycle_graphics)
 	_button("Replay lessons", _replay)
 	_button("Close (Esc)", _leave_modal)
 

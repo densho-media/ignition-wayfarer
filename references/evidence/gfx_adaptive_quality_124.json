@@ -1,0 +1,1036 @@
+{
+  "task": "#124 adaptive graphics quality",
+  "class_note": "browser numbers EMU+SW (Chromium SwiftShader, 4 cores): relative only; fixtures are MODEL",
+  "main": {
+    "routes": [
+      {
+        "file": "direct_exterior_phone_60s_0-cold.json",
+        "experience": "exterior",
+        "profile": "phone",
+        "cache": "cold",
+        "class": "EMU+SW",
+        "control_s": 12.6,
+        "bytes_before_control_mb": 43.75,
+        "p50_ms": 433.3,
+        "p95_ms": 666.6,
+        "p99_ms": 733.3,
+        "wasm_heap_peak_mb": 194.0,
+        "pss_mb": 1048
+      },
+      {
+        "file": "direct_exterior_phone_60s_1-warm.json",
+        "experience": "exterior",
+        "profile": "phone",
+        "cache": "warm",
+        "class": "EMU+SW",
+        "control_s": 4.8,
+        "bytes_before_control_mb": 0.0,
+        "p50_ms": 466.6,
+        "p95_ms": 683.3,
+        "p99_ms": 716.6,
+        "wasm_heap_peak_mb": 194.0,
+        "pss_mb": 1092
+      },
+      {
+        "file": "direct_helm_phone_60s_0-cold.json",
+        "experience": "helm",
+        "profile": "phone",
+        "cache": "cold",
+        "class": "EMU+SW",
+        "control_s": 9.7,
+        "bytes_before_control_mb": 35.25,
+        "p50_ms": 450,
+        "p95_ms": 533.3,
+        "p99_ms": 550,
+        "wasm_heap_peak_mb": 161.6,
+        "pss_mb": 930
+      },
+      {
+        "file": "direct_helm_phone_60s_1-warm.json",
+        "experience": "helm",
+        "profile": "phone",
+        "cache": "warm",
+        "class": "EMU+SW",
+        "control_s": 4.4,
+        "bytes_before_control_mb": 0.0,
+        "p50_ms": 466.6,
+        "p95_ms": 550,
+        "p99_ms": 600,
+        "wasm_heap_peak_mb": 161.6,
+        "pss_mb": 930
+      },
+      {
+        "file": "direct_interior_phone_60s_0-cold.json",
+        "experience": "interior",
+        "profile": "phone",
+        "cache": "cold",
+        "class": "EMU+SW",
+        "control_s": 11.5,
+        "bytes_before_control_mb": 39.03,
+        "p50_ms": 400,
+        "p95_ms": 466.7,
+        "p99_ms": 483.4,
+        "wasm_heap_peak_mb": 194.0,
+        "pss_mb": 943
+      },
+      {
+        "file": "direct_interior_phone_60s_1-warm.json",
+        "experience": "interior",
+        "profile": "phone",
+        "cache": "warm",
+        "class": "EMU+SW",
+        "control_s": 5.6,
+        "bytes_before_control_mb": 0.0,
+        "p50_ms": 416.6,
+        "p95_ms": 499.9,
+        "p99_ms": 516.7,
+        "wasm_heap_peak_mb": 194.0,
+        "pss_mb": 955
+      },
+      {
+        "file": "direct_interior_desktop_60s_0-cold.json",
+        "experience": "interior",
+        "profile": "desktop",
+        "cache": "cold",
+        "class": "EMU+SW",
+        "control_s": 18.9,
+        "bytes_before_control_mb": 39.03,
+        "p50_ms": 1216.6,
+        "p95_ms": 1549.9,
+        "p99_ms": 1849.9,
+        "wasm_heap_peak_mb": 194.0,
+        "pss_mb": 1362
+      },
+      {
+        "file": "direct_interior_desktop_60s_1-warm.json",
+        "experience": "interior",
+        "profile": "desktop",
+        "cache": "warm",
+        "class": "EMU+SW",
+        "control_s": 5.0,
+        "bytes_before_control_mb": 0.0,
+        "p50_ms": 1200,
+        "p95_ms": 1533.3,
+        "p99_ms": 1666.6,
+        "wasm_heap_peak_mb": 194.0,
+        "pss_mb": 1559
+      }
+    ],
+    "transitions": {
+      "legs": [
+        {
+          "leg": "walk",
+          "switch_s": 0,
+          "p50_ms": 566.6,
+          "p95_ms": 700,
+          "pss_mb": 935,
+          "scale_3d": 0.42,
+          "rung": null
+        },
+        {
+          "leg": "outside_1",
+          "switch_s": 11.092,
+          "p50_ms": 516.6,
+          "p95_ms": 683.3,
+          "pss_mb": 1030,
+          "scale_3d": 0.35,
+          "rung": null
+        },
+        {
+          "leg": "inside_1",
+          "switch_s": 2.944,
+          "p50_ms": 466.6,
+          "p95_ms": 550,
+          "pss_mb": 1002,
+          "scale_3d": 0.35,
+          "rung": null
+        },
+        {
+          "leg": "outside_2",
+          "switch_s": 3.431,
+          "p50_ms": 416.7,
+          "p95_ms": 450,
+          "pss_mb": 1042,
+          "scale_3d": 0.35,
+          "rung": null
+        },
+        {
+          "leg": "inside_2",
+          "switch_s": 2.811,
+          "p50_ms": 450,
+          "p95_ms": 483.3,
+          "pss_mb": 1010,
+          "scale_3d": 0.35,
+          "rung": null
+        },
+        {
+          "leg": "outside_3",
+          "switch_s": 3.45,
+          "p50_ms": 416.6,
+          "p95_ms": 433.4,
+          "pss_mb": 1035,
+          "scale_3d": 0.35,
+          "rung": null
+        },
+        {
+          "leg": "inside_3",
+          "switch_s": 2.732,
+          "p50_ms": 416.7,
+          "p95_ms": 466.7,
+          "pss_mb": 1017,
+          "scale_3d": 0.35,
+          "rung": null
+        }
+      ],
+      "outside_switch_s": [
+        11.092,
+        3.431,
+        3.45
+      ],
+      "inside_switch_s": [
+        2.944,
+        2.811,
+        2.732
+      ],
+      "pss_first_last_mb": [
+        935,
+        1017
+      ],
+      "scale_changes": 1,
+      "errors": [],
+      "steps": null
+    },
+    "transitions_repeat": {
+      "legs": [
+        {
+          "leg": "walk",
+          "switch_s": 0,
+          "p50_ms": 583.3,
+          "p95_ms": 716.7,
+          "pss_mb": 937,
+          "scale_3d": 0.42,
+          "rung": null
+        },
+        {
+          "leg": "outside_1",
+          "switch_s": 9.428,
+          "p50_ms": 466.6,
+          "p95_ms": 550,
+          "pss_mb": 1016,
+          "scale_3d": 0.35,
+          "rung": null
+        },
+        {
+          "leg": "inside_1",
+          "switch_s": 2.979,
+          "p50_ms": 483.3,
+          "p95_ms": 550.1,
+          "pss_mb": 996,
+          "scale_3d": 0.35,
+          "rung": null
+        },
+        {
+          "leg": "outside_2",
+          "switch_s": 4.089,
+          "p50_ms": 483.2,
+          "p95_ms": 616.7,
+          "pss_mb": 1031,
+          "scale_3d": 0.35,
+          "rung": null
+        },
+        {
+          "leg": "inside_2",
+          "switch_s": 3.808,
+          "p50_ms": 500,
+          "p95_ms": 616.6,
+          "pss_mb": 1015,
+          "scale_3d": 0.35,
+          "rung": null
+        },
+        {
+          "leg": "outside_3",
+          "switch_s": 4.26,
+          "p50_ms": 483.4,
+          "p95_ms": 616.7,
+          "pss_mb": 1041,
+          "scale_3d": 0.35,
+          "rung": null
+        },
+        {
+          "leg": "inside_3",
+          "switch_s": 3.583,
+          "p50_ms": 466.7,
+          "p95_ms": 633.3,
+          "pss_mb": 1026,
+          "scale_3d": 0.35,
+          "rung": null
+        }
+      ],
+      "outside_switch_s": [
+        9.428,
+        4.089,
+        4.26
+      ],
+      "inside_switch_s": [
+        2.979,
+        3.808,
+        3.583
+      ],
+      "pss_first_last_mb": [
+        937,
+        1026
+      ],
+      "scale_changes": 1,
+      "errors": [],
+      "steps": null
+    }
+  },
+  "branch": {
+    "routes": [
+      {
+        "file": "direct_exterior_phone_60s_0-cold.json",
+        "experience": "exterior",
+        "profile": "phone",
+        "cache": "cold",
+        "class": "EMU+SW",
+        "control_s": 12.0,
+        "bytes_before_control_mb": 43.76,
+        "p50_ms": 416.6,
+        "p95_ms": 699.9,
+        "p99_ms": 750.1,
+        "wasm_heap_peak_mb": 194.0,
+        "pss_mb": 1052
+      },
+      {
+        "file": "direct_exterior_phone_60s_1-warm.json",
+        "experience": "exterior",
+        "profile": "phone",
+        "cache": "warm",
+        "class": "EMU+SW",
+        "control_s": 5.4,
+        "bytes_before_control_mb": 0.0,
+        "p50_ms": 416.7,
+        "p95_ms": 666.7,
+        "p99_ms": 733.3,
+        "wasm_heap_peak_mb": 194.0,
+        "pss_mb": 1039
+      },
+      {
+        "file": "direct_helm_phone_60s_0-cold.json",
+        "experience": "helm",
+        "profile": "phone",
+        "cache": "cold",
+        "class": "EMU+SW",
+        "control_s": 10.4,
+        "bytes_before_control_mb": 35.25,
+        "p50_ms": 433.3,
+        "p95_ms": 500,
+        "p99_ms": 583.3,
+        "wasm_heap_peak_mb": 161.6,
+        "pss_mb": 966
+      },
+      {
+        "file": "direct_helm_phone_60s_1-warm.json",
+        "experience": "helm",
+        "profile": "phone",
+        "cache": "warm",
+        "class": "EMU+SW",
+        "control_s": 4.9,
+        "bytes_before_control_mb": 0.0,
+        "p50_ms": 450,
+        "p95_ms": 533.4,
+        "p99_ms": 566.6,
+        "wasm_heap_peak_mb": 161.6,
+        "pss_mb": 934
+      },
+      {
+        "file": "direct_interior_phone_60s_0-cold.json",
+        "experience": "interior",
+        "profile": "phone",
+        "cache": "cold",
+        "class": "EMU+SW",
+        "control_s": 10.2,
+        "bytes_before_control_mb": 39.04,
+        "p50_ms": 400,
+        "p95_ms": 483.3,
+        "p99_ms": 516.6,
+        "wasm_heap_peak_mb": 194.0,
+        "pss_mb": 945
+      },
+      {
+        "file": "direct_interior_phone_60s_1-warm.json",
+        "experience": "interior",
+        "profile": "phone",
+        "cache": "warm",
+        "class": "EMU+SW",
+        "control_s": 4.5,
+        "bytes_before_control_mb": 0.0,
+        "p50_ms": 416.6,
+        "p95_ms": 483.3,
+        "p99_ms": 500,
+        "wasm_heap_peak_mb": 194.0,
+        "pss_mb": 974
+      },
+      {
+        "file": "direct_interior_desktop_60s_0-cold.json",
+        "experience": "interior",
+        "profile": "desktop",
+        "cache": "cold",
+        "class": "EMU+SW",
+        "control_s": 18.9,
+        "bytes_before_control_mb": 39.04,
+        "p50_ms": 1183.2,
+        "p95_ms": 1450,
+        "p99_ms": 1666.7,
+        "wasm_heap_peak_mb": 194.0,
+        "pss_mb": 1492
+      },
+      {
+        "file": "direct_interior_desktop_60s_1-warm.json",
+        "experience": "interior",
+        "profile": "desktop",
+        "cache": "warm",
+        "class": "EMU+SW",
+        "control_s": 4.9,
+        "bytes_before_control_mb": 0.0,
+        "p50_ms": 1200,
+        "p95_ms": 1549.9,
+        "p99_ms": 1599.9,
+        "wasm_heap_peak_mb": 194.0,
+        "pss_mb": 1519
+      }
+    ],
+    "transitions": {
+      "legs": [
+        {
+          "leg": "walk",
+          "switch_s": 0,
+          "p50_ms": 550,
+          "p95_ms": 650,
+          "pss_mb": 965,
+          "scale_3d": 0.42,
+          "rung": 1
+        },
+        {
+          "leg": "outside_1",
+          "switch_s": 10.058,
+          "p50_ms": 433.4,
+          "p95_ms": 550,
+          "pss_mb": 1017,
+          "scale_3d": 0.35,
+          "rung": 3
+        },
+        {
+          "leg": "inside_1",
+          "switch_s": 3.931,
+          "p50_ms": 466.6,
+          "p95_ms": 633.3,
+          "pss_mb": 998,
+          "scale_3d": 0.35,
+          "rung": 3
+        },
+        {
+          "leg": "outside_2",
+          "switch_s": 3.725,
+          "p50_ms": 416.7,
+          "p95_ms": 499.9,
+          "pss_mb": 1038,
+          "scale_3d": 0.35,
+          "rung": 3
+        },
+        {
+          "leg": "inside_2",
+          "switch_s": 3.925,
+          "p50_ms": 450,
+          "p95_ms": 516.6,
+          "pss_mb": 1028,
+          "scale_3d": 0.35,
+          "rung": 3
+        },
+        {
+          "leg": "outside_3",
+          "switch_s": 3.508,
+          "p50_ms": 416.6,
+          "p95_ms": 466.6,
+          "pss_mb": 1052,
+          "scale_3d": 0.35,
+          "rung": 3
+        },
+        {
+          "leg": "inside_3",
+          "switch_s": 3.18,
+          "p50_ms": 483.3,
+          "p95_ms": 566.7,
+          "pss_mb": 1033,
+          "scale_3d": 0.35,
+          "rung": 3
+        }
+      ],
+      "outside_switch_s": [
+        10.058,
+        3.725,
+        3.508
+      ],
+      "inside_switch_s": [
+        3.931,
+        3.925,
+        3.18
+      ],
+      "pss_first_last_mb": [
+        965,
+        1033
+      ],
+      "scale_changes": 1,
+      "errors": [],
+      "steps": [
+        {
+          "from": 0,
+          "p95_ms": 723.3,
+          "t_s": 20.3,
+          "to": 1
+        },
+        {
+          "from": 1,
+          "p95_ms": 615,
+          "t_s": 41.1,
+          "to": 2
+        },
+        {
+          "from": 2,
+          "p95_ms": 548.6,
+          "t_s": 62.8,
+          "to": 3
+        }
+      ]
+    },
+    "transitions_repeat": {
+      "legs": [
+        {
+          "leg": "walk",
+          "switch_s": 0,
+          "p50_ms": 533.3,
+          "p95_ms": 633.4,
+          "pss_mb": 968,
+          "scale_3d": 0.42,
+          "rung": 1
+        },
+        {
+          "leg": "outside_1",
+          "switch_s": 8.845,
+          "p50_ms": 450.1,
+          "p95_ms": 533.3,
+          "pss_mb": 1020,
+          "scale_3d": 0.35,
+          "rung": 2
+        },
+        {
+          "leg": "inside_1",
+          "switch_s": 3.239,
+          "p50_ms": 466.7,
+          "p95_ms": 566.7,
+          "pss_mb": 991,
+          "scale_3d": 0.35,
+          "rung": 3
+        },
+        {
+          "leg": "outside_2",
+          "switch_s": 3.885,
+          "p50_ms": 416.7,
+          "p95_ms": 516.7,
+          "pss_mb": 1025,
+          "scale_3d": 0.35,
+          "rung": 3
+        },
+        {
+          "leg": "inside_2",
+          "switch_s": 4.027,
+          "p50_ms": 466.6,
+          "p95_ms": 549.9,
+          "pss_mb": 1016,
+          "scale_3d": 0.35,
+          "rung": 3
+        },
+        {
+          "leg": "outside_3",
+          "switch_s": 4.616,
+          "p50_ms": 449.9,
+          "p95_ms": 600,
+          "pss_mb": 1035,
+          "scale_3d": 0.35,
+          "rung": 3
+        },
+        {
+          "leg": "inside_3",
+          "switch_s": 4.199,
+          "p50_ms": 450,
+          "p95_ms": 566.7,
+          "pss_mb": 1025,
+          "scale_3d": 0.35,
+          "rung": 3
+        }
+      ],
+      "outside_switch_s": [
+        8.845,
+        3.885,
+        4.616
+      ],
+      "inside_switch_s": [
+        3.239,
+        4.027,
+        4.199
+      ],
+      "pss_first_last_mb": [
+        968,
+        1025
+      ],
+      "scale_changes": 1,
+      "errors": [],
+      "steps": [
+        {
+          "from": 0,
+          "p95_ms": 657.1,
+          "t_s": 21,
+          "to": 1
+        },
+        {
+          "from": 1,
+          "p95_ms": 556.4,
+          "t_s": 58.5,
+          "to": 2
+        },
+        {
+          "from": 2,
+          "p95_ms": 550.8,
+          "t_s": 88.5,
+          "to": 3
+        }
+      ]
+    }
+  },
+  "fixture": {
+    "cpu_bound_phone_dpr2": {
+      "new_steps": 5,
+      "old_steps": 4,
+      "new_scale": 0.375,
+      "new_lod_px": 4,
+      "old_scale": 0.375,
+      "new_p95_ms": 65.5,
+      "old_p95_ms": 65.8
+    },
+    "cpu_bound_phone_dpr3": {
+      "new_steps": 3,
+      "old_steps": 2,
+      "new_scale": 0.35,
+      "new_lod_px": 4,
+      "old_scale": 0.35,
+      "new_p95_ms": 68.6,
+      "old_p95_ms": 69.1
+    },
+    "edge_phone_dpr2": {
+      "new_steps": 2,
+      "old_steps": 2,
+      "new_scale": 0.531,
+      "new_lod_px": 4,
+      "old_scale": 0.452,
+      "new_p95_ms": 46.8,
+      "old_p95_ms": 39.8
+    },
+    "edge_phone_dpr3": {
+      "new_steps": 2,
+      "old_steps": 2,
+      "new_scale": 0.354,
+      "new_lod_px": 4,
+      "old_scale": 0.35,
+      "new_p95_ms": 46.8,
+      "old_p95_ms": 49.1
+    },
+    "fast_phone_dpr2": {
+      "new_steps": 0,
+      "old_steps": 0,
+      "new_scale": 0.625,
+      "new_lod_px": 1,
+      "old_scale": 0.625,
+      "new_p95_ms": 17.1,
+      "old_p95_ms": 17.1
+    },
+    "fast_phone_dpr3": {
+      "new_steps": 0,
+      "old_steps": 0,
+      "new_scale": 0.417,
+      "new_lod_px": 1,
+      "old_scale": 0.417,
+      "new_p95_ms": 17.1,
+      "old_p95_ms": 17.1
+    },
+    "fast_phone_with_transitions_dpr2": {
+      "new_steps": 0,
+      "old_steps": 141,
+      "new_scale": 0.625,
+      "new_lod_px": 1,
+      "old_scale": 0.625,
+      "new_p95_ms": 17.1,
+      "old_p95_ms": 17.0
+    },
+    "fast_phone_with_transitions_dpr3": {
+      "new_steps": 0,
+      "old_steps": 141,
+      "new_scale": 0.417,
+      "new_lod_px": 1,
+      "old_scale": 0.417,
+      "new_p95_ms": 17.1,
+      "old_p95_ms": 17.0
+    },
+    "mid_phone_dpr2": {
+      "new_steps": 2,
+      "old_steps": 2,
+      "new_scale": 0.531,
+      "new_lod_px": 4,
+      "old_scale": 0.452,
+      "new_p95_ms": 41.4,
+      "old_p95_ms": 35.2
+    },
+    "mid_phone_dpr3": {
+      "new_steps": 2,
+      "old_steps": 2,
+      "new_scale": 0.354,
+      "new_lod_px": 4,
+      "old_scale": 0.35,
+      "new_p95_ms": 41.4,
+      "old_p95_ms": 43.4
+    },
+    "mid_phone_throttling_dpr2": {
+      "new_steps": 3,
+      "old_steps": 3,
+      "new_scale": 0.452,
+      "new_lod_px": 4,
+      "old_scale": 0.384,
+      "new_p95_ms": 46.4,
+      "old_p95_ms": 40.5
+    },
+    "mid_phone_throttling_dpr3": {
+      "new_steps": 3,
+      "old_steps": 2,
+      "new_scale": 0.35,
+      "new_lod_px": 4,
+      "old_scale": 0.35,
+      "new_p95_ms": 56.6,
+      "old_p95_ms": 60.1
+    },
+    "slow_phone_dpr2": {
+      "new_steps": 5,
+      "old_steps": 4,
+      "new_scale": 0.375,
+      "new_lod_px": 4,
+      "old_scale": 0.375,
+      "new_p95_ms": 73.0,
+      "old_p95_ms": 77.7
+    },
+    "slow_phone_dpr3": {
+      "new_steps": 3,
+      "old_steps": 2,
+      "new_scale": 0.35,
+      "new_lod_px": 4,
+      "old_scale": 0.35,
+      "new_p95_ms": 123.4,
+      "old_p95_ms": 132.8
+    }
+  },
+  "stills_main_vs_branch": {
+    "direct_interior_desktop_60s_0-cold.png": {
+      "mean_abs_255": 1.85,
+      "share_px_over_16": 0.0244,
+      "size": [
+        1280,
+        800
+      ]
+    },
+    "direct_interior_desktop_60s_1-warm.png": {
+      "mean_abs_255": 2.7,
+      "share_px_over_16": 0.0347,
+      "size": [
+        1280,
+        800
+      ]
+    },
+    "direct_exterior_phone_60s_0-cold.png": {
+      "mean_abs_255": 13.16,
+      "share_px_over_16": 0.1946,
+      "size": [
+        2532,
+        1170
+      ]
+    },
+    "direct_exterior_phone_60s_1-warm.png": {
+      "mean_abs_255": 5.69,
+      "share_px_over_16": 0.053,
+      "size": [
+        2532,
+        1170
+      ]
+    },
+    "direct_helm_phone_60s_0-cold.png": {
+      "mean_abs_255": 3.92,
+      "share_px_over_16": 0.0365,
+      "size": [
+        2532,
+        1170
+      ]
+    },
+    "direct_helm_phone_60s_1-warm.png": {
+      "mean_abs_255": 0.21,
+      "share_px_over_16": 0.0038,
+      "size": [
+        2532,
+        1170
+      ]
+    },
+    "direct_interior_phone_60s_0-cold.png": {
+      "mean_abs_255": 0.06,
+      "share_px_over_16": 0.0001,
+      "size": [
+        2532,
+        1170
+      ]
+    },
+    "direct_interior_phone_60s_1-warm.png": {
+      "mean_abs_255": 0.16,
+      "share_px_over_16": 0.0006,
+      "size": [
+        2532,
+        1170
+      ]
+    },
+    "1_walk.png": {
+      "mean_abs_255": 0.12,
+      "share_px_over_16": 0.0005,
+      "size": [
+        2532,
+        1170
+      ]
+    },
+    "2_outside_1.png": {
+      "mean_abs_255": 0.1,
+      "share_px_over_16": 0.0012,
+      "size": [
+        2532,
+        1170
+      ]
+    },
+    "3_inside_1.png": {
+      "mean_abs_255": 0.01,
+      "share_px_over_16": 0.0,
+      "size": [
+        2532,
+        1170
+      ]
+    },
+    "4_outside_2.png": {
+      "mean_abs_255": 0.06,
+      "share_px_over_16": 0.001,
+      "size": [
+        2532,
+        1170
+      ]
+    },
+    "5_inside_2.png": {
+      "mean_abs_255": 0.01,
+      "share_px_over_16": 0.0,
+      "size": [
+        2532,
+        1170
+      ]
+    },
+    "6_outside_3.png": {
+      "mean_abs_255": 0.06,
+      "share_px_over_16": 0.0009,
+      "size": [
+        2532,
+        1170
+      ]
+    },
+    "7_inside_3.png": {
+      "mean_abs_255": 0.01,
+      "share_px_over_16": 0.0,
+      "size": [
+        2532,
+        1170
+      ]
+    }
+  },
+  "settings": [
+    {
+      "fails": [],
+      "pinned": false,
+      "result": "PASS",
+      "rows": [
+        {
+          "lod_px": 1.0,
+          "mode": "auto",
+          "rungs": 4,
+          "scale": 1.0,
+          "setting": "auto",
+          "touch_first": false
+        },
+        {
+          "lod_px": 1.0,
+          "mode": "high",
+          "rungs": 1,
+          "scale": 1.0,
+          "setting": "high",
+          "touch_first": false
+        },
+        {
+          "lod_px": 4.0,
+          "mode": "medium",
+          "rungs": 1,
+          "scale": 0.875,
+          "setting": "medium",
+          "touch_first": false
+        },
+        {
+          "lod_px": 4.0,
+          "mode": "low",
+          "rungs": 1,
+          "scale": 0.75,
+          "setting": "low",
+          "touch_first": false
+        },
+        {
+          "lod_px": 1.0,
+          "mode": "high",
+          "rungs": 1,
+          "scale": 1.0,
+          "setting": "default",
+          "touch_first": false
+        },
+        {
+          "lod_px": 1.0,
+          "mode": "auto",
+          "rungs": 4,
+          "scale": 0.417,
+          "setting": "auto",
+          "touch_first": true
+        },
+        {
+          "lod_px": 1.0,
+          "mode": "high",
+          "rungs": 1,
+          "scale": 0.417,
+          "setting": "high",
+          "touch_first": true
+        },
+        {
+          "lod_px": 4.0,
+          "mode": "medium",
+          "rungs": 1,
+          "scale": 0.383,
+          "setting": "medium",
+          "touch_first": true
+        },
+        {
+          "lod_px": 4.0,
+          "mode": "low",
+          "rungs": 1,
+          "scale": 0.35,
+          "setting": "low",
+          "touch_first": true
+        },
+        {
+          "lod_px": 1.0,
+          "mode": "auto",
+          "rungs": 4,
+          "scale": 0.417,
+          "setting": "default",
+          "touch_first": true
+        }
+      ]
+    },
+    {
+      "fails": [],
+      "pinned": true,
+      "result": "PASS",
+      "rows": [
+        {
+          "lod_px": 1.0,
+          "mode": "high",
+          "rungs": 1,
+          "scale": 1.0,
+          "setting": "default",
+          "touch_first": false
+        },
+        {
+          "lod_px": 1.0,
+          "mode": "auto",
+          "rungs": 4,
+          "scale": 1.0,
+          "setting": "auto",
+          "touch_first": false
+        },
+        {
+          "lod_px": 1.0,
+          "mode": "high",
+          "rungs": 1,
+          "scale": 1.0,
+          "setting": "high",
+          "touch_first": false
+        },
+        {
+          "lod_px": 4.0,
+          "mode": "medium",
+          "rungs": 1,
+          "scale": 0.875,
+          "setting": "medium",
+          "touch_first": false
+        },
+        {
+          "lod_px": 4.0,
+          "mode": "low",
+          "rungs": 1,
+          "scale": 0.75,
+          "setting": "low",
+          "touch_first": false
+        },
+        {
+          "lod_px": 1.0,
+          "mode": "auto",
+          "rungs": 4,
+          "scale": 0.417,
+          "setting": "default",
+          "touch_first": true
+        },
+        {
+          "lod_px": 1.0,
+          "mode": "auto",
+          "rungs": 4,
+          "scale": 0.417,
+          "setting": "auto",
+          "touch_first": true
+        },
+        {
+          "lod_px": 1.0,
+          "mode": "high",
+          "rungs": 1,
+          "scale": 0.417,
+          "setting": "high",
+          "touch_first": true
+        },
+        {
+          "lod_px": 4.0,
+          "mode": "medium",
+          "rungs": 1,
+          "scale": 0.383,
+          "setting": "medium",
+          "touch_first": true
+        },
+        {
+          "lod_px": 4.0,
+          "mode": "low",
+          "rungs": 1,
+          "scale": 0.35,
+          "setting": "low",
+          "touch_first": true
+        }
+      ]
+    }
+  ]
+}
