@@ -20,7 +20,8 @@ and walks it as a visitor does, recording every request:
 Screenshots, metrics and check.json go to --out; --record writes the summary into the site's release.json. It checks behaviour,
 loading isolation and transfer sizes, not frame rates on real hardware. The viewer's camera damping is switched off before input.
 --part runs one part (main: start, viewer, play, switching, phone, review; equivalence; walk); CI splits main into main-viewer (start,
-viewer, review) and main-play (start, play, switching, phone), and equivalence into equivalence-walk and equivalence-eva.
+viewer, review) and main-play (start, play, switching, phone), and equivalence into equivalence-walk and equivalence-eva; a site
+check runs review with equivalence-eva.
 Each part runs on its own runner and --merge combines their check.json (a missing part fails), recording into
 release.json with --record. On request only (not in CI): --part training plays the SYS-001 systems proof (#interior-systems) and the
 DS-1 Deadship tutorial (#interior-deadship) with every action answered by the player's own key, then on an emulated phone by its
@@ -1151,9 +1152,10 @@ def run_training(url, play_release, binary, sandbox, out, record_check, metrics,
 
 PARTS = ('main', 'equivalence', 'walk')     # the main visitor walk, browser-vs-native, the touch walk
 # CI splits the main walk across runners (software WebGL is CPU-bound): the viewer with the review pages, and the experiences with the
-# phone viewer.
+# phone viewer. A site check runs the review pages beside the shorter frame-on-demand equivalence session (EVA Operations) instead.
 MAIN_SECTIONS = ('viewer', 'play', 'phone', 'pages')
 MAIN_SHARDS = {'main-viewer': ('viewer', 'pages'), 'main-play': ('play', 'phone')}
+SITE_SHARDS = MAIN_SHARDS | {'main-viewer': ('viewer',), 'equivalence-eva': ('pages',)}
 # Once a key the player chose was not taken, the checks that depend on it wait this long instead of their full real-time limits.
 FAILED_INPUT_WAIT_S = 5
 
@@ -1161,7 +1163,7 @@ FAILED_INPUT_WAIT_S = 5
 def run_main(url, release, build, binary, sandbox, out, record_check, metrics, sections=MAIN_SECTIONS):
     """The visitor's walk in one browser: start page, Explore Ship, Explore Interior and Explore Exterior, switching and memory, phone, review.
     sections: 'viewer' (Explore Ship's interaction checks), 'play' (the experiences and the switching chain), 'phone' (the start page
-    and the viewer on a phone) and 'pages' (the review pages on a phone); each run starts on the start page. CI runs them on separate runners (MAIN_SHARDS), `main` runs all in one browser."""
+    and the viewer on a phone) and 'pages' (the review pages on a phone); each run starts on the start page. CI runs them on separate runners (MAIN_SHARDS, SITE_SHARDS), `main` runs all in one browser."""
     play_release = release['experiences'].get('play')
     profile = tempfile.mkdtemp(prefix='wf-web-check-')
     log = open(out / 'chrome.log', 'w')
@@ -2113,7 +2115,7 @@ def check(site, out, binary, sandbox=True, record=False, play_seconds=900, live=
     if side:
         side.start()
     try:
-        shards = {'main': MAIN_SECTIONS} | MAIN_SHARDS
+        shards = {'main': MAIN_SECTIONS} | (MAIN_SHARDS if live else SITE_SHARDS)
         sections = tuple(dict.fromkeys(x for k in parts for x in shards.get(k, ())))
         if sections:
             run_main(url, release, build, binary, sandbox, out, record_check, metrics, sections)

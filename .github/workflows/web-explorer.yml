@@ -217,9 +217,9 @@ jobs:
           retention-days: 14
 
   # The browser check in five parts, each on its own runner against the same site (software WebGL is CPU-bound, so the parts no
-  # longer share one runner): the main visitor walk in two halves (main-viewer: start, viewer, review pages; main-play: start,
-  # both experiences, the switching chain and the phone viewer), browser-vs-native equivalence in two halves (equivalence-walk: the walk,
-  # worker route and inspection checks; equivalence-eva: EVA Operations), the touch walk. Real-time parts draw on Mesa lavapipe, about
+  # longer share one runner): the main visitor walk in two halves (main-viewer: start, viewer; main-play: start, both experiences, the
+  # switching chain and the phone viewer), browser-vs-native equivalence in two halves (equivalence-walk: the walk, worker route and
+  # inspection checks; equivalence-eva: EVA Operations, with the review pages beside it), the touch walk. Real-time parts draw on Mesa lavapipe, about
   # twice as fast as SwiftShader (#147). Equivalence runs in the pinned headless shell with frames on demand (web_check.py --frame-shell):
   # the same checks on the same 1/60 s frames, about ten times sooner than in real time.
   browser-check:
