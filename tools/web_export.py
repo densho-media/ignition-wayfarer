@@ -366,7 +366,7 @@ def _assemble(root, run_dir, work, site, built, revision, dirty, draco, with_pla
              'glb': {**{k: glb[k] for k in ('bytes', 'nodes', 'mesh_nodes', 'meshes', 'materials', 'extensions_required')}, 'json_chunk_bytes': {'export': slim[0], 'browser': slim[1]}},
              'glb_sha256': glb_sha, 'glb_file': glb_file, 'nodes_file': nodes_file, 'holo_file': holo_file, 'shield_file': shield_file, 'drive_file': drive_file,
              'engine_file': engine_file, 'engine_parts_file': geometry_file, 'fuel_file': fuel_file,
-             'shield': shield, 'pipeline': built, 'model_identity': site_identity(root, built)}
+             'shield': shield, 'pipeline': built, 'model_identity': site_identity(root, built, release_build)}
     (viewer / 'build.json').write_text(json.dumps(build, indent=2) + '\n')
     play = None
     if with_play:
@@ -497,11 +497,12 @@ def start_images(site):
 REFERENCE = re.compile(r"""\b(?:src|href)="([^"]+)"|\bfrom\s+'([^']+)'|"(\./vendor/[^"]+)"|\bfetch\('([^']+)'|url\(([^)]+)\)""")
 DATA_URI = re.compile(r"""url\((["']?)data:.*?\1\)""", re.S)       # an inline image, which may hold url(#id) of its own
 
-def site_identity(root, built):
-    """The model this site shows: the current baseline, verified when the pipeline run's empty geometry diff was taken against it."""
+def site_identity(root, built, release_build=False):
+    """The model this site shows: the current baseline, verified when the pipeline run's empty geometry diff was taken against it.
+    Only a release build (main) shows it as released; any other build is a candidate of its revision."""
     identity = model_identity.current(root)
     verified = bool(built) and built['geometry_diff']['baseline'] == identity['baseline'] and built['geometry_diff']['result'] == 'PASS'
-    return {**identity, 'verified': verified, 'built_digest': (built or {}).get('built_digest')}
+    return {**identity, 'verified': verified, 'built_digest': (built or {}).get('built_digest'), 'release_build': release_build}
 
 
 def verify_site(site, release, release_build=False):

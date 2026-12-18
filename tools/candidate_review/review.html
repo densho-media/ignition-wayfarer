@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>CANDIDATE {{revision_short}} · not released · G.U. Wayfarer 001</title>
+<style>
+:root { --bg: #0A0F15; --surface: #121A24; --line: #3B4B60; --ink: #DCE5EF; --muted: #9AA9BA; --candidate: #E9B85A; --good: #7FD39B; --bad: #FF7F73; --focus: #D8EAFF; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font: 15px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
+body { display: grid; grid-template-rows: auto 1fr auto; }
+header { padding: 10px 14px; border-bottom: 3px solid var(--candidate); background: var(--surface); }
+.chip { display: inline-block; padding: 2px 8px; border: 2px solid var(--candidate); border-radius: 4px; color: var(--candidate); font-weight: 700; letter-spacing: .06em; }
+h1 { display: inline; font-size: 1rem; margin: 0 8px; }
+summary { cursor: pointer; }
+.state { display: inline-block; font-size: .86rem; }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: 2px 10px; margin: 8px 0 0; font-size: .86rem; }
+dt { color: var(--muted); }
+dd { margin: 0; overflow-wrap: anywhere; }
+.differs { color: var(--candidate); }
+.same { color: var(--good); }
+.unverified, .error { color: var(--bad); }
+#stage { position: relative; min-height: 0; }
+#view { display: block; width: 100%; height: 100%; touch-action: none; }
+#view:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+#status { position: absolute; inset: auto 12px 12px 12px; margin: 0; padding: 8px 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
+body:not([data-state="ready"]) #view { visibility: hidden; }
+nav { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--line); align-items: center; }
+button { min-height: 44px; min-width: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 6px; background: #1B2633; color: var(--ink); font: inherit; }
+button[aria-pressed="true"] { border-color: var(--candidate); color: var(--candidate); }
+.note { flex-basis: 100%; margin: 0; color: var(--muted); font-size: .8rem; }
+</style>
+<script type="importmap">{{importmap}}</script>
+</head>
+<body data-state="loading">
+<header>
+  <details id="identity">
+  <summary><span class="chip">CANDIDATE · NOT RELEASED</span><h1>G.U. WAYFARER 001 at {{revision_short}}</h1>
+    <span class="state {{geometry_class}}">{{geometry_short}}</span></summary>
+  <dl>
+    <dt>Candidate</dt><dd>{{candidate_id}} · revision <code>{{revision}}</code>{{dirty}} · built {{built_utc}}</dd>
+    <dt>Geometry</dt><dd class="{{geometry_class}}">{{geometry_text}}</dd>
+    <dt>Released</dt><dd>{{released_text}}</dd>
+    <dt>Live</dt><dd id="live">Checking the live site…</dd>
+    <dt>Model</dt><dd id="integrity">Checking the model against its record…</dd>
+  </dl>
+  </details>
+</header>
+<main id="stage" aria-label="Candidate model in 3D">
+  <canvas id="view" tabindex="0" role="img" aria-label="The candidate ship in 3D. Drag to turn, pinch or scroll to zoom, right-drag or two fingers to pan."></canvas>
+  <p id="status" role="status">Loading the candidate…</p>
+</main>
+<nav aria-label="Representative views">
+  <button type="button" data-view="three_quarter" aria-pressed="true">Whole ship</button>
+  <button type="button" data-view="bow" aria-pressed="false">Bow</button>
+  <button type="button" data-view="stern" aria-pressed="false">Stern</button>
+  <button type="button" data-view="ring" aria-pressed="false">Habitat rings</button>
+  <p class="note">Review copy of an unreleased revision, made by tools/candidate_review.py from that revision's own build. It is not the live site and nothing here is approved.</p>
+</nav>
+<script type="application/json" id="manifest">{{manifest}}</script>
+<script type="application/octet-stream" id="glb">{{glb_base64}}</script>
+<script>if (matchMedia('(min-width: 700px) and (min-height: 500px)').matches) document.getElementById('identity').open = true;</script>
+<script type="module">{{review_js}}</script>
+</body>
+</html>

@@ -90,6 +90,10 @@ until canon gives one (no fabricated telemetry).
 
 ## 5. Checks and preview
 
+- Candidate review (EC-6): a branch build is never released; its Explore line says CANDIDATE, and the run summary links one
+  self-contained HTML file of that revision's ship (`tools/candidate_review.py`) that names its revision and model identity beside
+  main's. It is a review copy outside the shell and outside Pages.
+
 - `python3 tools/wos.py --out runs/wos-preview`: the site without Blender (web files, the Engineering pages, the bake); about 20 s.
 - `python3 tools/workflow.py web`: the full site; `web_export` bakes the shell, writes `wos.json`, fails on registry problems and checks
   the start budget (96 kB raw for `index.html`, `site.css` and `wos.js`, accepted by the owner on 2026-11-21; 93.1 kB at the squash).

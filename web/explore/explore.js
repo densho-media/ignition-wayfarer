@@ -37,7 +37,9 @@ function describeCosts(build) {
     ? `This view: about ${megabytes(build.wire.view_gzip_bytes)} MB. Walking inside or going outside downloads about ${megabytes(walk)} MB more, once, when you press Start.`
     : `This view: about ${megabytes(build.wire.view_gzip_bytes)} MB. The walk and the spacewalk are not part of this build.`;
   const model = document.getElementById('model');
-  model.textContent = `MODEL · ${build.model_identity.id}`;
+  const identity = build.model_identity;
+  model.textContent = identity.release_build ? `MODEL · ${identity.id}` : `CANDIDATE · not released · ${identity.id} · ${build.git_revision?.slice(0, 7) ?? ''}`;
+  model.classList.toggle('candidate', !identity.release_build);
   model.hidden = false;
 }
 

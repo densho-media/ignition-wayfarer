@@ -78,7 +78,8 @@ Each purpose and development stage has one place. Add no top-level folder withou
    in the same change, capture the model pictures again (`tools/thumbs.py`) or label one with the configuration it
    shows. A main build fails while a model picture shows another model, and the live check compares the deployed
    identity with `main`. A model-affecting goal is complete only when its handoff links a browser view of the exact
-   candidate revision (or names why none exists) and, after landing, the live Status page shows its identity.
+   candidate revision (or names why none exists) and, after landing, the live Status page shows its identity. That view is
+   the branch run's candidate review file (`tools/candidate_review.py`, linked in the run summary), never a public release.
 5. Update `docs/MODEL.md` and TODO in the same change. Commit only when the user
    asks, one change per commit. Git is the undo.
    Branches: `main` is the approved, validated baseline; nobody commits to it

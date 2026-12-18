@@ -109,7 +109,7 @@ def build(site, cache, three_tarball):
     problems, parity = parity_problems(viewer_glb, explore / glb_file)
     walk = walk_files(site)
     record = {'contract': 'WF_EXPLORE_FIRST_LOOK', 'version': 1, 'glb_file': glb_file, 'glb_bytes': (explore / glb_file).stat().st_size,
-              'glb_sha256': glb_sha, 'source_glb': viewer_build['glb_file'], 'model_identity': viewer_build['model_identity'],
+              'glb_sha256': glb_sha, 'source_glb': viewer_build['glb_file'], 'git_revision': viewer_build['git_revision'], 'model_identity': viewer_build['model_identity'],
               'hidden_nodes': drive_effect_nodes(site, viewer_build), 'parity': parity,
               'wire': {'view_gzip_bytes': None, 'walk_gzip_bytes': sum(gzip_bytes(p) for p in walk) or None}}
     loads = view_files(site, glb_file)
