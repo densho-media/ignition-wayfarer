@@ -4,7 +4,8 @@
 
     python3 tools/explore_check.py <site dir> --out <dir> [--chrome <binary>] [--profiles phone landscape desktop]
 
-Per profile, cold and repeat: the ship loads with every exported mesh node and triangle of Explore Ship, within the 5 MB wire budget,
+Per profile, cold and repeat: the ship loads with every exported mesh node and triangle of Explore Ship (each batched placement mapped to
+its own triangle range), within the 5 MB wire budget,
 without any Godot, EVA or Draco file; one finger (or the mouse) turns, two fingers (or the wheel) zoom, the keys turn, zoom and reset;
 a still view draws nothing. Then the three ways on (Walk inside, Go outside, Full 3D viewer with the pose carried), the Explore tab from
 another page, and the fallback without WebGL. Writes check.json and a screenshot per profile.
@@ -31,7 +32,7 @@ PROFILES = {
     'landscape': {'width': 844, 'height': 390, 'deviceScaleFactor': 3, 'mobile': True, 'touch': True},
     'desktop': {'width': 1280, 'height': 800, 'deviceScaleFactor': 1, 'mobile': False, 'touch': False},
 }
-GODOT_OR_EVA = ('/play/', '.pck', '.wasm', 'engine-', 'walk-', 'draco', '/viewer/model/', 'viewer.js')
+GODOT_OR_EVA = ('/play/', '.pck', '.wasm', 'engine-', 'walk-', 'draco', '/viewer/model/wayfarer-', '/viewer/model/nodes-', 'viewer.js')
 UNCOMPRESSED = ('.webp', '.png', '.jpg')
 READY_SECONDS = 240
 REPEAT_WIRE_LIMIT_BYTES = 50_000
@@ -163,10 +164,18 @@ def run_profile(name, profile, url, site, chrome, traffic, out, record):
     errors = [text for kind, text in console if kind in ('error', 'assert', 'exception')]
     record(f'{name}: no script errors', not errors, errors=errors[:3])
     parity = page.js('(() => { let nodes = 0, triangles = 0; window.wayfarerExplore.model.traverse(o => { if (o.name.startsWith("WF_")) nodes++; '
-                     'if (o.isMesh) triangles += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; }); '
+                     'if (o.isMesh) triangles += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position?.count ?? 0) / 3; }); '
                      'return [nodes, triangles]; })()')
     record(f'{name}: every exported mesh node and triangle of Explore Ship', parity == [viewer['glb']['mesh_nodes'], viewer['triangles']],
            first_look=parity, viewer=[viewer['glb']['mesh_nodes'], viewer['triangles']])
+    components = page.js('(() => { const batched = new Map(); let mapped = 0, merged = 0; window.wayfarerExplore.model.traverse(o => { '
+                         'if (o.userData.batchedTriangles) batched.set(o.name, o.userData.batchedTriangles); }); '
+                         'for (const b of window.wayfarerExplore.batches) { const { nodes, firstTriangle } = b.userData.components; merged += b.geometry.index.count / 3; '
+                         'nodes.forEach((n, i) => { const end = i + 1 < nodes.length ? firstTriangle[i + 1] : b.geometry.index.count / 3; '
+                         'if (batched.get(n) === end - firstTriangle[i]) mapped++; }); } '
+                         'return { placements: batched.size, mapped, batches: window.wayfarerExplore.batches.length, merged_triangles: merged }; })()')
+    record(f'{name}: every batched placement maps to its own triangle range', components['placements'] > 0 and components['mapped'] == components['placements'],
+           **components)
     calls = page.js('window.wayfarerExplore.renderer.calls')
 
     centre = canvas_centre(page)

@@ -91,13 +91,58 @@ What the validation shows about the harness (not about devices):
   first visit and after every package change. #116 (progressive delivery) changes exactly these rows; rerun the same procedure on the
   same device before and after.
 
+## 6. #145: the capture path for the deployed revision (piece of #144)
+
+**Result: the capture path is ready for the deployed build; every device number is still PENDING (HW).** No phone or GPU is
+available in this container and the Pages host is outside its network allowance, so nothing here is a device result.
+
+What #145 added to the #118 harness (lab files only; no page, script or package change):
+
+- **First Look** (`--experience firstlook`, harness option "First look"): the 3-D ship view on Explore, measured through the state its
+  page already publishes. Control is the first drawn ship; the record adds draw calls, triangles and redraws in the measured window
+  (`runtime.first_look`).
+- **Auto against fixed settings** (`--graphics auto|high|medium|low`, harness option "Graphics"): pins the #124 setting for the visit
+  through the argument the play page already accepts; never saved. The record stores the applied setting and the engine's rung and
+  steps (`settings.graphics`, `runtime.quality`).
+- **Deployed revision in every record** (`build.play.git_revision`, `build.first_look.git_revision`, model identity) and in the result
+  table, so a capture taken before a deploy finished is visible as such.
+- **The #145 session** in [PROCEDURE.md](PROCEDURE.md): 13 records per device (four experiences cold and warm, the walk under Auto,
+  High, Medium and Low, one ten-minute Auto run), about 75 minutes.
+
+Verification on a local build of main `9ae6ccd` (CI's commands; quick pipeline PASS, geometry diff 0 against
+`baseline_ech_low_tabs_111`), served by `serve.py`. EMU+SW, relative only; data `results/sw145/`, table `results/sw145_summary.json`.
+
+| Run | Control | Before control (gzip) | Frame p50 / p95 | Other |
+| --- | --- | --- | --- | --- |
+| First look, phone, driver, cold / warm (30 s) | 2.7 / 2.2 s | 5.0 / 0 MB | 433 / 683, 417 / 567 ms | 5,731 draw calls, 1.83 M triangles; 66-67 redraws |
+| First look, desktop, driver, cold (30 s) | 2.9 s | 5.0 MB | 633 / 867 ms | same scene counts |
+| First look, phone, bookmarklet path, cold (60 s) | 2.3 s | 5.0 MB | 433 / 583 ms | 130 redraws; the harness frame works for First Look |
+| Interior, phone, pinned Low, cold / warm (30 s) | 12.1 / 5.9 s | 39.0 / 0 MB | 383 / 483, 383 / 500 ms | rung 0, scale 0.35 as pinned |
+| Interior, phone, pinned Auto, cold (30 s) | 12.7 s | 39.0 MB | 433 / 517 ms | rung 2, scale 0.354 |
+| Interior, phone, pinned Auto, cold, **10 min** | 11.9 s | 39.0 MB | 383 / 500 ms (1,514 frames, 61 windows) | drift p50 0.89, p95 0.73; wasm heap flat at 194 MB; tab PSS 0.97 GB; Auto stepped 0 → 3 in the first 62 s, then held |
+
+What this shows about the harness, not about devices:
+
+- Pinned settings reach the engine (the rung and scale match the setting in every record) and are labelled in the table.
+- Cold and warm are told apart for First Look from its GLB, as for the walk from its engine and pack.
+- The ten-minute path completes, keeps 10 s windows to the end and shows no heap growth under SW.
+- First Look redraws only while the camera moves, so its frame percentiles mix idle and drawn frames and its first-window drift (up to
+  45x here) is the idle start of the drag, not a slowdown. Judge First Look by p95 and the redraw count, never by its drift.
+- The 5,731 draw calls of the First Look scene are what #146 reduces; rerun the First Look rows after #146 lands.
+
+Deployed revision: main run 50303984227 deployed `19a412e` (the following commit `9ae6ccd` only deletes a landed `work/` folder and
+builds the same site) with the deploy, live verification and the live browser checks green. Outstanding gates, all **PENDING (HW)**:
+the #145 session on the reference entry phone (#85 D1) and one desktop; the bookmarklet on iPhone Safari (now 37 kB); `drive.mjs
+--cdp` against Android Chrome; the Auto thresholds (50/28 ms), desktop default and DPR 3 floor of #124 (TODO W GFX-6) tuned from those
+records.
+
 ## Run it
 
 ```bash
 # a built site (CI recipe) served like Pages
 python3 lab/studies/device-diagnostics/serve.py --site <site> --port 8765 &
 NODE_PATH=$(npm root -g) node lab/studies/device-diagnostics/drive.mjs --base http://127.0.0.1:8765/ignition-wayfarer/ \
-    --experience interior|exterior|helm [--profile phone|desktop] [--via direct|harness] [--seconds 60] [--runs cold,warm] \
+    --experience firstlook|interior|exterior|helm [--graphics auto|high|medium|low] [--profile phone|desktop] [--via direct|harness] [--seconds 60] [--runs cold,warm] \
     [--touch-probe on|off|on,off] --out <dir>
 python3 lab/studies/device-diagnostics/summarize.py <dir> [--json <file>]
 python3 lab/studies/device-diagnostics/build_bookmarklet.py [--check]     # after editing probe.js or harness.js

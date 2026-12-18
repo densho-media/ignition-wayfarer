@@ -9,20 +9,24 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const PROBE_SRC = fs.readFileSync(path.join(HERE, 'probe.js'), 'utf8');
 const HARNESS_BUNDLE = path.join(HERE, 'harness.bundle.js');
 
-const USAGE = `node drive.mjs --base <site root URL> --experience interior|exterior|helm --out <dir>
+const USAGE = `node drive.mjs --base <site root URL> --experience firstlook|interior|exterior|helm --out <dir>
   [--profile phone|desktop] [--seconds 60] [--runs cold,warm] [--cpu 1] [--touch-probe on|off, or one per run: on,off]
-  [--via direct|harness] [--cdp <endpoint of a browser started with remote debugging>] [--label <text>] [--class HW|EMU]`;
+  [--graphics auto|high|medium|low] [--via direct|harness] [--cdp <endpoint of a browser started with remote debugging>] [--label <text>] [--class HW|EMU]`;
 const arg = (name, fallback) => { const i = process.argv.indexOf('--' + name); return i > 0 ? process.argv[i + 1] : fallback; };
+const EXPERIENCES = ['firstlook', 'interior', 'exterior', 'helm'];
+const GRAPHICS_SETTINGS = ['auto', 'high', 'medium', 'low'];
 const BASE = arg('base');
 const EXPERIENCE = arg('experience', 'interior');
 const OUT = arg('out');
-if (!BASE || !OUT || !['interior', 'exterior', 'helm'].includes(EXPERIENCE)) { console.error(USAGE); process.exit(2); }
+if (!BASE || !OUT || !EXPERIENCES.includes(EXPERIENCE)) { console.error(USAGE); process.exit(2); }
 const PROFILE = arg('profile', 'phone');
 const SECONDS = Number(arg('seconds', 60));
 const RUNS = arg('runs', 'cold,warm').split(',');
 const CPU_THROTTLE = Number(arg('cpu', 1));
 const TOUCH_PROBE_BY_RUN = arg('touch-probe', 'on').split(',').map((v) => v === 'on');
 let TOUCH_PROBE = TOUCH_PROBE_BY_RUN[0];
+const GRAPHICS = arg('graphics', '');
+if (GRAPHICS && !GRAPHICS_SETTINGS.includes(GRAPHICS)) { console.error(USAGE); process.exit(2); }
 const VIA = arg('via', 'direct');
 const CDP = arg('cdp', '');
 const LABEL = arg('label', CDP ? 'attached browser' : `local chromium ${PROFILE}`);
@@ -82,12 +86,18 @@ const until = async (fn, timeoutMs) => {
 };
 
 function playFrame(page) {
-  return VIA === 'harness' ? page.frames().find((f) => f.url().includes('/play/') && f !== page.mainFrame()) : page.mainFrame();
+  return VIA === 'harness' ? page.frames().find((f) => f.url().includes(EXPERIENCE === 'firstlook' ? '/explore/' : '/play/') && f !== page.mainFrame()) : page.mainFrame();
+}
+
+function engineQuery() {
+  const args = [...(TOUCH_PROBE ? ['--touch-probe'] : []), ...(GRAPHICS ? [`--graphics=${GRAPHICS}`] : [])];
+  return args.length ? '?' + ['--', ...args].map((a) => 'arg=' + a).join('&') : '';
 }
 
 async function playUrl() {
+  if (EXPERIENCE === 'firstlook') return new URL('explore/', BASE).href;
   const play = await (await fetch(new URL('play/play.json', BASE))).json();
-  return new URL('play/' + play.entry + (TOUCH_PROBE ? '?arg=--&arg=--touch-probe' : '') + HASHES[EXPERIENCE], BASE).href;
+  return new URL('play/' + play.entry + engineQuery() + HASHES[EXPERIENCE], BASE).href;
 }
 
 async function usesTouch(page) {
@@ -96,6 +106,15 @@ async function usesTouch(page) {
 
 async function viewport(page) {
   return page.viewportSize() || page.evaluate(() => ({ width: innerWidth, height: innerHeight }));
+}
+
+async function dragArea(page) {
+  if (EXPERIENCE === 'firstlook') {
+    const r = await playFrame(page).evaluate(() => document.getElementById('view').getBoundingClientRect().toJSON());
+    return { x0: r.x + r.width * 0.5, y0: r.y + r.height * 0.5, swing: r.width * 0.2 };
+  }
+  const { width, height } = await viewport(page);
+  return EXPERIENCE === 'interior' ? { x0: 110, y0: height - 90, swing: 0 } : { x0: width * 0.72, y0: height * 0.55, swing: 60 };
 }
 
 async function clearSiteData(page, cdp) {
@@ -126,15 +145,14 @@ async function answerFirstDialog(page, cdp) {
 }
 
 async function holdInput(page, cdp, seconds) {
-  const { width, height } = await viewport(page);
   const touch = await usesTouch(page);
   const walk = EXPERIENCE === 'interior';
-  const x0 = walk ? 110 : width * 0.72, y0 = walk ? height - 90 : height * 0.55;
+  const { x0, y0, swing } = await dragArea(page);
   if (touch) await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: x0, y: y0, id: 1 }] });
   else { await page.mouse.move(x0, y0); await page.mouse.down(); }
   const end = Date.now() + seconds * 1000;
   for (let k = 0; Date.now() < end; k++) {
-    const x = walk ? x0 : x0 + 60 * Math.sin(k / 6), y = walk ? y0 - 64 : y0;
+    const x = walk ? x0 : x0 + swing * Math.sin(k / 6), y = walk ? y0 - 64 : y0;
     if (touch) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y, id: 1 }] });
     else await page.mouse.move(x, y);
     await page.waitForTimeout(250);
@@ -157,7 +175,7 @@ async function directRun(page, cdp, url) {
   await frame().evaluate(() => wfDiag.mark(window, 'measure_end'));
   const record = await frame().evaluate((extra) => wfDiag.snapshot(window, extra), {
     tool: 'driver', label: LABEL, declaredClass: DECLARED_CLASS, emulated: !CDP,
-    settings: { seconds: SECONDS, warm_up_s: WARM_UP_MS / 1000, profile: CDP ? 'attached' : PROFILE, cpu_throttle: CPU_THROTTLE, frame: 'top', reached_control: !!control, dialog_answers: answers },
+    settings: { graphics_requested: GRAPHICS || 'default', seconds: SECONDS, warm_up_s: WARM_UP_MS / 1000, profile: CDP ? 'attached' : PROFILE, cpu_throttle: CPU_THROTTLE, frame: 'top', reached_control: !!control, dialog_answers: answers },
   });
   record.extra = { wall_s: (Date.now() - t0) / 1000 };
   return record;
@@ -172,7 +190,7 @@ async function harnessRun(page, cdp, index) {
     await page.evaluate(() => window.wfDiagHarness.show());
   }
   const recordPromise = page.evaluate((options) => window.wfDiagHarness.measure(options), {
-    experience: EXPERIENCE, seconds: SECONDS, declaredClass: DECLARED_CLASS, touchProbe: TOUCH_PROBE, label: LABEL, notes: 'driven through the bookmarklet harness',
+    experience: EXPERIENCE, graphics: GRAPHICS, seconds: SECONDS, declaredClass: DECLARED_CLASS, touchProbe: TOUCH_PROBE, label: LABEL, notes: 'driven through the bookmarklet harness',
   });
   const reached = await until(async () => {
     const f = playFrame(page);
@@ -199,10 +217,10 @@ for (const [index, name] of RUNS.entries()) {
   if (browser.profileDir) record.extra.pss_bytes = chromiumMemoryByProcessType(browser.profileDir);
   if (record.extra.pss_bytes) record.extra.pss_total = Object.values(record.extra.pss_bytes).reduce((a, b) => a + b, 0);
   record.extra.requested_run = name;
-  const tag = `${VIA}_${EXPERIENCE}_${CDP ? 'attached' : PROFILE}${CPU_THROTTLE > 1 ? `_cpu${CPU_THROTTLE}` : ''}${TOUCH_PROBE ? '' : '_noprobe'}_${SECONDS}s_${index}-${name}`;
+  const tag = `${VIA}_${EXPERIENCE}_${CDP ? 'attached' : PROFILE}${GRAPHICS ? `_gfx-${GRAPHICS}` : ''}${CPU_THROTTLE > 1 ? `_cpu${CPU_THROTTLE}` : ''}${TOUCH_PROBE ? '' : '_noprobe'}_${SECONDS}s_${index}-${name}`;
   await page.screenshot({ path: path.join(OUT, `${tag}.png`) }).catch(() => null);
   fs.writeFileSync(path.join(OUT, `${tag}.json`), JSON.stringify(record, null, 1));
   const m = record.frames.measured || {};
-  console.log(JSON.stringify({ tag, class: record.evidence_class, cache: record.cache, control_s: record.timeline_ms.control / 1000, p50: m.p50_ms, p95: m.p95_ms, drift: record.frames.drift, wasm_heap: record.memory.wasm_heap_peak, pss: record.extra.pss_total }));
+  console.log(JSON.stringify({ tag, class: record.evidence_class, cache: record.cache, control_s: record.timeline_ms.control / 1000, p50: m.p50_ms, p95: m.p95_ms, draws: record.runtime.first_look?.draws_measured, drift: record.frames.drift, wasm_heap: record.memory.wasm_heap_peak, pss: record.extra.pss_total }));
 }
 await browser.close();
