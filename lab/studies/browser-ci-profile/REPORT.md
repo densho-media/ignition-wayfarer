@@ -225,3 +225,52 @@ to the equivalence part; no substitution was made.
   browser stage is about 9 to 15 min. The rest needs the build (B3) or frames on demand for the real-time parts (owner decision).
 - A faster CI renderer (an LLVM SwiftShader build or Mesa lavapipe, as this container uses) would cut every real-time part, but needs a
   workflow change (protected) and changes the renderer the checks name; not done.
+
+## 11. B6 result (#147): a faster software renderer, five parts
+
+#147 (program #144) changed `tools/web_check.py` and the browser jobs of `.github/workflows/web-explorer.yml`. Numbers in
+`results/b6.json`. Classes: CI (GitHub `ubuntu-24.04` runners, Google Chrome 158), LOCAL-CI (section 10).
+
+**Lever.** Section 10 left the real-time parts bound by SwiftShader's frame cost on the runner. Mesa's llvmpipe rasterizer, reached
+through ANGLE's Vulkan backend (lavapipe, `--use-angle=vulkan --enable-features=Vulkan`, Ubuntu's `mesa-vulkan-drivers`), is also
+software WebGL on the CPU and still draws in real time, about 2 to 3 times faster. ANGLE's EGL route to llvmpipe works in this container
+but not on the runner (no `libEGL.so.1`). `web_check.py --webgl auto` (the default) probes each Chrome binary when it first starts,
+uses the first of lavapipe, llvmpipe and SwiftShader that draws WebGL 2 under its own name, and reports the renderer string in
+check.json and the run notice. Without Mesa it falls back to SwiftShader and still runs every check.
+
+**Rebalance.** With the real-time parts 2 to 3 times shorter, the frame-on-demand equivalence part (not render-bound: Godot logic at a
+fixed 60 fps, drawing off) became the slowest at 9.8 min. It now runs on two runners: equivalence-walk (the walk, worker route and
+inspection checks) and equivalence-eva (EVA Operations), with the review pages beside the EVA session. Every check is kept; a live
+check keeps the review pages after the viewer.
+
+**CI (minutes).** Before: the five Web explorer runs after #123 (ci_profile.py since 2026-12-18 09:30Z). After: this branch.
+
+| Run | Build | Browser stage (slowest part) | Push to recorded site | Browser runner-min |
+| --- | --- | --- | --- | --- |
+| Before, median of 5 | 9.3 | 12.4 | 24.5 | 44.4 |
+| af5d8ab, ee1ede5 (no Mesa on the runner: SwiftShader fallback) | 10.9, 12.6 | 10.6, 12.0 | 22.0, 25.9 | 39.4, 37.7 |
+| cf9a2f6, d9a97f5 (lavapipe, four parts) | 7.8, 10.1 | 10.2, 9.8 (equivalence) | 18.6, 20.6 | 23.6, 25.3 |
+| b557982 (lavapipe, five parts) | 7.4 | 6.8 (main-viewer with pages) | 14.9 | 24.0 |
+| 2e87b60 (final) | 9.3 | 6.0 (walk) | 15.9 | 24.5 |
+
+Final parts (s): main-viewer 221, main-play 287, equivalence-eva 287, equivalence-walk 317, walk 359. Real-time parts on lavapipe
+before the split: main-viewer 3.3 min, main-play 4.5, walk 5.7 (SwiftShader medians 10.4, 9.7, 10.9). Live checks on main are
+measured once this lands; they use the same lavapipe step.
+
+**Incremental (LOCAL-CI, seconds, one run each).** main-play 207 (SwiftShader 508), walk 238 (609), main-viewer 152 (516), all checks
+passing on both renderers; equivalence-eva 239 and equivalence-walk 369 with frames on demand.
+
+**Regression detection (LOCAL-CI, llvmpipe).** The section 5 regressions fail on the same first checks as on SwiftShader: touch
+blocked on the game canvas fails "touch walk: welcome completed by a tap" in 118 s; Arrow Up swallowed fails the same 8 checks of
+main-play, first "controls: the setup takes the chosen keys and closes", in 593 s.
+
+**Real-time coverage kept (section 6).** Nothing moved to frames on demand. Every real-time item still runs in real time; the renderer
+is still software on the runner's CPU, so frame rates remain relative only (never device performance).
+
+**Gaps.**
+- The 15 min complete target is met only when the build is fast: push to recorded site is 14.9 to 15.9 min, and the build alone
+  varies 7.4 to 12.6 min between runners. The build is now the larger half of the critical path.
+- The 5 min incremental target is not met: a single real-time part takes 3.7 to 6 min on CI, and a fresh runner rebuilds the site.
+- Runner time of the browser stage fell from about 44 to about 24 runner-min despite the fifth part.
+- The checks now render with llvmpipe, not SwiftShader. A fault that appears only under SwiftShader would no longer be seen in CI;
+  neither renderer is a phone or desktop GPU.
