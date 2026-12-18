@@ -17,7 +17,7 @@
   "batching": "opaque meshes merged per material and 40 m ship-axis cell (web/explore/batch.js); transparent, hidden drive-effect and single meshes stay as they are; positions Float32 baked in the model frame, normals Int8 normalized, mirrored placements re-wound; merged arrays released after GPU upload",
   "component_map": "each batch keeps node names and first-triangle offsets (userData.components); explore_check verifies every batched placement maps to a triangle range of its own size",
   "poses": "default framing and the #104 bookmarks habitat, bow, aft, plus brow_close (205,25,60 -> 150,0,0)",
-  "tools": "work/146-first-look-draw-calls/measure.mjs, gpu_bytes.mjs, viewer_still.mjs (task folder; not kept on main)"
+  "tools": "work/146-first-look-draw-calls/measure.mjs, gpu_bytes.mjs, viewer_still.mjs (task folder, kept in commit 290d466; restore with git show 290d466:<path>)"
  },
  "performance": {
   "views_before_after": {
