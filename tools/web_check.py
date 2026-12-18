@@ -805,8 +805,7 @@ def run_touch_walk(url, play_release, binary, sandbox, out, record_check, metric
         def scene(s):
             return (s or {}).get('scene') or {}
 
-        page.send('Emulation.setDeviceMetricsOverride', {'width': 844, 'height': 390, 'deviceScaleFactor': 3, 'mobile': True,
-                                                          'screenOrientation': {'type': 'landscapePrimary', 'angle': 90}})
+        page.send('Emulation.setDeviceMetricsOverride', LANDSCAPE)
         page.send('Emulation.setTouchEmulationEnabled', {'enabled': True, 'maxTouchPoints': 5})
         page.send('Page.navigate', {'url': url + play_release['page'] + '?arg=--&arg=--touch-probe&arg=--excursion'})   # the boarding-line start
         s = until(lambda s: s['mode'] == 'welcome' and s['panel'] and scene(s).get('scene') == 'excursion', 300)
@@ -822,6 +821,7 @@ def run_touch_walk(url, play_release, binary, sandbox, out, record_check, metric
         need('touch walk: welcome completed by a tap', s)
         page.frames(2)
         page.screenshot(out / 'touch_walk_1_station.png')
+        page.send('Emulation.setDeviceMetricsOverride', {**LANDSCAPE, 'deviceScaleFactor': FRAME_BOUND_PHONE_RATIO})
         record_check('touch walk: weightless line: 1-D stick, look, View and Map', s['move'] == '1d' and s['look']
                      and button(s, 'exc.view') and button(s, 'exc.map'), buttons=[b[0] for b in s['buttons']])
         s0 = scene(s).get('s', 0.0)
@@ -919,6 +919,12 @@ def cdp_key(label):
 
 PORTRAIT = {'width': 390, 'height': 844, 'deviceScaleFactor': 3, 'mobile': True, 'screenOrientation': {'type': 'portraitPrimary', 'angle': 0}}
 LANDSCAPE = {'width': 844, 'height': 390, 'deviceScaleFactor': 3, 'mobile': True, 'screenOrientation': {'type': 'landscapePrimary', 'angle': 90}}
+DESKTOP = {'width': 1280, 'height': 800, 'deviceScaleFactor': 1, 'mobile': False}
+# A software-rendered Godot frame costs in proportion to its pixels, and the real-time checks wait on frames. After its first view
+# and screenshot at the device's own ratio, each Godot session draws at these ratios: CSS layout, input positions and real-time
+# pacing stay (lab/studies/browser-ci-profile, #123).
+FRAME_BOUND_DESKTOP_RATIO = 0.5
+FRAME_BOUND_PHONE_RATIO = 1
 ROTATE_AFTER = 3          # --rotate: the phone turns upright after this many answered actions
 
 
@@ -1054,10 +1060,21 @@ def run_training(url, play_release, binary, sandbox, out, record_check, metrics,
         log.close()
 
 
-def run_main(url, release, build, binary, sandbox, out, record_check, metrics, sections=('viewer', 'play')):
+PARTS = ('main', 'equivalence', 'walk')     # the main visitor walk, browser-vs-native, the touch walk
+# CI splits the main walk across runners (software WebGL is CPU-bound): the viewer, the experiences, and the phone and review pages.
+# A site check runs the pages beside the frame-on-demand equivalence session, whose runner is otherwise idle after a few minutes;
+# a live check has no equivalence part, so there they stay with the viewer.
+MAIN_SECTIONS = ('viewer', 'play', 'pages')
+MAIN_SHARDS = {'main-viewer': ('viewer', 'pages'), 'main-play': ('play',)}
+SITE_SHARDS = MAIN_SHARDS | {'main-viewer': ('viewer',), 'equivalence': ('pages',)}
+# Once a key the player chose was not taken, the checks that depend on it wait this long instead of their full real-time limits.
+FAILED_INPUT_WAIT_S = 5
+
+
+def run_main(url, release, build, binary, sandbox, out, record_check, metrics, sections=MAIN_SECTIONS):
     """The visitor's walk in one browser: start page, Explore Ship, Explore Interior and Explore Exterior, switching and memory, phone, review.
-    sections: 'viewer' (Explore Ship's interaction checks, phone, review pages) and 'play' (the experiences and the switching chain);
-    both start on the start page. CI runs them on two runners (parts main-viewer and main-play), `main` runs both in one browser."""
+    sections: 'viewer' (Explore Ship's interaction checks), 'play' (the experiences and the switching chain) and 'pages' (the phone
+    and the review pages); each starts on the start page. CI runs them on separate runners (MAIN_SHARDS, SITE_SHARDS), `main` runs all in one browser."""
     play_release = release['experiences'].get('play')
     profile = tempfile.mkdtemp(prefix='wf-web-check-')
     log = open(out / 'chrome.log', 'w')
@@ -1337,6 +1354,7 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                     press(k)
                     moved = page.wait(f"{CTL} && ({CTL}.asking !== {json.dumps(asked)} || {CTL}.state === '')", timeout)
                     got.append((asked, k, bool(moved)))
+                    timeout = timeout if moved else FAILED_INPUT_WAIT_S
                 return got
 
             def walk_until(k, timeout, metres=0.5):
@@ -1407,6 +1425,7 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                 # suggested W/A/S/D; nothing is put into the profile beforehand.
                 setup = page.wait(f"{CTL} && {CTL}.state === 'listen' && {CTL}.mode === 'setup'", 120) and page.js(CTL)
                 page.screenshot(out / 'interior_first_launch.png')
+                page.send('Emulation.setDeviceMetricsOverride', {**DESKTOP, 'deviceScaleFactor': FRAME_BOUND_DESKTOP_RATIO})
                 record_check('controls: a new browser profile opens the controls setup, Move forward first',
                              bool(setup) and setup['asking'] == 'player.move_forward' and setup['experience'] == 'interior'
                              and setup['missing'][:1] == ['player.move_forward'] and setup['profile'] == 'new', state=setup)
@@ -1417,6 +1436,8 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                                                                           'exc.jump', 'exc.run'] and all(m for *_, m in answers)
                              and done['keys']['player.move_forward'].startswith('↑') and done['keys']['exc.run'].startswith('Shift'),
                              answers=answers, state=done, persistent=(done or {}).get('persistent'))
+                keys_taken = bool(done) and all(m for *_, m in answers)
+                patience = lambda seconds: seconds if keys_taken else min(seconds, FAILED_INPUT_WAIT_S)
                 time.sleep(3)
                 page.wait('!!window.wayfarerWalk', 60)
                 before = page.js('window.wayfarerWalk')
@@ -1424,7 +1445,7 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                              and before.get('start') == 'RING' and before.get('zone') == 'RING_A' and before.get('move') == 'WALK'
                              and before.get('model') is True and 0.45 < (before.get('g') or 0) < 0.55, state=before)
                 # W, the old default, is not the player's key: held for 30 s it moves nothing.
-                w_moved, w_before, w_after = walk_until('w', 30, metres=0.05)
+                w_moved, w_before, w_after = walk_until('w', patience(30), metres=0.05)
                 record_check('controls: the old default W does not move the trainee', not w_moved, before=w_before, after=w_after)
                 # The chosen Move forward held: a software-rendered runner steps physics at a fraction of real time (as in the touch
                 # walk), so the key stays down until the body has moved.
@@ -1432,32 +1453,32 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                 dist = lambda a, b: math.dist([a[k] for k in 'xyz'], [b[k] for k in 'xyz']) if a and b else 0.0
                 page.send('Input.dispatchKeyEvent', {'type': 'keyDown', 'key': 'ArrowUp', 'code': 'ArrowUp', 'windowsVirtualKeyCode': 38})
                 walked = page.wait(f"window.wayfarerWalk && window.wayfarerWalk.clip === 'walk' && Math.hypot(window.wayfarerWalk.x - {before['x']}, "
-                                  f"window.wayfarerWalk.y - {before['y']}, window.wayfarerWalk.z - {before['z']}) > 0.5" if before else 'false', 180)
+                                  f"window.wayfarerWalk.y - {before['y']}, window.wayfarerWalk.z - {before['z']}) > 0.5" if before else 'false', patience(180))
                 page.send('Input.dispatchKeyEvent', {'type': 'keyUp', 'key': 'ArrowUp', 'code': 'ArrowUp', 'windowsVirtualKeyCode': 38})
                 now = page.js('window.wayfarerWalk')
                 record_check('play: interior: the trainee walks on the chosen Move forward (↑) with the walk clip', bool(before) and walked and dist(before, now) > 0.5,
                              metres=round(dist(before, now), 2), seconds=round(time.monotonic() - t_w, 1), before=before, after=now)
                 page.wait("window.wayfarerWalk && window.wayfarerWalk.state === 'GROUND' && window.wayfarerWalk.speed < 0.1", 60)
                 key(' ', 'Space', 32)
-                jumped = page.wait('window.wayfarerWalk && window.wayfarerWalk.jumps >= 1 && window.wayfarerWalk.landings >= 1', 120)
+                jumped = page.wait('window.wayfarerWalk && window.wayfarerWalk.jumps >= 1 && window.wayfarerWalk.landings >= 1', patience(120))
                 record_check('play: interior: the chosen Jump (Space) jumps once and the trainee lands', jumped, state=page.js('window.wayfarerWalk'))
                 # The Controls menu (F10 here; the Controls button is the pointer route): Move forward changes from ↑ to W at once.
                 press('F10')
-                opened = page.wait(f"{CTL} && {CTL}.state === 'codex'", 60)
+                opened = page.wait(f"{CTL} && {CTL}.state === 'codex'", patience(60))
                 page.screenshot(out / 'interior_controls_menu.png')
-                for _ in range(40):
+                for _ in range(40 if opened else 0):
                     if page.js(f"{CTL}.pick") == 'player.move_forward':
                         break
                     press('ArrowDown', 0.05)
                     page.wait(f"{CTL} && {CTL}.pick !== ''", 10)
                 picked = page.js(f"{CTL}.pick") == 'player.move_forward'
                 press('Enter')
-                listening = page.wait(f"{CTL} && {CTL}.state === 'listen' && {CTL}.mode === 'rebind'", 60)
+                listening = page.wait(f"{CTL} && {CTL}.state === 'listen' && {CTL}.mode === 'rebind'", patience(60))
                 press('w')
-                changed = page.wait(f"{CTL} && {CTL}.state === 'codex' && {CTL}.keys['player.move_forward'].startsWith('W')", 60)
+                changed = page.wait(f"{CTL} && {CTL}.state === 'codex' && {CTL}.keys['player.move_forward'].startsWith('W')", patience(60))
                 press('Escape')
-                closed = page.wait(f"{CTL} && {CTL}.state === ''", 60)
-                moved_w, *_ = walk_until('w', 180)
+                closed = page.wait(f"{CTL} && {CTL}.state === ''", patience(60))
+                moved_w, *_ = walk_until('w', patience(180))
                 record_check('controls: the Controls menu changes Move forward to W and it works at once',
                              bool(opened and picked and listening and changed and closed and moved_w), opened=opened, picked=picked, listening=listening,
                              changed=changed, closed=closed, walked=moved_w, state=page.js(CTL))
@@ -1474,7 +1495,7 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                 reloaded = traffic.wait_console('WF_EXCURSION ready', mark_r, 300)
                 restored = page.wait(f"{CTL} && {CTL}.experience === 'interior'", 60) and (time.sleep(5) or page.js(CTL))
                 page.wait('!!window.wayfarerWalk', 60)
-                moved_r, *_ = walk_until('w', 180)
+                moved_r, *_ = walk_until('w', patience(180))
                 record_check('controls: after a reload the same profile keeps W and asks nothing',
                              bool(reloaded and restored) and restored['state'] == '' and restored['missing'] == []
                              and restored['keys']['player.move_forward'].startswith('W') and restored['profile'] == '' and moved_r,
@@ -1484,7 +1505,7 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                 reqs = after(mark, 'interior')
                 metrics['play'] = {'interactive_s': play_s, 'transferred_bytes': sum(b for _, _, b, _ in reqs), 'requests': len(reqs),
                                    'raf': fps, 'start_ms': page.js('window.wayfarerPlay.start_ms'), 'renderer_rss_mb': rss(chrome.process.pid, 'renderer'),
-                                   'renderer': 'SwiftShader software WebGL, 1280x800'}
+                                   'renderer': f'SwiftShader software WebGL, 1280x800 CSS px at device pixel ratio {FRAME_BOUND_DESKTOP_RATIO}'}
             leave('interior')
             canvases = page.js("document.querySelectorAll('canvas').length")
             record_check('switching: back on the start page with no canvas or engine left', canvases == 0 and not page.js('!!window.Engine'))
@@ -1534,7 +1555,7 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                              walking and released and lifted and undocked and drone, walking=walking, released=released, lifted=lifted,
                              undocked=undocked, drone=drone, mag_walk=mag_walk, state=page.js('window.wayfarerEva'))
                 metrics['exterior'] = {'interactive_s': play_s, 'start_ms': page.js('window.wayfarerPlay.start_ms'),
-                                       'renderer_rss_mb': rss(chrome.process.pid, 'renderer'), 'renderer': 'SwiftShader software WebGL, 1280x800'}
+                                       'renderer_rss_mb': rss(chrome.process.pid, 'renderer'), 'renderer': f'SwiftShader software WebGL, 1280x800 CSS px at device pixel ratio {FRAME_BOUND_DESKTOP_RATIO}'}
                 after(mark, 'exterior')
             leave('exterior')
             canvases = page.js("document.querySelectorAll('canvas').length")
@@ -1554,7 +1575,7 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                                  'note': 'page-renderer RSS on the start page after each experience, after one garbage collection, settled up to 30 s; Chrome runs with '
                                          'the back-forward cache off (with it on, Chrome keeps left pages until it evicts them)'}
 
-        if 'viewer' in sections:
+        if 'pages' in sections:
             # Phone: the start page and the viewer at 390 x 844 with touch.
             page.send('Emulation.setDeviceMetricsOverride', {'width': 390, 'height': 844, 'deviceScaleFactor': 2, 'mobile': True})
             page.send('Emulation.setTouchEmulationEnabled', {'enabled': True, 'maxTouchPoints': 5})
@@ -1914,9 +1935,6 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
         log.close()
 
 
-PARTS = ('main', 'equivalence', 'walk')     # the main visitor walk, browser-vs-native, the touch walk
-# CI splits the main walk across two runners (software WebGL is CPU-bound): its viewer and its experiences sections
-MAIN_SHARDS = {'main-viewer': ('viewer',), 'main-play': ('play',)}
 OPTIONAL_PARTS = ('training', 'training-scripted')   # on request only (not in CI): the SYS-001 / DS-1 trainings, see run_training
 
 
@@ -1965,60 +1983,6 @@ def merge(site, part_dirs, out, record=False):
     return report
 
 
-PROBE_PAGE = r'''<!doctype html><body style="margin:0;background:#123"><canvas id=c style="width:100vw;height:100vh;display:block"></canvas><script>
-const c=document.getElementById('c');c.width=innerWidth*devicePixelRatio;c.height=innerHeight*devicePixelRatio;
-const gl=c.getContext('webgl2');const d=gl.getExtension('WEBGL_debug_renderer_info');
-window.renderer=d?gl.getParameter(d.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER);
-const vs=`#version 300 es
-in vec2 p;void main(){gl_Position=vec4(p,0,1);}`;
-const fs=`#version 300 es
-precision highp float;uniform float t;out vec4 o;void main(){vec2 u=gl_FragCoord.xy*0.01;float a=0.;for(int i=0;i<WORK;i++){a+=sin(u.x*float(i)+t)*cos(u.y-float(i));}o=vec4(fract(a),0.3,0.5,1);}`;
-function sh(k,s){const x=gl.createShader(k);gl.shaderSource(x,s);gl.compileShader(x);return x}
-const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs.replace('WORK',String(WORKN))));gl.linkProgram(pr);gl.useProgram(pr);
-const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
-gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);const ut=gl.getUniformLocation(pr,'t');
-window.frames=0;window.draw=true;function f(ts){if(window.draw){gl.uniform1f(ut,ts*0.001);gl.drawArrays(gl.TRIANGLES,0,3);}window.frames++;requestAnimationFrame(f)}requestAnimationFrame(f);
-window.sync=(n)=>{const px=new Uint8Array(4);const t0=performance.now();for(let i=0;i<n;i++){gl.uniform1f(ut,i);gl.drawArrays(gl.TRIANGLES,0,3);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);}return (performance.now()-t0)/n};
-window.cpu=()=>{const t0=performance.now();let s=0;for(let i=0;i<3e7;i++)s+=Math.sqrt(i);return performance.now()-t0};
-</script>'''
-
-
-def render_probe(binary, sandbox):
-    """TEMPORARY #123 diagnostic: the runner's CPU and the frame rate of one fixed WebGL load under several Chrome switch sets."""
-    import base64, platform, tempfile
-    cpu = Path('/proc/cpuinfo').read_text()
-    flags = next((l.split(':', 1)[1].split() for l in cpu.splitlines() if l.startswith('flags')), [])
-    system = {'nproc': os.cpu_count(), 'affinity': len(os.sched_getaffinity(0)),
-              'model': next((l.split(':', 1)[1].strip() for l in cpu.splitlines() if l.startswith('model name')), ''),
-              'simd': [f for f in ('sse4_2', 'avx', 'avx2', 'fma', 'avx512f') if f in flags],
-              'cpu_max': Path('/sys/fs/cgroup/cpu.max').read_text().strip() if Path('/sys/fs/cgroup/cpu.max').exists() else None,
-              'load': os.getloadavg(), 'kernel': platform.release()}
-    print(f'::notice title=render probe system::{json.dumps(system)}', flush=True)
-    for label, extra, dpr in (('ci', (), 1), ('ci-dpr3', (), 3), ('angle-default', ('--use-angle=default',), 1),
-                              ('no-vsync', ('--disable-gpu-vsync', '--disable-frame-rate-limit'), 1), ('raster4', ('--num-raster-threads=4',), 1)):
-        profile = tempfile.mkdtemp()
-        chrome = Chrome(binary, profile, open(os.path.join(profile, 'chrome.log'), 'w'), sandbox, extra=extra)
-        r = {'label': label}
-        try:
-            page = Page(chrome)
-            page.send('Emulation.setDeviceMetricsOverride', {'width': 1280 // dpr, 'height': 800 // dpr, 'deviceScaleFactor': dpr, 'mobile': False})
-            page.send('Page.navigate', {'url': 'data:text/html;base64,' + base64.b64encode(PROBE_PAGE.replace('WORKN', '32').encode()).decode()})
-            page.wait('window.renderer !== undefined && window.frames > 2', 120)
-            status = chrome.send('SystemInfo.getInfo')['gpu']['featureStatus']
-            r |= {'renderer': page.js('window.renderer'), 'cpu_ms': round(page.js('cpu()')),
-                  'status': {k: status.get(k) for k in ('gpu_compositing', 'webgl', 'rasterization')}}
-            page.js('window.draw = false'); f0 = page.js('frames'); time.sleep(3); r['raf_idle_fps'] = round((page.js('frames') - f0) / 3, 1)
-            page.js('window.draw = true'); f0 = page.js('frames'); t0 = time.monotonic(); time.sleep(8)
-            r['raf_draw_fps'] = round((page.js('frames') - f0) / (time.monotonic() - t0), 2)
-            page.js('window.draw = false'); time.sleep(0.5)
-            r['sync_draw_ms'] = round(page.js('sync(5)', timeout=300), 1)
-        except Exception as e:
-            r['error'] = repr(e)[:200]
-        finally:
-            chrome.close()
-        print(f'::notice title=render probe {label}::{json.dumps(r)}', flush=True)
-
-
 def check(site, out, binary, sandbox=True, record=False, play_seconds=900, live=None, recording=True, touch=True, parts=PARTS,
           frame_shell=None, training_names=None, rotate=False, desktop=(1280, 720)):
     """site: the local site directory, or None with live=<deployed URL ending in />, which reads release.json from there.
@@ -2036,8 +2000,6 @@ def check(site, out, binary, sandbox=True, record=False, play_seconds=900, live=
         url = f'http://127.0.0.1:{server.server_port}' + BASE
     play_release = release['experiences'].get('play')
     results, metrics = [], {}
-    if os.environ.get('GITHUB_ACTIONS'):
-        render_probe(binary, sandbox)
 
     def record_check(name, ok, **detail):
         results.append({'check': name, 'ok': bool(ok), **detail})
@@ -2059,7 +2021,8 @@ def check(site, out, binary, sandbox=True, record=False, play_seconds=900, live=
     if side:
         side.start()
     try:
-        sections = tuple(dict.fromkeys(x for k in parts for x in ({'main': ('viewer', 'play')} | MAIN_SHARDS).get(k, ())))
+        shards = {'main': MAIN_SECTIONS} | (MAIN_SHARDS if live else SITE_SHARDS)
+        sections = tuple(dict.fromkeys(x for k in parts for x in shards.get(k, ())))
         if sections:
             run_main(url, release, build, binary, sandbox, out, record_check, metrics, sections)
         if 'training' in parts and play_release:
@@ -2116,5 +2079,7 @@ if __name__ == '__main__':
     print(report['result'], f"{sum(r['ok'] for r in report['checks'])}/{len(report['checks'])} checks")
     if os.environ.get('GITHUB_ACTIONS'):
         loads = {r['check']: r.get('seconds') for r in report['checks'] if 'seconds' in r}
-        print(f"::notice title=web check::{report['result']} {sum(r['ok'] for r in report['checks'])}/{len(report['checks'])}; {report['browser']}; load s {loads}")
+        frame_rates = {k: (report['metrics'].get(k) or {}).get('raf') for k in ('viewer', 'play') if (report['metrics'].get(k) or {}).get('raf')}
+        print(f"::notice title=web check::{report['result']} {sum(r['ok'] for r in report['checks'])}/{len(report['checks'])}; {report['browser']}; "
+              f"load s {loads}; frames/s {frame_rates}")
     sys.exit(report['result'] != 'PASS')
