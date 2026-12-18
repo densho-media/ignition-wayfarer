@@ -1,6 +1,7 @@
 """Browser check of the Wayfarer site: headless Chrome over the DevTools pipe (standard library only).
 
-Serves the site under /ignition-wayfarer/ (the GitHub Pages project path) with software WebGL (SwiftShader) and the cache off,
+Serves the site under /ignition-wayfarer/ (the GitHub Pages project path) with software WebGL drawn in real time
+(Mesa llvmpipe where the system has it, else SwiftShader; --webgl) and the cache off,
 and walks it as a visitor does, recording every request:
   start      the start page loads only index.html, site.css, wos.js, release.json and thumbs/*.webp: no model, engine or library, no canvas
   viewer     Explore Ship from its link: whole-ship framing, orbit, zoom, pan, reset, presets, picking, the four styles, assembly states,
@@ -84,16 +85,60 @@ class Site(http.server.SimpleHTTPRequestHandler):
         pass
 
 
+# Software WebGL backends Chrome can draw with in a headless CI VM. Both draw every frame on the CPU in real time; llvmpipe (Mesa's
+# multithreaded LLVM rasterizer, through ANGLE's EGL backend) needs the system's Mesa EGL, SwiftShader ships with Chrome.
+WEBGL_SWITCHES = {
+    'llvmpipe': ('--use-gl=angle', '--use-angle=gl-egl'),
+    'swiftshader': ('--use-angle=swiftshader', '--enable-unsafe-swiftshader'),
+}
+WEBGL_PREFERENCE = ('llvmpipe', 'swiftshader')
+WEBGL_RENDERER_JS = """(() => { const gl = document.createElement('canvas').getContext('webgl2'); if (!gl) return '';
+  const d = gl.getExtension('WEBGL_debug_renderer_info'); return gl.getParameter(d ? d.UNMASKED_RENDERER_WEBGL : gl.RENDERER); })()"""
+webgl_backend = {}          # binary -> (backend, renderer string); filled by choose_webgl, empty means SwiftShader
+
+
+def webgl_switches(binary):
+    return WEBGL_SWITCHES[webgl_backend.get(binary, ('swiftshader',))[0]]
+
+
+def webgl_label(binary):
+    backend, renderer = webgl_backend.get(binary, ('swiftshader', 'SwiftShader'))
+    return f'{renderer} (software WebGL, {backend})'
+
+
+def probe_webgl(binary, backend, sandbox):
+    """The WebGL 2 renderer string Chrome reports with this backend's switches, '' when it draws no WebGL 2 there."""
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile, open(os.devnull, 'w') as log:
+        chrome = Chrome(binary, profile, log, sandbox, webgl=backend)
+        try:
+            return Page(chrome).js(WEBGL_RENDERER_JS, timeout=30) or ''
+        except (RuntimeError, TimeoutError):
+            return ''
+        finally:
+            chrome.close()
+
+
+def choose_webgl(binary, sandbox, wanted='auto'):
+    """Pick the software WebGL backend for `binary`: the first of WEBGL_PREFERENCE that draws WebGL 2 under its own name, or `wanted`."""
+    for backend in (WEBGL_PREFERENCE if wanted == 'auto' else (wanted,)):
+        renderer = probe_webgl(binary, backend, sandbox)
+        if backend in renderer.lower():
+            webgl_backend[binary] = (backend, renderer)
+            return webgl_backend[binary]
+    raise RuntimeError(f'{binary}: no software WebGL 2 backend draws ({wanted})')
+
+
 class Chrome:
     """One browser over --remote-debugging-pipe: NUL-terminated JSON messages on fds 3 (in) and 4 (out)."""
 
-    def __init__(self, binary, profile, log, sandbox=True, extra=()):
+    def __init__(self, binary, profile, log, sandbox=True, extra=(), webgl=None):
         to_chrome, from_chrome = os.pipe(), os.pipe()
         child_in, child_out = (fcntl.fcntl(fd, fcntl.F_DUPFD, 10) for fd in (to_chrome[0], from_chrome[1]))
 
         def fds():
             os.dup2(child_in, 3); os.dup2(child_out, 4)
-        args = [binary, '--headless=new', '--remote-debugging-pipe', '--use-angle=swiftshader', '--enable-unsafe-swiftshader',
+        switches = WEBGL_SWITCHES[webgl] if webgl else webgl_switches(binary)
+        args = [binary, '--headless=new', '--remote-debugging-pipe', *switches,
                 '--ignore-gpu-blocklist', '--no-first-run', '--no-default-browser-check', '--disable-extensions',
                 f'--user-data-dir={profile}', '--window-size=1280,800', *([] if sandbox and os.geteuid() else ['--no-sandbox']), *extra, 'about:blank']
         self.process = subprocess.Popen(args, pass_fds=(3, 4, child_in, child_out), preexec_fn=fds,
@@ -1287,7 +1332,7 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
             record_check('viewer: no script errors or WebGL warnings', not errors, errors=errors[:5])
             metrics['viewer'] = {'ready_s': viewer_s, 'transferred_bytes': sum(b for _, _, b, _ in reqs), 'requests': len(reqs),
                                  'raf': fps, **stats, 'renderer_rss_mb': rss(chrome.process.pid, 'renderer'),
-                                 'renderer': 'SwiftShader software WebGL, 1280x800'}
+                                 'renderer': f'{webgl_label(binary)}, 1280x800'}
 
             # The camera bookmark the drags wrote reopens the same view after a reload.
             page.send('Page.navigate', {'url': url + 'viewer/?reopen' + bookmark})     # a new URL, so the page really reloads
@@ -1527,7 +1572,7 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                 reqs = after(mark, 'interior')
                 metrics['play'] = {'interactive_s': play_s, 'transferred_bytes': sum(b for _, _, b, _ in reqs), 'requests': len(reqs),
                                    'raf': fps, 'start_ms': page.js('window.wayfarerPlay.start_ms'), 'renderer_rss_mb': rss(chrome.process.pid, 'renderer'),
-                                   'renderer': f'SwiftShader software WebGL, 1280x800 CSS px at device pixel ratio {FRAME_BOUND_DESKTOP_RATIO}'}
+                                   'renderer': f'{webgl_label(binary)}, 1280x800 CSS px at device pixel ratio {FRAME_BOUND_DESKTOP_RATIO}'}
             leave('interior')
             canvases = page.js("document.querySelectorAll('canvas').length")
             record_check('switching: back on the start page with no canvas or engine left', canvases == 0 and not page.js('!!window.Engine'))
@@ -1577,7 +1622,7 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                              walking and released and lifted and undocked and drone, walking=walking, released=released, lifted=lifted,
                              undocked=undocked, drone=drone, mag_walk=mag_walk, state=page.js('window.wayfarerEva'))
                 metrics['exterior'] = {'interactive_s': play_s, 'start_ms': page.js('window.wayfarerPlay.start_ms'),
-                                       'renderer_rss_mb': rss(chrome.process.pid, 'renderer'), 'renderer': f'SwiftShader software WebGL, 1280x800 CSS px at device pixel ratio {FRAME_BOUND_DESKTOP_RATIO}'}
+                                       'renderer_rss_mb': rss(chrome.process.pid, 'renderer'), 'renderer': f'{webgl_label(binary)}, 1280x800 CSS px at device pixel ratio {FRAME_BOUND_DESKTOP_RATIO}'}
                 after(mark, 'exterior')
             leave('exterior')
             canvases = page.js("document.querySelectorAll('canvas').length")
@@ -1983,7 +2028,7 @@ def merge(site, part_dirs, out, record=False):
     """One report from the parts' check.json (CI runs each part on its own runner against the same site); a part without a report,
     or with one for another release, fails. record: write it into the site's release.json, as a single run would."""
     release = json.loads((site / 'release.json').read_text())
-    results, metrics, browsers, seconds, parts = [], {}, [], {}, []
+    results, metrics, browsers, renderers, seconds, parts = [], {}, [], [], {}, []
     for d in part_dirs:
         try:
             rep = json.loads((d / 'check.json').read_text())
@@ -1994,11 +2039,12 @@ def merge(site, part_dirs, out, record=False):
         results += rep['checks']
         metrics.update(rep.get('metrics') or {})
         browsers += [rep['browser']] if rep.get('browser') and rep['browser'] not in browsers else []
+        renderers += [r for r in rep.get('renderer', '').split('; ') if r and r not in renderers]
         seconds[d.name] = rep.get('seconds')
         parts += rep.get('parts', [])
     version = ', '.join(browsers)
     report = {'result': 'PASS' if results and all(r['ok'] for r in results) else 'FAIL', 'browser': version,
-              'renderer': 'SwiftShader (software WebGL), headless', 'url': BASE, 'git_revision': release['git_revision'],
+              'renderer': '; '.join(renderers), 'url': BASE, 'git_revision': release['git_revision'],
               'release': release['release'], 'parts': parts, 'part_seconds': seconds, 'metrics': metrics, 'checks': results}
     out.mkdir(parents=True, exist_ok=True)
     (out / 'check.json').write_text(json.dumps(report, indent=2) + '\n')
@@ -2008,10 +2054,12 @@ def merge(site, part_dirs, out, record=False):
 
 
 def check(site, out, binary, sandbox=True, record=False, play_seconds=900, live=None, recording=True, touch=True, parts=PARTS,
-          frame_shell=None, training_names=None, rotate=False, desktop=(1280, 720)):
+          frame_shell=None, training_names=None, rotate=False, desktop=(1280, 720), webgl='auto'):
     """site: the local site directory, or None with live=<deployed URL ending in />, which reads release.json from there.
     parts: the sessions to run (PARTS); each part's check.json can be merged later (merge)."""
     out.mkdir(parents=True, exist_ok=True)
+    for b in dict.fromkeys(x for x in (binary, frame_shell) if x):
+        print('WebGL', b, choose_webgl(b, sandbox, webgl), flush=True)
     if live:
         fetch = lambda path: json.loads(urllib.request.urlopen(urllib.request.Request(live + path, headers={'Cache-Control': 'no-cache'}),
                                                                timeout=60).read())
@@ -2064,7 +2112,8 @@ def check(site, out, binary, sandbox=True, record=False, play_seconds=900, live=
             server.shutdown()
     version = subprocess.run([binary, '--version'], capture_output=True, text=True).stdout.strip()
     report = {'result': 'PASS' if results and all(r['ok'] for r in results) else 'FAIL', 'browser': version,
-              'renderer': 'SwiftShader (software WebGL), headless', 'url': live or BASE, 'git_revision': release['git_revision'],
+              'renderer': '; '.join(dict.fromkeys(f'{webgl_label(b)}, headless' for b in (binary, frame_shell) if b)),
+              'url': live or BASE, 'git_revision': release['git_revision'],
               'release': release['release'], 'parts': list(parts), 'seconds': round(time.monotonic() - t0), 'metrics': metrics, 'checks': results}
     (out / 'check.json').write_text(json.dumps(report, indent=2) + '\n')
     if record and not live:
@@ -2091,6 +2140,8 @@ if __name__ == '__main__':
     parser.add_argument('--training', action='append', choices=[t[0] for t in TRAINING], help='with training or training-scripted: only these trainings')
     parser.add_argument('--frame-shell', type=Path, help='Chrome headless shell binary: run the equivalence part there with frames on demand '
                         '(begin-frame control) instead of in real time; same checks, same frames')
+    parser.add_argument('--webgl', choices=('auto', *WEBGL_SWITCHES), default=os.environ.get('WAYFARER_WEBGL', 'auto'),
+                        help='software WebGL backend (auto: the first of %s that draws WebGL 2)' % ', '.join(WEBGL_PREFERENCE))
     parser.add_argument('--merge', type=Path, nargs='+', metavar='DIR', help="merge these parts' check.json into --out (with --record, into the site)")
     args = parser.parse_args()
     if args.merge:
@@ -2099,11 +2150,11 @@ if __name__ == '__main__':
         report = check(args.site and args.site.resolve(), args.out.resolve(), args.chrome, sandbox=not args.no_sandbox, record=args.record,
                        play_seconds=args.play_seconds, live=args.live, recording=not args.no_recording, touch=not args.no_touch,
                        parts=tuple(args.part or PARTS), frame_shell=args.frame_shell and str(args.frame_shell.resolve()),
-                       training_names=args.training, rotate=args.rotate, desktop=tuple(int(v) for v in args.desktop.split('x')))
+                       training_names=args.training, rotate=args.rotate, desktop=tuple(int(v) for v in args.desktop.split('x')), webgl=args.webgl)
     print(report['result'], f"{sum(r['ok'] for r in report['checks'])}/{len(report['checks'])} checks")
     if os.environ.get('GITHUB_ACTIONS'):
         loads = {r['check']: r.get('seconds') for r in report['checks'] if 'seconds' in r}
         frame_rates = {k: (report['metrics'].get(k) or {}).get('raf') for k in ('viewer', 'play') if (report['metrics'].get(k) or {}).get('raf')}
-        print(f"::notice title=web check::{report['result']} {sum(r['ok'] for r in report['checks'])}/{len(report['checks'])}; {report['browser']}; "
+        print(f"::notice title=web check::{report['result']} {sum(r['ok'] for r in report['checks'])}/{len(report['checks'])}; {report['browser']}; {report['renderer']}; "
               f"load s {loads}; frames/s {frame_rates}")
     sys.exit(report['result'] != 'PASS')
