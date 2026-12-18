@@ -1083,11 +1083,11 @@ def run_training(url, play_release, binary, sandbox, out, record_check, metrics,
 
 PARTS = ('main', 'equivalence', 'walk')     # the main visitor walk, browser-vs-native, the touch walk
 # CI splits the main walk across runners (software WebGL is CPU-bound): the viewer, the experiences, the phone viewer and the review
-# pages. A site check runs the phone viewer after the experiences and the review pages beside the frame-on-demand equivalence session;
-# a live check has no equivalence part, so there both stay with the viewer.
+# pages. The phone viewer follows the experiences; a site check runs the review pages beside the frame-on-demand equivalence session,
+# a live check, which has no equivalence part, after the viewer.
 MAIN_SECTIONS = ('viewer', 'play', 'phone', 'pages')
-MAIN_SHARDS = {'main-viewer': ('viewer', 'phone', 'pages'), 'main-play': ('play',)}
-SITE_SHARDS = {'main-viewer': ('viewer',), 'main-play': ('play', 'phone'), 'equivalence': ('pages',)}
+MAIN_SHARDS = {'main-viewer': ('viewer', 'pages'), 'main-play': ('play', 'phone')}
+SITE_SHARDS = MAIN_SHARDS | {'main-viewer': ('viewer',), 'equivalence': ('pages',)}
 # Once a key the player chose was not taken, the checks that depend on it wait this long instead of their full real-time limits.
 FAILED_INPUT_WAIT_S = 5
 
