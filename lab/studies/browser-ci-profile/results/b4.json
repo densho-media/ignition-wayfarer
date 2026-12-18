@@ -1,0 +1,255 @@
+{
+ "issue": 123,
+ "class": {
+  "CI": "GitHub ubuntu-24.04 runners, Chrome 158, stock SwiftShader (Subzero), minutes per job",
+  "LOCAL-CI": "this container with Chrome for Testing 158 run directly (stock SwiftShader, CI's switches), seconds, one run each",
+  "LOCAL-FAST": "this container's own Chrome wrapper, which points Vulkan at an LLVM SwiftShader build (the #125 LOCAL class)"
+ },
+ "ci_main_before_minutes": [
+  {
+   "run": 50251232248,
+   "build": 7.0,
+   "equivalence": 4.7,
+   "main-viewer": 19.2,
+   "walk": 16.3,
+   "main-play": 19.3,
+   "to_record": 27.3
+  },
+  {
+   "run": 50045673365,
+   "build": 7.9,
+   "main-viewer": 14.0,
+   "main-play": 14.6,
+   "walk": 16.8,
+   "equivalence": 6.7,
+   "to_record": 25.7
+  },
+  {
+   "run": 50022243397,
+   "build": 12.0,
+   "main-viewer": 14.1,
+   "equivalence": 7.8,
+   "walk": 23.1,
+   "main-play": 24.2,
+   "to_record": 36.9
+  },
+  {
+   "run": 49997824811,
+   "build": 13.8,
+   "main-play": 13.9,
+   "walk": 26.4,
+   "main-viewer": 14.5,
+   "equivalence": 5.3,
+   "to_record": 41.0
+  },
+  {
+   "run": 49739798986,
+   "build": 11.5,
+   "main-viewer": 21.9,
+   "walk": 16.8,
+   "equivalence": 7.6,
+   "main-play": 14.6,
+   "to_record": 34.0
+  },
+  {
+   "run": 49576180712,
+   "build": 13.6,
+   "main-play": 14.4,
+   "main-viewer": 14.4,
+   "equivalence": 4.7,
+   "walk": 16.4,
+   "to_record": 30.6
+  },
+  {
+   "run": 49552743473,
+   "build": 11.3,
+   "walk": 15.6,
+   "main-viewer": 20.3,
+   "main-play": 14.1,
+   "equivalence": 5.2,
+   "to_record": 32.2
+  },
+  {
+   "run": 49505158192,
+   "build": 11.1,
+   "main-play": 24.2,
+   "main-viewer": 11.5,
+   "equivalence": 6.6,
+   "walk": 16.1,
+   "to_record": 35.9
+  },
+  {
+   "run": 49388955840,
+   "build": 13.8,
+   "main-viewer": 14.6,
+   "main-play": 14.7,
+   "equivalence": 4.8,
+   "walk": 16.0,
+   "to_record": 30.4
+  },
+  {
+   "run": 49362520644,
+   "build": 11.3,
+   "main-viewer": 14.0,
+   "equivalence": 6.6,
+   "main-play": 14.9,
+   "walk": 16.9,
+   "to_record": 29.1
+  }
+ ],
+ "ci_branch_before_minutes": [
+  {
+   "run": 50251227936,
+   "build": 7.5,
+   "main-play": 13.1,
+   "walk": 14.1,
+   "equivalence": 4.7,
+   "main-viewer": 16.8,
+   "to_record": 24.9
+  },
+  {
+   "run": 50060310962,
+   "build": 7.5,
+   "main-viewer": 14.4,
+   "equivalence": 7.5,
+   "walk": 16.5,
+   "main-play": 14.4,
+   "to_record": 24.9
+  },
+  {
+   "run": 50039038610,
+   "build": 10.5,
+   "main-play": 12.8,
+   "equivalence": 4.9,
+   "main-viewer": 14.0,
+   "walk": 24.3,
+   "to_record": 35.3
+  },
+  {
+   "run": 50034588837,
+   "build": 13.9,
+   "main-play": 19.3,
+   "main-viewer": 19.1,
+   "walk": 23.0,
+   "equivalence": 6.7,
+   "to_record": 37.5
+  },
+  {
+   "run": 50015937020,
+   "build": 10.7,
+   "equivalence": 6.8,
+   "walk": 20.2,
+   "main-play": 23.4,
+   "main-viewer": 12.2,
+   "to_record": 34.6
+  },
+  {
+   "run": 50015163708,
+   "build": 11.3,
+   "equivalence": 6.6,
+   "main-viewer": 19.7,
+   "main-play": 25.4,
+   "walk": 19.6,
+   "to_record": 37.6
+  }
+ ],
+ "ci_branch_after_minutes": [
+  {
+   "run": 50265233010,
+   "commit": "84d5094",
+   "build": 9.3,
+   "walk": 7.7,
+   "main-viewer": 9.2,
+   "equivalence": 11.7,
+   "main-play": 7.0,
+   "to_record": 21.5,
+   "note": "phone viewer with the review pages on the equivalence runner; no worker/inspection legs"
+  },
+  {
+   "run": 50269013330,
+   "commit": "876edb5",
+   "build": 9.3,
+   "main-play": 14.7,
+   "main-viewer": 10.4,
+   "walk": 10.9,
+   "equivalence": 10.7,
+   "to_record": 24.5,
+   "note": "final site layout; slow runner (main-play's experiences alone 10.5 min against 7.0 in the run before)"
+  },
+  {
+   "run": 50273197736,
+   "commit": "e3f578b",
+   "build": 9.2,
+   "equivalence": 9.1,
+   "main-play": 9.3,
+   "main-viewer": 9.4,
+   "walk": 8.0,
+   "to_record": 19.2,
+   "note": "final"
+  }
+ ],
+ "local_seconds": {
+  "play-cilike": 586,
+  "play-noangle": 579,
+  "play-wrapper": 171,
+  "play-new": 330,
+  "walk-base": 743,
+  "walk-new": 474,
+  "equiv-base": 409,
+  "equiv-new": 426,
+  "viewer-base": 686,
+  "viewer-new": 417,
+  "touchbreak-new": 139,
+  "keybreak-new": 749
+ },
+ "probe_fixed_webgl_load": {
+  "LOCAL-CI": {
+   "ci_switches": {
+    "raf_draw_fps": 24.2,
+    "sync_draw_ms": 30.9
+   },
+   "no_use_angle": {
+    "raf_draw_fps": 18.0,
+    "sync_draw_ms": 43.7
+   }
+  },
+  "CI": {
+   "cpu": "INTEL(R) XEON(R) PLATINUM 8573C, 4 vCPU",
+   "ci_switches": {
+    "raf_draw_fps": 13.1,
+    "sync_draw_ms": 75.8
+   },
+   "ci_switches_dpr3_same_pixels": {
+    "raf_draw_fps": 14.5,
+    "sync_draw_ms": 60.4
+   },
+   "no_use_angle": {
+    "raf_draw_fps": 60.0,
+    "sync_draw_ms": 0.0,
+    "note": "WebGL not actually drawing (unavailable_software); not usable"
+   },
+   "no_vsync": {
+    "raf_draw_fps": 292.1,
+    "sync_draw_ms": 34239.5,
+    "note": "frames queue up unrendered"
+   },
+   "raster_threads_4": {
+    "raf_draw_fps": 14.6,
+    "sync_draw_ms": 65.3
+   }
+  },
+  "run": 50260116633
+ },
+ "interior_frame_rate_LOCAL_CI": {
+  "before": 0.5,
+  "after": 1.1
+ },
+ "regressions_LOCAL_CI": {
+  "touch blocked on the game canvas (walk)": {
+   "after": "FAIL 'touch walk: welcome completed by a tap' (same first check as #125), 139 s"
+  },
+  "Arrow Up swallowed (main-play)": {
+   "after": "FAIL the same 8 checks as #125, same first ('controls: the setup takes the chosen keys and closes'), 749 s; #125 baseline 2108 s on the faster LOCAL-FAST browser"
+  }
+ }
+}

@@ -11,15 +11,16 @@ and walks it as a visitor does, recording every request:
              the scene's published state follows; Exit returns to that experience's launcher
   switching  Exit back to the start page, Explore Ship again; page-renderer memory, read after a garbage collection, returns to the start-page
              level (Chrome runs with the back-forward cache off, so this measures what the pages retain)
-  equivalence  the walk's own check (both rings round and back to the station), drawing off, must pass in the browser as in the
-             native build of the same package (a second browser, alongside the main walk)
+  equivalence  the walk's own check (both rings round and back to the station), the EVA Operations, worker route and inspection checks,
+             drawing off, must pass in the browser as in the native build of the same package (a second browser, alongside the main walk)
   phone      the start page and the viewer at 390 x 844 with one-finger orbit and pinch zoom; the status page renders
-  touch walk the walk on an emulated phone (844 x 390, DPR 3): welcome, the 1-D stick down the boarding line to the shut outer
+  touch walk the walk on an emulated phone (844 x 390, DPR 3 for the welcome, then 1): welcome, the 1-D stick down the boarding line to the shut outer
              hatch, Use opens it, a look drag, Map and View (a side browser; emulation, not a phone's frame rate)
 Screenshots, metrics and check.json go to --out; --record writes the summary into the site's release.json. It checks behaviour,
 loading isolation and transfer sizes, not frame rates on real hardware. The viewer's camera damping is switched off before input.
 --part runs one part (main: start, viewer, play, switching, phone, review; equivalence; walk); CI splits main into main-viewer (start,
-viewer, phone, review) and main-play (start, play, switching) and runs each part on its own runner and --merge combines their check.json (a missing part fails), recording into
+viewer, and on a live check review) and main-play (start, play, switching, phone); a site check runs review with equivalence (SITE_SHARDS).
+Each part runs on its own runner and --merge combines their check.json (a missing part fails), recording into
 release.json with --record. On request only (not in CI): --part training plays the SYS-001 systems proof (#interior-systems) and the
 DS-1 Deadship tutorial (#interior-deadship) with every action answered by the player's own key, then on an emulated phone by its
 touch button, and saves their stills; --part training-scripted runs their scripted checks in the browser. --frame-shell runs the equivalence part in a Chrome headless shell with frames on demand (FramePump):
@@ -610,6 +611,22 @@ def run_equivalence(url, play_release, binary, sandbox, out, play_seconds, recor
                      exit_messages=exit_errors[:5], seconds=round(time.monotonic() - t0, 1))
         if exit_errors and os.environ.get('GITHUB_ACTIONS'):
             print(f'::warning title=web check::EVA Operations engine exit messages after PASS: {json.dumps(exit_errors[:5])}', flush=True)
+        for name, flag, prefix, record, limit_s in NATIVE_PAIRED_LEGS:
+            nat = native.get(record) or {}
+            mark = traffic.mark()
+            t0 = time.monotonic()
+            query = '&'.join(f'arg={a}' for a in ('--disable-render-loop', '--fixed-fps', '60', '--', flag))
+            page.send('Page.navigate', {'url': url + play_release['page'] + '?' + query})
+            line = traffic.wait_console(prefix, mark, limit_s)
+            time.sleep(TEARDOWN_SECONDS if line else 0)
+            texts = [text for kind, text in traffic.since(mark)[1]]
+            errors = [t for t in texts[:texts.index(line) if line in texts else len(texts)] if t.startswith('ERROR')]
+            web = json.loads(line.split(' ', 1)[1]) if line else {}
+            notes, native_notes = sorted(web.get('notes') or {}), sorted(nat.get('notes') or {})
+            record_check(f'play: the {name} check passes in the browser as natively',
+                         web.get('result') == nat.get('result') == 'PASS' and notes == native_notes and not errors,
+                         web={k: web.get(k) for k in ('result', 'fails')}, native={k: nat.get(k) for k in ('result', 'fails')},
+                         notes_differ=sorted(set(notes) ^ set(native_notes))[:8], errors=errors[:3], seconds=round(time.monotonic() - t0, 1))
     except Exception as error:
         log.flush()
         record_check('play: equivalence browser session', False, error=repr(error),
@@ -620,6 +637,11 @@ def run_equivalence(url, play_release, binary, sandbox, out, play_seconds, recor
         chrome.close()
         shutil.rmtree(profile, ignore_errors=True)
         log.close()
+
+
+# WF-6 and WF-7 (#90, #91; #94 F4): checks the native build runs on the same package, repeated in the browser with frames on demand.
+NATIVE_PAIRED_LEGS = (('worker route', '--check-worker', 'WF_GODOT_WORKER ', 'worker', 1200),
+                      ('suit and drone inspection', '--check-inspection', 'WF_GODOT_INSPECTION ', 'inspection', 1500))
 
 
 class JourneyStop(Exception):
@@ -805,8 +827,7 @@ def run_touch_walk(url, play_release, binary, sandbox, out, record_check, metric
         def scene(s):
             return (s or {}).get('scene') or {}
 
-        page.send('Emulation.setDeviceMetricsOverride', {'width': 844, 'height': 390, 'deviceScaleFactor': 3, 'mobile': True,
-                                                          'screenOrientation': {'type': 'landscapePrimary', 'angle': 90}})
+        page.send('Emulation.setDeviceMetricsOverride', LANDSCAPE)
         page.send('Emulation.setTouchEmulationEnabled', {'enabled': True, 'maxTouchPoints': 5})
         page.send('Page.navigate', {'url': url + play_release['page'] + '?arg=--&arg=--touch-probe&arg=--excursion'})   # the boarding-line start
         s = until(lambda s: s['mode'] == 'welcome' and s['panel'] and scene(s).get('scene') == 'excursion', 300)
@@ -822,6 +843,7 @@ def run_touch_walk(url, play_release, binary, sandbox, out, record_check, metric
         need('touch walk: welcome completed by a tap', s)
         page.frames(2)
         page.screenshot(out / 'touch_walk_1_station.png')
+        page.send('Emulation.setDeviceMetricsOverride', {**LANDSCAPE, 'deviceScaleFactor': FRAME_BOUND_PHONE_RATIO})
         record_check('touch walk: weightless line: 1-D stick, look, View and Map', s['move'] == '1d' and s['look']
                      and button(s, 'exc.view') and button(s, 'exc.map'), buttons=[b[0] for b in s['buttons']])
         s0 = scene(s).get('s', 0.0)
@@ -919,6 +941,12 @@ def cdp_key(label):
 
 PORTRAIT = {'width': 390, 'height': 844, 'deviceScaleFactor': 3, 'mobile': True, 'screenOrientation': {'type': 'portraitPrimary', 'angle': 0}}
 LANDSCAPE = {'width': 844, 'height': 390, 'deviceScaleFactor': 3, 'mobile': True, 'screenOrientation': {'type': 'landscapePrimary', 'angle': 90}}
+DESKTOP = {'width': 1280, 'height': 800, 'deviceScaleFactor': 1, 'mobile': False}
+# A software-rendered Godot frame costs in proportion to its pixels, and the real-time checks wait on frames. After its first view
+# and screenshot at the device's own ratio, each Godot session draws at these ratios: CSS layout, input positions and real-time
+# pacing stay (lab/studies/browser-ci-profile, #123).
+FRAME_BOUND_DESKTOP_RATIO = 0.5
+FRAME_BOUND_PHONE_RATIO = 1
 ROTATE_AFTER = 3          # --rotate: the phone turns upright after this many answered actions
 
 
@@ -1054,10 +1082,21 @@ def run_training(url, play_release, binary, sandbox, out, record_check, metrics,
         log.close()
 
 
-def run_main(url, release, build, binary, sandbox, out, record_check, metrics, sections=('viewer', 'play')):
+PARTS = ('main', 'equivalence', 'walk')     # the main visitor walk, browser-vs-native, the touch walk
+# CI splits the main walk across runners (software WebGL is CPU-bound): the viewer, the experiences, the phone viewer and the review
+# pages. The phone viewer follows the experiences; a site check runs the review pages beside the frame-on-demand equivalence session,
+# a live check, which has no equivalence part, after the viewer.
+MAIN_SECTIONS = ('viewer', 'play', 'phone', 'pages')
+MAIN_SHARDS = {'main-viewer': ('viewer', 'pages'), 'main-play': ('play', 'phone')}
+SITE_SHARDS = MAIN_SHARDS | {'main-viewer': ('viewer',), 'equivalence': ('pages',)}
+# Once a key the player chose was not taken, the checks that depend on it wait this long instead of their full real-time limits.
+FAILED_INPUT_WAIT_S = 5
+
+
+def run_main(url, release, build, binary, sandbox, out, record_check, metrics, sections=MAIN_SECTIONS):
     """The visitor's walk in one browser: start page, Explore Ship, Explore Interior and Explore Exterior, switching and memory, phone, review.
-    sections: 'viewer' (Explore Ship's interaction checks, phone, review pages) and 'play' (the experiences and the switching chain);
-    both start on the start page. CI runs them on two runners (parts main-viewer and main-play), `main` runs both in one browser."""
+    sections: 'viewer' (Explore Ship's interaction checks), 'play' (the experiences and the switching chain), 'phone' (the start page
+    and the viewer on a phone) and 'pages' (the review pages on a phone); each run starts on the start page. CI runs them on separate runners (MAIN_SHARDS, SITE_SHARDS), `main` runs all in one browser."""
     play_release = release['experiences'].get('play')
     profile = tempfile.mkdtemp(prefix='wf-web-check-')
     log = open(out / 'chrome.log', 'w')
@@ -1337,6 +1376,7 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                     press(k)
                     moved = page.wait(f"{CTL} && ({CTL}.asking !== {json.dumps(asked)} || {CTL}.state === '')", timeout)
                     got.append((asked, k, bool(moved)))
+                    timeout = timeout if moved else FAILED_INPUT_WAIT_S
                 return got
 
             def walk_until(k, timeout, metres=0.5):
@@ -1407,6 +1447,7 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                 # suggested W/A/S/D; nothing is put into the profile beforehand.
                 setup = page.wait(f"{CTL} && {CTL}.state === 'listen' && {CTL}.mode === 'setup'", 120) and page.js(CTL)
                 page.screenshot(out / 'interior_first_launch.png')
+                page.send('Emulation.setDeviceMetricsOverride', {**DESKTOP, 'deviceScaleFactor': FRAME_BOUND_DESKTOP_RATIO})
                 record_check('controls: a new browser profile opens the controls setup, Move forward first',
                              bool(setup) and setup['asking'] == 'player.move_forward' and setup['experience'] == 'interior'
                              and setup['missing'][:1] == ['player.move_forward'] and setup['profile'] == 'new', state=setup)
@@ -1417,6 +1458,8 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                                                                           'exc.jump', 'exc.run'] and all(m for *_, m in answers)
                              and done['keys']['player.move_forward'].startswith('↑') and done['keys']['exc.run'].startswith('Shift'),
                              answers=answers, state=done, persistent=(done or {}).get('persistent'))
+                keys_taken = bool(done) and all(m for *_, m in answers)
+                patience = lambda seconds: seconds if keys_taken else min(seconds, FAILED_INPUT_WAIT_S)
                 time.sleep(3)
                 page.wait('!!window.wayfarerWalk', 60)
                 before = page.js('window.wayfarerWalk')
@@ -1424,7 +1467,7 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                              and before.get('start') == 'RING' and before.get('zone') == 'RING_A' and before.get('move') == 'WALK'
                              and before.get('model') is True and 0.45 < (before.get('g') or 0) < 0.55, state=before)
                 # W, the old default, is not the player's key: held for 30 s it moves nothing.
-                w_moved, w_before, w_after = walk_until('w', 30, metres=0.05)
+                w_moved, w_before, w_after = walk_until('w', patience(30), metres=0.05)
                 record_check('controls: the old default W does not move the trainee', not w_moved, before=w_before, after=w_after)
                 # The chosen Move forward held: a software-rendered runner steps physics at a fraction of real time (as in the touch
                 # walk), so the key stays down until the body has moved.
@@ -1432,32 +1475,32 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                 dist = lambda a, b: math.dist([a[k] for k in 'xyz'], [b[k] for k in 'xyz']) if a and b else 0.0
                 page.send('Input.dispatchKeyEvent', {'type': 'keyDown', 'key': 'ArrowUp', 'code': 'ArrowUp', 'windowsVirtualKeyCode': 38})
                 walked = page.wait(f"window.wayfarerWalk && window.wayfarerWalk.clip === 'walk' && Math.hypot(window.wayfarerWalk.x - {before['x']}, "
-                                  f"window.wayfarerWalk.y - {before['y']}, window.wayfarerWalk.z - {before['z']}) > 0.5" if before else 'false', 180)
+                                  f"window.wayfarerWalk.y - {before['y']}, window.wayfarerWalk.z - {before['z']}) > 0.5" if before else 'false', patience(180))
                 page.send('Input.dispatchKeyEvent', {'type': 'keyUp', 'key': 'ArrowUp', 'code': 'ArrowUp', 'windowsVirtualKeyCode': 38})
                 now = page.js('window.wayfarerWalk')
                 record_check('play: interior: the trainee walks on the chosen Move forward (↑) with the walk clip', bool(before) and walked and dist(before, now) > 0.5,
                              metres=round(dist(before, now), 2), seconds=round(time.monotonic() - t_w, 1), before=before, after=now)
                 page.wait("window.wayfarerWalk && window.wayfarerWalk.state === 'GROUND' && window.wayfarerWalk.speed < 0.1", 60)
                 key(' ', 'Space', 32)
-                jumped = page.wait('window.wayfarerWalk && window.wayfarerWalk.jumps >= 1 && window.wayfarerWalk.landings >= 1', 120)
+                jumped = page.wait('window.wayfarerWalk && window.wayfarerWalk.jumps >= 1 && window.wayfarerWalk.landings >= 1', patience(120))
                 record_check('play: interior: the chosen Jump (Space) jumps once and the trainee lands', jumped, state=page.js('window.wayfarerWalk'))
                 # The Controls menu (F10 here; the Controls button is the pointer route): Move forward changes from ↑ to W at once.
                 press('F10')
-                opened = page.wait(f"{CTL} && {CTL}.state === 'codex'", 60)
+                opened = page.wait(f"{CTL} && {CTL}.state === 'codex'", patience(60))
                 page.screenshot(out / 'interior_controls_menu.png')
-                for _ in range(40):
+                for _ in range(40 if opened else 0):
                     if page.js(f"{CTL}.pick") == 'player.move_forward':
                         break
                     press('ArrowDown', 0.05)
                     page.wait(f"{CTL} && {CTL}.pick !== ''", 10)
                 picked = page.js(f"{CTL}.pick") == 'player.move_forward'
                 press('Enter')
-                listening = page.wait(f"{CTL} && {CTL}.state === 'listen' && {CTL}.mode === 'rebind'", 60)
+                listening = page.wait(f"{CTL} && {CTL}.state === 'listen' && {CTL}.mode === 'rebind'", patience(60))
                 press('w')
-                changed = page.wait(f"{CTL} && {CTL}.state === 'codex' && {CTL}.keys['player.move_forward'].startsWith('W')", 60)
+                changed = page.wait(f"{CTL} && {CTL}.state === 'codex' && {CTL}.keys['player.move_forward'].startsWith('W')", patience(60))
                 press('Escape')
-                closed = page.wait(f"{CTL} && {CTL}.state === ''", 60)
-                moved_w, *_ = walk_until('w', 180)
+                closed = page.wait(f"{CTL} && {CTL}.state === ''", patience(60))
+                moved_w, *_ = walk_until('w', patience(180))
                 record_check('controls: the Controls menu changes Move forward to W and it works at once',
                              bool(opened and picked and listening and changed and closed and moved_w), opened=opened, picked=picked, listening=listening,
                              changed=changed, closed=closed, walked=moved_w, state=page.js(CTL))
@@ -1474,7 +1517,7 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                 reloaded = traffic.wait_console('WF_EXCURSION ready', mark_r, 300)
                 restored = page.wait(f"{CTL} && {CTL}.experience === 'interior'", 60) and (time.sleep(5) or page.js(CTL))
                 page.wait('!!window.wayfarerWalk', 60)
-                moved_r, *_ = walk_until('w', 180)
+                moved_r, *_ = walk_until('w', patience(180))
                 record_check('controls: after a reload the same profile keeps W and asks nothing',
                              bool(reloaded and restored) and restored['state'] == '' and restored['missing'] == []
                              and restored['keys']['player.move_forward'].startswith('W') and restored['profile'] == '' and moved_r,
@@ -1484,7 +1527,7 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                 reqs = after(mark, 'interior')
                 metrics['play'] = {'interactive_s': play_s, 'transferred_bytes': sum(b for _, _, b, _ in reqs), 'requests': len(reqs),
                                    'raf': fps, 'start_ms': page.js('window.wayfarerPlay.start_ms'), 'renderer_rss_mb': rss(chrome.process.pid, 'renderer'),
-                                   'renderer': 'SwiftShader software WebGL, 1280x800'}
+                                   'renderer': f'SwiftShader software WebGL, 1280x800 CSS px at device pixel ratio {FRAME_BOUND_DESKTOP_RATIO}'}
             leave('interior')
             canvases = page.js("document.querySelectorAll('canvas').length")
             record_check('switching: back on the start page with no canvas or engine left', canvases == 0 and not page.js('!!window.Engine'))
@@ -1534,7 +1577,7 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                              walking and released and lifted and undocked and drone, walking=walking, released=released, lifted=lifted,
                              undocked=undocked, drone=drone, mag_walk=mag_walk, state=page.js('window.wayfarerEva'))
                 metrics['exterior'] = {'interactive_s': play_s, 'start_ms': page.js('window.wayfarerPlay.start_ms'),
-                                       'renderer_rss_mb': rss(chrome.process.pid, 'renderer'), 'renderer': 'SwiftShader software WebGL, 1280x800'}
+                                       'renderer_rss_mb': rss(chrome.process.pid, 'renderer'), 'renderer': f'SwiftShader software WebGL, 1280x800 CSS px at device pixel ratio {FRAME_BOUND_DESKTOP_RATIO}'}
                 after(mark, 'exterior')
             leave('exterior')
             canvases = page.js("document.querySelectorAll('canvas').length")
@@ -1554,10 +1597,11 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                                  'note': 'page-renderer RSS on the start page after each experience, after one garbage collection, settled up to 30 s; Chrome runs with '
                                          'the back-forward cache off (with it on, Chrome keeps left pages until it evicts them)'}
 
-        if 'viewer' in sections:
-            # Phone: the start page and the viewer at 390 x 844 with touch.
+        if 'phone' in sections or 'pages' in sections:
             page.send('Emulation.setDeviceMetricsOverride', {'width': 390, 'height': 844, 'deviceScaleFactor': 2, 'mobile': True})
             page.send('Emulation.setTouchEmulationEnabled', {'enabled': True, 'maxTouchPoints': 5})
+        if 'phone' in sections:
+            # Phone: the start page and the viewer at 390 x 844 with touch.
             page.send('Page.navigate', {'url': url})
             page.wait("document.readyState === 'complete'", 30)
             record_check('phone: start page has no horizontal overflow', not page.js('document.documentElement.scrollWidth > window.innerWidth'))
@@ -1600,6 +1644,7 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                     page.screenshot(out / 'phone_engine_inspect.png')
             else:
                 record_check('phone: model loaded', False)
+        if 'pages' in sections:
             page.send('Page.navigate', {'url': url + 'status/'})
             rendered = page.wait("document.querySelectorAll('section.panel').length >= 6", 30)
             record_check('status page renders release.json', rendered and release['release'] in page.js('document.body.innerText'))
@@ -1914,9 +1959,6 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
         log.close()
 
 
-PARTS = ('main', 'equivalence', 'walk')     # the main visitor walk, browser-vs-native, the touch walk
-# CI splits the main walk across two runners (software WebGL is CPU-bound): its viewer and its experiences sections
-MAIN_SHARDS = {'main-viewer': ('viewer',), 'main-play': ('play',)}
 OPTIONAL_PARTS = ('training', 'training-scripted')   # on request only (not in CI): the SYS-001 / DS-1 trainings, see run_training
 
 
@@ -2003,7 +2045,8 @@ def check(site, out, binary, sandbox=True, record=False, play_seconds=900, live=
     if side:
         side.start()
     try:
-        sections = tuple(dict.fromkeys(x for k in parts for x in ({'main': ('viewer', 'play')} | MAIN_SHARDS).get(k, ())))
+        shards = {'main': MAIN_SECTIONS} | (MAIN_SHARDS if live else SITE_SHARDS)
+        sections = tuple(dict.fromkeys(x for k in parts for x in shards.get(k, ())))
         if sections:
             run_main(url, release, build, binary, sandbox, out, record_check, metrics, sections)
         if 'training' in parts and play_release:
@@ -2060,5 +2103,7 @@ if __name__ == '__main__':
     print(report['result'], f"{sum(r['ok'] for r in report['checks'])}/{len(report['checks'])} checks")
     if os.environ.get('GITHUB_ACTIONS'):
         loads = {r['check']: r.get('seconds') for r in report['checks'] if 'seconds' in r}
-        print(f"::notice title=web check::{report['result']} {sum(r['ok'] for r in report['checks'])}/{len(report['checks'])}; {report['browser']}; load s {loads}")
+        frame_rates = {k: (report['metrics'].get(k) or {}).get('raf') for k in ('viewer', 'play') if (report['metrics'].get(k) or {}).get('raf')}
+        print(f"::notice title=web check::{report['result']} {sum(r['ok'] for r in report['checks'])}/{len(report['checks'])}; {report['browser']}; "
+              f"load s {loads}; frames/s {frame_rates}")
     sys.exit(report['result'] != 'PASS')
