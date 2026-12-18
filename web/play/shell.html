@@ -198,10 +198,13 @@ const WAYFARER_PACKS = {"files": {}, "needs": {}};
       };
     },
   };
-  for (const name of WAYFARER_PACKS.needs[experience] || []) {
-    engine.preloadFile(WAYFARER_PACKS.files[name], packPath(name));
+  // startGame waits only for its own main pack: the engine starts once these packs are in its file system too.
+  const startPacks = (WAYFARER_PACKS.needs[experience] || []).map(name => {
     packState[name] = 'ready with the engine';
-  }
+    return engine.preloadFile(WAYFARER_PACKS.files[name], packPath(name));
+  });
+  const startEngine = engine.start.bind(engine);
+  engine.start = override => Promise.all(startPacks).then(() => startEngine(override));
   window.addEventListener('pagehide', () => {
     const gl = document.getElementById('canvas').getContext('webgl2');
     if (gl) gl.getExtension('WEBGL_lose_context')?.loseContext();
