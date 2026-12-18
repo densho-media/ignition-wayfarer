@@ -26,6 +26,21 @@ def megabytes(n):
     return None if n is None else round(n / MB, 1)
 
 
+def graphics_label(record: dict) -> str | None:
+    graphics = record["settings"].get("graphics")
+    if not graphics:
+        return None
+    return graphics["setting"] + (" (pinned)" if graphics.get("pinned") else "")
+
+
+def deployed_revision(build: dict) -> str | None:
+    for part in ("play", "first_look", "viewer"):
+        revision = (build.get(part) or {}).get("git_revision")
+        if revision:
+            return revision[:7]
+    return None
+
+
 def row(record: dict) -> dict:
     measured = record["frames"]["measured"] or {}
     drift = record["frames"]["drift"] or {}
@@ -56,12 +71,15 @@ def row(record: dict) -> dict:
         "js_heap_mb": megabytes(record["memory"]["js_heap_used_peak"]),
         "pss_total_mb": megabytes(extra.get("pss_total")),
         "scale_3d": record["runtime"].get("scale_3d"),
+        "graphics": graphics_label(record),
+        "revision": deployed_revision(record["build"]),
+        "draw_calls": (record["runtime"].get("first_look") or {}).get("draw_calls"),
         "build": (record["build"].get("play") or {}).get("entry"),
     }
 
 
 COLUMNS = ["class", "tool", "experience", "cache", "viewport", "control_s", "transfer_before_control_mb", "frame_p50_ms",
-           "frame_p95_ms", "drift_p50", "wasm_heap_mb", "js_heap_mb", "pss_total_mb", "scale_3d", "touch_probe"]
+           "frame_p95_ms", "drift_p50", "wasm_heap_mb", "js_heap_mb", "pss_total_mb", "scale_3d", "touch_probe", "graphics", "draw_calls", "revision"]
 
 
 def markdown(rows: list[dict]) -> str:

@@ -7,6 +7,7 @@
   const LONG_FRAME_MS = 50;
   const HITCH_FRAME_MS = 100;
   const PERSPECTIVE_OF_EXPERIENCE = { interior: 'interior', exterior: 'exterior', helm: 'helm' };
+  const HEAVY_DOWNLOAD_KINDS = ['wasm', 'pck', 'glb'];
   const SOFTWARE_RENDERER = /swiftshader|llvmpipe|softpipe|software|basic render/i;
 
   const quantile = (sorted, q) => sorted[Math.min(sorted.length - 1, Math.floor(q * sorted.length))];
@@ -55,7 +56,14 @@
     return memory ? { used: memory.usedJSHeapSize, total: memory.totalJSHeapSize, limit: memory.jsHeapSizeLimit } : null;
   }
 
+  function firstLookState(win) {
+    const explore = win.wayfarerExplore;
+    const ready = !!(explore && explore.ready);
+    return { engineRunning: ready, sceneReady: ready, blockedBy: '', failed: !!(explore && explore.error) };
+  }
+
   function controlState(win, experience) {
+    if (experience === 'firstlook') return firstLookState(win);
     const play = win.wayfarerPlay, session = win.wayfarerSession, touch = win.wayfarerTouch, controls = win.wayfarerControls;
     const engineRunning = !!(play && play.state === 'running');
     const sceneReady = !!(session && session.perspective === PERSPECTIVE_OF_EXPERIENCE[experience]);
@@ -99,14 +107,20 @@
     sampleMemory();
   }
 
+  function experienceOfPage(win) {
+    const hash = win.location.hash || '';
+    if (/\/explore\/$/.test(win.location.pathname)) return 'firstlook';
+    return /helm/i.test(hash) ? 'helm' : /eva|exterior/i.test(hash) ? 'exterior' : 'interior';
+  }
+
   function install(win, experience) {
     win = win || realm;
     if (win.__wfDiagState) return win.__wfDiagState;
-    const hash = win.location.hash || '';
     const state = {
-      experience: experience || (/helm/i.test(hash) ? 'helm' : /eva|exterior/i.test(hash) ? 'exterior' : 'interior'),
+      experience: experience || experienceOfPage(win),
       installedMs: win.performance.now(),
       milestonesMs: {},
+      drawsAtMark: {},
       frameTimesMs: [],
       frameIntervalsMs: [],
       memorySamples: [],
@@ -125,6 +139,7 @@
   function mark(win, name) {
     win = win || realm;
     win.__wfDiagState.milestonesMs[name] = win.performance.now();
+    if (win.wayfarerExplore) win.__wfDiagState.drawsAtMark[name] = win.wayfarerExplore.draws;
   }
 
   function resourceKind(url) {
@@ -153,7 +168,7 @@
   }
 
   function cacheState(byKind) {
-    const heavy = ['wasm', 'pck'].map((k) => byKind[k]).filter(Boolean);
+    const heavy = HEAVY_DOWNLOAD_KINDS.map((k) => byKind[k]).filter(Boolean);
     if (!heavy.length || heavy.every((k) => k.decoded === 0 && k.transfer === 0)) return 'unknown';
     const bodyOverNetwork = (k) => k.transfer > k.encoded / 2;
     if (heavy.every(bodyOverNetwork)) return 'cold';
@@ -229,16 +244,18 @@
 
   function siteRoot(win) {
     const path = win.location.pathname;
-    const cut = path.search(/\/(play|interior|exterior|viewer|engineering|simulations|status|thumbs)\//);
+    const cut = path.search(/\/(play|explore|interior|exterior|viewer|engineering|simulations|status|thumbs)\//);
     return win.location.origin + (cut >= 0 ? path.slice(0, cut + 1) : path.replace(/[^/]*$/, ''));
   }
 
   async function build(win) {
     const root = siteRoot(win);
     const get = async (rel) => { try { const r = await win.fetch(root + rel, { cache: 'no-store' }); return r.ok ? r.json() : null; } catch (e) { return null; } };
-    const [play, viewer] = await Promise.all([get('play/play.json'), get('viewer/build.json')]);
+    const [play, viewer, firstLook] = await Promise.all([get('play/play.json'), get('viewer/build.json'), get('explore/build.json')]);
     return {
       site_root: root,
+      first_look: firstLook && { git_revision: firstLook.git_revision || null, model_identity: (firstLook.model_identity || {}).id || null,
+        release_build: (firstLook.model_identity || {}).release_build ?? null, glb_bytes: firstLook.glb_bytes || null },
       play: play && { entry: play.entry, godot: play.godot_short || play.godot || null, git_revision: play.git_revision || null, bytes: play.bytes || null },
       viewer: viewer && { git_revision: viewer.git_revision || null, git_dirty: viewer.git_dirty, built_utc: viewer.built_utc || null },
     };
@@ -249,6 +266,27 @@
     if (software) return emulated ? 'EMU+SW' : 'SW';
     if (emulated) return 'EMU';
     return declared || 'HW';
+  }
+
+  function graphicsSetting(win) {
+    const pinned = new URLSearchParams(win.location.search).getAll('arg').find((a) => a.startsWith('--graphics='));
+    if (pinned) return { setting: pinned.slice('--graphics='.length), pinned: true };
+    let saved = null;
+    try { saved = win.localStorage.getItem('wayfarer-graphics'); } catch (e) { saved = null; }
+    return { setting: saved || 'default', pinned: false };
+  }
+
+  function firstLookRuntime(win, state) {
+    const explore = win.wayfarerExplore;
+    if (!explore) return null;
+    const at = state.drawsAtMark;
+    return {
+      ready_ms: explore.readyMs,
+      draw_calls: explore.renderer ? explore.renderer.calls : null,
+      triangles: explore.renderer ? explore.renderer.triangles : null,
+      draws_total: explore.draws,
+      draws_measured: at.measure_start != null && at.measure_end != null ? at.measure_end - at.measure_start : null,
+    };
   }
 
   async function snapshot(win, extra) {
@@ -275,7 +313,7 @@
       recorded: new Date().toISOString(),
       experience: state.experience,
       url: win.location.pathname + win.location.search + win.location.hash,
-      settings: Object.assign({ touch_probe: /--touch-probe/.test(win.location.search) }, extra.settings || {}),
+      settings: Object.assign({ touch_probe: /--touch-probe/.test(win.location.search), graphics: graphicsSetting(win) }, extra.settings || {}),
       build: await build(win),
       device: dev,
       cache: cacheState(transfer.by_kind),
@@ -302,6 +340,8 @@
       runtime: {
         engine_fps: touch ? touch.fps : null,
         scale_3d: touch ? touch.scale_3d : null,
+        quality: touch ? touch.quality || null : null,
+        first_look: firstLookRuntime(win, state),
         perspective: win.wayfarerSession ? win.wayfarerSession.perspective : null,
         blocked_by: state.blockedBy,
         play_start_ms: win.wayfarerPlay ? win.wayfarerPlay.start_ms : null,

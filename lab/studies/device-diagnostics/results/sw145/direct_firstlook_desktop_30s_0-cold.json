@@ -1,0 +1,298 @@
+{
+ "schema": "wf-device-diagnostics/1",
+ "tool": "driver",
+ "label": "local chromium desktop",
+ "notes": "",
+ "evidence_class": "EMU+SW",
+ "recorded": "2026-12-18T13:48:46.532Z",
+ "experience": "firstlook",
+ "url": "/ignition-wayfarer/explore/",
+ "settings": {
+  "touch_probe": false,
+  "graphics": {
+   "setting": "default",
+   "pinned": false
+  },
+  "graphics_requested": "default",
+  "seconds": 30,
+  "warm_up_s": 6,
+  "profile": "desktop",
+  "cpu_throttle": 1,
+  "frame": "top",
+  "reached_control": true,
+  "dialog_answers": 0
+ },
+ "build": {
+  "site_root": "http://127.0.0.1:8765/ignition-wayfarer/",
+  "first_look": {
+   "git_revision": "9ae6ccdbd4cd12a3ae5f0c236100690be05ca5dc",
+   "model_identity": "baseline_ech_low_tabs_111@e43e2da0e673",
+   "release_build": false,
+   "glb_bytes": 14738340
+  },
+  "play": {
+   "entry": "walk-70b2cda1bbac.html",
+   "godot": "4.7.2",
+   "git_revision": "9ae6ccdbd4cd12a3ae5f0c236100690be05ca5dc",
+   "bytes": {
+    "html": 16364,
+    "js": 279815,
+    "wasm": 39514754,
+    "pck": 6123076,
+    "audio.position.worklet": 2973,
+    "audio.worklet": 7298,
+    "pack_ship": 24395184,
+    "pack_interior": 3909192,
+    "pack_eva": 8670072
+   }
+  },
+  "viewer": {
+   "git_revision": "9ae6ccdbd4cd12a3ae5f0c236100690be05ca5dc",
+   "git_dirty": true,
+   "built_utc": "2026-12-18T13:37:34Z"
+  }
+ },
+ "device": {
+  "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.88 Safari/537.36",
+  "ua_data": {
+   "brands": [
+    {
+     "brand": "Chromium",
+     "version": "158"
+    },
+    {
+     "brand": "Not.A/Brand",
+     "version": "24"
+    },
+    {
+     "brand": "HeadlessChrome",
+     "version": "158"
+    }
+   ],
+   "fullVersionList": [
+    {
+     "brand": "Chromium",
+     "version": "158.0.8127.88"
+    },
+    {
+     "brand": "Not.A/Brand",
+     "version": "24.0.0.0"
+    },
+    {
+     "brand": "HeadlessChrome",
+     "version": "158.0.8127.88"
+    }
+   ],
+   "mobile": false,
+   "model": "",
+   "platform": "Linux",
+   "platformVersion": ""
+  },
+  "dpr": 1,
+  "screen_css": [
+   1280,
+   800
+  ],
+  "viewport_css": [
+   1280,
+   800
+  ],
+  "orientation": "landscape-primary",
+  "pointer": "fine",
+  "cores": 4,
+  "device_memory_gb": 16,
+  "connection": {
+   "effective_type": "4g",
+   "downlink_mbps": 10,
+   "rtt_ms": 0,
+   "save_data": false
+  },
+  "webgpu_api": true,
+  "cross_origin_isolated": false,
+  "gl": {
+   "webgl2": true,
+   "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "vendor": "Google Inc. (Google)",
+   "max_texture_size": 8192
+  }
+ },
+ "cache": "cold",
+ "timeline_ms": {
+  "engine_running": 2916,
+  "scene_ready": 2916,
+  "control": 2916,
+  "measure_start": 8927,
+  "measure_end": 41969,
+  "installed": 12,
+  "wasm_response_end": null,
+  "pck_response_end": null
+ },
+ "setup_dialog_s": null,
+ "bytes": {
+  "by_kind": {
+   "css": {
+    "count": 2,
+    "transfer": 15729,
+    "encoded": 15129,
+    "decoded": 65179,
+    "response_end_ms": 56
+   },
+   "js": {
+    "count": 8,
+    "transfer": 225245,
+    "encoded": 222845,
+    "decoded": 911494,
+    "response_end_ms": 144
+   },
+   "webp": {
+    "count": 1,
+    "transfer": 7944,
+    "encoded": 7644,
+    "decoded": 7644,
+    "response_end_ms": 136
+   },
+   "json": {
+    "count": 1,
+    "transfer": 1347,
+    "encoded": 1047,
+    "decoded": 1893,
+    "response_end_ms": 272
+   },
+   "glb": {
+    "count": 1,
+    "transfer": 4719949,
+    "encoded": 4719649,
+    "decoded": 14738340,
+    "response_end_ms": 405
+   },
+   "html": {
+    "count": 1,
+    "transfer": 4576,
+    "encoded": 4276,
+    "decoded": 15603,
+    "response_end_ms": 3
+   }
+  },
+  "transfer_total": 4974790,
+  "transfer_before_control": 4974790,
+  "sizes_reported": true
+ },
+ "frames": {
+  "window_s": 33,
+  "measured": {
+   "frames": 66,
+   "p50_ms": 633.2,
+   "p95_ms": 866.6,
+   "p99_ms": 950,
+   "max_ms": 950,
+   "fps_mean": 2,
+   "long_frames": 48,
+   "hitches": 48
+  },
+  "windows": [
+   {
+    "t0_s": 0,
+    "stats": {
+     "frames": 31,
+     "p50_ms": 16.7,
+     "p95_ms": 866.6,
+     "p99_ms": 900,
+     "max_ms": 900,
+     "fps_mean": 3.28,
+     "long_frames": 13,
+     "hitches": 13
+    },
+    "wasm_heap": 5111808,
+    "js_heap_used": 127229867
+   },
+   {
+    "t0_s": 10,
+    "stats": {
+     "frames": 17,
+     "p50_ms": 566.7,
+     "p95_ms": 950,
+     "p99_ms": 950,
+     "max_ms": 950,
+     "fps_mean": 1.65,
+     "long_frames": 17,
+     "hitches": 17
+    },
+    "wasm_heap": 5111808,
+    "js_heap_used": 124981871
+   },
+   {
+    "t0_s": 20,
+    "stats": {
+     "frames": 14,
+     "p50_ms": 749.9,
+     "p95_ms": 866.7,
+     "p99_ms": 866.7,
+     "max_ms": 866.7,
+     "fps_mean": 1.37,
+     "long_frames": 14,
+     "hitches": 14
+    },
+    "wasm_heap": 5111808,
+    "js_heap_used": 119019307
+   },
+   {
+    "t0_s": 30,
+    "stats": {
+     "frames": 4,
+     "p50_ms": 766.7,
+     "p95_ms": 783.3,
+     "p99_ms": 783.3,
+     "max_ms": 783.3,
+     "fps_mean": 1.3,
+     "long_frames": 4,
+     "hitches": 4
+    },
+    "wasm_heap": 5111808,
+    "js_heap_used": 115917472
+   }
+  ],
+  "drift": {
+   "windows": 3,
+   "p50_ratio": 44.9,
+   "p95_ratio": 1
+  }
+ },
+ "memory": {
+  "wasm_heap_hooked": true,
+  "wasm_heap_peak": 5111808,
+  "js_heap_used_peak": 127473647,
+  "js_heap": {
+   "used": 90444436,
+   "total": 170730044,
+   "limit": 4395630592
+  },
+  "samples": 8
+ },
+ "runtime": {
+  "engine_fps": null,
+  "scale_3d": null,
+  "quality": null,
+  "first_look": {
+   "ready_ms": 888,
+   "draw_calls": 5731,
+   "triangles": 1826750,
+   "draws_total": 54,
+   "draws_measured": 48
+  },
+  "perspective": null,
+  "blocked_by": "",
+  "play_start_ms": null
+ },
+ "extra": {
+  "wall_s": 45.903,
+  "pss_bytes": {
+   "browser": 43849728,
+   "zygote": 24843264,
+   "gpu-process": 251257856,
+   "utility": 28687360,
+   "renderer": 288050176
+  },
+  "pss_total": 636688384,
+  "requested_run": "cold"
+ }
+}
