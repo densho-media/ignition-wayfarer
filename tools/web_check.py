@@ -1730,6 +1730,17 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
             rendered = page.wait("document.querySelectorAll('section.panel').length >= 6", 30)
             record_check('status page renders release.json', rendered and release['release'] in page.js('document.body.innerText'))
             page.screenshot(out / 'status.png')
+            # Status · Benchmark (#145) on the phone: one Run button, nothing loaded or run before it is pressed, no horizontal overflow
+            if 'status/benchmark/index.html' in release.get('files', {}):
+                page.send('Page.navigate', {'url': url + 'status/benchmark/'})
+                ready = page.wait("!!(window.wayfarerBenchmark && window.wayfarerBenchmark.state === 'idle')", 30)
+                st = page.js("({run: !!document.getElementById('run') && !document.getElementById('run').hidden, "
+                             "loaded: performance.getEntriesByType('resource').filter(e => /play\\/|explore\\/|\\.glb|\\.wasm|\\.pck/.test(e.name)).length, "
+                             "steps: window.wayfarerBenchmark ? window.wayfarerBenchmark.plan({compare: true, extended: true}).length : 0, "
+                             "overflow: document.documentElement.scrollWidth > innerWidth})")
+                record_check('benchmark page: Run offered, nothing loaded before it, all steps planned, no horizontal overflow',
+                             ready and st['run'] and st['loaded'] == 0 and st['steps'] == 9 and not st['overflow'], **st)
+                page.screenshot(out / 'phone_benchmark.png')
             # Engineering · Ignition: what breaks, on the phone: the 3D view starts from the engine inspection parts, the page's lever model
             # gives the study's own check points (lab/studies/ignition-failures, written into ignition.json), Overload reaches its quench
             if 'engineering/ignition/index.html' in release.get('files', {}):

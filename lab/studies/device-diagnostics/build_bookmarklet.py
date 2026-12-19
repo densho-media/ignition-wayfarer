@@ -17,7 +17,7 @@ def without_indentation(source: str) -> str:
 
 
 def bundle_source() -> str:
-    probe = without_indentation((HERE / "probe.js").read_text())
+    probe = without_indentation((HERE.parents[2] / "web/status/benchmark/probe.js").read_text())
     harness = without_indentation((HERE / "harness.js").read_text())
     return f"(function () {{\nconst PROBE_SRC = {json.dumps(probe)};\n{harness}\n}})();\n"
 

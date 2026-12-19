@@ -64,7 +64,8 @@ MODULES = [
      'paths': ['status/'],
      'sub': [{'label': 'Ship state', 'href': 'status/#ship-state', 'paths': ['status/']},
              {'label': 'Advisories', 'icon': 'alert', 'href': 'status/#advisories', 'paths': []},
-             {'label': 'System', 'icon': 'help', 'href': 'status/#system', 'paths': []}]},
+             {'label': 'System', 'icon': 'help', 'href': 'status/#system', 'paths': []},
+             {'label': 'Benchmark', 'icon': 'sim', 'href': 'status/benchmark/', 'paths': ['status/benchmark/']}]},
 ]
 # The simulations, as the Simulations module and the Overview present them (thumbnail names in web/thumbs/, tools/thumbs.py).
 SIMS = [

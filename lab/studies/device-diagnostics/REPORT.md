@@ -136,6 +136,37 @@ the #145 session on the reference entry phone (#85 D1) and one desktop; the book
 --cdp` against Android Chrome; the Auto thresholds (50/28 ms), desktop default and DPR 3 floor of #124 (TODO W GFX-6) tuned from those
 records.
 
+## 7. #145 revision: the on-site benchmark (owner-approved 2026-12-19)
+
+The 75-minute session of section 6 is replaced by **Status › Benchmark** (`status/benchmark/`, WEB_GRAPHICS §9.5): one Run button on
+the public site, about four minutes, an optional ten-minute walk, progress, Cancel and one JSON per device. The owner's procedure is
+now five minutes per device (PROCEDURE.md); the bookmarklet and `drive.mjs` stay for comparisons with earlier records.
+
+- **Same recorder.** `probe.js` moved to `web/status/benchmark/probe.js` (one owner; the bookmarklet and the driver read it from
+  there). Each step runs in a same-origin frame, as the bookmarklet did; a file holds one `wf-device-diagnostics/1` record per step
+  inside a `wf-browser-benchmark/1` envelope (build identity from `release.json`, options, summary rows, the values not available).
+  `summarize.py` reads both.
+- **No person needed during a run.** First Look turns by the page's own arrow-key handler; the Godot steps add `-- --benchmark`
+  (`godot/scripts/controls/wf_benchmark.gd`): the walk walks and turns about every 10 s, EVA looks around and pulses thrust, the helm
+  steps warp once, all through the touch layer's channels, so they move the same on a phone and a desktop.
+- **Nothing of the visitor's changes.** The benchmark argument switches the first-visit prompts off and uses its own controls profile
+  (no write to `wayfarer_controls`); graphics are pinned (never saved); the page puts every `wayfarer*` local and session key back
+  after the run, cancelled or failed. Ordinary visits load only the page (no probe, engine or model until Run).
+- **Honest classes.** SW from the renderer string, EMU when the browser is automated (`navigator.webdriver`); the result line says
+  when a file is not a real-device result. Values a browser does not give are listed under `unavailable`, never filled in.
+
+Checks (`benchmark_check.mjs`, local build of `42140d1` + this change, served like Pages, EMU+SW, functional only): a full run with
+the Auto/High/Medium/Low comparison on a desktop (8 steps measured, 283 s wall), Cancel during the walk on a landscape phone (two
+records, the second marked cancelled), a release without the play package (the Godot steps fail with a plain reason, First Look still
+runs), and the ten-minute walk (600 s, 60 ten-second windows to the end, 795 s wall; its p95 drift of 0.63 only shows the container was busier at the start, since the unit tests ran beside it). Every case: the downloaded file equals the shown report, the seeded `wayfarer*` keys and
+the session come back unchanged, no horizontal overflow idle, running or with results, no page errors. Results in `results/benchmark/`.
+
+Finding: in these automated runs every Godot reload counted as cold (33.7 MB again) because Playwright's fresh context keeps an
+in-memory cache too small for the 30 MB packs; a real browser profile is expected to cache them, and the first HW files will show it.
+
+Outstanding gates, all **PENDING (HW)**: the benchmark on the reference entry phone (#85 D1) and one desktop after this change is
+deployed, cold and warm, one with the ten-minute test; then the #124 thresholds (TODO W GFX-6) and the #148 lighting checks use them.
+
 ## Run it
 
 ```bash
@@ -145,5 +176,7 @@ NODE_PATH=$(npm root -g) node lab/studies/device-diagnostics/drive.mjs --base ht
     --experience firstlook|interior|exterior|helm [--graphics auto|high|medium|low] [--profile phone|desktop] [--via direct|harness] [--seconds 60] [--runs cold,warm] \
     [--touch-probe on|off|on,off] --out <dir>
 python3 lab/studies/device-diagnostics/summarize.py <dir> [--json <file>]
-python3 lab/studies/device-diagnostics/build_bookmarklet.py [--check]     # after editing probe.js or harness.js
+python3 lab/studies/device-diagnostics/build_bookmarklet.py [--check]     # after editing web/status/benchmark/probe.js or harness.js
+NODE_PATH=$(npm root -g) node lab/studies/device-diagnostics/benchmark_check.mjs --base http://127.0.0.1:8765/ignition-wayfarer/ \
+    --out <dir> [--case full|cancel|no-play] [--profile desktop|phone] [--compare on|off] [--extended on|off]
 ```

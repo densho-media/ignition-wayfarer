@@ -1,0 +1,2385 @@
+{
+ "schema": "wf-browser-benchmark/1",
+ "recorded": "2026-12-19T08:38:23.989Z",
+ "label": "benchmark check desktop",
+ "status": "complete",
+ "failure": null,
+ "evidence_class": "EMU+SW",
+ "build": {
+  "release": "20261219-42140d1-dirty",
+  "git_revision": "42140d1215f22143b8b58a6de664d8f1214fcc86",
+  "built_utc": "2026-12-19T08:24:18Z",
+  "model_identity": "baseline_ech_low_tabs_111@e43e2da0e673"
+ },
+ "options": {
+  "compare": true,
+  "extended": false,
+  "full_screen": true,
+  "warm_up_s": 4
+ },
+ "device": {
+  "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.88 Safari/537.36",
+  "ua_data": {
+   "brands": [
+    {
+     "brand": "Chromium",
+     "version": "158"
+    },
+    {
+     "brand": "Not.A/Brand",
+     "version": "24"
+    },
+    {
+     "brand": "HeadlessChrome",
+     "version": "158"
+    }
+   ],
+   "fullVersionList": [
+    {
+     "brand": "Chromium",
+     "version": "158.0.8127.88"
+    },
+    {
+     "brand": "Not.A/Brand",
+     "version": "24.0.0.0"
+    },
+    {
+     "brand": "HeadlessChrome",
+     "version": "158.0.8127.88"
+    }
+   ],
+   "mobile": false,
+   "model": "",
+   "platform": "Linux",
+   "platformVersion": ""
+  },
+  "dpr": 1,
+  "screen_css": [
+   1280,
+   800
+  ],
+  "viewport_css": [
+   1280,
+   746
+  ],
+  "orientation": "landscape-primary",
+  "pointer": "fine",
+  "cores": 4,
+  "device_memory_gb": 16,
+  "connection": {
+   "effective_type": "4g",
+   "downlink_mbps": 10,
+   "rtt_ms": 0,
+   "save_data": false
+  },
+  "webgpu_api": true,
+  "cross_origin_isolated": false,
+  "gl": {
+   "webgl2": true,
+   "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "vendor": "Google Inc. (Google)",
+   "max_texture_size": 8192
+  }
+ },
+ "summary": [
+  {
+   "step": "First Look",
+   "experience": "firstlook",
+   "graphics": null,
+   "evidence_class": "EMU+SW",
+   "cache": "cold",
+   "ready_s": 2.93,
+   "transfer_before_ready_bytes": 4964538,
+   "p50_ms": 516.6,
+   "p95_ms": 616.6,
+   "p99_ms": 799.9,
+   "fps_mean": 2.15,
+   "drift_p95_ratio": 0.74,
+   "wasm_heap_peak_bytes": 5111808,
+   "js_heap_used_peak_bytes": 171057122,
+   "result": "measured"
+  },
+  {
+   "step": "Walk · Auto",
+   "experience": "interior",
+   "graphics": "auto",
+   "evidence_class": "EMU+SW",
+   "cache": "cold",
+   "ready_s": 6.56,
+   "transfer_before_ready_bytes": 39037073,
+   "p50_ms": 450,
+   "p95_ms": 550,
+   "p99_ms": 800,
+   "fps_mean": 2.18,
+   "drift_p95_ratio": 1.1,
+   "wasm_heap_peak_bytes": 193986560,
+   "js_heap_used_peak_bytes": 118056813,
+   "result": "measured"
+  },
+  {
+   "step": "EVA · Auto",
+   "experience": "exterior",
+   "graphics": "auto",
+   "evidence_class": "EMU+SW",
+   "cache": "cold",
+   "ready_s": 6.37,
+   "transfer_before_ready_bytes": 42165570,
+   "p50_ms": 383.3,
+   "p95_ms": 650,
+   "p99_ms": 716.6,
+   "fps_mean": 2.55,
+   "drift_p95_ratio": 1.1,
+   "wasm_heap_peak_bytes": 193986560,
+   "js_heap_used_peak_bytes": 151925094,
+   "result": "measured"
+  },
+  {
+   "step": "Helm · Auto",
+   "experience": "helm",
+   "graphics": "auto",
+   "evidence_class": "EMU+SW",
+   "cache": "cold",
+   "ready_s": 3.33,
+   "transfer_before_ready_bytes": 33658749,
+   "p50_ms": 316.6,
+   "p95_ms": 350,
+   "p99_ms": 383.3,
+   "fps_mean": 3.26,
+   "drift_p95_ratio": 1.05,
+   "wasm_heap_peak_bytes": 161611776,
+   "js_heap_used_peak_bytes": 205139649,
+   "result": "measured"
+  },
+  {
+   "step": "Walk · High",
+   "experience": "interior",
+   "graphics": "high",
+   "evidence_class": "EMU+SW",
+   "cache": "cold",
+   "ready_s": 3.89,
+   "transfer_before_ready_bytes": 33665354,
+   "p50_ms": 466.8,
+   "p95_ms": 600.1,
+   "p99_ms": 633.3,
+   "fps_mean": 2.09,
+   "drift_p95_ratio": 1.23,
+   "wasm_heap_peak_bytes": 193986560,
+   "js_heap_used_peak_bytes": 319179421,
+   "result": "measured"
+  },
+  {
+   "step": "Walk · Medium",
+   "experience": "interior",
+   "graphics": "medium",
+   "evidence_class": "EMU+SW",
+   "cache": "cold",
+   "ready_s": 4.1,
+   "transfer_before_ready_bytes": 33665354,
+   "p50_ms": 400,
+   "p95_ms": 466.6,
+   "p99_ms": 583.3,
+   "fps_mean": 2.48,
+   "drift_p95_ratio": 0.96,
+   "wasm_heap_peak_bytes": 193986560,
+   "js_heap_used_peak_bytes": 346906250,
+   "result": "measured"
+  },
+  {
+   "step": "Walk · Low",
+   "experience": "interior",
+   "graphics": "low",
+   "evidence_class": "EMU+SW",
+   "cache": "cold",
+   "ready_s": 4.23,
+   "transfer_before_ready_bytes": 33665354,
+   "p50_ms": 316.7,
+   "p95_ms": 400,
+   "p99_ms": 416.7,
+   "fps_mean": 3.06,
+   "drift_p95_ratio": 1.19,
+   "wasm_heap_peak_bytes": 193986560,
+   "js_heap_used_peak_bytes": 348197234,
+   "result": "measured"
+  },
+  {
+   "step": "First Look · again",
+   "experience": "firstlook",
+   "graphics": null,
+   "evidence_class": "EMU+SW",
+   "cache": "warm",
+   "ready_s": 2.82,
+   "transfer_before_ready_bytes": 1697,
+   "p50_ms": 516.6,
+   "p95_ms": 550,
+   "p99_ms": 550,
+   "fps_mean": 2.54,
+   "drift_p95_ratio": null,
+   "wasm_heap_peak_bytes": 5111808,
+   "js_heap_used_peak_bytes": 470494502,
+   "result": "measured"
+  }
+ ],
+ "unavailable": [
+  "GPU memory",
+  "device temperature and throttling state",
+  "whole-tab memory (not exposed to a web page)"
+ ],
+ "steps": [
+  {
+   "schema": "wf-device-diagnostics/1",
+   "tool": "benchmark",
+   "label": "benchmark check desktop",
+   "notes": "",
+   "evidence_class": "EMU+SW",
+   "recorded": "2026-12-19T08:34:09.835Z",
+   "experience": "firstlook",
+   "url": "/ignition-wayfarer/explore/",
+   "settings": {
+    "touch_probe": false,
+    "graphics": {
+     "setting": "low",
+     "pinned": false
+    },
+    "step": 1,
+    "purpose": "first",
+    "graphics_requested": null,
+    "seconds": 20,
+    "warm_up_s": 4,
+    "frame": "iframe",
+    "benchmark_input": false,
+    "reached_control": true,
+    "cancelled": false,
+    "failure": null,
+    "hidden_while_measuring": false
+   },
+   "build": {
+    "site_root": "http://127.0.0.1:8766/ignition-wayfarer/",
+    "first_look": {
+     "git_revision": "42140d1215f22143b8b58a6de664d8f1214fcc86",
+     "model_identity": "baseline_ech_low_tabs_111@e43e2da0e673",
+     "release_build": false,
+     "glb_bytes": 14738340
+    },
+    "play": {
+     "entry": "walk-2f5618f1496d.html",
+     "godot": "4.7.2",
+     "git_revision": "42140d1215f22143b8b58a6de664d8f1214fcc86",
+     "bytes": {
+      "html": 16379,
+      "js": 279815,
+      "wasm": 39514754,
+      "pck": 6125232,
+      "audio.position.worklet": 2973,
+      "audio.worklet": 7298,
+      "pack_ship": 24395184,
+      "pack_interior": 3909192,
+      "pack_eva": 8673304
+     }
+    },
+    "viewer": {
+     "git_revision": "42140d1215f22143b8b58a6de664d8f1214fcc86",
+     "git_dirty": true,
+     "built_utc": "2026-12-19T08:24:18Z"
+    }
+   },
+   "device": {
+    "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.88 Safari/537.36",
+    "ua_data": {
+     "brands": [
+      {
+       "brand": "Chromium",
+       "version": "158"
+      },
+      {
+       "brand": "Not.A/Brand",
+       "version": "24"
+      },
+      {
+       "brand": "HeadlessChrome",
+       "version": "158"
+      }
+     ],
+     "fullVersionList": [
+      {
+       "brand": "Chromium",
+       "version": "158.0.8127.88"
+      },
+      {
+       "brand": "Not.A/Brand",
+       "version": "24.0.0.0"
+      },
+      {
+       "brand": "HeadlessChrome",
+       "version": "158.0.8127.88"
+      }
+     ],
+     "mobile": false,
+     "model": "",
+     "platform": "Linux",
+     "platformVersion": ""
+    },
+    "dpr": 1,
+    "screen_css": [
+     1280,
+     800
+    ],
+    "viewport_css": [
+     1280,
+     746
+    ],
+    "orientation": "landscape-primary",
+    "pointer": "fine",
+    "cores": 4,
+    "device_memory_gb": 16,
+    "connection": {
+     "effective_type": "4g",
+     "downlink_mbps": 10,
+     "rtt_ms": 0,
+     "save_data": false
+    },
+    "webgpu_api": true,
+    "cross_origin_isolated": false,
+    "gl": {
+     "webgl2": true,
+     "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "vendor": "Google Inc. (Google)",
+     "max_texture_size": 8192
+    }
+   },
+   "cache": "cold",
+   "timeline_ms": {
+    "engine_running": 2930,
+    "scene_ready": 2930,
+    "control": 2930,
+    "measure_start": 6934,
+    "measure_end": 27436,
+    "installed": 7,
+    "wasm_response_end": null,
+    "pck_response_end": null
+   },
+   "setup_dialog_s": null,
+   "bytes": {
+    "by_kind": {
+     "css": {
+      "count": 2,
+      "transfer": 1234,
+      "encoded": 15129,
+      "decoded": 65179,
+      "response_end_ms": 97
+     },
+     "js": {
+      "count": 10,
+      "transfer": 225894,
+      "encoded": 226033,
+      "decoded": 920034,
+      "response_end_ms": 110
+     },
+     "webp": {
+      "count": 1,
+      "transfer": 7944,
+      "encoded": 7644,
+      "decoded": 7644,
+      "response_end_ms": 113
+     },
+     "json": {
+      "count": 1,
+      "transfer": 1697,
+      "encoded": 1397,
+      "decoded": 2630,
+      "response_end_ms": 212
+     },
+     "other": {
+      "count": 1,
+      "transfer": 3244,
+      "encoded": 2944,
+      "decoded": 7393,
+      "response_end_ms": 257
+     },
+     "glb": {
+      "count": 1,
+      "transfer": 4719949,
+      "encoded": 4719649,
+      "decoded": 14738340,
+      "response_end_ms": 335
+     },
+     "html": {
+      "count": 1,
+      "transfer": 4576,
+      "encoded": 4276,
+      "decoded": 15603,
+      "response_end_ms": 49
+     }
+    },
+    "transfer_total": 4964538,
+    "transfer_before_control": 4964538,
+    "sizes_reported": true
+   },
+   "frames": {
+    "window_s": 20.5,
+    "measured": {
+     "frames": 43,
+     "p50_ms": 516.6,
+     "p95_ms": 616.6,
+     "p99_ms": 799.9,
+     "max_ms": 799.9,
+     "fps_mean": 2.15,
+     "long_frames": 37,
+     "hitches": 37
+    },
+    "windows": [
+     {
+      "t0_s": 0,
+      "stats": {
+       "frames": 23,
+       "p50_ms": 516.6,
+       "p95_ms": 766.7,
+       "p99_ms": 799.9,
+       "max_ms": 799.9,
+       "fps_mean": 2.38,
+       "long_frames": 17,
+       "hitches": 17
+      },
+      "wasm_heap": 5111808,
+      "js_heap_used": 164880082
+     },
+     {
+      "t0_s": 10,
+      "stats": {
+       "frames": 20,
+       "p50_ms": 516.6,
+       "p95_ms": 566.7,
+       "p99_ms": 566.7,
+       "max_ms": 566.7,
+       "fps_mean": 1.94,
+       "long_frames": 20,
+       "hitches": 20
+      },
+      "wasm_heap": 5111808,
+      "js_heap_used": 171057122
+     }
+    ],
+    "drift": {
+     "windows": 2,
+     "p50_ratio": 1,
+     "p95_ratio": 0.74
+    }
+   },
+   "memory": {
+    "wasm_heap_hooked": true,
+    "wasm_heap_peak": 5111808,
+    "js_heap_used_peak": 171057122,
+    "js_heap": {
+     "used": 129720552,
+     "total": 209398836,
+     "limit": 4395630592
+    },
+    "samples": 6
+   },
+   "runtime": {
+    "engine_fps": null,
+    "scale_3d": null,
+    "quality": null,
+    "first_look": {
+     "ready_ms": 1423,
+     "draw_calls": 578,
+     "triangles": 1826750,
+     "draws_total": 44,
+     "draws_measured": 38
+    },
+    "perspective": null,
+    "blocked_by": "",
+    "play_start_ms": null
+   },
+   "extra": null
+  },
+  {
+   "schema": "wf-device-diagnostics/1",
+   "tool": "benchmark",
+   "label": "benchmark check desktop",
+   "notes": "",
+   "evidence_class": "EMU+SW",
+   "recorded": "2026-12-19T08:34:55.779Z",
+   "experience": "interior",
+   "url": "/ignition-wayfarer/play/walk-2f5618f1496d.html?arg=--&arg=--touch-probe&arg=--graphics=auto&arg=--benchmark#interior",
+   "settings": {
+    "touch_probe": true,
+    "graphics": {
+     "setting": "auto",
+     "pinned": true
+    },
+    "step": 2,
+    "purpose": "first",
+    "graphics_requested": "auto",
+    "seconds": 30,
+    "warm_up_s": 4,
+    "frame": "iframe",
+    "benchmark_input": true,
+    "reached_control": true,
+    "cancelled": false,
+    "failure": null,
+    "hidden_while_measuring": false
+   },
+   "build": {
+    "site_root": "http://127.0.0.1:8766/ignition-wayfarer/",
+    "first_look": {
+     "git_revision": "42140d1215f22143b8b58a6de664d8f1214fcc86",
+     "model_identity": "baseline_ech_low_tabs_111@e43e2da0e673",
+     "release_build": false,
+     "glb_bytes": 14738340
+    },
+    "play": {
+     "entry": "walk-2f5618f1496d.html",
+     "godot": "4.7.2",
+     "git_revision": "42140d1215f22143b8b58a6de664d8f1214fcc86",
+     "bytes": {
+      "html": 16379,
+      "js": 279815,
+      "wasm": 39514754,
+      "pck": 6125232,
+      "audio.position.worklet": 2973,
+      "audio.worklet": 7298,
+      "pack_ship": 24395184,
+      "pack_interior": 3909192,
+      "pack_eva": 8673304
+     }
+    },
+    "viewer": {
+     "git_revision": "42140d1215f22143b8b58a6de664d8f1214fcc86",
+     "git_dirty": true,
+     "built_utc": "2026-12-19T08:24:18Z"
+    }
+   },
+   "device": {
+    "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.88 Safari/537.36",
+    "ua_data": {
+     "brands": [
+      {
+       "brand": "Chromium",
+       "version": "158"
+      },
+      {
+       "brand": "Not.A/Brand",
+       "version": "24"
+      },
+      {
+       "brand": "HeadlessChrome",
+       "version": "158"
+      }
+     ],
+     "fullVersionList": [
+      {
+       "brand": "Chromium",
+       "version": "158.0.8127.88"
+      },
+      {
+       "brand": "Not.A/Brand",
+       "version": "24.0.0.0"
+      },
+      {
+       "brand": "HeadlessChrome",
+       "version": "158.0.8127.88"
+      }
+     ],
+     "mobile": false,
+     "model": "",
+     "platform": "Linux",
+     "platformVersion": ""
+    },
+    "dpr": 1,
+    "screen_css": [
+     1280,
+     800
+    ],
+    "viewport_css": [
+     1280,
+     746
+    ],
+    "orientation": "landscape-primary",
+    "pointer": "fine",
+    "cores": 4,
+    "device_memory_gb": 16,
+    "connection": {
+     "effective_type": "4g",
+     "downlink_mbps": 10,
+     "rtt_ms": 0,
+     "save_data": false
+    },
+    "webgpu_api": true,
+    "cross_origin_isolated": false,
+    "gl": {
+     "webgl2": true,
+     "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "vendor": "Google Inc. (Google)",
+     "max_texture_size": 8192
+    }
+   },
+   "cache": "cold",
+   "timeline_ms": {
+    "engine_running": 6560,
+    "scene_ready": 6560,
+    "control": 6560,
+    "measure_start": 13491,
+    "measure_end": 44098,
+    "installed": 8,
+    "wasm_response_end": 300,
+    "pck_response_end": 254
+   },
+   "setup_dialog_s": null,
+   "bytes": {
+    "by_kind": {
+     "js": {
+      "count": 1,
+      "transfer": 69040,
+      "encoded": 68740,
+      "decoded": 279815,
+      "response_end_ms": 10
+     },
+     "pck": {
+      "count": 3,
+      "transfer": 28846837,
+      "encoded": 28845937,
+      "decoded": 34429608,
+      "response_end_ms": 254
+     },
+     "wasm": {
+      "count": 1,
+      "transfer": 10114591,
+      "encoded": 10114291,
+      "decoded": 39514754,
+      "response_end_ms": 300
+     },
+     "html": {
+      "count": 1,
+      "transfer": 6605,
+      "encoded": 6305,
+      "decoded": 16379,
+      "response_end_ms": 3
+     }
+    },
+    "transfer_total": 39037073,
+    "transfer_before_control": 39037073,
+    "sizes_reported": true
+   },
+   "frames": {
+    "window_s": 30.6,
+    "measured": {
+     "frames": 66,
+     "p50_ms": 450,
+     "p95_ms": 550,
+     "p99_ms": 800,
+     "max_ms": 800,
+     "fps_mean": 2.18,
+     "long_frames": 66,
+     "hitches": 66
+    },
+    "windows": [
+     {
+      "t0_s": 0,
+      "stats": {
+       "frames": 21,
+       "p50_ms": 466.6,
+       "p95_ms": 516.6,
+       "p99_ms": 800,
+       "max_ms": 800,
+       "fps_mean": 2.11,
+       "long_frames": 21,
+       "hitches": 21
+      },
+      "wasm_heap": 193986560,
+      "js_heap_used": 117107583
+     },
+     {
+      "t0_s": 10,
+      "stats": {
+       "frames": 22,
+       "p50_ms": 449.9,
+       "p95_ms": 483.3,
+       "p99_ms": 499.9,
+       "max_ms": 499.9,
+       "fps_mean": 2.29,
+       "long_frames": 22,
+       "hitches": 22
+      },
+      "wasm_heap": 193986560,
+      "js_heap_used": 118056813
+     },
+     {
+      "t0_s": 20,
+      "stats": {
+       "frames": 22,
+       "p50_ms": 483.2,
+       "p95_ms": 566.6,
+       "p99_ms": 566.7,
+       "max_ms": 566.7,
+       "fps_mean": 2.13,
+       "long_frames": 22,
+       "hitches": 22
+      },
+      "wasm_heap": 193986560,
+      "js_heap_used": 78606701
+     },
+     {
+      "t0_s": 30,
+      "stats": {
+       "frames": 1,
+       "p50_ms": 383.3,
+       "p95_ms": 383.3,
+       "p99_ms": 383.3,
+       "max_ms": 383.3,
+       "fps_mean": 2.61,
+       "long_frames": 1,
+       "hitches": 1
+      },
+      "wasm_heap": 193986560,
+      "js_heap_used": 78606701
+     }
+    ],
+    "drift": {
+     "windows": 3,
+     "p50_ratio": 1.04,
+     "p95_ratio": 1.1
+    }
+   },
+   "memory": {
+    "wasm_heap_hooked": true,
+    "wasm_heap_peak": 193986560,
+    "js_heap_used_peak": 118056813,
+    "js_heap": {
+     "used": 79581298,
+     "total": 82141790,
+     "limit": 4395630592
+    },
+    "samples": 8
+   },
+   "runtime": {
+    "engine_fps": 2,
+    "scale_3d": 1,
+    "quality": {
+     "lod_px": 4,
+     "mode": "auto",
+     "p95_ms": 505.4,
+     "pinned": true,
+     "rung": 1,
+     "rungs": 4,
+     "scale": 1,
+     "setting": "auto",
+     "steps": [
+      {
+       "from": 0,
+       "p95_ms": 509.5,
+       "t_s": 20.1,
+       "to": 1
+      }
+     ]
+    },
+    "first_look": null,
+    "perspective": "interior",
+    "blocked_by": "",
+    "play_start_ms": 4712
+   },
+   "extra": null
+  },
+  {
+   "schema": "wf-device-diagnostics/1",
+   "tool": "benchmark",
+   "label": "benchmark check desktop",
+   "notes": "",
+   "evidence_class": "EMU+SW",
+   "recorded": "2026-12-19T08:35:42.838Z",
+   "experience": "exterior",
+   "url": "/ignition-wayfarer/play/walk-2f5618f1496d.html?arg=--&arg=--touch-probe&arg=--graphics=auto&arg=--benchmark#exterior",
+   "settings": {
+    "touch_probe": true,
+    "graphics": {
+     "setting": "auto",
+     "pinned": true
+    },
+    "step": 3,
+    "purpose": "first",
+    "graphics_requested": "auto",
+    "seconds": 30,
+    "warm_up_s": 4,
+    "frame": "iframe",
+    "benchmark_input": true,
+    "reached_control": true,
+    "cancelled": false,
+    "failure": null,
+    "hidden_while_measuring": false
+   },
+   "build": {
+    "site_root": "http://127.0.0.1:8766/ignition-wayfarer/",
+    "first_look": {
+     "git_revision": "42140d1215f22143b8b58a6de664d8f1214fcc86",
+     "model_identity": "baseline_ech_low_tabs_111@e43e2da0e673",
+     "release_build": false,
+     "glb_bytes": 14738340
+    },
+    "play": {
+     "entry": "walk-2f5618f1496d.html",
+     "godot": "4.7.2",
+     "git_revision": "42140d1215f22143b8b58a6de664d8f1214fcc86",
+     "bytes": {
+      "html": 16379,
+      "js": 279815,
+      "wasm": 39514754,
+      "pck": 6125232,
+      "audio.position.worklet": 2973,
+      "audio.worklet": 7298,
+      "pack_ship": 24395184,
+      "pack_interior": 3909192,
+      "pack_eva": 8673304
+     }
+    },
+    "viewer": {
+     "git_revision": "42140d1215f22143b8b58a6de664d8f1214fcc86",
+     "git_dirty": true,
+     "built_utc": "2026-12-19T08:24:18Z"
+    }
+   },
+   "device": {
+    "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.88 Safari/537.36",
+    "ua_data": {
+     "brands": [
+      {
+       "brand": "Chromium",
+       "version": "158"
+      },
+      {
+       "brand": "Not.A/Brand",
+       "version": "24"
+      },
+      {
+       "brand": "HeadlessChrome",
+       "version": "158"
+      }
+     ],
+     "fullVersionList": [
+      {
+       "brand": "Chromium",
+       "version": "158.0.8127.88"
+      },
+      {
+       "brand": "Not.A/Brand",
+       "version": "24.0.0.0"
+      },
+      {
+       "brand": "HeadlessChrome",
+       "version": "158.0.8127.88"
+      }
+     ],
+     "mobile": false,
+     "model": "",
+     "platform": "Linux",
+     "platformVersion": ""
+    },
+    "dpr": 1,
+    "screen_css": [
+     1280,
+     800
+    ],
+    "viewport_css": [
+     1280,
+     746
+    ],
+    "orientation": "landscape-primary",
+    "pointer": "fine",
+    "cores": 4,
+    "device_memory_gb": 16,
+    "connection": {
+     "effective_type": "4g",
+     "downlink_mbps": 10,
+     "rtt_ms": 0,
+     "save_data": false
+    },
+    "webgpu_api": true,
+    "cross_origin_isolated": false,
+    "gl": {
+     "webgl2": true,
+     "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "vendor": "Google Inc. (Google)",
+     "max_texture_size": 8192
+    }
+   },
+   "cache": "cold",
+   "timeline_ms": {
+    "engine_running": 6374,
+    "scene_ready": 6374,
+    "control": 6374,
+    "measure_start": 13508,
+    "measure_end": 44198,
+    "installed": 14,
+    "wasm_response_end": 311,
+    "pck_response_end": 427
+   },
+   "setup_dialog_s": null,
+   "bytes": {
+    "by_kind": {
+     "js": {
+      "count": 1,
+      "transfer": 0,
+      "encoded": 68740,
+      "decoded": 279815,
+      "response_end_ms": 13
+     },
+     "pck": {
+      "count": 3,
+      "transfer": 32050979,
+      "encoded": 33569147,
+      "decoded": 39193720,
+      "response_end_ms": 427
+     },
+     "wasm": {
+      "count": 1,
+      "transfer": 10114591,
+      "encoded": 10114291,
+      "decoded": 39514754,
+      "response_end_ms": 311
+     },
+     "html": {
+      "count": 1,
+      "transfer": 0,
+      "encoded": 6305,
+      "decoded": 16379,
+      "response_end_ms": 5
+     }
+    },
+    "transfer_total": 42165570,
+    "transfer_before_control": 42165570,
+    "sizes_reported": true
+   },
+   "frames": {
+    "window_s": 30.7,
+    "measured": {
+     "frames": 77,
+     "p50_ms": 383.3,
+     "p95_ms": 650,
+     "p99_ms": 716.6,
+     "max_ms": 716.6,
+     "fps_mean": 2.55,
+     "long_frames": 77,
+     "hitches": 77
+    },
+    "windows": [
+     {
+      "t0_s": 0,
+      "stats": {
+       "frames": 21,
+       "p50_ms": 466.6,
+       "p95_ms": 499.9,
+       "p99_ms": 500,
+       "max_ms": 500,
+       "fps_mean": 2.21,
+       "long_frames": 21,
+       "hitches": 21
+      },
+      "wasm_heap": 193986560,
+      "js_heap_used": 151428318
+     },
+     {
+      "t0_s": 10,
+      "stats": {
+       "frames": 28,
+       "p50_ms": 333.3,
+       "p95_ms": 700.1,
+       "p99_ms": 716.6,
+       "max_ms": 716.6,
+       "fps_mean": 2.7,
+       "long_frames": 28,
+       "hitches": 28
+      },
+      "wasm_heap": 193986560,
+      "js_heap_used": 148057399
+     },
+     {
+      "t0_s": 20,
+      "stats": {
+       "frames": 27,
+       "p50_ms": 316.7,
+       "p95_ms": 549.9,
+       "p99_ms": 550,
+       "max_ms": 550,
+       "fps_mean": 2.81,
+       "long_frames": 27,
+       "hitches": 27
+      },
+      "wasm_heap": 193986560,
+      "js_heap_used": 149198732
+     },
+     {
+      "t0_s": 30,
+      "stats": {
+       "frames": 1,
+       "p50_ms": 650,
+       "p95_ms": 650,
+       "p99_ms": 650,
+       "max_ms": 650,
+       "fps_mean": 1.54,
+       "long_frames": 1,
+       "hitches": 1
+      },
+      "wasm_heap": 193986560,
+      "js_heap_used": 149198732
+     }
+    ],
+    "drift": {
+     "windows": 3,
+     "p50_ratio": 0.68,
+     "p95_ratio": 1.1
+    }
+   },
+   "memory": {
+    "wasm_heap_hooked": true,
+    "wasm_heap_peak": 193986560,
+    "js_heap_used_peak": 151925094,
+    "js_heap": {
+     "used": 149677103,
+     "total": 150792399,
+     "limit": 4395630592
+    },
+    "samples": 8
+   },
+   "runtime": {
+    "engine_fps": 2,
+    "scale_3d": 1,
+    "quality": {
+     "lod_px": 4,
+     "mode": "auto",
+     "p95_ms": 361.3,
+     "pinned": true,
+     "rung": 1,
+     "rungs": 4,
+     "scale": 1,
+     "setting": "auto",
+     "steps": [
+      {
+       "from": 0,
+       "p95_ms": 710.7,
+       "t_s": 20.3,
+       "to": 1
+      }
+     ]
+    },
+    "first_look": null,
+    "perspective": "exterior",
+    "blocked_by": "",
+    "play_start_ms": 2455
+   },
+   "extra": null
+  },
+  {
+   "schema": "wf-device-diagnostics/1",
+   "tool": "benchmark",
+   "label": "benchmark check desktop",
+   "notes": "",
+   "evidence_class": "EMU+SW",
+   "recorded": "2026-12-19T08:36:25.314Z",
+   "experience": "helm",
+   "url": "/ignition-wayfarer/play/walk-2f5618f1496d.html?arg=--&arg=--touch-probe&arg=--graphics=auto&arg=--benchmark#helm",
+   "settings": {
+    "touch_probe": true,
+    "graphics": {
+     "setting": "auto",
+     "pinned": true
+    },
+    "step": 4,
+    "purpose": "first",
+    "graphics_requested": "auto",
+    "seconds": 30,
+    "warm_up_s": 4,
+    "frame": "iframe",
+    "benchmark_input": true,
+    "reached_control": true,
+    "cancelled": false,
+    "failure": null,
+    "hidden_while_measuring": false
+   },
+   "build": {
+    "site_root": "http://127.0.0.1:8766/ignition-wayfarer/",
+    "first_look": {
+     "git_revision": "42140d1215f22143b8b58a6de664d8f1214fcc86",
+     "model_identity": "baseline_ech_low_tabs_111@e43e2da0e673",
+     "release_build": false,
+     "glb_bytes": 14738340
+    },
+    "play": {
+     "entry": "walk-2f5618f1496d.html",
+     "godot": "4.7.2",
+     "git_revision": "42140d1215f22143b8b58a6de664d8f1214fcc86",
+     "bytes": {
+      "html": 16379,
+      "js": 279815,
+      "wasm": 39514754,
+      "pck": 6125232,
+      "audio.position.worklet": 2973,
+      "audio.worklet": 7298,
+      "pack_ship": 24395184,
+      "pack_interior": 3909192,
+      "pack_eva": 8673304
+     }
+    },
+    "viewer": {
+     "git_revision": "42140d1215f22143b8b58a6de664d8f1214fcc86",
+     "git_dirty": true,
+     "built_utc": "2026-12-19T08:24:18Z"
+    }
+   },
+   "device": {
+    "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.88 Safari/537.36",
+    "ua_data": {
+     "brands": [
+      {
+       "brand": "Chromium",
+       "version": "158"
+      },
+      {
+       "brand": "Not.A/Brand",
+       "version": "24"
+      },
+      {
+       "brand": "HeadlessChrome",
+       "version": "158"
+      }
+     ],
+     "fullVersionList": [
+      {
+       "brand": "Chromium",
+       "version": "158.0.8127.88"
+      },
+      {
+       "brand": "Not.A/Brand",
+       "version": "24.0.0.0"
+      },
+      {
+       "brand": "HeadlessChrome",
+       "version": "158.0.8127.88"
+      }
+     ],
+     "mobile": false,
+     "model": "",
+     "platform": "Linux",
+     "platformVersion": ""
+    },
+    "dpr": 1,
+    "screen_css": [
+     1280,
+     800
+    ],
+    "viewport_css": [
+     1280,
+     746
+    ],
+    "orientation": "landscape-primary",
+    "pointer": "fine",
+    "cores": 4,
+    "device_memory_gb": 16,
+    "connection": {
+     "effective_type": "4g",
+     "downlink_mbps": 10,
+     "rtt_ms": 0,
+     "save_data": false
+    },
+    "webgpu_api": true,
+    "cross_origin_isolated": false,
+    "gl": {
+     "webgl2": true,
+     "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "vendor": "Google Inc. (Google)",
+     "max_texture_size": 8192
+    }
+   },
+   "cache": "cold",
+   "timeline_ms": {
+    "engine_running": 3334,
+    "scene_ready": 3334,
+    "control": 3334,
+    "measure_start": 9418,
+    "measure_end": 39756,
+    "installed": 14,
+    "wasm_response_end": 303,
+    "pck_response_end": 370
+   },
+   "setup_dialog_s": null,
+   "bytes": {
+    "by_kind": {
+     "js": {
+      "count": 1,
+      "transfer": 0,
+      "encoded": 68740,
+      "decoded": 279815,
+      "response_end_ms": 13
+     },
+     "pck": {
+      "count": 2,
+      "transfer": 23544158,
+      "encoded": 25062626,
+      "decoded": 30520416,
+      "response_end_ms": 370
+     },
+     "wasm": {
+      "count": 1,
+      "transfer": 10114591,
+      "encoded": 10114291,
+      "decoded": 39514754,
+      "response_end_ms": 303
+     },
+     "html": {
+      "count": 1,
+      "transfer": 0,
+      "encoded": 6305,
+      "decoded": 16379,
+      "response_end_ms": 3
+     }
+    },
+    "transfer_total": 33658749,
+    "transfer_before_control": 33658749,
+    "sizes_reported": true
+   },
+   "frames": {
+    "window_s": 30.3,
+    "measured": {
+     "frames": 98,
+     "p50_ms": 316.6,
+     "p95_ms": 350,
+     "p99_ms": 383.3,
+     "max_ms": 383.3,
+     "fps_mean": 3.26,
+     "long_frames": 98,
+     "hitches": 98
+    },
+    "windows": [
+     {
+      "t0_s": 0,
+      "stats": {
+       "frames": 30,
+       "p50_ms": 333.3,
+       "p95_ms": 350,
+       "p99_ms": 350,
+       "max_ms": 350,
+       "fps_mean": 3.03,
+       "long_frames": 30,
+       "hitches": 30
+      },
+      "wasm_heap": 161611776,
+      "js_heap_used": 202977972
+     },
+     {
+      "t0_s": 10,
+      "stats": {
+       "frames": 32,
+       "p50_ms": 316.7,
+       "p95_ms": 333.4,
+       "p99_ms": 350,
+       "max_ms": 350,
+       "fps_mean": 3.19,
+       "long_frames": 32,
+       "hitches": 32
+      },
+      "wasm_heap": 161611776,
+      "js_heap_used": 204023519
+     },
+     {
+      "t0_s": 20,
+      "stats": {
+       "frames": 35,
+       "p50_ms": 283.3,
+       "p95_ms": 366.6,
+       "p99_ms": 383.3,
+       "max_ms": 383.3,
+       "fps_mean": 3.55,
+       "long_frames": 35,
+       "hitches": 35
+      },
+      "wasm_heap": 161611776,
+      "js_heap_used": 205139649
+     },
+     {
+      "t0_s": 30,
+      "stats": {
+       "frames": 1,
+       "p50_ms": 283.3,
+       "p95_ms": 283.3,
+       "p99_ms": 283.3,
+       "max_ms": 283.3,
+       "fps_mean": 3.53,
+       "long_frames": 1,
+       "hitches": 1
+      },
+      "wasm_heap": 161611776,
+      "js_heap_used": 205139649
+     }
+    ],
+    "drift": {
+     "windows": 3,
+     "p50_ratio": 0.85,
+     "p95_ratio": 1.05
+    }
+   },
+   "memory": {
+    "wasm_heap_hooked": true,
+    "wasm_heap_peak": 161611776,
+    "js_heap_used_peak": 205139649,
+    "js_heap": {
+     "used": 205503730,
+     "total": 215037062,
+     "limit": 4395630592
+    },
+    "samples": 8
+   },
+   "runtime": {
+    "engine_fps": 4,
+    "scale_3d": 1,
+    "quality": {
+     "lod_px": 4,
+     "mode": "auto",
+     "p95_ms": 364.5,
+     "pinned": true,
+     "rung": 1,
+     "rungs": 4,
+     "scale": 1,
+     "setting": "auto",
+     "steps": [
+      {
+       "from": 0,
+       "p95_ms": 336.7,
+       "t_s": 20.4,
+       "to": 1
+      }
+     ]
+    },
+    "first_look": null,
+    "perspective": "helm",
+    "blocked_by": "",
+    "play_start_ms": 1963
+   },
+   "extra": null
+  },
+  {
+   "schema": "wf-device-diagnostics/1",
+   "tool": "benchmark",
+   "label": "benchmark check desktop",
+   "notes": "",
+   "evidence_class": "EMU+SW",
+   "recorded": "2026-12-19T08:36:58.669Z",
+   "experience": "interior",
+   "url": "/ignition-wayfarer/play/walk-2f5618f1496d.html?arg=--&arg=--touch-probe&arg=--graphics=high&arg=--benchmark#interior",
+   "settings": {
+    "touch_probe": true,
+    "graphics": {
+     "setting": "high",
+     "pinned": true
+    },
+    "step": 5,
+    "purpose": "compare",
+    "graphics_requested": "high",
+    "seconds": 20,
+    "warm_up_s": 4,
+    "frame": "iframe",
+    "benchmark_input": true,
+    "reached_control": true,
+    "cancelled": false,
+    "failure": null,
+    "hidden_while_measuring": false
+   },
+   "build": {
+    "site_root": "http://127.0.0.1:8766/ignition-wayfarer/",
+    "first_look": {
+     "git_revision": "42140d1215f22143b8b58a6de664d8f1214fcc86",
+     "model_identity": "baseline_ech_low_tabs_111@e43e2da0e673",
+     "release_build": false,
+     "glb_bytes": 14738340
+    },
+    "play": {
+     "entry": "walk-2f5618f1496d.html",
+     "godot": "4.7.2",
+     "git_revision": "42140d1215f22143b8b58a6de664d8f1214fcc86",
+     "bytes": {
+      "html": 16379,
+      "js": 279815,
+      "wasm": 39514754,
+      "pck": 6125232,
+      "audio.position.worklet": 2973,
+      "audio.worklet": 7298,
+      "pack_ship": 24395184,
+      "pack_interior": 3909192,
+      "pack_eva": 8673304
+     }
+    },
+    "viewer": {
+     "git_revision": "42140d1215f22143b8b58a6de664d8f1214fcc86",
+     "git_dirty": true,
+     "built_utc": "2026-12-19T08:24:18Z"
+    }
+   },
+   "device": {
+    "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.88 Safari/537.36",
+    "ua_data": {
+     "brands": [
+      {
+       "brand": "Chromium",
+       "version": "158"
+      },
+      {
+       "brand": "Not.A/Brand",
+       "version": "24"
+      },
+      {
+       "brand": "HeadlessChrome",
+       "version": "158"
+      }
+     ],
+     "fullVersionList": [
+      {
+       "brand": "Chromium",
+       "version": "158.0.8127.88"
+      },
+      {
+       "brand": "Not.A/Brand",
+       "version": "24.0.0.0"
+      },
+      {
+       "brand": "HeadlessChrome",
+       "version": "158.0.8127.88"
+      }
+     ],
+     "mobile": false,
+     "model": "",
+     "platform": "Linux",
+     "platformVersion": ""
+    },
+    "dpr": 1,
+    "screen_css": [
+     1280,
+     800
+    ],
+    "viewport_css": [
+     1280,
+     746
+    ],
+    "orientation": "landscape-primary",
+    "pointer": "fine",
+    "cores": 4,
+    "device_memory_gb": 16,
+    "connection": {
+     "effective_type": "4g",
+     "downlink_mbps": 10,
+     "rtt_ms": 0,
+     "save_data": false
+    },
+    "webgpu_api": true,
+    "cross_origin_isolated": false,
+    "gl": {
+     "webgl2": true,
+     "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "vendor": "Google Inc. (Google)",
+     "max_texture_size": 8192
+    }
+   },
+   "cache": "cold",
+   "timeline_ms": {
+    "engine_running": 3889,
+    "scene_ready": 3889,
+    "control": 3889,
+    "measure_start": 11133,
+    "measure_end": 31657,
+    "installed": 16,
+    "wasm_response_end": 263,
+    "pck_response_end": 376
+   },
+   "setup_dialog_s": null,
+   "bytes": {
+    "by_kind": {
+     "js": {
+      "count": 1,
+      "transfer": 0,
+      "encoded": 68740,
+      "decoded": 279815,
+      "response_end_ms": 16
+     },
+     "pck": {
+      "count": 3,
+      "transfer": 23544158,
+      "encoded": 28845937,
+      "decoded": 34429608,
+      "response_end_ms": 376
+     },
+     "wasm": {
+      "count": 1,
+      "transfer": 10114591,
+      "encoded": 10114291,
+      "decoded": 39514754,
+      "response_end_ms": 263
+     },
+     "html": {
+      "count": 1,
+      "transfer": 6605,
+      "encoded": 6305,
+      "decoded": 16379,
+      "response_end_ms": 4
+     }
+    },
+    "transfer_total": 33665354,
+    "transfer_before_control": 33665354,
+    "sizes_reported": true
+   },
+   "frames": {
+    "window_s": 20.5,
+    "measured": {
+     "frames": 42,
+     "p50_ms": 466.8,
+     "p95_ms": 600.1,
+     "p99_ms": 633.3,
+     "max_ms": 633.3,
+     "fps_mean": 2.09,
+     "long_frames": 42,
+     "hitches": 42
+    },
+    "windows": [
+     {
+      "t0_s": 0,
+      "stats": {
+       "frames": 21,
+       "p50_ms": 449.9,
+       "p95_ms": 516.7,
+       "p99_ms": 533.3,
+       "max_ms": 533.3,
+       "fps_mean": 2.2,
+       "long_frames": 21,
+       "hitches": 21
+      },
+      "wasm_heap": 193986560,
+      "js_heap_used": 313271748
+     },
+     {
+      "t0_s": 10,
+      "stats": {
+       "frames": 20,
+       "p50_ms": 500,
+       "p95_ms": 633.3,
+       "p99_ms": 633.3,
+       "max_ms": 633.3,
+       "fps_mean": 1.98,
+       "long_frames": 20,
+       "hitches": 20
+      },
+      "wasm_heap": 193986560,
+      "js_heap_used": 314167789
+     },
+     {
+      "t0_s": 20,
+      "stats": {
+       "frames": 1,
+       "p50_ms": 400,
+       "p95_ms": 400,
+       "p99_ms": 400,
+       "max_ms": 400,
+       "fps_mean": 2.5,
+       "long_frames": 1,
+       "hitches": 1
+      },
+      "wasm_heap": 193986560,
+      "js_heap_used": 314167789
+     }
+    ],
+    "drift": {
+     "windows": 2,
+     "p50_ratio": 1.11,
+     "p95_ratio": 1.23
+    }
+   },
+   "memory": {
+    "wasm_heap_hooked": true,
+    "wasm_heap_peak": 193986560,
+    "js_heap_used_peak": 319179421,
+    "js_heap": {
+     "used": 314733995,
+     "total": 323935067,
+     "limit": 4395630592
+    },
+    "samples": 7
+   },
+   "runtime": {
+    "engine_fps": 2,
+    "scale_3d": 1,
+    "quality": {
+     "lod_px": 1,
+     "mode": "high",
+     "p95_ms": 0,
+     "pinned": true,
+     "rung": 0,
+     "rungs": 1,
+     "scale": 1,
+     "setting": "high",
+     "steps": []
+    },
+    "first_look": null,
+    "perspective": "interior",
+    "blocked_by": "",
+    "play_start_ms": 2292
+   },
+   "extra": null
+  },
+  {
+   "schema": "wf-device-diagnostics/1",
+   "tool": "benchmark",
+   "label": "benchmark check desktop",
+   "notes": "",
+   "evidence_class": "EMU+SW",
+   "recorded": "2026-12-19T08:37:32.253Z",
+   "experience": "interior",
+   "url": "/ignition-wayfarer/play/walk-2f5618f1496d.html?arg=--&arg=--touch-probe&arg=--graphics=medium&arg=--benchmark#interior",
+   "settings": {
+    "touch_probe": true,
+    "graphics": {
+     "setting": "medium",
+     "pinned": true
+    },
+    "step": 6,
+    "purpose": "compare",
+    "graphics_requested": "medium",
+    "seconds": 20,
+    "warm_up_s": 4,
+    "frame": "iframe",
+    "benchmark_input": true,
+    "reached_control": true,
+    "cancelled": false,
+    "failure": null,
+    "hidden_while_measuring": false
+   },
+   "build": {
+    "site_root": "http://127.0.0.1:8766/ignition-wayfarer/",
+    "first_look": {
+     "git_revision": "42140d1215f22143b8b58a6de664d8f1214fcc86",
+     "model_identity": "baseline_ech_low_tabs_111@e43e2da0e673",
+     "release_build": false,
+     "glb_bytes": 14738340
+    },
+    "play": {
+     "entry": "walk-2f5618f1496d.html",
+     "godot": "4.7.2",
+     "git_revision": "42140d1215f22143b8b58a6de664d8f1214fcc86",
+     "bytes": {
+      "html": 16379,
+      "js": 279815,
+      "wasm": 39514754,
+      "pck": 6125232,
+      "audio.position.worklet": 2973,
+      "audio.worklet": 7298,
+      "pack_ship": 24395184,
+      "pack_interior": 3909192,
+      "pack_eva": 8673304
+     }
+    },
+    "viewer": {
+     "git_revision": "42140d1215f22143b8b58a6de664d8f1214fcc86",
+     "git_dirty": true,
+     "built_utc": "2026-12-19T08:24:18Z"
+    }
+   },
+   "device": {
+    "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.88 Safari/537.36",
+    "ua_data": {
+     "brands": [
+      {
+       "brand": "Chromium",
+       "version": "158"
+      },
+      {
+       "brand": "Not.A/Brand",
+       "version": "24"
+      },
+      {
+       "brand": "HeadlessChrome",
+       "version": "158"
+      }
+     ],
+     "fullVersionList": [
+      {
+       "brand": "Chromium",
+       "version": "158.0.8127.88"
+      },
+      {
+       "brand": "Not.A/Brand",
+       "version": "24.0.0.0"
+      },
+      {
+       "brand": "HeadlessChrome",
+       "version": "158.0.8127.88"
+      }
+     ],
+     "mobile": false,
+     "model": "",
+     "platform": "Linux",
+     "platformVersion": ""
+    },
+    "dpr": 1,
+    "screen_css": [
+     1280,
+     800
+    ],
+    "viewport_css": [
+     1280,
+     746
+    ],
+    "orientation": "landscape-primary",
+    "pointer": "fine",
+    "cores": 4,
+    "device_memory_gb": 16,
+    "connection": {
+     "effective_type": "4g",
+     "downlink_mbps": 10,
+     "rtt_ms": 0,
+     "save_data": false
+    },
+    "webgpu_api": true,
+    "cross_origin_isolated": false,
+    "gl": {
+     "webgl2": true,
+     "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "vendor": "Google Inc. (Google)",
+     "max_texture_size": 8192
+    }
+   },
+   "cache": "cold",
+   "timeline_ms": {
+    "engine_running": 4104,
+    "scene_ready": 4104,
+    "control": 4104,
+    "measure_start": 10270,
+    "measure_end": 30920,
+    "installed": 21,
+    "wasm_response_end": 298,
+    "pck_response_end": 347
+   },
+   "setup_dialog_s": null,
+   "bytes": {
+    "by_kind": {
+     "js": {
+      "count": 1,
+      "transfer": 0,
+      "encoded": 68740,
+      "decoded": 279815,
+      "response_end_ms": 11
+     },
+     "pck": {
+      "count": 3,
+      "transfer": 23544158,
+      "encoded": 28845937,
+      "decoded": 34429608,
+      "response_end_ms": 347
+     },
+     "wasm": {
+      "count": 1,
+      "transfer": 10114591,
+      "encoded": 10114291,
+      "decoded": 39514754,
+      "response_end_ms": 298
+     },
+     "html": {
+      "count": 1,
+      "transfer": 6605,
+      "encoded": 6305,
+      "decoded": 16379,
+      "response_end_ms": 5
+     }
+    },
+    "transfer_total": 33665354,
+    "transfer_before_control": 33665354,
+    "sizes_reported": true
+   },
+   "frames": {
+    "window_s": 20.7,
+    "measured": {
+     "frames": 50,
+     "p50_ms": 400,
+     "p95_ms": 466.6,
+     "p99_ms": 583.3,
+     "max_ms": 583.3,
+     "fps_mean": 2.48,
+     "long_frames": 50,
+     "hitches": 50
+    },
+    "windows": [
+     {
+      "t0_s": 0,
+      "stats": {
+       "frames": 25,
+       "p50_ms": 383.4,
+       "p95_ms": 466.6,
+       "p99_ms": 583.3,
+       "max_ms": 583.3,
+       "fps_mean": 2.51,
+       "long_frames": 25,
+       "hitches": 25
+      },
+      "wasm_heap": 193986560,
+      "js_heap_used": 345941818
+     },
+     {
+      "t0_s": 10,
+      "stats": {
+       "frames": 24,
+       "p50_ms": 416.7,
+       "p95_ms": 449.9,
+       "p99_ms": 450.1,
+       "max_ms": 450.1,
+       "fps_mean": 2.48,
+       "long_frames": 24,
+       "hitches": 24
+      },
+      "wasm_heap": 193986560,
+      "js_heap_used": 346906250
+     },
+     {
+      "t0_s": 20,
+      "stats": {
+       "frames": 1,
+       "p50_ms": 500,
+       "p95_ms": 500,
+       "p99_ms": 500,
+       "max_ms": 500,
+       "fps_mean": 2,
+       "long_frames": 1,
+       "hitches": 1
+      },
+      "wasm_heap": 193986560,
+      "js_heap_used": 346906250
+     }
+    ],
+    "drift": {
+     "windows": 2,
+     "p50_ratio": 1.09,
+     "p95_ratio": 0.96
+    }
+   },
+   "memory": {
+    "wasm_heap_hooked": true,
+    "wasm_heap_peak": 193986560,
+    "js_heap_used_peak": 346906250,
+    "js_heap": {
+     "used": 347390469,
+     "total": 353300717,
+     "limit": 4395630592
+    },
+    "samples": 6
+   },
+   "runtime": {
+    "engine_fps": 2,
+    "scale_3d": 0.88,
+    "quality": {
+     "lod_px": 4,
+     "mode": "medium",
+     "p95_ms": 0,
+     "pinned": true,
+     "rung": 0,
+     "rungs": 1,
+     "scale": 0.875,
+     "setting": "medium",
+     "steps": []
+    },
+    "first_look": null,
+    "perspective": "interior",
+    "blocked_by": "",
+    "play_start_ms": 2582
+   },
+   "extra": null
+  },
+  {
+   "schema": "wf-device-diagnostics/1",
+   "tool": "benchmark",
+   "label": "benchmark check desktop",
+   "notes": "",
+   "evidence_class": "EMU+SW",
+   "recorded": "2026-12-19T08:38:04.084Z",
+   "experience": "interior",
+   "url": "/ignition-wayfarer/play/walk-2f5618f1496d.html?arg=--&arg=--touch-probe&arg=--graphics=low&arg=--benchmark#interior",
+   "settings": {
+    "touch_probe": true,
+    "graphics": {
+     "setting": "low",
+     "pinned": true
+    },
+    "step": 7,
+    "purpose": "compare",
+    "graphics_requested": "low",
+    "seconds": 20,
+    "warm_up_s": 4,
+    "frame": "iframe",
+    "benchmark_input": true,
+    "reached_control": true,
+    "cancelled": false,
+    "failure": null,
+    "hidden_while_measuring": false
+   },
+   "build": {
+    "site_root": "http://127.0.0.1:8766/ignition-wayfarer/",
+    "first_look": {
+     "git_revision": "42140d1215f22143b8b58a6de664d8f1214fcc86",
+     "model_identity": "baseline_ech_low_tabs_111@e43e2da0e673",
+     "release_build": false,
+     "glb_bytes": 14738340
+    },
+    "play": {
+     "entry": "walk-2f5618f1496d.html",
+     "godot": "4.7.2",
+     "git_revision": "42140d1215f22143b8b58a6de664d8f1214fcc86",
+     "bytes": {
+      "html": 16379,
+      "js": 279815,
+      "wasm": 39514754,
+      "pck": 6125232,
+      "audio.position.worklet": 2973,
+      "audio.worklet": 7298,
+      "pack_ship": 24395184,
+      "pack_interior": 3909192,
+      "pack_eva": 8673304
+     }
+    },
+    "viewer": {
+     "git_revision": "42140d1215f22143b8b58a6de664d8f1214fcc86",
+     "git_dirty": true,
+     "built_utc": "2026-12-19T08:24:18Z"
+    }
+   },
+   "device": {
+    "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.88 Safari/537.36",
+    "ua_data": {
+     "brands": [
+      {
+       "brand": "Chromium",
+       "version": "158"
+      },
+      {
+       "brand": "Not.A/Brand",
+       "version": "24"
+      },
+      {
+       "brand": "HeadlessChrome",
+       "version": "158"
+      }
+     ],
+     "fullVersionList": [
+      {
+       "brand": "Chromium",
+       "version": "158.0.8127.88"
+      },
+      {
+       "brand": "Not.A/Brand",
+       "version": "24.0.0.0"
+      },
+      {
+       "brand": "HeadlessChrome",
+       "version": "158.0.8127.88"
+      }
+     ],
+     "mobile": false,
+     "model": "",
+     "platform": "Linux",
+     "platformVersion": ""
+    },
+    "dpr": 1,
+    "screen_css": [
+     1280,
+     800
+    ],
+    "viewport_css": [
+     1280,
+     746
+    ],
+    "orientation": "landscape-primary",
+    "pointer": "fine",
+    "cores": 4,
+    "device_memory_gb": 16,
+    "connection": {
+     "effective_type": "4g",
+     "downlink_mbps": 10,
+     "rtt_ms": 0,
+     "save_data": false
+    },
+    "webgpu_api": true,
+    "cross_origin_isolated": false,
+    "gl": {
+     "webgl2": true,
+     "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "vendor": "Google Inc. (Google)",
+     "max_texture_size": 8192
+    }
+   },
+   "cache": "cold",
+   "timeline_ms": {
+    "engine_running": 4232,
+    "scene_ready": 4232,
+    "control": 4232,
+    "measure_start": 9616,
+    "measure_end": 29869,
+    "installed": 19,
+    "wasm_response_end": 335,
+    "pck_response_end": 451
+   },
+   "setup_dialog_s": null,
+   "bytes": {
+    "by_kind": {
+     "js": {
+      "count": 1,
+      "transfer": 0,
+      "encoded": 68740,
+      "decoded": 279815,
+      "response_end_ms": 18
+     },
+     "pck": {
+      "count": 3,
+      "transfer": 23544158,
+      "encoded": 28845937,
+      "decoded": 34429608,
+      "response_end_ms": 451
+     },
+     "wasm": {
+      "count": 1,
+      "transfer": 10114591,
+      "encoded": 10114291,
+      "decoded": 39514754,
+      "response_end_ms": 335
+     },
+     "html": {
+      "count": 1,
+      "transfer": 6605,
+      "encoded": 6305,
+      "decoded": 16379,
+      "response_end_ms": 7
+     }
+    },
+    "transfer_total": 33665354,
+    "transfer_before_control": 33665354,
+    "sizes_reported": true
+   },
+   "frames": {
+    "window_s": 20.3,
+    "measured": {
+     "frames": 61,
+     "p50_ms": 316.7,
+     "p95_ms": 400,
+     "p99_ms": 416.7,
+     "max_ms": 416.7,
+     "fps_mean": 3.06,
+     "long_frames": 61,
+     "hitches": 61
+    },
+    "windows": [
+     {
+      "t0_s": 0,
+      "stats": {
+       "frames": 31,
+       "p50_ms": 316.7,
+       "p95_ms": 349.9,
+       "p99_ms": 383.3,
+       "max_ms": 383.3,
+       "fps_mean": 3.14,
+       "long_frames": 31,
+       "hitches": 31
+      },
+      "wasm_heap": 193986560,
+      "js_heap_used": 344827335
+     },
+     {
+      "t0_s": 10,
+      "stats": {
+       "frames": 30,
+       "p50_ms": 316.7,
+       "p95_ms": 416.7,
+       "p99_ms": 416.7,
+       "max_ms": 416.7,
+       "fps_mean": 2.97,
+       "long_frames": 30,
+       "hitches": 30
+      },
+      "wasm_heap": 193986560,
+      "js_heap_used": 345834999
+     }
+    ],
+    "drift": {
+     "windows": 2,
+     "p50_ratio": 1,
+     "p95_ratio": 1.19
+    }
+   },
+   "memory": {
+    "wasm_heap_hooked": true,
+    "wasm_heap_peak": 193986560,
+    "js_heap_used_peak": 348197234,
+    "js_heap": {
+     "used": 346299787,
+     "total": 351749059,
+     "limit": 4395630592
+    },
+    "samples": 6
+   },
+   "runtime": {
+    "engine_fps": 4,
+    "scale_3d": 0.75,
+    "quality": {
+     "lod_px": 4,
+     "mode": "low",
+     "p95_ms": 0,
+     "pinned": true,
+     "rung": 0,
+     "rungs": 1,
+     "scale": 0.75,
+     "setting": "low",
+     "steps": []
+    },
+    "first_look": null,
+    "perspective": "interior",
+    "blocked_by": "",
+    "play_start_ms": 2538
+   },
+   "extra": null
+  },
+  {
+   "schema": "wf-device-diagnostics/1",
+   "tool": "benchmark",
+   "label": "benchmark check desktop",
+   "notes": "",
+   "evidence_class": "EMU+SW",
+   "recorded": "2026-12-19T08:38:22.890Z",
+   "experience": "firstlook",
+   "url": "/ignition-wayfarer/explore/",
+   "settings": {
+    "touch_probe": false,
+    "graphics": {
+     "setting": "low",
+     "pinned": false
+    },
+    "step": 8,
+    "purpose": "again",
+    "graphics_requested": null,
+    "seconds": 10,
+    "warm_up_s": 4,
+    "frame": "iframe",
+    "benchmark_input": false,
+    "reached_control": true,
+    "cancelled": false,
+    "failure": null,
+    "hidden_while_measuring": false
+   },
+   "build": {
+    "site_root": "http://127.0.0.1:8766/ignition-wayfarer/",
+    "first_look": {
+     "git_revision": "42140d1215f22143b8b58a6de664d8f1214fcc86",
+     "model_identity": "baseline_ech_low_tabs_111@e43e2da0e673",
+     "release_build": false,
+     "glb_bytes": 14738340
+    },
+    "play": {
+     "entry": "walk-2f5618f1496d.html",
+     "godot": "4.7.2",
+     "git_revision": "42140d1215f22143b8b58a6de664d8f1214fcc86",
+     "bytes": {
+      "html": 16379,
+      "js": 279815,
+      "wasm": 39514754,
+      "pck": 6125232,
+      "audio.position.worklet": 2973,
+      "audio.worklet": 7298,
+      "pack_ship": 24395184,
+      "pack_interior": 3909192,
+      "pack_eva": 8673304
+     }
+    },
+    "viewer": {
+     "git_revision": "42140d1215f22143b8b58a6de664d8f1214fcc86",
+     "git_dirty": true,
+     "built_utc": "2026-12-19T08:24:18Z"
+    }
+   },
+   "device": {
+    "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.88 Safari/537.36",
+    "ua_data": {
+     "brands": [
+      {
+       "brand": "Chromium",
+       "version": "158"
+      },
+      {
+       "brand": "Not.A/Brand",
+       "version": "24"
+      },
+      {
+       "brand": "HeadlessChrome",
+       "version": "158"
+      }
+     ],
+     "fullVersionList": [
+      {
+       "brand": "Chromium",
+       "version": "158.0.8127.88"
+      },
+      {
+       "brand": "Not.A/Brand",
+       "version": "24.0.0.0"
+      },
+      {
+       "brand": "HeadlessChrome",
+       "version": "158.0.8127.88"
+      }
+     ],
+     "mobile": false,
+     "model": "",
+     "platform": "Linux",
+     "platformVersion": ""
+    },
+    "dpr": 1,
+    "screen_css": [
+     1280,
+     800
+    ],
+    "viewport_css": [
+     1280,
+     746
+    ],
+    "orientation": "landscape-primary",
+    "pointer": "fine",
+    "cores": 4,
+    "device_memory_gb": 16,
+    "connection": {
+     "effective_type": "4g",
+     "downlink_mbps": 10,
+     "rtt_ms": 0,
+     "save_data": false
+    },
+    "webgpu_api": true,
+    "cross_origin_isolated": false,
+    "gl": {
+     "webgl2": true,
+     "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "vendor": "Google Inc. (Google)",
+     "max_texture_size": 8192
+    }
+   },
+   "cache": "warm",
+   "timeline_ms": {
+    "engine_running": 2816,
+    "scene_ready": 2816,
+    "control": 2816,
+    "measure_start": 6818,
+    "measure_end": 17159,
+    "installed": 15,
+    "wasm_response_end": null,
+    "pck_response_end": null
+   },
+   "setup_dialog_s": null,
+   "bytes": {
+    "by_kind": {
+     "css": {
+      "count": 2,
+      "transfer": 0,
+      "encoded": 15129,
+      "decoded": 65179,
+      "response_end_ms": 14
+     },
+     "js": {
+      "count": 10,
+      "transfer": 0,
+      "encoded": 226033,
+      "decoded": 920034,
+      "response_end_ms": 18
+     },
+     "webp": {
+      "count": 1,
+      "transfer": 0,
+      "encoded": 7644,
+      "decoded": 7644,
+      "response_end_ms": 17
+     },
+     "json": {
+      "count": 1,
+      "transfer": 1697,
+      "encoded": 1397,
+      "decoded": 2630,
+      "response_end_ms": 107
+     },
+     "other": {
+      "count": 1,
+      "transfer": 0,
+      "encoded": 2944,
+      "decoded": 7393,
+      "response_end_ms": 163
+     },
+     "glb": {
+      "count": 1,
+      "transfer": 0,
+      "encoded": 4719649,
+      "decoded": 14738340,
+      "response_end_ms": 248
+     },
+     "html": {
+      "count": 1,
+      "transfer": 0,
+      "encoded": 4276,
+      "decoded": 15603,
+      "response_end_ms": 4
+     }
+    },
+    "transfer_total": 1697,
+    "transfer_before_control": 1697,
+    "sizes_reported": true
+   },
+   "frames": {
+    "window_s": 10.3,
+    "measured": {
+     "frames": 25,
+     "p50_ms": 516.6,
+     "p95_ms": 550,
+     "p99_ms": 550,
+     "max_ms": 550,
+     "fps_mean": 2.54,
+     "long_frames": 19,
+     "hitches": 19
+    },
+    "windows": [
+     {
+      "t0_s": 0,
+      "stats": {
+       "frames": 25,
+       "p50_ms": 516.6,
+       "p95_ms": 550,
+       "p99_ms": 550,
+       "max_ms": 550,
+       "fps_mean": 2.54,
+       "long_frames": 19,
+       "hitches": 19
+      },
+      "wasm_heap": 5111808,
+      "js_heap_used": 470494502
+     }
+    ],
+    "drift": null
+   },
+   "memory": {
+    "wasm_heap_hooked": true,
+    "wasm_heap_peak": 5111808,
+    "js_heap_used_peak": 470494502,
+    "js_heap": {
+     "used": 472779377,
+     "total": 516407625,
+     "limit": 4395630592
+    },
+    "samples": 4
+   },
+   "runtime": {
+    "engine_fps": null,
+    "scale_3d": null,
+    "quality": null,
+    "first_look": {
+     "ready_ms": 1405,
+     "draw_calls": 578,
+     "triangles": 1826750,
+     "draws_total": 25,
+     "draws_measured": 20
+    },
+    "perspective": null,
+    "blocked_by": "",
+    "play_start_ms": null
+   },
+   "extra": null
+  }
+ ]
+}

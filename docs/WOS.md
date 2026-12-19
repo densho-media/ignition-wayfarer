@@ -46,7 +46,7 @@ Primary navigation follows what a visitor wants to do, not how the files are org
 | Explore | explore the spacecraft | First look, Ship 3D, Interior, Exterior | `explore/` (the module's entry), `viewer/`, `interior/`, `exterior/`, `play/` |
 | Simulations | run something and see what breaks | All, Fusion Ignition, Fusion engine, Ignition, Dust, The Burn, Human limits, Build sequence, Compare, Breakthrough Lab | `simulations/`, `engineering/fusion-ignition/`, `fusion/`, `ignition/`, `dust/`, `human-g/`, `build/`, `compare/`, `breakthrough-lab/` |
 | Engineering | understand the design and its sources | Summary, Baseline, Weakest links, Ship evolution, Vertex drive, Open problems, Lab records | `engineering/` and its study pages, `studies/`, `variants/` |
-| Status | check the ship state, advisories and this release | Ship state, Advisories, System | `status/` |
+| Status | check the ship state, advisories and this release; benchmark this device | Ship state, Advisories, System, Benchmark | `status/`, `status/benchmark/` |
 
 Every route of the earlier six-module shell (Ship, Records, Aboard, System) is kept. A new simulation, visualization, subsystem view or
 experience joins a module in `tools/wos.py` `MODULES` (and a simulation also `SIMS`); it is never an isolated page with its own

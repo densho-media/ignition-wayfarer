@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const PROBE_SRC = fs.readFileSync(path.join(HERE, 'probe.js'), 'utf8');
+const PROBE_SRC = fs.readFileSync(path.join(HERE, '../../../web/status/benchmark/probe.js'), 'utf8');
 const HARNESS_BUNDLE = path.join(HERE, 'harness.bundle.js');
 
 const USAGE = `node drive.mjs --base <site root URL> --experience firstlook|interior|exterior|helm --out <dir>

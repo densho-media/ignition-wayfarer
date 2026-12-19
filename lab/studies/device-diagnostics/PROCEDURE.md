@@ -3,36 +3,26 @@
 Measures the unchanged public experience on a real phone or computer. Opt-in and local: nothing is sent anywhere; you keep the JSON
 files and add them to `results/hw/` (or attach them to the issue).
 
-## The #145 session (deployed revision, First Look to helm, Auto against fixed settings, ten minutes)
+## The #145 session: the on-site benchmark (about 5 minutes per device, or 15 with the ten-minute test)
 
-About 75 minutes per device. Do it on the reference entry phone (#85 D1) and one desktop. Per device:
+Do it on the reference entry phone (#85 D1) and one desktop. No computer, script or bookmarklet is needed.
 
-1. **Confirm the deployed revision.** Open https://github.com/densho-media/ignition-wayfarer/actions/workflows/web-explorer.yml?query=branch%3Amain
-   and check that the newest run has the live checks green. Write its short commit in the label. Every record also stores the revision
-   it measured (`build.play.git_revision`, `build.first_look.git_revision`; the result table shows it as **Revision**). If the two
-   differ, the deploy had not finished: throw the record away and wait.
-2. **Cold and warm, all four experiences**, Graphics left at "As saved in the game (default)", 3 min each: First look, Interior,
-   Exterior, Helm (Path A steps 2-6 below). First Look is the 3-D ship view on Explore; turn it with one finger and zoom now and then.
-3. **Auto against fixed settings**, warm, Interior only, 3 min each: Graphics "Pin Auto", then "Pin High", "Pin Medium", "Pin Low".
-   A pinned setting holds for that visit only and is never saved, so your own choice in the game stays as it was.
-4. **Ten minutes**, warm, Interior, Graphics "Pin Auto", 10 min. Note in Notes whether the device got warm, dimmed or reloaded the
-   tab. A reload is a result: write it down and save what you have.
-5. Save every JSON (file names carry the experience, cache and time), put them in `results/hw/<device>/` or attach them to #145.
+1. **Confirm the deployed revision.** The newest run of https://github.com/densho-media/ignition-wayfarer/actions/workflows/web-explorer.yml?query=branch%3Amain
+   has its live checks green. The result names the revision it measured (`build.git_revision`); if it is not that run's commit, the
+   deploy had not finished: wait and run again.
+2. **Cold run.** Clear this site's data (Chrome: lock icon › Site settings › Clear and reset; Safari: Settings › Safari › Advanced ›
+   Website Data › densho-media.github.io › Delete), charge above 50 %, close other tabs. Open
+   https://densho-media.github.io/ignition-wayfarer/status/benchmark/, open **Options**, tick **ten-minute stability test**, write the
+   device name, hold a phone in landscape and press **Run benchmark**. Do not touch the screen until it ends; Cancel keeps what was
+   measured.
+3. **Warm run.** Press **Run benchmark** again at once (without the ten-minute test): the files now come from the cache.
+4. **Download JSON** after each run (or Share… on a phone) and put both files in `results/hw/<device>/` or attach them to the issue.
+   Note in the issue if the device got hot, dimmed or the tab reloaded (a reload is a result).
 
-That is 4 x 2 + 4 + 1 = 13 records per device. On Path B the same session is (`--graphics` pins a setting, `--experience firstlook`
-measures First Look; add `--profile desktop` for a desktop's own Chrome only when it is not attached):
-
-```bash
-D=lab/studies/device-diagnostics; OUT=$D/results/hw/<device>; B=https://densho-media.github.io/ignition-wayfarer/; L="<model>, <browser>, <rev>"
-for x in firstlook interior exterior helm; do NODE_PATH=$(npm root -g) node $D/drive.mjs --cdp http://127.0.0.1:9222 --base $B --experience $x --seconds 180 --runs cold,warm --label "$L" --out $OUT; done
-for g in auto high medium low; do NODE_PATH=$(npm root -g) node $D/drive.mjs --cdp http://127.0.0.1:9222 --base $B --experience interior --graphics $g --seconds 180 --runs warm --label "$L" --out $OUT; done
-NODE_PATH=$(npm root -g) node $D/drive.mjs --cdp http://127.0.0.1:9222 --base $B --experience interior --graphics auto --seconds 600 --runs warm --label "$L" --out $OUT
-python3 $D/summarize.py $OUT
-```
-
-Judge against the #85 thresholds (p50 ≤ 33 ms, p95 ≤ 50 ms, ≤ 25 MB gzip before control, ≤ 600 MB tab memory) and the ten-minute
-drift (a p95 ratio above 1.2 means the device slows down over time). The rest of this page is the general #118 procedure.
-
+`python3 lab/studies/device-diagnostics/summarize.py results/hw/<device>` reads the files (each holds one record per step). Judge
+against the #85 thresholds (p50 ≤ 33 ms, p95 ≤ 50 ms, ≤ 25 MB gzip before control, ≤ 600 MB tab memory) and the ten-minute drift (a
+p95 ratio above 1.2 means the device slows down over time). The rest of this page is the general #118 procedure (bookmarklet and
+remote debugging), kept for comparisons with earlier records.
 
 Measures the unchanged public experience on a real phone or computer. Opt-in and local: nothing is sent anywhere; you keep the JSON
 files and add them to `results/hw/` (or attach them to the issue). About 25 minutes per device for the three experiences, cold and
