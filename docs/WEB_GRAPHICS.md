@@ -305,7 +305,10 @@ runs in a same-origin frame under the recorder `web/status/benchmark/probe.js` (
 steps add `-- --benchmark`, which moves the visitor through the touch layer's channels (`wf_benchmark.gd`), skips the first-visit
 prompts and uses its own controls profile. The graphics setting is pinned and the `wayfarer*` storage keys are put back after the run,
 so a benchmark never changes a visitor's settings or session. The class follows §9.1: SW from the renderer string, EMU for an automated
-browser; only HW records may tune §8 or §9.4.
+browser; only HW records may tune §8 or §9.4. A step counts as a measurement only when its page reached control, stayed the same page,
+stayed visible, was not cancelled and was measured for at least 90 % of its time; any other step keeps its record but no frame
+numbers in the summary, and a run with such a step is saved as `incomplete` or `cancelled` (never `complete`), with the evidence
+class taken from its valid steps only (`NONE` when there are none).
 
 ## 10. Compatibility constraints
 

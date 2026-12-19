@@ -15,10 +15,18 @@ def load_records(folders: list[Path]) -> list[dict]:
             document = json.loads(path.read_text())
             steps = document.get("steps", []) if document.get("schema") == BENCHMARK_SCHEMA else [document]
             for index, record in enumerate(steps):
-                if record.get("schema") == SCHEMA:
+                if record.get("schema") == SCHEMA and is_valid_measurement(record):
                     record["_file"] = path.name if len(steps) == 1 else f"{path.name}#{index + 1}"
                     records.append(record)
     return records
+
+
+def is_valid_measurement(record: dict) -> bool:
+    settings = record.get("settings") or {}
+    if "valid" in settings:
+        return settings["valid"] is True
+    return not (settings.get("failure") or settings.get("cancelled") or settings.get("hidden_while_measuring")) \
+        and settings.get("reached_control", True) is not False
 
 
 def seconds(ms):

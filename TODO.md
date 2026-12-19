@@ -374,7 +374,8 @@ The best practical combination of visual fidelity, physical plausibility, browse
 three web experiences. Rules: AGENTS.md "Web Graphics Engineering"; technical standard, renderer limits, budgets and benchmark
 method: [docs/WEB_GRAPHICS.md](docs/WEB_GRAPHICS.md). This section is the only tracker for graphics work. Optional, outside WF-R1.
 One bounded GFX task per session, each with its own baseline, change, comparison and owner review; a phase starts only on the owner's
-go. Evidence classes: HW (real device), EMU (emulation), SW (software WebGL/llvmpipe, relative only). No real-hardware number exists yet.
+go. Evidence classes: HW (real device), EMU (emulation), SW (software WebGL/llvmpipe, relative only). No complete HW benchmark record
+exists yet (the owner's first desktop run, 2026-12-19, is in `lab/studies/device-diagnostics/REPORT.md` section 8).
 
 - [ ] **GFX-1 — Performance baseline. READY (GFX-0 rules approved 2026-11-15); keep it focused and lightweight.** Reuse the viewer `stats`/`?diag`,
   `web_check.py` metrics, `profile_views.gd` and the IMPLEMENTATION.md benchmark protocol; add no benchmark framework. SW numbers

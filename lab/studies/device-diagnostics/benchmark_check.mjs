@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
-const USAGE = 'node benchmark_check.mjs --base <site root URL> --out <dir> [--case full|cancel|no-play] [--profile desktop|phone] [--compare on|off] [--extended on|off]';
+const USAGE = 'node benchmark_check.mjs --base <site root URL> --out <dir> [--case full|cancel|no-play|replaced] [--profile desktop|phone] [--compare on|off] [--extended on|off]';
 const arg = (name, fallback) => { const i = process.argv.indexOf('--' + name); return i > 0 ? process.argv[i + 1] : fallback; };
 const BASE = arg('base');
 const OUT = arg('out');
@@ -59,6 +59,12 @@ if (CASE === 'cancel') {
   check('stage has no horizontal overflow while running', !(await overflow()));
   await page.click('#stage-cancel');
 }
+if (CASE === 'replaced') {
+  await page.waitForFunction(() => /^1\/.*measuring/.test(document.getElementById('stage-now').textContent), null, { timeout: 600000 });
+  await page.evaluate(() => { document.getElementById('frame').contentWindow.location.href = '../../status/'; });
+  await page.waitForFunction(() => /^2\/.*measuring/.test(document.getElementById('stage-now').textContent), null, { timeout: 600000 });
+  await page.click('#stage-cancel');
+}
 await page.waitForFunction(() => window.wayfarerBenchmark.report, null, { timeout: 3600000, polling: 1000 });
 clearInterval(watch);
 const report = await page.evaluate(() => window.wayfarerBenchmark.report);
@@ -78,7 +84,8 @@ check('automated run is never HW', !/HW/.test(report.evidence_class), report.evi
 check('unavailable values are listed', report.unavailable.length > 0, report.unavailable);
 const steps = report.summary;
 if (CASE === 'full') {
-  check('every step measured', steps.every((s) => s.result === 'measured'), steps.map((s) => [s.step, s.result]));
+  check('every step measured', steps.every((s) => s.result === 'measured' && s.valid), steps.map((s) => [s.step, s.result]));
+  check('a complete run says so', report.status === 'complete' && report.valid_steps === report.planned_steps, [report.status, report.valid_steps, report.planned_steps]);
   check('every step has frame percentiles', steps.every((s) => s.p95_ms != null));
   const firstLook = report.steps.filter((s) => s.experience === 'firstlook');
   check('First Look redraws while it turns', firstLook.every((s) => (s.runtime.first_look || {}).draws_measured > 5), firstLook.map((s) => s.runtime.first_look));
@@ -90,7 +97,13 @@ if (CASE === 'full') {
   check('cache state is recorded for every step', steps.every((s) => ['cold', 'warm', 'mixed', 'unknown'].includes(s.cache)), steps.map((s) => s.cache));
 }
 if (CASE === 'cancel') {
-  check('cancel ends the run with what was measured', report.status === 'cancelled' && steps.length === 2 && steps[1].result === 'cancelled', steps.map((s) => [s.step, s.result]));
+  check('cancel ends the run with what was measured', report.status === 'cancelled' && steps.length === 2 && steps[1].result === 'not valid: cancelled' && steps[1].p95_ms == null && report.valid_steps === 1, steps.map((s) => [s.step, s.result]));
+}
+if (CASE === 'replaced') {
+  check('a page that leaves mid-step is a failed step, never a measurement', /^not valid: failed: the measured page was replaced/.test(steps[0].result)
+    && steps[0].p95_ms == null && !report.steps[0].frames, steps.map((s) => [s.step, s.result]));
+  check('the run goes on after a replaced page', steps.length === 2 && steps[1].result === 'not valid: cancelled' && report.status === 'cancelled' && report.valid_steps === 0, steps.map((s) => [s.step, s.result]));
+  check('the file name says the run is not complete', /_CANCELLED_/.test(download.suggestedFilename()), download.suggestedFilename());
 }
 if (CASE === 'no-play') {
   check('without the interactive build, Godot steps fail plainly and First Look still runs',

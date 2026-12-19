@@ -6,6 +6,7 @@
   const POLL_MS = 250;
   const INSTALL_POLL_MS = 5;
   const FRAME_OPEN_TIMEOUT_MS = 30000;
+  const MIN_MEASURED_SHARE = 0.9;
   const FIRST_LOOK_TURN_MS = 80;
   const FIRST_LOOK_ZOOM_EVERY = 25;
   const KEPT_STORAGE = /^wayfarer/i;
@@ -99,29 +100,29 @@
     return `${root}play/${play.entry}?${args.map((a) => `arg=${a}`).join('&')}${exp.hash}`;
   }
 
-  async function blankFrame() {
-    ui.frame.src = 'about:blank';
-    const started = performance.now();
-    while (performance.now() - started < FRAME_OPEN_TIMEOUT_MS) {
-      try { if (ui.frame.contentWindow.location.href === 'about:blank' && ui.frame.contentDocument.readyState === 'complete') return; } catch (e) { /* navigating */ }
-      await wait(INSTALL_POLL_MS * 4);
-    }
+  function emptyFrame() {
+    const fresh = document.createElement('iframe');
+    for (const name of ['id', 'title', 'allow']) if (ui.frame.hasAttribute(name)) fresh.setAttribute(name, ui.frame.getAttribute(name));
+    ui.frame.replaceWith(fresh);
+    ui.frame = fresh;
+    return fresh;
   }
 
-  async function openInFrame(url, experience) {
-    await blankFrame();
+  function openInFrame(url, experience) {
+    const frame = emptyFrame();
     return new Promise((resolve, reject) => {
       const started = performance.now();
       const target = url.split('#')[0];
-      ui.frame.src = url;
+      frame.src = url;
       const tryInstall = () => {
         let child = null;
-        try { child = ui.frame.contentWindow; } catch (e) { child = null; }
+        try { child = frame.contentWindow; } catch (e) { child = null; }
         const opened = child && child.location && child.location.href.split('#')[0] === target && child.document;
         if (opened) {
           child.eval(probeSource);
-          child.wfDiag.install(child, experience);
-          resolve(child);
+          const diag = child.wfDiag;
+          const state = diag.install(child, experience);
+          resolve(measuredPage(frame, child, diag, state));
           return;
         }
         if (performance.now() - started > FRAME_OPEN_TIMEOUT_MS) { reject(new Error('the page did not open in the frame')); return; }
@@ -129,6 +130,20 @@
       };
       tryInstall();
     });
+  }
+
+  function measuredPage(frame, child, diag, state) {
+    const present = () => {
+      try { return ui.frame === frame && child.__wfDiagState === state; } catch (e) { return false; }
+    };
+    const where = () => { try { return child.location.pathname + child.location.hash; } catch (e) { return 'another page'; } };
+    const ensurePresent = () => { if (!present()) throw new Error(`the measured page was replaced during the step (the frame now shows ${where()}); nothing from it is kept`); };
+    return {
+      child, state, present,
+      mark: (name) => { ensurePresent(); diag.mark(child, name); },
+      snapshot: (extra) => { ensurePresent(); return diag.snapshot(child, extra); },
+      stop: () => { if (present()) diag.stop(child); },
+    };
   }
 
   function turnFirstLook(child, state) {
@@ -149,47 +164,64 @@
     const say = (text) => { ui.stageNow.textContent = `${index + 1}/${total} ${stepName(step)}: ${text}`; ui.now.textContent = ui.stageNow.textContent; };
     if (step.experience !== 'firstlook') { try { sessionStorage.removeItem(SESSION_KEY); } catch (e) { /* storage blocked */ } }
     say('loading…');
-    const child = await openInFrame(stepUrl(ctx.root, ctx.play, step), step.experience);
+    const page = await openInFrame(stepUrl(ctx.root, ctx.play, step), step.experience);
+    const { child, state } = page;
     const outcome = { reached_control: false, cancelled: false, failure: null, hidden_while_measuring: false };
     const opened = Date.now();
     for (;;) {
       if (ctx.cancelled) { outcome.cancelled = true; break; }
-      const at = child.__wfDiagState.milestonesMs;
+      if (!page.present()) break;
+      const at = state.milestonesMs;
       if (at.failed != null) { outcome.failure = (child.wayfarerPlay && child.wayfarerPlay.error) || (child.wayfarerExplore && String(child.wayfarerExplore.error)) || 'the experience failed to start'; break; }
       if (at.control != null) { outcome.reached_control = true; break; }
       const waited = (Date.now() - opened) / 1000;
-      if (waited > CONTROL_TIMEOUT_S) { outcome.failure = `not ready after ${CONTROL_TIMEOUT_S} s` + (child.__wfDiagState.blockedBy ? ` (waiting on ${child.__wfDiagState.blockedBy})` : ''); break; }
+      if (waited > CONTROL_TIMEOUT_S) { outcome.failure = `not ready after ${CONTROL_TIMEOUT_S} s` + (state.blockedBy ? ` (waiting on ${state.blockedBy})` : ''); break; }
       say(`loading… ${Math.round(waited)} s`);
       await wait(POLL_MS);
     }
     if (outcome.reached_control) {
-      for (let s = WARM_UP_S; s > 0 && !ctx.cancelled; s--) { say(`ready, measuring in ${s} s`); await wait(1000); }
+      for (let s = WARM_UP_S; s > 0 && !ctx.cancelled && page.present(); s--) { say(`ready, measuring in ${s} s`); await wait(1000); }
+      page.mark('measure_start');
       const stopMotion = step.experience === 'firstlook' ? turnFirstLook(child, ctx) : () => {};
       const onVisibility = () => { if (document.hidden) outcome.hidden_while_measuring = true; };
       document.addEventListener('visibilitychange', onVisibility);
-      child.wfDiag.mark(child, 'measure_start');
       const end = Date.now() + step.seconds * 1000;
-      while (!ctx.cancelled && Date.now() < end) {
+      while (!ctx.cancelled && Date.now() < end && page.present()) {
         const left = Math.ceil((end - Date.now()) / 1000);
         say(`measuring, ${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')} left`);
         ui.bar.value = (ctx.doneSeconds + step.seconds - left) / ctx.totalSeconds;
         await wait(POLL_MS);
       }
-      child.wfDiag.mark(child, 'measure_end');
       stopMotion();
       document.removeEventListener('visibilitychange', onVisibility);
+      page.mark('measure_end');
       outcome.cancelled = ctx.cancelled;
     }
-    const record = await child.wfDiag.snapshot(child, {
+    const record = await page.snapshot({
       tool: 'benchmark',
       label: ctx.options.label,
       emulated: !!navigator.webdriver,
       settings: { step: index + 1, purpose: step.purpose, graphics_requested: step.graphics || null, seconds: step.seconds, warm_up_s: WARM_UP_S,
         frame: 'iframe', benchmark_input: step.experience !== 'firstlook', ...outcome },
     });
-    child.wfDiag.stop(child);
-    await blankFrame();
+    page.stop();
+    emptyFrame();
+    const verdict = judge(step, record);
+    Object.assign(record.settings, verdict);
     return record;
+  }
+
+  function judge(step, record) {
+    const s = record.settings;
+    const measuredS = record.frames.window_s;
+    const reason = s.failure ? `failed: ${s.failure}`
+      : s.cancelled ? 'cancelled'
+      : !s.reached_control ? 'never ready'
+      : s.hidden_while_measuring ? 'page hidden while measuring'
+      : !record.frames.measured ? 'no frames measured'
+      : measuredS < step.seconds * MIN_MEASURED_SHARE ? `measured ${measuredS} of ${step.seconds} s`
+      : null;
+    return { valid: !reason, invalid_reason: reason };
   }
 
   async function siteFacts(root) {
@@ -210,22 +242,24 @@
   }
 
   function summaryRow(step, record) {
-    const m = record.frames.measured || {};
-    const t = record.timeline_ms;
     const s = record.settings;
+    const m = (s.valid && record.frames.measured) || {};
+    const t = record.timeline_ms;
     return {
       step: stepName(step), experience: record.experience, graphics: s.graphics_requested, evidence_class: record.evidence_class, cache: record.cache,
       ready_s: t.control != null ? +(t.control / 1000).toFixed(2) : null, transfer_before_ready_bytes: record.bytes.sizes_reported ? record.bytes.transfer_before_control : null,
       p50_ms: m.p50_ms ?? null, p95_ms: m.p95_ms ?? null, p99_ms: m.p99_ms ?? null, fps_mean: m.fps_mean ?? null,
-      drift_p95_ratio: record.frames.drift ? record.frames.drift.p95_ratio : null,
+      drift_p95_ratio: s.valid && record.frames.drift ? record.frames.drift.p95_ratio : null,
       wasm_heap_peak_bytes: record.memory.wasm_heap_peak, js_heap_used_peak_bytes: record.memory.js_heap_used_peak,
-      result: s.failure ? `failed: ${s.failure}` : s.cancelled ? 'cancelled' : s.hidden_while_measuring ? 'page hidden while measuring' : 'measured',
+      valid: s.valid,
+      result: s.valid ? 'measured' : `not valid: ${s.invalid_reason}`,
     };
   }
 
   function fileName(report) {
     const slug = (report.label || 'device').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'device';
-    return `wayfarer-benchmark_${slug}_${report.evidence_class}_${report.recorded.replace(/[:.]/g, '-')}.json`;
+    const status = report.status === 'complete' ? '' : `_${report.status.toUpperCase()}`;
+    return `wayfarer-benchmark_${slug}_${report.evidence_class}${status}_${report.recorded.replace(/[:.]/g, '-')}.json`;
   }
 
   function showResult(report) {
@@ -246,9 +280,14 @@
       actions.append(share);
     }
     const cls = report.evidence_class;
-    const kind = cls === 'HW' ? 'HW: measured on this device\'s graphics processor.' : `${cls}: not a real-device result (${cls.includes('SW') ? 'the browser draws in software' : 'an automated or emulated browser'}).`;
+    const kind = cls === 'NONE' ? 'No step measured validly: this file is no performance evidence.'
+      : cls === 'HW' ? 'HW: measured on this device\'s graphics processor.' : `${cls}: not a real-device result (${cls.includes('SW') ? 'the browser draws in software' : 'an automated or emulated browser'}).`;
+    const incomplete = report.status === 'complete' ? []
+      : [el('p', { class: 'note' }, `${report.status[0].toUpperCase()}${report.status.slice(1)}: ${report.valid_steps} of ${report.planned_steps} planned steps measured validly. `
+        + 'Only those rows carry frame times; the file is marked ' + report.status + ' and is not a complete device result.')];
     ui.result.replaceChildren(
       el('h2', {}, report.status === 'complete' ? 'Result' : `Result (${report.status})`),
+      ...incomplete,
       el('p', { class: 'note' }, `${kind} Revision ${report.build.git_revision ? report.build.git_revision.slice(0, 7) : NA}. Not available here: ${report.unavailable.join('; ')}.`),
       el('div', { class: 'scroll', tabindex: '0' }, el('table', {}, el('thead', {}, el('tr', {}, head.map((h) => el('th', { scope: 'col' }, h)))), el('tbody', {}, rows))),
       actions,
@@ -296,18 +335,19 @@
         ctx.doneSeconds += step.seconds + WARM_UP_S;
         ui.bar.value = ctx.doneSeconds / ctx.totalSeconds;
       }
-      if (ctx.cancelled) status = 'cancelled';
     } catch (e) {
       status = 'failed';
       failure = String(e && e.message || e);
     } finally {
-      ui.frame.src = 'about:blank';
+      emptyFrame();
       restoreStorage(saved);
       if (document.fullscreenElement && document.exitFullscreen) await document.exitFullscreen().catch(() => null);
       setRunning(false);
     }
     const measured = records.filter((r) => r.record);
-    const classes = [...new Set(measured.map((r) => r.record.evidence_class))];
+    const valid = measured.filter((r) => r.record.settings.valid);
+    if (status !== 'failed') status = ctx.cancelled ? 'cancelled' : valid.length === steps.length ? 'complete' : 'incomplete';
+    const classes = [...new Set(valid.map((r) => r.record.evidence_class))];
     const release = ctx.release || {};
     const report = {
       schema: SCHEMA,
@@ -315,12 +355,14 @@
       label: options.label,
       status,
       failure,
-      evidence_class: classes.length === 1 ? classes[0] : classes.length ? classes.join('/') : (navigator.webdriver ? 'EMU' : 'unknown'),
+      evidence_class: classes.length ? classes.join('/') : 'NONE',
+      planned_steps: steps.length,
+      valid_steps: valid.length,
       build: { release: release.release || null, git_revision: release.git_revision || null, built_utc: release.built_utc || null,
         model_identity: (release.model && release.model.identity && release.model.identity.id) || null },
       options: { compare: options.compare, extended: options.extended, full_screen: fullScreen, warm_up_s: WARM_UP_S },
       device: measured.length ? measured[0].record.device : null,
-      summary: records.map((r) => (r.record ? summaryRow(r.step, r.record) : { step: stepName(r.step), result: `failed: ${r.error}` })),
+      summary: records.map((r) => (r.record ? summaryRow(r.step, r.record) : { step: stepName(r.step), valid: false, result: `not valid: failed: ${r.error}` })),
       unavailable: unavailable(measured.map((r) => r.record)),
       steps: records.map((r) => r.record || { experience: r.step.experience, error: r.error }),
     };

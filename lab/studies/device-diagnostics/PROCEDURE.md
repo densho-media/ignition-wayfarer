@@ -3,6 +3,23 @@
 Measures the unchanged public experience on a real phone or computer. Opt-in and local: nothing is sent anywhere; you keep the JSON
 files and add them to `results/hw/` (or attach them to the issue).
 
+## Hardware acceptance: the one open item of program #144
+
+Everything else in #144 is landed and deployed. Acceptance needs two **complete** benchmark files per device (the result heading says
+`Result`, not `Result (incomplete)` or `(cancelled)`, and the file name has no `_INCOMPLETE_` or `_CANCELLED_`), taken after the
+closeout fix is live, on two devices:
+
+| Device | Run | What it decides |
+| --- | --- | --- |
+| Reference entry phone (#85 D1), landscape | cold, Compare ticked, ten-minute test ticked | #85 thresholds (p50 ≤ 33 ms, p95 ≤ 50 ms, ≤ 25 MB before ready), drift p95 ≤ 1.2 over ten minutes, the #124 Auto thresholds (GFX-6) |
+| same phone | warm, Compare ticked | warm time to ready; Walk · High against Walk · Medium decides whether #148's ambient occlusion stays on Auto's top rung on a phone |
+| Desktop (the owner's Chrome on Linux, RTX 3070) | cold with the ten-minute test, then warm | sustained desktop frame times (the 2026-12-19 run was cancelled), First Look on real hardware |
+
+Steps are the five of the next section. A cancelled or incomplete file is not acceptance evidence; run again. If a browser reports
+software rendering on a machine with a GPU (the file says `SW`), check its own GPU page (`chrome://gpu`, `brave://gpu`) before
+measuring: that is a browser setting, not a Wayfarer result. Then `summarize.py results/hw/<device>` and judge as below; the closing
+thread records the verdict on #145 and #144 and tunes GFX-6 only from these HW files.
+
 ## The #145 session: the on-site benchmark (about 5 minutes per device, or 15 with the ten-minute test)
 
 Do it on the reference entry phone (#85 D1) and one desktop. No computer, script or bookmarklet is needed.
@@ -13,8 +30,9 @@ Do it on the reference entry phone (#85 D1) and one desktop. No computer, script
 2. **Cold run.** Clear this site's data (Chrome: lock icon › Site settings › Clear and reset; Safari: Settings › Safari › Advanced ›
    Website Data › densho-media.github.io › Delete), charge above 50 %, close other tabs. Open
    https://densho-media.github.io/ignition-wayfarer/status/benchmark/, open **Options**, tick **ten-minute stability test**, write the
-   device name, hold a phone in landscape and press **Run benchmark**. Do not touch the screen until it ends; Cancel keeps what was
-   measured.
+   device name, hold a phone in landscape and press **Run benchmark**. Do not touch the screen until it ends: a tap on a link or
+   Back inside the frame replaces the page and fails that step. Cancel keeps the steps finished so far; the cancelled step and the
+   file are marked as not complete.
 3. **Warm run.** Press **Run benchmark** again at once (without the ten-minute test): the files now come from the cache.
 4. **Download JSON** after each run (or Share… on a phone) and put both files in `results/hw/<device>/` or attach them to the issue.
    Note in the issue if the device got hot, dimmed or the tab reloaded (a reload is a result).

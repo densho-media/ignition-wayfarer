@@ -1,0 +1,128 @@
+{
+ "case": "replaced",
+ "profile": "desktop",
+ "compare": false,
+ "wall_s": 15,
+ "status": "cancelled",
+ "evidence_class": "NONE",
+ "summary": [
+  {
+   "step": "First Look",
+   "valid": false,
+   "result": "not valid: failed: the measured page was replaced during the step (the frame now shows /ignition-wayfarer/status/); nothing from it is kept"
+  },
+  {
+   "step": "Walk · Auto",
+   "experience": "interior",
+   "graphics": "auto",
+   "evidence_class": "EMU+SW",
+   "cache": "cold",
+   "ready_s": 5.34,
+   "transfer_before_ready_bytes": 39037743,
+   "p50_ms": null,
+   "p95_ms": null,
+   "p99_ms": null,
+   "fps_mean": null,
+   "drift_p95_ratio": null,
+   "wasm_heap_peak_bytes": 193986560,
+   "js_heap_used_peak_bytes": 158505006,
+   "valid": false,
+   "result": "not valid: cancelled"
+  }
+ ],
+ "checks": [
+  {
+   "name": "idle page has no horizontal overflow",
+   "ok": true
+  },
+  {
+   "name": "nothing loads before Run",
+   "ok": true
+  },
+  {
+   "name": "downloaded JSON equals the shown report",
+   "ok": true
+  },
+  {
+   "name": "report names its schema and build",
+   "ok": true,
+   "detail": {
+    "release": "20261219-dcf99a1-dirty",
+    "git_revision": "dcf99a1f62cb661b3db2405aecc1686ce64af7a2",
+    "built_utc": "2026-12-19T14:31:56Z",
+    "model_identity": "baseline_ech_low_tabs_111@e43e2da0e673"
+   }
+  },
+  {
+   "name": "storage and session put back",
+   "ok": true,
+   "detail": {
+    "local": {
+     "wayfarer-graphics": "low",
+     "wayfarer_controls": "[meta]\nschema=4\n"
+    },
+    "session": {
+     "wayfarerSession": "{\"clock_s\":42}"
+    }
+   }
+  },
+  {
+   "name": "result page has no horizontal overflow",
+   "ok": true
+  },
+  {
+   "name": "automated run is never HW",
+   "ok": true,
+   "detail": "NONE"
+  },
+  {
+   "name": "unavailable values are listed",
+   "ok": true,
+   "detail": [
+    "GPU memory",
+    "device temperature and throttling state",
+    "drift (no step lasted two full ten-second windows)",
+    "whole-tab memory (not exposed to a web page)"
+   ]
+  },
+  {
+   "name": "a page that leaves mid-step is a failed step, never a measurement",
+   "ok": true,
+   "detail": [
+    [
+     "First Look",
+     "not valid: failed: the measured page was replaced during the step (the frame now shows /ignition-wayfarer/status/); nothing from it is kept"
+    ],
+    [
+     "Walk · Auto",
+     "not valid: cancelled"
+    ]
+   ]
+  },
+  {
+   "name": "the run goes on after a replaced page",
+   "ok": true,
+   "detail": [
+    [
+     "First Look",
+     "not valid: failed: the measured page was replaced during the step (the frame now shows /ignition-wayfarer/status/); nothing from it is kept"
+    ],
+    [
+     "Walk · Auto",
+     "not valid: cancelled"
+    ]
+   ]
+  },
+  {
+   "name": "the file name says the run is not complete",
+   "ok": true,
+   "detail": "wayfarer-benchmark_benchmark-check-desktop_NONE_CANCELLED_2026-12-19T14-38-20-586Z.json"
+  },
+  {
+   "name": "no page errors",
+   "ok": true,
+   "detail": []
+  }
+ ],
+ "fails": []
+}

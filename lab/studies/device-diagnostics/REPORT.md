@@ -167,6 +167,45 @@ in-memory cache too small for the 30 MB packs; a real browser profile is expecte
 Outstanding gates, all **PENDING (HW)**: the benchmark on the reference entry phone (#85 D1) and one desktop after this change is
 deployed, cold and warm, one with the ten-minute test; then the #124 thresholds (TODO W GFX-6) and the #148 lighting checks use them.
 
+## 8. Closeout of program #144: the First Look benchmark failure and invalid runs (2026-12-19)
+
+**Owner's first desktop run (HW, Chrome on Linux, NVIDIA GeForce RTX 3070, reported in conversation, no JSON kept):** hardware
+WebGL 2 works and the WebGPU API is present; the walk was ready 2.45 s after opening with a warm cache; the engine showed an
+instantaneous 45 fps at full render scale. Sustained frame times are **unverified**: the run was cancelled. First Look failed with
+`Cannot read properties of undefined (reading 'mark')`. Brave on the same machine reported hardware acceleration off although its
+setting was on; nothing points to Wayfarer there (the page only reads the renderer the browser gives it), so it stays a browser or
+environment matter.
+
+**Cause.** The benchmark kept `ui.frame.contentWindow`, a proxy that follows whatever document the frame shows, and called
+`child.wfDiag.mark` on it after the warm-up. When the document in the frame is replaced during a step (a link or the Back button in
+the frame, a reload, a navigation the frame starts itself), the proxy points at a new page without the recorder and the call throws.
+The exact error is reproduced on the deployed code by navigating the frame while First Look is measured
+(`benchmark_check.mjs --case replaced` against main dcf99a1: step 1 `failed: Cannot read properties of undefined (reading 'mark')`,
+`results/benchmark/replaced_desktop_check_before_fix.json`). What replaced the page on the owner's machine is not known from the
+report; the fix does not depend on it. The frame was also reused across steps through `about:blank`, which left room for a pending
+navigation of the previous step to land on the next.
+
+**Fix (`web/status/benchmark/benchmark.js`).** Each step opens in a new frame element and keeps the recorder and its state from the
+moment of installation; every poll, mark and snapshot first checks that the frame still shows that page. A replaced page ends the
+step as `failed: the measured page was replaced during the step (the frame now shows …); nothing from it is kept`, and the run goes on
+with the next step.
+
+**Invalid results can no longer pass as evidence.** A step is valid only when its page reached control, stayed the same page, stayed
+visible, was not cancelled and was measured for at least 90 % of its time. Other steps keep their record (with `settings.valid =
+false` and `invalid_reason`) but no frame percentiles or drift in the summary, and the row reads `not valid: <reason>`. The report is
+`complete` only when every planned step is valid, otherwise `incomplete`, `cancelled` or `failed`; it carries `planned_steps` and
+`valid_steps`, its evidence class comes from valid steps only (`NONE` when there are none), and the file name carries the status
+(`…_INCOMPLETE_…`, `…_CANCELLED_…`). `summarize.py` leaves invalid steps out (older files: failed, cancelled, hidden or never ready).
+
+**Checks** (`benchmark_check.mjs`, local CI-recipe build of main dcf99a1 plus this change, served like Pages, EMU+SW, functional only):
+the full sequence with the Auto/High/Medium/Low comparison on a desktop (8 of 8 steps valid, status `complete`, 276 s wall), Cancel
+during the walk on a landscape phone (First Look valid, the walk `not valid: cancelled` with no frame numbers, status `cancelled`), a
+release without the play package (status `incomplete`, 2 of 5 valid), and the new replaced-page case (First Look `not valid: failed:
+the measured page was replaced…`, the run continues, status `cancelled`, class `NONE`). Every case: export equals the shown report,
+storage and session restored, no overflow, no page errors. Results in `results/benchmark/`.
+
+Outstanding, **PENDING (HW)**: the procedure in PROCEDURE.md "Hardware acceptance" (the one open item of #144).
+
 ## Run it
 
 ```bash
@@ -178,5 +217,5 @@ NODE_PATH=$(npm root -g) node lab/studies/device-diagnostics/drive.mjs --base ht
 python3 lab/studies/device-diagnostics/summarize.py <dir> [--json <file>]
 python3 lab/studies/device-diagnostics/build_bookmarklet.py [--check]     # after editing web/status/benchmark/probe.js or harness.js
 NODE_PATH=$(npm root -g) node lab/studies/device-diagnostics/benchmark_check.mjs --base http://127.0.0.1:8765/ignition-wayfarer/ \
-    --out <dir> [--case full|cancel|no-play] [--profile desktop|phone] [--compare on|off] [--extended on|off]
+    --out <dir> [--case full|cancel|no-play|replaced] [--profile desktop|phone] [--compare on|off] [--extended on|off]
 ```

@@ -2,8 +2,8 @@
  "case": "no-play",
  "profile": "phone",
  "compare": false,
- "wall_s": 46,
- "status": "complete",
+ "wall_s": 45,
+ "status": "incomplete",
  "evidence_class": "EMU+SW",
  "summary": [
   {
@@ -12,28 +12,32 @@
    "graphics": null,
    "evidence_class": "EMU+SW",
    "cache": "cold",
-   "ready_s": 2.09,
-   "transfer_before_ready_bytes": 4964538,
+   "ready_s": 2.22,
+   "transfer_before_ready_bytes": 4964539,
    "p50_ms": 183.3,
    "p95_ms": 216.7,
-   "p99_ms": 216.8,
-   "fps_mean": 5.56,
-   "drift_p95_ratio": 1.08,
+   "p99_ms": 233.4,
+   "fps_mean": 5.72,
+   "drift_p95_ratio": 1.18,
    "wasm_heap_peak_bytes": 5111808,
-   "js_heap_used_peak_bytes": 167410322,
+   "js_heap_used_peak_bytes": 167288949,
+   "valid": true,
    "result": "measured"
   },
   {
    "step": "Walk · Auto",
-   "result": "failed: the interactive build is not part of this release"
+   "valid": false,
+   "result": "not valid: failed: the interactive build is not part of this release"
   },
   {
    "step": "EVA · Auto",
-   "result": "failed: the interactive build is not part of this release"
+   "valid": false,
+   "result": "not valid: failed: the interactive build is not part of this release"
   },
   {
    "step": "Helm · Auto",
-   "result": "failed: the interactive build is not part of this release"
+   "valid": false,
+   "result": "not valid: failed: the interactive build is not part of this release"
   },
   {
    "step": "First Look · again",
@@ -41,15 +45,16 @@
    "graphics": null,
    "evidence_class": "EMU+SW",
    "cache": "cold",
-   "ready_s": 2.06,
-   "transfer_before_ready_bytes": 4729466,
-   "p50_ms": 183.3,
-   "p95_ms": 216.7,
-   "p99_ms": 300,
-   "fps_mean": 5.89,
+   "ready_s": 1.91,
+   "transfer_before_ready_bytes": 4729467,
+   "p50_ms": 166.7,
+   "p95_ms": 200,
+   "p99_ms": 233.3,
+   "fps_mean": 6.29,
    "drift_p95_ratio": null,
    "wasm_heap_peak_bytes": 5111808,
-   "js_heap_used_peak_bytes": 190675720,
+   "js_heap_used_peak_bytes": 165597831,
+   "valid": true,
    "result": "measured"
   }
  ],
@@ -70,9 +75,9 @@
    "name": "report names its schema and build",
    "ok": true,
    "detail": {
-    "release": "20261219-42140d1-dirty",
-    "git_revision": "42140d1215f22143b8b58a6de664d8f1214fcc86",
-    "built_utc": "2026-12-19T08:24:18Z",
+    "release": "20261219-dcf99a1-dirty",
+    "git_revision": "dcf99a1f62cb661b3db2405aecc1686ce64af7a2",
+    "built_utc": "2026-12-19T14:31:56Z",
     "model_identity": "baseline_ech_low_tabs_111@e43e2da0e673"
    }
   },
@@ -117,15 +122,15 @@
     ],
     [
      "Walk · Auto",
-     "failed: the interactive build is not part of this release"
+     "not valid: failed: the interactive build is not part of this release"
     ],
     [
      "EVA · Auto",
-     "failed: the interactive build is not part of this release"
+     "not valid: failed: the interactive build is not part of this release"
     ],
     [
      "Helm · Auto",
-     "failed: the interactive build is not part of this release"
+     "not valid: failed: the interactive build is not part of this release"
     ],
     [
      "First Look · again",
