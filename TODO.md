@@ -415,7 +415,7 @@ go. Evidence classes: HW (real device), EMU (emulation), SW (software WebGL/llvm
   reverse Z). Physics, traversal, gravity transitions, mechanisms, EVA and controls unchanged; checked in the actual web export.
 - [ ] **GFX-6 — Adaptive quality profiles.** Built in #124 (render scale and LOD threshold rungs, High/Medium/Low/Auto, stored apart
   from the controls; WEB_GRAPHICS §8). Left: tune the 50/28 ms thresholds and the Auto default per device class on HW records of the
-  #118 procedure (phone and desktop); add MSAA, lamp-count and visibility-range rungs only with HW evidence (AFTER GFX-5); a 30 fps cap
+  on-site benchmark (`status/benchmark/`, WEB_GRAPHICS §9.5; phone and desktop, #145); add MSAA, lamp-count and visibility-range rungs only with HW evidence (AFTER GFX-5); a 30 fps cap
   for sustained thermals only if a 10 min HW run shows throttling.
 - [ ] **GFX-9 — Viewer scaling initiative (registered by the owner at the WSI-1.1 release gate, 2026-12-04; not started).** Draw-call
   reduction, repeated-component instancing, mesh and material deduplication, selective subsystem loading, an LOD architecture, GPU and

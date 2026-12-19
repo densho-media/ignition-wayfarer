@@ -1,9 +1,10 @@
-"""Collect device-diagnostics records (harness or driver JSON) into one table and a summary JSON, grouped by evidence class."""
+"""Collect device-diagnostics records (harness, driver or on-site benchmark JSON) into one table and a summary JSON, grouped by evidence class."""
 import argparse
 import json
 from pathlib import Path
 
 SCHEMA = "wf-device-diagnostics/1"
+BENCHMARK_SCHEMA = "wf-browser-benchmark/1"
 MB = 1e6
 
 
@@ -11,10 +12,12 @@ def load_records(folders: list[Path]) -> list[dict]:
     records = []
     for folder in folders:
         for path in sorted(folder.glob("*.json")):
-            record = json.loads(path.read_text())
-            if record.get("schema") == SCHEMA:
-                record["_file"] = path.name
-                records.append(record)
+            document = json.loads(path.read_text())
+            steps = document.get("steps", []) if document.get("schema") == BENCHMARK_SCHEMA else [document]
+            for index, record in enumerate(steps):
+                if record.get("schema") == SCHEMA:
+                    record["_file"] = path.name if len(steps) == 1 else f"{path.name}#{index + 1}"
+                    records.append(record)
     return records
 
 

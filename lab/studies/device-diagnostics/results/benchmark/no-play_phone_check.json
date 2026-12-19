@@ -1,0 +1,143 @@
+{
+ "case": "no-play",
+ "profile": "phone",
+ "compare": false,
+ "wall_s": 46,
+ "status": "complete",
+ "evidence_class": "EMU+SW",
+ "summary": [
+  {
+   "step": "First Look",
+   "experience": "firstlook",
+   "graphics": null,
+   "evidence_class": "EMU+SW",
+   "cache": "cold",
+   "ready_s": 2.09,
+   "transfer_before_ready_bytes": 4964538,
+   "p50_ms": 183.3,
+   "p95_ms": 216.7,
+   "p99_ms": 216.8,
+   "fps_mean": 5.56,
+   "drift_p95_ratio": 1.08,
+   "wasm_heap_peak_bytes": 5111808,
+   "js_heap_used_peak_bytes": 167410322,
+   "result": "measured"
+  },
+  {
+   "step": "Walk · Auto",
+   "result": "failed: the interactive build is not part of this release"
+  },
+  {
+   "step": "EVA · Auto",
+   "result": "failed: the interactive build is not part of this release"
+  },
+  {
+   "step": "Helm · Auto",
+   "result": "failed: the interactive build is not part of this release"
+  },
+  {
+   "step": "First Look · again",
+   "experience": "firstlook",
+   "graphics": null,
+   "evidence_class": "EMU+SW",
+   "cache": "cold",
+   "ready_s": 2.06,
+   "transfer_before_ready_bytes": 4729466,
+   "p50_ms": 183.3,
+   "p95_ms": 216.7,
+   "p99_ms": 300,
+   "fps_mean": 5.89,
+   "drift_p95_ratio": null,
+   "wasm_heap_peak_bytes": 5111808,
+   "js_heap_used_peak_bytes": 190675720,
+   "result": "measured"
+  }
+ ],
+ "checks": [
+  {
+   "name": "idle page has no horizontal overflow",
+   "ok": true
+  },
+  {
+   "name": "nothing loads before Run",
+   "ok": true
+  },
+  {
+   "name": "downloaded JSON equals the shown report",
+   "ok": true
+  },
+  {
+   "name": "report names its schema and build",
+   "ok": true,
+   "detail": {
+    "release": "20261219-42140d1-dirty",
+    "git_revision": "42140d1215f22143b8b58a6de664d8f1214fcc86",
+    "built_utc": "2026-12-19T08:24:18Z",
+    "model_identity": "baseline_ech_low_tabs_111@e43e2da0e673"
+   }
+  },
+  {
+   "name": "storage and session put back",
+   "ok": true,
+   "detail": {
+    "local": {
+     "wayfarer-graphics": "low",
+     "wayfarer_controls": "[meta]\nschema=4\n"
+    },
+    "session": {
+     "wayfarerSession": "{\"clock_s\":42}"
+    }
+   }
+  },
+  {
+   "name": "result page has no horizontal overflow",
+   "ok": true
+  },
+  {
+   "name": "automated run is never HW",
+   "ok": true,
+   "detail": "EMU+SW"
+  },
+  {
+   "name": "unavailable values are listed",
+   "ok": true,
+   "detail": [
+    "GPU memory",
+    "device temperature and throttling state",
+    "whole-tab memory (not exposed to a web page)"
+   ]
+  },
+  {
+   "name": "without the interactive build, Godot steps fail plainly and First Look still runs",
+   "ok": true,
+   "detail": [
+    [
+     "First Look",
+     "measured"
+    ],
+    [
+     "Walk · Auto",
+     "failed: the interactive build is not part of this release"
+    ],
+    [
+     "EVA · Auto",
+     "failed: the interactive build is not part of this release"
+    ],
+    [
+     "Helm · Auto",
+     "failed: the interactive build is not part of this release"
+    ],
+    [
+     "First Look · again",
+     "measured"
+    ]
+   ]
+  },
+  {
+   "name": "no page errors",
+   "ok": true,
+   "detail": []
+  }
+ ],
+ "fails": []
+}
