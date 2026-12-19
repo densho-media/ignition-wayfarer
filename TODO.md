@@ -366,9 +366,6 @@ owner-approved (2026-11-21); extend them, do not reopen the Overview redesign. P
   rules now that it loads `site.css`.
 - [ ] **WOS-4 — Godot.** HUD configurations as in-world devices (Crew Cuff, slate) and the launch page under the shell; package
   becomes STALE, so a `runtime-export`.
-- [ ] **First look as the Overview's action.** The Explore module opens First look (#133); the Overview's "Explore the ship" still
-  opens Ship 3D, because CI's main browser check follows `#go-viewer` into the viewer. Pointing it at First look changes that shared
-  check: an owner decision.
 - [ ] **WOS-5 — Touch parity.** Controls under 44 px on coarse pointers outside the shell (viewer panels, sim levers, record tables).
 
 ## W — Web Graphics Engineering track (owner brief 2026-11-15, persistent)
@@ -415,8 +412,8 @@ go. Evidence classes: HW (real device), EMU (emulation), SW (software WebGL/llvm
   reverse Z). Physics, traversal, gravity transitions, mechanisms, EVA and controls unchanged; checked in the actual web export.
 - [ ] **GFX-6 — Adaptive quality profiles.** Built in #124 (render scale and LOD threshold rungs, High/Medium/Low/Auto, stored apart
   from the controls; WEB_GRAPHICS §8). Left: tune the 50/28 ms thresholds and the Auto default per device class on HW records of the
-  #118 procedure (phone and desktop) and whether #148's ambient occlusion on the top rung pays on a phone GPU (`lab/studies/route-lighting`,
-  HW under #145); add MSAA, lamp-count and visibility-range rungs only with HW evidence (AFTER GFX-5); a 30 fps cap
+  on-site benchmark (`status/benchmark/`, WEB_GRAPHICS §9.5; phone and desktop, #145) and whether #148's ambient occlusion on the top rung
+  pays on a phone GPU (`lab/studies/route-lighting`); add MSAA, lamp-count and visibility-range rungs only with HW evidence (AFTER GFX-5); a 30 fps cap
   for sustained thermals only if a 10 min HW run shows throttling.
 - [ ] **GFX-9 — Viewer scaling initiative (registered by the owner at the WSI-1.1 release gate, 2026-12-04; not started).** Draw-call
   reduction, repeated-component instancing, mesh and material deduplication, selective subsystem loading, an LOD architecture, GPU and

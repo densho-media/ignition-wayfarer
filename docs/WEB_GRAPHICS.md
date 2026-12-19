@@ -246,8 +246,8 @@ Candidates, in the order the evidence suggests; each becomes a TODO task with it
   windows with a frame-time p95 over 50 ms and up after two under 28 ms, and bars a rung that failed right after a step up for 60 s,
   doubling to 480 s. Paused and modal time, the first 6 s and the first 6 s after a scene change do not count. The setting is in the
   Controls menu and the touch help panel, saved in `user://wayfarer_graphics.cfg` and the browser key `wayfarer-graphics`;
-  `-- --graphics=<setting>` pins it for a measured run. Thresholds are the #120 proposal and stay PROTOTYPE until HW records (#118
-  PROCEDURE.md) tune them; MSAA, lights, shadows and visibility ranges are not part of a rung yet. The first step down from the top
+  `-- --graphics=<setting>` pins it for a measured run. Thresholds are the #120 proposal and stay PROTOTYPE until HW records (the
+  on-site benchmark, §9.5) tune them; MSAA, lights, shadows and visibility ranges are not part of a rung yet. The first step down from the top
   rung drops ambient occlusion before any pixels.
 
 ## 9. Benchmark methodology
@@ -293,6 +293,19 @@ Kept results go to `references/evidence/gfx_<task>.json` with the evidence class
 | Frame rate | 60 fps (16.7 ms p50, p95 ≤ 25 ms) | 30 fps (33.3 ms p50, p95 ≤ 50 ms) |
 | Download | the `web_export.py` budgets | same |
 | Interaction | orbit, pick and walk respond within one frame of the budget | touch response within two frames |
+
+### 9.5 The on-site benchmark (#145)
+
+`status/benchmark/` (Status › Benchmark) collects HW records without a computer, a script or a bookmarklet: one Run button, a run of
+about four minutes (First Look 20 s, the walk, EVA and the helm 30 s each at Auto, the walk at High, Medium and Low 20 s each, First
+Look again 10 s) and an optional ten-minute walk at Auto, with progress, Cancel and one downloadable JSON per device
+(`wf-browser-benchmark/1`: build identity, the cache state of every step, bytes and time to ready, frame percentiles while moving, drift,
+memory where the browser reports it, and the values it does not report). The page loads nothing until Run and sends nothing. Each step
+runs in a same-origin frame under the recorder `web/status/benchmark/probe.js` (shared with `lab/studies/device-diagnostics`); the Godot
+steps add `-- --benchmark`, which moves the visitor through the touch layer's channels (`wf_benchmark.gd`), skips the first-visit
+prompts and uses its own controls profile. The graphics setting is pinned and the `wayfarer*` storage keys are put back after the run,
+so a benchmark never changes a visitor's settings or session. The class follows §9.1: SW from the renderer string, EMU for an automated
+browser; only HW records may tune §8 or §9.4.
 
 ## 10. Compatibility constraints
 

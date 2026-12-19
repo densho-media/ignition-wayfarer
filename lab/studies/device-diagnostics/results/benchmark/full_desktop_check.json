@@ -1,0 +1,287 @@
+{
+ "case": "full",
+ "profile": "desktop",
+ "compare": true,
+ "wall_s": 283,
+ "status": "complete",
+ "evidence_class": "EMU+SW",
+ "summary": [
+  {
+   "step": "First Look",
+   "experience": "firstlook",
+   "graphics": null,
+   "evidence_class": "EMU+SW",
+   "cache": "cold",
+   "ready_s": 2.93,
+   "transfer_before_ready_bytes": 4964538,
+   "p50_ms": 516.6,
+   "p95_ms": 616.6,
+   "p99_ms": 799.9,
+   "fps_mean": 2.15,
+   "drift_p95_ratio": 0.74,
+   "wasm_heap_peak_bytes": 5111808,
+   "js_heap_used_peak_bytes": 171057122,
+   "result": "measured"
+  },
+  {
+   "step": "Walk · Auto",
+   "experience": "interior",
+   "graphics": "auto",
+   "evidence_class": "EMU+SW",
+   "cache": "cold",
+   "ready_s": 6.56,
+   "transfer_before_ready_bytes": 39037073,
+   "p50_ms": 450,
+   "p95_ms": 550,
+   "p99_ms": 800,
+   "fps_mean": 2.18,
+   "drift_p95_ratio": 1.1,
+   "wasm_heap_peak_bytes": 193986560,
+   "js_heap_used_peak_bytes": 118056813,
+   "result": "measured"
+  },
+  {
+   "step": "EVA · Auto",
+   "experience": "exterior",
+   "graphics": "auto",
+   "evidence_class": "EMU+SW",
+   "cache": "cold",
+   "ready_s": 6.37,
+   "transfer_before_ready_bytes": 42165570,
+   "p50_ms": 383.3,
+   "p95_ms": 650,
+   "p99_ms": 716.6,
+   "fps_mean": 2.55,
+   "drift_p95_ratio": 1.1,
+   "wasm_heap_peak_bytes": 193986560,
+   "js_heap_used_peak_bytes": 151925094,
+   "result": "measured"
+  },
+  {
+   "step": "Helm · Auto",
+   "experience": "helm",
+   "graphics": "auto",
+   "evidence_class": "EMU+SW",
+   "cache": "cold",
+   "ready_s": 3.33,
+   "transfer_before_ready_bytes": 33658749,
+   "p50_ms": 316.6,
+   "p95_ms": 350,
+   "p99_ms": 383.3,
+   "fps_mean": 3.26,
+   "drift_p95_ratio": 1.05,
+   "wasm_heap_peak_bytes": 161611776,
+   "js_heap_used_peak_bytes": 205139649,
+   "result": "measured"
+  },
+  {
+   "step": "Walk · High",
+   "experience": "interior",
+   "graphics": "high",
+   "evidence_class": "EMU+SW",
+   "cache": "cold",
+   "ready_s": 3.89,
+   "transfer_before_ready_bytes": 33665354,
+   "p50_ms": 466.8,
+   "p95_ms": 600.1,
+   "p99_ms": 633.3,
+   "fps_mean": 2.09,
+   "drift_p95_ratio": 1.23,
+   "wasm_heap_peak_bytes": 193986560,
+   "js_heap_used_peak_bytes": 319179421,
+   "result": "measured"
+  },
+  {
+   "step": "Walk · Medium",
+   "experience": "interior",
+   "graphics": "medium",
+   "evidence_class": "EMU+SW",
+   "cache": "cold",
+   "ready_s": 4.1,
+   "transfer_before_ready_bytes": 33665354,
+   "p50_ms": 400,
+   "p95_ms": 466.6,
+   "p99_ms": 583.3,
+   "fps_mean": 2.48,
+   "drift_p95_ratio": 0.96,
+   "wasm_heap_peak_bytes": 193986560,
+   "js_heap_used_peak_bytes": 346906250,
+   "result": "measured"
+  },
+  {
+   "step": "Walk · Low",
+   "experience": "interior",
+   "graphics": "low",
+   "evidence_class": "EMU+SW",
+   "cache": "cold",
+   "ready_s": 4.23,
+   "transfer_before_ready_bytes": 33665354,
+   "p50_ms": 316.7,
+   "p95_ms": 400,
+   "p99_ms": 416.7,
+   "fps_mean": 3.06,
+   "drift_p95_ratio": 1.19,
+   "wasm_heap_peak_bytes": 193986560,
+   "js_heap_used_peak_bytes": 348197234,
+   "result": "measured"
+  },
+  {
+   "step": "First Look · again",
+   "experience": "firstlook",
+   "graphics": null,
+   "evidence_class": "EMU+SW",
+   "cache": "warm",
+   "ready_s": 2.82,
+   "transfer_before_ready_bytes": 1697,
+   "p50_ms": 516.6,
+   "p95_ms": 550,
+   "p99_ms": 550,
+   "fps_mean": 2.54,
+   "drift_p95_ratio": null,
+   "wasm_heap_peak_bytes": 5111808,
+   "js_heap_used_peak_bytes": 470494502,
+   "result": "measured"
+  }
+ ],
+ "checks": [
+  {
+   "name": "idle page has no horizontal overflow",
+   "ok": true
+  },
+  {
+   "name": "nothing loads before Run",
+   "ok": true
+  },
+  {
+   "name": "downloaded JSON equals the shown report",
+   "ok": true
+  },
+  {
+   "name": "report names its schema and build",
+   "ok": true,
+   "detail": {
+    "release": "20261219-42140d1-dirty",
+    "git_revision": "42140d1215f22143b8b58a6de664d8f1214fcc86",
+    "built_utc": "2026-12-19T08:24:18Z",
+    "model_identity": "baseline_ech_low_tabs_111@e43e2da0e673"
+   }
+  },
+  {
+   "name": "storage and session put back",
+   "ok": true,
+   "detail": {
+    "local": {
+     "wayfarer-graphics": "low",
+     "wayfarer_controls": "[meta]\nschema=4\n"
+    },
+    "session": {
+     "wayfarerSession": "{\"clock_s\":42}"
+    }
+   }
+  },
+  {
+   "name": "result page has no horizontal overflow",
+   "ok": true
+  },
+  {
+   "name": "automated run is never HW",
+   "ok": true,
+   "detail": "EMU+SW"
+  },
+  {
+   "name": "unavailable values are listed",
+   "ok": true,
+   "detail": [
+    "GPU memory",
+    "device temperature and throttling state",
+    "whole-tab memory (not exposed to a web page)"
+   ]
+  },
+  {
+   "name": "every step measured",
+   "ok": true,
+   "detail": [
+    [
+     "First Look",
+     "measured"
+    ],
+    [
+     "Walk · Auto",
+     "measured"
+    ],
+    [
+     "EVA · Auto",
+     "measured"
+    ],
+    [
+     "Helm · Auto",
+     "measured"
+    ],
+    [
+     "Walk · High",
+     "measured"
+    ],
+    [
+     "Walk · Medium",
+     "measured"
+    ],
+    [
+     "Walk · Low",
+     "measured"
+    ],
+    [
+     "First Look · again",
+     "measured"
+    ]
+   ]
+  },
+  {
+   "name": "every step has frame percentiles",
+   "ok": true
+  },
+  {
+   "name": "First Look redraws while it turns",
+   "ok": true,
+   "detail": [
+    {
+     "ready_ms": 1423,
+     "draw_calls": 578,
+     "triangles": 1826750,
+     "draws_total": 44,
+     "draws_measured": 38
+    },
+    {
+     "ready_ms": 1405,
+     "draw_calls": 578,
+     "triangles": 1826750,
+     "draws_total": 25,
+     "draws_measured": 20
+    }
+   ]
+  },
+  {
+   "name": "Godot steps ran pinned and with the benchmark argument",
+   "ok": true
+  },
+  {
+   "name": "cache state is recorded for every step",
+   "ok": true,
+   "detail": [
+    "cold",
+    "cold",
+    "cold",
+    "cold",
+    "cold",
+    "cold",
+    "cold",
+    "warm"
+   ]
+  },
+  {
+   "name": "no page errors",
+   "ok": true,
+   "detail": []
+  }
+ ],
+ "fails": []
+}

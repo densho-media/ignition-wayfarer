@@ -11,6 +11,7 @@ extends Node
 const SCHEMA := 4                       # 2: ACI-10 scene actions and the [access] settings; 3: MOB-001 [touch] settings;
 										# 4: CTRL-001 [setup] confirmed (the essential actions the player chose) and shared bindings
 const PROFILE := "user://wayfarer_controls.cfg"
+const BENCHMARK_PROFILE := "user://wayfarer_benchmark_controls.cfg"
 const BROWSER_KEY := "wayfarer_controls"
 const PREFS := ["PERSONAL", "SUGGESTED", "EXPERIENCED"]
 const DEADZONE := 0.5
@@ -404,6 +405,8 @@ func _ready() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--controls-profile="):        # checks: an isolated profile file
 			profile_path = a.trim_prefix("--controls-profile=")
+		elif a == "--benchmark":
+			profile_path = BENCHMARK_PROFILE
 	load_profile()
 	overlay = load("res://scripts/controls/control_overlay.gd").new()
 	add_child(overlay)
@@ -411,6 +414,8 @@ func _ready() -> void:
 	add_child(quality)
 	touch = load("res://scripts/controls/wf_touch.gd").new()
 	add_child(touch)
+	if "--benchmark" in OS.get_cmdline_user_args():
+		add_child(load("res://scripts/controls/wf_benchmark.gd").new())
 	quality.restart()
 	Input.joy_connection_changed.connect(_on_joy)
 
@@ -1042,7 +1047,7 @@ func prompts_enabled() -> bool:
 	if DisplayServer.get_name() == "headless":
 		return false
 	for a in OS.get_cmdline_user_args():
-		if a.begins_with("--check") or a.begins_with("--capture") or a == "--autoplay" or a == "--demo":
+		if a.begins_with("--check") or a.begins_with("--capture") or a in ["--autoplay", "--demo", "--benchmark"]:
 			return false
 	return true
 

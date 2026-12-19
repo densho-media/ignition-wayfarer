@@ -1,0 +1,13 @@
+#bench [hidden] { display: none; }
+#bench progress { width: 100%; height: 10px; accent-color: var(--action); }
+#bench input[type="text"] { font: inherit; padding: 6px 8px; width: min(100%, 360px); background: var(--surface-2); color: var(--ink);
+  border: 1px solid var(--line-strong); border-radius: 4px; }
+#result table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
+#result th, #result td { padding: 4px 10px 4px 0; text-align: left; vertical-align: top; }
+#result .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+#stage { position: fixed; inset: 0; z-index: 1000; background: #000; display: flex; flex-direction: column; }
+#stage[hidden] { display: none; }
+#stage-bar { display: flex; align-items: center; gap: 12px; padding: 6px 12px; padding-top: max(6px, env(safe-area-inset-top));
+  background: var(--surface-2); color: var(--ink); font-size: var(--fs-s); }
+#stage-bar span { flex: 1; min-width: 0; }
+#stage iframe { flex: 1; width: 100%; border: 0; display: block; }
