@@ -1,0 +1,47 @@
+{
+ "task": "#149 Open First look from the Overview's Explore the ship (program #144)",
+ "date": "2026-12-19",
+ "revision_base": "42140d1",
+ "model": {
+  "identity": "baseline_ech_low_tabs_111@e43e2da0e673",
+  "geometry_diff": "empty (pipeline --quick)"
+ },
+ "change": {
+  "overview": "web/index.html: Explore the ship (#go-explore) and the band picture open explore/; the download line reads release.json experiences.explore.wire_gzip_bytes",
+  "ci_check": "web_check.py main-viewer: Explore the ship opens First look with no engine or Explore Ship file, Back returns; Explore Ship then opens from its direct viewer/ link with every earlier viewer check; main-play and the second viewer open viewer/ directly",
+  "kept": "viewer/ links (Ship 3D tab, Full 3D viewer, the cards) unchanged"
+ },
+ "before_switch_146": {
+  "portrait": "phone upright opens at the bow quarter that fills the height (explore_check phone.png)",
+  "bow_shield": "Brow ram faces show the shield pattern (#146 matched still, references/evidence/gfx_explore_draw_calls_146.json)",
+  "wire_gzip_bytes": {
+   "phone": 4980441,
+   "landscape": 4980441,
+   "desktop": 4980441
+  },
+  "wire_budget_bytes": 5000000,
+  "draw_calls": {
+   "phone": 578,
+   "landscape": 578,
+   "desktop": 578
+  }
+ },
+ "evidence_classes": {
+  "wire bytes, draw calls, navigation": "MEASURED (headless Chromium, renderer independent)",
+  "frame time": "not measured here; SW only, HW in #145"
+ },
+ "checks": {
+  "tool": "python3 tools/explore_check.py <site> --out <dir>",
+  "result": "PASS",
+  "passed": 53,
+  "total": 53,
+  "new": [
+   "overview: nothing of First look or an engine loads before the choice",
+   "overview: a tap on Explore the ship opens First look, with no engine or Explore Ship file",
+   "overview: Back returns to the Overview and Forward to First look",
+   "overview: the Ship 3D tab still opens the full viewer",
+   "overview: Enter on the focused Explore the ship opens First look",
+   "overview: the direct viewer/ link still opens Explore Ship"
+  ]
+ }
+}

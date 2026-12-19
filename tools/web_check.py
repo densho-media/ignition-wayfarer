@@ -1224,18 +1224,34 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
         heaps = [('start', heap())]
         settled = heaps[0][1] + 200          # back on the start page, the renderers return to within 200 MB of the first visit
 
-        # B: Explore Ship opens from its link and loads the viewer only (section 'viewer'). The experiences section alone (CI shard
-        # main-play) opens it too, without its interaction checks, so the switching chain viewer -> interior -> exterior -> viewer stays whole.
+        def open_viewer():
+            page.send('Page.navigate', {'url': url + 'viewer/'})
+            return page.wait('!!(window.wayfarer && window.wayfarer.model)', 240)
+
+        # B: the Overview's "Explore the ship" opens First look (#149) and Back returns; then Explore Ship opens from its direct link and
+        # loads the viewer only (section 'viewer'). The experiences section alone (CI shard main-play) opens it too, without its interaction
+        # checks, so the switching chain viewer -> interior -> exterior -> viewer stays whole.
         if 'viewer' in sections:
             mark = traffic.mark()
+            page.click(*page.centre_of('#go-explore'))
+            first_look = page.wait(f"location.href.startsWith('{url}explore/') && !!(window.wayfarerExplore && "
+                                   "(window.wayfarerExplore.ready || window.wayfarerExplore.error))", 240) and page.js('!!window.wayfarerExplore.ready')
+            first_reqs, _ = traffic.since(mark)
+            engine = [u for u, *_ in first_reqs if any(h in u for h in ('.wasm', '.pck', 'engine-', 'walk-', 'viewer.js', 'draco'))]
+            record_check('start: Explore the ship opens First look, with no engine or Explore Ship file', first_look and not engine,
+                         path=page.js('location.pathname'), engine=engine[:3], error=page.js('window.wayfarerExplore?.error ?? null'))
+            page.js('history.back()')
+            back = page.wait("document.readyState === 'complete' && !!document.getElementById('go-explore')", 30)
+            record_check('start: Back from First look returns to the start page', back, path=page.js('location.pathname'))
+
+            mark = traffic.mark()
             t0 = time.monotonic()
-            page.click(*page.centre_of('#go-viewer'))
-            ready = page.wait('!!(window.wayfarer && window.wayfarer.model)', 240)
+            ready = open_viewer()
             viewer_s = round(time.monotonic() - t0, 1)
             if ready:
                 page.js('window.wayfarer.controls.enableDamping = false')
             page.frames()
-            record_check('viewer: model loaded from the start page link', ready, seconds=viewer_s,
+            record_check('viewer: model loaded from its direct link', ready, seconds=viewer_s,
                          status=page.js("document.getElementById('status').textContent"))
             if not ready:
                 raise SystemExit
@@ -1406,8 +1422,7 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                 metrics['inspection'] = {'download_bytes': inspected.get('download_bytes'), 'loads': inspected.get('loads'),
                                          'transferred_bytes': sum(b for u, _, b, _ in reqs_i if '/model/engine' in u or 'inspect.js' in u)}
         else:
-            page.click(*page.centre_of('#go-viewer'))
-            ready = page.wait('!!(window.wayfarer && window.wayfarer.model)', 240)
+            ready = open_viewer()
             record_check('switching: Explore Ship opens before the experiences', ready)
             if not ready:
                 raise SystemExit
@@ -1492,7 +1507,7 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                 record_check(f'play: Exit from {name} returns to its launcher', back and page.js('location.pathname').endswith(f'/{name}/'),
                              path=page.js('location.pathname'))
                 page.click(*page.centre_of('.wos-bar .mark'))      # the site mark returns to the start page
-                page.wait("document.readyState === 'complete' && !!document.getElementById('go-viewer')", 30)
+                page.wait("document.readyState === 'complete' && !!document.getElementById('go-explore')", 30)
                 heaps.append((f'start after {name}', heap(settled)))
 
             def after(mark, name):
@@ -1651,11 +1666,10 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
             record_check('switching: back on the start page after Explore Exterior with no canvas or engine left', canvases == 0 and not page.js('!!window.Engine'))
 
             # D: the other experience again after the game: the viewer still starts.
-            page.click(*page.centre_of('#go-viewer'))
-            again = page.wait('!!(window.wayfarer && window.wayfarer.model)', 240)
+            again = open_viewer()
             record_check('switching: Explore Ship starts again after the experiences', again)
             page.click(*page.centre_of('.wos-bar .mark'))
-            page.wait("document.readyState === 'complete' && !!document.getElementById('go-viewer')", 30)
+            page.wait("document.readyState === 'complete' && !!document.getElementById('go-explore')", 30)
             heaps.append(('start after second viewer', heap(settled)))
             record_check('switching: renderer memory returns to the start-page level after each experience',
                          all(h <= settled for _, h in heaps) and not traffic.crashed, renderer_rss_mb=heaps, crashed=traffic.crashed)

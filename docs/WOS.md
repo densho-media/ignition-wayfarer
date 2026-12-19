@@ -112,7 +112,7 @@ The guiding principle is **show first, explain progressively, let people explore
 technical user; nothing is gated by experience level.
 
 - **The Overview** is the entry: (A) the ship's name, one line and a real picture of the ship, with "Explore the ship" as the one
-  primary action (no full-screen hero); (B) four experience cards with a picture, a title, one sentence, an action and an availability
+  primary action, opening First look (Ship 3D stays one tab away; no full-screen hero); (B) four experience cards with a picture, a title, one sentence, an action and an availability
   line that says what the card is: interactive (filled dot, with its download), reading (open dot) or not in this release (amber ring,
   greyed picture, the action reads "What it is"). A card never promises an action that only opens a note; the launch page of a missing
   experience says "Not available in this release" and its Start stays off. The Overview reads availability from `release.json` and
