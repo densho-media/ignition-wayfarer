@@ -24,6 +24,7 @@ var mode := "high"
 var warm_s := 0.0
 var scene: Node = null
 var last_usec := 0
+var occluded: Environment = null
 
 func _ready() -> void:
 	I = get_parent()
@@ -86,6 +87,13 @@ func _apply() -> void:
 	vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR
 	vp.scaling_3d_scale = float(r.scale)
 	vp.mesh_lod_threshold = float(r.lod_px)
+	if is_instance_valid(occluded):
+		occluded.ssao_enabled = r.get("ambient_occlusion", false)
+
+## #148: the walk's environment takes screen-space ambient occlusion while the rung allows it; the rung changes follow it here.
+func ambient_occlusion_on(env: Environment) -> void:
+	occluded = env
+	env.ssao_enabled = ladder.current().get("ambient_occlusion", false)
 
 func _process(_dt: float) -> void:
 	var now := Time.get_ticks_usec()
@@ -109,4 +117,4 @@ func _process(_dt: float) -> void:
 func snapshot() -> Dictionary:
 	var r := ladder.current()
 	return {"setting": setting, "pinned": pinned, "mode": mode, "rung": ladder.rung, "rungs": ladder.rungs.size(),
-		"scale": snappedf(float(r.scale), 0.001), "lod_px": r.lod_px, "p95_ms": snappedf(ladder.last_p95_ms, 0.1), "steps": ladder.steps.slice(-8)}
+		"scale": snappedf(float(r.scale), 0.001), "lod_px": r.lod_px, "ambient_occlusion": r.get("ambient_occlusion", false), "p95_ms": snappedf(ladder.last_p95_ms, 0.1), "steps": ladder.steps.slice(-8)}
