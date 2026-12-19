@@ -1,6 +1,7 @@
 """Browser check of the Wayfarer site: headless Chrome over the DevTools pipe (standard library only).
 
-Serves the site under /ignition-wayfarer/ (the GitHub Pages project path) with software WebGL (SwiftShader) and the cache off,
+Serves the site under /ignition-wayfarer/ (the GitHub Pages project path) with software WebGL drawn in real time
+(Mesa llvmpipe where the system has it, else SwiftShader; --webgl) and the cache off,
 and walks it as a visitor does, recording every request:
   start      the start page loads only index.html, site.css, wos.js, release.json and thumbs/*.webp: no model, engine or library, no canvas
   viewer     Explore Ship from its link: whole-ship framing, orbit, zoom, pan, reset, presets, picking, the four styles, assembly states,
@@ -19,7 +20,8 @@ and walks it as a visitor does, recording every request:
 Screenshots, metrics and check.json go to --out; --record writes the summary into the site's release.json. It checks behaviour,
 loading isolation and transfer sizes, not frame rates on real hardware. The viewer's camera damping is switched off before input.
 --part runs one part (main: start, viewer, play, switching, phone, review; equivalence; walk); CI splits main into main-viewer (start,
-viewer, and on a live check review) and main-play (start, play, switching, phone); a site check runs review with equivalence (SITE_SHARDS).
+viewer, review) and main-play (start, play, switching, phone), and equivalence into equivalence-walk and equivalence-eva; a site
+check runs review with equivalence-eva.
 Each part runs on its own runner and --merge combines their check.json (a missing part fails), recording into
 release.json with --record. On request only (not in CI): --part training plays the SYS-001 systems proof (#interior-systems) and the
 DS-1 Deadship tutorial (#interior-deadship) with every action answered by the player's own key, then on an emulated phone by its
@@ -84,16 +86,75 @@ class Site(http.server.SimpleHTTPRequestHandler):
         pass
 
 
+# Software WebGL backends Chrome can draw with in a headless CI VM. All draw every frame on the CPU in real time. Mesa's multithreaded
+# LLVM rasterizer is reached through ANGLE's EGL backend (llvmpipe, needs the system's Mesa EGL) or its Vulkan backend (lavapipe, needs
+# Mesa's Vulkan drivers); SwiftShader ships with Chrome. Each names its rasterizer in the WebGL renderer string.
+WEBGL_SWITCHES = {
+    'llvmpipe': ('--use-gl=angle', '--use-angle=gl-egl'),
+    'lavapipe': ('--use-angle=vulkan', '--enable-features=Vulkan'),
+    'swiftshader': ('--use-angle=swiftshader', '--enable-unsafe-swiftshader'),
+}
+WEBGL_RASTERIZER = {'llvmpipe': 'llvmpipe', 'lavapipe': 'llvmpipe', 'swiftshader': 'swiftshader'}
+WEBGL_PREFERENCE = ('lavapipe', 'llvmpipe', 'swiftshader')
+WEBGL_RENDERER_JS = """(() => { const gl = document.createElement('canvas').getContext('webgl2'); if (!gl) return '';
+  const d = gl.getExtension('WEBGL_debug_renderer_info'); return gl.getParameter(d ? d.UNMASKED_RENDERER_WEBGL : gl.RENDERER); })()"""
+webgl_backend = {}          # binary -> (backend, renderer string); filled by choose_webgl, empty means SwiftShader
+webgl_choice = {}           # 'wanted' and 'sandbox' once check() asks for a choice: each binary is then probed when it first starts
+webgl_probe_lock = threading.Lock()
+
+
+def webgl_switches(binary):
+    with webgl_probe_lock:
+        if binary not in webgl_backend and webgl_choice:
+            print('WebGL', binary, choose_webgl(binary, webgl_choice['sandbox'], webgl_choice['wanted']), flush=True)
+    return WEBGL_SWITCHES[webgl_backend.get(binary, ('swiftshader',))[0]]
+
+
+def webgl_label(binary):
+    backend, renderer = webgl_backend.get(binary, ('swiftshader', 'SwiftShader'))
+    return f'{renderer} (software WebGL, {backend})'
+
+
+def probe_webgl(binary, backend, sandbox):
+    """The WebGL 2 renderer string Chrome reports with this backend's switches, '' when it draws no WebGL 2 there."""
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
+        log_path = Path(profile) / 'chrome.log'
+        with open(log_path, 'w') as log:
+            chrome = Chrome(binary, profile, log, sandbox, webgl=backend)
+            try:
+                renderer = Page(chrome).js(WEBGL_RENDERER_JS, timeout=30) or ''
+            except (RuntimeError, TimeoutError):
+                renderer = ''
+            finally:
+                chrome.close()
+        if not renderer:
+            gpu = [line for line in log_path.read_text(errors='replace').splitlines() if re.search(r'gpu|egl|vulkan|angle|gl_', line, re.I)]
+            print(*(f'  {line[:240]}' for line in gpu[-6:]), sep='\n', flush=True)
+        return renderer
+
+
+def choose_webgl(binary, sandbox, wanted='auto'):
+    """Pick the software WebGL backend for `binary`: the first of WEBGL_PREFERENCE that draws WebGL 2 under its own name, or `wanted`."""
+    for backend in (WEBGL_PREFERENCE if wanted == 'auto' else (wanted,)):
+        renderer = probe_webgl(binary, backend, sandbox)
+        print(f'WebGL probe {backend}: {renderer or "no WebGL 2"}', flush=True)
+        if WEBGL_RASTERIZER[backend] in renderer.lower():
+            webgl_backend[binary] = (backend, renderer)
+            return webgl_backend[binary]
+    raise RuntimeError(f'{binary}: no software WebGL 2 backend draws ({wanted})')
+
+
 class Chrome:
     """One browser over --remote-debugging-pipe: NUL-terminated JSON messages on fds 3 (in) and 4 (out)."""
 
-    def __init__(self, binary, profile, log, sandbox=True, extra=()):
+    def __init__(self, binary, profile, log, sandbox=True, extra=(), webgl=None):
         to_chrome, from_chrome = os.pipe(), os.pipe()
         child_in, child_out = (fcntl.fcntl(fd, fcntl.F_DUPFD, 10) for fd in (to_chrome[0], from_chrome[1]))
 
         def fds():
             os.dup2(child_in, 3); os.dup2(child_out, 4)
-        args = [binary, '--headless=new', '--remote-debugging-pipe', '--use-angle=swiftshader', '--enable-unsafe-swiftshader',
+        switches = WEBGL_SWITCHES[webgl] if webgl else webgl_switches(binary)
+        args = [binary, '--headless=new', '--remote-debugging-pipe', *switches,
                 '--ignore-gpu-blocklist', '--no-first-run', '--no-default-browser-check', '--disable-extensions',
                 f'--user-data-dir={profile}', '--window-size=1280,800', *([] if sandbox and os.geteuid() else ['--no-sandbox']), *extra, 'about:blank']
         self.process = subprocess.Popen(args, pass_fds=(3, 4, child_in, child_out), preexec_fn=fds,
@@ -554,11 +615,13 @@ class FramePump:
         self.thread.join(timeout=10)
 
 
-def run_equivalence(url, play_release, binary, sandbox, out, play_seconds, record_check, metrics, frame_shell=None):
+def run_equivalence(url, play_release, binary, sandbox, out, play_seconds, record_check, metrics, frame_shell=None, legs=None):
     """The walk's own check (excursion check.gd: both rings round and back to the station by the player's actions) in the Web build
     against the native build of the same package (web_play.build), at a fixed 60 fps with drawing off (--disable-render-loop: logic,
     physics and input step exactly as when drawn; the main part covers rendering). Runs in its own browser, alongside the main walk.
-    frame_shell: a Chrome headless shell binary; the part then runs there with frames on demand (FramePump), not in real time."""
+    frame_shell: a Chrome headless shell binary; the part then runs there with frames on demand (FramePump), not in real time.
+    legs: the paired checks to run (EQUIVALENCE_LEGS, all by default)."""
+    legs = legs or EQUIVALENCE_LEGS
     native = play_release.get('native_reference') or {}
     profile = tempfile.mkdtemp(prefix='wf-web-equivalence-')
     log = open(out / 'chrome-equivalence.log', 'w')
@@ -568,50 +631,52 @@ def run_equivalence(url, play_release, binary, sandbox, out, play_seconds, recor
     try:
         page, traffic = Page(chrome, begin_frames=bool(frame_shell)), Traffic(chrome)
         pump = FramePump(page) if frame_shell else None
-        page.send('Emulation.setDeviceMetricsOverride', {'width': 640, 'height': 400, 'deviceScaleFactor': 1, 'mobile': False})
-        mark = traffic.mark()
-        t0 = time.monotonic()
-        query = '&'.join(f'arg={a}' for a in ('--disable-render-loop', '--fixed-fps', '60', '--', '--check-excursion'))
-        page.send('Page.navigate', {'url': url + play_release['page'] + '?' + query})
-        line = traffic.wait_console('WF_GODOT_EXCURSION ', mark, max(play_seconds, EQUIVALENCE_SECONDS))
-        time.sleep(TEARDOWN_SECONDS if line else 0)
-        errors = [text for kind, text in traffic.since(mark)[1] if text.startswith('ERROR')]
-        web = json.loads(line.split(' ', 1)[1]) if line else None
-        seconds = round(time.monotonic() - t0, 1)
-        notes = sorted((web or {}).get('notes', {}))
-        same = bool(web) and web.get('result') == native.get('result') and notes == native.get('notes')
-        record_check('play: the walk check passes in the browser as natively', same and web.get('result') == 'PASS' and not errors,
-                     web={k: (web or {}).get(k) for k in ('result', 'fails', 'physics_frames')}, native={k: native.get(k) for k in ('result', 'fails', 'physics_frames')},
-                     notes_differ=sorted(set(notes) ^ set(native.get('notes') or []))[:8], errors=errors[:3], seconds=seconds)
-        metrics['equivalence'] = {'web': web and {k: web.get(k) for k in ('result', 'physics_frames', 'wall_s')},
-                                  'native': {k: native.get(k) for k in ('result', 'physics_frames', 'seconds')}, 'seconds': seconds,
-                                  'frames': 'on demand (headless shell)' if pump else 'real time'}
-        # EVA-OPS-001: the EVA Operations check (movement, gas, docking, drone, rescue, scripted First Flight) in the same browser
-        nat_eva = native.get('eva_ops') or {}
-        mark = traffic.mark()
-        t0 = time.monotonic()
-        query = '&'.join(f'arg={a}' for a in ('--disable-render-loop', '--fixed-fps', '60', '--', '--eva', '--check-eva-ops'))
-        page.send('Page.navigate', {'url': url + play_release['page'] + '?' + query})
-        line = traffic.wait_console('WF_GODOT_EVA_OPS ', mark, max(EVA_SECONDS_MIN, EVA_SLACK * float(nat_eva.get('sim_s') or 0) + 120))
-        time.sleep(TEARDOWN_SECONDS if line else 0)
-        # Errors up to the result line fail the check; engine messages printed after a PASS line (shutdown diagnostics such as
-        # 'Pages in use exist at exit in PagedAllocator') are reported but do not fail it (owner decision 2026-11-07).
-        texts = [text for kind, text in traffic.since(mark)[1]]
-        cut = texts.index(line) if line in texts else len(texts)
-        errors = [t for t in texts[:cut] if t.startswith('ERROR')]
-        eva = json.loads(line.split(' ', 1)[1]) if line else None
-        passed = bool(eva) and eva.get('result') == 'PASS'
-        exit_errors = [t for t in texts[cut + 1:] if t.startswith('ERROR')]
-        if not passed:
-            errors += exit_errors
-            exit_errors = []
-        record_check('play: the EVA Operations check passes in the browser as natively',
-                     passed and nat_eva.get('result') == 'PASS' and len(eva.get('tests', {})) == nat_eva.get('checks')
-                     and not errors, web={k: (eva or {}).get(k) for k in ('result', 'fail', 'sim_s', 'wall_s')}, native=nat_eva, errors=errors[:3],
-                     exit_messages=exit_errors[:5], seconds=round(time.monotonic() - t0, 1))
-        if exit_errors and os.environ.get('GITHUB_ACTIONS'):
-            print(f'::warning title=web check::EVA Operations engine exit messages after PASS: {json.dumps(exit_errors[:5])}', flush=True)
-        for name, flag, prefix, record, limit_s in NATIVE_PAIRED_LEGS:
+        if 'walk' in legs:
+            page.send('Emulation.setDeviceMetricsOverride', {'width': 640, 'height': 400, 'deviceScaleFactor': 1, 'mobile': False})
+            mark = traffic.mark()
+            t0 = time.monotonic()
+            query = '&'.join(f'arg={a}' for a in ('--disable-render-loop', '--fixed-fps', '60', '--', '--check-excursion'))
+            page.send('Page.navigate', {'url': url + play_release['page'] + '?' + query})
+            line = traffic.wait_console('WF_GODOT_EXCURSION ', mark, max(play_seconds, EQUIVALENCE_SECONDS))
+            time.sleep(TEARDOWN_SECONDS if line else 0)
+            errors = [text for kind, text in traffic.since(mark)[1] if text.startswith('ERROR')]
+            web = json.loads(line.split(' ', 1)[1]) if line else None
+            seconds = round(time.monotonic() - t0, 1)
+            notes = sorted((web or {}).get('notes', {}))
+            same = bool(web) and web.get('result') == native.get('result') and notes == native.get('notes')
+            record_check('play: the walk check passes in the browser as natively', same and web.get('result') == 'PASS' and not errors,
+                         web={k: (web or {}).get(k) for k in ('result', 'fails', 'physics_frames')}, native={k: native.get(k) for k in ('result', 'fails', 'physics_frames')},
+                         notes_differ=sorted(set(notes) ^ set(native.get('notes') or []))[:8], errors=errors[:3], seconds=seconds)
+            metrics['equivalence'] = {'web': web and {k: web.get(k) for k in ('result', 'physics_frames', 'wall_s')},
+                                      'native': {k: native.get(k) for k in ('result', 'physics_frames', 'seconds')}, 'seconds': seconds,
+                                      'frames': 'on demand (headless shell)' if pump else 'real time'}
+        if 'eva' in legs:
+            # EVA-OPS-001: the EVA Operations check (movement, gas, docking, drone, rescue, scripted First Flight) in the same browser
+            nat_eva = native.get('eva_ops') or {}
+            mark = traffic.mark()
+            t0 = time.monotonic()
+            query = '&'.join(f'arg={a}' for a in ('--disable-render-loop', '--fixed-fps', '60', '--', '--eva', '--check-eva-ops'))
+            page.send('Page.navigate', {'url': url + play_release['page'] + '?' + query})
+            line = traffic.wait_console('WF_GODOT_EVA_OPS ', mark, max(EVA_SECONDS_MIN, EVA_SLACK * float(nat_eva.get('sim_s') or 0) + 120))
+            time.sleep(TEARDOWN_SECONDS if line else 0)
+            # Errors up to the result line fail the check; engine messages printed after a PASS line (shutdown diagnostics such as
+            # 'Pages in use exist at exit in PagedAllocator') are reported but do not fail it (owner decision 2026-11-07).
+            texts = [text for kind, text in traffic.since(mark)[1]]
+            cut = texts.index(line) if line in texts else len(texts)
+            errors = [t for t in texts[:cut] if t.startswith('ERROR')]
+            eva = json.loads(line.split(' ', 1)[1]) if line else None
+            passed = bool(eva) and eva.get('result') == 'PASS'
+            exit_errors = [t for t in texts[cut + 1:] if t.startswith('ERROR')]
+            if not passed:
+                errors += exit_errors
+                exit_errors = []
+            record_check('play: the EVA Operations check passes in the browser as natively',
+                         passed and nat_eva.get('result') == 'PASS' and len(eva.get('tests', {})) == nat_eva.get('checks')
+                         and not errors, web={k: (eva or {}).get(k) for k in ('result', 'fail', 'sim_s', 'wall_s')}, native=nat_eva, errors=errors[:3],
+                         exit_messages=exit_errors[:5], seconds=round(time.monotonic() - t0, 1))
+            if exit_errors and os.environ.get('GITHUB_ACTIONS'):
+                print(f'::warning title=web check::EVA Operations engine exit messages after PASS: {json.dumps(exit_errors[:5])}', flush=True)
+        for name, flag, prefix, record, limit_s in (leg for leg in NATIVE_PAIRED_LEGS if leg[0] in legs):
             nat = native.get(record) or {}
             mark = traffic.mark()
             t0 = time.monotonic()
@@ -642,6 +707,9 @@ def run_equivalence(url, play_release, binary, sandbox, out, play_seconds, recor
 # WF-6 and WF-7 (#90, #91; #94 F4): checks the native build runs on the same package, repeated in the browser with frames on demand.
 NATIVE_PAIRED_LEGS = (('worker route', '--check-worker', 'WF_GODOT_WORKER ', 'worker', 1200),
                       ('suit and drone inspection', '--check-inspection', 'WF_GODOT_INSPECTION ', 'inspection', 1500))
+EQUIVALENCE_LEGS = ('walk', 'eva', *(leg[0] for leg in NATIVE_PAIRED_LEGS))
+# CI runs the equivalence legs on two runners of about equal length: the walk with the worker route and the inspection, and EVA Operations.
+EQUIVALENCE_SHARDS = {'equivalence-walk': ('walk', *(leg[0] for leg in NATIVE_PAIRED_LEGS)), 'equivalence-eva': ('eva',)}
 
 
 class JourneyStop(Exception):
@@ -1083,12 +1151,11 @@ def run_training(url, play_release, binary, sandbox, out, record_check, metrics,
 
 
 PARTS = ('main', 'equivalence', 'walk')     # the main visitor walk, browser-vs-native, the touch walk
-# CI splits the main walk across runners (software WebGL is CPU-bound): the viewer, the experiences, the phone viewer and the review
-# pages. The phone viewer follows the experiences; a site check runs the review pages beside the frame-on-demand equivalence session,
-# a live check, which has no equivalence part, after the viewer.
+# CI splits the main walk across runners (software WebGL is CPU-bound): the viewer with the review pages, and the experiences with the
+# phone viewer. A site check runs the review pages beside the shorter frame-on-demand equivalence session (EVA Operations) instead.
 MAIN_SECTIONS = ('viewer', 'play', 'phone', 'pages')
 MAIN_SHARDS = {'main-viewer': ('viewer', 'pages'), 'main-play': ('play', 'phone')}
-SITE_SHARDS = MAIN_SHARDS | {'main-viewer': ('viewer',), 'equivalence': ('pages',)}
+SITE_SHARDS = MAIN_SHARDS | {'main-viewer': ('viewer',), 'equivalence-eva': ('pages',)}
 # Once a key the player chose was not taken, the checks that depend on it wait this long instead of their full real-time limits.
 FAILED_INPUT_WAIT_S = 5
 
@@ -1287,7 +1354,7 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
             record_check('viewer: no script errors or WebGL warnings', not errors, errors=errors[:5])
             metrics['viewer'] = {'ready_s': viewer_s, 'transferred_bytes': sum(b for _, _, b, _ in reqs), 'requests': len(reqs),
                                  'raf': fps, **stats, 'renderer_rss_mb': rss(chrome.process.pid, 'renderer'),
-                                 'renderer': 'SwiftShader software WebGL, 1280x800'}
+                                 'renderer': f'{webgl_label(binary)}, 1280x800'}
 
             # The camera bookmark the drags wrote reopens the same view after a reload.
             page.send('Page.navigate', {'url': url + 'viewer/?reopen' + bookmark})     # a new URL, so the page really reloads
@@ -1527,7 +1594,7 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                 reqs = after(mark, 'interior')
                 metrics['play'] = {'interactive_s': play_s, 'transferred_bytes': sum(b for _, _, b, _ in reqs), 'requests': len(reqs),
                                    'raf': fps, 'start_ms': page.js('window.wayfarerPlay.start_ms'), 'renderer_rss_mb': rss(chrome.process.pid, 'renderer'),
-                                   'renderer': f'SwiftShader software WebGL, 1280x800 CSS px at device pixel ratio {FRAME_BOUND_DESKTOP_RATIO}'}
+                                   'renderer': f'{webgl_label(binary)}, 1280x800 CSS px at device pixel ratio {FRAME_BOUND_DESKTOP_RATIO}'}
             leave('interior')
             canvases = page.js("document.querySelectorAll('canvas').length")
             record_check('switching: back on the start page with no canvas or engine left', canvases == 0 and not page.js('!!window.Engine'))
@@ -1577,7 +1644,7 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                              walking and released and lifted and undocked and drone, walking=walking, released=released, lifted=lifted,
                              undocked=undocked, drone=drone, mag_walk=mag_walk, state=page.js('window.wayfarerEva'))
                 metrics['exterior'] = {'interactive_s': play_s, 'start_ms': page.js('window.wayfarerPlay.start_ms'),
-                                       'renderer_rss_mb': rss(chrome.process.pid, 'renderer'), 'renderer': f'SwiftShader software WebGL, 1280x800 CSS px at device pixel ratio {FRAME_BOUND_DESKTOP_RATIO}'}
+                                       'renderer_rss_mb': rss(chrome.process.pid, 'renderer'), 'renderer': f'{webgl_label(binary)}, 1280x800 CSS px at device pixel ratio {FRAME_BOUND_DESKTOP_RATIO}'}
                 after(mark, 'exterior')
             leave('exterior')
             canvases = page.js("document.querySelectorAll('canvas').length")
@@ -1983,7 +2050,7 @@ def merge(site, part_dirs, out, record=False):
     """One report from the parts' check.json (CI runs each part on its own runner against the same site); a part without a report,
     or with one for another release, fails. record: write it into the site's release.json, as a single run would."""
     release = json.loads((site / 'release.json').read_text())
-    results, metrics, browsers, seconds, parts = [], {}, [], {}, []
+    results, metrics, browsers, renderers, seconds, parts = [], {}, [], [], {}, []
     for d in part_dirs:
         try:
             rep = json.loads((d / 'check.json').read_text())
@@ -1994,11 +2061,12 @@ def merge(site, part_dirs, out, record=False):
         results += rep['checks']
         metrics.update(rep.get('metrics') or {})
         browsers += [rep['browser']] if rep.get('browser') and rep['browser'] not in browsers else []
+        renderers += [r for r in rep.get('renderer', '').split('; ') if r and r not in renderers]
         seconds[d.name] = rep.get('seconds')
         parts += rep.get('parts', [])
     version = ', '.join(browsers)
     report = {'result': 'PASS' if results and all(r['ok'] for r in results) else 'FAIL', 'browser': version,
-              'renderer': 'SwiftShader (software WebGL), headless', 'url': BASE, 'git_revision': release['git_revision'],
+              'renderer': '; '.join(renderers), 'url': BASE, 'git_revision': release['git_revision'],
               'release': release['release'], 'parts': parts, 'part_seconds': seconds, 'metrics': metrics, 'checks': results}
     out.mkdir(parents=True, exist_ok=True)
     (out / 'check.json').write_text(json.dumps(report, indent=2) + '\n')
@@ -2008,10 +2076,11 @@ def merge(site, part_dirs, out, record=False):
 
 
 def check(site, out, binary, sandbox=True, record=False, play_seconds=900, live=None, recording=True, touch=True, parts=PARTS,
-          frame_shell=None, training_names=None, rotate=False, desktop=(1280, 720)):
+          frame_shell=None, training_names=None, rotate=False, desktop=(1280, 720), webgl='auto'):
     """site: the local site directory, or None with live=<deployed URL ending in />, which reads release.json from there.
     parts: the sessions to run (PARTS); each part's check.json can be merged later (merge)."""
     out.mkdir(parents=True, exist_ok=True)
+    webgl_choice.update(wanted=webgl, sandbox=sandbox)
     if live:
         fetch = lambda path: json.loads(urllib.request.urlopen(urllib.request.Request(live + path, headers={'Cache-Control': 'no-cache'}),
                                                                timeout=60).read())
@@ -2031,13 +2100,14 @@ def check(site, out, binary, sandbox=True, record=False, play_seconds=900, live=
         if os.environ.get('GITHUB_ACTIONS') and not ok:
             print(f'::error title=web check::{name} {json.dumps(detail)}'.replace('\n', ' '), flush=True)     # public run annotation
 
-    equivalence = 'equivalence' in parts and recording
+    legs = tuple(dict.fromkeys(leg for k in parts for leg in ({'equivalence': EQUIVALENCE_LEGS} | EQUIVALENCE_SHARDS).get(k, ())))
+    equivalence = bool(legs) and recording
     side_parts = [k for k in ('walk',) if touch and k in parts]
     # The side browser runs the equivalence session and then the touch journey and the touch walk (at most two browsers share a
     # runner with the main walk; CI runs each part on its own runner and merges them, --part and --merge).
     def side_work():
         if equivalence:
-            run_equivalence(url, play_release, binary, sandbox, out, play_seconds, record_check, metrics, frame_shell)
+            run_equivalence(url, play_release, binary, sandbox, out, play_seconds, record_check, metrics, frame_shell, legs)
         if 'walk' in side_parts:
             run_touch_walk(url, play_release, binary, sandbox, out, record_check, metrics)
     side = threading.Thread(target=side_work) if play_release and (equivalence or side_parts) else None
@@ -2064,7 +2134,8 @@ def check(site, out, binary, sandbox=True, record=False, play_seconds=900, live=
             server.shutdown()
     version = subprocess.run([binary, '--version'], capture_output=True, text=True).stdout.strip()
     report = {'result': 'PASS' if results and all(r['ok'] for r in results) else 'FAIL', 'browser': version,
-              'renderer': 'SwiftShader (software WebGL), headless', 'url': live or BASE, 'git_revision': release['git_revision'],
+              'renderer': '; '.join(f'{webgl_label(b)}, headless' for b in webgl_backend),
+              'url': live or BASE, 'git_revision': release['git_revision'],
               'release': release['release'], 'parts': list(parts), 'seconds': round(time.monotonic() - t0), 'metrics': metrics, 'checks': results}
     (out / 'check.json').write_text(json.dumps(report, indent=2) + '\n')
     if record and not live:
@@ -2083,7 +2154,7 @@ if __name__ == '__main__':
     parser.add_argument('--no-sandbox', action='store_true', help="disposable CI VMs whose AppArmor blocks Chrome's namespace sandbox")
     parser.add_argument('--record', action='store_true', help="write the results into the site's release.json (tests)")
     parser.add_argument('--play-seconds', type=int, default=900, help='time allowed for the browser walk check')
-    parser.add_argument('--part', action='append', choices=PARTS + tuple(MAIN_SHARDS) + OPTIONAL_PARTS,
+    parser.add_argument('--part', action='append', choices=PARTS + tuple(MAIN_SHARDS) + tuple(EQUIVALENCE_SHARDS) + OPTIONAL_PARTS,
                         help='run only this part (repeatable; default main, equivalence, walk; CI splits main into main-viewer and main-play); training: the systems proof and the '
                              'Deadship tutorial answered by real keys and touch; training-scripted: their scripted checks in the browser')
     parser.add_argument('--rotate', action='store_true', help='with training: also a phone that turns from landscape to portrait mid-run')
@@ -2091,6 +2162,8 @@ if __name__ == '__main__':
     parser.add_argument('--training', action='append', choices=[t[0] for t in TRAINING], help='with training or training-scripted: only these trainings')
     parser.add_argument('--frame-shell', type=Path, help='Chrome headless shell binary: run the equivalence part there with frames on demand '
                         '(begin-frame control) instead of in real time; same checks, same frames')
+    parser.add_argument('--webgl', choices=('auto', *WEBGL_SWITCHES), default=os.environ.get('WAYFARER_WEBGL', 'auto'),
+                        help='software WebGL backend (auto: the first of %s that draws WebGL 2)' % ', '.join(WEBGL_PREFERENCE))
     parser.add_argument('--merge', type=Path, nargs='+', metavar='DIR', help="merge these parts' check.json into --out (with --record, into the site)")
     args = parser.parse_args()
     if args.merge:
@@ -2099,11 +2172,11 @@ if __name__ == '__main__':
         report = check(args.site and args.site.resolve(), args.out.resolve(), args.chrome, sandbox=not args.no_sandbox, record=args.record,
                        play_seconds=args.play_seconds, live=args.live, recording=not args.no_recording, touch=not args.no_touch,
                        parts=tuple(args.part or PARTS), frame_shell=args.frame_shell and str(args.frame_shell.resolve()),
-                       training_names=args.training, rotate=args.rotate, desktop=tuple(int(v) for v in args.desktop.split('x')))
+                       training_names=args.training, rotate=args.rotate, desktop=tuple(int(v) for v in args.desktop.split('x')), webgl=args.webgl)
     print(report['result'], f"{sum(r['ok'] for r in report['checks'])}/{len(report['checks'])} checks")
     if os.environ.get('GITHUB_ACTIONS'):
         loads = {r['check']: r.get('seconds') for r in report['checks'] if 'seconds' in r}
         frame_rates = {k: (report['metrics'].get(k) or {}).get('raf') for k in ('viewer', 'play') if (report['metrics'].get(k) or {}).get('raf')}
-        print(f"::notice title=web check::{report['result']} {sum(r['ok'] for r in report['checks'])}/{len(report['checks'])}; {report['browser']}; "
+        print(f"::notice title=web check::{report['result']} {sum(r['ok'] for r in report['checks'])}/{len(report['checks'])}; {report['browser']}; {report['renderer']}; "
               f"load s {loads}; frames/s {frame_rates}")
     sys.exit(report['result'] != 'PASS')

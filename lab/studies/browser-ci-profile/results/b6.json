@@ -1,0 +1,224 @@
+{
+ "issue": 147,
+ "evidence": "CI = GitHub ubuntu-24.04 runners (Google Chrome 158); LOCAL-CI as noted. Software rendering only: relative, never device performance.",
+ "before_runs": {
+  "50281810002": {
+   "branch": "main",
+   "sha": "88672d8",
+   "build_s": 651.0,
+   "parts_s": {
+    "main-viewer": 742.0,
+    "equivalence": 598.0,
+    "walk": 742.0,
+    "main-play": 580.0
+   },
+   "browser_stage_s": 743.0,
+   "record_s": 46.0,
+   "push_to_recorded_s": 1490.0,
+   "browser_runner_min": 44.4,
+   "live_stage_s": 688.0,
+   "push_to_live_s": 1517.0
+  },
+  "50278424222": {
+   "branch": "claude/project-thread-k45uql",
+   "sha": "2e902d3",
+   "build_s": 560.0,
+   "parts_s": {
+    "equivalence": 559.0,
+    "main-viewer": 429.0,
+    "main-play": 574.0,
+    "walk": 635.0
+   },
+   "browser_stage_s": 635.0,
+   "record_s": 45.0,
+   "push_to_recorded_s": 1251.0,
+   "browser_runner_min": 36.6
+  },
+  "50273197736": {
+   "branch": "claude/project-thread-k45uql",
+   "sha": "e3f578b",
+   "build_s": 554.0,
+   "parts_s": {
+    "equivalence": 546.0,
+    "main-play": 557.0,
+    "main-viewer": 564.0,
+    "walk": 479.0
+   },
+   "browser_stage_s": 565.0,
+   "record_s": 27.0,
+   "push_to_recorded_s": 1157.0,
+   "browser_runner_min": 35.8
+  },
+  "50271946558": {
+   "branch": "claude/124-adaptive-quality",
+   "sha": "4ff7bde",
+   "build_s": 704.0,
+   "parts_s": {
+    "walk": 1517.0,
+    "main-play": 783.0,
+    "main-viewer": 1000.0,
+    "equivalence": 366.0
+   },
+   "browser_stage_s": 1517.0,
+   "record_s": 26.0,
+   "push_to_recorded_s": 2255.0,
+   "browser_runner_min": 61.1
+  },
+  "50269013330": {
+   "branch": "claude/project-thread-k45uql",
+   "sha": "876edb5",
+   "build_s": 557.0,
+   "parts_s": {
+    "main-play": 880.0,
+    "main-viewer": 625.0,
+    "walk": 653.0,
+    "equivalence": 641.0
+   },
+   "browser_stage_s": 881.0,
+   "record_s": 27.0,
+   "push_to_recorded_s": 1472.0,
+   "browser_runner_min": 46.6
+  }
+ },
+ "after_runs": {
+  "50308306173": {
+   "branch": "claude/147-ci-critical-path",
+   "sha": "af5d8ab",
+   "build_s": 657.0,
+   "parts_s": {
+    "main-play": 633.0,
+    "walk": 590.0,
+    "main-viewer": 632.0,
+    "equivalence": 508.0
+   },
+   "browser_stage_s": 633.0,
+   "record_s": 22.0,
+   "push_to_recorded_s": 1319.0,
+   "browser_runner_min": 39.4,
+   "what": "af5d8ab, Mesa not on the runner: SwiftShader fallback"
+  },
+  "50312011556": {
+   "branch": "claude/147-ci-critical-path",
+   "sha": "ee1ede5",
+   "build_s": 756.0,
+   "parts_s": {
+    "main-viewer": 440.0,
+    "equivalence": 432.0,
+    "walk": 677.0,
+    "main-play": 715.0
+   },
+   "browser_stage_s": 721.0,
+   "record_s": 30.0,
+   "push_to_recorded_s": 1556.0,
+   "browser_runner_min": 37.7,
+   "what": "ee1ede5, Mesa EGL installed, no libEGL: SwiftShader fallback"
+  },
+  "50317498247": {
+   "branch": "claude/147-ci-critical-path",
+   "sha": "cf9a2f6",
+   "build_s": 466.0,
+   "parts_s": {
+    "main-viewer": 197.0,
+    "walk": 339.0,
+    "main-play": 268.0,
+    "equivalence": 613.0
+   },
+   "browser_stage_s": 613.0,
+   "record_s": 26.0,
+   "push_to_recorded_s": 1114.0,
+   "browser_runner_min": 23.6,
+   "what": "cf9a2f6, lavapipe, four parts"
+  },
+  "50321118954": {
+   "branch": "claude/147-ci-critical-path",
+   "sha": "d9a97f5",
+   "build_s": 603.0,
+   "parts_s": {
+    "main-play": 277.0,
+    "main-viewer": 354.0,
+    "walk": 297.0,
+    "equivalence": 588.0
+   },
+   "browser_stage_s": 588.0,
+   "record_s": 36.0,
+   "push_to_recorded_s": 1234.0,
+   "browser_runner_min": 25.3,
+   "what": "d9a97f5, lavapipe, four parts, review pages after the viewer"
+  },
+  "50328423357": {
+   "branch": "claude/147-ci-critical-path",
+   "sha": "b557982",
+   "build_s": 446.0,
+   "parts_s": {
+    "main-viewer": 408.0,
+    "equivalence-walk": 275.0,
+    "equivalence-eva": 208.0,
+    "main-play": 230.0,
+    "walk": 319.0
+   },
+   "browser_stage_s": 408.0,
+   "record_s": 30.0,
+   "push_to_recorded_s": 892.0,
+   "browser_runner_min": 24.0,
+   "what": "b557982, lavapipe, five parts (equivalence split)"
+  },
+  "50332038152": {
+   "branch": "claude/147-ci-critical-path",
+   "sha": "2e87b60",
+   "build_s": 559.0,
+   "parts_s": {
+    "main-viewer": 221.0,
+    "equivalence-eva": 287.0,
+    "main-play": 287.0,
+    "equivalence-walk": 317.0,
+    "walk": 359.0
+   },
+   "browser_stage_s": 359.0,
+   "record_s": 30.0,
+   "push_to_recorded_s": 955.0,
+   "browser_runner_min": 24.5,
+   "what": "2e87b60, lavapipe, five parts, review pages beside EVA equivalence (final)"
+  }
+ },
+ "local": {
+  "class": "LOCAL-CI: this container, Chromium 1243 run directly with CI switches, one run each, site built from main 9ae6ccd with CI commands",
+  "parts_s": {
+   "main-play": {
+    "lavapipe_or_llvmpipe": 207,
+    "swiftshader": 508,
+    "checks": "40/40 both"
+   },
+   "walk": {
+    "lavapipe_or_llvmpipe": 238,
+    "swiftshader": 609,
+    "checks": "22/22 both"
+   },
+   "main-viewer (viewer only)": {
+    "lavapipe_or_llvmpipe": 152,
+    "swiftshader": 516,
+    "checks": "37/37 both"
+   },
+   "equivalence-eva (frames on demand)": {
+    "lavapipe": 239,
+    "checks": "1/1"
+   },
+   "equivalence-walk (frames on demand)": {
+    "lavapipe": 369,
+    "checks": "3/3"
+   }
+  },
+  "note": "local main-play/walk/main-viewer ran on ANGLE gl-egl llvmpipe; probe page frame rate lavapipe 1.32, llvmpipe 1.25, SwiftShader 0.58 frames/s"
+ },
+ "regressions_local": {
+  "touch blocked on the game canvas (walk)": {
+   "result": "FAIL touch walk: welcome completed by a tap",
+   "seconds": 118,
+   "same_first_check_as_b4": true
+  },
+  "Arrow Up swallowed before the game (main-play)": {
+   "result": "FAIL 8 of 40, first: controls: the setup takes the chosen keys and closes",
+   "seconds": 593,
+   "same_first_check_as_b4": true
+  }
+ }
+}

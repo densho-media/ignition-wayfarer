@@ -216,11 +216,12 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-  # The browser check in four parts, each on its own runner against the same site (software WebGL is CPU-bound, so the parts no
-  # longer share one runner): the main visitor walk in two halves (main-viewer: start, viewer, phone, review pages; main-play: start,
-  # both experiences and the switching chain, 22 min on one runner), browser-vs-native equivalence, the touch walk. Equivalence runs in the pinned
-  # headless shell with frames on demand (web_check.py --frame-shell): the walk and EVA Operations checks on the same 1/60 s frames
-  # in about 5 min instead of 46 min in real time.
+  # The browser check in five parts, each on its own runner against the same site (software WebGL is CPU-bound, so the parts no
+  # longer share one runner): the main visitor walk in two halves (main-viewer: start, viewer; main-play: start, both experiences, the
+  # switching chain and the phone viewer), browser-vs-native equivalence in two halves (equivalence-walk: the walk, worker route and
+  # inspection checks; equivalence-eva: EVA Operations, with the review pages beside it), the touch walk. Real-time parts draw on Mesa lavapipe, about
+  # twice as fast as SwiftShader (#147). Equivalence runs in the pinned headless shell with frames on demand (web_check.py --frame-shell):
+  # the same checks on the same 1/60 s frames, about ten times sooner than in real time.
   browser-check:
     name: Browser check (${{ matrix.part }})
     needs: [build]
@@ -229,7 +230,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [main-viewer, main-play, equivalence, walk]
+        part: [main-viewer, main-play, equivalence-walk, equivalence-eva, walk]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
       - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c  # v8.0.1
@@ -237,14 +238,14 @@ jobs:
           name: wayfarer-web-site-unchecked
           path: _site
       - name: Chrome headless shell (cached unpacked; the zip is SHA-256 checked when the cache is filled)
-        if: matrix.part == 'equivalence'
+        if: startsWith(matrix.part, 'equivalence')
         id: shell
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
         with:
           path: ~/chrome-headless-shell-${{ env.HEADLESS_SHELL_VERSION }}
           key: chrome-headless-shell-${{ env.HEADLESS_SHELL_VERSION }}-${{ env.HEADLESS_SHELL_SHA256 }}
       - name: Install Chrome headless shell ${{ env.HEADLESS_SHELL_VERSION }} (SHA-256 pinned)
-        if: matrix.part == 'equivalence'
+        if: startsWith(matrix.part, 'equivalence')
         env:
           CACHED: ${{ steps.shell.outputs.cache-hit }}
         run: |
@@ -259,6 +260,8 @@ jobs:
           shell=$dir/chrome-headless-shell-linux64/chrome-headless-shell
           "$shell" --version
           echo "FRAME_SHELL_ARGS=--frame-shell $shell" >> "$GITHUB_ENV"
+      - name: Mesa lavapipe (Vulkan on llvmpipe; software WebGL in real time on the runner's cores, web_check.py falls back to SwiftShader without it)
+        run: sudo apt-get install -y -qq --no-install-recommends mesa-vulkan-drivers || { sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends mesa-vulkan-drivers; }
       - name: Browser check, ${{ matrix.part }} (headless Chrome, served under /ignition-wayfarer/)
         run: python3 tools/web_check.py _site --part ${{ matrix.part }} --out web-check-${{ matrix.part }} --chrome google-chrome --no-sandbox $FRAME_SHELL_ARGS   # ubuntu-24.04 AppArmor blocks Chrome's sandbox; local content only
       - name: Upload this part's results and screenshots
@@ -289,7 +292,7 @@ jobs:
       - name: Merge the parts into release.json (a missing part fails)
         run: |
           python3 tools/web_check.py _site --merge parts/wayfarer-web-check-main-viewer parts/wayfarer-web-check-main-play \
-            parts/wayfarer-web-check-equivalence \
+            parts/wayfarer-web-check-equivalence-walk parts/wayfarer-web-check-equivalence-eva \
             parts/wayfarer-web-check-walk --out web-check --record
 
       - name: Report
@@ -444,6 +447,8 @@ jobs:
         part: [main-viewer, main-play, walk]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - name: Mesa lavapipe (Vulkan on llvmpipe; software WebGL in real time on the runner's cores, web_check.py falls back to SwiftShader without it)
+        run: sudo apt-get install -y -qq --no-install-recommends mesa-vulkan-drivers || { sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends mesa-vulkan-drivers; }
       - name: Browser check against the live site, ${{ matrix.part }}
         run: python3 tools/web_check.py --live https://densho-media.github.io/ignition-wayfarer/ --part ${{ matrix.part }} --out live-check-${{ matrix.part }} --chrome google-chrome --no-sandbox --no-recording
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
