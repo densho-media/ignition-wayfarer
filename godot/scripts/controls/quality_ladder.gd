@@ -1,7 +1,8 @@
 class_name WfQualityLadder
 extends RefCounted
 ## #124 adaptive graphics quality: the rungs of 3-D quality a device can take and the frame-time rule that moves between them.
-## Rendering only: a rung sets the 3-D render scale and the mesh LOD threshold, never geometry, materials, IDs or simulation input.
+## Rendering only: a rung sets the 3-D render scale, the mesh LOD threshold and ambient occlusion, never geometry, materials, IDs or
+## simulation input.
 ## Rung 0 is the best; each later rung costs fewer pixels or primitives. The rule (lab/studies/runtime-decision section 6) judges
 ## fixed windows of frame times by their 95th percentile: two slow windows in a row step down one rung, two fast windows in a row
 ## step up one rung. A rung that turned out slow right after a step up is barred for a back-off that doubles each time, so a device
@@ -30,10 +31,10 @@ var barred_until_s := {}
 var barred_for_s := {}
 var steps: Array = []
 
-## The rungs between a top render scale and a floor: full detail, then the reduced LOD threshold at the top scale, then the scale in
-## SCALE_STEP ratios down to the floor (the floor always the last rung).
+## The rungs between a top render scale and a floor: full detail with screen-space ambient occlusion (#148), then the reduced LOD
+## threshold at the top scale without it, then the scale in SCALE_STEP ratios down to the floor (the floor always the last rung).
 static func rungs_between(top_scale: float, floor_scale: float) -> Array:
-	var out := [{"scale": top_scale, "lod_px": LOD_FULL_PX}, {"scale": top_scale, "lod_px": LOD_REDUCED_PX}]
+	var out := [{"scale": top_scale, "lod_px": LOD_FULL_PX, "ambient_occlusion": true}, {"scale": top_scale, "lod_px": LOD_REDUCED_PX}]
 	var s := top_scale * SCALE_STEP
 	while s > floor_scale + 1e-3:
 		out.append({"scale": s, "lod_px": LOD_REDUCED_PX})

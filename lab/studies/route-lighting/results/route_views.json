@@ -1,0 +1,758 @@
+{
+ "before": {
+  "high": {
+   "fails": [],
+   "views": [
+    {
+     "camera": [
+      63.28,
+      -0.22,
+      26.39
+     ],
+     "draw_calls": 468,
+     "frame_ms_p50": 353.53,
+     "frame_ms_p95": 468.3,
+     "lamps_on": 16,
+     "physics_frame": 240,
+     "primitives": 285274,
+     "quality": {
+      "lod_px": 1.0,
+      "mode": "high",
+      "p95_ms": 0.0,
+      "pinned": true,
+      "rung": 0,
+      "rungs": 1,
+      "scale": 1.0,
+      "setting": "high",
+      "steps": []
+     },
+     "video_mem_mb": 104.7,
+     "view": "1_deck",
+     "luma": {
+      "mean": 137.7,
+      "stddev": 46.3
+     }
+    },
+    {
+     "camera": [
+      64.06,
+      -11.9,
+      -0.48
+     ],
+     "draw_calls": 424,
+     "frame_ms_p50": 307.16,
+     "frame_ms_p95": 369.62,
+     "lamps_on": 16,
+     "physics_frame": 2274,
+     "primitives": 293504,
+     "quality": {
+      "lod_px": 1.0,
+      "mode": "high",
+      "p95_ms": 0.0,
+      "pinned": true,
+      "rung": 0,
+      "rungs": 1,
+      "scale": 1.0,
+      "setting": "high",
+      "steps": []
+     },
+     "video_mem_mb": 104.7,
+     "view": "2_crew_tube",
+     "luma": {
+      "mean": 140.9,
+      "stddev": 44.1
+     }
+    },
+    {
+     "camera": [
+      61.61,
+      0.65,
+      1.42
+     ],
+     "draw_calls": 705,
+     "frame_ms_p50": 400.64,
+     "frame_ms_p95": 453.13,
+     "lamps_on": 16,
+     "physics_frame": 5823,
+     "primitives": 356600,
+     "quality": {
+      "lod_px": 1.0,
+      "mode": "high",
+      "p95_ms": 0.0,
+      "pinned": true,
+      "rung": 0,
+      "rungs": 1,
+      "scale": 1.0,
+      "setting": "high",
+      "steps": []
+     },
+     "video_mem_mb": 104.7,
+     "view": "3_transfer_drum",
+     "luma": {
+      "mean": 143.4,
+      "stddev": 48.2
+     }
+    },
+    {
+     "camera": [
+      60.78,
+      0.0,
+      0.26
+     ],
+     "draw_calls": 1974,
+     "frame_ms_p50": 822.68,
+     "frame_ms_p95": 921.57,
+     "lamps_on": 16,
+     "physics_frame": 7069,
+     "primitives": 640139,
+     "quality": {
+      "lod_px": 1.0,
+      "mode": "high",
+      "p95_ms": 0.0,
+      "pinned": true,
+      "rung": 0,
+      "rungs": 1,
+      "scale": 1.0,
+      "setting": "high",
+      "steps": []
+     },
+     "video_mem_mb": 104.7,
+     "view": "4_trunk_port",
+     "luma": {
+      "mean": 109.5,
+      "stddev": 49.1
+     }
+    },
+    {
+     "camera": [
+      70.45,
+      0.0,
+      0.27
+     ],
+     "draw_calls": 1561,
+     "frame_ms_p50": 804.84,
+     "frame_ms_p95": 892.99,
+     "lamps_on": 16,
+     "physics_frame": 8956,
+     "primitives": 544809,
+     "quality": {
+      "lod_px": 1.0,
+      "mode": "high",
+      "p95_ms": 0.0,
+      "pinned": true,
+      "rung": 0,
+      "rungs": 1,
+      "scale": 1.0,
+      "setting": "high",
+      "steps": []
+     },
+     "video_mem_mb": 104.7,
+     "view": "5_trunk_handholds",
+     "luma": {
+      "mean": 140.1,
+      "stddev": 42.2
+     }
+    },
+    {
+     "camera": [
+      76.0,
+      -0.38,
+      0.54
+     ],
+     "draw_calls": 493,
+     "frame_ms_p50": 467.48,
+     "frame_ms_p95": 542.81,
+     "lamps_on": 16,
+     "physics_frame": 10147,
+     "primitives": 407024,
+     "quality": {
+      "lod_px": 1.0,
+      "mode": "high",
+      "p95_ms": 0.0,
+      "pinned": true,
+      "rung": 0,
+      "rungs": 1,
+      "scale": 1.0,
+      "setting": "high",
+      "steps": []
+     },
+     "video_mem_mb": 104.7,
+     "view": "6_work_station",
+     "luma": {
+      "mean": 137.7,
+      "stddev": 50.8
+     }
+    }
+   ]
+  },
+  "low": {
+   "fails": [],
+   "views": [
+    {
+     "camera": [
+      63.28,
+      -0.22,
+      26.39
+     ],
+     "draw_calls": 468,
+     "frame_ms_p50": 205.7,
+     "frame_ms_p95": 252.37,
+     "lamps_on": 16,
+     "physics_frame": 240,
+     "primitives": 251960,
+     "quality": {
+      "lod_px": 4.0,
+      "mode": "low",
+      "p95_ms": 0.0,
+      "pinned": true,
+      "rung": 0,
+      "rungs": 1,
+      "scale": 0.75,
+      "setting": "low",
+      "steps": []
+     },
+     "video_mem_mb": 96.4,
+     "view": "1_deck",
+     "luma": {
+      "mean": 137.7,
+      "stddev": 46.1
+     }
+    },
+    {
+     "camera": [
+      64.06,
+      -11.9,
+      -0.48
+     ],
+     "draw_calls": 424,
+     "frame_ms_p50": 193.34,
+     "frame_ms_p95": 217.94,
+     "lamps_on": 16,
+     "physics_frame": 2274,
+     "primitives": 266272,
+     "quality": {
+      "lod_px": 4.0,
+      "mode": "low",
+      "p95_ms": 0.0,
+      "pinned": true,
+      "rung": 0,
+      "rungs": 1,
+      "scale": 0.75,
+      "setting": "low",
+      "steps": []
+     },
+     "video_mem_mb": 96.4,
+     "view": "2_crew_tube",
+     "luma": {
+      "mean": 140.8,
+      "stddev": 43.2
+     }
+    },
+    {
+     "camera": [
+      61.61,
+      0.65,
+      1.42
+     ],
+     "draw_calls": 705,
+     "frame_ms_p50": 236.51,
+     "frame_ms_p95": 264.94,
+     "lamps_on": 16,
+     "physics_frame": 5823,
+     "primitives": 321369,
+     "quality": {
+      "lod_px": 4.0,
+      "mode": "low",
+      "p95_ms": 0.0,
+      "pinned": true,
+      "rung": 0,
+      "rungs": 1,
+      "scale": 0.75,
+      "setting": "low",
+      "steps": []
+     },
+     "video_mem_mb": 96.4,
+     "view": "3_transfer_drum",
+     "luma": {
+      "mean": 143.3,
+      "stddev": 47.7
+     }
+    },
+    {
+     "camera": [
+      60.78,
+      0.0,
+      0.26
+     ],
+     "draw_calls": 1974,
+     "frame_ms_p50": 486.67,
+     "frame_ms_p95": 511.67,
+     "lamps_on": 16,
+     "physics_frame": 7069,
+     "primitives": 563764,
+     "quality": {
+      "lod_px": 4.0,
+      "mode": "low",
+      "p95_ms": 0.0,
+      "pinned": true,
+      "rung": 0,
+      "rungs": 1,
+      "scale": 0.75,
+      "setting": "low",
+      "steps": []
+     },
+     "video_mem_mb": 96.4,
+     "view": "4_trunk_port",
+     "luma": {
+      "mean": 109.2,
+      "stddev": 48.2
+     }
+    },
+    {
+     "camera": [
+      70.45,
+      0.0,
+      0.27
+     ],
+     "draw_calls": 1561,
+     "frame_ms_p50": 496.63,
+     "frame_ms_p95": 575.53,
+     "lamps_on": 16,
+     "physics_frame": 8956,
+     "primitives": 481186,
+     "quality": {
+      "lod_px": 4.0,
+      "mode": "low",
+      "p95_ms": 0.0,
+      "pinned": true,
+      "rung": 0,
+      "rungs": 1,
+      "scale": 0.75,
+      "setting": "low",
+      "steps": []
+     },
+     "video_mem_mb": 96.4,
+     "view": "5_trunk_handholds",
+     "luma": {
+      "mean": 140.3,
+      "stddev": 41.8
+     }
+    },
+    {
+     "camera": [
+      76.0,
+      -0.38,
+      0.54
+     ],
+     "draw_calls": 493,
+     "frame_ms_p50": 304.2,
+     "frame_ms_p95": 355.56,
+     "lamps_on": 16,
+     "physics_frame": 10147,
+     "primitives": 380466,
+     "quality": {
+      "lod_px": 4.0,
+      "mode": "low",
+      "p95_ms": 0.0,
+      "pinned": true,
+      "rung": 0,
+      "rungs": 1,
+      "scale": 0.75,
+      "setting": "low",
+      "steps": []
+     },
+     "video_mem_mb": 96.4,
+     "view": "6_work_station",
+     "luma": {
+      "mean": 137.4,
+      "stddev": 49.8
+     }
+    }
+   ]
+  }
+ },
+ "after": {
+  "high": {
+   "fails": [],
+   "views": [
+    {
+     "camera": [
+      63.28,
+      -0.22,
+      26.39
+     ],
+     "draw_calls": 468,
+     "frame_ms_p50": 330.99,
+     "frame_ms_p95": 412.07,
+     "lamps_on": 8,
+     "physics_frame": 240,
+     "primitives": 285274,
+     "quality": {
+      "ambient_occlusion": true,
+      "lod_px": 1.0,
+      "mode": "high",
+      "p95_ms": 0.0,
+      "pinned": true,
+      "rung": 0,
+      "rungs": 1,
+      "scale": 1.0,
+      "setting": "high",
+      "steps": []
+     },
+     "video_mem_mb": 113.3,
+     "view": "1_deck",
+     "luma": {
+      "mean": 127.2,
+      "stddev": 45.6
+     }
+    },
+    {
+     "camera": [
+      64.06,
+      -11.9,
+      -0.48
+     ],
+     "draw_calls": 424,
+     "frame_ms_p50": 300.49,
+     "frame_ms_p95": 352.28,
+     "lamps_on": 8,
+     "physics_frame": 2274,
+     "primitives": 293504,
+     "quality": {
+      "ambient_occlusion": true,
+      "lod_px": 1.0,
+      "mode": "high",
+      "p95_ms": 0.0,
+      "pinned": true,
+      "rung": 0,
+      "rungs": 1,
+      "scale": 1.0,
+      "setting": "high",
+      "steps": []
+     },
+     "video_mem_mb": 113.3,
+     "view": "2_crew_tube",
+     "luma": {
+      "mean": 126.3,
+      "stddev": 42.0
+     }
+    },
+    {
+     "camera": [
+      61.61,
+      0.65,
+      1.42
+     ],
+     "draw_calls": 705,
+     "frame_ms_p50": 356.32,
+     "frame_ms_p95": 420.04,
+     "lamps_on": 8,
+     "physics_frame": 5823,
+     "primitives": 356600,
+     "quality": {
+      "ambient_occlusion": true,
+      "lod_px": 1.0,
+      "mode": "high",
+      "p95_ms": 0.0,
+      "pinned": true,
+      "rung": 0,
+      "rungs": 1,
+      "scale": 1.0,
+      "setting": "high",
+      "steps": []
+     },
+     "video_mem_mb": 113.3,
+     "view": "3_transfer_drum",
+     "luma": {
+      "mean": 144.3,
+      "stddev": 43.5
+     }
+    },
+    {
+     "camera": [
+      60.78,
+      0.0,
+      0.26
+     ],
+     "draw_calls": 1974,
+     "frame_ms_p50": 724.14,
+     "frame_ms_p95": 840.95,
+     "lamps_on": 8,
+     "physics_frame": 7069,
+     "primitives": 640139,
+     "quality": {
+      "ambient_occlusion": true,
+      "lod_px": 1.0,
+      "mode": "high",
+      "p95_ms": 0.0,
+      "pinned": true,
+      "rung": 0,
+      "rungs": 1,
+      "scale": 1.0,
+      "setting": "high",
+      "steps": []
+     },
+     "video_mem_mb": 113.3,
+     "view": "4_trunk_port",
+     "luma": {
+      "mean": 138.7,
+      "stddev": 44.9
+     }
+    },
+    {
+     "camera": [
+      70.45,
+      0.0,
+      0.27
+     ],
+     "draw_calls": 1561,
+     "frame_ms_p50": 707.01,
+     "frame_ms_p95": 867.27,
+     "lamps_on": 8,
+     "physics_frame": 8956,
+     "primitives": 544809,
+     "quality": {
+      "ambient_occlusion": true,
+      "lod_px": 1.0,
+      "mode": "high",
+      "p95_ms": 0.0,
+      "pinned": true,
+      "rung": 0,
+      "rungs": 1,
+      "scale": 1.0,
+      "setting": "high",
+      "steps": []
+     },
+     "video_mem_mb": 113.3,
+     "view": "5_trunk_handholds",
+     "luma": {
+      "mean": 130.7,
+      "stddev": 42.6
+     }
+    },
+    {
+     "camera": [
+      76.0,
+      -0.38,
+      0.54
+     ],
+     "draw_calls": 493,
+     "frame_ms_p50": 434.74,
+     "frame_ms_p95": 517.21,
+     "lamps_on": 8,
+     "physics_frame": 10147,
+     "primitives": 407024,
+     "quality": {
+      "ambient_occlusion": true,
+      "lod_px": 1.0,
+      "mode": "high",
+      "p95_ms": 0.0,
+      "pinned": true,
+      "rung": 0,
+      "rungs": 1,
+      "scale": 1.0,
+      "setting": "high",
+      "steps": []
+     },
+     "video_mem_mb": 113.3,
+     "view": "6_work_station",
+     "luma": {
+      "mean": 126.9,
+      "stddev": 51.6
+     }
+    }
+   ]
+  },
+  "low": {
+   "fails": [],
+   "views": [
+    {
+     "camera": [
+      63.28,
+      -0.22,
+      26.39
+     ],
+     "draw_calls": 468,
+     "frame_ms_p50": 195.33,
+     "frame_ms_p95": 242.08,
+     "lamps_on": 8,
+     "physics_frame": 240,
+     "primitives": 251960,
+     "quality": {
+      "ambient_occlusion": false,
+      "lod_px": 4.0,
+      "mode": "low",
+      "p95_ms": 0.0,
+      "pinned": true,
+      "rung": 0,
+      "rungs": 1,
+      "scale": 0.75,
+      "setting": "low",
+      "steps": []
+     },
+     "video_mem_mb": 96.4,
+     "view": "1_deck",
+     "luma": {
+      "mean": 127.6,
+      "stddev": 45.3
+     }
+    },
+    {
+     "camera": [
+      64.06,
+      -11.9,
+      -0.48
+     ],
+     "draw_calls": 424,
+     "frame_ms_p50": 184.44,
+     "frame_ms_p95": 220.04,
+     "lamps_on": 8,
+     "physics_frame": 2274,
+     "primitives": 266272,
+     "quality": {
+      "ambient_occlusion": false,
+      "lod_px": 4.0,
+      "mode": "low",
+      "p95_ms": 0.0,
+      "pinned": true,
+      "rung": 0,
+      "rungs": 1,
+      "scale": 0.75,
+      "setting": "low",
+      "steps": []
+     },
+     "video_mem_mb": 96.4,
+     "view": "2_crew_tube",
+     "luma": {
+      "mean": 126.9,
+      "stddev": 41.3
+     }
+    },
+    {
+     "camera": [
+      61.61,
+      0.65,
+      1.42
+     ],
+     "draw_calls": 705,
+     "frame_ms_p50": 249.78,
+     "frame_ms_p95": 296.84,
+     "lamps_on": 8,
+     "physics_frame": 5823,
+     "primitives": 321369,
+     "quality": {
+      "ambient_occlusion": false,
+      "lod_px": 4.0,
+      "mode": "low",
+      "p95_ms": 0.0,
+      "pinned": true,
+      "rung": 0,
+      "rungs": 1,
+      "scale": 0.75,
+      "setting": "low",
+      "steps": []
+     },
+     "video_mem_mb": 96.4,
+     "view": "3_transfer_drum",
+     "luma": {
+      "mean": 144.8,
+      "stddev": 43.3
+     }
+    },
+    {
+     "camera": [
+      60.78,
+      0.0,
+      0.26
+     ],
+     "draw_calls": 1974,
+     "frame_ms_p50": 474.02,
+     "frame_ms_p95": 528.79,
+     "lamps_on": 8,
+     "physics_frame": 7069,
+     "primitives": 563764,
+     "quality": {
+      "ambient_occlusion": false,
+      "lod_px": 4.0,
+      "mode": "low",
+      "p95_ms": 0.0,
+      "pinned": true,
+      "rung": 0,
+      "rungs": 1,
+      "scale": 0.75,
+      "setting": "low",
+      "steps": []
+     },
+     "video_mem_mb": 96.4,
+     "view": "4_trunk_port",
+     "luma": {
+      "mean": 139.5,
+      "stddev": 44.5
+     }
+    },
+    {
+     "camera": [
+      70.45,
+      0.0,
+      0.27
+     ],
+     "draw_calls": 1561,
+     "frame_ms_p50": 505.91,
+     "frame_ms_p95": 592.82,
+     "lamps_on": 8,
+     "physics_frame": 8956,
+     "primitives": 481186,
+     "quality": {
+      "ambient_occlusion": false,
+      "lod_px": 4.0,
+      "mode": "low",
+      "p95_ms": 0.0,
+      "pinned": true,
+      "rung": 0,
+      "rungs": 1,
+      "scale": 0.75,
+      "setting": "low",
+      "steps": []
+     },
+     "video_mem_mb": 96.4,
+     "view": "5_trunk_handholds",
+     "luma": {
+      "mean": 131.5,
+      "stddev": 42.3
+     }
+    },
+    {
+     "camera": [
+      76.0,
+      -0.38,
+      0.54
+     ],
+     "draw_calls": 493,
+     "frame_ms_p50": 290.45,
+     "frame_ms_p95": 313.12,
+     "lamps_on": 8,
+     "physics_frame": 10147,
+     "primitives": 380466,
+     "quality": {
+      "ambient_occlusion": false,
+      "lod_px": 4.0,
+      "mode": "low",
+      "p95_ms": 0.0,
+      "pinned": true,
+      "rung": 0,
+      "rungs": 1,
+      "scale": 0.75,
+      "setting": "low",
+      "steps": []
+     },
+     "video_mem_mb": 96.4,
+     "view": "6_work_station",
+     "luma": {
+      "mean": 128.1,
+      "stddev": 51.4
+     }
+    }
+   ]
+  }
+ }
+}

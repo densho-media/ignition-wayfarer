@@ -90,6 +90,10 @@ var log: Array = []
 var visits := {"RING_A": {}, "RING_B": {}}
 var progress := {}                # ring -> {boarded, entered, bins: PackedByteArray, circuit, back_in_ring, returned}
 const BINS := 72
+const EXTERIOR_LAYER := 1 << 1
+const LAMPS_ON := 8              # #148: Compatibility lights at most 8 omni lights per mesh; more lamps on leave a near wall lit by far ones
+const AMBIENT_FILL := 0.14       # #148 PROTOTYPE display: the flat fill under the lamps
+const HEADLAMP_ENERGY := 0.3     # #148 PROTOTYPE display: the view's own soft light
 
 # HUD
 var layer := CanvasLayer.new()
@@ -556,7 +560,7 @@ func _spawn() -> void:
 	camera.far = 2000.0
 	camera.current = true
 	lamp.omni_range = 9.0
-	lamp.light_energy = 0.35
+	lamp.light_energy = HEADLAMP_ENERGY
 	camera.add_child(lamp)
 	_character()
 	view_root.add_child(body_vis)
@@ -1934,8 +1938,9 @@ func _environment(by_name: Dictionary) -> void:
 	env.background_color = Color("05080d")
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.ambient_light_color = Color("b6c8dc")
-	env.ambient_light_energy = 0.18
+	env.ambient_light_energy = AMBIENT_FILL
 	env.tonemap_mode = Environment.TONE_MAPPER_AGX
+	WfInput.quality.ambient_occlusion_on(env)
 	add_child(world_env)
 	# FUT-003 (boarding.gd): each emitting surface of a light class carries a point light; only the nearest are on
 	for record in manifest["nodes"]:
@@ -1955,7 +1960,20 @@ func _environment(by_name: Dictionary) -> void:
 	var sun := DirectionalLight3D.new()                # a dim inspection key light on the exterior (display only, no sourced sun)
 	sun.rotation = Vector3(-0.6, 0.8, 0.0)
 	sun.light_energy = 0.35
+	sun.light_cull_mask = EXTERIOR_LAYER
 	add_child(sun)
+	_exterior_on_own_layer()
+
+## #148: the key light is a display light for the hull, so only the exterior and shell meshes take it; inside the pressure hull the
+## lamps and the fill alone model the space.
+func _exterior_on_own_layer() -> void:
+	var outside := {}
+	for record in manifest["nodes"]:
+		if str(record.get("zone", "")) in ["EXTERIOR", "SHELL"]:
+			outside[record["node"]] = true
+	for mesh in ship.find_children("WF_*", "GeometryInstance3D", true, false):
+		if outside.has(str(mesh.name).get_slice(".", 0)):
+			mesh.layers = EXTERIOR_LAYER
 
 var _lamp_t := 0.0
 func _update_lamps() -> void:
@@ -1971,7 +1989,7 @@ func _update_lamps() -> void:
 		if d < 14.0:
 			near.append([d, l])
 	near.sort_custom(func(a, b): return a[0] < b[0])
-	for i in range(mini(near.size(), 16)):
+	for i in range(mini(near.size(), LAMPS_ON)):
 		near[i][1].visible = true
 
 # ---- HUD ---------------------------------------------------------------------------------------------------------------------------------------
