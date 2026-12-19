@@ -8,7 +8,8 @@ Per profile, cold and repeat: the ship loads with every exported mesh node and t
 its own triangle range), within the 5 MB wire budget,
 without any Godot, EVA or Draco file; one finger (or the mouse) turns, two fingers (or the wheel) zoom, the keys turn, zoom and reset;
 a still view draws nothing. Then the three ways on (Walk inside, Go outside, Full 3D viewer with the pose carried), the Explore tab from
-another page, and the fallback without WebGL. Writes check.json and a screenshot per profile.
+another page, and the fallback without WebGL. Last the Overview's entry (#149): Explore the ship opens First look by tap and by Enter,
+nothing loads before the choice, Back and Forward work, and Ship 3D and the direct viewer/ link still open the full viewer. Writes check.json and a screenshot per profile.
 """
 import argparse
 import functools
@@ -264,6 +265,46 @@ def check_without_webgl(chrome, traffic, url, record, out):
     page.screenshot(out / 'phone_no_webgl.png')
 
 
+def check_overview_entry(chrome, traffic, url, record, out):
+    page = Page(chrome)
+    emulate(page, PROFILES['phone'])
+    mark = traffic.mark()
+    page.send('Page.navigate', {'url': url})
+    page.wait("document.readyState === 'complete' && !!document.getElementById('go-explore')", 60)
+    early = [u for u, _, _, _ in traffic.since(mark)[0] if '/explore/' in u or any(h in u for h in GODOT_OR_EVA)]
+    record('overview: nothing of First look or an engine loads before the choice', not early, early=early[:3])
+    page.screenshot(out / 'phone_overview.png')
+    x, y = page.centre_of('#go-explore')
+    mark = traffic.mark()
+    page.touch('touchStart', [(x, y)])
+    page.touch('touchEnd', [])
+    first_look = f"location.href.startsWith('{url}explore/') && !!(window.wayfarerExplore && window.wayfarerExplore.ready)"
+    tapped = page.wait(first_look, READY_SECONDS)
+    heavy = [u for u, _, _, _ in traffic.since(mark)[0] if any(h in u for h in GODOT_OR_EVA)]
+    record('overview: a tap on Explore the ship opens First look, with no engine or Explore Ship file', tapped and not heavy,
+           path=page.js('location.pathname'), heavy=heavy[:3])
+    page.js('history.back()')
+    back = page.wait(f"location.href === '{url}' && !!document.getElementById('go-explore')", 60)
+    page.js('history.forward()')
+    forward = page.wait(first_look, READY_SECONDS)
+    record('overview: Back returns to the Overview and Forward to First look', back and forward, path=page.js('location.pathname'))
+    ship_3d = page.js("[...document.querySelectorAll('.wos-sub a')].filter(a => a.textContent.trim() === 'Ship 3D').map(a => a.getAttribute('href'))")
+    record('overview: the Ship 3D tab still opens the full viewer', bool(ship_3d) and all(h.endswith('viewer/') for h in ship_3d), hrefs=ship_3d)
+
+    emulate(page, PROFILES['desktop'])
+    page.send('Page.navigate', {'url': url})
+    page.wait("document.readyState === 'complete' && !!document.getElementById('go-explore')", 60)
+    page.js("document.getElementById('go-explore').focus()")
+    focused = page.js("document.activeElement.id")
+    for kind in ('keyDown', 'keyUp'):
+        page.send('Input.dispatchKeyEvent', {'type': kind, 'key': 'Enter', 'code': 'Enter', 'windowsVirtualKeyCode': 13, 'text': '\r'})
+    entered = page.wait(first_look, READY_SECONDS)
+    record('overview: Enter on the focused Explore the ship opens First look', focused == 'go-explore' and entered, focused=focused)
+    page.send('Page.navigate', {'url': url + 'viewer/'})
+    direct = page.wait("!!(window.wayfarer && window.wayfarer.model)", READY_SECONDS)
+    record('overview: the direct viewer/ link still opens Explore Ship', direct)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('site', type=Path)
@@ -294,6 +335,7 @@ def main():
                 emulate(last, PROFILES['desktop'])
                 check_ways_on(last, traffic, url, record)
             check_without_webgl(chrome, traffic, url, record, a.out)
+            check_overview_entry(chrome, traffic, url, record, a.out)
         finally:
             chrome.close()
             server.shutdown()

@@ -18,11 +18,11 @@
       <p class="eyebrow">IGNITION · fictional spacecraft</p>
       <h1 id="ov-title">G.U. WAYFARER 001</h1>
       <p class="lead">A crewed fusion ship, designed as if it had to fly.</p>
-      <p class="wos-actions"><a class="button" href="viewer/" id="go-viewer">Explore the ship</a>
+      <p class="wos-actions"><a class="button" href="explore/" id="go-explore">Explore the ship</a>
         <a href="#about">What is this?</a></p>
-      <p class="meta" id="viewer-meta">Interactive 3D model, loads when you open it</p>
+      <p class="meta" id="explore-meta">Interactive 3D model, loads when you open it</p>
     </div>
-    <a class="wos-band-img" href="viewer/" tabindex="-1" aria-hidden="true"><!--wos:thumb ship-side band--></a>
+    <a class="wos-band-img" href="explore/" tabindex="-1" aria-hidden="true"><!--wos:thumb ship-side band--></a>
   </section>
 
   <aside class="wos-guide wos-orient" data-guide="orient" aria-label="Orientation">
@@ -81,8 +81,8 @@ fetch('release.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).t
   if (!rel) return;
   const mb = b => (b / 1e6).toFixed(b < 1e7 ? 1 : 0) + ' MB';
   document.getElementById('release').textContent = `Release ${rel.release} · ${rel.git_revision.slice(0, 7)} · ${rel.built_utc.slice(0, 10)}`;
-  const v = rel.experiences?.viewer, p = rel.experiences?.play;
-  if (v?.download_bytes) document.getElementById('viewer-meta').textContent = `Interactive 3D model · about ${mb(v.download_bytes)}, loads when you open it`;
+  const first = rel.experiences?.explore, p = rel.experiences?.play;
+  if (first?.wire_gzip_bytes) document.getElementById('explore-meta').textContent = `Interactive 3D model · about ${mb(first.wire_gzip_bytes)}, loads when you open it`;
   // Each card says what it is: interactive (with its download), reading, or not in this release. A card never promises an action it
   // cannot give: without the play package the Interior and Exterior cards say so and offer the description instead of a start.
   // (No WebGL probe here: the Overview creates no graphics context; the launch page checks the device before Start.)

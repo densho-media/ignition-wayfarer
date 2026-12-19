@@ -366,9 +366,6 @@ owner-approved (2026-11-21); extend them, do not reopen the Overview redesign. P
   rules now that it loads `site.css`.
 - [ ] **WOS-4 — Godot.** HUD configurations as in-world devices (Crew Cuff, slate) and the launch page under the shell; package
   becomes STALE, so a `runtime-export`.
-- [ ] **First look as the Overview's action.** The Explore module opens First look (#133); the Overview's "Explore the ship" still
-  opens Ship 3D, because CI's main browser check follows `#go-viewer` into the viewer. Pointing it at First look changes that shared
-  check: an owner decision.
 - [ ] **WOS-5 — Touch parity.** Controls under 44 px on coarse pointers outside the shell (viewer panels, sim levers, record tables).
 
 ## W — Web Graphics Engineering track (owner brief 2026-11-15, persistent)
