@@ -3,19 +3,136 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Simulations · G.U. Wayfarer 001</title>
+<title>Science · G.U. Wayfarer 001</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231B2633'/%3E%3Ccircle cx='8' cy='8' r='4.6' fill='%238C83C5'/%3E%3Ccircle cx='8' cy='8' r='3' fill='%23D99AC9'/%3E%3Ccircle cx='8' cy='8' r='1.3' fill='%23D8EAFF'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#0A0F15">
 <link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="science.css">
 </head>
 <body class="scene-quiet wos" data-kind="overview">
 <!--wos:bar-->
 <main class="wos-page" id="wos-work">
   <header class="wos-head">
-    <h1>Simulations</h1>
-    <p class="lead">Change the inputs and watch the physics answer. Each one shows a real engineering problem of the design.</p>
+    <h1>Science</h1>
+    <p class="lead">Five questions the ship has to answer. Each one starts with a picture, gives you an experiment to run and ends at the
+      evidence, including what still fails.</p>
   </header>
-  <!--wos:sims-->
+
+  <ol class="sq-list" aria-label="Questions">
+    <li><article class="sq" id="propulsion" aria-labelledby="propulsion-h">
+      <a class="sq-pic" href="../engineering/fusion-ignition/" tabindex="-1" aria-hidden="true"><!--wos:thumb sim-fusion-ignition--></a>
+      <div class="sq-h">
+        <h2 id="propulsion-h"><span class="sq-n">1</span>How does a fusion drive push the ship?</h2>
+        <p class="sq-marks"><span class="ev ev-target">◇ Target</span> <span class="ev ev-model">◐ Model</span> <span class="ev ev-open">○ Open</span> <span class="ev ev-fic">✦ Fiction</span></p>
+      </div>
+      <div class="sq-b">
+        <p>The drive throws the products of fusion out of the back; the rocket equation then decides how much propellant the ship carries.</p>
+        <a class="sq-try" href="../engineering/fusion-ignition/">Try Fusion Engineering <svg class="wos-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <details class="sq-ev"><summary>Evidence and limits</summary>
+          <ul>
+            <li><span class="ev ev-target">◇ Target</span> The cruise speed and a full return without refuelling are design targets, not demonstrated capabilities. <a href="../engineering/#target-speed">Design target</a></li>
+            <li><span class="ev ev-phys">● Physics</span> The rocket equation allows the cruise speed if the exhaust is fast enough; no drive built today comes close. <a href="../engineering/baseline/">Engineering Baseline</a></li>
+            <li><span class="ev ev-model">◐ Model</span> The released ship carries its full-return propellant at the canon drive operating point. <a href="../engineering/vertex/">Vertex drive</a></li>
+            <li><span class="ev ev-open">○ Open</span> Fusion target gain and magnetic nozzle efficiency are ranked weakest links. <a href="../engineering/weakest-links/#WL-001">WL-001</a> · <a href="../engineering/weakest-links/#WL-009">WL-009</a></li>
+            <li><span class="ev ev-fic">✦ Fiction</span> The Fiji/Lattice D-³He drive is a declared advance beyond today's engineering. <a href="../engineering/fiji-drive/">The Fiji Drive</a></li>
+          </ul>
+          <p class="sq-more">More experiments: <a href="../engineering/fusion/">Fusion engine</a> · <a href="../engineering/fiji-drive/">The Fiji Drive</a> · <a href="../engineering/ignition/">Ignition</a></p>
+        </details>
+      </div>
+    </article></li>
+
+    <li><article class="sq" id="gravity" aria-labelledby="gravity-h">
+      <a class="sq-pic" href="../engineering/human-g/" tabindex="-1" aria-hidden="true"><!--wos:thumb sim-human-g--></a>
+      <div class="sq-h">
+        <h2 id="gravity-h"><span class="sq-n">2</span>What do spin and thrust do to the crew?</h2>
+        <p class="sq-marks"><span class="ev ev-phys">● Physics</span> <span class="ev ev-target">◇ Target</span> <span class="ev ev-model">◐ Model</span> <span class="ev ev-open">○ Open</span> <span class="ev ev-fic">✦ Fiction</span></p>
+      </div>
+      <div class="sq-b">
+        <p>Two counter-rotating rings give the crew spin gravity for years; during a hard burn the rings lock and thrust presses everyone into a couch.</p>
+        <a class="sq-try" href="../engineering/human-g/">Try Human limits <svg class="wos-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <details class="sq-ev"><summary>Evidence and limits</summary>
+          <ul>
+            <li><span class="ev ev-phys">● Physics</span> Lying on a couch a person stays conscious through a short hard burn; upright, the blood column rules it out. <a href="../engineering/studies/human-acceleration/">Human acceleration study</a></li>
+            <li><span class="ev ev-model">◐ Model</span> The ring rate, radius and floor gravity are design values with their sources. <a href="../status/#ship-state">Ship state</a></li>
+            <li><span class="ev ev-target">◇ Target</span> A short emergency burn is a design case, not a sustained capability; the canon envelope stays lower. <a href="../engineering/#target-acceleration">Design case</a></li>
+            <li><span class="ev ev-open">○ Open</span> The released structure cannot yet carry that emergency case; a braced variant is sized for it. <a href="../engineering/fortress/">Three ships</a></li>
+            <li><span class="ev ev-fic">✦ Fiction</span> The Burn Stack of seven Burnmods lets a crew work through a hard burn: a proposal, not canon. <a href="../engineering/burn/">The Burn</a></li>
+          </ul>
+          <p class="sq-more">More experiments: <a href="../engineering/burn/">The Burn</a> · <a href="../engineering/flight/">High-G flight</a> · <a href="../engineering/fortress/">Three ships</a></p>
+        </details>
+      </div>
+    </article></li>
+
+    <li><article class="sq" id="dust" aria-labelledby="dust-h">
+      <a class="sq-pic" href="../engineering/dust/" tabindex="-1" aria-hidden="true"><!--wos:thumb sim-dust--></a>
+      <div class="sq-h">
+        <h2 id="dust-h"><span class="sq-n">3</span>What happens when dust hits at cruise speed?</h2>
+        <p class="sq-marks"><span class="ev ev-phys">● Physics</span> <span class="ev ev-model">◐ Model</span> <span class="ev ev-open">○ Open</span></p>
+      </div>
+      <div class="sq-b">
+        <p>At cruise speed a grain of sand carries the energy of grams of explosive, so everything critical has to hide behind the shield.</p>
+        <a class="sq-try" href="../engineering/dust/">Try Dust <svg class="wos-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <details class="sq-ev"><summary>Evidence and limits</summary>
+          <ul>
+            <li><span class="ev ev-phys">● Physics</span> Impact energy grows with the square of speed, so a grain that is harmless in orbit is a bomb at cruise. <a href="../engineering/studies/dust-impacts/">Dust impact study</a></li>
+            <li><span class="ev ev-model">◐ Model</span> A whole-ship protection candidate turns the right face into the dust on every leg. <a href="../engineering/variants/whole-ship-dust-protection/">Dust protection variant</a></li>
+            <li><span class="ev ev-open">○ Open</span> The collision protection envelope is unresolved, and the shield's stack, material and mass are not known. <a href="../engineering/#problems">P11</a></li>
+          </ul>
+          <p class="sq-more">More experiments: <a href="../engineering/protection/">Dust Protection System</a> · <a href="../engineering/mission/">The 0.016 c leg</a></p>
+        </details>
+      </div>
+    </article></li>
+
+    <li><article class="sq" id="heat" aria-labelledby="heat-h">
+      <a class="sq-pic" href="../engineering/fusion/" tabindex="-1" aria-hidden="true"><!--wos:thumb sim-fusion--></a>
+      <div class="sq-h">
+        <h2 id="heat-h"><span class="sq-n">4</span>Where does the heat go?</h2>
+        <p class="sq-marks"><span class="ev ev-phys">● Physics</span> <span class="ev ev-model">◐ Model</span> <span class="ev ev-open">○ Open</span></p>
+      </div>
+      <div class="sq-b">
+        <p>Whatever the drive does not throw out as exhaust becomes heat in the ship, and in vacuum radiators are the only way to get rid of it.</p>
+        <a class="sq-try" href="../engineering/fusion/">Try Fusion engine <svg class="wos-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <details class="sq-ev"><summary>Evidence and limits</summary>
+          <ul>
+            <li><span class="ev ev-phys">● Physics</span> A radiator rejects heat with the fourth power of its temperature, so hot radiators stay small and cool ones grow fast. <a href="../engineering/studies/graded-thermal-blade/">Graded thermal blade</a></li>
+            <li><span class="ev ev-model">◐ Model</span> Only a tiny share of the fusion power may reach the structure: a requirement on the drive, not a demonstrated property. <a href="../engineering/#constraints">Constraints</a></li>
+            <li><span class="ev ev-open">○ Open</span> Waste-heat transport and radiator span are open problems; physical radiator area is never shrunk to fit. <a href="../engineering/weakest-links/#WL-005">WL-005</a> · <a href="../engineering/#problems">P06, P07</a></li>
+          </ul>
+          <p class="sq-more">More experiments: <a href="../engineering/ignition/">Ignition</a> · <a href="../engineering/compare/">Compare</a></p>
+        </details>
+      </div>
+    </article></li>
+
+    <li><article class="sq" id="limits" aria-labelledby="limits-h">
+      <a class="sq-pic" href="../engineering/breakthrough-lab/" tabindex="-1" aria-hidden="true"><!--wos:thumb sim-lab--></a>
+      <div class="sq-h">
+        <h2 id="limits-h"><span class="sq-n">5</span>What still does not work?</h2>
+        <p class="sq-marks"><span class="ev ev-phys">● Physics</span> <span class="ev ev-open">○ Open</span> <span class="ev ev-fic">✦ Fiction</span></p>
+      </div>
+      <div class="sq-b">
+        <p>The scientific reference ship does not close yet; the weakest links rank what stops it and the Breakthrough Lab shows what would have to change.</p>
+        <a class="sq-try" href="../engineering/breakthrough-lab/">Try the Breakthrough Lab <svg class="wos-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <details class="sq-ev"><summary>Evidence and limits</summary>
+          <ul>
+            <li><span class="ev ev-phys">● Physics</span> The Engineering Baseline keeps its failed configurations: what present knowledge gives, without lore. <a href="../engineering/baseline/">Engineering Baseline</a></li>
+            <li><span class="ev ev-open">○ Open</span> The ranked bottlenecks and the open problems, each with the evidence behind it. <a href="../engineering/weakest-links/">Weakest links</a> · <a href="../engineering/#problems">Open problems</a> · <a href="../status/#advisories">Advisories</a></li>
+            <li><span class="ev ev-fic">✦ Fiction</span> A breakthrough switched on in the Lab is a declared assumption; it never becomes canon there. <a href="../engineering/evolution/">Ship evolution</a></li>
+          </ul>
+          <p class="sq-more">More experiments: <a href="../engineering/compare/">Compare</a> · <a href="../engineering/fortress/">Three ships</a> · <a href="../engineering/first-ignition/">First Ignition</a> · <a href="../engineering/build/">Build sequence</a></p>
+        </details>
+      </div>
+    </article></li>
+  </ol>
+
+  <p class="sq-key"><span class="ev ev-phys">● Physics</span> established science · <span class="ev ev-model">◐ Model</span> our calculation
+    or simulation result · <span class="ev ev-target">◇ Target</span> a design target, not a capability · <span class="ev ev-open">○ Open</span>
+    unresolved · <span class="ev ev-fic">✦ Fiction</span> a declared assumption beyond today's engineering</p>
+  <p class="sq-go">More in Science: <a href="#all">All simulations</a> <a href="../status/">Ship state</a> <a href="../engineering/">Engineering records</a></p>
+
+  <section id="all" aria-labelledby="all-h">
+    <h2 id="all-h">All <!--wos:sims-count--> simulations</h2>
+    <!--wos:sims-->
+  </section>
   <aside class="wos-guide" data-guide="sims" aria-label="How the simulations work">
     <svg class="wos-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.1"/></svg>
     <p><b>Simulations, not telemetry.</b> They run in your browser from the study numbers; changing them never changes the ship.
