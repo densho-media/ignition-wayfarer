@@ -1,0 +1,25 @@
+/* Science › Ship state (web/status/index.html; owner #160): records read as name and value on a narrow screen, their source and basis
+   one tap away; the release record and the browser probe stay behind one disclosure. */
+.rec-more { margin-top: 4px; font-size: 13px; }
+.rec-more > summary { cursor: pointer; color: var(--muted); min-height: 32px; display: inline-flex; align-items: center; }
+.rec-more > div { padding: 2px 0 4px; color: var(--muted); white-space: normal; overflow-wrap: anywhere; }
+.rel-more { margin-top: 12px; }
+.rel-more > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 6px; color: var(--accent); font-weight: 600; }
+.rel-more > summary::before { content: "▸"; color: var(--muted); width: 1em; }
+.rel-more[open] > summary::before { content: "▾"; }
+.rel-more > summary::-webkit-details-marker { display: none; }
+.rel-more > .panel { margin-top: 12px; }
+#out table.kv td, #out table.kv th { overflow-wrap: anywhere; }
+@media (max-width: 699px), (max-height: 499px) {
+  #ship-state tr[data-item] > td:last-child { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+  #ship-state .rec-more { flex-basis: 100%; margin-top: 0; }
+  #out table.kv, #out table.kv tbody, #out table.kv tr, #out table.kv th, #out table.kv td { display: block; }
+  #out table.kv tr { padding: 8px 0; border-bottom: 1px solid var(--line); }
+  #out table.kv th { padding: 0 0 2px; border: 0; color: var(--muted); font-size: 13px; font-weight: 500; }
+  #out table.kv td { padding: 2px 0; border: 0; }
+  #out table.kv td:empty { display: none; }
+}
+.rec-more > summary::before { content: "▸"; width: 1em; }
+.rec-more[open] > summary::before { content: "▾"; }
+.rec-more > summary::-webkit-details-marker { display: none; }
+.rec-more > summary { list-style: none; }

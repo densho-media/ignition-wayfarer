@@ -9,8 +9,22 @@ const el = (tag, attrs = {}, ...kids) => {
 const tag = v => el('span', { class: `tag ${v}` }, v);
 const mb = b => b == null ? '—' : `${(b / 1e6).toFixed(2)} MB`;
 const link = (href, text) => el('a', { href }, text);
-const table = rows => el('table', {}, rows.filter(Boolean).map(([k, ...v]) => el('tr', {}, el('th', {}, k), ...v.map(x => el('td', {}, x)))));
+const table = rows => el('table', { class: 'kv' }, rows.filter(Boolean).map(([k, ...v]) => el('tr', {}, el('th', {}, k), ...v.map(x => el('td', {}, x)))));
 const section = (title, ...body) => el('section', { class: 'panel' }, el('h2', {}, title), ...body);
+const diagnostics = (...sections) => el('details', { class: 'rel-more' },
+  el('summary', {}, 'Model, experiences, checks and this browser'), ...sections);
+
+function foldRecordSources() {
+  for (const row of document.querySelectorAll('#ship-state tr[data-item]')) {
+    const name = row.querySelector('th'), place = row.lastElementChild;
+    const detail = [...name.querySelectorAll('code.src, small')];
+    if (!detail.length || name === place) continue;
+    name.querySelectorAll('br').forEach(br => br.remove());
+    const body = el('div', {}, ...detail.flatMap((node, i) => i ? [el('br'), node] : [node]));
+    place.append(el('details', { class: 'rec-more' }, el('summary', {}, 'Source and basis'), body));
+  }
+}
+foldRecordSources();
 
 const LEGEND = [
   ['CANON', 'Owner-released value in its owner workbook.'],
@@ -57,7 +71,7 @@ function render(rel) {
       ['Toolchain', Object.entries(rel.toolchain).map(([k, val]) => `${k} ${val}`).join(' · ')],
       ['Hosting', rel.hosting], ['Manifest', link('../release.json', 'release.json'), `${Object.keys(rel.files).length} files, ${mb(rel.site_bytes)}`],
     ])),
-    section('Model', table([
+    diagnostics(section('Model', table([
       ['Representation', `${rel.model.representation} · ${rel.model.preset} (viewer) · DOCKED (play)`],
       ['Spec / source map', el('code', {}, rel.model.spec_hash.slice(0, 16)), el('code', {}, rel.model.source_map_hash.slice(0, 16))],
       ['Model identity', id.id ? el('code', {}, id.id) : '—', id.verified ? 'geometry verified against the approved baseline by this build' : 'not verified by a pipeline run'],
@@ -94,9 +108,9 @@ function render(rel) {
       p ? link('../play/GODOT_COPYRIGHT.txt', 'third-party notices') : '',
       ' · Wayfarer: ', link('https://github.com/densho-media/ignition-wayfarer/blob/main/LICENSE', 'repository licence')),
       el('p', { class: 'note' }, 'The model is generated from the project parameters; no third-party art is in either experience.')),
-    section('This browser', probe()),
+    section('This browser', probe())),
   );
 }
 
 fetch('../release.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : Promise.reject(new Error(`release.json ${r.status}`)))
-  .then(render).catch(err => { out.replaceChildren(el('p', { class: 'note' }, `No release record: ${err.message}`), section('This browser', probe())); });
+  .then(render).catch(err => { out.replaceChildren(el('p', { class: 'note' }, `No release record: ${err.message}`), diagnostics(section('This browser', probe()))); });

@@ -479,13 +479,27 @@ def register_cards(reg, compare=None):
     return '\n'.join(out)
 
 
+def record_title(e):
+    """A lab entry's readable name: its NOTES.md heading without working-note wording, else its folder name in words."""
+    notes = e['folder'] / 'NOTES.md'
+    heading = next((line[2:].strip() for line in notes.read_text().splitlines() if line.startswith('# ')), '') if notes.exists() else ''
+    heading = re.sub(r'^NOTES:\s*|:?\s*notes$', '', heading, flags=re.I)
+    heading = re.sub(r'\s*\((?:[^()]*\d{4}-\d{2}-\d{2}[^()]*|archive|variant)\)', '', heading).strip()
+    heading = heading or e['name']
+    slug = re.match(r'[a-z0-9]+(?:[_-][a-z0-9]+)*(?=$|[ :])', heading)
+    if slug:
+        words = slug.group(0).replace('-', ' ').replace('_', ' ')
+        heading = words[0].upper() + words[1:] + heading[slug.end():]
+    return heading
+
+
 def entry_page(e, out_dir, revision, built, data):
     folder = e['folder']
     rel = folder.relative_to(ROOT).as_posix()
     md = Markdown(revision, folder)
     head = e['header']
     rows = ''.join(f'<tr><th>{esc(k)}</th><td>{md.inline(v)}</td></tr>' for k, v in head.items() if k != 'Review')
-    body = [f'<header><p class="eyebrow">Lab · {esc(e["kind"])}</p><h1>{esc(e["name"])}</h1>',
+    body = [f'<header><p class="eyebrow">Lab · {esc(e["kind"])}</p><h1>{esc(record_title(e))}</h1>',
             f'<p class="lead">{md.inline(e["question"])}</p></header>',
             f'<section class="panel"><table class="meta">{rows}'
             f'<tr><th>Source</th><td><a href="{REPO}/tree/{revision}/{rel}" rel="noopener"><code>{rel}/</code></a></td></tr></table>'
@@ -527,7 +541,7 @@ planform is outside. Geometric coverage is necessary, not sufficient: the shield
                 f'<div class="notes">{md.render(notes_body(folder / "NOTES.md"))}</div></details></section>')
     if report.exists():
         body.append(f'<p class="note">Full report: <a href="{REPO}/blob/{revision}/{rel}/REPORT.md" rel="noopener"><code>{rel}/REPORT.md</code></a></p>')
-    (out_dir / 'index.html').write_text(page(f'{e["name"]} · Wayfarer engineering', e['question'], '\n'.join(body), 3, revision, built))
+    (out_dir / 'index.html').write_text(page(f'{record_title(e)} · Wayfarer engineering', e['question'], '\n'.join(body), 3, revision, built))
 
 
 COMPARE_HEAD = '''

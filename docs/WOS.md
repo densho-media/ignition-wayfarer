@@ -53,7 +53,7 @@ it is; only the grouping in `tools/wos.py` `MODULES` (and Science's `SCIENCE_ARE
 | --- | --- | --- | --- |
 | Discover | wonder: what is this ship | — | `/` |
 | Explore | explore the spacecraft | First look, Ship 3D, Interior, Exterior | `explore/` (the entry), `viewer/`, `interior/`, `exterior/`, `play/` |
-| Science | evidence: what holds, what breaks, how we know | areas Simulations (`simulations/` and the 15 simulation pages under `engineering/<sim>/`), Engineering (Summary, Baseline, Weakest links, Ship evolution, Vertex drive, Open problems, Lab records) and Ship state (Ship state, Advisories, System, Benchmark) | `simulations/` (the entry until #160 gives Science its question list), `engineering/…`, `status/`, `status/benchmark/` |
+| Science | evidence: what holds, what breaks, how we know | areas Simulations (`simulations/` and the 15 simulation pages under `engineering/<sim>/`), Engineering (Summary, Baseline, Weakest links, Ship evolution, Vertex drive, Open problems, Lab records) and Ship state (Ship state, Advisories, System, Benchmark) | `simulations/` (the entry: five questions, then all simulations), `engineering/…`, `status/`, `status/benchmark/` |
 
 A new simulation, visualization, subsystem view or experience joins a destination (a Science area) in `tools/wos.py` (a simulation
 also `SIMS`); it is never an isolated page with its own navigation. A destination needs existing functionality: no empty ones.
@@ -65,6 +65,14 @@ add a request), Explore in `web/explore/`, `web/viewer/`, `web/interior/`, `web/
 and the `web_check` viewer and play parts, Science in `web/simulations/`, `web/status/`, `web/engineering/*` and `tools/story*.py` with
 the `web_check` pages part. A destination's page styles never restyle the shell's classes (`.wos-*`); a shell change that a page needs
 goes to the shell's owner.
+
+**Science entry (#160).** `simulations/` opens with five questions (propulsion, gravity, dust, heat, what still does not work). Each is a
+picture, the question with its evidence marks, one sentence, one experiment (the action) and "Evidence and limits" behind a disclosure:
+one row per claim, led by its mark and linked to its record. The marks are glyph and word, never colour alone (#158): ● Physics
+(established science), ◐ Model (our calculation or simulation result), ◇ Target (a design target, not a capability), ○ Open
+(unresolved), ✦ Fiction (a declared assumption beyond today's engineering); they sit beside the data classes and canon statuses, never
+instead of them. Every simulation card stays listed below (`#all`). Ship state (`status/`) reads as rows on a narrow screen with each
+record's source and basis one tap away, and the release record and browser probe behind one disclosure (`web/status/status.css`).
 
 ## 3. Layout profiles
 
