@@ -1,0 +1,157 @@
+{
+ "contract": "WF_DISCOVER_MEDIA_DRAFT",
+ "start_image_budget_bytes": 160000,
+ "start_image_bytes": 150652,
+ "subjects": {
+  "ship": {
+   "class": "MODEL",
+   "source_thumb": "ship-3d",
+   "source_method": "Chrome: viewer/, three-quarter view, Standard style, interface hidden",
+   "model": {
+    "baseline": "baseline_ech_low_tabs_111",
+    "digest": "e43e2da0e673"
+   },
+   "wide": {
+    "files": [
+     "web/thumbs/ship-side-960.webp",
+     "web/thumbs/ship-side-1920.webp"
+    ],
+    "bytes": {
+     "ship-side-960.webp": 22904,
+     "ship-side-1920.webp": 66934
+    },
+    "alt": "Wayfarer from the side: the engines behind the Stern Shield on the left, the radiators, the two habitat rings, the tank farm and the closed Bow Shield on the right"
+   },
+   "portrait": {
+    "file": "out/discover-ship-portrait-432.webp",
+    "bytes": 11030,
+    "size": [
+     432,
+     540
+    ],
+    "source": "web/thumbs/ship-3d-960.webp",
+    "box": [
+     528,
+     0,
+     960,
+     540
+    ],
+    "quality": 78,
+    "alt": "The bow half of Wayfarer from three-quarter view: the closed Bow Shield in front of the tank farm"
+   },
+   "text_space": "wide: dark bands above and below the hull; portrait: the empty upper left third"
+  },
+  "drive": {
+   "class": "MODEL",
+   "source_thumb": "sim-build",
+   "source_method": "Chrome: engineering/build/#radiator_blades (step 11, hot radiator blades), the stage; left half",
+   "model": {
+    "baseline": "baseline_ech_low_tabs_111",
+    "digest": "e43e2da0e673"
+   },
+   "wide": {
+    "files": [
+     "web/thumbs/sim-build-480.webp",
+     "web/thumbs/sim-build-960.webp"
+    ],
+    "bytes": {
+     "sim-build-480.webp": 9902,
+     "sim-build-960.webp": 21976
+    },
+    "alt": "The Build sequence: the ship partly assembled"
+   },
+   "portrait": {
+    "file": "out/discover-drive-portrait-432.webp",
+    "bytes": 12942,
+    "size": [
+     432,
+     540
+    ],
+    "source": "web/thumbs/sim-build-960.webp",
+    "box": [
+     180,
+     0,
+     612,
+     540
+    ],
+    "quality": 78,
+    "alt": "The drive engines at the stern of Wayfarer, their exhaust cones drawn behind them, the radiator wing beside the spine"
+   },
+   "text_space": "wide: upper and lower left between the exhaust cones; portrait: bottom fifth, behind the scrim"
+  },
+  "habitat": {
+   "class": "MODEL",
+   "source_thumb": "interior",
+   "source_method": "Blender: entry_preview.py landing_aisle --look (ring A aisle, ladder well)",
+   "model": {
+    "baseline": "baseline_ech_low_tabs_111",
+    "digest": "e43e2da0e673"
+   },
+   "wide": {
+    "files": [
+     "web/thumbs/interior-480.webp",
+     "web/thumbs/interior-960.webp"
+    ],
+    "bytes": {
+     "interior-480.webp": 5778,
+     "interior-960.webp": 13116
+    },
+    "alt": "A habitat ring room cut open, showing the deck, rooms and a person for scale"
+   },
+   "portrait": {
+    "file": "out/discover-habitat-portrait-432.webp",
+    "bytes": 7380,
+    "size": [
+     432,
+     540
+    ],
+    "source": "web/thumbs/interior-960.webp",
+    "box": [
+     264,
+     0,
+     696,
+     540
+    ],
+    "quality": 78,
+    "alt": "Inside a habitat ring: the ladder well rising to the spoke hatch, the door of the next room beside it"
+   },
+   "text_space": "wide and portrait: bottom fifth behind the scrim; the walls are light grey, so text never sits on them unscreened"
+  },
+  "technical": {
+   "class": "MODEL",
+   "source_thumb": "engineering",
+   "source_method": "Chrome: viewer/, three-quarter view, Subsystems style (each functional subsystem in its overlay colour), interface hidden",
+   "model": {
+    "baseline": "baseline_ech_low_tabs_111",
+    "digest": "e43e2da0e673"
+   },
+   "wide": {
+    "files": [
+     "web/thumbs/engineering-480.webp"
+    ],
+    "bytes": {
+     "engineering-480.webp": 7492
+    },
+    "alt": "The whole ship with each subsystem in its own colour: structure, drive, thermal, habitat, forward and service"
+   },
+   "portrait": {
+    "file": "out/discover-technical-portrait-432.webp",
+    "bytes": 9782,
+    "size": [
+     432,
+     540
+    ],
+    "source": "web/thumbs/engineering-960.webp",
+    "box": [
+     240,
+     0,
+     672,
+     540
+    ],
+    "quality": 78,
+    "alt": "Wayfarer in subsystem colours: the radiator wings along the spine, the habitat ring and the start of the tank farm, each subsystem in its own colour"
+   },
+   "text_space": "wide: lower left and upper right are empty space; portrait: the empty top and bottom left corners"
+  }
+ }
+}

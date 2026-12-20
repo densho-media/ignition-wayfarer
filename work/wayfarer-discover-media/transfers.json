@@ -1,0 +1,166 @@
+{
+ "phone-portrait": {
+  "viewport": "390x844@3x",
+  "first_view": [
+   {
+    "file": "work/wayfarer-discover-media/out/discover-ship-portrait-432.webp",
+    "bytes": 11030
+   },
+   {
+    "file": "work/wayfarer-discover-media/out/discover-drive-portrait-432.webp",
+    "bytes": 12942
+   },
+   {
+    "file": "work/wayfarer-discover-media/out/discover-habitat-portrait-432.webp",
+    "bytes": 7380
+   },
+   {
+    "file": "work/wayfarer-discover-media/out/discover-technical-portrait-432.webp",
+    "bytes": 9782
+   }
+  ],
+  "first_view_bytes": 41134,
+  "after_scroll": [
+   {
+    "file": "work/wayfarer-discover-media/out/discover-ship-portrait-432.webp",
+    "bytes": 11030
+   },
+   {
+    "file": "work/wayfarer-discover-media/out/discover-drive-portrait-432.webp",
+    "bytes": 12942
+   },
+   {
+    "file": "work/wayfarer-discover-media/out/discover-habitat-portrait-432.webp",
+    "bytes": 7380
+   },
+   {
+    "file": "work/wayfarer-discover-media/out/discover-technical-portrait-432.webp",
+    "bytes": 9782
+   }
+  ],
+  "after_scroll_bytes": 41134
+ },
+ "phone-landscape": {
+  "viewport": "844x390@3x",
+  "first_view": [
+   {
+    "file": "web/thumbs/ship-side-1920.webp",
+    "bytes": 66934
+   },
+   {
+    "file": "web/thumbs/sim-build-960.webp",
+    "bytes": 21976
+   },
+   {
+    "file": "web/thumbs/interior-960.webp",
+    "bytes": 13116
+   },
+   {
+    "file": "web/thumbs/engineering-480.webp",
+    "bytes": 7492
+   }
+  ],
+  "first_view_bytes": 109518,
+  "after_scroll": [
+   {
+    "file": "web/thumbs/ship-side-1920.webp",
+    "bytes": 66934
+   },
+   {
+    "file": "web/thumbs/sim-build-960.webp",
+    "bytes": 21976
+   },
+   {
+    "file": "web/thumbs/interior-960.webp",
+    "bytes": 13116
+   },
+   {
+    "file": "web/thumbs/engineering-480.webp",
+    "bytes": 7492
+   }
+  ],
+  "after_scroll_bytes": 109518
+ },
+ "tablet-portrait": {
+  "viewport": "768x1024@2x",
+  "first_view": [
+   {
+    "file": "web/thumbs/ship-side-1920.webp",
+    "bytes": 66934
+   },
+   {
+    "file": "web/thumbs/sim-build-960.webp",
+    "bytes": 21976
+   },
+   {
+    "file": "web/thumbs/interior-960.webp",
+    "bytes": 13116
+   },
+   {
+    "file": "web/thumbs/engineering-480.webp",
+    "bytes": 7492
+   }
+  ],
+  "first_view_bytes": 109518,
+  "after_scroll": [
+   {
+    "file": "web/thumbs/ship-side-1920.webp",
+    "bytes": 66934
+   },
+   {
+    "file": "web/thumbs/sim-build-960.webp",
+    "bytes": 21976
+   },
+   {
+    "file": "web/thumbs/interior-960.webp",
+    "bytes": 13116
+   },
+   {
+    "file": "web/thumbs/engineering-480.webp",
+    "bytes": 7492
+   }
+  ],
+  "after_scroll_bytes": 109518
+ },
+ "desktop": {
+  "viewport": "1440x900@1x",
+  "first_view": [
+   {
+    "file": "web/thumbs/ship-side-960.webp",
+    "bytes": 22904
+   },
+   {
+    "file": "web/thumbs/sim-build-480.webp",
+    "bytes": 9902
+   },
+   {
+    "file": "web/thumbs/interior-480.webp",
+    "bytes": 5778
+   },
+   {
+    "file": "web/thumbs/engineering-480.webp",
+    "bytes": 7492
+   }
+  ],
+  "first_view_bytes": 46076,
+  "after_scroll": [
+   {
+    "file": "web/thumbs/ship-side-960.webp",
+    "bytes": 22904
+   },
+   {
+    "file": "web/thumbs/sim-build-480.webp",
+    "bytes": 9902
+   },
+   {
+    "file": "web/thumbs/interior-480.webp",
+    "bytes": 5778
+   },
+   {
+    "file": "web/thumbs/engineering-480.webp",
+    "bytes": 7492
+   }
+  ],
+  "after_scroll_bytes": 46076
+ }
+}

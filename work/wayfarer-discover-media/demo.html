@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Discover imagery study (#156)</title>
+<link rel="preload" as="image" href="out/discover-ship-portrait-432.webp" media="(max-width: 600px) and (orientation: portrait)">
+<link rel="preload" as="image" href="../../web/thumbs/ship-side-960.webp" media="not ((max-width: 600px) and (orientation: portrait))"
+  imagesrcset="../../web/thumbs/ship-side-960.webp 960w, ../../web/thumbs/ship-side-1920.webp 1920w" imagesizes="(min-width: 900px) 62vw, (orientation: landscape) 62vw, 100vw">
+<style>
+  :root { --bg: #05080c; --ink: #DCE5EF; --ink-strong: #F2F6FA; --amber: #E8A84A; --cyan: #6FD3E6; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.45 system-ui, sans-serif; }
+  .frame { position: relative; overflow: hidden; background: var(--bg); }
+  .frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .scrim::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(to top, rgba(5,8,12,0.94) 0%, rgba(5,8,12,0.6) 26%, rgba(5,8,12,0) 50%); }
+  .eyebrow { margin: 0; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--cyan); }
+  h1, h2 { margin: 4px 0 6px; color: var(--ink-strong); letter-spacing: 0.06em; font-weight: 600; }
+  h1 { font-size: clamp(26px, 6vw, 44px); }
+  h2 { font-size: 22px; }
+  p { margin: 0; max-width: 34ch; }
+  .action { display: inline-block; margin-top: 14px; padding: 12px 18px; min-height: 44px; border-radius: 10px; background: var(--amber);
+    color: #1A1206; font-weight: 600; text-decoration: none; }
+  .action:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+  .chip { position: absolute; z-index: 1; top: 10px; right: 10px; padding: 2px 8px; border-radius: 99px; font-size: 11px;
+    letter-spacing: 0.12em; background: rgba(5,8,12,0.75); color: var(--cyan); border: 1px solid rgba(111,211,230,0.4); }
+
+  .hero { display: grid; padding-top: env(safe-area-inset-top); }
+  .hero .frame { aspect-ratio: 3 / 1; }
+  .hero .copy { padding: 18px max(16px, env(safe-area-inset-left)) 8px; }
+  .chapters { display: grid; gap: 12px; padding: 12px max(12px, env(safe-area-inset-left)) max(16px, env(safe-area-inset-bottom)); }
+  .chapters .frame { aspect-ratio: 16 / 9; border-radius: 12px; }
+  .chapters .copy { position: absolute; z-index: 1; left: 16px; right: 16px; bottom: 16px; }
+
+  @media (max-width: 600px) and (orientation: portrait) {
+    .hero .frame { aspect-ratio: 4 / 5; }
+    .chapters .frame { aspect-ratio: 4 / 5; }
+  }
+  @media (min-width: 600px) { .chapters { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); } }
+  @media (min-width: 900px), (orientation: landscape) and (min-width: 600px) {
+    .hero { grid-template-columns: 38fr 62fr; align-items: center; }
+    .hero h1 { font-size: clamp(22px, 3.4vw, 44px); }
+    .hero .copy { order: -1; padding: 24px 0 24px 4vw; }
+    .chapters { padding: 16px 4vw; }
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="frame">
+    <picture>
+      <source media="(max-width: 600px) and (orientation: portrait)" srcset="out/discover-ship-portrait-432.webp 432w" sizes="100vw">
+      <img src="../../web/thumbs/ship-side-960.webp" srcset="../../web/thumbs/ship-side-960.webp 960w, ../../web/thumbs/ship-side-1920.webp 1920w"
+        sizes="(min-width: 900px) 62vw, (orientation: landscape) 62vw, 100vw" width="1920" height="640" fetchpriority="high"
+        alt="Wayfarer from the side: the engines behind the Stern Shield on the left, the radiators, the two habitat rings, the tank farm and the closed Bow Shield on the right">
+    </picture>
+    <span class="chip">MODEL</span>
+  </div>
+  <div class="copy">
+    <p class="eyebrow">IGNITION · fictional spacecraft</p>
+    <h1>G.U. WAYFARER 001</h1>
+    <p>A crewed fusion ship, designed as if it had to fly.</p>
+    <a class="action" href="#drive">Discover the ship</a>
+  </div>
+</header>
+<main class="chapters">
+  <section class="frame scrim" id="drive">
+    <picture>
+      <source media="(max-width: 600px) and (orientation: portrait)" srcset="out/discover-drive-portrait-432.webp 432w" sizes="100vw">
+      <img src="../../web/thumbs/sim-build-480.webp" srcset="../../web/thumbs/sim-build-480.webp 480w, ../../web/thumbs/sim-build-960.webp 960w"
+        sizes="(min-width: 900px) 30vw, (min-width: 600px) 50vw, 100vw" width="960" height="540" loading="lazy" decoding="async"
+        alt="The drive engines at the stern of Wayfarer, their exhaust cones drawn behind them, the radiator wing beside the spine">
+    </picture>
+    <span class="chip">MODEL</span>
+    <div class="copy"><p class="eyebrow">Drive</p><h2>The fusion drive</h2><p>Where the thrust and the heat come from.</p></div>
+  </section>
+  <section class="frame scrim" id="habitat">
+    <picture>
+      <source media="(max-width: 600px) and (orientation: portrait)" srcset="out/discover-habitat-portrait-432.webp 432w" sizes="100vw">
+      <img src="../../web/thumbs/interior-480.webp" srcset="../../web/thumbs/interior-480.webp 480w, ../../web/thumbs/interior-960.webp 960w"
+        sizes="(min-width: 900px) 30vw, (min-width: 600px) 50vw, 100vw" width="960" height="540" loading="lazy" decoding="async"
+        alt="Inside a habitat ring: the ladder well rising to the spoke hatch, the door of the next room beside it">
+    </picture>
+    <span class="chip">MODEL</span>
+    <div class="copy"><p class="eyebrow">Habitat</p><h2>Gravity by rotation</h2><p>Walk the ring in half Earth gravity.</p></div>
+  </section>
+  <section class="frame scrim" id="technical">
+    <picture>
+      <source media="(max-width: 600px) and (orientation: portrait)" srcset="out/discover-technical-portrait-432.webp 432w" sizes="100vw">
+      <img src="../../web/thumbs/engineering-480.webp" srcset="../../web/thumbs/engineering-480.webp 480w"
+        sizes="(min-width: 900px) 30vw, (min-width: 600px) 50vw, 100vw" width="480" height="270" loading="lazy" decoding="async"
+        alt="The whole ship with each subsystem in its own colour: structure, drive, thermal, habitat, forward and service">
+    </picture>
+    <span class="chip">MODEL</span>
+    <div class="copy"><p class="eyebrow">Science</p><h2>Every system, one ship</h2><p>Open the engineering behind each part.</p></div>
+  </section>
+</main>
+</body>
+</html>
