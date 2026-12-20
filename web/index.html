@@ -40,8 +40,8 @@
       <p>The target is a crewed return trip at a cruise speed of <!--wos:value target_speed--> on four fusion engines; the drive that can
         reach it is not closed yet.</p>
       <ul class="dv-ev" aria-label="Evidence">
-        <li class="ev-target"><span aria-hidden="true">◇</span> Design target: <!--wos:value target_speed--></li>
-        <li class="ev-open"><span aria-hidden="true">○</span> Unresolved: drive efficiency and heat</li>
+        <li class="ev ev-target"><span aria-hidden="true">◇</span> Design target: <!--wos:value target_speed--></li>
+        <li class="ev ev-open"><span aria-hidden="true">○</span> Unresolved: drive efficiency and heat</li>
       </ul>
       <p class="dv-links"><a href="engineering/fusion-ignition/">Why the drive is hard <svg class="wos-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
     </div>
@@ -57,8 +57,8 @@
       <p>Two rings turn at <!--wos:value ring_rpm-->, so the floor <!--wos:value floor_radius--> from the axis pulls at
         <!--wos:value spin_gravity-->, for a design crew of <!--wos:value crew_rated-->.</p>
       <ul class="dv-ev" aria-label="Evidence">
-        <li class="ev-known"><span aria-hidden="true">●</span> Established physics: spin gravity</li>
-        <li class="ev-target"><span aria-hidden="true">◇</span> Design target: <!--wos:value crew_rated--> crew</li>
+        <li class="ev ev-phys"><span aria-hidden="true">●</span> Established physics: spin gravity</li>
+        <li class="ev ev-target"><span aria-hidden="true">◇</span> Design target: <!--wos:value crew_rated--> crew</li>
       </ul>
       <p class="dv-act"><a class="button secondary" href="interior/" id="go-interior"><svg class="wos-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3.5" width="12" height="17" rx="5"/><circle cx="12" cy="12" r="2.2"/><path d="M3.5 20.5h17"/></svg><span>Walk inside</span></a>
         <a href="exterior/" id="go-exterior"><span>Go outside</span> <svg class="wos-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
@@ -75,8 +75,8 @@
       <h2 id="dv-hull">Every system, in its own colour</h2>
       <p>Shield, fuel, rings, radiators and drive as they sit in the current design, and the open problems that show where it still fails.</p>
       <ul class="dv-ev" aria-label="Evidence">
-        <li class="ev-model"><span aria-hidden="true">◐</span> Modeled: the current design</li>
-        <li class="ev-open"><span aria-hidden="true">○</span> Unresolved: heat, structure, dust</li>
+        <li class="ev ev-model"><span aria-hidden="true">◐</span> Modeled: the current design</li>
+        <li class="ev ev-open"><span aria-hidden="true">○</span> Unresolved: heat, structure, dust</li>
       </ul>
       <p class="dv-links"><a href="simulations/" id="go-sims">Go to Science <svg class="wos-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a href="engineering/#problems" id="go-engineering">Open problems</a> <a href="viewer/">Open it in 3D</a></p>
@@ -101,8 +101,8 @@
     <p>Wayfarer is worked out with real physics and engineering methods. It is an evolving design, not a real or operating ship: some
       problems are solved, others are still open.</p>
     <details><summary>What the labels mean</summary>
-      <p>The marks beside each claim: <span class="ev-known">● established physics</span>, <span class="ev-model">◐ modeled result</span>,
-        <span class="ev-target">◇ design target</span>, <span class="ev-open">○ unresolved</span>, <span class="ev-fic">✦ fictional</span>.</p>
+      <p>The marks beside each claim: <span class="ev ev-phys">● established physics</span>, <span class="ev ev-model">◐ modeled result</span>,
+        <span class="ev ev-target">◇ design target</span>, <span class="ev ev-open">○ unresolved</span>, <span class="ev ev-fic">✦ fictional</span>.</p>
       <p>The 3D ship and the experiences are simulation-only representations of a proxy model (REP_PROXY). Every value
         carries a status: CANON and DERIVED come from the design workbooks, WORKING and PROTOTYPE are choices still under review,
         DIAGNOSTIC values come from simulations and HOLD marks what is not cleared. Nothing here is flight data or a certified procedure.</p>

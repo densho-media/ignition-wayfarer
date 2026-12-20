@@ -23,7 +23,7 @@ class ExploreParts(unittest.TestCase):
         fuel = self.parts['S05']['facts'][0]
         self.assertFalse(fuel['known'])
         self.assertNotIn('text', fuel)
-        self.assertEqual(fuel['evidence'], 'unresolved')
+        self.assertEqual(fuel['evidence'], 'open')
 
     def test_values_are_the_parameters(self):
         crew, _ = self.parts['S04']['facts']

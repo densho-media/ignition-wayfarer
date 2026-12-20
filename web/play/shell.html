@@ -123,7 +123,7 @@ const WAYFARER_PACKS = {"files": {}, "needs": {}};
     status.classList.add('error');
     status.hidden = false;
     detail.textContent = (err && err.message ? err.message : String(err)) +
-      '\n\nReload to try again, or go back and open Explore Ship, which needs only WebGL.';
+      '\n\nReload to try again, or go back and open Ship 3D, which needs only WebGL.';
     window.wayfarerPlay = { state: 'failed', error: String(err && err.message || err) };
   }
   const missing = Engine.getMissingFeatures({ threads: GODOT_THREADS_ENABLED });

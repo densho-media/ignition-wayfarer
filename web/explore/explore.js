@@ -414,7 +414,7 @@ if (renderer) {
     value.className = fact.known ? 'num' : 'num explore-open';
     value.textContent = fact.known ? `${fact.text}${fact.unit ? ` ${fact.unit}` : ''}` : 'OPEN';
     const mark = document.createElement('dd');
-    mark.className = `explore-mark ev-${fact.evidence}`;
+    mark.className = `explore-mark ev ev-${fact.evidence}`;
     mark.textContent = parts.evidence[fact.evidence];
     mark.title = `${fact.canon_status}${fact.source_ref ? ` · ${fact.source_ref} (data/source_map.toml)` : ''}`;
     row.append(term, value, mark);

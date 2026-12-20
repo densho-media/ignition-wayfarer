@@ -14,13 +14,13 @@ sys.path.insert(0, str(ROOT / 'src/wayfarer'))
 sys.path.insert(0, str(ROOT / 'tools'))
 
 EVIDENCE = {
-    'established': 'Established physics',
-    'modeled': 'Modeled result',
+    'phys': 'Established physics',
+    'model': 'Modeled result',
     'target': 'Design target',
-    'unresolved': 'Unresolved',
-    'fiction': 'Fictional assumption',
+    'open': 'Unresolved',
+    'fic': 'Fictional assumption',
 }
-STATUS_EVIDENCE = {'DERIVED': 'modeled', 'CALCULATED': 'modeled', 'OPEN': 'unresolved', 'HOLD': 'unresolved'}
+STATUS_EVIDENCE = {'DERIVED': 'model', 'CALCULATED': 'model', 'OPEN': 'open', 'HOLD': 'open'}
 
 PARTS = [
     {'id': 'S01', 'eyebrow': 'Shielding', 'name': 'Bow Shield and EYE',
@@ -94,9 +94,9 @@ def _owner(spec, path):
 
 def evidence(canon_status, known, track=None):
     if not known:
-        return 'unresolved'
+        return 'open'
     if track == 'F':
-        return 'fiction'
+        return 'fic'
     return STATUS_EVIDENCE.get(canon_status, 'target')
 
 

@@ -99,6 +99,8 @@ table.evo td:first-child { color: var(--muted); }
 .builder select { max-width: 100%; }
 .story section, .story .grid2 > *, .lever, .preset { min-width: 0; }
 form[data-evo] label, form[data-evo] select { max-width: 100%; min-width: 0; }
+.filters label, .filters select { max-width: 100%; min-width: 0; }
+@media (max-width: 359px) { .bt { white-space: normal; } main code { overflow-wrap: anywhere; } }
 .qa { grid-template-columns: minmax(0, 190px) minmax(0, 1fr); }
 .qa dt, .qa dd, .qa code { min-width: 0; overflow-wrap: anywhere; }
 @media (max-width: 640px) { .qa { grid-template-columns: minmax(0, 1fr); } }

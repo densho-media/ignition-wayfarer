@@ -185,7 +185,7 @@ def place(rel, page_title=''):
     if module is None or module['id'] == 'discover':
         return {'module': module, 'area': area, 'sub': sub, 'title': '', 'parent': None}
     if _is_page(module['href'], rel):
-        title, parent = (area if module.get('areas') else sub or module)['label'], None
+        title, parent = (module if module.get('areas') else sub or module)['label'], None
     elif area is not module and _is_page(area['href'], rel):
         title, parent = area['label'], module
     else:
@@ -434,10 +434,6 @@ def journey(prefix, rel):
     """The journey strip of a page: its step, the step before and after, progress dots (wos.js remembers the visited steps)."""
     here = rel[:-len('index.html')] if rel.endswith('index.html') else rel
     n = len(JOURNEY)
-    if here == 'simulations/':
-        return (f'<aside class="wos-guide wos-journey" data-guide="journey" aria-label="Journey"><p><b>New here?</b> Follow the journey: '
-                f'{n} steps from the fusion burn to first ignition. <a class="jn" href="{prefix}{JOURNEY[0][0]}">Start with {esc(JOURNEY[0][1])} {icon("arrow")}</a></p>'
-                '<button type="button" class="secondary" data-wos-dismiss>Hide</button></aside>')
     i = next((k for k, x in enumerate(JOURNEY) if x[0] == here), None)
     if i is None:
         return ''

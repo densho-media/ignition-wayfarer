@@ -489,12 +489,12 @@ html.wos-focus .wos-exit { display: inline-grid; }
   color: var(--ink); background: rgba(5, 7, 11, 0.72); border: 1px solid var(--line-strong); border-radius: 3px; }
 .dv-ev { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; padding: 0; }
 .dv-ev li { padding: 6px 10px; font-size: 13px; line-height: 16px; border: 1px solid; border-radius: 999px; }
-.ev-known, .ev-model { color: var(--accent); }
-.ev-target { color: var(--ink); }
-.ev-open { color: var(--warn); }
-.ev-fic { color: var(--accent-2); }
-.dv-ev .ev-model { border-style: dashed; }
-.dv-ev .ev-target { border-color: var(--control-edge); }
+.ev { border-width: 0; }
+.ev.ev-phys, .ev.ev-model { color: var(--accent); }
+.ev.ev-model { border-style: dashed; }
+.ev.ev-target { color: var(--ink); border-color: var(--control-edge); }
+.ev.ev-open { color: var(--warn); }
+.ev.ev-fic { color: var(--accent-2); border-style: dotted; }
 .dv-num h2 { display: flex; align-items: baseline; gap: 12px; font-size: 20px; }
 .dv-more { margin-left: auto; display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 600; }
 .dv-world { margin: 0 var(--gr) 0 var(--gl); padding: 20px; background: var(--surface-1); border: 1px solid color-mix(in srgb, var(--accent-2) 45%, transparent); border-radius: var(--r-2); }
