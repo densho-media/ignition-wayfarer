@@ -1,0 +1,9391 @@
+{
+ "browser": "158.0.8127.88",
+ "evidence_class": "EMU",
+ "links": {
+  "distinct_targets": 276,
+  "fragment_targets": 478,
+  "links": 3914,
+  "missing_file": [],
+  "missing_static_fragment": [],
+  "pages": 90,
+  "pages_never_linked": [],
+  "play_export_only": [
+   "play/GODOT_COPYRIGHT.txt",
+   "play/GODOT_LICENSE.txt"
+  ],
+  "script_routed_fragments": 331,
+  "with_fragment": 1942,
+  "with_query": 0
+ },
+ "pages": {
+  "engineering/baseline/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 2,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 6,
+    "screens": 5.83,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 15,
+    "small_targets": 36,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 0
+    },
+    "wire_bytes": 37730
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 2,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 6,
+    "screens": 15.29,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 21,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 1
+    },
+    "wire_bytes": 37730
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 2,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 6,
+    "screens": 12.27,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 21,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 4
+    },
+    "wire_bytes": 37730
+   }
+  },
+  "engineering/breakthrough-lab/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 13,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 1,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 6,
+    "screens": 12.34,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 24,
+    "small_targets": 108,
+    "tabs": {
+     "count": 16,
+     "out_of_view": 3
+    },
+    "wire_bytes": 67755
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 13,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 1,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 6,
+    "screens": 29.64,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 1,
+    "small_targets": 84,
+    "tabs": {
+     "count": 16,
+     "out_of_view": 10
+    },
+    "wire_bytes": 67755
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 13,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 1,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 6,
+    "screens": 23.43,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 1,
+    "small_targets": 84,
+    "tabs": {
+     "count": 16,
+     "out_of_view": 13
+    },
+    "wire_bytes": 67755
+   }
+  },
+  "engineering/build/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 12,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 1,
+    "heavy_without_click": [
+     "viewer/vendor/three/addons/loaders/DRACOLoader.js",
+     "viewer/vendor/three/addons/loaders/GLTFLoader.js",
+     "viewer/vendor/three/three.module.min.js",
+     "viewer/vendor/three/addons/controls/OrbitControls.js",
+     "viewer/vendor/three/addons/environments/RoomEnvironment.js",
+     "viewer/vendor/three/addons/utils/BufferGeometryUtils.js"
+    ],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 13,
+    "screens": 6.71,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 24,
+    "small_targets": 96,
+    "tabs": {
+     "count": 16,
+     "out_of_view": 3
+    },
+    "wire_bytes": 269926
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 12,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 1,
+    "heavy_without_click": [
+     "viewer/vendor/three/three.module.min.js",
+     "viewer/vendor/three/addons/environments/RoomEnvironment.js",
+     "viewer/vendor/three/addons/loaders/DRACOLoader.js",
+     "viewer/vendor/three/addons/controls/OrbitControls.js",
+     "viewer/vendor/three/addons/loaders/GLTFLoader.js",
+     "viewer/vendor/three/addons/utils/BufferGeometryUtils.js"
+    ],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 13,
+    "screens": 14.03,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 1,
+    "small_targets": 33,
+    "tabs": {
+     "count": 16,
+     "out_of_view": 10
+    },
+    "wire_bytes": 269926
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 12,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 1,
+    "heavy_without_click": [
+     "viewer/vendor/three/addons/loaders/DRACOLoader.js",
+     "viewer/vendor/three/addons/loaders/GLTFLoader.js",
+     "viewer/vendor/three/three.module.min.js",
+     "viewer/vendor/three/addons/environments/RoomEnvironment.js",
+     "viewer/vendor/three/addons/controls/OrbitControls.js",
+     "viewer/vendor/three/addons/utils/BufferGeometryUtils.js"
+    ],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 13,
+    "screens": 10.85,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 1,
+    "small_targets": 33,
+    "tabs": {
+     "count": 16,
+     "out_of_view": 13
+    },
+    "wire_bytes": 269926
+   }
+  },
+  "engineering/burn/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 2,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0.15,
+    "guides": 1,
+    "heavy_without_click": [
+     "viewer/vendor/three/addons/controls/OrbitControls.js",
+     "viewer/vendor/three/three.module.min.js"
+    ],
+    "journey": true,
+    "kind": "sim",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": {
+     "above_fold": false,
+     "text": "Begin the burn"
+    },
+    "requests": 16,
+    "screens": 2.79,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 27,
+    "small_targets": 50,
+    "tabs": {
+     "count": 16,
+     "out_of_view": 3
+    },
+    "wire_bytes": 294731
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 2,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 1,
+    "heavy_without_click": [
+     "viewer/vendor/three/addons/controls/OrbitControls.js",
+     "viewer/vendor/three/three.module.min.js"
+    ],
+    "journey": true,
+    "kind": "sim",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": {
+     "above_fold": false,
+     "text": "Begin the burn"
+    },
+    "requests": 16,
+    "screens": 6.14,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 4,
+    "small_targets": 25,
+    "tabs": {
+     "count": 16,
+     "out_of_view": 9
+    },
+    "wire_bytes": 294731
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 2,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0.16,
+    "guides": 1,
+    "heavy_without_click": [
+     "viewer/vendor/three/three.module.min.js",
+     "viewer/vendor/three/addons/controls/OrbitControls.js"
+    ],
+    "journey": true,
+    "kind": "sim",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": {
+     "above_fold": false,
+     "text": "Begin the burn"
+    },
+    "requests": 16,
+    "screens": 3.99,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 4,
+    "small_targets": 25,
+    "tabs": {
+     "count": 16,
+     "out_of_view": 13
+    },
+    "wire_bytes": 294731
+   }
+  },
+  "engineering/compare/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 2,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 1,
+    "heavy_without_click": [
+     "viewer/vendor/three/addons/loaders/GLTFLoader.js",
+     "viewer/vendor/three/addons/loaders/DRACOLoader.js",
+     "viewer/vendor/three/addons/environments/RoomEnvironment.js",
+     "viewer/vendor/three/addons/utils/BufferGeometryUtils.js",
+     "viewer/vendor/three/addons/controls/OrbitControls.js",
+     "viewer/vendor/three/three.module.min.js"
+    ],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 13,
+    "screens": 1.93,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 24,
+    "small_targets": 52,
+    "tabs": {
+     "count": 16,
+     "out_of_view": 3
+    },
+    "wire_bytes": 264727
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 2,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 1,
+    "heavy_without_click": [
+     "viewer/vendor/three/addons/environments/RoomEnvironment.js",
+     "viewer/vendor/three/addons/controls/OrbitControls.js",
+     "viewer/vendor/three/addons/utils/BufferGeometryUtils.js",
+     "viewer/vendor/three/three.module.min.js",
+     "viewer/vendor/three/addons/loaders/DRACOLoader.js",
+     "viewer/vendor/three/addons/loaders/GLTFLoader.js"
+    ],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 13,
+    "screens": 3.57,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 1,
+    "small_targets": 28,
+    "tabs": {
+     "count": 16,
+     "out_of_view": 10
+    },
+    "wire_bytes": 264727
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 2,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 1,
+    "heavy_without_click": [
+     "viewer/vendor/three/addons/environments/RoomEnvironment.js",
+     "viewer/vendor/three/three.module.min.js",
+     "viewer/vendor/three/addons/controls/OrbitControls.js",
+     "viewer/vendor/three/addons/loaders/DRACOLoader.js",
+     "viewer/vendor/three/addons/loaders/GLTFLoader.js",
+     "viewer/vendor/three/addons/utils/BufferGeometryUtils.js"
+    ],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 13,
+    "screens": 2.49,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 1,
+    "small_targets": 28,
+    "tabs": {
+     "count": 16,
+     "out_of_view": 13
+    },
+    "wire_bytes": 264727
+   }
+  },
+  "engineering/dust/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 4,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 1,
+    "heavy_without_click": [
+     "viewer/vendor/three/three.module.min.js",
+     "viewer/vendor/three/addons/controls/OrbitControls.js"
+    ],
+    "journey": false,
+    "kind": "sim",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 10,
+    "screens": 4.52,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 24,
+    "small_targets": 62,
+    "tabs": {
+     "count": 16,
+     "out_of_view": 3
+    },
+    "wire_bytes": 256269
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 4,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 1,
+    "heavy_without_click": [
+     "viewer/vendor/three/three.module.min.js",
+     "viewer/vendor/three/addons/controls/OrbitControls.js"
+    ],
+    "journey": false,
+    "kind": "sim",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 10,
+    "screens": 10.69,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 1,
+    "small_targets": 37,
+    "tabs": {
+     "count": 16,
+     "out_of_view": 9
+    },
+    "wire_bytes": 256269
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 4,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 1,
+    "heavy_without_click": [
+     "viewer/vendor/three/three.module.min.js",
+     "viewer/vendor/three/addons/controls/OrbitControls.js"
+    ],
+    "journey": false,
+    "kind": "sim",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 10,
+    "screens": 13.06,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 1,
+    "small_targets": 35,
+    "tabs": {
+     "count": 16,
+     "out_of_view": 12
+    },
+    "wire_bytes": 256269
+   }
+  },
+  "engineering/evolution/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 2,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 6,
+    "screens": 6.14,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 15,
+    "small_targets": 33,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 0
+    },
+    "wire_bytes": 49139
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 2,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 6,
+    "screens": 10.76,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 18,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 1
+    },
+    "wire_bytes": 49139
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 2,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 6,
+    "screens": 8.82,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 18,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 4
+    },
+    "wire_bytes": 49139
+   }
+  },
+  "engineering/fiji-drive/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 6,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 2,
+    "heavy_without_click": [],
+    "journey": true,
+    "kind": "sim",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 7,
+    "screens": 3.67,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 27,
+    "small_targets": 59,
+    "tabs": {
+     "count": 16,
+     "out_of_view": 3
+    },
+    "wire_bytes": 48455
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 6,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 2,
+    "heavy_without_click": [],
+    "journey": true,
+    "kind": "sim",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 7,
+    "screens": 7.69,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 4,
+    "small_targets": 34,
+    "tabs": {
+     "count": 16,
+     "out_of_view": 8
+    },
+    "wire_bytes": 48455
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 6,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 2,
+    "heavy_without_click": [],
+    "journey": true,
+    "kind": "sim",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 7,
+    "screens": 5.89,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 4,
+    "small_targets": 34,
+    "tabs": {
+     "count": 16,
+     "out_of_view": 12
+    },
+    "wire_bytes": 48455
+   }
+  },
+  "engineering/first-ignition/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 1,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0.21,
+    "guides": 1,
+    "heavy_without_click": [
+     "viewer/vendor/three/three.module.min.js"
+    ],
+    "journey": true,
+    "kind": "sim",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 14,
+    "screens": 1.97,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 27,
+    "small_targets": 42,
+    "tabs": {
+     "count": 16,
+     "out_of_view": 3
+    },
+    "wire_bytes": 256804
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 1,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 1,
+    "heavy_without_click": [
+     "viewer/vendor/three/three.module.min.js"
+    ],
+    "journey": true,
+    "kind": "sim",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 14,
+    "screens": 4.7,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 4,
+    "small_targets": 18,
+    "tabs": {
+     "count": 16,
+     "out_of_view": 10
+    },
+    "wire_bytes": 256804
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 1,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0.29,
+    "guides": 1,
+    "heavy_without_click": [
+     "viewer/vendor/three/three.module.min.js"
+    ],
+    "journey": true,
+    "kind": "sim",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 14,
+    "screens": 2.89,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 4,
+    "small_targets": 17,
+    "tabs": {
+     "count": 16,
+     "out_of_view": 13
+    },
+    "wire_bytes": 256804
+   }
+  },
+  "engineering/flight/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 2,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 4,
+    "errors": [],
+    "first_canvas_share": 0.14,
+    "guides": 1,
+    "heavy_without_click": [
+     "viewer/vendor/three/three.module.min.js"
+    ],
+    "journey": true,
+    "kind": "sim",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 15,
+    "screens": 3.65,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 27,
+    "small_targets": 45,
+    "tabs": {
+     "count": 16,
+     "out_of_view": 3
+    },
+    "wire_bytes": 243775
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 2,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 4,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 1,
+    "heavy_without_click": [
+     "viewer/vendor/three/three.module.min.js"
+    ],
+    "journey": true,
+    "kind": "sim",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 15,
+    "screens": 9.19,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 4,
+    "small_targets": 21,
+    "tabs": {
+     "count": 16,
+     "out_of_view": 9
+    },
+    "wire_bytes": 243775
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 2,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 4,
+    "errors": [],
+    "first_canvas_share": 0.06,
+    "guides": 1,
+    "heavy_without_click": [
+     "viewer/vendor/three/three.module.min.js"
+    ],
+    "journey": true,
+    "kind": "sim",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 15,
+    "screens": 5.42,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 4,
+    "small_targets": 21,
+    "tabs": {
+     "count": 16,
+     "out_of_view": 13
+    },
+    "wire_bytes": 243775
+   }
+  },
+  "engineering/fortress/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 1,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0.14,
+    "guides": 1,
+    "heavy_without_click": [
+     "viewer/vendor/three/three.module.min.js",
+     "viewer/vendor/three/addons/controls/OrbitControls.js"
+    ],
+    "journey": true,
+    "kind": "sim",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 10,
+    "screens": 2.89,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 27,
+    "small_targets": 44,
+    "tabs": {
+     "count": 16,
+     "out_of_view": 3
+    },
+    "wire_bytes": 218773
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 1,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 1,
+    "heavy_without_click": [
+     "viewer/vendor/three/three.module.min.js",
+     "viewer/vendor/three/addons/controls/OrbitControls.js"
+    ],
+    "journey": true,
+    "kind": "sim",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 10,
+    "screens": 5.52,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 4,
+    "small_targets": 20,
+    "tabs": {
+     "count": 16,
+     "out_of_view": 9
+    },
+    "wire_bytes": 218773
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 1,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0.2,
+    "guides": 1,
+    "heavy_without_click": [
+     "viewer/vendor/three/three.module.min.js",
+     "viewer/vendor/three/addons/controls/OrbitControls.js"
+    ],
+    "journey": true,
+    "kind": "sim",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 10,
+    "screens": 4.64,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 4,
+    "small_targets": 20,
+    "tabs": {
+     "count": 16,
+     "out_of_view": 13
+    },
+    "wire_bytes": 218773
+   }
+  },
+  "engineering/fusion-ignition/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [
+     "div.fi-chapters"
+    ],
+    "details": 21,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 2,
+    "heavy_without_click": [],
+    "journey": true,
+    "kind": "sim",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 9,
+    "screens": 23.03,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 26,
+    "small_targets": 74,
+    "tabs": {
+     "count": 16,
+     "out_of_view": 3
+    },
+    "wire_bytes": 293185
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [
+     "div.fi-chapters"
+    ],
+    "details": 21,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 2,
+    "heavy_without_click": [],
+    "journey": true,
+    "kind": "sim",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 9,
+    "screens": 53.35,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 3,
+    "small_targets": 42,
+    "tabs": {
+     "count": 16,
+     "out_of_view": 8
+    },
+    "wire_bytes": 293185
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [
+     "div.fi-chapters",
+     "div.fi-stages"
+    ],
+    "details": 21,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 2,
+    "heavy_without_click": [],
+    "journey": true,
+    "kind": "sim",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 9,
+    "screens": 29.16,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 3,
+    "small_targets": 32,
+    "tabs": {
+     "count": 16,
+     "out_of_view": 12
+    },
+    "wire_bytes": 293185
+   }
+  },
+  "engineering/fusion/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 1,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0.03,
+    "guides": 2,
+    "heavy_without_click": [],
+    "journey": true,
+    "kind": "sim",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 8,
+    "screens": 3.92,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 27,
+    "small_targets": 52,
+    "tabs": {
+     "count": 16,
+     "out_of_view": 3
+    },
+    "wire_bytes": 58890
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 1,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 2,
+    "heavy_without_click": [],
+    "journey": true,
+    "kind": "sim",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 8,
+    "screens": 10.56,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 4,
+    "small_targets": 28,
+    "tabs": {
+     "count": 16,
+     "out_of_view": 8
+    },
+    "wire_bytes": 58890
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 1,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 2,
+    "heavy_without_click": [],
+    "journey": true,
+    "kind": "sim",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 8,
+    "screens": 7.35,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 4,
+    "small_targets": 21,
+    "tabs": {
+     "count": 16,
+     "out_of_view": 13
+    },
+    "wire_bytes": 58890
+   }
+  },
+  "engineering/human-g/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 2,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 8,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 2,
+    "heavy_without_click": [],
+    "journey": true,
+    "kind": "sim",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": {
+     "above_fold": true,
+     "text": "Feel it first: The Burn"
+    },
+    "requests": 12,
+    "screens": 10.56,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 27,
+    "small_targets": 64,
+    "tabs": {
+     "count": 16,
+     "out_of_view": 3
+    },
+    "wire_bytes": 88213
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 2,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 8,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 2,
+    "heavy_without_click": [],
+    "journey": true,
+    "kind": "sim",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": {
+     "above_fold": false,
+     "text": "Feel it first: The Burn"
+    },
+    "requests": 12,
+    "screens": 27,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 4,
+    "small_targets": 39,
+    "tabs": {
+     "count": 16,
+     "out_of_view": 9
+    },
+    "wire_bytes": 88213
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 2,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 8,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 2,
+    "heavy_without_click": [],
+    "journey": true,
+    "kind": "sim",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": {
+     "above_fold": true,
+     "text": "Feel it first: The Burn"
+    },
+    "requests": 12,
+    "screens": 16.89,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 4,
+    "small_targets": 38,
+    "tabs": {
+     "count": 16,
+     "out_of_view": 13
+    },
+    "wire_bytes": 88213
+   }
+  },
+  "engineering/ignition/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 1,
+    "heavy_without_click": [
+     "viewer/vendor/three/addons/environments/RoomEnvironment.js",
+     "viewer/vendor/three/addons/utils/BufferGeometryUtils.js",
+     "viewer/vendor/three/three.module.min.js",
+     "viewer/vendor/three/addons/controls/OrbitControls.js"
+    ],
+    "journey": false,
+    "kind": "sim",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 11,
+    "screens": 6.59,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 24,
+    "small_targets": 59,
+    "tabs": {
+     "count": 16,
+     "out_of_view": 3
+    },
+    "wire_bytes": 246020
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 1,
+    "heavy_without_click": [
+     "viewer/vendor/three/three.module.min.js",
+     "viewer/vendor/three/addons/utils/BufferGeometryUtils.js",
+     "viewer/vendor/three/addons/environments/RoomEnvironment.js",
+     "viewer/vendor/three/addons/controls/OrbitControls.js"
+    ],
+    "journey": false,
+    "kind": "sim",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 11,
+    "screens": 15.11,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 1,
+    "small_targets": 34,
+    "tabs": {
+     "count": 16,
+     "out_of_view": 9
+    },
+    "wire_bytes": 246020
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 1,
+    "heavy_without_click": [
+     "viewer/vendor/three/three.module.min.js",
+     "viewer/vendor/three/addons/environments/RoomEnvironment.js",
+     "viewer/vendor/three/addons/utils/BufferGeometryUtils.js",
+     "viewer/vendor/three/addons/controls/OrbitControls.js"
+    ],
+    "journey": false,
+    "kind": "sim",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 11,
+    "screens": 13.22,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 1,
+    "small_targets": 32,
+    "tabs": {
+     "count": 16,
+     "out_of_view": 12
+    },
+    "wire_bytes": 246020
+   }
+  },
+  "engineering/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 18,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 1,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 7,
+    "screens": 18.35,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 15,
+    "small_targets": 117,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 0
+    },
+    "wire_bytes": 125406
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 18,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 1,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 6,
+    "screens": 45.7,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 93,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 1
+    },
+    "wire_bytes": 101788
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 18,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 1,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 6,
+    "screens": 40.49,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 94,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 4
+    },
+    "wire_bytes": 101788
+   }
+  },
+  "engineering/mission/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 1,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 7,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 1,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "sim",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 14,
+    "screens": 6.04,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 24,
+    "small_targets": 67,
+    "tabs": {
+     "count": 16,
+     "out_of_view": 3
+    },
+    "wire_bytes": 242514
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 1,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 7,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 1,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "sim",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 14,
+    "screens": 12.23,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 1,
+    "small_targets": 42,
+    "tabs": {
+     "count": 16,
+     "out_of_view": 8
+    },
+    "wire_bytes": 242514
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 1,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 7,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 1,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "sim",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 14,
+    "screens": 8.6,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 1,
+    "small_targets": 27,
+    "tabs": {
+     "count": 16,
+     "out_of_view": 13
+    },
+    "wire_bytes": 242514
+   }
+  },
+  "engineering/problems/fdp1-requirements/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 6.61,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 15,
+    "small_targets": 63,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 0
+    },
+    "wire_bytes": 51177
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 13.51,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 48,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 1
+    },
+    "wire_bytes": 51177
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 10.25,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 48,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 5
+    },
+    "wire_bytes": 51177
+   }
+  },
+  "engineering/protection/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 2,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 6,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 1,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "sim",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 11,
+    "screens": 5.83,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 24,
+    "small_targets": 56,
+    "tabs": {
+     "count": 16,
+     "out_of_view": 3
+    },
+    "wire_bytes": 730347
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 2,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 6,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 1,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "sim",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 11,
+    "screens": 14.81,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 1,
+    "small_targets": 31,
+    "tabs": {
+     "count": 16,
+     "out_of_view": 8
+    },
+    "wire_bytes": 730347
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 2,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 6,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 1,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "sim",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 10,
+    "screens": 11.26,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 1,
+    "small_targets": 30,
+    "tabs": {
+     "count": 16,
+     "out_of_view": 12
+    },
+    "wire_bytes": 524235
+   }
+  },
+  "engineering/studies/acceleration-couch/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 1.11,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 15,
+    "small_targets": 24,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 0
+    },
+    "wire_bytes": 26321
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 1.69,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 9,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 1
+    },
+    "wire_bytes": 26321
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 1.18,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 9,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 5
+    },
+    "wire_bytes": 26321
+   }
+  },
+  "engineering/studies/accelerator-fusion/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 1.12,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 15,
+    "small_targets": 24,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 0
+    },
+    "wire_bytes": 26482
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 2.34,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 9,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 1
+    },
+    "wire_bytes": 26482
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 1.65,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 9,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 5
+    },
+    "wire_bytes": 26482
+   }
+  },
+  "engineering/studies/assembly-sequence/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 1.4,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 15,
+    "small_targets": 24,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 0
+    },
+    "wire_bytes": 28987
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 3.05,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 9,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 1
+    },
+    "wire_bytes": 28987
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 2.13,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 9,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 5
+    },
+    "wire_bytes": 28987
+   }
+  },
+  "engineering/studies/breakthrough-lab/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 2.66,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 15,
+    "small_targets": 25,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 0
+    },
+    "wire_bytes": 28955
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 5.7,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 10,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 1
+    },
+    "wire_bytes": 28955
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 4.36,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 10,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 5
+    },
+    "wire_bytes": 28955
+   }
+  },
+  "engineering/studies/burn-campaign/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 1.11,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 15,
+    "small_targets": 24,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 0
+    },
+    "wire_bytes": 26249
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 1.63,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 9,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 1
+    },
+    "wire_bytes": 26249
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 1.18,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 9,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 5
+    },
+    "wire_bytes": 26249
+   }
+  },
+  "engineering/studies/connected-experience/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 2.14,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 15,
+    "small_targets": 25,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 0
+    },
+    "wire_bytes": 27814
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 4.99,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 10,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 1
+    },
+    "wire_bytes": 27814
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 4.01,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 10,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 5
+    },
+    "wire_bytes": 27814
+   }
+  },
+  "engineering/studies/crown-structural-reverification/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 1.38,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 15,
+    "small_targets": 25,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 0
+    },
+    "wire_bytes": 27057
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 3.18,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 10,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 1
+    },
+    "wire_bytes": 27057
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 2.43,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 9,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 5
+    },
+    "wire_bytes": 27057
+   }
+  },
+  "engineering/studies/deadship/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 2.35,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 15,
+    "small_targets": 25,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 0
+    },
+    "wire_bytes": 26743
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 4.89,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 10,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 1
+    },
+    "wire_bytes": 26743
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 3.55,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 10,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 5
+    },
+    "wire_bytes": 26743
+   }
+  },
+  "engineering/studies/directional-protection/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 7,
+    "screens": 2.58,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 15,
+    "small_targets": 25,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 0
+    },
+    "wire_bytes": 35124
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 7,
+    "screens": 6.39,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 10,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 1
+    },
+    "wire_bytes": 35124
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 7,
+    "screens": 4.89,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 10,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 5
+    },
+    "wire_bytes": 35124
+   }
+  },
+  "engineering/studies/dpa-integration/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 1.24,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 15,
+    "small_targets": 25,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 0
+    },
+    "wire_bytes": 25829
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 2.63,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 10,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 1
+    },
+    "wire_bytes": 25829
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 1.84,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 10,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 5
+    },
+    "wire_bytes": 25829
+   }
+  },
+  "engineering/studies/dust-impacts/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 1.11,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 15,
+    "small_targets": 24,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 0
+    },
+    "wire_bytes": 26745
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 2.15,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 9,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 1
+    },
+    "wire_bytes": 26745
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 1.41,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 9,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 5
+    },
+    "wire_bytes": 26745
+   }
+  },
+  "engineering/studies/dust-protection-engine-thermal/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 1.41,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 15,
+    "small_targets": 25,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 0
+    },
+    "wire_bytes": 26674
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 3.04,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 10,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 1
+    },
+    "wire_bytes": 26674
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 2.16,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 9,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 5
+    },
+    "wire_bytes": 26674
+   }
+  },
+  "engineering/studies/dust-protection-system/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 16,
+    "screens": 3.47,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 15,
+    "small_targets": 26,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 0
+    },
+    "wire_bytes": 557519
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 16,
+    "screens": 8.59,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 11,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 1
+    },
+    "wire_bytes": 557519
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 16,
+    "screens": 6.86,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 11,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 5
+    },
+    "wire_bytes": 557519
+   }
+  },
+  "engineering/studies/external-pulse/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 6,
+    "screens": 2.26,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 15,
+    "small_targets": 25,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 0
+    },
+    "wire_bytes": 30948
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 6,
+    "screens": 5.19,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 10,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 1
+    },
+    "wire_bytes": 30948
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 6,
+    "screens": 3.94,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 10,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 5
+    },
+    "wire_bytes": 30948
+   }
+  },
+  "engineering/studies/fiji-drive-architecture/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 2.35,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 15,
+    "small_targets": 25,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 0
+    },
+    "wire_bytes": 28696
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 5.47,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 10,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 1
+    },
+    "wire_bytes": 28696
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 4.3,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 10,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 5
+    },
+    "wire_bytes": 28696
+   }
+  },
+  "engineering/studies/first-ignition-d/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 1.11,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 15,
+    "small_targets": 24,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 0
+    },
+    "wire_bytes": 26695
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 1.69,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 9,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 1
+    },
+    "wire_bytes": 26695
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 1.18,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 9,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 5
+    },
+    "wire_bytes": 26695
+   }
+  },
+  "engineering/studies/first-ignition/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 1.11,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 15,
+    "small_targets": 24,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 0
+    },
+    "wire_bytes": 27353
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 1.63,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 9,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 1
+    },
+    "wire_bytes": 27353
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 1.18,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 9,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 5
+    },
+    "wire_bytes": 27353
+   }
+  },
+  "engineering/studies/flight-state/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 1.41,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 15,
+    "small_targets": 25,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 0
+    },
+    "wire_bytes": 26896
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 3.07,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 10,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 1
+    },
+    "wire_bytes": 26896
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 2.29,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 10,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 5
+    },
+    "wire_bytes": 26896
+   }
+  },
+  "engineering/studies/fortress-architecture/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 1.6,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 15,
+    "small_targets": 24,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 0
+    },
+    "wire_bytes": 27352
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 3.58,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 9,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 1
+    },
+    "wire_bytes": 27352
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 2.48,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 9,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 5
+    },
+    "wire_bytes": 27352
+   }
+  },
+  "engineering/studies/fortress-envelopes/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 1.62,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 15,
+    "small_targets": 24,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 0
+    },
+    "wire_bytes": 27136
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 3.57,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 9,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 1
+    },
+    "wire_bytes": 27136
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 2.55,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 9,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 5
+    },
+    "wire_bytes": 27136
+   }
+  },
+  "engineering/studies/fortress-flight/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 1.41,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 15,
+    "small_targets": 24,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 0
+    },
+    "wire_bytes": 27570
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 2.86,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 9,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 1
+    },
+    "wire_bytes": 27570
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 1.95,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 9,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 5
+    },
+    "wire_bytes": 27570
+   }
+  },
+  "engineering/studies/fortress-manoeuvre/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 1.59,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 15,
+    "small_targets": 24,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 0
+    },
+    "wire_bytes": 26712
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 3.4,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 9,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 1
+    },
+    "wire_bytes": 26712
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 2.42,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 9,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 5
+    },
+    "wire_bytes": 26712
+   }
+  },
+  "engineering/studies/fortress-propulsion/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 1.56,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 15,
+    "small_targets": 24,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 0
+    },
+    "wire_bytes": 27428
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 3.46,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 9,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 1
+    },
+    "wire_bytes": 27428
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 2.4,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 9,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 5
+    },
+    "wire_bytes": 27428
+   }
+  },
+  "engineering/studies/fortress-qualification/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 1.23,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 15,
+    "small_targets": 24,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 0
+    },
+    "wire_bytes": 27005
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 2.69,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 9,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 1
+    },
+    "wire_bytes": 27005
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 1.74,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 9,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 5
+    },
+    "wire_bytes": 27005
+   }
+  },
+  "engineering/studies/fortress-s/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 1.11,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 15,
+    "small_targets": 24,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 0
+    },
+    "wire_bytes": 25937
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 1.63,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 9,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 1
+    },
+    "wire_bytes": 25937
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 1.18,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 9,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 5
+    },
+    "wire_bytes": 25937
+   }
+  },
+  "engineering/studies/fortress-sprint/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 1.11,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 15,
+    "small_targets": 24,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 0
+    },
+    "wire_bytes": 27120
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 2.15,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 9,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 1
+    },
+    "wire_bytes": 27120
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 1.34,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 9,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 5
+    },
+    "wire_bytes": 27120
+   }
+  },
+  "engineering/studies/fortress-topology/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 1.11,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 15,
+    "small_targets": 24,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 0
+    },
+    "wire_bytes": 26597
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 1.63,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 9,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 1
+    },
+    "wire_bytes": 26597
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 1.18,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 9,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 5
+    },
+    "wire_bytes": 26597
+   }
+  },
+  "engineering/studies/fortress-wsi/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 1.68,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 15,
+    "small_targets": 24,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 0
+    },
+    "wire_bytes": 28069
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 3.92,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 9,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 1
+    },
+    "wire_bytes": 28069
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 2.85,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 9,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 5
+    },
+    "wire_bytes": 28069
+   }
+  },
+  "engineering/studies/four-burn-mission/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 14,
+    "screens": 3.03,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 15,
+    "small_targets": 25,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 0
+    },
+    "wire_bytes": 1004222
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 14,
+    "screens": 7.45,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 10,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 1
+    },
+    "wire_bytes": 1004222
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 14,
+    "screens": 5.68,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 10,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 5
+    },
+    "wire_bytes": 1004222
+   }
+  },
+  "engineering/studies/fuel-propellant/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 1.47,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 15,
+    "small_targets": 24,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 0
+    },
+    "wire_bytes": 26353
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 3.26,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 9,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 1
+    },
+    "wire_bytes": 26353
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 2.27,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 9,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 5
+    },
+    "wire_bytes": 26353
+   }
+  },
+  "engineering/studies/fusion-ignition/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 1.15,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 15,
+    "small_targets": 24,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 0
+    },
+    "wire_bytes": 28055
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 2.5,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 9,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 1
+    },
+    "wire_bytes": 28055
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 1.94,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 9,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 5
+    },
+    "wire_bytes": 28055
+   }
+  },
+  "engineering/studies/graded-thermal-blade/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 1.82,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 15,
+    "small_targets": 24,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 0
+    },
+    "wire_bytes": 29722
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 4.08,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 9,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 1
+    },
+    "wire_bytes": 29722
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 3.03,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 9,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 5
+    },
+    "wire_bytes": 29722
+   }
+  },
+  "engineering/studies/hardening-reconcile/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 1.24,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 15,
+    "small_targets": 25,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 0
+    },
+    "wire_bytes": 25930
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 2.67,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 10,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 1
+    },
+    "wire_bytes": 25930
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 1.93,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 10,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 5
+    },
+    "wire_bytes": 25930
+   }
+  },
+  "engineering/studies/human-acceleration/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 1.11,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 15,
+    "small_targets": 24,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 0
+    },
+    "wire_bytes": 27664
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 2.31,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 9,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 1
+    },
+    "wire_bytes": 27664
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 1.61,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 9,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 5
+    },
+    "wire_bytes": 27664
+   }
+  },
+  "engineering/studies/human-sensitivity/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 1.11,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 15,
+    "small_targets": 24,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 0
+    },
+    "wire_bytes": 28374
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 2.15,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 9,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 1
+    },
+    "wire_bytes": 28374
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 1.32,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 9,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 5
+    },
+    "wire_bytes": 28374
+   }
+  },
+  "engineering/studies/ignition-failures/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 1.11,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 15,
+    "small_targets": 24,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 0
+    },
+    "wire_bytes": 26128
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 2.21,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 9,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 1
+    },
+    "wire_bytes": 26128
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 1.34,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 9,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 5
+    },
+    "wire_bytes": 26128
+   }
+  },
+  "engineering/studies/mat2-evidence/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 1.27,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 15,
+    "small_targets": 25,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 0
+    },
+    "wire_bytes": 26099
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 2.67,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 10,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 1
+    },
+    "wire_bytes": 26099
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 1.88,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 10,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 5
+    },
+    "wire_bytes": 26099
+   }
+  },
+  "engineering/studies/mat2-integration/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 1.3,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 15,
+    "small_targets": 25,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 0
+    },
+    "wire_bytes": 26324
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 2.74,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 10,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 1
+    },
+    "wire_bytes": 26324
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 2.03,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 10,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 5
+    },
+    "wire_bytes": 26324
+   }
+  },
+  "engineering/studies/mission-replay/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 1.41,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 15,
+    "small_targets": 25,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 0
+    },
+    "wire_bytes": 28481
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 2.96,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 10,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 1
+    },
+    "wire_bytes": 28481
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 2.23,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 10,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 5
+    },
+    "wire_bytes": 28481
+   }
+  },
+  "engineering/studies/mobile-runtime/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 1.38,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 15,
+    "small_targets": 25,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 0
+    },
+    "wire_bytes": 26537
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 3.06,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 10,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 1
+    },
+    "wire_bytes": 26537
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 2.3,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 10,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 5
+    },
+    "wire_bytes": 26537
+   }
+  },
+  "engineering/studies/primary-structural-architecture/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 8,
+    "screens": 1.6,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 15,
+    "small_targets": 24,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 0
+    },
+    "wire_bytes": 31755
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 8,
+    "screens": 3.63,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 9,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 1
+    },
+    "wire_bytes": 31755
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 8,
+    "screens": 2.62,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 8,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 5
+    },
+    "wire_bytes": 31755
+   }
+  },
+  "engineering/studies/production-integration/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 2.01,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 15,
+    "small_targets": 25,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 0
+    },
+    "wire_bytes": 27042
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 4.55,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 10,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 1
+    },
+    "wire_bytes": 27042
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 3.64,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 10,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 5
+    },
+    "wire_bytes": 27042
+   }
+  },
+  "engineering/studies/route-lighting/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 1.48,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 15,
+    "small_targets": 25,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 0
+    },
+    "wire_bytes": 26735
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 3.35,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 10,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 1
+    },
+    "wire_bytes": 26735
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 2.6,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 10,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 5
+    },
+    "wire_bytes": 26735
+   }
+  },
+  "engineering/studies/selective-fusion/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 1.12,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 15,
+    "small_targets": 24,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 0
+    },
+    "wire_bytes": 27640
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 2.39,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 9,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 1
+    },
+    "wire_bytes": 27640
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 1.75,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 9,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 5
+    },
+    "wire_bytes": 27640
+   }
+  },
+  "engineering/studies/ship-systems-architecture/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 23,
+    "screens": 3.61,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 15,
+    "small_targets": 27,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 0
+    },
+    "wire_bytes": 66781
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 23,
+    "screens": 8.72,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 12,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 1
+    },
+    "wire_bytes": 66781
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 23,
+    "screens": 6.38,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 12,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 5
+    },
+    "wire_bytes": 66781
+   }
+  },
+  "engineering/studies/sustained-burn/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 1.11,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 15,
+    "small_targets": 24,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 0
+    },
+    "wire_bytes": 26584
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 1.63,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 9,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 1
+    },
+    "wire_bytes": 26584
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 1.18,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 9,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 5
+    },
+    "wire_bytes": 26584
+   }
+  },
+  "engineering/studies/vertex-closure/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 1.42,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 15,
+    "small_targets": 24,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 0
+    },
+    "wire_bytes": 26267
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 3.17,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 9,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 1
+    },
+    "wire_bytes": 26267
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 2.17,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 9,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 5
+    },
+    "wire_bytes": 26267
+   }
+  },
+  "engineering/studies/vertex-compact-engine/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 76,
+    "screens": 8.4,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 15,
+    "small_targets": 24,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 0
+    },
+    "wire_bytes": 55993664
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 76,
+    "screens": 24.8,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 9,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 1
+    },
+    "wire_bytes": 55993664
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 66,
+    "screens": 20.12,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 9,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 5
+    },
+    "wire_bytes": 46526280
+   }
+  },
+  "engineering/studies/wsi-architecture/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 1.99,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 15,
+    "small_targets": 25,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 0
+    },
+    "wire_bytes": 26663
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 4.22,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 10,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 1
+    },
+    "wire_bytes": 26663
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 2.8,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 10,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 5
+    },
+    "wire_bytes": 26663
+   }
+  },
+  "engineering/variants/acceleration-couch/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 1.11,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 15,
+    "small_targets": 24,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 0
+    },
+    "wire_bytes": 25385
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 1.63,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 9,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 1
+    },
+    "wire_bytes": 25385
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 1.18,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 9,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 5
+    },
+    "wire_bytes": 25385
+   }
+  },
+  "engineering/variants/brow-eye-closure/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 8,
+    "screens": 2.52,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 15,
+    "small_targets": 26,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 0
+    },
+    "wire_bytes": 470187
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 8,
+    "screens": 5.94,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 11,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 1
+    },
+    "wire_bytes": 470187
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 8,
+    "screens": 4.57,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 11,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 5
+    },
+    "wire_bytes": 470187
+   }
+  },
+  "engineering/variants/eye-lance-modes/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 21,
+    "screens": 4.49,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 15,
+    "small_targets": 25,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 0
+    },
+    "wire_bytes": 2518292
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 21,
+    "screens": 11.68,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 10,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 1
+    },
+    "wire_bytes": 2518292
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 21,
+    "screens": 9.44,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 10,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 5
+    },
+    "wire_bytes": 2518292
+   }
+  },
+  "engineering/variants/fdp1/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 8,
+    "screens": 1.84,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 15,
+    "small_targets": 25,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 0
+    },
+    "wire_bytes": 35520
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 8,
+    "screens": 3.86,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 10,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 1
+    },
+    "wire_bytes": 35520
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 8,
+    "screens": 2.8,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 10,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 5
+    },
+    "wire_bytes": 35520
+   }
+  },
+  "engineering/variants/fiji-drive/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 8,
+    "screens": 2.1,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 15,
+    "small_targets": 25,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 0
+    },
+    "wire_bytes": 40969
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 8,
+    "screens": 4.36,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 10,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 1
+    },
+    "wire_bytes": 40969
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 8,
+    "screens": 2.63,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 10,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 5
+    },
+    "wire_bytes": 40969
+   }
+  },
+  "engineering/variants/fiji-exhaust-modes/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 14,
+    "screens": 3.81,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 15,
+    "small_targets": 25,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 0
+    },
+    "wire_bytes": 4210610
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 14,
+    "screens": 9.05,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 10,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 1
+    },
+    "wire_bytes": 4210610
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 11,
+    "screens": 6.77,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 10,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 5
+    },
+    "wire_bytes": 2932178
+   }
+  },
+  "engineering/variants/fortress/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 1.11,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 15,
+    "small_targets": 24,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 0
+    },
+    "wire_bytes": 26015
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 2.1,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 9,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 1
+    },
+    "wire_bytes": 26015
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 1.23,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 9,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 5
+    },
+    "wire_bytes": 26015
+   }
+  },
+  "engineering/variants/habitat-crown-bracing/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 8,
+    "screens": 1.72,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 15,
+    "small_targets": 25,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 0
+    },
+    "wire_bytes": 545483
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 8,
+    "screens": 3.59,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 10,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 1
+    },
+    "wire_bytes": 545483
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 8,
+    "screens": 2.67,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 10,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 5
+    },
+    "wire_bytes": 545483
+   }
+  },
+  "engineering/variants/halo-vertex/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 8,
+    "screens": 1.82,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 15,
+    "small_targets": 24,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 0
+    },
+    "wire_bytes": 4143143
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 8,
+    "screens": 3.77,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 9,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 1
+    },
+    "wire_bytes": 4143143
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 8,
+    "screens": 2.94,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 9,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 5
+    },
+    "wire_bytes": 4143143
+   }
+  },
+  "engineering/variants/reconciled-wayfarer/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 7,
+    "screens": 2.65,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 15,
+    "small_targets": 26,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 0
+    },
+    "wire_bytes": 709659
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 7,
+    "screens": 6.73,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 11,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 1
+    },
+    "wire_bytes": 709659
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 7,
+    "screens": 5.14,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 11,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 5
+    },
+    "wire_bytes": 709659
+   }
+  },
+  "engineering/variants/redesign-layout/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 1.11,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 15,
+    "small_targets": 24,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 0
+    },
+    "wire_bytes": 28225
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 2.18,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 9,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 1
+    },
+    "wire_bytes": 28225
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 4,
+    "screens": 1.35,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 9,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 5
+    },
+    "wire_bytes": 28225
+   }
+  },
+  "engineering/variants/whole-ship-dust-protection/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 13,
+    "screens": 2.32,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 15,
+    "small_targets": 25,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 0
+    },
+    "wire_bytes": 1562703
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 13,
+    "screens": 5.81,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 10,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 1
+    },
+    "wire_bytes": 1562703
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 13,
+    "screens": 4.53,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 10,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 5
+    },
+    "wire_bytes": 1562703
+   }
+  },
+  "engineering/vertex/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 15,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 6,
+    "screens": 87.31,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 15,
+    "small_targets": 99,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 0
+    },
+    "wire_bytes": 203914
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 15,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 6,
+    "screens": 214.05,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 84,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 1
+    },
+    "wire_bytes": 203914
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 15,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 6,
+    "screens": 164.73,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 83,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 5
+    },
+    "wire_bytes": 203914
+   }
+  },
+  "engineering/weakest-links/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 11,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 6,
+    "screens": 7.56,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 15,
+    "small_targets": 68,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 0
+    },
+    "wire_bytes": 44679
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 11,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 6,
+    "screens": 19.01,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 53,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 1
+    },
+    "wire_bytes": 44679
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 11,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 6,
+    "screens": 15.63,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 53,
+    "tabs": {
+     "count": 7,
+     "out_of_view": 4
+    },
+    "wire_bytes": 44679
+   }
+  },
+  "explore/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 1,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 2,
+    "errors": [],
+    "first_canvas_share": 0.77,
+    "guides": 0,
+    "heavy_without_click": [
+     "viewer/vendor/three/addons/environments/RoomEnvironment.js",
+     "viewer/vendor/three/addons/controls/OrbitControls.js",
+     "viewer/vendor/three/addons/loaders/GLTFLoader.js",
+     "explore/vendor/meshopt_decoder.module.js",
+     "viewer/vendor/three/three.module.min.js",
+     "viewer/vendor/three/addons/utils/BufferGeometryUtils.js",
+     "explore/model/ship-6f0c7663762d.glb"
+    ],
+    "journey": false,
+    "kind": "app",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": {
+     "above_fold": true,
+     "text": "Walk inside"
+    },
+    "requests": 17,
+    "screens": 1,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 12,
+    "small_targets": 13,
+    "tabs": {
+     "count": 4,
+     "out_of_view": 0
+    },
+    "wire_bytes": 4981222
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 1,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 2,
+    "errors": [],
+    "first_canvas_share": 0.49,
+    "guides": 0,
+    "heavy_without_click": [
+     "viewer/vendor/three/addons/environments/RoomEnvironment.js",
+     "explore/vendor/meshopt_decoder.module.js",
+     "viewer/vendor/three/three.module.min.js",
+     "viewer/vendor/three/addons/controls/OrbitControls.js",
+     "viewer/vendor/three/addons/loaders/GLTFLoader.js",
+     "viewer/vendor/three/addons/utils/BufferGeometryUtils.js",
+     "explore/model/ship-6f0c7663762d.glb"
+    ],
+    "journey": false,
+    "kind": "app",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": {
+     "above_fold": true,
+     "text": "Walk inside"
+    },
+    "requests": 17,
+    "screens": 1,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 1,
+    "tabs": {
+     "count": 4,
+     "out_of_view": 0
+    },
+    "wire_bytes": 4981222
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 1,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 2,
+    "errors": [],
+    "first_canvas_share": 0.57,
+    "guides": 0,
+    "heavy_without_click": [
+     "viewer/vendor/three/addons/environments/RoomEnvironment.js",
+     "explore/vendor/meshopt_decoder.module.js",
+     "viewer/vendor/three/three.module.min.js",
+     "viewer/vendor/three/addons/controls/OrbitControls.js",
+     "viewer/vendor/three/addons/loaders/GLTFLoader.js",
+     "viewer/vendor/three/addons/utils/BufferGeometryUtils.js",
+     "explore/model/ship-6f0c7663762d.glb"
+    ],
+    "journey": false,
+    "kind": "app",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": {
+     "above_fold": true,
+     "text": "Walk inside"
+    },
+    "requests": 17,
+    "screens": 1,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 1,
+    "tabs": {
+     "count": 4,
+     "out_of_view": 1
+    },
+    "wire_bytes": 4981222
+   }
+  },
+  "exterior/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 4,
+    "errors": [
+     "Failed to load resource: the server responded with a status of 404 (File not found)"
+    ],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "launch",
+    "not_found": [
+     "play/launch.js"
+    ],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 5,
+    "screens": 1.11,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 12,
+    "small_targets": 18,
+    "tabs": {
+     "count": 4,
+     "out_of_view": 0
+    },
+    "wire_bytes": 29190
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 4,
+    "errors": [
+     "Failed to load resource: the server responded with a status of 404 (File not found)"
+    ],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "launch",
+    "not_found": [
+     "play/launch.js"
+    ],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 5,
+    "screens": 2.36,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 6,
+    "tabs": {
+     "count": 4,
+     "out_of_view": 0
+    },
+    "wire_bytes": 29190
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 4,
+    "errors": [
+     "Failed to load resource: the server responded with a status of 404 (File not found)"
+    ],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "launch",
+    "not_found": [
+     "play/launch.js"
+    ],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 5,
+    "screens": 1.18,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 6,
+    "tabs": {
+     "count": 4,
+     "out_of_view": 1
+    },
+    "wire_bytes": 29190
+   }
+  },
+  "index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 4,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 1,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "overview",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": {
+     "above_fold": true,
+     "text": "Explore the ship"
+    },
+    "requests": 9,
+    "screens": 1.64,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 8,
+    "small_targets": 17,
+    "tabs": null,
+    "wire_bytes": 101103
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 4,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 1,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "overview",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": {
+     "above_fold": true,
+     "text": "Explore the ship"
+    },
+    "requests": 9,
+    "screens": 4.07,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 9,
+    "tabs": null,
+    "wire_bytes": 101103
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 4,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 1,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "overview",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": {
+     "above_fold": true,
+     "text": "Explore the ship"
+    },
+    "requests": 9,
+    "screens": 2.47,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 9,
+    "tabs": null,
+    "wire_bytes": 101103
+   }
+  },
+  "interior/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 4,
+    "errors": [
+     "Failed to load resource: the server responded with a status of 404 (File not found)"
+    ],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "launch",
+    "not_found": [
+     "play/launch.js"
+    ],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 5,
+    "screens": 1.11,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 12,
+    "small_targets": 18,
+    "tabs": {
+     "count": 4,
+     "out_of_view": 0
+    },
+    "wire_bytes": 29595
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 4,
+    "errors": [
+     "Failed to load resource: the server responded with a status of 404 (File not found)"
+    ],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "launch",
+    "not_found": [
+     "play/launch.js"
+    ],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 5,
+    "screens": 2.29,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 6,
+    "tabs": {
+     "count": 4,
+     "out_of_view": 0
+    },
+    "wire_bytes": 29595
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 4,
+    "errors": [
+     "Failed to load resource: the server responded with a status of 404 (File not found)"
+    ],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "launch",
+    "not_found": [
+     "play/launch.js"
+    ],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 5,
+    "screens": 1.18,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 6,
+    "tabs": {
+     "count": 4,
+     "out_of_view": 1
+    },
+    "wire_bytes": 29595
+   }
+  },
+  "simulations/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 2,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 2,
+    "heavy_without_click": [],
+    "journey": true,
+    "kind": "overview",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 18,
+    "screens": 1.95,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 26,
+    "small_targets": 29,
+    "tabs": {
+     "count": 16,
+     "out_of_view": 3
+    },
+    "wire_bytes": 147913
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 2,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 2,
+    "heavy_without_click": [],
+    "journey": true,
+    "kind": "overview",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 18,
+    "screens": 8.95,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 3,
+    "small_targets": 5,
+    "tabs": {
+     "count": 16,
+     "out_of_view": 8
+    },
+    "wire_bytes": 147913
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 2,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 2,
+    "heavy_without_click": [],
+    "journey": true,
+    "kind": "overview",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 13,
+    "screens": 7.52,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 3,
+    "small_targets": 5,
+    "tabs": {
+     "count": 16,
+     "out_of_view": 12
+    },
+    "wire_bytes": 109617
+   }
+  },
+  "status/benchmark/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 4,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 5,
+    "screens": 1.11,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 12,
+    "small_targets": 15,
+    "tabs": {
+     "count": 4,
+     "out_of_view": 0
+    },
+    "wire_bytes": 30116
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 4,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 5,
+    "screens": 1.24,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 3,
+    "tabs": {
+     "count": 4,
+     "out_of_view": 0
+    },
+    "wire_bytes": 30116
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 4,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 5,
+    "screens": 1.18,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 3,
+    "tabs": {
+     "count": 4,
+     "out_of_view": 1
+    },
+    "wire_bytes": 30116
+   }
+  },
+  "status/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 5,
+    "screens": 4.68,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 12,
+    "small_targets": 36,
+    "tabs": {
+     "count": 4,
+     "out_of_view": 0
+    },
+    "wire_bytes": 52635
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 5,
+    "screens": 11.22,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 24,
+    "tabs": {
+     "count": 4,
+     "out_of_view": 0
+    },
+    "wire_bytes": 52635
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 0,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 3,
+    "errors": [],
+    "first_canvas_share": 0,
+    "guides": 0,
+    "heavy_without_click": [],
+    "journey": false,
+    "kind": "record",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 5,
+    "screens": 9.85,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 24,
+    "tabs": {
+     "count": 4,
+     "out_of_view": 1
+    },
+    "wire_bytes": 52635
+   }
+  },
+  "viewer/index.html": {
+   "desktop": {
+    "bar_at_bottom": false,
+    "canvases": 1,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 0,
+     "share": 0.06,
+     "top": 44
+    },
+    "clipped": [],
+    "details": 2,
+    "errors": [],
+    "first_canvas_share": 0.89,
+    "guides": 0,
+    "heavy_without_click": [
+     "viewer/vendor/three/addons/loaders/GLTFLoader.js",
+     "viewer/vendor/three/addons/environments/RoomEnvironment.js",
+     "viewer/vendor/three/addons/loaders/DRACOLoader.js",
+     "viewer/vendor/three/three.module.min.js",
+     "viewer/vendor/three/addons/controls/OrbitControls.js",
+     "viewer/vendor/three/addons/utils/BufferGeometryUtils.js",
+     "viewer/model/wayfarer-3e74248e1efd.glb",
+     "viewer/vendor/three/draco/draco_wasm_wrapper.js",
+     "viewer/vendor/three/draco/draco_decoder.wasm"
+    ],
+    "journey": false,
+    "kind": "app",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 20,
+    "screens": 1,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 12,
+    "small_targets": 29,
+    "tabs": {
+     "count": 4,
+     "out_of_view": 0
+    },
+    "wire_bytes": 7124527
+   },
+   "phone-landscape": {
+    "bar_at_bottom": false,
+    "canvases": 1,
+    "chrome_px": {
+     "bottom": 0,
+     "left_rail": 84,
+     "share": 0.21,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 2,
+    "errors": [],
+    "first_canvas_share": 0.69,
+    "guides": 0,
+    "heavy_without_click": [
+     "viewer/vendor/three/addons/environments/RoomEnvironment.js",
+     "viewer/vendor/three/addons/controls/OrbitControls.js",
+     "viewer/vendor/three/addons/loaders/GLTFLoader.js",
+     "viewer/vendor/three/addons/loaders/DRACOLoader.js",
+     "viewer/vendor/three/three.module.min.js",
+     "viewer/vendor/three/addons/utils/BufferGeometryUtils.js",
+     "viewer/model/wayfarer-3e74248e1efd.glb",
+     "viewer/vendor/three/draco/draco_wasm_wrapper.js",
+     "viewer/vendor/three/draco/draco_decoder.wasm"
+    ],
+    "journey": false,
+    "kind": "app",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 20,
+    "screens": 1,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 20,
+    "tabs": {
+     "count": 4,
+     "out_of_view": 0
+    },
+    "wire_bytes": 7124527
+   },
+   "phone-portrait": {
+    "bar_at_bottom": true,
+    "canvases": 1,
+    "chrome_px": {
+     "bottom": 60,
+     "left_rail": 0,
+     "share": 0.13,
+     "top": 48
+    },
+    "clipped": [],
+    "details": 2,
+    "errors": [],
+    "first_canvas_share": 0.82,
+    "guides": 0,
+    "heavy_without_click": [
+     "viewer/vendor/three/addons/loaders/GLTFLoader.js",
+     "viewer/vendor/three/addons/loaders/DRACOLoader.js",
+     "viewer/vendor/three/addons/environments/RoomEnvironment.js",
+     "viewer/vendor/three/three.module.min.js",
+     "viewer/vendor/three/addons/controls/OrbitControls.js",
+     "viewer/vendor/three/addons/utils/BufferGeometryUtils.js",
+     "viewer/model/wayfarer-3e74248e1efd.glb",
+     "viewer/vendor/three/draco/draco_wasm_wrapper.js",
+     "viewer/vendor/three/draco/draco_decoder.wasm"
+    ],
+    "journey": false,
+    "kind": "app",
+    "not_found": [],
+    "overflow_x": false,
+    "primary": null,
+    "requests": 20,
+    "screens": 1,
+    "shell_counts": [
+     "12"
+    ],
+    "small_shell_targets": 0,
+    "small_targets": 19,
+    "tabs": {
+     "count": 4,
+     "out_of_view": 1
+    },
+    "wire_bytes": 7124527
+   }
+  }
+ },
+ "profiles": {
+  "desktop": {
+   "touch": false,
+   "viewport": {
+    "height": 768,
+    "width": 1366
+   }
+  },
+  "phone-landscape": {
+   "touch": true,
+   "viewport": {
+    "height": 390,
+    "width": 844
+   }
+  },
+  "phone-portrait": {
+   "touch": true,
+   "viewport": {
+    "height": 844,
+    "width": 390
+   }
+  }
+ },
+ "settle_ms": 2000,
+ "totals": {
+  "desktop": {
+   "max_shell_share": 0.06,
+   "median_screens": 1.72,
+   "overflow_x": 0,
+   "pages": 90,
+   "pages_loading_heavy_at_open": 10,
+   "pages_with_clipped_content": 1,
+   "pages_with_errors": 2,
+   "pages_with_guides": 18,
+   "pages_with_journey": 9,
+   "shell_counter_values": [
+    "12"
+   ],
+   "tab_rows_with_hidden_tabs": 16
+  },
+  "phone-landscape": {
+   "max_shell_share": 0.21,
+   "median_screens": 3.77,
+   "overflow_x": 0,
+   "pages": 90,
+   "pages_loading_heavy_at_open": 10,
+   "pages_with_clipped_content": 1,
+   "pages_with_errors": 2,
+   "pages_with_guides": 18,
+   "pages_with_journey": 9,
+   "shell_counter_values": [
+    "12"
+   ],
+   "tab_rows_with_hidden_tabs": 83
+  },
+  "phone-portrait": {
+   "max_shell_share": 0.13,
+   "median_screens": 2.63,
+   "overflow_x": 0,
+   "pages": 90,
+   "pages_loading_heavy_at_open": 10,
+   "pages_with_clipped_content": 1,
+   "pages_with_errors": 2,
+   "pages_with_guides": 18,
+   "pages_with_journey": 9,
+   "shell_counter_values": [
+    "12"
+   ],
+   "tab_rows_with_hidden_tabs": 89
+  }
+ }
+}
