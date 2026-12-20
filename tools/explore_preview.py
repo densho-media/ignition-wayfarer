@@ -3,7 +3,8 @@
 `build(site, cache)` runs after the viewer and the play package are in the site. It encodes `viewer/<glb>` with the pinned
 gltf-transform tools in `tools/meshopt/` (installed once per lockfile into the cache), checks that the encoded copy holds the same
 nodes, meshes, materials and triangles, and writes `explore/model/ship-<sha12>.glb`, the meshopt decoder and `explore/build.json`
-(with the viewer's Brow shield pattern, which the page draws through `viewer/shield.js`).
+(with the viewer's Brow shield pattern, which the page draws through `viewer/shield.js`), and `explore/parts-<sha12>.json`: the parts a
+visitor can tap, with the GLB nodes each covers and its sourced values (tools/explore_parts.py, #161).
 The first look's cold transfer (gzip, as Pages serves it) must stay within WIRE_BUDGET_BYTES.
 """
 import gzip
@@ -13,7 +14,10 @@ import shutil
 import struct
 import subprocess
 import tarfile
+import tomllib
 from pathlib import Path
+
+import explore_parts
 
 ENCODER_SOURCE = Path(__file__).resolve().parent / 'meshopt'
 ENCODER_FILES = ('package.json', 'package-lock.json', 'encode.mjs')
@@ -87,9 +91,25 @@ def walk_files(site):
     return sorted([play, *(site / 'play' / f for f in json.loads(play.read_text())['loads']['interior'])])
 
 
-def view_files(site, glb_file, shield_file):
+def view_files(site, glb_file, shield_file, parts_file):
     three = [site / 'viewer/vendor/three' / m for m in THREE_MODULES]
-    return [site / f for f in VIEW_PAGE_FILES] + three + [site / FIRST_LOOK_THUMB, site / 'viewer' / shield_file, site / 'explore' / glb_file]
+    return [site / f for f in VIEW_PAGE_FILES] + three + [site / FIRST_LOOK_THUMB, site / 'viewer' / shield_file, site / 'explore' / glb_file,
+                                                          site / 'explore' / parts_file]
+
+
+def write_parts(site, explore, glb_file, viewer_build):
+    """explore/parts-<sha12>.json: the tappable parts (one per M5 subsystem), their nodes in the first-look GLB and their sheets."""
+    holo = json.loads((site / 'viewer' / viewer_build['holo_file']).read_text())
+    names = [n.get('name', '') for n in gltf_json(explore / glb_file).get('nodes', [])]
+    parts = explore_parts.catalogue()
+    runs = explore_parts.node_runs(names, holo['nodes'])
+    source_map = tomllib.loads((explore_parts.ROOT / 'data/source_map.toml').read_text())['sources']
+    problems = explore_parts.problems(parts, source_map) + [f"part {p['id']}: covers no node of the first-look GLB" for p in parts if p['id'] not in runs]
+    text = json.dumps({'contract': 'WF_EXPLORE_PARTS', 'version': 1, 'evidence': explore_parts.EVIDENCE, 'parts': parts, 'nodes': runs},
+                      separators=(',', ':'), ensure_ascii=False)
+    parts_file = f"parts-{hashlib.sha256(text.encode()).hexdigest()[:12]}.json"
+    (explore / parts_file).write_text(text)
+    return parts_file, problems
 
 
 def build(site, cache, three_tarball):
@@ -108,13 +128,15 @@ def build(site, cache, three_tarball):
     glb_file = f'model/ship-{glb_sha[:12]}.glb'
     staged.rename(explore / glb_file)
     problems, parity = parity_problems(viewer_glb, explore / glb_file)
+    parts_file, part_problems = write_parts(site, explore, glb_file, viewer_build)
+    problems += part_problems
     walk = walk_files(site)
     record = {'contract': 'WF_EXPLORE_FIRST_LOOK', 'version': 1, 'glb_file': glb_file, 'glb_bytes': (explore / glb_file).stat().st_size,
               'glb_sha256': glb_sha, 'source_glb': viewer_build['glb_file'], 'git_revision': viewer_build['git_revision'], 'model_identity': viewer_build['model_identity'],
               'hidden_nodes': drive_effect_nodes(site, viewer_build), 'parity': parity,
-              'shield': viewer_build['shield'], 'shield_file': f"../viewer/{viewer_build['shield_file']}",
+              'shield': viewer_build['shield'], 'shield_file': f"../viewer/{viewer_build['shield_file']}", 'parts_file': parts_file,
               'wire': {'view_gzip_bytes': None, 'walk_gzip_bytes': sum(gzip_bytes(p) for p in walk) or None}}
-    loads = view_files(site, glb_file, viewer_build['shield_file'])
+    loads = view_files(site, glb_file, viewer_build['shield_file'], parts_file)
     record['wire']['view_gzip_bytes'] = sum(gzip_bytes(p) for p in loads if p.name != 'build.json')
     (explore / 'build.json').write_text(json.dumps(record, separators=(',', ':')))
     wire_bytes = sum(gzip_bytes(p) for p in loads)

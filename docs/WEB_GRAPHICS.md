@@ -56,14 +56,18 @@ Explore · First look (`web/explore/explore.js`, #133 from the #128 study): the 
 pinned gltf-transform 4.2.1 `meshopt` (reorder, quantize, `EXT_meshopt_compression`; `tools/meshopt/`, installed by `npm ci` from its
 lockfile) into a file with the same nodes, meshes, materials and triangles (the build compares them), decoded by three.js's 6 kB meshopt
 module (no wasm fetch). Same lights, tone mapping, field of view, framing and `#cam=` bookmarks as the viewer; drive effect nodes hidden as
-with the drive off; no picking or panels; panning off; arrow keys, + and − and Home as well as touch and mouse; render on
+with the drive off; panning off; arrow keys, + and − and Home as well as touch and mouse; render on
 demand (1.5 s after a change, nothing while still); the viewer's thumbnail underneath until the first frame and as the no-WebGL fallback.
-After load the opaque meshes are merged in the browser per material and 40 m ship-axis cell (`web/explore/batch.js`, #146): 578 draw calls
-instead of 5,731 at the whole-ship view, the same triangles, each batch keeping its placements' node names and triangle ranges; the merged
+After load the opaque meshes are merged in the browser per tappable part, material and 40 m ship-axis cell (`web/explore/batch.js`, #146,
+#161): 606 draw calls (578 before the part split, +4.8 %, SW) instead of 5,731 at the whole-ship view, the same triangles, each batch keeping its placements' node names and triangle ranges; the merged
 arrays are freed after upload (JS heap 81 → 33 MB), GPU buffers grow 34 → 65 MB (one copy per placement, Float32 positions). The viewer's
 `shield.js` and GLSL draw the Brow ram-face pattern; a portrait canvas opens at the steeper bow quarter that needs the least distance.
-The build fails above 5 MB of gzip on the wire for the page, the shell, the three.js modules, the picture, the shield pattern and the GLB
-(4.98 MB on 2026-12-18, 0.45 % headroom); SW and EMU numbers in `references/evidence/gfx_explore_first_look.json` and
+Parts (#161): the twelve M5 subsystems are the tappable parts (`explore/parts-<hash>.json`, `tools/explore_parts.py`: node runs of the
+GLB, 4.8 kB gzip); a tap renders the scene once at one pixel with a flat colour per part into a 1 × 1 target (the merged geometry keeps no
+CPU copy to raycast), and the selected part is drawn a second time through a translucent cyan, depth-tested overlay of its own batches
+(extra draw calls only while a part is selected). The camera frames the part above the sheet with a view offset, flies 0.45 s or cuts
+under reduced motion. The build fails above 5 MB of gzip on the wire for the page, the shell, the three.js modules, the picture, the
+shield pattern, the parts file and the GLB (4.98 MB on 2026-12-20 with the parts, 0.33 % headroom); SW and EMU numbers in `references/evidence/gfx_explore_first_look.json` and
 `gfx_explore_draw_calls_146.json`, HW PENDING.
 
 Engineering · Ignition: what breaks (`web/engineering/ignition.js`, the ignition-failures study): the four engines as one `InstancedMesh`

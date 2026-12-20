@@ -7,7 +7,9 @@
 Per profile, cold and repeat: the ship loads with every exported mesh node and triangle of Explore Ship (each batched placement mapped to
 its own triangle range), within the 5 MB wire budget,
 without any Godot, EVA or Draco file; one finger (or the mouse) turns, two fingers (or the wheel) zoom, the keys turn, zoom and reset;
-a still view draws nothing. Then the three ways on (Walk inside, Go outside, Full 3D viewer with the pose carried), the Explore tab from
+a still view draws nothing; the ship keeps at least 85 % of the workspace clear at rest (#161); a tap on a part highlights and frames it and
+opens its sheet with sourced values, Back closes the sheet and returns the focus, Home resets the view, and the Parts list reaches every
+part by keyboard with Escape returning the focus. Then the three ways on (Walk inside, Go outside, Full 3D viewer with the pose carried), the Explore tab from
 another page, and the fallback without WebGL. Last the Overview's entry (#149): Explore the ship opens First look by tap and by Enter,
 nothing loads before the choice, Back and Forward work, and Ship 3D and the direct viewer/ link still open the full viewer. Writes check.json and a screenshot per profile.
 """
@@ -38,6 +40,8 @@ UNCOMPRESSED = ('.webp', '.png', '.jpg')
 READY_SECONDS = 240
 REPEAT_WIRE_LIMIT_BYTES = 50_000
 STILL_SECONDS = 4
+CLEAR_AT_REST_MIN = 0.85
+OVERLAYS = "['model', 'parts-open', 'reset-view', 'go-full', 'hint', 'status'].map(id => document.getElementById(id)).concat([document.querySelector('.explore-go')])"
 CAMERA = 'window.wayfarerExplore.camera()'
 NO_WEBGL = ("const getContext = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = "
             "function (kind, ...options) { return /webgl/.test(kind) ? null : getContext.call(this, kind, ...options); };")
@@ -212,6 +216,7 @@ def run_profile(name, profile, url, site, chrome, traffic, out, record):
                                                        ".getBoundingClientRect(); return r.bottom <= innerHeight && r.right <= innerWidth && r.width > 0; })"))
     record(f'{name}: no horizontal overflow', not page.js('document.documentElement.scrollWidth > innerWidth'))
     page.screenshot(out / f'{name}.png')
+    check_parts(page, name, profile, before, record, out)
 
     mark = traffic.mark()
     page.send('Page.reload')
@@ -221,6 +226,75 @@ def run_profile(name, profile, url, site, chrome, traffic, out, record):
     metrics = {'cold_wire_bytes': wire, 'requests': len(requests), 'cold_loads': [[u.split(BASE, 1)[-1], b] for u, _, b, _ in requests if not u.startswith('data:')], 'ready_s_sw': seconds, 'repeat_wire_bytes': repeat, 'draw_calls': calls,
                'renderer': 'SwiftShader software WebGL (relative only)'}
     return page, metrics
+
+
+def press_enter(page):
+    for kind in ('keyDown', 'keyUp'):
+        page.send('Input.dispatchKeyEvent', {'type': kind, 'key': 'Enter', 'code': 'Enter', 'windowsVirtualKeyCode': 13, 'text': '\r'})
+
+
+def clear_share(page):
+    """The share of the workspace (the stage) that no overlay covers: the view tools, the ways on, the model chip, the hint and status."""
+    return page.js(f"(() => {{ const s = document.getElementById('stage').getBoundingClientRect(); const covered = {OVERLAYS}"
+                   ".filter(e => e && !e.hidden && e.offsetParent).map(e => e.getBoundingClientRect()).reduce((a, r) => a + r.width * r.height, 0); "
+                   "return 1 - covered / (s.width * s.height); })()")
+
+
+def part_point(page, wanted='S03'):
+    """A canvas point that shows the wanted part (or any part), found with the page's own one-pixel pick."""
+    return page.js(f"(() => {{ const r = document.getElementById('view').getBoundingClientRect(); let any = null; "
+                   f"for (let y = r.top + 24; y < r.bottom - 24; y += 24) for (let x = r.left + 12; x < r.right - 12; x += 24) {{ "
+                   f"const id = window.wayfarerExplore.partAt(x, y); if (id === '{wanted}') return [x, y, id]; if (id && !any) any = [x, y, id]; }} return any; }})()", timeout=240)
+
+
+def tap(page, profile, point):
+    if profile['touch']:
+        page.touch('touchStart', [point])
+        page.touch('touchEnd', [])
+    else:
+        page.click(*point)
+
+
+def check_parts(page, name, profile, start, record, out):
+    clear = clear_share(page)
+    record(f'{name}: the ship keeps at least {CLEAR_AT_REST_MIN:.0%} of the workspace clear at rest', clear >= CLEAR_AT_REST_MIN, clear=round(clear, 3))
+    point = part_point(page)
+    if not point:
+        record(f'{name}: a tap finds a part', False)
+        return
+    x, y, wanted = point
+    tap(page, profile, (x, y))
+    opened = page.wait(f"window.wayfarerExplore.selected === '{wanted}' && !document.getElementById('sheet').hidden && location.hash === '#part={wanted}'", 60)
+    framed = settle(page)
+    sheet = page.js("({ title: document.getElementById('sheet-title').textContent, facts: document.querySelectorAll('#part-facts > div').length, "
+                    "marks: [...document.querySelectorAll('#part-facts .explore-mark')].map(m => m.textContent), "
+                    "sources: [...document.querySelectorAll('#part-facts .explore-mark')].every(m => m.title.length > 0), "
+                    "actions: [...document.querySelectorAll('#part-actions a')].map(a => a.textContent), focus: document.activeElement.id })")
+    record(f'{name}: a tap on a part highlights and frames it and opens one sheet with its sourced values and ways on',
+           opened and math.dist(framed[3:], start[3:]) > 1 and sheet['actions'] and sheet['sources'] and sheet['focus'] == 'sheet-title',
+           part=wanted, **sheet)
+    page.screenshot(out / f'{name}_part.png')
+    page.js('history.back()')
+    closed = page.wait("document.getElementById('sheet').hidden && location.hash === '' && !window.wayfarerExplore.sheet", 30)
+    record(f'{name}: Back closes the sheet, keeps the page and returns the focus to the ship', closed
+           and page.js("location.pathname.endsWith('/explore/') && document.activeElement.id === 'view'"), focus=page.js('document.activeElement.id'))
+    page.js("document.getElementById('view').focus()")
+    key(page, 'Home', 'Home', 36)
+    reset = settle(page)
+    record(f'{name}: Home resets the view after a part was framed', math.dist(reset[:3], start[:3]) < 0.5, reset=reset, start=start)
+    page.js("document.getElementById('parts-open').focus()")
+    press_enter(page)
+    listed = page.wait("location.hash === '#parts' && document.querySelectorAll('.explore-part').length === window.wayfarerExplore.parts.length", 30)
+    page.js("document.querySelectorAll('.explore-part')[0].focus()")
+    press_enter(page)
+    first = page.js('window.wayfarerExplore.parts[0]')
+    chosen = page.wait(f"window.wayfarerExplore.selected === '{first}' && location.hash === '#part={first}'", 30)
+    key(page, 'Escape', 'Escape', 27)
+    escaped = page.wait("document.getElementById('sheet').hidden && location.hash === ''", 30)
+    record(f'{name}: the Parts list reaches every part by keyboard, and Escape closes the sheet with the focus back on Parts',
+           listed and chosen and escaped and page.js("document.activeElement.id === 'parts-open'"), part=first, focus=page.js('document.activeElement.id'))
+    key(page, 'Home', 'Home', 36)
+    settle(page)
 
 
 def check_ways_on(page, traffic, url, record):
@@ -244,6 +318,16 @@ def check_ways_on(page, traffic, url, record):
     pose = [float(v) for v in hash_pose.split(',')] if hash_pose else []
     record('ways on: Full 3D viewer opens Explore Ship at the same pose', opened and len(pose) == 6 and math.dist(pose[:3], carried[:3]) < 0.5,
            pose=pose, first_look=[round(v, 2) for v in carried], camera_before_turn=camera)
+    page.send('Page.navigate', {'url': url + 'explore/#part=S01'})
+    page.wait("!!(window.wayfarerExplore && window.wayfarerExplore.ready && window.wayfarerExplore.selected === 'S01')", READY_SECONDS)
+    framed = settle(page)
+    page.js("[...document.querySelectorAll('#part-actions a')].find(a => a.textContent === 'Show in Ship 3D').dispatchEvent(new PointerEvent('pointerdown'))")
+    page.click(*page.centre_of('#part-actions a:last-child'))
+    focused = page.wait(f"location.pathname === '{BASE}viewer/' && !!(window.wayfarer && window.wayfarer.model) && /focus=s:S01/.test(location.hash)", READY_SECONDS)
+    hash_pose = page.js("(/cam=([-\\d.,e]+)/.exec(location.hash) || [])[1] || ''")
+    pose = [float(v) for v in hash_pose.split(',')] if hash_pose else []
+    record('ways on: a part link opens Explore Ship focused on that subsystem at the same pose', focused and len(pose) == 6
+           and math.dist(pose[:3], framed[:3]) < 0.5, hash=page.js('location.hash'))
     page.send('Page.navigate', {'url': url + 'status/'})
     page.wait("document.readyState === 'complete'", 30)
     explore_tab = page.js("[...document.querySelectorAll('.wos-bar a')].filter(a => a.textContent.trim() === 'Explore').map(a => a.href)")
