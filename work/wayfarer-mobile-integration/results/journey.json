@@ -1,0 +1,877 @@
+{
+ "evidence_class": "EMU",
+ "browser": "158.0.8127.88",
+ "base": "http://127.0.0.1:8766/ignition-wayfarer/",
+ "profiles": {
+  "narrow-portrait": {
+   "viewport": {
+    "width": 320,
+    "height": 568
+   },
+   "deviceScaleFactor": 2,
+   "isMobile": true,
+   "hasTouch": true
+  },
+  "phone-portrait": {
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "deviceScaleFactor": 2,
+   "isMobile": true,
+   "hasTouch": true
+  },
+  "phone-landscape": {
+   "viewport": {
+    "width": 844,
+    "height": 390
+   },
+   "deviceScaleFactor": 2,
+   "isMobile": true,
+   "hasTouch": true
+  },
+  "desktop": {
+   "viewport": {
+    "width": 1366,
+    "height": 768
+   },
+   "deviceScaleFactor": 1,
+   "isMobile": false,
+   "hasTouch": false
+  }
+ },
+ "passed": 47,
+ "failed": 0,
+ "checks": [
+  {
+   "name": "narrow-portrait: Discover opens with no engine or model",
+   "ok": true,
+   "loaded": []
+  },
+  {
+   "name": "narrow-portrait: Explore the ship opens First look without Godot",
+   "ok": true
+  },
+  {
+   "name": "narrow-portrait: Inside opens the habitat launcher, no engine before Start",
+   "ok": true,
+   "title": "Interior"
+  },
+  {
+   "name": "narrow-portrait: the bar's Science opens the questions, titled Science",
+   "ok": true,
+   "title": "Science"
+  },
+  {
+   "name": "narrow-portrait: Evidence and limits opens with marks",
+   "ok": true
+  },
+  {
+   "name": "narrow-portrait: an evidence link opens its record",
+   "ok": true,
+   "href": "../engineering/#target-speed",
+   "url": "engineering/#target-speed"
+  },
+  {
+   "name": "narrow-portrait: Back walks the path home",
+   "ok": true,
+   "back": [
+    "simulations/",
+    "interior/",
+    "explore/",
+    "",
+    ""
+   ]
+  },
+  {
+   "name": "narrow-portrait: no page in the journey scrolls sideways",
+   "ok": true,
+   "steps": [
+    "discover:0",
+    "ship:0",
+    "habitat:0",
+    "science:0",
+    "evidence:0",
+    "record:0"
+   ]
+  },
+  {
+   "name": "narrow-portrait: no script error on the journey",
+   "ok": true,
+   "errors": []
+  },
+  {
+   "name": "phone-portrait: Discover opens with no engine or model",
+   "ok": true,
+   "loaded": []
+  },
+  {
+   "name": "phone-portrait: Explore the ship opens First look without Godot",
+   "ok": true
+  },
+  {
+   "name": "phone-portrait: Inside opens the habitat launcher, no engine before Start",
+   "ok": true,
+   "title": "Interior"
+  },
+  {
+   "name": "phone-portrait: the bar's Science opens the questions, titled Science",
+   "ok": true,
+   "title": "Science"
+  },
+  {
+   "name": "phone-portrait: Evidence and limits opens with marks",
+   "ok": true
+  },
+  {
+   "name": "phone-portrait: an evidence link opens its record",
+   "ok": true,
+   "href": "../engineering/#target-speed",
+   "url": "engineering/#target-speed"
+  },
+  {
+   "name": "phone-portrait: Back walks the path home",
+   "ok": true,
+   "back": [
+    "simulations/",
+    "interior/",
+    "explore/",
+    "",
+    ""
+   ]
+  },
+  {
+   "name": "phone-portrait: no page in the journey scrolls sideways",
+   "ok": true,
+   "steps": [
+    "discover:0",
+    "ship:0",
+    "habitat:0",
+    "science:0",
+    "evidence:0",
+    "record:0"
+   ]
+  },
+  {
+   "name": "phone-portrait: no script error on the journey",
+   "ok": true,
+   "errors": []
+  },
+  {
+   "name": "phone-landscape: Discover opens with no engine or model",
+   "ok": true,
+   "loaded": []
+  },
+  {
+   "name": "phone-landscape: Explore the ship opens First look without Godot",
+   "ok": true
+  },
+  {
+   "name": "phone-landscape: Inside opens the habitat launcher, no engine before Start",
+   "ok": true,
+   "title": "Interior"
+  },
+  {
+   "name": "phone-landscape: the bar's Science opens the questions, titled Science",
+   "ok": true,
+   "title": "Science"
+  },
+  {
+   "name": "phone-landscape: Evidence and limits opens with marks",
+   "ok": true
+  },
+  {
+   "name": "phone-landscape: an evidence link opens its record",
+   "ok": true,
+   "href": "../engineering/#target-speed",
+   "url": "engineering/#target-speed"
+  },
+  {
+   "name": "phone-landscape: Back walks the path home",
+   "ok": true,
+   "back": [
+    "simulations/",
+    "interior/",
+    "explore/",
+    "",
+    ""
+   ]
+  },
+  {
+   "name": "phone-landscape: no page in the journey scrolls sideways",
+   "ok": true,
+   "steps": [
+    "discover:0",
+    "ship:0",
+    "habitat:0",
+    "science:0",
+    "evidence:0",
+    "record:0"
+   ]
+  },
+  {
+   "name": "phone-landscape: no script error on the journey",
+   "ok": true,
+   "errors": []
+  },
+  {
+   "name": "desktop: Discover opens with no engine or model",
+   "ok": true,
+   "loaded": []
+  },
+  {
+   "name": "desktop: Explore the ship opens First look without Godot",
+   "ok": true
+  },
+  {
+   "name": "desktop: Inside opens the habitat launcher, no engine before Start",
+   "ok": true,
+   "title": "Interior"
+  },
+  {
+   "name": "desktop: the bar's Science opens the questions, titled Science",
+   "ok": true,
+   "title": "Science"
+  },
+  {
+   "name": "desktop: Evidence and limits opens with marks",
+   "ok": true
+  },
+  {
+   "name": "desktop: an evidence link opens its record",
+   "ok": true,
+   "href": "../engineering/#target-speed",
+   "url": "engineering/#target-speed"
+  },
+  {
+   "name": "desktop: Back walks the path home",
+   "ok": true,
+   "back": [
+    "simulations/",
+    "interior/",
+    "explore/",
+    "",
+    ""
+   ]
+  },
+  {
+   "name": "desktop: no page in the journey scrolls sideways",
+   "ok": true,
+   "steps": [
+    "discover:0",
+    "ship:0",
+    "habitat:0",
+    "science:0",
+    "evidence:0",
+    "record:0"
+   ]
+  },
+  {
+   "name": "desktop: no script error on the journey",
+   "ok": true,
+   "errors": []
+  },
+  {
+   "name": "narrow-portrait: direct entry to 17 pages answers, fits and loads no engine",
+   "ok": true,
+   "bad": []
+  },
+  {
+   "name": "phone-landscape: direct entry to 17 pages answers, fits and loads no engine",
+   "ok": true,
+   "bad": []
+  },
+  {
+   "name": "legacy links land where they did",
+   "ok": true,
+   "rows": [
+    {
+     "from": "play/",
+     "to": "play/",
+     "ok": true
+    },
+    {
+     "from": "play/#eva",
+     "to": "exterior/",
+     "ok": true
+    },
+    {
+     "from": "play/#exterior",
+     "to": "exterior/",
+     "ok": true
+    },
+    {
+     "from": "play/#interior",
+     "to": "play/#interior",
+     "ok": true
+    },
+    {
+     "from": "simulations/",
+     "to": "simulations/",
+     "ok": true
+    },
+    {
+     "from": "engineering/#problems",
+     "to": "engineering/#problems",
+     "ok": true
+    },
+    {
+     "from": "status/#advisories",
+     "to": "status/#advisories",
+     "ok": true
+    },
+    {
+     "from": "viewer/#view=side",
+     "to": "viewer/#view=side",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "name": "earlier shortcut letters still go home to their pages",
+   "ok": true,
+   "letters": {
+    "s": true,
+    "r": true,
+    "a": true,
+    "y": true,
+    "m": true,
+    "o": true
+   }
+  },
+  {
+   "name": "without JavaScript every page keeps its three destinations, text and fit",
+   "ok": true,
+   "rows": [
+    {
+     "page": "",
+     "nav": 3,
+     "text": 2046,
+     "overflow_x": 0
+    },
+    {
+     "page": "simulations/",
+     "nav": 3,
+     "text": 4036,
+     "overflow_x": 0
+    },
+    {
+     "page": "status/",
+     "nav": 3,
+     "text": 2328,
+     "overflow_x": 0
+    },
+    {
+     "page": "engineering/",
+     "nav": 3,
+     "text": 34246,
+     "overflow_x": 0
+    },
+    {
+     "page": "explore/",
+     "nav": 3,
+     "text": 103,
+     "overflow_x": 0
+    },
+    {
+     "page": "interior/",
+     "nav": 3,
+     "text": 481,
+     "overflow_x": 0
+    }
+   ]
+  },
+  {
+   "name": "without WebGL First look shows the picture and every way on",
+   "ok": true,
+   "still": true,
+   "links": 3
+  },
+  {
+   "name": "keyboard: Tab reaches Explore the ship early with a visible focus ring",
+   "ok": true,
+   "order": [
+    "wos-skip",
+    "mark",
+    "A",
+    "A",
+    "A",
+    "SUMMARY",
+    "go-explore",
+    "go-science",
+    "dv-down",
+    "A",
+    "go-interior",
+    "go-exterior",
+    "go-sims",
+    "go-engineering"
+   ]
+  },
+  {
+   "name": "keyboard (phone layout): Enter opens the sections sheet and Escape closes it",
+   "ok": true
+  },
+  {
+   "name": "touch: the sections sheet opens by tap and browser Back closes it on the same page",
+   "ok": true
+  },
+  {
+   "name": "touch: shell and primary targets are at least 44 px",
+   "ok": true,
+   "under_44": 0
+  },
+  {
+   "name": "reduced motion: no running CSS animation or smooth scroll on Discover, Science and First look",
+   "ok": true,
+   "motion": {
+    "discover": {
+     "dur": "0ms",
+     "running": 0,
+     "smooth": "auto"
+    },
+    "simulations/": {
+     "dur": "0ms",
+     "running": 0,
+     "smooth": "auto"
+    },
+    "explore/": {
+     "dur": "0ms",
+     "running": 0,
+     "smooth": "auto"
+    }
+   }
+  }
+ ],
+ "journeys": {
+  "narrow-portrait": [
+   {
+    "name": "discover",
+    "url": "",
+    "title": "",
+    "overflow_x": 0
+   },
+   {
+    "name": "ship",
+    "url": "explore/",
+    "title": "First look",
+    "overflow_x": 0
+   },
+   {
+    "name": "habitat",
+    "url": "interior/",
+    "title": "Interior",
+    "overflow_x": 0
+   },
+   {
+    "name": "science",
+    "url": "simulations/",
+    "title": "Science",
+    "overflow_x": 0
+   },
+   {
+    "name": "evidence",
+    "url": "simulations/",
+    "title": "Science",
+    "overflow_x": 0
+   },
+   {
+    "name": "record",
+    "url": "engineering/#target-speed",
+    "title": "Engineering",
+    "overflow_x": 0
+   }
+  ],
+  "phone-portrait": [
+   {
+    "name": "discover",
+    "url": "",
+    "title": "",
+    "overflow_x": 0
+   },
+   {
+    "name": "ship",
+    "url": "explore/",
+    "title": "First look",
+    "overflow_x": 0
+   },
+   {
+    "name": "habitat",
+    "url": "interior/",
+    "title": "Interior",
+    "overflow_x": 0
+   },
+   {
+    "name": "science",
+    "url": "simulations/",
+    "title": "Science",
+    "overflow_x": 0
+   },
+   {
+    "name": "evidence",
+    "url": "simulations/",
+    "title": "Science",
+    "overflow_x": 0
+   },
+   {
+    "name": "record",
+    "url": "engineering/#target-speed",
+    "title": "Engineering",
+    "overflow_x": 0
+   }
+  ],
+  "phone-landscape": [
+   {
+    "name": "discover",
+    "url": "",
+    "title": "",
+    "overflow_x": 0
+   },
+   {
+    "name": "ship",
+    "url": "explore/",
+    "title": "First look",
+    "overflow_x": 0
+   },
+   {
+    "name": "habitat",
+    "url": "interior/",
+    "title": "Interior",
+    "overflow_x": 0
+   },
+   {
+    "name": "science",
+    "url": "simulations/",
+    "title": "Science",
+    "overflow_x": 0
+   },
+   {
+    "name": "evidence",
+    "url": "simulations/",
+    "title": "Science",
+    "overflow_x": 0
+   },
+   {
+    "name": "record",
+    "url": "engineering/#target-speed",
+    "title": "Engineering",
+    "overflow_x": 0
+   }
+  ],
+  "desktop": [
+   {
+    "name": "discover",
+    "url": "",
+    "title": "",
+    "overflow_x": 0
+   },
+   {
+    "name": "ship",
+    "url": "explore/",
+    "title": "First look",
+    "overflow_x": 0
+   },
+   {
+    "name": "habitat",
+    "url": "interior/",
+    "title": "Interior",
+    "overflow_x": 0
+   },
+   {
+    "name": "science",
+    "url": "simulations/",
+    "title": "Science",
+    "overflow_x": 0
+   },
+   {
+    "name": "evidence",
+    "url": "simulations/",
+    "title": "Science",
+    "overflow_x": 0
+   },
+   {
+    "name": "record",
+    "url": "engineering/#target-speed",
+    "title": "Engineering",
+    "overflow_x": 0
+   }
+  ]
+ },
+ "direct": {
+  "narrow-portrait": [
+   {
+    "page": "",
+    "status": 200,
+    "title": "",
+    "overflow_x": 0,
+    "engine": 0,
+    "errors": []
+   },
+   {
+    "page": "explore/",
+    "status": 200,
+    "title": "First look",
+    "overflow_x": 0,
+    "engine": 0,
+    "errors": []
+   },
+   {
+    "page": "viewer/",
+    "status": 200,
+    "title": "Ship 3D",
+    "overflow_x": 0,
+    "engine": 0,
+    "errors": []
+   },
+   {
+    "page": "interior/",
+    "status": 200,
+    "title": "Interior",
+    "overflow_x": 0,
+    "engine": 0,
+    "errors": []
+   },
+   {
+    "page": "exterior/",
+    "status": 200,
+    "title": "Exterior",
+    "overflow_x": 0,
+    "engine": 0,
+    "errors": []
+   },
+   {
+    "page": "simulations/",
+    "status": 200,
+    "title": "Science",
+    "overflow_x": 0,
+    "engine": 0,
+    "errors": []
+   },
+   {
+    "page": "engineering/",
+    "status": 200,
+    "title": "Engineering",
+    "overflow_x": 0,
+    "engine": 0,
+    "errors": []
+   },
+   {
+    "page": "status/",
+    "status": 200,
+    "title": "Ship state",
+    "overflow_x": 0,
+    "engine": 0,
+    "errors": []
+   },
+   {
+    "page": "status/benchmark/",
+    "status": 200,
+    "title": "Benchmark",
+    "overflow_x": 0,
+    "engine": 0,
+    "errors": []
+   },
+   {
+    "page": "engineering/dust/",
+    "status": 200,
+    "title": "Dust",
+    "overflow_x": 0,
+    "engine": 0,
+    "errors": []
+   },
+   {
+    "page": "engineering/fusion-ignition/",
+    "status": 200,
+    "title": "Fusion Ignition",
+    "overflow_x": 0,
+    "engine": 0,
+    "errors": []
+   },
+   {
+    "page": "engineering/burn/",
+    "status": 200,
+    "title": "The Burn",
+    "overflow_x": 0,
+    "engine": 0,
+    "errors": []
+   },
+   {
+    "page": "engineering/build/",
+    "status": 200,
+    "title": "Build sequence",
+    "overflow_x": 0,
+    "engine": 0,
+    "errors": []
+   },
+   {
+    "page": "engineering/compare/",
+    "status": 200,
+    "title": "Compare",
+    "overflow_x": 0,
+    "engine": 0,
+    "errors": []
+   },
+   {
+    "page": "engineering/breakthrough-lab/",
+    "status": 200,
+    "title": "Breakthrough Lab",
+    "overflow_x": 0,
+    "engine": 0,
+    "errors": []
+   },
+   {
+    "page": "engineering/baseline/",
+    "status": 200,
+    "title": "Baseline",
+    "overflow_x": 0,
+    "engine": 0,
+    "errors": []
+   },
+   {
+    "page": "engineering/weakest-links/",
+    "status": 200,
+    "title": "Weakest links",
+    "overflow_x": 0,
+    "engine": 0,
+    "errors": []
+   }
+  ],
+  "phone-landscape": [
+   {
+    "page": "",
+    "status": 200,
+    "title": "",
+    "overflow_x": 0,
+    "engine": 0,
+    "errors": []
+   },
+   {
+    "page": "explore/",
+    "status": 200,
+    "title": "First look",
+    "overflow_x": 0,
+    "engine": 0,
+    "errors": []
+   },
+   {
+    "page": "viewer/",
+    "status": 200,
+    "title": "Ship 3D",
+    "overflow_x": 0,
+    "engine": 0,
+    "errors": []
+   },
+   {
+    "page": "interior/",
+    "status": 200,
+    "title": "Interior",
+    "overflow_x": 0,
+    "engine": 0,
+    "errors": []
+   },
+   {
+    "page": "exterior/",
+    "status": 200,
+    "title": "Exterior",
+    "overflow_x": 0,
+    "engine": 0,
+    "errors": []
+   },
+   {
+    "page": "simulations/",
+    "status": 200,
+    "title": "Science",
+    "overflow_x": 0,
+    "engine": 0,
+    "errors": []
+   },
+   {
+    "page": "engineering/",
+    "status": 200,
+    "title": "Engineering",
+    "overflow_x": 0,
+    "engine": 0,
+    "errors": []
+   },
+   {
+    "page": "status/",
+    "status": 200,
+    "title": "Ship state",
+    "overflow_x": 0,
+    "engine": 0,
+    "errors": []
+   },
+   {
+    "page": "status/benchmark/",
+    "status": 200,
+    "title": "Benchmark",
+    "overflow_x": 0,
+    "engine": 0,
+    "errors": []
+   },
+   {
+    "page": "engineering/dust/",
+    "status": 200,
+    "title": "Dust",
+    "overflow_x": 0,
+    "engine": 0,
+    "errors": []
+   },
+   {
+    "page": "engineering/fusion-ignition/",
+    "status": 200,
+    "title": "Fusion Ignition",
+    "overflow_x": 0,
+    "engine": 0,
+    "errors": []
+   },
+   {
+    "page": "engineering/burn/",
+    "status": 200,
+    "title": "The Burn",
+    "overflow_x": 0,
+    "engine": 0,
+    "errors": []
+   },
+   {
+    "page": "engineering/build/",
+    "status": 200,
+    "title": "Build sequence",
+    "overflow_x": 0,
+    "engine": 0,
+    "errors": []
+   },
+   {
+    "page": "engineering/compare/",
+    "status": 200,
+    "title": "Compare",
+    "overflow_x": 0,
+    "engine": 0,
+    "errors": []
+   },
+   {
+    "page": "engineering/breakthrough-lab/",
+    "status": 200,
+    "title": "Breakthrough Lab",
+    "overflow_x": 0,
+    "engine": 0,
+    "errors": []
+   },
+   {
+    "page": "engineering/baseline/",
+    "status": 200,
+    "title": "Baseline",
+    "overflow_x": 0,
+    "engine": 0,
+    "errors": []
+   },
+   {
+    "page": "engineering/weakest-links/",
+    "status": 200,
+    "title": "Weakest links",
+    "overflow_x": 0,
+    "engine": 0,
+    "errors": []
+   }
+  ]
+ }
+}

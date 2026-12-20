@@ -80,11 +80,8 @@
 .explore-facts .explore-open { color: var(--warn); }
 .explore-mark { grid-column: 1 / -1; justify-self: start; font-size: var(--fs-s); padding: 1px 8px; border: 1px solid; border-radius: 999px; }
 .explore-mark::before { margin-right: 6px; }
-.ev-established { color: var(--accent); } .ev-established::before { content: '●'; }
-.ev-modeled { color: var(--accent); border-style: dashed; } .ev-modeled::before { content: '◐'; }
-.ev-target { color: var(--ink); border-color: var(--control-edge); } .ev-target::before { content: '◇'; }
-.ev-unresolved { color: var(--warn); } .ev-unresolved::before { content: '○'; }
-.ev-fiction { color: var(--accent-2); } .ev-fiction::before { content: '✦'; }
+.explore-mark.ev-phys::before { content: '●'; } .explore-mark.ev-model::before { content: '◐'; } .explore-mark.ev-target::before { content: '◇'; }
+.explore-mark.ev-open::before { content: '○'; } .explore-mark.ev-fic::before { content: '✦'; }
 .explore-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 12px; }
 .explore-actions .button { min-height: var(--tap); display: inline-flex; align-items: center; padding: 0 18px; }
 .explore-sources { margin: 0 0 8px; font-size: var(--fs-s); color: var(--muted); }

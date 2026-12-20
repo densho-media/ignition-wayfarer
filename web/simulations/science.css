@@ -28,11 +28,6 @@
 .sq-more { margin: 0 0 4px; font-size: 14px; color: var(--muted); }
 .ev { display: inline-block; font: 600 11px/1 var(--mono); letter-spacing: 0.03em; text-transform: uppercase; white-space: nowrap;
   padding: 3px 5px; border: 1px solid currentColor; border-radius: 3px; vertical-align: 1px; }
-.ev-phys { color: var(--accent); }
-.ev-model { color: var(--accent); border-style: dashed; }
-.ev-target { color: var(--ink); border-color: var(--line-strong); }
-.ev-open { color: var(--warn); }
-.ev-fic { color: var(--accent-2); border-style: dotted; }
 .sq-key { margin: 0; font-size: 13px; color: var(--muted); line-height: 2; }
 .sq-go { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); }
 .sq-go a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--control-edge); border-radius: 22px;

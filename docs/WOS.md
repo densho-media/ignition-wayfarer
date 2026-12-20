@@ -145,7 +145,8 @@ technical user; nothing is gated by experience level.
   the fiction colour, with no universe link until a verified destination exists; (E) what the project is, the labels, and the release
   line with the Densho credit in the footer. Values in the text come from `<!--wos:value-->`; nothing on the page creates a graphics
   context or loads an engine or model. Evidence marks pair a glyph with a word, never colour alone: ● established physics, ◐ modeled
-  result, ◇ design target, ○ unresolved, ✦ fictional.
+  result, ◇ design target, ○ unresolved, ✦ fictional. Discover, Explore and Science share one set: the classes `ev ev-phys`, `ev-model`,
+  `ev-target`, `ev-open`, `ev-fic` take their colour and border style from `site.css`; each page sets only its chip shape.
 - **Hierarchy** on every page, in this order: where am I (module tab, h1), the main action (one `.button`), supporting actions (links,
   secondary buttons), context (one lead line), detail (tables, panels, disclosures), metadata (status chips, release line). Hierarchy
   comes from size, weight, spacing, grouping and pictures, not from smaller text. A card's text is one sentence.
@@ -159,7 +160,7 @@ technical user; nothing is gated by experience level.
 - **The journey** is the one guided path (`JOURNEY` in `tools/wos.py`): a one-line strip under the section row on each of its pages
   with the step, the step before and after and the visited steps, closed with "Hide" like any guidance and never a second
   navigation. A new step is an existing module page added to that list; the visited marks are kept by page (`data-j`), so a new step
-  never shifts them.
+  never shifts them. The Science entry carries no journey strip: its first question leads into the journey's first step.
 - **Section row** (wide screens): when tabs do not fit, the hidden side fades out and an arrow button scrolls the row (mouse users
   have no sideways wheel); the current tab is centred. Anchor jumps land below the sticky ship line and row (`scroll-padding`), and
   nothing in the workspace sits under the bottom bar or side rail on a terminal. On a terminal the row is the sections sheet.

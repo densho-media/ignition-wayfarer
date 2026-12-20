@@ -20,13 +20,13 @@ function wayfarerLaunch(opts) {
     const gl = document.createElement('canvas').getContext('webgl2');
     const touchOnly = matchMedia('(pointer: coarse)').matches && !matchMedia('(pointer: fine)').matches;
     const notes = [];
-    if (!gl) { notes.push('This browser did not provide WebGL 2, which the engine needs. Explore Ship may still work.'); start.disabled = true; start.dataset.blocked = '1'; }
+    if (!gl) { notes.push('This browser did not provide WebGL 2, which the engine needs. Ship 3D may still work.'); start.disabled = true; start.dataset.blocked = '1'; }
     else gl.getExtension('WEBGL_lose_context')?.loseContext();
     if (!WebAssembly?.validate) notes.push('WebAssembly is unavailable.');
     if (touchOnly) notes.push(opts.touch
-      ? 'Touch device: the game shows touch controls. It needs a recent phone and the download above; Explore Ship is the lighter choice.'
+      ? 'Touch device: the game shows touch controls. It needs a recent phone and the download above; Ship 3D is the lighter choice.'
       : 'Touch device: this experience is flown with a keyboard (thrusters on 12 keys); it has no touch controls yet. Explore Interior and '
-        + 'Explore Ship work with touch.');
+        + 'Ship 3D work with touch.');
     cap.textContent = notes.join(' ');
   })();
   start.addEventListener('click', () => { if (play && !start.dataset.blocked) location.assign(playDir + play.entry + (opts.hash || '')); });
