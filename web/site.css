@@ -354,10 +354,9 @@ html.wos-focus .wos-exit { display: inline-grid; }
 @media (max-width: 699px) { .wos-journey .jl, .wos-journey .dots { display: none; } .wos-journey button { padding: 4px 10px; } }
 
 /* Module pages (Overview, Simulations, Status): an OS workspace, full width, a reading width for prose only. */
-.wos-page, .wos-ov { display: flex; flex-direction: column; gap: 24px; padding: 20px max(16px, env(safe-area-inset-right, 0px)) 28px max(16px, env(safe-area-inset-left, 0px)); }
-.wos-ov > section > h2, .wos-page h2 { display: flex; align-items: baseline; gap: 12px; margin: 0 0 12px; font-size: 15px; font-weight: 600;
+.wos-page { display: flex; flex-direction: column; gap: 24px; padding: 20px max(16px, env(safe-area-inset-right, 0px)) 28px max(16px, env(safe-area-inset-left, 0px)); }
+.wos-page h2 { display: flex; align-items: baseline; gap: 12px; margin: 0 0 12px; font-size: 15px; font-weight: 600;
   letter-spacing: 0.02em; text-transform: none; color: var(--ink-strong); }
-.wos-ov h2 .more { margin-left: auto; font-size: 14px; font-weight: 500; }
 .wos-head h1, .wos-launch h1 { font-size: 28px; letter-spacing: 0.04em; margin: 0 0 6px; }
 .wos-head .lead, .wos-launch .lead { margin: 0; font-size: 16px; max-width: 68ch; }
 .wos-page.wrap { max-width: 1240px; }
@@ -365,14 +364,7 @@ html.wos-focus .wos-exit { display: inline-grid; }
 .wos-cols > .panel { margin: 0; min-width: 0; }
 @media (min-width: 1100px) { .wos-cols { grid-template-columns: 3fr 2fr; } }
 
-/* Overview: identity band (the ship, one sentence, the main action), experiences, the ship in numbers, the project. */
-.wos-band { display: grid; gap: 14px; align-items: center; }
-.wos-band-t h1 { font-size: clamp(26px, 3.2vw, 40px); letter-spacing: 0.08em; margin: 2px 0 6px; }
-.wos-band-t .lead { font-size: 18px; margin: 0 0 14px; color: var(--ink); }
-.wos-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 18px; margin: 0 0 6px; }
-.wos-actions .button { min-height: 44px; display: inline-flex; align-items: center; padding: 0 22px; font-size: 16px; }
-.wos-band .meta { font-size: 12px; color: var(--muted); margin: 0; }
-.wos-band-img { display: block; }
+/* The ship in numbers (wos.facts, on Discover): fact tiles, status and sources behind a disclosure. */
 .wos-facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); }
 .wos-facts li, .wos-facts li > a { display: grid; grid-template-columns: auto 1fr; column-gap: 8px; align-items: center; }
 .wos-facts li { padding: 10px 12px; background: var(--surface-1); border: 1px solid var(--line); border-radius: var(--r-1); }
@@ -387,18 +379,14 @@ html.wos-focus .wos-exit { display: inline-grid; }
 .wos-facts .warn .v b { color: var(--warn); }
 .wos-facts .s { grid-column: 1 / -1; font-size: 12px; color: var(--muted); }
 .wos-facts-src { margin-top: 10px; }
-.wos-facts-src > summary, .wos-about summary, .panel > summary { cursor: pointer; color: var(--ink); min-height: 32px; display: flex; align-items: center; }
-.wos-facts-src > summary::before, .wos-about summary::before, .panel > summary::before { content: "▸"; color: var(--muted); width: 1.2em; flex: none; }
-.wos-facts-src[open] > summary::before, .wos-about details[open] > summary::before, .panel[open] > summary::before { content: "▾"; }
-.wos-about p { max-width: 80ch; font-size: 15px; }
-.wos-foot { font-size: 12px; color: var(--muted); }
+.wos-val { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.wos-facts-src > summary, .panel > summary { cursor: pointer; color: var(--ink); min-height: 32px; display: flex; align-items: center; }
+.wos-facts-src > summary::before, .panel > summary::before { content: "▸"; color: var(--muted); width: 1.2em; flex: none; }
+.wos-facts-src[open] > summary::before, .panel[open] > summary::before { content: "▾"; }
 @media (min-width: 1100px) {
-  .wos-band { grid-template-columns: minmax(320px, 5fr) 7fr; }
-  .wos-ov .wos-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .wos-ov .wos-facts { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .wos-ov, .wos-page { padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); }
+  .wos-page { padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); }
 }
-@media (min-width: 1800px) { .wos-ov > *, .wos-page:not(.wrap) > * { width: 100%; max-width: 1760px; margin-left: auto; margin-right: auto; } }
+@media (min-width: 1800px) { .wos-page:not(.wrap) > * { width: 100%; max-width: 1760px; margin-left: auto; margin-right: auto; } }
 
 /* Launchers (Explore > Interior, Exterior): the picture, one line, Start; the long texts in disclosures. */
 .wos-launch { display: grid; gap: 18px; align-items: start; margin-top: 8px; }
@@ -444,7 +432,7 @@ html.wos-focus .wos-exit { display: inline-grid; }
     max-height: min(72dvh, calc(100dvh - var(--bar-h) - var(--nav-h) - 8px)); padding: 12px max(16px, env(safe-area-inset-right, 0px)) 16px max(16px, env(safe-area-inset-left, 0px));
     border-radius: 16px 16px 0 0; border-width: 1px 0 0; box-shadow: 0 -12px 32px rgba(0, 0, 0, 0.6); }
   .wos-secl a, .wos-sheet-h a, .wos-more > summary { min-height: var(--target); }
-  .wos-ov, .wos-page { gap: 20px; padding-top: 0; }
+  .wos-page { gap: 20px; padding-top: 0; }
   .wos-head h1, .wos-launch h1 { font-size: 24px; }
   /* The ship-state table reads as rows on a narrow screen: name and value, then class and status (#155 P7). */
   .wos-table table, .wos-table tbody, .wos-table tr, .wos-table th[scope="row"], .wos-table td { display: block; }
@@ -479,22 +467,64 @@ html.wos-focus .wos-exit { display: inline-grid; }
   .wos-sheet p a { display: inline-flex; min-height: 44px; align-items: center; }
 }
 
-/* ===== Discover page (web/index.html; owner #162). Page-local rules of the Overview until Discover takes them. ===== */
-@media (max-width: 699px), (max-height: 499px) {
-  .wos-band { margin: 0 calc(-1 * max(16px, env(safe-area-inset-left, 0px))); }
-  .wos-band .wos-thumb.band { border-radius: 0; order: -1; }
-  .wos-band-img { order: -1; }
-  .wos-band-t { padding: 0 16px; }
-  .wos-band-t .lead { font-size: 16px; }
-  .wos-actions .button { flex: 1; justify-content: center; }
-  .wos-ov .wos-cards { grid-template-columns: 1fr; gap: 10px; }
-  .wos-ov .wos-card { flex-direction: row; }
-  .wos-ov .wos-card .wos-thumb { flex: none; width: 132px; aspect-ratio: auto; border-radius: var(--r-2) 0 0 var(--r-2); }
-  .wos-ov .wos-card .wos-tc { display: none; }
-  .wos-ov .wos-card-b { padding: 10px 12px; gap: 4px; }
-  .wos-ov .wos-card strong { font-size: 16px; }
-  .wos-ov .wos-card .l { font-size: 14px; }
-  .wos-ov .wos-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* ===== Discover page (web/index.html; owner #162): the ship first, three short chapters, the numbers, the world, the project. ===== */
+.dv { --gl: max(16px, env(safe-area-inset-left, 0px)); --gr: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 56px; padding-bottom: 32px; }
+.dv-hero-t, .dv-ch-t, .dv-num, .dv-about { padding: 0 var(--gr) 0 var(--gl); }
+.dv-eyebrow { margin: 0 0 8px; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+.dv-fic { color: var(--accent-2); }
+.dv h1 { font-size: clamp(30px, 3.4vw, 44px); line-height: 1.12; letter-spacing: 0.05em; margin: 0 0 8px; }
+.dv h2 { font-size: clamp(24px, 2.4vw, 32px); line-height: 1.22; margin: 0 0 12px; font-weight: 600; letter-spacing: normal; text-transform: none; color: var(--ink-strong); }
+.dv p { font-size: 17px; line-height: 25px; margin: 0 0 14px; max-width: 62ch; }
+.dv .dv-hook { font-size: 19px; line-height: 27px; color: var(--ink); }
+.dv .dv-meta { font-size: 13px; line-height: 18px; color: var(--muted); }
+.dv-act, .dv-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
+.dv-act .button { min-height: 52px; padding: 0 24px; gap: 10px; font-size: 17px; display: inline-flex; align-items: center; justify-content: center; }
+.dv-links a, .dv-act > a:not(.button) { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 600; }
+.dv-links .wos-i, .dv-act > a:not(.button) .wos-i { width: 18px; height: 18px; }
+.dv-links .dv-down { color: var(--muted); font-weight: 500; }
+.dv-hero-pic, .dv-pic { position: relative; display: block; overflow: hidden; background: #05080c; }
+.dv-hero-pic img, .dv-pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.dv-tc { position: absolute; left: 12px; top: 12px; padding: 4px 6px; font: 600 10px/1 var(--mono); letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--ink); background: rgba(5, 7, 11, 0.72); border: 1px solid var(--line-strong); border-radius: 3px; }
+.dv-ev { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; padding: 0; }
+.dv-ev li { padding: 6px 10px; font-size: 13px; line-height: 16px; border: 1px solid; border-radius: 999px; }
+.ev-known, .ev-model { color: var(--accent); }
+.ev-target { color: var(--ink); }
+.ev-open { color: var(--warn); }
+.ev-fic { color: var(--accent-2); }
+.dv-ev .ev-model { border-style: dashed; }
+.dv-ev .ev-target { border-color: var(--control-edge); }
+.dv-num h2 { display: flex; align-items: baseline; gap: 12px; font-size: 20px; }
+.dv-more { margin-left: auto; display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 600; }
+.dv-world { margin: 0 var(--gr) 0 var(--gl); padding: 20px; background: var(--surface-1); border: 1px solid color-mix(in srgb, var(--accent-2) 45%, transparent); border-radius: var(--r-2); }
+.dv-world p:last-child, .dv-about p:last-child { margin-bottom: 0; }
+.dv-about h2 { font-size: 20px; }
+.dv-about summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-size: 17px; color: var(--ink); }
+.dv-about summary::before { content: "▸"; width: 1.2em; color: var(--muted); }
+.dv-about details[open] > summary::before { content: "▾"; }
+.dv-about details p { font-size: 15px; line-height: 22px; color: var(--muted); }
+.dv .dv-foot { font-size: 13px; color: var(--muted); }
+/* Phone, upright: the picture full width under the ship line, cut to 4:5 where the #156 crops put it; the copy below it. */
+@media (max-width: 699px) and (min-height: 500px) {
+  .dv-hero-pic { height: clamp(220px, calc(100svh - var(--bar-h) - var(--nav-h) - 360px), 125vw); }
+  .dv-hero-pic img { object-position: 100% 50%; }
+  .dv-hero-t { margin-top: 16px; }
+  .dv-hero .dv-act .button { width: 100%; }
+  .dv-pic { aspect-ratio: 4 / 5; max-height: 64svh; margin-bottom: 16px; }
+  .dv-pic-drive img { object-position: 34% 50%; }
+  .dv-pic-hull img { object-position: 45% 50%; }
 }
-@media (max-width: 699px) and (min-height: 500px) { .wos-ov .wos-band { padding-top: 0; } }
-@media (max-height: 499px) { .wos-ov .wos-band { margin: 0; grid-template-columns: 1fr 1fr; } }
+/* Landscape phone, tablet and workstation: copy beside the picture; the chapters alternate sides. */
+@media (min-width: 700px), (max-height: 499px) {
+  .dv { padding-top: 16px; }
+  .dv-hero, .dv-ch { display: grid; align-items: center; gap: 20px 32px; padding: 0 var(--gr) 0 var(--gl); }
+  .dv-hero-t, .dv-ch-t { padding: 0; }
+  .dv-hero-pic { aspect-ratio: 3 / 1; border-radius: var(--r-2); }
+  .dv-ch { grid-template-columns: 1fr 1fr; }
+  .dv-pic { aspect-ratio: 16 / 9; border-radius: var(--r-2); }
+  .dv-ch:nth-of-type(odd) .dv-pic { order: 2; }
+}
+@media (min-width: 1100px), (max-height: 499px) { .dv-hero { grid-template-columns: minmax(280px, 38fr) 62fr; } .dv-hero-pic { order: 2; } }
+@media (max-height: 499px) { .dv { gap: 40px; } .dv h1 { font-size: 28px; } }
+@media (min-width: 1700px) { .dv { padding-left: calc((100% - 1600px) / 2); padding-right: calc((100% - 1600px) / 2); } }

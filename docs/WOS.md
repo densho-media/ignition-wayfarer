@@ -31,7 +31,8 @@ layers, each in one place:
 
 No count or alert sits in the ship line (#155): the ship state, advisories and their numbers live in Science › Ship state, one tap from
 the `?` sheet. Pages mark where the shell goes with `<!--wos:bar-->`, and may place `<!--wos:state-->`, `<!--wos:advisories-->`,
-`<!--wos:facts-->` (the Discover fact tiles), `<!--wos:sims-->` (the simulation cards) and `<!--wos:thumb <name> [band|small]-->` (`small`:
+`<!--wos:facts-->` (the Discover fact tiles), `<!--wos:sims-->` (the simulation cards), `<!--wos:value <item>-->` (one `wos.json`
+value in running text, its class and status in the title; an unknown reads OPEN) and `<!--wos:thumb <name> [band|small]-->` (`small`:
 the 480 px picture at any density). `web_export.verify_site` requires exactly one ship line per page and no unreplaced marker, and the
 bake refuses a page whose destinations bar does not hold the three destinations with exactly one current.
 
@@ -127,13 +128,16 @@ until canon gives one (no fabricated telemetry).
 The guiding principle is **show first, explain progressively, let people explore**. One interface serves a first-time visitor and a
 technical user; nothing is gated by experience level.
 
-- **The Overview** is the entry: (A) the ship's name, one line and a real picture of the ship, with "Explore the ship" as the one
-  primary action, opening First look (Ship 3D stays one tab away; no full-screen hero); (B) four experience cards with a picture, a title, one sentence, an action and an availability
-  line that says what the card is: interactive (filled dot, with its download), reading (open dot) or not in this release (amber ring,
-  greyed picture, the action reads "What it is"). A card never promises an action that only opens a note; the launch page of a missing
-  experience says "Not available in this release" and its Start stays off. The Overview reads availability from `release.json` and
-  creates no graphics context; (C) five fact tiles from `wos.json` plus open problems, with the status and source table behind "Status and sources"; (D) what
-  the project is: a fictional, evolving design worked out with real physics, not a real or operating ship.
+- **Discover** is the entry (#162), one scroll story: (A) a real model picture under the ship line (the bow half cut to 4:5 on an
+  upright phone, the 3:1 side view elsewhere), the ship's name with "IGNITION · fictional spacecraft", one hook, "Explore the ship" as
+  the one primary action (opening First look) and "How we know" into Science; (B) three chapters, each a picture, one sentence, its
+  evidence marks and one way on: the 0.016 c return as a design target (into the fusion simulation), life aboard (Walk inside, Go
+  outside, with the play download or "Not in this release" from `release.json`) and inside the hull (into Science and the open problems);
+  (C) the fact tiles from `wos.json` with the status and source table behind "Status and sources"; (D) a short IGNITION introduction in
+  the fiction colour, with no universe link until a verified destination exists; (E) what the project is, the labels, and the release
+  line with the Densho credit in the footer. Values in the text come from `<!--wos:value-->`; nothing on the page creates a graphics
+  context or loads an engine or model. Evidence marks pair a glyph with a word, never colour alone: ● established physics, ◐ modeled
+  result, ◇ design target, ○ unresolved, ✦ fictional.
 - **Hierarchy** on every page, in this order: where am I (module tab, h1), the main action (one `.button`), supporting actions (links,
   secondary buttons), context (one lead line), detail (tables, panels, disclosures), metadata (status chips, release line). Hierarchy
   comes from size, weight, spacing, grouping and pictures, not from smaller text. A card's text is one sentence.
