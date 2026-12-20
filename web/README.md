@@ -19,7 +19,7 @@ at <https://densho-media.github.io/ignition-wayfarer/>. Its entry points each lo
 
 **Visual identity (WEB-005).** One token source, `tools/web_identity.py`, writes the generated block of `site.css` and
 `viewer/viewer.css`: the First Ignition identity colours, the engineering function colours (sRGB of `functional_colors.py`), the M5
-subsystem colours and the original lunar background (inline SVG, so the scene adds no request). Rules and the colour
+subsystem colours; the page background is plain near-black space. Rules and the colour
 layers: `docs/WEB_IDENTITY.md`.
 
 **Hologram styles (WEB-003).** Explore Ship can show the ship as the two hologram looks of the Blender shots, as presentation

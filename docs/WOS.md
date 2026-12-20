@@ -8,49 +8,62 @@ remaining phases.
 ## 1. Shell
 
 Every page except the Godot launch page (`play/`, its own check contract until Phase 4) sits under one **ship line**, baked into the
-HTML at build time by `tools/wos.py` from a single registry, so it works without JavaScript and never shifts the layout. Navigation has
-four layers, each in one place:
+HTML at build time by `tools/wos.py` from a single registry, so it works without JavaScript and never shifts the layout. Since #159
+(program #155, owner direction 2026-12-20) the shell has **three destinations**, Discover, Explore and Science. Navigation has four
+layers, each in one place:
 
 | Layer | Where | What it holds |
 | --- | --- | --- |
-| Primary | the module bar | Overview, Explore, Simulations, Engineering, Status: one icon and one word each, the current one marked |
-| Secondary | the tab row under the ship line (`<nav class="wos-sub">`) | the sections of the current module (Explore: First look, Ship 3D, Interior, Exterior); scrolls sideways on a phone |
-| Contextual | inside the workspace | actions on the current object: viewer toolbars, simulation controls, a card's action |
-| Utility | the `?` sheet at the end of the ship line | about the project, keyboard keys, "Show the guidance again", the device profile and station label, links |
+| Primary | the destinations bar (`<nav class="wos-nav" aria-label="Destinations">`) | Discover, Explore, Science: one icon and one word each, the current one marked with an amber edge and `aria-current` |
+| Secondary | wide screens: the section row under the ship line (`<nav class="wos-sub">`); a phone: the sections sheet (`.wos-secs`) | Explore: First look, Ship 3D, Interior, Exterior. Science: its areas (Simulations, Engineering, Ship state), then the current area's sections, in one row, never two |
+| Contextual | the compact line on a phone (back arrow, page title); inside the workspace | the parent page and where you are; actions on the current object: viewer toolbars, simulation controls, a card's action |
+| Utility | the `?` sheet at the end of the ship line | about the project, a link to Ship state, "Show the guidance again", then Keys and Diagnostics (station label, this screen's profile, System and release, Benchmark) behind their own disclosures |
 
 | Part | What it holds |
 | --- | --- |
-| Vessel mark | G.U. WAYFARER 001; returns to the Overview |
-| Ship line chips | reference configuration, rings, cabin, advisories count; narrower screens drop chips from the right, the sheet keeps all |
-| Ship state sheet | the whole state table and advisories (on pages that already show them, the sheet links there instead) |
-| Station label | OPS Console, Engineering Workstation, Simulation Workstation, Personal Terminal: PROTOTYPE labels, shown only in the `?` sheet |
-| Scenario chip | `SIM · <name>` or `SCENARIO · <name>` while a module runs one; a property of that page only |
-| Breadcrumb | record and simulation pages: `Module › page`, under the ship line |
+| Vessel mark | G.U. WAYFARER 001; returns to Discover. On a phone it gives way to the back arrow and title below a destination's root |
+| Back arrow, title | phone only: the parent page (a Science page → its area, an area → Science, a section → Explore) and the page's name |
+| Sections sheet | phone only: every section of the destination (Science: grouped by area), the current one marked |
+| Full screen | `app` pages (First look, Ship 3D): a button in the ship line hides the shell; one visible exit button (and `\`, Esc) returns |
+| Station label | OPS Console, Engineering Workstation, Simulation Workstation, Personal Terminal: PROTOTYPE labels, in the `?` sheet's Diagnostics |
+| Scenario chip | `SIM · <name>` or `SCENARIO · <name>` while a page runs one; a property of that page only |
+| Breadcrumb | record and simulation pages on a wide screen: `Module › page`; the phone's back arrow and title replace it |
 
-Pages mark where the shell goes with `<!--wos:bar-->`, and may place `<!--wos:state-->`, `<!--wos:advisories-->`, `<!--wos:facts-->`
-(the Overview's fact tiles), `<!--wos:sims-->` (the simulation cards) and `<!--wos:thumb <name> [band|small]-->` (`small`: the 480 px picture at any density). `web_export.verify_site`
-requires exactly one ship line per page and no unreplaced marker.
+No count or alert sits in the ship line (#155): the ship state, advisories and their numbers live in Science › Ship state, one tap from
+the `?` sheet. Pages mark where the shell goes with `<!--wos:bar-->`, and may place `<!--wos:state-->`, `<!--wos:advisories-->`,
+`<!--wos:facts-->` (the Discover fact tiles), `<!--wos:sims-->` (the simulation cards) and `<!--wos:thumb <name> [band|small]-->` (`small`:
+the 480 px picture at any density). `web_export.verify_site` requires exactly one ship line per page and no unreplaced marker, and the
+bake refuses a page whose destinations bar does not hold the three destinations with exactly one current.
 
-`web/wos.js` (classic script, deferred) adds behaviour only: `g` then o/e/m/n/t opens a module (the old letters s, r, a, y still work),
-`\` toggles focus mode, Esc closes any open sheet or leaves focus mode, and only one ship-line sheet is open at a time;
-`data-wos-toggle="<id>"` buttons open and close panels; guidance strips are dismissed per strip. Both are remembered in one
-`localStorage` key (`wos.v1`, presentation only). `window.wos.scenario({label, class})` sets the scenario chip. Every page works without it.
+`web/wos.js` (classic script, deferred) adds behaviour only: `g` then o (Discover), e (Explore), m (Simulations), n (Engineering) or t
+(Ship state) opens it (the old letters s, a, r, y still work; the shortcuts are the links in the `?` sheet's Keys), `\` toggles full
+screen, Esc closes any open sheet or leaves full screen, and only one ship-line sheet is open at a time. An open sheet is a history
+entry: browser Back closes it before it leaves the page, and a link inside it leaves that entry first, so Back from the next page
+returns to this one. `data-wos-toggle="<id>"` buttons open and close panels; guidance strips are dismissed per strip. Both are
+remembered in one `localStorage` key (`wos.v1`, presentation only). `window.wos.scenario({label, class})` sets the scenario chip.
+Every page works without it: the sheets are `<details>`, the back arrow is a link.
 
-## 2. Modules
+## 2. Destinations
 
-Primary navigation follows what a visitor wants to do, not how the files are organized.
+Primary navigation follows what a visitor wants to do, not how the files are organized. Every URL of the earlier shells stays where
+it is; only the grouping in `tools/wos.py` `MODULES` (and Science's `SCIENCE_AREAS`) changed.
 
-| Module | Intention | Sections (secondary) | Pages |
+| Destination | Intention | Sections (secondary) | Pages |
 | --- | --- | --- | --- |
-| Overview | discover: what is this, what can I do | — | `/` |
-| Explore | explore the spacecraft | First look, Ship 3D, Interior, Exterior | `explore/` (the module's entry), `viewer/`, `interior/`, `exterior/`, `play/` |
-| Simulations | run something and see what breaks | All, Fusion Ignition, Fusion engine, Ignition, Dust, The Burn, Human limits, Build sequence, Compare, Breakthrough Lab | `simulations/`, `engineering/fusion-ignition/`, `fusion/`, `ignition/`, `dust/`, `human-g/`, `build/`, `compare/`, `breakthrough-lab/` |
-| Engineering | understand the design and its sources | Summary, Baseline, Weakest links, Ship evolution, Vertex drive, Open problems, Lab records | `engineering/` and its study pages, `studies/`, `variants/` |
-| Status | check the ship state, advisories and this release; benchmark this device | Ship state, Advisories, System, Benchmark | `status/`, `status/benchmark/` |
+| Discover | wonder: what is this ship | — | `/` |
+| Explore | explore the spacecraft | First look, Ship 3D, Interior, Exterior | `explore/` (the entry), `viewer/`, `interior/`, `exterior/`, `play/` |
+| Science | evidence: what holds, what breaks, how we know | areas Simulations (`simulations/` and the 15 simulation pages under `engineering/<sim>/`), Engineering (Summary, Baseline, Weakest links, Ship evolution, Vertex drive, Open problems, Lab records) and Ship state (Ship state, Advisories, System, Benchmark) | `simulations/` (the entry until #160 gives Science its question list), `engineering/…`, `status/`, `status/benchmark/` |
 
-Every route of the earlier six-module shell (Ship, Records, Aboard, System) is kept. A new simulation, visualization, subsystem view or
-experience joins a module in `tools/wos.py` `MODULES` (and a simulation also `SIMS`); it is never an isolated page with its own
-navigation. A module needs existing functionality: no empty modules.
+A new simulation, visualization, subsystem view or experience joins a destination (a Science area) in `tools/wos.py` (a simulation
+also `SIMS`); it is never an isolated page with its own navigation. A destination needs existing functionality: no empty ones.
+
+**Ownership (#155).** The shell is one owner's: `tools/wos.py` (registry, ship line, bake), `web/wos.js`, the shell and token parts of
+`web/site.css` and `tools/web_identity.py`. Page-local styling and checks stay with each destination: Discover in `web/index.html` and
+the marked "Discover page" section at the end of `site.css` (it must stay in the start page's three files; a separate stylesheet would
+add a request), Explore in `web/explore/`, `web/viewer/`, `web/interior/`, `web/exterior/` and `web/play/` with `tools/explore_check.py`
+and the `web_check` viewer and play parts, Science in `web/simulations/`, `web/status/`, `web/engineering/*` and `tools/story*.py` with
+the `web_check` pages part. A destination's page styles never restyle the shell's classes (`.wos-*`); a shell change that a page needs
+goes to the shell's owner.
 
 ## 3. Layout profiles
 
@@ -58,20 +71,22 @@ Width, height, orientation and pointer choose the profile; never the feature set
 
 | Profile | Screen | Shell |
 | --- | --- | --- |
-| Workstation | 1100 px wide or more | ship line on top with the module bar, chips and station label |
-| Compact | 700 to 1099 px | same line, fewer chips, icon-only names under 900 px |
-| Personal terminal | under 700 px wide, or under 500 px high | module bar at the bottom (a left rail on a short landscape screen), vessel, state and advisories on top |
+| Workstation | 1100 px wide or more | ship line on top: vessel mark, the three destinations, scenario chip, `?`; the section row under it |
+| Compact | 700 to 1099 px | same, the vessel name dropped under 900 px |
+| Personal terminal | under 700 px wide, or under 500 px high | top: back arrow and title (the vessel mark at a destination's root), sections, `?`; the destinations in a 64 px bottom bar (a 76 px left rail on a short landscape screen); sheets rise from the bottom above the bar (dock right, at most 45 % of the width, in landscape) over a dimmed page |
 
-Coarse pointers get 44 px targets in the shell on every profile. `body.wos[data-kind]` names the workspace kind:
+Coarse pointers get 44 px targets in the shell on every profile (48 px on a terminal). The shell takes 14 % of a 390 × 844 portrait
+screen and the rail 76 px of a landscape one. `body.wos[data-kind]` names the workspace kind:
 
 - `app` (Ship, First look): the canvas fills the workspace below the ship line; panels overlay it inside the workspace, never `position: fixed`
-  to the window. Picking uses the canvas rectangle.
-- `overview` (Overview, Simulations, Status): an identity band and card grids that use the width; the page scrolls; one column of
-  horizontal cards on a terminal.
+  to the window. Picking uses the canvas rectangle. Full screen hides the shell.
+- `overview` (Discover, Simulations): a band and card grids that use the width; the page scrolls; one column of horizontal cards on a
+  terminal.
 - `launch` (Interior, Exterior): the picture, one line, a "Try this" strip, the start panel; Controls and About behind disclosures.
 - `sim` (Fusion Ignition, Ignition, Dust, The Burn, Human limits): on a workstation the width limit goes, the stage takes the remaining height and the side panel docks right;
   on a terminal the stage is sticky (about 46 % of the height) and every control scrolls beneath it. No control is hidden at any size.
-- `record`: long reading pages keep a reading width and scroll.
+- `record` (Status, Engineering): long reading pages keep a reading width and scroll. The ship-state table reads as rows on a terminal
+  (name and value, then class and status).
 
 ## 4. Data classes
 
@@ -96,13 +111,14 @@ until canon gives one (no fabricated telemetry).
 
 - `python3 tools/wos.py --out runs/wos-preview`: the site without Blender (web files, the Engineering pages, the bake); about 20 s.
 - `python3 tools/workflow.py web`: the full site; `web_export` bakes the shell, writes `wos.json`, fails on registry problems and checks
-  the start budget (96 kB raw for `index.html`, `site.css` and `wos.js`, accepted by the owner on 2026-11-21; 93.1 kB at the squash).
+  the start budget (96 kB raw for `index.html`, `site.css` and `wos.js`, accepted by the owner on 2026-11-21; 93.1 kB at the squash,
+  65.8 kB after #159 retired the lunar scene and the ship-state sheet from every page).
 - `web_export` also counts the Overview's pictures apart from its code (`START_IMAGE_BUDGET`, 160 kB at the widest size each srcset
   can pick) and checks that every `thumbs/*.webp` a page names exists.
 - `tools/web_check.py` (main part): start page loads only `index.html`, `site.css`, `wos.js`, `release.json` and `thumbs/*.webp`; the
   vessel mark returns to the Overview; viewer picks use the canvas rectangle.
 - The viewport matrix (ultrawide 2560 × 1080, desktop 1920 × 1080, laptop 1366 × 768, tablet 1180 × 820 and 820 × 1180, phone
-  390 × 844 and 844 × 390): no horizontal overflow, the ship line in view, all five modules reachable, the same controls on every
+  390 × 844 and 844 × 390): no horizontal overflow, the ship line in view, all three destinations reachable, the same controls on every
   profile, 44 px shell targets with touch. It and an axe-core WCAG 2.1 A/AA pass ran by hand in Phase 1 (no violations on the
   Overview, System, Records, Dust and Aboard pages at 1366 × 768 and 390 × 844); WOS-2 in TODO O makes both a `web_check` part.
 
@@ -132,11 +148,12 @@ technical user; nothing is gated by experience level.
   with the step, the step before and after and the visited steps, closed with "Hide" like any guidance and never a second
   navigation. A new step is an existing module page added to that list; the visited marks are kept by page (`data-j`), so a new step
   never shifts them.
-- **Section row**: when tabs do not fit, the hidden side fades out and an arrow button scrolls the row (mouse users have no sideways
-  wheel); the current tab is centred. Anchor jumps land below the sticky ship line and row (`scroll-padding`), and nothing in the
-  workspace sits under the bottom bar or side rail on a terminal.
-- **Wayfinding**: the marked module, the tab row, the page title and a breadcrumb on record and simulation pages say where you are;
-  every launch page offers the other experiences; the vessel mark returns to the Overview.
+- **Section row** (wide screens): when tabs do not fit, the hidden side fades out and an arrow button scrolls the row (mouse users
+  have no sideways wheel); the current tab is centred. Anchor jumps land below the sticky ship line and row (`scroll-padding`), and
+  nothing in the workspace sits under the bottom bar or side rail on a terminal. On a terminal the row is the sections sheet.
+- **Wayfinding**: the marked destination, the section row or the phone's back arrow and title, the page title and a breadcrumb on
+  record and simulation pages on a wide screen say where you are; every launch page offers the other experiences; the vessel mark
+  returns to Discover.
 
 ## 7. Pictures and icons
 
@@ -152,12 +169,13 @@ technical user; nothing is gated by experience level.
   (`model.historical`), which its chip then says.
 - **Icons** are one family in `tools/wos.py` `ICONS`: a 24 px grid, 1.75 px stroke, round caps, `currentColor`, no fill. One meaning
   per icon across the site (overview, ship, interior, eva, sim, engineering, status, help, records, propulsion, power, thermal,
-  habitat, navigation, alert, settings, info, lock, arrow, close). An icon always sits next to its word, or carries an accessible
+  habitat, navigation, alert, settings, info, lock, arrow, close, back, sections, expand). An icon always sits next to its word, or carries an accessible
   name where space removes the word (the phone bar keeps both).
 
 ## 8. Principles
 
-Owner-approved baseline (2026-11-21): the navigation, visual hierarchy, first visit, mobile presentation and identity described here.
+Owner-approved baseline (2026-11-21), with the three-destination navigation and the near-black, amber and cyan identity of program
+#155 (owner direction 2026-12-20): the navigation, visual hierarchy, first visit, mobile presentation and identity described here.
 Future work extends it and keeps: complete functional parity across desktop, tablet and phone; visual-first discovery with concise
 explanations and meaningful pictures; the most useful workspace for simulations, engineering and exploration; specification, nominal
 condition and simulated state kept apart; large assets loaded only when asked for, with loading monitored; consistent navigation,
