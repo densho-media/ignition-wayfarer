@@ -32,25 +32,33 @@ everything else.
 | 3 Material | inline `--mat` on a swatch | `data/materials/appearances.toml` base colour | PMDS material codes (`.mat`) |
 | 4 Status | `--good`, `--info`, `--warn`, `--bad` | `IDENTITY` | status chips (`.st-*`, `.bt-*`, `.tag`), errors |
 
-### 1 · Identity: First Ignition
+### 1 · Identity: near-black space, amber actions, cyan science
 
-| Role | Token | Value |
-| --- | --- | --- |
-| Deep spacecraft charcoal | `--wf-charcoal`, `--surface-2` | `#1B2633` |
-| Blue-white ignition | `--wf-ignition`, `--ink-strong`, `--focus` | `#D8EAFF` |
-| Deuterium plasma pink | `--wf-plasma`, `--accent`, `--selected` | `#D99AC9` |
-| Plasma violet | `--wf-violet`, `--accent-2` | `#8C83C5` |
-| Radiator orange | `--wf-radiator`, `--action` | `#FF843C` |
+The shell's roles since #159 (program #155, design study `work/wayfarer-mobile-design/`): near-black space, restrained amber for
+actions, cyan for science detail, violet for fiction. The five First Ignition colours stay as named colours (`--wf-*`) for the drive,
+plasma and radiator marks and the ignition-white focus ring; the plasma pink is no longer a UI accent.
 
-Derived: page `--bg #0A0F15` (charcoal at 40 % lightness: deep space), reading sheet `--surface-0` (88 % opaque), panel
-`--surface-1 #121A24`, selected `--surface-3 #243246`, hairlines `--line #2A3747` and `--line-strong #3B4B60`, text `--ink #DCE5EF`
-(13.8:1 on a panel), secondary text `--muted #9AA9BA` (7.3:1), links `--link #E7B9DA` (10.1:1, underlined in running text). The
-primary action is radiator orange with charcoal text (6.3:1). Full-strength accents appear only as small marks: the ignition rule
-under a page title, eyebrows, the selected edge, the action button.
+| Role | Token | Value | Contrast on `--surface-1` #0C1118 |
+| --- | --- | --- | --- |
+| Page, space | `--bg` | `#05070B` | — |
+| Panel, raised, selected | `--surface-1`, `--surface-2`, `--surface-3` | `#0C1118`, `#131A24`, `#1B2532` | — |
+| Hairline, card edge | `--line`, `--line-strong` | `#222D3B`, `#34445A` | — |
+| Secondary control edge | `--control-edge` | `#5A6E88` | 3.6:1 (WCAG 1.4.11 needs 3:1) |
+| Text, titles | `--ink`, `--ink-strong` | `#E6EDF5`, `#F4F8FC` | 16.0:1 |
+| Secondary text | `--muted` | `#9BA9B9` | 7.9:1 |
+| Primary action fill, its label | `--action`, `--action-ink` | `#F2A93B`, `#14100A` | label 9.5:1 (pressed `--action-pressed` #C9852A, 6.2:1) |
+| Links and text actions | `--link` | `#FFC56E` | 12.1:1, underlined in running text |
+| Science detail: eyebrows, rules, the identity mark, selected edges | `--accent`, `--selected` | `#74D7E8` | 11.4:1 |
+| Fiction | `--accent-2` | `#B9A9F2` | 9.0:1 |
+| Focus ring | `--focus` | `#D8EAFF` (ignition) | 2 px |
 
-Status (on a panel): good `#7FD39B` 9.8:1, info `#8FC1F0` 9.2:1, warn `#E9B85A` 9.6:1, bad `#FF7F73` 7.1:1. Status never borrows a
-function colour: an error is `--bad`, not the hot-radiator red, and PROTOTYPE is `--warn`, not the action orange. OPEN and LOCKED
-chips also carry a ○ / ● glyph so state never depends on colour alone.
+Full-strength accents appear only as small marks: the ignition rule under a page title, eyebrows, the current destination's amber
+edge, the action button. One primary (amber, filled) action per screen; everything else is a secondary (outlined) control or a link.
+
+Status (on a panel): good `#7FD39B`, info `#8FC1F0`, warn `#E9B85A`, bad `#FF7F73`. Status never borrows a function colour: an error is
+`--bad`, not the hot-radiator red, and PROTOTYPE is `--warn`. Amber action and amber warn stay apart by shape (#158 O1): the action is
+always a filled button, warn always an outlined chip or text with the ○ glyph. OPEN and LOCKED chips also carry a ○ / ● glyph so state
+never depends on colour alone.
 
 ### 2 · Engineering functions
 
@@ -123,29 +131,15 @@ appearance is metallic, and its level letter (A/B/C). A material without an appe
 "inherited" in the tooltip (for example `MAT-W-ADV01` shows `MAT-W`'s tungsten), or a hatched blank when neither has one. Appearance
 colours are presentation (`docs/MATERIALS.md`): they are never brightened or tinted for the UI.
 
-## The lunar scene
+## Background
 
-An original illustration drawn by the generator (no third-party imagery, so no licence or attribution is needed): a fixed layer
-behind the page (`body::before`), never scrolling, never taking input, absent in print.
-
-- **Composition.** The lunar horizon from low orbit along the bottom, Earth rising beyond it on the right, sparse stars, and the
-  Sun off-screen upper left as a faint warm wash. The centre stays open for the content.
-- **Physics it respects.** One light direction: the regolith, the crater walls (sunward inner walls in shadow) and the gibbous Earth
-  are all lit from the upper left. The Moon has no atmosphere, no clouds and no glow halo; only Earth has a thin day-side limb.
-  The terminator crosses the horizon right of centre; on the night side a faint earthshine and a cluster of warm station lights
-  hint at lunar infrastructure. Stars are sparse and dim, as an exposure for a sunlit scene allows.
-- **Layers.** Horizon (3200 × 360 SVG, sized by height so any width sees an unbroken horizon), Earth (SVG), two star tiles of
-  prime sizes (397 and 653 px, so the repeat is not visible), a CSS radial gradient for the Sun, then `--bg`. All are data URIs in
-  `site.css` (about 28 kB, 9.6 kB gzipped); the scene adds no request to the start page.
-- **Responsive.** Desktop: Earth just above the horizon at the right. Phone (≤ 640 px): a lower horizon and a small Earth in the
-  upper right beside the title. Engineering and status pages use `body.scene-quiet`: a lower, dimmer scene, and the content sits on a
-  reading sheet (`.story`, `--surface-0`) so long text never lies on the terrain. Explore Ship has no scene: its canvas is the scene.
-- **Motion.** None. The scene is static; `prefers-reduced-motion` also removes UI transitions (`--dur: 0ms`).
-- **Fallback.** If the images fail, every page is plain `--bg` with full contrast.
+Plain near-black space (`--bg`). The lunar scene (an original SVG illustration of the lunar horizon and Earth) was retired with the
+three-destination shell (#159, design study #158 O2): it did not fit near-black space and cost 28 kB of the start page's code budget.
+Its generator lives on in Git history (before #159). Explore Ship has no background: its canvas is the scene.
 
 ## Components
 
-`.wos-bar` (the WOS ship line on every page: vessel mark, module bar, state chips, station label; `docs/WOS.md`), `.wos-cls`
+`.wos-bar` (the WOS ship line on every page: vessel mark, destinations, sections and help sheets; `docs/WOS.md`), `.wos-cls`
 (data class mark: SPEC, NOM, SIM, SCENARIO, EXAMPLE), `.wos-adv` (advisories), `.ignite` (the title rule), `.choice` and `.card` (navigation cards; `.topic`
 adds the function edge), `.fnchip` (function mark + name), `.mat` (material swatch + code + level), `.st-*` / `.bt-*` / `.tag`
 (status), `.toc` and `.subnav` (pill navigation), `.panel`, `.figure`, `.scroll` (focusable, for wide tables), the compare
@@ -153,7 +147,7 @@ adds the function edge), `.fnchip` (function mark + name), `.mat` (material swat
 
 ## Accessibility
 
-Text contrast is at least 7:1 for body and secondary text and 4.5:1 for every small label; focus is a 2 px ignition ring on every
+Text contrast is at least 7:1 for body and secondary text and 4.5:1 for every small label; control edges at least 3:1; focus is a 2 px ignition ring on every
 focusable element; links in running text are underlined; status and function never rely on colour alone; wide tables scroll in
 focusable regions; the compare problem buttons are tabs. axe-core 4.10 (WCAG 2 A and AA rules) reports no violations on the start,
 Engineering, Engineering 2.0, compare, problem map, status and launcher pages; with the WOS shell (2026-11-21) it reports none on

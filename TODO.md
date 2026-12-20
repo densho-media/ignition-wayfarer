@@ -351,8 +351,15 @@ production check reports it. None is silently accepted, and none changes canon o
 ## O — Wayfarer Operating System track (owner brief 2026-11-21)
 
 The website as the ship's interface: one ship, one operating system, multiple devices. Rules: AGENTS.md "Wayfarer Operating
-System"; standard: [docs/WOS.md](docs/WOS.md). The shell, the five modules and the first-visit Overview are on `main` and
-owner-approved (2026-11-21); extend them, do not reopen the Overview redesign. Phases start on the owner's go.
+System"; standard: [docs/WOS.md](docs/WOS.md). The shell and the first-visit Overview are on `main` and owner-approved (2026-11-21);
+program #155 (owner direction 2026-12-20) regroups them into three destinations, Discover, Explore and Science. Phases start on the
+owner's go.
+
+- [ ] **#155 mobile gateway.** The shared shell is in (#159: three destinations, phone back arrow and title, sections and help sheets,
+  full screen on `app` pages, near-black/amber/cyan tokens, ship state out of the ship line). Left: Discover (#162), Explore (#161),
+  Science (#160, including its question list as the Science entry, the journey strip and readable record titles in place of slugs),
+  integration (#163). AGENTS.md still names the five earlier modules (`web/` row and "Wayfarer Operating System"); it is a protected
+  file, so its update waits for the owner's authorization.
 
 - [ ] **Mission clock.** A canonical mission epoch before any clock is shown (none until then).
 - [ ] **WOS-UX follow-ups.** Simulation pages: a short "what this shows" intro and labelled presets on Ignition and Dust beyond the

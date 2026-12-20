@@ -1,5 +1,5 @@
-// Wayfarer Operating System shell behaviour (docs/WOS.md): shortcuts, focus mode, the ship-state sheet, panel toggles with
-// remembered state, and the scenario chip. Presentation only: it never writes ship, simulation or scenario values anywhere but
+// Wayfarer Operating System shell behaviour (docs/WOS.md): shortcuts, full screen, the sections and help sheets (browser Back closes
+// an open sheet), panel toggles with remembered state, and the scenario chip. Presentation only: it never writes ship, simulation or scenario values anywhere but
 // the chip, and every page works without it.
 (() => {
   const root = document.documentElement, KEY = 'wos.v1';
@@ -21,9 +21,12 @@
     b.addEventListener('click', () => { const open = target.hidden; set(open); panels[b.dataset.wosToggle] = open; save(); });
   }
 
-  // Focus mode: the workspace takes the whole screen (and the screen, where the browser allows); \ or Esc returns.
+  // Full screen (focus mode): the workspace takes the whole screen (and the screen, where the browser allows); the exit button, \ or Esc
+  // returns. The button that was pressed keeps the keyboard focus on its counterpart.
   const focus = on => {
+    const from = document.activeElement;
     root.classList.toggle('wos-focus', on);
+    if (from?.matches?.('.wos-imm, .wos-exit')) document.querySelector(on ? '.wos-exit' : '.wos-imm')?.focus();
     window.dispatchEvent(new Event('resize'));
     if (on && root.requestFullscreen && matchMedia('(pointer: fine)').matches) root.requestFullscreen().catch(() => {});
     if (!on && document.fullscreenElement) document.exitFullscreen().catch(() => {});
@@ -31,8 +34,29 @@
   document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && root.classList.contains('wos-focus')) focus(false); });
   for (const b of document.querySelectorAll('[data-wos-focus]')) b.addEventListener('click', () => focus(!root.classList.contains('wos-focus')));
 
-  // The sheets close on Escape or a click elsewhere.
-  document.addEventListener('click', e => { for (const d of document.querySelectorAll('.wos-bar details[open]')) if (!d.contains(e.target)) d.open = false; });
+  // The sheets (the ship line's own disclosures): one open at a time, closed by Escape, a click elsewhere or browser Back. An open
+  // sheet is a history entry, so Back closes it before it leaves the page; a link inside it leaves that entry first.
+  const sheets = [...document.querySelectorAll('.wos-bar > details')];
+  let leaveTo = null;
+  document.addEventListener('click', e => { for (const d of sheets) if (d.open && (!d.contains(e.target) || e.target === d)) d.open = false; });
+  for (const d of sheets) {
+    d.addEventListener('toggle', () => {
+      if (d.open) {
+        for (const o of sheets) if (o !== d) o.open = false;
+        if (!history.state?.wosSheet) history.pushState({ ...history.state, wosSheet: 1 }, '');
+      } else if (d.dataset.popped) delete d.dataset.popped;
+      else if (history.state?.wosSheet && !sheets.some(o => o.open)) history.back();
+    });
+    d.addEventListener('click', e => {
+      const a = e.target.closest('a[href]');
+      if (!a || !d.contains(a) || !history.state?.wosSheet || e.ctrlKey || e.metaKey || e.shiftKey || a.target) return;
+      e.preventDefault(); leaveTo = a.href; history.back();
+    });
+  }
+  addEventListener('popstate', () => {
+    for (const d of sheets) if (d.open) { d.dataset.popped = 1; d.open = false; }
+    if (leaveTo) { const to = leaveTo; leaveTo = null; location.assign(to); }
+  });
 
   // Guidance strips (docs/WOS.md section 7): dismissed ones stay closed in this browser; the help sheet shows them again.
   const guides = prefs.guides ||= {};
@@ -71,18 +95,15 @@
   }
   const reveal = () => { const t = location.hash && document.getElementById(location.hash.slice(1)); const d = t?.closest?.('details'); if (d) d.open = true; };
   addEventListener('hashchange', reveal); reveal();
-  for (const d of document.querySelectorAll('.wos-bar details')) d.addEventListener('toggle', () => {
-    if (d.open) for (const o of document.querySelectorAll('.wos-bar details')) if (o !== d) o.open = false;
-  });
 
-  // Shortcuts: g then a module letter (or an earlier module's letter); \ focus mode; Esc closes a sheet or leaves focus mode.
+  // Shortcuts: g then a destination or Science area letter (earlier module letters too); \ full screen; Esc closes a sheet or leaves it.
   const keys = new Map();
   for (const a of bar?.querySelectorAll('[data-wos-key]') || []) for (const k of a.dataset.wosKey + (a.dataset.wosAlias || '')) keys.set(k, a.href);
   let lead = 0;
   document.addEventListener('keydown', e => {
     if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.('input, textarea, select, [contenteditable]')) return;
     if (e.key === 'Escape') {
-      const open = document.querySelector('.wos-bar details[open]');
+      const open = sheets.find(d => d.open);
       if (open) { open.open = false; open.querySelector('summary').focus(); return; }
       if (root.classList.contains('wos-focus')) focus(false);
       return;
