@@ -120,7 +120,7 @@ ICONS = {
     'sections': '<path d="M8 6.5h12M8 12h12M8 17.5h12"/><circle cx="4.5" cy="6.5" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="17.5" r="1"/>',
     'expand': '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
 }
-MARK = re.compile(r'<!--wos:(bar|state|advisories|facts|sims-count|sims|thumb)(?: ([a-z0-9 -]+))?-->')
+MARK = re.compile(r'<!--wos:(bar|state|advisories|facts|sims-count|sims|thumb|value)(?: ([a-z0-9_ -]+))?-->')
 CLASS_NAMES = {'SPEC': 'Specification', 'NOM': 'Nominal operating condition', 'SIM': 'Simulation state', 'SCENARIO': 'Scenario state',
                'EXAMPLE': 'Illustrative value'}
 ADVISORY_LEVEL = {'unresolved': 'warning', 'speculative': 'caution', 'assumed': 'caution', 'calculated': 'caution'}
@@ -338,6 +338,7 @@ THUMBS = {
     'sim-lab': ('ILLUSTRATIVE', 'The Breakthrough Lab: assumed breakthroughs switched on against the design gaps'),
     'engineering': ('MODEL', 'The whole ship with each subsystem in its own colour: structure, drive, thermal, habitat, forward and service'),
 }
+DISPLAY_UNIT = {'persons': '', 'yr': 'years'}
 THUMB_CLASS = {'MODEL': 'Model', 'SIM': 'Simulation', 'SCHEMATIC': 'Schematic', 'ILLUSTRATIVE': 'Illustrative'}
 
 
@@ -379,11 +380,10 @@ def facts(st, prefix):
              ('target_speed', 'navigation', 'Cruise speed', 'c is the speed of light'),
              ('mission_duration', 'navigation', 'Mission', 'out and back'),
              ('spin_gravity', 'habitat', 'Gravity on the ring', f'rings turn at {it["ring_rpm"]["text"]} rpm')]
-    unit = {'persons': '', 'yr': 'years'}
     out = []
     for key, ic, label, sub in tiles:
         i = it[key]
-        u = unit.get(i['unit'], i['unit']) or ''
+        u = DISPLAY_UNIT.get(i['unit'], i['unit']) or ''
         out.append(f'<li>{icon(ic)}<span class="k">{label}</span><span class="v"><b>{esc(i["text"])}</b> {esc(u)}</span>'
                    f'<span class="s">{esc(sub)}</span></li>')
     out.append(f'<li class="warn"><a href="{prefix}engineering/#problems">{icon("alert")}<span class="k">Open problems</span>'
@@ -396,6 +396,16 @@ def facts(st, prefix):
             f'<thead><tr><th scope="col">Item</th><th scope="col">Value</th><th scope="col">Class · status</th><th scope="col">Source</th></tr></thead>'
             f'<tbody>{rows}</tbody></table></div><p class="note">{_chip("SPEC")} specification and {_chip("NOM")} nominal values come from the '
             f'design parameters; nothing here is live telemetry. <a href="{prefix}status/#ship-state">Full ship state</a></p></details>')
+
+
+def value(st, key):
+    """One ship value in running text, from wos.json with its class and status; an unknown reads OPEN."""
+    i = st['items'][key]
+    if i.get('text') is None:
+        return '<span class="wos-val" title="Not known yet">OPEN</span>'
+    unit = DISPLAY_UNIT.get(i['unit'], i['unit'])
+    return (f'<span class="wos-val" title="{CLASS_NAMES[i["class"]]} · {esc(i["canon_status"])}">{esc(i["text"])}'
+            f'{" " + esc(unit) if unit else ""}</span>')
 
 
 def sims_cards(prefix):
@@ -544,7 +554,8 @@ def bake(site, st, skip=('play/',)):
         app = 'data-kind="app"' in text
         out = MARK.sub(lambda m: {'bar': lambda: bar(prefix, rel, page_title, app), 'state': lambda: state_table(st),
                                   'advisories': lambda: advisories_list(st, prefix), 'facts': lambda: facts(st, prefix),
-                                  'sims': lambda: sims_cards(prefix), 'sims-count': lambda: str(len(SIMS)), 'thumb': lambda: _thumb_mark(prefix, m.group(2))}[m.group(1)](), text)
+                                  'sims': lambda: sims_cards(prefix), 'sims-count': lambda: str(len(SIMS)), 'thumb': lambda: _thumb_mark(prefix, m.group(2)),
+                                  'value': lambda: value(st, m.group(2).strip())}[m.group(1)](), text)
         if out.count('class="wos-bar"') != 1:
             problems.append(f'{rel}: {out.count(chr(60) + "header class=" + chr(34) + "wos-bar")} ship lines (one expected)')
         destinations = re.search(r'<nav class="wos-nav" aria-label="Destinations">(.*?)</nav>', out, re.S)

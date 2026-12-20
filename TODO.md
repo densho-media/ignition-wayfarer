@@ -356,7 +356,7 @@ program #155 (owner direction 2026-12-20) regroups them into three destinations,
 owner's go.
 
 - [ ] **#155 mobile gateway.** The shared shell is in (#159: three destinations, phone back arrow and title, sections and help sheets,
-  full screen on `app` pages, near-black/amber/cyan tokens, ship state out of the ship line). Explore is in (#161: ship-first First look, tap a part for one sheet, Parts list). Left: Discover (#162),
+  full screen on `app` pages, near-black/amber/cyan tokens, ship state out of the ship line). Discover is in (#162: scroll story, values through `<!--wos:value-->`). Explore is in (#161: ship-first First look, tap a part for one sheet, Parts list). Left:
   Science (#160, including its question list as the Science entry, the journey strip and readable record titles in place of slugs),
   integration (#163). AGENTS.md still names the five earlier modules (`web/` row and "Wayfarer Operating System"); it is a protected
   file, so its update waits for the owner's authorization.

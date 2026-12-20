@@ -6,73 +6,109 @@
 <title>G.U. Wayfarer 001 · IGNITION</title>
 <meta name="description" content="G.U. Wayfarer 001, a fictional fusion spacecraft from IGNITION designed with real physics: explore it in 3D, walk inside, go outside on a spacewalk, run its simulations and read the engineering.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231B2633'/%3E%3Ccircle cx='8' cy='8' r='4.6' fill='%238C83C5'/%3E%3Ccircle cx='8' cy='8' r='3' fill='%23D99AC9'/%3E%3Ccircle cx='8' cy='8' r='1.3' fill='%23D8EAFF'/%3E%3C/svg%3E">
-<meta name="theme-color" content="#0A0F15">
-<link rel="preload" as="image" href="thumbs/ship-side-960.webp" imagesrcset="thumbs/ship-side-960.webp 960w, thumbs/ship-side-1920.webp 1920w" imagesizes="(min-width: 1100px) 58vw, 100vw">
+<meta name="theme-color" content="#05070B">
+<link rel="preload" as="image" media="(max-width: 699px) and (min-height: 500px)" imagesrcset="thumbs/ship-3d-480.webp 480w, thumbs/ship-3d-960.webp 960w" imagesizes="225vw">
+<link rel="preload" as="image" media="(min-width: 700px), (max-height: 499px)" imagesrcset="thumbs/ship-side-960.webp 960w, thumbs/ship-side-1920.webp 1920w" imagesizes="(min-width: 1100px) 62vw, 100vw">
 <link rel="stylesheet" href="site.css">
 </head>
 <body class="wos" data-kind="overview">
 <!--wos:bar-->
-<main class="wos-ov" id="wos-work">
-  <section class="wos-band" aria-labelledby="ov-title">
-    <div class="wos-band-t">
-      <p class="eyebrow">IGNITION · fictional spacecraft</p>
-      <h1 id="ov-title">G.U. WAYFARER 001</h1>
-      <p class="lead">A crewed fusion ship, designed as if it had to fly.</p>
-      <p class="wos-actions"><a class="button" href="explore/" id="go-explore">Explore the ship</a>
-        <a href="#about">What is this?</a></p>
-      <p class="meta" id="explore-meta">Interactive 3D model, loads when you open it</p>
+<main class="dv" id="wos-work">
+  <section class="dv-hero" aria-labelledby="dv-title">
+    <a class="dv-hero-pic" href="explore/" tabindex="-1" aria-hidden="true"><picture>
+      <source media="(max-width: 699px) and (min-height: 500px)" srcset="thumbs/ship-3d-480.webp 480w, thumbs/ship-3d-960.webp 960w" sizes="225vw">
+      <img src="thumbs/ship-side-960.webp" srcset="thumbs/ship-side-960.webp 960w, thumbs/ship-side-1920.webp 1920w" sizes="(min-width: 1100px) 62vw, 100vw"
+        width="960" height="320" alt="Wayfarer from the side: the engines behind the Stern Shield, the radiators, the two habitat rings, the tank farm and the closed Bow Shield" fetchpriority="high" decoding="async"></picture><span class="dv-tc">Model</span></a>
+    <div class="dv-hero-t">
+      <p class="dv-eyebrow"><span class="dv-fic">IGNITION · fictional spacecraft</span></p>
+      <h1 id="dv-title">G.U. WAYFARER 001</h1>
+      <p class="dv-hook">A crewed fusion ship, designed as if it had to fly.</p>
+      <p class="dv-act"><a class="button" href="explore/" id="go-explore"><svg class="wos-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15.5M19.5 6.5v11M4 9v6M6.5 10.5v3"/><ellipse cx="13.5" cy="12" rx="1.8" ry="5"/></svg>Explore the ship</a></p>
+      <p class="dv-meta" id="explore-meta">Interactive 3D model, loads when you open it</p>
+      <p class="dv-links"><a href="simulations/" id="go-science">How we know <svg class="wos-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="dv-down" href="#ambition">Scroll for the story <svg class="wos-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></p>
     </div>
-    <a class="wos-band-img" href="explore/" tabindex="-1" aria-hidden="true"><!--wos:thumb ship-side band--></a>
   </section>
 
-  <aside class="wos-guide wos-orient" data-guide="orient" aria-label="Orientation">
-    <svg class="wos-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.1"/></svg>
-    <p><b>New here?</b> Start with the ship in 3D, then walk inside. Everything is a simulation of a fictional design.</p>
-    <button type="button" class="secondary" data-wos-dismiss>Got it</button>
-  </aside>
-
-  <section aria-labelledby="ov-exp">
-    <h2 id="ov-exp">Experience the ship</h2>
-    <ul class="wos-cards">
-      <li><a class="wos-card" href="interior/" id="go-interior" data-av="live"><!--wos:thumb interior--><span class="wos-card-b">
-        <strong><svg class="wos-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3.5" width="12" height="17" rx="5"/><circle cx="12" cy="12" r="2.2"/><path d="M3.5 20.5h17"/></svg>Walk inside</strong>
-        <span class="l">Walk the rotating habitat ring in half Earth gravity.</span>
-        <span class="act">Enter the ship <svg class="wos-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        <span class="meta" id="interior-meta"><span class="wos-av-d" aria-hidden="true"></span><span>Interactive · touch or keyboard · inside and out in one session</span></span></span></a></li>
-      <li><a class="wos-card" href="exterior/" id="go-exterior" data-av="live"><!--wos:thumb exterior--><span class="wos-card-b">
-        <strong><svg class="wos-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9.5" r="6"/><rect x="8.5" y="7.5" width="7" height="4.5" rx="2"/><path d="M5 20.5c.6-3 2.2-4.6 4-5.2M19 20.5c-.6-3-2.2-4.6-4-5.2"/></svg>Go outside</strong>
-        <span class="l">Fly along the hull on a training spacewalk.</span>
-        <span class="act">Start spacewalk <svg class="wos-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        <span class="meta" id="exterior-meta"><span class="wos-av-d" aria-hidden="true"></span><span>Interactive · training simulation</span></span></span></a></li>
-      <li><a class="wos-card" href="simulations/" id="go-sims" data-av="live"><!--wos:thumb sim-dust--><span class="wos-card-b">
-        <strong><svg class="wos-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 4v16.5H20.5"/><path d="M7 16c2.5 0 3-8 6-8s3 5 6.5 5"/></svg>Run simulations</strong>
-        <span class="l">See what breaks at ignition and at speed.</span>
-        <span class="act">Open simulations <svg class="wos-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        <span class="meta"><span class="wos-av-d" aria-hidden="true"></span><span>Interactive · <!--wos:sims-count--> simulations, in the browser</span></span></span></a></li>
-      <li><a class="wos-card" href="engineering/" id="go-engineering" data-av="read"><!--wos:thumb engineering--><span class="wos-card-b">
-        <strong><svg class="wos-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.8"/><path d="M11.2 6.6L6 20.5M12.8 6.6l5.2 13.9M8.2 15.5h7.6"/></svg>Understand the engineering</strong>
-        <span class="l">The goal, the numbers and the open problems.</span>
-        <span class="act">Read the engineering <svg class="wos-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        <span class="meta"><span class="wos-av-d" aria-hidden="true"></span><span>Reading · records with sources</span></span></span></a></li>
-    </ul>
+  <section class="dv-ch" id="ambition" aria-labelledby="dv-ambition">
+    <span class="dv-pic dv-pic-drive"><img src="thumbs/sim-build-960.webp" srcset="thumbs/sim-build-480.webp 480w, thumbs/sim-build-960.webp 960w"
+      sizes="(max-width: 699px) and (min-height: 500px) 225vw, (min-width: 1100px) 50vw, 100vw" width="960" height="540" loading="lazy" decoding="async"
+      alt="The drive engines at the stern of Wayfarer, their exhaust cones drawn behind them, the radiator wing beside the spine"><span class="dv-tc">Model</span></span>
+    <div class="dv-ch-t">
+      <p class="dv-eyebrow">1 · The ambition</p>
+      <h2 id="dv-ambition">Out to <!--wos:value target_speed-->, and home again</h2>
+      <p>The target is a crewed return trip at a cruise speed of <!--wos:value target_speed--> on four fusion engines; the drive that can
+        reach it is not closed yet.</p>
+      <ul class="dv-ev" aria-label="Evidence">
+        <li class="ev-target"><span aria-hidden="true">◇</span> Design target: <!--wos:value target_speed--></li>
+        <li class="ev-open"><span aria-hidden="true">○</span> Unresolved: drive efficiency and heat</li>
+      </ul>
+      <p class="dv-links"><a href="engineering/fusion-ignition/">Why the drive is hard <svg class="wos-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+    </div>
   </section>
 
-  <section aria-labelledby="ov-facts">
-    <h2 id="ov-facts">The ship in numbers <a class="more" href="status/" id="go-status">Ship status</a></h2>
+  <section class="dv-ch" id="aboard" aria-labelledby="dv-aboard">
+    <span class="dv-pic dv-pic-habitat"><img src="thumbs/interior-960.webp" srcset="thumbs/interior-480.webp 480w, thumbs/interior-960.webp 960w"
+      sizes="(max-width: 699px) and (min-height: 500px) 225vw, (min-width: 1100px) 50vw, 100vw" width="960" height="540" loading="lazy" decoding="async"
+      alt="Inside a habitat ring: the ladder well rising to the spoke hatch, the door of the next room beside it"><span class="dv-tc">Model</span></span>
+    <div class="dv-ch-t">
+      <p class="dv-eyebrow">2 · Life aboard</p>
+      <h2 id="dv-aboard">Half Earth gravity, from spin</h2>
+      <p>Two rings turn at <!--wos:value ring_rpm-->, so the floor <!--wos:value floor_radius--> from the axis pulls at
+        <!--wos:value spin_gravity-->, for a design crew of <!--wos:value crew_rated-->.</p>
+      <ul class="dv-ev" aria-label="Evidence">
+        <li class="ev-known"><span aria-hidden="true">●</span> Established physics: spin gravity</li>
+        <li class="ev-target"><span aria-hidden="true">◇</span> Design target: <!--wos:value crew_rated--> crew</li>
+      </ul>
+      <p class="dv-act"><a class="button secondary" href="interior/" id="go-interior"><svg class="wos-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3.5" width="12" height="17" rx="5"/><circle cx="12" cy="12" r="2.2"/><path d="M3.5 20.5h17"/></svg><span>Walk inside</span></a>
+        <a href="exterior/" id="go-exterior"><span>Go outside</span> <svg class="wos-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+      <p class="dv-meta" id="play-meta">Interactive · touch or keyboard · inside and out in one session</p>
+    </div>
+  </section>
+
+  <section class="dv-ch" id="hull" aria-labelledby="dv-hull">
+    <span class="dv-pic dv-pic-hull"><img src="thumbs/engineering-960.webp" srcset="thumbs/engineering-480.webp 480w, thumbs/engineering-960.webp 960w"
+      sizes="(max-width: 699px) and (min-height: 500px) 225vw, (min-width: 1100px) 50vw, 100vw" width="960" height="540" loading="lazy" decoding="async"
+      alt="Wayfarer in subsystem colours: the radiator wings along the spine, the habitat rings and the tank farm, each subsystem in its own colour"><span class="dv-tc">Model</span></span>
+    <div class="dv-ch-t">
+      <p class="dv-eyebrow">3 · Inside the hull</p>
+      <h2 id="dv-hull">Every system, in its own colour</h2>
+      <p>Shield, fuel, rings, radiators and drive as they sit in the current design, and the open problems that show where it still fails.</p>
+      <ul class="dv-ev" aria-label="Evidence">
+        <li class="ev-model"><span aria-hidden="true">◐</span> Modeled: the current design</li>
+        <li class="ev-open"><span aria-hidden="true">○</span> Unresolved: heat, structure, dust</li>
+      </ul>
+      <p class="dv-links"><a href="simulations/" id="go-sims">Go to Science <svg class="wos-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="engineering/#problems" id="go-engineering">Open problems</a> <a href="viewer/">Open it in 3D</a></p>
+    </div>
+  </section>
+
+  <section class="dv-num" id="numbers" aria-labelledby="dv-numbers">
+    <h2 id="dv-numbers">The ship in numbers <a class="dv-more" href="status/" id="go-status">Ship state</a></h2>
     <!--wos:facts-->
   </section>
 
-  <section class="wos-about" id="about" aria-labelledby="ov-about">
-    <h2 id="ov-about">About this project</h2>
-    <p>Wayfarer is a fictional spacecraft from the IGNITION world, worked out with real physics and engineering methods. It is an
-      evolving design, not a real or operating ship: some problems are solved, others are still open.</p>
+  <section class="dv-world" id="ignition" aria-labelledby="dv-world">
+    <p class="dv-eyebrow"><span class="dv-fic">✦ Fiction</span></p>
+    <h2 id="dv-world">The world it belongs to</h2>
+    <p>IGNITION is a hard-science-fiction universe. Wayfarer carries its experimental Fiji/Lattice fusion drive, and it is the setting of a
+      story about six people who set out by accident on a years-long journey aboard; the ship itself is designed for twelve.</p>
+    <p>Fictional technology may extend what engineering can do there, but it never removes a physical limit.</p>
+  </section>
+
+  <section class="dv-about" id="about" aria-labelledby="dv-about">
+    <h2 id="dv-about">About this project</h2>
+    <p>Wayfarer is worked out with real physics and engineering methods. It is an evolving design, not a real or operating ship: some
+      problems are solved, others are still open.</p>
     <details><summary>What the labels mean</summary>
-      <p class="note">The 3D ship and the experiences are simulation-only representations of a proxy model (REP_PROXY). Every value
+      <p>The marks beside each claim: <span class="ev-known">● established physics</span>, <span class="ev-model">◐ modeled result</span>,
+        <span class="ev-target">◇ design target</span>, <span class="ev-open">○ unresolved</span>, <span class="ev-fic">✦ fictional</span>.</p>
+      <p>The 3D ship and the experiences are simulation-only representations of a proxy model (REP_PROXY). Every value
         carries a status: CANON and DERIVED come from the design workbooks, WORKING and PROTOTYPE are choices still under review,
         DIAGNOSTIC values come from simulations and HOLD marks what is not cleared. Nothing here is flight data or a certified procedure.</p>
     </details>
-    <p class="wos-foot"><span id="release">Release —</span> · <a href="engineering/#goal">How we work</a> ·
-      <a href="https://github.com/densho-media/ignition-wayfarer" rel="noopener">Source</a> · <a href="https://densho.media" rel="noopener">Densho</a></p>
+    <p class="dv-foot"><span id="release">Release —</span> · <a href="engineering/#goal">How we work</a> ·
+      <a href="https://github.com/densho-media/ignition-wayfarer" rel="noopener">Source</a> · A <a href="https://densho.media" rel="noopener">Densho</a> production</p>
   </section>
 </main>
 <script>
@@ -83,16 +119,11 @@ fetch('release.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).t
   document.getElementById('release').textContent = `Release ${rel.release} · ${rel.git_revision.slice(0, 7)} · ${rel.built_utc.slice(0, 10)}`;
   const first = rel.experiences?.explore, p = rel.experiences?.play;
   if (first?.wire_gzip_bytes) document.getElementById('explore-meta').textContent = `Interactive 3D model · about ${mb(first.wire_gzip_bytes)}, loads when you open it`;
-  // Each card says what it is: interactive (with its download), reading, or not in this release. A card never promises an action it
-  // cannot give: without the play package the Interior and Exterior cards say so and offer the description instead of a start.
-  // (No WebGL probe here: the Overview creates no graphics context; the launch page checks the device before Start.)
-  for (const [id, what] of [['interior', 'touch or keyboard · inside and out in one session'], ['exterior', 'training simulation']]) {
-    const card = document.getElementById('go-' + id), line = card.querySelector('.meta > span:last-child'), act = card.querySelector('.act');
-    if (!p?.download_bytes) {
-      card.dataset.av = 'none'; line.textContent = 'Not in this release · the page describes it';
-      act.firstChild.textContent = 'What it is ';
-    } else line.textContent = `Interactive · ${what} · about ${mb(p.download_bytes)}`;
-  }
+  // A choice never promises what it cannot give: without the play package Walk inside and Go outside open the descriptions instead.
+  const line = document.getElementById('play-meta');
+  if (p?.download_bytes) { line.textContent = `Interactive · touch or keyboard · inside and out in one session · about ${mb(p.download_bytes)}`; return; }
+  line.textContent = 'Not in this release · the pages describe them';
+  for (const id of ['interior', 'exterior']) document.querySelector(`#go-${id} span`).textContent += ': what it is';
 }).catch(() => {});
 </script>
 <script src="wos.js" defer></script>
