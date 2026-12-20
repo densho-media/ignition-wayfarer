@@ -357,7 +357,8 @@ owner's go.
 
 - [ ] **#155 mobile gateway.** The shared shell is in (#159: three destinations, phone back arrow and title, sections and help sheets,
   full screen on `app` pages, near-black/amber/cyan tokens, ship state out of the ship line). Discover is in (#162: scroll story, values through `<!--wos:value-->`). Science's question entry, readable Ship state and record titles are in (#160).
-  Left: Explore (#161), integration (#163: the phone title of `simulations/` still reads Simulations, from the shell). AGENTS.md still names the five earlier modules (`web/` row and "Wayfarer Operating System"); it is a protected
+  Explore is in (#161: ship-first First look, tap a part for one sheet, Parts list).
+  Left: integration (#163: the phone title of `simulations/` still reads Simulations, from the shell). AGENTS.md still names the five earlier modules (`web/` row and "Wayfarer Operating System"); it is a protected
   file, so its update waits for the owner's authorization.
 
 - [ ] **Mission clock.** A canonical mission epoch before any clock is shown (none until then).

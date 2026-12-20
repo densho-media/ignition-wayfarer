@@ -16,12 +16,23 @@ const KEY_TURN_RAD = THREE.MathUtils.degToRad(6);
 const KEY_ZOOM_FACTOR = 1.15;
 const MAX_PIXEL_RATIO = 2;
 const STILL_POSE_FRACTION = 1e-6;
+const MIN_DISTANCE_OF_RADIUS = 0.03;
+const TAP_MAX_MOVE_PX = 10;
+const TAP_MAX_MS = 600;
+const FLY_MS = 450;
+const HIGHLIGHT_COLOUR = 0x74d7e8;
+const HIGHLIGHT_OPACITY = 0.38;
+const SHEET_SIZES = ['half', 'full', 'peek'];
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const dockedSheet = matchMedia('(min-width: 700px), (max-height: 499px)');
 
 const stage = document.getElementById('stage');
 const canvas = document.getElementById('view');
 const status = document.getElementById('status');
 const hint = document.getElementById('hint');
-const fullViewer = document.getElementById('go-full');
+const fullViewerLinks = [document.getElementById('go-full'), document.getElementById('list-full')];
+const sheet = document.getElementById('sheet');
+const partsButton = document.getElementById('parts-open');
 const explore = window.wayfarerExplore = { ready: false, error: null, model: null, draws: 0, startedMs: performance.now(), readyMs: null };
 
 function fail(message, error) {
@@ -44,6 +55,7 @@ function describeCosts(build) {
   const model = document.getElementById('model');
   const identity = build.model_identity;
   model.textContent = identity.release_build ? `MODEL · ${identity.id}` : `CANDIDATE · not released · ${identity.id} · ${build.git_revision?.slice(0, 7) ?? ''}`;
+  model.title = model.textContent;
   model.classList.toggle('candidate', !identity.release_build);
   model.hidden = false;
 }
@@ -95,20 +107,24 @@ if (renderer) {
     controls.enableDamping = true;
   }
 
-  function framingDistance(direction, centre) {
+  function viewHalfAngles(visibleWidth = 1, visibleHeight = 1) {
+    const halfVertical = Math.atan(Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2) * visibleHeight);
+    const halfHorizontal = Math.atan(Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2) * camera.aspect * visibleWidth);
+    return { halfVertical, halfHorizontal };
+  }
+
+  function framingDistance(box, direction, centre, { halfVertical, halfHorizontal } = viewHalfAngles()) {
     const right = new THREE.Vector3().crossVectors(camera.up, direction).normalize();
     const up = new THREE.Vector3().crossVectors(direction, right).normalize();
     let halfWidth = 0, halfHeight = 0, depth = 0;
     for (let corner = 0; corner < 8; corner++) {
       const offset = new THREE.Vector3(
-        corner & 1 ? shipBox.max.x : shipBox.min.x, corner & 2 ? shipBox.max.y : shipBox.min.y, corner & 4 ? shipBox.max.z : shipBox.min.z,
+        corner & 1 ? box.max.x : box.min.x, corner & 2 ? box.max.y : box.min.y, corner & 4 ? box.max.z : box.min.z,
       ).sub(centre);
       halfWidth = Math.max(halfWidth, Math.abs(offset.dot(right)));
       halfHeight = Math.max(halfHeight, Math.abs(offset.dot(up)));
       depth = Math.max(depth, offset.dot(direction));
     }
-    const halfVertical = THREE.MathUtils.degToRad(camera.fov) / 2;
-    const halfHorizontal = Math.atan(Math.tan(halfVertical) * camera.aspect);
     return FRAME_MARGIN * Math.max(halfHeight / Math.tan(halfVertical), halfWidth / Math.tan(halfHorizontal)) + depth;
   }
 
@@ -119,20 +135,47 @@ if (renderer) {
 
   function closestFraming(centre) {
     const candidates = camera.aspect < 1 ? [THREE_QUARTER_DIRECTION, ...portraitDirections()] : [THREE_QUARTER_DIRECTION];
-    return candidates.map((direction) => ({ direction, distance: framingDistance(direction, centre) }))
+    const angles = viewHalfAngles(...visibleFractions());
+    return candidates.map((direction) => ({ direction, distance: framingDistance(shipBox, direction, centre, angles) }))
       .reduce((best, next) => (next.distance < best.distance ? next : best));
+  }
+
+  let flight = null;
+
+  function moveCamera(position, target) {
+    if (reducedMotion.matches) {
+      flight = null;
+      camera.position.copy(position);
+      controls.target.copy(target);
+      updateWithoutDamping();
+    } else {
+      flight = { from: [camera.position.clone(), controls.target.clone()], to: [position, target], startMs: performance.now() };
+    }
+    wake();
+  }
+
+  function stepFlight(nowMs) {
+    if (!flight) return;
+    const t = Math.min(1, (nowMs - flight.startMs) / FLY_MS);
+    const eased = t * t * (3 - 2 * t);
+    camera.position.lerpVectors(flight.from[0], flight.to[0], eased);
+    controls.target.lerpVectors(flight.from[1], flight.to[1], eased);
+    updateWithoutDamping();
+    if (t === 1) flight = null;
+    wake();
   }
 
   function frameShip() {
     const centre = shipBox.getCenter(new THREE.Vector3());
     const { direction, distance } = closestFraming(centre);
+    controls.minDistance = shipRadiusM * MIN_DISTANCE_OF_RADIUS;
+    controls.maxDistance = distance * 3;
+    camera.near = Math.max(0.05, controls.minDistance / 20);
+    camera.far = distance * 3 + shipRadiusM * 4;
+    camera.updateProjectionMatrix();
+    flight = null;
     camera.position.copy(centre).addScaledVector(direction, distance);
     controls.target.copy(centre);
-    controls.minDistance = shipRadiusM * 0.15;
-    controls.maxDistance = distance * 3;
-    camera.near = Math.max(0.05, distance / 200);
-    camera.far = distance + shipRadiusM * 4;
-    camera.updateProjectionMatrix();
     updateWithoutDamping();
   }
 
@@ -144,9 +187,13 @@ if (renderer) {
     updateWithoutDamping();
   }
 
-  function carryPoseToFullViewer() {
+  function viewerPose() {
     const metres = (v) => v.toArray().map((x) => +x.toFixed(2)).join(',');
-    fullViewer.href = `../viewer/#cam=${metres(camera.position)},${metres(controls.target)}`;
+    return `cam=${metres(camera.position)},${metres(controls.target)}`;
+  }
+
+  function carryPoseToFullViewer() {
+    for (const link of fullViewerLinks) link.href = `../viewer/#${viewerPose()}`;
   }
 
   function orbitBy(azimuthRad, polarRad) {
@@ -180,6 +227,7 @@ if (renderer) {
   }
 
   canvas.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !sheet.hidden) { event.preventDefault(); closeSheet(); return; }
     const action = shipBox && KEY_ACTIONS[event.key];
     if (!action || event.altKey || event.ctrlKey || event.metaKey) return;
     event.preventDefault();
@@ -190,19 +238,22 @@ if (renderer) {
   canvas.addEventListener('pointerdown', hideHint);
   canvas.addEventListener('wheel', hideHint, { passive: true });
   controls.addEventListener('change', wake);
-  for (const type of ['pointerdown', 'focus', 'click']) fullViewer.addEventListener(type, () => { if (shipBox) carryPoseToFullViewer(); });
+  for (const link of fullViewerLinks) {
+    for (const type of ['pointerdown', 'focus', 'click']) link.addEventListener(type, () => { if (shipBox) carryPoseToFullViewer(); });
+  }
 
   function resize() {
     const { clientWidth: width, clientHeight: height } = stage;
     if (!width || !height) return;
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
-    camera.updateProjectionMatrix();
+    applySheetOffset();
     wake();
   }
   new ResizeObserver(resize).observe(stage);
 
   renderer.setAnimationLoop((nowMs) => {
+    stepFlight(nowMs);
     controls.update();
     if (!explore.model) return;
     if (cameraMovedSinceDrawn()) wake();
@@ -214,12 +265,329 @@ if (renderer) {
   });
   addEventListener('pagehide', () => { renderer.setAnimationLoop(null); renderer.dispose(); renderer.forceContextLoss(); });
 
+  let parts = null;
+  let partById = new Map();
+  let pickables = [];
+  let highlight = [];
+  let opener = null;
+  const highlightMaterial = new THREE.MeshBasicMaterial({
+    color: HIGHLIGHT_COLOUR, transparent: true, opacity: HIGHLIGHT_OPACITY, depthWrite: false, depthFunc: THREE.LessEqualDepth,
+    polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1, side: THREE.DoubleSide, toneMapped: false,
+  });
+  const pickTarget = new THREE.WebGLRenderTarget(1, 1);
+  const pickPixel = new Uint8Array(4);
+  const pickMaterials = new Map();
+  const el = (id) => document.getElementById(id);
+
+  function nodeParts(nodes) {
+    const byIndex = new Map();
+    for (const [id, runs] of Object.entries(nodes)) {
+      let index = 0;
+      for (let i = 0; i < runs.length; i += 2) {
+        index += runs[i];
+        for (let n = 0; n < runs[i + 1]; n++) byIndex.set(index++, id);
+      }
+    }
+    return byIndex;
+  }
+
+  function tagParts(gltf, byIndex) {
+    gltf.scene.traverse((object) => {
+      if (!object.isMesh) return;
+      for (let o = object; o; o = o.parent) {
+        const index = gltf.parser.associations.get(o)?.nodes;
+        if (index !== undefined) {
+          if (byIndex.has(index)) object.userData.part = byIndex.get(index);
+          return;
+        }
+      }
+    });
+  }
+
+  function collectPickables(model) {
+    const found = [];
+    const walk = (object) => {
+      if (!object.visible) return;
+      if (object.isMesh && object.geometry.attributes.position) found.push(object);
+      for (const child of object.children) walk(child);
+    };
+    walk(model);
+    return found;
+  }
+
+  function pickMaterial(part) {
+    const code = part ? 1 + parts.parts.findIndex((p) => p.id === part) : 0;
+    if (!pickMaterials.has(code)) {
+      pickMaterials.set(code, new THREE.MeshBasicMaterial({ color: new THREE.Color(code / 255, 0, 0), side: THREE.DoubleSide, toneMapped: false }));
+    }
+    return pickMaterials.get(code);
+  }
+
+  function partAt(clientX, clientY) {
+    const rect = canvas.getBoundingClientRect();
+    const view = camera.view?.enabled ? { ...camera.view } : null;
+    camera.setViewOffset(rect.width, rect.height, (view?.offsetX ?? 0) + clientX - rect.left, (view?.offsetY ?? 0) + clientY - rect.top, 1, 1);
+    const drawn = pickables.map((mesh) => mesh.material);
+    pickables.forEach((mesh) => { mesh.material = pickMaterial(mesh.userData.part); });
+    const background = scene.background;
+    scene.background = null;
+    renderer.setRenderTarget(pickTarget);
+    renderer.setClearColor(0x000000, 1);
+    renderer.clear();
+    renderer.render(scene, camera);
+    renderer.readRenderTargetPixels(pickTarget, 0, 0, 1, 1, pickPixel);
+    renderer.setRenderTarget(null);
+    scene.background = background;
+    pickables.forEach((mesh, i) => { mesh.material = drawn[i]; });
+    if (view) camera.setViewOffset(view.fullWidth, view.fullHeight, view.offsetX, view.offsetY, view.width, view.height);
+    else camera.clearViewOffset();
+    return parts.parts[pickPixel[0] - 1]?.id ?? null;
+  }
+
+  function sheetDocked() {
+    return dockedSheet.matches;
+  }
+
+  function sheetCover() {
+    if (sheet.hidden) return { right: 0, bottom: 0 };
+    return sheetDocked() ? { right: sheet.offsetWidth, bottom: 0 } : { right: 0, bottom: sheet.offsetHeight };
+  }
+
+  function visibleFractions() {
+    const { right, bottom } = sheetCover();
+    const width = stage.clientWidth || 1, height = stage.clientHeight || 1;
+    return [Math.max(0.2, (width - right) / width), Math.max(0.2, (height - bottom) / height)];
+  }
+
+  function applySheetOffset() {
+    const { right, bottom } = sheetCover();
+    const width = stage.clientWidth, height = stage.clientHeight;
+    if (right || bottom) camera.setViewOffset(width, height, right / 2, bottom / 2, width, height);
+    else camera.clearViewOffset();
+    camera.updateProjectionMatrix();
+  }
+
+  function partBox(id) {
+    const box = new THREE.Box3();
+    for (const mesh of pickables) {
+      if (mesh.userData.part !== id) continue;
+      if (!mesh.geometry.boundingBox) mesh.geometry.computeBoundingBox();
+      box.union(mesh.geometry.boundingBox.clone().applyMatrix4(mesh.matrixWorld));
+    }
+    return box;
+  }
+
+  function framePart(id) {
+    const box = partBox(id);
+    if (box.isEmpty()) return;
+    const centre = box.getCenter(new THREE.Vector3());
+    const direction = camera.position.clone().sub(controls.target).normalize();
+    const distance = Math.max(controls.minDistance, framingDistance(box, direction, centre, viewHalfAngles(...visibleFractions())));
+    moveCamera(centre.clone().addScaledVector(direction, distance), centre);
+  }
+
+  function setHighlight(id) {
+    for (const mesh of highlight) mesh.removeFromParent();
+    highlight = pickables.filter((mesh) => id && mesh.userData.part === id).map((mesh) => {
+      const overlay = new THREE.Mesh(mesh.geometry, highlightMaterial);
+      overlay.matrixAutoUpdate = false;
+      overlay.matrix.copy(mesh.matrixWorld);
+      overlay.renderOrder = 1;
+      scene.add(overlay);
+      return overlay;
+    });
+    wake();
+  }
+
+  function setSheetSize(size) {
+    sheet.dataset.size = size;
+    el('sheet-grip').setAttribute('aria-label', `Sheet size: ${size}. Press to change`);
+    applySheetOffset();
+    wake();
+  }
+
+  function factRow(fact) {
+    const row = document.createElement('div');
+    const term = document.createElement('dt');
+    term.textContent = fact.label;
+    const value = document.createElement('dd');
+    value.className = fact.known ? 'num' : 'num explore-open';
+    value.textContent = fact.known ? `${fact.text}${fact.unit ? ` ${fact.unit}` : ''}` : 'OPEN';
+    const mark = document.createElement('dd');
+    mark.className = `explore-mark ev-${fact.evidence}`;
+    mark.textContent = parts.evidence[fact.evidence];
+    mark.title = `${fact.canon_status}${fact.source_ref ? ` · ${fact.source_ref} (data/source_map.toml)` : ''}`;
+    row.append(term, value, mark);
+    return row;
+  }
+
+  function showPart(id) {
+    const part = partById.get(id);
+    el('part-eyebrow').textContent = part.eyebrow;
+    el('part-eyebrow').style.setProperty('--part', `rgb(${part.color.map((c) => Math.round(c * 255)).join(' ')})`);
+    el('sheet-title').textContent = part.name;
+    el('part-line').textContent = part.line;
+    el('part-facts').replaceChildren(...part.facts.map(factRow));
+    el('part-facts').hidden = !part.facts.length;
+    const actions = part.actions.map((action, i) => Object.assign(document.createElement('a'), {
+      className: i ? 'button secondary' : 'button', href: `../${action.href}`, textContent: action.label,
+    }));
+    const inViewer = Object.assign(document.createElement('a'), { className: 'button secondary', textContent: 'Show in Ship 3D', href: '../viewer/' });
+    inViewer.addEventListener('pointerdown', () => { inViewer.href = `../viewer/#${viewerPose()}&focus=s:${id}`; });
+    inViewer.addEventListener('focus', () => { inViewer.href = `../viewer/#${viewerPose()}&focus=s:${id}`; });
+    el('part-actions').replaceChildren(...actions, inViewer);
+    el('part-subsystem').textContent = `Subsystem ${part.id}: ${part.subsystem}.`;
+    el('part-maturity').textContent = `Maturity: ${part.maturity}`;
+    el('part-sources').textContent = `Sources: ${part.sources}`;
+    el('part-view').hidden = false;
+    el('list-view').hidden = true;
+  }
+
+  function showList() {
+    el('part-buttons').replaceChildren(...parts.parts.map((part) => {
+      const item = document.createElement('li');
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'explore-part';
+      button.style.setProperty('--part', `rgb(${part.color.map((c) => Math.round(c * 255)).join(' ')})`);
+      button.innerHTML = '<span class="dot" aria-hidden="true"></span><span class="name"></span><span class="eyebrow"></span>';
+      button.querySelector('.name').textContent = part.name;
+      button.querySelector('.eyebrow').textContent = part.eyebrow;
+      button.addEventListener('click', () => selectPart(part.id, { from: button }));
+      item.append(button);
+      return item;
+    }));
+    el('part-view').hidden = true;
+    el('list-view').hidden = false;
+  }
+
+  function openSheet(kind, id, { push = true, from = null } = {}) {
+    const wasOpen = !sheet.hidden;
+    if (!wasOpen) opener = from ?? document.activeElement;
+    const hash = kind === 'part' ? `#part=${id}` : '#parts';
+    if (push && !wasOpen) history.pushState({ explore: hash }, '', hash);
+    else if (location.hash !== hash) history.replaceState({ explore: hash }, '', hash);
+    if (kind === 'part') showPart(id);
+    else showList();
+    sheet.hidden = false;
+    stage.classList.add('sheet-open');
+    partsButton.setAttribute('aria-expanded', 'true');
+    if (!wasOpen) setSheetSize(sheetDocked() ? 'half' : sheet.dataset.size === 'peek' ? 'half' : sheet.dataset.size);
+    else applySheetOffset();
+    el(kind === 'part' ? 'sheet-title' : 'list-title').focus({ preventScroll: true });
+    explore.sheet = { kind, id: id ?? null };
+  }
+
+  function hideSheet() {
+    if (sheet.hidden) return;
+    sheet.hidden = true;
+    stage.classList.remove('sheet-open');
+    partsButton.setAttribute('aria-expanded', 'false');
+    explore.selected = null;
+    setHighlight(null);
+    applySheetOffset();
+    explore.sheet = null;
+    const back = opener?.isConnected && !sheet.contains(opener) ? opener : canvas;
+    opener = null;
+    back.focus({ preventScroll: true });
+  }
+
+  function closeSheet() {
+    if (history.state?.explore) history.back();
+    else {
+      history.replaceState(null, '', location.pathname + location.search);
+      hideSheet();
+    }
+  }
+
+  function selectPart(id, { push = true, from = null } = {}) {
+    if (!partById.has(id)) return;
+    setHighlight(id);
+    openSheet('part', id, { push, from });
+    framePart(id);
+    explore.selected = id;
+  }
+
+  function openFromHash({ push = false } = {}) {
+    const part = /^#part=(\w+)/.exec(location.hash)?.[1];
+    if (part && partById.has(part)) selectPart(part, { push });
+    else if (location.hash === '#parts') { setHighlight(null); explore.selected = null; openSheet('list', null, { push }); }
+    else hideSheet();
+  }
+
+  addEventListener('popstate', () => { if (parts) openFromHash(); });
+
+  let press = null;
+  canvas.addEventListener('pointerdown', (event) => {
+    press = press ? { ...press, multi: true } : { id: event.pointerId, x: event.clientX, y: event.clientY, t: performance.now(), multi: false };
+  });
+  let tapAt = null;
+  canvas.addEventListener('pointerup', (event) => {
+    const tap = press && !press.multi && press.id === event.pointerId && performance.now() - press.t < TAP_MAX_MS
+      && Math.hypot(event.clientX - press.x, event.clientY - press.y) < TAP_MAX_MOVE_PX;
+    press = null;
+    tapAt = tap ? [event.clientX, event.clientY] : null;
+  });
+  canvas.addEventListener('click', () => {
+    const at = tapAt;
+    tapAt = null;
+    if (!at || !parts || !explore.model) return;
+    const id = partAt(...at);
+    if (id) selectPart(id, { from: canvas });
+    else if (!sheet.hidden) closeSheet();
+  });
+  canvas.addEventListener('pointercancel', () => { press = null; });
+
+  partsButton.addEventListener('click', () => {
+    if (!parts) return;
+    if (!sheet.hidden && !el('list-view').hidden) closeSheet();
+    else openSheet('list', null, { from: partsButton });
+  });
+  el('part-list').addEventListener('click', () => { explore.selected = null; setHighlight(null); openSheet('list', null); });
+  el('sheet-close').addEventListener('click', closeSheet);
+  el('sheet-grip').addEventListener('click', () => setSheetSize(SHEET_SIZES[(SHEET_SIZES.indexOf(sheet.dataset.size) + 1) % SHEET_SIZES.length]));
+  let grip = null;
+  el('sheet-grip').addEventListener('pointerdown', (event) => { grip = { y: event.clientY }; });
+  addEventListener('pointerup', (event) => {
+    if (!grip) return;
+    const dy = event.clientY - grip.y;
+    grip = null;
+    if (Math.abs(dy) < 24) return;
+    const order = ['peek', 'half', 'full'];
+    const next = order[THREE.MathUtils.clamp(order.indexOf(sheet.dataset.size) + (dy < 0 ? 1 : -1), 0, 2)];
+    if (dy > 0 && sheet.dataset.size === 'peek') closeSheet();
+    else setSheetSize(next);
+    el('sheet-grip').dataset.dragged = '1';
+  });
+  el('sheet-grip').addEventListener('click', (event) => {
+    if (el('sheet-grip').dataset.dragged) { delete el('sheet-grip').dataset.dragged; event.stopImmediatePropagation(); }
+  }, { capture: true });
+  sheet.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') { event.stopPropagation(); closeSheet(); return; }
+    if (event.key !== 'Tab' || sheet.dataset.size !== 'full' || sheetDocked()) return;
+    const focusable = [...sheet.querySelectorAll('button, a[href], summary')].filter((e) => e.offsetParent);
+    const [first, last] = [focusable[0], focusable.at(-1)];
+    if (event.shiftKey && document.activeElement === first) { last.focus(); event.preventDefault(); }
+    else if (!event.shiftKey && document.activeElement === last) { first.focus(); event.preventDefault(); }
+  });
+  el('reset-view').addEventListener('click', () => { if (shipBox) { frameShip(); wake(); } });
+  el('go-ship').addEventListener('click', (event) => {
+    event.preventDefault();
+    if (!shipBox) return;
+    if (!sheet.hidden) closeSheet();
+    frameShip();
+    wake();
+  });
+  dockedSheet.addEventListener('change', () => { applySheetOffset(); wake(); });
+
+
   async function load() {
     const build = await fetch('build.json', { cache: 'no-store' }).then((response) => {
       if (!response.ok) throw new Error(`build.json: HTTP ${response.status}`);
       return response.json();
     });
     describeCosts(build);
+    const partsData = fetch(build.parts_file).then((response) => (response.ok ? response.json() : null)).catch(() => null);
     const shieldGlsl = build.shield_file && fetch(build.shield_file).then((response) => (response.ok ? response.text() : null)).catch(() => null);
     const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(build.glb_file, (progress) => {
       status.textContent = `Loading the ship… ${Math.min(99, Math.round(100 * progress.loaded / build.glb_bytes))} %`;
@@ -230,10 +598,17 @@ if (renderer) {
       if (object.isMesh) for (const material of [].concat(object.material)) material.side = THREE.DoubleSide;
     });
     explore.shieldMaterials = patchShield(gltf.scene, build.shield, shieldGlsl ? await shieldGlsl : null);
+    parts = await partsData;
+    if (parts) {
+      partById = new Map(parts.parts.map((part) => [part.id, part]));
+      tagParts(gltf, nodeParts(parts.nodes));
+    }
     const batchStartedMs = performance.now();
     explore.batches = batchStaticMeshes(gltf.scene, driveEffects, BATCH_CELL_M);
     explore.batchMs = Math.round(performance.now() - batchStartedMs);
     scene.add(gltf.scene);
+    gltf.scene.updateMatrixWorld(true);
+    pickables = collectPickables(gltf.scene);
     shipBox = new THREE.Box3().setFromObject(gltf.scene);
     shipRadiusM = shipBox.getSize(new THREE.Vector3()).length() / 2;
     resize();
@@ -243,11 +618,15 @@ if (renderer) {
     explore.model = gltf.scene;
     explore.renderer = { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, ...renderer.info.memory };
     explore.camera = () => [...camera.position.toArray(), ...controls.target.toArray()];
+    explore.parts = parts ? parts.parts.map((part) => part.id) : [];
+    explore.partAt = (x, y) => partAt(x, y);
     explore.readyMs = Math.round(performance.now() - explore.startedMs);
     explore.ready = true;
     stage.classList.add('drawn');
     status.hidden = true;
     hint.hidden = false;
+    partsButton.disabled = !parts;
+    if (parts) openFromHash();
     wake();
   }
 

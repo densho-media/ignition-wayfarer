@@ -20,12 +20,12 @@ function cellKey(mesh, cellM, box, centre) {
   return Math.floor(box.getCenter(centre).x / cellM);
 }
 
-function groupByMaterialAndCell(placements, cellM) {
+function groupByPartMaterialAndCell(placements, cellM) {
   const groups = new Map();
   const box = new THREE.Box3();
   const centre = new THREE.Vector3();
   for (const mesh of placements) {
-    const key = `${mesh.material.uuid}|${cellKey(mesh, cellM, box, centre)}`;
+    const key = `${mesh.userData.part ?? ''}|${mesh.material.uuid}|${cellKey(mesh, cellM, box, centre)}`;
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(mesh);
   }
@@ -90,12 +90,13 @@ export function batchStaticMeshes(model, hiddenNames, cellM) {
   const modelInverse = model.matrixWorld.clone().invert();
   const emptied = new THREE.BufferGeometry();
   const batches = [];
-  for (const meshes of groupByMaterialAndCell(placementsToBatch(model, hiddenNames), cellM)) {
+  for (const meshes of groupByPartMaterialAndCell(placementsToBatch(model, hiddenNames), cellM)) {
     if (meshes.length < 2) continue;
     const { geometry, components } = mergePlacements(meshes, modelInverse);
     const batch = new THREE.Mesh(geometry, meshes[0].material);
     batch.name = `batch_${batches.length}`;
     batch.userData.components = components;
+    batch.userData.part = meshes[0].userData.part;
     batches.push(batch);
     for (const mesh of meshes) {
       mesh.userData.batchedTriangles = mesh.geometry.index.count / 3;
