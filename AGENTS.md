@@ -19,7 +19,7 @@ Each purpose and development stage has one place. Add no top-level folder withou
 | `src/wayfarer/` | pure modules, Blender generators (`components/`, `build/`), validation, presentation, shots, export |
 | `assets/` | the built `.blend` libraries of the approved ship (generated, not in Git) |
 | `tests/`, `tools/` | owner-number and invariant tests; the workflow commands |
-| `godot/`, `web/` | the walk and its runtime checks; the website (the WOS modules: Overview, Explore, Simulations, Engineering, Status) |
+| `godot/`, `web/` | the walk and its runtime checks; the website (the WOS destinations Discover, Explore and Science; Science holds the Simulations, Engineering and Ship state areas) |
 | `references/` | the Science Baseline / Fiction Delta register (`fiction_deltas.toml`), the geometry baseline, `p1_*.json` reports the code writes, `evidence/` (kept study results); local-only captures and notes |
 | `runs/` | every run directory and `runs/renders/`; disposable, pruned per step 6 |
 | `lab/` | kept work that is not approved: `variants/` (alternative forms), `studies/` (numbers), `problems/` (engineering-problem maps); index in `lab/README.md` |
@@ -78,8 +78,9 @@ Each purpose and development stage has one place. Add no top-level folder withou
    in the same change, capture the model pictures again (`tools/thumbs.py`) or label one with the configuration it
    shows. A main build fails while a model picture shows another model, and the live check compares the deployed
    identity with `main`. A model-affecting goal is complete only when its handoff links a browser view of the exact
-   candidate revision (or names why none exists) and, after landing, the live Status page shows its identity. That view is
-   the branch run's candidate review file (`tools/candidate_review.py`, linked in the run summary), never a public release.
+   candidate revision (or names why none exists) and, after landing, the live Ship state page (Science › Ship state,
+   `status/`) shows its identity. That view is the branch run's candidate review file (`tools/candidate_review.py`,
+   linked in the run summary), never a public release.
 5. Update `docs/MODEL.md` and TODO in the same change. Commit only when the user
    asks, one change per commit. Git is the undo.
    Branches: `main` is the approved, validated baseline; nobody commits to it
@@ -346,8 +347,10 @@ viewer, materials, lighting, textures or shaders, browser delivery, or graphics 
 The website is the ship's interface, not a site about the ship: one ship, one operating system, multiple devices.
 `docs/WOS.md` is the standard (modules, profiles, workspace patterns, data classes, checks); TODO section O is its tracker.
 
-- **One shell.** Every page is a module workspace under the generated ship line (`tools/wos.py`). A new simulation, visualization,
-  subsystem view or experience joins a module in the registry; it is never an isolated page with its own navigation.
+- **One shell.** Every page is a workspace of a destination under the generated ship line (`tools/wos.py`). A new simulation,
+  visualization, subsystem view or experience joins a destination (a Science area) in the registry (`MODULES`, `SCIENCE_AREAS`);
+  it is never an isolated page with its own navigation. Destinations are the navigation; the earlier routes (`simulations/`,
+  `engineering/…`, `status/`) keep their URLs as pages inside Science, never as destinations of their own.
 - **Functional parity.** Width, height, orientation and pointer choose the layout profile (workstation, compact, terminal), never the
   feature set and never by user agent. A control hidden at one size is reachable through a visible toggle at that size. One
   implementation of each simulation and calculation serves every profile.
@@ -359,17 +362,18 @@ The website is the ship's interface, not a site about the ship: one ship, one op
 - **Function makes the look.** Colour carries state and hierarchy through the generated tokens (`docs/WEB_IDENTITY.md`); no decorative
   hardware, glow, scan lines or controls without a function. Fictional devices are profile labels on the web and HUD configurations in
   Godot, PROTOTYPE until canon names them.
-- **Show first, explain progressively, let people explore.** One interface for first-time and technical visitors: primary navigation
-  by intention (Overview, Explore, Simulations, Engineering, Status), sections in the tab row, actions in the workspace, utilities in the
-  `?` sheet. Real project pictures with their class chip (MODEL, SIM, SCHEMATIC, ILLUSTRATIVE), one icon family, one sentence per card,
-  one primary action per page; detail and sources behind disclosures but always one click away; optional dismissible guidance, never a
-  wizard or modal tour (`docs/WOS.md` sections 6 and 7).
+- **Show first, explain progressively, let people explore.** One interface for first-time and technical visitors: primary navigation by
+  intention (Discover, Explore, Science), with Simulations, Engineering and Ship state as areas inside Science; sections in the section
+  row on wide screens and the sections sheet on a phone, where a back arrow and title give the parent page; actions in the workspace,
+  utilities in the `?` sheet. Real project pictures with their class chip (MODEL, SIM, SCHEMATIC, ILLUSTRATIVE), one icon family, one
+  sentence per card, one primary action per page; detail and sources behind disclosures but always one click away; optional dismissible
+  guidance, never a wizard or modal tour (`docs/WOS.md` sections 6 and 7).
 - **Light and accessible.** Vanilla CSS and JavaScript, no framework without a measured need; large assets (models, engines,
   simulation data) load only when asked for; the budgets of `tools/web_export.py` and `docs/WEB_GRAPHICS.md`, the viewport matrix
   and a WCAG 2.1 AA axe-core pass hold (`docs/WOS.md` section 5). Keep monitoring real loading; raising a budget (the start page is
   96 kB raw, owner 2026-11-21) needs a measured investigation and a justification first.
-- **Owner-approved baseline (2026-11-21).** The navigation, hierarchy, Overview, mobile presentation and identity are approved: extend
-  them, never redesign them. Remaining WOS work is tracked in TODO O.
+- **Owner-approved baseline (2026-11-21).** The navigation (three destinations since program #155, owner 2026-12-20), hierarchy,
+  Discover, mobile presentation and identity are approved: extend them, never redesign them. Remaining WOS work is tracked in TODO O.
 
 ## Science Baseline and Fiction Delta
 
