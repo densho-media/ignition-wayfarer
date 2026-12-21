@@ -485,6 +485,11 @@ html.wos-focus .wos-exit { display: inline-grid; }
 .dv-links .dv-down { color: var(--muted); font-weight: 500; }
 .dv-hero-pic, .dv-pic { position: relative; display: block; overflow: hidden; background: #05080c; }
 .dv-hero-pic img, .dv-pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.dv-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.dv-duo .dv-pic { aspect-ratio: 8 / 9; margin: 0; max-height: none; border-radius: var(--r-2); }
+.dv-go { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 20px 12px 10px;
+  font-size: 15px; font-weight: 600; color: var(--ink-strong); background: linear-gradient(transparent, rgba(5, 7, 11, 0.86) 55%); }
+.dv-go .wos-i { width: 18px; height: 18px; }
 .dv-tc { position: absolute; left: 12px; top: 12px; padding: 4px 6px; font: 600 10px/1 var(--mono); letter-spacing: 0.06em; text-transform: uppercase;
   color: var(--ink); background: rgba(5, 7, 11, 0.72); border: 1px solid var(--line-strong); border-radius: 3px; }
 .dv-ev { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; padding: 0; }
@@ -514,6 +519,7 @@ html.wos-focus .wos-exit { display: inline-grid; }
   .dv-pic { aspect-ratio: 4 / 5; max-height: 64svh; margin-bottom: 16px; }
   .dv-pic-drive img { object-position: 34% 50%; }
   .dv-pic-hull img { object-position: 45% 50%; }
+  .dv-duo { padding: 0 var(--gr) 0 var(--gl); margin-bottom: 16px; }
 }
 /* Landscape phone, tablet and workstation: copy beside the picture; the chapters alternate sides. */
 @media (min-width: 700px), (max-height: 499px) {
@@ -523,7 +529,7 @@ html.wos-focus .wos-exit { display: inline-grid; }
   .dv-hero-pic { aspect-ratio: 3 / 1; border-radius: var(--r-2); }
   .dv-ch { grid-template-columns: 1fr 1fr; }
   .dv-pic { aspect-ratio: 16 / 9; border-radius: var(--r-2); }
-  .dv-ch:nth-of-type(odd) .dv-pic { order: 2; }
+  .dv-ch:nth-of-type(odd) .dv-pic, .dv-ch:nth-of-type(odd) .dv-duo { order: 2; }
 }
 @media (min-width: 1100px), (max-height: 499px) { .dv-hero { grid-template-columns: minmax(280px, 38fr) 62fr; } .dv-hero-pic { order: 2; } }
 @media (max-height: 499px) { .dv { gap: 40px; } .dv h1 { font-size: 28px; } }

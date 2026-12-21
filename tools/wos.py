@@ -320,6 +320,10 @@ THUMBS = {
     'ship-side': ('MODEL', 'Wayfarer from the side: the engines behind the Stern Shield on the left, the radiators, the two habitat rings, the tank farm and the closed Bow Shield on the right'),
     'ship-3d': ('MODEL', 'Wayfarer in the 3D viewer from three-quarter view: the closed Bow Shield in front, the tank farm, the rings and radiators, the Stern Shield behind'),
     'interior': ('MODEL', 'A habitat ring room cut open, showing the deck, rooms and a person for scale'),
+    'aboard-inside': ('MODEL', 'Inside ring A: the newcomer in the grey issued induction suit with a visitor band and the instructor in dark '
+                      'Great Union test gear with an orange harness, standing in the habitation aisle'),
+    'aboard-outside': ('MODEL', 'Outside on the hull: the instructor in the white Y155 EVA suit standing on a fuel tank in mag boots, the '
+                       'companion drone hovering beside the shoulder'),
     'exterior': ('MODEL', 'The bow of Wayfarer at close range: the closed Bow Shield with the EYE telescope turrets at its rim, the Shield Skirt and the tank farm'),
     'sim-fusion-ignition': ('SIM', 'The Fusion Ignition simulation: the Vertex engine cluster with its field lines and particle paths'),
     'sim-fusion': ('SIM', 'The Fusion engine explainer: the energy budget of a D-3He burn, from fusion power to thrust and heat'),

@@ -37,13 +37,19 @@ BLENDER = os.environ.get('BLENDER', '/snap/bin/blender')
 RENDERS = [
     ('entry', 'src/wayfarer/presentation/entry_preview.py', ['--views', 'landing_aisle', '--look', '--size', '960']),
     ('hero', 'src/wayfarer/presentation/hero_preview.py', ['--views', 'brow', '--size', '960', '--samples', '24', '--state', 'COAST']),
+    ('discover', 'src/wayfarer/presentation/discover_preview.py', ['--size', '720', '--samples', '64']),
 ]
-# Crops in source pixels (left, top, right, bottom) and the sizes written; ratio 16:9 for cards, 3:1 for the Overview band.
-CARD, BAND = ((480, 270), (960, 540)), ((960, 320), (1920, 640))
+# Crops in source pixels (left, top, right, bottom) and the sizes written; ratio 16:9 for cards, 3:1 for the Overview band, 8:9 for a
+# picture pair that fills one 16:9 frame.
+CARD, BAND, PAIR = ((480, 270), (960, 540)), ((960, 320), (1920, 640)), ((360, 405), (600, 675))
 PACK = {
     'ship-side': ('capture/ship-side.png', (330, 120, 1830, 620), BAND, 'Chrome: viewer/, side view, Standard style, interface hidden'),
     'ship-3d': ('capture/ship-3d.png', (360, 170, 1360, 732), CARD, 'Chrome: viewer/, three-quarter view, Standard style, interface hidden'),
     'interior': ('entry/entry_landing_aisle.png', (0, 150, 960, 690), CARD, 'Blender: entry_preview.py landing_aisle --look (ring A aisle, ladder well)'),
+    'aboard-inside': ('discover/crew_inside.png', None, PAIR, 'Blender: discover_preview.py crew_inside (ring A habitation aisle, the MPFB '
+                      'newcomer and instructor in their outfits, S004 look)'),
+    'aboard-outside': ('discover/eva_outside.png', None, PAIR, 'Blender: discover_preview.py eva_outside (the Y155 EVA suit on the tank-farm '
+                       'hull with the companion drone, COAST exterior look)'),
     'exterior': ('hero/hero_brow.png', (100, 30, 900, 460), CARD, 'Blender: hero_preview.py brow, COAST (bow shield and forward structure)'),
     'sim-fusion-ignition': ('capture/sim-fusion-ignition.png', None, CARD, 'Chrome: engineering/fusion-ignition/?autostart, Thrust stage, stage'),
     'sim-dust': ('capture/sim-dust.png', None, CARD, 'Chrome: engineering/dust/#autostart, stage'),
@@ -63,11 +69,11 @@ PACK = {
     'engineering': ('capture/eng-subsystems.png', (430, 230, 1410, 781), CARD, 'Chrome: viewer/, three-quarter view, Subsystems style (each '
                     'functional subsystem in its overlay colour), interface hidden'),
 }
-LIFT = {'exterior': 1.5}
+LIFT = {'exterior': 1.5, 'aboard-outside': 1.4}
 # The engineering pages' own stills, written from the same captures as their cards: picture -> (file, crop of the capture, width).
 PAGE_STILLS = {'sim-build': (ROOT / 'web/engineering/build_preview.jpg', (8, 88, 1004, 522), 886),
                'sim-compare': (ROOT / 'web/engineering/compare_preview.jpg', None, 672)}
-LIMIT = {480: 24_000, 960: 60_000, 1920: 120_000}       # bytes per width (band 960 shares the 960 limit)
+LIMIT = {360: 16_000, 480: 24_000, 600: 10_000, 960: 60_000, 1920: 120_000}       # bytes per width (band 960 shares the 960 limit)
 
 
 def render():

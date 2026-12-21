@@ -139,8 +139,11 @@ technical user; nothing is gated by experience level.
 - **Discover** is the entry (#162), one scroll story: (A) a real model picture under the ship line (the bow half cut to 4:5 on an
   upright phone, the 3:1 side view elsewhere), the ship's name with "IGNITION · fictional spacecraft", one hook, "Explore the ship" as
   the one primary action (opening First look) and "How we know" into Science; (B) three chapters, each a picture, one sentence, its
-  evidence marks and one way on: the 0.016 c return as a design target (into the fusion simulation), life aboard (Walk inside, Go
-  outside, with the play download or "Not in this release" from `release.json`) and inside the hull (into Science and the open problems);
+  evidence marks and one way on: the 0.016 c return as a design target (into the fusion simulation), life aboard (two pictures of the game's
+  characters, the newcomer and the instructor in their outfits inside ring A and the suited instructor with the companion drone on the
+  hull, from `discover_preview.py`; a picture opens its experience at once when the release has the play package and the browser has
+  WebGL 2, otherwise its launcher; Walk inside and Go outside keep the launcher with its download note, or "Not in this release" from
+  `release.json`) and inside the hull (into Science and the open problems);
   (C) the fact tiles from `wos.json` with the status and source table behind "Status and sources"; (D) a short IGNITION introduction in
   the fiction colour, with no universe link until a verified destination exists; (E) what the project is, the labels, and the release
   line with the Densho credit in the footer. Values in the text come from `<!--wos:value-->`; nothing on the page creates a graphics

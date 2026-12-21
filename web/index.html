@@ -48,14 +48,20 @@
   </section>
 
   <section class="dv-ch" id="aboard" aria-labelledby="dv-aboard">
-    <span class="dv-pic dv-pic-habitat"><img src="thumbs/interior-960.webp" srcset="thumbs/interior-480.webp 480w, thumbs/interior-960.webp 960w"
-      sizes="(max-width: 699px) and (min-height: 500px) 225vw, (min-width: 1100px) 50vw, 100vw" width="960" height="540" loading="lazy" decoding="async"
-      alt="Inside a habitat ring: the ladder well rising to the spoke hatch, the door of the next room beside it"><span class="dv-tc">Model</span></span>
+    <div class="dv-duo">
+      <a class="dv-pic" href="interior/" id="pic-interior" data-play="#interior" tabindex="-1"><img src="thumbs/aboard-inside-600.webp" srcset="thumbs/aboard-inside-360.webp 360w, thumbs/aboard-inside-600.webp 600w"
+        sizes="(max-width: 699px) and (min-height: 500px) 50vw, (min-width: 1700px) 400px, (min-width: 1100px) 25vw, 50vw" width="600" height="675" loading="lazy" decoding="async"
+        alt="Inside ring A: the newcomer in the grey issued induction suit with a visitor band and the instructor in dark Great Union test gear with an orange harness, standing in the habitation aisle"><span class="dv-tc">Model</span><span class="dv-go">Walk inside <svg class="wos-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="dv-pic" href="exterior/" id="pic-exterior" data-play="#exterior" tabindex="-1"><img src="thumbs/aboard-outside-600.webp" srcset="thumbs/aboard-outside-360.webp 360w, thumbs/aboard-outside-600.webp 600w"
+        sizes="(max-width: 699px) and (min-height: 500px) 50vw, (min-width: 1700px) 400px, (min-width: 1100px) 25vw, 50vw" width="600" height="675" loading="lazy" decoding="async"
+        alt="Outside on the hull: the instructor in the Y155 EVA suit standing on a fuel tank in mag boots, the companion drone hovering beside the shoulder"><span class="dv-tc">Model</span><span class="dv-go">Go outside <svg class="wos-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    </div>
     <div class="dv-ch-t">
       <p class="dv-eyebrow">2 · Life aboard</p>
       <h2 id="dv-aboard">Half Earth gravity, from spin</h2>
       <p>Two rings turn at <!--wos:value ring_rpm-->, so the floor <!--wos:value floor_radius--> from the axis pulls at
-        <!--wos:value spin_gravity-->, for a design crew of <!--wos:value crew_rated-->.</p>
+        <!--wos:value spin_gravity-->, for a design crew of <!--wos:value crew_rated-->. Walk the ring as the newcomer beside your
+        instructor, or suit up and step outside with the companion drone.</p>
       <ul class="dv-ev" aria-label="Evidence">
         <li class="ev ev-phys"><span aria-hidden="true">●</span> Established physics: spin gravity</li>
         <li class="ev ev-target"><span aria-hidden="true">◇</span> Design target: <!--wos:value crew_rated--> crew</li>
@@ -121,7 +127,12 @@ fetch('release.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).t
   if (first?.wire_gzip_bytes) document.getElementById('explore-meta').textContent = `Interactive 3D model · about ${mb(first.wire_gzip_bytes)}, loads when you open it`;
   // A choice never promises what it cannot give: without the play package Walk inside and Go outside open the descriptions instead.
   const line = document.getElementById('play-meta');
-  if (p?.download_bytes) { line.textContent = `Interactive · touch or keyboard · inside and out in one session · about ${mb(p.download_bytes)}`; return; }
+  if (p?.download_bytes) {
+    line.textContent = `Interactive · touch or keyboard · inside and out in one session · about ${mb(p.download_bytes)}`;
+    // A picture opens its experience at once; the choices below keep the launcher with its download note.
+    if (p.page && 'WebGL2RenderingContext' in window) for (const a of document.querySelectorAll('[data-play]')) a.href = p.page + a.dataset.play;
+    return;
+  }
   line.textContent = 'Not in this release · the pages describe them';
   for (const id of ['interior', 'exterior']) document.querySelector(`#go-${id} span`).textContent += ': what it is';
 }).catch(() => {});
