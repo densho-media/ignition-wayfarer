@@ -196,8 +196,8 @@ V releases and the body then flies away on thrust; Space pushes off at 0.300 m/s
 
 ## Controls and conflicts (WfInput)
 
-The keys below are the **suggested** inputs (CTRL-001, docs/MODEL.md "Player controls"): on a first visit the player chooses
-every key marked *setup* themselves, and the suggestion applies only when they press "Use suggested controls".
+The keys below are the **suggested** inputs (CTRL-001, docs/MODEL.md "Player controls"): a first visit starts with them and names
+them; the Controls menu changes any key or runs the step-by-step setup again.
 
 | context | key | action | note |
 | --- | --- | --- | --- |

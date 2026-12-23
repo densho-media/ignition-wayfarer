@@ -22,8 +22,8 @@ sys.path.insert(0, str(ROOT / 'tools'))
 # The destination registry: the one list of what the ship's interface offers, by visitor intention (docs/WOS.md section 2). Three
 # destinations (Discover, Explore, Science) carry the primary navigation; Science groups its pages in areas. `paths` claims site paths
 # (longest prefix wins); `sub` are the sections of a destination or area; `key` and `alias` are the `g` shortcut letters (the earlier
-# module letters stay); `station` is the fictional station label (PROTOTYPE, shown in the help sheet only).
-SIM_SECTIONS = [('Fusion Ignition', 'fusion-ignition'), ('Fusion engine', 'fusion'), ('Fiji Drive', 'fiji-drive'), ('Ignition', 'ignition'),
+# module letters stay); `station` is the fictional station label (PROTOTYPE, published in wos.json only).
+SIM_SECTIONS = [('Fusion drive, end to end', 'fusion-ignition'), ('Energy budget', 'fusion'), ('Fiji drive', 'fiji-drive'), ('Ignition failures', 'ignition'),
                 ('Dust', 'dust'), ('Dust protection', 'protection'), ('0.016 c leg', 'mission'), ('The Burn', 'burn'),
                 ('Human limits', 'human-g'), ('High-G flight', 'flight'), ('Three ships', 'fortress'), ('First Ignition', 'first-ignition'),
                 ('Build sequence', 'build'), ('Compare', 'compare'), ('Breakthrough Lab', 'breakthrough-lab')]
@@ -63,13 +63,13 @@ MODULES = [
 ]
 # The simulations, as the Simulations module and the Overview present them (thumbnail names in web/thumbs/, tools/thumbs.py).
 SIMS = [
-    {'href': 'engineering/fusion-ignition/', 'thumb': 'sim-fusion-ignition', 'title': 'Fusion Engineering', 'icon': 'propulsion', 'flagship': True,
+    {'href': 'engineering/fusion-ignition/', 'thumb': 'sim-fusion-ignition', 'title': 'Fusion drive, end to end', 'icon': 'propulsion', 'flagship': True,
      'line': 'Six chapters from one nuclear reaction to the running engine, and where the drive still fails.', 'meta': '2-D stages at once · 3D engine on request, about 1.2 MB'},
-    {'href': 'engineering/fusion/', 'thumb': 'sim-fusion', 'title': 'Fusion engine', 'icon': 'propulsion',
+    {'href': 'engineering/fusion/', 'thumb': 'sim-fusion', 'title': 'Energy budget of a burn', 'icon': 'propulsion',
      'line': 'Where the energy of a fusion burn goes: thrust, neutrons, X-rays or heat.', 'meta': 'Drawn live · no model download'},
     {'href': 'engineering/fiji-drive/', 'thumb': 'sim-fiji', 'title': 'The Fiji Drive', 'icon': 'propulsion',
      'line': 'Open a Fiji engine, light the four-engine crown and trip one, and see what a harder push costs.', 'meta': 'Drawn live · no model download'},
-    {'href': 'engineering/ignition/', 'thumb': 'sim-ignition', 'title': 'Ignition', 'icon': 'propulsion',
+    {'href': 'engineering/ignition/', 'thumb': 'sim-ignition', 'title': 'Ignition failures', 'icon': 'propulsion',
      'line': 'Switch the drive on and see what breaks first.', 'meta': 'Engine parts in 3D · about 0.4 MB'},
     {'href': 'engineering/dust/', 'thumb': 'sim-dust', 'title': 'Dust', 'icon': 'alert',
      'line': 'One grain of dust at 0.016 c, and the shield that has to stop it.', 'meta': 'Drawn live · no model download'},
@@ -216,6 +216,7 @@ def _open(label, field):
 
 def status(spec=None, register=None):
     """wos.json: the reference configuration, the sourced figures the ship line shows and the standing advisories."""
+    import forward_scenario
     import habitat_ring
     if spec is None:
         import spec as spec_module
@@ -242,6 +243,22 @@ def status(spec=None, register=None):
                           atm['o2_partial']['source_ref'], 'NOM', '{:.0f}'),
         'target_speed': _item('Cruise speed', float(mission['target_speed']['value']), 'c', mission['target_speed']['canon_status'],
                               mission['target_speed']['source_ref'], 'SPEC', '{:.3f}'),
+        'cruise_speed_km_s': _item('Cruise speed', round(forward_scenario.speed_m_s(s) / 1000), 'km/s', 'DERIVED',
+                                   mission['target_speed']['source_ref'], 'SPEC', '{:,.0f}', 'cruise speed times the speed of light'),
+        'max_reach_au': _item('Farthest reach (upper bound)', round(forward_scenario.speed_m_s(s) * float(mission['duration']['value']) / 2
+                                                                     * JULIAN_YEAR_S / ASTRONOMICAL_UNIT_M, -2), 'AU', 'DERIVED',
+                              mission['duration']['source_ref'], 'SPEC', '{:,.0f}', 'cruise speed for half the mission time; '
+                              'acceleration and braking make the real reach shorter'),
+        'cruise_hours_per_au': _item('Time to cross one AU at cruise', round(ASTRONOMICAL_UNIT_M / forward_scenario.speed_m_s(s) / 3600), 'hours',
+                                     'DERIVED', mission['target_speed']['source_ref'], 'SPEC', '{:.0f}', 'one astronomical unit at cruise speed'),
+        'kuiper_belt_days': _item('Kuiper belt outer edge at cruise', round(KUIPER_BELT_OUTER_AU * ASTRONOMICAL_UNIT_M / forward_scenario.speed_m_s(s)
+                                                                            / 86_400), 'days', 'DERIVED', mission['target_speed']['source_ref'],
+                                  'SPEC', '{:.0f}', f'{KUIPER_BELT_OUTER_AU:.0f} AU at cruise speed; speeding up adds time'),
+        'oort_cloud_years': _item('Oort cloud inner edge at cruise', round(OORT_CLOUD_INNER_AU * ASTRONOMICAL_UNIT_M / forward_scenario.speed_m_s(s)
+                                                                          / JULIAN_YEAR_S, 1), 'years', 'DERIVED', mission['target_speed']['source_ref'],
+                                  'SPEC', '{:.0f}', f'{OORT_CLOUD_INNER_AU:,.0f} AU at cruise speed; speeding up adds time'),
+        'voyager_factor': _item('Speed compared with Voyager 1', round(forward_scenario.speed_m_s(s) / 1000 / VOYAGER_1_SPEED_KM_S, -1), 'times',
+                                'DERIVED', mission['target_speed']['source_ref'], 'SPEC', '{:.0f}', f'Voyager 1 leaves the Sun at {VOYAGER_1_SPEED_KM_S:.0f} km/s'),
         'mission_duration': _item('Mission duration', float(mission['duration']['value']), 'yr', mission['duration']['canon_status'],
                                   mission['duration']['source_ref'], 'SPEC', '{:.1f}'),
         'length': _item('Body length', float(s['ship']['length']['value']), 'm', s['ship']['length']['canon_status'],
@@ -343,6 +360,14 @@ THUMBS = {
     'engineering': ('MODEL', 'The whole ship with each subsystem in its own colour: structure, drive, thermal, habitat, forward and service'),
 }
 DISPLAY_UNIT = {'persons': '', 'yr': 'years'}
+EIFFEL_TOWER_HEIGHT_M = 330.0
+EARTH_MOON_DISTANCE_KM = 384_400.0
+JULIAN_YEAR_S = 365.25 * 86_400
+ASTRONOMICAL_UNIT_M = 149_597_870_700.0
+KUIPER_BELT_INNER_AU = 30.0
+KUIPER_BELT_OUTER_AU = 50.0
+OORT_CLOUD_INNER_AU = 2_000.0
+VOYAGER_1_SPEED_KM_S = 17.0
 THUMB_CLASS = {'MODEL': 'Model', 'SIM': 'Simulation', 'SCHEMATIC': 'Schematic', 'ILLUSTRATIVE': 'Illustrative'}
 
 
@@ -379,9 +404,11 @@ def _thumb_mark(prefix, args):
 def facts(st, prefix):
     """The ship in numbers: the values a newcomer asks for first, from wos.json; status and sources behind a disclosure."""
     it, adv = st['items'], st['advisories']
-    tiles = [('length', 'ship', 'Length', 'bow shield to engines'),
+    km_s = it['cruise_speed_km_s']['value']
+    tiles = [('length', 'ship', 'Length', f'bow shield to engines; the Eiffel Tower is {EIFFEL_TOWER_HEIGHT_M:.0f} m'),
              ('crew_rated', 'interior', 'Crew', 'design occupancy'),
-             ('target_speed', 'navigation', 'Cruise speed', 'c is the speed of light'),
+             ('target_speed', 'navigation', 'Cruise speed', f'c is light speed: {it["cruise_speed_km_s"]["text"]} km/s, '
+                                                            f'Earth to Moon in {EARTH_MOON_DISTANCE_KM / km_s:.0f} s'),
              ('mission_duration', 'navigation', 'Mission', 'out and back'),
              ('spin_gravity', 'habitat', 'Gravity on the ring', f'rings turn at {it["ring_rpm"]["text"]} rpm')]
     out = []
@@ -423,8 +450,8 @@ def sims_cards(prefix):
 # The journey (TODO FX-E1): one guided path through existing pages, from the fusion burn to first ignition. It is a guidance strip
 # under the section row (docs/WOS.md section 6), never a navigation of its own: every step is a page of the Simulations module.
 JOURNEY = [
-    ('engineering/fusion-ignition/', 'Fusion', 'how a fusion burn becomes thrust'),
-    ('engineering/fusion/', 'The engine', 'where the energy of the burn goes'),
+    ('engineering/fusion-ignition/', 'Fusion drive', 'how a fusion burn becomes thrust'),
+    ('engineering/fusion/', 'Energy budget', 'where the energy of the burn goes'),
     ('engineering/fiji-drive/', 'The Fiji Drive', 'four engines turn the burn into a push'),
     ('engineering/fortress/', 'Spacecraft', 'what a harder push asks of the ship'),
     ('engineering/human-g/', 'Human limits', 'the whole envelope, and the working week'),
@@ -446,7 +473,7 @@ def journey(prefix, rel):
     prev = f'<a class="jp" href="{prefix}{JOURNEY[i - 1][0]}" aria-label="Previous step: {esc(JOURNEY[i - 1][1])}">{icon("arrow")}</a> ' if i else ''
     nxt = (f'<a class="jn" href="{prefix}{JOURNEY[i + 1][0]}">Next: {esc(JOURNEY[i + 1][1])} {icon("arrow")}</a>' if i + 1 < n
            else f'<a class="jn" href="{prefix}simulations/">End of the journey: all simulations {icon("arrow")}</a>')
-    return (f'<aside class="wos-guide wos-journey" data-guide="journey" data-step="{key(i)}" aria-label="Journey"><p>{prev}<b>Journey {i + 1} of {n}</b> '
+    return (f'<aside class="wos-guide wos-journey" data-guide="journey" data-step="{key(i)}" aria-label="Guided tour"><p>{prev}<b>Guided tour, stop {i + 1} of {n}</b> '
             f'<span class="dots" aria-hidden="true">{dots}</span> <span class="jl">{esc(JOURNEY[i][1])}: {esc(JOURNEY[i][2])}.</span> {nxt}</p>'
             '<button type="button" class="secondary" data-wos-dismiss>Hide</button></aside>')
 
@@ -506,17 +533,12 @@ def bar(prefix, rel, page_title='', app=False):
         nav.append(f'<a href="{prefix}{m["href"]}"{cur}>{icon(m["icon"])}<span>{m["label"]}</span></a>')
     shortcuts = [(m, m['label']) for m in MODULES if m.get('key')] + [(a, a['label']) for a in SCIENCE_AREAS]
     keys = ' · '.join(_shortcut(prefix, m, label) for m, label in shortcuts)
-    station = esc((where['area'] or MODULES[0])['station'])
     help_sheet = (f'<div class="wos-sheet wos-help" role="group" aria-label="Help">'
                   f'<p><b>G.U. WAYFARER 001</b> is a fictional spacecraft of the IGNITION universe, designed with real physics. Everything here is '
                   f'a model of an evolving design, not a real or operating ship. <a href="{prefix}#about">About this project</a></p>'
-                  f'<p><a href="{prefix}status/">Ship state and advisories</a></p>'
+                  f'<p><a href="{prefix}status/">Ship state and advisories</a> · <a href="{prefix}status/#system">About this site</a></p>'
                   f'<p><button type="button" class="secondary" data-wos-reset-guides>Show the guidance again</button></p>'
                   f'<details class="wos-more"><summary>Keys</summary><p class="wos-keys">{keys} · <kbd>\\</kbd> full screen · <kbd>Esc</kbd> close</p></details>'
-                  f'<details class="wos-more"><summary>Diagnostics</summary>'
-                  f'<p class="muted small">Station: {station} on a wide screen, Personal Terminal on a phone (device names '
-                  f'<span class="st st-PROTOTYPE">PROTOTYPE</span>). <span data-wos-profile></span></p>'
-                  f'<p><a href="{prefix}status/#system">System and release</a> · <a href="{prefix}status/benchmark/">Benchmark this device</a></p></details>'
                   f'<p><a href="https://github.com/densho-media/ignition-wayfarer" rel="noopener">Source</a> · '
                   f'<a href="https://densho.media" rel="noopener">Densho</a></p></div>')
     parent = where['parent']

@@ -505,16 +505,25 @@ func configured(id: String) -> bool:
 func setup_missing(exp: String) -> Array:
 	return setup_ids(exp).filter(func(i): return not configured(i))
 
-## CTRL-001: a playable experience starts. Its scene calls this in _ready: the essential actions the profile has not configured open the
-## controls setup (the scene tree pauses, so nothing moves until the player has chosen). Checks, autoplay and touch-first devices
-## (their own welcome and on-screen controls) start at once; a controller player may skip it for the visit from the panel.
+## CTRL-001: a playable experience starts. Its scene calls this in _ready: the essential actions the profile has not configured take
+## their suggested keys at once (owner 2026-12-22), and a notice names them and the Controls menu that changes them; the step-by-step
+## setup stays behind the Controls menu (Set up again, Clear all). Checks, autoplay and touch-first devices start without the notice.
 func begin(exp: String) -> void:
 	experience = exp
-	publish_state()
 	if setup_needed():
-		overlay.call_deferred("open_setup", exp)
+		suggest_missing(exp)
+		overlay.call_deferred("toast", suggested_keys_text(exp))
 	elif not storage_ok or not persistent():
 		overlay.call_deferred("toast", storage_text())
+	publish_state()
+
+const SUGGESTED_KEYS_TEXT := {
+	"interior": "{player.move_forward} {player.move_left} {player.move_back} {player.move_right} walk · {exc.jump} jumps · {exc.run} runs",
+	"exterior": "{evaops.yaw_left} {evaops.yaw_right} turn · {evaops.boots} switches the magnetic boots",
+}
+
+func suggested_keys_text(exp: String) -> String:
+	return keys(SUGGESTED_KEYS_TEXT.get(exp, "") + ". Controls ({ui.codex}) changes any key.")
 
 func setup_needed() -> bool:
 	return experience != "" and prompts_enabled() and not compact() and not setup_skipped.has(experience) \

@@ -92,7 +92,7 @@ def build(hum, out_dir, revision, built, page):
   </form>
   <div class="b-main">
     <div class="b-stage" id="b-stage"><canvas id="b-gl" aria-label="First-person view from the pilot's couch in the hub, with the tactical display above"></canvas><div id="b-veil" aria-hidden="true"></div>
-      <p class="b-tag">TRAINING SIMULATION · research scenario, not canon · the ship and its limits are the study's</p></div>
+      <p class="b-tag">TRAINING SIMULATION · research scenario , not part of the official design · the ship and its limits are the study's</p></div>
     <div class="b-side">
       <div class="b-guide"><div class="b-who" aria-hidden="true">FC</div><div><p class="eyebrow" id="f-who">Wayfarer flight computer</p><p id="b-line" aria-live="polite">Loading the flight deck.</p><p id="b-actions"></p></div></div>
       <canvas id="f-tac" aria-label="Tactical display: the ship, where its nose points, its velocity, its path, and the debris cloud ahead"></canvas>

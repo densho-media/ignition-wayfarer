@@ -20,14 +20,14 @@
     <aside class="wos-guide" data-guide="exterior" aria-label="Try this">
       <svg class="wos-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.1"/></svg>
       <p><b>Try this:</b> Press Start, walk on the boots, then push off and fly. Your gas is finite.</p>
-      <button type="button" class="secondary" data-wos-dismiss>Got it</button>
+      <button type="button" class="secondary" data-wos-dismiss>Hide</button>
     </aside>
   <section class="panel">
     <p id="size">The engine and the ship package download when you press Start.</p>
-    <p><button id="start" type="button" disabled>Start · Explore Exterior</button></p>
-    <p>Other starts: <button class="secondary" type="button" data-start-hash="#exterior-hatch" disabled>At the EVA hatch</button>
-      <button class="secondary" type="button" data-start-hash="#exterior-first-flight" disabled>EVA First Flight (guided)</button>
-      <button class="secondary" type="button" data-start-hash="#helm" disabled>Fly the ship (helm)</button></p>
+    <p><button id="start" type="button" disabled>Start the spacewalk</button>
+      <button class="secondary" type="button" data-start-hash="#helm" disabled>Fly the ship</button></p>
+    <p>Or start: <button class="secondary" type="button" data-start-hash="#exterior-first-flight" disabled>Guided first flight</button>
+      <button class="secondary" type="button" data-start-hash="#exterior-hatch" disabled>At the airlock hatch</button></p>
     <p id="cap" class="note"></p>
     <p class="wos-alt">Not your device, or not in this build? <a href="../interior/">Walk inside instead</a> · <a href="../viewer/">The ship in 3D</a> · <a href="../simulations/">Simulations</a></p>
   </section>
@@ -37,9 +37,8 @@
     <details class="panel">
       <summary>Controls</summary>
       <ul class="plain">
-        <li><b>Your keys:</b> the moves you chose in Explore Interior work here too (forward, back, left, right; flying, they thrust).
-          The first time, Wayfarer asks only what is new outside: turn left, turn right and the magnetic boots. Or click
-          <b>Use suggested controls</b>. Your choices stay in this browser.</li>
+        <li><b>Your keys:</b> the moves you chose for the walk inside work here too (forward, back, left, right; flying, they thrust).
+          J and L turn and V switches the magnetic boots; <b>Controls</b> (F10) changes any key. Your choices stay in this browser.</li>
         <li><b>Magnetic boots:</b> walk forward or back (one boot always stays on the plate), side step and turn on the walkway; the
           boots key switches the magnets on or off (off releases both boots at once); push off releases them and pushes you off the
           plate with your legs. The walkway's yellow edge is its end: the boots will not step off it.</li>
@@ -52,23 +51,23 @@
         <li><b>Fly the ship:</b> the helm (Other starts, or <b>Helm</b> on the top row inside and outside) flies Wayfarer from the Earth
           parking orbit toward Mars: <b>Warp +</b> runs the mission clock up to 100,000 times faster, <b>Thr</b> and the arrows change
           the burn, <b>Guide</b> hands the burns to the guidance law. Leave for the walk or the hull and the ship flies on; come back to
-          the same time and path. Outside is held while the engine thrusts. A CANDIDATE demonstration flight: no route is released.</li>
+          the same time and path. Outside is held while the engine thrusts. A demonstration flight, not a planned route.</li>
         <li><b>Back and exit:</b> fly back to the hatch and grip its hold to end where you began. <b>← Exit</b> (bottom left) leaves
-          and unloads the engine; your browser's Back button does the same. The “Back to the walk” key goes inside, to Explore Interior, in the same session.</li>
+          and unloads the engine; your browser's Back button does the same. The “Back to the walk” key goes inside to the walk, in the same session.</li>
       </ul>
     </details>
     <details class="panel">
       <summary>About this experience</summary>
       <ul class="plain">
-        <li>EVA Operations (EVA-OPS-001): the suited astronaut and the companion drone, both live in one fixed-step simulation. Cold-gas
+        <li>The suited astronaut and the companion drone, both live in one fixed-step simulation. Cold-gas
           thrusters with their real nozzle layout and allocation, finite nitrogen in four inventories, momentum that only gas can
           take away, contact with the hull, holds and tether. The ship is the current generated model.</li>
         <li><b>Where you can go:</b> the forward collar, the EVA rail, the Bow Shield's faces, rim and truss, the airlock fitting and the
           station rack have holds and colliders. The drive, radiator and other engineering areas are not EVA-cleared: the keep-outs
           and the ram face are enforced and warned on the HUD, and the training reset is the only way back from a mistake.</li>
-        <li>TRAINING SIMULATION: flight EVA stays HOLD in the canon (S&amp;E 45 O-07). Every hold is SIMULATION_ONLY and nothing here is a
-          flight procedure. The suit is the Y155 model on the project's MPFB instructor; its clips follow the physics, never the reverse.</li>
-        <li><b>Magnetic boots are a PROTOTYPE</b> (docs/LOCOMOTION.md): each boot's pad pulls with a bounded 200 N on the steel walkway
+        <li>A training simulation: real spacewalks from this ship are not cleared in the design yet, and nothing here is a flight
+          procedure. The suit's movements follow the physics, never the reverse.</li>
+        <li><b>Magnetic boots are a working design:</b> each boot's pad pulls with a bounded 200 N on the steel walkway
           only (not on the hull skin), its grip is that pull times a sole friction of 0.5, and a stronger shear or pull makes it slip or
           break away. The walkway is drawn by the simulation and is not part of the engineering model.</li>
         <li>Keyboard and mouse only, desktop browser; key labels show US key positions. Tested in Chromium-based browsers.</li>

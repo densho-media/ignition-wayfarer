@@ -2470,13 +2470,13 @@ change which input triggers an action, never forces, speeds, propellant or permi
   Magnetic boots. Mouse look needs no binding. Every other action keeps its suggested key and is listed with it on screen.
 - **First visit.** A new profile has no keyboard input for any essential action (controllers keep their defaults; touch-first
   devices get the touch welcome and on-screen controls instead). When an experience starts (`WfInput.begin`), any essential action not
-  configured opens the setup before anything moves (the scene tree pauses): "Configure your controls · Which key would you like to
-  use to move forward?", then the rest in order. Each press is taken at once; Shift, Ctrl or Alt alone count when released alone; Esc
-  goes back a step and is never a game key. "Use suggested controls" (W/A/S/D, Space, Shift; J/L, V) is a button the player chooses,
-  never applied silently; "Play with the controller" skips the keyboard setup for the visit when a controller is connected. A
-  conflict shows the other action and offers swap, replace or another key. The setup closes, saves and the experience starts.
+  configured takes its suggested key at once (W/A/S/D, Space, Shift; J/L, V; owner 2026-12-22) and a notice names the keys and the
+  Controls menu that changes them; nothing pauses. The step-by-step setup ("Configure your controls · Which key would you like to use
+  to move forward?", then the rest in order) opens from the Controls menu (Set up again, Clear all). Each press is taken at once;
+  Shift, Ctrl or Alt alone count when released alone; Esc goes back a step and is never a game key; "Play with the controller" skips
+  the keyboard setup for the visit. A conflict shows the other action and offers swap, replace or another key.
 - **Configured** means the player chose or knowingly kept the key (`[setup] confirmed`) and it still has one; a profile file alone is
-  not enough. Shared moves are chosen once: Explore Exterior after Explore Interior asks only Turn left, Turn right and the boots.
+  not enough. Shared moves are chosen once: Explore Exterior after Explore Interior suggests only Turn left, Turn right and the boots.
 - **Conflicts.** The same input on two actions that can be active together is refused until resolved (swap, replace, cancel); a
   shared key is checked in every context that reads it (Move forward on I would collide with EVA's Pitch up). The same key may serve
   contexts never active together (Interior Jump and EVA Push off are both suggested on Space). Confirm, Back and Controls and every
@@ -2542,6 +2542,7 @@ geometry, Track F; the LOCKED one-core canon chain (`[propulsion]`) stays until 
 - **Accelerations.** Kept apart by standing: 0.25 g is the modelled sizing of the 1,100 t district, 0.5 g sustained the provisional
   target, and 1.5 g performance, 3 g surge (~1 h) and 10 g emergency (~60 s plus ramps) are intended only. 1.5 g is the locked ship
   envelope; 3 g and 10 g stay conditional on Fortress-F and the Burn Stack crew requirement REQ-S1. None is qualified.
+- **Route (owner 2026-12-23).** Out to the Kuiper belt (30–50 AU), then on to the inner Oort cloud (about 2,000 AU), and home; Discover shows the cruise-speed travel times (`tools/wos.py`).
 - **Mission.** 0.016 c stays the intended maximum. The release compromise is the four-burn full return at 0.0157 c with no emergency
   reserve left; holding the 252 t emergency reserve gives 0.0151 c per burn. One-way 0.016 c with full reserves closes.
 - **Gaps kept.** Four-burn 0.016 c full return does not close at fixed tanks (needs FORTRESS at most ~734 t or ve 24.07 Mm/s); the

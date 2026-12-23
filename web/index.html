@@ -7,7 +7,7 @@
 <meta name="description" content="G.U. Wayfarer 001, a fictional fusion spacecraft from IGNITION designed with real physics: explore it in 3D, walk inside, go outside on a spacewalk, run its simulations and read the engineering.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231B2633'/%3E%3Ccircle cx='8' cy='8' r='4.6' fill='%238C83C5'/%3E%3Ccircle cx='8' cy='8' r='3' fill='%23D99AC9'/%3E%3Ccircle cx='8' cy='8' r='1.3' fill='%23D8EAFF'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#05070B">
-<link rel="preload" as="image" media="(max-width: 699px) and (min-height: 500px)" imagesrcset="thumbs/ship-3d-480.webp 480w, thumbs/ship-3d-960.webp 960w" imagesizes="225vw">
+<link rel="preload" as="image" media="(max-width: 699px) and (min-height: 500px)" imagesrcset="thumbs/ship-3d-480.webp 480w, thumbs/ship-3d-960.webp 960w" imagesizes="100vw">
 <link rel="preload" as="image" media="(min-width: 700px), (max-height: 499px)" imagesrcset="thumbs/ship-side-960.webp 960w, thumbs/ship-side-1920.webp 1920w" imagesizes="(min-width: 1100px) 62vw, 100vw">
 <link rel="stylesheet" href="site.css">
 </head>
@@ -16,18 +16,40 @@
 <main class="dv" id="wos-work">
   <section class="dv-hero" aria-labelledby="dv-title">
     <a class="dv-hero-pic" href="explore/" tabindex="-1" aria-hidden="true"><picture>
-      <source media="(max-width: 699px) and (min-height: 500px)" srcset="thumbs/ship-3d-480.webp 480w, thumbs/ship-3d-960.webp 960w" sizes="225vw">
+      <source media="(max-width: 699px) and (min-height: 500px)" srcset="thumbs/ship-3d-480.webp 480w, thumbs/ship-3d-960.webp 960w" sizes="100vw">
       <img src="thumbs/ship-side-960.webp" srcset="thumbs/ship-side-960.webp 960w, thumbs/ship-side-1920.webp 1920w" sizes="(min-width: 1100px) 62vw, 100vw"
-        width="960" height="320" alt="Wayfarer from the side: the engines behind the Stern Shield, the radiators, the two habitat rings, the tank farm and the closed Bow Shield" fetchpriority="high" decoding="async"></picture><span class="dv-tc">Model</span></a>
+        width="960" height="320" alt="Wayfarer from the side: the engines behind the Stern Shield, the radiators, the two habitat rings, the tank farm and the closed Bow Shield" fetchpriority="high" decoding="async"></picture><span class="dv-tc">Model</span><span class="dv-ends" aria-hidden="true"><span>← stern: engines</span><span>bow shield →</span></span></a>
     <div class="dv-hero-t">
       <p class="dv-eyebrow"><span class="dv-fic">IGNITION · fictional spacecraft</span></p>
       <h1 id="dv-title">G.U. WAYFARER 001</h1>
       <p class="dv-hook">A crewed fusion ship, designed as if it had to fly.</p>
       <p class="dv-act"><a class="button" href="explore/" id="go-explore"><svg class="wos-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15.5M19.5 6.5v11M4 9v6M6.5 10.5v3"/><ellipse cx="13.5" cy="12" rx="1.8" ry="5"/></svg>Explore the ship</a></p>
       <p class="dv-meta" id="explore-meta">Interactive 3D model, loads when you open it</p>
-      <p class="dv-links"><a href="simulations/" id="go-science">How we know <svg class="wos-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <p class="dv-links"><a href="#start-here" id="go-science">Where to start <svg class="wos-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="dv-down" href="#ambition">Scroll for the story <svg class="wos-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></p>
     </div>
+  </section>
+
+  <section class="dv-start" id="start-here" aria-labelledby="dv-start">
+    <h2 id="dv-start" class="sr-only">Start here</h2>
+    <ul class="dv-doors">
+      <li><a href="explore/"><b>I want to look</b><span>Turn the ship in 3D, walk inside, go outside.</span></a></li>
+      <li><a href="simulations/"><b>I want to understand</b><span>Five questions, each with a simulation to try.</span></a></li>
+      <li><a href="engineering/"><b>I want to check your work</b><span>The engineering records, sources and open problems.</span></a></li>
+    </ul>
+    <p class="dv-legend" id="labels">The marks beside each claim: <span class="ev ev-phys">● established physics</span>
+      <span class="ev ev-model">◐ modeled</span> <span class="ev ev-target">◇ design target</span> <span class="ev ev-open">○ unresolved</span>
+      <span class="ev ev-fic">✦ fiction</span>. Pictures marked Model are rendered from the design model.</p>
+  </section>
+
+  <section class="dv-world" id="ignition" aria-labelledby="dv-world">
+    <p class="dv-eyebrow"><span class="dv-fic">✦ Fiction</span></p>
+    <h2 id="dv-world">The world it belongs to</h2>
+    <p>IGNITION is a hard-science-fiction universe by <a href="https://densho.media" rel="noopener">Densho</a>. In it, Wayfarer flies on the
+      Fiji drive: four fusion engines that start from the Vertex research engine on the Science pages and add a fictional lattice
+      technology. G.U. stands for the Great Union, the society that built it. The story and the rest of the universe come later; this
+      site is about the ship and the science behind it.</p>
+    <p>Fictional technology may extend what engineering can do there, but it never removes a physical limit.</p>
   </section>
 
   <section class="dv-ch" id="ambition" aria-labelledby="dv-ambition">
@@ -36,9 +58,20 @@
       alt="The drive engines at the stern of Wayfarer, their exhaust cones drawn behind them, the radiator wing beside the spine"><span class="dv-tc">Model</span></span>
     <div class="dv-ch-t">
       <p class="dv-eyebrow">1 · The ambition</p>
-      <h2 id="dv-ambition">Out to <!--wos:value target_speed-->, and home again</h2>
-      <p>The target is a crewed return trip at a cruise speed of <!--wos:value target_speed--> on four fusion engines; the drive that can
-        reach it is not closed yet.</p>
+      <h2 id="dv-ambition">Out at <!--wos:value cruise_speed_km_s-->, and home again</h2>
+      <p>The target is a crewed return trip at <!--wos:value target_speed--> (c is the speed of light) on four fusion engines: first to the
+        Kuiper belt, then on to the Oort cloud, and home again within <!--wos:value mission_duration-->. No drive design reaches that speed
+        with today's physics yet, and the site shows where it falls short.</p>
+      <ol class="dv-route" aria-label="The route">
+        <li><b>Kuiper belt</b>, 30 to 50 AU out: a flat ring of icy worlds beyond Neptune, where Pluto orbits. One AU is the Earth–Sun
+          distance; at cruise speed Wayfarer crosses one every <!--wos:value cruise_hours_per_au-->, so the far edge of the belt is
+          <!--wos:value kuiper_belt_days--> away. Voyager 1, the fastest probe leaving the Sun, is <!--wos:value voyager_factor--> slower
+          and took about 14 years.</li>
+        <li><b>Oort cloud</b>, from about 2,000 AU out: a vast, thin shell of comets around the whole solar system, so far that sunlight
+          takes almost twelve days to reach it. At cruise speed its inner edge is <!--wos:value oort_cloud_years--> away, and the mission
+          time allows at most <!--wos:value max_reach_au-->.</li>
+      </ol>
+      <p class="dv-note">Times are at cruise speed; speeding up and slowing down add to them.</p>
       <ul class="dv-ev" aria-label="Evidence">
         <li class="ev ev-target"><span aria-hidden="true">◇</span> Design target: <!--wos:value target_speed--></li>
         <li class="ev ev-open"><span aria-hidden="true">○</span> Unresolved: drive efficiency and heat</li>
@@ -94,26 +127,11 @@
     <!--wos:facts-->
   </section>
 
-  <section class="dv-world" id="ignition" aria-labelledby="dv-world">
-    <p class="dv-eyebrow"><span class="dv-fic">✦ Fiction</span></p>
-    <h2 id="dv-world">The world it belongs to</h2>
-    <p>IGNITION is a hard-science-fiction universe. Wayfarer carries its experimental Fiji/Lattice fusion drive, and it is the setting of a
-      story about six people who set out by accident on a years-long journey aboard; the ship itself is designed for twelve.</p>
-    <p>Fictional technology may extend what engineering can do there, but it never removes a physical limit.</p>
-  </section>
-
   <section class="dv-about" id="about" aria-labelledby="dv-about">
     <h2 id="dv-about">About this project</h2>
     <p>Wayfarer is worked out with real physics and engineering methods. It is an evolving design, not a real or operating ship: some
       problems are solved, others are still open.</p>
-    <details><summary>What the labels mean</summary>
-      <p>The marks beside each claim: <span class="ev ev-phys">● established physics</span>, <span class="ev ev-model">◐ modeled result</span>,
-        <span class="ev ev-target">◇ design target</span>, <span class="ev ev-open">○ unresolved</span>, <span class="ev ev-fic">✦ fictional</span>.</p>
-      <p>The 3D ship and the experiences are simulation-only representations of a proxy model (REP_PROXY). Every value
-        carries a status: CANON and DERIVED come from the design workbooks, WORKING and PROTOTYPE are choices still under review,
-        DIAGNOSTIC values come from simulations and HOLD marks what is not cleared. Nothing here is flight data or a certified procedure.</p>
-    </details>
-    <p class="dv-foot"><span id="release">Release —</span> · <a href="engineering/#goal">How we work</a> ·
+    <p class="dv-foot"><a href="engineering/#goal">How we work</a> · <a href="engineering/#follow">Follow the work</a> · <a href="simulations/#glossary">Glossary</a> ·
       <a href="https://github.com/densho-media/ignition-wayfarer" rel="noopener">Source</a> · A <a href="https://densho.media" rel="noopener">Densho</a> production</p>
   </section>
 </main>
@@ -122,7 +140,7 @@
 fetch('release.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(rel => {
   if (!rel) return;
   const mb = b => (b / 1e6).toFixed(b < 1e7 ? 1 : 0) + ' MB';
-  document.getElementById('release').textContent = `Release ${rel.release} · ${rel.git_revision.slice(0, 7)} · ${rel.built_utc.slice(0, 10)}`;
+  document.documentElement.dataset.release = rel.release;
   const first = rel.experiences?.explore, p = rel.experiences?.play;
   if (first?.wire_gzip_bytes) document.getElementById('explore-meta').textContent = `Interactive 3D model · about ${mb(first.wire_gzip_bytes)}, loads when you open it`;
   // A choice never promises what it cannot give: without the play package Walk inside and Go outside open the descriptions instead.

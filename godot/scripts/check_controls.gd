@@ -56,7 +56,18 @@ func press(I: Node, e: InputEvent) -> void:
 
 func _run() -> void:
 	wipe()
-	# ---- 1. a first visit: nothing configured, the setup asks Move forward first --------------------------------------------------
+	# ---- 0. a first visit starts at once with the suggested keys and names them (owner 2026-12-22) -------------------------------
+	var S: Node = await fresh(path("suggested.cfg"))
+	S.begin("interior")
+	await process_frame
+	ok("first_visit_no_setup", S.overlay.state == "" and not paused and S.setup_missing("interior").is_empty(), [S.overlay.state, S.setup_missing("interior")])
+	ok("first_visit_suggested_keys", key(KEY_W, true).is_action("player.move_forward") and key(KEY_SPACE).is_action("exc.jump") and key(KEY_SHIFT).is_action("exc.run"))
+	ok("first_visit_names_keys", "walk" in S.suggested_keys_text("interior") and S.label("ui.codex") in S.suggested_keys_text("interior"), S.suggested_keys_text("interior"))
+	S.begin("exterior")
+	await process_frame
+	ok("first_exterior_suggested_keys", S.overlay.state == "" and S.setup_missing("exterior").is_empty() and (key(KEY_V).is_action("evaops.boots") or key(KEY_V, true).is_action("evaops.boots")), S.setup_missing("exterior"))
+	await drop(S)
+	# ---- 1. the step-by-step setup (Controls menu): nothing configured, it asks Move forward first ---------------------------------
 	var I: Node = await fresh(path("a.cfg"))
 	var ids: Array = I.setup_ids("interior")
 	ok("fresh_profile_needs_setup", I.setup_missing("interior") == ids and ids.size() == 6 and I.profile_note == "new", {"missing": I.setup_missing("interior")})
@@ -67,7 +78,8 @@ func _run() -> void:
 	jm.axis_value = -1.0
 	ok("fresh_controller_kept", jm.is_action("player.move_forward") and jm.is_action("evaops.fwd"))
 	ok("fresh_non_essential_suggested", key(KEY_E).is_action("exc.use"), I.label_all("exc.use"))
-	I.begin("interior")
+	I.experience = "interior"                               # the Controls menu's step-by-step setup (Set up again)
+	I.overlay.open_setup("interior")
 	await process_frame
 	var ov: Node = I.overlay
 	ok("setup_opens_paused", ov.state == "listen" and ov.mode == "setup" and paused, [ov.state, ov.mode, paused])
@@ -112,7 +124,8 @@ func _run() -> void:
 	I.begin("interior")
 	await process_frame
 	ok("returning_no_setup", ov.state == "", ov.state)
-	I.begin("exterior")
+	I.experience = "exterior"                               # the Controls menu's step-by-step setup (Set up again)
+	I.overlay.open_setup("exterior")
 	await process_frame
 	ok("exterior_setup_only_new", ov.mode == "setup" and ov.current == "evaops.yaw_left", [ov.mode, ov.current])
 	press(I, key(KEY_COMMA))
@@ -183,7 +196,8 @@ func _run() -> void:
 	ok("migration_asks_unchosen", I.setup_missing("interior") == ["player.move_left", "player.move_right", "exc.jump", "exc.run"] and I.has_keyboard(I.bindings["player.move_right"])
 		and not I.has_keyboard(I.bindings["exc.run"]), I.setup_missing("interior"))
 	ok("migration_keeps_settings", I.preference == "PERSONAL" and absf(I.touch_look - 1.5) < 1e-6 and I.profile_note == "migrated 3", [I.preference, I.touch_look, I.profile_note])
-	I.begin("interior")
+	I.experience = "interior"                               # the Controls menu's step-by-step setup (Set up again)
+	I.overlay.open_setup("interior")
 	await process_frame
 	ok("migration_offers_keep", I.overlay.current == "player.move_left" and "Keep" not in _button_texts(I.overlay), _button_texts(I.overlay))
 	press(I, key(KEY_A, true))

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>G.U. Wayfarer 001 — Engineering Explorer</title>
-<meta name="description" content="Interactive 3D engineering explorer of the G.U. Wayfarer 001 spacecraft from IGNITION, generated from the procedural Blender model.">
+<title>Ship 3D · Explore · G.U. Wayfarer 001</title>
+<meta name="description" content="The G.U. Wayfarer 001 spacecraft from IGNITION in 3D, with every engineering tool: subsystem colours, the drive, the engines and the fuel feed.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231B2633'/%3E%3Ccircle cx='8' cy='8' r='4.6' fill='%238C83C5'/%3E%3Ccircle cx='8' cy='8' r='3' fill='%23D99AC9'/%3E%3Ccircle cx='8' cy='8' r='1.3' fill='%23D8EAFF'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#0A0F15">
 <link rel="stylesheet" href="../site.css">
@@ -17,7 +17,7 @@
 <!--wos:bar-->
 <main class="wos-work viewer-work" id="wos-work" aria-label="Ship 3D · Engineering Workstation">
 <canvas id="view" aria-label="3D view of the Wayfarer spacecraft"></canvas>
-<h1 class="sr-only">Ship 3D: G.U. WAYFARER 001, REP_PROXY geometry</h1>
+<h1 class="sr-only">Ship 3D: G.U. WAYFARER 001, rendered from the design model</h1>
 <div class="views" role="toolbar" aria-label="Camera">
   <button data-view="threequarter" title="Three-quarter view (3)">3/4</button>
   <button data-view="side" title="Side view (1)">Side</button>
@@ -30,13 +30,14 @@
 <div class="styles" role="toolbar" aria-label="Display style">
   <button data-style="standard" aria-pressed="true" title="Exported materials (S)">Standard</button>
   <button data-style="subsystem" aria-pressed="false" title="Subsystem hologram: overlay colour per functional subsystem (H)">Subsystems</button>
-  <button data-style="engine" aria-pressed="false" title="Engine exposition hologram: one colour, rim glow and wire edges (E). Formerly Engine holo">Hologram</button>
-  <button data-style="hybrid" aria-pressed="false" title="Click a part: it stays solid and the rest of the ship turns transparent (X). Formerly Hybrid">Transparent</button>
+  <button data-style="engine" aria-pressed="false" title="Engine exposition hologram: one colour, rim glow and wire edges (E)">Hologram</button>
+  <button data-style="hybrid" aria-pressed="false" title="Click a part: it stays solid and the rest of the ship turns transparent (X)">Transparent</button>
   <button id="appearance-toggle" aria-expanded="false" aria-controls="appearance" title="Ghost, context and reset">Appearance</button>
   <button id="drive-toggle" aria-expanded="false" aria-controls="drive" title="Vertex drive display states (D)" hidden>Drive</button>
   <button id="engine-toggle" aria-expanded="false" aria-controls="engine" title="Inspect the Vertex engines part by part (I)" hidden>Engine</button>
   <button id="fuel-toggle" aria-expanded="false" aria-controls="fuel" title="Fuel and propellant feed: species, flows and operating states (P)" hidden>Fuel</button>
 </div>
+<p id="style-note" class="style-note" aria-live="polite"></p>
 <div id="focusbar" class="focusbar" role="group" aria-label="Focus" hidden>
   <span class="label">Focus</span><b id="focus-name"></b>
   <span class="chips">
@@ -50,12 +51,12 @@
 <aside id="legend" class="panel legend" hidden>
   <div class="panel-head"><button id="legend-toggle" class="head-toggle" aria-expanded="true" title="Show or hide the list">Subsystems</button><button id="legend-all" title="Clear the subsystem focus">All</button></div>
   <ul></ul>
-  <p class="note">PROTOTYPE display: overlay colours explain function, never materials (shots/m5_subsystems.toml).</p>
+  <p class="note">Colours show what each part does, not what it is made of.</p>
 </aside>
 <aside id="panel" class="panel" hidden>
   <div class="panel-head"><span>Assemblies</span><button id="show-all" title="Lift every Hidden state">Show all</button></div>
   <ul id="assemblies"></ul>
-  <p class="note">Auto follows the style and the focus; a chosen state stays until changed, Show all or Reset appearance.</p>
+  <p class="note">Numbers count the parts in each assembly. Auto shows or fades an assembly with the style and the focus; a state you choose stays until Show all or Reset appearance.</p>
 </aside>
 <aside id="appearance" class="panel appearance" hidden>
   <div class="panel-head"><span>Appearance</span></div>
@@ -68,7 +69,7 @@
   <label class="row"><span>Ghost outlines</span><input id="outlines" type="checkbox" checked></label>
   <div class="row buttons"><button id="show-all-2" title="Lift every Hidden state">Show all</button>
     <button id="reset-appearance" title="Standard style, no focus, no assembly or part states, default ghost">Reset appearance</button></div>
-  <p class="note">PROTOTYPE display settings: presentation only, no geometry or engineering value changes.</p>
+  <p class="note">Display only: nothing here changes the design.</p>
 </aside>
 <aside id="drive" class="panel appearance" hidden>
   <div class="panel-head"><span>Vertex drive</span></div>
@@ -98,12 +99,6 @@
 <p id="hint" class="hint" aria-live="off"><span class="fine">Drag to orbit · scroll to zoom · click a part</span><span class="coarse">Drag to orbit · pinch to zoom · tap a part</span></p>
 <script>(() => { const h = document.getElementById('hint'), off = () => { h.hidden = true; removeEventListener('pointerdown', off, true); }; addEventListener('pointerdown', off, true); addEventListener('wheel', off, {capture: true, passive: true}); })();</script>
 <pre id="diag" class="diag" hidden></pre>
-<footer class="foot">
-  <span id="build"></span>
-  <a href="../status/">Status</a>
-  <a href="https://densho.media" target="_blank" rel="noopener">Densho</a>
-  <a href="https://github.com/densho-media/ignition-wayfarer" target="_blank" rel="noopener">Source</a>
-</footer>
 </main>
 <script type="module" src="viewer.js"></script>
 <script src="../wos.js" defer></script>

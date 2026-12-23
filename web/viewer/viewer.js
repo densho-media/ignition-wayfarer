@@ -331,8 +331,16 @@ function scopeTarget() {
   return { kind: 'node', id: selected.id, key: 'n:' + selected.id };
 }
 
+const STYLE_NOTES = {
+  standard: 'The ship in its materials.',
+  subsystem: 'Each subsystem in its own colour; the list names them.',
+  engine: 'The whole ship as a one-colour hologram, edges drawn.',
+  hybrid: 'Click a part: it stays solid, the rest turns transparent.',
+};
+
 function syncControls() {
   for (const b of document.querySelectorAll('[data-style]')) b.setAttribute('aria-pressed', String(b.dataset.style === state.style));
+  document.getElementById('style-note').textContent = STYLE_NOTES[state.style] || '';
   const look = A.effectiveLook(state);
   for (const b of document.querySelectorAll('[data-look]')) b.setAttribute('aria-pressed', String(b.dataset.look === look));
   for (const b of document.querySelectorAll('[data-ctx]')) b.setAttribute('aria-pressed', String(b.dataset.ctx === state.contextLook));
@@ -626,7 +634,7 @@ canvas.addEventListener('pointerup', e => {
 
 // The legend opens with the Subsystems style and starts collapsed in Hybrid, where the part on screen matters more.
 function setStyleLegend(name) {
-  if (name === 'subsystem' && !window.matchMedia('(max-width: 640px)').matches) legend.classList.remove('collapsed');
+  if (name === 'subsystem') legend.classList.remove('collapsed');
   if (name === 'hybrid') legend.classList.add('collapsed');
   return update(s => { s.style = name; });
 }
@@ -687,16 +695,6 @@ window.addEventListener('keydown', e => {
 window.addEventListener('resize', () => { resize(); });
 if (window.ResizeObserver) new ResizeObserver(() => resize()).observe(canvas);
 
-function showBuild(build) {
-  const el = document.getElementById('build');
-  if (!build) return;
-  const rev = (build.git_revision || '').slice(0, 7);
-  const link = document.createElement('a');
-  link.href = `https://github.com/densho-media/ignition-wayfarer/commit/${build.git_revision}`;
-  link.target = '_blank'; link.rel = 'noopener';
-  link.textContent = rev + (build.git_dirty ? '+dirty' : '');
-  el.append('Build ', link, ` · ${(build.built_utc || '').slice(0, 10)} · ${build.preset} · ${(build.triangles || 0).toLocaleString('en')} tris`);
-}
 
 // ---- Vertex drive states (owner brief 2026-11-14; per-engine control, Vertex Engine 1.1) ------------------------------------------------
 // One shared effect definition (build.drive_file: each named state's opacity and plume length per effect object, and the GLB nodes that carry
@@ -926,7 +924,6 @@ async function load() {
   // nodes.json keeps kinds and statuses as indices into one table (web_export.py): expand to node -> [component, kind, canon, geometry].
   const nodes = packed.table ? Object.fromEntries(Object.entries(packed.nodes).map(([k, [c, ...i]]) => [k, [c, ...i.map(j => packed.table[j])]])) : packed;
   labels = nodes;
-  showBuild(build);
   const draco = new DRACOLoader().setDecoderPath('vendor/three/draco/');
   const loader = new GLTFLoader().setDRACOLoader(draco);
   // Pages serves the GLB gzip-compressed: e.total is the compressed size, e.loaded counts unpacked bytes.

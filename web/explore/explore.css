@@ -16,7 +16,8 @@
   max-width: calc(100% - 24px); text-align: center; bottom: calc(var(--edge) + var(--tap) + 20px + env(safe-area-inset-bottom));
 }
 .explore-status.error { color: var(--bad); border-radius: var(--r-2); }
-.explore-hint { white-space: nowrap; }
+.explore-hint { white-space: nowrap; max-width: calc(100% - 2 * var(--edge)); overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 459px) { .explore-hint { white-space: normal; text-align: center; } }
 .explore-hint .coarse { display: none; }
 @media (pointer: coarse) { .explore-hint .fine { display: none; } .explore-hint .coarse { display: inline; } }
 .explore-stage.sheet-open .explore-hint { display: none; }
@@ -112,3 +113,4 @@
   .explore-go { left: var(--edge); transform: none; }
 }
 @media (max-height: 499px) { .explore-stage { --edge: 8px; } .explore-tools { flex-direction: row; } .explore-go a { padding: 0 14px; } .explore-model { max-width: min(calc(100% - 300px), 220px); } }
+@media (max-width: 459px) { .explore-go { gap: 2px; padding: 3px; max-width: calc(100% - 2 * var(--edge)); } .explore-go a { padding: 0 10px; font-size: var(--fs-xs); white-space: nowrap; } }

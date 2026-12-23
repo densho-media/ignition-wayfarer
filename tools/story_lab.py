@@ -120,7 +120,7 @@ def baseline_page(d, ship, page, revision, built, out):
         x = g[gid]
         sm = x['summary']
         if sm.get('departure_t') is None:
-            verdict = 'Does not close in T00: ' + (sm.get('reason') or 'not converged')
+            verdict = 'No working design found: ' + (sm.get('reason') or 'not converged')
         return (label, x['status'], what, sm.get('departure_t'), sm.get('peak_g'), sm.get('wing_tip_radius_m'), verdict)
 
     def cpl(label, what, verdict):
@@ -130,7 +130,7 @@ def baseline_page(d, ship, page, revision, built, out):
     def scen(label, c, what):
         sm = c.get('summary', {})
         return (label, c['status'], what, sm.get('departure_t'), sm.get('peak_g'), sm.get('wing_tip_radius_m'),
-                'Closes' if c['status'] == 'CLOSES' else (c.get('reason') or c.get('inferred') or ''))
+                'A working design' if c['status'] == 'CLOSES' else (c.get('reason') or c.get('inferred') or ''))
     rows = [
         ('Canon model on main', 'APPROVED MODEL', 'The approved 289.5 m ship. Its drive numbers are the canon operating point: requirements, '
          'not a closed drive design.', ship.get('departure_t'), ship.get('peak_g'), None, 'Requirements; the drive that meets them is OPEN'),
@@ -145,8 +145,8 @@ def baseline_page(d, ship, page, revision, built, out):
            f'Shadow-cone rim {r["rim_deg"]:.1f} deg (A1 needs 7.5 or less); spine FE estimate {r["fe_Hz"]:.3f} Hz')
           for r in d['config'].get('gate2', []) if r['name'] in ('G0', 'G0-noA1', 'K1', 'T15')],
         gen('V5', 'Vertex V5', d['config']['v5_note'], 'A bound, never a design'),
-        scen('Layer A: scientific reference', ref, d['reference']['definition']),
-        scen('Layer A without the launcher limit', reff, 'The same reference with targets that always arrive (BT-005 at L2 only).'),
+        scen('Today\'s science: the reference', ref, d['reference']['definition']),
+        scen('Today\'s science without the launcher limit', reff, 'The same reference with targets that always arrive (BT-005 at L2 only).'),
     ]
     trs = ''.join(f'<tr><th scope="row">{esc(a)}</th><td>{badge("cfg", st.split()[0].replace("-", "_"), st)}</td><td>{esc(why)}</td>'
                   f'<td class="num">{num("departure_t", dep)}</td><td class="num">{num("peak_g", pk)}</td>'
@@ -170,24 +170,24 @@ def baseline_page(d, ship, page, revision, built, out):
 {subnav("baseline", "../../")}
 <section><h2>The method</h2>{principle()}
 <div class="grid2">
-  <div class="panel layer-a"><h3>Layer A · Scientific engineering</h3><p>Established laws, validated calculations, supported technology,
+  <div class="panel layer-a"><h3>Today's science</h3><p>Established laws, validated calculations, supported technology,
     engineering extrapolations, known limitations and failed configurations. Uncertainties stay explicit. A configuration whose equations
     converge is not thereby validated.</p></div>
-  <div class="panel layer-b"><h3>Layer B · Speculative engineering</h3><p>The same calculators with declared breakthroughs switched on. Each
+  <div class="panel layer-b"><h3>With breakthroughs</h3><p>The same calculators with declared breakthroughs switched on. Each
     breakthrough names the limitation it addresses, the parameter it changes, what stays unchanged and what it costs. Switching one on
     in the <a href="../breakthrough-lab/">Breakthrough Lab</a> never makes it canon.</p></div>
 </div></section>
 <section id="configs"><h2>Configurations</h2>
 <p>The approved ship, the historical and research generations of the Vertex drive, the coupled results of feasibility gates 1 and 2
   (Gate 2: the reference G0, G0 without A1, and two of the nine variants that hold A1's 7.5 deg cone, all of which diverge) and the
-  Layer A reference, side by side. Status labels are the records' own. Masses are departure masses for the four-burn 0.016 c mission.</p>
+  today's-science reference, side by side. Status labels are the records' own. Masses are departure masses for the four-burn 0.016 c mission.</p>
 <div class="scroll" tabindex="0"><table class="configs"><thead><tr><th>Configuration</th><th>Status</th><th>What it is</th><th>Departure (t)</th>
   <th>Peak g</th><th>Radiator tip (km)</th><th>Verdict</th></tr></thead><tbody>{trs}</tbody></table></div>
 <p class="note">HISTORICAL_CONDITIONAL: kept as a record, energy-inconsistent under the later compression bound. RESEARCH_TARGET: every
   correction applied, still resting on targets nobody has demonstrated. BOUND: the lightest ship the physics allows in this model.
   CONVERGED means the coupled iteration settled, not that the ship is feasible.</p></section>
 <section id="reference"><h2>What the scientific reference assumes</h2>
-<p>{esc(d["reference"]["definition"])} Where no lever is declared it uses FDP-1's optimistic engineering tier; the central tier would be heavier.</p>
+<p>{esc(d["reference"]["definition"])} Where no breakthrough is switched on it uses the optimistic engineering tier of the reference drive; the central tier would be heavier.</p>
 <h3>Fixed inputs</h3><div class="scroll" tabindex="0"><table><thead><tr><th>Calculator input</th><th>Value</th><th>Basis</th><th>Why</th></tr></thead><tbody>{inputs}</tbody></table></div>
 <h3>Lever settings (each breakthrough at level L0)</h3><div class="scroll" tabindex="0"><table><thead><tr><th>Breakthrough lever</th><th>Reference value</th><th>Evidence</th></tr></thead><tbody>{levers}</tbody></table></div>
 </section>
@@ -376,19 +376,18 @@ def lab_page(d, page, revision, built, out):
     repro = ''.join(f'<li><code>{esc(k)}</code> reproduces T00 {esc(r["generation"])}: {num("departure_t", r["computed_departure_t"])} t against '
                     f'{num("departure_t", r["t00_departure_t"])} t, {"match" if r["match"] else "MISMATCH"}</li>' for k, r in d['reproduces'].items())
     data = lab_data(d)
-    body = f'''<header><p class="eyebrow">Engineering 2.0 · C</p><h1>Breakthrough Lab</h1>
-<p class="lead">Choose provisional breakthroughs and compare what the engineering calculators return with the hard-science reference.
-  Every result was computed beforehand by the T00 calculators; this page only looks them up.</p></header>
+    body = f'''<header><p class="eyebrow">Simulations · what if</p><h1>Breakthrough Lab</h1>
+<p class="lead">Switch on technologies that do not exist yet and see how much lighter the ship gets, compared with what today's science allows.
+  Every result was calculated in advance; this page looks them up.</p></header>
 {subnav("breakthrough-lab", "../../")}
-<p class="warn" role="note"><strong>Experimental scenario, not canon.</strong> Switching a breakthrough on here establishes nothing. Canon
-  changes only by an owner decision recorded in the registry (<code>canon = APPROVED</code>); today every breakthrough is NON_CANON.</p>
+<p class="warn" role="note"><strong>What-if scenarios.</strong> None of these breakthroughs is part of the official design.</p>
 <section id="builder"><h2>Build a scenario</h2>
 <div class="presets">{presets}</div>
 <form class="builder" data-lab aria-label="Breakthrough scenario">{"".join(lever_fieldset(d, b) for b in levers)}
   {"".join(f'<fieldset class="lever off"><legend><code>{b["id"]}</code> {esc(b["name"])}</legend><p>No calculator lever yet: reported as not computed in every scenario. <a href="#{b["id"]}">Record</a></p></fieldset>' for b in others)}
 </form>
 <div class="result" aria-live="polite" data-result>
-  <div class="grid2">{result_table(d, ref, "Scientific reference (Layer A)")}{result_table(d, v4, "Selected scenario: " + v4n["name"])}</div>
+  <div class="grid2">{result_table(d, ref, "Today's science (reference)")}{result_table(d, v4, "Selected scenario: " + v4n["name"])}</div>
   <noscript><p class="note">Without JavaScript the builder cannot select; every computed case is in the table below.</p></noscript>
 </div>
 </section>

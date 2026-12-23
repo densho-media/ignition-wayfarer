@@ -1201,7 +1201,7 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
         mark = traffic.mark()
         t0 = time.monotonic()
         page.send('Page.navigate', {'url': url})
-        page.wait("document.readyState === 'complete' && document.getElementById('release').textContent.startsWith('Release 2')", 30)
+        page.wait("document.readyState === 'complete' && (document.documentElement.dataset.release || '').startsWith('2')", 30)
         start_s = round(time.monotonic() - t0, 2)
         time.sleep(1)
         reqs, lines = traffic.since(mark)
@@ -1444,22 +1444,11 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
             CTL = 'window.wayfarerControls'
             KEYS = {'ArrowUp': ('ArrowUp', 38), 'ArrowDown': ('ArrowDown', 40), 'ArrowLeft': ('ArrowLeft', 37), 'ArrowRight': ('ArrowRight', 39),
                     ' ': ('Space', 32), 'Shift': ('ShiftLeft', 16), ',': ('Comma', 188), '.': ('Period', 190), '9': ('Digit9', 57),
-                    'w': ('KeyW', 87), 'F10': ('F10', 121), 'Enter': ('Enter', 13), 'Escape': ('Escape', 27)}
+                    'w': ('KeyW', 87), 'v': ('KeyV', 86), 'F10': ('F10', 121), 'Enter': ('Enter', 13), 'Escape': ('Escape', 27)}
 
             def press(k, hold=0.15):
                 code, vk = KEYS[k]
                 key(k, code, vk, hold)
-
-            def answer(keys, timeout=120):
-                """Answers the setup's questions in order; returns [(asked, key)] and whether each answer moved the setup on."""
-                got = []
-                for k in keys:
-                    asked = page.js(f'{CTL} && {CTL}.asking')
-                    press(k)
-                    moved = page.wait(f"{CTL} && ({CTL}.asking !== {json.dumps(asked)} || {CTL}.state === '')", timeout)
-                    got.append((asked, k, bool(moved)))
-                    timeout = timeout if moved else FAILED_INPUT_WAIT_S
-                return got
 
             def walk_until(k, timeout, metres=0.5):
                 code, vk = KEYS[k]
@@ -1524,23 +1513,15 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
             launcher('interior')
             mark, running, play_s = start('interior', 'WF_EXCURSION ready')
             if running:
-                # CTRL-001: this browser profile is new (a fresh Chrome profile per run): the controls setup opens before anything moves,
-                # asking for Move forward first. The player answers with keys of their own (the arrows, Space, Shift), never the
-                # suggested W/A/S/D; nothing is put into the profile beforehand.
-                setup = page.wait(f"{CTL} && {CTL}.state === 'listen' && {CTL}.mode === 'setup'", 120) and page.js(CTL)
+                # CTRL-001 (owner 2026-12-22): this browser profile is new (a fresh Chrome profile per run): the walk starts at once with
+                # the suggested keys and names them; nothing is asked and nothing is put into the profile beforehand.
+                started = page.wait(f"{CTL} && {CTL}.experience === 'interior' && {CTL}.state === '' && {CTL}.missing.length === 0", 120) and page.js(CTL)
                 page.screenshot(out / 'interior_first_launch.png')
                 page.send('Emulation.setDeviceMetricsOverride', {**DESKTOP, 'deviceScaleFactor': FRAME_BOUND_DESKTOP_RATIO})
-                record_check('controls: a new browser profile opens the controls setup, Move forward first',
-                             bool(setup) and setup['asking'] == 'player.move_forward' and setup['experience'] == 'interior'
-                             and setup['missing'][:1] == ['player.move_forward'] and setup['profile'] == 'new', state=setup)
-                answers = answer(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' ', 'Shift'])
-                done = page.wait(f"{CTL} && {CTL}.state === '' && {CTL}.missing.length === 0", 60) and page.js(CTL)
-                record_check('controls: the setup takes the chosen keys and closes',
-                             bool(done) and [a for a, *_ in answers] == ['player.move_forward', 'player.move_back', 'player.move_left', 'player.move_right',
-                                                                          'exc.jump', 'exc.run'] and all(m for *_, m in answers)
-                             and done['keys']['player.move_forward'].startswith('↑') and done['keys']['exc.run'].startswith('Shift'),
-                             answers=answers, state=done, persistent=(done or {}).get('persistent'))
-                keys_taken = bool(done) and all(m for *_, m in answers)
+                record_check('controls: a new browser profile starts with the suggested keys and asks nothing',
+                             bool(started) and started['keys']['player.move_forward'].startswith('W') and started['keys']['exc.run'].startswith('Shift'),
+                             state=started, persistent=(started or {}).get('persistent'))
+                keys_taken = bool(started)
                 patience = lambda seconds: seconds if keys_taken else min(seconds, FAILED_INPUT_WAIT_S)
                 time.sleep(3)
                 page.wait('!!window.wayfarerWalk', 60)
@@ -1548,25 +1529,22 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                 record_check('play: interior: the trainee stands on ring A at about 0.5 g as the newcomer model', bool(before)
                              and before.get('start') == 'RING' and before.get('zone') == 'RING_A' and before.get('move') == 'WALK'
                              and before.get('model') is True and 0.45 < (before.get('g') or 0) < 0.55, state=before)
-                # W, the old default, is not the player's key: held for 30 s it moves nothing.
-                w_moved, w_before, w_after = walk_until('w', patience(30), metres=0.05)
-                record_check('controls: the old default W does not move the trainee', not w_moved, before=w_before, after=w_after)
-                # The chosen Move forward held: a software-rendered runner steps physics at a fraction of real time (as in the touch
+                # The suggested Move forward held: a software-rendered runner steps physics at a fraction of real time (as in the touch
                 # walk), so the key stays down until the body has moved.
                 t_w = time.monotonic()
                 dist = lambda a, b: math.dist([a[k] for k in 'xyz'], [b[k] for k in 'xyz']) if a and b else 0.0
-                page.send('Input.dispatchKeyEvent', {'type': 'keyDown', 'key': 'ArrowUp', 'code': 'ArrowUp', 'windowsVirtualKeyCode': 38})
+                page.send('Input.dispatchKeyEvent', {'type': 'keyDown', 'key': 'w', 'code': 'KeyW', 'windowsVirtualKeyCode': 87})
                 walked = page.wait(f"window.wayfarerWalk && window.wayfarerWalk.clip === 'walk' && Math.hypot(window.wayfarerWalk.x - {before['x']}, "
                                   f"window.wayfarerWalk.y - {before['y']}, window.wayfarerWalk.z - {before['z']}) > 0.5" if before else 'false', patience(180))
-                page.send('Input.dispatchKeyEvent', {'type': 'keyUp', 'key': 'ArrowUp', 'code': 'ArrowUp', 'windowsVirtualKeyCode': 38})
+                page.send('Input.dispatchKeyEvent', {'type': 'keyUp', 'key': 'w', 'code': 'KeyW', 'windowsVirtualKeyCode': 87})
                 now = page.js('window.wayfarerWalk')
-                record_check('play: interior: the trainee walks on the chosen Move forward (↑) with the walk clip', bool(before) and walked and dist(before, now) > 0.5,
+                record_check('play: interior: the trainee walks on the suggested Move forward (W) with the walk clip', bool(before) and walked and dist(before, now) > 0.5,
                              metres=round(dist(before, now), 2), seconds=round(time.monotonic() - t_w, 1), before=before, after=now)
                 page.wait("window.wayfarerWalk && window.wayfarerWalk.state === 'GROUND' && window.wayfarerWalk.speed < 0.1", 60)
                 key(' ', 'Space', 32)
                 jumped = page.wait('window.wayfarerWalk && window.wayfarerWalk.jumps >= 1 && window.wayfarerWalk.landings >= 1', patience(120))
-                record_check('play: interior: the chosen Jump (Space) jumps once and the trainee lands', jumped, state=page.js('window.wayfarerWalk'))
-                # The Controls menu (F10 here; the Controls button is the pointer route): Move forward changes from ↑ to W at once.
+                record_check('play: interior: the suggested Jump (Space) jumps once and the trainee lands', jumped, state=page.js('window.wayfarerWalk'))
+                # The Controls menu (F10 here; the Controls button is the pointer route): Move forward changes from W to ↑ at once.
                 press('F10')
                 opened = page.wait(f"{CTL} && {CTL}.state === 'codex'", patience(60))
                 page.screenshot(out / 'interior_controls_menu.png')
@@ -1578,19 +1556,19 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                 picked = page.js(f"{CTL}.pick") == 'player.move_forward'
                 press('Enter')
                 listening = page.wait(f"{CTL} && {CTL}.state === 'listen' && {CTL}.mode === 'rebind'", patience(60))
-                press('w')
-                changed = page.wait(f"{CTL} && {CTL}.state === 'codex' && {CTL}.keys['player.move_forward'].startsWith('W')", patience(60))
+                press('ArrowUp')
+                changed = page.wait(f"{CTL} && {CTL}.state === 'codex' && {CTL}.keys['player.move_forward'].startsWith('↑')", patience(60))
                 press('Escape')
                 closed = page.wait(f"{CTL} && {CTL}.state === ''", patience(60))
-                moved_w, *_ = walk_until('w', patience(180))
-                record_check('controls: the Controls menu changes Move forward to W and it works at once',
+                moved_w, *_ = walk_until('ArrowUp', patience(180))
+                record_check('controls: the Controls menu changes Move forward to ↑ and it works at once',
                              bool(opened and picked and listening and changed and closed and moved_w), opened=opened, picked=picked, listening=listening,
                              changed=changed, closed=closed, walked=moved_w, state=page.js(CTL))
                 # The same browser profile after a reload: the choices are restored and no setup is asked again.
                 # Every save also writes the profile into localStorage in the same call (wf_input.keep_browser_copy), so the change is
                 # stored the moment it is made. Godot's own copy of user:// to IndexedDB follows later and asynchronously; it is
                 # recorded here (it stalled in two CI runs) but the player's change no longer depends on it.
-                stored = page.wait(LS_LINE.replace('{key}', 'player.move_forward') + ".then(l => /\"k\": 87,/.test(l.split('}')[0]))", 20)
+                stored = page.wait(LS_LINE.replace('{key}', 'player.move_forward') + ".then(l => /\"k\": 4194320,/.test(l.split('}')[0]))", 20)
                 record_check('controls: the changed key is in the browser storage at once', bool(stored),
                              line=page.js(LS_LINE.replace('{key}', 'player.move_forward')),
                              indexeddb_line=page.js(IDB_LINE.replace('{key}', 'player.move_forward')))
@@ -1599,10 +1577,10 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                 reloaded = traffic.wait_console('WF_EXCURSION ready', mark_r, 300)
                 restored = page.wait(f"{CTL} && {CTL}.experience === 'interior'", 60) and (time.sleep(5) or page.js(CTL))
                 page.wait('!!window.wayfarerWalk', 60)
-                moved_r, *_ = walk_until('w', patience(180))
-                record_check('controls: after a reload the same profile keeps W and asks nothing',
+                moved_r, *_ = walk_until('ArrowUp', patience(180))
+                record_check('controls: after a reload the same profile keeps ↑ and asks nothing',
                              bool(reloaded and restored) and restored['state'] == '' and restored['missing'] == []
-                             and restored['keys']['player.move_forward'].startswith('W') and restored['profile'] == '' and moved_r,
+                             and restored['keys']['player.move_forward'].startswith('↑') and restored['profile'] == '' and moved_r,
                              state=restored, walked=moved_r)
                 fps = page.js(RAF_FPS.replace('{ms}', '8000'), timeout=120)
                 page.screenshot(out / 'interior_running.png')
@@ -1620,16 +1598,11 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
             launcher('exterior')
             mark, running, play_s = start('exterior', 'WF_EVA_OPS ready')
             if running:
-                # CTRL-001: the moves chosen in Explore Interior carry over; the setup asks only turning and the magnetic boots.
-                ext = page.wait(f"{CTL} && {CTL}.state === 'listen' && {CTL}.mode === 'setup'", 120) and page.js(CTL)
+                # CTRL-001: the move chosen in the walk carries over; turning and the magnetic boots take their suggested keys, nothing is asked.
+                ext = page.wait(f"{CTL} && {CTL}.experience === 'exterior' && {CTL}.state === '' && {CTL}.missing.length === 0", 120) and page.js(CTL)
                 page.screenshot(out / 'exterior_first_launch.png')
-                record_check('controls: Explore Exterior reuses the shared moves and asks only what it adds',
-                             bool(ext) and ext['missing'] == ['evaops.yaw_left', 'evaops.yaw_right', 'evaops.boots'] and ext['asking'] == 'evaops.yaw_left'
-                             and ext['keys']['evaops.fwd'].startswith('W'), state=ext)
-                ext_answers = answer([',', '.', '9'])
-                ext_done = page.wait(f"{CTL} && {CTL}.state === '' && {CTL}.missing.length === 0", 60) and page.js(CTL)
-                record_check('controls: the exterior setup takes the chosen keys', bool(ext_done) and all(m for *_, m in ext_answers)
-                             and ext_done['keys']['evaops.boots'] == '9', answers=ext_answers, state=ext_done)
+                record_check('controls: Explore Exterior keeps the chosen move and suggests turning and boots without asking',
+                             bool(ext) and ext['keys']['evaops.fwd'].startswith('↑') and ext['keys']['evaops.boots'].startswith('V'), state=ext)
                 time.sleep(2)
                 eva0 = page.wait("window.wayfarerEva && window.wayfarerEva.active === 'suit'", 60) and page.js('window.wayfarerEva')
                 boots0 = (eva0 or {}).get('boots') or {}
@@ -1638,13 +1611,13 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                              and eva0['docked'] and eva0.get('tether') and not eva0['held'] and not eva0['scenario'], state=eva0)
                 # The state record comes once a game second, and a software-rendered runner plays game time at a fraction of real time
                 # (CI run 214: 4 game seconds in 80 s), so each step waits long enough and a held key stays down until the state follows.
-                page.send('Input.dispatchKeyEvent', {'type': 'keyDown', 'key': 'w', 'code': 'KeyW', 'windowsVirtualKeyCode': 87})
+                page.send('Input.dispatchKeyEvent', {'type': 'keyDown', 'key': 'ArrowUp', 'code': 'ArrowUp', 'windowsVirtualKeyCode': 38})
                 walking = page.wait("window.wayfarerEva && window.wayfarerEva.v_suit > 0.05 && window.wayfarerEva.boots.attached >= 1 "
                                     "&& window.wayfarerEva.clip === 'eva_mag_walk'", 120)
-                page.send('Input.dispatchKeyEvent', {'type': 'keyUp', 'key': 'w', 'code': 'KeyW', 'windowsVirtualKeyCode': 87})
+                page.send('Input.dispatchKeyEvent', {'type': 'keyUp', 'key': 'ArrowUp', 'code': 'ArrowUp', 'windowsVirtualKeyCode': 38})
                 mag_walk = page.js('window.wayfarerEva')
                 page.screenshot(out / 'exterior_mag_walk.png')
-                press('9')                                     # the player's Magnetic boots key (chosen above; V is not theirs)
+                press('v')                                     # the suggested Magnetic boots key
                 released = page.wait('window.wayfarerEva && window.wayfarerEva.boots.armed === false && window.wayfarerEva.boots.attached === 0', 90)
                 page.send('Input.dispatchKeyEvent', {'type': 'keyDown', 'key': 'r', 'code': 'KeyR', 'windowsVirtualKeyCode': 82})
                 lifted = page.wait('window.wayfarerEva && window.wayfarerEva.v_suit > 0.005 && window.wayfarerEva.standing === false', 90)
@@ -1839,7 +1812,7 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                                  "surge_eta: surge.length > 0 && surge.every(x => x.eta > 0.5 && x.eta <= 1 + 1e-9), "
                                  "pair: F.crown(['N2', 'N3']).balanced && Math.abs(F.crown(['N2', 'N3']).share - 0.5) < 1e-9 && !F.crown(['N2', 'N3', 'N4']).balanced, "
                                  "tab: F.state().tab === 'crown', strip: (document.querySelector('.wos-journey .jl')?.textContent || '').startsWith('The Fiji Drive') "
-                                 "&& /Journey 3 of/.test(document.querySelector('.wos-journey')?.textContent || ''), "
+                                 "&& /stop 3 of/.test(document.querySelector('.wos-journey')?.textContent || ''), "
                                  "stack: localStorage.getItem('wf-burnstack') === JSON.stringify(['probe']), overflow: document.documentElement.scrollWidth > innerWidth}; })()")
                     page.js("localStorage.removeItem('wf-burnstack')")
                     ok = bool(fj) and all(v for k, v in fj.items() if k != 'overflow') and not fj['overflow']

@@ -156,7 +156,7 @@ def stage_texts(d):
     out['ignition'] = (f'''<p>A burn sustains itself when the energy the fusion products leave in the plasma outruns the losses. For a steady 1:1 D–³He
       plasma that needs n·τ<sub>E</sub> ≈ {sig(th[100], 2)} m⁻³ s at 100 keV, about four times D–T, and below about 35 keV it is impossible:
       bremsstrahlung alone exceeds the fusion heating.</p>
-      <p>The Vertex burns a target instead. Its own burn model (R2-B) reaches the engine's {p["yield_J"] / 1e9:.2f} GJ per pulse at an areal density
+      <p>The Vertex burns a target instead. Its own burn model reaches the engine's {p["yield_J"] / 1e9:.2f} GJ per pulse at an areal density
       of {b["rhoR_design"]:g} g/cm², with a gain of {g["gain"]:.0f} over the heat the drivers must put in, but {g["photon_share"] * 100:.0f} % of the
       fusion energy leaves the target as X-rays and {bu["neutron"] * 100:.1f} % with neutrons. When the burn ends about {le["plasma_J"] / le["fusion_J"] * 100:.0f} % of the
       fusion energy is still in the expanding plasma, the part a nozzle could steer. The engine design point assumes {ac["charged_assumed"] * 100:.0f} % leaves as
@@ -197,7 +197,7 @@ def stage_texts(d):
       heat into lithium but lets the neutrons through; the full {ts["C"]["mass_t"]:,.0f} t blanket is archived. The lithium circuit
       (1500 → 1800 K) as drawn carries {W(th_["drawn_line_cap_W"])} of the {W(th_["heat_W"] + th_["warm_uncooled_W"])} it would have to; the radiator for all of it is
       {th_["radiator_m2"] / 1e6:.0f} km²; a warm NaK circuit (650 → 850 K) takes the blade roots and optics. The cryogenic loop stays separate, and its refrigerators would need {W(tc["refrig_W"])}.</p>
-      <p class="meta">The hardware drawn here is research (WORK), not canon. Drawing a blanket, a mirror or a pipe does not solve its problem:
+      <p class="meta">The hardware drawn here is research (work in progress), not part of the official design. Drawing a blanket, a mirror or a pipe does not solve its problem:
       every component card names its open problems (ENG-040 to ENG-063).</p>''', ['IMPORTED', 'CALCULATED', 'MODEL-BASED'])
     out['lab'] = ('''<p>Change one thing and follow it through the engine. The target (areal density, start temperature, fuel mix) is burned by the
       model; the pulse rate turns it into power; the variant and field decide what the nozzle directs and what strikes hardware; mirrors and
@@ -328,7 +328,7 @@ def ledger(d):
         ('Fusion power, jet power', f'{W(n["fusion_W"])}, {W(n["jet_W"])}', 'SPEC', 'operating_point.report'),
         ('Fusion power per engine (mission)', W(n['fusion_W'] / 4), 'SPEC', 'operating_point.report'),
         ('Pulse design point: yield × rate = power per engine', f'{e["pulse"]["yield_J"] / 1e9:.2f} GJ × {e["pulse"]["Hz"]:,.0f} Hz = {W(e["pulse"]["power_W"])}', 'SPECULATIVE', 'vertex_engine C-02, C-04'),
-        ('Mission power over the pulse design point', f'{d["accounting"]["gap"]["power_ratio"]:.1f}× (OPEN, ledger R1)', 'CALCULATED', 'ledger'),
+        ('Mission power over the pulse design point', f'{d["accounting"]["gap"]["power_ratio"]:.1f}× (OPEN)', 'CALCULATED', 'ledger'),
         ('Coupled pulse: jet share, exhaust speed, thrust (four)', f'{d["ledger"]["pulse"]["jet_share"] * 100:.1f} %, {d["ledger"]["pulse"]["exhaust_m_s"] / 1e3:,.0f} km/s, {d["ledger"]["pulse"]["thrust_N"] * 4 / 1e6:.2f} MN', 'CALCULATED', 'ledger.py (R2-B + C1 nozzle)'),
         ('Coupled pulse: engine heat over radiator', X(d['ledger']['pulse']['heat_over']), 'CALCULATED', 'ledger.py'),
         ('Field energy per engine, field at the burn', f'{e["stored_J"] / 1e9:.1f} GJ, {e["B_burn_T"]:.2f} T', 'CALCULATED', 'vertex_magnet (NOMINAL)'),
@@ -484,7 +484,7 @@ def thermal_section(d):
   <li>Charged strikes are shared out in proportion to each part's sky (MODEL-BASED); the nozzle sends them mostly to the shield and closure coils.</li>
   <li>Neutrons: W/B4C attenuation length 0.08 m with a scattered floor of 1e-4, LiH 0.12 m; half of what reaches a winding pack deposits there.</li>
   <li>Edge-on blades: alignment, first mode and edge heating are estimated (PROTOTYPE amplitudes and tolerances); no structural dynamics model yet (ENG-052, ENG-058).</li>
-  <li>The Review file <code>REVIEW_THERMAL.blend</code> and its renders show the hardware; they are research, not canon.</li></ul></details></section>'''
+  <li>The Review file <code>REVIEW_THERMAL.blend</code> and its renders show the hardware; they are research, not part of the official design.</li></ul></details></section>'''
 
 
 def problems_table(d):
@@ -520,13 +520,13 @@ def build(e, d, out_dir, revision, built, page):
     b = d['plasma']['burn']
     nf = d['need']; c1 = d['channels']['variants']['C1']
     lp = d['ledger']['pulse']
-    body = f'''<header><p class="eyebrow">Simulations · flagship · Fusion Ignition · open problem</p><h1>Fusion Engineering: from nucleus to engine</h1>
+    body = f'''<header><p class="eyebrow">Science · simulation · open problem</p><h1>Fusion drive, end to end: from nucleus to engine</h1>
 <p class="lead">One connected journey through the Wayfarer's Vertex drive in six chapters: the physics of one D–³He reaction, choosing which reactions
 happen, turning charged products into thrust, the radiation a field cannot steer, the heat and the structure, and the engine assembled, started and running.
 Every stage reads the same engine and the same energy, mass and momentum ledger. The drive does not work yet: at its coupled design pulse in the original geometry the hardware takes
 {X(lp["heat_over"])} the heat its radiators can reject, and four engines give {4 * lp["thrust_N"] / 1e6:.2f} MN of the {nf["thrust_N"] / 1e6:.1f} MN needed
 (exhaust {lp["exhaust_m_s"] / 1e3:,.0f} of {d["ledger"]["need"]["exhaust_m_s"] / 1e3:,.0f} km/s). Nothing on this page is canon.</p>
-<p>{chip("OPEN")} {chip("CALCULATED")} {chip("ILLUSTRATIVE")} · <a href="../fusion/">Fusion engine</a> · <a href="../ignition/">Ignition: what breaks</a> ·
+<p>{chip("OPEN")} {chip("CALCULATED")} {chip("ILLUSTRATIVE")} · <a href="../fusion/">Energy budget of a burn</a> · <a href="../ignition/">Ignition: what breaks</a> ·
   <a href="../{e["kind_dir"]}/{e["folder"].name}/">the study behind this page</a></p></header>
 <section class="ign fi" id="fi" data-stage="need" data-view="concept">
   <div class="fi-chapters" role="tablist" aria-label="Chapters">{ctabs}</div>
@@ -603,7 +603,7 @@ Every stage reads the same engine and the same energy, mass and momentum ledger.
 </ul></details>
 <p class="meta">Data classes: the ship numbers are specification; everything the controls change is simulation state and never changes the
   ship. Compact variants C2–C4 move the cluster 30–36 m aft and are research, not approved geometry.</p></section>'''
-    (out_dir / 'index.html').write_text(page('Fusion Engineering · Wayfarer engineering',
+    (out_dir / 'index.html').write_text(page('Fusion drive, end to end · Wayfarer engineering',
                                              'The flagship simulation of the Vertex fusion drive in six chapters and 24 stages: from one D-3He reaction to the assembled, running engine, with the modeled failures shown.',
                                              body, 2, revision, built, HEAD, kind='sim', crumb=('Simulations', 'simulations/'),
                                              guide=('fusion-ignition', 'The Vertex drive in six chapters, from one nuclear reaction to the running engine, with what the models predict.',

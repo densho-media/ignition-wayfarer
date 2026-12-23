@@ -73,16 +73,12 @@ a:hover { text-decoration: underline; }
 .hint .coarse { display: none; }
 @media (pointer: coarse) { .hint .fine { display: none; } .hint .coarse { display: inline; } }
 .status.error { color: var(--bad); pointer-events: auto; }
-.foot {
-  position: absolute; left: 16px; right: 16px; bottom: 12px; display: flex; gap: 14px; align-items: center;
-  font-size: 12px; color: var(--muted); pointer-events: none;
-}
-.foot a { pointer-events: auto; }
 .diag {
   position: absolute; left: 16px; top: 16px; margin: 0; padding: 6px 8px; font: 11px/1.35 ui-monospace, Menlo, monospace;
   background: var(--panel); border: 1px solid var(--line); border-radius: 4px; color: var(--ink); pointer-events: none;
 }
 .styles { position: absolute; top: 56px; right: 16px; display: flex; gap: 6px; }
+.style-note { position: absolute; top: 96px; right: 16px; margin: 0; font-size: 13px; color: var(--muted); pointer-events: none; text-align: right; max-width: 40ch; }
 .legend { top: 16px; left: 16px; right: auto; width: 290px; max-height: calc(100% - 170px); }
 .legend li button {
   display: flex; gap: 8px; align-items: center; width: 100%; text-align: left; background: transparent; border-color: transparent;
@@ -117,7 +113,6 @@ button:disabled { opacity: 0.4; cursor: default; border-color: var(--line); }
 .pick .chips { margin-top: 6px; }
 .pick .actions button[data-act=focus] { border-color: var(--accent); }
 .legend .note { margin: 6px 2px 0; font-size: 11px; color: var(--muted); }
-.foot #build { margin-right: auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* Vertex Engine 1.1: the drive's per-engine commands and the Engine part inspection drawer */
 .drive-engines button .st { color: var(--muted); font-size: 11px; margin-left: 4px; }
@@ -144,8 +139,8 @@ button:disabled { opacity: 0.4; cursor: default; border-color: var(--line); }
 @media (max-width: 640px) {
   .views { top: auto; bottom: 40px; right: 16px; left: 16px; justify-content: center; }
   .views button { padding: 6px 8px; }
-  .hint { top: 96px; bottom: auto; font-size: 12px; }
-  .foot #build { display: none; }   /* the build line is on Status; the camera row needs the room */
+  .hint { top: auto; bottom: 222px; font-size: 12px; }
+  .style-note { top: auto; bottom: 196px; left: 16px; right: 16px; max-width: none; text-align: center; font-size: 12px; }
   .panel { top: 64px; left: 16px; right: 16px; width: auto; max-height: calc(100% - 200px); }
   .pick { bottom: 132px; }
   .styles { top: 12px; left: 16px; right: 16px; justify-content: flex-start; flex-wrap: wrap; }

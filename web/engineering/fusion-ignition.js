@@ -447,7 +447,7 @@ function LED() {                              // the ledger every stage reads, b
   const f = R && PU() ? PULSE : 1, c0 = Lg.grid.cells[Lg.grid.design];
   const cell = f === 1 ? c0 : Object.fromEntries(Object.entries(c0).map(([k, v]) => [k, typeof v === 'number' && /_J$|reacted_kg/.test(k) ? v * f : v]));
   return Object.assign(pulseLedger(cell, Lg.target_mass_kg * f, Lg.design_Hz / f, n, n.budget_W),
-    { state: 'COUPLED', cls: R ? 'SAMPLED' : 'CALCULATED', label: R ? `Modeled: the design target burned (R2-B), research geometry (${OPT().research.label}, not canon)${f !== 1 ? `, pulse ×${fx(f)} at the same power` : ''}` : 'Modeled: the design target burned (R2-B), nozzle C1' });
+    { state: 'COUPLED', cls: R ? 'SAMPLED' : 'CALCULATED', label: R ? `Modeled: the design target burned, research geometry (${OPT().research.label}, not the official design)${f !== 1 ? `, pulse ×${fx(f)} at the same power` : ''}` : 'Modeled: the design target burned, the first nozzle design' });
 }
 function expLedger() {
   const Lg = D.ledger, cell = Lg.grid.cells[`${lab.rhoR}|${lab.Ti0}|${lab.mix}`], noz = nozOf(lab.variant, lab.field);
@@ -464,7 +464,7 @@ function ledgerBar(r) {                       // one pulse: where its energy goe
   const tot = r.fusion_J + r.heat_in_J, hl = HL[STAGES[si]] || '';
   const seg = SEG.map(([k, l, f]) => `<i class="s-${k}${hl === k ? ' on' : ''}" style="flex:${(r[f] / tot).toFixed(4)}" title="${esc(l)}: ${pct(r[f] / tot)}"></i>`).join('');
   const leg = SEG.filter(s => r[s[2]] / tot >= 0.0005).map(([k, l, f]) => `<span class="${hl === k ? 'on' : ''}"><i class="s-${k}"></i>${esc(l)} ${pct(r[f] / tot)}</span>`).join('');
-  const res = r.state === 'DESIGN' ? 'driver heat not booked by the design point (gain 100 assumed)' : `ions lost in D-D and D-T reactions carry ${pct(Math.abs(r.number_change_J || 0) / (r.fusion_J + r.heat_in_J))}; integration residual ${pct(Math.abs(r.residual_J) / (r.fusion_J + r.heat_in_J))} (R2-B)`;
+  const res = r.state === 'DESIGN' ? 'driver heat not booked by the design point (gain 100 assumed)' : `ions lost in D-D and D-T reactions carry ${pct(Math.abs(r.number_change_J || 0) / (r.fusion_J + r.heat_in_J))}; integration residual ${pct(Math.abs(r.residual_J) / (r.fusion_J + r.heat_in_J))}`;
   return `<div class="fi-ledger" aria-label="Energy of one pulse by destination"><p class="fl-h">One pulse: where the energy goes (share of fusion + driver heat) ${chip(r.cls)}</p>
     <p class="fl-s">${esc(r.label)}</p><div class="fl-bar">${seg}</div><p class="fl-leg">${leg}</p>
     <p class="meta">In: ${(r.fusion_J / 1e9).toFixed(2)} GJ fusion + ${(r.heat_in_J / 1e6).toFixed(0)} MJ driver heat; out: jet ${(r.jet_J / 1e6).toFixed(0)} MJ${r.coupled ? `, ${r.impulse_Ns.toFixed(1)} N·s per pulse` : ''}; ${res}. <a href="#ledger">Ledger</a></p></div>`;
@@ -556,7 +556,7 @@ function labUpdate() {
     </dl>
     ${r.coupled ? '' : `<p class="meta bad">${chip('OPEN')} ${esc('Hydrogen added to the exhaust: how fusion energy reaches cold hydrogen is not modelled, so no exhaust speed or thrust is computed. The rest of the ledger is unchanged.')}</p>`}
     ${lab.mix !== 1 ? `<p class="meta">The ignition animation plays the 1 : 1 burn history; these numbers use the ${lab.mix === 0.5 ? '1 : 2' : '2 : 1'} burn.</p>` : ''}
-    <p class="meta">How this is combined: one pulse of the chosen target burns in the R2-B model (precomputed for every lever setting), the nozzle
+    <p class="meta">How this is combined: one pulse of the chosen target burns in the burn model (precomputed for every lever setting), the nozzle
       shares of the chosen variant split the plasma energy, and the rate turns joules into watts and impulse into thrust. The nozzle and pickup
       shares are ${chip('IMPORTED')} from the compact study's test particles. Nothing here changes the ship.</p>${compareTable()}${optFor('lab')}${pulseFor('lab')}${conceptList()}`;
   window.__fi.lab = { thrust_N: r.thrust_N, heat_over: r.heat_over, jet_share: r.jet_share, flu: r.flu, exhaust_m_s: r.exhaust_m_s };
@@ -643,12 +643,12 @@ function stageReadout() {
       row('Radiator share', W(r.budget_W)) + row('Heat over radiator', X(r.heat_over), 'bad') + row('Winding fluence (steady-source study)', `${X(ch.winding_over)} limit`, 'bad') +
       row('Steady-plasma study (different regime)', `X-rays ${pct(st.xray_share + st.sync_share)}, heat ${X(ch.over)}`); }
   if (id === 'thermal') { readEl.innerHTML = `<p class="fi-view-tag model">Thermal study at the coupled pulse (one engine). ${chip('IMPORTED')}</p>${xt}${thReadout(Math.max(0, stepOf(id)))}`;
-    hud.innerHTML = `<div class="hrow"><span>Engine scale</span><b>thermal study</b></div><div class="hrow warn"><span>Hardware</span><b>WORK, not canon</b></div>`; return; }
+    hud.innerHTML = `<div class="hrow"><span>Engine scale</span><b>thermal study</b></div><div class="hrow warn"><span>Hardware</span><b>work in progress</b></div>`; return; }
   const tag = view === 'concept' ? (['need', 'hardware'].includes(id) ? '' : '<p class="fi-view-tag concept">Intended operation: what the engine is meant to do.</p>')
     : view === 'model' ? '<p class="fi-view-tag model">Current engineering model: what the calculations predict.</p>' : `<p class="fi-view-tag exp">Experiment: variant ${lab.variant}, field ×${lab.field}.</p>`;
   const bar = ['need', 'hardware', 'magnets'].includes(id) || TWO_D.has(id) && !['many', 'ignition'].includes(id) ? '' : ledgerBar(LED());
   readEl.innerHTML = `${tag}${bar}${h ? `<dl class="fi-dl">${h}</dl>` : ''}${xt}`;
-  const cfg = view === 'exp' ? (lab.variant === 'C1' ? 'C1 approved cluster' : `${lab.variant} experimental, not canon`) : CFG === 'research' ? 'Research geometry, not canon' : 'C1 approved cluster';
+  const cfg = view === 'exp' ? (lab.variant === 'C1' ? 'C1 approved cluster' : `${lab.variant} experimental, not the official design`) : CFG === 'research' ? 'Research geometry, not canon' : 'C1 approved cluster';
   hud.innerHTML = h || xt ? `<div class="hrow"><span>${esc(SCALE[st][0])}</span><b>${esc(view === 'concept' ? 'intended' : view === 'model' ? 'modeled' : 'experiment')}</b></div>`
     + `<div class="hrow ${view === 'exp' && lab.variant !== 'C1' ? 'warn' : ''}"><span>Engine</span><b>${esc(cfg)}</b></div>` : '';
 }
@@ -1258,7 +1258,7 @@ function drawIgnition() {
     chipC(x0 - 22, cy + rad + 30, 'OPEN', COL.bad);
     if (st < P[1]) banner(st < 1.1 ? 'A frozen D–³He target arrives at the burn point' : `It must be crushed to ${rr} g/cm² and heated to ${ti} keV`,
       'How: the driver and the implosion are not modelled anywhere in the project (OPEN). The crushing is drawn only as a question.', st < 1.1 ? COL['ink-strong'] : COL.bad);
-    else banner(`Assumed start: ${rr} g/cm², ${ti} keV, radius ${(R0 * 1e6).toFixed(0)} µm`, 'The burn model (R2-B) begins here, from a compressed hot sphere it does not explain.');
+    else banner(`Assumed start: ${rr} g/cm², ${ti} keV, radius ${(R0 * 1e6).toFixed(0)} µm`, 'The burn model begins here, from a compressed hot sphere it does not explain.');
     ignTimeline(st, P, H, tmax, narrow, kb); return;
   }
   // ---- the burn: heat, glow, fusions, product tracks, radiation ----
@@ -1346,7 +1346,7 @@ function ignTimeline(st, P, H, tmax, narrow, kb) {          // where we are: ass
   ctx.strokeStyle = COL.warn; ctx.lineWidth = 1.5; ctx.beginPath();
   for (let s = P[2]; s <= P[3]; s += 0.05) { const k = (s - P[2]) / (P[3] - P[2]), m = burnAt(H, tmax * k * k), yy = y0 + h - m.Ti / Tm * h; s === P[2] ? ctx.moveTo(X_(s), yy) : ctx.lineTo(X_(s), yy); }
   ctx.stroke();
-  const lab_ = narrow ? ['crush: OPEN', 'burn (model)', 'apart'] : ['crush: OPEN', 'burn: R2-B model (Ti curve)', 'flies apart', 'verdict'];
+  const lab_ = narrow ? ['crush: OPEN', 'burn (model)', 'apart'] : ['crush: OPEN', 'burn model (Ti curve)', 'flies apart', 'verdict'];
   [[0, COL.bad], [P[2], COL.warn], [P[3], COL.muted], [P[4], COL.muted]].slice(0, lab_.length).forEach(([s, c], i) => txt(lab_[i], X_(s) + 4, y0 - 4, c, 10));
   ctx.fillStyle = COL['ink-strong']; ctx.fillRect(X_(st) - 1, y0 - 2, 2, h + 4);
 }
@@ -2106,7 +2106,7 @@ function pulseFor(st) {
   const head = (t_, c = 'CALCULATED') => `<h3 class="fi-h">${t_} ${chip(c)}</h3>`;
   switch (st) {
     case 'optimize': return head('Pulse size at the mission power (research geometry)')
-      + `<p class="meta">Each target is the R2-B design target scaled in mass at the design areal density, fired at the rate that holds ${TW(P.P_need_W)} per engine. The Pulse buttons above the scene change the ledger the same way.</p>`
+      + `<p class="meta">Each target is the design target scaled in mass at the design areal density, fired at the rate that holds ${TW(P.P_need_W)} per engine. The Pulse buttons above the scene change the ledger the same way.</p>`
       + tbl(['Target mass', 'Yield per pulse', 'Rate', 'Gain', 'Burn density', 'Driver per engine', 'Thrust per engine', 'Heat over radiator', 'Capture field energy', 'Surface spike', 'Injection speed', 'Fails'],
         size.map(r => [nm(r), GJ(r.fusion_J), kHz(r.Hz), r.gain.toFixed(1), `${Math.round(r.rho0_kg_m3 / 1e3).toLocaleString('en')} g/cm³`, TW(r.driver_abs_W), MN(r.thrust_N), X(r.heat_over), GJ(r.W_burn_J),
           `${Math.round(r.dT_K).toLocaleString('en')} K`, ks(r.v_inj_m_s), fl(r)]))

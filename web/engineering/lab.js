@@ -88,7 +88,7 @@
         c = { status: 'NOT_COMPUTED', levels: lv };
         note = 'This combination is outside the computed grid.';
       } else if (c.status === 'DOES_NOT_CLOSE') {
-        note = `The calculator does not close this ship: ${esc(c.reason || '')}.`;
+        note = `The calculator finds no working ship for this: ${esc(c.reason || '')}.`;
       } else if (c.status === 'NOT_COMPUTED') {
         note = esc(c.inferred || 'Not computed.');
       }
@@ -112,7 +112,7 @@
       const dep = (D.cases[k] && D.cases[k].dependency_unmet) || [];
       const depNote = dep.length ? `<p class="warn">Dependency not met: ${dep.map(esc).join('; ')}. The calculator result is shown, but the scenario assumes a breakthrough without its prerequisite.</p>` : '';
       out.innerHTML = `<p class="scenario-status">${badge('st', c.status, D.vocab.status[c.status])} <strong>Experimental scenario</strong>, not canon. ${note}</p>` + depNote
-        + `<div class="grid2">${panel('Scientific reference (Layer A)', ref)}${panel('Your scenario', c, v4)}</div>`
+        + `<div class="grid2">${panel('Today\'s science (reference)', ref)}${panel('Your scenario', c, v4)}</div>`
         + coupled + launch
         + `<div class="grid2"><div class="panel"><h3>Breakthroughs switched on</h3><ul class="plain">${onList}</ul></div>`
         + `<div class="panel"><h3>Weakest links</h3><p class="note">Addressed by a switched-on breakthrough (assumed, not demonstrated):</p><ul class="plain">${yes}</ul>`

@@ -15,7 +15,11 @@
   <header class="wos-head">
     <h1>Science</h1>
     <p class="lead">Five questions the ship has to answer. Each one starts with a picture, gives you an experiment to run and ends at the
-      evidence, including what still fails.</p>
+      evidence, including what still fails. <a href="#all">All <!--wos:sims-count--> simulations</a> are listed below them.</p>
+    <p class="sq-key"><span class="ev ev-phys">● Physics</span> established science · <span class="ev ev-model">◐ Model</span> our calculation
+    or simulation result · <span class="ev ev-target">◇ Target</span> a design target, not a capability · <span class="ev ev-open">○ Open</span>
+    unresolved · <span class="ev ev-fic">✦ Fiction</span> a declared assumption beyond today's engineering</p>
+
   </header>
 
   <ol class="sq-list" aria-label="Questions">
@@ -36,7 +40,7 @@
             <li><span class="ev ev-open">○ Open</span> Fusion target gain and magnetic nozzle efficiency are ranked weakest links. <a href="../engineering/weakest-links/#WL-001">WL-001</a> · <a href="../engineering/weakest-links/#WL-009">WL-009</a></li>
             <li><span class="ev ev-fic">✦ Fiction</span> The Fiji/Lattice D-³He drive is a declared advance beyond today's engineering. <a href="../engineering/fiji-drive/">The Fiji Drive</a></li>
           </ul>
-          <p class="sq-more">More experiments: <a href="../engineering/fusion/">Fusion engine</a> · <a href="../engineering/fiji-drive/">The Fiji Drive</a> · <a href="../engineering/ignition/">Ignition</a></p>
+          <p class="sq-more">More experiments: <a href="../engineering/fusion/">Energy budget of a burn</a> · <a href="../engineering/fiji-drive/">The Fiji Drive</a> · <a href="../engineering/ignition/">Ignition failures</a></p>
         </details>
       </div>
     </article></li>
@@ -98,7 +102,7 @@
             <li><span class="ev ev-model">◐ Model</span> Only a tiny share of the fusion power may reach the structure: a requirement on the drive, not a demonstrated property. <a href="../engineering/#constraints">Constraints</a></li>
             <li><span class="ev ev-open">○ Open</span> Waste-heat transport and radiator span are open problems; physical radiator area is never shrunk to fit. <a href="../engineering/weakest-links/#WL-005">WL-005</a> · <a href="../engineering/#problems">P06, P07</a></li>
           </ul>
-          <p class="sq-more">More experiments: <a href="../engineering/ignition/">Ignition</a> · <a href="../engineering/compare/">Compare</a></p>
+          <p class="sq-more">More experiments: <a href="../engineering/ignition/">Ignition failures</a> · <a href="../engineering/compare/">Compare</a></p>
         </details>
       </div>
     </article></li>
@@ -124,20 +128,34 @@
     </article></li>
   </ol>
 
-  <p class="sq-key"><span class="ev ev-phys">● Physics</span> established science · <span class="ev ev-model">◐ Model</span> our calculation
-    or simulation result · <span class="ev ev-target">◇ Target</span> a design target, not a capability · <span class="ev ev-open">○ Open</span>
-    unresolved · <span class="ev ev-fic">✦ Fiction</span> a declared assumption beyond today's engineering</p>
   <p class="sq-go">More in Science: <a href="#all">All simulations</a> <a href="../status/">Ship state</a> <a href="../engineering/">Engineering records</a></p>
 
   <section id="all" aria-labelledby="all-h">
     <h2 id="all-h">All <!--wos:sims-count--> simulations</h2>
     <!--wos:sims-->
   </section>
+  <section id="glossary" aria-labelledby="glossary-h">
+    <h2 id="glossary-h">Glossary</h2>
+    <dl class="sq-gloss">
+      <dt>c</dt><dd>The speed of light, about 300,000 km/s; 0.01 c is 1 % of it, 3,000 km/s.</dd>
+      <dt>g</dt><dd>Earth's surface gravity. 0.5 g is half your weight on Earth.</dd>
+      <dt>Spin gravity</dt><dd>The pull you feel on the floor of a turning ring; the floor pushes you round, so it feels like weight.</dd>
+      <dt>AU</dt><dd>The distance from Earth to the Sun, about 150 million km.</dd>
+      <dt>Kuiper belt</dt><dd>A flat ring of icy worlds beyond Neptune, 30 to 50 AU from the Sun; Pluto is one of them. Wayfarer's first stop.</dd>
+      <dt>Oort cloud</dt><dd>A vast, thin shell of comets around the whole solar system, starting about 2,000 AU out. Wayfarer's second stop.</dd>
+      <dt>D–³He</dt><dd>Fusion of deuterium and helium-3, a fuel that gives off few neutrons.</dd>
+      <dt>Δv</dt><dd>"Delta-v": the total change of speed a ship's propellant can buy.</dd>
+      <dt>Radiator</dt><dd>A panel that sheds waste heat as light; in space it is the only way to get rid of heat.</dd>
+      <dt>EVA</dt><dd>Extravehicular activity: a spacewalk.</dd>
+      <dt>Official design</dt><dd>The approved ship. What-if studies and candidates are labelled as not part of it.</dd>
+      <dt>Model</dt><dd>A picture rendered from the design model, not a photo.</dd>
+    </dl>
+  </section>
   <aside class="wos-guide" data-guide="sims" aria-label="How the simulations work">
     <svg class="wos-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.1"/></svg>
     <p><b>Simulations, not telemetry.</b> They run in your browser from the study numbers; changing them never changes the ship.
       Each page links to the record it comes from.</p>
-    <button type="button" class="secondary" data-wos-dismiss>Got it</button>
+    <button type="button" class="secondary" data-wos-dismiss>Hide</button>
   </aside>
 </main>
 <script src="../wos.js" defer></script>

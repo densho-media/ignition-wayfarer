@@ -363,6 +363,7 @@ owner's go.
   inside their strip on a phone. AGENTS.md still names the five earlier modules (`web/` row and "Wayfarer Operating System"); it is a protected
   file, so its update waits for the owner's authorization.
 
+- [ ] **Story link (parked, owner 2026-12-23).** Discover links the story once it is published; lore stays off the site until then.
 - [ ] **Mission clock.** A canonical mission epoch before any clock is shown (none until then).
 - [ ] **WOS-UX follow-ups.** Simulation pages: a short "what this shows" intro and labelled presets on Ignition and Dust beyond the
   current guide strip; result-to-record links where a result names an open problem; Explore Ship part panel linking the part's

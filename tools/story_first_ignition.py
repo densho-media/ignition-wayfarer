@@ -75,7 +75,7 @@ and when it starts to run away, try to stop it.</p></header>
 <section class="burn ig" id="ig" data-phase="ready">
   <div class="b-main">
     <div class="b-stage" id="ig-stage"><canvas id="ig-gl" aria-label="First-person view from the burn couch, with the drive display over your chest"></canvas><div id="b-veil" aria-hidden="true"></div>
-      <p class="b-tag">TRAINING SIMULATION · CANDIDATE scenario, not canon · the room is a MODEL render of the berth sector</p></div>
+      <p class="b-tag">TRAINING SIMULATION · CANDIDATE scenario , not part of the official design · the room is a MODEL render of the berth sector</p></div>
     <div class="b-side">
       <div class="ig-status" id="ig-status" aria-live="polite"></div>
       <ol class="ig-log" id="ig-log" aria-label="Crew channel" aria-live="polite"></ol>
@@ -104,7 +104,7 @@ you built on the journey: the Burnmods you fitted in The Burn. {esc(PLAY["basis"
 <p>The crew can act: ask the flight computer to shut down, have Keiko Nara and Lucian Baird find why it did not, and send someone to the hub deck to pull a hardwired manual trip
 line, which no software can hold. Each line trips one engine and its partner follows. The trip down the ship and back takes a person who can still work at the load.</p>
 <p class="meta">{cls("RESEARCH")} physics from lab/studies/first-ignition-d (reviewed with the Fiji Drive study: {esc(st["fda_review"])}). {cls("STORY")} the event is Y155 First Ignition;
-the story owns what happened, and in the story nobody stopped the drive in time. This is a candidate engineering account, not canon, and not a forecast. Couch: lab/studies/acceleration-couch;
+the story owns what happened, and in the story nobody stopped the drive in time. This is a candidate engineering account, not part of the official design, and not a forecast. Couch: lab/studies/acceleration-couch;
 the working week: lab/studies/sustained-burn. Inputs {esc(st["inputs_hash"])}.</p></details></section>'''
     (out_dir / 'index.html').write_text(page('First Ignition · Wayfarer', 'Fly Wayfarer\'s First Ignition from a burn couch: four lattices run away, the shutdown fails, and the crew has to act. A candidate scenario.',
                                              body, 2, revision, built, HEAD, kind='sim', crumb=('Simulations', 'simulations/')))

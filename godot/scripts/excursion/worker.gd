@@ -165,7 +165,7 @@ func goal_text() -> String:
 	var r := radius_m()
 	var here := "Apparent gravity %.2f g at %.1f m from the spin axis" % [g_rest(), r]
 	if host.field.ring_zone() and spin_rpm() > 0.01:
-		here += " (spin %.1f rpm: g = w^2 r)" % spin_rpm()
+		here += " (from the ring's spin, %.1f rpm)" % spin_rpm()
 		var gc := g_coriolis()
 		if gc > 0.005:
 			here += "; moving adds %.2f g of Coriolis push sideways" % gc
@@ -202,6 +202,12 @@ func lines() -> Array:
 	for s in STEPS:
 		out.append("%s %s" % ["[x]" if done.has(s) else "[ ]", LABELS[s]])
 	return out
+
+func next_lines() -> Array:
+	var open := STEPS.filter(func(s): return not done.has(s))
+	if open.is_empty():
+		return ["[x] Ring work: all %d steps" % STEPS.size()]
+	return ["[ ] %s (ring work %d/%d)" % [LABELS[open[0]], STEPS.size() - open.size(), STEPS.size()]]
 
 func record() -> Dictionary:
 	var p := {}

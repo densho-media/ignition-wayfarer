@@ -180,7 +180,7 @@ def build(e, d, out_dir, revision, built, page):
 <p class="meta">Every count is an estimate on the dust-impacts rules, extrapolated 40 to 480 times above any test speed: a ranking, not a capability. No count here shows
 that the ship survives a mission.</p>'''
 
-    standing = (f'The production model now builds this system as a candidate (EC-1): the closed Bow Shield with the EYE turrets, the Crown girder, the Stern Shield, '
+    standing = (f'The production model now builds this system as a candidate: the closed Bow Shield with the EYE turrets, the Crown girder, the Stern Shield, '
                 f'Shield Skirt, Engine Armour, Strike Net and stern Lance, as in Explore Ship. The counts on this page are the DUST-5 counts on the same layout. '
                 f'Nothing is canon, no layer earns protection credit, and the {P["applied_t"][0]:.0f} to {P["applied_t"][1]:.0f} t the whole change adds is not in the ship\'s '
                 f'mass budget yet.' if P else 'The geometry is the DUST-5 variant, laid on the released ship with the accepted Bow Shield closure (#51), the EYE turrets '
@@ -194,7 +194,7 @@ that the ship survives a mission.</p>'''
     body = f'''<header><p class="eyebrow">Simulations · dust protection · candidate</p><h1>Dust Protection System</h1>
 <p class="lead">At 0.016 c a grain a fifth of a millimetre across carries the energy of a car at {g(car(180.0))} km/h. Wayfarer answers with passive walls, a net that feels every hit and strict rules
 for when anything may move. Step through a leg and see which face leads, what protects it, and what still gets through.</p>
-<p>{cl("CANDIDATE")} {"on the production model as a candidate (EC-1), not canon" if P else "lab candidate, not the production ship"} · {cl("FICTIONAL")} fields and plume drawn only on request ·
+<p>{cl("CANDIDATE")} {"on the production model as a candidate, not yet part of the official design" if P else "lab candidate, not the production ship"} · {cl("FICTIONAL")} fields and plume drawn only on request ·
  {cl("OPEN")} the bow-first gap stays open · <a href="{lab}">the candidate behind this page</a> · <a href="../mission/">the whole 0.016 c leg</a></p></header>
 <section id="hazard"><h2>Why dust is the hazard</h2>{steps}
 <details><summary>Grain by grain at cruise</summary><div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Grain</th><th scope="col">Mass</th>

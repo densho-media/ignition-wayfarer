@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>First look · Explore · G.U. Wayfarer 001</title>
-<meta name="description" content="The G.U. Wayfarer 001 in 3D in a few megabytes: turn it, tap a part to learn what it does, then walk inside, go outside or open every engineering tool.">
+<meta name="description" content="The G.U. Wayfarer 001 in 3D in a few megabytes: turn it, tap a part to learn what it does, then walk inside, go outside or open Ship 3D with every engineering tool.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231B2633'/%3E%3Ccircle cx='8' cy='8' r='4.6' fill='%238C83C5'/%3E%3Ccircle cx='8' cy='8' r='3' fill='%23D99AC9'/%3E%3Ccircle cx='8' cy='8' r='1.3' fill='%23D8EAFF'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#0A0F15">
 <link rel="stylesheet" href="../site.css">
@@ -24,12 +24,12 @@
   <div class="explore-tools" aria-label="View tools" role="toolbar">
     <button type="button" class="explore-tool" id="parts-open" aria-controls="sheet" aria-expanded="false">Parts</button>
     <button type="button" class="explore-tool" id="reset-view" title="Reset the view (Home)">Reset</button>
-    <a class="explore-tool" id="go-full" href="../viewer/" title="Every engineering tool, at this view">All tools</a>
   </div>
   <p id="status" class="explore-status" role="status">Loading the ship…</p>
   <p id="hint" class="explore-hint" hidden><span class="fine">Drag or arrow keys to turn · scroll or + − to zoom · click a part</span><span class="coarse">Drag to turn · pinch to zoom · tap a part</span></p>
   <nav class="explore-go" aria-label="Explore the ship">
-    <a id="go-ship" href="#" aria-current="page">Ship</a>
+    <a id="go-ship" href="#" aria-current="page">First look</a>
+    <a id="go-full" href="../viewer/" title="Ship 3D with every engineering tool, at this view">Ship 3D</a>
     <a id="go-walk" href="../interior/" aria-describedby="cost">Inside</a>
     <a id="go-outside" href="../exterior/" aria-describedby="cost">Outside</a>
   </nav>
@@ -49,7 +49,7 @@
       <div id="list-view" hidden>
         <h2 id="list-title" tabindex="-1">Parts</h2>
         <ul class="explore-parts" id="part-buttons"></ul>
-        <p><a class="explore-textlink" id="list-full" href="../viewer/">All tools: Ship 3D at this view</a></p>
+        <p><a class="explore-textlink" id="list-full" href="../viewer/">Ship 3D, every tool, at this view</a></p>
         <p id="cost" class="note">Nothing else loads until you choose: the walk and the spacewalk download their engine when you press Start.</p>
       </div>
     </div>

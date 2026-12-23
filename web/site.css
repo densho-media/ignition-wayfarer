@@ -335,13 +335,13 @@ html.wos-focus .wos-exit { display: inline-grid; }
 .wos-card[data-av="none"] .act { color: var(--muted); }
 
 /* Guidance strip: what this shows, what to try; part of the layout, never a popup; dismissed per browser (wos.js). */
-.wos-guide { display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; padding: 10px 14px; background: var(--surface-1);
-  border: 1px solid var(--line); border-left: 3px solid var(--info); border-radius: var(--r-1); font-size: 15px; }
+.wos-guide { display: flex; align-items: baseline; gap: 6px 12px; flex-wrap: wrap; padding: 0; font-size: 15px; color: var(--muted); }
 .wos-guide[hidden] { display: none; }
 .wos-guide > .wos-i { color: var(--info); }
 .wos-guide p { margin: 0; flex: 1 1 260px; }
-.wos-guide button { padding: 6px 12px; }
-.wos-journey { border-width: 0 0 1px; border-left: 3px solid var(--accent); border-radius: 0; padding: 4px 14px; font-size: 14px; flex: none; }
+.wos-guide > .wos-i { align-self: center; }
+.wos-guide button { padding: 0 4px; min-height: 44px; background: none; border: 0; color: var(--muted); text-decoration: underline; font-size: 14px; }
+.wos-journey { border-bottom: 1px solid var(--line); border-left: 3px solid var(--accent); color: var(--ink); border-radius: 0; padding: 4px 14px; font-size: 14px; flex: none; }
 .wos-journey button { padding: 3px 10px; font-size: 13px; }
 .wos-journey > p { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; }
 .wos-journey .dots { display: inline-flex; gap: 4px; }
@@ -365,7 +365,7 @@ html.wos-focus .wos-exit { display: inline-grid; }
 @media (min-width: 1100px) { .wos-cols { grid-template-columns: 3fr 2fr; } }
 
 /* The ship in numbers (wos.facts, on Discover): fact tiles, status and sources behind a disclosure. */
-.wos-facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); }
+.wos-facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
 .wos-facts li, .wos-facts li > a { display: grid; grid-template-columns: auto 1fr; column-gap: 8px; align-items: center; }
 .wos-facts li { padding: 10px 12px; background: var(--surface-1); border: 1px solid var(--line); border-radius: var(--r-1); }
 .wos-facts li > a { grid-column: 1 / -1; color: inherit; }
@@ -380,7 +380,7 @@ html.wos-focus .wos-exit { display: inline-grid; }
 .wos-facts .s { grid-column: 1 / -1; font-size: 12px; color: var(--muted); }
 .wos-facts-src { margin-top: 10px; }
 .wos-val { white-space: nowrap; font-variant-numeric: tabular-nums; }
-.wos-facts-src > summary, .panel > summary { cursor: pointer; color: var(--ink); min-height: 32px; display: flex; align-items: center; }
+.wos-facts-src > summary, .panel > summary { cursor: pointer; color: var(--ink); min-height: 44px; display: flex; align-items: center; }
 .wos-facts-src > summary::before, .panel > summary::before { content: "▸"; color: var(--muted); width: 1.2em; flex: none; }
 .wos-facts-src[open] > summary::before, .panel[open] > summary::before { content: "▾"; }
 @media (min-width: 1100px) {
@@ -509,14 +509,27 @@ html.wos-focus .wos-exit { display: inline-grid; }
 .dv-about summary::before { content: "▸"; width: 1.2em; color: var(--muted); }
 .dv-about details[open] > summary::before { content: "▾"; }
 .dv-about details p { font-size: 15px; line-height: 22px; color: var(--muted); }
-.dv .dv-foot { font-size: 13px; color: var(--muted); }
+.dv .dv-foot { font-size: 13px; color: var(--muted); line-height: 2.2; }
+.dv .dv-foot a, .wos-facts-src a { display: inline-block; min-height: 44px; line-height: 44px; padding: 0 4px; }
+.dv-start { padding: 0 var(--gr) 0 var(--gl); }
+.dv-doors { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+.dv-doors a { display: flex; flex-direction: column; gap: 4px; min-height: 44px; padding: 14px 16px; background: var(--surface-1);
+  border: 1px solid var(--line); border-radius: var(--r-2); color: var(--ink); text-decoration: none; }
+.dv-doors a:hover { border-color: var(--accent); }
+.dv-doors b { color: var(--accent); font-size: 17px; }
+.dv-doors span { font-size: 15px; color: var(--muted); }
+.dv .dv-legend { font-size: 14px; line-height: 22px; color: var(--muted); max-width: none; }
+.dv-legend .ev { margin-right: 6px; white-space: nowrap; }
+.dv-ends { position: absolute; left: 12px; right: 12px; bottom: 10px; display: flex; justify-content: space-between; pointer-events: none;
+  font: 600 11px/1 var(--mono); letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink); }
+.dv-ends span { padding: 4px 6px; background: rgba(5, 7, 11, 0.72); border-radius: 3px; }
 /* Phone, upright: the picture full width under the ship line, cut to 4:5 where the #156 crops put it; the copy below it. */
 @media (max-width: 699px) and (min-height: 500px) {
-  .dv-hero-pic { height: clamp(220px, calc(100svh - var(--bar-h) - var(--nav-h) - 360px), 125vw); }
-  .dv-hero-pic img { object-position: 100% 50%; }
+  .dv-hero-pic { aspect-ratio: 16 / 9; }
   .dv-hero-t { margin-top: 16px; }
   .dv-hero .dv-act .button { width: 100%; }
-  .dv-pic { aspect-ratio: 4 / 5; max-height: 64svh; margin-bottom: 16px; }
+  .dv-pic { aspect-ratio: 4 / 5; margin-bottom: 16px; }
+  .dv-ch > .dv-pic { aspect-ratio: auto; height: min(125vw, 64svh); }
   .dv-pic-drive img { object-position: 34% 50%; }
   .dv-pic-hull img { object-position: 45% 50%; }
   .dv-duo { padding: 0 var(--gr) 0 var(--gl); margin-bottom: 16px; }
@@ -534,3 +547,6 @@ html.wos-focus .wos-exit { display: inline-grid; }
 @media (min-width: 1100px), (max-height: 499px) { .dv-hero { grid-template-columns: minmax(280px, 38fr) 62fr; } .dv-hero-pic { order: 2; } }
 @media (max-height: 499px) { .dv { gap: 40px; } .dv h1 { font-size: 28px; } }
 @media (min-width: 1700px) { .dv { padding-left: calc((100% - 1600px) / 2); padding-right: calc((100% - 1600px) / 2); } }
+.dv-route { margin: 12px 0 4px; padding-left: 1.4em; display: grid; gap: 8px; }
+.dv-route b { color: var(--ink-strong); }
+.dv .dv-note { font-size: 14px; color: var(--muted); margin: 4px 0 12px; }

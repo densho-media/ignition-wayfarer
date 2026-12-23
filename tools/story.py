@@ -359,7 +359,7 @@ def guide_strip(key, what, tryit, more=None):
     return (f'<aside class="wos-guide" data-guide="{key}" aria-label="What this shows">'
             '<svg class="wos-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.1"/></svg>'
             f'<p><b>What this shows:</b> {esc(what)}<br><b>Try this:</b> {esc(tryit)}{link}</p>'
-            '<button type="button" class="secondary" data-wos-dismiss>Got it</button></aside>')
+            '<button type="button" class="secondary" data-wos-dismiss>Hide</button></aside>')
 
 
 def page(title, description, body, depth, revision, built, head='', kind='record', crumb=('Engineering', 'engineering/'), guide=None):
@@ -705,7 +705,7 @@ followed from lunar freight to service.</p></header>
     <article class="caption" id="caption" aria-live="polite"></article>
   </div>
   {build_trace(seq)}
-  <p class="note">The order is a {tag(seq["status"])} judgment from the model's load paths, not canon: no workbook owns an assembly
+  <p class="note">The order is a {tag(seq["status"])} judgment from the model's load paths, not part of the official design: no workbook owns an assembly
     sequence yet. {mass_note} The sequence will gain detail as the ship does;
     the reasoning is in the <a href="../{e["kind_dir"]}/{e["folder"].name}/">assembly-sequence study</a>.</p>
 </section>'''
@@ -805,7 +805,7 @@ def candidate_html():
   so the ordinary way home is gone. The structure holds ({100 * st["emergency_use"]:.0f} % of the braced core's 10 g case) but passes its 1.5 g sustained case on day
   {st["day_above_sustained_case"]:.1f}.</p>
 <div class="scroll" tabindex="0"><table><thead><tr><th>Mechanism</th><th>Load</th><th>Lasts</th><th>Radiators</th><th>Verdict</th></tr></thead><tbody>{rows}</tbody></table></div>
-<p class="meta">A candidate, not canon: under review with the Fiji Drive study, and the story owner decides. The released ship and the story are unchanged.
+<p class="meta">A candidate, not part of the official design: under review with the Fiji Drive study, and the story owner decides. The released ship and the story are unchanged.
   <a href="../flight/">Fly an emergency in High-G flight</a> · <a href="../human-g/#week">the working week on Human limits</a>.</p>'''
 
 
@@ -1108,7 +1108,7 @@ def fusion_page(e, d, out_dir, revision, built):
         ('Less radiation on hardware', 'Keep coils and structure out of the burn\'s view, so X-rays escape to space instead of heating the ship.', 'ENGINEERING'),
         ('AI-assisted control', 'Fast control of the plasma\'s collective modes, injectors and fields. It steers populations of particles, never single nuclei.', 'ENGINEERING')))
     checks = len(d['checks'])
-    body = f'''<header><p class="eyebrow">Simulations · concept explainer</p><h1>Fusion engine: where the energy goes</h1>
+    body = f'''<header><p class="eyebrow">Simulations · concept explainer</p><h1>Energy budget of a burn: where the energy goes</h1>
 <p class="lead">This interactive shows the main energy pathways and reaction trade-offs in a D–³He fusion engine concept. Some values are
 simplified for explanation. Making D and ³He fuse is only half the job; the other half is making sure the energy ends up in charged exhaust
 the nozzle can aim, and not in neutrons, X-rays and heat inside the ship. The Wayfarer's drive is not solved: at the reference point below,
@@ -1210,7 +1210,7 @@ what the drive's radiators can reject.</p>
 <p class="meta">Data classes: the ship numbers are specification (SPEC); everything the controls change is simulation state (SIM) and never
   changes the ship. Why not an accelerator engine instead? See the <a href="../studies/accelerator-fusion/">accelerator-fusion study</a>:
   a grounded negative result.</p></section>'''
-    (out_dir / 'index.html').write_text(page('Fusion engine: where the energy goes · Wayfarer engineering',
+    (out_dir / 'index.html').write_text(page('Energy budget of a burn · Wayfarer engineering',
                                              'An interactive explainer of a D-3He fusion engine concept: which reactions help, which hurt, and where the energy goes.',
                                              body, 2, revision, built, FUSION_HEAD, kind='sim', crumb=('Simulations', 'simulations/'),
                                              guide=('fusion', 'Where the energy of a D-3He fusion burn goes: thrust, neutrons, X-rays or heat in the ship.',
@@ -1223,7 +1223,7 @@ def dust_teaser():
     <h2>Dust: what hits at speed · a training simulation</h2>
     <p>At 0.016 c a grain of sand carries grams of TNT. See one grain hit the Bow Shield at 7 km/s and at cruise, fly the whole trip through the solar
       system's dust, and try to build a shield that holds.</p>
-    <p><a class="go" href="dust/">Open the simulation</a> · open problem, not canon</p></div></section>"""
+    <p><a class="go" href="dust/">Open the simulation</a> · open problem, not part of the official design</p></div></section>"""
 
 
 def ignition_teaser():
@@ -1231,7 +1231,7 @@ def ignition_teaser():
     <h2>Ignition: what breaks · a training simulation</h2>
     <p>The drive the ship shows, switched on with the physics our studies measured: the heat it cannot reject, the power nobody budgeted, the
       superconductors that neutrons end in seconds. Watch it overload and melt beside the budgeted version, then pull the levers yourself.</p>
-    <p><a class="go" href="ignition/">Open the simulation</a> · open problem, not canon</p></div></section>"""
+    <p><a class="go" href="ignition/">Open the simulation</a> · open problem, not part of the official design</p></div></section>"""
 
 
 def vertex_page(spec, out_dir, revision, built):
@@ -1271,7 +1271,7 @@ def vertex_page(spec, out_dir, revision, built):
     else:
         lead = (f'<p class="lead">The ship now shows a {tag(spec["propulsion_representation"]["status"])} drive: four copies of one reusable Compact Vertex Engine, '
                 f'linked from a single source into a Propulsion Cluster behind the {spec["forward_shield"]["diameter"]["value"]:.0f} m shield. It is a working representation, '
-                'not canon: the Fiji Drive canon and every mission number stay as they are, and the research demonstrator it comes from stays BLOCKED.</p>')
+                'not part of the official design: the official Fiji Drive and every mission number stay as they are, and the research demonstrator it comes from stays BLOCKED.</p>')
     body = f"""<header><p class="eyebrow">Engineering · propulsion</p><h1>From the Vertex demonstrator to the four-engine cluster</h1>
 {lead}
   <p><a class="go" href="../../viewer/#drive=SUSTAINED">See the cluster firing in Explore Ship</a> · <a href="../ignition/">Ignition: what breaks</a> ·
@@ -2783,7 +2783,7 @@ def targets_section(spec, revision):
         not whole-ship performance or a duration requirement.</dd>
       <dt>Fiction Delta</dt>
       <dd>The Burn Stack (seven Burnmods) lets a crew work at {EMERGENCY_G} g: in the simulation the natural pilot {'clears' if nat["clears"] else 'misses'}
-        the hazard and the Burn Stack pilot {'clears' if stack["clears"] else 'misses'} it. A proposal, not canon. <a href="burn/">The Burn</a>.</dd>
+        the hazard and the Burn Stack pilot {'clears' if stack["clears"] else 'misses'} it. A proposal, not part of the official design. <a href="burn/">The Burn</a>.</dd>
     </dl>
   </article>
   </div>
@@ -2860,9 +2860,9 @@ def main_page(site, spec, entries, dropped, problem, revision, built, play=True,
     pmap = problem['entry']
     plink = f'{pmap["kind_dir"]}/{pmap["folder"].name}/'
     pp = prob['protection']
-    play_card = ('<a class="choice" href="../interior/"><span class="kicker">Experience · inside</span><strong>Explore Interior</strong>'
+    play_card = ('<a class="choice" href="../interior/"><span class="kicker">Experience · inside</span><strong>Walk inside</strong>'
                  '<span>Walk from the station into a habitat ring, at human scale.</span></a>'
-                 '<a class="choice" href="../exterior/"><span class="kicker">Experience · outside</span><strong>Explore Exterior</strong>'
+                 '<a class="choice" href="../exterior/"><span class="kicker">Experience · outside</span><strong>Go outside</strong>'
                  '<span>Fly the suited astronaut and the companion drone along the hull, on finite gas.</span></a>') if play else ''
     body = f'''<header>
   <p class="eyebrow">IGNITION · Wayfarer · Engineering</p>
@@ -2905,21 +2905,22 @@ def main_page(site, spec, entries, dropped, problem, revision, built, play=True,
   <p>Wayfarer follows its engineering workbooks: <strong>Drive workbooks → parameters → shared formulas → geometry</strong>. Each value carries
     its status. LOCKED and BASELINE values come from the owner, WORKING values are agreed and still movable, DERIVED values are calculated,
     PROTOTYPE values are our unsourced choices, and OPEN means nobody knows yet. An unknown stays unknown and is never set to zero.</p>
-  <div class="scroll" tabindex="0"><table><thead><tr><th>Quantity</th><th>Value</th><th>Status</th><th>Why it matters</th></tr></thead><tbody>{constraints}</tbody></table></div>
-  <h3>What canon does not know yet</h3>
+  <details><summary>The constraint table</summary>
+  <div class="scroll" tabindex="0"><table><thead><tr><th>Quantity</th><th>Value</th><th>Status</th><th>Why it matters</th></tr></thead><tbody>{constraints}</tbody></table></div></details>
+  <details><summary>What the design does not know yet: {sum(len(v) for v in open_items.values())} unknowns</summary>
   <p>{sum(len(v) for v in open_items.values())} parameters are explicitly unknown (<code>known = false</code>). By area:</p>
   <div class="open">{open_html}</div>
-  <p class="note">Statuses across all parameters: {count_html}</p>
+  <p class="note">Statuses across all parameters: {count_html}</p></details>
 </section>
 
 <section id="ship"><h2>3 · The ship today</h2>
   <p>The approved model on <code>main</code> is a {sh["length"]["value"]} m body ({sh["length"]["canon_status"]}, inside the {sh["length"]["min"]:.0f}–{sh["length"]["max"]:.0f} m
     envelope) around a {sh["body_diameter"]["value"]:.0f} m spine. It has two {2 * spec["habitat"]["outer_radius"]["value"]:.0f} m counter-rotating habitat rings, a
     {spec["forward_shield"]["diameter"]["value"]:.0f} m conical forward shield, thirteen axial propellant vessels, and three {rad["temperature"]["value"]:.0f} K
-    radiator blades graded through warm and low-temperature sections. It is proxy geometry (<code>REP_PROXY</code>): every shape comes from
+    radiator blades graded through warm and low-temperature sections. It is a display model: every shape comes from
     sourced or labelled parameters. It is not flight hardware.</p>
   <div class="choices">
-    <a class="choice" href="../viewer/#view=threequarter"><span class="kicker">Inspect</span><strong>Explore Ship</strong>
+    <a class="choice" href="../viewer/#view=threequarter"><span class="kicker">Inspect</span><strong>Ship 3D</strong>
       <span>The whole vehicle in 3D. Click any part to see its source status.</span></a>
     <a class="choice" href="../viewer/#view=side"><span class="kicker">Side elevation</span><strong>Ship in profile</strong>
       <span>The shield, the rings, the tank farm and the radiator blades along the axis.</span></a>
@@ -2929,8 +2930,8 @@ def main_page(site, spec, entries, dropped, problem, revision, built, play=True,
 
 <section id="tried"><h2>4 · What we tried</h2>
   <p>Work that is not approved is kept in <code>lab/</code>. A <em>variant</em> proposes another form, a <em>study</em> computes numbers, and a
-    <em>problem map</em> shows where a design fails without proposing a fix. None of it is canon.</p>
-  <div class="cards">{lab_cards}</div>
+    <em>problem map</em> shows where a design fails without proposing a fix. None of it is part of the official design.</p>
+  <details><summary>Every variant, study and problem map</summary><div class="cards">{lab_cards}</div></details>
   <h3>The finding that drives everything</h3>
   <p class="note">From the <a href="studies/four-burn-mission/">four-burn mission study</a>, as committed:</p>
   <div class="quote">{Markdown(revision, four.parent).render(four_summary)}</div>
@@ -2956,7 +2957,8 @@ def main_page(site, spec, entries, dropped, problem, revision, built, play=True,
 </section>
 
 <section id="follow"><h2>6 · Follow along</h2>
-  <p>This section is read-only for now. Everything behind it is public:</p>
+  <p>Everything behind these pages is public. To follow the work, watch the <a href="{REPO}" rel="noopener">repository on GitHub</a>;
+    each change to the ship lands there first.</p>
   <ul class="plain">
     <li><a href="{REPO}/blob/{revision}/lab/README.md" rel="noopener">lab/README.md</a> is the index of variants, studies and problem maps.</li>
     <li><a href="{REPO}/blob/{revision}/data/wayfarer_3d.toml" rel="noopener">data/wayfarer_3d.toml</a> holds the parameters and their statuses, and

@@ -58,7 +58,7 @@ PARTS = [
     {'id': 'S09', 'eyebrow': 'Heat', 'name': 'Radiators',
      'line': 'In vacuum heat can only leave as light, so the radiator blades glow away what the drive and the crew produce.',
      'facts': [('Effective radiating area', 'radiators.effective_area', '{:,.0f}')],
-     'actions': [('Fusion Engineering', 'engineering/fusion-ignition/')]},
+     'actions': [('Fusion drive, end to end', 'engineering/fusion-ignition/')]},
     {'id': 'S10', 'eyebrow': 'Drive', 'name': 'Fusion drive',
      'line': 'One fusion core feeds a magnetic manifold and four magnetic nozzles that push the ship.',
      'facts': [('Nozzles', 'propulsion.nozzle_count', '{:d}'), ('Cruise speed', 'mission.target_speed', '{:.3f}')],

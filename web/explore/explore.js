@@ -54,9 +54,10 @@ function describeCosts(build) {
     : `This view: about ${megabytes(build.wire.view_gzip_bytes)} MB. The walk and the spacewalk are not part of this build.`;
   const model = document.getElementById('model');
   const identity = build.model_identity;
-  model.textContent = identity.release_build ? `MODEL · ${identity.id}` : `CANDIDATE · not released · ${identity.id} · ${build.git_revision?.slice(0, 7) ?? ''}`;
+  if (identity.release_build) return;
+  model.textContent = `CANDIDATE · not released · ${identity.id} · ${build.git_revision?.slice(0, 7) ?? ''}`;
   model.title = model.textContent;
-  model.classList.toggle('candidate', !identity.release_build);
+  model.classList.add('candidate');
   model.hidden = false;
 }
 
@@ -377,11 +378,23 @@ if (renderer) {
     return box;
   }
 
+  function shipAxis() {
+    const size = shipBox.getSize(new THREE.Vector3());
+    const longest = Math.max(size.x, size.y, size.z);
+    return new THREE.Vector3(size.x === longest ? 1 : 0, size.x !== longest && size.y === longest ? 1 : 0, size.x !== longest && size.y !== longest ? 1 : 0);
+  }
+
+  function acrossShipAxis(direction) {
+    const axis = shipAxis();
+    const across = direction.clone().addScaledVector(axis, -0.75 * direction.dot(axis));
+    return across.lengthSq() > 1e-6 ? across.normalize() : direction;
+  }
+
   function framePart(id) {
     const box = partBox(id);
     if (box.isEmpty()) return;
     const centre = box.getCenter(new THREE.Vector3());
-    const direction = camera.position.clone().sub(controls.target).normalize();
+    const direction = acrossShipAxis(camera.position.clone().sub(controls.target).normalize());
     const distance = Math.max(controls.minDistance, framingDistance(box, direction, centre, viewHalfAngles(...visibleFractions())));
     moveCamera(centre.clone().addScaledVector(direction, distance), centre);
   }

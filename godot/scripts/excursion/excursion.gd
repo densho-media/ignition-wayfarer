@@ -2049,8 +2049,10 @@ func _layout() -> void:
 		return
 	hud_prompt.position = Vector2(18, sz.y - 150)
 	hud_prompt.custom_minimum_size.x = minf(900.0, sz.x - 36.0)
-	hud_status.position = Vector2(18, sz.y - 66)
-	hud_status.custom_minimum_size.x = sz.x - 36.0
+	hud_status.custom_minimum_size.x = minf(560.0, sz.x * 0.45)
+	hud_status.size.x = hud_status.custom_minimum_size.x
+	hud_status.position = Vector2(sz.x - 18.0 - hud_status.custom_minimum_size.x, sz.y - 66)
+	hud_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	ring_map.position = Vector2(sz.x - 250, 12)
 
 ## The open training page (a learning station or Deadship), or null.
@@ -2312,10 +2314,12 @@ func _update_hud() -> void:
 	var training_only := (shared_air != null and shared_air.verified) or (ship_ops != null and ship_ops.verified)       # Shared Air shows its own stages, not the walk's tour checklist
 	for r in ([] if training_only else ["RING_A", "RING_B"]):
 		var rec: Dictionary = progress[r]
+		if r == "RING_B" and not rec["boarded"] and not progress["RING_A"]["returned"]:
+			continue
 		lines_out.append("%s  %s board  %s circuit (%d%%)  %s back aboard the station" % [("Ring A" if r == "RING_A" else "Ring B"),
 			"[x]" if rec["boarded"] else "[ ]", "[x]" if rec["circuit"] else "[ ]", int(100.0 * rec["bins"].count(1) / BINS), "[x]" if rec["returned"] else "[ ]"])     # ASCII: the web font has no ballot boxes
 	if worker != null:
-		lines_out.append_array(worker.lines())
+		lines_out.append_array(worker.next_lines())
 		lines_out.append_array(WfInspection.walk_lines())
 	if learning != null and not learning.stations.is_empty() and not training_only:
 		lines_out.append("Learning points %d/%d (ring A)" % [learning.done.size(), learning.stations.size()])
@@ -2340,10 +2344,8 @@ func _update_hud() -> void:
 	if WfInput.compact():
 		hud_prompt.position.y = hud_goal.position.y + hud_goal.size.y + 6.0     # the goal's height follows its text
 	var g := actor.field_now.length() / 9.80665
-	var rings := "rings %s %.0f %%" % [ctl.ring_state, 100.0 * ctl.spin_frac]
-	var drums := "drums A %s, B %s" % [drum[0]["mode"], drum[1]["mode"]]
-	hud_status.text = "SIMULATION_ONLY · PROTOTYPE geometry · %s · %s · field %.3f g · mode %s · %s · %s · %s%s" % [where(),
-		"walking" if move == "WALK" else ("free float" if move == "FLOAT" else ("coasting" if coasting else "hand over hand")), g, ctl.mode, rings, drums,
-		"station docked" if ctl.docked else "station stand-off (display)", " · ramp x%d time-lapse" % int(TIMELAPSE) if ctl.busy() else ""]
+	hud_status.text = "Training simulation · %s · %s · %.2f g%s" % [where(),
+		"walking" if move == "WALK" else ("free float" if move == "FLOAT" else ("coasting" if coasting else "hand over hand")), g,
+		" · ring spin-up shown %d× faster" % int(TIMELAPSE) if ctl.busy() else ""]
 	if WfSession.flight_line() != "":
 		hud_status.text += "\n" + WfSession.flight_line()      # WF-9: the ship flies on while the visitor walks
