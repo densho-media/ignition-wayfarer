@@ -16,17 +16,18 @@
   <!--wos:thumb exterior-->
   <div class="wos-launch-t">
     <h1>Go outside</h1>
-    <p class="lead">A training spacewalk on the hull: magnetic boots, cold-gas thrusters and a companion drone.</p>
+    <p class="lead">Fly round the whole ship with a backpack of thrusters.</p>
     <aside class="wos-guide" data-guide="exterior" aria-label="Try this">
       <svg class="wos-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.1"/></svg>
-      <p><b>Try this:</b> Press Start, walk on the boots, then push off and fly. Your gas is finite.</p>
+      <p><b>Try this:</b> Fly round the ship: a marker leads you past ten stops, and you can fly anywhere.</p>
       <button type="button" class="secondary" data-wos-dismiss>Hide</button>
     </aside>
   <section class="panel">
     <p id="size">The engine and the ship package download when you press Start.</p>
-    <p><button id="start" type="button" disabled>Start the spacewalk</button>
-      <button class="secondary" type="button" data-start-hash="#helm" disabled>Fly the ship</button></p>
-    <p>Or start: <button class="secondary" type="button" data-start-hash="#exterior-first-flight" disabled>Guided first flight</button>
+    <p><button id="start" type="button" disabled>Fly round the ship</button></p>
+    <p>Or start: <button class="secondary" type="button" data-start-hash="#exterior-walkway" disabled>Magnetic boots on the hull</button>
+      <button class="secondary" type="button" data-start-hash="#helm" disabled>Fly the ship</button>
+      <button class="secondary" type="button" data-start-hash="#exterior-first-flight" disabled>Guided first flight</button>
       <button class="secondary" type="button" data-start-hash="#exterior-hatch" disabled>At the airlock hatch</button></p>
     <p id="cap" class="note"></p>
     <p class="wos-alt">Not your device, or not in this build? <a href="../interior/">Walk inside instead</a> · <a href="../viewer/">The ship in 3D</a> · <a href="../simulations/">Simulations</a></p>
@@ -42,6 +43,9 @@
         <li><b>Magnetic boots:</b> walk forward or back (one boot always stays on the plate), side step and turn on the walkway; the
           boots key switches the magnets on or off (off releases both boots at once); push off releases them and pushes you off the
           plate with your legs. The walkway's yellow edge is its end: the boots will not step off it.</li>
+        <li><b>Flight round the ship:</b> <b>Fly there</b> takes you to the next stop, <b>Next stop</b> picks another, <b>Map</b> opens the
+          ship in 3D with you, the stops and the way there. A coast can run eight times faster. Move a stick or press a thrust key
+          and you have the controls back.</li>
         <li><b>Flying, the hull and the drone:</b> thrusters, rotation, fine thrust, brake, holds, grab, tether, push off, the drone's
           release, modes, arms and gripper, and the training keys (guided First Flight, training reset, checkpoint) are listed with
           your keys on screen. Right mouse drag looks, the wheel zooms.</li>
@@ -62,15 +66,16 @@
         <li>The suited astronaut and the companion drone, both live in one fixed-step simulation. Cold-gas
           thrusters with their real nozzle layout and allocation, finite nitrogen in four inventories, momentum that only gas can
           take away, contact with the hull, holds and tether. The ship is the current generated model.</li>
-        <li><b>Where you can go:</b> the forward collar, the EVA rail, the Bow Shield's faces, rim and truss, the airlock fitting and the
-          station rack have holds and colliders. The drive, radiator and other engineering areas are not EVA-cleared: the keep-outs
-          and the ram face are enforced and warned on the HUD, and the training reset is the only way back from a mistake.</li>
+        <li><b>Where you can go:</b> the whole ship, from the Bow Shield to the engines. Its structure, tanks, radiators and turning rings
+          are solid. The drive, radiators and rings are not cleared for spacewalks: the HUD warns you when you come close.</li>
+        <li><b>Flight backpack:</b> modelled on NASA's Manned Maneuvering Unit of 1984: 24 nitrogen thrusters and about 23 m/s of speed
+          changes in all. Wayfarer's own design does not define one yet, so this is a prototype.</li>
         <li>A training simulation: real spacewalks from this ship are not cleared in the design yet, and nothing here is a flight
           procedure. The suit's movements follow the physics, never the reverse.</li>
         <li><b>Magnetic boots are a working design:</b> each boot's pad pulls with a bounded 200 N on the steel walkway
           only (not on the hull skin), its grip is that pull times a sole friction of 0.5, and a stronger shear or pull makes it slip or
           break away. The walkway is drawn by the simulation and is not part of the engineering model.</li>
-        <li>Keyboard and mouse only, desktop browser; key labels show US key positions. Tested in Chromium-based browsers.</li>
+        <li>Keyboard and mouse or touch; key labels show US key positions. Tested in Chromium-based browsers.</li>
         <li>Built with the Godot Engine, MIT licence: <a href="../play/GODOT_LICENSE.txt">licence</a>,
           <a href="../play/GODOT_COPYRIGHT.txt">third-party notices</a>.</li>
       </ul>

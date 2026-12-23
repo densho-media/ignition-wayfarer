@@ -21,7 +21,7 @@ var drone_face := Vector3.ZERO
 var drone_vmax := 0.5
 var drone_up := Vector3.UP
 var results := {}
-const CHECKS := 44                    # 34 EVA Operations checks + 10 magnetic-boot checks (LOCO-002)
+const CHECKS := 54                    # 34 EVA Operations checks, 10 magnetic-boot checks (LOCO-002), 10 for the backpack and the flight round the ship
 var fails: Array = []
 var t0 := 0
 
@@ -49,6 +49,8 @@ func run(o) -> void:
 	if _want("docked_idle"): await _docked_idle()
 	if _want("mag_boots"): await _mag_boots()
 	if _want("first_flight"): await _first_flight()
+	if _want("backpack"): await _backpack()
+	if _want("exterior_tour"): await _exterior_tour()
 	_ledger()
 	if only == "" and results.size() < CHECKS:
 		fails.append("only %d of %d checks ran" % [results.size(), CHECKS])
@@ -112,7 +114,7 @@ func _free_drone(p: Vector3) -> void:
 	await _steps(2)
 
 func _far() -> Vector3:
-	return ops.world.hatch + ops.world.rail_up * 25.0 + Vector3(-20, 0, 0)
+	return ops.world.hatch + ops.world.rail_up * 60.0
 
 # ------------------------------------------------------------------------------------------------------------------------- physics
 func _momentum() -> void:
@@ -591,9 +593,10 @@ func _mag_boots() -> void:
 func _hop(p: Vector3, vmax: float, max_s: float, lift := 0.0, face := Vector3.ZERO, upv := Vector3.ZERO) -> bool:
 	if ops.suit.held:
 		ops.do_action("evaops.grab")
+	var b: Basis = ops.suit.global_transform.basis.orthonormalized()
 	if face == Vector3.ZERO:
-		var b: Basis = ops.suit.global_transform.basis.orthonormalized()
 		face = -b.z
+	if upv == Vector3.ZERO:
 		upv = b.y
 	if lift > 0.0:
 		var up: Vector3 = ops.world.rail_up
@@ -627,10 +630,9 @@ func _clear_path(a: Vector3, b: Vector3, r: float) -> bool:
 
 func _first_flight() -> void:
 	ops.scenario.start()
-	ops.suit_ctl.rate_max = 0.04          # a trained astronaut turns slowly: rotation gas grows with the rate
+	ops.suit_ctl.rate_max = 0.03          # a trained astronaut turns slowly: rotation gas grows with the rate
 	await _steps(5)
 	var sc: WfEvaScenario = ops.scenario
-	var rt: Dictionary = ops.pkg["ship"]["route"]
 	var up: Vector3 = ops.world.rail_up
 	var log := []
 	# 1 preparation
@@ -639,41 +641,22 @@ func _first_flight() -> void:
 	log.append(sc.stage)
 	# 2 surface: tether, then hand over hand along the forward anchors
 	ops.do_action("evaops.tether")
-	# keep the start pose relative to the grip (the airlock hold) for each anchor, without the along-rail part
-	var s0: Vector3 = ops.suit.global_position - WfEvaPkg.v(rt["holds"]["airlock"]["p"])
-	var s0p := s0 - Vector3.RIGHT * s0.x
-	for a in rt["anchors"]:
-		if a["run"] != "forward":
-			continue
-		# prone along the rail, chest to the hull, head forward: the CoM 0.55 m off the anchor line, hands on it
-		var p := WfEvaPkg.v(a["p"]) + up * 0.55
-		var first: bool = a["id"] == "ANC_FORWARD_00"
-		if not await _hop(p, 0.04, 240.0, 0.45 if first else 0.0, up, Vector3.RIGHT):
-			log.append("hop_fail:%s miss %.2f" % [a["id"], ops.suit.global_position.distance_to(p)])
-			break
-		ops.do_action("evaops.grab")
-		await _steps(2)
+	var goal: Dictionary = ops.world.hold_by_id(ops.pkg["first_flight"]["surface_goal"])
+	# prone along the rail, chest to the hull, head forward: the CoM 0.55 m off the anchor line, hands on it
+	if not await _hop(goal["p"] + up * 0.55, 0.05, 240.0, 0.0, up, Vector3.RIGHT):
+		log.append("hop_fail: miss %.2f" % ops.suit.global_position.distance_to(goal["p"] + up * 0.55))
+	ops.do_action("evaops.grab")
 	await _steps(5)
 	log.append(sc.stage)
-	# 3 free flight to the nearest Brow fixture on the aft face
+	# 3 free flight to the nearest work fixture, through the site's approach point
 	ops.do_action("evaops.tether")
-	# the nearest fixture with a straight line through a gap in the Brow truss wide enough for the pair (rays around the line)
-	var best := {}
-	var bd := INF
-	var sp: Vector3 = ops.suit.global_position
-	for h in ops.world.holds:
-		if h["kind"] != "brow_fixture":
-			continue
-		var tgt: Vector3 = h["p"] - Vector3.RIGHT * 0.6
-		var dd := sp.distance_to(tgt)
-		if dd < bd and _clear_path(sp, tgt, 0.75):
-			best = h
-			bd = dd
-	if not best.is_empty():
-		await _hop(best["p"] - Vector3.RIGHT * 0.6, 0.07, 400.0)
-		ops.do_action("evaops.grab")
-	else:
-		log.append("no_clear_fixture")
+	var approach := WfEvaPkg.v(ops.pkg["work_site"]["approach"])
+	var fixtures: Array = ops.world.holds.filter(func(h): return h["kind"] == "work_fixture")
+	fixtures.sort_custom(func(a, b): return approach.distance_to(a["p"]) < approach.distance_to(b["p"]))
+	var best: Dictionary = fixtures[0]
+	await _hop(approach, 0.1, 120.0)
+	await _hop(best["p"] + best["n"] * 0.65, 0.1, 200.0)
+	ops.do_action("evaops.grab")
 	await _steps(5)
 	log.append(sc.stage)
 	# 4 deployment
@@ -682,14 +665,11 @@ func _first_flight() -> void:
 	log.append(sc.stage)
 	# 5 drone flight and inspection of another fixture
 	ops.do_action("evaops.drone")
-	var tgt := {}
-	for h in ops.world.holds:
-		if h["kind"] == "brow_fixture" and h != best and h["p"].distance_to(best["p"]) > 4.0 and h["p"].distance_to(best["p"]) < 9.0:
-			tgt = h
-			break
-	if not tgt.is_empty():
-		drone_goal = tgt["p"] - Vector3.RIGHT * 1.6
-		drone_face = Vector3.RIGHT
+	var others := fixtures.filter(func(h): return h["p"].distance_to(best["p"]) > 4.0)
+	if not others.is_empty():
+		var tgt: Dictionary = others[0]
+		drone_goal = tgt["p"] + tgt["n"] * 1.6
+		drone_face = -tgt["n"]
 		drone_vmax = 0.15
 		await _until(func(): return ops.drone.global_position.distance_to(drone_goal) < 0.1 and ops.drone.linear_velocity.length() < 0.02, 120.0)
 		drone_goal = null
@@ -698,8 +678,8 @@ func _first_flight() -> void:
 	await _steps(5)
 	log.append(sc.stage)
 	# 6 propellant: fly back gently with follow
-	drone_goal = ops.suit.global_position - Vector3.RIGHT * 1.5
-	drone_face = Vector3.RIGHT
+	drone_goal = ops.suit.global_position + best["n"] * 1.5
+	drone_face = -best["n"]
 	drone_vmax = 0.12
 	await _until(func(): return sc.stage != 5, 150.0)
 	drone_goal = null
@@ -710,26 +690,110 @@ func _first_flight() -> void:
 	var f0: int = ops.rescue_failures
 	await _until(func(): return sc.stage != 6 or ops.rescue_failures > f0, 400.0)
 	log.append(sc.stage)
-	# 8 return: back out through the same truss gap on cartridge gas, grip the station rack, stow the cartridge, let the drone dock
+	# 8 return: back by the approach point on cartridge gas, grip the station rack, stow the cartridge, let the drone dock
 	# (the astronaut holds on, no gas), then fly the docked pair to the hatch handhold
-	await _hop(sp, 0.08, 400.0)
+	await _hop(approach, 0.1, 300.0)
 	var rack: Vector3 = ops.world.station["rack"] + up * 0.6
 	await _hop(rack, 0.08, 300.0)
 	ops.do_action("evaops.grab")
 	ops.do_action("evaops.interact")
+	await _until(func(): return ops.suit.angular_velocity.length() < 0.004, 60.0)
 	ops.do_action("evaops.dock")
 	await _until(func(): return ops.docked, 240.0)
-	var hatch := WfEvaPkg.v(rt["holds"]["airlock"]["p"]) + up * 0.5
+	var gas_docked := snappedf(ops.drone_gas.usable(), 0.001)
+	var hatch: Vector3 = ops.world.exit_hold["p"] + up * 0.6
 	await _hop(hatch, 0.06, 300.0)
 	ops.do_action("evaops.grab")
 	await _steps(5)
 	log.append(sc.stage)
 	ops.suit_ctl.rate_max = 0.25
-	_ok("first_flight_complete", sc.finished, {"stages_reached": log, "stage": sc.stage, "msgs": ops.messages.map(func(m): return m["t"])})
+	_ok("first_flight_complete", sc.finished, {"stages_reached": log, "stage": sc.stage, "drone_gas_left_kg": gas_docked, "msgs": ops.messages.map(func(m): return m["t"])})
+
+func _at_hatch_with_backpack() -> void:
+	_clear()
+	ops.start_free(false)
+	ops.backpack.tank.training_reset()
+	ops.reserve.training_reset()
+	ops.do_action("evaops.backpack")
+	await _steps(3)
+
+func _backpack() -> void:
+	var spec: Dictionary = ops.pkg["backpack"]
+	await _at_hatch_with_backpack()
+	var s: WfEvaBody = ops.suit
+	_ok("backpack_worn_mass", ops.backpack.worn and ops.drone_parked and not ops.docked and absf(s.total_mass() - float(spec["worn_kg"])) < 0.01
+		and absf(s.dv_left() - float(spec["dv_m_s"])) < 0.01, {"mass_kg": s.total_mass(), "dv_m_s": s.dv_left()})
+	ops.do_action("evaops.dock")
+	_ok("backpack_refuses_drone_actions", not ops.docked and ops.backpack.worn, {"docked": ops.docked})
+	ops.grab()
+	ops.suit_ctl.mode = WfEvaControl.Mode.MANUAL
+	ops._set_body(s, Transform3D(Basis.IDENTITY, _far()), Vector3.ZERO, Vector3.ZERO)
+	await _steps(2)
+	var reserve_before: float = ops.reserve.n2_kg
+	var gas_before: float = ops.backpack.tank.n2_kg
+	var mass := s.total_mass()
+	t_in = Vector3(0, 0, 1)
+	await _steps(2)
+	var nozzle_sum_n := s.alloc.duty_sum() * s.alloc.thrust_n
+	await _steps(118)
+	t_in = Vector3.ZERO
+	await _steps(2)
+	var force := s.alloc.authority("+Fz")
+	var used: float = gas_before - ops.backpack.tank.n2_kg
+	_ok("backpack_thrust_and_gas", absf(s.linear_velocity.z - force / mass * 2.0) < 0.01 and used > 0.0 and ops.reserve.n2_kg == reserve_before
+		and absf(used - nozzle_sum_n * 2.0 / s.ve) < 0.02 * used,
+		{"v_m_s": s.linear_velocity.z, "expected_m_s": force / mass * 2.0, "used_kg": used, "expected_kg": nozzle_sum_n * 2.0 / s.ve})
+	await _at_hatch_with_backpack()
+	ops.do_action("evaops.backpack")
+	await _steps(2)
+	_ok("backpack_taken_off", not ops.backpack.worn and ops.docked and not ops.drone_parked and s.onboard.size() == 2, {"docked": ops.docked})
+
+## Travel assist flies every leg of the tour on the backpack's own gas, by the real step, at the fast-forward the player has.
+func _exterior_tour() -> void:
+	ops.start_free(false)
+	ops.backpack.tank.training_reset()
+	ops.start_tour()
+	drives_input = true
+	_clear()
+	var tour: WfExteriorTour = ops.tour
+	ops.suit.max_contact_speed = 0.0
+	var legs := []
+	for i in tour.checkpoints.size():
+		var id: String = tour.checkpoints[tour.suggested]["id"]
+		var expected := tour.cost()
+		var gas: float = ops.backpack.tank.n2_kg
+		var from: float = tour.flown_m
+		ops.do_action("evaops.go")
+		await _steps(120)
+		ops.do_action("evaops.fast")
+		var began: float = ops.t_sim
+		while tour.travelling and ops.t_sim - began < 600.0:
+			await _steps(10)
+		legs.append({"to": id, "m": snappedf(tour.flown_m - from, 0.1), "s": snappedf(ops.t_sim - began, 1.0), "kg": snappedf(gas - ops.backpack.tank.n2_kg, 0.001),
+			"expected_s": snappedf(expected["s"], 1.0), "expected_kg": snappedf(expected["kg"], 0.001), "touched_m_s": ops.suit.max_contact_speed})
+		if trace:
+			print("LEG ", JSON.stringify(legs[-1]))
+	_ok("tour_round_the_ship", tour.complete() and ops.backpack.tank.usable() > 0.0, {"legs": legs, "record": tour.record(), "gas_left_kg": ops.backpack.tank.usable()})
+	_ok("tour_touches_nothing", ops.suit.max_contact_speed == 0.0, {"max_contact_speed_m_s": ops.suit.max_contact_speed, "with": ops.suit.contact_with})
+	_ok("tour_time_back_to_normal", Engine.time_scale == 1.0 and Engine.physics_ticks_per_second == 60, {"scale": Engine.time_scale})
+	tour.choose(0)
+	ops.do_action("evaops.go")
+	await _steps(120)
+	t_in = Vector3(1, 0, 0)
+	await _steps(2)
+	t_in = Vector3.ZERO
+	_ok("tour_stick_takes_over", not tour.travelling, tour.record())
+	ops.do_action("evaops.map")
+	ops.ship_map.selected = 5
+	ops.ship_map._update_path()
+	await _steps(5)
+	_ok("tour_map_shows_the_way", ops.ship_map.visible and ops.ship_map.path_node.mesh != null and ops.ship_map.go.visible, {"caption": ops.ship_map.caption.text})
+	ops.ship_map.go.pressed.emit()
+	_ok("tour_map_guides", not ops.ship_map.visible and tour.checkpoints[tour.suggested]["id"] == tour.checkpoints[5]["id"], tour.record())
 
 func _ledger() -> void:
 	var err := 0.0
-	var tanks: Array = [ops.reserve, ops.drone_gas]
+	var tanks: Array = [ops.reserve, ops.drone_gas, ops.backpack.tank]
 	for c in ops.cartridges:
 		tanks.append((c as WfCartridge).tank)
 	for t in tanks:

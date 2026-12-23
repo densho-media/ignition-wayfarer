@@ -8,8 +8,9 @@ physics while the other is controlled, and switching control resets nothing. It 
 - Scene: `godot/scenes/eva_ops.tscn` (`godot/scripts/eva/`). On the website it is **Explore Exterior** (`/exterior/`, Start opens the
   shared Godot page with `#exterior`; the older `#eva` still works); from the walk **F9** opens it, natively `godot --path godot -- --eva`.
   **F8** goes inside to the walk (Explore Interior); the page's title, Exit link and hash follow the scene (`godot/scripts/web_page.gd`).
-  It starts standing on the magnetic training walkway (LOCO-002, [LOCOMOTION.md](LOCOMOTION.md)); `#exterior-hatch` (`-- --hatch`)
-  starts in free exploration at the hatch, and **F4** (or `#exterior-first-flight`) starts the guided First Flight.
+  It starts the flight round the ship with the backpack on (owner 2026-12-23); `#exterior-walkway` (`-- --walkway`) starts standing on the
+  magnetic training walkway (LOCO-002, [LOCOMOTION.md](LOCOMOTION.md)); `#exterior-hatch` (`-- --hatch`)
+  starts in free exploration at the hatch, **F4** (or `#exterior-first-flight`) starts the guided First Flight.
 - Package: `data/simulations/wf_eva_ops.json` (contract `wf_eva_ops v1`), written by `src/wayfarer/eva_ops.py` from the canonical EVA
   system (`data/eva_suit.toml`, `data/eva_drone.toml`, `validation/eva_system.py` and its `runtime_layout`), the Bow Shield
   (`forward_shield.py`), the training route (`eva_route.py`), the rig (`wf_sim_rig.json`) and the operations choices in
@@ -43,8 +44,10 @@ physics while the other is controlled, and switching control resets nothing. It 
 - **Modes.** In **MANUAL**, the keys are direct body-axis thrust and torque. **ASSISTED** adds the flight software: rate damping,
   attitude hold, brake and position hold. All four fire the same valves and use gas. Nothing is damped unless gas is spent to damp it.
 - **Contact.** The colliders come from the package, never from the visual mesh:
-  - the hull collar, the Bow Shield's front, aft face and rim, its 412 truss members (as capsules) and the Dust Lance;
-  - the airlock fitting, the rail, the station rack.
+  - the whole hull body, the Bow Shield's front, aft face and rim, its 412 truss members (as capsules) and the Dust Lance;
+  - every tank, radiator blade, ring, engine, shield and main structural member as a capsule, disc, torus or box from the shared
+    formulas (`eva_ship.py`, package `ship.solids`, drawn into contact by `eva_solids.gd`); the ring solids turn with the session clock;
+  - the airlock fitting, the rail, the station rack and the work site's fixtures.
 
   Standing exists only when the apparent acceleration presses the body into a surface. Walking is a friction-limited foot force, not
   a set speed. A hand grip holds the body to the ship. The tether is an inextensible line that removes the outward velocity at full
@@ -102,7 +105,37 @@ station socket) and RESCUE.
   - the route is obstructed for 45 s;
   - the drone's gas runs out on the way.
 
-  When gas is short, the plan slows to an economy cruise (down to 0.15 m/s) if that fits.
+  The fetch slows to an economy cruise (down to 0.15 m/s) until it needs at most half the gas left, so the drone can still dock.
+
+## The flight round the ship
+
+The default start (`#exterior`; `eva_tour.gd`, SIMULATION_ONLY, PROTOTYPE): ten stops round the whole ship, from the tanks to the Bow
+Shield, the docking port, the rings, the radiators, the engines, the Stern Shield and back to the hatch. Any order counts, a stop counts
+within 9 m, and the player may fly anywhere.
+
+- **Flight backpack** (`data/eva_ops.toml [backpack]`, `eva_backpack.gd`). An MMU-class unit worn instead of the docked drone, put on and
+  back at the station rack. Science Baseline: NASA's Manned Maneuvering Unit of 1984, 148 kg loaded, 11.8 kg of nitrogen, 24 thrusters of
+  7.5 N. With this suit it gives 23.2 m/s (`dv_m_s`); the test compares the same formula with NASA's published figure for a 340 kg
+  shuttle astronaut. Worn, only its own gas flows, the suit reserve stays isolated and the drone waits at the station. No IGNITION owner
+  row defines it.
+- **Ways.** `eva_tour.py` builds flight lanes round the ship that keep 2.5 m from every solid, 4 m from the radiators and 6 m from the
+  turning rings, and the package carries them as a graph. The runtime takes the shortest way through it and straightens it with sphere
+  casts.
+- **Travel assist** (`fly()`) turns the astronaut to the way, then flies it on the backpack's own thrusters at 0.3, 0.5 or 1.0 m/s, brakes
+  into corners and stops at the hoop. It refuses a way the gas cannot cover. Any stick input hands the controls back. Time ×8 speeds up a
+  steady coast only; the flight is the same physics at 1/30 s steps and returns to ×1 before the stop.
+- **Pointer and map.** A marker at the next waypoint shows name, distance, time and nitrogen, and a second marker shows where you drift.
+  The map (`eva_ship_map.gd`, the same map class as the Habitat Tour) draws the ship from the package's solids with you, the stops and the
+  way to a picked stop; it opens and closes with one key or button and the simulation runs on.
+
+At 0.5 m/s the assisted round trip is about 1,060 m, 38 minutes of simulated time and 9.4 kg of the 10.6 kg of usable nitrogen.
+
+## Where a spacewalk starts, and the work site
+
+The hardened bracing frame crosses about 1 m above the EVA hatch, too low to stand there. Every start and return therefore uses the rail
+anchor 3.25 m forward of the hatch (`[exit]`, ANC_AFT_03), and the magnetic walkway lies aft of the frame. The tanks also stand between
+the hatch and the Bow Shield, so First Flight and the suit-and-drone inspection work at a training site of eight fixtures on propellant tank
+`Fuel_Tank_I1_D2` beside the hatch (`[work_site]`, PROTOTYPE, drawn by the runtime only).
 
 ## Experience
 
@@ -114,8 +147,8 @@ station socket) and RESCUE.
   - the ram face (operational rules only) and the drive plume.
 - **EVA — First Flight (F4).** Eight stages that advance on the scene's real state, never on a timer:
   1. Preparation.
-  2. Surface: tether, then hand over hand to the forward hold.
-  3. Free flight to a Bow Shield aft-face fixture.
+  2. Surface: tether, then hand over hand along the rail to the next marked anchor.
+  3. Free flight to a work fixture on the tank beside the hatch.
   4. Drone deployment.
   5. Drone flight and inspection.
   6. Propellant: back within 3 m on ≤ 0.20 kg.
@@ -148,6 +181,11 @@ station socket) and RESCUE.
   | F3 | operational or training rules |
   | F5 | training reset |
   | F7 | valve fault |
+  | 8 | flight backpack on or off (at the station) |
+  | 3 | ship map |
+  | 4 / Tab | fly to the stop / another stop |
+  | 5 / 6 | travel speed / time ×8 |
+  | 7 | pointer and stops on or off |
 
 ## Checks
 
@@ -159,7 +197,7 @@ station socket) and RESCUE.
   - finite resupply and the regulator order;
   - burn presets that cold gas cannot fly off.
 - `godot --headless --fixed-fps 60 --path godot res://scenes/eva_ops.tscn -- --check-eva-ops` (`eva_check.gd`; runtime-export check
-  `eva-ops`; the web build's native reference and the browser equivalence session) runs 44 checks in the real scene (34, plus 10
+  `eva-ops`; the web build's native reference and the browser equivalence session) runs 54 checks in the real scene (10 of them
   for the magnetic boots: [LOCOMOTION.md](LOCOMOTION.md)). It prints one
   `WF_GODOT_EVA_OPS` line:
   - **Physics:** momentum and angular momentum conserved, F = m a with the rocket equation at the allocation efficiency, Euler
@@ -169,8 +207,10 @@ station socket) and RESCUE.
     depletion, docking creates no gas, the cartridge feeds first, and a conserved ledger over every vessel.
   - **Drone:** undock and autonomous dock, follow, obstacle avoidance, arms, pickup, release and re-grip, a FETCH rescue that raises
     the astronaut's Δv, and the four refusals.
-  - **First Flight:** a complete scripted run, all eight stages through the same actions as the keys (about 1100 s simulated, 50 s
+  - **First Flight:** a complete scripted run, all eight stages through the same actions as the keys (about 370 s simulated, 60 s
     wall).
+  - **Backpack and flight round the ship:** worn mass and Δv, thrust and gas, drone actions refused, taken off again; then every leg of the
+    tour flown by travel assist at time ×8 on one filling, touching nothing, and the map and stick takeover.
 - `-- --shots=<dir>` (needs a display): stills of the five camera modes.
 
 ## Limits and status

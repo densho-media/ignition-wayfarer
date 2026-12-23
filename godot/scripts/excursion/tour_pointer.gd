@@ -9,8 +9,9 @@ const TOUCH_BOTTOM_CLEAR := 0.42
 const TOUCH_TOP_CLEAR_PX := 220.0
 const COLOR := Color(1.0, 0.78, 0.25)
 
-var host                                  # WfExcursion
+var host                                  # the scene with a `tour` (WfExcursion, WfEvaOps)
 var camera: Camera3D
+var desktop_top_clear_px := EDGE_PX
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -38,9 +39,9 @@ func _draw() -> void:
 	var behind := local.z > 0.0
 	var sp := camera.unproject_position(camera.global_transform * local)
 	var bottom := vp.y * (1.0 - TOUCH_BOTTOM_CLEAR) if WfInput.device == "touch" else vp.y - EDGE_PX
-	var top := TOUCH_TOP_CLEAR_PX if WfInput.device == "touch" else EDGE_PX
+	var top := TOUCH_TOP_CLEAR_PX if WfInput.device == "touch" else desktop_top_clear_px
 	var inner := Rect2(Vector2(EDGE_PX, top), Vector2(vp.x - 2.0 * EDGE_PX, bottom - top))
-	var text := "%s · %d m" % [w["label"], int(round(dist))]
+	var text := "%s · %d m%s" % [w["label"], int(round(float(w.get("distance_m", dist)))), w.get("note", "")]
 	var font := ThemeDB.fallback_font
 	var fs := 15 if WfInput.compact() else 17
 	if not behind and inner.has_point(sp):
@@ -63,9 +64,9 @@ func _draw() -> void:
 	draw_colored_polygon(PackedVector2Array([at + dir * 14.0, at - dir * 8.0 + side * 11.0, at - dir * 8.0 - side * 11.0]), COLOR)
 	_text(font, at - dir * 30.0, text, fs)
 
-func _text(font: Font, centre: Vector2, text: String, fs: int) -> void:
+func _text(font: Font, centre: Vector2, text: String, fs: int, color := COLOR) -> void:
 	var size := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs)
 	var at := centre - Vector2(size.x * 0.5, -size.y * 0.25)
 	at.x = clampf(at.x, 6.0, get_viewport_rect().size.x - size.x - 6.0)
 	draw_rect(Rect2(at - Vector2(5, size.y * 0.85), size + Vector2(10, 6)), Color(0, 0, 0, 0.55))
-	draw_string(font, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, COLOR)
+	draw_string(font, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, color)

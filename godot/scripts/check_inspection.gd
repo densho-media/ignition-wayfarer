@@ -74,7 +74,7 @@ func _run() -> void:
 		return _end()
 	await _ticks(30)
 	notes["exterior_start"] = ops.start_kind
-	if ops.start_kind != "HATCH" or not ops.suit.held or ops.hold_id != "HOLD_AIRLOCK" or not ops.docked:
+	if ops.start_kind != "HATCH" or not ops.suit.held or ops.hold_id != ops.world.exit_hold["id"] or not ops.docked:
 		fail("outside, the astronaut is not at the EVA hatch with the drone docked (%s, held %s, %s, docked %s)" % [ops.start_kind, ops.suit.held, ops.hold_id, ops.docked])
 	if not WfInspection.done("exit"):
 		fail("going outside was not counted")
@@ -91,8 +91,10 @@ func _run() -> void:
 		return _end()
 	# fly to the selected fixture's aft stand-off, nose forward to it (the protected aft side)
 	var gas0: float = ops.drone_gas.usable()
+	drone_goal = WfEvaPkg.v(tgt["approach"])
+	drone_face = WfEvaPkg.v(tgt["p"]) - WfEvaPkg.v(tgt["standoff"])
+	await _until(func(): return ops.drone.global_position.distance_to(drone_goal) < 0.4, 120.0)
 	drone_goal = WfEvaPkg.v(tgt["standoff"])
-	drone_face = Vector3.RIGHT
 	drone_vmax = 0.3
 	var t_fly := await _until(func(): return ops.drone.global_position.distance_to(drone_goal) < 0.1 and ops.drone.linear_velocity.length() < 0.02, 240.0)
 	drone_goal = null
@@ -107,8 +109,8 @@ func _run() -> void:
 	if not WfInspection.done("observe") or res.get("target", "") != tgt["id"]:
 		fail("the drone did not observe the selected component (%s, said '%s')" % [res.get("target", ""), ops.messages[-1]["t"] if not ops.messages.is_empty() else ""])
 		return _end()
-	if not str(res.get("component_id", "")).begins_with(WfInspection.COMPONENT_PREFIX):
-		fail("the observation does not name the Brow fixture set it lies on (%s)" % res.get("component_id", ""))
+	if not str(res.get("component_id", "")).begins_with(str(tgt["component"])):
+		fail("the observation does not name the tank it lies on (%s)" % res.get("component_id", ""))
 	await press_eva(ops, "evaops.astronaut")
 	if not WfInspection.done("return"):
 		fail("taking control back was not counted")
@@ -121,7 +123,7 @@ func _run() -> void:
 		return _end()
 	if float(WfInspection.state().get("drone_gas_used_kg", 0.0)) <= 0.0:
 		fail("the flight used no drone gas")
-	if not ops.suit.held or ops.hold_id != "HOLD_AIRLOCK":
+	if not ops.suit.held or ops.hold_id != ops.world.exit_hold["id"]:
 		fail("the astronaut let go of the hatch during the drone flight")
 	var c_in := WfSession.clock_s
 	await press_eva(ops, "evaops.exit")                    # Inside

@@ -1,0 +1,151 @@
+class_name WfEvaBackpack
+extends RefCounted
+## The MMU-class flight backpack (package `backpack`, PROTOTYPE, Science Baseline NASA MMU): put on at the equipment station instead of the
+## drone. Worn, it moves the suit's mass centre, adds its own mass and inertia, and its 24 thrusters burn only its own nitrogen; the suit
+## reserve stays isolated and the drone waits at the station.
+
+const STATION_REACH_M := 3.0
+const AT_REST_M_S := 0.05
+const SHELL := Color(0.86, 0.86, 0.83)
+const FRAME := Color(0.30, 0.33, 0.38)
+
+var ops
+var spec: Dictionary
+var worn := false
+var tank: WfN2Tank
+var alloc: WfAllocator
+var com_shift := Vector3.ZERO
+var model: Node3D
+var contact := CollisionShape3D.new()
+
+func _init(o) -> void:
+	ops = o
+	spec = ops.pkg["backpack"]
+	var gas: Dictionary = spec["gas"]
+	tank = WfN2Tank.new("BACKPACK_N2", "Backpack N2 tanks", float(gas["n2_kg"]), float(gas["usable_kg"]), float(gas["feed_pa"]))
+	alloc = WfAllocator.new("backpack", spec["allocation"], spec["nozzle_layout"])
+	com_shift = WfEvaPkg.v(spec["com_from_suit_com"])
+	model = _model()
+	var box := BoxShape3D.new()
+	box.size = WfEvaPkg.v(spec["size_m"])
+	contact.shape = box
+	contact.disabled = true
+	ops.suit.add_child(contact)
+	_park_model()
+
+func refusal() -> String:
+	if ops.frame_mode != "DRIFT":
+		return "Not under thrust: the backpack flies only while the ship drifts."
+	if ops.cartridge_seated != null:
+		return "Stow the cartridge at the rack first (%s)." % ops.key("evaops.interact")
+	if ops.suit.global_position.distance_to(ops.world.station["rack"]) > STATION_REACH_M:
+		return "The backpack is kept at the equipment station beside the hatch (%.0f m away)." % ops.suit.global_position.distance_to(ops.world.station["rack"])
+	if ops.suit.linear_velocity.length() > AT_REST_M_S:
+		return "Hold still at the station first."
+	if not worn and not ops.docked and ops.drone.global_position.distance_to(ops.world.station["rack"]) > STATION_REACH_M:
+		return "Bring the drone back to the station first."
+	return ""
+
+func toggle() -> bool:
+	var why := refusal()
+	if why != "":
+		ops.say(why, false)
+		return false
+	if worn:
+		take_off()
+		ops.say("Backpack back in its frame at the station. The drone is docked on your back again.")
+	else:
+		put_on()
+		ops.say("Backpack on: %.1f kg of nitrogen, about %.0f m/s of speed changes. The drone waits at the station." % [tank.usable(), ops.suit.dv_left()])
+	return true
+
+func put_on() -> void:
+	var frame: Transform3D = ops.suit_frame()
+	ops.docked = false
+	worn = true
+	var inertia := WfEvaPkg.v(spec["inertia_kg_m2"])
+	ops.suit.inertia_t = Basis.from_scale(inertia)
+	ops.suit.carried_kg = float(spec["dry_kg"])
+	ops.suit.onboard = [ops.reserve, tank]
+	ops.suit.feeds = [tank]
+	ops.suit.alloc = alloc
+	ops.park_drone()
+	_reseat(frame)
+	model.reparent(ops.suit_vis, false)
+	model.transform = Transform3D(Basis.IDENTITY, WfEvaPkg.v(spec["centre_suit_m"]))
+	contact.position = WfEvaPkg.v(spec["centre_suit_m"]) - ops.body_offset()
+	contact.disabled = false
+	ops.scenario_event("backpack:on")
+
+func take_off() -> void:
+	if not worn:
+		return
+	var frame: Transform3D = ops.suit_frame()
+	worn = false
+	contact.disabled = true
+	ops.suit.carried_kg = 0.0
+	ops.suit.onboard = [ops.reserve]
+	ops.suit.inertia_t = Basis.from_scale(WfEvaPkg.v(ops.pkg["suit"]["inertia_kg_m2"]))
+	_reseat(frame)
+	_park_model()
+	ops.drone_parked = false
+	ops.drone.linear_velocity = ops.suit.linear_velocity
+	ops.capture()
+	ops.scenario_event("backpack:off")
+
+func _reseat(frame: Transform3D) -> void:
+	ops.suit_vis.position = -ops.body_offset()
+	ops.place_suit(frame, ops.suit.linear_velocity)
+
+func _park_model() -> void:
+	var up: Vector3 = ops.world.rail_up
+	var basis := Basis(up.cross(Vector3.RIGHT).normalized(), up, Vector3.RIGHT)
+	if model.get_parent() == null:
+		ops.add_child(model)
+	else:
+		model.reparent(ops, false)
+	model.global_transform = Transform3D(basis, ops.world.station["rack"] + Vector3.LEFT * 1.3 + up * (float(spec["size_m"][1]) * 0.5 - 0.15))
+
+# ---- the drawn backpack (made here, not part of the ship model) --------------------------------------------------------------------------------
+
+func _model() -> Node3D:
+	var root := Node3D.new()
+	root.name = "FlightBackpack"
+	var size := WfEvaPkg.v(spec["size_m"])
+	var shell := _paint(SHELL)
+	var frame := _paint(FRAME)
+	var tower := Vector3(size.x * 0.16, size.y, size.z * 0.62)
+	for side in [-1.0, 1.0]:
+		var x: float = side * (size.x - tower.x) * 0.5
+		_box(root, tower, Vector3(x, 0, -(size.z - tower.z) * 0.5), shell)
+		_box(root, Vector3(0.06, 0.07, 0.62), Vector3(x, -size.y * 0.10, size.z * 0.42), frame)
+		_box(root, Vector3(0.05, 0.12, 0.05), Vector3(x, -size.y * 0.10 + 0.08, size.z * 0.42 + 0.27), frame)
+		var gas := MeshInstance3D.new()
+		var bottle := CapsuleMesh.new()
+		bottle.radius = 0.12
+		bottle.height = size.y * 0.72
+		gas.mesh = bottle
+		gas.material_override = frame
+		gas.position = Vector3(side * 0.14, 0, -size.z * 0.36)
+		root.add_child(gas)
+	_box(root, Vector3(size.x * 0.72, size.y * 0.86, 0.06), Vector3(0, 0, -size.z * 0.5 + 0.03), shell)
+	_box(root, Vector3(size.x * 0.72, 0.10, size.z * 0.40), Vector3(0, size.y * 0.5 - 0.05, -size.z * 0.28), shell)
+	var com := WfEvaPkg.v(ops.pkg["suit"]["com_suit_frame"]) + WfEvaPkg.v(spec["com_from_suit_com"]) - WfEvaPkg.v(spec["centre_suit_m"])
+	for n in spec["nozzle_layout"]:
+		_box(root, Vector3.ONE * 0.035, com + WfEvaPkg.v(n["p"]), frame)
+	return root
+
+func _box(root: Node3D, size: Vector3, at: Vector3, material: Material) -> void:
+	var mi := MeshInstance3D.new()
+	var mesh := BoxMesh.new()
+	mesh.size = size
+	mi.mesh = mesh
+	mi.material_override = material
+	mi.position = at
+	root.add_child(mi)
+
+func _paint(c: Color) -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.albedo_color = c
+	m.roughness = 0.7
+	return m

@@ -62,8 +62,10 @@ func leg_dv(d: float, v_t: float, v_cruise := -1.0) -> float:
 	var v := minf(vc, sqrt(maxf(a * d, 0.0)))
 	return 2.0 * v + v_t
 
-## Economy cruise: the fastest cruise speed (down to ECO_MIN) whose fetch, with margin, fits the gas left.
+## Economy cruise: the fastest cruise speed (down to ECO_MIN) whose fetch, with margin, fits FETCH_GAS_SHARE of the gas left, so the drone can
+## still dock afterwards.
 const ECO_MIN := 0.15
+const FETCH_GAS_SHARE := 0.5
 func _fetch_need(to_st: float, st_to_s: float, back: float, vs: float, vc: float, margin: float) -> float:
 	return (leg_dv(to_st, 0.0, vc) + leg_dv(st_to_s, vs, vc) + leg_dv(back, 0.0, vc)) * margin
 
@@ -87,7 +89,7 @@ func evaluate() -> Dictionary:
 	var back := s.global_position.distance_to(st)
 	var vc := float(ctl.g["autopilot_speed_m_s"])
 	var fetch_need := _fetch_need(to_st, st_to_s, back, vs, vc, margin)
-	while fetch_need > have and vc > ECO_MIN + 1e-6:
+	while fetch_need > have * FETCH_GAS_SHARE and vc > ECO_MIN + 1e-6:
 		vc = maxf(ECO_MIN, vc * 0.8)
 		fetch_need = _fetch_need(to_st, st_to_s, back, vs, vc, margin)
 	var share_need := (leg_dv(d.global_position.distance_to(s.global_position), vs)) * margin

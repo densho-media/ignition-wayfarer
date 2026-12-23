@@ -29,7 +29,7 @@ func setup(o) -> void:
 	left = _panel(Color(0.9, 0.95, 1.0))
 	left.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
 	left.offset_left = 16
-	left.offset_top = 160
+	left.offset_top = 192
 	right = _panel(Color(0.85, 1.0, 0.95))
 	right.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
 	right.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -107,15 +107,17 @@ func refresh() -> void:
 	if WfSession.flight_line() != "":
 		top.text += "\n" + WfSession.flight_line()             # WF-9: the ship flies on while the visitor is outside
 	# ---- astronaut
-	var feed := "drone vessels (docked; reserve isolated)" if ops.docked else ("RC-1 cartridge, then reserve" if ops.cartridge_seated != null else "suit reserve")
+	var feed := "drone vessels (docked; reserve isolated)" if ops.docked else "flight backpack (reserve isolated)" if ops.backpack.worn else ("RC-1 cartridge, then reserve" if ops.cartridge_seated != null else "suit reserve")
 	var lines := ["ASTRONAUT %s" % ("< CONTROL" if ops.active == "suit" else ""), "Status: " + ops.suit_status(), "Feed: " + feed]
 	if ops.docked:
 		lines.append("Dock line N2: %.3f kg usable (%.0f %%)" % [ops.drone_gas.usable(), ops.drone_gas.fraction() * 100.0])
+	elif ops.backpack.worn:
+		lines.append("Backpack N2: %.2f kg usable (%.0f %%)" % [ops.backpack.tank.usable(), ops.backpack.tank.fraction() * 100.0])
 	elif ops.cartridge_seated != null:
 		lines.append("Cartridge N2: %.3f kg usable (%.0f %%)" % [ops.cartridge_seated.tank.usable(), ops.cartridge_seated.tank.fraction() * 100.0])
 	var floor_kg: float = ops.reserve.usable_full() * float(ops.pkg["rules"]["emergency_floor_fraction"])
 	lines.append("Reserve N2: %.3f kg usable (%.0f %%) · emergency floor %.3f kg%s" % [ops.reserve.usable(), ops.reserve.fraction() * 100.0, floor_kg,
-		" · ISOLATED" if ops.docked else ""])
+		" · ISOLATED" if ops.docked or ops.backpack.worn else ""])
 	lines.append("Δv available: %.2f m/s · mass %.1f kg" % [s.dv_left(), s.total_mass()])
 	lines.append("Control: %s%s%s" % ["MANUAL" if ops.suit_ctl.mode == WfEvaControl.Mode.MANUAL else "ASSISTED",
 		" · att hold" if ops.suit_ctl.attitude_hold and ops.suit_ctl.mode == WfEvaControl.Mode.ASSIST else "", " · pos hold" if ops.suit_ctl.hold_pos else ""])
@@ -138,9 +140,9 @@ func refresh() -> void:
 		lines.append("!! THRUSTERS STARVED: no gas in the feed")
 	left.text = "\n".join(lines)
 	# ---- drone
-	var dl := ["%s DRONE" % ("CONTROL >" if ops.active == "drone" else ""), "Mode: " + ("DOCKED" if ops.docked else ops.dops.name()),
+	var dl := ["%s DRONE" % ("CONTROL >" if ops.active == "drone" else ""), "Mode: " + ("DOCKED" if ops.docked else "WAITING AT THE STATION" if ops.drone_parked else ops.dops.name()),
 		"N2: %.3f kg usable (%.0f %%)" % [ops.drone_gas.usable(), ops.drone_gas.fraction() * 100.0]]
-	if not ops.docked:
+	if not ops.docked and not ops.drone_parked:
 		dl.append("Δv available: %.1f m/s · mass %.2f kg" % [d.dv_left(), d.total_mass()])
 		dl.append("Valves: %s (%d live)%s" % ["near-suit set" if d.alloc == ops.a_near else "free flight set", d.alloc.count() - d.alloc.failed.size(),
 			" · %d FAILED" % d.alloc.failed.size() if d.alloc.failed.size() > 0 else ""])
@@ -165,8 +167,15 @@ func refresh() -> void:
 	for m in ops.messages.slice(maxi(0, ops.messages.size() - 3)):
 		w.append(("" if m["ok"] else "✖ ") + m["t"])
 	mid.text = WfKeyText.rich("\n".join(w))
-	card.text = WfKeyText.rich(WfInspection.card(ops) if WfInspection.active() and not ops.scenario.running else ops.scenario.card())
+	card.text = WfKeyText.rich(_card())
 	keys.text = WfKeyText.rich(_keys(), "now")
+
+func _card() -> String:
+	if ops.scenario.running:
+		return ops.scenario.card()
+	if WfInspection.active():
+		return WfInspection.card(ops)
+	return ops.tour.card() if ops.tour.touring else ops.scenario.card()
 
 ## The compact status: who is controlled and the numbers that decide the next move (gas, delta-v, velocity, contact), the drone in
 ## one line. The same quantities as the desktop panels, fewer words.
@@ -181,6 +190,8 @@ func _refresh_compact() -> void:
 	var gas := ""
 	if ops.docked:
 		gas = "dock line %.3f kg (%.0f %%)" % [ops.drone_gas.usable(), ops.drone_gas.fraction() * 100.0]
+	elif ops.backpack.worn:
+		gas = "backpack %.2f kg (%.0f %%)" % [ops.backpack.tank.usable(), ops.backpack.tank.fraction() * 100.0]
 	elif ops.cartridge_seated != null:
 		gas = "cartridge %.3f kg (%.0f %%)" % [ops.cartridge_seated.tank.usable(), ops.cartridge_seated.tank.fraction() * 100.0]
 	else:
@@ -200,6 +211,8 @@ func _refresh_compact() -> void:
 			" · SLIPPING" if s.boots.slipping else ""])
 	if ops.docked:
 		lines.append("Drone docked · N2 %.3f kg" % ops.drone_gas.usable())
+	elif ops.drone_parked:
+		lines.append("Drone waits at the station")
 	else:
 		lines.append("Drone %s · N2 %.3f kg (%.0f %%) · %.1f m away" % [ops.dops.name(), ops.drone_gas.usable(), ops.drone_gas.fraction() * 100.0,
 			d.global_position.distance_to(s.global_position)])
@@ -208,7 +221,7 @@ func _refresh_compact() -> void:
 	if WfSession.flight_line() != "":
 		lines.append(WfSession.flight_line())                   # WF-9: the ship flies on while the visitor is outside
 	left.text = "\n".join(lines)
-	card.text = WfKeyText.rich(WfInspection.card(ops) if WfInspection.active() and not ops.scenario.running else ops.scenario.card())
+	card.text = WfKeyText.rich(_card())
 	left.position.y = card.position.y + card.get_combined_minimum_size().y + 4.0
 	var w := []
 	for k in ["suit", "drone"]:
@@ -248,4 +261,9 @@ func _keys() -> String:
 	t += "\n%s drift/burn · %s operational/training · %s First Flight / free · %s TRAINING RESET · %s checkpoint · %s valve fault · %s back to the walk · right mouse: look" % [
 		k.call("evaops.frame"), k.call("evaops.training"), k.call("evaops.scenario"), k.call("evaops.reset"), k.call("evaops.checkpoint"),
 		k.call("evaops.fault"), k.call("evaops.exit")]
-	return t
+	if ops.backpack.worn:
+		return t.split("\n")[0] + "\n%s fly to the next stop · %s next stop · %s map · %s speed · %s time · %s pointer · %s put the backpack back (station)" % [
+			k.call("evaops.go"), k.call("evaops.next"), k.call("evaops.map"), k.call("evaops.speed"), k.call("evaops.fast"), k.call("evaops.guide"),
+			k.call("evaops.backpack")] + "\n%s grab · %s attitude hold · %s position hold · %s TRAINING RESET · %s back to the walk · right mouse: look" % [
+			k.call("evaops.grab"), k.call("evaops.att_hold"), k.call("evaops.pos_hold"), k.call("evaops.reset"), k.call("evaops.exit")]
+	return t + " · %s ship map · %s flight backpack" % [k.call("evaops.map"), k.call("evaops.backpack")]

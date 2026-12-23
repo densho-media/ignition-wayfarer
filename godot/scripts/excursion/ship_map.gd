@@ -13,7 +13,7 @@ const RING_COLORS := [Color(0.35, 0.80, 0.95), Color(0.75, 0.62, 1.0)]
 const TRUNK_COLOR := Color(0.70, 0.74, 0.80)
 const YOU_COLOR := Color(1.0, 1.0, 1.0)
 
-var host                                  # WfExcursion
+var host                                  # the scene with a `tour` (WfExcursion, WfEvaOps)
 var view := SubViewportContainer.new()
 var sub := SubViewport.new()
 var cam := Camera3D.new()
@@ -65,15 +65,38 @@ func _init(h) -> void:
 	root.add_child(cam)
 	view.gui_input.connect(_on_view_input)
 	_build_static()
-	you.mesh = _sphere(1.2)
+	you.mesh = _sphere(PIN_M * 0.75 * mark_scale())
 	you.material_override = _flat(YOU_COLOR)
 	root.add_child(you)
 	var you_label := _label("You", YOU_COLOR)
-	you_label.position = Vector3(0, 3.0, 0)
+	you_label.position = Vector3(0, 3.0 * mark_scale(), 0)
 	you.add_child(you_label)
 	root.add_child(path_node)
 	_build_pins()
 	_ui()
+
+# ---- what the exterior map changes -----------------------------------------------------------------------------------------------------------
+
+func mark_scale() -> float:
+	return 1.0
+
+func reach_out() -> Vector2:
+	return Vector2(25.0, 400.0)
+
+func names_all() -> bool:
+	return false
+
+func you_are() -> Vector3:
+	return host.actor.global_position
+
+func place_state(cp: Dictionary, way_m: float) -> String:
+	if host.tour.is_done(cp):
+		return "done"
+	return "%d m on the way" % int(round(way_m)) if host.tour._available(cp) else "open after ring B's lap"
+
+func can_guide(i: int) -> bool:
+	var cp: Dictionary = host.tour.checkpoints[i]
+	return not host.tour.is_done(cp) and host.tour._available(cp) and i != host.tour.suggested
 
 # ---- the drawing -----------------------------------------------------------------------------------------------------------------------------
 
@@ -95,7 +118,7 @@ func _label(text: String, c: Color) -> Label3D:
 	var l := Label3D.new()
 	l.text = text
 	l.font_size = 56
-	l.pixel_size = 0.06
+	l.pixel_size = 0.06 * mark_scale()
 	l.outline_size = 10
 	l.modulate = c
 	l.billboard = BaseMaterial3D.BILLBOARD_ENABLED
@@ -133,7 +156,7 @@ func _add_line(pts: Array, r: float, c: Color, closed := false) -> void:
 	root.add_child(mi)
 
 func _build_static() -> void:
-	var t: WfHabitatTour = host.tour
+	var t = host.tour
 	for k in 2:
 		_add_line(t._circuit_points(k), TUBE_M, RING_COLORS[k], true)
 		var access: WfLine = host.lines["ACCESS_" + "AB"[k]]
@@ -151,7 +174,7 @@ func _build_static() -> void:
 	focus = Vector3((xs[0] + xs[1]) * 0.5, 0, 0)
 
 func _build_pins() -> void:
-	var t: WfHabitatTour = host.tour
+	var t = host.tour
 	for i in t.checkpoints.size():
 		var cp: Dictionary = t.checkpoints[i]
 		if cp["kind"] == "lap":
@@ -159,41 +182,42 @@ func _build_pins() -> void:
 		var node := Node3D.new()
 		node.position = cp["p"]
 		var sphere := MeshInstance3D.new()
-		sphere.mesh = _sphere(PIN_M)
+		sphere.mesh = _sphere(PIN_M * mark_scale())
 		sphere.material_override = _flat(WfHabitatTour.COLOR_OPEN)
 		node.add_child(sphere)
 		var l := _label(str(cp["title"]), WfHabitatTour.COLOR_OPEN)
-		l.position = Vector3(0, PIN_M + 2.2, 0)
+		l.position = Vector3(0, (PIN_M + 2.2) * mark_scale(), 0)
 		l.font_size = 44
 		node.add_child(l)
 		root.add_child(node)
 		pins.append({"i": i, "node": node, "sphere": sphere, "label": l})
 
 func _paint_pins() -> void:
-	var t: WfHabitatTour = host.tour
+	var t = host.tour
 	for pin in pins:
 		var cp: Dictionary = t.checkpoints[pin["i"]]
 		var c := WfHabitatTour.COLOR_DONE if t.is_done(cp) else (WfHabitatTour.COLOR_NEXT if pin["i"] == (selected if selected >= 0 else t.suggested) else WfHabitatTour.COLOR_OPEN)
 		(pin["sphere"] as MeshInstance3D).material_override = _flat(c)
 		(pin["label"] as Label3D).modulate = c
 		(pin["label"] as Label3D).text = ("%s ✓" % cp["title"]) if t.is_done(cp) else str(cp["title"])
-		(pin["label"] as Label3D).visible = c == WfHabitatTour.COLOR_NEXT
+		(pin["label"] as Label3D).visible = c == WfHabitatTour.COLOR_NEXT or names_all()
 
 func _update_path() -> void:
-	var t: WfHabitatTour = host.tour
-	var i := selected if selected >= 0 else t.suggested
-	if t.complete() or i < 0:
+	var t = host.tour
+	var i: int = selected if selected >= 0 else t.suggested
+	var finished: bool = t.complete() and selected < 0
+	if finished or i < 0:
 		path_node.mesh = null
-		caption.text = t.summary() if t.complete() else ""
+		caption.text = t.summary() if finished else ""
 		go.visible = false
 		return
 	var cp: Dictionary = t.checkpoints[i]
-	var pts := t.path_to(cp)
-	path_node.mesh = _tube(pts, PATH_M) if pts.size() >= 2 else null
+	var pts: Array = t.path_to(cp)
+	path_node.mesh = _tube(pts, PATH_M * mark_scale()) if pts.size() >= 2 else null
 	path_node.material_override = _flat(WfHabitatTour.COLOR_NEXT)
-	var state := "done" if t.is_done(cp) else ("open after ring B's lap" if not t._available(cp) else "%d m on the way" % int(round(WfHabitatTour.path_length(pts))))
+	var state := place_state(cp, WfHabitatTour.path_length(pts))
 	caption.text = "%s%s · %s" % [cp["title"], (" · " + str(cp["caption"])) if str(cp["caption"]) != "" else "", state]
-	go.visible = not t.is_done(cp) and t._available(cp) and i != t.suggested
+	go.visible = can_guide(i)
 
 # ---- open, close, camera ---------------------------------------------------------------------------------------------------------------------
 
@@ -212,7 +236,7 @@ func close_map() -> void:
 func _process(dt: float) -> void:
 	if not visible:
 		return
-	you.position = host.actor.global_position
+	you.position = you_are()
 	_path_t += dt
 	if _path_t > 0.5:
 		_path_t = 0.0
@@ -235,14 +259,14 @@ func _on_view_input(e: InputEvent) -> void:
 			_pinch[e.index] = e.position
 			var after := (_pinch[keys[0]] as Vector2).distance_to(_pinch[keys[1]])
 			if after > 1.0:
-				dist = clampf(dist * before / after, 25.0, 400.0)
+				dist = clampf(dist * before / after, reach_out().x, reach_out().y)
 			return
 		_pinch[e.index] = e.position
 	if e is InputEventMouseButton:
 		if e.button_index == MOUSE_BUTTON_WHEEL_UP and e.pressed:
-			dist = clampf(dist * 0.9, 25.0, 400.0)
+			dist = clampf(dist * 0.9, reach_out().x, reach_out().y)
 		elif e.button_index == MOUSE_BUTTON_WHEEL_DOWN and e.pressed:
-			dist = clampf(dist / 0.9, 25.0, 400.0)
+			dist = clampf(dist / 0.9, reach_out().x, reach_out().y)
 		elif e.button_index == MOUSE_BUTTON_LEFT:
 			if e.pressed:
 				_drag_from = e.position

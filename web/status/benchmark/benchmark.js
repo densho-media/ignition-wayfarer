@@ -14,7 +14,7 @@
   const EXPERIENCES = {
     firstlook: { name: 'First Look', page: 'explore/' },
     interior: { name: 'Walk', hash: '#interior' },
-    exterior: { name: 'EVA', hash: '#exterior' },
+    exterior: { name: 'EVA', hash: '#exterior-walkway' },
     helm: { name: 'Helm', hash: '#helm' },
   };
 

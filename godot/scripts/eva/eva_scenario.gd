@@ -9,18 +9,19 @@ var running := false
 var stage := 0
 var done_flags := {}
 var gas0 := 0.0
+var rescues_before := 0
 var t_stage := 0.0
 var finished := false
 
 const STAGES := [
-	{"title": "1 PREPARATION", "goal": "You are at the EVA hatch, holding the rail. The drone is docked on your back: docked, the pair flies on its gas and the suit reserve is isolated. Read both gas panels, then press %s."},
-	{"title": "2 SURFACE", "goal": "Clip your tether (%s) and move hand over hand along the rail: release (%s), drift a little with a light thrust or push, and grip the next anchor. Reach the forward hold."},
-	{"title": "3 FREE FLIGHT", "goal": "Push off or thrust towards the Bow Shield's aft face, brake (%s, assisted) and grip a Bow Shield panel fixture. Whatever speed you build you must take off again with gas."},
+	{"title": "1 PREPARATION", "goal": "You are just outside the EVA hatch, holding the rail. The drone is docked on your back: docked, the pair flies on its gas and the suit reserve is isolated. Read both gas panels, then press %s."},
+	{"title": "2 SURFACE", "goal": "Clip your tether (%s) and move hand over hand along the rail: release (%s), drift a little with a light thrust or push, and grip the next anchor. Reach the anchor %s."},
+	{"title": "3 FREE FLIGHT", "goal": "Push off or thrust to the work site, the yellow fixtures on the tank beside the hatch, brake (%s, assisted) and grip one. Whatever speed you build you must take off again with gas."},
 	{"title": "4 DRONE DEPLOYMENT", "goal": "Release the drone (%s): its tongue spring pushes it off your back. Your own 16 nozzles and reserve take over."},
-	{"title": "5 DRONE FLIGHT", "goal": "Take the drone (%s), fly to a Bow Shield fixture and inspect it: sensor nose on it within 2.5 m, then %s."},
+	{"title": "5 DRONE FLIGHT", "goal": "Take the drone (%s), fly to another fixture on the tank and inspect it: sensor nose on it within 2.5 m, then %s."},
 	{"title": "6 PROPELLANT", "goal": "Bring the drone back to within 3 m of the astronaut and stop relative to it, on less than 0.20 kg of gas for this stage. Every metre per second you build you pay for twice."},
 	{"title": "7 RESUPPLY", "goal": "TRAINING: the suit reserve has been vented to its emergency level. Ask the drone for nitrogen (%s), or fly it yourself: arms (%s), take an RC-1 at the station rack (%s), bring it behind the astronaut and seat it (%s)."},
-	{"title": "8 RETURN", "goal": "Return to the EVA hatch. Stow the cartridge at the rack (%s) if one is seated, dock the drone (%s) and grip the hatch hold (%s)."},
+	{"title": "8 RETURN", "goal": "Return to the EVA hatch. Stow the cartridge at the rack (%s) if one is seated, dock the drone (%s) and grip the rail there (%s)."},
 ]
 
 func _init(o) -> void:
@@ -45,7 +46,7 @@ func card() -> String:
 	var g: String = s["goal"]
 	match stage:
 		0: g = g % k.call("evaops.interact")
-		1: g = g % [k.call("evaops.tether"), k.call("evaops.grab")]
+		1: g = g % [k.call("evaops.tether"), k.call("evaops.grab"), _surface_goal()]
 		2: g = g % k.call("evaops.brake")
 		3: g = g % k.call("evaops.dock")
 		4: g = g % [k.call("evaops.drone"), k.call("evaops.interact")]
@@ -53,6 +54,9 @@ func card() -> String:
 		6: g = g % [k.call("evaops.help"), k.call("evaops.arms"), k.call("evaops.gripper"), k.call("evaops.interact")]
 		7: g = g % [k.call("evaops.interact"), k.call("evaops.dock"), k.call("evaops.grab")]
 	return "EVA — FIRST FLIGHT · %s\n%s" % [s["title"], g]
+
+func _surface_goal() -> String:
+	return ops.pkg["first_flight"]["surface_goal"]
 
 func event(ev: String) -> void:
 	if not running:
@@ -66,6 +70,7 @@ func _next() -> void:
 	t_stage = 0.0
 	done_flags = {}
 	gas0 = ops.drone_gas.n2_kg
+	rescues_before = ops.rescues
 	if stage >= STAGES.size():
 		running = false
 		finished = true
@@ -89,11 +94,10 @@ func step(dt: float) -> void:
 			if done_flags.has("ack"):
 				_next()
 		1:
-			var fh: Vector3 = WfEvaPkg.v(ops.pkg["ship"]["route"]["holds"]["forward_hold"]["p"])
-			if done_flags.has("tether") and s.held and (ops.hold_id.begins_with("ANC_FORWARD") or ops.hold_id == "HOLD_FORWARD_HOLD") and s.global_position.distance_to(fh) < 2.0:
+			if done_flags.has("tether") and s.held and ops.hold_id == _surface_goal():
 				_next()
 		2:
-			if s.held and ops.hold_id.begins_with("BROW_FIX"):
+			if s.held and ops._holds_fixture():
 				_next()
 		3:
 			if not ops.docked and d.global_position.distance_to(s.global_position) > 1.0:
@@ -109,9 +113,8 @@ func step(dt: float) -> void:
 					done_flags["over"] = true
 					ops.say("Stage 6 used %.3f kg of drone gas (limit 0.20): fly it again slower (F6 checkpoint), or carry on in free mode." % (gas0 - ops.drone_gas.n2_kg), false)
 		6:
-			if ops.rescues > 0 or (done_flags.has("seated") and ops.suit_dv_available() > 0.5):
+			if ops.rescues > rescues_before or (done_flags.has("seated") and ops.suit_dv_available() > 0.5):
 				_next()
 		7:
-			var hatch: Vector3 = WfEvaPkg.v(ops.pkg["ship"]["route"]["holds"]["airlock"]["p"])
-			if ops.docked and s.held and s.global_position.distance_to(hatch) < 2.0:
+			if ops.docked and s.held and s.global_position.distance_to(ops.world.exit_hold["p"]) < 2.0:
 				_next()

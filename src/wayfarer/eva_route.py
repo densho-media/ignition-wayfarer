@@ -43,20 +43,29 @@ def body_radius(s, x):
     return layout.spine_radius_at(s, x)
 
 
-def collider(s, x0=126.25, x1=140.25, step=0.25):
-    """PROTOTYPE collision proxy of the stationary body for the Godot EVA drift: its outer radius sampled along X from `body_radius`
-    (the shared hull formulas, never the visual mesh), plus the interval starts where the radius jumps, and the Airlock_EVA fitting as a
-    cylinder. Axis +X, radius about the ship axis. Nothing here is a released collision surface."""
-    xs = {round(x0+i*step, 4) for i in range(int(round((x1-x0)/step))+1)}
-    jumps = []
-    for _, a, b in hull_geometry.intervals(s):
-        for x in (a, b):
-            if x0 <= x <= x1:
-                xs.add(round(x, 4)); jumps.append(round(x, 4))
+def _breakpoints(samples, tolerance_m=1e-4):
+    """The profile with every sample dropped that lies on the straight line between its kept neighbours."""
+    kept = samples[:1]
+    for here, after in zip(samples[1:], samples[2:]):
+        before = kept[-1]; t = (here[0]-before[0])/(after[0]-before[0])
+        if abs(before[1]+(after[1]-before[1])*t-here[1]) > tolerance_m:
+            kept.append(here)
+    return kept+samples[-1:]
+
+
+def collider(s, step=0.25):
+    """PROTOTYPE collision proxy of the whole stationary body for the Godot EVA drift: its outer radius along X from `body_radius` (the
+    shared hull formulas, never the visual mesh) as breakpoints, plus the interval ends where the radius jumps, and the Airlock_EVA fitting
+    as a cylinder. Axis +X, radius about the ship axis. Nothing here is a released collision surface."""
+    intervals = hull_geometry.intervals(s); jumps = sorted(round(x, 4) for _, a, b in intervals for x in (a, b))
+    x0, x1 = jumps[0], jumps[-1]
+    inside = {round(x0+i*step, 4) for i in range(int((x1-x0)/step)+1)}
+    beside_jumps = {round(x+d, 4) for x in jumps[1:-1] for d in (-0.001, 0.001)}
+    samples = [[x, round(body_radius(s, x), 4)] for x in sorted(inside | beside_jumps | {x0, x1})]
+    samples[-1][1] = round(hull_geometry.radius_at(s, x1), 4)
     fit = next(f for f in hull_geometry.service_fittings(s) if f['name'] == 'Airlock_EVA')
     return dict(status='PROTOTYPE collision proxy from the shared hull formulas (not the visual mesh)', axis='+X, radius about the ship axis',
-                x0=x0, x1=x1, step_m=step, jump_x=sorted(jumps),
-                samples=[[x, round(body_radius(s, x), 4)] for x in sorted(xs)],
+                x0=x0, x1=x1, step_m=step, jump_x=jumps, samples=_breakpoints(samples),
                 fitting=dict(name=fit['name'], x=round(fit['x'], 4), theta_deg=round(math.degrees(fit['theta']), 3), radius_m=fit['radius'],
                              r_inner=fit['r0'], r_outer=fit['r1'], status='PROTOTYPE fitting cylinder (SP-11 lock size OPEN, 14!6)'))
 

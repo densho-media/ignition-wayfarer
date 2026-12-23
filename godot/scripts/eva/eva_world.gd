@@ -6,10 +6,12 @@ extends Node3D
 
 const LAYER_WORLD := 1
 const SEG := 64
+const FIXTURES := ["brow_fixture", "work_fixture"]
 
 var pkg: Dictionary
 var face_prof: Array = []           # [r, x_face, x_skin_aft]
 var holds: Array = []               # {id, p: Vector3, kind, label}
+var exit_hold := {}                # the rail anchor just forward of the hatch's frame: where every spacewalk starts and ends
 var hazards: Array = []
 var station := {}                   # rack: p, cartridges left; socket p
 var hatch := Vector3.ZERO
@@ -19,6 +21,7 @@ var _mat_rail: StandardMaterial3D
 var _mat_hold: StandardMaterial3D
 var show_surfaces := false          # no ship GLB in the package: draw the colliders themselves (grey proxies) so there is something to see
 var _mat_proxy: StandardMaterial3D
+var revolved := {}                 # the hull and Bow Shield surfaces built here, name -> triangles (the exterior map draws them)
 
 func build(p: Dictionary) -> void:
 	pkg = p
@@ -82,6 +85,7 @@ func build(p: Dictionary) -> void:
 			mi.transform = cs.transform
 			tr.add_child(mi)
 	add_child(tr)
+	_ship_solids(sh["solids"])
 	# ---- the Dust Lance (keep-out, but solid)
 	var L_: Dictionary = s["lance"]
 	_static("DUST_LANCE", _lathe_x([Vector2(float(L_["x0"]), float(L_["r0"])), Vector2(float(L_["x1"]), float(L_["r1"]))], true))
@@ -123,9 +127,14 @@ func build(p: Dictionary) -> void:
 			"label": {"airlock": "EVA hatch handhold", "rail_mid": "Rail handhold (mid)", "aft_hold": "Aft rail handhold", "forward_hold": "Forward rail handhold"}.get(k, k)})
 	for i in s["fixtures"].size():
 		holds.append({"id": "BROW_FIX_%03d" % i, "p": WfEvaPkg.v(s["fixtures"][i]), "kind": "brow_fixture",
-			"label": "Bow Shield panel fixture %d (aft face)" % i})
+			"label": "Bow Shield panel fixture %d (aft face)" % i, "n": Vector3.LEFT})
+	var site: Dictionary = pkg["work_site"]
+	for i in site["fixtures"].size():
+		holds.append({"id": "WORK_FIX_%02d" % i, "p": WfEvaPkg.v(site["fixtures"][i]["p"]), "n": WfEvaPkg.v(site["fixtures"][i]["n"]),
+			"kind": "work_fixture", "label": "Work fixture %d on the tank beside the hatch" % (i + 1)})
 	for h in holds:
-		_marker(h["p"], 0.05 if h["kind"] == "brow_fixture" else 0.07)
+		_marker(h["p"], {"brow_fixture": 0.05, "work_fixture": 0.1}.get(h["kind"], 0.07))
+	exit_hold = hold_by_id(pkg["exit"]["hold"])
 	# ---- the EVA equipment station beside the hatch: cartridge rack and drone service socket
 	var st: Dictionary = pkg["station"]
 	var off := WfEvaPkg.v(st["offset_from_hatch_m"])
@@ -154,6 +163,16 @@ func build(p: Dictionary) -> void:
 	hazards = pkg["hazards"]
 	if pkg.has("mag_boots"):
 		_walkway(pkg["mag_boots"])
+
+func _ship_solids(solids: Dictionary) -> void:
+	for part in WfEvaSolids.parts(solids):
+		var b := WfEvaSolids.body(solids, part, LAYER_WORLD)
+		if show_surfaces:
+			var mi := MeshInstance3D.new()
+			mi.mesh = WfEvaSolids.mesh(WfEvaSolids.faces(solids, part))
+			mi.material_override = _proxy_mat()
+			b.add_child(mi)
+		add_child(b)
 
 ## LOCO-002: the magnetic-boot walkway (PROTOTYPE training plate on the hull collar; data/eva_ops.toml [mag_boots]). For a point:
 ## on (inside the plate's x and angle range), n (the plate's outward normal there) and gap (radial distance above the plate face, m).
@@ -270,6 +289,12 @@ func _hz_dist(h: Dictionary, p: Vector3, operational: bool) -> float:
 	return INF
 
 ## The nearest hold within `reach` of p, or {}.
+func hold_by_id(id: String) -> Dictionary:
+	for h in holds:
+		if h["id"] == id:
+			return h
+	return {}
+
 func hold_near(p: Vector3, reach: float) -> Dictionary:
 	var best := {}
 	var bd := reach
@@ -284,6 +309,7 @@ func hold_near(p: Vector3, reach: float) -> Dictionary:
 func _static(nm: String, faces: PackedVector3Array) -> void:
 	var b := StaticBody3D.new()
 	b.name = nm
+	revolved[nm] = faces
 	b.collision_layer = LAYER_WORLD
 	b.collision_mask = 0
 	var cs := CollisionShape3D.new()

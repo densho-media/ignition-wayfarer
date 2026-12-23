@@ -14,9 +14,7 @@ const LABELS := {"select": "select the inspection at the work station", "suit": 
 	"recover": "recover the drone onto the suit", "reenter": "re-enter at the airlock"}
 const AIRLOCK_OPENING := "Crew_Connector_Airlock_EVA"   # the trunk's EVA airlock connector (rig dynamics.stages.trunk.openings)
 const AIRLOCK_REACH_X_M := 3.5      # PROTOTYPE: the suit rack is worked from the trunk node, within this distance along the trunk
-const STANDOFF_M := 1.6             # the drone observes from the protected aft side, this far aft of the fixture (eva_check's stand-off)
-const COMPONENT_PREFIX := "Brow_Panel_Fixtures"   # the exported fixture sets on the Brow's aft face (manifest component IDs)
-const PATH_CLEAR_M := 0.6           # the straight drone leg from the hatch must pass the Brow truss members by this much
+const STANDOFF_M := 1.6             # the drone observes from this far off the fixture (eva_check's stand-off)
 
 static func state() -> Dictionary:
 	return WfSession.inspection
@@ -61,34 +59,21 @@ static func set_flag(k: String, v) -> void:
 	WfSession.inspection = st
 	WfSession.publish()
 
-## The task's target: the Brow panel fixture nearest the EVA hatch whose straight drone leg from the hatch to its aft stand-off clears
-## the Brow truss. Pure geometry from the EVA package, the same answer in either perspective. {} without a package.
+## The task's target: the work fixture nearest the exit hold (EVA package work_site), with the drone's stand-off off the tank. Pure geometry
+## from the package, the same answer in either perspective. {} without a package.
 static func pick_target(pkg: Dictionary) -> Dictionary:
 	if pkg.is_empty():
 		return {}
-	var hatch := WfEvaPkg.v(pkg["ship"]["route"]["holds"]["airlock"]["p"])
-	var sh: Dictionary = pkg["ship"]["shield"]
-	var r_m := float(sh.get("truss_member_radius_m", 0.2))
+	var hatch := WfEvaPkg.v(pkg["ship"]["route"]["hatch"])
+	var site: Dictionary = pkg["work_site"]
 	var best := {}
-	var bd := INF
-	for i in sh["fixtures"].size():
-		var p := WfEvaPkg.v(sh["fixtures"][i])
-		var stand := p - Vector3.RIGHT * STANDOFF_M
-		var d := hatch.distance_to(stand)
-		if d >= bd:
-			continue
-		var clear := true
-		for seg in sh["truss_segments"]:
-			var a := WfEvaPkg.v(seg[0])
-			var b := WfEvaPkg.v(seg[1])
-			var cp := Geometry3D.get_closest_points_between_segments(hatch, stand, a, b)
-			if (cp[0] as Vector3).distance_to(cp[1]) < r_m + PATH_CLEAR_M:
-				clear = false
-				break
-		if clear:
-			bd = d
-			best = {"id": "BROW_FIX_%03d" % i, "label": "Bow Shield panel fixture %d (aft face)" % i, "p": [p.x, p.y, p.z],
-				"standoff": [stand.x, stand.y, stand.z], "range_from_hatch_m": snappedf(d, 0.01)}
+	for i in site["fixtures"].size():
+		var p := WfEvaPkg.v(site["fixtures"][i]["p"])
+		var stand := p + WfEvaPkg.v(site["fixtures"][i]["n"]) * STANDOFF_M
+		var range_m := snappedf(hatch.distance_to(stand), 0.01)
+		if best.is_empty() or range_m < best["range_from_hatch_m"]:
+			best = {"id": "WORK_FIX_%02d" % i, "label": "Work fixture %d on propellant tank %s" % [i + 1, site["component"]], "p": [p.x, p.y, p.z],
+				"standoff": [stand.x, stand.y, stand.z], "approach": site["approach"], "component": site["component"], "range_from_hatch_m": range_m}
 	return best
 
 ## Selected at the work station: the target and the time.
@@ -98,7 +83,7 @@ static func select(pkg: Dictionary) -> String:
 		return "No inspection available: the EVA package is missing from this build."
 	WfSession.inspection = {"target": t}
 	mark("select")
-	return "INSPECTION SELECTED at ship time %s: %s, visual check by the drone from the aft side (the Bow Shield is serviced only from aft). Suit up at the EVA airlock at the forward end of the trunk." % [
+	return "INSPECTION SELECTED at ship time %s: %s, a visual check by the drone. Suit up at the EVA airlock at the forward end of the trunk." % [
 		WfSession.clock_text(), t["label"]]
 
 static func target() -> Dictionary:
@@ -136,18 +121,18 @@ static func card(ops) -> String:
 	var head := "INSPECTION %d/%d · %s · ship time %s\n" % [(state().get("steps", {}) as Dictionary).size(), STEPS.size(), t.get("label", ""), WfSession.clock_text()]
 	match next_step():
 		"handoff":
-			return head + "Hand control to the drone (%s), then release it from your back (%s). You stay holding the hatch." % [ops.key("evaops.drone"), ops.key("evaops.dock")]
+			return head + "Hand control to the drone (%s), then release it from your back (%s). You stay holding the rail at the hatch." % [ops.key("evaops.drone"), ops.key("evaops.dock")]
 		"observe":
 			if ops.active != "drone" or ops.docked:
 				return head + "Take the drone (%s), release it (%s) and fly it to the yellow-tagged fixture." % [ops.key("evaops.drone"), ops.key("evaops.dock")]
 			var d: float = ops.drone.global_position.distance_to(tp)
-			return head + "Fly the drone to the fixture's aft side (yellow tag, %.1f m away), nose toward it within 2.5 m, then %s to observe." % [d, ops.key("evaops.interact")]
+			return head + "Fly the drone to the fixture (yellow tag, %.1f m away), nose toward it within 2.5 m, then %s to observe." % [d, ops.key("evaops.interact")]
 		"return":
 			return head + "Observed. Take control back: %s." % ops.key("evaops.astronaut")
 		"recover":
 			return head + "Recover the drone: %s sends it back to dock on your suit." % ops.key("evaops.dock")
 		"reenter":
-			return head + "Drone recovered. Holding the hatch, go back inside: %s." % ops.key("evaops.exit")
+			return head + "Drone recovered. Holding the rail at the hatch, go back inside: %s." % ops.key("evaops.exit")
 	return head
 
 ## The exterior opened: count the egress, mark the target for the eye.
@@ -167,7 +152,7 @@ static func on_exterior(ops) -> void:
 	tag.outline_size = 8
 	tag.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	tag.no_depth_test = true
-	tag.position = WfEvaPkg.v(t["p"]) - Vector3.RIGHT * 0.4
+	tag.position = WfEvaPkg.v(t["p"]).lerp(WfEvaPkg.v(t["standoff"]), 0.25)
 	ops.add_child(tag)
 	ops.say("INSPECTION %s: hand control to the drone (%s) and release it (%s). Ship time %s." % [t["label"], ops.key("evaops.drone"),
 		ops.key("evaops.dock"), WfSession.clock_text()])
@@ -187,7 +172,7 @@ static func step_exterior(ops) -> void:
 			if ops.docked:
 				var g0 := float(state().get("drone_gas_kg_at_release", ops.drone_gas.usable()))
 				mark("recover", {"drone_gas_used_kg": snappedf(g0 - ops.drone_gas.usable(), 0.0001)})
-				ops.say("Drone recovered and docked on your suit. Holding the hatch, go back inside (%s)." % ops.key("evaops.exit"))
+				ops.say("Drone recovered and docked on your suit. Holding the rail at the hatch, go back inside (%s)." % ops.key("evaops.exit"))
 
 ## The drone's Use: true when it was this task's observation (or a refusal for another fixture).
 static func drone_observe(ops, h: Dictionary) -> bool:
@@ -199,14 +184,14 @@ static func drone_observe(ops, h: Dictionary) -> bool:
 		return true
 	var f: Transform3D = ops.drone_frame()
 	var p: Vector3 = h["p"]
-	var comp := WfSession.part_at(p, COMPONENT_PREFIX)
+	var comp := WfSession.part_at(p, str(t["component"]))
 	if comp.is_empty():
 		comp = WfSession.part_at(p)
 	var res := {"target": t["id"], "label": t["label"], "component_id": comp.get("id", ""), "component_node": comp.get("node", ""),
 		"component_assembly": comp.get("assembly", ""), "range_m": snappedf(f.origin.distance_to(p), 0.01),
 		"off_nose_deg": snappedf(rad_to_deg((-f.basis.orthonormalized().z).angle_to((p - f.origin).normalized())), 0.1),
 		"clock_s": snappedf(WfSession.clock_s, 0.01), "ship_time": WfSession.clock_text(),
-		"finding": "post and target flange in view, no visible damage (visual check from the aft side; no load test)"}
+		"finding": "fixture and tank skin in view, no visible damage (visual check; no load test)"}
 	mark("observe", {"result": res})
 	ops.say("OBSERVED %s at %.2f m (%s): %s. Take control back (%s)." % [t["label"], res["range_m"], res["component_id"], res["finding"], ops.key("evaops.astronaut")])
 	return true
@@ -215,7 +200,7 @@ static func drone_observe(ops, h: Dictionary) -> bool:
 static func on_exterior_exit(ops) -> void:
 	if not active() or not done("exit"):
 		return
-	var ready: bool = next_step() == "reenter" and ops.docked and ops.suit.held and ops.hold_id == "HOLD_AIRLOCK"
+	var ready: bool = next_step() == "reenter" and ops.docked and ops.suit.held and ops.hold_id == ops.world.exit_hold["id"]
 	set_flag("reentering", ready)
 
 static func wants_hatch() -> bool:

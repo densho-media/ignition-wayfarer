@@ -1244,6 +1244,8 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
             back = page.wait("document.readyState === 'complete' && !!document.getElementById('go-explore')", 30)
             record_check('start: Back from First look returns to the start page', back, path=page.js('location.pathname'))
 
+            page.send('Page.navigate', {'url': 'about:blank'})
+            page.wait("location.href === 'about:blank'", 30)
             mark = traffic.mark()
             t0 = time.monotonic()
             ready = open_viewer()
@@ -1470,10 +1472,11 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                              requests=sorted({u[len(url):] for u, *_ in reqs}))
                 page.screenshot(out / f'{name}_launcher.png')
 
-            def start(name, ready_line):
+            def start(name, ready_line, button='#start', variant=''):
                 mark = traffic.mark()
                 t0 = time.monotonic()
-                page.click(*page.centre_of('#start'))
+                page.wait(f'!document.querySelector({json.dumps(button)}).disabled', 30)
+                page.click(*page.centre_of(button))
                 running = page.wait("window.wayfarerPlay && ['running', 'failed'].includes(window.wayfarerPlay.state)", 300) and \
                     page.js("window.wayfarerPlay.state") == 'running'
                 seconds = round(time.monotonic() - t0, 1)
@@ -1484,8 +1487,8 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                 other = [t for _, t in lines if t.startswith(('WF_EXCURSION ready', 'WF_EVA_OPS ready')) and not t.startswith(ready_line)]
                 identity = {'experience': page.js('window.wayfarerPlay && window.wayfarerPlay.experience'), 'hash': page.js('location.hash'),
                             'exit': page.js("document.getElementById('exit').getAttribute('href')"), 'title': page.js("document.getElementById('title').textContent")}
-                record_check(f'play: {name} starts the engine and its own scene', running and booted and ready and not other
-                             and identity['experience'] == name and identity['exit'] == f'../{name}/' and identity['hash'] == f'#{name}',
+                record_check(f'play: {name}{variant} starts the engine and its own scene', running and booted and ready and not other
+                             and identity['experience'] == name and identity['exit'] == f'../{name}/' and identity['hash'] == f'#{name}{variant}',
                              seconds=seconds, engine=booted, ready=ready, other_scene=other, **identity, state=page.js('window.wayfarerPlay'))
                 return mark, running, seconds
 
@@ -1592,11 +1595,24 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
             canvases = page.js("document.querySelectorAll('canvas').length")
             record_check('switching: back on the start page with no canvas or engine left', canvases == 0 and not page.js('!!window.Engine'))
 
-            # Explore Exterior (LOCO-002): standing on the magnetic walkway in drift, both boots attached, the Y155 suit model, drone docked,
+            launcher('exterior')
+            mark, running, play_s = start('exterior', 'WF_EVA_OPS ready')
+            if running:
+                flight = page.wait("window.wayfarerEva && window.wayfarerEva.active === 'suit'", 60) and page.js('window.wayfarerEva')
+                page.screenshot(out / 'exterior_flight.png')
+                record_check('play: exterior starts the flight round the ship: backpack worn, holding on, suit model, drone at the station',
+                             bool(flight) and flight.get('start') == 'TOUR' and flight.get('backpack') is True and flight['held']
+                             and flight.get('model') is True and not flight['docked'] and not flight['scenario'], state=flight)
+                metrics['exterior'] = {'interactive_s': play_s, 'start_ms': page.js('window.wayfarerPlay.start_ms'),
+                                       'renderer_rss_mb': rss(chrome.process.pid, 'renderer'), 'renderer': f'{webgl_label(binary)}, 1280x800 CSS px at device pixel ratio {FRAME_BOUND_DESKTOP_RATIO}'}
+                after(mark, 'exterior')
+            leave('exterior')
+
+            # The walkway start (LOCO-002): standing on the magnetic walkway in drift, both boots attached, the Y155 suit model, drone docked,
             # tether clipped. W (the player's Move forward) walks on the boots, 9 (their boots key) releases them, R thrusts away from
             # the plate, X releases the drone, 2 takes it.
             launcher('exterior')
-            mark, running, play_s = start('exterior', 'WF_EVA_OPS ready')
+            mark, running, _ = start('exterior', 'WF_EVA_OPS ready', '[data-start-hash="#exterior-walkway"]', '-walkway')
             if running:
                 # CTRL-001: the move chosen in the walk carries over; turning and the magnetic boots take their suggested keys, nothing is asked.
                 ext = page.wait(f"{CTL} && {CTL}.experience === 'exterior' && {CTL}.state === '' && {CTL}.missing.length === 0", 120) and page.js(CTL)
@@ -1606,7 +1622,7 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                 time.sleep(2)
                 eva0 = page.wait("window.wayfarerEva && window.wayfarerEva.active === 'suit'", 60) and page.js('window.wayfarerEva')
                 boots0 = (eva0 or {}).get('boots') or {}
-                record_check('play: exterior starts on the magnetic walkway: both boots attached, suit model, drone docked, tether clipped',
+                record_check('play: the walkway start stands on the magnetic walkway: both boots attached, suit model, drone docked, tether clipped',
                              bool(eva0) and eva0.get('start') == 'WALKWAY' and boots0.get('attached') == 2 and eva0.get('model') is True
                              and eva0['docked'] and eva0.get('tether') and not eva0['held'] and not eva0['scenario'], state=eva0)
                 # The state record comes once a game second, and a software-rendered runner plays game time at a fraction of real time
@@ -1631,8 +1647,6 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                 record_check('play: exterior: the astronaut walks on the boots, releases them, thrusts off, releases the drone and hands it control',
                              walking and released and lifted and undocked and drone, walking=walking, released=released, lifted=lifted,
                              undocked=undocked, drone=drone, mag_walk=mag_walk, state=page.js('window.wayfarerEva'))
-                metrics['exterior'] = {'interactive_s': play_s, 'start_ms': page.js('window.wayfarerPlay.start_ms'),
-                                       'renderer_rss_mb': rss(chrome.process.pid, 'renderer'), 'renderer': f'{webgl_label(binary)}, 1280x800 CSS px at device pixel ratio {FRAME_BOUND_DESKTOP_RATIO}'}
                 after(mark, 'exterior')
             leave('exterior')
             canvases = page.js("document.querySelectorAll('canvas').length")

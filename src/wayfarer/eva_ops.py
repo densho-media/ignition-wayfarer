@@ -22,7 +22,9 @@ import sys
 import tomllib
 
 import eva_route
+import eva_ship
 import eva_system as ev
+import eva_tour
 import forward_shield
 import spec
 
@@ -120,6 +122,61 @@ def tables(suit, drone, dock):
                           feed='dock line first (drone or RC-1 cartridge, check valves), then the reserve'))
 
 
+def backpack(c, suit):
+    """The MMU-class flight backpack (data/eva_ops.toml [backpack]) as worn: its 24 nozzles (three at each of eight corners, as on NASA's MMU),
+    the mass centre and inertia of the pair, and the pair's allocation. Suit body frame; positions from the pair's mass centre."""
+    n2 = c['tanks']*c['tank_n2_kg']; usable = n2*ev.P['usable_fraction']; dry = c['loaded_kg']-n2; w, h, d = c['size_m']
+    suit_kg = suit['dry_kg']+suit['reserve']['n2_kg']; from_suit = sub(c['centre_suit_m'], suit['com_suit_frame'])
+    com = [v*c['loaded_kg']/(suit_kg+c['loaded_kg']) for v in from_suit]; centre = sub(from_suit, com); nozzles = []
+    for sx in (1, -1):
+        for sy in (1, -1):
+            for sz in (1, -1):
+                corner = [round(centre[0]+sx*w/2, 5), round(centre[1]+sy*h/2, 5), round(centre[2]+sz*d/2, 5)]
+                for axis, exhaust in (('X', [sx, 0, 0]), ('Y', [0, sy, 0]), ('Z', [0, 0, sz])):
+                    nozzles.append(dict(name=f"MMU_{'LR'[sx < 0]}{'UD'[sy < 0]}{'FA'[sz < 0]}_{axis}", p=corner, e=exhaust))
+    offset2 = lambda m, r: [m*(r[1]**2+r[2]**2), m*(r[0]**2+r[2]**2), m*(r[0]**2+r[1]**2)]
+    inertia = [round(sum(k), 4) for k in zip(suit['inertia_kg_m2'], offset2(suit_kg, com), box_inertia(c['loaded_kg'], (w, h, d)), offset2(c['loaded_kg'], centre))]
+    dv_m_s = dv(suit_kg+c['loaded_kg'], usable, ev.P['isp_s']*ev.G0)
+    return dict(id=c['id'], status=c['status'], size_m=c['size_m'], centre_suit_m=c['centre_suit_m'], dry_kg=round(dry, 3),
+                gas=dict(n2_kg=n2, usable_kg=round(usable, 4), feed_pa=c['feed_pa'], tanks=c['tanks']), com_from_suit_com=[round(v, 5) for v in com],
+                inertia_kg_m2=inertia, inertia_status='PROTOTYPE estimate: uniform boxes for the suited crew and the backpack, about their common mass centre',
+                worn_kg=round(suit_kg+c['loaded_kg'], 3), dv_m_s=round(dv_m_s, 3), nozzle_layout=nozzles,
+                allocation=dict(nozzles=[n['name'] for n in nozzles], axes=alloc_table(nozzles, c['thrust_n'], (0.0, 0.0, 0.0)), thrust_n=c['thrust_n']))
+
+
+def solids(s):
+    """The ship's solid parts (eva_ship.py) in Godot axes, one line each: tubes as `ax ay az bx by bz radius`."""
+    parts = eva_ship.solids(s); tubes = {}
+    for p in parts:
+        if p['kind'] in ('capsule', 'cylinder'):
+            tubes.setdefault(p['part'], {}).setdefault(p['kind'], []).append(' '.join(f'{v:.2f}' for v in (*g(p['a']), *g(p['b']), p['radius_m'])))
+    discs = [dict(id=p['id'], part=p['part'], x=[round(p['x0'], 3), round(p['x1'], 3)], r=[round(p['r0'], 3), round(p['r1'], 3)], rotor=p['rotor'])
+             for p in parts if p['kind'] == 'disc']
+    boxes = [dict(id=p['id'], part=p['part'], centre=g(p['centre']), axes=[g(a) for a in p['axes']], size=[round(v, 3) for v in p['size']])
+             for p in parts if p['kind'] == 'box']
+    return dict(status='PROTOTYPE collision proxies from the shared formulas (src/wayfarer/eva_ship.py), never the visual mesh', tubes=tubes, discs=discs, boxes=boxes)
+
+
+def tour(s, c, exit_dx):
+    """The flight round the ship: stops, flight lanes and speeds (src/wayfarer/eva_tour.py), Godot axes."""
+    net, _ = eva_tour.network(s, c, exit_dx)
+    return dict(status='PROTOTYPE training flight; FLIGHT_EVA stays HOLD', speeds_m_s=c['speeds_m_s'], start_speed=c['start_speed'], fast_forward=c['fast_forward'],
+                reach_m=c['reach_m'], path_clearance_m=c['path_clearance_m'], exit_clearance_m=c['exit_clearance_m'],
+                stops=[dict(id=q['id'], title=q['title'], caption=q['caption'], node=net['stop_node'][q['id']], p=g(net['nodes'][net['stop_node'][q['id']]]), look=g(q['look']))
+                       for q in eva_tour.stops(s, c)],
+                nodes=[' '.join(f'{v:.2f}' for v in g(p)) for p in net['nodes']], edges=[f'{i} {j}' for i, j in net['edges']])
+
+
+def anchor_at(route, from_hatch_m):
+    return min(route['anchors'], key=lambda a: abs(a['x']-route['hatch'][0]-from_hatch_m))['id']
+
+
+def work_site(s, c):
+    site = eva_tour.work_site(s, c)
+    return dict(status='PROTOTYPE training fixtures, drawn by the runtime only', component=c['tank'], approach=g(site['approach']),
+                fixtures=[dict(p=g(p), n=g(n)) for p, n in site['fixtures']])
+
+
 def ship(s):
     """Brow, truss, body and hull route in Godot axes from the shared formulas."""
     st = forward_shield.stations(s); p = forward_shield.prototype(s); R = st['shield_r']
@@ -155,7 +212,7 @@ def ship(s):
                 route=route)
 
 
-def hazards(rig, sh, route):
+def hazards(rig, sh, route, s):
     """Keep-out volumes (Godot axes): from the rig proxies and anchors and the route's ring sweep. Warning-and-recovery only."""
     A = {a['name']: a for a in rig['anchors']}; out = []
     for p in rig['proxies']:
@@ -165,6 +222,10 @@ def hazards(rig, sh, route):
             w = [a['position_m'][i]+c[0]*a['axis'][i]+c[1]*a['side'][i]+c[2]*a['up'][i] for i in range(3)]
             out.append(dict(id=n.replace('WF_SIMPROXY_', ''), kind='box', centre=g(w), axis=g(a['axis']), side=g(a['side']), up=g(a['up']),
                             size=p['size_m'], label='Radiator blade: hot surface, do not approach'))
+    for b in eva_ship.blades(s):
+        if b['id'].startswith('Radiator_Zone'):
+            out.append(dict(id=b['id'].upper(), kind='box', centre=g(b['centre']), axis=g(b['axes'][0]), side=g(b['axes'][1]), up=g(b['axes'][2]), size=b['size'],
+                            label='Radiator plate: warm surface, do not approach'))
     rs = route['ring_sweep']
     out.append(dict(id='RING_SWEEP', kind='annulus', x0=rs['x0'], x1=rs['x1'], r_in=6.5, r_out=rs['r_outer'],
                     label='Habitat rings: rotating structure, keep out'))
@@ -181,18 +242,21 @@ def hazards(rig, sh, route):
     return out
 
 
-def mag_boots(m, route, root=ROOT):
+def mag_boots(m, route, s, root=ROOT):
     """LOCO-002: the magnetic-boot walkway and limits (data/eva_ops.toml [mag_boots]) with the gait the suit clips were made with
     (data/eva_suit.toml [mag_gait]). Godot angles: a point at radius r and angle phi about +X is (x, r cos phi, r sin phi); the walkway lies
-    at the rail line's angle minus the offsets (away from the hatch side)."""
-    up = route['rail_up']; phi_rail = math.atan2(up[2], up[1])
+    at the rail line's angle minus the offsets (away from the hatch side), its length measured from the hatch."""
+    up = route['rail_up']; phi_rail = math.atan2(up[2], up[1]); hatch_x = route['hatch'][0]
     gait = tomllib.loads((root/'data/eva_suit.toml').read_text())['mag_gait']
     lo, hi = (phi_rail-math.radians(d) for d in m['walkway_offset_deg'])
     phi_s = phi_rail-math.radians(m['start_offset_deg'])
-    anchor = min(route['anchors'], key=lambda a: abs(a['x']-m['start_x_m']))
-    return dict({k: v for k, v in m.items() if k not in ('walkway_offset_deg', 'start_offset_deg')},
+    x0, x1 = (round(hatch_x+d, 3) for d in m['walkway_from_hatch_m']); start_x = round(hatch_x+m['start_from_hatch_m'], 3)
+    anchor = min(route['anchors'], key=lambda a: abs(a['x']-start_x))
+    placement = ('walkway_from_hatch_m', 'walkway_offset_deg', 'start_from_hatch_m', 'start_offset_deg')
+    return dict({k: v for k, v in m.items() if k not in placement}, walkway_x_m=[x0, x1], start_x_m=start_x,
                 walkway_phi_rad=[round(min(lo, hi), 6), round(max(lo, hi), 6)], start_phi_rad=round(phi_s, 6),
-                surface_r_m=max(r for x, r in route['collider']['samples'] if m['walkway_x_m'][0]-0.3 <= x <= m['walkway_x_m'][1]+0.3), tether_anchor=anchor['id'], gait=dict(gait, source='data/eva_suit.toml [mag_gait]'),
+                surface_r_m=round(max(eva_route.body_radius(s, x0+(x1-x0)*k/40) for k in range(41)), 4), tether_anchor=anchor['id'],
+                gait=dict(gait, source='data/eva_suit.toml [mag_gait]'),
                 note='PROTOTYPE mechanism; FLIGHT_EVA HOLD. The plate is drawn by the runtime only; the engineering model is unchanged.')
 
 
@@ -207,14 +271,17 @@ def build(root=ROOT, layout_path=LAYOUT):
         modes[k] = dict(m, accel_g=a_g, source=('wf_sim_rig.json dynamics.modes.'+m['rig_mode']) if 'rig_mode' in m else 'eva_drone.toml gas.burn_g')
     return dict(contract='wf_eva_ops v1', status='PROTOTYPE / TRAINING SIMULATION', generated_by='src/wayfarer/eva_ops.py',
                 sources=['data/eva_suit.toml', 'data/eva_drone.toml', 'src/wayfarer/eva_system.py', 'references/p1_eva_system.json runtime_layout',
-                         'src/wayfarer/forward_shield.py', 'src/wayfarer/eva_route.py', 'data/simulations/wf_sim_rig.json', 'data/eva_ops.toml'],
+                         'src/wayfarer/forward_shield.py', 'src/wayfarer/eva_route.py', 'src/wayfarer/eva_ship.py', 'src/wayfarer/eva_tour.py',
+                         'data/simulations/wf_sim_rig.json', 'data/eva_ops.toml'],
                 gas=dict(isp_s=ev.P['isp_s'], g0=ev.G0, ve_m_s=round(ev.P['isp_s']*ev.G0, 4), tank_pressure_pa=ev.P['tank_pressure_pa'],
                          usable_fraction=ev.P['usable_fraction'], n2_density_kg_m3=b['n2_density_kg_m3']),
                 suit=suit, drone=drone, dock=dock, allocation=alloc, cartridge=cartridge(ops['cartridge']), station=ops['station'], modes=modes,
-                rules=ops['rules'], assist=ops['assist'], mag_boots=mag_boots(ops['mag_boots'], sh['route'], root),
+                rules=ops['rules'], assist=ops['assist'], mag_boots=mag_boots(ops['mag_boots'], sh['route'], s, root),
+                backpack=backpack(ops['backpack'], suit), tour=tour(s, ops['tour'], ops['exit']['hold_from_hatch_m']), exit=dict(hold=anchor_at(sh['route'], ops['exit']['hold_from_hatch_m'])),
+                first_flight=dict(surface_goal=anchor_at(sh['route'], ops['first_flight']['surface_goal_from_hatch_m'])), work_site=work_site(s, ops['work_site']),
                 budget={k: b[k] for k in ('drone_wet_kg', 'suited_crew_wet_kg', 'docked_kg', 'dv_drone_alone_m_s', 'dv_docked_drone_gas_m_s',
                                           'dv_suit_reserve_alone_m_s', 'total_impulse_drone_ns', 'total_impulse_reserve_ns')},
-                ship=sh, hazards=hazards(rig, sh, sh['route']), standard_gravity_m_s2=rig['dynamics']['standard_gravity_m_s2'])
+                ship=dict(sh, solids=solids(s)), hazards=hazards(rig, sh, sh['route'], s), standard_gravity_m_s2=rig['dynamics']['standard_gravity_m_s2'])
 
 
 def dv(m0, mp, ve):

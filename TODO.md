@@ -788,10 +788,11 @@ candidates of all nine classes are separate accessory assets (docs/ACCESSORIES.m
   person completes both excursions in the desktop and web builds.
 
 - [ ] **J07 — Guided tours and the 3-D map in both experiences (owner brief 2026-12-22; plan Doc "Wayfarer experiences: EVA flight,
-  habitat walk and 3D map").** Built: the Habitat Tour and the ship map in the walk (`#interior-tour`, docs/LOCOMOTION.md). Left: the
-  owner's hands-on tour on desktop and phone (the default interior start since 2026-12-23, owner); the exterior phases (whole-ship
-  flight space round all 301.5 m, flight feel, the MMU-class backpack chosen 2026-12-22 as PROTOTYPE with a Science Baseline from the
-  NASA MMU, the same map and pointer outside, presence and detail at the stops). **Done when:** a person completes both tours on
+  habitat walk and 3D map").** Built: the Habitat Tour and the ship map in the walk (`#interior-tour`, docs/LOCOMOTION.md). The flight round the
+  whole ship with the MMU-class backpack, pointer and the same map (`#exterior-tour`, docs/EVA_OPERATIONS.md). Left: the owner's hands-on
+  tours on desktop and phone (both are the default starts since 2026-12-23, owner), the EVA's place and sun angle (22!A21 OPEN), presence (light, sound, helmet) and detail at the stops; the hardened frame
+  that crosses about 1 m above the EVA hatch (geometry unchanged, the runtime starts 3.25 m forward of it); the drawn EVA handrail, whose
+  hold positions are still absolute. **Done when:** a person completes both tours on
   desktop and phone and the owner accepts them.
 
 - [ ] **DS — Deadship integration (owner briefs 2026-11-12 to 2026-11-15). PHASES 2 AND 3 TECHNICALLY COMPLETE AND OWNER-ACCEPTED (2026-11-16, squashed onto main); PHASE 4 PARKED.** Report

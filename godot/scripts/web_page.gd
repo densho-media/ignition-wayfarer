@@ -27,16 +27,18 @@ static func requested() -> String:
 ## "shared-air" (#interior-shared-air: the ring start with the DS-2B training), "borrowed-air" (#interior-borrowed-air: DS-2C), "dark-bus"
 ## (#interior-dark-bus: DS-3),
 ## "excursion" (#interior-excursion: the full walk from the station),
-## "hatch" (#exterior-hatch or the older #eva: EVA Operations at the EVA hatch), or "" (the default locomotion starts).
+## "walkway" (#exterior-walkway: standing on the magnetic boots), "hatch" (#exterior-hatch or the older #eva: EVA Operations at the EVA hatch), or "" (each experience's default: its tour).
 static func start_variant() -> String:
 	if not _web():
 		return ""
 	var h = JavaScriptBridge.eval("location.hash", true)
 	var s := String(h).to_lower() if h != null else ""
-	if s.contains("tour"):                       # #interior-tour: the Habitat Tour round both rings
+	if s.contains("tour"):                       # #interior-tour: the Habitat Tour; #exterior-tour: the flight round the ship
 		return "tour"
 	if s.contains("shift"):                      # #interior-shift: a worker's shift from ring A into the trunk (WF-6)
 		return "shift"
+	if s.contains("walkway"):
+		return "walkway"
 	if s.contains("shared-air"):                 # before "airflow" and "deadship": DS-2B's own start
 		return "shared-air"
 	if s.contains("borrowed-air"):

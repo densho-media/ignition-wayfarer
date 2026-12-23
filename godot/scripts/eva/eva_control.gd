@@ -19,6 +19,7 @@ var hold_pos := false                # assisted: keep station at hold_point
 var hold_point := Vector3.ZERO
 var ref_vel := Vector3.ZERO          # reference velocity (ship frame: zero; a target body's velocity when matching it)
 var _hold_basis := Basis.IDENTITY
+var _hold_rate := INF
 var _had_rot := true
 
 func _init(b: WfEvaBody, assist: Dictionary, rate := 0.25) -> void:
@@ -45,6 +46,7 @@ func step_player(t_in: Vector3, r_in: Vector3) -> void:
 		if rot_cmd:
 			t = rate_torque(r_in * rate_max * throttle)
 			_had_rot = true
+			_hold_rate = INF
 		elif attitude_hold:
 			if _had_rot:
 				# hold the attitude reached once the rates have been damped
@@ -53,7 +55,7 @@ func step_player(t_in: Vector3, r_in: Vector3) -> void:
 					_had_rot = false
 				t = rate_torque(Vector3.ZERO)
 			else:
-				t = attitude_torque(_hold_basis)
+				t = attitude_torque(_hold_basis, _hold_rate)
 		else:
 			t = rate_torque(Vector3.ZERO)
 		if t_in.length() < 0.01:
@@ -79,7 +81,7 @@ func rate_torque(w_des_body: Vector3) -> Vector3:
 	return clamp_t(t)
 
 ## Torque that turns the body to `target` (world basis): a rate command proportional to the rotation error.
-func attitude_torque(target: Basis) -> Vector3:
+func attitude_torque(target: Basis, turn_rate := INF) -> Vector3:
 	var r := body.global_transform.basis.orthonormalized()
 	var q := Quaternion(r.transposed() * target.orthonormalized())       # rotation from the body to the target, body frame
 	if q.w < 0.0:
@@ -89,7 +91,7 @@ func attitude_torque(target: Basis) -> Vector3:
 	var ang := 2.0 * atan2(s, q.w)
 	var w_des := Vector3.ZERO
 	if s > 1e-9 and ang > 0.004:
-		w_des = axis / s * minf(ang / float(g["attitude_hold_s"]), rate_max)
+		w_des = axis / s * minf(ang / float(g["attitude_hold_s"]), minf(rate_max, turn_rate))
 	return rate_torque(w_des)
 
 ## Force (body frame) that brings the velocity to v_ref (world) within the brake time.
@@ -150,3 +152,9 @@ func step_goto(p_goal: Vector3, v_goal: Vector3, face: Vector3, v_max: float, up
 	else:
 		body.cmd_t = rate_torque(Vector3.ZERO)
 	return d
+
+## Assisted: turn to this attitude and hold it until the stick asks for something else.
+func face(target: Basis, turn_rate := INF) -> void:
+	_hold_rate = turn_rate
+	_hold_basis = target.orthonormalized()
+	_had_rot = false

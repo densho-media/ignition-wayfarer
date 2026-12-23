@@ -297,6 +297,13 @@ const SCENE_ACTIONS := [
 		["evaops.gripper", "Gripper", [KEY_N], "EVA Operations: close the drone's utility gripper on the object in reach, or release it.", [], "press"],
 		["evaops.interact", "Use", [KEY_E], "EVA Operations: seat a cartridge, inspect, stow at the station, check a fixture.", [], "press"],
 		["evaops.help", "Call drone (resupply)", [KEY_Q], "EVA Operations: ask the drone for nitrogen (cartridge delivery or dock and share).", [], "press"],
+		["evaops.map", "Ship map", [KEY_3], "EVA Operations: open or close the 3D map of the ship: where you are, the stops and the way there.", [], "press"],
+		["evaops.go", "Travel assist", [KEY_4], "EVA Operations (flight backpack): fly to the next stop on its thrusters, or stop there and hold.", [], "press"],
+		["evaops.speed", "Travel speed", [KEY_5], "EVA Operations: next travel speed. Faster uses more nitrogen.", [], "press"],
+		["evaops.fast", "Faster time", [KEY_6], "EVA Operations: while travel assist flies, show the same flight faster.", [], "press"],
+		["evaops.guide", "Pointer and stops", [KEY_7], "EVA Operations: show or hide the pointer and the stops' hoops.", [], "press"],
+		["evaops.backpack", "Flight backpack", [KEY_8], "EVA Operations: at the station, put on the flight backpack (the drone waits there) or put it back. PROTOTYPE, training only.", [], "press"],
+		["evaops.next", "Next stop", [KEY_TAB], "EVA Operations: point the guide at another stop that is still open (any order counts).", [], "press"],
 		["evaops.frame", "Drift / burn", [KEY_F2], "EVA Operations: next ship condition (drift, burn training presets).", [], "press"],
 		["evaops.training", "Operational / training", [KEY_F3], "EVA Operations: operational EVA rules or training simulation.", [], "press"],
 		["evaops.scenario", "First Flight / free", [KEY_F4], "EVA Operations: start First Flight or free exploration.", [], "press"],
@@ -521,7 +528,7 @@ func begin(exp: String) -> void:
 
 const SUGGESTED_KEYS_TEXT := {
 	"interior": "{player.move_forward} {player.move_left} {player.move_back} {player.move_right} walk · {exc.jump} jumps · {exc.run} runs",
-	"exterior": "{evaops.yaw_left} {evaops.yaw_right} turn · {evaops.boots} switches the magnetic boots",
+	"exterior": "{evaops.yaw_left} {evaops.yaw_right} turn · {evaops.go} flies you to the next stop · {evaops.map} map",
 }
 
 func suggested_keys_text(exp: String) -> String:
@@ -864,7 +871,8 @@ const TOUCH_LABELS := {"ui.confirm": "Next", "ui.codex": "Help", "player.move_fo
 	"evaops.assist": "More > Assist", "evaops.att_hold": "More > Att hold", "evaops.pos_hold": "More > Pos hold", "evaops.grab": "Grab",
 	"evaops.tether": "Tether", "evaops.push": "Push off", "evaops.boots": "Boots", "evaops.dock": "Dock", "evaops.autopilot": "Drone mode",
 	"evaops.arms": "Arms", "evaops.gripper": "Gripper", "evaops.interact": "Use", "evaops.help": "Call drone", "evaops.frame": "More > Drift / burn",
-	"evaops.training": "More > Training", "evaops.scenario": "More > First Flight", "evaops.reset": "More > Reset", "evaops.checkpoint": "More > Checkpoint",
+	"evaops.map": "Map", "evaops.go": "Fly there", "evaops.speed": "More > Travel speed", "evaops.fast": "Time", "evaops.guide": "More > Pointer",
+	"evaops.backpack": "Backpack", "evaops.next": "Next stop", "evaops.training": "More > Training", "evaops.scenario": "More > First Flight", "evaops.reset": "More > Reset", "evaops.checkpoint": "More > Checkpoint",
 	"evaops.fault": "More > Valve fault", "evaops.exit": "Inside", "evaops.helm": "Helm", "exc.helm": "Helm",
 	"helm.throttle_up": "Thr +", "helm.throttle_down": "Thr −", "helm.yaw_left": "Left", "helm.yaw_right": "Right", "helm.pitch_up": "More > Course up",
 	"helm.pitch_down": "More > Course down", "helm.warp_up": "Warp +", "helm.warp_down": "Warp −", "helm.guide": "Guide", "helm.camera": "Cam",

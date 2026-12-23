@@ -59,10 +59,6 @@ class Package(unittest.TestCase):
                 self.assertGreater(pair*m['accel_g']*g0, 10*PKG['allocation']['docked']['axes']['+Fz']['max'], k)
 
 
-if __name__ == '__main__':
-    unittest.main()
-
-
 class MagneticWalkway(unittest.TestCase):
     """LOCO-002 interfaces of the PROTOTYPE magnetic-boot walkway: it lies on the hull collar, a walker on it stays clear of the airlock
     fitting, the Brow truss and every keep-out, the gait always keeps a boot down, and the start is on the plate within tether reach."""
@@ -114,3 +110,66 @@ class MagneticWalkway(unittest.TestCase):
         a = next(a for a in self.R['anchors'] if a['id'] == m['tether_anchor'])
         p = (m['start_x_m'], m['surface_r_m'] * math.cos(m['start_phi_rad']), m['surface_r_m'] * math.sin(m['start_phi_rad']))
         self.assertLess(math.dist(p, a['p']), PKG['rules']['tether_length_m'])
+
+
+class Backpack(unittest.TestCase):
+    """The MMU-class backpack against NASA's published figures: gas, thrusters, delta-v and acceleration."""
+    B = PKG['backpack']
+
+    def test_delta_v_and_thrust_match_the_flown_mmu(self):
+        b = self.B
+        self.assertEqual(len(b['nozzle_layout']), 24)
+        self.assertEqual(b['allocation']['thrust_n'], 7.5)
+        self.assertAlmostEqual(b['gas']['n2_kg'], 11.8, places=6)
+        shuttle_pair_kg = 340.0                                           # astronaut and shuttle suit about 190 kg, MMU 148 kg
+        flown = eva_ops.dv(shuttle_pair_kg, b['gas']['usable_kg'], PKG['gas']['ve_m_s'])
+        self.assertAlmostEqual(flown, 20.1, delta=1.0)                    # NTRS 19910009290: 66 ft/s on one flight
+        acceleration = b['allocation']['axes']['+Fz']['max']/b['worn_kg']
+        self.assertAlmostEqual(acceleration, 0.09, delta=0.03)            # 0.3 ft/s2
+        self.assertTrue(all(a['ok'] for a in b['allocation']['axes'].values()))
+
+    def test_the_whole_tour_fits_in_the_gas(self):
+        t = PKG['tour']
+        speed = t['speeds_m_s'][t['start_speed']]
+        self.assertLess(2*speed*len(t['stops']), 0.8*self.B['dv_m_s'])    # start and stop at every stop, a fifth in hand
+
+
+class WholeShip(unittest.TestCase):
+    """The package describes the ship as it is now, and the flight lanes stay clear of it."""
+
+    def test_the_hull_profile_spans_the_body(self):
+        import spec
+        import hull_geometry
+        spans = hull_geometry.intervals(spec.load()[0])
+        xs = [x for x, _ in PKG['ship']['route']['collider']['samples']]
+        self.assertAlmostEqual(min(xs), min(a for _, a, _ in spans), places=3)
+        self.assertAlmostEqual(max(xs), max(b for _, _, b in spans), places=3)
+
+    def test_the_hatch_is_where_the_ship_has_it(self):
+        import math
+        import spec
+        import hull_geometry
+        lock = next(f for f in hull_geometry.service_fittings(spec.load()[0]) if f['name'] == 'Airlock_EVA')
+        hatch = PKG['ship']['route']['hatch']
+        self.assertAlmostEqual(hatch[0], lock['x'], places=3)
+        self.assertAlmostEqual(math.hypot(hatch[1], hatch[2]), lock['r1'], places=3)
+
+    def test_every_stop_is_reached_from_the_hatch(self):
+        t = PKG['tour']
+        links = {}
+        for e in t['edges']:
+            a, b = map(int, e.split())
+            links.setdefault(a, set()).add(b)
+            links.setdefault(b, set()).add(a)
+        home = next(q['node'] for q in t['stops'] if q['id'] == 'HOME')
+        seen, todo = {home}, [home]
+        while todo:
+            for j in links.get(todo.pop(), ()):
+                if j not in seen:
+                    seen.add(j)
+                    todo.append(j)
+        self.assertTrue(all(q['node'] in seen for q in t['stops']))
+
+
+if __name__ == '__main__':
+    unittest.main()

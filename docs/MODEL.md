@@ -38,7 +38,7 @@ Two experiences consume the generated package; neither computes spacecraft geome
   DOCKED package and the rig. Start puts the newcomer on ring A's deck in spin gravity (walk, run, jump, LOCO-001; working doors, the ladder and the
   speed-blended gait, LOCO-003); the full station
   excursion is its other start. **Explore Exterior** (`godot/scenes/eva_ops.tscn`, [EVA_OPERATIONS.md](EVA_OPERATIONS.md)) starts the
-  Y155 suit on a magnetic training walkway in drift (LOCO-002). Both: [LOCOMOTION.md](LOCOMOTION.md).
+  flight round the ship; the magnetic training walkway in drift (LOCO-002) is `#exterior-walkway`. Both: [LOCOMOTION.md](LOCOMOTION.md).
 
 **In Blender** the vehicle file `WF_WAYFARER_001.blend` opens as `GEN_WF_WAYFARER_001` with `10_SHIP` (the linked assemblies by
 system: `11_STRUCTURE` STRUCTURE, HULL; `12_DRIVE` PROPULSION, SHIELDING, POWER_STORAGE, STORAGE; `13_THERMAL`; `14_HABITAT` HABITAT,
@@ -2243,8 +2243,8 @@ utility row.
   trunk handhold (rig `stages.trunk.handholds`), recovers onto the rail and checks in at the storeroom-port work station (PROTOTYPE
   placement), held on; the trunk's hatch frames are colliders from `stages.trunk.hatch_frames`. Steps and profile persist in the
   session ([LOCOMOTION.md](LOCOMOTION.md)); check `worker`.
-- **Inspection by suit and drone (WF-7, #91).** After check-in the work station offers one inspection: the Bow Shield fixture nearest the
-  EVA hatch with a truss-clear drone leg. Suit up at the trunk's EVA airlock connector, go outside (EVA Operations at the hatch), hand
+- **Inspection by suit and drone (WF-7, #91).** After check-in the work station offers one inspection: the training work fixture on propellant
+  tank `Fuel_Tank_I1_D2` nearest the EVA hatch hold. Suit up at the trunk's EVA airlock connector, go outside (EVA Operations at the hatch hold), hand
   control to the drone, observe the fixture from aft, take control back, recover the drone, re-enter at the airlock; steps on the
   session clock, the result (fixture, manifest component ID, range, finding) kept in the session and shown at the work station
   ([LOCOMOTION.md](LOCOMOTION.md)); check `inspection`. PROTOTYPE task and suit-up point, SIMULATION_ONLY.
