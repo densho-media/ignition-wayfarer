@@ -2166,7 +2166,7 @@ the visual meshes. Blender bakes recorded traces onto proxies
 round a whole habitat ring and back to the station, for either ring and as often as wanted without a reset. It reads the DOCKED
 package and the rig (contract 43: `dynamics.stages.boarding`, `trunk`, `access` / `access_b`, `tube` / `tube_b`, `circuit`); Godot
 computes no spacecraft geometry. It is SIMULATION_ONLY. It is Explore Interior's other start (`#interior-excursion`,
-`-- --excursion`); the default start is ring A's deck ([LOCOMOTION.md](LOCOMOTION.md)). On a touch device (MOB-001) the left thumb's stick moves along the body line (1-D) or
+`-- --excursion`); the default start is the Habitat Tour from ring A's deck: both rings with checkpoints and the 3-D ship map; the crew shift into the trunk is `#interior-shift` ([LOCOMOTION.md](LOCOMOTION.md)). On a touch device (MOB-001) the left thumb's stick moves along the body line (1-D) or
 on the deck (2-D), the right thumb drags to look, and Use (labelled with what it works, e.g. "Use · open outer hatch"), Ops at a
 trunk panel, View and Map appear when they apply; a phone layout keeps the goal and prompt top left and the ring map under the
 utility row.

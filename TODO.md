@@ -787,6 +787,13 @@ candidates of all nine classes are separate accessory assets (docs/ACCESSORIES.m
   after the whitebox review. **Done when:** the owner accepts or replaces the circulation, the conflicts are canonized or removed and a
   person completes both excursions in the desktop and web builds.
 
+- [ ] **J07 — Guided tours and the 3-D map in both experiences (owner brief 2026-12-22; plan Doc "Wayfarer experiences: EVA flight,
+  habitat walk and 3D map").** Built: the Habitat Tour and the ship map in the walk (`#interior-tour`, docs/LOCOMOTION.md). Left: the
+  owner's hands-on tour on desktop and phone (the default interior start since 2026-12-23, owner); the exterior phases (whole-ship
+  flight space round all 301.5 m, flight feel, the MMU-class backpack chosen 2026-12-22 as PROTOTYPE with a Science Baseline from the
+  NASA MMU, the same map and pointer outside, presence and detail at the stops). **Done when:** a person completes both tours on
+  desktop and phone and the owner accepts them.
+
 - [ ] **DS — Deadship integration (owner briefs 2026-11-12 to 2026-11-15). PHASES 2 AND 3 TECHNICALLY COMPLETE AND OWNER-ACCEPTED (2026-11-16, squashed onto main); PHASE 4 PARKED.** Report
   `lab/studies/deadship/REPORT.md` (squashed from branch `claude/project-thread-dfyyv7`, last commit 58631f9): Deadship as a station-run training simulation
   aboard Wayfarer on reusable conserving ship-systems models (SYS-001 v2, SYS-002 v2, docs/MODEL.md). Built: Phase 0 (`#interior-systems`),

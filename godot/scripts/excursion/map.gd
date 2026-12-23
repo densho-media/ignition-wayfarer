@@ -64,6 +64,8 @@ func _draw() -> void:
 			var at := ctr + Vector2(-cos(a), -sin(a)) * (R + 1.0)
 			draw_colored_polygon(PackedVector2Array([at + Vector2(0, -7), at + Vector2(6, 0), at + Vector2(0, 7), at + Vector2(-6, 0)]), Color(1.0, 0.82, 0.30))
 			draw_string(ThemeDB.fallback_font, at + Vector2(-14, -9), {"bay": "ECLSS", "bench": "bench", "hygiene": "HYG"}.get(id, str(id)), HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color(1.0, 0.85, 0.45))
+	if host.tour != null:
+		_tour(zone, c, ctr, R)
 	if host.move == "WALK":
 		var pa := host.actor.global_position - Vector3(c["centre_x_m"], 0, 0)
 		var ang := atan2(pa.y, -pa.z)
@@ -181,3 +183,17 @@ static func _co2_colour(x: float, target: float, limit: float) -> Color:
 	if x <= limit:
 		return Color(0.98, 0.88, 0.30).lerp(Color(0.98, 0.50, 0.20), (x - target) / (limit - target))
 	return Color(1.0, 0.25, 0.20)
+
+func _tour(zone: String, c: Dictionary, ctr: Vector2, R: float) -> void:
+	var t: WfHabitatTour = host.tour
+	for i in t.checkpoints.size():
+		var cp: Dictionary = t.checkpoints[i]
+		if cp["zone"] != zone or cp["kind"] != "point":
+			continue
+		var p: Vector3 = (cp["p"] as Vector3) - Vector3(c["centre_x_m"], 0, 0)
+		var a := atan2(p.y, -p.z)
+		var at := ctr + Vector2(-cos(a), -sin(a)) * (R + 1.0)
+		var col := WfHabitatTour.COLOR_DONE if t.is_done(cp) else (WfHabitatTour.COLOR_NEXT if i == t.suggested else WfHabitatTour.COLOR_OPEN)
+		draw_colored_polygon(PackedVector2Array([at + Vector2(0, -7), at + Vector2(6, 0), at + Vector2(0, 7), at + Vector2(-6, 0)]), col)
+	draw_string(ThemeDB.fallback_font, Vector2(8, 16), "Tour %d / %d" % [t.done_count(), t.checkpoints.size()], HORIZONTAL_ALIGNMENT_LEFT, -1, 12,
+		WfHabitatTour.COLOR_NEXT)

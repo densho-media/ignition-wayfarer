@@ -33,6 +33,10 @@ static func start_variant() -> String:
 		return ""
 	var h = JavaScriptBridge.eval("location.hash", true)
 	var s := String(h).to_lower() if h != null else ""
+	if s.contains("tour"):                       # #interior-tour: the Habitat Tour round both rings
+		return "tour"
+	if s.contains("shift"):                      # #interior-shift: a worker's shift from ring A into the trunk (WF-6)
+		return "shift"
 	if s.contains("shared-air"):                 # before "airflow" and "deadship": DS-2B's own start
 		return "shared-air"
 	if s.contains("borrowed-air"):

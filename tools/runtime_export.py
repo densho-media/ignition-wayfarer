@@ -28,7 +28,7 @@ CHECKS = [
     # PHYS-001 phase 9: the packaged route sampled at every released row reproduces it (C-001/C-010); WF_GODOT_ROUTE.
     dict(name='route', args=['--script', 'res://scripts/check_route.gd'], script='scripts/check_route.gd', marker='"result":"PASS"'),
     # EXC-001: station -> ring A circuit -> station, then ring B, by the player's own actions (excursion check.gd); WF_GODOT_EXCURSION.
-    dict(name='excursion', args=['--fixed-fps', '60', 'res://scenes/excursion.tscn', '--quit-after', '300000', '--', '--check-excursion'],
+    dict(name='excursion', args=['--fixed-fps', '60', 'res://scenes/excursion.tscn', '--quit-after', '300000', '--', '--check-excursion', '--tour'],
          scene='scenes/excursion.tscn', marker='"result":"PASS"'),
     # EVA-OPS-001: astronaut and drone operations (movement, gas, docking, drone, rescue and a scripted First Flight); WF_GODOT_EVA_OPS.
     dict(name='eva-ops', args=['--fixed-fps', '60', 'res://scenes/eva_ops.tscn', '--', '--check-eva-ops'],

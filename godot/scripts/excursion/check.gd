@@ -30,6 +30,8 @@ func run(host: WfExcursion) -> void:
 			0 if h.learning == null else h.learning.doc.get("stations", []).size()])
 	elif h.learning.done.size() != h.learning.stations.size():
 		fail("learning stations: %d of %d reached and completed on the ring A circuit" % [h.learning.done.size(), h.learning.stations.size()])
+	if h.tour != null:
+		await _tour()
 	if h.max_jump > MAX_JUMP_M:
 		fail("the body jumped %.3f m beyond its own motion in one step (%s)" % [h.max_jump, h.max_jump_at])
 	var out := {"result": "PASS" if fails.is_empty() else "FAIL", "fails": fails, "notes": notes, "max_jump_m": snappedf(h.max_jump, 0.0001),
@@ -347,3 +349,34 @@ func _walk_shot(name: String, q: Vector3, nxt: Vector3) -> void:
 	var b := h.ref_basis()
 	var d := b.inverse() * (nxt - q)
 	await shot(name, atan2(-d.x, -d.z), -0.05)
+
+## With -- --tour the Habitat Tour rides along: the walk of both rings ticks every checkpoint it passes through real motion, and only the
+## return to ring A, which this route never makes, stays open (and is the one the guide points to).
+func _tour() -> void:
+	var t: WfHabitatTour = h.tour
+	var open := t.checkpoints.filter(func(cp): return not t.is_done(cp)).map(func(cp): return cp["id"])
+	notes["tour"] = t.record()
+	if open != ["BACK_A"]:
+		fail("tour: open checkpoints after both rings %s (want only BACK_A)" % str(open))
+	elif t.checkpoints[t.suggested]["id"] != "BACK_A":
+		fail("tour: the guide points to %s, not the return to ring A" % t.checkpoints[t.suggested]["id"])
+	if t.walked_m < 2.0 * float(h.stages["circuit"]["RING_A"]["circuit_length_m"]):
+		fail("tour: %.0f m counted, less than the two ring circuits" % t.walked_m)
+	var back: Dictionary = t.checkpoints[t.suggested]
+	var way := t.path_to(back)
+	var way_m := WfHabitatTour.path_length(way)
+	notes["tour_way_back_m"] = snappedf(way_m, 0.1)
+	if way.size() < 2 or (way[0] as Vector3).distance_to(h.actor.global_position) > 0.5 or (way[-1] as Vector3).distance_to(back["p"]) > 0.5:
+		fail("tour: the way back to ring A does not run from the body to the landing well")
+	elif way_m < (h.actor.global_position as Vector3).distance_to(back["p"]):
+		fail("tour: the way back (%.1f m) is shorter than the straight line" % way_m)
+	if h.ship_map == null:
+		fail("tour: no ship map")
+		return
+	h._toggle_ship_map()
+	await _ticks(2)
+	var held := h.walk_override == Vector3.ZERO and h.cmd_override == 0.0 and h.ship_map.visible
+	h._toggle_ship_map()
+	await _ticks(2)
+	if not held or h.walk_override != Vector3.INF or h.cmd_override != INF or h.ship_map.visible:
+		fail("tour: opening the map did not hold the body still, or closing it did not give the controls back")

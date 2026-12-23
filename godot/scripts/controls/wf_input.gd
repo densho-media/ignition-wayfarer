@@ -165,6 +165,8 @@ const SCENE_ACTIONS := [
 			{"setup": ["interior"], "ask": "run (held while you walk forward)"}],
 		["exc.reset", "Training reset", [KEY_R], "TRAINING: back to the ring A landing (on ring A's deck only)."],
 		["exc.map", "Ring map", [KEY_M], "Show or hide the ring map (sectors, corridors, doors, the stretch walked)."],
+		["exc.next", "Tour: next checkpoint", [KEY_TAB], "Habitat Tour: point the guide at another checkpoint that is still open (any order counts)."],
+		["exc.guide", "Tour: guide on / off", [KEY_G], "Habitat Tour: show or hide the pointer and the checkpoint beacons; checkpoints still tick off as you pass them."],
 		["exc.eva", "EVA Operations", [KEY_F9], "Leave the walk for EVA Operations: the astronaut and the companion drone outside the hull (F8 there comes back)."],
 		["exc.helm", "Helm", [KEY_H], "WF-9: go to the helm and fly the ship (the flight keeps going while you walk)."]]],
 	# WF-9 (#93): the helm. The flight runs on in every perspective; these keys act only at the helm.
@@ -853,7 +855,7 @@ const TOUCH_LABELS := {"ui.confirm": "Next", "ui.codex": "Help", "player.move_fo
 	"player.move_left": "stick left", "player.move_right": "stick right", "player.grab": "Grab", "player.release": "Release",
 	"player.push": "Push off", "ship.map": "Map", "ship.card": "Systems", "demo.pause": "Pause", "demo.autoplay": "Auto",
 	"demo.occupants": "Occupant", "body.view": "View", "body.drop_tool": "Drop", "exc.use": "Use", "exc.ops": "Ops", "exc.view": "View",
-	"exc.map": "Map", "exc.eva": "Outside",
+	"exc.map": "Map", "exc.eva": "Outside", "exc.next": "Next", "exc.guide": "Guide",
 	# MOB-002 Explore Exterior: the left stick translates (shared moves), the right stick turns, buttons for the rest
 	"evaops.fwd": "stick up", "evaops.back": "stick down", "evaops.left": "stick left", "evaops.right": "stick right",
 	"evaops.up": "Up", "evaops.down": "Down", "evaops.pitch_up": "turn stick up", "evaops.pitch_down": "turn stick down",

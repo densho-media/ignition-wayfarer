@@ -635,7 +635,7 @@ def run_equivalence(url, play_release, binary, sandbox, out, play_seconds, recor
             page.send('Emulation.setDeviceMetricsOverride', {'width': 640, 'height': 400, 'deviceScaleFactor': 1, 'mobile': False})
             mark = traffic.mark()
             t0 = time.monotonic()
-            query = '&'.join(f'arg={a}' for a in ('--disable-render-loop', '--fixed-fps', '60', '--', '--check-excursion'))
+            query = '&'.join(f'arg={a}' for a in ('--disable-render-loop', '--fixed-fps', '60', '--', '--check-excursion', '--tour'))
             page.send('Page.navigate', {'url': url + play_release['page'] + '?' + query})
             line = traffic.wait_console('WF_GODOT_EXCURSION ', mark, max(play_seconds, EQUIVALENCE_SECONDS))
             time.sleep(TEARDOWN_SECONDS if line else 0)

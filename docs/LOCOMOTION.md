@@ -13,6 +13,17 @@ Everything here is PROTOTYPE or SIMULATION_ONLY. FLIGHT_EVA stays HOLD. The engi
 - **Start.** `#interior` (and natively `godot --path godot`) starts on ring A's deck at the mouth of the landing well, Wayfarer
   undocked in COAST, both rings at 4 rpm, ring A's drum synchronized and open (the state the full excursion arrives in). The full
   station excursion is `#interior-excursion` (`-- --excursion`, and always for `--check-excursion`); its own check is unchanged.
+- **Habitat Tour** (the default start since 2026-12-23, owner; also `#interior-tour`, `-- --tour`; `tour.gd`, SIMULATION_ONLY): the whole
+  pressurized, life-supported habitat on foot and by ladder, no suit. From ring A's deck: twelve checkpoints round ring A (its
+  three sectors and a full lap), up ring A's crew tube, along the trunk, up into ring B (its deck, three sectors, a full lap) and back
+  on ring A. A checkpoint ticks within 3 m in its zone, in any order; the next one is amber, the pointer (`tour_pointer.gd`) shows it on
+  screen or at the edge with the distance, Tab picks the next open one and G hides the beacons. The corner ring map marks the
+  checkpoints. M opens the ship map (`ship_map.gd`): both rings, crew tubes and trunk in their own 3-D view, drag to turn, wheel or
+  pinch to zoom; a tapped checkpoint shows its way from the body along the walkable lines and its length, and "Guide me there" makes it
+  the next one. While the map is open the body stands still (the ship's clock runs on). `--check-excursion --tour` (CI's walk check)
+  also asserts the tour's state at the end of the round trip, the way back to ring A and the map's hold.
+- **Crew shift** (`#interior-shift`, `-- --shift`, `worker.gd`, WF-6): the earlier default, a worker's shift from ring A into the trunk;
+  the worker, inspection and locomotion checks start it.
 - **Gravity.** Only the ring frame's field (`WfFrameField` RING_A, COAST): centrifugal ω²r plus Coriolis −2ω×v, about 0.49 g at the
   body centre (0.50 g at the floor, r 28.15 m). There is no gravity setting.
 - **Body.** `WfCrewBody` (`human_iva`, 75 kg capsule) as before. The feet are a friction-limited contact (μ 0.6 × the support load):

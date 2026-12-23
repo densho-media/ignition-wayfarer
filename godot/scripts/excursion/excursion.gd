@@ -125,6 +125,10 @@ var cam_clipped := 0.0             # how far the camera was pulled in by geometr
 var resets := 0
 var cam_close := false             # the follow camera had no room this frame (the view fell back to the eyes)
 var worker: WfWorker = null        # WF-6 (#90): the generic worker's shift route on the default ring start
+var tour: WfHabitatTour = null     # the Habitat Tour (`--tour`, #interior-tour): checkpoints round both rings and back
+var tour_pointer: WfTourPointer = null
+var ship_map: WfShipMap = null       # the 3D ship map (Map): the way to any checkpoint
+var _map_holds_body := false
 var handholds: Array = []          # WF-6: the trunk's marked handholds (rig dynamics.stages.trunk.handholds) a free-floating hand closes on
 var airlock_x := INF               # WF-7 (#91): the trunk's EVA airlock connector (WfInspection.AIRLOCK_OPENING), where the worker suits up
 var inspection_check: Node = null  # WF-7: the inspection check (-- --check-inspection) spans both perspectives, so it lives on the tree root
@@ -159,6 +163,23 @@ static func ship_ops_requested() -> String:
 
 static func airflow_requested() -> bool:
 	return "--airflow" in OS.get_cmdline_user_args() or WfWebPage.start_variant() == "airflow"
+
+func _start_tour() -> void:
+	tour = WfHabitatTour.new(self)
+	tour_pointer = WfTourPointer.new()
+	tour_pointer.host = self
+	tour_pointer.camera = camera
+	layer.add_child(tour_pointer)
+	ship_map = WfShipMap.new(self)
+	layer.add_child(ship_map)
+	say("HABITAT TOUR: %d checkpoints round ring A, across the trunk, round ring B and back. The pointer leads; go anywhere you like." % tour.checkpoints.size())
+
+static func tour_requested() -> bool:
+	return "--tour" in OS.get_cmdline_user_args() or WfWebPage.start_variant() == "tour"
+
+static func shift_requested() -> bool:
+	var args := OS.get_cmdline_user_args()
+	return WfWebPage.start_variant() == "shift" or ["--shift", "--check-worker", "--check-inspection", "--check-locomotion"].any(func(a): return a in args)
 
 static func requested_start() -> String:
 	var args := OS.get_cmdline_user_args()
@@ -284,8 +305,13 @@ func _ready() -> void:
 			for st in WfWorker.STEPS:
 				dn[st] = 0.0
 			WfSession.worker = {"done": dn, "profile": {}, "catch": {}, "log": {}}
-		worker = WfWorker.new(self)
+		if start_mode == "RING" and (tour_requested() or not shift_requested()):
+			_start_tour()
+		else:
+			worker = WfWorker.new(self)
 		_airlock_marker()
+	elif start_mode == "STATION" and tour_requested():
+		_start_tour()
 	WfInput.context = "excursion"
 	WfInput.touch_provider = touch_state            # MOB-001: the stick, the look drag and the contextual buttons on a touch device
 	tree_exiting.connect(func(): WfInput.touch_provider = Callable(); WfInput.release_touch())
@@ -838,14 +864,39 @@ func _unhandled_input(e: InputEvent) -> void:
 				WfSession.switch("exterior")             # WF-5: one session; the clock, the loaded ship and the place carry over
 		"exc.helm":
 			WfSession.switch("helm")                 # WF-9: to the helm; the flight has been flying all along
+		"exc.next":
+			if tour != null:
+				tour.next_suggestion()
+		"exc.guide":
+			if tour != null:
+				tour.toggle_guide()
 		"exc.map":
-			if ring_map != null:
+			if ship_map != null:
+				_toggle_ship_map()
+			elif ring_map != null:
 				if map_hidden_by_page:
 					map_hidden_by_page = false              # Map pressed while a page set it aside: the player keeps it hidden
 				else:
 					ring_map.visible = not ring_map.visible
 		_: return
 	get_viewport().set_input_as_handled()
+
+func _toggle_ship_map() -> void:
+	if ship_map.visible:
+		ship_map.close_map()
+	else:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		ship_map.open()
+
+func _hold_body_for_map() -> void:
+	var open := ship_map != null and ship_map.visible
+	if open:
+		walk_override = Vector3.ZERO
+		cmd_override = 0.0
+	elif _map_holds_body:
+		walk_override = Vector3.INF
+		cmd_override = INF
+	_map_holds_body = open
 
 func say(text: String) -> void:
 	refusal = text
@@ -877,6 +928,7 @@ func _physics_process(dt: float) -> void:
 		deadship.step(dt)
 	elif equipment != null:
 		equipment.step(dt)
+	_hold_body_for_map()
 	_step_modes(dt)
 	_step_drums(dt)
 	_step_closures(dt)
@@ -888,6 +940,8 @@ func _physics_process(dt: float) -> void:
 		_step_walk(dt)
 	if worker != null:
 		worker.step()
+	if tour != null:
+		tour.step()
 	_record()
 
 func _step_modes(dt: float) -> void:
@@ -1590,6 +1644,8 @@ func _process(dt: float) -> void:
 			rec["sharedAir"] = shared_air.record()
 		if ship_ops != null:
 			rec["shipOps"] = ship_ops.record()
+		if tour != null:
+			rec["tour"] = tour.record()
 		if worker != null:
 			rec["worker"] = worker.record()
 			rec["inspection"] = WfInspection.record()
@@ -2106,6 +2162,11 @@ func where() -> String:
 	return "crew tube " + "AB"[k]
 
 func _goal_text() -> String:
+	if tour != null and not ctl.busy():
+		return tour.goal_text(_route_goal_text())
+	return _route_goal_text()
+
+func _route_goal_text() -> String:
 	if ship_ops != null:
 		return ship_ops.goal_text()
 	if shared_air != null:
@@ -2211,6 +2272,8 @@ func use_label() -> String:
 func touch_state() -> Dictionary:
 	if actor == null:
 		return {}
+	if ship_map != null and ship_map.visible:
+		return {"move": "", "look": false, "actions": [], "utility": [["exc.map", "Close map"]], "probe": touch_probe, "panels": []}
 	var acts := []
 	var u := use_label()
 	if u != "":
@@ -2233,7 +2296,10 @@ func touch_state() -> Dictionary:
 	if move == "LINE" and line.id == "BOARD" and ls > float(hatch["OUTER_HATCH"]["gate"][1]) and not ctl.busy():
 		acts.append(["exc.ops", "Ops · undock" if ctl.mode == "DOCKED" else "Ops · dock", "game"])
 	acts.append(["exc.view", "View", "nav"])
-	return {"move": "1d" if move == "LINE" else ("" if move == "FLOAT" else "2d"), "look": true, "actions": acts, "utility": [["exc.map", "Map"], ["exc.eva", "Outside"], ["exc.helm", "Helm"]],
+	var util := [["exc.map", "Map"], ["exc.eva", "Outside"], ["exc.helm", "Helm"]]
+	if tour != null:
+		acts.append(["exc.next", "Next", "nav"])
+	return {"move": "1d" if move == "LINE" else ("" if move == "FLOAT" else "2d"), "look": true, "actions": acts, "utility": util,
 		"stick_hint": ("climb / down" if on_ladder() else "up / down") if move == "LINE" else "move · rim runs",
 		"probe": touch_probe, "panels": [hud_goal, hud_prompt, ring_map] + ([_page()] if _page() != null else [])}
 
@@ -2312,12 +2378,14 @@ func _update_hud() -> void:
 			learning.close()
 	var lines_out: Array = []
 	var training_only := (shared_air != null and shared_air.verified) or (ship_ops != null and ship_ops.verified)       # Shared Air shows its own stages, not the walk's tour checklist
-	for r in ([] if training_only else ["RING_A", "RING_B"]):
+	for r in ([] if training_only or tour != null else ["RING_A", "RING_B"]):
 		var rec: Dictionary = progress[r]
 		if r == "RING_B" and not rec["boarded"] and not progress["RING_A"]["returned"]:
 			continue
 		lines_out.append("%s  %s board  %s circuit (%d%%)  %s back aboard the station" % [("Ring A" if r == "RING_A" else "Ring B"),
 			"[x]" if rec["boarded"] else "[ ]", "[x]" if rec["circuit"] else "[ ]", int(100.0 * rec["bins"].count(1) / BINS), "[x]" if rec["returned"] else "[ ]"])     # ASCII: the web font has no ballot boxes
+	if tour != null:
+		lines_out.append_array(tour.lines())
 	if worker != null:
 		lines_out.append_array(worker.next_lines())
 		lines_out.append_array(WfInspection.walk_lines())
