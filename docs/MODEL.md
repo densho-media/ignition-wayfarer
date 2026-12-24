@@ -2303,7 +2303,7 @@ utility row.
   `lab/studies/assembly-sequence/sequence.toml`.
 - **Fly while exploring (WF-9, #93).** The session holds the ship's flight (`godot/scripts/flight/flight_model.gd`), the #88 flight
   state ported to the runtime and fed by `data/simulations/wf_flight_v1.json` (exported from `lab/studies/flight-state`): one
-  heliocentric float64 state on a fixed 60 s RK4 grid, planets on the scenario's Kepler orbits, the released ship mass, thrust and
+  heliocentric float64 state on a fixed grid (60 s; 600 s where the plan or a coast flies through slowly varying gravity, #185), planets on the scenario's Kepler orbits, the released ship mass, thrust and
   exhaust speed. It advances every tick in every perspective: at the helm's time warp (1x to 100,000x) while someone is at the helm, at 1x
   otherwise and from the arrival at Mars, which the helm announces; the crew clock stays 1x. The helm (`scenes/helm.tscn`, Helm on the walk's and EVA's top row, `#helm`) sets throttle (0-100 % at constant exhaust speed), course
   (yaw and pitch offsets of the burn) and warp, and hands the burns to a guidance law (zero-effort miss to the #88 arrival point at

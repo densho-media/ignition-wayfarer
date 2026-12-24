@@ -3,12 +3,13 @@ extends RefCounted
 ## WF-9 (#93): the ship's flight state in the runtime, ported from the #88 headless study (lab/studies/flight-state) and fed only by
 ## data/simulations/wf_flight_v1.json (generated/wf_flight_v1.json in the package). One authoritative state on one mission clock; any
 ## perspective samples it. Kept apart as in #88:
-##  - the physics grid: fixed 60 s RK4 steps counted from the epoch, split only at plan boundaries; the presentation samples between
-##    knots (cubic Hermite), so time warp changes how far each frame advances, never the physics;
+##  - the physics grid: Runge-Kutta-Nystroem steps to the next multiple of 60 s from the epoch, or of STRIDE_S where the plan or a coast
+##    flies through slowly varying gravity (#185), split only at plan boundaries and commands; the presentation samples between knots
+##    (cubic Hermite), so time warp changes how far each frame advances, never the physics;
 ##  - the authoritative frame: heliocentric ecliptic J2000, metres, float64 (GDScript float), never Vector3 (float32) until a position
 ##    is relative to the ship (the floating origin);
-##  - the helm's commands: they act from the next physics step not yet integrated (at most one step, 60 s of mission time, later),
-##    and are logged with that step's time, so the same commands give the same flight at any warp, in any perspective, after a reload.
+##  - the helm's commands: they act from the next whole second of mission time, where the step under way is cut, and are logged with
+##    that time, so the same commands give the same flight at any warp, in any perspective, after a reload.
 ## Planets are the scenario's Kepler orbits (REFERENCE elements); the ship a point mass with the released mass, thrust and exhaust
 ## speed (SOURCE). Throttle range, course steps, the guidance law and the warp steps are PROTOTYPE helm choices.
 
@@ -16,6 +17,10 @@ const PATH := "res://generated/wf_flight_v1.json"
 const WARPS := [1.0, 10.0, 100.0, 1000.0, 10000.0, 100000.0]
 const MAX_STEPS_PER_TICK := 48          # physics steps one 60 Hz tick may integrate; beyond it the clock lags (effective warp shown)
 const BODY_NAMES := ["EARTH", "MARS", "JUPITER"]
+const STRIDE_S := 600.0
+const STRIDE_MAX_FIELD_ANGLE_RAD := 0.002
+const COMMAND_GRID_S := 1.0
+const ELEMENTS_PER_BODY := 12
 
 var sc := {}
 var ok := false
@@ -50,6 +55,14 @@ var last_dir := PackedFloat64Array([1, 0, 0])
 var steps_total := 0
 var arrival_s := PackedFloat64Array()   # the state at the arrival time (what the plan or the guidance aimed for)
 var step_us := 0.0                      # mean microseconds per physics step (this device)
+var _elements := PackedFloat64Array()
+var _planets_t := NAN
+var _planets_at_t := PackedFloat64Array()
+var _gx := 0.0
+var _gy := 0.0
+var _gz := 0.0
+var _field_rate_sq := 0.0
+var _potential := 0.0
 var _bcache := {}                       # body index -> [t, x, y, z, vx, vy, vz] (the last few times)
 
 static func load_scenario() -> Dictionary:
@@ -78,6 +91,12 @@ func setup(scenario: Dictionary) -> WfFlightModel:
 		bodies.append({"name": n, "a": float(b["a_m"]), "e": float(b["e"]), "n": float(b["n_rad_s"]), "M0": float(b["M0_rad"]),
 			"P": PackedFloat64Array(b["P"]), "Q": PackedFloat64Array(b["Q"]), "gm": float(b["gm"]), "soi": float(b["soi_m"]),
 			"radius": float(b["radius_m"])})
+	_elements.clear()
+	for b in bodies:
+		_elements.append_array(PackedFloat64Array([b["a"], b["e"], b["n"], b["M0"], b["a"] * sqrt(1.0 - b["e"] * b["e"])]))
+		_elements.append_array(b["P"])
+		_elements.append_array(b["Q"])
+		_elements.append(b["gm"])
 	var cs := {}
 	for p in plan["phases"]:
 		cs[float(p["t0"])] = true
@@ -110,7 +129,7 @@ func reset() -> void:
 func copy() -> WfFlightModel:
 	var m := WfFlightModel.new()
 	m.sc = sc; m.ok = ok; m.h = h; m.gm_sun = gm_sun; m.c_light = c_light; m.thrust_n = thrust_n; m.mdot = mdot; m.m_dry = m_dry
-	m.bodies = bodies; m.cuts = cuts; m.plan = plan
+	m.bodies = bodies; m._elements = _elements; m.cuts = cuts; m.plan = plan
 	m.t = t; m.s = s.duplicate(); m.prev_t = prev_t; m.prev_s = prev_s.duplicate(); m.met = met; m.warp_i = warp_i
 	m.arrival_s = arrival_s.duplicate(); m.mode = mode; m.throttle = throttle; m.yaw_deg = yaw_deg; m.pitch_deg = pitch_deg; m.deviated = deviated; m.log = log.duplicate(true)
 	return m
@@ -149,62 +168,106 @@ func body_state(i: int, tt: float) -> PackedFloat64Array:
 	return out
 
 # ------------------------------------------------------------------------------------------------------------------------- dynamics
-## d/dt of the state: gravity of the Sun and the three bodies, thrust (unit direction u, fraction thr), mass flow, proper time.
-func _deriv(tt: float, y: PackedFloat64Array, u: PackedFloat64Array, thr: float) -> PackedFloat64Array:
-	var rx := y[0]
-	var ry := y[1]
-	var rz := y[2]
-	var n := sqrt(rx * rx + ry * ry + rz * rz)
-	var k := -gm_sun / (n * n * n)
-	var ax := k * rx
-	var ay := k * ry
-	var az := k * rz
-	var phi := -gm_sun / n
-	for i in bodies.size():
-		var b := body_state(i, tt)
-		var dx := rx - b[0]
-		var dy := ry - b[1]
-		var dz := rz - b[2]
-		var dn := sqrt(dx * dx + dy * dy + dz * dz)
-		var gm: float = bodies[i]["gm"]
-		k = -gm / (dn * dn * dn)
-		ax += k * dx
-		ay += k * dy
-		az += k * dz
-		phi -= gm / dn
-	var dm := 0.0
-	var dv := 0.0
-	if thr > 0.0:
-		var at := thrust_n * thr / y[6]
-		ax += at * u[0]
-		ay += at * u[1]
-		az += at * u[2]
-		dm = -mdot * thr
-		dv = at
-	var v2 := y[3] * y[3] + y[4] * y[4] + y[5] * y[5]
-	var cc := c_light * c_light
-	return PackedFloat64Array([y[3], y[4], y[5], ax, ay, az, dm, dv, 1.0 - 0.5 * v2 / cc + phi / cc])
+func _planets(tt: float) -> PackedFloat64Array:
+	if tt == _planets_t:
+		return _planets_at_t
+	var out := PackedFloat64Array()
+	out.resize(9)
+	var j := 0
+	for i in range(0, _elements.size(), ELEMENTS_PER_BODY):
+		var e := _elements[i + 1]
+		var M := fposmod(_elements[i + 3] + _elements[i + 2] * tt, TAU)
+		var E := M + e * sin(M) * (1.0 + e * cos(M))
+		E -= (E - e * sin(E) - M) / (1.0 - e * cos(E))
+		E -= (E - e * sin(E) - M) / (1.0 - e * cos(E))
+		var x := _elements[i] * (cos(E) - e)
+		var y := _elements[i + 4] * sin(E)
+		out[j] = _elements[i + 5] * x + _elements[i + 8] * y
+		out[j + 1] = _elements[i + 6] * x + _elements[i + 9] * y
+		out[j + 2] = _elements[i + 7] * x + _elements[i + 10] * y
+		j += 3
+	_planets_t = tt
+	_planets_at_t = out
+	return out
 
-func _axpy(y: PackedFloat64Array, a: float, k: PackedFloat64Array) -> PackedFloat64Array:
-	var o := y.duplicate()
-	for i in 9:
-		o[i] += a * k[i]
-	return o
+func _evaluate_gravity(tt: float, x: float, y: float, z: float) -> void:
+	var p := _planets(tt)
+	var d2 := x * x + y * y + z * z
+	var d := sqrt(d2)
+	var k := gm_sun / (d2 * d)
+	var ax := -k * x
+	var ay := -k * y
+	var az := -k * z
+	var rate_sq := k
+	var phi := -gm_sun / d
+	var gm_at := ELEMENTS_PER_BODY - 1
+	for j in range(0, 9, 3):
+		var dx := x - p[j]
+		var dy := y - p[j + 1]
+		var dz := z - p[j + 2]
+		d2 = dx * dx + dy * dy + dz * dz
+		d = sqrt(d2)
+		var gm := _elements[gm_at]
+		gm_at += ELEMENTS_PER_BODY
+		k = gm / (d2 * d)
+		ax -= k * dx
+		ay -= k * dy
+		az -= k * dz
+		rate_sq += k
+		phi -= gm / d
+	_gx = ax
+	_gy = ay
+	_gz = az
+	_field_rate_sq = rate_sq
+	_potential = phi
 
-func _rk4(tt: float, y: PackedFloat64Array, dt: float, u: PackedFloat64Array, thr: float) -> PackedFloat64Array:
-	var k1 := _deriv(tt, y, u, thr)
-	var k2 := _deriv(tt + dt / 2.0, _axpy(y, dt / 2.0, k1), u, thr)
-	var k3 := _deriv(tt + dt / 2.0, _axpy(y, dt / 2.0, k2), u, thr)
-	var k4 := _deriv(tt + dt, _axpy(y, dt, k3), u, thr)
-	var o := y.duplicate()
-	for i in 9:
-		o[i] += dt / 6.0 * (k1[i] + 2.0 * k2[i] + 2.0 * k3[i] + k4[i])
-	return o
-
-## Gravity alone at a heliocentric point (for the guidance law).
-func gravity(tt: float, x: float, y: float, z: float) -> PackedFloat64Array:
-	var d := _deriv(tt, PackedFloat64Array([x, y, z, 0, 0, 0, 1, 0, 0]), PackedFloat64Array([1, 0, 0]), 0.0)
-	return PackedFloat64Array([d[3], d[4], d[5]])
+## Classical Runge-Kutta-Nystroem, order 4, three force evaluations: gravity and thrust depend on time and place, not on velocity.
+## The gravity at the start of the step is the last one evaluated.
+func _integrate(tt: float, y: PackedFloat64Array, dt: float, u: PackedFloat64Array, thr: float) -> PackedFloat64Array:
+	var x0 := y[0]
+	var y0 := y[1]
+	var z0 := y[2]
+	var vx := y[3]
+	var vy := y[4]
+	var vz := y[5]
+	var half := 0.5 * dt
+	var flow := mdot * thr
+	var thrust_1 := thrust_n * thr / y[6]
+	var thrust_2 := thrust_n * thr / (y[6] - flow * half)
+	var thrust_3 := thrust_n * thr / (y[6] - flow * dt)
+	var ux := u[0]
+	var uy := u[1]
+	var uz := u[2]
+	var ax1 := _gx + thrust_1 * ux
+	var ay1 := _gy + thrust_1 * uy
+	var az1 := _gz + thrust_1 * uz
+	var phi_1 := _potential
+	var q := 0.5 * half * half
+	_evaluate_gravity(tt + half, x0 + half * vx + q * ax1, y0 + half * vy + q * ay1, z0 + half * vz + q * az1)
+	var ax2 := _gx + thrust_2 * ux
+	var ay2 := _gy + thrust_2 * uy
+	var az2 := _gz + thrust_2 * uz
+	var phi_2 := _potential
+	q = 0.5 * dt * dt
+	_evaluate_gravity(tt + dt, x0 + dt * vx + q * ax2, y0 + dt * vy + q * ay2, z0 + dt * vz + q * az2)
+	var phi_3 := _potential
+	var q1 := dt * dt / 6.0
+	var q2 := dt * dt / 3.0
+	var w1 := dt / 6.0
+	var w2 := 2.0 * dt / 3.0
+	var vx3 := vx + w1 * (ax1 + _gx + thrust_3 * ux) + w2 * ax2
+	var vy3 := vy + w1 * (ay1 + _gy + thrust_3 * uy) + w2 * ay2
+	var vz3 := vz + w1 * (az1 + _gz + thrust_3 * uz) + w2 * az2
+	var vx2 := vx + 0.5 * half * (ax1 + ax2)
+	var vy2 := vy + 0.5 * half * (ay1 + ay2)
+	var vz2 := vz + 0.5 * half * (az1 + az2)
+	var clock_1 := phi_1 - 0.5 * (vx * vx + vy * vy + vz * vz)
+	var clock_2 := phi_2 - 0.5 * (vx2 * vx2 + vy2 * vy2 + vz2 * vz2)
+	var clock_3 := phi_3 - 0.5 * (vx3 * vx3 + vy3 * vy3 + vz3 * vz3)
+	return PackedFloat64Array([
+		x0 + dt * vx + q1 * ax1 + q2 * ax2, y0 + dt * vy + q1 * ay1 + q2 * ay2, z0 + dt * vz + q1 * az1 + q2 * az2, vx3, vy3, vz3,
+		y[6] - flow * dt, y[7] + w1 * (thrust_1 + thrust_3) + w2 * thrust_2,
+		y[8] + dt + (w1 * (clock_1 + clock_3) + w2 * clock_2) / (c_light * c_light)])
 
 # -------------------------------------------------------------------------------------------------------------------------- the plan
 func phase_at(tt: float) -> Dictionary:
@@ -242,13 +305,13 @@ func _offset(u: PackedFloat64Array) -> PackedFloat64Array:
 	var az := atan2(y, x)
 	return PackedFloat64Array([cos(el) * cos(az), cos(el) * sin(az), sin(el)])
 
-## E-guidance (fixed arrival time, zero-effort miss and velocity, gravity held at its local value): a = 6 ZEM / tgo^2 - 2 ZEV / tgo,
+## E-guidance (fixed arrival time, zero-effort miss and velocity, gravity held at its value at the start of the step, the last one evaluated): a = 6 ZEM / tgo^2 - 2 ZEV / tgo,
 ## along a, at |a| / a_max of full thrust. It flies through the last step (tgo down to one step), which closes to < 1 m and mm/s.
 func _guide(tt: float, y: PackedFloat64Array) -> Array:
 	var tgo := float(plan["t_arr"]) - tt
 	if tgo < 0.5 * h:
 		return [last_dir, 0.0]
-	var g := gravity(tt, y[0], y[1], y[2])
+	var g := PackedFloat64Array([_gx, _gy, _gz])
 	var rT: Array = plan["target"]["r"]
 	var vT: Array = plan["target"]["v"]
 	var a := PackedFloat64Array([0, 0, 0])
@@ -261,21 +324,32 @@ func _guide(tt: float, y: PackedFloat64Array) -> Array:
 		return [last_dir, 0.0]
 	return [PackedFloat64Array([a[0] / an, a[1] / an, a[2] / an]), minf(1.0, an / (thrust_n / y[6]))]
 
-## One physics step from t to the next grid point or plan boundary.
-func step() -> void:
-	var g_next := (floorf(t / h + 1e-9) + 1.0) * h
-	var tn := g_next
+func _grid_after(tt: float, spacing: float) -> float:
+	return (floorf(tt / spacing + 1e-9) + 1.0) * spacing
+
+## Guidance steers every 60 s, and the last stride before the arrival stays fine so that the arrival is announced on time.
+func _may_stride() -> bool:
+	return mode != "GUIDE" and _field_rate_sq * STRIDE_S * STRIDE_S <= STRIDE_MAX_FIELD_ANGLE_RAD * STRIDE_MAX_FIELD_ANGLE_RAD \
+		and s[6] - mdot * STRIDE_S > m_dry and (mode == "ORBIT" or t + STRIDE_S < float(plan["t_arr"]))
+
+func _next_knot() -> float:
+	var tn := _grid_after(t, STRIDE_S if _may_stride() else h)
 	for c in cuts:
 		if c > t + 1e-9 and c < tn:
-			tn = c
-			break
+			return c
+	return tn
+
+## One physics step from t to the next grid point or plan boundary.
+func step() -> void:
+	_evaluate_gravity(t, s[0], s[1], s[2])
+	var tn := _next_knot()
 	var cmd := command(t, tn - t, s)
 	var thr: float = cmd[1]
 	if s[6] <= m_dry:
 		thr = 0.0
 	prev_t = t
 	prev_s = s
-	s = _rk4(t, s, tn - t, cmd[0], thr)
+	s = _integrate(t, s, tn - t, cmd[0], thr)
 	t = tn
 	last_thrust = thr
 	if thr > 0.0:
@@ -285,6 +359,15 @@ func step() -> void:
 		arrival_s = s.duplicate()
 		log.append([t, "mode", "ORBIT"])
 	steps_total += 1
+
+## Ends the step under way at the next whole second after the time shown, still flown as commanded before, so that a new command acts there.
+func _cut_step_for_command() -> void:
+	var t_command := ceilf(met / COMMAND_GRID_S) * COMMAND_GRID_S
+	if mode == "ORBIT" or t_command <= prev_t or t_command >= t:
+		return
+	_evaluate_gravity(prev_t, prev_s[0], prev_s[1], prev_s[2])
+	s = _integrate(prev_t, prev_s, t_command - prev_t, last_dir, last_thrust)
+	t = t_command
 
 ## Advance the integration so that the knot after `to` exists (presentation interpolates); returns steps taken.
 func advance_to(to: float, budget := 1 << 30) -> int:
@@ -296,7 +379,7 @@ func advance_to(to: float, budget := 1 << 30) -> int:
 	if n > 0:
 		step_us = 0.9 * step_us + 0.1 * (Time.get_ticks_usec() - t0) / float(n) if step_us > 0.0 else (Time.get_ticks_usec() - t0) / float(n)
 	if ghost != null:
-		ghost.advance_to(to, budget)
+		ghost.advance_to(minf(to, t), budget)
 	return n
 
 ## One 60 Hz tick of the session: the mission clock moves dt x warp, held back only by the per-tick step budget.
@@ -315,7 +398,7 @@ func tick(dt: float) -> void:
 		ghost.met = met
 
 # ---------------------------------------------------------------------------------------------------------------------------- helm
-## A helm command: it acts from the next step not yet integrated (time t). Returns a short line for the HUD.
+## A helm command: it acts from the next whole second of mission time (time t once the step under way is cut). Returns a short line for the HUD.
 func command_helm(what: String, value = null) -> String:
 	var line := ""
 	match what:
@@ -324,24 +407,29 @@ func command_helm(what: String, value = null) -> String:
 			if v == throttle:
 				return ""
 			_deviate()
+			_cut_step_for_command()
 			throttle = v
 			line = "Throttle %d %%" % roundi(throttle * 100.0)
 		"yaw":
 			_deviate()
+			_cut_step_for_command()
 			yaw_deg = clampf(yaw_deg + float(value), -30.0, 30.0)
 			line = "Course %+.0f° yaw" % yaw_deg
 		"pitch":
 			_deviate()
+			_cut_step_for_command()
 			pitch_deg = clampf(pitch_deg + float(value), -30.0, 30.0)
 			line = "Course %+.0f° pitch" % pitch_deg
 		"guide":
 			if mode == "ORBIT":
 				return "Arrived: engines safe."
+			_cut_step_for_command()
 			mode = "GUIDE"
 			line = "Guidance to the Mars arrival point at T+%s" % met_text(float(plan["t_arr"]))
 		"plan":
 			if mode == "ORBIT":
 				return "Arrived: engines safe."
+			_cut_step_for_command()
 			mode = "PLAN"
 			line = "Flying the plan's burns"
 		"warp":
