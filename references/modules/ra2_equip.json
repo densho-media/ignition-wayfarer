@@ -357,8 +357,8 @@
     "Prod_RA2_FWB_Fittings": {
      "centroid": [
       1.6750871815891695,
-      -1.1672545776442114,
-      0.03988575704657214
+      -1.1676850889374346,
+      0.039327058375321196
      ],
      "component_id": "RA2.FWB.FITTINGS",
      "faces": 2869,
@@ -397,7 +397,7 @@
      ],
      "min": [
       1.6030000448226929,
-      -1.9982939958572388,
+      -1.997986078262329,
       -1.5800000429153442
      ],
      "parent": null,
@@ -617,14 +617,14 @@
    }
   }
  },
- "git_dirty": false,
- "git_revision": "2e18d67eaca78b4ad7779170f4e0a60e736a2379",
- "inputs_hash": "bcd7935a4cde13b4",
+ "git_dirty": true,
+ "git_revision": "d00392d8096a61af09e79280a08797f893a1d477",
+ "inputs_hash": "64404b24d04a3e28",
  "module": "WF-RING-A",
  "note": "A publication makes the pack eligible for integration; it is not an owner acceptance and changes no maturity or canon.",
  "pack": "ra2_equip",
  "pack_version": 2,
- "published_utc": "2026-12-24T20:52:54Z",
+ "published_utc": "2026-12-24T21:10:25Z",
  "spec_sha256": "7fa9ec2a9c291558ab6300d61215f7b856c104b97cdcb89a5ef527cfa126add3",
  "version": 2
 }
