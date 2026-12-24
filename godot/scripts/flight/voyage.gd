@@ -1,0 +1,977 @@
+class_name WfVoyage
+extends WfFlightModel
+## The voyage from the Luna Yard to any destination of data/simulations/wf_voyage_v1.json and back (#202): the same integrator, clock, warp
+## and command rules as WfFlightModel, flown through the catalogue's Solar System (WfOrbitTracks) instead of the training flight's plan.
+##
+## The guidance is closed loop: it knows only where the ship is and where it wants to go, so it flies on from anything the visitor does. A leg
+## is tugs out of the berth, a drift clear of the Yard, a turn, a burn, a coast when the cruise speed is reached, a flip, a braking burn that ends in the
+## arrival orbit. Decisions fall only at the knots of the physics grid, so the same commands give the same flight at any warp.
+## The Yard is a chosen place on a circle round the Moon, holding its attitude to the stars; the tugs' pull is the only force that is not
+## gravity or the drive.
+
+const VOYAGE_PATHS := ["res://generated/wf_voyage_v1.json", "res://../data/simulations/wf_voyage_v1.json"]
+const VOYAGE_WARPS := [1.0, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0]
+const STRIDES_S := [3600.0, 600.0]
+const MOORED_STRIDE_S := 86400.0
+const STRIDE_MAX_SHARE_OF_DISTANCE := 0.1
+const STRIDE_MAX_SHARE_OF_LEG := 1.0 / 200.0
+const TICK_BUDGET_US := 8000              # what one tick may spend on steps before the picture waits; the clock lags instead
+const SAFE_ORBIT_LOW := 0.7
+const SAFE_ORBIT_HIGH := 1.4
+const LAST_STEPS_FROM_S := 1200.0
+const LAST_STEPS_S := 15.0
+const FAINTEST_PULL_M_S2 := 1e-10
+const EARTH_MOON_AS_ONE_BEYOND_M := 4.5e10
+const EARTH_MOON := "EARTH_MOON_BARYCENTRE"
+const SPEED_BEYOND_SUN_FRAME_M_S := 5e4
+const BURNING_CLEARANCE_RADII := 3.0
+const NEAR_BODY_M := 5e9
+const PEAK_SPEED_BRAKE_SHARE_MARGIN := 0.05
+const COURSE_STEP_DEG := 5.0
+const OPENING_SEARCH_DAYS := 800
+const OPENING_STEP_DAYS := 2.0
+const DAY_S := 86400.0
+const UNDER_WAY := ["CLEAR", "TURN", "BURN", "COAST", "FLIP", "BRAKE"]
+const STATE_FIELDS := ["t", "prev_t", "met", "throttle", "last_thrust", "cruise_m_s", "leg_s", "t_arrive", "turn_t0", "turn_t1", "clear_since", "tug_x", "tug_y", "tug_z"]
+const VECTOR_FIELDS := ["s", "prev_s", "last_dir", "dir_before", "turn_from", "turn_to", "arrive_at", "arrive_along", "arrival_s"]
+const TEXT_FIELDS := ["phase", "target", "port"]
+
+var tracks: WfOrbitTracks
+var guidance := {}
+var yard := {}
+var destinations := {}
+var end_t := 0.0
+var phase := "MOORED"
+var target := ""
+var port := "LUNA_YARD"
+var paused := false
+var cruise_m_s := 0.0                    # the speed this leg may reach and still keep the propellant to come home
+var leg_s := 0.0                         # how long the leg still took at the last knot, where the next reckoning starts
+var t_arrive := INF
+var turn_t0 := 0.0
+var turn_t1 := 0.0
+var turn_from := PackedFloat64Array([1.0, 0.0, 0.0])
+var turn_to := PackedFloat64Array([1.0, 0.0, 0.0])
+var dir_before := PackedFloat64Array([1.0, 0.0, 0.0])
+var arrive_at := PackedFloat64Array()    # arrival point from the body's centre, unit vector
+var arrive_along := PackedFloat64Array() # direction of the arrival orbit's motion, unit vector
+var clear_since := 0.0
+var tug_x := 0.0
+var tug_y := 0.0
+var tug_z := 0.0
+var last_port := {}                      # save() of the last time in port, for coming back after a mishap
+var why_waiting := ""
+var hit := ""
+var warp_ended := false
+var _sources: Array = []                 # [[id, gm], ...] beside the Sun
+var _active: Array = []
+var _starts := {}                        # source id -> its state at the start of the step
+var _nearest_m := INF
+var _yard_x := PackedFloat64Array()
+var _yard_y := PackedFloat64Array()
+var _yard_rate := 0.0
+var _command_dir := PackedFloat64Array([1.0, 0.0, 0.0])
+var _command_thrust := 0.0
+var _event_t := INF
+var _gain_m_s := 0.0
+var _leg_left_s := INF
+
+static func load_voyage() -> Dictionary:
+	for p: String in VOYAGE_PATHS:
+		var path: String = ProjectSettings.globalize_path("res://").path_join(p.trim_prefix("res://")) if p.contains("..") else p
+		if FileAccess.file_exists(path):
+			var d = JSON.parse_string(FileAccess.get_file_as_string(path))
+			if d is Dictionary:
+				return d
+	return {}
+
+func setup(scenario: Dictionary) -> WfFlightModel:
+	return setup_with(scenario, WfSolarCatalogue.from_file())
+
+func setup_with(scenario: Dictionary, catalogue: WfSolarCatalogue) -> WfVoyage:
+	sc = scenario
+	ok = not sc.is_empty() and catalogue.ok
+	if not ok:
+		return self
+	h = 60.0
+	guidance = sc["guidance"]
+	yard = sc["yard"]
+	c_light = float(sc["constants"]["c"])
+	gm_sun = float(sc["gm_m3_s2"]["SUN"])
+	thrust_n = float(sc["ship"]["thrust_n"])
+	mdot = float(sc["ship"]["mdot_kg_s"])
+	m_dry = float(sc["ship"]["dry_kg"])
+	tracks = WfOrbitTracks.new().setup(catalogue, float(sc["epoch"]["jd_tdb"]))
+	end_t = (float(sc["end"]["jd_tdb"]) - float(sc["epoch"]["jd_tdb"])) * DAY_S
+	for d in sc["destinations"]:
+		destinations[d["id"]] = d
+	for id in sc["gm_m3_s2"]:
+		if id != "SUN":
+			_sources.append([id, float(sc["gm_m3_s2"][id])])
+	_sources.append([EARTH_MOON, float(sc["gm_m3_s2"]["EARTH"]) + float(sc["gm_m3_s2"]["MOON"])])
+	var at := deg_to_rad(float(yard["phase_deg"]))
+	_yard_x = PackedFloat64Array([cos(at), sin(at), 0.0])
+	_yard_y = PackedFloat64Array([-sin(at), cos(at), 0.0])
+	_yard_rate = sqrt(float(sc["gm_m3_s2"]["MOON"]) / pow(float(yard["orbit_radius_m"]), 3.0))
+	reset()
+	return self
+
+func reset() -> void:
+	t = 0.0
+	prev_t = 0.0
+	met = 0.0
+	s = yard_state(0.0) + PackedFloat64Array([float(sc["ship"]["m0_kg"]), 0.0, 0.0])
+	prev_s = s.duplicate()
+	log.clear()
+	lag_ticks = 0
+	warp_i = 0
+	arrival_s = PackedFloat64Array()
+	target = ""
+	paused = false
+	_moor()
+	last_port = {}
+
+func _moor() -> void:
+	mode = "GUIDE"
+	phase = "MOORED"
+	port = "LUNA_YARD"
+	throttle = 1.0
+	last_thrust = 0.0
+	_push(0.0)
+	_hold_bow(_yard_y)
+
+func _hold_bow(direction: PackedFloat64Array) -> void:
+	last_dir = direction
+	dir_before = direction
+	turn_from = direction
+	turn_to = direction
+	turn_t0 = t
+	turn_t1 = t
+
+func _push(accel: float) -> void:
+	tug_x = accel * _yard_y[0]
+	tug_y = accel * _yard_y[1]
+	tug_z = accel * _yard_y[2]
+
+func copy() -> WfFlightModel:
+	var other := WfVoyage.new().setup_with(sc, tracks.catalogue)
+	other.restore(save())
+	return other
+
+# ----------------------------------------------------------------------------------------------------------------------- where things are
+
+func yard_state(tt: float) -> PackedFloat64Array:
+	var out := tracks.state("MOON", tt)
+	var radius := float(yard["orbit_radius_m"])
+	var c := cos(_yard_rate * tt) * radius
+	var d := sin(_yard_rate * tt) * radius
+	for i in 3:
+		out[i] += c * _yard_x[i] + d * _yard_y[i]
+		out[3 + i] += _yard_rate * (c * _yard_y[i] - d * _yard_x[i])
+	return out
+
+## How far that is, in the time light takes and in the time at the most speed this ship plans for.
+func distance_felt(distance_m: float) -> String:
+	var light_s := distance_m / float(sc["constants"]["c"])
+	var share := float(guidance["cruise_share_of_c"])
+	return "Light takes %s; %.1f %% of its speed takes %s." % [span_text(light_s), share * 100.0, span_text(light_s / share)]
+
+static func span_text(seconds: float) -> String:
+	var hours := seconds / 3600.0
+	if hours < 1.0:
+		return "%d minutes" % maxi(1, roundi(seconds / 60.0))
+	if hours < 48.0:
+		return "%.1f hours" % hours
+	return "%s days" % WfFlightModel._num(roundf(hours / 24.0)) if hours < 24.0 * 730.0 else "%s years" % WfFlightModel._num(roundf(seconds / (365.25 * DAY_S)))
+
+## The world an eye sees where the flight reckons with a barycentre.
+static func body_shown(id: String) -> String:
+	return {"EARTH_MOON_BARYCENTRE": "EARTH", "PLUTO_BARYCENTRE": "PLUTO"}.get(id, id)
+
+func body_place(id: String, tt: float) -> PackedFloat64Array:
+	return PackedFloat64Array([0.0, 0.0, 0.0, 0.0, 0.0, 0.0]) if id == "SUN" else tracks.state(id, tt)
+
+func rel_body(name: String, smp: Dictionary) -> Array:
+	var r: Array = smp["r"]
+	var b := body_place(name, float(smp["t"]))
+	return [b[0] - float(r[0]), b[1] - float(r[1]), b[2] - float(r[2])]
+
+## From the ship to the Yard's berth, metres, ecliptic axes.
+func rel_yard(smp: Dictionary) -> Array:
+	var y := yard_state(float(smp["t"]))
+	var r: Array = smp["r"]
+	return [y[0] - float(r[0]), y[1] - float(r[1]), y[2] - float(r[2])]
+
+func sample(tt := -1.0) -> Dictionary:
+	if phase != "MOORED":
+		return super(tt)
+	var at := met if tt < 0.0 else tt
+	var y := yard_state(at)
+	return {"t": at, "r": [y[0], y[1], y[2]], "v": [y[3], y[4], y[5]], "m": s[6], "dv": s[7], "tau": lerpf(prev_s[8], s[8], clampf((at - prev_t) / maxf(t - prev_t, 1.0), 0.0, 1.0))}
+
+func destination_place(id: String, tt: float) -> PackedFloat64Array:
+	var d: Dictionary = destinations[id]
+	if d["kind"] != "POINT":
+		return body_place(d["body"], tt)
+	var lon := deg_to_rad(float(d["longitude_deg"]))
+	var lat := deg_to_rad(float(d["latitude_deg"]))
+	var far := float(d["distance_au"]) * float(sc["constants"]["au_m"])
+	return PackedFloat64Array([far * cos(lat) * cos(lon), far * cos(lat) * sin(lon), far * sin(lat), 0.0, 0.0, 0.0])
+
+func target_name() -> String:
+	return str(destinations[target]["name"]) if target != "" else str(destinations[port]["name"]) if port != "" else "The Sun"
+
+func target_distance_m() -> float:
+	var smp := sample()
+	var id := target if target != "" else port
+	var there := destination_place(id, float(smp["t"])) if id != "" else PackedFloat64Array([0.0, 0.0, 0.0])
+	return sqrt(pow(there[0] - float(smp["r"][0]), 2) + pow(there[1] - float(smp["r"][1]), 2) + pow(there[2] - float(smp["r"][2]), 2))
+
+func target_speed_m_s() -> float:
+	var smp := sample()
+	var id := target if target != "" else port
+	var there := destination_place(id, float(smp["t"])) if id != "" else PackedFloat64Array([0.0, 0.0, 0.0, 0.0, 0.0, 0.0])
+	return sqrt(pow(there[3] - float(smp["v"][0]), 2) + pow(there[4] - float(smp["v"][1]), 2) + pow(there[5] - float(smp["v"][2]), 2))
+
+# --------------------------------------------------------------------------------------------------------------------------------- physics
+
+## Every body at the start of a step: which ones pull enough to matter until its end, and how near the nearest is.
+func _survey() -> void:
+	_starts.clear()
+	_active.clear()
+	var x := s[0]
+	var y := s[1]
+	var z := s[2]
+	var pair := tracks.state(EARTH_MOON, t)
+	var pair_far := _length3(pair[0] - x, pair[1] - y, pair[2] - z) > EARTH_MOON_AS_ONE_BEYOND_M
+	_nearest_m = _length3(x, y, z)
+	for source in _sources:
+		var id: String = source[0]
+		if (id == EARTH_MOON) != pair_far and id in ["EARTH", "MOON", EARTH_MOON]:
+			continue
+		var there := pair if id == EARTH_MOON else tracks.state(id, t)
+		var d := _length3(there[0] - x, there[1] - y, there[2] - z)
+		_starts[id] = there
+		_nearest_m = minf(_nearest_m, d)
+		if float(source[1]) / (d * d) > FAINTEST_PULL_M_S2:
+			_active.append(source)
+
+static func _length3(x: float, y: float, z: float) -> float:
+	return sqrt(x * x + y * y + z * z)
+
+func _evaluate_gravity(tt: float, x: float, y: float, z: float) -> void:
+	var d2 := x * x + y * y + z * z
+	var d := sqrt(d2)
+	var k := gm_sun / (d2 * d)
+	var ax := -k * x
+	var ay := -k * y
+	var az := -k * z
+	var rate_sq := k
+	var phi := -gm_sun / d
+	var known: bool = tt == t and not _starts.is_empty()
+	for source in _active:
+		var there: PackedFloat64Array = _starts[source[0]] if known else tracks.state(source[0], tt)
+		var dx := x - there[0]
+		var dy := y - there[1]
+		var dz := z - there[2]
+		d2 = dx * dx + dy * dy + dz * dz
+		d = sqrt(d2)
+		var gm: float = source[1]
+		k = gm / (d2 * d)
+		ax -= k * dx
+		ay -= k * dy
+		az -= k * dz
+		rate_sq += k
+		phi -= gm / d
+	_gx = ax + tug_x
+	_gy = ay + tug_y
+	_gz = az + tug_z
+	_field_rate_sq = rate_sq
+	_potential = phi
+
+func step() -> void:
+	var limit := end_t
+	if phase == "MOORED":
+		prev_t = t
+		prev_s = s
+		t = minf(_grid_after(t, MOORED_STRIDE_S), limit)
+		var at := yard_state(t)
+		s = at + PackedFloat64Array([s[6], s[7], s[8] + (t - prev_t) * (1.0 - _clock_loss(at))])
+		steps_total += 1
+		return
+	if phase == "LOST":
+		prev_t = t
+		prev_s = s
+		t = _grid_after(t, h)
+		return
+	_survey()
+	_evaluate_gravity(t, s[0], s[1], s[2])
+	_decide()
+	if phase == "LOST":
+		return
+	var tn := minf(_next_knot(), limit)
+	var dt := tn - t
+	var thrust := 0.0 if s[6] - mdot * dt <= m_dry else _command_thrust
+	if phase == "BURN" and thrust > 0.0:
+		thrust = minf(thrust, _gain_m_s / (thrust_n / s[6] * dt))
+	if thrust > 0.0:
+		thrust *= _steer_no_faster_than_the_ship_turns(dt)
+	dir_before = last_dir
+	if thrust > 0.0:
+		last_dir = _command_dir
+		port = ""
+	prev_t = t
+	prev_s = s
+	s = _integrate(t, s, dt, last_dir, thrust)
+	t = tn
+	last_thrust = thrust
+	steps_total += 1
+	_look_for_impact()
+
+## Keeps the commanded direction within what the ship can turn in a step; returns the share of the thrust that still points as asked.
+func _steer_no_faster_than_the_ship_turns(dt: float) -> float:
+	var most := deg_to_rad(float(guidance["turn_rate_deg_s"])) * dt
+	var asked := _angle(last_dir, _command_dir)
+	if asked <= most:
+		return 1.0
+	_command_dir = _turned(last_dir, _command_dir, most / asked)
+	return maxf(0.0, cos(asked - most))
+
+func _clock_loss(at: PackedFloat64Array) -> float:
+	return (gm_sun / _length3(at[0], at[1], at[2]) + 0.5 * (at[3] * at[3] + at[4] * at[4] + at[5] * at[5])) / (c_light * c_light)
+
+func _next_knot() -> float:
+	var speed := _length3(s[3], s[4], s[5]) + SPEED_BEYOND_SUN_FRAME_M_S
+	var tn := _grid_after(t, h)
+	for stride in STRIDES_S:
+		if stride * stride * _field_rate_sq <= STRIDE_MAX_FIELD_ANGLE_RAD * STRIDE_MAX_FIELD_ANGLE_RAD \
+				and speed * stride <= STRIDE_MAX_SHARE_OF_DISTANCE * _nearest_m and stride <= STRIDE_MAX_SHARE_OF_LEG * _leg_left_s:
+			tn = _grid_after(t, stride)
+			break
+	return minf(tn, _event_t) if _event_t > t else tn
+
+## A pass through a body, found on the straight line of the step as the body sees it.
+func _look_for_impact() -> void:
+	for id in _starts.keys() + ["SUN"]:
+		var from := PackedFloat64Array([0.0, 0.0, 0.0]) if id == "SUN" else _starts[id] as PackedFloat64Array
+		var radius := _radius_m(id)
+		var a := PackedFloat64Array([prev_s[0] - from[0], prev_s[1] - from[1], prev_s[2] - from[2]])
+		var reach := _length3(s[0] - prev_s[0], s[1] - prev_s[1], s[2] - prev_s[2])
+		if _length3(a[0], a[1], a[2]) > 2.0 * (reach + radius) + SPEED_BEYOND_SUN_FRAME_M_S * (t - prev_t):
+			continue
+		var to := body_place(id, t)
+		var b := PackedFloat64Array([s[0] - to[0], s[1] - to[1], s[2] - to[2]])
+		if _closest_on_line(a, b) < radius:
+			hit = id
+			phase = "LOST"
+			last_thrust = 0.0
+			warp_ended = true
+			log.append([t, "lost", id])
+			return
+
+func _radius_m(id: String) -> float:
+	var shown := body_shown(id)
+	return WfCelestialLooks.radius(shown, tracks.catalogue.bodies[shown])["radius_m"]
+
+static func _closest_on_line(a: PackedFloat64Array, b: PackedFloat64Array) -> float:
+	var d := WfCelestialStates.between(a, b)
+	var long_sq := _dot(d, d)
+	var u := clampf(-_dot(a, d) / long_sq, 0.0, 1.0) if long_sq > 0.0 else 0.0
+	return _length3(a[0] + u * d[0], a[1] + u * d[1], a[2] + u * d[2])
+
+static func _dot(a: PackedFloat64Array, b: PackedFloat64Array) -> float:
+	return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
+
+# ------------------------------------------------------------------------------------------------------------------------------- guidance
+
+## What the ship does from this knot on. A phase that is over hands on to the next at once.
+func _decide() -> void:
+	for _k in UNDER_WAY.size():
+		var before := phase
+		_command_thrust = 0.0
+		_event_t = INF
+		_leg_left_s = INF
+		match phase:
+			"TOW": _tow()
+			"CLEAR": _drift_clear()
+			"TURN": _after_turn("BURN")
+			"BURN": _burn()
+			"COAST": _coast()
+			"FLIP": _after_turn("BRAKE")
+			"BRAKE": _brake()
+			"HAND": _by_hand()
+		if phase == before:
+			return
+
+func _tow() -> void:
+	var y := yard_state(t)
+	var speed := _length3(s[3] - y[3], s[4] - y[4], s[5] - y[5])
+	var pull := float(yard["tug_force_n"]) / s[6]
+	var left := float(yard["tow_speed_m_s"]) - speed
+	if left < 0.5 * pull:
+		_push(0.0)
+		_evaluate_gravity(t, s[0], s[1], s[2])
+		_enter("CLEAR")
+		return
+	_push(pull)
+	_evaluate_gravity(t, s[0], s[1], s[2])
+	_event_t = t + ceilf(left / pull)
+
+func _enter(next: String) -> void:
+	phase = next
+	clear_since = t
+	log.append([t, "phase", next])
+	log = log.slice(-200)
+
+func _drift_clear() -> void:
+	var leg := _leg_now()
+	var u := _unit3(leg["to_gain"])
+	why_waiting = why_not_ignite(u)
+	if why_waiting == "":
+		_turn(u, "TURN")
+
+func _turn(to: PackedFloat64Array, next: String) -> void:
+	turn_from = last_dir
+	turn_to = to
+	turn_t0 = t
+	turn_t1 = t + ceilf(rad_to_deg(_angle(turn_from, to)) / float(guidance["turn_rate_deg_s"]))
+	_enter(next)
+
+func _after_turn(next: String) -> void:
+	if t < turn_t1:
+		_event_t = turn_t1
+		return
+	last_dir = turn_to
+	dir_before = turn_to
+	if next == "BRAKE":
+		_plan_arrival()
+	_enter(next)
+
+## Why the main engine may not light with the bow along u; "" when it may.
+func why_not_ignite(u: PackedFloat64Array) -> String:
+	var y := yard_state(t)
+	var to_yard := PackedFloat64Array([y[0] - s[0], y[1] - s[1], y[2] - s[2]])
+	var yard_m := _length3(to_yard[0], to_yard[1], to_yard[2])
+	if yard_m < float(yard["standoff_m"]):
+		return "The Yard is %s behind. The main engine stays locked until %s." % [dist_text(yard_m), dist_text(float(yard["standoff_m"]))]
+	var plume := deg_to_rad(float(guidance["plume_half_angle_deg"]))
+	var astern := PackedFloat64Array([-u[0], -u[1], -u[2]])
+	if yard_m < NEAR_BODY_M and _angle(astern, to_yard) < plume:
+		return "The Yard is in the way of the exhaust."
+	for id in _starts:
+		var there: PackedFloat64Array = _starts[id]
+		var to := PackedFloat64Array([there[0] - s[0], there[1] - s[1], there[2] - s[2]])
+		var d := _length3(to[0], to[1], to[2])
+		if d > NEAR_BODY_M:
+			continue
+		var seen := asin(minf(1.0, _radius_m(id) / d))
+		if id == "MOON" and _angle(astern, to) < plume + seen:
+			return "The Moon is in the way of the exhaust."
+		if _angle(u, to) < asin(minf(1.0, BURNING_CLEARANCE_RADII * _radius_m(id) / d)):
+			return "%s is in the way ahead." % tracks.catalogue.bodies[id]["name"]
+	return ""
+
+func _leg_now() -> Dictionary:
+	var leg := _leg(target, s, t, leg_s)
+	leg_s = leg["time_s"]
+	_leg_left_s = leg_s
+	return leg
+
+func _burn() -> void:
+	var leg := _leg_now()
+	if _brake_due(leg, s[6]) <= 0.0:
+		_turn(_astern_of(leg), "FLIP")
+		return
+	var gain: PackedFloat64Array = leg["to_gain"]
+	var size := _length3(gain[0], gain[1], gain[2])
+	if float(leg["peak_m_s"]) >= float(leg["cap_m_s"]) and size < 0.01 * thrust_n / s[6] * h:
+		_enter("COAST")
+		return
+	_command_dir = _unit3(gain)
+	_command_thrust = 1.0
+	_gain_m_s = size
+
+func _coast() -> void:
+	var leg := _leg_now()
+	var wait := _brake_due(leg, s[6])
+	if wait <= 0.0:
+		_turn(_astern_of(leg), "FLIP")
+	else:
+		_event_t = t + ceilf(wait)
+
+static func _astern_of(leg: Dictionary) -> PackedFloat64Array:
+	var v := _unit3(leg["closing"])
+	return PackedFloat64Array([-v[0], -v[1], -v[2]])
+
+## Seconds until the ship must turn round to stop in time at this speed; 0 or less: now.
+func _brake_due(leg: Dictionary, mass: float) -> float:
+	var c: float = leg["closing_m_s"]
+	if c <= 0.0:
+		return INF
+	var accel := float(guidance["brake_share"]) * thrust_n / mass
+	var flip_s := ceilf(180.0 / float(guidance["turn_rate_deg_s"])) + float(guidance["settle_s"])
+	return (float(leg["distance_m"]) - c * c / (2.0 * accel)) / c - flip_s
+
+## The way still to go to a destination, as the arrival point sees it: a straight line at a speed that gains on it, burn first, brake last.
+## The destination's motion until then is taken from the catalogue, so the ship aims ahead of a planet.
+func _leg(id: String, y: PackedFloat64Array, tt: float, guess_s := 0.0) -> Dictionary:
+	var d: Dictionary = destinations[id]
+	var accel := thrust_n / y[6]
+	var brake := (float(guidance["brake_share"]) + PEAK_SPEED_BRAKE_SHARE_MARGIN) * accel
+	var body := destination_place(id, tt)
+	var straight := PackedFloat64Array([body[0] - y[0], body[1] - y[1], body[2] - y[2]])
+	var time_s := guess_s if guess_s > 0.0 else 2.0 * sqrt(_length3(straight[0], straight[1], straight[2]) / accel)
+	var way := {}
+	var ahead := _unit3(straight)
+	for _k in 12:
+		var ends := minf(tt + time_s, end_t)
+		body = destination_place(id, ends)
+		var orbit := _arrival_orbit(d, body, ahead)
+		var line := PackedFloat64Array([0.0, 0.0, 0.0])
+		var closing := PackedFloat64Array([0.0, 0.0, 0.0])
+		for i in 3:
+			closing[i] = y[3 + i] - body[3 + i] - orbit["speed_m_s"] * orbit["along"][i]
+			line[i] = body[i] + float(d["radius_m"]) * orbit["at"][i] - (y[3 + i] - closing[i]) * (ends - tt) - y[i]
+		var distance := _length3(line[0], line[1], line[2])
+		ahead = _unit3(line)
+		var c := _dot(closing, ahead)
+		var cap := maxf(cruise_m_s, c)
+		var peak := sqrt((2.0 * distance + c * c / accel) / (1.0 / accel + 1.0 / brake)) if distance > 0.0 else 0.0
+		var speed := minf(peak, cap)
+		var coast_m := maxf(0.0, distance - (speed * speed - c * c) / (2.0 * accel) - speed * speed / (2.0 * brake))
+		var next_s := absf(speed - c) / accel + speed / brake + coast_m / maxf(speed, 1.0)
+		var gain := PackedFloat64Array([speed * ahead[0] - closing[0], speed * ahead[1] - closing[1], speed * ahead[2] - closing[2]])
+		way = {"distance_m": distance, "ahead": ahead, "closing": closing, "closing_m_s": c, "peak_m_s": peak, "cap_m_s": cap, "speed_m_s": speed,
+			"to_gain": gain, "time_s": next_s, "coast_s": coast_m / maxf(speed, 1.0), "at": orbit["at"], "along": orbit["along"]}
+		if absf(next_s - time_s) < 1.0:
+			break
+		time_s = next_s
+	return way
+
+## The arrival point stands on the near side of the body, off the line of approach, on the side the Sun lights; the orbit carries the ship onward past the body.
+func _arrival_orbit(d: Dictionary, body: PackedFloat64Array, ahead: PackedFloat64Array) -> Dictionary:
+	if d["kind"] == "POINT":
+		return {"at": ahead, "along": ahead, "speed_m_s": 0.0}
+	var sunward := PackedFloat64Array([-body[0], -body[1], -body[2]])
+	var on := _dot(sunward, ahead)
+	var side := _unit3(PackedFloat64Array([sunward[0] - on * ahead[0], sunward[1] - on * ahead[1], sunward[2] - on * ahead[2]]))
+	var off := deg_to_rad(float(guidance["arrival_off_axis_deg"]))
+	var at := PackedFloat64Array([0.0, 0.0, 0.0])
+	var along := PackedFloat64Array([0.0, 0.0, 0.0])
+	for i in 3:
+		at[i] = sin(off) * side[i] - cos(off) * ahead[i]
+		along[i] = cos(off) * side[i] + sin(off) * ahead[i]
+	var gm := float(sc["gm_m3_s2"].get(d["body"], 0.0))
+	return {"at": at, "along": along, "speed_m_s": sqrt(gm / float(d["radius_m"])) if d["kind"] == "ORBIT" else 0.0}
+
+func _plan_arrival() -> void:
+	var leg := _leg(target, s, t)
+	arrive_at = leg["at"]
+	arrive_along = leg["along"]
+	t_arrive = t + ceilf(2.0 * float(leg["distance_m"]) / maxf(float(leg["closing_m_s"]), 1.0))
+	for _k in 8:
+		var goal := arrival_goal(t_arrive)
+		var line := PackedFloat64Array([0.0, 0.0, 0.0])
+		var closing := PackedFloat64Array([0.0, 0.0, 0.0])
+		for i in 3:
+			closing[i] = s[3 + i] - goal[3 + i]
+			line[i] = goal[i] - goal[3 + i] * (t_arrive - t) - s[i]
+		t_arrive = t + ceilf(2.0 * _length3(line[0], line[1], line[2]) / maxf(_length3(closing[0], closing[1], closing[2]), 1.0))
+
+func arrival_goal(tt: float) -> PackedFloat64Array:
+	var d: Dictionary = destinations[target]
+	var goal := destination_place(target, tt)
+	var speed := sqrt(float(sc["gm_m3_s2"].get(d["body"], 0.0)) / float(d["radius_m"])) if d["kind"] == "ORBIT" else 0.0
+	for i in 3:
+		goal[i] += float(d["radius_m"]) * arrive_at[i]
+		goal[3 + i] += speed * arrive_along[i]
+	return goal
+
+func _brake() -> void:
+	var left := t_arrive - t
+	_leg_left_s = left
+	if left < 0.5:
+		_arrive_or_try_again()
+		return
+	_event_t = minf(t_arrive, t + LAST_STEPS_S) if left <= LAST_STEPS_FROM_S else t_arrive
+	var goal := arrival_goal(t_arrive)
+	var a := PackedFloat64Array([0.0, 0.0, 0.0])
+	var g := PackedFloat64Array([_gx, _gy, _gz])
+	for i in 3:
+		var miss := goal[i] - (s[i] + s[3 + i] * left + 0.5 * g[i] * left * left)
+		var miss_speed := goal[3 + i] - (s[3 + i] + g[i] * left)
+		a[i] = 6.0 * miss / (left * left) - 2.0 * miss_speed / left
+	var size := _length3(a[0], a[1], a[2])
+	if size > 0.0:
+		_command_dir = _unit3(a)
+		_command_thrust = minf(1.0, size * s[6] / thrust_n)
+
+func arrival_error() -> Array:
+	var goal := arrival_goal(t_arrive)
+	return [_length3(s[0] - goal[0], s[1] - goal[1], s[2] - goal[2]), _length3(s[3] - goal[3], s[4] - goal[4], s[5] - goal[5])]
+
+func _arrive_or_try_again() -> void:
+	var off := arrival_error()
+	if (off[0] > float(guidance["arrival_tolerance_m"]) or off[1] > float(guidance["arrival_tolerance_m_s"])) and not _orbit_is_safe():
+		_enter("CLEAR")
+		return
+	arrival_s = s.duplicate()
+	_enter("PORT")
+	port = target
+	target = ""
+	last_thrust = 0.0
+	warp_ended = true
+	_remember_port()
+
+## Whether the ship, engines off, goes round the body it came for without coming near its surface or drifting far off.
+func _orbit_is_safe() -> bool:
+	var d: Dictionary = destinations[target]
+	if d["kind"] != "ORBIT":
+		return false
+	var there := destination_place(target, t)
+	var r := PackedFloat64Array([s[0] - there[0], s[1] - there[1], s[2] - there[2]])
+	var v := PackedFloat64Array([s[3] - there[3], s[4] - there[4], s[5] - there[5]])
+	var gm := float(sc["gm_m3_s2"][d["body"]])
+	var energy := 0.5 * _dot(v, v) - gm / _length3(r[0], r[1], r[2])
+	if energy >= 0.0:
+		return false
+	var spin := WfCelestialStates._cross(r, v)
+	var half_length := -gm / (2.0 * energy)
+	var stretch := sqrt(maxf(0.0, 1.0 - _dot(spin, spin) / (gm * half_length)))
+	return half_length * (1.0 - stretch) > SAFE_ORBIT_LOW * float(d["radius_m"]) and half_length * (1.0 + stretch) < SAFE_ORBIT_HIGH * float(d["radius_m"])
+
+func _remember_port() -> void:
+	last_port = {}
+	last_port = save()
+
+func _by_hand() -> void:
+	if t < turn_t1:
+		_event_t = turn_t1
+		return
+	last_dir = turn_to
+	_command_dir = turn_to
+	_command_thrust = throttle
+
+static func _unit3(v: PackedFloat64Array) -> PackedFloat64Array:
+	var size := _length3(v[0], v[1], v[2])
+	return PackedFloat64Array([v[0] / size, v[1] / size, v[2] / size]) if size > 0.0 else PackedFloat64Array([1.0, 0.0, 0.0])
+
+static func _angle(a: PackedFloat64Array, b: PackedFloat64Array) -> float:
+	var c := WfCelestialStates._cross(a, b)
+	return atan2(_length3(c[0], c[1], c[2]), _dot(a, b))
+
+# ------------------------------------------------------------------------------------------------------------------------- choosing a course
+
+func propellant_left_kg() -> float:
+	return maxf(0.0, float(sample()["m"]) - m_dry)
+
+func speed_left_m_s(mass := -1.0) -> float:
+	return float(sc["ship"]["ve_m_s"]) * log((s[6] if mass < 0.0 else mass) / m_dry)
+
+## A flight to a destination if it began now: {"ok", "why", "days", "propellant_t", "peak_m_s", "distance_m"}.
+func estimate(id: String) -> Dictionary:
+	if id == port and phase in ["MOORED", "PORT"] or (id == "LUNA_YARD" and phase == "MOORED"):
+		return {"ok": false, "why": "You are here."}
+	if phase == "LOST":
+		return {"ok": false, "why": "The ship is lost."}
+	var before := cruise_m_s
+	cruise_m_s = _cruise_for(id)
+	var leg := _leg(id, s, t) if cruise_m_s > 0.0 else {}
+	cruise_m_s = before
+	if leg.is_empty():
+		return {"ok": false, "why": "Too little propellant to stop there."}
+	var gain: PackedFloat64Array = leg["to_gain"]
+	var used := s[6] * (1.0 - exp(-(_length3(gain[0], gain[1], gain[2]) + float(leg["speed_m_s"])) / float(sc["ship"]["ve_m_s"])))
+	var out := {"ok": true, "why": "", "days": float(leg["time_s"]) / DAY_S, "propellant_t": used / 1000.0, "peak_m_s": leg["speed_m_s"],
+		"distance_m": leg["distance_m"]}
+	if t + float(leg["time_s"]) > end_t:
+		return {"ok": false, "why": "It would arrive after %s, where the catalogue ends." % sc["end"]["date"]}
+	if _sun_in_the_way(s, destination_place(id, minf(t + float(leg["time_s"]), end_t))):
+		return {"ok": false, "why": "The Sun is in the way. " + _opening(id, float(leg["time_s"]))}
+	return out
+
+## The fastest cruise that still leaves the propellant to come home, or on the way home, to stop.
+func _cruise_for(id: String) -> float:
+	var home := id == "LUNA_YARD"
+	var budget := speed_left_m_s() * float(guidance["homebound_propellant_share" if home else "outbound_propellant_share"])
+	var speed := float(guidance["cruise_share_of_c"]) * c_light
+	var before := cruise_m_s
+	for _k in 40:
+		cruise_m_s = speed
+		var leg := _leg(id, s, t)
+		var gain: PackedFloat64Array = leg["to_gain"]
+		if _length3(gain[0], gain[1], gain[2]) + float(leg["speed_m_s"]) <= budget:
+			cruise_m_s = before
+			return speed
+		speed *= 0.93
+	cruise_m_s = before
+	return 0.0
+
+func _sun_in_the_way(from: PackedFloat64Array, to: PackedFloat64Array) -> bool:
+	var ends := minf(_length3(from[0], from[1], from[2]), _length3(to[0], to[1], to[2]))
+	return _closest_on_line(from.slice(0, 3), to.slice(0, 3)) < minf(float(guidance["sun_clearance_au"]) * float(sc["constants"]["au_m"]), 0.99 * ends)
+
+func _opening(id: String, time_s: float) -> String:
+	var here := destinations[port] as Dictionary if port != "" else {}
+	if here.is_empty() or here["kind"] == "POINT":
+		return "Choose another place first."
+	var days := OPENING_STEP_DAYS
+	while days < OPENING_SEARCH_DAYS:
+		var leaves := t + days * DAY_S
+		if leaves + time_s < end_t and not _sun_in_the_way(body_place(here["body"], leaves), destination_place(id, leaves + time_s)):
+			return "The way opens in %d days." % int(days)
+		days += OPENING_STEP_DAYS
+	return "Choose another place first."
+
+func _go(id: String) -> String:
+	if not destinations.has(id):
+		return ""
+	var plan_now := estimate(id)
+	if not plan_now["ok"]:
+		return plan_now["why"]
+	_cut_step_for_command()
+	if phase != "MOORED":
+		_hold_bow(bow(t))
+	cruise_m_s = _cruise_for(id)
+	target = id
+	leg_s = 0.0
+	mode = "GUIDE"
+	hit = ""
+	var line := "Course set for %s: about %s." % [destinations[id]["name"], days_text(float(plan_now["days"]))]
+	if phase == "MOORED":
+		_remember_port()
+		_enter("TOW")
+		return line + " Tugs are taking the ship out."
+	if phase == "TOW":
+		return line
+	_enter("CLEAR")
+	return line
+
+static func days_text(days: float) -> String:
+	if days >= 700.0:
+		return "%.1f years" % (days / 365.25)
+	return "%d days" % roundi(days) if days >= 3.0 else "%.1f days" % days
+
+# ------------------------------------------------------------------------------------------------------------------------------------ helm
+
+func command_helm(what: String, value = null) -> String:
+	var line := ""
+	match what:
+		"warp":
+			return _set_warp(int(value))
+		"pause":
+			paused = not paused
+			return "Paused." if paused else "Time runs again."
+		"back":
+			return _back_to_port()
+		"go":
+			line = _go(str(value))
+		"guide":
+			line = _go(target) if target != "" else "Choose where to go first."
+		"berth":
+			line = _berth()
+		"throttle", "yaw", "pitch":
+			line = _take_the_controls(what, float(value))
+	log.append([t, what, value])
+	log = log.slice(-200)
+	return line
+
+func _take_the_controls(what: String, value: float) -> String:
+	if phase == "LOST":
+		return "The ship is lost."
+	if phase in ["MOORED", "TOW"]:
+		return "The tugs have the ship. You can steer once it drifts clear of the Yard."
+	_cut_step_for_command()
+	if what == "throttle" and value > 0.0:
+		var y := yard_state(t)
+		var yard_m := _length3(y[0] - s[0], y[1] - s[1], y[2] - s[2])
+		if yard_m < float(yard["standoff_m"]):
+			return "The main engine stays locked until the Yard is %s behind (now %s)." % [
+				dist_text(float(yard["standoff_m"])), dist_text(yard_m)]
+	if phase != "HAND":
+		throttle = last_thrust
+		mode = "HAND"
+		turn_to = bow(t)
+		turn_t1 = t
+		_hold_bow(turn_to)
+		phase = "HAND"
+	if what == "throttle":
+		throttle = clampf(snappedf(value, 0.05), 0.0, 1.0)
+		return "You have the controls. Throttle %d %%." % roundi(throttle * 100.0)
+	var from := bow(t)
+	yaw_deg = COURSE_STEP_DEG * value if what == "yaw" else 0.0
+	pitch_deg = COURSE_STEP_DEG * value if what == "pitch" else 0.0
+	var to := _offset(from)
+	yaw_deg = 0.0
+	pitch_deg = 0.0
+	turn_from = from
+	turn_to = to
+	turn_t0 = t
+	turn_t1 = t + ceilf(rad_to_deg(_angle(from, to)) / float(guidance["turn_rate_deg_s"]))
+	return "You have the controls. Turning %d° %s." % [int(COURSE_STEP_DEG), {"yaw": "left" if value > 0.0 else "right", "pitch": "up" if value > 0.0 else "down"}[what]]
+
+func _berth() -> String:
+	if phase != "PORT" or port != "LUNA_YARD":
+		return "Only from the holding orbit at the Moon."
+	t = ceilf(met) + float(yard["berthing_s"])
+	met = t
+	prev_t = t
+	s = yard_state(t) + PackedFloat64Array([float(sc["ship"]["m0_kg"]), s[7], s[8] + float(yard["berthing_s"])])
+	prev_s = s.duplicate()
+	target = ""
+	_moor()
+	last_port = {}
+	return "Two days later: tugs brought the ship to its berth and the tanks are full."
+
+func _back_to_port() -> String:
+	if last_port.is_empty():
+		reset()
+		return "Back at the Yard."
+	var kept := last_port
+	restore(kept)
+	last_port = kept
+	warp_i = 0
+	return "Back at %s, as you left it." % destinations[port]["name"]
+
+func _cut_step_for_command() -> void:
+	var t_command := ceilf(met / COMMAND_GRID_S) * COMMAND_GRID_S
+	if phase == "LOST" or t_command <= prev_t or t_command >= t:
+		return
+	if phase == "MOORED":
+		var tau := func(at: float) -> float: return lerpf(prev_s[8], s[8], (at - prev_t) / (t - prev_t))
+		var tau_now: float = tau.call(met)
+		s = yard_state(t_command) + PackedFloat64Array([s[6], s[7], tau.call(t_command)])
+		prev_t = met
+		prev_s = yard_state(met) + PackedFloat64Array([s[6], s[7], tau_now])
+	else:
+		_starts.clear()
+		_evaluate_gravity(prev_t, prev_s[0], prev_s[1], prev_s[2])
+		s = _integrate(prev_t, prev_s, t_command - prev_t, last_dir, last_thrust)
+	t = t_command
+
+func warps() -> Array:
+	return VOYAGE_WARPS
+
+func tick(dt: float) -> void:
+	if not ok or paused:
+		return
+	var want := minf(met + dt * warp(), end_t)
+	var steps := 0
+	var began := Time.get_ticks_usec()
+	warp_ended = false
+	while t < want and not warp_ended and Time.get_ticks_usec() - began < TICK_BUDGET_US:
+		step()
+		steps += 1
+	if steps > 0:
+		var each := (Time.get_ticks_usec() - began) / float(steps)
+		step_us = lerpf(step_us, each, 0.1) if step_us > 0.0 else each
+	if warp_ended:
+		warp_i = 0
+		met = prev_t
+	elif t < want:
+		lag_ticks += 1
+		met = t
+	else:
+		met = want
+
+# ---------------------------------------------------------------------------------------------------------------------------- presentation
+
+func bow(tt := -1.0) -> PackedFloat64Array:
+	var at := met if tt < 0.0 else tt
+	if turn_t1 > turn_t0 and at <= turn_t1 and at >= turn_t0:
+		return _turned(turn_from, turn_to, (at - turn_t0) / (turn_t1 - turn_t0))
+	if phase in ["MOORED", "TOW", "CLEAR", "LOST"] or t <= prev_t:
+		return last_dir
+	return _turned(dir_before, last_dir, clampf((at - prev_t) / (t - prev_t), 0.0, 1.0))
+
+## Part of the way from a to b on the shortest turn; a turn about face goes round by the ecliptic pole.
+static func _turned(a: PackedFloat64Array, b: PackedFloat64Array, share: float) -> PackedFloat64Array:
+	var angle := _angle(a, b)
+	if angle < 1e-12:
+		return b
+	var axis := WfCelestialStates._cross(a, b)
+	if _length3(axis[0], axis[1], axis[2]) < 1e-9:
+		axis = PackedFloat64Array([0.0, 0.0, 1.0])
+	axis = _unit3(axis)
+	var beside := WfCelestialStates._cross(axis, a)
+	var out := PackedFloat64Array([0.0, 0.0, 0.0])
+	for i in 3:
+		out[i] = cos(share * angle) * a[i] + sin(share * angle) * beside[i]
+	return _unit3(out)
+
+func phase_name() -> String:
+	var there := target_name()
+	match phase:
+		"MOORED": return "MOORED AT THE LUNA YARD"
+		"TOW": return "TUGS TAKE THE SHIP OUT"
+		"CLEAR": return "DRIFTING, ENGINE LOCKED" if last_port.get("texts", {}).get("phase", "") == "MOORED" else "WAITING FOR A CLEAR COURSE"
+		"TURN": return "TURNING TO THE COURSE"
+		"BURN": return "BURN FOR %s" % there.to_upper()
+		"COAST": return "COAST TO %s" % there.to_upper()
+		"FLIP": return "TURNING ROUND TO BRAKE"
+		"BRAKE": return "BRAKING FOR %s" % there.to_upper()
+		"PORT": return {"ORBIT": "%s ORBIT", "HOLD": "BESIDE %s", "POINT": "%s REACHED"}[destinations[port]["kind"]] % there.to_upper()
+		"HAND": return "YOU HAVE THE CONTROLS"
+		"LOST": return "SHIP LOST"
+	return phase
+
+func thrusting() -> bool:
+	return ok and last_thrust > 0.0
+
+func under_tow() -> bool:
+	return phase == "TOW"
+
+func off_nominal() -> Array:
+	return [0.0, 0.0]
+
+func propellant_kg() -> float:
+	return float(sc["ship"]["m0_kg"]) - float(sample()["m"])
+
+## Days until the guidance expects to arrive, NAN when it is not flying anywhere.
+func days_left() -> float:
+	if target == "" or not phase in UNDER_WAY:
+		return NAN
+	return (t_arrive - met) / DAY_S if phase == "BRAKE" else (t + leg_s - met) / DAY_S
+
+func date_text() -> String:
+	var unix := Time.get_unix_time_from_datetime_string(str(sc["epoch"]["date"])) + int(met)
+	var d := Time.get_date_dict_from_unix_time(unix)
+	return "%d-%02d-%02d" % [d["year"], d["month"], d["day"]]
+
+# ---------------------------------------------------------------------------------------------------------------------------- persistence
+
+func save() -> Dictionary:
+	var numbers := PackedFloat64Array()
+	for field in STATE_FIELDS:
+		numbers.append(get(field))
+	var vectors := {}
+	for field in VECTOR_FIELDS:
+		vectors[field] = _enc(get(field))
+	var texts := {}
+	for field in TEXT_FIELDS:
+		texts[field] = get(field)
+	return {"numbers": _enc(numbers), "vectors": vectors, "texts": texts, "warp_i": warp_i, "mode": mode, "hit": hit, "log": log.slice(-50),
+		"last_port": last_port, "source": source_hash()}
+
+func source_hash() -> String:
+	return JSON.stringify(sc).md5_text().substr(0, 16)
+
+func restore(d: Dictionary) -> bool:
+	if not ok or str(d.get("source", "")) != source_hash():
+		return false
+	var numbers := _dec(d.get("numbers", ""))
+	if numbers.size() != STATE_FIELDS.size() or _dec(d.get("vectors", {}).get("s", "")).size() != 9:
+		return false
+	for i in STATE_FIELDS.size():
+		set(STATE_FIELDS[i], numbers[i])
+	for field in VECTOR_FIELDS:
+		set(field, _dec(d["vectors"].get(field, "")))
+	for field in TEXT_FIELDS:
+		set(field, str(d["texts"].get(field, "")))
+	warp_i = clampi(int(d.get("warp_i", 0)), 0, warps().size() - 1)
+	mode = str(d.get("mode", "GUIDE"))
+	hit = str(d.get("hit", ""))
+	log = d.get("log", [])
+	last_port = d.get("last_port", {})
+	paused = false
+	return true

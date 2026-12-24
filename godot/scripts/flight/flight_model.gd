@@ -386,7 +386,7 @@ func advance_to(to: float, budget := 1 << 30) -> int:
 func tick(dt: float) -> void:
 	if not ok:
 		return
-	var want: float = met + dt * float(WARPS[warp_i])
+	var want: float = met + dt * warp()
 	advance_to(want, MAX_STEPS_PER_TICK)
 	if t < want:
 		lag_ticks += 1
@@ -433,9 +433,7 @@ func command_helm(what: String, value = null) -> String:
 			mode = "PLAN"
 			line = "Flying the plan's burns"
 		"warp":
-			warp_i = clampi(int(value), 0, WARPS.size() - 1)
-			log.append([t, "warp", WARPS[warp_i]])
-			return "Time warp %sx" % _num(WARPS[warp_i])
+			return _set_warp(int(value))
 	log.append([t, what, value if what != "throttle" else throttle])
 	log = log.slice(-200)
 	return line
@@ -446,8 +444,22 @@ func _deviate() -> void:
 		ghost = copy()
 		ghost.log.clear()
 
+func warps() -> Array:
+	return WARPS
+
 func warp() -> float:
-	return WARPS[warp_i]
+	return warps()[warp_i]
+
+func _set_warp(i: int) -> String:
+	warp_i = clampi(i, 0, warps().size() - 1)
+	log.append([t, "warp", warp()])
+	return "Time warp %sx" % _num(warp())
+
+func target_name() -> String:
+	return "Mars"
+
+func target_distance_m() -> float:
+	return dist_to("MARS")
 
 # ---------------------------------------------------------------------------------------------------------------------- presentation
 ## The state at presentation time tt (prev_t <= tt <= t): cubic Hermite in position and velocity, linear in mass and clock.
@@ -557,6 +569,17 @@ static func met_text(sec: float) -> String:
 	var x := int(maxf(0.0, sec))
 	return "%dd %02d:%02d:%02d" % [x / 86400, (x / 3600) % 24, (x / 60) % 60, x % 60]
 
+static func dist_text(d: float) -> String:
+	if d >= 0.1 * 9460730472580800.0:
+		return "%.2f ly" % (d / 9460730472580800.0)
+	if d >= 0.05 * 149597870700.0:
+		return "%.2f AU" % (d / 149597870700.0)
+	if d >= 1e9:
+		return "%.2f million km" % (d / 1e9)
+	if d >= 1e6:
+		return "%s km" % _num(roundf(d / 1e3))
+	return "%.0f km" % (d / 1e3) if d >= 1e4 else "%.0f m" % d
+
 static func _num(x: float) -> String:
 	var s := str(int(x))
 	var o := ""
@@ -586,7 +609,7 @@ func restore(d: Dictionary) -> bool:
 	s = _dec(d["s"]); prev_s = _dec(d.get("prev_s", "")); last_dir = _dec(d.get("last_dir", "")); arrival_s = _dec(d.get("arrival_s", ""))
 	if last_dir.size() != 3:
 		last_dir = PackedFloat64Array([1, 0, 0])
-	warp_i = clampi(int(d.get("warp_i", 0)), 0, WARPS.size() - 1); mode = str(d.get("mode", "PLAN")); deviated = bool(d.get("deviated", false))
+	warp_i = clampi(int(d.get("warp_i", 0)), 0, warps().size() - 1); mode = str(d.get("mode", "PLAN")); deviated = bool(d.get("deviated", false))
 	log = d.get("log", [])
 	ghost = null
 	if d.get("ghost") is Dictionary:

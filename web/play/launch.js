@@ -114,8 +114,7 @@ function capabilityNotes(touch) {
   return { blocked: !gl, text: notes.join(' ') };
 }
 
-// The flight to Mars outlives a visit in this browser tab (godot/scripts/session.gd): the button drops it, so the ship starts from
-// its Earth orbit again.
+// The flight outlives a visit in this browser tab (godot/scripts/session.gd): the button drops it, so the ship starts from the Yard again.
 function offerNewFlight(button) {
   if (!button) return;
   let session = null;
@@ -124,7 +123,7 @@ function offerNewFlight(button) {
   button.hidden = false;
   button.addEventListener('click', () => {
     sessionStorage.setItem('wayfarerSession', JSON.stringify({ ...session, flight: {}, flight_days: 0 }));
-    button.textContent = 'Flight set back to Earth orbit';
+    button.textContent = 'The ship is back at the Yard';
     button.disabled = true;
   });
 }
