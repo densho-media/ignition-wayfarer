@@ -4,15 +4,15 @@ import { createYardVisit, project, segmentMeets, usableFrame, SHUTTLE } from '..
 import { SAMPLES } from './sample.mjs';
 
 class Node3 {
-  constructor() { this.children = []; this.position = { set: (...p) => { this.at = p; } }; this.rotation = { set: (...r) => { this.turned = r; } }; }
-  add(o) { this.children.push(o); }
+  constructor() { this.up = { set() {} }; this.children = []; this.position = { set: (...p) => { this.at = p; } }; this.rotation = { set: (...r) => { this.turned = r; } }; }
+  lookAt() {} add(...o) { this.children.push(...o); }
   traverse(f) { f(this); this.children.forEach(c => c.traverse(f)); }
   removeFromParent() {} clear() { this.children = []; }
 }
 const live = new Set();
 class Resource { constructor() { live.add(this); } rotateZ() { return this; } dispose() { live.delete(this); } }
 const STUB = { Group: Node3, Mesh: class extends Node3 { constructor(g, m) { super(); this.geometry = g; this.material = m; } },
-  MeshStandardMaterial: Resource, CylinderGeometry: Resource, BoxGeometry: Resource, CapsuleGeometry: Resource };
+  MeshStandardMaterial: Resource, CylinderGeometry: Resource, BoxGeometry: Resource, CapsuleGeometry: Resource, SphereGeometry: Resource };
 
 const ASPECTS = { portrait: 390 / 844, narrow: 320 / 700, tablet: 3 / 4, landscape: 844 / 390, tallCaption: 844 / 391, desktop: 16 / 9 };
 const INSETS = { portrait: { top: 0.1, right: 0.05, bottom: 0.3, left: 0.05 }, landscape: { top: 0.08, right: 0.05, bottom: 0.24, left: 0.05 } };
@@ -65,6 +65,10 @@ for (const [sample, places] of Object.entries(SAMPLES)) {
     for (const s of visit.stops) assert.ok(visit.seek(s.at, view).veil < 1e-6 && !visit.seek(s.at, view).moving, `${name}: the stop ${s.id} is covered`);
     inFrame(at('reveal'), aspect, corners(yard.envelope), `${name} reveal`);
     for (const id of ['fabrication', 'handling', 'inspection']) inFrame(at(id), aspect, corners(yard[id]), `${name} ${id}`);
+    const bay = yard.installation, middle = bay.min.map((v, i) => (v + bay.max[i]) / 2), site = at('installation');
+    inFrame(site, aspect, [middle], `${name} installation`);
+    for (const id of ['fabrication', 'handling', 'inspection']) assert.ok(!segmentMeets(site.eye, middle, yard[id]), `${name}: ${id} hides the installation bay`);
+    if (sample === 'wayfarer') assert.ok(!site.held && distance(site.eye, middle) < 25, `${name}: the installation bay is seen from ${distance(site.eye, middle).toFixed(0)} m`);
     inFrame(at('airlock'), aspect, [yard.airlock.position], `${name} airlock`);
     inFrame(at('harbor'), aspect, corners(places.harbor.transfer), `${name} harbor`);
     for (const id of ['departure', 'berth']) for (const k of [0, 0.5, 1]) {
@@ -100,7 +104,7 @@ for (const [sample, places] of Object.entries(SAMPLES)) {
   assert.deepEqual(walked, visit.stops.map(s => s.id));
   for (const s of [...visit.stops].reverse().slice(1)) { p = visit.previous(p); assert.equal(p, s.at); }
   assert.equal(visit.previous(p), visit.stops[0].at);
-  for (const s of visit.stops) assert.ok(s.caption.text.length <= 230 && s.caption.basis, `${s.id}: the caption is long or has no basis`);
+  for (const s of visit.stops) assert.ok(s.caption.text.length <= 230 && ['surface', 'lift', 'freight', 'harbor', 'yard', 'qa', 'install', 'service'].includes(s.stage) && s.caption.basis, `${s.id}: the caption is long or has no basis`);
   visit.dispose();
   assert.equal(live.size, 0, 'the shuttle leaves GPU resources behind');
 }
@@ -108,6 +112,8 @@ for (const [sample, places] of Object.entries(SAMPLES)) {
 const at = (sample, id) => { const v = createYardVisit(STUB, SAMPLES[sample]); return v.seek(v.stops.find(s => s.id === id).at); };
 assert.equal(at('wayfarer', 'airlock').held, false, 'a free airlock is seen close by');
 assert.equal(at('crowded', 'airlock').held, true, 'a crane over the airlock keeps the camera outside');
+const eyed = createYardVisit(STUB, { ...SAMPLES.wayfarer, yard: { ...SAMPLES.wayfarer.yard, worksite: { position: [163, 20, -14], direction: [1, 0, 0] } } });
+assert.deepEqual(eyed.seek(eyed.stops.find(s => s.id === 'installation').at).eye, [163, 20, -14], 'a supplied worksite is where the camera goes');
 const blocked = structuredClone({ ...SAMPLES.wayfarer.yard, volumes: [{ id: 'crane', min: [20, 10, 80], max: [60, 50, 95] }] });
 assert.throws(() => createYardVisit(STUB, { ...SAMPLES.wayfarer, yard: blocked }).seek(0), /yard.berth/, 'a crane in front of the berth is refused');
 assert.throws(() => createYardVisit(STUB, { ...SAMPLES.wayfarer, lift: {} }), /lift.window/);

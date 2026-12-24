@@ -25,6 +25,8 @@ for (const [f, k] of [[0.7, 0.62], [0.6, 0.62]]) { const d = new THREE.Mesh(new 
 for (const b of y.solids || []) box('yard', b, 0x8c969e);
 edges('yard', y.envelope, 0x5a6b7a); for (const v of y.volumes) edges('yard', v, 0xd9a24a); for (const k of ['fabrication', 'handling', 'inspection']) box('yard', y[k], 0x6f8fa8);
 for (const p of [y.berth, y.airlock]) box('yard', { min: p.position.map(v => v - 1.5), max: p.position.map((v, i) => v + 1.5 - 1.6 * p.outward[i]) }, 0xe9b85a);
+for (let i = 0; i < 18; i++) { const w = y.installation, u = [0.1 + 0.16 * (i % 6), 0.17 + 0.33 * Math.floor(i / 6)], f = (w.outward || [0, 1, 0]).findIndex(v => v), k = [0, 1, 2].filter(a => a !== f), c = w.min.map((v, a) => (v + w.max[a]) / 2);
+  k.forEach((a, j) => { c[a] = w.min[a] + u[j] * (w.max[a] - w.min[a]); }); c[f] = w.outward[f] < 0 ? w.max[f] - 0.15 : w.min[f] + 0.15; box('yard', { min: c.map(v => v - 0.16), max: c.map(v => v + 0.16) }, 0xe9b85a); }
 box('harbor', places.harbor.transfer, 0x8c969e); for (const v of places.harbor.volumes) edges('harbor', v, 0xd9a24a); box('harbor', { min: [50, -6, -8], max: [70, 6, 12] }, 0x8c969e);
 const s = places.surface; box('surface', { min: [-4000, -1, -4000], max: [4000, 0, 4000] }, 0x77736c); box('surface', { min: [-0.4, 0, -0.4], max: [0.4, 3000, 0.4] }, 0xc9cdd0); box('surface', { min: [-9, 0, -9], max: [9, 5, 9] }, 0x5f6a72);
 const cab = box('surface', { min: [-3, -3, -3], max: [3, 3, 3] }, 0xe9b85a);

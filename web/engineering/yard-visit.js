@@ -6,16 +6,22 @@
 //   places.surface  { trainee, liftBase, climber(t), floor }
 //   places.lift     { window(t), outlook(t) }
 //   places.harbor   { transfer: box, dock: port, volumes, outward }
-//   places.yard     { ship: box, envelope: box, berth: port, volumes, solids, outward, fabrication, handling, inspection: box, airlock: port }
-//   box = { min, max }, port = { position, outward }, volumes = [{ id, min, max }]: work volumes no camera or shuttle may enter;
+//   places.yard     { ship: box, envelope: box, berth: port, volumes, solids, outward, fabrication, handling, inspection: box,
+//                     installation: { min, max, outward }, worksite, worker, airlock: port }
+//   box = { min, max }, port = { position, outward } (or direction), volumes = [{ id, min, max }]: work volumes no camera or shuttle may enter;
+//   installation = the bay the followed part goes into, outward = the way its open side faces. worksite (optional) = the eye there and the way it
+//   looks; without it the bay's middle is seen from close by. worker (optional) = where the suited worker's feet are held, outward = up.
 //   solids = [box]: parts of the ship that must not stand between a close view and its subject.
 // seek(progress 0..1, view) -> { place, stop, local, caption, eye, yaw, pitch, fov, near, far, veil, shuttle }, the same for the same input
 // in any order; view = { aspect, reducedMotion, insets: { top, right, bottom, left } as shares of the stage kept free for captions }.
 
 const RAD = Math.PI / 180;
+const STEEPEST = 78 * RAD;
 const EYE_HEIGHT_M = 1.65;
 const CAMERA_CLEARANCE_M = 4;
 const CORNER_M = 12;
+const WORKPIECE_M = 6;
+const WORKER_HEIGHT_M = 1.9;
 const VEIL_SHARE = 0.18;
 export const SHUTTLE = { length_m: 14, radius_m: 2.4 };
 
@@ -63,7 +69,7 @@ export function usableFrame(insets) {
 }
 
 // The nearest camera, at a given heading, that holds every corner of the box inside the usable frame.
-function fit(box, yaw, pitch, fov, view, minimumDepth = 0) {
+function fit(box, yaw, pitch, fov, view, minimumDepth = -Infinity) {
   const { right, up, back } = axes(yaw, pitch), f = usableFrame(view.insets), h = Math.tan(fov * RAD / 2), w = h * view.aspect;
   const pts = corners(box).map(c => [dot(c, right), dot(c, up), dot(c, back)]);
   const span = (k, lo, hi) => ({ above: Math.max(...pts.map(p => p[k] + hi * p[2])), below: Math.min(...pts.map(p => p[k] + lo * p[2])), lo, hi });
@@ -99,7 +105,9 @@ const STOPS = [
     text: 'Robots join and machine sections. Finished modules arrive whole and are carried into place. They weigh nothing here but keep all their inertia, so they move slowly.' },
   { id: 'inspection', place: 'yard', stage: 'qa', hold: 1, travel: 0.9, basis: 'CANON', title: 'Checked before it flies',
     text: 'Every part is scanned and its record kept. A part that fails goes to quarantine and repair, never to the ship.' },
-  { id: 'airlock', place: 'yard', stage: 'install', hold: 1.2, travel: 1, basis: 'STAGED', title: 'At the airlock',
+  { id: 'installation', place: 'yard', stage: 'install', hold: 1.2, travel: 1, basis: 'INFERRED', title: 'Onto the ship',
+    text: 'A passed part goes to its place on the ship. A worker in a suit shows how small one fixture is, and has to hold on: pushing a tool pushes the worker back just as hard.' },
+  { id: 'airlock', place: 'yard', stage: 'service', hold: 1.2, travel: 1, basis: 'STAGED', title: 'At the airlock',
     text: 'The last stop is the ship’s own port. From here you can go aboard, or take the shuttle back to Luna Harbor.' },
 ];
 const RETURN_CAPTIONS = {
@@ -119,7 +127,7 @@ function timeline(stops) {
 
 function requirePlaces(places) {
   const need = { surface: ['trainee', 'liftBase', 'climber'], lift: ['window', 'outlook'], harbor: ['transfer', 'dock'],
-    yard: ['ship', 'berth', 'fabrication', 'handling', 'inspection', 'airlock'] };
+    yard: ['ship', 'berth', 'fabrication', 'handling', 'inspection', 'installation', 'airlock'] };
   for (const [place, keys] of Object.entries(need)) for (const k of keys) if (!places?.[place]?.[k]) throw new Error(`yard visit: ${place}.${k} is missing`);
 }
 
@@ -129,25 +137,31 @@ function side(place, boxes) {
   const reach = Math.max(...[...volumes, ...boxes].flatMap(corners).map(c => dot(c, n)));
   return { n, volumes, blocks: [...volumes, ...(place.solids || [])], lane: reach + CAMERA_CLEARANCE_M + CORNER_M };
 }
-const port = (p, n) => { const outward = unit(p.outward || n); return { position: p.position, outward: dot(outward, n) > 0.2 ? outward : n }; };
+const port = (p, n) => { const outward = unit(p.outward || p.direction || n); return { position: p.position, outward: dot(outward, n) > 0.2 ? outward : n }; };
 const clear = (a, b, s, r = CAMERA_CLEARANCE_M) => !s.volumes.some(v => segmentMeets(a, b, v, r));
 const beyondLane = (eye, s) => dot(eye, s.n) >= s.lane - 1e-6;
 const toLane = (eye, s) => add(eye, s.n, Math.max(0, s.lane - dot(eye, s.n)));
 
 function sideHeading(s, azimuth, elevation) {
   const flat = Math.hypot(s.n[0], s.n[2]) > 0.3 ? unit([s.n[0], 0, s.n[2]]) : [0, 0, 1], yaw = Math.atan2(flat[0], flat[2]);
-  return { yaw: yaw + azimuth * RAD, pitch: -elevation * RAD };
+  return { yaw: yaw + azimuth * RAD, pitch: -(Math.abs(s.n[1]) > 0.7 ? Math.sign(s.n[1]) * (50 + elevation / 2) : elevation) * RAD };
+}
+const beside = (s, turns) => turns.map(([a, e]) => sideHeading(s, a, e));
+function facing(outward, turns) {
+  const h = looking(outward.map(v => -v));
+  return turns.map(([a, e]) => ({ yaw: h.yaw + a * RAD, pitch: clamp(h.pitch - e * RAD, -STEEPEST, STEEPEST) }));
 }
 
 // A close view if the camera can move straight in from the lane; otherwise the same subject from outside the lane.
 function detail(box, s, fov, view, headings, allowed = () => true) {
-  const frames = headings.map(([a, e]) => { const h = sideHeading(s, a, e); return fit(box, h.yaw, h.pitch, fov, view); });
+  const frames = headings.map(h => fit(box, h.yaw, h.pitch, fov, view));
   const c = centre(box);
   const wayIn = f => !s.blocks.some(v => segmentMeets(f.eye, toLane(f.eye, s), v, CAMERA_CLEARANCE_M));
   const inSight = f => !s.blocks.some(v => segmentMeets(f.eye, c, v) && !segmentMeets(c, c, v));
   const open = frames.find(f => wayIn(f) && inSight(f) && allowed(f));
   if (open) return { ...open, held: false };
-  const outside = frames.map(f => outsideLane(box, f, s, view));
+  const outward = frames.filter(f => dot(axes(f.yaw, f.pitch).back, s.n) > 0.35), [whole] = beside(s, [[0, 20]]);
+  const outside = (outward.length ? outward : [fit(box, whole.yaw, whole.pitch, fov, view)]).map(f => outsideLane(box, f, s, view));
   return { ...(outside.find(f => inSight(f) && allowed(f)) || outside.find(allowed) || outside[0]), held: true };
 }
 
@@ -194,8 +208,8 @@ function plan(places, view) {
   const envelope = around([...corners(yard.ship), ...corners(yard.envelope || yard.ship)]);
   const berthN = unit(yard.outward || [0, 0, 1]), berth = port(yard.berth, berthN);
   const shuttleAt = position => around([position, add(position, berth.outward, SHUTTLE.length_m)], SHUTTLE.radius_m), parkedShuttle = shuttleAt(berth.position);
-  const ys = side(yard, [envelope, parkedShuttle]);
-  ys.blocks.push(parkedShuttle);
+  const cells = [yard.fabrication, yard.handling, yard.inspection], ys = side(yard, [envelope, parkedShuttle, ...cells]);
+  ys.blocks.push(parkedShuttle, ...cells);
   for (const [name, s, p, run] of [['harbor.dock', hs, dock, 3 * SHUTTLE.length_m], ['yard.berth', ys, berth, SHUTTLE.length_m]]) {
     if (!clear(p.position, add(p.position, p.outward, run), s, SHUTTLE.radius_m)) throw new Error(`yard visit: ${name} has a work volume in the shuttle's way`);
   }
@@ -220,30 +234,37 @@ function plan(places, view) {
   };
 
   const airlock = port(yard.airlock, ys.n);
-  const airlockHeading = looking(airlock.outward.map(v => -v));
-  const offAxis = (airlockHeading.yaw - sideHeading(ys, 0, 0).yaw) / RAD;
   const frame = usableFrame(view.insets), below = y => Math.atan(y * Math.tan(eyes * RAD / 2));
+  const faces = unit(yard.installation.outward || ys.n), bay = centre(yard.installation), workpiece = around([bay], WORKPIECE_M / 2);
+  const worksite = () => {
+    const near = () => detail(workpiece, ys, close, view, facing(faces, [[24, 12], [-24, 12], [50, 10], [-50, 10], [0, 40]]));
+    if (!yard.worksite) return near();
+    const eye = yard.worksite.position, h = looking(yard.worksite.direction || sub(bay, eye));
+    if (ys.blocks.some(v => segmentMeets(eye, toLane(eye, ys), v, CAMERA_CLEARANCE_M))) return near();
+    return { eye, yaw: h.yaw, pitch: h.pitch - Math.atan((frame.top + frame.bottom) / 2 * Math.tan(close * RAD / 2)), fov: close, held: false };
+  };
   const shots = {
+    installation: worksite,
     surface: t => {
       const eye = add(surface.trainee, [0, EYE_HEIGHT_M, 0]), base = looking(sub(surface.liftBase, eye)), cab = looking(sub(surface.climber(t), eye));
       return { eye, yaw: turn(base.yaw, cab.yaw, 0.5), pitch: Math.max(base.pitch - below(frame.bottom), cab.pitch - below(0.8 * frame.top)), fov: eyes };
     },
     lift: t => { const eye = lift.window(t), h = looking(sub(lift.outlook(t), eye)); return { eye, yaw: h.yaw, pitch: h.pitch - below((frame.top + frame.bottom) / 2), fov: eyes }; },
-    harbor: () => detail(harbor.transfer, hs, close, view, [[-28, 14], [28, 14], [0, 20], [0, 50]]),
+    harbor: () => detail(harbor.transfer, hs, close, view, beside(hs, [[-28, 14], [28, 14], [0, 20], [0, 50]])),
     departure: t => {
       const run = around([dock.position, add(undocked, dock.outward, dockRoom)], SHUTTLE.radius_m);
-      return { ...detail(run, hs, close, view, [[40, 16], [-40, 16], [60, 30], [-60, 30]]), shuttle: { position: mix3(dock.position, undocked, ease(t)), outward: dock.outward } };
+      return { ...detail(run, hs, close, view, beside(hs, [[40, 16], [-40, 16], [60, 30], [-60, 30]])), shuttle: { position: mix3(dock.position, undocked, ease(t)), outward: dock.outward } };
     },
     approach: chase,
     reveal: () => ({ ...reveal, shuttle: { position: waiting, outward: berth.outward } }),
     berth: t => {
       const room = around([berth.position, add(berth.position, berth.outward, SHUTTLE.length_m)], 2 * SHUTTLE.radius_m);
-      return { ...detail(room, ys, close, view, [[-48, 16], [48, 16], [-70, 30], [70, 30], [-110, 16], [110, 16]], besideTheLine), shuttle: { position: mix3(waiting, berth.position, ease(t)), outward: berth.outward } };
+      return { ...detail(room, ys, close, view, beside(ys, [[-48, 16], [48, 16], [-70, 30], [70, 30], [-110, 16], [110, 16]]), besideTheLine), shuttle: { position: mix3(waiting, berth.position, ease(t)), outward: berth.outward } };
     },
-    fabrication: () => detail(yard.fabrication, ys, close, view, [[-30, 18], [30, 18], [0, 30], [0, 55]]),
-    handling: () => detail(yard.handling, ys, close, view, [[24, 14], [-24, 14], [0, 30], [0, 55]]),
-    inspection: () => detail(yard.inspection, ys, close, view, [[-16, 12], [16, 12], [0, 30], [0, 55]]),
-    airlock: () => detail(around([airlock.position], 3), ys, close, view, [[offAxis + 12, -airlockHeading.pitch / RAD + 6], [offAxis - 12, 10], [offAxis - 35, 12], [offAxis + 35, 12], [offAxis, 35]]),
+    fabrication: () => detail(yard.fabrication, ys, close, view, beside(ys, [[-30, 18], [30, 18], [0, 30], [0, 55]])),
+    handling: () => detail(yard.handling, ys, close, view, beside(ys, [[24, 14], [-24, 14], [0, 30], [0, 55]])),
+    inspection: () => detail(yard.inspection, ys, close, view, beside(ys, [[-16, 12], [16, 12], [0, 30], [0, 55]])),
+    airlock: () => detail(around([airlock.position], 3), ys, close, view, facing(airlock.outward, [[12, 6], [-12, 10], [-35, 12], [35, 12], [0, 35]])),
   };
   const moving = new Set(['surface', 'lift', 'departure', 'approach', 'berth']), still = {};
   const shot = (id, t) => {
@@ -253,8 +274,11 @@ function plan(places, view) {
     if (id === 'berth') return { ...still[id], shuttle: { position: mix3(waiting, berth.position, ease(t)), outward: berth.outward } };
     return still[id];
   };
+  const reach = Math.abs(dot(sub(yard.installation.max, bay), faces.map(Math.abs)));
+  const worker = yard.worker ? { position: yard.worker.position, up: unit(yard.worker.outward || [0, 1, 0]) }
+    : { position: add(add(bay, faces, reach + 0.5), [0, 1, 0], -WORKER_HEIGHT_M / 2), up: [0, 1, 0] };
   const parked = { harbor: { position: dock.position, outward: dock.outward }, yard: { position: berth.position, outward: berth.outward } };
-  return { shot, sides: { harbor: hs, yard: ys }, parked, undocked, waiting,
+  return { shot, worker: { ...worker, facing: faces.map(v => -v) }, sides: { harbor: hs, yard: ys }, parked, undocked, waiting,
     scenery: { surface: around([surface.trainee, surface.liftBase, surface.climber(1)], 200), lift: around([lift.window(0), lift.outlook(1), lift.window(1)], 200),
       harbor: around([...corners(harbor.transfer), undocked, dock.position], 60), yard: around([...corners(envelope), berth.position, waiting], 60) } };
 }
@@ -291,10 +315,37 @@ function buildShuttle(THREE) {
   return g;
 }
 
+// A suited worker at the installation bay, the human scale of the last close view: feet at the origin, +y up, facing -z with a tool in hand.
+function buildWorker(THREE) {
+  const g = new THREE.Group();
+  const suit = new THREE.MeshStandardMaterial({ color: 0xe9ebec, roughness: 0.8 }), pack = new THREE.MeshStandardMaterial({ color: 0xaeb4b8, roughness: 0.7 });
+  const visor = new THREE.MeshStandardMaterial({ color: 0x3a2a12, roughness: 0.2, metalness: 0.8 }), tool = new THREE.MeshStandardMaterial({ color: 0xe9b85a, roughness: 0.5 });
+  const part = (name, geometry, material, [x, y, z], pitch = 0, roll = 0) => {
+    const o = new THREE.Mesh(geometry, material); o.name = `Visit_Worker_${name}`; o.position.set(x, y, z); o.rotation.set(pitch, 0, roll); g.add(o);
+  };
+  part('Torso', new THREE.CapsuleGeometry(0.25, 0.36, 6, 16), suit, [0, 1.17, 0]);
+  part('Life_Support', new THREE.BoxGeometry(0.46, 0.66, 0.24), pack, [0, 1.25, 0.32]);
+  part('Helmet', new THREE.SphereGeometry(0.2, 20, 14), suit, [0, 1.7, 0]);
+  part('Visor', new THREE.SphereGeometry(0.17, 20, 14), visor, [0, 1.7, -0.06]);
+  for (const x of [-1, 1]) {
+    const name = x < 0 ? 'Left' : 'Right';
+    part(`${name}_Thigh`, new THREE.CapsuleGeometry(0.11, 0.3, 4, 12), suit, [x * 0.14, 0.7, -0.04], 0.2);
+    part(`${name}_Shin`, new THREE.CapsuleGeometry(0.1, 0.3, 4, 12), suit, [x * 0.14, 0.3, 0], -0.15);
+    part(`${name}_Boot`, new THREE.BoxGeometry(0.15, 0.12, 0.32), pack, [x * 0.14, 0.06, -0.04]);
+    part(`${name}_Upper_Arm`, new THREE.CapsuleGeometry(0.085, 0.22, 4, 12), suit, [x * 0.34, 1.28, -0.08], 0.7, x * 0.25);
+    part(`${name}_Forearm`, new THREE.CapsuleGeometry(0.075, 0.24, 4, 12), suit, [x * 0.27, 1.18, -0.36], 1.45, -x * 0.35);
+  }
+  part('Driver_Body', new THREE.CylinderGeometry(0.06, 0.06, 0.34, 14), tool, [0.18, 1.2, -0.6], Math.PI / 2);
+  part('Driver_Grip', new THREE.BoxGeometry(0.05, 0.2, 0.07), pack, [0.18, 1.08, -0.52]);
+  part('Foot_Restraint', new THREE.BoxGeometry(0.7, 0.05, 0.5), tool, [0, -0.03, 0]);
+  g.name = 'Visit_Worker'; g.visible = false;
+  return g;
+}
+
 export function createYardVisit(THREE, places) {
   requirePlaces(places);
-  const stops = timeline(STOPS), plans = new Map(), shuttle = buildShuttle(THREE), group = new THREE.Group();
-  group.name = 'Yard_Visit'; group.add(shuttle);
+  const stops = timeline(STOPS), plans = new Map(), shuttle = buildShuttle(THREE), worker = buildWorker(THREE), group = new THREE.Group();
+  group.name = 'Yard_Visit'; group.add(shuttle, worker);
 
   const viewOf = v => { const aspect = clamp(v?.aspect || 16 / 9, 0.3, 4); return { aspect, reducedMotion: !!v?.reducedMotion, insets: v?.insets || defaultInsets(aspect) }; };
   const planned = view => {
@@ -309,9 +360,15 @@ export function createYardVisit(THREE, places) {
     const back = looking(s.outward.map(v => -v));
     shuttle.rotation.set(back.pitch, back.yaw, 0, 'YXZ');
   };
+  const standWorker = (w, seen) => {
+    worker.visible = seen;
+    if (!seen) return;
+    worker.position.set(...w.position); worker.up.set(...w.up); worker.lookAt(...add(w.position, w.facing, -1));
+  };
   const travel = (a, b, s, t) => ({ eye: lanePath(a.eye, b.eye, s)(ease(t)), yaw: turn(a.yaw, b.yaw, ease(t)), pitch: mix(a.pitch, b.pitch, ease(t)), fov: mix(a.fov, b.fov, ease(t)) });
   const finish = (p, stop, local, pose, caption, veil, extra) => {
     place(pose.shuttle);
+    standWorker(p.worker, stop.place === 'yard');
     return { place: stop.place, stop: stop.id, index: stop.index, stage: stop.stage, local, caption, eye: pose.eye, yaw: pose.yaw, pitch: pose.pitch,
       fov: pose.fov, ...depthRange(pose.eye, p.scenery[stop.place]), veil, held: !!pose.held, shuttle: pose.shuttle || null, ...extra };
   };
@@ -364,5 +421,5 @@ export function createYardVisit(THREE, places) {
       camera.position.set(...pose.eye); camera.rotation.set(pose.pitch, pose.yaw, 0, 'YXZ');
       camera.fov = pose.fov; camera.near = pose.near; camera.far = pose.far; camera.updateProjectionMatrix();
     },
-    dispose() { shuttle.traverse(o => { o.geometry?.dispose(); o.material?.dispose(); }); group.removeFromParent(); group.clear(); plans.clear(); } };
+    dispose() { group.traverse(o => { o.geometry?.dispose(); o.material?.dispose(); }); group.removeFromParent(); group.clear(); plans.clear(); } };
 }
