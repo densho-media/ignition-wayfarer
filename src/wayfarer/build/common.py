@@ -619,6 +619,9 @@ def pose_transfer(s, value=1.0, sync=None):
             ctrl['drum_sync'] = float(sync)
         ctrl.update_tag()
     gate.update_tag()
+    helm = bpy.data.objects.get('HELM_CTRL')
+    if helm is not None:
+        helm['hatch_open'] = float(value); helm.update_tag(); bpy.data.objects['Helm_Hatch_Hinge'].update_tag()
     for obj in bpy.data.objects:
         if obj.get('kind') in ('transfer_closure', 'transfer_drum'):
             obj.update_tag()
