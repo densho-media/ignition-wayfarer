@@ -39,6 +39,9 @@ CHECKS = [
     # Issue 40: the tour with the Forward key alone, then both drums and tube bends from several starting views; WF_GODOT_FORWARD.
     dict(name='forward', args=['--fixed-fps', '60', 'res://scenes/excursion.tscn', '--quit-after', '200000', '--', '--check-forward', '--tour'],
          scene='scenes/excursion.tscn', marker='"result":"PASS"'),
+    # HELM-001 and LOOK-001: trunk to the helm seat and back, ring A's corridor into the lookout bay and past it; WF_GODOT_HELM.
+    dict(name='helm-lookout', args=['--fixed-fps', '60', 'res://scenes/excursion.tscn', '--quit-after', '60000', '--', '--check-helm'],
+         scene='scenes/excursion.tscn', marker='"result":"PASS"'),
     # Issue 38: a lap through every room of a ring, no limb of the visible figure inside a drawn object; WF_GODOT_LAP.
     dict(name='lap-a', args=['--fixed-fps', '60', 'res://scenes/excursion.tscn', '--quit-after', '60000', '--', '--check-lap', '--ring=A'],
          scene='scenes/excursion.tscn', marker='"result":"PASS"'),

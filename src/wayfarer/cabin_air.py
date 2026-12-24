@@ -121,13 +121,13 @@ def co2_rate(reg):
 
 def volume(s):
     """Ring A's free gas volume, PROTOTYPE: the three sectors' net volume (deck to overhead less the modelled fit-out; the subfloor is
-    not counted) plus ring A's circulation corridor (gross clear cavity, CIRC-001), crew tubes excluded. Bounds: the sectors alone
+    not counted) plus ring A's circulation corridor (gross clear cavity, CIRC-001, with the lookout bay), crew tubes excluded. Bounds: the sectors alone
     with every door shut, and all gross."""
     import pressure_volumes
     import ring_circulation
     rooms = pressure_volumes.rooms(s)
     sectors = {k: q for k, q in rooms.items() if k.startswith('Sector_1_')}
-    corridor = ring_circulation.budget(s)['corridor_gross_per_ring_m3']
+    corridor = sum(q['gross_m3'] for q in ring_circulation.compartments(s, 1) if q['kind'] == 'corridor')
     net = sum(q['net_m3'] for q in sectors.values())
     gross = sum(q['gross_m3'] for q in sectors.values())
     sector3 = sectors['Sector_1_3']

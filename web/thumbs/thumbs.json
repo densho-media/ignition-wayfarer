@@ -1,6 +1,6 @@
 {
  "contract": "WF_WOS_THUMBS",
- "git_revision": "7f3f206",
+ "git_revision": "a55b75e",
  "thumbs": {
   "ship-side": {
    "class": "MODEL",
@@ -20,7 +20,7 @@
      ]
     },
     "ship-side-1920.webp": {
-     "bytes": 59664,
+     "bytes": 59714,
      "quality": 48,
      "size": [
       1920,
@@ -28,7 +28,7 @@
      ]
     }
    },
-   "revision": "7f3f206",
+   "revision": "a55b75e",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -41,8 +41,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_rooms_and_saddles_2026_12_24",
-     "digest": "b01ae52c87cb"
+     "baseline": "baseline_helm_and_lookout_2026_12_24",
+     "digest": "6cff16138383"
     }
    }
   },
@@ -56,7 +56,7 @@
    ],
    "files": {
     "ship-3d-480.webp": {
-     "bytes": 12836,
+     "bytes": 12822,
      "quality": 78,
      "size": [
       480,
@@ -64,7 +64,7 @@
      ]
     },
     "ship-3d-960.webp": {
-     "bytes": 27648,
+     "bytes": 27616,
      "quality": 60,
      "size": [
       960,
@@ -72,7 +72,7 @@
      ]
     }
    },
-   "revision": "7f3f206",
+   "revision": "a55b75e",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -85,8 +85,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_rooms_and_saddles_2026_12_24",
-     "digest": "b01ae52c87cb"
+     "baseline": "baseline_helm_and_lookout_2026_12_24",
+     "digest": "6cff16138383"
     }
    }
   },
@@ -100,7 +100,7 @@
    ],
    "files": {
     "interior-480.webp": {
-     "bytes": 12552,
+     "bytes": 12540,
      "quality": 78,
      "size": [
       480,
@@ -108,7 +108,7 @@
      ]
     },
     "interior-960.webp": {
-     "bytes": 33108,
+     "bytes": 33112,
      "quality": 78,
      "size": [
       960,
@@ -116,7 +116,7 @@
      ]
     }
    },
-   "revision": "98b0bc4",
+   "revision": "a55b75e",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -129,8 +129,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_rooms_and_saddles_2026_12_24",
-     "digest": "b01ae52c87cb"
+     "baseline": "baseline_helm_and_lookout_2026_12_24",
+     "digest": "6cff16138383"
     }
    }
   },
@@ -144,7 +144,7 @@
    ],
    "files": {
     "exterior-480.webp": {
-     "bytes": 12820,
+     "bytes": 12810,
      "quality": 78,
      "size": [
       480,
@@ -152,7 +152,7 @@
      ]
     },
     "exterior-960.webp": {
-     "bytes": 36982,
+     "bytes": 36938,
      "quality": 78,
      "size": [
       960,
@@ -160,7 +160,7 @@
      ]
     }
    },
-   "revision": "98b0bc4",
+   "revision": "a55b75e",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -173,8 +173,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_rooms_and_saddles_2026_12_24",
-     "digest": "b01ae52c87cb"
+     "baseline": "baseline_helm_and_lookout_2026_12_24",
+     "digest": "6cff16138383"
     }
    }
   },
@@ -258,7 +258,7 @@
      ]
     }
    },
-   "revision": "4863667",
+   "revision": "a55b75e",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -271,8 +271,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_rooms_and_saddles_2026_12_24",
-     "digest": "b01ae52c87cb"
+     "baseline": "baseline_helm_and_lookout_2026_12_24",
+     "digest": "6cff16138383"
     }
    }
   },
@@ -286,7 +286,7 @@
    ],
    "files": {
     "sim-compare-480.webp": {
-     "bytes": 6590,
+     "bytes": 6586,
      "quality": 78,
      "size": [
       480,
@@ -294,7 +294,7 @@
      ]
     },
     "sim-compare-960.webp": {
-     "bytes": 16780,
+     "bytes": 16766,
      "quality": 78,
      "size": [
       960,
@@ -302,7 +302,7 @@
      ]
     }
    },
-   "revision": "4863667",
+   "revision": "a55b75e",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -315,8 +315,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_rooms_and_saddles_2026_12_24",
-     "digest": "b01ae52c87cb"
+     "baseline": "baseline_helm_and_lookout_2026_12_24",
+     "digest": "6cff16138383"
     }
    }
   },
@@ -357,7 +357,7 @@
    ],
    "files": {
     "engineering-480.webp": {
-     "bytes": 6888,
+     "bytes": 6860,
      "quality": 78,
      "size": [
       480,
@@ -365,7 +365,7 @@
      ]
     },
     "engineering-960.webp": {
-     "bytes": 22726,
+     "bytes": 22654,
      "quality": 78,
      "size": [
       960,
@@ -373,7 +373,7 @@
      ]
     }
    },
-   "revision": "98b0bc4",
+   "revision": "a55b75e",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -386,8 +386,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_rooms_and_saddles_2026_12_24",
-     "digest": "b01ae52c87cb"
+     "baseline": "baseline_helm_and_lookout_2026_12_24",
+     "digest": "6cff16138383"
     }
    }
   },
@@ -676,7 +676,7 @@
    ],
    "files": {
     "aboard-inside-360.webp": {
-     "bytes": 6074,
+     "bytes": 6120,
      "quality": 78,
      "size": [
       360,
@@ -684,7 +684,7 @@
      ]
     },
     "aboard-inside-600.webp": {
-     "bytes": 9452,
+     "bytes": 9540,
      "quality": 72,
      "size": [
       600,
@@ -692,7 +692,7 @@
      ]
     }
    },
-   "revision": "4863667",
+   "revision": "a55b75e",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -705,8 +705,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_rooms_and_saddles_2026_12_24",
-     "digest": "b01ae52c87cb"
+     "baseline": "baseline_helm_and_lookout_2026_12_24",
+     "digest": "6cff16138383"
     }
    },
    "figure": "da2286f8a9fd"
@@ -721,7 +721,7 @@
    ],
    "files": {
     "aboard-outside-360.webp": {
-     "bytes": 9036,
+     "bytes": 9026,
      "quality": 78,
      "size": [
       360,
@@ -729,7 +729,7 @@
      ]
     },
     "aboard-outside-600.webp": {
-     "bytes": 9794,
+     "bytes": 9808,
      "quality": 36,
      "size": [
       600,
@@ -737,7 +737,7 @@
      ]
     }
    },
-   "revision": "4863667",
+   "revision": "a55b75e",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -750,8 +750,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_rooms_and_saddles_2026_12_24",
-     "digest": "b01ae52c87cb"
+     "baseline": "baseline_helm_and_lookout_2026_12_24",
+     "digest": "6cff16138383"
     }
    },
    "figure": "da2286f8a9fd"
@@ -774,7 +774,7 @@
      ]
     },
     "first-look-960.webp": {
-     "bytes": 30154,
+     "bytes": 30152,
      "quality": 78,
      "size": [
       960,
@@ -782,7 +782,7 @@
      ]
     }
    },
-   "revision": "98b0bc4",
+   "revision": "a55b75e",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -795,8 +795,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_rooms_and_saddles_2026_12_24",
-     "digest": "b01ae52c87cb"
+     "baseline": "baseline_helm_and_lookout_2026_12_24",
+     "digest": "6cff16138383"
     }
    }
   }

@@ -309,7 +309,7 @@ view = "side"
 id = "ring_frames"
 phase = "P6"
 title = "Ring frames and spokes"
-select = ["kind:ring_frame", "kind:ring_spoke", "kind:ring_fill", "id:Crew_Tube_*", "kind:crew_bracket", "id:RA.EXT.*", "id:RB.EXT.*",
+select = ["kind:ring_frame", "kind:ring_spoke", "kind:ring_fill", "kind:lookout_window", "id:Crew_Tube_*", "kind:crew_bracket", "id:RA.EXT.*", "id:RB.EXT.*",
           "id:M7.SPK.*", "id:RB.SPK.*"]
 after = ["hub_services"]
 rests_on = "the rotor hubs, through six spokes per ring"
@@ -341,14 +341,14 @@ view = "threequarter"
 [[step]]
 id = "crew_route"
 phase = "P6"
-title = "Crew trunk, storm refuge and storeroom"
-select = ["kind:crew_trunk", "kind:crew_refuge", "kind:refuge_wall", "id:Refuge_*", "id:Survival_Refuge*", "kind:storeroom_shell", "id:Crew_Refuge_Port*",
-          "id:Crew_Store_Port*", "id:Crew_Connector_*", "id:M7.TRK.*", "id:WF.POWER.SURVIVAL*"]
+title = "Crew trunk, storm refuge, storeroom and helm room"
+select = ["kind:crew_trunk", "kind:crew_refuge", "kind:refuge_wall", "id:Refuge_*", "id:Survival_Refuge*", "kind:storeroom_shell", "kind:helm_shell",
+          "id:Crew_Refuge_Port*", "id:Crew_Store_Port*", "id:Crew_Helm_Port*", "id:Crew_Connector_*", "id:M7.TRK.*", "id:WF.POWER.SURVIVAL*"]
 after = ["rotors", "casing"]
 rests_on = "the spine bore and the forward collar"
 why = """The 1.6 m trunk in the spine bore links the ports to both transfer drums and to the refuge rated for 12. It goes in once the
 drums exist, so the route can be pressurised end to end and crews can work inside the ship instead of outside it."""
-detail = ["Crew trunk sections", "Storm refuge shell and its water wall", "Survival power packs beside the refuge", "Storeroom shell", "Ports off the trunk"]
+detail = ["Crew trunk sections", "Storm refuge shell and its water wall", "Survival power packs beside the refuge", "Storeroom shell", "Helm room shell", "Ports off the trunk"]
 mass = ["water_radiation_shielding@refuge"]
 wsi_mass = ["water_radiation_shielding@refuge", "Storm-shelter shear path*"]
 open = ["CL-09 closed in WSI-1.1 by the SH-09/SH-10 K-braces round the storeroom face"]
@@ -500,14 +500,14 @@ view = "aft"
 id = "fitout"
 phase = "P10"
 title = "Interior fit-out, life support and stores"
-select = ["kind:route_fitout", "kind:entry_fixture", "kind:circulation_fixture", "kind:circulation_fitout", "kind:sector_interior_zone", "kind:storeroom_*",
+select = ["kind:route_fitout", "kind:entry_fixture", "kind:circulation_fixture", "kind:circulation_fitout", "kind:sector_interior_zone", "kind:storeroom_*", "kind:helm_fixture", "kind:lookout_fixture",
           "kind:dry_storage", "kind:survival_envelope", "kind:production_detail"]
 fallback = ["sub:S04", "sub:S12"]
 after = ["ring_sectors", "crew_route", "ports"]
 rests_on = "the pressure sectors, the trunk and the storeroom"
 why = """Rooms, racks, bunks, garden, life support, lighting and handrails come in through the finished ports into pressurised spaces.
 The ring frames are filled with water for radiation shielding now, once their structure is proven."""
-detail = ["Sector rooms and life support", "Trunk and corridor fit-out", "Storeroom racks and containers", "Water shielding fill in the ring frames"]
+detail = ["Sector rooms and life support", "Trunk and corridor fit-out", "Storeroom racks and containers", "Helm seats, consoles and screens", "Lookout recliners and lining", "Water shielding fill in the ring frames"]
 mass = ["water_radiation_shielding@ring_*", "life_support_garden_medical@*", "workshop_spares_cargo"]
 wsi_mass = ["water_radiation_shielding@ring_*", "life_support_garden_medical@*", "workshop_spares_cargo", "body-bay module*", "payload: ECLSS CO2 reserve"]
 view = "threequarter"
