@@ -178,11 +178,14 @@ def geometry_diff(root, baseline_dir, fingerprint, expect=()):
 
 
 def run(root=PROJECT, run_dir=None, target='all', previews='auto', views=WHOLE_SHIP_VIEWS, size=512,
-        expect=(), quick=False, runner=subprocess_runner, lock=True, tests=None, inspect=None, quality=None, base='HEAD'):
+        expect=(), quick=False, runner=subprocess_runner, lock=True, tests=None, inspect=None, quality=None, base='HEAD',
+        rebuild=False):
     """Run the chain; return the summary (also written to `<run_dir>/summary.json`).
 
     tests: 'auto' (tools/checks.py selection, the quick default), 'all' or 'none'; a full run always runs all.
     inspect: None/'none' (the quick default), 'auto', 'all' or a list of inspect.py groups; a full run always inspects everything.
+    rebuild: a quick run keeps assets whose recorded build inputs are unchanged (src/wayfarer/build/reuse.py) unless this is set; a full run
+    always builds every asset.
     target 'auto' takes the build target from the change selection. quality: preview quality (quick: draft, full: review)."""
     root = Path(root).resolve()
     tests = 'all' if not quick else tests or 'auto'
@@ -237,6 +240,11 @@ def run(root=PROJECT, run_dir=None, target='all', previews='auto', views=WHOLE_S
         text = Path(log).read_text()
         derived.update(json.loads(text[text.index('{'):]))
 
+    def parse_build(log):
+        counts = [line for line in Path(log).read_text(errors='replace').splitlines() if line.startswith('WF_BUILT ')]
+        if counts:
+            summary['build'] = counts[-1].removeprefix('WF_BUILT ')
+
     def chain():
         py = sys.executable
         if not step('spec', [py, root / 'src/wayfarer/spec.py'], parse_spec):
@@ -248,7 +256,9 @@ def run(root=PROJECT, run_dir=None, target='all', previews='auto', views=WHOLE_S
         elif test_names and not step('tests', [py, PROJECT / 'tools/testrun.py', '--root', root, *test_names]):
             return
         build_args = ['--root', root] + (['--target', target] if target != 'all' else [])
-        if not step('build', blender(root / 'src/wayfarer/build/build.py', *build_args)):
+        if quick and not rebuild:
+            build_args.append('--reuse')
+        if not step('build', blender(root / 'src/wayfarer/build/build.py', *build_args), parse_build):
             return
         if inspect != 'none':
             scope = [] if inspect == 'all' else ['--scope', *(inspect or ['core'])]
@@ -320,7 +330,7 @@ def compact(summary):
     """Short stdout form: failure tail, diff counts, scene report and preview paths."""
     view = {k: summary[k] for k in ('result', 'run_dir', 'seconds', 'verification') if k in summary}
     view['steps'] = ' '.join(f'{s["name"]}:{s["status"]}({s["seconds"]}s)' for s in summary['steps'])
-    for key in ('failure', 'selection', 'geometry_diff', 'scene'):
+    for key in ('failure', 'build', 'selection', 'geometry_diff', 'scene'):
         if key in summary:
             view[key] = summary[key]
     if summary.get('previews'):
