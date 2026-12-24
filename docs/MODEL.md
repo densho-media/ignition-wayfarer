@@ -1778,6 +1778,14 @@ record (`references/modules/<pack>.json`); docs/MODULES.md. Every production ass
 - `ra2_equip` (RA2.EQP, WF-RING-A, L4_VISUAL_CANDIDATE): a transverse cable tray down the centre of each of the four fit-out frame bays of
   ring A sector 2 (WORK_MEDICAL_OPS), broken round every item within 2 cm of the overhead, the hatch opening and the landing well, with
   a junction box at each run's ends (45 elements), all in the overhead band (-2.90 to -2.85 m), on sector instance (1, 2) only.
+  Below the trays (issue 186) three more assemblies on the same sector instance, all against existing furniture and bulkhead faces: RA2.STO, twelve labelled
+  locker doors with flush cups on the through-passage, three soft bags lashed behind a fence rail and a strap-in card beside each burn
+  couch; RA2.SVC, drawers with lock bars and a foot rail on the laboratory bench, a supply unit and a medic pack under the couch, removable
+  units and a foot rail under the consoles, lap belts, the waste door's seal, latch and filter cap, and four flush deck panels in the aisle, beside the line where the suited body touches the deck;
+  RA2.FWB, on the forward bulkhead between two grab rails a socket plate (power, data, air, vacuum), an access cover and the duty board,
+  at the couch's head a monitor (illustrative trace) and outlets, and between the benches wall pockets and a hand vacuum. The screen keeps
+  every part out of the aisle, strips, passage and well (flush fronts stand at most 2.1 mm into them) and out of the furniture and fit-out.
+  Labels name stowage places, not a stock list; no load, power, pressure, stock or mass claim.
 - `ra3_garden` (RA3.GDN, WF-RING-A, L4_VISUAL_CANDIDATE): the first cultural pass (S8b Z1) of ring A sector 3
   (LIFE_SUPPORT_GARDEN_COMMON), on sector instance (1, 3) only. Garden (issue 46): every tray is planted in rows by `trays` (chard, two lettuce
   mixes, tomato; `crop_rows`, crop choice and spacing PROTOTYPE) over a dark substrate bed (`garden_bed_m`), under pink-white grow-light bars. Mess: a
