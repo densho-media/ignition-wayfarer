@@ -82,6 +82,16 @@ export function createYardHandling(THREE, { payload, cradle, receiver, work, kee
     parent.add(mesh);
     return mesh;
   }
+  // A jaw touching its load along one axis: a painted body with a dark pad on the contact side.
+  const PAD_SHARE = 0.35;
+  function paddedJaw(parent, axis, side, size, position) {
+    const index = 'xyz'.indexOf(axis), depth = size[index];
+    for (const [material, share, shift, inset] of [[M.grip, 1 - PAD_SHARE, PAD_SHARE / 2, 1], [M.tool, PAD_SHARE, -(1 - PAD_SHARE) / 2, 0.86]]) {
+      const partSize = size.map((v, i) => i === index ? v * share : v * inset), at = [...position];
+      at[index] += side * depth * shift;
+      block(parent, material, partSize, at);
+    }
+  }
   const place = (g, at) => { g.position.copy(at.position); g.quaternion.copy(at.quaternion); };
 
   function lattice(parent, spans, side) {
@@ -89,8 +99,9 @@ export function createYardHandling(THREE, { payload, cradle, receiver, work, kee
     const bar = (a, b, thickness) => bars.push([a, b, thickness]);
     for (const { from, to } of spans) {
       const along = to.clone().sub(from), bays = Math.max(1, Math.round(along.length() / (side * 1.6)));
-      const across = Math.abs(along.x) > Math.abs(along.z) ? V(0, 0, side / 2) : V(side / 2, 0, 0);
-      const corner = (k, u, v) => from.clone().addScaledVector(along, k).addScaledVector(across, u).addScaledVector(UP, v * side / 2);
+      const across = Math.abs(along.x) > along.length() / 2 ? V(0, 0, side / 2) : V(side / 2, 0, 0);
+      const outward = Math.abs(along.y) > along.length() / 2 ? V(0, 0, side / 2) : V(0, side / 2, 0);
+      const corner = (k, u, v) => from.clone().addScaledVector(along, k).addScaledVector(across, u).addScaledVector(outward, v);
       for (const u of [-1, 1]) for (const v of [-1, 1]) bar(corner(0, u, v), corner(1, u, v), side * 0.14);
       for (let i = 0; i < bays; i++) for (const s of [-1, 1]) {
         const flip = i % 2 ? -1 : 1;
@@ -139,7 +150,8 @@ export function createYardHandling(THREE, { payload, cradle, receiver, work, kee
     return [-1, 1].map(s => {
       const jaw = node(truck, 'JAW');
       block(jaw, M.machine, [0.3, radius + 0.7, 0.2], [x, -(radius + 0.7) / 2, s * (radius + 0.27)]);
-      block(jaw, M.grip, [0.4, 0.5, 0.17], [x, 0, s * (radius + 0.085)]);
+      paddedJaw(jaw, 'z', s, [0.4, 0.5, 0.17], [x, 0, s * (radius + 0.085)]);
+      block(jaw, M.tool, [0.09, 0.5, 0.09], [x, -radius - 0.75, s * (radius + 0.6)], rod).rotation.x = Math.PI / 2;
       return { jaw, side: s };
     });
   }
@@ -213,7 +225,7 @@ export function createYardHandling(THREE, { payload, cradle, receiver, work, kee
   block(cradleNode, M.frame, [size.x + 0.5, 0.18, size.z + 0.5], [0, -half.y - 0.09, 0]);
   const latches = [-1, 1].map(s => {
     const latch = node(cradleNode, 'CRADLE_LATCH');
-    block(latch, M.grip, [size.x * 0.3, size.y * 0.45, jaw], [0, -half.y * 0.55, s * (half.z + jaw / 2)]);
+    paddedJaw(latch, 'z', s, [size.x * 0.3, size.y * 0.45, jaw], [0, -half.y * 0.55, s * (half.z + jaw / 2)]);
     return { latch, side: s };
   });
 
@@ -221,7 +233,7 @@ export function createYardHandling(THREE, { payload, cradle, receiver, work, kee
   place(receiverNode, receiver);
   const dogs = [-1, 1].map(s => {
     const dog = node(receiverNode, 'RECEIVER_DOG');
-    block(dog, M.grip, [jaw, size.y * 0.4, size.z * 0.22], [s * (half.x + jaw / 2), -half.y * 0.4, size.z * 0.12]);
+    paddedJaw(dog, 'x', s, [jaw, size.y * 0.4, size.z * 0.22], [s * (half.x + jaw / 2), -half.y * 0.4, size.z * 0.12]);
     return { dog, side: s };
   });
 
@@ -264,20 +276,27 @@ export function createYardHandling(THREE, { payload, cradle, receiver, work, kee
   const rails = lattice(carrier, railZ.map(z => ({ from: V(railX[0], bridgeY - 0.6, z), to: V(railX[1], bridgeY - 0.6, z) })), railSide);
   rails.name = 'CARRIER_RAILS';
   const bridge = node(carrier, 'CARRIER_BRIDGE');
-  lattice(bridge, [-1, 1].map(s => ({ from: V(s * 0.45, bridgeY, railZ[0]), to: V(s * 0.45, bridgeY, railZ[1]) })), 0.4);
+  lattice(bridge, [-1, 1].map(s => ({ from: V(s * 0.45, bridgeY, railZ[0]), to: V(s * 0.45, bridgeY, railZ[1]) })), 0.4).name = 'BRIDGE_BEAMS';
   for (const z of railZ) block(bridge, M.machine, [1.5, 0.22, 0.7], [0, bridgeY - 0.27, z]);
   const trolley = node(bridge, 'CARRIER_TROLLEY');
   block(trolley, M.machine, [1.5, 0.3, 0.9], [0, bridgeY + 0.38, 0]);
   const mastLength = reach.max.y - reach.min.y + 1.8;
   const mast = node(trolley, 'CARRIER_MAST');
-  block(mast, M.machine, [0.26, mastLength, 0.26], [0, mastLength / 2, 0]);
+  lattice(mast, [{ from: V(), to: V(0, mastLength, 0) }], 0.34);
+  block(mast, M.tool, [0.1, mastLength, 0.06], [0, mastLength / 2, 0.19]).name = 'MAST_RACK';
   const grip = node(carrier, 'CARRIER_GRIP');
-  block(grip, M.tool, [0.2, 0.34, 0.2], [0, tipHeight - 0.17, 0], rod);
+  block(grip, M.tool, [0.24, 0.12, 0.24], [0, tipHeight - 0.02, 0], rod);
+  block(grip, M.machine, [0.13, 0.5, 0.13], [0, tipHeight - 0.16, 0], rod).rotation.x = Math.PI / 2;
+  block(grip, M.tool, [0.17, 0.16, 0.17], [0, palmHeight + 0.2, 0], rod);
   block(grip, M.machine, [size.x + 2 * (jaw + OPEN_JAW_M), 0.14, Math.max(0.3, size.z * 0.35)], [0, palmHeight + 0.07, 0]);
   const fingers = [-1, 1].map(s => {
     const finger = node(grip, 'CARRIER_FINGER');
     const length = palmHeight + half.y * 0.3;
-    block(finger, M.grip, [jaw, length, size.z * 0.3], [s * (half.x + jaw / 2), palmHeight - length / 2, size.z * 0.12]);
+    const x = s * (half.x + jaw / 2), z = size.z * 0.12;
+    paddedJaw(finger, 'x', s, [jaw, length * 0.45, size.z * 0.3], [x, palmHeight - length * 0.775, z]);
+    block(finger, M.grip, [jaw * 0.6, length * 0.55, size.z * 0.16], [x + s * jaw * 0.2, palmHeight - length * 0.275, z]);
+    block(finger, M.tool, [jaw * 1.6, 0.12, Math.max(0.34, size.z * 0.4)], [x, palmHeight + 0.18, 0]);
+    block(finger, M.machine, [0.045, half.x * 0.7, 0.045], [s * half.x * 0.65, palmHeight + 0.19, 0], rod).rotation.z = Math.PI / 2;
     return { finger, side: s };
   });
   const tip = V();

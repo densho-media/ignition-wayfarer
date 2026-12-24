@@ -93,7 +93,7 @@ try {
       };
       const pass = { inspection: 'pass' }, N = 2000, where = new THREE.Vector3(), before = new THREE.Vector3(), turn = new THREE.Quaternion(), turnBefore = new THREE.Quaternion();
       const grip = named('CARRIER_GRIP')[0], station = named('YARD_HANDLING_STATION')[0], cradle = named('YARD_HANDLING_CRADLE')[0], receiver = named('YARD_HANDLING_RECEIVER')[0];
-      const instanced = []; named('YARD_HANDLING_CARRIER')[0].traverse(o => { if (o.isInstancedMesh) instanced.push(o); });
+      const overhead = [...named('CARRIER_RAILS'), ...named('BRIDGE_BEAMS')];
       const read = () => { scene.updateMatrixWorld(true); return payload.children[0].getWorldPosition(where); };
       let jump = 0, spin = 0, unheld = [], copies = 0, worst = { depth: -Infinity }, stationHits = 0, dragged = 0, joinedBack = 0, last = null;
       const snapshots = [], look = () => { const m = []; scene.traverse(o => m.push(...o.matrixWorld.elements.map(v => +v.toFixed(6)), o.visible, o.geometry?.drawRange.start, o.geometry?.drawRange.count)); return JSON.stringify(m); };
@@ -115,7 +115,7 @@ try {
         const keep = new THREE.Box3().setFromObject(station);
         if ([payload, grip, ...named('CARRIER_MAST')].some(o => new THREE.Box3().setFromObject(o).intersectsBox(keep))) stationHits++;
         const cargoTop = new THREE.Box3().setFromObject(payload).max.y;
-        if (instanced.some(o => new THREE.Box3().setFromObject(o).min.y < cargoTop)) stationHits++;
+        if (overhead.some(o => new THREE.Box3().setFromObject(o).min.y < cargoTop)) stationHits++;
       }
       let finer = 0;
       for (let i = 0; i <= 8 * N; i++) { yard.seek(i / N / 8, pass); payload.children[0].updateWorldMatrix(true, false); payload.children[0].getWorldPosition(where); if (i) finer = Math.max(finer, where.distanceTo(before)); before.copy(where); }
