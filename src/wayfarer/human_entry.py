@@ -260,25 +260,25 @@ def trunk_ladder(s):
 
 
 def port_rail_stations(s):
-    """(x, angle, outer radius) of the trunk ports that get a short rail on each side at their angle: the refuge port and, HUM-002, the
-    storeroom port."""
-    return [(q['points'][0][0], math.atan2(q['points'][0][2], q['points'][0][1]), q['radius']) for q in crew_transfer.stationary(s)
-            if q['role'] in ('REFUGE_PORT', 'STORE_PORT')]
+    """The trunk ports that get a short rail on each side at their angle, as (rail name, role, x, angle, outer radius)."""
+    names = {'REFUGE_PORT': ('Crew_Trunk_Refuge_Rail', 'refuge port handrail'), 'STORE_PORT': ('Crew_Trunk_Store_Rail', 'storeroom port handrail'),
+             'HELM_PORT': ('Crew_Trunk_Helm_Rail', 'helm port handrail')}
+    return [(*names[q['role']], q['points'][0][0], math.atan2(q['points'][0][2], q['points'][0][1]), q['radius'])
+            for q in crew_transfer.stationary(s) if q['role'] in names]
 
 
 def trunk_fixtures(s):
     """Zone 2: the trunk's handrails with brackets and its light strips (kind entry_fixture), in the vehicle frame. Rails stop and lights are
     skipped clear of every branch opening; boxes carry a world centre and axes (along X, tangential, radial). Refuge leg (eye-level review): a
     short rail on each side of the refuge port at its angle (Crew_Trunk_Refuge_Rail_1 aft, _2 forward), to stop at the port and turn into it;
-    HUM-002 the same pair at the storeroom port (Crew_Trunk_Store_Rail_*).
+    the same pair at the storeroom port (Crew_Trunk_Store_Rail_*) and at the helm port (Crew_Trunk_Helm_Rail_*).
     Thrust review: the trunk ladder (trunk_ladder): two stiles from the floor to the top with brackets to the wall every trunk_bracket_pitch_m,
     the rungs, and the fall-arrest rail resting on them, bracketed to the wall at its ends ('rods' are segment lists)."""
     h = s['human_entry']; c = s['crew_transfer']; trunk = crew_transfer.stationary(s)[0]; tr = c['trunk_clear_radius_m']
     x0, x1 = trunk['points'][0][0]+c['passage_wall_m'], trunk['points'][1][0]-c['passage_wall_m']; rr = tr-h['handrail_standoff_m']; out = []
-    (xr, thr, rr_), (xs, ths, rs) = port_rail_stations(s); g = h['opening_margin_m']+h['refuge_port_rail_m']
+    g = h['opening_margin_m']+h['refuge_port_rail_m']
     rails = [(f'Crew_Trunk_Handrail_{k}', 'trunk handrail', math.radians(deg), x0+h['handrail_end_gap_m'], x1-h['handrail_end_gap_m'])
-             for k, deg in enumerate(h['trunk_handrail_deg'], 1)]+[('Crew_Trunk_Refuge_Rail', 'refuge port handrail', thr, xr-rr_-g, xr+rr_+g),
-                                                                   ('Crew_Trunk_Store_Rail', 'storeroom port handrail', ths, xs-rs-g, xs+rs+g)]
+             for k, deg in enumerate(h['trunk_handrail_deg'], 1)]+[(name, role, th, x-r-g, x+r+g) for name, role, x, th, r in port_rail_stations(s)]
     for base, role, th, lo, hi in rails:
         for j, (a, b) in enumerate(clear_spans(s, rr, th, lo, hi), 1):
             if b-a < .5:
