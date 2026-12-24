@@ -1,0 +1,42 @@
+<!doctype html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Luna Yard visit on stand-in shapes</title>
+<style>html,body{margin:0;height:100%;background:#07090c;color:#e6e9ec;font:15px/1.4 system-ui}canvas{position:fixed;inset:0;width:100%;height:100%}
+#veil{position:fixed;inset:0;background:#07090c;pointer-events:none}#cap{position:fixed;left:0;right:0;bottom:0;padding:12px 16px;background:#07090ccc}
+h1{font-size:17px;margin:0}p{margin:4px 0 8px;max-width:60ch}button{min:44px;height:44px;min-width:44px}</style>
+<canvas id="c"></canvas><div id="veil"></div>
+<div id="cap"><div aria-live="polite"><h1 id="t"></h1><p id="x"></p></div><button id="b">Previous</button> <button id="n">Next</button> <button id="r">Back to the harbor</button></div>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.min.js"}}</script>
+<script type="module">
+// Stand-in preview of web/engineering/yard-visit.js: serve the repository root with three.js 0.170.0 at /three/. ?sample=crowded picks the other yard.
+import * as THREE from 'three';
+import { createYardVisit } from '../../web/engineering/yard-visit.js';
+import { SAMPLES } from './sample.mjs';
+const places = SAMPLES[new URLSearchParams(location.search).get('sample') || 'wayfarer'], visit = createYardVisit(THREE, places);
+const renderer = new THREE.WebGLRenderer({ canvas: c, antialias: true, logarithmicDepthBuffer: true }), scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera();
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.setClearColor(0x07090c);
+scene.add(new THREE.HemisphereLight(0xb8c4d0, 0x1a1d22, 1.2)); const sun = new THREE.DirectionalLight(0xfff4e6, 2.6); sun.position.set(0.5, 0.8, 0.7); scene.add(sun, visit.group);
+const roots = Object.fromEntries(Object.keys(places).map(k => { const g = new THREE.Group(); scene.add(g); return [k, g]; }));
+const mat = (color, wireframe) => new THREE.MeshStandardMaterial({ color, wireframe, roughness: 0.7 });
+const box = (root, b, color, wire) => { const o = new THREE.Mesh(new THREE.BoxGeometry(...b.max.map((v, i) => v - b.min[i])), mat(color, wire)); o.position.set(...b.max.map((v, i) => (v + b.min[i]) / 2)); roots[root].add(o); return o; };
+const edges = (root, b, color) => { const o = box(root, b, color); o.visible = false; const e = new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry), new THREE.LineBasicMaterial({ color })); e.position.copy(o.position); roots[root].add(e); };
+const y = places.yard, [x0, x1] = [y.ship.min[0], y.ship.max[0]], r = y.ship.max[1];
+const spine = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.12, r * 0.12, x1 - x0, 24), mat(0xb9bfc4)); spine.rotation.z = Math.PI / 2; spine.position.x = (x0 + x1) / 2; roots.yard.add(spine);
+for (const [f, k] of [[0.7, 0.62], [0.6, 0.62]]) { const d = new THREE.Mesh(new THREE.CylinderGeometry(r * k, r * k, 5, 48), mat(0x8c969e)); d.rotation.z = Math.PI / 2; d.position.x = x0 + (x1 - x0) * f; roots.yard.add(d); }
+for (const b of y.solids || []) box('yard', b, 0x8c969e);
+edges('yard', y.envelope, 0x5a6b7a); for (const v of y.volumes) edges('yard', v, 0xd9a24a); for (const k of ['fabrication', 'handling', 'inspection']) box('yard', y[k], 0x6f8fa8);
+for (const p of [y.berth, y.airlock]) box('yard', { min: p.position.map(v => v - 1.5), max: p.position.map((v, i) => v + 1.5 - 1.6 * p.outward[i]) }, 0xe9b85a);
+box('harbor', places.harbor.transfer, 0x8c969e); for (const v of places.harbor.volumes) edges('harbor', v, 0xd9a24a); box('harbor', { min: [50, -6, -8], max: [70, 6, 12] }, 0x8c969e);
+const s = places.surface; box('surface', { min: [-4000, -1, -4000], max: [4000, 0, 4000] }, 0x77736c); box('surface', { min: [-0.4, 0, -0.4], max: [0.4, 3000, 0.4] }, 0xc9cdd0); box('surface', { min: [-9, 0, -9], max: [9, 5, 9] }, 0x5f6a72);
+const cab = box('surface', { min: [-3, -3, -3], max: [3, 3, 3] }, 0xe9b85a);
+const moon = new THREE.Mesh(new THREE.SphereGeometry(1737400, 96, 64), mat(0x9a958c)); moon.position.y = -1737400; roots.lift.add(moon);
+let at = 0;
+const view = () => ({ aspect: innerWidth / innerHeight, reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches,
+  insets: { top: 0.06, right: 0.05, bottom: cap.offsetHeight / innerHeight + 0.03, left: 0.05 } });
+const poseAt = (p, back) => back == null ? visit.seek(p, view()) : visit.returnFrom(p).seek(back, view());
+const write = c => { t.textContent = `${c.number ? `${c.number}/${c.of} · ` : ''}${c.title}`; x.textContent = c.text; };
+window.show = (p, back) => { at = p; write(poseAt(p, back).caption); const pose = poseAt(p, back);
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; visit.apply(camera, pose);
+  for (const [k, g] of Object.entries(roots)) g.visible = k === pose.place; cab.position.set(...s.climber(pose.stop === 'surface' ? pose.local : 1));
+  veil.style.opacity = pose.veil; renderer.render(scene, camera); return pose; };
+window.visit = visit; n.onclick = () => show(visit.next(at)); b.onclick = () => show(visit.previous(at)); window.r.onclick = () => show(at, 1); onresize = () => show(at); show(visit.stops[0].at);
+</script>
