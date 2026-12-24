@@ -14,6 +14,8 @@ ASM = 'RAD.FRAME'
 X, Y, Z = (1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0)
 MANIFOLD_RADIUS_M, MANIFOLD_TOP_Z_M, BRANCH_RADIUS_M = 0.05, 0.17, 0.12     # as drawn by architecture_parts.thermal_hardware
 
+H6A_ASSEMBLIES = 'data/architecture/wsi_1_0_assemblies.json'     # default of architecture_parts.assemblies
+
 
 def blade(s):
     """Blade length, ribbon width and count, gap, truss half depth and the frame stations (u) of the component."""
@@ -61,8 +63,22 @@ def manifold_stations(s):
     return [lay['manifold_x'][0]+i*lay['manifold_pitch_m']-centre for i in range(count)]
 
 
+def section_valve_spans(s):
+    """Blade-local u spans of the H6a section valves, whose bodies reach the root trunks on two of the three blades."""
+    import json
+    import architecture
+    import thermal_geometry as tg
+    built = json.loads((architecture.ROOT/s['architecture'].get('assemblies', H6A_ASSEMBLIES)).read_text())
+    offset = architecture.dx(s)-tg.blade_of(s)['center_x_m']; spans = set()
+    for p in built['parts']:
+        if p['family'] == 'h6a_hardware' and '_Valve' in p['name']:
+            row = p['matrix'][:4]; along = [sum(row[i]*v[i] for i in range(3))+row[3] for v in built['meshes'][p['mesh']]['v']]
+            spans.add((round(min(along)+offset, 4), round(max(along)+offset, 4)))
+    return sorted(spans)
+
+
 def trunk_keepouts(s):
-    """Blade-local u spans along the root trunks already taken by bellows, the coolant feed end and the trunk-column branches."""
+    """Blade-local u spans along the root trunks already taken by bellows, the coolant feed end, the trunk-column branches and its valves."""
     import architecture
     import thermal_geometry as tg
     d = tg.blade_of(s); p = s['prototype']; bellows = p['coolant_trunk_bellows_length_m']/2
@@ -70,7 +86,7 @@ def trunk_keepouts(s):
     branches = h6a['branches_x']+([aft['stations']['branch_x']] if aft else [])
     root = (tg.stations(s, d)['roots'][0]-d['center_x_m'])/d['cos']
     feed_aft = root-p['radiator_mount_block_m']-p['coolant_feed_loop_span_m']-tg.chase_radius(s)
-    return ([(j['u']-bellows, j['u']+bellows) for j in tg.bay_joints(s, d)]+[(feed_aft, root+tg.chase_radius(s))]
+    return (section_valve_spans(s)+[(j['u']-bellows, j['u']+bellows) for j in tg.bay_joints(s, d)]+[(feed_aft, root+tg.chase_radius(s))]
             + [(x+architecture.dx(s)-d['center_x_m']-BRANCH_RADIUS_M, x+architecture.dx(s)-d['center_x_m']+BRANCH_RADIUS_M) for x in branches])
 
 
@@ -126,13 +142,13 @@ def frame_haunches(q, b, r):
 
 
 def heat_path(s, q, b, r):
-    """What the coolant trunks feed: a tee at every fin manifold and an isolation valve per bay, on the feed (+z) and return (-z) trunks."""
+    """What the coolant trunks feed: a tee at every fin manifold and a capped service union per bay, on the feed (+z) and return (-z) trunks."""
     import thermal_geometry as tg
     out = []; v = r*(b['w']+b['gap'])+tg.FEED_TRUNK_V; taken = trunk_keepouts(s); manifolds = manifold_stations(s)
     reach = lambda size: size/2+q['trunk_part_gap_m']
     clear = lambda u, size: abs(u)+size/2 <= b['L']/2 and all(u+reach(size) <= lo or u-reach(size) >= hi for lo, hi in taken)
     gaps = [(m0+m1)/2 for m0, m1 in zip(manifolds, manifolds[1:])]
-    valves = [min((u for u in gaps if clear(u, q['valve_u_m'])), key=lambda u: abs(u-u0-q['valve_bay_fraction']*(u1-u0)))
+    unions = [min((u for u in gaps if clear(u, q['union_u_m'])), key=lambda u: abs(u-u0-q['union_bay_fraction']*(u1-u0)))
               for u0, u1 in zip(b['stations'], b['stations'][1:])]
     for side, sz in (('Feed', 1), ('Return', -1)):
         block = lambda u, size_u, size_v, span: pd.box((u, v, sz*sum(span)/2), (X, Y, Z), (size_u, size_v, span[1]-span[0]))
@@ -140,13 +156,13 @@ def heat_path(s, q, b, r):
             if clear(u, q['tee_u_m']):
                 out.append(part('HeatPath', f'RAD_R{r}_{side}_Tee{i:03}', 'xf_fastener', 'tee joining the coolant trunk to a fin manifold',
                                 block(u, q['tee_u_m'], q['tee_v_m'], q['tee_z_m'])))
-        for i, u in enumerate(valves):
-            stem, cap = q['valve_z_m'][1], q['bonnet_top_z_m']
-            out.append(part('HeatPath', f'RAD_R{r}_{side}_Valve{i}', 'xf_frame', 'trunk isolation valve of one blade bay',
-                            block(u, q['valve_u_m'], q['valve_v_m'], q['valve_z_m']), q['bevel_m']))
-            out.append(part('HeatPath', f'RAD_R{r}_{side}_Bonnet{i}', 'xf_machinery', 'valve bonnet',
-                            pd.rod((u, v, sz*stem), (u, v, sz*cap), q['bonnet_radius_m'], 8)))
-            out.append(part('HeatPath', f'RAD_R{r}_{side}_Cap{i}', 'xf_service', 'valve service cap',
+        for i, u in enumerate(unions):
+            stem, cap = q['union_z_m'][1], q['port_top_z_m']
+            out.append(part('Unions', f'RAD_R{r}_{side}_Union{i}', 'xf_frame', 'service union of one blade bay\'s trunk run',
+                            block(u, q['union_u_m'], q['union_v_m'], q['union_z_m']), q['bevel_m']))
+            out.append(part('HeatPath', f'RAD_R{r}_{side}_Port{i}', 'xf_machinery', 'service port neck',
+                            pd.rod((u, v, sz*stem), (u, v, sz*cap), q['port_radius_m'], 8)))
+            out.append(part('HeatPath', f'RAD_R{r}_{side}_Cap{i}', 'xf_service', 'service port cap',
                             pd.rod((u, v, sz*cap), (u, v, sz*(cap+q['cap_height_m'])), q['cap_radius_m'], 10)))
     return out
 

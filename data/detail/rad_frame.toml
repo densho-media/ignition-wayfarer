@@ -18,7 +18,7 @@ evidence_ref = "l4_production_gate"
 detail_class = "PRODUCTION"
 inspect = ["thermal"]
 views = ["root_detail", "joint_detail"]
-summary = "Sheet hangers and frame webs, haunch plates, trunk tees and isolation valves, slide-travel bands and a cut-edge guard, on all three blades."
+summary = "Sheet hangers and frame webs, haunch plates, trunk tees and service unions, slide-travel bands and a cut-edge guard, on all three blades."
 # Godot draw range per family by scale tier ([production.exterior] tier_range_m): the clamps and travel bands near a person only,
 # everything else at subsystem distance.
 detail_tiers = { default = "meso", Clamps = "micro", Travel = "micro" }
@@ -51,16 +51,17 @@ haunch_u_m = 0.10
 haunch_v_m = 1.10
 haunch_z_m = 0.90
 haunch_toe_m = 0.16
-# Heat path on the feed (+z) and return (-z) root trunks, inside the trunk's own plan shadow: a tee per fin manifold, a valve per bay.
+# Heat path on the feed (+z) and return (-z) root trunks, inside the trunk's own plan shadow: a tee per fin manifold, a capped service
+# union per bay. Section isolation stays with the valves of the H6a trunk column (architecture).
 tee_u_m = 0.26
 tee_v_m = 0.19
-tee_z_m = [0.07, 0.35]
-valve_u_m = 0.46
-valve_v_m = 0.19
-valve_z_m = [0.07, 0.46]
-valve_bay_fraction = 0.3
-bonnet_radius_m = 0.06
-bonnet_top_z_m = 0.72
+tee_z_m = [0.08, 0.35]
+union_u_m = 0.46
+union_v_m = 0.19
+union_z_m = [0.08, 0.46]
+union_bay_fraction = 0.3
+port_radius_m = 0.06
+port_top_z_m = 0.72
 cap_radius_m = 0.09
 cap_height_m = 0.09
 trunk_part_gap_m = 0.10
@@ -74,5 +75,5 @@ guard_z_m = 0.18
 guard_inset_m = 0.30
 cut_margin_m = 0.05
 bevel_m = 0.008
-# Materials: the shared exterior families [production.exterior.families]: clamps and bonnets graphite machinery, hangers and valve bodies the
-# light frame value, webs, haunches and the guard mid-value structure, tees bare metal, service ochre only on the valve caps.
+# Materials: the shared exterior families [production.exterior.families]: clamps and ports graphite machinery, hangers and union bodies the
+# light frame value, webs, haunches and the guard mid-value structure, tees bare metal, service ochre only on the port caps.
