@@ -40,6 +40,12 @@ def asset_pack_installed():
     return any(d['name'] == 'makehuman_system_assets' and external.installed(d) for d in external.manifest()['dependency'])
 
 
+def project_knows(root, class_name):
+    """Godot finds a script class by name only after an import has listed it."""
+    listed = root/'godot/.godot/global_script_class_cache.cfg'
+    return listed.exists() and f'"{class_name}"' in listed.read_text()
+
+
 def run(root, only=None, fit=True, stages=None):
     status = external.status(include_optional=False)
     if not status['ready']:
@@ -68,7 +74,8 @@ def run(root, only=None, fit=True, stages=None):
              ('export', pipeline.blender(root/'src/wayfarer/export/human_gltf.py', *sel, '--out', rd/'glb')),
              ('godot', [godot, '--headless', '--path', str(root/'godot'), '--script', 'res://scripts/check_characters.gd', '--', f'--dir={rd/"glb"}'])]
     if CREW_MODELS <= set(only or recipes(root)):
-        steps.append(('crew-import', [godot, '--headless', '--path', str(root/'godot'), '--import']))
+        if not project_knows(root, 'WfCrewFigure'):
+            steps.append(('crew-import', [godot, '--headless', '--path', str(root/'godot'), '--import']))
         steps.append(('crew', [godot, '--headless', '--path', str(root/'godot'), '--fixed-fps', '60', '--script', 'res://scripts/check_crew.gd', '--',
                                f'--dir={rd/"glb"}', '--bake']))
     out = dict(run_dir=str(rd.relative_to(root)), seconds={})
