@@ -17,6 +17,7 @@ import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { applyHeroLook, HERO_SKY } from './hero-look.js';
 import * as A from './appearance.js';
 import { patchShield } from './shield.js';
+import { createBatches, createEdges } from './batch.js';
 import { volumePlume } from './plume.js';
 
 const canvas = document.getElementById('view');
@@ -78,8 +79,9 @@ export const RENDER_BUDGET = { active_ms: 1500, idle_ms: 2000 };
 const continuous = new URLSearchParams(location.search).has('diag');
 let activeUntil = 0;
 function wake(ms = RENDER_BUDGET.active_ms) { activeUntil = Math.max(activeUntil, performance.now() + ms); }
-for (const type of ['pointerdown', 'pointermove', 'pointerup', 'wheel', 'keydown', 'keyup', 'touchstart', 'touchmove', 'click', 'input', 'change'])
+for (const type of ['pointerdown', 'pointerup', 'wheel', 'keydown', 'keyup', 'touchstart', 'touchmove', 'click', 'input', 'change'])
   window.addEventListener(type, () => wake(), { capture: true, passive: true });
+window.addEventListener('pointermove', e => { if (e.buttons) wake(); }, { capture: true, passive: true });   // a hover changes nothing in the picture
 const fetchOnce = window.fetch.bind(window);
 window.fetch = (...a) => fetchOnce(...a).finally(() => wake());
 
@@ -104,9 +106,15 @@ const BACKGROUND = { standard: 0x000000, subsystem: 0x020407, engine: 0x01060a, 
 // All three carry the logarithmic depth chunks the renderer uses, so they test depth against the solid meshes correctly.
 const VERTEX = `
 #include <common>
+#include <batching_pars_vertex>
 #include <logdepthbuf_pars_vertex>
-varying vec3 vWorld; varying vec3 vNormal; varying vec3 vView;
+uniform vec3 tint; uniform float energy;
+varying vec3 vWorld; varying vec3 vNormal; varying vec3 vView; flat varying vec3 vTint;
 void main() {
+  vTint = tint * energy;
+#ifdef USE_BATCHING_COLOR
+  vTint = getBatchingColor(getIndirectIndex(gl_DrawID));
+#endif
   vec4 w = modelMatrix * vec4(position, 1.0);
   vWorld = w.xyz;
   vNormal = normalize(mat3(modelMatrix) * normal);
@@ -116,16 +124,16 @@ void main() {
 }`;
 const HOLO_FRAGMENT = `
 #include <logdepthbuf_pars_fragment>
-uniform vec3 tint; uniform float energy; uniform float engine;
-varying vec3 vWorld; varying vec3 vNormal; varying vec3 vView;
+uniform float engine;
+varying vec3 vWorld; varying vec3 vNormal; varying vec3 vView; flat varying vec3 vTint;
 void main() {
   #include <logdepthbuf_fragment>
   float facing = 1.0 - abs(dot(normalize(vNormal), normalize(vView)));
   if (engine > 0.5) {
-    gl_FragColor = vec4(tint * 1.6 * energy, clamp(0.12 + 0.55 * pow(facing, 1.5), 0.0, 1.0));
+    gl_FragColor = vec4(vTint * 1.6, clamp(0.12 + 0.55 * pow(facing, 1.5), 0.0, 1.0));
   } else {
     float scan = 0.88 + 0.12 * step(0.5, fract(vWorld.y * 1.5));
-    gl_FragColor = vec4(tint * energy * (0.3 + 1.7 * facing * facing) * scan, 1.0);
+    gl_FragColor = vec4(vTint * (0.3 + 1.7 * facing * facing) * scan, 1.0);
   }
   #include <colorspace_fragment>
 }`;
@@ -171,6 +179,45 @@ function holoMaterial(rgb, engine, role) {
   return holoMaterials.get(key);
 }
 
+// The parts that look the same are drawn together (batch.js); a mesh keeps the material it is shown with, for the pick box and the checks.
+let batches = null;
+const moving = new Set();                // the meshes whose transform changes (the drive's effects)
+const batchedHolo = new Map();           // engine or subsystem blending -> the material whose tint and energy come from each part
+function batchedHoloMaterial(engine) {
+  if (!batchedHolo.has(engine)) {
+    const m = holoMaterial([1, 1, 1], engine, 'picked').clone();
+    m.userData = { nearFirst: true };
+    batchedHolo.set(engine, m);
+  }
+  return batchedHolo.get(engine);
+}
+let together = new Set(), alone = [];    // the ship's meshes the batches draw, and those the renderer still visits one by one
+function draw() {
+  if (!batches) { renderer.render(scene, camera); return; }
+  const everything = scene.children;
+  const outlines = outlineLines.filter(l => together.has(l.parent));       // an outline belongs to its mesh, which is not visited here
+  scene.children = [...everything.filter(o => o !== model), ...alone, ...outlines];    // the thousands of batched parts are not walked in every frame
+  try { renderer.render(scene, camera); } finally { scene.children = everything; }
+}
+function drawTogether() {
+  if (!batches) return;
+  const tints = new Set(records.filter(r => r.res.state === 'HOLOGRAM').map(r => r.res.tint));
+  // Layers count nearest first, so two blendings, or a running engine's effect among the rest, need each part drawn on its own.
+  const effects = new Set([...moving].filter(m => m.visible).map(m => m.renderOrder));
+  const oneBlending = tints.size < 2;
+  const color = new Map();
+  const tintOf = m => { if (!color.has(m)) color.set(m, m.uniforms.tint.value.clone().multiplyScalar(m.uniforms.energy.value)); return color.get(m); };
+  together = batches.assign(mesh => {
+    const { material, renderOrder } = mesh;
+    if (material.isMeshStandardMaterial) return material.transparent ? null : { material, renderOrder };
+    if (effects.has(renderOrder)) return null;
+    if (renderOrder === 2) return { material, renderOrder, nearestFirst: true };
+    if (renderOrder !== 1 || !oneBlending) return null;
+    return { material: batchedHoloMaterial(material.uniforms.engine.value > 0.5), renderOrder, nearestFirst: true, color: tintOf(material) };
+  });
+  alone = records.flatMap(r => r.meshes).filter(m => m.visible && !together.has(m));
+}
+
 function ghostMaterial(rgb) {
   const key = rgb.join(',');
   if (!ghostMaterials.has(key)) {
@@ -207,20 +254,32 @@ function materialFor(r, res, mesh) {
   return holoMaterial(picked ? [1, 1, 1] : classOf(r.id).rgb, false, role);
 }
 
-// Engine wire edges: only on meshes drawn as an engine-tint hologram, made the first time a mesh needs them.
-function setEdges(mesh, on) {
+// Engine wire edges: only on meshes drawn as an engine-tint hologram, made the first time a mesh needs them. One line draw holds every
+// part that stands still; a drive effect that moves carries its own.
+let wire = null;
+const edgesOf = mesh => {
+  if (!edgeGeometry.has(mesh.geometry)) edgeGeometry.set(mesh.geometry, new THREE.EdgesGeometry(mesh.geometry, 30));
+  return edgeGeometry.get(mesh.geometry);
+};
+function setMovingEdges(mesh, on) {
   if (!on && !mesh.userData.edges) return;
   if (!mesh.userData.edges) {
-    edgeMaterial ??= new THREE.LineBasicMaterial({ color: srgb(holo.engine_color), transparent: true, opacity: 0.35, depthWrite: false,
-                                                    blending: THREE.AdditiveBlending, toneMapped: false });
-    if (!edgeGeometry.has(mesh.geometry)) edgeGeometry.set(mesh.geometry, new THREE.EdgesGeometry(mesh.geometry, 30));
-    const line = new THREE.LineSegments(edgeGeometry.get(mesh.geometry), edgeMaterial);
+    const line = new THREE.LineSegments(edgesOf(mesh), edgeMaterial);
     line.name = 'holo_edges';
     line.raycast = () => {};       // picking stays on the meshes
     mesh.add(line);
     mesh.userData.edges = line;
   }
   mesh.userData.edges.visible = on;
+}
+function drawEdges(meshes) {
+  if (!meshes.length && !wire) return;
+  edgeMaterial ??= new THREE.LineBasicMaterial({ color: srgb(holo.engine_color), transparent: true, opacity: 0.35, depthWrite: false,
+                                                  blending: THREE.AdditiveBlending, toneMapped: false });
+  wire ??= createEdges({ scene, material: edgeMaterial });
+  const edged = new Set(meshes);
+  for (const mesh of moving) setMovingEdges(mesh, edged.has(mesh));
+  wire.show(meshes.filter(m => m.visible && !moving.has(m)), edgesOf);
 }
 
 // The selection outline: the selected part's feature edges, drawn over whatever state it has.
@@ -229,8 +288,7 @@ function setOutline() {
   outlineLines = [];
   if (!selected) return;
   for (const mesh of selected.meshes) {
-    if (!edgeGeometry.has(mesh.geometry)) edgeGeometry.set(mesh.geometry, new THREE.EdgesGeometry(mesh.geometry, 30));
-    const line = new THREE.LineSegments(edgeGeometry.get(mesh.geometry), outlineMaterial);
+    const line = new THREE.LineSegments(edgesOf(mesh), outlineMaterial);
     line.name = 'selection_outline';
     line.renderOrder = 3;
     line.raycast = () => {};
@@ -246,6 +304,7 @@ const cutAwayLook = (r, res) => cut?.isAhead(r) && res.why === 'style' ? { state
 function applyAppearance() {
   if (!model) return;
   appliedStyle = state.style;
+  const edged = [];
   for (const r of records) {
     const res = r.res = cutAwayLook(r, A.resolve(state, r, A.inFocus(state, r)));
     const hidden = res.state === 'HIDDEN';
@@ -254,9 +313,11 @@ function applyAppearance() {
       if (hidden) continue;
       mesh.material = materialFor(r, res, mesh);
       mesh.renderOrder = res.state === 'GHOST' ? 2 : res.state === 'HOLOGRAM' ? 1 : 0;
-      setEdges(mesh, res.state === 'HOLOGRAM' && res.tint === 'engine');
+      if (res.state === 'HOLOGRAM' && res.tint === 'engine') edged.push(mesh);
     }
   }
+  drawEdges(edged);
+  drawTogether();
   updateGhosts();
   setOutline();
   scene.background.set(BACKGROUND[state.style]);
@@ -514,6 +575,7 @@ function resetAppearance() {
   for (const r of records) for (const mesh of r.meshes) {
     if (mesh.userData.edges) { mesh.userData.edges.removeFromParent(); delete mesh.userData.edges; }
   }
+  wire?.dispose();
   for (const g of edgeGeometry.values()) g.dispose();
   edgeGeometry.clear();
 }
@@ -1045,7 +1107,10 @@ function paintDrive() {
       const a = hot(o) ? (hotLevel.get(o) ?? 0) : (st.opacity[o] ?? 0);
       for (const id of drive.nodes[o] || []) {
         const r = byId.get(id); if (!r) continue;
-        if (r.node && st.scale_x[o] !== undefined) r.node.scale.x = r.node.userData.baseScale * Math.max(st.scale_x[o], 1e-3);
+        if (r.node && st.scale_x[o] !== undefined) {
+          r.node.scale.x = r.node.userData.baseScale * Math.max(st.scale_x[o], 1e-3);
+          r.node.updateWorldMatrix(true, true);
+        }
         for (const m of r.meshes) {
           const vis = a > 1e-3;
           if (m.userData.visible !== vis) { m.userData.visible = vis; visibility = true; }
@@ -1146,6 +1211,15 @@ async function openFuel() {
   writeHash();
 }
 
+// Only the drive's effects move: every other transform is computed once instead of every frame, and those parts can share draws.
+function keepStill() {
+  const moves = new Set();
+  for (const ids of Object.values(drive?.nodes || {})) for (const id of ids) byId.get(id)?.node?.traverse(o => moves.add(o));
+  model.updateMatrixWorld(true);
+  model.traverse(o => { o.matrixAutoUpdate = moves.has(o); if (moves.has(o) && o.isMesh) moving.add(o); });
+  batches = createBatches({ scene, meshes: records.flatMap(r => r.meshes), moves: mesh => moving.has(mesh) });
+}
+
 let buildInfo = null;
 async function load() {
   const openedHash = location.hash;     // the bookmark as opened (the first appearance pass rewrites the hash)
@@ -1190,6 +1264,7 @@ async function load() {
   radius = box.getSize(new THREE.Vector3()).length() / 2;
   buildPanel();
   await loadDrive(build);
+  keepStill();
   engineToggle.hidden = !build?.engine_file;
   fuelToggle.hidden = !build?.fuel_file;
   const asked = openBookmark(openedHash);
@@ -1211,10 +1286,10 @@ async function load() {
                       drive: () => ({ engines: { ...driveState.engines }, chosen: [...driveState.chosen], schedule: schedule.length,
                                       hot: Object.fromEntries(hotLevel), clock: driveClock }),
                       chooseEngines: list => { driveState.chosen = new Set(list); syncDrive(); },
-                      inspect: () => inspector, openEngine, openFuel, fuel: () => fuel, wake, budget: RENDER_BUDGET };
+                      inspect: () => inspector, openEngine, openFuel, fuel: () => fuel, draw, wake, budget: RENDER_BUDGET };
   // Any call into the page from outside (the checks, the console) is a change: draw now, and again when an asynchronous call settles.
   for (const [k, f] of Object.entries(window.wayfarer)) {
-    if (typeof f !== 'function' || k === 'wake') continue;
+    if (typeof f !== 'function' || k === 'wake' || k === 'draw') continue;
     window.wayfarer[k] = (...a) => { wake(); const r = f(...a); if (r && typeof r.then === 'function') r.then(() => wake(), () => wake()); return r; };
   }
   wake();
@@ -1245,7 +1320,7 @@ function measure(paused) {
 }
 
 // Leaving releases the GPU context at once instead of waiting for garbage collection; a page restored from the back-forward cache reloads.
-window.addEventListener('pagehide', () => { renderer.setAnimationLoop(null); renderer.dispose(); renderer.forceContextLoss(); });
+window.addEventListener('pagehide', () => { renderer.setAnimationLoop(null); batches?.dispose(); wire?.dispose(); renderer.dispose(); renderer.forceContextLoss(); });
 window.addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
 
 resize();
@@ -1260,7 +1335,7 @@ renderer.setAnimationLoop(() => {
   (size?.comparison || cut)?.captions.place(camera, canvas.clientWidth, canvas.clientHeight);
   if (!continuous && now >= activeUntil && now - drawnAt < RENDER_BUDGET.idle_ms) { paused = true; stats.skipped++; return; }   // still: nothing to draw
   stats.renders++;
-  renderer.render(scene, camera); measure(paused); paused = false;
+  draw(); measure(paused); paused = false;
   drawnAt = performance.now();                     // the idle pause counts from the end of a draw (a software frame can take a second)
 });
 load().catch(err => {

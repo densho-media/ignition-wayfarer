@@ -1,0 +1,337 @@
+{
+ "task": "#193 viewer draw submissions and idle work (program #182; GFX-4 viewer part, GFX-9 draw calls)",
+ "evidence_class": "SW; the phone block is EMU+SW (390x844 viewport, CPU slowed 4x). HW PENDING (#145)",
+ "machine": "Claude Code cloud container, Chromium (Playwright), ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver); relative numbers only, never device performance",
+ "build": "one site built from main 7e61177 (web --no-play); before = its viewer, after = the same site and GLB with this branch's web/viewer files",
+ "method": "lab/studies/viewer-performance: bench.mjs (render loop stopped, scripted poses; submit = the draw call returns, frame = after a readback), checks.mjs, compare.py; pairs are [before, after]; desktop values are medians of three interleaved runs at 640x400",
+ "desktop": {
+  "ready_ms": [
+   [2236, 2018, 2240],
+   [2119, 2382, 2439]
+  ],
+  "selection_ms": [
+   [
+    [98.5, 28.6, 23.5],
+    [94.3, 27.5, 20],
+    [85.4, 27, 20.8]
+   ],
+   [
+    [79.8, 19.2, 14.8],
+    [88.5, 19.1, 16.2],
+    [92.3, 16.6, 10.4]
+   ]
+  ],
+  "workloads": {
+   "orbital_movement": {
+    "submit_ms_p50": [29.9, 6.4],
+    "submit_ms_p95": [45.8, 7.6],
+    "frame_ms_p50": [437.7, 439.6],
+    "frame_ms_p95": [525.9, 468.7],
+    "gl_calls": [20496, 918],
+    "draw_submissions": [6419, 229],
+    "triangles": [1881176, 1881176]
+   },
+   "close_movement": {
+    "submit_ms_p50": [23.4, 4.2],
+    "submit_ms_p95": [33.8, 5.4],
+    "frame_ms_p50": [1226.1, 1118.9],
+    "frame_ms_p95": [1703.2, 1342.1],
+    "gl_calls": [9352, 663],
+    "draw_submissions": [2824, 127],
+    "triangles": [701194, 701194]
+   },
+   "zoom": {
+    "submit_ms_p50": [23.2, 4.5],
+    "submit_ms_p95": [40.6, 5.9],
+    "frame_ms_p50": [883.1, 915.3],
+    "frame_ms_p95": [1211, 1185.6],
+    "gl_calls": [12510, 735],
+    "draw_submissions": [3828, 165],
+    "triangles": [734129, 734129]
+   },
+   "subsystem_movement": {
+    "submit_ms_p50": [34.1, 3.1],
+    "submit_ms_p95": [40.1, 3.6],
+    "frame_ms_p50": [334.4, 366.3],
+    "frame_ms_p95": [401.3, 384.3],
+    "gl_calls": [19684, 28],
+    "draw_submissions": [6461, 2],
+    "triangles": [1873522, 1873522]
+   },
+   "engine_movement": {
+    "submit_ms_p50": [67.9, 2.8],
+    "submit_ms_p95": [85.5, 32.9],
+    "frame_ms_p50": [729.4, 742.5],
+    "frame_ms_p95": [952.3, 844.3],
+    "gl_calls": [33501, 26],
+    "draw_submissions": [12922, 2],
+    "triangles": [1873522, 1873522]
+   },
+   "hybrid_movement": {
+    "submit_ms_p50": [40.8, 3],
+    "submit_ms_p95": [42.8, 3.1],
+    "frame_ms_p50": [348.9, 274.8],
+    "frame_ms_p95": [397.5, 358],
+    "gl_calls": [16765, 26],
+    "draw_submissions": [6462, 3],
+    "triangles": [1873522, 1873522]
+   }
+  },
+  "memory": {
+   "standard": [
+    {
+     "geometries": 4099,
+     "textures": 1,
+     "programs": 8,
+     "buffer_mb": 55.96,
+     "js_heap_mb": 91.7
+    },
+    {
+     "geometries": 229,
+     "textures": 1,
+     "programs": 9,
+     "buffer_mb": 77.08,
+     "js_heap_mb": 86.4
+    }
+   ],
+   "after_styles": [
+    {
+     "geometries": 8302,
+     "textures": 1,
+     "programs": 12,
+     "buffer_mb": 78.58,
+     "js_heap_mb": 91.7
+    },
+    {
+     "geometries": 231,
+     "textures": 4,
+     "programs": 13,
+     "buffer_mb": 77.14,
+     "js_heap_mb": 86.4
+    }
+   ],
+   "after_reset": [
+    {
+     "geometries": 4152,
+     "textures": 1,
+     "programs": 12,
+     "buffer_mb": 56.14,
+     "js_heap_mb": 91.7
+    },
+    {
+     "geometries": 230,
+     "textures": 4,
+     "programs": 13,
+     "buffer_mb": 77.12,
+     "js_heap_mb": 86.4
+    }
+   ]
+  },
+  "picks": {
+   "rays": 825,
+   "different": [0, 0, 0],
+   "pick_ms_p50": {
+    "orbital": [1.7, 2],
+    "engines": [7.3, 8.8],
+    "rings": [13.8, 15.5],
+    "hull_close": [18.6, 17.6],
+    "bow": [28.9, 27.6]
+   }
+  }
+ },
+ "phone_emulated": {
+  "ready_ms": [
+   [2245],
+   [2469]
+  ],
+  "selection_ms": [
+   [
+    [317.7, 126.4, 92.8]
+   ],
+   [
+    [234.9, 80.7, 63.4]
+   ]
+  ],
+  "workloads": {
+   "orbital_movement": {
+    "submit_ms_p50": [168, 16.9],
+    "submit_ms_p95": [288.1, 23.5],
+    "frame_ms_p50": [687.2, 510.7],
+    "frame_ms_p95": [1131.3, 823.7],
+    "gl_calls": [16606, 794],
+    "draw_submissions": [5040, 193],
+    "triangles": [1201209, 1201209]
+   },
+   "close_movement": {
+    "submit_ms_p50": [77.7, 15.8],
+    "submit_ms_p95": [89.1, 38.2],
+    "frame_ms_p50": [1132, 1057],
+    "frame_ms_p95": [1952.3, 2148.3],
+    "gl_calls": [5326, 583],
+    "draw_submissions": [1596, 91],
+    "triangles": [635571, 635571]
+   },
+   "zoom": {
+    "submit_ms_p50": [99.1, 17.8],
+    "submit_ms_p95": [166.6, 26.8],
+    "frame_ms_p50": [986.4, 1055.2],
+    "frame_ms_p95": [1834.8, 1484.4],
+    "gl_calls": [8287, 651],
+    "draw_submissions": [2516, 132],
+    "triangles": [482579, 482579]
+   },
+   "subsystem_movement": {
+    "submit_ms_p50": [174.6, 11],
+    "submit_ms_p95": [182.5, 13],
+    "frame_ms_p50": [577.8, 394.5],
+    "frame_ms_p95": [640.1, 623.7],
+    "gl_calls": [16738, 28],
+    "draw_submissions": [5441, 2],
+    "triangles": [1254852, 1254852]
+   },
+   "engine_movement": {
+    "submit_ms_p50": [343.1, 7.8],
+    "submit_ms_p95": [360.8, 9.8],
+    "frame_ms_p50": [1273.5, 925.1],
+    "frame_ms_p95": [1349.3, 1209],
+    "gl_calls": [28571, 26],
+    "draw_submissions": [10872, 2],
+    "triangles": [1254852, 1254852]
+   },
+   "hybrid_movement": {
+    "submit_ms_p50": [243.4, 8.2],
+    "submit_ms_p95": [261, 12.1],
+    "frame_ms_p50": [606.2, 407.2],
+    "frame_ms_p95": [700.6, 486.6],
+    "gl_calls": [14304, 17],
+    "draw_submissions": [5442, 2],
+    "triangles": [1254852, 1254852]
+   }
+  },
+  "memory": {
+   "standard": [
+    {
+     "geometries": 4099,
+     "textures": 1,
+     "programs": 8,
+     "buffer_mb": 55.96,
+     "js_heap_mb": 91.7
+    },
+    {
+     "geometries": 211,
+     "textures": 1,
+     "programs": 9,
+     "buffer_mb": 76.99,
+     "js_heap_mb": 86.4
+    }
+   ],
+   "after_styles": [
+    {
+     "geometries": 8055,
+     "textures": 1,
+     "programs": 12,
+     "buffer_mb": 78.25,
+     "js_heap_mb": 91.7
+    },
+    {
+     "geometries": 213,
+     "textures": 4,
+     "programs": 13,
+     "buffer_mb": 77.06,
+     "js_heap_mb": 86.4
+    }
+   ],
+   "after_reset": [
+    {
+     "geometries": 4152,
+     "textures": 1,
+     "programs": 12,
+     "buffer_mb": 56.14,
+     "js_heap_mb": 91.7
+    },
+    {
+     "geometries": 212,
+     "textures": 4,
+     "programs": 13,
+     "buffer_mb": 77.03,
+     "js_heap_mb": 86.4
+    }
+   ]
+  },
+  "picks": {
+   "rays": 825,
+   "different": [0],
+   "pick_ms_p50": {
+    "orbital": [9.2, 11.3],
+    "engines": [64.7, 48.6],
+    "rings": [91.6, 126.5],
+    "hull_close": [85, 102.9],
+    "bow": [171.4, 144.1]
+   }
+  }
+ },
+ "pictures_1280x800": {
+  "visible": "share of pixels that differ by more than 8 of 255 levels",
+  "visible_share": {
+   "engine_engines": 0.00036,
+   "engine_orbital": 6.1e-05,
+   "hybrid_engines": 0.000161,
+   "hybrid_orbital": 2e-06,
+   "reset_orbital": 4.2e-05,
+   "selected_engines": 3.7e-05,
+   "standard_bow": 2e-06,
+   "standard_distant": 3e-06,
+   "standard_engines": 3.7e-05,
+   "standard_hull_close": 0.0,
+   "standard_orbital": 4.2e-05,
+   "standard_rings": 7e-06,
+   "subsystem_engines": 0.001282,
+   "subsystem_orbital": 0.000116
+  }
+ },
+ "scene_pictures_640x400": {
+  "multi_draw_on": {
+   "brow": 0.0,
+   "cutaway": 6.6e-05,
+   "drive": 0.000224,
+   "drive_engine": 3.6e-05,
+   "focus_mixed": 0.0,
+   "fuel": 0.00056,
+   "size": 5e-06
+  },
+  "multi_draw_off": {
+   "brow": 0.0,
+   "cutaway": 7.6e-05,
+   "drive": 0.000224,
+   "drive_engine": 0.000229,
+   "focus_mixed": 0.0,
+   "fuel": 0.00052,
+   "size": 5e-06
+  }
+ },
+ "idle_frames_in_6_s": {
+  "still_frames_6s": [3, 3],
+  "hover_frames_6s": [22, 3]
+ },
+ "disposal": {
+  "after_each_of_3_style_cycles": [
+   {
+    "geometries": 4152,
+    "textures": 1
+   },
+   {
+    "geometries": 230,
+    "textures": 4
+   }
+  ],
+  "on_leaving": {
+   "context_lost": true,
+   "batches_left": 0
+  }
+ },
+ "captions_identical": true,
+ "page_errors": 0,
+ "browser_check": "web_check.py --part main-viewer: PASS 39/39",
+ "costs": ["GPU buffers 56 to 77 MB in the standard view (every placement has its own vertices); below the earlier peak after the engine style", "building the shared buffer happens at load; ready about 0.15 s later (medians 2.24 to 2.38 s, spreads overlap)"],
+ "limits": ["software frame time is bound by pixels, so solid views draw no faster here", "no real-device frame time", "a running engine in a hologram or ghost style, and two hologram blendings at once, draw part by part as before", "drawing resolution and logarithmic depth unchanged (GFX-2A, GFX-2C)"]
+}
