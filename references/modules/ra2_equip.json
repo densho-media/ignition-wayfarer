@@ -7,10 +7,34 @@
    "detail_class": "PRODUCTION",
    "enabled": true,
    "maturity": "L4_VISUAL_CANDIDATE"
+  },
+  "RA2.FWB": {
+   "anchor": "WF-RING-A.SECTOR.1.2",
+   "anchor_hash": "1f83aa8f08aba375",
+   "asset": "WF_DETAIL_RA2_FWB",
+   "detail_class": "PRODUCTION",
+   "enabled": true,
+   "maturity": "L4_VISUAL_CANDIDATE"
+  },
+  "RA2.STO": {
+   "anchor": "WF-RING-A.SECTOR.1.2",
+   "anchor_hash": "1f83aa8f08aba375",
+   "asset": "WF_DETAIL_RA2_STO",
+   "detail_class": "PRODUCTION",
+   "enabled": true,
+   "maturity": "L4_VISUAL_CANDIDATE"
+  },
+  "RA2.SVC": {
+   "anchor": "WF-RING-A.SECTOR.1.2",
+   "anchor_hash": "1f83aa8f08aba375",
+   "asset": "WF_DETAIL_RA2_SVC",
+   "detail_class": "PRODUCTION",
+   "enabled": true,
+   "maturity": "L4_VISUAL_CANDIDATE"
   }
  },
  "contract": "WF_MODULE_PUBLICATION",
- "contract_hash": "ae6b9311b683b507",
+ "contract_hash": "c79ce76293f45711",
  "contract_terms": {
   "RA2.EQP": {
    "anchor": "WF-RING-A.SECTOR.1.2",
@@ -25,6 +49,162 @@
      1.75,
      -2.85,
      2.45
+    ]
+   ],
+   "frame": {
+    "family": "ring_sector",
+    "function": "WORK_MEDICAL_OPS",
+    "host": "HABITAT_A",
+    "matrix": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      -0.5,
+      -0.866025403784,
+      -14.0
+     ],
+     [
+      0.0,
+      0.866025403784,
+      -0.5,
+      24.248711305964
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "module": "WF-RING-A",
+    "object": "Sector_1_2",
+    "parent": "Rotor_1"
+   },
+   "host": "HABITAT_A",
+   "scope": "pack"
+  },
+  "RA2.FWB": {
+   "anchor": "WF-RING-A.SECTOR.1.2",
+   "asset": "WF_DETAIL_RA2_FWB",
+   "envelope": [
+    [
+     1.6,
+     -2.4,
+     -1.65
+    ],
+    [
+     1.7,
+     0.0,
+     1.2
+    ]
+   ],
+   "frame": {
+    "family": "ring_sector",
+    "function": "WORK_MEDICAL_OPS",
+    "host": "HABITAT_A",
+    "matrix": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      -0.5,
+      -0.866025403784,
+      -14.0
+     ],
+     [
+      0.0,
+      0.866025403784,
+      -0.5,
+      24.248711305964
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "module": "WF-RING-A",
+    "object": "Sector_1_2",
+    "parent": "Rotor_1"
+   },
+   "host": "HABITAT_A",
+   "scope": "pack"
+  },
+  "RA2.STO": {
+   "anchor": "WF-RING-A.SECTOR.1.2",
+   "asset": "WF_DETAIL_RA2_STO",
+   "envelope": [
+    [
+     -1.7,
+     -2.84,
+     -2.62
+    ],
+    [
+     -1.14,
+     0.0,
+     2.62
+    ]
+   ],
+   "frame": {
+    "family": "ring_sector",
+    "function": "WORK_MEDICAL_OPS",
+    "host": "HABITAT_A",
+    "matrix": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      -0.5,
+      -0.866025403784,
+      -14.0
+     ],
+     [
+      0.0,
+      0.866025403784,
+      -0.5,
+      24.248711305964
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "module": "WF-RING-A",
+    "object": "Sector_1_2",
+    "parent": "Rotor_1"
+   },
+   "host": "HABITAT_A",
+   "scope": "pack"
+  },
+  "RA2.SVC": {
+   "anchor": "WF-RING-A.SECTOR.1.2",
+   "asset": "WF_DETAIL_RA2_SVC",
+   "envelope": [
+    [
+     -1.14,
+     -0.7,
+     -1.75
+    ],
+    [
+     1.6,
+     0.0,
+     2.4
     ]
    ],
    "frame": {
@@ -170,16 +350,281 @@
      "vertices": 648
     }
    }
+  },
+  "detail/WF_DETAIL_RA2_FWB.blend": {
+   "direct_links": [],
+   "objects": {
+    "Prod_RA2_FWB_Fittings": {
+     "centroid": [
+      1.6750871815891695,
+      -1.1672545776442114,
+      0.03988575704657214
+     ],
+     "component_id": "RA2.FWB.FITTINGS",
+     "faces": 2869,
+     "instance": null,
+     "kind": "production_detail",
+     "matrix_world": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "max": [
+      1.7000000476837158,
+      -0.32453837990760803,
+      1.0608495473861694
+     ],
+     "min": [
+      1.6030000448226929,
+      -1.9982939958572388,
+      -1.5800000429153442
+     ],
+     "parent": null,
+     "type": "MESH",
+     "vertices": 4264
+    },
+    "Prod_RA2_FWB_Fronts": {
+     "centroid": [
+      1.6800555686155956,
+      -1.310594442266005,
+      -0.8861111087931527
+     ],
+     "component_id": "RA2.FWB.FRONTS",
+     "faces": 468,
+     "instance": null,
+     "kind": "production_detail",
+     "matrix_world": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "max": [
+      1.7000000476837158,
+      -0.30000001192092896,
+      1.0399999618530273
+     ],
+     "min": [
+      1.621999979019165,
+      -2.0199999809265137,
+      -1.562000036239624
+     ],
+     "parent": null,
+     "type": "MESH",
+     "vertices": 432
+    }
+   }
+  },
+  "detail/WF_DETAIL_RA2_STO.blend": {
+   "direct_links": [],
+   "objects": {
+    "Prod_RA2_STO_Fittings": {
+     "centroid": [
+      -1.2601600999873515,
+      -1.4819414164982425,
+      0.12327546457375736
+     ],
+     "component_id": "RA2.STO.FITTINGS",
+     "faces": 8058,
+     "instance": null,
+     "kind": "production_detail",
+     "matrix_world": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "max": [
+      -1.1480499505996704,
+      -0.07699999958276749,
+      2.528606414794922
+     ],
+     "min": [
+      -1.5700000524520874,
+      -2.4639999866485596,
+      -2.528606414794922
+     ],
+     "parent": null,
+     "type": "MESH",
+     "vertices": 11298
+    }
+   }
+  },
+  "detail/WF_DETAIL_RA2_SVC.blend": {
+   "direct_links": [],
+   "objects": {
+    "Prod_RA2_SVC_Fittings": {
+     "centroid": [
+      0.904126257668281,
+      -0.4334266520965799,
+      0.40051695690445416
+     ],
+     "component_id": "RA2.SVC.FITTINGS",
+     "faces": 5865,
+     "instance": null,
+     "kind": "production_detail",
+     "matrix_world": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "max": [
+      1.5800000429153442,
+      0.0,
+      2.3578383922576904
+     ],
+     "min": [
+      -1.0329999923706055,
+      -0.6899999976158142,
+      -1.715999960899353
+     ],
+     "parent": null,
+     "type": "MESH",
+     "vertices": 8506
+    },
+    "Prod_RA2_SVC_Fronts": {
+     "centroid": [
+      1.0719347743020542,
+      -0.4040434725744569,
+      0.4056447850189347
+     ],
+     "component_id": "RA2.SVC.FRONTS",
+     "faces": 598,
+     "instance": null,
+     "kind": "production_detail",
+     "matrix_world": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "max": [
+      1.5770000219345093,
+      -0.05000000074505806,
+      2.3578383922576904
+     ],
+     "min": [
+      -0.37599998712539673,
+      -0.6869999766349792,
+      -1.6929999589920044
+     ],
+     "parent": null,
+     "type": "MESH",
+     "vertices": 552
+    }
+   }
   }
  },
  "git_dirty": false,
- "git_revision": "e87f0bfd28d00f6393adbadfa4e2288dcbe21663",
- "inputs_hash": "3f4ea25ce452d946",
+ "git_revision": "2e18d67eaca78b4ad7779170f4e0a60e736a2379",
+ "inputs_hash": "bcd7935a4cde13b4",
  "module": "WF-RING-A",
  "note": "A publication makes the pack eligible for integration; it is not an owner acceptance and changes no maturity or canon.",
  "pack": "ra2_equip",
- "pack_version": 1,
- "published_utc": "2026-10-23T11:07:04Z",
- "spec_sha256": "861a969c7da0bf441ad5c4c2fb50a90ec9a959051cf3c2310ceb9a44f8a27360",
+ "pack_version": 2,
+ "published_utc": "2026-12-24T20:52:54Z",
+ "spec_sha256": "7fa9ec2a9c291558ab6300d61215f7b856c104b97cdcb89a5ef527cfa126add3",
  "version": 2
 }

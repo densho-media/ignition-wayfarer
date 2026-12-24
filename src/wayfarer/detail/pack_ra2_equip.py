@@ -416,9 +416,9 @@ def service_wall(q, wall):
         socket(f, f'Power_{k+1}', u0+step*(k+.5), h1-.115, d, .030, 'ra2_code_ochre', 'power socket')
     for k, (text, code) in enumerate((('DATA', 'ra2_code_blue'), ('DATA', 'ra2_code_blue'), ('AIR', 'ra2_code_green'), ('VACUUM', 'ra2_seam'))):
         socket(f, f'Line_{k+1}', u0+step*(k+.5), h0+.075, d, .026 if k < 2 else .034, code, 'data socket' if k < 2 else 'quick-disconnect')
-    f.label('Power', 'POWER', (u0+u1)/2, h1-.038, d)
+    f.label('Power', 'POWER', (u0+u1)/2, h1-.038, d, size=1.5)
     for k, text in ((.25, 'DATA'), (.625, 'AIR'), (.875, 'VAC')):
-        f.label(f'Line_{text}', text, u0+(u1-u0)*k, h0+.155, d)
+        f.label(f'Line_{text}', text, u0+(u1-u0)*k, h0+.160, d, size=1.5)
     c0, c1, a0, a1 = q['access_cover_m']
     f.slab('Access_Cover', 'ra2_panel_front', 'service access cover', (c0, c1), (a0, a1), (0, .016), q['bevel_m'])
     for k, (u, h) in enumerate([(u, h) for u in (c0+.035, (c0+c1)/2, c1-.035) for h in (a0+.035, a1-.035)], 1):
@@ -426,7 +426,7 @@ def service_wall(q, wall):
     for k, u in enumerate((c0+.09, c1-.09), 1):
         f.pull(f'Access_{k}', u, (a0+a1)/2, .016, upright=True)
     louvres(f, 'Access', (c0+.15, c1-.15), a0+.10, .016, 9)
-    f.label('Access', 'CABLE AND DUCT ACCESS', (c0+c1)/2, a1-.10, .016)
+    f.label('Access', 'CABLE AND DUCT ACCESS', (c0+c1)/2, a1-.10, .016, size=1.4)
     for k, u in enumerate(q['grab_rail_z_m'], 1):
         f.rail(f'Grab_{k}', 'grab rail beside the service point', (-u, q['grab_rail_h_m'][0]), (-u, q['grab_rail_h_m'][1]), .055)
     return f.out
@@ -436,7 +436,7 @@ def duty_board(q, wall):
     """The crew's own board: the day's sheets under an elastic, a photograph, spare magnets."""
     f = Face(FWB, wall, (-1.0, 0.0, 0.0), q); u0, u1, h0, h1 = q['duty_board_m']; d = .012
     f.slab('Board', 'ra2_pocket_blue', 'duty board (felt)', (u0, u1), (h0, h1), (0, d), q['bevel_m'])
-    f.text('Board_Title', 'TODAY', (u0+u1)/2, h1-.035, d+.0005, .034, 'ra2_card')
+    f.text('Board_Title', 'TODAY', (u0+u1)/2, h1-.040, d+.0005, .046, 'ra2_card')
     sheets = ((-.225, -.02, .15, .28, 7, 'ra2_code_blue'), (-.045, .012, .13, .25, 5, 'ra2_code_ochre'), (.12, -.008, .13, .28, 8, 'ra2_code_green'))
     for k, (u, lift, w, h, lines, code) in enumerate(sheets, 1):
         hm = (h0+h1)/2-.03+lift
