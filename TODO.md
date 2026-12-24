@@ -376,9 +376,6 @@ owner's go.
   rules now that it loads `site.css`.
 - [ ] **WOS-4 — Godot.** HUD configurations as in-world devices (Crew Cuff, slate) and the launch page under the shell; package
   becomes STALE, so a `runtime-export`.
-- [ ] **WOS-5 — Touch parity.** Controls still under 44 px on coarse pointers: rows inside the viewer's panels and legend, range sliders (32 px).
-- [ ] **WOS-6 — Mailing list or channel (owner).** The News page and feed need no sign-up. An email list or a Densho channel would need an
-  outside account; add its link to `news/` once the owner has chosen one.
 
 ## W — Web Graphics Engineering track (owner brief 2026-11-15, persistent)
 

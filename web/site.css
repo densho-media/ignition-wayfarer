@@ -480,24 +480,31 @@ html.wos-focus .wos-exit { display: inline-grid; }
   .wos-nav a, .wos-back, .wos-imm, .wos-secs > summary, .wos-util > summary { min-width: 44px; }
   .wos-bar .mark { min-width: 44px; justify-content: center; }
   .wos-sheet p a { display: inline-flex; min-height: 44px; align-items: center; }
-  main :is(button, summary, select, input[type="number"]), main a:is(.btn, .chip, .preset) { min-height: 44px; }
-  main button.secondary[class], main label > select { min-height: 44px; }
-  main :is(.lever, label, p) > input[type="range"][id] { min-height: 32px; }
-  main span > a:not([class]), main button.linkish { padding-block: 11px; }
+  main :is(button, summary, select, input:not([type="checkbox"], [type="radio"])), main a:is(.btn, .chip, .preset) { min-height: 44px !important; }
+  main label:has(> :is(input, select)) { min-height: 44px !important; }
+  main label:has(> input:is([type="checkbox"], [type="radio"]):first-child) { display: flex; align-items: center; }
+  main :is(input[type="checkbox"], input[type="radio"]) { min-width: 20px; min-height: 20px; }
+  main span > a:not([class]), main button.linkish, main .eyebrow > a { padding-block: 15px !important; }
   main summary { padding-block: 10px; }
-  main .ev-line a.ev, main .teaser .pick a, .story > footer a, main a.go { padding-block: 12px; }
-  main .ev-line { row-gap: 12px; }
-  main :is(p, li, dd, td, th, figcaption) > a:not([class]) { padding-block: 11px; }
+  main .ev-line a:not(.ev), main .teaser .pick a, .story > footer a, main .subnav a, .wos-journey a, main a.go { padding-block: 16px; }
+  main .ev-line { row-gap: 20px; }
+  main .ev-line a.ev { position: relative; }
+  main .ev-line a.ev::after { content: ""; position: absolute; inset: -11px -3px; }
+  main :is(p, li, dd, td, th, figcaption) > a:not([class]) { padding-block: 14px; }
+  main figure > a:not([class]) { display: inline-block; min-height: 44px; }
+  .wos-skip { min-height: 44px; }
   main :is(li, dd):has(> a:not([class])) { padding-block: 6px; line-height: 1.8; }
 }
 @media (max-width: 699px) {
   .swipe::before { content: "Swipe sideways for more \2192"; display: block; position: sticky; left: 0; width: fit-content; padding-bottom: 4px; font: 12px var(--font); color: var(--muted); }
   table.cards, .cards tbody, .cards tr, .cards td, .cards th { display: block; width: auto; min-width: 0; text-align: left; white-space: normal; }
   .cards tr.names { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .cards tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line-strong); }
+  .cards tr { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); column-gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line-strong); }
   .cards .across { grid-column: 1 / -1; }
-  .st, .cls, .cl, .bt { white-space: normal; }
-  .cards :is(td, th) { border: 0; padding: 3px 0; overflow-wrap: anywhere; }
+  .st, .cls, .cl, .bt, .cards :is(.st, .cls, .cl, .bt) { white-space: normal; overflow-wrap: anywhere; }
+  .cards :is(td, th) { border: 0; padding: 3px 0; overflow-wrap: anywhere; white-space: normal !important; }
+  .cards :is(td, th) > a:not([class]) { display: inline-flex; min-height: 44px; align-items: center; padding: 0; }
+  .cards[data-rows="first"] tr.later:not(.sel) { display: none; }
   .cards :is(td, th):empty { display: none; }
   .cards [data-name]:not([data-name=""])::before { content: attr(data-name); display: block; font: 12px/1.4 var(--font); color: var(--muted); text-transform: none; letter-spacing: normal; }
 }

@@ -188,3 +188,10 @@ button:disabled { opacity: 0.4; cursor: default; border-color: var(--line); }
 .fuel details summary { font-size: 12px; cursor: pointer; }
 .fuel .note.warn { color: var(--warn, #d9a441); }
 @media (max-width: 640px) { .fuel { width: auto; } }
+/* Touch: rows, chips, choices and sliders inside the panels and the legend are finger-sized on every layout. */
+@media (pointer: coarse) {
+  .legend li button, .chips button, .pick .chips button, .focusbar button, .inspect button, .panel :is(select, input:not([type="checkbox"], [type="radio"])),
+  .inspect :is(select, input:not([type="checkbox"], [type="radio"])), .panel summary, .panel label { min-height: 44px; }
+  .panel label { display: flex; align-items: center; }
+  .panel input:is([type="checkbox"], [type="radio"]) { width: 22px; height: 22px; }
+}

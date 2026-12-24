@@ -152,15 +152,16 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeNote(); });
 
   // Tables and diagrams on a narrow screen: a table wider than its place becomes one card per row, each value under its column's name.
-  // One with several header rows or too many cells keeps its columns and says that it goes on sideways, as a wide diagram does.
-  const CARD_CELLS_MAX = 160, CARD_SHORT_VALUE = 18, FIGURE_TEXT_SCALE = 0.9;
+  // A long one shows its first rows and a button for the rest. One with several header rows keeps its columns and says that it goes on
+  // sideways, as a wide diagram does.
+  const CARDS_AT_FIRST = 12, CARD_SHORT_VALUE = 18, FIGURE_TEXT_SCALE = 0.9;
   const sideways = place => place.classList.toggle('swipe', place.scrollWidth > place.clientWidth + 1);
   const asCards = table => {
-    const header = table.rows[0], names = [...header?.cells || []];
-    const plain = names.length > 1 && names.every(c => c.tagName === 'TH' && c.colSpan === 1)
-      && [...table.rows].slice(1).every(r => !r.querySelector('th:not(:first-child)'));
-    if (!plain || table.querySelectorAll('td').length > CARD_CELLS_MAX) return false;
-    header.classList.add('names');
+    const first = table.rows[0], header = first?.querySelector('th:not(:first-child)') ? first : null, names = [...header?.cells || []];
+    const plain = first?.cells.length > 1 && names.every(c => c.tagName === 'TH' && c.colSpan === 1)
+      && [...table.rows].every(r => r === header || !r.querySelector('th:not(:first-child)'));
+    if (!plain) return false;
+    header?.classList.add('names');
     for (const name of names) name.setAttribute('role', 'columnheader');
     table.setAttribute('role', 'table');
     for (const row of table.rows) {
@@ -172,7 +173,17 @@
       });
     }
     table.classList.add('cards');
+    offerLaterRows(table);
     return true;
+  };
+  const offerLaterRows = table => {
+    const rows = [...table.rows].filter(r => !r.classList.contains('names')), later = rows.slice(CARDS_AT_FIRST);
+    if (table.dataset.rows || later.length < CARDS_AT_FIRST / 2) return;
+    table.dataset.rows = 'first';
+    for (const row of later) row.classList.add('later');
+    const all = Object.assign(document.createElement('button'), { type: 'button', className: 'secondary all-rows', textContent: `Show all ${rows.length} rows` });
+    all.addEventListener('click', () => { table.dataset.rows = 'all'; all.remove(); later[0].tabIndex = -1; later[0].focus({ preventScroll: true }); });
+    table.after(all);
   };
   const fitNarrow = () => {
     if (innerWidth >= 700) {

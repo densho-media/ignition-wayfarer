@@ -155,8 +155,8 @@ technical user; nothing is gated by experience level.
   `labels/` explains them all; every simulation and record page has the key line in its header.
 - **Names**: a simulation has one name, in `SIMS` of `tools/wos.py`; headings, tab titles, cards, tabs and links read it (`SIM_NAME`, or
   `<!--wos:sim <slug>-->` in a page).
-- **Narrow screens**: a table wider than its place becomes one card per row; one with several header rows or many cells keeps its
-  columns and says "Swipe sideways for more", as a wide diagram does (`web/wos.js`). No text is under 12 px and touch targets are 44 px,
+- **Narrow screens**: a table wider than its place becomes one card per row, a long one with its first rows and a button for the
+  rest; one with several header rows keeps its columns and says "Swipe sideways for more", as a wide diagram does (`web/wos.js`). No text is under 12 px and touch targets are 44 px,
   links inside a sentence excepted.
 - **News** (`news/`, `news.json`) is how a visitor follows the project: dated entries and an Atom feed (`feed.xml`), no sign-up. Add an entry
   when a landed change is worth a visitor's return.
