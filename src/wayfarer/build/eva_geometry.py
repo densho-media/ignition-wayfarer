@@ -68,6 +68,7 @@ def materials(pal, band_rgb, band_name='Band', owner=None):
         shell=fabric(mat('Pressure_Garment_OffWhite', tuple(pal['shell']), .74, 0.0, S['suit'][:3], owner=o)),
         fabric_grey=fabric(mat('Technical_Grey_Textile', (.50, .50, .48), .78, 0.0, S['suit'][:3], owner=o)),
         joint=fabric(mat('Flex_Joint_Dark', (.075, .078, .086), .82, 0.0, (.25, .25, .27), owner=o), 700, .10),
+        fold=fabric(mat('Convolute_Fold_Grey', (.27, .275, .285), .80, 0.0, S['suit'][:3], owner=o), 700, .08),
         glove=fabric(mat('Glove_Warm_Grey', (.46, .46, .44), .72, 0.0, S['suit'][:3], owner=o), 900, .05),
         grip=mat('Glove_Grip_Rubber', (.045, .045, .05), .9, owner=o),
         hut=mat('Torso_Composite_OffWhite', tuple(pal['shell']), .46, 0.0, S['suit'][:3], coat=.25, owner=o),
@@ -193,7 +194,7 @@ def torus(name, c, axis, R, r, m, n=32, k=8):
 
 
 def text(name, s, c, right, normal, size, m, extrude=.0003):
-    cu = bpy.data.curves.new(name, 'FONT'); cu.body = s; cu.size = size; cu.align_x = 'CENTER'; cu.align_y = 'CENTER'; cu.extrude = extrude
+    cu = bpy.data.curves.new(name, 'FONT'); cu.body = s; cu.size = size; cu.align_x = 'CENTER'; cu.align_y = 'CENTER'; cu.extrude = extrude; cu.resolution_u = 4
     tmp = link(bpy.data.objects.new('tmp_text', cu)); bpy.context.view_layer.update()
     me = bpy.data.meshes.new_from_object(tmp.evaluated_get(bpy.context.evaluated_depsgraph_get())); bpy.data.objects.remove(tmp); bpy.data.curves.remove(cu)
     r = Vector(right).normalized(); nrm = Vector(normal).normalized(); u = nrm.cross(r); c = Vector(c)

@@ -17,7 +17,7 @@
    ],
    "plss_centre": [
     0.0,
-    0.2401,
+    0.2501,
     1.2426
    ],
    "plss_size_m": [
@@ -32,14 +32,14 @@
     "w": 0.43,
     "dpt": 0.125,
     "h": 0.6,
-    "y_r0": 0.3026406141981335,
+    "y_r0": 0.312629385693623,
     "cwh": 0.035,
     "dep": 0.026,
     "zk0": 1.0056083755493164,
     "zk1": 1.4296083755493163,
     "pc": [
      0.0,
-     0.2401406168937683,
+     0.250129371881485,
      1.2426084280014038
     ],
     "nozzles": [
@@ -64,7 +64,7 @@
      "UP": [
       [
        0.183,
-       0.24832021316865607,
+       0.2586990548283739,
        1.5026083755493163
       ],
       1,
@@ -73,7 +73,7 @@
      "US": [
       [
        -0.183,
-       0.24832021316865607,
+       0.2586990548283739,
        1.5026083755493163
       ],
       -1,
@@ -82,7 +82,7 @@
      "LP": [
       [
        0.173,
-       0.2548466249261206,
+       0.2647719389631206,
        0.9826083755493163
       ],
       1,
@@ -91,7 +91,7 @@
      "LS": [
       [
        -0.173,
-       0.2548466249261206,
+       0.26476876944889083,
        0.9826083755493163
       ],
       -1,
@@ -116,7 +116,7 @@
     "SOCKET_TETHER_B",
     "SOCKET_DRONE_DOCK"
    ],
-   "outer_trimmed_faces": 1112,
+   "outer_trimmed_faces": 1120,
    "cuirass_arch": {
     "z_top": 1.198417444229126,
     "half": 104.0
@@ -125,16 +125,16 @@
     "l": {
      "length_m": 0.108,
      "root_radius_m": 0.096,
-     "end_radius_m": 0.087,
-     "rings": 13
+     "end_radius_m": 0.074,
+     "rings": 37
     },
     "r": {
      "length_m": 0.108,
      "root_radius_m": 0.096,
-     "end_radius_m": 0.087,
-     "rings": 13
+     "end_radius_m": 0.074,
+     "rings": 37
     },
-    "outer_faces_replaced": 128,
+    "outer_faces_replaced": 96,
     "outer_crumb_faces": 0
    },
    "actions": {
@@ -331,95 +331,101 @@
      },
      "reach_short_mm": {},
      "shoulder_clearance": {
-      "walk": {
-       "l": {
-        "abduct_deg": 24,
-        "flex_deg": 10,
-        "hand_moved_mm": 207.6,
-        "contacts_left": 0
-       },
-       "r": {
-        "abduct_deg": 24,
-        "flex_deg": 0,
-        "hand_moved_mm": 218.8,
-        "contacts_left": 0
-       }
-      },
-      "reach": {
-       "l": {
-        "abduct_deg": 12,
-        "flex_deg": 10,
-        "hand_moved_mm": 128.6,
-        "contacts_left": 0
-       }
-      },
-      "crouch": {
-       "l": {
-        "abduct_deg": 24,
-        "flex_deg": 0,
-        "hand_moved_mm": 172.9,
-        "contacts_left": 0
-       },
-       "r": {
-        "abduct_deg": 24,
-        "flex_deg": 0,
-        "hand_moved_mm": 172.9,
-        "contacts_left": 0
-       }
-      },
       "flight": {
        "l": {
-        "abduct_deg": 12,
-        "flex_deg": 10,
-        "hand_moved_mm": 132.6,
+        "abduct_deg": 24,
+        "flex_deg": 0,
+        "hand_moved_mm": 206.4,
         "contacts_left": 0
        },
        "r": {
-        "abduct_deg": 6,
+        "abduct_deg": 12,
         "flex_deg": -10,
-        "hand_moved_mm": 103.2,
+        "hand_moved_mm": 135.6,
         "contacts_left": 0
        }
       },
       "deployed": {
        "l": {
+        "abduct_deg": 24,
+        "flex_deg": 0,
+        "hand_moved_mm": 206.9,
+        "contacts_left": 0
+       },
+       "r": {
         "abduct_deg": 12,
+        "flex_deg": -10,
+        "hand_moved_mm": 136.0,
+        "contacts_left": 0
+       }
+      },
+      "chase": {
+       "l": {
+        "abduct_deg": 24,
+        "flex_deg": 0,
+        "hand_moved_mm": 206.5,
+        "contacts_left": 0
+       },
+       "r": {
+        "abduct_deg": 12,
+        "flex_deg": -10,
+        "hand_moved_mm": 135.7,
+        "contacts_left": 0
+       }
+      },
+      "walk": {
+       "l": {
+        "abduct_deg": 30,
+        "flex_deg": 20,
+        "hand_moved_mm": 257.3,
+        "contacts_left": 0
+       },
+       "r": {
+        "abduct_deg": 30,
+        "flex_deg": -10,
+        "hand_moved_mm": 280.1,
+        "contacts_left": 0
+       }
+      },
+      "reach": {
+       "l": {
+        "abduct_deg": 18,
         "flex_deg": 10,
-        "hand_moved_mm": 132.1,
+        "hand_moved_mm": 167.6,
         "contacts_left": 0
        },
        "r": {
         "abduct_deg": 6,
         "flex_deg": 0,
-        "hand_moved_mm": 53.0,
+        "hand_moved_mm": 53.4,
+        "contacts_left": 0
+       }
+      },
+      "crouch": {
+       "l": {
+        "abduct_deg": 30,
+        "flex_deg": 0,
+        "hand_moved_mm": 215.3,
+        "contacts_left": 0
+       },
+       "r": {
+        "abduct_deg": 30,
+        "flex_deg": 0,
+        "hand_moved_mm": 215.3,
         "contacts_left": 0
        }
       },
       "burn": {
        "l": {
         "abduct_deg": 6,
-        "flex_deg": 0,
-        "hand_moved_mm": 26.2,
-        "contacts_left": 0
-       },
-       "r": {
-        "abduct_deg": 6,
-        "flex_deg": 0,
-        "hand_moved_mm": 26.2,
-        "contacts_left": 0
-       }
-      },
-      "chase": {
-       "l": {
-        "abduct_deg": 12,
         "flex_deg": 10,
-        "hand_moved_mm": 132.5,
+        "hand_moved_mm": 37.5,
         "contacts_left": 0
        },
        "r": {
         "abduct_deg": 6,
         "flex_deg": -10,
-        "hand_moved_mm": 103.3,
+        "hand_moved_mm": 37.5,
         "contacts_left": 0
        }
       }
@@ -440,38 +446,38 @@
       "stops": {
        "yaw_deg": [
         0.0,
-        150.58
+        154.95
        ],
        "slide_m": [
-        0.2747,
-        0.4694
+        0.3098,
+        0.5397
        ]
       },
-      "reach_m": 0.469,
+      "reach_m": 0.54,
       "grip_local": [
-       0.4423,
-       -0.1553,
-       0.4403
+       0.455,
+       -0.0325,
+       0.5419
       ],
       "hinge_world": [
        0.2345,
-       -0.0195,
-       1.0794
+       -0.0278,
+       1.1646
       ],
       "hinge_axis": [
-       -0.4336,
-       -0.1418,
-       -0.8899
+       -0.2626,
+       -0.1518,
+       -0.9529
       ],
-      "seat_from_palm_mm": 52.6,
+      "seat_from_palm_mm": 56.0,
       "grip_r_m": 0.018,
       "grip_axis_link": [
-       -0.21302,
-       0.37771,
-       -0.90109
+       -0.11118,
+       0.23787,
+       -0.96491
       ],
-      "swing_deg": 150.6,
-      "telescope_m": 0.195,
+      "swing_deg": 154.9,
+      "telescope_m": 0.23,
       "controls": {
        "yaw": "HCM_Link_1 rotation_euler.z (rad, about the skewed hinge axis), stowed 0",
        "slide": "HCM_Link_2 location.x (m)"
@@ -987,6 +993,14 @@
      "bone": "spine_03"
     },
     {
+     "name": "EVA_INSTRUCTOR_Brow_Trim",
+     "assembly": "HELMET",
+     "part_id": "WAYFARER_EVA_Y155/HELMET/SUIT_HELMET_VISOR",
+     "job": "brow edge trim: closes the joint between the brow structure and the helmet shell",
+     "show": "always",
+     "bone": "spine_03"
+    },
+    {
      "name": "EVA_INSTRUCTOR_Neck_Ring",
      "assembly": "PRESSURE",
      "part_id": "WAYFARER_EVA_Y155/PRESSURE/SUIT_PRESSURE_HARD_TORSO",
@@ -1014,7 +1028,7 @@
      "name": "SENS_Helmet_Light_P",
      "assembly": "HELMET",
      "part_id": "WAYFARER_EVA_Y155/HELMET/SUIT_HELMET_VISOR",
-     "job": "work light (flush lens in the brow recess)",
+     "job": "work light bar, flush in the brow",
      "show": "always",
      "bone": "spine_03"
     },
@@ -1022,7 +1036,7 @@
      "name": "SENS_Helmet_Cam_P",
      "assembly": "HELMET",
      "part_id": "WAYFARER_EVA_Y155/HELMET/SUIT_HELMET_VISOR",
-     "job": "helmet camera (stereo pair, flush)",
+     "job": "helmet camera (stereo pair, flush in the brow)",
      "show": "always",
      "bone": "spine_03"
     },
@@ -1038,7 +1052,7 @@
      "name": "SENS_Helmet_Light_S",
      "assembly": "HELMET",
      "part_id": "WAYFARER_EVA_Y155/HELMET/SUIT_HELMET_VISOR",
-     "job": "work light (flush lens in the brow recess)",
+     "job": "work light bar, flush in the brow",
      "show": "always",
      "bone": "spine_03"
     },
@@ -1046,7 +1060,7 @@
      "name": "SENS_Helmet_Cam_S",
      "assembly": "HELMET",
      "part_id": "WAYFARER_EVA_Y155/HELMET/SUIT_HELMET_VISOR",
-     "job": "helmet camera (stereo pair, flush)",
+     "job": "helmet camera (stereo pair, flush in the brow)",
      "show": "always",
      "bone": "spine_03"
     },
@@ -1115,134 +1129,6 @@
      "bone": ""
     },
     {
-     "name": "EVA_INSTRUCTOR_Restraint_Line_upperarm_l_0",
-     "assembly": "PROTECTION",
-     "part_id": "WAYFARER_EVA_Y155/PROTECTION/MMOD_OUTER_SHELL",
-     "job": "line of non-extension (restraint cord): keeps the limb length and volume constant in flexion",
-     "show": "always",
-     "bone": "upperarm_l"
-    },
-    {
-     "name": "EVA_INSTRUCTOR_Restraint_Line_upperarm_l_1",
-     "assembly": "PROTECTION",
-     "part_id": "WAYFARER_EVA_Y155/PROTECTION/MMOD_OUTER_SHELL",
-     "job": "line of non-extension (restraint cord): keeps the limb length and volume constant in flexion",
-     "show": "always",
-     "bone": "upperarm_l"
-    },
-    {
-     "name": "EVA_INSTRUCTOR_Restraint_Line_lowerarm_l_0",
-     "assembly": "PROTECTION",
-     "part_id": "WAYFARER_EVA_Y155/PROTECTION/MMOD_OUTER_SHELL",
-     "job": "line of non-extension (restraint cord): keeps the limb length and volume constant in flexion",
-     "show": "always",
-     "bone": "lowerarm_l"
-    },
-    {
-     "name": "EVA_INSTRUCTOR_Restraint_Line_lowerarm_l_1",
-     "assembly": "PROTECTION",
-     "part_id": "WAYFARER_EVA_Y155/PROTECTION/MMOD_OUTER_SHELL",
-     "job": "line of non-extension (restraint cord): keeps the limb length and volume constant in flexion",
-     "show": "always",
-     "bone": "lowerarm_l"
-    },
-    {
-     "name": "EVA_INSTRUCTOR_Restraint_Line_thigh_l_0",
-     "assembly": "PROTECTION",
-     "part_id": "WAYFARER_EVA_Y155/PROTECTION/MMOD_OUTER_SHELL",
-     "job": "line of non-extension (restraint cord): keeps the limb length and volume constant in flexion",
-     "show": "always",
-     "bone": "thigh_l"
-    },
-    {
-     "name": "EVA_INSTRUCTOR_Restraint_Line_thigh_l_1",
-     "assembly": "PROTECTION",
-     "part_id": "WAYFARER_EVA_Y155/PROTECTION/MMOD_OUTER_SHELL",
-     "job": "line of non-extension (restraint cord): keeps the limb length and volume constant in flexion",
-     "show": "always",
-     "bone": "thigh_l"
-    },
-    {
-     "name": "EVA_INSTRUCTOR_Restraint_Line_calf_l_0",
-     "assembly": "PROTECTION",
-     "part_id": "WAYFARER_EVA_Y155/PROTECTION/MMOD_OUTER_SHELL",
-     "job": "line of non-extension (restraint cord): keeps the limb length and volume constant in flexion",
-     "show": "always",
-     "bone": "calf_l"
-    },
-    {
-     "name": "EVA_INSTRUCTOR_Restraint_Line_calf_l_1",
-     "assembly": "PROTECTION",
-     "part_id": "WAYFARER_EVA_Y155/PROTECTION/MMOD_OUTER_SHELL",
-     "job": "line of non-extension (restraint cord): keeps the limb length and volume constant in flexion",
-     "show": "always",
-     "bone": "calf_l"
-    },
-    {
-     "name": "EVA_INSTRUCTOR_Restraint_Line_upperarm_r_0",
-     "assembly": "PROTECTION",
-     "part_id": "WAYFARER_EVA_Y155/PROTECTION/MMOD_OUTER_SHELL",
-     "job": "line of non-extension (restraint cord): keeps the limb length and volume constant in flexion",
-     "show": "always",
-     "bone": "upperarm_r"
-    },
-    {
-     "name": "EVA_INSTRUCTOR_Restraint_Line_upperarm_r_1",
-     "assembly": "PROTECTION",
-     "part_id": "WAYFARER_EVA_Y155/PROTECTION/MMOD_OUTER_SHELL",
-     "job": "line of non-extension (restraint cord): keeps the limb length and volume constant in flexion",
-     "show": "always",
-     "bone": "upperarm_r"
-    },
-    {
-     "name": "EVA_INSTRUCTOR_Restraint_Line_lowerarm_r_0",
-     "assembly": "PROTECTION",
-     "part_id": "WAYFARER_EVA_Y155/PROTECTION/MMOD_OUTER_SHELL",
-     "job": "line of non-extension (restraint cord): keeps the limb length and volume constant in flexion",
-     "show": "always",
-     "bone": "lowerarm_r"
-    },
-    {
-     "name": "EVA_INSTRUCTOR_Restraint_Line_lowerarm_r_1",
-     "assembly": "PROTECTION",
-     "part_id": "WAYFARER_EVA_Y155/PROTECTION/MMOD_OUTER_SHELL",
-     "job": "line of non-extension (restraint cord): keeps the limb length and volume constant in flexion",
-     "show": "always",
-     "bone": "lowerarm_r"
-    },
-    {
-     "name": "EVA_INSTRUCTOR_Restraint_Line_thigh_r_0",
-     "assembly": "PROTECTION",
-     "part_id": "WAYFARER_EVA_Y155/PROTECTION/MMOD_OUTER_SHELL",
-     "job": "line of non-extension (restraint cord): keeps the limb length and volume constant in flexion",
-     "show": "always",
-     "bone": "thigh_r"
-    },
-    {
-     "name": "EVA_INSTRUCTOR_Restraint_Line_thigh_r_1",
-     "assembly": "PROTECTION",
-     "part_id": "WAYFARER_EVA_Y155/PROTECTION/MMOD_OUTER_SHELL",
-     "job": "line of non-extension (restraint cord): keeps the limb length and volume constant in flexion",
-     "show": "always",
-     "bone": "thigh_r"
-    },
-    {
-     "name": "EVA_INSTRUCTOR_Restraint_Line_calf_r_0",
-     "assembly": "PROTECTION",
-     "part_id": "WAYFARER_EVA_Y155/PROTECTION/MMOD_OUTER_SHELL",
-     "job": "line of non-extension (restraint cord): keeps the limb length and volume constant in flexion",
-     "show": "always",
-     "bone": "calf_r"
-    },
-    {
-     "name": "EVA_INSTRUCTOR_Restraint_Line_calf_r_1",
-     "assembly": "PROTECTION",
-     "part_id": "WAYFARER_EVA_Y155/PROTECTION/MMOD_OUTER_SHELL",
-     "job": "line of non-extension (restraint cord): keeps the limb length and volume constant in flexion",
-     "show": "always",
-     "bone": "calf_r"
-    },
-    {
      "name": "EVA_INSTRUCTOR_Scye_Housing_l",
      "assembly": "PRESSURE",
      "part_id": "WAYFARER_EVA_Y155/PRESSURE/SUIT_PRESSURE_HARD_TORSO",
@@ -1270,15 +1156,7 @@
      "name": "EVA_INSTRUCTOR_Upperarm_Bearing_l",
      "assembly": "JOINTS",
      "part_id": "WAYFARER_EVA_Y155/JOINTS/SUIT_JOINTS",
-     "job": "upper-arm bearing (humeral rotation)",
-     "show": "always",
-     "bone": "upperarm_l"
-    },
-    {
-     "name": "EVA_INSTRUCTOR_Upperarm_Bearing_l_Sleeve",
-     "assembly": "JOINTS",
-     "part_id": "WAYFARER_EVA_Y155/JOINTS/SUIT_JOINTS",
-     "job": "restraint attachment sleeve",
+     "job": "upper-arm bearing (humeral rotation), low-profile band",
      "show": "always",
      "bone": "upperarm_l"
     },
@@ -1291,18 +1169,10 @@
      "bone": "lowerarm_l"
     },
     {
-     "name": "EVA_INSTRUCTOR_Wrist_Disconnect_l_Sleeve",
-     "assembly": "JOINTS",
-     "part_id": "WAYFARER_EVA_Y155/JOINTS/SUIT_GLOVES",
-     "job": "restraint attachment sleeve",
-     "show": "always",
-     "bone": "lowerarm_l"
-    },
-    {
      "name": "EVA_INSTRUCTOR_Gauntlet_l",
      "assembly": "JOINTS",
      "part_id": "WAYFARER_EVA_Y155/JOINTS/SUIT_GLOVES",
-     "job": "gauntlet cuff: thermal / MMOD cover over the wrist disconnect",
+     "job": "gauntlet cuff: thermal / MMOD cover over the wrist seal",
      "show": "always",
      "bone": "lowerarm_l"
     },
@@ -1315,66 +1185,18 @@
      "bone": "calf_l"
     },
     {
-     "name": "EVA_INSTRUCTOR_Ankle_Bearing_l_Sleeve",
-     "assembly": "JOINTS",
-     "part_id": "WAYFARER_EVA_Y155/JOINTS/SUIT_JOINTS",
-     "job": "restraint attachment sleeve",
-     "show": "always",
-     "bone": "calf_l"
-    },
-    {
-     "name": "EVA_INSTRUCTOR_Knee_Cap_l",
-     "assembly": "PROTECTION",
-     "part_id": "WAYFARER_EVA_Y155/PROTECTION/MMOD_OUTER_SHELL",
-     "job": "knee cap: kneeling and restraint contact",
-     "show": "always",
-     "bone": "calf_l"
-    },
-    {
-     "name": "EVA_INSTRUCTOR_Shin_Guard_l",
-     "assembly": "PROTECTION",
-     "part_id": "WAYFARER_EVA_Y155/PROTECTION/MMOD_OUTER_SHELL",
-     "job": "shin guard: MMOD and abrasion",
-     "show": "always",
-     "bone": "calf_l"
-    },
-    {
-     "name": "EVA_INSTRUCTOR_Elbow_Cap_l",
-     "assembly": "PROTECTION",
-     "part_id": "WAYFARER_EVA_Y155/PROTECTION/MMOD_OUTER_SHELL",
-     "job": "elbow cap",
-     "show": "always",
-     "bone": "lowerarm_l"
-    },
-    {
-     "name": "EVA_INSTRUCTOR_Arm_Band_l",
-     "assembly": "MARKINGS",
-     "part_id": "WAYFARER_EVA_Y155/MARKINGS/SAFETY_MARKINGS",
-     "job": "identification band (role colour)",
-     "show": "always",
-     "bone": "upperarm_l"
-    },
-    {
      "name": "EVA_INSTRUCTOR_Boot_Shell_l",
      "assembly": "JOINTS",
      "part_id": "WAYFARER_EVA_Y155/JOINTS/SUIT_BOOTS",
-     "job": "integrated boot: rigid heel counter and arch, sole band, heel fitting",
+     "job": "integrated boot: composite heel counter, arch and toe cap over the foot bladder, flat sole; flexes at ankle and ball",
      "show": "always",
-     "bone": "foot_l"
-    },
-    {
-     "name": "EVA_INSTRUCTOR_Boot_Toe_l",
-     "assembly": "JOINTS",
-     "part_id": "WAYFARER_EVA_Y155/JOINTS/SUIT_BOOTS",
-     "job": "boot toe section: flexes at the ball joint; toe hook for foot restraints",
-     "show": "always",
-     "bone": "ball_l"
+     "bone": ""
     },
     {
      "name": "EVA_INSTRUCTOR_Toe_Hook_l",
      "assembly": "JOINTS",
      "part_id": "WAYFARER_EVA_Y155/JOINTS/SUIT_BOOTS",
-     "job": "toe hook bar (foot restraint)",
+     "job": "toe hook bail (foot restraint)",
      "show": "always",
      "bone": "ball_l"
     },
@@ -1398,15 +1220,7 @@
      "name": "EVA_INSTRUCTOR_Upperarm_Bearing_r",
      "assembly": "JOINTS",
      "part_id": "WAYFARER_EVA_Y155/JOINTS/SUIT_JOINTS",
-     "job": "upper-arm bearing (humeral rotation)",
-     "show": "always",
-     "bone": "upperarm_r"
-    },
-    {
-     "name": "EVA_INSTRUCTOR_Upperarm_Bearing_r_Sleeve",
-     "assembly": "JOINTS",
-     "part_id": "WAYFARER_EVA_Y155/JOINTS/SUIT_JOINTS",
-     "job": "restraint attachment sleeve",
+     "job": "upper-arm bearing (humeral rotation), low-profile band",
      "show": "always",
      "bone": "upperarm_r"
     },
@@ -1419,18 +1233,10 @@
      "bone": "lowerarm_r"
     },
     {
-     "name": "EVA_INSTRUCTOR_Wrist_Disconnect_r_Sleeve",
-     "assembly": "JOINTS",
-     "part_id": "WAYFARER_EVA_Y155/JOINTS/SUIT_GLOVES",
-     "job": "restraint attachment sleeve",
-     "show": "always",
-     "bone": "lowerarm_r"
-    },
-    {
      "name": "EVA_INSTRUCTOR_Gauntlet_r",
      "assembly": "JOINTS",
      "part_id": "WAYFARER_EVA_Y155/JOINTS/SUIT_GLOVES",
-     "job": "gauntlet cuff: thermal / MMOD cover over the wrist disconnect",
+     "job": "gauntlet cuff: thermal / MMOD cover over the wrist seal",
      "show": "always",
      "bone": "lowerarm_r"
     },
@@ -1443,66 +1249,18 @@
      "bone": "calf_r"
     },
     {
-     "name": "EVA_INSTRUCTOR_Ankle_Bearing_r_Sleeve",
-     "assembly": "JOINTS",
-     "part_id": "WAYFARER_EVA_Y155/JOINTS/SUIT_JOINTS",
-     "job": "restraint attachment sleeve",
-     "show": "always",
-     "bone": "calf_r"
-    },
-    {
-     "name": "EVA_INSTRUCTOR_Knee_Cap_r",
-     "assembly": "PROTECTION",
-     "part_id": "WAYFARER_EVA_Y155/PROTECTION/MMOD_OUTER_SHELL",
-     "job": "knee cap: kneeling and restraint contact",
-     "show": "always",
-     "bone": "calf_r"
-    },
-    {
-     "name": "EVA_INSTRUCTOR_Shin_Guard_r",
-     "assembly": "PROTECTION",
-     "part_id": "WAYFARER_EVA_Y155/PROTECTION/MMOD_OUTER_SHELL",
-     "job": "shin guard: MMOD and abrasion",
-     "show": "always",
-     "bone": "calf_r"
-    },
-    {
-     "name": "EVA_INSTRUCTOR_Elbow_Cap_r",
-     "assembly": "PROTECTION",
-     "part_id": "WAYFARER_EVA_Y155/PROTECTION/MMOD_OUTER_SHELL",
-     "job": "elbow cap",
-     "show": "always",
-     "bone": "lowerarm_r"
-    },
-    {
-     "name": "EVA_INSTRUCTOR_Arm_Band_r",
-     "assembly": "MARKINGS",
-     "part_id": "WAYFARER_EVA_Y155/MARKINGS/SAFETY_MARKINGS",
-     "job": "identification band (role colour)",
-     "show": "always",
-     "bone": "upperarm_r"
-    },
-    {
      "name": "EVA_INSTRUCTOR_Boot_Shell_r",
      "assembly": "JOINTS",
      "part_id": "WAYFARER_EVA_Y155/JOINTS/SUIT_BOOTS",
-     "job": "integrated boot: rigid heel counter and arch, sole band, heel fitting",
+     "job": "integrated boot: composite heel counter, arch and toe cap over the foot bladder, flat sole; flexes at ankle and ball",
      "show": "always",
-     "bone": "foot_r"
-    },
-    {
-     "name": "EVA_INSTRUCTOR_Boot_Toe_r",
-     "assembly": "JOINTS",
-     "part_id": "WAYFARER_EVA_Y155/JOINTS/SUIT_BOOTS",
-     "job": "boot toe section: flexes at the ball joint; toe hook for foot restraints",
-     "show": "always",
-     "bone": "ball_r"
+     "bone": ""
     },
     {
      "name": "EVA_INSTRUCTOR_Toe_Hook_r",
      "assembly": "JOINTS",
      "part_id": "WAYFARER_EVA_Y155/JOINTS/SUIT_BOOTS",
-     "job": "toe hook bar (foot restraint)",
+     "job": "toe hook bail (foot restraint)",
      "show": "always",
      "bone": "ball_r"
     },
@@ -2131,6 +1889,70 @@
      "bone": "spine_03"
     },
     {
+     "name": "LS_INSTRUCTOR_Service_Seam_P",
+     "assembly": "PLSS",
+     "part_id": "WAYFARER_EVA_Y155/PLSS/PLSS_PRIMARY",
+     "job": "service panel seam: O2 and CO2 bed on one side, battery and avionics on the other",
+     "show": "always",
+     "bone": "spine_03"
+    },
+    {
+     "name": "LS_INSTRUCTOR_Service_Seam_S",
+     "assembly": "PLSS",
+     "part_id": "WAYFARER_EVA_Y155/PLSS/PLSS_PRIMARY",
+     "job": "service panel seam: O2 and CO2 bed on one side, battery and avionics on the other",
+     "show": "always",
+     "bone": "spine_03"
+    },
+    {
+     "name": "LS_INSTRUCTOR_Evaporator_Vent_0",
+     "assembly": "PLSS",
+     "part_id": "WAYFARER_EVA_Y155/PLSS/PLSS_PRIMARY",
+     "job": "membrane evaporator vapour vent: the suit rejects its heat as water vapour here (rate OPEN)",
+     "show": "always",
+     "bone": "spine_03"
+    },
+    {
+     "name": "LS_INSTRUCTOR_Evaporator_Vent_1",
+     "assembly": "PLSS",
+     "part_id": "WAYFARER_EVA_Y155/PLSS/PLSS_PRIMARY",
+     "job": "membrane evaporator vapour vent: the suit rejects its heat as water vapour here (rate OPEN)",
+     "show": "always",
+     "bone": "spine_03"
+    },
+    {
+     "name": "LS_INSTRUCTOR_Evaporator_Vent_2",
+     "assembly": "PLSS",
+     "part_id": "WAYFARER_EVA_Y155/PLSS/PLSS_PRIMARY",
+     "job": "membrane evaporator vapour vent: the suit rejects its heat as water vapour here (rate OPEN)",
+     "show": "always",
+     "bone": "spine_03"
+    },
+    {
+     "name": "LS_INSTRUCTOR_Evaporator_Vent_3",
+     "assembly": "PLSS",
+     "part_id": "WAYFARER_EVA_Y155/PLSS/PLSS_PRIMARY",
+     "job": "membrane evaporator vapour vent: the suit rejects its heat as water vapour here (rate OPEN)",
+     "show": "always",
+     "bone": "spine_03"
+    },
+    {
+     "name": "LS_INSTRUCTOR_Evaporator_Vent_4",
+     "assembly": "PLSS",
+     "part_id": "WAYFARER_EVA_Y155/PLSS/PLSS_PRIMARY",
+     "job": "membrane evaporator vapour vent: the suit rejects its heat as water vapour here (rate OPEN)",
+     "show": "always",
+     "bone": "spine_03"
+    },
+    {
+     "name": "LS_INSTRUCTOR_Evaporator_Vent_5",
+     "assembly": "PLSS",
+     "part_id": "WAYFARER_EVA_Y155/PLSS/PLSS_PRIMARY",
+     "job": "membrane evaporator vapour vent: the suit rejects its heat as water vapour here (rate OPEN)",
+     "show": "always",
+     "bone": "spine_03"
+    },
+    {
      "name": "N2_INSTRUCTOR_Reserve_Valve_Knob",
      "assembly": "PLSS",
      "part_id": "WAYFARER_EVA_Y155/PLSS/PLSS_PRIMARY",
@@ -2331,11 +2153,107 @@
      "bone": "spine_03"
     },
     {
-     "name": "CTRL_INSTRUCTOR_Chest_Display",
-     "assembly": "PLSS",
-     "part_id": "WAYFARER_EVA_Y155/PLSS/PLSS_PRIMARY",
-     "job": "chest display: suit and drone status, flush in the torso shell (read in the helmet mirror or by the buddy)",
-     "show": "always",
+     "name": "LS_INSTRUCTOR_LCVG_Tube_0",
+     "assembly": "COOLING",
+     "part_id": "WAYFARER_EVA_Y155/COOLING/LCVG_INNER",
+     "job": "cooling-garment water tube round the trunk (cutaway)",
+     "show": "cutaway",
+     "bone": "spine_03"
+    },
+    {
+     "name": "LS_INSTRUCTOR_LCVG_Tube_1",
+     "assembly": "COOLING",
+     "part_id": "WAYFARER_EVA_Y155/COOLING/LCVG_INNER",
+     "job": "cooling-garment water tube round the trunk (cutaway)",
+     "show": "cutaway",
+     "bone": "spine_03"
+    },
+    {
+     "name": "LS_INSTRUCTOR_LCVG_Tube_2",
+     "assembly": "COOLING",
+     "part_id": "WAYFARER_EVA_Y155/COOLING/LCVG_INNER",
+     "job": "cooling-garment water tube round the trunk (cutaway)",
+     "show": "cutaway",
+     "bone": "spine_03"
+    },
+    {
+     "name": "LS_INSTRUCTOR_LCVG_Tube_3",
+     "assembly": "COOLING",
+     "part_id": "WAYFARER_EVA_Y155/COOLING/LCVG_INNER",
+     "job": "cooling-garment water tube round the trunk (cutaway)",
+     "show": "cutaway",
+     "bone": "spine_03"
+    },
+    {
+     "name": "LS_INSTRUCTOR_LCVG_Tube_4",
+     "assembly": "COOLING",
+     "part_id": "WAYFARER_EVA_Y155/COOLING/LCVG_INNER",
+     "job": "cooling-garment water tube round the trunk (cutaway)",
+     "show": "cutaway",
+     "bone": "spine_03"
+    },
+    {
+     "name": "LS_INSTRUCTOR_LCVG_Tube_5",
+     "assembly": "COOLING",
+     "part_id": "WAYFARER_EVA_Y155/COOLING/LCVG_INNER",
+     "job": "cooling-garment water tube round the trunk (cutaway)",
+     "show": "cutaway",
+     "bone": "spine_03"
+    },
+    {
+     "name": "LS_INSTRUCTOR_LCVG_Tube_6",
+     "assembly": "COOLING",
+     "part_id": "WAYFARER_EVA_Y155/COOLING/LCVG_INNER",
+     "job": "cooling-garment water tube round the trunk (cutaway)",
+     "show": "cutaway",
+     "bone": "spine_03"
+    },
+    {
+     "name": "LS_INSTRUCTOR_LCVG_Tube_7",
+     "assembly": "COOLING",
+     "part_id": "WAYFARER_EVA_Y155/COOLING/LCVG_INNER",
+     "job": "cooling-garment water tube round the trunk (cutaway)",
+     "show": "cutaway",
+     "bone": "spine_03"
+    },
+    {
+     "name": "LS_INSTRUCTOR_LCVG_Tube_8",
+     "assembly": "COOLING",
+     "part_id": "WAYFARER_EVA_Y155/COOLING/LCVG_INNER",
+     "job": "cooling-garment water tube round the trunk (cutaway)",
+     "show": "cutaway",
+     "bone": "spine_03"
+    },
+    {
+     "name": "LS_INSTRUCTOR_LCVG_Supply_Riser",
+     "assembly": "COOLING",
+     "part_id": "WAYFARER_EVA_Y155/COOLING/LCVG_INNER",
+     "job": "cooling water supply riser on the garment (cutaway)",
+     "show": "cutaway",
+     "bone": "spine_03"
+    },
+    {
+     "name": "LS_INSTRUCTOR_LCVG_Supply_Line",
+     "assembly": "COOLING",
+     "part_id": "WAYFARER_EVA_Y155/COOLING/LCVG_INNER",
+     "job": "cooling water supply line through the hatch seal to the evaporator (cutaway)",
+     "show": "cutaway",
+     "bone": "spine_03"
+    },
+    {
+     "name": "LS_INSTRUCTOR_LCVG_Return_Riser",
+     "assembly": "COOLING",
+     "part_id": "WAYFARER_EVA_Y155/COOLING/LCVG_INNER",
+     "job": "cooling water return riser on the garment (cutaway)",
+     "show": "cutaway",
+     "bone": "spine_03"
+    },
+    {
+     "name": "LS_INSTRUCTOR_LCVG_Return_Line",
+     "assembly": "COOLING",
+     "part_id": "WAYFARER_EVA_Y155/COOLING/LCVG_INNER",
+     "job": "cooling water return line through the hatch seal to the evaporator (cutaway)",
+     "show": "cutaway",
      "bone": "spine_03"
     },
     {
@@ -2343,6 +2261,14 @@
      "assembly": "PROTECTION",
      "part_id": "WAYFARER_EVA_Y155/PROTECTION/MMOD_OUTER_SHELL",
      "job": "display bezel",
+     "show": "always",
+     "bone": "spine_03"
+    },
+    {
+     "name": "CTRL_INSTRUCTOR_Chest_Display",
+     "assembly": "PLSS",
+     "part_id": "WAYFARER_EVA_Y155/PLSS/PLSS_PRIMARY",
+     "job": "chest display: suit and drone status, flush in the torso shell (read in the helmet mirror or by the buddy)",
      "show": "always",
      "bone": "spine_03"
     },
@@ -2361,14 +2287,6 @@
      "job": "identification plate (role colour)",
      "show": "always",
      "bone": "spine_03"
-    },
-    {
-     "name": "EVA_INSTRUCTOR_Forearm_Drone_Control",
-     "assembly": "PLSS",
-     "part_id": "WAYFARER_EVA_Y155/PLSS/PLSS_PRIMARY",
-     "job": "forearm drone control: mode, gas status (drone and reserve), guarded DRONE RELEASE",
-     "show": "always",
-     "bone": "lowerarm_r"
     },
     {
      "name": "CTRL_INSTRUCTOR_Forearm_Display",
@@ -2409,14 +2327,6 @@
      "job": "drone command key (raised bar, operable in EVA gloves): mode / arms / return-and-dock",
      "show": "always",
      "bone": "lowerarm_r"
-    },
-    {
-     "name": "EVA_INSTRUCTOR_Forearm_Suit_Status",
-     "assembly": "PLSS",
-     "part_id": "WAYFARER_EVA_Y155/PLSS/PLSS_PRIMARY",
-     "job": "forearm suit status: pressure, O2, CO2, reserve N2, tether state",
-     "show": "always",
-     "bone": "lowerarm_l"
     },
     {
      "name": "CTRL_INSTRUCTOR_Forearm_Status_Display",
@@ -2643,7 +2553,7 @@
      "bone": ""
     },
     {
-     "name": "CHAR_INSTRUCTOR_Eyebrow001",
+     "name": "CHAR_INSTRUCTOR_Eyes",
      "assembly": "RIG",
      "part_id": "WAYFARER_EVA_Y155/RIG/SOCKETS",
      "job": "wearer eyes, brows and lashes inside the helmet",
@@ -2651,23 +2561,7 @@
      "bone": ""
     },
     {
-     "name": "CHAR_INSTRUCTOR_Eyelashes01",
-     "assembly": "RIG",
-     "part_id": "WAYFARER_EVA_Y155/RIG/SOCKETS",
-     "job": "wearer eyes, brows and lashes inside the helmet",
-     "show": "always",
-     "bone": ""
-    },
-    {
-     "name": "CHAR_INSTRUCTOR_High_Poly",
-     "assembly": "RIG",
-     "part_id": "WAYFARER_EVA_Y155/RIG/SOCKETS",
-     "job": "wearer eyes, brows and lashes inside the helmet",
-     "show": "always",
-     "bone": ""
-    },
-    {
-     "name": "CHAR_INSTRUCTOR_Body",
+     "name": "CHAR_INSTRUCTOR_Anatomy",
      "assembly": "RIG",
      "part_id": "WAYFARER_EVA_Y155/RIG/SOCKETS",
      "job": "full wearer body for the coverage check; not exported",
@@ -2724,82 +2618,61 @@
     }
    ],
    "stature_m": 1.78,
-   "objects": 225,
+   "objects": 211,
    "vertices": {
     "EVA_INSTRUCTOR_PRESSURE_BLADDER": 9278,
-    "EVA_INSTRUCTOR_Torso_Shell": 2035,
+    "EVA_INSTRUCTOR_Torso_Shell": 2915,
     "EVA_INSTRUCTOR_Neck_Ring": 730,
     "EVA_INSTRUCTOR_Neck_Ring_Collar": 730,
-    "EVA_INSTRUCTOR_Cuirass_Edge_0": 552,
-    "EVA_INSTRUCTOR_Scye_Sleeve_l": 624,
-    "EVA_INSTRUCTOR_Scye_Sleeve_r": 624,
-    "EVA_INSTRUCTOR_Cuirass_Seal": 104,
+    "EVA_INSTRUCTOR_Cuirass_Edge_0": 568,
+    "EVA_INSTRUCTOR_Scye_Sleeve_l": 1776,
+    "EVA_INSTRUCTOR_Scye_Sleeve_r": 1776,
+    "EVA_INSTRUCTOR_Cuirass_Seal": 96,
     "EVA_INSTRUCTOR_Scye_Housing_l": 384,
     "EVA_INSTRUCTOR_Scye_Housing_r": 384,
-    "EVA_INSTRUCTOR_OUTER_LAYER": 7837,
-    "EVA_INSTRUCTOR_Restraint_Line_upperarm_l_0": 54,
-    "EVA_INSTRUCTOR_Restraint_Line_upperarm_l_1": 42,
-    "EVA_INSTRUCTOR_Restraint_Line_lowerarm_l_0": 108,
-    "EVA_INSTRUCTOR_Restraint_Line_lowerarm_l_1": 108,
-    "EVA_INSTRUCTOR_Restraint_Line_thigh_l_0": 96,
-    "EVA_INSTRUCTOR_Restraint_Line_thigh_l_1": 108,
-    "EVA_INSTRUCTOR_Restraint_Line_calf_l_0": 108,
-    "EVA_INSTRUCTOR_Restraint_Line_calf_l_1": 108,
-    "EVA_INSTRUCTOR_Restraint_Line_upperarm_r_0": 54,
-    "EVA_INSTRUCTOR_Restraint_Line_upperarm_r_1": 42,
-    "EVA_INSTRUCTOR_Restraint_Line_lowerarm_r_0": 108,
-    "EVA_INSTRUCTOR_Restraint_Line_lowerarm_r_1": 108,
-    "EVA_INSTRUCTOR_Restraint_Line_thigh_r_0": 108,
-    "EVA_INSTRUCTOR_Restraint_Line_thigh_r_1": 102,
-    "EVA_INSTRUCTOR_Restraint_Line_calf_r_0": 108,
-    "EVA_INSTRUCTOR_Restraint_Line_calf_r_1": 108,
-    "EVA_INSTRUCTOR_Knee_Cap_l": 266,
-    "EVA_INSTRUCTOR_Shin_Guard_l": 266,
-    "EVA_INSTRUCTOR_Elbow_Cap_l": 266,
-    "EVA_INSTRUCTOR_Knee_Cap_r": 266,
-    "EVA_INSTRUCTOR_Shin_Guard_r": 266,
-    "EVA_INSTRUCTOR_Elbow_Cap_r": 266,
-    "CTRL_INSTRUCTOR_Chest_Bezel": 8,
+    "EVA_INSTRUCTOR_OUTER_LAYER": 15831,
+    "CTRL_INSTRUCTOR_Chest_Bezel": 135,
     "EVA_INSTRUCTOR_Scye_Bearing_l": 480,
-    "EVA_INSTRUCTOR_Upperarm_Bearing_l": 480,
-    "EVA_INSTRUCTOR_Upperarm_Bearing_l_Sleeve": 64,
-    "EVA_INSTRUCTOR_Wrist_Disconnect_l": 480,
-    "EVA_INSTRUCTOR_Wrist_Disconnect_l_Sleeve": 64,
-    "EVA_INSTRUCTOR_Gauntlet_l": 48,
-    "EVA_INSTRUCTOR_Ankle_Bearing_l": 480,
-    "EVA_INSTRUCTOR_Ankle_Bearing_l_Sleeve": 64,
-    "EVA_INSTRUCTOR_Boot_Shell_l": 121,
-    "EVA_INSTRUCTOR_Boot_Toe_l": 135,
-    "EVA_INSTRUCTOR_Toe_Hook_l": 24,
+    "EVA_INSTRUCTOR_Upperarm_Bearing_l": 160,
+    "EVA_INSTRUCTOR_Wrist_Disconnect_l": 160,
+    "EVA_INSTRUCTOR_Gauntlet_l": 160,
+    "EVA_INSTRUCTOR_Ankle_Bearing_l": 160,
+    "EVA_INSTRUCTOR_Boot_Shell_l": 1457,
+    "EVA_INSTRUCTOR_Toe_Hook_l": 32,
     "EVA_INSTRUCTOR_Heel_Fitting_l": 8,
     "EVA_INSTRUCTOR_Scye_Bearing_r": 480,
-    "EVA_INSTRUCTOR_Upperarm_Bearing_r": 480,
-    "EVA_INSTRUCTOR_Upperarm_Bearing_r_Sleeve": 64,
-    "EVA_INSTRUCTOR_Wrist_Disconnect_r": 480,
-    "EVA_INSTRUCTOR_Wrist_Disconnect_r_Sleeve": 64,
-    "EVA_INSTRUCTOR_Gauntlet_r": 48,
-    "EVA_INSTRUCTOR_Ankle_Bearing_r": 480,
-    "EVA_INSTRUCTOR_Ankle_Bearing_r_Sleeve": 64,
-    "EVA_INSTRUCTOR_Boot_Shell_r": 121,
-    "EVA_INSTRUCTOR_Boot_Toe_r": 135,
-    "EVA_INSTRUCTOR_Toe_Hook_r": 24,
+    "EVA_INSTRUCTOR_Upperarm_Bearing_r": 160,
+    "EVA_INSTRUCTOR_Wrist_Disconnect_r": 160,
+    "EVA_INSTRUCTOR_Gauntlet_r": 160,
+    "EVA_INSTRUCTOR_Ankle_Bearing_r": 160,
+    "EVA_INSTRUCTOR_Boot_Shell_r": 1463,
+    "EVA_INSTRUCTOR_Toe_Hook_r": 32,
     "EVA_INSTRUCTOR_Heel_Fitting_r": 8,
-    "EVA_INSTRUCTOR_Helmet_Shell": 969,
-    "EVA_INSTRUCTOR_Visor": 376,
-    "EVA_INSTRUCTOR_Helmet_Brow": 38,
-    "EVA_INSTRUCTOR_Visor_Frame": 990,
-    "SENS_Helmet_Light_P": 48,
-    "SENS_Helmet_Cam_P": 40,
+    "EVA_INSTRUCTOR_Helmet_Shell": 990,
+    "EVA_INSTRUCTOR_Visor": 388,
+    "EVA_INSTRUCTOR_Helmet_Brow": 108,
+    "EVA_INSTRUCTOR_Visor_Frame": 968,
+    "EVA_INSTRUCTOR_Brow_Trim": 888,
+    "SENS_Helmet_Light_P": 66,
+    "SENS_Helmet_Cam_P": 66,
     "SENS_Helmet_Status_P": 8,
-    "SENS_Helmet_Light_S": 48,
-    "SENS_Helmet_Cam_S": 40,
+    "SENS_Helmet_Light_S": 66,
+    "SENS_Helmet_Cam_S": 66,
     "SENS_Helmet_Status_S": 8,
-    "EVA_INSTRUCTOR_Helmet_Crest": 340,
-    "SENS_Helmet_Crest_Cam": 40,
-    "SENS_Helmet_Comms_Patch": 8,
-    "EVA_INSTRUCTOR_Sunshade_Retracted": 38,
+    "EVA_INSTRUCTOR_Helmet_Crest": 259,
+    "SENS_Helmet_Crest_Cam": 66,
+    "SENS_Helmet_Comms_Patch": 99,
+    "EVA_INSTRUCTOR_Sunshade_Retracted": 108,
     "LS_INSTRUCTOR_Module": 1573,
     "DOCK_INSTRUCTOR_Suit_Power_Receptacle": 8,
+    "LS_INSTRUCTOR_Service_Seam_P": 102,
+    "LS_INSTRUCTOR_Service_Seam_S": 102,
+    "LS_INSTRUCTOR_Evaporator_Vent_0": 8,
+    "LS_INSTRUCTOR_Evaporator_Vent_1": 8,
+    "LS_INSTRUCTOR_Evaporator_Vent_2": 8,
+    "LS_INSTRUCTOR_Evaporator_Vent_3": 8,
+    "LS_INSTRUCTOR_Evaporator_Vent_4": 8,
+    "LS_INSTRUCTOR_Evaporator_Vent_5": 8,
     "N2_INSTRUCTOR_Reserve_Valve_Knob": 40,
     "N2_INSTRUCTOR_Reserve_Gauge": 40,
     "LS_INSTRUCTOR_Hatch_Hinge_0": 32,
@@ -2815,14 +2688,12 @@
     "LS_INSTRUCTOR_INT_Battery_1kWh": 8,
     "LS_INSTRUCTOR_INT_Avionics_Radio": 8,
     "N2_INSTRUCTOR_INT_Reserve_COPV": 336,
-    "CTRL_INSTRUCTOR_Chest_Display": 8,
-    "EVA_INSTRUCTOR_Forearm_Drone_Control": 266,
-    "CTRL_INSTRUCTOR_Forearm_Display": 8,
+    "CTRL_INSTRUCTOR_Chest_Display": 135,
+    "CTRL_INSTRUCTOR_Forearm_Display": 81,
     "CTRL_INSTRUCTOR_Forearm_Drone_Key_0": 8,
     "CTRL_INSTRUCTOR_Forearm_Drone_Key_1": 8,
     "CTRL_INSTRUCTOR_Forearm_Drone_Key_2": 8,
-    "EVA_INSTRUCTOR_Forearm_Suit_Status": 266,
-    "CTRL_INSTRUCTOR_Forearm_Status_Display": 8,
+    "CTRL_INSTRUCTOR_Forearm_Status_Display": 81,
     "CTRL_INSTRUCTOR_Forearm_Emergency_Guard": 8,
     "EVA_INSTRUCTOR_PLSS_SCU_Port": 40,
     "EVA_INSTRUCTOR_PLSS_Cooling_Port": 40,
@@ -2830,6 +2701,19 @@
     "CTRL_INSTRUCTOR_HCM_Link_1": 80,
     "CTRL_INSTRUCTOR_HCM_Link_2": 220,
     "EVA_INSTRUCTOR_LCVG_INNER": 9278,
+    "LS_INSTRUCTOR_LCVG_Tube_0": 174,
+    "LS_INSTRUCTOR_LCVG_Tube_1": 174,
+    "LS_INSTRUCTOR_LCVG_Tube_2": 174,
+    "LS_INSTRUCTOR_LCVG_Tube_3": 174,
+    "LS_INSTRUCTOR_LCVG_Tube_4": 174,
+    "LS_INSTRUCTOR_LCVG_Tube_5": 174,
+    "LS_INSTRUCTOR_LCVG_Tube_6": 174,
+    "LS_INSTRUCTOR_LCVG_Tube_7": 138,
+    "LS_INSTRUCTOR_LCVG_Tube_8": 138,
+    "LS_INSTRUCTOR_LCVG_Supply_Riser": 72,
+    "LS_INSTRUCTOR_LCVG_Supply_Line": 24,
+    "LS_INSTRUCTOR_LCVG_Return_Riser": 72,
+    "LS_INSTRUCTOR_LCVG_Return_Line": 24,
     "TETHER_INSTRUCTOR_Hardpoint_P": 120,
     "TETHER_INSTRUCTOR_Hardpoint_S": 120,
     "CTRL_INSTRUCTOR_Forearm_Tether_Key": 8,
@@ -2842,17 +2726,13 @@
     "EVA_INSTRUCTOR_Tool_Scanner": 8,
     "EVA_INSTRUCTOR_Tool_Scanner_Lens": 32,
     "EVA_INSTRUCTOR_Tool_Lanyard_Ring": 96,
-    "EVA_INSTRUCTOR_Arm_Band_l": 240,
-    "EVA_INSTRUCTOR_Arm_Band_r": 240,
-    "N2_INSTRUCTOR_Reserve_Label": 1308,
-    "LS_INSTRUCTOR_Label": 4044,
-    "MARK_INSTRUCTOR_Suit_ShipName": 2904,
-    "MARK_INSTRUCTOR_Suit_ID_Plate": 8,
-    "MARK_INSTRUCTOR_Role": 3976,
-    "CHAR_INSTRUCTOR_Eyebrow001": 124,
-    "CHAR_INSTRUCTOR_Eyelashes01": 250,
-    "CHAR_INSTRUCTOR_High_Poly": 1064,
-    "CHAR_INSTRUCTOR_Body": 13380,
+    "N2_INSTRUCTOR_Reserve_Label": 540,
+    "LS_INSTRUCTOR_Label": 1452,
+    "MARK_INSTRUCTOR_Suit_ShipName": 1240,
+    "MARK_INSTRUCTOR_Suit_ID_Plate": 75,
+    "MARK_INSTRUCTOR_Role": 1672,
+    "CHAR_INSTRUCTOR_Eyes": 564,
+    "CHAR_INSTRUCTOR_Anatomy": 13380,
     "CHAR_INSTRUCTOR_Head": 4102,
     "DOCK_INSTRUCTOR_Suit_N2_Mark": 144,
     "THR_INSTRUCTOR_Suit_Cluster_UP": 280,
@@ -2937,7 +2817,7 @@
    ],
    "plss_centre": [
     0.0,
-    0.2307,
+    0.2325,
     1.175
    ],
    "plss_size_m": [
@@ -2952,14 +2832,14 @@
     "w": 0.43,
     "dpt": 0.125,
     "h": 0.6,
-    "y_r0": 0.29318614499291945,
+    "y_r0": 0.2950200286727173,
     "cwh": 0.035,
     "dep": 0.026,
     "zk0": 0.938039119720459,
     "zk1": 1.3620391197204589,
     "pc": [
      0.0,
-     0.23068614304065704,
+     0.23252002894878387,
      1.1750391721725464
     ],
     "nozzles": [
@@ -2984,7 +2864,7 @@
      "UP": [
       [
        0.183,
-       0.2377366280342271,
+       0.24016663580741512,
        1.4350391197204588
       ],
       1,
@@ -2993,7 +2873,7 @@
      "US": [
       [
        -0.183,
-       0.2377366280342271,
+       0.24016663580741512,
        1.4350391197204588
       ],
       -1,
@@ -3002,7 +2882,7 @@
      "LP": [
       [
        0.173,
-       0.24547996904689282,
+       0.24769756810329643,
        0.9150391197204589
       ],
       1,
@@ -3011,7 +2891,7 @@
      "LS": [
       [
        -0.173,
-       0.24547996904689282,
+       0.247691456869693,
        0.9150391197204589
       ],
       -1,
@@ -3036,7 +2916,7 @@
     "SOCKET_TETHER_B",
     "SOCKET_DRONE_DOCK"
    ],
-   "outer_trimmed_faces": 1136,
+   "outer_trimmed_faces": 1140,
    "cuirass_arch": {
     "z_top": 1.1452353191375733,
     "half": 104.0
@@ -3045,16 +2925,16 @@
     "l": {
      "length_m": 0.104,
      "root_radius_m": 0.09,
-     "end_radius_m": 0.091,
-     "rings": 13
+     "end_radius_m": 0.069,
+     "rings": 37
     },
     "r": {
      "length_m": 0.104,
      "root_radius_m": 0.09,
-     "end_radius_m": 0.091,
-     "rings": 13
+     "end_radius_m": 0.069,
+     "rings": 37
     },
-    "outer_faces_replaced": 108,
+    "outer_faces_replaced": 84,
     "outer_crumb_faces": 0
    },
    "actions": {
@@ -3251,25 +3131,87 @@
      },
      "reach_short_mm": {},
      "shoulder_clearance": {
-      "walk": {
+      "flight": {
        "l": {
         "abduct_deg": 30,
-        "flex_deg": 10,
-        "hand_moved_mm": 239.1,
+        "flex_deg": 0,
+        "hand_moved_mm": 244.2,
         "contacts_left": 0
        },
        "r": {
-        "abduct_deg": 36,
+        "abduct_deg": 18,
+        "flex_deg": -10,
+        "hand_moved_mm": 167.5,
+        "contacts_left": 0
+       }
+      },
+      "deployed": {
+       "l": {
+        "abduct_deg": 30,
         "flex_deg": 0,
-        "hand_moved_mm": 300.5,
+        "hand_moved_mm": 244.5,
+        "contacts_left": 0
+       },
+       "r": {
+        "abduct_deg": 18,
+        "flex_deg": -10,
+        "hand_moved_mm": 167.7,
+        "contacts_left": 0
+       }
+      },
+      "chase": {
+       "l": {
+        "abduct_deg": 30,
+        "flex_deg": 0,
+        "hand_moved_mm": 244.2,
+        "contacts_left": 0
+       },
+       "r": {
+        "abduct_deg": 18,
+        "flex_deg": -10,
+        "hand_moved_mm": 167.6,
+        "contacts_left": 0
+       }
+      },
+      "ready": {
+       "l": {
+        "abduct_deg": 6,
+        "flex_deg": 0,
+        "hand_moved_mm": 50.0,
+        "contacts_left": 0
+       },
+       "r": {
+        "abduct_deg": 6,
+        "flex_deg": 0,
+        "hand_moved_mm": 50.0,
+        "contacts_left": 0
+       }
+      },
+      "walk": {
+       "l": {
+        "abduct_deg": 36,
+        "flex_deg": 20,
+        "hand_moved_mm": 280.3,
+        "contacts_left": 0
+       },
+       "r": {
+        "abduct_deg": 42,
+        "flex_deg": 0,
+        "hand_moved_mm": 345.7,
         "contacts_left": 0
        }
       },
       "reach": {
        "l": {
         "abduct_deg": 24,
+        "flex_deg": 10,
+        "hand_moved_mm": 198.4,
+        "contacts_left": 0
+       },
+       "r": {
+        "abduct_deg": 6,
         "flex_deg": 0,
-        "hand_moved_mm": 189.5,
+        "hand_moved_mm": 50.4,
         "contacts_left": 0
        }
       },
@@ -3295,59 +3237,17 @@
         "contacts_left": 0
        }
       },
-      "flight": {
-       "l": {
-        "abduct_deg": 24,
-        "flex_deg": 0,
-        "hand_moved_mm": 196.2,
-        "contacts_left": 0
-       },
-       "r": {
-        "abduct_deg": 12,
-        "flex_deg": -10,
-        "hand_moved_mm": 128.0,
-        "contacts_left": 0
-       }
-      },
-      "deployed": {
-       "l": {
-        "abduct_deg": 24,
-        "flex_deg": 10,
-        "hand_moved_mm": 207.1,
-        "contacts_left": 0
-       },
-       "r": {
-        "abduct_deg": 12,
-        "flex_deg": -10,
-        "hand_moved_mm": 128.3,
-        "contacts_left": 0
-       }
-      },
       "burn": {
        "l": {
-        "abduct_deg": 6,
+        "abduct_deg": 12,
         "flex_deg": 10,
-        "hand_moved_mm": 46.1,
-        "contacts_left": 0
-       },
-       "r": {
-        "abduct_deg": 6,
-        "flex_deg": -10,
-        "hand_moved_mm": 46.1,
-        "contacts_left": 0
-       }
-      },
-      "chase": {
-       "l": {
-        "abduct_deg": 24,
-        "flex_deg": 0,
-        "hand_moved_mm": 196.2,
+        "hand_moved_mm": 57.6,
         "contacts_left": 0
        },
        "r": {
         "abduct_deg": 12,
         "flex_deg": -10,
-        "hand_moved_mm": 128.1,
+        "hand_moved_mm": 57.6,
         "contacts_left": 0
        }
       }
@@ -3368,38 +3268,38 @@
       "stops": {
        "yaw_deg": [
         0.0,
-        155.79
+        154.58
        ],
        "slide_m": [
-        0.3165,
-        0.553
+        0.3187,
+        0.5573
        ]
       },
-      "reach_m": 0.553,
+      "reach_m": 0.557,
       "grip_local": [
-       0.438,
-       0.0359,
-       0.4849
+       0.4662,
+       0.082,
+       0.48
       ],
       "hinge_world": [
        0.2345,
-       0.034,
-       1.2095
+       0.0385,
+       1.2153
       ],
       "hinge_axis": [
-       -0.4411,
-       -0.0654,
-       -0.8951
+       -0.2508,
+       -0.0705,
+       -0.9655
       ],
-      "seat_from_palm_mm": 52.6,
+      "seat_from_palm_mm": 54.4,
       "grip_r_m": 0.018,
       "grip_axis_link": [
-       -0.18085,
-       0.40228,
-       -0.89748
+       -0.10765,
+       0.22649,
+       -0.96805
       ],
-      "swing_deg": 155.8,
-      "telescope_m": 0.236,
+      "swing_deg": 154.6,
+      "telescope_m": 0.239,
       "controls": {
        "yaw": "HCM_Link_1 rotation_euler.z (rad, about the skewed hinge axis), stowed 0",
        "slide": "HCM_Link_2 location.x (m)"
@@ -3915,6 +3815,14 @@
      "bone": "spine_03"
     },
     {
+     "name": "EVA_NEWCOMER_Brow_Trim",
+     "assembly": "HELMET",
+     "part_id": "WAYFARER_EVA_Y155/HELMET/SUIT_HELMET_VISOR",
+     "job": "brow edge trim: closes the joint between the brow structure and the helmet shell",
+     "show": "always",
+     "bone": "spine_03"
+    },
+    {
      "name": "EVA_NEWCOMER_Neck_Ring",
      "assembly": "PRESSURE",
      "part_id": "WAYFARER_EVA_Y155/PRESSURE/SUIT_PRESSURE_HARD_TORSO",
@@ -3942,7 +3850,7 @@
      "name": "SENS_Helmet_Light_P",
      "assembly": "HELMET",
      "part_id": "WAYFARER_EVA_Y155/HELMET/SUIT_HELMET_VISOR",
-     "job": "work light (flush lens in the brow recess)",
+     "job": "work light bar, flush in the brow",
      "show": "always",
      "bone": "spine_03"
     },
@@ -3950,7 +3858,7 @@
      "name": "SENS_Helmet_Cam_P",
      "assembly": "HELMET",
      "part_id": "WAYFARER_EVA_Y155/HELMET/SUIT_HELMET_VISOR",
-     "job": "helmet camera (stereo pair, flush)",
+     "job": "helmet camera (stereo pair, flush in the brow)",
      "show": "always",
      "bone": "spine_03"
     },
@@ -3966,7 +3874,7 @@
      "name": "SENS_Helmet_Light_S",
      "assembly": "HELMET",
      "part_id": "WAYFARER_EVA_Y155/HELMET/SUIT_HELMET_VISOR",
-     "job": "work light (flush lens in the brow recess)",
+     "job": "work light bar, flush in the brow",
      "show": "always",
      "bone": "spine_03"
     },
@@ -3974,7 +3882,7 @@
      "name": "SENS_Helmet_Cam_S",
      "assembly": "HELMET",
      "part_id": "WAYFARER_EVA_Y155/HELMET/SUIT_HELMET_VISOR",
-     "job": "helmet camera (stereo pair, flush)",
+     "job": "helmet camera (stereo pair, flush in the brow)",
      "show": "always",
      "bone": "spine_03"
     },
@@ -4043,134 +3951,6 @@
      "bone": ""
     },
     {
-     "name": "EVA_NEWCOMER_Restraint_Line_upperarm_l_0",
-     "assembly": "PROTECTION",
-     "part_id": "WAYFARER_EVA_Y155/PROTECTION/MMOD_OUTER_SHELL",
-     "job": "line of non-extension (restraint cord): keeps the limb length and volume constant in flexion",
-     "show": "always",
-     "bone": "upperarm_l"
-    },
-    {
-     "name": "EVA_NEWCOMER_Restraint_Line_upperarm_l_1",
-     "assembly": "PROTECTION",
-     "part_id": "WAYFARER_EVA_Y155/PROTECTION/MMOD_OUTER_SHELL",
-     "job": "line of non-extension (restraint cord): keeps the limb length and volume constant in flexion",
-     "show": "always",
-     "bone": "upperarm_l"
-    },
-    {
-     "name": "EVA_NEWCOMER_Restraint_Line_lowerarm_l_0",
-     "assembly": "PROTECTION",
-     "part_id": "WAYFARER_EVA_Y155/PROTECTION/MMOD_OUTER_SHELL",
-     "job": "line of non-extension (restraint cord): keeps the limb length and volume constant in flexion",
-     "show": "always",
-     "bone": "lowerarm_l"
-    },
-    {
-     "name": "EVA_NEWCOMER_Restraint_Line_lowerarm_l_1",
-     "assembly": "PROTECTION",
-     "part_id": "WAYFARER_EVA_Y155/PROTECTION/MMOD_OUTER_SHELL",
-     "job": "line of non-extension (restraint cord): keeps the limb length and volume constant in flexion",
-     "show": "always",
-     "bone": "lowerarm_l"
-    },
-    {
-     "name": "EVA_NEWCOMER_Restraint_Line_thigh_l_0",
-     "assembly": "PROTECTION",
-     "part_id": "WAYFARER_EVA_Y155/PROTECTION/MMOD_OUTER_SHELL",
-     "job": "line of non-extension (restraint cord): keeps the limb length and volume constant in flexion",
-     "show": "always",
-     "bone": "thigh_l"
-    },
-    {
-     "name": "EVA_NEWCOMER_Restraint_Line_thigh_l_1",
-     "assembly": "PROTECTION",
-     "part_id": "WAYFARER_EVA_Y155/PROTECTION/MMOD_OUTER_SHELL",
-     "job": "line of non-extension (restraint cord): keeps the limb length and volume constant in flexion",
-     "show": "always",
-     "bone": "thigh_l"
-    },
-    {
-     "name": "EVA_NEWCOMER_Restraint_Line_calf_l_0",
-     "assembly": "PROTECTION",
-     "part_id": "WAYFARER_EVA_Y155/PROTECTION/MMOD_OUTER_SHELL",
-     "job": "line of non-extension (restraint cord): keeps the limb length and volume constant in flexion",
-     "show": "always",
-     "bone": "calf_l"
-    },
-    {
-     "name": "EVA_NEWCOMER_Restraint_Line_calf_l_1",
-     "assembly": "PROTECTION",
-     "part_id": "WAYFARER_EVA_Y155/PROTECTION/MMOD_OUTER_SHELL",
-     "job": "line of non-extension (restraint cord): keeps the limb length and volume constant in flexion",
-     "show": "always",
-     "bone": "calf_l"
-    },
-    {
-     "name": "EVA_NEWCOMER_Restraint_Line_upperarm_r_0",
-     "assembly": "PROTECTION",
-     "part_id": "WAYFARER_EVA_Y155/PROTECTION/MMOD_OUTER_SHELL",
-     "job": "line of non-extension (restraint cord): keeps the limb length and volume constant in flexion",
-     "show": "always",
-     "bone": "upperarm_r"
-    },
-    {
-     "name": "EVA_NEWCOMER_Restraint_Line_upperarm_r_1",
-     "assembly": "PROTECTION",
-     "part_id": "WAYFARER_EVA_Y155/PROTECTION/MMOD_OUTER_SHELL",
-     "job": "line of non-extension (restraint cord): keeps the limb length and volume constant in flexion",
-     "show": "always",
-     "bone": "upperarm_r"
-    },
-    {
-     "name": "EVA_NEWCOMER_Restraint_Line_lowerarm_r_0",
-     "assembly": "PROTECTION",
-     "part_id": "WAYFARER_EVA_Y155/PROTECTION/MMOD_OUTER_SHELL",
-     "job": "line of non-extension (restraint cord): keeps the limb length and volume constant in flexion",
-     "show": "always",
-     "bone": "lowerarm_r"
-    },
-    {
-     "name": "EVA_NEWCOMER_Restraint_Line_lowerarm_r_1",
-     "assembly": "PROTECTION",
-     "part_id": "WAYFARER_EVA_Y155/PROTECTION/MMOD_OUTER_SHELL",
-     "job": "line of non-extension (restraint cord): keeps the limb length and volume constant in flexion",
-     "show": "always",
-     "bone": "lowerarm_r"
-    },
-    {
-     "name": "EVA_NEWCOMER_Restraint_Line_thigh_r_0",
-     "assembly": "PROTECTION",
-     "part_id": "WAYFARER_EVA_Y155/PROTECTION/MMOD_OUTER_SHELL",
-     "job": "line of non-extension (restraint cord): keeps the limb length and volume constant in flexion",
-     "show": "always",
-     "bone": "thigh_r"
-    },
-    {
-     "name": "EVA_NEWCOMER_Restraint_Line_thigh_r_1",
-     "assembly": "PROTECTION",
-     "part_id": "WAYFARER_EVA_Y155/PROTECTION/MMOD_OUTER_SHELL",
-     "job": "line of non-extension (restraint cord): keeps the limb length and volume constant in flexion",
-     "show": "always",
-     "bone": "thigh_r"
-    },
-    {
-     "name": "EVA_NEWCOMER_Restraint_Line_calf_r_0",
-     "assembly": "PROTECTION",
-     "part_id": "WAYFARER_EVA_Y155/PROTECTION/MMOD_OUTER_SHELL",
-     "job": "line of non-extension (restraint cord): keeps the limb length and volume constant in flexion",
-     "show": "always",
-     "bone": "calf_r"
-    },
-    {
-     "name": "EVA_NEWCOMER_Restraint_Line_calf_r_1",
-     "assembly": "PROTECTION",
-     "part_id": "WAYFARER_EVA_Y155/PROTECTION/MMOD_OUTER_SHELL",
-     "job": "line of non-extension (restraint cord): keeps the limb length and volume constant in flexion",
-     "show": "always",
-     "bone": "calf_r"
-    },
-    {
      "name": "EVA_NEWCOMER_Scye_Housing_l",
      "assembly": "PRESSURE",
      "part_id": "WAYFARER_EVA_Y155/PRESSURE/SUIT_PRESSURE_HARD_TORSO",
@@ -4198,15 +3978,7 @@
      "name": "EVA_NEWCOMER_Upperarm_Bearing_l",
      "assembly": "JOINTS",
      "part_id": "WAYFARER_EVA_Y155/JOINTS/SUIT_JOINTS",
-     "job": "upper-arm bearing (humeral rotation)",
-     "show": "always",
-     "bone": "upperarm_l"
-    },
-    {
-     "name": "EVA_NEWCOMER_Upperarm_Bearing_l_Sleeve",
-     "assembly": "JOINTS",
-     "part_id": "WAYFARER_EVA_Y155/JOINTS/SUIT_JOINTS",
-     "job": "restraint attachment sleeve",
+     "job": "upper-arm bearing (humeral rotation), low-profile band",
      "show": "always",
      "bone": "upperarm_l"
     },
@@ -4219,18 +3991,10 @@
      "bone": "lowerarm_l"
     },
     {
-     "name": "EVA_NEWCOMER_Wrist_Disconnect_l_Sleeve",
-     "assembly": "JOINTS",
-     "part_id": "WAYFARER_EVA_Y155/JOINTS/SUIT_GLOVES",
-     "job": "restraint attachment sleeve",
-     "show": "always",
-     "bone": "lowerarm_l"
-    },
-    {
      "name": "EVA_NEWCOMER_Gauntlet_l",
      "assembly": "JOINTS",
      "part_id": "WAYFARER_EVA_Y155/JOINTS/SUIT_GLOVES",
-     "job": "gauntlet cuff: thermal / MMOD cover over the wrist disconnect",
+     "job": "gauntlet cuff: thermal / MMOD cover over the wrist seal",
      "show": "always",
      "bone": "lowerarm_l"
     },
@@ -4243,66 +4007,18 @@
      "bone": "calf_l"
     },
     {
-     "name": "EVA_NEWCOMER_Ankle_Bearing_l_Sleeve",
-     "assembly": "JOINTS",
-     "part_id": "WAYFARER_EVA_Y155/JOINTS/SUIT_JOINTS",
-     "job": "restraint attachment sleeve",
-     "show": "always",
-     "bone": "calf_l"
-    },
-    {
-     "name": "EVA_NEWCOMER_Knee_Cap_l",
-     "assembly": "PROTECTION",
-     "part_id": "WAYFARER_EVA_Y155/PROTECTION/MMOD_OUTER_SHELL",
-     "job": "knee cap: kneeling and restraint contact",
-     "show": "always",
-     "bone": "calf_l"
-    },
-    {
-     "name": "EVA_NEWCOMER_Shin_Guard_l",
-     "assembly": "PROTECTION",
-     "part_id": "WAYFARER_EVA_Y155/PROTECTION/MMOD_OUTER_SHELL",
-     "job": "shin guard: MMOD and abrasion",
-     "show": "always",
-     "bone": "calf_l"
-    },
-    {
-     "name": "EVA_NEWCOMER_Elbow_Cap_l",
-     "assembly": "PROTECTION",
-     "part_id": "WAYFARER_EVA_Y155/PROTECTION/MMOD_OUTER_SHELL",
-     "job": "elbow cap",
-     "show": "always",
-     "bone": "lowerarm_l"
-    },
-    {
-     "name": "EVA_NEWCOMER_Arm_Band_l",
-     "assembly": "MARKINGS",
-     "part_id": "WAYFARER_EVA_Y155/MARKINGS/SAFETY_MARKINGS",
-     "job": "identification band (role colour)",
-     "show": "always",
-     "bone": "upperarm_l"
-    },
-    {
      "name": "EVA_NEWCOMER_Boot_Shell_l",
      "assembly": "JOINTS",
      "part_id": "WAYFARER_EVA_Y155/JOINTS/SUIT_BOOTS",
-     "job": "integrated boot: rigid heel counter and arch, sole band, heel fitting",
+     "job": "integrated boot: composite heel counter, arch and toe cap over the foot bladder, flat sole; flexes at ankle and ball",
      "show": "always",
-     "bone": "foot_l"
-    },
-    {
-     "name": "EVA_NEWCOMER_Boot_Toe_l",
-     "assembly": "JOINTS",
-     "part_id": "WAYFARER_EVA_Y155/JOINTS/SUIT_BOOTS",
-     "job": "boot toe section: flexes at the ball joint; toe hook for foot restraints",
-     "show": "always",
-     "bone": "ball_l"
+     "bone": ""
     },
     {
      "name": "EVA_NEWCOMER_Toe_Hook_l",
      "assembly": "JOINTS",
      "part_id": "WAYFARER_EVA_Y155/JOINTS/SUIT_BOOTS",
-     "job": "toe hook bar (foot restraint)",
+     "job": "toe hook bail (foot restraint)",
      "show": "always",
      "bone": "ball_l"
     },
@@ -4326,15 +4042,7 @@
      "name": "EVA_NEWCOMER_Upperarm_Bearing_r",
      "assembly": "JOINTS",
      "part_id": "WAYFARER_EVA_Y155/JOINTS/SUIT_JOINTS",
-     "job": "upper-arm bearing (humeral rotation)",
-     "show": "always",
-     "bone": "upperarm_r"
-    },
-    {
-     "name": "EVA_NEWCOMER_Upperarm_Bearing_r_Sleeve",
-     "assembly": "JOINTS",
-     "part_id": "WAYFARER_EVA_Y155/JOINTS/SUIT_JOINTS",
-     "job": "restraint attachment sleeve",
+     "job": "upper-arm bearing (humeral rotation), low-profile band",
      "show": "always",
      "bone": "upperarm_r"
     },
@@ -4347,18 +4055,10 @@
      "bone": "lowerarm_r"
     },
     {
-     "name": "EVA_NEWCOMER_Wrist_Disconnect_r_Sleeve",
-     "assembly": "JOINTS",
-     "part_id": "WAYFARER_EVA_Y155/JOINTS/SUIT_GLOVES",
-     "job": "restraint attachment sleeve",
-     "show": "always",
-     "bone": "lowerarm_r"
-    },
-    {
      "name": "EVA_NEWCOMER_Gauntlet_r",
      "assembly": "JOINTS",
      "part_id": "WAYFARER_EVA_Y155/JOINTS/SUIT_GLOVES",
-     "job": "gauntlet cuff: thermal / MMOD cover over the wrist disconnect",
+     "job": "gauntlet cuff: thermal / MMOD cover over the wrist seal",
      "show": "always",
      "bone": "lowerarm_r"
     },
@@ -4371,66 +4071,18 @@
      "bone": "calf_r"
     },
     {
-     "name": "EVA_NEWCOMER_Ankle_Bearing_r_Sleeve",
-     "assembly": "JOINTS",
-     "part_id": "WAYFARER_EVA_Y155/JOINTS/SUIT_JOINTS",
-     "job": "restraint attachment sleeve",
-     "show": "always",
-     "bone": "calf_r"
-    },
-    {
-     "name": "EVA_NEWCOMER_Knee_Cap_r",
-     "assembly": "PROTECTION",
-     "part_id": "WAYFARER_EVA_Y155/PROTECTION/MMOD_OUTER_SHELL",
-     "job": "knee cap: kneeling and restraint contact",
-     "show": "always",
-     "bone": "calf_r"
-    },
-    {
-     "name": "EVA_NEWCOMER_Shin_Guard_r",
-     "assembly": "PROTECTION",
-     "part_id": "WAYFARER_EVA_Y155/PROTECTION/MMOD_OUTER_SHELL",
-     "job": "shin guard: MMOD and abrasion",
-     "show": "always",
-     "bone": "calf_r"
-    },
-    {
-     "name": "EVA_NEWCOMER_Elbow_Cap_r",
-     "assembly": "PROTECTION",
-     "part_id": "WAYFARER_EVA_Y155/PROTECTION/MMOD_OUTER_SHELL",
-     "job": "elbow cap",
-     "show": "always",
-     "bone": "lowerarm_r"
-    },
-    {
-     "name": "EVA_NEWCOMER_Arm_Band_r",
-     "assembly": "MARKINGS",
-     "part_id": "WAYFARER_EVA_Y155/MARKINGS/SAFETY_MARKINGS",
-     "job": "identification band (role colour)",
-     "show": "always",
-     "bone": "upperarm_r"
-    },
-    {
      "name": "EVA_NEWCOMER_Boot_Shell_r",
      "assembly": "JOINTS",
      "part_id": "WAYFARER_EVA_Y155/JOINTS/SUIT_BOOTS",
-     "job": "integrated boot: rigid heel counter and arch, sole band, heel fitting",
+     "job": "integrated boot: composite heel counter, arch and toe cap over the foot bladder, flat sole; flexes at ankle and ball",
      "show": "always",
-     "bone": "foot_r"
-    },
-    {
-     "name": "EVA_NEWCOMER_Boot_Toe_r",
-     "assembly": "JOINTS",
-     "part_id": "WAYFARER_EVA_Y155/JOINTS/SUIT_BOOTS",
-     "job": "boot toe section: flexes at the ball joint; toe hook for foot restraints",
-     "show": "always",
-     "bone": "ball_r"
+     "bone": ""
     },
     {
      "name": "EVA_NEWCOMER_Toe_Hook_r",
      "assembly": "JOINTS",
      "part_id": "WAYFARER_EVA_Y155/JOINTS/SUIT_BOOTS",
-     "job": "toe hook bar (foot restraint)",
+     "job": "toe hook bail (foot restraint)",
      "show": "always",
      "bone": "ball_r"
     },
@@ -5059,6 +4711,70 @@
      "bone": "spine_03"
     },
     {
+     "name": "LS_NEWCOMER_Service_Seam_P",
+     "assembly": "PLSS",
+     "part_id": "WAYFARER_EVA_Y155/PLSS/PLSS_PRIMARY",
+     "job": "service panel seam: O2 and CO2 bed on one side, battery and avionics on the other",
+     "show": "always",
+     "bone": "spine_03"
+    },
+    {
+     "name": "LS_NEWCOMER_Service_Seam_S",
+     "assembly": "PLSS",
+     "part_id": "WAYFARER_EVA_Y155/PLSS/PLSS_PRIMARY",
+     "job": "service panel seam: O2 and CO2 bed on one side, battery and avionics on the other",
+     "show": "always",
+     "bone": "spine_03"
+    },
+    {
+     "name": "LS_NEWCOMER_Evaporator_Vent_0",
+     "assembly": "PLSS",
+     "part_id": "WAYFARER_EVA_Y155/PLSS/PLSS_PRIMARY",
+     "job": "membrane evaporator vapour vent: the suit rejects its heat as water vapour here (rate OPEN)",
+     "show": "always",
+     "bone": "spine_03"
+    },
+    {
+     "name": "LS_NEWCOMER_Evaporator_Vent_1",
+     "assembly": "PLSS",
+     "part_id": "WAYFARER_EVA_Y155/PLSS/PLSS_PRIMARY",
+     "job": "membrane evaporator vapour vent: the suit rejects its heat as water vapour here (rate OPEN)",
+     "show": "always",
+     "bone": "spine_03"
+    },
+    {
+     "name": "LS_NEWCOMER_Evaporator_Vent_2",
+     "assembly": "PLSS",
+     "part_id": "WAYFARER_EVA_Y155/PLSS/PLSS_PRIMARY",
+     "job": "membrane evaporator vapour vent: the suit rejects its heat as water vapour here (rate OPEN)",
+     "show": "always",
+     "bone": "spine_03"
+    },
+    {
+     "name": "LS_NEWCOMER_Evaporator_Vent_3",
+     "assembly": "PLSS",
+     "part_id": "WAYFARER_EVA_Y155/PLSS/PLSS_PRIMARY",
+     "job": "membrane evaporator vapour vent: the suit rejects its heat as water vapour here (rate OPEN)",
+     "show": "always",
+     "bone": "spine_03"
+    },
+    {
+     "name": "LS_NEWCOMER_Evaporator_Vent_4",
+     "assembly": "PLSS",
+     "part_id": "WAYFARER_EVA_Y155/PLSS/PLSS_PRIMARY",
+     "job": "membrane evaporator vapour vent: the suit rejects its heat as water vapour here (rate OPEN)",
+     "show": "always",
+     "bone": "spine_03"
+    },
+    {
+     "name": "LS_NEWCOMER_Evaporator_Vent_5",
+     "assembly": "PLSS",
+     "part_id": "WAYFARER_EVA_Y155/PLSS/PLSS_PRIMARY",
+     "job": "membrane evaporator vapour vent: the suit rejects its heat as water vapour here (rate OPEN)",
+     "show": "always",
+     "bone": "spine_03"
+    },
+    {
      "name": "N2_NEWCOMER_Reserve_Valve_Knob",
      "assembly": "PLSS",
      "part_id": "WAYFARER_EVA_Y155/PLSS/PLSS_PRIMARY",
@@ -5259,11 +4975,107 @@
      "bone": "spine_03"
     },
     {
-     "name": "CTRL_NEWCOMER_Chest_Display",
-     "assembly": "PLSS",
-     "part_id": "WAYFARER_EVA_Y155/PLSS/PLSS_PRIMARY",
-     "job": "chest display: suit and drone status, flush in the torso shell (read in the helmet mirror or by the buddy)",
-     "show": "always",
+     "name": "LS_NEWCOMER_LCVG_Tube_0",
+     "assembly": "COOLING",
+     "part_id": "WAYFARER_EVA_Y155/COOLING/LCVG_INNER",
+     "job": "cooling-garment water tube round the trunk (cutaway)",
+     "show": "cutaway",
+     "bone": "spine_03"
+    },
+    {
+     "name": "LS_NEWCOMER_LCVG_Tube_1",
+     "assembly": "COOLING",
+     "part_id": "WAYFARER_EVA_Y155/COOLING/LCVG_INNER",
+     "job": "cooling-garment water tube round the trunk (cutaway)",
+     "show": "cutaway",
+     "bone": "spine_03"
+    },
+    {
+     "name": "LS_NEWCOMER_LCVG_Tube_2",
+     "assembly": "COOLING",
+     "part_id": "WAYFARER_EVA_Y155/COOLING/LCVG_INNER",
+     "job": "cooling-garment water tube round the trunk (cutaway)",
+     "show": "cutaway",
+     "bone": "spine_03"
+    },
+    {
+     "name": "LS_NEWCOMER_LCVG_Tube_3",
+     "assembly": "COOLING",
+     "part_id": "WAYFARER_EVA_Y155/COOLING/LCVG_INNER",
+     "job": "cooling-garment water tube round the trunk (cutaway)",
+     "show": "cutaway",
+     "bone": "spine_03"
+    },
+    {
+     "name": "LS_NEWCOMER_LCVG_Tube_4",
+     "assembly": "COOLING",
+     "part_id": "WAYFARER_EVA_Y155/COOLING/LCVG_INNER",
+     "job": "cooling-garment water tube round the trunk (cutaway)",
+     "show": "cutaway",
+     "bone": "spine_03"
+    },
+    {
+     "name": "LS_NEWCOMER_LCVG_Tube_5",
+     "assembly": "COOLING",
+     "part_id": "WAYFARER_EVA_Y155/COOLING/LCVG_INNER",
+     "job": "cooling-garment water tube round the trunk (cutaway)",
+     "show": "cutaway",
+     "bone": "spine_03"
+    },
+    {
+     "name": "LS_NEWCOMER_LCVG_Tube_6",
+     "assembly": "COOLING",
+     "part_id": "WAYFARER_EVA_Y155/COOLING/LCVG_INNER",
+     "job": "cooling-garment water tube round the trunk (cutaway)",
+     "show": "cutaway",
+     "bone": "spine_03"
+    },
+    {
+     "name": "LS_NEWCOMER_LCVG_Tube_7",
+     "assembly": "COOLING",
+     "part_id": "WAYFARER_EVA_Y155/COOLING/LCVG_INNER",
+     "job": "cooling-garment water tube round the trunk (cutaway)",
+     "show": "cutaway",
+     "bone": "spine_03"
+    },
+    {
+     "name": "LS_NEWCOMER_LCVG_Tube_8",
+     "assembly": "COOLING",
+     "part_id": "WAYFARER_EVA_Y155/COOLING/LCVG_INNER",
+     "job": "cooling-garment water tube round the trunk (cutaway)",
+     "show": "cutaway",
+     "bone": "spine_03"
+    },
+    {
+     "name": "LS_NEWCOMER_LCVG_Supply_Riser",
+     "assembly": "COOLING",
+     "part_id": "WAYFARER_EVA_Y155/COOLING/LCVG_INNER",
+     "job": "cooling water supply riser on the garment (cutaway)",
+     "show": "cutaway",
+     "bone": "spine_03"
+    },
+    {
+     "name": "LS_NEWCOMER_LCVG_Supply_Line",
+     "assembly": "COOLING",
+     "part_id": "WAYFARER_EVA_Y155/COOLING/LCVG_INNER",
+     "job": "cooling water supply line through the hatch seal to the evaporator (cutaway)",
+     "show": "cutaway",
+     "bone": "spine_03"
+    },
+    {
+     "name": "LS_NEWCOMER_LCVG_Return_Riser",
+     "assembly": "COOLING",
+     "part_id": "WAYFARER_EVA_Y155/COOLING/LCVG_INNER",
+     "job": "cooling water return riser on the garment (cutaway)",
+     "show": "cutaway",
+     "bone": "spine_03"
+    },
+    {
+     "name": "LS_NEWCOMER_LCVG_Return_Line",
+     "assembly": "COOLING",
+     "part_id": "WAYFARER_EVA_Y155/COOLING/LCVG_INNER",
+     "job": "cooling water return line through the hatch seal to the evaporator (cutaway)",
+     "show": "cutaway",
      "bone": "spine_03"
     },
     {
@@ -5271,6 +5083,14 @@
      "assembly": "PROTECTION",
      "part_id": "WAYFARER_EVA_Y155/PROTECTION/MMOD_OUTER_SHELL",
      "job": "display bezel",
+     "show": "always",
+     "bone": "spine_03"
+    },
+    {
+     "name": "CTRL_NEWCOMER_Chest_Display",
+     "assembly": "PLSS",
+     "part_id": "WAYFARER_EVA_Y155/PLSS/PLSS_PRIMARY",
+     "job": "chest display: suit and drone status, flush in the torso shell (read in the helmet mirror or by the buddy)",
      "show": "always",
      "bone": "spine_03"
     },
@@ -5289,14 +5109,6 @@
      "job": "identification plate (role colour)",
      "show": "always",
      "bone": "spine_03"
-    },
-    {
-     "name": "EVA_NEWCOMER_Forearm_Drone_Control",
-     "assembly": "PLSS",
-     "part_id": "WAYFARER_EVA_Y155/PLSS/PLSS_PRIMARY",
-     "job": "forearm drone control: mode, gas status (drone and reserve), guarded DRONE RELEASE",
-     "show": "always",
-     "bone": "lowerarm_r"
     },
     {
      "name": "CTRL_NEWCOMER_Forearm_Display",
@@ -5337,14 +5149,6 @@
      "job": "drone command key (raised bar, operable in EVA gloves): mode / arms / return-and-dock",
      "show": "always",
      "bone": "lowerarm_r"
-    },
-    {
-     "name": "EVA_NEWCOMER_Forearm_Suit_Status",
-     "assembly": "PLSS",
-     "part_id": "WAYFARER_EVA_Y155/PLSS/PLSS_PRIMARY",
-     "job": "forearm suit status: pressure, O2, CO2, reserve N2, tether state",
-     "show": "always",
-     "bone": "lowerarm_l"
     },
     {
      "name": "CTRL_NEWCOMER_Forearm_Status_Display",
@@ -5571,7 +5375,7 @@
      "bone": ""
     },
     {
-     "name": "CHAR_NEWCOMER_Eyebrow001",
+     "name": "CHAR_NEWCOMER_Eyes",
      "assembly": "RIG",
      "part_id": "WAYFARER_EVA_Y155/RIG/SOCKETS",
      "job": "wearer eyes, brows and lashes inside the helmet",
@@ -5579,23 +5383,7 @@
      "bone": ""
     },
     {
-     "name": "CHAR_NEWCOMER_Eyelashes01",
-     "assembly": "RIG",
-     "part_id": "WAYFARER_EVA_Y155/RIG/SOCKETS",
-     "job": "wearer eyes, brows and lashes inside the helmet",
-     "show": "always",
-     "bone": ""
-    },
-    {
-     "name": "CHAR_NEWCOMER_High_Poly",
-     "assembly": "RIG",
-     "part_id": "WAYFARER_EVA_Y155/RIG/SOCKETS",
-     "job": "wearer eyes, brows and lashes inside the helmet",
-     "show": "always",
-     "bone": ""
-    },
-    {
-     "name": "CHAR_NEWCOMER_Body",
+     "name": "CHAR_NEWCOMER_Anatomy",
      "assembly": "RIG",
      "part_id": "WAYFARER_EVA_Y155/RIG/SOCKETS",
      "job": "full wearer body for the coverage check; not exported",
@@ -5652,82 +5440,61 @@
     }
    ],
    "stature_m": 1.6999,
-   "objects": 225,
+   "objects": 211,
    "vertices": {
     "EVA_NEWCOMER_PRESSURE_BLADDER": 9278,
-    "EVA_NEWCOMER_Torso_Shell": 2072,
+    "EVA_NEWCOMER_Torso_Shell": 2919,
     "EVA_NEWCOMER_Neck_Ring": 730,
     "EVA_NEWCOMER_Neck_Ring_Collar": 730,
-    "EVA_NEWCOMER_Cuirass_Edge_0": 568,
-    "EVA_NEWCOMER_Scye_Sleeve_l": 624,
-    "EVA_NEWCOMER_Scye_Sleeve_r": 624,
+    "EVA_NEWCOMER_Cuirass_Edge_0": 584,
+    "EVA_NEWCOMER_Scye_Sleeve_l": 1776,
+    "EVA_NEWCOMER_Scye_Sleeve_r": 1776,
     "EVA_NEWCOMER_Cuirass_Seal": 88,
     "EVA_NEWCOMER_Scye_Housing_l": 384,
     "EVA_NEWCOMER_Scye_Housing_r": 384,
-    "EVA_NEWCOMER_OUTER_LAYER": 7821,
-    "EVA_NEWCOMER_Restraint_Line_upperarm_l_0": 54,
-    "EVA_NEWCOMER_Restraint_Line_upperarm_l_1": 48,
-    "EVA_NEWCOMER_Restraint_Line_lowerarm_l_0": 108,
-    "EVA_NEWCOMER_Restraint_Line_lowerarm_l_1": 108,
-    "EVA_NEWCOMER_Restraint_Line_thigh_l_0": 96,
-    "EVA_NEWCOMER_Restraint_Line_thigh_l_1": 108,
-    "EVA_NEWCOMER_Restraint_Line_calf_l_0": 108,
-    "EVA_NEWCOMER_Restraint_Line_calf_l_1": 108,
-    "EVA_NEWCOMER_Restraint_Line_upperarm_r_0": 48,
-    "EVA_NEWCOMER_Restraint_Line_upperarm_r_1": 54,
-    "EVA_NEWCOMER_Restraint_Line_lowerarm_r_0": 108,
-    "EVA_NEWCOMER_Restraint_Line_lowerarm_r_1": 108,
-    "EVA_NEWCOMER_Restraint_Line_thigh_r_0": 108,
-    "EVA_NEWCOMER_Restraint_Line_thigh_r_1": 102,
-    "EVA_NEWCOMER_Restraint_Line_calf_r_0": 108,
-    "EVA_NEWCOMER_Restraint_Line_calf_r_1": 108,
-    "EVA_NEWCOMER_Knee_Cap_l": 266,
-    "EVA_NEWCOMER_Shin_Guard_l": 266,
-    "EVA_NEWCOMER_Elbow_Cap_l": 266,
-    "EVA_NEWCOMER_Knee_Cap_r": 266,
-    "EVA_NEWCOMER_Shin_Guard_r": 266,
-    "EVA_NEWCOMER_Elbow_Cap_r": 266,
-    "CTRL_NEWCOMER_Chest_Bezel": 8,
+    "EVA_NEWCOMER_OUTER_LAYER": 15829,
+    "CTRL_NEWCOMER_Chest_Bezel": 135,
     "EVA_NEWCOMER_Scye_Bearing_l": 480,
-    "EVA_NEWCOMER_Upperarm_Bearing_l": 480,
-    "EVA_NEWCOMER_Upperarm_Bearing_l_Sleeve": 64,
-    "EVA_NEWCOMER_Wrist_Disconnect_l": 480,
-    "EVA_NEWCOMER_Wrist_Disconnect_l_Sleeve": 64,
-    "EVA_NEWCOMER_Gauntlet_l": 48,
-    "EVA_NEWCOMER_Ankle_Bearing_l": 480,
-    "EVA_NEWCOMER_Ankle_Bearing_l_Sleeve": 64,
-    "EVA_NEWCOMER_Boot_Shell_l": 120,
-    "EVA_NEWCOMER_Boot_Toe_l": 140,
-    "EVA_NEWCOMER_Toe_Hook_l": 24,
+    "EVA_NEWCOMER_Upperarm_Bearing_l": 160,
+    "EVA_NEWCOMER_Wrist_Disconnect_l": 160,
+    "EVA_NEWCOMER_Gauntlet_l": 160,
+    "EVA_NEWCOMER_Ankle_Bearing_l": 160,
+    "EVA_NEWCOMER_Boot_Shell_l": 1438,
+    "EVA_NEWCOMER_Toe_Hook_l": 32,
     "EVA_NEWCOMER_Heel_Fitting_l": 8,
     "EVA_NEWCOMER_Scye_Bearing_r": 480,
-    "EVA_NEWCOMER_Upperarm_Bearing_r": 480,
-    "EVA_NEWCOMER_Upperarm_Bearing_r_Sleeve": 64,
-    "EVA_NEWCOMER_Wrist_Disconnect_r": 480,
-    "EVA_NEWCOMER_Wrist_Disconnect_r_Sleeve": 64,
-    "EVA_NEWCOMER_Gauntlet_r": 48,
-    "EVA_NEWCOMER_Ankle_Bearing_r": 480,
-    "EVA_NEWCOMER_Ankle_Bearing_r_Sleeve": 64,
-    "EVA_NEWCOMER_Boot_Shell_r": 120,
-    "EVA_NEWCOMER_Boot_Toe_r": 140,
-    "EVA_NEWCOMER_Toe_Hook_r": 24,
+    "EVA_NEWCOMER_Upperarm_Bearing_r": 160,
+    "EVA_NEWCOMER_Wrist_Disconnect_r": 160,
+    "EVA_NEWCOMER_Gauntlet_r": 160,
+    "EVA_NEWCOMER_Ankle_Bearing_r": 160,
+    "EVA_NEWCOMER_Boot_Shell_r": 1447,
+    "EVA_NEWCOMER_Toe_Hook_r": 32,
     "EVA_NEWCOMER_Heel_Fitting_r": 8,
-    "EVA_NEWCOMER_Helmet_Shell": 969,
-    "EVA_NEWCOMER_Visor": 376,
-    "EVA_NEWCOMER_Helmet_Brow": 38,
-    "EVA_NEWCOMER_Visor_Frame": 990,
-    "SENS_Helmet_Light_P": 48,
-    "SENS_Helmet_Cam_P": 40,
+    "EVA_NEWCOMER_Helmet_Shell": 990,
+    "EVA_NEWCOMER_Visor": 388,
+    "EVA_NEWCOMER_Helmet_Brow": 108,
+    "EVA_NEWCOMER_Visor_Frame": 968,
+    "EVA_NEWCOMER_Brow_Trim": 888,
+    "SENS_Helmet_Light_P": 66,
+    "SENS_Helmet_Cam_P": 66,
     "SENS_Helmet_Status_P": 8,
-    "SENS_Helmet_Light_S": 48,
-    "SENS_Helmet_Cam_S": 40,
+    "SENS_Helmet_Light_S": 66,
+    "SENS_Helmet_Cam_S": 66,
     "SENS_Helmet_Status_S": 8,
-    "EVA_NEWCOMER_Helmet_Crest": 340,
-    "SENS_Helmet_Crest_Cam": 40,
-    "SENS_Helmet_Comms_Patch": 8,
-    "EVA_NEWCOMER_Sunshade_Retracted": 38,
+    "EVA_NEWCOMER_Helmet_Crest": 259,
+    "SENS_Helmet_Crest_Cam": 66,
+    "SENS_Helmet_Comms_Patch": 99,
+    "EVA_NEWCOMER_Sunshade_Retracted": 108,
     "LS_NEWCOMER_Module": 1573,
     "DOCK_NEWCOMER_Suit_Power_Receptacle": 8,
+    "LS_NEWCOMER_Service_Seam_P": 102,
+    "LS_NEWCOMER_Service_Seam_S": 102,
+    "LS_NEWCOMER_Evaporator_Vent_0": 8,
+    "LS_NEWCOMER_Evaporator_Vent_1": 8,
+    "LS_NEWCOMER_Evaporator_Vent_2": 8,
+    "LS_NEWCOMER_Evaporator_Vent_3": 8,
+    "LS_NEWCOMER_Evaporator_Vent_4": 8,
+    "LS_NEWCOMER_Evaporator_Vent_5": 8,
     "N2_NEWCOMER_Reserve_Valve_Knob": 40,
     "N2_NEWCOMER_Reserve_Gauge": 40,
     "LS_NEWCOMER_Hatch_Hinge_0": 32,
@@ -5743,14 +5510,12 @@
     "LS_NEWCOMER_INT_Battery_1kWh": 8,
     "LS_NEWCOMER_INT_Avionics_Radio": 8,
     "N2_NEWCOMER_INT_Reserve_COPV": 336,
-    "CTRL_NEWCOMER_Chest_Display": 8,
-    "EVA_NEWCOMER_Forearm_Drone_Control": 266,
-    "CTRL_NEWCOMER_Forearm_Display": 8,
+    "CTRL_NEWCOMER_Chest_Display": 135,
+    "CTRL_NEWCOMER_Forearm_Display": 81,
     "CTRL_NEWCOMER_Forearm_Drone_Key_0": 8,
     "CTRL_NEWCOMER_Forearm_Drone_Key_1": 8,
     "CTRL_NEWCOMER_Forearm_Drone_Key_2": 8,
-    "EVA_NEWCOMER_Forearm_Suit_Status": 266,
-    "CTRL_NEWCOMER_Forearm_Status_Display": 8,
+    "CTRL_NEWCOMER_Forearm_Status_Display": 81,
     "CTRL_NEWCOMER_Forearm_Emergency_Guard": 8,
     "EVA_NEWCOMER_PLSS_SCU_Port": 40,
     "EVA_NEWCOMER_PLSS_Cooling_Port": 40,
@@ -5758,6 +5523,19 @@
     "CTRL_NEWCOMER_HCM_Link_1": 80,
     "CTRL_NEWCOMER_HCM_Link_2": 220,
     "EVA_NEWCOMER_LCVG_INNER": 9278,
+    "LS_NEWCOMER_LCVG_Tube_0": 174,
+    "LS_NEWCOMER_LCVG_Tube_1": 174,
+    "LS_NEWCOMER_LCVG_Tube_2": 174,
+    "LS_NEWCOMER_LCVG_Tube_3": 174,
+    "LS_NEWCOMER_LCVG_Tube_4": 174,
+    "LS_NEWCOMER_LCVG_Tube_5": 174,
+    "LS_NEWCOMER_LCVG_Tube_6": 174,
+    "LS_NEWCOMER_LCVG_Tube_7": 150,
+    "LS_NEWCOMER_LCVG_Tube_8": 138,
+    "LS_NEWCOMER_LCVG_Supply_Riser": 72,
+    "LS_NEWCOMER_LCVG_Supply_Line": 24,
+    "LS_NEWCOMER_LCVG_Return_Riser": 72,
+    "LS_NEWCOMER_LCVG_Return_Line": 24,
     "TETHER_NEWCOMER_Hardpoint_P": 120,
     "TETHER_NEWCOMER_Hardpoint_S": 120,
     "CTRL_NEWCOMER_Forearm_Tether_Key": 8,
@@ -5770,17 +5548,13 @@
     "EVA_NEWCOMER_Tool_Scanner": 8,
     "EVA_NEWCOMER_Tool_Scanner_Lens": 32,
     "EVA_NEWCOMER_Tool_Lanyard_Ring": 96,
-    "EVA_NEWCOMER_Arm_Band_l": 240,
-    "EVA_NEWCOMER_Arm_Band_r": 240,
-    "N2_NEWCOMER_Reserve_Label": 1308,
-    "LS_NEWCOMER_Label": 4044,
-    "MARK_NEWCOMER_Suit_ShipName": 2904,
-    "MARK_NEWCOMER_Suit_ID_Plate": 8,
-    "MARK_NEWCOMER_Role": 2868,
-    "CHAR_NEWCOMER_Eyebrow001": 124,
-    "CHAR_NEWCOMER_Eyelashes01": 250,
-    "CHAR_NEWCOMER_High_Poly": 1064,
-    "CHAR_NEWCOMER_Body": 13380,
+    "N2_NEWCOMER_Reserve_Label": 540,
+    "LS_NEWCOMER_Label": 1452,
+    "MARK_NEWCOMER_Suit_ShipName": 1240,
+    "MARK_NEWCOMER_Suit_ID_Plate": 75,
+    "MARK_NEWCOMER_Role": 1236,
+    "CHAR_NEWCOMER_Eyes": 564,
+    "CHAR_NEWCOMER_Anatomy": 13380,
     "CHAR_NEWCOMER_Head": 4102,
     "DOCK_NEWCOMER_Suit_N2_Mark": 144,
     "THR_NEWCOMER_Suit_Cluster_UP": 280,

@@ -841,6 +841,11 @@ candidates of all nine classes are separate accessory assets (docs/ACCESSORIES.m
   PROVISIONAL life-support targets); the PROVISIONAL analyses (life-support budget, structure) need owner rows, FE and test before any
   canon; the plume model is an order-of-magnitude estimate (no reflection, plume interaction or contamination transport); a hot 350 W
   EVA ends on feedwater at 6.1 h; the docked-arm assistance stays a study; Brow Games rules (reserve floor, gates).
+  The suit's slimness rests on assumptions with no register entry yet (docs "What is assumed to be smaller than today"); the debris and
+  thermal protection of the 34 mm layer stack and the joint torques are not calculated. The airlock and SP-11 study reports
+  (`references/p1_eva_airlock.json`, `p1_eva_sp11.json`, `p1_eva_sp11_vehicle.json`) still describe the fitting at x 134.1 m; rerun on
+  the current ship (100.9 m) the chamber shell and outer neck cut keel arches, collar seams and the forward handrail, so they need a
+  ship-side decision before they are refreshed.
   **Done when:** the owner adopts or changes the numbers and the review items have owner-accepted analyses.
 
 - [ ] **EVA-OPS — EVA Operations (PROTOTYPE, docs/EVA_OPERATIONS.md).** Built and checked headless (44 checks incl. a scripted First

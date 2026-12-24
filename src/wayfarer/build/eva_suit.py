@@ -7,14 +7,16 @@ ASSET-01..15, RIG-02..04, ANIM-01..08, RUN-005..009).
 Per variant of data/eva_suit.toml the wearer's built character (assets/characters/WF_CHAR_HUMAN_<ID>.blend, `workflow.py characters`) is
 appended unchanged (rig, body, correctives, shared actions) and dressed into assets/characters/WF_EVA_<ID>.blend:
 
-- soft layers (cooling garment, bladder, patterned restraint + thermal/MMOD outer) are offset shells of the wearer's own body, smoothed and
-  skinned with its weights and corrective shape keys, so every existing action still drives them and the bladder stays continuous;
+- soft layers (cooling garment, bladder, patterned restraint + thermal/MMOD outer) are offset shells of the wearer's own body, rounded and
+  faired as a gas-pressurised suit is (build/eva_surface.py) and skinned with its weights and corrective shape keys, so every existing
+  action still drives them; the ribbed joints, plates and bands of the outer layer are sewn into its mesh and move with it;
 - the rigid rear-entry cuirass and the integral helmet are one loft from the waist to the crown (data/eva_suit.toml [form]): the cuirass
   opens in an arch over the flexible abdomen, the helmet is an asymmetric superellipsoid sized to the swept head plus clearance, with a
   wrap visor, brow and service crest; the head turns inside it;
 - the rear-entry life-support module is the hatch: it carries the dock channel the companion drone (build/eva_drone.py) keys into, four
   suit thruster clusters (16 x 8 N) on the N2 reserve, and the packaging layout of [module] as cut-away internals;
-- low-profile bearings, gauntlets, integrated boots, restraint lines, forearm drone and suit controls, chest display, tether reels;
+- low-profile bearings, gauntlets, one-piece boots that close the foot, webbing, forearm drone and suit controls, chest display, tether
+  reels, and the cooling lines from the garment to the evaporator as cut-away internals;
 - sockets (RIG-03/04) are bone-parented empties with stable ids, including SOCKET_DRONE_DOCK (the drone's docked frame); the 53-bone
   game_engine rig is not changed;
 - the EVA actions of eva_suit.py and the system poses (EVA_SYSTEM_POSES: ready, walk, reach, crouch, climb, free flight, drone deployed,
@@ -39,6 +41,7 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path[:0] = [str(ROOT/'src/wayfarer'), str(ROOT/'src/wayfarer/build'), str(ROOT/'src/wayfarer/components')]
 import characters as ch
 import eva_suit as es
+import eva_surface as surface
 import eva_system as ev
 import human_system as hs
 from common import OWNER, begin, save
@@ -54,6 +57,8 @@ THUMB = [f'thumb_{k:02d}' for k in (1, 2, 3)]
 B3 = 'spine_03'
 KEY = 'SUIT'           # the wearer key of the suit being built (main sets it per variant)
 _S = None              # the Part collector of the suit being built
+GLOVE_GREY = (.46, .46, .44)
+GRIP_DARK = (.045, .045, .05)
 POSE_SEG = 10          # EVA_SYSTEM_POSES: one pose every POSE_SEG frames
 
 def assembly_of(name, system):
@@ -239,81 +244,28 @@ def section(points, a, b, t0, t1, q=.80):
     return c, rs[min(len(rs)-1, int(q*len(rs)))]
 
 
-def radius_about(points, a, b, t0, t1, q=.80):
-    return section(points, a, b, t0, t1, q)[1]
-
-
 def outer_points(outer, dom, bones):
     return [v.co.copy() for v, d in zip(outer.data.vertices, dom) if d in bones]
 
 
 # ---------------------------------------------------------------------------------------------------------------------- finish
-def outer_zones(outer, rig, M, odom, pal, flex=None):
-    """Zones on the outer layer (no geometry moves, so every measured envelope stays): restrained touch-point wear where the suit meets
-    rails, restraints and the hull (knee and shin fronts, elbow backs, seat) as a soft per-vertex colour (`wf_zone`, exported as COLOR_0
-    and used by the outer textile only); rubber grip faces on the palm side of the glove and the fingertips."""
-    me = outer.data; me.materials.append(M['grip']); grip = len(me.materials)-1
-    gi = list(me.materials).index(M['glove'])
-    B = rig.data.bones; fwd = Vector((0, -1, 0))
+def outer_zones(outer, rig, M, odom, pal):
+    """Colour zones of the soft layer (`wf_zone`, a per-vertex colour exported as COLOR_0): the off-white textile, and on the gloves the
+    rubber grip of the palm side and the fingertips, soft-edged so no face steps show. No geometry moves."""
+    me = outer.data; B = rig.data.bones; group = {g.index: g.name for g in outer.vertex_groups}
     palm = {s: (B[f'index_01_{s}'].matrix_local.col[2].xyz+B[f'middle_01_{s}'].matrix_local.col[2].xyz).normalized() for s in 'lr'}  # +X flexion closes toward +Z
-    for poly in me.polygons:
-        if poly.material_index != gi:
-            continue
-        ds = [odom[v] for v in poly.vertices]; d = max(set(ds), key=ds.count); side = d[-1] if d[-2:-1] == '_' else ''
-        if d.endswith(('_03_l', '_03_r')) or (side in palm and poly.normal.dot(palm[side]) > .45):
-            poly.material_index = grip
-    patches = []
-    for s in 'lr':
-        ka, kb = bone(rig, f'calf_{s}'); ea, _ = bone(rig, f'lowerarm_{s}')
-        patches += [(ka, .12, fwd), (ka.lerp(kb, .42), .11, fwd), (ea, .075, Vector((0, 1, 0)))]
-    pa, _ = bone(rig, 'pelvis'); patches.append((pa+Vector((0, .08, -.07)), .12, Vector((0, 1, 0))))
-    step = lambda a, b, x: (lambda t: t*t*(3-2*t))(max(0.0, min(1.0, (x-a)/(b-a))))
-    shell, ab = Vector(pal['shell']), Vector((.50, .49, .46))     # restrained touch-point wear, soft-edged
-    jb = next(n for n in M['joint'].node_tree.nodes if n.type == 'BSDF_PRINCIPLED').inputs['Base Color'].default_value
-    joint = Vector(jb[:3])                                         # flex zones: the joint restraint colour, soft-edged
-    col = me.color_attributes.new('wf_zone', 'FLOAT_COLOR', 'POINT')
-    for i, (v, c) in enumerate(zip(me.vertices, col.data)):
-        w = max((step(r, r*.86, (v.co-p).length)*step(.10, .35, v.normal.dot(n)) for p, r, n in patches), default=0.0)
-        c.color = (*shell.lerp(ab, w).lerp(joint, flex[i] if flex else 0.0), 1.0)
-    nt = M['shell'].node_tree; bs = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED')
-    if not bs.inputs['Base Color'].is_linked:
-        vc = nt.nodes.new('ShaderNodeVertexColor'); vc.layer_name = 'wf_zone'; nt.links.new(vc.outputs['Color'], bs.inputs['Base Color'])
-
-
-def pad(S, key, nm, a, b, centre, r, face, arc, half, bone_, material, job, t=.004, assembly=('PROTECTION', 'MMOD_OUTER_SHELL')):
-    """A curved cover plate on a limb: a cylinder-shell segment about the bone a-b, centred on `centre`, outer radius r, `arc` degrees wide
-    about the direction `face` (projected off the axis), `half` long either side of centre, t thick, with rolled edges."""
-    ax = (b-a).normalized(); f = (face-ax*face.dot(ax)).normalized(); g = ax.cross(f); n, m = 18, 6; verts = []; faces = []
-    for rr in (r, r-t):
-        for j in range(m+1):
-            z = -half+2*half*j/m; shrink = 1.0-.25*abs(2*j/m-1)**4                 # the arc narrows toward the ends: a rounded plate
-            for i in range(n+1):
-                ang = math.radians(arc*shrink)*(i/n-.5); verts.append(centre+ax*z+(f*math.cos(ang)+g*math.sin(ang))*rr)
-    k = (n+1)*(m+1); q = lambda o, j, i: o+j*(n+1)+i
-    for j in range(m):
-        for i in range(n):
-            faces += [(q(0, j, i), q(0, j, i+1), q(0, j+1, i+1), q(0, j+1, i)), (q(k, j, i), q(k, j+1, i), q(k, j+1, i+1), q(k, j, i+1))]
-    for j in range(m):
-        faces += [(q(0, j, 0), q(0, j+1, 0), q(k, j+1, 0), q(k, j, 0)), (q(0, j, n), q(k, j, n), q(k, j+1, n), q(0, j+1, n))]
-    for i in range(n):
-        faces += [(q(0, 0, i), q(k, 0, i), q(k, 0, i+1), q(0, 0, i+1)), (q(0, m, i), q(0, m, i+1), q(k, m, i+1), q(k, m, i))]
-    o = S.put(new_mesh(f'EVA_{key}_{nm}', verts, faces, material), *assembly, job, bone=bone_)
-    o.color = SYSTEM['frame']; o['system'] = 'frame'
-    return o
-
-
-
-def label(S, key, text, centre, right, normal, size, material, assembly='MARKINGS', part='SAFETY_MARKINGS', job='', bone_=None):
-    """Flat lettering (Blender's built-in font) laid on a surface: `right` reads left to right, `normal` points out of the surface."""
-    cu = bpy.data.curves.new(f'EVA_{key}_Text', 'FONT'); cu.body = text; cu.size = size; cu.align_x = 'CENTER'; cu.align_y = 'CENTER'
-    cu.extrude = .0004
-    tmp = bpy.data.objects.new('tmp_text', cu); bpy.context.scene.collection.objects.link(tmp); bpy.context.view_layer.update()
-    me = bpy.data.meshes.new_from_object(tmp.evaluated_get(bpy.context.evaluated_depsgraph_get())); bpy.data.objects.remove(tmp); bpy.data.curves.remove(cu)
-    r = right.normalized(); n = normal.normalized(); u = n.cross(r)
-    me.transform(Matrix(((r.x, u.x, n.x, centre.x), (r.y, u.y, n.y, centre.y), (r.z, u.z, n.z, centre.z), (0, 0, 0, 1))))
-    me.materials.clear(); me.materials.append(material); o = bpy.data.objects.new(f'EVA_{key}_Label_{text[:12].replace(" ", "_")}', me)
-    bpy.context.scene.collection.objects.link(o)
-    return S.put(o, assembly, part, job or f'lettering "{text}" (ASSET-15; status PROTOTYPE until owner approval)', bone=bone_)
+    textile, glove, rubber = Vector(pal['shell']), Vector(GLOVE_GREY), Vector(GRIP_DARK)
+    colour = me.color_attributes.new('wf_zone', 'FLOAT_COLOR', 'POINT')
+    for v, d, c in zip(me.vertices, odom, colour.data):
+        shade = textile
+        if d in HAND_BONES:
+            tip = sum(g.weight for g in v.groups if group.get(g.group, '')[:-2].endswith('_03'))
+            shade = glove.lerp(rubber, max(smoothstep((tip-.35)/.4), smoothstep((v.normal.dot(palm[d[-1]])-.25)/.35)))
+        c.color = (*shade, 1.0)
+    for key in ('shell', 'glove'):
+        nt = M[key].node_tree; bs = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED')
+        if not bs.inputs['Base Color'].is_linked:
+            vc = nt.nodes.new('ShaderNodeVertexColor'); vc.layer_name = 'wf_zone'; nt.links.new(vc.outputs['Color'], bs.inputs['Base Color'])
 
 
 def runtime_head(body, unc, key, S):
@@ -358,10 +310,10 @@ def form(rig, body, M, data):
         layers[name] = put(o, 'suit', job, cutaway=cut)
     outer = layers['OUTER_LAYER']; odom = dominant(outer)
     # flex joints stand proud of the limb: the restraint folds into a convolute at the elbows, knees and the hip-crotch, so the outer
-    # layer there carries 6 mm (22 mm at the elbow) more than the plain offset (the soft layer otherwise thins under skinning in deep flexion)
-    pa_, _ = bone(rig, 'pelvis'); crotch_ = pa_+Vector((0, -.01, -.12)); prouds = [(crotch_, .09, .006)]
+    # layer there carries P['joint_proud_m'] more than the plain offset (the soft layer otherwise thins under skinning in deep flexion)
+    PR = P['joint_proud_m']; pa_, _ = bone(rig, 'pelvis'); crotch_ = pa_+Vector((0, -.01, -.12)); prouds = [(crotch_, .09, PR['crotch'])]
     for s_ in 'lr':
-        prouds += [(bone(rig, f'lowerarm_{s_}')[0], .11, .022), (bone(rig, f'calf_{s_}')[0], .08, .006)]
+        prouds += [(bone(rig, f'lowerarm_{s_}')[0], .11, PR['elbow']), (bone(rig, f'calf_{s_}')[0], .08, PR['knee'])]
     bm_ = bmesh.new(); bm_.from_mesh(outer.data); bm_.normal_update(); shp = list(bm_.verts.layers.shape.values())
     for v in bm_.verts:
         w = max(((1.0-smoothstep(min(1.0, (v.co-c_).length/r_)))*h_ for c_, r_, h_ in prouds), default=0.0)
@@ -370,17 +322,10 @@ def form(rig, body, M, data):
             for L in shp:
                 v[L] = v[L]+d_
     bm_.to_mesh(outer.data); bm_.free(); outer.data.update()
-    # flexible joint zones: the dark restraint panels at elbow, knee, hip-crotch and armpit where the patterned restraint folds
     W = lambda b: bone(rig, b)
-    # every flex zone is a band across its joint axis (elbow, knee, armpit, hip), not a patch: the restraint folds there. The zones are
-    # a smooth per-vertex weight (8 mm soft edge, written into the outer layer's colour) instead of whole faces, so no edge steps
-    bands = []
-    for s in 'lr':
-        for parent_, child, lo, hi in (('upperarm', 'lowerarm', -.040, .045), ('thigh', 'calf', -.050, .050)):
-            a_, b_ = W(f'{child}_{s}'); bands.append(({f'{parent_}_{s}', f'{child}_{s}'}, a_, (b_-a_).normalized(), lo, hi))
-        a_, b_ = W(f'upperarm_{s}'); bands.append(({f'upperarm_{s}'}, a_, (b_-a_).normalized(), .055, .125))
-        a_, b_ = W(f'thigh_{s}'); bands.append(({f'thigh_{s}'}, a_, (b_-a_).normalized(), .030, .095))
-    pa, _ = W('pelvis'); crotch = pa+Vector((0, -.01, -.12))
+    pa, _ = W('pelvis'); hip_at = pa+Vector((0, 0, -.09))
+    surface.relax_region(outer, body, lambda p: 1.0-smoothstep(max(0.0, (p-hip_at).length-.16)/.12), 60, P['hip_least_m'])
+    limbs = pressurised_limbs(rig, outer)
     pts = lambda bones: outer_points(outer, odom, bones)
     # ---- the rigid torso + integral helmet: one lofted surface from the waist seal to the helmet crown
     s2, _ = W('spine_02'); ua, _ = W('upperarm_l'); torso = pts({'spine_01', 'spine_02', 'spine_03', 'clavicle_l', 'clavicle_r', 'neck_01'})
@@ -403,13 +348,14 @@ def form(rig, body, M, data):
         a_, b_ = W(f'upperarm_{s}'); L_ = (b_-a_).length; dn, fw = (math.radians(x_) for x_ in P['scye_axis_deg'])
         n_ = Vector(((1 if s == 'l' else -1)*math.cos(dn)*math.cos(fw), -math.cos(dn)*math.sin(fw), -math.sin(dn)))
         b_ = a_+n_*L_; cc, rr = section(pts({f'upperarm_{s}'}), a_, b_, .10, .18, .6); scye[s] = (a_, b_, cc, rr)
-    tz = lin(z0, zs, 13); A = []; BF = []; BB = []; YC = []
+    tz = lin(z0, zs, 19); A = []; BF = []; BB = []; YC = []
     for kz, z in enumerate(tz):
         band = [p for p in torso_w if abs(p.z-z) < .016] or torso
-        mk = m*(.25+.75*smoothstep(kz/3))                            # the shell closes onto the soft lower torso: no skirt at the waist
+        mk = m*(.25+.75*smoothstep(kz/4))                            # the shell closes onto the soft lower torso: no skirt at the waist
         xs = max(abs(p.x) for p in band); ys = [p.y for p in band]; yc = (max(ys)+min(ys))/2
         A.append(xs+mk); BF.append(yc-min(ys)+mk); BB.append(max(ys)-yc+mk); YC.append(yc)
-    A, BF, BB, YC = (smooth3(smooth3(l)) for l in (A, BF, BB, YC))
+    for _ in range(4):
+        YC = smooth3(YC)
     # helmet: a superellipsoid sized to the head's motion envelope plus clearance (head pivots about the head bone's root)
     head_pts = [v.co.copy() for v, u in zip(body.data.vertices, in_groups(body, unc)) if u]
     hp, _ = W('head'); sweep = []
@@ -433,8 +379,8 @@ def form(rig, body, M, data):
     t_hb = P['helmet_base_t']; z_hb = hc.z+t_hb*ax[2]; s_hb = (1-abs(t_hb)**n)**(1/n)
     hb = (ax[0]*s_hb, ax[1]*s_hb, ax[3]*s_hb, hc.y)
     rings = [(z, a, bf, bb, yc, P['hut_exponent']) for z, a, bf, bb, yc in zip(tz, A, BF, BB, YC)]
-    for q in range(1, 7):                                            # shoulder yoke: torso section to the helmet base
-        t = q/7; s = smoothstep(t); z = zs+(z_hb-zs)*t
+    for q in range(1, 13):                                           # shoulder yoke: torso section to the helmet base
+        t = q/13; s = smoothstep(t); z = zs+(z_hb-zs)*t
         rings.append((z, A[-1]+(hb[0]-A[-1])*s, BF[-1]+(hb[1]-BF[-1])*s, BB[-1]+(hb[2]-BB[-1])*s, YC[-1]+(hb[3]-YC[-1])*s,
                       P['hut_exponent']+(n-P['hut_exponent'])*s))
     # containment: every torso / yoke section is grown until the soft layer's trunk points in its band (arm roots excepted) lie inside it
@@ -443,15 +389,17 @@ def form(rig, body, M, data):
     for s in 'lr':                                                   # the shoulder top inboard of the bearing plane (above its centre)
         a_, b_, cc, rr = scye[s]; n_ = (b_-a_).normalized()
         trunk += [p for p in pts({f'upperarm_{s}', f'clavicle_{s}'}) if (p-cc).dot(n_) < -.012 and p.z > cc.z]
-    for k_, (z, a, bf, bb, yc, ex) in enumerate(rings):
-        band = [p for p in trunk if abs(p.z-z) < .012]
-        grow = 1.0
-        for p in band:
-            b_ = bb if p.y > yc else bf
-            f_ = ((abs(p.x)+.006)/a)**ex+((abs(p.y-yc)+.006)/b_)**ex
-            grow = max(grow, f_**(1/ex))
-        if grow > 1.0:
-            rings[k_] = (z, a*grow, bf*grow, bb*grow, yc, ex)
+    grow = []
+    for z, a, bf, bb, yc, ex in rings:
+        g = 1.0
+        for p in trunk:
+            if abs(p.z-z) < .012:
+                g = max(g, (((abs(p.x)+.006)/a)**ex+((abs(p.y-yc)+.006)/(bb if p.y > yc else bf))**ex)**(1/ex))
+        grow.append(g)
+    # one fair loft from the waist over the shoulders to the neck ring: no waves in the shell and no ledge at the shoulder
+    heights = [r_[0] for r_ in rings]+[z_hb]
+    spans = [surface.shoulder_profile(heights, [r_[c_]*g for r_, g in zip(rings, grow)]+[hb[c_-1]], .045)[:-1] for c_ in (1, 2, 3)]
+    rings = [(r_[0], a, bf, bb, r_[4], r_[5]) for r_, a, bf, bb in zip(rings, *spans)]
     k_hb = len(rings)
     phis = lin(math.asin(t_hb), math.radians(88.0), 20)
     for ph in phis:
@@ -463,7 +411,10 @@ def form(rig, body, M, data):
     def in_visor(az, el):
         h_ = VZ['el_half_deg']*(1-.22*(az/VZ['az_max_deg'])**2)
         return (abs(az)/VZ['az_max_deg'])**VZ['power']+(abs(el-el_ctr(az))/h_)**VZ['power']
-    brow_w = lambda az: .55-.35*(abs(az)/78)
+    BR = P['brow']; brow_w = lambda az: BR['depth']*max(0.0, 1-(az/BR['az_max_deg'])**2)
+    def window_edge(az, widen=0.0):                                  # elevation of the visor's upper edge; widen = 1: the brow's upper edge
+        h_ = VZ['el_half_deg']*(1-.22*(az/VZ['az_max_deg'])**2)
+        return el_ctr(az)+h_*max(0.0, 1+widen*brow_w(az)-(abs(az)/VZ['az_max_deg'])**VZ['power'])**(1/VZ['power'])
     # cuirass: the rigid torso opens over the abdomen in an arch (sternum to the lower ribs); sides and back stay rigid for the hatch
     s3, _ = W('spine_03'); z_arch_top = s3.z+P['cuirass_arch']['z_top_rel_spine03']; arch_half = P['cuirass_arch']['half_angle_deg']
     def below_arch(p):
@@ -489,34 +440,29 @@ def form(rig, body, M, data):
             if r_ < k_hb:
                 kind.append('cut' if below_arch(cent) else 'hut')
             else:
-                az, el = cls(cent)
-                vz = in_visor(az, el)
-                kind.append('visor' if vz < 1.0 else ('brow' if abs(az) < 78 and el > el_ctr(az) and vz < 1.0+brow_w(az) else 'helmet'))
+                kind.append('helmet')
     last = len(rings)-1
     for i in range(N):
         faces.append((last*N+i, last*N+(i+1) % N, len(verts)-1)); kind.append('helmet')
-    # the visor and brow outlines are analytic curves in (azimuth, elevation): move every grid vertex on a visor or brow boundary onto its
-    # curve (Newton steps in the parameter plane, then back onto the superellipsoid), so the window edge is smooth instead of stepped
+    # the visor and brow outlines are analytic curves in (azimuth, elevation): the loft is cut along them, so the window edge is one clean line
     def surf(az, el):
         d = Vector((math.sin(math.radians(az))*math.cos(math.radians(el)), -math.cos(math.radians(az))*math.cos(math.radians(el)), math.sin(math.radians(el))))
         A3 = (ax[0], ax[1] if d.y < 0 else ax[3], ax[2]); r_ = sum(abs(d[i])**n for i in range(3))**(-1/n)
         return hc+Vector((d.x*A3[0]*r_, d.y*A3[1]*r_, d.z*A3[2]*r_))
-    vk = {}
-    for i, fa in enumerate(faces):
-        for q in fa:
-            vk.setdefault(q, set()).add(kind[i])
-    snapped = set()
-    for inside, fn in (({'visor'}, lambda az, el: in_visor(az, el)), ({'brow'}, lambda az, el: in_visor(az, el)-brow_w(az))):
-        for q, ks in vk.items():
-            if q in snapped or q >= len(verts)-1 or q < (k_hb+2)*N or not (ks & inside) or not (ks-inside-{'visor'}):
-                continue
-            az, el = cls(verts[q])
+    def on_curve(fn):                                                # Newton steps in the parameter plane, then back onto the superellipsoid
+        def move(p):
+            az, el = cls(p)
             for _ in range(8):
-                f0 = fn(az, el)-1.0; ga = (fn(az+.05, el)-fn(az-.05, el))/.1; ge = (fn(az, el+.05)-fn(az, el-.05))/.1; g2 = ga*ga+ge*ge
+                f0 = fn(az, el); ga = (fn(az+.05, el)-fn(az-.05, el))/.1; ge = (fn(az, el+.05)-fn(az, el-.05))/.1; g2 = ga*ga+ge*ge
                 if g2 < 1e-12 or abs(f0) < 1e-5:
                     break
                 az -= f0*ga/g2; el -= f0*ge/g2
-            verts[q] = surf(az, el); snapped.add(q)
+            return surf(az, el)
+        return move
+    window = lambda az, el: in_visor(az, el)-1.0
+    brow_band = lambda az, el: in_visor(az, el)-1.0-brow_w(az) if el > el_ctr(az) else 1.0
+    for inside, fn in (('visor', window), ('brow', brow_band)):
+        surface.split_by_field(verts, faces, kind, {'helmet'}, lambda p, fn=fn: fn(*cls(p)), on_curve(fn), inside)
     # scye openings: the torso faces inside each upper arm's root cylinder are cut away; the scye bearing closes the opening
     def in_scye(p):
         for a_, b_, cc, rr in scye.values():
@@ -555,7 +501,7 @@ def form(rig, body, M, data):
     visor = build(f'EVA_{KEY}_Visor', {'visor'}, M['visor'], .003, 'helmet',
                   'panoramic pressure visor (polycarbonate, inner anti-fog / thermal coat), set inside the structural frame')
     visor.modifiers['Shell'].offset = -1.0
-    brow = build(f'EVA_{KEY}_Helmet_Brow', {'brow'}, M['graphite'], .012, 'helmet',
+    brow = build(f'EVA_{KEY}_Helmet_Brow', {'brow'}, M['graphite'], .0068, 'helmet',
                  'brow structure: carries the visor frame load, the work lights and cameras in protected recesses, and the retracted sunshade')
     # visor frame: the boundary of the window, a graphite structural rim (the visor's integrated frame)
     win = [faces[i] for i, kd in enumerate(kind) if kd == 'visor']
@@ -573,8 +519,11 @@ def form(rig, body, M, data):
             break
         prev = loop[-1]; loop.append(nx[0])
     hcv = Vector((0, hc.y, hc.z))
-    fr = [verts[q]+(verts[q]-hcv).normalized()*.004 for q in loop]; fr.append(fr[0])
-    put(tube_path(f'EVA_{KEY}_Visor_Frame', fr, .0055, M['graphite'], 10), 'helmet', 'visor structural frame: titanium-composite rim bonded to the shell', B3, rig)
+    fr = surface.even_loop([verts[q]+(verts[q]-hcv).normalized()*.0035 for q in loop], 120)
+    put(tube_path(f'EVA_{KEY}_Visor_Frame', fr, .0045, M['graphite'], 8), 'helmet', 'visor structural frame: titanium-composite rim bonded to the shell', B3, rig)
+    rim = max(boundary_loops(brow), key=len)
+    put(tube_path(f'EVA_{KEY}_Brow_Trim', surface.even_loop([p+(p-hcv).normalized()*.0060 for p in rim], 110), .0028, M['graphite'], 8), 'helmet',
+        'brow edge trim: closes the joint between the brow structure and the helmet shell', B3, rig)
     # helmet-to-torso bond seam and the waist seal (slim metal bands)
     def band(nm, k_, rr, mt, job, bone=B3, push=.007):
         z, a, bf, bb, yc, ex = rings[k_]; pts_ = ring(z, a+push, bf+push, bb+push, yc, ex, 64); pts_.append(pts_[0])
@@ -606,39 +555,37 @@ def form(rig, body, M, data):
         r_ = sum(abs(d[i])**n for i in range(3))**(-1/n); q = Vector((d.x*A3[0]*r_, d.y*A3[1]*r_, d.z*A3[2]*r_))
         g = Vector([n*abs(q[i]/A3[i])**(n-1)*math.copysign(1, q[i])/A3[i] for i in range(3)]).normalized()
         return hc+q+g*lift, g
-    el_b = el_ctr(0)+P['visor']['el_half_deg']+9
+    def brow_patch(nm, az0, half_az, share, mt, system, job, lift=.0080, depth=.32):
+        """A flush window in the brow band: half_az wide about az0, `share` up the band."""
+        def place(u, v):
+            az = az0+half_az*u; lo, hi = window_edge(az), window_edge(az, 1.0); return on_helmet(az, lo+(hi-lo)*(share+depth*v))
+        put(surface.raised_patch(nm, place, lift, mt, nu=10, nv=5), system, job, B3, rig)
     for sx, side in ((1, 'P'), (-1, 'S')):
-        p, g = on_helmet(sx*44, el_b, .012)
-        put(cyl(f'SENS_Helmet_Light_{side}', p-g*.004, p+g*.0015, .011, M['lens_light'], 24), 'helmet', 'work light (flush lens in the brow recess)', B3, rig)
-        p, g = on_helmet(sx*16, el_b, .012)
-        put(cyl(f'SENS_Helmet_Cam_{side}', p-g*.004, p+g*.001, .0065, M['lens'], 20), 'sensor', 'helmet camera (stereo pair, flush)', B3, rig)
+        brow_patch(f'SENS_Helmet_Light_{side}', sx*36, 12, .5, M['lens_light'], 'helmet', 'work light bar, flush in the brow')
+        brow_patch(f'SENS_Helmet_Cam_{side}', sx*15, 3.2, .5, M['lens'], 'sensor', 'helmet camera (stereo pair, flush in the brow)')
         p, g = on_helmet(sx*58, -12, -.012)
         put(bx(f'SENS_Helmet_Status_{side}', p, (.004, .003, .003), M['cyan'], axes=frame3(g)), 'helmet',
             'in-helmet peripheral status light (drone link, gas, latch)', B3, rig)
     # service crest: a low graphite rib from the brow over the crown to the back; it carries the visor-frame load into the torso and
     # the harness of the brow lights and cameras to the hatch; its front end holds the forward work camera and a spot light
-    cr = [on_helmet(0, el, .0045)[0] for el in lin(el_b+3, 88, 12)]+[on_helmet(180, el, .0045)[0] for el in lin(88, -38, 22)]
-    put(tube_path(f'EVA_{KEY}_Helmet_Crest', cr, P['crest']['width_m']/4, M['graphite'], 10), 'helmet',
+    el_b = window_edge(0, 1.0); half_deg = math.degrees(P['crest']['width_m']/2/ax[0])
+    def crest_point(u, v):                                           # v runs from the brow over the crown to the back of the helmet
+        sweep_ = el_b-1+(v+1)/2*(180-el_b+1+34); a = math.radians(sweep_); w = math.radians(half_deg)*u
+        d = Vector((math.sin(w), -math.cos(a)*math.cos(w), math.sin(a)*math.cos(w))); el_ = math.degrees(math.asin(max(-1, min(1, d.z))))
+        return on_helmet(math.degrees(math.atan2(d.x, -d.y)), el_)
+    put(surface.raised_patch(f'EVA_{KEY}_Helmet_Crest', crest_point, .0085, M['graphite'], nu=6, nv=36, corner=9.0, rim=.03), 'helmet',
         'service crest: structural rib and harness run (brow lights and cameras to the hatch)', B3, rig)
-    p, g = on_helmet(0, el_b+4, .012)
-    put(cyl('SENS_Helmet_Crest_Cam', p-g*.004, p+g*.0012, .0058, M['lens'], 20), 'sensor', 'forward work camera at the crest root', B3, rig)
-    p, g = on_helmet(180, 38, .0)
-    put(bx('SENS_Helmet_Comms_Patch', p+g*.0045, (.035, .025, .0015), M['graphite'], axes=(Vector((1, 0, 0)), g.cross(Vector((1, 0, 0))), g), bevel=.001), 'sensor',
+    brow_patch('SENS_Helmet_Crest_Cam', 0, 3.6, .5, M['lens'], 'sensor', 'forward work camera at the crest root')
+    put(surface.raised_patch('SENS_Helmet_Comms_Patch', lambda u, v: on_helmet(180+17*u, 34+9*v), .0088, M['graphite'], nu=10, nv=8), 'sensor',
         'conformal comms antenna patch (suit-drone-ship link) under the shell skin', B3, rig)
     # sunshade: retracted into the brow (a thin gold edge shows); deployable over the visor
     sun = [faces[i] for i, kd in enumerate(kind) if kd == 'brow']
     used = sorted({q for fa in sun for q in fa}); remap = {q: j for j, q in enumerate(used)}
-    so = mesh(f'EVA_{KEY}_Sunshade_Retracted', [verts[q]+(verts[q]-hcv).normalized()*.0035 for q in used], [tuple(remap[q] for q in fa) for fa in sun], M['visor_tint'])
+    so = mesh(f'EVA_{KEY}_Sunshade_Retracted', [verts[q]+(verts[q]-hcv).normalized()*.0025 for q in used], [tuple(remap[q] for q in fa) for fa in sun], M['visor_tint'])
     put(so, 'helmet', 'gold sunshade, retracted inside the brow structure (shown stowed; deployment not rigged)', B3, rig)
-    # ---- bearings (low profile), gauntlets, joints
-    def bearing(nm, bone_axis, t, parent, minor, mt=None, q=.80, job='low-profile rotary bearing'):
-        a_, b_ = W(bone_axis); cc, rr = section(pts({bone_axis}), a_, b_, max(0, t-.05), min(1, t+.05), q); rr = rr or .06
-        put(ring_torus(f'EVA_{KEY}_{nm}', cc, b_-a_, rr+minor*.15, minor, mt or M['joint_hw'], m=12, section=(.50, 1.0)), 'suit', job, parent, rig)
-        put(tube(f'EVA_{KEY}_{nm}_Sleeve', cc-(b_-a_).normalized()*minor*.9, cc+(b_-a_).normalized()*minor*.9, rr-.001, M['joint'], n=32), 'suit',
-            'restraint attachment sleeve', parent, rig)
-        return cc, rr
     info = dict(rings=rings, k_hb=k_hb, hc=hc, ax=ax, n=n, inner=inner, head_sweep=sweep, z0=z0, zs=zs, outer=outer, hut=hut, helmet=helm,
                 visor=visor, brow=brow, odom=odom, layers=layers)
+    skin = surface.SoftSkin(outer); skin.base_colour = tuple(data['palette']['shell'])
     # the soft outer layer ends at the rigid torso: its faces enclosed by the torso shell and helmet are removed (no hidden double skin)
     def inside_loft(p):
         if p.z < z0+.015 or in_scye(p) or below_arch(p):
@@ -702,47 +649,22 @@ def form(rig, body, M, data):
                 v[dl][g3] = old.get(g3, 0.0)*w+(1.0-w); held += 1
                 break
     bm.to_mesh(outer.data); bm.free(); outer.data.update()
-    info['scye_sleeves'] = scye_sleeves(rig, outer, scye, M)
+    info['scye_sleeves'] = scye_sleeves(rig, outer, scye, limbs, M)
     info['cuirass_seal'] = cuirass_seal(rig, outer, hut, scye, M)
     info['outer_cut_faces'] = len(cut); info['outer_crumb_faces'] = len(crumbs); info['outer_scye_held_verts'] = held
     odom = dominant(outer); info['odom'] = odom; info['outer_trimmed_faces'] = len(gone)
-    e_ = .008; st = lambda a, b, x: smoothstep(max(0.0, min(1.0, (x-a)/(b-a))))
-    flex = []
-    for v, d0 in zip(outer.data.vertices, odom):
-        p = v.co; w = 1.0-st(.075-e_, .075+e_, (p-crotch).length)
-        for bs, a_, d_, lo, hi in bands:
-            if d0 in bs:
-                t = (p-a_).dot(d_); w = max(w, st(lo-e_, lo+e_, t)*(1.0-st(hi-e_, hi+e_, t)))
-        if p.y < 0 and z0-.07 < p.z < z_arch_top and below_arch(Vector((p.x, p.y-.02, max(p.z, z0+.002)))):
-            w = max(w, st(z0-.07, z0-.04, p.z))                        # the flexible abdomen under the arch: dark restraint fabric
-        flex.append(w)
-    outer_zones(outer, rig, M, odom, data['palette'], flex)
+    waist_convolute(skin, rings, z0, pa.z, z_arch_top, below_arch)
+    outer_zones(outer, rig, M, odom, data['palette'])
     info['arch'] = info_arch
-    restraint_lines(rig, outer, odom, M)
     info['scye_housing'] = scye_housing(rig, scye, M, P['hut_shell_m'])
     for s in 'lr':
         a_, b_, cc, rr = scye[s]
         put(ring_torus(f'EVA_{KEY}_Scye_Bearing_{s}', cc, b_-a_, rr+SCYE_GAP, P['scye_minor_m'], M['joint_hw'], m=12, section=(.40, 1.0)), 'suit',
             'scye bearing in the torso shell (shoulder rotation)', B3, rig)
-        bearing(f'Upperarm_Bearing_{s}', f'upperarm_{s}', P['scye_sleeve']['end_t'], f'upperarm_{s}', P['bearing_minor_m'], job='upper-arm bearing (humeral rotation)')
-        cw, rw = bearing(f'Wrist_Disconnect_{s}', f'lowerarm_{s}', .95, f'lowerarm_{s}', P['wrist_minor_m'], M['metal'],
-                         job='glove wrist disconnect and bearing')
-        a_, b_ = W(f'lowerarm_{s}'); d = (b_-a_).normalized()
-        put(tube(f'EVA_{KEY}_Gauntlet_{s}', b_-d*.05, b_-d*.012, rw+.004, M['graphite'], r_b=rw+.010), 'frame',
-            'gauntlet cuff: thermal / MMOD cover over the wrist disconnect', f'lowerarm_{s}', rig)
-        bearing(f'Ankle_Bearing_{s}', f'calf_{s}', .88, f'calf_{s}', P['bearing_minor_m'], job='ankle bearing and boot seal')
-        # protective structures (graphite composite plates on the restraint)
-        def plate(nm, bone_, t, face, arc, half, lift=.003, job='protective plate'):
-            a_, b_ = W(bone_); cc, rr = section(pts({bone_}), a_, b_, max(0, t-.08), min(1, t+.08), .9)
-            pad(_S, KEY, f'{nm}_{s}', a_, b_, cc, rr+lift, face, arc, half, bone_, M['graphite'], job, t=.0045)
-        plate('Knee_Cap', f'calf_{s}', .06, Vector((0, -1, 0)), 105, .050, .004, 'knee cap: kneeling and restraint contact')
-        plate('Shin_Guard', f'calf_{s}', .45, Vector((0, -1, 0)), 85, .110, .003, 'shin guard: MMOD and abrasion')
-        plate('Elbow_Cap', f'lowerarm_{s}', .05, Vector((0, 1, 0)), 100, .040, .004, 'elbow cap')
-        # arm identification band (role colour)
-        a_, b_ = W(f'upperarm_{s}'); cc, rr = section(pts({f'upperarm_{s}'}), a_, b_, .70, .78)
-        put(ring_torus(f'EVA_{KEY}_Arm_Band_{s}', cc, b_-a_, rr+.002, .0035, M['band'], m=6, n=40), 'suit', 'identification band (role colour)', f'upperarm_{s}', rig)
-        # integrated boots: rigid heel/arch shell and toe cap, both hulls of the outer layer's foot plus a sole band
-        boot(rig, outer, odom, s, M)
+        info.setdefault('forearm_mount', {})[s] = dress_limbs(rig, skin, limbs[s], s, M)
+        boot(rig, body, outer, dominant(outer), s, limbs[s], M)
+    info['panels'] = skin.attach(outer, M)
+    info['odom'] = dominant(outer)
     return info
 
 
@@ -772,7 +694,7 @@ def scye_housing(rig, scye, M, wall):
     return out
 
 
-def scye_sleeves(rig, outer, scye, M):
+def scye_sleeves(rig, outer, scye, limbs, M):
     """The shoulder convolute (fix 2.2): a pressure-bearing sleeve from the scye bearing in the cuirass to the upper-arm bearing. Its root
     ring is sealed to the bearing and rides the torso; its rings hand over to the upper arm along its length (a bellows that bends with
     the shoulder), with restraint ribs every convolute. It replaces the soft outer layer over that span (those faces are removed: no
@@ -783,28 +705,33 @@ def scye_sleeves(rig, outer, scye, M):
         a_, b_, cc, rr = scye[s]; n_ = (b_-a_).normalized()                # the scye (design) axis
         ua, ub = W(f'upperarm_{s}'); u = (ub-ua).normalized()                # the upper arm at rest
         arm = [mw @ v.co for v, d in zip(me.vertices, odom) if d in (f'upperarm_{s}', f'clavicle_{s}')]
-        c1, r1 = section([q for q in arm if True], ua, ub, P['end_t']-.05, P['end_t']+.05, .80)
+        limb = limbs[s]['arm']; seat = limb.at_upper(P['end_t']); c1 = limb.centre(seat); r1 = limbs[s]['seat'][seat]; u = limb.tangent(seat)
         # the convolute's centre line: a cubic from the scye seat (leaving along the scye axis) to the upper-arm bearing (along the arm)
         h = (c1-cc).length*.45; B = (cc, cc+n_*h, c1-u*h, c1)
         bez = lambda f: B[0]*(1-f)**3+B[1]*3*f*(1-f)**2+B[2]*3*f*f*(1-f)+B[3]*f**3
         tan = lambda f: ((B[1]-B[0])*3*(1-f)**2+(B[2]-B[1])*6*f*(1-f)+(B[3]-B[2])*3*f*f).normalized()
-        K = 2*P['convolutes']+1; N = 48; verts = []; faces = []; wts = []; radii = []; cents = []
-        x, y, _ = frame_from(n_)
+        FOLD = 6; K = FOLD*P['convolutes']+1; N = 48; verts = []; faces = []; wts = []; radii = []; cents = []
+        x, y, _ = frame_from(n_); frames = []
         for k in range(K):
             f = k/(K-1); c = bez(f); tg = tan(f)
             q_ = n_.rotation_difference(tg); xk = q_ @ x; yk = q_ @ y        # the seat frame carried along the curve
             near = [((p-c)-tg*(p-c).dot(tg)).length for p in arm if abs((p-c).dot(tg)) < .01 and (p-c).length < .2]
             # tapering from the bearing seat to the upper-arm bearing, never closer than the clearance to the outer layer
-            r_ = max(max(near, default=0.0)+P['clearance_m'], (rr+SCYE_GAP)*(1-f)+(r1+.006)*f) if f > 0 else rr+SCYE_GAP
-            rib = P['rib_m'] if k % 2 == 1 else 0.0                     # a restraint rib every other ring
-            radii.append(r_); cents.append(c)
-            for i in range(N):
-                th = 2*math.pi*i/N; verts.append(c+(xk*math.cos(th)+yk*math.sin(th))*(r_+rib))
+            wall = (rr+SCYE_GAP)*(1-f)+(r1+.003)*f
+            radii.append(max(max(near, default=0.0)+P['clearance_m'], wall) if 0 < f < .8 else wall); cents.append(c); frames.append((xk, yk))
             wts.append(smoothstep(min(1.0, f/.18)))              # torso-fixed at the bearing seat, then turning with the upper arm (the bearing rotates)
+        radii = surface.containing_envelope(radii, 2*FOLD)
+        fold = surface.ribs(P['convolutes'], P['rib_m'], 0.0)
+        for k, (c, (xk, yk), r_) in enumerate(zip(cents, frames, radii)):
+            for i in range(N):
+                th = 2*math.pi*i/N; verts.append(c+(xk*math.cos(th)+yk*math.sin(th))*(r_+fold(k/(K-1))))
         for k in range(K-1):
             for i in range(N):
                 faces.append((k*N+i, k*N+(i+1) % N, (k+1)*N+(i+1) % N, (k+1)*N+i))
-        o = new_mesh(f'EVA_{KEY}_Scye_Sleeve_{s}', verts, faces, M['joint'])
+        o = new_mesh(f'EVA_{KEY}_Scye_Sleeve_{s}', verts, faces, M['joint']); o.data.materials.append(M['fold'])
+        ridge = surface.rib_material(P['convolutes'], 1, 0)
+        for q in o.data.polygons:
+            q.material_index = ridge((q.index//N+.5)/(K-1))
         g0 = o.vertex_groups.new(name=B3); g1 = o.vertex_groups.new(name=f'upperarm_{s}')
         for k, w in enumerate(wts):
             ids = list(range(k*N, (k+1)*N))
@@ -812,7 +739,6 @@ def scye_sleeves(rig, outer, scye, M):
                 g0.add(ids, 1.0-w, 'REPLACE')
             if w > 0.0:
                 g1.add(ids, w, 'REPLACE')
-        so = o.modifiers.new('Shell', 'SOLIDIFY'); so.thickness = .004; so.offset = 1.0
         am = o.modifiers.new('Armature', 'ARMATURE'); am.object = rig
         put(o, 'suit', 'shoulder convolute: pressure-bearing sleeve from the scye bearing to the upper-arm bearing (restraint ribs)', parent=rig)
         # the outer-layer faces enclosed by the sleeve (rest pose) are removed; the sleeve overlaps the remaining fabric under the bearing
@@ -824,7 +750,7 @@ def scye_sleeves(rig, outer, scye, M):
         for q in me.polygons:
             if all(enclosed_(mw @ me.vertices[vi].co) for vi in q.vertices):
                 kill.add(q.index)
-        out[s] = dict(length_m=round(sum((cents[j+1]-cents[j]).length for j in range(K-1)), 3), root_radius_m=round(rr+SCYE_GAP, 3), end_radius_m=round(r1+P['clearance_m'], 3), rings=K)
+        out[s] = dict(length_m=round(sum((cents[j+1]-cents[j]).length for j in range(K-1)), 3), root_radius_m=round(rr+SCYE_GAP, 3), end_radius_m=round(radii[-1], 3), rings=K)
     bm = bmesh.new(); bm.from_mesh(me); bm.faces.ensure_lookup_table()
     bmesh.ops.delete(bm, geom=[bm.faces[j] for j in sorted(kill)], context='FACES')
     bm.faces.ensure_lookup_table(); seen = set(); crumbs = []
@@ -893,47 +819,119 @@ def cuirass_seal(rig, outer, hut, scye, M):
     return dict(loops=loops, verts=len(verts), faces=len(faces))
 
 
-def restraint_lines(rig, outer, odom, M):
-    """Lines of non-extension: two helical cords per limb segment on the outer layer (the visible logic of the patterned restraint that
-    lets the limbs bend at nearly constant volume). They run between the joint bands and twist in opposite senses left and right."""
-    me = outer.data; bvh = BVHTree.FromPolygons([v.co for v in me.vertices], [list(p.vertices) for p in me.polygons])
-    for s, sg in (('l', 1), ('r', -1)):
-        for bone_, t0, t1, tw in (('upperarm', .16, .80, 70), ('lowerarm', .22, .78, -70), ('thigh', .16, .80, 60), ('calf', .20, .78, -60)):
-            a_, b_ = bone(rig, f'{bone_}_{s}'); d = (b_-a_); L_ = d.length; d.normalize()
-            ref = d.orthogonal().normalized()
-            for k, ph0 in enumerate((0.0, 180.0)):
-                pts = []
-                for i in range(18):
-                    t = t0+(t1-t0)*i/17; ph = math.radians(ph0+sg*tw*(t-t0)/(t1-t0)+(35 if bone_ in ('thigh', 'calf') else 90))
-                    r_ = Matrix.Rotation(ph, 3, d) @ ref; o_ = a_+d*(t*L_)
-                    hit = bvh.ray_cast(o_, r_, .25)
-                    if hit[0] is not None:
-                        pts.append(hit[0]+hit[1]*.0016)
-                if len(pts) > 6:
-                    put(tube_path(f'EVA_{KEY}_Restraint_Line_{bone_}_{s}_{k}', pts, .0013, M['joint_hw'], 6), 'suit',
-                        'line of non-extension (restraint cord): keeps the limb length and volume constant in flexion', f'{bone_}_{s}', rig)
+def pressurised_limbs(rig, outer):
+    """The arms and legs as pressurised sleeves: sections swelled toward round, true circles where a bearing or the boot seal sits.
+    Returns {side: dict(arm, leg: LimbAxis, seat: {station: radius})}."""
+    P = ev.SUIT; LF = P['limb']; tree = surface.mesh_tree(outer); out = {}
+    for s in 'lr':
+        shoulder, elbow = bone(rig, f'upperarm_{s}'); elbow, wrist = bone(rig, f'lowerarm_{s}')
+        hip, _ = bone(rig, f'thigh_{s}'); knee, ankle = bone(rig, f'calf_{s}')
+        arm = surface.LimbAxis(shoulder, elbow, wrist, tree, .42, 1.0); leg = surface.LimbAxis(hip, knee, ankle, tree, .22, .97)
+        half = LF['seat_half_m']; seat = surface.round_limb(outer, arm, (f'upperarm_{s}', f'lowerarm_{s}'), LF['arm_roundness'],
+                                                             ((arm.at_upper(P['scye_sleeve']['end_t']), half), (arm.at_lower(LF['wrist_t']), half)))
+        seat.update(surface.round_limb(outer, leg, (f'thigh_{s}', f'calf_{s}'), LF['leg_roundness'], ((leg.at_lower(LF['boot_top_t']), half),)))
+        out[s] = dict(arm=arm, leg=leg, seat=seat)
+    return out
 
 
-def boot(rig, outer, odom, s, M):
-    for b, nm, job in ((f'foot_{s}', 'Boot_Shell', 'integrated boot: rigid heel counter and arch, sole band, heel fitting'),
-                       (f'ball_{s}', 'Boot_Toe', 'boot toe section: flexes at the ball joint; toe hook for foot restraints')):
-        pts = [v.co+v.normal*.004 for v, d in zip(outer.data.vertices, odom) if d == b]
-        lo = min(p.z for p in pts); pts += [Vector((p.x, p.y, max(0.0, lo-.006))) for p in pts if p.z < lo+.03]
-        bm = bmesh.new()
-        for q in pts:
-            bm.verts.new(q)
-        bmesh.ops.convex_hull(bm, input=bm.verts); bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context='VERTS')
-        me = bpy.data.meshes.new(f'EVA_{KEY}_{nm}_{s}'); bm.to_mesh(me); bm.free(); me.materials.append(M['graphite']); me.materials.append(M['sole'])
-        for p in me.polygons:
-            p.use_smooth = True; p.material_index = 1 if p.center.z < lo+.016 else 0
-        o = link(bpy.data.objects.new(me.name, me)); sub = o.modifiers.new('Smooth', 'SUBSURF'); sub.levels = 1; sub.render_levels = 2
-        put(o, 'frame', job, b, rig)
-    fa, fb = bone(rig, f'foot_{s}'); ba, bb = bone(rig, f'ball_{s}')
-    fd = Vector((bb.x-fa.x, bb.y-fa.y, 0)).normalized(); side = fd.cross(Vector((0, 0, 1)))
-    hk = Vector((bb.x, bb.y, .045))+fd*.035
-    put(cyl(f'EVA_{KEY}_Toe_Hook_{s}', hk-side*.035, hk+side*.035, .0045, M['metal'], 12), 'frame', 'toe hook bar (foot restraint)', f'ball_{s}', rig)
-    heel = Vector((fa.x, fa.y, .05))-fd*.075
-    put(bx(f'EVA_{KEY}_Heel_Fitting_{s}', heel, (.022, .006, .012), M['metal'], axes=(side, fd, Vector((0, 0, 1))), bevel=.002), 'frame',
+def seat_band(name, axis, s, radius, half_m, height_m, material, job, parent, rig, system='suit'):
+    """A slim bearing or seal band on a limb's circular seat: flat on top, chamfered into the fabric."""
+    h = half_m; profile = [(-h, radius-.003), (-h*.72, radius+height_m), (h*.72, radius+height_m), (h, radius-.003)]
+    return put(lathe(name, axis.centre(s), axis.tangent(s), profile, material, 40, False, False), system, job, parent, rig)
+
+
+def dress_limbs(rig, skin, limb, s, M):
+    """Joints and protection of one side's arm and leg: bearings on their round seats, ribbed convolutes at elbow and knee, conforming
+    plates and the lateral restraint webbing (a line of non-extension that carries the axial pressure load past each limb segment).
+    Returns the forearm control mount: (point, outward normal, along the forearm, the display's patch)."""
+    P = ev.SUIT; LF = P['limb']; J = P['convolute']; arm, leg, seat = limb['arm'], limb['leg'], limb['seat']; sg = 1 if s == 'l' else -1
+    s_arm, s_wrist, s_boot = arm.at_upper(P['scye_sleeve']['end_t']), arm.at_lower(LF['wrist_t']), leg.at_lower(LF['boot_top_t'])
+    front, back = Vector((0, -1, 0)), Vector((0, 1, 0)); lateral_arm, lateral_leg = Vector((sg*.7, 0, .7)), Vector((sg, 0, 0))
+    seat_band(f'EVA_{KEY}_Upperarm_Bearing_{s}', arm, s_arm, seat[s_arm], .011, .0055, M['joint_hw'], 'upper-arm bearing (humeral rotation), low-profile band', f'upperarm_{s}', rig)
+    seat_band(f'EVA_{KEY}_Wrist_Disconnect_{s}', arm, s_wrist, seat[s_wrist], .010, .0055, M['metal'], 'glove wrist disconnect and bearing', f'lowerarm_{s}', rig)
+    seat_band(f'EVA_{KEY}_Gauntlet_{s}', arm, s_wrist-.026, seat[s_wrist]+.0005, .018, .003, M['graphite'], 'gauntlet cuff: thermal / MMOD cover over the wrist seal', f'lowerarm_{s}', rig, 'frame')
+    seat_band(f'EVA_{KEY}_Ankle_Bearing_{s}', leg, s_boot, seat[s_boot]+.002, .011, .0065, M['joint_hw'], 'ankle bearing and boot seal', f'calf_{s}', rig)
+    for axis, half in ((arm, J['elbow_half_m']), (leg, J['knee_half_m'])):
+        n = J['ribs']; skin.sleeve(axis, -half, half, surface.ribs(n, J['rib_m']), surface.rib_material(n, 'fold', 'joint'), n*5, 36)
+    fold = J['rib_m']+.0012; e, k = J['elbow_half_m'], J['knee_half_m']
+    over = lambda half: lambda x: fold*(1-smoothstep((abs(x)-half+.012)/.012))
+    skin.plate(arm, -.036, .046, back, 44, .005, 'graphite', 12, 10, 3.2, under=over(e))
+    skin.plate(leg, -.052, .060, front, 50, .006, 'graphite', 14, 12, 3.2, under=over(k))
+    skin.plate(leg, k+.014, s_boot-.045, front, 46, .0045, 'graphite', 14, 14, 4.0)
+    skin.plate(leg, k+.022, s_boot-.053, front, 39, .0075, 'hut', 14, 14, 4.0)
+    web = lambda axis, a, b, face: skin.plate(axis, a, b, face, math.degrees(LF['webbing_half_m']/.055), .0022, 'joint', 5, 14, 6.0, .003)
+    web(leg, leg.at_upper(.30), -k-.012, lateral_leg); web(leg, k+.012, s_boot-.014, lateral_leg); web(arm, e+.010, s_wrist-.048, lateral_arm)
+    skin.sleeve(arm, s_arm+.020, s_arm+.038, lambda f: .0016, lambda f: 'band', 5, 36)
+    face = Vector((0, -.6, .5)); s_mid = arm.at_lower(LF['forearm_control_t'])
+    skin.plate(arm, s_mid-.050, s_mid+.050, face, 42, .0085, 'graphite', 12, 12, 4.0, .006)
+    hand, middle = bone(rig, f'hand_{s}')[0], bone(rig, f'middle_01_{s}')[0]; B = rig.data.bones
+    dorsal = -(B[f'index_01_{s}'].matrix_local.col[2].xyz+B[f'middle_01_{s}'].matrix_local.col[2].xyz).normalized()
+    knuckles = surface.LimbAxis.__new__(surface.LimbAxis); knuckles.__dict__.update(centre=lambda x: hand+(middle-hand).normalized()*x, tangent=lambda x: (middle-hand).normalized())
+    reach = (middle-hand).length; skin.plate(knuckles, reach*.12, reach*.96, dorsal, 72, .0045, 'graphite', 10, 10, 3.0, .004)
+    girth = skin.sample(arm.centre(s_mid), arm.plane(arm.tangent(s_mid), face)[0])[0]; r_ = (girth-arm.centre(s_mid)).length
+    def screen(u, v):                                                # the display's place on the control plate
+        s_ = s_mid+.026*v; d = arm.tangent(s_); x, y = arm.plane(d, face); a = .019/r_*u; p, n, _, _ = skin.sample(arm.centre(s_), x*math.cos(a)+y*math.sin(a))
+        n = (n+x*math.cos(a)+y*math.sin(a)).normalized(); return p+n*.0085, n
+    p, n = screen(0, 0); d = arm.tangent(s_mid); return p, (n-d*n.dot(d)).normalized(), d, screen
+
+
+def waist_convolute(skin, rings, z0, z_pelvis, z_arch_top, below_arch):
+    """The flexible waist under the cuirass: a dark ribbed band from the hips up to the shell's edge, higher in front where the cuirass
+    opens in its arch."""
+    J = ev.SUIT['convolute']; pitch = J['waist_pitch_m']; low = z0-J['waist_drop_m']; section_ = ring_at(rings, z0)
+    trunk = surface.LimbAxis.__new__(surface.LimbAxis)
+    trunk.__dict__.update(centre=lambda z: Vector((0, section_[4], z)), tangent=lambda z: Vector((0, 0, 1)))
+    def edge(a):
+        z = z0
+        while z < z_arch_top-.004 and below_arch(Vector((section_[1]*-math.sin(a), section_[4]-section_[2]*math.cos(a), z+.004))):
+            z += .004
+        return low, z-J['waist_gap_m']
+    columns = 64; tops = [edge(2*math.pi*i/columns)[1] for i in range(columns)]
+    for _ in range(6):
+        tops = [min(tops[i], (tops[i-1]+2*tops[i]+tops[(i+1) % columns])/4) for i in range(columns)]
+    near = lambda a: (low, tops[round(a/(2*math.pi)*columns) % columns])
+    skin.sleeve(trunk, low, z_arch_top, lambda f: .0012, lambda f: 'joint', 40, columns, near)
+    fold = surface.ribs(1, J['rib_m'], .0012); base = len(skin.verts)-41*columns
+    for j in range(1, 40):
+        for i in range(columns):
+            p, weights, shapes = skin.verts[base+j*columns+i]; out = Vector((p.x, p.y-section_[4], 0)).normalized()
+            fade = smoothstep(min(j, 40-j)/4); skin.verts[base+j*columns+i] = (p+out*(fold((p.z-low)/pitch)-.0012)*fade, weights, shapes)
+
+
+def boot(rig, body, outer, odom, s, limb, M):
+    """The integrated boot: heel, arch, toe and shaft fused into one shell that flexes at the ball and the ankle; the soft layer inside it
+    is removed, so the shell and the boot seal are the pressure boundary there. It bends as the foot in it does: each point takes the skin
+    weights of the body under it."""
+    leg, seat = limb['leg'], limb['seat']; top_s = leg.at_lower(ev.SUIT['limb']['boot_top_t']); R = seat[top_s]; me = outer.data
+    fa, _ = bone(rig, f'foot_{s}'); _, bb = bone(rig, f'ball_{s}'); fd = Vector((bb.x-fa.x, bb.y-fa.y, 0)).normalized(); side = fd.cross(Vector((0, 0, 1)))
+    foot = [v.co+v.normal*.006 for v, d in zip(me.vertices, odom) if d in (f'foot_{s}', f'ball_{s}')]; lo = min(p.z for p in foot)-.006
+    foot += [Vector((p.x, p.y, lo)) for p in foot if p.z < lo+.036]
+    shaft = [v.co+v.normal*.006 for v, d in zip(me.vertices, odom) if d == f'calf_{s}' and leg.locate(v.co)[0] > top_s+.03]
+    for ds in (-.012, .03):
+        x, y = leg.plane(leg.tangent(top_s+ds)); shaft += [leg.centre(top_s+ds)+(x*math.cos(a)+y*math.sin(a))*(R+.002) for a in lin(0, 2*math.pi*31/32, 32)]
+    ahead = lambda p: (p-fa).dot(fd); length = max(map(ahead, foot)); starts = lin(-.02, length-.09, 4)
+    slices = [shaft+[p for p in foot if ahead(p) < .035]]+[[p for p in foot if a <= ahead(p) <= a+.09] for a in starts]
+    ankle_at = leg.centre(leg.lower_m*.97)
+    o = surface.smooth_boot(f'EVA_{KEY}_Boot_Shell_{s}', slices, lo, .016, leg, top_s, (M['graphite'], M['sole'], M['hut']),
+                            upper=(ankle_at+Vector((0, 0, .012)), Vector((0, .42, 1)).normalized()), body=body, least_m=.004)
+    skin = surface.SoftSkin(body); groups = {body.vertex_groups[n].index: o.vertex_groups.new(name=n) for n in (f'calf_{s}', f'foot_{s}', f'ball_{s}')}
+    for v in o.data.vertices:
+        held = {g: w for g, w in skin.nearest(v.co)[2].items() if g in groups}
+        for g, w in held.items():
+            groups[g].add([v.index], w/sum(held.values()), 'REPLACE')
+    skinned = o.modifiers.new('Armature', 'ARMATURE'); skinned.object = rig
+    put(o, 'frame', 'integrated boot: composite heel counter, arch and toe cap over the foot bladder, flat sole; flexes at ankle and ball', parent=rig)
+    inside = {v.index for v, d in zip(me.vertices, odom) if d in (f'foot_{s}', f'ball_{s}') or d == f'calf_{s}' and leg.locate(v.co)[0] > top_s+.010}
+    bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.delete(bm, geom=[f for f in bm.faces if all(v.index in inside for v in f.verts)], context='FACES')
+    bm.to_mesh(me); bm.free(); me.update()
+    tree = surface.mesh_tree(o)
+    def on_boot(start, d):
+        h = tree.ray_cast(start, d, .5); return h[0] or start
+    ends = [on_boot(Vector((bb.x, bb.y, .040))+fd*.2+side*x, -fd) for x in (-.026, .026)]; reach = max(q.dot(fd) for q in ends)
+    bar = [ends[0]-fd*.006, *(q+fd*(reach+.011-q.dot(fd)) for q in ends), ends[1]-fd*.006]
+    put(tube_path(f'EVA_{KEY}_Toe_Hook_{s}', bar, .0042, M['metal'], 8), 'frame', 'toe hook bail (foot restraint)', f'ball_{s}', rig)
+    heel_at = on_boot(Vector((fa.x, fa.y, .05))-fd*.25, fd)
+    put(bx(f'EVA_{KEY}_Heel_Fitting_{s}', heel_at-fd*.002, (.018, .005, .011), M['metal'], axes=(side, fd, Vector((0, 0, 1))), bevel=.002), 'frame',
         'heel fitting: foot-restraint clip', f'foot_{s}', rig)
 
 
@@ -953,6 +951,26 @@ def torso_y(rings, x, z, back=True, push=0.0):
     if abs(x) >= a:
         return yc
     return yc+(1 if back else -1)*b*(1-abs(x/a)**ex)**(1/ex)
+
+
+CHEST_DISPLAY_Z = 1.31
+
+
+def chest_place(rings, x0, z0, half_w, half_h):
+    """The front of the torso shell round (x0, z0) as a patch: (u, v) in -1..1 to (point, outward normal)."""
+    front = lambda x, z: Vector((x, torso_y(rings, x, z, False, ev.SUIT['hut_shell_m']), z))
+    def place(u, v):
+        x, z = x0+half_w*u, z0+half_h*v; e = .003; n = (front(x, z+e)-front(x, z-e)).cross(front(x+e, z)-front(x-e, z)).normalized()
+        return front(x, z), n if n.y < 0 else -n
+    return place
+
+
+def chest_text(name, words, rings, x, z, size, material):
+    """Lettering printed on the torso shell: every point is laid on the curved front."""
+    o = text(name, words, Vector((x, 0, z)), Vector((1, 0, 0)), Vector((0, -1, 0)), size, material)
+    for v in o.data.vertices:
+        v.co.y = torso_y(rings, v.co.x, v.co.z, False, ev.SUIT['hut_shell_m'])-.0006+min(0.0, v.co.y)
+    return o
 
 
 # ---------------------------------------------------------------------------------------------------------------------- life support
@@ -1072,6 +1090,18 @@ def life_support(rig, info, M):
         em = put(parts[2], 'suit_thr', f'suit thruster socket {name} (+Z = exhaust)', B3, rig, tag=tag); em['exhaust'] = True; em['thrust_n'] = ev.THRUST['suit_n']
         nzs.append(em.name)
     out['nozzles'] = nzs
+    # ---- removable service panels either side of the dock channel (seams only) and the evaporator's vapour vent on the left shoulder,
+    # turned away from the visor, the forearm controls and the docked drone
+    for sx, side in ((1, 'P'), (-1, 'S')):
+        x0, x1, z0_, z1_, r_ = .058, w/2-.036, zc-.155, zc+.085, .016
+        arc = [(cx+r_*math.cos(a), cz+r_*math.sin(a)) for cx, cz, a0 in ((x1-r_, z1_-r_, 0), (x0+r_, z1_-r_, 90), (x0+r_, z0_+r_, 180), (x1-r_, z0_+r_, 270))
+               for a in (math.radians(a0+q) for q in (0, 30, 60, 90))]
+        put(tube_path(f'LS_{KEY}_Service_Seam_{side}', [Vector((sx*x, y_rear(x), z)) for x, z in arc+arc[:1]], .0011, M['graphite'], 6), 'life',
+            'service panel seam: O2 and CO2 bed on one side, battery and avionics on the other', B3, rig)
+    for k_ in range(6):
+        zv = zc+.135+k_*.013; xv = hw((zv-bot)/h); yv_ = (y_front(xv, zv)+y_rear(xv))/2-.006
+        put(bx(f'LS_{KEY}_Evaporator_Vent_{k_}', Vector((xv, yv_, zv)), (.0015, .026, .0032), M['graphite'], bevel=.001), 'life',
+            'membrane evaporator vapour vent: the suit rejects its heat as water vapour here (rate OPEN)', B3, rig)
     # ---- emergency reserve: red isolation knob and gauge window in the module's lower right side; the bottle is internal (cutaway)
     sxr = -1; zr = bot+.065; xr = sxr*hw(.065/h)
     yv = (y_front(xr, zr)+y_back(xr, zr, sxr*.98, .065/h))/2
@@ -1124,42 +1154,51 @@ def life_support(rig, info, M):
     return out
 
 
+def cooling_loop(rig, info, ls, M):
+    """The thermal route (cutaway): cooling-garment tubes round the trunk, gathered by a supply and a return riser into the module's
+    membrane evaporator. Layout only: flow, heat load and evaporation rate are OPEN."""
+    tree = surface.mesh_tree(info['layers']['LCVG_INNER']); yc = ring_at(info['rings'], info['z0'])[4]; low, high = info['z0']-.06, info['zs']-.05
+    hub = Vector((0, ls['pc'].y+.03, ls['zc']-.02))
+    def on_garment(a, z):
+        h = tree.ray_cast(Vector((0, yc, z)), Vector((math.sin(a), math.cos(a), 0)), .3); return h[0]+h[1]*.003 if h[0] else None
+    for k in range(9):
+        z = low+(high-low)*k/8; pts_ = [q for q in (on_garment(math.radians(a), z) for a in range(12, 349, 12)) if q is not None and abs(q.x) < .19]
+        put(tube_path(f'LS_{KEY}_LCVG_Tube_{k}', pts_, .0024, M['blue'], 6), 'life', 'cooling-garment water tube round the trunk (cutaway)', B3, rig, cutaway=True)
+    for tag, sx, mt in (('Supply', 1, M['blue']), ('Return', -1, M['orange'])):
+        riser = [q for q in (on_garment(math.radians(sx*12), low+(high-low)*k/8) for k in range(9)) if q is not None]
+        put(tube_path(f'LS_{KEY}_LCVG_{tag}_Riser', riser, .0038, mt, 8), 'life', f'cooling water {tag.lower()} riser on the garment (cutaway)', B3, rig, cutaway=True)
+        start = min(riser, key=lambda q: abs(q.z-hub.z)); put(tube_path(f'LS_{KEY}_LCVG_{tag}_Line', [start, hub+Vector((sx*.05, -.04, 0)), hub+Vector((sx*.05, 0, 0))], .0038, mt, 8),
+            'life', f'cooling water {tag.lower()} line through the hatch seal to the evaporator (cutaway)', B3, rig, cutaway=True)
+
+
 # ---------------------------------------------------------------------------------------------------------------------- controls
 def controls(rig, info, ls, M):
     """Chest display (flush) and the forearm drone control. The fold-out hand controller and the manual release are built after the
     poses (hand_controller), because the controller's deployed grip is the left hand's free-flight grip."""
-    rings = info['rings']; z = 1.31; yf = torso_y(rings, 0, z, False, ev.SUIT['hut_shell_m'])
-    put(bx(f'CTRL_{KEY}_Chest_Display', Vector((0, yf-.0012, z)), (.055, .0015, .030), M['display'], bevel=.002), 'sensor',
+    rings = info['rings']; z = CHEST_DISPLAY_Z
+    put(surface.raised_patch(f'CTRL_{KEY}_Chest_Bezel', chest_place(rings, 0, z, .066, .037), .0022, M['graphite'], nu=14, nv=8), 'frame', 'display bezel', B3, rig)
+    put(surface.raised_patch(f'CTRL_{KEY}_Chest_Display', chest_place(rings, 0, z, .058, .029), .0030, M['display'], nu=14, nv=8), 'sensor',
         'chest display: suit and drone status, flush in the torso shell (read in the helmet mirror or by the buddy)', B3, rig)
-    put(bx(f'CTRL_{KEY}_Chest_Bezel', Vector((0, yf-.0004, z)), (.063, .0012, .037), M['graphite'], bevel=.003), 'frame', 'display bezel', B3, rig)
-    put(text(f'MARK_{KEY}_Suit_ShipName', 'G.U. WAYFARER 001', Vector((0, yf-.0016, z+.058)), Vector((1, 0, 0)), Vector((0, -1, 0)), .0095, M['text']), 'suit',
+    put(chest_text(f'MARK_{KEY}_Suit_ShipName', 'G.U. WAYFARER 001', rings, 0, z+.060, .0125, M['text']), 'suit',
         'official marking (small, functional lettering)', B3, rig)
-    put(bx(f'MARK_{KEY}_Suit_ID_Plate', Vector((0, yf-.0008, z+.082)), (.035, .001, .006), M['band']), 'suit', 'identification plate (role colour)', B3, rig)
-    # forearm drone control: a curved plate on the right forearm with display and guarded release
-    la, lb = bone(rig, 'lowerarm_r'); outer = info['outer']; odom = info['odom']
-    cc, rr = section(outer_points(outer, odom, {'lowerarm_r'}), la, lb, .45, .65, .9)
-    pad(_S, KEY, 'Forearm_Drone_Control', la, lb, cc, rr+.010, Vector((0, -.6, .5)), 70, .045, 'lowerarm_r', M['graphite'],
-        'forearm drone control: mode, gas status (drone and reserve), guarded DRONE RELEASE', t=.008, assembly=('PLSS', 'PLSS_PRIMARY'))
-    d = (lb-la).normalized(); f = Vector((0, -.6, .5)); f = (f-d*f.dot(d)).normalized(); p = cc+f*(rr+.0185)
-    put(bx(f'CTRL_{KEY}_Forearm_Display', p, (.018, .0012, .028), M['display'], axes=(d.cross(f), f, d)), 'sensor', 'forearm display', 'lowerarm_r', rig)
-    put(bx(f'CTRL_{KEY}_Forearm_Release_Guard', p+d*.038-f*.001, (.007, .003, .006), M['yellow'], axes=(d.cross(f), f, d), bevel=.0015), 'dock',
+    put(surface.raised_patch(f'MARK_{KEY}_Suit_ID_Plate', chest_place(rings, 0, z+.084, .060, .0045), .0008, M['band'], nu=14, nv=4), 'suit', 'identification plate (role colour)', B3, rig)
+    # forearm drone control on the right forearm: display and guarded release on the conforming plate of dress_limbs
+    p, f, d, screen = info['forearm_mount']['r']
+    put(surface.raised_patch(f'CTRL_{KEY}_Forearm_Display', screen, .0014, M['display'], 8, 8), 'sensor', 'forearm display', 'lowerarm_r', rig)
+    put(bx(f'CTRL_{KEY}_Forearm_Release_Guard', p+d*.036, (.007, .003, .006), M['yellow'], axes=(d.cross(f), f, d), bevel=.0015), 'dock',
         'guarded release switch (lift the guard, hold 1 s)', 'lowerarm_r', rig)
-    for k_, off in enumerate((-.022, -.008, .006)):                 # three glove-size command bars beside the display (mode, arms, return)
-        put(bx(f'CTRL_{KEY}_Forearm_Drone_Key_{k_}', p+d*off+d.cross(f)*.024+f*.002, (.005, .002, .0055), M['graphite'], axes=(d.cross(f), f, d), bevel=.0015),
+    for k_, off in enumerate((-.020, -.006, .008)):                 # three glove-size command bars beside the display (mode, arms, return)
+        put(bx(f'CTRL_{KEY}_Forearm_Drone_Key_{k_}', p+d*off+d.cross(f)*.026-f*.005, (.004, .0035, .0055), M['joint_hw'], axes=(d.cross(f), f, d), bevel=.0015),
             'sensor', 'drone command key (raised bar, operable in EVA gloves): mode / arms / return-and-dock', 'lowerarm_r', rig)
     # left forearm: suit status (pressure, O2, reserve gas), tether management and the guarded emergency switch
-    la, lb = bone(rig, 'lowerarm_l')
-    cc, rr = section(outer_points(outer, odom, {'lowerarm_l'}), la, lb, .45, .65, .9)
-    pad(_S, KEY, 'Forearm_Suit_Status', la, lb, cc, rr+.010, Vector((0, -.6, .5)), 70, .045, 'lowerarm_l', M['graphite'],
-        'forearm suit status: pressure, O2, CO2, reserve N2, tether state', t=.008, assembly=('PLSS', 'PLSS_PRIMARY'))
-    d = (lb-la).normalized(); f = Vector((0, -.6, .5)); f = (f-d*f.dot(d)).normalized(); p = cc+f*(rr+.0185)
-    put(bx(f'CTRL_{KEY}_Forearm_Status_Display', p, (.018, .0012, .028), M['display'], axes=(d.cross(f), f, d)), 'sensor', 'suit status display', 'lowerarm_l', rig)
-    put(bx(f'CTRL_{KEY}_Forearm_Emergency_Guard', p+d*.038-f*.001, (.007, .003, .006), M['red'], axes=(d.cross(f), f, d), bevel=.0015), 'emergency',
+    p, f, d, screen = info['forearm_mount']['l']
+    put(surface.raised_patch(f'CTRL_{KEY}_Forearm_Status_Display', screen, .0014, M['display'], 8, 8), 'sensor', 'suit status display', 'lowerarm_l', rig)
+    put(bx(f'CTRL_{KEY}_Forearm_Emergency_Guard', p+d*.036, (.007, .003, .006), M['red'], axes=(d.cross(f), f, d), bevel=.0015), 'emergency',
         'guarded emergency switch: suit reserve open, beacon, comms override (works without the drone)', 'lowerarm_l', rig)
-    put(bx(f'CTRL_{KEY}_Forearm_Tether_Key', p-d*.040-f*.001, (.006, .002, .006), M['orange'], axes=(d.cross(f), f, d), bevel=.0015), 'tether',
+    put(bx(f'CTRL_{KEY}_Forearm_Tether_Key', p-d*.036, (.006, .003, .005), M['orange'], axes=(d.cross(f), f, d), bevel=.0015), 'tether',
         'tether reel brake / retract key', 'lowerarm_l', rig)
     # tether reels at the hips (slim)
-    pa, _ = bone(rig, 'pelvis'); hips = outer_points(outer, odom, {'pelvis', 'spine_01'}); hw_ = max(abs(p.x) for p in hips)
+    pa, _ = bone(rig, 'pelvis'); hips = outer_points(info['outer'], info['odom'], {'pelvis', 'spine_01'}); hw_ = max(abs(p.x) for p in hips)
     for side, sg in (('A', 1), ('B', -1)):
         c = Vector((sg*(hw_+.004), pa.y+.01, pa.z+.10))
         put(cyl(f'TETHER_{KEY}_Reel_{side}', c, c+Vector((sg*.020, 0, 0)), .030, M['graphite'], 24), 'tether', f'waist tether reel {side} (one of two independent restraints)',
@@ -1250,9 +1289,9 @@ def pose_frames(H):
 # ---------------------------------------------------------------------------------------------------------------------- kit and sockets
 def kit(rig, info, ls, M, variant):
     """Role marking, the stowed inspection tool (ASSET-14), umbilical and cooling ports on the module, and the RIG-03/04 sockets."""
-    rings = info['rings']; z = 1.31; yf = torso_y(rings, 0, z, False, ev.SUIT['hut_shell_m'])
+    rings = info['rings']; z = CHEST_DISPLAY_Z
     role = 'GUIDED EVA · INSTRUCTOR' if variant['role_band'] == 'gu_blue' else 'GUIDED EVA · VISITOR'
-    put(text(f'MARK_{KEY}_Role', role, Vector((0, yf-.0016, z-.048)), Vector((1, 0, 0)), Vector((0, -1, 0)), .0078, M['text']), 'mark',
+    put(chest_text(f'MARK_{KEY}_Role', role, rings, 0, z-.047, .0078, M['text']), 'mark',
         'role designation (ASSET-15 "GUIDED EVA designation"): ' + variant['markings'], B3, rig)
     # inspection scanner / dosimeter on a chest bracket on the right, clear of the hand controller on the left (EVA-020)
     zt = info['z0']+.05; xt = -.105; yt = torso_y(rings, xt, zt, False, ev.SUIT['hut_shell_m'])
@@ -1306,6 +1345,7 @@ def dress(rig, body, data, variant, key, root_c):
     _M = M
     info = form(rig, body, M, data)
     ls = life_support(rig, info, M)
+    cooling_loop(rig, info, ls, M)
     controls(rig, info, ls, M)
     sockets = kit(rig, info, ls, M, variant)
     rig.data.pose_position = 'POSE'
@@ -1453,7 +1493,8 @@ def clear_arms(rig, act, order, abduct=(0, 6, 12, 18, 24, 30, 36, 42, 48), flex=
     """The suit's arm-to-torso limit (fix 4.2): a pressurised arm cannot fold against the rigid torso or the module. For each system pose,
     an arm whose soft layer meets the torso shell or the module is turned at the shoulder, outward (abduction 0-48 deg, about the axis normal to
     the upper arm and the shoulder's outward direction) and forward or back (+-40 deg, about that outward direction), choosing among the turns
-    that clear it the one that moves the hand least. The keys of that pose are rewritten.
+    that clear it the one that moves the hand least; the poses that hold the hand controller share one turn, so the hand stays on the grip. The keys of
+    that pose are rewritten.
     Returns {pose: {side: dict(abduct_deg, flex_deg, hand_moved_mm, contacts_left)}}; contacts_left > 0: no turn in range clears it."""
     kids = list(rig.children)
     outer = next(o for o in kids if o.name.endswith('OUTER_LAYER')); hut = next(o for o in kids if o.name.endswith('_Torso_Shell'))
@@ -1464,7 +1505,7 @@ def clear_arms(rig, act, order, abduct=(0, 6, 12, 18, 24, 30, 36, 42, 48), flex=
         best = max(((g.weight, names[g.group]) for g in v.groups if g.group in names), default=(0.0, ''))[1]
         side_of.append(best[-1] if best.startswith(ARM_PARTS) and best[-2:] in ('_l', '_r') else '')
     faces = {s: [list(q.vertices) for q in outer.data.polygons if any(side_of[k] == s for k in q.vertices)] for s in 'lr'}   # boundary faces too
-    pb = rig.pose.bones; rig.animation_data.action = act; sc = bpy.context.scene; out = {}
+    pb = rig.pose.bones; rig.animation_data.action = act; sc = bpy.context.scene; out = {}; grip_poses = ev.SUIT['hand_controller']['deploy_poses']
     def rigid():
         dg = bpy.context.evaluated_depsgraph_get(); trees = []
         for o in (hut, mod):
@@ -1475,34 +1516,28 @@ def clear_arms(rig, act, order, abduct=(0, 6, 12, 18, 24, 30, 36, 42, 48), flex=
         dg = bpy.context.evaluated_depsgraph_get(); e = outer.evaluated_get(dg); me = e.to_mesh()
         T = BVHTree.FromPolygons([e.matrix_world @ v.co for v in me.vertices], faces[s]); e.to_mesh_clear()
         return sum(len(t.overlap(T)) for t in trees)
-    for k, nm in enumerate(order):
-        f = k*POSE_SEG; sc.frame_set(f+2); trees = rigid(); res = {}
-        for s in 'lr':
-            n0 = contacts(trees, s)
-            if not n0:
-                continue
-            b = pb[f'upperarm_{s}']; M0 = b.matrix.copy(); h = M0.translation.copy(); u = (pb[f'lowerarm_{s}'].head-h).normalized()
-            hand0 = pb[f'hand_{s}'].head.copy()
-            chest = pb['spine_03'].matrix.translation; o_ = h-chest; o_ = (o_-u*o_.dot(u)).normalized(); ax_a = u.cross(o_).normalized()
-            best = (n0, 0.0, 0.0, 0.0)
-            for a in abduct:
-                for fl in flex:
-                    if not a and not fl:
-                        continue
-                    R = Matrix.Rotation(math.radians(fl), 4, o_) @ Matrix.Rotation(math.radians(a), 4, ax_a)
-                    b.matrix = Matrix.Translation(h) @ R @ Matrix.Translation(-h) @ M0; bpy.context.view_layer.update()
-                    n = contacts(trees, s); mv = (pb[f'hand_{s}'].head-hand0).length
-                    if (n, mv) < (best[0], best[3]):
-                        best = (n, a, fl, mv)
-            R = Matrix.Rotation(math.radians(best[2]), 4, o_) @ Matrix.Rotation(math.radians(best[1]), 4, ax_a)
+    def shoulder(nm, s):
+        """The pose's own shoulder: turn(abduct_deg, flex_deg) sets it, and returns the contacts left and how far the hand went."""
+        sc.frame_set(order.index(nm)*POSE_SEG+2); trees = rigid(); b = pb[f'upperarm_{s}']; M0 = b.matrix.copy(); h = M0.translation.copy()
+        u = (pb[f'lowerarm_{s}'].head-h).normalized(); hand0 = pb[f'hand_{s}'].head.copy()
+        o_ = h-pb['spine_03'].matrix.translation; o_ = (o_-u*o_.dot(u)).normalized(); ax_a = u.cross(o_).normalized()
+        def turn(a, fl):
+            R = Matrix.Rotation(math.radians(fl), 4, o_) @ Matrix.Rotation(math.radians(a), 4, ax_a)
             b.matrix = Matrix.Translation(h) @ R @ Matrix.Translation(-h) @ M0; bpy.context.view_layer.update()
-            q = b.rotation_quaternion.copy()
-            for fr in range(f, f+POSE_SEG):
-                b.rotation_quaternion = q; b.keyframe_insert('rotation_quaternion', frame=fr, group=b.name)
-            sc.frame_set(f+2)
-            res[s] = dict(abduct_deg=best[1], flex_deg=best[2], hand_moved_mm=round(best[3]*1000, 1), contacts_left=best[0])
-        if res:
-            out[nm] = res
+            return contacts(trees, s), (pb[f'hand_{s}'].head-hand0).length
+        return turn
+    for group in [list(grip_poses), *([nm] for nm in order if nm not in grip_poses)]:
+        for s in 'lr':
+            if not any(shoulder(nm, s)(0, 0)[0] for nm in group):
+                continue
+            turn = shoulder(group[0], s); ranked = sorted((*turn(a, fl), a, fl) for a in abduct for fl in flex)
+            clear = [(a, fl) for n, _, a, fl in ranked if n == 0]
+            best = next((t for t in clear if all(shoulder(nm, s)(*t)[0] == 0 for nm in group[1:])), ranked[0][2:])
+            for nm in group:
+                left, moved = shoulder(nm, s)(*best); b = pb[f'upperarm_{s}']; q = b.rotation_quaternion.copy(); f = order.index(nm)*POSE_SEG
+                for fr in range(f, f+POSE_SEG):
+                    b.rotation_quaternion = q; b.keyframe_insert('rotation_quaternion', frame=fr, group=b.name)
+                out.setdefault(nm, {})[s] = dict(abduct_deg=best[0], flex_deg=best[1], hand_moved_mm=round(moved*1000, 1), contacts_left=left)
     rig.animation_data.action = None
     return out
 
