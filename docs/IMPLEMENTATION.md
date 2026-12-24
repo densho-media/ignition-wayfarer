@@ -219,6 +219,11 @@ Measured on 2026-12-24 (#183, cloud container, 4 vCPU, build step alone, relativ
 | a constant that `recipes.py` takes (30 assets) | 183 s | 123 s |
 | parameters or a shared formula | 183 s | as clean |
 
+The whole quick loop without tests went from 207–213 s to 56–58 s, for no edit and for one generator edit; the fingerprint (12–14 s) and the draft
+previews (about 30 s) are now its largest steps. After four edits built one by one, all 72 files held the same data as a full rebuild of the edited
+tree. A file rebuilt over itself, with or without records, may differ from one built from nothing in camera datablock names (`.001`), unused
+materials and the face order of the station figures' end caps (`WF_STATION`).
+
 Blender and the per-step timeout can be overridden with `WAYFARER_BLENDER` and `WAYFARER_STEP_TIMEOUT`.
 
 
