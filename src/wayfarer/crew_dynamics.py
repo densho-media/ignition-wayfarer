@@ -372,7 +372,7 @@ ACCESS_STEP_M = 0.1       # IMPLEMENTATION: waypoint spacing of the body through
 ACCESS_GRIP_ZONE_M = 0.10  # PROTOTYPE technique: before the sync each corner of the line has a grip in reach this far of line either side
                            # (the hands catch and push off there); between corners the body coasts with no hand force (zero field)
 cadd = crew_transfer.add   # (a, b, k) -> a + k b
-TRUNK_GRIPS = ('trunk handrail', 'refuge port handrail', 'storeroom port handrail')
+TRUNK_GRIPS = ('trunk handrail', 'refuge port handrail', 'storeroom port handrail', 'helm port handrail')
 
 
 def _access_world(s, j=None):
@@ -740,7 +740,8 @@ def excursion_stages(s):
     import station
     import ring_circulation
     import walk_obstacles
-    return {'boarding': station.stage(s), 'access_b': access_stage(s, 2), 'tube_b': tube_stage(s, 2),
+    import helm_room
+    return {'boarding': station.stage(s), 'helm': helm_room.stage(s), 'access_b': access_stage(s, 2), 'tube_b': tube_stage(s, 2),
             'circuit': {f"RING_{'AB'[j-1]}": ring_circulation.stage(s, j)|{'obstacles': walk_obstacles.ring_obstacles(s, j)}
                         for j in range(1, habitat_ring.ring_count(s)+1)}}
 

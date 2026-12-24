@@ -18,6 +18,7 @@ STATUS = {'TRUNK': 'OPEN OD-002: crew trunk in the spine bore; pressure shell an
           'SPINE_PORT': 'OPEN OD-002: spine-wall hatch into the rotary vestibule; framed spine opening not designed',
           'FITTING_CONNECTOR': 'OPEN D1/E4: connector from the crew trunk to the fitting; hatch and isolation not designed',
           'REFUGE_PORT': 'OPEN OD-011: refuge entry from the crew trunk; hatch, second egress and framed spine opening not designed',
+          'HELM_PORT': 'OPEN HELM-001: helm room entry from the crew trunk; hatch seal, latch and framed spine opening not designed',
           'STORE_PORT': 'OPEN HUM-002: SP-45 storeroom entry from the crew trunk; hatch seal, latch and framed spine opening not designed',
           'VESTIBULE': 'OPEN OD-002/MEC-006: hatch-isolated rotary vestibule; seals, volume and procedure not designed',
           'VESTIBULE_GUARD': 'OPEN OD-002/MEC-015: guard cavity between the primary and secondary rotary seal planes; seals, pressure sensing and procedure not designed',

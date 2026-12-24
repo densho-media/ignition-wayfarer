@@ -7,7 +7,7 @@
 | Model base | main 47f0a68; `data/architecture/fiji_crown.json` FICTIONAL_PRODUCTION, inputs_hash 3940e6e3b638701d (as the mission replay flies it); verified rating 21.77 MN (#22) |
 | Salvaged from | none |
 | Open owner questions | none blocking; E1-E3 in REPORT.md section 7 are inputs for later program pieces (#89, #93) |
-| Review | REPORT.md (section 9 for the helm, #93); data `results/flight.json`, `data/simulations/wf_flight_v1.json` |
+| Review | REPORT.md (section 9 for the helm, #93; section 10 for the faster integrator, #185); data `results/flight.json`, `results/integrator_scan.json`, `results/integrator_bench.json`, `data/simulations/wf_flight_v1.json` |
 
 # Headless flight from Earth to Mars (#88, WF-4)
 
@@ -41,3 +41,6 @@ library only, about 10 s), lab tests in `tests/` (outside CI). Lab code: the bui
   origin at the ship. Plain float64 metres keep 1 cm to about 300 AU and 2 m at one light-year.
 - #93 runtime: the Godot port integrates the single heliocentric frame (the reference of section 5), which matches the checkpoints to
   1.5 cm in float64 and needs no frame handover; the player steers with throttle, a course offset and E-guidance to the fixed arrival.
+- #185 runtime: Runge-Kutta-Nyström steps (three force evaluations) of 60 s, or 600 s where the gravity field turns by at most 0.002 rad in
+  a stride and guidance is off. The choice depends only on the flight's own state, never on warp or device, so replays stay bitwise. A
+  command cuts the step under way at the next whole second, which also lets a throttle change act within 1 s instead of 60 s.
