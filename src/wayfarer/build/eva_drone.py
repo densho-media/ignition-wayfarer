@@ -1,5 +1,5 @@
 """WAYFARER_EVA_DRONE, the companion drone of the Wayfarer EVA system (docs/WAYFARER_EVA_SYSTEM.md): a suit-docking robotic service
-spacecraft with two folding manipulators, a tool cartridge, 20 cold-gas thrusters and a sensor nose. PROTOTYPE equipment, not an S&E 51
+spacecraft with two folding manipulators, a tool cartridge, 26 cold-gas thrusters and a sensor nose. PROTOTYPE equipment, not an S&E 51
 fleet class (data/eva_drone.toml).
 
   blender --background --factory-startup --python-exit-code 1 --python src/wayfarer/build/eva_drone.py
@@ -30,10 +30,11 @@ from mathutils import Matrix, Vector
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path[:0] = [str(ROOT/'src/wayfarer'), str(ROOT/'src/wayfarer/build')]
+import eva_drone_detail as detail
 import eva_suit
 import eva_system as ev
 from common import OWNER, begin, save
-from eva_geometry import SYSTEM, bx, capsule, cyl, lathe, lin, link, materials, merged, mesh, nozzle_mesh, text, torus, tube_path
+from eva_geometry import SYSTEM, bx, capsule, cyl, lathe, lin, link, materials, merged, mesh, nozzle_mesh, torus, tube_path
 from spec import load
 
 ASSET = 'WF_EVA_DRONE'
@@ -45,6 +46,8 @@ COLS = {}
 INDEX = []
 BAY_OPEN_DEG = 150.0          # gull-wing cover opening: from its drooping closed slope to upright, clear of the arm's swing
 UTILITY_CLOCK_DEG = 90.0      # utility gripper clocking on arm B's flange (see drivers())
+WRIST_CAMERA_RISE_M = .031
+HANDHOLD_Y_M = -.175          # forward of the tail clusters: at -.215 the dorsal plumes washed the grip
 POSE_SEG = 10                 # DRONE_ARM_POSES: one pose every POSE_SEG frames
 
 
@@ -225,7 +228,7 @@ def body(M, f, rig, layout):
     """Shell, core, bay covers, vessels and internals, keel and dock hardware. Returns the objects later steps need."""
     D = ev.DRONE; L2 = f['L2']; hw = f['hw']; xc = f['xc']; xi = f['xi']; zv = f['zv']; ztop = f['ztop']; y_b0, y_b1 = f['bay']
     TR = D['tool_trough']; R = lambda o, s, job, bn='chassis', **kw: put(o, s, job, bn, rig, **kw); out = {}
-    ys = merged(lin(-L2, L2, 61), [y_b0-.003, y_b0+.003, y_b1-.003, y_b1+.003, TR['y_from_m']-.003, TR['y_from_m']+.003, TR['y_to_m']-.003,
+    ys = merged(lin(-L2, -L2+.066, 12), lin(-.140, .200, 9), lin(L2-.054, L2, 12), [y_b0-.003, y_b0+.003, y_b1-.003, y_b1+.003, TR['y_from_m']-.003, TR['y_from_m']+.003, TR['y_to_m']-.003,
                                    TR['y_to_m']+.003])
     def core_top(x, y):
         return TR['floor_z_m'] if TR['y_from_m'] < y < TR['y_to_m'] else ztop(x, y)+.004*(1 if abs(y) < L2-.03 else 0)
@@ -237,12 +240,13 @@ def body(M, f, rig, layout):
     for sx, side in ((1, 'L'), (-1, 'R')):
         def cols(y, sx=sx):
             w = hw(y)-(.008 if y_b0 < y < y_b1 else 0.0)            # under a cover the shell's rim stays 8 mm inside it
-            xs = lin(xc+.003, xi-.002, 9)+[xi+.002+(max(xi+.006, w)-xi-.002)*math.sin(math.pi/2*s_) for s_ in lin(0, 1, 16)]
+            bend = min(xi, xc+(w-xc)*.72)                           # the tail plan is narrower than the bay line
+            xs = lin(xc+.003, bend-.002, 9)+[bend+.002+(w-bend-.002)*math.sin(math.pi/2*s_) for s_ in lin(0, 1, 16)]
             return [sx*v for v in xs][::(1 if sx > 0 else -1)]
         def top(x, y):
             return f['floor'](x) if f['in_bay'](x, y) else ztop(x, y)
         def mof(c, n):
-            return 1 if f['in_bay'](c.x*1.0, c.y) or (y_b0-.004 < c.y < y_b1+.004 and abs(c.x) > xi-.004 and abs(n.y) > .5) or \
+            return 1 if (f['in_bay'](c.x*1.0, c.y) and n.z > -.5) or (y_b0-.004 < c.y < y_b1+.004 and abs(c.x) > xi-.004 and abs(n.y) > .5) or \
                 (abs(abs(c.x)-xi) < .004 and y_b0 < c.y < y_b1 and abs(n.x) > .5) else 0
         sh = slab(f'DRN_Shell_{side}', ys, cols, zv, top, mof, [M['drone'], M['drone_dark']])
         shells.append(R(sh, 'drone', f'{side} vessel cover: composite thermal / MMOD skin over the COPV, the nose and tail pods with the '
@@ -263,8 +267,8 @@ def body(M, f, rig, layout):
             so = cv.modifiers.new('Skin', 'SOLIDIFY'); so.thickness = .003; so.offset = -1.0; so.use_even_offset = True; so.use_rim = True
             R(cv, 'drone', f'arm bay cover {side}, {part.lower()} leaf: closed over the stowed arm (one closed shell in flight and docked); '
               f'opens {BAY_OPEN_DEG:.0f} deg about its core-side hinge; {why}', f'bay_{side}_{part.lower()}')
-        hl = [Vector((sx*xi, y, ztop(sx*xi, y)+.001)) for y in lin(y_b0+.004, y_b1-.004, 12)]
-        R(tube_path(f'DRN_Bay_Hinge_{side}', hl, .0028, M['graphite'], 8), 'drone_frame', f'bay cover hinge {side} (piano hinge, actuated)')
+        hl = [Vector((sx*xi, y, ztop(sx*xi, y)-.0022)) for y in lin(y_b0+.004, y_b1-.004, 12)]
+        R(tube_path(f'DRN_Bay_Hinge_{side}', hl, .0018, M['graphite'], 8), 'drone_frame', f'bay cover hinge {side} (piano hinge, actuated)')
     out['shells'] = shells; out['core'] = core
     vv = D['vessels']; r_v = vv['outer_d_m']/2; zvs = zv(vv['x_m'])+.003+r_v; out['vessels'] = []
     b = ev.budget()
@@ -360,7 +364,8 @@ def sensors(M, f, rig):
                      ('Nose_L', Vector((.11, .222, ztop(.11, .222)+.0005)), Vector((0, 0, 1))), ('Nose_R', Vector((-.11, .222, ztop(-.11, .222)+.0005)), Vector((0, 0, 1)))):
         d = d.normalized(); R(cyl(f'SENS_Drone_Prox_{nm}', p-d*.002, p+d*.0015, .0055, M['lens'], 16), 'sensor', 'proximity sensor (ToF)')
     yt = -.215; xt = .085; zt_ = ztop(xt, yt)
-    R(cyl('SENS_Drone_Star_Tracker_Baffle', Vector((xt, yt, zt_-.002)), Vector((xt, yt, zt_+.013)), .015, M['graphite'], 24, r_b=.017), 'sensor',
+    R(lathe('SENS_Drone_Star_Tracker_Baffle', Vector((xt, yt, zt_-.002)), Vector((0, 0, 1)), [(0, .015), (.015, .017), (.015, .0155), (.009, .0120)], M['graphite'],
+            24, True, False), 'sensor',
       'star tracker baffle (attitude reference)')
     R(cyl('SENS_Drone_Star_Tracker', Vector((xt, yt, zt_+.007)), Vector((xt, yt, zt_+.0095)), .011, M['lens'], 20), 'sensor', 'star tracker lens')
     zt = ztop(0, .0)+.0045
@@ -368,7 +373,7 @@ def sensors(M, f, rig):
     for nm, y in (('RAD', .185), ('MAG', .215)):
         R(bx(f'SENS_Drone_{nm}_Window', Vector((0, y, ztop(0, y)+.0045)), (.014, .008, .0008), M['lens'], bevel=.001), 'sensor',
           'embedded radiation dosimeter window' if nm == 'RAD' else 'embedded three-axis magnetometer window')
-        R(text(f'MARK_Drone_{nm}', nm, Vector((0, y, ztop(0, y)+.0054)), Vector((-1, 0, 0)), Vector((0, 0, 1)), .0065, M['text_light']), 'mark', 'sensor label')
+        R(detail.label(f'MARK_Drone_{nm}', nm, Vector((0, y, ztop(0, y)+.0054)), Vector((1, 0, 0)), Vector((0, 0, 1)), .0065, M['text_light']), 'mark', 'sensor label')
 
 
 def tools(M):
@@ -458,11 +463,11 @@ def manipulators(M, rig, arms):
         P_(cyl(f'ARM_{K}_Flange', F_-Vector((0, .005, 0)), F_, ev.COUPLING['outer_d_m']/2, M['metal'], 28), 'tool flange: GU-SIF-S (bayonet, conical seat, '
            'six spring contacts)', f'arm_{K}_roll')
         if K == 'A':
-            c = F_+Vector((0, -.014, rw+.004))
+            c = F_+Vector((0, -.008, WRIST_CAMERA_RISE_M))               # clear of the flange's bayonet lugs, so it sees the tool tip
             P_(cyl('ARM_A_Wrist_Cam', c-Vector((0, .008, 0)), c+Vector((0, .006, 0)), .0062, M['graphite'], 16), 'wrist camera housing (close-range + macro)', 'arm_A_roll')
             P_(cyl('ARM_A_Wrist_Cam_Lens', c+Vector((0, .006, 0)), c+Vector((0, .0075, 0)), .0042, M['lens'], 16), 'wrist camera lens', 'arm_A_roll')
             P_(torus('ARM_A_Wrist_Ring_Light', c+Vector((0, .0068, 0)), Vector((0, 1, 0)), .0056, .0009, M['lens_light'], 16, 6), 'ring light', 'arm_A_roll')
-        P_(text(f'MARK_Arm_{K}', K, (S+E)/2+Vector((sx*lk*.96, 0, 0)), Vector((0, -sx, 0)), Vector((sx, 0, 0)), .011, M['text']), f'arm identification {K}',
+        P_(detail.label(f'MARK_Arm_{K}', K, (S+E)/2+Vector((sx*lk*.96, 0, 0)), Vector((0, -sx, 0)), Vector((sx, 0, 0)), .011, M['text']), f'arm identification {K}',
            f'arm_{K}_upper')
     return parts
 
@@ -490,7 +495,7 @@ def service(M, f, rig):
             p = Vector((sx*(xc+.013), y, ztop(sx*(xc+.013), y)+.001))
             R(cyl(f'DRN_Fastener_{"L" if sx > 0 else "R"}_{int(y*1000)}', p-Vector((0, 0, .001)), p+Vector((0, 0, .0012)), .0032, M['steel'], 10),
               'drone_frame', 'quarter-turn fastener (glove-operable with the driver tool)')
-        yh = -.215; xh = sx*(hw(yh)-.030); zh = ztop(xh, yh)
+        yh = HANDHOLD_Y_M; xh = sx*(hw(yh)-.030); zh = ztop(xh, yh)
         R(tube_path(f'DRN_Handhold_{"L" if sx > 0 else "R"}', [Vector((xh, yh-.030, zh-.004)), Vector((xh, yh-.022, zh+.013)), Vector((xh, yh+.022, zh+.013)),
                                                                Vector((xh, yh+.030, zh-.004))], .0052, M['graphite'], 12), 'drone_frame',
           'glove-size handhold on the tail pod (crew handling, stowage, manual docking assist)')
@@ -500,11 +505,11 @@ def service(M, f, rig):
       'emergency N2 isolation valve (red): closes the vessels from outside; a crew member can safe a drone by hand')
     R(torus('TETHER_Drone_Point', Vector((0, -L2-.004, .012)), Vector((1, 0, 0)), .011, .0032, M['steel'], 20, 6), 'tether', 'tether / retrieval point (rated)')
     zt = ztop(0, .08)+.0047
-    R(text('MARK_Drone_ID', 'EVA-CD 07', Vector((0, .080, zt)), Vector((-1, 0, 0)), Vector((0, 0, 1)), .0105, M['text_light']), 'mark', 'drone identification')
+    R(detail.label('MARK_Drone_ID', 'EVA-CD 07', Vector((0, .080, zt)), Vector((1, 0, 0)), Vector((0, 0, 1)), .0105, M['text_light']), 'mark', 'drone identification')
     for sx in (1, -1):
-        x = sx*(xi-.035)
-        R(text(f'MARK_Drone_ShipName_{"L" if sx > 0 else "R"}', 'G.U. WAYFARER 001', Vector((x, -.20, ztop(x, -.20)+.0008)), Vector((0, -sx, 0)),
-               Vector((0, 0, 1)), .0062, M['text']), 'mark', 'official marking (small)')
+        x = sx*.103; y = -.074
+        R(detail.label(f'MARK_Drone_ShipName_{"L" if sx > 0 else "R"}', 'G.U. WAYFARER 001', Vector((x, y, 0)), Vector((0, sx, 0)),
+               Vector((0, 0, 1)), .0100, M['text'], detail.panel_face(f)), 'mark', 'official marking (small)')
     return slots
 
 
@@ -661,6 +666,8 @@ def main():
     poses = arm_poses(rig, arms); pose_library(rig, poses)
     bpy.context.view_layer.update()
     com, total, rows = mass_model(rig, objs)
+    detail.refine(M, f, rig, objs['clusters'], objs['nozzles'], put)
+    detail.finish_meshes(list(root_c.all_objects))
     rig['eva_drone'] = json.dumps(dict(id=ID, nozzles=objs['nozzles'], clusters={k: [list(c), sx, sy] for k, (c, sx, sy) in objs['clusters'].items()},
                                        com_local=com, mass_model_kg=total, arm_parts={K: [o.name for o in v] for K, v in objs['arm_parts'].items()},
                                        tools={k: r.name for k, r in tl.items()}, slots={k: e.name for k, e in objs['slots'].items()},
@@ -672,11 +679,12 @@ def main():
     for lc in bpy.context.view_layer.layer_collection.children[ID].children:
         for sub in lc.children:
             sub.exclude = True
+    detail.far_version(M, f, objs['clusters'], slab)
     t = bpy.data.texts.get('WF_EVA_DRONE_SNAPSHOT') or bpy.data.texts.new('WF_EVA_DRONE_SNAPSHOT'); t.clear()
     t.write((root/'data/eva_drone.toml').read_text())
     if not args.no_save:
         save(path, root_c, spec_text, source_text)
-    print(f'WF_EVA_DRONE parts={len(INDEX)} nozzles={len(objs["nozzles"])} com={com} mass_model={total} kg', flush=True)
+    print(f'WF_EVA_DRONE parts={len(root_c.all_objects)} nozzles={len(objs["nozzles"])} com={com} mass_model={total} kg', flush=True)
 
 
 if __name__ == '__main__':
