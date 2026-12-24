@@ -8,7 +8,7 @@ const SURFACES := {
 	"cloth": ["mattress", "curtain", "blanket", "cushion", "pocket", "strap", "Burn_Couch", "Interior_Common", "mat", "Net"],
 	"grip": ["Interior_Deck"],
 	"metal": ["Handrail", "CircRail", "fastener", "bezel", "Garden_Rack", "Workshop", "tray", "tool", "StoreroomRack"],
-	"panel": ["_Habitat_", "Overhead", "CircPortal", "CircCorridor", "CrewPassage", "CrewTrunk", "CrewVestibule", "RefugeLiner", "StoreroomShell"],
+	"panel": ["_Habitat_", "Overhead", "CircPortal", "CircCorridor", "CrewPassage", "CrewTrunk", "CrewVestibule", "RefugeLiner", "StoreroomShell", "HelmShell"],
 	"paint": ["Stowage", "Hygiene", "Medical", "Laboratory", "Operations", "Life_Support", "Fit_locker", "Fit_cover", "panel_", "housing", "EntryFrame",
 		"CircDoor", "EntryHatch", "Interior_Console", "Interior_Bunk", "Fit_frame", "Container", "Shelf"],
 }

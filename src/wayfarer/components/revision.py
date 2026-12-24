@@ -9,6 +9,7 @@ import rotor as rotor_parts
 import rotor_interface
 import habitat_ring
 import layout
+import lookout
 import drive_manifold
 import radiator_health as rh
 import warm_panels
@@ -323,6 +324,9 @@ def ring_asset(c,s,assets,j):
             if q['name']==f'Ring_{j}_Hoop_Inner' and crew_transfer.hoop_cuts(s,j):
                 # HUM-001 zone 5: the hollow crew tubes pass through the inner hoop into their sectors (framed openings OPEN).
                 obj=cut(obj,crew_transfer.hoop_cuts(s,j));obj['crew_openings']=len(crew_transfer.hoop_cuts(s,j))
+                if lookout.here(s,j):
+                    # LOOK-001: the skylight's opening through the same hoop.
+                    obj=cut(obj,[lookout.hoop_box(s)]);obj['skylights']=1
             obj.parent=parent
             obj['evidence_ref']='ring_architecture';obj['rule_ref']='ring_shielding'
             obj['geometry_basis']='PROTOTYPE display frame; section, spokes and sizing are OPEN (08!A53, OD-016)';obj['geometry_status']='PROTOTYPE'
