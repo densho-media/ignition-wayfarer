@@ -7,6 +7,7 @@ import math
 import habitat_interior
 import habitat_ring
 import human_entry
+import lookout
 import production_detail
 import ring_circulation
 import route_fitout
@@ -87,8 +88,7 @@ def sector_boxes(s, ring, sector, function):
 def handrail_boxes(s, j):
     r = ring_circulation.section(s)['floor_r']-s['ring_circulation']['handrail_height_m']
     for fill in ring_circulation.fills(s, j):
-        stations = ring_circulation.handrail_stations(s, fill)
-        for side, u in ring_circulation.handrail_u(s).items():
+        for side, u, stations in ring_circulation.handrail_runs(s, fill):
             for a, b in zip(stations, stations[1:]):
                 yield (f"Ring_{j}_Circ_Handrail{side}_{fill['fill']}", rod_box(ring_circulation.radial(u, r, a), ring_circulation.radial(u, r, b),
                                                                              ring_circulation.HANDRAIL_RADIUS_M))
@@ -107,6 +107,9 @@ def ring_obstacles(s, j):
                     [ring_circulation.sector_dir(q['angle'], a) for a in axes], half)
     for name, (centre, axes, half) in handrail_boxes(s, j):
         add(name, None, centre, axes, half)
+    if lookout.here(s, j):
+        for name, centre, axes, half in lookout.obstacles(s):
+            add(name, None, centre, axes, half)
     return out
 
 

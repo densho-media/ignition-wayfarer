@@ -129,6 +129,9 @@ def service(c,s):
     obj['role']='refuge inner pressure wall';obj['canon_status']='OPEN';obj['source_ref']='storm_refuge';obj['evidence_ref']='human_entry_workflow'
     obj['geometry_basis']='PROTOTYPE HUM-001 refuge leg: closes the cavity inside the clearance to the spine, so the cavity keeps its volume; unshielded inner face (OD-011)'
     storeroom(c,s)
+    if 'helm_room' in s:
+        import helm
+        helm.build(c,s)
     import survival
     survival.hull(c,s)     # SP-49 placard, SP-53 / Eye A25-A26 terminals, A29 trackers, SP-51 crawler track (PROTOTYPE envelopes)
     import exterior

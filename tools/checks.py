@@ -43,13 +43,13 @@ TABLE_TARGETS = {'vertex_engine': 'VERTEX_ENGINE', 'vertex_research': 'VERTEX_RE
 # Inspection groups (validation/inspect.py GROUPS) by the modules whose geometry or state they check.
 INSPECT_GROUPS = {
     'drive': {'drive_manifold', 'drive_hot_section', 'drive', 'first_ignition', 'vertex_engine', 'vertex_cluster', 'vertex', 'fiji_crown'},
-    'rotation': {'habitat_ring', 'habitat_interior', 'rotor_interface', 'rotor', 'interior', 'sector_whitebox', 'route_fitout', 'revision',
+    'rotation': {'habitat_ring', 'habitat_interior', 'rotor_interface', 'rotor', 'interior', 'sector_whitebox', 'route_fitout', 'revision', 'lookout', 'lookout_bay',
                  'crew_transfer', 'crew', 'production_detail', 'production'},
-    'hull': {'hull_geometry', 'hull', 'human_entry', 'survival', 'survival_fit', 'storeroom', 'power', 'power_storage', 'fitout'},
+    'hull': {'hull_geometry', 'hull', 'human_entry', 'survival', 'survival_fit', 'storeroom', 'helm_room', 'power', 'power_storage', 'fitout'},
     'thermal': {'thermal_geometry', 'radiator_health', 'radiator_net_area', 'warm_panels', 'revision', 'radiator_inspect'},
     'forward': {'forward_shield', 'forward', 'eye_placement', 'forward_inspect', 'drones', 'drone_fleet'},
     'timeline': {'flight_timeline', 'drive_manifold', 'forward_shield', 'radiator_health'},
-    'route': {'human_entry', 'crew_transfer', 'route_fitout', 'fitout', 'crew', 'hull', 'storeroom', 'production_detail', 'production'},
+    'route': {'human_entry', 'crew_transfer', 'route_fitout', 'fitout', 'crew', 'hull', 'storeroom', 'helm_room', 'helm', 'lookout', 'lookout_bay', 'production_detail', 'production'},
 }
 # Neighbouring interfaces: shared clearances, pressure boundaries and mechanisms. The hull contact check (every hull shell, fitting,
 # refuge, hub mechanism and crew part against all other geometry) is the neighbour of every geometry group.
