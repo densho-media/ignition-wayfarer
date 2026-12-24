@@ -1661,7 +1661,8 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                                          'the back-forward cache off (with it on, Chrome keeps left pages until it evicts them)'}
 
         if 'phone' in sections or 'pages' in sections:
-            page.send('Emulation.setDeviceMetricsOverride', {'width': 390, 'height': 844, 'deviceScaleFactor': 2, 'mobile': True})
+            upright = {'width': 390, 'height': 844, 'deviceScaleFactor': 2, 'mobile': True}
+            page.send('Emulation.setDeviceMetricsOverride', upright)
             page.send('Emulation.setTouchEmulationEnabled', {'enabled': True, 'maxTouchPoints': 5})
         if 'phone' in sections:
             # Phone: the start page and the viewer at 390 x 844 with touch.
@@ -1930,8 +1931,15 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                             page.js("document.querySelector('[data-repair=repair]').click()"); repaired = visit()
                             scrub_to(1000); done = visit()
                             page.frames(); page.screenshot(out / 'phone_build_visit_end.png')
+                            links = page.js("[...document.querySelectorAll('#vscan a')].map(a => a.getAttribute('href'))")
                             record_check('build: the visit steps by touch, and only a set that passes the scan is installed', second == 'lift' and not refused['installed']
                                          and repaired['stop'] == 'inspection' and done['installed'], second=second, refused=refused, repaired=repaired, done=done)
+                            # Seeking about inside the repair (#181) shows the same moment whichever way the visitor came, and the last stop
+                            # leads on to the ship in service
+                            phase = lambda at: (scrub_to(at), page.js("window.buildSeq.visit().inspection.phase"))[1]
+                            there, back = [phase(at) for at in (690, 705, 720, 745)], [phase(at) for at in (745, 720, 705, 690)]
+                            record_check('build: seeking in a repair gives the same moment both ways, and the end leads to the ship in service', there == back[::-1]
+                                         and len(set(there)) == 4 and links == ['../../interior/', '#trace-service'], there=there, back=back, links=links)
                             page.js("document.querySelector('#stage').scrollIntoView({block: 'center'})")
                             x, y = page.centre_of('#build-view')
                             page.touch('touchStart', [(x, y)])
@@ -1944,6 +1952,28 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                             left = page.js("(() => ({visit: window.buildSeq.visit(), geometries: window.buildSeq.stats().geometries, steps: !document.querySelector('#seqview').hidden}))()")
                             record_check('build: dragging leaves the route and one tap returns, and leaving the visit frees the yard, no overflow', turned['looking'] and not returned['looking']
                                          and not overflow and left['visit'] is None and left['steps'] and left['geometries'] <= before, turned=turned, returned=returned, left=left, before=before)
+                            # A second visit, on a phone held sideways, reloaded in the middle of a repair: the same place, the 3D view back, and
+                            # picture and controls together on the screen (#181)
+                            page.send('Emulation.setDeviceMetricsOverride', {'width': 844, 'height': 390, 'deviceScaleFactor': 1, 'mobile': True})
+                            tap('[data-mode=visit]')
+                            again = page.wait('!!(window.buildSeq.visit() && window.buildSeq.visit().live)', 120)
+                            page.js("document.querySelectorAll('#vstops button')[10].click()")
+                            page.js("document.querySelector('[data-scan=hold]').click()")
+                            scrub_to(1000)
+                            page.js("document.querySelector('[data-repair=repair]').click()"); scrub_to(720)
+                            place = "(() => { const v = window.buildSeq.visit(); return {stop: v.stop, scenario: v.scenario, phase: v.inspection.phase, progress: v.progress}; })()"
+                            left_at = page.js(place)
+                            page.send('Page.reload')
+                            time.sleep(1)
+                            resumed = page.wait('!!(window.buildSeq && window.buildSeq.visit() && window.buildSeq.visit().live)', 300)
+                            back_at = page.js(place) if resumed else None
+                            page.frames(); page.screenshot(out / 'phone_build_visit_landscape.png')
+                            fits = page.js("(() => { const top = document.querySelector('#stage').getBoundingClientRect().top, tools = document.querySelector('.vtools').getBoundingClientRect().bottom; "
+                                           "return {together_px: Math.round(tools - top), screen_px: innerHeight, overflow: document.documentElement.scrollWidth > innerWidth}; })()")
+                            record_check('build: a second visit held sideways resumes the same moment of a repair after a reload, picture and controls on one screen', bool(again)
+                                         and back_at == left_at and left_at['scenario'] == 'repair' and fits['together_px'] <= fits['screen_px'] and not fits['overflow'],
+                                         left_at=left_at, back_at=back_at, **fits)
+                            page.send('Emulation.setDeviceMetricsOverride', upright)
                         else:
                             record_check('build: the visit to Luna Yard opens on the loaded ship', False)
                     else:

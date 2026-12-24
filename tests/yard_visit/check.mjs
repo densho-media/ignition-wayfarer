@@ -19,7 +19,8 @@ const INSETS = { portrait: { top: 0.1, right: 0.05, bottom: 0.3, left: 0.05 }, l
 const TALL_CAPTION = { top: 0.06, right: 0.05, bottom: 0.45, left: 0.05 };
 const insetsAt = aspect => aspect === ASPECTS.tallCaption ? TALL_CAPTION : aspect < 1 ? INSETS.portrait : INSETS.landscape;
 const TRACE_STAGES = ['surface', 'lift', 'freight', 'harbor', 'yard', 'qa', 'install', 'proving', 'service'];
-const ROUTE_STEPS = 4000, RETURN_STEPS = 1000, EPS = 1e-6;
+const ROUTE_STEPS = 4000, RETURN_STEPS = 1000, EPS = 1e-6, NEAR_MIDDLE = 0.75;
+const steps = n => Array.from({ length: n + 1 }, (_, i) => i / n);
 const corners = b => [0, 1, 2, 3, 4, 5, 6, 7].map(i => [i & 1 ? b.max[0] : b.min[0], i & 2 ? b.max[1] : b.min[1], i & 4 ? b.max[2] : b.min[2]]);
 const distance = (a, b) => Math.hypot(...a.map((v, i) => v - b[i]));
 const inFrame = (pose, aspect, points, name) => {
@@ -75,6 +76,13 @@ for (const [sample, places] of Object.entries(SAMPLES)) {
     for (const id of ['departure', 'berth']) for (const k of [0, 0.5, 1]) {
       const s = visit.stops.find(x => x.id === id), pose = visit.seek(s.start + (s.at - s.start) * k + EPS * (1 - k), view);
       if (id === 'departure' || k === 1) inFrame(pose, aspect, shuttlePoints(pose.shuttle), `${name} ${id} shuttle at ${k}`);
+    }
+    const alongShip = steps(20).flatMap(x => steps(4).flatMap(y => steps(4).map(z => [x, y, z].map((k, i) => yard.ship.min[i] + k * (yard.ship.max[i] - yard.ship.min[i])))));
+    for (const p of steps(ROUTE_STEPS)) {
+      const pose = visit.seek(p, view);
+      if (pose.place !== 'yard' || !pose.moving) continue;
+      const seen = [...alongShip, ...corners(yard.envelope)].map(point => project(pose, aspect, point));
+      assert.ok(seen.some(q => q.depth > 0 && Math.abs(q.x) < NEAR_MIDDLE && Math.abs(q.y) < NEAR_MIDDLE), `${name}: the way to ${pose.stop} looks past the yard at ${p}`);
     }
     const approach = visit.stops.find(s => s.id === 'approach');
     for (const k of [0.01, 0.5, 1]) {
