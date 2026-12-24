@@ -16,6 +16,7 @@ extends Node
 
 const WARP_MAX_I := 5
 const TICKS_UNTIL_THE_SWITCH := 4.0
+const COMMAND_JUMP_LIMIT_M := 0.01
 var fails: Array = []
 var notes := {}
 var t0 := 0
@@ -184,12 +185,15 @@ func _replay_vs_88() -> void:
 		fail("the runtime flight departs from #88 by %.3f m" % worst)
 
 ## The same commands, issued as the visitor would (as soon as the flight reaches their time) while 60 Hz ticks run at a warp profile,
-## then replayed in one call at the grid times they acted from: the state must be bitwise the same. Done for three warp profiles.
+## then replayed in one call at the times they acted from: the state must be bitwise the same. Done for three warp profiles. Each
+## command must act within a second of mission time and leave the ship shown where it was.
 func _warp_invariance() -> void:
 	var t_ign := float(model.plan["t_ign"])
 	var cmds := [[t_ign + 7200.0, "throttle", 0.6], [t_ign + 7230.0, "yaw", 2.0], [t_ign + 30000.0, "guide", null]]
 	var end := t_ign + 40000.0
 	var out := {}
+	var jump_m := 0.0
+	var delay_s := 0.0
 	for w in [[1.0, 3.0], [1000.0, 2.0], [100000.0, 1.0]]:       # [warp, wall seconds at that warp], then 100,000x to the end
 		var b := WfFlightModel.new().setup(model.sc)
 		b.met = t_ign + 7199.0 if w[0] == 1.0 else 0.0           # 1x from just before the first command (1x from the epoch is 6 h)
@@ -201,8 +205,13 @@ func _warp_invariance() -> void:
 		var ticks := 0
 		while b.t < end and ticks < 400000:
 			while ci < cmds.size() and b.met >= cmds[ci][0]:
-				applied.append([b.t, cmds[ci][1], cmds[ci][2]])
+				var before: Array = b.sample()["r"]
 				b.command_helm(cmds[ci][1], cmds[ci][2])
+				var after: Array = b.sample()["r"]
+				for k in 3:
+					jump_m = maxf(jump_m, absf(float(after[k]) - float(before[k])))
+				delay_s = maxf(delay_s, b.t - b.met)
+				applied.append([b.t, cmds[ci][1], cmds[ci][2]])
 				ci += 1
 			b.tick(1.0 / 60.0)
 			ticks += 1
@@ -212,11 +221,16 @@ func _warp_invariance() -> void:
 		var a := WfFlightModel.new().setup(model.sc)
 		for c in applied:
 			a.advance_to(c[0])
+			a.met = c[0]
 			a.command_helm(c[1], c[2])
 		a.advance_to(b.t)
 		out[str(w[0])] = {"ticks": ticks, "applied_at": applied.map(func(c): return c[0]), "hash": b.state_hash(), "one_call": a.state_hash()}
 		if a.state_hash() != b.state_hash() or applied.size() != cmds.size():
 			fail("warp %sx: the ticked flight differs from the same commands in one call" % w[0])
+	out["command_jump_m"] = jump_m
+	out["command_delay_s"] = delay_s
+	if jump_m > COMMAND_JUMP_LIMIT_M or delay_s > WfFlightModel.COMMAND_GRID_S:
+		fail("a helm command moved the ship shown by %.4f m or acted %.1f s late" % [jump_m, delay_s])
 	notes["warp_invariance"] = out
 
 func _compare(ref: WfFlightModel, met_leave: float, ticks_leave: int, where: String) -> void:

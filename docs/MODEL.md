@@ -2042,16 +2042,37 @@ from `look.runtime_grammar`) apply the same `[production.exterior]` data. Depict
 survival (ram face with the wear layer) and return (wear layer). Posed and dressed in memory only; each still is captioned with its
 configuration, look, sun (presentation choice, pointing OPEN) and exposure; `p4_hero.json` records every camera.
 
+## Helm room (HELM-001)
+
+A three-seat control room on the dorsal side of the spine in the forward collar, x 84.4 to 88.2 m (PROTOTYPE; `helm_room.py`,
+`components/helm.py`, `[helm_room]`). It fills the free space under the primary structure's dorsal chord plane (z about 2.97 m), so no
+member, casing, tank or radiator moves: a raised deck over the spine carries the helm seat, a deeper well on each side carries Engines and
+Navigation. All seats face forward, so thrust presses the crew into their backs. There is no window, because the shield and its collar fill the
+view ahead; three forward screens show the ship's cameras. Access is one radial port off the trunk (`Crew_Helm_Port`, 0.90 m clear) through
+the raised deck, with a hatch that cabin pressure holds shut. In the walk the visitor reaches it from the trunk (Use at the Helm hatch,
+`helm_visit.gd`), sees live pictures of the outside on the screens, and Use at the seat opens the flight. Volume and mass (ESTIMATE 2.6 t) are
+outside the habitat envelope and unbudgeted. OPEN: shell structure, seals, air, cooling, fire protection, redundancy of the helm.
+
+## Lookout (LOOK-001)
+
+A bay off ring A's corridor between the berths and the workshop, ring-local 30°, with a skylight and two recliners (PROTOTYPE;
+`lookout.py`, `components/lookout_bay.py`, `[lookout]`). The ring's own up points at its axis, so the skylight looks across the ship at the
+spokes, the spine, the ring's far side and the other ring turning the opposite way. The bay is 4.20 m long and 3.10 m high (16 m³ clear); the
+opening is 1.19 by 2.83 m in three panes, each with two 55 mm pressure panes that can hold the cabin alone (7.7 MPa of the 10 MPa allowable, a
+hand check) and a 20 mm debris pane, 0.77 t of glass; sliding shutters close it. The inner hoop is cut between two web frames, and the window
+frame carries its load round the opening. No spoke, tube, tray or radiator moves. The bay takes water and storage fill away and so has less
+shielding: a place to visit, not to sleep. OPEN: hoop strength round the opening, ring balance, shutter drive.
+
 ## Film sets
 
 The finished spaces double as film sets (issue 60, PROTOTYPE presentation; `film_sets.py`, `[look.film_sets]`): Garden and mess, Workshop and
-medical, Berths, Corridor, Climbing tube and drum, Station and airlock, and the outside. Each set has a wide camera, one across and one along
+medical, Berths, Corridor, Climbing tube and drum, Station and airlock, Helm, Lookout, and the outside. Each set has a wide camera, one across and one along
 the room, defined in its own frame and resolved to the ship; the rooms add one camera with the aft wall and one with the ceiling taken away
 (`cut_m`, where the picture begins), so no dimension changes. The runtime manifest carries them with four light moods (day, night, alarm,
 engines on) for the walk's Set view (`set_view.gd`, F8 or `#interior-sets-<set>`), which hides text and figure and saves 4K pictures: as seen,
 the set without walls and background, or depth. `godot-4 --path godot -- --set-stills=<dir>` writes them all; `tools/room_files.py` cuts one GLB
 per room from the runtime package with ceiling, floor and each wall as a separate group. The Sets page (`web/sets/`, `tools/set_cards.py`) lists
-size and state; the helm and a lookout window are listed as not built. In the walk `interior_look.gd` adds procedural surface detail and contact
+size and state. In the walk `interior_look.gd` adds procedural surface detail and contact
 shadows, display only.
 
 ## Hero cameras
@@ -2282,7 +2303,7 @@ utility row.
   `lab/studies/assembly-sequence/sequence.toml`.
 - **Fly while exploring (WF-9, #93).** The session holds the ship's flight (`godot/scripts/flight/flight_model.gd`), the #88 flight
   state ported to the runtime and fed by `data/simulations/wf_flight_v1.json` (exported from `lab/studies/flight-state`): one
-  heliocentric float64 state on a fixed 60 s RK4 grid, planets on the scenario's Kepler orbits, the released ship mass, thrust and
+  heliocentric float64 state on a fixed grid (60 s; 600 s where the plan or a coast flies through slowly varying gravity, #185), planets on the scenario's Kepler orbits, the released ship mass, thrust and
   exhaust speed. It advances every tick in every perspective: at the helm's time warp (1x to 100,000x) while someone is at the helm, at 1x
   otherwise and from the arrival at Mars, which the helm announces; the crew clock stays 1x. The helm (`scenes/helm.tscn`, Helm on the walk's and EVA's top row, `#helm`) sets throttle (0-100 % at constant exhaust speed), course
   (yaw and pitch offsets of the burn) and warp, and hands the burns to a guidance law (zero-effort miss to the #88 arrival point at
