@@ -1,7 +1,8 @@
 """`python3 tools/workflow.py characters`: the character loop (docs/CHARACTERS.md).
 
 deps check -> build (build/human.py, MPFB in the isolated tree) -> rig review (validation/human_rig.py) -> glTF export
-(export/human_gltf.py, into the run folder) -> Godot check (godot/scripts/check_characters.gd) -> in-ship fit (validation/human_fit.py,
+(export/human_gltf.py, into the run folder) -> Godot check (godot/scripts/check_characters.gd) -> trainee and engineer (check_crew.gd:
+their mobile models, reach, joint ranges, weightless holds; when both crew models are in the run) -> in-ship fit (validation/human_fit.py,
 under the write lock because it reads the vehicle asset). Prints one compact JSON summary; logs and exports stay in runs/<stamp>-characters.
 
 `stages` runs a subset of build, rig, export (with its Godot check, which reads this run's export) and fit. A skipped stage is reused only
@@ -23,6 +24,8 @@ ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = {'build': ['src/wayfarer/build/human.py'], 'rig': ['src/wayfarer/validation/human_rig.py'], 'export': ['src/wayfarer/export/human_gltf.py'],
            'fit': ['src/wayfarer/validation/human_fit.py']}
 STAGES = list(SCRIPTS)
+CREW_MODELS = {'instructor', 'newcomer'}
+GODOT_STEPS = ('godot', 'crew-import', 'crew')
 
 
 def recipes(root):
@@ -64,9 +67,13 @@ def run(root, only=None, fit=True, stages=None):
              ('rig', pipeline.blender(root/'src/wayfarer/validation/human_rig.py', *sel)),
              ('export', pipeline.blender(root/'src/wayfarer/export/human_gltf.py', *sel, '--out', rd/'glb')),
              ('godot', [godot, '--headless', '--path', str(root/'godot'), '--script', 'res://scripts/check_characters.gd', '--', f'--dir={rd/"glb"}'])]
+    if CREW_MODELS <= set(only or recipes(root)):
+        steps.append(('crew-import', [godot, '--headless', '--path', str(root/'godot'), '--import']))
+        steps.append(('crew', [godot, '--headless', '--path', str(root/'godot'), '--fixed-fps', '60', '--script', 'res://scripts/check_crew.gd', '--',
+                               f'--dir={rd/"glb"}', '--bake']))
     out = dict(run_dir=str(rd.relative_to(root)), seconds={})
     for name, argv in steps:
-        if (name if name != 'godot' else 'export') in skipped:
+        if ('export' if name in GODOT_STEPS else name) in skipped:
             continue
         log = rd/f'{name}.log'; t0 = time.monotonic()
         with open(log, 'w') as f:
@@ -86,6 +93,8 @@ def run(root, only=None, fit=True, stages=None):
                                  flagged_postures=[p for p, m in rig.get(k, {}).get('postures', {}).items() if m['flag']],
                                  godot=None if g_out is None else ('PASS' if not g_out['characters'].get(k, {}).get('fail') else g_out['characters'][k]['fail']))
                          for k, v in built.items() if not only or k in only}
+    if 'crew' in out['seconds']:
+        out['crew'] = 'PASS'
     if fit and 'fit' not in skipped:
         from workflow import write_lock
         with write_lock(root) as lock:
