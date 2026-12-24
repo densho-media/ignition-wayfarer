@@ -331,8 +331,11 @@ def plan(root=ROOT, paths=None, base='HEAD'):
         used_by_build = {True}
     if (packs_touched | reached) and not used_by_build:
         used_by_build = {True}
+    component_files = [q for q in g if q.parent == Path('src/wayfarer/components')]
     if everything or data_values:
         target = 'all'                  # a changed input value reaches every asset (AGENTS: shared input -> full build)
+    elif touched & closure(g, component_files):
+        target = 'all'                  # the build's own records (src/wayfarer/build/reuse.py) name the assets a generator edit reaches
     elif not used_by_build:
         target = None
     elif stems & SHARED:

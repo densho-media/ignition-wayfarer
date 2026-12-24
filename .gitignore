@@ -10,6 +10,7 @@ runs/
 .venv/
 .wayfarer-write.lock
 .wayfarer-stages.json
+.wayfarer-build.json
 .claude/settings.local.json
 godot/.godot/
 godot/generated/

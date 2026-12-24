@@ -88,6 +88,8 @@ measurements and the open items are in [docs/wayfarer-web-experience-plan.md](..
 - `explore/`: the first look (`explore.js`, `explore.css`); the build adds `build.json`, the model and the meshopt decoder. `tools/explore_check.py` checks it on its own (on demand).
 - `viewer/`: the viewer (its own stylesheet).
 - `interior/index.html`, `exterior/index.html`: the click-to-load launchers (`play/launch.js` is their shared script); `play/index.html` redirects old links to `explore/`.
+- `play/mentor.js`, `play/mentor.css`: the systems engineer's optional lessons (`play/mentor-lessons.js`), one or more per checkpoint of `play/trainee-state.js`.
+  Their numbers come from `play/mentor-facts.json`; run `python3 tools/mentor_facts.py` when the ship's parameters change. No page loads them yet (#201).
 - `play/shell.html`: the Godot HTML shell. It is an export input, not a site file. It reads the hash (`#interior`, `#exterior`) for the
   title, the loading hint and the Exit link, and `window.wayfarerScene(name)` (called by `godot/scripts/web_page.gd` on F8/F9) keeps
   them and the hash in step with the running scene. The scenes publish `window.wayfarerWalk` and `window.wayfarerEva` once a second

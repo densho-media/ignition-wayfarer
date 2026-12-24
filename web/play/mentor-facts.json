@@ -1,0 +1,223 @@
+{
+ "contract": "WF_MENTOR_FACTS",
+ "version": 1,
+ "generated_by": "tools/mentor_facts.py",
+ "facts": {
+  "standardGravity_m_s2": {
+   "label": "Earth gravity, 1 g",
+   "value": 9.80665,
+   "unit": "m/s²",
+   "mark": "phys",
+   "source": "https://www.nist.gov/pml/fundamental-physical-constants"
+  },
+  "stefanBoltzmann_W_m2K4": {
+   "label": "Radiation constant",
+   "value": 5.67037442e-08,
+   "unit": "W/(m²·K⁴)",
+   "mark": "phys",
+   "source": "https://www.nist.gov/pml/fundamental-physical-constants"
+  },
+  "moonGm_m3_s2": {
+   "label": "Pull of the Moon (GM)",
+   "value": 4902800000000.0,
+   "unit": "m³/s²",
+   "mark": "phys",
+   "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html"
+  },
+  "moonRadius_m": {
+   "label": "Radius of the Moon",
+   "value": 1737400.0,
+   "unit": "m",
+   "mark": "phys",
+   "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html"
+  },
+  "earthGm_m3_s2": {
+   "label": "Pull of the Earth (GM)",
+   "value": 398600000000000.0,
+   "unit": "m³/s²",
+   "mark": "phys",
+   "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+  },
+  "earthRadius_m": {
+   "label": "Radius of the Earth",
+   "value": 6378000.0,
+   "unit": "m",
+   "mark": "phys",
+   "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+  },
+  "aluminiumExpansion_1_K": {
+   "label": "Thermal expansion of aluminium 6061",
+   "value": 2.36e-05,
+   "unit": "1/K",
+   "mark": "phys",
+   "source": "https://www.gabrian.com/wp-content/uploads/2018/09/6061-Aluminum-Alloy-Properties.pdf"
+  },
+  "ringRate_rpm": {
+   "label": "Ring rate",
+   "value": 4.0,
+   "unit": "rpm",
+   "mark": "target",
+   "source": "data/wayfarer_3d.toml"
+  },
+  "floorRadius_m": {
+   "label": "From the axis to the ring floor",
+   "value": 28.0,
+   "unit": "m",
+   "mark": "target",
+   "source": "data/wayfarer_3d.toml"
+  },
+  "droneMass_kg": {
+   "label": "Drone with gas",
+   "value": 26.36,
+   "unit": "kg",
+   "mark": "target",
+   "source": "data/simulations/wf_eva_ops.json"
+  },
+  "droneBrakingForce_N": {
+   "label": "Drone, full backward push",
+   "value": 18.576,
+   "unit": "N",
+   "mark": "model",
+   "source": "data/simulations/wf_eva_ops.json"
+  },
+  "droneGasSpeed_m_s": {
+   "label": "Drone gas jet speed",
+   "value": 637.4322,
+   "unit": "m/s",
+   "mark": "model",
+   "source": "data/simulations/wf_eva_ops.json"
+  },
+  "inspectionStandoff_m": {
+   "label": "Drone stand-off at the fixture",
+   "value": 1.6,
+   "unit": "m",
+   "mark": "target",
+   "source": "godot/scripts/inspection.gd"
+  },
+  "radiatorArea_m2": {
+   "label": "Effective hot radiator area",
+   "value": 26882.1178,
+   "unit": "m²",
+   "mark": "model",
+   "source": "data/wayfarer_3d.toml"
+  },
+  "radiatorEmissivity": {
+   "label": "Radiator emissivity",
+   "value": 0.9,
+   "unit": "",
+   "mark": "target",
+   "source": "data/wayfarer_3d.toml"
+  },
+  "radiatorTemperature_K": {
+   "label": "Hot radiator temperature",
+   "value": 1800.0,
+   "unit": "K",
+   "mark": "target",
+   "source": "data/wayfarer_3d.toml"
+  },
+  "driveHeat_W": {
+   "label": "Drive heat the radiators are planned for",
+   "value": 10450604200.0,
+   "unit": "W",
+   "mark": "target",
+   "source": "src/wayfarer/operating_point.py"
+  },
+  "jetPower_W": {
+   "label": "Power in the exhaust",
+   "value": 209012083000000.0,
+   "unit": "W",
+   "mark": "target",
+   "source": "src/wayfarer/operating_point.py"
+  },
+  "exhaustSpeed_m_s": {
+   "label": "Exhaust speed",
+   "value": 19201172.1,
+   "unit": "m/s",
+   "mark": "fic",
+   "source": "src/wayfarer/operating_point.py"
+  },
+  "departureMass_kg": {
+   "label": "Ship at departure",
+   "value": 16355927.8,
+   "unit": "kg",
+   "mark": "target",
+   "source": "src/wayfarer/operating_point.py"
+  },
+  "cruiseSpeed_m_s": {
+   "label": "Target speed, 0.016 c",
+   "value": 4796679.33,
+   "unit": "m/s",
+   "mark": "target",
+   "source": "data/wayfarer_3d.toml"
+  },
+  "brakingSpeed_m_s": {
+   "label": "Speed to lose before Mars",
+   "value": 81581.5615,
+   "unit": "m/s",
+   "mark": "model",
+   "source": "data/simulations/wf_flight_v1.json"
+  },
+  "brakingRate_m_s2": {
+   "label": "Average braking on that flight",
+   "value": 1.16329578,
+   "unit": "m/s²",
+   "mark": "model",
+   "source": "data/simulations/wf_flight_v1.json"
+  },
+  "flightTime_s": {
+   "label": "First ignition to arrival at Mars",
+   "value": 777600.0,
+   "unit": "s",
+   "mark": "model",
+   "source": "data/simulations/wf_flight_v1.json"
+  },
+  "marsSpeed_m_s": {
+   "label": "Speed of Mars round the Sun",
+   "value": 25154.4155,
+   "unit": "m/s",
+   "mark": "model",
+   "source": "data/simulations/wf_flight_v1.json"
+  }
+ },
+ "marks": {
+  "phys": {
+   "glyph": "●",
+   "name": "Physics",
+   "meaning": "established physics or a published measurement"
+  },
+  "model": {
+   "glyph": "◐",
+   "name": "Model",
+   "meaning": "our own calculation, simulation or estimate"
+  },
+  "target": {
+   "glyph": "◇",
+   "name": "Target",
+   "meaning": "a design value or requirement, not a demonstrated capability"
+  },
+  "open": {
+   "glyph": "○",
+   "name": "Open",
+   "meaning": "not resolved yet: nobody has shown it works"
+  },
+  "fic": {
+   "glyph": "✦",
+   "name": "Fiction",
+   "meaning": "a declared assumption beyond today's engineering"
+  }
+ },
+ "parts": {
+  "S01": "Bow Shield and EYE",
+  "S02": "Spine and thrust structure",
+  "S03": "Habitat rings",
+  "S04": "Crew spaces and storm refuge",
+  "S05": "Fusion fuel cryostats",
+  "S06": "Hydrogen tanks",
+  "S07": "Refrigeration and transfer",
+  "S08": "Power and auxiliary equipment",
+  "S09": "Radiators",
+  "S10": "Fusion drive",
+  "S11": "Communications and attitude",
+  "S12": "Corridors and service routes"
+ }
+}
