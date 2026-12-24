@@ -41,11 +41,11 @@ Drive workbooks → data/wayfarer_3d.toml → shared formulas (src/wayfarer/*.py
 
 | | Explore Ship (engineering viewer) | Explore Interior (walk, EXC-001) | Explore Exterior (EVA Operations) |
 | --- | --- | --- | --- |
-| Code | `web/viewer/viewer.js`, `appearance.js`, `inspect.js`, `shield.js` | `godot/scenes/excursion.tscn`, `scripts/excursion/` | `godot/scenes/eva_ops.tscn`, `scripts/eva/` |
+| Code | `web/viewer/viewer.js`, `batch.js`, `appearance.js`, `inspect.js`, `shield.js` | `godot/scenes/excursion.tscn`, `scripts/excursion/` | `godot/scenes/eva_ops.tscn`, `scripts/eva/` |
 | Asset | `model/wayfarer-<hash>.glb`, Draco, COAST | core `walk-<hash>.pck` (scripts, scenes, data) and the resource packs `ship-<key>.pck` (DOCKED scene) and `interior-<key>.pck` (the walk's character), downloaded with the engine (#122) | the same core and ship pack and `eva-<key>.pck` (suit and drone); a switch from the other experience downloads only its missing pack |
 | Renderer | WebGL 2, `antialias`, `logarithmicDepthBuffer`, `stencil`; pixel ratio `min(devicePixelRatio, 2)`; the hero look (section 5); no shadows; render on demand (`RENDER_BUDGET`, §7) | `gl_compatibility`, MSAA 3D ×2; AgX tonemap; colour ambient 0.14; one OmniLight per manifest emitter, the 8 nearest within 14 m on (checked every 0.25 s; Compatibility lights 8 per mesh, #148); a dim inspection key light on the exterior and shell meshes only (their own visual layer); screen-space ambient occlusion on the top Graphics rung | same project settings; colour ambient 0.6; a key and a fill DirectionalLight; no shadows set |
 | Materials | the exported glTF PBR factors (no image textures in the ship exports); presentation overrides: ghost, hologram, engine holo, outlines (stencil-limited layers); the exhaust as a volume lit along the view ray (`plume.js`, 4 closed hulls, 32 steps per covered pixel, 18 on touch devices, additive, drawn only while an engine runs); clipping planes on the ring skins in the cut-away | the exported factors, the Phase 4 runtime grammar (`look.exterior.grammar`), the fractal-shield shader | same |
-| Existing optimizations | Draco; content-named files; click-to-load isolation; context release on `pagehide`; render on demand (a still page draws one frame per 2 s); one ghost layer and ≤ 2 hologram layers per pixel by stencil; engine edges made once per geometry and disposed; always-on `stats` and `?diag` | RT-005 shared meshes (2,740 meshes for 3,989 nodes, Phase 4 S11); production-layer visibility ranges (28 m interior, per-tier exterior, `production_layer.gd`); nearest-8 lamp culling; Graphics quality High/Medium/Low/Auto (#124, `wf_quality.gd`, `quality_ladder.gd`): Auto by default on every device; ambient occlusion on the top rung only (#148); rungs of 3-D render scale (1.25 down to 0.75 rendered px per CSS px, never under 0.35) and mesh LOD threshold (1 → 4 px), moved by 10 s frame-time p95 windows; S3TC/BPTC desktop texture compression in the web export | same pack and graphics quality |
+| Existing optimizations | Draco; content-named files; click-to-load isolation; context release on `pagehide`; render on demand (a still page draws one frame per 2 s, a hovering pointer wakes nothing); parts of one look drawn in one submission, each still culled, hidden and picked alone (`batch.js`, #193); one ghost layer and ≤ 2 hologram layers per pixel by stencil; engine edges made once per geometry and disposed; always-on `stats` and `?diag` | RT-005 shared meshes (2,740 meshes for 3,989 nodes, Phase 4 S11); production-layer visibility ranges (28 m interior, per-tier exterior, `production_layer.gd`); nearest-8 lamp culling; Graphics quality High/Medium/Low/Auto (#124, `wf_quality.gd`, `quality_ladder.gd`): Auto by default on every device; ambient occlusion on the top rung only (#148); rungs of 3-D render scale (1.25 down to 0.75 rendered px per CSS px, never under 0.35) and mesh LOD threshold (1 → 4 px), moved by 10 s frame-time p95 windows; S3TC/BPTC desktop texture compression in the web export | same pack and graphics quality |
 
 Delivery (WEB-002): GitHub Pages from Actions, every file content-named, gzip by Pages, `Cache-Control: max-age=600`, no custom
 headers. Budgets in `tools/web_export.py` (raw bytes): start page 76 kB (`index.html`, `site.css`, `wos.js`; docs/WOS.md), viewer 12 MB, play 90 MB, engine inspection 600 kB. CI
@@ -134,9 +134,9 @@ for mobile (ETC2/ASTC off), which matters once the pack carries image textures (
 
 - Available and already used: PBR `MeshStandardMaterial` from glTF, PMREM environment, AgX tone mapping, stencil, logarithmic depth,
   Draco, `renderer.info`.
-- Available, not used yet: `InstancedMesh` and `BatchedMesh` (shared-geometry repetition with per-instance IDs), `reverseDepthBuffer`
-  (r170: only when the browser exposes `EXT_clip_control`; otherwise it silently stays off), shadow maps, render on demand (draw only
-  when something changed), `KHR_mesh_quantization` / meshopt decoding.
+- Used by the viewer: `BatchedMesh` with vertices already in place (`batch.js`, #193; it relies on fields of this exact version).
+- Available, not used yet: `InstancedMesh`, `reverseDepthBuffer`
+  (r170: only when the browser exposes `EXT_clip_control`; otherwise it silently stays off), shadow maps, `KHR_mesh_quantization` / meshopt decoding.
 - Cost to know: logarithmic depth writes `gl_FragDepth` in every fragment shader, which disables early depth rejection, so overdraw costs
   full shading. The ghost, hologram and outline shaders carry the log-depth chunks (web/README.md); any depth change touches them.
 - WebGPU (`WebGPURenderer`) is research only (GFX-8D), not a production path.
@@ -212,9 +212,9 @@ untouched; a generated rendering LOD beside it is allowed when a measurement jus
 
 ### 6.2 Draw calls and repetition
 
-Explore Ship draws 5,241 calls for 1.42 M triangles (exterior default view, Vertex 1.2 evidence, 2026-11-14,
-`references/evidence/vertex_structure.json`): one call per mesh node, although many nodes share geometry (radiator cells, fasteners, repeated brackets).
-On real GPUs WebGL draw-call submission, not triangle count, is the likely CPU limit; this is a hypothesis until GFX-1 measures it.
+The viewer draws the whole ship in 229 submissions since #193 (6,419 before, one per mesh node); the processor's share of a frame fell
+from 30 to 6 ms in the cloud container (SW, `references/evidence/gfx_viewer_193.json`, `lab/studies/viewer-performance`). The cost is 21 MB
+of GPU buffers, because each placement has its own vertices. What a real GPU gains is a hypothesis until GFX-1 measures it.
 Godot already shares meshes (RT-005), but each placement is still its own instance.
 
 ### 6.3 Textures
@@ -237,7 +237,7 @@ Candidates, in the order the evidence suggests; each becomes a TODO task with it
    every frame when idle (TODO W GFX-2B).
 3. **Depth.** Bounded near/far per framing, then reverse-Z where `EXT_clip_control` exists, instead of logarithmic depth, verified
    against z-fighting on overlapping shells, distant parts, picking and the ghost/hologram/outline shaders.
-4. **Draw calls.** Instancing or `BatchedMesh` of shared geometry with an ID map in the viewer; MultiMesh or merged static detail in
+4. **Draw calls.** Done in the viewer (#193, §6.2); MultiMesh or merged static detail in
    Godot where nodes are not individually picked or animated.
 5. **Lights and shadows in Godot.** Respect 8 lights per mesh; prefer baked light for static interiors; few shadowed lights.
 6. **Download.** The viewer is at 11.76 MB of its 12 MB budget (WSI-1.1, 2026-12-04: 12.89 MB before a lossless glTF JSON slimming, a packed
@@ -337,13 +337,13 @@ class taken from its valid steps only (`NONE` when there are none).
 
 | Proven here (built and checked) | Experimental (needs a task and evidence) | Incompatible with the current renderer or hosting |
 | --- | --- | --- |
-| Draco GLB; content naming; click-to-load isolation; split Godot packs (core, ship and per-experience character packs named by input, a later experience's pack downloaded on its first switch, #122, `references/evidence/gfx_pack_split_122.json`); viewer render on demand; a Cycles equirectangular panorama of the saved interior as a three.js background (The Burn station: 24 kB WebP, one cube conversion at load, no per-frame cost); instanced engine parts with per-part state textures and scissor split views (ignition page); static batching per material and ship-axis cell with a placement map (First look, #146, `references/evidence/gfx_explore_draw_calls_146.json`); procedural shader impact plates and timeline-driven particle clouds (dust page); context release; RT-005 mesh sharing; production-layer visibility ranges; nearest-lamp culling; adaptive graphics quality (render scale and LOD threshold rungs, #124, `references/evidence/gfx_adaptive_quality_124.json`); stencil-limited ghost/hologram layers; S3TC desktop textures | viewer DPR policy, reverse-Z; instancing/batching; LightmapGI bake and web rendering; reflection probes; SSAO on WebGL; normal/roughness maps and trim sheets; decals for wear; render LODs; MSAA, light and visibility-range rungs; meshopt/KTX2 | in Godot Compatibility: VoxelGI, SDFGI, SSIL, SSR, volumetric fog, TAA, FSR2, FXAA, SMAA, DOF, HDR output, compute; on Pages: threaded Godot (COOP/COEP), custom headers; any WebGPU-only path as production |
+| Draco GLB; content naming; click-to-load isolation; split Godot packs (core, ship and per-experience character packs named by input, a later experience's pack downloaded on its first switch, #122, `references/evidence/gfx_pack_split_122.json`); viewer render on demand; a Cycles equirectangular panorama of the saved interior as a three.js background (The Burn station: 24 kB WebP, one cube conversion at load, no per-frame cost); instanced engine parts with per-part state textures and scissor split views (ignition page); one multi-draw per look with per-part culling, hiding and picking (viewer, #193, `references/evidence/gfx_viewer_193.json`); static batching per material and ship-axis cell with a placement map (First look, #146, `references/evidence/gfx_explore_draw_calls_146.json`); procedural shader impact plates and timeline-driven particle clouds (dust page); context release; RT-005 mesh sharing; production-layer visibility ranges; nearest-lamp culling; adaptive graphics quality (render scale and LOD threshold rungs, #124, `references/evidence/gfx_adaptive_quality_124.json`); stencil-limited ghost/hologram layers; S3TC desktop textures | viewer DPR policy, reverse-Z; instancing; LightmapGI bake and web rendering; reflection probes; SSAO on WebGL; normal/roughness maps and trim sheets; decals for wear; render LODs; MSAA, light and visibility-range rungs; meshopt/KTX2 | in Godot Compatibility: VoxelGI, SDFGI, SSIL, SSR, volumetric fog, TAA, FSR2, FXAA, SMAA, DOF, HDR output, compute; on Pages: threaded Godot (COOP/COEP), custom headers; any WebGPU-only path as production |
 
 ## 12. Known bottlenecks and open evidence
 
 - **No real-hardware frame time** for any experience (TODO P05, P4 S11, FSH, WEB-003/004). Every bottleneck below is a hypothesis.
 - **First look:** 578 draw calls at the whole-ship view since #146 (5,731 before); the CPU gain and the 65 MB of GPU buffers are unmeasured on hardware (#145). 0.45 % wire headroom under 5 MB, so any growth needs margin first (#126).
-- **Viewer:** 5,374 draw calls (FPS V1.1, SW measurement 2026-11-19; 5,241 earlier); log depth on every fragment; DPR up to 2; download at 97.5 % of budget.
+- **Viewer:** 229 draw submissions for the whole ship since #193 (6,419 before), 77 MB of GPU buffers (56 before), unmeasured on hardware; a running engine in a ghost or hologram style still draws part by part; log depth on every fragment; DPR up to 2; download at 97.5 % of budget.
 - **Godot:** lights beyond 8 per mesh are dropped; LDR buffer; no baked light or probes yet; single-threaded physics plus rendering;
   `profile_views.gd` covers the walk only; no frame-time readout in the web build.
 - **Delivery:** engine wasm 39.5 MB (10 MB gzip); since #122 a core pack (6.1 MB) and the ship (24.4 MB), walk (3.9 MB) and suit-and-drone

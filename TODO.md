@@ -414,8 +414,7 @@ exists yet (the owner's first desktop run, 2026-12-19, is in `lab/studies/device
   PMDS appearance consistency, roughness and normal detail, restrained wear, practical and emissive light, baked indirect light where
   static (ring-local only on rotating parts), reflection probes, ambient contrast, shadow quality, exposure and colour, hierarchy.
   Before/after stills and HW frame time where available. No new material selections or engineering assumptions as canon.
-- [ ] **GFX-4 — Draw calls and geometry. AFTER GFX-1A.** Viewer instancing or `BatchedMesh` for shared geometry with a per-instance ID
-  map (selection, hide, highlight, holograms, metadata intact); Godot MultiMesh or merged static detail where nodes are never picked or
+- [ ] **GFX-4 — Draw calls and geometry. AFTER GFX-1A.** The viewer's part is done (#193, WEB_GRAPHICS §6.2). Left: Godot MultiMesh or merged static detail where nodes are never picked or
   moved alone; generated render LODs and visibility ranges only after a benchmark (WEB_GRAPHICS §6.1). Includes the radiator blade
   lineage from P05 if instancing needs it.
 - [ ] **GFX-5 — Godot scene optimization. AFTER GFX-1B and GFX-3.** Interior and exterior separately: the 8-lights-per-mesh limit against
@@ -428,7 +427,7 @@ exists yet (the owner's first desktop run, 2026-12-19, is in `lab/studies/device
   pays on a phone GPU (`lab/studies/route-lighting`); add MSAA, lamp-count and visibility-range rungs only with HW evidence (AFTER GFX-5); a 30 fps cap
   for sustained thermals only if a 10 min HW run shows throttling.
 - [ ] **GFX-9 — Viewer scaling initiative (registered by the owner at the WSI-1.1 release gate, 2026-12-04; not started).** Draw-call
-  reduction, repeated-component instancing, mesh and material deduplication, selective subsystem loading, an LOD architecture, GPU and
+  reduction and shared looks are done (#193: 6,419 to 229 submissions, SW). Left: selective subsystem loading, the 21 MB of buffers #193 added, an LOD architecture, GPU and
   renderer-memory performance, all keeping individual equipment inspection (one ID, one pick per placement). Baseline: 11.76 MB, 5,829 draw
   calls, 1.76 M triangles (`references/evidence/gfx_viewer_wsi11.json`). Builds on GFX-4 and GFX-7; its own task and owner go. Requirements carried over from the release gate (owner 2026-12-04 13:36Z):
   natural browser memory use (without a forced collection), peak memory, long-session behaviour and real-GPU performance. The
