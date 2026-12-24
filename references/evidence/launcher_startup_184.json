@@ -1,0 +1,383 @@
+{
+ "issue": 184,
+ "model_base": "7e61177",
+ "class": "EMU (shaped loopback) + SW (software WebGL, headless Chrome); not a device time",
+ "command": "python3 tests/launcher_bench.py --site <built site> --launcher web/play/launch.js --network far --runs 1, three runs per launcher, alternating before and after",
+ "networks": {
+  "far": "150 ms round trip, 60 Mbit/s"
+ },
+ "visits": {
+  "cold": "empty cache",
+  "warm": "return within the 600 s cache lifetime",
+  "expired": "return 11 minutes later: every file is revalidated (304)"
+ },
+ "zero": "milliseconds after the press on Start, except start_usable_ms (after the launcher page opened)",
+ "reading": "start_usable, last_heavy_request and downloads_done (cold, expired) differ beyond their ranges; running_ms is engine compile and scene load in software, whose spread is larger than any difference, so no change of total start time is claimed",
+ "result": {
+  "far": {
+   "before": {
+    "cold": {
+     "start_usable_ms": {
+      "median": 583.4,
+      "min": 573.3,
+      "max": 607.3
+     },
+     "page_response_ms": {
+      "median": 158.0,
+      "min": 157.9,
+      "max": 158.2
+     },
+     "last_heavy_request_ms": {
+      "median": 397.5,
+      "min": 395.6,
+      "max": 397.6
+     },
+     "downloads_done_ms": {
+      "median": 6149.5,
+      "min": 6118.6,
+      "max": 6162.6
+     },
+     "running_ms": {
+      "median": 13338.7,
+      "min": 13062.5,
+      "max": 13500.8
+     },
+     "requests_before_start": {
+      "median": 6,
+      "min": 6,
+      "max": 6
+     },
+     "wire_bytes_before_start": {
+      "median": 38291,
+      "min": 38291,
+      "max": 38291
+     },
+     "requests_after_press": {
+      "median": 8,
+      "min": 8,
+      "max": 8
+     },
+     "wire_bytes_after_press": {
+      "median": 39753877,
+      "min": 39753877,
+      "max": 39753877
+     }
+    },
+    "warm": {
+     "start_usable_ms": {
+      "median": 509.9,
+      "min": 502,
+      "max": 560
+     },
+     "page_response_ms": {
+      "median": 7.5,
+      "min": 7.0,
+      "max": 7.8
+     },
+     "downloads_done_ms": {
+      "median": 329.8,
+      "min": 321.7,
+      "max": 368.5
+     },
+     "running_ms": {
+      "median": 4878.5,
+      "min": 4812.0,
+      "max": 4913.7
+     },
+     "requests_before_start": {
+      "median": 1,
+      "min": 1,
+      "max": 1
+     },
+     "wire_bytes_before_start": {
+      "median": 392,
+      "min": 392,
+      "max": 392
+     },
+     "requests_after_press": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "wire_bytes_after_press": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+     }
+    },
+    "expired": {
+     "start_usable_ms": {
+      "median": 528.2,
+      "min": 527.6,
+      "max": 548.6
+     },
+     "page_response_ms": {
+      "median": 159.3,
+      "min": 158.8,
+      "max": 159.6
+     },
+     "last_heavy_request_ms": {
+      "median": 348.6,
+      "min": 348.4,
+      "max": 352.0
+     },
+     "downloads_done_ms": {
+      "median": 786.5,
+      "min": 760.8,
+      "max": 786.6
+     },
+     "running_ms": {
+      "median": 5364.9,
+      "min": 5129.8,
+      "max": 5496.7
+     },
+     "requests_before_start": {
+      "median": 6,
+      "min": 6,
+      "max": 6
+     },
+     "wire_bytes_before_start": {
+      "median": 392,
+      "min": 392,
+      "max": 392
+     },
+     "requests_after_press": {
+      "median": 8,
+      "min": 8,
+      "max": 8
+     },
+     "wire_bytes_after_press": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+     }
+    }
+   },
+   "after": {
+    "cold": {
+     "start_usable_ms": {
+      "median": 428.3,
+      "min": 426.1,
+      "max": 430.6
+     },
+     "answer_drawn_ms": {
+      "median": 5.1,
+      "min": 4.7,
+      "max": 5.5
+     },
+     "page_response_ms": {
+      "median": 70.6,
+      "min": 68.3,
+      "max": 71.0
+     },
+     "last_heavy_request_ms": {
+      "median": 62.6,
+      "min": 62.2,
+      "max": 63.4
+     },
+     "downloads_done_ms": {
+      "median": 5780.9,
+      "min": 5769.5,
+      "max": 5794.2
+     },
+     "running_ms": {
+      "median": 13212.8,
+      "min": 13016.0,
+      "max": 13244.6
+     },
+     "requests_before_start": {
+      "median": 6,
+      "min": 6,
+      "max": 6
+     },
+     "wire_bytes_before_start": {
+      "median": 39132,
+      "min": 39132,
+      "max": 39132
+     },
+     "requests_after_press": {
+      "median": 8,
+      "min": 8,
+      "max": 8
+     },
+     "wire_bytes_after_press": {
+      "median": 39753877,
+      "min": 39753877,
+      "max": 39753877
+     }
+    },
+    "warm": {
+     "start_usable_ms": {
+      "median": 364.5,
+      "min": 340.3,
+      "max": 391.8
+     },
+     "answer_drawn_ms": {
+      "median": 4.9,
+      "min": 4.7,
+      "max": 5
+     },
+     "page_response_ms": {
+      "median": 14.5,
+      "min": 14.2,
+      "max": 18.2
+     },
+     "downloads_done_ms": {
+      "median": 317.1,
+      "min": 290.4,
+      "max": 318.8
+     },
+     "running_ms": {
+      "median": 5073.7,
+      "min": 5027.5,
+      "max": 5076.4
+     },
+     "requests_before_start": {
+      "median": 1,
+      "min": 1,
+      "max": 1
+     },
+     "wire_bytes_before_start": {
+      "median": 392,
+      "min": 392,
+      "max": 392
+     },
+     "requests_after_press": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "wire_bytes_after_press": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+     }
+    },
+    "expired": {
+     "start_usable_ms": {
+      "median": 429.1,
+      "min": 359.8,
+      "max": 467
+     },
+     "answer_drawn_ms": {
+      "median": 5.4,
+      "min": 4.6,
+      "max": 5.7
+     },
+     "page_response_ms": {
+      "median": 187.2,
+      "min": 180.3,
+      "max": 189.9
+     },
+     "last_heavy_request_ms": {
+      "median": 6.2,
+      "min": 4.6,
+      "max": 6.7
+     },
+     "downloads_done_ms": {
+      "median": 516.6,
+      "min": 459.0,
+      "max": 532.1
+     },
+     "running_ms": {
+      "median": 5223.8,
+      "min": 5204.6,
+      "max": 5421.4
+     },
+     "requests_before_start": {
+      "median": 6,
+      "min": 6,
+      "max": 6
+     },
+     "wire_bytes_before_start": {
+      "median": 392,
+      "min": 392,
+      "max": 392
+     },
+     "requests_after_press": {
+      "median": 8,
+      "min": 8,
+      "max": 8
+     },
+     "wire_bytes_after_press": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+     }
+    }
+   }
+  }
+ },
+ "warm_running_ms_repeat": {
+  "why": "the three-run table reads 0.2 s slower warm after the change; six warm starts in each of three alternating rounds (30 ms round trip, unlimited rate) test it",
+  "before": {
+   "round_medians": [
+    5616.0,
+    5038.5,
+    4618.5
+   ],
+   "median_of_18": 4930.5,
+   "runs": [
+    [
+     5434,
+     6403,
+     5786,
+     5784,
+     4905,
+     5448
+    ],
+    [
+     5139,
+     4938,
+     4774,
+     4882,
+     5332,
+     5194
+    ],
+    [
+     4566,
+     4531,
+     4751,
+     4923,
+     4273,
+     4671
+    ]
+   ]
+  },
+  "after": {
+   "round_medians": [
+    4521.0,
+    4686.5,
+    5133.0
+   ],
+   "median_of_18": 4787.5,
+   "runs": [
+    [
+     5332,
+     4337,
+     4502,
+     4540,
+     3854,
+     5096
+    ],
+    [
+     5124,
+     4539,
+     4785,
+     4588,
+     4410,
+     4999
+    ],
+    [
+     5120,
+     5239,
+     4729,
+     5146,
+     5183,
+     4790
+    ]
+   ]
+  },
+  "reading": "the sign changes between rounds: no measurable change"
+ }
+}

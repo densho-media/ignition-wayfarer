@@ -133,8 +133,8 @@ python3 tools/workflow.py checks [paths] [--base REV] [--run]
                                                      # The web job's untracked output trees (_site/ with viewer/build.json, _characters/ with characters.json)
                                                      # are generated, not inputs: they neither widen the selection nor void a run (generated_outputs_skipped);
                                                      # such a folder without its manifest or with a tracked file still counts as an unplaced change
-python3 tools/workflow.py pipeline --quick [--target T|auto] [--tests auto|all|none] [--inspect auto|all|none|<groups>] [--quality draft|material|review|look] [--expect PREFIX...]
-                                                     # the modeling loop: spec -> selected tests -> build -> [scoped inspection] -> fingerprint diff -> draft COAST previews
+python3 tools/workflow.py pipeline --quick [--target T|auto] [--tests auto|all|none] [--inspect auto|all|none|<groups>] [--quality draft|material|review|look] [--rebuild] [--expect PREFIX...]
+                                                     # the modeling loop: spec -> selected tests -> build (only assets whose recorded inputs changed; --rebuild: all of them) -> [scoped inspection] -> fingerprint diff -> draft COAST previews
 python3 tools/workflow.py pipeline [--target T] [--previews auto|none|<preset>...] [--quality Q] [--expect PREFIX...]
                                                      # spec -> all tests -> build -> whole-ship inspect -> fingerprint diff -> scene report -> Cycles previews, once before a geometry commit
 python3 tools/workflow.py accept runs/<pipeline run> <name>   # intended geometry change: new baseline references/baseline_<name>
@@ -189,6 +189,40 @@ change needs is in the table in AGENTS.md. The
 pipeline holds `.wayfarer-write.lock`, so a second session gets BUSY (exit 75)
 instead of building the same assets. The geometry diff compares against the
 baseline named in `references/baselines.json`.
+
+#### Incremental builds
+
+`pipeline --quick` skips every asset whose recorded inputs are unchanged (`src/wayfarer/build/reuse.py`, `build.py --reuse`). The full pipeline,
+CI, `runtime-export` and `pipeline --quick --rebuild` build everything. `.wayfarer-build.json` beside `assets/` records, per asset, the sha256
+of the saved file and of its inputs:
+
+| Input edited | Rebuilt |
+| --- | --- |
+| any file in `data/`, a pure module a generator reaches, `build.py`, `common.py`, `reuse.py`, the Blender version | everything: each asset embeds the parameter hash |
+| the body of a function in `components/` or `detail/pack_*.py` | the assets that ran a function of that file, seen by a trace while they were built |
+| a constant, class or cached function there | those, and the assets that ran a file which takes one from it |
+| a module-level statement of a detail pack | everything: a pack registers itself when it loads |
+| nothing, but an asset is missing, altered or without a record | that asset |
+
+A linked library's contents are no input of the asset that links it, because a generator links only its root collection by name; one that starts
+reading a library's contents has to list it. An asset saved while an input was being edited gets no record. `--target auto` selects `all` for
+every generator the build reaches, and the records pick the assets.
+
+Measured on 2026-12-24 (#183, cloud container, 4 vCPU, build step alone, relative only):
+
+| Build of all assets | Before | After |
+| --- | --- | --- |
+| clean | 160 s | 154–184 s |
+| nothing changed | 183 s | 6–9 s |
+| one generator body (`drones.py`, `storage.py`) | 183 s; 52 s with a hand-picked target | 7–11 s |
+| one detail pack | 183 s | 32 s |
+| a constant that `recipes.py` takes (30 assets) | 183 s | 123 s |
+| parameters or a shared formula | 183 s | as clean |
+
+The whole quick loop without tests went from 207–213 s to 56–58 s, for no edit and for one generator edit; the fingerprint (12–14 s) and the draft
+previews (about 30 s) are now its largest steps. After four edits built one by one, all 72 files held the same data as a full rebuild of the edited
+tree. A file rebuilt over itself, with or without records, may differ from one built from nothing in camera datablock names (`.001`), unused
+materials and the face order of the station figures' end caps (`WF_STATION`).
 
 Blender and the per-step timeout can be overridden with `WAYFARER_BLENDER` and `WAYFARER_STEP_TIMEOUT`.
 

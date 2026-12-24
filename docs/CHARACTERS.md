@@ -26,7 +26,8 @@ phenotype defaults are never canon. The generic mannequins (`human_entry`) stay 
 | Shared contract (`_human_system`) | `data/characters.toml` `[human_system]`, `[actions]`; `src/wayfarer/human_system.py` |
 | Per person (`characters/<name>`) | `data/characters.toml` `[human.<id>]` recipes (fixtures `test_a`, `test_b`; induction pair `instructor`, `newcomer`) |
 | Generator (Blender) | `src/wayfarer/build/human.py` → `assets/characters/WF_CHAR_HUMAN_<ID>.blend` (Git-ignored, regenerated) |
-| Checks | `validation/human_rig.py`, `validation/human_fit.py`, `godot/scripts/check_characters.gd` |
+| Trainee and engineer (Godot) | `godot/scripts/characters/crew/`, "Trainee and engineer" below |
+| Checks | `validation/human_rig.py`, `validation/human_fit.py`, `godot/scripts/check_characters.gd`, `check_crew.gd` |
 | Export | `src/wayfarer/export/human_gltf.py` → `<out>/<id>.glb` + `characters.json` |
 | Evidence | `references/p1_human_system.json`, `p1_human_rig.json`, `p1_human_fit.json`; renders in `runs/renders/p1/human_system/` |
 
@@ -210,6 +211,62 @@ package when `assets/characters/WF_CHAR_HUMAN_*.blend` exist and runs `check_cha
 bones; `stage` stays S004A) and `locomotion` (`data/characters.toml [locomotion]`). Explore Interior shows the newcomer as the trainee
 (`WfCharacterRig`, root motion stripped, clips at physics speed; LOCO-001); the capsule stays the physics body.
 `workflow.py play-characters` builds the same files for the browser package.
+
+## Trainee and engineer
+
+Two unnamed roles for scenes in which people work: a trainee and a systems engineer. `WfCrewFigure` (`godot/scripts/characters/crew/`) builds
+both at run time from the crew models above; it adds no model, clip or bone of its own. No scene uses it yet. All depiction and motion is
+PROTOTYPE.
+
+| Role | Model | Told apart by |
+| --- | --- | --- |
+| `trainee` | `newcomer`, 1.70 m | light vest and arm band, no kit; glances often, turns the whole head, quicker hands |
+| `engineer` | `instructor`, 1.78 m | full blue vest, tool belt, forearm tablet, headset; looks longer, uses the eyes more than the head, slower hands |
+
+```gdscript
+var engineer := WfCrewFigure.new()
+add_child(engineer)
+engineer.setup("engineer", records, dir, "mobile")     # records: characters.json "characters"; "full" or "mobile"; false when a model is missing
+engineer.stand(floor_node)
+engineer.watch(trainee.socket("eyes"))
+engineer.reach("r", rail, WfCrewMotion.Kind.GRIP, 0.016)
+```
+
+| Call | What it does |
+| --- | --- |
+| `watch(place or node)`, `interests([...])` | the eyeballs turn first (to 28° sideways, 18° up or down), the head follows; without a target the eyes wander over the interests |
+| `reach(side, target, kind, radius_m)`, `release(side)` | `GRIP` round a rail, `TOUCH` with the index finger, `PALM` flat on a panel. A target's origin is on the surface or the rail's axis, +Y along the fingers, +Z from the palm into it; a node or callable may move |
+| `point_at(side, place)`, `present(side, place)` | the two gestures |
+| `stand(floor)` | feet planted; the caller moves the node or plays the shared clips through `rig` |
+| `drift()`, `hold_on(side, hold, heading, radius_m)`, `stand_in_restraint(frame)`, `nudge(rate)` | weightless: the neutral posture, hanging on one hand, both feet in a restraint, a push that dies out |
+| `socket(name)` | an attachment node on the drawn surface, +Z outward: `chest`, `back`, `belt_front/back/l/r`, `head_top`, `ear_l/r`, `eyes`, `neck_ring`, `forearm_l/r`, `palm_l/r`, `sole_l/r` |
+| `hands.miss_m(side)`, `anatomy.angles()` | how far a target lies out of reach; every checked joint angle with its range |
+
+**Order of the bone passes.** Clip → `WfCrewPosture` (neutral posture; ankles, hips and forearms eased into their range, which the shared run,
+walk, tuck and climb clips exceed) → `WfBodyMotion` (look, planted feet, trailing limbs) → `WfCrewMotion` (held feet, arms, trunk help up to
+32°, fingers). In Godot 4.7 the skeleton returns the clip's pose again after the passes, so read a drawn pose on `modification_processed` or
+from a `BoneAttachment3D`.
+
+**Hands.** `WfCrewGrip` measures the glove's own skin on the model and bends finger joint after finger joint until it meets the rail or panel, so
+a new rail radius needs no new pose. A hand's path takes 0.6 s plus 1 s per metre with a minimum-jerk speed curve.
+
+**What is measured and what is not.** Joint ranges are the measured unsuited ranges of NASA/TP-2010-216122 (tables 3 to 9, the wider of the
+isolated and functional trial); the neutral posture is the mean of Kim, Young and Rajulu (NASA NTRS 20190032496, 2019) and is held to its 99 %
+interval. ESTIMATE: the forearm's turn (±90°), the neck's range, the shoulder's envelope between the measured directions. PROTOTYPE: reach
+timing, gaze timing, sway and kit. The motion is authored, not recorded.
+
+**Mobile variant.** `WfCrewMobile` writes `crew_<role>_mobile.glb` in the check below: a quarter of the triangles (6,688 of 26,756), a 1,024 px
+texture, the same bones, correctives and clips without the stage poses, 1.7 MB instead of 6 MB. It behaves the same because the same code
+measures its hands.
+
+**Check.** The character loop runs `check_crew.gd` when both models are in the run (alone, on an exported folder and an imported project:
+`godot --headless --path godot --fixed-fps 60 --script res://scripts/check_crew.gd -- --dir=<glb folder> --bake`). For both roles and variants it
+plays every clip against the joint ranges and tries seven reaches (hand within 5 mm of its target, the skinned glove no deeper than 6 mm and at
+least five of palm and fingers within 4 mm of rail or panel, planted feet within 10 mm, hand speed up to 2.2 m/s), a place out of reach,
+gestures, gaze within 3°, the neutral posture, a one-hand hold on a turning rail, a foot restraint and the attachment points.
+
+**Limits.** No face rig and no blinking. A target whose orientation the wrist cannot take is still met, beyond the joint's range:
+`anatomy.angles()` shows it, so give the target a direction a hand can take. Arms do not avoid the body or the surroundings.
 
 ## Licenses
 
