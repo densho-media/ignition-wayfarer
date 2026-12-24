@@ -179,6 +179,7 @@ def main(argv=None):
     pipe.add_argument('--quick', action='store_true', help='modeling loop: spec → selected tests → build → geometry diff → draft COAST previews')
     pipe.add_argument('--run-dir', type=Path, help='default runs/<stamp>-pipeline')
     pipe.add_argument('--target', default='all', help="build.py --target (component, subsystem or vehicle); 'auto' (--quick) from the change selection")
+    pipe.add_argument('--rebuild', action='store_true', help='--quick only: build every targeted asset, also those whose recorded inputs are unchanged')
     pipe.add_argument('--tests', choices=['auto', 'all', 'none'], help='--quick only: change-selected tests (default auto), all or none')
     pipe.add_argument('--inspect', nargs='+', help="--quick only: 'auto' (change-selected groups), 'all', 'none' (default) or inspect.py groups")
     pipe.add_argument('--quality', choices=['draft', 'material', 'review', 'look'], help='preview quality (default: draft with --quick, review otherwise)')
@@ -346,7 +347,8 @@ def main(argv=None):
                     raise ValueError('--tests, --inspect and --target auto select a scoped --quick run; the full pipeline checks everything')
                 inspect = args.inspect[0] if args.inspect and len(args.inspect) == 1 and args.inspect[0] in ('auto', 'all', 'none') else args.inspect
                 summary = pipeline.run(root, args.run_dir, args.target, previews, args.views, args.size,
-                                       args.expect, args.quick, tests=args.tests, inspect=inspect, quality=args.quality, base=args.base)
+                                       args.expect, args.quick, tests=args.tests, inspect=inspect, quality=args.quality, base=args.base,
+                                       rebuild=args.rebuild)
                 emit(pipeline.compact(summary))
                 return {'PASS': 0, 'BUSY': 75}.get(summary['result'], 1)
             if args.action == 'report':
