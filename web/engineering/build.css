@@ -92,3 +92,47 @@
   .build .caption { position: static; order: -1; }
   .build .stage { height: 58vh; }
 }
+/* The visit to Luna Yard (web/engineering/build-yard.js). */
+.seqview { display: grid; gap: 10px; }
+.seqview[hidden], .visit[hidden], .vscan[hidden], .partmark[hidden] { display: none; }
+.modes { display: flex; gap: 4px; }
+.modes button, .vtools button, .scans button, .vback { font: 600 14px var(--font); color: var(--ink); background: var(--surface-1); border: 1px solid var(--line-strong);
+  border-radius: 4px; min-height: 38px; padding: 6px 14px; cursor: pointer; }
+.modes button:hover, .vtools button:hover:not(:disabled), .scans button:hover, .vback:hover { border-color: var(--accent); background: var(--surface-2); }
+.modes button[aria-pressed="true"], .vtools button[aria-pressed="true"], .scans button[aria-pressed="true"] { border-color: var(--selected); color: var(--ink-strong); background: var(--surface-3); }
+.build .gate button.secondary { color: var(--ink); background: var(--surface-1); border: 1px solid var(--control-edge); }
+.build .gate button[hidden] { display: none; }
+.veil { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+.partmark { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; }
+.partmark::after { content: ""; position: absolute; width: 44px; height: 44px; margin: -23px 0 0 -23px; border: 1.5px solid var(--warn); border-radius: 50%; }
+.vback { position: absolute; right: 10px; bottom: 10px; }
+.visit { display: grid; gap: 10px; }
+.vtools { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.vtools button:disabled { opacity: 0.45; cursor: default; }
+#vplay { min-width: 96px; }
+#vscrub { flex: 1 1 120px; min-width: 100px; min-height: 38px; accent-color: var(--accent); }
+.visit .caption { position: static; }
+.visit .caption p { margin: 0 0 8px; }
+.visit .caption details, .vscan details { font-size: 13px; color: var(--muted); }
+.vscan { display: grid; gap: 8px; justify-items: start; padding: 12px 14px; background: var(--surface-1); border: 1px solid var(--warn); border-radius: 6px; }
+.vscan p { margin: 0; }
+.scans { display: flex; flex-wrap: wrap; gap: 6px; }
+.vhint { margin: 0; }
+.vstops { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 4px; }
+.vstops button { width: 100%; display: flex; gap: 8px; align-items: baseline; text-align: left; font: inherit; font-size: 14px; color: var(--ink); background: transparent;
+  border: 1px solid transparent; border-radius: 4px; padding: 6px 8px; min-height: 38px; cursor: pointer; }
+.vstops button:hover { background: var(--surface-2); }
+.vstops b { font-family: var(--mono); color: var(--muted); }
+.vstops span { margin-left: auto; font-size: 12px; color: var(--muted); }
+.vstops button[aria-current="step"] { border-color: var(--selected); background: var(--surface-3); }
+@media (pointer: coarse) {
+  .modes button, .vtools button, .scans button, .vback, .vstops button, #vscrub { min-height: 44px; min-width: 44px; }
+}
+@media (max-width: 760px) {
+  .modes button { flex: 1 1 0; }
+  .build .visit .caption { order: 0; }
+  .build .stage.visiting { height: 52svh; min-height: 260px; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .build .stage.visiting { height: calc(100svh - 130px); min-height: 200px; }
+}

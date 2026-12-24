@@ -49,6 +49,39 @@ from a theoretical model.
 - Kuiper members follow the known orbits, which favour large and near objects. They don't reproduce the resonances with Neptune.
 - Triton and Charon carry their disagreement with a second published orbit. Triton has no spin axis here, because its slow swing is too large for this form.
 
+## Drawing it
+
+`WfCelestialView` (`godot/scripts/celestial/celestial_view.gd`) draws the sky around an eye anywhere from a surface to beyond the Oort Cloud:
+`view.place(eye_m, jd_tdb, ecliptic_to_scene, pixel_rad)`. `godot/scenes/celestial.tscn` is a tour of it with twelve stops, for review only.
+
+- **Distances and sizes are true.** The sky sits on a sphere a few kilometres away, but each body has its real direction and angular size.
+  A body smaller than about 2.6 pixels in radius is drawn as a dot larger than itself; `shown[id].enlarged` says so. A view that shows such dots
+  should say that they mark places, not sizes.
+- **What each part rests on:**
+
+| Part | Rests on |
+| --- | --- |
+| places, turning of planets and moons with a published axis | this catalogue |
+| colours, reflectances, flattenings, three-axis shapes | published values, rounded (`celestial_looks.gd`) |
+| radii the catalogue leaves open (`shown[id].radius_measured` false) | published estimates |
+| maps | spacecraft pictures, shrunk (`maps/CREDITS.md`); unseen parts are filled in by their makers |
+| detail finer than a map, craters close up, lumps of small bodies, Callisto, Iapetus | ILLUSTRATIVE |
+| attitude of bodies without a published axis, comet tails, the Sun's glare | ILLUSTRATIVE |
+| dots of the belts and the scattered disc | estimated samples, never known objects |
+| dots of the Oort Cloud | inferred from theory; nobody has seen it |
+| orbit lines, hollow marks | drawn guides; `guide_strength = 0` removes them and the dots |
+
+- **Light** falls off with the square of the distance to the Sun, and the picture is exposed for the sunlight at the eye. Moons go dark in their own
+  planet's shadow, and Saturn's rings and globe shade each other. Moons cast no shadow on their planet or on each other.
+- **Limits held:** 20 bodies, 6 maps and at most 12,750 population dots at once, never the whole catalogue. A map loads in one frame, about 23 ms for
+  the Moon's on a cloud processor.
+
+```
+godot --headless --path godot --import
+godot --headless --path godot --script res://scripts/celestial/check_celestial.gd
+xvfb-run godot --path godot --rendering-driver opengl3 --fixed-fps 60 --script res://scripts/celestial/check_celestial_frames.gd
+```
+
 ## Rebuilding
 
 The build needs the pinned source files, about 1 GB, and checks each by SHA-256 (`inputs_sha256`). The JPL data come from published copies in

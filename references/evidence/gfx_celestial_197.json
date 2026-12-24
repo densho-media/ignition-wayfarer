@@ -1,0 +1,78 @@
+{
+ "task": "#197 Solar System renderer",
+ "class_note": "SW: Godot 4.7.2 Compatibility on Mesa llvmpipe (pictures) and headless (limits, script time), cloud container; relative only, never device performance",
+ "limits_and_precision": {
+  "bodies_worked_out_per_moving_frame": 14,
+  "height_error_float32_m": 205314.5,
+  "height_error_m": 0.000390625191357685,
+  "member_error_share": 1.99815868402284e-06,
+  "most": {
+   "drawn": 15,
+   "lines": 9,
+   "map_bytes": 22369618,
+   "maps": 6,
+   "members_drawn": 7500,
+   "members_held": 12750,
+   "placing_ms_median": 1.791,
+   "placing_ms_p95": 3.355,
+   "placing_ms_slowest": 25.894,
+   "slots": 15
+  },
+  "noon_longitude_deg": 0.419716745615005
+ },
+ "pictures_640px": {
+  "approach_eros": {
+   "at_px": 9.252078747105,
+   "forms": [
+    "POINT",
+    "DISC",
+    "SHAPE"
+   ],
+   "largest_jump_share": 0.0655067277065086
+  },
+  "approach_moon": {
+   "at_px": 3.92608596005995,
+   "forms": [
+    "POINT",
+    "DISC"
+   ],
+   "largest_jump_share": 0.0359296925262487
+  },
+  "approach_pluto": {
+   "at_px": 7.52278669155133,
+   "forms": [
+    "POINT",
+    "DISC"
+   ],
+   "largest_jump_share": 0.0348395706724661
+  },
+  "approach_saturn": {
+   "at_px": 1.20356850852237,
+   "forms": [
+    "POINT",
+    "DISC"
+   ],
+   "largest_jump_share": 0.0722253375812047
+  },
+  "disc_radius_error_px": 0.491349383880333,
+  "horizon_error_px": 0.0,
+  "members_found": {
+   "asked": 333,
+   "found": 333,
+   "found_beside": 40
+  },
+  "steadiness_px": 0.0105992257595062
+ },
+ "browser": {
+  "class": "SW, SwiftShader WebGL 2, 640x400, Earth stop",
+  "animation_frames_per_s": 30,
+  "engine_errors": 0,
+  "stops_seen": [
+   "Earth",
+   "Saturn",
+   "The planets"
+  ]
+ },
+ "web_pack_bytes_added_by_maps": 747270,
+ "not_measured": "real phones and GPUs; the cost inside the helm scene, which #202 connects"
+}

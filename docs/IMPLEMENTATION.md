@@ -562,6 +562,13 @@ model's thrust (`plume.gdshader`; places from `wf_eva_ops.json` `engines`), `key
 `distance_test.gd` the far-coordinate test. Check `flight` (`scripts/flight/check_flight.gd`, `res://scenes/helm.tscn -- --check-flight`,
 WF_GODOT_FLIGHT) in `runtime-export` and the web package; the `walk` part of `web_check.py` flies the helm leg on a phone.
 
+**Solar System renderer (#197).** `scripts/celestial/` draws the #192 catalogue at true directions and sizes around an eye given in float64;
+no ship scene uses it yet (#202 connects it). `celestial_states.gd` turns the catalogue into places, axes and sunlight relative to the eye;
+`celestial_view.gd` picks at most 20 bodies and draws each as a dot, an exact ellipsoid solved per pixel (`celestial_body.gdshader`) or, for a
+small irregular body, a displaced sphere; `celestial_populations.gd` draws belt samples whose orbits run in the vertex shader;
+`celestial_guides.gd` draws orbits and comet tails. API, evidence and limits: `godot/solar/README.md`, "Drawing it". Checks:
+`check_celestial.gd` (headless) and `check_celestial_frames.gd` (rendered pixels); both run on demand, not in `runtime-export`.
+
 ## Cost-Efficient Design
 
 Wayfarer follows Cost-Efficient Design (CED; doctrine and adoption guide in the public
