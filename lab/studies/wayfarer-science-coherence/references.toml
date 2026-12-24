@@ -1,0 +1,85 @@
+[constants]
+light_speed_m_s = 299792458.0
+standard_gravity_m_s2 = 9.80665
+astronomical_unit_m = 149597870700.0
+atomic_mass_kg = 1.66053906660e-27
+electron_volt_J = 1.602176634e-19
+vacuum_permeability_H_m = 1.25663706212e-6
+tnt_J_per_kg = 4.184e6
+day_s = 86400.0
+
+[atomic_masses_u]
+D = 2.014101778
+He3 = 3.016029320
+He4 = 4.002603254
+H1 = 1.007825032
+
+[maxwellian_reactivity_cm3_s]
+temperature_keV = [50.0, 100.0]
+DT = [8.7e-16, 8.5e-16]
+DD_both_branches = [2.1e-17, 4.5e-17]
+DHe3 = [5.4e-17, 1.6e-16]
+
+[nasa_whipple_shield]
+high_velocity_from_km_s = 7.0
+coefficient = 1.35
+thin_bumper_ratio = 0.126
+thin_bumper_slope = 7.451
+thin_bumper_offset = 0.411
+normalising_yield_ksi = 70.0
+wall_yield_ksi = 57.0
+aluminium_density_g_cm3 = 2.7
+
+[grains]
+interstellar_speed_m_s = 26000.0
+interstellar_mean_mass_kg = 3e-16
+interstellar_mean_radius_m = 0.3e-6
+silicate_vaporisation_J_per_kg = 1e7
+
+[sources.si]
+title = "SI defining constants and conventional values: speed of light, standard gravity, IAU 2012 astronomical unit; CODATA 2018 atomic mass and permeability; thermochemical TNT equivalent"
+url = "https://www.nist.gov/pml/fundamental-physical-constants"
+class = "MEASURED"
+checked = "standard values, as already used in src/ and lab/; the NIST site could not be opened from the study's machine"
+
+[sources.masses]
+title = "Atomic Mass Evaluation 2020 atomic masses of D, He-3, He-4 and H-1"
+url = "https://www-nds.iaea.org/amdc/"
+class = "MEASURED"
+checked = "standard values; the table itself could not be opened from the study's machine"
+
+[sources.nasa_whipple]
+title = "E. L. Christiansen, Meteoroid/Debris Shielding, NASA/TP-2003-210788 (2003), section 4.2, equation 4-10, page 48"
+url = "https://ntrs.nasa.gov/citations/20030068423"
+class = "FITTED"
+checked = "read in the original 2026-12-24; its thin-bumper ratio is printed with two spacing exponents, 1/2 and 1/3, and 1/3 is used because only it reproduces the curves of figures 4-5 and 4-6"
+
+[sources.nrl]
+title = "NRL Plasma Formulary, Maxwellian fusion reactivities, as reproduced in Table 1 of a University of Wisconsin report (UWFDM-1268)"
+url = "https://fti.neep.wisc.edu/fti.neep.wisc.edu/pdf/fdm1268.pdf"
+class = "FITTED"
+checked = "50 and 100 keV rows read in a search extract 2026-12-24, two significant digits; the formulary could not be opened from the study's machine"
+
+[sources.bosch_hale]
+title = "H.-S. Bosch and G. M. Hale, Improved formulas for fusion cross-sections and thermal reactivities, Nuclear Fusion 32 (1992) 611"
+url = "https://doi.org/10.1088/0029-5515/32/4/I07"
+class = "FITTED"
+checked = "the ship's code carries its coefficients; reactivity fit valid to 100 keV for D-D and D-T and to 190 keV for D-He3"
+
+[sources.ulysses]
+title = "H. Krueger, P. Strub, E. Gruen and V. J. Sterken, Sixteen Years of Ulysses Interstellar Dust Measurements in the Solar System, I, Astrophysical Journal 812 (2015) 139"
+url = "https://arxiv.org/abs/1510.06180"
+class = "MEASURED"
+checked = "mean mass, radius and 26 km/s read in search extracts of the preprints 2026-12-24"
+
+[sources.dust_accelerator]
+title = "IMPACT dust accelerator, University of Colorado: grains of 0.03 to 2 micrometres at 0.5 to 115 km/s"
+url = "https://impact.colorado.edu/dustaccelerator.html"
+class = "MEASURED"
+checked = "read in a search extract 2026-12-24"
+
+[sources.mechanics]
+title = "Classical and special-relativistic mechanics, the rocket equation, rotating frames"
+url = ""
+class = "THEORY"
+checked = "closed forms written out in cases.py"
