@@ -10,7 +10,8 @@ const { yardFrameLayout, yardFraming } = await import(pathToFileURL(copy));
 rmSync(folder, { recursive: true });
 
 const SAMPLES = {
-  wayfarer: { bounds: { min: [-200, -45.5, -45.5], max: [190, 45.5, 45.5] }, brow: { min: [117, -45.5, -45.5], max: [125, 45.5, 45.5] } },
+  wayfarer: { bounds: { min: [-200, -45.1, -45.1], max: [190, 45.1, 45.1] }, brow: { min: [171.4, -45, -45], max: [180.1, 45, 45] },
+    focus: { min: [175.4, 8.5, -27.7], max: [177.4, 31.3, -6.5] } },
   tender: { bounds: { min: [-30, -8, -11], max: [34, 12, 11] } },
 };
 const PHONE = { fov_deg: 35, aspect: 390 / 844 };
@@ -52,6 +53,9 @@ for (const [name, ship] of Object.entries(SAMPLES)) {
     ports: Math.min(...layout.ports.map(p => boxGap(p.center, ship.bounds) - p.radius_m - p.tube_m)),
   };
 
+  const { gallery: { position: galleryEye }, walkway, worksite } = layout.anchors.observation;
+  const visitors = [walkway.position, galleryEye];
+  const focusCorners = Array.from({ length: 8 }, (_, c) => [0, 1, 2].map(axis => (c >> axis & 1 ? layout.focus.max : layout.focus.min)[axis]));
   const browCentre = mix(layout.brow.min, layout.brow.max, 0.5);
   const browRadius = Math.min(layout.brow.max[1] - browCentre[1], layout.brow.max[2] - browCentre[2]);
   const browPoints = x => [[x, browCentre[1], browCentre[2]], ...[0.5, 0.97].flatMap(share => Array.from({ length: 24 }, (_, i) => {
@@ -60,19 +64,21 @@ for (const [name, ship] of Object.entries(SAMPLES)) {
   }))];
   const hidden = (eye, points) => points.filter(p =>
     layout.structure.some(s => segmentGap(eye, p, s.from, s.to) < s.radius_m)
-    || (eye !== layout.anchors.observation.gallery.position && segmentGap(eye, p, ...hullAxis) < gallery.radius_m)
+    || (eye !== galleryEye && segmentGap(eye, p, ...hullAxis) < gallery.radius_m)
     || layout.arms.some(a => segmentGap(eye, p, a.root, a.root.map((v, i) => v + a.inward[i] * a.reach_m)) < 0.3)).length;
+  const behindDeck = (eye, points) => points.filter(p => layout.decks.some(d => segmentBoxGap(eye, p, asBox(d)) < 0.01)).length;
   const phone = yardFraming(layout, PHONE);
-  const observation = Object.values(layout.anchors.observation);
   const depth = Math.hypot(...subtract(phone.position, browCentre));
   const pixelsPerMetre = 844 / (2 * depth * Math.tan(PHONE.fov_deg * Math.PI / 360));
   report[name] = {
     clearance_m: layout.clearance_m, gaps_m,
     brow_points_hidden: {
       phone: hidden(phone.position, browPoints(layout.brow.max[0])),
-      observation: Math.max(...observation.map(o => hidden(o.position, browPoints(layout.brow.min[0])))),
+      observation: Math.max(...visitors.map(eye => hidden(eye, browPoints(layout.brow.min[0])))),
     },
-    observation_gap_m: Math.min(...observation.map(o => boxGap(o.position, ship.bounds))),
+    followed_part_corners_hidden_from_worksite: hidden(worksite.position, focusCorners) + behindDeck(worksite.position, focusCorners),
+    worksite_to_part_m: boxGap(worksite.position, layout.focus),
+    visitor_gap_m: Math.min(...visitors.map(eye => boxGap(eye, ship.bounds))),
     phone_px: { brow_diameter: 2 * browRadius * pixelsPerMetre },
     struts: layout.structure.length,
     deterministic: JSON.stringify(layout) === JSON.stringify(yardFrameLayout(ship)),

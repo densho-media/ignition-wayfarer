@@ -2,6 +2,8 @@ const PERSON_HEIGHT_M = 1.75;
 const PAD_GAP_M = 0.5;
 const ARM_WITHDRAW_FROM = 0.9;
 const GALLERY = { length_m: 18, radius_m: 3 };
+const WALKWAY_DEPTH_M = 2;
+const WORKSITE = { length_m: 6, depth_m: 3, above_ship_m: 2, aft_of_part_m: 17.6, outboard_of_part_m: 1 };
 const VISITOR_PORT_RADIUS_M = 1.6;
 const CARGO_PORT_RADIUS_M = 3.2;
 const LANDSCAPE_VIEW = [0.62, 0.34, 0.71];
@@ -36,8 +38,20 @@ function trussStruts(from, to, sideways, depth_m, strutRadius_m) {
   return struts;
 }
 
+function railedDeck([x, floorY, z], length_m, depth_m, railedEdge) {
+  const railZ = z + railedEdge * (depth_m / 2 - 0.05), posts = Math.max(2, Math.round(length_m / 3));
+  const bar = (height_m, thick_m) => ({ role: 'handrail', center: [x, floorY + height_m, railZ], size: [length_m, thick_m, thick_m] });
+  return [
+    { role: 'deck', center: [x, floorY - 0.1, z], size: [length_m, 0.2, depth_m] }, bar(1.1, 0.07), bar(0.55, 0.05),
+    ...Array.from({ length: posts + 1 }, (_, i) => ({
+      role: 'handrail', center: [x + (i / posts - 0.5) * (length_m - 0.1), floorY + 0.55, railZ], size: [0.06, 1.1, 0.06],
+    })),
+  ];
+}
+
 // Metres in the ship's runtime axes: bow +X, up +Y. The cradle closes the keel and -Z sides and stays open to +Z, +Y and both ends.
-export function yardFrameLayout({ bounds, brow }) {
+// `focus` is the box of the part a visitor follows; its installation lane comes in from the open +Y side.
+export function yardFrameLayout({ bounds, brow, focus }) {
   requireBounds(bounds, 'bounds');
   const { min, max } = bounds;
   const [length, height, width] = subtract(max, min);
@@ -45,6 +59,10 @@ export function yardFrameLayout({ bounds, brow }) {
   const section = Math.max(height, width);
   const bow = brow ?? { min: [max[0] - section * 0.1, min[1], min[2]], max };
   requireBounds(bow, 'brow');
+  const browCentre = mix(bow.min, bow.max, 0.5);
+  const part = focus ?? { min: subtract(browCentre, [0.5, 0.5, 0.5]), max: add(browCentre, [0.5, 0.5, 0.5]) };
+  requireBounds(part, 'focus');
+  const partCentre = mix(part.min, part.max, 0.5);
 
   const clearance_m = clamp(section * 0.06, 2, 8);
   const beam_m = clamp(section * 0.06, 1.2, 6);
@@ -87,7 +105,7 @@ export function yardFrameLayout({ bounds, brow }) {
 
   const outboardZ = max[2] + clearance_m;
   const galleryZ = outboardZ + Math.max(12, width * 0.25);
-  const galleryX = Math.max(min[0] + GALLERY.length_m, bow.min[0] - section * 0.45);
+  const galleryX = Math.max(min[0] + GALLERY.length_m, bow.min[0] - section * 0.2);
   const galleryY = yAt(-0.55);
   const pierTop = galleryY - GALLERY.radius_m;
   structure.push(
@@ -96,18 +114,23 @@ export function yardFrameLayout({ bounds, brow }) {
   const gallery = { center: [galleryX, galleryY, galleryZ], ...GALLERY };
   const walkwayZ = galleryZ - GALLERY.radius_m - 1;
   const walkwayY = galleryY - 1.6;
-  decks.push(
-    { role: 'deck', center: [galleryX, walkwayY - 0.1, walkwayZ], size: [GALLERY.length_m, 0.2, 2] },
-    { role: 'handrail', center: [galleryX, walkwayY + 1.1, walkwayZ - 0.95], size: [GALLERY.length_m, 0.07, 0.07] },
-    { role: 'handrail', center: [galleryX, walkwayY + 0.55, walkwayZ - 0.95], size: [GALLERY.length_m, 0.05, 0.05] });
+  decks.push(...railedDeck([galleryX, walkwayY, walkwayZ], GALLERY.length_m, WALKWAY_DEPTH_M, -1));
   for (const share of [-0.3, -0.18, -0.06, 0.06, 0.18, 0.3]) decks.push({
     role: 'window', center: [galleryX + share * GALLERY.length_m, galleryY + 0.7, galleryZ - GALLERY.radius_m * 0.94],
     size: [GALLERY.length_m * 0.1, 1.5, 0.5],
   });
-  for (let post = 0; post <= 6; post++) decks.push({
-    role: 'handrail', center: [galleryX + (post / 6 - 0.5) * (GALLERY.length_m - 0.1), walkwayY + 0.55, walkwayZ - 0.95], size: [0.06, 1.1, 0.06],
-  });
   const people = [-0.36, -0.28, 0.05, 0.31].map(share => [galleryX + share * GALLERY.length_m, walkwayY, walkwayZ]);
+
+  const site = [part.min[0] - WORKSITE.aft_of_part_m, max[1] + WORKSITE.above_ship_m, part.min[2] - WORKSITE.outboard_of_part_m];
+  const boomY = site[1] + rib_m / 2;
+  structure.push(
+    ...trussStruts([site[0], yAt(0.55), ribWallZ], [site[0], boomY + rib_m / 2, ribWallZ], [1, 0, 0], rib_m, strut_m),
+    ...trussStruts([site[0], boomY, ribWallZ + rib_m / 2], [site[0], boomY, site[2] - WORKSITE.depth_m / 2], [1, 0, 0], rib_m, strut_m));
+  decks.push(...railedDeck(site, WORKSITE.length_m, WORKSITE.depth_m, 1), ...[1.1, 0.55].map(height_m => ({
+    role: 'handrail', center: add(site, [WORKSITE.length_m / 2 - 0.05, height_m, 0]), size: [0.06, 0.06, WORKSITE.depth_m],
+  })), { role: 'handrail', center: add(site, [WORKSITE.length_m / 2 - 0.05, 0.55, 0.05 - WORKSITE.depth_m / 2]), size: [0.06, 1.1, 0.06] });
+  const leaningOut = add(site, [WORKSITE.length_m / 2 + 0.2, 0, 0.3]);
+  people.push(add(site, [0, 0, 0.6]), add(site, [-WORKSITE.length_m * 0.3, 0, -0.3]));
 
   const cargoX = min[0] + length * 0.28, cargoLength = clamp(section * 0.3, 14, 30);
   const cargoFar = outboardZ + cargoLength;
@@ -125,10 +148,9 @@ export function yardFrameLayout({ bounds, brow }) {
     { center: visitorPort, radius_m: VISITOR_PORT_RADIUS_M, tube_m: 0.25 },
   ];
 
-  const browCentre = mix(bow.min, bow.max, 0.5);
-  const eye = [galleryX, walkwayY + PERSON_HEIGHT_M * 0.94, walkwayZ];
+  const eyeOf = ([x, y, z]) => [x, y + PERSON_HEIGHT_M * 0.94, z];
+  const lookingAt = (position, target) => ({ position, direction: unit(subtract(target, position)) });
   const railPoint = (name, share) => mix(rails[name].start, rails[name].end, share);
-  const browShare = clamp((bow.min[0] - section * 0.08 - min[0]) / length, 0, 1);
   const anchors = {
     docking: {
       cargo: { position: cargoPort, direction: [0, 0, 1] },
@@ -139,18 +161,19 @@ export function yardFrameLayout({ bounds, brow }) {
       fabrication: { position: railPoint('keel_near', 0.28), direction: [0, 1, 0] },
       finishing: { position: railPoint('keel_near', 0.46), direction: [0, 1, 0] },
       inspection: { position: railPoint('keel_near', 0.62), direction: [0, 1, 0] },
-      installation: { position: railPoint('keel_near', browShare), direction: [0, 1, 0] },
+      installation: lookingAt([part.min[0] - 1, max[1] + clearance_m, partCentre[2]], partCentre),
     },
     observation: {
-      walkway: { position: eye, direction: unit(subtract(browCentre, eye)) },
-      gallery: { position: [galleryX, galleryY + 0.7, galleryZ], direction: unit(subtract(browCentre, [galleryX, galleryY + 0.7, galleryZ])) },
+      walkway: lookingAt(eyeOf([galleryX, walkwayY, walkwayZ]), browCentre),
+      gallery: lookingAt([galleryX, galleryY + 0.7, galleryZ], browCentre),
+      worksite: lookingAt(eyeOf(leaningOut), partCentre),
     },
   };
   const extents = {
     min: [min[0], ribKeelY - rib_m / 2, ribWallZ - rib_m / 2],
-    max: [max[0], max[1], Math.max(cargoFar + rib_m / 2, visitorPort[2] + 0.25)],
+    max: [max[0], boomY + rib_m / 2, Math.max(cargoFar + rib_m / 2, visitorPort[2] + 0.25)],
   };
-  return { bounds, brow: bow, clearance_m, extents, structure, decks, arms, lamps, gallery, people, ports, rails, anchors };
+  return { bounds, brow: bow, focus: part, clearance_m, extents, structure, decks, arms, lamps, gallery, people, ports, rails, anchors };
 }
 
 export function yardFraming({ extents }, { fov_deg, aspect, margin = 1.06 }) {
@@ -166,8 +189,8 @@ export function yardFraming({ extents }, { fov_deg, aspect, margin = 1.06 }) {
   return { position: add(target, scale(toCamera, distance)), target };
 }
 
-export function createYardFrame(THREE, { bounds, brow }) {
-  const layout = yardFrameLayout({ bounds, brow });
+export function createYardFrame(THREE, { bounds, brow, focus }) {
+  const layout = yardFrameLayout({ bounds, brow, focus });
   const group = new THREE.Group();
   group.name = 'yard-frame';
   group.userData = { representation: 'SCHEMATIC', supports: 'SCHEMATIC' };

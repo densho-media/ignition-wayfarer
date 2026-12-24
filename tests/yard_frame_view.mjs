@@ -25,7 +25,7 @@ scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnviron
 scene.environmentIntensity = 0.35;
 scene.add(new THREE.HemisphereLight(0xb8c4d0, 0x1a1d22, 0.9));
 const sun = new THREE.DirectionalLight(0xfff4e6, 2.2); sun.position.set(0.6, 0.8, 0.5); scene.add(sun);
-let ship, yard;
+let ship, yard, followed;
 const dims = box => ({ min: box.min.toArray(), max: box.max.toArray() });
 function standIn({ min, max }) {
   const g = new THREE.Group(), m = new THREE.MeshStandardMaterial({ color: 0x9aa4ae, roughness: 0.6 });
@@ -41,23 +41,27 @@ async function realShip() {
   const draco = new DRACOLoader().setDecoderPath('/site/viewer/vendor/three/draco/');
   const packed = await (await fetch('/site/viewer/' + build.nodes_file)).json();
   const g = (await new GLTFLoader().setDRACOLoader(draco).loadAsync('/site/viewer/' + build.glb_file)).scene;
-  const effects = new Set(Object.keys(build.drive_file ? await (await fetch('/site/viewer/' + build.drive_file)).json().then(d => d.nodes || {}) : {}));
-  const brow = new THREE.Box3();
-  g.traverse(o => { if (effects.has(o.name)) o.visible = false; if (/^Brow_/.test(packed.nodes[o.name]?.[0] ?? '')) brow.expandByObject(o); });
-  return { g, brow };
+  const drive = await (await fetch('/site/viewer/' + build.drive_file)).json();
+  const effects = new Set(Object.values(drive.nodes).flat());
+  const brow = new THREE.Box3(), focus = new THREE.Box3(), fixtures = [];
+  g.traverse(o => { if (effects.has(o.name)) o.visible = false; const id = packed.nodes[o.name]?.[0] ?? '';
+    if (/^Brow_/.test(id)) brow.expandByObject(o);
+    if (id === 'Brow_Panel_Fixtures_02') { focus.expandByObject(o); o.traverse(m => m.isMesh && fixtures.push(m)); } });
+  return { g, brow, focus, fixtures };
 }
 window.setShip = async (sample) => {
   yard?.dispose(); ship?.removeFromParent();
-  let brow, bounds = sample.bounds;
+  let brow, focus, bounds = sample.bounds;
+  followed = [];
   if (sample.real) {
     const real = await realShip(); ship = real.g; ship.updateMatrixWorld(true);
     const box = new THREE.Box3(), part = new THREE.Box3();
     ship.traverseVisible(o => { if (o.isMesh) box.union(part.setFromObject(o)); });
-    bounds = dims(box); brow = real.brow.isEmpty() ? undefined : dims(real.brow);
+    bounds = dims(box); brow = real.brow.isEmpty() ? undefined : dims(real.brow); focus = dims(real.focus); followed = real.fixtures;
   } else ship = standIn(bounds);
-  yard = createYardFrame(THREE, { bounds, brow });
+  yard = createYardFrame(THREE, { bounds, brow, focus });
   scene.add(ship, yard.group); scene.updateMatrixWorld(true);
-  return { bounds, brow };
+  return { bounds, brow, focus };
 };
 window.shoot = ({ width, height, view, progress = 0.5, fov = 35 }) => {
   renderer.setPixelRatio(1); renderer.setSize(width, height);
@@ -66,9 +70,12 @@ window.shoot = ({ width, height, view, progress = 0.5, fov = 35 }) => {
   if (view === 'whole') {
     const pose = yard.framing({ fov_deg: fov, aspect: width / height });
     camera.position.set(...pose.position); camera.lookAt(...pose.target);
-  } else if (view === 'walkway') {
-    const a = yard.anchors.observation.walkway; camera.position.copy(a.position);
+  } else if (view === 'walkway' || view === 'worksite') {
+    const a = yard.anchors.observation[view]; camera.position.copy(a.position);
     camera.lookAt(a.position.clone().add(new THREE.Vector3(0, 0, 1).applyQuaternion(a.quaternion)));
+  } else if (view === 'worksite-outside') {
+    const p = yard.anchors.observation.worksite.position;
+    camera.position.copy(p).add(new THREE.Vector3(-13, 9, 17)); camera.lookAt(p.x + 5, p.y - 4, p.z + 3);
   } else {
     const p = yard.group.getObjectByName('yard-frame:gallery').position;
     camera.position.copy(p).add(new THREE.Vector3(9, 5, -24)); camera.lookAt(p.x, p.y - 1, p.z);
@@ -79,6 +86,15 @@ window.shoot = ({ width, height, view, progress = 0.5, fov = 35 }) => {
   const frameOnly = { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles };
   ship.visible = true; renderer.render(scene, camera);
   return { calls: withShip.calls, frameOnly };
+};
+window.sightToPart = () => {
+  if (!followed.length) return null;
+  const eye = yard.anchors.observation.worksite.position, ray = new THREE.Raycaster(), v = new THREE.Vector3();
+  const targets = [], solids = [];
+  for (const m of followed) for (let i = 0; i < m.geometry.attributes.position.count; i += 7) targets.push(v.fromBufferAttribute(m.geometry.attributes.position, i).applyMatrix4(m.matrixWorld).clone());
+  scene.traverseVisible(o => { if (o.isMesh && !followed.includes(o)) { for (const mat of [].concat(o.material)) mat.side = THREE.DoubleSide; solids.push(o); } });
+  const seen = targets.filter(t => { ray.set(eye, v.subVectors(t, eye).normalize()); ray.far = eye.distanceTo(t) - 0.05; return !ray.intersectObjects(solids, false).length; });
+  return { sampled: targets.length, seen: seen.length, nearest_m: Math.min(...targets.map(t => t.distanceTo(eye))) };
 };
 window.lifecycle = () => {
   const before = renderer.info.memory.geometries, state = p => { yard.seek(p); return JSON.stringify(yard.group.children.filter(c => c.isInstancedMesh).map(c => [...c.instanceMatrix.array])); };
@@ -106,6 +122,8 @@ const ships = {
 const shots = [
   { name: 'phone', width: 390, height: 844, view: 'whole' }, { name: 'phone-walkway', width: 390, height: 844, view: 'walkway', fov: 60 },
   { name: 'desktop', width: 1280, height: 720, view: 'whole' }, { name: 'desktop-gallery', width: 1280, height: 720, view: 'gallery' },
+  { name: 'desktop-worksite', width: 1280, height: 720, view: 'worksite-outside' },
+  { name: 'phone-worksite', width: 390, height: 844, view: 'worksite', fov: 50 },
 ];
 mkdirSync(outFolder, { recursive: true });
 const browser = await chromium.launch();
@@ -119,6 +137,7 @@ try {
   await page.waitForFunction(() => window.ready);
   for (const [ship, sample] of Object.entries(ships)) {
     report[ship] = { ship: await page.evaluate(s => window.setShip(s), sample) };
+    report[ship].sight_to_part = await page.evaluate(() => window.sightToPart());
     for (const shot of shots) {
       report[ship][shot.name] = await page.evaluate(s => window.shoot(s), shot);
       const url = await page.evaluate(() => document.querySelector('canvas').toDataURL('image/png'));

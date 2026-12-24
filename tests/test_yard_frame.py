@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 CHECK = Path(__file__).parent / 'yard_frame_layout_check.mjs'
-SAFE_OBSERVATION_GAP_M = 10
+VISITOR_GAP_M = 10
 
 
 @unittest.skipUnless(shutil.which('node'), 'needs Node.js')
@@ -24,13 +24,18 @@ class YardFrameLayout(unittest.TestCase):
     def test_visitors_stand_clear_of_the_ship(self):
         for ship, measured in self.ships.items():
             with self.subTest(ship=ship):
-                self.assertGreaterEqual(measured['observation_gap_m'], SAFE_OBSERVATION_GAP_M)
+                self.assertGreaterEqual(measured['visitor_gap_m'], VISITOR_GAP_M)
 
     def test_yard_hides_no_part_of_the_bow_shield(self):
         for ship, measured in self.ships.items():
             for view, hidden in measured['brow_points_hidden'].items():
                 with self.subTest(ship=ship, view=view):
                     self.assertEqual(hidden, 0)
+
+    def test_followed_part_is_in_sight_from_the_worksite(self):
+        for ship, measured in self.ships.items():
+            with self.subTest(ship=ship):
+                self.assertEqual(measured['followed_part_corners_hidden_from_worksite'], 0)
 
     def test_layout_is_deterministic_and_refuses_unusable_bounds(self):
         self.assertTrue(all(measured['deterministic'] for measured in self.ships.values()))
