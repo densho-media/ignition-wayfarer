@@ -36,7 +36,7 @@ REPRESENTATIONS = {
 DETAIL_CLASSES = ('BLOCKOUT', 'FUNCTIONAL', 'PRODUCTION', 'HERO')
 FUNCTIONAL_KINDS = {'interface', 'rotor', 'rotor_mechanism', 'rotor_mount', 'rotor_hub_drum', 'ring_stop_lock', 'transfer_drum',
                     'transfer_closure', 'hatch_hinge', 'crew_vestibule', 'crew_passage', 'crew_refuge', 'crew_bracket', 'vestibule_strut',
-                    'entry_fixture', 'entry_control', 'route_fitout', 'landing', 'aisle', 'berth', 'storeroom_fixture', 'storeroom_stowage',
+                    'entry_fixture', 'entry_control', 'route_fitout', 'landing', 'aisle', 'berth', 'storeroom_fixture', 'storeroom_stowage', 'helm_fixture', 'lookout_fixture',
                     'eye_shutter_frame', 'crown_carriage_frame', 'crown_service_hatch', 'crown_launcher', 'deployed_lock', 'slide_stop',
                     'expansion_joint', 'joint_shoe', 'datum_lug', 'root_saddle', 'thermal_mount', 'cryo_feed_line', 'seed_coil',
                     'optical_channel', 'nozzle_yoke', 'hull_opening', 'service_fitting', 'refuge_wall'}
@@ -57,9 +57,9 @@ def detail_class(record):
 # sides; everything else is EXTERIOR. The area comes from the asset file chain (outermost last).
 INTERIOR_KINDS = {'entry_fixture', 'route_fitout', 'circulation_corridor', 'circulation_door', 'circulation_fitout', 'circulation_fixture',
                   'circulation_portal', 'crew_passage', 'crew_vestibule', 'crew_trunk', 'crew_bracket', 'transfer_closure',
-                  'survival_envelope', 'sector_interior_deck', 'sector_interior_overhead', 'sector_interior_zone', 'storeroom_fixture',
+                  'survival_envelope', 'sector_interior_deck', 'sector_interior_overhead', 'sector_interior_zone', 'storeroom_fixture', 'helm_fixture', 'lookout_fixture',
                   'storeroom_stowage', 'crew_refuge', 'refuge_wall', 'scale_reference'}
-SHELL_KINDS = {'sector_pressure', 'storeroom_shell'}
+SHELL_KINDS = {'sector_pressure', 'storeroom_shell', 'helm_shell', 'lookout_window'}
 AREAS = (('WF_HABITAT_A', 'RING_A'), ('WF_HABITAT_B', 'RING_B'), ('WF_CREW_TRANSFER', 'TRUNK'), ('WF_SERVICE', 'SERVICE'))
 EXTERIOR_DETAIL = ('EXT', 'M8_', 'RAD_', 'SP_CASING')
 
