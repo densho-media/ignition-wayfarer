@@ -520,6 +520,11 @@ def stationary(s):
     sp = storeroom.port(s)
     out.append(rod('Crew_Store_Port', [sp['a'], sp['b']], sp['outer'], flat=True, role='STORE_PORT', edge=('TRUNK', 'STOREROOM'),
                    mates={'Crew_Trunk', 'Structural_Spine', 'Storeroom_Shell'}, interface='IF_CREW_STORE_PORT', pairs_with='IF_STOREROOM', hollow=sp['clear']))
+    if 'helm_room' in s:
+        import helm_room
+        hp = helm_room.port(s)
+        out.append(rod('Crew_Helm_Port', [hp['a'], hp['b']], hp['outer'], flat=True, role='HELM_PORT', edge=('TRUNK', 'HELM_ROOM'),
+                       mates={'Crew_Trunk', 'Structural_Spine', 'Helm_Room_Shell'}, interface='IF_CREW_HELM_PORT', pairs_with='IF_HELM_ROOM', hollow=hp['clear']))
     for rot in ri.rotors(s):
         j = rot['index']; v = vestibule(s, j); xx = rot['x']+v['port_u']
         for k, la in sectors(s):
@@ -641,6 +646,7 @@ def interfaces(s):
                             status={'FITTING_CONNECTOR': 'OPEN D1/E4: pressurized connector from the crew trunk to the fitting; hatch and isolation not designed',
                                     'REFUGE_PORT': 'OPEN OD-011: refuge entry from the crew trunk; hatch, second egress and shielding penetration not designed',
                                     'STORE_PORT': 'OPEN HUM-002: SP-45 storeroom entry from the crew trunk; hatch seal, latch and framed spine opening not designed',
+                                    'HELM_PORT': 'OPEN HELM-001: helm room entry from the crew trunk; hatch seal, latch and framed spine opening not designed',
                                     'SPINE_PORT': 'OPEN OD-002: stationary hatch through the spine wall into the rotary vestibule; framed spine opening not designed'}[q['role']]))
     trunk = stationary(s)[0]
     for end, at in (('AFT', trunk['points'][0]), ('FWD', trunk['points'][1])):

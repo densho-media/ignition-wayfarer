@@ -7,12 +7,14 @@ import math
 import crew_transfer
 import habitat_interior
 import habitat_ring
+import helm_room
 import hero_cameras
+import lookout
 import ring_circulation
 import station
 
 RING = 1
-RING_FRAMES = ('sector', 'corridor')
+RING_FRAMES = ('sector', 'corridor', 'lookout')
 
 
 def cfg(s):
@@ -35,6 +37,8 @@ def _sector_angle(s, q):
 def _ring_point(s, q, p):
     if q['frame'] == 'sector':
         return ring_circulation.sector_to_ring(s, _sector_angle(s, q), p)
+    if q['frame'] == 'lookout':
+        return lookout.point(s, *p)
     u, height, along = p
     r = ring_circulation.floor_r(s)
     fill = next(f for f in ring_circulation.fills(s, RING) if f['from_sector'] == q['sector'])
@@ -45,6 +49,8 @@ def vehicle_point(s, q, p):
     if q['frame'] == 'ship':
         anchor, *offset = p
         return crew_transfer.add(hero_cameras.anchors(s)[anchor], offset)
+    if q['frame'] == 'helm':
+        return helm_room.world(s, *p)
     if q['frame'] == 'station':
         along, angle_deg, r = p
         return station.world(s, station.stations(s)['node'][0]+along, r, math.radians(angle_deg))
@@ -53,7 +59,7 @@ def vehicle_point(s, q, p):
 
 def camera_up(s, q, at, look):
     """Toward the spin axis; along the ship when the camera looks along the spoke."""
-    if q['frame'] == 'ship':
+    if q['frame'] in ('ship', 'helm'):
         return (0.0, 0.0, 1.0)
     if q['frame'] == 'station':
         return _unit(_sub(vehicle_point(s, q, [0.0, 15.0, 0.0]), vehicle_point(s, q, [0.0, 15.0, 1.0])))
@@ -76,6 +82,12 @@ def size_m(s, q):
     if q['frame'] == 'corridor':
         c = s['ring_circulation']
         return dict(length=round(ring_circulation.corridor_length_m(s)/3, 1), width=c['corridor_clear_width_m'], height=c['corridor_clear_height_m'])
+    if q['frame'] == 'helm':
+        room = helm_room.table(s)
+        return dict(length=round(room['clear_length_m'], 1), width=round(2*room['half_width_m'], 1), height=round(room['ceiling_u_m']-room['well_u_m'], 1))
+    if q['frame'] == 'lookout':
+        return dict(length=round(lookout.table(s)['length_m'], 1), width=round(lookout.table(s)['forward_u_m']-ring_circulation.section(s)['clear_u'][0], 1),
+                    height=round(lookout.height_m(s), 1))
     if q['id'] == 'tube':
         inner, outer = (math.hypot(*p[1:]) for p in (crew_transfer.tube_path(s, RING, _sector_angle(s, q))[i] for i in (0, -1)))
         return dict(length=round(outer-inner, 1), width=round(2*crew_transfer.tube_radii(s, RING)[1], 1))
