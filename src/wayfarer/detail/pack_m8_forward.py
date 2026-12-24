@@ -237,10 +237,10 @@ def port_elements(f, q, name, item):
         out.append(brow_part('fasteners', f'{name}_Bolt{i}', 'xf_fastener', 'captive bolt of the service port plate', seat(f, rr, dd, top, side)))
     L, W, H = p['tick_m']; mid = wide+.02+L/2
     for i, (u, v, size) in enumerate(((0, mid, (W, L, H)), (mid, 0, (L, W, H)), (-mid, 0, (L, W, H)))):
-        out.append(brow_part('fasteners', f'{name}_Tick{i}', 'xf_mark_light', 'alignment tick for the panel handling tool', beside(u, v, size)))
+        out.append(brow_part('markings', f'{name}_Tick{i}', 'xf_mark_light', 'alignment tick for the panel handling tool', beside(u, v, size)))
     a, h = p['socket_m'], p['socket_proud_m']; u, v = p['socket_at_m']
     out.append(brow_part('fasteners', name+'_Socket', 'xf_fastener', 'worksite socket for a foot restraint or tool post (loads OPEN)', beside(u, v, (a, a, h))))
-    out.append(brow_part('fasteners', name+'_SocketHole', 'xf_joint', 'worksite socket opening', beside(u, v, (a/2, a/2, h+.002))))
+    out.append(brow_part('fasteners', name+'_SocketHole', 'xf_machinery', 'worksite socket opening', beside(u, v, (a/2, a/2, h+.002))))
     u, v = p['tether_at_m']; w, t, rad = p['tether_span_m'], p['tether_proud_m'], p['tether_bar_m']
     for i, sign in enumerate((-1, 1)):
         out.append(brow_part('fasteners', f'{name}_TetherLeg{i}', 'xf_service', 'tether loop beside the fixture (rating OPEN)', beside(u+sign*w/2, v, (rad, rad, t))))
@@ -259,7 +259,7 @@ def handrail(f, q, name, a, b, off, function):
     out = [brow_part('fasteners', name, 'xf_service', function, pd.rod(p0, p1, h['radius_m'], n=6))]; n = max(2, math.ceil(length/h['post_pitch_m'])+1)
     for i in range(n):
         t = .04+.92*i/(n-1); r, d = a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t; foot = at(r, d, off-.004); head = tuple(p0[k]+(p1[k]-p0[k])*t for k in range(3))
-        out.append(brow_part('fasteners', f'{name}_Post{i}', 'xf_structure', 'handrail post', pd.rod(foot, head, h['post_radius_m'], n=4)))
+        out.append(brow_part('fasteners', f'{name}_Post{i}', 'xf_fastener', 'handrail post', pd.rod(foot, head, h['post_radius_m'], n=4)))
     return out
 
 

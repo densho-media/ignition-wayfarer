@@ -229,12 +229,12 @@
     },
     "Prod_BROW_AFT_fasteners": {
      "centroid": [
-      176.31452459896516,
+      176.30611169578165,
       0.0,
       0.0
      ],
      "component_id": "M8.BROW.AFT.FASTENERS",
-     "faces": 54456,
+     "faces": 50568,
      "instance": null,
      "kind": "production_detail",
      "matrix_world": [
@@ -275,7 +275,7 @@
      ],
      "parent": null,
      "type": "MESH",
-     "vertices": 70368
+     "vertices": 65184
     },
     "Prod_BROW_AFT_lane_lines": {
      "centroid": [
@@ -329,12 +329,12 @@
     },
     "Prod_BROW_AFT_markings": {
      "centroid": [
-      175.82047541979549,
-      -0.78693861918935,
-      0.7080900791149374
+      175.97701678235734,
+      -0.5815676062071918,
+      0.523296534504998
      ],
      "component_id": "M8.BROW.AFT.MARKINGS",
-     "faces": 10410,
+     "faces": 14298,
      "instance": null,
      "kind": "production_detail",
      "matrix_world": [
@@ -375,7 +375,7 @@
      ],
      "parent": null,
      "type": "MESH",
-     "vertices": 14680
+     "vertices": 19864
     },
     "Prod_BROW_AFT_panels": {
      "centroid": [
@@ -736,13 +736,13 @@
   }
  },
  "git_dirty": true,
- "git_revision": "986641451fbe9c88df2ec2044074c2ea7bf4e1d3",
- "inputs_hash": "7c8e201d4a9cdf10",
+ "git_revision": "215d7c7a579f60112439e8005dbf7db6908e2031",
+ "inputs_hash": "662f3915fade1f43",
  "module": "WF-FWD",
  "note": "A publication makes the pack eligible for integration; it is not an owner acceptance and changes no maturity or canon.",
  "pack": "m8_forward",
  "pack_version": 2,
- "published_utc": "2026-12-24T20:31:13Z",
+ "published_utc": "2026-12-24T20:38:24Z",
  "spec_sha256": "7fa9ec2a9c291558ab6300d61215f7b856c104b97cdcb89a5ef527cfa126add3",
  "version": 2
 }
