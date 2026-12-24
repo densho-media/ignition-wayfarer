@@ -371,20 +371,20 @@ def lap_belts(s, q, P):
 
 
 def deck_panels(q):
-    """Flush access panels over the subfloor services, in the aisle: joints, four fasteners and a label, all thinner than a decal."""
+    """Flush access panels over the subfloor services, in pairs beside the aisle's centre line: joints, four fasteners and a lift slot."""
     out = []; (w, d), t, g = q['deck_panel_m'], q['decal_m'], q['gap_m']/2
-    for k, x in enumerate(q['deck_panels_x_m'], 1):
+    for k, (x, z) in enumerate(((x, side*q['deck_panel_z_m']) for x in q['deck_panels_x_m'] for side in (-1, 1)), 1):
         def flat(name, material, x0, x1, z0, z1, top=t, bottom=0.0):
             out.append(pd.element(SVC, FITTINGS, f'RA2_Deck_{k}_{name}', material, 'ENGINEERING_FLEXIBLE', 'subfloor access panel (flush)',
                                   *pd.box(((x0+x1)/2, -(top+bottom)/2, (z0+z1)/2), (X, DOWN, Z), (x1-x0, top-bottom, z1-z0))))
         for side in (-1, 1):
-            flat(f'Joint_X{side}', 'ra2_seam', x+side*w/2-g, x+side*w/2+g, -d/2, d/2)
-            flat(f'Joint_Z{side}', 'ra2_seam', x-w/2, x+w/2, side*d/2-g, side*d/2+g)
+            flat(f'Joint_X{side}', 'ra2_seam', x+side*w/2-g, x+side*w/2+g, z-d/2, z+d/2)
+            flat(f'Joint_Z{side}', 'ra2_seam', x-w/2, x+w/2, z+side*d/2-g, z+side*d/2+g)
             for end in (-1, 1):
-                fx, fz = x+side*(w/2-.045), end*(d/2-.045)
+                fx, fz = x+side*(w/2-.045), z+end*(d/2-.045)
                 out.append(pd.element(SVC, FITTINGS, f'RA2_Deck_{k}_Fastener{side}{end}', 'ra2_pull', 'ENGINEERING_FLEXIBLE', 'flush quarter-turn',
                                       *pd.rod((fx, 0.0, fz), (fx, -t, fz), .012, 10)))
-        flat('Lift_Slot', 'ra2_seam', x-.05, x+.05, d/2-.075, d/2-.055)
+        flat('Lift_Slot', 'ra2_seam', x-.05, x+.05, z-.01, z+.01)
     return out
 
 

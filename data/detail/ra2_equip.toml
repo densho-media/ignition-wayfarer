@@ -100,7 +100,8 @@ medic_pack = [-0.32, 0.10, 0.52, 0.86, 0.36]    # x0, x1, z0, z1, height
 ops_units = ["DISPLAY", "NETWORK", "RECORDER", "POWER"]
 belt_w_m = 0.045
 deck_panels_x_m = [-0.72, 0.95]                 # subfloor access panels in the aisle: centres
-deck_panel_m = [0.62, 0.56]
+deck_panel_m = [0.62, 0.36]
+deck_panel_z_m = 0.24                          # one each side: the suited route body touches the deck along z 0
 
 # RA2.FWB: the forward bulkhead's fittings: [z0, z1, h0, h1].
 wall_x_m = 1.70
