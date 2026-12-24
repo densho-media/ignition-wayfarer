@@ -1814,12 +1814,12 @@ Both candidates were built in parallel on separate branches that touched only th
 Approved hand-authored meshes can be committed as glTF data under their pack (`data/detail/<pack>/*.glb`) and are then rebuilt from a
 clean checkout; none is committed yet.
 
-## Exterior production layer (M8.2)
+## Exterior production layer (M8.3)
 
 M8 applies the accepted M7 production system to the exterior, starting with the Bow Shield's aft face and the Aegis Crown rim
 (`[production.m8]`, same pure module and generator as M7, user brief 2026-10-20). Owner evidence and its limits are in source
 `m8_exterior_identity`. M8.2 (Phase 4 S3, 2026-10-24) is the owner-requested revision of M8.1 in the selected exterior grammar
-(`[production.exterior]`), keeping its bay/module construction. Every M8 object is `L4_VISUAL_CANDIDATE` until the owner's art review; nothing is engineering GO, and the shield's
+(`[production.exterior]`), keeping its bay/module construction. M8.3 (#187) lays the Bow Shield panels out round the handling fixtures. Every M8 object is `L4_VISUAL_CANDIDATE` until the owner's art review; nothing is engineering GO, and the shield's
 thickness, protection performance and structural mass stay unqualified (S&E 36, Eye 40).
 
 - **Switch:** `[production.m8].enabled` is independent of `[production].enabled`. Off rebuilds the assets with an empty geometry diff
@@ -1835,9 +1835,13 @@ thickness, protection performance and structural mass stay unqualified (S&E 36, 
   graphite protected-equipment band over the hub, EYE mounts and Lance root inside r 11.2 m with a dark closeout groove at its edge.
   The lane is a mid-value deck with a GU deep-blue boundary line along each edge (functional wayfinding) and an exposed graphite utility
   tray (0.30 × 0.14 m, power and data to the Crown bay, routing PROTOTYPE) on brackets inside each line, broken at the ring-chord
-  keep-outs. Ochre inspection caps at the forward-chord nodes; quarter-turn fasteners only on the lane deck (the cladding fields stay
-  calm); stencils `S01..S12` (1.06 m, off-white on the graphite band) and `Cnn SERVICE LANE` (0.48 m, off-white on the deck).
+  keep-outs. Ochre inspection caps at the forward-chord nodes; stencils `S01..S12` (1.06 m, off-white on the graphite band) and `Cnn SERVICE LANE` (0.48 m, off-white on the deck).
   The panels depict the existing aft-face panelization; they add no plate, mass or access commitment.
+- **Panel joints and fixture access (M8.3):** each of the 216 handling fixtures (`forward_shield.brow_panel_fixtures`) stands in a service
+  port of 0.27 m opening radius: a plate with a guard collar, alignment ticks, a worksite socket and a tether loop, in a 0.9 m service row
+  whose seams follow the fixture. Cladding panels are pressed fields on a clamping rim, held by seam clamps and captive rim bolts over a
+  dark carrier; the lane deck is bolted inboard of its trays. Handrails run along the tray covers and from the lane to each fixture beside
+  it. The pack's screen fails when any part comes within 0.25 m of a fixture's axis. Interfaces, fit and loads are OPEN.
 - **Crown rim:** a sector module per bay on the housing's aft plate and the rim girder. A graphite doubler frame round the existing ochre
   carriage-service hatch, three replaceable access panels on each side in light shell value against the graphite housing, off the
   partition ribs, with fasteners; thermal-break closeouts at the plate's joints with the inner wall and the rim girder; and markings: a
