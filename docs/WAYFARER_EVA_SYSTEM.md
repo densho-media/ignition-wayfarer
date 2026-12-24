@@ -26,6 +26,8 @@ repository.
 | Shared mesh helpers (lathe, capsule, nozzle, materials) | `src/wayfarer/build/eva_geometry.py` |
 | Suit generator | `src/wayfarer/build/eva_suit.py` → `assets/characters/WF_EVA_<WEARER>.blend` |
 | Drone generator | `src/wayfarer/build/eva_drone.py` → `assets/characters/WF_EVA_DRONE.blend` |
+| Drone construction detail, camera sockets, distance version | `src/wayfarer/build/eva_drone_detail.py`, called by the generator; `src/wayfarer/export/eva_drone_far.py` → `eva_drone_far.glb` |
+| Drone-only checks and review pictures | `src/wayfarer/validation/eva_drone.py`, `src/wayfarer/presentation/eva_drone_preview.py` |
 | System scene: dock, states, sequences, props, cameras, lights | `src/wayfarer/build/eva_scene.py` → `assets/characters/WF_EVA_SYSTEM.blend` (packed) |
 | System validation | `src/wayfarer/validation/eva_system.py` → `references/p1_eva_system.json` |
 | Tests (owner-free physical invariants: budgets, authority, single failures, IK) | `tests/test_eva_system.py` |
@@ -278,6 +280,39 @@ Every sensor has a job, and none is decorative. One recessed dark nose window pr
   There are no antennas: communication uses a flush UWB / S-band patch.
 
 The validation checks that, with the arms folded, no forward sensor's 30° cone out to 1 m meets the drone itself.
+
+### Visual refinement
+
+`build/eva_drone_detail.py` adds the construction a visitor sees at arm's length. It moves no nozzle, sensor, joint or dock part, and the
+mass model does not read it. All of it is PROTOTYPE appearance.
+
+- **Sensor head.** A housing joins the window to the core beam, with a sun brow, lens hoods and task-light cells.
+- **Thrusters.** The skin blocked the exhaust of six of the 26 nozzles. Every exhaust line now has an open port in the shell, 3° wider
+  than the 12° plume core, and each cluster stands in a bolted erosion plate. The tail handholds sit at y −0.175 m, because at −0.215 m
+  the dorsal plumes washed the grip.
+- **Dock face.** Belly service panels, load-pad and camera rings, and yellow guide lines beside the keel. Nothing stands more than 4 mm
+  proud; the docked gap is 8 mm.
+- **Service.** Two covers over each vessel, a finned heat spreader on the core, and a tail plate with the N₂ gauge and the ship connector.
+- **Markings.** The drone number reads upright from a chase position, and cover gaps are 3.6 mm so they hold as lines at 2 m. The tail band shows which end is which.
+- **Camera frames.** Local −Z looks out and +Y is up after the glTF export, like a Godot `Camera3D`; `camera_fov_deg` is in the extras.
+
+| Socket | Follows | Field of view | Sees of the drone itself |
+| --- | --- | --- | --- |
+| `SOCKET_CAM_INSPECTION` | camera pan and tilt | 70° | nothing stowed; 2 % of the frame with both arms out |
+| `SOCKET_CAM_DOCK` | body, out of the dock face | 90° | nothing |
+| `SOCKET_CAM_WRIST` | arm A wrist roll | 60° | 5 %, the tool it aims |
+
+The wrist camera sits 31 mm off the wrist axis. At its earlier 20 mm the tool flange covered three quarters of its frame.
+
+**Distance version.** `DRN_FAR` is the whole stowed drone as one mesh within 5 mm of the full outline. Use it from 8 m, where 5 mm is under
+one pixel of a 1080-line picture at 70°. It is in the drone's own frame, whereas `eva_drone.glb` keeps the docked placement. No scene loads
+it yet.
+
+| Drone | Objects | Surfaces | Triangles | GLB |
+| --- | --- | --- | --- | --- |
+| Before the refinement | 192 | 194 | 45,288 | 1.64 MB |
+| Close | 146 | 190 | 48,420 | 1.84 MB |
+| Distance version | 1 | 3 | 540 | 21 kB |
 
 ### Tools
 
