@@ -360,6 +360,14 @@ def rss(pid, kind=None):
     return round(total / 1024)
 
 
+def unserved(requests):
+    """(url, status, failure) of the requests that got no good answer. A page left while its request is still waiting (the launcher's
+    prefetch, #184) never reports one: that request counts as served only when a later one for the same URL was."""
+    served = lambda status, failure: status is not None and status < 400 and not failure
+    return [(url, status, failure) for i, (url, status, _, failure) in enumerate(requests) if not served(status, failure)
+            and not (status is None and not failure and any(u == url and served(s, f) for u, s, _, f in requests[i + 1:]))]
+
+
 class Traffic:
     """Requests, transfer sizes, console lines and crashes from the DevTools events, collected per phase."""
 
@@ -1163,7 +1171,7 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
 
         def requests_ok(name, reqs, prefix=url):
             reqs = [r for r in reqs if not r[0].startswith(('blob:', 'data:'))]      # in-memory objects (Draco worker, audio worklet)
-            bad = [(u, s, f) for u, s, _, f in reqs if f or (s or 0) >= 400 or s is None]
+            bad = unserved(reqs)
             off = sorted({u for u, *_ in reqs if not u.startswith(prefix) and not u.startswith('data:')})
             record_check(name, not bad and not off, failed=bad[:5], offsite=off[:5], requests=len(reqs))
 
