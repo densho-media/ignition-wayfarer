@@ -4,9 +4,9 @@
 # close-up tier in the shared families. Still L4_VISUAL_CANDIDATE until the owner reviews it.
 # Owned by a WF-THERMAL detail session: this manifest, src/wayfarer/detail/pack_rad_frame.py and the generated
 # assets/wayfarer/detail/WF_DETAIL_RAD_FRAME.blend, linked once into WF_RADIATOR (the blade component) and so carried by all three blades.
-# Modular pilot 2a (2026-10-22). Every value is a PROTOTYPE depiction choice: band clamps on the transverse frames, gusset plates at the
-# truss nodes and an aft edge guard. Nothing lies over an emitting cell (each footprint stays inside a 0.125 m non-emitting bay joint or
-# beyond the blade's ends), so the physical radiator area, the cells and the health overlays are unchanged; no load, mass or thermal claim.
+# Modular pilot 2a (2026-10-22), readable attachment and heat path (#188). Every value is a PROTOTYPE depiction choice. Each footprint stays
+# inside a 0.125 m non-emitting bay joint, beyond the blade's edges, or in the plan shadow of a root trunk or chord already drawn there, so the
+# physical radiator area, the cells and the health overlays are unchanged; no load, mass or thermal claim, and view factors are not re-run.
 [pack]
 module = "WF-THERMAL"
 version = 1
@@ -18,10 +18,10 @@ evidence_ref = "l4_production_gate"
 detail_class = "PRODUCTION"
 inspect = ["thermal"]
 views = ["root_detail", "joint_detail"]
-summary = "Band clamps on the blade's transverse frames, gusset plates at the truss nodes and an aft edge guard, on all three blades."
-# Godot draw range per family by scale tier ([production.exterior] tier_range_m): gussets and the edge guard at subsystem distance,
-# the clamps near a person only.
-detail_tiers = { default = "meso", Clamps = "micro" }
+summary = "Sheet hangers and frame webs, haunch plates, trunk tees and service unions, slide-travel bands and a cut-edge guard, on all three blades."
+# Godot draw range per family by scale tier ([production.exterior] tier_range_m): the clamps and travel bands near a person only,
+# everything else at subsystem distance.
+detail_tiers = { default = "meso", Clamps = "micro", Travel = "micro" }
 
 [assembly."RAD.FRAME"]
 anchor = "WF-THERMAL.RADIATOR.ORIGIN"
@@ -37,15 +37,43 @@ clamp_u_m = 0.09          # along the blade: inside the 0.125 m bay joint at eve
 clamp_v_m = 0.30
 clamp_z_m = 0.30
 clamps_per_frame = 5
-# Gusset plates where the frame, the edge chords and the depth posts meet (both blade edges, both truss faces).
-gusset_u_m = 0.10
-gusset_v_m = 0.60
-gusset_z_m = 0.50
-# Aft edge guard: a strip just aft of the first cell column, off the root and outer edges by edge_inset_m.
-edge_u_m = 0.08
-edge_gap_m = 0.02
-edge_z_m = 0.10
-edge_inset_m = 0.30
+# Tapered hangers from each clamped frame tube to a foot on the sheet's bay joint, and diagonal webs between them.
+hanger_u_m = 0.08
+hanger_head_v_m = 0.44
+hanger_neck_v_m = 0.12
+foot_u_m = 0.10           # inside the 0.125 m bay joint, narrower than the 0.12 m joint bead
+foot_v_m = 0.40
+foot_z_m = 0.12
+web_radius_m = 0.045
+web_edge_inset_m = 0.90
+# Haunch plates where the frame, the edge chords and the depth posts meet (both blade edges, both truss faces).
+haunch_u_m = 0.10
+haunch_v_m = 1.10
+haunch_z_m = 0.90
+haunch_toe_m = 0.16
+# Heat path on the feed (+z) and return (-z) root trunks, inside the trunk's own plan shadow: a tee per fin manifold, a capped service
+# union per bay. Section isolation stays with the valves of the H6a trunk column (architecture).
+tee_u_m = 0.26
+tee_v_m = 0.19
+tee_z_m = [0.08, 0.35]
+union_u_m = 0.46
+union_v_m = 0.19
+union_z_m = [0.08, 0.46]
+union_bay_fraction = 0.3
+port_radius_m = 0.06
+port_top_z_m = 0.72
+cap_radius_m = 0.09
+cap_height_m = 0.09
+trunk_part_gap_m = 0.10
+# Marking bands on the root chords over the two stops of each axial slide mount. The blade is fixed; this is all the travel it has.
+travel_band_u_m = 0.10
+travel_band_proud_m = 0.008
+# Edge guard outside the aft-outer cut of the blade (thermal_geometry.chamfer). No fitting stands in the removed corner.
+guard_width_m = 0.08
+guard_gap_m = 0.02
+guard_z_m = 0.18
+guard_inset_m = 0.30
+cut_margin_m = 0.05
 bevel_m = 0.008
-# Materials: the shared exterior families [production.exterior.families] (Phase 4 S5): clamps graphite machinery, gussets and edge
-# guard mid-value structure.
+# Materials: the shared exterior families [production.exterior.families]: clamps and ports graphite machinery, hangers and union bodies the
+# light frame value, webs, haunches and the guard mid-value structure, tees bare metal, service ochre only on the port caps.

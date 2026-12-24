@@ -70,12 +70,12 @@
    "objects": {
     "Prod_RAD_FRAME_Clamps": {
      "centroid": [
-      0.0,
-      15.249999952316283,
+      10.200168921023,
+      15.042516951658287,
       0.0
      ],
      "component_id": "RAD.FRAME.CLAMPS",
-     "faces": 2860,
+     "faces": 2548,
      "instance": null,
      "kind": "production_detail",
      "matrix_world": [
@@ -105,23 +105,23 @@
       ]
      ],
      "max": [
-      91.16477966308594,
+      86.22505950927734,
       25.566667556762695,
       1.649999976158142
      ],
      "min": [
-      -91.16477966308594,
+      -68.95297241210938,
       4.933333396911621,
       -1.649999976158142
      ],
      "parent": null,
      "type": "MESH",
-     "vertices": 2640
+     "vertices": 2352
     },
     "Prod_RAD_FRAME_EdgeGuard": {
      "centroid": [
-      -91.13468170166016,
-      15.250000576178232,
+      -73.68136469523112,
+      15.288035970181227,
       0.0
      ],
      "component_id": "RAD.FRAME.EDGEGUARD",
@@ -155,14 +155,14 @@
       ]
      ],
      "max": [
-      -91.09468078613281,
-      30.200000762939453,
-      0.05000000074505806
+      -61.34567642211914,
+      30.326303482055664,
+      0.09000000357627869
      ],
      "min": [
-      -91.1746826171875,
-      0.30000001192092896,
-      -0.05000000074505806
+      -86.01705169677734,
+      0.24976746737957,
+      -0.09000000357627869
      ],
      "parent": null,
      "type": "MESH",
@@ -170,12 +170,12 @@
     },
     "Prod_RAD_FRAME_Gussets": {
      "centroid": [
-      0.0,
-      15.249999907957813,
+      12.698847118176912,
+      14.4722006972389,
       0.0
      ],
      "component_id": "RAD.FRAME.GUSSETS",
-     "faces": 1144,
+     "faces": 1216,
      "instance": null,
      "kind": "production_detail",
      "matrix_world": [
@@ -205,30 +205,280 @@
       ]
      ],
      "max": [
-      91.1747817993164,
+      86.23506164550781,
       30.5,
       1.5
      ],
      "min": [
-      -91.1747817993164,
+      -68.95796966552734,
       0.0,
       -1.5
      ],
      "parent": null,
      "type": "MESH",
-     "vertices": 1056
+     "vertices": 1140
+    },
+    "Prod_RAD_FRAME_Hangers": {
+     "centroid": [
+      10.20016911565041,
+      15.042516963822502,
+      0.0
+     ],
+     "component_id": "RAD.FRAME.HANGERS",
+     "faces": 1176,
+     "instance": null,
+     "kind": "production_detail",
+     "matrix_world": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "max": [
+      86.23506164550781,
+      25.636667251586914,
+      1.399999976158142
+     ],
+     "min": [
+      -68.95796966552734,
+      4.863333225250244,
+      -1.399999976158142
+     ],
+     "parent": null,
+     "type": "MESH",
+     "vertices": 1568
+    },
+    "Prod_RAD_FRAME_HeatPath": {
+     "centroid": [
+      -1.748257678566557,
+      0.6499999991872094,
+      0.0
+     ],
+     "component_id": "RAD.FRAME.HEATPATH",
+     "faces": 1484,
+     "instance": null,
+     "kind": "production_detail",
+     "matrix_world": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "max": [
+      85.58503723144531,
+      0.7450000047683716,
+      0.8100000023841858
+     ],
+     "min": [
+      -85.19496154785156,
+      0.5550000071525574,
+      -0.8100000023841858
+     ],
+     "parent": null,
+     "type": "MESH",
+     "vertices": 2112
+    },
+    "Prod_RAD_FRAME_Travel": {
+     "centroid": [
+      1.2,
+      0.07688357763820225,
+      0.0
+     ],
+     "component_id": "RAD.FRAME.TRAVEL",
+     "faces": 220,
+     "instance": null,
+     "kind": "production_detail",
+     "matrix_world": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "max": [
+      52.18097686767578,
+      0.14000000059604645,
+      1.6480000019073486
+     ],
+     "min": [
+      -52.18097686767578,
+      0.0,
+      -1.6480000019073486
+     ],
+     "parent": null,
+     "type": "MESH",
+     "vertices": 360
+    },
+    "Prod_RAD_FRAME_Unions": {
+     "centroid": [
+      -3.4799628257751465,
+      0.6500000059604645,
+      0.0
+     ],
+     "component_id": "RAD.FRAME.UNIONS",
+     "faces": 520,
+     "instance": null,
+     "kind": "production_detail",
+     "matrix_world": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "max": [
+      74.6600341796875,
+      0.7450000047683716,
+      0.46000000834465027
+     ],
+     "min": [
+      -81.61996459960938,
+      0.5550000071525574,
+      -0.46000000834465027
+     ],
+     "parent": null,
+     "type": "MESH",
+     "vertices": 480
+    },
+    "Prod_RAD_FRAME_Webs": {
+     "centroid": [
+      11.29131553912985,
+      14.907183961792924,
+      0.0
+     ],
+     "component_id": "RAD.FRAME.WEBS",
+     "faces": 928,
+     "instance": null,
+     "kind": "production_detail",
+     "matrix_world": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "max": [
+      86.21903228759766,
+      29.612598419189453,
+      1.444103717803955
+     ],
+     "min": [
+      -68.94693756103516,
+      0.8874013423919678,
+      -1.444103717803955
+     ],
+     "parent": null,
+     "type": "MESH",
+     "vertices": 1392
     }
    }
   }
  },
- "git_dirty": true,
- "git_revision": "5c849c94d68576abfa91c109072fe6cebbcfb275",
- "inputs_hash": "60eda8b904e6c789",
+ "git_dirty": false,
+ "git_revision": "e62a64c9d063828ea4d0aea08514408ad3019ffb",
+ "inputs_hash": "5d2a4ae0405eca07",
  "module": "WF-THERMAL",
  "note": "A publication makes the pack eligible for integration; it is not an owner acceptance and changes no maturity or canon.",
  "pack": "rad_frame",
  "pack_version": 1,
- "published_utc": "2026-10-24T16:09:48Z",
- "spec_sha256": "bb0a5529f0d33090c3e86760a700810bc97918e0da39ac7052244377f238beb7",
+ "published_utc": "2026-12-24T20:59:36Z",
+ "spec_sha256": "7fa9ec2a9c291558ab6300d61215f7b856c104b97cdcb89a5ef527cfa126add3",
  "version": 2
 }
