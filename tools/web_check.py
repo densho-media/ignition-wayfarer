@@ -1907,6 +1907,37 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                         ok = all(v and v['parts'] > 0 and v['shown'] == v['parts'] and not v['overflow'] for v in seen.values()) \
                             and seen['surface']['stage'] == 'surface' and seen['install']['step'] == 'shield' and seen['service']['stage'] == 'service'
                         record_check('build: the followed part is shown alone as freight, at its installation step and on the finished ship, no overflow', ok, **seen)
+                        # The visit to Luna Yard (#180) on the same loaded ship: a refused set never reaches it, a repaired one does; dragging
+                        # leaves the route and one button returns; leaving gives the sequence back with nothing of the yard kept in memory
+                        before = page.js('window.buildSeq.stats().geometries')
+                        tap('[data-mode=visit]')
+                        if page.wait('!!(window.buildSeq.visit() && window.buildSeq.visit().live)', 120):
+                            visit = lambda: page.js("(() => { const v = window.buildSeq.visit(); return {stop: v.stop, installed: v.installed, looking: v.looking, playing: v.playing}; })()")
+                            scrub_to = lambda at: page.js(f"(() => {{ const r = document.querySelector('#vscrub'); r.value = '{at}'; r.dispatchEvent(new Event('input')); }})()")
+                            tap('#vnext'); second = visit()['stop']
+                            page.frames(); page.screenshot(out / 'phone_build_visit.png')
+                            page.js("document.querySelectorAll('#vstops button')[10].click()")
+                            page.js("document.querySelector('[data-scan=hold]').click()")
+                            scrub_to(1000); refused = visit()
+                            page.js("document.querySelector('[data-repair=repair]').click()"); repaired = visit()
+                            scrub_to(1000); done = visit()
+                            page.frames(); page.screenshot(out / 'phone_build_visit_end.png')
+                            record_check('build: the visit steps by touch, and only a set that passes the scan is installed', second == 'lift' and not refused['installed']
+                                         and repaired['stop'] == 'inspection' and done['installed'], second=second, refused=refused, repaired=repaired, done=done)
+                            page.js("document.querySelector('#stage').scrollIntoView({block: 'center'})")
+                            x, y = page.centre_of('#build-view')
+                            page.touch('touchStart', [(x, y)])
+                            for dx in (15, 30, 45):
+                                page.touch('touchMove', [(x + dx, y)])
+                            page.touch('touchEnd', []); page.frames(); turned = visit()
+                            tap('#vback'); returned = visit()
+                            overflow = page.js('document.documentElement.scrollWidth > innerWidth')
+                            page.js("document.querySelector('[data-mode=steps]').click()"); time.sleep(1); page.frames()
+                            left = page.js("(() => ({visit: window.buildSeq.visit(), geometries: window.buildSeq.stats().geometries, steps: !document.querySelector('#seqview').hidden}))()")
+                            record_check('build: dragging leaves the route and one tap returns, and leaving the visit frees the yard, no overflow', turned['looking'] and not returned['looking']
+                                         and not overflow and left['visit'] is None and left['steps'] and left['geometries'] <= before, turned=turned, returned=returned, left=left, before=before)
+                        else:
+                            record_check('build: the visit to Luna Yard opens on the loaded ship', False)
                     else:
                         record_check('build: the 3D build sequence loads on the phone', False)
             # Experience · High-G flight: the page's coupled model reproduces the study's scripted runs (lab/studies/fortress-flight), and a

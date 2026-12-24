@@ -650,6 +650,20 @@ BUILD_ORIGINS = {'local': 'made at Luna Yard from lunar stock delivered through 
                  'both': 'lunar freight and imported modules both pass here'}
 
 
+# The visit's controls (#180); web/engineering/build-yard.js fills the captions, the scan and the stops, with or without the 3D view.
+BUILD_VISIT = '''<div class="visit" id="visit" hidden>
+    <div class="vtools" role="toolbar" aria-label="The visit"><button type="button" id="vprev" aria-label="Previous stop">◀</button>
+      <button type="button" id="vplay" aria-pressed="false">▶ Play</button><button type="button" id="vnext" aria-label="Next stop">▶</button>
+      <input type="range" id="vscrub" min="0" max="1000" value="0" aria-label="Place in the visit"></div>
+    <div class="vscan" id="vscan" hidden></div>
+    <article class="caption" id="vcaption" aria-live="polite">Loading the visit…</article>
+    <div class="vtools"><button type="button" id="vfollow" aria-pressed="false">Follow the part</button>
+      <button type="button" id="vreset">Start over</button><button type="button" id="vleave">Leave the visit</button></div>
+    <p class="note vhint">Drag or pinch the picture to look around on your own at any stop.</p>
+    <details class="fold"><summary>All stops</summary><ol class="vstops" id="vstops"></ol></details>
+  </div>'''
+
+
 def build_trace(seq):
     """WF-8 (#92): one part followed from lunar freight through Luna Harbor and Luna Yard to its installation and its inspection in
     service (lab/studies/assembly-sequence [trace], the ISM-30 chain). Written into the page so it reads without WebGL or script;
@@ -720,18 +734,23 @@ def build_page(e, seq, out_dir, revision, built):
     items.append('</ol></li>')
     n = len(seq['steps'])
     body = f'''<header><p class="eyebrow">Simulations · how Wayfarer is built</p><h1>{SIM_NAME["build"]}</h1>
-<p class="lead">The approved ship, put together in microgravity at Luna Yard in the order its load paths allow: first the spine everything
-hangs from, then the drive at the open aft end, the radiators, the habitat rings, the tank farm and the shield that closes the bow, and
-last the insides and the propellant. {n} steps in {len(seq["phases"])} phases, each shown on the Explore Ship model; below them, one part
-followed from lunar freight to service.</p></header>
+<p class="lead">Follow one part from the Moon to the ship at Luna Yard, or put the whole ship together in {n} steps.</p></header>
 <section class="build">
+  <div class="modes" role="group" aria-label="What to see"><button type="button" data-mode="visit" aria-pressed="false">Visit Luna Yard</button>
+    <button type="button" data-mode="steps" aria-pressed="true">Build step by step</button></div>
   <div class="stage" id="stage">
     <canvas id="build-view" aria-label="The ship as built up to the selected step"></canvas>
+    <div class="veil" id="veil"></div>
+    <div class="partmark" id="partmark" hidden></div>
     <div class="step-label" id="step-label"></div>
-    <div class="gate" id="gate"><button id="load" class="primary">Load the 3D build sequence</button>
+    <button type="button" class="vback" id="vback" hidden>Back to the route</button>
+    <div class="gate" id="gate"><button id="vload" class="primary">Visit Luna Yard in 3D</button>
+      <button id="load" class="secondary">Load the 3D build sequence</button>
       <span class="meta">Loads the 3D ship, a few MB.</span></div>
     <div class="cstatus" id="cstatus" hidden></div>
   </div>
+  {BUILD_VISIT}
+  <div class="seqview" id="seqview">
   <div class="btools">
     <span class="nav" role="toolbar" aria-label="Step"><button id="prev" aria-label="Previous step">◀</button>
       <button id="play" aria-label="Play the sequence">▶ Play</button><button id="next" aria-label="Next step">▶</button></span>
@@ -745,6 +764,10 @@ followed from lunar freight to service.</p></header>
     <ol class="phases" id="steps">{"".join(items)}</ol>
     <article class="caption" id="caption" aria-live="polite"></article>
   </div>
+  <p class="note">The ship is put together in microgravity in the order its load paths allow: first the spine everything hangs from, then the
+    drive at the open aft end, the radiators, the habitat rings, the tank farm and the shield that closes the bow, and last the insides and the
+    propellant, in {len(seq["phases"])} phases.</p>
+  </div>
   {build_trace(seq)}
   <p class="note">The order is a {tag(seq["status"])} judgment from the model's load paths, not part of the official design: no workbook owns an assembly
     sequence yet. {mass_note} The sequence will gain detail as the ship does;
@@ -753,7 +776,7 @@ followed from lunar freight to service.</p></header>
     (out_dir / 'index.html').write_text(page(SIM_NAME['build'],
                                              'The assembly sequence of G.U. Wayfarer 001, step by step from the spine to first ignition.',
                                              body, 2, revision, built, BUILD_HEAD, crumb=('Simulations', 'simulations/'),
-                                             guide=('build', 'How the ship would be assembled at Luna Yard, step by step, and where its parts come from.', 'Load the 3D view, then step through with Next or the slider, or Follow one part from the Moon to service.')))
+                                             guide=('build', 'How the ship would be assembled at Luna Yard, step by step, and where its parts come from.', 'Visit Luna Yard and press Play, or load the build sequence and step through it with Next or the slider.')))
     return True
 
 IGNITION_HEAD = '''
