@@ -11,6 +11,9 @@ import json
 import math
 from html import escape as esc
 from pathlib import Path
+from wos import SIM_NAME
+
+import story_fold
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -21,7 +24,7 @@ HEAD = '''
 
 # Three standings kept apart on the page (issue #42): real physics, the proposed Fiji mechanisms (Track F register entries that are still
 # PROPOSED), and what stays open (unresolved Fiction Deltas and research gaps). Two more say what is released and what canon still locks.
-STAND = {'PHYSICS': ('KNOWN', 'real physics'), 'PROPOSED': ('ASSUMED', 'proposed Fiji mechanism'), 'OPEN': ('OPEN', 'open'),
+STAND = {'PHYSICS': ('KNOWN', 'real physics'), 'PROPOSED': ('PROPOSED', 'proposed Fiji mechanism'), 'OPEN': ('OPEN', 'open'),
          'RELEASED': ('RELEASED', 'released engineering'), 'LOCKED': ('LOCKED', 'locked canon')}
 
 # The modes of the operating specification, with their standing in the proposed canon amendment (phase6/CANON_AMENDMENT_P6.md section 4).
@@ -167,6 +170,7 @@ def build(spec, out_dir, revision, built, page):
     S, L, Rd, E = d['ship'], d['ledger'], d['radiation'], d['energy']
     ref, lw = d['reference']['ENGINEERING_REFERENCE'], d['reference']['LIGHTWEIGHT_DEVELOPMENT']
     per = S['fusion_TW'] / 4
+    today_MN = json.loads((ROOT / 'lab/studies/first-ignition-d/results/ship.json').read_text())['plant']['thrust_N'] / 1e6
     t = lambda v: f'{v:,.0f} t'
     modes = [m for m in d['modes'] if 'departure' in m]
     mode_btns = ''.join(f'<button type="button" data-mode="{m["id"]}" aria-pressed="{str(m["id"] == "economy").lower()}">{esc(m["id"].capitalize())} '
@@ -181,12 +185,14 @@ def build(spec, out_dir, revision, built, page):
                     f'<td class="num">{c["hot_K"]:,.0f} K</td></tr>' for k, c in d['reference'].items())
     research = ''.join(f'<li>{esc(x)}</li>' for x in d['research_items'])
     model = '../../viewer/#eng=N1'
-    body = f'''<header><p class="eyebrow">Simulations · the drive</p><h1>The Fiji Drive: four engines, one push</h1>
-<p class="lead">The first two steps followed a fusion burn and its energy on a research engine. Wayfarer itself is driven by the Fiji Drive, IGNITION's fusion drive:
-four self-contained engines at the stern, each holding its own burn in a Fiji lattice and turning it into a jet with a magnetic nozzle, served by one hub. Open an
-engine, light the crown, and see what a harder push costs in reaction mass.</p>
-<p>{st("RELEASED")} four-engine production configuration, PROTOTYPE geometry, Track F · {st("LOCKED")} canon still names one core feeding four nozzles
- (<a href="#canon">below</a>) · <a href="{model}">Inspect the engine in the 3D model</a></p></header>
+    body = f'''<header><p class="eyebrow">Simulation · the drive</p><h1>{SIM_NAME["fiji-drive"]}</h1>
+<p class="lead">Wayfarer is pushed by four fusion engines at its stern, IGNITION's fictional Fiji Drive. Open one engine, light all four, and see what a
+harder push costs.</p>
+<p><a class="go" href="{model}">See the engine in the 3D model</a></p></header>
+<ul class="keynums" aria-label="The drive in three numbers">
+  <li><b>{today_MN:,.1f} MN</b>is what the ship flies with today</li>
+  <li><b>{S["thrust_MN"]:,.1f} MN</b>is what the drive could give; the ship's frame is not built for it</li>
+  <li><b>{t(L["district_t"])}</b>four engines and their hub</li></ul>
 <section class="ign fj" id="fj" data-tab="engine">
   <div class="ign-modes" role="tablist" aria-label="View">
     <button role="tab" id="t-engine" aria-controls="p-engine" data-tab="engine" aria-selected="true"><b>One engine</b><span>What each part does</span></button>
@@ -229,19 +235,19 @@ engine, light the crown, and see what a harder push costs in reaction mass.</p>
 <p><b>The physics.</b> {st("PHYSICS")} A rocket pushes by throwing mass backwards. With jet power P and exhaust velocity v, the thrust is F = 2P / v: the same power
 pushes harder when it throws more mass more slowly, and the rocket equation then charges that mass to the tanks. A D-³He burn makes charged particles that a magnetic
 field can steer, and also X-rays and neutrons that no field can hold: they stop only in matter. At the rating, the four engines release {S["fusion_TW"]:,.0f} TW of fusion
-power and {S["jet_TW"]:,.0f} TW leaves as jet ({100 * d["eta"]:.0f} %, the canon directed efficiency), {S["thrust_MN"]:,.1f} MN at {d["ve_m_s"] / 1e6:.2f} Mm/s.</p>
+power and {S["jet_TW"]:,.0f} TW leaves as jet ({100 * d["eta"]:.0f} %, a chosen value). That is the drive's rating, {S["thrust_MN"]:,.1f} MN; today's ship uses {today_MN:,.1f} MN of it, at {d["ve_m_s"] / 1e6:.2f} Mm/s.</p>
 <p><b>The Fiji engine.</b> {st("PROPOSED")} Each engine holds a steady fusion column {d["geometry"]["plasma_radius_m"]:g} m in radius at β {d["geometry"]["beta"]:g} and
 {d["geometry"]["B_T"]:,.0f} T inside its own Fiji lattice; two seed rings start and close the field. A curtain of hydrogen round the column is meant to catch the radiation
 ({Rd["intercepted_TW"]:,.1f} TW) and leave as part of the exhaust ({100 * Rd["curtain_share_of_exhaust_flow"]:.0f} % of the flow). Aft, a local shadow crown puts the
 four nozzle loops in its shadow and the loops shape the jet. Nothing carries plasma between engines.</p>
-<p><b>The hub.</b> {st("RELEASED")} One hub between the engines charges each seed field from its own banks ({d["hub"]["banks_per_engine"]} per engine; about
+<p><b>The hub.</b> One hub between the engines charges each seed field from its own banks ({d["hub"]["banks_per_engine"]} per engine; about
 {E["charge_h_each"]:.0f} h per engine at {d["hub"]["bank"]["charge_MW"]:g} MW, one engine at a time), splits the propellant into two isolated diagonal halves, carries
 the switchgear, the burn clock and the thermal headers, and keeps {d["hub"]["crawlers"]} maintenance crawlers and {d["hub"]["spares_racks"]} spares racks. It weighs
 {L["hub_t"]:,.0f} t of the {t(L["district_t"])} drive district.</p>
-<p><b>Independent protection.</b> {st("RELEASED")} Each engine keeps its own trip reference and fuel gate, so it does not need the hub to stop. A tripped engine
+<p><b>Independent protection.</b> Each engine keeps its own trip reference and fuel gate, so it does not need the hub to stop. A tripped engine
 takes its diagonal partner with it in {d["partner_lag_s"]:g} s over a direct link; the other pair flies on at half thrust, with the same exhaust velocity and the same
 delta-v, each burn taking twice as long. The {E["field_each_TJ"]:.2f} TJ seed field ramps back into the hub bank; a fast dump of the whole field into the engine's ring
-would heat it by about {E["dump"]["drawn_ring_temperature_rise_K"]:,.0f} K, so the ring takes one lattice segment at a time {st("PROPOSED")} (FT-P6-D).</p>
+would heat it by about {E["dump"]["drawn_ring_temperature_rise_K"]:,.0f} K, so the ring takes one lattice segment at a time {st("PROPOSED")}.</p>
 <p><b>Waste heat.</b> The machinery may see at most 4 × 10⁻⁵ of the fusion power {st("PROPOSED")} (RAD-6, with the curtain). Today's physics gives
 {Rd["gap"]["photons_and_neutrons"]:,.0f} times that {st("OPEN")}. What does arrive leaves through 3,000 K rim radiators on the crown and shield and lithium loops to the
 ship's HOT radiator blades, which need {S["hot_T_needed_K"]:,.0f} K at this configuration's sizing point, inside the 2,400 K ceiling (FT-15). The R3 blade roots
@@ -263,19 +269,18 @@ the radiation curtain (FT-13, FT-P3-03); surge mixing (FT-P3-05); the {d["ve_m_s
 <p>The curtain alone has seven:</p><ul>{radreq}</ul></details>
 <details><summary>Still to be researched</summary><ul>{research}</ul></details></section>
 <section id="canon"><h2>Released engineering and locked canon</h2>
-<p>{st("RELEASED")} The four-engine Distributed Fiji Crown is the ship's production drive configuration (FDA Phase VI, released by issue #21): it is what the 3D model,
-the Explore Ship engine drawer and this page show. {st("LOCKED")} The IGNITION canon still describes the drive as one Fiji fusion core feeding a common region, a magnetic
-manifold, four flux channels and four nozzles. A proposed canon amendment would replace that with the four engines and the hub; it has not been authorized, so the story
-pages keep the canon wording and no lore is changed here.</p>
+<p>The ship in the 3D model carries four separate engines and a hub, and that is what this page shows. The older IGNITION description still has one fusion core that
+feeds four nozzles. Both are kept until one of them is chosen.</p>
 <details><summary>The three configurations of the drive district</summary><div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Configuration</th>
 <th scope="col">Track</th><th scope="col">District</th><th scope="col">Sized at</th><th scope="col">Four burns</th><th scope="col">HOT needed</th></tr></thead><tbody>{confs}</tbody></table></div>
 <p class="meta">The engineering reference ({t(ref["district_t"])}) is calculated research; the lightweight development point ({t(lw["district_t"])}) is conditional on MAT2 and never
 replaces the baseline; 0.016 c stays the intended maximum and canon reference.</p></details>
 <details><summary>Mass of one engine ({L["engine_t"]:,.1f} t)</summary><div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Part</th><th scope="col">Mass</th></tr></thead>
 <tbody>{ledger}</tbody></table></div><p class="meta">Four engines, the hub ({L["hub_t"]:,.1f} t) and the cradles ({L["cradle_t"]:,.1f} t) make the {t(L["district_t"])} district.</p></details>
-<p class="meta">Research record: <a href="../vertex/#fiji-crown">the Fiji Crown on the Vertex drive page</a> and lab/studies/fiji-drive-architecture (Phase VI).</p></section>
+<p class="meta">More: <a href="../vertex/#fiji-crown">how the drive became four engines</a>.</p></section>
 <script type="application/json" id="fiji-data">{json.dumps(d, separators=(",", ":")).replace("</", "<\\/")}</script>'''
-    (out_dir / 'index.html').write_text(page('The Fiji Drive · Wayfarer', "How Wayfarer's four Fiji engines turn a fusion burn into a push: the engine, the hub, "
+    body = story_fold.records(body, keep=(), basis=('What is real, what is proposed, what is open',), rename={'What is real, what is proposed, what is open': 'Source and basis: what is real, proposed and open', 'Released engineering and locked canon': 'Two descriptions of the drive'})
+    (out_dir / 'index.html').write_text(page(SIM_NAME['fiji-drive'], "How Wayfarer's four Fiji engines turn a fusion burn into a push: the engine, the hub, "
                                              'balanced pairs, reaction mass and waste heat, with what is physics, proposed and open.',
                                              body, 2, revision, built, HEAD, kind='sim', crumb=('Simulations', 'simulations/'),
                                              guide=('fiji', 'How one Fiji engine and the four-engine crown turn a fusion burn into a directed push.',

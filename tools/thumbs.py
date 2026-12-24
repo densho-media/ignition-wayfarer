@@ -43,7 +43,7 @@ RENDERS = [
 # picture pair that fills one 16:9 frame.
 CARD, BAND, PAIR = ((480, 270), (960, 540)), ((960, 320), (1920, 640)), ((360, 405), (600, 675))
 PACK = {
-    'ship-side': ('capture/ship-side.png', (330, 120, 1830, 620), BAND, 'Chrome: viewer/, side view, Standard style, interface hidden'),
+    'ship-side': ('capture/ship-side.png', (250, 49, 1892, 596), BAND, 'Chrome: viewer/, side view, Standard style, interface hidden'),
     'ship-3d': ('capture/ship-3d.png', (360, 170, 1360, 732), CARD, 'Chrome: viewer/, three-quarter view, Standard style, interface hidden'),
     'interior': ('entry/entry_landing_aisle.png', (0, 150, 960, 690), CARD, 'Blender: entry_preview.py landing_aisle --look (ring A aisle, ladder well)'),
     'aboard-inside': ('discover/crew_inside.png', None, PAIR, 'Blender: discover_preview.py crew_inside (ring A habitation aisle, the MPFB '
@@ -73,6 +73,8 @@ LIFT = {'exterior': 1.5, 'aboard-outside': 1.4}
 # The engineering pages' own stills, written from the same captures as their cards: picture -> (file, crop of the capture, width).
 PAGE_STILLS = {'sim-build': (ROOT / 'web/engineering/build_preview.jpg', (8, 88, 1004, 522), 886),
                'sim-compare': (ROOT / 'web/engineering/compare_preview.jpg', None, 672)}
+# The preview picture of a shared link (wos.SHARE_PICTURE): the whole ship from the side with its name, from the capture of that card.
+SHARE = {'ship-side': (ROOT / 'web/share.jpg', (270, 95, 1872, 545), (1200, 630))}
 LIMIT = {360: 16_000, 480: 24_000, 600: 10_000, 960: 60_000, 1920: 120_000}       # bytes per width (band 960 shares the 960 limit)
 
 
@@ -191,6 +193,18 @@ def picture_identity(name, src, sources):
     return {'baseline': identity['baseline'], 'digest': identity['digest']}
 
 
+def write_share_picture(capture, path, frame, size):
+    from PIL import Image, ImageDraw, ImageFont
+    ship = capture.crop(frame)
+    ship = ship.resize((size[0], round(ship.height * size[0] / ship.width)), Image.LANCZOS)
+    card = Image.new('RGB', size, capture.getpixel((2, 2)))
+    card.paste(ship, (0, 24))
+    draw = ImageDraw.Draw(card)
+    draw.text((56, 408), 'G.U. WAYFARER 001', font=ImageFont.load_default(72), fill='#F4F8FC')
+    draw.text((58, 506), 'A crewed fusion ship, designed as if it had to fly.', font=ImageFont.load_default(34), fill='#9BA9B9')
+    card.save(path, 'JPEG', quality=86, optimize=True)
+
+
 def pack(only=()):
     from PIL import Image
     import wos
@@ -208,6 +222,8 @@ def pack(only=()):
             im = im.crop(still_crop) if still_crop else im
             im.resize((width, round(im.height * width / im.width)), Image.LANCZOS).save(still, 'JPEG', quality=82, optimize=True)
             im = Image.open(still).convert('RGB')
+        if name in SHARE:
+            write_share_picture(im, *SHARE[name])
         if crop:
             im = im.crop(crop)
         if name in LIFT:                            # a dark render, lifted for a small card (no change of content)

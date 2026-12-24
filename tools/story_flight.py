@@ -6,6 +6,9 @@ model's human_g.json written beside it by tools/story_human.py. Writes the page 
 import json
 from html import escape as esc
 from pathlib import Path
+from wos import SIM_NAME
+
+import story_fold
 
 ROOT = Path(__file__).resolve().parents[1]
 STUDY = ROOT / 'lab/studies/fortress-flight/results/flight.json'
@@ -81,7 +84,7 @@ def build(hum, out_dir, revision, built, page):
                    f'<td class="num">{x["lowest_capability"]:.2f}</td><td>{"pilot" if x["pilot_extended"] else "flight computer" if x["guardian"] else "nobody"}</td>'
                    f'<td class="num">{x["propellant_t"]:.0f} t</td><td class="num">{100 * x["peak_structure_use"]:.0f} %</td></tr>' for x in d['runs'])
     ships = ''.join(f'<option value="{k}"{" selected" if k == "fortress_f" else ""}>{esc(v["name"])}</option>' for k, v in C.items())
-    body = f'''<header><p class="eyebrow">Project FORTRESS · coupled flight</p><h1>High-G flight</h1>
+    body = f'''<header><p class="eyebrow">Simulation · ship and pilot</p><h1>{SIM_NAME["flight"]}</h1>
 <p class="lead">Fly Wayfarer out of the path of a debris cloud from the pilot's couch. The ship sets the acceleration, the acceleration sets what your body can do, and what you can still do sets what the ship does next.</p></header>
 <section class="burn flight" id="flight" data-stage="setup" data-view="station">
   <form class="f-setup" id="f-setup" aria-label="Set up the run">
@@ -92,7 +95,7 @@ def build(hum, out_dir, revision, built, page):
   </form>
   <div class="b-main">
     <div class="b-stage" id="b-stage"><canvas id="b-gl" aria-label="First-person view from the pilot's couch in the hub, with the tactical display above"></canvas><div id="b-veil" aria-hidden="true"></div>
-      <p class="b-tag">TRAINING SIMULATION · research scenario , not part of the official design · the ship and its limits are the study's</p></div>
+      <p class="b-tag">Training simulation · a what-if, not part of the official design</p></div>
     <div class="b-side">
       <div class="b-guide"><div class="b-who" aria-hidden="true">FC</div><div><p class="eyebrow" id="f-who">Wayfarer flight computer</p><p id="b-line" aria-live="polite">Loading the flight deck.</p><p id="b-actions"></p></div></div>
       <canvas id="f-tac" aria-label="Tactical display: the ship, where its nose points, its velocity, its path, and the debris cloud ahead"></canvas>
@@ -110,8 +113,8 @@ def build(hum, out_dir, revision, built, page):
 <p><b>Turning is not changing course.</b> The ship first rotates a quarter turn: its nose points across the corridor, but it still moves the way it did. Only thrust along the new
 direction changes the velocity, and only velocity held over time moves the path. A 356 m ship turns slowly, because its ends may feel at most {A["lateral_end_g"]:g} G sideways
 (radiator blades and rings): a quarter turn takes about half a minute {cls("THEORY")}.</p>
-<p><b>The structure decides what thrust is allowed.</b> The released WSI-1.1 carries its own drive, 0.14 to 0.37 G, and no more. Only the Fortress-F research variant, with a
-braced core and a surge reserve, flies 3 G for an hour or 10 G for a minute {cls("FICTION")}; the emergency costs {nat["propellant_t"]:.0f} to {stk["propellant_t"]:.0f} t of
+<p><b>The structure decides what thrust is allowed.</b> Today's ship carries its own drive, 0.14 to 0.37 G, and no more. Only a research version with a
+braced core and a surge reserve flies 3 G for an hour or 10 G for a minute {cls("FICTION")}; the emergency costs {nat["propellant_t"]:.0f} to {stk["propellant_t"]:.0f} t of
 reaction mass and loads the core to about {100 * nat["peak_structure_use"]:.0f} % of its limit, the ramp's dynamic load included.</p>
 <p><b>The body decides who flies.</b> At 10 G a natural pilot on the couch keeps a capability of about {nat["lowest_capability"]:.2f}: conscious, but below the {d["operate_cap"]:g} the model
 needs for a new decision. When the track update widens the cloud, the flight computer keeps flying the committed burn, which is all it may do without a crew command, and the ship is
@@ -126,7 +129,8 @@ crosses the corridor {S["cross_s"]:.0f} s after detection. These are training va
 <p>One loop in <code>lab/studies/fortress-flight</code>, mirrored in the browser and checked against it: thrust and heat from the drive ledger, the surge trade at constant jet power
 (FD-S1), mass from the flow, the structure's limit from the FX-S4b study with the ramp's dynamic load factor, the body from the human acceleration model (breathing fitted to centrifuge
 data, other clocks estimates, Burnmods fiction). Not modelled: slosh, the crew's own decisions beyond extend or cut, sensor error, the cloud's own structure. Heat Debt uses the hot loop's
-lithium as a buffer with a 100 K rise {cls("ESTIMATE")}; the decision and handover times are estimates.</p></details>'''
-    (out_dir / 'index.html').write_text(page('High-G flight · Wayfarer', 'Fly Wayfarer out of the path of a debris cloud from the pilot\'s couch: the ship sets the load, the load sets what the pilot can do.',
+lithium as a buffer with a 100 K rise {cls("ESTIMATE")}; the decision and handover times are estimates.</p></details></section>'''
+    body = story_fold.records(body, keep=('What the run shows',))
+    (out_dir / 'index.html').write_text(page(SIM_NAME['flight'], 'Fly Wayfarer out of the path of a debris cloud from the pilot\'s couch: the ship sets the load, the load sets what the pilot can do.',
                                              body, 2, revision, built, HEAD, kind='sim', crumb=('Simulations', 'simulations/')))
     return True

@@ -214,7 +214,7 @@ function telemetry() {
     const over = x.F / S.design_thrust_N;
     $('#s-tm').innerHTML = row('Load', R.gNow.toFixed(1), 'G') + row('Time', fmtT(R.s.t), R.speed > 1.5 ? `×${Math.round(R.speed)}` : '') + row('Phase', phase(R), '')
       + row('Speed gained', km(x.v), 'km/s') + row('Moved', km(x.x), 'km') + row('Reaction mass', (x.prop / 1e3).toFixed(x.prop < 1e5 ? 1 : 0), 't')
-      + row("Today's thrust structure", over.toFixed(1), '× proof', over > 1) + row('Fortress keel', Math.round(100 * R.gNow / S.proof_g), '% of proof')
+      + row("Today's thrust structure", over.toFixed(1), '× proof', over > 1) + row('Keel of the braced ship', Math.round(100 * R.gNow / S.proof_g), '% of proof')
       + row('Heart rate', Math.round(r.hr), 'per min', r.hr > 0.9 * b.hr_max) + row('Blood oxygen', Math.round(r.sat), '%', r.sat < b.sat_cog)
       + row('Pressure at the eye', Math.round(r.p_eye), 'mmHg', r.p_eye < b.p_greyout) + row('Can work', R.s.conscious ? Math.round(r.capability * 100) : 0, '%', !R.s.conscious || r.capability < K.OPERATE_CAP);
     return;

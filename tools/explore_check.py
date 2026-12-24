@@ -42,6 +42,7 @@ REPEAT_WIRE_LIMIT_BYTES = 50_000
 STILL_SECONDS = 4
 CLEAR_AT_REST_MIN = 0.85
 OVERLAYS = "['model', 'parts-open', 'reset-view', 'go-full', 'hint', 'status'].map(id => document.getElementById(id)).concat([document.querySelector('.explore-go')])"
+SECTION_TAB = ".wos-sub a[href*='{}']"
 CAMERA = 'window.wayfarerExplore.camera()'
 NO_WEBGL = ("const getContext = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = "
             "function (kind, ...options) { return /webgl/.test(kind) ? null : getContext.call(this, kind, ...options); };")
@@ -212,8 +213,9 @@ def run_profile(name, profile, url, site, chrome, traffic, out, record):
     draws = page.js('window.wayfarerExplore.draws')
     page.js(f'new Promise(r => setTimeout(r, {STILL_SECONDS * 1000}))', timeout=120)
     record(f'{name}: a still view draws nothing', page.js('window.wayfarerExplore.draws') == draws, draws=[draws, page.js('window.wayfarerExplore.draws')])
-    record(f'{name}: the ways on are in view', page.js("['go-walk', 'go-outside', 'go-full'].every(id => { const r = document.getElementById(id)"
-                                                       ".getBoundingClientRect(); return r.bottom <= innerHeight && r.right <= innerWidth && r.width > 0; })"))
+    record(f'{name}: the ways on are in view', page.js("['interior/', 'exterior/', 'viewer/'].every(way => [...document.querySelectorAll("
+                                                       "`.explore-go a[href*='${way}'], .wos-sub a[href*='${way}']`)].filter(a => { const r = a.getBoundingClientRect(); "
+                                                       "return r.width > 0 && r.bottom <= innerHeight && r.right <= innerWidth; }).length === 1)"))
     record(f'{name}: no horizontal overflow', not page.js('document.documentElement.scrollWidth > innerWidth'))
     page.screenshot(out / f'{name}.png')
     check_parts(page, name, profile, before, record, out)
@@ -299,24 +301,23 @@ def check_parts(page, name, profile, start, record, out):
 
 def check_ways_on(page, traffic, url, record):
     camera = page.js(CAMERA)
-    for link, path, ready in (('go-walk', 'interior/', "!!document.getElementById('start')"),
-                              ('go-outside', 'exterior/', "!!document.getElementById('start')")):
+    for path, ready in (('interior/', "!!document.getElementById('start')"), ('exterior/', "!!document.getElementById('start')")):
         page.send('Page.navigate', {'url': url + 'explore/'})
         page.wait('!!(window.wayfarerExplore && window.wayfarerExplore.ready)', READY_SECONDS)
         mark = traffic.mark()
-        page.click(*page.centre_of(f'#{link}'))
+        page.click(*page.centre_of(SECTION_TAB.format(path)))
         arrived = page.wait(f"location.pathname === '{BASE}{path}' && document.readyState === 'complete' && {ready}", 60)
         heavy = [u for u, _, _, _ in traffic.since(mark)[0] if any(h in u for h in ('.pck', '.wasm', 'engine-', 'walk-'))]
-        record(f'ways on: {link} opens {path} under the project subpath with no engine or pack before Start', arrived and not heavy, heavy=heavy[:3])
+        record(f'ways on: the {path} tab opens under the project subpath with no engine or pack before Start', arrived and not heavy, heavy=heavy[:3])
     page.send('Page.navigate', {'url': url + 'explore/'})
     page.wait('!!(window.wayfarerExplore && window.wayfarerExplore.ready)', READY_SECONDS)
     page.drag(canvas_centre(page), (canvas_centre(page)[0] + 120, canvas_centre(page)[1]))
     carried = settle(page)
-    page.click(*page.centre_of('#go-full'))
+    page.click(*page.centre_of(SECTION_TAB.format('viewer/')))
     opened = page.wait(f"location.pathname === '{BASE}viewer/' && !!(window.wayfarer && window.wayfarer.model)", READY_SECONDS)
     hash_pose = page.js("(/cam=([-\\d.,e]+)/.exec(location.hash) || [])[1] || ''")
     pose = [float(v) for v in hash_pose.split(',')] if hash_pose else []
-    record('ways on: Full 3D viewer opens Explore Ship at the same pose', opened and len(pose) == 6 and math.dist(pose[:3], carried[:3]) < 0.5,
+    record('ways on: the Ship 3D tab opens Explore Ship at the same pose', opened and len(pose) == 6 and math.dist(pose[:3], carried[:3]) < 0.5,
            pose=pose, first_look=[round(v, 2) for v in carried], camera_before_turn=camera)
     page.send('Page.navigate', {'url': url + 'explore/#part=S01'})
     page.wait("!!(window.wayfarerExplore && window.wayfarerExplore.ready && window.wayfarerExplore.selected === 'S01')", READY_SECONDS)

@@ -15,7 +15,9 @@ import html
 import json
 import math
 
+import story_fold
 import web_identity
+from wos import SIM_NAME
 
 REPO = 'https://github.com/densho-media/ignition-wayfarer'
 AREAS = [('baseline', 'Engineering Baseline', 'What hard science says: the reference configurations and where they fail.'),
@@ -34,6 +36,29 @@ LABEL = {'departure_t': ('Departure mass', 't', '{:,.0f}'), 'propellant_t': ('Pr
 SCALE = {'wing_tip_radius_m': 1e-3}
 
 
+PRESETS = {
+    'SC-REF': ("Today's science", 'Only what has been shown or can be calculated today.'),
+    'SC-REF-FREE': ("Today's science, fuel always arrives", 'Only the problem of delivering the fuel pellets is taken away. Would anything else still stop the ship?'),
+    'SC-V3': ('Better burn and nozzle', 'Half of the driver energy compresses the fuel, and the magnetic nozzle is ideal.'),
+    'SC-V4': ('The full package', 'All six breakthroughs at the level our best engine study assumed.'),
+    'SC-V4-12KMS': ('The full package, real launcher', 'The same, but fuel pellets fly at 12 km/s instead of simply being there.')}
+SETTINGS = {
+    ('BT-001', 'L0'): '15 %: what particle beams reach (10 to 20 % published)', ('BT-001', 'L1'): '30 %: twice today\'s best',
+    ('BT-001', 'L2'): '50 %: our research target', ('BT-001', 'L3'): '70 %: close to the ideal limit',
+    ('BT-002', 'L0'): 'Off: the lightest structure today\'s materials allow', ('BT-002', 'L1'): 'On: twice as strong for its weight as carbon fibre',
+    ('BT-003', 'L0'): '64 %: best published thrust efficiency', ('BT-003', 'L1'): '70 %: between published and ideal',
+    ('BT-003', 'L2'): '79 %: calculated, never shown',
+    ('BT-004', 'L0'): 'Off: radiator panels of 1 to 3 kg/m²', ('BT-004', 'L1'): 'On: droplet sheets and thin panels at half the weight',
+    ('BT-005', 'L0'): '0.4 km/s: shown with frozen fuel', ('BT-005', 'L1'): '12 km/s: far faster than any pellet has survived',
+    ('BT-005', 'L2'): 'No limit: the pellets always arrive',
+    ('BT-006', 'L0'): 'Off: 0.05 kg per kW, already optimistic', ('BT-006', 'L1'): 'On: 0.025 kg per kW'}
+
+
+def setting(b, level):
+    """The visitor's wording of one lever setting; the registry fold keeps the record's own label."""
+    return SETTINGS.get((b['id'], level['key']), level['label'])
+
+
 def esc(s):
     return html.escape(str(s), quote=True)
 
@@ -50,7 +75,7 @@ def badge(kind, value, text=None):
 
 def subnav(active, up):
     items = ''.join(f'<a href="{up}engineering/{k}/"{" aria-current=page" if k == active else ""}>{esc(t)}</a>' for k, t, _ in AREAS)
-    return f'<nav class="subnav" aria-label="Engineering 2.0">{items}</nav>'
+    return f'<nav class="subnav" aria-label="Limits and breakthroughs">{items}</nav>'
 
 
 def src_link(s):
@@ -69,23 +94,9 @@ def principle():
 </ol>'''
 
 
-def teaser(d):
-    """The Engineering 2.0 band on the Engineering start page."""
-    blocked = sum(1 for w in d['links'] if w['tier'] == 1)
-    cases = d['cases']
-    closes = sum(1 for c in cases.values() if c['status'] == 'CLOSES')
-    computed = sum(1 for c in cases.values() if c['status'] != 'NOT_COMPUTED')
-    ref = case(d, named(d, 'SC-REF'))
-    cards = ''.join(f'<a class="card" href="{k}/"><span class="kicker">Engineering 2.0</span><strong>{esc(t)}</strong><span>{esc(x)}</span></a>'
-                    for k, t, x in AREAS)
-    return f'''<section id="e2" class="e2band">
-  <h2>Science-grounded speculative engineering</h2>
-  <p>We calculate Wayfarer with hard science, find what stops it from working, and allow only the smallest, explicitly declared
-    breakthroughs needed to get past those limits. Every breakthrough is recalculated with the same method. Today the scientific
-    reference <strong>{esc(d["vocab"]["status"][ref["status"]].lower())}</strong>; {blocked} weakest links are fundamental blockers, and
-    {closes} of the {computed} computed breakthrough scenarios close ({len(cases) - computed} more are not computed, by rule).</p>
-  <div class="cards">{cards}</div>
-</section>'''
+def areas_cards():
+    """The cards of these pages on the Engineering start page."""
+    return ''.join(f'<a class="card" href="{k}/"><strong>{esc(t)}</strong><span>{esc(x)}</span></a>' for k, t, x in AREAS)
 
 
 def named(d, nid):
@@ -106,8 +117,8 @@ def status_badge(d, st):
 
 def levels_text(d, levels):
     by = {b['id']: b for b in d['breakthroughs']}
-    on = [f'{b} {next(x["label"] for x in by[b]["levels"] if x["key"] == lv)}' for b, lv in levels.items() if lv != 'L0']
-    return '; '.join(on) or 'none: every lever at its scientific reference'
+    on = [f'{by[b]["name"]}: {setting(by[b], next(x for x in by[b]["levels"] if x["key"] == lv))}' for b, lv in levels.items() if lv != 'L0']
+    return '; '.join(on) or "none: only today's science"
 
 
 # ------------------------------------------------------------------------------------------------------------- A. Baseline
@@ -164,7 +175,7 @@ def baseline_page(d, ship, page, revision, built, out):
     imports = ''.join(f'<tr><td>{esc(m["thread"])}: {esc(m["name"])}</td><td><code>{esc(m["branch"])}</code></td>'
                       f'<td><a href="{REPO}/tree/{m["commit"]}" rel="noopener"><code>{m["commit"][:7]}</code></a></td><td class="num">{m["files"]}</td></tr>'
                       for m in d['imports'])
-    body = f'''<header><p class="eyebrow">Engineering 2.0 · A</p><h1>Engineering Baseline</h1>
+    body = f'''<header><p class="eyebrow">Engineering · limits</p><h1>Engineering Baseline</h1>
 <p class="lead">The scientific reference model: established physics, validated calculations, experimentally supported technology and
   justified extrapolations, with their failures left in. It is not a feasible spacecraft. It shows what present knowledge tells us.</p></header>
 {subnav("baseline", "../../")}
@@ -175,7 +186,7 @@ def baseline_page(d, ship, page, revision, built, out):
     converge is not thereby validated.</p></div>
   <div class="panel layer-b"><h3>With breakthroughs</h3><p>The same calculators with declared breakthroughs switched on. Each
     breakthrough names the limitation it addresses, the parameter it changes, what stays unchanged and what it costs. Switching one on
-    in the <a href="../breakthrough-lab/">Breakthrough Lab</a> never makes it canon.</p></div>
+    in the <a href="../breakthrough-lab/">Breakthrough Lab</a> never makes it part of the official design.</p></div>
 </div></section>
 <section id="configs"><h2>Configurations</h2>
 <p>The approved ship, the historical and research generations of the Vertex drive, the coupled results of feasibility gates 1 and 2
@@ -198,6 +209,7 @@ def baseline_page(d, ship, page, revision, built, out):
   the T00 calculators at <code>{esc((prov.get("t00_commit") or "")[:7])}</code> on {esc(prov.get("computed_utc", ""))}.</p>
 <div class="scroll" tabindex="0"><table><thead><tr><th>Import</th><th>Branch</th><th>Commit</th><th>Files</th></tr></thead><tbody>{imports}</tbody></table></div>
 <p class="note">{esc(prov.get("method", ""))}</p></section>'''
+    body = story_fold.records(body, keep=('The method',), basis=('Configurations', 'What the scientific reference assumes', 'Known failures', 'Provenance'))
     out.mkdir(parents=True, exist_ok=True)
     (out / 'index.html').write_text(page('Engineering Baseline · Wayfarer engineering', 'The scientific reference configurations of the Wayfarer '
                                          'drive, what they assume and where they fail.', body, 2, revision, built, head=LAB_HEAD))
@@ -225,38 +237,42 @@ def link_card(d, w):
     attrs = (f'data-tier="{w["tier"]}" data-subsystem="{esc(w["subsystem"].split(":")[0])}" data-speculative="{esc(w["speculative"])}" '
              f'data-conventional="{esc(w["conventional"])}" data-text="{esc((w["name"] + " " + w["description"]).lower())}"')
     return f'''<article class="wl topic {(web_identity.topic(w["id"]) or ("",))[0]}" id="{w["id"]}" {attrs}>
-<h3><span class="rank">#{w["rank"]}</span> <code>{w["id"]}</code> {esc(w["name"])}</h3>
-<p class="chips">{badge("tier", w["tier"], f"Tier {w['tier']}: {w['tier_label']}")} {badge("res", w["resolution"], d["vocab"]["resolution"][w["resolution"]])}
-  {badge("conf", w["confidence"], "Confidence " + w["confidence"].lower())} {web_identity.topic_chip(w["id"])} <span class="sub">{esc(w["subsystem"])}</span></p>
+<h3><span class="rank">{w["rank"]}</span> {esc(w["name"])}</h3>
+<p class="chips">{badge("tier", w["tier"], w["tier_label"])} {web_identity.topic_chip(w["id"])}</p>
+<p>{esc(w["description"])}</p>
+<details class="fold basis"><summary>Why it matters, the gap and the evidence</summary><div class="fold-body">
+<p class="chips"><code>{w["id"]}</code> {badge("res", w["resolution"], d["vocab"]["resolution"][w["resolution"]])}
+  {badge("conf", w["confidence"], "Confidence " + w["confidence"].lower())} <span class="sub">{esc(w["subsystem"])}</span></p>
 <dl class="qa">
-  <dt>What is wrong?</dt><dd>{esc(w["description"])}</dd>
   <dt>Why is it a problem?</dt><dd>{esc(w["consequences"])}</dd>
   <dt>How serious is it?</dt><dd>{esc(w["tier_reason"])} {f"{w['dependents']} other link(s) depend on it." if w["dependents"] else ""}</dd>
   <dt>Now / needed / gap</dt><dd><strong>Now:</strong> {esc(w["current"])}<br><strong>Needed:</strong> {esc(w["required"])}<br><strong>Gap:</strong> {esc(w["gap"])}</dd>
   <dt>Conventional engineering?</dt><dd>{badge("conv", w["conventional"], w["conventional"].lower())} {esc(w["candidates"])}</dd>
   <dt>Would a breakthrough help?</dt><dd>{badge("spec", w["speculative"], w["speculative"].replace("_", " ").lower())} {bts}</dd>
 </dl>
-<details><summary>Numbers, evidence and dependencies</summary>
 <div class="scroll" tabindex="0"><table><thead><tr><th>Calculated value</th><th>Value</th><th>Read from</th></tr></thead><tbody>{metrics}</tbody></table></div>
 <p><strong>Scientific baseline:</strong> {esc(w["baseline"])}</p>
 <p><strong>Uncertainty:</strong> {esc(w["uncertainty"])}</p>
 <p><strong>Depends on:</strong> {deps}. <strong>Touches:</strong> {sysl}</p>
 <p><strong>Ranking answers:</strong></p><ul class="plain">{qtext}</ul>
-<p><strong>Evidence:</strong></p><ul class="plain src">{ev}</ul></details>
+<p><strong>Evidence:</strong></p><ul class="plain src">{ev}</ul></div></details>
 </article>'''
 
 
 def links_page(d, page, revision, built, out):
     subs = sorted({w['subsystem'].split(':')[0] for w in d['links']})
     tiers = ''.join(f'<option value="{t}">Tier {t}: {esc(n)}</option>' for t, n in d['vocab']['tiers'].items() if any(w['tier'] == int(t) for w in d['links']))
-    rows = ''.join(f'<tr><td class="num">{w["rank"]}</td><td><a href="#{w["id"]}"><code>{w["id"]}</code> {esc(w["name"])}</a></td>'
+    rows = ''.join(f'<tr><td class="num">{w["rank"]}</td><td><a href="#{w["id"]}">{esc(w["name"])}</a></td>'
                    f'<td>{badge("tier", w["tier"], str(w["tier"]))}</td><td>{web_identity.topic_chip(w["id"])}<br>{esc(w["subsystem"])}</td>'
                    f'<td>{badge("conv", w["conventional"], w["conventional"].lower())}</td><td>{badge("spec", w["speculative"], w["speculative"].replace("_", " ").lower())}</td></tr>'
                    for w in d['links'])
-    body = f'''<header><p class="eyebrow">Engineering 2.0 · B</p><h1>Weakest Links</h1>
-<p class="lead">Wayfarer's most significant engineering limitations, ranked by what they do to feasibility, not by mass. Every number is
-  read from a committed research result; each card says what is wrong, why, how serious it is and what would have to change.</p></header>
+    body = f'''<header><p class="eyebrow">Engineering · limits</p><h1>Weakest Links</h1>
+<p class="lead">What stops a fusion ship like Wayfarer from working today, the hardest problem first.</p></header>
 {subnav("weakest-links", "../../")}
+<ul class="keynums" aria-label="The weakest links in three numbers">
+  <li><b>{len(d["links"])}</b>weak links found</li>
+  <li><b>{sum(w["tier"] == 1 for w in d["links"])}</b>stop the engine on their own</li>
+  <li><b>{sum(w["conventional"] == "UNLIKELY" for w in d["links"])}</b>are unlikely to be solved with known engineering</li></ul>
 <section id="method"><h2>How the ranking works</h2>
 <p>Four yes/no questions per link; the tier is the first one answered yes. Inside a tier, links with no conventional path come first,
   then links that more other links depend on, then higher confidence. There is no weighted score: a fatal target-physics problem ranks above an oversized radiator because
@@ -265,7 +281,7 @@ def links_page(d, page, revision, built, out):
 <li><strong>Strongly coupled engineering blocker</strong>: it makes the coupled mass loop diverge or fail to close.</li>
 <li><strong>Major mass or dimensional penalty</strong>: more than about 10 % of departure mass, or a dimension far beyond the frame.</li>
 <li><strong>Local mechanical engineering problem</strong>: one assembly, a known fix.</li><li><strong>Secondary optimisation</strong>.</li></ol></section>
-<section id="register"><h2>The register</h2>
+<section id="register"><h2>The weak links</h2>
 <form class="filters" data-filter="wl" aria-label="Filter the register" hidden>
   <label>Tier <select name="tier"><option value="">All</option>{tiers}</select></label>
   <label>System <select name="subsystem"><option value="">All</option>{"".join(f'<option>{esc(s)}</option>' for s in subs)}</select></label>
@@ -274,10 +290,10 @@ def links_page(d, page, revision, built, out):
   <label>Search <input type="search" name="q" placeholder="e.g. coil"></label>
   <output name="count" aria-live="polite"></output>
 </form>
-<div class="scroll" tabindex="0"><table class="register-summary"><thead><tr><th>#</th><th>Link</th><th>Tier</th><th>System</th><th>Conventional?</th><th>Breakthrough?</th></tr></thead><tbody>{rows}</tbody></table></div>
+<details class="fold"><summary><h3>All of them in one table</h3></summary><div class="fold-body"><div class="scroll" tabindex="0"><table class="register-summary"><thead><tr><th>#</th><th>Link</th><th>Tier</th><th>System</th><th>Conventional?</th><th>Breakthrough?</th></tr></thead><tbody>{rows}</tbody></table></div></div></details>
 <div class="wl-list">{"".join(link_card(d, w) for w in d["links"])}</div>
-<p class="note">The FDP-1 problem map's register (<a href="../problems/fdp1-requirements/">P01-P11</a>) remains the record for the canon-scale
-  FDP-1 drive; these links are the Vertex-generation bottlenecks from the T00 and T05 feasibility gates.</p></section>'''
+<p class="note">These belong to our four-engine research drive. The earlier single-nozzle drive has <a href="../problems/">its own list of problems</a>.</p></section>'''
+    body = story_fold.records(body, keep=('The weak links',))
     out.mkdir(parents=True, exist_ok=True)
     (out / 'index.html').write_text(page('Weakest Links · Wayfarer engineering', 'The ranked engineering bottlenecks of the Wayfarer drive, with '
                                          'their evidence.', body, 2, revision, built, head=LAB_HEAD))
@@ -325,17 +341,16 @@ def bt_card(d, b):
 def lever_fieldset(d, b):
     v = d['vocab']
     opts = ''.join(f'<label class="lv"><input type="radio" name="{b["id"]}" value="{x["key"]}"{" checked" if x["key"] == "L0" else ""}>'
-                   f'<span>{esc(x["label"])}</span> {badge("ev", x["evidence"], v["evidence"][x["evidence"]])}</label>' for x in b['levels'])
+                   f'<span>{esc(setting(b, x))}</span> {badge("ev", x["evidence"], v["evidence"][x["evidence"]])}</label>' for x in b['levels'])
     lim = b.get('limit')
     custom = ''
     if lim:
         path = lim['path']
-        custom = (f'<label class="custom">Other value of <code>{esc(path.split(".")[-1])}</code> '
+        custom = (f'<label class="custom">Another value '
                   f'<input type="number" step="any" inputmode="decimal" data-bt="{b["id"]}" data-path="{esc(path)}" data-max="{lim["max"]}" '
-                  f'aria-describedby="lim-{b["id"]}"></label><small id="lim-{b["id"]}">Limit {lim["max"]}: beyond it the result is out of range. '
-                  'A value between table points is not computed: nothing is interpolated.</small>')
-    return (f'<fieldset class="lever topic {(web_identity.topic(b["id"]) or ("",))[0]}" data-bt="{b["id"]}"><legend><code>{b["id"]}</code> {esc(b["name"])} '
-            f'{badge("lvl", b["level"], "Level " + b["level"])} {web_identity.topic_chip(b["id"])}</legend>{opts}{custom}</fieldset>')
+                  f'aria-describedby="lim-{b["id"]}"></label><small id="lim-{b["id"]}">Up to {lim["max"]}. Only the values above were calculated; nothing in between is guessed.</small>')
+    return (f'<fieldset class="lever topic {(web_identity.topic(b["id"]) or ("",))[0]}" data-bt="{b["id"]}"><legend>{esc(b["name"])} '
+            f'{badge("lvl", b["level"], v["levels"][b["level"]])} {web_identity.topic_chip(b["id"])}</legend>{opts}{custom}</fieldset>')
 
 
 def result_table(d, c, label):
@@ -368,26 +383,34 @@ def lab_page(d, page, revision, built, out):
     v4n = named(d, 'SC-V4')
     v4 = case(d, v4n)
     presets = ''.join(f'<a class="preset" href="#{esc(key(d, n["levels"]))}" data-case="{esc(key(d, n["levels"]))}">'
-                      f'<strong>{esc(n["name"])}</strong><span>{esc(n["note"])}</span>'
-                      f'<span>{status_badge(d, case(d, n)["status"])} Layer {n["layer"]}</span></a>' for n in d['named'])
+                      f'<strong>{esc(PRESETS[n["id"]][0])}</strong><span>{esc(PRESETS[n["id"]][1])}</span>'
+                      f'<span>{status_badge(d, case(d, n)["status"])}</span></a>' for n in d['named'])
     mins = ''.join(f'<li><a href="#{esc(m["key"])}" data-case="{esc(m["key"])}">{", ".join(f"<code>{b}</code>" for b in m["enabled"])}</a>: '
                    f'{m["count"]} breakthroughs, {m["fictional"]} fictional and {m["unverified"]} unverified levels, {num("departure_t", m["departure_t"])} t · '
                    f'{esc(levels_text(d, d["cases"][m["key"]]["levels"]))}</li>' for m in d['minimal'])
     repro = ''.join(f'<li><code>{esc(k)}</code> reproduces T00 {esc(r["generation"])}: {num("departure_t", r["computed_departure_t"])} t against '
                     f'{num("departure_t", r["t00_departure_t"])} t, {"match" if r["match"] else "MISMATCH"}</li>' for k, r in d['reproduces'].items())
     data = lab_data(d)
-    body = f'''<header><p class="eyebrow">Simulations · what if</p><h1>Breakthrough Lab</h1>
-<p class="lead">Switch on technologies that do not exist yet and see how much lighter the ship gets, compared with what today's science allows.
-  Every result was calculated in advance; this page looks them up.</p></header>
+    closing = [c for c in d['cases'].values() if c['status'] == 'CLOSES']
+    body = f'''<header><p class="eyebrow">Simulations · what if</p><h1>{SIM_NAME["breakthrough-lab"]}</h1>
+<p class="lead">Switch on technologies that do not exist yet and see whether a fusion ship starts to work, and how heavy it is. Every result was
+  calculated in advance; this page looks them up. All of it is a what-if, not part of the official design.</p></header>
 {subnav("breakthrough-lab", "../../")}
-<p class="warn" role="note"><strong>What-if scenarios.</strong> None of these breakthroughs is part of the official design.</p>
+<ul class="keynums" aria-label="The lab in three numbers">
+  <li><b>{len(d["cases"])}</b>combinations looked at</li>
+  <li><b>{len(closing)}</b>give a ship that works on paper</li>
+  <li><b>{num("departure_t", min(c["summary"]["departure_t"] for c in closing))} t</b>is the lightest of them</li></ul>
 <section id="builder"><h2>Build a scenario</h2>
+<p>A combination <b>closes</b> when the ship can carry its own engine, radiators and propellant for the whole trip.</p>
 <div class="presets">{presets}</div>
+<div class="lab-pick">
 <form class="builder" data-lab aria-label="Breakthrough scenario">{"".join(lever_fieldset(d, b) for b in levers)}
-  {"".join(f'<fieldset class="lever off"><legend><code>{b["id"]}</code> {esc(b["name"])}</legend><p>No calculator lever yet: reported as not computed in every scenario. <a href="#{b["id"]}">Record</a></p></fieldset>' for b in others)}
+  {"".join(f'<fieldset class="lever off"><legend>{esc(b["name"])}</legend><p>Not calculated yet. <a href="#{b["id"]}">What we know</a></p></fieldset>' for b in others)}
 </form>
-<div class="result" aria-live="polite" data-result>
-  <div class="grid2">{result_table(d, ref, "Today's science (reference)")}{result_table(d, v4, "Selected scenario: " + v4n["name"])}</div>
+<p class="lab-bar" data-bar hidden></p>
+</div>
+<div class="result" id="result" aria-live="polite" data-result>
+  <div class="grid2">{result_table(d, ref, "Today's science (reference)")}{result_table(d, v4, "Selected scenario: " + PRESETS[v4n["id"]][0])}</div>
   <noscript><p class="note">Without JavaScript the builder cannot select; every computed case is in the table below.</p></noscript>
 </div>
 </section>
@@ -409,8 +432,10 @@ def lab_page(d, page, revision, built, out):
   are separate fields, so a calculated result is never shown as demonstrated and a Level C proposal is never shown as canon.</p>
 {"".join(bt_card(d, b) for b in d["breakthroughs"])}</section>
 <script type="application/json" id="bt-data">{data}</script>'''
+    body = story_fold.records(body, keep=('Build a scenario',), basis=('The smallest breakthrough sets that close', 'Every computed case', 'The breakthrough registry'),
+                              rename={'The breakthrough registry': 'Every breakthrough: what it assumes, costs and rests on'})
     out.mkdir(parents=True, exist_ok=True)
-    (out / 'index.html').write_text(page('Breakthrough Lab · Wayfarer engineering', 'Explore provisional breakthroughs for the Wayfarer drive '
+    (out / 'index.html').write_text(page(SIM_NAME['breakthrough-lab'], 'Explore provisional breakthroughs for the Wayfarer drive '
                                          'against the hard-science reference.', body, 2, revision, built, head=LAB_HEAD,
                                          crumb=('Simulations', 'simulations/'),
                                          guide=('lab', 'Which assumed breakthroughs would let the design close. The scenarios are illustrative.', 'Switch one breakthrough on and watch the gaps.')))
@@ -420,12 +445,12 @@ def lab_data(d):
     """The compact record lab.js needs: precomputed cases, lever levels, the breakthrough-to-link relation, vocabularies."""
     bts = [{'id': b['id'], 'name': b['name'], 'level': b['level'], 'evidence': b['evidence'], 'weakest_links': b['weakest_links'],
             'unbooked': b['penalties']['unbooked'], 'computed': b['computed'], 'limit': b.get('limit'),
-            'levels': [{'key': x['key'], 'label': x['label'], 'evidence': x['evidence'], 'set': x['set']} for x in b['levels']]}
+            'levels': [{'key': x['key'], 'label': setting(b, x), 'evidence': x['evidence'], 'set': x['set']} for x in b['levels']]}
            for b in d['breakthroughs']]
     links = [{'id': w['id'], 'name': w['name'], 'tier': w['tier'], 'breakthroughs': w['breakthroughs']} for w in d['links']]
     rec = {'order': d['order'], 'cases': d['cases'], 'breakthroughs': bts, 'links': links, 'vocab': d['vocab'],
            'reference_key': key(d, named(d, 'SC-REF')['levels']), 'v4_key': key(d, named(d, 'SC-V4')['levels']),
-           'named': [{'id': n['id'], 'name': n['name'], 'key': key(d, n['levels'])} for n in d['named']], 'labels': LABEL, 'cmp': CMP}
+           'named': [{'id': n['id'], 'name': PRESETS[n['id']][0], 'key': key(d, n['levels'])} for n in d['named']], 'labels': LABEL, 'cmp': CMP}
     return json.dumps(rec, separators=(',', ':'), default=float).replace('</', '<\\/')
 
 
@@ -481,7 +506,7 @@ def evolution_page(d, ship, page, revision, built, out):
     ref, v4 = case(d, ref_n), case(d, v4_n)
     pick = d['minimal'][0]['key'] if d['minimal'] else key(d, v4_n['levels'])
     sel = d['cases'][pick]
-    cols = [('Scientific reference', ref), ('Vertex V4 equivalent', v4), ('Smallest closing set', sel)]
+    cols = [("Today's science", ref), ('The full package', v4), ('The fewest breakthroughs that close', sel)]
 
     def cell(c, f):
         return num(f, c.get('summary', {}).get(f))
@@ -499,11 +524,18 @@ def evolution_page(d, ship, page, revision, built, out):
     svgs = ''.join(f'<figure class="figure"><figcaption><strong>{esc(lbl)}</strong> {status_badge(d, c["status"])} · {esc(levels_text(d, c["levels"]))}</figcaption>'
                    f'{envelope_svg(env_of(c), ship, "ship", lbl + " near the hull")}{envelope_svg(env_of(c), ship, "span", lbl + " with the radiator span")}</figure>'
                    for lbl, c in cols)
-    body = f'''<header><p class="eyebrow">Engineering 2.0 · D</p><h1>Ship Evolution</h1>
-<p class="lead">How the drive end of the ship changes as the engineering assumptions change, drawn at true scale from the calculator's
-  own layout of each computed case. These are labelled envelopes, not models: where a case does not close, nothing is drawn.</p></header>
+    body = f'''<header><p class="eyebrow">Engineering · limits</p><h1>Ship Evolution</h1>
+<p class="lead">How the engine end of the ship grows and shrinks with the technology you assume, drawn to true scale. Where no ship works, nothing is drawn.</p></header>
 {subnav("evolution", "../../")}
-<section id="compare"><h2>Reference, V4 and the smallest closing set</h2>
+<ul class="keynums" aria-label="The ship with the fewest breakthroughs that close">
+  <li><b>{cell(sel, "departure_t")} t</b>at departure with the fewest breakthroughs that work on paper</li>
+  <li><b>{sel["envelope"]["length_m"]:,.0f} m</b>long</li>
+  <li><b>{cell(sel, "wing_tip_radius_m")} km</b>radiators reach out from the axis</li></ul>
+<section id="pick"><h2>Draw a ship</h2>
+<p>Pick any combination of the <a href="../breakthrough-lab/">Breakthrough Lab</a> that closes. Grey is today's hull, orange the radiators.</p>
+<form class="builder compact" data-evo aria-label="Choose a case to draw" hidden><label>Combination <select name="case"></select></label></form>
+<div data-evo-out aria-live="polite"></div></section>
+<section id="compare"><h2>Three ships side by side</h2>
 <div class="scroll" tabindex="0"><table class="evo"><thead><tr><th></th>{"".join(f"<th>{esc(l)}</th>" for l, _ in cols)}</tr></thead><tbody>
 <tr><td>Status</td>{"".join(f"<td>{status_badge(d, c['status'])}</td>" for _, c in cols)}</tr>{rows}{"".join(env_rows)}
 <tr><td>Coupled check (coils + A1 axis fix)</td>{coupled}</tr></tbody></table></div>
@@ -511,11 +543,7 @@ def evolution_page(d, ship, page, revision, built, out):
   Orange: radiator wings (in the plane of the drawing; real wings are edge-on planes through the axis). Dots: nozzle loops and the burn point.
   The near-hull view is at one scale in both directions; the span view compresses the radial scale.</p>
 {svgs}</section>
-<section id="pick"><h2>Draw another computed case</h2>
-<p>Pick any computed case in the <a href="../breakthrough-lab/">Breakthrough Lab</a>; its envelope is drawn here from the same record.</p>
-<form class="builder compact" data-evo aria-label="Choose a case to draw" hidden><label>Case <select name="case"></select></label></form>
-<div data-evo-out aria-live="polite"></div></section>
-<section id="unresolved"><h2>What no envelope shows</h2><ul class="plain">
+<section id="unresolved"><h2>What no drawing shows</h2><ul class="plain">
 <li>The axial plasma leak (<a href="../weakest-links/#WL-002">WL-002</a>): the A1 tilt is analytically promising only while the shadow cone stays at or below about 7.5°.</li>
 <li>The spine (<a href="../weakest-links/#WL-006">WL-006</a>): no case books it at an accepted stiffness criterion.</li>
 <li>Target survival and ignition (<a href="../weakest-links/#WL-004">WL-004</a>, <a href="../weakest-links/#WL-001">WL-001</a>).</li>
@@ -524,6 +552,7 @@ def evolution_page(d, ship, page, revision, built, out):
 </ul></section>
 <script type="application/json" id="bt-data">{lab_data(d)}</script>
 <script type="application/json" id="ship-data">{json.dumps(ship)}</script>'''
+    body = story_fold.records(body, keep=('Draw a ship',), basis=('Three ships side by side', 'What no drawing shows'))
     out.mkdir(parents=True, exist_ok=True)
     (out / 'index.html').write_text(page('Ship Evolution · Wayfarer engineering', 'True-scale envelopes of the Wayfarer drive under the hard-science '
                                          'reference and provisional breakthroughs.', body, 2, revision, built, head=LAB_HEAD))

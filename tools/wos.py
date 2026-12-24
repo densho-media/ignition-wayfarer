@@ -18,62 +18,27 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src/wayfarer'))
 sys.path.insert(0, str(ROOT / 'tools'))
+import marks  # noqa: E402
+import site_frame  # noqa: E402
 
 # The destination registry: the one list of what the ship's interface offers, by visitor intention (docs/WOS.md section 2). Three
 # destinations (Discover, Explore, Science) carry the primary navigation; Science groups its pages in areas. `paths` claims site paths
 # (longest prefix wins); `sub` are the sections of a destination or area; `key` and `alias` are the `g` shortcut letters (the earlier
 # module letters stay); `station` is the fictional station label (PROTOTYPE, published in wos.json only).
-SIM_SECTIONS = [('Fusion drive, end to end', 'fusion-ignition'), ('Energy budget', 'fusion'), ('Fiji drive', 'fiji-drive'), ('Ignition failures', 'ignition'),
-                ('Dust', 'dust'), ('Dust protection', 'protection'), ('0.016 c leg', 'mission'), ('The Burn', 'burn'),
-                ('Human limits', 'human-g'), ('High-G flight', 'flight'), ('Three ships', 'fortress'), ('First Ignition', 'first-ignition'),
-                ('Build sequence', 'build'), ('Compare', 'compare'), ('Breakthrough Lab', 'breakthrough-lab')]
-SCIENCE_AREAS = [
-    {'id': 'sims', 'label': 'Simulations', 'icon': 'sim', 'key': 'm', 'href': 'simulations/', 'station': 'Simulation Workstation',
-     'paths': ['simulations/'] + [f'engineering/{slug}/' for _, slug in SIM_SECTIONS],
-     'sub': [{'label': 'All simulations', 'href': 'simulations/', 'paths': ['simulations/']}]
-            + [{'label': label, 'href': f'engineering/{slug}/', 'paths': [f'engineering/{slug}/']} for label, slug in SIM_SECTIONS]},
-    {'id': 'engineering', 'label': 'Engineering', 'icon': 'records', 'key': 'n', 'alias': 'r', 'href': 'engineering/',
-     'station': 'Engineering Workstation', 'paths': ['engineering/'],
-     'sub': [{'label': 'Summary', 'href': 'engineering/', 'paths': ['engineering/index.html']},
-             {'label': 'Baseline', 'href': 'engineering/baseline/', 'paths': ['engineering/baseline/']},
-             {'label': 'Weakest links', 'href': 'engineering/weakest-links/', 'paths': ['engineering/weakest-links/']},
-             {'label': 'Ship evolution', 'href': 'engineering/evolution/', 'paths': ['engineering/evolution/']},
-             {'label': 'Vertex drive', 'icon': 'propulsion', 'href': 'engineering/vertex/', 'paths': ['engineering/vertex/']},
-             {'label': 'Open problems', 'icon': 'alert', 'href': 'engineering/#problems', 'paths': ['engineering/problems/']},
-             {'label': 'Lab records', 'icon': 'records', 'href': 'engineering/#tried',
-              'paths': ['engineering/studies/', 'engineering/variants/']}]},
-    {'id': 'status', 'label': 'Ship state', 'icon': 'status', 'key': 't', 'alias': 'y', 'href': 'status/', 'station': 'OPS Console',
-     'paths': ['status/'],
-     'sub': [{'label': 'Ship state', 'href': 'status/#ship-state', 'paths': ['status/']},
-             {'label': 'Advisories', 'icon': 'alert', 'href': 'status/#advisories', 'paths': []},
-             {'label': 'System', 'icon': 'help', 'href': 'status/#system', 'paths': []},
-             {'label': 'Benchmark', 'icon': 'sim', 'href': 'status/benchmark/', 'paths': ['status/benchmark/']}]},
-]
-MODULES = [
-    {'id': 'discover', 'label': 'Discover', 'icon': 'overview', 'key': 'o', 'href': '', 'station': 'OPS Console', 'paths': ['index.html'],
-     'sub': []},
-    {'id': 'explore', 'label': 'Explore', 'icon': 'ship', 'key': 'e', 'alias': 'sa', 'href': 'explore/', 'station': 'Engineering Workstation',
-     'paths': ['explore/', 'viewer/', 'interior/', 'exterior/', 'play/'],
-     'sub': [{'label': 'First look', 'icon': 'ship', 'href': 'explore/', 'paths': ['explore/']},
-             {'label': 'Ship 3D', 'icon': 'ship', 'href': 'viewer/', 'paths': ['viewer/']},
-             {'label': 'Interior', 'icon': 'interior', 'href': 'interior/', 'paths': ['interior/']},
-             {'label': 'Exterior', 'icon': 'eva', 'href': 'exterior/', 'paths': ['exterior/']}]},
-    {'id': 'science', 'label': 'Science', 'icon': 'engineering', 'href': 'simulations/', 'station': 'Simulation Workstation',
-     'paths': [p for area in SCIENCE_AREAS for p in area['paths']], 'areas': SCIENCE_AREAS, 'sub': []},
-]
-# The simulations, as the Simulations module and the Overview present them (thumbnail names in web/thumbs/, tools/thumbs.py).
+# The simulations in the order every list shows them. `title` is the one name of a simulation: cards, sections, the guided tour, page
+# titles and headlines all read it from here (thumbnail names in web/thumbs/, tools/thumbs.py).
 SIMS = [
-    {'href': 'engineering/fusion-ignition/', 'thumb': 'sim-fusion-ignition', 'title': 'Fusion drive, end to end', 'icon': 'propulsion', 'flagship': True,
+    {'href': 'engineering/fusion-ignition/', 'thumb': 'sim-fusion-ignition', 'title': 'Fusion drive', 'icon': 'propulsion', 'flagship': True,
      'line': 'Six chapters from one nuclear reaction to the running engine, and where the drive still fails.', 'meta': '2-D stages at once · 3D engine on request, about 1.2 MB'},
-    {'href': 'engineering/fusion/', 'thumb': 'sim-fusion', 'title': 'Energy budget of a burn', 'icon': 'propulsion',
+    {'href': 'engineering/fusion/', 'thumb': 'sim-fusion', 'title': 'Energy budget', 'icon': 'propulsion',
      'line': 'Where the energy of a fusion burn goes: thrust, neutrons, X-rays or heat.', 'meta': 'Drawn live · no model download'},
-    {'href': 'engineering/fiji-drive/', 'thumb': 'sim-fiji', 'title': 'The Fiji Drive', 'icon': 'propulsion',
+    {'href': 'engineering/fiji-drive/', 'thumb': 'sim-fiji', 'title': 'Fiji Drive', 'icon': 'propulsion',
      'line': 'Open a Fiji engine, light the four-engine crown and trip one, and see what a harder push costs.', 'meta': 'Drawn live · no model download'},
-    {'href': 'engineering/ignition/', 'thumb': 'sim-ignition', 'title': 'Ignition failures', 'icon': 'propulsion',
+    {'href': 'engineering/ignition/', 'thumb': 'sim-ignition', 'title': 'What breaks at start-up', 'icon': 'propulsion',
      'line': 'Switch the drive on and see what breaks first.', 'meta': 'Engine parts in 3D · about 0.4 MB'},
-    {'href': 'engineering/dust/', 'thumb': 'sim-dust', 'title': 'Dust', 'icon': 'alert',
+    {'href': 'engineering/dust/', 'thumb': 'sim-dust', 'title': 'Dust impacts', 'icon': 'alert',
      'line': 'One grain of dust at 0.016 c, and the shield that has to stop it.', 'meta': 'Drawn live · no model download'},
-    {'href': 'engineering/protection/', 'thumb': 'sim-protection', 'title': 'Dust Protection System', 'icon': 'alert',
+    {'href': 'engineering/protection/', 'thumb': 'sim-protection', 'title': 'Dust protection', 'icon': 'alert',
      'line': 'Step through a leg and see which face meets the dust, what protects it and what still gets through.', 'meta': 'Drawn live · candidate · about 0.1 MB of data'},
     {'href': 'engineering/mission/', 'thumb': 'sim-mission', 'title': 'The 0.016 c leg', 'icon': 'navigation',
      'line': 'Speed up bow first, flip, brake engine first, and see what leads into the dust.', 'meta': 'Drawn live · candidate · about 0.3 MB of data'},
@@ -93,6 +58,41 @@ SIMS = [
      'line': 'What the design has, next to what each problem needs.', 'meta': 'Ship model in 3D'},
     {'href': 'engineering/breakthrough-lab/', 'thumb': 'sim-lab', 'title': 'Breakthrough Lab', 'icon': 'sim',
      'line': 'Switch on assumed breakthroughs and see whether the design closes.', 'meta': 'Illustrative scenarios'},
+]
+SIM_NAME = {sim['href'].split('/')[1]: sim['title'] for sim in SIMS}
+SCIENCE_AREAS = [
+    {'id': 'sims', 'label': 'Simulations', 'icon': 'sim', 'key': 'm', 'href': 'simulations/', 'station': 'Simulation Workstation',
+     'paths': ['simulations/'] + [sim['href'] for sim in SIMS] + ['labels/'],
+     'sub': [{'label': 'All simulations', 'href': 'simulations/', 'paths': ['simulations/']}]
+            + [{'label': sim['title'], 'href': sim['href'], 'paths': [sim['href']]} for sim in SIMS]},
+    {'id': 'engineering', 'label': 'Engineering', 'icon': 'records', 'key': 'n', 'alias': 'r', 'href': 'engineering/',
+     'station': 'Engineering Workstation', 'paths': ['engineering/'],
+     'sub': [{'label': 'Summary', 'href': 'engineering/', 'paths': ['engineering/index.html']},
+             {'label': 'Baseline', 'href': 'engineering/baseline/', 'paths': ['engineering/baseline/']},
+             {'label': 'Weakest links', 'href': 'engineering/weakest-links/', 'paths': ['engineering/weakest-links/']},
+             {'label': 'Ship evolution', 'href': 'engineering/evolution/', 'paths': ['engineering/evolution/']},
+             {'label': 'Vertex drive', 'icon': 'propulsion', 'href': 'engineering/vertex/', 'paths': ['engineering/vertex/']},
+             {'label': 'Open problems', 'icon': 'alert', 'href': 'engineering/problems/', 'paths': ['engineering/problems/']},
+             {'label': 'Lab records', 'icon': 'records', 'href': 'engineering/#tried',
+              'paths': ['engineering/studies/', 'engineering/variants/']}]},
+    {'id': 'status', 'label': 'Ship state', 'icon': 'status', 'key': 't', 'alias': 'y', 'href': 'status/', 'station': 'OPS Console',
+     'paths': ['status/'],
+     'sub': [{'label': 'Ship state', 'href': 'status/#ship-state', 'paths': ['status/']},
+             {'label': 'Advisories', 'icon': 'alert', 'href': 'status/#advisories', 'paths': []},
+             {'label': 'System', 'icon': 'help', 'href': 'status/#system', 'paths': []},
+             {'label': 'Benchmark', 'icon': 'sim', 'href': 'status/benchmark/', 'paths': ['status/benchmark/']}]},
+]
+MODULES = [
+    {'id': 'discover', 'label': 'Discover', 'icon': 'overview', 'key': 'o', 'href': '', 'station': 'OPS Console', 'paths': ['index.html', 'news/', '404.html'],
+     'sub': []},
+    {'id': 'explore', 'label': 'Explore', 'icon': 'ship', 'key': 'e', 'alias': 'sa', 'href': 'explore/', 'station': 'Engineering Workstation',
+     'paths': ['explore/', 'viewer/', 'interior/', 'exterior/', 'play/'],
+     'sub': [{'label': 'First look', 'icon': 'ship', 'href': 'explore/', 'paths': ['explore/']},
+             {'label': 'Ship 3D', 'icon': 'ship', 'href': 'viewer/', 'paths': ['viewer/']},
+             {'label': 'Inside', 'icon': 'interior', 'href': 'interior/', 'paths': ['interior/']},
+             {'label': 'Outside', 'icon': 'eva', 'href': 'exterior/', 'paths': ['exterior/']}]},
+    {'id': 'science', 'label': 'Science & engineering', 'icon': 'engineering', 'href': 'simulations/', 'station': 'Simulation Workstation',
+     'paths': [p for area in SCIENCE_AREAS for p in area['paths']], 'areas': SCIENCE_AREAS, 'sub': []},
 ]
 # One icon family: 24 px grid, stroke 1.75, round caps, currentColor; one meaning per icon (docs/WOS.md section 7).
 ICONS = {
@@ -120,9 +120,10 @@ ICONS = {
     'sections': '<path d="M8 6.5h12M8 12h12M8 17.5h12"/><circle cx="4.5" cy="6.5" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="17.5" r="1"/>',
     'expand': '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
 }
-MARK = re.compile(r'<!--wos:(bar|state|advisories|facts|sims-count|sims|thumb|value)(?: ([a-z0-9_ -]+))?-->')
+MARK = re.compile(r'<!--wos:(bar|state|advisories|facts|sims-count|sims|sim|thumb|value|labels|news|key)(?: ([a-z0-9_ -]+))?-->')
 CLASS_NAMES = {'SPEC': 'Specification', 'NOM': 'Nominal operating condition', 'SIM': 'Simulation state', 'SCENARIO': 'Scenario state',
                'EXAMPLE': 'Illustrative value'}
+CLASS_WORDS = {'SPEC': 'specification', 'NOM': 'operating value', 'SIM': 'simulation', 'SCENARIO': 'scenario', 'EXAMPLE': 'example'}
 ADVISORY_LEVEL = {'unresolved': 'warning', 'speculative': 'caution', 'assumed': 'caution', 'calculated': 'caution'}
 
 
@@ -298,7 +299,7 @@ def validate(st, source_map):
 
 # ---------------------------------------------------------------------------------------------------------------- rendering
 def _chip(cls):
-    return f'<span class="wos-cls cls-{cls}" title="{esc(CLASS_NAMES[cls])}">{cls}</span>'
+    return f'<span class="wos-cls cls-{cls}" title="{esc(CLASS_NAMES[cls])}">{CLASS_WORDS[cls]}</span>'
 
 
 def _status(st):
@@ -313,15 +314,15 @@ def state_table(st, caption=True):
             unit = f' <small>{esc(it["unit"])}</small>' if it.get('unit') else ''
             val = f'<span class="num">{esc(it["text"])}</span>{unit}'
         else:
-            val = f'<span class="wos-open" title="{esc(it.get("reason", ""))}">OPEN</span>'
+            val = f'<span class="wos-open" title="{esc(it.get("reason", ""))}">not decided yet</span>'
         src = f'<br><code class="src" title="data/source_map.toml">{esc(it["source_ref"])}</code>' if it.get('source_ref') else ''
         note = f'<br><small class="muted">{esc(it.get("basis") or it.get("reason") or "")}</small>' if (it.get('basis') or it.get('reason')) else ''
         rows.append(f'<tr data-item="{key}"><th scope="row">{esc(it["label"])}{src}{note}</th><td class="v">{val}</td>'
-                    f'<td>{_chip(it["class"])} {_status(it["canon_status"])}</td></tr>')
+                    f'<td>{_status(it["canon_status"])} {_chip(it["class"])}</td></tr>')
     cap = (f'<caption>Reference configuration {esc(st["reference_configuration"])}: the state the published model is built in. '
            'Generated from the spec; no live telemetry.</caption>') if caption else ''
     return (f'<div class="scroll wos-table" tabindex="0"><table>{cap}<thead><tr><th scope="col">Item</th><th scope="col">Value</th>'
-            f'<th scope="col">Class · status</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>')
+            f'<th scope="col">Status · kind</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>')
 
 
 def advisories_list(st, prefix):
@@ -420,20 +421,20 @@ def facts(st, prefix):
     out.append(f'<li class="warn"><a href="{prefix}engineering/#problems">{icon("alert")}<span class="k">Open problems</span>'
                f'<span class="v"><b>{adv["problems"]}</b></span><span class="s">where the design still fails</span></a></li>')
     rows = ''.join(f'<tr><th scope="row">{esc(it[k]["label"])}</th><td class="v">{esc(it[k]["text"])} {esc(it[k]["unit"] or "")}</td>'
-                   f'<td>{_chip(it[k]["class"])} {_status(it[k]["canon_status"])}</td><td><code class="src">{esc(it[k]["source_ref"])}</code></td></tr>'
+                   f'<td>{_status(it[k]["canon_status"])} {_chip(it[k]["class"])}</td><td><code class="src">{esc(it[k]["source_ref"])}</code></td></tr>'
                    for k, *_ in tiles + [('ring_rpm',)])
     return (f'<ul class="wos-facts">{"".join(out)}</ul>'
             f'<details class="wos-facts-src"><summary>Status and sources</summary><div class="scroll wos-table" tabindex="0"><table>'
-            f'<thead><tr><th scope="col">Item</th><th scope="col">Value</th><th scope="col">Class · status</th><th scope="col">Source</th></tr></thead>'
-            f'<tbody>{rows}</tbody></table></div><p class="note">{_chip("SPEC")} specification and {_chip("NOM")} nominal values come from the '
+            f'<thead><tr><th scope="col">Item</th><th scope="col">Value</th><th scope="col">Status · kind</th><th scope="col">Source</th></tr></thead>'
+            f'<tbody>{rows}</tbody></table></div><p class="note">Specification and operating values come from the '
             f'design parameters; nothing here is live telemetry. <a href="{prefix}status/#ship-state">Full ship state</a></p></details>')
 
 
 def value(st, key):
-    """One ship value in running text, from wos.json with its class and status; an unknown reads OPEN."""
+    """One ship value in running text, from wos.json with its class and status; an unknown reads "not decided yet"."""
     i = st['items'][key]
     if i.get('text') is None:
-        return '<span class="wos-val" title="Not known yet">OPEN</span>'
+        return '<span class="wos-val" title="Not known yet">not decided yet</span>'
     unit = DISPLAY_UNIT.get(i['unit'], i['unit'])
     return (f'<span class="wos-val" title="{CLASS_NAMES[i["class"]]} · {esc(i["canon_status"])}">{esc(i["text"])}'
             f'{" " + esc(unit) if unit else ""}</span>')
@@ -449,16 +450,16 @@ def sims_cards(prefix):
 
 # The journey (TODO FX-E1): one guided path through existing pages, from the fusion burn to first ignition. It is a guidance strip
 # under the section row (docs/WOS.md section 6), never a navigation of its own: every step is a page of the Simulations module.
-JOURNEY = [
-    ('engineering/fusion-ignition/', 'Fusion drive', 'how a fusion burn becomes thrust'),
-    ('engineering/fusion/', 'Energy budget', 'where the energy of the burn goes'),
-    ('engineering/fiji-drive/', 'The Fiji Drive', 'four engines turn the burn into a push'),
-    ('engineering/fortress/', 'Spacecraft', 'what a harder push asks of the ship'),
-    ('engineering/human-g/', 'Human limits', 'the whole envelope, and the working week'),
-    ('engineering/burn/', 'The Burn Stack', 'feel a hard burn, then change the body'),
-    ('engineering/flight/', 'High-G flight', 'fly the ship with the body you built'),
-    ('engineering/first-ignition/', 'First Ignition', 'light the drive, and try to stop it when it will not shut down'),
-]
+JOURNEY = [(f'engineering/{slug}/', SIM_NAME[slug], line) for slug, line in (
+    ('fusion-ignition', 'how a fusion burn becomes thrust'),
+    ('fusion', 'where the energy of the burn goes'),
+    ('fiji-drive', 'four engines turn the burn into a push'),
+    ('fortress', 'what a harder push asks of the ship'),
+    ('human-g', 'the whole envelope, and the working week'),
+    ('burn', 'feel a hard burn, then change the body'),
+    ('flight', 'fly the ship with the body you built'),
+    ('first-ignition', 'light the drive, and try to stop it when it will not shut down'),
+)]
 
 
 def journey(prefix, rel):
@@ -497,8 +498,8 @@ def section_row(prefix, where, rel):
         if not (module.get('areas') and _root(t['href']) == area['href'] and '#' not in t['href']):
             tabs.append(_tab(prefix, t, t is where['sub'] and not (module.get('areas') and _is_page(area['href'], rel))))
     more = lambda side: (f'<button type="button" class="wos-sub-more" data-side="{side}" hidden tabindex="-1" '
-                            f'aria-label="More {module["label"]} sections">{icon("arrow")}</button>')
-    label = f'{module["label"]} sections'
+                            f'aria-label="More {esc(module["label"])} sections">{icon("arrow")}</button>')
+    label = f'{esc(module["label"])} sections'
     return f'<div class="wos-subw">{more("l")}<nav class="wos-sub" aria-label="{label}">{"".join(tabs)}</nav>{more("r")}</div>'
 
 
@@ -513,8 +514,9 @@ def sections_sheet(prefix, where, rel):
         head = (f'<p class="wos-sheet-h"><a href="{prefix}{a["href"]}"{" aria-current=page" if _is_page(a["href"], rel) else ""}>{esc(a["label"])}</a></p>'
                 if module.get('areas') else '')
         groups.append(f'{head}<ul class="wos-secl">{links}</ul>')
-    return (f'<details class="wos-secs"><summary aria-label="{module["label"]} sections" title="{module["label"]} sections">{icon("sections")}</summary>'
-            f'<div class="wos-sheet" role="group" aria-label="{module["label"]} sections">{"".join(groups)}</div></details>')
+    label = f'{esc(module["label"])} sections'
+    return (f'<details class="wos-secs"><summary aria-label="{label}" title="{label}">{icon("sections")}</summary>'
+            f'<div class="wos-sheet" role="group" aria-label="{label}">{"".join(groups)}</div></details>')
 
 
 def _shortcut(prefix, target, label):
@@ -530,7 +532,7 @@ def bar(prefix, rel, page_title='', app=False):
     nav = []
     for m in MODULES:
         cur = ' aria-current="page"' if module and m['id'] == module['id'] else ''
-        nav.append(f'<a href="{prefix}{m["href"]}"{cur}>{icon(m["icon"])}<span>{m["label"]}</span></a>')
+        nav.append(f'<a href="{prefix}{m["href"]}"{cur}>{icon(m["icon"])}<span>{esc(m["label"])}</span></a>')
     shortcuts = [(m, m['label']) for m in MODULES if m.get('key')] + [(a, a['label']) for a in SCIENCE_AREAS]
     keys = ' · '.join(_shortcut(prefix, m, label) for m, label in shortcuts)
     help_sheet = (f'<div class="wos-sheet wos-help" role="group" aria-label="Help">'
@@ -565,25 +567,29 @@ def bake(site, st, skip=('play/',)):
     baked, problems = [], []
     for page in sorted(site.rglob('*.html')):
         rel = page.relative_to(site).as_posix()
-        if any(rel.startswith(p) for p in skip) or '/vendor/' in rel:
+        if '/vendor/' in rel:
             continue
         text = page.read_text()
+        if any(rel.startswith(p) for p in skip):
+            page.write_text(site_frame.preview_tags(text, rel))
+            continue
         if '<!--wos:' not in text:
             continue
-        prefix = '../' * rel.count('/')
+        prefix = site_frame.prefix(rel)
         title = re.search(r'<title>(.*?)</title>', text, re.S)
         page_title = html.unescape(title.group(1)) if title else ''
         app = 'data-kind="app"' in text
         out = MARK.sub(lambda m: {'bar': lambda: bar(prefix, rel, page_title, app), 'state': lambda: state_table(st),
                                   'advisories': lambda: advisories_list(st, prefix), 'facts': lambda: facts(st, prefix),
                                   'sims': lambda: sims_cards(prefix), 'sims-count': lambda: str(len(SIMS)), 'thumb': lambda: _thumb_mark(prefix, m.group(2)),
-                                  'value': lambda: value(st, m.group(2).strip())}[m.group(1)](), text)
+                                  'value': lambda: value(st, m.group(2).strip()), 'sim': lambda: SIM_NAME[m.group(2).strip()],
+                                  'labels': site_frame.labels, 'news': lambda: site_frame.news_list(prefix), 'key': lambda: marks.key_line(prefix)}[m.group(1)](), text)
         if out.count('class="wos-bar"') != 1:
             problems.append(f'{rel}: {out.count(chr(60) + "header class=" + chr(34) + "wos-bar")} ship lines (one expected)')
         destinations = re.search(r'<nav class="wos-nav" aria-label="Destinations">(.*?)</nav>', out, re.S)
         if destinations and (destinations.group(1).count('<a ') != len(MODULES) or destinations.group(1).count('aria-current') != 1):
             problems.append(f'{rel}: the destinations bar needs {len(MODULES)} destinations with exactly one current')
-        page.write_text(out)
+        page.write_text(site_frame.preview_tags(out, rel))
         baked.append(rel)
     return baked, problems
 
@@ -602,6 +608,7 @@ def build(site, register=None):
     problems = validate(st, source_map)
     size = write(site, st)
     pages, bake_problems = bake(site, st)
+    site_frame.write_site_files(site, pages)
     return {'entry': 'wos.json', 'bytes': size, 'pages': len(pages), 'problems': problems + bake_problems}
 
 

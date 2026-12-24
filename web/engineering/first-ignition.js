@@ -1,9 +1,7 @@
-// First Ignition, played from couch 4 (engineering/first-ignition/, tools/story_first_ignition.py). A CANDIDATE scenario: the plant is the
-// Concept D runaway of lab/studies/first-ignition-d (each lattice held at saturation, power at canon exhaust velocity, F = 2P/ve), the
-// heat is its hot loop (sigma T^4 on the radiator area left), the crew is the working week of week-model.js on the body the visitor built
-// in The Burn (localStorage wf-burnstack). Timing of the event and of people is PROTOTYPE (first_ignition.json "play").
+// First Ignition, played from couch 4 (engineering/first-ignition/, tools/story_first_ignition.py). A CANDIDATE scenario on the ship as
+// published: the hub common-mode runaway of lab/studies/first-ignition-d/ship.py (each lattice held at saturation at constant exhaust
+// velocity, F = 2P/ve), heat as sigma T^4 on the radiator area left. Timing of the event and of people is PROTOTYPE (first_ignition.json "play").
 import { init } from './human-model.js';
-import { initWeek, newWeek, advance as weekStep, verdicts } from './week-model.js';
 import { couchParts, panoTurn, couchEye, archGroup, stationFov } from './couch-scene.js';
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -14,16 +12,12 @@ const PANO = '../couch_pano.webp', PLAY = 'first_ignition.json', HUMAN = '../hum
 let THREE, renderer, D, H, S;
 const ui = { warp: 1, paused: false, sim: null, sig: '', last: 0, drawn: 0 };
 
-// ---------------------------------------------------------------- the plant, the heat and the crew: one step function for page and check
+// ---------------------------------------------------------------- the plant and the heat: one step function for page and check
 const CREW = () => D.crew;
-function bodyFromJourney() {
-  try { const m = JSON.parse(localStorage.getItem('wf-burnstack') || '[]'); return H.week.bodies.stack.mods.every(x => m.includes(x)) ? 'stack' : 'natural'; } catch { return 'natural'; }
-}
 export function newSim(o = {}) {
-  const P = D.plant, body = o.body || bodyFromJourney();
+  const P = D.plant;
   return { t: 0, lit: o.exact ? 0 : null, exact: !!o.exact, m: P.departure_t * 1e3, v: 0, g: 0, T: 0, area: 1, k: [0, 0, 0, 0], B: [0, 0, 0, 0], on: [true, true, true, true],
-    body, limit: D.limits[body].operational, steady: D.limits[body].sustainable, wk: newWeek(body, 0, Math.ceil(D.play.max_days), H.week.dt_s), acc: 0, said: new Set(), log: [],
-    shutdown: null, diag: null, trip: null, tripped: [false, false], ended: null, v016: null, lastStop: null, peakG: 0, gStart: null };
+    said: new Set(), log: [], shutdown: null, diag: null, trip: null, tripped: [false, false], ended: null, v016: null, lastStop: null, peakG: 0, gStart: null };
 }
 function kOf(Z) {                                   // each live lattice's power, in units of rated
   const P = D.plant, L = D.play;
@@ -36,7 +30,6 @@ function kOf(Z) {                                   // each live lattice's power
 }
 const canStop = Z => D.plant.ve_m_s * Math.log(Z.m / (D.plant.dry_t * 1e3)) >= Z.v;
 const dvLeft = Z => D.plant.ve_m_s * Math.log(Z.m / (D.plant.dry_t * 1e3));
-const crewCan = Z => Z.g <= Z.limit + 1e-9 && Z.wk.conscious;
 
 function say(Z, who, text, level = '') {
   Z.log.push({ t: Z.t, who, text, level });
@@ -56,22 +49,18 @@ export function step(Z, h) {
   Z.g = F / Z.m / G0; Z.peakG = Math.max(Z.peakG, Z.g); if (Z.gStart == null && Z.g > 0 && (Z.exact || s >= L.activate_s)) Z.gStart = Z.g;
   const q = power * P.absorbed_W + P.other_hot_W; Z.T = P.hot_T_K * Math.pow(q / (P.hot_capacity_W * Z.area), 0.25);
   if (Z.T > L.cell_loss_above_K) Z.area = Math.max(0.05, Z.area - L.cell_loss_per_h * h / 3600);
-  Z.wk.g = Z.g; Z.acc += h; while (Z.acc >= Z.wk.dt && !Z.wk.done) { weekStep(Z.wk); Z.acc -= Z.wk.dt; }
   Z.t += h;
   const vc = Z.v / P.c_m_s;
-  if (Z.v016 == null && vc >= P.mission_v_c) { Z.v016 = Z.t; say(Z, 'seraph', `${P.mission_v_c} c. That was the mission speed, and we are still accelerating.`); }
-  const stoppable = canStop(Z); if (Z.lastStop === true && !stoppable) say(Z, 'seraph', 'We have passed the point where the tank can still stop us. From here, every hour of burn is a longer way home, or none.', 'alert');
+  if (Z.v016 == null && vc >= P.mission_v_c) { Z.v016 = Z.t; say(Z, 'navigator', `${P.mission_v_c} c. That is the mission speed. The drive should have stopped here, and we are still accelerating.`); }
+  const stoppable = canStop(Z); if (Z.lastStop === true && !stoppable) say(Z, 'navigator', 'We have passed the point where the tank can still stop us. From here, every hour of burn is a longer way home, or none.', 'alert');
   Z.lastStop = stoppable;
   script(Z, s);
   // the crew's own work: the diagnosis, then the walk to the hub deck
   if (Z.diag && !Z.diag.done) {
-    Z.diag.p += h / 3600 / L.diagnose_h * (crewCan(Z) && Z.g <= Z.steady ? 1 : 0.5);   // tired people think slower: half speed above the sustainable load
+    Z.diag.p += h / 3600 / L.diagnose_h;
     if (Z.diag.p >= 1) { Z.diag.done = true; diagnosed(Z); }
   }
-  if (Z.trip) {
-    if (!crewCan(Z)) { say(Z, 'laisa', `Rian, stop. At ${Z.g.toFixed(2)} G your body cannot do this work. Back to the couch.`, 'alert'); say(Z, 'rian', 'Coming back. I could not hold the ladder.'); Z.trip = null; }
-    else if ((Z.trip.p += h / 3600 / L.hub_trip_h) >= 1) pull(Z, Z.trip.pair);
-  }
+  if (Z.trip && (Z.trip.p += h / 3600 / L.hub_trip_h) >= 1) pull(Z, Z.trip.pair);
   if (Z.T >= P.ceiling_K) return end(Z, 'heat');
   if (Z.t >= L.max_days * DAY) return end(Z, 'time');
 }
@@ -79,67 +68,62 @@ export function step(Z, h) {
 function script(Z, s) {
   const P = D.plant, L = D.play, k = Z.k.find(v => v > 0) || 0;
   if (Z.exact) return;
-  if (s >= 0) once(Z, 'lit', 'keiko', 'Lattices conducting. Fields coming up on all four, N1 to N4 tracking together.');
-  if (s >= L.activate_s) once(Z, 'rated', 'lucian', `Rated power on four engines. ${(P.thrust_N / P.departure_t / 1e3 / G0).toFixed(2)} G, as planned.`);
-  if (s >= L.activate_s + 30) once(Z, 'track', 'seraph', 'Trajectory nominal. The corridor is empty out to the Kuiper belt.');
-  if (k > 1.05) once(Z, 'hot', 'keiko', `Lattice temperatures are up on all four engines. Fields at ${Math.round(Z.B.find(v => v > 0) || 0)} T and climbing.`);
+  if (s >= 0) once(Z, 'lit', 'lattice', 'Lattices conducting. Fields coming up on all four, N1 to N4 tracking together.');
+  if (s >= L.activate_s) once(Z, 'rated', 'drive', `Rated power on four engines. ${(P.thrust_N / P.departure_t / 1e3 / G0).toFixed(2)} G, as planned.`);
+  if (s >= L.activate_s + 30) once(Z, 'track', 'navigator', 'Trajectory nominal. The way ahead is empty.');
+  if (k > 1.05) once(Z, 'hot', 'lattice', `Lattice temperatures are up on all four engines. Fields at ${Math.round(Z.B.find(v => v > 0) || 0)} T and climbing.`);
   if (k > 1.06) once(Z, 'fc1', 'fc', 'All engines within limits.');
-  if (k > 1.25) once(Z, 'notplan', 'lucian', `That is not the plan. We are at ${k.toFixed(2)} times rated power and the supervisor calls it nominal.`, 'alert');
-  if (Z.T > 2750) once(Z, 'heat1', 'keiko', `Hot loop at ${Math.round(Z.T).toLocaleString('en')} K. The design point is ${Math.round(P.hot_T_K).toLocaleString('en')}.`, 'warn');
-  if (Z.T > 2750) once(Z, 'fc2', 'fc', 'Thermal within limits.');
-  if (Z.T > L.cell_loss_above_K) once(Z, 'cells', 'keiko', 'Radiator cells over 2,800 K. I am isolating them as they fail; every cell I lose makes the rest run hotter.', 'warn');
-  if (k > P.k_sat - 0.01) once(Z, 'sat', 'lucian', `All four lattices are at saturation, ${P.field_sat_T} T. They will hold there on their own. Nothing in the physics will bring them down.`);
-  if (Z.g > Z.steady) once(Z, 'steady', 'laisa', `${Z.g.toFixed(2)} G is more than these bodies can sustain day after day. Expect everything to take longer.`, 'warn');
-  if (Z.g > Z.limit) once(Z, 'limit', 'laisa', `${Z.g.toFixed(2)} G. With these bodies nobody can work out of the couch any more. The hub deck is out of reach.`, 'alert');
-  if (Z.area < 0.9) once(Z, 'area90', 'keiko', 'Ten per cent of the radiator isolated.', 'warn');
-  const day = Math.floor(Z.t / DAY);
-  if (day >= 1 && Z.wk.rows.length >= day) {
-    const r = Z.wk.rows[day - 1];
-    once(Z, 'day' + day, 'laisa', `Day ${day}. ${r.operational ? 'Everyone did their watch' : 'Not everyone could do their watch'}; sleep ${r.sleep_restorative ? 'restores' : 'does not restore'} the strain.` + (r.harm_h > 0 ? ` ${r.harm_h.toFixed(1)} hours in the harm range.` : ''), r.operational && r.sleep_restorative ? '' : 'warn');
-  }
+  if (k > 1.25) once(Z, 'notplan', 'drive', `That is not the plan. We are at ${k.toFixed(2)} times rated power and the supervisor calls it nominal.`, 'alert');
+  if (Z.T > L.heat_warn_K) once(Z, 'heat1', 'lattice', `Hot loop at ${Math.round(Z.T).toLocaleString('en')} K. The design point is ${Math.round(P.hot_T_K).toLocaleString('en')}.`, 'warn');
+  if (Z.T > L.heat_warn_K) once(Z, 'fc2', 'fc', 'Thermal within limits.');
+  if (Z.T > L.cell_loss_above_K) once(Z, 'cells', 'lattice', `Radiator cells over ${L.cell_loss_above_K.toLocaleString('en')} K. I am isolating them as they fail; every cell I lose makes the rest run hotter.`, 'warn');
+  if (k > P.k_sat - 0.01) once(Z, 'sat', 'drive', `All four lattices are at saturation, ${P.field_sat_T} T. They will hold there on their own. Nothing in the physics will bring them down.`);
+  if (s >= DAY) once(Z, 'load', 'physician', `${Z.g.toFixed(2)} G. Everyone can walk, sleep and work at this load. The load is not the danger here. The clock is.`);
+  if (Z.area < 0.9) once(Z, 'area90', 'lattice', 'Ten per cent of the radiator isolated.', 'warn');
+  if (Z.area < 0.7) once(Z, 'area70', 'lattice', 'Thirty per cent of the radiator isolated. The rest is getting hotter faster.', 'alert');
+  const week = Math.floor(Z.t / DAY / 7);
+  if (week >= 1) once(Z, 'week' + week, 'navigator', `Day ${week * 7}. ${speed(Z.v, P)}, ${Z.g.toFixed(2)} G. The tank ${canStop(Z) ? 'can still stop us' : 'can no longer stop us'}.`, canStop(Z) ? '' : 'warn');
 }
 
 // what the crew can do: the buttons of the page call act(); the check calls it from a plan
 export function act(Z, what, pair) {
   const L = D.play;
-  if (what === 'light' && Z.lit == null) { Z.lit = Z.t; say(Z, 'rian', 'Lighting the drive. Couches locked, everyone down.'); say(Z, 'fc', 'Ignition sequence. Lattice activation.'); }
+  if (what === 'light' && Z.lit == null) { Z.lit = Z.t; say(Z, 'commander', 'Lighting the drive. Couches locked, everyone down.'); say(Z, 'fc', 'Ignition sequence. Lattice activation.'); }
   else if (what === 'shutdown' && !Z.shutdown && Z.lit != null) {
-    Z.shutdown = { t: Z.t }; say(Z, 'rian', 'Flight computer, shut the drive down. All four.'); say(Z, 'fc', 'Shutdown command accepted. Shutdown complete.');
-    say(Z, 'lucian', `It is not. We are still at ${Z.g.toFixed(2)} G. The dumps were never called.`, 'alert');
+    Z.shutdown = { t: Z.t }; say(Z, 'commander', 'Flight computer, shut the drive down. All four.'); say(Z, 'fc', 'Shutdown command accepted. Shutdown complete.');
+    say(Z, 'drive', `It is not. We are still at ${Z.g.toFixed(2)} G. The dumps were never called.`, 'alert');
   } else if (what === 'diagnose' && Z.shutdown && !Z.diag) {
-    Z.diag = { t: Z.t, p: 0, done: false }; say(Z, 'rian', 'Keiko, Lucian: find out why it will not stop.');
-    say(Z, 'keiko', crewCan(Z) && Z.g <= Z.steady ? `On it. Give us about ${L.diagnose_h} hours.` : 'We will work from the couches. It will take twice as long at this load.');
+    Z.diag = { t: Z.t, p: 0, done: false }; say(Z, 'commander', 'Drive and lattice engineers: find out why it will not stop.');
+    say(Z, 'lattice', `On it. Give us about ${L.diagnose_h} hours.`);
   } else if (what === 'trip' && Z.diag && Z.diag.done && !Z.trip && !Z.tripped[pair]) {
-    if (!crewCan(Z)) { say(Z, 'laisa', `No. At ${Z.g.toFixed(2)} G nobody leaves a couch with these bodies.`, 'alert'); return; }
     const [a, b] = D.plant.pairs[pair]; Z.trip = { pair, t: Z.t, p: 0 };
-    say(Z, 'rian', `Going down to the hub deck for the ${a} line. ${a} trips, ${b} follows.`); say(Z, 'laisa', `Your heart rate is on my screen, Rian. Take the ladder slowly.`);
+    say(Z, 'commander', `Send the drive engineer down to the hub deck for the ${a} line. ${a} trips, ${b} follows.`);
   } else if (what === 'force' && !Z.tripped[pair]) pull(Z, pair, true);
 }
 function diagnosed(Z) {
-  say(Z, 'keiko', 'Found it. Every engine\'s trip limits are referenced to the set point and clock the hub sends, and the hub has drifted with its own temperature. Against that reference, 1.67 times rated reads as on plan.', 'alert');
-  say(Z, 'lucian', 'The dumps are healthy; nothing calls them. The shutdown went through the same reference. But the manual trip lines on the hub deck go straight to the gates, no software in between.');
-  say(Z, 'rian', 'Then someone pulls them by hand. Two lines, one per pair.');
+  say(Z, 'lattice', `Found it. Every engine's trip limits are referenced to the set point and clock the hub sends, and the hub has drifted with its own temperature. Against that reference, ${D.plant.k_sat.toFixed(2)} times rated reads as on plan.`, 'alert');
+  say(Z, 'drive', 'The dumps are healthy; nothing calls them. The shutdown went through the same reference. But the manual trip lines on the hub deck go straight to the gates, no software in between.');
+  say(Z, 'commander', 'Then someone pulls them by hand. Two lines, one per pair.');
 }
 function pull(Z, pair, quiet) {
   const [a, b] = D.plant.pairs[pair], ia = +a.slice(1) - 1, ib = +b.slice(1) - 1;
   Z.on[ia] = Z.on[ib] = false; Z.tripped[pair] = true; Z.trip = null;
-  if (!quiet) { say(Z, 'rian', `${a} line pulled.`); say(Z, 'fc', `${a} tripped. ${b} tripped by partner link, ${D.plant.partner_lag_s.toFixed(2)} s.`); }
-  if (Z.tripped[0] && Z.tripped[1]) { if (!quiet) say(Z, 'seraph', 'All four engines dark. Thrust zero.'); end(Z, 'stopped'); }
-  else if (!quiet) say(Z, 'seraph', 'Thrust halved. Two engines still at saturation.');
+  if (!quiet) { say(Z, 'drive', `${a} line pulled.`); say(Z, 'fc', `${a} tripped. ${b} tripped by partner link, ${D.plant.partner_lag_s.toFixed(2)} s.`); }
+  if (Z.tripped[0] && Z.tripped[1]) { if (!quiet) say(Z, 'navigator', 'All four engines dark. Thrust zero.'); end(Z, 'stopped'); }
+  else if (!quiet) say(Z, 'navigator', 'Thrust halved. Two engines still at saturation.');
 }
 function end(Z, why) {
   if (Z.ended) return;
   if (why === 'stopped') { Z.g = 0; Z.k = [0, 0, 0, 0]; Z.B = [0, 0, 0, 0]; }
   const P = D.plant, dv = dvLeft(Z);
   Z.ended = { why, day: Z.t / DAY, v_c: Z.v / P.c_m_s, propellant_t: Z.m / 1e3 - P.dry_t, dv_left_c: dv / P.c_m_s, can_stop: dv >= Z.v,
-    return_c: Math.max(0, dv - Z.v) / P.c_m_s, g_peak: Z.peakG, g_start: Z.gStart, T_K: Z.T, area: Z.area, days_to_0016c: Z.v016 == null ? null : Z.v016 / DAY,
-    crew: Z.wk.rows.length ? verdicts(Z.wk) : null, body: Z.body };
+    return_c: Math.max(0, dv - Z.v) / P.c_m_s, g_peak: Z.peakG, g_start: Z.gStart, T_K: Z.T, area: Z.area, days_to_0016c: Z.v016 == null ? null : Z.v016 / DAY };
   const e = Z.ended;
-  say(Z, 'inez', `For the record: ${why === 'stopped' ? 'drive stopped' : why === 'empty' ? 'the tank ran dry' : why === 'heat' ? 'the hot loop reached its ceiling' : 'the record closes'} on day ${e.day.toFixed(1)}, at ${e.v_c.toFixed(4)} c. ` +
+  say(Z, 'record', `For the record: ${why === 'stopped' ? 'drive stopped' : why === 'empty' ? 'the tank ran dry' : why === 'heat' ? 'the hot loop reached its ceiling' : 'the record closes'} on day ${e.day.toFixed(1)}, at ${e.v_c.toFixed(4)} c. ` +
     (e.can_stop ? `The tank can still stop us and bring us home at ${e.return_c.toFixed(4)} c.` : 'The tank cannot stop us.'), e.can_stop ? '' : 'alert');
 }
 
-// a whole run without the page, for the check and for a visitor's "what if" (plan: {exact, body, light_s, shutdown_day, trips: [[day, pair]], force: [[day, pair]]})
+// a whole run without the page, for the check and for a visitor's "what if" (plan: {exact, light_s, shutdown_day, trips: [[day, pair]], force: [[day, pair]]})
 export function run(plan = {}) {
   const Z = newSim(plan), h = plan.h || 20; let i = 0;
   if (!plan.exact) act(Z, 'light');
@@ -216,10 +200,10 @@ function drawScreen(Z) {
     c.font = '20px ui-monospace, monospace'; c.fillStyle = col; c.fillText(Z.on[i] ? `${k.toFixed(2)}×` : 'TRIP', x + 14, 432); c.fillText(`${Math.round(Z.B[i])} T`, x + 14, 458);
   }
   // the ship: acceleration, speed, heat, propellant
-  const x0 = 540; c.font = '600 84px ui-monospace, monospace'; c.fillStyle = Z.g > Z.limit ? bad : ink; c.fillText(Z.g.toFixed(2), x0, 150);
+  const x0 = 540; c.font = '600 84px ui-monospace, monospace'; c.fillStyle = ink; c.fillText(Z.g.toFixed(2), x0, 150);
   c.font = '600 28px ui-monospace, monospace'; c.fillStyle = dim; c.fillText('G', x0 + 214, 150);
   const rows = [['SPEED', speed(Z.v, P), Z.v / P.c_m_s >= P.mission_v_c ? warn : ink],
-    ['HOT LOOP', `${Math.round(Z.T).toLocaleString('en')} K`, Z.T > P.ceiling_K - 100 ? bad : Z.T > 2750 ? warn : ink],
+    ['HOT LOOP', `${Math.round(Z.T).toLocaleString('en')} K`, Z.T > P.ceiling_K - 100 ? bad : Z.T > D.play.heat_warn_K ? warn : ink],
     ['RADIATOR', `${(Z.area * 100).toFixed(1)} %`, Z.area < 0.95 ? warn : ink],
     ['PROPELLANT', `${Math.max(0, Z.m / 1e3 - P.dry_t).toLocaleString('en', { maximumFractionDigits: 0 })} t`, ink],
     ['CAN STOP', canStop(Z) ? 'YES' : 'NO', canStop(Z) ? ok : bad]];
@@ -245,7 +229,7 @@ function actions(Z) {
     const noticed = Z.said.has('notplan');
     if (noticed && !Z.shutdown) out.push(['shutdown', 'Order the shutdown', '']);
     if (Z.shutdown && !Z.diag) out.push(['diagnose', 'Find out why it did not stop', '']);
-    if (Z.diag && Z.diag.done) D.plant.pairs.forEach((p, i) => { if (!Z.tripped[i]) out.push([`trip${i}`, Z.trip && Z.trip.pair === i ? `On the way to the ${p[0]} line (${Math.round(Z.trip.p * 100)} %)` : `Send Rian to pull the ${p[0]} line`, Z.trip || !crewCan(Z) ? 'off' : '']); });
+    if (Z.diag && Z.diag.done) D.plant.pairs.forEach((p, i) => { if (!Z.tripped[i]) out.push([`trip${i}`, Z.trip && Z.trip.pair === i ? `On the way to the ${p[0]} line (${Math.round(Z.trip.p * 100)} %)` : `Pull the ${p[0]} line`, Z.trip ? 'off' : '']); });
   }
   return out;
 }
@@ -255,14 +239,10 @@ function render(Z) {
     ui.sig = sig; $('#ig-actions').innerHTML = list.map(([v, l, st], i) => `<button class="${i && v !== 'again' ? 'secondary' : ''}" value="${v}"${st === 'off' ? ' disabled' : ''}>${esc(l)}</button>`).join(' ');
     $$('#ig-actions button').forEach(b => { b.onclick = () => press(b.value); });
   }
-  const body = Z.body === 'stack' ? 'Burn Stack (all seven Burnmods)' : 'natural body', diag = Z.diag ? (Z.diag.done ? 'found' : `${Math.round(Z.diag.p * 100)} %`) : '—';
+  const diag = Z.diag ? (Z.diag.done ? 'found' : `${Math.round(Z.diag.p * 100)} %`) : '—';
   $('#ig-status').innerHTML = `<dl><div><dt>Acceleration</dt><dd>${Z.g.toFixed(2)} G</dd></div><div><dt>Speed</dt><dd>${speed(Z.v, P)}</dd></div>
     <div><dt>Hot loop</dt><dd>${Math.round(Z.T).toLocaleString('en')} K</dd></div><div><dt>Radiator left</dt><dd>${(Z.area * 100).toFixed(1)} %</dd></div>
-    <div><dt>Can still stop</dt><dd class="${canStop(Z) ? 'ok' : 'bad'}">${canStop(Z) ? 'yes' : 'no'}</dd></div><div><dt>Diagnosis</dt><dd>${diag}</dd></div></dl>
-    <p class="meta">Crew: ${body}, can work out of the couch to ${Z.limit.toFixed(2)} G <span class="cls ${crewCan(Z) ? 'ok' : 'bad'}">${crewCan(Z) ? 'CAN WORK' : 'COUCH ONLY'}</span>
-    <button class="linkish" id="ig-body">Fly with the ${Z.body === 'stack' ? 'natural body' : 'Burn Stack'}</button></p>`;
-  $('#ig-body').onclick = () => { if (Z.lit == null || Z.ended) restart(Z.body === 'stack' ? 'natural' : 'stack'); };
-  $('#ig-body').disabled = Z.lit != null && !Z.ended;
+    <div><dt>Can still stop</dt><dd class="${canStop(Z) ? 'ok' : 'bad'}">${canStop(Z) ? 'yes' : 'no'}</dd></div><div><dt>Diagnosis</dt><dd>${diag}</dd></div></dl>`;
   if (Z.log.length !== ui.drawn) {
     const C = CREW(); $('#ig-log').innerHTML = Z.log.slice(-40).map(e => `<li class="${e.level}"><span class="t">${clock(e.t).slice(3)}</span> <b>${esc(C[e.who].name)}</b> ${esc(e.text)}</li>`).join('');
     ui.drawn = Z.log.length; const l = $('#ig-log'); l.scrollTop = l.scrollHeight;
@@ -274,24 +254,23 @@ function render(Z) {
 function outcome(Z) {
   const e = Z.ended, st = D.study, el = $('#ig-outcome'); el.dataset.done = '1';
   const head = { stopped: 'You stopped the drive', empty: 'The tank ran dry', heat: 'The radiators gave out first', time: 'The record closes' }[e.why];
-  const crew = e.crew ? `The crew ended as <b>${esc(e.crew.verdict)}</b>${e.crew.why.length ? ` (${esc(e.crew.why.join(', '))})` : ''} on the ${e.body === 'stack' ? 'Burn Stack' : 'natural body'}.` : '';
   el.innerHTML = `<h2>${head} on day ${e.day.toFixed(1)}</h2>
   <dl class="ig-sum"><div><dt>Speed</dt><dd>${e.v_c.toFixed(4)} c</dd></div><div><dt>Peak load</dt><dd>${e.g_peak.toFixed(2)} G</dd></div>
   <div><dt>Propellant left</dt><dd>${Math.round(e.propellant_t).toLocaleString('en')} t</dd></div><div><dt>Can stop</dt><dd>${e.can_stop ? 'yes' : 'no'}</dd></div>
   <div><dt>Home at</dt><dd>${e.can_stop ? e.return_c.toFixed(4) + ' c' : '—'}</dd></div><div><dt>Radiator left</dt><dd>${(e.area * 100).toFixed(1)} %</dd></div></dl>
-  <p>${crew} ${e.can_stop ? 'The ship can still turn, stop and come home on what is left in the tank.' : `Past day ${st.latest_stop_day.toFixed(1)} the tank cannot stop the ship any more: what is left only bends the way out.`}</p>
-  <p>In the story the burn lasted ${st.canon_days} days, to ${st.canon_cut_v_c} c, and the ship could still come home at ${st.canon_return_c.toFixed(3)} c. ${esc(D.common_mode.lesson[0].toUpperCase() + D.common_mode.lesson.slice(1))}.</p>
-  <p class="meta"><span class="cls CANDIDATE">CANDIDATE</span> a candidate engineering account of First Ignition, not canon and not a forecast.</p>
+  <p>${e.can_stop ? 'The ship can still turn, stop and come home on what is left in the tank.' : `After about day ${st.latest_stop_day.toFixed(0)} the tank cannot stop the ship any more: what is left only bends the way out.`}</p>
+  <p>Each engine of the ship keeps its own trip reference for this reason: the hub can order a shutdown, but it cannot tell four engines at once that all is well.</p>
+  <p class="meta"><span class="cls CANDIDATE">CANDIDATE</span> a what-if on the ship's published numbers, not part of the official design and not a forecast.</p>
   <p><button value="again" class="secondary">Fly it again</button> <a href="${ALL}">All simulations</a></p>`;
   el.querySelector('button').onclick = () => press('again');
 }
 function press(v) {
   const Z = ui.sim;
-  if (v === 'again') return restart(Z.body);
+  if (v === 'again') return restart();
   if (v.startsWith('trip')) return act(Z, 'trip', +v.slice(4));
   act(Z, v); if (v === 'light') setWarp(1);
 }
-function restart(body) { ui.sim = newSim({ body }); ui.sig = ''; ui.drawn = -1; const o = $('#ig-outcome'); o.innerHTML = ''; delete o.dataset.done; setWarp(1); }
+function restart() { ui.sim = newSim(); ui.sig = ''; ui.drawn = -1; const o = $('#ig-outcome'); o.innerHTML = ''; delete o.dataset.done; setWarp(1); }
 
 function resize() {
   const box = $('#ig-stage').getBoundingClientRect(); if (!renderer || !box.width) return;
@@ -305,7 +284,7 @@ function frame(now) {
   if (S) {
     const s = Z.lit == null ? -1 : Z.t - Z.lit, shake = Z.ended && Z.ended.why === 'stopped' ? 0 : s >= 0 && s < D.play.activate_s ? 0.004 : Z.g > 0 ? 0.0012 * Z.g : 0;
     S.camera.position.copy(S.eye).add(new THREE.Vector3((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake, 0));
-    S.warn.intensity = Z.shutdown && !Z.ended ? 6 * (0.5 + 0.5 * Math.sin(now / 250)) : Z.T > 2750 ? 3 : 0;
+    S.warn.intensity = Z.shutdown && !Z.ended ? 6 * (0.5 + 0.5 * Math.sin(now / 250)) : Z.T > D.play.heat_warn_K ? 3 : 0;
     if (now - (ui.scr || 0) > 100) { drawScreen(Z); ui.scr = now; }
     renderer.render(S.scene, S.camera);
   }
@@ -313,7 +292,7 @@ function frame(now) {
 }
 async function boot() {
   [D, H] = await Promise.all([fetch(PLAY).then(r => r.json()), fetch(HUMAN).then(r => r.json())]);
-  init(H); initWeek(H.week); ui.sim = newSim();
+  init(H); ui.sim = newSim();
   $$('#ig-warp button[value]').forEach(b => { b.onclick = () => setWarp(+b.value); });
   $('#ig-pause').onclick = e => { ui.paused = !ui.paused; e.target.setAttribute('aria-pressed', String(ui.paused)); e.target.textContent = ui.paused ? 'Resume' : 'Pause'; };
   try {

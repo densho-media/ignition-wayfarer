@@ -536,7 +536,7 @@ function paintHud(info) {
     ${mode === 'overload' ? `<div class="hrow"><span>Heat / radiators</span><b>assumed away</b><i>the real ratio is ${X(evaluate(BASE()).ratio)}</i></div>`
     : `<div class="hrow ${ex ? 'bad' : 'ok'}"><span>Heat / radiators</span><b>${X(o.ratio)}</b><i>${W(o.H)} for ${W(o.Q)}</i></div>
     <div class="bar"><i style="width:${Math.min(100, 100 * Math.log10(Math.max(o.ratio, 1)) / 5)}%"></i></div>`}
-    <div class="hrow ${info.hottest.T > 1700 ? 'bad' : ''}"><span>Hottest part</span><b>${Math.round(info.hottest.T).toLocaleString('en')} K</b><i>${esc(info.hottest.name)}</i></div>
+    <div class="hrow ${info.hottest.T > 1700 ? 'bad' : ''}"><span>Hottest part</span><b>${Math.round(info.hottest.T).toLocaleString('en')} K</b><i>${esc(info.hottest.name.replace(/^VTX_/, '').replaceAll('_', ' ').toLowerCase())}</i></div>
     <div class="hrow ${info.quenched ? 'bad' : ''}"><span>Coils</span><b>${info.quenched ? `${info.quenched} of 4 quenched` : (r.coldVis != null && u > r.coldVis ? 'lost their cold' : 'superconducting')}</b><i>${r.tq ? `${r.o.coil} life ${S(r.tq)}` : ''}</i></div>
     ${mode === 'meltdown' ? `<div class="hrow"><span>Driver power</span><b>assumed supplied</b><i>it needs ${W(evaluate(BASE()).driver_W)}</i></div>`
     : `<div class="hrow ${o.bank_ratio > 1 ? 'bad' : 'ok'}"><span>Driver power</span><b>${W(o.driver_W)}</b><i>${N(o.bank_ratio)}× the 50 MW bank</i></div>`}`;

@@ -99,8 +99,8 @@ func _ready() -> void:
 	cc.add_theme_constant_override("separation", 8)
 	cc.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	card.add_child(cc)
-	_style(card_head, 13, WfReviewGuide.C_NEXT)
-	_style(card_body, 15, WfReviewGuide.C_BODY)
+	_style(card_head, 15, WfReviewGuide.C_NEXT)
+	_style(card_body, 16, WfReviewGuide.C_BODY)
 	card_body.custom_minimum_size = Vector2(380, 0)
 	card_chips.add_theme_constant_override("h_separation", 14)
 	card_chips.add_theme_constant_override("v_separation", 8)
@@ -109,7 +109,7 @@ func _ready() -> void:
 	# Lesson card and toast share one stack at the bottom centre, just above the review guide's key bar: the keys are explained
 	# where the keys are shown, and the guide's step card (top left) and the scene's panels (top right) stay clear.
 	stack.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
-	stack.offset_bottom = -150
+	stack.offset_bottom = -200
 	stack.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	stack.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	stack.alignment = BoxContainer.ALIGNMENT_END
@@ -117,14 +117,14 @@ func _ready() -> void:
 	stack.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(stack)
 	stack.add_child(card)
-	_style(toast_label, 14, WfReviewGuide.C_EXPECT)
+	_style(toast_label, 16, WfReviewGuide.C_EXPECT)
 	toast_label.custom_minimum_size = Vector2(460, 0)
 	toast_box.add_theme_stylebox_override("panel", WfReviewGuide._box(Color(0.05, 0.05, 0.06, 0.92), Color("5F5E5A"), 8, 10))
 	toast_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	toast_box.add_child(toast_label)
 	stack.add_child(toast_box)
 	controls_button.focus_mode = Control.FOCUS_NONE
-	controls_button.add_theme_font_size_override("font_size", 13)
+	controls_button.add_theme_font_size_override("font_size", 15)
 	for st in ["normal", "hover", "pressed"]:
 		controls_button.add_theme_stylebox_override(st, WfReviewGuide._box(Color(0.05, 0.06, 0.08, 0.86) if st == "normal" else Color("2C2D31"),
 			WfReviewGuide.C_NEXT if st != "normal" else Color("3a4652"), 4, 6))
@@ -566,7 +566,7 @@ func _codex_step(d: int) -> void:
 	codex_pick = ids[(maxi(ids.find(codex_pick), 0) + d + ids.size()) % ids.size()]
 	_show()
 
-## Codex keys (modal, so plain keys): ↑/↓ choose, Confirm change, Insert add a key, Delete remove a key, Backspace suggested key,
+## Codex keys (modal, so plain keys): Up / Down choose, Confirm change, Insert add a key, Delete remove a key, Backspace suggested key,
 ## Tab this scene / all, H hold or toggle, Z text size, D stick dead zone, S stick sensitivity, Esc close. Every one is also a button.
 func _on_codex(e: InputEvent) -> void:
 	var k := _key(e)
@@ -807,7 +807,7 @@ func _show_codex() -> void:
 	scroll.custom_minimum_size.y = clampf(get_viewport().get_visible_rect().size.y - 480.0, 120.0, 420.0)
 	body.text = "Showing %s.   Saved in this browser%s.   Device: %s." % ["every context" if codex_all else "this experience",
 		"" if I.persistent() and I.storage_ok else " for this visit only", I.device]
-	_hint("↑ ↓", "choose")
+	_hint("Up / Down arrow", "choose")
 	_hint(I.label("ui.confirm"), "change", "next")
 	_hint("Insert", "add a key")
 	_hint("Delete", "remove a key")
@@ -891,7 +891,7 @@ func _codex_row(i: int) -> Control:
 	for st in ["normal", "hover", "pressed"]:
 		b.add_theme_stylebox_override(st, WfReviewGuide._box(Color("2C2D31") if sel or st != "normal" else Color("1E1F22"), WfReviewGuide.C_NEXT if sel else Color("333333"), 6, 6))
 	var lessons: Array = I.LESSONS.filter(func(l): return s.id in l.actions)
-	var mark := "•" if "ui" in s.ctx else ("✓" if lessons.any(func(l): return I.learned.has(l.id)) else ("○" if I.discovered.has(s.id) else "·"))
+	var mark := "•" if "ui" in s.ctx else ("+" if lessons.any(func(l): return I.learned.has(l.id)) else ("-" if I.discovered.has(s.id) else "·"))
 	var row := HBoxContainer.new()
 	row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	row.offset_left = 10
@@ -947,7 +947,7 @@ func _show_card() -> void:
 	var compact: bool = I.compact()
 	card_chips.visible = not compact
 	if card_done_t > 0.0:
-		card_head.text = ("LEARNED · %s" if compact else "✓  LEARNED · %s") % l.title      # the web font has no ✓ (P05)
+		card_head.text = "LEARNED · %s" % l.title
 		card_head.add_theme_color_override("font_color", WfReviewGuide.C_OK)
 		card_body.visible = false
 		card_chips.add_child(WfReviewGuide.chip(I.label("ui.codex"), "controls and settings" if I.device == "touch" else "change keys any time", "exit"))

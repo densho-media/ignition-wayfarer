@@ -14,6 +14,8 @@ var solar: WfSolarView = null
 var map: WfFlightMap = null
 var hud: Label = null
 var note: Label = null
+var keys: RichTextLabel = null
+var arrived := false
 var layer: CanvasLayer = null
 var marker: MeshInstance3D = null
 var cam_i := 0
@@ -69,6 +71,7 @@ func _ready() -> void:
 	marker.visible = false
 	add_child(marker)
 	_hud()
+	arrived = _in_mars_orbit()
 	solar.refresh()
 	aim("MARS")
 	WfInput.context = "helm"
@@ -77,7 +80,7 @@ func _ready() -> void:
 	WfWebPage.scene("helm")
 	WfSession.enter("helm", ship, func(): return null)
 	say(WfSession.arrival_line() if not WfSession.arrived_from.is_empty() else
-		"At the helm. %s burns toward Mars; Warp + runs the mission clock faster." % ("The plan" if model.mode == "PLAN" else "Guidance"))
+		"You are at the helm, in orbit around Earth. The ship flies itself to Mars. Press %s to speed up time." % _key("helm.warp_up"))
 	print("WF_HELM ready")
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--shots="):
@@ -109,38 +112,83 @@ func _hide_station(n: Node) -> void:
 		_hide_station(c)
 
 func _hud() -> void:
-	hud = Label.new()
-	hud.position = Vector2(12, 10)
-	hud.add_theme_font_size_override("font_size", 14)
-	hud.add_theme_color_override("font_color", Color(0.86, 0.93, 1.0))
-	hud.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
-	hud.add_theme_constant_override("outline_size", 4)
-	layer.add_child(hud)
-	note = Label.new()
-	note.add_theme_font_size_override("font_size", 14)
-	note.add_theme_color_override("font_color", Color(1.0, 0.92, 0.7))
-	note.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
-	note.add_theme_constant_override("outline_size", 4)
-	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	layer.add_child(note)
+	hud = _panel_label(Color(0.86, 0.93, 1.0))
+	note = _panel_label(Color(1.0, 0.92, 0.7))
+	keys = WfKeyText.label(15, Color(0.85, 0.9, 0.95))
+	keys.add_theme_stylebox_override("normal", WfKeyText.dark_panel())
+	layer.add_child(keys)
 	map = WfFlightMap.new()
 	map.setup(model)
 	layer.add_child(map)
 	_layout()
 	get_viewport().size_changed.connect(_layout)
 
+func _panel_label(color: Color) -> Label:
+	var l := Label.new()
+	l.add_theme_font_size_override("font_size", 14 if WfInput.compact() else 16)
+	l.add_theme_color_override("font_color", color)
+	l.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
+	l.add_theme_constant_override("outline_size", 4)
+	l.add_theme_stylebox_override("normal", WfKeyText.dark_panel())
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	layer.add_child(l)
+	return l
+
+const EDGE_PX := 12.0
+const PAGE_BUTTONS_PX := 48.0              # the page's Exit link and the Controls button stand in the bottom left corner
+
 func _layout() -> void:
 	var vs := get_viewport().get_visible_rect().size
-	hud.position = Vector2(12, 64.0 if OS.has_feature("web") else 10.0)   # below the web shell's Exit button
-	var side := clampf(minf(vs.x, vs.y) * 0.38, 120.0, 300.0) if vs.y >= 500.0 else 120.0
+	var compact: bool = WfInput.compact()
+	var left := EDGE_PX + (float(WfInput.touch.safe[0]) if compact else 0.0)
+	var wide := vs.x - left - EDGE_PX
+	hud.position = Vector2(left, WfInput.touch.text_top() if compact else EDGE_PX)
+	hud.custom_minimum_size.x = minf(wide, 420.0 if not compact else wide if WfInput.touch.narrow() else vs.x * 0.42)
+	hud.size = Vector2(hud.custom_minimum_size.x, 0)
+	var side := clampf(minf(vs.x, vs.y) * 0.34, 120.0, 300.0) if vs.y >= 500.0 else 120.0
 	map.size = Vector2(side, side)
-	map.position = Vector2(12, vs.y - side - 12)
-	note.position = Vector2(12, map.position.y - 52)
-	note.size = Vector2(minf(vs.x * 0.6, 520.0), 44)
+	map.position = Vector2(left, vs.y - side - (EDGE_PX if compact else PAGE_BUTTONS_PX))
+	keys.visible = not compact
+	keys.text = WfKeyText.rich(_keys_text(), "now")
+	keys.custom_minimum_size.x = minf(wide - side - EDGE_PX, 760.0)
+	keys.size = Vector2(keys.custom_minimum_size.x, 0)
+	_place_bottom_texts()
 
-func say(t: String) -> void:
+func _place_bottom_texts() -> void:
+	var vs := get_viewport().get_visible_rect().size
+	keys.size.y = 0.0
+	keys.position = Vector2(map.position.x + map.size.x + EDGE_PX, vs.y - PAGE_BUTTONS_PX - keys.get_combined_minimum_size().y)
+	note.visible = note.text != ""
+	var beside_map: bool = not WfInput.compact() or not WfInput.touch.narrow()
+	note.position.x = map.position.x + (map.size.x + EDGE_PX if beside_map else 0.0)
+	note.custom_minimum_size.x = clampf(_free_right_edge(vs) - note.position.x, 160.0, 620.0)
+	note.size = Vector2(note.custom_minimum_size.x, 0)
+	var bottom := keys.position.y - 8.0 if keys.visible else vs.y - EDGE_PX if beside_map else map.position.y - 8.0
+	note.position.y = bottom - note.get_combined_minimum_size().y
+
+## Where the touch buttons of the lower half begin (the window's edge without them).
+func _free_right_edge(vs: Vector2) -> float:
+	var x := vs.x - EDGE_PX
+	if WfInput.compact():
+		for b in WfInput.touch.buttons:
+			if (b["node"] as Control).position.y > vs.y * 0.5:
+				x = minf(x, (b["node"] as Control).position.x - EDGE_PX)
+	return x
+
+func _key(id: String) -> String:
+	return "[" + WfInput.label(id) + "]"
+
+func _keys_text() -> String:
+	return "%s %s faster / slower time · %s camera · %s map · %s inside · %s outside\n%s %s throttle · %s %s course · %s guidance · %s all keys" % [
+		_key("helm.warp_up"), _key("helm.warp_down"), _key("helm.camera"), _key("helm.map"), _key("helm.inside"), _key("helm.outside"),
+		_key("helm.throttle_up"), _key("helm.throttle_down"), _key("helm.yaw_left"), _key("helm.yaw_right"), _key("helm.guide"), _key("ui.codex")]
+
+const MESSAGE_SHOWN_S := 8.0
+const ARRIVAL_SHOWN_S := 20.0
+
+func say(t: String, shown_s := MESSAGE_SHOWN_S) -> void:
 	message = t
-	message_t = 8.0
+	message_t = shown_s
 	print("WF_HELM ", t)
 
 func _process(dt: float) -> void:
@@ -171,8 +219,25 @@ func _process(dt: float) -> void:
 		solar.override_sample = {}
 		marker.visible = false
 	message_t -= dt
-	note.text = message if message_t > 0.0 else ""
+	note.text = message.replace("[", "").replace("]", "") if message_t > 0.0 else ""
 	hud.text = hud_text()
+	hud.size.y = 0.0
+	_place_bottom_texts()
+	if not arrived and _in_mars_orbit():
+		_arrive()
+
+func _in_mars_orbit() -> bool:
+	return model.mode == "ORBIT" and model.dist_to("MARS") < 1e9
+
+## The arrival is a moment to see: time runs normally again and the view turns to the planet.
+func _arrive() -> void:
+	arrived = true
+	model.warp_i = 0
+	cam_i = 0
+	solar.refresh()
+	aim("MARS")
+	say("You have reached Mars. The flight took %d days and %.0f t of propellant. Press %s to look from outside." % [
+		roundi(model.met / 86400.0), model.propellant_kg() / 1000.0, _key("helm.outside")], ARRIVAL_SHOWN_S)
 
 func hud_text() -> String:
 	if test != null:
@@ -185,17 +250,17 @@ func hud_text() -> String:
 	var sp := sqrt(float(v[0]) * float(v[0]) + float(v[1]) * float(v[1]) + float(v[2]) * float(v[2]))
 	var on := model.off_nominal()
 	var lines := [
-		"T+%s · %s" % [WfFlightModel.met_text(model.met), model.phase_name()],
-		"Warp %sx%s · %s" % [WfFlightModel._num(model.warp()), " (held to %.0fx by this device)" % _eff_warp() if model.lag_ticks > 0 and _eff_warp() < model.warp() * 0.9 else "",
-			"PLAN burns" if model.mode == "PLAN" else ("GUIDANCE to the Mars arrival point" if model.mode == "GUIDE" else "engines safe")],
-		"Throttle %d %% · course %+.0f° / %+.0f° · thrust %s" % [roundi(model.throttle * 100.0), model.yaw_deg, model.pitch_deg,
-			"%d %%" % roundi(model.last_thrust * 100.0) if model.last_thrust > 0.0 else "off"],
-		"Speed vs Sun %.1f km/s · Mars %s · Earth %s" % [sp / 1000.0, WfSolarView.dist_text(model.dist_to("MARS")), WfSolarView.dist_text(model.dist_to("EARTH"))],
+		"%s · T+%s" % [model.phase_name(), WfFlightModel.met_text(model.met)],
+		"Time warp %s×%s · %s" % [WfFlightModel._num(model.warp()), " (this device reaches %.0f×)" % _eff_warp() if model.lag_ticks > 0 and _eff_warp() < model.warp() * 0.9 else "",
+			"following the flight plan" if model.mode == "PLAN" else ("guidance steers to Mars" if model.mode == "GUIDE" else "engines off")],
+		"Throttle %d %% · course %+.0f° / %+.0f° · engine %s" % [roundi(model.throttle * 100.0), model.yaw_deg, model.pitch_deg,
+			"%d %%" % roundi(model.last_thrust * 100.0) if model.thrusting() else "off"],
+		"Speed %.1f km/s around the Sun" % (sp / 1000.0),
+		"Mars %s · Earth %s" % [WfSolarView.dist_text(model.dist_to("MARS")), WfSolarView.dist_text(model.dist_to("EARTH"))],
 		"Propellant used %.1f t" % (model.propellant_kg() / 1000.0),
 	]
 	if model.deviated:
-		lines.append("Off the #88 plan by %s, %.1f m/s" % [WfSolarView.dist_text(on[0]) if on[0] >= 1e6 else "%.1f km" % (on[0] / 1000.0), on[1]])
-	lines.append("Crew time %s · %.0f fps" % [WfSession.clock_text(), fps])
+		lines.append("Off the planned path by %s, %.1f m/s" % [WfSolarView.dist_text(on[0]) if on[0] >= 1e6 else "%.1f km" % (on[0] / 1000.0), on[1]])
 	return "\n".join(lines)
 
 var _eff := 0.0
@@ -238,6 +303,7 @@ func _unhandled_input(e: InputEvent) -> void:
 		"helm.test": next_test()
 		"helm.reset":
 			model.reset()
+			arrived = false
 			test = null
 			say("New flight: back in the Earth parking orbit at the epoch.")
 		"helm.outside": go("exterior")
@@ -245,14 +311,22 @@ func _unhandled_input(e: InputEvent) -> void:
 		_: return
 	get_viewport().set_input_as_handled()
 
-## Put the camera on the far side of the ship from a body, a little above, so the body stands beyond the ship.
+const BODY_OFF_CENTRE_MAX := deg_to_rad(24.0)
+
+## Put the camera on the far side of the ship from a body, so the body stands beyond the ship and to its right, clear of the readings.
 func aim(body: String) -> void:
 	if solar == null or not solar.shown.has(body):
 		return
 	var d: Vector3 = solar.shown[body]["dir"]
+	var vs := get_viewport().get_visible_rect().size
+	var upright := vs.y > vs.x
+	var half_view := deg_to_rad(cam.fov * 0.5) if upright else atan(tan(deg_to_rad(cam.fov * 0.5)) * vs.x / vs.y)
+	var off_centre := minf(BODY_OFF_CENTRE_MAX, half_view * (0.3 if upright else 0.55))
 	var side := d.cross(Vector3.UP)
 	side = side.normalized() if side.length() > 0.1 else Vector3.FORWARD
-	var v: Vector3 = (-d * 0.75 + side * 0.6 + Vector3(0, 0.28, 0)).normalized()    # three-quarter view, the body beyond the ship
+	var beside := (side * (0.25 if upright else 1.0) + Vector3.UP * (1.0 if upright else 0.1))
+	beside = (beside - d * beside.dot(d)).normalized()
+	var v: Vector3 = -d * cos(off_centre) + beside * sin(off_centre)
 	pitch = asin(clampf(v.y, -1.0, 1.0))
 	yaw = atan2(v.z, v.x)
 
@@ -295,7 +369,7 @@ func touch_state() -> Dictionary:
 		return {}
 	var acts := [["helm.warp_up", "Warp +", "primary"], ["helm.warp_down", "Warp −", "nav"],
 		["helm.throttle_up", "Thr +", "game"], ["helm.throttle_down", "Thr −", "game"],
-		["helm.yaw_left", "Left", "game"], ["helm.yaw_right", "Right", "game"],
+		["helm.yaw_right", "Right", "game"], ["helm.yaw_left", "Left", "game"],
 		["helm.guide", "Plan" if model.mode == "GUIDE" else "Guide", "game"]]
 	var util := [["helm.camera", "Cam"], ["helm.map", "Map"], ["helm.outside", "Outside"], ["helm.inside", "Inside"]]
 	var menu := [["helm.pitch_up", "Course up"], ["helm.pitch_down", "Course down"],

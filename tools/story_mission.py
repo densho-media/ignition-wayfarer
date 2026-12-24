@@ -8,9 +8,12 @@ model download and no 3D runtime of its own. Nothing here is a production, canon
 """
 import json
 import shutil
+from pathlib import Path
 from html import escape as esc
 
 import shield_terms
+import story_fold
+from wos import SIM_NAME
 
 HEAD = '''
 <link rel="stylesheet" href="../ignition.css">
@@ -19,7 +22,10 @@ HEAD = '''
 
 REPO = 'https://github.com/densho-media/ignition-wayfarer/blob/main/'
 STAND = {'PHYSICS': ('KNOWN', 'physics'), 'SOURCE': ('RELEASED', 'released value'), 'CANDIDATE': ('CANDIDATE', 'candidate'),
-         'PROPOSED': ('ASSUMED', 'proposed Fiction Delta'), 'OPEN': ('OPEN', 'open'), 'ILLUSTRATIVE': ('PROTOTYPE', 'illustrative')}
+         'PROPOSED': ('PROPOSED', 'proposed'), 'OPEN': ('OPEN', 'open'), 'ILLUSTRATIVE': ('PROTOTYPE', 'illustrative')}
+
+
+SHIP_TODAY = Path(__file__).resolve().parents[1] / 'lab/studies/first-ignition-d/results/ship.json'
 
 
 def st(key):
@@ -84,6 +90,7 @@ def build(e, d, out_dir, revision, built, page):
     sc = {x['id']: x for x in d['scenarios']}
     ref, rat, h, dr = sc['ref']['summary'], sc['rating']['summary'], d['headline'], d['drive']
     S, A = d['sources'], d['assumptions']
+    today_t = json.loads(SHIP_TODAY.read_text())['plant']['departure_t']
     lab = f'../{e["kind_dir"]}/{e["folder"].name}/'
     buttons = ''.join(f'<button type="button" data-scn="{x["id"]}" aria-pressed="{str(x["id"] == "ref").lower()}"'
                       f'{" class=stress" if x["profile"] != "CAP" else ""} title="{esc(x["line"])}">{esc(x["title"])}</button>' for x in d['scenarios'])
@@ -93,7 +100,7 @@ def build(e, d, out_dir, revision, built, page):
         rows += (f'<tr><th scope="row">{esc(x["title"])}</th><td class="num">{num(s["accelerate"]["days"], 1)} d</td>'
                  f'<td class="num">{num(s["coast"]["days"], 0)} d</td><td class="num">{num(s["brake"]["days"], 1)} d</td>'
                  f'<td class="num">{num(s["trip_days"], 1)} d</td><td class="num">{num(s["distance_AU"], 1)} AU</td>'
-                 f'<td class="num">{num(s["max_thrust_MN"], 2)} MN</td><td class="num">{s["accelerate"]["a_start_g"]:.3f} → {s["max_accel_g"]:.3f} g</td>'
+                 f'<td class="num">{num(s["max_thrust_MN"], 2)} MN</td><td class="num">{s["accelerate"]["a_start_g"]:.3f} → {s["max_accel_g"]:.3f} G</td>'
                  f'<td class="num">{num(s["propellant_t"], 0)} t</td><td class="num">{num(s["end_t"], 0)} t</td>'
                  f'<td>{"yes" if s["within_verified_rating"] else "<b>no</b>"}</td></tr>')
     labels = d['exposure_labels']
@@ -111,13 +118,11 @@ def build(e, d, out_dir, revision, built, page):
     sources = ''.join(f'<tr><td><code>{esc(k)}</code></td><td>{esc(str(v["value"]))}</td><td>{esc(v["why"])}</td></tr>' for k, v in S.items())
     mb = d['model_base']
     cmp = d.get('dpa1_comparison', {})
-    body = f'''<header><p class="eyebrow">Simulations · mission · candidate</p><h1>The 0.016 c leg: accelerate, flip, brake</h1>
-<p class="lead">Wayfarer speeds up bow first, turns end over end with its engines off, and brakes engine first, so after the flip its four engines lead
-into the dust. This replay runs one leg from rest to 0.016 c and back to rest on a single clock. Speed, mass, thrust, engine-end pose, EYE turrets,
-stern Dust Lance and the dust count all follow that clock.</p>
-<p>{st("CANDIDATE")} The replay draws the DPA candidate made before the reconciled ship: no Stern Shield or Engine Armour, earlier turret poses.
- <a href="#films">The film</a> flies the current ship; the current model is in <a href="../../viewer/">Explore Ship</a> and its protection on <a href="../protection/">Dust protection</a> · {st("SOURCE")} 21.77 MN verified structural rating ·
- {st("OPEN")} protective plume effectiveness · <a href="{lab}">the study behind this page</a> · <a href="../../viewer/#eng=N1">the engines in 3D</a></p></header>
+    body = f'''<header><p class="eyebrow">Simulation · mission</p><h1>{SIM_NAME["mission"]}</h1>
+<p class="lead">Wayfarer speeds up bow first, turns end over end with its engines off, and brakes engine first. Fly one leg from rest to 0.016 c
+({0.016 * 299792.458:,.0f} km/s) and back to rest.</p>
+<p class="meta">The replay flies an earlier, heavier version of the ship: {num(dr["departure_t"])} t at departure instead of today's {today_t:,.0f} t, and without the
+ Stern Shield. <a href="#films">The film</a> and <a href="../../viewer/">Explore Ship</a> show today's ship.</p></header>
 <section class="ign mr" id="mr" aria-label="Mission replay">
   <p class="presets mr-scn" role="group" aria-label="Scenario">{buttons}</p>
   <p class="meta mr-line" id="mr-line"></p>
@@ -135,8 +140,8 @@ stern Dust Lance and the dust count all follow that clock.</p>
     <span class="clock" id="clock"></span>
   </div>
   <ol class="mr-phases" id="phases" aria-label="Phases"></ol>
-  <p class="presets mr-opts" role="group" aria-label="Display"><label><input type="checkbox" id="fd"> Draw the proposed Fiction Delta FD-DPA-P
-    (charged residue turned aside by the wide plume; effectiveness OPEN, never counted)</label></p>
+  <p class="presets mr-opts" role="group" aria-label="Display"><label><input type="checkbox" id="fd"> Draw a fictional idea: the wide plume turns charged
+    dust aside (never counted in the numbers)</label></p>
 </section>
 {films(e, out_dir)}
 <section id="numbers"><h2>The leg in numbers</h2>
@@ -144,8 +149,8 @@ stern Dust Lance and the dust count all follow that clock.</p>
 {2.718281828 ** (0.016 * 299792458 / dr["ve_m_s"]):.4f}. That costs {num(ref["accelerate"]["propellant_t"])} t to speed up from {num(dr["departure_t"])} t and
 {num(ref["brake"]["propellant_t"])} t to stop with the wide plume, about 6 % more than the narrow plume needs. {st("SOURCE")} The reference scenarios hold
 thrust at the verified {num(dr["cap_MN"], 2)} MN, so the engines run at {100 * dr["cap_power_share"]:.0f} % power and the burns take {num(ref["accelerate"]["days"], 1)} and
-{num(ref["brake"]["days"], 1)} days. Acceleration rises from {ref["accelerate"]["a_start_g"]:.3f} g to {ref["max_accel_g"]:.3f} g as propellant is used, never above
-the 0.25 g sizing. The drive's own 0.25 g rating needs {num(rat["max_thrust_MN"], 1)} MN at departure. The structure is verified only to 21.77 MN, so that
+{num(ref["brake"]["days"], 1)} days. Acceleration rises from {ref["accelerate"]["a_start_g"]:.3f} G to {ref["max_accel_g"]:.3f} G as propellant is used, never above
+the 0.25 G sizing. The drive's own 0.25 G rating needs {num(rat["max_thrust_MN"], 1)} MN at departure. The structure is verified only to 21.77 MN, so that
 scenario runs only as a labelled comparison.</p>
 <div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Scenario</th><th scope="col">Accelerate</th><th scope="col">Coast</th><th scope="col">Brake</th>
 <th scope="col">Trip</th><th scope="col">Distance</th><th scope="col">Peak thrust</th><th scope="col">Acceleration</th><th scope="col">Propellant</th>
@@ -156,7 +161,7 @@ The table shows propellant closing for one modeled leg, not that the ship surviv
 above the dry mass. That is a single-leg figure, not a reserve.</p>
 <details><summary>Compared with DPA-1</summary><p>{esc(cmp.get("note", ""))} DPA-1 had {num(cmp.get("accelerate_days", 0), 1)} and
 {num(cmp.get("brake_days_wide", 0), 1)} days. DPA-3 sized the turret arm at the braking start ({cmp.get("brake_start_g_wide", 0):.3f} g); at the verified rating it is
-{ref["brake"]["a_start_g"]:.3f} g, so those loads are bounding.</p></details></section>
+{ref["brake"]["a_start_g"]:.3f} G, so those loads are bounding.</p></details></section>
 <section id="dust"><h2>Dust met on the way</h2>
 <p>{st("PHYSICS")} Expected numbers of grains that would breach each face, from the dust-impacts environment through the DPA-1 faces: bare 5 mm faces, the Bow Shield behind
 its 2 m stand-off, and no credit for any field or plume. The design rule is {d["target_events"]:g} per mission. The small figures give the LOW to HIGH dust bracket.</p>
@@ -197,7 +202,8 @@ ones those studies set, and the replay checks every interlock on every row. The 
 second, with the knots that map display seconds to mission time: <a href="{REPO}lab/studies/mission-replay/results/dpa4_film.json" rel="noopener">dpa4_film.json</a>.
 The data on this page come from <a href="{REPO}lab/studies/mission-replay/results/dpa4.json" rel="noopener">dpa4.json</a> (inputs {esc(d["inputs_hash"])}; Fiji ledger
 {esc(mb["fiji_crown_json"])}, DPA-1 {esc(mb["dpa1"])}, DPA-2 {esc(mb["dpa2"])}, DPA-3 {esc(mb["dpa3"])}).</p></section>'''
-    (out_dir / 'index.html').write_text(page('The 0.016 c leg · Wayfarer', 'Replay one 0.016 c leg of Wayfarer from rest to rest: acceleration bow first, '
+    body = story_fold.records(body, keep=('The film', 'The films'), basis=('Timeline export', 'What this is, and what it is not'), rename={'Timeline export': 'Source and basis: the data behind the replay'})
+    (out_dir / 'index.html').write_text(page(SIM_NAME['mission'], 'Replay one 0.016 c leg of Wayfarer from rest to rest: acceleration bow first, '
                                              'the engines-off flip, braking engine first, with the protective modes and the dust, on one clock.',
                                              body, 2, revision, built, HEAD, kind='sim', crumb=('Simulations', 'simulations/'),
                                              guide=('mission', 'One leg from rest to 0.016 c and back to rest: what leads into the dust, and what protects it.',

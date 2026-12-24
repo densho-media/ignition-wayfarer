@@ -65,19 +65,30 @@ a:hover { text-decoration: underline; }
   position: absolute; left: 16px; bottom: 48px; max-width: min(420px, calc(100% - 32px));
   background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--sel); border-radius: 4px; padding: 8px 10px;
 }
-.pick b { display: block; color: var(--sel); font-weight: 600; }
+.pick b { display: block; color: var(--ink-strong); font-size: 16px; font-weight: 600; }
+.pick-line { margin: 2px 0 6px; }
+.pick-line:empty { display: none; }
+.pick-record { margin-top: 6px; color: var(--muted); font-size: 12px; }
+.pick summary { cursor: pointer; overflow-wrap: anywhere; }
+.pick-tools > summary { font-size: 13px; }
+.viewer-work:has(.pick:not([hidden])) .legend { max-height: calc(100% - 340px); }
+.pick .chip-label, .style-group > span { align-self: center; color: var(--muted); font-size: 12px; }
 .pick span { color: var(--muted); font-size: 12px; word-break: break-word; }
-.status { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); color: var(--muted); pointer-events: none; text-align: center; }
+.viewer-still { position: absolute; inset: 0; display: grid; place-items: center; background: var(--bg); pointer-events: none; }
+.viewer-still .wos-thumb { width: min(100%, 960px); border-radius: 0; }
+.status { position: absolute; left: 50%; bottom: 25%; transform: translateX(-50%); padding: 6px 14px; color: var(--ink); background: var(--panel); border: 1px solid var(--line);
+  border-radius: 999px; pointer-events: none; text-align: center; width: max-content; max-width: calc(100% - 32px); }
 .hint { position: absolute; left: 50%; bottom: 40px; transform: translateX(-50%); margin: 0; padding: 5px 12px; font-size: 13px;
   background: var(--panel); border: 1px solid var(--line); border-radius: 999px; color: var(--muted); pointer-events: none; white-space: nowrap; }
 .hint .coarse { display: none; }
 @media (pointer: coarse) { .hint .fine { display: none; } .hint .coarse { display: inline; } }
-.status.error { color: var(--bad); pointer-events: auto; }
+.status.error { color: var(--bad); border-radius: 4px; pointer-events: auto; }
 .diag {
-  position: absolute; left: 16px; top: 16px; margin: 0; padding: 6px 8px; font: 11px/1.35 ui-monospace, Menlo, monospace;
+  position: absolute; left: 16px; top: 16px; margin: 0; padding: 6px 8px; font: 12px/1.35 ui-monospace, Menlo, monospace;
   background: var(--panel); border: 1px solid var(--line); border-radius: 4px; color: var(--ink); pointer-events: none;
 }
-.styles { position: absolute; top: 56px; right: 16px; display: flex; gap: 6px; }
+.styles { position: absolute; top: 56px; right: 16px; display: flex; gap: 6px 18px; }
+.style-group { display: flex; gap: 6px; }
 .style-note { position: absolute; top: 96px; right: 16px; margin: 0; font-size: 13px; color: var(--muted); pointer-events: none; text-align: right; max-width: 40ch; }
 .legend { top: 16px; left: 16px; right: auto; width: 290px; max-height: calc(100% - 170px); }
 .legend li button {
@@ -86,13 +97,13 @@ a:hover { text-decoration: underline; }
 }
 .legend li button[aria-pressed="true"] { border-color: var(--accent); color: var(--ink); }
 .legend li i { flex: none; width: 12px; height: 12px; border-radius: 2px; box-shadow: 0 0 6px currentColor; }
-.legend li .count { margin-left: auto; color: var(--muted); }
+.legend li .count { margin-left: auto; color: var(--muted); white-space: nowrap; }
 .legend .head-toggle { background: transparent; border-color: transparent; color: var(--muted); padding: 2px 0; }
 .legend .head-toggle::after { content: ' ▾'; }
 .legend.collapsed .head-toggle::after { content: ' ▸'; }
 .legend.collapsed ul, .legend.collapsed .note { display: none; }
 .legend.collapsed .panel-head { margin-bottom: 0; }
-.panel .note { margin: 6px 2px 0; font-size: 11px; color: var(--muted); }
+.panel .note { margin: 6px 2px 0; font-size: 12px; color: var(--muted); }
 .panel li label select { margin-left: 8px; font: inherit; font-size: 12px; color: var(--ink); background: var(--surface-1); border: 1px solid var(--line); border-radius: 4px; padding: 3px 4px; min-height: 28px; }
 .panel li label .count { margin-left: auto; }
 .chips { display: inline-flex; flex-wrap: wrap; gap: 4px; }
@@ -107,20 +118,20 @@ button:disabled { opacity: 0.4; cursor: default; border-color: var(--line); }
   position: absolute; top: 96px; right: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; max-width: min(560px, calc(100% - 340px));
   background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 4px; padding: 6px 8px; font-size: 13px;
 }
-.focusbar .label { color: var(--accent); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; }
+.focusbar .label { color: var(--accent); font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; }
 .focusbar b { margin-right: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 220px; }
 .focusbar button { padding: 3px 8px; min-height: 30px; font-size: 12px; }
 .pick .chips { margin-top: 6px; }
 .pick .actions button[data-act=focus] { border-color: var(--accent); }
-.legend .note { margin: 6px 2px 0; font-size: 11px; color: var(--muted); }
+.legend .note { margin: 6px 2px 0; font-size: 12px; color: var(--muted); }
 
 /* Vertex Engine 1.1: the drive's per-engine commands and the Engine part inspection drawer */
-.drive-engines button .st { color: var(--muted); font-size: 11px; margin-left: 4px; }
+.drive-engines button .st { color: var(--muted); font-size: 12px; margin-left: 4px; }
 .drive-sequence { flex-wrap: wrap; gap: 4px; }
 .inspect { width: 340px; }
 .inspect .sw { display: inline-block; flex: none; width: 11px; height: 11px; border-radius: 2px; margin-right: 5px; vertical-align: -1px;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25); }
-.inspect .cats button { font-size: 11px; padding: 2px 6px; min-height: 28px; }
+.inspect .cats button { font-size: 12px; padding: 2px 6px; min-height: 28px; }
 .inspect .search { width: 100%; margin: 6px 0 2px; font: inherit; font-size: 13px; color: var(--ink); background: var(--surface-1);
   border: 1px solid var(--line); border-radius: 4px; padding: 5px 8px; min-height: 32px; }
 .inspect .search:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
@@ -128,34 +139,39 @@ button:disabled { opacity: 0.4; cursor: default; border-color: var(--line); }
 .inspect .part-list button { display: flex; align-items: center; width: 100%; text-align: left; background: transparent; border-color: transparent;
   padding: 2px 4px; min-height: 28px; font-size: 12px; }
 .inspect .part-list button[aria-pressed="true"] { border-color: var(--selected); }
-.inspect .part-list .count { margin-left: auto; color: var(--muted); font-size: 11px; }
+.inspect .part-list .count { margin-left: auto; color: var(--muted); font-size: 12px; }
 .inspect .part-details { border-left: 3px solid var(--selected); padding: 2px 0 4px 8px; margin: 6px 0; }
 .inspect .part-details h3 { margin: 2px 0; font-size: 14px; color: var(--ink-strong); }
-.inspect .part-details .meta { margin: 0 0 4px; font-size: 11px; color: var(--muted); word-break: break-word; }
+.inspect .part-details .meta { margin: 0 0 4px; font-size: 12px; color: var(--muted); word-break: break-word; }
 .inspect .kv { display: grid; grid-template-columns: 74px 1fr; gap: 6px; font-size: 12px; padding: 2px 0; }
 .inspect .kv .k { color: var(--muted); }
 .inspect .actions { margin-top: 6px; }
 
 @media (max-width: 640px) {
   .views { top: auto; bottom: 40px; right: 16px; left: 16px; justify-content: center; }
-  .views button { padding: 6px 8px; }
+  .views button { padding: 6px 7px; min-height: 44px; }
   .hint { top: auto; bottom: 222px; font-size: 12px; }
-  .style-note { top: auto; bottom: 196px; left: 16px; right: 16px; max-width: none; text-align: center; font-size: 12px; }
+  .style-note { top: auto; bottom: 146px; left: 16px; right: 16px; max-width: none; text-align: center; font-size: 12px; }
   .panel { top: 64px; left: 16px; right: 16px; width: auto; max-height: calc(100% - 200px); }
-  .pick { bottom: 132px; }
+  .pick { bottom: 146px; }
+  .pick summary { padding: 12px 0; }
+  .viewer-work:has(.pick:not([hidden])) .style-note { display: none; }
   .styles { top: 12px; left: 16px; right: 16px; justify-content: flex-start; flex-wrap: wrap; }
-  .styles button { padding: 4px 8px; min-height: 32px; font-size: 13px; }
-  .legend { top: 92px; left: 16px; right: 16px; width: auto; max-height: calc(100% - 300px); }
-  .panel { top: 92px; max-height: calc(100% - 300px); }
+  .styles button { padding: 4px 7px; min-height: 44px; font-size: 13px; white-space: nowrap; }
+  .style-group { flex-wrap: wrap; }
+  .style-group > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .legend { top: 116px; left: 16px; right: 16px; width: auto; max-height: calc(100% - 330px); }
+  .legend:has(~ .pick:not([hidden])) { display: none; }
+  .panel { top: 116px; max-height: calc(100% - 300px); }
   .appearance { width: auto; }
-  .focusbar { top: auto; bottom: 128px; left: 16px; right: 16px; max-width: none; padding: 4px 6px; }
+  .focusbar { top: auto; bottom: 142px; left: 16px; right: 16px; max-width: none; padding: 4px 6px; }
   .focusbar b { max-width: 40vw; }
-  .focusbar:not([hidden]) ~ .pick { bottom: 216px; }
+  .focusbar:not([hidden]) ~ .pick { bottom: 230px; }
   #panel:not([hidden]) ~ .pick, #appearance:not([hidden]) ~ .pick, #engine:not([hidden]) ~ .pick, #drive:not([hidden]) ~ .pick { display: none; }
   .inspect { width: auto; }
   .inspect .part-list { max-height: 150px; }   /* one thing over the ship at a time */
-  .pick .chips button { min-height: 34px; }
-  .legend li button { min-height: 22px; padding: 2px 4px; }
+  .pick .chips button { min-height: 44px; }
+  .legend li button { min-height: 36px; padding: 2px 4px; }
 }
 /* Fuel & Propellant System drawer (fuel.js) */
 .fuel { width: 340px; }
@@ -168,7 +184,7 @@ button:disabled { opacity: 0.4; cursor: default; border-color: var(--line); }
 .fuel .fuel-legend li { display: flex; align-items: center; gap: 6px; padding: 1px 0; }
 .fuel .swatch { display: inline-block; flex: none; width: 11px; height: 11px; border-radius: 2px; }
 .fuel .fuel-components { max-width: 100%; font-size: 12px; }
-.fuel .fuel-ends { font-size: 11px; padding-left: 16px; margin: 4px 0; max-height: 160px; overflow: auto; }
+.fuel .fuel-ends { font-size: 12px; padding-left: 16px; margin: 4px 0; max-height: 160px; overflow: auto; }
 .fuel details summary { font-size: 12px; cursor: pointer; }
 .fuel .note.warn { color: var(--warn, #d9a441); }
 @media (max-width: 640px) { .fuel { width: auto; } }

@@ -376,7 +376,9 @@ owner's go.
   rules now that it loads `site.css`.
 - [ ] **WOS-4 — Godot.** HUD configurations as in-world devices (Crew Cuff, slate) and the launch page under the shell; package
   becomes STALE, so a `runtime-export`.
-- [ ] **WOS-5 — Touch parity.** Controls under 44 px on coarse pointers outside the shell (viewer panels, sim levers, record tables).
+- [ ] **WOS-5 — Touch parity.** Controls still under 44 px on coarse pointers: rows inside the viewer's panels and legend, range sliders (32 px).
+- [ ] **WOS-6 — Mailing list or channel (owner).** The News page and feed need no sign-up. An email list or a Densho channel would need an
+  outside account; add its link to `news/` once the owner has chosen one.
 
 ## W — Web Graphics Engineering track (owner brief 2026-11-15, persistent)
 
@@ -900,7 +902,7 @@ candidates of all nine classes are separate accessory assets (docs/ACCESSORIES.m
     part (6-7 ms SW), to be indexed if a real phone shows the hitch; real-phone switch times and long-session memory are PENDING (HW).
   - Flight and helm (WF-9, #93; lab/studies/flight-state REPORT section 9): the crew perspectives do not feel thrust (the walk and
     EVA keep their gravity while the drive burns; EVA is held instead); E-guidance thrusts until arrival, so guided flights hold EVA
-    to the Mars orbit; the walk keeps its own 1x crew clock while the flight runs at the helm's warp; the solar scene has no stars,
+    to the Mars orbit; away from the helm the flight runs at 1x; the solar scene has no stars,
     Moon or Phobos/Deimos and only Earth, Mars and Jupiter on Kepler orbits; the epoch, parking orbit, transfer and guidance law are
     CANDIDATE/PROTOTYPE; real-phone sustained frame rate and heat at the helm are PENDING (HW).
   - Navigator glyphs ▶ ◆ ○ render as boxes on Web: ship a font with them or use drawn markers (Godot presentation only).

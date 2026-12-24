@@ -112,14 +112,14 @@ func _run() -> void:
 	ok("custom_key_strength", I.strength("player.move_forward") == 1.0, I.strength("player.move_forward"))
 	Input.parse_input_event(key(KEY_UP, true, false))
 	await process_frame
-	ok("labels_follow_binding", I.keys("{player.move_forward} walks") == "↑ walks" and I.label("evaops.fwd") == "↑", [I.keys("{player.move_forward} walks"), I.label("evaops.fwd")])
+	ok("labels_follow_binding", I.keys("{player.move_forward} walks") == "Up arrow walks" and I.label("evaops.fwd") == "Up arrow", [I.keys("{player.move_forward} walks"), I.label("evaops.fwd")])
 	ok("exterior_shares_moves", I.setup_missing("exterior") == ["evaops.yaw_left", "evaops.yaw_right", "evaops.boots"], I.setup_missing("exterior"))
 	await drop(I)
 
 	# ---- 2. the next visit: the same profile, no setup, the exterior asks only what it adds ----------------------------------------
 	I = await fresh(path("a.cfg"))
 	ov = I.overlay
-	ok("returning_profile_restored", I.setup_missing("interior").is_empty() and I.label("player.move_forward") == "↑" and key(KEY_UP, true).is_action("evaops.fwd"),
+	ok("returning_profile_restored", I.setup_missing("interior").is_empty() and I.label("player.move_forward") == "Up arrow" and key(KEY_UP, true).is_action("evaops.fwd"),
 		[I.setup_missing("interior"), I.label_all("player.move_forward")])
 	I.begin("interior")
 	await process_frame

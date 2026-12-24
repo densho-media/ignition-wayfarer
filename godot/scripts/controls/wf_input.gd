@@ -301,6 +301,7 @@ const SCENE_ACTIONS := [
 		["evaops.go", "Travel assist", [KEY_4], "EVA Operations (flight backpack): fly to the next stop on its thrusters, or stop there and hold.", [], "press"],
 		["evaops.speed", "Travel speed", [KEY_5], "EVA Operations: next travel speed. Faster uses more nitrogen.", [], "press"],
 		["evaops.fast", "Faster time", [KEY_6], "EVA Operations: while travel assist flies, show the same flight faster.", [], "press"],
+		["evaops.details", "All readings and keys", [KEY_0], "EVA Operations: show or hide every reading of the suit and the drone, and the full key list.", [], "press"],
 		["evaops.guide", "Pointer and stops", [KEY_7], "EVA Operations: show or hide the pointer and the stops' hoops.", [], "press"],
 		["evaops.backpack", "Flight backpack", [KEY_8], "EVA Operations: at the station, put on the flight backpack (the drone waits there) or put it back. PROTOTYPE, training only.", [], "press"],
 		["evaops.next", "Next stop", [KEY_TAB], "EVA Operations: point the guide at another stop that is still open (any order counts).", [], "press"],
@@ -582,10 +583,13 @@ func apply() -> void:
 			var e := to_event(d)
 			if e != null:
 				InputMap.action_add_event(a.id, e)
-	if is_inside_tree():
-		get_tree().root.content_scale_factor = ui_scale * (touch.ui_density() if touch != null else 1.0)
+	apply_ui_scale()
 	bindings_changed.emit()
 	publish_state()
+
+func apply_ui_scale() -> void:
+	if is_inside_tree():
+		get_tree().root.content_scale_factor = ui_scale * (touch.ui_density() if touch != null else 1.0)
 
 ## How strongly a hold action is held now (0..1): a latched toggle reads 1; a stick reads past the dead zone, scaled by the
 ## sensitivity. Gameplay uses this instead of Input.get_action_strength so the accessibility settings apply everywhere.
@@ -852,10 +856,10 @@ const AXIS_NAMES := {JOY_AXIS_LEFT_X: ["left stick left", "left stick right"], J
 	JOY_AXIS_RIGHT_X: ["right stick left", "right stick right"], JOY_AXIS_RIGHT_Y: ["right stick up", "right stick down"],
 	JOY_AXIS_TRIGGER_LEFT: ["LT", "LT"], JOY_AXIS_TRIGGER_RIGHT: ["RT", "RT"]}
 
-# ACI-09: printed glyphs for punctuation and arrows (OS names read "BracketRight", "Period" in a HUD line).
-const KEY_GLYPHS := {KEY_PERIOD: ".", KEY_COMMA: ",", KEY_MINUS: "-", KEY_EQUAL: "=", KEY_BRACKETLEFT: "[", KEY_BRACKETRIGHT: "]",
-	KEY_SEMICOLON: ";", KEY_APOSTROPHE: "'", KEY_SLASH: "/", KEY_BACKSLASH: "\\", KEY_QUOTELEFT: "`",
-	KEY_UP: "↑", KEY_DOWN: "↓", KEY_LEFT: "←", KEY_RIGHT: "→", KEY_ESCAPE: "Esc"}
+# Punctuation and arrow keys as words: the web font has no arrows, and a lone "." or "," on a key chip is not readable.
+const KEY_WORDS := {KEY_PERIOD: "Full stop", KEY_COMMA: "Comma", KEY_MINUS: "Minus", KEY_EQUAL: "Equals", KEY_BRACKETLEFT: "Left bracket",
+	KEY_BRACKETRIGHT: "Right bracket", KEY_SEMICOLON: "Semicolon", KEY_APOSTROPHE: "Apostrophe", KEY_SLASH: "Slash", KEY_BACKSLASH: "Backslash",
+	KEY_QUOTELEFT: "Backtick", KEY_UP: "Up arrow", KEY_DOWN: "Down arrow", KEY_LEFT: "Left arrow", KEY_RIGHT: "Right arrow", KEY_ESCAPE: "Esc"}
 
 # MOB-001: what the on-screen control of an action is called, for prompts while the player uses touch (the keyboard label otherwise).
 const TOUCH_LABELS := {"ui.confirm": "Next", "ui.codex": "Help", "player.move_forward": "stick up", "player.move_back": "stick down",
@@ -867,13 +871,13 @@ const TOUCH_LABELS := {"ui.confirm": "Next", "ui.codex": "Help", "player.move_fo
 	"evaops.fwd": "stick up", "evaops.back": "stick down", "evaops.left": "stick left", "evaops.right": "stick right",
 	"evaops.up": "Up", "evaops.down": "Down", "evaops.pitch_up": "turn stick up", "evaops.pitch_down": "turn stick down",
 	"evaops.yaw_left": "turn stick left", "evaops.yaw_right": "turn stick right", "evaops.roll_left": "More > Roll", "evaops.roll_right": "More > Roll",
-	"evaops.fine": "More > Fine", "evaops.brake": "Brake", "evaops.astronaut": "Astronaut", "evaops.drone": "Drone", "evaops.camera": "Cam",
+	"evaops.fine": "More > Fine", "evaops.brake": "Brake", "evaops.astronaut": "Astronaut", "evaops.drone": "Drone", "evaops.details": "More > All readings", "evaops.camera": "More > Camera",
 	"evaops.assist": "More > Assist", "evaops.att_hold": "More > Att hold", "evaops.pos_hold": "More > Pos hold", "evaops.grab": "Grab",
 	"evaops.tether": "Tether", "evaops.push": "Push off", "evaops.boots": "Boots", "evaops.dock": "Dock", "evaops.autopilot": "Drone mode",
 	"evaops.arms": "Arms", "evaops.gripper": "Gripper", "evaops.interact": "Use", "evaops.help": "Call drone", "evaops.frame": "More > Drift / burn",
 	"evaops.map": "Map", "evaops.go": "Fly there", "evaops.speed": "More > Travel speed", "evaops.fast": "Time", "evaops.guide": "More > Pointer",
-	"evaops.backpack": "Backpack", "evaops.next": "Next stop", "evaops.training": "More > Training", "evaops.scenario": "More > First Flight", "evaops.reset": "More > Reset", "evaops.checkpoint": "More > Checkpoint",
-	"evaops.fault": "More > Valve fault", "evaops.exit": "Inside", "evaops.helm": "Helm", "exc.helm": "Helm",
+	"evaops.backpack": "More > Backpack", "evaops.next": "Next stop", "evaops.training": "More > Training", "evaops.scenario": "More > First Flight", "evaops.reset": "More > Reset", "evaops.checkpoint": "More > Checkpoint",
+	"evaops.fault": "More > Valve fault", "evaops.exit": "Inside", "evaops.helm": "More > Helm", "exc.helm": "Helm",
 	"helm.throttle_up": "Thr +", "helm.throttle_down": "Thr −", "helm.yaw_left": "Left", "helm.yaw_right": "Right", "helm.pitch_up": "More > Course up",
 	"helm.pitch_down": "More > Course down", "helm.warp_up": "Warp +", "helm.warp_down": "Warp −", "helm.guide": "Guide", "helm.camera": "Cam",
 	"helm.map": "Map", "helm.test": "More > Distance test", "helm.reset": "More > New flight", "helm.outside": "Outside", "helm.inside": "Inside"}
@@ -883,7 +887,7 @@ static func describe(d: Dictionary) -> String:
 		"key":
 			var mods := ("Ctrl+" if d.get("ctrl", false) else "") + ("Alt+" if d.get("alt", false) else "") + ("Shift+" if d.get("shift", false) else "")
 			var k := int(d.l) if d.has("l") and d.get("p", false) else logical_key(d)
-			return mods + (KEY_GLYPHS[k] if KEY_GLYPHS.has(k) else OS.get_keycode_string(k))
+			return mods + (KEY_WORDS[k] if KEY_WORDS.has(k) else OS.get_keycode_string(k))
 		"joyb":
 			return JOY_NAMES.get(int(d.b), "button %d" % int(d.b))
 		"joya":
@@ -893,9 +897,15 @@ static func describe(d: Dictionary) -> String:
 			return {MOUSE_BUTTON_MIDDLE: "Middle click", MOUSE_BUTTON_XBUTTON1: "Mouse back", MOUSE_BUTTON_XBUTTON2: "Mouse forward"}.get(int(d.b), "mouse %d" % int(d.b))
 	return "?"
 
+func uses_touch_labels() -> bool:
+	return device == "touch" or (compact() and device == "keyboard")
+
+func movers() -> String:
+	return "sticks" if uses_touch_labels() or device == "joypad" else "keys"
+
 ## The input that triggers id now, for the device in use (keyboard or joypad); falls back to the other family; "unassigned".
 func label(id: String, all := false) -> String:
-	if device == "touch" and TOUCH_LABELS.has(id):
+	if uses_touch_labels() and TOUCH_LABELS.has(id):
 		return TOUCH_LABELS[id]
 	var mine: Array = events_of(id)
 	var fam: Array = mine.filter(func(x): return _kind(x) == ("keyboard" if device == "touch" else device))

@@ -46,7 +46,7 @@ function paintText() {
   const eyes = m.turrets.map((t, k) => `F${k + 1} ${EYE_WORD[t.state] || t.state.toLowerCase()}${t.lid === 'OPEN' ? ', lid open' : ''}`);
   const unc = s.uncovered.map(u => hrow(esc(u.where.split(' (')[0]), cnt(u.events_leg), `${esc(u.cls)} · grains per leg · ${esc(u.note)}`, u.events_leg > D.rule ? 'bad' : ''));
   hud.innerHTML = [
-    hrow('State', esc(TITLE[s.id]), `DPA-4 ${esc(s.dpa4_phase.toLowerCase())} · ${esc(s.scenario === 'ref' ? 'reference leg' : s.scenario.replace('_', ' ') + ' scenario')}`),
+    hrow('State', esc(TITLE[s.id]), `flight phase: ${esc(s.dpa4_phase.toLowerCase())} · ${esc(s.scenario === 'ref' ? 'reference leg' : s.scenario.replace('_', ' ') + ' scenario')}`),
     hrow('Attitude', s.id === 'FLIP' ? 'turning' : esc(s.attitude.replace('_', ' ').toLowerCase())),
     hrow('Leads', '', esc(s.leads)),
     hrow('Speed', v > 0 ? `${fmt(v / 1000)} km/s` : 'docked', v > 0 ? `${(v / C).toFixed(4)} c` : ''),
@@ -58,8 +58,8 @@ function paintText() {
   ].join('');
   cap.innerHTML = `<b>${esc(TITLE[s.id])}</b><span>${esc(s.caption)}</span>`;
   banner.textContent = fiction()
-    ? 'Fiction view: dashed layers are proposed Fiction Deltas. They count zero.'
-    : 'Science Baseline: passive layers only. No active protection credit.';
+    ? 'With fiction: dashed layers are fictional ideas. They count zero.'
+    : 'Physics only: passive layers only. No active protection credit.';
   banner.dataset.view = ui.view;
   side.setAttribute('aria-label', `Side view, ${TITLE[s.id]}: ${s.caption} Leading: ${s.leads}.`);
   layerNote();
@@ -270,7 +270,7 @@ function drawSide(dt) {
     if (fx.has('L14')) {
       ctx.strokeStyle = COL.fiction; ctx.setLineDash(dash); ctx.lineWidth = 1.4;
       poly(ctx, T, [[ex0 - 4, 48], [ex0 - 90, 70], [ex0 - 90, -70], [ex0 - 4, -48]], 'rgba(217,154,201,0.08)', COL.fiction, 1.4, dash);
-      const [a, b] = T.P(ex0 - 60, -76); text(ctx, 'protective plume FD-DPA-P · zero credit', a, b, COL.fiction, 'center');
+      const [a, b] = T.P(ex0 - 60, -76); text(ctx, 'protective plume · zero credit', a, b, COL.fiction, 'center');
     }
     if (fx.has('L05')) {
       const [a, b] = T.P(br.face_x + 120, 0); ctx.strokeStyle = COL.fiction; ctx.setLineDash(dash);

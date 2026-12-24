@@ -14,8 +14,8 @@ layers, each in one place:
 
 | Layer | Where | What it holds |
 | --- | --- | --- |
-| Primary | the destinations bar (`<nav class="wos-nav" aria-label="Destinations">`) | Discover, Explore, Science: one icon and one word each, the current one marked with an amber edge and `aria-current` |
-| Secondary | wide screens: the section row under the ship line (`<nav class="wos-sub">`); a phone: the sections sheet (`.wos-secs`) | Explore: First look, Ship 3D, Interior, Exterior. Science: its areas (Simulations, Engineering, Ship state), then the current area's sections, in one row, never two |
+| Primary | the destinations bar (`<nav class="wos-nav" aria-label="Destinations">`) | Discover, Explore, Science & engineering (the Science destination, named for both its halves): one icon and a short name each, the current one marked with an amber edge and `aria-current` |
+| Secondary | wide screens: the section row under the ship line (`<nav class="wos-sub">`); a phone: the sections sheet (`.wos-secs`) | Explore: First look, Ship 3D, Inside, Outside. Science: its areas (Simulations, Engineering, Ship state), then the current area's sections, in one row, never two |
 | Contextual | the compact line on a phone (back arrow, page title); inside the workspace | the parent page and where you are; actions on the current object: viewer toolbars, simulation controls, a card's action |
 | Utility | the `?` sheet at the end of the ship line | about the project, a link to Ship state, "Show the guidance again", then Keys and Diagnostics (station label, this screen's profile, System and release, Benchmark) behind their own disclosures |
 
@@ -26,7 +26,7 @@ layers, each in one place:
 | Sections sheet | phone only: every section of the destination (Science: grouped by area), the current one marked |
 | Full screen | `app` pages (First look, Ship 3D): a button in the ship line hides the shell; one visible exit button (and `\`, Esc) returns |
 | Station label | OPS Console, Engineering Workstation, Simulation Workstation, Personal Terminal: PROTOTYPE labels, in the `?` sheet's Diagnostics |
-| Scenario chip | `SIM · <name>` or `SCENARIO · <name>` while a page runs one; a property of that page only |
+| Scenario chip | `SIM · <name>` or `SCENARIO · <name>` while a page runs one; a property of that page only; on a narrow screen it sits below the ship line |
 | Breadcrumb | record and simulation pages on a wide screen: `Module › page`; the phone's back arrow and title replace it |
 
 No count or alert sits in the ship line (#155): the ship state, advisories and their numbers live in Science › Ship state, one tap from
@@ -52,7 +52,7 @@ it is; only the grouping in `tools/wos.py` `MODULES` (and Science's `SCIENCE_ARE
 | Destination | Intention | Sections (secondary) | Pages |
 | --- | --- | --- | --- |
 | Discover | wonder: what is this ship | — | `/` |
-| Explore | explore the spacecraft | First look, Ship 3D, Interior, Exterior | `explore/` (the entry), `viewer/`, `interior/`, `exterior/`, `play/` |
+| Explore | explore the spacecraft | First look, Ship 3D, Inside, Outside | `explore/` (the entry), `viewer/`, `interior/`, `exterior/`, `play/` |
 | Science | evidence: what holds, what breaks, how we know | areas Simulations (`simulations/` and the 15 simulation pages under `engineering/<sim>/`), Engineering (Summary, Baseline, Weakest links, Ship evolution, Vertex drive, Open problems, Lab records) and Ship state (Ship state, Advisories, System, Benchmark) | `simulations/` (the entry: five questions, then all simulations), `engineering/…`, `status/`, `status/benchmark/` |
 
 A new simulation, visualization, subsystem view or experience joins a destination (a Science area) in `tools/wos.py` (a simulation
@@ -149,7 +149,17 @@ technical user; nothing is gated by experience level.
   line with the Densho credit in the footer. Values in the text come from `<!--wos:value-->`; nothing on the page creates a graphics
   context or loads an engine or model. Evidence marks pair a glyph with a word, never colour alone: ● established physics, ◐ modeled
   result, ◇ design target, ○ unresolved, ✦ fictional. Discover, Explore and Science share one set: the classes `ev ev-phys`, `ev-model`,
-  `ev-target`, `ev-open`, `ev-fic` take their colour and border style from `site.css`; each page sets only its chip shape.
+  `ev-target`, `ev-open`, `ev-fic` take their colour and border style from `site.css`. Records keep their finer words (SPECULATIVE, CALCULATED
+  and so on) in the chips `st`, `cls`, `cl` and `bt`; `tools/marks.py` is the one table that says which public mark each word belongs to
+  and generates the stylesheet's part, so the mark stands in front of every such chip. A label opens a short note on a click, and
+  `labels/` explains them all; every simulation and record page has the key line in its header.
+- **Names**: a simulation has one name, in `SIMS` of `tools/wos.py`; headings, tab titles, cards, tabs and links read it (`SIM_NAME`, or
+  `<!--wos:sim <slug>-->` in a page).
+- **Narrow screens**: a table wider than its place becomes one card per row; one with several header rows or many cells keeps its
+  columns and says "Swipe sideways for more", as a wide diagram does (`web/wos.js`). No text is under 12 px and touch targets are 44 px,
+  links inside a sentence excepted.
+- **News** (`news/`, `news.json`) is how a visitor follows the project: dated entries and an Atom feed (`feed.xml`), no sign-up. Add an entry
+  when a landed change is worth a visitor's return.
 - **Hierarchy** on every page, in this order: where am I (module tab, h1), the main action (one `.button`), supporting actions (links,
   secondary buttons), context (one lead line), detail (tables, panels, disclosures), metadata (status chips, release line). Hierarchy
   comes from size, weight, spacing, grouping and pictures, not from smaller text. A card's text is one sentence.

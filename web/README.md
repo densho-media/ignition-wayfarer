@@ -11,7 +11,7 @@ at <https://densho-media.github.io/ignition-wayfarer/>. Its entry points each lo
 | `/simulations/` | **Science**: five questions, each a picture, one sentence, one experiment and its evidence marks and records; then one card per simulation. The journey strip starts on its first step, not here | `thumbs/*.webp` lazily |
 | `/interior/` | **Explore Interior**: launcher; Start opens the shared Godot page `play/walk-<hash>.html#interior`, the walk (EXC-001) | Godot 4.7.2 `engine-<hash>.{js,wasm}`, the core pack `walk-<hash>.pck`, the ship pack `ship-<key>.pck` (shared with Explore Exterior) and the walk's character `interior-<key>.pck` (#122) |
 | `/exterior/` | **Explore Exterior**: launcher; Start opens the same Godot page with `#exterior`, EVA Operations (EVA-OPS-001), the flight round the ship first | the same engine, core and ship pack and the suit and drone `eva-<key>.pck`; stepping Outside from the walk downloads only that pack, nothing twice |
-| `/explore/` | **Explore · First look** (#133, #161, the Explore destination's entry): the ship fills the workspace (at least 85 % clear at rest); turn and zoom it, tap a part (one of the twelve M5 subsystems) or open **Parts** to frame it and read one sheet: its function, one sentence, at most two values from the parameters with their evidence mark, status and source, and its ways on (a simulation, the walk, Ship 3D focused on it); **Ship / Inside / Outside** at the bottom and **All tools** (Ship 3D at the same pose) at the edge; an open sheet is `#part=S03` or `#parts`, so Back closes it | the page, its static batching (`batch.js`, #146), its parts file (`parts-<hash>.json`, `tools/explore_parts.py`), the viewer's three.js modules and Brow shield pattern, the meshopt decoder and `model/ship-<hash>.glb` (the viewer's GLB re-encoded with meshopt by `tools/explore_preview.py`): at most 5 MB on the wire (gzip), checked by the build; no Godot file |
+| `/explore/` | **Explore · First look** (#133, #161, the Explore destination's entry): the ship fills the workspace (at least 85 % clear at rest); turn and zoom it, tap a part (one of the twelve M5 subsystems) or open **Parts** to frame it and read one sheet: its function, one sentence, at most two values from the parameters with their evidence mark, status and source, and its ways on (a simulation, the walk, Ship 3D focused on it); the section row on a wide screen, or the switch at the bottom of a phone, leads to Ship 3D (at the same pose), Inside and Outside; an open sheet is `#part=S03` or `#parts`, so Back closes it | the page, its static batching (`batch.js`, #146), its parts file (`parts-<hash>.json`, `tools/explore_parts.py`), the viewer's three.js modules and Brow shield pattern, the meshopt decoder and `model/ship-<hash>.glb` (the viewer's GLB re-encoded with meshopt by `tools/explore_preview.py`): at most 5 MB on the wire (gzip), checked by the build; no Godot file |
 | `/viewer/` | **Explore · Ship 3D**: three.js 0.170.0 engineering viewer | the viewer, three.js with the Draco decoder, `model/wayfarer-<hash>.glb` (5.9 MB) and its labels |
 | `/play/` | hub for older links (chooses Interior or Exterior; `play/#eva` forwards to `/exterior/`); holds the Godot export, `play.json` and the launchers' `launch.js` | nothing heavy |
 | `/status/` | **Status**: ship state, advisories, then System (layouts; the release identity, with the model and its identity, picture freshness, checks, limitations and this browser behind one disclosure) | `release.json` |
@@ -19,7 +19,7 @@ at <https://densho-media.github.io/ignition-wayfarer/>. Its entry points each lo
 
 **Evidence marks.** Discover, Explore and Science mark claims with one set: ● established physics, ◐ modeled result, ◇ design target,
 ○ unresolved, ✦ fictional assumption, classes `ev ev-phys|ev-model|ev-target|ev-open|ev-fic`, coloured in `site.css`; a glyph and a word,
-never colour alone.
+never colour alone. The finer words of the records map to these marks in `tools/marks.py`; `labels/` explains them.
 
 **Visual identity (WEB-005).** One token source, `tools/web_identity.py`, writes the generated block of `site.css` and
 `viewer/viewer.css`: the First Ignition identity colours, the engineering function colours (sRGB of `functional_colors.py`), the M5
@@ -40,10 +40,10 @@ something other than the standard look is first asked for. Overlay colours expla
   part is clicked; a click then focuses it.
 - **States** the visitor sets on a part, a group (the manifest lineage below the assembly: a drive nozzle, a radiator mechanism), an
   assembly or a subsystem: **Solid** (imported materials), **Hologram**, **Ghost**, **Hidden**. Assemblies have a state menu in the
-  Assemblies panel (Auto = no state); the pick box sets states on the selected part, group, assembly or subsystem (Part / Group /
-  Assembly / Subsystem chips) and Restore removes one.
-- **Focus**, the subject: a part, group, assembly or subsystem (pick box Focus, the legend, or a click in Hybrid). The subject takes the
-  focus look (Solid, Subsystem colour or Cyan; the focus bar and the Appearance panel); everything else takes the context look
+  Assemblies panel (Auto = no state); the pick box sets states on the selected part, group, assembly or subsystem (This part / Group / Assembly /
+  Whole system chips) and Undo removes one. The box opens with the plain name and sentence First look uses (`tools/explore_parts.py`, in the holo file).
+- **Focus**, the subject: a part, group, assembly or subsystem (pick box **Single out**, the legend, or a click in Hybrid). The subject takes the
+  focus look (Solid, Subsystem colour or Cyan; the focus bar and the Fading panel); everything else takes the context look
   (Ghost by default, or Hologram). Frame (F) frames the focus from the current direction; the camera never moves by itself.
   Whole ship (Esc) clears the focus.
 
@@ -87,7 +87,7 @@ measurements and the open items are in [docs/wayfarer-web-experience-plan.md](..
 - `index.html`, `site.css`: the start page and the stylesheet the launcher and status pages share.
 - `explore/`: the first look (`explore.js`, `explore.css`); the build adds `build.json`, the model and the meshopt decoder. `tools/explore_check.py` checks it on its own (on demand).
 - `viewer/`: the viewer (its own stylesheet).
-- `interior/index.html`, `exterior/index.html`: the click-to-load launchers (`play/launch.js` is their shared script); `play/index.html` the hub.
+- `interior/index.html`, `exterior/index.html`: the click-to-load launchers (`play/launch.js` is their shared script); `play/index.html` redirects old links to `explore/`.
 - `play/shell.html`: the Godot HTML shell. It is an export input, not a site file. It reads the hash (`#interior`, `#exterior`) for the
   title, the loading hint and the Exit link, and `window.wayfarerScene(name)` (called by `godot/scripts/web_page.gd` on F8/F9) keeps
   them and the hash in step with the running scene. The scenes publish `window.wayfarerWalk` and `window.wayfarerEva` once a second
@@ -95,9 +95,11 @@ measurements and the open items are in [docs/wayfarer-web-experience-plan.md](..
   EVA's **Inside** touch buttons (F9, F8) change perspective without leaving the page, the ship clock keeps running (a reload keeps
   it through `sessionStorage`), each side names the part the visitor left by its component ID, and the ship is loaded once;
   `window.wayfarerSession` publishes that state. WF-9 (#93): `#helm` (Explore Exterior's "Fly the ship", or **Helm** inside and
-  outside) opens the helm, the third perspective of the same session; the flight it sets keeps flying while the visitor walks or
-  goes outside (`window.wayfarerSession.flight`).
-- `status/`: the status page.
+  outside) opens the helm, the third perspective of the same session; the flight it sets keeps flying at 1x while the visitor walks
+  or goes outside (`window.wayfarerSession.flight`); time warp belongs to the helm. `window.wayfarerFull()` is the page's full screen,
+  offered by its button for the first 20 s and by the game's `?` panel after that.
+- `status/`: the status page. `labels/`: what the evidence labels mean. `news/`: news and `news.json`, the feed's source. `404.html`: the
+  error page (absolute links, since Pages serves it at any path). `share.jpg`, `favicon.ico`: link preview and browser icon.
 - `engineering/story.css`: the Engineering pages' stylesheet. `tools/story.py` writes the pages from `data/`, the pure modules and
   `lab/` (the index, NOTES, REPORT summaries, figures, a problem map's `site.py --json`); `python3 tools/story.py --out DIR` builds
   them alone without Blender. The section is read-only: it offers no contact channel.

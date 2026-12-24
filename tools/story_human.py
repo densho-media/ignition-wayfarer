@@ -6,6 +6,9 @@ The natural human's acceleration envelope beside the Burn Stack's. Every number 
 import json
 from html import escape as esc
 from pathlib import Path
+from wos import SIM_NAME
+
+import story_fold
 
 LAB = Path(__file__).resolve().parents[1] / 'lab' / 'studies'
 
@@ -243,14 +246,14 @@ def build(e, d, out_dir, revision, built, page):
     E3 = S['gap']['sustained_3g']; E10 = S['gap']['emergency_10g_60s']
     living = living_html(d) + week_html(W)
     coup = ''.join(f'<li><b>{esc(d["mods"][c["has"]]["name"])}</b> without <b>{esc(d["mods"][c["lacks"]]["name"])}</b>: {esc(c["why"].lower())}.</li>' for c in d['couplings'])
-    body = f'''<header><p class="eyebrow">Project FORTRESS · the human · science baseline and fiction delta</p><h1>Human limits: who can fly this ship</h1>
-<p class="lead">Lying on a couch, an unmodified person can work at about {g(nc["op_60s"])} G for a minute. Centrifuges showed that sixty years ago. What nobody can
-do is live under load: the model gives {g(nc["op_7d"])} G for a week lying still and {g(nu["op_7d"])} G on your feet. Wayfarer's canon First Ignition ramp is designed for up to
-1.5 G over {T["sustained_days"]} days (the approved ship's drive flies it gentler, under {max(c["g_end"] for c in S["cruise"]):.1f} G), and Project FORTRESS studies what 3 G surges and {T["emergency_g"]:.0f} G emergencies would demand of a ship (Wayfarer cannot fly them: <a href="#ship">the ship against the same limits</a>). In IGNITION the answer is
-the Burn Stack, seven modifications of the body. With all seven the same model gives {g(sc["op_60s"])} G for a minute and {g(sc["op_7d"])} G for a week lying down,
-and {g(su["op_7d"])} G for a week upright.</p>
-<p><a class="button secondary" href="../burn/">Feel it first: The Burn</a> <span class="meta">Lie on a burn couch, reach the limit, look inside your own chest. Same model, as an experience.</span></p>
-<p>{cls("MEASURED")} human experiments · {cls("ESTIMATE")} reasoned beyond the data · {cls("FICTION")} the Burn Stack, which does not exist</p></header>
+    body = f'''<header><p class="eyebrow">Simulation · the human body</p><h1>{SIM_NAME["human-g"]}</h1>
+<p class="lead">Lying on a couch, a person can work at about {g(nc["op_60s"])} G for a minute. Living under load is the hard part. Wayfarer itself never
+pushes harder than {max(c["g_end"] for c in S["cruise"]):.2f} G; harder burns need the seven fictional body modifications of the Burn Stack.</p></header>
+<ul class="keynums" aria-label="Human limits in three numbers">
+  <li><b>{g(nc["op_60s"])} G</b>for a minute, lying down</li>
+  <li><b>{g(nc["op_7d"])} G</b>for a week, lying down</li>
+  <li><b>{g(sc["op_7d"])} G</b>for a week with the full Burn Stack</li></ul>
+<p><a class="go" href="../burn/">Feel it first: The Burn</a></p>
 <section class="ign hg" data-mode="envelope">
   <div class="ign-modes" role="tablist" aria-label="View">
     <button role="tab" data-mode="envelope" aria-selected="true"><b>The envelope</b><span>How much load, for how long</span></button>
@@ -283,7 +286,7 @@ and {g(su["op_7d"])} G for a week upright.</p>
       <p class="presets"><button class="button" id="s-go">Start the manoeuvre</button></p>
       <div id="s-tm" aria-live="off"></div>
       <div id="s-card" hidden aria-live="polite"></div>
-      <p class="meta">{cls("ESTIMATE")} ship numbers from the FORTRESS studies; the surge regime (same jet power into more reaction mass) is {cls("FICTION")}. Thrust ramps over {S["check"]["ramp_s"]:.0f} s so the long hull is not shocked.</p></div>
+      <p class="meta">{cls("ESTIMATE")} ship numbers from our studies; the surge regime (same jet power into more reaction mass) is {cls("FICTION")}. Thrust ramps over {S["check"]["ramp_s"]:.0f} s so the long hull is not shocked.</p></div>
     <div data-for="live">
       <div class="lever"><label for="l-g">Steady load <output id="l-g-o"></output></label><input type="range" id="l-g" min="1" max="6" step="0.1" value="{T["sustained_g"]}"></div>
       <div class="lever"><label for="l-up">Hours a day on your feet <output id="l-up-o"></output></label><input type="range" id="l-up" min="0" max="18" step="1" value="10"></div>
@@ -292,36 +295,36 @@ and {g(su["op_7d"])} G for a week upright.</p>
   </div>
 </section>
 <section><h2>What the model says</h2>
-<p><b>Brief survival is the easy part.</b> The owner's first targets were {T["sustained_g"]:.0f} G for days and {T["emergency_g"]:.0f} G for a minute. The second is almost
+<p><b>Brief survival is the easy part.</b> The first design targets were {T["sustained_g"]:.0f} G for days and {T["emergency_g"]:.0f} G for a minute. The second is almost
 within reach of a natural human on a couch ({g(nc["conscious_60s"])} G conscious for a minute in the model, in line with the 1960s centrifuge runs). The first is far outside
 anything measured: the longest human exposure is one day at 2 G.</p>
 <p><b>Posture decides everything.</b> Each G costs {col:.0f} mmHg of blood pressure between heart and eye when you are upright and about a fifth of that lying down. That
 is why a relaxed, seated person loses vision near 4 G but a person on their back keeps it past 10 G, and why every high burn is flown lying down.</p>
 <p><b>The stack only works as a stack.</b> Fit the Burnmods one at a time and the one-minute limit climbs, but the week-long limit hardly moves until the seventh is in:
 whichever system is still natural ends the burn.</p>
-<div class="scroll" tabindex="0"><table><thead><tr><th>Fitted, in canon order</th><th>1 min lying, G</th><th>{T["sustained_days"]} d lying, G</th><th>1 h upright, G</th><th>{T["sustained_days"]} d upright, G</th>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Fitted, in order</th><th>1 min lying, G</th><th>{T["sustained_days"]} d lying, G</th><th>1 h upright, G</th><th>{T["sustained_days"]} d upright, G</th>
 <th>First limit at 3 G lying</th></tr></thead><tbody>{ladder}</tbody></table></div>
 <p><b>Living at 3 G means lying down half the day.</b> Highest steady load lived through for {T["sustained_days"]} days, by hours spent upright each day:</p>
 <div class="scroll" tabindex="0"><table><thead><tr><th>Upright each day</th><th>Natural human</th><th>Full Burn Stack</th></tr></thead><tbody>{duty}</tbody></table></div>
 <p class="meta">What these tables evaluate: whether any of the model's body systems reaches its endpoint. They do not evaluate sleep, the quality of work, nutrition or slow injury,
-so "lived through" is a necessary condition for living and working under load, not a demonstration of it. Envelope proposed for the ship's design, not yet canon: cruise up to 1.5 G for days,
+so "lived through" is a necessary condition for living and working under load, not a demonstration of it. Envelope proposed for the ship's design: cruise up to 1.5 G for days,
 surges of 3 G for up to an hour, {T["emergency_g"]:.0f} G emergencies for one minute, all high loads on couches. In the model a Burn Stack crew on couches can still work at {g(sc["op_60s"])} G for a minute
 and {g(sc["op_1h"])} G for an hour; both numbers rest on the estimated endurance clocks described below.</p></section>
 {living}
 <section id="ship"><h2>The ship against the same limits</h2>
-<p><b>Today the ship limits long before the crew does.</b> The approved Wayfarer ({esc(S["config"])}) leaves at {S["mass_kg"] / 1e6:,.1f} kt. Its drive pushes
+<p><b>Today the ship limits long before the crew does.</b> Today's Wayfarer leaves at {S["mass_kg"] / 1e6:,.1f} kt. Its drive pushes
 {S["thrust_N"] / 1e6:.1f} MN, so at departure it accelerates at {S["envelopes"]["propulsion_g"]:.2f} G, and its structure is sized for that same thrust. Holding 3 G there would take
 {E3["power_factor"]:.0f} times the drive power. A 10 G push would load the structure {E10["structure_force_factor"]:.0f} times beyond what it is sized for.</p>
-<p><b>The canon mission is gentle on this ship.</b> The drive pushes with constant force, so the load rises as the tanks empty, from {S["cruise"][0]["g_start"]:.2f} G to
+<p><b>The planned mission is gentle on this ship.</b> The drive pushes with constant force, so the load rises as the tanks empty, from {S["cruise"][0]["g_start"]:.2f} G to
 {S["cruise"][-1]["g_end"]:.2f} G over {sum(c["days"] for c in S["cruise"]):.0f} days of burning, well inside a natural crew's limits:</p>
 <div class="scroll" tabindex="0"><table><thead><tr><th>Burn</th><th>Days</th><th>Load</th><th>Natural crew limit, 8 h a day upright</th><th>Burn Stack limit</th></tr></thead><tbody>{cruise}</tbody></table></div>
-<p><b>What FORTRESS changes.</b> A ship laid out for 10 G along its axis (propellant on the thrust frame, a wide core, rings and blades held in tension) costs about a tenth of
-its dry mass (sized on the {S["research_kg"] / 1e6:,.1f} kt research ship before {esc(S["config"])}; not yet rerun on it). A surge regime puts the same jet power into more reaction mass: one minute at
+<p><b>What a ship built for hard burns changes.</b> A ship laid out for 10 G along its axis (propellant on the thrust frame, a wide core, rings and blades held in tension) costs about a tenth of
+its dry mass (sized on the {S["research_kg"] / 1e6:,.1f} kt research ship that came before today's; not yet repeated). A surge regime puts the same jet power into more reaction mass: one minute at
 10 G costs about {E10["augmented"]["propellant_t"]:,.0f} t. Three G for a day would need more reaction mass than the ship carries, so it stays out of reach of this drive. Every manoeuvre is flown by pointing the ship first and then pushing along the axis, so the crew always takes the load through the chest.
 <a href="../studies/fortress-envelopes/">Envelopes</a> · <a href="../studies/fortress-architecture/">structure</a> · <a href="../studies/fortress-propulsion/">drive regimes</a> ·
 <a href="../studies/fortress-manoeuvre/">manoeuvring</a></p></section>
 <section><h2>The seven Burnmods</h2>
-<p>{cls("FICTION")} Names, order, source Wild Zones and dates are IGNITION canon. The mechanisms, analogues and prices below are this study's proposal.</p>
+<p>{cls("FICTION")} Names, order and dates belong to the IGNITION setting. The mechanisms, analogues and prices below are this study's proposal.</p>
 <div class="scroll" tabindex="0"><table><thead><tr><th>Burnmod</th><th>Natural limit it answers</th><th>What it changes</th><th>Real biology it leans on</th><th>Price</th></tr></thead><tbody>{modrows}</tbody></table></div>
 <h3>What a missing partner costs</h3><ul>{coup}<li>Every Burnmod raises the body's resting energy use; Deep Blood takes most of that back.</li></ul>
 <h3>The smallest change each target asks for</h3>
@@ -338,7 +341,8 @@ evidence that such a body can be built.</p>
 <div class="scroll" tabindex="0"><table><thead><tr><th>Axis</th><th>Load</th><th>Time</th><th>Result</th><th>Source</th><th>How it was checked</th></tr></thead><tbody>{anchors}</tbody></table></div>
 <p class="meta">+Gz: load down the spine, upright. +Gx: load through the chest, lying on the back.</p></details>
 <p class="meta"><a href="../{e["kind_dir"]}/{e["folder"].name}/">The study behind this page</a> · the page script mirrors its <code>model.py</code>, and the site check compares the two.</p></section>'''
-    (out_dir / 'index.html').write_text(page('Human limits · Wayfarer engineering',
+    body = story_fold.records(body, keep=('What the model says',), basis=('How far to trust this',), rename={'How far to trust this': 'Source and basis: how far to trust this'})
+    (out_dir / 'index.html').write_text(page(SIM_NAME['human-g'],
                                              'The acceleration a natural human can take, and what the seven Burnmods of IGNITION change.',
                                              body, 2, revision, built, HEAD, kind='sim', crumb=('Simulations', 'simulations/'),
                                              guide=('human-g', 'How much acceleration a person can take, and for how long.', 'Open Fly a burn, hold 6 G, then fit the Burnmod it offers.', ('The Burnmods', '#mods'))))

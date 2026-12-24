@@ -25,6 +25,14 @@ static func rich(text: String, role := "next") -> String:
 		i = m.get_end()
 	return out + _escape(text.substr(i))
 
+## The dark panel behind HUD text, so it reads over a bright hull.
+static func dark_panel(opacity := 0.62) -> StyleBoxFlat:
+	var back := StyleBoxFlat.new()
+	back.bg_color = Color(0, 0, 0, opacity)
+	back.set_corner_radius_all(4)
+	back.set_content_margin_all(7.0)
+	return back
+
 ## A HUD text block that can show key chips: a RichTextLabel that sizes to its text like a Label.
 static func label(font_size: int, color := Color.WHITE, wrap := true) -> RichTextLabel:
 	var l := RichTextLabel.new()
@@ -34,6 +42,7 @@ static func label(font_size: int, color := Color.WHITE, wrap := true) -> RichTex
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if wrap else TextServer.AUTOWRAP_OFF
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	l.add_theme_font_size_override("normal_font_size", font_size)
+	l.add_theme_constant_override("line_separation", 5)
 	l.add_theme_color_override("default_color", color)
 	l.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
 	l.add_theme_constant_override("outline_size", 4)

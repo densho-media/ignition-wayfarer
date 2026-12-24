@@ -40,7 +40,7 @@ function caption() {
   const st = seq.steps[cur], ph = seq.phases.find(p => p.id === st.phase), m = st.mass;
   const after = st.after.map(a => { const s = seq.steps.find(x => x.id === a); return `<a href="#${a}">${s.n} ${esc(s.title)}</a>`; }).join(', ');
   const list = (xs, cls = 'plain') => xs.length ? `<ul class="${cls}">${xs.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
-  const parts = m.parts.length ? `<ul class="plain mass">${m.parts.map(([n, t]) => `<li><code>${esc(n)}</code> ${fmtT(t)}</li>`).join('')}</ul>` : '';
+  const parts = m.parts.length ? `<details><summary>${m.parts.length === 1 ? 'The part' : `The ${m.parts.length} parts`} behind this mass</summary><ul class="plain mass">${m.parts.map(([n, t]) => `<li><code>${esc(n)}</code> ${fmtT(t)}</li>`).join('')}</ul></details>` : '';
   const n = counts[st.id];
   $('caption').innerHTML = `<p class="eyebrow">Step ${st.n} of ${seq.steps.length} · phase ${ph.id.slice(1)} ${esc(ph.name)}</p>
     <h3>${esc(st.title)}</h3>

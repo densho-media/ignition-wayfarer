@@ -1,12 +1,12 @@
 /* Engineering · Fusion engine: where the energy goes (web/engineering/fusion.js). Builds on ignition.css's .ign layout. */
 .fus .stage canvas { visibility: visible; }
 .fus .stage.live::after { display: none; }
-.fus .evcap { left: 10px; top: 52px; bottom: auto; max-width: min(460px, calc(100% - 20px)); border-left-color: var(--accent); }
+.fus .evcap { border-left-color: var(--accent); }
 .fus:not([data-mode="reaction"]) .evcap { display: none; }
 .fus .evcap span { color: var(--muted); font-size: 12px; }
 .fus .presets button { display: inline-flex; align-items: center; gap: 6px; text-align: left; }
 .fus .presets button[aria-pressed="true"] { border-color: var(--selected); color: var(--ink-strong); background: var(--surface-3); }
-.fus .presets .st { font-size: 10px; }
+.fus .presets .st { font-size: 12px; }
 .fus .readouts table { width: 100%; border-collapse: collapse; table-layout: fixed; }
 .fus.ign .ign-side .readouts table tr > th, .fus.ign .ign-side .readouts table tr > td { white-space: normal; }
 .fus .fled td.num { width: 5em; white-space: nowrap; }
@@ -14,7 +14,7 @@
 .fus .fled th, .fus .fsum th { overflow-wrap: anywhere; }
 .fus .readouts caption { text-align: left; font-size: 12px; color: var(--muted); padding-bottom: 4px; }
 .fus .fled th, .fus .fsum th { text-align: left; font-weight: 500; color: var(--ink); padding: 4px 6px 4px 0; vertical-align: top; }
-.fus .fled th small { display: block; font-size: 11px; color: var(--muted); font-weight: 400; }
+.fus .fled th small { display: block; font-size: 12px; color: var(--muted); font-weight: 400; }
 .fus .fled td, .fus .fsum td { padding: 4px 0; vertical-align: top; }
 .fus .fled td.num, .fus .fsum td.num { font-family: var(--mono); color: var(--ink-strong); text-align: right; white-space: nowrap; padding-right: 8px; }
 .fus .fled tr.zero td.num { color: var(--muted); }
@@ -41,6 +41,5 @@
 .fcard.bad { border-left-color: var(--bad); }
 @media (max-width: 699px) {
   .fus .presets button { min-height: 44px; }
-  .fus .evcap { top: 46px; font-size: 11px; }
 }
 .fus.ign .ign-side .readouts table.fled tr > td.num { white-space: nowrap; }

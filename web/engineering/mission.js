@@ -67,7 +67,7 @@ function paintHud(s) {
     hudRow('Phase', esc(s.phase.replace('_', ' ')), esc(rate(sp))),
     hudRow('Mission time', missionTime(s.t)),
     hudRow('Speed', `${fmt(s.v / 1000)} km/s`, `${(s.v / C).toFixed(4)} c, departure frame`),
-    hudRow('Acceleration', `${s.a.toFixed(3)} m/s²`, `${(s.a / G0).toFixed(3)} g`),
+    hudRow('Acceleration', `${s.a.toFixed(3)} m/s²`, `${(s.a / G0).toFixed(3)} G`),
     hudRow('Thrust', `${s.F.toFixed(2)} MN`, `${fmt(100 * s.F / D.drive.cap_MN)} % of the verified 21.77 MN · ${fmt(100 * s.power)} % power`, s.F > D.drive.cap_MN + 1e-6 ? 'bad' : ''),
     hudRow('Distance', `${s.x.toFixed(2)} AU`, `${s.r.toFixed(2)} AU from the Sun`),
     hudRow('Mass', `${fmt(s.m)} t`, `${fmt(D.drive.departure_t - s.m)} t propellant used`),
@@ -189,7 +189,7 @@ function draw(s) {
     arrow(F - 16, ty + 22, F - 16 - Math.max(16, A * 0.8 * vrel), ty + 22, COL.dust, 2);
     label('dust comes from here', F - 16, ty + 40, COL.dust, 'right');
   } else label('at rest in the departure frame', cx, ty, COL.vel, 'center');
-  if (fdOn) label(F < 520 ? 'PROPOSED FD-DPA-P: drawn, not counted' : 'PROPOSED FD-DPA-P: drawn, not counted (effectiveness OPEN)', F - 16, ty + 58, COL.wide, 'right');
+  if (fdOn) label(F < 520 ? 'Fictional: drawn, not counted' : 'Fictional: drawn, not counted', F - 16, ty + 58, COL.wide, 'right');
   // inset: the crown from behind (which engines are lit, and how)
   const ix = F - 58, iy = H - (touch ? 96 : 110), ir = 15;
   ctx.strokeStyle = '#3B4B60'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(ix, iy, ir + 12, 0, 2 * Math.PI); ctx.stroke();

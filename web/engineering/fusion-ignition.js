@@ -27,7 +27,7 @@ const X = r => r >= 100 ? `${Math.round(r).toLocaleString('en')}×` : `${r.toPre
 const E = v => v >= 1e4 || (v < 1e-2 && v > 0) ? v.toExponential(2).replace('e+', 'e') : String(+v.toPrecision(3));
 const TS = s => s < 1e-6 ? `${(s * 1e9).toPrecision(2)} ns` : s < 1 ? `${(s * 1e3).toPrecision(3)} ms` : `${s.toPrecision(3)} s`;
 const pct = v => `${(100 * v).toFixed(v < 0.1 ? 1 : 0)} %`;
-const CHIP = { SPEC: ['SPEC', 'spec'], CALCULATED: ['CALCULATED', 'calculated'], SAMPLED: ['CALCULATED', 'sampled'], IMPORTED: ['WORKING', 'imported'],
+const CHIP = { SPEC: ['SPEC', 'spec'], CALCULATED: ['CALCULATED', 'calculated'], SAMPLED: ['CALCULATED', 'sampled'], IMPORTED: ['CALCULATED', 'from a study'],
   'MODEL-BASED': ['ASSUMED', 'model-based'], ILLUSTRATIVE: ['ASSUMED', 'illustrative'], OPEN: ['OPEN', 'open'], SPECULATIVE: ['SPECULATIVE', 'speculative'],
   PROTOTYPE: ['ASSUMED', 'prototype'], ANALYTIC: ['CALCULATED', 'analytic'], SCENARIO: ['ASSUMED', 'scenario'] };
 const chip = c => { const k = CHIP[c] || ['ASSUMED', String(c || '').toLowerCase()]; return `<span class="st st-${k[0]}">${k[1]}</span>`; };
@@ -348,7 +348,7 @@ function buildFx() {
     o.userData = { seg, idx: Int32Array.from({ length: n }, (_, i) => i % ns), phase: Float32Array.from({ length: n }, () => Math.random()) }; radGroup.add(o); return o;
   };
   radGroup.userData.packets = { ph: packets(radGroup.userData.ph, 2, 0.9, COL.warn), n: packets(radGroup.userData.n, 3, 1.3, COL.neutron) };
-  // ship-bound rays (ENG-032): from the four burns to the blade aft ends
+  // ship-bound rays: from the four burns to the blade aft ends
   const B = D.ship.blades, sh = [];
   burnW.forEach(bw => B.az.forEach(az => { const a = az * Math.PI / 180; for (let k = 0; k < 3; k++) sh.push(bw.clone(), shipPt(B.x0 + 4 + k * 10, (B.r0 + 6 + k * 9) * Math.cos(a), (B.r0 + 6 + k * 9) * Math.sin(a))); }));
   radGroup.userData.ship = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(sh), new THREE.LineBasicMaterial({ color: COL.bad, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
@@ -383,12 +383,12 @@ function buildMarkers() {
   D.problems.items.forEach(p => {
     const at = markerPoint(p.id); if (!at) return;
     const b = document.createElement('button'); b.className = `fi-mark ${p.status === 'OPEN' ? 'open' : 'mit'}`; b.type = 'button';
-    b.textContent = p.id; b.title = p.title; b.hidden = true;
+    b.textContent = '!'; b.title = p.title; b.setAttribute('aria-label', `Open problem: ${p.title}`); b.hidden = true;
     b.addEventListener('click', () => showProblem(p)); stage.appendChild(b); markerEls.push({ el: b, at, p });
   });
 }
 function showProblem(p) {
-  readEl.innerHTML = `<p class="first bad"><b>${esc(p.id)}</b> ${esc(p.title)} <span class="st st-${p.status === 'OPEN' ? 'OPEN' : 'WORKING'}">${esc(p.status.toLowerCase())}</span></p>
+  readEl.innerHTML = `<p class="first bad"><b>${esc(p.title)}</b> <span class="st st-${p.status === 'OPEN' ? 'OPEN' : 'STATE'}">${esc(p.status.toLowerCase())}</span></p>
     <table><tbody><tr><th>Physical origin</th><td>${esc(p.mechanism)}</td></tr><tr><th>Required</th><td>${esc(p.required)}</td></tr>
     <tr><th>Achieved</th><td>${esc(p.achieved)}</td></tr><tr><th>Severity</th><td>${esc(p.severity)}</td></tr><tr><th>Variants</th><td>${esc(p.variants.join(', '))}</td></tr>
     <tr><th>Possible directions</th><td>${esc(p.solutions)}</td></tr><tr><th>Needs</th><td>${esc(p.advances)}</td></tr><tr><th>Evidence</th><td><code>${esc(p.evidence)}</code></td></tr></tbody></table>
@@ -608,7 +608,7 @@ function stageReadout() {
   const row = (a, b, c = '') => `<div><dt>${a}</dt><dd class="num ${c}">${b}</dd></div>`;
   let h = '';
   if (id === 'need') h = row('Departure mass', `${Math.round(n.departure_t).toLocaleString('en')} t`) + row('Cruise speed', `${n.cruise_c.toFixed(3)} c`) + row('Exhaust speed', `${n.exhaust_c.toFixed(3)} c`) +
-    row('Thrust', `${(n.thrust_N / 1e6).toFixed(1)} MN`) + row('Fusion power (four engines)', W(n.fusion_W)) + row('Fusion power per engine', W(n.fusion_W / 4)) + row('Burns', `${n.burns} × ${n.burn_d.toFixed(1)} d`) + row('Heat allowed in the drive', W(n.hot_budget_W));
+    row('Thrust', `${(n.thrust_N / 1e6).toFixed(1)} MN`) + row('Fusion power (four engines)', W(n.fusion_W)) + row('Fusion power per engine', W(n.fusion_W / 4)) + row('Burns', `${n.burn_days.map(d => d.toFixed(0)).join(', ')} days`) + row('Heat allowed in the drive', W(n.hot_budget_W));
   else if (id === 'hardware') h = row('Parts per engine', M ? M.parts.length : 264) + row('Engines', 4) + row('Burn point aft of the shield', '6 m') + row('Coils', e.coils.map(c => c.name).join(' '));
   else if (id === 'magnets') { const k = Math.min(1, u * 1.4); h = row('Coil current', `${(k * 100).toFixed(0)} %`) + row('Stored field energy', `${(k * k * e.stored_J / 1e9).toFixed(2)} GJ`) +
     row('Field at the burn point', `${(k * e.B_burn_T).toFixed(2)} T`) + row('Windings', `${e.cold_K} K`) + row('Ramp at 100 MW', `${(D.startup.steps[2].value.charge_s).toFixed(0)} s (illustrative)`) +
@@ -632,7 +632,7 @@ function stageReadout() {
       row('Design point assumes as jet', pct(stateOf('DESIGN').jet_share), view === 'concept' ? '' : 'bad') +
       (view !== 'concept' ? row('Driver heat into the fuel (lower bound)', W(q.driver_abs_W), 'bad') + row(`Driver electric at ${pct(D.ledger.wallplug)}`, W(q.driver_elec_W), 'bad') + row('Compression to this density', 'not modelled', 'bad') : row('Compression to this density', 'not modelled', 'bad')); }
   else if (id === 'nozzle') { const s = D.nozzle.mult[view === 'exp' ? (lab.field === '4' ? '4' : '1') : '1']['p_14.7MeV'], r = LED(), nd = D.ledger.need;
-    h = row(`Exhaust speed (${r.state === 'DESIGN' ? 'design' : 'ledger'})`, r.coupled ? `${Math.round(r.exhaust_m_s / 1e3).toLocaleString('en')} km/s` : 'not modelled', r.state === 'DESIGN' ? '' : 'bad') +
+    h = row(`Exhaust speed (${r.state === 'DESIGN' ? 'design' : 'balance'})`, r.coupled ? `${Math.round(r.exhaust_m_s / 1e3).toLocaleString('en')} km/s` : 'not modelled', r.state === 'DESIGN' ? '' : 'bad') +
       row('Mission exhaust speed', `${Math.round(nd.exhaust_m_s / 1e3).toLocaleString('en')} km/s`) +
       row('Thrust, four engines', r.coupled ? MN(4 * r.thrust_N) : 'not modelled', 'bad') + row('Mission thrust', MN(4 * nd.thrust_per_engine_N)) +
       row(r.state === 'DESIGN' ? 'Jet share (design assumption)' : 'Jet share of fusion', pct(r.jet_share), r.state === 'DESIGN' ? '' : 'bad') +
@@ -845,13 +845,13 @@ function caption(id, NZ, LS, TS = -1) {
   const r = LEDc || LED(), noz = r.noz || nozOf('C1');
   if (NZ >= 0) { s = CAP.nozzle[NZ]; if (NZ === 2) s += view === 'concept' ? ': intended, all leave aft' : `: modeled, ${pct(noz.eta)} axial efficiency for ${view === 'exp' ? lab.variant : 'C1'}`;
     if (NZ === 4) s += r.coupled ? `: ${MN(4 * r.thrust_N)} for four engines (${r.state === 'DESIGN' ? 'design point' : 'ledger'}; the mission needs ${MN(4 * D.ledger.need.thrust_per_engine_N)})` : ': not computed (hydrogen coupling not modelled)'; }
-  else if (LS >= 0) { s = CAP.losses[LS]; const v = [W(r.xray_J * r.Hz) + ' per engine, ' + W(r.x_abs_J * r.Hz) + ' absorbed', W(r.neutron_J * r.Hz) + ' per engine (ENG-033)', W(r.hit_J * r.Hz) + ' per engine', `${W(r.engine_heat_W)} per engine against ${W(r.budget_W)}: ${X(r.heat_over)} (ENG-030)`][LS]; s += ': ' + v; }
-  if (TS >= 0) { const T = D.thermal, b = D.source.levers[0]; s = CAP.thermal[TS] + ': ' + [`${pct(b.xray_share)} of the fusion energy leaves as X-rays (ENG-061)`,
-    `coatings return ${T.strategies.A.coupled_reflected_share.toExponential(1)} of the X-rays that strike (ENG-040)`,
-    `members keep ${pct(T.strategies.B.keep_share)} of their heat; the edge takes ${X(T.strategies.B.detail.edge.over_limit)} its limit (ENG-057)`,
-    `${W(T.strategies.C.thin.moved_to_hot_W)} moved for ${Math.round(T.strategies.C.thin.mass_t)} t; the 20 K load stays ${W(T.strategies.C.thin.cryo_after_W)} (ENG-059)`,
-    `the drawn lines carry ${W(T.hot.drawn_line_cap_W)} of ${W(T.hot.heat_W + T.hot.warm_uncooled_W)} (ENG-046)`,
-    `${W(T.cryo.refrig_W)} of refrigeration; still ${X(T.comparison.find(r => r.id === 'B+Ct').over_budget_after)} the radiator share (ENG-030)`][TS]; }
+  else if (LS >= 0) { s = CAP.losses[LS]; const v = [W(r.xray_J * r.Hz) + ' per engine, ' + W(r.x_abs_J * r.Hz) + ' absorbed', W(r.neutron_J * r.Hz) + ' per engine', W(r.hit_J * r.Hz) + ' per engine', `${W(r.engine_heat_W)} per engine against ${W(r.budget_W)}: ${X(r.heat_over)}`][LS]; s += ': ' + v; }
+  if (TS >= 0) { const T = D.thermal, b = D.source.levers[0]; s = CAP.thermal[TS] + ': ' + [`${pct(b.xray_share)} of the fusion energy leaves as X-rays`,
+    `coatings return ${T.strategies.A.coupled_reflected_share.toExponential(1)} of the X-rays that strike`,
+    `members keep ${pct(T.strategies.B.keep_share)} of their heat; the edge takes ${X(T.strategies.B.detail.edge.over_limit)} its limit`,
+    `${W(T.strategies.C.thin.moved_to_hot_W)} moved for ${Math.round(T.strategies.C.thin.mass_t)} t; the 20 K load stays ${W(T.strategies.C.thin.cryo_after_W)}`,
+    `the drawn lines carry ${W(T.hot.drawn_line_cap_W)} of ${W(T.hot.heat_W + T.hot.warm_uncooled_W)}`,
+    `${W(T.cryo.refrig_W)} of refrigeration; still ${X(T.comparison.find(r => r.id === 'B+Ct').over_budget_after)} the radiator share`][TS]; }
   const key = s + id;
   if (key === capKey) return; capKey = key;
   evcap.innerHTML = s ? `<span class="step">${id === 'nozzle' ? 'THRUST' : id === 'thermal' ? 'HEAT' : 'LOSSES'} · step ${(NZ >= 0 ? NZ : LS >= 0 ? LS : TS) + 1} of ${NZ >= 0 ? 5 : TS >= 0 ? CAP.thermal.length : 4}</span><span>${esc(s)}</span>` : '';
@@ -1595,7 +1595,7 @@ function extraFor(st) {
     case 'protection': return `<p class="meta">Adopted: the thin blanket (primary). The full 2,147 t blanket stays only as a comparison, archived.</p>` + P_(['ENG-059', 'ENG-033']);
     case 'cryo': return P_(['ENG-048', 'ENG-033']);
     case 'structure': { const G = C.shapes; return dl(row('Blade', esc(G.blade.material)) + row('Blade first mode', `${G.blade.f1_Hz.toFixed(1)} Hz (${(G.blade.f1_over_pulse * 100).toFixed(2)} % of the pulse rate)`) + row('Target miss tolerance', `${G.alignment.budget[0].mrad.toFixed(3)} mrad`)) + P_(['ENG-036', 'ENG-058']); }
-    case 'assembly': { const A = asmState(); return `<p class="meta">Built in dependency order: each group goes in only when what it hangs from, or depends on, is in place. ${ASM.dir < 0 ? 'Disassembly runs the order backwards.' : ''} Order PROTOTYPE.</p>`
+    case 'assembly': { const A = asmState(); return `<p class="meta">Built in dependency order: each group goes in only when what it hangs from, or depends on, is in place. ${ASM.dir < 0 ? 'Disassembly runs the order backwards.' : ''}.</p>`
       + `<ol class="fi-asm">${ASM_ORDER.map(([c, why], i) => { const cat = M?.categories.find(x => x.id === c); return `<li class="${i === A.k ? 'on' : A.f(i) >= 1 ? 'done' : ''}"><b>${esc(cat ? cat.title : c)}</b> ${esc(why)}</li>`; }).join('')}</ol>`; }
     case 'startup': { const L = C.startup, k = Math.min(L.length - 1, Math.floor(su * L.length));
       return `<ol class="fi-asm">${L.map((s, i) => `<li class="${i === k ? 'on' : i < k ? 'done' : ''}"><b>${esc(s.label)}</b> ${chip(s.cls)} ${esc(s.text)}</li>`).join('')}</ol>`; }
@@ -1616,7 +1616,7 @@ function compareTable() {
 
 // ---- heat and cooling (lab/studies/vertex-compact-engine/vertex-thermal via the study, IMPORTED): supermirror strategies, blankets, cooling circuits, energy flow, inspector ----
 // The WORK hardware of the thermal study is drawn from its parametric primitives in the engine frame, merged per layer and instanced on the four
-// engines (six draw calls). It is research hardware, not canon, and drawing it does not solve anything: every card names its open problems.
+// engines (six draw calls). It is research hardware, not part of the official design, and drawing it does not solve anything: every card names its open problems.
 const TH_MESH = { mirror_A: 'A', mirror_B: 'blades', mirror_D: 'D', blanket_C: 'C', blanket_thin: 'Ct', blades: 'blades', hot: 'hot', warm: 'warm', cryo: 'cryo', cryo_quench: 'cryo', service: 'service' };
 const TH_COL = { mirror_A: '#D6D0F4', sub: '#7A7490', mirror_D: '#F2D27A', support: '#9A8A60', blades: '#73B3FA', edge: '#F4F6FA', root: '#55687E', hot: '#FF7A2E', hotbox: '#B8703A',
   warm: '#FFC04D', cryo: '#4FB0FF', screen: '#D9844D', cryo_quench: '#F2D84A', service: '#B8BEC6',
@@ -1841,10 +1841,10 @@ function inspCard(k) {
       ${row('Compact study\'s piped share', `(${W(A.pickup_terms.piped_W)} − ${W(A.pickup_terms.charged_hits_W)}) / ${W(A.pickup_terms.neutral_W)} = ${pct(T.reconcile.ledger_pickup)}`)}${row('Ledger now uses', `${pct(A.ledger_pickup)} (geometric trace)`, 'good')}</dl>
       <ul class="fi-ul">${A.findings.map(f => `<li>${esc(f)}</li>`).join('')}</ul>${tail(probsFor(k, ['ENG-056']))}`; }
   if (k === 'Ct') { const c = S.C.thin;
-    return `<h4>Thin coil blanket <span class="st st-WORKING">optional configuration</span></h4>${primNote()}<dl class="fi-dl">${row('Areal mass · mass per engine', `${Math.round(c.areal_kg_m2)} kg/m² · ${Math.round(c.mass_t)} t`)}${row('Moved into lithium', W(c.moved_to_hot_W))}
+    return `<h4>Thin coil blanket <span class="st st-STATE">optional configuration</span></h4>${primNote()}<dl class="fi-dl">${row('Areal mass · mass per engine', `${Math.round(c.areal_kg_m2)} kg/m² · ${Math.round(c.mass_t)} t`)}${row('Moved into lithium', W(c.moved_to_hot_W))}
       ${row('Neutrons through to the winding', pct(c.transmission), 'bad')}${row('20 K load after', W(c.cryo_after_W), 'bad')}</dl><p>${esc(c.note)}</p>${tail(probsFor(k, ['ENG-054', 'ENG-059']))}`; }
   if (k === 'BLADE') { const bl = Bd.blade, ed = Bd.edge;
-    return `<h4>Edge-on blade and edge strip <span class="st st-WORKING">adopted direction</span></h4>${primNote()}<dl class="fi-dl">${row('Material', esc(bl.material))}${row('Thickness · span · width', `${bl.thickness_m * 1000} mm · ${bl.span_m} m · ${bl.width_m.toFixed(2)} m`)}
+    return `<h4>Edge-on blade and edge strip <span class="st st-STATE">adopted direction</span></h4>${primNote()}<dl class="fi-dl">${row('Material', esc(bl.material))}${row('Thickness · span · width', `${bl.thickness_m * 1000} mm · ${bl.span_m} m · ${bl.width_m.toFixed(2)} m`)}
       ${row('Grazing angle at the alignment budget', `${Bd.alignment.psi_total_mrad.toFixed(3)} mrad`)}${row('Members keep', `${pct(Bd.alignment.keep_share_at_budget)} of their heat`, 'good')}
       ${row('Edge flux', `${(ed.steady_W_m2 / 1e9).toFixed(1)} GW/m², ${X(ed.over_limit)} the face limit`, 'bad')}${row('Edge jump per pulse', `+${Math.round(ed.dT_per_pulse_K).toLocaleString('en')} K, ${pct(ed.stress_over_strength)} of CFC strength`, 'bad')}</dl>
       <p>${esc(ed.note)}</p>${tail(probsFor(k, ['ENG-052']))}`; }
@@ -1858,7 +1858,7 @@ function inspCard(k) {
       ${row('Radiator, 1800 K', `${(h.radiator_m2 / 1e6).toFixed(1)} km², ${Math.round(h.radiator_t / 1e3).toLocaleString('en')} kt`, 'bad')}${row('Brayton: electric · driver need', `${W(h.brayton.electric_W)} · ${W(h.brayton.driver_elec_W)}`)}
       ${row('Brayton radiator (cold side ' + h.brayton.cold_K + ' K)', `×${h.brayton.radiator_over_direct.toFixed(0)}`, 'bad')}</dl><p class="meta">Supply ring 1500 K and return ring 1800 K at the shield, eight longeron feeders, branches to every jacket, exchanger to the ship's HOT radiator. ${esc(h.brayton.note)}</p>${tail(probsFor(k, ['ENG-045', 'ENG-046', 'ENG-047', 'ENG-049', 'ENG-055']))}`; }
   if (k === 'WARM') { const w = T.warm;
-    return `<h4>Warm circuit (${esc(w.fluid.replace(' (PROTOTYPE)', ''))}, PROTOTYPE)</h4>${primNote()}<dl class="fi-dl">${row('Inlet → outlet', `${w.inlet_K} → ${w.outlet_K} K`)}${row('Load', W(w.load_W), 'bad')}${row('Mass flow', `${Math.round(w.mdot_kg_s).toLocaleString('en')} kg/s`)}
+    return `<h4>Warm circuit (${esc(w.fluid.replace(' (PROTOTYPE)', ''))})</h4>${primNote()}<dl class="fi-dl">${row('Inlet → outlet', `${w.inlet_K} → ${w.outlet_K} K`)}${row('Load', W(w.load_W), 'bad')}${row('Mass flow', `${Math.round(w.mdot_kg_s).toLocaleString('en')} kg/s`)}
       ${row('Radiator at 850 K', `${(w.radiator_m2 / 1e6).toFixed(2)} km², ${Math.round(w.radiator_t / 1e3).toLocaleString('en')} kt`, 'bad')}</dl><p>${esc(w.note)}</p>${tail(probsFor(k, ['ENG-060']))}`; }
   if (k === 'CRYO') { const c = T.cryo;
     return `<h4>Cryogenic circuit (20 K windings, 80 K screens)</h4>${primNote()}<dl class="fi-dl">${c.rows.map(x => row(`${x.id}: 20 K · refrigeration`, `${W(x.stage20_W)} · ${W(x.refrig_W)}`, 'bad')).join('')}
@@ -1866,7 +1866,7 @@ function inspCard(k) {
       <p class="meta">Its own supply and return headers behind the shield, one line pair per coil, never shared with the lithium. ${esc(c.separation)}</p>${tail(probsFor(k, ['ENG-048', 'ENG-051', 'ENG-059']))}`; }
   if (k === 'SERVICE') return `<h4>Service and replaceable interfaces</h4>${primNote()}<dl class="fi-dl">${row('Service rail', 'one exchange carriage reaches every blade root and coupling')}${row('Edge-strip ports', 'one per longeron; strips slide out along it')}
       ${row('Quick-disconnect couplings', 'between the rings and the feeders, remote handling')}${row('Blanket lift lugs', 'segments come off in place')}${row('Strip life', `${(3600 * Bd.blade.pulse_Hz / 1e6).toFixed(1)} million pulses per hour`, 'bad')}</dl>
-      <p class="meta">Drawn as interfaces (PROTOTYPE); no maintenance rate is calculated yet (OPEN).</p>${tail(probsFor(k, ['ENG-057', 'ENG-058']))}`;
+      <p class="meta">Drawn as interfaces; no maintenance rate is calculated yet (OPEN).</p>${tail(probsFor(k, ['ENG-057', 'ENG-058']))}`;
   if (k === 'SPACE') return thPath() + tail(probsFor(k, ['ENG-030', 'ENG-046', 'ENG-048', 'ENG-063']));
   const s = S[k]; if (!s) return '';
   let body = `<p>${esc(s.why)}</p>`;
@@ -1876,7 +1876,7 @@ function inspCard(k) {
     <dl class="fi-dl">${row('Areal mass', `${Math.round(s.areal_kg_m2).toLocaleString('en')} kg/m²`)}${row('Neutrons through to the winding', s.transmission.toExponential(1))}${row('Mass per engine', `${Math.round(s.mass_t).toLocaleString('en')} t`, 'bad')}</dl><p class="meta">${esc(s.status)}</p>`;
   if (k === 'D') body += `<dl class="fi-dl">${s.rows.map(x => row(`${x.id}: turn needed`, `${x.psi_needed_mrad.toFixed(0)} mrad (Pt θc ${x.theta_c_1keV_mrad.toFixed(0)} mrad at 1 keV)`, 'bad')).join('')}</dl>`;
   const tag = k === 'B' ? 'adopted direction' : k === 'C' ? 'archived' : s.verdict.toLowerCase();
-  return `<h4>${esc(s.title)} <span class="st st-${s.verdict.startsWith('NO') || k === 'C' ? 'OPEN' : 'WORKING'}">${esc(tag)}</span></h4>${primNote()}${body}${tail(probsFor(k, k === 'A' ? ['ENG-040', 'ENG-042'] : k === 'B' ? ['ENG-052', 'ENG-057'] : k === 'C' ? ['ENG-043', 'ENG-054'] : ['ENG-041']))}`;
+  return `<h4>${esc(s.title)} <span class="st st-STATE">${esc(tag)}</span></h4>${primNote()}${body}${tail(probsFor(k, k === 'A' ? ['ENG-040', 'ENG-042'] : k === 'B' ? ['ENG-052', 'ENG-057'] : k === 'C' ? ['ENG-043', 'ENG-054'] : ['ENG-041']))}`;
 }
 function inspect(k, prim = null) { inspId = k; inspPrim = prim; const el = $('insp'); if (el) el.innerHTML = inspCard(k); document.querySelectorAll('[data-insp]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.insp === k))); }
 readEl.addEventListener('click', ev => { const b = ev.target.closest('[data-insp]'); if (b) inspect(b.dataset.insp);
@@ -2054,7 +2054,7 @@ function optFor(st) {
   const O = OPT(); if (!O || !CFG_STAGES.has(st)) return '';
   const R = O.research, ref = O.geos.find(g => g.key === 'drawn|0'), best = O.geos.find(g => g.key === R.key), on = CFG === 'research';
   const row = (a, b, c = '') => `<div><dt>${a}</dt><dd class="num ${c}">${b}</dd></div>`, dl = h => `<dl class="fi-dl">${h}</dl>`;
-  const head = `<h3 class="fi-h">Original vs research geometry ${chip('SAMPLED')}</h3><p class="meta">${on ? '<b>Research geometry shown</b>' : 'Original shown'}: ${esc(R.label)}. Research geometry, not canon; the switch above changes the scene and the ledger.</p>`;
+  const head = `<h3 class="fi-h">Original vs research geometry ${chip('SAMPLED')}</h3><p class="meta">${on ? '<b>Research geometry shown</b>' : 'Original shown'}: ${esc(R.label)}. Research geometry, not part of the official design; the switch above changes the scene and the ledger.</p>`;
   const ks = v => `${Math.round(v / 1e3).toLocaleString('en')} km/s`, B0 = O.base;
   const cmp = (lab_, f) => [lab_, f(B0['drawn|0'].vacuum), f(B0[R.key].vacuum), f(B0[R.key].cavity)];
   const H = ['', 'Original', 'Research (vacuum)', 'Research (cavity)'];
@@ -2114,11 +2114,11 @@ function pulseFor(st) {
       + `<p class="meta">${esc(F.size)}</p><p class="meta">${esc(F.window)}</p><p class="meta">${esc(F.levers)}</p>` + P_(['ENG-073', 'ENG-074', 'ENG-080']);
     case 'magnets': case 'startup': { const M = P.magnets, r = pulseRow();
       return head('Capture field for each pulse, and the coil set')
-        + tbl(['Target mass', 'Charged energy basis: burn ledger', 'Operating point', 'Field at the burn', 'Plasma cavity in the drawn coils', 'Dent in the drawn coils’ field energy'],
+        + tbl(['Target mass', 'Charged energy basis: burn balance', 'Operating point', 'Field at the burn', 'Plasma cavity in the drawn coils', 'Dent in the drawn coils’ field energy'],
           size.map(q => [nm(q), GJ(q.W_burn_J), GJ(q.W_op_J), `${q.B_burn_T.toFixed(2)} T`, `${q.cavity_m.toFixed(2)} m`, pct(q.ripple)]))
         + `<p class="meta">The drawn research coils hold ${GJ(P.W_built_J)}; the selected pulse (×${fx(cur)}) needs ${GJ(r.W_burn_J)} on the burn-ledger basis. ${esc(F.basis)}</p>`
         + tbl(['Coil case', 'Stored energy', 'W / E', 'Peak at winding', 'Hoop', 'Largest axial', 'Net axial', 'Quench modules (10 s)', 'Mass today', 'With assumed materials'],
-          M.cases.map(c => [esc(`${c.basis === 'burn' ? 'Burn ledger' : 'Operating point'}: ${c.distribution}`), GJ(c.W_J), c.W_over_E.toFixed(1), `${c.B_wind_T.toFixed(1)} T`, `${c.hoop_GN.toFixed(1)} GN`,
+          M.cases.map(c => [esc(`${c.basis === 'burn' ? 'Burn balance' : 'Operating point'}: ${c.distribution}`), GJ(c.W_J), c.W_over_E.toFixed(1), `${c.B_wind_T.toFixed(1)} T`, `${c.hoop_GN.toFixed(1)} GN`,
             `${c.Fx_max_GN.toFixed(2)} GN`, `${Math.abs(c.Fx_net_MN).toFixed(1)} MN`, c.quench_modules, `${Math.round(c.today_t).toLocaleString('en')} t`, `${Math.round(c.best_t).toLocaleString('en')} t`]))
         + tbl(['Ring', ...Object.keys(M.distribution.mult).map(k => k.replace('RING_', ''))], [['Current × (optimised)', ...Object.values(M.distribution.mult).map(v => v.toFixed(2))]])
         + `<p class="meta">Rings 1-6 are C1, C2, L1, L2, L3, L4. ${esc(F.magnets)} ${esc(F.conductor)} ${esc(F.loads)}</p>` + P_(['ENG-075', 'ENG-076', 'ENG-077']); }

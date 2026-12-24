@@ -8,6 +8,7 @@ extends RefCounted
 
 const REACH_M := 3.0
 const BEACON_HEIGHT_M := 2.2
+const LABEL_BELOW_THE_TOP_M := 0.15
 const BEACON_RADIUS_M := 0.22
 const COLOR_NEXT := Color(1.0, 0.78, 0.25)
 const COLOR_OPEN := Color(0.45, 0.80, 1.0)
@@ -146,7 +147,7 @@ func _beacon(cp: Dictionary) -> Node3D:
 	label.outline_size = 8
 	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	label.no_depth_test = false
-	label.position = Vector3(0, BEACON_HEIGHT_M - 0.6, 0)
+	label.position = Vector3(0, BEACON_HEIGHT_M - LABEL_BELOW_THE_TOP_M, 0)     # above a standing body's head
 	root.add_child(label)
 	root.visible = cp["kind"] in ["point", "deck", "back", "trunk"]
 	f["node"].add_child(root)
@@ -167,7 +168,7 @@ func _paint(cp: Dictionary, c: Color, alpha: float) -> void:
 	m.albedo_color = Color(c.r, c.g, c.b, alpha)
 	var label := root.get_child(1) as Label3D
 	label.modulate = c
-	label.text = ("%s  ✓" % cp["title"]) if is_done(cp) else str(cp["title"])
+	label.text = ("%s · done" % cp["title"]) if is_done(cp) else str(cp["title"])
 
 func _refresh() -> void:
 	suggested = _first_open_from(suggested)

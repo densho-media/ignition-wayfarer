@@ -195,7 +195,7 @@ func goal_text() -> String:
 				todo = "SHIFT CHECK-IN DONE. Use at the work station again to take today's inspection outside (WF-7). The ladder leads back down to the ring."
 			else:
 				todo = "SHIFT CHECK-IN DONE. The ladder leads back down to the ring; Outside steps out of the ship."
-	return "WORKER SHIFT %d/%d. %s\n%s." % [done.size(), STEPS.size(), todo, here]
+	return "CREW SHIFT %d/%d. %s\n%s." % [done.size(), STEPS.size(), todo, here]
 
 func lines() -> Array:
 	var out: Array = []

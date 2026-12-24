@@ -34,5 +34,23 @@ class FirstIgnitionD(unittest.TestCase):
         self.assertLess(r['g_peak'], self.r['whole_mission']['acceleration']['g_peak'])
 
 
+class RunawayOnThePublishedShip(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        import ship
+        cls.ship, cls.r = ship, json.loads(ship.RESULT.read_text())
+
+    def test_results_are_current(self):
+        P = self.ship.plant()
+        self.assertEqual(self.r['inputs_hash'], self.ship.inputs_hash(P), 'rerun lab/studies/first-ignition-d/ship.py')
+
+    def test_latest_stop_spends_the_whole_tank_on_speed_and_braking(self):
+        P = self.r['plant']; dv_c = P['ve_m_s'] * math.log(P['departure_t'] / P['dry_t']) / m.C
+        self.assertAlmostEqual(self.r['latest_stop']['v_c'] * 2, dv_c, places=6)
+
+    def test_the_runaway_reaches_the_mission_speed_early_by_the_saturation_factor(self):
+        self.assertAlmostEqual(self.r['runaway']['days_to_0016c'] * self.r['k_sat'], self.r['plant']['planned_burn_d'], delta=0.05)
+
+
 if __name__ == '__main__':
     unittest.main()

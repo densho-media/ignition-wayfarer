@@ -1,0 +1,59 @@
+{
+ "study": "first-ignition-d/ship",
+ "status": "CANDIDATE (not canon)",
+ "plant": {
+  "source": "data/wayfarer_3d.toml through operating_point.report; radiator ceiling from technology register FT-15",
+  "engines": 4,
+  "partner_lag_s": 0.05,
+  "departure_t": 16355.927779217669,
+  "dry_t": 6021.540920842221,
+  "jet_W": 209012083344729.94,
+  "ve_m_s": 19201172.08,
+  "thrust_N": 21770763.000706356,
+  "hot_T_K": 1800.0,
+  "ceiling_K": 2400.0,
+  "absorbed_W": 10450604167.236498,
+  "other_hot_W": 3600375149.724607,
+  "hot_capacity_W": 14401500598.898428,
+  "planned_burn_d": 36.90721041758283,
+  "planned_g": [
+   0.13573060666682735,
+   0.17424875179635452
+  ],
+  "crew": 12,
+  "mission_v_c": 0.016
+ },
+ "k_sat": 1.6675133187623803,
+ "runaway": {
+  "g_start": 0.22633259438063252,
+  "g_end": 0.6147727992612925,
+  "days_to_empty": 63.263869354158835,
+  "days_to_0016c": 22.13888888888889,
+  "thrust_N": 36303037.263297096
+ },
+ "latest_stop": {
+  "day": 39.373589470207826,
+  "v_c": 0.03199999999999999,
+  "g": 0.3730189306341598
+ },
+ "heat": {
+  "T_K": 1978.628972943495,
+  "ceiling_K": 2400.0,
+  "area_loss_to_ceiling": 0.5380313658256062
+ },
+ "pair_cut": [
+  {
+   "cut_pair_day": 4.0,
+   "days_to_0016c": 40.270833333333336
+  },
+  {
+   "cut_pair_day": 10.0,
+   "days_to_0016c": 34.270833333333336
+  },
+  {
+   "cut_pair_day": 20.0,
+   "days_to_0016c": 24.270833333333332
+  }
+ ],
+ "inputs_hash": "e63fd9bd3703347b"
+}

@@ -7,7 +7,7 @@
 .fj-stage { display: grid; align-content: center; position: relative; background: #05070B; border: 1px solid var(--line-strong); border-radius: 6px; padding: 10px 10px 34px; min-width: 0; }
 .fj-stage svg { display: block; width: 100%; height: auto; max-height: 62vh; }
 .fj-stage-sq svg { max-width: 440px; margin: 0 auto; }
-.fj-tag { position: absolute; left: 10px; bottom: 5px; margin: 0; font: 11px var(--mono); color: var(--muted); pointer-events: none; }
+.fj-tag { position: absolute; left: 10px; bottom: 5px; margin: 0; font: 12px var(--mono); color: var(--muted); pointer-events: none; }
 .fj-side { border: 1px solid var(--line-strong); border-radius: 6px; padding: 10px 12px; background: var(--surface-1); min-width: 0; }
 .fj-side h3 { margin: 0 0 6px; } .fj-side p { margin: 6px 0; font-size: 14px; }
 .fj-side dl { margin: 6px 0; } .fj-side dt { margin-top: 8px; } .fj-side dd { margin: 2px 0 0; font-size: 13px; }

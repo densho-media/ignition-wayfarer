@@ -12,6 +12,8 @@ import json
 from html import escape as esc
 
 import shield_terms
+import story_fold
+from wos import SIM_NAME
 
 HEAD = '''
 <link rel="stylesheet" href="../ignition.css">
@@ -23,6 +25,8 @@ REPO = 'https://github.com/densho-media/ignition-wayfarer/blob/main/'
 LABEL = {'MEASURED': 'measured', 'THEORY': 'physics', 'EXTRAPOLATION': 'extrapolated', 'MODEL': 'model', 'CANDIDATE': 'candidate',
          'ESTIMATE': 'estimate', 'FICTIONAL': 'fictional · zero credit', 'OPEN': 'open'}
 STANDING = {'SCIENCE_BASELINE': 'CANDIDATE', 'CANDIDATE': 'CANDIDATE', 'FICTION_DELTA_ZERO_CREDIT': 'FICTIONAL'}
+NO_LOOK_AHEAD = {'FLIP': 'during the 300 s turn, until two telescopes have locked again', 'POWER_LOSS': 'after a power loss, because the turrets close by themselves',
+                 'BRAKING': 'straight ahead while braking, where the exhaust blocks the view'}
 STATE_TITLE = {'STOWED': 'At rest', 'ACCELERATION': 'Acceleration', 'COAST': 'Coast', 'SURVEY': 'Survey', 'FLIP': 'Flip',
                'BRAKING': 'Braking', 'ENGINE_OUT': 'Engine out', 'POWER_LOSS': 'Power loss'}
 
@@ -87,8 +91,8 @@ def build(e, d, out_dir, revision, built, page):
   <div class="dp-bar">
     <span class="nav" role="toolbar" aria-label="Sequence"><button type="button" id="play" aria-label="Play the sequence">▶ Play</button>
       <button type="button" id="prev" aria-label="Previous state">◀</button><button type="button" id="next" aria-label="Next state">▶</button></span>
-    <span class="seg" role="radiogroup" aria-label="Physics view"><button type="button" role="radio" data-view="baseline" aria-checked="true">Science Baseline</button>
-      <button type="button" role="radio" data-view="fiction" aria-checked="false">Fiction view</button></span>
+    <span class="seg" role="radiogroup" aria-label="Physics view"><button type="button" role="radio" data-view="baseline" aria-checked="true">Physics only</button>
+      <button type="button" role="radio" data-view="fiction" aria-checked="false">With fiction</button></span>
     <span class="seg" role="radiogroup" aria-label="Framing"><button type="button" role="radio" data-frame="ship" aria-checked="true">Whole ship</button>
       <button type="button" role="radio" data-frame="bow" aria-checked="false">Bow close</button>
       <button type="button" role="radio" data-frame="stern" aria-checked="false">Stern close</button></span>
@@ -103,7 +107,7 @@ def build(e, d, out_dir, revision, built, page):
       <div class="dp-aft"><canvas id="dp-aft" role="img" aria-label="View from behind the ship: the Stern Shield, the Shield Skirt, the four engines with their Engine Armour and plume state"></canvas>
       <span>From behind, looking forward</span></div></div>
     <div class="evcap dp-cap" id="cap" aria-live="polite"></div>
-    <p class="dp-tag">Drawn to scale from the DUST-5 candidate · grains illustrative · <span id="motion"></span></p>
+    <p class="dp-tag">Drawn to scale · grains illustrative · <span id="motion"></span></p>
   </div>
   <fieldset class="dp-layers"><legend>Protection layers: switch one off to see what it shadows</legend>{toggles}</fieldset>
   <p class="meta" id="layer-note" aria-live="polite"></p>
@@ -153,11 +157,11 @@ def build(e, d, out_dir, revision, built, page):
     extra = ''
     if P:
         cm = P['curtain_loss_ms']
-        gaps = ', '.join(f'{STATE_TITLE.get(x["state"], x["state"]).lower()} ({esc(x["duration"])})' for x in P['observation']['gaps'])
-        extra = (f'<ul class="dp-gaps"><li>{cl("THEORY")} <b>If the exhaust curtain fails under thrust</b> (E1), the inner Stern Shield and inner Engine Armour reach their '
-                 f'ceiling in {cm[0]:g} to {cm[1]:g} ms: they are consumables after such a trip, not protection through it. {cl("OPEN")}</li>'
+        gaps = '; '.join(NO_LOOK_AHEAD[x['state']] for x in P['observation']['gaps'])
+        extra = (f'<ul class="dp-gaps"><li>{cl("THEORY")} <b>If the exhaust curtain fails under thrust</b>, the inner Stern Shield and inner Engine Armour reach their '
+                 f'ceiling in {cm[0]:g} to {cm[1]:g} ms: they burn up in such a failure and have to be replaced. {cl("OPEN")}</li>'
                  f'<li>{cl("THEORY")} <b>Heat not yet booked.</b> In the fiction view the stern absorbs about {P["stern_absorbed_GW"]:g} GW from the plumes and relays about '
-                 f'{P["relayed_onto_hot_MW"]:.0f} MW onto the hot radiators; no ledger carries it yet.</li>'
+                 f'{P["relayed_onto_hot_MW"]:.0f} MW onto the hot radiators; the heat budget does not count it yet.</li>'
                  f'<li>{cl("CANDIDATE")} <b>Times with no look ahead:</b> {gaps}. An independent emergency view that works with every turret stowed and no ship power '
                  f'is still a requirement, not a design. {cl("OPEN")}</li></ul>')
     rn, rl, rh = res['ref_NOMINAL'], res['ref_LOW'], res['ref_HIGH']
@@ -165,17 +169,17 @@ def build(e, d, out_dir, revision, built, page):
                          f'<td class="num">{g(res["inbound_NOMINAL"][k])}</td></tr>')
     gap = ex['reference']['brow']
     left = f'''<div class="scroll" tabindex="0"><table><caption>Expected grains that get through, per one-way leg {cl("ESTIMATE")}</caption>
-<thead><tr><th scope="col">Engine first</th><th scope="col">LOW dust</th><th scope="col">NOMINAL</th><th scope="col">HIGH</th><th scope="col">Braking inbound, NOMINAL</th></tr></thead>
+<thead><tr><th scope="col">Engine first</th><th scope="col">Thin dust</th><th scope="col">Expected dust</th><th scope="col">Worst case</th><th scope="col">Braking inbound</th></tr></thead>
 <tbody>{rrow("disc", "Behind the Stern Shield")}{rrow("armoured", "Engine Armour")}{rrow("bores", "The four exhaust bores (cannot be covered)")}</tbody></table></div>
 <ul class="dp-gaps">
-<li>{cl("ESTIMATE")} <b>Bow first, about {n(gap)} grains per leg get past the Bow Shield</b> (NOMINAL; {g(ex["with_d5_band_reference"]["LOW"]["brow"])} LOW to
-  {n(ex["with_d5_band_reference"]["HIGH"]["brow"])} HIGH). A plain stand-off would need {bs["reference"]["NOMINAL"]["standoff_m"]:.0f} m; the ship has 2 m. This is the largest open gap,
+<li>{cl("ESTIMATE")} <b>Bow first, about {n(gap)} grains per leg get past the Bow Shield</b> (from {g(ex["with_d5_band_reference"]["LOW"]["brow"])} in thin dust to
+  {n(ex["with_d5_band_reference"]["HIGH"]["brow"])} in the worst case). To stop them with distance alone, the front layer would have to fly {bs["reference"]["NOMINAL"]["standoff_m"]:.0f} m ahead; it flies 2 m ahead. This is the largest open gap,
   and no layer on this page closes it.</li>
-<li>{cl("ESTIMATE")} <b>The flip.</b> For 300 s the long side leads with no stand-off: {g(ex["reference"]["flip_side"])} grains per leg, {g(ex["flip_per_hour"]["reference"])} per hour if the turn hangs.</li>
-<li>{cl("ESTIMATE")} <b>Where the ship brakes matters.</b> Braking inbound through the Kuiper belt multiplies every engine-first count; the mission rule is to brake beyond the dust peak.</li>
-<li>{cl("OPEN")} <b>The rule.</b> The design aim is {d["rule"]:g} grains per mission. {esc(d["criterion"]["reading"])}</li>
-<li>{cl("THEORY")} <b>Fields and the plume count zero.</b> A grain's own few-volt charge gives it a magnetic rigidity of 10<sup>7</sup> to 10<sup>11</sup> T m: no field on the ship turns it.
-  The Science Baseline credits nothing active, and every number above holds with all fiction switched off.</li></ul>
+<li>{cl("ESTIMATE")} <b>The flip.</b> For 300 s the long side of the ship leads with no layer in front of it: {g(ex["reference"]["flip_side"])} grains per leg, {g(ex["flip_per_hour"]["reference"])} per hour if the turn hangs.</li>
+<li>{cl("ESTIMATE")} <b>Where the ship brakes matters.</b> Braking inbound through the Kuiper belt multiplies every engine-first count; so the ship brakes beyond the thickest dust.</li>
+<li>{cl("OPEN")} <b>The rule.</b> The design aim is {d["rule"]:g} grains per mission for the whole ship. No layout of layers meets it yet: the bow in cruise and the four open
+  exhaust bores each exceed it alone.</li>
+<li>{cl("THEORY")} <b>Fields and the plume count zero.</b> A grain carries so little charge for its weight that no field on the ship can turn it. Every number above holds with all fiction switched off.</li></ul>
 {extra}
 <p class="meta">Every count is an estimate on the dust-impacts rules, extrapolated 40 to 480 times above any test speed: a ranking, not a capability. No count here shows
 that the ship survives a mission.</p>'''
@@ -191,20 +195,20 @@ that the ship survives a mission.</p>'''
     names = ''.join(f'<tr><th scope="row">{esc(a)}</th><td>{esc(b)}</td></tr>' for a, b in d['legacy_names'])
     mb = d['model_base']
     pins = ', '.join(f'{k} <code>{esc(str(v))}</code>' for k, v in mb.items())
-    body = f'''<header><p class="eyebrow">Simulations · dust protection · candidate</p><h1>Dust Protection System</h1>
+    body = f'''<header><p class="eyebrow">Simulation · dust protection</p><h1>{SIM_NAME["protection"]}</h1>
 <p class="lead">At 0.016 c a grain a fifth of a millimetre across carries the energy of a car at {g(car(180.0))} km/h. Wayfarer answers with passive walls, a net that feels every hit and strict rules
 for when anything may move. Step through a leg and see which face leads, what protects it, and what still gets through.</p>
-<p>{cl("CANDIDATE")} {"on the production model as a candidate, not yet part of the official design" if P else "lab candidate, not the production ship"} · {cl("FICTIONAL")} fields and plume drawn only on request ·
- {cl("OPEN")} the bow-first gap stays open · <a href="{lab}">the candidate behind this page</a> · <a href="../mission/">the whole 0.016 c leg</a></p></header>
+</header>
+{stage}
 <section id="hazard"><h2>Why dust is the hazard</h2>{steps}
 <details><summary>Grain by grain at cruise</summary><div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Grain</th><th scope="col">Mass</th>
 <th scope="col">Energy at 0.016 c</th><th scope="col">Same energy as a 1 t car at</th><th scope="col">What it is</th></tr></thead><tbody>{ladder}</tbody></table></div>
 <p class="meta">{esc(H["speed"]["note"])} {esc(tg["note"])}</p></details></section>
-{stage}
 <section id="layers"><h2>What each layer does</h2><div class="dp-cards">{lc}</div>
 <p class="meta">{cl("CANDIDATE")} {esc(mass)} The ship's mass budget does not read these numbers.</p></section>
 <section id="left"><h2>What still gets through</h2>{left}</section>
 <section id="standing"><h2>What this is, and what it is not</h2>
+<p><a href="{lab}">The study behind this page</a> · <a href="../mission/">the whole 0.016 c leg</a></p>
 <ul><li><b>A candidate on the real ship.</b> {standing}</li>
 <li><b>States, not a simulation.</b> Each state is a row of the DPA-4 mission replay with the DUST-4 state matrix; nothing here is simulated again. The flip is drawn
   mid-turn; time is not to scale.</li>
@@ -216,7 +220,8 @@ for when anything may move. Step through a leg and see which face leads, what pr
 <details><summary>Sources and pins</summary><p>Data: <a href="{REPO}lab/variants/whole-ship-dust-protection/results/dws.json" rel="noopener">dws.json</a> and
 <a href="{REPO}lab/variants/whole-ship-dust-protection/results/states.json" rel="noopener">states.json</a> (DUST-5, inputs {esc(d["inputs_hash"])}), the hazard examples of
 DUST-1 and the architecture of DUST-4 (<a href="{REPO}lab/studies/dust-protection-system/REPORT.md" rel="noopener">report</a>). Pins: {pins}.</p></details></section>'''
-    (out_dir / 'index.html').write_text(page('Dust Protection System · Wayfarer', 'How Wayfarer protects itself from dust at 0.016 c: the hazard, the layered '
+    body = story_fold.records(body, keep=('What still gets through',), basis=('What this is, and what it is not',), rename={'What this is, and what it is not': 'Source and basis: what this is, and what it is not'})
+    (out_dir / 'index.html').write_text(page(SIM_NAME['protection'], 'How Wayfarer protects itself from dust at 0.016 c: the hazard, the layered '
                                              'passive protection on the ship through every flight state, and what still gets through.',
                                              body, 2, revision, built, HEAD, kind='sim', crumb=('Simulations', 'simulations/'),
                                              guide=('protection', 'Which face of the ship meets the dust in each flight state, what protects it, and what gets through.',

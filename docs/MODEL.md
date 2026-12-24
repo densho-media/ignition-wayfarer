@@ -2257,8 +2257,8 @@ utility row.
 - **Fly while exploring (WF-9, #93).** The session holds the ship's flight (`godot/scripts/flight/flight_model.gd`), the #88 flight
   state ported to the runtime and fed by `data/simulations/wf_flight_v1.json` (exported from `lab/studies/flight-state`): one
   heliocentric float64 state on a fixed 60 s RK4 grid, planets on the scenario's Kepler orbits, the released ship mass, thrust and
-  exhaust speed. It advances every tick in every perspective at the helm's time warp (1x to 100,000x); the crew clock stays 1x. The
-  helm (`scenes/helm.tscn`, Helm on the walk's and EVA's top row, `#helm`) sets throttle (0-100 % at constant exhaust speed), course
+  exhaust speed. It advances every tick in every perspective: at the helm's time warp (1x to 100,000x) while someone is at the helm, at 1x
+  otherwise and from the arrival at Mars, which the helm announces; the crew clock stays 1x. The helm (`scenes/helm.tscn`, Helm on the walk's and EVA's top row, `#helm`) sets throttle (0-100 % at constant exhaust speed), course
   (yaw and pitch offsets of the burn) and warp, and hands the burns to a guidance law (zero-effort miss to the #88 arrival point at
   the arrival time). It shows the ship with the Sun, Earth, Mars and Jupiter drawn ship-centred at their true angular size
   (`solar_view.gd`, also outside in EVA) and a map of the inner solar system. A spacewalk is held while the engine thrusts. The
@@ -2489,7 +2489,15 @@ change which input triggers an action, never forces, speeds, propellant or permi
   never past full speed, panel size 100/125/150 %) are set there.
 - **Labels.** Every HUD line, goal, prompt and key list prints the player's current binding (`WfInput.label`, `WfInput.keys("{id}")`)
   as coloured key chips (`controls/key_text.gd`); an unbound optional action reads "unassigned". The web shell and the launcher pages
-  name actions, not keys.
+  name actions, not keys. The web export's font has no arrows, ticks or warning signs, so keys are named in words ("Up arrow", "Full
+  stop") and the HUDs use no such symbols.
+- **HUD size and layout.** The interface is drawn in CSS pixels on every screen (`wf_touch.gd ui_density`), enlarged up to 2x with a
+  desktop window larger than 1280 x 800; HUD text is 15 px or more (14 on a phone) on dark panels (`WfKeyText.dark_panel`). The
+  spacewalk shows speed, nitrogen, contact, next stop and the main keys; `evaops.details` (0, or More) shows every reading and key. On a
+  phone the text, the two sticks and the buttons have separate areas, world markers stay between them (`marker_area`), a utility button
+  without room moves into More, and one start screen explains the touch controls. While the flight round the ship runs, only its own
+  buttons stay on screen; the rest are under More.
+- **Cameras.** The walk's camera widens its field of view on an upright phone. The spacewalk camera swings past a part of the ship that comes between it and the astronaut. The helm's camera puts Mars to the right of the ship.
 - **Keyboard layouts.** Movement binds the key position (physical keycode), so a chosen key stays put on QWERTY, QWERTZ or AZERTY, and
   keeps the printed character the player pressed for its label (AZERTY's Z, not "W"); every other action binds the printed character.
 - **Profile and persistence.** `user://wayfarer_controls.cfg` (ConfigFile, schema 4): bindings, `[setup] confirmed`, lesson

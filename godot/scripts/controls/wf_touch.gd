@@ -9,10 +9,11 @@ extends CanvasLayer
 ## checks; looking goes through WfInput.add_look to the scene that takes it. The scene says what can be used now through
 ## WfInput.touch_provider ({move: "" | "1d" | "2d", actions: [[id, label, role]], utility: [[id, label]], look: bool}).
 ## MOB-002 (Explore Exterior) adds, all optional: turn: [left, right, up, down] hold ids for a second stick under the right thumb
-## (the right thumb then turns; the "Right" utility button switches it to looking), menu: [[id, label]] behind a More button,
+## (the right thumb then turns; "Right thumb" under More switches it to looking), menu: [[id, label]] behind a More button,
 ## help: [lines] for the help panel, and the role "hold" for a button held like a key (Up, Down, Brake).
 ## On a touch-first device (coarse pointer, no fine pointer, or -- --touch) the 2-D interface is scaled to CSS pixels, the 3-D
-## quality adapts to the frame time (wf_quality.gd, #124), and a touch welcome replaces the keyboard first launch. Desktop is unchanged.
+## quality adapts to the frame time (wf_quality.gd, #124), and a touch welcome replaces the keyboard first launch. A desktop browser
+## draws the interface at its screen's pixel ratio, enlarged with a window larger than DESKTOP_DESIGN_CSS_PX.
 
 const STICK_R := 58.0          # UI px (CSS px on a phone): stick travel at full strength
 const KNOB_R := 26.0
@@ -27,10 +28,15 @@ const HELP := {"demo.autoplay": "Let the chapter's body actions run by themselve
 	"ui.confirm": "The next chapter (Skip before its goal is reached).", "demo.pause": "Pause or resume the guided camera or chapter."}
 const MOUSE_AFTER_TOUCH_MS := 700   # a real mouse click this soon after a touch at the same place is the browser's echo of it
 const PAGE_ROW := Vector2(232.0, 58.0)    # the web page's Exit and Full screen buttons over the canvas (shell.html, top left)
+const NARROW_PX := 640.0
+const DESKTOP_DESIGN_CSS_PX := Vector2(1280.0, 800.0)
+const DESKTOP_ZOOM_MAX := 2.0
 
 var I: Node
 var primary := false           # touch-first device: compact layout, CSS-pixel UI, mobile 3-D resolution
 var dpr := 1.0
+var desktop_density := 1.0
+var util_without_room: Array = []   # utility actions the row has no space for: the More or help panel offers them
 var safe := [0.0, 0.0, 0.0, 0.0]    # left, top, right, bottom insets in UI px (CSS env(safe-area-inset-*), from the web shell)
 var claims := {}               # touch index -> {kind: stick | look | button | gui | none, id, at, start, node}
 var emulated := ""             # classification of the finger Godot emulates the mouse from: its mouse events are swallowed unless gui
@@ -49,7 +55,7 @@ var rstick_base := Vector2.ZERO
 var rstick_touch := -1
 var rstick_rest := Vector2.ZERO
 var turn_ids: Array = []       # the hold ids the turn stick drives now (released when the scene changes them)
-var right_look := false        # the right thumb looks instead of turning (the "Right" utility button)
+var right_look := false        # the right thumb looks instead of turning (chosen under More)
 var turned := false
 var probe := false             # -- --touch-probe: publish the touch state to the page (window.wayfarerTouch) for the browser check
 var probe_t := 0.0
@@ -83,8 +89,9 @@ func _ready() -> void:
 		primary = bool(_js("matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches", false))
 	if primary:
 		I.set_device("touch")
-		dpr = float(_js("window.devicePixelRatio || 1", DisplayServer.screen_get_scale()))
-		dpr = clampf(dpr, 1.0, 4.0)
+		dpr = _page_dpr(DisplayServer.screen_get_scale())
+	else:
+		_fit_desktop()
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(root)
@@ -112,21 +119,36 @@ func _js(code: String, fallback):
 	var v = JavaScriptBridge.eval(code, true)
 	return fallback if v == null else v
 
-## The 2-D content scale on a touch-first device: one UI pixel per CSS pixel (text and touch targets keep their physical size).
+func _page_dpr(fallback: float) -> float:
+	return clampf(float(_js("window.devicePixelRatio || 1", fallback)), 1.0, 4.0)
+
+func _fit_desktop() -> void:
+	if not OS.has_feature("web"):
+		return
+	dpr = _page_dpr(1.0)
+	var window_css := Vector2(float(_js("innerWidth", DESKTOP_DESIGN_CSS_PX.x)), float(_js("innerHeight", DESKTOP_DESIGN_CSS_PX.y)))
+	var window_zoom := minf(window_css.x / DESKTOP_DESIGN_CSS_PX.x, window_css.y / DESKTOP_DESIGN_CSS_PX.y)
+	desktop_density = dpr * clampf(window_zoom, 1.0, DESKTOP_ZOOM_MAX)
+
+## The 2-D content scale: one UI pixel per CSS pixel on a touch-first device, per CSS pixel times the window zoom on a desktop page.
 func ui_density() -> float:
-	return dpr if primary else 1.0
+	return dpr if primary else desktop_density
 
 func _read_safe() -> void:
 	var s = _js("JSON.stringify(window.wayfarerSafe || [0, 0, 0, 0])", "[0,0,0,0]")
 	var a = JSON.parse_string(str(s))
 	if a is Array and a.size() == 4:
-		# CSS px; UI px are CSS px on a touch-first device, device px otherwise
-		safe = a.map(func(x): return float(x) * (1.0 if primary else dpr))
+		safe = a.map(func(css_px): return float(css_px) * dpr / ui_density())
 
 func _on_resize() -> void:
 	release_all()                                # rotation or a browser bar: every finger starts again (no stuck stick)
-	if primary and OS.has_feature("web"):
-		var d := clampf(float(_js("window.devicePixelRatio || 1", dpr)), 1.0, 4.0)
+	if not primary:
+		var before := desktop_density
+		_fit_desktop()
+		if absf(desktop_density - before) > 0.001:
+			I.apply_ui_scale()
+	elif OS.has_feature("web"):
+		var d := _page_dpr(dpr)
 		if absf(d - dpr) > 0.01:                 # moved to another screen or zoomed: keep 1 UI px = 1 CSS px
 			dpr = d
 			I.apply()
@@ -381,7 +403,31 @@ func _button_at(p: Vector2) -> Dictionary:
 
 ## The top of the utility row (Map, ?): under the page's Exit row on an upright phone. A scene places its corner panel under util_top + TARGET.
 func util_top(vs: Vector2) -> float:
-	return float(safe[1]) + EDGE + (56.0 if primary and vs.x < 640.0 else 0.0)
+	return float(safe[1]) + EDGE + (56.0 if primary and narrow() else 0.0)
+
+func narrow() -> bool:
+	return _size().x < NARROW_PX
+
+## The y a compact scene's text starts at: under the page's Exit row and, on an upright phone, under the utility row too.
+func text_top() -> float:
+	return util_top(_size()) + TARGET + GAP if narrow() else float(safe[1]) + PAGE_ROW.y + 6.0
+
+## Where a world marker may be drawn on a compact screen: between the text, the sticks, the buttons and the scene's panels.
+func marker_area() -> Rect2:
+	var vs := _size()
+	var top := text_top()
+	var right := vs.x - float(safe[2]) - EDGE
+	var bottom := minf(rstick_rest.y if _turn_on() else _fixed_base().y, _fixed_base().y) - STICK_R - GAP
+	for r: Rect2 in occupied():
+		var centre := r.get_center()
+		if not narrow() and centre.x > vs.x * 0.6:
+			if r.end.y > util_top(vs) + TARGET + 1.0:
+				right = minf(right, r.position.x - GAP)
+		elif centre.y < vs.y * 0.5:
+			top = maxf(top, r.end.y + GAP)
+		elif narrow():
+			bottom = minf(bottom, r.position.y - GAP)
+	return Rect2(Vector2(float(safe[0]) + EDGE, top), Vector2(right - float(safe[0]) - EDGE, bottom - top))
 
 ## Screen rects (UI px) already taken: the page's buttons, the touch buttons and the panels the scene names (state.panels).
 ## Transient cards (the lesson card) place themselves clear of these.
@@ -480,21 +526,29 @@ func _refresh(force: bool) -> void:
 		var x: float = vs.x - safe[2] - EDGE
 		var util_y := util_top(vs)
 		var util: Array = state.get("utility", []).duplicate()
-		if state.get("turn", []).size() == 4:
-			util.append(["touch.right", "Right: Look" if right_look else "Right: Turn"])
 		if state.has("menu"):
 			util.append(["touch.menu", "More"])
 		util.append(["touch.help", "?", "util"])
 		util.reverse()
+		util_without_room.clear()
+		var row_left: float = float(safe[0]) + (EDGE if narrow() else PAGE_ROW.x)
 		for u in util:
 			var bn := _make_button(str(u[1]), "util")
+			if x - bn.size.x < row_left:
+				bn.visible = false
+				bn.queue_free()
+				util_without_room.push_front(u)
+				continue
 			bn.position = Vector2(x - bn.size.x, util_y)
 			x -= bn.size.x + GAP
 			buttons.append({"node": bn, "id": u[0], "role": "util", "label": u[1]})
 		# actions: bottom right, a column of rows from the bottom up; the primary action largest and nearest the thumb
 		var acts: Array = state.get("actions", [])
 		if state.get("turn", []).size() == 4:
-			_columns(acts, util_y + TARGET + GAP)
+			if narrow():
+				_rows_above_sticks(acts)
+			else:
+				_columns(acts, util_y + TARGET + GAP)
 			pad.queue_redraw()
 			return
 		var y: float = vs.y - safe[3] - EDGE
@@ -536,6 +590,26 @@ func _columns(acts: Array, top_y: float) -> void:
 		left = minf(left, col_x - bn.size.x)
 		buttons.append({"node": bn, "id": a[0], "role": role, "label": a[1]})
 	rstick_rest = Vector2(maxf(vs.x * 0.5 + STICK_R, left - GAP - STICK_R * 1.5), bottom - STICK_R * 1.4)
+
+## An upright phone with two sticks: the sticks rest in the lower corners and the actions stand in rows above them.
+func _rows_above_sticks(acts: Array) -> void:
+	var vs := _size()
+	var right: float = vs.x - safe[2] - EDGE
+	rstick_rest = Vector2(right - STICK_R * 1.4, _fixed_base().y)
+	var y: float = rstick_rest.y - STICK_R - GAP * 2.0
+	var x := right
+	var row_h := 0.0
+	for a in acts:
+		var role := str(a[2]) if a.size() > 2 else "game"
+		var bn := _make_button(str(a[1]), role)
+		if x - bn.size.x < safe[0] + EDGE and row_h > 0.0:
+			y -= row_h + GAP
+			x = right
+			row_h = 0.0
+		bn.position = Vector2(x - bn.size.x, y - bn.size.y)
+		x -= bn.size.x + GAP
+		row_h = maxf(row_h, bn.size.y)
+		buttons.append({"node": bn, "id": a[0], "role": role, "label": a[1]})
 
 func _make_button(text: String, role: String) -> Button:
 	var bn := Button.new()
@@ -683,23 +757,12 @@ func _show_panel() -> void:
 	panel.visible = true
 	match mode:
 		"welcome":
-			panel_title.text = "WAYFARER — TOUCH CONTROLS"
-			if I.experience == "exterior":
-				panel_body.text = ("Left thumb: a stick on the left half - thrust forward, back and sideways (on magnetic boots it walks).\n"
-					+ "Right thumb: a stick on the right half - turn. 'Right: Turn' at the top right switches it to looking around.\n"
-					+ "Buttons appear only when their action can be used: Grab, Push off, Boots, Tether, Up, Down, Brake …\n"
-					+ "More (top right) holds everything else: First Flight, assisted or manual flight, holds, resets.\n"
-					+ "? opens this help at any time. Turn the phone sideways for the widest view.\n\n"
-					+ "Show a short tip when a new action first appears?")
-			else:
-				panel_body.text = ("Left thumb: drag on the left half to walk or climb, where your body can.\n"
-					+ "Right thumb: drag on the right half to look around.\n"
-					+ "Buttons appear only when their action can be used: Grab, Push off, Release, Next …\n"
-					+ "Weightless, the stick does nothing: only a hand on a rail changes your motion.\n"
-					+ "? opens this help at any time. Turn the phone sideways for the widest view.\n\n"
-					+ "Show a short tip when a new action first appears?")
-			_panel_button("Start with tips (recommended)", finish_welcome.bind("SUGGESTED"), true)
-			_panel_button("Start without tips", finish_welcome.bind("EXPERIENCED"))
+			panel_title.text = "TOUCH CONTROLS"
+			var thumbs := ("Left thumb: fly forward, back and sideways. On magnetic boots it walks.\nRight thumb: turn.\n"
+				+ "Fly there: takes you to the next stop by itself.\nMore: everything else.") if I.experience == "exterior" \
+				else "Left thumb: walk or climb.\nRight thumb: look around.\nButtons appear when you can use them."
+			panel_body.text = thumbs + "\n?: this help and your settings." + ("\n\nHold the phone sideways for the widest view." if narrow() else "")
+			_panel_button("Start", finish_welcome.bind("SUGGESTED"), true)
 		"help":
 			panel_title.text = "CONTROLS"
 			var lines := []
@@ -727,6 +790,11 @@ func _show_panel() -> void:
 			_panel_button("Close", close_panel, true)
 			if state.has("menu"):
 				_panel_button("More actions", _open.bind("menu"))
+			else:
+				for u in util_without_room:
+					_panel_button(str(u[1]), _menu_pick.bind(str(u[0])))
+			if bool(_js("!!window.wayfarerCanFull && !document.fullscreenElement", false)):
+				_panel_button("Full screen", func(): close_panel(); _js("window.wayfarerFull()", null))
 			_panel_button("Look speed ×%.2f" % I.touch_look, _cycle_look)
 			_panel_button("Stick: %s" % I.touch_stick, _cycle_stick)
 			_panel_button("Tips: %s" % ("on" if I.preference != "EXPERIENCED" else "off"), _cycle_tips)
@@ -738,15 +806,17 @@ func _show_panel() -> void:
 			panel_title.text = "MORE"
 			panel_body.text = "Everything the keyboard can do here that has no button on screen."
 			_panel_button("Close", close_panel, true)
-			for m in state.get("menu", []):
+			var items: Array = util_without_room + state.get("menu", [])
+			if state.get("turn", []).size() == 4:
+				items.append(["touch.right", "Right thumb: %s" % ("looks" if right_look else "turns")])
+			for m in items:
 				_panel_button(str(m[1]), _menu_pick.bind(str(m[0])))
 	_layout_panel.call_deferred()
 
 ## A More item: close the panel (the scene runs again), then the action reaches the scene like its key.
 func _menu_pick(id: String) -> void:
 	close_panel()
-	log.append(["fire", id])
-	I.trigger(id)
+	_fire({"id": id})
 
 func _cycle_look() -> void:
 	var i: int = I.TOUCH_LOOKS.find(I.touch_look)

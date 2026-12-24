@@ -75,4 +75,4 @@ func _draw() -> void:
 	var sp := _to(Vector2(float(smp["r"][0]) / AU, float(smp["r"][1]) / AU))
 	draw_circle(sp, 3.0, Color(0.6, 1.0, 0.85))
 	var f := get_theme_default_font()
-	draw_string(f, Vector2(6, 14), "Sun-centred, ecliptic · arrival point: ring", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color(0.75, 0.85, 0.95, 0.85))
+	draw_string(f, Vector2(6, 17), "Ring: arrival", HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(0.75, 0.85, 0.95, 0.85))

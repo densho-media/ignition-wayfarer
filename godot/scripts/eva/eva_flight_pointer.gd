@@ -5,7 +5,7 @@ extends WfTourPointer
 
 const DRIFT_COLOR := Color(0.55, 0.95, 0.75)
 const SHOWN_FROM_M_S := 0.03
-const BELOW_THE_CARD_PX := 84.0
+const BELOW_THE_CARD_PX := 96.0
 
 func _init() -> void:
 	desktop_top_clear_px = BELOW_THE_CARD_PX
@@ -21,6 +21,8 @@ func _draw() -> void:
 	if camera.is_position_behind(ahead):
 		return
 	var at := camera.unproject_position(ahead)
+	if WfInput.compact() and not WfInput.touch.marker_area().has_point(at):
+		return
 	var speed := "%.2f m/s" % v.length()
 	var w: Dictionary = host.tour.waypoint()
 	if not w.is_empty():

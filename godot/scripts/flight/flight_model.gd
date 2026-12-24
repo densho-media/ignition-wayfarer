@@ -443,7 +443,7 @@ func phase_name() -> String:
 	return {"DEPARTURE": "EARTH PARKING ORBIT", "BURN_1": "BURN 1", "COAST": "COAST", "FLIP": "FLIP", "BURN_2": "BRAKING BURN"}.get(p, p)
 
 func thrusting() -> bool:
-	return ok and last_thrust > 0.0
+	return ok and mode != "ORBIT" and last_thrust > 0.0
 
 func dist_to(name: String) -> float:
 	var d := rel_body(name, sample())

@@ -80,6 +80,7 @@ def need(s):
                 departure_t=o['departure_mass_kg'] / 1e3, delta_v_m_s=o['delta_v_m_s'], cruise_c=o['delta_v_m_s'] / C_LIGHT,
                 exhaust_m_s=o['exhaust_velocity_m_s'], exhaust_c=o['exhaust_velocity_c'], thrust_N=o['peak_thrust_N'],
                 jet_W=o['peak_jet_power_W'], fusion_W=o['peak_fusion_power_W'], burn_d=o['duration_d'], burns=m['burns'],
+                burn_days=[kg / o['peak_mass_flow_kg_s'] / 86400 for kg in m['burn_expelled_kg']],
                 accel_g=o['accel_g'], propellant_t=m['propellant_kg'] / 1e3, species_t={k: v / 1e3 for k, v in r['species_kg'].items()},
                 absorbed_fraction=o['absorbed_fraction'], hot_budget_W=o['hot_budget_W'], mass_flow_kg_s=o['peak_mass_flow_kg_s'],
                 engines=4)

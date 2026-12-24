@@ -20,6 +20,7 @@
 .toc a:hover { border-color: var(--accent); text-decoration: none; }
 .toc a b { color: var(--action); font-weight: 600; }
 .scroll { overflow-x: auto; max-width: 100%; margin: 4px 0 12px; }
+.scroll :is(td, th) { overflow-wrap: break-word; }
 table.register td:first-child code, .problem h3 code { white-space: nowrap; }
 td.num { white-space: nowrap; font-variant-numeric: tabular-nums; }
 table.meta th { width: 170px; }
@@ -32,7 +33,7 @@ table.meta th { width: 170px; }
 .card.topic:hover { border-left-color: var(--fn); }
 .card .meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
 .card strong { font-size: 17px; color: var(--ink-strong); }
-.card .kicker { font-size: 11px; letter-spacing: 0.2em; color: var(--accent); text-transform: uppercase; }
+.card .kicker { font-size: 12px; letter-spacing: 0.2em; color: var(--accent); text-transform: uppercase; }
 .card .meta { margin-top: auto; }
 .story .choices .choice { min-height: 150px; }
 .quote { border-left: 2px solid var(--accent-2); padding: 4px 0 4px 16px; margin: 4px 0 12px; }
@@ -45,7 +46,7 @@ table.meta th { width: 170px; }
 .figure { background: var(--surface-1); border: 1px solid var(--line); border-radius: var(--r-2); padding: 12px; margin: 6px 0 10px; }
 .figure-svg { width: 100%; height: auto; display: block; }
 .figure-svg .lbl { font: 12px var(--font); fill: var(--ink); paint-order: stroke; stroke: var(--surface-1); stroke-width: 4px; stroke-linejoin: round; }
-.figure-svg .ax { font: 11px system-ui, sans-serif; fill: var(--muted); }
+.figure-svg .ax { font: 12px system-ui, sans-serif; fill: var(--muted); }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: var(--muted); margin: 8px 0 0; }
 .legend i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; vertical-align: -1px; border-radius: 2px; }
 .problem { border-top: 1px solid var(--line); padding: 14px 0 4px 14px; }
@@ -61,14 +62,6 @@ table.meta th { width: 170px; }
 .notes { font-size: 14px; padding-top: 8px; }
 .notes pre { overflow-x: auto; background: var(--surface-1); padding: 10px; border-radius: var(--r-1); }
 @media (max-width: 560px) { .problem dl { grid-template-columns: 1fr; } table.meta th { width: auto; } }
-.story section.teaser { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 18px; align-items: start; padding: 16px;
-  background: var(--surface-1); border: 1px solid var(--line-strong); border-top: 2px solid var(--wf-radiator); border-radius: var(--r-2); }
-.teaser .shot img { width: 100%; height: auto; display: block; border-radius: 4px; border: 1px solid var(--line); }
-.teaser h2 { margin-top: 0; }
-.teaser .go { display: inline-block; color: var(--action-ink); background: var(--action); padding: 8px 14px; border-radius: var(--r-1); font-weight: 600; }
-.teaser .go:hover { text-decoration: none; background: var(--action-hover); }
-.teaser .pick { display: flex; flex-direction: column; gap: 2px; font-size: 13px; }
-@media (max-width: 760px) { .story section.teaser { grid-template-columns: 1fr; } }
 .card .st { white-space: normal; overflow-wrap: anywhere; }
 
 /* engineering/vertex/ section 4, Engine anatomy: a functional review swatch beside each group's name (never the only cue) */
@@ -91,7 +84,7 @@ table.meta th { width: 170px; }
 .figs img { max-width: 100%; height: auto; display: block; }
 .figure-svg.field .fiji { fill: var(--wf-violet); opacity: 0.85; }
 .figure-svg.field .fiji.g2 { fill: var(--good); } .figure-svg.field .fiji.g3 { fill: var(--accent); } .figure-svg.field .fiji.g4 { fill: var(--info); } .figure-svg.field .fiji.g5 { fill: var(--wf-radiator); }
-.figure-svg.field .lbl { font: 10px var(--mono); fill: var(--ink); }
+.figure-svg.field .lbl { font: 12px var(--mono); fill: var(--ink); }
 
 .figure-svg .sv-bad { fill: var(--bad); } .figure-svg .sv-warn { fill: var(--warn); } .figure-svg .sv-good { fill: var(--good); } .figure-svg .sv-info { fill: var(--info); opacity: 0.55; }
 .figure-svg .sl { fill: none; stroke-width: 1.8; }
@@ -106,17 +99,18 @@ table.meta th { width: 170px; }
 .targets-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin: 4px 0 10px; }
 .target { display: flex; flex-direction: column; padding: 16px; background: var(--surface-1); border: 1px solid var(--line-strong);
   border-top: 2px solid var(--accent); border-radius: var(--r-2); font-size: 14px; }
-.target .kicker { font-size: 11px; letter-spacing: 0.2em; color: var(--accent); text-transform: uppercase; margin: 0 0 4px; }
+.target .kicker { font-size: 12px; letter-spacing: 0.2em; color: var(--accent); text-transform: uppercase; margin: 0 0 4px; }
 .story .target .target-v { font-size: clamp(34px, 6vw, 44px); line-height: 1.05; font-weight: 600; color: var(--ink-strong);
   font-variant-numeric: tabular-nums; margin: 0 0 6px; }
 .story .target .target-s { color: var(--ink); margin: 0 0 10px; }
 .target dl { margin: 0; display: grid; gap: 2px 0; }
-.target dt { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-top: 10px;
+.target dt { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-top: 10px;
   padding-top: 8px; border-top: 1px solid var(--line); }
 .target dd { margin: 2px 0 4px; }
 .target a, .target-key a { text-decoration: underline; text-underline-offset: 2px; }
 .target-key { font-size: 13px; color: var(--muted); }
 .target-key p { margin: 6px 0 0; }
-.st-RELEASED { color: var(--good); border-color: var(--good); }
-.st-CANDIDATE { color: var(--info); border-color: var(--info); }
-.st-SIMULATION { color: var(--warn); border-color: var(--warn); }
+
+
+/* One reading column on every page: centred, 1080 px; only an interactive stage goes wider. */
+.wrap.story > :not(.ign) { width: 100%; max-width: 1080px; margin-left: auto; margin-right: auto; }

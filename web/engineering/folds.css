@@ -1,0 +1,19 @@
+/* Closed folds of the Engineering pages (tools/story_fold.py) */
+.story .fold { border: 1px solid var(--line-strong); border-radius: var(--r-2); background: var(--surface-1); margin: 0 0 8px; }
+.story .fold > summary { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 10px 16px; cursor: pointer; list-style: none; }
+.story .fold > summary::-webkit-details-marker { display: none; }
+.story .fold > summary::after { content: ""; flex: none; width: 8px; height: 8px; margin: 0 4px 4px auto; border-right: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent); transform: rotate(45deg); }
+.story .fold[open] > summary::after { transform: rotate(225deg); margin-bottom: -4px; }
+.story .fold > summary:hover { background: var(--surface-2); }
+.story .fold > summary :is(h2, h3) { margin: 0; padding: 0; border: 0; }
+.story .fold > summary h3 { font-size: 15px; }
+.fold-body { padding: 4px 16px 14px; }
+.story section:has(> .fold > summary > h2) + section:has(> .fold > summary > h2) { margin-top: -26px; }
+.keynums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.keynums li { padding: 12px 14px; background: var(--surface-1); border: 1px solid var(--line-strong); border-radius: var(--r-2); font-size: 13px; color: var(--muted); }
+.keynums b { display: block; font-size: clamp(18px, 4.6vw, 26px); line-height: 1.15; color: var(--ink-strong); font-variant-numeric: tabular-nums; }
+@media (max-width: 560px) { .keynums { gap: 6px; } .keynums li { padding: 10px; font-size: 12px; } .fold-body { padding: 4px 12px 12px; } }
+.story a.go { display: inline-block; color: var(--action-ink); background: var(--action); padding: 10px 14px; border-radius: var(--r-1); font-weight: 600; }
+.story a.go:hover { text-decoration: none; background: var(--action-hover); }
+.problem-list { gap: 10px; }

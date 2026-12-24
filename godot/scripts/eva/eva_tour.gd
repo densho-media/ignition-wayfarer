@@ -129,7 +129,7 @@ func _refresh() -> void:
 		((root.get_child(0) as MeshInstance3D).material_override as StandardMaterial3D).albedo_color = c
 		var label := root.get_child(1) as Label3D
 		label.modulate = c
-		label.text = ("%s  ✓" % cp["title"]) if is_done(cp) else str(cp["title"])
+		label.text = ("%s · done" % cp["title"]) if is_done(cp) else str(cp["title"])
 		root.visible = touring and guide_on and (cp["kind"] != "home" or i == suggested)
 
 func is_done(cp: Dictionary) -> bool:
@@ -348,7 +348,7 @@ func toggle_travel() -> bool:
 	_turning_to_start = true
 	host.suit_ctl.hold_pos = false
 	host.suit_ctl.mode = WfEvaControl.Mode.ASSIST
-	host.say("Flying to %s at up to %.1f m/s. Any stick input takes over." % [checkpoints[suggested]["title"], speed_m_s()])
+	host.say("Flying to %s at up to %.1f m/s. Your %s take over at any time." % [checkpoints[suggested]["title"], speed_m_s(), WfInput.movers()])
 	return true
 
 func stop_travel() -> void:
@@ -479,8 +479,8 @@ func card() -> String:
 	if travelling:
 		return "%s\nFlying there at up to %.1f m/s · %s stops · %s speed · %s time ×%d%s" % [header(), speed_m_s(), k.call("evaops.go"),
 			k.call("evaops.speed"), k.call("evaops.fast"), int(spec["fast_forward"]), " ON" if fast else ""]
-	return "%s\n%s fly there · %s another stop · %s map · %s speed %.1f m/s · or fly yourself, anywhere" % [header(), k.call("evaops.go"),
-		k.call("evaops.next"), k.call("evaops.map"), k.call("evaops.speed"), speed_m_s()]
+	return "%s\n%s fly there · %s another stop · %s map · or fly yourself with the %s" % [header(), k.call("evaops.go"),
+		k.call("evaops.next"), k.call("evaops.map"), WfInput.movers()]
 
 func summary() -> String:
 	return "FLIGHT ROUND THE SHIP COMPLETE: %d stops, %.0f m flown in %d min, %.2f kg of nitrogen left." % [checkpoints.size(), flown_m,

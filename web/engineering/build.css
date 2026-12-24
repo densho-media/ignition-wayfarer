@@ -57,15 +57,13 @@
 .story section.build-teaser { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
 .build-teaser .pick { flex-direction: row; flex-wrap: wrap; gap: 4px 14px; }
 /* WF-8: where a step's hardware comes from, and the followed part (#trace). */
-.og { font: 10px var(--mono); text-transform: uppercase; letter-spacing: 0.04em; padding: 0 5px; border-radius: 3px; border: 1px solid var(--line-strong);
+.og { font: 12px var(--mono); text-transform: uppercase; letter-spacing: 0.04em; padding: 0 5px; border-radius: 3px; border: 1px solid var(--line-strong);
   color: var(--muted); white-space: nowrap; vertical-align: 1px; }
 .og-local { color: var(--good); border-color: var(--good); }
 .og-import { color: var(--info); border-color: var(--info); }
 .og-mixed { color: var(--ink); border-style: dashed; }
 .og-open { color: var(--bad); border-color: var(--bad); }
 .og-both { color: var(--ink); }
-.st-CANON { color: var(--good); border-color: var(--good); }
-.st-INFERRED { color: var(--warn); border-color: var(--warn); }
 .build .trace { border-top: 1px solid var(--line); padding-top: 10px; }
 .build .trace h2 { margin: 0 0 4px; font-size: 17px; }
 .tnav { display: flex; gap: 6px; margin: 6px 0 8px; }

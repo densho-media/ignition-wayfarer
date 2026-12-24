@@ -8,13 +8,14 @@ extends Node
 ##     and course in burn 1 (off the plan), hand the burns to guidance, walk away (helm -> walk) while Mars approaches, come back to
 ##     the helm, then after arrival go outside (EVA allowed only with the engines safe; refused while thrusting) and see Mars from the
 ##     hull, and come back again. On every return the mission time and the state equal an independent copy flown with the same commands
-##     (bitwise), and the time moved by the warp the visitor left running.
+##     (bitwise), and the time moved at 1x while the visitor was away from the helm.
 ##  D. Reload: the flight saved as the page stores it (full-precision JSON) resumes bit for bit.
 ##  E. Distance test (Jupiter, 40 AU, 324 AU, 4.24 ly): the test marker 400 m ahead stays within 1 mm of its analytic path and never
 ##     jumps more than 1 mm between frames, while the naive float32 frame is off by metres at 4.24 ly; the ship never moves.
 ##  F. Cost: physics steps per tick, microseconds per step and per tick at 100,000x on this machine (relative numbers: SW/headless).
 
 const WARP_MAX_I := 5
+const TICKS_UNTIL_THE_SWITCH := 4.0
 var fails: Array = []
 var notes := {}
 var t0 := 0
@@ -105,6 +106,8 @@ func _run() -> void:
 		return _end()
 	_compare(ref, met_leave, ticks_leave, "walk")
 	# ---- C4: let it arrive, then outside: Mars from the hull
+	for i in WARP_MAX_I:
+		await press(h, "helm.warp_up")
 	await _until(func(): return model.mode == "ORBIT", 120.0)
 	await _ticks(10)
 	var arr := _arrival()
@@ -113,9 +116,10 @@ func _run() -> void:
 		fail("guidance arrived %.1f m, %.3f m/s from the arrival point" % [arr["pos_err_m"], arr["vel_err_m_s"]])
 	if model.thrusting():
 		fail("the engine still thrusts in the Mars orbit")
-	await press(h, "helm.warp_down")
-	await press(h, "helm.warp_down")
-	await press(h, "helm.warp_down")                       # 100x in the Mars orbit
+	if model.warp() != 1.0:
+		fail("the arrival did not bring the time warp back to 1x (%sx)" % model.warp())
+	await press(h, "helm.warp_up")
+	await press(h, "helm.warp_up")                         # 100x in the Mars orbit
 	ref = model.copy()
 	met_leave = model.met
 	ticks_leave = Engine.get_physics_frames()
@@ -219,12 +223,14 @@ func _compare(ref: WfFlightModel, met_leave: float, ticks_leave: int, where: Str
 	ref.advance_to(model.t)
 	var same := ref.state_hash() == model.state_hash() and ref.t == model.t
 	var ticks := Engine.get_physics_frames() - ticks_leave
-	var expect := met_leave + ticks / 60.0 * model.warp()
+	var expect := met_leave + ticks / 60.0
+	if model.warp() != 1.0:
+		fail("back from the %s, time still runs at %sx" % [where, model.warp()])
 	notes["return_from_" + where] = {"met_left_s": met_leave, "met_back_s": model.met, "ticks_away": ticks, "warp": model.warp(),
 		"met_expected_s": expect, "lag_ticks": model.lag_ticks, "hash": model.state_hash(), "ref_hash": ref.state_hash(), "same": same}
 	if not same:
 		fail("back from the %s, the trajectory differs from the same commands flown without leaving" % where)
-	if model.met < met_leave or (model.mode != "ORBIT" and absf(model.met - expect) > 2.0 * model.warp() / 60.0 + model.h and model.lag_ticks == 0):
+	if model.met < met_leave or (model.mode != "ORBIT" and absf(model.met - expect) > TICKS_UNTIL_THE_SWITCH * ref.warp() / 60.0 + model.h and model.lag_ticks == 0):
 		fail("back from the %s, the mission time %.0f s does not match %.0f s (left at %.0f s)" % [where, model.met, expect, met_leave])
 
 func _arrival() -> Dictionary:
@@ -301,14 +307,14 @@ func _scene(persp: String, old = null):
 	fail("the %s perspective did not open" % persp)
 	return null
 
-## A helm button: in the touch controls' action or utility row, then pressed.
+## A button of the touch controls (action, utility row or More), then pressed.
 func press(h, id: String) -> bool:
 	return await press_any(h, id)
 
 func press_any(scene, id: String) -> bool:
 	var ts: Dictionary = scene.touch_state()
 	var all: Array = []
-	for k in ["actions", "utility"]:
+	for k in ["actions", "utility", "menu"]:
 		for a in ts.get(k, []):
 			all.append(a[0])
 	if not id in all:

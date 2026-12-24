@@ -6,6 +6,7 @@ reads the same human_g.json as the engineering page (tools/story_human.py writes
 import json
 from html import escape as esc
 from pathlib import Path
+from wos import SIM_NAME
 
 COUCH = Path(__file__).resolve().parents[1] / 'lab/studies/acceleration-couch/results/couch.json'
 
@@ -47,7 +48,7 @@ def build(d, out_dir, revision, built, page):
     M, H = d['mods']['breath'], d['headline']
     layers = ''.join(f'<label><input type="checkbox" value="{k}" checked> {l}</label>' for k, l in
                      (('skin', 'Body'), ('bone', 'Ribs and spine'), ('lung', 'Lungs'), ('heart', 'Heart'), ('head', 'Head and neck'), ('organs', 'Organs'), ('pool', 'Blood'), ('flow', 'Air and blood'), ('mod', 'Burnmod')))
-    body = f'''<header><p class="eyebrow">Project FORTRESS · the Burn Cascade</p><h1>The Burn</h1>
+    body = f'''<header><p class="eyebrow">Experience · seven chapters</p><h1>{SIM_NAME["burn"]}</h1>
 <p class="lead">Lie on a Wayfarer burn couch, take a hard burn in the body you have, find the limit, look inside yourself, and fly it again with a Burnmod. Seven chapters, each fitted on top of the last: breathing, the heart, the vessels, the organs, the skeleton, the oxygen in the brain, and the eyes.</p></header>
 <section class="burn" id="burn" data-stage="intro" data-view="station">
   <p id="b-chap" aria-label="Chapters"><span id="b-chapter" class="meta"></span></p>
@@ -57,7 +58,7 @@ def build(d, out_dir, revision, built, page):
       <p class="b-tag">TRAINING SIMULATION · research load · the room is a MODEL render of the berth sector · Wayfarer's own drive gives 0.14 to 0.37 G</p>
       <p class="b-tag b-tag2">ILLUSTRATIVE anatomy · the numbers beside it are the model's</p></div>
     <div class="b-side">
-      <div class="b-guide"><div class="b-who" aria-hidden="true">LT</div><div><p class="eyebrow">Dr. Laisa Tawake · ship's physician</p><p id="b-line" aria-live="polite">Loading the burn deck.</p><p id="b-actions"></p></div></div>
+      <div class="b-guide"><div class="b-who" aria-hidden="true">✚</div><div><p class="eyebrow">Ship's physician</p><p id="b-line" aria-live="polite">Loading the burn deck.</p><p id="b-actions"></p></div></div>
       <ul id="b-fx" aria-label="What you are feeling, and why"></ul>
       <div class="b-anat">
         <div class="lever"><label for="a-load"><span id="a-lever">Load on the chest</span> <output id="a-load-o">1.0 G</output></label><input type="range" id="a-load" min="1" max="10" step="0.1" value="1"></div>
@@ -80,12 +81,12 @@ def build(d, out_dir, revision, built, page):
 <p><b>Lying down protects the eyes and the brain, not the lungs.</b> On a couch the blood column between heart and eye is short, so vision holds far beyond the 4 G at which a
 seated person greys out. The limit moves to the chest: the load closes the back of the lung, blood oxygen falls, and the breathing muscles tire. Centrifuge volunteers in
 the 1950s and 60s held 6 G chest-to-back for minutes, not hours {cls("MEASURED")}.</p>
-<p><b>The Breath Mod</b> ({esc(M["canon"])}, {esc(M["source"])}, about year {M["year"]}) is IGNITION's first answer {cls("FICTION")}. {esc(M["how"])} It leans on real biology: {esc(M["analogue"][0].lower() + M["analogue"][1:])}
+<p><b>The Breath Mod</b> (about year {M["year"]}) is IGNITION's first answer {cls("FICTION")}. {esc(M["how"])} It leans on real biology: {esc(M["analogue"][0].lower() + M["analogue"][1:])}
 Price: {esc(M["cost"][0].lower() + M["cost"][1:])}</p>
 <p><b>How far to trust it.</b> The run uses the reduced model of the <a href="../human-g/">engineering page</a>: the breathing clock is fitted to centrifuge data, the other body clocks are
 estimates, the Burnmod values are fiction, and the 3D chest is an illustration driven by the model's oxygen number, not a simulation of tissue. The sound is synthesised: heartbeat and
 breathing follow the model's rates; the drive is heard only as vibration through the couch, because nothing carries sound outside the hull.</p>
 <p class="meta">Six more chapters follow the same loop: Burn Heart, Vascular Flow, the Web, Bone, Deep Blood, Neural Cradle. In the model a natural human on the couch works {H["couch:natural"]["op_60s"]:.1f} G for a minute; the full stack {H["couch:stack"]["op_60s"]:.1f} G.</p></section>''' + couch_html()
-    (out_dir / 'index.html').write_text(page('The Burn · Wayfarer', 'Take a hard burn on a Wayfarer couch as an unmodified human, look inside your chest, and fly it again with the first Burnmod.',
+    (out_dir / 'index.html').write_text(page(SIM_NAME['burn'], 'Take a hard burn on a Wayfarer couch as an unmodified human, look inside your chest, and fly it again with the first Burnmod.',
                                              body, 2, revision, built, HEAD, kind='sim', crumb=('Simulations', 'simulations/')))
     return True

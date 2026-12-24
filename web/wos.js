@@ -4,6 +4,11 @@
 (() => {
   const root = document.documentElement, KEY = 'wos.v1';
   root.classList.add('js');
+  const MEANING = {
+    phys: 'Physics: established physics or a published measurement.', model: 'Model: our own calculation, simulation or estimate.',
+    target: 'Target: a design value or requirement, not a demonstrated capability.', open: 'Open: not resolved yet.',
+    fic: "Fiction: a declared assumption beyond today's engineering.",
+  };
   const prefs = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } })();
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(prefs)); } catch { /* storage blocked: defaults stay */ } };
   const bar = document.getElementById('wos-bar');
@@ -116,6 +121,87 @@
 
   // A module announces a running simulation or scenario; it is a property of this page only (never stored, never shared).
   const chip = bar?.querySelector('.wos-scn');
+  const narrow = matchMedia('(max-width: 699px), (max-height: 499px)');
+  const placeChip = () => {              // a short ship line has no room for the page name and the chip: the chip goes below it
+    if (!chip) return;
+    chip.classList.toggle('below', narrow.matches);
+    if (narrow.matches) bar.after(chip); else bar.querySelector('.wos-nav').after(chip);
+  };
+  narrow.addEventListener('change', placeChip); placeChip();
+
+  // A label says what it means: a click or tap on one opens a short note, with the way to the legend page. The mark comes from the
+  // stylesheet (tools/marks.py), so a label a simulation writes later works the same.
+  const home = bar?.querySelector('.mark')?.href || './';
+  let note = null;
+  const closeNote = () => { note?.remove(); note = null; };
+  document.addEventListener('click', e => {
+    if (note?.contains(e.target)) return;
+    closeNote();
+    const label = e.target.closest?.('.st, .cls, .cl, .bt, .ev');
+    if (!label || label.closest('a, button, label, summary, select')) return;
+    const key = getComputedStyle(label).getPropertyValue('--mark').trim() || /\bev-(\w+)/.exec(label.className)?.[1];
+    if (!key || !(key in MEANING)) return;
+    note = document.createElement('p');
+    note.className = 'wos-note'; note.role = 'status';
+    note.append(`${MEANING[key]} `, Object.assign(document.createElement('a'), { href: `${home}labels/#${key}`, textContent: 'What the labels mean' }));
+    document.body.append(note);
+    const r = label.getBoundingClientRect();
+    note.style.left = `${Math.max(12, Math.min(r.left, innerWidth - note.offsetWidth - 12)) + scrollX}px`;
+    note.style.top = `${(r.bottom + 6 + note.offsetHeight > innerHeight ? r.top - note.offsetHeight - 6 : r.bottom + 6) + scrollY}px`;
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeNote(); });
+
+  // Tables and diagrams on a narrow screen: a table wider than its place becomes one card per row, each value under its column's name.
+  // One with several header rows or too many cells keeps its columns and says that it goes on sideways, as a wide diagram does.
+  const CARD_CELLS_MAX = 160, CARD_SHORT_VALUE = 18, FIGURE_TEXT_SCALE = 0.9;
+  const sideways = place => place.classList.toggle('swipe', place.scrollWidth > place.clientWidth + 1);
+  const asCards = table => {
+    const header = table.rows[0], names = [...header?.cells || []];
+    const plain = names.length > 1 && names.every(c => c.tagName === 'TH' && c.colSpan === 1)
+      && [...table.rows].slice(1).every(r => !r.querySelector('th:not(:first-child)'));
+    if (!plain || table.querySelectorAll('td').length > CARD_CELLS_MAX) return false;
+    header.classList.add('names');
+    for (const name of names) name.setAttribute('role', 'columnheader');
+    table.setAttribute('role', 'table');
+    for (const row of table.rows) {
+      row.setAttribute('role', 'row');
+      if (row !== header) [...row.cells].forEach((cell, i) => {
+        cell.setAttribute('role', i || cell.tagName === 'TD' ? 'cell' : 'rowheader');
+        if (row.cells.length === names.length) cell.dataset.name = names[i].textContent.trim();
+        cell.classList.toggle('across', !i || cell.textContent.trim().length > CARD_SHORT_VALUE);
+      });
+    }
+    table.classList.add('cards');
+    return true;
+  };
+  const fitNarrow = () => {
+    if (innerWidth >= 700) {
+      for (const table of document.querySelectorAll('table.cards')) table.classList.remove('cards');
+      for (const figure of document.querySelectorAll('main svg.figure-svg')) figure.style.minWidth = '';
+      return;
+    }
+    for (const table of document.querySelectorAll('main table')) {
+      if (!table.offsetWidth || table.closest('.wos-table')) continue;
+      const place = table.closest('.scroll') || table.parentElement;
+      if ((table.classList.contains('cards') || table.scrollWidth > place.clientWidth + 1) && asCards(table)) place.classList.remove('swipe');
+      else if (getComputedStyle(place).overflowX === 'auto') sideways(place);
+    }
+    for (const figure of document.querySelectorAll('main svg.figure-svg')) {
+      const place = figure.parentElement, drawnWidth = figure.viewBox.baseVal?.width || 0;
+      if (!place.clientWidth || drawnWidth * FIGURE_TEXT_SCALE <= place.clientWidth) continue;
+      figure.style.minWidth = `${Math.round(drawnWidth * FIGURE_TEXT_SCALE)}px`;
+      place.style.overflowX = 'auto';
+      sideways(place);
+    }
+  };
+  let fitTimer = 0;
+  const fitSoon = () => { fitTimer ||= setTimeout(() => { fitTimer = 0; fitNarrow(); }, 250); };
+  const work = document.querySelector('main');
+  if (work && document.body.dataset.kind !== 'app') {
+    new MutationObserver(() => { if (innerWidth < 700) fitSoon(); }).observe(work, { childList: true, subtree: true });
+    addEventListener('toggle', fitSoon, true); addEventListener('resize', fitSoon); fitNarrow();
+  }
+
   window.wos = {
     profile: () => matchMedia('(max-width: 699px), (max-height: 499px)').matches ? 'terminal'
       : matchMedia('(max-width: 1099px)').matches ? 'compact' : 'workstation',

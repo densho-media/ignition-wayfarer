@@ -38,7 +38,9 @@ const server = http.createServer((req, res) => {
 
   // Landing page and navigation
   await page.goto(base, { waitUntil: 'load' });
-  ok(await page.locator('#e2 .card').count() === 4, 'landing page shows the four Engineering 2.0 areas');
+  for (const area of ['baseline', 'weakest-links', 'breakthrough-lab', 'evolution']) {
+    ok(await page.locator(`a.card[href="${area}/"]`).count() === 1, `landing page links ${area}`);
+  }
   await shot('01_engineering_landing.png');
   for (const area of ['baseline', 'weakest-links', 'breakthrough-lab', 'evolution']) {
     await page.goto(base + area + '/', { waitUntil: 'load' });
@@ -71,7 +73,11 @@ const server = http.createServer((req, res) => {
   const status = () => page.locator('[data-result] .scenario-status .bt').first().getAttribute('class');
   ok(decodeURIComponent((await page.evaluate(() => location.hash)).slice(1)) === data.v4_key, 'lab: opens on the V4 equivalent');
   ok((await status()).includes('bt-st-CLOSES'), 'lab: the V4 equivalent closes');
-  ok(await page.locator('[data-result] .panel h3', { hasText: 'Scientific reference' }).count() === 1, 'lab: shows the reference beside the scenario');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.locator('input[name="BT-005"]').first().scrollIntoViewIfNeeded();
+  ok(await page.locator('[data-bar]').isVisible() && /at departure/.test(await page.locator('[data-bar]').textContent()), 'lab: the result bar stays in view on a phone');
+  await page.setViewportSize({ width: 1280, height: 900 });
+  ok(await page.locator('[data-result] .panel h3', { hasText: 'Today\'s science (reference)' }).count() === 1, 'lab: shows the reference beside the scenario');
   await shot('04_breakthrough_lab.png');
   if (shots) await page.locator('[data-result]').screenshot({ path: path.join(shots, '07_scenario_comparison.png') });
   // keyboard: focus BT-001 L2 and move to L0 with the arrow keys (radio group)
@@ -101,12 +107,12 @@ const server = http.createServer((req, res) => {
   // presets
   await page.click('.preset >> nth=0');
   ok(await page.locator('.preset[aria-current]').count() === 1, 'lab: a preset selects its scenario');
-  ok((await page.locator('[data-result]').textContent()).includes('not canon'), 'lab: every scenario is labelled not canon');
+  ok((await page.locator('[data-result]').textContent()).includes('not part of the official design'), 'lab: every scenario is labelled a what-if');
   // reference scenario selected: dependency note absent; SC-REF-FREE: dependency flagged
   const free = data.named.find((n) => n.id === 'SC-REF-FREE');
   await page.evaluate((k) => { location.hash = k; }, free.key);
   await page.reload({ waitUntil: 'load' });
-  ok((await page.locator('[data-result]').textContent()).includes('BT-005 needs BT-001'), 'lab: an unmet dependency is flagged');
+  ok((await page.locator('[data-result]').textContent()).includes('Dependency not met'), 'lab: an unmet dependency is flagged');
 
   // Ship Evolution
   await page.goto(base + 'evolution/', { waitUntil: 'load' });

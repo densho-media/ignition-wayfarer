@@ -8,9 +8,14 @@ the vacuum field lines (the same lazily fetched field file), the sampled particl
 import html
 import json
 import math
+import re
+
+import story_fold
+
+from wos import SIM_NAME
 
 CLS = {'SPEC': ('SPEC', 'spec'), 'CALCULATED': ('CALCULATED', 'calculated'), 'SAMPLED': ('CALCULATED', 'sampled'),
-       'IMPORTED': ('WORKING', 'imported'), 'MODEL-BASED': ('ASSUMED', 'model-based'), 'ILLUSTRATIVE': ('ASSUMED', 'illustrative'),
+       'IMPORTED': ('CALCULATED', 'from a study'), 'MODEL-BASED': ('ASSUMED', 'model-based'), 'ILLUSTRATIVE': ('ASSUMED', 'illustrative'),
        'OPEN': ('OPEN', 'open'), 'SPECULATIVE': ('SPECULATIVE', 'speculative')}
 
 HEAD = '''
@@ -232,8 +237,8 @@ def chapter_texts(d):
     v2, v3 = mx['sources']['V2'], mx['sources']['V3']
     out['mix'] = (f'''<p>The fuel mix is a dial. More helium-3 means fewer D–D reactions and fewer neutrons, but also fewer D–³He reactions per cubic metre
       and more electrons per nucleus to radiate. {esc(mx["lesson"])}</p>
-      <p>The earlier fuel studies bracket it: V2 (polarised, selective helium heating, channelling) gives {v2["neutron"] * 100:.1f} % neutrons and {v2["photon"] * 100:.1f} %
-      radiation in a steady plasma; V3 declares the neutrons four times lower {chip("SPECULATIVE")}. The pulsed target burns differently: its X-ray share is set by
+      <p>Two earlier fuel studies bracket it: one (polarised, selective helium heating, channelling) gives {v2["neutron"] * 100:.1f} % neutrons and {v2["photon"] * 100:.1f} %
+      radiation in a steady plasma; the other assumes the neutrons four times lower {chip("SPECULATIVE")}. The pulsed target burns differently: its X-ray share is set by
       its density, not its mix (the chart shows both).</p>''', ['CALCULATED', 'IMPORTED'])
     out['accel'] = (f'''<p>If fusion only needs the right nuclei to meet at the right energy, why not fire them at each other in beams? Every D–D collision avoided,
       every neutron saved. The accelerator study tried it: separate D and ³He beams, a recirculating ring, energy recovered from every particle that misses.</p>
@@ -258,13 +263,12 @@ def chapter_texts(d):
     if x.get('geometries'):
         G = x['geometries']; dr = G.get('drawn|0|1'); d4 = G.get('drawn|0|4')
         best = min(G.values(), key=lambda q: 0.4 * q['species']['D']['hit'] + 0.6 * q['species']['He3']['hit'])
-        eng62 = (f'''<p><b>ENG-062 research.</b> A test-particle scan of {len(G)} compact configurations (burn position, closure topology, field ×1 and ×4;
+        eng62 = (f'''<p><b>Searching for a better nozzle.</b> A test-particle scan of {len(G)} compact configurations (burn position, closure topology, field ×1 and ×4;
           protons, alphas and debris) {chip("SAMPLED")}: the drawn nozzle puts {dr["species"]["D"]["hit"] * 100:.0f} % of the plasma on hardware, field ×4 alone
           {d4["species"]["D"]["hit"] * 100:.0f} %; the best topology ({esc(x["topologies"][best["topo"]])}, burn {best["dz"]:+g} m) {best["species"]["D"]["hit"] * 100:.0f} %.
           Magnetised products follow the field lines out of the burn, so the line map, not the field strength, sets the interception (ENG-065).</p>''') if dr and d4 else ''
-    out['nozzle'] = (old['nozzle'][0] + f'''<p class="meta">Momentum-consistent ledger (corrected 2026-11-24): the {nz["hit"] * 100:.0f} % of the plasma that strikes stays in the engine,
-      {lp["deposited_kg_s"] * 1e3:.0f} g/s per engine (ENG-064); the rest leaves almost straight aft. Before the correction the page booked the axial efficiency as an
-      energy share carried by every ion and showed 0.74 MN.</p>''' + eng62, ['SAMPLED', 'CALCULATED'])
+    out['nozzle'] = (old['nozzle'][0] + f'''<p class="meta">The {nz["hit"] * 100:.0f} % of the plasma that strikes stays in the engine,
+      {lp["deposited_kg_s"] * 1e3:.0f} g/s per engine (ENG-064); the rest leaves almost straight aft.</p>''' + eng62, ['SAMPLED', 'CALCULATED'])
     out['radiation'] = (f'''<p>The burn sends out four kinds of energy, and only one can be steered. Charged products and plasma ({ra["rows"][0]["share"] * 100:.0f} % of the
       fusion energy in the coupled pulse) follow the field. X-rays ({ra["rows"][1]["share"] * 100:.0f} %) and neutrons ({ra["rows"][2]["share"] * 100:.1f} %) carry no charge and
       fly straight to whatever they meet; gamma rays are made later inside the hardware by captured neutrons. {esc(ra["note"])}</p>
@@ -456,7 +460,7 @@ def thermal_section(d):
 <p>Every number here is per engine at the coupled pulse ({W(tm["powers"]["fusion_W"])} fusion, {W(tm["powers"]["xray_W"])} of X-rays) {chip("IMPORTED")}. The study
   (<code>lab/studies/vertex-thermal</code>) traced the burn's sky through every drawn part: the hardware covers {rc["geometry_sky"] * 100:.1f} % of it, which the coupled
   ledger now uses (it replaced the compact study's {rc["ledger_pickup"] * 100:.1f} %, see the audit above).</p>
-<p class="fi-status"><span class="st st-WORKING">visually complete</span> blades, cones, mirrors, blankets, hot, warm and cryogenic circuits, manifolds and service interfaces are drawn and inspectable.
+<p class="fi-status"><span class="st st-STATE">visually complete</span> blades, cones, mirrors, blankets, hot, warm and cryogenic circuits, manifolds and service interfaces are drawn and inspectable.
   <span class="st st-OPEN">scientifically unresolved</span> none of them closes the heat: the engine still takes {bc["over_budget_after"]:,.0f}× its radiator share.</p>
 <h3>Benefit against mass</h3>
 <div class="scroll" tabindex="0"><table class="fi-led"><thead><tr><th>Strategy</th><th>Heat off the engine</th><th>Heat moved to lithium</th><th>20 K load saved</th><th>Mass per engine</th><th>Verdict</th></tr></thead>
@@ -489,7 +493,7 @@ def thermal_section(d):
 
 def problems_table(d):
     def cell(p):
-        st = 'OPEN' if p['status'] == 'OPEN' else 'WORKING'
+        st = 'OPEN' if p['status'] == 'OPEN' else 'STATE'
         return (f'<tr id="p-{p["id"]}"><td><b>{esc(p["id"])}</b></td><td>{esc(p["title"])}<small>{esc(p.get("cause") or p["mechanism"])}</small></td>'
                 f'<td>{esc(p["required"])}</td><td>{esc(p["achieved"])}<small class="bad">{esc(p.get("deficit", ""))}</small></td>'
                 f'<td>{esc(", ".join(p.get("components") or []) or "–")}<small>{esc(", ".join(p.get("stages") or []))}</small></td>'
@@ -499,8 +503,12 @@ def problems_table(d):
 
 
 def concepts_list(d):
-    return ''.join(f'<li><b>{esc(c["title"])}</b> <span class="st st-OPEN">{esc(c["status"].lower())}</span> {esc(c["why"])}'
+    return ''.join(f'<li><b>{esc(c["title"])}</b> <span class="st st-STATE">{esc(c["status"].lower())}</span> {esc(c["why"])}'
                    f'{f" Kept: {esc(c["kept"])}." if c.get("kept") else ""}</li>' for c in d['problems'].get('concepts', []))
+
+
+FOLD_TITLES = {'The numbers': 'All the numbers and where they come from', 'Engineering problems on this page': 'The engineering problems, one by one',
+               'How the simulation works': 'Source and basis: how the simulation works'}
 
 
 def build(e, d, out_dir, revision, built, page):
@@ -520,14 +528,13 @@ def build(e, d, out_dir, revision, built, page):
     b = d['plasma']['burn']
     nf = d['need']; c1 = d['channels']['variants']['C1']
     lp = d['ledger']['pulse']
-    body = f'''<header><p class="eyebrow">Science · simulation · open problem</p><h1>Fusion drive, end to end: from nucleus to engine</h1>
-<p class="lead">One connected journey through the Wayfarer's Vertex drive in six chapters: the physics of one D–³He reaction, choosing which reactions
-happen, turning charged products into thrust, the radiation a field cannot steer, the heat and the structure, and the engine assembled, started and running.
-Every stage reads the same engine and the same energy, mass and momentum ledger. The drive does not work yet: at its coupled design pulse in the original geometry the hardware takes
-{X(lp["heat_over"])} the heat its radiators can reject, and four engines give {4 * lp["thrust_N"] / 1e6:.2f} MN of the {nf["thrust_N"] / 1e6:.1f} MN needed
-(exhaust {lp["exhaust_m_s"] / 1e3:,.0f} of {d["ledger"]["need"]["exhaust_m_s"] / 1e3:,.0f} km/s). Nothing on this page is canon.</p>
-<p>{chip("OPEN")} {chip("CALCULATED")} {chip("ILLUSTRATIVE")} · <a href="../fusion/">Energy budget of a burn</a> · <a href="../ignition/">Ignition: what breaks</a> ·
-  <a href="../{e["kind_dir"]}/{e["folder"].name}/">the study behind this page</a></p></header>
+    body = f'''<header><p class="eyebrow">Simulation · open problem</p><h1>{SIM_NAME["fusion-ignition"]}</h1>
+<p class="lead">Follow a fusion engine in six chapters, from two atomic nuclei meeting to four engines pushing the ship. Physics allows each step;
+the whole engine does not work yet, and every chapter shows why.</p></header>
+<ul class="keynums" aria-label="The engine in three numbers">
+  <li><b>{X(lp["heat_over"])}</b>the heat its radiators can take</li>
+  <li><b>{4 * lp["thrust_N"] / 1e6:.1f} of {nf["thrust_N"] / 1e6:.1f} MN</b>thrust reached, four engines</li>
+  <li><b>{lp["exhaust_m_s"] / 1e3:,.0f} of {d["ledger"]["need"]["exhaust_m_s"] / 1e3:,.0f} km/s</b>exhaust speed reached</li></ul>
 <section class="ign fi" id="fi" data-stage="need" data-view="concept">
   <div class="fi-chapters" role="tablist" aria-label="Chapters">{ctabs}</div>
   <div class="fi-stages" role="tablist" aria-label="Stages in this chapter">{tabs}</div>
@@ -535,15 +542,13 @@ Every stage reads the same engine and the same energy, mass and momentum ledger.
     <canvas id="fi-view" aria-label="The Vertex drive in 3D, stage by stage; the same numbers are in the text beside it"></canvas>
     <canvas id="fi-2d" class="fi-2d" aria-hidden="true"></canvas>
     <div class="fi-scale" id="scale" aria-live="polite"></div>
-    <div class="hud" id="hud" hidden></div>
     <div class="fi-tip" id="tip" hidden></div>
-    <div class="evcap" id="evcap" aria-live="polite"></div>
-    <div class="fi-ctl" id="fictl" hidden></div>
     <ol class="fi-ladder" id="ladder" aria-hidden="true"><li>100 m</li><li>10 m</li><li>1 m</li><li>1 cm</li><li>100 µm</li><li>1 µm</li><li>1 pm</li><li>10 fm</li><li class="note">uneven steps</li><i></i></ol>
     <div class="gate" id="gate"><button id="load" class="primary">Start the simulation</button>
-      <span class="meta">Loads three.js and the engine parts of Explore Ship (about 1.2 MB before compression). The reaction, plasma and ignition stages, the text and the numbers work without it.</span></div>
+      <span class="meta">1.2 MB download</span></div>
     <div class="cstatus" id="cstatus" hidden></div>
   </div>
+  <div class="stage-data"><div class="fi-ctl" id="fictl" hidden></div><div class="evcap" id="evcap" aria-live="polite"></div><div class="hud" id="hud" hidden></div></div>
   <div class="itools">
     <span class="nav" role="toolbar" aria-label="Guided presentation"><button id="prev" aria-label="Previous stage">◀</button>
       <button id="play" aria-label="Play">▶</button><button id="next" aria-label="Next stage">▶|</button></span>
@@ -588,7 +593,7 @@ Every stage reads the same engine and the same energy, mass and momentum ledger.
 <p>They stay on the page so the reasons are not lost.</p>
 <ul class="fi-concepts">{concepts_list(d)}</ul></section>
 <section><h2>How the simulation works</h2>
-<p>The page runs no physics code. The study's <code>model.py</code> writes every number from the project's own modules: the operating point,
+<p>From the <a href="../{e["kind_dir"]}/{e["folder"].name}/">study behind this page</a>. The page runs no physics code. The study's <code>model.py</code> writes every number from the project's own modules: the operating point,
   the engine stations and coils, the vacuum field, the Bosch–Hale reactivities and cross section, the Vertex target-burn model over
   {len(b["rhoR"]) * len(b["Ti"])} settings, test-particle paths in the coil field, and the compact study's energy ledger. The page draws them and
   interpolates between precomputed points. Each statement carries its class:</p>
@@ -603,7 +608,9 @@ Every stage reads the same engine and the same energy, mass and momentum ledger.
 </ul></details>
 <p class="meta">Data classes: the ship numbers are specification; everything the controls change is simulation state and never changes the
   ship. Compact variants C2–C4 move the cluster 30–36 m aft and are research, not approved geometry.</p></section>'''
-    (out_dir / 'index.html').write_text(page('Fusion drive, end to end · Wayfarer engineering',
+    titles = [story_fold.plain(t) for t in re.findall(r'<h2>(.*?)</h2>', body)]
+    body = story_fold.records(body, basis=titles, rename=FOLD_TITLES)
+    (out_dir / 'index.html').write_text(page(SIM_NAME['fusion-ignition'],
                                              'The flagship simulation of the Vertex fusion drive in six chapters and 24 stages: from one D-3He reaction to the assembled, running engine, with the modeled failures shown.',
                                              body, 2, revision, built, HEAD, kind='sim', crumb=('Simulations', 'simulations/'),
                                              guide=('fusion-ignition', 'The Vertex drive in six chapters, from one nuclear reaction to the running engine, with what the models predict.',

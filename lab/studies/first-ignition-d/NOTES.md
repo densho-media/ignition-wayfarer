@@ -7,6 +7,10 @@
 **Status: CANDIDATE, not canon.** Reviewed with the FDA thread (2026-12-05 15:06Z, Phase V f786957) and adopted with its correction.
 Drive values are FDA Phase V adopted fictional design (a262613), IMPORTED as constants.
 
+**On the published ship** (`ship.py`, `results/ship.json`, 2026-12-23): the same runaway on the 16,356 t, 21.8 MN ship gives 0.23 to 0.61 G, 0.016 c on
+day 22 (the planned burn takes 36.9 d) and a last day to stop near day 39. The website page plays these numbers; the tables below stay on
+the heavier 91 MN study ship.
+
 ## Result (`results/first_ignition_d.json`)
 
 | Scenario | Load | Lasts | Verdict |

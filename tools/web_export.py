@@ -7,7 +7,7 @@
   viewer/                Explore Ship: the saved COAST vehicle as a Draco GLB (export/godot.py --out --draco, checked against its
                          manifest) in a pinned three.js viewer; build.json names the content-addressed model files
   interior/, exterior/   Explore Interior (the walk, EXC-001) and Explore Exterior (EVA Operations, EVA-OPS-001): one launcher each
-  play/                  the shared Godot Web export of both scenes (tools/web_play.py), the launchers' script, and a hub page
+  play/                  the shared Godot Web export of both scenes (tools/web_play.py), the launchers' script; its own address redirects to explore/
   status/                technical status page over release.json
   engineering/           the engineering story: goal, constraints, the ship today, lab/ work and open problems (tools/story.py)
   release.json           release manifest: identity, toolchain, inputs, every file's size and SHA-256, the experiences, checks
@@ -31,6 +31,7 @@ import threading
 import time
 import urllib.request
 
+import explore_parts
 import explore_preview
 import model_identity
 import pipeline
@@ -288,7 +289,11 @@ def _assemble(root, run_dir, work, site, built, revision, dirty, draco, with_pla
     nodes_file = f'model/nodes-{hashlib.sha256(nodes_text.encode()).hexdigest()[:12]}.json'
     (viewer / nodes_file).write_text(nodes_text)
     # WEB-003: the hologram styles' overlay colours per node (the M5 subsystem table and the engine hologram colour).
-    holo_text = json.dumps(representation.holo_style(root, manifest['nodes']), separators=(',', ':'))
+    holo = representation.holo_style(root, manifest['nodes'])
+    plain_names = explore_parts.plain_names()
+    for subsystem in holo['subsystems']:
+        subsystem.update(plain_names.get(subsystem['id'], {}))
+    holo_text = json.dumps(holo, separators=(',', ':'))
     holo_file = f'model/holo-{hashlib.sha256(holo_text.encode()).hexdigest()[:12]}.json'
     (viewer / holo_file).write_text(holo_text)
     # The fractal shielding: the shared GLSL (the Godot runtime's include) and its uniforms from the runtime manifest.

@@ -1,7 +1,7 @@
 class_name WfEvaHud
 extends CanvasLayer
-## EVA Operations HUD (display only): both inventories side by side in physical units, the controlled body's state, warnings, the
-## scenario card and the keys that work now. It reads the scene and never changes it.
+## EVA Operations HUD (display only): the task, speed, gas and next stop, warnings and the main keys; every other reading and key opens
+## with evaops.details. It reads the scene and never changes it.
 
 var ops
 var top: Label
@@ -10,11 +10,16 @@ var right: Label
 var mid: RichTextLabel                     # rich text: the keys show as coloured chips (WfKeyText)
 var keys: RichTextLabel
 var card: RichTextLabel
+var shows_details := false
 var font_size := 15
+
+const EDGE_PX := 16.0
+const PAGE_BUTTONS_PX := 48.0              # the page's Exit link and the Controls button stand in the bottom left corner
+const MESSAGE_SHOWN_S := 14.0
 
 func setup(o) -> void:
 	ops = o
-	# top centre: the scenario card; below it, left the astronaut and right the drone; bottom centre warnings; bottom left the keys
+	# top centre: the task card; below it, left the astronaut and right the drone; bottom left the keys, above them the messages
 	card = _rich(Color(1.0, 0.95, 0.75), true)
 	card.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
 	card.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -23,65 +28,46 @@ func setup(o) -> void:
 	card.offset_right = 410
 	card.offset_top = 8
 	top = _panel(Color(0.95, 0.85, 0.4))
-	top.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
-	top.offset_left = 16
-	top.offset_top = 112
 	left = _panel(Color(0.9, 0.95, 1.0))
-	left.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
-	left.offset_left = 16
-	left.offset_top = 192
 	right = _panel(Color(0.85, 1.0, 0.95))
 	right.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
-	right.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	right.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-	right.offset_right = -16
-	right.offset_top = 160
-	mid = _rich(Color(1, 1, 1), false)
-	mid.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
+	right.offset_right = -EDGE_PX
+	mid = _rich(Color(1, 1, 1), true)
 	mid.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	mid.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	mid.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	mid.offset_bottom = -96
-	keys = _rich(Color(0.7, 0.75, 0.8), false)
-	keys.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
-	keys.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	keys.offset_left = 16
-	keys.offset_bottom = -10
-	keys.add_theme_font_size_override("normal_font_size", 13)
+	keys = _rich(Color(0.85, 0.9, 0.95), true)
 	if WfInput.compact():
 		_compact_layout()
 		get_viewport().size_changed.connect(_compact_layout)
 
-## MOB-002 phone and tablet layout (MOB-001 compact: one UI px per CSS px): the scenario card and one short status block under the
-## page's Exit row on the left, the messages at the bottom centre between the thumbs; the drone column and the key list give way (the
-## touch buttons and More replace the key list, the status block carries the drone line). The top right and the lower corners are the
-## touch controls'.
+func panels() -> Array:
+	return [card, left, mid]
+
+## MOB-002 phone and tablet layout (MOB-001 compact: one UI px per CSS px): the task card and a short status under the page's Exit row
+## (upright: under the touch utility row too), the messages under them on an upright phone and between the thumbs otherwise. The drone
+## panel and the key list give way: the touch buttons and More replace them.
 func _compact_layout() -> void:
+	var t = WfInput.touch
 	var sz := get_viewport().get_visible_rect().size
-	var w := clampf(sz.x * 0.46, 240.0, 440.0)
-	for l in [card, left, mid]:
-		l.add_theme_font_size_override("normal_font_size", 12)
-	left.add_theme_font_size_override("font_size", 12)
-	card.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var x: float = t.safe[0] + t.EDGE
+	var w: float = sz.x - x - t.safe[2] - t.EDGE if t.narrow() else clampf(sz.x * 0.46, 240.0, 440.0)
+	for l in [card, mid]:
+		l.add_theme_font_size_override("normal_font_size", 14)
+	left.add_theme_font_size_override("font_size", 14)
+	left.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	card.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
 	card.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-	card.custom_minimum_size = Vector2(w, 0)
-	card.size.x = w
-	card.position = Vector2(12, 64)
-	left.position = Vector2(12, 64)                 # moved under the card each frame (the card's height follows its text)
+	for l in [card, left]:
+		l.custom_minimum_size = Vector2(w, 0)
+		l.size = Vector2(w, 0)
+	card.position = Vector2(x, t.text_top())
 	top.visible = false
 	right.visible = false
 	keys.visible = false
-	mid.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	var mw := clampf(sz.x * 0.36, 200.0, 420.0)
-	mid.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
-	mid.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	mid.custom_minimum_size = Vector2(mw, 0)
-	mid.size.x = mw
-	mid.position.x = (sz.x - mw) * 0.5 - sz.x * 0.04
 
 func _rich(c: Color, wrap: bool) -> RichTextLabel:
 	var l := WfKeyText.label(font_size, c, wrap)
+	l.add_theme_stylebox_override("normal", WfKeyText.dark_panel())
 	add_child(l)
 	return l
 
@@ -91,6 +77,7 @@ func _panel(c: Color) -> Label:
 	l.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
 	l.add_theme_constant_override("outline_size", 4)
 	l.add_theme_font_size_override("font_size", font_size)
+	l.add_theme_stylebox_override("normal", WfKeyText.dark_panel())
 	add_child(l)
 	return l
 
@@ -98,6 +85,98 @@ func refresh() -> void:
 	if WfInput.compact():
 		_refresh_compact()
 		return
+	card.text = WfKeyText.rich(_card())
+	mid.text = WfKeyText.rich("\n".join(_warnings() + _recent_messages(3 if shows_details else 2)))
+	keys.text = WfKeyText.rich(_keys() if shows_details else _main_keys(), "now")
+	top.visible = shows_details
+	right.visible = shows_details or not ops.drone_parked
+	if shows_details:
+		_refresh_details()
+	else:
+		left.text = "\n".join(_brief_suit())
+		right.text = "\n".join(_brief_drone())
+	_place_desktop()
+
+func _place_desktop() -> void:
+	var sz := get_viewport().get_visible_rect().size
+	var under_card := card.position.y + card.get_combined_minimum_size().y + 8.0
+	top.size = Vector2.ZERO
+	top.position = Vector2(EDGE_PX, under_card)
+	left.size = Vector2.ZERO
+	left.position = Vector2(EDGE_PX, under_card if not shows_details else top.position.y + top.get_combined_minimum_size().y + 8.0)
+	right.offset_top = under_card
+	right.offset_bottom = under_card
+	keys.custom_minimum_size.x = sz.x - 2.0 * EDGE_PX if shows_details else minf(sz.x - 2.0 * EDGE_PX, 1060.0)
+	keys.size = Vector2(keys.custom_minimum_size.x, 0)
+	keys.position = Vector2(EDGE_PX, sz.y - PAGE_BUTTONS_PX - keys.get_combined_minimum_size().y)
+	mid.visible = mid.text != ""
+	mid.custom_minimum_size.x = minf(sz.x - 2.0 * EDGE_PX, 820.0)
+	mid.size = Vector2(mid.custom_minimum_size.x, 0)
+	mid.position = Vector2((sz.x - mid.size.x) * 0.5, keys.position.y - 8.0 - mid.get_combined_minimum_size().y)
+
+func _gas() -> Array:
+	if ops.docked:
+		return [ops.drone_gas.usable(), ops.drone_gas.fraction()]
+	if ops.backpack.worn:
+		return [ops.backpack.tank.usable(), ops.backpack.tank.fraction()]
+	if ops.cartridge_seated != null:
+		return [ops.cartridge_seated.tank.usable(), ops.cartridge_seated.tank.fraction()]
+	return [ops.reserve.usable(), ops.reserve.fraction()]
+
+func _contact() -> String:
+	var s: WfEvaBody = ops.suit
+	var out := []
+	if s.held:
+		out.append("holding the rail")
+	if s.standing:
+		out.append("standing" if s.mag_a <= 0.0 else "boots on the hull")
+	if s.tether_on:
+		out.append("tether %.1f of %.0f m%s" % [s.global_position.distance_to(s.tether_anchor), s.tether_len, " TAUT" if s.tether_taut else ""])
+	return ", ".join(out) if not out.is_empty() else "floating free"
+
+func _next_stop() -> String:
+	var w: Dictionary = ops.tour.waypoint()
+	return "" if w.is_empty() else "Next stop %s, %d m" % [w["label"], roundi(w["distance_m"])]
+
+func _brief_suit() -> Array:
+	var s: WfEvaBody = ops.suit
+	var gas := _gas()
+	var out := ["ASTRONAUT" + (" · you steer" if ops.active == "suit" and not ops.drone_parked else ""), "Speed %.2f m/s" % s.linear_velocity.length(),
+		"Nitrogen %.2f kg (%.0f %%)" % [gas[0], gas[1] * 100.0], _sentence(_contact())]
+	if _next_stop() != "":
+		out.append(_next_stop())
+	return out
+
+func _brief_drone() -> Array:
+	var mode: String = "docked on your back" if ops.docked else "waits at the station" if ops.drone_parked else str(ops.dops.name()).to_lower()
+	var out := ["DRONE" + (" · you steer" if ops.active == "drone" else ""), _sentence(mode),
+		"Nitrogen %.2f kg (%.0f %%)" % [ops.drone_gas.usable(), ops.drone_gas.fraction() * 100.0]]
+	if not ops.docked and not ops.drone_parked:
+		out.append("%.1f m from you, %.2f m/s" % [ops.drone.global_position.distance_to(ops.suit.global_position), ops.drone.linear_velocity.length()])
+	return out
+
+static func _sentence(text: String) -> String:
+	return text.left(1).to_upper() + text.substr(1)
+
+func _warnings() -> Array:
+	var w := []
+	for k in ["suit", "drone"]:
+		var h: Dictionary = ops.hazard_now[k]
+		if not h.is_empty():
+			w.append("! %s %s: %s (%.1f m)" % ["INSIDE" if h["inside"] else "NEAR", "ASTRONAUT" if k == "suit" else "DRONE", h["label"], maxf(0.0, h["distance"])])
+	if ops.suit_status() != "NOMINAL":
+		w.append("! ASTRONAUT NITROGEN: " + ops.suit_status())
+	if not ops.docked and ops.drone_gas.fraction() < float(ops.pkg["rules"]["low_fraction"]):
+		w.append("! DRONE NITROGEN LOW (%.0f %%)" % (ops.drone_gas.fraction() * 100.0))
+	if ops.suit.gas_short:
+		w.append("! THRUSTERS STARVED: no gas in the feed")
+	return w
+
+func _recent_messages(at_most: int) -> Array:
+	var fresh: Array = ops.messages.filter(func(m): return ops.t_sim - float(m["at"]) < MESSAGE_SHOWN_S)
+	return fresh.slice(maxi(0, fresh.size() - at_most)).map(func(m): return ("" if m["ok"] else "! ") + str(m["t"]))
+
+func _refresh_details() -> void:
 	var s: WfEvaBody = ops.suit
 	var d: WfEvaBody = ops.drone
 	var md: Dictionary = ops.pkg["modes"][ops.frame_mode]
@@ -153,22 +232,6 @@ func refresh() -> void:
 		dl.append("Control: " + ("MANUAL" if ops.drone_ctl.mode == WfEvaControl.Mode.MANUAL else "ASSISTED"))
 	dl.append("Station rack: %d RC-1 cartridges" % int(ops.world.station["cartridges"]))
 	right.text = "\n".join(dl)
-	# ---- messages and warnings
-	var w := []
-	for k in ["suit", "drone"]:
-		var h: Dictionary = ops.hazard_now[k]
-		if not h.is_empty():
-			w.append("%s %s: %s (%.1f m)" % ["⚠ INSIDE" if h["inside"] else "⚠ NEAR", "ASTRONAUT" if k == "suit" else "DRONE", h["label"], maxf(0.0, h["distance"])])
-	var st: String = ops.suit_status()
-	if st != "NOMINAL":
-		w.append("⚠ ASTRONAUT N2: " + st)
-	if not ops.docked and ops.drone_gas.fraction() < float(ops.pkg["rules"]["low_fraction"]):
-		w.append("⚠ DRONE N2 LOW (%.0f %%)" % (ops.drone_gas.fraction() * 100.0))
-	for m in ops.messages.slice(maxi(0, ops.messages.size() - 3)):
-		w.append(("" if m["ok"] else "✖ ") + m["t"])
-	mid.text = WfKeyText.rich("\n".join(w))
-	card.text = WfKeyText.rich(_card())
-	keys.text = WfKeyText.rich(_keys(), "now")
 
 func _card() -> String:
 	if ops.scenario.running:
@@ -177,72 +240,44 @@ func _card() -> String:
 		return WfInspection.card(ops)
 	return ops.tour.card() if ops.tour.touring else ops.scenario.card()
 
-## The compact status: who is controlled and the numbers that decide the next move (gas, delta-v, velocity, contact), the drone in
-## one line. The same quantities as the desktop panels, fewer words.
+## The compact status: the task, the numbers that decide the next move, and the last message.
 func _refresh_compact() -> void:
-	var s: WfEvaBody = ops.suit
-	var d: WfEvaBody = ops.drone
-	var md: Dictionary = ops.pkg["modes"][ops.frame_mode]
-	var sz := get_viewport().get_visible_rect().size
-	var lines := ["%s · %s · %s %s · cam %s" % ["TRAINING" if ops.training else "OPERATIONAL", "ASTRONAUT" if ops.active == "suit" else "DRONE",
-		md["label"], "%.2f g" % float(md["accel_g"]), ops.CAMS[ops.active][ops.cam_mode[ops.active]].to_lower()]]
-	var st: String = ops.suit_status()
-	var gas := ""
-	if ops.docked:
-		gas = "dock line %.3f kg (%.0f %%)" % [ops.drone_gas.usable(), ops.drone_gas.fraction() * 100.0]
-	elif ops.backpack.worn:
-		gas = "backpack %.2f kg (%.0f %%)" % [ops.backpack.tank.usable(), ops.backpack.tank.fraction() * 100.0]
-	elif ops.cartridge_seated != null:
-		gas = "cartridge %.3f kg (%.0f %%)" % [ops.cartridge_seated.tank.usable(), ops.cartridge_seated.tank.fraction() * 100.0]
-	else:
-		gas = "reserve %.3f kg (%.0f %%)" % [ops.reserve.usable(), ops.reserve.fraction() * 100.0]
-	lines.append("Suit %s · N2 %s · dv %.2f m/s" % [st, gas, s.dv_left()])
-	var contact := []
-	if s.held:
-		contact.append("holding")
-	if s.standing:
-		contact.append("standing" if s.mag_a <= 0.0 else "boots on the walkway")
-	if s.tether_on:
-		contact.append("tether %.1f m%s" % [s.global_position.distance_to(s.tether_anchor), " TAUT" if s.tether_taut else ""])
-	lines.append("v %.3f m/s · %.1f °/s · %s%s" % [s.linear_velocity.length(), rad_to_deg(s.angular_velocity.length()),
-		", ".join(contact) if not contact.is_empty() else "free", " · %s" % ("assisted" if ops.suit_ctl.mode == WfEvaControl.Mode.ASSIST else "MANUAL")])
-	if s.boots != null and (s.boots.armed or s.boots.slipping or s.boots.blocked != ""):
-		lines.append("Boots %s · L %s · R %s%s" % ["ON" if s.boots.armed else "OFF", s.boots.state_name(0), s.boots.state_name(1),
-			" · SLIPPING" if s.boots.slipping else ""])
-	if ops.docked:
-		lines.append("Drone docked · N2 %.3f kg" % ops.drone_gas.usable())
-	elif ops.drone_parked:
-		lines.append("Drone waits at the station")
-	else:
-		lines.append("Drone %s · N2 %.3f kg (%.0f %%) · %.1f m away" % [ops.dops.name(), ops.drone_gas.usable(), ops.drone_gas.fraction() * 100.0,
-			d.global_position.distance_to(s.global_position)])
-	if s.gas_short:
-		lines.append("!! THRUSTERS STARVED: no gas in the feed")
-	if WfSession.flight_line() != "":
-		lines.append(WfSession.flight_line())                   # WF-9: the ship flies on while the visitor is outside
-	left.text = "\n".join(lines)
 	card.text = WfKeyText.rich(_card())
-	left.position.y = card.position.y + card.get_combined_minimum_size().y + 4.0
-	var w := []
-	for k in ["suit", "drone"]:
-		var h: Dictionary = ops.hazard_now[k]
-		if not h.is_empty():
-			w.append("! %s %s: %s (%.1f m)" % ["INSIDE" if h["inside"] else "NEAR", "ASTRONAUT" if k == "suit" else "DRONE", h["label"], maxf(0.0, h["distance"])])
-	if st != "NOMINAL":
-		w.append("! ASTRONAUT N2: " + st)
-	if not ops.docked and ops.drone_gas.fraction() < float(ops.pkg["rules"]["low_fraction"]):
-		w.append("! DRONE N2 LOW (%.0f %%)" % (ops.drone_gas.fraction() * 100.0))
-	for m in ops.messages.slice(maxi(0, ops.messages.size() - 2)):
-		w.append(("" if m["ok"] else "! ") + m["t"])
-	mid.text = WfKeyText.rich("\n".join(w))
-	# between the thumbs: right of the move stick, left of where the turn stick rests (it moves with the button columns)
+	var gas := _gas()
+	var brief := ["%.2f m/s · nitrogen %.0f %% · %s" % [ops.suit.linear_velocity.length(), gas[1] * 100.0, _contact()]]
+	if not ops.drone_parked:
+		brief.append("Drone %s · nitrogen %.0f %%" % ["docked" if ops.docked else str(ops.dops.name()).to_lower(), ops.drone_gas.fraction() * 100.0])
+	if shows_details:
+		_refresh_details()
+	else:
+		left.text = "\n".join(brief)
+	left.size.y = 0.0
+	left.position = Vector2(card.position.x, card.position.y + card.get_combined_minimum_size().y + 4.0)
+	mid.text = WfKeyText.rich("\n".join(_warnings() + _recent_messages(1)))
+	mid.visible = mid.text != ""
 	var t = WfInput.touch
+	var sz := get_viewport().get_visible_rect().size
+	if t.narrow():
+		mid.custom_minimum_size.x = left.size.x
+		mid.size = Vector2(left.size.x, 0)
+		mid.position = Vector2(left.position.x, left.position.y + left.get_combined_minimum_size().y + 4.0)
+		return
+	# between the thumbs: right of the move stick, left of where the turn stick rests (it moves with the button columns)
 	var x0: float = t.safe[0] + t.EDGE + t.STICK_R * 2.4 + 8.0
 	var x1: float = t.rstick_rest.x - t.STICK_R - 8.0 if t.rstick_rest.x > 0.0 else sz.x * 0.6
 	var mw := maxf(160.0, x1 - x0)
 	mid.custom_minimum_size.x = mw
 	mid.size = Vector2(mw, 0)
 	mid.position = Vector2(x0, sz.y - 10.0 - mid.get_combined_minimum_size().y)
+
+func _main_keys() -> String:
+	var k = func(id): return ops.key(id)
+	var out := "%s%s%s%s move · %s%s turn · %s brake · %s %s · %s camera" % [k.call("evaops.fwd"), k.call("evaops.left"), k.call("evaops.back"),
+		k.call("evaops.right"), k.call("evaops.yaw_left"), k.call("evaops.yaw_right"), k.call("evaops.brake"), k.call("evaops.grab"),
+		"let go of the rail" if ops.suit.held else "hold on", k.call("evaops.camera")]
+	if not ops.backpack.worn:
+		out += " · %s boots · %s push off" % [k.call("evaops.boots"), k.call("evaops.push")]
+	return out + " · %s inside · %s all readings and keys" % [k.call("evaops.exit"), k.call("evaops.details")]
 
 func _keys() -> String:
 	var k = func(id): return ops.key(id)
@@ -265,5 +300,6 @@ func _keys() -> String:
 		return t.split("\n")[0] + "\n%s fly to the next stop · %s next stop · %s map · %s speed · %s time · %s pointer · %s put the backpack back (station)" % [
 			k.call("evaops.go"), k.call("evaops.next"), k.call("evaops.map"), k.call("evaops.speed"), k.call("evaops.fast"), k.call("evaops.guide"),
 			k.call("evaops.backpack")] + "\n%s grab · %s attitude hold · %s position hold · %s TRAINING RESET · %s back to the walk · right mouse: look" % [
-			k.call("evaops.grab"), k.call("evaops.att_hold"), k.call("evaops.pos_hold"), k.call("evaops.reset"), k.call("evaops.exit")]
-	return t + " · %s ship map · %s flight backpack" % [k.call("evaops.map"), k.call("evaops.backpack")]
+			k.call("evaops.grab"), k.call("evaops.att_hold"), k.call("evaops.pos_hold"), k.call("evaops.reset"), k.call("evaops.exit")] \
+			+ " · %s fewer readings" % k.call("evaops.details")
+	return t + " · %s ship map · %s flight backpack · %s fewer readings" % [k.call("evaops.map"), k.call("evaops.backpack"), k.call("evaops.details")]

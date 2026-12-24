@@ -9,7 +9,7 @@
 .burn .b-stage { position: relative; aspect-ratio: 16 / 9; max-height: 70vh; width: 100%; background: #070B11; border: 1px solid var(--line-strong); border-radius: 8px; overflow: hidden; }
 .burn #b-gl { display: block; width: 100%; height: 100%; touch-action: none; }
 .burn #b-veil { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.3s; }
-.burn .b-tag { position: absolute; left: 10px; bottom: 8px; margin: 0; font: 600 10px var(--mono); letter-spacing: 0.06em; color: #B8C6D6; background: rgba(7, 11, 17, 0.72); padding: 3px 7px; border-radius: 3px; }
+.burn .b-tag { position: absolute; left: 10px; bottom: 8px; margin: 0; font: 600 12px var(--mono); letter-spacing: 0.06em; color: #B8C6D6; background: rgba(7, 11, 17, 0.72); padding: 3px 7px; border-radius: 3px; }
 .burn .b-tag2, .burn[data-view="anatomy"] .b-tag:not(.b-tag2) { display: none; } .burn[data-view="anatomy"] .b-tag2 { display: block; }
 .burn .b-side { display: grid; gap: 10px; align-content: start; min-width: 0; }
 .burn .b-guide { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 10px; border: 1px solid var(--line-strong); border-left: 3px solid var(--accent); border-radius: 6px; padding: 10px 12px; background: var(--surface-1); }
@@ -20,7 +20,7 @@
 .burn #b-fx li { border-left: 2px solid var(--line-strong); padding: 1px 0 1px 8px; } .burn #b-fx li span:last-child { color: var(--muted); }
 .burn .b-anat, .burn #b-cards, .burn #b-compare { display: none; }
 .burn[data-view="anatomy"] .b-anat { display: grid; gap: 8px; border: 1px solid var(--line-strong); border-radius: 6px; padding: 10px 12px; background: var(--surface-1); }
-.burn .b-anat dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 0; } .burn .b-anat dt { font-size: 11px; color: var(--muted); } .burn .b-anat dd { margin: 0; font: 600 18px var(--mono); color: var(--ink-strong); }
+.burn .b-anat dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 0; } .burn .b-anat dt { font-size: 12px; color: var(--muted); } .burn .b-anat dd { margin: 0; font: 600 18px var(--mono); color: var(--ink-strong); }
 .burn #a-layers { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 0; font-size: 13px; } .burn .b-anat .meta { margin: 0; }
 .burn[data-stage="discovery"] #b-cards, .burn[data-stage="fit"] #b-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .burn #b-cards article { border: 1px solid var(--line-strong); border-radius: 6px; padding: 8px 12px; background: var(--surface-1); } .burn #b-cards p { margin: 4px 0; font-size: 14px; }
@@ -48,3 +48,4 @@
 .burn #a-views { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; } .burn #a-views button { min-height: 32px; padding: 4px 10px; font-size: 13px; }
 
 .burn #b-chap { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; margin: 0 0 8px; } .burn #b-chap button { min-height: 30px; padding: 3px 12px; font-size: 13px; } .burn #b-chap button[aria-pressed="true"] { border-color: var(--accent); color: var(--ink-strong); }
+@media (pointer: coarse) { .burn #b-chap button, .burn #a-views button, .burn .b-set button { min-height: 44px; } }

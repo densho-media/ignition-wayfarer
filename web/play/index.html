@@ -2,43 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Enter Wayfarer — G.U. Wayfarer 001</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231B2633'/%3E%3Ccircle cx='8' cy='8' r='4.6' fill='%238C83C5'/%3E%3Ccircle cx='8' cy='8' r='3' fill='%23D99AC9'/%3E%3Ccircle cx='8' cy='8' r='1.3' fill='%23D8EAFF'/%3E%3C/svg%3E">
-<meta name="theme-color" content="#0A0F15">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explore · G.U. Wayfarer 001</title>
+<meta name="robots" content="noindex">
+<script>
+location.replace(/helm|eva|exterior/i.test(location.hash) ? '../exterior/' : /interior/i.test(location.hash) ? '../interior/' : '../explore/');
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=../explore/"></noscript>
 <link rel="stylesheet" href="../site.css">
 </head>
 <body>
-<main class="wrap">
-  <div class="sitebar"><a class="mark" href="../">Wayfarer</a>
-    <nav aria-label="Site"><a href="../engineering/">Engineering</a><a href="../viewer/">Ship 3D</a><a href="../status/">Ship state</a></nav></div>
-  <header>
-    <p class="eyebrow">Interactive</p>
-    <h1>ENTER WAYFARER</h1>
-    <hr class="ignite">
-    <p class="lead">Two ways into the interactive Wayfarer, one engine and one ship package shared between them. Choose a side.</p>
-  </header>
-  <section class="choices primary" aria-label="Experiences">
-    <a class="choice" href="../interior/" id="go-interior">
-      <span class="kicker">Experience · inside</span>
-      <strong>Explore Interior</strong>
-      <span>Enter the spacecraft. Walk through Wayfarer, explore its rotating habitats and discover life aboard the ship.</span>
-      <span class="meta">keyboard and mouse or touch</span>
-    </a>
-    <a class="choice" href="../exterior/" id="go-exterior">
-      <span class="kicker">Experience · outside</span>
-      <strong>Explore Exterior</strong>
-      <span>Step outside Wayfarer. Navigate in microgravity, inspect the spacecraft and operate your EVA equipment and companion
-        drone.</span>
-      <span class="meta">keyboard and mouse · desktop browser</span>
-    </a>
-  </section>
-  <p class="note">This page loads no engine. Older links that opened the walk from here still work: each experience's page has its own
-    Start.</p>
-</main>
-<script>
-// Older links: play/#eva opened EVA Operations from this page. Send them on to the experience they meant.
-if (/eva|exterior/i.test(location.hash)) location.replace('../exterior/');
-</script>
+<main class="wrap"><p>This page has moved: <a href="../explore/">Explore the Wayfarer</a>.</p></main>
 </body>
 </html>

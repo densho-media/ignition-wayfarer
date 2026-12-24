@@ -32,7 +32,7 @@ export function assess(id, g, bigEngine = false) {
     else {
       // FD-S1: constant jet power, more reaction mass. The flow is scaled so 10 G gives FDA's 131 t a minute (their nozzle efficiency).
       const ve = 2 * P / F, k = S.surge.emergency_t_per_min * 1e3 / 60 / ((10 * G0 * m) ** 2 / (2 * P)), flow = k * F / ve;
-      out.drive = `surge (FD-S1): exhaust velocity ${(ve / 1e3).toFixed(0)} km/s`; out.heat = 1;
+      out.drive = `surge: exhaust velocity ${(ve / 1e3).toFixed(0)} km/s`; out.heat = 1;
       out.reaction = { t_per_min: flow * 60 / 1e3, reserve_min: g > S.sustained_structure_g ? S.surge.reserve_t * 1e3 / flow / 60 : null };
     }
   } else {

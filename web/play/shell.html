@@ -3,7 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, viewport-fit=cover">
-<title>Explore Wayfarer · G.U. WAYFARER 001</title>
+<title>Aboard Wayfarer · G.U. Wayfarer 001</title>
+<meta name="description" content="Walk through G.U. Wayfarer 001, go outside in the EVA suit or fly the ship, in the browser.">
+<meta property="og:title" content="Aboard Wayfarer · G.U. Wayfarer 001">
+<meta property="og:description" content="Walk through G.U. Wayfarer 001, go outside in the EVA suit or fly the ship, in the browser.">
+<meta property="og:image" content="https://densho-media.github.io/ignition-wayfarer/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2307090c'/%3E%3Cpath d='M2 8h12M8 3v10' stroke='%23e0a040' stroke-width='2'/%3E%3C/svg%3E">
 <style>
 html, body, #canvas { margin: 0; padding: 0; border: 0; }
@@ -25,7 +30,7 @@ body { color: #d9e0e6; background: #07090c; overflow: hidden; touch-action: none
 #retry[hidden] { display: none; }
 #retry { min-height: 44px; padding: 0 18px; font: inherit; color: #07090c; background: #e0a040; border: 0; border-radius: 6px; }
 #exit { position: fixed; bottom: 8px; left: 8px; z-index: 2; color: #d9e0e6; background: rgba(12, 16, 21, 0.86); border: 1px solid #26303a;
-  border-radius: 4px; padding: 4px 10px; text-decoration: none; font-size: 12px; }
+  border-radius: 4px; padding: 4px 10px; text-decoration: none; font-size: 14px; }
 #exit:hover, #exit:focus-visible, #full:hover, #full:focus-visible { border-color: #e0a040; outline: none; }
 #full { display: none; }
 /* MOB-001 touch-first devices: Exit and full screen at the top left inside the safe area, 44 px targets (the lower corners are the thumbs'). */
@@ -37,12 +42,6 @@ body { color: #d9e0e6; background: #07090c; overflow: hidden; touch-action: none
   #full { left: calc(env(safe-area-inset-left) + 100px); }
 }
 #full { position: fixed; z-index: 2; color: #d9e0e6; background: rgba(12, 16, 21, 0.86); border: 1px solid #26303a; border-radius: 4px; font: inherit; }
-#turn[hidden] { display: none; }
-#turn { position: fixed; inset: 0; z-index: 3; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 14px;
-  padding: 24px; text-align: center; background: rgba(7, 9, 12, 0.92); }
-#turn p { margin: 0; max-width: 320px; color: #b7c2cc; }
-#turn button { min-height: 48px; padding: 0 18px; font: inherit; font-size: 16px; color: #07090c; background: #e0a040; border: 0; border-radius: 6px; }
-#turn button.quiet { color: #d9e0e6; background: transparent; border: 1px solid #3a4652; }
 a { color: #e0a040; }
 </style>
 $GODOT_HEAD_INCLUDE
@@ -51,14 +50,8 @@ $GODOT_HEAD_INCLUDE
 <canvas id="canvas">Your browser does not support the canvas element.</canvas>
 <noscript>The Wayfarer experiences need JavaScript and WebGL 2.</noscript>
 <a id="exit" href="../interior/" title="Leave the experience (unloads the engine)">← Exit</a>
-<button id="full" type="button" title="Full screen">⛶ Full screen</button>
+<button id="full" type="button" title="Full screen">Full screen</button>
 <div id="safe"></div>
-<div id="turn" hidden role="dialog" aria-label="Turn your phone">
-  <p><strong>Turn your phone sideways</strong></p>
-  <p>The experience is laid out for landscape: one thumb moves, the other looks. It keeps running if you stay upright.</p>
-  <button id="turn-full" type="button">Full screen, landscape</button>
-  <button id="turn-stay" type="button" class="quiet">Continue upright</button>
-</div>
 <div id="status" role="status">
   <h1 id="title">EXPLORE INTERIOR</h1>
   <p id="detail">Loading the engine and the Wayfarer package…</p>
@@ -83,14 +76,14 @@ const WAYFARER_PACKS = {"files": {}, "needs": {}};
   const bar = document.querySelector('#bar span');
   const EXPERIENCES = {
     interior: { title: 'EXPLORE INTERIOR', back: '../interior/', hash: '#interior',
-                hint: 'First you choose your own keys for walking, running and jumping; they are kept in this browser. Click the view to look. The goal at the top left says what to do next, with your keys; Controls (bottom left) shows and changes them.',
-                touch: 'Touch controls: the left thumb walks, the right thumb looks, buttons appear when they can act. Outside (top) steps out in the same session; ? explains them.' },
+                hint: 'Click the view to look around. The text at the top left says what to do next and with which key. Controls (bottom left) shows and changes all keys.',
+                touch: 'Left thumb walks, right thumb looks. Buttons appear when you can use them.' },
     exterior: { title: 'EXPLORE EXTERIOR', back: '../exterior/', hash: '#exterior',
-                hint: 'You wear a flight backpack: Fly there takes you to the next stop, or steer yourself anywhere. Your walking keys from Explore Interior carry over. The key list on screen shows your keys; Controls (bottom left) shows and changes them.',
-                touch: 'Touch controls: Fly there takes you to the next stop; the left stick thrusts, the right stick turns, buttons appear when they can act; Inside (top) returns to the walk in the same session; More holds the rest.' },
+                hint: 'You wear a flight backpack. It can fly you to the next stop, or you steer yourself anywhere. The main keys are on screen; Controls (bottom left) shows and changes all of them.',
+                touch: 'Fly there takes you to the next stop. The left stick flies, the right stick turns. More holds everything else.' },
     helm: { title: 'FLY THE SHIP', back: '../exterior/', hash: '#helm',
-            hint: 'Arrow keys: throttle and course; . and , : time warp; G: guidance. The ship flies on when you leave: F8 walks, F9 goes outside (in a coast). Right-drag turns the view.',
-            touch: 'Warp + speeds up the mission clock; Thr and the arrows change the burn; Guide flies to Mars. Inside and Outside (top) leave the helm while the ship flies on.' },
+            hint: 'The ship flies itself to Mars; the full stop key speeds up time and the comma key slows it down. Drag with the right mouse button to look around. All keys are on screen.',
+            touch: 'The ship flies itself to Mars; Warp + speeds up time. Drag to look around.' },
   };
   const touchFirst = matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches;
   const experienceOf = h => /helm/i.test(h || '') ? 'helm' : (/eva|exterior/i.test(h || '') ? 'exterior' : 'interior');
@@ -100,7 +93,7 @@ const WAYFARER_PACKS = {"files": {}, "needs": {}};
     experience = name in EXPERIENCES ? name : 'interior';
     document.getElementById('title').textContent = x.title;
     document.getElementById('hint').textContent = touchFirst ? x.touch : x.hint;
-    document.title = x.title.replace(/\w\S*/g, w => w[0] + w.slice(1).toLowerCase()) + ' · G.U. WAYFARER 001';
+    document.title = x.title.replace(/\w\S*/g, w => w[0] + w.slice(1).toLowerCase()) + ' · G.U. Wayfarer 001';
     document.getElementById('exit').href = x.back;
     // a start variant (#interior-excursion, #exterior-walkway, #exterior-hatch, #exterior-first-flight) is kept while it names this experience
     if (experienceOf(location.hash) !== experience || !location.hash) history.replaceState(null, '', location.pathname + location.search + x.hash);
@@ -132,8 +125,8 @@ const WAYFARER_PACKS = {"files": {}, "needs": {}};
     return;
   }
   // MOB-001 browser concerns stay in the page (Godot owns the game input): the safe-area insets for the touch layer
-  // (window.wayfarerSafe, CSS px), a user-started full screen with an optional landscape lock that may be refused, the portrait
-  // suggestion, and a blur of the canvas when the page is hidden, so Godot releases every held input (Web sends it no other signal).
+  // (window.wayfarerSafe, CSS px), a user-started full screen with an optional landscape lock that may be refused
+  // (window.wayfarerFull, also offered in the game's ? panel), and a blur of the canvas when the page is hidden, so Godot releases every held input (Web sends it no other signal).
   const canvas = document.getElementById('canvas');
   const safeBox = document.getElementById('safe');
   function readSafe() {
@@ -141,31 +134,28 @@ const WAYFARER_PACKS = {"files": {}, "needs": {}};
     window.wayfarerSafe = ['paddingLeft', 'paddingTop', 'paddingRight', 'paddingBottom'].map(k => parseFloat(cs[k]) || 0);
   }
   readSafe();
-  const full = document.getElementById('full'), turn = document.getElementById('turn');
+  const full = document.getElementById('full');
   const canFull = !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+  const FULL_SCREEN_OFFER_MS = 20000;
+  let fullOffered = true;
   async function goFull() {
     try {
       const el = document.documentElement;
       await (el.requestFullscreen ? el.requestFullscreen({ navigationUI: 'hide' }) : el.webkitRequestFullscreen());
       await screen.orientation?.lock?.('landscape');
     } catch (e) { /* refused or unsupported (iPhone Safari): the game keeps running as it is */ }
+    endFullOffer();
     canvas.focus();
   }
-  const showFull = () => { full.style.display = touchFirst && canFull && !document.fullscreenElement ? 'inline-flex' : 'none'; };
+  window.wayfarerCanFull = canFull;
+  window.wayfarerFull = goFull;
+  function endFullOffer() { fullOffered = false; showFull(); }
+  const showFull = () => { full.style.display = touchFirst && canFull && fullOffered && !document.fullscreenElement ? 'inline-flex' : 'none'; };
   showFull();
   full.addEventListener('click', goFull);
   document.addEventListener('fullscreenchange', showFull);
-  let stayUpright = false;
-  function orient() {
-    readSafe();
-    const portrait = innerHeight > innerWidth;
-    turn.hidden = !(touchFirst && portrait && !stayUpright && window.wayfarerPlay?.state === 'running');
-    document.getElementById('turn-full').hidden = !canFull;
-  }
-  addEventListener('resize', orient);
-  screen.orientation?.addEventListener?.('change', orient);
-  document.getElementById('turn-full').addEventListener('click', () => { stayUpright = true; orient(); goFull(); });
-  document.getElementById('turn-stay').addEventListener('click', () => { stayUpright = true; orient(); canvas.focus(); });
+  addEventListener('resize', readSafe);
+  screen.orientation?.addEventListener?.('change', readSafe);
   document.addEventListener('visibilitychange', () => { if (document.hidden) canvas.blur(); else canvas.focus(); });
   const engine = new Engine(GODOT_CONFIG);
   // #122 split package: the start experience's resource packs download with the engine; a later experience's packs download when
@@ -227,7 +217,7 @@ const WAYFARER_PACKS = {"files": {}, "needs": {}};
   }).then(() => {
     status.hidden = true;
     window.wayfarerPlay = { state: 'running', args, experience, start_ms: Math.round(performance.now() - started) };
-    orient();
+    setTimeout(endFullOffer, FULL_SCREEN_OFFER_MS);
   }, fail);
 }());
 </script>

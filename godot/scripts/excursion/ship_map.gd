@@ -199,7 +199,7 @@ func _paint_pins() -> void:
 		var c := WfHabitatTour.COLOR_DONE if t.is_done(cp) else (WfHabitatTour.COLOR_NEXT if pin["i"] == (selected if selected >= 0 else t.suggested) else WfHabitatTour.COLOR_OPEN)
 		(pin["sphere"] as MeshInstance3D).material_override = _flat(c)
 		(pin["label"] as Label3D).modulate = c
-		(pin["label"] as Label3D).text = ("%s ✓" % cp["title"]) if t.is_done(cp) else str(cp["title"])
+		(pin["label"] as Label3D).text = ("%s · done" % cp["title"]) if t.is_done(cp) else str(cp["title"])
 		(pin["label"] as Label3D).visible = c == WfHabitatTour.COLOR_NEXT or names_all()
 
 func _update_path() -> void:

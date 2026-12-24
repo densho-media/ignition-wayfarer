@@ -121,6 +121,7 @@ var loco_params := {}
 var jump_queued := false
 var spawn_at := Vector3.ZERO
 var cam_target := Vector3.INF
+var field_of_view_deg := 75.0
 var cam_clipped := 0.0             # how far the camera was pulled in by geometry in the last frame (m)
 var resets := 0
 var cam_close := false             # the follow camera had no room this frame (the view fell back to the eyes)
@@ -1705,6 +1706,17 @@ func _body_visual(up: Vector3) -> void:
 		else:
 			char_rig.play("fall", 0.5, 0.4)
 
+const PHONE_UPRIGHT_ACROSS_DEG := 48.0
+
+func _upright() -> bool:
+	var sz := get_viewport().get_visible_rect().size
+	return sz.y > sz.x
+
+func _fit_field_of_view() -> void:
+	var sz := get_viewport().get_visible_rect().size
+	var up_down := rad_to_deg(2.0 * atan(tan(deg_to_rad(PHONE_UPRIGHT_ACROSS_DEG) * 0.5) * sz.y / maxf(sz.x, 1.0)))
+	camera.fov = clampf(up_down, field_of_view_deg, 95.0) if _upright() else field_of_view_deg
+
 ## Third person: behind and above the body along the view, kept on the ring's local up; pulled in where the colliders would put the camera
 ## inside a wall, deck or overhead (a ray from the follow point, the same colliders the body walks on).
 func _follow_camera(look: Basis, up: Vector3, dt: float) -> Transform3D:
@@ -2057,21 +2069,18 @@ func _label(l: Control, size: int, pos: Vector2) -> void:
 	l.position = pos
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	l.set("autowrap_mode", TextServer.AUTOWRAP_WORD_SMART)
-	var back := StyleBoxFlat.new()
-	back.bg_color = Color(0, 0, 0, 0.42)
-	back.set_content_margin_all(6.0)
-	l.add_theme_stylebox_override("normal", back)
+	l.add_theme_stylebox_override("normal", WfKeyText.dark_panel())
 	layer.add_child(l)
 
 func _hud() -> void:
 	add_child(layer)
-	_label(hud_goal, 16, Vector2(18, 14))
+	_label(hud_goal, 17, Vector2(18, 14))
 	hud_goal.custom_minimum_size = Vector2(560, 0)
-	_label(hud_check, 13, Vector2(18, 150))
+	_label(hud_check, 15, Vector2(18, 150))
 	hud_check.custom_minimum_size = Vector2(300, 0)
 	_label(hud_prompt, 17, Vector2(18, 640))
 	hud_prompt.custom_minimum_size = Vector2(900, 0)
-	_label(hud_status, 12, Vector2(18, 720))
+	_label(hud_status, 15, Vector2(18, 720))
 	hud_status.custom_minimum_size = Vector2(1100, 0)
 	ring_map = WfExcursionMap.new()
 	ring_map.host = self
@@ -2083,16 +2092,19 @@ func _hud() -> void:
 
 func _layout() -> void:
 	var sz := get_viewport().get_visible_rect().size
+	_fit_field_of_view()
 	if WfInput.compact():
 		# phone or tablet (MOB-001): the goal and prompt under the page's Exit row on the left, the map under the touch utility row on
 		# the right; the stick and the action buttons keep the lower corners; the checklist and status line give way (the map shows %)
-		var w := minf(sz.x * 0.5, 420.0)
-		hud_goal.add_theme_font_size_override("normal_font_size", 13)
-		hud_goal.position = Vector2(12, 66)
+		var narrow: bool = WfInput.touch != null and WfInput.touch.narrow()
+		var w := sz.x - 150.0 - 36.0 if narrow else minf(sz.x * 0.5, 420.0)
+		var text_y: float = WfInput.touch.text_top() if WfInput.touch != null else 66.0
+		hud_goal.add_theme_font_size_override("normal_font_size", 14)
+		hud_goal.position = Vector2(12, text_y)
 		hud_goal.custom_minimum_size.x = w
 		hud_goal.size.x = w
-		hud_prompt.add_theme_font_size_override("normal_font_size", 13)
-		hud_prompt.position = Vector2(12, 66 + hud_goal.get_combined_minimum_size().y + 6)
+		hud_prompt.add_theme_font_size_override("normal_font_size", 14)
+		hud_prompt.position = Vector2(12, text_y + hud_goal.get_combined_minimum_size().y + 6)
 		hud_prompt.custom_minimum_size.x = w
 		hud_prompt.size.x = w
 		hud_check.visible = false
@@ -2103,11 +2115,9 @@ func _layout() -> void:
 			map_y = maxf(map_y, WfInput.touch.util_top(sz) + WfInput.touch.TARGET + 10.0)
 		ring_map.position = Vector2(sz.x - 162, map_y)
 		return
-	hud_prompt.position = Vector2(18, sz.y - 150)
 	hud_prompt.custom_minimum_size.x = minf(900.0, sz.x - 36.0)
 	hud_status.custom_minimum_size.x = minf(560.0, sz.x * 0.45)
 	hud_status.size.x = hud_status.custom_minimum_size.x
-	hud_status.position = Vector2(sz.x - 18.0 - hud_status.custom_minimum_size.x, sz.y - 66)
 	hud_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	ring_map.position = Vector2(sz.x - 250, 12)
 
@@ -2354,7 +2364,8 @@ func _prompt_text() -> String:
 				out.append("%s %s" % [key("exc.ops"), deadship.ops_label().trim_prefix("Ops · ")])
 		elif equipment != null and equipment.in_reach(actor.global_position, walk_zone):
 			out.append(equipment.prompt(key("exc.ops")))
-	out.append("%s view" % key("exc.view"))
+	if not WfInput.compact():
+		out.append("%s view" % key("exc.view"))
 	var t := "  ·  ".join(out)
 	if prompt != "":
 		t = prompt + "\n" + t
@@ -2368,6 +2379,17 @@ func _learning_in_reach() -> int:
 	if learning == null or move != "WALK":
 		return -1
 	return learning.in_reach(actor.global_position, walk_zone)
+
+const PAGE_BUTTONS_PX := 48.0              # the page's Exit link and the Controls button stand in the bottom left corner
+
+func _place_desktop_hud() -> void:
+	var sz := get_viewport().get_visible_rect().size
+	hud_status.size.y = 0.0
+	var status_h := hud_status.get_combined_minimum_size().y
+	hud_status.position = Vector2(sz.x - 18.0 - hud_status.custom_minimum_size.x, sz.y - 12.0 - status_h)
+	hud_prompt.size.y = 0.0
+	hud_prompt.position = Vector2(18, minf(sz.y - PAGE_BUTTONS_PX, hud_status.position.y - 8.0) - hud_prompt.get_combined_minimum_size().y)
+	hud_check.position.y = hud_goal.position.y + hud_goal.get_combined_minimum_size().y + 8.0
 
 func _update_hud() -> void:
 	hud_goal.text = WfKeyText.rich(_goal_text())
@@ -2405,6 +2427,8 @@ func _update_hud() -> void:
 	_page_hud()
 	hud_check.text = "\n".join(lines_out)
 	hud_prompt.text = WfKeyText.rich(_prompt_text())
+	if not WfInput.compact():
+		_place_desktop_hud()
 	if not WfInput.compact():                     # a small window: the checklist's tail (the hint) gives way to the prompt below it
 		var room := hud_prompt.position.y - 8.0 - hud_check.position.y - 12.0
 		var lh := float(hud_check.get_line_height()) + float(hud_check.get_theme_constant("line_spacing"))

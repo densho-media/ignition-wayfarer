@@ -268,13 +268,17 @@ function needsHolo() {
   return state.style !== 'standard' || state.focus || state.overrides.size > 0;
 }
 
-async function ensureHolo() {
+async function ensureHolo({ quiet = false } = {}) {
   if (holo) return true;
   holoLoading ??= (async () => {
-    status.hidden = false; status.textContent = 'Loading hologram colours…';
+    if (!quiet) { status.hidden = false; status.textContent = 'Loading the colours…'; }
     const data = await fetch(buildInfo?.holo_file || 'model/holo.json').then(r => r.ok ? r.json() : null).catch(() => null);
-    status.hidden = true;
-    if (!data) { status.hidden = false; status.textContent = 'The hologram colours could not be loaded.'; status.classList.add('error'); return false; }
+    if (!quiet) status.hidden = true;
+    if (!data) {
+      holoLoading = null;
+      if (!quiet) { status.hidden = false; status.textContent = 'The colours could not be loaded.'; status.classList.add('error'); }
+      return false;
+    }
     holo = data;
     for (const r of records) { r.sid = classOf(r.id).sid; r.group = holo.groups?.[r.id] || ''; }
     return true;
@@ -318,7 +322,7 @@ function targetName(kind, id) {
     const tail = parts.pop();
     return /^\d+$/.test(tail) && parts.length ? `${pretty(parts.pop())} ${tail}` : pretty(tail);
   }
-  if (kind === 'subsystem') { const s = holo?.subsystems.find(x => x.id === id); return s ? `${s.id} ${s.name}` : id; }
+  if (kind === 'subsystem') { const s = holo?.subsystems.find(x => x.id === id); return s ? s.plain || s.name : id; }
   return labels[id]?.[0] || id;
 }
 
@@ -355,23 +359,36 @@ function syncControls() {
   showPick();
 }
 
+let recordOpen = false;
+let toolsOpen = matchMedia('(min-width: 641px)').matches;
 function showPick() {
   if (!selected) { pickBox.hidden = true; return; }
   const r = selected;
   const [component, kind, canon, geometry] = labels[r.id] || [r.id, '', '', ''];
   pickBox.innerHTML = '';
-  const title = document.createElement('b');
-  title.textContent = shieldName(component);
-  const info = document.createElement('span');
   const sub = holo ? classOf(r.id).sub : null;
+  const title = document.createElement('b');
+  title.textContent = sub?.plain || pretty(r.assembly) || shieldName(component);
+  const line = document.createElement('p');
+  line.className = 'pick-line';
+  line.textContent = sub?.line || '';
+  const record = document.createElement('details');
+  record.className = 'pick-record';
+  record.open = recordOpen;
+  record.addEventListener('toggle', () => { recordOpen = record.open; });
+  const modelName = document.createElement('summary');
+  modelName.textContent = `Model part: ${shieldName(component)}`;
+  const info = document.createElement('span');
+  record.append(modelName, info);
   info.textContent = [pretty(r.assembly), r.group && targetName('group', r.group), shieldName(kind), canon && `canon ${canon}`, geometry && `geometry ${geometry}`,
-                      sub && `${sub.id} ${sub.name} (overlay colour)`, r.res && `shown ${r.res.state.toLowerCase()} (${r.res.why})`]
+                      sub && `${sub.id} ${sub.name}`, r.res && `shown ${r.res.state.toLowerCase()} (${r.res.why})`]
     .filter(Boolean).join(' · ');
   const scopes = document.createElement('div');
   scopes.className = 'chips';
   scopes.setAttribute('role', 'group');
   scopes.setAttribute('aria-label', 'Apply to');
-  for (const [k, label] of [['node', 'Part'], ['group', 'Group'], ['assembly', 'Assembly'], ['subsystem', 'Subsystem']]) {
+  scopes.append(chipLabel('Apply to'));
+  for (const [k, label] of [['node', 'This part'], ['group', 'Group'], ['assembly', 'Assembly'], ['subsystem', 'Whole system']]) {
     if ((k === 'subsystem' && !holo) || (k === 'group' && !r.group)) continue;
     scopes.append(button(label, () => { scope = k; showPick(); }, { pressed: scope === k, data: { scope: k } }));
   }
@@ -379,16 +396,35 @@ function showPick() {
   const current = state.overrides.get(t.key);
   const actions = document.createElement('div');
   actions.className = 'chips actions';
+  const looks = document.createElement('div');
+  looks.className = 'chips actions';
+  looks.setAttribute('role', 'group');
+  looks.setAttribute('aria-label', 'Show as');
   const focused = state.focus && state.focus.kind === t.kind && state.focus.id === t.id;
   actions.append(
-    button(focused ? 'Unfocus' : 'Focus', () => update(s => { s.focus = focused ? null : { kind: t.kind, id: t.id }; }), { data: { act: 'focus' } }),
-    button('Frame', frameSelection, { data: { act: 'frame' }, title: 'Frame the selection (F)' }),
-    ...['SOLID', 'HOLOGRAM', 'GHOST', 'HIDDEN'].map(st => button({ SOLID: 'Solid', HOLOGRAM: 'Holo', GHOST: 'Ghost', HIDDEN: 'Hide' }[st],
+    button(focused ? 'Show all again' : 'Single out', () => update(s => { s.focus = focused ? null : { kind: t.kind, id: t.id }; }), { data: { act: 'focus' } }),
+    button('Zoom to it', frameSelection, { data: { act: 'frame' }, title: 'Zoom to the selection (F)' }));
+  looks.append(chipLabel('Show as'),
+    ...['SOLID', 'HOLOGRAM', 'GHOST', 'HIDDEN'].map(st => button({ SOLID: 'Solid', HOLOGRAM: 'Hologram', GHOST: 'Faint', HIDDEN: 'Hidden' }[st],
       () => update(s => { s.overrides.set(t.key, st); if (st === 'HIDDEN' && t.kind === 'node') selected = null; }),
       { pressed: current === st, data: { act: st.toLowerCase() } })),
-    button('Restore', () => update(s => { s.overrides.delete(t.key); }), { data: { act: 'restore' }, disabled: !current }));
-  pickBox.append(title, info, scopes, actions);
+    button('Undo', () => update(s => { s.overrides.delete(t.key); }), { data: { act: 'restore' }, disabled: !current }));
+  const tools = document.createElement('details');
+  tools.className = 'pick-tools';
+  tools.open = toolsOpen;
+  tools.addEventListener('toggle', () => { toolsOpen = tools.open; });
+  const toolsName = document.createElement('summary');
+  toolsName.textContent = 'Single it out or change its look';
+  tools.append(toolsName, scopes, actions, looks);
+  pickBox.append(title, line, tools, record);
   pickBox.hidden = false;
+}
+
+function chipLabel(text) {
+  const label = document.createElement('span');
+  label.className = 'chip-label';
+  label.textContent = text;
+  return label;
 }
 
 function button(text, onClick, { pressed, data = {}, title, disabled } = {}) {
@@ -417,13 +453,13 @@ function buildLegend() {
     const li = document.createElement('li');
     const on = state.focus?.kind === 'subsystem' && state.focus.id === s.id;
     const b = button('', () => update(st => { st.focus = on ? null : { kind: 'subsystem', id: s.id }; }), { pressed: on, data: { sid: s.id } });
-    b.title = s.maturity || s.name;
+    b.title = [s.id === 'CTX' ? '' : `${s.id} ${s.name}`, s.maturity].filter(Boolean).join(' · ') || s.name;
     const sw = document.createElement('i');
     sw.style.background = `rgb(${s.color.map(v => Math.round(255 * v)).join(',')})`;
     const name = document.createElement('span');
-    name.textContent = `${s.id === 'CTX' ? '' : s.id + ' '}${s.name}`;
+    name.textContent = s.plain || s.name;
     const n = document.createElement('span');
-    n.className = 'count'; n.textContent = counts[s.id];
+    n.className = 'count'; n.textContent = `${counts[s.id].toLocaleString('en-US')} ${counts[s.id] === 1 ? 'part' : 'parts'}`;
     b.append(sw, name, n);
     li.append(b); ul.append(li);
   }
@@ -614,6 +650,7 @@ function select(r) {
     update(s => { s.focus = { kind: t.kind, id: t.id }; });
   } else {
     applyAppearance();
+    if (!holo) ensureHolo({ quiet: true }).then(loaded => { if (loaded) { showPick(); wake(); } });
   }
 }
 let down = null;
@@ -929,8 +966,9 @@ async function load() {
   // Pages serves the GLB gzip-compressed: e.total is the compressed size, e.loaded counts unpacked bytes.
   const total = build?.glb?.bytes;
   const gltf = await loader.loadAsync(build?.glb_file || 'model/wayfarer.glb', e => {
-    if (total) status.textContent = `Loading model… ${Math.min(100, Math.round(100 * e.loaded / total))} %`;
-    else status.textContent = `Loading model… ${(e.loaded / 1e6).toFixed(1)} MB`;
+    const downloadMb = ((e.lengthComputable && e.total) || total || e.loaded) / 1e6;
+    status.textContent = total && e.loaded >= total ? 'Building the ship from its parts…'
+      : `Loading Ship 3D, about ${Math.round(downloadMb)} MB${total ? `… ${Math.round(100 * e.loaded / total)} %` : '…'}`;
   });
   draco.dispose();
   model = gltf.scene;
@@ -962,6 +1000,7 @@ async function load() {
   fuelToggle.hidden = !build?.fuel_file;
   const asked = openBookmark(openedHash);
   status.hidden = true;
+  document.getElementById('still').remove();
   await update(s => Object.assign(s, asked));
   applyDrive();
   if (/(?:^|[#&])(?:eng|part)=/.test(openedHash) && await ensureInspector()) await inspector.openFrom(openedHash, build);

@@ -23,6 +23,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src/wayfarer'))
+sys.path.insert(0, str(ROOT / 'tools'))
+import marks  # noqa: E402
 from functional_colors import PALETTE  # noqa: E402
 
 BEGIN, END = '/* <wf-identity>', '/* </wf-identity> */'
@@ -175,6 +177,7 @@ def site_block():
         lines.append(f'  --sub-{sid}: {hx};  /* {name} */')
     lines.append('}')
     lines.append(' '.join(f'.fn-{k} {{ --fn: var(--fn-{k}); }}' for k in [*PALETTE, 'SHIP']))
+    lines.append(marks.css())
     lines.append(END)
     return '\n'.join(lines)
 

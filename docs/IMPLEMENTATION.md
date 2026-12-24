@@ -168,6 +168,10 @@ python3 src/wayfarer/eva_ops.py [--check]                     # EVA-OPS-001 pack
 /snap/bin/godot-4 --headless --fixed-fps 60 --path godot res://scenes/eva_ops.tscn -- --check-eva-ops   # EVA Operations: 34 checks incl. a scripted First Flight (~50 s; runtime-export check eva-ops); `-- --eva` opens the scene from the walk, `-- --shots=<dir>` writes camera stills (display needed)
 ```
 
+On the public pages records sit behind folds (`tools/story_fold.py`), internal words are replaced as the page is written (`tools/plain_words.py`;
+folds marked as basis keep theirs) and lab entries take their public title from `tools/story_records.py`. The engine studies that docs/MODEL.md
+cites as sections 4 to 13 of engineering/vertex/ are sub-pages (`VERTEX_PARTS` in `tools/story.py`); old section links redirect to them.
+
 Measured on 2026-10-14 on production (before → after the DEV-FLOW changes, same
 assets and inputs): full pipeline 475–498 s → 252 s (tests 123–135 → 58 s,
 build 73–78 → 41 s, inspect 248–253 → 145 s, fingerprint 4 s); the quick loop

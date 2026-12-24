@@ -255,7 +255,7 @@ def integration(d, compact):
         dict(id='cool', label='Cooling', value=f'hot lithium to the ship radiators; the engine needs {T["hot"]["radiator_over_ship"]:,.0f}× their area', cls='IMPORTED'),
         dict(id='rad', label='Radiators', value='three blades at 30, 150 and 270°, edge-on to the burns', cls='SPEC'),
         dict(id='thrust', label='Thrust', value=f'{n["thrust_N"] / 1e6:.1f} MN needed; {4 * d["ledger"]["pulse"]["thrust_N"] / 1e6:.2f} MN modeled', cls='CALCULATED'),
-        dict(id='brake', label='Braking', value=f'{n["burns"]} burns of {n["burn_d"]:.0f} days; the ship turns round, the engines face the destination', cls='SPEC'),
+        dict(id='brake', label='Braking', value=f'{n["burns"]} burns of {", ".join(f"{days:.0f}" for days in n["burn_days"])} days, shorter as the tanks empty; the ship turns round, the engines face the destination', cls='SPEC'),
         dict(id='dust', label='Dust protection', value=f'passive screens and armour: {c1["dust_nominal_t"]:,.0f} t (C1 nominal), {c4["dust_nominal_t"]:,.0f} t (C4)', cls='IMPORTED'),
     ], ship_lit_W=c1['ship_lit_W'], rejected='The broad plasma shield (AMPN) was rejected; HIMS stays a later option for the forward stream.')
 

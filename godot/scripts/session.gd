@@ -27,8 +27,8 @@ var restored := false                   # the clock came back from the page's se
 var worker := {}                        # WF-6 (#90): the worker's shift steps and measured gravity profile (WfWorker), kept across perspectives
 var inspection := {}                    # WF-7 (#91): the inspection task's target, steps (session clock) and result (WfInspection)
 ## WF-9 (#93): the ship's flight (WfFlightModel): one heliocentric state on its own mission clock, advanced here every tick in every
-## perspective (the helm sets throttle, course and time warp; walking away leaves it flying). clock_s stays the crew's own time
-## aboard (1x: the rings and the walk run on it); the flight's mission time runs at the helm's warp.
+## perspective (the helm sets throttle, course and time warp; walking away leaves it flying at 1x). clock_s stays the crew's own time
+## aboard (1x: the rings and the walk run on it); the flight's mission time runs at the helm's warp while someone is at the helm.
 var flight: WfFlightModel = null
 
 var _ship: PackedScene
@@ -58,12 +58,11 @@ func eva_hold() -> String:
 		return "EVA held: the main engine is thrusting (%s). Go outside in a coast." % flight.phase_name()
 	return ""
 
-## WF-9: one line on the flight for the walk and the spacewalk (mission time, phase, warp, Mars distance).
+## WF-9: one line on the flight for the walk and the spacewalk (mission time, phase, Mars distance).
 func flight_line() -> String:
 	if flight == null or not flight.ok:
 		return ""
-	return "Flight T+%s · %s · warp %sx · Mars %s" % [WfFlightModel.met_text(flight.met), flight.phase_name(),
-		WfFlightModel._num(flight.warp()), WfSolarView.dist_text(flight.dist_to("MARS"))]
+	return "Flight T+%s · %s · Mars %s" % [WfFlightModel.met_text(flight.met), flight.phase_name(), WfSolarView.dist_text(flight.dist_to("MARS"))]
 
 func _process(dt: float) -> void:
 	_since_publish += dt
@@ -112,6 +111,8 @@ func enter(name: String, ship: Node, locator: Callable) -> void:
 	if perspective != "" and perspective != name and not place.is_empty():
 		arrived_from = place.duplicate()
 	perspective = name
+	if name != "helm":
+		_run_at_ship_time()
 	_locator = locator
 	_index.clear()
 	if ship != null:
@@ -133,6 +134,7 @@ func switch(to: String) -> void:
 		return
 	_locate()
 	_switch_from = perspective
+	_run_at_ship_time()
 	_switch_t0 = Time.get_ticks_usec()
 	_locator = Callable()
 	_index.clear()
@@ -141,12 +143,17 @@ func switch(to: String) -> void:
 	# in the split Web package the scene opens once its resource packs are mounted (WfPacks)
 	WfPacks.switch_to(SCENES[to], to)
 
+## Time warp belongs to the helm: a person walking or outside lives at 1x, whether they left the helm or opened another start.
+func _run_at_ship_time() -> void:
+	if flight != null:
+		flight.warp_i = 0
+
 ## The line a perspective shows on arrival: the shared clock and the part the visitor came from, by its export ID.
 func arrival_line() -> String:
 	var t := "Ship time %s." % clock_text()
 	if not arrived_from.is_empty():
 		if arrived_from.get("perspective") == "helm":
-			t += " You left the helm; the ship flies on (%s)." % flight_line().trim_prefix("Flight ")
+			t += " You left the helm; the ship flies on at normal time (%s)." % flight_line().trim_prefix("Flight ")
 		else:
 			t += " You left the %s at %s (%s, %s)." % ["walk" if arrived_from.get("perspective") == "interior" else "spacewalk",
 				str(arrived_from.get("id", "")), str(arrived_from.get("assembly", "")).to_lower().replace("_", " "),
@@ -236,7 +243,8 @@ func publish() -> void:
 	WfWebPage.publish("wayfarerSession", rec)
 	if OS.has_feature("web") and Engine.has_singleton("JavaScriptBridge"):
 		var keep := JSON.stringify({"schema": SCHEMA, "clock_s": rec["clock_s"], "place": place, "switches": switches.size(), "worker": worker, "inspection": inspection,
-			"flight": flight.save() if flight != null and flight.ok else {}}, "", true, true)   # full precision: the flight resumes bit for bit
+			"flight": flight.save() if flight != null and flight.ok else {},
+			"flight_days": flight.met / 86400.0 if flight != null and flight.ok else 0.0}, "", true, true)   # full precision: the flight resumes bit for bit
 		JavaScriptBridge.eval("try { sessionStorage.setItem(%s, %s); } catch (e) {}" % [JSON.stringify(STORE), JSON.stringify(keep)], true)
 
 func _restore() -> void:

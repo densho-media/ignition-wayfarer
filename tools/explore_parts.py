@@ -12,14 +12,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src/wayfarer'))
 sys.path.insert(0, str(ROOT / 'tools'))
+import marks  # noqa: E402
 
-EVIDENCE = {
-    'phys': 'Established physics',
-    'model': 'Modeled result',
-    'target': 'Design target',
-    'open': 'Unresolved',
-    'fic': 'Fictional assumption',
-}
+EVIDENCE = {key: word for key, (_, word, *_) in marks.MARKS.items()}
 STATUS_EVIDENCE = {'DERIVED': 'model', 'CALCULATED': 'model', 'OPEN': 'open', 'HOLD': 'open'}
 
 PARTS = [
@@ -164,6 +159,11 @@ def problems(parts, source_map):
             if not f['known'] and 'text' in f:
                 out.append(f"part {part['id']} {f['label']}: an unknown carries a value")
     return out
+
+
+def plain_names():
+    """Subsystem id -> the plain name and sentence the first look and Ship 3D show for its parts."""
+    return {p['id']: {'plain': p['name'], 'line': p['line']} for p in PARTS}
 
 
 def node_runs(node_names, node_subsystem):

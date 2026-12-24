@@ -32,7 +32,7 @@ tabs.forEach((b, i) => {
 });
 
 // ---- one engine: parts and flows ---------------------------------------------------------------------------------------------------
-const STAND = { physics: ['KNOWN', 'real physics'], proposed: ['ASSUMED', 'proposed Fiji mechanism'], open: ['OPEN', 'open'] };
+const STAND = { physics: ['KNOWN', 'real physics'], proposed: ['PROPOSED', 'proposed Fiji mechanism'], open: ['OPEN', 'open'] };
 function part(id) {
   ui.part = id;
   for (const g of $$('.fj-engine .part')) g.classList.toggle('on', g.dataset.part === id);
@@ -142,7 +142,7 @@ function showThrust() {
   $('#fj-thrust-out').innerHTML = `<h3>${esc(x.mode[0].toUpperCase() + x.mode.slice(1))}, ${x.g} g</h3><table>`
     + `<tr><th>Standing</th><td>${esc(x.standing || '')}</td></tr>`
     + `<tr><th>Per engine</th><td>${f1(x.per_engine_MN)} MN</td></tr>`
-    + `<tr><th>How</th><td>${x.fd_s1 ? 'FD-S1: hydrogen loaded into the jet at constant power; the heat stays the same' : 'the plain drive at its exhaust velocity'}</td></tr>`
+    + `<tr><th>How</th><td>${x.fd_s1 ? 'surge: hydrogen loaded into the jet at constant power; the heat stays the same' : 'the plain drive at its exhaust velocity'}</td></tr>`
     + `<tr><th>Duration</th><td>${dur(x.duration_s)}</td></tr>`
     + (x.propellant_t ? `<tr><th>Reaction mass</th><td>${f0(x.propellant_t)} t for the event</td></tr>` : '')
     + `</table><p class="meta">${esc(x.rules.join('; '))}.</p>`;

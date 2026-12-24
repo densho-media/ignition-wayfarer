@@ -114,3 +114,4 @@
 }
 @media (max-height: 499px) { .explore-stage { --edge: 8px; } .explore-tools { flex-direction: row; } .explore-go a { padding: 0 14px; } .explore-model { max-width: min(calc(100% - 300px), 220px); } }
 @media (max-width: 459px) { .explore-go { gap: 2px; padding: 3px; max-width: calc(100% - 2 * var(--edge)); } .explore-go a { padding: 0 10px; font-size: var(--fs-xs); white-space: nowrap; } }
+@media (min-width: 700px) and (min-height: 500px) { html:not(.wos-focus) .explore-go { display: none; } }

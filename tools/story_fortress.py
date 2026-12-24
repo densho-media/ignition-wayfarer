@@ -8,6 +8,9 @@ acceleration does to each ship. Nothing here is a production change: WSI-1.1 sta
 import json
 from html import escape as esc
 from pathlib import Path
+from wos import SIM_NAME
+
+import story_fold
 
 ROOT = Path(__file__).resolve().parents[1]
 LAB = ROOT / 'lab' / 'studies'
@@ -42,16 +45,16 @@ def data():
            'vessels': [{'id': v['id'], 'species': v['species'], 'x': v['x'], 'R': v['R'], 'az': v['az'], 'a': v['a']} for v in w['tanks']['vessels']]}
     V = top['verify']; F = fi['d']
     ships = {
-        'wsi': {'name': 'WSI-1.1', 'role': 'The released ship', 'class': 'MODEL', 'departure_t': fw['reference']['departure_kg'] / 1e3,
+        'wsi': {'name': 'Today\'s ship', 'role': 'The ship as designed', 'class': 'MODEL', 'departure_t': fw['reference']['departure_kg'] / 1e3,
                 'thrust_N': fw['reference']['thrust_N'], 'structure_g': fw['wsi_limits']['g_full'], 'sustained_structure_g': fw['wsi_limits']['g_full'],
                 'design_g': fw['reference']['g_ref'], 'surge': None, 'added_t': 0},
-        'fortress_f': {'name': 'Fortress-F', 'role': 'Research variant on the Concept D Fiji Drive ship', 'class': 'RESEARCH', 'departure_t': F['departure_t'],
+        'fortress_f': {'name': 'Braced ship', 'role': 'A research variant with a braced frame', 'class': 'RESEARCH', 'departure_t': F['departure_t'],
                        'thrust_N': F['thrust_N'], 'jet_W': F['jet_W'], 've': F['ve_m_s'], 'structure_g': 10.0, 'sustained_structure_g': 1.5,
                        'design_g': 0.5, 'surge': {'reserve_t': F['reserve_emergency_t'], 'emergency_t_per_min': 125.55, 'surge_3g_t_per_h': 528.8},
                        'added_t': round(q['added_total_t'], 1), 'added_before_t': top['fortress_f_added_t']['before'], 'deck_t': round(q['added_t']['deck_t'], 1),
                        'core': {'struts': top['assume']['struts'], 'strut_r': V['strut_radius_m'], 'bay_m': V['bay_m'], 'bays': V['bays'], 'nodes': V['nodes'],
                                 'compartments': top['assume']['compartments']}},
-        'fortress_s': {'name': 'Fortress-S', 'role': 'A requirement, not a ship: 3 G for days', 'class': 'REQUIREMENT',
+        'fortress_s': {'name': '3 G ship', 'role': 'A requirement, not a ship: 3 G for days', 'class': 'REQUIREMENT',
                        'departure_t': next(r for r in fs['fda_rows'] if r['g'] == 3.0)['departure_t'], 'structure_g': 10.0, 'sustained_structure_g': 3.0,
                        'design_g': 3.0, 'power_factor': next(r for r in fs['fda_rows'] if r['g'] == 3.0)['fusion_TW'] / fs['fda_rows'][0]['fusion_TW'],
                        'blade_area_factor': next(r for r in fs['fda_rows'] if r['g'] == 3.0)['area_factor_at_ceiling'] / fs['fda_rows'][0]['area_factor_at_ceiling'],
@@ -71,25 +74,25 @@ def build(out_dir, revision, built, page):
     out_dir.mkdir(parents=True, exist_ok=True)
     d = data(); S = d['ships']; W, Fo, Fs = S['wsi'], S['fortress_f'], S['fortress_s']; C = Fo['core']; L = d['crew_week']
     (out_dir / 'fortress.json').write_text(json.dumps(d, separators=(',', ':')) + '\n')
-    body = f'''<header><p class="eyebrow">Project FORTRESS · the spacecraft</p><h1>Three ships, one question</h1>
+    body = f'''<header><p class="eyebrow">Simulation · the ship</p><h1>{SIM_NAME["fortress"]}</h1>
 <p class="lead">What does it take for Wayfarer to push hard? Drag the acceleration and watch each ship answer: the structure, the radiators and the reaction mass light up
 as they reach their limits.</p></header>
 <section class="ign fx" id="fx">
   <div class="fx-controls">
     <div class="fx-ships" role="tablist" aria-label="Ship">
-      <button role="tab" data-ship="wsi" aria-selected="true">WSI-1.1 {cls("MODEL")}</button>
-      <button role="tab" data-ship="fortress_f" aria-selected="false">Fortress-F {cls("RESEARCH")}</button>
-      <button role="tab" data-ship="fortress_s" aria-selected="false">Fortress-S {cls("REQUIREMENT")}</button></div>
+      <button role="tab" data-ship="wsi" aria-selected="true">Today's ship {cls("MODEL")}</button>
+      <button role="tab" data-ship="fortress_f" aria-selected="false">Braced ship {cls("RESEARCH")}</button>
+      <button role="tab" data-ship="fortress_s" aria-selected="false">3 G ship {cls("REQUIREMENT")}</button></div>
     <label class="fx-g">Acceleration <input type="range" id="fx-g" min="0" max="100" step="0.5" value="30"><output id="fx-g-out">0.5 G</output></label>
-    <label class="fx-big"><input type="checkbox" id="fx-engine"> Give WSI-1.1 a bigger engine</label>
+    <label class="fx-big"><input type="checkbox" id="fx-engine"> Give today's ship a bigger engine</label>
   </div>
   <div class="fx-main">
     <div class="fx-stage" id="fx-stage"><canvas id="fx-view" aria-label="The ship in 3D, coloured by how close each system is to its limit"></canvas>
-      <p class="fx-tag" id="fx-tag">Parametric drawing from the study data · not production geometry</p></div>
+      <p class="fx-tag" id="fx-tag">Drawn from the study's numbers, not the ship's 3D model</p></div>
     <div class="fx-side" id="fx-side" aria-live="polite"></div>
   </div>
   <ul class="fx-key" aria-label="Colour key"><li><i class="k-ok"></i>within its design</li><li><i class="k-near"></i>near its limit</li><li><i class="k-over"></i>past its limit</li>
-    <li><i class="k-new"></i>added for the load (Fortress-F)</li><li><i class="k-req"></i>what the requirement would need (Fortress-S)</li></ul>
+    <li><i class="k-new"></i>added for the load (braced ship)</li><li><i class="k-req"></i>what holding 3 G would need (3 G ship)</li></ul>
 </section>
 <section><h2>Why a bigger engine alone is not enough</h2>
 <p><b>The structure.</b> WSI-1.1's structure is sized for its own drive: {W["structure_g"]:.2f} G full. A drive ten times stronger pushes the farm, 80 % of the ship's mass and 245 m
@@ -97,15 +100,14 @@ forward, through a frame that was never meant to carry it. Fortress-F answers wi
 {C["nodes"]} nodes), four compartments in every tank, burn stays on the locked rings and a cone of struts under the farm that takes its 1.1 GN at 10 G: {Fo["added_t"]:,.0f} t added,
 qualified item by item against operational, proof and ultimate loads (<a href="#qualified">below</a>). It carries a 10 G minute in strength and 1.5 G for days.</p>
 <p><b>The heat.</b> At a fixed exhaust velocity, power grows with thrust and so does the heat the drive deposits in the ship. Fortress-F keeps its 0.5 G design power and gets higher loads by
-trading exhaust velocity for thrust (FD-S1): the heat stays the same and the price is reaction mass, {Fo["surge"]["emergency_t_per_min"]:.0f} t for a 10 G minute, which is the whole {Fo["surge"]["reserve_t"]:.0f} t
-reserve of the Concept D design; an hour at 3 G ({Fo["surge"]["surge_3g_t_per_h"]:.0f} t) has to come out of the mission's own propellant.</p>
+trading exhaust velocity for thrust: the heat stays the same and the price is reaction mass, {Fo["surge"]["emergency_t_per_min"]:.0f} t for a 10 G minute, which is the whole {Fo["surge"]["reserve_t"]:.0f} t
+reserve of that design; an hour at 3 G ({Fo["surge"]["surge_3g_t_per_h"]:.0f} t) has to come out of the mission's own propellant.</p>
 <p><b>Sustained thrust is power.</b> Holding 3 G for days would need {Fs["power_factor"]:.1f} times the drive power and {Fs["blade_area_factor"]:.1f} times the radiating area at 3,000 K. No exhaust
 velocity, structure or mission timing closes it, and it would save under one percent of the trip. Fortress-S stays a requirement, not a ship.</p>
 <p><b>The crew.</b> For a week of working under thrust, a natural crew stays sustainable to {L["natural"]["sustainable"]:.2f} G and a full Burn Stack crew to {L["stack"]["sustainable"]:.2f} G
 (<a href="../human-g/#week">the working week</a>). The 10 G minute is flown lying down and needs the stack to keep deciding (<a href="../flight/">High-G flight</a>).</p>
-<p class="meta">{cls("MODEL")} WSI-1.1 dimensions from the released architecture. {cls("RESEARCH")} Fortress-F from lab/studies/fortress-wsi and fortress-topology on the Fiji Drive
-study's working values (not owner-selected). {cls("REQUIREMENT")} Fortress-S from lab/studies/fortress-s. Shapes are drawn from these numbers in the browser; the radiator blades,
-tanks and rings are the released layout, the core, battens, stays and compartments are the study's sizes at their stations.</p></section>'''
+<p class="meta">Today's ship uses the dimensions of the 3D model. The braced ship and the 3 G ship come from our <a href="../studies/fortress-wsi/">structure</a> and
+<a href="../studies/fortress-s/">sustained-thrust</a> studies.</p></section>'''
     q = json.loads((LAB / 'fortress-qualification/results/qualification.json').read_text())
     rows = ''.join(f'<tr><td>{esc(i["item"])}</td><td>{esc(i["verdict"])}</td><td>{esc(i["basis"])}{(" Requirement: " + esc(i["requirement"]) + ".") if i.get("requirement") else ""}</td></tr>'
                    for i in q['items'])
@@ -119,6 +121,7 @@ notch and stronger baffles. The result is a conditional qualification on reduced
 <div class="scroll" tabindex="0"><table><thead><tr><th>Case</th><th>What</th><th>Proof margin</th><th>Ultimate margin</th></tr></thead><tbody>{ms}</tbody></table></div>
 <details><summary>Every item and its verdict</summary><div class="scroll" tabindex="0"><table><thead><tr><th>Item</th><th>Verdict</th><th>Basis</th></tr></thead><tbody>{rows}</tbody></table></div>
 <p class="meta">Study: lab/studies/fortress-qualification. The couch bay is qualified as a human system in lab/studies/acceleration-couch (<a href="../burn/#couch">The Burn, the couch</a>).</p></details></section>'''
-    (out_dir / 'index.html').write_text(page('Three ships · Wayfarer', 'WSI-1.1, Fortress-F and Fortress-S in 3D: what an acceleration does to each ship\'s structure, radiators and reaction mass.',
+    body = story_fold.records(body, keep=('Why a bigger engine alone is not enough',), basis=('Fortress-F, qualified item by item',), rename={'Fortress-F, qualified item by item': 'Source and basis: the braced ship, checked item by item'})
+    (out_dir / 'index.html').write_text(page(SIM_NAME['fortress'], 'Today\'s ship, a braced ship and a 3 G ship in 3D: what an acceleration does to each ship\'s structure, radiators and reaction mass.',
                                              body, 2, revision, built, HEAD, kind='sim', crumb=('Simulations', 'simulations/')))
     return True

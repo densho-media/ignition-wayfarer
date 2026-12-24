@@ -45,6 +45,7 @@
   try { D = JSON.parse(dataEl.textContent); } catch (e) { return; }
   const BT = Object.fromEntries(D.breakthroughs.map((b) => [b.id, b]));
   const keyOf = (levels) => D.order.map((b) => `${b}:${levels[b]}`).join('|');
+  const inWords = (text) => String(text).replace(/BT-\d{3}(?!:)/g, (id) => (BT[id] ? BT[id].name : id));
   const parseKey = (k) => { const o = {}; k.split('|').forEach((p) => { const [b, l] = p.split(':'); o[b] = l; }); return o; };
   const valid = (k) => Object.prototype.hasOwnProperty.call(D.cases, k);
   const levelOf = (b, key) => BT[b].levels.find((x) => x.key === key);
@@ -53,6 +54,14 @@
   const form = $('form[data-lab]');
   const out = $('[data-result]');
   if (form && out) {
+    const bar = $('[data-bar]');
+    const paintBar = (c) => {
+      const s = c.summary || {};
+      const numbers = s.departure_t !== undefined ? `<span><b>${num('departure_t', s.departure_t)} t</b> at departure</span><span><b>${num('peak_g', s.peak_g)} G</b> at most</span>` : '';
+      bar.innerHTML = `${badge('st', c.status, D.vocab.status[c.status])} ${numbers}<a href="#result">Details</a>`;
+      bar.hidden = false;
+    };
+    bar.addEventListener('click', (e) => { if (e.target.closest('a')) { e.preventDefault(); out.scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
     const custom = {};   // lever id -> {value, state} when a value outside the level table was typed
     const levels = () => {
       const o = {};
@@ -70,7 +79,7 @@
         + (ref ? `<td class="num delta">${num(k, rs[k])}</td>` : '') + '</tr>').join('');
       const why = c && c.reason ? `<p class="note">Calculator: ${esc(c.reason)}${c.max_a0_g !== undefined ? `; the most it reaches is ${c.max_a0_g.toFixed(4)} g` : ''}.</p>` : '';
       return `<div class="panel"><h3>${esc(title)}</h3><p class="scenario-status">${c ? badge('st', c.status, D.vocab.status[c.status]) : ''}</p>${why}`
-        + `<table>${ref ? '<thead><tr><th></th><th>This case</th><th>V4</th></tr></thead>' : ''}<tbody>${rows}</tbody></table></div>`;
+        + `<table>${ref ? '<thead><tr><th></th><th>Yours</th><th>Full package</th></tr></thead>' : ''}<tbody>${rows}</tbody></table></div>`;
     };
     const render = () => {
       const lv = levels();
@@ -82,42 +91,43 @@
         const over = cust.filter(([, x]) => x.state === 'OUT_OF_RANGE');
         c = { status: over.length ? 'OUT_OF_RANGE' : 'NOT_COMPUTED', levels: lv };
         note = over.length
-          ? `Out of range: ${over.map(([b, x]) => `${b} ${esc(x.path)} = ${esc(x.value)} is beyond the limit ${BT[b].limit.max} (${esc(BT[b].limit.why)})`).join('; ')}. The calculators are not asked beyond their validity.`
-          : `Not computed: ${cust.map(([b, x]) => `${b} = ${esc(x.value)}`).join('; ')} is between the precomputed table points. Nothing is interpolated; choose a table value.`;
+          ? `Out of range: ${over.map(([b, x]) => `${esc(BT[b].name)} at ${esc(x.value)} is beyond the limit ${BT[b].limit.max} (${esc(BT[b].limit.why)})`).join('; ')}. `
+          : `Not computed: ${cust.map(([b, x]) => `${esc(BT[b].name)} at ${esc(x.value)}`).join('; ')} lies between the calculated values. Nothing is guessed; choose one of the listed values.`;
       } else if (!c) {
         c = { status: 'NOT_COMPUTED', levels: lv };
-        note = 'This combination is outside the computed grid.';
+        note = 'This combination was not calculated.';
       } else if (c.status === 'DOES_NOT_CLOSE') {
         note = `The calculator finds no working ship for this: ${esc(c.reason || '')}.`;
       } else if (c.status === 'NOT_COMPUTED') {
-        note = esc(c.inferred || 'Not computed.');
+        note = c.inferred ? 'Not calculated, because it already fails when the fuel pellets always arrive; a slower launcher only makes it harder.' : 'Not calculated.';
       }
       const ref = D.cases[D.reference_key];
       const v4 = D.cases[D.v4_key];
       const on = D.order.filter((b) => lv[b] !== 'L0');
-      const onList = on.map((b) => { const L = levelOf(b, lv[b]); return `<li><a href="#${b}"><code>${b}</code> ${esc(BT[b].name)}</a>: ${esc(L.label)} ${badge('ev', L.evidence, D.vocab.evidence[L.evidence])} ${badge('lvl', BT[b].level, 'Level ' + BT[b].level)}</li>`; }).join('')
-        || '<li>None: this is the scientific reference.</li>';
+      const onList = on.map((b) => { const L = levelOf(b, lv[b]); return `<li><a href="#${b}">${esc(BT[b].name)}</a>: ${esc(L.label)} ${badge('ev', L.evidence, D.vocab.evidence[L.evidence])} </li>`; }).join('')
+        || '<li>None: this is today\'s science.</li>';
       const addressed = new Set(on.flatMap((b) => BT[b].weakest_links));
-      const linkLi = (w) => `<li><a href="../weakest-links/#${w.id}"><code>${w.id}</code> ${esc(w.name)}</a> ${badge('tier', w.tier, 'Tier ' + w.tier)}</li>`;
+      const linkLi = (w) => `<li><a href="../weakest-links/#${w.id}">${esc(w.name)}</a> ${badge('tier', w.tier, D.vocab.tiers[w.tier])}</li>`;
       const yes = D.links.filter((w) => addressed.has(w.id)).map(linkLi).join('') || '<li>None.</li>';
       const no = D.links.filter((w) => !addressed.has(w.id)).map(linkLi).join('') || '<li>None.</li>';
       const open = [...new Set(on.flatMap((b) => BT[b].unbooked))].concat(
-        D.breakthroughs.filter((b) => !b.computed).map((b) => `${b.id} ${b.name}: no calculator lever (not computed)`)
+        D.breakthroughs.filter((b) => !b.computed).map((b) => `${b.name}: not calculated yet`)
       ).map((t) => `<li>${esc(t)}</li>`).join('');
       const cp = c.coupled;
-      const coupled = cp ? `<p><strong>Coupled check</strong> (${esc(cp.items)}${cp.rate_cap_Hz ? `, pulse rate held at the launcher cap ${num('pellet_rate_Hz', cp.rate_cap_Hz)} Hz` : ''}): ${badge('cfg', cp.status.split(' ')[0].replace('-', '_'), cp.status)}`
+      const coupled = cp ? `<p><strong>Stricter check</strong> (magnet coils sized again on every pass${cp.rate_cap_Hz ? `, pulse rate held at the launcher cap ${num('pellet_rate_Hz', cp.rate_cap_Hz)} Hz` : ''}): ${badge('cfg', cp.status.split(' ')[0].replace('-', '_'), cp.status)}`
         + (cp.summary ? ` ${num('departure_t', cp.summary.departure_t)} t at ${num('pellet_rate_Hz', cp.summary.pellet_rate_Hz)} Hz, after ${cp.iterations} passes.` : '')
-        + (cp.loop_gain !== undefined && !cp.summary ? ` Loop gain ${cp.loop_gain.toFixed(2)}.` : '') + '</p>' : '';
+        + (cp.loop_gain !== undefined && !cp.summary ? ` Each tonne added calls for ${cp.loop_gain.toFixed(2)} t more, so the mass never settles.` : '') + '</p>' : '';
       const launch = c.launcher ? `<p><strong>Launcher</strong> ${num('x', c.launcher.speed_m_s / 1000)} km/s: ${c.launcher.binding ? `caps the pulse rate at ${num('pellet_rate_Hz', c.launcher.rate_cap_Hz)} Hz` : 'does not bind'}.</p>` : '';
       const dep = (D.cases[k] && D.cases[k].dependency_unmet) || [];
-      const depNote = dep.length ? `<p class="warn">Dependency not met: ${dep.map(esc).join('; ')}. The calculator result is shown, but the scenario assumes a breakthrough without its prerequisite.</p>` : '';
-      out.innerHTML = `<p class="scenario-status">${badge('st', c.status, D.vocab.status[c.status])} <strong>Experimental scenario</strong>, not canon. ${note}</p>` + depNote
+      const depNote = dep.length ? `<p class="warn">Dependency not met: ${dep.map(inWords).map(esc).join('; ')}. The calculator result is shown, but the scenario assumes a breakthrough without its prerequisite.</p>` : '';
+      out.innerHTML = `<p class="scenario-status">${badge('st', c.status, D.vocab.status[c.status])} <strong>A what-if</strong>, not part of the official design. ${note}</p>` + depNote
         + `<div class="grid2">${panel('Today\'s science (reference)', ref)}${panel('Your scenario', c, v4)}</div>`
         + coupled + launch
         + `<div class="grid2"><div class="panel"><h3>Breakthroughs switched on</h3><ul class="plain">${onList}</ul></div>`
         + `<div class="panel"><h3>Weakest links</h3><p class="note">Addressed by a switched-on breakthrough (assumed, not demonstrated):</p><ul class="plain">${yes}</ul>`
         + `<p class="note">Not addressed by any switched-on breakthrough:</p><ul class="plain">${no}</ul></div></div>`
         + `<div class="panel"><h3>Still not computed in this scenario</h3><ul class="plain open-list">${open}</ul></div>`;
+      paintBar(c);
       if (!cust.length && valid(k)) history.replaceState(null, '', '#' + k);
       $$('.preset').forEach((p) => { if (p.dataset.case === k) p.setAttribute('aria-current', 'true'); else p.removeAttribute('aria-current'); });
       $$('table.grid tr').forEach((r) => r.classList.toggle('sel', !!r.querySelector(`a[data-case="${CSS.escape(k)}"]`)));
@@ -156,7 +166,7 @@
     const ship = JSON.parse(shipEl.textContent);
     const sel = evo.elements.case;
     const closing = Object.keys(D.cases).filter((k) => D.cases[k].envelope);
-    const name = (k) => { const lv = parseKey(k); const on = D.order.filter((b) => lv[b] !== 'L0').map((b) => `${b} ${lv[b]}`); return on.join(', ') || 'reference'; };
+    const name = (k) => { const lv = parseKey(k); const on = D.order.filter((b) => lv[b] !== 'L0').map((b) => `${BT[b].name.replace(/^(Advanced|Lightweight) /, '')}${BT[b].levels.length > 2 ? ` (${levelOf(b, lv[b]).label.split(':')[0]})` : ''}`); return on.join(', ') || 'today\'s science'; };
     sel.innerHTML = closing.map((k) => `<option value="${esc(k)}">${esc(name(k))} · ${num('departure_t', D.cases[k].summary.departure_t)} t</option>`).join('');
     evo.hidden = false;
     const svg = (c, scale) => {

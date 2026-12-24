@@ -85,7 +85,7 @@ function narrate(Fl, r) {
   }
   if (Fl.phase === 'burn' && t >= S.update_s && !Fl.extended && !Fl.capable) {
     const b = $('#f-extend'); if (b && !b.disabled) { b.disabled = true; b.textContent = 'Your hands do not answer'; }
-    once('incap', `<b>You cannot.</b> At ${r.g.toFixed(1)} G your arms weigh more than you can lift, and thinking is slow: capability ${r.capability.toFixed(2)}, below the ${FD.operate_cap} a new decision needs.`, 'Dr. Laisa Tawake · ship\'s physician');
+    once('incap', `<b>You cannot.</b> At ${r.g.toFixed(1)} G your arms weigh more than you can lift, and thinking is slow: capability ${r.capability.toFixed(2)}, below the ${FD.operate_cap} a new decision needs.`, 'Ship\'s physician');
   }
 }
 
@@ -102,7 +102,7 @@ function finish() {
 <p class="meta">Loads are shares of the limit the structure is designed for (dynamic ramp load included). Heat Debt is the share of the hot loop's buffer used. TRAINING SIMULATION, research scenario.</p>
 <p><button id="f-again">Fly it again</button> <button class="secondary" id="f-other">${mods === 7 ? 'Fly it as a natural human' : 'Fly it with the full Burn Stack'}</button> <a class="button secondary" href="${NEXT}">Next: First Ignition</a></p>`;
   $('#f-again').onclick = () => start(); $('#f-other').onclick = () => { $('#f-body').value = mods === 7 ? 'natural' : 'stack'; start(); };
-  say(o.clears ? `Clear by ${o.clear_km.toFixed(0)} km. The ship made the thrust; the pilot made the decision.` : `Short by ${Math.abs(o.clear_km).toFixed(0)} km. ${!c.surge ? 'This ship cannot push harder than its own drive.' : Fl.guardian && !o.extended ? 'The ship had the thrust. The pilot could not ask for it.' : 'Too little, too late.'}`, [], o.clears ? 'Wayfarer flight computer' : 'Dr. Laisa Tawake · ship\'s physician');
+  say(o.clears ? `Clear by ${o.clear_km.toFixed(0)} km. The ship made the thrust; the pilot made the decision.` : `Short by ${Math.abs(o.clear_km).toFixed(0)} km. ${!c.surge ? 'This ship cannot push harder than its own drive.' : Fl.guardian && !o.extended ? 'The ship had the thrust. The pilot could not ask for it.' : 'Too little, too late.'}`, [], o.clears ? 'Wayfarer flight computer' : 'Ship\'s physician');
 }
 
 // ---- the tactical display: the corridor seen from above. Rotation, thrust, velocity and path drawn apart ----
@@ -198,7 +198,7 @@ function buildStation() {
 function drawPanel(cv, Fl, r) {
   const c = cv.getContext('2d'), w = cv.width; c.fillStyle = '#081019'; c.fillRect(0, 0, w, w); c.textBaseline = 'top';
   const g = Fl ? Fl.sh.g : 0, cfg = Fl ? Fl.c : FD.configs[$('#f-ship').value];
-  c.fillStyle = '#7F93AA'; c.font = '600 24px system-ui, sans-serif'; c.fillText(cfg.id === 'wsi' ? 'WSI-1.1' : cfg.id === 'fortress_f' ? 'FORTRESS-F' : 'FORTRESS-S', 24, 20);
+  c.fillStyle = '#7F93AA'; c.font = '600 24px system-ui, sans-serif'; c.fillText(cfg.id === 'wsi' ? "TODAY'S SHIP" : cfg.id === 'fortress_f' ? 'BRACED SHIP' : '3 G SHIP', 24, 20);
   c.fillStyle = g > 6 ? '#FFB14A' : '#DCE8F5'; c.font = '700 120px ui-monospace, monospace'; c.fillText(g.toFixed(1), 20, 60); const gw = c.measureText(g.toFixed(1)).width; c.font = '600 40px system-ui'; c.fillText('G', 32 + gw, 130);
   const bar = (y, lab, f, warn) => { c.fillStyle = '#16222F'; c.fillRect(24, y + 26, w - 48, 18); c.fillStyle = warn ? '#FF6B5E' : '#6FB6E8'; c.fillRect(24, y + 26, (w - 48) * clamp(f), 18); c.fillStyle = '#7F93AA'; c.font = '500 20px system-ui'; c.fillText(lab, 24, y); };
   bar(210, 'STRUCTURE', r ? r.structure_use : 0, r && r.structure_use > 0.95); bar(270, 'SIDEWAYS AT THE ENDS', r ? r.lateral_use : 0, r && r.lateral_use > 0.95); bar(330, 'PILOT CAPABILITY', r ? r.capability : 1, r && r.capability < FD.operate_cap);

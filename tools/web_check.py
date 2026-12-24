@@ -792,8 +792,8 @@ def lost_session(chrome, traffic, last_check):
 
 def helm_leg(page, state, until, button, tap_at, centre, scene, record_check, need, out, metrics, sess, wait_sess):
     """WF-9 (#93): fly while exploring, on the phone. Helm (the walk's utility row) opens the helm; Warp + four times runs the mission
-    clock at 10,000x; Inside leaves the controls for the walk while the ship flies on; Helm again comes back to the same flight, its
-    mission time moved on by the warp. Behaviour and the helm's sustained frame rate (EMU+SW: relative only)."""
+    clock at 10,000x; Inside leaves the controls for the walk while the ship flies on at 1x; Helm again comes back to the same flight,
+    its mission time moved on by the time away. Behaviour and the helm's sustained frame rate (EMU+SW: relative only)."""
     b = button(state(), 'exc.helm')
     need('helm: Helm is a touch button of the walk', b, buttons=[x[0] for x in state().get('buttons', [])])
     tap_at(centre(b[2]))
@@ -821,10 +821,10 @@ def helm_leg(page, state, until, button, tap_at, centre, scene, record_check, ne
     s = until(lambda s: scene(s).get('scene') == 'helm' and button(s, 'helm.warp_up'), 600)
     back = wait_sess(lambda s_: s_.get('perspective') == 'helm', 60)
     away = time.monotonic() - t_left
-    f0, f1 = left, (back or {}).get('flight', {})
+    f0, f1 = (w or {}).get('flight', {}), (back or {}).get('flight', {})
     moved = (f1.get('met_s', 0) - f0.get('met_s', 0))
-    record_check('helm: back at the helm, the same flight has moved on by the warp (no reset, no jump past the wall time)',
-                 back and f1.get('warp') == 10000 and 0 < moved <= 10000 * (away + 2) and f1.get('steps', 0) > f0.get('steps', 0),
+    record_check('helm: back at the helm, the same flight has moved on at 1x (no reset, no jump past the wall time)',
+                 back and f0.get('warp') == 1 and f1.get('warp') == 1 and 0 < moved <= away + 2,
                  left=f0.get('met_s'), back=f1.get('met_s'), wall_s=round(away, 1), moved_s=moved)
     page.screenshot(out / 'touch_walk_7_helm_back.png')
     metrics['helm'] = {'fps_10000x': fps, 'step_us': f1.get('step_us'), 'lag_ticks': f1.get('lag_ticks'), 'away_s': round(away, 1),
@@ -901,7 +901,7 @@ def run_touch_walk(url, play_release, binary, sandbox, out, record_check, metric
         s = until(lambda s: s['mode'] == 'welcome' and s['panel'] and scene(s).get('scene') == 'excursion', 300)
         need('touch walk: the walk starts on a phone with the touch welcome', s, seconds=round(time.monotonic() - t_start, 1))
         for _ in range(3):
-            r = next((r for t_, r in state().get('panel', []) if t_.startswith('Start with tips')), None)
+            r = next((r for t_, r in state().get('panel', []) if t_ == 'Start'), None)
             if r:
                 time.sleep(1.0)
                 tap_at(centre(r))
@@ -996,7 +996,8 @@ TRAINING_SECONDS = 2400
 def cdp_key(label):
     """The DevTools key event of a published binding label's first keyboard entry ('E · X button' -> E), or None."""
     named = {'Space': ('Space', 32, ' '), 'Enter': ('Enter', 13, 'Enter'), 'Tab': ('Tab', 9, 'Tab'),
-             '↑': ('ArrowUp', 38, 'ArrowUp'), '↓': ('ArrowDown', 40, 'ArrowDown'), '←': ('ArrowLeft', 37, 'ArrowLeft'), '→': ('ArrowRight', 39, 'ArrowRight')}
+             'Up arrow': ('ArrowUp', 38, 'ArrowUp'), 'Down arrow': ('ArrowDown', 40, 'ArrowDown'),
+             'Left arrow': ('ArrowLeft', 37, 'ArrowLeft'), 'Right arrow': ('ArrowRight', 39, 'ArrowRight')}
     for part in str(label or '').split(' · '):
         part = part.strip()
         if len(part) == 1 and part.isalnum():
@@ -1076,22 +1077,6 @@ def run_training(url, play_release, binary, sandbox, out, record_check, metrics,
                                 time.sleep(1.0)                  # the action's own frame first, then the phone turns upright
                                 page.send('Emulation.setDeviceMetricsOverride', PORTRAIT)
                                 answered.append({'action': 'rotate', 'label': 'portrait', 'input': 'turned upright'})
-                                stay = None                      # the shell asks once: turn sideways or continue upright; a person taps
-                                for _ in range(40):
-                                    stay = page.js("(() => { const t = document.getElementById('turn'), b = document.getElementById('turn-stay');"
-                                                   " if (!t || t.hidden || !b) return null; const r = b.getBoundingClientRect();"
-                                                   " return [r.x + r.width / 2, r.y + r.height / 2]; })()")
-                                    if stay:
-                                        break
-                                    time.sleep(0.25)
-                                if stay:
-                                    page.touch('touchStart', [tuple(stay)])
-                                    time.sleep(0.15)
-                                    page.send('Input.dispatchTouchEvent', {'type': 'touchEnd', 'touchPoints': []})
-                                    time.sleep(0.5)
-                                gone = page.js("document.getElementById('turn').hidden")
-                                answered.append({'action': 'turn prompt', 'label': 'Continue upright',
-                                                 'input': 'tap Continue upright' if stay and gone else 'NO PROMPT ANSWER'})
                         else:
                             label = (page.js('window.wayfarerControls && window.wayfarerControls.keys') or {}).get(rec['action'])
                             k = cdp_key(label)
@@ -1547,7 +1532,7 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                 key(' ', 'Space', 32)
                 jumped = page.wait('window.wayfarerWalk && window.wayfarerWalk.jumps >= 1 && window.wayfarerWalk.landings >= 1', patience(120))
                 record_check('play: interior: the suggested Jump (Space) jumps once and the trainee lands', jumped, state=page.js('window.wayfarerWalk'))
-                # The Controls menu (F10 here; the Controls button is the pointer route): Move forward changes from W to ↑ at once.
+                # The Controls menu (F10 here; the Controls button is the pointer route): Move forward changes from W to the up arrow at once.
                 press('F10')
                 opened = page.wait(f"{CTL} && {CTL}.state === 'codex'", patience(60))
                 page.screenshot(out / 'interior_controls_menu.png')
@@ -1560,11 +1545,11 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                 press('Enter')
                 listening = page.wait(f"{CTL} && {CTL}.state === 'listen' && {CTL}.mode === 'rebind'", patience(60))
                 press('ArrowUp')
-                changed = page.wait(f"{CTL} && {CTL}.state === 'codex' && {CTL}.keys['player.move_forward'].startsWith('↑')", patience(60))
+                changed = page.wait(f"{CTL} && {CTL}.state === 'codex' && {CTL}.keys['player.move_forward'].startsWith('Up arrow')", patience(60))
                 press('Escape')
                 closed = page.wait(f"{CTL} && {CTL}.state === ''", patience(60))
                 moved_w, *_ = walk_until('ArrowUp', patience(180))
-                record_check('controls: the Controls menu changes Move forward to ↑ and it works at once',
+                record_check('controls: the Controls menu changes Move forward to the up arrow and it works at once',
                              bool(opened and picked and listening and changed and closed and moved_w), opened=opened, picked=picked, listening=listening,
                              changed=changed, closed=closed, walked=moved_w, state=page.js(CTL))
                 # The same browser profile after a reload: the choices are restored and no setup is asked again.
@@ -1581,9 +1566,9 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                 restored = page.wait(f"{CTL} && {CTL}.experience === 'interior'", 60) and (time.sleep(5) or page.js(CTL))
                 page.wait('!!window.wayfarerWalk', 60)
                 moved_r, *_ = walk_until('ArrowUp', patience(180))
-                record_check('controls: after a reload the same profile keeps ↑ and asks nothing',
+                record_check('controls: after a reload the same profile keeps the up arrow and asks nothing',
                              bool(reloaded and restored) and restored['state'] == '' and restored['missing'] == []
-                             and restored['keys']['player.move_forward'].startswith('↑') and restored['profile'] == '' and moved_r,
+                             and restored['keys']['player.move_forward'].startswith('Up arrow') and restored['profile'] == '' and moved_r,
                              state=restored, walked=moved_r)
                 fps = page.js(RAF_FPS.replace('{ms}', '8000'), timeout=120)
                 page.screenshot(out / 'interior_running.png')
@@ -1618,7 +1603,7 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                 ext = page.wait(f"{CTL} && {CTL}.experience === 'exterior' && {CTL}.state === '' && {CTL}.missing.length === 0", 120) and page.js(CTL)
                 page.screenshot(out / 'exterior_first_launch.png')
                 record_check('controls: Explore Exterior keeps the chosen move and suggests turning and boots without asking',
-                             bool(ext) and ext['keys']['evaops.fwd'].startswith('↑') and ext['keys']['evaops.boots'].startswith('V'), state=ext)
+                             bool(ext) and ext['keys']['evaops.fwd'].startswith('Up arrow') and ext['keys']['evaops.boots'].startswith('V'), state=ext)
                 time.sleep(2)
                 eva0 = page.wait("window.wayfarerEva && window.wayfarerEva.active === 'suit'", 60) and page.js('window.wayfarerEva')
                 boots0 = (eva0 or {}).get('boots') or {}
@@ -1825,7 +1810,7 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                                  "return {plain: plain.length > 0 && plain.every(x => Math.abs(x.thrust_MN / x.study_thrust_MN - 1) < 1e-6), "
                                  "surge_eta: surge.length > 0 && surge.every(x => x.eta > 0.5 && x.eta <= 1 + 1e-9), "
                                  "pair: F.crown(['N2', 'N3']).balanced && Math.abs(F.crown(['N2', 'N3']).share - 0.5) < 1e-9 && !F.crown(['N2', 'N3', 'N4']).balanced, "
-                                 "tab: F.state().tab === 'crown', strip: (document.querySelector('.wos-journey .jl')?.textContent || '').startsWith('The Fiji Drive') "
+                                 "tab: F.state().tab === 'crown', strip: (document.querySelector('.wos-journey .jl')?.textContent || '').startsWith('Fiji Drive') "
                                  "&& /stop 3 of/.test(document.querySelector('.wos-journey')?.textContent || ''), "
                                  "stack: localStorage.getItem('wf-burnstack') === JSON.stringify(['probe']), overflow: document.documentElement.scrollWidth > innerWidth}; })()")
                     page.js("localStorage.removeItem('wf-burnstack')")
@@ -1869,16 +1854,16 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                     record_check('dust protection: eight states, braking leads with the Stern Shield, zero fiction credit, bores match DUST-5, no overflow', ok, **(dp or {}))
                 else:
                     record_check('dust protection: the page starts', False)
-            # First Ignition (candidate): the page's plant reproduces lab/studies/first-ignition-d (S2 to 0.016 c, the pair cut on day 4), the failed
+            # First Ignition (candidate): the page's plant reproduces lab/studies/first-ignition-d/ship.py (the runaway to 0.016 c, the pair cut on day 4) at the ship's own thrust, the failed
             # shutdown fails, and a crew that diagnoses and pulls both trip lines stops the drive; no overflow on the phone
             if 'engineering/first-ignition/index.html' in release.get('files', {}):
                 page.send('Page.navigate', {'url': url + 'engineering/first-ignition/'})
                 if page.wait('!!(window.__ignite && window.__ignite.ready)', 120):
                     ig = page.js("(() => { const I = window.__ignite, S = I.data.study, c4 = I.data.pair_cut.find(r => r.cut_pair_day === 4); "
-                                 "const ex = I.run({exact: true, body: 'stack'}).ended, cut = I.run({exact: true, body: 'stack', force: [[4, 0]]}).ended; "
-                                 "const sh = I.run({body: 'stack', shutdown_day: 0.1, until_day: 0.2}), go = I.run({body: 'natural', shutdown_day: 0.1, trips: [[0.5, 0], [0.7, 1]]}).ended; "
-                                 "return {s2_g0: Math.abs(ex.g_start - S.g[0]) < 0.005, s2_016: Math.abs(ex.days_to_0016c - S.days_to_0016c) < 0.05, "
-                                 "cut4_016: Math.abs(cut.days_to_0016c - c4.days_to_0016c) < 0.05, shutdown_fails: sh.g > 0.6 && !!sh.shutdown, "
+                                 "const ex = I.run({exact: true, h: 100, until_day: 30}).ended, cut = I.run({exact: true, h: 100, until_day: 45, force: [[4, 0]]}).ended; "
+                                 "const sh = I.run({shutdown_day: 0.1, until_day: 0.2}), go = I.run({shutdown_day: 0.1, trips: [[0.5, 0], [0.7, 1]]}).ended; "
+                                 "return {s2_g0: Math.abs(ex.g_start - S.g_start) < 0.005, s2_016: Math.abs(ex.days_to_0016c - S.days_to_0016c) < 0.05, "
+                                 "cut4_016: Math.abs(cut.days_to_0016c - c4.days_to_0016c) < 0.05, shutdown_fails: sh.g > 1.5 * I.data.plant.planned_g[0] && !!sh.shutdown, ship_thrust: Math.abs(I.data.plant.thrust_N / 1e6 - 21.8) < 0.1, "
                                  "crew_stops: go.why === 'stopped' && go.can_stop, overflow: document.documentElement.scrollWidth > innerWidth}; })()")
                     ok = bool(ig) and all(v for k, v in ig.items() if k != 'overflow') and not ig['overflow']
                     page.screenshot(out / 'phone_first_ignition.png')

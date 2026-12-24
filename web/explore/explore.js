@@ -30,7 +30,7 @@ const stage = document.getElementById('stage');
 const canvas = document.getElementById('view');
 const status = document.getElementById('status');
 const hint = document.getElementById('hint');
-const fullViewerLinks = [document.getElementById('go-full'), document.getElementById('list-full')];
+const fullViewerLinks = [document.getElementById('go-full'), document.getElementById('list-full'), ...document.querySelectorAll('.wos-subw a[href$="viewer/"]')];
 const sheet = document.getElementById('sheet');
 const partsButton = document.getElementById('parts-open');
 const explore = window.wayfarerExplore = { ready: false, error: null, model: null, draws: 0, startedMs: performance.now(), readyMs: null };
@@ -425,7 +425,7 @@ if (renderer) {
     term.textContent = fact.label;
     const value = document.createElement('dd');
     value.className = fact.known ? 'num' : 'num explore-open';
-    value.textContent = fact.known ? `${fact.text}${fact.unit ? ` ${fact.unit}` : ''}` : 'OPEN';
+    value.textContent = fact.known ? `${fact.text}${fact.unit ? ` ${fact.unit}` : ''}` : 'not decided yet';
     const mark = document.createElement('dd');
     mark.className = `explore-mark ev ev-${fact.evidence}`;
     mark.textContent = parts.evidence[fact.evidence];
