@@ -53,6 +53,15 @@ def rooms(s):
     add('Storeroom_Shell', st['L']*st['W']*st['H'], 'STATIONARY', 'general storeroom (SP-45)',
         f"storeroom clear cuboid {st['L']:g} x {st['W']:g} x {st['H']:g} m (33!C85:C87, PROVISIONAL); net = less {racks:.2f} m3 of full-height racks",
         net=st['L']*st['W']*st['H']-racks)
+    import helm_room
+    if 'helm_room' in s:
+        add('Helm_Room_Shell', helm_room.clear_m3(s), 'STATIONARY', 'helm room (HELM-001)',
+            f"helm_room cross-section {helm_room.section_area_m2(s):.2f} m2 x {helm_room.table(s)['clear_length_m']:g} m (PROTOTYPE); seats, consoles and racks not deducted")
+    import lookout
+    if 'lookout' in s:
+        q = lookout.table(s)
+        add('Lookout_Deck', lookout.clear_m3(s), 'ROTATING', 'lookout (LOOK-001)',
+            f"bay beside the ring corridor, {q['length_m']:g} m along the ring x {lookout.height_m(s):.2f} m high (PROTOTYPE); recliners and ledge not deducted")
     # Hollow rods: the trunk, the human-entry connectors and spine ports, the refuge port, the storeroom port and the crew tubes.
     for q in crew_transfer.stationary(s)+crew_transfer.rotating(s):
         if not q.get('hollow'):

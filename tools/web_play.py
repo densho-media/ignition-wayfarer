@@ -61,6 +61,7 @@ WORKER_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--ch
 INSPECTION_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '90000', '--', '--check-inspection']   # WF-7 (#91): suit and drone
 FLIGHT_CHECK = ['--fixed-fps', '60', 'res://scenes/helm.tscn', '--quit-after', '90000', '--', '--check-flight']   # WF-9 (#93): fly while exploring
 FORWARD_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '120000', '--', '--check-forward', '--tour']
+HELM_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-helm']
 LAP_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-lap']
 SPLIT_PACKS = True                # #122: the Web package as a core pack and resource packs named by their inputs; False builds one pack
 # The resource packs and the experiences that need them (godot/scripts/packs.gd mounts them; the shell downloads them).
@@ -290,6 +291,10 @@ def forward_result(log):
     return marked_result(log, 'WF_GODOT_FORWARD')
 
 
+def helm_result(log):
+    return marked_result(log, 'WF_GODOT_HELM')
+
+
 def lap_result(log):
     return marked_result(log, 'WF_GODOT_LAP')
 
@@ -376,6 +381,7 @@ NATIVE_CHECKS_LONGEST_FIRST = (
     NativeCheck('forward_tour', [], [*FORWARD_CHECK, '--tour-only'], forward_result, False),
     NativeCheck('forward_from_a', [], [*FORWARD_CHECK, '--views-only', '--from=A'], forward_result, False),
     NativeCheck('forward_from_b', [], [*FORWARD_CHECK, '--views-only', '--from=B'], forward_result, False),
+    NativeCheck('helm_lookout', [], HELM_CHECK, helm_result, True),
     NativeCheck('lap_a', [], [*LAP_CHECK, '--ring=A'], lap_result, True),
     NativeCheck('lap_b', [], [*LAP_CHECK, '--ring=B'], lap_result, True),
     NativeCheck('eva_ops', ['--fixed-fps', '60'], EVA_CHECK, eva_result, False),
