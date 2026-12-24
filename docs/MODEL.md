@@ -2299,8 +2299,10 @@ utility row.
   each step's origin (yard-made from lunar stock, imported finished module, mixed, open), an INFERRED reading of Technology 43
   ISM-30 to ISM-36. It follows the fixture set the inspection above observes (`Brow_Panel_Fixtures_02`) from the lunar surface up the
   Luna Lift, by tug through Luna Harbor to Luna Yard, through yard inspection and installation (the shield step) to the proving ground
-  and service, on the same exported geometry. No yard, freighter or position is modelled (canon leaves them OPEN); `[trace]` in
-  `lab/studies/assembly-sequence/sequence.toml`.
+  and service, on the same exported geometry. The visit to Luna Yard on that page (#180, program #172) draws the lift, harbor and yard
+  around the ship as SIMULATION staging in the browser only: the ship model holds no yard, freighter or position, and canon leaves them
+  OPEN. A set that has not passed the visit's scan is never installed. `[trace]` in `lab/studies/assembly-sequence/sequence.toml`; the
+  visit in `web/engineering/build-yard.js` and `yard-*.js`.
 - **Fly while exploring (WF-9, #93).** The session holds the ship's flight (`godot/scripts/flight/flight_model.gd`), the #88 flight
   state ported to the runtime and fed by `data/simulations/wf_flight_v1.json` (exported from `lab/studies/flight-state`): one
   heliocentric float64 state on a fixed grid (60 s; 600 s where the plan or a coast flies through slowly varying gravity, #185), planets on the scenario's Kepler orbits, the released ship mass, thrust and
