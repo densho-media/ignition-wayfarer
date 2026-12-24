@@ -12,7 +12,7 @@
   "expired": "return 11 minutes later: every file is revalidated (304)"
  },
  "zero": "milliseconds after the press on Start, except start_usable_ms (after the launcher page opened)",
- "reading": "downloads and request times differ beyond their ranges on far; running_ms (engine compile and scene load in software) overlaps between before and after, so no change of total start time is claimed from it",
+ "reading": "start_usable, last_heavy_request and downloads_done (cold, expired) differ beyond their ranges; running_ms is engine compile and scene load in software, whose spread is larger than any difference, so no change of total start time is claimed",
  "result": {
   "far": {
    "before": {
@@ -307,5 +307,77 @@
     }
    }
   }
+ },
+ "warm_running_ms_repeat": {
+  "why": "the three-run table reads 0.2 s slower warm after the change; six warm starts in each of three alternating rounds (30 ms round trip, unlimited rate) test it",
+  "before": {
+   "round_medians": [
+    5616.0,
+    5038.5,
+    4618.5
+   ],
+   "median_of_18": 4930.5,
+   "runs": [
+    [
+     5434,
+     6403,
+     5786,
+     5784,
+     4905,
+     5448
+    ],
+    [
+     5139,
+     4938,
+     4774,
+     4882,
+     5332,
+     5194
+    ],
+    [
+     4566,
+     4531,
+     4751,
+     4923,
+     4273,
+     4671
+    ]
+   ]
+  },
+  "after": {
+   "round_medians": [
+    4521.0,
+    4686.5,
+    5133.0
+   ],
+   "median_of_18": 4787.5,
+   "runs": [
+    [
+     5332,
+     4337,
+     4502,
+     4540,
+     3854,
+     5096
+    ],
+    [
+     5124,
+     4539,
+     4785,
+     4588,
+     4410,
+     4999
+    ],
+    [
+     5120,
+     5239,
+     4729,
+     5146,
+     5183,
+     4790
+    ]
+   ]
+  },
+  "reading": "the sign changes between rounds: no measurable change"
  }
 }
