@@ -78,7 +78,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
         if not path.is_file():
             self.answer(at, name, 404, b'', {})
             return
-        compressed = path.suffix in SENT_COMPRESSED
+        compressed = path.suffix in SENT_COMPRESSED and 'gzip' in self.headers.get('Accept-Encoding', '')
         body = response_body(path, path.stat().st_mtime_ns, compressed)
         headers = {'Content-Type': mimetypes.guess_type(path.name)[0] or 'application/octet-stream', 'Vary': 'Accept-Encoding',
                    'Cache-Control': f'max-age={site.max_age_s}', 'ETag': f'"{hashlib.sha256(body).hexdigest()[:16]}"'}
