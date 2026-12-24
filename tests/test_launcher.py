@@ -44,6 +44,22 @@ def publish(play_dir, release):
     return loads
 
 
+class UnservedRequestsTest(unittest.TestCase):
+    LEFT_WAITING, SERVED = ('a.wasm', None, 0, None), ('a.wasm', 200, 9, None)
+
+    def test_a_request_left_waiting_counts_only_when_the_file_is_served_later(self):
+        self.assertEqual(web_check.unserved([self.LEFT_WAITING, self.SERVED]), [])
+        for requests in ([self.LEFT_WAITING], [self.SERVED, self.LEFT_WAITING], [self.LEFT_WAITING, ('b.wasm', 200, 9, None)],
+                         [self.LEFT_WAITING, ('a.wasm', 200, 9, 'net::ERR_ABORTED')]):
+            with self.subTest(requests):
+                self.assertIn(('a.wasm', None, None), web_check.unserved(requests))
+
+    def test_a_failed_request_counts_even_when_the_file_is_served_later(self):
+        for failed in (('a.wasm', 404, 0, None), ('a.wasm', None, 0, 'net::ERR_CACHE_MISS')):
+            with self.subTest(failed):
+                self.assertEqual(web_check.unserved([failed, self.SERVED]), [(failed[0], failed[1], failed[3])])
+
+
 @unittest.skipUnless(CHROME, 'needs Chrome or Chromium')
 class LauncherTest(unittest.TestCase):
     @classmethod
@@ -117,6 +133,19 @@ class LauncherTest(unittest.TestCase):
         page_then_engine_script_s = 2 * ROUND_TRIP_S
         self.assertLess(asked['wasm'] - asked['html'], page_then_engine_script_s)
         self.assertLess(asked['pck'] - asked['html'], page_then_engine_script_s)
+
+    def test_early_requests_survive_leaving_the_page_on_a_slow_link(self):
+        self.site.round_trip_s = 4 * ROUND_TRIP_S
+        self.addCleanup(setattr, self.site, 'round_trip_s', ROUND_TRIP_S)
+        self.open_launcher()
+        self.mark, traffic = len(self.site.requests), web_check.Traffic(self.chrome)
+        before = traffic.mark()
+        self.press()
+        self.assert_game('walk-a.html', '#interior')
+        requests, _ = traffic.since(before)
+        self.assertIn(None, [status for _, status, *_ in requests])
+        self.assertEqual(web_check.unserved(requests), [])
+        self.assertEqual(Counter(r.name for r in self.play_requests()), Counter('play/' + f for f in self.loads['interior']))
 
     def start_and_return(self):
         self.open_launcher()
