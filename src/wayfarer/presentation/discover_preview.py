@@ -6,7 +6,7 @@
 crew_inside: the newcomer (the visitor's body in the walk) and the instructor in their outfits ([outfit.*] of data/characters.toml) in
 the ring-A habitation aisle, posed standing by the shared solver, the S004 look applied; the induction stops' own camera rule (eye height
 in the aisle). eva_outside: the instructor in the WAYFARER_EVA_Y155 suit in its mag-boot stance on a tank-farm fuel tank on the sunlit
-side, the companion drone beside the shoulder, under the COAST exterior look (hero_preview.dress, one sun). Opens the saved
+side, the companion drone beside the shoulder, under the hero look (hero_look.py). Opens the saved
 assets in memory and saves nothing. Display only: no clearance, fit or pressure check (validation/human_fit.py, workflow.py eva)."""
 import argparse
 import math
@@ -75,22 +75,22 @@ def human(who):
     return rig
 
 
-def stand(rig, sole, up, forward, hand=None):
+def stand(rig, sole, up, forward, hand=None, palms=None):
     """Pose the rig standing with its soles at `sole`, body axis `up`, facing `forward` (vehicle frame), the shared solver doing the joints;
-    `hand` ('left' or 'right') held forward at waist height."""
+    `hand` ('left' or 'right') held forward at waist height, or `palms` {side: vehicle point} closed round something."""
     meshes = [o for o in rig.children if o.type == 'MESH']; b = rig.data.bones
     H = max(v.co.z for o in meshes for v in o.data.vertices)
     saved = dict(ch.P); ch.P.update(hs.proportions({x.name: (tuple(x.head_local), tuple(x.tail_local)) for x in b}, H))
     try:
         up = Vector(up).normalized(); fwd = (Vector(forward)-up*Vector(forward).dot(up)).normalized(); right = fwd.cross(up)
         hip = Vector(sole)+up*b['thigh_l'].head_local.z
-        hands = None
+        hands = {side: (tuple(p), tuple(-up)) for side, p in palms.items()} if palms else None
         if hand:
             side = right if hand == 'right' else -right
             palm = hip+up*(.28*H/1.75)+fwd*.36+side*.16
             hands = {hand: (tuple(palm), tuple(fwd))}
         j = ch.skeleton(hs.figure(H), ch.STAND, tuple(hip), tuple(up), tuple(fwd), hands=hands)
-        frame = hs.frame_of(j, tuple(sole), ())
+        frame = hs.frame_of(j, tuple(sole), (), grip=.8 if palms else hs.RELAXED)
         solver = Solver(rig, hs.rest(H))
         R, loc = local_frame(frame, tuple(up), tuple(fwd)); rig.matrix_world = R
         basis, _, _ = solver.solve(loc)
@@ -107,13 +107,6 @@ def render_settings(scene, size, samples):
     scene.render.engine = 'CYCLES'; scene.cycles.device = 'CPU'; scene.cycles.samples = samples; scene.cycles.use_denoising = True
     scene.cycles.seed = 0; scene.render.resolution_x = size; scene.render.resolution_y = round(size/ASPECT)
     scene.render.resolution_percentage = 100; scene.render.image_settings.file_format = 'PNG'; scene.render.film_transparent = False
-
-
-def sun(scene, direction, energy, angle_deg=2.0, name='Discover_Sun'):
-    data = bpy.data.lights.new(name, 'SUN'); data.energy = energy; data.angle = math.radians(angle_deg)
-    obj = bpy.data.objects.new(name, data); scene.collection.objects.link(obj)
-    obj.rotation_euler = (-Vector(direction)).to_track_quat('-Z', 'Y').to_euler()
-    return obj
 
 
 def crew_inside(s, size, samples, out):
@@ -189,14 +182,10 @@ def hull_point(x, roll_deg):
 
 
 def eva_outside(s, size, samples, out):
-    import hero_preview
+    import hero_look
     bpy.ops.wm.open_mainfile(filepath=str(ROOT/'assets/wayfarer'/(s['vehicle']['asset']+'.blend')))
     scene = bpy.context.scene; pose_configuration(s, 'COAST'); hide_scale_guides()
-    e = hero_preview.dress(s, emit=False, grammar=True); x = s['look']['exterior']
-    render_settings(scene, size, samples); scene.view_settings.view_transform = 'AgX'; scene.view_settings.exposure = x['exposure_ev']
-    scene.world.use_nodes = True; bg = next(n for n in scene.world.node_tree.nodes if n.type == 'BACKGROUND')
-    bg.inputs['Color'].default_value = (0, 0, 0, 1); bg.inputs['Strength'].default_value = 0.0
-    sun(scene, e['sun'], e['sun_strength'], x['sun_angular_deg'])
+    hero_look.dress(s); render_settings(scene, size, samples); hero_look.light_scene(s, scene)
     bpy.context.view_layer.update()
     h = EVA_HULL; sole, normal = hull_point(h['x'], h['roll_deg'])
     up = normal.normalized(); fwd = Vector(h['facing']); fwd = (fwd-up*fwd.dot(up)).normalized(); right = fwd.cross(up)

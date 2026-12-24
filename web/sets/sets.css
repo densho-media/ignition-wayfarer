@@ -1,0 +1,10 @@
+.sets { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
+.set { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.set h2, .set p { margin: 0; }
+.set > img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--r-2); background: var(--surface-2); }
+.set-size { color: var(--muted); font-size: 14px; }
+.set-missing { border-style: dashed; background: transparent; }
+.set-views { display: grid; gap: 10px; grid-template-columns: 1fr 1fr; margin-top: 10px; }
+.set-views figure { margin: 0; }
+.set-views img { width: 100%; height: auto; display: block; border-radius: var(--r-2); }
+.set-views figcaption { font-size: 13px; color: var(--muted); }

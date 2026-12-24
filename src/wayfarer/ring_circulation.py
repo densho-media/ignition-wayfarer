@@ -30,6 +30,9 @@ OUTPUT = ROOT/'references/p1_ring_circulation.json'
 PLAN = ROOT/'references/RING_CIRCULATION_PLAN.svg'
 STEP_DEG = 2.0       # IMPLEMENTATION: chord step of the corridor colliders and meshes (sagitta 4 mm at r 28 m)
 GAS_R = 8.314462618  # J/(mol K)
+HANDRAIL_OFF_WALL_M = 0.06
+HANDRAIL_RADIUS_M = 0.0175
+HANDRAIL_END_GAP_M = 0.4
 
 
 def p(s):
@@ -287,6 +290,17 @@ def _arc(t0, t1):
     return [t0+(t1-t0)*i/n for i in range(n+1)]
 
 
+def handrail_u(s):
+    """Where the corridor's two handrails run across the ring: the forward one, and the aft one on the fit-out's brackets."""
+    aft_wall, forward_wall = section(s)['clear_u']
+    return {'': forward_wall-HANDRAIL_OFF_WALL_M, '_Aft': aft_wall+p(s)['fitout']['rail_standoff_m']}
+
+
+def handrail_stations(s, fill):
+    end = HANDRAIL_END_GAP_M/floor_r(s)
+    return _arc(fill['t0']+end, fill['t1']-end)
+
+
 def corridor_quads(s, j):
     """Collider surfaces of ring j's corridors, ring-local quads on the clear surfaces (Godot builds them as a two-sided trimesh): floor,
     ceiling and both walls of every segment, and the step faces where a corridor run meets a narrower door passage."""
@@ -454,23 +468,35 @@ def leaf(s, d):
 
 def fitout(s, j, fill):
     """The corridor's fit-out in the interior design language of the sectors (route_fitout scheme A): ring solids (u0, u1, r0, r1, t0, t1)
-    per class: 'frame' ribs across the walls and ceiling every sector_frame_pitch_m (the overhead frame rhythm), the blue 'band' along the
-    floor by the forward wall (the route band), and 'safety' trims round both faces of every door opening. Depiction only, PROTOTYPE."""
+    per class: 'frame' ribs across the walls and ceiling every sector_frame_pitch_m (the overhead frame rhythm); 'sector_<k>', the colour of
+    the room at that end, as one band along the aft wall and one along the floor by the forward wall; 'floor_light' strips at the foot of the
+    aft wall, one per bay; 'cover' service panels under the band and 'bezel' wall panels over it; 'rail' brackets of the aft handrail; and
+    'safety' trims round both faces of every door opening. Depiction only, PROTOTYPE."""
     sec = section(s); (cu0, cu1), (du0, du1) = sec['clear_u'], sec['door_u']; rf, rc, rd = sec['floor_r'], sec['ceiling_r'], sec['door_top_r']
-    pitch = s['route_fitout']['sector_frame_pitch_m']; rib, depth, trim = 0.06, 0.01, 0.05     # flush strips: the clear section stays clear
-    out = {'frame': [], 'band': [], 'safety': []}
+    c = p(s)['fitout']; pitch = s['route_fitout']['sector_frame_pitch_m']; rib, depth, trim = 0.06, 0.01, 0.05     # flush strips: the clear section stays clear
+    out = {}; add = lambda cls, *solids: out.setdefault(cls, []).extend(solids)
+    here = next(f for f in fills(s, j) if f['fill'] == fill)
     for g in [g for g in segments(s, j) if g['fill'] == fill]:
         if g['kind'] == 'corridor':
-            L = (g['t1']-g['t0'])*rf; n = int(L/pitch)
+            L = (g['t1']-g['t0'])*rf; n = int(L/pitch); room = here['from_sector'] if g['t1'] <= here['tn'] else here['to_sector']
+            at = lambda i: g['t0']+(g['t1']-g['t0'])*i/n
+            wall = lambda span, a, b, proud: (cu0, cu0+proud, rf-span[1], rf-span[0], a, b)
+            for i in range(n):
+                m = c['bay_margin_m']/rf; a, b = at(i)+m, at(i+1)-m; mid = (a+b)/2; lamp = c['floor_light_m'][0]/2/rf
+                add('floor_light', wall(c['floor_light_y_m'], mid-lamp, mid+lamp, c['floor_light_m'][1]))
+                add('cover' if i % 2 else 'bezel', wall(c['service_panel_y_m'], a, b, depth))
+                add('bezel', wall(c['wall_panel_y_m'], a, b, depth*.6))
+                add('rail', (cu0, cu0+c['rail_standoff_m'], rf-p(s)['handrail_height_m']-.012, rf-p(s)['handrail_height_m']+.012, mid-.012/rf, mid+.012/rf))
             for i in range(1, n):
-                t = g['t0']+(g['t1']-g['t0'])*i/n; w = rib/2/rf
-                out['frame'] += [(cu0, cu0+depth, rc, rf-0.10, t-w, t+w), (cu1-depth, cu1, rc, rf-0.10, t-w, t+w), (cu0, cu1, rc, rc+depth, t-w, t+w)]
+                t = at(i); w = rib/2/rf
+                add('frame', (cu0, cu0+depth, rc, rf-0.10, t-w, t+w), (cu1-depth, cu1, rc, rf-0.10, t-w, t+w), (cu0, cu1, rc, rc+depth, t-w, t+w))
             ts = _arc(g['t0'], g['t1'])     # at the liner's floor stations, so the band lies on its chords
-            out['band'] += [(cu1-0.22, cu1-0.10, rf-0.010, rf-0.005, a, b) for a, b in zip(ts, ts[1:])]
+            for a, b in zip(ts, ts[1:]):
+                add(f'sector_{room}', (cu1-0.22, cu1-0.10, rf-0.010, rf-0.005, a, b), wall(c['band_y_m'], a, b, depth*1.3))
         else:
             for t, sgn in ((g['t0'], -1.0), (g['t1'], 1.0)):
                 a, b = sorted((t, t+sgn*0.012/rf))
-                out['safety'] += [(du0-trim, du0, rd-trim, rf, a, b), (du1, du1+trim, rd-trim, rf, a, b), (du0-trim, du1+trim, rd-trim, rd, a, b)]
+                add('safety', (du0-trim, du0, rd-trim, rf, a, b), (du1, du1+trim, rd-trim, rf, a, b), (du0-trim, du1+trim, rd-trim, rd, a, b))
     return out
 
 

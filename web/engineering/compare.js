@@ -24,9 +24,9 @@ const FUNC = {
 };
 const GROUP_NAMES = {
   hull: 'hull', engineering: 'engineering bay', habitat: 'habitat', storage: 'tanks', bow: 'bow', radiators: 'radiators (earlier baseline)',
-  fdp1_structure: 'FDP-1 structure', fdp1_nozzle: 'FDP-1 magnetic nozzle', fdp1_power: 'FDP-1 power', fdp1_shield: 'FDP-1 shielding',
-  fdp1_reaction: 'FDP-1 reaction chamber', fdp1_drivers: 'FDP-1 drivers', fdp1_fuel_prep: 'FDP-1 fuel preparation',
-  fdp1_service: 'FDP-1 service', fdp1_thermal: 'FDP-1 radiator wings and loops', fdp1_sensors: 'FDP-1 sensors', fdp1_tanks: 'FDP-1 tank bays',
+  fdp1_structure: 'drive structure', fdp1_nozzle: 'drive magnetic nozzle', fdp1_power: 'drive power', fdp1_shield: 'drive shielding',
+  fdp1_reaction: 'drive reaction chamber', fdp1_drivers: 'drive drivers', fdp1_fuel_prep: 'drive fuel preparation',
+  fdp1_service: 'drive service', fdp1_thermal: 'drive radiator wings and loops', fdp1_sensors: 'drive sensors', fdp1_tanks: 'drive tank bays',
 };
 
 let data = null;
@@ -38,10 +38,10 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 function caption(pair) {
   const p = data.problems[pair.id] || {};
   const now = (p.current || []).map(c => `<li>${esc(c)}</li>`).join('');
-  $('caption').innerHTML = `<h3><code>${pair.id}</code> ${esc(p.title || '')} <span class="st st-${esc((p.status || '').split(' ')[0])}">${esc(p.status || '')}</span></h3>
+  $('caption').innerHTML = `<h3>${esc(data.questions[pair.id] || p.title || '')}</h3>
     <p>${esc(pair.note)}</p>
     <dl><dt>Today</dt><dd><ul class="plain">${now}</ul></dd><dt>Needed</dt><dd>${esc(p.target || '')}</dd><dt>Gap</dt><dd>${esc(p.gap || '')}</dd></dl>
-    <p class="note"><a href="${esc(data.source.link)}#${pair.id}">${pair.id} in the problem map</a></p>`;
+    <p class="note"><a href="${esc(data.source.link)}#${pair.id}">The full record of this problem</a></p>`;
 }
 function select(id, push) {
   const pair = data.pairs.find(p => p.id === id) || data.pairs[0];
@@ -212,7 +212,7 @@ function showRight(pair) {
     frame.add(shadow(whole.min.x));
   }
   const fn = [...byFunc.keys()];
-  $('label-right').textContent = (all ? ' whole FDP-1 blockout' : ' ' + pair.needed.map(g => GROUP_NAMES[g] || g).join(', '))
+  $('label-right').textContent = (all ? ' the whole single-nozzle drive' : ' ' + pair.needed.map(g => GROUP_NAMES[g] || g).join(', '))
     + (clipped ? '; radiator wings ghosted (see P07)' : '');
   return fn;
 }

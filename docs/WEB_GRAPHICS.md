@@ -43,9 +43,9 @@ Drive workbooks → data/wayfarer_3d.toml → shared formulas (src/wayfarer/*.py
 | --- | --- | --- | --- |
 | Code | `web/viewer/viewer.js`, `appearance.js`, `inspect.js`, `shield.js` | `godot/scenes/excursion.tscn`, `scripts/excursion/` | `godot/scenes/eva_ops.tscn`, `scripts/eva/` |
 | Asset | `model/wayfarer-<hash>.glb`, Draco, COAST | core `walk-<hash>.pck` (scripts, scenes, data) and the resource packs `ship-<key>.pck` (DOCKED scene) and `interior-<key>.pck` (the walk's character), downloaded with the engine (#122) | the same core and ship pack and `eva-<key>.pck` (suit and drone); a switch from the other experience downloads only its missing pack |
-| Renderer | WebGL 2, `antialias`, `logarithmicDepthBuffer`, `stencil`; pixel ratio `min(devicePixelRatio, 2)`; ACES filmic; RoomEnvironment PMREM at 0.35 + hemisphere + two directional lights; no shadows; render on demand (`RENDER_BUDGET`, §7) | `gl_compatibility`, MSAA 3D ×2; AgX tonemap; colour ambient 0.14; one OmniLight per manifest emitter, the 8 nearest within 14 m on (checked every 0.25 s; Compatibility lights 8 per mesh, #148); a dim inspection key light on the exterior and shell meshes only (their own visual layer); screen-space ambient occlusion on the top Graphics rung | same project settings; colour ambient 0.6; a key and a fill DirectionalLight; no shadows set |
-| Materials | the exported glTF PBR factors (no image textures in the ship exports); presentation overrides: ghost, hologram, engine holo, outlines (stencil-limited layers) | the exported factors, the Phase 4 runtime grammar (`look.exterior.grammar`), the fractal-shield shader | same |
-| Existing optimizations | Draco; content-named files; click-to-load isolation; context release on `pagehide`; render on demand (a still page draws one frame per 2 s); one ghost layer and ≤ 2 hologram layers per pixel by stencil; engine edges made once per geometry and disposed; always-on `stats` and `?diag` | RT-005 shared meshes (2,740 meshes for 3,989 nodes, Phase 4 S11); production-layer visibility ranges (28 m interior, per-tier exterior, `production_layer.gd`); nearest-8 lamp culling; Graphics quality High/Medium/Low/Auto (#124, `wf_quality.gd`, `quality_ladder.gd`): Auto by default on touch-first devices, High elsewhere; ambient occlusion on the top rung only (#148); rungs of 3-D render scale (1.25 down to 0.75 rendered px per CSS px, never under 0.35) and mesh LOD threshold (1 → 4 px), moved by 10 s frame-time p95 windows; S3TC/BPTC desktop texture compression in the web export | same pack and graphics quality |
+| Renderer | WebGL 2, `antialias`, `logarithmicDepthBuffer`, `stencil`; pixel ratio `min(devicePixelRatio, 2)`; the hero look (section 5); no shadows; render on demand (`RENDER_BUDGET`, §7) | `gl_compatibility`, MSAA 3D ×2; AgX tonemap; colour ambient 0.14; one OmniLight per manifest emitter, the 8 nearest within 14 m on (checked every 0.25 s; Compatibility lights 8 per mesh, #148); a dim inspection key light on the exterior and shell meshes only (their own visual layer); screen-space ambient occlusion on the top Graphics rung | same project settings; colour ambient 0.6; a key and a fill DirectionalLight; no shadows set |
+| Materials | the exported glTF PBR factors (no image textures in the ship exports); presentation overrides: ghost, hologram, engine holo, outlines (stencil-limited layers); the exhaust as a volume lit along the view ray (`plume.js`, 4 closed hulls, 32 steps per covered pixel, 18 on touch devices, additive, drawn only while an engine runs); clipping planes on the ring skins in the cut-away | the exported factors, the Phase 4 runtime grammar (`look.exterior.grammar`), the fractal-shield shader | same |
+| Existing optimizations | Draco; content-named files; click-to-load isolation; context release on `pagehide`; render on demand (a still page draws one frame per 2 s); one ghost layer and ≤ 2 hologram layers per pixel by stencil; engine edges made once per geometry and disposed; always-on `stats` and `?diag` | RT-005 shared meshes (2,740 meshes for 3,989 nodes, Phase 4 S11); production-layer visibility ranges (28 m interior, per-tier exterior, `production_layer.gd`); nearest-8 lamp culling; Graphics quality High/Medium/Low/Auto (#124, `wf_quality.gd`, `quality_ladder.gd`): Auto by default on every device; ambient occlusion on the top rung only (#148); rungs of 3-D render scale (1.25 down to 0.75 rendered px per CSS px, never under 0.35) and mesh LOD threshold (1 → 4 px), moved by 10 s frame-time p95 windows; S3TC/BPTC desktop texture compression in the web export | same pack and graphics quality |
 
 Delivery (WEB-002): GitHub Pages from Actions, every file content-named, gzip by Pages, `Cache-Control: max-age=600`, no custom
 headers. Budgets in `tools/web_export.py` (raw bytes): start page 76 kB (`index.html`, `site.css`, `wos.js`; docs/WOS.md), viewer 12 MB, play 90 MB, engine inspection 600 kB. CI
@@ -91,6 +91,11 @@ primitives, dust streaks as shader-driven `LineSegments`, one CPU-written spark 
 the ignition page. 10 draw calls for the split view, 24–30 for the trip; SW and EMU frame times in
 `references/evidence/gfx_dust.json`, HW PENDING.
 
+Spacewalk and helm light (issues 48 to 51, 2026-12-24): `build/common.py` `shade_round_surfaces` gives every surface whose neighbouring faces
+turn less than 40° smooth normals (no vertex moves), so hull and tanks read round and the raw DOCKED GLB shrinks from 72.6 to 49.4 MB because
+shared normals share vertices. The exterior's sun casts one orthogonal shadow map to 45 m from the camera, so the astronaut has a shadow on the
+hull; the ship is drawn once more into it (cost on hardware PENDING). The 78 tank names are one mesh and one draw call. Earth and Mars add 0.73 MB of JPEG.
+
 Diagnostics that exist: the viewer's `stats` / `renderer.info` and `?diag` overlay (frame time mean and p95 over 120 frames, draw calls,
 triangles, geometries, textures, programs, JS heap, transfer); `web_check.py` metrics in `release.json` (`tests.metrics`: ready times,
 transfer, requests, renderer memory); `godot/scripts/profile_views.gd` (native Godot: frame time, draw calls, primitives, objects, video
@@ -127,7 +132,7 @@ for mobile (ETC2/ASTC off), which matters once the pack carries image textures (
 
 ### 3.2 three.js 0.170.0 (WebGL 2)
 
-- Available and already used: PBR `MeshStandardMaterial` from glTF, PMREM environment, ACES tone mapping, stencil, logarithmic depth,
+- Available and already used: PBR `MeshStandardMaterial` from glTF, PMREM environment, AgX tone mapping, stencil, logarithmic depth,
   Draco, `renderer.info`.
 - Available, not used yet: `InstancedMesh` and `BatchedMesh` (shared-geometry repetition with per-instance IDs), `reverseDepthBuffer`
   (r170: only when the browser exposes `EXT_clip_control`; otherwise it silently stays off), shadow maps, render on demand (draw only
@@ -178,7 +183,13 @@ Rules for every review:
 - **Rotating and moving structures.** The rings and rotors turn. Light from lamps fixed to a ring can be baked in the ring's local
   space and moves with it; sunlight, the station, the drone lamp and suit lamps must stay dynamic. Reflection probes inside a ring move
   with the ring. Never bake world-space light onto a moving part.
-- **Colour management.** Blender works in linear with AgX/Filmic view transforms; three.js outputs sRGB with ACES; Godot uses AgX on an
+- **The hero look.** One record, `[look.hero]` in `data/wayfarer_3d.toml` (PROTOTYPE), decides how the ship looks from outside in every
+  program. The export writes the finishes of `[production.exterior.families]` into the exterior materials (`common.apply_hero_finish`) and
+  carries the sun, fill, sky and exposure as `look.hero` in the manifest and `hero` in `build.json`. `godot/scripts/hero_look.gd` (spacewalk,
+  helm), `web/viewer/hero-look.js` (Ship 3D, Explore) and `presentation/hero_look.py` (Blender stills) read it; the sky is one shader text,
+  `godot/shaders/hero_sky.gdshaderinc`. False colours belong only to the viewer's Subsystems, Engine and Hybrid styles.
+  `python3 tools/hero_sheet.py <site> --generated <package>` photographs the same views in all three programs side by side.
+- **Colour management.** Blender works in linear with AgX/Filmic view transforms; three.js outputs sRGB with AgX; Godot uses AgX on an
   LDR RGBA8 buffer. Exposure and tonemap choices are reviewed per experience against the Blender review stills, not matched number by
   number.
 

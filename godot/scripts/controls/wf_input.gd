@@ -8,8 +8,8 @@ extends Node
 ## hold actions through set_virtual() (read by strength()), press actions through trigger() (an InputEventAction that reaches the same
 ## scene handlers as the key) and looking through add_look() / take_look(); it never calls physics or bypasses a scene's own checks.
 
-const SCHEMA := 4                       # 2: ACI-10 scene actions and the [access] settings; 3: MOB-001 [touch] settings;
-										# 4: CTRL-001 [setup] confirmed (the essential actions the player chose) and shared bindings
+const SCHEMA := 5                       # 2: ACI-10 scene actions and the [access] settings; 3: MOB-001 [touch] settings;
+										# 4: CTRL-001 [setup] confirmed (the essential actions the player chose) and shared bindings; 5: moved keys (MOVED_KEYS)
 const PROFILE := "user://wayfarer_controls.cfg"
 const BENCHMARK_PROFILE := "user://wayfarer_benchmark_controls.cfg"
 const BROWSER_KEY := "wayfarer_controls"
@@ -165,7 +165,7 @@ const SCENE_ACTIONS := [
 			{"setup": ["interior"], "ask": "run (held while you walk forward)"}],
 		["exc.reset", "Training reset", [KEY_R], "TRAINING: back to the ring A landing (on ring A's deck only)."],
 		["exc.map", "Ring map", [KEY_M], "Show or hide the ring map (sectors, corridors, doors, the stretch walked)."],
-		["exc.next", "Tour: next checkpoint", [KEY_TAB], "Habitat Tour: point the guide at another checkpoint that is still open (any order counts)."],
+		["exc.next", "Tour: next checkpoint", [KEY_N], "Habitat Tour: point the guide at another checkpoint that is still open (any order counts)."],
 		["exc.guide", "Tour: guide on / off", [KEY_G], "Habitat Tour: show or hide the pointer and the checkpoint beacons; checkpoints still tick off as you pass them."],
 		["exc.eva", "EVA Operations", [KEY_F9], "Leave the walk for EVA Operations: the astronaut and the companion drone outside the hull (F8 there comes back)."],
 		["exc.helm", "Helm", [KEY_H], "WF-9: go to the helm and fly the ship (the flight keeps going while you walk)."]]],
@@ -294,7 +294,7 @@ const SCENE_ACTIONS := [
 		["evaops.dock", "Dock / undock", [KEY_X], "EVA Operations: release the drone, or start its docking approach.", [], "press"],
 		["evaops.autopilot", "Drone mode", [KEY_Y], "EVA Operations: drone mode (manual, hold, follow, return to astronaut, return to ship).", [], "press"],
 		["evaops.arms", "Arms", [KEY_Z], "EVA Operations: deploy or stow the drone's arms.", [], "press"],
-		["evaops.gripper", "Gripper", [KEY_N], "EVA Operations: close the drone's utility gripper on the object in reach, or release it.", [], "press"],
+		["evaops.gripper", "Gripper", [KEY_9], "EVA Operations: close the drone's utility gripper on the object in reach, or release it.", [], "press"],
 		["evaops.interact", "Use", [KEY_E], "EVA Operations: seat a cartridge, inspect, stow at the station, check a fixture.", [], "press"],
 		["evaops.help", "Call drone (resupply)", [KEY_Q], "EVA Operations: ask the drone for nitrogen (cartridge delivery or dock and share).", [], "press"],
 		["evaops.map", "Ship map", [KEY_3], "EVA Operations: open or close the 3D map of the ship: where you are, the stops and the way there.", [], "press"],
@@ -304,7 +304,7 @@ const SCENE_ACTIONS := [
 		["evaops.details", "All readings and keys", [KEY_0], "EVA Operations: show or hide every reading of the suit and the drone, and the full key list.", [], "press"],
 		["evaops.guide", "Pointer and stops", [KEY_7], "EVA Operations: show or hide the pointer and the stops' hoops.", [], "press"],
 		["evaops.backpack", "Flight backpack", [KEY_8], "EVA Operations: at the station, put on the flight backpack (the drone waits there) or put it back. PROTOTYPE, training only.", [], "press"],
-		["evaops.next", "Next stop", [KEY_TAB], "EVA Operations: point the guide at another stop that is still open (any order counts).", [], "press"],
+		["evaops.next", "Next stop", [KEY_N], "EVA Operations: point the guide at another stop that is still open (any order counts).", [], "press"],
 		["evaops.frame", "Drift / burn", [KEY_F2], "EVA Operations: next ship condition (drift, burn training presets).", [], "press"],
 		["evaops.training", "Operational / training", [KEY_F3], "EVA Operations: operational EVA rules or training simulation.", [], "press"],
 		["evaops.scenario", "First Flight / free", [KEY_F4], "EVA Operations: start First Flight or free exploration.", [], "press"],
@@ -354,6 +354,10 @@ const LESSONS := [
 		"try": "At the rail: %s clips the free tether, %s tug-tests it, %s releases the older one.", "try_ids": ["eva.clip", "eva.tug_test", "eva.release_tether"],
 		"steps": [[["eva.clip"], "clip the free tether"], [["eva.tug_test"], "tug-test it"], [["eva.release_tether"], "release the older one"]]},
 ]
+
+# Suggested keys that moved to another key, with the schema that moved them: a saved key still on the old suggestion follows, a key the
+# player chose stays.
+const MOVED_KEYS := {5: {"exc.next": KEY_TAB, "evaops.next": KEY_TAB, "evaops.gripper": KEY_N}}
 
 # Raw keys still read directly by a scene of a context, which a binding may not take. Since ACI-10 every player-facing key is a
 # registry action, so the table is empty; a scene that adds a raw key again lists it here until it becomes an action.
@@ -528,7 +532,7 @@ func begin(exp: String) -> void:
 	publish_state()
 
 const SUGGESTED_KEYS_TEXT := {
-	"interior": "{player.move_forward} {player.move_left} {player.move_back} {player.move_right} walk · {exc.jump} jumps · {exc.run} runs",
+	"interior": "{player.move_forward} {player.move_left} {player.move_back} {player.move_right} walk · {exc.run} runs · {exc.jump} jumps · {exc.view} changes the view",
 	"exterior": "{evaops.yaw_left} {evaops.yaw_right} turn · {evaops.go} flies you to the next stop · {evaops.map} map",
 }
 
@@ -1168,6 +1172,18 @@ func load_profile() -> void:
 	migrate(cf)
 	apply()
 
+func _follow_moved_keys(saved_schema: int) -> void:
+	for since in MOVED_KEYS:
+		if saved_schema >= since:
+			continue
+		for id in MOVED_KEYS[since]:
+			var old := {"t": "key", "k": MOVED_KEYS[since][id], "p": false}
+			if bindings[id].size() == 1 and same_input(bindings[id][0], old):
+				bindings[id] = default_events(id).filter(func(d): return not ACTIONS.any(func(o): return o.id != id and not MOVED_KEYS[since].has(o.id) \
+					and co_active(action(id).ctx, o.ctx) and bindings.get(o.id, []).any(func(x): return same_input(x, d))))
+				if bindings[id].is_empty():
+					bindings[id] = [old]
+
 ## Old or partial profiles keep working: unknown actions are dropped, new actions get their defaults (and stay undiscovered, so the
 ## player's preference decides whether they are introduced), a required action left without input gets its defaults back.
 ## CTRL-001 (schema 4): an essential action new since the profile was saved starts without a key (the setup asks for it, never a
@@ -1202,6 +1218,7 @@ func migrate(cf: ConfigFile) -> void:
 			continue
 		bindings[a.id] = bindings[a.id].filter(func(d): return not saved.any(func(o): return action(o).has("ctx") and co_active(a.ctx, action(o).ctx) \
 			and bindings.get(o, []).any(func(x): return same_input(x, d)) and not same_input_default(o, d)))
+	_follow_moved_keys(schema)
 	if schema >= 4:
 		for id in cf.get_value("setup", "confirmed", []):
 			if action(str(id)).has("id") and has_keyboard(bindings.get(str(id), [])):

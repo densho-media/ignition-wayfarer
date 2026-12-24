@@ -35,7 +35,7 @@ blender_min = "4.2.0"
 
 [[dependency]]
 name = "makehuman_system_assets"
-role = "REQUIRED MPFB system-asset pack: skins, eyes, eyebrows, eyelashes, teeth, tongue, hair, proxies, clothes (C1). Only the pack the MakeHuman team publishes as CC0."
+role = "OPTIONAL MPFB system-asset pack for the test fixtures: skins, eyes, eyebrows, eyelashes, teeth, tongue, hair, proxies, clothes (C1). Only the pack the MakeHuman team publishes as CC0."
 version = "unversioned file, Last-Modified 2024-04-14T13:28:46Z, ETag 10bbb7ea-6160e7c0d7996"
 url = "https://files2.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip"
 mirror = "https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip"
@@ -48,7 +48,7 @@ license = "CC0-1.0 (every one of its 140 .mhclo/.mhmat files carries the CC0 rel
 license_url = "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
 redistribution = "none (CC0)"
 incorporated = "skin, eye, eyebrow and eyelash assets named in data/characters.toml"
-required = true
+required = false                             # only the fixtures test_a and test_b use it; the crew needs MPFB alone
 acquisition = "auto"
 install = "mpfb_user_data"                   # unpacked to MPFB's user data folder inside the isolated tree
 

@@ -17,6 +17,7 @@ import story_fold
 
 ROOT = Path(__file__).resolve().parents[1]
 
+REPO = 'https://github.com/densho-media/ignition-wayfarer/blob/main/'
 HEAD = '''
 <link rel="stylesheet" href="../ignition.css">
 <link rel="stylesheet" href="../fiji.css">
@@ -187,12 +188,7 @@ def build(spec, out_dir, revision, built, page):
     model = '../../viewer/#eng=N1'
     body = f'''<header><p class="eyebrow">Simulation · the drive</p><h1>{SIM_NAME["fiji-drive"]}</h1>
 <p class="lead">Wayfarer is pushed by four fusion engines at its stern, IGNITION's fictional Fiji Drive. Open one engine, light all four, and see what a
-harder push costs.</p>
-<p><a class="go" href="{model}">See the engine in the 3D model</a></p></header>
-<ul class="keynums" aria-label="The drive in three numbers">
-  <li><b>{today_MN:,.1f} MN</b>is what the ship flies with today</li>
-  <li><b>{S["thrust_MN"]:,.1f} MN</b>is what the drive could give; the ship's frame is not built for it</li>
-  <li><b>{t(L["district_t"])}</b>four engines and their hub</li></ul>
+harder push costs.</p></header>
 <section class="ign fj" id="fj" data-tab="engine">
   <div class="ign-modes" role="tablist" aria-label="View">
     <button role="tab" id="t-engine" aria-controls="p-engine" data-tab="engine" aria-selected="true"><b>One engine</b><span>What each part does</span></button>
@@ -231,6 +227,11 @@ harder push costs.</p>
     </div>
   </div>
 </section>
+<ul class="keynums" aria-label="The drive in three numbers">
+  <li><b>{today_MN:,.1f} MN</b>is what the ship flies with today</li>
+  <li><b>{S["thrust_MN"]:,.1f} MN</b>is what the drive could give; the ship's frame is not built for it</li>
+  <li><b>{t(L["district_t"])}</b>four engines and their hub</li></ul>
+<p><a class="go" href="{model}">See the engine in the 3D model</a> · <a href="../vertex/anatomy/">What the engine is made of</a></p>
 <section id="how"><h2>From a burn to a push</h2>
 <p><b>The physics.</b> {st("PHYSICS")} A rocket pushes by throwing mass backwards. With jet power P and exhaust velocity v, the thrust is F = 2P / v: the same power
 pushes harder when it throws more mass more slowly, and the rocket equation then charges that mass to the tanks. A D-³He burn makes charged particles that a magnetic
@@ -248,13 +249,12 @@ the switchgear, the burn clock and the thermal headers, and keeps {d["hub"]["cra
 takes its diagonal partner with it in {d["partner_lag_s"]:g} s over a direct link; the other pair flies on at half thrust, with the same exhaust velocity and the same
 delta-v, each burn taking twice as long. The {E["field_each_TJ"]:.2f} TJ seed field ramps back into the hub bank; a fast dump of the whole field into the engine's ring
 would heat it by about {E["dump"]["drawn_ring_temperature_rise_K"]:,.0f} K, so the ring takes one lattice segment at a time {st("PROPOSED")}.</p>
-<p><b>Waste heat.</b> The machinery may see at most 4 × 10⁻⁵ of the fusion power {st("PROPOSED")} (RAD-6, with the curtain). Today's physics gives
+<p><b>Waste heat.</b> The machinery may see at most 4 × 10⁻⁵ of the fusion power {st("PROPOSED")} (with the curtain). Today's physics gives
 {Rd["gap"]["photons_and_neutrons"]:,.0f} times that {st("OPEN")}. What does arrive leaves through 3,000 K rim radiators on the crown and shield and lithium loops to the
 ship's HOT radiator blades, which need {S["hot_T_needed_K"]:,.0f} K at this configuration's sizing point, inside the 2,400 K ceiling (FT-15). The R3 blade roots
 keep the blades within their target ({d["root"]["blade_deposition_GW"]:.2f} of {d["root"]["blade_target_GW"]:.2f} GW) even if the curtain is lost, at the price of
 {100 * (1 - d["root"]["hot_area_share"]):.1f} % of the HOT cell area.</p>
-<p class="meta">Every number here is read from <code>{esc(d["sources"]["fiji_crown"])}</code> ({esc(d["label"])}, inputs {esc(d["sources"]["inputs_hash"])}); the part
-text is the Explore Ship engine drawer's. Next on the journey, <a href="../fortress/">Spacecraft</a> asks what a harder push does to the rest of the ship.</p></section>
+<p class="meta">Every number here is read from <a href="{REPO}{esc(d["sources"]["fiji_crown"])}" rel="noopener">one file of engine values</a>. Next on the journey, <a href="../fortress/">Spacecraft</a> asks what a harder push does to the rest of the ship.</p></section>
 <section id="standing"><h2>What is real, what is proposed, what is open</h2>
 <div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Standing</th><th scope="col">What</th></tr></thead><tbody>
 <tr><td>{st("PHYSICS")}</td><td>D-³He fusion; F = 2P / v and the rocket equation; magnetic nozzles steer charged exhaust; photons and neutrons stop only in matter; heat leaves a ship only as radiation (σT⁴).</td></tr>

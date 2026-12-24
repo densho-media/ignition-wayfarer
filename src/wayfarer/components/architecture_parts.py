@@ -89,9 +89,46 @@ def route_clip(s, M):
     return out, cut
 
 
+SADDLE_WIDTH = 1.35                   # of the member's radius
+
+
+def land_on_tanks(s, M):
+    """A member whose line passes through a tank's skin with both ends outside lands on the skin instead: it ends one radius off the surface at
+    either side of the tank, each end carried by a saddle. Returns the members and the saddles (end, foot on the skin, radius); the structural
+    record keeps the uncut members."""
+    import eva_ship
+    tanks = [p for p in eva_ship.solids(s) if p['part'] == 'tank']; out, saddles = [], []
+    for m in M:
+        a, b, r = m['p0'], m['p1'], m['r']; at = lambda u: tuple(a[i]+(b[i]-a[i])*u for i in range(3)); spans = [(0.0, 1.0)]
+        for t in tanks if m['fam'] in ('deck', 'guide') else ():
+            off = lambda u: eva_ship.distance_m(t, at(u))-r
+            nearest = min((k/40 for k in range(41)), key=off)
+            if off(nearest) >= 0 or min(off(0.0), off(1.0)) <= 0:
+                continue
+            lo, hi = _crossing(off, 0.0, nearest), _crossing(off, 1.0, nearest)
+            spans = [part for u, v in spans for part in ((u, min(v, lo)), (max(u, hi), v)) if part[1] > part[0]]
+            saddles += [(at(u), _foot(t, at(u)), SADDLE_WIDTH*r) for u in (lo, hi)]
+        out += [m] if spans == [(0.0, 1.0)] else [{**m, 'p0': at(u), 'p1': at(v)} for u, v in spans]
+    return out, saddles
+
+
+def _crossing(off, outside, inside):
+    for _ in range(30):
+        middle = (outside+inside)/2
+        outside, inside = (middle, inside) if off(middle) > 0 else (outside, middle)
+    return outside
+
+
+def _foot(tank, p):
+    a, b = tank['a'], tank['b']; along = [b[i]-a[i] for i in range(3)]
+    u = max(0.0, min(1.0, sum((p[i]-a[i])*along[i] for i in range(3))/sum(v*v for v in along)))
+    q = [a[i]+along[i]*u for i in range(3)]; d = math.dist(p, q)
+    return tuple(q[i]+(p[i]-q[i])*(tank['radius_m']-0.02)/d for i in range(3))
+
+
 def structure(c, s):
     H, hrep = architecture.hardened_members(s)
-    M, cuts = route_clip(s, [m for m in H if m['fam'] in DRAWN]); groups = {}
+    M, cuts = route_clip(s, [m for m in H if m['fam'] in DRAWN]); M, saddles = land_on_tanks(s, M); groups = {}
     R = s['human_entry']['mannequin']['suited_envelope_diameter_m']/2; P = _route_points(s)
     for m in M:
         if m['fam'] in DRAWN:
@@ -148,6 +185,9 @@ def structure(c, s):
     obj = mesh(c, 'Arch_Node_Fittings', vs, fs, material('Structure_Fitting_Ti', (.62, .63, .66)), kind='primary_structure')
     _stamp(obj, s, family='fitting', role='explicit node fittings, Ti-6Al-4V (PSA joints): one per primary joint of >= 3 members',
            nodes=sum(1 for d in deg.values() if d >= 3), spine_collars=collars, mass_owner='architecture ledger STRUCTURE (fittings inside the structure total)')
+    vs, fs = _segments([dict(p0=end, p1=foot, r=r) for end, foot, r in saddles], 12)
+    _stamp(mesh(c, 'Arch_Tank_Saddles', vs, fs, material('Structure_Fitting_Ti', (.62, .63, .66)), kind='primary_structure'), s, family='fitting',
+           role='saddles that carry the deck and guide members on the tank skin', saddles=len(saddles), mass_owner='architecture ledger STRUCTURE (fittings)')
     sleeves(c, s, [(m['p0'], m['p1'], m['r']) for m in M if m['fam'] in DRAWN], 'Arch_Casing_Sleeves_Structure',
             'primary members through the casing (CL-01)')
     for k, v in hrep.items():

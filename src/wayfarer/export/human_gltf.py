@@ -35,8 +35,9 @@ def export(key, out):
     sc = bpy.context.scene; rig.animation_data.action = None
     for tr in rig.animation_data.nla_tracks:
         tr.mute = False
+    worn = [o for o in rig.children if not o.get('wf_covered')]     # the bare body under an outfit stays in the source file
     record = dict(key=key, rig=rig.name, bones=[b.name for b in rig.data.bones], root_bone='Root', fps=sc.render.fps,
-                  stature_m=max(v.co.z for o in rig.children if o.type == 'MESH' for v in o.data.vertices), front='+Z (glTF), Blender -Y',
+                  stature_m=max(v.co.z for o in worn if o.type == 'MESH' for v in o.data.vertices), front='+Z (glTF), Blender -Y',
                   geometry_status='PROTOTYPE', identity_ref=rig.get('identity_ref', ''), actions={})
     body = next(o for o in rig.children if o.name.endswith('_Body')); keys = body.data.shape_keys.key_blocks[1:] if body.data.shape_keys else []
     record['correctives'] = [k.name for k in keys]               # CHAR-001: driven shape keys, exported as morph targets with their sampled weights
@@ -50,13 +51,14 @@ def export(key, out):
             sc.frame_set(f); samples[str(f-lo)] = {b: godot(rig.matrix_world @ rig.pose.bones[b].head) for b in CHECK_BONES}
             weights[str(f-lo)] = {k.name: round(k.value, 4) for k in keys}
         record['actions'][act.name] = dict(frames=hi-lo+1, loop=bool(act['loop']), root_motion=bool(act['root_motion']),
+                                           speed_m_s=act['speed_m_s'],
                                            contacts=[[LIMB_BONE[c] for c in cs] for cs in contacts], samples=samples, weights=weights)
     rig.animation_data.action = None
     for tr in rig.animation_data.nla_tracks:
         tr.mute = False
     sc.frame_set(0)
     bpy.ops.object.select_all(action='DESELECT')
-    for o in [rig, *rig.children]:
+    for o in [rig, *worn]:
         o.select_set(True)
     bpy.context.view_layer.objects.active = rig
     glb = out/f'{key}.glb'

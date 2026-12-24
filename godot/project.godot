@@ -35,8 +35,8 @@ anti_aliasing/quality/msaa_3d=2
 
 [importer_defaults]
 
-; WEB-SIZE (2026-11-14): no light in the walk or EVA casts shadows, so the importer's separate shadow meshes were never drawn; they
-; were 10.8 MB of the 31.8 MB imported ship scene in the play pack. LODs, tangents and surface deduplication stay as they were.
+; WEB-SIZE (2026-11-14): the spacewalk's sun shadow (45 m round the astronaut) draws the ship's own meshes; the importer's separate shadow meshes
+; would add 10.8 MB to the 31.8 MB imported ship scene in the play pack. LODs, tangents and surface deduplication stay as they were.
 scene={
 "meshes/create_shadow_meshes": false
 }

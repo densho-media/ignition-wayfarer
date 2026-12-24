@@ -11,6 +11,7 @@ Writes ../results/i3d_power.json and i3d_power_unit.svg / i3d_district.svg.
 import json
 import math
 import tomllib
+from html import escape
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent; W = HERE.parent; R = W/'results'
@@ -146,7 +147,7 @@ def svg_unit(U):
             g.append(f'<polyline points="{X(0.6)},{Y(0.5)} {X(0.9)},{Y(r)} {X(p["u"]+L-0.6)},{Y(r)} {X(p["u"]+L)},{Y(0.45)}" fill="none" stroke="{c}" stroke-width="5" stroke-opacity=".7"/>')
         else:
             L = p['half'][0]; hz = p['half'][2] if len(p['half']) > 2 else p['half'][1]
-            g.append(f'<rect x="{X(p["u"]-L):.0f}" y="{Y(p["w"]+hz):.0f}" width="{2*L*S:.0f}" height="{2*hz*S:.0f}" fill="{c}" fill-opacity=".75" stroke="{c}"><title>{p["name"]}</title></rect>')
+            g.append(f'<rect x="{X(p["u"]-L):.0f}" y="{Y(p["w"]+hz):.0f}" width="{2*L*S:.0f}" height="{2*hz*S:.0f}" fill="{c}" fill-opacity=".75" stroke="{c}"><title>{escape(p["name"])}</title></rect>')
     y = 330
     for i, p in enumerate(U['parts']):
         xx = 16+(i % 2)*int(Wd/2); yy = y+(i//2)*16

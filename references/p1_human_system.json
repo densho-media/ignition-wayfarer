@@ -425,21 +425,6 @@
   "instructor": {
    "height_macro": 0.545044,
    "bisection_stature_m": 1.78,
-   "outfit": {
-    "name": "instructor",
-    "faces": {
-     "skin": 4078,
-     "Spacer_Suit": 1249,
-     "Seal_Collar": 222,
-     "GU_Vest": 890,
-     "GU_Shoulder_Board": 72,
-     "Spacer_Panel": 988,
-     "Harness": 374,
-     "Flight_Gloves": 3190,
-     "Boots": 2262,
-     "Wrist_Unit": 53
-    }
-   },
    "stature_m": 1.78,
    "contract": {
     "bones": 53,
@@ -448,27 +433,6 @@
     "unweighted_vertices": 0
    },
    "hip_height_m": 0.9498,
-   "vertices": {
-    "CHAR_INSTRUCTOR_Body": 13380,
-    "CHAR_INSTRUCTOR_Eyebrow001": 124,
-    "CHAR_INSTRUCTOR_Eyelashes01": 250,
-    "CHAR_INSTRUCTOR_High_Poly": 1064
-   },
-   "materials": [
-    "CHAR_INSTRUCTOR.eyebrow001",
-    "CHAR_INSTRUCTOR.eyelashes01",
-    "CHAR_INSTRUCTOR.high-poly",
-    "WF_MAT_Human_Clay",
-    "WF_MAT_Outfit_Boots",
-    "WF_MAT_Outfit_Flight_Gloves",
-    "WF_MAT_Outfit_GU_Shoulder_Board",
-    "WF_MAT_Outfit_GU_Vest",
-    "WF_MAT_Outfit_Harness",
-    "WF_MAT_Outfit_Seal_Collar",
-    "WF_MAT_Outfit_Spacer_Panel",
-    "WF_MAT_Outfit_Spacer_Suit",
-    "WF_MAT_Outfit_Wrist_Unit"
-   ],
    "correctives": {
     "corrective_knee_l": {
      "rest_deg": 0.0,
@@ -527,6 +491,16 @@
      "max_offset_mm": 34.8
     }
    },
+   "outfit": "instructor",
+   "vertices": {
+    "CHAR_INSTRUCTOR_Anatomy": 13380,
+    "CHAR_INSTRUCTOR_Body": 13380,
+    "CHAR_INSTRUCTOR_Eyes": 564
+   },
+   "materials": [
+    "WF_MAT_CHAR_INSTRUCTOR_Outfit",
+    "WF_MAT_Human_Clay"
+   ],
    "proportions": {
     "hip_x": 0.0622,
     "waist_z": 0.0932,
@@ -545,7 +519,7 @@
    },
    "actions": {
     "idle": {
-     "frames": 120,
+     "frames": 180,
      "loop": true,
      "root_motion": false,
      "slip_mm": {
@@ -555,7 +529,7 @@
      "reach_short_mm": {}
     },
     "walk": {
-     "frames": 33,
+     "frames": 38,
      "loop": true,
      "root_motion": true,
      "slip_mm": {
@@ -599,7 +573,7 @@
      "reach_short_mm": {}
     },
     "run": {
-     "frames": 24,
+     "frames": 28,
      "loop": true,
      "root_motion": true,
      "slip_mm": {
@@ -609,7 +583,7 @@
      "reach_short_mm": {}
     },
     "jump": {
-     "frames": 8,
+     "frames": 10,
      "loop": false,
      "root_motion": false,
      "slip_mm": {
@@ -626,7 +600,7 @@
      "reach_short_mm": {}
     },
     "land": {
-     "frames": 15,
+     "frames": 18,
      "loop": false,
      "root_motion": false,
      "slip_mm": {
@@ -636,13 +610,55 @@
      "reach_short_mm": {}
     },
     "step": {
-     "frames": 33,
+     "frames": 38,
      "loop": true,
      "root_motion": false,
      "slip_mm": {
       "foot_right": 0.0,
       "foot_left": 0.0
      },
+     "reach_short_mm": {}
+    },
+    "drift": {
+     "frames": 120,
+     "loop": true,
+     "root_motion": false,
+     "slip_mm": {},
+     "reach_short_mm": {}
+    },
+    "tuck": {
+     "frames": 120,
+     "loop": true,
+     "root_motion": false,
+     "slip_mm": {},
+     "reach_short_mm": {}
+    },
+    "push": {
+     "frames": 21,
+     "loop": false,
+     "root_motion": false,
+     "slip_mm": {},
+     "reach_short_mm": {}
+    },
+    "glide": {
+     "frames": 120,
+     "loop": true,
+     "root_motion": false,
+     "slip_mm": {},
+     "reach_short_mm": {}
+    },
+    "catch": {
+     "frames": 24,
+     "loop": false,
+     "root_motion": false,
+     "slip_mm": {},
+     "reach_short_mm": {}
+    },
+    "pull": {
+     "frames": 66,
+     "loop": true,
+     "root_motion": false,
+     "slip_mm": {},
      "reach_short_mm": {}
     },
     "stage_S004A": {
@@ -694,23 +710,11 @@
    "stages": [
     "S004A"
    ],
-   "fingerprint": "1e8e193ef89c7472a466273fa9049efd19deb0fd3e760ee6ca806c5ed42d9422"
+   "fingerprint": "0425cec40dd5286707bbaf12fd9af4a90f59b2f59866531cfdb21e2994d0dd6b"
   },
   "newcomer": {
    "height_macro": 0.538025,
    "bisection_stature_m": 1.6999,
-   "outfit": {
-    "name": "newcomer",
-    "faces": {
-     "skin": 7268,
-     "Issued_Suit": 1919,
-     "Seal_Collar": 250,
-     "Issued_Panel": 1233,
-     "Harness": 386,
-     "Boots": 2264,
-     "Visitor_Band": 58
-    }
-   },
    "stature_m": 1.6999,
    "contract": {
     "bones": 53,
@@ -719,24 +723,6 @@
     "unweighted_vertices": 0
    },
    "hip_height_m": 0.8909,
-   "vertices": {
-    "CHAR_NEWCOMER_Body": 13380,
-    "CHAR_NEWCOMER_Eyebrow001": 124,
-    "CHAR_NEWCOMER_Eyelashes01": 250,
-    "CHAR_NEWCOMER_High_Poly": 1064
-   },
-   "materials": [
-    "CHAR_NEWCOMER.eyebrow001",
-    "CHAR_NEWCOMER.eyelashes01",
-    "CHAR_NEWCOMER.high-poly",
-    "WF_MAT_Human_Clay",
-    "WF_MAT_Outfit_Boots",
-    "WF_MAT_Outfit_Harness",
-    "WF_MAT_Outfit_Issued_Panel",
-    "WF_MAT_Outfit_Issued_Suit",
-    "WF_MAT_Outfit_Seal_Collar",
-    "WF_MAT_Outfit_Visitor_Band"
-   ],
    "correctives": {
     "corrective_knee_l": {
      "rest_deg": 0.0,
@@ -795,6 +781,16 @@
      "max_offset_mm": 30.4
     }
    },
+   "outfit": "newcomer",
+   "vertices": {
+    "CHAR_NEWCOMER_Anatomy": 13380,
+    "CHAR_NEWCOMER_Body": 13380,
+    "CHAR_NEWCOMER_Eyes": 564
+   },
+   "materials": [
+    "WF_MAT_CHAR_NEWCOMER_Outfit",
+    "WF_MAT_Human_Clay"
+   ],
    "proportions": {
     "hip_x": 0.0607,
     "waist_z": 0.0925,
@@ -813,7 +809,7 @@
    },
    "actions": {
     "idle": {
-     "frames": 120,
+     "frames": 180,
      "loop": true,
      "root_motion": false,
      "slip_mm": {
@@ -823,7 +819,7 @@
      "reach_short_mm": {}
     },
     "walk": {
-     "frames": 33,
+     "frames": 38,
      "loop": true,
      "root_motion": true,
      "slip_mm": {
@@ -867,7 +863,7 @@
      "reach_short_mm": {}
     },
     "run": {
-     "frames": 24,
+     "frames": 28,
      "loop": true,
      "root_motion": true,
      "slip_mm": {
@@ -877,7 +873,7 @@
      "reach_short_mm": {}
     },
     "jump": {
-     "frames": 8,
+     "frames": 10,
      "loop": false,
      "root_motion": false,
      "slip_mm": {
@@ -894,7 +890,7 @@
      "reach_short_mm": {}
     },
     "land": {
-     "frames": 15,
+     "frames": 18,
      "loop": false,
      "root_motion": false,
      "slip_mm": {
@@ -904,13 +900,55 @@
      "reach_short_mm": {}
     },
     "step": {
-     "frames": 33,
+     "frames": 38,
      "loop": true,
      "root_motion": false,
      "slip_mm": {
       "foot_right": 0.0,
       "foot_left": 0.0
      },
+     "reach_short_mm": {}
+    },
+    "drift": {
+     "frames": 120,
+     "loop": true,
+     "root_motion": false,
+     "slip_mm": {},
+     "reach_short_mm": {}
+    },
+    "tuck": {
+     "frames": 120,
+     "loop": true,
+     "root_motion": false,
+     "slip_mm": {},
+     "reach_short_mm": {}
+    },
+    "push": {
+     "frames": 21,
+     "loop": false,
+     "root_motion": false,
+     "slip_mm": {},
+     "reach_short_mm": {}
+    },
+    "glide": {
+     "frames": 120,
+     "loop": true,
+     "root_motion": false,
+     "slip_mm": {},
+     "reach_short_mm": {}
+    },
+    "catch": {
+     "frames": 24,
+     "loop": false,
+     "root_motion": false,
+     "slip_mm": {},
+     "reach_short_mm": {}
+    },
+    "pull": {
+     "frames": 66,
+     "loop": true,
+     "root_motion": false,
+     "slip_mm": {},
      "reach_short_mm": {}
     },
     "stage_S004A": {
@@ -933,7 +971,7 @@
     "scale": 1.0
    },
    "solver_vs_blender_m": 1e-06,
-   "back_depth_m": 0.102,
+   "back_depth_m": 0.1058,
    "stage": {
     "scene": "S004A",
     "function": "ENTRY_CHAMBER",
@@ -971,7 +1009,7 @@
     "S004A",
     "S004B"
    ],
-   "fingerprint": "5c4b08ba45d192dd55df5a37f8186e36aa1432e78a0acb7c36660ebd041fbe9b"
+   "fingerprint": "4e6c679b88e5a8a503c0efdde0f166a9ca67d808e5ef5733a1d06785bb5bacac"
   }
  }
 }

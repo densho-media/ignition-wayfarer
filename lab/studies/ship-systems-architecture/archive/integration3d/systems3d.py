@@ -194,7 +194,7 @@ def svg_hub(EC, path):
         cx, cy = oru['c'][0], oru['c'][1]; sx, sy = oru['size'][0], oru['size'][1]
         o.append(f'<rect x="{X(cx-sx/2):.0f}" y="{Y(cy-sy/2):.0f}" width="{sx*s:.0f}" height="{sy*s:.0f}" fill="{pal[i % len(pal)]}" fill-opacity="0.25" stroke="{pal[i % len(pal)]}"/>')
         o.append(f'<text x="{X(cx-sx/2)+4:.0f}" y="{Y(cy)-2:.0f}" class="t" font-size="10">{oru["name"].split("(")[0][:22]}</text><text x="{X(cx-sx/2)+4:.0f}" y="{Y(cy)+12:.0f}" class="m" font-size="10">{oru["mass_kg"]} kg, {oru["power_W"]} W</text>')
-    o.append(f'<text x="14" y="{hh-34}" class="m">Envelope {env[0]:.1f} x {env[1]:.1f} x {env[2]:.1f} m; every ORU <= {ORU_W:.2f} m wide; {len(h["orus"])} ORUs + {h["structure_kg"]:.0f} kg frame; {h["power_W"]/1e3:.1f} kW.</text>')
+    o.append(f'<text x="14" y="{hh-34}" class="m">Envelope {env[0]:.1f} x {env[1]:.1f} x {env[2]:.1f} m; every ORU &lt;= {ORU_W:.2f} m wide; {len(h["orus"])} ORUs + {h["structure_kg"]:.0f} kg frame; {h["power_W"]/1e3:.1f} kW.</text>')
     o.append(f'<text x="14" y="{hh-16}" class="m">Ducts D {EC["duct"]["D_m"]:.2f} m to both rotary couplings through the transfer drums; seal leak {EC["duct"]["leak_kg_d"][0]}-{EC["duct"]["leak_kg_d"][2]} kg/d.</text>')
     o.append('</svg>'); path.write_text('\n'.join(o))
 
@@ -216,7 +216,7 @@ def svg_container(G1, path):
     lines = [f'edge {G1["edge_m"]:.2f} m, inside {G1["inner_m3"]:.1f} m3', f'tare {G1["tare_t"]:.2f} t: frame {G1["frame_t"]:.2f}, panels {G1["panels_t"]:.2f}, fittings {G1["fittings_t"]:.2f}',
              f'payload {G1["payload_t"]:.2f} t', f'{G1["grapples"]} grapple fixtures (magenta), {G1["latches"]} latches (amber, corner)', f'handling: {G1["handling"]}',
              'tag: RFID + optical code (data A/B inventory)', 'parametric: container(gross_t) in systems3d.py']
-    for i, ln in enumerate(lines): o.append(f'<text x="430" y="{80+20*i}" class="m">{ln}</text>')
+    for i, ln in enumerate(lines): o.append(f'<text x="430" y="{80+20*i}" class="m">{ln.replace("<", "&lt;")}</text>')
     o.append('</svg>'); path.write_text('\n'.join(o))
 
 

@@ -18,12 +18,15 @@ const CORNER_GAS_FACTOR := 1.8
 const HATCH_SLOW_RADIUS_M := 12.0
 const ARRIVE_M := 0.5
 const ARRIVE_SPEED_M_S := 0.05
-const FAST_STOP_SHORT_M := 8.0
+const FAST_STOP_SHORT_M := 5.0
+const FAST_AGAIN_AFTER_S := 4.0
 const FAST_STEP_S := 1.0 / 30.0
 const STICK_TAKES_OVER := 0.3
 const HOOP_RADIUS_M := 2.5
 const HOOP_SEEN_FROM_M := 160.0
 const LABEL_PIXEL_SIZE := 0.0006
+const STILL_AT_THE_STOP_M := 5.0
+const HOME_CHECK_EVERY_S := 10.0
 
 var host                              # WfEvaOps
 var spec: Dictionary
@@ -33,6 +36,10 @@ var guide_on := false
 var touring := false
 var travelling := false
 var fast := false
+var time_runs_fast := true               # the visitor's choice; `fast` is what runs now
+var viewing := -1                        # the stop the astronaut has come to and looks at
+var way_home_kg := 0.0
+var view_facing := Basis.IDENTITY         # how the view stands at the stop: past the astronaut to the part
 var speed_index := 1
 var way: Array = []
 var leg := 1
@@ -46,6 +53,9 @@ var _last_pos := Vector3.INF
 var _up := Vector3.UP
 var _replan_s := 0.0
 var _turning_to_start := false
+var _turn_begin_rad := 0.0
+var _fast_again_s := 0.0
+var _home_check_s := 0.0
 var _revisiting := false
 var _normal_ticks := Engine.physics_ticks_per_second
 
@@ -73,6 +83,7 @@ func start() -> void:
 	finished_s = -1.0
 	flown_m = 0.0
 	suggested = 0
+	viewing = -1
 	_revisiting = false
 	for cp in checkpoints:
 		cp.erase("done_s")
@@ -130,7 +141,7 @@ func _refresh() -> void:
 		var label := root.get_child(1) as Label3D
 		label.modulate = c
 		label.text = ("%s · done" % cp["title"]) if is_done(cp) else str(cp["title"])
-		root.visible = touring and guide_on and (cp["kind"] != "home" or i == suggested)
+		root.visible = touring and guide_on and viewing < 0 and (cp["kind"] != "home" or i == suggested)
 
 func is_done(cp: Dictionary) -> bool:
 	return float(cp.get("done_s", -1.0)) >= 0.0
@@ -154,7 +165,11 @@ func _first_open_from(i: int) -> int:
 			return n
 	return checkpoints.size() - 1
 
+## The next key: at a stop it flies on, on the way it offers another one.
 func next_suggestion() -> void:
+	if viewing >= 0 and not travelling and not complete():
+		toggle_travel()
+		return
 	choose(_first_open_from(suggested + 1))
 
 func choose(i: int) -> void:
@@ -163,6 +178,7 @@ func choose(i: int) -> void:
 	if not touring:
 		start()
 	stop_travel()
+	viewing = -1
 	suggested = i
 	_revisiting = complete()
 	_refresh()
@@ -184,7 +200,8 @@ func _tick_stops(p: Vector3) -> void:
 			finished_s = WfSession.clock_s
 			host.say(summary())
 		else:
-			host.say("Stop %d / %d: %s. %s" % [done_count(), checkpoints.size(), cp["title"], cp["caption"]])
+			if not travelling:
+				_look_at_stop(i)
 		_refresh()
 
 # ---- the way there ---------------------------------------------------------------------------------------------------------------------------
@@ -271,11 +288,14 @@ func _plan() -> void:
 	_replan_s = 0.0
 
 func remaining_m() -> float:
-	if way.size() < 2:
+	return _length_m(way, leg)
+
+func _length_m(pts: Array, from_leg: int) -> float:
+	if pts.size() < 2:
 		return 0.0
-	var d := host.suit.global_position.distance_to(way[leg]) as float
-	for i in range(leg, way.size() - 1):
-		d += (way[i] as Vector3).distance_to(way[i + 1])
+	var d := host.suit.global_position.distance_to(pts[from_leg]) as float
+	for i in range(from_leg, pts.size() - 1):
+		d += (pts[i] as Vector3).distance_to(pts[i + 1])
 	return d
 
 func speed_m_s() -> float:
@@ -283,16 +303,19 @@ func speed_m_s() -> float:
 
 ## What the rest of the way costs at the chosen speed: seconds and kilograms of nitrogen.
 func cost() -> Dictionary:
-	var length := remaining_m()
+	return _cost_of(way, leg)
+
+func _cost_of(pts: Array, from_leg: int) -> Dictionary:
+	var length := _length_m(pts, from_leg)
 	var accel := _accel()
 	var top := minf(speed_m_s(), sqrt(accel * maxf(length, 0.0)))
 	if top <= 0.0:
 		return {"s": 0.0, "kg": 0.0}
 	var dv := 2.0 * top
 	var seconds := length / top + top / accel
-	for i in range(leg, way.size() - 1):
-		var slow := _corner_speed(i)
-		var turned: float = 2.0 * slow * sin(_turn(i) * 0.5)
+	for i in range(from_leg, pts.size() - 1):
+		var slow := _corner_speed(pts, i)
+		var turned: float = 2.0 * slow * sin(_turn(pts, i) * 0.5)
 		dv += 2.0 * maxf(top - slow, 0.0) + turned * CORNER_GAS_FACTOR
 		seconds += pow(maxf(top - slow, 0.0), 2.0) / (accel * maxf(top, 0.01))
 	var mass: float = host.suit.total_mass()
@@ -304,21 +327,21 @@ func cost() -> Dictionary:
 func _accel() -> float:
 	return float(host.pkg["assist"]["autopilot_brake_fraction"]) * host.suit_ctl.min_force() / host.suit.total_mass()
 
-func _turn(i: int) -> float:
-	var before: Vector3 = (way[i] as Vector3) - (way[i - 1] as Vector3)
-	var after: Vector3 = (way[i + 1] as Vector3) - (way[i] as Vector3)
+func _turn(pts: Array, i: int) -> float:
+	var before: Vector3 = (pts[i] as Vector3) - (pts[i - 1] as Vector3)
+	var after: Vector3 = (pts[i + 1] as Vector3) - (pts[i] as Vector3)
 	return before.angle_to(after)
 
-func _corner_speed(i: int) -> float:
+func _corner_speed(pts: Array, i: int) -> float:
 	var change := sqrt(8.0 * 2.0 * _accel() * TURN_DRIFT_M)
-	return minf(speed_m_s(), change / maxf(2.0 * sin(_turn(i) * 0.5), 1e-3))
+	return minf(speed_m_s(), change / maxf(2.0 * sin(_turn(pts, i) * 0.5), 1e-3))
 
 func _planned_speed(distance_to_leg: float) -> float:
 	var accel := _accel()
 	var v := 0.0
 	for i in range(way.size() - 2, leg - 1, -1):
 		var length: float = (way[i] as Vector3).distance_to(way[i + 1])
-		v = minf(_corner_speed(i), sqrt(v * v + 2.0 * accel * length))
+		v = minf(_corner_speed(way, i), sqrt(v * v + 2.0 * accel * length))
 	var top := speed_m_s()
 	if host.suit.global_position.distance_to(host.world.hatch) < HATCH_SLOW_RADIUS_M:
 		top = minf(top, float(spec["speeds_m_s"][0]))
@@ -344,8 +367,12 @@ func toggle_travel() -> bool:
 		host.say("Not enough nitrogen for this way at %.1f m/s: choose a slower speed (%s)." % [speed_m_s(), host.key("evaops.speed")], false)
 		return false
 	host.let_go_for_flight()
+	viewing = -1
 	travelling = true
 	_turning_to_start = true
+	_turn_begin_rad = maxf(_off_course_rad(), acos(START_FACING_COS))
+	_fast_again_s = 0.0
+	_refresh()
 	host.suit_ctl.hold_pos = false
 	host.suit_ctl.mode = WfEvaControl.Mode.ASSIST
 	host.say("Flying to %s at up to %.1f m/s. Your %s take over at any time." % [checkpoints[suggested]["title"], speed_m_s(), WfInput.movers()])
@@ -362,12 +389,24 @@ func next_speed() -> void:
 	host.say("Travel speed %.1f m/s: about %d min and %.2f kg of nitrogen from here." % [speed_m_s(), ceili(c["s"] / 60.0), c["kg"]])
 
 func toggle_fast() -> void:
-	if not travelling:
-		host.say("Time runs faster only while travel assist flies (%s)." % host.key("evaops.go"), false)
-		return
-	fast = not fast
-	_apply_time()
-	host.say("Time ×%d: the same flight, shown faster. It drops back near the stop." % int(spec["fast_forward"]) if fast else "Time ×1.")
+	time_runs_fast = not time_runs_fast
+	_fast_again_s = 0.0
+	if not time_runs_fast:
+		release_time()
+	host.say("Long stretches run at %d times the speed. Near a stop time runs normally." % int(spec["fast_forward"]) if time_runs_fast
+		else "Time runs normally all the way.")
+
+## Time runs fast on the long stretches by itself and drops back near a stop, at a contact and inside a keep-out zone.
+func _pace(dt: float) -> void:
+	var body: WfEvaBody = host.suit
+	if body.contacts > 0 or bool(host.hazard_now["suit"].get("inside", false)):
+		_fast_again_s = FAST_AGAIN_AFTER_S
+	_fast_again_s = maxf(0.0, _fast_again_s - dt)
+	var long_stretch := _turning_to_start or remaining_m() > FAST_STOP_SHORT_M
+	var wanted := travelling and time_runs_fast and long_stretch and _fast_again_s <= 0.0
+	if wanted != fast:
+		fast = wanted
+		_apply_time()
 
 func _apply_time() -> void:
 	var scale := float(spec["fast_forward"]) if fast else 1.0
@@ -383,7 +422,17 @@ func release_time() -> void:
 func takes_stick(t_in: Vector3, r_in: Vector3) -> bool:
 	return maxf(t_in.length(), r_in.length()) > STICK_TAKES_OVER
 
-func fly() -> void:
+func turning() -> bool:
+	return travelling and _turning_to_start
+
+func turned_fraction() -> float:
+	return clampf(1.0 - _off_course_rad() / _turn_begin_rad, 0.0, 1.0)
+
+func _off_course_rad() -> float:
+	var along := ((way[leg] as Vector3) - (way[leg - 1] as Vector3)).normalized()
+	return host.suit.global_transform.basis.z.angle_to(along)
+
+func fly(dt: float) -> void:
 	var body: WfEvaBody = host.suit
 	var ctl: WfEvaControl = host.suit_ctl
 	var p := body.global_position
@@ -396,7 +445,7 @@ func fly() -> void:
 		_arrive()
 		return
 	if not last:
-		var turn_change := 2.0 * body.linear_velocity.length() * sin(_turn(leg) * 0.5)
+		var turn_change := 2.0 * body.linear_velocity.length() * sin(_turn(way, leg) * 0.5)
 		if to_go < clampf(body.linear_velocity.length() * turn_change / (4.0 * _accel()), 0.2, 1.5):
 			leg += 1
 			return
@@ -410,8 +459,7 @@ func fly() -> void:
 		correction = Vector3.ZERO
 	body.cmd_f = ctl.velocity_force(along * speed + correction)
 	body.cmd_t = ctl.attitude_torque(facing, TURN_RATE_RAD_S)
-	if fast and (remaining_m() < FAST_STOP_SHORT_M or body.contacts > 0 or bool(host.hazard_now["suit"].get("inside", false))):
-		release_time()
+	_pace(dt)
 
 func _facing(forward: Vector3) -> Basis:
 	var out := Vector3(0, host.suit.global_position.y, host.suit.global_position.z)
@@ -423,16 +471,44 @@ func _facing(forward: Vector3) -> Basis:
 	return Basis(x, forward.cross(x), forward)
 
 func _arrive() -> void:
-	var cp: Dictionary = checkpoints[suggested]
+	var arrived_at := suggested
+	var cp: Dictionary = checkpoints[arrived_at]
 	stop_travel()
 	_revisiting = false
 	host.suit_ctl.hold_pos = true
 	host.suit_ctl.hold_point = cp["p"]
-	host.suit_ctl.face(_facing(((cp["look"] as Vector3) - (cp["p"] as Vector3)).normalized()), TURN_RATE_RAD_S)
-	host.say("%s. %s" % [cp["title"], cp["caption"]])
+	view_facing = _facing_the_part(cp)
+	host.suit_ctl.face(view_facing, TURN_RATE_RAD_S)
 	suggested = _first_open_from(suggested)
-	_refresh()
+	_look_at_stop(arrived_at)
+	host.frame_view()
 	_plan()
+
+func _facing_the_part(cp: Dictionary) -> Basis:
+	return _facing(((cp["look"] as Vector3) - (cp["p"] as Vector3)).normalized())
+
+## Straight to a stop, at rest and facing its part (the still pictures).
+func stand_at(i: int) -> void:
+	var cp: Dictionary = checkpoints[i]
+	host.place_suit(Transform3D(Basis.IDENTITY, cp["p"]))
+	view_facing = _facing_the_part(cp)
+	host.place_suit(Transform3D(view_facing, cp["p"]))
+	host.suit_ctl.hold_pos = false
+	_look_at_stop(i)
+
+## The stop's name and what it is for stay on the card until the visitor flies on.
+func _look_at_stop(i: int) -> void:
+	viewing = i
+	if suggested == i and not complete():
+		suggested = _first_open_from(i)
+	_refresh()
+
+func _tick_home(dt: float) -> void:
+	_home_check_s -= dt
+	if _home_check_s > 0.0:
+		return
+	_home_check_s = HOME_CHECK_EVERY_S
+	way_home_kg = _cost_of(path_to(checkpoints[-1]), 1)["kg"]
 
 func step(dt: float) -> void:
 	if not touring:
@@ -442,6 +518,10 @@ func step(dt: float) -> void:
 		flown_m += p.distance_to(_last_pos)
 	_last_pos = p
 	_tick_stops(p)
+	_tick_home(dt)
+	if viewing >= 0 and p.distance_to(checkpoints[viewing]["p"]) > float(spec["reach_m"]) + STILL_AT_THE_STOP_M:
+		viewing = -1
+		_refresh()
 	if not travelling:
 		_replan_s += dt
 		if _replan_s > 1.0:
@@ -453,7 +533,7 @@ func step(dt: float) -> void:
 # ---- pointer and words -----------------------------------------------------------------------------------------------------------------------
 
 func waypoint() -> Dictionary:
-	if not touring or resting() or way.size() < 2:
+	if not touring or resting() or viewing >= 0 or way.size() < 2:
 		return {}
 	var c := cost()
 	return {"p": way[leg], "label": str(checkpoints[suggested]["title"]), "distance_m": remaining_m(),
@@ -471,16 +551,26 @@ func header() -> String:
 	return "FLIGHT ROUND THE SHIP %d / %d · next: %s" % [done_count(), checkpoints.size(), checkpoints[suggested]["title"]]
 
 func card() -> String:
+	if viewing >= 0:
+		return _stop_card()
 	if resting():
 		return summary()
 	if WfInput.compact():
-		return "%s%s" % [header(), (" · time ×%d" % int(spec["fast_forward"])) if fast else ""]
+		return "%s%s" % [header(), " · turning toward it" if turning() else (" · time ×%d" % int(spec["fast_forward"])) if fast else ""]
 	var k = func(id): return host.key(id)
 	if travelling:
-		return "%s\nFlying there at up to %.1f m/s · %s stops · %s speed · %s time ×%d%s" % [header(), speed_m_s(), k.call("evaops.go"),
-			k.call("evaops.speed"), k.call("evaops.fast"), int(spec["fast_forward"]), " ON" if fast else ""]
+		var doing := "Turning toward the next stop" if turning() else "Flying there at up to %.1f m/s" % speed_m_s()
+		return "%s\n%s · time ×%d · %s stops · %s speed · %s %s" % [header(), doing, int(spec["fast_forward"]) if fast else 1, k.call("evaops.go"),
+			k.call("evaops.speed"), k.call("evaops.fast"), "normal time" if time_runs_fast else "fast time"]
 	return "%s\n%s fly there · %s another stop · %s map · or fly yourself with the %s" % [header(), k.call("evaops.go"),
 		k.call("evaops.next"), k.call("evaops.map"), WfInput.movers()]
+
+func _stop_card() -> String:
+	var cp: Dictionary = checkpoints[viewing]
+	var out := "%s\n%s" % [str(cp["title"]).to_upper(), cp["caption"]]
+	if complete():
+		return out + "\n" + summary()
+	return out + "\nStop %d of %d · %s next stop: %s" % [viewing + 1, checkpoints.size(), host.key("evaops.next"), checkpoints[suggested]["title"]]
 
 func summary() -> String:
 	return "FLIGHT ROUND THE SHIP COMPLETE: %d stops, %.0f m flown in %d min, %.2f kg of nitrogen left." % [checkpoints.size(), flown_m,
@@ -488,4 +578,4 @@ func summary() -> String:
 
 func record() -> Dictionary:
 	return {"touring": touring, "done": done_count(), "of": checkpoints.size(), "suggested": checkpoints[suggested]["id"], "travelling": travelling,
-		"fast": fast, "left_m": snappedf(remaining_m(), 0.1), "flown_m": snappedf(flown_m, 0.1), "guide": guide_on, "complete": complete()}
+		"turning": turning(), "viewing": checkpoints[viewing]["id"] if viewing >= 0 else "", "fast": fast, "left_m": snappedf(remaining_m(), 0.1), "flown_m": snappedf(flown_m, 0.1), "guide": guide_on, "complete": complete()}

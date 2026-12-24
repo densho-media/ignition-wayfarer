@@ -50,6 +50,24 @@ shelf_y_m = -1.98         # cubby shelf floor
 shelf_h_m = 0.22
 shelf_depth_m = 0.16
 shelf_x_m = [-0.35, 0.70]
+# The crop (illustrative planting, no yield claimed): per tray from the bottom, the kinds taking turns along each row. The food crops are
+# those NASA has grown or screened for flight (lettuce and chard-type greens in Veggie, dwarf tomato and pepper in Veggie and the APH).
+crop_inset_m = 0.04
+trays = [
+  { kinds = ["chard"], rows = 2, count = 8, size_m = 0.30 },
+  { kinds = ["lettuce", "lettuce", "red_lettuce"], rows = 2, count = 10, size_m = 0.17 },
+  { kinds = ["red_lettuce", "lettuce"], rows = 2, count = 10, size_m = 0.17 },
+  { kinds = ["tomato"], rows = 2, count = 7, size_m = 0.30 },
+]
+plank_m = 0.006           # the long table: planks on the whitebox table top
+planks = 5
+plank_gap_m = 0.006
+trough_x_m = [-0.10, 1.05]    # herb trough down the middle of the table
+trough_w_m = 0.12
+trough_h_m = 0.07
+herbs = 9
+herb_m = 0.13
+place_z_m = 0.23          # place settings each side of the table's centre line
 light_bar_m = [0.04, 0.012]   # grow-light bar: width (z), depth (y)
 light_bars = 2                # per tier, across the rack depth
 daylight_z_m = [1.45, 2.15]
@@ -82,6 +100,18 @@ eclss_units = [
 bevel_m = 0.003
 
 [materials]
+# The crop and the long table.
+ra3_leaf = [0.055, 0.19, 0.035, 0.62, 0.0]
+ra3_leaf_light = [0.16, 0.36, 0.05, 0.60, 0.0]
+ra3_leaf_red = [0.24, 0.045, 0.06, 0.60, 0.0]
+ra3_stem = [0.14, 0.26, 0.07, 0.70, 0.0]
+ra3_stem_red = [0.52, 0.04, 0.12, 0.60, 0.0]
+ra3_fruit = [0.75, 0.055, 0.02, 0.28, 0.0]
+ra3_substrate = [0.045, 0.032, 0.024, 0.95, 0.0]
+ra3_wood = [0.36, 0.21, 0.11, 0.55, 0.0]
+ra3_trough = [0.72, 0.68, 0.60, 0.70, 0.0]
+ra3_mat = [0.10, 0.12, 0.12, 0.92, 0.0]
+ra3_bowl_well = [0.76, 0.73, 0.66, 0.40, 0.0]
 # [r, g, b, roughness, metallic] (Blender linear). Warm textile and wood-tone against the M7 inhabited panels (Humanize), crew mug
 # colours muted, light faces near-white (no emission in the production materials: the review lights the scene).
 ra3_cushion = [0.42, 0.20, 0.10, 0.90, 0.0]

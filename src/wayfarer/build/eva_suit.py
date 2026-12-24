@@ -1542,15 +1542,16 @@ def main():
         rig = next(o for o in dst.objects if o.type == 'ARMATURE')
         for o in dst.objects:
             bpy.context.scene.collection.objects.link(o)
-        body = next(o for o in rig.children if o.name.endswith('_Body'))
+        worn = next(o for o in rig.children if o.name.endswith('_Body')); body = next(o for o in rig.children if o.name.endswith('_Anatomy'))
+        body.hide_render = body.hide_viewport = False; del body['wf_covered']
         S, info = dress(rig, body, data, v, who.upper(), root_c); rig['eva_plss'] = 'LIFE_SUPPORT_MODULE (rear-entry hatch)'
         S.put(rig, 'RIG', 'SOCKETS', 'the wearer\'s unchanged MPFB game_engine rig (RIG-02): 53 bones'); rig.color = SYSTEM['rig']
         for o in rig.children:
-            if o.name.startswith(f'CHAR_{who.upper()}_') and not o.name.endswith(('_Body', '_Head')) and o.get('assembly') is None:
+            if o.name.startswith(f'CHAR_{who.upper()}_') and not o.name.endswith(('_Body', '_Anatomy', '_Head')) and o.get('assembly') is None:
                 S.put(o, 'RIG', 'SOCKETS', 'wearer eyes, brows and lashes inside the helmet')
         S.put(body, 'RIG', 'SOCKETS', 'full wearer body for the coverage check; not exported'); body['eva_role'] = 'validation_body'
         body.hide_render = True; body.hide_viewport = True
-        runtime_head(body, data['layers']['uncovered_groups'], who.upper(), S)
+        runtime_head(worn, data['layers']['uncovered_groups'], who.upper(), S); bpy.data.objects.remove(worn, do_unlink=True)
         # ---- EVA actions on the unchanged rig
         H = round(max(vv.co.z for vv in body.data.vertices), 4); bones = {b.name: (tuple(b.head_local), tuple(b.tail_local)) for b in rig.data.bones}
         P = hs.proportions(bones, H); lib = es.actions(H, data, fps, P); solver = Solver(rig, lib['rest'], hinge_elbows=True); acts = {}; info['actions'] = {}

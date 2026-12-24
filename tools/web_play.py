@@ -38,6 +38,7 @@ import zipfile
 
 import godot_pck
 import pipeline
+import play_characters
 
 GODOT = {'version': '4.7.2', 'tag': '4.7.2-stable', 'version_line': '4.7.2.stable.official.ed1daf0bf',
          'release': 'https://github.com/godotengine/godot/releases/download/4.7.2-stable/',
@@ -59,6 +60,8 @@ LOCO_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--chec
 WORKER_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-worker']   # WF-6 (#90): habitat to microgravity
 INSPECTION_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '90000', '--', '--check-inspection']   # WF-7 (#91): suit and drone
 FLIGHT_CHECK = ['--fixed-fps', '60', 'res://scenes/helm.tscn', '--quit-after', '90000', '--', '--check-flight']   # WF-9 (#93): fly while exploring
+FORWARD_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '120000', '--', '--check-forward', '--tour']
+LAP_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-lap']
 SPLIT_PACKS = True                # #122: the Web package as a core pack and resource packs named by their inputs; False builds one pack
 # The resource packs and the experiences that need them (godot/scripts/packs.gd mounts them; the shell downloads them).
 PACK_NEEDS = {'interior': ['ship', 'interior'], 'exterior': ['ship', 'eva'], 'helm': ['ship']}
@@ -283,6 +286,23 @@ def worker_result(log):
     return {'result': data.get('result') if 'ERROR:' not in text else 'FAIL', 'fails': data.get('fails', []), 'notes': data.get('notes', {})}
 
 
+def forward_result(log):
+    return marked_result(log, 'WF_GODOT_FORWARD')
+
+
+def lap_result(log):
+    return marked_result(log, 'WF_GODOT_LAP')
+
+
+def marked_result(log, marker):
+    text = Path(log).read_text(errors='replace')
+    line = next((l for l in text.splitlines() if l.startswith(marker + ' ')), None)
+    if line is None:
+        return {'result': 'FAIL', 'reason': f'no {marker} line'}
+    data = json.loads(line.split(' ', 1)[1])
+    return {'result': data.get('result') if 'ERROR:' not in text else 'FAIL', 'fails': data.get('fails', []), 'notes': data.get('notes', {})}
+
+
 def flight_result(log):
     """The flight check (flight/check_flight.gd, WF-9) from its log: result, failures and its measured notes."""
     text = Path(log).read_text(errors='replace')
@@ -353,6 +373,11 @@ class NativeCheck(NamedTuple):
 
 NATIVE_CHECKS_LONGEST_FIRST = (
     NativeCheck('walk', WALK_CHECK[:2], WALK_CHECK[2:], walk_result, False),
+    NativeCheck('forward_tour', [], [*FORWARD_CHECK, '--tour-only'], forward_result, False),
+    NativeCheck('forward_from_a', [], [*FORWARD_CHECK, '--views-only', '--from=A'], forward_result, False),
+    NativeCheck('forward_from_b', [], [*FORWARD_CHECK, '--views-only', '--from=B'], forward_result, False),
+    NativeCheck('lap_a', [], [*LAP_CHECK, '--ring=A'], lap_result, True),
+    NativeCheck('lap_b', [], [*LAP_CHECK, '--ring=B'], lap_result, True),
     NativeCheck('eva_ops', ['--fixed-fps', '60'], EVA_CHECK, eva_result, False),
     NativeCheck('inspection', [], INSPECTION_CHECK, inspection_result, False),
     NativeCheck('worker', [], WORKER_CHECK, worker_result, False),
@@ -459,7 +484,7 @@ def build(root, run_dir, out, identity, native=False, native_check=True, charact
             raise ValueError(f'--characters {src}: missing {missing} (python3 tools/workflow.py play-characters --out {src})')
         (generated / 'characters').mkdir()
         for p in sorted(src.iterdir()):
-            if p.is_file() and p.suffix in ('.glb', '.json', '.png', '.jpg'):
+            if p.is_file() and p.suffix in ('.glb', '.json', '.png', '.jpg') and p.name != play_characters.COUCH_FILE:
                 shutil.copy2(p, generated / 'characters' / p.name)
     else:
         reduced.append('characters not packaged: the experiences show CHARACTER MISSING (python3 tools/workflow.py play-characters)')

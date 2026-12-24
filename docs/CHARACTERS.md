@@ -44,7 +44,7 @@ same characters (verified 2026-10-07: identical content fingerprints from an emp
 | Dependency | Pinned | SHA-256 | License | Role |
 | --- | --- | --- | --- | --- |
 | MPFB | 2.0.17 (latest stable: GitHub release 2026-07-22, tag commit 80919fa; Blender extensions platform; master's 2.0.18 is unreleased) | `4f0a879d…48239a87` | code GPL-3.0-or-later; bundled assets CC0; output unrestricted | required |
-| MakeHuman system assets | `makehuman_system_assets_cc0.zip`, unversioned, Last-Modified 2024-04-14 | `b542127a…a0107` | CC0 (each of its 140 asset files carries the CC0 header) | required |
+| MakeHuman system assets | `makehuman_system_assets_cc0.zip`, unversioned, Last-Modified 2024-04-14 | `b542127a…a0107` | CC0 (each of its 140 asset files carries the CC0 header) | optional: only `test_a` and `test_b` (its server refuses cloud sessions) |
 | Blender Human Base Meshes | 1.4.1 | `811f43ac…b3515` | CC0 | optional reference, nothing incorporated |
 | Quaternius UAL / UAL2 (Standard) | not acquired: manual entry | — | CC0 per pack page | optional animation source |
 | Blender Studio Storm | studied only | — | CC-BY | optional reference, nothing incorporated |
@@ -68,12 +68,12 @@ lock, because it reads the vehicle asset). For each recipe `build/human.py`:
 
 1. bisects MPFB's `height` macro until the baked body is within 5 mm of `stature_m` (sole to crown, rest pose);
 2. generates the human from an MPFB `human_info` dict (`human_system.human_info`: phenotype, the `game_engine` rig, eyes, eyebrows,
-   eyelashes, skin), then bakes it: helpers removed, targets and masks applied, shape keys flattened, at most four deform weights per
+   eyelashes, skin; `eyes = "base-mesh"` takes the eyes from MPFB's own base mesh, so the crew needs no asset pack), then bakes it: helpers removed, targets and masks applied, shape keys flattened, at most four deform weights per
    vertex, renormalized;
 3. applies the review materials: `clay` (flat neutral, for a character whose skin no owner has defined) or an MPFB `GAMEENGINE` texture skin,
-   and with `suit = true` the PROTOTYPE body-close under-suit on every face outside the skin groups (head, hands), or, with `outfit`,
-   the outfit's zones (below);
-4. checks the rig contract, adds the driven corrective shape keys (`build/correctives.py`, "Validation") and bakes the shared actions; for the induction pair it also bakes the S004A greeting pose
+   and with `suit = true` the PROTOTYPE body-close under-suit on every face outside the skin groups (head, hands);
+4. checks the rig contract, adds the driven corrective shape keys (`build/correctives.py`, "Validation"), with `outfit` dresses the body
+   (`build/outfit.py`, below) and bakes the shared actions; for the induction pair it also bakes the S004A greeting pose
    (`stage_S004A`, `characters.greeting`) and stores its vehicle-frame placement on the rig;
 5. saves `WF_CHAR_HUMAN_<ID>.blend` with `GEN_`/`ART_` collections (`common.begin/save`, milestones backup) and writes a content
    fingerprint (vertex positions, weights, corrective offsets and drivers, bone heads, every key) to `references/p1_human_system.json`.
@@ -82,24 +82,22 @@ Regeneration is deterministic: rebuilding gives the same fingerprints, and the r
 report holds only what the inputs determine, so an unchanged rebuild leaves it byte-identical; elapsed generation times go to
 `runs/<stamp>-characters/timings.json` and the loop summary's `generate_s`.
 
-## Outfits (FUT-003 S004 pass)
+## Outfits
 
-The induction pair wears a representative outfit (ART-S004-2026-10-10; roles Q49; Fashion Y155 through the local brief
-`docs/SURFACE_BRIEF.md`). It dresses the role, not a cast person, and every colour is PROTOTYPE. `data/characters.toml` `[outfit.*]` lists
-material zones, and `build/human.dress` paints each body face with the last zone it matches. A face belongs to its vertices' most common
-dominant deform bone, and zones select by bone, rest height between two bone heads, |x|, the fraction along the bone, the limb's outer side
-or an upward normal. There is no added geometry, so the rig, the weights, the actions, the content fingerprints and the in-ship fit are
-unchanged (rebuilt 2026-10-10: all four fingerprints and `p1_human_rig.json` / `p1_human_fit.json` identical).
+The crew suit is one garment in one set of colours, `data/characters.toml` `[crew_palette]`: light grey cloth, a
+Great Union blue yoke and side panels, white trim, a thin orange line, dark joints, gloves and boots, a standing collar and a close-fitting hood. The spacewalk suit and the drone take the same colours
+(`[crew_colours]` in `data/eva_suit.toml` names the palette's entries). The design is neutral on purpose: no recognisable face, no name, no
+story. Every colour is PROTOTYPE.
 
-- **Instructor:** a Great Union flight-safety instructor in Spacer-close test gear. Charcoal Spacer suit with grey outer panels on the
-  limbs, a fitted Great Union deep-blue vest from waist to shoulders with white shoulder boards, a safety-orange harness (chest straps and
-  belt), a silver seal collar, a dark wrist unit on the left forearm, dark flight gloves and boots.
-- **Newcomer:** a Great Union-issued induction undersuit. Light grey with muted-navy outer and side panels, the same harness and seal collar,
-  a high-visibility yellow visitor band on the left upper arm, bare hands to a clean cuff, and boots.
+`build/outfit.py` shapes the garment from the bare body (cloth thickness, collar, cuffs, boot soles, hood) and paints its colour and surface
+textures, so the colour lines are smooth at any distance instead of following the mesh faces. `[outfit.*]` lists what differs between people:
+the instructor's vest and wrist unit, and the newcomer's arm band, in trim white. `CHAR_<ID>_Body` is the dressed body; the bare one stays
+as the hidden `CHAR_<ID>_Anatomy`, which the EVA suit is fitted to. The rig, the weights and the actions do not depend on the outfit.
 
-Limits: zone edges follow the base mesh's faces, so they are stepped up close. The boots follow the base mesh's toes. The kit's volumes
-(the instructor's vest thickness, the newcomer's kit pack, mask, comms) stay on the IND-001 proxies. A garment mesh or a texture would
-need its own fit check. Evidence: `runs/20261010T130000Z-s004-outfit` (Cycles lineup, Godot greeting and couch views).
+The same person appears everywhere: `human_gltf.py` exports the walk's figure, `export/couch_crew.py` the one lying in the acceleration
+couch of the web pages (`crew_couch.glb`, posed by `acceleration_couch.body`), and the site's pictures are rendered or captured from those.
+`tools/model_identity.py` keeps a `figure` digest of the recipes, outfits, colours and dressing code; a picture of a person made with another
+figure fails a release build until `tools/thumbs.py` makes it again.
 
 ## Rig contract
 
@@ -114,23 +112,24 @@ need its own fit check. Evidence: `runs/20261010T130000Z-s004-outfit` (Cycles li
 | Control rig, IK/FK | none in the runtime asset; poses come from the solver below. An animator control layer (MPFB Rigify) is optional and never exported |
 | Face | no facial rig or shape keys yet; the planned representation is MPFB's ARKit face-unit targets as shape keys (CC0), not generated |
 | Shape keys | MPFB targets are applied at build; the only shape keys are the eight driven correctives (`corrective_<joint>_<l|r>`, below), exported as glTF morph targets with their weights sampled into every clip |
-| Materials | one body material (clay or texture skin) plus the under-suit or the outfit's zone materials; eyes, eyebrows, eyelashes as separate meshes |
+| Materials | one body material (clay or texture skin) plus the under-suit or the outfit's zone materials; eyes, eyebrows, eyelashes as separate meshes; a dressed body has one textured material |
 | LOD | one level (body 13,380 vertices); MPFB's CC0 proxy meshes are the LOD path when the runtime needs one |
 | Frame rate | 30 fps; actions start at frame 0, so Blender frame f is glTF time f/30 |
 
 ## Actions and retargeting
 
-Shared actions, PROTOTYPE motion authored procedurally in `human_system` (not mocap): `idle` (4 s loop), `walk` (1.2 m/s, 108 steps/min,
+Shared actions, PROTOTYPE motion authored procedurally in `human_system` (not mocap): `idle` (4 s loop), `walk` (1.2 m/s, 96 steps/min,
 root motion), `sit` (onto the sector seat height, `sector_whitebox.seat_height_m`), `crawl` (hands and knees, 0.35 m/s, the drum
 chambers' crawl rail), `climb` (vertical ladder at the tubes' rung pitch, `human_entry.spoke_rung_pitch_m`, root motion up), and for the
-playable trainee (LOCO-001, [LOCOMOTION.md](LOCOMOTION.md)) `run` (2.4 m/s, 150 steps/min, root motion), `jump` (crouch and extension),
-`fall` (loop), `land` and `step` (turning in place). Each frame also lists the limbs held still (feet, hands, knees), which the checks use.
+playable trainee (LOCO-001, [LOCOMOTION.md](LOCOMOTION.md)) `run` (2.4 m/s, 128 steps/min, root motion), `jump` (crouch and extension),
+`fall` (loop), `land` and `step` (turning in place). In free fall: `drift` and `tuck` (loops), `push`, `glide`, `catch` and `pull` (hand over
+hand along a rail). A frame's `grip` closes the fingers and its `palms` turn the hands to a rung or rail. Each frame also lists the limbs held still (feet, hands, knees), which the checks use.
 
 Every motion source goes through one retarget layer, the source format in `human_system`: per frame, world joint positions (the keys of
 `characters.skeleton`), the head's up and facing, the root and the held contacts, plus the source's rest frame. `build/human.py`
 `Solver` poses a `game_engine` rig from it: arms and legs by two-bone IK to the source's wrists and ankles with the elbows and knees as
 poles (so bone-roll differences between rigs never matter), pelvis, spine and head by the change of their source frames from rest, feet
-by the ankle-flexion change, fingers and clavicles held at rest. A differently sized source maps by the leg-length ratio about the ankle
+by the ankle-flexion change, fingers curled by the frame's grip, clavicles held at rest. A differently sized source maps by the leg-length ratio about the ankle
 height, so straight legs stay straight and planted feet stay planted. The solver's matrices equal Blender's evaluated pose (1 µm).
 
 - The procedural library is generated at each character's own stature and segment proportions (measured on its rig), so its contacts
@@ -228,7 +227,7 @@ changing them: the same rig, the same body, the same correctives and the same sh
 ## Open
 
 - Quaternius UAL/UAL2: acquire the Standard archives by hand, pin them, write the UAL bone map into the joint keys, retarget 3–5 actions.
-- Facial setup (ARKit face units), hair, clothing and skin: wait for Art Style and Fashion; the S004 outfits are a PROTOTYPE material pass.
+- Facial setup (ARKit face units), hair and skin: wait for Art Style and Fashion; the crew suit is a PROTOTYPE design.
 - Contact-aware correctives (thigh on calf in the deep squat) if a shot needs them; an animator control layer.
 - The ladder stance and the hatch-step clash above.
 - The instructor's identity, body and outfit (Tale WTF-16) and the newcomer's configurable body; every body value is PROTOTYPE until

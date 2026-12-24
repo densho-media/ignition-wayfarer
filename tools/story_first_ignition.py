@@ -78,11 +78,11 @@ run hot together, and each still reads "on plan". The shutdown command goes thro
 hardwired trip lines on the hub deck still work. This is why each engine of the ship has its own, independent trip reference.</p>
 <div class="scroll" tabindex="0"><table><thead><tr><th></th><th>Planned first burn</th><th>Runaway</th></tr></thead><tbody>
 <tr><td>Thrust</td><td class="num">{thrust_MN:.1f} MN</td><td class="num">{st["thrust_N"] / 1e6:.1f} MN</td></tr>
-<tr><td>Acceleration</td><td class="num">{P["planned_g"][0]:.2f} to {P["planned_g"][1]:.2f} G</td><td class="num">{st["g_start"]:.2f} to {st["g_end"]:.2f} G</td></tr>
+<tr><td>Acceleration</td><td class="num">{P["planned_g"][0]:.2f} to {P["planned_g"][1]:.2f} g</td><td class="num">{st["g_start"]:.2f} to {st["g_end"]:.2f} g</td></tr>
 <tr><td>Days to {P["mission_v_c"]} c</td><td class="num">{P["planned_burn_d"]:.1f}, then it stops</td><td class="num">{st["days_to_0016c"]:.1f}, and it goes on</td></tr>
 <tr><td>Hot radiators</td><td class="num">{P["hot_T_K"]:,.0f} K</td><td class="num">{st["T_K"]:,.0f} K, rising as cells fail</td></tr></tbody></table></div>
 <p><b>The deadline is about day {st["latest_stop_day"]:.0f}.</b> By then the ship passes {st["latest_stop_v_c"]:.3f} c, and the tank holds just enough to stop. Later than that, it cannot stop at all.
-The load never passes {st["g_end"]:.2f} G, so people can work the whole time; heat and distance are what run out.</p>
+The load never passes {st["g_end"]:.2f} g, so people can work the whole time; heat and distance are what run out.</p>
 <details><summary>Source and basis</summary>
 <p>{esc(PLAY["basis"])}</p>
 <p>The ship's mass ({P["departure_t"]:,.0f} t, built for {P["crew"]} people), thrust, exhaust speed and radiators are the published ones. The {P["k_sat"]:.2f} times is a fictional lattice property: a field of {P["field_nominal_T"]:.0f} T

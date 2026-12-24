@@ -739,8 +739,10 @@ def excursion_stages(s):
         return {}
     import station
     import ring_circulation
+    import walk_obstacles
     return {'boarding': station.stage(s), 'access_b': access_stage(s, 2), 'tube_b': tube_stage(s, 2),
-            'circuit': {f"RING_{'AB'[j-1]}": ring_circulation.stage(s, j) for j in range(1, habitat_ring.ring_count(s)+1)}}
+            'circuit': {f"RING_{'AB'[j-1]}": ring_circulation.stage(s, j)|{'obstacles': walk_obstacles.ring_obstacles(s, j)}
+                        for j in range(1, habitat_ring.ring_count(s)+1)}}
 
 
 def contract(s):

@@ -29,23 +29,23 @@ def sensitivity_html():
         cells = ''
         for t in ('60s', '1h', '7d'):
             v = b[f'{key}.op_{t}']; lo = 'below 1.25' if v['none'] > 0.05 * n else f"{v['p05']:.1f}"
-            cells += f"<td><b>{base[f'{key}.op_{t}']:.1f} G</b><br><span class=\"meta\">{lo} to {v['p95']:.1f}</span></td>"
+            cells += f"<td><b>{base[f'{key}.op_{t}']:.1f} g</b><br><span class=\"meta\">{lo} to {v['p95']:.1f}</span></td>"
         rows += f'<tr><td>{label}</td>{cells}</tr>'
-    names = (('natural_works_through_10g_60s', 'A natural crew can keep working through a 10 G emergency minute'),
+    names = (('natural_works_through_10g_60s', 'A natural crew can keep working through a 10 g emergency minute'),
              ('natural_awake_through_10g_60s', 'A natural crew stays conscious through it, lying down'),
              ('stack_works_through_10g_60s', 'A full Burn Stack crew keeps working through it'),
-             ('natural_works_1p5g_days_lying', 'A natural crew can lie through a week at 1.5 G'),
-             ('stack_works_3g_days_lying', 'A full Burn Stack crew can lie through a week at 3 G'),
-             ('breathing_fails_first_at_6g', 'At 6 G lying down, breathing is the first thing to fail'),
+             ('natural_works_1p5g_days_lying', 'A natural crew can lie through a week at 1.5 g'),
+             ('stack_works_3g_days_lying', 'A full Burn Stack crew can lie through a week at 3 g'),
+             ('breathing_fails_first_at_6g', 'At 6 g lying down, breathing is the first thing to fail'),
              ('breath_mod_moves_the_limit_at_6g', 'The Breath Mod moves that limit to another body system'))
     claims = ''.join(f"<tr><td>{txt}</td><td>{'yes' if r['claims']['claim.' + k]['base'] else 'no'}</td><td>{round(100 * (r['claims']['claim.' + k]['share_true'] if r['claims']['claim.' + k]['base'] else 1 - r['claims']['claim.' + k]['share_true']))} %</td></tr>" for k, txt in names)
     a = r['audit']
     return f'''<details open><summary>How wide the uncertainty is</summary>
 <p>Every estimated number in the model was moved at once, {n} times, inside ranges we judged plausible (the six unmeasured body clocks by a factor of three either way). The table gives the reference value and the range that 90 % of those cases stayed in. The ranges are our judgment, not measured error bars.</p>
 <div class="scroll" tabindex="0"><table><thead><tr><th>Can keep working</th><th>for 1 minute</th><th>for 1 hour</th><th>for 7 days</th></tr></thead><tbody>{rows}</tbody></table></div>
-<p>The short limits depend mostly on what counts as "able to work"; the week-long limits depend on the unmeasured clocks. Whether an unmodified person can spend a week on their feet above 1.25 G is not settled by this model.</p>
+<p>The short limits depend mostly on what counts as "able to work"; the week-long limits depend on the unmeasured clocks. Whether an unmodified person can spend a week on their feet above 1.25 g is not settled by this model.</p>
 <div class="scroll" tabindex="0"><table><thead><tr><th>Statement on this site</th><th>Reference model</th><th>Same answer in</th></tr></thead><tbody>{claims}</tbody></table></div>
-<p class="meta">Arithmetic check: the page's model and the reference model agree on {a['javascript'].get('values_compared', 0)} compared values (largest difference {a['javascript'].get('worst_relative', 0):.1%}); a four times finer time step changes a limit by at most {a['timestep']['0.1']:.0%}; the sped-up clocks of the runs report the same limits within {max(a['compression']['burn_worst_relative'], a['compression']['ride_worst_relative']):.0%}; a failed Burnmod gives exactly the body without it. This checks the arithmetic, not the physiology. One known gap: sitting up, a sudden onset costs this model {a['onset']['gor_minus_ror_natural_upright_g']:.1f} G of tolerance against about 1 G in centrifuge runs, so fast-onset limits upright are optimistic.</p></details>'''
+<p class="meta">Arithmetic check: the page's model and the reference model agree on {a['javascript'].get('values_compared', 0)} compared values (largest difference {a['javascript'].get('worst_relative', 0):.1%}); a four times finer time step changes a limit by at most {a['timestep']['0.1']:.0%}; the sped-up clocks of the runs report the same limits within {max(a['compression']['burn_worst_relative'], a['compression']['ride_worst_relative']):.0%}; a failed Burnmod gives exactly the body without it. This checks the arithmetic, not the physiology. One known gap: sitting up, a sudden onset costs this model {a['onset']['gor_minus_ror_natural_upright_g']:.1f} g of tolerance against about 1 g in centrifuge runs, so fast-onset limits upright are optimistic.</p></details>'''
 
 
 
@@ -59,7 +59,7 @@ def living_html(d):
         r1, rn = c['rows'][0], c['rows'][-1]
         pct = lambda v: '' if v is None else f'{100 * v:.0f} %'
         end = 'lived through' if rn['conscious'] else f'<b>ends on day {rn["day"]}</b>'
-        return (f'<tr><td>{who[c["who"]]}, {c["g"]:g} G, {c["upright_h"]} h a day on the feet</td><td class="num">{r1["worked_h"]:g} of {c["upright_h"]} h</td>'
+        return (f'<tr><td>{who[c["who"]]}, {c["g"]:g} g, {c["upright_h"]} h a day on the feet</td><td class="num">{r1["worked_h"]:g} of {c["upright_h"]} h</td>'
                 f'<td class="num">{pct(r1["capability"])} to {pct(rn["capability"])}</td><td class="num">{pct(r1["cognitive"])}</td><td class="num">{pct(r1["physical"])}</td>'
                 f'<td class="num">{100 * r1["carried_strain"]:.0f} % to {100 * rn["carried_strain"]:.0f} % ({SYSTEM_WORD.get(rn["carried_channel"], rn["carried_channel"])})</td>'
                 f'<td class="num">{r1["energy_kcal"]:,}</td><td>{end}</td></tr>')
@@ -95,12 +95,12 @@ def week_html(W):
     """FX-M5: four verdicts kept apart, the limits table, and the week player (web/engineering/week.js)."""
     if not W:
         return ''
-    g = lambda v: 'below 1.0' if v is None else f'{v:.2f} G'
+    g = lambda v: 'below 1.0' if v is None else f'{v:.2f} g'
     lim = ''.join(f'<tr><td>{esc(W["bodies"][b]["label"])}</td>' + ''.join(f'<td class="num">{g(L[k])}</td>' for k in ('passenger', 'conscious', 'operational', 'sustainable')) + '</tr>'
                   for b, L in W['limits'].items())
     at = lambda b, x: next(r for r in W['grid'] if r['body'] == b and r['g'] == x)
     cells = lambda x: ''.join(f'<td>{VERDICT_WORD[at(b, x)["verdict"]]}</td>' for b in W['bodies'])
-    grid = ''.join(f'<tr><td>{x:g} G</td>{cells(x)}</tr>' for x in (1.25, 1.5, 2.0, 3.0, 3.5))
+    grid = ''.join(f'<tr><td>{x:g} g</td>{cells(x)}</tr>' for x in (1.25, 1.5, 2.0, 3.0, 3.5))
     sched = ''.join(f'<li><b>{b["h"]:g} h {esc(b["block"])}</b>: {esc(b["what"])}</li>' for b in W['schedule'])
     bodies = ''.join(f'<option value="{b}"{" selected" if b == "natural" else ""}>{esc(B["label"])}</option>' for b, B in W['bodies'].items())
     nm = ''.join(f'<li><b>{esc(k.capitalize())}.</b> {esc(v)}</li>' for k, v in W['not_modelled'].items())
@@ -110,10 +110,10 @@ def week_html(W):
   tired than the day before. The same body model lives through a {W["days"]}-day schedule and four verdicts are kept apart: it <b>survives</b>, it stays <b>conscious</b>,
   it does the day's <b>work</b>, and the week is <b>sustainable</b> (sleep restores every body system, the strain carried into each morning does not grow, no hours in the strain range counted as harm).</p>
 <p>A natural crew lies through a week at {g(nat["passenger"])} as passengers, keeps working to {g(nat["operational"])}, and can keep it up at {g(nat["sustainable"])}. With the full Burn Stack those become
-  {g(st["passenger"])}, {g(st["operational"])} and {g(st["sustainable"])}: a 1.5 G cruise needs the stack, and so does a crew that has to work through 3 G for days.</p>
+  {g(st["passenger"])}, {g(st["operational"])} and {g(st["sustainable"])}: a 1.5 g cruise needs the stack, and so does a crew that has to work through 3 g for days.</p>
 <div class="hg-week" id="wk">
 <div class="wk-controls"><label>Body <select id="wk-body">{bodies}</select></label>
-<label>Load <input type="range" id="wk-g" min="1" max="4" step="0.25" value="1.5"><output id="wk-g-out">1.5 G</output></label>
+<label>Load <input type="range" id="wk-g" min="1" max="4" step="0.25" value="1.5"><output id="wk-g-out">1.5 g</output></label>
 <button class="button" id="wk-play" type="button">Live the week</button> <button class="button secondary" id="wk-skip" type="button">Skip to the verdict</button></div>
 <p class="meta" id="wk-clock">Time compressed: one day plays in {86400 / W["compression"]:g} s ({W["compression"]:,.0f} times faster).</p>
 <canvas id="wk-canvas" width="720" height="220" role="img" aria-label="Strain carried by the body over the week, with the daily schedule"></canvas>
@@ -140,10 +140,10 @@ def ship_data():
         return [[lead, 'Cruise burn'], [lead + r, 'Thrust ramps up'], [lead + r + hold, 'Holding the load'], [lead + 2 * r + hold, 'Thrust ramps down'], [1e9, 'Cruise burn']]
     d = man['dodge']
     mans = [
-        {'id': 'emergency', 'name': 'Emergency: 10 G for one minute', 'g': 10.0, 'hold_s': 60.0,
+        {'id': 'emergency', 'name': 'Emergency: 10 g for one minute', 'g': 10.0, 'hold_s': 60.0,
          'note': f'With the quarter turn before it, the side-step takes {d["total_s"]:.0f} s. At cruise speed the ship covers {d["warning_km"]:,.0f} km in that time, so this is a manoeuvre for the ends of the journey.'},
-        {'id': 'surge5', 'name': 'Surge: 5 G for ten minutes', 'g': 5.0, 'hold_s': 600.0, 'note': 'A hard course change near a station or a planet.'},
-        {'id': 'surge3', 'name': 'Surge: 3 G for one hour', 'g': 3.0, 'hold_s': 3600.0, 'note': 'The longest surge of the doctrine: it turns the course at cruise speed by 1.3 degrees.'},
+        {'id': 'surge5', 'name': 'Surge: 5 g for ten minutes', 'g': 5.0, 'hold_s': 600.0, 'note': 'A hard course change near a station or a planet.'},
+        {'id': 'surge3', 'name': 'Surge: 3 g for one hour', 'g': 3.0, 'hold_s': 3600.0, 'note': 'The longest surge of the doctrine: it turns the course at cruise speed by 1.3 degrees.'},
     ]
     for m in mans:
         m['profile'] = prof(m['g'], m['hold_s']); m['phases'] = phases(m['hold_s'])
@@ -231,40 +231,40 @@ def build(e, d, out_dir, revision, built, page):
     ladder = ''.join(f'<tr><td>{"Natural human" if not r["mods"] else "+ " + esc(d["mods"][r["mods"][-1]]["name"])}</td><td class="num">{g(r["couch_60s"])}</td>'
                      f'<td class="num">{g(r["couch_7d"])}</td><td class="num">{g(r["upright_1h"])}</td><td class="num">{g(r["upright_7d"])}</td>'
                      f'<td>{esc(d["channels"][r["first_limit_3g"]]["limit"]) if r["first_limit_3g"] else "none within 60 days"}</td></tr>' for r in d['ladder'])
-    duty = ''.join(f'<tr><td>{r["upright_h"]} h</td>' + ''.join(f'<td class="num">{x["limit_g"]:.1f} G</td>' for x in d['duty']['rows'] if x['upright_h'] == r['upright_h']) + '</tr>'
+    duty = ''.join(f'<tr><td>{r["upright_h"]} h</td>' + ''.join(f'<td class="num">{x["limit_g"]:.1f} g</td>' for x in d['duty']['rows'] if x['upright_h'] == r['upright_h']) + '</tr>'
                    for r in d['duty']['rows'] if r['who'] == 'natural')
     modrows = ''.join(f'<tr><td><b>{esc(M["name"])}</b><br><span class="meta">{esc(M["canon"])} · {esc(M["source"])} · about Y{M["year"]}</span></td><td>{esc(M["solves"])}</td>'
                       f'<td>{esc(M["how"])}</td><td>{esc(M["analogue"])}</td><td>{esc(M["cost"])}</td></tr>' for M in (d['mods'][m] for m in d['mod_order']))
     sens = sensitivity_html()
     chan = ''.join(f'<tr><td>{esc(c["limit"])}</td><td>{cls(c["cls"])}</td><td>{esc(c["basis"])}</td></tr>' for c in d['channels'].values())
-    anchors = ''.join(f'<tr><td>{esc(a["axis"])}</td><td class="num">{a["g"]:g} G</td><td class="num">{"" if a["t_s"] is None else (f"{a['t_s']:g} s" if a["t_s"] < 600 else f"{round(a['t_s'] / 60):g} min" if a["t_s"] < 7200 else f"{a['t_s'] / 3600:g} h")}</td>'
+    anchors = ''.join(f'<tr><td>{esc(a["axis"])}</td><td class="num">{a["g"]:g} g</td><td class="num">{"" if a["t_s"] is None else (f"{a['t_s']:g} s" if a["t_s"] < 600 else f"{round(a['t_s'] / 60):g} min" if a["t_s"] < 7200 else f"{a['t_s'] / 3600:g} h")}</td>'
                       f'<td>{esc(a["what"])}</td><td>{esc(a["source"])}</td><td>{esc(CHECKED[a["checked"]])}{": " + esc(a["read"]) if a.get("read") else ""}</td></tr>' for a in d['anchors'])
-    deltas = ''.join(f'<tr><td><code>{x["id"]}</code> {esc(d["mods"][x["mod"]]["name"])}</td><td>{esc(x["quantity"])}</td><td>{esc(x["baseline"])}</td><td>{esc(x["required"])}</td>'
+    deltas = ''.join(f'<tr><td title="{x["id"]}">{esc(d["mods"][x["mod"]]["name"])}</td><td>{esc(x["quantity"])}</td><td>{esc(x["baseline"])}</td><td>{esc(x["required"])}</td>'
                      f'<td>{esc(x["adopted"])}</td></tr><tr><td></td><td colspan="4" class="meta">{esc(x["note"])}</td></tr>' for x in d['deltas'])
     mans = ''.join(f'<option value="{i}">{esc(m["name"])}</option>' for i, m in enumerate(S['manoeuvres']))
-    cruise = ''.join(f'<tr><td>{c["burn"]}</td><td class="num">{c["days"]:.1f}</td><td class="num">{c["g_start"]:.2f} to {c["g_end"]:.2f} G</td><td class="num">{c["limit_natural_8h"]:.2f} G</td><td class="num">{c["limit_stack_8h"]:.2f} G</td></tr>' for c in S['cruise'])
+    cruise = ''.join(f'<tr><td>{c["burn"]}</td><td class="num">{c["days"]:.1f}</td><td class="num">{c["g_start"]:.2f} to {c["g_end"]:.2f} g</td><td class="num">{c["limit_natural_8h"]:.2f} g</td><td class="num">{c["limit_stack_8h"]:.2f} g</td></tr>' for c in S['cruise'])
     E3 = S['gap']['sustained_3g']; E10 = S['gap']['emergency_10g_60s']
     living = living_html(d) + week_html(W)
     coup = ''.join(f'<li><b>{esc(d["mods"][c["has"]]["name"])}</b> without <b>{esc(d["mods"][c["lacks"]]["name"])}</b>: {esc(c["why"].lower())}.</li>' for c in d['couplings'])
     body = f'''<header><p class="eyebrow">Simulation · the human body</p><h1>{SIM_NAME["human-g"]}</h1>
-<p class="lead">Lying on a couch, a person can work at about {g(nc["op_60s"])} G for a minute. Living under load is the hard part. Wayfarer itself never
-pushes harder than {max(c["g_end"] for c in S["cruise"]):.2f} G; harder burns need the seven fictional body modifications of the Burn Stack.</p></header>
+<p class="lead">Lying on a couch, a person can work at about {g(nc["op_60s"])} g for a minute. Living under load is the hard part. Wayfarer itself never
+pushes harder than {max(c["g_end"] for c in S["cruise"]):.2f} g; harder burns need the seven fictional body modifications of the Burn Stack.</p></header>
 <ul class="keynums" aria-label="Human limits in three numbers">
-  <li><b>{g(nc["op_60s"])} G</b>for a minute, lying down</li>
-  <li><b>{g(nc["op_7d"])} G</b>for a week, lying down</li>
-  <li><b>{g(sc["op_7d"])} G</b>for a week with the full Burn Stack</li></ul>
+  <li><b>{g(nc["op_60s"])} g</b>for a minute, lying down</li>
+  <li><b>{g(nc["op_7d"])} g</b>for a week, lying down</li>
+  <li><b>{g(sc["op_7d"])} g</b>for a week with the full Burn Stack</li></ul>
 <p><a class="go" href="../burn/">Feel it first: The Burn</a></p>
 <section class="ign hg" data-mode="envelope">
   <div class="ign-modes" role="tablist" aria-label="View">
     <button role="tab" data-mode="envelope" aria-selected="true"><b>The envelope</b><span>How much load, for how long</span></button>
     <button role="tab" data-mode="ride" aria-selected="false"><b>Fly a burn</b><span>Hold a load and see what fails first</span></button>
     <button role="tab" data-mode="live" aria-selected="false"><b>Living under load</b><span>{T["sustained_days"]} days, working and sleeping</span></button>
-    <button role="tab" data-mode="ship" aria-selected="false"><b>Fly the ship</b><span>A high-G manoeuvre, ship and body together</span></button></div>
+    <button role="tab" data-mode="ship" aria-selected="false"><b>Fly the ship</b><span>A high-g manoeuvre, ship and body together</span></button></div>
   <div class="stage" id="stage"><canvas id="hg-view" aria-label="Chart of tolerable acceleration against duration, or the view from the burn station"></canvas></div>
   <div class="ign-side" role="region" aria-label="Controls and results">
     <p class="who"><b id="stack-n">Natural human</b>
       <span role="group" aria-label="Posture"><button data-posture="couch" aria-pressed="true">Lying on a couch</button> <button data-posture="upright" aria-pressed="false">Upright</button></span>
-      <label id="equip-row" hidden><input type="checkbox" id="equip"> Anti-G suit and straining (today's equipment)</label></p>
+      <label id="equip-row" hidden><input type="checkbox" id="equip"> Anti-g suit and straining (today's equipment)</label></p>
     <div class="lever" id="health-row" hidden><label for="health">How well the fitted Burnmods work <output id="health-o">100 %</output></label><input type="range" id="health" min="0" max="100" step="5" value="100"><span class="meta">A degraded stack: missed upkeep, illness or damage fades each Burnmod toward the natural body (ESTIMATE: a straight blend).</span></div>
     <ul id="mods" aria-label="Burnmods fitted">{mods}</ul>
     <p class="presets"><button id="stack-next">Fit the next Burnmod</button> <button id="stack-all">Full Burn Stack</button> <button id="stack-none">Natural human</button></p>
@@ -295,32 +295,32 @@ pushes harder than {max(c["g_end"] for c in S["cruise"]):.2f} G; harder burns ne
   </div>
 </section>
 <section><h2>What the model says</h2>
-<p><b>Brief survival is the easy part.</b> The first design targets were {T["sustained_g"]:.0f} G for days and {T["emergency_g"]:.0f} G for a minute. The second is almost
-within reach of a natural human on a couch ({g(nc["conscious_60s"])} G conscious for a minute in the model, in line with the 1960s centrifuge runs). The first is far outside
-anything measured: the longest human exposure is one day at 2 G.</p>
-<p><b>Posture decides everything.</b> Each G costs {col:.0f} mmHg of blood pressure between heart and eye when you are upright and about a fifth of that lying down. That
-is why a relaxed, seated person loses vision near 4 G but a person on their back keeps it past 10 G, and why every high burn is flown lying down.</p>
+<p><b>Brief survival is the easy part.</b> The first design targets were {T["sustained_g"]:.0f} g for days and {T["emergency_g"]:.0f} g for a minute. The second is almost
+within reach of a natural human on a couch ({g(nc["conscious_60s"])} g conscious for a minute in the model, in line with the 1960s centrifuge runs). The first is far outside
+anything measured: the longest human exposure is one day at 2 g.</p>
+<p><b>Posture decides everything.</b> Each g costs {col:.0f} mmHg of blood pressure between heart and eye when you are upright and about a fifth of that lying down. That
+is why a relaxed, seated person loses vision near 4 g but a person on their back keeps it past 10 g, and why every high burn is flown lying down.</p>
 <p><b>The stack only works as a stack.</b> Fit the Burnmods one at a time and the one-minute limit climbs, but the week-long limit hardly moves until the seventh is in:
 whichever system is still natural ends the burn.</p>
-<div class="scroll" tabindex="0"><table><thead><tr><th>Fitted, in order</th><th>1 min lying, G</th><th>{T["sustained_days"]} d lying, G</th><th>1 h upright, G</th><th>{T["sustained_days"]} d upright, G</th>
-<th>First limit at 3 G lying</th></tr></thead><tbody>{ladder}</tbody></table></div>
-<p><b>Living at 3 G means lying down half the day.</b> Highest steady load lived through for {T["sustained_days"]} days, by hours spent upright each day:</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Fitted, in order</th><th>1 min lying, g</th><th>{T["sustained_days"]} d lying, g</th><th>1 h upright, g</th><th>{T["sustained_days"]} d upright, g</th>
+<th>First limit at 3 g lying</th></tr></thead><tbody>{ladder}</tbody></table></div>
+<p><b>Living at 3 g means lying down half the day.</b> Highest steady load lived through for {T["sustained_days"]} days, by hours spent upright each day:</p>
 <div class="scroll" tabindex="0"><table><thead><tr><th>Upright each day</th><th>Natural human</th><th>Full Burn Stack</th></tr></thead><tbody>{duty}</tbody></table></div>
 <p class="meta">What these tables evaluate: whether any of the model's body systems reaches its endpoint. They do not evaluate sleep, the quality of work, nutrition or slow injury,
-so "lived through" is a necessary condition for living and working under load, not a demonstration of it. Envelope proposed for the ship's design: cruise up to 1.5 G for days,
-surges of 3 G for up to an hour, {T["emergency_g"]:.0f} G emergencies for one minute, all high loads on couches. In the model a Burn Stack crew on couches can still work at {g(sc["op_60s"])} G for a minute
-and {g(sc["op_1h"])} G for an hour; both numbers rest on the estimated endurance clocks described below.</p></section>
+so "lived through" is a necessary condition for living and working under load, not a demonstration of it. Envelope proposed for the ship's design: cruise up to 1.5 g for days,
+surges of 3 g for up to an hour, {T["emergency_g"]:.0f} g emergencies for one minute, all high loads on couches. In the model a Burn Stack crew on couches can still work at {g(sc["op_60s"])} g for a minute
+and {g(sc["op_1h"])} g for an hour; both numbers rest on the estimated endurance clocks described below.</p></section>
 {living}
 <section id="ship"><h2>The ship against the same limits</h2>
 <p><b>Today the ship limits long before the crew does.</b> Today's Wayfarer leaves at {S["mass_kg"] / 1e6:,.1f} kt. Its drive pushes
-{S["thrust_N"] / 1e6:.1f} MN, so at departure it accelerates at {S["envelopes"]["propulsion_g"]:.2f} G, and its structure is sized for that same thrust. Holding 3 G there would take
-{E3["power_factor"]:.0f} times the drive power. A 10 G push would load the structure {E10["structure_force_factor"]:.0f} times beyond what it is sized for.</p>
-<p><b>The planned mission is gentle on this ship.</b> The drive pushes with constant force, so the load rises as the tanks empty, from {S["cruise"][0]["g_start"]:.2f} G to
-{S["cruise"][-1]["g_end"]:.2f} G over {sum(c["days"] for c in S["cruise"]):.0f} days of burning, well inside a natural crew's limits:</p>
+{S["thrust_N"] / 1e6:.1f} MN, so at departure it accelerates at {S["envelopes"]["propulsion_g"]:.2f} g, and its structure is sized for that same thrust. Holding 3 g there would take
+{E3["power_factor"]:.0f} times the drive power. A 10 g push would load the structure {E10["structure_force_factor"]:.0f} times beyond what it is sized for.</p>
+<p><b>The planned mission is gentle on this ship.</b> The drive pushes with constant force, so the load rises as the tanks empty, from {S["cruise"][0]["g_start"]:.2f} g to
+{S["cruise"][-1]["g_end"]:.2f} g over {sum(c["days"] for c in S["cruise"]):.0f} days of burning, well inside a natural crew's limits:</p>
 <div class="scroll" tabindex="0"><table><thead><tr><th>Burn</th><th>Days</th><th>Load</th><th>Natural crew limit, 8 h a day upright</th><th>Burn Stack limit</th></tr></thead><tbody>{cruise}</tbody></table></div>
-<p><b>What a ship built for hard burns changes.</b> A ship laid out for 10 G along its axis (propellant on the thrust frame, a wide core, rings and blades held in tension) costs about a tenth of
+<p><b>What a ship built for hard burns changes.</b> A ship laid out for 10 g along its axis (propellant on the thrust frame, a wide core, rings and blades held in tension) costs about a tenth of
 its dry mass (sized on the {S["research_kg"] / 1e6:,.1f} kt research ship that came before today's; not yet repeated). A surge regime puts the same jet power into more reaction mass: one minute at
-10 G costs about {E10["augmented"]["propellant_t"]:,.0f} t. Three G for a day would need more reaction mass than the ship carries, so it stays out of reach of this drive. Every manoeuvre is flown by pointing the ship first and then pushing along the axis, so the crew always takes the load through the chest.
+10 g costs about {E10["augmented"]["propellant_t"]:,.0f} t. Three g for a day would need more reaction mass than the ship carries, so it stays out of reach of this drive. Every manoeuvre is flown by pointing the ship first and then pushing along the axis, so the crew always takes the load through the chest.
 <a href="../studies/fortress-envelopes/">Envelopes</a> · <a href="../studies/fortress-architecture/">structure</a> · <a href="../studies/fortress-propulsion/">drive regimes</a> ·
 <a href="../studies/fortress-manoeuvre/">manoeuvring</a></p></section>
 <section><h2>The seven Burnmods</h2>
@@ -331,7 +331,7 @@ its dry mass (sized on the {S["research_kg"] / 1e6:,.1f} kt research ship that c
 <div class="scroll" tabindex="0"><table><thead><tr><th>Delta</th><th>Quantity</th><th>Natural human</th><th>Needed</th><th>Adopted</th></tr></thead><tbody>{deltas}</tbody></table></div></section>
 <section><h2>How far to trust this</h2>
 <p>The model is a reduced one: a blood column, a pressure reflex, a brain oxygen reserve, a lung that loses gas exchange under load, and seven endurance clocks, one per
-body system. Only the first of those clocks is fitted to people in centrifuges. The other six are estimates, because no one has kept a person above 2 G for more than a
+body system. Only the first of those clocks is fitted to people in centrifuges. The other six are estimates, because no one has kept a person above 2 g for more than a
 day, and they decide the week-long numbers. The Burn Stack values are fiction chosen to stay inside what some animal already does. A page simulation that runs is not
 evidence that such a body can be built.</p>
 {sens}
@@ -345,5 +345,5 @@ evidence that such a body can be built.</p>
     (out_dir / 'index.html').write_text(page(SIM_NAME['human-g'],
                                              'The acceleration a natural human can take, and what the seven Burnmods of IGNITION change.',
                                              body, 2, revision, built, HEAD, kind='sim', crumb=('Simulations', 'simulations/'),
-                                             guide=('human-g', 'How much acceleration a person can take, and for how long.', 'Open Fly a burn, hold 6 G, then fit the Burnmod it offers.', ('The Burnmods', '#mods'))))
+                                             guide=('human-g', 'How much acceleration a person can take, and for how long.', 'Open Fly a burn, hold 6 g, then fit the Burnmod it offers.', ('The Burnmods', '#mods'))))
     return True

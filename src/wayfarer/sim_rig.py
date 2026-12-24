@@ -37,7 +37,7 @@ import drone_routes
 import tomllib
 
 CONTRACT='WF_SIM_RIG'
-CONTRACT_VERSION=43
+CONTRACT_VERSION=44
 GENERATED_BY='WF_PROXY_P1_001'
 OUTPUT='data/simulations/wf_sim_rig.json'
 

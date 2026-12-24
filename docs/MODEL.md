@@ -33,7 +33,11 @@ Two experiences consume the generated package; neither computes spacecraft geome
 - **Explore Ship** (`web/explore/`, three.js): the static COAST GLB (Draco) with the export manifest. Orbit, pan and zoom, the side,
   top and three-quarter views, picking by semantic `Assembly_*` lineage, and the standard, subsystem-hologram and engine-hologram
   styles (`representation.py holo-style`, `shots/m5_subsystems.toml`). A picked part shows its source name, geometry status, source
-  status and source reference; a PROTOTYPE geometry label is never promoted by a sourced reference.
+  status and source reference; a PROTOTYPE geometry label is never promoted by a sourced reference. Its buttons form two groups, Views
+  and Look inside. A tool (drive, engine parts, fuel flow) moves the camera to its part and keeps it in the area no panel covers; closing
+  the tool returns the view. **Cut-away** opens both habitat rings at their mid-plane and turns everything ahead of them faint
+  (`cutaway.js`); **Size comparison** sets the ship beside a 71 m airliner and a 1.75 m person at the same scale, both illustrative
+  (`scale.js`). Both change only what is drawn. The public name of the drive is Fiji Drive; "Vertex" stays with the engine history.
 - **Explore Interior** (`godot/scenes/excursion.tscn`, "Station-to-ring excursion" below): the Godot project's main scene, on the
   DOCKED package and the rig. Start puts the newcomer on ring A's deck in spin gravity (walk, run, jump, LOCO-001; working doors, the ladder and the
   speed-blended gait, LOCO-003); the full station
@@ -232,7 +236,8 @@ it into the production frame (AFT at -L/2; the WSI frame is shifted -33.244 m; t
   ISSA/PSA geometry and the production crew route, refuge, docks and storage occupy the same space (WSI-P22..P27). Inspection refuses an
   undeclared contact and a stale entry and reports the OPEN count.
 - Production hardening (owner brief 2026-12-03): `relocations.toml` (ISSA equipment out of the rotor sweeps: G1 pallets forward,
-  hub electrical aft or into the inter-ring switchboard at x 73.5, RL-01..12), `hub_services.toml` (risers just aft of ring A, an
+  hub electrical aft or into the inter-ring switchboard at x 73.5, RL-01..12; the six ring life-support units forward out of the
+  walking corridor, RL-13), `hub_services.toml` (risers just aft of ring A, an
   annular manifold and six flat trays on the spine in the three stator gaps, stepped out round both crew ports, ECLSS take-offs into
   both fluid spokes, WSI-P25),
   `structure_hardening.toml` (PSA members re-landed or framed round the crew route: cone legs onto the spine wall at x 66.2 with an
@@ -381,7 +386,8 @@ need with 3 % ullage, 1.5 % residual and 0.5 % boil-off reserve (volume only, th
 H2 +4.2 %. Each vessel stands aft on 16 insulating CFRP skirt struts (`Fuel_Skirt_*`) from its aft Y-ring to a seat ring on the thrust
 deck (`Fuel_Deck_Truss_*`, one radial two-chord truss per vessel from the collar at FWD −37.6…−35.8 m, 1.70 m clear of ring B's
 sweep; `Fuel_Deck_Hoop_*`); each outer truss's tip is tied (`Fuel_Deck_Collar_Tie_*`) to the bypass collar's forward hoop, and lacing
-between that hoop and the mid hoop (`Fuel_Deck_Ring_Lacing`) makes the two a 5.6 m deep ring girder to the three bypass girders; the forward end slides on two V-links (`Fuel_Fwd_Link_*`, 0.20 m axial travel) to the collar or to a keel
+between that hoop and the mid hoop (`Fuel_Deck_Ring_Lacing`) makes the two a 5.6 m deep ring girder to the three bypass girders; deck and guide members that meet a vessel end in a
+saddle on its skin (`Arch_Tank_Saddles`, `architecture_parts.land_on_tanks`; drawn form only, the structural record keeps the full lines); the forward end slides on two V-links (`Fuel_Fwd_Link_*`, 0.20 m axial travel) to the collar or to a keel
 rail at r 20 m (`Fuel_Keel_Rail_*`, `Fuel_Forward_Hoop`, `Fuel_Forward_Ties`). Each vessel drains from its aft apex (the sump under
 thrust) through an isolation/metering valve (`Fuel_Outlet_*`, `Fuel_Valve_*`) into its species' ring main on the deck
 (`Fuel_Ring_Main_*`); two trunks per species ride out to r 32.5 m, aft along the bypass collar, enter the hull in the slot between the LOW section's front and ring A
@@ -1521,6 +1527,10 @@ route clearance: the route sweep is unchanged.
       more than 0.04 m into a floor strip (`route_fitout.sector_check()`, also asserted by
       `inspect`). Placards on aisle faces sit flush. The route sweep is unchanged except
       the habitat stop, now 0.103 m to Bunk_1 (the hygiene face was the 0.10 m limit).
+  - Wayfinding by place (issue 46, PROTOTYPE display): each sector has one colour (`fitout.PALETTE` sector_1..3) on its door plates
+    (BERTHS, WORKSHOP AND MEDICAL, GARDEN AND MESS), its thresholds, the corridor band that leads to it, the deck band of its tube and its
+    share of the drum. Corridors carry floor lights, service covers with bezels and a second handrail; the tubes a light ring with the
+    distance in metres at every spoke light, and the drum light rings and large sector numbers that show the turning.
   - Seraph's spaces (12A SP-31, Q51 ACCEPTED: a counted crew person and refuge occupant
     with no human berth, 15!A106, 12!A29). The work post: the first operations station's
     chair gives way to a standing dock (two posts, a spine rail, a docking ring at shoulder
@@ -1765,7 +1775,9 @@ record (`references/modules/<pack>.json`); docs/MODULES.md. Every production ass
   ring A sector 2 (WORK_MEDICAL_OPS), broken round every item within 2 cm of the overhead, the hatch opening and the landing well, with
   a junction box at each run's ends (45 elements), all in the overhead band (-2.90 to -2.85 m), on sector instance (1, 2) only.
 - `ra3_garden` (RA3.GDN, WF-RING-A, L4_VISUAL_CANDIDATE): the first cultural pass (S8b Z1) of ring A sector 3
-  (LIFE_SUPPORT_GARDEN_COMMON), 57 elements on sector instance (1, 3) only. Mess: seat and back cushions on both benches and a fiddle
+  (LIFE_SUPPORT_GARDEN_COMMON), on sector instance (1, 3) only. Garden (issue 46): every tray is planted in rows by `trays` (chard, two lettuce
+  mixes, tomato; `crop_rows`, crop choice and spacing PROTOTYPE) over a dark substrate bed (`garden_bed_m`), under pink-white grow-light bars. Mess: a
+  planked long table with place mats, bowls and a herb trough, seat and back cushions on both benches and a fiddle
   rail round the table (a spill lip for Coriolis and burn transients); on the outer wall above the far bench a mug rail with one colour
   per booth place and a six-cubby personal shelf with matching tabs; two daylight panels over the table in the overhead frame bays,
   clear of the supply diffuser. Garden rack: two grow-light bars under the lid and under each tray. ECLSS bay, in its 0.06 m service
@@ -1783,9 +1795,11 @@ record (`references/modules/<pack>.json`); docs/MODULES.md. Every production ass
   the aisle, the access strips, the through-passage and the landing well (unless in the overhead band), off the leaning outer wall and
   out of every whitebox part and fit-out item; no clearance, interface, light level or growing area changes.
 - `ra2_work` (RA2.WRK, L4_VISUAL_CANDIDATE, S8b Z2) on sector instance (1, 2), below the `ra2_equip` trays: an ops screen with a
-  bezel and an "OPS k" number per chair on the display wall and a keyboard on the desk (one exported node per station, `Ops_1–3`);
+  bezel and an "OPS k" number per chair on the display wall, lit with ship, ring and systems marks (illustrative, no live value), and a
+  keyboard on the desk (one exported node per station, `Ops_1–3`); an examination lamp on an arm over the couch;
   chest and thigh restraint straps over the medical mattress; a drawer-line front, the red cross and a MEDICAL label on the medical
-  stowage; on both tool walls a shadow board of outlined tools with each tool on a tether, and a maintenance tag (`Tools_<bench>`).
+  stowage; on both tool walls a dark shadow board with real tool shapes over pale outlines, each on a tether, a task lamp under the shelf
+  (`Lamp_<bench>`), parts bins and a maintenance tag (`Tools_<bench>`).
   On the workbench (S05, 2026-10-31) a contained fabrication cell (`Fab`): a sealed cabinet for the printer or mill with a window and two
   glove ports facing the aisle, ducted to a HEPA / carbon filter box beside it with an ochre cartridge cover, so spares are made without an
   open process in the cabin. Machine, power and stock OPEN (G03).
@@ -1793,7 +1807,7 @@ record (`references/modules/<pack>.json`); docs/MODULES.md. Every production ass
   Garden/mess passes by one definition (ring A's builders and checks, names RB*, berth numbers B1-k); every crew member keeps a berth,
   mug and cubby in each ring in the same colour, so a lost ring costs no one their place.
 - `ra1_berths` (RA1.BRT, L4_VISUAL_CANDIDATE, S8b Z3) on sector instance (1, 1): per berth a mattress, a sleep-restraint strap, a
-  pillow, a curtain on a rail across the berth mouth drawn back, a stencilled "A1-k" number, a name tab and a photo card; pillows,
+  pillow, a folded blanket, hand loops, a pocket strip with a book and a tablet, a pleated curtain on a rail across the berth mouth drawn back, a stencilled "A1-k" number, a name tab and a photo card; pillows,
   curtains and tabs in the six crew colours shared with the `ra3_garden` mugs and cubbies; the hygiene cubicle's door skin, pull and
   label. Soft goods stay within 0.14 m of their berth's walls and platform; every pack keeps the aisle, strips, passage and well clear.
 Both candidates were built in parallel on separate branches that touched only their own packs, then merged without conflict.
@@ -2027,6 +2041,18 @@ from `look.runtime_grammar`) apply the same `[production.exterior]` data. Depict
 (DOCKED, primary port), departure (COAST, Y155 baseline), First Ignition (1800 K hot faces at matched exposure, plume not drawn),
 survival (ram face with the wear layer) and return (wear layer). Posed and dressed in memory only; each still is captioned with its
 configuration, look, sun (presentation choice, pointing OPEN) and exposure; `p4_hero.json` records every camera.
+
+## Film sets
+
+The finished spaces double as film sets (issue 60, PROTOTYPE presentation; `film_sets.py`, `[look.film_sets]`): Garden and mess, Workshop and
+medical, Berths, Corridor, Climbing tube and drum, Station and airlock, and the outside. Each set has a wide camera, one across and one along
+the room, defined in its own frame and resolved to the ship; the rooms add one camera with the aft wall and one with the ceiling taken away
+(`cut_m`, where the picture begins), so no dimension changes. The runtime manifest carries them with four light moods (day, night, alarm,
+engines on) for the walk's Set view (`set_view.gd`, F8 or `#interior-sets-<set>`), which hides text and figure and saves 4K pictures: as seen,
+the set without walls and background, or depth. `godot-4 --path godot -- --set-stills=<dir>` writes them all; `tools/room_files.py` cuts one GLB
+per room from the runtime package with ceiling, floor and each wall as a separate group. The Sets page (`web/sets/`, `tools/set_cards.py`) lists
+size and state; the helm and a lookout window are listed as not built. In the walk `interior_look.gd` adds procedural surface detail and contact
+shadows, display only.
 
 ## Hero cameras
 

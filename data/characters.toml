@@ -73,9 +73,9 @@ race = { asian = 0.333, caucasian = 0.333, african = 0.334 }   # PROTOTYPE: MPFB
 skin = "clay"                        # PROTOTYPE until Art Style defines the instructor
 suit = true                          # PROTOTYPE body-close under-suit, replaced by the outfit below; the kit's volumes stay on the proxy
 outfit = "instructor"                # [outfit.instructor]: FUT-003 S004 outfit pass
-eyes = "high-poly/high-poly.mhclo"
-eyebrows = "eyebrow001/eyebrow001.mhclo"
-eyelashes = "eyelashes01/eyelashes01.mhclo"
+eyes = "base-mesh"                   # the base mesh's own eyeballs; brows and lids are painted (build/outfit.py)
+eyebrows = ""
+eyelashes = ""
 unknown = ["name", "culture", "occupation title and employer", "body stack", "face", "hair", "skin", "body proportions", "outfit", "facial setup"]
 
 [human.newcomer]
@@ -89,53 +89,44 @@ race = { asian = 0.333, caucasian = 0.333, african = 0.334 }
 skin = "clay"
 suit = true                          # PROTOTYPE; replaced by the outfit below; the kit pack's volume stays on the proxy
 outfit = "newcomer"                  # [outfit.newcomer]
-eyes = "high-poly/high-poly.mhclo"
-eyebrows = "eyebrow001/eyebrow001.mhclo"
-eyelashes = "eyelashes01/eyelashes01.mhclo"
+eyes = "base-mesh"                   # the base mesh's own eyeballs; brows and lids are painted (build/outfit.py)
+eyebrows = ""
+eyelashes = ""
 unknown = ["fixed character or player-chosen body", "face", "hair", "skin", "body proportions", "issued garment", "facial setup"]
 
-# FUT-003 S004 outfit pass (ART-S004-2026-10-10, 15!A120; Q49 roles, 15!A104; Fashion Y155 / Spacer / Great Union through the local brief
-# docs/SURFACE_BRIEF.md). PROTOTYPE depiction, not Fashion canon: it dresses the role, not a cast person (identity OPEN, Tale WTF-16).
-# Each outfit is material zones painted on the body mesh, with no added geometry, so the in-ship fit, the rig and the content fingerprint are
-# unchanged. Zones apply in order and a later zone wins. A face belongs to its vertices' most common dominant deform bone. Rules:
-# bones (that bone), z = [[bone, offset], [bone, offset]] (between those heights above the floor, from the bones' rest heads), abs_x (|x|
-# range in m), along (fraction from the bone's head to its tail), outer (the limb side away from the body), normal_z_min (faces looking up),
-# bone_prefixes (any bone so named). Zones paint only the suit, not the skin groups, unless over_skin (gloves); skin = true paints the skin
-# back, so bare hands end at a clean cuff.
-# Colours are Blender linear base colours; roughness and metallic as the S004 look's surfaces (data/wayfarer_3d.toml [look]).
+# Crew clothing (docs/CHARACTERS.md "Outfits"; ART-S004-2026-10-10, 15!A120; Q49 roles, 15!A104). PROTOTYPE depiction, not Fashion canon:
+# it dresses the role, not a cast person (identity OPEN, Tale WTF-16). build/outfit.py shapes the garment on a copy of the body and paints
+# it into one texture; the bare body stays unchanged for the EVA suit. One palette for the whole crew: the EVA suit (data/eva_suit.toml
+# [palette]) takes the entries it names from here, so both suits change together. Linear base colours. The face is a neutral stand-in.
+[crew_palette]
+texture_px = 2048
+fabric = [0.47, 0.48, 0.48]
+trim = [0.80, 0.80, 0.77]            # the EVA suit's outer shell
+panel = [0.04, 0.10, 0.32]           # Great Union blue
+joint = [0.045, 0.048, 0.056]
+joint_light = [0.16, 0.17, 0.185]
+accent = [0.92, 0.36, 0.06]          # safety orange
+metal = [0.62, 0.63, 0.64]
+hood = [0.035, 0.060, 0.14]
+skin = [0.42, 0.235, 0.155]
+hair = [0.035, 0.022, 0.016]
+iris = [0.10, 0.055, 0.025]
+
 [outfit.instructor]
-title = "Y155 Great Union flight-safety instructor in Spacer-close test gear (Q49)"
-zones = [
-  { name = "Spacer_Suit", color = [0.035, 0.040, 0.050], roughness = 0.55 },
-  { name = "Spacer_Panel", color = [0.16, 0.17, 0.19], roughness = 0.60, bones = ["upperarm_l", "upperarm_r", "lowerarm_l", "lowerarm_r", "thigh_l", "thigh_r", "calf_l", "calf_r"], outer = true },
-  { name = "GU_Vest", color = [0.020, 0.050, 0.17], roughness = 0.70, bones = ["pelvis", "spine_01", "spine_02", "spine_03", "clavicle_l", "clavicle_r"], z = [["pelvis", 0.07], ["clavicle_l", 0.04]] },
-  { name = "Harness", color = [0.85, 0.32, 0.05], roughness = 0.60, bones = ["pelvis", "spine_01", "spine_02", "spine_03", "clavicle_l", "clavicle_r"], abs_x = [0.07, 0.105], z = [["pelvis", 0.04], ["clavicle_l", 0.03]] },
-  { name = "Harness", color = [0.85, 0.32, 0.05], roughness = 0.60, bones = ["pelvis", "spine_01", "thigh_l", "thigh_r"], z = [["pelvis", 0.0], ["pelvis", 0.045]] },
-  { name = "GU_Shoulder_Board", color = [0.80, 0.82, 0.85], roughness = 0.40, metallic = 0.30, bones = ["clavicle_l", "clavicle_r", "upperarm_l", "upperarm_r", "spine_03"], z = [["clavicle_l", -0.04], ["neck_01", 0.0]], abs_x = [0.09, 0.21], normal_z_min = 0.55 },
-  { name = "Seal_Collar", color = [0.62, 0.64, 0.67], roughness = 0.30, metallic = 0.80, bones = ["neck_01", "spine_03", "clavicle_l", "clavicle_r"], z = [["neck_01", -0.04], ["neck_01", 0.03]] },
-  { name = "Wrist_Unit", color = [0.06, 0.07, 0.08], roughness = 0.25, metallic = 0.20, bones = ["lowerarm_l"], along = [0.66, 0.90] },
-  { name = "Boots", color = [0.09, 0.09, 0.10], roughness = 0.70, bones = ["foot_l", "foot_r", "ball_l", "ball_r", "calf_l", "calf_r"], z = [["Root", 0.0], ["Root", 0.16]] },
-  { name = "Flight_Gloves", color = [0.07, 0.075, 0.085], roughness = 0.60, bone_prefixes = ["hand_", "thumb_", "index_", "middle_", "ring_", "pinky_"], over_skin = true },
-]
+title = "Great Union flight-safety instructor: blue upper body, wrist unit"
+vest = true
+wrist_unit = true
 
 [outfit.newcomer]
-title = "Great Union-issued induction undersuit with a visitor band (Q49)"
-zones = [
-  { name = "Issued_Suit", color = [0.30, 0.32, 0.35], roughness = 0.65 },
-  { name = "Issued_Panel", color = [0.040, 0.070, 0.15], roughness = 0.65, bones = ["upperarm_l", "upperarm_r", "lowerarm_l", "lowerarm_r", "thigh_l", "thigh_r", "calf_l", "calf_r"], outer = true },
-  { name = "Issued_Panel", color = [0.040, 0.070, 0.15], roughness = 0.65, bones = ["pelvis", "spine_01", "spine_02", "spine_03"], abs_x = [0.13, 1.0] },
-  { name = "Harness", color = [0.85, 0.32, 0.05], roughness = 0.60, bones = ["pelvis", "spine_01", "spine_02", "spine_03", "clavicle_l", "clavicle_r"], abs_x = [0.07, 0.105], z = [["pelvis", 0.04], ["clavicle_l", 0.03]] },
-  { name = "Harness", color = [0.85, 0.32, 0.05], roughness = 0.60, bones = ["pelvis", "spine_01", "thigh_l", "thigh_r"], z = [["pelvis", 0.0], ["pelvis", 0.045]] },
-  { name = "Seal_Collar", color = [0.62, 0.64, 0.67], roughness = 0.30, metallic = 0.80, bones = ["neck_01", "spine_03", "clavicle_l", "clavicle_r"], z = [["neck_01", -0.04], ["neck_01", 0.03]] },
-  { name = "Visitor_Band", color = [0.78, 0.62, 0.04], roughness = 0.55, bones = ["upperarm_l"], along = [0.35, 0.60] },
-  { name = "Bare_Hands", skin = true, bone_prefixes = ["hand_", "thumb_", "index_", "middle_", "ring_", "pinky_"] },
-  { name = "Boots", color = [0.09, 0.09, 0.10], roughness = 0.70, bones = ["foot_l", "foot_r", "ball_l", "ball_r", "calf_l", "calf_r"], z = [["Root", 0.0], ["Root", 0.16]] },
-]
+title = "Great Union-issued induction suit: light grey with blue yoke and side panels, white visitor band"
+vest = false
+wrist_unit = false
+band = "trim"
 
 # Shared action library (human_system.ACTIONS builds them from these values; PROTOTYPE motion, not mocap).
 [actions]
 walk_speed_m_s = 1.2
-walk_cadence_steps_min = 108
+walk_cadence_steps_min = 96
 step_height_m = 0.08
 crawl_speed_m_s = 0.35
 # Ship-bound values come from data/wayfarer_3d.toml so the actions fit the ship: the seat height (sector_whitebox.seat_height_m) and the
@@ -145,13 +136,13 @@ climb_rungs_per_s = 1.2
 # physics speed / clip speed and strips the Root's translation (the physics moves the body, never the clip). Reduced gravity lowers
 # the cadence at a given speed; these are display choices, not biomechanical canon (HUMAN FACTORS OPEN, 46 DYN-024).
 run_speed_m_s = 2.4
-run_cadence_steps_min = 150
-run_stance_fraction = 0.38          # < 0.5: both feet off the deck between steps
-run_step_height_m = 0.16
-jump_takeoff_s = 0.27               # crouch and extension before the impulse
-jump_crouch_m = 0.12
-land_s = 0.5
-land_crouch_m = 0.14
+run_cadence_steps_min = 128
+run_stance_fraction = 0.34          # < 0.5: both feet off the deck between steps
+run_step_height_m = 0.20
+jump_takeoff_s = 0.33               # crouch and extension before the impulse
+jump_crouch_m = 0.22
+land_s = 0.6
+land_crouch_m = 0.18
 
 # LOCO-001 interior locomotion (docs/LOCOMOTION.md): the walk's player body in spin gravity. PROTOTYPE biomechanical inputs (HUMAN FACTORS
 # OPEN, 46 DYN-024), chosen for ring A's 0.50 g. The foot force stays the walk's friction-limited contact (crew_body.gd, mu 0.6 x the

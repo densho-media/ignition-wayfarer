@@ -11,7 +11,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT/'tools')]
 import web_play
 
-MARKERS = {'walk': 'WF_GODOT_EXCURSION', 'eva_ops': 'WF_GODOT_EVA_OPS', 'inspection': 'WF_GODOT_INSPECTION', 'worker': 'WF_GODOT_WORKER',
+MARKERS = {'forward_tour': 'WF_GODOT_FORWARD', 'forward_from_a': 'WF_GODOT_FORWARD', 'forward_from_b': 'WF_GODOT_FORWARD', 'lap_a': 'WF_GODOT_LAP', 'lap_b': 'WF_GODOT_LAP',
+           'walk': 'WF_GODOT_EXCURSION', 'eva_ops': 'WF_GODOT_EVA_OPS', 'inspection': 'WF_GODOT_INSPECTION', 'worker': 'WF_GODOT_WORKER',
            'flight': 'WF_GODOT_FLIGHT', 'locomotion': 'WF_GODOT_LOCOMOTION'}
 
 
@@ -61,7 +62,7 @@ class ParallelChecks(unittest.TestCase):
         seen, lock = {}, threading.Lock()
 
         def fake(command, log, root, timeout=None, env=None):
-            name = next(n for n, _, args, *_ in web_play.NATIVE_CHECKS_LONGEST_FIRST if args[-1] in command)
+            name = next(n for n, _, args, *_ in web_play.NATIVE_CHECKS_LONGEST_FIRST if command[-len(args):] == args)
             with lock:
                 seen[name] = env['XDG_DATA_HOME']
             result = 'FAIL' if name in failing else 'PASS'

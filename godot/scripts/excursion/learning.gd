@@ -4,6 +4,7 @@ extends RefCounted
 ## walking away closes it too (every step is optional). The stations, their texts and every number come from the package
 ## (`wf_learning.json`, `src/wayfarer/learning_stations.py`); Godot only finds each station's exported node and follows it as its ring turns.
 
+const POINT_COLOR := Color(0.30, 0.55, 1.0)
 const STEPS := ["WHAT", "WHY", "SHOW ME"]
 
 var doc := {}
@@ -68,8 +69,8 @@ static func _mesh(n: Node) -> MeshInstance3D:
 			return m
 	return null
 
-func welcome() -> String:
-	return str(doc.get("instructor", {}).get("welcome", ""))
+func count_line() -> String:
+	return "Learning points %d of %d, blue dots on ring A" % [done.size(), stations.size()]
 
 ## The station's centre at the index pose, the frame the walking body lives in: a ring's meshes ride its spinning pivot, so the pivot's
 ## current turn is taken out (otherwise the centre runs at rim speed between rendered frames and the open station falls out of reach).

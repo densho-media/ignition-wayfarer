@@ -29,7 +29,7 @@ def text_geometry(c, q):
     right, up = Vector(q['right']).normalized(), Vector(q['up']).normalized(); normal = right.cross(up)
     m = Matrix.Translation(Vector(q['centre']))@Matrix((right, up, normal)).transposed().to_4x4()
     data = bpy.data.curves.new(q['name']+'_Text', 'FONT'); data.body = q['text']; data.align_x = 'CENTER'; data.align_y = 'CENTER'
-    data.size = q['height']; data.extrude = .0008
+    data.size = q['height']; data.extrude = .0008; data.resolution_u = q.get('curve_steps', data.resolution_u)
     tmp = bpy.data.objects.new(data.name, data); c.objects.link(tmp)
     me = bpy.data.meshes.new_from_object(tmp.evaluated_get(bpy.context.evaluated_depsgraph_get()))
     if 'wrap_max_edge_m' in q:     # S9: on a tight cylinder, triangulate and split long edges first, so no chord sags into the surface below

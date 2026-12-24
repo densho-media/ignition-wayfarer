@@ -12,6 +12,7 @@ import json
 from html import escape as esc
 
 import shield_terms
+import spec
 import story_fold
 from wos import SIM_NAME
 
@@ -57,6 +58,7 @@ def build(e, d, out_dir, revision, built, page):
     grains = {r['diameter_um']: r for r in H['grains']['rows']}
     scale = {r['grain']: r for r in H['scale']['rows']}
     tg, mo = H['test_gap'], H['momentum']
+    ship_length_m = spec.load()[0]['ship']['length']['value']
     car = lambda k: scale[grains[k]['grain']]['1 t car at (km/h)']
     P = d.get('production')
 
@@ -68,7 +70,7 @@ def build(e, d, out_dir, revision, built, page):
     steps = f'''<ol class="dp-steps" aria-label="Why dust is the hazard">
 <li><b>A grain of dust.</b> Most grains between the stars are about {grains[0.3]["diameter_um"]:g} µm across, too small to see. {cl("MEASURED")} The ones that
   breach a bare 5 mm wall at cruise start at {grains[56.0]["diameter_um"]:g} µm, finer than a grain of sand. {cl("EXTRAPOLATION")}</li>
-<li><b>At {n(sp["speed_km_s"])} km/s.</b> Wayfarer cruises at 0.016 c. It crosses its own {d["ship"]["overall"]["envelope_m"]:.0f} m length in {sp["crossing_time_us"]["Wayfarer 390 m envelope"]:.0f} µs,
+<li><b>At {n(sp["speed_km_s"])} km/s.</b> Wayfarer cruises at 0.016 c. It crosses its own {ship_length_m:.0f} m length in {ship_length_m / sp["speed_km_s"] * 1e3:.0f} µs,
   and a grain seen 1,000 km ahead arrives {sp["warning_time"]["1,000 km ahead (s)"]:.2f} s later. {cl("THEORY")}</li>
 <li><b>Speed squared.</b> Every kilogram carries {sp["energy_per_kg_J"] / 1e12:.1f} TJ, {sp["tnt_equivalent_per_kg_of_grain"] / 1e6:.2f} t of TNT. A 0.18 mm grain hits like a
   1 t car at {g(car(180.0))} km/h, on a spot microns wide in under a microsecond. {cl("THEORY")}</li>
@@ -119,17 +121,17 @@ def build(e, d, out_dir, revision, built, page):
     cards = [
         ('bow', 'Bow Shield', 'CANDIDATE', f'The 90 m shield at the bow (the Brow) and its stand-off stack lead whenever the ship flies bow first. A disruptor layer 2 m ahead breaks a grain into a '
          f'spreading cloud that the shield face then absorbs. It stops grains to about 7 µg at cruise; larger ones get through (below).',
-         'Stack and mass OPEN (OD-014). Credited by the extrapolated rules only.', 'dws_brow.png', 'Bow Shield from behind, with the Shield Skirt ring'),
+         'Stack and mass OPEN (OD-014). Credited by the extrapolated rules only.', 'dws_brow.webp', 'Bow Shield from behind, with the Shield Skirt ring'),
         ('skirt', 'Shield Skirt', 'CANDIDATE', f'A ring of {len(d["ship"]["skirt"]["segments"])} segments (r {d["ship"]["skirt"]["r"][0]:g}-{d["ship"]["skirt"]["r"][1]:g} m) hung '
          f'{d["ship"]["skirt"]["strut_from_x"] - d["ship"]["skirt"]["x"]:.1f} m behind the Bow Shield rim. Engine first it shadows the back of the shield and the stowed turrets, '
          'so the Stern Shield can stop at the radiator radius.', 'Fixed, not deployable (W1).', None, None),
         ('stern', 'Stern Shield', 'CANDIDATE', f'{len(d["ship"]["stern"]["segments"])} bumper segments on a disc {abs(d["ship"]["stern"]["x"] - d["ship"]["hull"]["aft_x"]):.2f} m behind the '
          f'Crown, with a port for each engine and one for the Lance. It leads whenever the ship brakes. Every part behind it is its own rear wall, so it adds no back plate.',
-         f'{C["panels_t"]:.1f} t of panels on {C["supports_t"]:.1f} t of supports; joints, heating and plume loads OPEN.', 'dws_stern.png', 'Stern Shield and Engine Armour'),
+         f'{C["panels_t"]:.1f} t of panels on {C["supports_t"]:.1f} t of supports; joints, heating and plume loads OPEN.', 'dws_stern.webp', 'Stern Shield and Engine Armour'),
         ('armour', 'Engine Armour', 'CANDIDATE', f'The engine fronts cannot have a stand-off: the space ahead of them is the exhaust. So they carry '
          f'{d["ship"]["armour"]["thickness_m"] * 1000:.1f} mm of replaceable plate on a ring that leaves with each engine, with a lip that closes the gap to the port.'
          + (f' The plate starts at r {P["armour_r_in_m"]:g} m, where its hottest band runs at {P["armour_hottest_K"]:,} K, under the 2,400 K ceiling.' if P else ''),
-         f'{C["armour_t"]:.0f} t, the heaviest layer. The four exhaust bores stay bare.', 'dws_3q_aft.png', 'The stern from three-quarter aft'),
+         f'{C["armour_t"]:.0f} t, the heaviest layer. The four exhaust bores stay bare.', 'dws_3q_aft.webp', 'The stern from three-quarter aft'),
         ('net', 'Strike Net', 'CANDIDATE', f'{tiles} impact tiles on every leading face: they count hits and their size and place, on their own power, with a battery logger. '
          'The principle of the New Horizons dust counter.' + (' On the hot Stern Shield and Engine Armour the tiles are a refractory class (acoustic sensors on the '
          'shaded edge frames, impact-plasma grids), because plastic film melts there.' if P else ''), f'Measures; protects nothing. About {d["budgets"]["power"]["strike_net_W"]:.0f} W. Not an emergency view (W5).', None, None),

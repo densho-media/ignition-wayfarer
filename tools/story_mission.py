@@ -2,7 +2,7 @@
 to rest: acceleration bow first, coast, the engines-off flip, braking engine first, arrival and stow, with the engine-end poses (DPA-2), the
 EYE turrets and the stern Dust Lance (DPA-3) and the dust the ship meets (Science Baseline, dust-impacts rules through DPA-1).
 
-Reads the lab study's `site.py --json` (lab/studies/mission-replay/results/dpa4.json, never runs the model), writes the page and one data
+Reads the lab study's `site.py --json` (lab/studies/mission-replay/results/leg_today.json, never runs the model), writes the page and one data
 file (mission.json); web/engineering/mission.js replays it on a 2-D canvas, interpolating the study's rows and adding nothing to them. No
 model download and no 3D runtime of its own. Nothing here is a production, canon or register change: the page states each standing.
 """
@@ -25,9 +25,6 @@ STAND = {'PHYSICS': ('KNOWN', 'physics'), 'SOURCE': ('RELEASED', 'released value
          'PROPOSED': ('PROPOSED', 'proposed'), 'OPEN': ('OPEN', 'open'), 'ILLUSTRATIVE': ('PROTOTYPE', 'illustrative')}
 
 
-SHIP_TODAY = Path(__file__).resolve().parents[1] / 'lab/studies/first-ignition-d/results/ship.json'
-
-
 def st(key):
     c, w = STAND[key]
     return f'<span class="st st-{c}">{esc(w)}</span>'
@@ -35,6 +32,10 @@ def st(key):
 
 def num(v, p=0):
     return f'{v:,.{p}f}'
+
+
+def peak_g(summary):
+    return max(summary['accelerate']['a_end_g'], summary['brake']['a_end_g'])
 
 
 def cnt(v):
@@ -57,16 +58,19 @@ def film_card(src, fd, stem, poster, title, line):
     if not (mp4.exists() and vtt.exists() and img.exists()):
         return ''
     fd.mkdir(parents=True, exist_ok=True)
-    for f, name in ((mp4, mp4.name), (vtt, vtt.name), (img, f'{stem}.jpg')):
+    small = src / f'{stem}_small.mp4'
+    plays = small if small.exists() else mp4
+    for f, name in ((mp4, mp4.name), (plays, plays.name), (vtt, vtt.name), (img, f'{stem}.jpg')):
         shutil.copyfile(f, fd / name)
-    mb = mp4.stat().st_size / 1e6
+    mb = lambda f: f'{f.stat().st_size / 1e6:.1f} MB'
+    full = f'<a href="film/{mp4.name}">full quality, {mb(mp4)}</a> · ' if plays is small else ''
     return (f'<figure class="mr-film"><video controls preload="none" playsinline poster="film/{stem}.jpg" aria-label="{esc(title)}">'
-            f'<source src="film/{mp4.name}" type="video/mp4"><track kind="captions" src="film/{vtt.name}" srclang="en" label="English" default>'
-            f'</video><figcaption><b>{esc(title)}</b> · {esc(line)} <span class="meta">MP4, {mb:.1f} MB, loads when played · '
+            f'<source src="film/{plays.name}" type="video/mp4"><track kind="captions" src="film/{vtt.name}" srclang="en" label="English" default>'
+            f'</video><figcaption><b>{esc(title)}</b> · {esc(line)} <span class="meta">MP4, {mb(plays)}, loads when played · {full}'
             f'<a href="film/{vtt.name}">captions</a></span></figcaption></figure>')
 
 
-def films(e, out_dir):
+def films(e, d, out_dir):
     src = e['folder'] / 'film' / 'renders'; fd = out_dir / 'film'
     current = film_card(src, fd, *CURRENT_FILM)
     history = ''.join(film_card(src, fd, *f) for f in HISTORICAL_FILMS)
@@ -76,8 +80,8 @@ def films(e, out_dir):
            f'before the reconciled ship: their engine-first shots show the stern without the Stern Shield, Shield Skirt or Engine Armour. Kept as '
            f'evidence of that configuration.</p><div class="mr-films">{history}</div></details>') if history else ''
     return (f'<section id="films"><h2>The leg as a film</h2><p>{st("CANDIDATE")} The current ship, as production builds it, flies the reference leg of this '
-            f'page on the same rows; the film adds no number. The leg was flown on the lighter earlier ship and is not re-flown: the end card says how '
-            f'far the extra mass moves it. {st("ILLUSTRATIVE")} Dust, plume looks and the cyan protective spread are drawn, not simulated; time is compressed.</p>'
+            f'page. Its clock is the earlier flight of a heavier ship ({num(d["earlier"]["drive"]["departure_t"])} t, {num(d["earlier"]["headline"]["trip_days"])} days), '
+            f'so its days and speeds differ a little from the replay above. {st("ILLUSTRATIVE")} Dust, plume looks and the cyan protective spread are drawn, not simulated; time is compressed.</p>'
             f'<div class="mr-films">{current}</div>{old}</section>')
 
 
@@ -90,7 +94,11 @@ def build(e, d, out_dir, revision, built, page):
     sc = {x['id']: x for x in d['scenarios']}
     ref, rat, h, dr = sc['ref']['summary'], sc['rating']['summary'], d['headline'], d['drive']
     S, A = d['sources'], d['assumptions']
-    today_t = json.loads(SHIP_TODAY.read_text())['plant']['departure_t']
+    earlier = d['earlier']
+    wide_extra = ref['brake']['propellant_t'] / sc['narrow']['summary']['brake']['propellant_t'] - 1
+    brake_start_au = ref['r_end_AU'] - ref['brake']['distance_AU']
+    return_t = sc['narrow']['summary']['end_t'] - dr['dry_t']
+    burned_share = ref['dhe3_burned_t'] / ref['propellant_t']
     lab = f'../{e["kind_dir"]}/{e["folder"].name}/'
     buttons = ''.join(f'<button type="button" data-scn="{x["id"]}" aria-pressed="{str(x["id"] == "ref").lower()}"'
                       f'{" class=stress" if x["profile"] != "CAP" else ""} title="{esc(x["line"])}">{esc(x["title"])}</button>' for x in d['scenarios'])
@@ -100,7 +108,7 @@ def build(e, d, out_dir, revision, built, page):
         rows += (f'<tr><th scope="row">{esc(x["title"])}</th><td class="num">{num(s["accelerate"]["days"], 1)} d</td>'
                  f'<td class="num">{num(s["coast"]["days"], 0)} d</td><td class="num">{num(s["brake"]["days"], 1)} d</td>'
                  f'<td class="num">{num(s["trip_days"], 1)} d</td><td class="num">{num(s["distance_AU"], 1)} AU</td>'
-                 f'<td class="num">{num(s["max_thrust_MN"], 2)} MN</td><td class="num">{s["accelerate"]["a_start_g"]:.3f} → {s["max_accel_g"]:.3f} G</td>'
+                 f'<td class="num">{num(s["max_thrust_MN"], 2)} MN</td><td class="num">{s["accelerate"]["a_start_g"]:.3f} → {peak_g(s):.3f} g</td>'
                  f'<td class="num">{num(s["propellant_t"], 0)} t</td><td class="num">{num(s["end_t"], 0)} t</td>'
                  f'<td>{"yes" if s["within_verified_rating"] else "<b>no</b>"}</td></tr>')
     labels = d['exposure_labels']
@@ -111,18 +119,15 @@ def build(e, d, out_dir, revision, built, page):
         dust_rows += f'<tr><th scope="row">{esc(x["title"])}</th>{cells}</tr>'
     dust_head = ''.join(f'<th scope="col">{esc(labels[k])}</th>' for k in d['exposure_keys'])
     energy = (f'{num(ref["jet_energy_EJ"], 0)} EJ of jet energy and {num(ref["fusion_energy_EJ"], 0)} EJ of fusion energy. That equals burning '
-              f'{num(ref["dhe3_burned_t"], 0)} t of deuterium and helium-3 completely, nearly all of the {num(ref["propellant_t"], 0)} t of propellant: at this '
-              f'exhaust speed the jet is almost pure fusion ash')
+              f'{num(ref["dhe3_burned_t"], 0)} t of deuterium and helium-3 completely, {burned_share:.0%} of the {num(ref["propellant_t"], 0)} t of propellant that leaves the engines')
     assumptions = ''.join(f'<tr><td><code>{esc(k)}</code></td><td>{esc(json.dumps(v["value"]) if not isinstance(v["value"], str) else v["value"])}</td>'
                           f'<td>{esc(v["why"])}</td></tr>' for k, v in A.items() if k != 'display_s')
     sources = ''.join(f'<tr><td><code>{esc(k)}</code></td><td>{esc(str(v["value"]))}</td><td>{esc(v["why"])}</td></tr>' for k, v in S.items())
     mb = d['model_base']
-    cmp = d.get('dpa1_comparison', {})
     body = f'''<header><p class="eyebrow">Simulation · mission</p><h1>{SIM_NAME["mission"]}</h1>
 <p class="lead">Wayfarer speeds up bow first, turns end over end with its engines off, and brakes engine first. Fly one leg from rest to 0.016 c
 ({0.016 * 299792.458:,.0f} km/s) and back to rest.</p>
-<p class="meta">The replay flies an earlier, heavier version of the ship: {num(dr["departure_t"])} t at departure instead of today's {today_t:,.0f} t, and without the
- Stern Shield. <a href="#films">The film</a> and <a href="../../viewer/">Explore Ship</a> show today's ship.</p></header>
+<p class="meta">The replay flies today's ship: {num(dr["departure_t"])} t at departure. Its dust counts do not yet include the Stern Shield.</p></header>
 <section class="ign mr" id="mr" aria-label="Mission replay">
   <p class="presets mr-scn" role="group" aria-label="Scenario">{buttons}</p>
   <p class="meta mr-line" id="mr-line"></p>
@@ -143,14 +148,14 @@ def build(e, d, out_dir, revision, built, page):
   <p class="presets mr-opts" role="group" aria-label="Display"><label><input type="checkbox" id="fd"> Draw a fictional idea: the wide plume turns charged
     dust aside (never counted in the numbers)</label></p>
 </section>
-{films(e, out_dir)}
+{films(e, d, out_dir)}
 <section id="numbers"><h2>The leg in numbers</h2>
 <p>{st("PHYSICS")} The rocket equation fixes the propellant: each 0.016 c burn at {dr["ve_m_s"] / 1e6:.2f} Mm/s needs a mass ratio of
 {2.718281828 ** (0.016 * 299792458 / dr["ve_m_s"]):.4f}. That costs {num(ref["accelerate"]["propellant_t"])} t to speed up from {num(dr["departure_t"])} t and
-{num(ref["brake"]["propellant_t"])} t to stop with the wide plume, about 6 % more than the narrow plume needs. {st("SOURCE")} The reference scenarios hold
+{num(ref["brake"]["propellant_t"])} t to stop with the wide plume, {wide_extra:.0%} more than the narrow plume needs. {st("SOURCE")} The reference scenarios hold
 thrust at the verified {num(dr["cap_MN"], 2)} MN, so the engines run at {100 * dr["cap_power_share"]:.0f} % power and the burns take {num(ref["accelerate"]["days"], 1)} and
-{num(ref["brake"]["days"], 1)} days. Acceleration rises from {ref["accelerate"]["a_start_g"]:.3f} G to {ref["max_accel_g"]:.3f} G as propellant is used, never above
-the 0.25 G sizing. The drive's own 0.25 G rating needs {num(rat["max_thrust_MN"], 1)} MN at departure. The structure is verified only to 21.77 MN, so that
+{num(ref["brake"]["days"], 1)} days. Acceleration rises from {ref["accelerate"]["a_start_g"]:.3f} g to {peak_g(ref):.3f} g as propellant is used, never above
+the 0.25 g sizing. The drive's own 0.25 g rating needs {num(rat["max_thrust_MN"], 1)} MN at departure. The structure is verified only to 21.77 MN, so that
 scenario runs only as a labelled comparison.</p>
 <div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Scenario</th><th scope="col">Accelerate</th><th scope="col">Coast</th><th scope="col">Brake</th>
 <th scope="col">Trip</th><th scope="col">Distance</th><th scope="col">Peak thrust</th><th scope="col">Acceleration</th><th scope="col">Propellant</th>
@@ -158,16 +163,15 @@ scenario runs only as a labelled comparison.</p>
 <p class="meta">The flip takes {num(ref["flip_s"])} s with the engines off (a candidate timing, not verified attitude performance).
 The table shows propellant closing for one modeled leg, not that the ship survives it. The reference leg ends at {num(ref["r_end_AU"], 1)} AU, and its ship clock runs
 {num(ref["ship_clock_behind_min"], 0)} min behind the departure frame (special relativity at 0.016 c). The leg uses {energy}. Propellant left: {num(ref["propellant_left_t"])} t
-above the dry mass. That is a single-leg figure, not a reserve.</p>
-<details><summary>Compared with DPA-1</summary><p>{esc(cmp.get("note", ""))} DPA-1 had {num(cmp.get("accelerate_days", 0), 1)} and
-{num(cmp.get("brake_days_wide", 0), 1)} days. DPA-3 sized the turret arm at the braking start ({cmp.get("brake_start_g_wide", 0):.3f} g); at the verified rating it is
-{ref["brake"]["a_start_g"]:.3f} G, so those loads are bounding.</p></details></section>
+above the dry mass. The same trip home needs {num(return_t)} t of that with the narrow plume, so the wide plume uses up fuel the way back would need.</p>
+<p class="meta">An earlier flight of this leg with a heavier ship ({num(earlier["drive"]["departure_t"])} t) took {num(earlier["headline"]["trip_days"], 1)} days.</p>
+</section>
 <section id="dust"><h2>Dust met on the way</h2>
 <p>{st("PHYSICS")} Expected numbers of grains that would breach each face, from the dust-impacts environment through the DPA-1 faces: bare 5 mm faces, the Bow Shield behind
 its 2 m stand-off, and no credit for any field or plume. The design rule is {d["target_events"]:g} per mission. The small figures give the LOW to HIGH dust bracket.</p>
 <div class="scroll" tabindex="0"><table class="mr-dust"><thead><tr><th scope="col">Scenario (NOMINAL dust)</th>{dust_head}</tr></thead><tbody>{dust_rows}</tbody></table></div>
-<ul><li>{st("PHYSICS")} Braking lasts longer at the verified rating, so the engine fronts and stern disc take about twice DPA-1's counts:
-{cnt(ref["exposure"]["engine_fronts"])} and {cnt(ref["exposure"]["stern_disc"])} on the reference leg, braking far out at about 270–324 AU.
+<ul><li>{st("PHYSICS")} Braking engine first, the engine fronts and the stern disc lead into the dust:
+{cnt(ref["exposure"]["engine_fronts"])} and {cnt(ref["exposure"]["stern_disc"])} on the reference leg, braking far out at {num(brake_start_au)}–{num(ref['r_end_AU'])} AU.
 Braking inbound through the Kuiper belt raises that to {cnt(sc["inbound"]["summary"]["exposure"]["engine_fronts"])} and {cnt(sc["inbound"]["summary"]["exposure"]["stern_disc"])}.
 The shortest leg stops inside the belt: {cnt(sc["short"]["summary"]["exposure"]["engine_fronts"])} and {cnt(sc["short"]["summary"]["exposure"]["stern_disc"])}.</li>
 <li>{st("OPEN")} The bow-first Bow Shield count ({cnt(ref["exposure"]["brow"])}) is the existing gap of the dust-impacts study: grains above about 7 µg defeat the 2 m stand-off. It stays open; this replay does not change it
@@ -182,8 +186,8 @@ have to remove most of these grains, not just vaporise them. The display option 
 <li>{st("ILLUSTRATIVE")} The particles in the replay are illustrative. Their density follows the model's breach rate at the ship's current distance on a log scale,
 and they show direction and speed, not individual grains. No impact is simulated.</li></ul></section>
 <section id="standing"><h2>What this is, and what it is not</h2>
-<ul><li><b>A single-leg demonstration.</b> It is not the four-burn full return: the released compromise reaches {dr["four_burn_v_c"]:.4f} c with no emergency reserve, and this
-replay does not change that. It does not claim reserves or qualification.</li>
+<ul><li><b>A single-leg demonstration.</b> It is not the full return. Four burns to {dr["four_burn_v_c"]:.3f} c empty the tanks completely, with nothing left for an emergency, and
+this replay does not change that.</li>
 <li><b>Frame of reference.</b> {esc(A["frame"]["why"])}. The Sun's gravity (escape speed 42 km/s at 1 AU) and Earth's 30 km/s orbit change the cruise speed by under 1 %
 and are left out. The path is radial; the end point at {num(A["reference_end_au"]["value"], 0)} AU is a comparison distance, not a destination.</li>
 <li><b>Three directions.</b> The body axis points to the bow. Thrust on the ship always points along it. The velocity, and the incoming dust with it, points along the
@@ -200,7 +204,8 @@ ones those studies set, and the replay checks every interlock on every row. The 
 <section id="export"><h2>Timeline export</h2>
 <p>The same clock drives both films (DPA-5 and #59). Its export holds the reference scenario's protection state on the display clock, four keyframes per display
 second, with the knots that map display seconds to mission time: <a href="{REPO}lab/studies/mission-replay/results/dpa4_film.json" rel="noopener">dpa4_film.json</a>.
-The data on this page come from <a href="{REPO}lab/studies/mission-replay/results/dpa4.json" rel="noopener">dpa4.json</a> (inputs {esc(d["inputs_hash"])}; Fiji ledger
+The films keep the clock of the earlier flight (<a href="{REPO}lab/studies/mission-replay/results/dpa4.json" rel="noopener">dpa4.json</a>).
+The data on this page come from <a href="{REPO}lab/studies/mission-replay/results/leg_today.json" rel="noopener">leg_today.json</a> (inputs {esc(d["inputs_hash"])}; Fiji ledger
 {esc(mb["fiji_crown_json"])}, DPA-1 {esc(mb["dpa1"])}, DPA-2 {esc(mb["dpa2"])}, DPA-3 {esc(mb["dpa3"])}).</p></section>'''
     body = story_fold.records(body, keep=('The film', 'The films'), basis=('Timeline export', 'What this is, and what it is not'), rename={'Timeline export': 'Source and basis: the data behind the replay'})
     (out_dir / 'index.html').write_text(page(SIM_NAME['mission'], 'Replay one 0.016 c leg of Wayfarer from rest to rest: acceleration bow first, '

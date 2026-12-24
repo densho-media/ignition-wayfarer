@@ -31,6 +31,7 @@ var log: Array = []
 var axis_point := Vector3.ZERO      # the ring's spin axis (ring frame): the deck's local up points at it
 var axis_dir := Vector3.RIGHT
 var _r0 := 0.0
+var ground: Node3D = null           # the node whose space the deck rests in: standing feet stay put there
 
 func _init(a: WfCrewBody, r: WfCharacterRig, params: Dictionary) -> void:
 	actor = a
@@ -129,6 +130,7 @@ func animate(dt := 1.0 / 60.0) -> void:
 		return
 	var v := floor_speed()
 	_lean_step(dt)
+	rig.stand_on(ground if state in [S.GROUND, S.LAND] else null, v < rig.STANDING_SPEED_M_S)
 	match state:
 		S.TAKEOFF:
 			_play("jump", 1.0, 0.08)
@@ -139,11 +141,8 @@ func animate(dt := 1.0 / 60.0) -> void:
 		_:
 			var fwd_v := actor.linear_velocity.dot(heading)
 			if rig.tree != null:
-				if v < 0.08 and absf(turn_now) > deg_to_rad(25.0):
-					_play("step", 1.0, 0.2)
-				else:
-					rig.gait(v, backpedal and fwd_v < 0.0, dt, num("walk_run_from_m_s", 1.3), num("walk_run_to_m_s", 1.9))
-					clip = rig.current
+				rig.gait(v, backpedal and fwd_v < 0.0, dt, num("walk_run_from_m_s", 1.3), num("walk_run_to_m_s", 1.9))
+				clip = rig.current
 				return
 			if v < 0.08:
 				if absf(turn_now) > deg_to_rad(25.0):

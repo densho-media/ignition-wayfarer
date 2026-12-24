@@ -16,6 +16,8 @@ var font_size := 15
 const EDGE_PX := 16.0
 const PAGE_BUTTONS_PX := 48.0              # the page's Exit link and the Controls button stand in the bottom left corner
 const MESSAGE_SHOWN_S := 14.0
+const GAS_WARNINGS := {"LOW PROPELLANT": "Your nitrogen is only just enough for the way home. Fly back to the hatch now.",
+	"EMERGENCY ONLY": "Only the emergency nitrogen is left.", "MANEUVERING UNAVAILABLE": "No nitrogen left to fly with."}
 
 func setup(o) -> void:
 	ops = o
@@ -87,7 +89,7 @@ func refresh() -> void:
 		return
 	card.text = WfKeyText.rich(_card())
 	mid.text = WfKeyText.rich("\n".join(_warnings() + _recent_messages(3 if shows_details else 2)))
-	keys.text = WfKeyText.rich(_keys() if shows_details else _main_keys(), "now")
+	keys.text = WfKeyText.rich(_keys() if shows_details else _main_keys())
 	top.visible = shows_details
 	right.visible = shows_details or not ops.drone_parked
 	if shows_details:
@@ -164,12 +166,12 @@ func _warnings() -> Array:
 		var h: Dictionary = ops.hazard_now[k]
 		if not h.is_empty():
 			w.append("! %s %s: %s (%.1f m)" % ["INSIDE" if h["inside"] else "NEAR", "ASTRONAUT" if k == "suit" else "DRONE", h["label"], maxf(0.0, h["distance"])])
-	if ops.suit_status() != "NOMINAL":
-		w.append("! ASTRONAUT NITROGEN: " + ops.suit_status())
-	if not ops.docked and ops.drone_gas.fraction() < float(ops.pkg["rules"]["low_fraction"]):
-		w.append("! DRONE NITROGEN LOW (%.0f %%)" % (ops.drone_gas.fraction() * 100.0))
+	if GAS_WARNINGS.has(ops.suit_status()):
+		w.append("! " + GAS_WARNINGS[ops.suit_status()])
+	if ops.drone_gas_low():
+		w.append("! The drone's nitrogen is only just enough for its way back.")
 	if ops.suit.gas_short:
-		w.append("! THRUSTERS STARVED: no gas in the feed")
+		w.append("! Your thrusters have no nitrogen left.")
 	return w
 
 func _recent_messages(at_most: int) -> Array:
@@ -293,13 +295,13 @@ func _keys() -> String:
 	else:
 		t += "%s drone mode · %s arms · %s gripper · %s seat/inspect · %s dock/undock · %s position hold" % [k.call("evaops.autopilot"),
 			k.call("evaops.arms"), k.call("evaops.gripper"), k.call("evaops.interact"), k.call("evaops.dock"), k.call("evaops.pos_hold")]
-	t += "\n%s drift/burn · %s operational/training · %s First Flight / free · %s TRAINING RESET · %s checkpoint · %s valve fault · %s back to the walk · right mouse: look" % [
+	t += "\n%s drift/burn · %s strict/training rules · %s First Flight / free · %s refill and start again · %s checkpoint · %s valve fault · %s back to the walk · right mouse: look" % [
 		k.call("evaops.frame"), k.call("evaops.training"), k.call("evaops.scenario"), k.call("evaops.reset"), k.call("evaops.checkpoint"),
 		k.call("evaops.fault"), k.call("evaops.exit")]
 	if ops.backpack.worn:
-		return t.split("\n")[0] + "\n%s fly to the next stop · %s next stop · %s map · %s speed · %s time · %s pointer · %s put the backpack back (station)" % [
+		return t.split("\n")[0] + "\n%s fly to the next stop · %s next stop · %s map · %s speed · %s fast/normal time · %s pointer · %s put the backpack back (station)" % [
 			k.call("evaops.go"), k.call("evaops.next"), k.call("evaops.map"), k.call("evaops.speed"), k.call("evaops.fast"), k.call("evaops.guide"),
-			k.call("evaops.backpack")] + "\n%s grab · %s attitude hold · %s position hold · %s TRAINING RESET · %s back to the walk · right mouse: look" % [
+			k.call("evaops.backpack")] + "\n%s grab · %s attitude hold · %s position hold · %s refill and start again · %s back to the walk · right mouse: look" % [
 			k.call("evaops.grab"), k.call("evaops.att_hold"), k.call("evaops.pos_hold"), k.call("evaops.reset"), k.call("evaops.exit")] \
 			+ " · %s fewer readings" % k.call("evaops.details")
 	return t + " · %s ship map · %s flight backpack · %s fewer readings" % [k.call("evaops.map"), k.call("evaops.backpack"), k.call("evaops.details")]

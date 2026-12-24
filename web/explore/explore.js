@@ -1,12 +1,12 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { applyHeroLook, HERO_SKY } from '../viewer/hero-look.js';
 import { MeshoptDecoder } from './vendor/meshopt_decoder.module.js';
 import { patchShield } from '../viewer/shield.js';
 import { batchStaticMeshes } from './batch.js';
 
-const THREE_QUARTER_DIRECTION = new THREE.Vector3(0.75, 0.45, 0.85).normalize();
+const OPENING_DIRECTION = new THREE.Vector3(0.95, 0.2, 0.5).normalize();
 const PORTRAIT_ELEVATION_RAD = THREE.MathUtils.degToRad(40);
 const PORTRAIT_AZIMUTHS_RAD = [20, 25, 30, 35, 40, 45, 50].map(THREE.MathUtils.degToRad);
 const BATCH_CELL_M = 40;
@@ -70,18 +70,9 @@ try {
 
 if (renderer) {
   renderer.setPixelRatio(Math.min(devicePixelRatio, MAX_PIXEL_RATIO));
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x07090c);
-  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
-  scene.environmentIntensity = 0.35;
-  scene.add(new THREE.HemisphereLight(0xb8c4d0, 0x1a1d22, 0.9));
-  const sun = new THREE.DirectionalLight(0xfff4e6, 2.2);
-  sun.position.set(0.6, 0.8, 0.5);
-  const fill = new THREE.DirectionalLight(0x8aa4c0, 0.5);
-  fill.position.set(-0.7, -0.3, -0.6);
-  scene.add(sun, fill);
+  scene.background = new THREE.Color(0x000000);
 
   const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 10000);
   const controls = new OrbitControls(camera, canvas);
@@ -135,7 +126,7 @@ if (renderer) {
   }
 
   function closestFraming(centre) {
-    const candidates = camera.aspect < 1 ? [THREE_QUARTER_DIRECTION, ...portraitDirections()] : [THREE_QUARTER_DIRECTION];
+    const candidates = camera.aspect < 1 ? [OPENING_DIRECTION, ...portraitDirections()] : [OPENING_DIRECTION];
     const angles = viewHalfAngles(...visibleFractions());
     return candidates.map((direction) => ({ direction, distance: framingDistance(shipBox, direction, centre, angles) }))
       .reduce((best, next) => (next.distance < best.distance ? next : best));
@@ -331,7 +322,9 @@ if (renderer) {
     const drawn = pickables.map((mesh) => mesh.material);
     pickables.forEach((mesh) => { mesh.material = pickMaterial(mesh.userData.part); });
     const background = scene.background;
+    const sky = scene.getObjectByName(HERO_SKY);
     scene.background = null;
+    if (sky) sky.visible = false;
     renderer.setRenderTarget(pickTarget);
     renderer.setClearColor(0x000000, 1);
     renderer.clear();
@@ -339,6 +332,7 @@ if (renderer) {
     renderer.readRenderTargetPixels(pickTarget, 0, 0, 1, 1, pickPixel);
     renderer.setRenderTarget(null);
     scene.background = background;
+    if (sky) sky.visible = true;
     pickables.forEach((mesh, i) => { mesh.material = drawn[i]; });
     if (view) camera.setViewOffset(view.fullWidth, view.fullHeight, view.offsetX, view.offsetY, view.width, view.height);
     else camera.clearViewOffset();
@@ -599,6 +593,7 @@ if (renderer) {
       if (!response.ok) throw new Error(`build.json: HTTP ${response.status}`);
       return response.json();
     });
+    applyHeroLook(THREE, renderer, scene, build.hero);
     describeCosts(build);
     const partsData = fetch(build.parts_file).then((response) => (response.ok ? response.json() : null)).catch(() => null);
     const shieldGlsl = build.shield_file && fetch(build.shield_file).then((response) => (response.ok ? response.text() : null)).catch(() => null);

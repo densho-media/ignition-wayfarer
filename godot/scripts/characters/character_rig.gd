@@ -27,6 +27,16 @@ var phase := 0.0                  # 0..1 of the gait cycle; 0 = the right heel s
 var gait_w := 0.0                 # walk 0 .. run 1
 var move_w := 0.0                 # idle 0 .. moving 1
 const ACT_FADE := 0.2
+const STANDING_SPEED_M_S := 0.12
+const FIRST_STEP_PHASE := 0.08    # the walk cycle where the left foot leaves the floor
+const HELD_CLIPS := ["climb", "pull"]    # hands on a rail: the distance travelled sets the pose, so a closed hand keeps its hold
+var motion: WfBodyMotion = null
+var once := ""                    # a one-shot weightless clip still playing (push, catch)
+var _once_left := 0.0
+var _standing := true
+var _was := ""
+var _linear_was := Vector3.ZERO
+var _angular_was := Vector3.ZERO
 
 ## path: res:// GLB; record: the character's entry of characters.json (its "actions" give the loop flags).
 func setup(path: String, record: Dictionary) -> bool:
@@ -36,6 +46,11 @@ func setup(path: String, record: Dictionary) -> bool:
 		missing = path
 		return false
 	add_child(model)
+	for skeleton in model.find_children("*", "Skeleton3D", true, false):
+		motion = WfBodyMotion.new()
+		motion.name = "BodyMotion"
+		skeleton.add_child(motion)
+		break
 	anim = model.find_child("AnimationPlayer", true, false) as AnimationPlayer
 	if anim == null:
 		missing = path + " (no AnimationPlayer)"
@@ -47,7 +62,7 @@ func setup(path: String, record: Dictionary) -> bool:
 			var a: Animation = lib.get_animation(n).duplicate(true)
 			var info: Dictionary = acts.get(n, {})
 			a.loop_mode = Animation.LOOP_LINEAR if info.get("loop", false) else Animation.LOOP_NONE
-			clip_speed[n] = _strip_root(a)
+			clip_speed[n] = maxf(_strip_root(a), float(info.get("speed_m_s", 0.0)) if n in HELD_CLIPS else 0.0)
 			lib.add_animation(n, a)
 	ok = true
 	return true
@@ -121,7 +136,7 @@ func enable_gait() -> bool:
 		tr.set_input_name(i + 1, c)
 		tr.set_input_reset(i + 1, true)
 		add_anim.call("a_" + c, c)
-		bt.add_node("ts_" + c, AnimationNodeTimeScale.new())
+		bt.add_node("ts_" + c, AnimationNodeTimeSeek.new() if c in HELD_CLIPS else AnimationNodeTimeScale.new())
 		bt.connect_node("ts_" + c, 0, "a_" + c)
 	bt.add_node("act", tr)
 	bt.connect_node("act", 0, "move")
@@ -147,6 +162,11 @@ func gait(v: float, back: bool, dt: float, run_from: float, run_to: float) -> vo
 	var lr := length("run")
 	gait_w = 0.0 if back else smoothstep(run_from, run_to, v)
 	move_w = smoothstep(0.03, 0.35, v)
+	if v < STANDING_SPEED_M_S:
+		_standing = true
+	elif _standing:
+		_standing = false
+		phase = FIRST_STEP_PHASE
 	var stride := lerpf(float(clip_speed.get("walk", 1.0)) * lw, float(clip_speed.get("run", 2.4)) * lr, gait_w)
 	phase = fposmod(phase + (-1.0 if back else 1.0) * v * dt / maxf(stride, 0.05), 1.0)
 	tree.set("parameters/walk_seek/seek_request", phase * lw)
@@ -174,7 +194,8 @@ func play(clip: String, rate := 1.0, blend := 0.2) -> void:
 	if tree != null:
 		if clip in ["walk", "run", "idle"]:
 			return                     # the gait tree plays these (gait())
-		tree.set("parameters/ts_%s/scale" % clip, maxf(absf(rate), 0.05) * signf(rate) if rate != 0.0 else 0.05)
+		if not clip in HELD_CLIPS:
+			tree.set("parameters/ts_%s/scale" % clip, maxf(absf(rate), 0.05) * signf(rate) if rate != 0.0 else 0.05)
 		_act(clip)
 		current = clip
 		reversed = rate < 0.0
@@ -188,6 +209,54 @@ func play(clip: String, rate := 1.0, blend := 0.2) -> void:
 		current = clip
 		reversed = back
 	anim.speed_scale = maxf(absf(rate), 0.05)
+
+## Turn the head and chest toward a world direction (zero: back to the clip).
+func look_toward(direction: Vector3) -> void:
+	if motion != null:
+		motion.look_direction = direction
+
+## Standing on `on` (the node whose space the floor rests in): `still` keeps the feet where they are and lets them step after the body.
+func stand_on(on: Node3D, still: bool) -> void:
+	if motion != null:
+		motion.ground = on
+		motion.hold_feet = still
+
+## A free body's velocities (world axes) this rendered frame: loose arms and legs trail behind their change.
+func trail_behind(linear_velocity: Vector3, angular_velocity: Vector3, dt: float) -> void:
+	if motion == null or dt <= 0.0:
+		return
+	var k := 1.0 - exp(-dt / 0.12)
+	motion.linear_acceleration = motion.linear_acceleration.lerp((linear_velocity - _linear_was) / dt, k)
+	motion.angular_acceleration = motion.angular_acceleration.lerp((angular_velocity - _angular_was) / dt, k)
+	_linear_was = linear_velocity
+	_angular_was = angular_velocity
+
+## The weightless body for one rendered frame: `state` is tuck, climb, pull, glide or drift; starting to glide pushes off first, ending it
+## catches the hold first. `travel` (m, along the head) is where the hands are on their rail: for climb the height of the soles above a rung.
+func weightless(state: String, travel: float, dt: float) -> void:
+	stand_on(null, false)
+	_once_left -= dt
+	if state != _was:
+		if state == "glide":
+			_play_once("push")
+		elif _was == "glide" and state != "tuck":
+			_play_once("catch")
+		else:
+			once = ""
+		_was = state
+	if once != "" and _once_left > 0.0:
+		return
+	once = ""
+	play(state, 1.0, 0.35)
+	if tree != null and state in HELD_CLIPS:
+		var cycle_m := float(clip_speed.get(state, 0.0)) * length(state)
+		tree.set("parameters/ts_%s/seek_request" % state, fposmod(travel / maxf(cycle_m, 0.05), 1.0) * length(state))
+
+func _play_once(clip: String) -> void:
+	if has(clip):
+		once = clip
+		_once_left = length(clip) - ACT_FADE
+		play(clip, 1.0, ACT_FADE)
 
 ## The rate that makes a travel clip match a physics speed (1 for an in-place clip).
 func rate_for(clip: String, speed_m_s: float) -> float:

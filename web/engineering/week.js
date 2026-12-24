@@ -16,7 +16,7 @@ async function boot() {
   if (!$('#wk')) return;
   D = init(await (await fetch(DATA)).json()); W = initWeek(D.week);
   const g = $('#wk-g'), out = $('#wk-g-out');
-  g.addEventListener('input', () => { out.textContent = `${(+g.value).toFixed(2)} G`; reset(); });
+  g.addEventListener('input', () => { out.textContent = `${(+g.value).toFixed(2)} g`; reset(); });
   $('#wk-body').addEventListener('change', reset);
   $('#wk-play').addEventListener('click', () => (raf ? pause() : play()));
   $('#wk-skip').addEventListener('click', () => { if (!wk || wk.done) reset(); while (!wk.done) push(advance(wk)); pause(); show(); });
@@ -46,7 +46,7 @@ function show() {
   const r = wk.last, day = Math.min(wk.days, wk.d + 1);
   $('#wk-now').innerHTML = r ? `<p><b>Day ${day} of ${wk.days}, ${String(Math.floor(r.hour)).padStart(2, '0')}:00</b> · ${BLOCK_ICON[r.block] || r.block}${wk.conscious ? '' : ' · <b class="bad">unconscious, laid flat</b>'}</p>
     <p class="meta">Capability ${Math.round(100 * r.capability)} % · oxygen ${r.sat.toFixed(0)} % · pulse ${Math.round(r.hr)}/min · arms ${Math.round(100 * r.motor)} % · strain ${Math.round(100 * r.worst)} %${r.worst_channel ? ` (${SYS[r.worst_channel]})` : ''}</p>`
-    : `<p class="meta">${W.bodies[wk.body].label} at ${wk.g.toFixed(2)} G for ${wk.days} days. Press play, or skip to the verdict.</p>`;
+    : `<p class="meta">${W.bodies[wk.body].label} at ${wk.g.toFixed(2)} g for ${wk.days} days. Press play, or skip to the verdict.</p>`;
   const v = wk.done ? wk : null, rows = wk.rows, okDays = rows.filter(x => x.operational).length;
   const steps = [['Survives', v ? v.survives : wk.alive, v ? '' : 'so far'],
     ['Stays conscious', v ? v.conscious : wk.conscious, wk.loc ? `lost on day ${wk.loc.day} during ${BLOCK_ICON[wk.loc.block].toLowerCase()} (${SYS[wk.loc.cause] || 'brain'})` : ''],

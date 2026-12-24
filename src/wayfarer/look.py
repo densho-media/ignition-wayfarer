@@ -35,7 +35,7 @@ def lights(s):
     L = s['look']['lights']; out = {}
     for name, cls in L['emitters'].items():
         c = L[cls]
-        out[name] = dict(cls=cls, kelvin=c['kelvin'], color=kelvin_rgb(c['kelvin']), strength=c['strength'], energy=c['energy'],
+        out[name] = dict(cls=cls, kelvin=c['kelvin'], color=tuple(c.get('color') or kelvin_rgb(c['kelvin'])), strength=c['strength'], energy=c['energy'],
                          range_m=c['range_m'], offset_m=L['offset_m'])
     return out
 
@@ -74,6 +74,31 @@ def runtime_exterior(s, hot_state):
                 hot_face=x['hot_face'], hot_color=e['color'], hot_energy=e['strength'], hot_thermal_state=hot_state, kelvin=e['kelvin'],
                 emissivity=e['emissivity'], sunlit_ratio=e['sunlit_ratio'], display_emitters=x['display_emitters'],
                 hidden_prefixes=x['hidden_prefixes'], hidden_kinds=x['hidden_kinds'])
+
+
+def unit(v):
+    n = math.sqrt(sum(x*x for x in v))
+    return [x/n for x in v]
+
+
+def runtime_hero(s):
+    """The hero light ([look.hero]) for the runtime and the web pages: directions toward the light in runtime axes (x, z, -y), linear colours."""
+    h = s['look']['hero']
+    runtime = lambda v: [v[0], v[2], -v[1]]
+    return dict(status='PROTOTYPE', tone_mapping='AgX', exposure=h['exposure'],
+                sun_runtime=runtime(unit(h['sun_direction'])), sun_color=kelvin_rgb(h['sun_kelvin']), sun_energy=h['sun_energy'],
+                fill_runtime=runtime(unit(h['fill_direction'])), fill_color=h['fill_color'], fill_energy=h['fill_energy'],
+                sky_energy=h['sky_energy'], background=h['background'], star_cells=h['star_cells'], star_radius_rad=h['star_radius_rad'],
+                star_energy=h['star_energy'], display_kinds=s['look']['exterior']['hidden_kinds'])
+
+
+def hero_finish(s, material_name):
+    """[r, g, b, roughness, metallic] of an exterior material in the hero look, or None where the material keeps its own finish."""
+    import production_detail
+    if material_name.startswith(tuple(s['look']['hero']['own_finish'])):
+        return None
+    family = production_detail.ship_family(s, material_name)
+    return s['production']['exterior']['families'][family][:5] if family else None
 
 
 def runtime_grammar(s):

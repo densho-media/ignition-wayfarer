@@ -14,9 +14,10 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { applyHeroLook, HERO_SKY } from './hero-look.js';
 import * as A from './appearance.js';
 import { patchShield } from './shield.js';
+import { volumePlume } from './plume.js';
 
 const canvas = document.getElementById('view');
 const status = document.getElementById('status');
@@ -34,6 +35,13 @@ const fuelPanel = document.getElementById('fuel');
 const fuelToggle = document.getElementById('fuel-toggle');
 const legend = document.getElementById('legend');
 const focusBar = document.getElementById('focusbar');
+const sizeToggle = document.getElementById('size-toggle');
+const sizeBox = document.getElementById('size');
+const cutToggle = document.getElementById('cut-toggle');
+const runningChip = document.getElementById('running');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const captionHolder = document.getElementById('captions');
+const phoneLayout = matchMedia('(max-width: 640px)');
 
 let renderer;
 try {
@@ -45,25 +53,13 @@ try {
   throw err;
 }
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.0;
 // Transparent order: by renderOrder (holograms, then ghosts, then outlines); ghosts and holograms nearest first, so the one ghost layer
 // and the capped hologram layers a pixel keeps are the front ones; every other transparent surface back to front as three.js does.
 renderer.setTransparentSort((a, b) => a.groupOrder - b.groupOrder || a.renderOrder - b.renderOrder
   || (a.material.userData.nearFirst && b.material.userData.nearFirst ? a.z - b.z : b.z - a.z) || a.id - b.id);
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x07090c);
-const pmrem = new THREE.PMREMGenerator(renderer);
-scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-scene.environmentIntensity = 0.35;
-scene.add(new THREE.HemisphereLight(0xb8c4d0, 0x1a1d22, 0.9));
-const sun = new THREE.DirectionalLight(0xfff4e6, 2.2);
-sun.position.set(0.6, 0.8, 0.5);
-scene.add(sun);
-const fill = new THREE.DirectionalLight(0x8aa4c0, 0.5);
-fill.position.set(-0.7, -0.3, -0.6);
-scene.add(fill);
+scene.background = new THREE.Color(0x000000);
 
 const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 10000);
 const controls = new OrbitControls(camera, canvas);
@@ -96,8 +92,10 @@ const state = A.initialState();
 let selected = null;                 // the selected record (picked part)
 let scope = 'node';                  // what the pick box's actions apply to: node | group | assembly | subsystem
 let cameraHash = 'view=threequarter';
+let size = null, scaleModel = null;      // the size comparison while it is shown: { view, comparison }
+let cut = null, cutModel = null;         // the cut-away while it is open
 const highlight = new THREE.MeshStandardMaterial({ color: 0x4fb3ff, emissive: 0x0d4a80, roughness: 0.5, metalness: 0.1 });
-const BACKGROUND = { standard: 0x07090c, subsystem: 0x020407, engine: 0x01060a, hybrid: 0x04070b };
+const BACKGROUND = { standard: 0x000000, subsystem: 0x020407, engine: 0x01060a, hybrid: 0x04070b };
 
 // ---- materials ---------------------------------------------------------------------------------------------------------------------
 // HOLOGRAM, subsystem tint: the Godot M5 shader (m5_holo.gd): tint * energy * (0.3 + 1.7 rim^2) * scan, additive, depth never written.
@@ -202,7 +200,7 @@ function classOf(node) {
 // The material of one mesh for its node's resolved state.
 function materialFor(r, res, mesh) {
   const picked = selected === r && !state.focus;      // a plain selection (no focus): the WEB-001/003 highlight
-  if (res.state === 'SOLID') return picked && state.style !== 'hybrid' ? highlight : mesh.userData.material;
+  if (res.state === 'SOLID') return picked && state.style !== 'hybrid' ? highlight : cut ? cut.material(r, mesh.userData.material) : mesh.userData.material;
   if (res.state === 'GHOST') return ghostMaterial(state.style === 'engine' ? holo.engine_color : GHOST_TINT);
   const role = picked ? 'picked' : state.focus || res.why.endsWith('override') ? 'subject' : 'overview';
   if (res.tint === 'engine') return holoMaterial(picked ? [0.85, 0.95, 1.0] : holo.engine_color, true, role);
@@ -243,14 +241,16 @@ function setOutline() {
 
 // ---- the resolver applied to the scene ---------------------------------------------------------------------------------------------
 let appliedStyle = 'standard';         // the style the scene shows now (state.style changes before the colours arrive)
+const isDisplayOnly = (r) => !!buildInfo?.hero?.display_kinds.includes(labels[r.id]?.[1]) && selected !== r;
+const cutAwayLook = (r, res) => cut?.isAhead(r) && res.why === 'style' ? { state: 'GHOST', tint: 'ghost', why: 'cut-away' } : res;
 function applyAppearance() {
   if (!model) return;
   appliedStyle = state.style;
   for (const r of records) {
-    const res = r.res = A.resolve(state, r, A.inFocus(state, r));
+    const res = r.res = cutAwayLook(r, A.resolve(state, r, A.inFocus(state, r)));
     const hidden = res.state === 'HIDDEN';
     for (const mesh of r.meshes) {
-      mesh.visible = mesh.userData.visible && !hidden;
+      mesh.visible = mesh.userData.visible && !hidden && !(state.style === 'standard' && !state.focus && isDisplayOnly(r));
       if (hidden) continue;
       mesh.material = materialFor(r, res, mesh);
       mesh.renderOrder = res.state === 'GHOST' ? 2 : res.state === 'HOLOGRAM' ? 1 : 0;
@@ -260,6 +260,8 @@ function applyAppearance() {
   updateGhosts();
   setOutline();
   scene.background.set(BACKGROUND[state.style]);
+  const sky = scene.getObjectByName(HERO_SKY);
+  if (sky) sky.visible = state.style === 'standard';
   syncControls();
   writeHash();
 }
@@ -342,9 +344,16 @@ const STYLE_NOTES = {
   hybrid: 'Click a part: it stays solid, the rest turns transparent.',
 };
 
+const CUT_NOTE = 'Both rings opened, everything ahead of them faint. Press a room to go closer.';
+
+function lightStyle(name) {
+  for (const b of document.querySelectorAll('[data-style]')) b.setAttribute('aria-pressed', String(b.dataset.style === name && !cut));
+  cutToggle.setAttribute('aria-pressed', String(!!cut));
+}
+
 function syncControls() {
-  for (const b of document.querySelectorAll('[data-style]')) b.setAttribute('aria-pressed', String(b.dataset.style === state.style));
-  document.getElementById('style-note').textContent = STYLE_NOTES[state.style] || '';
+  lightStyle(state.style);
+  document.getElementById('style-note').textContent = cut ? CUT_NOTE : STYLE_NOTES[state.style] || '';
   const look = A.effectiveLook(state);
   for (const b of document.querySelectorAll('[data-look]')) b.setAttribute('aria-pressed', String(b.dataset.look === look));
   for (const b of document.querySelectorAll('[data-ctx]')) b.setAttribute('aria-pressed', String(b.dataset.ctx === state.contextLook));
@@ -442,6 +451,7 @@ function button(text, onClick, { pressed, data = {}, title, disabled } = {}) {
 function buildLegend() {
   const drawerOpen = window.matchMedia('(max-width: 640px)').matches && (!panel.hidden || !appearancePanel.hidden);
   legend.hidden = !holo || !['subsystem', 'hybrid'].includes(state.style) || drawerOpen;   // a phone shows one panel at a time
+  makeRoom();
   if (legend.hidden) return;
   legend.querySelector('#legend-toggle').setAttribute('aria-expanded', String(!legend.classList.contains('collapsed')));
   const counts = {};
@@ -496,6 +506,7 @@ function showAll() {
   update(s => { for (const [k, v] of [...s.overrides]) if (v === 'HIDDEN') s.overrides.delete(k); });
 }
 function resetAppearance() {
+  closeCut();
   selected = null;
   scope = 'node';
   Object.assign(state, A.initialState());
@@ -517,8 +528,98 @@ const VIEWS = {
   aft:          { dir: [-1, 0, 0],         up: [0, 1, 0] },
 };
 
+const openDrawerPanel = () => [panel, appearancePanel, drivePanel, enginePanel, fuelPanel].find(p => !p.hidden) || null;
+
+// The part of the canvas no panel covers: a side panel takes a strip on its side, a phone's sheet takes the bottom.
+let covered = { left: 0, right: 0, top: 0, bottom: 0 };
+const handheld = matchMedia('(max-width: 640px), (max-height: 480px)');
+function measureCovered() {
+  const c = canvas.getBoundingClientRect(), found = { left: 0, right: 0, top: 0, bottom: 0 };
+  const bars = handheld.matches ? document.querySelectorAll('.tools') : [];
+  for (const p of [legend.classList.contains('collapsed') ? null : legend, openDrawerPanel(), ...bars]) {
+    const r = p && !p.hidden && p.getBoundingClientRect();
+    if (!r || !r.width) continue;
+    if (r.width > 0.6 * c.width || r.width > 3 * r.height) {
+      if (r.top + r.bottom < c.top + c.bottom) found.top = Math.max(found.top, r.bottom - c.top);
+      else found.bottom = Math.max(found.bottom, c.bottom - r.top);
+    }
+    else if (r.left + r.right < c.left + c.right) found.left = Math.max(found.left, r.right - c.left);
+    else found.right = Math.max(found.right, c.right - r.left);
+  }
+  const limit = (a, b, size) => { const k = Math.min(1, 0.65 * size / Math.max(1, found[a] + found[b])); found[a] *= k; found[b] *= k; };
+  limit('left', 'right', c.width); limit('top', 'bottom', c.height);
+  return found;
+}
+const freeArea = () => ({ width: 1 - (covered.left + covered.right) / Math.max(1, canvas.clientWidth),
+                          height: 1 - (covered.top + covered.bottom) / Math.max(1, canvas.clientHeight) });
+
+// The image shifts so that its centre is the centre of the free area; a preset view is fitted again into that area.
+function makeRoom({ refit = true } = {}) {
+  const next = measureCovered();
+  const changed = Object.keys(next).some(k => Math.abs(next[k] - covered[k]) > 1);
+  covered = next;
+  const w = canvas.clientWidth, h = canvas.clientHeight, x = (next.right - next.left) / 2, y = (next.bottom - next.top) / 2;
+  if (x || y) camera.setViewOffset(w, h, x, y, w, h); else if (camera.view) camera.clearViewOffset();
+  if (changed && refit && !flight && cameraHash.startsWith('view=')) glide(() => frame(cameraHash.slice(5)));
+  wake();
+}
+
+// A camera move the visitor can follow: `move` places the camera at once, then the view travels there from where it was. Touching the ship stops it.
+const GLIDE_MS = 650;
+let flight = null;
+const poseNow = () => ({ position: camera.position.clone(), target: controls.target.clone(), up: camera.up.clone(), near: camera.near, far: camera.far });
+function setPose(p) {
+  camera.position.copy(p.position); controls.target.copy(p.target); camera.up.copy(p.up);
+  camera.near = p.near; camera.far = p.far;
+  camera.updateProjectionMatrix();
+  controls.update();
+}
+function glide(move) {
+  const from = poseNow();
+  move();
+  const to = poseNow();
+  if (reducedMotion.matches || from.position.distanceTo(to.position) < 0.01) return;
+  setPose({ ...from, near: Math.min(from.near, to.near), far: Math.max(from.far, to.far) });
+  flight = { from, to, start: performance.now() };
+}
+function flyOn(now) {
+  if (!flight) return false;
+  const { from, to, start } = flight, t = Math.min(1, (now - start) / GLIDE_MS), k = t * t * (3 - 2 * t);
+  if (t >= 1) { flight = null; setPose(to); return true; }
+  const a = from.position.clone().sub(from.target), b = to.position.clone().sub(to.target);
+  const distance = Math.exp(THREE.MathUtils.lerp(Math.log(a.length()), Math.log(b.length()), k));
+  const direction = a.normalize().lerp(b.normalize(), k);
+  if (direction.lengthSq() < 1e-4) direction.set(0, 1, 0.01);
+  controls.target.lerpVectors(from.target, to.target, k);
+  camera.up.lerpVectors(from.up, to.up, k).normalize();
+  camera.position.copy(controls.target).addScaledVector(direction.normalize(), distance);
+  return true;
+}
+
+// A tool brings its part of the ship into view; closing it returns the view, unless the visitor has moved since.
+let viewBeforeTool = null;
+function visit(target, direction) {
+  if (target.isEmpty()) return;
+  const before = viewBeforeTool || { pose: poseNow(), hash: cameraHash };
+  glide(() => { fitBox(target, new THREE.Vector3(...direction).normalize(), new THREE.Vector3(0, 1, 0)); bookmark(); });
+  viewBeforeTool = before;
+}
+function returnView() {
+  const before = viewBeforeTool;
+  viewBeforeTool = null;
+  if (!before) return;
+  if (before.hash.startsWith('view=')) glide(() => frame(before.hash.slice(5)));
+  else { glide(() => setPose(before.pose)); cameraHash = before.hash; writeHash(); }
+}
+const boxOf = chosen => {
+  const b = new THREE.Box3();
+  for (const r of records) if (chosen(r)) for (const mesh of r.meshes) b.expandByObject(mesh);
+  return b;
+};
+
 // Fit a box along a view direction: its projection on the camera's right and up axes fills the view.
 function fitBox(target, dir, up) {
+  flight = null;
   // Drop the damping's leftover motion so the view lands exactly.
   const damping = controls.enableDamping;
   controls.enableDamping = false;
@@ -533,7 +634,8 @@ function fitBox(target, dir, up) {
   }
   const vfov = THREE.MathUtils.degToRad(camera.fov) / 2;
   const hfov = Math.atan(Math.tan(vfov) * camera.aspect);
-  const dist = 1.08 * Math.max(h / Math.tan(vfov), w / Math.tan(hfov)) + d;
+  const free = freeArea();
+  const dist = 1.08 * Math.max(h / (Math.tan(vfov) * free.height), w / (Math.tan(hfov) * free.width)) + d;
   camera.up.copy(up);
   camera.position.copy(centre).addScaledVector(dir, dist);
   controls.target.copy(centre);
@@ -569,13 +671,14 @@ function frameSelection() {
 
 // The bookmark: the camera part first (view= or cam=, as WEB-002/003 links have it), then the appearance state without defaults.
 function writeHash() {
-  const rest = [A.encode(state), driveHash(), inspector?.hash(), fuel?.hash()].filter(Boolean).join('&');
+  const rest = [A.encode(state), cut && 'cut=1', size && `size=${size.view}`, driveHash(), inspector?.hash(), fuel?.hash()].filter(Boolean).join('&');
   history.replaceState(null, '', `#${cameraHash}${rest ? '&' + rest : ''}`);
 }
 
 // Camera bookmarks: the preset name, or the exact camera position and target (metres, runtime axes) written after each drag.
 function bookmark() {
   const r = v => v.toArray().map(x => +x.toFixed(2)).join(',');
+  viewBeforeTool = null;
   cameraHash = `cam=${r(camera.position)},${r(controls.target)}`;
   writeHash();
   for (const b of document.querySelectorAll('[data-view]')) b.setAttribute('aria-pressed', 'false');
@@ -593,11 +696,13 @@ function openBookmark(hash = location.hash) {
     const damping = controls.enableDamping;
     controls.enableDamping = false; controls.update(); controls.enableDamping = damping;
     cameraHash = `cam=${cam[1]}`;
+    for (const b of document.querySelectorAll('[data-view]')) b.setAttribute('aria-pressed', 'false');
   } else {
     frame(view && VIEWS[view[1]] ? view[1] : 'threequarter');
   }
   return asked;
 }
+controls.addEventListener('start', () => { flight = null; });
 controls.addEventListener('end', bookmark);
 
 // WOS: the canvas fills its workspace cell under the ship line, so sizes and picks come from the canvas, not the window.
@@ -606,6 +711,7 @@ function resize() {
   renderer.setSize(w, h, false);
   camera.aspect = w / h;
   camera.updateProjectionMatrix();
+  makeRoom();
   wake();
 }
 
@@ -630,7 +736,8 @@ function pickHit(x, y) {
   raycaster.setFromCamera(ndc, camera);
   const hits = raycaster.intersectObject(model, true).filter(h => h.object.isMesh && visibleChain(h.object));
   const recordOf = h => byId.get(nodeOf(h.object)?.name);
-  const hit = hits.find(h => recordOf(h)?.res?.state !== 'GHOST') || hits[0];
+  const drawn = cut ? hits.filter(h => !cut.cutsAway(recordOf(h), h.point)) : hits;
+  const hit = drawn.find(h => recordOf(h)?.res?.state !== 'GHOST') || drawn[0];
   return hit ? { record: recordOf(hit), distance: hit.distance } : null;
 }
 function pickAt(x, y) { return pickHit(x, y)?.record ?? null; }
@@ -673,8 +780,12 @@ canvas.addEventListener('pointerup', e => {
 function setStyleLegend(name) {
   if (name === 'subsystem') legend.classList.remove('collapsed');
   if (name === 'hybrid') legend.classList.add('collapsed');
-  return update(s => { s.style = name; });
+  closeCut();
+  lightStyle(name);
+  return painted().then(() => update(s => { s.style = name; }));
 }
+// The pressed button shows before the first frame of a new look, which can take a second on a slow machine.
+const painted = () => document.hidden ? Promise.resolve() : new Promise(done => requestAnimationFrame(() => setTimeout(done, 0)));
 
 // ---- page controls -----------------------------------------------------------------------------------------------------------------
 // One drawer at a time, so a phone keeps the ship in view.
@@ -684,14 +795,29 @@ function openDrawer(which) {
     p.hidden = !open;
     t.setAttribute('aria-expanded', String(open));
   }
-  if (which && !which.hidden && window.matchMedia('(max-width: 640px)').matches) legend.classList.add('collapsed');
+  if (which && !which.hidden && phoneLayout.matches) legend.classList.add('collapsed');
+  if (!openDrawerPanel()) returnView();
+  syncRunning();
   buildLegend();
 }
+async function openTool(open, target, direction) {
+  await open();
+  if (openDrawerPanel()) visit(target(), direction);
+}
+const enginesBox = () => boxOf(r => { const kind = labels[r.id]?.[1] || ''; return kind.startsWith('vtx_') && kind !== 'vtx_visual_effects'; });
+const feedBox = () => boxOf(r => fuel?.feeds(r.id));
+const openDriveTool = () => openTool(() => openDrawer(drivePanel), enginesBox, [-0.8, 0.3, 0.6]);
+const openEngineTool = () => openTool(openEngine, enginesBox, [-0.55, 0.3, 0.8]);
+const openFuelTool = () => openTool(openFuel, feedBox, [-0.35, 0.35, 0.9]);
 panelToggle.addEventListener('click', () => openDrawer(panel));
 appearanceToggle.addEventListener('click', () => openDrawer(appearancePanel));
-driveToggle.addEventListener('click', () => openDrawer(drivePanel));
-engineToggle.addEventListener('click', () => openEngine());
-fuelToggle.addEventListener('click', () => openFuel());
+driveToggle.addEventListener('click', openDriveTool);
+engineToggle.addEventListener('click', openEngineTool);
+fuelToggle.addEventListener('click', openFuelTool);
+runningChip.addEventListener('click', () => { schedule = []; setDrive('OFF', Object.keys(driveState.engines)); });
+sizeToggle.addEventListener('click', () => size ? leaveSize() : showSize('ship'));
+for (const b of document.querySelectorAll('[data-size]')) b.addEventListener('click', () => showSize(b.dataset.size));
+cutToggle.addEventListener('click', () => setCut(!cut));
 document.getElementById('show-all').addEventListener('click', showAll);
 document.getElementById('show-all-2').addEventListener('click', showAll);
 document.getElementById('reset-appearance').addEventListener('click', resetAppearance);
@@ -711,12 +837,12 @@ document.getElementById('legend-all').addEventListener('click', () => update(s =
 document.getElementById('legend-toggle').addEventListener('click', () => { legend.classList.toggle('collapsed'); buildLegend(); });
 if (window.matchMedia('(max-width: 640px)').matches) legend.classList.add('collapsed');
 for (const b of document.querySelectorAll('[data-view]')) {
-  b.addEventListener('click', () => frame(b.dataset.view === 'reset' ? 'threequarter' : b.dataset.view));
+  b.addEventListener('click', () => chooseView(b.dataset.view === 'reset' ? 'threequarter' : b.dataset.view));
 }
 window.addEventListener('keydown', e => {
   if (e.target.closest('input, select') || e.ctrlKey || e.metaKey || e.altKey) return;
   const keys = { '1': 'side', '2': 'top', '3': 'threequarter', '4': 'front', '5': 'aft', Home: 'threequarter' };
-  if (keys[e.key]) frame(keys[e.key]);
+  if (keys[e.key]) chooseView(keys[e.key]);
   if (e.key === 'Escape') {
     if (inspector?.hasPart()) inspector.selectPart(inspector.state().engine, null);
     else if (selected) select(null); else if (state.focus) update(s => { s.focus = null; });
@@ -725,15 +851,73 @@ window.addEventListener('keydown', e => {
   const k = e.key.toLowerCase();
   if (styles[k]) setStyleLegend(styles[k]);
   if (k === 'f') frameSelection();
-  if (k === 'd' && drive) openDrawer(drivePanel);
-  if (k === 'i' && buildInfo?.engine_file) openEngine();
-  if (k === 'p' && buildInfo?.fuel_file) openFuel();
+  if (k === 'd' && drive) openDriveTool();
+  if (k === 'i' && buildInfo?.engine_file) openEngineTool();
+  if (k === 'p' && buildInfo?.fuel_file) openFuelTool();
+  if (k === 'z') size ? leaveSize() : showSize('ship');
+  if (k === 'c') setCut(!cut);
 });
 window.addEventListener('resize', () => { resize(); });
+
+// ---- size comparison and cut-away (scale.js, cutaway.js: loaded when someone asks for them) -----------------------------------------------
+function chooseView(name) {
+  viewBeforeTool = null;
+  hideSize();
+  frame(name);
+}
+async function showSize(view) {
+  const bodyLength = () => fetch('../wos.json').then(r => r.json()).then(ship => ship.items.length).catch(() => null);
+  scaleModel ??= Promise.all([import('./scale.js'), bodyLength()]).then(([m, body]) =>
+    m.createScale({ scene, shipBox: boxOf(r => labels[r.id]?.[1] !== 'vtx_visual_effects'), body, holder: captionHolder }));
+  const comparison = await scaleModel;
+  if (openDrawerPanel()) openDrawer(null);
+  if (cut) setCut(false);
+  viewBeforeTool = null;
+  size = { view, comparison };
+  comparison.show(true);
+  sizeBox.hidden = false;
+  sizeToggle.setAttribute('aria-pressed', 'true');
+  for (const b of document.querySelectorAll('[data-size]')) b.setAttribute('aria-pressed', String(b.dataset.size === view));
+  glide(() => { fitBox(comparison.boxes[view], new THREE.Vector3(0, 0, 1), new THREE.Vector3(0, 1, 0)); bookmark(); });
+}
+function hideSize() {
+  if (!size) return;
+  size.comparison.show(false);
+  size = null;
+  sizeBox.hidden = true;
+  sizeToggle.setAttribute('aria-pressed', 'false');
+  writeHash();
+}
+// The cut-away is one of the looks: it shows the ship's own materials, and any other look closes it.
+async function setCut(on, { move = true } = {}) {
+  if (on === !!cut) return;
+  if (!on) {
+    closeCut();
+    applyAppearance();
+    if (!openDrawerPanel()) returnView();
+    return;
+  }
+  cutModel ??= import('./cutaway.js').then(m => m.createCutaway({ renderer, records, labels, holder: captionHolder, visit }));
+  const opened = await cutModel;
+  if (openDrawerPanel()) openDrawer(null);
+  hideSize();
+  cut = opened;
+  cut.captions.show(true);
+  await update(s => { s.style = 'standard'; s.focus = null; });
+  if (move) visit(cut.box, cut.direction);
+}
+function closeCut() {
+  cut?.captions.show(false);
+  cut = null;
+}
+function leaveSize() {
+  hideSize();
+  glide(() => frame('threequarter'));
+}
 if (window.ResizeObserver) new ResizeObserver(() => resize()).observe(canvas);
 
 
-// ---- Vertex drive states (owner brief 2026-11-14; per-engine control, Vertex Engine 1.1) ------------------------------------------------
+// ---- Drive states (owner brief 2026-11-14; per-engine control, Vertex Engine 1.1) ------------------------------------------------
 // One shared effect definition (build.drive_file: each named state's opacity and plume length per effect object, and the GLB nodes that carry
 // it); every engine holds its own state. The chosen engines take the state buttons; Sequential start runs one fixed timeline (deterministic:
 // the same steps at the same offsets every time); Shut down sends the chosen engines to Shutdown. Fields stay invisible. Hot hardware follows
@@ -752,7 +936,7 @@ const hot = o => o.includes('FX_HOT_');
 async function loadDrive(build) {
   drive = build?.drive_file ? await fetch(build.drive_file).then(r => r.ok ? r.json() : null).catch(() => null) : null;
   if (!drive) return;
-  const peak = { FX_PLUME: 0.35, FX_PLASMA_SHELL: 0.35, FX_DRIVER_BEAMS: 0.6 };    // additive: soft volumes stay below a solid white
+  const peak = { FX_PLASMA_SHELL: 0.35, FX_DRIVER_BEAMS: 0.6 };    // additive: soft volumes stay below a solid white
   for (const [obj, nodes] of Object.entries(drive.nodes)) {
     const fx = obj.replace(/^N\d+_/, '');
     for (const id of nodes) {
@@ -760,6 +944,11 @@ async function loadDrive(build) {
       if (r.node) r.node.userData.baseScale ??= r.node.scale.x;
       for (const m of r.meshes) {          // each engine's effect gets its own unlit, additive material in the First Ignition palette
         const c = drive.colors?.[fx] || [1, 1, 1];
+        if (fx === 'FX_PLUME') {
+          m.material = m.userData.material = volumePlume(m, c);
+          m.material.userData.base = { opacity: 1, emissive: 1, color: c };
+          continue;
+        }
         m.material = new THREE.MeshBasicMaterial({ color: new THREE.Color(...c), transparent: true, opacity: 0, depthWrite: false,
                                                    blending: THREE.AdditiveBlending, side: THREE.DoubleSide, toneMapped: false });
         m.material.userData.base = { opacity: peak[fx] ?? 0.9, emissive: 1, color: c };
@@ -864,6 +1053,7 @@ function paintDrive() {
           for (const mat of [].concat(m.userData.material)) {
             if (!mat?.userData.base) continue;
             mat.opacity = mat.userData.base.opacity * a;
+            if (mat.uniforms?.level) mat.uniforms.level.value = a;
             if (hot(o)) { const c = mat.userData.base.color; mat.color.setRGB(...COLD.map((v, i) => v + (c[i] - v) * Math.min(1, a))); }
           }
         }
@@ -890,8 +1080,11 @@ function syncDrive() {
     ? `Sequential start: ${next.engine} to ${DRIVE_LABELS[next.state]} in ${Math.max(0, next.t - driveClock).toFixed(1)} s`
     : Object.entries(driveState.engines).map(([e, s]) => `${e} ${DRIVE_LABELS[s] || s}`).join(' · ');
 }
+const running = () => schedule.length > 0 || Object.values(driveState.engines).some(s => ['PRE_IGNITION', 'IGNITION_PULSE', 'SUSTAINED'].includes(s));
+function syncRunning() { runningChip.hidden = !drivePanel.hidden || !running(); }
 function applyDrive() {
   if (!drive) return;
+  syncRunning();
   paintDrive();
   syncDrive();
   update(() => {});
@@ -957,6 +1150,7 @@ let buildInfo = null;
 async function load() {
   const openedHash = location.hash;     // the bookmark as opened (the first appearance pass rewrites the hash)
   const build = buildInfo = await fetch('build.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
+  if (build?.hero) applyHeroLook(THREE, renderer, scene, build.hero);
   const packed = await fetch(build?.nodes_file || 'model/nodes.json').then(r => r.ok ? r.json() : {}).catch(() => ({}));
   // nodes.json keeps kinds and statuses as indices into one table (web_export.py): expand to node -> [component, kind, canon, geometry].
   const nodes = packed.table ? Object.fromEntries(Object.entries(packed.nodes).map(([k, [c, ...i]]) => [k, [c, ...i.map(j => packed.table[j])]])) : packed;
@@ -1003,10 +1197,13 @@ async function load() {
   document.getElementById('still').remove();
   await update(s => Object.assign(s, asked));
   applyDrive();
+  if (/(?:^|[#&])cut=1/.test(openedHash)) await setCut(true, { move: !/(?:^|[#&])cam=/.test(openedHash) });
+  const sized = /(?:^|[#&])size=(ship|airliner|person)/.exec(openedHash);
+  if (sized) await showSize(sized[1]);
   if (/(?:^|[#&])(?:eng|part)=/.test(openedHash) && await ensureInspector()) await inspector.openFrom(openedHash, build);
   if (/(?:^|[#&])fuel=/.test(openedHash) && await ensureFuel() && await fuel.openFrom(openedHash, build)) openDrawer(fuelPanel);
   stats.ready_ms = Math.round(performance.now());
-  window.wayfarer = { model, groups, camera, controls, frame, build, box, renderer, stats, records, byId, state,   // for inspection and the checks
+  window.wayfarer = { model, groups, camera, controls, frame, showSize, setCut, build, box, renderer, stats, records, byId, state,   // for inspection and the checks
                       style: () => appliedStyle, select: node => select(node ? byId.get(node.name || node) : null), update, pickAt,
                       setStyle: setStyleLegend, resetAppearance, showAll, frameSelection,
                       setScope: k => { scope = k; showPick(); }, holo: () => holo, selected: () => selected,
@@ -1058,7 +1255,9 @@ renderer.setAnimationLoop(() => {
   const now = performance.now(), dt = Math.min(0.25, (now - lastFrame) / 1000); lastFrame = now;
   if (drive && !window.wayfarer?.frozenDrive && driveTick(dt)) { wake(); if (now - readoutAt > 200) { readoutAt = now; syncDrive(); } }
   if (fuel && !window.wayfarer?.frozenFuel && fuel.tick(dt)) wake();
+  if (flyOn(now)) wake();
   if (controls.update()) wake();
+  (size?.comparison || cut)?.captions.place(camera, canvas.clientWidth, canvas.clientHeight);
   if (!continuous && now >= activeUntil && now - drawnAt < RENDER_BUDGET.idle_ms) { paused = true; stats.skipped++; return; }   // still: nothing to draw
   stats.renders++;
   renderer.render(scene, camera); measure(paused); paused = false;

@@ -120,41 +120,25 @@ func run(host: WfExcursion) -> void:
 	await _ticks(60)
 	if not h.actor.standing:
 		fail("not standing again after the landing")
-	# the third-person camera: never inside a collider (a ray from the follow point to the camera is clear)
+	# the third-person camera: in every view, along the corridor or across it, the ball round it is clear of every wall and the figure stays in view
 	h.view_out = true
-	var worst := 0.0
-	var inside := 0
-	var eyes := 0
-	# views along the corridor (its axis and 23 deg off it, both ways) must have room; across a 0.9 m corridor the view falls back to the eyes
+	var nearest := INF
+	var hidden := 0
 	var dv := h.ref_basis().inverse() * L.heading
 	var yaw0 := atan2(-dv.x, -dv.z)
-	var offs := [0.0, 0.4, -0.4, PI, PI + 0.4, PI - 0.4, PI / 2.0, -PI / 2.0]
-	var cross := 0
-	for k in 8:
-		h.yaw = yaw0 + offs[k]
-		h.pitch = 0.35
-		await h.get_tree().process_frame
-		await h.get_tree().process_frame
-		var space := h.get_world_3d().direct_space_state
-		var q := PhysicsRayQueryParameters3D.create(h.cam_target, h.camera.transform.origin, WfExcursion.LAYER)
-		q.exclude = [h.actor.get_rid()]
-		if h.cam_close:
-			if k < 6:
-				eyes += 1
-			else:
-				cross += 1
-			continue
-		var hit := space.intersect_ray(q)
-		if not hit.is_empty():
-			inside += 1
-			notes["camera_hit_%d" % k] = [str(hit["collider"].name), snappedf(h.cam_target.distance_to(hit["position"]), 0.01),
-				snappedf(h.cam_target.distance_to(h.camera.transform.origin), 0.01)]
-		worst = maxf(worst, h.cam_clipped)
-	notes["camera"] = {"views": 8, "occluded": inside, "max_pull_in_m": snappedf(worst, 0.01), "along_corridor_eye_fallback": eyes, "across_corridor_eye_fallback": cross}
-	if eyes > 0:
-		fail("the third-person camera had no room in %d of 6 views along the corridor" % eyes)
-	if inside > 0:
-		fail("the third-person camera sat behind geometry in %d of 8 views" % inside)
+	for k in 12:
+		h.yaw = yaw0 + TAU * k / 12.0
+		h.pitch = [0.35, 0.0, -0.35][k % 3]
+		for i in 40:
+			await h.get_tree().process_frame
+		nearest = minf(nearest, camera_gap(h))
+		if h.camera.transform.origin.distance_to(h.follow_cam.pivot) < 0.5 or not h.body_vis.visible:
+			hidden += 1
+	notes["camera"] = {"views": 12, "nearest_surface_m": snappedf(nearest, 0.01), "without_figure": hidden}
+	if nearest < WfFollowCamera.SURFACE_GAP_M - 0.05:
+		fail("the third-person camera came within %.2f m of a surface" % nearest)
+	if hidden > 0:
+		fail("the third-person camera lost the figure in %d of 12 views" % hidden)
 	# the training reset returns to the landing, standing still
 	h.walk_override = fwd
 	await _ticks(90)
@@ -196,6 +180,25 @@ func run(host: WfExcursion) -> void:
 	notes["ladder"] = {"climbed_m": snappedf(s0 - h.ls, 0.01), "move": h.move, "clip": h.char_rig.current}
 	if h.move != "LINE" or s0 - h.ls < 1.0:
 		fail("forward on the ladder climbed %.2f m in 4 s (%s)" % [s0 - h.ls, h.move])
+	WfExcursion.climbed_before = true
+	h.skip_climb()
+	await _ticks(90)
+	var top: float = h.line.marks["run"] if h.move == "LINE" else INF
+	notes["skip"] = {"s": snappedf(h.ls, 0.01), "top_s": snappedf(top, 0.01)}
+	if h.move != "LINE" or absf(h.ls - top) > 0.05:
+		fail("skipping the climb did not end at the ladder's top")
+	Input.action_press("player.move_back")
+	await _ticks(120)
+	Input.action_release("player.move_back")
+	h.skip_climb()
+	await _ticks(90)
+	if h.move != "WALK":
+		fail("skipping the way down did not end on the deck (%s s %.2f)" % [h.move, h.ls])
+	h.use()
+	await _ticks(10)
+	Input.action_press("player.move_forward")
+	await _ticks(60)
+	Input.action_release("player.move_forward")
 	Input.action_press("player.move_back")
 	for i in 900:
 		await _ticks(1)
@@ -233,3 +236,19 @@ func _ticks(n: int) -> void:
 
 func fail(s: String) -> void:
 	fails.append(s)
+
+## The free radius round the camera (m), up to its own ball.
+static func camera_gap(host: WfExcursion) -> float:
+	var ball := SphereShape3D.new()
+	var q := PhysicsShapeQueryParameters3D.new()
+	q.shape = ball
+	q.transform = Transform3D(Basis.IDENTITY, host.camera.transform.origin)
+	q.collision_mask = WfExcursion.LAYER | WfExcursion.OBSTACLE_LAYER
+	q.exclude = [host.actor.get_rid()]
+	var clear := 0.0
+	for r in [0.02, 0.05, 0.10, 0.15, 0.18, 0.20]:
+		ball.radius = r
+		if not host.get_world_3d().direct_space_state.intersect_shape(q, 1).is_empty():
+			return clear
+		clear = r
+	return clear

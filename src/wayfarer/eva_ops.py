@@ -27,6 +27,7 @@ import eva_system as ev
 import eva_tour
 import forward_shield
 import spec
+import vertex_cluster
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT/'data/simulations/wf_eva_ops.json'
@@ -144,6 +145,18 @@ def backpack(c, suit):
                 allocation=dict(nozzles=[n['name'] for n in nozzles], axes=alloc_table(nozzles, c['thrust_n'], (0.0, 0.0, 0.0)), thrust_n=c['thrust_n']))
 
 
+FUEL_NAMES = dict(He3='HELIUM-3', D2='DEUTERIUM', H2='HYDROGEN')
+
+
+def tank_names(s):
+    """Every propellant tank's painted name (its number and what is in it), its axis in Godot axes and the way its outer side faces."""
+    out = []
+    for p in (p for p in eva_ship.solids(s) if p['part'] == 'tank'):
+        number, fuel = p['id'].removeprefix('Fuel_Tank_').split('_'); _, y, z = p['a']; off_axis = math.hypot(y, z)
+        out.append(dict(name=f'TANK {number}  {FUEL_NAMES[fuel]}', a=g(p['a']), b=g(p['b']), radius_m=p['radius_m'], outward=g((0.0, y/off_axis, z/off_axis))))
+    return out
+
+
 def solids(s):
     """The ship's solid parts (eva_ship.py) in Godot axes, one line each: tubes as `ax ay az bx by bz radius`."""
     parts = eva_ship.solids(s); tubes = {}
@@ -165,6 +178,19 @@ def tour(s, c, exit_dx):
                 stops=[dict(id=q['id'], title=q['title'], caption=q['caption'], node=net['stop_node'][q['id']], p=g(net['nodes'][net['stop_node'][q['id']]]), look=g(q['look']))
                        for q in eva_tour.stops(s, c)],
                 nodes=[' '.join(f'{v:.2f}' for v in g(p)) for p in net['nodes']], edges=[f'{i} {j}' for i, j in net['edges']])
+
+
+def engines(s):
+    """Where the runtime draws the engines' light: the exhaust and the hot armour of the shared effect definition, metres aft of each exit."""
+    effect = {e['name']: e for e in vertex_cluster.engine_effects(s)}; plume, face = effect['FX_PLUME'], effect['FX_HOT_SHIELD_FACE']; exit_x = plume['origin'][0]
+    rings = [e for name, e in effect.items() if name.startswith('FX_HOT_') and e['shape'] == 'torus']
+    colour = lambda name: [round(c, 3) for c in effect[name]['color']]
+    return dict(status='SPECULATIVE display; the colours are not a spectrum',
+                exits=[dict(p=g(vertex_cluster.to_ship(pl, plume['origin'])), aft=g([-c for c in pl['axes'][0]])) for pl in vertex_cluster.placements(s)],
+                plume_profile_m=[[round(-x, 3), round(r, 3)] for x, r in plume['profile']],
+                hot_rings=[dict(aft_m=round(exit_x-e['x'], 3), r_m=round(e['R'], 3), half_width_m=round(e['a'], 3)) for e in rings],
+                hot_face=dict(aft_m=round(exit_x-face['center'][0], 3), r_m=round(face['radius'], 3)),
+                colors=dict(plume=colour('FX_PLUME'), burn=colour('FX_BURN_CORE'), hot=colour('FX_HOT_SHIELD_FACE')))
 
 
 def anchor_at(route, from_hatch_m):
@@ -277,8 +303,8 @@ def build(root=ROOT, layout_path=LAYOUT):
                          usable_fraction=ev.P['usable_fraction'], n2_density_kg_m3=b['n2_density_kg_m3']),
                 suit=suit, drone=drone, dock=dock, allocation=alloc, cartridge=cartridge(ops['cartridge']), station=ops['station'], modes=modes,
                 rules=ops['rules'], assist=ops['assist'], mag_boots=mag_boots(ops['mag_boots'], sh['route'], s, root),
-                backpack=backpack(ops['backpack'], suit), tour=tour(s, ops['tour'], ops['exit']['hold_from_hatch_m']), exit=dict(hold=anchor_at(sh['route'], ops['exit']['hold_from_hatch_m'])),
-                first_flight=dict(surface_goal=anchor_at(sh['route'], ops['first_flight']['surface_goal_from_hatch_m'])), work_site=work_site(s, ops['work_site']),
+                backpack=backpack(ops['backpack'], suit), tour=tour(s, ops['tour'], ops['exit']['hold_from_hatch_m']), exit={k: anchor_at(sh['route'], ops['exit'][f'{k}_from_hatch_m']) for k in ('hold', 'first_goal')},
+                first_flight=dict(surface_goal=anchor_at(sh['route'], ops['first_flight']['surface_goal_from_hatch_m'])), work_site=work_site(s, ops['work_site']), engines=engines(s), tank_names=tank_names(s),
                 budget={k: b[k] for k in ('drone_wet_kg', 'suited_crew_wet_kg', 'docked_kg', 'dv_drone_alone_m_s', 'dv_docked_drone_gas_m_s',
                                           'dv_suit_reserve_alone_m_s', 'total_impulse_drone_ns', 'total_impulse_reserve_ns')},
                 ship=dict(sh, solids=solids(s)), hazards=hazards(rig, sh, sh['route'], s), standard_gravity_m_s2=rig['dynamics']['standard_gravity_m_s2'])

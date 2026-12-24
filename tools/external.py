@@ -120,6 +120,8 @@ def install():
         if target is None:
             continue
         if state(d, m) != 'verified':
+            if not d['required']:
+                out.append((d['name'], 'not cached (optional)')); continue
             raise SystemExit(f"{d['name']} is not cached and verified; run `workflow.py deps fetch` first")
         if installed(d, m):
             out.append((d['name'], f'installed ({target})')); continue

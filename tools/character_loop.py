@@ -13,6 +13,7 @@ import os
 from pathlib import Path
 import subprocess
 import time
+import tomllib
 
 import checks
 import external
@@ -24,6 +25,18 @@ SCRIPTS = {'build': ['src/wayfarer/build/human.py'], 'rig': ['src/wayfarer/valid
 STAGES = list(SCRIPTS)
 
 
+def recipes(root):
+    return tomllib.loads((root/'data/characters.toml').read_text())['human']
+
+
+def uses_asset_pack(recipe):
+    return any(str(recipe.get(k, '')).endswith(('.mhclo', '.mhmat')) for k in ('skin', 'eyes', 'eyebrows', 'eyelashes'))
+
+
+def asset_pack_installed():
+    return any(d['name'] == 'makehuman_system_assets' and external.installed(d) for d in external.manifest()['dependency'])
+
+
 def run(root, only=None, fit=True, stages=None):
     status = external.status(include_optional=False)
     if not status['ready']:
@@ -31,6 +44,9 @@ def run(root, only=None, fit=True, stages=None):
     unknown = sorted(set(stages or ()) - set(STAGES))
     if unknown:
         return dict(result='FAIL', reason=f'unknown stages {unknown}; choose from {STAGES}')
+    left_out = [] if asset_pack_installed() else [k for k, q in recipes(root).items() if uses_asset_pack(q) and k not in (only or ())]
+    if left_out and not only:
+        only = [k for k in recipes(root) if k not in left_out]
     # A subset of the characters is a partial build: never recorded as the stage state, never reused.
     record = not only
     if stages and only:
@@ -92,6 +108,8 @@ def run(root, only=None, fit=True, stages=None):
         recorded.update({n: checks.stage_inputs(root, SCRIPTS[n], g) for n in ran})
         checks.save_stage_state(root, 'characters', recorded)
     stale_after = checks.stale_stages(root, 'characters', SCRIPTS, [n for n in skipped if n != 'fit' or fit], g)
+    if left_out:
+        out['without_asset_pack'] = dict(left_out=left_out, install='python3 tools/workflow.py deps install --optional')
     if skipped:
         out['skipped'] = skipped
     if stale_after:

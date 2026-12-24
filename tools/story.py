@@ -51,10 +51,13 @@ import marks
 import plain_words
 import shield_terms
 import site_frame
+import story_engine
 import story_fold
+import story_how
 import story_records
+import visitor_words
 import web_identity
-from wos import SIM_NAME
+from wos import SIM_NAME, THUMB_CLASS, THUMBS, thumb
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src/wayfarer'))
@@ -264,13 +267,14 @@ def notes_body(path):
 
 
 def figures(folder):
-    """Committed figures of an entry: SVG first, PNG where no SVG of the same stem exists; small enough to copy."""
+    """Committed figures of an entry, the lightest form of each: SVG, else WebP (tools/thumbs.py figures), else PNG; small enough to copy."""
+    order = ('.svg', '.webp', '.png')
     found = {}
     for p in sorted(folder.rglob('*')):
-        if p.suffix.lower() not in ('.svg', '.png') or not p.is_file():
+        if p.suffix.lower() not in order or not p.is_file():
             continue
         key = p.with_suffix('').relative_to(folder).as_posix()
-        if key in found and found[key].suffix == '.svg':
+        if key in found and order.index(found[key].suffix.lower()) < order.index(p.suffix.lower()):
             continue
         found[key] = p
     return [p for p in found.values() if p.stat().st_size <= FIGURE_LIMIT]
@@ -375,6 +379,8 @@ def page(title, description, body, depth, revision, built, head='', kind='record
     up = '../' * depth
     fold_css, fold_js = story_fold.assets(body, up)
     name = title.split(' · ')[0]
+    breadcrumb = '' if name == crumb[0] else (f'<nav class="crumbs" aria-label="Breadcrumb"><a href="{up}{crumb[1]}">{crumb[0]}</a> › '
+                                             f'<span aria-current="page">{esc(name)}</span></nav>\n')
     if guide:                       # the guidance strip sits right under the page's own header (Level 1 of the page)
         body = body.replace('</header>', '</header>\n' + guide_strip(*guide), 1) if '</header>' in body else guide_strip(*guide) + body
     body = body.replace('</header>', marks.key_line(up) + '\n</header>', 1)
@@ -393,8 +399,7 @@ def page(title, description, body, depth, revision, built, head='', kind='record
 <body class="scene-quiet wos" data-kind="{kind}">
 <!--wos:bar-->
 <main class="wrap story" id="wos-work">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="{up}{crumb[1]}">{crumb[0]}</a> › <span aria-current="page">{esc(name)}</span></nav>
-{body}
+{breadcrumb}{body}
 <footer>
   <span>Generated from <a href="{REPO}/tree/{revision}" rel="noopener"><code>{revision[:7]}</code></a> · {built}</span>
   <a href="{up}viewer/">Ship 3D</a>
@@ -513,38 +518,48 @@ def record_summary(e):
     return public[1] if public else re.sub(r'[`*]', '', e['question'])
 
 
+def record_picture(e):
+    name = story_records.picture(e)
+    sizes = '(min-width: 900px) 760px, 100vw'
+    if (ROOT / f'web/thumbs/{name}-480.webp').exists():
+        shown = thumb('../../../', name, sizes=sizes, eager=True)
+    elif (ROOT / f'web/thumbs/{name}-1920.webp').exists():
+        shown = thumb('../../../', name, sizes=sizes, band=True, eager=True)
+    else:
+        chip, alt = THUMBS[name]
+        shown = (f'<span class="wos-thumb"><img src="../../../thumbs/{name}-600.webp" width="600" height="675" alt="{esc(alt)}" decoding="async">'
+                 f'<span class="wos-tc tc-{chip}">{THUMB_CLASS[chip]}</span></span>')
+    return f'<figure class="record-picture">{shown}</figure>'
+
+
 def entry_page(e, out_dir, revision, built, data):
     folder = e['folder']
     rel = folder.relative_to(ROOT).as_posix()
     md = Markdown(revision, folder)
     head = e['header']
-    rows = ''.join(f'<tr><th>{esc(k)}</th><td>{md.inline(v)}</td></tr>' for k, v in head.items() if k != 'Review')
-    body = [f'<header><p class="eyebrow">{"About this site" if e["folder"].name in story_records.SITE else "Engineering record"} · {esc(e["kind"].lower())}</p><h1>{esc(record_title(e))}</h1>',
-            f'<p class="lead">{esc(record_summary(e))}</p></header>',
-            f'<section class="panel"><table class="meta"><tr><th>In detail</th><td>{md.inline(e["question"])}</td></tr>{rows}'
-            f'<tr><th>Source</th><td><a href="{REPO}/tree/{revision}/{rel}" rel="noopener"><code>{rel}/</code></a></td></tr></table>'
-            '<p class="note">A working record in the project\'s own shorthand. It is a what-if, not part of the official design.</p></section>']
+    about_site = folder.name in story_records.SITE
+    body = [f'<header><p class="eyebrow">{"About this site" if about_site else "Engineering"} · {esc(e["kind"].lower())}</p><h1>{esc(record_title(e))}</h1>',
+            f'<p class="lead">{esc(record_summary(e))}</p></header>', record_picture(e)]
     report = folder / 'REPORT.md'
     summary = None
     if report.exists():
         summary = next((b for h, b in sections(report.read_text()) if h and h.lower().startswith('summary')), None)
     if summary is None:
         summary = next((b for h, b in sections(notes_body(folder / 'NOTES.md')) if h and h.lower().startswith('findings')), None)
-    if summary:
-        body.append(f'<section><h2>Summary</h2>{Markdown(revision, report.parent if report.exists() else folder).render(summary)}</section>')
+    rendered = Markdown(revision, report.parent if report.exists() else folder).render(summary) if summary else ''
+    registers = ''
     if data and 'protection' in data:
         p = data['protection']
         body.append(f'''<section id="p11"><h2>Where the shield shadow ends</h2>
-<p>The forward shield protects only what lies in its shadow. The problem map places the FDP-1 drive behind it and tests every part
-against the shadow for an aligned dust stream (no arrival cone, no margin): {p["critical_outside"]} of {p["critical_parts"]} critical parts
+<p>The forward shield protects only what lies in its shadow. With the single-nozzle drive behind it, {p["critical_outside"]} of {p["critical_parts"]} critical parts
 lie partly or wholly outside, the farthest by {p["max_protrusion_m"]:.1f} m, and {100 * p["radiator_outside_fraction"]:.1f} % of the radiator
-planform is outside. Geometric coverage is necessary, not sufficient: the shield's stopping power is not modelled.</p>
-<div class="figure">{elevation_svg(p)}</div>
-<div class="scroll" tabindex="0"><table><thead><tr><th>Protection question</th><th>State</th></tr></thead><tbody>
-{"".join(f"<tr><td>{esc(a)}</td><td>{esc(b)}</td></tr>" for a, b in p["unresolved"])}</tbody></table></div></section>''')
-        body.append(f'<section><h2>Problem register</h2><p class="note">Values are filled from the FDP-1 record by the map\'s own model '
-                    f'({data["checks"]["passed"]}/{data["checks"]["total"]} of its checks pass). TBD marks a value with no adequate source.</p>'
-                    f'{register_cards(data["register"], "../../compare/" if data.get("compare") else None)}</section>')
+area is outside. Being in the shadow is necessary, but it does not yet mean the shield stops the dust.</p>
+<div class="figure">{elevation_svg(p)}</div></section>''')
+        registers = (f'''<h3>Protection questions</h3><div class="scroll" tabindex="0"><table><thead><tr><th>Protection question</th><th>State</th></tr></thead><tbody>
+{"".join(f"<tr><td>{esc(a)}</td><td>{esc(b)}</td></tr>" for a, b in p["unresolved"])}</tbody></table></div>
+<h3>Problem register</h3><p class="note">Values are filled from the FDP-1 record by the map's own model
+({data["checks"]["passed"]}/{data["checks"]["total"]} of its checks pass). TBD marks a value with no adequate source.</p>'''
+                     + register_cards(data["register"], "../../compare/" if data.get("compare") else None))
     figs = figures(folder)
     if figs:
         (out_dir / 'fig').mkdir(parents=True, exist_ok=True)
@@ -556,10 +571,16 @@ planform is outside. Geometric coverage is necessary, not sufficient: the shield
             cards.append(f'<figure><a href="fig/{esc(name)}"><img src="fig/{esc(name)}" alt="{esc(caption)}" loading="lazy"></a>'
                          f'<figcaption>{esc(caption)}</figcaption></figure>')
         body.append(f'<section><h2>Figures</h2><div class="gallery">{"".join(cards)}</div></section>')
-    body.append('<section><details><summary>Working notes (NOTES.md, as committed)</summary>'
-                f'<div class="notes">{md.render(notes_body(folder / "NOTES.md"))}</div></details></section>')
-    if report.exists():
-        body.append(f'<p class="note">Full report: <a href="{REPO}/blob/{revision}/{rel}/REPORT.md" rel="noopener"><code>{rel}/REPORT.md</code></a></p>')
+    rows = ''.join(f'<tr><th>{esc(k)}</th><td>{md.inline(v)}</td></tr>' for k, v in head.items() if k != 'Review')
+    full_report = (f'<p class="note">Full report: <a href="{REPO}/blob/{revision}/{rel}/REPORT.md" rel="noopener"><code>{rel}/REPORT.md</code></a></p>'
+                   if report.exists() else '')
+    source = (f'<p class="note">The working record, in the project\'s own shorthand.</p>'
+              f'<table class="meta"><tr><th>In detail</th><td>{md.inline(e["question"])}</td></tr>{rows}'
+              f'<tr><th>Files</th><td><a href="{REPO}/tree/{revision}/{rel}" rel="noopener"><code>{rel}/</code></a></td></tr></table>{full_report}{registers}'
+              f'<details><summary>Working notes</summary><div class="notes">{md.render(notes_body(folder / "NOTES.md"))}</div></details>')
+    standing = '' if about_site else '<p class="note">A what-if, not part of the official design.</p>'
+    findings = story_fold.fold("The study's own summary", rendered, 'summary', basis=True) if rendered else ''
+    body.append(f'<section>{standing}{findings}{story_fold.fold("Source", source, "source", basis=True)}</section>')
     (out_dir / 'index.html').write_text(page(f'{record_title(e)} · Wayfarer engineering', record_summary(e), '\n'.join(body), 3, revision, built))
 
 
@@ -579,11 +600,12 @@ def compare_page(e, data, out_dir, revision, built):
         return False
     reg = {r['id']: r for r in data['register']}
     cmp['problems'] = {i: {k: reg[i][k] for k in ('title', 'status', 'current', 'target', 'gap')} for i in reg}
+    cmp['questions'] = {key: question for key, (question, _) in PROBLEMS.items()}
     cmp['source'] = {'map': e['name'], 'link': f'../{e["kind_dir"]}/{e["folder"].name}/'}
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / 'compare.json').write_text(json.dumps(cmp, separators=(',', ':')))
     tabs = ''.join(f'<button role="tab" data-pair="{p["id"]}" class="{(web_identity.topic(p["id"]) or ("",))[0]}" title="{esc(reg[p["id"]]["title"])}'
-                   f' · {esc((web_identity.topic(p["id"]) or ("", "", ""))[1])}"><i aria-hidden="true"></i>{p["id"]}</button>' for p in cmp['pairs'])
+                   f' · {esc((web_identity.topic(p["id"]) or ("", "", ""))[1])}"><i aria-hidden="true"></i>{esc(PROBLEMS[p["id"]][0])}</button>' for p in cmp['pairs'])
     body = f'''<header><p class="eyebrow">Simulations · what we have, what we need</p><h1>{SIM_NAME["compare"]}</h1>
 <p class="lead">For each open problem: on the left the ship as it is built today, on the right what the problem needs. Both sides share
 one camera and one scale, so a size difference is a real size difference.</p></header>
@@ -648,17 +670,17 @@ def build_trace(seq):
                      f'<button type="button" aria-controls="build-view"><b>{i}</b><span class="t">{esc(sg["name"])}</span>'
                      f'<span class="og og-{og}" title="{esc(BUILD_ORIGINS.get(og, ""))}">{esc(og)}</span></button>'
                      f'<p>{part}{link}</p>'
-                     f'<details><summary>{tag(sg["status"])} {esc(sg["ref"])}</summary><p>{esc(sg["chain"])}</p>'
+                     f'<details class="fold basis"><summary>Source</summary><p>{tag(sg["status"])} {esc(sg["ref"])}</p><p>{esc(sg["chain"])}</p>'
                      + (f'<ul class="plain">{opens}</ul>' if opens else '') + '</details></li>')
     sup = seq.get('supply', {})
     legend = ' '.join(f'<span class="og og-{k}">{k}</span> {esc(v)}.' for k, v in BUILD_ORIGINS.items() if k != 'both')
     return f'''<section class="trace" id="trace" aria-labelledby="trace-h">
     <h2 id="trace-h">From freight to service: follow {esc(tr["name"])}</h2>
-    <p>{esc(tr["why"])} The model part is <code>{esc(tr["component"])}</code>; every stage shows that same geometry.</p>
+    <p>{esc(re.sub(r' [(]WF-[0-9]+[)]', '', tr["why"]))} Every stage shows the same part of the 3D model.</p>
     <div class="tnav" role="toolbar" aria-label="Stage"><button id="tprev" aria-label="Previous stage">◀</button>
       <button id="tnext">Follow ▶</button><button id="texit" hidden>Back to the sequence</button></div>
     <ol class="tstages" id="tstages">{"".join(cards)}</ol>
-    <details class="meta"><summary>Where each step's hardware comes from</summary><p>{legend}</p>
+    <details class="fold basis meta"><summary>Where each step's hardware comes from</summary><p>{legend}</p>
       <p>{tag(sup.get("status", "INFERRED"))} {esc(sup.get("note", ""))} The chain stages paraphrase IGNITION Technology 43 (ISM-29 to
       ISM-37); canon leaves the yard's position, distances and throughput open, and none are given here.</p></details>
   </section>'''
@@ -750,11 +772,11 @@ def runaway_section():
     ship = json.loads((ROOT / 'lab/studies/first-ignition-d/results/ship.json').read_text())
     run, stop, heat, planned = ship['runaway'], ship['latest_stop'], ship['heat'], ship['plant']
     flow = json.loads((ROOT / 'lab/studies/fortress-flight/results/flight.json').read_text())['first_ignition']['flow_rows']
-    rows = ''.join(f'<tr><td class="num">{r["g"]:g} G</td><td class="num">{r["ve_km_s"]:,.0f} km/s</td><td class="num">{r["flow_t_s"]:.2f} t/s</td>'
+    rows = ''.join(f'<tr><td class="num">{r["g"]:g} g</td><td class="num">{r["ve_km_s"]:,.0f} km/s</td><td class="num">{r["flow_t_s"]:.2f} t/s</td>'
                    f'<td class="num">{r["propellant_gone_min"]:,.0f} min</td><td class="num">{r["wsi_structure_use"]:.1f}×</td></tr>' for r in flow)
     return f'''<section id="first-ignition"><h2>What if the drive runs away?</h2>
 <p>A drive that heats itself does not explode; it pushes harder than planned and does not stop. On today's ship it would settle at
-  {ship["k_sat"]:.2f} times the planned power: {run["g_start"]:.2f} G instead of {planned["planned_g"][0]:.2f} G at the start, {run["g_end"]:.2f} G when the
+  {ship["k_sat"]:.2f} times the planned power: {run["g_start"]:.2f} g instead of {planned["planned_g"][0]:.2f} g at the start, {run["g_end"]:.2f} g when the
   tank is empty. After about {stop["day"]:.0f} days it could no longer brake to a stop.</p>
 <p><a class="go" href="../first-ignition/">Try to stop it: First Ignition</a></p>
 <h3>The other way to run away: more flow</h3>
@@ -1082,6 +1104,8 @@ and not into neutrons, X-rays and heat inside the ship. Change the fuel and see 
   <li><b>{pc(L["thrust"])}</b>of the energy becomes thrust</li>
   <li><b>{pc(L["photon"])}</b>leaves as X-rays</li>
   <li><b>{L["radiator_multiple"]:,.0f}×</b>more heat than the radiators can take</li></ul>
+<p class="meta">{L["radiator_multiple"]:,.0f}× is a plain burn in the older engine, whose own parts stand in the light. The <a href="../fiji-drive/">Fiji Drive</a>
+hides most of its parts and still takes {fiji_radiation_gap():,.0f}× what it is allowed.</p>
 <section class="ign fus" data-mode="reaction">
   <div class="ign-modes" role="tablist" aria-label="View">
     <button role="tab" data-mode="reaction" aria-selected="true"><b>Reactions</b><span>Which nuclei fuse, and what comes out</span></button>
@@ -1185,12 +1209,11 @@ and not into neutrons, X-rays and heat inside the ship. Change the fuel and see 
     return True
 
 
-def vertex_page(spec, out_dir, revision, built):
+def vertex_page(spec, engine, out_dir, revision, built):
     """engineering/vertex/: the propulsion lineage, Vertex Research Demonstrator -> Compact Vertex Engine -> Propulsion Cluster,
     with every number from the pure modules (vertex_engine, vertex_cluster) and each row's evidence class."""
     import vertex_cluster as vc
     import vertex_engine as ve
-    import vertex_inspect as vi
     import vertex_structure as vs
     if not vc.active(spec):
         return False
@@ -1210,7 +1233,6 @@ def vertex_page(spec, out_dir, revision, built):
         for x in eng['speculative']['items'])
     mass_rows = ''.join(f'<tr><td>{esc(k.replace("_", " ").lower())}</td><td class="num">{v / 1e3:,.0f} t</td></tr>'
                         for k, v in sorted(mass['by_category'].items(), key=lambda kv: -kv[1]) if v >= 500)
-    anatomy = engine_anatomy(spec, vi)
     figs = ''.join(f'<figure><img src="../{f}" alt="{esc(a)}" loading="lazy"><figcaption>{esc(a)}</figcaption></figure>'
                    for f, a in (('vertex_engine.jpg', 'The Compact Vertex Engine, cut away: cartridge, collar, shield, closure coils, four nozzle loops'),
                                 ('vertex_cluster.jpg', 'The four-engine cluster at the aft end of the ship, seen from behind the ship'))
@@ -1222,11 +1244,13 @@ def vertex_page(spec, out_dir, revision, built):
         lead = (f'<p class="lead">The ship now shows a {tag(spec["propulsion_representation"]["status"])} drive: four copies of one reusable Compact Vertex Engine, '
                 f'linked from a single source into a Propulsion Cluster behind the {spec["forward_shield"]["diameter"]["value"]:.0f} m shield. It is a working representation, '
                 'not part of the official design: the official Fiji Drive and every mission number stay as they are, and the research demonstrator it comes from stays BLOCKED.</p>')
-    parts = {'anatomy': anatomy, 'structure': structure_section(spec, vs), 'magnet': magnet_section(spec), 'plasma': plasma_section(spec),
+    parts = {'structure': structure_section(spec, vs), 'magnet': magnet_section(spec), 'plasma': plasma_section(spec),
              'radiation': radiation_section(spec), 'fiji': fiji_section(spec), 'fiji-a': fiji_a_section(spec), 'source': source_section(spec),
              'dynamic': dynamic_section(spec), 'adaptive': adaptive_section(spec)}
-    pages = [vertex_part_page(key, section, out_dir, revision, built) for key, section in parts.items()]
-    cards = ''.join(f'<a class="card" href="{VERTEX_PARTS[key][0]}/" data-anchors="{" ".join(story_fold.anchors(section))}">'
+    pages = [engine_page(engine, out_dir / 'anatomy', revision, built), *(vertex_part_page(key, section, out_dir, revision, built) for key, section in parts.items())]
+    cards = (f'<a class="card" href="anatomy/" data-anchors="anatomy {" ".join(g["slug"] for g in engine["groups"])}"><strong>{story_engine.TITLES["parts"]}</strong>'
+             '<span>Ten groups of parts, labelled on the engine the ship carries today.</span></a>')
+    cards += ''.join(f'<a class="card" href="{VERTEX_PARTS[key][0]}/" data-anchors="{" ".join(story_fold.anchors(section))}">'
                     f'<strong>{esc(VERTEX_PARTS[key][1])}</strong><span>{esc(VERTEX_PARTS[key][2])}</span></a>' for key, section in parts.items())
     lineage = f"""<div class="grid2">
  <div class="panel"><h3>A · {esc(r["name"])} <code>{esc(r["id"])}</code> {esc(r["version"])}</h3>
@@ -1298,7 +1322,6 @@ def vertex_page(spec, out_dir, revision, built):
 
 
 VERTEX_PARTS = {       # section id: (folder, title, the answer in one sentence)
-    'anatomy': ('anatomy', 'What the engine is made of', 'Every part of one compact engine in ten groups, from the cage to the cryogenic lines.'),
     'structure': ('structure', 'Can its frame carry the load?', 'On paper yes, once the cage and the cluster frame grow heavier than first drawn.'),
     'magnet': ('magnets', 'Can its magnets hold the burn?', 'Not yet: no set of currents inside the drawn engine passes every requirement.'),
     'plasma': ('plasma', 'Does the plasma push the ship?', 'Not shown: too much of each pulse strikes the shield, and a clean exit from the nozzle is unproven.'),
@@ -1309,6 +1332,17 @@ VERTEX_PARTS = {       # section id: (folder, title, the answer in one sentence)
     'dynamic': ('moving-parts', 'Would moving parts help?', 'Only locally: they protect single parts, the heat balance hardly changes.'),
     'adaptive': ('adaptive', 'An engine that unfolds before ignition', 'Rings that slide into place and align themselves are worth building in; folding coils are not.'),
 }
+
+
+def engine_page(engine, out_dir, revision, built):
+    title, answer = story_engine.TITLES['parts'], 'Ten groups of parts work together. Pick a label, or turn the engine in 3D.'
+    body = f"""<header><p class="eyebrow">Engineering · {esc(SIM_NAME["fiji-drive"])}</p><h1>{esc(title)}</h1>
+<p class="lead">{esc(answer)}</p></header>
+{story_engine.anatomy_page(engine)}
+<p><a class="go" href="../../fiji-drive/">See the {esc(SIM_NAME["fiji-drive"])} fire</a> · <a href="../">How the drive became four engines</a></p>"""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / 'index.html').write_text(page(f'{title} · Wayfarer engineering', answer, body, 3, revision, built, story_engine.HEAD))
+    return 'engineering/vertex/anatomy/index.html'
 
 
 def vertex_part_page(key, section, out_dir, revision, built):
@@ -2021,7 +2055,7 @@ def adaptive_svgs(R):
     defs = '<defs><marker id="ad-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>'
     return (f'<figure><svg class="figure-svg field" viewBox="0 0 {W} {H}" role="img" aria-label="Half-section of the engine with field lines and the L4 carriage">{defs}'
             f'<rect class="bg" width="{W}" height="{H}"/>{axis}{lines}{shield}{cage}{rail}{coils}{burn}{leg}</svg><figcaption>Half-section of one engine (axis at the bottom, '
-            f'exhaust to the right). Field lines are traced from the coil currents (thin filaments, vertex_magnet); they are an engineering view, not objects. '
+            f'exhaust to the right). Field lines are traced from the coil currents (thin filaments); they are an engineering view, not objects. '
             f'The L4 loop slides forward on the straightened rail when the engine is cold and returns to its canon station before the field forms.</figcaption></figure>')
 
 
@@ -2122,9 +2156,9 @@ def source_svgs(R):
         y = 20+i*(bh+8); x = x0; vals = dict(photon_share=b['photon_share'], neutron_share=b['neutron_share'], useful_share=max(b['useful_share'], 0.0))
         vals['rest'] = max(0.0, 1.0-sum(vals.values()))
         bars += f'<text class="ax" x="4" y="{y+15}">{esc(cid)}{"*" if bn == "optimistic" else ""}</text>'
-        for k, cl, _ in seg:
+        for k, cl, label in seg:
             w = vals[k]*bw
-            bars += f'<rect class="sv-{cl}" x="{x:.1f}" y="{y}" width="{w:.1f}" height="{bh}"><title>{esc(cid)} {esc(k)} {100*vals[k]:.1f} %</title></rect>'
+            bars += f'<rect class="sv-{cl}" x="{x:.1f}" y="{y}" width="{w:.1f}" height="{bh}"><title>{esc(cid)} {esc(label)} {100*vals[k]:.1f} %</title></rect>'
             x += w
     leg = ''.join(f'<rect class="sv-{cl}" x="{x0+i*130}" y="{H-18}" width="10" height="10"/><text class="ax" x="{x0+i*130+14}" y="{H-9}">{esc(lab)}</text>'
                   for i, (_, cl, lab) in enumerate(seg))
@@ -2621,32 +2655,6 @@ def fiji_section(spec):
 </section>"""
 
 
-def engine_anatomy(spec, vi):
-    """Section 4 of engineering/vertex/: the engine's functional categories from vertex_inspect (the same records Explore Ship inspects),
-    each linking to its Weakest Links and Breakthrough Lab records by id (the registries stay on their own pages) and to the viewer."""
-    recs = vi.records(spec)
-    swatch = lambda rgb: f'<i class="sw" style="background:rgb({",".join(str(round(255 * c)) for c in rgb)})" aria-hidden="true"></i>'
-    cards = []
-    for c in vi.categories(spec):
-        parts = [r for r in recs if r['category'] == c['id']]
-        stems = list(dict.fromkeys((r['stem'], r['units']) for r in parts))
-        names = ', '.join(f'{esc(vi.display_name(s))}{f" ×{n}" if n > 1 else ""}' for s, n in stems)
-        links = ', '.join([f'<a href="../weakest-links/#{w}"><code>{w}</code></a>' for w in c['weakest_links']]
-                          + [f'<a href="../breakthrough-lab/#{b}"><code>{b}</code></a>' for b in c['breakthroughs']]) or 'none declared'
-        cards.append(f'''<div class="panel anatomy" id="anatomy-{c["id"].lower().replace("_", "-")}">
- <h3>{swatch(c["color"])} {esc(c["title"])} <span class="meta">{c["parts"]} part{"s" if c["parts"] != 1 else ""}</span></h3>
- <p>{esc(c["purpose"])}</p><p><b>How it works:</b> {esc(c["how"])}</p>
- <p class="meta"><b>Physics:</b> {esc(c["physics"])} <b>Speculative:</b> {esc(c["speculative"])} <b>Open:</b> {esc(c["open"])}</p>
- <p class="meta"><b>Interfaces:</b> {", ".join(f"<code>{esc(i)}</code>" for i in c["interfaces"]) or "none"} · <b>Research records:</b> {links}</p>
- <details><summary>Parts</summary><p class="meta">{names}</p></details>
- <p><a href="../../viewer/#view=aft&amp;eng=N1&amp;cat={c["id"]}">Inspect in Explore Ship</a></p></div>''')
-    return f"""<section id="anatomy"><h2>4 · Engine anatomy</h2>
-<p>The {len(recs)} logical parts of one Compact Vertex Engine in {len(cards)} functional groups. Explore Ship opens the same records: pick an engine,
-  a group or a part, and it is highlighted on the model with its material, evidence class and interfaces. The swatches are functional review
-  colours, never material colours, and every group is named in text. Masses are {tag("ENGINEERING_PROTOTYPE")} estimates from the drawn volume.</p>
-<div class="grid2">{''.join(cards)}</div></section>"""
-
-
 def lab_ship(spec):
     """The canon ship as Engineering 2.0 draws it for scale, and its mission-ledger numbers (canon operating point)."""
     import layout
@@ -2666,6 +2674,11 @@ FIJI_CROWN = {'commit': '5ec0568', 'report': 'lab/studies/fiji-drive-architectur
 EMERGENCY_G = 10            # the design case of issue #27: an emergency acceleration, no duration and no sustained capability implied
 
 
+def fiji_radiation_gap():
+    crown = json.loads((ROOT / 'data/architecture/fiji_crown.json').read_text())
+    return crown['radiation']['gap']['photons_and_neutrons']
+
+
 def targets_section(spec, revision):
     """The two design targets at the top of the Engineering page (issue #27): what physics supports, what the models reach and what the
     fiction assumes, each line linked to its study. Values come from the parameters and committed study results."""
@@ -2678,7 +2691,6 @@ def targets_section(spec, revision):
     sc = flight['scenario']
     hg = json.loads((ROOT / 'lab/studies/human-acceleration/results/human_g.json').read_text())['headline']
     reg = {e['id']: e for e in tomllib.loads((ROOT / 'data/technology_register.toml').read_text()).get('technology', [])}
-    rad_gap = re.match(r'[\d,.]+x', reg.get('FT-P3-03', {}).get('limitation', ''))
     fc = FIJI_CROWN
     fc_link = f'{REPO}/blob/{fc["commit"]}/{fc["report"]}'
     reg_link = f'{REPO}/blob/{revision}/data/technology_register.toml'
@@ -2688,7 +2700,7 @@ def targets_section(spec, revision):
       <dt>Physics today</dt>
       <dd>The rocket equation allows it if the exhaust is fast enough: the four burns add up to {4 * v:.3f} c of speed change. No drive built
         today comes close, and the <a href="studies/four-burn-mission/">four-burn study</a> closes the round trip only with a pulsed
-        D-³He drive far below 1 G.</dd>
+        D-³He drive far below 1 g.</dd>
       <dt>What our models reach</dt>
       <dd>The <a href="studies/wsi-architecture/">ship shown today</a> carries the propellant for {v} c with the drive as designed, and that
         drive is itself fiction.</dd>
@@ -2696,17 +2708,17 @@ def targets_section(spec, revision):
         <strong>{fc["four_burn_c"]} c</strong> on a full return, close to the target but not proof of it. One way, {v} c works.</dd>
       <dt>Fiction</dt>
       <dd>The Fiji Drive is a declared advance beyond today's technology: <a href="fusion/">where its energy goes</a>.
-        {'In today\'s physics its radiation reaches the machinery at ' + rad_gap.group(0).replace('x', '×') + ' the allowed level.' if rad_gap else 'Its radiation balance is not closed.'}
+        In today's physics its machinery takes {fiji_radiation_gap():,.0f}× the radiation it is allowed.
         <a href="{reg_link}" rel="noopener">The list of declared advances</a>.</dd></dl>'''
     push = f'''<dl>
       <dt>Physics today</dt>
-      <dd>Lying on a couch, an unmodified person stays conscious through {EMERGENCY_G} G for a minute but can work only up to
-        {hg["couch:natural"]["op_60s"]:.1f} G. Standing up, {EMERGENCY_G} G is out of the question. <a href="human-g/">Human limits</a>.</dd>
+      <dd>Lying on a couch, an unmodified person stays conscious through {EMERGENCY_G} g for a minute but can work only up to
+        {hg["couch:natural"]["op_60s"]:.1f} g. Standing up, {EMERGENCY_G} g is out of the question. <a href="human-g/">Human limits</a>.</dd>
       <dt>What our models reach</dt>
-      <dd>The structure of the ship shown today holds at most {wsi["peak_g"]:.2f} G.</dd>
-      <dd>A what-if ship with a <a href="variants/fortress/">braced core</a> is sized to carry {EMERGENCY_G} G for a minute.
+      <dd>The structure of the ship shown today holds at most {wsi["peak_g"]:.2f} g.</dd>
+      <dd>A what-if ship with a <a href="variants/fortress/">braced core</a> is sized to carry {EMERGENCY_G} g for a minute.
         <a href="fortress/">Three ships compared</a>.</dd>
-      <dd>In the <a href="flight/">High-G flight</a> simulation an emergency burn at {EMERGENCY_G} G ({sc["committed_s"]["emergency"]:.0f} s, up to
+      <dd>In the <a href="flight/">High-g flight</a> simulation an emergency burn at {EMERGENCY_G} g ({sc["committed_s"]["emergency"]:.0f} s, up to
         {sc["max_full_s"]["emergency"]:.0f} s) takes that braced core to {nat["peak_structure_use"] * 100:.0f} % of its limit and spends {mass} of
         propellant. This holds for that what-if ship only.</dd>
       <dt>Fiction</dt>
@@ -2724,16 +2736,16 @@ def targets_section(spec, revision):
   </article>
   <article class="target" id="target-acceleration">
     <p class="kicker">Emergency push</p>
-    <p class="target-v">{EMERGENCY_G} G</p>
+    <p class="target-v">{EMERGENCY_G} g</p>
     <p class="target-s">A short emergency case we design towards, not something the ship can do today. Its structure is designed for a
-      gentle ramp up to {spec["mission"]["first_ignition"]["max_accel"]} G.</p>
+      gentle ramp up to {spec["mission"]["first_ignition"]["max_accel"]} g.</p>
     {story_fold.fold(more, push, basis=True)}
   </article>
   </div>
 </section>'''
 
 
-def main_page(site, spec, entries, dropped, problem, revision, built, play=True, lab2=None, seq=None, vertex=False):
+def main_page(site, spec, engine, entries, dropped, problem, revision, built, play=True, lab2=None, seq=None, vertex=False):
     import story_lab
     n = ship_numbers(spec)
     b, m, fi = n['burn'], n['mission'], n['fi']
@@ -2806,16 +2818,19 @@ def main_page(site, spec, entries, dropped, problem, revision, built, play=True,
     cruise = spec["mission"]["target_speed"]["value"]
     unknowns = sum(len(v) for v in open_items.values())
     e2 = story_lab.areas_cards() if lab2 else ''
+    ring = {'rpm': spec['habitat']['rpm'], 'floor_m': n['floor_r'], 'outer_m': spec['habitat']['outer_radius']['value'], 'g': n['spin_g'],
+            'ship_m': sh['length']['value'], 'reach_m': engine['reach_m']}
     body = f'''<header>
   <p class="eyebrow">Wayfarer · Engineering</p>
   <h1>{cruise} c and back</h1>
   <p class="lead">G.U. Wayfarer 001 is a fictional fusion ship that we design as if it had to fly. Here is what it must do, what we have
     drawn so far, and where the design still fails.</p>
 </header>
+{story_how.strip(engine, ring, '../interior/' if play else 'human-g/')}
 <ul class="keynums" aria-label="The ship in three numbers">
   <li><b>{t(m['departure_mass_kg'])}</b>at departure, most of it propellant for the way out and back</li>
   <li><b>{b["peak_thrust_N"] / 1e6:.1f} MN</b>of thrust from four engines</li>
-  <li><b>{b["accel_g"][0]:.2f}–{b["peak_thrust_N"] * m["mass_ratio_per_burn"] ** m["burns"] / m["departure_mass_kg"] / G0:.2f} G</b>of push, rising as the tanks empty</li>
+  <li><b>{b["accel_g"][0]:.2f}–{b["peak_thrust_N"] * m["mass_ratio_per_burn"] ** m["burns"] / m["departure_mass_kg"] / G0:.2f} g</b>of push, rising as the tanks empty</li>
 </ul>
 <section id="ship"><h2>The ship today</h2>
   <p>A {sh["length"]["value"]:.0f} m ship built for a crew of {crew}: a cone-shaped shield in front, two turning habitat rings, a tank farm, three
@@ -2883,8 +2898,8 @@ def main_page(site, spec, entries, dropped, problem, revision, built, play=True,
 </section>'''
     (site / 'engineering/index.html').write_text(page('Engineering', 'What the fusion ship G.U. Wayfarer 001 must do, what is drawn '
                                                       'so far and where the design still fails.', body, 1, revision, built,
-                                                      '\n<link rel="stylesheet" href="lab.css">' if lab2 else '',
-                                                      guide=('engineering', 'What the ship must do, what exists and where the design still fails.', 'Start with the open problems.', ('Open problems', 'problems/'))))
+                                                      '\n<link rel="stylesheet" href="engine.css">' + ('\n<link rel="stylesheet" href="lab.css">' if lab2 else ''),
+                                                      guide=('engineering', 'What the ship must do, what exists and where the design still fails.', 'Look at the five pictures, then at what still fails.', ('Open problems', 'problems/'))))
 
 
 PROBLEMS = {       # register id: (the problem as a visitor would ask it, one sentence)
@@ -3017,12 +3032,13 @@ def build(root, site, revision=None, built=None, play=True):
     if lab2 is not None:
         import story_lab
         pages += story_lab.build(Path(site), lab2, lab_ship(spec), page, revision, built)
-    vertex = vertex_page(spec, out / 'vertex', revision, built)
+    engine = story_engine.publish(spec, out)
+    vertex = vertex_page(spec, engine, out / 'vertex', revision, built)
     if vertex:
         pages += vertex
     problems_page(problem['entry'], problem['data'], spec, out / 'problems', revision, built)
     pages.append('engineering/problems/index.html')
-    main_page(Path(site), spec, entries, dropped, problem, revision, built, play, lab2, seq, vertex)
+    main_page(Path(site), spec, engine, entries, dropped, problem, revision, built, play, lab2, seq, vertex)
     for slug in PLAIN_PAGES:
         if (out / slug / 'index.html').exists():
             plain_words.rewrite(out / slug)

@@ -3,11 +3,15 @@
 Built in the sector frame (+X axial, +Y radially outward = down in spin, +Z tangential; deck at y 0) into WF_DETAIL_RA1_BRT.blend, which
 WF_HABITAT links at the sector instance (1, 1). The whitebox berths stay as they are; this pack dresses them: a mattress, a pillow at the
 head (fore) end and a sleep-restraint strap on every platform, a privacy curtain on a rail across every berth mouth (the aisle side for
-berths 1-3, the aft end above the footboard for berths 4-6) drawn back to the foot, a photo card on the berth's outer wall, a stencilled
+berths 1-3, the aft end above the footboard for berths 4-6) drawn back to the foot in pleats, a blanket folded over the foot half, a pocket
+strip for personal things and a photo card on the berth's outer wall, two hand loops by the mouth, a stencilled
 berth number and a crew-colour name tab on each platform edge, and the hygiene cubicle's door skin with its label. Owned with
 data/detail/ra1_berths.toml.
 """
+from functools import partial
 import production_detail as pd
+
+lettering = partial(pd.lettering, curve_steps=3)
 
 PACK = 'ra1_berths'
 ASM = 'RA1.BRT'
@@ -33,6 +37,21 @@ def slab(name, family, material, cls, fn, lo, hi, bevel=0.0):
     return pd.element(ASM, family, name, material, cls, fn, vs, fs, bevel=bevel)
 
 
+def pleated(run, a0, a1, across, top, bottom, thickness, depth, pitch):
+    """A curtain hanging from top to bottom along axis run (0 or 2) between a0 and a1, folded depth deep about across; closed solid."""
+    n = max(2*round(abs(a1-a0)/pitch), 4); vs, fs = [], []
+    for k in range(n+1):
+        a = a0+(a1-a0)*k/n; c = across+(depth if k % 2 else -depth)
+        for y in (top, bottom):
+            for d in (-thickness/2, thickness/2):
+                p = [0.0, y, 0.0]; p[run] = a; p[2-run] = c+d; vs.append(tuple(p))
+    for k in range(n):
+        i, j = 4*k, 4*k+4
+        fs += [(i, i+2, j+2, j), (i+1, j+1, j+3, i+3), (i, j, j+1, i+1), (i+2, i+3, j+3, j+2)]
+    fs += [(0, 1, 3, 2), (4*n, 4*n+2, 4*n+3, 4*n+1)]
+    return vs, (fs if (a1 > a0) == (run == 0) else [f[::-1] for f in fs])
+
+
 @pd.builder(ASM)
 def berth_elements(s):
     q = pd.params(s, PACK); P = parts(s); V = spaces(s); out = []; F = 'ENGINEERING_FLEXIBLE'; ART = 'ARTISTIC'
@@ -51,27 +70,43 @@ def berth_elements(s):
             zm = (P[f'Bunk_{k}.Lid']['min'][2]+z0)/2
             a, b = (x0, yr, zm), (x1, yr, zm)
             out.append(pd.element(ASM, fam, f'RA1_Curtain_Rail_{k}', 'ra1_rail', F, 'curtain rail across the berth mouth', *pd.rod(a, b, r)))
-            out.append(slab(f'RA1_Curtain_{k}', fam, place, ART, 'privacy curtain, drawn to the foot', (x0, yr+r, zm-ct/2), (x0+(x1-x0)*q['curtain_open'], top-.01, zm+ct/2)))
+            out.append(pd.element(ASM, fam, f'RA1_Curtain_{k}', place, ART, 'privacy curtain, drawn to the foot',
+                                  *pleated(0, x0, x0+(x1-x0)*q['curtain_open'], zm, yr+r, top-.01, ct, q['pleat_m'][0], q['pleat_m'][1])))
             plat = P[f'Bunk_{k}.Platform']; tw, th = q['tab_m']; ze = plat['min'][2]
             out.append(slab(f'RA1_Name_Tab_{k}', fam, place, ART, 'name tab in the crew place colour', (x1-.05-tw, plat['min'][1]+.025, ze-d), (x1-.05, plat['min'][1]+.025+th, ze)))
-            out.append(pd.lettering(ASM, fam, f'RA1_Berth_Number_{k}', 'xf_mark', 'berth number', f'A1-{k}', (x0+.20, (plat['min'][1]+plat['max'][1])/2, ze-d),
+            out.append(lettering(ASM, 'Berth_Numbers', f'RA1_Berth_Number_{k}', 'xf_mark', 'berth number', f'A1-{k}', (x0+.20, (plat['min'][1]+plat['max'][1])/2, ze-d),
                                     X, (0.0, -1.0, 0.0), q['number_h_m']))
         else:                                    # berths 4-6: the mouth is the aft end above the footboard
             xm = (foot['min'][0]+x0)/2; zo = P[f'Bunk_{k}.Panel_Outer']['min'][2]
             a, b = (xm, yr, z0), (xm, yr, zo)
             out.append(pd.element(ASM, fam, f'RA1_Curtain_Rail_{k}', 'ra1_rail', F, 'curtain rail across the berth mouth', *pd.rod(a, b, r)))
-            out.append(slab(f'RA1_Curtain_{k}', fam, place, ART, 'privacy curtain, drawn to the outer wall', (xm-ct/2, yr+r, zo-(zo-z0)*q['curtain_open']), (xm+ct/2, foot['min'][1]-.01, zo)))
+            out.append(pd.element(ASM, fam, f'RA1_Curtain_{k}', place, ART, 'privacy curtain, drawn to the outer wall',
+                                  *pleated(2, zo-(zo-z0)*q['curtain_open'], zo, xm, yr+r, foot['min'][1]-.01, ct, q['pleat_m'][0], q['pleat_m'][1])))
             tw, th = q['tab_m']; xf = foot['min'][0]
             out.append(slab(f'RA1_Name_Tab_{k}', fam, place, ART, 'name tab in the crew place colour', (xf-d, foot['min'][1]+.03, zo-.06-tw), (xf, foot['min'][1]+.03+th, zo-.06)))
-            out.append(pd.lettering(ASM, fam, f'RA1_Berth_Number_{k}', 'xf_mark', 'berth number', f'A1-{k}', (xf-d, (foot['min'][1]+foot['max'][1])/2+.03, z0+.25),
+            out.append(lettering(ASM, 'Berth_Numbers', f'RA1_Berth_Number_{k}', 'xf_mark', 'berth number', f'A1-{k}', (xf-d, (foot['min'][1]+foot['max'][1])/2+.03, z0+.25),
                                     (0.0, 0.0, -1.0), (0.0, -1.0, 0.0), q['number_h_m']))
         pw_, ph_ = q['photo_m']; zw = z1; yc = (y0+y1)/2
+        bt = q['blanket_m']; xb = x0+m+(x1-x0)*q['blanket_share']
+        out.append(slab(f'RA1_Blanket_{k}', fam, 'ra1_blanket', ART, 'blanket over the foot half', (x0+m+.01, top-mt-bt, z0+m+.01), (xb, top-mt, z1-m-.01), .008))
+        out.append(slab(f'RA1_Blanket_Fold_{k}', fam, place, ART, 'blanket hem in the crew place colour', (xb-.14, top-mt-2*bt, z0+m+.01), (xb, top-mt-bt, z1-m-.01), .008))
+        px, py, pz = q['pocket_m']; xp = x1-q['pocket_x_m']
+        out.append(slab(f'RA1_Pocket_Back_{k}', fam, 'ra1_strap', F, 'personal pocket strip on the berth wall', (xp-3*px-.03, yc-py/2-.03, zw-.004), (xp+.03, yc+py/2+.02, zw)))
+        for j in range(3):
+            xa = xp-(j+1)*px
+            out.append(slab(f'RA1_Pocket_{k}_{j+1}', fam, 'ra1_pocket', F, 'personal pocket', (xa+.008, yc-py/2, zw-pz), (xa+px-.008, yc+py/2, zw-.004), .006))
+        out.append(slab(f'RA1_Book_{k}', fam, place, ART, 'book in the pocket', (xp-px+.03, yc-py/2-.07, zw-pz+.012), (xp-.03, yc-py/2, zw-.012)))
+        out.append(slab(f'RA1_Tablet_{k}', fam, 'ra1_tablet', ART, 'tablet in the pocket', (xp-3*px+.03, yc-py/2-.05, zw-.026), (xp-2*px-.02, yc-py/2, zw-.014)))
+        for j, xh in enumerate(q['loop_x_m'], 1):
+            out.append(slab(f'RA1_Hand_Loop_{k}_{j}', fam, 'ra1_loop', F, 'hand loop on the berth wall', (x0+xh, yc-.09, zw-.022), (x0+xh+.03, yc+.09, zw-.016)))
+            for e, yh in enumerate((yc-.09, yc+.07)):
+                out.append(slab(f'RA1_Hand_Loop_{k}_{j}_End_{e+1}', fam, 'ra1_loop', F, 'hand loop anchor', (x0+xh, yh, zw-.016), (x0+xh+.03, yh+.02, zw)))
         out.append(slab(f'RA1_Photo_{k}', fam, 'ra1_photo', ART, 'photo card on the berth wall', (x1-.45-pw_, yc-ph_/2, zw-d), (x1-.45, yc+ph_/2, zw)))
     # Hygiene cubicle: a door skin on its aisle face with a recessed pull and its label.
     h = P['Hygiene']; zf = h['max'][2]; i = q['door_inset_m']; x0, x1 = h['min'][0]+i, h['max'][0]-i
     out.append(slab('RA1_Hygiene_Door', 'Hygiene', 'ra1_door', F, 'hygiene cubicle door skin', (x0, h['min'][1]+i, zf), (x1, -.02, zf+d), .001))
     out.append(slab('RA1_Hygiene_Pull', 'Hygiene', 'ra1_rail', F, 'recessed door pull', (x0+.04, -1.15, zf+d), (x0+.06, -.95, zf+2*d*.66)))
-    out.append(pd.lettering(ASM, 'Hygiene', 'RA1_Hygiene_Label', 'xf_mark', 'cubicle label', 'HYGIENE', ((x0+x1)/2, -1.75, zf+2*d), (-1.0, 0.0, 0.0),
+    out.append(lettering(ASM, 'Hygiene', 'RA1_Hygiene_Label', 'xf_mark', 'cubicle label', 'HYGIENE', ((x0+x1)/2, -1.75, zf+2*d), (-1.0, 0.0, 0.0),
                             (0.0, -1.0, 0.0), q['door_label_h_m']))
     return out
 

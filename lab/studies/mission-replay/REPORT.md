@@ -234,6 +234,14 @@ section 12, on the production ship instead of the lab candidates. Both section 1
 - Re-running `replay.py` would rewrite the label to the current baseline with otherwise identical numbers; keep the committed
   historical label unless the replay itself is re-flown.
 
+## 15. The leg with today's ship
+
+- `today.py` flies the same scenarios with the ship shown today (`ship_today.py`: length, masses, radiators and engine places from
+  `data/wayfarer_3d.toml`) and writes `results/leg_today.json`, which the website reads. `replay.py` and `results/dpa4.json` are unchanged.
+- Reference leg: 16,356 t at departure, 150.4 days (36.9 d speeding up, 83.2 d coasting, 30.3 d braking), 6,588 t of propellant, at most
+  0.21 g and 21.77 MN. The interlock checks are clean in all seven scenarios.
+- The dust counts leave out the Stern Shield, and the films still show the earlier flight.
+
 ## Sources
 
 `lab/studies/directional-protection` (DPA-1), `lab/variants/fiji-exhaust-modes` (DPA-2), `lab/variants/eye-lance-modes` (DPA-3),

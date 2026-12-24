@@ -28,7 +28,8 @@ def load(root=ROOT):
         if f['value'] == '':
             f['value'] = None
         assert (f['value'] is None) == (f['status'] == 'OPEN'), f'telemetry.{key}: OPEN fields carry no value and only OPEN fields are empty'
-    chars = tomllib.loads((root / 'data/characters.toml').read_text())['human']
+    characters = tomllib.loads((root / 'data/characters.toml').read_text()); chars = characters['human']
+    data['palette'].update({k: characters['crew_palette'][v] for k, v in data['crew_colours'].items()})
     for v in data['variant'].values():
         assert v['wearer'] in chars and chars[v['wearer']]['kind'] == 'induction', f"variant wearer {v['wearer']} must be an induction character"
     for key, f in data.get('thermal_case', {}).items():          # 45 H rows: OPEN REQUIRED stays None

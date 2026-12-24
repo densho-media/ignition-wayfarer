@@ -65,16 +65,16 @@ def materials(pal, band_rgb, band_name='Band', owner=None):
     interfaces); the role colour of the variant marks its bands and plate. PROTOTYPE colours until Art Style and Fashion define them."""
     S = SYSTEM; o = owner
     M = dict(
-        shell=fabric(mat('Pressure_Garment_OffWhite', (.79, .78, .74), .74, 0.0, S['suit'][:3], owner=o)),
+        shell=fabric(mat('Pressure_Garment_OffWhite', tuple(pal['shell']), .74, 0.0, S['suit'][:3], owner=o)),
         fabric_grey=fabric(mat('Technical_Grey_Textile', (.50, .50, .48), .78, 0.0, S['suit'][:3], owner=o)),
         joint=fabric(mat('Flex_Joint_Dark', (.075, .078, .086), .82, 0.0, (.25, .25, .27), owner=o), 700, .10),
         glove=fabric(mat('Glove_Warm_Grey', (.46, .46, .44), .72, 0.0, S['suit'][:3], owner=o), 900, .05),
         grip=mat('Glove_Grip_Rubber', (.045, .045, .05), .9, owner=o),
-        hut=mat('Torso_Composite_OffWhite', (.76, .745, .71), .46, 0.0, S['suit'][:3], coat=.25, owner=o),
+        hut=mat('Torso_Composite_OffWhite', tuple(pal['shell']), .46, 0.0, S['suit'][:3], coat=.25, owner=o),
         graphite=mat('Protective_Graphite', (.15, .155, .165), .48, .15, S['frame'][:3], coat=.15, owner=o),
         joint_hw=mat('Bearing_Anodised_Dark', (.10, .105, .115), .38, .7, (.25, .25, .27), owner=o),
         metal=mat('Interface_Titanium', (.56, .56, .57), .30, 1.0, owner=o), steel=mat('Fastener_Steel', (.52, .53, .54), .28, 1.0, owner=o),
-        blue=mat('Accent_Muted_Blue', (.12, .21, .36), .55, 0.0, S['n2'][:3], owner=o),
+        blue=mat('Accent_Blue', tuple(pal['gu_blue']), .55, 0.0, S['n2'][:3], owner=o),
         band=mat(f'Role_{band_name}', tuple(band_rgb), .6, 0.0, S['mark'][:3], owner=o),
         amber=mat('Propulsion_Amber', (.55, .33, .09), .45, .4, S['suit_thr'][:3], owner=o),
         nozzle=mat('Nozzle_Inconel', (.36, .35, .33), .32, 1.0, S['suit_thr'][:3], owner=o),
@@ -87,7 +87,7 @@ def materials(pal, band_rgb, band_name='Band', owner=None):
         copv=mat('COPV_Overwrap', (.18, .23, .32), .38, 0.0, S['n2'][:3], coat=.5, owner=o),
         n2line=mat('N2_Line_Stainless', (.50, .55, .62), .3, 1.0, S['n2'][:3], owner=o),
         red=mat('Emergency_Red', (.46, .07, .05), .5, 0.0, S['emergency'][:3], owner=o),
-        orange=mat('Tether_Orange', (.70, .26, .05), .55, 0.0, S['tether'][:3], owner=o),
+        orange=mat('Tether_Orange', tuple(pal['safety_orange']), .55, 0.0, S['tether'][:3], owner=o),
         yellow=mat('Dock_Marking_Yellow', (.60, .48, .10), .5, 0.0, S['dock'][:3], owner=o),
         dockmetal=mat('Dock_Hard_Anodised', (.30, .30, .29), .32, .9, S['dock'][:3], owner=o),
         rubber=mat('Bumper_Elastomer', (.035, .035, .04), .9, owner=o),

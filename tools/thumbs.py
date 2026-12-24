@@ -4,6 +4,7 @@ model, renders and simulations, never stock imagery. The finished WebP files are
 needs neither Blender nor a browser; run this again when the ship or a simulation changes visibly.
 
   python3 tools/thumbs.py render                     # Blender stills from the saved assets (existing preview scripts) -> runs/wos-thumbs
+  python3 tools/thumbs.py sets <package>             # the film sets as the walk shows them (DOCKED export with characters/), also web/sets/
   python3 tools/thumbs.py capture runs/<site>        # headless Chrome frames of a built site (viewer, simulations, elevation)
   python3 tools/thumbs.py pack [--only <names>]      # crop, resize and encode into web/thumbs/, with web/thumbs/thumbs.json
 
@@ -16,6 +17,7 @@ import argparse
 import base64
 import functools
 import http.server
+import io
 import json
 import os
 import subprocess
@@ -35,8 +37,6 @@ BLENDER = os.environ.get('BLENDER', '/snap/bin/blender')
 
 # Blender stills: (output, script, arguments); captions are drawn into the frame and cropped away in pack.
 RENDERS = [
-    ('entry', 'src/wayfarer/presentation/entry_preview.py', ['--views', 'landing_aisle', '--look', '--size', '960']),
-    ('hero', 'src/wayfarer/presentation/hero_preview.py', ['--views', 'brow', '--size', '960', '--samples', '24', '--state', 'COAST']),
     ('discover', 'src/wayfarer/presentation/discover_preview.py', ['--size', '720', '--samples', '64']),
 ]
 # Crops in source pixels (left, top, right, bottom) and the sizes written; ratio 16:9 for cards, 3:1 for the Overview band, 8:9 for a
@@ -44,13 +44,14 @@ RENDERS = [
 CARD, BAND, PAIR = ((480, 270), (960, 540)), ((960, 320), (1920, 640)), ((360, 405), (600, 675))
 PACK = {
     'ship-side': ('capture/ship-side.png', (250, 49, 1892, 596), BAND, 'Chrome: viewer/, side view, Standard style, interface hidden'),
-    'ship-3d': ('capture/ship-3d.png', (360, 170, 1360, 732), CARD, 'Chrome: viewer/, three-quarter view, Standard style, interface hidden'),
-    'interior': ('entry/entry_landing_aisle.png', (0, 150, 960, 690), CARD, 'Blender: entry_preview.py landing_aisle --look (ring A aisle, ladder well)'),
+    'ship-3d': ('capture/ship-3d.png', (380, 205, 1480, 824), CARD, 'Chrome: viewer/, three-quarter view, Standard style, interface hidden'),
+    'first-look': ('capture/first-look.png', (100, 56, 1600, 900), CARD, 'Chrome: viewer/, from low beside the bow, Standard style, interface hidden'),
+    'interior': ('sets/wayfarer-garden-wide-day.png', None, CARD, 'Godot: the walk\'s Set view, Garden and mess, whole room, daylight'),
     'aboard-inside': ('discover/crew_inside.png', None, PAIR, 'Blender: discover_preview.py crew_inside (ring A habitation aisle, the MPFB '
                       'newcomer and instructor in their outfits, S004 look)'),
     'aboard-outside': ('discover/eva_outside.png', None, PAIR, 'Blender: discover_preview.py eva_outside (the Y155 EVA suit on the tank-farm '
-                       'hull with the companion drone, COAST exterior look)'),
-    'exterior': ('hero/hero_brow.png', (100, 30, 900, 460), CARD, 'Blender: hero_preview.py brow, COAST (bow shield and forward structure)'),
+                       'hull with the companion drone, hero look)'),
+    'exterior': ('capture/exterior.png', (0, 56, 1500, 900), CARD, 'Chrome: viewer/, the habitat rings from outside, Standard style, interface hidden'),
     'sim-fusion-ignition': ('capture/sim-fusion-ignition.png', None, CARD, 'Chrome: engineering/fusion-ignition/?autostart, Thrust stage, stage'),
     'sim-dust': ('capture/sim-dust.png', None, CARD, 'Chrome: engineering/dust/#autostart, stage'),
     'sim-human-g': ('capture/sim-human-g.png', None, CARD, 'Chrome: engineering/human-g/#stack, the envelope chart'),
@@ -66,16 +67,21 @@ PACK = {
     'sim-build': ('capture/sim-build.png', (0, 40, 443, 290), CARD, 'Chrome: engineering/build/#radiator_blades (step 11, hot radiator blades), the stage; left half'),
     'sim-compare': ('capture/sim-compare.png', None, CARD, 'Chrome: engineering/compare/#P08, the stage'),
     'sim-lab': ('capture/sim-lab.png', None, CARD, 'Chrome: engineering/breakthrough-lab/, the builder'),
-    'engineering': ('capture/eng-subsystems.png', (430, 230, 1410, 781), CARD, 'Chrome: viewer/, three-quarter view, Subsystems style (each '
+    'engineering': ('capture/eng-subsystems.png', (380, 205, 1480, 824), CARD, 'Chrome: viewer/, three-quarter view, Subsystems style (each '
                     'functional subsystem in its overlay colour), interface hidden'),
 }
-LIFT = {'exterior': 1.5, 'aboard-outside': 1.4}
+SET_STILL = (1280, 720)
+FIGURE_PNG_LIMIT = 150_000
 # The engineering pages' own stills, written from the same captures as their cards: picture -> (file, crop of the capture, width).
 PAGE_STILLS = {'sim-build': (ROOT / 'web/engineering/build_preview.jpg', (8, 88, 1004, 522), 886),
                'sim-compare': (ROOT / 'web/engineering/compare_preview.jpg', None, 672)}
 # The preview picture of a shared link (wos.SHARE_PICTURE): the whole ship from the side with its name, from the capture of that card.
 SHARE = {'ship-side': (ROOT / 'web/share.jpg', (270, 95, 1872, 545), (1200, 630))}
 LIMIT = {360: 16_000, 480: 24_000, 600: 10_000, 960: 60_000, 1920: 120_000}       # bytes per width (band 960 shares the 960 limit)
+START_PAGE_LIMIT = {'ship-side-1920': 62_000, 'ship-side-960': 26_000, 'ship-3d-960': 29_000}      # the star field costs bytes; web_export.START_IMAGE_BUDGET holds them all
+
+HIDE_INTERFACE = ("const s = document.createElement('style'); s.textContent = '.wos-bar, .wos-sub, .wos-skip, .wos-guide, "
+                  ".viewer-work > :not(canvas) { display: none !important }'; document.head.append(s);")
 
 
 def render():
@@ -85,6 +91,17 @@ def render():
         print(' '.join(cmd), flush=True)
         subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL)
         record_identity({f'{out}/{p.name}': model_identity.current(ROOT) for p in (SRC / out).glob('*.png')})
+
+
+def film_sets(package):
+    import godot_frames
+    import set_cards
+    stills = SRC / 'sets'
+    with tempfile.TemporaryDirectory() as work:
+        godot_frames.draw(godot_frames.project(work, package), SET_STILL, [], [f'--set-stills={stills.resolve()}', f'--stills={SET_STILL[0]}x{SET_STILL[1]}',
+                                                                               '--stills-moods=1', '--stills-kinds=plain'])
+    record_identity({f'sets/{p.name}': model_identity.current(ROOT) for p in stills.glob('*.png')})
+    set_cards.pack(stills)
 
 
 def record_identity(sources):
@@ -105,9 +122,6 @@ def capture(site, chrome_bin, only=()):
     with tempfile.TemporaryDirectory() as profile, open(out / 'chrome.log', 'w') as log:
         chrome = wc.Chrome(chrome_bin, profile, log, sandbox=False)
         page = wc.Page(chrome)
-        hide = ("const s = document.createElement('style'); s.textContent = '.wos-bar, .wos-sub, .wos-skip, .wos-guide, "
-                ".viewer-work > :not(canvas) { display: none !important }'; document.head.append(s);")
-
         identity = (json.loads((site / 'viewer/build.json').read_text()).get('model_identity')
                     if (site / 'viewer/build.json').exists() else None)
         captured = {}
@@ -119,7 +133,7 @@ def capture(site, chrome_bin, only=()):
             page.send('Page.navigate', {'url': url + path})
             if not page.wait(ready, 240):
                 raise SystemExit(f'{name}: {path} did not become ready')
-            page.js(hide + (setup or ''))
+            page.js(HIDE_INTERFACE + (setup or ''))
             if then:
                 if not page.wait(then, 240):
                     raise SystemExit(f'{name}: {path} did not finish its setup')
@@ -140,6 +154,9 @@ def capture(site, chrome_bin, only=()):
         viewer = '!!(window.wayfarer && window.wayfarer.model)'
         shot('ship-side', 'viewer/', 1920, 640, viewer, "dispatchEvent(new Event('resize')); window.wayfarer.frame('side');")
         shot('ship-3d', 'viewer/', 1600, 900, viewer, "dispatchEvent(new Event('resize')); window.wayfarer.frame('threequarter');")
+        for name, position, target in (('first-look', (330, 62, 172), (18, 0, 0)), ('exterior', (84, 40, 128), (52, 0, 0))):
+            shot(name, 'viewer/', 1600, 900, viewer, f"dispatchEvent(new Event('resize')); (() => {{ const w = window.wayfarer; "
+                 f"w.camera.position.set(...{list(position)}); w.controls.target.set(...{list(target)}); w.controls.update(); w.wake(); }})()")
         shot('eng-subsystems', 'viewer/', 1600, 900, viewer, "dispatchEvent(new Event('resize')); window.wayfarer.setStyle('subsystem'); "
              "window.wayfarer.frame('threequarter');", settle=12)
         shot('sim-fusion-ignition', 'engineering/fusion-ignition/?autostart', 1600, 900, '!!(window.__fi && window.__fi.ready)',
@@ -226,9 +243,6 @@ def pack(only=()):
             write_share_picture(im, *SHARE[name])
         if crop:
             im = im.crop(crop)
-        if name in LIFT:                            # a dark render, lifted for a small card (no change of content)
-            from PIL import ImageEnhance
-            im = ImageEnhance.Brightness(im).enhance(LIFT[name])
         ratio = sizes[0][0] / sizes[0][1]
         w, h = im.size                              # centre crop to the ratio
         if w / h > ratio:
@@ -241,26 +255,58 @@ def pack(only=()):
             while True:
                 path = OUT / f'{name}-{tw}.webp'
                 im.resize((tw, th), Image.LANCZOS).save(path, 'WEBP', quality=q, method=6)
-                if path.stat().st_size <= LIMIT[tw] or q <= 40:
+                if path.stat().st_size <= START_PAGE_LIMIT.get(path.stem, LIMIT[tw]) or q <= 40:
                     break
                 q -= 6
             files[path.name] = {'bytes': path.stat().st_size, 'quality': q, 'size': [tw, th]}
         record[name] = {'class': wos.THUMBS[name][0], 'alt': wos.THUMBS[name][1], 'method': method,
                         'source_size': list(Image.open(SRC / src).size), 'files': files, 'revision': rev,
-                        **({'model': {**model, 'identity': picture_identity(name, src, sources)}} if wos.THUMBS[name][0] == 'MODEL' else {})}
+                        **({'model': {**model, 'identity': picture_identity(name, src, sources)}} if wos.THUMBS[name][0] == 'MODEL' else {}),
+                        **({'figure': (sources.get(src) or {}).get('figure')} if name in model_identity.SHOWS_A_PERSON else {})}
     (OUT / 'thumbs.json').write_text(json.dumps({'contract': 'WF_WOS_THUMBS', 'git_revision': rev, 'thumbs': record}, indent=1) + '\n')
+    write_stand_ins()
     total = sum(f['bytes'] for r in record.values() for f in r['files'].values())
     print(json.dumps({n: {k: v['bytes'] for k, v in r['files'].items()} for n, r in record.items()}, indent=1), f'\ntotal {total} bytes')
+
+
+def write_figures():
+    """A WebP beside every large PNG figure of the lab entries (1600 px at most), which the engineering pages show instead (story.figures)."""
+    from PIL import Image
+    for png in sorted((ROOT / 'lab').rglob('*.png')):
+        if png.stat().st_size < FIGURE_PNG_LIMIT or png.with_suffix('.svg').exists():
+            continue
+        im = Image.open(png).convert('RGB')
+        im.thumbnail((1600, 1600), Image.LANCZOS)
+        im.save(png.with_suffix('.webp'), 'WEBP', quality=82, method=6)
+
+
+def write_stand_ins():
+    """Each thumbnail as a few blurred pixels in a data URI, which a page shows until the picture is there (wos.thumb)."""
+    from PIL import Image
+    small = {}
+    for path in sorted(OUT.glob('*.webp')):
+        name, width = path.stem.rsplit('-', 1)
+        if int(width) < small.get(name, (10_000,))[0]:
+            small[name] = (int(width), path)
+    out = {}
+    for name, (_, path) in small.items():
+        im = Image.open(path).convert('RGB')
+        data = io.BytesIO()
+        im.resize((24, max(1, round(24 * im.height / im.width))), Image.LANCZOS).save(data, 'WEBP', quality=45, method=6)
+        out[name] = 'data:image/webp;base64,' + base64.b64encode(data.getvalue()).decode()
+    (OUT / 'stand-ins.json').write_text(json.dumps(out, indent=1) + '\n')
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     sub = ap.add_subparsers(dest='cmd', required=True)
     sub.add_parser('render')
+    sub.add_parser('figures')
+    f = sub.add_parser('sets'); f.add_argument('package', type=Path)
     c = sub.add_parser('capture'); c.add_argument('site', type=Path); c.add_argument('--chrome', default=os.environ.get('CHROME', 'google-chrome')); c.add_argument('--only', nargs='*', default=())
     k = sub.add_parser('pack'); k.add_argument('--only', nargs='*', default=())
     a = ap.parse_args()
-    {'render': render, 'pack': lambda: pack(a.only)}.get(a.cmd, lambda: capture(a.site, a.chrome, a.only))()
+    {'render': render, 'figures': write_figures, 'sets': lambda: film_sets(a.package), 'pack': lambda: pack(a.only)}.get(a.cmd, lambda: capture(a.site, a.chrome, a.only))()
 
 
 if __name__ == '__main__':

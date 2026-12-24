@@ -11,6 +11,9 @@ extends Node3D
 const LAYER_BODY := 2
 const SUIT_VARIANT := "instructor"
 
+const SHADOWS_SEEN_TO_M := 45.0
+const ARMOUR_STILL_WARM := 0.5        # the engines' armour some time after the last burn (display)
+
 var pkg: Dictionary
 var rig: Dictionary
 var world: WfEvaWorld
@@ -69,6 +72,7 @@ var backpack: WfEvaBackpack
 var drone_parked := false            # the drone waits at the station while the backpack is worn
 var rings := {}                      # rotor id -> {node, axis, rad_per_s}: the habitat rings turn with the session clock
 var tour: WfExteriorTour
+var engine_glow: WfEngineGlow
 var pointer: WfFlightPointer
 var ship_map: WfExteriorMap
 var solar: WfSolarView = null                  # WF-9 (#93): the solar system around the ship from the session's flight
@@ -85,6 +89,7 @@ func _ready() -> void:
 	rig = _json(["res://generated/wf_sim_rig.json", ProjectSettings.globalize_path("res://").path_join("../data/simulations/wf_sim_rig.json")])
 	field = WfFrameField.new(rig["dynamics"], "SHIP", "EVA")
 	_environment()
+	_shadows_near_the_astronaut()
 	_ship()
 	solar = WfSolarView.new()                       # WF-9 (#93): the Sun, Earth, Mars and Jupiter where the flight has the ship now
 	solar.with_light = false                        # EVA keeps its own lighting (its training presets set the scene)
@@ -95,6 +100,9 @@ func _ready() -> void:
 	world.name = "EvaWorld"
 	add_child(world)
 	world.build(pkg)
+	engine_glow = WfEngineGlow.new(pkg.get("engines", {}))
+	engine_glow.set_heat(ARMOUR_STILL_WARM)
+	add_child(engine_glow)
 	walk_speed = float(pkg["rules"]["walk_speed_m_s"])
 	_bodies()
 	backpack = WfEvaBackpack.new(self)
@@ -120,6 +128,7 @@ func _ready() -> void:
 		start_tour()
 	else:
 		_view_from_outside_the_hatch()
+		scenario.offer_first_goal()
 	WfWebPage.scene("exterior")
 	WfSession.enter("exterior", ship, func(): return (suit.global_position if active == "suit" else drone.global_position) if is_instance_valid(suit) else null)
 	if not WfSession.arrived_from.is_empty():
@@ -135,6 +144,8 @@ func _ready() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--shots="):
 			_shots(a.substr(8))
+		elif a.begins_with("--stop-stills="):
+			_stop_stills(a.substr(14))
 
 ## Review stills (-- --shots=<dir>, needs a rendering display): the five camera modes at the hatch, then the drone undocked.
 func _shots(dir: String) -> void:
@@ -174,6 +185,29 @@ func _shots(dir: String) -> void:
 		print("WF_EVA_OPS_SHOT ", p[2])
 	get_tree().quit()
 
+## The view at every stop of the flight round the ship as a still picture without readings (-- --stop-stills=<dir>, needs a rendering display).
+func _stop_stills(dir: String) -> void:
+	DirAccess.make_dir_recursive_absolute(dir)
+	hud.visible = false
+	pointer.visible = false
+	suit_vis.visible = false
+	drone_vis.visible = false
+	let_go_for_flight()
+	set_physics_process(false)
+	solar.with_labels = false
+	for i in tour.checkpoints.size():
+		tour.stand_at(i)
+		framed = 1.0
+		cam_yaw = 0.0
+		cam_pitch = 0.0
+		cam_dist = FRAMING_DISTANCE_M
+		for f in 3:
+			await get_tree().process_frame
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_png(dir.path_join("stop_%02d_%s.png" % [i + 1, str(tour.checkpoints[i]["id"]).to_lower()]))
+		print("WF_EVA_OPS_STILL ", tour.checkpoints[i]["id"])
+	get_tree().quit()
+
 func _json(paths: Array) -> Dictionary:
 	for p in paths:
 		if FileAccess.file_exists(p):
@@ -182,24 +216,25 @@ func _json(paths: Array) -> Dictionary:
 				return d
 	return {}
 
+func _shadows_near_the_astronaut() -> void:
+	var lights := find_children("*", "DirectionalLight3D", true, false)
+	lights.sort_custom(func(a, b): return a.light_energy > b.light_energy)
+	if lights.is_empty():
+		return
+	var sun := lights[0] as DirectionalLight3D
+	sun.shadow_enabled = true
+	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
+	sun.directional_shadow_max_distance = SHADOWS_SEEN_TO_M
+	sun.directional_shadow_fade_start = 0.7
+	sun.shadow_normal_bias = 1.0
+
 func _environment() -> void:
-	var env := Environment.new()
-	env.background_mode = Environment.BG_COLOR
-	env.background_color = Color(0.01, 0.012, 0.02)
-	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color(0.22, 0.24, 0.3)
-	env.ambient_light_energy = 0.6
+	var hero := WfHeroLook.record()
 	var we := WorldEnvironment.new()
-	we.environment = env
+	we.environment = WfHeroLook.environment(hero)
 	add_child(we)
-	var sun := DirectionalLight3D.new()
-	sun.light_energy = 1.6
-	sun.rotation = Vector3(-0.6, 0.9, 0.0)
-	add_child(sun)
-	var fill := DirectionalLight3D.new()
-	fill.light_energy = 0.35
-	fill.rotation = Vector3(0.5, -2.2, 0.0)
-	add_child(fill)
+	add_child(WfHeroLook.key_light(hero))
+	add_child(WfHeroLook.fill_light(hero))
 
 func _ship() -> void:
 	for p in ["res://generated/wayfarer_docked.glb"]:
@@ -383,6 +418,8 @@ func _boot_points() -> void:
 func _animate_suit() -> void:
 	if not suit_model_ok:
 		return
+	var loose := not suit.held and not suit.standing and (suit.boots == null or suit.boots.count() == 0)
+	suit_rig.trail_behind(suit.linear_velocity if loose else Vector3.ZERO, suit.angular_velocity if loose else Vector3.ZERO, get_process_delta_time())
 	var b := suit.boots
 	if b != null and b.events.size() != _boot_events_seen:
 		var ev: Dictionary = b.events[b.events.size() - 1]
@@ -729,6 +766,7 @@ func _physics_process(dt: float) -> void:
 	var k := 0.25 if fine else 1.0
 	var braking := WfInput.held("evaops.brake")
 	_let_go_to_fly(t_in, dt)
+	_tell_the_edge(dt)
 	# player stick to the active body; the other keeps its explicit control
 	var scripted_suit: bool = check != null and check.suit_goal != null
 	var scripted_drone: bool = check != null and check.drone_goal != null and not docked and dops.mode == WfDroneOps.Mode.MANUAL
@@ -739,7 +777,7 @@ func _physics_process(dt: float) -> void:
 	elif suit_ctl.hold_pos and tour.touring and tour.takes_stick(t_in, r_in):
 		suit_ctl.hold_pos = false
 	if tour.travelling:
-		tour.fly()
+		tour.fly(dt)
 	elif scripted_suit:
 		suit_ctl.step_goto(check.suit_goal, Vector3.ZERO, check.suit_face, check.suit_vmax, check.suit_up)
 		if scripted_drone:
@@ -810,6 +848,15 @@ func _let_go_to_fly(t_in: Vector3, dt: float) -> void:
 		rail_reminder_s = RAIL_REMINDER_EVERY_S
 		say("You are holding the rail: press %s to let go, or %s to push off." % [key("evaops.grab"), key("evaops.push")], false)
 
+const EDGE_REMINDER_EVERY_S := 8.0
+var edge_reminder_s := 0.0
+
+func _tell_the_edge(dt: float) -> void:
+	edge_reminder_s = maxf(0.0, edge_reminder_s - dt)
+	if suit.boots != null and suit.boots.blocked == "edge" and edge_reminder_s <= 0.0:
+		edge_reminder_s = EDGE_REMINDER_EVERY_S
+		say("Edge of the hull. Press %s to push off." % key("evaops.push"))
+
 func _suit_step(t_in: Vector3, r_in: Vector3, k: float, braking: bool) -> void:
 	suit_ctl.throttle = k
 	suit_ctl.brake = braking or (check != null and check.brake)
@@ -877,6 +924,8 @@ const CAMS := {"suit": ["THIRD PERSON", "HELMET"], "drone": ["CHASE", "SENSOR", 
 
 func _camera() -> void:
 	var lk := WfInput.take_look()
+	if lk != Vector2.ZERO:
+		framing = false
 	cam_yaw -= lk.x
 	cam_pitch = clampf(cam_pitch - lk.y, -1.4, 1.4)
 	var mode: String = CAMS[active][cam_mode[active]]
@@ -886,7 +935,7 @@ func _camera() -> void:
 		if mode == "HELMET":
 			cam.global_transform = Transform3D(b.rotated(b.y, PI) * Basis(Vector3.UP, cam_yaw * 0.5) * Basis(Vector3.RIGHT, cam_pitch * 0.5), f * Vector3(0, 1.64, 0.12))
 		else:
-			_orbit(f * Vector3(0, 1.1, 0), b)
+			_orbit(f * Vector3(0, 1.1, 0), _view_axes(b), cam_dist, OVER_THE_SHOULDER)
 	else:
 		var f := drone_frame() if not docked else dock_world()
 		var b := f.basis.orthonormalized()
@@ -900,13 +949,45 @@ func _camera() -> void:
 				_orbit(f.origin, b, 2.0)
 
 ## Third person: an orbit about the body in its own frame (horizon independent: up is the body's up).
-func _orbit(target: Vector3, b: Basis, dist := -1.0) -> void:
-	var d := cam_dist if dist < 0.0 else dist
+## `beside` moves the camera right and up by that share of the distance, so the body stands lower left and the view past it is free.
+func _orbit(body: Vector3, b: Basis, dist: float, beside := Vector2.ZERO) -> void:
+	var d := dist
 	if WfInput.compact() and WfInput.touch.narrow():
 		d *= UPRIGHT_CAMERA_PULL_BACK
-	var turn := _turn_past_obstacles(target, b, d)
-	var p := _in_front_of_obstacles(target, target + _camera_offset(b, turn, d))
-	cam.global_transform = Transform3D(Basis.IDENTITY, p).looking_at(target, b.y)
+		beside.x *= UPRIGHT_SHOULDER
+	var turn := _turn_past_obstacles(body, b, d)
+	var back := _camera_offset(b, turn, d)
+	var right := (-back).cross(b.y).normalized()
+	var target := body + (right * beside.x + b.y * beside.y) * d
+	if not ray(body, target).is_empty():
+		target = body
+	var p := _in_front_of_obstacles(target, target + back)
+	cam.global_transform = Transform3D(Basis.IDENTITY, p).looking_at(p - back, b.y)
+
+## At a stop the view settles on the part the stop shows, seen past the astronaut, until the visitor looks around or flies on.
+func frame_view() -> void:
+	framing = true
+	cam_yaw = wrapf(cam_yaw, -PI, PI)
+
+func _view_axes(b: Basis) -> Basis:
+	var dt := get_process_delta_time() / maxf(Engine.time_scale, 1.0)
+	if tour.viewing < 0:
+		framing = false
+	framed = move_toward(framed, 1.0 if tour.viewing >= 0 and (framing or framed > 0.0) else 0.0, dt / FRAMING_S)
+	if framing:
+		var k := minf(1.0, dt * 2.5)
+		cam_yaw = lerpf(cam_yaw, 0.0, k)
+		cam_pitch = lerpf(cam_pitch, 0.0, k)
+		cam_dist = lerpf(cam_dist, FRAMING_DISTANCE_M, k)
+	return b.slerp(tour.view_facing, smoothstep(0.0, 1.0, framed)) if framed > 0.0 else b
+
+const OVER_THE_SHOULDER := Vector2(0.24, 0.13)
+const UPRIGHT_SHOULDER := 0.4
+const FRAMING_S := 2.0
+const FRAMING_DISTANCE_M := 5.0
+
+var framing := false
+var framed := 0.0
 
 const UPRIGHT_CAMERA_PULL_BACK := 1.6
 const CAMERA_CLEARANCE_M := 0.3
@@ -949,6 +1030,7 @@ func _unhandled_input(e: InputEvent) -> void:
 	if pkg.is_empty():
 		return
 	if e is InputEventMouseMotion and Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
+		framing = false
 		cam_yaw -= e.relative.x * 0.005
 		cam_pitch = clampf(cam_pitch - e.relative.y * 0.005, -1.4, 1.4)
 	if e is InputEventMouseButton and e.pressed:
@@ -1061,8 +1143,8 @@ func do_action(id: String) -> void:
 			training = not training
 			if not training and frame_mode != "DRIFT":
 				set_frame("DRIFT")
-			say("OPERATIONAL EVA RULES: drift only, ram face and keep-outs enforced, no resets. FLIGHT_EVA stays HOLD (45 O-07)." if not training
-				else "TRAINING SIMULATION: drift and burn presets, safe restarts (F5, F6). The physics is the same.")
+			say("Strict rules: the ship only drifts, every keep-out zone counts and nothing is refilled." if not training
+				else "Training rules: restarts and refills are allowed. The physics is the same.")
 		"evaops.scenario":
 			if scenario.running:
 				start_free(true)
@@ -1108,9 +1190,12 @@ func touch_state() -> Dictionary:
 	var occasional := menu if flying_the_tour else acts
 	if active == "suit":
 		if flying_the_tour:
-			acts.append(["evaops.go", "Stop" if tour.travelling else "Fly there", "primary_game"])
-			acts.append(["evaops.fast", "Time ×1" if tour.fast else "Time ×%d" % int(tour.spec["fast_forward"]), "game"] if tour.travelling
-				else ["evaops.next", "Next stop", "game"])
+			if tour.viewing >= 0 and not tour.complete():
+				acts.append(["evaops.next", "Next", "primary_game"])
+			else:
+				acts.append(["evaops.go", "Stop" if tour.travelling else "Fly there", "primary_game"])
+				acts.append(["evaops.fast", "Normal time" if tour.time_runs_fast else "Fast time", "game"] if tour.travelling
+					else ["evaops.next", "Other stop", "game"])
 		var h := world.hold_near(suit.global_position, reach + 0.6)
 		if suit.held or not h.is_empty():
 			acts.append(["evaops.grab", "Release" if suit.held else "Grab", "game" if flying_the_tour else "primary_game"])
@@ -1157,8 +1242,8 @@ func touch_state() -> Dictionary:
 		menu.append_array([["evaops.help", "Call drone (nitrogen resupply)"], ["evaops.fault", "Inject valve fault"]])
 	menu.append_array([
 		["evaops.frame", "Ship: next drift / burn preset"],
-		["evaops.training", "Operational rules" if training else "Training simulation"],
-		["evaops.reset", "Training reset (refill)"],
+		["evaops.training", "Strict rules" if training else "Training rules"],
+		["evaops.reset", "Refill and start again"],
 		["evaops.checkpoint", "Back to checkpoint"]])
 	var help := [
 		"Left thumb: fly forward, back and sideways; on magnetic boots it walks.",
@@ -1234,7 +1319,7 @@ func grab() -> bool:
 	if suit.held:
 		suit.held = false
 		hold_id = ""
-		say("Released the hold. You keep the ship's velocity: zero until you push or fire.")
+		say("You let go. You float beside the ship until you push off or fly.")
 		return true
 	var reach := float(pkg["rules"]["reach_m"])
 	var h := world.hold_near(suit.global_position, reach + 0.6)
@@ -1243,7 +1328,7 @@ func grab() -> bool:
 		return false
 	var d := suit.global_position.distance_to(h["p"])
 	if d > reach:
-		say("%s is %.2f m away: closer." % [h["label"], d], false)
+		say("%s is %.1f m away. Come closer." % [WfEvaHud._sentence(h["label"]), d], false)
 		return false
 	var v := suit.linear_velocity.length()
 	if v > float(pkg["rules"]["grab_speed_max_m_s"]):
@@ -1265,11 +1350,10 @@ func toggle_boots() -> bool:
 		return false
 	if suit.boots.armed:
 		suit.boots.arm(false)
-		say("Boot magnets OFF: both boots released. You float with the ship's velocity; thrusters and the tether from here.")
+		say("Boot magnets off. You float beside the ship.")
 	else:
 		suit.boots.arm(true)
-		say("Boot magnets ON: they attach when your soles meet the walkway plate (within %.0f mm, closing below %.2f m/s)." %
-			[float(pkg["mag_boots"]["capture_gap_m"]) * 1000.0, float(pkg["mag_boots"]["capture_speed_m_s"])])
+		say("Boot magnets on. They hold when your soles touch the walkway.")
 	scenario_event("boots:" + ("on" if suit.boots.armed else "off"))
 	return true
 
@@ -1356,12 +1440,26 @@ func suit_status() -> String:
 	var rules: Dictionary = pkg["rules"]
 	var primary: WfN2Tank = drone_gas if docked else backpack.tank if backpack.worn else (cartridge_seated.tank if cartridge_seated != null else null)
 	if primary != null and primary.usable() > 0.0:
-		return "LOW PROPELLANT" if primary.fraction() < float(rules["low_fraction"]) else "NOMINAL"
+		return "LOW PROPELLANT" if primary.usable() < way_home_kg() * float(rules["return_margin"]) else "NOMINAL"
 	if reserve.usable() <= 0.0 or backpack.worn:
 		return "MANEUVERING UNAVAILABLE"
 	if reserve.fraction() <= float(rules["emergency_floor_fraction"]):
 		return "EMERGENCY ONLY"
 	return "MAIN SUPPLY DEPLETED" if primary != null else "RESERVE ONLY (drone away)"
+
+## The nitrogen that the way back to the hatch takes from here: along the tour's lanes with the backpack, else straight there.
+func way_home_kg() -> float:
+	if tour != null and tour.touring and backpack.worn:
+		return tour.way_home_kg
+	return _straight_home_kg(suit)
+
+func drone_gas_low() -> bool:
+	return not docked and not drone_parked and drone_gas.usable() < _straight_home_kg(drone) * float(pkg["rules"]["return_margin"])
+
+func _straight_home_kg(body: WfEvaBody) -> float:
+	var near_home := body.global_position.distance_to(world.exit_hold["p"]) < float(pkg["rules"]["reach_m"]) + 1.0
+	var dv := 2.0 * float(pkg["rules"]["return_speed_m_s"]) + body.linear_velocity.length() if not near_home else body.linear_velocity.length()
+	return body.total_mass() * (1.0 - exp(-dv / body.ve))
 
 func total_gas() -> float:
 	var m := reserve.n2_kg + drone_gas.n2_kg + backpack.tank.n2_kg
@@ -1429,7 +1527,7 @@ func to_checkpoint() -> void:
 	suit.hold_anchor = suit.global_position
 	if not docked and not drone_parked:
 		_set_body(drone, checkpoint["drone"] * Transform3D(Basis.IDENTITY, drone_com), Vector3.ZERO, Vector3.ZERO)
-	say("TRAINING: back at the last checkpoint (positions only: gas is NOT refilled).", false)
+	say("Back at the last checkpoint. The tanks are not refilled.", false)
 
 ## Training reset: every vessel full, the rack full, both at the hatch, drone docked. Counted on each tank's ledger.
 func training_reset() -> void:
@@ -1445,7 +1543,9 @@ func training_reset() -> void:
 		start_walkway(false)
 	elif start_kind == "TOUR":
 		start_tour()
-	say("TRAINING RESET: every N2 vessel refilled and the rack restocked (not an in-world resupply; counted).", false)
+	else:
+		scenario.offer_first_goal()
+	say("Tanks refilled for training.")
 
 func start_free(announce: bool) -> void:
 	for c in cartridges:
@@ -1491,7 +1591,7 @@ func start_free(announce: bool) -> void:
 	if scenario != null:
 		scenario.running = false
 	if announce:
-		say("FREE EXPLORATION: everything is open; the gas is still finite.")
+		say("Free spacewalk: go where you like. The nitrogen is still limited.")
 
 ## Where Explore Exterior begins: the flight round the ship, unless the page or the command line names the walkway or the airlock hatch.
 static func requested_start() -> String:
@@ -1536,9 +1636,8 @@ func start_walkway(announce: bool) -> void:
 	cam_yaw = 0.6
 	cam_pitch = -0.3
 	_checkpoint()
-	say("EXPLORE EXTERIOR · magnetic walkway (PROTOTYPE, training): Wayfarer drifts, nothing pulls you down. The boot magnets hold you to the plate. "
-		+ "%s/%s walk, %s/%s turn, %s boots on/off, %s push off, %s grab a hold, %s tether, %s reset." % [key("evaops.fwd"), key("evaops.back"),
-		key("evaops.yaw_left"), key("evaops.yaw_right"), key("evaops.boots"), key("evaops.push"), key("evaops.grab"), key("evaops.tether"), key("evaops.reset")])
+	say("Nothing pulls you down out here: the magnets in your boots hold you to the walkway. %s and %s walk, %s and %s turn, %s pushes off." % [
+		key("evaops.fwd"), key("evaops.back"), key("evaops.yaw_left"), key("evaops.yaw_right"), key("evaops.push")])
 	if announce:
 		scenario_event("start:walkway")
 

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sets · G.U. Wayfarer 001</title>
+<meta name="description" content="The rooms of the G.U. Wayfarer 001 as film sets: pictures, sizes and state of each room, saved cameras, light moods and pictures to download.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231B2633'/%3E%3Ccircle cx='8' cy='8' r='4.6' fill='%238C83C5'/%3E%3Ccircle cx='8' cy='8' r='3' fill='%23D99AC9'/%3E%3Ccircle cx='8' cy='8' r='1.3' fill='%23D8EAFF'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0A0F15">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="sets.css">
+</head>
+<body class="wos" data-kind="launch">
+<!--wos:bar-->
+<main class="wrap" id="wos-work">
+  <div class="wos-head">
+    <h1>Sets</h1>
+    <p class="lead">The rooms of the ship as film sets, each with its saved cameras.</p>
+  </div>
+  <section class="panel">
+    <p id="size">The engine and the ship package download when you open a set.</p>
+    <p><button id="start" type="button" disabled>Open the Set view</button></p>
+    <p id="cap" class="note"></p>
+    <details>
+      <summary>What the Set view does</summary>
+      <ul class="plain">
+        <li>It hides all text and the figure, so only the room stays.</li>
+        <li>Arrow keys go to the next camera or the next set. Keys 1 to 4 change the light: day, night, alarm, engines on.</li>
+        <li>P saves a 4K picture, T a 4K picture of the furniture without walls and background, D a 4K depth picture.</li>
+        <li>In the walk, F8 opens the same view. Esc goes back.</li>
+      </ul>
+    </details>
+  </section>
+  <!--wos:sets-->
+</main>
+<script>
+function wosNoPlay(why) {
+  document.getElementById('size').textContent = `The Set view is not available in this release: ${why}.`;
+  for (const b of document.querySelectorAll('#start, [data-start-hash]')) { b.disabled = true; b.dataset.blocked = '1'; b.closest('p').hidden = true; }
+  for (const p of document.querySelectorAll('[data-room-file]')) p.hidden = true;
+}
+</script>
+<script src="../play/launch.js"></script>
+<script>if (window.wayfarerLaunch) wayfarerLaunch({ hash: '#interior-sets', touch: true }); else wosNoPlay('the interactive build is not part of this release');</script>
+<script src="../wos.js" defer></script>
+</body>
+</html>

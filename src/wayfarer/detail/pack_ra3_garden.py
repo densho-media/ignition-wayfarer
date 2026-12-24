@@ -2,13 +2,20 @@
 
 Built in the sector frame (+X axial, +Y radially outward = down in spin, +Z tangential; deck at y 0, the overhead at -2.90 m) into
 WF_DETAIL_RA3_GDN.blend, which WF_HABITAT links at the sector instance (1, 3). The whitebox blocks stay as they are; this pack dresses them:
-cushions on the mess benches, a fiddle rail round the table, a mug rail and a cubby shelf on the outer wall above the far bench, daylight
-panels over the table between the overhead frames, grow-light bars under the Garden rack's lid and trays, and on the ECLSS bay's face (in
+four tiers of crops in rows on their trays (crop_rows), cushions on the mess benches, a planked long table with a herb trough and a place setting
+per seat inside its fiddle rail, a mug rail and a cubby shelf on the outer wall above the far bench, daylight
+panels over the table between the overhead frames, pink-white grow-light bars under the Garden rack's lid and trays, and on the ECLSS bay's face (in
 its service recess) a labelled WATER / O2 / CO2 resource board and the five removable unit fronts of the bay's ECLSS string (CO2 removal,
 O2 generation, water processing, Sabatier CO2 reduction, trace contaminant control; eclss_string() sizes them) with a maintenance tag.
 Owned with data/detail/ra3_garden.toml.
 """
+from functools import partial
+import math
+import random
+
 import production_detail as pd
+
+lettering = partial(pd.lettering, curve_steps=3)
 
 PACK = 'ra3_garden'
 ASM = 'RA3.GDN'
@@ -35,6 +42,79 @@ def slab(name, family, material, cls, fn, lo, hi, bevel=0.0):
     return pd.element(ASM, family, name, material, cls, fn, vs, fs, bevel=bevel)
 
 
+def leaf(root, heading_rad, length, width, rise, droop=0.0, cup=.16):
+    """A closed six-face leaf from its root: it climbs rise (per length) to its widest point, then its tip drops by droop (per length)."""
+    u = (math.cos(heading_rad), math.sin(heading_rad)); v = (-u[1], u[0]); run = length*math.sqrt(max(1-rise*rise, .05))
+    at = lambda a, b, up: (root[0]+u[0]*a+v[0]*b, root[1]-up, root[2]+u[1]*a+v[1]*b)
+    vs = [root, at(run*.55, width/2, length*rise*.75), at(run*.55, -width/2, length*rise*.75), at(run, 0.0, length*(rise-droop)),
+          at(run*.55, 0.0, length*rise*.75-width*cup)]
+    return vs, [(0, 1, 3), (0, 3, 2), (0, 4, 1), (1, 4, 3), (3, 4, 2), (2, 4, 0)]
+
+
+def rosette(root, size, rng, rings, width, droop):
+    """Leaves round a root in rings of (leaves, rise, length share), the outer ring flattest."""
+    out = []; turn = rng.uniform(0, math.tau)
+    for k, (n, rise, share) in enumerate(rings):
+        for j in range(n):
+            out.append(leaf(root, turn+k*.5+math.tau*j/n+rng.uniform(-.15, .15), size*share*rng.uniform(.88, 1.08), size*width*share, rise, droop))
+    return out
+
+
+def stemmed(root, height, rng, pairs, length, width):
+    """Leaf pairs up a stem, each pair turned a quarter from the one below, closed by a top pair."""
+    out = []; turn = rng.uniform(0, math.pi)
+    for k in range(pairs):
+        up = height*(k+1)/pairs
+        for side in (0, math.pi):
+            out.append(leaf((root[0], root[1]-up*.92, root[2]), turn+k*math.pi/2+side, length*(1.1-.5*k/pairs), width*(1.1-.4*k/pairs), .35, .25))
+    return out
+
+
+def merged(solids):
+    vs, fs = [], []
+    for v, f in solids:
+        n = len(vs); vs += v; fs += [tuple(n+i for i in q) for q in f]
+    return vs, fs
+
+
+def berry(centre, r):
+    x, y, z = centre
+    return ([(x, y-r, z), (x+r, y, z), (x, y, z+r), (x-r, y, z), (x, y, z-r), (x, y+r, z)],
+            [(0, 2, 1), (0, 3, 2), (0, 4, 3), (0, 1, 4), (5, 1, 2), (5, 2, 3), (5, 3, 4), (5, 4, 1)])
+
+
+def plant(kind, root, size, rng):
+    """{material: solids} of one plant standing on root."""
+    x, y, z = root
+    if kind in ('lettuce', 'red_lettuce'):
+        return {'ra3_leaf_red' if kind == 'red_lettuce' else 'ra3_leaf_light': rosette(root, size, rng, ((6, .45, 1.0), (4, .80, .85)), .62, .10)}
+    if kind == 'chard':
+        leaves, stems = [], []; turn = rng.uniform(0, math.tau)
+        for j in range(5):
+            a = turn+math.tau*j/5; h = size*rng.uniform(.38, .5); tip = (x+math.cos(a)*size*.16, y-h, z+math.sin(a)*size*.16)
+            stems.append(pd.rod(root, tip, size*.022, 3)); leaves.append(leaf(tip, a, size*.62, size*.34, .72, .18))
+        return {'ra3_leaf': leaves, 'ra3_stem_red': stems}
+    if kind == 'herb':
+        return {'ra3_leaf_light': stemmed(root, size, rng, 4, size*.42, size*.26)}
+    leaves = stemmed(root, size, rng, 5, size*.46, size*.24); a = rng.uniform(0, math.tau)
+    fruit = [berry((x+math.cos(a+k*2.2)*size*.20, y-size*(.32+.17*k), z+math.sin(a+k*2.2)*size*.20), size*.062) for k in range(3)]
+    return {'ra3_leaf': leaves, 'ra3_fruit': fruit, 'ra3_stem': [pd.rod(root, (x, y-size*.95, z), size*.02, 3)]}
+
+
+def crop_rows(name, family, kinds, lo, hi, ground, rows, count, size, seed, edge=0.0):
+    """rows x count plants between the corners lo and hi (x, z), the kinds taking turns along each row; one element per material. Leaves
+    fold at edge outside the corners (the rack's panels and front)."""
+    held = lambda v, k: min(max(v, lo[k]-edge), hi[k]+edge)
+    rng = random.Random(seed); by = {}
+    for r in range(rows):
+        for j in range(count):
+            root = (lo[0]+(hi[0]-lo[0])*(j+.5+(.25 if r % 2 else -.25)*(rows > 1))/count, ground, lo[1]+(hi[1]-lo[1])*(r+.5)/rows)
+            for material, solids in plant(kinds[(j+r) % len(kinds)], root, size*rng.uniform(.9, 1.05), rng).items():
+                by.setdefault(material, []).extend(solids)
+    return [pd.element(ASM, family, f'{name}_{material[4:].title()}', material, 'ARTISTIC', 'garden crop, plants in rows (illustrative)', [(held(x, 0), y, held(z, 1)) for x, y, z in vs], fs)
+            for material, (vs, fs) in ((m, merged(solids)) for m, solids in by.items())]
+
+
 @pd.builder(ASM)
 def garden_elements(s):
     import sector_whitebox as sw
@@ -55,6 +135,23 @@ def garden_elements(s):
     for k, (a, b) in enumerate((((xa, y, za), (xb, y, za)), ((xb, y, za), (xb, y, zb)), ((xb, y, zb), (xa, y, zb)), ((xa, y, zb), (xa, y, za))), 1):
         vs, fs = pd.rod(a, b, r)
         out.append(pd.element(ASM, 'Mess', f'RA3_Table_Rail_{k}', 'ra3_table_rail', F, 'table fiddle rail (spill lip for Coriolis and burn transients)', vs, fs))
+    # The long table: planks along it, a herb trough down the middle and a place setting per seat.
+    top, plank = t['min'][1], q['plank_m']; n = q['planks']; pitch = (t['max'][2]-t['min'][2])/n; gap = q['plank_gap_m']
+    for j in range(n):
+        out.append(slab(f'RA3_Table_Plank_{j+1}', 'Mess', 'ra3_wood', ART, 'long table plank', (t['min'][0]+.004, top-plank, t['min'][2]+j*pitch+gap/2),
+                        (t['max'][0]-.004, top, t['min'][2]+(j+1)*pitch-gap/2)))
+    top -= plank; (hx0, hx1), hw, hh = q['trough_x_m'], q['trough_w_m'], q['trough_h_m']; zc = (t['min'][2]+t['max'][2])/2
+    out.append(slab('RA3_Trough', 'Mess', 'ra3_trough', ART, 'herb trough held to the table', (hx0, top-hh, zc-hw/2), (hx1, top, zc+hw/2), q['bevel_m']))
+    out.append(slab('RA3_Trough_Soil', 'Mess', 'ra3_substrate', ART, 'growing medium', (hx0+.012, top-hh-.004, zc-hw/2+.012), (hx1-.012, top-hh, zc+hw/2-.012)))
+    out += crop_rows('RA3_Herbs', 'Mess', ('herb',), (hx0+.02, zc-.01), (hx1-.02, zc+.01), top-hh-.004, 1, q['herbs'], q['herb_m'], 7, edge=.10)
+    seats = q['crew']//2
+    for j in range(q['crew']):
+        side = 1 if j < seats else -1; xs = t['min'][0]+(t['max'][0]-t['min'][0])*(j % seats+.5)/seats; zs = zc+side*q['place_z_m']
+        out.append(slab(f'RA3_Place_Mat_{j+1}', 'Mess', 'ra3_mat', ART, 'grip mat', (xs-.17, top-.003, zs-.10), (xs+.17, top, zs+.10)))
+        vs, fs = pd.rod((xs-.03, top-.003, zs), (xs-.03, top-.053, zs), .068, 14)
+        out.append(pd.element(ASM, 'Mess', f'RA3_Bowl_{j+1}', f'ra3_mug_{j+1}', ART, f'bowl in the colour of booth place {j+1}', vs, fs))
+        vs, fs = pd.rod((xs-.03, top-.053, zs), (xs-.03, top-.054, zs), .058, 14)
+        out.append(pd.element(ASM, 'Mess', f'RA3_Bowl_Well_{j+1}', 'ra3_bowl_well', ART, 'bowl inside', vs, fs))
     # Outer wall above the far bench: a mug rail with one mug per booth place and a cubby shelf.
     g = q['wall_gap_m']; n = q['crew']; yr = q['mug_rail_y_m']; zr = wall(s, yr)-g-q['mug_r_m']
     x0, x1 = mess['min'][0]+.10, mess['max'][0]-.10
@@ -80,11 +177,16 @@ def garden_elements(s):
     # Garden rack: grow-light bars under the lid and under every tray.
     rack = B['Garden_Rack_1']; rp = {p['part']: p for p in sw.shapes(s, rack)}; w, dy = q['light_bar_m']
     ceilings = [('Lid', rp['Lid']['max'][1])]+[(k, p['max'][1]) for k, p in rp.items() if k.startswith('Tray_')]
-    lo_x, hi_x = rack['min'][0]+.10, rack['max'][0]-.10
-    for name, yc in ceilings:
+    lo_x, hi_x = rack['min'][0]+.10, rack['max'][0]-.10; ceilings.sort(key=lambda c: c[1])
+    for tier, (name, yc) in enumerate(ceilings):
         for j in range(q['light_bars']):
             zc = rack['min'][2]+(rack['max'][2]-rack['min'][2])*(j+1)/(q['light_bars']+1)
-            out.append(slab(f'RA3_Growlight_{name}_{j+1}', 'Lights', 'ra3_growlight', F, 'grow-light bar', (lo_x, yc, zc-w/2), (hi_x, yc+dy, zc+w/2)))
+            out.append(slab(f'RA3_Growlight_{name}_{j+1}', 'Growlights_Upper' if tier < 2 else 'Growlights_Lower', 'ra3_growlight', F, 'grow-light bar', (lo_x, yc, zc-w/2), (hi_x, yc+dy, zc+w/2)))
+    # The crop: one kind of planting per tray, bottom tray first, in rows along the rack.
+    for k, row in enumerate(q['trays']):
+        bed = rp[f'Crop_{k}']; m = q['crop_inset_m']
+        out += crop_rows(f'RA3_Crop_{k}', 'Crop', row['kinds'], (bed['min'][0]+m, bed['min'][2]+m), (bed['max'][0]-m, bed['max'][2]-m), bed['min'][1],
+                         row['rows'], row['count'], row['size_m'], k, edge=.02)
     # ECLSS bay face, in its service recess: resource board, access panel and a maintenance tag.
     fx = q['eclss_face_x_m']+0.06; pt = q['panel_t_m']
     (bz0, bz1), (by0, by1) = q['board_z_m'], q['board_y_m']
@@ -94,9 +196,9 @@ def garden_elements(s):
         zc = bz1-(j+.5)*pitch                                   # read left to right facing +X: +Z is on the reader's left
         out.append(slab(f'RA3_Gauge_Slot_{label}', 'ECLSS', 'ra3_gauge_slot', F, f'{label} gauge slot', (fx-pt-.004, gy0, zc-.04), (fx-pt, gy1, zc+.04)))
         out.append(slab(f'RA3_Gauge_Fill_{label}', 'ECLSS', mat, F, f'{label} stock level (illustrative)', (fx-pt-.007, gy1-(gy1-gy0)*share, zc-.03), (fx-pt-.004, gy1, zc+.03)))
-        out.append(pd.lettering(ASM, 'ECLSS', f'RA3_Gauge_Label_{label}', 'xf_mark', f'{label} label', label, (fx-pt-.002, by0+.05, zc), (0.0, 0.0, -1.0),
+        out.append(lettering(ASM, 'ECLSS', f'RA3_Gauge_Label_{label}', 'xf_mark', f'{label} label', label, (fx-pt-.002, by0+.05, zc), (0.0, 0.0, -1.0),
                                 (0.0, -1.0, 0.0), .035))
-    out.append(pd.lettering(ASM, 'ECLSS', 'RA3_Board_Title', 'xf_mark', 'board title', 'LIFE SUPPORT', (fx-pt-.002, by0-.0, (bz0+bz1)/2), (0.0, 0.0, -1.0),
+    out.append(lettering(ASM, 'ECLSS', 'RA3_Board_Title', 'xf_mark', 'board title', 'LIFE SUPPORT', (fx-pt-.002, by0-.0, (bz0+bz1)/2), (0.0, 0.0, -1.0),
                             (0.0, -1.0, 0.0), .03))
     # The ECLSS string: one removable front per unit (fasteners at the corners, a pull handle clear of the service lines, a coloured function
     # strip and a label); the unit itself is the envelope behind the drawn block face (eclss_string()).
@@ -116,7 +218,7 @@ def garden_elements(s):
         (z0, z1), (y0, y1) = u['z'], u['y']; n = f"RA3_ECLSS_{u['id']}"
         out.append(slab(f'{n}_Front', 'ECLSS', 'panel_service', F, f"{u['function']} (removable front)", (x0p, y0, z0), (x1p, y1, z1), q['bevel_m']))
         out.append(slab(f'{n}_Strip', 'ECLSS', u['material'], F, 'function colour strip', (x0p-.003, y0+.03, z0+.03), (x0p, y0+.06, z1-.03)))
-        out.append(pd.lettering(ASM, 'ECLSS', f'{n}_Label', 'xf_mark', f"{u['label']} label", u['label'], (x0p-.004, y0+.11, (z0+z1)/2), (0.0, 0.0, -1.0),
+        out.append(lettering(ASM, 'ECLSS', f'{n}_Label', 'xf_mark', f"{u['label']} label", u['label'], (x0p-.004, y0+.11, (z0+z1)/2), (0.0, 0.0, -1.0),
                                 (0.0, -1.0, 0.0), .03))
         for k, (yy, zz) in enumerate(((y0+.04, z0+.04), (y0+.04, z1-.04), (y1-.04, z0+.04), (y1-.04, z1-.04)), 1):
             vs, fs = pd.rod((x0p, yy, zz), (x0p-.006, yy, zz), .010)
@@ -183,7 +285,7 @@ def garden_check(s, els):
                 fails.append(f"{e['name']}: in clear volume {hit[:2]}")
         if any(p[2] > wall(s, p[1])-1e-4 for p in e['vs']):
             fails.append(f"{e['name']}: through the outer wall")
-        hit = [n for n, a, b in solid if over(lo, hi, a, b, 2e-3)]
+        hit = [n for n, a, b in solid if over(lo, hi, a, b, 2e-3) and not (e['family'] == 'Crop' and '_Crop_' in n)]
         if hit:
             fails.append(f"{e['name']}: inside {hit[:2]}")
     # The ECLSS units: inside the bay behind its drawn face, apart from each other, served from the face; the strings carry the crew.

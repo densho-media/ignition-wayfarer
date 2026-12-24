@@ -11,7 +11,7 @@
 <rect x="368" y="227" width="67" height="46" fill="#e67e22" fill-opacity=".75" stroke="#e67e22"><title>Recuperator (4 cores)</title></rect>
 <rect x="448" y="225" width="59" height="50" fill="#e8a33c" fill-opacity=".75" stroke="#e8a33c"><title>Gas cooler / L2 header manifold (3 cores)</title></rect>
 <rect x="519" y="206" width="50" height="67" fill="#5b6ad0" fill-opacity=".75" stroke="#5b6ad0"><title>Rectifier + unit switchgear (3 cabinets)</title></rect>
-<rect x="519" y="267" width="50" height="29" fill="#8fa0b5" fill-opacity=".75" stroke="#8fa0b5"><title>I&C and protection cabinet</title></rect>
+<rect x="519" y="267" width="50" height="29" fill="#8fa0b5" fill-opacity=".75" stroke="#8fa0b5"><title>I&amp;C and protection cabinet</title></rect>
 <rect x="288" y="273" width="50" height="42" fill="#6c5ce7" fill-opacity=".75" stroke="#6c5ce7"><title>Restart pack R1b</title></rect>
 <rect x="256.14" y="178.6" width="10.08" height="10.5" fill="#8e9094"/><rect x="256.14" y="310.9" width="10.08" height="10.5" fill="#8e9094"/>
 <polyline points="118.8,229.0 131.4,173.84961338925118 254.87999999999997,173.84961338925118 280.08,231.1" fill="none" stroke="#c0392b" stroke-width="5" stroke-opacity=".7"/>
@@ -21,7 +21,7 @@
 <rect x="330" y="337" width="10" height="10" fill="#e67e22"/><text x="344" y="346" fill="#e8e6df">Recuperator (4 cores) · 10.7 t · ORU</text>
 <rect x="16" y="353" width="10" height="10" fill="#e8a33c"/><text x="30" y="362" fill="#e8e6df">Gas cooler / L2 header manifold (3 cores) · 7.2 t · ORU</text>
 <rect x="330" y="353" width="10" height="10" fill="#5b6ad0"/><text x="344" y="362" fill="#e8e6df">Rectifier + unit switchgear (3 cabinets) · 7.2 t · ORU</text>
-<rect x="16" y="369" width="10" height="10" fill="#8fa0b5"/><text x="30" y="378" fill="#e8e6df">I&C and protection cabinet · 2.1 t · ORU</text>
+<rect x="16" y="369" width="10" height="10" fill="#8fa0b5"/><text x="30" y="378" fill="#e8e6df">I&amp;C and protection cabinet · 2.1 t · ORU</text>
 <rect x="330" y="369" width="10" height="10" fill="#6c5ce7"/><text x="344" y="378" fill="#e8e6df">Restart pack R1b · 2.1 t · ORU</text>
 <rect x="16" y="385" width="10" height="10" fill="#8e9094"/><text x="30" y="394" fill="#e8e6df">Mount ring + struts · 7.2 t · PERMANENT (replaced with the unit at a yard)</text>
 <rect x="330" y="385" width="10" height="10" fill="#c0392b"/><text x="344" y="394" fill="#e8e6df">Gas ducts (hot leg, return) around the shield · 5.7 t · MRU</text>

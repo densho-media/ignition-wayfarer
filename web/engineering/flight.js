@@ -1,9 +1,10 @@
-// Experience · High-G flight (engineering/flight/, tools/story_flight.py). The coupled loop of flight-model.js, a mirror of
+// Experience · High-g flight (engineering/flight/, tools/story_flight.py). The coupled loop of flight-model.js, a mirror of
 // lab/studies/fortress-flight/model.py: the ship sets the acceleration, the body (human-model.js) sets the pilot's capability, the
 // pilot's commands (or the flight computer, when the pilot cannot) set the ship. The visitor is the pilot: decide the plan, then
 // extend or cut the burn when the track changes, if the body still allows it. Senses (senses.js) show the body state; nothing feeds back.
 import { init, params } from './human-model.js';
 import { initFlight, newFlight, tick, outcome, gLimit, runCase } from './flight-model.js';
+import { couchParts, couchEye, crewFigure } from './couch-scene.js';
 import { perceive, applyVision, Sound, Voice } from './senses.js';
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -41,8 +42,8 @@ function start(skip = false) {
   $('#flight').dataset.stage = ui.stage = 'run'; $('#f-out').innerHTML = '';
   if (!skip) $('#b-stage').scrollIntoView({ block: 'start', behavior: ui.motion ? 'smooth' : 'auto' });
   const S = Fl.S, c = Fl.c, lim = gLimit(c, Fl.sh.m);
-  const can = c.surge ? `Surge ${S.plans.surge} G holds up to an hour; emergency ${S.plans.emergency} G at most a minute.` : `This ship's structure allows ${lim.toFixed(2)} G. It has no surge.`;
-  ui.actions = [[`Surge ${S.plans.surge} G`, () => decide('surge'), 'secondary', 'f-surge'], [`Emergency ${S.plans.emergency} G`, () => decide('emergency'), '', 'f-emerg']];
+  const can = c.surge ? `Surge ${S.plans.surge} g holds up to an hour; emergency ${S.plans.emergency} g at most a minute.` : `This ship's structure allows ${lim.toFixed(2)} g. It has no surge.`;
+  ui.actions = [[`Surge ${S.plans.surge} g`, () => decide('surge'), 'secondary', 'f-surge'], [`Emergency ${S.plans.emergency} g`, () => decide('emergency'), '', 'f-emerg']];
   say(`<b>Debris.</b> A fragment cloud is crossing the corridor ahead: it reaches our track in ${S.cross_s} s. Its edge is ${S.cloud_half_width_m / 1e3} km either side. ${can} Choose the avoidance plan.`, ui.actions);
   if (skip) { while (!ui.run.done) advance(DT, autopilot); finish(); }
 }
@@ -72,12 +73,12 @@ function narrate(Fl, r) {
   const S = Fl.S, t = Fl.sh.t, lg = Fl.log[Fl.log.length - 1];
   if (lg && lg !== ui.lastLog) {
     ui.lastLog = lg; const [, ev] = lg;
-    if (ev === 'decide') { ui.actions = []; say(`${ui.cmd.auto ? 'No crew decision in 15 s. Flying the standing avoidance plan: ' : 'Plan committed: '}<b>${S.plans[Fl.plan]} G ${Fl.plan}</b>, held ${S.committed_s[Fl.plan] >= 3600 ? 'until the cloud passes' : S.committed_s[Fl.plan] + ' s at full load'}. ${Fl.posture === 'couch' ? 'Couch lock in ' + S.prep_s.couch + ' s.' : 'You are not on a couch: strap into the console seat, ' + S.prep_s.upright + ' s.'}`); }
-    if (ev === 'turn') say(`Crew secured. <b>Turning a quarter turn.</b> The nose swings across the corridor, but look at the velocity on the display: turning does not change where we are going. A ${Math.round(Fl.c.length_m)} m ship turns slowly; its ends may feel only ${FD.assume.lateral_end_g} G sideways.`);
-    if (ev === 'burn') say(`Nose across the corridor. <b>Drive to ${Math.min(Fl.gPlan, gLimit(Fl.c, Fl.sh.m)).toFixed(Fl.gPlan > 1 ? 0 : 2)} G</b> at ${Fl.c.onset_g_s} G per second. Now the velocity turns, and the path bends away from the cloud.`);
+    if (ev === 'decide') { ui.actions = []; say(`${ui.cmd.auto ? 'No crew decision in 15 s. Flying the standing avoidance plan: ' : 'Plan committed: '}<b>${S.plans[Fl.plan]} g ${Fl.plan}</b>, held ${S.committed_s[Fl.plan] >= 3600 ? 'until the cloud passes' : S.committed_s[Fl.plan] + ' s at full load'}. ${Fl.posture === 'couch' ? 'Couch lock in ' + S.prep_s.couch + ' s.' : 'You are not on a couch: strap into the console seat, ' + S.prep_s.upright + ' s.'}`); }
+    if (ev === 'turn') say(`Crew secured. <b>Turning a quarter turn.</b> The nose swings across the corridor, but look at the velocity on the display: turning does not change where we are going. A ${Math.round(Fl.c.length_m)} m ship turns slowly; its ends may feel only ${FD.assume.lateral_end_g} g sideways.`);
+    if (ev === 'burn') say(`Nose across the corridor. <b>Drive to ${Math.min(Fl.gPlan, gLimit(Fl.c, Fl.sh.m)).toFixed(Fl.gPlan > 1 ? 0 : 2)} g</b> at ${Fl.c.onset_g_s} g per second. Now the velocity turns, and the path bends away from the cloud.`);
     if (ev === 'update') {
       ui.actions = [['Extend the burn', extend, '', 'f-extend'], ['Cut thrust', cut, 'secondary', 'f-cut']];
-      say(`<b>Track update:</b> the cloud is wider. Its edge is now ${S.cloud_half_width_update_m / 1e3} km out. The committed burn will not clear it. ${Fl.c.surge ? `Doctrine allows ${S.max_full_s[Fl.plan] >= 3600 ? 'the surge for an hour' : S.max_full_s[Fl.plan] + ' s at ' + S.plans[Fl.plan] + ' G'}: extending is a crew decision.` : 'There is nothing more this drive can give.'}`, ui.actions);
+      say(`<b>Track update:</b> the cloud is wider. Its edge is now ${S.cloud_half_width_update_m / 1e3} km out. The committed burn will not clear it. ${Fl.c.surge ? `Doctrine allows ${S.max_full_s[Fl.plan] >= 3600 ? 'the surge for an hour' : S.max_full_s[Fl.plan] + ' s at ' + S.plans[Fl.plan] + ' g'}: extending is a crew decision.` : 'There is nothing more this drive can give.'}`, ui.actions);
     }
     if (ev === 'extend') { ui.actions = []; say('Burn extended on the pilot\'s command.'); }
     if (ev === 'guardian') say(`<b>Pilot incapable.</b> No input for ${FD.assume.guardian_s} s. The flight computer holds the committed plan: it keeps the ship flying, but it does not change a crew decision on its own.`);
@@ -85,7 +86,7 @@ function narrate(Fl, r) {
   }
   if (Fl.phase === 'burn' && t >= S.update_s && !Fl.extended && !Fl.capable) {
     const b = $('#f-extend'); if (b && !b.disabled) { b.disabled = true; b.textContent = 'Your hands do not answer'; }
-    once('incap', `<b>You cannot.</b> At ${r.g.toFixed(1)} G your arms weigh more than you can lift, and thinking is slow: capability ${r.capability.toFixed(2)}, below the ${FD.operate_cap} a new decision needs.`, 'Ship\'s physician');
+    once('incap', `<b>You cannot.</b> At ${r.g.toFixed(1)} g your arms weigh more than you can lift, and thinking is slow: capability ${r.capability.toFixed(2)}, below the ${FD.operate_cap} a new decision needs.`, 'Ship\'s physician');
   }
 }
 
@@ -130,7 +131,7 @@ function drawTac(cv, Fl, big = false) {
     c.save(); c.translate(x, y); c.rotate(sh.th); c.fillStyle = '#DCE8F5'; c.beginPath(); c.moveTo(0, -10 * f); c.lineTo(5 * f, 8 * f); c.lineTo(-5 * f, 8 * f); c.fill(); c.restore();
     const arrow = (dx, dy, len, col, lab) => { if (len < 2) return; c.strokeStyle = c.fillStyle = col; c.lineWidth = 2.4 * f; c.beginPath(); c.moveTo(x, y); c.lineTo(x + dx * len, y + dy * len); c.stroke();
       c.beginPath(); c.arc(x + dx * len, y + dy * len, 3 * f, 0, 7); c.fill(); const ex = x + dx * len, right = ex > w - 170 * f; c.textAlign = right ? 'right' : 'left'; c.fillText(lab, ex + (right ? -6 : 5) * f, y + dy * len + off * f); c.textAlign = 'left'; };
-    let off = -6; if (sh.g > 0.01) { off = 6; arrow(nx, ny, L * (0.6 + clamp(sh.g / 10)) + 8 * f, '#FFB14A', `nose and thrust, ${sh.g.toFixed(1)} G`); } else arrow(nx, ny, L, '#9AA7B6', 'nose');
+    let off = -6; if (sh.g > 0.01) { off = 6; arrow(nx, ny, L * (0.6 + clamp(sh.g / 10)) + 8 * f, '#FFB14A', `nose and thrust, ${sh.g.toFixed(1)} g`); } else arrow(nx, ny, L, '#9AA7B6', 'nose');
     off = -18;
     const vs = Math.hypot(sh.vy, S.v_approach_m_s + sh.vx), vxn = sh.vy / vs, vyn = -(S.v_approach_m_s + sh.vx) / vs;
     arrow(vxn, vyn, L * 1.6, '#7FD39B', `velocity, ${(sh.vy / 1e3).toFixed(2)} km/s across`);
@@ -142,7 +143,7 @@ function drawTac(cv, Fl, big = false) {
 function instruments(Fl, r) {
   const sh = Fl ? Fl.sh : null, c = Fl ? Fl.c : FD.configs[$('#f-ship').value];
   const rows = [
-    ['Acceleration', sh ? `${sh.g.toFixed(2)} G` : '0.00 G', sh ? sh.g / 10 : 0, 'ship'], ['Structure', r ? `${Math.round(100 * r.structure_use)} %` : '0 %', r ? r.structure_use : 0, 'ship'],
+    ['Acceleration', sh ? `${sh.g.toFixed(2)} g` : '0.00 g', sh ? sh.g / 10 : 0, 'ship'], ['Structure', r ? `${Math.round(100 * r.structure_use)} %` : '0 %', r ? r.structure_use : 0, 'ship'],
     ['Sideways at the ends', r ? `${Math.round(100 * r.lateral_use)} %` : '0 %', r ? r.lateral_use : 0, 'ship'], ['Heat Debt', r ? `${(100 * r.heat_debt).toFixed(1)} %` : '0 %', r ? r.heat_debt : 0, 'ship'],
     ['Surge reserve', c.surge ? `${((sh ? sh.reserve : c.reserve_t * 1e3) / 1e3).toFixed(0)} t` : 'none', c.surge ? (sh ? sh.reserve / 1e3 : c.reserve_t) / c.reserve_t : 0, 'ship'],
     ['Reaction mass used', sh ? `${(sh.used / 1e3).toFixed(1)} t` : '0 t', sh ? clamp(sh.used / 1e5) : 0, 'ship'],
@@ -159,28 +160,21 @@ function ball(rx, ry, rz, m, x, y, z) { const o = new THREE.Mesh(new THREE.Spher
 function buildStation() {
   const S = { scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(78, 1, 0.03, 40), t: 0 }, sc = S.scene;
   sc.background = new THREE.Color('#0A1018'); sc.fog = new THREE.Fog('#0A1018', 7, 18);
-  const suit = mat('#8E98A6', { roughness: 0.92 }), pad = mat('#1C2530', { roughness: 0.95 }), frame = mat('#3A4654', { roughness: 0.55, metalness: 0.5 });
-  const hull = mat('#27313D', { roughness: 0.8, metalness: 0.2, side: THREE.BackSide }), strap = mat('#D8A24A'), glove = mat('#2A2F37'), trim = mat(css('--accent') || '#8C83C5');
+  const pad = mat('#1C2530', { roughness: 0.95 }), frame = mat('#3A4654', { roughness: 0.55, metalness: 0.5 });
+  const hull = mat('#27313D', { roughness: 0.8, metalness: 0.2, side: THREE.BackSide }), strap = mat('#D8A24A'), trim = mat(css('--accent') || '#8C83C5');
   sc.add(new THREE.HemisphereLight('#B9CCE2', '#1A222C', 1.4));
   S.key = new THREE.PointLight('#E6EEF8', 20, 12, 1.4); S.key.position.set(0.4, 2.2, 0.1); sc.add(S.key);
   S.warn = new THREE.PointLight('#FF6B5E', 0, 7, 1.6); S.warn.position.set(-0.6, 1.4, 1.0); sc.add(S.warn);
   const lap = new THREE.PointLight('#FFE9CF', 2, 2.5, 1.5); lap.position.set(0, 0.75, 0.25); sc.add(lap);
   const me = S.me = new THREE.Group(); sc.add(me);
-  S.chest = ball(0.215, 0.135, 0.25, suit, 0, 0.09, -0.13); me.add(S.chest, ball(0.19, 0.115, 0.2, suit, 0, 0.07, 0.2));
-  S.hands = [];
-  for (const sx of [-1, 1]) {
-    me.add(limb([sx * 0.11, 0.1, 0.36], [sx * 0.135, 0.5, 0.74], 0.075, suit), limb([sx * 0.135, 0.5, 0.74], [sx * 0.13, 0.27, 1.2], 0.06, suit));
-    me.add(limb([sx * 0.25, 0.1, -0.24], [sx * 0.345, 0.085, 0.07], 0.052, suit), limb([sx * 0.345, 0.085, 0.07], [sx * 0.31, 0.15, 0.36], 0.044, suit));
-    const hand = new THREE.Group(); hand.position.set(sx * 0.31, 0.175, 0.41); hand.add(box(0.085, 0.05, 0.1, glove, 0, 0, 0)); me.add(hand); S.hands.push(hand);
-    const stick = new THREE.Group(); stick.position.set(sx * 0.31, 0.07, 0.44); stick.add(limb([0, 0, 0], [0, 0.12, 0], 0.017, frame), ball(0.026, 0.026, 0.026, trim, 0, 0.14, 0)); sc.add(stick);
-    sc.add(box(0.17, 0.09, 0.66, pad, sx * 0.37, 0.01, 0.18));
-    me.add(limb([sx * 0.105, 0.2, -0.36], [sx * 0.02, 0.232, -0.04], 0.021, strap));
-  }
-  sc.add(box(0.62, 0.08, 1.05, pad, 0, -0.07, 0), box(0.5, 0.08, 0.5, pad, 0, 0.12, 1.2), box(0.74, 0.1, 1.9, frame, 0, -0.17, 0.35));
+  S.crew = crewFigure(THREE); S.breathe = () => {}; S.hands = [];
+  S.crew.add(me, true, figure => { S.breathe = figure.breathe; S.hands = figure.hands; });
+  sc.add(couchParts(THREE, H.couch.parts.filter(p => !p.name.startsWith('Arch')), { shell: mat('#C9CED4', { roughness: 0.5 }), gel: mat('#29384A', { roughness: 0.9 }), pad, frame, accent: trim, strap,
+    sensor: mat('#4FB8B2', { roughness: 0.6 }), screen: null }));
   // the arch: tactical display (left) and the ship panel (right)
   S.tac = document.createElement('canvas'); S.tac.width = 768; S.tac.height = 512; S.tacTex = new THREE.CanvasTexture(S.tac); S.tacTex.colorSpace = THREE.SRGBColorSpace;
   S.pan = document.createElement('canvas'); S.pan.width = 512; S.pan.height = 512; S.panTex = new THREE.CanvasTexture(S.pan); S.panTex.colorSpace = THREE.SRGBColorSpace;
-  const arch = new THREE.Group(); arch.position.set(0, 0.84, 0.3); arch.up.set(0, 0.25, -1); arch.lookAt(0, 0.3, -0.5); sc.add(arch);
+  const arch = new THREE.Group(); arch.position.set(0, 0.84, 0.3); arch.up.set(0, 0.25, -1); const V = couchEye(THREE, H.couch); arch.lookAt(V.eye); sc.add(arch);
   const tp = new THREE.Mesh(new THREE.PlaneGeometry(0.66, 0.44), new THREE.MeshBasicMaterial({ map: S.tacTex, toneMapped: false })); tp.position.x = -0.2;
   const pp = new THREE.Mesh(new THREE.PlaneGeometry(0.4, 0.4), new THREE.MeshBasicMaterial({ map: S.panTex, toneMapped: false })); pp.position.x = 0.38;
   arch.add(tp, pp, box(1.18, 0.52, 0.05, frame, 0.0, 0, -0.04));
@@ -191,15 +185,15 @@ function buildStation() {
   for (let i = 0; i < 6; i++) { const rib = new THREE.Mesh(new THREE.TorusGeometry(2.66, 0.05, 8, 48), frame); rib.rotation.x = Math.PI / 2; rib.position.set(0, -0.5 + i * 0.75, 0.4); room.add(rib); }
   const top = new THREE.Mesh(new THREE.CircleGeometry(2.7, 40), mat('#222B36')); top.rotation.x = Math.PI / 2; top.position.set(0, 3.35, 0.4); room.add(top);
   for (let i = 0; i < 4; i++) { const a = Math.PI * (0.25 + 0.5 * i), strip = box(0.07, 2.6, 0.03, new THREE.MeshBasicMaterial({ color: '#BFD4EA' }), 2.62 * Math.cos(a), 1.6, 0.4 + 2.62 * Math.sin(a)); strip.lookAt(0, 1.6, 0.4); room.add(strip); }
-  for (const a of [-1.15, -0.55, 0.55, 1.15]) { const g = new THREE.Group(), r = 1.55; g.position.set(r * Math.sin(a), 0, r * Math.cos(a)); g.rotation.y = a; g.add(box(0.6, 0.08, 1.7, pad, 0, -0.07, 0.3), ball(0.2, 0.13, 0.25, suit, 0, 0.09, -0.13)); sc.add(g); }
-  S.camera.position.set(0, 0.3, -0.5); S.camera.up.set(0, 0.25, -1); S.look = new THREE.Vector3(0, 0.72, 0.66); S.camera.lookAt(S.look);
+  for (const a of [-1.15, -0.55, 0.55, 1.15]) { const g = new THREE.Group(), r = 1.55; g.position.set(r * Math.sin(a), 0, r * Math.cos(a)); g.rotation.y = a; g.add(box(0.6, 0.08, 1.7, pad, 0, -0.07, 0.3)); S.crew.add(g); sc.add(g); }
+  S.eye = V.eye; S.look = V.look; S.camera.position.copy(S.eye); S.camera.up.copy(V.up); S.camera.lookAt(S.look);
   return S;
 }
 function drawPanel(cv, Fl, r) {
   const c = cv.getContext('2d'), w = cv.width; c.fillStyle = '#081019'; c.fillRect(0, 0, w, w); c.textBaseline = 'top';
   const g = Fl ? Fl.sh.g : 0, cfg = Fl ? Fl.c : FD.configs[$('#f-ship').value];
-  c.fillStyle = '#7F93AA'; c.font = '600 24px system-ui, sans-serif'; c.fillText(cfg.id === 'wsi' ? "TODAY'S SHIP" : cfg.id === 'fortress_f' ? 'BRACED SHIP' : '3 G SHIP', 24, 20);
-  c.fillStyle = g > 6 ? '#FFB14A' : '#DCE8F5'; c.font = '700 120px ui-monospace, monospace'; c.fillText(g.toFixed(1), 20, 60); const gw = c.measureText(g.toFixed(1)).width; c.font = '600 40px system-ui'; c.fillText('G', 32 + gw, 130);
+  c.fillStyle = '#7F93AA'; c.font = '600 24px system-ui, sans-serif'; c.fillText(cfg.id === 'wsi' ? "TODAY'S SHIP" : cfg.id === 'fortress_f' ? 'BRACED SHIP' : '3 g SHIP', 24, 20);
+  c.fillStyle = g > 6 ? '#FFB14A' : '#DCE8F5'; c.font = '700 120px ui-monospace, monospace'; c.fillText(g.toFixed(1), 20, 60); const gw = c.measureText(g.toFixed(1)).width; c.font = '600 40px system-ui'; c.fillText('g', 32 + gw, 130);
   const bar = (y, lab, f, warn) => { c.fillStyle = '#16222F'; c.fillRect(24, y + 26, w - 48, 18); c.fillStyle = warn ? '#FF6B5E' : '#6FB6E8'; c.fillRect(24, y + 26, (w - 48) * clamp(f), 18); c.fillStyle = '#7F93AA'; c.font = '500 20px system-ui'; c.fillText(lab, 24, y); };
   bar(210, 'STRUCTURE', r ? r.structure_use : 0, r && r.structure_use > 0.95); bar(270, 'SIDEWAYS AT THE ENDS', r ? r.lateral_use : 0, r && r.lateral_use > 0.95); bar(330, 'PILOT CAPABILITY', r ? r.capability : 1, r && r.capability < FD.operate_cap);
   c.fillStyle = Fl && Fl.guardian ? '#FFB14A' : '#5B6E84'; c.font = '700 26px system-ui'; c.fillText(Fl && Fl.guardian ? 'FLIGHT COMPUTER HOLDS PLAN' : Fl && Fl.phase !== 'detect' ? `PHASE: ${Fl.phase.toUpperCase()}` : 'STANDBY', 24, 400);
@@ -208,9 +202,9 @@ function drawPanel(cv, Fl, r) {
 function updateStation(S, Fl, r, P, dt) {
   S.t += dt; const g = Fl ? Fl.sh.g : 0, thrust = clamp(g / 10);
   const lift = Math.sin(2 * Math.PI * ui.phases.breath - 0.6), depth = P ? P.breath.depth : 1;
-  S.chest.scale.y = 0.135 * (1 + 0.075 * depth * lift - 0.05 * clamp((g - 1) / 9));
+  S.breathe(clamp(0.5 + 0.5 * depth * lift - 0.35 * clamp((g - 1) / 9)));
   const sink = ui.motion ? 0.022 * clamp((g - 1) / 8) : 0, shake = ui.motion ? 0.0012 * thrust : 0, sway = ui.motion && r ? 0.01 * r.lateral_use * Math.sign(r.rot_acc || 0) : 0;
-  S.camera.position.set(shake * Math.sin(S.t * 71) + sway, 0.3 - sink + shake * Math.sin(S.t * 93), -0.5); S.camera.lookAt(S.look); S.me.position.y = -sink * 0.8;
+  S.camera.position.set(S.eye.x + shake * Math.sin(S.t * 71) + sway, S.eye.y - sink + shake * Math.sin(S.t * 93), S.eye.z); S.camera.lookAt(S.look); S.me.position.y = -sink * 0.8;
   if (P) S.hands.forEach((h, i) => { h.rotation.z = ui.motion ? 0.03 * P.heavy * Math.sin(S.t * 17 + i) : 0; });
   const alarm = Fl && (Fl.guardian || (r && r.capability < FD.operate_cap) || (Fl.phase === 'detect' && Fl.sh.t < 6)) ? 1 : 0;
   S.warn.intensity = 8 * alarm * (0.6 + 0.4 * Math.sin(S.t * 5)); S.key.intensity = 20 - 7 * alarm;
@@ -252,7 +246,7 @@ async function boot() {
     renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15; station = buildStation();
   } catch (e) { renderer = null; $('#flight').dataset.view = 'none'; ui.failed = String(e); }
   addEventListener('resize', resize); resize();
-  say(`Approach to STN-002, 2 km/s. Choose the ship, the body you fly it with, and where you are when the alarm sounds. Then start the approach.${n ? ` Your Burn Stack from The Burn is loaded: ${n} of 7 Burnmods.` : ''}`);
+  say(`Approach to the station, 2 km/s. Choose the ship, the body you fly it with, and where you are when the alarm sounds. Then start the approach.${n ? ` Your Burn Stack from The Burn is loaded: ${n} of 7 Burnmods.` : ''}`);
   ui.last = performance.now(); requestAnimationFrame(frame);
   window.__flight = { ready: true, runCase, ui, start, decide, extend, cut, advance, finish, data: FD, failed: ui.failed || null };
 }

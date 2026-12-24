@@ -49,7 +49,8 @@ kind = "TRAINING_SIMULATION"
 # Training rules.
 [rules]
 emergency_floor_fraction = 0.30    # of the suit reserve's usable gas: below it the HUD says EMERGENCY ONLY (thrusters stay live)
-low_fraction = 0.50                # LOW warning on any inventory below this fraction of its usable gas
+return_margin = 1.25               # LOW warning when the gas left is less than this multiple of what the way back to the hatch takes ...
+return_speed_m_s = 0.3             # ... flown straight at this speed where no flight lane is planned
 rescue_margin = 1.5                # the drone accepts a rescue only with this multiple of its estimated delta-v need left
 rescue_max_target_speed_m_s = 0.8  # above this astronaut speed (ship frame) the drone refuses an approach: brake or tether first
 grab_speed_max_m_s = 0.5          # a hand can hold a hold up to this relative speed (training value; the suit glove load is OPEN)
@@ -120,6 +121,7 @@ centre_suit_m = [0.0, 1.16, -0.36] # in the suit frame (origin between the feet,
 # forward of it, and the ways out start there.
 [exit]
 hold_from_hatch_m = 3.25
+first_goal_from_hatch_m = 9.25     # the hatch start's first goal: the anchor this far forward along the same rail
 
 # First Flight stage 2: how far forward of the hatch the hand-over-hand run along the rail ends.
 [first_flight]
@@ -154,8 +156,8 @@ rim_lane_r_m = 54.0                # ... and round the Bow Shield's rim
 id = "TANKS"
 title = "Propellant tanks"
 from = "hatch"
-at = { x_m = 17.0, r_m = 42.0, az_deg = 50.0 }
-look = { x_m = 14.0, r_m = 12.0, az_deg = 50.0 }
+at = { x_m = 44.0, r_m = 46.0, az_deg = 50.0 }
+look = { x_m = -10.0, r_m = 12.0, az_deg = 50.0 }
 [[tour.stop]]
 id = "EYE"
 title = "Bow Shield rim and EYE telescopes"
@@ -166,20 +168,20 @@ look = { x_m = -2.0, r_m = 40.0, az_deg = 45.0 }
 id = "RAM_FACE"
 title = "Bow Shield front and Dust Lance"
 from = "shield_face"
-at = { x_m = 18.0, r_m = 28.0, az_deg = 90.0 }
-look = { x_m = 2.0, r_m = 6.0, az_deg = 90.0 }
+at = { x_m = 24.0, r_m = 38.0, az_deg = 90.0 }
+look = { x_m = 0.0, r_m = 8.0, az_deg = 90.0 }
 [[tour.stop]]
 id = "DOCK"
 title = "Primary docking port"
 from = "dock"
-at = { x_m = 0.0, r_m = 42.0, az_deg = 195.0 }
+at = { x_m = 0.0, r_m = 22.0, az_deg = 210.0 }
 look = { x_m = 0.0, r_m = 6.0, az_deg = 195.0 }
 [[tour.stop]]
 id = "RINGS"
 title = "Habitat rings"
 from = "ring_a"
-at = { x_m = 3.0, r_m = 41.0, az_deg = 200.0 }
-look = { x_m = 3.0, r_m = 28.0, az_deg = 205.0 }
+at = { x_m = -26.0, r_m = 48.0, az_deg = 200.0 }
+look = { x_m = 4.0, r_m = 14.0, az_deg = 200.0 }
 [[tour.stop]]
 id = "RADIATORS"
 title = "Radiator blades"
@@ -188,7 +190,7 @@ at = { x_m = -45.0, r_m = 46.0, az_deg = 210.0 }
 look = { x_m = -70.0, r_m = 24.0, az_deg = 235.0 }
 [[tour.stop]]
 id = "ENGINES"
-title = "Vertex engines"
+title = "Fiji Drive engines"
 from = "engine_exit"
 at = { x_m = 18.0, r_m = 46.0, az_deg = 225.0 }
 look = { x_m = 8.0, r_m = 22.0, az_deg = 225.0 }
@@ -196,8 +198,8 @@ look = { x_m = 8.0, r_m = 22.0, az_deg = 225.0 }
 id = "STERN"
 title = "Stern Shield and engine exits"
 from = "engine_exit"
-at = { x_m = -4.0, r_m = 46.0, az_deg = 90.0 }
-look = { x_m = 4.0, r_m = 18.0, az_deg = 80.0 }
+at = { x_m = -4.0, r_m = 54.0, az_deg = 75.0 }
+look = { x_m = 10.0, r_m = 10.0, az_deg = 75.0 }
 [[tour.stop]]
 id = "CANYON"
 title = "Between the radiators"

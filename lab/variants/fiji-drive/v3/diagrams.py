@@ -3,6 +3,7 @@
 """
 import json
 import sys
+from html import escape
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -13,22 +14,22 @@ COL = {'prop': '#DB29C2', 'hot': '#DB1F1A', 'h2': '#2452EB', 'd': '#058F85', 'he
 
 def box(x, y, w, h, title, sub, col, fill='#fff'):
     return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="8" fill="{fill}" stroke="{col}" stroke-width="3"/>'
-            f'<text x="{x+w/2}" y="{y+24}" text-anchor="middle" font-weight="700" font-size="16">{title}</text>'
-            + ''.join(f'<text x="{x+w/2}" y="{y+46+18*i}" text-anchor="middle" font-size="13">{s}</text>' for i, s in enumerate(sub)))
+            f'<text x="{x+w/2}" y="{y+24}" text-anchor="middle" font-weight="700" font-size="16">{escape(title, quote=False)}</text>'
+            + ''.join(f'<text x="{x+w/2}" y="{y+46+18*i}" text-anchor="middle" font-size="13">{escape(s, quote=False)}</text>' for i, s in enumerate(sub)))
 
 
 def arrow(x1, y1, x2, y2, col, w, label='', lx=None, ly=None, dash=''):
     d = f' stroke-dasharray="{dash}"' if dash else ''
     s = f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{col}" stroke-width="{max(1.5, w)}" marker-end="url(#a)"{d}/>'
     if label:
-        s += f'<text x="{lx if lx is not None else (x1+x2)/2+6}" y="{ly if ly is not None else (y1+y2)/2-6}" font-size="13" fill="{col}" font-weight="600">{label}</text>'
+        s += f'<text x="{lx if lx is not None else (x1+x2)/2+6}" y="{ly if ly is not None else (y1+y2)/2-6}" font-size="13" fill="{col}" font-weight="600">{escape(label, quote=False)}</text>'
     return s
 
 
 def svg(w, h, body, title):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" font-family="DejaVu Sans, Arial">'
             f'<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="5" orient="auto"><path d="M0,0 L13,5 L0,10 z" fill="#333"/></marker></defs>'
-            f'<rect width="{w}" height="{h}" fill="{COL["bg"]}"/><text x="20" y="34" font-size="22" font-weight="700">{title}</text>{body}</svg>')
+            f'<rect width="{w}" height="{h}" fill="{COL["bg"]}"/><text x="20" y="34" font-size="22" font-weight="700">{escape(title, quote=False)}</text>{body}</svg>')
 
 
 def energy_flow():

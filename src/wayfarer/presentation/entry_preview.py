@@ -18,11 +18,12 @@ import sys
 import bpy
 from mathutils import Matrix, Vector
 ROOT=Path(__file__).resolve().parents[3]
-sys.path[:0]=[str(ROOT/'src/wayfarer'),str(ROOT/'src/wayfarer/build')]
+sys.path[:0]=[str(ROOT/'src/wayfarer'),str(ROOT/'src/wayfarer/build'),str(ROOT/'src/wayfarer/presentation')]
 from common import apply_look, material, pose_configuration, pose_transfer
 from spec import load
 import human_entry as he
 import characters
+import discover_preview
 
 VIEWS=['exterior','port_eye','mannequin_eye','node_eye','trunk_eye','vestibule_port','vestibule_eye','spoke_top','spoke_eye','landing_eye','landing_aisle',
        'vestibule_b_port','vestibule_b_eye','spoke_b_bulkhead','cutaway','trunk_cutaway','vestibule_cutaway','spoke_cutaway','landing_cutaway',
@@ -59,6 +60,14 @@ def label(scene, camera, lines, width, aspect, depth, dark=False):
         obj=bpy.data.objects.new(data.name,data);scene.collection.objects.link(obj);obj.parent=camera;obj.location=(0,0,-depth*1.002)
         obj.visible_shadow=False;out.append(obj)
     return out
+
+
+def newcomer_at_the_ladder(s):
+    """The walk's figure in place of the yellow scale guides, both hands on the ladder stiles."""
+    q=he.landing_mannequin(s);_,_,point,vector=he.sector_frame(s);landing=he.landing(s)
+    discover_preview.hide_scale_guides()
+    palms=dict(zip(sorted(('left','right'),reverse=landing['side']<0),(point(g) for g in sorted(q['grips']))))
+    discover_preview.stand(discover_preview.human('newcomer'),point((landing['x'],0,q['body_z'])),vector((0,-1,0)),vector((0,0,landing['side'])),palms=palms)
 
 
 def render(root=ROOT, views=None, size=768, state='DOCKED', hatch='open', out_dir=None, look=False):
@@ -162,6 +171,7 @@ def render(root=ROOT, views=None, size=768, state='DOCKED', hatch='open', out_di
             scenes=stops[name[4:]]['scenes'] if ind else ()
             for obj in filter(None,map(bpy.data.objects.get,people)):
                 obj.hide_render=(obj.get('scene') not in scenes) if ind else (not greet or (view=='greeting_pov' and bool(obj.get('pov_hidden'))))
+        if view=='landing_aisle' and look:newcomer_at_the_ladder(s)
         scene.render.engine='CYCLES'
         if view=='exterior':
             target=Vector(he.world(f,st['a_out']));eye=Vector(he.world(f,st['port_face']+5.5,2.6,math.radians(40)))

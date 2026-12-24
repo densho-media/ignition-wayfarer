@@ -161,6 +161,26 @@ def apply_look(s):
     return done
 
 
+def apply_hero_finish(s):
+    """The hero look's exterior finishes over the loaded materials, in memory only. Returns {material: exterior family}."""
+    import look
+    import production_detail
+    done = {}
+    for m in bpy.data.materials:
+        name = m.name[7:].split('.')[0] if m.name.startswith('WF_MAT_') else ''
+        finish = look.hero_finish(s, name) if name and m.use_nodes else None
+        node = next((n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'), None) if finish else None
+        if node is None or node.inputs['Base Color'].links:
+            continue
+        r, g, b, roughness, metallic = finish
+        node.inputs['Base Color'].default_value = (r, g, b, 1)
+        node.inputs['Roughness'].default_value = roughness
+        node.inputs['Metallic'].default_value = metallic
+        m.diffuse_color = (r, g, b, m.diffuse_color[3])
+        done[name] = production_detail.ship_family(s, name)
+    return done
+
+
 def driven_material(name, color, strength, alpha=1.0, base=0.12):
     """Emission and transparency scaled by the object's colour alpha, so one driver per object sets its intensity."""
     name = f'WF_MAT_{name}'
@@ -298,6 +318,18 @@ def link_instance(c, filepath, collection_name, name, xyz=(0,0,0), rx=0, ident=N
     return obj
 
 
+ROUND_BELOW_DEG = 40.0
+
+
+def shade_round_surfaces(root_collection):
+    """Tubes, tanks and shells read round and their edges stay sharp: display normals only, the vertices are unchanged. A mesh that already
+    chose its own smoothing keeps it."""
+    for data in {o.data for o in root_collection.all_objects if o.type == 'MESH' and o.get('wf_owner') == OWNER and o.data.library is None}:
+        if data.polygons and not any(p.use_smooth for p in data.polygons):
+            data.shade_smooth()
+            data.set_sharp_from_angle(angle=math.radians(ROUND_BELOW_DEG))
+
+
 def save(path, root_collection, spec_text, source_text):
     path.parent.mkdir(parents=True, exist_ok=True)
     if path.exists():
@@ -310,6 +342,7 @@ def save(path, root_collection, spec_text, source_text):
         for old in backups[:-3]:
             old.unlink()
     functional_review(root_collection)
+    shade_round_surfaces(root_collection)
     bind_materials(root_collection)
     for name, content in [('WF_SOURCE_SNAPSHOT', spec_text), ('WF_PROVENANCE_SNAPSHOT', source_text)]:
         text = bpy.data.texts.get(name) or bpy.data.texts.new(name)

@@ -30,6 +30,7 @@ from mathutils import Matrix, Vector
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path[:0] = [str(ROOT/'src/wayfarer'), str(ROOT/'src/wayfarer/build')]
+import eva_suit
 import eva_system as ev
 from common import OWNER, begin, save
 from eva_geometry import SYSTEM, bx, capsule, cyl, lathe, lin, link, materials, merged, mesh, nozzle_mesh, text, torus, tube_path
@@ -645,8 +646,7 @@ def main():
     for a in ASSEMBLIES:
         c = bpy.data.collections.new(f'DRONE_{a}'); root_c.children.link(c); c['wf_owner'] = OWNER; COLS[a] = c
         cc = bpy.data.collections.new(f'DRONE_{a}_CUTAWAY'); c.children.link(cc); cc['wf_owner'] = OWNER; COLS[a+'/CUTAWAY'] = cc
-    pal = dict(lcvg=(.3, .5, .6), bladder=(.6, .6, .55))
-    M = materials(pal, (.62, .50, .10), 'Drone_Band', OWNER)
+    M = materials(eva_suit.load(ROOT)['palette'], (.62, .50, .10), 'Drone_Band', OWNER)
     f = form(); layout = ev.dock_layout()
     rig, arms = build_rig(f, layout)
     put(rig, 'rig', 'drone rig: chassis, two manipulators (FK + IK controls), latch bolts, N2 probe, power plug, bay covers, camera pan / tilt')

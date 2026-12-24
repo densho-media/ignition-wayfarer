@@ -13,7 +13,7 @@
 <!--wos:bar-->
 <main class="wrap" id="wos-work">
   <div class="wos-launch">
-  <!--wos:thumb exterior-->
+  <!--wos:thumb exterior launch-->
   <div class="wos-launch-t">
     <h1>Go outside</h1>
     <p class="lead">Fly round the whole ship with a backpack of thrusters.</p>
@@ -24,17 +24,21 @@
     </aside>
   <section class="panel">
     <p id="size">The engine and the ship package download when you press Start.</p>
-    <p><button id="start" type="button" disabled>Fly round the ship</button></p>
-    <p>Or start: <button class="secondary" type="button" data-start-hash="#exterior-walkway" disabled>Magnetic boots on the hull</button>
+    <div class="wos-starts">
+      <button id="start" type="button" disabled>Fly round the ship</button>
+      <button class="secondary" type="button" data-start-hash="#exterior-walkway" disabled>Magnetic boots on the hull</button>
       <button class="secondary" type="button" data-start-hash="#helm" disabled>Fly the ship</button>
       <button class="secondary" type="button" data-start-hash="#exterior-first-flight" disabled>Guided first flight</button>
-      <button class="secondary" type="button" data-start-hash="#exterior-hatch" disabled>At the airlock hatch</button></p>
+      <button class="secondary" type="button" data-start-hash="#exterior-hatch" disabled>At the airlock hatch</button>
+    </div>
     <p><button id="new-flight" class="secondary" type="button" hidden>Set the flight to Mars back to Earth orbit</button></p>
     <p id="cap" class="note"></p>
     <p class="wos-alt">Prefer something else? <a href="../interior/">Walk inside instead</a> · <a href="../viewer/">The ship in 3D</a> · <a href="../simulations/">Simulations</a></p>
   </section>
   </div>
   </div>
+  <section aria-labelledby="stops-title"><h2 id="stops-title">Ten stops round the ship</h2>
+  <!--wos:stops--></section>
   <section class="grid2">
     <details class="panel">
       <summary>Controls</summary>
@@ -53,7 +57,7 @@
         <li><b>Controls</b> (bottom left, or F10) shows every action with your key and changes any of them at once.</li>
         <li><b>Inside and out, one session:</b> <b>Inside</b> (touch, top row) or your back-to-the-walk key opens the walk in ring A;
           its <b>Outside</b> brings you back here. The ship clock keeps running and each side names the part you left by its ship ID.</li>
-        <li><b>Fly the ship:</b> the helm (Other starts, or <b>Helm</b> on the top row inside and outside) flies Wayfarer from the Earth
+        <li><b>Fly the ship:</b> the helm (<b>Fly the ship</b> above, or <b>Helm</b> on the top row inside and outside) flies Wayfarer from the Earth
           parking orbit toward Mars: <b>Warp +</b> runs the mission clock up to 100,000 times faster, <b>Thr</b> and the arrows change
           the burn, <b>Guide</b> hands the burns to the guidance law. Leave for the walk or the hull and the ship flies on at normal
           time; come back to the same path. Outside is held while the engine thrusts. A demonstration flight, not a planned route.</li>
@@ -88,7 +92,7 @@
 function wosNoPlay(why) {
   const w = document.querySelector('.wos-launch'); w.dataset.av = 'none';
   document.getElementById('size').textContent = `Not available in this release: ${why}. The description and controls below still apply; the ship in 3D and the simulations work here.`;
-  for (const b of document.querySelectorAll('#start, [data-start-hash]')) { b.disabled = true; b.dataset.blocked = '1'; b.closest('p').hidden = true; }
+  for (const b of document.querySelectorAll('#start, [data-start-hash]')) { b.disabled = true; b.dataset.blocked = '1'; b.closest('.wos-starts').hidden = true; }
 }
 </script>
 <script src="../play/launch.js"></script>

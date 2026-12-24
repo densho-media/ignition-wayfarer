@@ -18,27 +18,31 @@
 <main class="wos-work viewer-work" id="wos-work" aria-label="Ship 3D · Engineering Workstation">
 <canvas id="view" aria-label="3D view of the Wayfarer spacecraft"></canvas>
 <h1 class="sr-only">Ship 3D: G.U. WAYFARER 001, rendered from the design model</h1>
-<div class="views" role="toolbar" aria-label="Camera">
+<div class="viewer-still" id="still"><!--wos:thumb ship-3d small--></div>
+<div class="tools styles" role="toolbar" aria-labelledby="look-inside">
+  <span class="tools-name" id="look-inside">Look inside</span>
+  <div class="tools-row" role="group" aria-label="Show the ship as">
+  <button data-style="standard" aria-pressed="true" title="Exported materials (S)">Standard</button>
+  <button data-style="subsystem" aria-pressed="false" title="Subsystem hologram: overlay colour per functional subsystem (H)">Subsystems</button>
+  <button data-style="engine" aria-pressed="false" title="Engine exposition hologram: one colour, rim glow and wire edges (E)">Hologram</button>
+  <button data-style="hybrid" aria-pressed="false" title="Click a part: it stays solid and the rest of the ship turns transparent (X)">Transparent</button>
+  <button id="cut-toggle" aria-pressed="false" title="Open the habitat rings and see the rooms inside (C)">Cut-away</button></div>
+  <div class="tools-row" role="group" aria-label="Open a tool">
+  <button id="drive-toggle" aria-expanded="false" aria-controls="drive" title="Start and stop the drive on the model (D)" hidden>Drive on/off</button>
+  <button id="engine-toggle" aria-expanded="false" aria-controls="engine" title="Inspect the engines part by part (I)" hidden>Engine parts</button>
+  <button id="fuel-toggle" aria-expanded="false" aria-controls="fuel" title="Fuel and propellant feed: species, flows and operating states (P)" hidden>Fuel flow</button>
+  <button id="panel-toggle" aria-expanded="false" aria-controls="panel" title="Show, fade or hide each assembly">Assemblies</button>
+  <button id="appearance-toggle" aria-expanded="false" aria-controls="appearance" title="How strongly the rest of the ship fades, and a reset">Fading</button></div>
+</div>
+<div class="tools views" role="toolbar" aria-labelledby="views-name">
+  <span class="tools-name" id="views-name">Views</span>
   <button data-view="threequarter" title="Three-quarter view (3)">3/4</button>
   <button data-view="side" title="Side view (1)">Side</button>
   <button data-view="top" title="Top view (2)">Top</button>
   <button data-view="front" title="Bow view (4)">Bow</button>
   <button data-view="aft" title="Aft view (5)">Aft</button>
   <button data-view="reset" title="Reset camera (Home)">Reset</button>
-  <button id="panel-toggle" aria-expanded="false" aria-controls="panel" title="Assemblies">Assemblies</button>
-</div>
-<div class="viewer-still" id="still"><!--wos:thumb ship-3d small--></div>
-<div class="styles" role="toolbar" aria-label="Show the ship as, and tools">
-  <div class="style-group" role="group" aria-labelledby="show-as"><span id="show-as">Show as</span>
-  <button data-style="standard" aria-pressed="true" title="Exported materials (S)">Standard</button>
-  <button data-style="subsystem" aria-pressed="false" title="Subsystem hologram: overlay colour per functional subsystem (H)">Subsystems</button>
-  <button data-style="engine" aria-pressed="false" title="Engine exposition hologram: one colour, rim glow and wire edges (E)">Hologram</button>
-  <button data-style="hybrid" aria-pressed="false" title="Click a part: it stays solid and the rest of the ship turns transparent (X)">Transparent</button></div>
-  <div class="style-group" role="group" aria-labelledby="look-into"><span id="look-into">Look into</span>
-  <button id="appearance-toggle" aria-expanded="false" aria-controls="appearance" title="How strongly the rest of the ship fades, and a reset">Fading</button>
-  <button id="drive-toggle" aria-expanded="false" aria-controls="drive" title="Start and stop the drive on the model (D)" hidden>Drive on/off</button>
-  <button id="engine-toggle" aria-expanded="false" aria-controls="engine" title="Inspect the Vertex engines part by part (I)" hidden>Engine parts</button>
-  <button id="fuel-toggle" aria-expanded="false" aria-controls="fuel" title="Fuel and propellant feed: species, flows and operating states (P)" hidden>Fuel flow</button></div>
+  <button id="size-toggle" aria-pressed="false" title="The ship beside an airliner and a person (Z)">Size<span class="wide"> comparison</span></button>
 </div>
 <p id="style-note" class="style-note" aria-live="polite"></p>
 <div id="focusbar" class="focusbar" role="group" aria-label="Focus" hidden>
@@ -75,7 +79,7 @@
   <p class="note">Display only: nothing here changes the design.</p>
 </aside>
 <aside id="drive" class="panel appearance" hidden>
-  <div class="panel-head"><span>Vertex drive</span></div>
+  <div class="panel-head"><span>Fiji Drive</span></div>
   <div class="row"><span>Engines</span><span class="chips drive-engines" role="group" aria-label="Engines the commands apply to"></span></div>
   <div class="row"><span>State</span></div>
   <div class="row buttons drive-states" role="group" aria-label="Drive state of the chosen engines"></div>
@@ -85,18 +89,28 @@
     <button data-sequence="shutdown" title="Shut down the chosen engines">Shut down</button>
   </div>
   <p class="drive-readout note" aria-live="polite"></p>
-  <p class="note">SPECULATIVE working representation: four Compact Vertex Engines. Plasma, hot hardware and indicators are a display, not a plasma
+  <p class="note">SPECULATIVE working representation: the four engines of the Fiji Drive. Plasma, hot hardware and indicators are a display, not a plasma
     simulation; magnetic fields stay invisible (no field lines are drawn); colours are not a spectrum. Hot hardware follows a first-order display
-    temperature (heats in about 4 s, cools in about 12 s): PROTOTYPE timing. <a href="../engineering/vertex/">Engine lineage</a></p>
+    temperature (heats in about 4 s, cools in about 12 s): PROTOTYPE timing. <a href="../engineering/vertex/">Engine history</a></p>
 </aside>
 <aside id="engine" class="panel appearance inspect" hidden>
-  <div class="panel-head"><span>Vertex engine parts</span><a href="../engineering/vertex/#anatomy">Anatomy</a></div>
+  <div class="panel-head"><span>Fiji engine parts</span><a href="../engineering/vertex/#anatomy">Engine history</a></div>
   <div class="inspect-body"><p class="note">Loading the part records…</p></div>
 </aside>
 <aside id="fuel" class="panel appearance fuel" hidden>
   <div class="panel-head"><span>Fuel &amp; propellant</span></div>
   <div class="fuel-body"><p class="note">Loading the fuel system…</p></div>
 </aside>
+<div id="captions" class="captions"></div>
+<div id="size" hidden>
+  <div class="size-bar" role="group" aria-label="Size comparison">
+    <button data-size="ship" title="The whole ship beside the airliner">Ship</button>
+    <button data-size="airliner" title="The airliner and the person">Airliner</button>
+    <button data-size="person" title="The person at the airliner's nose">Person</button>
+    <span class="note">Airliner and person are illustrative, drawn at the ship's scale.</span>
+  </div>
+</div>
+<button id="running" class="running" hidden><i aria-hidden="true"></i>Engines running · <b>Stop</b></button>
 <div id="pick" class="pick" hidden></div>
 <div id="status" class="status" role="status">Loading Ship 3D…</div>
 <p id="hint" class="hint" aria-live="off"><span class="fine">Drag to orbit · scroll to zoom · click a part</span><span class="coarse">Drag to orbit · pinch to zoom · tap a part</span></p>

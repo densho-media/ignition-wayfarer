@@ -1,9 +1,11 @@
 class_name WfKeyText
 ## Key prompts in HUD text as coloured key chips, the convention of the review guide (review_guide.gd): amber for the key that moves
 ## the step on, blue for the keys that also work now. Scenes write plain text with "[KEY]" tokens (WfInput labels in brackets);
-## rich() turns every token into a chip and escapes every other bracket, so a label never parses as a BBCode tag.
+## rich() turns every token into a chip, the step marks "[x]", "[ ]" and "[>]" into icons, and escapes every other bracket, so a label never parses as a BBCode tag.
 
 const ROLES := {"next": [WfReviewGuide.C_NEXT, WfReviewGuide.C_NEXT_TEXT], "now": [WfReviewGuide.C_NOW, WfReviewGuide.C_NOW_TEXT]}
+
+const STEP_ICONS := {"[x]": "res://icons/step_done.svg", "[ ]": "res://icons/step_open.svg", "[>]": "res://icons/step_now.svg"}
 
 static var _re: RegEx = null
 
@@ -19,10 +21,13 @@ static func rich(text: String, role := "next") -> String:
 	var i := 0
 	for m in _re.search_all(text):
 		out += _escape(text.substr(i, m.get_start() - i))
+		i = m.get_end()
+		if STEP_ICONS.has(m.get_string()):
+			out += "[img=18x18,center]%s[/img]" % STEP_ICONS[m.get_string()]
+			continue
 		# thin spaces outside the chip keep neighbouring chips and brackets apart; the chip text has no outline (dark on colour)
 		out += "\u2009[outline_size=0][bgcolor=%s][color=%s] %s [/color][/bgcolor][/outline_size]\u2009" % [c[0].to_html(false),
 			c[1].to_html(false), _escape(m.get_string(1))]
-		i = m.get_end()
 	return out + _escape(text.substr(i))
 
 ## The dark panel behind HUD text, so it reads over a bright hull.

@@ -1,8 +1,8 @@
 """What the website's mission replay page (tools/story_mission.py, engineering/mission/) shows of the DPA-4 study. Standard library only.
 
-Returns the committed results/dpa4.json (written by replay.py) with its page contract. It fails, and stops the site build, when the
-result is older than its inputs (replay.py, the DPA-1 model and results, the DPA-2 and DPA-3 results, the released Fiji ledger and the
-dust-impacts imports). It never runs the model.
+Returns the committed results/leg_today.json (the leg on the ship shown today, written by today.py) with its page contract. It fails, and
+stops the site build, when that result or results/dpa4.json (the earlier ship, which the films and other studies cite) is older than its
+inputs. It never runs the model.
 
     python3 lab/studies/mission-replay/site.py --json
 """
@@ -13,6 +13,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
+sys.path.insert(0, str(HERE))
+
+import ship_today  # noqa: E402
 
 
 def inputs_hash():
@@ -26,9 +29,12 @@ def inputs_hash():
 
 
 def story():
-    d = json.loads((HERE / 'results/dpa4.json').read_text())
-    if d.get('inputs_hash') != inputs_hash():
+    earlier = json.loads((HERE / 'results/dpa4.json').read_text())
+    if earlier.get('inputs_hash') != inputs_hash():
         raise SystemExit('mission-replay: results/dpa4.json is stale; run python3 lab/studies/mission-replay/replay.py')
+    d = json.loads((HERE / 'results/leg_today.json').read_text())
+    if d.get('inputs_hash') != ship_today.inputs_hash():
+        raise SystemExit('mission-replay: results/leg_today.json is stale; run python3 lab/studies/mission-replay/today.py')
     d['contract'] = 'WF_MISSION_REPLAY'
     return d
 

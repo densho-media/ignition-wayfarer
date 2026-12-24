@@ -160,54 +160,36 @@ func profile_rows() -> Array:
 		out.append([float(profile[k][0]), float(profile[k][1])])
 	return out
 
-## The worker's line of the goal panel: what is next and what the body feels here.
 func goal_text() -> String:
-	var r := radius_m()
-	var here := "Apparent gravity %.2f g at %.1f m from the spin axis" % [g_rest(), r]
-	if host.field.ring_zone() and spin_rpm() > 0.01:
-		here += " (from the ring's spin, %.1f rpm)" % spin_rpm()
-		var gc := g_coriolis()
-		if gc > 0.005:
-			here += "; moving adds %.2f g of Coriolis push sideways" % gc
-	else:
-		here += " (stationary trunk: free fall, nothing presses you anywhere)"
 	var nxt := next_step()
-	var mv := "%s/%s" % [host.key("player.move_forward"), host.key("player.move_back")]
-	var todo := ""
-	match nxt:
-		"climb":
-			todo = "Go on shift in the spine: at the landing well face the ladder, press %s and climb (%s: forward climbs). Watch the gravity fall as you rise." % [host.key("exc.use"), mv]
-		"drum":
-			todo = "Climb to the transfer drum's restraint, press %s: the drum despins from the ring to the stationary spine. Then pull yourself out through the port (%s)." % [host.key("exc.use"), mv]
-		"trunk":
-			todo = "Pull yourself out of the despun drum through the spine port into the trunk (%s)." % mv
+	if nxt == "":
+		return "Crew shift done · the ladder leads back down to the ring"
+	return "Crew shift · step %d of %d: %s" % [STEPS.find(nxt) + 1, STEPS.size(), LABELS[nxt]]
+
+## What to do for the step; "" where the walk's own step along the ladder and the drum says it.
+func step_text() -> String:
+	var catch_key: String = host.key("exc.use")
+	match next_step():
+		"climb" when host.move == "WALK":
+			return "Walk to the ladder in ring A."
 		"float":
-			todo = "In the trunk, let go: %s pushes you off the rail along your view. Nothing then slows you." % host.key("exc.jump")
+			return "Let go of the rail: %s pushes you off the way you look." % host.key("exc.jump") if host.float_push_label() != "" else ""
 		"catch":
-			todo = "Drifting: catch a handrail within reach with %s before you hit a hatch frame." % host.key("exc.use") if host.move == "FLOAT" and host.actor.grip == null \
-				else "Push off again (%s) and catch a rail while you drift (%s)." % [host.key("exc.jump"), host.key("exc.use")]
-		"recover":
-			todo = "Holding the rail. %s: the hands bring you back onto the trunk's line." % host.key("exc.use")
+			if host.move == "FLOAT" and host.actor.grip == null:
+				return "You drift: catch a rail in reach with %s." % catch_key
+			return "Push off again (%s) and catch a rail while you drift." % host.key("exc.jump")
+		"recover" when host.move == "FLOAT":
+			return "Press %s: pull yourself back onto the rail." % catch_key
 		"station":
-			todo = "Float to the work station at the storeroom port (yellow tag), stop there holding on and press %s." % host.key("exc.use")
-		"":
-			if not WfInspection.selected():
-				todo = "SHIFT CHECK-IN DONE. Use at the work station again to take today's inspection outside (WF-7). The ladder leads back down to the ring."
-			else:
-				todo = "SHIFT CHECK-IN DONE. The ladder leads back down to the ring; Outside steps out of the ship."
-	return "CREW SHIFT %d/%d. %s\n%s." % [done.size(), STEPS.size(), todo, here]
+			return "Press %s: check in at the work station." % catch_key if station_in_reach() \
+				else "Float to the work station with the yellow tag and stop there."
+	return ""
 
 func lines() -> Array:
 	var out: Array = []
 	for s in STEPS:
 		out.append("%s %s" % ["[x]" if done.has(s) else "[ ]", LABELS[s]])
 	return out
-
-func next_lines() -> Array:
-	var open := STEPS.filter(func(s): return not done.has(s))
-	if open.is_empty():
-		return ["[x] Ring work: all %d steps" % STEPS.size()]
-	return ["[ ] %s (ring work %d/%d)" % [LABELS[open[0]], STEPS.size() - open.size(), STEPS.size()]]
 
 func record() -> Dictionary:
 	var p := {}

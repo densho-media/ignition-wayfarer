@@ -43,7 +43,7 @@ func _draw() -> void:
 		var a: Vector2 = to_xy.call(t - half, R - 9.0)
 		var b: Vector2 = to_xy.call(t + half, R - 9.0)
 		draw_line(a, b, Color(0.95, 0.75, 0.45), 9.0)
-		draw_string(ThemeDB.fallback_font, to_xy.call(t, R - 34.0) - Vector2(10, -5), "%s%d" % ["AB"[k], s + 1], HORIZONTAL_ALIGNMENT_LEFT, -1, 12)
+		_room_name(to_xy.call(t, R - (24.0 if size.x < 200.0 else 34.0)), "%s%d" % ["AB"[k], s + 1], c, ctr)
 	var air_layer: bool = k == 0 and host.equipment is WfAirflow and (host.equipment as WfAirflow).ready()
 	for d in c["doors"]:
 		if air_layer:
@@ -64,6 +64,8 @@ func _draw() -> void:
 			var at := ctr + Vector2(-cos(a), -sin(a)) * (R + 1.0)
 			draw_colored_polygon(PackedVector2Array([at + Vector2(0, -7), at + Vector2(6, 0), at + Vector2(0, 7), at + Vector2(-6, 0)]), Color(1.0, 0.82, 0.30))
 			draw_string(ThemeDB.fallback_font, at + Vector2(-14, -9), {"bay": "ECLSS", "bench": "bench", "hygiene": "HYG"}.get(id, str(id)), HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color(1.0, 0.85, 0.45))
+	else:
+		_learning_points(zone, c, ctr, R)
 	if host.tour != null:
 		_tour(zone, c, ctr, R)
 	if host.move == "WALK":
@@ -73,7 +75,7 @@ func _draw() -> void:
 	if air_layer:
 		return                                                      # the air layer wrote its own caption
 	var pct := int(100.0 * bins.count(1) / bins.size())
-	var cap := "Ring %s from aft, dorsal up · %d %% walked" % ["AB"[k], pct] if size.x >= 200.0 else "Ring %s · %d %% walked" % ["AB"[k], pct]
+	var cap := "Ring %s · %d %% walked" % ["AB"[k], pct]
 	draw_string(ThemeDB.fallback_font, Vector2(8, size.y - 8), cap, HORIZONTAL_ALIGNMENT_LEFT, -1, 12)
 
 ## The air model's layer (WfRingAir readout): each compartment's arc between its two bulkheads in its CO2 colour, its value, and per
@@ -184,6 +186,27 @@ static func _co2_colour(x: float, target: float, limit: float) -> Color:
 		return Color(0.98, 0.88, 0.30).lerp(Color(0.98, 0.50, 0.20), (x - target) / (limit - target))
 	return Color(1.0, 0.25, 0.20)
 
+## The rooms by name; the trainings speak of the compartments by their code.
+func _room_name(at: Vector2, sector_id: String, c: Dictionary, ctr: Vector2) -> void:
+	var font := ThemeDB.fallback_font
+	var small := size.x < 200.0
+	var text := sector_id if host.equipment != null else WfRooms.short_name_of(c, sector_id)
+	var px := 10 if small else 12
+	var width := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
+	var inward := clampf((ctr.x - at.x) / maxf(size.x * 0.25, 1.0), -1.0, 1.0)
+	draw_string(font, at + Vector2(width * (inward * (0.1 if small else 0.35) - 0.5), 5), text, HORIZONTAL_ALIGNMENT_LEFT, -1, px)
+
+func _learning_points(zone: String, c: Dictionary, ctr: Vector2, R: float) -> void:
+	if host.learning == null:
+		return
+	for i in host.learning.stations.size():
+		var rec: Dictionary = host.learning.stations[i]["rec"]
+		if rec["ring"] != zone:
+			continue
+		var p := host.learning.centre(i) - Vector3(c["centre_x_m"], 0, 0)
+		var a := atan2(p.y, -p.z)
+		draw_circle(ctr + Vector2(-cos(a), -sin(a)) * (R + 9.0), 3.0, WfLearning.POINT_COLOR if not host.learning.done.has(rec["id"]) else WfHabitatTour.COLOR_DONE)
+
 func _tour(zone: String, c: Dictionary, ctr: Vector2, R: float) -> void:
 	var t: WfHabitatTour = host.tour
 	for i in t.checkpoints.size():
@@ -195,5 +218,5 @@ func _tour(zone: String, c: Dictionary, ctr: Vector2, R: float) -> void:
 		var at := ctr + Vector2(-cos(a), -sin(a)) * (R + 1.0)
 		var col := WfHabitatTour.COLOR_DONE if t.is_done(cp) else (WfHabitatTour.COLOR_NEXT if i == t.suggested else WfHabitatTour.COLOR_OPEN)
 		draw_colored_polygon(PackedVector2Array([at + Vector2(0, -7), at + Vector2(6, 0), at + Vector2(0, 7), at + Vector2(-6, 0)]), col)
-	draw_string(ThemeDB.fallback_font, Vector2(8, 16), "Tour %d / %d" % [t.done_count(), t.checkpoints.size()], HORIZONTAL_ALIGNMENT_LEFT, -1, 12,
+	draw_string(ThemeDB.fallback_font, Vector2(8, 16), "%d of %d" % [t.done_count(), t.checkpoints.size()], HORIZONTAL_ALIGNMENT_LEFT, -1, 12,
 		WfHabitatTour.COLOR_NEXT)

@@ -74,6 +74,14 @@ one row per claim, led by its mark and linked to its record. The marks are glyph
 instead of them. Every simulation card stays listed below (`#all`). Ship state (`status/`) reads as rows on a narrow screen with each
 record's source and basis one tap away, and the release record and browser probe behind one disclosure (`web/status/status.css`).
 
+**Engineering entry.** `engineering/` opens with the ship in five pictures (`tools/story_how.py`): the whole ship, the push, the heat, the trip and
+the turning rings. The push and the heat link to the engine page `engineering/vertex/anatomy/` (`tools/story_engine.py`), where the ten part groups
+are labelled on a picture of the model's own engine geometry, drawn at build time (`tools/engine_picture.py`); three.js and the geometry load only
+when a visitor asks to turn it. The label points on the whole ship are places in the `ship-side` thumbnail, so a new capture keeps its framing.
+
+**Visitor words.** Outside a closed Source fold a page carries plain words and the five marks only. `tools/visitor_words.py` rewrites the built
+pages and fails the site build on a code name, record number, canon, owner or working-status word, a capital G for gravity, or an SVG that does not open.
+
 ## 3. Layout profiles
 
 Width, height, orientation and pointer choose the profile; never the feature set, never the user agent.
@@ -138,7 +146,9 @@ technical user; nothing is gated by experience level.
 
 - **Discover** is the entry (#162), one scroll story: (A) a real model picture under the ship line (the bow half cut to 4:5 on an
   upright phone, the 3:1 side view elsewhere), the ship's name with "IGNITION · fictional spacecraft", one hook, "Explore the ship" as
-  the one primary action (opening First look) and "How we know" into Science; (B) three chapters, each a picture, one sentence, its
+  the one primary action (opening First look) and "How we know" into Science; under it the 60-second ride (`web/ride/`, `tools/ride_film.py`: along the
+  ship outside, through the dock, the trunk, the drum and the tube onto the deck, the garden, the engines at ignition; every frame drawn by
+  the walk's own scenes; muted, it starts when it is in view, never with reduced motion or data saving); (B) three chapters, each a picture, one sentence, its
   evidence marks and one way on: the 0.016 c return as a design target (into the fusion simulation), life aboard (two pictures of the game's
   characters, the newcomer and the instructor in their outfits inside ring A and the suited instructor with the companion drone on the
   hull, from `discover_preview.py`; a picture opens its experience at once when the release has the play package and the browser has
@@ -177,6 +187,10 @@ technical user; nothing is gated by experience level.
 - **Section row** (wide screens): when tabs do not fit, the hidden side fades out and an arrow button scrolls the row (mouse users
   have no sideways wheel); the current tab is centred. Anchor jumps land below the sticky ship line and row (`scroll-padding`), and
   nothing in the workspace sits under the bottom bar or side rail on a terminal. On a terminal the row is the sections sheet.
+- **One page width**: every scrolling page except Discover, whose picture band uses the full width, (overviews, records, start pages) sets its content on the
+  same 1080 px column with the same left edge, header first (breadcrumb, title, one lead line). A breadcrumb never repeats its own page.
+- **Start pages** (`interior/`, `exterior/`): the picture, then start buttons of one size with a gap between them; on a phone held
+  sideways the picture takes at most half the height beside the buttons.
 - **Wayfinding**: the marked destination, the section row or the phone's back arrow and title, the page title and a breadcrumb on
   record and simulation pages on a wide screen say where you are; every launch page offers the other experiences; the vessel mark
   returns to Discover.
@@ -184,18 +198,48 @@ technical user; nothing is gated by experience level.
 ## 7. Pictures and icons
 
 - **Thumbnails** are the project's own imagery only: viewer frames, Blender renders from the saved assets, simulation frames and
-  existing study figures (`tools/thumbs.py render | capture | pack`). They are committed WebP files in `web/thumbs/` with
+  existing study figures (`tools/thumbs.py render | sets | capture | pack`). They are committed WebP files in `web/thumbs/` with
   `thumbs.json` recording source, crop and bytes, so the site build needs neither Blender nor a browser. Cards are 16:9 at 480 and
   960 px, the Overview band 3:1 at 960 and 1920 px; every `<img>` has `width`, `height`, `srcset`, alt text and `loading="lazy"`
-  except the band, which is preloaded. A thumbnail is a picture, never a running simulation.
+  except the band, which is preloaded, and the pictures a visitor sees first (`eager` on a card, `launch` on a start page). A tiny
+  blurred stand-in from `stand-ins.json` (`thumbs.py pack` writes it) fills the frame until the picture is there. A thumbnail is a
+  picture, never a running simulation.
+- **Pictures drawn by the Godot scenes** come from a DOCKED export that holds `characters/` (`tools/godot_frames.py`): the ride
+  (`ride_film.py`), the ten spacewalk stops on Spacewalk's start page (`stop_cards.py`), the film sets on Explore › Sets (`thumbs.py sets`)
+  and, on Ship state, the ship in Blender, Godot and the viewer side by side under the one `[look.hero]` record (`hero_sheet.py`).
+- **One picture recipe** (the Fiji Drive picture is the model for it). Every card shows one clear subject that fills 60 to 85 % of the
+  width, whole or cut on purpose, a little below the middle so that the class chip at the bottom left covers nothing. The ground is the
+  site's near-black `--bg`, without a grid, a horizon line or a light background. The ship has the exterior look: the same materials,
+  one warm key light from the upper right, a cool rim, no flat grey. No words, numbers, panels, buttons or caption from the screen: a
+  capture hides the interface first. Two cards never open on the same view. A chart is drawn only where the subject is a limit
+  (Human limits), as thick lines on the same ground without axis text. The views:
+
+  | Picture | Subject and view | Crop |
+  | --- | --- | --- |
+  | `first-look` | from low beside the bow, direction (0.95, 0.2, 0.5): the Bow Shield close, the ship running back | whole ship, bow at the right |
+  | `ship-3d` | the whole ship from three-quarter view, Standard style | whole ship, 80 % of the width |
+  | `exterior` | the two habitat rings from outside with the tank farm behind them | the rings fill the height |
+  | `interior` | the garden in ring A, the whole room (the walk's Set view) | the lit shelves, the doorway beside them |
+  | `engineering` | the whole ship from three-quarter view, Subsystems style | as `ship-3d`, mirrored by the camera, not the picture |
+  | `sim-fusion-ignition`, `sim-fusion` | the burn and the coils; the energy paths leaving one burst | the light source at the centre |
+  | `sim-fiji` | the engine cut open with the energy flow | unchanged, the reference |
+  | `sim-ignition` | one engine with the failed part glowing | the engine only |
+  | `sim-dust`, `sim-protection` | one grain hitting the outer plate; the whole ship behind its shields under dust | the impact; the ship |
+  | `sim-mission` | the ship small with the leg's path behind it, burning engine first | the ship at the left third |
+  | `sim-burn`, `sim-human-g`, `sim-flight` | the chest at 6 G; the envelope curve; the view from the couch | one body, one curve, one window |
+  | `sim-fortress`, `sim-first-ignition` | the three ships side by side; the running engine from behind | the ships; the engine |
+  | `sim-build`, `sim-compare`, `sim-lab` | the half-built ship; two engines side by side; one engine concept | ship look, no line drawing |
 - Each thumbnail carries a **class chip**: `MODEL` (a frame of the REP_PROXY ship), `SIM` (a simulation frame), `SCHEMATIC` (a diagram)
   or `ILLUSTRATIVE` (anything not a representation of the model). Update the pictures when the ship or a simulation changes visibly.
   A `MODEL` picture records the model identity it was made from (`tools/model_identity.py`: the geometry baseline and its digest);
   a main build fails while one shows another model, unless its `thumbs.json` record names the configuration it shows
   (`model.historical`), which its chip then says.
 - **Icons** are one family in `tools/wos.py` `ICONS`: a 24 px grid, 1.75 px stroke, round caps, `currentColor`, no fill. One meaning
-  per icon across the site (overview, ship, interior, eva, sim, engineering, status, help, records, propulsion, power, thermal,
-  habitat, navigation, alert, settings, info, lock, arrow, close, back, sections, expand). An icon always sits next to its word, or carries an accessible
+  per icon across the site: destinations and pages (overview, explore the compass, look the eye for First look, model3d the cube for
+  Ship 3D, interior, eva, sim, engineering, status, records, help), the ship and its facts (ship, length, speed, mission the path to a
+  star, crew, habitat, thermal, power, propulsion, navigation, shield), simulations (atom, flame, flight, body, build, compare, lab) and
+  controls (alert, settings, info, lock, arrow, close, back, sections, expand). Two pages on one subject may share its icon; two
+  subjects never do. An icon always sits next to its word, or carries an accessible
   name where space removes the word (the phone bar keeps both).
 
 ## 8. Principles

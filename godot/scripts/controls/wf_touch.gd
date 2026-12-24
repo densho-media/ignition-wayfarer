@@ -412,10 +412,14 @@ func narrow() -> bool:
 func text_top() -> float:
 	return util_top(_size()) + TARGET + GAP if narrow() else float(safe[1]) + PAGE_ROW.y + 6.0
 
+const MARKER_ROOM_PX := 120.0
+
 ## Where a world marker may be drawn on a compact screen: between the text, the sticks, the buttons and the scene's panels.
 func marker_area() -> Rect2:
 	var vs := _size()
 	var top := text_top()
+	var left := float(safe[0]) + EDGE
+	var beside_text := left
 	var right := vs.x - float(safe[2]) - EDGE
 	var bottom := minf(rstick_rest.y if _turn_on() else _fixed_base().y, _fixed_base().y) - STICK_R - GAP
 	for r: Rect2 in occupied():
@@ -425,9 +429,13 @@ func marker_area() -> Rect2:
 				right = minf(right, r.position.x - GAP)
 		elif centre.y < vs.y * 0.5:
 			top = maxf(top, r.end.y + GAP)
+			beside_text = maxf(beside_text, r.end.x + GAP)
 		elif narrow():
 			bottom = minf(bottom, r.position.y - GAP)
-	return Rect2(Vector2(float(safe[0]) + EDGE, top), Vector2(right - float(safe[0]) - EDGE, bottom - top))
+	if not narrow() and bottom - top < MARKER_ROOM_PX:          # a low screen: beside the text instead of under it
+		left = beside_text
+		top = text_top()
+	return Rect2(Vector2(left, top), Vector2(right - left, bottom - top))
 
 ## Screen rects (UI px) already taken: the page's buttons, the touch buttons and the panels the scene names (state.panels).
 ## Transient cards (the lesson card) place themselves clear of these.

@@ -18,16 +18,17 @@ import tomllib
 from pathlib import Path
 
 import explore_parts
+import wos
 
 ENCODER_SOURCE = Path(__file__).resolve().parent / 'meshopt'
 ENCODER_FILES = ('package.json', 'package-lock.json', 'encode.mjs')
 MESHOPT_DECODER = 'package/examples/jsm/libs/meshopt_decoder.module.js'
 WIRE_BUDGET_BYTES = 5_000_000
 VIEW_PAGE_FILES = ('explore/index.html', 'explore/explore.css', 'explore/explore.js', 'explore/batch.js', 'explore/vendor/meshopt_decoder.module.js',
-                   'explore/build.json', 'site.css', 'wos.js', 'viewer/shield.js')
+                   'explore/build.json', 'site.css', 'wos.js', 'viewer/shield.js', 'viewer/hero-look.js')
 THREE_MODULES = ('three.module.min.js', 'addons/loaders/GLTFLoader.js', 'addons/controls/OrbitControls.js',
                  'addons/environments/RoomEnvironment.js', 'addons/utils/BufferGeometryUtils.js')
-FIRST_LOOK_THUMB = 'thumbs/ship-3d-480.webp'
+FIRST_LOOK_THUMB = f'thumbs/{wos.shown_as("first-look")}-480.webp'
 
 
 def sha256(path):
@@ -75,6 +76,11 @@ def parity_problems(viewer_glb, explore_glb):
     if 'KHR_draco_mesh_compression' in explore['extensions_required']:
         problems.append('the first look still needs the Draco decoder')
     return problems, {k: explore[k] for k in ('meshes', 'materials', 'triangles', 'extensions_required')} | {'nodes': len(explore['nodes'])}
+
+
+def display_only_nodes(site, viewer_build):
+    packed = json.loads((site / 'viewer' / viewer_build['nodes_file']).read_text())
+    return [node for node, (_, kind, *_) in packed['nodes'].items() if packed['table'][kind] in viewer_build['hero']['display_kinds']]
 
 
 def drive_effect_nodes(site, viewer_build):
@@ -133,8 +139,8 @@ def build(site, cache, three_tarball):
     walk = walk_files(site)
     record = {'contract': 'WF_EXPLORE_FIRST_LOOK', 'version': 1, 'glb_file': glb_file, 'glb_bytes': (explore / glb_file).stat().st_size,
               'glb_sha256': glb_sha, 'source_glb': viewer_build['glb_file'], 'git_revision': viewer_build['git_revision'], 'model_identity': viewer_build['model_identity'],
-              'hidden_nodes': drive_effect_nodes(site, viewer_build), 'parity': parity,
-              'shield': viewer_build['shield'], 'shield_file': f"../viewer/{viewer_build['shield_file']}", 'parts_file': parts_file,
+              'hidden_nodes': sorted({*drive_effect_nodes(site, viewer_build), *display_only_nodes(site, viewer_build)}), 'parity': parity,
+              'shield': viewer_build['shield'], 'hero': viewer_build['hero'], 'shield_file': f"../viewer/{viewer_build['shield_file']}", 'parts_file': parts_file,
               'wire': {'view_gzip_bytes': None, 'walk_gzip_bytes': sum(gzip_bytes(p) for p in walk) or None}}
     loads = view_files(site, glb_file, viewer_build['shield_file'], parts_file)
     record['wire']['view_gzip_bytes'] = sum(gzip_bytes(p) for p in loads if p.name != 'build.json')

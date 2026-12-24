@@ -128,7 +128,7 @@ export function longestG(env, key, seconds) {
     if (ta >= seconds) {
       best = a.g;
       if (tb < seconds && tb > 0) best = a.g * Math.pow(b.g / a.g, (Math.log(ta) - Math.log(seconds)) / (Math.log(ta) - Math.log(tb)));
-      else if (tb >= seconds) best = b.g;      // the top of the grid holds too: the grid's edge (40 G or more)
+      else if (tb >= seconds) best = b.g;      // the top of the grid holds too: the grid's edge (40 g or more)
     }
   }
   return best;

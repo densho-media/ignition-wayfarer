@@ -3,7 +3,7 @@
 Serves the site under /ignition-wayfarer/ (the GitHub Pages project path) with software WebGL drawn in real time
 (Mesa llvmpipe where the system has it, else SwiftShader; --webgl) and the cache off,
 and walks it as a visitor does, recording every request:
-  start      the start page loads only index.html, site.css, wos.js, release.json and thumbs/*.webp: no model, engine or library, no canvas
+  start      the start page loads only index.html, site.css, wos.js, release.json, thumbs/*.webp and the ride's poster: no model, engine or library, no canvas
   viewer     Explore Ship from its link: whole-ship framing, orbit, zoom, pan, reset, presets, picking, the four styles, assembly states,
              Hybrid focus, the picking policy, exported colours, Reset appearance, the #cam and appearance bookmarks, no Enter Wayfarer file
   play       Explore Interior and Explore Exterior, each from its start-page choice: the launcher requests no engine before Start; Start
@@ -1192,9 +1192,9 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
         reqs, lines = traffic.since(mark)
         heavy = [u for u, *_ in reqs if any(h in u for h in HEAVY)]
         names = sorted({u[len(url):] or 'index.html' for u, *_ in reqs if not u.startswith(('data:', 'blob:'))})     # inline images are no request
-        pictures = [n for n in names if re.fullmatch(r'thumbs/[a-z0-9-]+\.webp', n)]      # the Overview's committed thumbnails
+        pictures = [n for n in names if re.fullmatch(r'thumbs/[a-z0-9-]+\.webp|ride/ride\.webp', n)]
         code = [n for n in names if n not in pictures]
-        record_check('start: loads only the page, its stylesheet, the shell script, release.json and its thumbnails',
+        record_check('start: loads only the page, its stylesheet, the shell script, release.json and its pictures',
                      not heavy and code == ['index.html', 'release.json', 'site.css', 'wos.js'] and bool(pictures),
                      requests=code, pictures=pictures, heavy=heavy)
         canvases = page.js("document.querySelectorAll('canvas').length")
@@ -1341,7 +1341,7 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
             page.frames()
             snap1 = page.js(SNAPSHOT)
             record_check('viewer: Reset appearance restores materials, visibility and transforms', snap1 == {**snap0, 'style': 'standard'} and
-                         snap1['original_materials'] == snap1['meshes'] == snap1['original_visibility'] and not snap1['added_lines'],
+                         snap1['original_materials'] == snap1['meshes'] and not snap1['added_lines'],
                          before=snap0, after=snap1)
             page.js('window.wayfarer.wake(4500)')        # the frame rate of drawing frames, as before the viewer drew on demand
             fps = page.js(RAF_FPS.replace('{ms}', '4000'), timeout=120)

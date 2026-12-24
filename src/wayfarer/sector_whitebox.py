@@ -123,7 +123,7 @@ def shapes(s, b, blocks=()):
     opening), and an end-opening berth carries a footboard, the floor that holds its sleeper aft down; a burn couch the FX-C1 acceleration couch
     stowed for coast ([acceleration_couch]; oriented parts carry corners), or without that table a backrest on the aft bulkhead, a foot
     plate, a headrest, two bolsters, a five-point harness and a burn-go console on each armrest; a Garden rack a reservoir base, trays with
-    their crop, a lid (lights, ducts) and panels on the back and ends; a mess (common) a booth, benches with backs along both long sides and
+    their growing bed, a lid (lights, ducts) and panels on the back and ends; a mess (common) a booth, benches with backs along both long sides and
     the table between; a treatment couch (medical) a pedestal table with a mattress and a foot plate at its aft end; a work bench (workshop,
     laboratory) a top over a cabinet, a tool wall and a shelf; an operations row standing desks with displays (served from the aisle) or a
     seated console on the outer side with a chair per station; anything else stays a solid block."""
@@ -196,7 +196,7 @@ def shapes(s, b, blocks=()):
         for k, h in enumerate(garden_tiers(s, b)):
             if k:
                 out.append(box(f'Tray_{k}', (x0, y1-h, z0), (x1, y1-h+.04, z1)))
-            out.append(box(f'Crop_{k}', (x0+.06, y1-h-.24, z0+.06), (x1-.06, y1-h, z1-.06)))
+            out.append(box(f'Crop_{k}', (x0+.06, y1-h-w['garden_bed_m'], z0+.06), (x1-.06, y1-h, z1-.06)))
         return out
     if b['zone'] == 'common':
         L = 0 if extent(b, 0) >= extent(b, 2) else 2; S = 2-L; k, sh, th = w['bench_m'], w['seat_height_m'], w['table_height_m']

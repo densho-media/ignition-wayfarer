@@ -15,7 +15,8 @@ import route_fitout as rf
 PALETTE = dict(crop=(.30, .62, .28), tray=(.74, .76, .72), frame=(.20, .21, .23), band=(.07, .16, .42), grille=(.12, .12, .13), placard=(.93, .94, .95), text=(.06, .14, .40),
                bezel=(.70, .73, .77), handle=(.90, .38, .07), cover=(.34, .36, .38), locker=(.90, .90, .88), safety=(.92, .40, .08),
                chase=(.07, .07, .08), tag=(.85, .66, .18), pipe_air=(.55, .70, .85), pipe_water=(.20, .40, .66), pipe_power=(.85, .52, .12),
-               bottle_o2=(.90, .90, .90), extinguisher=(.70, .08, .06))
+               bottle_o2=(.90, .90, .90), extinguisher=(.70, .08, .06),
+               sector_1=(.78, .52, .16), sector_2=(.08, .27, .58), sector_3=(.13, .42, .17), ring_light=(.95, .97, 1.0), floor_light=(1.0, .86, .66))
 SHELL = (.62, .64, .66)
 BOX_FACES = [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]
 
@@ -81,11 +82,20 @@ def wbox_text(c, q, mat):
 
 def tarc_mesh(q, n=6):
     """Curved tube-wall element about a tube segment's axis: origin + d t (t0..t1), rho0..rho1, phi0..phi1 (deg) from n1 toward n2."""
-    (t0, t1), (r0, r1), (p0, p1) = q['t'], q['rho'], q['phi']; k = max(n, int(abs(p1-p0)/3)+1); o, d, n1, n2 = q['origin'], q['d'], q['n1'], q['n2']
+    (t0, t1), (r0, r1), (p0, p1) = q['t'], q['rho'], q['phi']; k = max(n, int(abs(p1-p0)/q.get('step_deg', 3))+1); o, d, n1, n2 = q['origin'], q['d'], q['n1'], q['n2']
     at = lambda t, r, a: tuple(o[i]+d[i]*t+r*(math.cos(a)*n1[i]+math.sin(a)*n2[i]) for i in range(3))
     vs = [at(t, r, math.radians(p0+(p1-p0)*j/k)) for j in range(k+1) for t, r in ((t0, r0), (t1, r0), (t1, r1), (t0, r1))]
     fs = [(4*j+i, 4*j+(i+1) % 4, 4*(j+1)+(i+1) % 4, 4*(j+1)+i) for j in range(k) for i in range(4)]+[(3, 2, 1, 0), (4*k, 4*k+1, 4*k+2, 4*k+3)]
     return vs, fs
+
+
+def tube_ring(c, q, mat):
+    """A full 'tarc' built round its own centre and placed by its object, so equal rings export as one shared mesh."""
+    half = (q['t'][1]-q['t'][0])/2; middle = (q['t'][0]+q['t'][1])/2; d, n1, n2 = (Vector(q[k]) for k in ('d', 'n1', 'n2'))
+    local = dict(q, origin=(0, 0, 0), d=(1, 0, 0), n1=(0, 1, 0), n2=(0, 0, 1), t=(-half, half))
+    obj = mesh(c, q['name'], *tarc_mesh(local), mat, kind='route_fitout')
+    obj.matrix_world = Matrix.Translation(Vector(q['origin'])+d*middle)@Matrix((d, n1, n2)).transposed().to_4x4()
+    return obj
 
 
 def build(c, els, palette=None, parent=None):
@@ -96,14 +106,14 @@ def build(c, els, palette=None, parent=None):
         if q['shape'] == 'xarc':
             obj = mesh(c, q['name'], *xarc_mesh(q), mat, kind='route_fitout')
         elif q['shape'] == 'tarc':
-            obj = mesh(c, q['name'], *tarc_mesh(q), mat, kind='route_fitout')
+            obj = tube_ring(c, q, mat) if q.get('full_ring') else mesh(c, q['name'], *tarc_mesh(q), mat, kind='route_fitout')
         elif q['shape'] == 'wbox':
             obj = mesh(c, q['name'], wbox_corners(q), BOX_FACES, mat, kind='route_fitout')
         elif q['shape'] == 'ring':
             obj = mesh(c, q['name'], *revolve_mesh(q['base'], q['tip'], q['profile']), mat, kind='route_fitout')
         else:
             obj = line(c, q['name'], q['points'], q['radius'], mat, kind='route_fitout')
-        objs = [obj]+([wbox_text(c, q, mats['text'])] if q.get('text') else [])
+        objs = [obj]+([wbox_text(c, q, mats[q.get('text_paint', 'text')])] if q.get('text') else [])
         for o in objs:
             for key in ('layer', 'grammar', 'function', 'design_class', 'signage'):
                 o[key] = q[key]

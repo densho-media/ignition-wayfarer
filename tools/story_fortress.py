@@ -54,7 +54,7 @@ def data():
                        'added_t': round(q['added_total_t'], 1), 'added_before_t': top['fortress_f_added_t']['before'], 'deck_t': round(q['added_t']['deck_t'], 1),
                        'core': {'struts': top['assume']['struts'], 'strut_r': V['strut_radius_m'], 'bay_m': V['bay_m'], 'bays': V['bays'], 'nodes': V['nodes'],
                                 'compartments': top['assume']['compartments']}},
-        'fortress_s': {'name': '3 G ship', 'role': 'A requirement, not a ship: 3 G for days', 'class': 'REQUIREMENT',
+        'fortress_s': {'name': '3 g ship', 'role': 'A requirement, not a ship: 3 g for days', 'class': 'REQUIREMENT',
                        'departure_t': next(r for r in fs['fda_rows'] if r['g'] == 3.0)['departure_t'], 'structure_g': 10.0, 'sustained_structure_g': 3.0,
                        'design_g': 3.0, 'power_factor': next(r for r in fs['fda_rows'] if r['g'] == 3.0)['fusion_TW'] / fs['fda_rows'][0]['fusion_TW'],
                        'blade_area_factor': next(r for r in fs['fda_rows'] if r['g'] == 3.0)['area_factor_at_ceiling'] / fs['fda_rows'][0]['area_factor_at_ceiling'],
@@ -82,8 +82,8 @@ as they reach their limits.</p></header>
     <div class="fx-ships" role="tablist" aria-label="Ship">
       <button role="tab" data-ship="wsi" aria-selected="true">Today's ship {cls("MODEL")}</button>
       <button role="tab" data-ship="fortress_f" aria-selected="false">Braced ship {cls("RESEARCH")}</button>
-      <button role="tab" data-ship="fortress_s" aria-selected="false">3 G ship {cls("REQUIREMENT")}</button></div>
-    <label class="fx-g">Acceleration <input type="range" id="fx-g" min="0" max="100" step="0.5" value="30"><output id="fx-g-out">0.5 G</output></label>
+      <button role="tab" data-ship="fortress_s" aria-selected="false">3 g ship {cls("REQUIREMENT")}</button></div>
+    <label class="fx-g">Acceleration <input type="range" id="fx-g" min="0" max="100" step="0.5" value="30"><output id="fx-g-out">0.5 g</output></label>
     <label class="fx-big"><input type="checkbox" id="fx-engine"> Give today's ship a bigger engine</label>
   </div>
   <div class="fx-main">
@@ -92,36 +92,36 @@ as they reach their limits.</p></header>
     <div class="fx-side" id="fx-side" aria-live="polite"></div>
   </div>
   <ul class="fx-key" aria-label="Colour key"><li><i class="k-ok"></i>within its design</li><li><i class="k-near"></i>near its limit</li><li><i class="k-over"></i>past its limit</li>
-    <li><i class="k-new"></i>added for the load (braced ship)</li><li><i class="k-req"></i>what holding 3 G would need (3 G ship)</li></ul>
+    <li><i class="k-new"></i>added for the load (braced ship)</li><li><i class="k-req"></i>what holding 3 g would need (3 g ship)</li></ul>
 </section>
 <section><h2>Why a bigger engine alone is not enough</h2>
-<p><b>The structure.</b> WSI-1.1's structure is sized for its own drive: {W["structure_g"]:.2f} G full. A drive ten times stronger pushes the farm, 80 % of the ship's mass and 245 m
+<p><b>The structure.</b> WSI-1.1's structure is sized for its own drive: {W["structure_g"]:.2f} g full. A drive ten times stronger pushes the farm, 80 % of the ship's mass and 245 m
 forward, through a frame that was never meant to carry it. Fortress-F answers with a braced core of {C["struts"]} carbon struts, held every {C["bay_m"]:.1f} m by battens and stays ({C["bays"]} bays,
-{C["nodes"]} nodes), four compartments in every tank, burn stays on the locked rings and a cone of struts under the farm that takes its 1.1 GN at 10 G: {Fo["added_t"]:,.0f} t added,
-qualified item by item against operational, proof and ultimate loads (<a href="#qualified">below</a>). It carries a 10 G minute in strength and 1.5 G for days.</p>
-<p><b>The heat.</b> At a fixed exhaust velocity, power grows with thrust and so does the heat the drive deposits in the ship. Fortress-F keeps its 0.5 G design power and gets higher loads by
-trading exhaust velocity for thrust: the heat stays the same and the price is reaction mass, {Fo["surge"]["emergency_t_per_min"]:.0f} t for a 10 G minute, which is the whole {Fo["surge"]["reserve_t"]:.0f} t
-reserve of that design; an hour at 3 G ({Fo["surge"]["surge_3g_t_per_h"]:.0f} t) has to come out of the mission's own propellant.</p>
-<p><b>Sustained thrust is power.</b> Holding 3 G for days would need {Fs["power_factor"]:.1f} times the drive power and {Fs["blade_area_factor"]:.1f} times the radiating area at 3,000 K. No exhaust
+{C["nodes"]} nodes), four compartments in every tank, burn stays on the locked rings and a cone of struts under the farm that takes its 1.1 GN at 10 g: {Fo["added_t"]:,.0f} t added,
+qualified item by item against operational, proof and ultimate loads (<a href="#qualified">below</a>). It carries a 10 g minute in strength and 1.5 g for days.</p>
+<p><b>The heat.</b> At a fixed exhaust velocity, power grows with thrust and so does the heat the drive deposits in the ship. Fortress-F keeps its 0.5 g design power and gets higher loads by
+trading exhaust velocity for thrust: the heat stays the same and the price is reaction mass, {Fo["surge"]["emergency_t_per_min"]:.0f} t for a 10 g minute, which is the whole {Fo["surge"]["reserve_t"]:.0f} t
+reserve of that design; an hour at 3 g ({Fo["surge"]["surge_3g_t_per_h"]:.0f} t) has to come out of the mission's own propellant.</p>
+<p><b>Sustained thrust is power.</b> Holding 3 g for days would need {Fs["power_factor"]:.1f} times the drive power and {Fs["blade_area_factor"]:.1f} times the radiating area at 3,000 K. No exhaust
 velocity, structure or mission timing closes it, and it would save under one percent of the trip. Fortress-S stays a requirement, not a ship.</p>
-<p><b>The crew.</b> For a week of working under thrust, a natural crew stays sustainable to {L["natural"]["sustainable"]:.2f} G and a full Burn Stack crew to {L["stack"]["sustainable"]:.2f} G
-(<a href="../human-g/#week">the working week</a>). The 10 G minute is flown lying down and needs the stack to keep deciding (<a href="../flight/">High-G flight</a>).</p>
-<p class="meta">Today's ship uses the dimensions of the 3D model. The braced ship and the 3 G ship come from our <a href="../studies/fortress-wsi/">structure</a> and
+<p><b>The crew.</b> For a week of working under thrust, a natural crew stays sustainable to {L["natural"]["sustainable"]:.2f} g and a full Burn Stack crew to {L["stack"]["sustainable"]:.2f} g
+(<a href="../human-g/#week">the working week</a>). The 10 g minute is flown lying down and needs the stack to keep deciding (<a href="../flight/">High-g flight</a>).</p>
+<p class="meta">Today's ship uses the dimensions of the 3D model. The braced ship and the 3 g ship come from our <a href="../studies/fortress-wsi/">structure</a> and
 <a href="../studies/fortress-s/">sustained-thrust</a> studies.</p></section>'''
     q = json.loads((LAB / 'fortress-qualification/results/qualification.json').read_text())
     rows = ''.join(f'<tr><td>{esc(i["item"])}</td><td>{esc(i["verdict"])}</td><td>{esc(i["basis"])}{(" Requirement: " + esc(i["requirement"]) + ".") if i.get("requirement") else ""}</td></tr>'
                    for i in q['items'])
     ms = ''.join(f'<tr><td>{esc(m["case"])}</td><td>{esc(m["what"])}</td><td class="num">{m["MS_proof"]:+.2f}</td><td class="num">{m["MS_ultimate"]:+.2f}</td></tr>' for m in q['margins'])
     body += f'''<section id="qualified"><h2>Fortress-F, qualified item by item</h2>
-<p>{cls("RESEARCH")} A strength sum is not a structure. Fortress-F is checked against named load cases, from 1.5 G for days to the 10 G minute at the drive's fastest
+<p>{cls("RESEARCH")} A strength sum is not a structure. Fortress-F is checked against named load cases, from 1.5 g for days to the 10 g minute at the drive's fastest
 onset and the Concept D pair trip, with proof and ultimate factors of 1.1 and 1.4. Three findings changed the design: the thrust onset excites the stiff axial mode, not the soft
-bending mode, so onset costs almost nothing; at 10 G the core has no spare strength, so a tripped engine's partner must follow in 0.05 s over a hardwired link (accepted by the
-drive study) or the aft core grows by 124 t; and the propellant's slosh frequency rises with the load and crosses the first bending mode near 1 G, so long burns carry a control
+bending mode, so onset costs almost nothing; at 10 g the core has no spare strength, so a tripped engine's partner must follow in 0.05 s over a hardwired link (accepted by the
+drive study) or the aft core grows by 124 t; and the propellant's slosh frequency rises with the load and crosses the first bending mode near 1 g, so long burns carry a control
 notch and stronger baffles. The result is a conditional qualification on reduced-order models, not a certified analysis: a shell and joint FE run stays open.</p>
 <div class="scroll" tabindex="0"><table><thead><tr><th>Case</th><th>What</th><th>Proof margin</th><th>Ultimate margin</th></tr></thead><tbody>{ms}</tbody></table></div>
 <details><summary>Every item and its verdict</summary><div class="scroll" tabindex="0"><table><thead><tr><th>Item</th><th>Verdict</th><th>Basis</th></tr></thead><tbody>{rows}</tbody></table></div>
 <p class="meta">Study: lab/studies/fortress-qualification. The couch bay is qualified as a human system in lab/studies/acceleration-couch (<a href="../burn/#couch">The Burn, the couch</a>).</p></details></section>'''
     body = story_fold.records(body, keep=('Why a bigger engine alone is not enough',), basis=('Fortress-F, qualified item by item',), rename={'Fortress-F, qualified item by item': 'Source and basis: the braced ship, checked item by item'})
-    (out_dir / 'index.html').write_text(page(SIM_NAME['fortress'], 'Today\'s ship, a braced ship and a 3 G ship in 3D: what an acceleration does to each ship\'s structure, radiators and reaction mass.',
+    (out_dir / 'index.html').write_text(page(SIM_NAME['fortress'], 'Today\'s ship, a braced ship and a 3 g ship in 3D: what an acceleration does to each ship\'s structure, radiators and reaction mass.',
                                              body, 2, revision, built, HEAD, kind='sim', crumb=('Simulations', 'simulations/')))
     return True

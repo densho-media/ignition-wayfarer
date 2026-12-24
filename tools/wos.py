@@ -19,7 +19,10 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src/wayfarer'))
 sys.path.insert(0, str(ROOT / 'tools'))
 import marks  # noqa: E402
+import set_cards  # noqa: E402
 import site_frame  # noqa: E402
+import stop_cards  # noqa: E402
+import visitor_words  # noqa: E402
 
 # The destination registry: the one list of what the ship's interface offers, by visitor intention (docs/WOS.md section 2). Three
 # destinations (Discover, Explore, Science) carry the primary navigation; Science groups its pages in areas. `paths` claims site paths
@@ -28,35 +31,35 @@ import site_frame  # noqa: E402
 # The simulations in the order every list shows them. `title` is the one name of a simulation: cards, sections, the guided tour, page
 # titles and headlines all read it from here (thumbnail names in web/thumbs/, tools/thumbs.py).
 SIMS = [
-    {'href': 'engineering/fusion-ignition/', 'thumb': 'sim-fusion-ignition', 'title': 'Fusion drive', 'icon': 'propulsion', 'flagship': True,
+    {'href': 'engineering/fusion-ignition/', 'thumb': 'sim-fusion-ignition', 'title': 'Fusion drive', 'icon': 'atom', 'flagship': True,
      'line': 'Six chapters from one nuclear reaction to the running engine, and where the drive still fails.', 'meta': '2-D stages at once · 3D engine on request, about 1.2 MB'},
-    {'href': 'engineering/fusion/', 'thumb': 'sim-fusion', 'title': 'Energy budget', 'icon': 'propulsion',
+    {'href': 'engineering/fusion/', 'thumb': 'sim-fusion', 'title': 'Energy budget', 'icon': 'power',
      'line': 'Where the energy of a fusion burn goes: thrust, neutrons, X-rays or heat.', 'meta': 'Drawn live · no model download'},
     {'href': 'engineering/fiji-drive/', 'thumb': 'sim-fiji', 'title': 'Fiji Drive', 'icon': 'propulsion',
      'line': 'Open a Fiji engine, light the four-engine crown and trip one, and see what a harder push costs.', 'meta': 'Drawn live · no model download'},
-    {'href': 'engineering/ignition/', 'thumb': 'sim-ignition', 'title': 'What breaks at start-up', 'icon': 'propulsion',
+    {'href': 'engineering/ignition/', 'thumb': 'sim-ignition', 'title': 'What breaks at start-up', 'icon': 'alert',
      'line': 'Switch the drive on and see what breaks first.', 'meta': 'Engine parts in 3D · about 0.4 MB'},
-    {'href': 'engineering/dust/', 'thumb': 'sim-dust', 'title': 'Dust impacts', 'icon': 'alert',
+    {'href': 'engineering/dust/', 'thumb': 'sim-dust', 'title': 'Dust impacts', 'icon': 'shield',
      'line': 'One grain of dust at 0.016 c, and the shield that has to stop it.', 'meta': 'Drawn live · no model download'},
-    {'href': 'engineering/protection/', 'thumb': 'sim-protection', 'title': 'Dust protection', 'icon': 'alert',
+    {'href': 'engineering/protection/', 'thumb': 'sim-protection', 'title': 'Dust protection', 'icon': 'shield',
      'line': 'Step through a leg and see which face meets the dust, what protects it and what still gets through.', 'meta': 'Drawn live · candidate · about 0.1 MB of data'},
-    {'href': 'engineering/mission/', 'thumb': 'sim-mission', 'title': 'The 0.016 c leg', 'icon': 'navigation',
+    {'href': 'engineering/mission/', 'thumb': 'sim-mission', 'title': 'The 0.016 c leg', 'icon': 'mission',
      'line': 'Speed up bow first, flip, brake engine first, and see what leads into the dust.', 'meta': 'Drawn live · candidate · about 0.3 MB of data'},
-    {'href': 'engineering/burn/', 'thumb': 'sim-burn', 'title': 'The Burn', 'icon': 'habitat',
+    {'href': 'engineering/burn/', 'thumb': 'sim-burn', 'title': 'The Burn', 'icon': 'body',
      'line': 'Take a hard burn on a Wayfarer couch, look inside your chest, and fly it again with the first Burnmod.', 'meta': 'First person · 3D · sound optional'},
-    {'href': 'engineering/human-g/', 'thumb': 'sim-human-g', 'title': 'Human limits', 'icon': 'habitat',
+    {'href': 'engineering/human-g/', 'thumb': 'sim-human-g', 'title': 'Human limits', 'icon': 'body',
      'line': 'How much acceleration a body can take, and what the seven Burnmods change.', 'meta': 'Drawn live · no model download'},
-    {'href': 'engineering/flight/', 'thumb': 'sim-flight', 'title': 'High-G flight', 'icon': 'propulsion',
+    {'href': 'engineering/flight/', 'thumb': 'sim-flight', 'title': 'High-g flight', 'icon': 'flight',
      'line': 'Fly the ship out of a debris cloud from the couch, and find out whether your body can still decide.', 'meta': 'First person · 3D · sound optional'},
     {'href': 'engineering/fortress/', 'thumb': 'sim-fortress', 'title': 'Three ships', 'icon': 'ship',
-     'line': 'Push the released ship, the Fortress variant and the 3 G requirement, and see what gives way first.', 'meta': 'Drawn in 3D from the study numbers'},
-    {'href': 'engineering/first-ignition/', 'thumb': 'sim-first-ignition', 'title': 'First Ignition', 'icon': 'propulsion',
+     'line': 'Push the released ship, the Fortress variant and the 3 g requirement, and see what gives way first.', 'meta': 'Drawn in 3D from the study numbers'},
+    {'href': 'engineering/first-ignition/', 'thumb': 'sim-first-ignition', 'title': 'First Ignition', 'icon': 'flame',
      'line': 'Light the drive from a couch, and try to stop it when it will not shut down.', 'meta': 'First person · 3D · candidate scenario'},
-    {'href': 'engineering/build/', 'thumb': 'sim-build', 'title': 'Build sequence', 'icon': 'ship',
+    {'href': 'engineering/build/', 'thumb': 'sim-build', 'title': 'Build sequence', 'icon': 'build',
      'line': 'How the ship would be assembled in orbit, step by step.', 'meta': 'Ship model in 3D'},
-    {'href': 'engineering/compare/', 'thumb': 'sim-compare', 'title': 'Compare', 'icon': 'engineering',
+    {'href': 'engineering/compare/', 'thumb': 'sim-compare', 'title': 'Compare', 'icon': 'compare',
      'line': 'What the design has, next to what each problem needs.', 'meta': 'Ship model in 3D'},
-    {'href': 'engineering/breakthrough-lab/', 'thumb': 'sim-lab', 'title': 'Breakthrough Lab', 'icon': 'sim',
+    {'href': 'engineering/breakthrough-lab/', 'thumb': 'sim-lab', 'title': 'Breakthrough Lab', 'icon': 'lab',
      'line': 'Switch on assumed breakthroughs and see whether the design closes.', 'meta': 'Illustrative scenarios'},
 ]
 SIM_NAME = {sim['href'].split('/')[1]: sim['title'] for sim in SIMS}
@@ -71,26 +74,27 @@ SCIENCE_AREAS = [
              {'label': 'Baseline', 'href': 'engineering/baseline/', 'paths': ['engineering/baseline/']},
              {'label': 'Weakest links', 'href': 'engineering/weakest-links/', 'paths': ['engineering/weakest-links/']},
              {'label': 'Ship evolution', 'href': 'engineering/evolution/', 'paths': ['engineering/evolution/']},
-             {'label': 'Vertex drive', 'icon': 'propulsion', 'href': 'engineering/vertex/', 'paths': ['engineering/vertex/']},
+             {'label': 'Engine history', 'icon': 'propulsion', 'href': 'engineering/vertex/', 'paths': ['engineering/vertex/']},
              {'label': 'Open problems', 'icon': 'alert', 'href': 'engineering/problems/', 'paths': ['engineering/problems/']},
-             {'label': 'Lab records', 'icon': 'records', 'href': 'engineering/#tried',
+             {'label': 'Lab records', 'href': 'engineering/#tried',
               'paths': ['engineering/studies/', 'engineering/variants/']}]},
     {'id': 'status', 'label': 'Ship state', 'icon': 'status', 'key': 't', 'alias': 'y', 'href': 'status/', 'station': 'OPS Console',
      'paths': ['status/'],
      'sub': [{'label': 'Ship state', 'href': 'status/#ship-state', 'paths': ['status/']},
              {'label': 'Advisories', 'icon': 'alert', 'href': 'status/#advisories', 'paths': []},
              {'label': 'System', 'icon': 'help', 'href': 'status/#system', 'paths': []},
-             {'label': 'Benchmark', 'icon': 'sim', 'href': 'status/benchmark/', 'paths': ['status/benchmark/']}]},
+             {'label': 'Benchmark', 'href': 'status/benchmark/', 'paths': ['status/benchmark/']}]},
 ]
 MODULES = [
     {'id': 'discover', 'label': 'Discover', 'icon': 'overview', 'key': 'o', 'href': '', 'station': 'OPS Console', 'paths': ['index.html', 'news/', '404.html'],
      'sub': []},
-    {'id': 'explore', 'label': 'Explore', 'icon': 'ship', 'key': 'e', 'alias': 'sa', 'href': 'explore/', 'station': 'Engineering Workstation',
-     'paths': ['explore/', 'viewer/', 'interior/', 'exterior/', 'play/'],
-     'sub': [{'label': 'First look', 'icon': 'ship', 'href': 'explore/', 'paths': ['explore/']},
-             {'label': 'Ship 3D', 'icon': 'ship', 'href': 'viewer/', 'paths': ['viewer/']},
+    {'id': 'explore', 'label': 'Explore', 'icon': 'explore', 'key': 'e', 'alias': 'sa', 'href': 'explore/', 'station': 'Engineering Workstation',
+     'paths': ['explore/', 'viewer/', 'interior/', 'exterior/', 'sets/', 'play/'],
+     'sub': [{'label': 'First look', 'icon': 'look', 'href': 'explore/', 'paths': ['explore/']},
+             {'label': 'Ship 3D', 'icon': 'model3d', 'href': 'viewer/', 'paths': ['viewer/']},
              {'label': 'Inside', 'icon': 'interior', 'href': 'interior/', 'paths': ['interior/']},
-             {'label': 'Outside', 'icon': 'eva', 'href': 'exterior/', 'paths': ['exterior/']}]},
+             {'label': 'Outside', 'icon': 'eva', 'href': 'exterior/', 'paths': ['exterior/']},
+             {'label': 'Sets', 'icon': 'film', 'href': 'sets/', 'paths': ['sets/']}]},
     {'id': 'science', 'label': 'Science & engineering', 'icon': 'engineering', 'href': 'simulations/', 'station': 'Simulation Workstation',
      'paths': [p for area in SCIENCE_AREAS for p in area['paths']], 'areas': SCIENCE_AREAS, 'sub': []},
 ]
@@ -98,6 +102,22 @@ MODULES = [
 ICONS = {
     'overview': '<rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><rect x="13.5" y="13.5" width="7" height="7" rx="1"/>',
     'ship': '<path d="M4 12h15.5M19.5 6.5v11M4 9v6M6.5 10.5v3"/><ellipse cx="13.5" cy="12" rx="1.8" ry="5"/>',
+    'explore': '<circle cx="12" cy="12" r="8.5"/><path d="M15.8 8.2l-2.3 5.3-5.3 2.3 2.3-5.3z"/>',
+    'film': '<rect x="3" y="8" width="12" height="10" rx="2"/><path d="M15 12l6-3v8l-6-3M6 8l2-4h6"/>',
+    'look': '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>',
+    'model3d': '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/>',
+    'length': '<rect x="2.5" y="8" width="19" height="8" rx="1"/><path d="M6.5 8v3M10.2 8v4.5M13.8 8v3M17.5 8v4.5"/>',
+    'speed': '<path d="M4.5 6l6 6-6 6M12 6l6 6-6 6"/>',
+    'mission': '<circle cx="4.5" cy="12" r="1.5"/><circle cx="19.5" cy="12" r="1.5"/><path d="M5.5 9.5C8 5.5 16 5.5 18 9M18.5 14.5c-2.5 4-10.5 4-12.5.5M18.3 5.8L18 9l-3.2-.4M5.7 18.2L6 15l3.2.4"/>',
+    'crew': '<circle cx="9" cy="8" r="3"/><path d="M3.5 19.5c.4-4 2.5-6 5.5-6s5.1 2 5.5 6"/><path d="M15.5 5.3a3 3 0 0 1 0 5.4M17 13.9c2.1.8 3.3 2.7 3.5 5.6"/>',
+    'body': '<circle cx="12" cy="4.8" r="2"/><path d="M6 9.5h12M12 9.5v5M12 14.5l-3 6M12 14.5l3 6"/>',
+    'atom': '<circle cx="12" cy="12" r="1.5"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(30 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(150 12 12)"/>',
+    'flame': '<path d="M12 3c.5 3.5 5.5 5.5 5.5 11a5.5 5.5 0 0 1-11 0c0-2.5 1.2-3.8 2.3-5 .4 1.5 1 2.2 1.9 2.5C10.5 8 10.8 5.5 12 3z"/>',
+    'flight': '<path d="M20.5 3.5L3.5 11l6.5 3 3 6.5z"/><path d="M10 14l4-4"/>',
+    'shield': '<path d="M12 3l7.5 2.5v6c0 4.5-3 7.7-7.5 9.5-4.5-1.8-7.5-5-7.5-9.5v-6z"/>',
+    'build': '<rect x="3.5" y="13.5" width="7.5" height="7" rx="1"/><rect x="13" y="13.5" width="7.5" height="7" rx="1"/><rect x="8.2" y="4" width="7.5" height="7" rx="1"/>',
+    'compare': '<path d="M12 4v16M5 8h4v8H5zM15 5.5h4v13h-4z"/>',
+    'lab': '<path d="M9.5 3.5h5M10.5 3.5v6L5 18.5a1.4 1.4 0 0 0 1.2 2h11.6a1.4 1.4 0 0 0 1.2-2l-5.5-9v-6M8 15h8"/>',
     'interior': '<rect x="6" y="3.5" width="12" height="17" rx="5"/><circle cx="12" cy="12" r="2.2"/><path d="M3.5 20.5h17"/>',
     'eva': '<circle cx="12" cy="9.5" r="6"/><rect x="8.5" y="7.5" width="7" height="4.5" rx="2"/><path d="M5 20.5c.6-3 2.2-4.6 4-5.2M19 20.5c-.6-3-2.2-4.6-4-5.2"/>',
     'sim': '<path d="M3.5 4v16.5H20.5"/><path d="M7 16c2.5 0 3-8 6-8s3 5 6.5 5"/>',
@@ -120,7 +140,7 @@ ICONS = {
     'sections': '<path d="M8 6.5h12M8 12h12M8 17.5h12"/><circle cx="4.5" cy="6.5" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="17.5" r="1"/>',
     'expand': '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
 }
-MARK = re.compile(r'<!--wos:(bar|state|advisories|facts|sims-count|sims|sim|thumb|value|labels|news|key)(?: ([a-z0-9_ -]+))?-->')
+MARK = re.compile(r'<!--wos:(bar|state|advisories|facts|sims-count|sims|sim|thumb|value|labels|news|key|sets|stops)(?: ([a-z0-9_ -]+))?-->')
 CLASS_NAMES = {'SPEC': 'Specification', 'NOM': 'Nominal operating condition', 'SIM': 'Simulation state', 'SCENARIO': 'Scenario state',
                'EXAMPLE': 'Illustrative value'}
 CLASS_WORDS = {'SPEC': 'specification', 'NOM': 'operating value', 'SIM': 'simulation', 'SCENARIO': 'scenario', 'EXAMPLE': 'example'}
@@ -272,7 +292,7 @@ def status(spec=None, register=None):
     by_status = {}
     for r in reg:
         by_status[r['status']] = by_status.get(r['status'], 0) + 1
-    holds = ['Flight EVA: HOLD (S&E 45 O-07); Explore Exterior is a training simulation.']
+    holds = ['Real spacewalks are not cleared yet. Explore Exterior is a training simulation.']
     advisories = {'problems': len(reg), 'by_status': by_status, 'holds': holds, 'total': len(reg) + len(holds),
                   'items': [{'id': r['id'], 'title': r['title'], 'status': r['status'], 'level': ADVISORY_LEVEL.get(r['status'], 'caution')}
                             for r in reg]}
@@ -308,28 +328,30 @@ def _status(st):
 
 
 def state_table(st, caption=True):
-    rows = []
+    rows, sources = [], []
     for key, it in st['items'].items():
         if it['known']:
             unit = f' <small>{esc(it["unit"])}</small>' if it.get('unit') else ''
             val = f'<span class="num">{esc(it["text"])}</span>{unit}'
         else:
             val = f'<span class="wos-open" title="{esc(it.get("reason", ""))}">not decided yet</span>'
-        src = f'<br><code class="src" title="data/source_map.toml">{esc(it["source_ref"])}</code>' if it.get('source_ref') else ''
-        note = f'<br><small class="muted">{esc(it.get("basis") or it.get("reason") or "")}</small>' if (it.get('basis') or it.get('reason')) else ''
-        rows.append(f'<tr data-item="{key}"><th scope="row">{esc(it["label"])}{src}{note}</th><td class="v">{val}</td>'
+        sources.append(f'<tr><th scope="row">{esc(it["label"])}</th><td>{esc(it.get("basis") or it.get("reason") or "")}</td>'
+                       f'<td><code class="src">{esc(it.get("source_ref") or "")}</code></td></tr>')
+        rows.append(f'<tr data-item="{key}"><th scope="row">{esc(it["label"])}</th><td class="v">{val}</td>'
                     f'<td>{_status(it["canon_status"])} {_chip(it["class"])}</td></tr>')
     cap = (f'<caption>Reference configuration {esc(st["reference_configuration"])}: the state the published model is built in. '
            'Generated from the spec; no live telemetry.</caption>') if caption else ''
     return (f'<div class="scroll wos-table" tabindex="0"><table>{cap}<thead><tr><th scope="col">Item</th><th scope="col">Value</th>'
-            f'<th scope="col">Status · kind</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>')
+            f'<th scope="col">Status · kind</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
+            f'<details class="wos-facts-src"><summary>Sources</summary><div class="scroll wos-table" tabindex="0"><table><thead><tr><th scope="col">Item</th>'
+            f'<th scope="col">Where it comes from</th><th scope="col">Entry</th></tr></thead><tbody>{"".join(sources)}</tbody></table></div></details>')
 
 
 def advisories_list(st, prefix):
     a = st['advisories']
-    items = ''.join(f'<li class="adv-{i["level"]}"><a href="{prefix}engineering/#problems"><code>{esc(i["id"])}</code> {esc(i["title"])}</a>'
+    items = ''.join(f'<li class="adv-{i["level"]}"><a href="{prefix}engineering/problems/#{esc(i["id"])}">{esc(i["title"])}</a>'
                     f' <span class="st st-{esc(i["status"].upper())}">{esc(i["status"])}</span></li>' for i in a['items'])
-    holds = ''.join(f'<li class="adv-hold"><span class="st st-HOLD">HOLD</span> {esc(h)}</li>' for h in a['holds'])
+    holds = ''.join(f'<li class="adv-hold"><span class="st st-OPEN">OPEN</span> {esc(h)}</li>' for h in a['holds'])
     return f'<ul class="wos-adv">{holds}{items}</ul>'
 
 
@@ -337,12 +359,13 @@ def advisories_list(st, prefix):
 THUMBS = {
     'ship-side': ('MODEL', 'Wayfarer from the side: the engines behind the Stern Shield on the left, the radiators, the two habitat rings, the tank farm and the closed Bow Shield on the right'),
     'ship-3d': ('MODEL', 'Wayfarer in the 3D viewer from three-quarter view: the closed Bow Shield in front, the tank farm, the rings and radiators, the Stern Shield behind'),
-    'interior': ('MODEL', 'A habitat ring room cut open, showing the deck, rooms and a person for scale'),
-    'aboard-inside': ('MODEL', 'Inside ring A: the newcomer in the grey issued induction suit with a visitor band and the instructor in dark '
-                      'Great Union test gear with an orange harness, standing in the habitation aisle'),
+    'first-look': ('MODEL', 'Wayfarer from low beside the bow: the Bow Shield close in front, the tank farm, rings and radiators running back to the engines'),
+    'interior': ('MODEL', 'The garden on ring A: four shelves of tomatoes, lettuce and herbs under grow lights, beside the doorway to the berths'),
+    'aboard-inside': ('MODEL', 'Inside ring A: the newcomer in the light grey crew suit with blue shoulders and the instructor in the same '
+                      'suit with a blue upper body, both hooded and gloved, standing in the habitation aisle'),
     'aboard-outside': ('MODEL', 'Outside on the hull: the instructor in the white Y155 EVA suit standing on a fuel tank in mag boots, the '
                        'companion drone hovering beside the shoulder'),
-    'exterior': ('MODEL', 'The bow of Wayfarer at close range: the closed Bow Shield with the EYE telescope turrets at its rim, the Shield Skirt and the tank farm'),
+    'exterior': ('MODEL', 'The two habitat rings from outside, with the tank farm in front of them and the bulkhead and radiators behind'),
     'sim-fusion-ignition': ('SIM', 'The Fusion Ignition simulation: the Vertex engine cluster with its field lines and particle paths'),
     'sim-fusion': ('SIM', 'The Fusion engine explainer: the energy budget of a D-3He burn, from fusion power to thrust and heat'),
     'sim-fiji': ('SCHEMATIC', 'The Fiji Drive: a schematic cutaway of one Fiji engine with its fusion region, lattice, shield and magnetic nozzle'),
@@ -350,10 +373,10 @@ THUMBS = {
     'sim-mission': ('SIM', 'The 0.016 c leg: Wayfarer braking engine first, the wide cyan plumes leading, turrets out and the stern Lance deployed'),
     'sim-protection': ('SIM', 'The Dust Protection System: the stern of Wayfarer braking engine first, the Stern Shield and Engine Armour leading into the dust past the wide plumes'),
     'sim-dust': ('SIM', 'The Dust simulation: one grain hitting the shield layer at test speed and at cruise speed'),
-    'sim-burn': ('ILLUSTRATIVE', 'The Burn: a chest lying on a burn couch at 6 G in 3D, ribs, lungs with air and blood, heart and vessels'),
-    'sim-fortress': ('SIM', 'Three ships: the Fortress-F braced core inside the released ship, coloured by load at 1.5 G'),
+    'sim-burn': ('ILLUSTRATIVE', 'The Burn: a chest lying on a burn couch at 6 g in 3D, ribs, lungs with air and blood, heart and vessels'),
+    'sim-fortress': ('SIM', 'Three ships: the Fortress-F braced core inside the released ship, coloured by load at 1.5 g'),
     'sim-first-ignition': ('SIM', 'First Ignition from couch 4: the drive display over the chest while the four lattices run away (candidate scenario)'),
-    'sim-flight': ('SIM', "The High-G flight couch view: the pilot's tactical display with the debris cloud and the ship's path"),
+    'sim-flight': ('SIM', "The High-g flight couch view: the pilot's tactical display with the debris cloud and the ship's path"),
     'sim-human-g': ('SIM', 'The Human limits chart: tolerable acceleration against duration for a natural human and the full Burn Stack'),
     'sim-build': ('MODEL', 'The Build sequence: the ship partly assembled'),
     'sim-compare': ('MODEL', 'The Compare view: the ship next to what one problem needs, at one scale'),
@@ -372,14 +395,31 @@ VOYAGER_1_SPEED_KM_S = 17.0
 THUMB_CLASS = {'MODEL': 'Model', 'SIM': 'Simulation', 'SCHEMATIC': 'Schematic', 'ILLUSTRATIVE': 'Illustrative'}
 
 
+THUMBS_DIR = ROOT / 'web/thumbs'
+STANDS_IN_FOR = {}       # a picture shown until another is rendered (tools/thumbs.py)
+
+
+def shown_as(name):
+    """The picture shown for a name: itself, or its substitute while it has not been rendered."""
+    return name if (THUMBS_DIR / f'{name}-480.webp').exists() else STANDS_IN_FOR.get(name, name)
+
+
 def thumb(prefix, name, sizes='(min-width: 1100px) 25vw, (min-width: 700px) 50vw, 160px', band=False, eager=False):
-    """A lazy, responsive thumbnail with its representation chip (docs/WOS.md section 7)."""
+    """A responsive thumbnail with its representation chip (docs/WOS.md section 7): its blurred stand-in shows at once, the picture over it."""
+    name = shown_as(name)
     cls, alt = THUMBS[name]
     w, h, big = (960, 320, 1920) if band else (480, 270, 960)
     load = 'loading="eager" fetchpriority="high"' if eager else 'loading="lazy"'
-    return (f'<span class="wos-thumb{" band" if band else ""}"><img src="{prefix}thumbs/{name}-{w}.webp" '
+    stand_in = f' style="background-image:url({stand_ins()[name]})"' if name in stand_ins() else ''
+    return (f'<span class="wos-thumb{" band" if band else ""}"{stand_in}><img src="{prefix}thumbs/{name}-{w}.webp" '
             f'srcset="{prefix}thumbs/{name}-{w}.webp {w}w, {prefix}thumbs/{name}-{big}.webp {big}w" sizes="{sizes}" width="{w}" '
             f'height="{h}" alt="{esc(alt)}" {load} decoding="async"><span class="wos-tc tc-{cls}">{chip_label(name, cls)}</span></span>')
+
+
+@functools.cache
+def stand_ins():
+    """Every thumbnail as a few pixels in a data URI, written with the thumbnails by tools/thumbs.py."""
+    return json.loads((THUMBS_DIR / 'stand-ins.json').read_text())
 
 
 @functools.cache
@@ -398,19 +438,21 @@ def _thumb_mark(prefix, args):
     if 'band' in flags:
         return thumb(prefix, name, sizes='(min-width: 1100px) 58vw, 100vw', band=True, eager=True)
     if 'small' in flags:
-        return thumb(prefix, name, sizes='160px')
-    return thumb(prefix, name)
+        return thumb(prefix, name, sizes='160px', eager=True)
+    if 'launch' in flags:
+        return thumb(prefix, name, sizes='(min-width: 900px) 55vw, (max-height: 499px) 45vw, 100vw', eager=True)
+    return thumb(prefix, name, eager='eager' in flags)
 
 
 def facts(st, prefix):
     """The ship in numbers: the values a newcomer asks for first, from wos.json; status and sources behind a disclosure."""
     it, adv = st['items'], st['advisories']
     km_s = it['cruise_speed_km_s']['value']
-    tiles = [('length', 'ship', 'Length', f'bow shield to engines; the Eiffel Tower is {EIFFEL_TOWER_HEIGHT_M:.0f} m'),
-             ('crew_rated', 'interior', 'Crew', 'design occupancy'),
-             ('target_speed', 'navigation', 'Cruise speed', f'c is light speed: {it["cruise_speed_km_s"]["text"]} km/s, '
+    tiles = [('length', 'length', 'Length', f'bow shield to engines; the Eiffel Tower is {EIFFEL_TOWER_HEIGHT_M:.0f} m'),
+             ('crew_rated', 'crew', 'Crew', 'design occupancy'),
+             ('target_speed', 'speed', 'Cruise speed', f'c is light speed: {it["cruise_speed_km_s"]["text"]} km/s, '
                                                             f'Earth to Moon in {EARTH_MOON_DISTANCE_KM / km_s:.0f} s'),
-             ('mission_duration', 'navigation', 'Mission', 'out and back'),
+             ('mission_duration', 'mission', 'Mission', 'out and back'),
              ('spin_gravity', 'habitat', 'Gravity on the ring', f'rings turn at {it["ring_rpm"]["text"]} rpm')]
     out = []
     for key, ic, label, sub in tiles:
@@ -583,7 +625,8 @@ def bake(site, st, skip=('play/',)):
                                   'advisories': lambda: advisories_list(st, prefix), 'facts': lambda: facts(st, prefix),
                                   'sims': lambda: sims_cards(prefix), 'sims-count': lambda: str(len(SIMS)), 'thumb': lambda: _thumb_mark(prefix, m.group(2)),
                                   'value': lambda: value(st, m.group(2).strip()), 'sim': lambda: SIM_NAME[m.group(2).strip()],
-                                  'labels': site_frame.labels, 'news': lambda: site_frame.news_list(prefix), 'key': lambda: marks.key_line(prefix)}[m.group(1)](), text)
+                                  'labels': site_frame.labels, 'news': lambda: site_frame.news_list(prefix), 'key': lambda: marks.key_line(prefix),
+                                  'sets': set_cards.cards, 'stops': stop_cards.cards}[m.group(1)](), text)
         if out.count('class="wos-bar"') != 1:
             problems.append(f'{rel}: {out.count(chr(60) + "header class=" + chr(34) + "wos-bar")} ship lines (one expected)')
         destinations = re.search(r'<nav class="wos-nav" aria-label="Destinations">(.*?)</nav>', out, re.S)
@@ -609,7 +652,9 @@ def build(site, register=None):
     size = write(site, st)
     pages, bake_problems = bake(site, st)
     site_frame.write_site_files(site, pages)
-    return {'entry': 'wos.json', 'bytes': size, 'pages': len(pages), 'problems': problems + bake_problems}
+    visitor_words.settle(site)
+    wording = visitor_words.leaks(site) + visitor_words.broken_pictures(site)
+    return {'entry': 'wos.json', 'bytes': size, 'pages': len(pages), 'problems': problems + bake_problems + wording}
 
 
 def main():

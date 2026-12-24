@@ -6,6 +6,7 @@ extends RefCounted
 
 const SLAB := 0.2
 const SIDES := 32
+const DOOR_FUNNEL_M := 0.30      # a corridor's wall leads into a narrower door frame over this length, so a shoulder slides through
 
 var world: Node3D
 var layer := 1 << 9
@@ -343,15 +344,21 @@ func circuit(c: Dictionary) -> Dictionary:
 			var ou0: float = o["u_m"][0]
 			var ou1: float = o["u_m"][1]
 			var ort: float = o["r_m"][0]
+			var lead := t + (1.0 if nb == k - 1 else -1.0) * DOOR_FUNNEL_M / rf
 			if ou0 > u0 + 1e-6:
-				quad(f, P.call(u0, rt, t), P.call(ou0, rt, t), P.call(ou0, rf, t), P.call(u0, rf, t))
+				quad(f, P.call(u0, rt, lead), P.call(ou0, rt, t), P.call(ou0, rf, t), P.call(u0, rf, lead))
 			if ou1 < u1 - 1e-6:
-				quad(f, P.call(ou1, rt, t), P.call(u1, rt, t), P.call(u1, rf, t), P.call(ou1, rf, t))
+				quad(f, P.call(ou1, rt, t), P.call(u1, rt, lead), P.call(u1, rf, lead), P.call(ou1, rf, t))
 			if ort > rt + 1e-6:
 				quad(f, P.call(maxf(u0, ou0), rt, t), P.call(minf(u1, ou1), rt, t), P.call(minf(u1, ou1), ort, t), P.call(maxf(u0, ou0), ort, t))
 		per_fill[q["fill"]] = f
 	for k in per_fill:
 		trimesh(per_fill[k])
+	for q in c.get("obstacles", []):
+		var b := box(g(q["centre_m"]), [g(q["axes"][0]), g(q["axes"][1]), g(q["axes"][2])], Vector3(q["half_m"][0], q["half_m"][1], q["half_m"][2]))
+		b.collision_layer = WfExcursion.OBSTACLE_LAYER
+		b.collision_mask = WfExcursion.OBSTACLE_LAYER
+		b.name = str(q["part"])
 	var doors := {}
 	for d in c["doors"]:
 		doors[d["id"]] = box(g(d["centre_m"]), [g(d["axes"][0]), g(d["axes"][1]), g(d["axes"][2])],

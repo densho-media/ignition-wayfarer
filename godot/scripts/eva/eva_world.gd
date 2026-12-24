@@ -6,6 +6,12 @@ extends Node3D
 
 const LAYER_WORLD := 1
 const SEG := 64
+const NUMBERS_SEEN_FROM_M := 11.0
+const TANK_LETTERS := Color(0.09, 0.10, 0.12)
+const TANK_LETTER_M := 2.2
+const TANK_LETTER_LIFT_M := 0.12         # the flat letters clear the round skin
+const TANK_NAMES_AT := [0.22, 0.72]      # along the tank
+const TANK_NAME_SIDES_DEG := [0.0, 75.0, -75.0]
 const FIXTURES := ["brow_fixture", "work_fixture"]
 
 var pkg: Dictionary
@@ -25,6 +31,7 @@ var revolved := {}                 # the hull and Bow Shield surfaces built here
 
 func build(p: Dictionary) -> void:
 	pkg = p
+	_name_tanks(pkg.get("tank_names", []))
 	var sh: Dictionary = pkg["ship"]
 	var s: Dictionary = sh["shield"]
 	var rt: Dictionary = sh["route"]
@@ -120,8 +127,11 @@ func build(p: Dictionary) -> void:
 	for run in rt["runs"]:
 		var ab: Array = rt["runs"][run]
 		_rail(Vector3(float(ab[0]), 0, 0) + rail_up * rr, Vector3(float(ab[1]), 0, 0) + rail_up * rr)
-	for a in rt["anchors"]:
-		holds.append({"id": a["id"], "p": WfEvaPkg.v(a["p"]), "kind": "rail", "label": "Rail anchor " + str(a["id"])})
+	var along: Array = rt["anchors"].duplicate()
+	along.sort_custom(func(a, b): return float(a["x"]) < float(b["x"]))
+	for i in along.size():
+		holds.append({"id": along[i]["id"], "p": WfEvaPkg.v(along[i]["p"]), "kind": "rail", "label": "yellow anchor %d" % (i + 1)})
+		_anchor_number(WfEvaPkg.v(along[i]["p"]), i + 1)
 	for k in rt["holds"]:
 		holds.append({"id": "HOLD_" + String(k).to_upper(), "p": WfEvaPkg.v(rt["holds"][k]["p"]), "kind": "rail",
 			"label": {"airlock": "EVA hatch handhold", "rail_mid": "Rail handhold (mid)", "aft_hold": "Aft rail handhold", "forward_hold": "Forward rail handhold"}.get(k, k)})
@@ -158,11 +168,39 @@ func build(p: Dictionary) -> void:
 	mi.material_override = _mat(Color(0.25, 0.3, 0.38))
 	mi.transform = rcs.transform
 	rb.add_child(mi)
+	_legs(rb, rcs.transform, box.size, col["samples"])
 	add_child(rb)
 	holds.append({"id": "STATION_RACK", "p": rack + rail_up * 0.05, "kind": "station", "label": "EVA equipment station"})
 	hazards = pkg["hazards"]
 	if pkg.has("mag_boots"):
 		_walkway(pkg["mag_boots"])
+
+## The rack stands on four legs on the hull, whose radius the route's collider samples give.
+func _legs(rack: Node3D, top: Transform3D, size: Vector3, samples: Array) -> void:
+	for sx in [-1.0, 1.0]:
+		for sz in [-1.0, 1.0]:
+			var foot := top * Vector3(sx * (size.x * 0.5 - 0.05), 0.0, sz * (size.z * 0.5 - 0.05))
+			var down := radius_of(foot) - _hull_radius(samples, foot.x)
+			if down <= 0.0:
+				continue
+			var leg := MeshInstance3D.new()
+			var tube := CylinderMesh.new()
+			tube.top_radius = 0.025
+			tube.bottom_radius = 0.025
+			tube.height = down
+			leg.mesh = tube
+			leg.material_override = _mat(Color(0.25, 0.3, 0.38))
+			var out := Vector3(0, foot.y, foot.z).normalized()
+			leg.transform = Transform3D(_basis_y(out), foot - out * down * 0.5)
+			rack.add_child(leg)
+
+static func _hull_radius(samples: Array, x: float) -> float:
+	for i in range(1, samples.size()):
+		if x <= float(samples[i][0]):
+			var a: Array = samples[i - 1]
+			var b: Array = samples[i]
+			return lerpf(float(a[1]), float(b[1]), clampf((x - float(a[0])) / maxf(float(b[0]) - float(a[0]), 1e-6), 0.0, 1.0))
+	return float(samples[-1][1])
 
 func _ship_solids(solids: Dictionary) -> void:
 	for part in WfEvaSolids.parts(solids):
@@ -214,7 +252,7 @@ func _walkway(m: Dictionary) -> void:
 	root.add_child(_strip(m, x0, x0 + 0.05, p0, p1, 0.0005, edge))
 	root.add_child(_strip(m, x1 - 0.05, x1, p0, p1, 0.0005, edge))
 	var tag := Label3D.new()
-	tag.text = "MAGNETIC WALKWAY · TRAINING (PROTOTYPE)"
+	tag.text = "MAGNETIC WALKWAY"
 	tag.font_size = 48
 	tag.pixel_size = 0.004
 	tag.modulate = Color(0.95, 0.75, 0.15)
@@ -222,6 +260,31 @@ func _walkway(m: Dictionary) -> void:
 	tag.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	tag.position = walkway_point(m, x0 + 0.3, mid, 0.25)
 	root.add_child(tag)
+
+func _name_tanks(tanks: Array) -> void:
+	var paint := SurfaceTool.new()
+	paint.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for tank in tanks:
+		var a := WfEvaPkg.v(tank["a"])
+		var b := WfEvaPkg.v(tank["b"])
+		var letters := TextMesh.new()
+		letters.text = str(tank["name"])
+		letters.font_size = 32
+		letters.pixel_size = TANK_LETTER_M / 32.0
+		letters.depth = 0.0
+		letters.curve_step = 4.0
+		var along := (b - a).normalized()
+		for side in TANK_NAME_SIDES_DEG:
+			var out := WfEvaPkg.v(tank["outward"]).rotated(along, deg_to_rad(side))
+			for share in TANK_NAMES_AT:
+				var skin := a.lerp(b, share) + out * (float(tank["radius_m"]) + TANK_LETTER_LIFT_M)
+				paint.append_from(letters, 0, Transform3D(Basis(along, out.cross(along), out), skin))
+	var names := MeshInstance3D.new()
+	names.name = "TankNames"
+	names.mesh = paint.commit()
+	names.material_override = _mat(TANK_LETTERS)
+	names.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(names)
 
 func _strip(m: Dictionary, x0: float, x1: float, p0: float, p1: float, lift: float, mat: Material) -> MeshInstance3D:
 	var st := SurfaceTool.new()
@@ -390,6 +453,18 @@ func _rail(a: Vector3, b: Vector3) -> void:
 	var x := y.cross(Vector3.UP if absf(y.y) < 0.9 else Vector3.RIGHT).normalized()
 	mi.transform = Transform3D(Basis(x, y, x.cross(y)), (a + b) * 0.5)
 	add_child(mi)
+
+func _anchor_number(p: Vector3, number: int) -> void:
+	var tag := Label3D.new()
+	tag.text = str(number)
+	tag.font_size = 40
+	tag.outline_size = 10
+	tag.pixel_size = 0.004
+	tag.modulate = Color(1.0, 0.85, 0.3)
+	tag.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	tag.visibility_range_end = NUMBERS_SEEN_FROM_M
+	tag.position = p + rail_up * 0.24
+	add_child(tag)
 
 func _marker(p: Vector3, r: float) -> void:
 	var mi := MeshInstance3D.new()

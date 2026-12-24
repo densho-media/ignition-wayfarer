@@ -1,4 +1,4 @@
-"""engineering/flight/: High-G flight, the coupled ship-human simulation (web/engineering/flight.js, flight-model.js).
+"""engineering/flight/: High-g flight, the coupled ship-human simulation (web/engineering/flight.js, flight-model.js).
 
 Reads the study lab/studies/fortress-flight (results/flight.json: configs, scenario, the scripted reference cases) and the human
 model's human_g.json written beside it by tools/story_human.py. Writes the page and a slim flight.json; nothing is computed here.
@@ -36,12 +36,12 @@ def campaign_html():
 <p>The flight computer flies every committed burn to its end, conscious crew or not. What it does not do is new judgment (extend, trim, re-arm) or the repair at the valve block,
   which in this layout has no remote actuator (a named limited-automation choice). Each needs a capable crew member.</p>
 <div class="scroll" tabindex="0"><table><thead><tr><th>Setting</th><th>Crew</th><th>Tasks done</th><th>Lowest capability</th><th>Strain carried at the end</th><th>Hours above half strain</th>
-  <th>Work time left for a third 10 G emergency</th></tr></thead><tbody>{rows}</tbody></table></div>
+  <th>Work time left for a third 10 g emergency</th></tr></thead><tbody>{rows}</tbody></table></div>
 <p><b>A natural crew can do it once, by spending itself.</b> Fresh, it finishes every task but ends with {100 * n["strain_end"]:.0f} % of its endurance used and {t(n["after"]["work_10g_s"])} of working time
-  left at 10 G. On day 10 of the First Ignition runaway it loses the second re-arm. <b>The Burn Stack does it with margin</b> ({t(s0["after"]["work_10g_s"])} left).
-  <b>Then the ship decides:</b> {s0["reserve_left_t"]:.0f} t of the {r["fda"]["reserve_t"]:.0f} t reserve remain, and a third 10 G minute needs {r["fda"]["emergency_10g_t_per_min"]:.0f} t.
+  left at 10 g. On day 10 of the First Ignition runaway it loses the second re-arm. <b>The Burn Stack does it with margin</b> ({t(s0["after"]["work_10g_s"])} left).
+  <b>Then the ship decides:</b> {s0["reserve_left_t"]:.0f} t of the {r["fda"]["reserve_t"]:.0f} t reserve remain, and a third 10 g minute needs {r["fda"]["emergency_10g_t_per_min"]:.0f} t.
   When the plan fails a third time, the stack crew is limited by reaction mass, the natural crew by its own body.</p>
-<p class="meta">Drive numbers: the Fiji Drive study's working values (FD-S1 at constant jet power). The natural body is the unchanged model; standing and working at 3 G for ten minutes is outside the measured data.</p></section>'''
+<p class="meta">Drive numbers: the Fiji Drive study's working values (FD-S1 at constant jet power). The natural body is the unchanged model; standing and working at 3 g for ten minutes is outside the measured data.</p></section>'''
 
 
 HEAD = '''
@@ -78,7 +78,7 @@ def build(hum, out_dir, revision, built, page):
     run = {(x['config'], len(x['mods']), x['posture'], x['plan']): x for x in d['runs']}
     nat, stk = run[('fortress_f', 0, 'couch', 'emergency')], run[('fortress_f', 7, 'couch', 'emergency')]
     who = lambda x: ('full Burn Stack' if len(x['mods']) == 7 else 'natural') + (', on the couch' if x['posture'] == 'couch' else ', caught upright')
-    plan = lambda x: f"{S['plans'][x['plan']]:g} G {x['plan']}"
+    plan = lambda x: f"{S['plans'][x['plan']]:g} g {x['plan']}"
     rows = ''.join(f'<tr><td>{esc(C[x["config"]]["name"])}</td><td>{who(x)}</td><td>{plan(x)}</td><td class="num">{x["peak_g"]:.2f}</td>'
                    f'<td class="num">{x["y_cross_km"]:.0f} km</td><td>{"clears by" if x["clears"] else "hit, short by"} {abs(x["clear_m"]) / 1e3:.0f} km</td>'
                    f'<td class="num">{x["lowest_capability"]:.2f}</td><td>{"pilot" if x["pilot_extended"] else "flight computer" if x["guardian"] else "nobody"}</td>'
@@ -111,18 +111,18 @@ def build(hum, out_dir, revision, built, page):
 </section>
 <section><h2>What the run shows</h2>
 <p><b>Turning is not changing course.</b> The ship first rotates a quarter turn: its nose points across the corridor, but it still moves the way it did. Only thrust along the new
-direction changes the velocity, and only velocity held over time moves the path. A 356 m ship turns slowly, because its ends may feel at most {A["lateral_end_g"]:g} G sideways
+direction changes the velocity, and only velocity held over time moves the path. A 356 m ship turns slowly, because its ends may feel at most {A["lateral_end_g"]:g} g sideways
 (radiator blades and rings): a quarter turn takes about half a minute {cls("THEORY")}.</p>
-<p><b>The structure decides what thrust is allowed.</b> Today's ship carries its own drive, 0.14 to 0.37 G, and no more. Only a research version with a
-braced core and a surge reserve flies 3 G for an hour or 10 G for a minute {cls("FICTION")}; the emergency costs {nat["propellant_t"]:.0f} to {stk["propellant_t"]:.0f} t of
+<p><b>The structure decides what thrust is allowed.</b> Today's ship carries its own drive, 0.14 to 0.37 g, and no more. Only a research version with a
+braced core and a surge reserve flies 3 g for an hour or 10 g for a minute {cls("FICTION")}; the emergency costs {nat["propellant_t"]:.0f} to {stk["propellant_t"]:.0f} t of
 reaction mass and loads the core to about {100 * nat["peak_structure_use"]:.0f} % of its limit, the ramp's dynamic load included.</p>
-<p><b>The body decides who flies.</b> At 10 G a natural pilot on the couch keeps a capability of about {nat["lowest_capability"]:.2f}: conscious, but below the {d["operate_cap"]:g} the model
+<p><b>The body decides who flies.</b> At 10 g a natural pilot on the couch keeps a capability of about {nat["lowest_capability"]:.2f}: conscious, but below the {d["operate_cap"]:g} the model
 needs for a new decision. When the track update widens the cloud, the flight computer keeps flying the committed burn, which is all it may do without a crew command, and the ship is
 {abs(nat["clear_m"]) / 1e3:.0f} km short. With the Burn Stack the pilot stays at {stk["lowest_capability"]:.2f}, extends the burn and clears by {stk["clear_m"] / 1e3:.0f} km.
 Caught upright, neither body gets to the couch in time.</p>
 {campaign_html()}
 <details><summary>All reference runs (the study's scripted pilot)</summary>
-<div class="scroll" tabindex="0"><table><thead><tr><th>Ship</th><th>Crew</th><th>Plan</th><th>Peak G</th><th>Off track</th><th>Result</th><th>Lowest capability</th><th>Extended by</th><th>Reaction mass</th><th>Core load</th></tr></thead><tbody>{rows}</tbody></table></div>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Ship</th><th>Crew</th><th>Plan</th><th>Peak g</th><th>Off track</th><th>Result</th><th>Lowest capability</th><th>Extended by</th><th>Reaction mass</th><th>Core load</th></tr></thead><tbody>{rows}</tbody></table></div>
 <p class="meta">The cloud edge is first estimated {S["cloud_half_width_m"] / 1e3:.0f} km from the track and updated to {S["cloud_half_width_update_m"] / 1e3:.0f} km at {S["update_s"]:.0f} s; it
 crosses the corridor {S["cross_s"]:.0f} s after detection. These are training values chosen so that the human decides the outcome; they are not a forecast of any real event.</p></details>
 <details><summary>How far to trust it</summary>

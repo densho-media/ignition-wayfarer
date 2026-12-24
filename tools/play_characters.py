@@ -4,7 +4,8 @@ built from tracked inputs on a clean checkout, for `workflow.py web --characters
 character loop without the in-vehicle fit (build/human.py -> rig review -> human_gltf.py -> Godot character check) -> EVA suit build
 (build/eva_suit.py) -> drone (build/eva_drone.py) -> EVA system (build/eva_scene.py) -> EVA export (export/eva_gltf.py). DIR then holds
 what the play package copies into generated/characters: the player (data/characters.toml [locomotion] player, its textures and
-characters.json) and the Y155 instructor suit and the drone (eva_instructor.glb, eva_drone.glb, eva_characters.json). Nothing here
+characters.json), the Y155 instructor suit and the drone (eva_instructor.glb, eva_drone.glb, eva_characters.json) and the same person lying
+on the acceleration couch for the web pages (export/couch_crew.py, crew_couch.glb). Nothing here
 checks pressure coverage or the in-vehicle fit: that is `workflow.py eva` and `characters` with the fit, which this does not replace.
 """
 import json
@@ -19,13 +20,15 @@ import external
 import pipeline
 
 EVA_FILES = ('eva_instructor.glb', 'eva_drone.glb', 'eva_characters.json')
+COUCH_FILE = 'crew_couch.glb'
 
 
 def run(root, out):
     t0 = time.monotonic()
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
-    chars = character_loop.run(root, None, fit=False)
+    crew = [k for k, q in character_loop.recipes(root).items() if q['kind'] == 'induction']
+    chars = character_loop.run(root, crew, fit=False)
     if chars.get('result') != 'PASS':
         return dict(result='FAIL', step='characters', characters=chars)
     rd = root / chars['run_dir']
@@ -40,6 +43,7 @@ def run(root, out):
     for name, argv in [('eva-build', pipeline.blender(root / 'src/wayfarer/build/eva_suit.py', '--report', eva / 'p1_eva_suit.json')),
                        ('eva-drone', pipeline.blender(root / 'src/wayfarer/build/eva_drone.py')),
                        ('eva-system', pipeline.blender(root / 'src/wayfarer/build/eva_scene.py')),
+                       ('couch-crew', pipeline.blender(root / 'src/wayfarer/export/couch_crew.py', '--out', eva / COUCH_FILE)),
                        ('eva-export', pipeline.blender(root / 'src/wayfarer/export/eva_gltf.py', '--out', eva))]:
         log = rd / f'{name}.log'
         s = time.monotonic()
@@ -48,7 +52,7 @@ def run(root, out):
         seconds[name] = round(time.monotonic() - s, 1)
         if code:
             return dict(result='FAIL', step=name, log=str(log.relative_to(root)), tail=pipeline.failure_tail(log))
-    for name in EVA_FILES:
+    for name in (*EVA_FILES, COUCH_FILE):
         shutil.copy2(eva / name, out / name)
     files = {p.name: p.stat().st_size for p in sorted(out.iterdir())}
     return dict(result='PASS', run_dir=chars['run_dir'], player=player, out=str(out), files=files, mb=round(sum(files.values()) / 1e6, 1),

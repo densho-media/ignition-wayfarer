@@ -1,8 +1,7 @@
 extends Node
 ## #124 (GFX-6, docs/WEB_GRAPHICS.md section 8): 3-D graphics quality, owned by the WfInput autoload beside the touch layer.
 ## The player's Graphics setting always wins: High, Medium and Low each hold one rung of WfQualityLadder, Auto lets the frame-time
-## rule move between the rungs. The device default is Auto on a touch-first device (as MOB-001's adaptive resolution was) and High
-## elsewhere. The setting is stored apart from the control profile, in its own file and, in the browser, its own localStorage key.
+## rule move between the rungs. The device default is Auto everywhere. The setting is stored apart from the control profile, in its own file and, in the browser, its own localStorage key.
 ## A measured run pins a setting for the visit with -- --graphics=<setting>, which is never saved.
 ## The render scale is bounded both ways in CSS pixels: at most RENDER_DENSITY_MAX rendered pixels per CSS pixel on a touch-first
 ## device (1 on a desktop), never under RENDER_DENSITY_MIN nor the absolute SCALE_MIN. The 2-D interface is never scaled here, so
@@ -70,7 +69,7 @@ func restart() -> void:
 	var top := clampf(RENDER_DENSITY_MAX / dpr, SCALE_MIN, 1.0) if touch_first else 1.0
 	var floor_scale := minf(top, maxf(SCALE_MIN, RENDER_DENSITY_MIN / dpr))
 	ladder = WfQualityLadder.new(top, floor_scale)
-	mode = setting if setting != "default" else ("auto" if touch_first else "high")
+	mode = setting if setting != "default" else "auto"
 	match mode:
 		"medium":
 			ladder.rungs = [{"scale": (top + floor_scale) / 2.0, "lod_px": WfQualityLadder.LOD_REDUCED_PX}]

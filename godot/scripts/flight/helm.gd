@@ -13,11 +13,12 @@ var cam: Camera3D = null
 var solar: WfSolarView = null
 var map: WfFlightMap = null
 var hud: Label = null
-var note: Label = null
+var note: RichTextLabel = null
 var keys: RichTextLabel = null
 var arrived := false
 var layer: CanvasLayer = null
 var marker: MeshInstance3D = null
+var engine_glow: WfEngineGlow = null
 var cam_i := 0
 var yaw := 2.4
 var pitch := -0.32
@@ -50,6 +51,8 @@ func _ready() -> void:
 			WfProductionLayer.apply(ship, man)
 			WfFractalShield.apply(ship, man.get("look", {}).get("exterior", {}).get("grammar", {}).get("fractal_shield", {}))
 		_hide_station(ship)
+	engine_glow = WfEngineGlow.new(WfEvaPkg.load_package().get("engines", {}))
+	add_child(engine_glow)
 	cam = Camera3D.new()
 	cam.near = 1.0
 	cam.far = 5000.0
@@ -91,16 +94,11 @@ func _ready() -> void:
 		get_tree().root.add_child.call_deferred(check)
 
 func _environment() -> void:
+	var hero := WfHeroLook.record()
 	var we := WorldEnvironment.new()
-	var env := Environment.new()
-	env.background_mode = Environment.BG_COLOR
-	env.background_color = Color(0.0, 0.0, 0.004)
-	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color(0.16, 0.18, 0.22)
-	env.ambient_light_energy = 0.35
-	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
-	we.environment = env
+	we.environment = WfHeroLook.environment(hero)
 	add_child(we)
+	add_child(WfHeroLook.fill_light(hero))
 
 ## In flight the ship is away from the station: the docking context of the exported scene (the station and its boom) is hidden.
 func _hide_station(n: Node) -> void:
@@ -113,15 +111,19 @@ func _hide_station(n: Node) -> void:
 
 func _hud() -> void:
 	hud = _panel_label(Color(0.86, 0.93, 1.0))
-	note = _panel_label(Color(1.0, 0.92, 0.7))
-	keys = WfKeyText.label(15, Color(0.85, 0.9, 0.95))
-	keys.add_theme_stylebox_override("normal", WfKeyText.dark_panel())
-	layer.add_child(keys)
+	note = _key_panel(14 if WfInput.compact() else 16, Color(1.0, 0.92, 0.7))
+	keys = _key_panel(15, Color(0.85, 0.9, 0.95))
 	map = WfFlightMap.new()
 	map.setup(model)
 	layer.add_child(map)
 	_layout()
 	get_viewport().size_changed.connect(_layout)
+
+func _key_panel(font_size: int, color: Color) -> RichTextLabel:
+	var l := WfKeyText.label(font_size, color)
+	l.add_theme_stylebox_override("normal", WfKeyText.dark_panel())
+	layer.add_child(l)
+	return l
 
 func _panel_label(color: Color) -> Label:
 	var l := Label.new()
@@ -135,6 +137,7 @@ func _panel_label(color: Color) -> Label:
 	return l
 
 const EDGE_PX := 12.0
+const KEY_ICON_PX := 12
 const PAGE_BUTTONS_PX := 48.0              # the page's Exit link and the Controls button stand in the bottom left corner
 
 func _layout() -> void:
@@ -149,7 +152,7 @@ func _layout() -> void:
 	map.size = Vector2(side, side)
 	map.position = Vector2(left, vs.y - side - (EDGE_PX if compact else PAGE_BUTTONS_PX))
 	keys.visible = not compact
-	keys.text = WfKeyText.rich(_keys_text(), "now")
+	keys.text = WfKeySymbols.rich(_keys_text(), KEY_ICON_PX)
 	keys.custom_minimum_size.x = minf(wide - side - EDGE_PX, 760.0)
 	keys.size = Vector2(keys.custom_minimum_size.x, 0)
 	_place_bottom_texts()
@@ -219,7 +222,8 @@ func _process(dt: float) -> void:
 		solar.override_sample = {}
 		marker.visible = false
 	message_t -= dt
-	note.text = message.replace("[", "").replace("]", "") if message_t > 0.0 else ""
+	note.text = WfKeySymbols.rich(message, KEY_ICON_PX) if message_t > 0.0 else ""
+	engine_glow.power = model.last_thrust if model.thrusting() and test == null else 0.0
 	hud.text = hud_text()
 	hud.size.y = 0.0
 	_place_bottom_texts()

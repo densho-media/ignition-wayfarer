@@ -186,7 +186,7 @@ def stage_texts(d):
       {lp["xray_J"] / lp["fusion_J"] * 100:.0f} % out as X-rays and {lp["neutron_J"] / lp["fusion_J"] * 100:.1f} % with neutrons; of the plasma energy left, the C1 nozzle
       directs {lg["nozzle"]["C1|1"]["eta"] * 100:.0f} % and {lg["nozzle"]["C1|1"]["hit"] * 100:.0f} % strikes loops and shield. The engine takes up
       {W(lp["engine_heat_W"])} per engine against a radiator share of {W(lp["budget_W"])}: <b class="bad">{X(lp["heat_over"])}</b> (ENG-030). The windings
-      take {X(c1["winding_over"])} their neutron limit (ENG-033); the burns put {W(c1["ship_lit_W"])} on the ship (ENG-032; both from the compact study).</p>
+      take {X(c1["winding_over"])} their neutron limit; the burns put {W(c1["ship_lit_W"])} on the ship (both from the compact study).</p>
       <p class="meta">Model state: the compact study that registered these problems used the mission power and a steady-plasma radiation split (X-rays
       {(S_["STEADY"]["xray_share"] + S_["STEADY"]["sync_share"]) * 100:.1f} %), which gives {X(c1["over"])} for C1 and {X(c4["over"])} for C4. That split
       belongs to a steady plasma that does not sustain itself, not to a target ({chip("IMPORTED")}, ledger R2). Both fail.</p>''', ['CALCULATED', 'IMPORTED'])

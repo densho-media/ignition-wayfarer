@@ -23,7 +23,7 @@
       <p class="dv-eyebrow"><span class="dv-fic">IGNITION · fictional spacecraft</span></p>
       <h1 id="dv-title">G.U. WAYFARER 001</h1>
       <p class="dv-hook">A crewed fusion ship, designed as if it had to fly.</p>
-      <p class="dv-act"><a class="button" href="explore/" id="go-explore"><svg class="wos-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15.5M19.5 6.5v11M4 9v6M6.5 10.5v3"/><ellipse cx="13.5" cy="12" rx="1.8" ry="5"/></svg>Explore the ship</a></p>
+      <p class="dv-act"><a class="button" href="explore/" id="go-explore"><svg class="wos-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M15.8 8.2l-2.3 5.3-5.3 2.3 2.3-5.3z"/></svg>Explore the ship</a></p>
       <p class="dv-meta" id="explore-meta">Interactive 3D model, loads when you open it</p>
       <p class="dv-links"><a href="#start-here" id="go-science">Where to start <svg class="wos-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="dv-down" href="#ambition">Scroll for the story <svg class="wos-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></p>
@@ -40,6 +40,13 @@
     <div class="dv-legend" id="labels"><p>Every claim on this site starts with one of these marks:</p>
       <!--wos:key--></div>
   </section>
+
+  <div class="dv-ride" id="ride">
+    <h2>Ride through the ship in 60 seconds</h2>
+    <figure><video id="ride-film" muted playsinline controls preload="none" poster="ride/ride.webp" width="1280" height="720" aria-label="A 60-second ride: round the outside, in through the docking port, along the trunk, down the crew tube, through the garden and out to the engines">
+      <source src="ride/ride-small.mp4" type="video/mp4" media="(max-width: 699px)"><source src="ride/ride.mp4" type="video/mp4">
+      <track kind="captions" src="ride/ride.vtt" srclang="en" label="English"></video><span class="dv-tc">Model</span></figure>
+  </div>
 
   <section class="dv-world" id="ignition" aria-labelledby="dv-world">
     <p class="dv-eyebrow"><span class="dv-fic">✦ Fiction</span></p>
@@ -153,6 +160,18 @@ fetch('release.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).t
   line.textContent = 'Not in this release · the pages describe them';
   for (const id of ['interior', 'exterior']) document.querySelector(`#go-${id} span`).textContent += ': what it is';
 }).catch(() => {});
+const ride = document.getElementById('ride-film');
+ride.addEventListener('play', () => { ride.textTracks[0].mode = 'showing'; }, { once: true });
+const savesData = matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData;
+if (!savesData && 'IntersectionObserver' in window) {
+  let pausedByVisitor = false, scrolledAway = false;
+  ride.addEventListener('pause', () => { pausedByVisitor = !scrolledAway && !ride.ended; });
+  new IntersectionObserver(([seen]) => {
+    scrolledAway = !seen.isIntersecting;
+    if (scrolledAway) ride.pause();
+    else if (!pausedByVisitor && !ride.ended) ride.play().catch(() => {});
+  }, { threshold: 0.6 }).observe(ride);
+}
 </script>
 <script src="wos.js" defer></script>
 </body>

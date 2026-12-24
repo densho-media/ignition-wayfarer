@@ -11,7 +11,7 @@ const ui = { ship: 'wsi', g: 0.5, bigEngine: false, calm: matchMedia('(prefers-r
 let D, renderer, scene, camera, controls, parts = {}, ready = false;
 window.__fortress = { ready: false };
 
-// the slider: 0..100 -> 0.05..10 G on a log scale
+// the slider: 0..100 -> 0.05..10 g on a log scale
 const gOf = v => 0.05 * Math.pow(200, v / 100);
 const vOf = g => 100 * Math.log(g / 0.05) / Math.log(200);
 
@@ -24,13 +24,13 @@ export function assess(id, g, bigEngine = false) {
     const Fmax = S.thrust_N;
     if (F <= Fmax * 1.0001) { out.drive = 'within the drive'; out.heat = F / Fmax; }
     else if (bigEngine) { out.drive = 'a bigger engine (same exhaust velocity)'; out.heat = F / Fmax; }
-    else { out.drive = `beyond the drive: it gives ${(Fmax / (m * G0)).toFixed(2)} G`; out.heat = 1; out.impossible = true; }
+    else { out.drive = `beyond the drive: it gives ${(Fmax / (m * G0)).toFixed(2)} g`; out.heat = 1; out.impossible = true; }
     out.reaction = null;
   } else if (id === 'fortress_f') {
     const P = S.jet_W, Fcap = 2 * P / S.ve;
     if (F <= Fcap) { out.drive = 'cruise at the design power'; out.heat = F / Fcap; out.reaction = null; }
     else {
-      // FD-S1: constant jet power, more reaction mass. The flow is scaled so 10 G gives FDA's 131 t a minute (their nozzle efficiency).
+      // FD-S1: constant jet power, more reaction mass. The flow is scaled so 10 g gives FDA's 131 t a minute (their nozzle efficiency).
       const ve = 2 * P / F, k = S.surge.emergency_t_per_min * 1e3 / 60 / ((10 * G0 * m) ** 2 / (2 * P)), flow = k * F / ve;
       out.drive = `surge: exhaust velocity ${(ve / 1e3).toFixed(0)} km/s`; out.heat = 1;
       out.reaction = { t_per_min: flow * 60 / 1e3, reserve_min: g > S.sustained_structure_g ? S.surge.reserve_t * 1e3 / flow / 60 : null };
@@ -154,8 +154,8 @@ function side(A) {
       : row('Reaction mass', `${r.t_per_min.toFixed(0)} t a minute; the ${Math.round(D.ships.fortress_f.surge.reserve_t)} t surge reserve lasts ${r.reserve_min < 120 ? r.reserve_min.toFixed(1) + ' min' : (r.reserve_min / 60).toFixed(1) + ' h'}`, r.reserve_min < 5 ? 2 : 0.9); }
   t += '</table>';
   const nat = ui.g <= cw.natural.sustainable ? 'a natural crew can keep working for a week' : ui.g <= cw.stack.sustainable ? 'for days only with the Burn Stack' : 'beyond a week for any crew; minutes or hours only, lying down';
-  t += `<p><b>Crew at ${ui.g.toFixed(2)} G:</b> ${nat}.</p>`;
-  if (ui.ship === 'wsi' && ui.bigEngine && A.structure > 1) t += `<p class="st-over"><b>A bigger engine alone breaks the ship:</b> the rails carry ${D.ships.wsi.structure_g.toFixed(2)} G; this load is ${A.structure.toFixed(1)} times that, and the radiators must reject ${A.heat.toFixed(1)} times their design heat.</p>`;
+  t += `<p><b>Crew at ${ui.g.toFixed(2)} g:</b> ${nat}.</p>`;
+  if (ui.ship === 'wsi' && ui.bigEngine && A.structure > 1) t += `<p class="st-over"><b>A bigger engine alone breaks the ship:</b> the rails carry ${D.ships.wsi.structure_g.toFixed(2)} g; this load is ${A.structure.toFixed(1)} times that, and the radiators must reject ${A.heat.toFixed(1)} times their design heat.</p>`;
   if (ui.ship === 'fortress_s') t += `<p class="meta">${S.verdict}</p>`;
   $('#fx-side').innerHTML = t;
 }
@@ -192,11 +192,11 @@ async function boot() {
     ui.ship = b.dataset.ship; for (const x of document.querySelectorAll('.fx-ships button')) x.setAttribute('aria-selected', String(x === b));
     $('#fx-engine').closest('label').hidden = ui.ship !== 'wsi'; setColours(); });
   const gi = $('#fx-g'); gi.value = vOf(ui.g);
-  gi.addEventListener('input', () => { ui.g = gOf(+gi.value); $('#fx-g-out').textContent = `${ui.g < 1 ? ui.g.toFixed(2) : ui.g.toFixed(1)} G`; setColours(); });
+  gi.addEventListener('input', () => { ui.g = gOf(+gi.value); $('#fx-g-out').textContent = `${ui.g < 1 ? ui.g.toFixed(2) : ui.g.toFixed(1)} g`; setColours(); });
   gi.dispatchEvent(new Event('input'));
   $('#fx-engine').addEventListener('change', e => { ui.bigEngine = e.target.checked; setColours(); });
   if (renderer) { $('#fx-stage').classList.add('live'); requestAnimationFrame(frame); }
   ready = true;
-  window.__fortress = { ready, assess, ui, set: (ship, g, big = false) => { document.querySelector(`.fx-ships button[data-ship="${ship}"]`).click(); ui.bigEngine = big; $('#fx-engine').checked = big; gi.value = vOf(g); gi.dispatchEvent(new Event('input')); ui.g = g; $('#fx-g-out').textContent = `${g < 1 ? g.toFixed(2) : g.toFixed(1)} G`; setColours(); return assess(ship, g, big); }, data: D };
+  window.__fortress = { ready, assess, ui, set: (ship, g, big = false) => { document.querySelector(`.fx-ships button[data-ship="${ship}"]`).click(); ui.bigEngine = big; $('#fx-engine').checked = big; gi.value = vOf(g); gi.dispatchEvent(new Event('input')); ui.g = g; $('#fx-g-out').textContent = `${g < 1 ? g.toFixed(2) : g.toFixed(1)} g`; setColours(); return assess(ship, g, big); }, data: D };
 }
 boot();

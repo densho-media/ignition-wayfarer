@@ -27,12 +27,12 @@ function foldRecordSources() {
 foldRecordSources();
 
 const LEGEND = [
-  ['CANON', 'Owner-released value in its owner workbook.'],
-  ['DERIVED', 'Computed by a shared formula from canon inputs; no independent authority.'],
-  ['WORKING', 'Owner working value: in use, not yet released.'],
-  ['PROTOTYPE', 'Unsourced physical or display choice made to keep building; replaceable.'],
+  ['CANON', 'Fixed by the design documents.'],
+  ['DERIVED', 'Calculated from the design values.'],
+  ['WORKING', 'In use, and still allowed to change.'],
+  ['PROTOTYPE', 'Our own choice to keep building; replaceable.'],
   ['DIAGNOSTIC', 'A check or what-if value; never an engine or flight input.'],
-  ['HOLD', 'Blocked until an owner decision; shown, never presented as GO.'],
+  ['HOLD', 'Not decided yet.'],
 ];
 
 function probe() {

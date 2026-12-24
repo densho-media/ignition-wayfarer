@@ -3,7 +3,7 @@ from common import cut, empty, material, mesh
 import habitat_interior
 
 COLORS={'bunk':(.78,.62,.42),'burn_couch':(.70,.34,.30),'stowage':(.55,.52,.47),'hygiene':(.45,.70,.74),'thrust_hygiene':(.45,.70,.74),'operations':(.32,.45,.62),
-        'workshop':(.58,.50,.36),'medical':(.86,.88,.90),'laboratory':(.62,.66,.72),'garden':(.30,.62,.28),
+        'workshop':(.58,.50,.36),'medical':(.86,.88,.90),'laboratory':(.62,.66,.72),'garden':(.12,.09,.07),
         'life_support':(.50,.56,.58),'common':(.72,.52,.34),'deck':(.30,.32,.34),'overhead':(.62,.64,.66)}
 
 
@@ -24,7 +24,7 @@ def box(c,name,lo,hi,mat,kind,parts=None,extra=()):
 
 def interior(c,s,function):
     # IND-001: a function in [sector_whitebox].functions has passed its human-scale whitebox; its blocks are drawn as furniture (a Garden
-    # rack's frame in its own material, its crop in the Garden colour; consoles, displays and the berth steps dark, harness straps yellow).
+    # rack's frame in its own material, its growing beds in the Garden colour (the plants are detail pack ra3_garden's); consoles, displays and the berth steps dark, harness straps yellow).
     import sector_whitebox
     shaped=function in s['sector_whitebox']['functions']
     import route_fitout

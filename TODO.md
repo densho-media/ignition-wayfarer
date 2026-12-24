@@ -165,6 +165,8 @@ close-up, regression check, MODEL/TODO and Model Status update.
   units sized for six from the 41 study rates, PROTOTYPE); 2026-10-31 the Garden service lines end on the upper unit tops with a bulkhead
   flange per unit. Left: the ECLSS units' masses, volumes and powers beyond electrolysis; repair stations beyond the benches wait for G03's
   equipment release (no machine list is selected, so a station would be a guess).
+  Film sets (issue 60, `docs/MODEL.md` Film sets). Left: a helm room and a lookout window, both new spaces that wait for the owner's
+  decision.
 
 ## X — After Project FORTRESS: carried-forward objectives (FORTRESS closed by the owner 2026-12-05 17:12Z)
 
@@ -789,7 +791,7 @@ candidates of all nine classes are separate accessory assets (docs/ACCESSORIES.m
 - [ ] **J07 — Guided tours and the 3-D map in both experiences (owner brief 2026-12-22; plan Doc "Wayfarer experiences: EVA flight,
   habitat walk and 3D map").** Built: the Habitat Tour and the ship map in the walk (`#interior-tour`, docs/LOCOMOTION.md). The flight round the
   whole ship with the MMU-class backpack, pointer and the same map (`#exterior-tour`, docs/EVA_OPERATIONS.md). Left: the owner's hands-on
-  tours on desktop and phone (both are the default starts since 2026-12-23, owner), the EVA's place and sun angle (22!A21 OPEN), presence (light, sound, helmet) and detail at the stops; the hardened frame
+  tours on desktop and phone (both are the default starts since 2026-12-23, owner), the EVA's place and sun angle (22!A21 OPEN), presence (sound, helmet), the frame time of the astronaut's shadow on real hardware, a helm station room round the flight view (owner decision open); the hardened frame
   that crosses about 1 m above the EVA hatch (geometry unchanged, the runtime starts 3.25 m forward of it); the drawn EVA handrail, whose
   hold positions are still absolute. **Done when:** a person completes both tours on
   desktop and phone and the owner accepts them.

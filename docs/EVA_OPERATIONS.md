@@ -64,7 +64,8 @@ There are four separate inventories, each a `WfN2Tank` with a ledger: contents p
 | RC-1 cartridges | 0.507 kg usable each; four in the station rack |
 | Station | holds cartridges only; it refills nothing |
 
-- **Status.** The HUD shows NOMINAL, LOW PROPELLANT, RESERVE ONLY (the drone is away), EMERGENCY ONLY (at or below the 30 % emergency
+- **Status.** LOW PROPELLANT means that less gas is left than 1.25 times what the way back to the hatch takes (`[rules] return_margin`).
+  The HUD shows NOMINAL, LOW PROPELLANT, RESERVE ONLY (the drone is away), EMERGENCY ONLY (at or below the 30 % emergency
   floor; the thrusters stay live) and MANEUVERING UNAVAILABLE. Below the readout it shows Δv and both inventories side by side.
 - **Docked.** The pair flies on the drone's gas through the dock line. The suit reserve stays isolated, as in the canonical system.
   Docking creates no gas.
@@ -113,6 +114,12 @@ The default start (`#exterior`; `eva_tour.gd`, SIMULATION_ONLY, PROTOTYPE): ten 
 Shield, the docking port, the rings, the radiators, the engines, the Stern Shield and back to the hatch. Any order counts, a stop counts
 within 9 m, and the player may fly anywhere.
 
+- **At a stop.** Each stop's place (`at`) and view (`look`) are set by hand in `data/eva_ops.toml [[tour.stop]]`. The astronaut arrives,
+  turns until the part fills the picture and holds; a card names the part in one line and offers the next stop. The same ten views as
+  still pictures: `res://scenes/eva_ops.tscn -- --stop-stills=<dir>` (a display that renders).
+- **Light.** The backpack carries two work lights on its front corners. The engine armour still glows from the last burn, dimmed
+  (`engine_glow.gd`, places and colours from the package's `engines`). The sun casts shadows within 45 m of the camera.
+
 - **Flight backpack** (`data/eva_ops.toml [backpack]`, `eva_backpack.gd`). An MMU-class unit worn instead of the docked drone, put on and
   back at the station rack. Science Baseline: NASA's Manned Maneuvering Unit of 1984, 148 kg loaded, 11.8 kg of nitrogen, 24 thrusters of
   7.5 N. With this suit it gives 23.2 m/s (`dv_m_s`); the test compares the same formula with NASA's published figure for a 340 kg
@@ -122,8 +129,8 @@ within 9 m, and the player may fly anywhere.
   turning rings, and the package carries them as a graph. The runtime takes the shortest way through it and straightens it with sphere
   casts.
 - **Travel assist** (`fly()`) turns the astronaut to the way, then flies it on the backpack's own thrusters at 0.3, 0.5 or 1.0 m/s, brakes
-  into corners and stops at the hoop. It refuses a way the gas cannot cover. Any stick input hands the controls back. Time ×8 speeds up a
-  steady coast only; the flight is the same physics at 1/30 s steps and returns to ×1 before the stop.
+  into corners and stops at the hoop. It refuses a way the gas cannot cover. Any stick input hands the controls back. The way there says
+  "Turning toward the next stop…" with a ring that fills. Time ×8 is on by itself on long stretches and speeds up a steady coast only; the flight is the same physics at 1/30 s steps and returns to ×1 before the stop.
 - **Pointer and map.** A marker at the next waypoint shows name, distance, time and nitrogen, and a second marker shows where you drift.
   The map (`eva_ship_map.gd`, the same map class as the Habitat Tour) draws the ship from the package's solids with you, the stops and the
   way to a picked stop; it opens and closes with one key or button and the simulation runs on.
@@ -139,7 +146,9 @@ the hatch and the Bow Shield, so First Flight and the suit-and-drone inspection 
 
 ## Experience
 
-- **Cameras.** Astronaut: third person or helmet. Drone: chase, sensor (nose) or stabilized inspection. C cycles them. Right mouse
+- **Names on the ship.** The rail anchors carry the numbers 1 to 44 from the stern ("yellow anchor 4") and every tank its number and what is
+  in it (the package's `tank_names`), drawn by the runtime.
+- **Cameras.** Astronaut: over the shoulder or helmet. Drone: chase, sensor (nose) or stabilized inspection. C cycles them. Right mouse
   looks around.
 - **Hazards.** Each hazard warns at 2 m and again inside it, by name:
   - radiator keep-outs and the ring sweep annulus;
@@ -174,7 +183,7 @@ the hatch and the Bow Shield, so First Flight and the suit-and-drone inspection 
   | X | dock or undock |
   | Y | drone mode |
   | Z | arms |
-  | N | gripper |
+  | 9 | gripper |
   | E | use, seat or inspect |
   | Q | ask the drone for nitrogen |
   | F2 | drift or burn |
@@ -183,7 +192,7 @@ the hatch and the Bow Shield, so First Flight and the suit-and-drone inspection 
   | F7 | valve fault |
   | 8 | flight backpack on or off (at the station) |
   | 3 | ship map |
-  | 4 / Tab | fly to the stop / another stop |
+  | 4 / N | fly to the stop / another stop |
   | 5 / 6 | travel speed / time ×8 |
   | 7 | pointer and stops on or off |
 

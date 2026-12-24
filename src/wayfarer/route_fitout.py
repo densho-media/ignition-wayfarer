@@ -261,7 +261,7 @@ def check(s, f, scheme=None):
 # 'ring' an (a, rho) profile revolved about the line from base to tip.
 BRANCH_TEXT = {'Crew_Connector_Airlock_EVA': 'EVA AIRLOCK', 'Crew_Connector_Dock_Primary': 'D1 DOCK PRIMARY', 'Crew_Connector_Dock_Service': 'D2 SERVICE DOCK',
                'Crew_Refuge_Port': 'STORM REFUGE', 'Crew_Store_Port': 'SP-45 STORE', 'Crew_Port_1_1': 'RING A', 'Crew_Port_2_2': 'RING B'}
-SECTOR_TEXT = {'HABITATION': 'HABITATION', 'WORK_MEDICAL_OPS': 'WORK  MEDICAL  OPS', 'LIFE_SUPPORT_GARDEN_COMMON': 'GARDEN  LIFE SUPPORT'}
+SECTOR_TEXT = {'HABITATION': 'BERTHS', 'WORK_MEDICAL_OPS': 'WORKSHOP AND MEDICAL', 'LIFE_SUPPORT_GARDEN_COMMON': 'GARDEN AND MESS'}
 
 
 def trunk_extent(s):
@@ -415,14 +415,26 @@ def sector_label(s, k):
 def drum_elements(s, j):
     """3.1: drum j under scheme D. Great Union: beside each crew-tube opening, toward its handrail, a placard with the ring letter, the sector
     and its function (the ring letter lives here, the sector number is the same on both rings), with a Bolt-Sworn service tag for the drum
-    door's drive and seal below it; the aft end wall, the floor under thrust, is the deck band. Spacer: an orange moving-edge mark on both end
+    door's drive and seal below it; the aft end wall, the floor under thrust, is the deck band in the sectors' colours, with a large
+    sector number at every opening on both end walls (they show the drum turning) inside a light ring. Spacer: an orange moving-edge mark on both end
     walls' inner rims, where the despun drum turns past the stationary spine; axial frames on the outer wall every drum_rib_pitch_deg, clear of
     the openings and fixtures, above the crawl rail. Great Union: the standard bezel behind the transfer panel."""
     p = s['route_fitout']; h = s['human_entry']; rot, v, la = he.vestibule_station(s, j); L = 'AB'[j-1]; n = f'Crew_Vestibule_{j}_Fit'
     R, w, r0 = v['clear'], h['chamber_wall_m'], v['r0']; a0, a1 = v['cu0']+w, v['cu1']-w; deg, rad = math.degrees, math.radians; out = []
     pw, ph = p['drum_placard_m']; off = p['drum_placard_deg']; uc = a0+h['crawl_rail_height_m']; m = .10
-    out.append(element(f'{n}_Deck_Band', 'SPACER', 'orientation band: the aft end wall is the deck under thrust', 'ARTISTIC', 'band', 'ring', signage=True,
-                       base=(a0, 0.0, 0.0), tip=(a0+1.0, 0.0, 0.0), profile=[(0.0, r0+m), (.004, r0+m), (.004, R-.03), (0.0, R-.03)]))
+    r_in, r_out = r0+m, R-p['drum_light_ring_m']-.05; side = r_out-r_in-.04
+    for k, a in la.items():
+        out.append(element(f'{n}_Deck_Band_{k}', 'SPACER', f'orientation band in the colour of sector {k}: the aft end wall is the deck under thrust', 'ARTISTIC',
+                           f'sector_{k}', 'xarc', signage=True, x=(a0, a0+.004), rho=(r_in, r_out), phi=(deg(a)-p['drum_band_half_deg'], deg(a)+p['drum_band_half_deg'])))
+        for end, u, e in (('Aft', a0+.004, 1.0), ('Fore', a1, -1.0)):
+            up = (0.0, -math.cos(a), -math.sin(a))
+            out.append(element(f'{n}_Number_{end}_{k}', 'GREAT_UNION', f'large sector number {k}: it turns past with the ring', 'ARTISTIC', f'sector_{k}', 'wbox',
+                               signage=True, centre=ct.radial(u+e*.003, (r_in+r_out)/2, a), axes=((0.0, -math.sin(a), math.cos(a)), up, (e, 0.0, 0.0)),
+                               size=(side, side, .006), text=str(k), text_paint='placard'))
+    for end, u, e in (('Aft', a0, 1.0), ('Fore', a1, -1.0)):
+        w_ = p['drum_light_ring_m']
+        out.append(element(f'{n}_Light_Ring_{end}', 'SPACER', 'light ring at the drum end wall', 'ENGINEERING_FLEXIBLE', 'ring_light', 'ring',
+                           base=(u, 0.0, 0.0), tip=(u+e, 0.0, 0.0), profile=[(0.0, R-w_-.02), (.010, R-w_-.02), (.010, R-.02), (0.0, R-.02)]))
     for k, (u, e) in enumerate(((a0, 1.0), (a1, -1.0)), 1):
         out.append(element(f'{n}_Edge_Mark_{k}', 'SPACER', 'moving-edge mark: the drum turns past the stationary spine', 'ARTISTIC', 'safety', 'ring',
                            signage=True, base=(u, 0.0, 0.0), tip=(u+e, 0.0, 0.0), profile=[(0.0, r0), (.005, r0), (.005, r0+m), (0.0, r0+m)]))
@@ -482,10 +494,40 @@ def tube_end_elements(s, j):
                              ('Up', t0+.60, f'UP: RING {L} DRUM\nSPINE  REFUGE  DOCKS')):
             out.append(element(f'{n}_Placard_{key}', 'GREAT_UNION', f'tube placard: {text.splitlines()[0].lower()}', 'ARTISTIC', 'placard', 'wbox',
                                signage=True, centre=P(fr, R_, on_wall(rc, pw/2, .012), th, t), axes=ax, size=(pw, ph, .012), text=text))
+        # Light rings round the run between its light strips, each over a large number: the metres left down to the deck.
+        pitch = h['spoke_light_pitch_m']; phi = math.pi+math.radians(p['tube_number_deg'])
+        radn = tuple(math.cos(phi)*a+math.sin(phi)*b for a, b in zip(n1, n2)); tann = tuple(-math.sin(phi)*a+math.cos(phi)*b for a, b in zip(n1, n2))
+        for i in range(1, int((t1-t0)/pitch)+1):
+            t = t1-i*pitch
+            if t < t0+.5:
+                continue
+            out.append(element(f'{n}_Light_Ring_{i}', 'SPACER', 'light ring round the crew tube', 'ENGINEERING_FLEXIBLE', 'ring_light', 'tarc',
+                               origin=fr['points'][R_], d=d, n1=n1, n2=n2, t=(t-.03, t+.03), rho=(rc-.008, rc), phi=(0.0, 360.0), full_ring=True, step_deg=10))
+            nw = p['tube_number_m']
+            out.append(element(f'{n}_Number_{i}', 'GREAT_UNION', f'large number: {round(i*pitch)} m down to the deck of sector {k}', 'ARTISTIC', f'sector_{k}', 'wbox',
+                               signage=True, centre=P(fr, R_, on_wall(rc, nw/2, .008), phi, t+.10+nw/2), axes=(tann, tuple(-x for x in d), tuple(-x for x in radn)),
+                               size=(nw, nw, .008), text=str(round(i*pitch)), text_paint='placard'))
         psi = math.degrees(math.atan2(-n2[0], -n1[0]))     # the run's aft-down floor line (-X; floor_ladders' psi on a level leg)
-        out.append(element(f'{n}_Deck_Band', 'SPACER', 'orientation band: the run\'s aft wall is the floor under thrust', 'ARTISTIC', 'band', 'tarc',
+        out.append(element(f'{n}_Deck_Band', 'SPACER', 'orientation band: the run\'s aft wall is the floor under thrust', 'ARTISTIC', f'sector_{k}', 'tarc',
                            signage=True, origin=fr['points'][R_], d=d, n1=n1, n2=n2, t=(t0+.40, t1-.20), rho=(rc-.004, rc), phi=(psi-bw, psi+bw)))
     return out
+
+
+def corridor_elements(s, j):
+    """The door plates of ring j's corridors, ring-local on the aft wall at both ends of every fill: the room's number in its colour and its name,
+    door_plate_from_door_m before the room's door."""
+    import ring_circulation as rc
+    p = s['route_fitout']; sec = rc.section(s); u = sec['clear_u'][0]; rf = sec['floor_r']; out = []; pw, ph = p['door_plate_m']; high = p['door_plate_height_m']
+    for f in rc.fills(s, j):
+        for end, room, t, inward in (('a', f['from_sector'], f['t0'], 1.0), ('b', f['to_sector'], f['t1'], -1.0)):
+            for part, off, size, text, paint, ink in (('Number', 0.0, (ph, ph, .012), f"{'AB'[j-1]}{room}", f'sector_{room}', 'placard'),
+                                                      ('Name', (ph+pw)/2+.03, (pw, ph*.5, .012), sector_label(s, room), 'placard', 'text')):
+                a = t+inward*(p['door_plate_from_door_m']+off)/rf
+                out.append(element(f'Ring_{j}_Circ_Door_Plate_{f["fill"]}{end}_{part}', 'GREAT_UNION', f'door plate: {sector_label(s, room).lower()}', 'ARTISTIC', paint,
+                                   'wbox', signage=True, centre=rc.radial(u+.012, rf-high, a),
+                                   axes=((0.0, -math.sin(a), math.cos(a)), (0.0, -math.cos(a), -math.sin(a)), (1.0, 0.0, 0.0)), size=size, text=text, text_paint=ink))
+    return out
+
 
 # 3.2: the sector fit-out in the shared sector frame, per function, built with the function's interior (both rings). The defaults are the
 # picks of studies/induction_sector_fitout.py ([route_fitout] sector_*, seraph_*): scheme A "Layered" and Seraph's work post; the study passes
@@ -496,6 +538,7 @@ ROOM_TEXT = {'HABITATION': [('Hygiene', 'inner', 'HYGIENE', -1.80), ('Bunk_2', '
                                   ('Lab_Bench', 'inner', 'LAB', -1.85), ('Workbench', 'inner', 'WORKSHOP', -1.85)],
              'LIFE_SUPPORT_GARDEN_COMMON': [('Garden_Rack_1', 'aft', 'GARDEN', -1.75), ('ECLSS_Bay', 'aft', 'LIFE SUPPORT', -1.95)]}
 SERVICE_RECESS_M = 0.06
+DECK_PAINT_M = 0.0041
 SERVICE_DROP = {'HABITATION': 'Hygiene', 'WORK_MEDICAL_OPS': 'Workbench', 'LIFE_SUPPORT_GARDEN_COMMON': 'ECLSS_Bay'}
 
 
@@ -557,6 +600,9 @@ def sector_elements(s, function, scheme=None):
                 x = (a+.15+j*.45) if k == 1 else (b-.15-j*.45)
                 out.append(element(f'Sector_Fit_Route_Chevron_{k}_{j+1}', 'GREAT_UNION', 'chevron toward the landing', 'ARTISTIC', 'safety', 'rod', True, radius=.008,
                                    points=[(x-d*.03, c+.009, zm-.04), (x+d*.03, c+.009, zm), (x-d*.03, c+.009, zm+.04)]))
+        k = s['habitat_ring']['sector_functions'].index(function)+1; (xa, xb), (za, zb) = s['ring_circulation']['passage_x_m'], s['route_fitout']['sector_threshold_z_m']
+        for side_, (a, b) in (('Aft_Door', (-zb, -za)), ('Fore_Door', (za, zb))):
+            box(f'Sector_Fit_Threshold_{side_}', 'GREAT_UNION', f'threshold band in the colour of sector {k}', 'ARTISTIC', f'sector_{k}', (xa, -.004, a), (xb, 0.0, b), signage=True)
     if scheme.get('placards', True):
         for name, face, text, y in ROOM_TEXT[function]:
             ctr, ax = face_frame(blocks[name], face); n = ax[2]
@@ -757,7 +803,8 @@ def wbox_corners(q):
 
 def sector_check(s, function, els=None):
     """3.2 screen: elements below overhead_zone_m that enter the swept aisle or the landing well at all, or reach more than 0.04 m into an
-    access strip or a couch's free strip (shirt-sleeve space). A lifted block's strip (stowage over the stations) is not a floor strip."""
+    access strip or a couch's free strip (shirt-sleeve space). A lifted block's strip (stowage over the stations) is not a floor strip, and paint on the deck is walked
+    on."""
     import habitat_interior
     import sector_whitebox as sw
     w = s['sector_whitebox']; L = he.landing(s); a = s['interior']['aisle_m']/2; keep = []
@@ -779,7 +826,7 @@ def sector_check(s, function, els=None):
         r = q.get('radius', 0.0)
         for pts in parts:
             lo = [min(p[k] for p in pts)-r for k in range(3)]; hi = [max(p[k] for p in pts)+r for k in range(3)]
-            if hi[1] < -s['route_fitout']['overhead_zone_m']:
+            if hi[1] < -s['route_fitout']['overhead_zone_m'] or lo[1] >= -DECK_PAINT_M:
                 continue
             for name, kl, kh, tol in keep:
                 into = [min(hi[k], kh[k])-max(lo[k], kl[k]) for k in range(3)]

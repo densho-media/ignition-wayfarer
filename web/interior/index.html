@@ -13,7 +13,7 @@
 <!--wos:bar-->
 <main class="wrap" id="wos-work">
   <div class="wos-launch">
-  <!--wos:thumb interior-->
+  <!--wos:thumb interior launch-->
   <div class="wos-launch-t">
     <h1>Walk inside</h1>
     <p class="lead">Walk the deck of habitat ring A, where the ring's rotation gives about half Earth gravity.</p>
@@ -24,8 +24,11 @@
     </aside>
   <section class="panel">
     <p id="size">The engine and the ship package download when you press Start.</p>
-    <p><button id="start" type="button" disabled>Start the habitat tour</button></p>
-    <p>Other starts: <button class="secondary" type="button" data-start-hash="#interior-shift" disabled>Crew shift: from the ring into the trunk</button> <button class="secondary" type="button" data-start-hash="#interior-excursion" disabled>Full excursion from the station</button></p>
+    <div class="wos-starts">
+      <button id="start" type="button" disabled>Start the habitat tour</button>
+      <button class="secondary" type="button" data-start-hash="#interior-shift" disabled>Crew shift: from the ring into the trunk</button>
+      <button class="secondary" type="button" data-start-hash="#interior-excursion" disabled>Full excursion from the station</button>
+    </div>
     <p id="cap" class="note"></p>
     <p class="wos-alt">Prefer something else? <a href="../exterior/">Go outside instead</a> · <a href="../viewer/">The ship in 3D</a> · <a href="../simulations/">Simulations</a></p>
   </section>
@@ -73,7 +76,7 @@
 function wosNoPlay(why) {
   const w = document.querySelector('.wos-launch'); w.dataset.av = 'none';
   document.getElementById('size').textContent = `Not available in this release: ${why}. The description and controls below still apply; the ship in 3D and the simulations work here.`;
-  for (const b of document.querySelectorAll('#start, [data-start-hash]')) { b.disabled = true; b.dataset.blocked = '1'; b.closest('p').hidden = true; }
+  for (const b of document.querySelectorAll('#start, [data-start-hash]')) { b.disabled = true; b.dataset.blocked = '1'; b.closest('.wos-starts').hidden = true; }
 }
 </script>
 <script src="../play/launch.js"></script>

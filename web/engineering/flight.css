@@ -1,4 +1,4 @@
-/* Experience · High-G flight (engineering/flight/, tools/story_flight.py, flight.js). Builds on burn.css: the stage carries the impairment, controls sit outside it. */
+/* Experience · High-g flight (engineering/flight/, tools/story_flight.py, flight.js). Builds on burn.css: the stage carries the impairment, controls sit outside it. */
 .flight .f-setup { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: end; margin: 0; padding: 10px 12px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--surface-1); }
 .flight .f-setup label { display: grid; gap: 3px; font-size: 12px; color: var(--muted); } .flight .f-setup select { min-height: 36px; font-size: 14px; max-width: 100%; }
 .flight[data-stage="run"] .f-setup { display: none; }

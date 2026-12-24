@@ -38,6 +38,12 @@ strap_t_m = 0.004
 strap_x_m = 0.55           # strap station from the head end
 curtain_t_m = 0.008
 curtain_open = 0.35        # share of the berth mouth the drawn curtain covers
+pleat_m = [0.0095, 0.055]   # curtain folds: half depth, pitch
+blanket_m = 0.022
+blanket_share = 0.52       # share of the mattress the blanket covers from the foot
+pocket_m = [0.13, 0.15, 0.045]   # personal pockets on the outer wall: width, height, depth
+pocket_x_m = 0.62          # first pocket from the head end
+loop_x_m = [0.30, 0.75]    # hand loops on the outer wall from the foot end
 rail_r_m = 0.007
 rail_drop_m = 0.025        # curtain rail below the lid
 decal_m = 0.0015           # decals lie on part faces, thinner than the whitebox overlap tolerance (2 mm)
@@ -49,6 +55,10 @@ door_label_h_m = 0.04
 space_margin_m = 0.14      # soft goods and decals may enter their own berth volume only this far from a wall or platform
 
 [materials]
+ra1_blanket = [0.30, 0.25, 0.19, 0.95, 0.0]
+ra1_pocket = [0.24, 0.26, 0.28, 0.90, 0.0]
+ra1_tablet = [0.02, 0.03, 0.04, 0.20, 0.0]
+ra1_loop = [0.62, 0.28, 0.07, 0.80, 0.0]
 # [r, g, b, roughness, metallic] (Blender linear). Textile and paper against the M7 inhabited panels; the six crew colours repeat the
 # mess mugs and cubby tabs (ra3_garden), so a berth, a cup and a cubby read as one person's.
 ra1_mattress = [0.36, 0.38, 0.40, 0.92, 0.0]

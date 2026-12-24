@@ -38,12 +38,6 @@ func _init(h) -> void:
 func _circuit(k: int) -> Dictionary:
 	return host.stages["circuit"]["RING_" + "AB"[k]]
 
-func _sector_function(c: Dictionary, sector_id: String) -> String:
-	for q in c["compartments"]:
-		if str(q["id"]) == sector_id:
-			return " ".join(str(q.get("function", "")).split("_")).capitalize()
-	return ""
-
 ## Each sector's checkpoint stands on the walking circuit nearest its deck boxes' centre, in the order the walk meets them from the landing.
 func _ring_checkpoints(k: int) -> void:
 	var c := _circuit(k)
@@ -70,9 +64,9 @@ func _ring_checkpoints(k: int) -> void:
 			if pt.distance_squared_to(mid) < best.distance_squared_to(mid):
 				best = pt
 		var sid := "%s%d" % ["AB"[k], sec]
-		var fn := _sector_function(c, sid)
-		checkpoints.append({"id": "SECTOR_" + sid, "title": "Sector %s" % sid, "caption": fn, "kind": "point", "zone": zone, "ring": k, "p": best})
-	checkpoints.append({"id": "LAP_" + "AB"[k], "title": "Full lap of ring %s" % "AB"[k], "caption": "every corridor and sector walked",
+		checkpoints.append({"id": "SECTOR_" + sid, "title": WfRooms.with_ring(WfRooms.name_of(c, sid), k), "short": WfRooms.short_name_of(c, sid),
+			"caption": WfRooms.purpose_of(c, sid), "kind": "point", "zone": zone, "ring": k, "p": best})
+	checkpoints.append({"id": "LAP_" + "AB"[k], "title": "Once round ring %s" % "AB"[k], "caption": "through every room and corridor",
 		"kind": "lap", "zone": zone, "ring": k, "p": _landing(k)})
 
 func _landing(k: int) -> Vector3:
@@ -92,11 +86,11 @@ func _insert_route_checkpoints() -> void:
 			ring_b_at = i
 			break
 	var between := [
-		{"id": "TUBE_A", "title": "Ring A's crew tube", "caption": "climb towards the axis: spin gravity fades rung by rung", "kind": "drum",
+		{"id": "TUBE_A", "title": "Ring A's crew tube", "caption": "climb toward the middle: you get lighter with every rung", "kind": "drum",
 			"zone": "ACCESS_A", "ring": 0, "p": _landing(0)},
-		{"id": "TRUNK", "title": "The trunk", "caption": "the stationary spine: free fall, hand over hand", "kind": "trunk", "zone": "SHIP",
+		{"id": "TRUNK", "title": "The trunk", "caption": "nothing turns here, so you float", "kind": "trunk", "zone": "SHIP",
 			"ring": -1, "p": _junction(0)},
-		{"id": "DECK_B", "title": "Ring B's deck", "caption": "down ring B's crew tube to its landing well", "kind": "deck", "zone": "RING_B",
+		{"id": "DECK_B", "title": "Ring B's deck", "caption": "down ring B's crew tube", "kind": "deck", "zone": "RING_B",
 			"ring": 1, "p": _landing(1)}]
 	for j in between.size():
 		checkpoints.insert(ring_b_at + j, between[j])
@@ -168,19 +162,19 @@ func _paint(cp: Dictionary, c: Color, alpha: float) -> void:
 	m.albedo_color = Color(c.r, c.g, c.b, alpha)
 	var label := root.get_child(1) as Label3D
 	label.modulate = c
-	label.text = ("%s · done" % cp["title"]) if is_done(cp) else str(cp["title"])
+	label.text = str(cp["title"])
 
 func _refresh() -> void:
 	suggested = _first_open_from(suggested)
 	for i in checkpoints.size():
 		var cp: Dictionary = checkpoints[i]
 		if is_done(cp):
-			_paint(cp, COLOR_DONE, 0.12)
+			pass
 		elif i == suggested:
 			_paint(cp, COLOR_NEXT, 0.55)
 		else:
 			_paint(cp, COLOR_OPEN, 0.30)
-		(cp["marker"] as Node3D).visible = guide_on and _available(cp) and cp["kind"] in ["point", "deck", "back", "trunk"]
+		(cp["marker"] as Node3D).visible = guide_on and not is_done(cp) and _available(cp) and cp["kind"] in ["point", "deck", "back", "trunk"]
 
 # ---- progress --------------------------------------------------------------------------------------------------------------------------------
 
@@ -253,15 +247,16 @@ func step() -> void:
 				finished_s = WfSession.clock_s
 				host.say(summary())
 			else:
-				host.say("Checkpoint %d / %d: %s%s" % [done_count(), checkpoints.size(), cp["title"],
-					(" · " + str(cp["caption"])) if str(cp["caption"]) != "" else ""])
+				host.say("[x] %s · %d of %d done" % [_done_line(cp), done_count(), checkpoints.size()])
 	if changed:
 		_refresh()
 
+func _done_line(cp: Dictionary) -> String:
+	return "%s: %s" % [cp["title"], cp["caption"]] if cp["kind"] in ["point", "trunk"] else str(cp["title"])
+
 func summary() -> String:
 	var t := maxf(finished_s - started_s, 0.0)
-	return "HABITAT TOUR COMPLETE: both rings, %d checkpoints, %.0f m on foot and hand over hand in %d min %02d s." % [
-		checkpoints.size(), walked_m, int(t / 60.0), int(fmod(t, 60.0))]
+	return "Tour complete: both rings, %.0f m on foot and hand over hand in %d min %02d s." % [walked_m, int(t / 60.0), int(fmod(t, 60.0))]
 
 func next_suggestion() -> void:
 	suggested = _first_open_from(suggested + 1)
@@ -272,6 +267,15 @@ func toggle_guide() -> void:
 	_refresh()
 
 # ---- route to the suggested checkpoint --------------------------------------------------------------------------------------------------------
+
+## Whether the way to the suggested checkpoint leads through ring k's access line down to its deck (true) or up to the trunk (false).
+func wants_ring(k: int) -> bool:
+	if complete():
+		return false
+	var cp: Dictionary = checkpoints[suggested]
+	if cp["kind"] == "drum":
+		return k == 0 and not (host.move == "LINE" and host.line.zone == "RING_A" and host.ls > float(host.line.marks["hold"]) - 1e-6)
+	return str(cp["zone"]) == "RING_" + "AB"[k]
 
 ## The next place to head for on the way to the suggested checkpoint: the checkpoint itself in its own zone, else the exit of this zone
 ## towards it (the landing well off a deck, the drum's port or the landing well on a crew tube, the ring's junction in the trunk).
@@ -289,17 +293,17 @@ func waypoint() -> Dictionary:
 		return {}
 	if here.begins_with("RING_"):
 		var k := 0 if here == "RING_A" else 1
-		return {"p": _landing(k), "frame": host.frames[host.ring_ids[k]], "label": "landing well, ring %s" % "AB"[k]}
+		return {"p": _landing(k), "frame": host.frames[host.ring_ids[k]], "label": "Ladder to the trunk"}
 	if here.begins_with("ACCESS_"):
 		var k := 0 if here == "ACCESS_A" else 1
 		var L: WfLine = host.lines[here]
 		var toward_ring := goal == "RING_" + "AB"[k]
 		var s: float = L.length() if toward_ring else float(L.marks["port"])
-		return {"p": L.at(s)[0], "frame": host._frame_pivot(), "label": "ring %s deck" % "AB"[k] if toward_ring else "spine port"}
+		return {"p": L.at(s)[0], "frame": host._frame_pivot(), "label": "Ring %s's deck" % "AB"[k] if toward_ring else "Opening to the trunk"}
 	var dest := 1 if goal.ends_with("B") else 0
 	if cp["kind"] == "trunk":
 		return {"p": cp["p"], "frame": host.frames["STATIONARY"], "label": str(cp["title"])}
-	return {"p": _junction(dest), "frame": host.frames["STATIONARY"], "label": "ring %s spine port" % "AB"[dest]}
+	return {"p": host.opening_point(dest), "frame": host.frames["STATIONARY"], "label": "Ring %s's opening" % "AB"[dest]}
 
 func waypoint_world(w: Dictionary) -> Vector3:
 	var f: Dictionary = w["frame"]
@@ -309,21 +313,26 @@ func waypoint_world(w: Dictionary) -> Vector3:
 
 func header() -> String:
 	if complete():
-		return "HABITAT TOUR COMPLETE %d / %d" % [checkpoints.size(), checkpoints.size()]
-	var cp: Dictionary = checkpoints[suggested]
-	return "HABITAT TOUR %d / %d · next: %s" % [done_count(), checkpoints.size(), cp["title"]]
+		return "Tour complete"
+	return "%d of %d done · Next: %s" % [done_count(), checkpoints.size(), checkpoints[suggested]["title"]]
 
-func goal_text(route_goal: String) -> String:
+func goal_text() -> String:
 	if complete():
 		return summary()
-	var cp: Dictionary = checkpoints[suggested]
-	var hint := "%s next checkpoint · %s guide" % [host.key("exc.next"), host.key("exc.guide")]
 	if WfInput.compact():
 		return header()
-	if host.move == "WALK" and current_zone() == cp["zone"]:
-		var g: float = host.actor.field_now.length() / 9.80665
-		return "%s%s. Spin gravity here %.2f g. %s." % [header(), (" (" + str(cp["caption"]) + ")") if str(cp["caption"]) != "" else "", g, hint]
-	return "%s. %s" % [header(), route_goal]
+	return "%s   %s another   %s map" % [header(), host.key("exc.next"), host.key("exc.map")]
+
+## What to do now on a ring's deck; "" when the marker alone says it.
+func deck_step() -> String:
+	if complete():
+		return ""
+	var cp: Dictionary = checkpoints[suggested]
+	if current_zone() != cp["zone"]:
+		return "Follow the marker to the ladder, then press %s to climb to the trunk." % host.key("exc.use")
+	if cp["kind"] == "lap":
+		return "Walk on in the same direction: %d %% of the ring done." % int(host.walked_percent(int(cp["ring"])))
+	return ""
 
 func lines() -> Array:
 	var out := []

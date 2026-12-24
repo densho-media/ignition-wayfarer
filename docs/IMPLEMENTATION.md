@@ -56,6 +56,8 @@ python3 src/wayfarer/burn_care.py                # Issue #18 burn care: litter r
 python3 src/wayfarer/human_entry.py               # HUM-001 route fit screen: passage to the trunk, hull gap, both leaf swings, fixtures, trunk fixtures, neighbours, both rings' vestibules and crew tubes, sector landing, refuge leg, mannequins -> references/p1_human_entry.json
 /snap/bin/blender --background --factory-startup --threads 8 --python-exit-code 1 --python src/wayfarer/presentation/entry_preview.py -- --size 640   # exterior, twenty first-person cameras, the five induction stop views (stop_*) and the eight induction stills (ind_*), port/junction, trunk, both rings' vestibule and spoke cutaways, landing cross-section, refuge cutaway (hatches opened in memory; --views to pick; --look renders with the FUT-003 S004 look applied in memory) -> runs/renders/p1/human_entry
 /snap/bin/blender --background --factory-startup --python-exit-code 1 --python src/wayfarer/presentation/discover_preview.py -- --size 720   # Discover's life-aboard pair: the MPFB newcomer and instructor in ring A (crew_inside), the suited instructor and the drone on the hull (eva_outside); needs `workflow.py play-characters` (or characters + eva) -> runs/wos-thumbs/discover
+python3 tools/ride_film.py <package> --frames <dir>   # Discover's 60-second ride from the walk's scenes; <package> is a DOCKED export with characters/ -> web/ride (about 15 min on four cores)
+python3 tools/stop_cards.py <package>             # the ten spacewalk stops -> web/exterior/stops; python3 tools/thumbs.py sets <package>: the film sets; python3 tools/hero_sheet.py --help: one look in Blender, Godot and the viewer
 python3 src/wayfarer/ring_circulation.py         # CIRC-001 fit screen: section, doors, compartments, budget, conflicts, the walked circuit's clearance -> references/p1_ring_circulation.json + RING_CIRCULATION_PLAN.svg
 python3 src/wayfarer/station.py                  # STN-001 fit screen: the station boarding area and the boarding line into the trunk -> references/p1_station.json
 $WAYFARER_BLENDER -b --factory-startup --python-exit-code 1 --python src/wayfarer/presentation/circulation_preview.py -- --out runs/<stamp>-circulation   # CIRC-001: each ring from aft with the fill cut away, eye level in a corridor and in the through-passages (in memory, saves nothing)
@@ -519,7 +521,9 @@ and is advanced by `WfSession` every tick (`tick(dt)`: mission time += dt x warp
 commands, never on the warp or the perspective. `sample()` interpolates for presentation; `rel_body()` gives a body relative to the
 ship in float64 (the floating origin); `save()`/`restore()` keep it in the session store at full precision. `scenes/helm.tscn`
 (`scripts/flight/helm.gd`, input context `helm`) is the third perspective (`WfSession.switch("helm")`, `exc.helm`, `evaops.helm`);
-`WfSession.eva_hold()` refuses the spacewalk while the engine thrusts. `solar_view.gd` draws the bodies, `flight_map.gd` the map,
+`WfSession.eva_hold()` refuses the spacewalk while the engine thrusts. `solar_view.gd` draws the bodies (Earth and Mars from `godot/textures/planets/`,
+`tools/planet_textures.py`, with `planet.gdshader` and `planet_air.gdshader`), `engine_glow.gd` the four plumes and the hot engine armour with the
+model's thrust (`plume.gdshader`; places from `wf_eva_ops.json` `engines`), `key_symbols.gd` the key signs, `flight_map.gd` the map,
 `distance_test.gd` the far-coordinate test. Check `flight` (`scripts/flight/check_flight.gd`, `res://scenes/helm.tscn -- --check-flight`,
 WF_GODOT_FLIGHT) in `runtime-export` and the web package; the `walk` part of `web_check.py` flies the helm leg on a phone.
 

@@ -17,11 +17,16 @@ Everything here is PROTOTYPE or SIMULATION_ONLY. FLIGHT_EVA stays HOLD. The engi
   pressurized, life-supported habitat on foot and by ladder, no suit. From ring A's deck: twelve checkpoints round ring A (its
   three sectors and a full lap), up ring A's crew tube, along the trunk, up into ring B (its deck, three sectors, a full lap) and back
   on ring A. A checkpoint ticks within 3 m in its zone, in any order; the next one is amber, the pointer (`tour_pointer.gd`) shows it on
-  screen or at the edge with the distance, Tab picks the next open one and G hides the beacons. The corner ring map marks the
-  checkpoints. M opens the ship map (`ship_map.gd`): both rings, crew tubes and trunk in their own 3-D view, drag to turn, wheel or
-  pinch to zoom; a tapped checkpoint shows its way from the body along the walkable lines and its length, and "Guide me there" makes it
+  screen or at the edge with the distance, N picks the next open one and G hides the beacons. The corner ring map names the
+  rooms and marks the checkpoints and learning points. On the way to ring B the hands slow down within 2 m of its opening and stop there
+  until Forward is let go; the openings to ring A and ring B wear a blue and a violet band. M opens the ship map (`ship_map.gd`): the
+  whole ship as a see-through hologram from the exterior's ship solids, both rings, crew tubes and trunk in their own colours, the list
+  of checkpoints, drag to turn, wheel or pinch to zoom, one button between the whole ship and the rings; a checkpoint picked in the list or the view shows its way from the body along the walkable lines and its length, and "Guide me there" makes it
   the next one. While the map is open the body stands still (the ship's clock runs on). `--check-excursion --tour` (CI's walk check)
   also asserts the tour's state at the end of the round trip, the way back to ring A and the map's hold.
+- **Words on the screen.** One goal line (where to), one prompt (what to do now, by what is in view, with its key); a passing message
+  stands over the prompt. The step list is folded into Map (M). Rooms go by their names (`rooms.gd`, from each compartment's function);
+  the trainings keep the compartment codes, because their texts use them.
 - **Crew shift** (`#interior-shift`, `-- --shift`, `worker.gd`, WF-6): the earlier default, a worker's shift from ring A into the trunk;
   the worker, inspection and locomotion checks start it.
 - **Gravity.** Only the ring frame's field (`WfFrameField` RING_A, COAST): centrifugal ω²r plus Coriolis −2ω×v, about 0.49 g at the
@@ -34,9 +39,17 @@ Everything here is PROTOTYPE or SIMULATION_ONLY. FLIGHT_EVA stays HOLD. The engi
   its end), AIR, LAND. W/A/S/D relative to the camera; S alone backpedals at 0.6 m/s with the walk clip reversed; the heading turns
   toward the request at up to 360°/s. The view, the camera and the model use the deck's radial up (toward the spin axis), not the
   apparent field, which a moving body's Coriolis part tilts.
-- **Camera.** Third person (C toggles first person): 2.4 m behind and 0.55 m above the body centre on the ring's local up, ray-cast
-  against the walk's own colliders. Where the overhead stops it, it tries the same bearing level with the follow point; with less than
-  0.6 m of room (looking across a 0.9 m corridor) it switches to the eyes for that frame and hides the body rather than sit inside the head.
+- **Solid objects.** `src/wayfarer/walk_obstacles.py` gives the rig a collision box for every fitting of the rooms that rises above 0.20 m,
+  from the same records the meshes are generated from (fit-out, landing, detail packs, corridor handrails), so moving an object moves
+  what stops the walker. They sit on a layer of their own (`WfExcursion.OBSTACLE_LAYER`): the walking body and the camera meet them, the
+  body on a ladder does not. Door frames get a sloped lead-in (`DOOR_FUNNEL_M`), so a shoulder slides through instead of catching.
+- **Body width.** On a deck the capsule is 0.30 m in radius (it narrows for the rails, and widens once clear of the ladder's foot).
+  `arm_clearance.gd` turns an arm in, or holds its forward swing back, where a wall or a shelf is close, and the figure leans only as
+  far as its shoulders have room.
+- **Camera** (`follow_camera.gd`). Third person (C toggles first person), over the shoulder with more room. A ball of 0.20 m is swept
+  from the body to the camera's place, so it stops 20 cm in front of every surface. Where the place behind the view is blocked it slides round
+  the body to the nearest bearing with room, instead of falling back to the eyes. A room opens with a wider view for 2 s.
+  `see_through.gd` fades pipes, rails and shelves that stand between camera and figure, and the figure itself within 0.7 m of the camera.
 - **Training reset (R).** Back to the landing, standing still; labelled and counted. Only on ring A's deck.
 - **Run** (LOCO-003). Run held runs in any direction but straight back. On a touch screen the stick pushed to its rim (90 % of its
   radius) runs, and a Jump button shows while walking: the phone had neither, so a phone player could only walk.
@@ -44,11 +57,14 @@ Everything here is PROTOTYPE or SIMULATION_ONLY. FLIGHT_EVA stays HOLD. The engi
   doorway's collider is solid until it is fully open. The leaves are found through the manifest's `source_name` (the package names
   nodes by export id): looked up by source name directly they were never found, so Use only dropped an invisible wall and the shut
   leaf stayed where it was, which read as walking through a closed door.
-- **Ladder** (LOCO-003). Use at the landing-well foot takes the crew-tube ladder and the trainee stays on the rungs; forward climbs and
-  back climbs down (forward descends only with the view more than 60° down the tube), the choice held while moving. Before, the body
-  stepped straight back onto the deck on the next frame, and a level view sent forward down rather than up. The climb clip's speed is
-  its vertical travel (0.36 m/s), so it plays at the hands' 0.5 m/s, not ten times too fast. The ring has one deck: there are no stairs
-  (owner, 2026-11-12: ladder only).
+- **Forward on the rails.** Forward leads to the tour's next checkpoint and Back away from it; on a ladder Forward goes on the way the
+  climb began. The way is decided when the key goes down and kept until it is released (`forward_sign`, `_line_cmd`), so a bend or the
+  drum cannot turn the body round. While the body moves, the view turns along the path unless the visitor has just turned it. Without a
+  tour the view decides, as before, once per key press.
+- **Ladder.** Use at the landing-well foot takes the crew-tube ladder. The camera looks along the tube with the ladder in view; the gravity
+  dial (`gravity_dial.gd`) shows the measured field from the deck's 0.49 g towards 0 g at the axis; toward the top the hands move faster
+  and the body swings more loosely. After one whole climb the dial offers to skip the rest of any later one (Jump key, or a tap). The
+  climb clip's speed is its vertical travel (0.36 m/s). The ring has one deck: there are no stairs (owner, 2026-11-12: ladder only).
 
 | `data/characters.toml [locomotion]` (PROTOTYPE) | value | reason |
 | --- | --- | --- |
@@ -58,8 +74,8 @@ Everything here is PROTOTYPE or SIMULATION_ONLY. FLIGHT_EVA stays HOLD. The engi
 | turn rate | 360 °/s | |
 | camera distance / height | 2.4 / 0.55 m | fits the 2.1 m corridors |
 
-New newcomer clips (`human_system.py`, 30 fps, contact slip 0.0 mm): `run` (2.4 m/s, 150 steps/min, root motion), `jump` (0.27 s
-crouch and extension), `fall` (loop), `land` (0.5 s), `step` (turning in place). The suit carries them as unsuited shared actions.
+New newcomer clips (`human_system.py`, 30 fps, contact slip 0.0 mm): `run` (2.4 m/s, 128 steps/min, root motion), `jump` (0.33 s
+crouch and extension), `fall` (loop), `land` (0.6 s), `step` (turning in place). The suit carries them as unsuited shared actions.
 
 **Check** `-- --check-locomotion` (`check_locomotion.gd`, WF_GODOT_LOCOMOTION, runtime-export check `locomotion`, and the web
 package's native reference), measured on 2026-11-08:
@@ -71,10 +87,17 @@ package's native reference), measured on 2026-11-08:
 | walk request 1.0 m/s | 1.00 m/s, walk clip at rate 0.82 (authored 1.21 m/s) |
 | run request 2.4 m/s (Shift) | 2.40 m/s, run clip at rate 1.00 |
 | jump 1.4 m/s | rose 0.202 m (rotating-frame ballistics 0.203 m), landed after 0.85 s, 57 mm Coriolis drift; a second press in the air refused |
-| camera, 6 views along the corridor | room in all 6; across the corridor it falls back to the eyes |
+| camera, 12 views all round in the corridor (2026-12-24) | never nearer than 0.20 m to a surface, the figure in view in all 12 |
 | training reset, body jump | back at the landing; at most 0.035 m beyond the body's own motion per step |
 | doors (LOCO-003, 2026-11-12) | the shut door ahead blocks; Use slides its leaf open (every opened leaf moved) |
 | ladder (LOCO-003, 2026-11-12) | Use at the foot keeps the trainee on the rungs; forward climbs 1.75 m in 4 s (climb clip); back returns to the deck, standing |
+
+**Check** `-- --check-lap [--ring=B]` (`check_lap.gd`, WF_GODOT_LAP): a lap through every room of a ring, up against the furniture on both
+sides, with the visible figure. It fails when a limb is more than 4 cm (a stepping foot 10 cm) inside a drawn object or behind a collision
+surface, when the body gets stuck, or when the camera comes closer to a surface than its own ball.
+
+**Check** `-- --check-forward --tour` (`check_forward.gd`, WF_GODOT_FORWARD): the whole tour with the Forward key alone on the rails, never
+turning the view there and pressing Use where the body rests, then both drums and tube bends in both directions from four starting views.
 
 ## Movement design (LOCO-003): why the first walk read as a robot
 
@@ -94,10 +117,20 @@ The values are PROTOTYPE display values (`GAIT` in `src/wayfarer/human_system.py
 within normal adult ranges, not motion capture. The EVA suit keeps the plain clip player; its one walk pose for the suit fit uses
 the new walk.
 
-Not done, and the next steps if the walk still reads stiff: foot IK on the curved deck (the stance follows the clip, not the
-surface); the head turning toward where the camera looks (a LookAtModifier3D on the head bone); start and stop clips (a first step
-and a settling step instead of the blend from idle); motion-captured clips retargeted through the existing solver
-(`build/human.py` reads any armature through a bone map), for example a CC0 library, which would replace the procedural source.
+### Longer steps, planted feet, a head that looks
+
+The clips are timed for 0.3 to 0.65 g: slower and longer steps than on Earth (walk 96, run 128 steps/min) and a softer landing. On top of
+them `WfBodyMotion` (`scripts/characters/body_motion.gd`, one SkeletonModifier3D on the character's skeleton) adds what depends on the moment:
+
+- **Look.** The head, neck and chest turn toward where the player looks, the head first.
+- **Feet.** Standing still or turning on the spot, each foot holds its place on the deck (two-bone leg IK, the pelvis lowering to reach)
+  and steps only when the body has turned or moved too far from it. A walk starts from the gait phase nearest to standing.
+- **Hands.** The climb and pull clips follow the rungs passed, not time, with the fingers closed.
+- **Free fall.** The body tucks, pushes off, drifts and catches (`weightless`), and the limbs trail behind accelerations with a damped spring;
+  the spacewalk suit uses the same reaction to its thrusters.
+
+The motion is authored, not recorded: a CC0 motion library (Quaternius UAL) can still replace the clips through the existing solver, but its
+archive must be downloaded by hand (docs/CHARACTERS.md, Dependencies).
 
 ## Worker shift: from spin gravity into free fall (WF-6, #90)
 
@@ -238,7 +271,7 @@ boots walk, release and hand over to thrust.
 - Every value in both tables, the walkway and the boot pad are PROTOTYPE: no owner row defines crew locomotion speeds, suit boots or
   a magnetic walkway. FLIGHT_EVA HOLD.
 - The LOCO-003 gait and lean values (above) await the owner's hands-on review.
-- Foot IK on the curved deck and a per-boot foot placement: the stance follows the clip, not the surface, so a foot on a facet edge can
+- Foot placement while walking: the stance follows the clip, not the surface, so a foot on a facet edge can
   float up to the 8 mm chord sag of the 64-sided colliders.
 - The suit has no run or jump of its own (it uses the unsuited shared actions under the burn presets); a suited hop needs suit mobility data.
 - Touch controls for Explore Exterior.

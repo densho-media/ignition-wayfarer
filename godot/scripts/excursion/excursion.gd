@@ -16,14 +16,32 @@ extends Node3D
 ## Closed hatches and doors are colliders across their openings and stop the line; an open one is open in both the collider and the mesh.
 
 const LAYER := 1 << 9
+const OBSTACLE_LAYER := 1 << 10   # the ring decks' furniture and fittings: they stop the walking body and the camera, never the hands' lines
 const TIMELAPSE := 90.0          # PROTOTYPE display: simulated seconds of the ring ramp per real second (the 1800 s study ramp in 20 s)
 const SYNC_S := 4.0              # PROTOTYPE display: the drum's synchronization ramp (MEC-019 cycle OPEN)
 const CLOSURE_S := 1.5           # PROTOTYPE display: a hatch, gate or door from closed to open
 const USE_REACH_S := 2.6         # PROTOTYPE: a hatch on the line is worked from its panel at the nearest rail stop, this far along the line
-const BRANCH_REACH_S := 0.8       # the ring B branch is taken from this far along the trunk (the hands carry the body to it)
+const BRANCH_REACH_S := 2.0       # the ring B branch is taken from this far along the trunk (the hands carry the body to it)
+const OPENING_PACE_M_S := 0.25     # PROTOTYPE: the hands slow to this within BRANCH_REACH_S of ring B's opening when the guide leads into it
 const USE_REACH_M := 1.4         # a corridor door or the ladder foot from this far
 const TOUCH_RUN_PUSH := 0.9     # LOCO-003: the touch stick this far out (of its radius) runs
-const LADDER_LOOK_DOWN := 0.5    # LOCO-003: forward descends the ladder only with the view this far down the tube (cos 60 deg)
+const LADDER_LOOK_DOWN := 0.5    # LOCO-003: without a route, forward descends the ladder only with the view this far down the tube (cos 60 deg)
+const ARM_REACH_M := 0.65
+const SHOULDER_HEIGHT_M := 1.45
+const SHOULDER_HALF_WIDTH_M := 0.25
+const LEAN_FREE := 0.6
+const LEAN_RETURN_RAD_S := 1.0
+const ARM_PROBE_HEIGHTS_M := [1.12, 0.95, 0.78]
+const ARM_PROBE_ACROSS_M := [-0.25, -0.12, 0.0, 0.12, 0.25]
+const WALK_RADIUS_M := 0.30      # PROTOTYPE: shoulders and arms on a deck; the lines keep the rig profile's radius their clearances are derived for
+const LOOK_REST_S := 1.2         # the view turns along the path again this long after the visitor last turned it
+const PATH_VIEW_AHEAD_M := 0.5
+const LADDER_VIEW_PITCH := 0.95
+const CLIMB_HASTE := 0.8         # PROTOTYPE: a weightless climber pulls this much faster than one at the deck's full load
+const CLIMB_DRIFT_M := 0.06      # PROTOTYPE display: how far the unloaded body swings off the rungs
+const SKIP_FADE_S := 0.35
+const SET_VIEW_BUTTON_ROW_PX := 66.0
+const GOAL_LINE_ROW_PX := 52.0
 const LOOK_SENS := 0.0035
 const EYE_UP := 0.62             # eye above the body centre, along the body axis (display)
 const STATION_MOVE_S := 4.0      # PROTOTYPE display: the station's stand-off move at undock / dock
@@ -71,7 +89,11 @@ var line: WfLine = null
 var ls := 0.0
 var lv := 0.0                     # the hands' speed along the line (m/s, + toward increasing s)
 var _lv_before := 0.0            # the line speed at the start of this step (arriving at the deck end while still moving down steps off)
-var ladder_dir := 0.0             # LOCO-003: on the ladder, the way forward moves along s (-1 climbs, +1 descends; 0 off the ladder)
+var forward_held := 0.0          # the way along s that Forward was given when the key went down; 0 with no key held
+static var climbed_before := false
+var _climb_from := ""
+var _skipping := false
+var _clear_of_ladder := false
 var coasting := false
 var walk_zone := ""
 var yaw := 0.0
@@ -100,7 +122,9 @@ var layer := CanvasLayer.new()
 var hud_goal := WfKeyText.label(16)        # rich text: the keys to press show as coloured chips (WfKeyText)
 var hud_prompt := WfKeyText.label(17)
 var hud_status := Label.new()
-var hud_check := Label.new()
+var hud_check := WfKeyText.label(15)
+var hud_width := {}               # HUD label -> the widest it may get before its text wraps
+var steps_open := false           # the shift's and the excursion's step list, folded into Map
 var ring_map: Control = null
 var learning: WfLearning = null   # UJ-013 learning stations (WHAT / WHY / SHOW ME), from the package
 var equipment: WfEquipment = null # SYS-001 Phase 0 proof (`--systems`, #interior-systems): the ECLSS bay operates ring A's CO2 model
@@ -112,6 +136,8 @@ var shared_air_check: WfSharedAirCheck = null
 var ship_ops: WfShipOps = null   # Deadship DS-2C "Borrowed Air" / DS-3 "Dark Bus" (`--borrowed-air`, `--dark-bus`): owns `equipment` (its bay and console)
 var ship_ops_check: WfShipOpsCheck = null
 var worker_check: WfWorkerCheck = null
+var lap_check: WfLapCheck = null
+var forward_check: WfForwardCheck = null
 # LOCO-001 (docs/LOCOMOTION.md): the start (RING: on ring A's deck with the rings turning, the default; STATION: the full excursion from the
 # development station), the trainee's visible MPFB body and its locomotion on the decks.
 var start_mode := "RING"
@@ -120,16 +146,25 @@ var loco: WfLocomotion = null
 var loco_params := {}
 var jump_queued := false
 var spawn_at := Vector3.ZERO
-var cam_target := Vector3.INF
+var follow_cam := WfFollowCamera.new()
+var fittings: WfNearbyFittings = null
+var see_through: WfSeeThrough = null
+var arm_clearance: WfArmClearance = null
+var _lean_allowed := LEAN_FREE
+var gravity_dial: WfGravityDial = null
+var _look_rest_s := INF
+var _view_basis := Basis.IDENTITY
+var _view_kept := false
+var _room := ""
 var field_of_view_deg := 75.0
-var cam_clipped := 0.0             # how far the camera was pulled in by geometry in the last frame (m)
+var field_of_view_now := 75.0
 var resets := 0
-var cam_close := false             # the follow camera had no room this frame (the view fell back to the eyes)
 var worker: WfWorker = null        # WF-6 (#90): the generic worker's shift route on the default ring start
 var tour: WfHabitatTour = null     # the Habitat Tour (`--tour`, #interior-tour): checkpoints round both rings and back
 var tour_pointer: WfTourPointer = null
 var ship_map: WfShipMap = null       # the 3D ship map (Map): the way to any checkpoint
 var _map_holds_body := false
+var set_view: WfSetView = null
 var handholds: Array = []          # WF-6: the trunk's marked handholds (rig dynamics.stages.trunk.handholds) a free-floating hand closes on
 var airlock_x := INF               # WF-7 (#91): the trunk's EVA airlock connector (WfInspection.AIRLOCK_OPENING), where the worker suits up
 var inspection_check: Node = null  # WF-7: the inspection check (-- --check-inspection) spans both perspectives, so it lives on the tree root
@@ -165,6 +200,9 @@ static func ship_ops_requested() -> String:
 static func airflow_requested() -> bool:
 	return "--airflow" in OS.get_cmdline_user_args() or WfWebPage.start_variant() == "airflow"
 
+static func training_requested() -> bool:
+	return systems_requested() or deadship_requested() or shared_air_requested() or airflow_requested() or ship_ops_requested() != ""
+
 func _start_tour() -> void:
 	tour = WfHabitatTour.new(self)
 	tour_pointer = WfTourPointer.new()
@@ -173,7 +211,7 @@ func _start_tour() -> void:
 	layer.add_child(tour_pointer)
 	ship_map = WfShipMap.new(self)
 	layer.add_child(ship_map)
-	say("HABITAT TOUR: %d checkpoints round ring A, across the trunk, round ring B and back. The pointer leads; go anywhere you like." % tour.checkpoints.size())
+	say("Welcome aboard. The yellow marker leads you round both rings; go anywhere you like.")
 
 static func tour_requested() -> bool:
 	return "--tour" in OS.get_cmdline_user_args() or WfWebPage.start_variant() == "tour"
@@ -232,6 +270,7 @@ func _ready() -> void:
 	WfFractalShield.apply(ship, manifest.get("look", {}).get("exterior", {}).get("grammar", {}).get("fractal_shield", {}))
 	var by_name := {}
 	_collect(ship, by_name)
+	WfInteriorLook.apply(by_name, manifest)
 	_mechanisms(by_name)
 	_circ_doors(by_name)
 	_door_signs()
@@ -240,6 +279,7 @@ func _ready() -> void:
 	_build_world()
 	_build_station()
 	_build_lines()
+	_opening_bands()
 	_environment(by_name)
 	field = WfFrameField.new(dyn, "SHIP", "DOCKED")
 	ctl = WfModeController.new(dyn, WfFrameField.new(dyn, "SHIP", "DOCKED"), "DOCKED")
@@ -263,8 +303,6 @@ func _ready() -> void:
 		_trunk_start(start_mode)
 	_hud()
 	learning = WfLearning.new(by_name, layer, self, manifest)
-	if learning.welcome() != "":
-		say("GU instructor: " + learning.welcome())
 	if deadship_requested():
 		deadship = WfDeadship.new(by_name, manifest, self, layer)
 		equipment = deadship.eq
@@ -322,7 +360,10 @@ func _ready() -> void:
 		say(WfSession.arrival_line())
 	if start_mode == "EVA_AIRLOCK":
 		WfInspection.on_interior(self)
-	WfInput.begin("interior")                        # CTRL-001: the controls setup opens first if Move forward, run or jump has no key yet
+	set_view = WfSetView.new(self, by_name)
+	add_child(set_view)
+	if not set_view.active:
+		WfInput.begin("interior")                        # CTRL-001: the controls setup opens first if Move forward, run or jump has no key yet
 	print("WF_EXCURSION ready")                      # the web check waits for this line
 	if "--check-excursion" in OS.get_cmdline_user_args():
 		check = WfExcursionCheck.new()       # held: a RefCounted nobody holds is freed at its first await
@@ -345,6 +386,12 @@ func _ready() -> void:
 	elif "--check-ship-ops" in OS.get_cmdline_user_args():
 		ship_ops_check = WfShipOpsCheck.new()
 		ship_ops_check.run(self)
+	elif "--check-lap" in OS.get_cmdline_user_args():
+		lap_check = WfLapCheck.new()
+		lap_check.run(self)
+	elif "--check-forward" in OS.get_cmdline_user_args():
+		forward_check = WfForwardCheck.new()
+		forward_check.run(self)
 	elif "--check-worker" in OS.get_cmdline_user_args():
 		worker_check = WfWorkerCheck.new()
 		worker_check.run(self)
@@ -352,6 +399,13 @@ func _ready() -> void:
 		inspection_check = WfInspectionCheck.new()
 		inspection_check.name = "WfInspectionCheck"
 		get_tree().root.add_child.call_deferred(inspection_check)
+
+## The model's own name of a drawn mesh of the package.
+func source_name(mesh: Node) -> String:
+	for record in manifest["nodes"]:
+		if record["node"] == str(mesh.name).get_slice(".", 0):
+			return record["source_name"]
+	return str(mesh.name)
 
 # ---- package ---------------------------------------------------------------------------------------------------------------------------------
 
@@ -421,7 +475,15 @@ func _circ_doors(by_name: Dictionary) -> void:
 			circ_doors[d["id"]] = {"node": node, "rest": node.position if node != null else Vector3.ZERO, "travel": float(d["travel_m"]),
 				"value": 0.0, "target": 0.0, "collider": null, "rec": d, "ring": k}
 
-## A sign over each circulation door, on both faces, naming the compartments it joins (the face's own side first). Carried by the ring.
+const SIGN_FONT_PX := 48
+const SIGN_LETTER_M := 0.0016
+const SIGN_WIDEST_M := 0.74
+const SIGN_PLATE := Color(0.045, 0.055, 0.07)
+const SIGN_LINE := Color(1.0, 0.62, 0.16)
+const SIGN_TEXT := Color(0.96, 0.97, 0.98)
+
+## A sign plate over each circulation door, on both faces, naming the room the door leads to. Carried by the ring. The trainings' texts
+## speak of the compartments by their code, so there the plates show the codes.
 func _door_signs() -> void:
 	for id in circ_doors:
 		var rec: Dictionary = circ_doors[id]["rec"]
@@ -431,18 +493,101 @@ func _door_signs() -> void:
 		var n := WfLine.g(rec["axes"][2]).normalized()
 		var top := c + up * (float(rec["half_m"][1]) + 0.14)
 		var pair: Array = rec["between"]
-		for sgn in [1.0, -1.0]:
-			var label := Label3D.new()
-			# read from the compartment the face looks into, "here > beyond"; between is in ring order, between[0] on the -n side
-			label.text = "%s  >  %s" % ([pair[1], pair[0]] if sgn > 0.0 else [pair[0], pair[1]])
-			label.font_size = 40
-			label.pixel_size = 0.0025
-			label.modulate = Color(0.95, 0.96, 0.97)
-			label.outline_modulate = Color(0.92, 0.40, 0.08)
-			label.outline_size = 6
-			var z: Vector3 = n * sgn
-			label.transform = Transform3D(Basis(up.cross(z), up, z).orthonormalized(), top + z * 0.08 - f["rest"])
-			f["node"].add_child(label)
+		for side in 2:
+			var z: Vector3 = n if side == 0 else -n
+			var text := "%s  >  %s" % [pair[1 - side], pair[side]] if training_requested() else _beyond(id, side)
+			var plate := _sign_plate(text)
+			plate.transform = Transform3D(Basis(up.cross(z), up, z).orthonormalized(), top + z * 0.08 - f["rest"])
+			f["node"].add_child(plate)
+
+func _beyond(door_id: String, side: int) -> String:
+	var d: Dictionary = circ_doors[door_id]
+	return WfRooms.beyond(stages["circuit"]["RING_" + "AB"[int(d["ring"])]], d["rec"]["between"], side)
+
+## The room behind a door for the body standing at it.
+func _room_behind(door_id: String) -> String:
+	var rec: Dictionary = circ_doors[door_id]["rec"]
+	var from_door := actor.global_position - WfLine.g(rec["centre_m"])
+	return _beyond(door_id, 0 if from_door.dot(WfLine.g(rec["axes"][2])) > 0.0 else 1)
+
+func _sign_plate(text: String) -> Node3D:
+	var root := Node3D.new()
+	root.add_to_group("door_signs")
+	var natural_m := ThemeDB.fallback_font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, SIGN_FONT_PX).x * SIGN_LETTER_M
+	var fit := minf(1.0, (SIGN_WIDEST_M - 0.08) / maxf(natural_m, 0.01))
+	var width := natural_m * fit + 0.08
+	for part in [[Vector3(width, 0.13, 0.012), Vector3.ZERO, SIGN_PLATE], [Vector3(width, 0.01, 0.014), Vector3(0, -0.06, 0), SIGN_LINE]]:
+		var mi := MeshInstance3D.new()
+		var box := BoxMesh.new()
+		box.size = part[0]
+		mi.mesh = box
+		mi.position = part[1]
+		mi.material_override = _sign_material(part[2])
+		root.add_child(mi)
+	var label := Label3D.new()
+	label.text = text
+	label.font_size = SIGN_FONT_PX
+	label.pixel_size = SIGN_LETTER_M * fit
+	label.outline_size = 0
+	label.modulate = SIGN_TEXT
+	label.position = Vector3(0, 0.006, 0.009)
+	root.add_child(label)
+	return root
+
+var _sign_materials := {}
+func _sign_material(c: Color) -> StandardMaterial3D:
+	if not _sign_materials.has(c):
+		var m := StandardMaterial3D.new()
+		m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		m.albedo_color = c
+		_sign_materials[c] = m
+	return _sign_materials[c]
+
+const BAND_COLORS := [Color(0.05, 0.50, 1.0), Color(0.50, 0.22, 1.0)]
+
+func _outward_at(opening: Dictionary) -> Vector3:
+	var th := deg_to_rad(float(opening["theta_deg"]))
+	return Vector3(0, sin(th), -cos(th))
+
+func _ring_opening(k: int) -> Dictionary:
+	for o in stages["trunk"]["openings"]:
+		if str(o["name"]) == "Crew_Port_%d_%d" % [k + 1, _sector(k)]:
+			return o
+	return {}
+
+## The middle of ring k's opening in the trunk wall.
+func opening_point(k: int) -> Vector3:
+	var o := _ring_opening(k)
+	return Vector3(float(o["x_m"]), 0, 0) + _outward_at(o) * float(stages["trunk"]["clear_radius_m"])
+
+## Each ring's opening in the trunk wears a band and a name in that ring's colour, the same as on the ship map.
+func _opening_bands() -> void:
+	var wall_m := float(stages["trunk"]["clear_radius_m"]) - 0.015
+	for k in 2:
+		var o := _ring_opening(k)
+		var centre := Vector3(float(o["x_m"]), 0, 0)
+		var outward := _outward_at(o)
+		var across := Vector3.RIGHT.cross(outward)
+		var r := minf(float(o["radius_m"]), wall_m * 0.98)
+		var rim := []
+		for i in 48:
+			var a := TAU * i / 48.0
+			var side_m := r * sin(a)
+			rim.append(centre + Vector3.RIGHT * r * cos(a) + across * side_m + outward * sqrt(wall_m * wall_m - side_m * side_m))
+		var band := MeshInstance3D.new()
+		band.name = "Opening_Band_" + "AB"[k]
+		band.mesh = WfShipMap.tube_mesh(rim, 0.032, true)
+		band.material_override = _sign_material(BAND_COLORS[k])
+		world.add_child(band)
+		var tag := Label3D.new()
+		tag.text = "Ring %s" % "AB"[k]
+		tag.font_size = 48
+		tag.pixel_size = 0.0022
+		tag.outline_size = 12
+		tag.modulate = WfShipMap.RING_COLORS[k]
+		tag.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		tag.position = centre + outward * wall_m * 0.8
+		world.add_child(tag)
 
 func _apply_mechanisms() -> void:
 	for id in frames:
@@ -622,6 +767,11 @@ func _character() -> void:
 	if char_rig.ok and not char_rig.enable_gait():                # LOCO-003: idle / walk / run as one speed-indexed, phase-synced blend
 		push_warning("LOCO-003: no gait tree (idle, walk or run clip missing): clips crossfade by speed")
 	loco = WfLocomotion.new(actor, char_rig, loco_params)
+	if char_rig.ok:
+		WfSeeThrough.fade_figure_near_camera(char_rig)
+		for skeleton: Skeleton3D in char_rig.find_children("*", "Skeleton3D", true, false):
+			arm_clearance = WfArmClearance.new()
+			skeleton.add_child(arm_clearance)
 
 ## LOCO-001 development start: the trainee stands on ring A's deck at the foot of its crew-tube ladder (the landing in the landing sector),
 ## Wayfarer undocked in COAST with both rings at 4 rpm, ring A's transfer drum synchronized and open to its tube, as the full excursion
@@ -667,7 +817,6 @@ func _ring_start() -> void:
 	_closure_colliders()
 	_apply_mechanisms()
 	_log("ring_start", {"pos": _vec(actor.global_position)})
-	say("Ring A, Wayfarer in COAST: the rings turn at 4 rpm and the deck presses up at about 0.50 g. Walk, run, jump. The ladder (%s) leads to the full excursion." % key("exc.use"))
 
 ## WF-7 (#91): in the stationary trunk with Wayfarer in COAST, held on the rail: at the EVA airlock's node (back in from the inspection)
 ## or at the work station (the inspection check). The rings' phase follows the session clock, as on the ring start.
@@ -767,6 +916,8 @@ func enter_line(id: String, s0: float, snap := true) -> void:
 	move = "LINE"
 	ls = clampf(s0, 0.0, line.length())
 	lv = 0.0
+	forward_held = 0.0
+	_climb_from = ""
 	coasting = false
 	var at := line.at(ls)
 	if snap:
@@ -776,6 +927,7 @@ func enter_line(id: String, s0: float, snap := true) -> void:
 	actor.walk_dir = Vector3.ZERO
 	actor.on_ladder(Vector3.ZERO)
 	actor.ladder_up = at[1]
+	_clear_of_ladder = false
 	_set_body_height(id)
 	_field_for_line()
 	_log("line", {"line": id, "s": snappedf(ls, 0.001)})
@@ -785,9 +937,28 @@ func _set_body_height(id: String) -> void:
 	var h: float = actor.profile["height_m"]
 	if id == "ACCESS_B" and stages["access_b"].get("tucked", false) and ls < float(lines[id].marks["run"]) - 1e-6:
 		h = float(stages["access_b"]["body_height_m"])
+	var r: float = WALK_RADIUS_M if _clear_of_ladder else float(actor.profile["radius_m"])
 	for ch in actor.get_children():
-		if ch is CollisionShape3D and ch.shape is CapsuleShape3D and absf((ch.shape as CapsuleShape3D).height - h) > 1e-6:
-			(ch.shape as CapsuleShape3D).height = h
+		if ch is CollisionShape3D and ch.shape is CapsuleShape3D:
+			var capsule := ch.shape as CapsuleShape3D
+			if absf(capsule.height - h) > 1e-6:
+				capsule.height = h
+			if absf(capsule.radius - r) > 1e-6:
+				capsule.radius = r
+	actor.collision_mask = (LAYER | OBSTACLE_LAYER) if _clear_of_ladder else LAYER
+
+## Off the ladder's foot the body stands among the rungs: it takes its walking width, and the fittings become solid, once it has stepped clear.
+func _step_clear_of_ladder() -> void:
+	var q := PhysicsShapeQueryParameters3D.new()
+	var wide := CapsuleShape3D.new()
+	wide.radius = WALK_RADIUS_M
+	wide.height = float(actor.profile["height_m"])
+	q.shape = wide
+	q.transform = Transform3D(actor.global_transform.basis, actor.global_position)
+	q.collision_mask = OBSTACLE_LAYER
+	if get_world_3d().direct_space_state.intersect_shape(q, 1).is_empty():
+		_clear_of_ladder = true
+		_set_body_height("")
 
 func tucked() -> bool:
 	for ch in actor.get_children():
@@ -797,6 +968,7 @@ func tucked() -> bool:
 
 func enter_walk(zone: String) -> void:
 	move = "WALK"
+	_clear_of_ladder = false
 	walk_zone = zone
 	actor.off_ladder()
 	_set_body_height("")
@@ -840,6 +1012,7 @@ func _unhandled_input(e: InputEvent) -> void:
 	if e is InputEventMouseMotion and (Input.mouse_mode == Input.MOUSE_MODE_CAPTURED or e.button_mask & MOUSE_BUTTON_MASK_RIGHT):
 		yaw -= e.relative.x * LOOK_SENS
 		pitch = clampf(pitch - e.relative.y * LOOK_SENS, -1.45, 1.45)
+		_look_rest_s = 0.0
 		return
 	if e.is_action_pressed("ui.cancel") and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -855,6 +1028,8 @@ func _unhandled_input(e: InputEvent) -> void:
 		"exc.jump":
 			if move == "WALK":
 				jump_queued = true
+			elif can_skip_climb():
+				skip_climb()
 			else:
 				float_push()
 		"exc.reset": training_reset()
@@ -878,7 +1053,7 @@ func _unhandled_input(e: InputEvent) -> void:
 				if map_hidden_by_page:
 					map_hidden_by_page = false              # Map pressed while a page set it aside: the player keeps it hidden
 				else:
-					ring_map.visible = not ring_map.visible
+					_cycle_map()
 		_: return
 	get_viewport().set_input_as_handled()
 
@@ -888,6 +1063,14 @@ func _toggle_ship_map() -> void:
 	else:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		ship_map.open()
+
+## Map on the shift and the excursion: the ring map, then the step list with it, then neither. A phone and the trainings have no folded list.
+func _cycle_map() -> void:
+	if ring_map.visible and not steps_open and not _training() and not WfInput.compact():
+		steps_open = true
+		return
+	steps_open = false
+	ring_map.visible = not ring_map.visible
 
 func _hold_body_for_map() -> void:
 	var open := ship_map != null and ship_map.visible
@@ -1087,34 +1270,62 @@ func _step_closures(dt: float) -> void:
 	_closure_colliders()
 	_apply_mechanisms()
 
-## The line command: W/S toward the view along the line (the hands pull the body the way it looks), or the check's command.
+## The way along s that a fresh press of Forward moves the body now: on a ladder the way the climb began, elsewhere
+## toward the tour's next checkpoint, without one the way the view looks. 0 at a checkpoint that is itself on this line.
+func forward_sign() -> float:
+	if on_ladder() and (_climb_from == "deck" or ls >= line.length() - 0.02):
+		return -1.0
+	if on_ladder() and _climb_from == "top":
+		return 1.0
+	var route := _route_sign()
+	if route != 0.0:
+		return route
+	var view_along := line.tangent(ls).dot(-look_basis().z)
+	if on_ladder():
+		return 1.0 if view_along > LADDER_LOOK_DOWN else -1.0
+	return -1.0 if view_along < 0.0 else 1.0
+
+func _route_sign() -> float:
+	if tour == null or tour.complete():
+		return 0.0
+	var next: Dictionary = tour.checkpoints[tour.suggested]
+	var goal: String = tour._goal_zone(next)
+	if goal == "SHIP" and tour.current_zone() == "SHIP":
+		next = tour.checkpoints[tour._first_open_from(tour.suggested + 1)]
+		goal = tour._goal_zone(next)
+	var goal_ring := WfFrames.ring_index("RING_" + goal.right(1))
+	if line.zone != "SHIP":
+		if goal == "ACCESS_" + line.zone.right(1):
+			return signf(float(line.marks["hold"]) - ls)
+		return 1.0 if goal == line.zone else -1.0
+	if goal == "SHIP":
+		return 0.0
+	if goal_ring == 0:
+		return 1.0
+	return signf(float(line.marks["RING_B"]) - ls)
+
+func _forward_enters_ring_b() -> bool:
+	if tour == null or tour.complete() or line.id != "BOARD" or absf(ls - float(line.marks["RING_B"])) > 1e-3:
+		return false
+	return str(tour._goal_zone(tour.checkpoints[tour.suggested])).ends_with("_B")
+
+## The line command: W/S along the line (the hands pull the body), or the check's command. The way is decided once when the key goes down
+## and again only where the body changes lines, so a bend can never turn the body round under a held key.
 func _line_cmd() -> float:
 	if branch_to >= 0.0:
 		return signf(branch_to - ls)
 	if cmd_override != INF:
 		return cmd_override
 	var fwd := WfInput.strength("player.move_forward") - WfInput.strength("player.move_back")
-	if absf(fwd) < 1e-6:
+	if absf(fwd) < 1e-6 or _skipping:
+		forward_held = 0.0
 		return 0.0
-	var t := line.tangent(ls)
-	# LOCO-003: on the ladder (the crew tube's radial run down to the landing well) forward climbs and back descends unless the view looks
-	# clearly down the tube; the choice holds while the body moves. An access line runs from the spine (s = 0) down to the deck, so
-	# climbing is toward smaller s. The old rule (the sign of the view along the line) sent W down whenever the view was level or a
-	# little lowered, as it is at the ladder foot, so the trainee stepped straight back onto the deck instead of climbing.
-	if line.zone != "SHIP" and absf(lv) > 1e-9 and ladder_dir != 0.0:
-		return fwd * ladder_dir                          # still moving on from the ladder (into the tube elbows too): no reversal
-	if on_ladder():
-		if absf(lv) > 1e-9:
-			ladder_dir = signf(lv) * signf(fwd)          # arriving on the ladder already moving: keep going the same way
-		else:
-			ladder_dir = 1.0 if t.dot(-look_basis().z) > LADDER_LOOK_DOWN else -1.0
-		return fwd * ladder_dir
-	ladder_dir = 0.0
-	var lk := -look_basis().z
-	var sgn := signf(t.dot(lk))
-	if sgn == 0.0:
-		sgn = 1.0
-	return fwd * sgn
+	if forward_held == 0.0:
+		if fwd > 0.0 and _forward_enters_ring_b():
+			branch_to = float(line.marks["RING_B"])
+			return 0.0
+		forward_held = forward_sign()
+	return fwd * forward_held
 
 ## The furthest s the closures allow from here (a shut gate stops the body before it; an access line's hold pose is a stop both ways).
 func _limits() -> Array:
@@ -1145,11 +1356,12 @@ func _limits() -> Array:
 			hi = minf(hi, hold)             # the restraint pose is a stop on the way in: the hands hold there for the drum's cycle
 		elif ls > hold + 1e-9:
 			lo = maxf(lo, hold)             # and on the way out
-	if branch_to >= 0.0:
-		if ls <= branch_to + 1e-9:
-			hi = minf(hi, branch_to)
-		else:
-			lo = maxf(lo, branch_to)
+	var stop_at := branch_to if branch_to >= 0.0 else opening_stop
+	if stop_at >= 0.0:
+		if ls <= stop_at + 1e-9:
+			hi = minf(hi, stop_at)
+		if ls > stop_at + 1e-9 or (ls >= stop_at - 1e-9 and branch_to < 0.0):
+			lo = maxf(lo, stop_at)
 	# a stop is only possible where a grip is in reach: before a coast, not in it
 	for c in line.coasts:
 		if ls <= float(c[0]) + 1e-9 and hi > float(c[0]) and hi < float(c[1]):
@@ -1172,7 +1384,10 @@ func _step_line(dt: float) -> void:
 	_field_for_line()
 	_lv_before = lv
 	var pace: float = stages["tube"]["review_speed_m_s"]
+	if on_ladder():
+		pace *= 1.0 + CLIMB_HASTE * weightlessness()
 	var cmd := _line_cmd()
+	pace = minf(pace, _catch_at_ring_b(cmd, pace))
 	var lim := _limits()
 	var lo: float = lim[0]
 	var hi: float = lim[1]
@@ -1213,9 +1428,81 @@ func _step_line(dt: float) -> void:
 	else:
 		actor.ladder_v = v + (((there[0] as Vector3) - (actor.global_position + v * dt)) / dt * 0.1).limit_length(pace)
 	actor.ladder_up = there[1]
+	_note_climb(ls, next)
 	ls = next
 	_set_body_height(line.id)
 	_line_transitions(cmd)
+
+## 0 under the ring deck's full spin load, 1 at the axis.
+func weightlessness() -> float:
+	return clampf(1.0 - actor.field_now.length() / _deck_load(), 0.0, 1.0)
+
+func _deck_load() -> float:
+	var ring: Dictionary = dyn["rings"][ring_index()]
+	var w: float = WfFrames.ring_omega(dyn, ring_index(), "COAST")[0]
+	return maxf(w * w * float(ring["floor_radius_m"]), 0.1)
+
+func _note_climb(from: float, to: float) -> void:
+	if line.zone == "SHIP":
+		return
+	var run: float = line.marks["run"]
+	var deck := line.length()
+	if from >= deck - 0.02 and to < from:
+		_climb_from = "deck"
+	elif from <= run and to > run:
+		_climb_from = "top"
+	elif (_climb_from == "deck" and to <= run and from > run) or (_climb_from == "top" and to >= deck - 0.02):
+		_climb_from = ""
+		climbed_before = true
+
+func can_skip_climb() -> bool:
+	return climbed_before and on_ladder() and not _skipping and ls > float(line.marks["run"]) + 0.5
+
+## The rest of a climb already made once, behind a short fade: to the end of the ladder that Forward leads to.
+func skip_climb() -> void:
+	if not can_skip_climb():
+		return
+	_skipping = true
+	var down := (signf(lv) if absf(lv) > 1e-6 else forward_sign()) > 0.0
+	var shade := ColorRect.new()
+	shade.color = Color(0, 0, 0, 0)
+	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
+	layer.add_child(shade)
+	var fade := create_tween()
+	fade.tween_property(shade, "color:a", 1.0, SKIP_FADE_S)
+	fade.tween_callback(_finish_skip.bind(down))
+	fade.tween_property(shade, "color:a", 0.0, SKIP_FADE_S)
+	fade.tween_callback(shade.queue_free)
+
+func _finish_skip(down: bool) -> void:
+	_skipping = false
+	var id := line.id
+	var zone := line.zone
+	enter_line(id, line.length() if down else float(line.marks["run"]))
+	PhysicsServer3D.body_set_state(actor.get_rid(), PhysicsServer3D.BODY_STATE_TRANSFORM, actor.global_transform)
+	_last_pos = Vector3.ZERO
+	follow_cam.restart()
+	if down:
+		enter_walk(zone)
+
+## Ring B's opening catches a visitor whom the guide leads into it: the hands slow down on the way in and stop at the opening until the
+## key is let go, so holding Forward does not carry the body past it. Returns the pace allowed here.
+func _catch_at_ring_b(cmd: float, pace: float) -> float:
+	opening_stop = -1.0
+	if cmd_override != INF or branch_to >= 0.0 or line.id != "BOARD" or tour == null or not tour.wants_ring(1):
+		return pace
+	var opening := float(line.marks["RING_B"])
+	var gap := absf(ls - opening)
+	if gap > BRANCH_REACH_S:
+		opening_passed = false
+		return pace
+	if gap < 1e-3 and absf(cmd) < 1e-6:
+		opening_passed = true
+	if opening_passed:
+		return pace
+	opening_stop = opening
+	return OPENING_PACE_M_S
 
 ## The line graph: the boarding line runs on into ring A's access at its aft end; an access line runs back into the boarding line at its start
 ## (its junction) and onto the deck at its end.
@@ -1251,6 +1538,8 @@ func _line_transitions(cmd: float) -> void:
 			enter_walk(line.zone)
 
 func _step_walk(dt: float) -> void:
+	if not _clear_of_ladder:
+		_step_clear_of_ladder()
 	var b := ref_basis() * Basis.from_euler(Vector3(0, yaw, 0))
 	var d := Vector3.ZERO
 	var back_only := false
@@ -1282,7 +1571,8 @@ func _step_walk(dt: float) -> void:
 	if not rec["circuit"] and rec["bins"].count(1) == BINS:
 		rec["circuit"] = true
 		_log("circuit", {"ring": walk_zone})
-		say("Full circuit of %s walked. Return to the landing well and climb back to the trunk." % ("Ring A" if k == 0 else "Ring B"))
+		if tour == null:
+			say("[x] Once round ring %s. Walk back to the ladder and climb to the trunk." % "AB"[k])
 
 # ---- actions --------------------------------------------------------------------------------------------------------------------------------
 
@@ -1304,14 +1594,14 @@ func use() -> String:
 		var h := _hatch_in_reach()
 		if h != "":
 			return _toggle_hatch(h)
-		if line.id == "BOARD" and absf(ls - float(line.marks["RING_B"])) < BRANCH_REACH_S and absf(lv) < 1e-9:
+		if ring_b_in_reach():
 			branch_to = float(line.marks["RING_B"])     # the hands carry the body to the opening (_step_line), then it turns in
 			return "branch RING_B"
 		if line.zone != "SHIP" and ls < float(line.marks["port"]) + 1e-6:
 			var k := WfFrames.ring_index(line.zone)
 			if float(line.marks["port"]) - ls < USE_REACH_S:
 				return _open_port_gate(k)
-		say("Nothing in reach to operate here.")
+		say(_nothing_here())
 		return ""
 	if deadship != null:
 		var dr := deadship.use()
@@ -1335,7 +1625,7 @@ func use() -> String:
 		return "ladder"
 	if w != "":
 		return _toggle_door(w)
-	say("Nothing in reach to operate here.")
+	say(_nothing_here())
 	return ""
 
 func _hatch_in_reach() -> String:
@@ -1659,22 +1949,29 @@ func _process(dt: float) -> void:
 	var lk := WfInput.take_look()
 	yaw -= lk.x
 	pitch = clampf(pitch - lk.y, -1.45, 1.45)
+	_look_rest_s = 0.0 if lk.length() > 1e-6 else _look_rest_s + dt
+	_keep_view_through_a_turn_of_the_body()
+	_turn_view_along_the_path(dt)
 	var look := look_basis()
 	var up: Vector3 = loco.deck_up() if move == "WALK" else (line.at(ls)[1] as Vector3)
 	_body_visual(up)
+	_lean_clear_of_walls(up, dt)
 	var eye := actor.global_position + up * (EYE_UP if not tucked() else 0.2)
 	var local := Transform3D(look, eye)
 	if view_out:
-		var follow := _follow_camera(look, up, dt)
-		if not cam_close:
-			local = follow
-	body_vis.visible = view_out and not cam_close
+		local = _follow_camera(look, up, dt)
+	else:
+		follow_cam.restart()
+	body_vis.visible = view_out
+	_see_the_figure(local, up, dt)
 	if not rc.is_empty():
 		var ce := Vector3(rc["eye"][0], rc["eye"][2], -rc["eye"][1])
 		var ct := Vector3(rc["target"][0], rc["target"][2], -rc["target"][1])
 		local = Transform3D(Basis.looking_at(ct - ce, Vector3.UP), ce)
 		body_vis.visible = false
 	camera.transform = local
+	camera.fov = field_of_view_now + (WfFollowCamera.ROOM_VIEW_WIDER_DEG * follow_cam.wide if view_out else 0.0)
+	_show_gravity_dial()
 	refusal_t = maxf(refusal_t - dt, 0.0)
 	_update_lamps()
 	_update_hud()
@@ -1682,7 +1979,10 @@ func _process(dt: float) -> void:
 ## LOCO-001: the trainee model under the capsule, facing its heading on a deck; on a line it hangs along the line's up, facing along it,
 ## in the climbing clip on a ladder run and the floating posture elsewhere.
 func _body_visual(up: Vector3) -> void:
+	if char_rig != null and char_rig.ok:
+		char_rig.look_toward(view_root.get_parent().global_basis * -look_basis().z)
 	if move == "WALK":
+		loco.ground = body_vis.get_parent()
 		loco.animate(get_process_delta_time())
 		body_vis.transform = loco.model_transform()
 		return
@@ -1690,21 +1990,25 @@ func _body_visual(up: Vector3) -> void:
 		var bb := actor.global_transform.basis.orthonormalized()
 		body_vis.transform = Transform3D(bb, actor.global_position - bb.y * float(actor.profile["height_m"]) * 0.5)
 		if char_rig != null and char_rig.ok:
-			char_rig.play("fall", 0.5, 0.4)
+			char_rig.weightless("glide" if actor.grip == null and actor.linear_velocity.length() > 0.05 else "drift", 0.0, get_process_delta_time())
 		return
-	var t := line.tangent(ls)
-	var fwd := t - up * t.dot(up)
-	if fwd.length() < 0.1:
-		fwd = WfLocomotion._any_perp(up)
-	fwd = fwd.normalized()
+	var tube: Dictionary = stages.get("tube_b" if line.id == "ACCESS_B" else "tube", {})
+	var fwd := _facing_on_line(up)
 	var x := up.cross(fwd).normalized()
-	body_vis.transform = Transform3D(Basis(x, up, fwd), actor.global_position - up * float(actor.profile["height_m"]) * 0.5)
+	var afloat := weightlessness() if on_ladder() else 0.0
+	var swing := sin(ls * 1.7) * CLIMB_DRIFT_M * afloat
+	var sway := Basis(fwd, swing * 1.5) * Basis(x, -absf(swing))
+	body_vis.transform = Transform3D(sway * Basis(x, up, fwd),
+		actor.global_position - up * float(actor.profile["height_m"]) * 0.5 + x * swing)
 	if char_rig != null and char_rig.ok:
 		var ph := str(line.phase[clampi(line.s.bsearch(ls), 0, line.phase.size() - 1)])
 		if ph == "run" or ph == "ladder":
-			char_rig.play("climb", maxf(0.05, absf(lv)) / maxf(char_rig.clip_speed.get("climb", 0.5), 0.05), 0.3)
+			var rung: Vector3 = WfLine.g(tube["rungs"][-1]["rail_start"]) if tube.has("rungs") else Vector3.ZERO
+			char_rig.weightless("climb", up.dot(body_vis.position - rung), get_process_delta_time())
 		else:
-			char_rig.play("fall", 0.5, 0.4)
+			var along := line.tangent(ls).dot(up)
+			var state := "tuck" if tucked() else ("glide" if coasting else ("pull" if absf(lv) > 0.02 and absf(along) > 0.5 else "drift"))
+			char_rig.weightless(state, ls * signf(along), get_process_delta_time())
 
 const PHONE_UPRIGHT_ACROSS_DEG := 48.0
 
@@ -1715,46 +2019,157 @@ func _upright() -> bool:
 func _fit_field_of_view() -> void:
 	var sz := get_viewport().get_visible_rect().size
 	var up_down := rad_to_deg(2.0 * atan(tan(deg_to_rad(PHONE_UPRIGHT_ACROSS_DEG) * 0.5) * sz.y / maxf(sz.x, 1.0)))
-	camera.fov = clampf(up_down, field_of_view_deg, 95.0) if _upright() else field_of_view_deg
+	field_of_view_now = clampf(up_down, field_of_view_deg, 95.0) if _upright() else field_of_view_deg
+	camera.fov = field_of_view_now
 
-## Third person: behind and above the body along the view, kept on the ring's local up; pulled in where the colliders would put the camera
-## inside a wall, deck or overhead (a ray from the follow point, the same colliders the body walks on).
+## Which way the body on a line faces: the rungs in a crew tube, else along its travel.
+func _facing_on_line(up: Vector3) -> Vector3:
+	var fwd := line.tangent(ls)
+	if line.zone != "SHIP" and ls > float(line.marks["hold"]):
+		fwd = _toward_ladder()
+	fwd -= up * fwd.dot(up)
+	return fwd.normalized() if fwd.length() > 0.1 else WfLocomotion._any_perp(up)
+
+func _toward_ladder() -> Vector3:
+	return WfLine.g(stages["tube" if line.zone == "RING_A" else "tube_b"]["toward_ladder"])
+
+func _look_along(direction: Vector3) -> Vector2:
+	var d := (ref_basis().inverse() * direction).normalized()
+	return Vector2(atan2(-d.x, -d.z), asin(clampf(d.y, -1.0, 1.0)))
+
+## The view keeps its direction in space where the body's own up swings through the reference axis (the drum, the tube's elbows).
+func _keep_view_through_a_turn_of_the_body() -> void:
+	var basis_now := ref_basis()
+	if _view_kept and move == "LINE" and basis_now.get_rotation_quaternion().angle_to(_view_basis.get_rotation_quaternion()) > 0.25:
+		var was := _view_basis * Basis.from_euler(Vector3(pitch, yaw, 0))
+		var view := _look_along(-was.z)
+		yaw = view.x
+		pitch = view.y
+	_view_basis = basis_now
+	_view_kept = true
+
+func _turn_view_along_the_path(dt: float) -> void:
+	if move != "LINE" or absf(lv) < 1e-6 or _look_rest_s < LOOK_REST_S or cmd_override != INF:
+		return
+	var way := signf(lv)
+	var ahead := line.at(clampf(ls + way * PATH_VIEW_AHEAD_M, 0.0, line.length()))[0] as Vector3
+	var travel := ahead - (line.at(ls)[0] as Vector3)
+	if travel.length() < 0.02:
+		travel = line.tangent(ls) * way
+	var view := _look_along(travel)
+	if on_ladder():
+		view = Vector2(_look_along(_toward_ladder()).x, -way * LADDER_VIEW_PITCH)
+	var ease_view := 1.0 - exp(-dt * 3.0)
+	if absf(view.y) < 1.3:
+		yaw = lerp_angle(yaw, view.x, ease_view)
+	pitch = lerpf(pitch, clampf(view.y, -1.2, 1.2), ease_view)
+
 func _follow_camera(look: Basis, up: Vector3, dt: float) -> Transform3D:
-	var tgt := actor.global_position + up * float(loco_params.get("camera_height_m", 0.55))
-	if cam_target == Vector3.INF or cam_target.distance_to(tgt) > 3.0:
-		cam_target = tgt
-	cam_target = cam_target.lerp(tgt, 1.0 - exp(-dt * 14.0))
-	var dist := float(loco_params.get("camera_distance_m", 2.4))
-	cam_clipped = 0.0
-	cam_close = false
-	# behind the view along it; where the overhead stops that (a 2.1 m corridor), the same bearing level with the follow point
-	var flat := look.z - up * look.z.dot(up)
-	var tries: Array = [look.z * dist + up * 0.15]
-	if flat.length() > 0.2:
-		tries.append(flat.normalized() * dist)
-	var best := Vector3.INF
-	var best_d := -1.0
-	for off in tries:
-		var want: Vector3 = cam_target + off
-		var q := PhysicsRayQueryParameters3D.create(cam_target, want, LAYER)
-		q.exclude = [actor.get_rid()]
-		var hit := get_world_3d().direct_space_state.intersect_ray(q)
-		var got := dist if hit.is_empty() else cam_target.distance_to(hit["position"]) - 0.18
-		if got > best_d:
-			best_d = got
-			best = cam_target + (off as Vector3).normalized() * minf(got, (off as Vector3).length())
-		if got >= dist - 0.01:
-			break
-	cam_clipped = maxf(0.0, dist - best_d)
-	if best_d < 0.6:
-		cam_close = true                       # no room behind the body: look from its eyes this frame instead of from inside its head
-		return Transform3D()
-	return Transform3D(Basis.looking_at(cam_target - best, up), best)
+	var room := _room_here()
+	if room != _room:
+		_room = room
+		if room != "":
+			follow_cam.open_room()
+	var at := actor.global_position + up * float(loco_params.get("camera_height_m", 0.55))
+	return follow_cam.follow(get_world_3d().direct_space_state, actor.get_rid(), at, look, up,
+		float(loco_params.get("camera_distance_m", 2.4)), dt)
+
+func _see_the_figure(eye: Transform3D, up: Vector3, dt: float) -> void:
+	if fittings == null:
+		fittings = WfNearbyFittings.new(self)
+		see_through = WfSeeThrough.new(fittings)
+	var shown := []
+	if view_out:
+		for height_m: float in [0.0, 0.6, -0.5]:
+			shown.append(view_root.global_transform * (actor.global_position + up * height_m))
+	see_through.step(view_root.get_parent(), view_root.global_transform * eye.origin, shown, dt)
+	_make_room_for_the_arms()
+
+## The figure leans into its turns and stops: beside a wall or a shelf only as far as its shoulders have room.
+func _lean_clear_of_walls(up: Vector3, dt: float) -> void:
+	if move != "WALK":
+		return
+	var leaning := body_vis.transform.basis.y
+	var angle := leaning.angle_to(up)
+	if angle < 0.01:
+		_lean_allowed = LEAN_FREE
+		return
+	var toward := (leaning - up * leaning.dot(up)).normalized()
+	var sole := body_vis.transform.origin
+	var across := up.cross(toward)
+	var room := INF
+	for across_m: float in ARM_PROBE_ACROSS_M:
+		var from := sole + up * SHOULDER_HEIGHT_M + across * across_m
+		var q := PhysicsRayQueryParameters3D.create(from, from + toward * ARM_REACH_M, LAYER | OBSTACLE_LAYER, [actor.get_rid()])
+		var met := get_world_3d().direct_space_state.intersect_ray(q)
+		if not met.is_empty():
+			room = minf(room, toward.dot((met["position"] as Vector3) - from))
+	var allowed := clampf((room - SHOULDER_HALF_WIDTH_M) / SHOULDER_HEIGHT_M, 0.0, LEAN_FREE)
+	_lean_allowed = minf(allowed, move_toward(_lean_allowed, allowed, dt * LEAN_RETURN_RAD_S))
+	if angle > _lean_allowed:
+		body_vis.transform.basis = Basis(up.cross(leaning).normalized(), _lean_allowed - angle) * body_vis.transform.basis
+
+func _make_room_for_the_arms() -> void:
+	if arm_clearance == null:
+		return
+	var left := body_vis.transform.basis.x
+	var ahead := body_vis.transform.basis.z
+	arm_clearance.room_m = [_free_width(left, ahead), _free_width(-left, ahead)]
+	arm_clearance.room_ahead_m = _free_width(ahead, left)
+
+## The free width from the (leaning) figure's middle toward a side, between hand and elbow height; INF beyond the arms' reach.
+func _free_width(toward: Vector3, across: Vector3) -> float:
+	var room := INF
+	if move != "WALK":
+		return room
+	for height_m: float in ARM_PROBE_HEIGHTS_M:
+		var from := body_vis.transform * Vector3(0.0, height_m, 0.0)
+		for across_m: float in ARM_PROBE_ACROSS_M:
+			var q := PhysicsRayQueryParameters3D.create(from, from + toward * ARM_REACH_M + across * across_m, LAYER | OBSTACLE_LAYER, [actor.get_rid()])
+			var met := get_world_3d().direct_space_state.intersect_ray(q)
+			if not met.is_empty():
+				room = minf(room, toward.dot((met["position"] as Vector3) - from))
+	return room
+
+## The sector the walking body stands in ("A1" .. "B3"), "" in a corridor or off the decks.
+func _room_here() -> String:
+	if move != "WALK":
+		return ""
+	var c: Dictionary = stages["circuit"][walk_zone]
+	var p := actor.global_position
+	var t := atan2(p.y, -p.z) - float(c["phase_rad"])
+	for q in c["segments"]:
+		var mid := (float(q["t_rad"][0]) + float(q["t_rad"][1])) * 0.5
+		if absf(angle_difference(t, mid)) <= (float(q["t_rad"][1]) - float(q["t_rad"][0])) * 0.5:
+			return ""
+	for q in c["compartments"]:
+		if q["kind"] == "sector":
+			var sector_t := TAU / 3.0 * (int(str(q["id"]).right(1)) - 1)
+			if absf(angle_difference(t, sector_t)) < PI / 3.0:
+				return q["id"]
+	return ""
+
+func _show_gravity_dial() -> void:
+	if gravity_dial == null:
+		gravity_dial = WfGravityDial.new()
+		gravity_dial.skip_pressed.connect(skip_climb)
+		layer.add_child(gravity_dial)
+	gravity_dial.visible = move == "LINE" and line.zone != "SHIP" and ls >= float(line.marks["port"]) and _page() == null
+	if not gravity_dial.visible:
+		return
+	gravity_dial.size = Vector2(150, 160)
+	var under_the_buttons := ring_map.position + Vector2(ring_map.size.x - gravity_dial.size.x, ring_map.size.y + SET_VIEW_BUTTON_ROW_PX)
+	var fits_below := under_the_buttons.y + gravity_dial.size.y < get_viewport().get_visible_rect().size.y * 0.6
+	gravity_dial.position = under_the_buttons if fits_below else ring_map.position + Vector2(-gravity_dial.size.x - 10.0, GOAL_LINE_ROW_PX)
+	gravity_dial.show_field(actor.field_now.length() / 9.80665, _deck_load() / 9.80665,
+		"%s skip the climb" % key("exc.jump") if can_skip_climb() else "")
 
 # ---- record ----------------------------------------------------------------------------------------------------------------------------------
 
 var _last_pos := Vector3.ZERO
 var max_jump := 0.0
+var opening_stop := -1.0          # s of ring B's opening while it catches the body (_catch_at_ring_b)
+var opening_passed := false       # the visitor let go at the opening: the next press may go on past it
 var branch_to := -1.0             # s of the ring B junction while the hands carry the body to it
 var max_jump_at := ""
 func _record() -> void:
@@ -1962,6 +2377,7 @@ func _build_station() -> void:
 	sign.transform = Transform3D(Basis(pe.cross(n), n, -pe).orthonormalized(), c + n * (float(node[1]) - 0.4) + pe * (nr - 0.05))
 	sign.billboard = BaseMaterial3D.BILLBOARD_DISABLED
 	station_root.add_child(sign)
+	WfStationDressing.build(self, b)
 	_build_boom(c, n)
 
 ## STN-002 (display only, not walkable): the telescoping boarding boom behind the node's far-end hatch and the station hub it hangs from. Each
@@ -2075,13 +2491,11 @@ func _label(l: Control, size: int, pos: Vector2) -> void:
 func _hud() -> void:
 	add_child(layer)
 	_label(hud_goal, 17, Vector2(18, 14))
-	hud_goal.custom_minimum_size = Vector2(560, 0)
 	_label(hud_check, 15, Vector2(18, 150))
-	hud_check.custom_minimum_size = Vector2(300, 0)
 	_label(hud_prompt, 17, Vector2(18, 640))
-	hud_prompt.custom_minimum_size = Vector2(900, 0)
-	_label(hud_status, 15, Vector2(18, 720))
-	hud_status.custom_minimum_size = Vector2(1100, 0)
+	_label(hud_status, 13, Vector2(18, 720))
+	hud_status.autowrap_mode = TextServer.AUTOWRAP_OFF
+	hud_status.modulate = Color(1, 1, 1, 0.75)
 	ring_map = WfExcursionMap.new()
 	ring_map.host = self
 	ring_map.position = Vector2(1280 - 250, 12)
@@ -2093,20 +2507,19 @@ func _hud() -> void:
 func _layout() -> void:
 	var sz := get_viewport().get_visible_rect().size
 	_fit_field_of_view()
+	for l in [hud_goal, hud_prompt, hud_check]:
+		l.set_meta("shown", "")
 	if WfInput.compact():
 		# phone or tablet (MOB-001): the goal and prompt under the page's Exit row on the left, the map under the touch utility row on
 		# the right; the stick and the action buttons keep the lower corners; the checklist and status line give way (the map shows %)
 		var narrow: bool = WfInput.touch != null and WfInput.touch.narrow()
 		var w := sz.x - 150.0 - 36.0 if narrow else minf(sz.x * 0.5, 420.0)
+		hud_width = {hud_goal: w, hud_prompt: w, hud_check: w}
 		var text_y: float = WfInput.touch.text_top() if WfInput.touch != null else 66.0
 		hud_goal.add_theme_font_size_override("normal_font_size", 14)
 		hud_goal.position = Vector2(12, text_y)
-		hud_goal.custom_minimum_size.x = w
-		hud_goal.size.x = w
 		hud_prompt.add_theme_font_size_override("normal_font_size", 14)
-		hud_prompt.position = Vector2(12, text_y + hud_goal.get_combined_minimum_size().y + 6)
-		hud_prompt.custom_minimum_size.x = w
-		hud_prompt.size.x = w
+		hud_prompt.position.x = 12.0
 		hud_check.visible = false
 		hud_status.visible = false
 		ring_map.size = Vector2(150, 150)
@@ -2115,11 +2528,23 @@ func _layout() -> void:
 			map_y = maxf(map_y, WfInput.touch.util_top(sz) + WfInput.touch.TARGET + 10.0)
 		ring_map.position = Vector2(sz.x - 162, map_y)
 		return
-	hud_prompt.custom_minimum_size.x = minf(900.0, sz.x - 36.0)
-	hud_status.custom_minimum_size.x = minf(560.0, sz.x * 0.45)
-	hud_status.size.x = hud_status.custom_minimum_size.x
-	hud_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	hud_width = {hud_goal: minf(760.0, sz.x - 290.0), hud_prompt: minf(900.0, sz.x - 36.0), hud_check: 420.0}
 	ring_map.position = Vector2(sz.x - 250, 12)
+
+## Text into a HUD box no wider than its words; it wraps at the box's widest (hud_width).
+func _show_text(box: RichTextLabel, plain: String) -> void:
+	box.size.y = 0.0                             # shrinks back to the text once it has wrapped
+	if box.get_meta("shown", "") == plain:
+		return
+	box.set_meta("shown", plain)
+	box.autowrap_mode = TextServer.AUTOWRAP_OFF
+	box.custom_minimum_size.x = 0.0
+	box.text = WfKeyText.rich(plain)
+	var widest: float = hud_width.get(box, 600.0)
+	if box.get_combined_minimum_size().x > widest:
+		box.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		box.custom_minimum_size.x = widest
+	box.size = Vector2(box.custom_minimum_size.x, 0.0)
 
 ## The open training page (a learning station or Deadship), or null.
 func _page() -> Control:
@@ -2171,12 +2596,11 @@ func where() -> String:
 		return "drum door / tube elbows " + "AB"[k]
 	return "crew tube " + "AB"[k]
 
-func _goal_text() -> String:
-	if tour != null and not ctl.busy():
-		return tour.goal_text(_route_goal_text())
-	return _route_goal_text()
+func _training() -> bool:
+	return equipment != null or deadship != null or shared_air != null or ship_ops != null
 
-func _route_goal_text() -> String:
+## The one goal line: where the visitor is heading. What to do for it now is _step_text().
+func _goal_text() -> String:
 	if ship_ops != null:
 		return ship_ops.goal_text()
 	if shared_air != null:
@@ -2185,57 +2609,128 @@ func _route_goal_text() -> String:
 		return deadship.goal_text()
 	if equipment != null and equipment.goal_text() != "":
 		return equipment.goal_text()
-	var w := where()
-	var mv := "%s/%s" % [key("player.move_forward"), key("player.move_back")]
-	if w == "station":
-		if ctl.mode == "DOCKED" and not ctl.busy():
-			return "STATION (microgravity, no floor: hold the rails). Float down the boarding tunnel: hold %s toward it (the view chooses the way). Open Wayfarer's outer hatch with %s." % [mv, key("exc.use")]
-		return "STATION. Wayfarer is undocked; the station hatch stays shut until it docks again."
-	if w == "airlock":
-		return "AIRLOCK. The two hatches are never open together: close the outer hatch behind you, open the inner hatch (%s), then float on into the trunk." % key("exc.use")
-	if worker != null and worker.complete() and WfInspection.selected() and WfInspection.walk_goal(self) != "" and not ctl.busy() and not w in ["station", "airlock"]:
-		return WfInspection.walk_goal(self)
-	if worker != null and not ctl.busy() and not w in ["station", "airlock"]:
-		return worker.goal_text()
 	if ctl.busy():
-		return "OPERATIONS %s -> %s: %s. Hold still on the rail (you are an occupant to be secured)." % [ctl.mode, ctl.target, ", ".join(ctl.queue)]
+		return "Undocking and spinning up the rings" if ctl.target == "COAST" else "Stopping the rings and docking"
+	if tour != null:
+		return tour.goal_text()
+	var line_out := _excursion_goal()
+	if worker != null:
+		var outside := WfInspection.walk_goal(self) if worker.complete() and WfInspection.selected() else ""
+		line_out = outside if outside != "" else worker.goal_text()
+	return line_out if WfInput.compact() else "%s   %s %s" % [line_out, key("exc.map"), "hide steps" if steps_open else "steps"]
+
+func _homeward() -> bool:
+	return progress.values().any(func(rec): return rec["back"] and not rec["returned"])
+
+func _excursion_goal() -> String:
+	var docked := ctl.mode == "DOCKED"
 	if move == "WALK":
-		var rec: Dictionary = progress[walk_zone]
 		if learning != null and learning.done.has("LS-UJ011-DEBRIEF"):     # UJ-011: checked out, the trainee leaves the way they came
-			return "DEBRIEF DONE: leave before First Ignition. Walk to the landing well, face the ladder and press %s, climb the crew tube (%s: forward climbs), cross the drum to the trunk, ask the ship to dock (%s) and float back to the station." % [key("exc.use"), mv, key("exc.ops")]
-		if rec["circuit"]:
-			return "CIRCUIT COMPLETE. Walk back to the landing well, face the ladder and press %s, then climb (%s: forward climbs)." % [key("exc.use"), mv]
-		if start_mode == "RING":
-			return "RING %s, spin gravity %.2f g. %s%s%s%s walk, hold %s to run, %s jump, mouse look, %s camera, %s training reset. Doors and the ladder up to the full excursion: %s." % [
-				walk_zone.right(1), actor.field_now.length() / 9.80665, key("player.move_forward"), key("player.move_left"), key("player.move_back"),
-				key("player.move_right"), key("exc.run"), key("exc.jump"), key("exc.view"), key("exc.reset"), key("exc.use")]
-		return "RING %s (spin gravity %.2f g). Walk the whole circumference through every sector and corridor: %d %% covered. Doors: %s." % [walk_zone.right(1),
-			actor.field_now.length() / 9.80665, int(100.0 * rec["bins"].count(1) / BINS), key("exc.use")]
-	if w == "trunk" and line.id == "BOARD":
-		if ctl.mode == "DOCKED":
-			for r in progress:
-				if progress[r]["back"] and not progress[r]["returned"]:
-					return "TRUNK. Docked again: float back through the airlock (inner, then outer hatch) and the station hatch to the boarding node."
-			return "TRUNK (Wayfarer docked, rings stopped and locked). Press %s: Wayfarer undocks and spins its rings up. Hold still on the rail." % key("exc.ops")
-		for r in progress:
-			if progress[r]["back"] and not progress[r]["returned"]:
-				return "TRUNK. To return to the station press %s: the rings spin down and lock, and Wayfarer docks." % key("exc.ops")
-		if absf(ls - float(line.marks["RING_B"])) < 0.05:
-			return "TRUNK at ring B's spine port. %s: take the ring B branch. %s on: continue aft to ring A's port." % [key("exc.use"), key("player.move_forward")]
-		return "TRUNK (rings at 4 rpm). Float aft (%s): ring B's spine port comes first (stop there and press %s), ring A's is at the aft end." % [mv, key("exc.use")]
+			return "Debrief done: go back to the station before First Ignition"
+		return "Ring %s walked: back to the trunk" % walk_zone.right(1) if progress[walk_zone]["circuit"] \
+			else "Walk once round ring %s · %d %% done" % [walk_zone.right(1), int(walked_percent(WfFrames.ring_index(walk_zone)))]
+	if line.zone != "SHIP":
+		var k := WfFrames.ring_index(line.zone)
+		return "Down to ring %s's deck" % "AB"[k] if _goes_down(k) else "Up to the trunk"
+	if _homeward():
+		return "Back to the station"
+	if where() == "station":
+		return "Float from the station into Wayfarer" if docked else "On the station: Wayfarer has undocked"
+	if where() == "airlock":
+		return "Through the airlock into Wayfarer's trunk"
+	return "Set the rings turning" if docked else "Visit a ring: float to its opening"
+
+func walked_percent(k: int) -> float:
+	return 100.0 * progress["RING_" + "AB"[k]]["bins"].count(1) / BINS
+
+## Whether the visitor on ring k's access line is heading down to its deck: where the tour leads, else until the ring has been walked round.
+func _goes_down(k: int) -> bool:
+	if tour != null and not tour.complete():
+		return tour.wants_ring(k)
+	return worker == null and not progress["RING_" + "AB"[k]]["circuit"]
+
+func _hold_key(way: float) -> String:
+	return key("player.move_forward" if forward_sign() * way > 0.0 else "player.move_back")
+
+## What to do now, in terms of what the visitor sees; it follows the state directly, so it changes the moment a step is done. It names
+## the Use key only where Use does that step here (_prompt_text then drops the plain action line).
+func _step_text() -> String:
+	if ctl.busy():
+		return "Hold still on the rail until the rings are ready."
+	if move == "WALK":
+		if _training():
+			return ""
+		if tour != null:
+			return tour.deck_step()
+		if worker != null:
+			return worker.step_text()
+		return "Walk back to the ladder." if progress[walk_zone]["circuit"] else ""
+	if worker != null and worker.step_text() != "":
+		return worker.step_text()
+	if move == "FLOAT":
+		return "Nothing slows you now: catch a rail before you drift on." if actor.grip == null else ""
+	if line.id == "BOARD":
+		return _boarding_step() if where() != "trunk" else _trunk_step()
 	var k := WfFrames.ring_index(line.zone)
-	if w == "trunk":
-		return "SPINE PORT %s. Open the gate (%s) and float into the drum: the drum is despun, the ring turns beyond it." % ["AB"[k], key("exc.use")]
-	if w.begins_with("drum "):
-		if absf(ls - float(line.marks["hold"])) < 1e-6:
-			var m: String = drum[k]["mode"]
-			if m == "DESPUN":
-				return "RESTRAINED in the transfer drum. %s: the drum shuts the port gate, synchronizes with ring %s and opens to the crew tube." % [key("exc.use"), "AB"[k]]
-			if m == "SYNCED":
-				return "RESTRAINED in the synchronized drum. %s: it shuts the tube door, despins to the spine and opens the port gate. Or go on out to the ring." % key("exc.use")
-			return "Transfer drum cycling (%s): stay restrained." % m
-		return "TRANSFER DRUM %s. Pull yourself to the restraint station (%s)%s." % ["AB"[k], mv, " - tucked: ring B's 0.9 m port" if tucked() else ""]
-	return "CREW TUBE %s. Climb the ladder rung by rung (%s: forward climbs, back climbs down). Spin gravity grows toward the ring." % ["AB"[k], mv]
+	return _access_step(k, _goes_down(k))
+
+func _boarding_step() -> String:
+	if where() == "airlock":
+		return "Only one hatch may be open at a time: close the one behind you, open the one ahead, float on."
+	if ctl.mode != "DOCKED":
+		return "The hatch opens again when Wayfarer docks."
+	return "" if _homeward() else "There is no floor here: hold %s to pull yourself along the rails to Wayfarer's hatch." % _hold_key(1.0)
+
+func _trunk_step() -> String:
+	if branch_to >= 0.0:
+		return "Into ring B's violet opening."
+	if ctl.mode == "DOCKED":
+		return "Float back through the airlock to the station: hold %s." % _hold_key(-1.0) if _homeward() \
+			else "Press %s: Wayfarer undocks and its rings start to turn." % key("exc.ops")
+	if tour == null and _homeward():
+		return "Press %s: the rings stop and Wayfarer docks." % key("exc.ops")
+	if tour != null and tour.complete():
+		return ""
+	if ring_b_in_reach() and (tour == null or tour.wants_ring(1)):
+		return "Press %s: float into ring B's violet opening right beside you." % key("exc.use")
+	if tour != null and tour.wants_ring(1):
+		return "Hold %s: float to the violet opening of ring B." % _hold_key(signf(float(line.marks["RING_B"]) - ls))
+	if tour != null and tour.wants_ring(0):
+		return "Hold %s: float to the blue opening of ring A at the end of the trunk." % _hold_key(1.0)
+	return "The violet opening leads to ring B, the blue one at the end of the trunk to ring A."
+
+func ring_b_in_reach() -> bool:
+	return move == "LINE" and line.id == "BOARD" and branch_to < 0.0 and absf(ls - float(line.marks["RING_B"])) < BRANCH_REACH_S
+
+## The way between the trunk and ring k's deck: the opening's gate, the drum (which turns with the ring or stands with the trunk), the ladder.
+func _access_step(k: int, down: bool) -> String:
+	var ring: String = "AB"[k]
+	var on := _hold_key(1.0 if down else -1.0)
+	var hold := float(line.marks["hold"])
+	if on_ladder():
+		return "Climb down the ladder (hold %s): you get heavier with every rung." % on if down \
+			else "Climb the ladder (hold %s): you get lighter with every rung." % on
+	var mode: String = drum[k]["mode"]
+	if not mode in ["DESPUN", "SYNCED"]:
+		return "Hold on: the drum is %s." % ("starting to turn with ring %s" % ring if drum[k]["to"] == "RING" else "coming to rest")
+	if ls > hold + 1e-6:
+		return "Hold %s: %s." % [on, "on to the ladder" if down else "into the drum, the round lock between ring and trunk"]
+	if ls < hold - 1e-6:
+		if not down:
+			return "Hold %s: float out into the trunk." % on
+		if closures[_port_gate(k)]["value"] < 0.999:
+			return "Press %s: open the gate to ring %s." % [key("exc.use"), ring] if closures[_port_gate(k)]["target"] < 1.0 else "The gate is opening."
+		return "Hold %s: float into the drum, the round lock between trunk and ring." % on
+	if down:
+		return "Press %s: the drum starts to turn with ring %s." % [key("exc.use"), ring] if mode == "DESPUN" \
+			else "Hold %s: the door to ring %s is open, float on to the ladder." % [on, ring]
+	return "Press %s: the drum comes to rest and opens to the trunk." % key("exc.use") if mode == "SYNCED" \
+		else "Hold %s: float out into the trunk." % on
+
+func _nothing_here() -> String:
+	if move == "WALK":
+		return "Nothing to use here. Walk up to a door, a ladder or a console first."
+	return "Nothing to use here yet. Float on first."
 
 ## The short label of what E (the Use button) works now, "" when nothing is in reach (the same order as use()).
 func use_label() -> String:
@@ -2255,8 +2750,8 @@ func use_label() -> String:
 		var h := _hatch_in_reach()
 		if h != "":
 			return "Use · %s %s hatch" % ["close" if hatch[h]["target"] > 0.0 else "open", "outer" if h == "OUTER_HATCH" else "inner"]
-		if line.id == "BOARD" and absf(ls - float(line.marks["RING_B"])) < BRANCH_REACH_S:
-			return "Use · ring B branch"
+		if ring_b_in_reach():
+			return "Use · into ring B"
 		if line.zone != "SHIP" and ls < float(line.marks["port"]) + 1e-6 and float(line.marks["port"]) - ls < USE_REACH_S \
 				and closures[_port_gate(WfFrames.ring_index(line.zone))]["value"] < 0.999:
 			return "Use · open gate"
@@ -2272,7 +2767,7 @@ func use_label() -> String:
 	if ls_i >= 0 and (learning.open == ls_i or w == ""):
 		return "Use · %s" % (learning.next_label() if learning.open == ls_i else "learn")
 	if w == "ladder":
-		return "Use · ladder"
+		return "Use · climb ladder"
 	if w != "":
 		return "Use · %s door" % ("close" if circ_doors[w]["target"] > 0.0 else "open")
 	return ""
@@ -2319,60 +2814,54 @@ func touch_probe() -> Dictionary:
 		"mode": ctl.mode, "use": use_label(), "yaw": snappedf(yaw, 0.001), "pitch": snappedf(pitch, 0.001),
 		"pos": [snappedf(actor.global_position.x, 0.001), snappedf(actor.global_position.y, 0.001), snappedf(actor.global_position.z, 0.001)]}
 
+## The one prompt: a passing message, then what to do now, else what the keys do here.
 func _prompt_text() -> String:
+	var step := prompt if prompt != "" else _step_text()
+	prompt = ""
+	var actions := _action_lines()
+	if step.contains(key("exc.use")):
+		actions = actions.filter(func(a): return not str(a).begins_with(key("exc.use")))
+	return "\n".join([refusal if refusal_t > 0.0 else "", step, "  ·  ".join(actions)].filter(func(l): return l != ""))
+
+func _action_lines() -> Array:
 	var out: Array = []
+	var use_now := use_label().trim_prefix("Use · ")
 	if move == "LINE":
-		var h := _hatch_in_reach()
-		if h != "":
-			out.append("%s %s %s" % [key("exc.use"), "close" if hatch[h]["target"] > 0.0 else "open", {"STATION_HATCH": "the station hatch", "OUTER_HATCH": "Wayfarer's outer hatch", "INNER_HATCH": "the inner hatch"}[h]])
-		if line.id == "BOARD" and absf(ls - float(line.marks["RING_B"])) < BRANCH_REACH_S:
-			out.append("%s take the ring B branch" % key("exc.use"))
-		if use_label() == "Use · open gate":
-			out.append("%s open the spine-port gate" % key("exc.use"))
-		if line.zone != "SHIP" and absf(ls - float(line.marks["hold"])) < 1e-6:
-			out.append("%s cycle the transfer drum" % key("exc.use"))
-		if coasting:
-			out.append("coasting %.2f m/s (no rail in reach)" % absf(lv))
-		if float_push_label() != "":
+		if use_now != "" and use_now != "cycle drum":          # the step names what the drum does next
+			out.append("%s %s" % [key("exc.use"), use_now])
+		if float_push_label() != "" and worker != null:
 			out.append("%s let go" % key("exc.jump"))
-	elif move == "FLOAT":
-		if use_label() != "":
-			out.append("%s %s" % [key("exc.use"), use_label().trim_prefix("Use · ")])
+		return out
+	if move == "FLOAT":
+		if use_now != "":
+			out.append("%s %s" % [key("exc.use"), use_now])
 		if float_push_label() != "":
 			out.append("%s push off" % key("exc.jump"))
-		out.append("drifting %.2f m/s" % actor.linear_velocity.length() if actor.grip == null else "holding %s" % actor.grip.anchor_id)
-	else:
-		var d := _walk_target()
-		var ls_i := _learning_in_reach()
-		var dl := deadship.use_label() if deadship != null else (shared_air.use_label() if shared_air != null else (ship_ops.use_label() if ship_ops != null else ""))
-		if dl != "":
-			out.append("%s %s" % [key("exc.use"), dl.trim_prefix("Use · ")])
-		elif ls_i >= 0 and (learning.open == ls_i or d == ""):
-			out.append(("%s " + ("learning point: " + learning.title(ls_i) if learning.open != ls_i else learning.next_label())) % key("exc.use"))
-		elif d == "ladder":
-			out.append("%s take the ladder" % key("exc.use"))
-		elif d != "":
-			out.append("%s %s door %s" % [key("exc.use"), "close" if circ_doors[d]["target"] > 0.0 else "open", str(d).trim_prefix("CIRC.")])
-		if ship_ops != null:
-			if ship_ops.ops_label() != "":
-				out.append("%s %s" % [key("exc.ops"), ship_ops.ops_label().trim_prefix("Ops · ")])
-		elif shared_air != null:
-			if shared_air.ops_label() != "":
-				out.append("%s %s" % [key("exc.ops"), shared_air.ops_label().trim_prefix("Ops · ")])
-		elif deadship != null:
-			if deadship.ops_label() != "":
-				out.append("%s %s" % [key("exc.ops"), deadship.ops_label().trim_prefix("Ops · ")])
-		elif equipment != null and equipment.in_reach(actor.global_position, walk_zone):
-			out.append(equipment.prompt(key("exc.ops")))
-	if not WfInput.compact():
-		out.append("%s view" % key("exc.view"))
-	var t := "  ·  ".join(out)
-	if prompt != "":
-		t = prompt + "\n" + t
-		prompt = ""
-	if refusal_t > 0.0:
-		t = refusal + "\n" + t
-	return t
+		return out
+	var target := _walk_target()
+	var ls_i := _learning_in_reach()
+	if deadship != null and deadship.use_label() != "" or shared_air != null and shared_air.use_label() != "" or ship_ops != null and ship_ops.use_label() != "":
+		out.append("%s %s" % [key("exc.use"), use_now])
+	elif ls_i >= 0 and (learning.open == ls_i or target == ""):
+		out.append("%s %s" % [key("exc.use"), learning.next_label() if learning.open == ls_i else "learning point: " + learning.title(ls_i)])
+	elif target == "ladder":
+		out.append("%s climb the ladder" % key("exc.use"))
+	elif target != "":
+		var shut: bool = circ_doors[target]["target"] < 1.0
+		var which := "door " + target.trim_prefix("CIRC.") if _training() else "the door"
+		out.append("%s %s %s%s" % [key("exc.use"), "open" if shut else "close", which, ": " + _room_behind(target) if shut and not _training() else ""])
+	var ops_now := ""
+	if ship_ops != null:
+		ops_now = ship_ops.ops_label()
+	elif shared_air != null:
+		ops_now = shared_air.ops_label()
+	elif deadship != null:
+		ops_now = deadship.ops_label()
+	elif equipment != null and equipment.in_reach(actor.global_position, walk_zone):
+		out.append(equipment.prompt(key("exc.ops")))
+	if ops_now != "":
+		out.append("%s %s" % [key("exc.ops"), ops_now.trim_prefix("Ops · ")])
+	return out
 
 ## The learning station in reach while walking a ring, -1 none.
 func _learning_in_reach() -> int:
@@ -2384,35 +2873,72 @@ const PAGE_BUTTONS_PX := 48.0              # the page's Exit link and the Contro
 
 func _place_desktop_hud() -> void:
 	var sz := get_viewport().get_visible_rect().size
-	hud_status.size.y = 0.0
-	var status_h := hud_status.get_combined_minimum_size().y
-	hud_status.position = Vector2(sz.x - 18.0 - hud_status.custom_minimum_size.x, sz.y - 12.0 - status_h)
-	hud_prompt.size.y = 0.0
-	hud_prompt.position = Vector2(18, minf(sz.y - PAGE_BUTTONS_PX, hud_status.position.y - 8.0) - hud_prompt.get_combined_minimum_size().y)
-	hud_check.position.y = hud_goal.position.y + hud_goal.get_combined_minimum_size().y + 8.0
+	hud_status.reset_size()
+	hud_status.position = Vector2(sz.x - 18.0 - hud_status.size.x, sz.y - 12.0 - hud_status.size.y)
+	hud_prompt.position = Vector2(18, minf(sz.y - PAGE_BUTTONS_PX, hud_status.position.y - 8.0) - hud_prompt.size.y)
+	hud_check.position.y = hud_goal.position.y + hud_goal.size.y + 8.0
 
-func _update_hud() -> void:
-	hud_goal.text = WfKeyText.rich(_goal_text())
-	if learning != null:
-		if move == "WALK":
-			learning.update(actor.global_position, walk_zone, get_viewport().get_visible_rect().size)
-		elif learning.open >= 0:
-			learning.close()
-	var lines_out: Array = []
-	var training_only := (shared_air != null and shared_air.verified) or (ship_ops != null and ship_ops.verified)       # Shared Air shows its own stages, not the walk's tour checklist
-	for r in ([] if training_only or tour != null else ["RING_A", "RING_B"]):
+## Where the tour's marker may not stand: the HUD's boxes and the ring map.
+func pointer_obstacles() -> Array:
+	return [hud_goal, hud_prompt, hud_check, hud_status, ring_map, _page()].filter(func(c): return c != null and c.visible) \
+		.map(func(c): return (c as Control).get_global_rect())
+
+func _step_list() -> Array:
+	var out: Array = []
+	for r in progress:
+		if worker != null or tour != null:
+			break
 		var rec: Dictionary = progress[r]
 		if r == "RING_B" and not rec["boarded"] and not progress["RING_A"]["returned"]:
 			continue
-		lines_out.append("%s  %s board  %s circuit (%d%%)  %s back aboard the station" % [("Ring A" if r == "RING_A" else "Ring B"),
-			"[x]" if rec["boarded"] else "[ ]", "[x]" if rec["circuit"] else "[ ]", int(100.0 * rec["bins"].count(1) / BINS), "[x]" if rec["returned"] else "[ ]"])     # ASCII: the web font has no ballot boxes
-	if tour != null:
-		lines_out.append_array(tour.lines())
+		var ring: String = str(r).right(1)
+		out.append_array(["%s Reach ring %s" % [_tick(rec["boarded"]), ring], "%s Once round ring %s" % [_tick(rec["circuit"]), ring],
+			"%s Back aboard the station" % _tick(rec["returned"])])
 	if worker != null:
-		lines_out.append_array(worker.next_lines())
-		lines_out.append_array(WfInspection.walk_lines())
-	if learning != null and not learning.stations.is_empty() and not training_only:
-		lines_out.append("Learning points %d/%d (ring A)" % [learning.done.size(), learning.stations.size()])
+		out.append_array(worker.lines())
+		out.append_array(WfInspection.walk_lines())
+	if learning != null and not learning.stations.is_empty():
+		out.append(learning.count_line())
+	return out
+
+func _tick(yes: bool) -> String:
+	return "[x]" if yes else "[ ]"
+
+var _quiet_g := 0.0
+var _g_standing := 0.0
+var _spin_told := false
+var _learning_told := false
+
+const STANDING_M_S := 0.3
+const RUNNING_M_S := 2.0
+const FELT_CHANGE_G := 0.06
+
+## Said once, when it first happens: why running changes the visitor's weight.
+func _tell_about_the_spin(g: float) -> void:
+	if _spin_told or _training() or move != "WALK":
+		return
+	var speed := actor.linear_velocity.length()
+	if speed < STANDING_M_S:
+		_g_standing = g
+	elif speed > RUNNING_M_S and _g_standing > 0.0 and absf(g - _g_standing) > FELT_CHANGE_G:
+		_spin_told = true
+		say("You feel %s: running with the ring's spin makes you heavier, against it lighter." % ("heavier" if g > _g_standing else "lighter"))
+
+func _tell_about_learning_points() -> void:
+	if _learning_told or _training() or _learning_in_reach() < 0:
+		return
+	_learning_told = true
+	say("This is a learning point: a console that explains itself. Ring A has %d, the blue dots on the map." % learning.stations.size())
+
+func _update_hud() -> void:
+	_show_text(hud_goal, _goal_text())
+	if learning != null:
+		if move == "WALK":
+			learning.update(actor.global_position, walk_zone, get_viewport().get_visible_rect().size)
+			_tell_about_learning_points()
+		elif learning.open >= 0:
+			learning.close()
+	var lines_out: Array = []
 	if equipment != null:
 		equipment.update()
 	if deadship != null and deadship.verified:
@@ -2424,20 +2950,20 @@ func _update_hud() -> void:
 	if ship_ops != null and ship_ops.verified:
 		lines_out.append_array(ship_ops.lines())
 		ship_ops.update_panel(get_viewport().get_visible_rect().size)
+	if steps_open:
+		lines_out = _step_list()
 	_page_hud()
-	hud_check.text = "\n".join(lines_out)
-	hud_prompt.text = WfKeyText.rich(_prompt_text())
-	if not WfInput.compact():
-		_place_desktop_hud()
-	if not WfInput.compact():                     # a small window: the checklist's tail (the hint) gives way to the prompt below it
-		var room := hud_prompt.position.y - 8.0 - hud_check.position.y - 12.0
-		var lh := float(hud_check.get_line_height()) + float(hud_check.get_theme_constant("line_spacing"))
-		hud_check.max_lines_visible = maxi(int(room / maxf(lh, 1.0)) - 1, 1)     # one line spare: the outline and the box margins
+	hud_check.visible = not lines_out.is_empty() and not WfInput.compact()
+	_show_text(hud_check, "\n".join(lines_out))
+	_show_text(hud_prompt, _prompt_text())
+	if hud_prompt.get_meta("shown") == "":
+		hud_prompt.visible = false
 	if WfInput.compact():
 		hud_prompt.position.y = hud_goal.position.y + hud_goal.size.y + 6.0     # the goal's height follows its text
+	else:
+		_place_desktop_hud()
 	var g := actor.field_now.length() / 9.80665
-	hud_status.text = "Training simulation · %s · %s · %.2f g%s" % [where(),
-		"walking" if move == "WALK" else ("free float" if move == "FLOAT" else ("coasting" if coasting else "hand over hand")), g,
-		" · ring spin-up shown %d× faster" % int(TIMELAPSE) if ctl.busy() else ""]
-	if WfSession.flight_line() != "":
-		hud_status.text += "\n" + WfSession.flight_line()      # WF-9: the ship flies on while the visitor walks
+	_tell_about_the_spin(g)
+	_quiet_g = lerpf(_quiet_g, g, minf(1.0, get_process_delta_time() * 1.5))
+	hud_status.text = " · ".join(["Simulation", where(), "%.1f g" % _quiet_g, "ring spin-up shown %d× faster" % int(TIMELAPSE) if ctl.busy() else "",
+		WfSession.flight_line()].filter(func(t): return t != ""))      # WF-9: the ship flies on while the visitor walks

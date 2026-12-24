@@ -34,7 +34,7 @@ def couch_html():
     return f'''<section id="couch"><h2>The couch you lie on</h2>
 <p>The couch in the station is the production FX-C1 couch that stands in every berth sector, in its burn pose: the same parts the ship's Blender model
 draws, slid headward on its yoke with the legrest raised and the display arch clipped in front of the face {cls("MODEL")}. It is sized as a human system against the ship's
-loads: the load goes straight through the chest, and for a 10 G emergency it trims {o["emergency_trim_deg"] - 90:.0f} degrees head-down on its trunnions, which in the model buys an
+loads: the load goes straight through the chest, and for a 10 g emergency it trims {o["emergency_trim_deg"] - 90:.0f} degrees head-down on its trunnions, which in the model buys an
 unmodified crew member {o["natural_10g_operate_s"][1]:.0f} s of useful work out of the minute instead of {o["natural_10g_operate_s"][0]:.0f} s {cls("ESTIMATE")}. <b>Emergency trim</b>
 shows that setting in the station; the run itself keeps the chapter's back angle, and the trim is the couch study's value, not a mechanism the production model checks.</p>
 <ul>{bands}</ul>
@@ -55,13 +55,13 @@ def build(d, out_dir, revision, built, page):
   <ol id="b-steps" aria-label="Chapter steps"><li>Experience</li><li>Understand</li><li>Engineer</li><li>Repeat</li><li>Improve</li></ol>
   <div class="b-main">
     <div class="b-stage" id="b-stage"><canvas id="b-gl" aria-label="First-person view from a burn couch, or the chest in 3D"></canvas><div id="b-veil" aria-hidden="true"></div>
-      <p class="b-tag">TRAINING SIMULATION · research load · the room is a MODEL render of the berth sector · Wayfarer's own drive gives 0.14 to 0.37 G</p>
+      <p class="b-tag">TRAINING SIMULATION · research load · the room is a MODEL render of the berth sector · Wayfarer's own drive gives 0.14 to 0.37 g</p>
       <p class="b-tag b-tag2">ILLUSTRATIVE anatomy · the numbers beside it are the model's</p></div>
     <div class="b-side">
       <div class="b-guide"><div class="b-who" aria-hidden="true">✚</div><div><p class="eyebrow">Ship's physician</p><p id="b-line" aria-live="polite">Loading the burn deck.</p><p id="b-actions"></p></div></div>
       <ul id="b-fx" aria-label="What you are feeling, and why"></ul>
       <div class="b-anat">
-        <div class="lever"><label for="a-load"><span id="a-lever">Load on the chest</span> <output id="a-load-o">1.0 G</output></label><input type="range" id="a-load" min="1" max="10" step="0.1" value="1"></div>
+        <div class="lever"><label for="a-load"><span id="a-lever">Load on the chest</span> <output id="a-load-o">1.0 g</output></label><input type="range" id="a-load" min="1" max="10" step="0.1" value="1"></div>
         <dl id="a-dl"></dl>
         <p id="a-views" aria-label="Views"><button class="secondary" value="side">Side</button> <button class="secondary" value="head">Head</button> <button class="secondary" value="belly">Belly</button> <button class="secondary" value="spine">Back</button> <button class="secondary" value="above">Above</button> <button class="secondary" value="slice">Slice</button> <button class="secondary" value="front">From the feet</button></p>
         <div class="lever two"><label for="a-cut">Slice</label><input type="range" id="a-cut" min="0" max="1" step="0.01" value="0"><label for="a-explode">Pull apart</label><input type="range" id="a-explode" min="0" max="1" step="0.01" value="0"></div>
@@ -75,18 +75,18 @@ def build(d, out_dir, revision, built, page):
   <p class="b-set"><span id="b-clock">Simulated time 00:00 · clock ×1</span>
     <button id="t-sound" class="secondary" aria-pressed="false">Sound</button> <button id="t-voice" class="secondary" aria-pressed="false">Voice</button>
     <button id="t-vision" class="secondary" aria-pressed="true">Vision effects</button> <button id="t-motion" class="secondary" aria-pressed="true">Motion</button>
-    <button id="t-trim" class="secondary" aria-pressed="false" title="Lying only: the couch turns on its trunnions as for a 10 G emergency. The run keeps the chapter's back angle.">Emergency trim</button></p>
+    <button id="t-trim" class="secondary" aria-pressed="false" title="Lying only: the couch turns on its trunnions as for a 10 g emergency. The run keeps the chapter's back angle.">Emergency trim</button></p>
 </section>
 <section><h2>What this chapter shows</h2>
-<p><b>Lying down protects the eyes and the brain, not the lungs.</b> On a couch the blood column between heart and eye is short, so vision holds far beyond the 4 G at which a
+<p><b>Lying down protects the eyes and the brain, not the lungs.</b> On a couch the blood column between heart and eye is short, so vision holds far beyond the 4 g at which a
 seated person greys out. The limit moves to the chest: the load closes the back of the lung, blood oxygen falls, and the breathing muscles tire. Centrifuge volunteers in
-the 1950s and 60s held 6 G chest-to-back for minutes, not hours {cls("MEASURED")}.</p>
+the 1950s and 60s held 6 g chest-to-back for minutes, not hours {cls("MEASURED")}.</p>
 <p><b>The Breath Mod</b> (about year {M["year"]}) is IGNITION's first answer {cls("FICTION")}. {esc(M["how"])} It leans on real biology: {esc(M["analogue"][0].lower() + M["analogue"][1:])}
 Price: {esc(M["cost"][0].lower() + M["cost"][1:])}</p>
 <p><b>How far to trust it.</b> The run uses the reduced model of the <a href="../human-g/">engineering page</a>: the breathing clock is fitted to centrifuge data, the other body clocks are
 estimates, the Burnmod values are fiction, and the 3D chest is an illustration driven by the model's oxygen number, not a simulation of tissue. The sound is synthesised: heartbeat and
 breathing follow the model's rates; the drive is heard only as vibration through the couch, because nothing carries sound outside the hull.</p>
-<p class="meta">Six more chapters follow the same loop: Burn Heart, Vascular Flow, the Web, Bone, Deep Blood, Neural Cradle. In the model a natural human on the couch works {H["couch:natural"]["op_60s"]:.1f} G for a minute; the full stack {H["couch:stack"]["op_60s"]:.1f} G.</p></section>''' + couch_html()
+<p class="meta">Six more chapters follow the same loop: Burn Heart, Vascular Flow, the Web, Bone, Deep Blood, Neural Cradle. In the model a natural human on the couch works {H["couch:natural"]["op_60s"]:.1f} g for a minute; the full stack {H["couch:stack"]["op_60s"]:.1f} g.</p></section>''' + couch_html()
     (out_dir / 'index.html').write_text(page(SIM_NAME['burn'], 'Take a hard burn on a Wayfarer couch as an unmodified human, look inside your chest, and fly it again with the first Burnmod.',
                                              body, 2, revision, built, HEAD, kind='sim', crumb=('Simulations', 'simulations/')))
     return True

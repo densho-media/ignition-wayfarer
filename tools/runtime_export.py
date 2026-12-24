@@ -36,6 +36,14 @@ CHECKS = [
     # LOCO-001: Explore Interior on ring A's deck with the newcomer model (walk, run, jump, landing, camera); WF_GODOT_LOCOMOTION.
     dict(name='locomotion', args=['--fixed-fps', '60', 'res://scenes/excursion.tscn', '--quit-after', '60000', '--', '--check-locomotion'],
          scene='scenes/excursion.tscn', marker='"result":"PASS"'),
+    # Issue 40: the tour with the Forward key alone, then both drums and tube bends from several starting views; WF_GODOT_FORWARD.
+    dict(name='forward', args=['--fixed-fps', '60', 'res://scenes/excursion.tscn', '--quit-after', '200000', '--', '--check-forward', '--tour'],
+         scene='scenes/excursion.tscn', marker='"result":"PASS"'),
+    # Issue 38: a lap through every room of a ring, no limb of the visible figure inside a drawn object; WF_GODOT_LAP.
+    dict(name='lap-a', args=['--fixed-fps', '60', 'res://scenes/excursion.tscn', '--quit-after', '60000', '--', '--check-lap', '--ring=A'],
+         scene='scenes/excursion.tscn', marker='"result":"PASS"'),
+    dict(name='lap-b', args=['--fixed-fps', '60', 'res://scenes/excursion.tscn', '--quit-after', '60000', '--', '--check-lap', '--ring=B'],
+         scene='scenes/excursion.tscn', marker='"result":"PASS"'),
     # WF-6 (#90): the worker's route from ring A's deck up the crew tube, through the drum into the trunk, free float, a handhold catch,
     # recovery and the work station, by touch actions and desktop keys; WF_GODOT_WORKER.
     dict(name='worker', args=['--fixed-fps', '60', 'res://scenes/excursion.tscn', '--quit-after', '60000', '--', '--check-worker'],

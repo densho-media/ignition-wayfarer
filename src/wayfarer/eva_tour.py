@@ -49,7 +49,7 @@ def captions(s):
         DOCK='Visiting craft dock here, in a lane kept open between the tanks.',
         RINGS=f'Two rings turn {rpm:.0f} times a minute in opposite directions. The rim passes at {rim_speed:.0f} m/s: stay outside.',
         RADIATORS=f"Three blades, {blade['front_x_m']-blade['aft_x_m']:.0f} m long, give off the drive's heat.",
-        ENGINES='Four engines stand in a ring at the stern. The drive is off for this flight.',
+        ENGINES='Four engines stand in a ring at the stern. The drive is off, but the engine armour still glows from the last burn.',
         STERN='The Stern Shield protects the engines when the ship flies tail first to brake.',
         CANYON='Two radiator blades rise on either side of the hull.',
         HOME='Back at the hatch you came out of.')

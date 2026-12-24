@@ -70,6 +70,7 @@ acceptable voice; captions and the VTT carry the text. Eevee renders 1 sample at
 ```
 python3 lab/studies/mission-replay/replay.py              # ~2 s: results/dpa4.json, results/dpa4_film.json
 python3 lab/studies/mission-replay/tests/test_replay.py   # ~2 s
+python3 lab/studies/mission-replay/today.py               # results/leg_today.json: the same leg with today's ship (REPORT section 15)
 python3 tools/wos.py --out runs/wos-preview               # the site preview with engineering/mission/
 python3 lab/studies/mission-replay/tests/test_film.py     # film timeline checks
 # film (needs the built ship, assets/wayfarer/WF_WAYFARER_001.blend):

@@ -1,0 +1,78 @@
+/* The engine picture that explains itself (tools/story_engine.py) and the picture strip of the Engineering page (tools/story_how.py) */
+.eng { margin: 0 0 14px; padding: 0; background: #090c11; border: 1px solid var(--line-strong); border-radius: var(--r-2); overflow: hidden; }
+.eng-view { position: relative; }
+.eng-view img { display: block; width: 100%; height: auto; }
+.eng-view canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
+.eng-view canvas:active { cursor: grabbing; }
+.eng-view canvas:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.eng-over, .eng-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.eng-labels, .story p.eng-labels { max-width: none; }
+.eng-labels { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin: 0; padding: 6px 0; }
+.eng-labels :is(a, span) { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 4px; text-align: center; font-size: 14px;
+  line-height: 1.2; font-weight: 600; color: #f4f8fc; }
+.eng-labels a { text-decoration: underline; text-decoration-color: #8a93a0; text-underline-offset: 3px; }
+.eng-lines line { stroke: #dfe6ee; stroke-width: 1.4; vector-effect: non-scaling-stroke; opacity: 0.75; }
+.eng-lines circle { fill: #fff; stroke: #090c11; stroke-width: 2; }
+.flow { fill: none; stroke-width: 5; stroke-linejoin: round; stroke-dasharray: 22 14; animation: eng-flow 1.1s linear infinite; }
+.flow.fuel { stroke: #8fc1f0; }
+.flow.jet { stroke: #f3c9e6; stroke-width: 4; animation-duration: 0.5s; }
+.flow.rays { stroke: #f2d27a; stroke-width: 3; stroke-dasharray: 4 10; animation: eng-rays 0.7s linear infinite; }
+.flow.lithium { stroke: #ff8a4c; stroke-width: 9; }
+.flow.thrust { stroke: #f4f8fc; stroke-width: 9; stroke-dasharray: none; marker-end: var(--tip); animation: none; }
+.glow { fill: #fff3fb; filter: drop-shadow(0 0 18px #f3c9e6); animation: eng-glow 1.6s ease-in-out infinite; }
+@keyframes eng-flow { to { stroke-dashoffset: -36; } }
+@keyframes eng-rays { to { stroke-dashoffset: -14; } }
+@keyframes eng-glow { 50% { opacity: 0.72; } }
+.eng-n { position: absolute; transform: translate(-50%, -50%); display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%;
+  background: #f4f8fc; color: #090c11; font-size: 13px; line-height: 1; }
+.eng-turn { display: block; margin: 4px 12px 12px auto; min-height: 44px; padding: 0 14px; font: inherit; font-weight: 600; color: var(--action-ink);
+  background: var(--action); border: 0; border-radius: var(--r-1); cursor: pointer; }
+.eng-turn[hidden] { display: none; }
+.eng-turn:disabled { color: #dfe6ee; background: #1b222c; cursor: default; }
+.eng-live :is(img, .eng-over) { visibility: hidden; }
+.eng-steps { list-style: none; counter-reset: step; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin: 0 0 10px; padding: 0; }
+.eng-steps li { counter-increment: step; padding: 12px 14px; background: var(--surface-1); border: 1px solid var(--line-strong); border-radius: var(--r-2); }
+.eng-steps b { display: block; color: var(--ink-strong); }
+.eng-steps b::before { content: counter(step) " · "; color: var(--accent); }
+.eng-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 12px; }
+.eng-group { padding: 14px 16px 8px; background: var(--surface-1); border: 1px solid var(--line-strong); border-radius: var(--r-2); scroll-margin-top: 120px; }
+.eng-group:target { border-color: var(--accent); }
+.eng-group h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; }
+.eng-group h3 i { flex: none; width: 14px; height: 14px; border-radius: 3px; }
+.eng-group p { margin: 0 0 8px; }
+
+.how { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 0 0 34px; padding: 0; list-style: none; }
+.how > li:first-child { grid-column: 1 / -1; }
+.how a.how-card { display: flex; flex-direction: column; height: 100%; color: var(--ink); background: var(--surface-1); border: 1px solid var(--line-strong);
+  border-radius: var(--r-2); overflow: hidden; }
+.how a.how-card, .how a.how-card:hover { text-decoration: none; }
+.how a.how-card:hover { border-color: var(--accent); }
+.how-view { position: relative; display: block; background: #08090d; overflow: hidden; }
+.how-view > :is(img, svg:not(.eng-over, .eng-lines)) { display: block; width: 100%; height: auto; }
+.how-view.crop { aspect-ratio: 16 / 7; }
+.how-view .eng-n { width: 20px; height: 20px; font-size: 12px; }
+.how-text { padding: 12px 16px 14px; }
+.how-text strong { display: block; font-size: 17px; color: var(--ink-strong); }
+.how-text span { color: var(--ink); }
+.how .wos-tc { position: static; align-self: flex-start; margin: 0 16px 14px; }
+.how-labels { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); background: #08090d; }
+.how-labels b { padding: 8px 2px; text-align: center; font-size: 13px; line-height: 1.25; color: #f4f8fc; }
+.how-labels small { display: block; font-size: 12px; font-weight: 400; color: #b9c3cf; }
+.blade { fill: #ff7a3c; mix-blend-mode: screen; animation: how-blade 4s ease-in-out infinite; }
+.glow-out { stroke: #ffb27a; stroke-width: 3; stroke-dasharray: 6 12; fill: none; animation: eng-rays 0.9s linear infinite; }
+.how .ring { transform-origin: center; transform-box: fill-box; animation: how-ring 15s linear infinite; }
+.how .turn { transform-origin: center; transform-box: fill-box; animation: how-turn 6s ease-in-out infinite; }
+@keyframes how-blade { 0%, 100% { opacity: 0.12; } 55% { opacity: 0.55; } }
+@keyframes how-ring { to { transform: rotate(360deg); } }
+@keyframes how-turn { 0%, 15% { transform: rotate(0); } 85%, 100% { transform: rotate(-180deg); } }
+@media (max-width: 700px) {
+  .how { grid-template-columns: minmax(0, 1fr); }
+  .eng-labels :is(a, span) { font-size: 12px; padding: 0 2px; }
+  .eng-turn { width: calc(100% - 24px); margin-right: 12px; }
+  .eng-n { width: 20px; height: 20px; font-size: 12px; }
+  .how-labels b { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow, .glow, .blade, .glow-out, .how .ring, .how .turn { animation: none; }
+  .blade { opacity: 0.4; }
+}

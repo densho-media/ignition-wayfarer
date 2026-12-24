@@ -114,15 +114,17 @@ markings = "neutral grey visitor markings, GUIDED EVA VISITOR band, no instituti
 role_band = "visitor_grey"
 
 # Palette (EVA-025, 53!20, 44!57 RUN-017). PROTOTYPE colours until Art Style and Fashion define them.
+[crew_colours]                     # taken from data/characters.toml [crew_palette]: the crew suit and the EVA suit change together
+shell = "trim"                     # matte off-white ceramic-composite / textile outer
+gu_blue = "panel"
+safety_orange = "accent"           # tethers and hazard marks only
+
 [palette]
-shell = [0.80, 0.80, 0.77]         # matte off-white ceramic-composite / textile outer
 shell_grey = [0.52, 0.53, 0.53]
 joint = [0.09, 0.095, 0.11]        # dark elastomer joints, bearings
 bladder = [0.62, 0.36, 0.20]       # cutaway: urethane-coated bladder
 lcvg = [0.36, 0.55, 0.70]          # cutaway: cooling garment
-gu_blue = [0.04, 0.10, 0.32]
 visitor_grey = [0.66, 0.68, 0.70]
-safety_orange = [0.92, 0.36, 0.06] # tethers and hazard marks only
 visor = [0.12, 0.10, 0.06]         # gold-tinted glare visor
 glass = [0.55, 0.62, 0.66]         # clear pressure visor
 metal = [0.62, 0.63, 0.64]

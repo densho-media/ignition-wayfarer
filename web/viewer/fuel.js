@@ -267,6 +267,7 @@ export function createFuel({ THREE, scene, byId, records, panel, update, changed
     if (v && v !== 'ship') setView(v); else render();
     return true;
   }
-  return { load, tick, setState, setView, isolate, show, hash, openFrom,
+  const feeds = id => !!data && aft().has(id);
+  return { load, tick, feeds, setState, setView, isolate, show, hash, openFrom,
            state: () => ({ state, h2, view, isolated: view !== 'ship', dots: dots?.count ?? 0, ends: ends?.count ?? 0, conceptual: dashed.length, data }) };
 }

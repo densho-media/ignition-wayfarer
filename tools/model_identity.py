@@ -11,6 +11,9 @@ is the baseline's, so a change that leaves the geometry alone reuses it; HISTORI
 (its chip says so); otherwise STALE or UNRECORDED, and a release build fails. The digest covers the placed geometry the fingerprint
 records, not materials or the look: a visible change of those still needs the pictures captured again.
 
+The person has a version of their own (`figure`): a digest of the crew recipes, outfits and colours and of the code that dresses them.
+A picture that shows a person (SHOWS_A_PERSON, of any class) also records it, and is STALE once the figure changes; no label excuses it.
+
   python3 tools/model_identity.py                    # the current identity and every model picture's freshness
   python3 tools/model_identity.py --live <site url>  # the deployed release.json and thumbs.json against this checkout
 """
@@ -18,6 +21,7 @@ import argparse
 import hashlib
 import json
 import sys
+import tomllib
 import urllib.request
 from pathlib import Path
 
@@ -25,6 +29,9 @@ ROOT = Path(__file__).resolve().parents[1]
 BASELINES = 'references/baselines.json'
 THUMBS = 'web/thumbs/thumbs.json'
 DIGEST_CHARS = 12
+SHOWS_A_PERSON = ('aboard-inside', 'aboard-outside', 'sim-flight', 'sim-first-ignition')
+CREW_TABLES = ('human', 'outfit', 'crew_palette')
+DRESSING_CODE = ('src/wayfarer/build/outfit.py', 'src/wayfarer/build/eva_geometry.py')
 
 
 def fingerprint_digest(fingerprint):
@@ -39,10 +46,18 @@ def baseline_identity(baseline_dir):
     return {'contract': 'WF_MODEL_IDENTITY', 'baseline': Path(baseline_dir).name, 'id': f'{Path(baseline_dir).name}@{digest}', 'digest': digest}
 
 
+def figure_digest(crew, eva_suit, dressing_code):
+    """The person as drawn: who they are, what they wear, its colours and the code that makes the clothes."""
+    text = json.dumps([{k: crew[k] for k in CREW_TABLES}, eva_suit, dressing_code], sort_keys=True, separators=(',', ':'))
+    return hashlib.sha256(text.encode()).hexdigest()[:DIGEST_CHARS]
+
+
 def current(root=ROOT):
-    """The approved model: the current baseline and its digest."""
+    """The approved model: the current baseline and its digest, and the version of the people on board."""
     root = Path(root)
-    return baseline_identity(root / json.loads((root / BASELINES).read_text())['current'])
+    table = lambda name: tomllib.loads((root / 'data' / name).read_text())
+    return {**baseline_identity(root / json.loads((root / BASELINES).read_text())['current']),
+            'figure': figure_digest(table('characters.toml'), table('eva_suit.toml'), [(root / p).read_text() for p in DRESSING_CODE])}
 
 
 def picture_state(name, record, identity):
@@ -56,10 +71,20 @@ def picture_state(name, record, identity):
     return {**row, 'state': 'STALE' if recorded else 'UNRECORDED'}
 
 
+def figure_state(name, record, identity):
+    shown = record.get('figure')
+    return {'picture': name, 'expected': identity['figure'], 'recorded': shown, 'baseline': 'figure',
+            'state': 'CURRENT' if shown == identity['figure'] else 'STALE' if shown else 'UNRECORDED'}
+
+
 def freshness(thumbs, identity):
-    """Every model picture's state against the identity; `fresh` only when each one is CURRENT or labelled HISTORICAL."""
-    rows = [picture_state(name, record, identity) for name, record in sorted(thumbs['thumbs'].items()) if record['class'] == 'MODEL']
-    return {'model': identity['id'], 'fresh': all(r['state'] in ('CURRENT', 'HISTORICAL') for r in rows), 'pictures': rows}
+    """Every model picture's state against the identity, and that of every picture of a person against the figure; `fresh` only when
+    each one is CURRENT or labelled HISTORICAL."""
+    pictures = sorted(thumbs['thumbs'].items())
+    rows = [picture_state(name, record, identity) for name, record in pictures if record['class'] == 'MODEL']
+    if 'figure' in identity:
+        rows += [figure_state(name, record, identity) for name, record in pictures if name in SHOWS_A_PERSON]
+    return {'model': identity['id'], 'figure': identity.get('figure'), 'fresh': all(r['state'] in ('CURRENT', 'HISTORICAL') for r in rows), 'pictures': rows}
 
 
 def problems(report):

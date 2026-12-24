@@ -49,7 +49,7 @@ export function archGroup(THREE, C, eye) {
   return g;
 }
 
-// The emergency trim (study FX-C1: 6 degrees head-down for a 10 G emergency) turns the couch on its trunnions, the head toward the engine (-y);
+// The emergency trim (study FX-C1: 6 degrees head-down for a 10 g emergency) turns the couch on its trunnions, the head toward the engine (-y);
 // the stations show it by turning the room the other way, bow toward the feet. Returns the room's rotation about x in radians for a
 // head-down trim in degrees.
 export const trimRoom = deg => deg * Math.PI / 180;
@@ -57,3 +57,22 @@ export const trimRoom = deg => deg * Math.PI / 180;
 // The station's vertical field of view: 82 degrees, widened on narrow screens until the 0.70 m display arch (about 107 degrees across from the
 // eye) fits across, at most 120.
 export const stationFov = aspect => Math.min(120, Math.max(82, 2 * Math.atan(Math.tan(56 * Math.PI / 180) / aspect) * 180 / Math.PI));
+
+// The person on the couch: the walk's crew figure in the couch's burn pose (src/wayfarer/export/couch_crew.py, built with the site), so the
+// pages wear the same suit as the walk. add() puts one into a group; `self` leaves out the head the camera looks from and gives the chest
+// (breathe, 0..1) and the hands to move. The scene is complete without the figure while it loads.
+const CLOTH_UNDER_LAMPS = 0.22;     // matt cloth, and a share of the stations' lamps, which are set for dark metal, so the suit keeps its colours
+export function crewFigure(THREE, url = '../crew_couch.glb') {
+  const waiting = []; let model = null;
+  const place = ({ group, self, onReady }) => {
+    const figure = model.clone(true), at = name => figure.getObjectByName(name);
+    at('Crew_Head').visible = !self; group.add(figure);
+    if (onReady) onReady({ breathe: v => { at('Crew_Body').morphTargetInfluences[0] = v; }, hands: [at('Crew_Hand_R'), at('Crew_Hand_L')] });
+  };
+  import('three/addons/loaders/GLTFLoader.js').then(({ GLTFLoader }) => new GLTFLoader().loadAsync(url)).then(gltf => {
+    model = gltf.scene;
+    model.traverse(o => { if (o.isMesh) o.material = new THREE.MeshLambertMaterial({ map: o.material.map, color: new THREE.Color().setScalar(CLOTH_UNDER_LAMPS) }); });
+    waiting.splice(0).forEach(place);
+  }).catch(e => console.warn('crew figure not loaded', e));
+  return { add(group, self = false, onReady = null) { const p = { group, self, onReady }; model ? place(p) : waiting.push(p); } };
+}

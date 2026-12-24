@@ -8,7 +8,7 @@ Retarget source format. A motion source is a list of frames; each frame is a dic
 characters.skeleton() (hip_c, waist, chest, neck, head, shoulder_*, elbow_*, wrist_*, hand_*, hip_*, knee_*, ankle_*, toe_*), plus
 `head_up` and `face` (directions), `root` (the ground point the Root bone carries) and `contacts` (limbs held still in the world:
 'foot_right', 'foot_left', 'hand_right', 'hand_left', 'knee_right', 'knee_left'). A source also carries its rest frame (the same keys
-in its rest pose). The procedural library below writes this format from characters.py postures at a given stature; build/human.py
+in its rest pose) and may close the fingers (`grip`) and turn the palms (`palms`), see frame_of(). The procedural library below writes this format from characters.py postures at a given stature; build/human.py
 reads it from any armature (an MPFB rig, later an external library) through a bone map, so one solver serves every source:
 long bones by two-bone IK to the source's wrists and ankles (poles from the elbows and knees), pelvis, chest and head by the change
 of their source frames from rest, feet by the ankle flexion change, everything else held at rest.
@@ -78,7 +78,7 @@ def human_info(sys_, q, height):
     """MPFB 2.0.17 human_info dict (HumanService.deserialize_from_dict) for a recipe at MPFB height macro `height`."""
     skin = q['skin']
     return dict(name=q.get('id', 'HUMAN'), phenotype=dict(q['phenotype'], height=height, race=dict(q['race'])), rig=sys_['rig'],
-                eyes=q['eyes'], eyebrows=q['eyebrows'], eyelashes=q['eyelashes'], tongue='', teeth='', hair='', proxy='', targets=[],
+                eyes='' if q['eyes'] == 'base-mesh' else q['eyes'], eyebrows=q['eyebrows'], eyelashes=q['eyelashes'], tongue='', teeth='', hair='', proxy='', targets=[],
                 clothes=[], skin_mhmat='' if skin == 'clay' else skin, skin_material_type='NONE' if skin == 'clay' else 'GAMEENGINE',
                 eyes_material_type='GAMEENGINE', skin_material_settings={}, eyes_material_settings={}, expressions=[])
 
@@ -113,9 +113,16 @@ def legs_to(j, H, ankles, forward, up, toes=None):
     return j
 
 
-def frame_of(j, root, contacts):
+RELAXED, CLOSED, FLAT = .28, 1.0, .08
+
+
+def frame_of(j, root, contacts, grip=RELAXED, palms=None):
+    """A source frame of a skeleton() pose. `grip` closes the fingers (0 straight, 1 around a rail; one value or {side: value}), `palms`
+    {side: direction} turns the palms; both are optional extras of the format."""
     out = {k: v for k, v in j.items() if k != 'axes'}
     out['root'] = root; out['contacts'] = tuple(contacts)
+    out['grip'] = dict(grip) if isinstance(grip, dict) else dict.fromkeys(SIDES, grip)
+    out['palms'] = dict(palms or {})
     return out
 
 
@@ -125,14 +132,16 @@ def rest(H):
 
 
 def idle(H, a, fps):
-    """4 s standing loop: breathing (trunk +-1 deg), a 1 cm weight shift; both feet planted."""
-    n = 4*fps; leg = sum(leg_lengths(H)[:3])*.995; out = []
+    """A 6 s standing loop: two breaths, the weight moving 2.5 cm from foot to foot, the head drifting with it; both feet planted."""
+    n = 6*fps; leg = sum(leg_lengths(H)[:3])*.992; out = []
     right = ch.frame(UP, FORWARD)[0]
     for i in range(n):
-        t = i/n; sway = .010*math.sin(2*math.pi*t)
-        pose = dict(ch.STAND, trunk=1.0*math.sin(4*math.pi*t), head=-2.0)
-        j = ch.skeleton(figure(H), pose, add((0.0, 0.0, leg), mul(right, sway)), UP, FORWARD)
-        ank = {s: (sg*ch.P['hip_x']*H*1.25*right[0], 0.0, ch.P['ankle']*H) for s, sg in zip(SIDES, (1, -1))}
+        w = 2*math.pi*i/n; shift = math.sin(w); breath = math.sin(2*w)
+        arms = {side: dict(flex=3.0+1.5*breath+sg*1.5*shift, abduct=5.0+.8*breath, elbow=16.0+2.0*breath) for side, sg in zip(SIDES, (1, -1))}
+        pose = dict(ch.STAND, trunk=1.0+1.2*breath, head=1.5*math.sin(w+.8), arms=arms)
+        j = ch.skeleton(figure(H), pose, (0.0, 0.0, leg-.004*shift*shift), UP, FORWARD)
+        j = _body(j, 1.5*shift, 2.0*shift, .025*shift, -1.5*shift, UP, FORWARD, right)
+        ank = {s: (sg*ch.P['hip_x']*H*1.35*right[0], 0.0, ch.P['ankle']*H) for s, sg in zip(SIDES, (1, -1))}
         out.append(frame_of(legs_to(j, H, ank, FORWARD, UP), (0.0, 0.0, 0.0), ('foot_right', 'foot_left')))
     return dict(frames=out, loop=True, root_motion=False)
 
@@ -143,10 +152,10 @@ def idle(H, a, fps):
 # thorax turning against the pelvis, and arms swinging in phase with the opposite leg. Angles are PROTOTYPE display values in the range
 # of normal adult gait (Perry & Burnfield, Gait Analysis, 2010), not mocap.
 GAIT = dict(
-    walk=dict(pelvis_yaw=4.0, pelvis_list=4.0, sway_m=.020, thorax=4.5, heel_up=10.0, toe_off=22.0, strike=.08, heel_off=.42,
-              arm=(6.0, 16.0), elbow=(14.0, .7), trunk=3.0, head=-3.0),
-    run=dict(pelvis_yaw=6.0, pelvis_list=5.0, sway_m=.010, thorax=8.0, heel_up=8.0, toe_off=28.0, strike=.05, heel_off=.20,
-             arm=(-4.0, 26.0), elbow=(72.0, .25), trunk=9.0, head=-6.0),
+    walk=dict(pelvis_yaw=4.0, pelvis_list=4.0, sway_m=.020, thorax=6.0, heel_up=13.0, toe_off=26.0, strike=.08, heel_off=.42,
+              arm=(5.0, 21.0), elbow=(18.0, .8), trunk=4.0, head=2.0),
+    run=dict(pelvis_yaw=6.0, pelvis_list=5.0, sway_m=.010, thorax=8.0, heel_up=8.0, toe_off=38.0, strike=.05, heel_off=.20,
+             arm=(-4.0, 36.0), elbow=(80.0, .3), trunk=14.0, head=9.0),
 )
 
 
@@ -227,7 +236,7 @@ def _gait(H, a, fps, v, T, st, lift_h, g, height_cap, lift_pow=1.0, mid=None):
         sway = g['sway_m']*math.sin(w-2*math.pi*.05)
         arm0, arm1 = g['arm']; e0, ek = g['elbow']
         flex_r = arm0-arm1*math.cos(w); flex_l = arm0+arm1*math.cos(w)                 # each arm with the opposite leg
-        arms = {sd: dict(flex=f, abduct=8.0 if st >= .5 else 10.0, elbow=e0+ek*max(0.0, f)) for sd, f in (('right', flex_r), ('left', flex_l))}
+        arms = {sd: dict(flex=f, abduct=5.0 if st >= .5 else 8.0, elbow=e0+ek*max(0.0, f)) for sd, f in (('right', flex_r), ('left', flex_l))}
         pose = dict(ch.STAND, trunk=g['trunk'], head=g['head'], arms=arms)
         j = ch.skeleton(figure(H), pose, (0.0, -y, h), UP, FORWARD)
         j = _body(j, yaw, lst, sway, -g['thorax']*math.cos(w), UP, FORWARD, right)
@@ -295,21 +304,27 @@ def crawl(H, a, fps):
     return dict(frames=out, loop=True, root_motion=True, speed_m_s=v)
 
 
+PALM_M, HAND_M = .035, .075               # a held rail runs through the closed fist: this far before the wrist and beyond it
+RUNG_AHEAD_M = .25                         # the body axis to the rungs on the crew tubes' ladders (crew_dynamics.tube_stage)
+
+
 def climb(H, a, fps, pitch):
     """Vertical ladder climb, facing the rungs, at climb_rungs_per_s: a hand and the opposite foot move up two rungs together while the
     other pair holds, so each limb holds half the cycle. Feet on the rungs' front edge, hands on rungs above the shoulders. Root motion
-    up (+Z). Rungs every `pitch` m in the plane Y = -0.30 (in front of the body)."""
-    rate = a['climb_rungs_per_s']*pitch; T = 2*pitch/rate; n = round(T*fps); l1, l2, la, lf = leg_lengths(H); yr = -.30; out = []
+    up (+Z). Rungs every `pitch` m in the plane RUNG_AHEAD_M in front of the body."""
+    rate = a['climb_rungs_per_s']*pitch; T = 2*pitch/rate; n = round(T*fps); l1, l2, la, lf = leg_lengths(H); yr = -RUNG_AHEAD_M; out = []
     right = ch.frame(UP, FORWARD)[0]; hip_y = yr+.28; foot_y = yr+.10
     reach = .97*(l1+l2); hip0 = math.sqrt(reach**2-(hip_y-foot_y)**2)+la+.02-pitch      # the leg nearly straight at the end of a hold
-    hand0 = math.floor((hip0+ch.P['shoulder_z']*H+.45)/pitch)*pitch      # a hold starts with the hand about 0.45 m above the shoulder
+    hand0 = math.floor((hip0+ch.P['shoulder_z']*H+.50)/pitch)*pitch      # a hold starts with the hand about 0.5 m above the shoulder
     def limb(t, off, base):
         """(height, held) of a limb: it holds its rung for half the cycle, then moves up two rungs. Limbs half a cycle out of phase
         start one rung lower, so the feet (and the hands) leapfrog on alternate rungs and every hold starts at the same body height."""
         off %= 1.0; ph = (t/T+off) % 1.0; lo = base-(pitch if off else 0.0)+2*pitch*math.floor(t/T+off)
         return (lo, True) if ph < .5 else (lo+2*pitch*smooth((ph-.5)/.5), False)
+    def lowest(off):
+        return hand0-(pitch if off % 1.0 else 0.0)+2*pitch*math.floor(t/T+off % 1.0)
     for i in range(n):
-        t = i*T/n; z = rate*t; contacts = []; ank = {}; toes = {}; hd = {}
+        t = i*T/n; z = rate*t; contacts = []; ank = {}; toes = {}; hd = {}; grip = {}
         for side, sg, off in (('right', 1, 0.0), ('left', -1, .5)):
             fz, held = limb(t, off, 0.0)
             if held:
@@ -318,16 +333,17 @@ def climb(H, a, fps, pitch):
             hz, held = limb(t, off+.5, hand0)
             if held:
                 contacts.append(f'hand_{side}')
-            hd[side] = (add(mul(right, sg*.17), (0.0, yr+.02, hz)), (0.0, 1.0, -.2))
-        j = ch.skeleton(figure(H), dict(ch.STAND, trunk=4.0, head=-15.0), (0.0, hip_y, hip0+z), UP, FORWARD, hands=hd)
-        out.append(frame_of(legs_to(j, H, ank, FORWARD, UP, toes), (0.0, 0.0, z), contacts))
+            grip[side] = CLOSED if held else CLOSED-.75*math.sin(math.pi*min(1.0, (hz-lowest(off+.5))/(2*pitch)))
+            hd[side] = (add(mul(right, sg*.17), (0.0, yr+PALM_M, hz-HAND_M)), add(mul(right, sg*.55), (0.0, .3, -1.0)))
+        j = ch.skeleton(figure(H), dict(ch.STAND, trunk=4.0, head=14.0), (0.0, hip_y, hip0+z), UP, FORWARD, hands=hd)
+        out.append(frame_of(legs_to(j, H, ank, FORWARD, UP, toes), (0.0, 0.0, z), contacts, grip, dict.fromkeys(SIDES, FORWARD)))
     return dict(frames=out, loop=True, root_motion=True, speed_m_s=rate, rung_pitch_m=pitch)
 
 
 def run(H, a, fps):
     """One running cycle (two steps) at run_speed_m_s and run_cadence_steps_min (LOCO-001, PROTOTYPE): each foot on the deck for
     run_stance_fraction of its cycle (so there are flight phases), swing arcs of run_step_height_m, a pelvis bob of one dip per step at
-    mid-stance, bent arms swinging with the opposite leg, the trunk leaning 7 deg into the run, the determinants of GAIT['run']. Root
+    mid-stance, bent arms swinging with the opposite leg, the trunk leaning into the run, the determinants of GAIT['run']. Root
     motion along -Y."""
     v = a['run_speed_m_s']; T = 120.0/a['run_cadence_steps_min']; st = a['run_stance_fraction']
     l1, l2, _, _ = leg_lengths(H); reach = .985*(l1+l2)
@@ -336,40 +352,43 @@ def run(H, a, fps):
     return dict(frames=out, loop=True, root_motion=True, speed_m_s=v)
 
 
-def _stance(H, drop, arms, trunk=0.0, head=0.0, fps=30):
-    """A standing frame with both feet planted where idle plants them and the pelvis `drop` m below standing."""
-    leg = sum(leg_lengths(H)[:3])*.995; right = ch.frame(UP, FORWARD)[0]
-    pose = dict(ch.STAND, trunk=trunk, head=head, arms=arms)
-    j = ch.skeleton(figure(H), pose, (0.0, .02*drop, leg-drop), UP, FORWARD)
-    ank = {s: (sg*ch.P['hip_x']*H*1.25*right[0], 0.0, ch.P['ankle']*H) for s, sg in zip(SIDES, (1, -1))}
-    return frame_of(legs_to(j, H, ank, FORWARD, UP), (0.0, 0.0, 0.0), ('foot_right', 'foot_left'))
+def _stance(H, drop, arms, trunk=0.0, head=0.0, heels=0.0, grip=RELAXED):
+    """A standing frame with both feet planted where idle plants them, the pelvis `drop` m below standing and moved back over the feet as
+    the trunk leans, the heels raised by `heels` deg about the balls of the feet."""
+    _, _, la, lf = leg_lengths(H); leg = sum(leg_lengths(H)[:3])*.995; right = ch.frame(UP, FORWARD)[0]
+    pose = dict(ch.STAND, trunk=trunk, head=head, arms=arms); ank = {}; toes = {}; held = []
+    j = ch.skeleton(figure(H), pose, (0.0, .55*drop, leg-drop), UP, FORWARD)
+    for s, sg in zip(SIDES, (1, -1)):
+        plant = (sg*ch.P['hip_x']*H*1.35*right[0], 0.0, la)
+        ank[s], f = _pivot_foot(plant, -heels, FORWARD, UP, lf, la, 'ball'); toes[s] = add(ank[s], f)
+        if heels < .1:
+            held.append(f'foot_{s}')
+    return frame_of(legs_to(j, H, ank, FORWARD, UP, toes), (0.0, 0.0, 0.0), held, grip)
 
 
-def _arms(flex, elbow, abduct=12.0):
+def _arms(flex, elbow, abduct=7.0):
     return dict(right=dict(flex=flex, abduct=abduct, elbow=elbow), left=dict(flex=flex, abduct=abduct, elbow=elbow))
 
 
 def jump(H, a, fps):
-    """The take-off (LOCO-001, PROTOTYPE): from standing the body crouches by jump_crouch_m with the arms swung back, then extends to
-    straight legs as the arms swing forward. Both feet stay planted: the runtime applies the jump impulse when this clip ends (the
+    """The take-off (LOCO-001, PROTOTYPE): from standing the body crouches by jump_crouch_m with the arms swung back, then the legs extend
+    onto the balls of the feet as the arms swing forward close to the body. The runtime applies the jump impulse when this clip ends (the
     legs' push is the physics impulse, not root motion)."""
-    T = a['jump_takeoff_s']; n = max(4, round(T*fps)); out = []; c = a['jump_crouch_m']
+    T = a['jump_takeoff_s']; n = max(4, round(T*fps)); out = []; c = a['jump_crouch_m']; down = .58
     for i in range(n):
-        t = i/(n-1); down = .6
-        drop = c*smooth(t/down) if t < down else c*(1-smooth((t-down)/(1-down)))
-        flex = -35.0*smooth(t/down) if t < down else -35.0+95.0*smooth((t-down)/(1-down))
-        out.append(_stance(H, drop, _arms(flex, 20.0+20.0*smooth(t/down)), trunk=18.0*drop/c, head=-4.0))
+        t = i/(n-1); k = smooth(t/down) if t < down else 1-smooth((t-down)/(1-down)); up = smooth((t-down)/(1-down))
+        out.append(_stance(H, c*k, _arms(-38.0*k+42.0*up, 18.0+22.0*k+42.0*up), trunk=30.0*k+4.0*up, head=18.0*k+4.0*up, heels=30.0*up))
     return dict(frames=out, loop=False, root_motion=False)
 
 
 def fall(H, a, fps):
-    """Airborne (LOCO-001, PROTOTYPE): a 1 s loop with the knees and hips a little bent, arms out for balance; no contacts. The body
-    follows its own ballistic path in the runtime."""
+    """Airborne (LOCO-001, PROTOTYPE): a 1 s loop with hips and knees bent, one leg ahead, the forearms forward close to the body; no
+    contacts. The body follows its own ballistic path in the runtime."""
     n = fps; out = []; leg = sum(leg_lengths(H)[:3])*.995
     for i in range(n):
         w = math.sin(2*math.pi*i/n)
-        pose = dict(ch.STAND, trunk=4.0, head=-6.0, hip=(22.0+4*w, 16.0-4*w), knee=(30.0+5*w, 24.0-5*w), ankle=(-12.0, -10.0),
-                    arms=dict(right=dict(flex=25.0+5*w, abduct=38.0, elbow=35.0), left=dict(flex=25.0-5*w, abduct=38.0, elbow=35.0)))
+        pose = dict(ch.STAND, trunk=8.0, head=2.0, hip=(42.0+3*w, 24.0-3*w), knee=(58.0+4*w, 48.0-4*w), ankle=(-22.0, -26.0),
+                    arms=dict(right=dict(flex=26.0+4*w, abduct=16.0, elbow=58.0), left=dict(flex=34.0-4*w, abduct=16.0, elbow=52.0)))
         out.append(frame_of(ch.skeleton(figure(H), pose, (0.0, 0.0, leg), UP, FORWARD), (0.0, 0.0, 0.0), ()))
     return dict(frames=out, loop=True, root_motion=False)
 
@@ -378,10 +397,11 @@ def land(H, a, fps):
     """Landing (LOCO-001, PROTOTYPE): feet planted, the legs absorb the touchdown down to land_crouch_m at a third of the clip and
     recover to standing; the arms come forward and settle."""
     T = a['land_s']; n = max(4, round(T*fps)); out = []; c = a['land_crouch_m']
+    peak = .3
     for i in range(n):
-        t = i/(n-1); k = .3
-        drop = c*math.sin(.5*math.pi*t/k) if t < k else c*(1-smooth((t-k)/(1-k)))
-        out.append(_stance(H, drop, _arms(30.0*drop/c, 15.0+35.0*drop/c, 14.0), trunk=14.0*drop/c, head=-6.0))
+        t = i/(n-1)
+        drop = c*math.sin(.5*math.pi*t/peak) if t < peak else c*(1-smooth((t-peak)/(1-peak)))
+        k = drop/c; out.append(_stance(H, drop, _arms(3.0+24.0*k, 16.0+42.0*k, 5.0+9.0*k), trunk=1.0+24.0*k, head=13.0*k))
     return dict(frames=out, loop=False, root_motion=False)
 
 
@@ -398,14 +418,108 @@ def step(H, a, fps):
                 contacts.append(f'foot_{side}')
             else:
                 lift = .6*a['step_height_m']*math.sin(math.pi*(ph-.6)/.4)
-            ank[side] = (sg*ch.P['hip_x']*H*1.25*right[0], 0.0, la+lift)
+            ank[side] = (sg*ch.P['hip_x']*H*1.35*right[0], 0.0, la+lift)
         dip = .01*math.cos(4*math.pi*t)
-        j = ch.skeleton(figure(H), dict(ch.STAND, trunk=2.0, head=-3.0), (0.0, 0.0, leg-.012-dip), UP, FORWARD)
+        j = ch.skeleton(figure(H), dict(ch.STAND, trunk=2.0, head=1.0, arms=_arms(4.0, 18.0, 5.0)), (0.0, 0.0, leg-.012-dip), UP, FORWARD)
         out.append(frame_of(legs_to(j, H, ank, FORWARD, UP), (0.0, 0.0, 0.0), contacts))
     return dict(frames=out, loop=True, root_motion=False)
 
 
-ACTIONS = ('idle', 'walk', 'sit', 'crawl', 'climb', 'run', 'jump', 'fall', 'land', 'step')
+def _weightless(H, pose, grip=RELAXED, reach=None):
+    """A frame of a free body: the middle of its joints lies at half the stature above the Root, where the runtime puts the body centre.
+    `reach` {side: (from the shoulder, elbow pole, palm)} places the hands (right, forward, up in the body's axes, fractions of an arm)."""
+    j = ch.skeleton(figure(H), pose, (0.0, 0.0, 0.0), UP, FORWARD); ax = ch.frame(UP, FORWARD); arm = (ch.P['upper_arm']+ch.P['forearm'])*H
+    world = lambda v: add(add(mul(ax[0], v[0]), mul(ax[1], v[1])), mul(ax[2], v[2]))
+    points = [v for k, v in j.items() if k.split('_')[0] in ('head', 'hip', 'knee', 'ankle', 'toe', 'shoulder') and k != 'head_up']
+    mid = [(min(p[k] for p in points)+max(p[k] for p in points))/2 for k in range(3)]; root = (0.0, -mid[1], .5*H-mid[2]); palms = {}; hands = {}
+    j = ch.skeleton(figure(H), pose, root, UP, FORWARD)
+    for side, (to, pole, palm) in (reach or {}).items():
+        hands[side] = (add(j[f'shoulder_{side}'], mul(world(to), arm)), world(pole)); palms[side] = world(palm)
+    if hands:
+        j = ch.skeleton(figure(H), pose, root, UP, FORWARD, hands=hands)
+    return frame_of(j, (0.0, 0.0, 0.0), (), grip, palms)
+
+
+def _between(a, b, t):
+    """A pose between two poses of equal shape (angles, nested by side)."""
+    if isinstance(a, dict):
+        return {k: _between(a[k], b[k], t) for k in a}
+    return tuple(_between(x, y, t) for x, y in zip(a, b)) if isinstance(a, tuple) else a+(b-a)*t
+
+
+DRIFT = dict(trunk=6.0, head=-10.0, hip=(38.0, 30.0), abduct=(6.0, 6.0), knee=(52.0, 44.0), ankle=(-24.0, -24.0),
+             arms=dict(right=dict(flex=42.0, abduct=18.0, elbow=62.0), left=dict(flex=36.0, abduct=18.0, elbow=68.0)))
+TUCK = dict(trunk=52.0, head=-14.0, hip=(122.0, 122.0), abduct=(3.0, 3.0), knee=(138.0, 138.0), ankle=(-16.0, -16.0),
+            arms=dict(right=dict(flex=52.0, abduct=12.0, elbow=60.0), left=dict(flex=52.0, abduct=12.0, elbow=60.0)))
+STREAM = dict(trunk=2.0, head=26.0, hip=(6.0, 10.0), abduct=(3.0, 3.0), knee=(10.0, 18.0), ankle=(-34.0, -34.0),
+              arms=dict(right=dict(flex=14.0, abduct=8.0, elbow=24.0), left=dict(flex=14.0, abduct=8.0, elbow=24.0)))
+
+
+def _hold(H, pose, fps, breath, reach=None):
+    n = 4*fps; out = []
+    for i in range(n):
+        w = math.sin(2*math.pi*i/n); out.append(_weightless(H, _between(pose, breath, .5+.5*w), reach=reach))
+    return dict(frames=out, loop=True, root_motion=False)
+
+
+def drift(H, a, fps):
+    """Weightless and at rest (PROTOTYPE): the neutral body posture, hips and knees bent and the forearms floating in front, slowly moving."""
+    looser = _between(DRIFT, ch.FLOAT, .25)
+    return _hold(H, DRIFT, fps, looser)
+
+
+def tuck(H, a, fps):
+    """Weightless and folded for a narrow passage (PROTOTYPE): thighs against the chest, the hands at the shins, the chin down."""
+    shins = {s: ((-sg*.04, .44, -.62), (sg*1.0, .1, -.6), (0.0, -1.0, 0.0)) for s, sg in zip(SIDES, (1, -1))}
+    return _hold(H, TUCK, fps, _between(TUCK, DRIFT, .05), shins)
+
+
+def push(H, a, fps):
+    """The push-off (PROTOTYPE): from a half tuck the legs drive straight and the body leaves stretched, the arms coming to its sides."""
+    n = round(.7*fps); crouch = _between(DRIFT, TUCK, .7); out = []
+    for i in range(n):
+        t = i/(n-1); pose = _between(DRIFT, crouch, smooth(t/.35)) if t < .35 else _between(crouch, STREAM, smooth((t-.35)/.4))
+        out.append(_weightless(H, pose))
+    return dict(frames=out, loop=False, root_motion=False)
+
+
+def glide(H, a, fps):
+    """Coasting after a push-off (PROTOTYPE): stretched, the head up into the travel, the legs trailing."""
+    return _hold(H, STREAM, fps, _between(STREAM, DRIFT, .12))
+
+
+def catch(H, a, fps):
+    """Arriving (PROTOTYPE): both hands reach ahead, close on the hold and the arms give as they take the body's motion."""
+    n = round(.8*fps); out = []
+    for i in range(n):
+        t = i/(n-1); out_, give = smooth(t/.4), smooth((t-.4)/.6); far = .55+.40*out_-.35*give
+        pose = _between(_between(STREAM, DRIFT, out_), _between(DRIFT, TUCK, .25), give)
+        reach = {s: ((sg*.12, .72*far, .60*far), (sg*.6, -.2, -1.0), (0.0, 1.0, 0.0)) for s, sg in zip(SIDES, (1, -1))}
+        out.append(_weightless(H, pose, FLAT+(CLOSED-FLAT)*smooth((t-.3)/.2), reach))
+    return dict(frames=out, loop=False, root_motion=False)
+
+
+def pull(H, a, fps):
+    """Hand over hand along a rail beyond the head (PROTOTYPE): each hand reaches past the head, closes, and stays on its hold while the
+    body passes it; the legs trail. The speed is that of a held hand against the body."""
+    T = 2.2; n = round(T*fps); out = []; far, near, held = .88, .30, .58; arm = (ch.P['upper_arm']+ch.P['forearm'])*H
+    for i in range(n):
+        reach = {}; grip = {}
+        for side, sg, off in zip(SIDES, (1, -1), (0.0, .5)):
+            ph = (i/n+off) % 1.0; back = (ph-held)/(1-held)
+            along = far-(far-near)*ph/held if ph < held else near+(far-near)*smooth(back)
+            away = .42 if ph < held else .42-.14*math.sin(math.pi*back)
+            grip[side] = CLOSED if ph < held else CLOSED-.8*math.sin(math.pi*back)
+            reach[side] = ((-sg*.02, away, along), (sg*.8, -.5, -.6), (0.0, 1.0, 0.0))
+        w = math.sin(2*math.pi*i/n); pose = dict(STREAM, hip=(10.0+4*w, 12.0-4*w), knee=(20.0+6*w, 22.0-6*w))
+        out.append(_weightless(H, pose, grip, reach))
+    return dict(frames=out, loop=True, root_motion=False, speed_m_s=round((far-near)*arm/(held*T), 4))
+
+
+LIBRARY = dict(idle=idle, walk=walk, sit=sit, crawl=crawl, climb=climb, run=run, jump=jump, fall=fall, land=land, step=step, drift=drift, tuck=tuck,
+               push=push, glide=glide, catch=catch, pull=pull)
+SHIP_BOUND = dict(sit='seat', climb='pitch')
+ACTIONS = tuple(LIBRARY)
 
 
 def proportions(bones, H):
@@ -423,9 +537,8 @@ def actions(H, a, fps, seat, pitch, P=None):
     saved = dict(ch.P)
     try:
         ch.P.update(P or {})
-        return dict(idle=idle(H, a, fps), walk=walk(H, a, fps), sit=sit(H, a, fps, seat), crawl=crawl(H, a, fps), climb=climb(H, a, fps, pitch),
-                    run=run(H, a, fps), jump=jump(H, a, fps), fall=fall(H, a, fps), land=land(H, a, fps), step=step(H, a, fps),
-                    rest=rest(H))
+        ship = dict(seat=seat, pitch=pitch)
+        return {name: build(H, a, fps, *([ship[SHIP_BOUND[name]]] if name in SHIP_BOUND else [])) for name, build in LIBRARY.items()} | dict(rest=rest(H))
     finally:
         ch.P.clear(); ch.P.update(saved)
 
@@ -435,7 +548,7 @@ def scale_source(frames, k):
     Stationary contacts stay stationary, so planted feet stay planted."""
     out = []
     for f in frames:
-        g = {key: (mul(v, k) if key not in ('head_up', 'face', 'contacts') and isinstance(v, tuple) and len(v) == 3 else v) for key, v in f.items()}
+        g = {key: (mul(v, k) if key not in ('head_up', 'face', 'contacts', 'grip', 'palms') and isinstance(v, tuple) and len(v) == 3 else v) for key, v in f.items()}
         out.append(g)
     return out
 

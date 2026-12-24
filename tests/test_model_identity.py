@@ -48,6 +48,20 @@ class ModelIdentity(unittest.TestCase):
         unrecorded = {'thumbs': {'ship-side': {'class': 'MODEL'}}}
         self.assertEqual(model_identity.freshness(unrecorded, identity)['pictures'][0]['state'], 'UNRECORDED')
 
+    def test_a_new_suit_makes_the_pictures_of_people_stale(self):
+        crew = {'human': {'newcomer': {'stature': 1.7}}, 'outfit': {}, 'crew_palette': {'panel': '#1F4E79'}, 'actions': {'walk_speed_m_s': 1.2}}
+        recoloured = {**crew, 'crew_palette': {'panel': '#7A1F1F'}}
+        faster = {**crew, 'actions': {'walk_speed_m_s': 1.4}}
+        before, after = (model_identity.figure_digest(c, {}, []) for c in (crew, recoloured))
+        self.assertNotEqual(before, after)
+        self.assertEqual(before, model_identity.figure_digest(faster, {}, []))
+        pictures = {'thumbs': {'sim-flight': {'class': 'SIM', 'figure': before}, 'sim-dust': {'class': 'SIM'}}}
+        identity = {**model_identity.baseline_identity(AFTER_TABS_MOVED), 'figure': before}
+        self.assertTrue(model_identity.freshness(pictures, identity)['fresh'])
+        stale = model_identity.freshness(pictures, {**identity, 'figure': after})
+        self.assertEqual([(r['picture'], r['state']) for r in stale['pictures']], [('sim-flight', 'STALE')])
+        self.assertEqual(len(model_identity.problems(stale)), 1)
+
 
 if __name__ == '__main__':
     unittest.main()

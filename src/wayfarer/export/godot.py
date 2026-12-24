@@ -18,10 +18,11 @@ from mathutils import Matrix, Vector
 ROOT = Path(__file__).resolve().parents[3]
 sys.path[:0] = [str(ROOT / 'src/wayfarer'), str(ROOT / 'src/wayfarer/build')]
 from spec import load, digest
-from common import apply_look, pose_configuration, pose_transfer, pose_timeline, pose_drive_state, pose_forward_state, pose_radiator_state, OWNER
+from common import apply_hero_finish, apply_look, pose_configuration, pose_transfer, pose_timeline, pose_drive_state, pose_forward_state, pose_radiator_state, OWNER
 import sim_rig
 import flight_timeline
 import human_entry
+import film_sets
 import look
 import production_detail
 import representation
@@ -424,6 +425,7 @@ def export(root, preset='COAST', out=None, identity=None, draco=False):
     bpy.ops.wm.open_mainfile(filepath=str(root / 'assets/wayfarer' / (s['vehicle']['asset'] + '.blend')))
     # FUT-003: the runtime shows the S004 look ([look]); the saved assets keep their review colours.
     looked = apply_look(s)
+    hero_finishes = apply_hero_finish(s)
     lamps = look.lights(s)
     pose_configuration(s, preset)
     if preset == 'DOCKED':
@@ -522,9 +524,11 @@ def export(root, preset='COAST', out=None, identity=None, draco=False):
                 q = emitter[1]
                 light = {'class': q['cls'], 'kelvin': q['kelvin'], 'color': list(q['color']), 'energy': q['energy'], 'range_m': q['range_m'],
                          'offset_m': q['offset_m'], 'centre_local_runtime_m': runtime_vector(centre)}
+        slot_of_face = [p.material_index for p in mesh.polygons]     # Blender's materials.clear() sets every face back to slot 0
         mesh.materials.clear()
         for mat in source_mats:
             mesh.materials.append(surface(mat, obj.color[3], materials))
+        mesh.polygons.foreach_set('material_index', slot_of_face)
         # RT-005: placements whose evaluated meshes are equal (positions, faces, corner normals, UVs, per-face materials and the
         # runtime materials themselves) share one mesh, so the GLB stores it once; each placement keeps its node, transform and record.
         key = mesh_signature(mesh) if os.environ.get('WF_EXPORT_SHARE_MESHES', '1') != '0' else name     # '0': no sharing (RT-005 A/B only)
@@ -665,6 +669,8 @@ def export(root, preset='COAST', out=None, identity=None, draco=False):
                  'rule': 'FUT-003 presentation layer: materials carry the [look] surface classes; node records with `light` are emitting '
                          'surfaces with their light class (colour, energy, range) and emitter centre in the node frame. Not a lighting '
                          'design, power or heat allocation.',
+                 'hero': dict(look.runtime_hero(s), finishes=dict(sorted(hero_finishes.items()))),
+                 'film_sets': film_sets.runtime(s),
                  # FUT-003 step 2 in the runtime: the flight timeline's First Ignition look (hero_preview.dress), applied at run time.
                  'exterior': dict(look.runtime_exterior(s, radiator_health.configuration_state(s, 'FIRST_IGNITION')['thermal_state']),
                      grammar=look.runtime_grammar(s),

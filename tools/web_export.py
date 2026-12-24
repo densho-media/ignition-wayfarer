@@ -34,7 +34,9 @@ import urllib.request
 import explore_parts
 import explore_preview
 import model_identity
+import play_characters
 import pipeline
+import room_files
 import story
 import web_identity
 import web_play
@@ -57,6 +59,7 @@ THREE_FILES = [('build/three.module.min.js', 'three.module.min.js'), ('LICENSE',
                    'utils/BufferGeometryUtils.js', 'environments/RoomEnvironment.js')],
                *[(f'examples/jsm/libs/draco/gltf/{p}', f'draco/{p}') for p in ('draco_decoder.wasm', 'draco_wasm_wrapper.js')]]
 CACHE = Path.home() / '.cache/wayfarer/web'
+COUCH_FIGURE = f'engineering/{play_characters.COUCH_FILE}'
 GLB_LIMIT = 95_000_000          # GitHub Pages refuses files over 100 MB
 SITE_LIMIT = 900_000_000        # GitHub Pages: a published site may be at most 1 GB
 # Download budgets per experience (bytes before compression), set from the 2026-10-22 measurement with headroom: start page 6.6 kB,
@@ -241,13 +244,13 @@ def run(root, out=None, pipeline_run=None, draco=True, with_play=True, native=Fa
             play_job = threading.Thread(target=build_play, name='play-build')
             play_job.start()
         try:
-            return _assemble(root, run_dir, work, site, built, revision, dirty, draco, with_play, play_job, play_box, staged, started, release_build)
+            return _assemble(root, run_dir, work, site, built, revision, dirty, draco, with_play, play_job, play_box, staged, started, release_build, characters)
         finally:
             if play_job:
                 play_job.join()
 
 
-def _assemble(root, run_dir, work, site, built, revision, dirty, draco, with_play, play_job, play_box, staged, started, release_build=False):
+def _assemble(root, run_dir, work, site, built, revision, dirty, draco, with_play, play_job, play_box, staged, started, release_build=False, characters=None):
     """The viewer export and the site around it (run holds the write lock); the play build runs meanwhile in play_job."""
     log = run_dir / 'export.log'
     t0 = time.monotonic()
@@ -271,6 +274,8 @@ def _assemble(root, run_dir, work, site, built, revision, dirty, draco, with_pla
         engineering = story.build(root, site, revision=revision, built=pipeline.utc_now()[:10], play=with_play)
     except (RuntimeError, ValueError, OSError, KeyError) as error:
         return {'result': 'FAIL', 'step': 'engineering', 'reason': str(error)[-2000:], 'run_dir': str(run_dir)}
+    if characters:
+        shutil.copy2(Path(characters) / play_characters.COUCH_FILE, site / COUCH_FIGURE)
     # The Wayfarer Operating System: wos.json and the ship line baked into every page (tools/wos.py, docs/WOS.md).
     shell = wos.build(site, engineering.pop('register', None))
     if shell['problems']:
@@ -301,6 +306,8 @@ def _assemble(root, run_dir, work, site, built, revision, dirty, draco, with_pla
     shield_file = f'model/shield-{hashlib.sha256(shield_text.encode()).hexdigest()[:12]}.glsl'
     (viewer / shield_file).write_text(shield_text)
     shield = manifest['look']['exterior']['grammar'].get('fractal_shield')
+    hero = dict(manifest['look']['hero'], sky_glsl=(root / 'godot/shaders/hero_sky.gdshaderinc').read_text())
+    hero.pop('finishes')
     # Vertex drive states (owner brief 2026-11-14): the one shared effect definition's opacities per named state and engine, keyed by
     # the GLB nodes that carry each effect object (vertex_cluster.effect_states); none when the Fiji representation is active.
     drive_file = engine_file = geometry_file = None
@@ -369,7 +376,7 @@ def _assemble(root, run_dir, work, site, built, revision, dirty, draco, with_pla
              'three': THREE['version'], 'draco': draco, 'spec_hash': manifest['spec_hash'], 'source_map_hash': manifest['source_map_hash'],
              'coordinates': manifest['coordinates'], 'bounds_runtime_m': manifest['bounds_runtime_m'], 'triangles': manifest['triangles'],
              'glb': {**{k: glb[k] for k in ('bytes', 'nodes', 'mesh_nodes', 'meshes', 'materials', 'extensions_required')}, 'json_chunk_bytes': {'export': slim[0], 'browser': slim[1]}},
-             'glb_sha256': glb_sha, 'glb_file': glb_file, 'nodes_file': nodes_file, 'holo_file': holo_file, 'shield_file': shield_file, 'drive_file': drive_file,
+             'glb_sha256': glb_sha, 'glb_file': glb_file, 'nodes_file': nodes_file, 'holo_file': holo_file, 'shield_file': shield_file, 'hero': hero, 'drive_file': drive_file,
              'engine_file': engine_file, 'engine_parts_file': geometry_file, 'fuel_file': fuel_file,
              'shield': shield, 'pipeline': built, 'model_identity': site_identity(root, built, release_build)}
     (viewer / 'build.json').write_text(json.dumps(build, indent=2) + '\n')
@@ -382,6 +389,7 @@ def _assemble(root, run_dir, work, site, built, revision, dirty, draco, with_pla
         (site / 'play').mkdir(parents=True, exist_ok=True)
         for src in sorted(staged.iterdir()):
             shutil.copy2(src, site / 'play' / src.name)
+        room_files.write_rooms(run_dir / 'play/godot/generated', site / 'sets')
         (site / 'play/play.json').write_text(json.dumps({
             'entry': play['entry'], 'bytes': play['bytes'], 'loads': play['loads'], 'godot': play['godot'],
             'godot_short': web_play.GODOT['version'], 'scene': play['scene'], 'git_revision': revision}, indent=1) + '\n')
@@ -431,7 +439,7 @@ def release_record(root, site, build, play, revision, dirty, built, engineering=
     files = {p.relative_to(site).as_posix(): {'bytes': p.stat().st_size, 'sha256': pipeline.sha256(p)}
              for p in sorted(site.rglob('*')) if p.is_file()}
     size = lambda names: sum(files[n]['bytes'] for n in names)
-    viewer_files = ['site.css', 'wos.js', 'viewer/index.html', 'viewer/viewer.css', 'viewer/viewer.js', 'viewer/appearance.js', 'viewer/shield.js', 'viewer/build.json',
+    viewer_files = ['site.css', 'wos.js', 'viewer/index.html', 'viewer/viewer.css', 'viewer/viewer.js', 'viewer/appearance.js', 'viewer/shield.js', 'viewer/hero-look.js', 'viewer/build.json',
                     f"viewer/{build['nodes_file']}", f"viewer/{build['shield_file']}",
                     f"viewer/{build['glb_file']}", *[n for n in files if n.startswith('viewer/vendor/') and n.endswith(('.js', '.wasm'))]]
     inspect_files = [f"viewer/{build['engine_file']}", f"viewer/{build['engine_parts_file']}", 'viewer/inspect.js'] if build.get('engine_file') else []
@@ -518,6 +526,8 @@ def verify_site(site, release, release_build=False):
         if not release['model']['identity']['verified']:
             problems.append('model identity unverified: a release build needs --pipeline-run with an empty geometry diff against the current baseline')
         problems += model_identity.problems(release['model']['pictures'])
+        if COUCH_FIGURE not in release['files']:
+            problems.append(f'{COUCH_FIGURE} is missing: the couch pages would show an empty couch (a release build needs --characters)')
     play_pages = set(release['experiences'].get('play', {}).get('files', {}).values())
     for page in sorted(p for p in site.rglob('*') if p.suffix in ('.html', '.js', '.css') and 'vendor' not in p.parts):
         if page.parent.name == 'play' and page.name in play_pages - {release['experiences']['play']['files']['html']}:

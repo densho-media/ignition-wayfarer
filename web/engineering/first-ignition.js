@@ -2,7 +2,7 @@
 // published: the hub common-mode runaway of lab/studies/first-ignition-d/ship.py (each lattice held at saturation at constant exhaust
 // velocity, F = 2P/ve), heat as sigma T^4 on the radiator area left. Timing of the event and of people is PROTOTYPE (first_ignition.json "play").
 import { init } from './human-model.js';
-import { couchParts, panoTurn, couchEye, archGroup, stationFov } from './couch-scene.js';
+import { couchParts, panoTurn, couchEye, archGroup, stationFov, crewFigure } from './couch-scene.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -69,7 +69,7 @@ function script(Z, s) {
   const P = D.plant, L = D.play, k = Z.k.find(v => v > 0) || 0;
   if (Z.exact) return;
   if (s >= 0) once(Z, 'lit', 'lattice', 'Lattices conducting. Fields coming up on all four, N1 to N4 tracking together.');
-  if (s >= L.activate_s) once(Z, 'rated', 'drive', `Rated power on four engines. ${(P.thrust_N / P.departure_t / 1e3 / G0).toFixed(2)} G, as planned.`);
+  if (s >= L.activate_s) once(Z, 'rated', 'drive', `Rated power on four engines. ${(P.thrust_N / P.departure_t / 1e3 / G0).toFixed(2)} g, as planned.`);
   if (s >= L.activate_s + 30) once(Z, 'track', 'navigator', 'Trajectory nominal. The way ahead is empty.');
   if (k > 1.05) once(Z, 'hot', 'lattice', `Lattice temperatures are up on all four engines. Fields at ${Math.round(Z.B.find(v => v > 0) || 0)} T and climbing.`);
   if (k > 1.06) once(Z, 'fc1', 'fc', 'All engines within limits.');
@@ -78,11 +78,11 @@ function script(Z, s) {
   if (Z.T > L.heat_warn_K) once(Z, 'fc2', 'fc', 'Thermal within limits.');
   if (Z.T > L.cell_loss_above_K) once(Z, 'cells', 'lattice', `Radiator cells over ${L.cell_loss_above_K.toLocaleString('en')} K. I am isolating them as they fail; every cell I lose makes the rest run hotter.`, 'warn');
   if (k > P.k_sat - 0.01) once(Z, 'sat', 'drive', `All four lattices are at saturation, ${P.field_sat_T} T. They will hold there on their own. Nothing in the physics will bring them down.`);
-  if (s >= DAY) once(Z, 'load', 'physician', `${Z.g.toFixed(2)} G. Everyone can walk, sleep and work at this load. The load is not the danger here. The clock is.`);
+  if (s >= DAY) once(Z, 'load', 'physician', `${Z.g.toFixed(2)} g. Everyone can walk, sleep and work at this load. The load is not the danger here. The clock is.`);
   if (Z.area < 0.9) once(Z, 'area90', 'lattice', 'Ten per cent of the radiator isolated.', 'warn');
   if (Z.area < 0.7) once(Z, 'area70', 'lattice', 'Thirty per cent of the radiator isolated. The rest is getting hotter faster.', 'alert');
   const week = Math.floor(Z.t / DAY / 7);
-  if (week >= 1) once(Z, 'week' + week, 'navigator', `Day ${week * 7}. ${speed(Z.v, P)}, ${Z.g.toFixed(2)} G. The tank ${canStop(Z) ? 'can still stop us' : 'can no longer stop us'}.`, canStop(Z) ? '' : 'warn');
+  if (week >= 1) once(Z, 'week' + week, 'navigator', `Day ${week * 7}. ${speed(Z.v, P)}, ${Z.g.toFixed(2)} g. The tank ${canStop(Z) ? 'can still stop us' : 'can no longer stop us'}.`, canStop(Z) ? '' : 'warn');
 }
 
 // what the crew can do: the buttons of the page call act(); the check calls it from a plan
@@ -91,7 +91,7 @@ export function act(Z, what, pair) {
   if (what === 'light' && Z.lit == null) { Z.lit = Z.t; say(Z, 'commander', 'Lighting the drive. Couches locked, everyone down.'); say(Z, 'fc', 'Ignition sequence. Lattice activation.'); }
   else if (what === 'shutdown' && !Z.shutdown && Z.lit != null) {
     Z.shutdown = { t: Z.t }; say(Z, 'commander', 'Flight computer, shut the drive down. All four.'); say(Z, 'fc', 'Shutdown command accepted. Shutdown complete.');
-    say(Z, 'drive', `It is not. We are still at ${Z.g.toFixed(2)} G. The dumps were never called.`, 'alert');
+    say(Z, 'drive', `It is not. We are still at ${Z.g.toFixed(2)} g. The dumps were never called.`, 'alert');
   } else if (what === 'diagnose' && Z.shutdown && !Z.diag) {
     Z.diag = { t: Z.t, p: 0, done: false }; say(Z, 'commander', 'Drive and lattice engineers: find out why it will not stop.');
     say(Z, 'lattice', `On it. Give us about ${L.diagnose_h} hours.`);
@@ -150,26 +150,13 @@ function box(w, h, d, m, x, y, z) { const o = new THREE.Mesh(new THREE.BoxGeomet
 function buildScene() {
   const S = { scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(82, 1, 0.03, 40) }, sc = S.scene;
   sc.background = new THREE.Color('#0A1018');
-  const suit = mat('#8E98A6', { roughness: 0.92 }), glove = mat('#2A2F37', { roughness: 0.85 }), strap = mat('#D8A24A', { roughness: 0.8 });
+  const strap = mat('#D8A24A', { roughness: 0.8 });
   const frame = mat('#3A4654', { roughness: 0.55, metalness: 0.5 }), trim = mat(css('--accent') || '#8C83C5', { roughness: 0.6 });
   sc.add(new THREE.HemisphereLight('#B9CCE2', '#1A222C', 1.5));
   const key = new THREE.PointLight('#E6EEF8', 22, 12, 1.4); key.position.set(0.4, 2.2, 0.1); sc.add(key);
   S.warn = new THREE.PointLight('#FFB14A', 0, 7, 1.6); S.warn.position.set(-0.6, 1.4, 1.0); sc.add(S.warn);
   const lap = new THREE.PointLight('#FFE9CF', 2.2, 2.5, 1.5); lap.position.set(0, 0.75, 0.25); sc.add(lap);
-  // the body on the couch: chest, legs, arms on the armrests, the harness
-  sc.add(ball(0.215, 0.135, 0.25, suit, 0, 0.09, -0.13), ball(0.19, 0.115, 0.2, suit, 0, 0.07, 0.2));
-  // legs and hands in the production couch's burn pose (human_g.json couch.joints and grip), or the study's
-  const J = H.couch.joints, G = H.couch.grip;
-  const hip = J ? J.hip : [0.1, 0.36], knee = J ? J.knee : [0.5, 0.74], ankle = J ? J.ankle : [0.27, 1.2], toe = J ? J.toe : [0.31, 1.4];
-  const hand = G ? [G[0] - 0.015, G[1] - 0.035, G[2] - 0.02] : [0.31, 0.175, 0.41], elbow = G ? [0.35, 0.085, G[2] - 0.27] : [0.345, 0.085, 0.07];
-  for (const sx of [-1, 1]) {
-    sc.add(limb([sx * 0.11, hip[0], hip[1]], [sx * 0.135, knee[0], knee[1]], 0.075, suit), limb([sx * 0.135, knee[0], knee[1]], [sx * 0.13, ankle[0], ankle[1]], 0.06, suit));
-    sc.add(limb([sx * 0.13, ankle[0], ankle[1] + 0.02], [sx * 0.13, toe[0], toe[1]], 0.05, glove));
-    sc.add(limb([sx * 0.25, 0.1, -0.24], [sx * elbow[0], elbow[1], elbow[2]], 0.052, suit), limb([sx * elbow[0], elbow[1], elbow[2]], [sx * hand[0], hand[1] - 0.025, hand[2] - 0.05], 0.044, suit));
-    sc.add(box(0.085, 0.05, 0.1, glove, sx * hand[0], hand[1], hand[2]));
-    if (!J) sc.add(limb([sx * 0.105, 0.2, -0.36], [sx * 0.02, 0.232, -0.04], 0.021, strap));   // the production couch draws its own harness
-  }
-  if (!J) sc.add(limb([-0.2, 0.15, 0.17], [0.2, 0.15, 0.17], 0.021, strap));
+  crewFigure(THREE).add(sc, true);
   // the acceleration couch of lab/studies/acceleration-couch (MODEL), the same parts the Blender variant draws; its screen is the display below
   sc.add(couchParts(THREE, H.couch.parts, { shell: mat('#C9CED4', { roughness: 0.5 }), gel: mat('#29384A', { roughness: 0.9 }), pad: mat('#1C2530', { roughness: 0.95 }),
     frame, accent: trim, strap, sensor: mat('#4FB8B2', { roughness: 0.6 }), screen: null }));
@@ -201,7 +188,7 @@ function drawScreen(Z) {
   }
   // the ship: acceleration, speed, heat, propellant
   const x0 = 540; c.font = '600 84px ui-monospace, monospace'; c.fillStyle = ink; c.fillText(Z.g.toFixed(2), x0, 150);
-  c.font = '600 28px ui-monospace, monospace'; c.fillStyle = dim; c.fillText('G', x0 + 214, 150);
+  c.font = '600 28px ui-monospace, monospace'; c.fillStyle = dim; c.fillText('g', x0 + 214, 150);
   const rows = [['SPEED', speed(Z.v, P), Z.v / P.c_m_s >= P.mission_v_c ? warn : ink],
     ['HOT LOOP', `${Math.round(Z.T).toLocaleString('en')} K`, Z.T > P.ceiling_K - 100 ? bad : Z.T > D.play.heat_warn_K ? warn : ink],
     ['RADIATOR', `${(Z.area * 100).toFixed(1)} %`, Z.area < 0.95 ? warn : ink],
@@ -240,7 +227,7 @@ function render(Z) {
     $$('#ig-actions button').forEach(b => { b.onclick = () => press(b.value); });
   }
   const diag = Z.diag ? (Z.diag.done ? 'found' : `${Math.round(Z.diag.p * 100)} %`) : '—';
-  $('#ig-status').innerHTML = `<dl><div><dt>Acceleration</dt><dd>${Z.g.toFixed(2)} G</dd></div><div><dt>Speed</dt><dd>${speed(Z.v, P)}</dd></div>
+  $('#ig-status').innerHTML = `<dl><div><dt>Acceleration</dt><dd>${Z.g.toFixed(2)} g</dd></div><div><dt>Speed</dt><dd>${speed(Z.v, P)}</dd></div>
     <div><dt>Hot loop</dt><dd>${Math.round(Z.T).toLocaleString('en')} K</dd></div><div><dt>Radiator left</dt><dd>${(Z.area * 100).toFixed(1)} %</dd></div>
     <div><dt>Can still stop</dt><dd class="${canStop(Z) ? 'ok' : 'bad'}">${canStop(Z) ? 'yes' : 'no'}</dd></div><div><dt>Diagnosis</dt><dd>${diag}</dd></div></dl>`;
   if (Z.log.length !== ui.drawn) {
@@ -255,7 +242,7 @@ function outcome(Z) {
   const e = Z.ended, st = D.study, el = $('#ig-outcome'); el.dataset.done = '1';
   const head = { stopped: 'You stopped the drive', empty: 'The tank ran dry', heat: 'The radiators gave out first', time: 'The record closes' }[e.why];
   el.innerHTML = `<h2>${head} on day ${e.day.toFixed(1)}</h2>
-  <dl class="ig-sum"><div><dt>Speed</dt><dd>${e.v_c.toFixed(4)} c</dd></div><div><dt>Peak load</dt><dd>${e.g_peak.toFixed(2)} G</dd></div>
+  <dl class="ig-sum"><div><dt>Speed</dt><dd>${e.v_c.toFixed(4)} c</dd></div><div><dt>Peak load</dt><dd>${e.g_peak.toFixed(2)} g</dd></div>
   <div><dt>Propellant left</dt><dd>${Math.round(e.propellant_t).toLocaleString('en')} t</dd></div><div><dt>Can stop</dt><dd>${e.can_stop ? 'yes' : 'no'}</dd></div>
   <div><dt>Home at</dt><dd>${e.can_stop ? e.return_c.toFixed(4) + ' c' : '—'}</dd></div><div><dt>Radiator left</dt><dd>${(e.area * 100).toFixed(1)} %</dd></div></dl>
   <p>${e.can_stop ? 'The ship can still turn, stop and come home on what is left in the tank.' : `After about day ${st.latest_stop_day.toFixed(0)} the tank cannot stop the ship any more: what is left only bends the way out.`}</p>

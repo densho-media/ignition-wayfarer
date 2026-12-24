@@ -148,16 +148,14 @@ func _run_at_ship_time() -> void:
 	if flight != null:
 		flight.warp_i = 0
 
-## The line a perspective shows on arrival: the shared clock and the part the visitor came from, by its export ID.
+## The line a perspective shows on arrival: the shared clock and where the visitor came from.
 func arrival_line() -> String:
 	var t := "Ship time %s." % clock_text()
 	if not arrived_from.is_empty():
 		if arrived_from.get("perspective") == "helm":
 			t += " You left the helm; the ship flies on at normal time (%s)." % flight_line().trim_prefix("Flight ")
 		else:
-			t += " You left the %s at %s (%s, %s)." % ["walk" if arrived_from.get("perspective") == "interior" else "spacewalk",
-				str(arrived_from.get("id", "")), str(arrived_from.get("assembly", "")).to_lower().replace("_", " "),
-				str(arrived_from.get("zone", "")).to_lower().replace("_", " ")]
+			t += " You were %s before." % ("inside" if arrived_from.get("perspective") == "interior" else "outside")
 		if perspective == "helm" and flight != null:
 			t += " Flight T+%s, as you left it to run." % WfFlightModel.met_text(flight.met)
 	return t

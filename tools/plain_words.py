@@ -14,7 +14,7 @@ RULES = [(re.compile(p), r) for p, r in (
     (rf'\s*\((?:see )?(?:owner )?{CITE}(?:(?:,| and| to|;| or) ?{CITE})*\)', ''),
     (r'\s*\(owner [^)]*\)', ''),
     (r'\b(?:FX|SR)-[A-Z]?\d+[a-z]? (?=\w)', ''),
-    (r'\b0\.25 g\b', '0.25 G'),
+    (r'(\d) ?G\b(?!\.?U)', r'\1 g'),
     (r'\bIGNITION canon\b', 'IGNITION setting'),
     (r'(?i)\bnothing (?:on this page|here) is canon\b', 'All of this is a what-if, not part of the official design'),
     (r'(?i)\bnot yet canon\b', 'not yet part of the official design'),
@@ -24,6 +24,7 @@ RULES = [(re.compile(p), r) for p, r in (
     (r'\bFDP-1\b', 'the single-nozzle drive'),
     (r'\b[Tt]he canon ([a-z])', r'the official \1'),
     (r'\bcanon ([a-z])', r'official \1'),
+    (r'\bCanon ([a-z])', r'The official design \1'),
     (r'\bin canon\b', 'in the official design'),
     (r'\b(?:the )?canon\b', 'the official design'),
     (r'\bThe (?:approved|released) (?:Wayfarer \()?WSI-1\.1\)?(?: ship)?\b', 'Today\'s ship'),
@@ -43,7 +44,7 @@ RULES = [(re.compile(p), r) for p, r in (
     (r'\bTrack R\b', 'research'),
     (r'\bProject FORTRESS\b', 'the hard-burn studies'),
     (r'\bFortress-F\b', 'the braced ship'),
-    (r'\bFortress-S\b', 'the 3 G ship'),
+    (r'\bFortress-S\b', 'the 3 g ship'),
     (r'\bFORTRESS\b', 'the bracing'),
     (r'\bT0\d V4\b|\bVertex V4\b', 'the full package'),
     (r'\bDPA-\d\'s\b', 'the first estimate\'s'),
@@ -58,9 +59,13 @@ RULES = [(re.compile(p), r) for p, r in (
     (r'\bISSA\b', 'systems study'),
     (r'\bFDA\b', 'drive study'),
     (r'\bMAT2-F\b', 'the mixed-material frame'),
+    (r'\bFG-(\d)', r'shape \1'),
+    (r'\bSTN-002\b', 'the station'),
     (r'\bPMDS\b', 'the material tables'),
     (r'\bowner-selected\b', 'chosen'),
     (r'\bowner decision open\b', 'not decided yet'),
+    (r'\buntil the owner confirms it\b', 'until it is confirmed'),
+    (r'\bEC-1 reconciled ship\b', 'today\'s ship'),
 )]
 SKIP = re.compile(r'(<(script|style|code)\b.*?</\2>|<!--.*?-->|<[^>]*>)', re.S)
 
@@ -68,13 +73,16 @@ SKIP = re.compile(r'(<(script|style|code)\b.*?</\2>|<!--.*?-->|<[^>]*>)', re.S)
 def sentence(text):
     for pattern, plain in RULES:
         text = pattern.sub(plain, text)
-    return re.sub(r'(^|[.!?] )(today\'s ship|the braced ship|the 3 G ship|the first estimate|the dust study|the single-nozzle drive|our own choice|physics today|fictional advance|an earlier engine study|the official)', lambda m: m.group(1) + m.group(2)[0].upper() + m.group(2)[1:], text)
+    return re.sub(r'(^|[.!?] )(today\'s ship|the braced ship|the 3 g ship|the first estimate|the dust study|the single-nozzle drive|our own choice|physics today|fictional advance|an earlier engine study|the official)', lambda m: m.group(1) + m.group(2)[0].upper() + m.group(2)[1:], text)
 
 
-def _outside_basis(markup):
+SOURCE_FOLD = r'<details class="(?:fold basis|[\w -]*wos-facts-src)'
+
+
+def outside_basis(markup):
     """The markup as (plain part, kept part) pairs: a basis fold with everything nested in it is kept."""
     start = 0
-    for m in re.finditer(r'<details class="fold basis"', markup):
+    for m in re.finditer(SOURCE_FOLD, markup):
         if m.start() < start:
             continue
         depth, end = 0, len(markup)
@@ -90,7 +98,7 @@ def _outside_basis(markup):
 
 def page_text(markup):
     out = []
-    for open_part, basis in _outside_basis(markup):
+    for open_part, basis in outside_basis(markup):
         pieces, last = [], 0
         for m in SKIP.finditer(open_part):
             pieces += [sentence(open_part[last:m.start()]), m.group(0)]

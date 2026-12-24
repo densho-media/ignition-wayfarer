@@ -155,11 +155,11 @@ def element(assembly, family, name, material, cls, function, vs, fs, bevel=0.0):
                 vs=[tuple(map(float, v)) for v in vs], fs=[tuple(q) for q in fs], bevel=bevel)
 
 
-def lettering(assembly, family, name, material, function, text, centre, right, up, height):
+def lettering(assembly, family, name, material, function, text, centre, right, up, height, **shape):
     """Stencilled text (the generator converts it to a mesh): centred at centre on the plane right x up, letters height tall, read facing
     the plane's normal (right x up). Restrained identification only: hatch, port and panel IDs, never livery."""
     q = element(assembly, family, name, material, 'ARTISTIC', function, [], [])
-    q.update(text=text, centre=tuple(centre), right=tuple(right), up=tuple(up), height=height)
+    q.update(text=text, centre=tuple(centre), right=tuple(right), up=tuple(up), height=height, **shape)
     return q
 
 

@@ -27,6 +27,7 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path[:0] = [str(ROOT/'src/wayfarer'), str(ROOT/'src/wayfarer/build'), str(ROOT/'src/wayfarer/components')]
 import characters as ch
 import human_system as hs
+import outfit
 from common import OWNER, begin, save, tag
 from spec import load
 
@@ -107,14 +108,11 @@ def limit_weights(o, rig, n):
             groups[g].add([v.index], x/total, 'REPLACE')
 
 
-def suit_and_skin(body, sys_, q, outfits=None):
-    """Clay or MPFB texture skin; with `suit`, every face outside the skin groups wears the review under-suit, or, with `outfit`, the
-    zones of [outfit.<name>] (FUT-003: materials painted on the faces, no geometry)."""
+def suit_and_skin(body, sys_, q):
+    """Clay or MPFB texture skin; with `suit`, every face outside the skin groups wears the review under-suit (an `outfit` covers it)."""
     if q['skin'] == 'clay':
         body.data.materials.clear(); body.data.materials.append(review_material('WF_MAT_Human_Clay', sys_['clay_rgb']))
-    if q.get('outfit'):
-        return dress(body, sys_, outfits[q['outfit']])
-    if not q.get('suit'):
+    if not q.get('suit') or q.get('outfit'):
         return
     body.data.materials.append(review_material('WF_MAT_Human_UnderSuit', sys_['suit_rgb'])); suit = len(body.data.materials)-1
     idx = {g.index for g in body.vertex_groups if g.name in sys_['skin_groups']}
@@ -123,70 +121,23 @@ def suit_and_skin(body, sys_, q, outfits=None):
         p.material_index = 0 if all(skin[i] for i in p.vertices) else suit
 
 
-def dress(body, sys_, outfit):
-    """FUT-003 S004 outfit: each face outside the skin groups takes the last zone of the outfit it matches (data/characters.toml [outfit.*]);
-    a face's bone is its vertices' most common dominant deform bone, positions are the rest pose. Returns {zone: faces}."""
-    from collections import Counter
-    rig = body.parent; bones = rig.data.bones; names = {g.index: g.name for g in body.vertex_groups}
-    idx = {g.index for g in body.vertex_groups if g.name in sys_['skin_groups']}
-    skin = [any(e.group in idx and e.weight > .5 for e in v.groups) for v in body.data.vertices]
-    dom = [max(((e.weight, names[e.group]) for e in v.groups if names[e.group] in bones), default=(0.0, None))[1] for v in body.data.vertices]
-    slots = []
-    for z in outfit['zones']:
-        if z.get('skin'):
-            slots.append(0); continue
-        m = review_material(f"WF_MAT_Outfit_{z['name']}", z['color'], z.get('roughness', .6), z.get('metallic', 0.0))
-        if m.name not in [x.name for x in body.data.materials]:
-            body.data.materials.append(m)
-        slots.append([x.name for x in body.data.materials].index(m.name))
-    height = lambda ref: bones[ref[0]].head_local.z+ref[1]
-
-    def match(z, b, c, n):
-        if 'bones' in z and b not in z['bones']:
-            return False
-        if 'bone_prefixes' in z and not b.startswith(tuple(z['bone_prefixes'])):
-            return False
-        if 'z' in z and not height(z['z'][0]) <= c.z <= height(z['z'][1]):
-            return False
-        if 'abs_x' in z and not z['abs_x'][0] <= abs(c.x) <= z['abs_x'][1]:
-            return False
-        if 'normal_z_min' in z and n.z < z['normal_z_min']:
-            return False
-        if 'along' in z or z.get('outer'):
-            h, tl = bones[b].head_local, bones[b].tail_local; d = tl-h; f = (c-h).dot(d)/d.length_squared
-            if 'along' in z and not z['along'][0] <= f <= z['along'][1]:
-                return False
-            if z.get('outer') and (c.x-(h.x+f*d.x))*(1 if h.x >= 0 else -1) <= 0:
-                return False
-        return True
-    out = Counter()
-    for p in body.data.polygons:
-        bare = all(skin[i] for i in p.vertices)
-        b = Counter(dom[i] for i in p.vertices).most_common(1)[0][0]; k = None if bare else 0
-        for j, z in enumerate(outfit['zones']):
-            # A zone paints skin faces only with over_skin (gloves); skin = true paints the clay skin back (bare hands to a clean cuff).
-            if j and b is not None and (not bare or z.get('over_skin') or z.get('skin')) and match(z, b, p.center, p.normal):
-                k = j
-        if k is None or outfit['zones'][k].get('skin'):
-            p.material_index = 0; out['skin'] += 1
-        else:
-            p.material_index = slots[k]; out[outfit['zones'][k]['name']] += 1
-    return dict(out)
+def ident_of(key):
+    return f'CHAR_{key.upper()}'
 
 
-def generate(sys_, key, q, outfits=None):
+def generate(sys_, key, q):
     from bl_ext.user_default.mpfb.services.humanservice import HumanService
     t0 = time.time(); macro, reached = stature_macro(sys_, q)
     info = hs.human_info(sys_, dict(q, id=f'CHAR_{key.upper()}'), macro)
     st = HumanService.get_default_deserialization_settings(); st['subdiv_levels'] = sys_['subdiv_levels']
     body = HumanService.deserialize_from_dict(info, st)
-    rig = body.parent; body = bake(body, rig, sys_); dressed = suit_and_skin(body, sys_, q, outfits)
-    ident = f'CHAR_{key.upper()}'; rig.name = rig.data.name = ident
+    rig = body.parent; ident = ident_of(key)
+    eyes, measures = outfit.eyeballs(body, rig, f'{ident}.eyes') if q['eyes'] == 'base-mesh' else (None, None)
+    body = bake(body, rig, sys_); suit_and_skin(body, sys_, q); rig.name = rig.data.name = ident
     for o in rig.children:
         part = o.name.split('.', 1)[-1]; o.name = f'{ident}_{"Body" if part == "body" else part.title().replace("-", "_")}'
-    info = dict(height_macro=round(macro, 6), bisection_stature_m=round(reached, 4),
-                **({'outfit': dict(name=q['outfit'], faces=dressed)} if q.get('outfit') else {}))
-    return rig, info, dict(generate_s=round(time.time()-t0, 2))
+    info = dict(height_macro=round(macro, 6), bisection_stature_m=round(reached, 4))
+    return rig, (eyes, measures), info, dict(generate_s=round(time.time()-t0, 2))
 
 
 def contract(rig, sys_):
@@ -239,6 +190,19 @@ ELBOW_OFF_HINGE_DEG = 45.0
 ELBOW_STEP_M = 0.03                                    # most an elbow moves per frame when it is kept on its hinge (0.9 m/s at 30 fps)
 
 
+SIDE_OF = dict(l='left', r='right')
+FOREARM_SHARE = .5                                     # of a palm turn: the forearm's own pronation, the wrist takes the rest
+FINGER_CURL_DEG = dict(thumb=(18.0, 30.0, 34.0), index=(58.0, 78.0, 44.0), middle=(62.0, 80.0, 46.0), ring=(66.0, 80.0, 46.0), pinky=(68.0, 78.0, 44.0))
+
+
+def palm_turn(hand, normal, toward):
+    """Angle about the hand's own length axis that turns its palm (`normal`, hand space) toward a direction, at most 100 deg."""
+    y = hand.col[1].xyz.normalized(); flat = lambda v: v-y*v.dot(y); a, b = flat(hand.to_3x3() @ normal), flat(toward)
+    if min(a.length, b.length) < 1e-3:
+        return 0.0
+    return max(-math.radians(100), min(math.radians(100), math.atan2(a.cross(b).dot(y), a.dot(b))))
+
+
 class Solver:
     """Poses a game_engine rig from source frames (human_system docstring). All matrices are armature space, rig at the origin."""
 
@@ -258,6 +222,8 @@ class Solver:
         self.order = [b.name for b in rig.data.bones]          # parents precede children
         self.length = {b.name: b.length for b in rig.data.bones}
         R = self.R
+        self.local = {b: R[p].inverted() @ R[b] for b, p in self.parent.items() if p}; self.palm_turn = {}
+        self.palm_normal = {s: R[f'hand_{s}'].to_3x3().inverted() @ R[f'middle_01_{s}'].col[2].xyz for s in 'lr'}
         self.hip_rest = (R['thigh_l'].translation+R['thigh_r'].translation)/2
         self.pelvis_offset = R['pelvis'].translation-self.hip_rest
         self.rest_frames = source_frames(src_rest)
@@ -307,7 +273,7 @@ class Solver:
         for side, s in (('right', 'r'), ('left', 'l')):
             ik[f'arm_{s}'] = (P_(f'wrist_{side}'), V(f[f'elbow_{side}'])-(V(f[f'shoulder_{side}'])+V(f[f'wrist_{side}']))/2, -fwd)
             ik[f'leg_{s}'] = (P_(f'ankle_{side}'), V(f[f'knee_{side}'])-(V(f[f'hip_{side}'])+V(f[f'ankle_{side}']))/2, fwd)
-        reach = {}; mids = {}
+        reach = {}; mids = {}; grip = f.get('grip', {}); palms = f.get('palms', {})
         for b in self.order:
             p = self.parent[b]
             unposed = R[b].copy() if p is None else P[p] @ (R[p].inverted() @ R[b])
@@ -327,7 +293,14 @@ class Solver:
                 if b in self.hinge:
                     want, mid = self.hinge_elbow(b, unposed, a, V(mid), V(end)); mids[lower] = V(end)
             elif b.split('_')[0] in ('lowerarm', 'calf'):
-                want = swing(unposed, mids[b]-unposed.translation)
+                want = swing(unposed, mids[b]-unposed.translation); side = SIDE_OF[b[-1]]
+                if side in palms:
+                    self.palm_turn[b[-1]] = turn = palm_turn(want @ self.local[f'hand_{b[-1]}'], self.palm_normal[b[-1]], V(palms[side]))
+                    want = want @ Matrix.Rotation(turn*FOREARM_SHARE, 4, 'Y')
+            elif b.startswith('hand_') and SIDE_OF[b[-1]] in palms:
+                want = unposed @ Matrix.Rotation(self.palm_turn[b[-1]]*(1-FOREARM_SHARE), 4, 'Y')
+            elif b.split('_')[0] in FINGER_CURL_DEG:
+                want = unposed @ Matrix.Rotation(math.radians(FINGER_CURL_DEG[b.split('_')[0]][int(b.split('_')[1])-1]*grip.get(SIDE_OF[b[-1]], 0.0)), 4, 'X')
             elif b.startswith('foot_'):
                 side = 'right' if b.endswith('_r') else 'left'; calf = P['calf_'+b[-1]]
                 # Ankle flexion: the source's change from its rest angle, about the body's right axis, added to MPFB's rest angle.
@@ -440,6 +413,7 @@ def bake_action(rig, solver, frames, name, meta, k=(1.0, 0.0, 0.0)):
                       | {f'hand_{s}': tuple(P[f'hand_{x}'].translation) for s, x in (('right', 'r'), ('left', 'l'))}
                       | {f'knee_{s}': tuple(P[f'calf_{x}'].translation) for s, x in (('right', 'r'), ('left', 'l'))})
     act['contacts'] = json.dumps([list(f['contacts']) for f in frames]); act['loop'] = meta['loop']; act['root_motion'] = meta['root_motion']
+    act['speed_m_s'] = float(meta.get('speed_m_s', 0.0))
     act['geometry_status'] = 'PROTOTYPE'
     slip = hs.contact_slip(points, [f['contacts'] for f in frames])
     return act, dict(frames=len(frames), loop=meta['loop'], root_motion=meta['root_motion'],
@@ -538,7 +512,7 @@ def main():
         for a in list(bpy.data.actions):
             if a.get('wf_owner') == OWNER:
                 bpy.data.actions.remove(a)
-        rig, info, timings['characters'][key] = generate(sys_, key, q, data.get('outfit', {}))
+        rig, eyes, info, timings['characters'][key] = generate(sys_, key, q)
         for o in [rig, *rig.children]:
             for c in list(o.users_collection):
                 c.objects.unlink(o)
@@ -551,14 +525,18 @@ def main():
         assert abs(info['stature_m']-q['stature_m']) <= sys_['stature_tolerance_m'], f"{key}: stature {info['stature_m']} m, recipe {q['stature_m']} m"
         info['contract'] = contract(rig, sys_)
         info['hip_height_m'] = round(rig.data.bones['thigh_l'].head_local.z, 4)
-        info['vertices'] = {o.name: len(o.data.vertices) for o in rig.children if o.type == 'MESH'}
-        info['materials'] = sorted({m.name for o in rig.children if o.type == 'MESH' for m in o.data.materials if m})
         H = info['stature_m']; acts = {}
         # CHAR-001: corrective shape keys from this body's own procedural rest, before any staging measures the posed body.
         import correctives
         Pc = hs.proportions({b.name: (tuple(b.head_local), tuple(b.tail_local)) for b in rig.data.bones}, H)
         info['correctives'] = correctives.build(rig, next(o for o in rig.children if o.name.endswith('_Body')),
                                                 Solver(rig, hs.actions(H, data['actions'], sys_['fps'], seat, pitch, Pc)['rest']), H, Pc)
+        if q.get('outfit'):
+            dressed = outfit.wear(next(o for o in rig.children if o.name.endswith('_Body')), rig, *eyes, ident_of(key), data['crew_palette'], data['outfit'][q['outfit']])
+            tag(dressed, dressed.name, 'character', source='prototype')
+            info['outfit'] = q['outfit']
+        info['vertices'] = {o.name: len(o.data.vertices) for o in rig.children if o.type == 'MESH'}
+        info['materials'] = sorted({m.name for o in rig.children if o.type == 'MESH' for m in o.data.materials if m})
         if key == 'test_b':
             src = built['test_a']; mine = body_measures(rig); solver = None
             k = (mine['leg']/src['body']['leg'], src['body']['ankle'], mine['ankle'])

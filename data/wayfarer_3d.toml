@@ -2968,6 +2968,7 @@ service_depth_max_m = 0.70
 service_standoff_m = 0.20
 garden_tier_base_m = 0.20
 garden_tier_pitch_m = 0.45
+garden_bed_m = 0.03
 seat_width_m = 0.60
 seat_height_m = 0.45
 bench_m = 0.45
@@ -3523,6 +3524,17 @@ drum_placard_m = [0.44, 0.14]
 drum_placard_deg = 44.0
 drum_rib_pitch_deg = 10.0
 tube_placard_m = [0.36, 0.13]
+# The turning, made visible (depiction, PROTOTYPE): the sectors' colours and large numbers on the drum's end walls inside light rings of this
+# width; light rings round the crew tubes every human_entry.spoke_light_pitch_m, each with the metres left to the deck on a plate
+# tube_number_m wide, tube_number_deg from the ladder; the corridors' door plates.
+drum_light_ring_m = 0.05
+drum_band_half_deg = 56.0
+tube_number_m = 0.30
+tube_number_deg = 58.0
+door_plate_m = [0.78, 0.36]
+door_plate_height_m = 1.62
+door_plate_from_door_m = 0.60
+sector_threshold_z_m = [2.36, 2.44]
 tube_band_width_deg = 30.0
 rationale = "Request Doc section 13 (owner direction): after the zone's eye-level review, a cultural architecture pass. Culture 31_ARCHITECTURE gives the meaning (Spacer 'Contain' primary, Great Union 'Order', Robocracy / Bolt-Sworn 'Systemize / Humanize'), the Art Style Bible the depiction and the silhouette test. Each grammar in its own domain, as the section asks the player to read it: the shell and pressure logic Spacer (ring frames and stringers carrying replaceable wall panels, ventilation, hatch-rim safety marks), institutional wayfinding and standard interfaces Great Union (an orientation band on the aft wall, which is the deck under thrust, Culture 42!A3; hatch and route signs on the bulkhead faces crew look at; one standard bezel with guarded equalize and release handles at each panel), service Bolt-Sworn (the chase between the equalization valves left open behind its lines; an emergency locker, 12A SP-21). Colour carries meaning: greys for structure, blue for wayfinding, orange for safety, line colours only in the chase. A foot restraint on the deck band lets crew stand anchored hands-free. Every element sits on the walls outside the parked leaves, light strips and panels and never inside the valves' radius (route_fitout.check); the route sweep checks the built result. Study variants A-C failed the silhouette test (A and C) or lacked wayfinding (B); they stay in studies/induction_entry.py."
 
@@ -3934,6 +3946,9 @@ handrail_height_m = 0.95
 light_pitch_m = 3.0
 # Seraph's niche (Q51) at the corridor side of the habitation sector's -z door: a bay widening the corridor forward (+u) at the start of that
 # corridor half, along t (m of floor arc), across u from the corridor's forward wall, floor to height.
+# Corridor fit-out on the aft wall (depiction, PROTOTYPE): spans are heights above the floor. The band carries the colour of the room at
+# that end ([look.surfaces] Fit_sector_<k>): 1 Berths, 2 Workshop and medical, 3 Garden and mess.
+fitout = { bay_margin_m = 0.07, floor_light_y_m = [0.05, 0.085], floor_light_m = [0.60, 0.012], service_panel_y_m = [0.16, 0.86], band_y_m = [1.12, 1.30], wall_panel_y_m = [1.38, 1.98], rail_standoff_m = 0.052 }
 alcove = { length_m = 0.80, depth_m = 0.55, height_m = 2.10 }
 
 # CIRC-C7 (2026-10-31, owner-delegated decision): every frame the tunnel cuts (flank and web frames, the spoke-node housing) becomes a
@@ -4599,13 +4614,13 @@ ceramic = { families = ["xf_ceramic", "xf_ceramic_b"], scale_m = 6.0, value_jitt
 # capacity claim), coolant trunks, bellows and the hub's rotor-interface parts graphite, crew tubes, transfer drums and the port neck light
 # shell. Readback of the saved vehicle: <review run>/materials.json.
 [[production.exterior.ship_families]]
-prefixes = ["RadiatorZoneLowA", "RadiatorZoneWarmA"]
+prefixes = ["RadiatorZoneLowA", "RadiatorZoneWarmA", "RadiatorZoneL2A", "RadiatorZoneLOW_Tab"]
 family = "xf_ceramic"
 [[production.exterior.ship_families]]
-prefixes = ["RadiatorZoneLowB", "RadiatorZoneWarmB"]
+prefixes = ["RadiatorZoneLowB", "RadiatorZoneWarmB", "RadiatorZoneL2B"]
 family = "xf_ceramic_b"
 [[production.exterior.ship_families]]
-prefixes = ["RadiatorZoneRootStrip", "BulkheadRim"]
+prefixes = ["RadiatorZoneRootStrip", "BulkheadRim", "BulkheadPanelClip", "Arch_h6a_hardware", "Protection", "EngineArmour", "StrikeNet", "FPS_Support", "BumperClamp", "VTX_RIM", "VTX_PICKUP"]
 family = "xf_structure"
 [[production.exterior.ship_families]]
 prefixes = ["BulkheadFoilMoA"]
@@ -4632,16 +4647,19 @@ family = "xf_cc"
 prefixes = ["BulkheadGateFrame"]
 family = "xf_service"
 [[production.exterior.ship_families]]
-prefixes = ["Fuel_He3", "Fuel_H2", "Fuel_D2"]
+prefixes = ["Fuel_He3", "Fuel_H2", "Fuel_D2", "Tank"]
 family = "xf_mli"
 [[production.exterior.ship_families]]
-prefixes = ["Fuel_Line"]
+prefixes = ["Fuel_Line", "FPS_Target_Feed", "CryoFeed", "VTX_FUEL"]
 family = "xf_insul_line"
 [[production.exterior.ship_families]]
 prefixes = ["Fuel_Skirt", "Fuel_Deck", "Fuel_Guide"]
 family = "xf_structure"
 [[production.exterior.ship_families]]
-prefixes = ["Fuel_Valve", "Fuel_Cryocooler"]
+prefixes = ["Fuel_Valve", "Fuel_Cryocooler", "Hot_Fin_Manifold", "Arch_l2_internals", "Arch_nak_loops", "Arch_cryo_gnc", "Arch_electrical",
+            "Arch_power_unit", "Arch_avionics", "Arch_mru", "Arch_logistics", "Arch_ext_ta", "PulseBank", "MainBattery", "SurvivalReserve",
+            "VTX_LATTICE", "VTX_HOOP", "VTX_SENSOR", "NaK_Loop", "H6a_", "BulkheadGateDrive", "BulkheadGateLatch", "Engineering", "Envelope",
+            "SternLance"]
 family = "xf_machinery"
 [[production.exterior.ship_families]]
 prefixes = ["RadiatorA", "RadiatorB", "WarmPanel"]
@@ -4650,7 +4668,7 @@ family = "xf_thermal"
 prefixes = ["RadiatorRoot", "RootBoot", "CasingBoot"]
 family = "xf_root"
 [[production.exterior.ship_families]]
-prefixes = ["BladeFrame", "ExpansionJoint", "Casing_Strap"]
+prefixes = ["BladeFrame", "ExpansionJoint", "Casing_Strap", "Dry_Store", "FPS_Equipment"]
 family = "xf_frame"
 [[production.exterior.ship_families]]
 prefixes = ["RingPressureBand"]
@@ -4804,6 +4822,9 @@ Fit_frame = [0.20, 0.21, 0.23, 0.65, 0.0]
 Fit_bezel = [0.70, 0.73, 0.77, 0.40, 0.50]
 Fit_cover = [0.34, 0.36, 0.38, 0.60, 0.0]
 Fit_placard = [0.93, 0.94, 0.95, 0.45, 0.0]
+Fit_sector_1 = [0.62, 0.36, 0.08, 0.60, 0.0]
+Fit_sector_2 = [0.05, 0.20, 0.48, 0.60, 0.0]
+Fit_sector_3 = [0.08, 0.32, 0.11, 0.60, 0.0]
 Fit_band = [0.07, 0.16, 0.42, 0.60, 0.0]
 Fit_handle = [0.90, 0.38, 0.07, 0.50, 0.0]
 Fit_safety = [0.92, 0.40, 0.08, 0.55, 0.0]
@@ -4816,6 +4837,7 @@ Interior_Workshop = [0.45, 0.46, 0.47, 0.65, 0.0]
 Interior_Medical = [0.82, 0.84, 0.84, 0.40, 0.0]
 Interior_Laboratory = [0.70, 0.72, 0.72, 0.50, 0.0]
 Interior_Life_Support = [0.55, 0.58, 0.58, 0.60, 0.0]
+Interior_Garden = [0.045, 0.032, 0.024, 0.95, 0.0]
 Interior_Common = [0.60, 0.57, 0.53, 0.70, 0.0]
 Interior_Deck = [0.24, 0.25, 0.27, 0.80, 0.0]
 Interior_Overhead = [0.78, 0.79, 0.79, 0.60, 0.0]
@@ -4826,14 +4848,120 @@ StoreroomContainer = [0.50, 0.52, 0.54, 0.60, 0.0]
 [look.lights]
 # S02 lights' look pass (2026-10-29, PROTOTYPE): the exterior position strobes (white) and the docking alignment lights and airlock
 # floods (amber), and the Garden/mess pack's daylight panels and grow-light bars, emit by class like the route's light strips.
-emitters = { EntryLight = "cabin", Interior_Berth_Light = "living", Prod_ra3_daylight = "daylight", Prod_ra3_growlight = "grow", Ext_Light_White = "beacon", Ext_Light_Amber = "approach" }
+emitters = { EntryLight = "cabin", Fit_ring_light = "ring", Fit_floor_light = "floor", Interior_Berth_Light = "living", Prod_ra3_daylight = "daylight", Prod_ra3_growlight = "grow", Prod_ra2_tasklight = "task", Prod_ra2_data = "display", Prod_ra2_data_warm = "display_warm", Prod_ra2_data_green = "display_green", Prod_ra2_data_dim = "display_dim", Ext_Light_White = "beacon", Ext_Light_Amber = "approach" }
 cabin = { kelvin = 6500.0, strength = 14.0, energy = 1.2, range_m = 4.5 }
 living = { kelvin = 2900.0, strength = 10.0, energy = 0.35, range_m = 1.6 }
 daylight = { kelvin = 5000.0, strength = 12.0, energy = 1.0, range_m = 4.0 }   # over the mess table: daylight for the common room
-grow = { kelvin = 4200.0, strength = 8.0, energy = 0.3, range_m = 1.2 }        # full-spectrum grow bars (spectrum and PPFD OPEN)
+grow = { kelvin = 4200.0, color = [1.0, 0.50, 0.80], strength = 6.0, energy = 0.9, range_m = 1.5 }   # pink-white: red and blue with a white share (spectrum and PPFD OPEN)
+ring = { kelvin = 6500.0, strength = 9.0, energy = 0.5, range_m = 2.6 }        # light rings of the crew tubes and the drum
+floor = { kelvin = 3400.0, strength = 6.0, energy = 0.35, range_m = 2.0 }      # corridor floor strips
+task = { kelvin = 5600.0, strength = 12.0, energy = 1.1, range_m = 2.2 }      # lit work surfaces: benches and the examination lamp
+display = { kelvin = 9000.0, color = [0.25, 0.70, 0.95], strength = 3.0, energy = 0.25, range_m = 1.0 }   # ops screens
+display_warm = { kelvin = 2600.0, color = [1.0, 0.45, 0.14], strength = 3.0, energy = 0.25, range_m = 1.0 }
+display_green = { kelvin = 6500.0, color = [0.28, 0.82, 0.42], strength = 3.0, energy = 0.25, range_m = 1.0 }
+display_dim = { kelvin = 9000.0, color = [0.30, 0.62, 0.80], strength = 0.6, energy = 0.1, range_m = 0.6 }
 beacon = { kelvin = 6500.0, strength = 40.0, energy = 2.0, range_m = 12.0 }    # position strobes, read against the black sky
 approach = { kelvin = 1900.0, strength = 25.0, energy = 0.8, range_m = 6.0 }   # amber approach cues and floods at the ports
 offset_m = 0.12
+# Film sets (issue 60, PROTOTYPE presentation): each finished space with saved cameras for the walk's Set view and the Sets page
+# (film_sets.py). frame: `sector` = sector frame of ring A (+X axial, +Y down in spin, +Z along the ring), `corridor` = [axial u, height
+# above the floor, metres along the corridor from the sector door], `ship` = vehicle frame. cut_m = distance from the camera at which the
+# picture begins: it takes away the wall or ceiling between the camera and the room.
+[look.film_sets]
+status = "PROTOTYPE"
+sensor_mm = 36.0
+aspect = [16, 9]
+moods = [
+  { id = "day", name = "Day", fill = [0.71, 0.78, 0.86], fill_energy = 0.14, classes = {} },
+  { id = "night", name = "Night", fill = [0.30, 0.40, 0.66], fill_energy = 0.10, classes = { cabin = { gain = 0.10, color = [0.45, 0.58, 1.0] }, daylight = { gain = 0.06, color = [1.0, 0.72, 0.45] }, task = { gain = 0.12 }, ring = { gain = 0.25 }, grow = { gain = 0.55 } } },
+  { id = "alarm", name = "Alarm", fill = [0.70, 0.25, 0.20], fill_energy = 0.05, classes = { cabin = { gain = 0.5, color = [1.0, 0.10, 0.06], pulse_s = 1.6 }, daylight = { gain = 0.4, color = [1.0, 0.10, 0.06], pulse_s = 1.6 }, living = { gain = 0.0 }, grow = { gain = 0.1 }, task = { gain = 0.15 }, ring = { gain = 0.8, color = [1.0, 0.10, 0.06] }, floor = { gain = 2.5 } } },
+  { id = "engines", name = "Engines on", fill = [0.86, 0.74, 0.58], fill_energy = 0.08, classes = { cabin = { gain = 0.3, color = [1.0, 0.80, 0.55] }, daylight = { gain = 0.3, color = [1.0, 0.80, 0.55] }, task = { gain = 0.0 }, grow = { gain = 0.5 }, ring = { gain = 1.5, color = [1.0, 0.55, 0.12] }, floor = { gain = 2.5, color = [1.0, 0.55, 0.12] } } },
+]
+missing = [
+  { name = "Helm", state = "The ship has no helm room yet, only the helm view of the flight" },
+  { name = "Lookout window", state = "No room of the ship has a window to look out of yet" },
+]
+[[look.film_sets.sets]]
+id = "garden"
+name = "Garden and mess"
+frame = "sector"
+sector = 3
+state = "Finished set: planted trays, grow light, long table"
+cameras = [
+  { id = "wide", name = "Wide", at = [-0.75, -1.85, -1.15], look = [0.75, -0.85, 1.35], lens_mm = 16.0 },
+  { id = "table", name = "Across the table", at = [-0.95, -1.35, 1.8], look = [1.3, -0.85, 1.75], lens_mm = 20.0 },
+  { id = "along", name = "Along the room", at = [-0.5, -1.55, -1.05], look = [-0.35, -1.15, 2.6], lens_mm = 19.0 },
+  { id = "wall", name = "Wall taken away", at = [-5.6, -1.45, 0.0], look = [1.0, -1.45, 0.0], lens_mm = 28.0, cut_m = 4.48 },
+  { id = "ceiling", name = "Ceiling taken away", at = [0.0, -7.6, 0.0], look = [0.0, 0.0, 0.0], lens_mm = 34.0, cut_m = 5.15 },
+]
+[[look.film_sets.sets]]
+id = "workshop"
+name = "Workshop and medical"
+frame = "sector"
+sector = 2
+state = "Dressed: tool wall, lit benches, screens, examination lamp"
+cameras = [
+  { id = "wide", name = "Wide", at = [-0.75, -1.85, -1.1], look = [0.75, -0.95, 1.5], lens_mm = 16.0 },
+  { id = "table", name = "Across the bench", at = [0.0, -1.6, 0.05], look = [1.1, -1.05, -1.3], lens_mm = 20.0 },
+  { id = "along", name = "Along the room", at = [-0.65, -1.6, 0.95], look = [0.15, -1.1, -2.6], lens_mm = 19.0 },
+  { id = "wall", name = "Wall taken away", at = [-5.6, -1.45, 0.0], look = [1.0, -1.45, 0.0], lens_mm = 28.0, cut_m = 4.48 },
+  { id = "ceiling", name = "Ceiling taken away", at = [0.0, -7.6, 0.0], look = [0.0, 0.0, 0.0], lens_mm = 34.0, cut_m = 5.15 },
+]
+[[look.film_sets.sets]]
+id = "berths"
+name = "Berths"
+frame = "sector"
+sector = 1
+state = "Dressed: curtains, straps, personal storage"
+cameras = [
+  { id = "wide", name = "Wide", at = [-0.75, -1.85, -1.15], look = [0.75, -1.15, 1.35], lens_mm = 16.0 },
+  { id = "table", name = "Across the berths", at = [0.6, -1.5, -0.4], look = [0.7, -1.3, 1.2], lens_mm = 18.0 },
+  { id = "along", name = "Along the room", at = [-0.55, -1.5, -1.4], look = [0.0, -1.2, 2.6], lens_mm = 19.0 },
+  { id = "wall", name = "Wall taken away", at = [-5.6, -1.45, 0.0], look = [1.0, -1.45, 0.0], lens_mm = 28.0, cut_m = 4.48 },
+  { id = "ceiling", name = "Ceiling taken away", at = [0.0, -7.6, 0.0], look = [0.0, 0.0, 0.0], lens_mm = 34.0, cut_m = 5.15 },
+]
+[[look.film_sets.sets]]
+id = "corridor"
+name = "Corridor"
+frame = "corridor"
+sector = 2
+state = "Dressed: sector colour band, floor lights, service panels, handrails"
+cameras = [
+  { id = "wide", name = "Wide", at = [-0.95, 1.65, 2.9], look = [-0.75, 1.05, 10.5], lens_mm = 18.0 },
+  { id = "table", name = "Along the handrail", at = [-0.45, 1.2, 3.0], look = [-1.1, 1.0, 7.5], lens_mm = 24.0 },
+  { id = "along", name = "Low, along the floor", at = [-0.78, 0.35, 1.2], look = [-0.78, 0.9, 9.0], lens_mm = 20.0 },
+]
+[[look.film_sets.sets]]
+id = "tube"
+name = "Climbing tube and drum"
+frame = "sector"
+sector = 1
+state = "Dressed: light rings, metre numbers, sector numbers"
+cameras = [
+  { id = "wide", name = "Up the tube", at = [-0.35, -6.0, -1.15], look = [0.05, -24.0, -1.15], lens_mm = 18.0 },
+  { id = "table", name = "Down the tube", at = [0.25, -22.0, -1.15], look = [-0.05, -4.0, -1.15], lens_mm = 18.0 },
+  { id = "along", name = "Inside the drum", at = [-1.6, -26.6, -0.5], look = [-3.4, -26.75, 0.15], lens_mm = 13.0 },
+]
+[[look.film_sets.sets]]
+id = "station"
+name = "Station and airlock"
+frame = "station"
+state = "Dressed: light rings, way marks, suit racks"
+cameras = [
+  { id = "wide", name = "Wide", at = [3.75, 160.0, 0.9], look = [0.6, 330.0, 0.5], lens_mm = 15.0 },
+  { id = "table", name = "Across the suit rack", at = [2.9, 285.0, 0.95], look = [1.7, 105.0, 1.3], lens_mm = 18.0 },
+  { id = "along", name = "Toward the ship", at = [3.8, 195.0, 0.1], look = [-3.0, 195.0, 0.0], lens_mm = 16.0 },
+]
+[[look.film_sets.sets]]
+id = "outside"
+name = "Outside: rings and stern"
+frame = "ship"
+state = "The outer hull, for backgrounds and for the view from a window"
+cameras = [
+  { id = "wide", name = "Both rings", at = ["RING_A", -34.0, -72.0, 38.0], look = ["RING_A", 3.0, 0.0, 0.0], lens_mm = 28.0 },
+  { id = "table", name = "Between the rings", at = ["RING_A", 3.0, -33.5, 13.0], look = ["RING_A", 3.0, 0.0, 27.5], lens_mm = 20.0 },
+  { id = "along", name = "Stern", at = ["AFT", -70.0, -62.0, -20.0], look = ["AFT", 30.0, 0.0, 0.0], lens_mm = 28.0 },
+]
 # FUT-003 step 2, the First Ignition exterior hero views (15!C120 item 2; presentation/hero_preview.py). The whole exterior is physics-locked
 # (shield, radiators, drive, pressure shells and the structure that carries them): one proxy grey, no hero finish (15!H120). Light is
 # physically motivated (Art Style Visual Language A11): one hard sun and the radiators' own heat. First Ignition points outward (S&E
@@ -4862,6 +4990,26 @@ functional_materials = ["RingPressureBand", "RingServiceCover", "CrownServiceHat
                         "Casing_Access_Panel", "Casing_Strap", "Ext_RCS_Nozzle", "Ext_Antenna_Dish", "Ext_Dock_Target"]
 hidden_kinds = ["scale_reference", "hull_envelope", "field_display", "magnetic_field", "sim_proxy", "radiator_thermal_glow",
                 "radiator_health_marker"]
+
+# The hero look (visitor review 2026-12-24, issue 52, PROTOTYPE depiction): the one picture of the ship. The export writes the finishes of
+# [production.exterior] into the exterior materials and carries this light, and every program reads both: Godot (hero_look.gd), the three.js
+# pages (web/viewer/hero-look.js) and the comparison stills. Tone mapping is AgX in all of them. Energies are what a white diffuse surface
+# facing the light shows; directions run from the ship toward the light (ship frame, +X bow, +Z dorsal). A scene that knows where the Sun
+# is (the helm) turns the key light to it. The sky's stars are a display pattern, not a star catalogue.
+[look.hero]
+sun_direction = [0.60, -0.50, 0.80]
+sun_kelvin = 5772.0
+sun_energy = 2.6
+fill_direction = [-0.70, 0.60, -0.30]
+fill_color = [0.62, 0.76, 1.0]
+fill_energy = 0.26
+exposure = 1.0
+sky_energy = 0.55                    # the soft surround that lights shaded sides and shows in metal, never drawn as background
+background = [0.0012, 0.0017, 0.0030]
+star_cells = 90.0
+star_radius_rad = 0.0011
+star_energy = 0.9
+own_finish = ["Interior_", "Fit_", "Entry", "CrewPassage", "CrewTrunk", "CrewVestibule", "RefugeLiner", "StoreroomShell"]   # seen from inside: [look] decides
 
 # Exterior production refinement (2026-11-01): the three permanent hero cameras (hero_cameras.py; presentation only, PROTOTYPE). Framing
 # follows the ship's stations: focus = [anchor, dx, y, z]; direction = from the focus toward the camera (ship frame, +X bow, +Z dorsal);

@@ -44,7 +44,7 @@ function paintText() {
   const s = S(), m = s.mechanisms, v = s.row.v_m_s;
   const lit = m.plumes.map((p, k) => `N${k + 1} ${p.toLowerCase()}`).join(' · ');
   const eyes = m.turrets.map((t, k) => `F${k + 1} ${EYE_WORD[t.state] || t.state.toLowerCase()}${t.lid === 'OPEN' ? ', lid open' : ''}`);
-  const unc = s.uncovered.map(u => hrow(esc(u.where.split(' (')[0]), cnt(u.events_leg), `${esc(u.cls)} · grains per leg · ${esc(u.note)}`, u.events_leg > D.rule ? 'bad' : ''));
+  const unc = s.uncovered.map(u => hrow(esc(u.where.split(' (')[0]), cnt(u.events_leg), `grains per leg · ${esc(u.note)}`, u.events_leg > D.rule ? 'bad' : ''));
   hud.innerHTML = [
     hrow('State', esc(TITLE[s.id]), `flight phase: ${esc(s.dpa4_phase.toLowerCase())} · ${esc(s.scenario === 'ref' ? 'reference leg' : s.scenario.replace('_', ' ') + ' scenario')}`),
     hrow('Attitude', s.id === 'FLIP' ? 'turning' : esc(s.attitude.replace('_', ' ').toLowerCase())),

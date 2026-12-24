@@ -6,7 +6,12 @@ extends RefCounted
 
 const STATION_REACH_M := 3.0
 const AT_REST_M_S := 0.05
-const SHELL := Color(0.86, 0.86, 0.83)
+const SHELL := Color(0.58, 0.59, 0.58)
+const CORNER_BEAM_M := 0.07
+const LAMP_COLOR := Color(1.0, 0.94, 0.84)
+const LAMP_REACH_M := 60.0
+const LAMP_CONE_DEG := 50.0
+const LAMP_ENERGY := 5.0
 const FRAME := Color(0.30, 0.33, 0.38)
 
 var ops
@@ -17,6 +22,7 @@ var alloc: WfAllocator
 var com_shift := Vector3.ZERO
 var model: Node3D
 var contact := CollisionShape3D.new()
+var lamp := SpotLight3D.new()            # the work lights on the two front corners, drawn as one beam
 
 func _init(o) -> void:
 	ops = o
@@ -75,6 +81,7 @@ func put_on() -> void:
 	model.transform = Transform3D(Basis.IDENTITY, WfEvaPkg.v(spec["centre_suit_m"]))
 	contact.position = WfEvaPkg.v(spec["centre_suit_m"]) - ops.body_offset()
 	contact.disabled = false
+	lamp.visible = true
 	ops.scenario_event("backpack:on")
 
 func take_off() -> void:
@@ -83,6 +90,7 @@ func take_off() -> void:
 	var frame: Transform3D = ops.suit_frame()
 	worn = false
 	contact.disabled = true
+	lamp.visible = false
 	ops.suit.carried_kg = 0.0
 	ops.suit.onboard = [ops.reserve]
 	ops.suit.inertia_t = Basis.from_scale(WfEvaPkg.v(ops.pkg["suit"]["inertia_kg_m2"]))
@@ -128,12 +136,40 @@ func _model() -> Node3D:
 		gas.material_override = frame
 		gas.position = Vector3(side * 0.14, 0, -size.z * 0.36)
 		root.add_child(gas)
+		for y in [-1.0, 1.0]:
+			_box(root, Vector3(CORNER_BEAM_M, CORNER_BEAM_M, size.z), Vector3(side * (size.x - CORNER_BEAM_M) * 0.5, y * (size.y - CORNER_BEAM_M) * 0.5, 0), frame)
 	_box(root, Vector3(size.x * 0.72, size.y * 0.86, 0.06), Vector3(0, 0, -size.z * 0.5 + 0.03), shell)
 	_box(root, Vector3(size.x * 0.72, 0.10, size.z * 0.40), Vector3(0, size.y * 0.5 - 0.05, -size.z * 0.28), shell)
 	var com := WfEvaPkg.v(ops.pkg["suit"]["com_suit_frame"]) + WfEvaPkg.v(spec["com_from_suit_com"]) - WfEvaPkg.v(spec["centre_suit_m"])
 	for n in spec["nozzle_layout"]:
 		_box(root, Vector3.ONE * 0.035, com + WfEvaPkg.v(n["p"]), frame)
+	_work_lights(root, size)
 	return root
+
+func _work_lights(root: Node3D, size: Vector3) -> void:
+	for side in [-1.0, 1.0]:
+		var glass := MeshInstance3D.new()
+		var disc := CylinderMesh.new()
+		disc.top_radius = 0.045
+		disc.bottom_radius = 0.045
+		disc.height = 0.02
+		glass.mesh = disc
+		var shine := _paint(LAMP_COLOR)
+		shine.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		glass.material_override = shine
+		glass.basis = Basis(Vector3.RIGHT, PI * 0.5)
+		glass.position = Vector3(side * (size.x * 0.5 - CORNER_BEAM_M), size.y * 0.5 - CORNER_BEAM_M * 0.5, size.z * 0.5)
+		root.add_child(glass)
+	lamp.position = Vector3(0, size.y * 0.5, size.z * 0.5 + 0.3)
+	lamp.basis = Basis(Vector3.UP, PI)
+	lamp.spot_range = LAMP_REACH_M
+	lamp.spot_angle = LAMP_CONE_DEG
+	lamp.spot_angle_attenuation = 1.6
+	lamp.spot_attenuation = 0.8
+	lamp.light_energy = LAMP_ENERGY
+	lamp.light_color = LAMP_COLOR
+	lamp.visible = false
+	root.add_child(lamp)
 
 func _box(root: Node3D, size: Vector3, at: Vector3, material: Material) -> void:
 	var mi := MeshInstance3D.new()

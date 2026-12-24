@@ -156,7 +156,7 @@ func _excursion(k: int) -> void:
 	# 4. to the ring's access: ring B by the branch at its port, ring A on aft
 	if k == 1:
 		await line_to(float(B.marks["RING_B"]), 120.0)
-		use_expect("branch RING_B", "ring B branch")
+		use_expect("branch RING_B", "into ring B")
 		await wait_until(func(): return h.line.id == "ACCESS_B", 20.0, "into the ring B branch")
 	else:
 		await line_to(B.length(), 120.0, 0.001)

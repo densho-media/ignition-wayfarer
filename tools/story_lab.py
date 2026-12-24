@@ -487,7 +487,7 @@ def envelope_svg(env, ship, scale, label):
     else:
         parts.append(f'<text x="{W / 2:.0f}" y="{H / 2:.0f}" class="none" text-anchor="middle">No configuration: this case does not close, so there is no geometry to draw.</text>')
     bar = 100.0 if scale == 'ship' else 5000.0
-    parts.append(f'<g class="bar"><line x1="12" y1="{H - 6}" x2="{12 + bar * sx:.1f}" y2="{H - 6}"/><text x="{16 + bar * sx:.1f}" y="{H - 3}">'
+    parts.append(f'<g class="bar"><line x1="12" y1="{H - 6}" x2="{12 + bar * sx:.1f}" y2="{H - 6}"/><text x="12" y="{H - 11}">'
                  f'{"100 m" if scale == "ship" else "5 km along the axis"}</text></g>')
     if scale != 'ship':
         parts.append(f'<text x="{W - 6}" y="14" text-anchor="end" class="ax">radial scale compressed: top = {rmax / 1e3:.1f} km</text>')

@@ -27,6 +27,7 @@ from mathutils import Matrix, Vector
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path[:0] = [str(ROOT/'src/wayfarer'), str(ROOT/'src/wayfarer/build')]
+import eva_suit
 import eva_system as ev
 from common import OWNER
 import eva_geometry as eg
@@ -317,7 +318,7 @@ def main():
     pres = bpy.data.collections.new('EVA_PRESENTATION'); root.children.link(pres); pres.color_tag = 'NONE'
     lc_ = bpy.data.collections.new('EVA_LIGHTS_CAMERAS'); root.children.link(lc_)
     eg.KEEP_EXISTING = True
-    M = materials(dict(lcvg=(.3, .5, .6), bladder=(.6, .6, .55)), (.62, .50, .10), 'Drone_Band', OWNER)
+    M = materials(eva_suit.load(ROOT)['palette'], (.62, .50, .10), 'Drone_Band', OWNER)
     sock = dock(suit, drone, module)
     angles = json.loads(drone['arm_pose_angles'])
     drone.animation_data_create(); suit.animation_data_create()

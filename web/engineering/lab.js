@@ -57,7 +57,7 @@
     const bar = $('[data-bar]');
     const paintBar = (c) => {
       const s = c.summary || {};
-      const numbers = s.departure_t !== undefined ? `<span><b>${num('departure_t', s.departure_t)} t</b> at departure</span><span><b>${num('peak_g', s.peak_g)} G</b> at most</span>` : '';
+      const numbers = s.departure_t !== undefined ? `<span><b>${num('departure_t', s.departure_t)} t</b> at departure</span><span><b>${num('peak_g', s.peak_g)} g</b> at most</span>` : '';
       bar.innerHTML = `${badge('st', c.status, D.vocab.status[c.status])} ${numbers}<a href="#result">Details</a>`;
       bar.hidden = false;
     };
@@ -187,7 +187,7 @@
       e.loops.forEach((L) => { if (L.r_m <= rmax) p.push(`<circle class="loop" cx="${X(L.x_m)}" cy="${Y(L.r_m)}" r="3"/>`); });
       p.push(`<circle class="burn" cx="${X(e.x_burn_m)}" cy="${Y(0)}" r="4"/>`);
       const bar = scale === 'ship' ? 100 : 5000;
-      p.push(`<g class="bar"><line x1="12" y1="${H - 6}" x2="${(12 + bar * sx).toFixed(1)}" y2="${H - 6}"/><text x="${(16 + bar * sx).toFixed(1)}" y="${H - 3}">${scale === 'ship' ? '100 m' : '5 km along the axis'}</text></g>`);
+      p.push(`<g class="bar"><line x1="12" y1="${H - 6}" x2="${(12 + bar * sx).toFixed(1)}" y2="${H - 6}"/><text x="12" y="${H - 11}">${scale === 'ship' ? '100 m' : '5 km along the axis'}</text></g>`);
       return `<svg class="env" viewBox="0 0 ${W} ${H}" role="img" aria-label="Envelope ${scale}">${p.join('')}</svg>`;
     };
     const draw = () => {

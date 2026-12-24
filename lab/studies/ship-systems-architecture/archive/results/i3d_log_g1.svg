@@ -23,7 +23,7 @@
 <text x="430" y="100" class="m">tare 0.60 t: frame 0.33, panels 0.18, fittings 0.09</text>
 <text x="430" y="120" class="m">payload 2.40 t</text>
 <text x="430" y="140" class="m">4 grapple fixtures (magenta), 8 latches (amber, corner)</text>
-<text x="430" y="160" class="m">handling: single-arm (FT-07, <= 3 t)</text>
+<text x="430" y="160" class="m">handling: single-arm (FT-07, &lt;= 3 t)</text>
 <text x="430" y="180" class="m">tag: RFID + optical code (data A/B inventory)</text>
 <text x="430" y="200" class="m">parametric: container(gross_t) in systems3d.py</text>
 </svg>

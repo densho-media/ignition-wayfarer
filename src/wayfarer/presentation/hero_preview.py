@@ -232,6 +232,24 @@ def finish(m, node, surf, rule, base, rough):
         scaled(mr.outputs['Result'])
 
 
+def hide_display_layers(s):
+    """Hides the display-only objects. Hide drivers show some of them again (the glow steps), so their materials also go fully
+    transparent. Returns those materials."""
+    shown = s['look']['exterior']
+    clear = set()
+    for o in bpy.data.objects:
+        if o.get('kind') in shown['hidden_kinds'] or o.name.startswith(('Preview_', *shown['hidden_prefixes'])):
+            o.hide_render = o.hide_viewport = True
+            clear |= {slot.material for slot in o.material_slots if slot.material and slot.material.use_nodes}
+    for m in clear:
+        node = next((n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'), None)
+        for key in ('Alpha', 'Emission Strength') if node else ():
+            for link in list(node.inputs[key].links):
+                m.node_tree.links.remove(link)
+            node.inputs[key].default_value = 0.0
+    return clear
+
+
 def dress(s, functional=False, emit=True, grammar=False, wear=False):
     """Hide the display-only layers and put the exterior look on every WF_MAT_ material copy (linked copies included). functional: the
     look.exterior.functional_materials keep their own base colour (the LOOK-005 functional-mark variant); the light is unchanged.
@@ -241,22 +259,12 @@ def dress(s, functional=False, emit=True, grammar=False, wear=False):
     ([production.exterior.wear]) on the families it names, the exterior production materials (Prod_xf_*) included."""
     import production_detail as pd
     x = s['look']['exterior']; e = look.exterior(s); X = s['production']['exterior']; fam = X['families']
-    # Some display layers are shown by hide drivers (the glow steps), so their materials also go fully transparent.
-    clear = set()
-    for o in bpy.data.objects:
-        if o.get('kind') in x['hidden_kinds'] or o.name.startswith(('Preview_', *x['hidden_prefixes'])):
-            o.hide_render = o.hide_viewport = True
-            clear |= {sl.material for sl in o.material_slots if sl.material}
+    clear = hide_display_layers(s)
     for m in bpy.data.materials:
         name = m.name[7:].split('.')[0] if m.name.startswith('WF_MAT_') else None
         if name is None or name in x['display_emitters'] or not m.use_nodes:
             continue
         if m in clear:
-            node = next((n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'), None)
-            for key in ('Alpha', 'Emission Strength'):
-                for link in list(node.inputs[key].links):
-                    m.node_tree.links.remove(link)
-                node.inputs[key].default_value = 0.0
             continue
         node = next((n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'), None)
         if node is None:

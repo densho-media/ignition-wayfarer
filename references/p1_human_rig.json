@@ -230,232 +230,280 @@
    "fingerprint_matches_build": true,
    "postures": {
     "rest_stand": {
-     "volume_change": -0.0065,
-     "stretched_share": 0.00052,
-     "shrunk_share": 0.00011,
-     "max_ratio": 2.017,
-     "min_ratio": 0.271,
+     "volume_change": -0.0067,
+     "stretched_share": 0.00037,
+     "shrunk_share": 0.00078,
+     "max_ratio": 1.861,
+     "min_ratio": 0.368,
      "flag": false
     },
     "arms_overhead": {
-     "volume_change": -0.009,
-     "stretched_share": 0.00486,
-     "shrunk_share": 0.00161,
-     "max_ratio": 3.187,
-     "min_ratio": 0.25,
+     "volume_change": -0.0105,
+     "stretched_share": 0.00501,
+     "shrunk_share": 0.00206,
+     "max_ratio": 5.026,
+     "min_ratio": 0.171,
      "flag": true
     },
     "arms_forward_elbows_140": {
-     "volume_change": -0.0322,
-     "stretched_share": 0.00262,
-     "shrunk_share": 0.00135,
-     "max_ratio": 2.948,
-     "min_ratio": 0.163,
+     "volume_change": -0.0323,
+     "stretched_share": 0.00336,
+     "shrunk_share": 0.00176,
+     "max_ratio": 3.342,
+     "min_ratio": 0.181,
      "flag": true
     },
     "arms_side_90": {
-     "volume_change": 0.0013,
-     "stretched_share": 0.00187,
-     "shrunk_share": 4e-05,
-     "max_ratio": 2.492,
-     "min_ratio": 0.49,
-     "flag": false
+     "volume_change": 0.0001,
+     "stretched_share": 0.00209,
+     "shrunk_share": 0.00049,
+     "max_ratio": 3.519,
+     "min_ratio": 0.397,
+     "flag": true
     },
     "trunk_forward_45_head_down": {
-     "volume_change": -0.0356,
-     "stretched_share": 0.00239,
-     "shrunk_share": 0.00138,
-     "max_ratio": 3.387,
-     "min_ratio": 0.247,
+     "volume_change": -0.0331,
+     "stretched_share": 0.00392,
+     "shrunk_share": 0.00179,
+     "max_ratio": 2.815,
+     "min_ratio": 0.19,
      "flag": true
     },
     "deep_squat": {
-     "volume_change": -0.0982,
-     "stretched_share": 0.00688,
-     "shrunk_share": 0.00217,
-     "max_ratio": 4.943,
-     "min_ratio": 0.153,
+     "volume_change": -0.0966,
+     "stretched_share": 0.00718,
+     "shrunk_share": 0.00262,
+     "max_ratio": 4.293,
+     "min_ratio": 0.144,
      "flag": true
     },
     "high_step_knee_120": {
-     "volume_change": -0.0408,
-     "stretched_share": 0.00198,
-     "shrunk_share": 0.00082,
-     "max_ratio": 6.143,
-     "min_ratio": 0.19,
-     "flag": false
+     "volume_change": -0.04,
+     "stretched_share": 0.00224,
+     "shrunk_share": 0.00101,
+     "max_ratio": 4.26,
+     "min_ratio": 0.144,
+     "flag": true
     }
    },
    "actions": {
     "idle": {
-     "frames": 120,
-     "max_edge_ratio": 2.058
+     "frames": 180,
+     "max_edge_ratio": 1.738
     },
     "walk": {
-     "frames": 33,
-     "max_edge_ratio": 3.455
+     "frames": 38,
+     "max_edge_ratio": 2.891
     },
     "sit": {
      "frames": 75,
-     "max_edge_ratio": 3.688
+     "max_edge_ratio": 3.055
     },
     "crawl": {
      "frames": 48,
-     "max_edge_ratio": 4.669
+     "max_edge_ratio": 3.978
     },
     "climb": {
      "frames": 50,
-     "max_edge_ratio": 4.443
+     "max_edge_ratio": 4.272
     },
     "run": {
-     "frames": 24,
-     "max_edge_ratio": 4.244
+     "frames": 28,
+     "max_edge_ratio": 3.743
     },
     "jump": {
-     "frames": 8,
-     "max_edge_ratio": 3.287
+     "frames": 10,
+     "max_edge_ratio": 2.932
     },
     "fall": {
      "frames": 30,
-     "max_edge_ratio": 2.257
+     "max_edge_ratio": 2.537
     },
     "land": {
-     "frames": 15,
-     "max_edge_ratio": 3.32
+     "frames": 18,
+     "max_edge_ratio": 2.856
     },
     "step": {
-     "frames": 33,
-     "max_edge_ratio": 2.022
+     "frames": 38,
+     "max_edge_ratio": 1.571
+    },
+    "drift": {
+     "frames": 120,
+     "max_edge_ratio": 2.278
+    },
+    "tuck": {
+     "frames": 120,
+     "max_edge_ratio": 9.94
+    },
+    "push": {
+     "frames": 21,
+     "max_edge_ratio": 4.96
+    },
+    "glide": {
+     "frames": 120,
+     "max_edge_ratio": 1.983
+    },
+    "catch": {
+     "frames": 24,
+     "max_edge_ratio": 3.924
+    },
+    "pull": {
+     "frames": 66,
+     "max_edge_ratio": 4.867
     },
     "stage_S004A": {
      "frames": 10,
-     "max_edge_ratio": 3.077
+     "max_edge_ratio": 3.889
     }
    },
    "rest_extent_m": {
-    "width_x": 1.161,
-    "depth_y": 0.487,
-    "height_z": 1.78
+    "width_x": 1.164,
+    "depth_y": 0.492,
+    "height_z": 1.785
    },
-   "shoulder_breadth_m": 0.541,
+   "shoulder_breadth_m": 0.55,
    "sheet": "runs/renders/p1/human_system/instructor_sheet.png"
   },
   "newcomer": {
    "fingerprint_matches_build": true,
    "postures": {
     "rest_stand": {
-     "volume_change": -0.0052,
-     "stretched_share": 0.0003,
-     "shrunk_share": 7e-05,
-     "max_ratio": 1.904,
-     "min_ratio": 0.461,
+     "volume_change": -0.006,
+     "stretched_share": 0.00022,
+     "shrunk_share": 0.00071,
+     "max_ratio": 1.766,
+     "min_ratio": 0.353,
      "flag": false
     },
     "arms_overhead": {
-     "volume_change": -0.013,
-     "stretched_share": 0.00448,
-     "shrunk_share": 0.00194,
-     "max_ratio": 3.137,
-     "min_ratio": 0.254,
+     "volume_change": -0.0138,
+     "stretched_share": 0.00452,
+     "shrunk_share": 0.00232,
+     "max_ratio": 4.317,
+     "min_ratio": 0.147,
      "flag": true
     },
     "arms_forward_elbows_140": {
-     "volume_change": -0.0274,
-     "stretched_share": 0.00254,
-     "shrunk_share": 0.00097,
-     "max_ratio": 2.691,
-     "min_ratio": 0.298,
+     "volume_change": -0.0276,
+     "stretched_share": 0.00329,
+     "shrunk_share": 0.00161,
+     "max_ratio": 3.295,
+     "min_ratio": 0.254,
      "flag": true
     },
     "arms_side_90": {
-     "volume_change": -0.0019,
-     "stretched_share": 0.00202,
-     "shrunk_share": 0.00026,
-     "max_ratio": 3.028,
-     "min_ratio": 0.411,
+     "volume_change": -0.0025,
+     "stretched_share": 0.00217,
+     "shrunk_share": 0.00078,
+     "max_ratio": 3.56,
+     "min_ratio": 0.436,
      "flag": true
     },
     "trunk_forward_45_head_down": {
-     "volume_change": -0.031,
-     "stretched_share": 0.00224,
-     "shrunk_share": 0.00105,
-     "max_ratio": 2.475,
-     "min_ratio": 0.286,
+     "volume_change": -0.0291,
+     "stretched_share": 0.00415,
+     "shrunk_share": 0.00168,
+     "max_ratio": 2.877,
+     "min_ratio": 0.268,
      "flag": true
     },
     "deep_squat": {
-     "volume_change": -0.097,
-     "stretched_share": 0.0062,
-     "shrunk_share": 0.00217,
-     "max_ratio": 3.481,
-     "min_ratio": 0.225,
+     "volume_change": -0.0955,
+     "stretched_share": 0.00695,
+     "shrunk_share": 0.0028,
+     "max_ratio": 4.003,
+     "min_ratio": 0.204,
      "flag": true
     },
     "high_step_knee_120": {
-     "volume_change": -0.0401,
-     "stretched_share": 0.00164,
-     "shrunk_share": 0.00045,
-     "max_ratio": 5.196,
-     "min_ratio": 0.244,
-     "flag": false
+     "volume_change": -0.0398,
+     "stretched_share": 0.00213,
+     "shrunk_share": 0.00105,
+     "max_ratio": 3.951,
+     "min_ratio": 0.251,
+     "flag": true
     }
    },
    "actions": {
     "idle": {
-     "frames": 120,
-     "max_edge_ratio": 1.919
+     "frames": 180,
+     "max_edge_ratio": 1.652
     },
     "walk": {
-     "frames": 33,
-     "max_edge_ratio": 2.601
+     "frames": 38,
+     "max_edge_ratio": 2.803
     },
     "sit": {
      "frames": 75,
-     "max_edge_ratio": 2.693
+     "max_edge_ratio": 2.911
     },
     "crawl": {
      "frames": 48,
-     "max_edge_ratio": 3.665
+     "max_edge_ratio": 3.928
     },
     "climb": {
      "frames": 50,
-     "max_edge_ratio": 3.81
+     "max_edge_ratio": 4.038
     },
     "run": {
-     "frames": 24,
-     "max_edge_ratio": 3.027
+     "frames": 28,
+     "max_edge_ratio": 3.51
     },
     "jump": {
-     "frames": 8,
-     "max_edge_ratio": 2.341
+     "frames": 10,
+     "max_edge_ratio": 2.86
     },
     "fall": {
      "frames": 30,
-     "max_edge_ratio": 1.716
+     "max_edge_ratio": 2.371
     },
     "land": {
-     "frames": 15,
-     "max_edge_ratio": 2.374
+     "frames": 18,
+     "max_edge_ratio": 2.759
     },
     "step": {
-     "frames": 33,
-     "max_edge_ratio": 1.875
+     "frames": 38,
+     "max_edge_ratio": 1.515
+    },
+    "drift": {
+     "frames": 120,
+     "max_edge_ratio": 2.306
+    },
+    "tuck": {
+     "frames": 120,
+     "max_edge_ratio": 9.431
+    },
+    "push": {
+     "frames": 21,
+     "max_edge_ratio": 4.774
+    },
+    "glide": {
+     "frames": 120,
+     "max_edge_ratio": 2.158
+    },
+    "catch": {
+     "frames": 24,
+     "max_edge_ratio": 3.539
+    },
+    "pull": {
+     "frames": 66,
+     "max_edge_ratio": 4.209
     },
     "stage_S004A": {
      "frames": 10,
-     "max_edge_ratio": 3.335
+     "max_edge_ratio": 4.237
     },
     "stage_S004B": {
      "frames": 10,
-     "max_edge_ratio": 2.176
+     "max_edge_ratio": 1.982
     }
    },
    "rest_extent_m": {
-    "width_x": 1.076,
-    "depth_y": 0.44,
-    "height_z": 1.7
+    "width_x": 1.079,
+    "depth_y": 0.445,
+    "height_z": 1.705
    },
-   "shoulder_breadth_m": 0.514,
+   "shoulder_breadth_m": 0.518,
    "sheet": "runs/renders/p1/human_system/newcomer_sheet.png"
   }
  }

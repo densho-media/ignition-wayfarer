@@ -17,3 +17,8 @@
 .story a.go { display: inline-block; color: var(--action-ink); background: var(--action); padding: 10px 14px; border-radius: var(--r-1); font-weight: 600; }
 .story a.go:hover { text-decoration: none; background: var(--action-hover); }
 .problem-list { gap: 10px; }
+.record-picture { margin: 0 0 24px; max-width: 760px; }
+.record-picture .wos-thumb { display: block; }
+.record-picture img { display: block; width: 100%; height: 100%; object-position: 50% 30%; border-radius: var(--r-2); }
+.fold code, .story li { overflow-wrap: anywhere; }
+.scroll code, .fold .scroll code { overflow-wrap: break-word; }

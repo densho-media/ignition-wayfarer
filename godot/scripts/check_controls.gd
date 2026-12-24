@@ -130,8 +130,8 @@ func _run() -> void:
 	ok("exterior_setup_only_new", ov.mode == "setup" and ov.current == "evaops.yaw_left", [ov.mode, ov.current])
 	press(I, key(KEY_COMMA))
 	press(I, key(KEY_PERIOD))
-	press(I, key(KEY_9))
-	ok("exterior_setup_complete", ov.state == "" and I.setup_missing("exterior").is_empty() and key(KEY_9).is_action("evaops.boots"), I.setup_missing("exterior"))
+	press(I, key(KEY_MINUS))
+	ok("exterior_setup_complete", ov.state == "" and I.setup_missing("exterior").is_empty() and key(KEY_MINUS).is_action("evaops.boots"), I.setup_missing("exterior"))
 	# ---- 3. the Controls menu ----------------------------------------------------------------------------------------------------
 	I.context = "evaops"
 	ov.open_codex()
@@ -140,7 +140,7 @@ func _run() -> void:
 	press(I, key(KEY_PERIOD))                                            # Turn right's key: both are active together
 	ok("codex_conflict_detected", ov.state == "conflict" and ov.conflict.other == "evaops.yaw_right", ov.conflict)
 	ov._resolve("swap")
-	ok("codex_swap", key(KEY_PERIOD).is_action("evaops.boots") and key(KEY_9).is_action("evaops.yaw_right") and ov.state == "codex",
+	ok("codex_swap", key(KEY_PERIOD).is_action("evaops.boots") and key(KEY_MINUS).is_action("evaops.yaw_right") and ov.state == "codex",
 		[I.label_all("evaops.boots"), I.label_all("evaops.yaw_right"), ov.state])
 	ok("cross_experience_conflict", I.conflict_of("player.move_forward", {"t": "key", "k": KEY_I, "p": true}).get("other", "") == "evaops.pitch_up",
 		I.conflict_of("player.move_forward", {"t": "key", "k": KEY_I, "p": true}))
@@ -188,6 +188,9 @@ func _run() -> void:
 	cf.set_value("bindings", "player.move_right", [{"t": "key", "k": KEY_D, "p": true}])
 	cf.set_value("bindings", "exc.jump", [{"t": "key", "k": KEY_SPACE, "p": false}])
 	cf.set_value("touch", "look", 1.5)                                                                # exc.run did not exist yet
+	cf.set_value("bindings", "exc.next", [{"t": "key", "k": KEY_TAB, "p": false}])                    # still the old suggestion
+	cf.set_value("bindings", "evaops.next", [{"t": "key", "k": KEY_TAB, "p": false}])
+	cf.set_value("bindings", "evaops.gripper", [{"t": "key", "k": KEY_BACKSLASH, "p": false}])        # customised
 	cf.save(path("old.cfg"))
 	I = await fresh(path("old.cfg"))
 	notes["migrated_missing"] = I.setup_missing("interior")
@@ -195,6 +198,8 @@ func _run() -> void:
 		and I.configured("player.move_forward") and I.configured("player.move_back"), [I.label_all("player.move_forward"), I.label_all("player.move_back")])
 	ok("migration_asks_unchosen", I.setup_missing("interior") == ["player.move_left", "player.move_right", "exc.jump", "exc.run"] and I.has_keyboard(I.bindings["player.move_right"])
 		and not I.has_keyboard(I.bindings["exc.run"]), I.setup_missing("interior"))
+	ok("migration_moves_old_suggestions", key(KEY_N).is_action("exc.next") and key(KEY_N).is_action("evaops.next") and not key(KEY_TAB).is_action("exc.next")
+		and key(KEY_BACKSLASH).is_action("evaops.gripper"), [I.label_all("exc.next"), I.label_all("evaops.next"), I.label_all("evaops.gripper")])
 	ok("migration_keeps_settings", I.preference == "PERSONAL" and absf(I.touch_look - 1.5) < 1e-6 and I.profile_note == "migrated 3", [I.preference, I.touch_look, I.profile_note])
 	I.experience = "interior"                               # the Controls menu's step-by-step setup (Set up again)
 	I.overlay.open_setup("interior")
@@ -204,10 +209,11 @@ func _run() -> void:
 	ok("migration_keep_button", _button_texts(I.overlay).any(func(t): return t == "Keep D"), _button_texts(I.overlay))
 	I.overlay.use_suggested()
 	ok("migration_keep_counts", I.configured("player.move_right") and I.overlay.current == "exc.jump", I.overlay.current)
+	var latest: int = I.SCHEMA
 	await drop(I)
 	var saved := ConfigFile.new()
 	saved.load(path("old.cfg"))
-	ok("migration_saves_schema4", int(saved.get_value("meta", "schema", 0)) == 4 and "player.move_forward" in saved.get_value("setup", "confirmed", []))
+	ok("migration_saves_schema", int(saved.get_value("meta", "schema", 0)) == latest and "player.move_forward" in saved.get_value("setup", "confirmed", []))
 
 	# ---- 5. a corrupted profile, then a save that fails ----------------------------------------------------------------------
 	var f := FileAccess.open(path("bad.cfg"), FileAccess.WRITE)

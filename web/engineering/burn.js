@@ -4,7 +4,7 @@
 // what is seen and heard comes from senses.js. three.js loads when the page starts the scene; the page text reads without it.
 // The 3D station and the anatomy are generated here (no model file): ILLUSTRATIVE geometry, SIM numbers.
 import { init, params, newState, step, hold, envelope, column } from './human-model.js';
-import { couchParts, panoTurn, couchEye, archGroup, stationFov, trimRoom } from './couch-scene.js';
+import { couchParts, panoTurn, couchEye, archGroup, stationFov, trimRoom, crewFigure } from './couch-scene.js';
 import { perceive, applyVision, Sound, Voice } from './senses.js';
 import { buildAnatomy } from './anatomy.js';
 
@@ -16,7 +16,7 @@ const ease = t => t * t * (3 - 2 * t);
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const DATA = '../human-g/human_g.json', ENG = '../human-g/';
 const PANO = '../couch_pano.webp';   // MODEL: the berth room of ring A seen from its burn couch, rendered from the saved ship (couch_view.py)   // relative to the page (engineering/burn/), not to this script
-const RUN = { g: 6, theta: 90, base: 0.6, onset: 0.5, lead: 4 };  // the research load of the chapter being flown: cruise, then 0.5 G/s up to its load
+const RUN = { g: 6, theta: 90, base: 0.6, onset: 0.5, lead: 4 };  // the research load of the chapter being flown: cruise, then 0.5 g/s up to its load
 // The Burn Cascade, one chapter per Burnmod. Each chapter: fly a burn with the body as it is, reach its limit, look inside, meet the
 // discovery, fit it, fly again. All numbers come from the model; the chapter only chooses the load, the posture and the words.
 const CH = {
@@ -26,13 +26,13 @@ const CH = {
     start: 'Drive is lit. The load is coming on. Breathe normally.', again: 'Same couch, same burn. This time your lungs are built for it.',
     tile: (R, r) => { const f = R ? R.s.F.breath : 0; return ['Breathing-muscle reserve', Math.round(100 * (1 - clamp(f))), 'index', f > 0.6, 1 - f]; },
     lines(R, held, r, g) {
-      if (g >= 3 && g < RUN.g) once('3g', `Three G. Try to lift your arm. You can't: it weighs ${Math.round(4 * g)} kilograms. Wrist and fingers still work.`);
+      if (g >= 3 && g < RUN.g) once('3g', `Three g. Try to lift your arm. You can't: it weighs ${Math.round(4 * g)} kilograms. Wrist and fingers still work.`);
       if (!R.second) {
-        if (held > 2) once('6g', `${RUN.g} G. Your eyes are clear and your heart is keeping up. Listen to your breathing.`);
+        if (held > 2) once('6g', `${RUN.g} g. Your eyes are clear and your heart is keeping up. Listen to your breathing.`);
         if (r.sat < 91) once('sat', 'Blood oxygen is dropping. You are breathing faster and getting less out of it.');
         if (R.s.F.breath > 0.45) once('fat', `Every breath lifts ${RUN.g} times the weight of your chest. Those muscles are running out.`);
       } else {
-        if (held > 2) once('6g2', `${RUN.g} G again. Look at your oxygen: it is holding.`);
+        if (held > 2) once('6g2', `${RUN.g} g again. Look at your oxygen: it is holding.`);
         if (R.prev && R.s.t > R.prev) once('past', `This is where you stopped last time, at ${mmss(R.prev)}. Keep going.`);
       }
     },
@@ -46,7 +46,7 @@ const CH = {
       [`${M.source}, about year ${M.year}`, 'FICTION', `The first Burnmod came out of the ${M.source} Wild Zone: Seed-grown tissue that builds partitions inside a living lung and keeps them alive. It is grown, not implanted. There is no metal in it.`]],
     discover: 'Birds solved half of this long ago: a lung that stays open because it is stiff, with the pumping done elsewhere. We learned to grow that into a person.',
     fit: 'Watch the lung. Small stiff compartments, each with its own blood supply and a valve. A second sheet of slow muscle under the diaphragm. Blood is now sent only where there is air. Compare the two yourself, then fly the same burn again.',
-    trust: g => `Minutes of useful work at ${g} G, lying on the couch, in the model. The breathing clock is fitted to centrifuge runs; the heart clock is an estimate; the Breath Mod is fiction.`,
+    trust: g => `Minutes of useful work at ${g} g, lying on the couch, in the model. The breathing clock is fitted to centrifuge runs; the heart clock is an estimate; the Breath Mod is fiction.`,
     close: (a, b) => `${mmss(b.t)}. Last time you stopped at ${mmss(a.t)}. Your lungs are no longer the problem. Now it is your heart that is tiring: it has been pushing blood through a loaded body for ${Math.round(b.t / 60)} minutes. That was the second discovery. It is the next chapter.`,
     next: 'heart' },
   heart: { n: 2, mod: 'heart', base: ['breath'], g: 4.5, posture: 'upright', anat: 'column', views: 'head', title: 'sitting up, your eyes go before you do',
@@ -56,11 +56,11 @@ const CH = {
     tile: (R, r) => { const v = r ? r.vision : 1; return ['Field of view', Math.round(100 * v), 'index', v < 0.6, v]; },
     lines(R, held, r, g) {
       if (!R.second) {
-        if (g >= 2.2) once('col', 'Your heart is pumping uphill now. The blood has thirty centimetres to climb to your eyes, and every G makes that column heavier.');
+        if (g >= 2.2) once('col', 'Your heart is pumping uphill now. The blood has thirty centimetres to climb to your eyes, and every g makes that column heavier.');
         if (r.vision < 0.85) once('grey', 'The edges are going grey. That is your retina. It sits at the top of the column and it needs pressure to stay fed.');
         if (r.vision < 0.45) once('tunnel', 'Tunnel. You are awake, you can think, you can hear me. You can no longer read the panel.');
       } else {
-        if (held > 2) once('see', `${RUN.g} G, sitting up. Look at the display. All of it.`);
+        if (held > 2) once('see', `${RUN.g} g, sitting up. Look at the display. All of it.`);
         if (R.prev && R.s.t > R.prev + 8) once('past', `Last time you could not read the panel by now. Your heart answered the load in under a second.`);
         if (R.s.F.bone > 0.5) once('frame', `What you feel now is your own frame. Your spine and your muscles are holding ${RUN.g} times your weight.`);
       }
@@ -68,115 +68,115 @@ const CH = {
     limit: o => `I'm holding the run at ${mmss(o.t)}. You never lost consciousness. Your sight closed to a keyhole seconds after the load came on, and a pilot who cannot read the panel is a passenger. Let me show you why.`,
     steps: () => [
       ['This is you, sitting up, at rest. Your heart pushes blood out at about 120. By the time it has climbed to your eyes, about 100 is left. Plenty.', 1],
-      [`Now ${RUN.g} G. The same column of blood weighs ${RUN.g} times as much. Follow the colour up your neck: the pressure runs out before it reaches your eyes. The retina goes first, because the eye pushes back with a pressure of its own.`, RUN.g],
+      [`Now ${RUN.g} g. The same column of blood weighs ${RUN.g} times as much. Follow the colour up your neck: the pressure runs out before it reaches your eyes. The retina goes first, because the eye pushes back with a pressure of its own.`, RUN.g],
       ['Your brain sits beside your eyes and is a little luckier: the veins on the way down pull on it like a siphon. That is why you stayed awake. Push the load higher yourself and find where it takes your mind too.', RUN.g]],
     hint: 'Drag to turn the body. The colour in the neck is the pressure left at that height: red is enough, dark is none.',
     cards: M => [['Nature already does it', 'MEASURED', `A giraffe's head is two metres above its heart. Its heart has a thick wall and runs at about twice our blood pressure for life, and the animal does not faint when it lifts its head from drinking.`],
       [`${M.source}, about year ${M.year}`, 'FICTION', `The second Burnmod came out of the ${M.source} Wild Zone: Seed-grown heart muscle with its own dense blood supply, and pressure sensors in the neck that answer in under a second. It is grown, not implanted.`]],
     discover: 'A giraffe does this every time it lifts its head. Its heart is built for the column. We grew one for a person.',
     fit: 'Watch your neck. The sensors feel the pressure fall and the heart answers within a second, with more than twice the pressure. Now the colour reaches your eyes. Compare the two yourself, then sit through the same burn again.',
-    trust: g => `Useful work at ${g} G, sitting upright, in the model. The pressure column is physics and the grey-out threshold is fitted to centrifuge data; the clock for the body's frame is an estimate; the Burn Heart is fiction.`,
+    trust: g => `Useful work at ${g} g, sitting upright, in the model. The pressure column is physics and the grey-out threshold is fitted to centrifuge data; the clock for the body's frame is an estimate; the Burn Heart is fiction.`,
     close: (a, b) => { const w = hold(params(['breath', 'heart']), 6, 90).operate, wo = hold(params(['breath']), 6, 90).operate;
-      return `${mmss(b.t)}. Last time your sight was gone at ${mmss(a.t)}. Your eyes are no longer the problem. Two new things are. Sitting up, your frame is carrying ${RUN.g} body weights, and that is what stopped you. And the new pressure runs through vessels that were never built for it: lying down at 6 G you now last ${Math.round(w / 60)} minutes, where the Breath Mod alone gave you ${Math.round(wo / 60)}. The heart came with a price. The next discovery pays it.`; },
+      return `${mmss(b.t)}. Last time your sight was gone at ${mmss(a.t)}. Your eyes are no longer the problem. Two new things are. Sitting up, your frame is carrying ${RUN.g} body weights, and that is what stopped you. And the new pressure runs through vessels that were never built for it: lying down at 6 g you now last ${Math.round(w / 60)} minutes, where the Breath Mod alone gave you ${Math.round(wo / 60)}. The heart came with a price. The next discovery pays it.`; },
     next: 'vascular' },
   vascular: { n: 3, mod: 'vascular', base: ['breath', 'heart'], g: 6, posture: 'couch', anat: 'pool', views: 'side', show: ['pool', 'heart', 'mod'], title: 'the pressure you asked for is in your veins',
     before: 'Natural vessels', after: 'With Vascular Flow', chipBefore: 'Heart', chipAfter: 'Vascular', stopBefore: 'stopped by the blood vessels', load: 'load: chest to back', lever: 'Load on the chest', leverMax: 10,
-    intro: 'Lying down again, 6 G, with the lung and the heart you now have. With the lung alone you worked for fifty minutes. Watch how long you get now.',
+    intro: 'Lying down again, 6 g, with the lung and the heart you now have. With the lung alone you worked for fifty minutes. Watch how long you get now.',
     start: 'Drive is lit. Breathe. This one will feel fine for a long time.', again: 'Same burn. Your vessels now hold their own shape.',
     tile: R => { const f = R ? R.s.F.vascular : 0; return ['Vessel reserve', Math.round(100 * (1 - clamp(f))), 'index', f > 0.6, 1 - f]; },
     lines(R, held, r) {
       if (!R.second) {
-        if (held > 2) once('ok', `${RUN.g} G. Oxygen is holding and your sight is clear. Your heart is doing exactly what we built it to do.`);
+        if (held > 2) once('ok', `${RUN.g} g. Oxygen is holding and your sight is clear. Your heart is doing exactly what we built it to do.`);
         if (R.s.F.vascular > 0.3) once('ache', 'Your back and your calves are starting to ache. That is blood, pressed into the low side of you and staying there.');
         if (R.s.F.vascular > 0.6) once('leak', 'Small vessels in the skin of your back are giving way. You will see the marks tomorrow.');
       } else {
-        if (held > 2) once('ok2', `${RUN.g} G again. Feel your legs: the veins are squeezing the blood back up.`);
+        if (held > 2) once('ok2', `${RUN.g} g again. Feel your legs: the veins are squeezing the blood back up.`);
         if (R.prev && R.s.t > R.prev) once('past', `This is where you stopped last time, at ${mmss(R.prev)}. Keep going.`);
       }
     },
     limit: o => `I'm holding the run at ${mmss(o.t)}. Nothing is wrong with your lungs, your heart or your eyes. Your vessels are full on the low side and starting to leak. With the Breath Mod alone you had ${Math.round(hold(params(['breath']), 6, 90).operate / 60)} minutes. The Burn Heart did this.`,
     steps: () => [
       ['This is the blood in your body, at rest, spread evenly. Every dot is inside a vessel with a soft wall.', 1],
-      [`At ${RUN.g} G everything liquid in you weighs ${RUN.g} times as much. It settles on your back and stays there, and your new heart is pushing it at twice the old pressure. The soft walls stretch. The smallest ones burst.`, RUN.g],
+      [`At ${RUN.g} g everything liquid in you weighs ${RUN.g} times as much. It settles on your back and stays there, and your new heart is pushing it at twice the old pressure. The soft walls stretch. The smallest ones burst.`, RUN.g],
       ['Bright dots are leaks. In the skin they are bruises. In the lung they are fluid where air should be. Drag the load and watch where it starts.', RUN.g]],
     hint: 'Drag to turn the body. Each dot is blood. Dark dots have settled on the low side; bright dots have left their vessel.',
     cards: M => [['Nature already does it', 'MEASURED', `A giraffe's legs carry a column of blood two metres tall and do not swell. The skin is as tight as a pressure suit and the artery walls are thick. Under its brain a net of fine vessels evens out the pressure when it lowers its head.`],
       [`${M.source}, about year ${M.year}`, 'FICTION', `The third Burnmod came out of the ${M.source} Wild Zone: Seed-grown muscle in the vein walls that squeezes in waves, and a tight living sleeve round the smallest vessels. It is grown, not implanted.`]],
     discover: 'The giraffe again, but this time its legs: vessels that keep their shape under a tall column of blood, in skin as tight as a suit. We grew that through a whole body.',
     fit: 'Watch the low side. The veins squeeze in waves and push the blood back toward the heart, and the small vessels are sleeved. The blood stays spread. Compare the two yourself, then fly it again.',
-    trust: g => `Useful work at ${g} G, lying on the couch, in the model. That blood settles under load is physics; how long vessels last is an estimate scaled from burst skin capillaries in centrifuge runs; Vascular Flow is fiction.`,
-    close: (a, b, capped) => capped ? `An hour at ${RUN.g} G and you are still working. Before, you stopped at ${mmss(a.t)}. The blood is where it belongs. What is not is everything else: at 8 G your liver weighs twelve kilograms and hangs from a few soft folds. That is the next discovery.`
+    trust: g => `Useful work at ${g} g, lying on the couch, in the model. That blood settles under load is physics; how long vessels last is an estimate scaled from burst skin capillaries in centrifuge runs; Vascular Flow is fiction.`,
+    close: (a, b, capped) => capped ? `An hour at ${RUN.g} g and you are still working. Before, you stopped at ${mmss(a.t)}. The blood is where it belongs. What is not is everything else: at 8 g your liver weighs twelve kilograms and hangs from a few soft folds. That is the next discovery.`
       : `${mmss(b.t)}. Before, you stopped at ${mmss(a.t)}. Your vessels hold. What stopped you now is ${stopped(b.why)}. That is the next discovery.`,
     next: 'web' },
-  web: { n: 4, mod: 'web', base: ['breath', 'heart', 'vascular'], g: 8, posture: 'couch', anat: 'organs', views: 'belly', show: ['organs', 'bone', 'mod'], title: 'at 8 G your liver weighs twelve kilograms',
+  web: { n: 4, mod: 'web', base: ['breath', 'heart', 'vascular'], g: 8, posture: 'couch', anat: 'organs', views: 'belly', show: ['organs', 'bone', 'mod'], title: 'at 8 g your liver weighs twelve kilograms',
     before: 'Natural attachments', after: 'With the Web', chipBefore: 'Vascular', chipAfter: 'Web', stopBefore: 'stopped by organs and skin under load', load: 'load: chest to back', lever: 'Load on the chest', leverMax: 10,
-    intro: 'Eight G this time, lying down. Lung, heart and vessels are all rebuilt. What is left is the oldest problem there is: weight.',
-    start: 'Drive is lit. It will come on harder than before.', again: 'Eight G again. This time everything inside you is slung.',
+    intro: 'Eight g this time, lying down. Lung, heart and vessels are all rebuilt. What is left is the oldest problem there is: weight.',
+    start: 'Drive is lit. It will come on harder than before.', again: 'Eight g again. This time everything inside you is slung.',
     tile: R => { const f = R ? R.s.F.web : 0; return ['Attachment reserve', Math.round(100 * (1 - clamp(f))), 'index', f > 0.6, 1 - f]; },
     lines(R, held, r) {
       if (!R.second) {
-        if (held > 2) once('liver', `${RUN.g} G. Your liver now weighs twelve kilograms. It is hanging from folds of tissue as thin as a glove.`);
+        if (held > 2) once('liver', `${RUN.g} g. Your liver now weighs twelve kilograms. It is hanging from folds of tissue as thin as a glove.`);
         if (R.s.F.web > 0.35) once('pull', 'The ache under your ribs is your organs pulling on their attachments. The burning in your back is skin with no blood in it.');
       } else {
-        if (held > 2) once('ok2', `${RUN.g} G again. The pull under your ribs is gone.`);
+        if (held > 2) once('ok2', `${RUN.g} g again. The pull under your ribs is gone.`);
         if (R.prev && R.s.t > R.prev) once('past', `This is where you stopped last time, at ${mmss(R.prev)}. Keep going.`);
       }
     },
     limit: o => `I'm holding the run at ${mmss(o.t)}. Your organs have been hanging at eight times their weight, and the skin of your back has been pressed bloodless against the couch. Nothing in you is built to be this heavy for this long.`,
     steps: () => [
       ['Your organs at rest: liver, stomach, kidneys, gut. None of them is bolted down. They hang from sheets of soft tissue and rest on each other.', 1],
-      [`At ${RUN.g} G each of them weighs ${RUN.g} times as much. They sink toward your back, flatten, and drag on what holds them. The red under you is your own skin, squeezed between your skeleton and the couch until no blood gets in.`, RUN.g],
+      [`At ${RUN.g} g each of them weighs ${RUN.g} times as much. They sink toward your back, flatten, and drag on what holds them. The red under you is your own skin, squeezed between your skeleton and the couch until no blood gets in.`, RUN.g],
       ['At ordinary weight, skin dies after about two hours without blood. Under load it is much sooner. Drag the load and watch both.', RUN.g]],
     hint: 'Drag to turn the body. The organs sink toward the couch with the load; the red patch is skin without a blood supply.',
     cards: M => [['Nature already makes the material', 'MEASURED', `Spider silk is tougher than steel for its weight. A kangaroo's tendon gives back most of the energy of every hop, so the animal goes faster without spending more.`],
       [`${M.source}, about year ${M.year}`, 'FICTION', `The fourth Burnmod came out of the ${M.source} Wild Zone: a second net of connective tissue with silk-like fibres, grown through the whole body. It is grown, not implanted.`]],
     discover: 'Two animals had the parts. A spider makes the fibre. A kangaroo shows how to hang weight on it and get the energy back. We wove both through a person.',
     fit: 'Watch the organs. Each one is now slung from the skeleton by a net of silk-like fibre, and the same net spreads the load through the skin of your back. They weigh the same. They no longer hang by a fold. Compare, then fly it again.',
-    trust: g => `Useful work at ${g} G, lying on the couch, in the model. The weights are physics; the clock for organs and skin is an estimate scaled from pressure sores at 1 G; the Web is fiction.`,
-    close: (a, b, capped) => capped ? `An hour at ${RUN.g} G. Before, you stopped at ${mmss(a.t)}. Lying down, nothing stops you inside the hour any more. Sit up, and something does: your skeleton. That is next.`
+    trust: g => `Useful work at ${g} g, lying on the couch, in the model. The weights are physics; the clock for organs and skin is an estimate scaled from pressure sores at 1 g; the Web is fiction.`,
+    close: (a, b, capped) => capped ? `An hour at ${RUN.g} g. Before, you stopped at ${mmss(a.t)}. Lying down, nothing stops you inside the hour any more. Sit up, and something does: your skeleton. That is next.`
       : `${mmss(b.t)}. Before, you stopped at ${mmss(a.t)}. Your organs hold. What stopped you now is ${stopped(b.why)}.`,
     next: 'bone' },
   bone: { n: 5, mod: 'bone', base: ['breath', 'heart', 'vascular', 'web'], g: 4.5, posture: 'upright', anat: 'frame', views: 'spine', show: ['bone', 'mod'], title: 'four and a half times your weight, on your spine',
     before: 'Natural skeleton', after: 'With the Bone mod', chipBefore: 'Web', chipAfter: 'Bone', stopBefore: 'stopped by the load on spine and muscles', load: 'load: head to feet', lever: 'Load down the spine', leverMax: 8,
-    intro: 'Sitting up again, 4.5 G, as in the second chapter. Your heart keeps your sight now. Your frame stopped you after four minutes then, and it still will.',
-    start: 'Drive is lit. Sit straight. Feel where the weight goes.', again: 'Sitting up, 4.5 G. Your skeleton has grown to the load.',
+    intro: 'Sitting up again, 4.5 g, as in the second chapter. Your heart keeps your sight now. Your frame stopped you after four minutes then, and it still will.',
+    start: 'Drive is lit. Sit straight. Feel where the weight goes.', again: 'Sitting up, 4.5 g. Your skeleton has grown to the load.',
     tile: R => { const f = R ? R.s.F.bone : 0; return ['Frame reserve', Math.round(100 * (1 - clamp(f))), 'index', f > 0.6, 1 - f]; },
     lines(R, held, r) {
       if (!R.second) {
-        if (held > 2) once('head', `${RUN.g} G. You can see and you can think. Your head weighs twenty kilograms and your neck is holding it.`);
+        if (held > 2) once('head', `${RUN.g} g. You can see and you can think. Your head weighs twenty kilograms and your neck is holding it.`);
         if (R.s.F.bone > 0.35) once('disc', `That pain low in your back is the lowest disc of your spine. It is carrying about ${Math.round(45 * RUN.g / 10) * 10} kilograms.`);
         if (R.s.F.bone > 0.7) once('shake', 'Your back muscles are shaking. They are what keeps the column straight.');
       } else {
-        if (held > 2) once('ok2', `${RUN.g} G. Sit as you like.`);
+        if (held > 2) once('ok2', `${RUN.g} g. Sit as you like.`);
         if (R.prev && R.s.t > R.prev) once('past', `This is where your frame gave out last time, at ${mmss(R.prev)}. Keep going.`);
       }
     },
     limit: o => `I'm holding the run at ${mmss(o.t)}. Your eyes and your blood were fine. Your spine, your joints and the muscles that hold you upright gave out. This is why, without Bone, a burn crew lies down.`,
     steps: () => [
       ['Your spine at rest: twenty-four bones with a soft disc between each pair. Sitting up, everything above a disc rests on it.', 1],
-      [`At ${RUN.g} G the lowest disc carries about ${Math.round(45 * RUN.g / 10) * 10} kilograms. The discs flatten, and the muscles along the spine work without pause to keep the column from buckling.`, RUN.g],
+      [`At ${RUN.g} g the lowest disc carries about ${Math.round(45 * RUN.g / 10) * 10} kilograms. The discs flatten, and the muscles along the spine work without pause to keep the column from buckling.`, RUN.g],
       ['Red discs are overloaded. Drag the load: sitting up, an unmodified spine is in trouble long before the rest of you.', RUN.g]],
     hint: 'Drag to turn the body. The discs between the vertebrae flatten and turn red as the load on them grows.',
     cards: M => [['Your own bones already do it', 'MEASURED', `Bone grows where it is loaded. The serving arm of a tennis player has visibly thicker bone than the other arm, and astronauts lose bone within months without load.`],
       [`${M.source}, about year ${M.year}`, 'FICTION', `The fifth Burnmod came out of the ${M.source} Wild Zone: Seed-grown bone that lays itself down denser and winds its own outer layer in fibre, with thicker discs and joints that stay wet under pressure. There is no metal in it.`]],
     discover: 'Bone already answers load. Every athlete proves it. We let it go much further, and wound it in fibre the way a pressure tank is wound.',
     fit: 'Watch the spine. Denser bone, a fibre winding round each vertebra, thicker discs. The same weight is on it. It no longer notices. Compare, then sit through it again.',
-    trust: g => `Useful work at ${g} G, sitting upright, in the model. The weights are physics; the clock for the frame is an estimate from load-carrying and centrifuge walking studies; the Bone mod is fiction.`,
-    close: (a, b, capped) => capped ? `An hour sitting up at ${RUN.g} G. Before, your frame gave out at ${mmss(a.t)}. With five Burnmods your body no longer limits a burn of minutes or hours. Two limits remain, the ones that matter in an emergency and on a voyage: the seconds of oxygen in your brain, and the brain and eyes themselves. Those are the last two discoveries.`
+    trust: g => `Useful work at ${g} g, sitting upright, in the model. The weights are physics; the clock for the frame is an estimate from load-carrying and centrifuge walking studies; the Bone mod is fiction.`,
+    close: (a, b, capped) => capped ? `An hour sitting up at ${RUN.g} g. Before, your frame gave out at ${mmss(a.t)}. With five Burnmods your body no longer limits a burn of minutes or hours. Two limits remain, the ones that matter in an emergency and on a voyage: the seconds of oxygen in your brain, and the brain and eyes themselves. Those are the last two discoveries.`
       : `${mmss(b.t)}. Before, your frame gave out at ${mmss(a.t)}. What stopped you now is ${stopped(b.why)}.`,
     next: 'metabolic' },
   metabolic: { n: 6, mod: 'metabolic', base: ['breath', 'heart', 'vascular', 'web', 'bone'], g: 12, posture: 'upright', anat: 'brain', views: 'head', show: ['head', 'heart', 'mod'], until: 'conscious', onset: 2, title: 'twelve G, sitting up: how long you stay awake',
     before: 'Natural reserve', after: 'With Deep Blood', chipBefore: 'Bone', chipAfter: 'Blood', name: 'Deep Blood', stopBefore: 'unconscious: the brain ran out of oxygen', stopAfter: 'unconscious: the brain ran out of oxygen', load: 'load: head to feet', lever: 'Load down the spine', leverMax: 14,
-    intro: 'This one is not a burn you plan. It is the one that catches you sitting up: 12 G, with no warning. We do not measure how long you can work. We measure how long you stay awake.',
+    intro: 'This one is not a burn you plan. It is the one that catches you sitting up: 12 g, with no warning. We do not measure how long you can work. We measure how long you stay awake.',
     start: 'Emergency burn. Stay with me as long as you can.', again: 'The same emergency. This time your blood carries a reserve.',
     tile: R => { const v = R ? clamp(R.s.reserve) : 1; return ['Oxygen in the brain', Math.round(100 * v), 'index', v < 0.4, v]; },
     lines(R, held, r) {
       if (!R.second) {
-        if (held > 1) once('dark', `${RUN.g} G. Even your new heart cannot lift blood to your head against this. Your sight is going.`);
+        if (held > 1) once('dark', `${RUN.g} g. Even your new heart cannot lift blood to your head against this. Your sight is going.`);
         if (r.vision < 0.1) once('count', 'You are blind now and still awake. Your brain is living on the oxygen already in it. Count with me.');
         if (R.s.reserve < 0.35) once('last', 'A few seconds left.');
       } else {
-        if (held > 1) once('dark2', `${RUN.g} G. Your sight goes as before. Listen to my voice instead.`);
+        if (held > 1) once('dark2', `${RUN.g} g. Your sight goes as before. Listen to my voice instead.`);
         if (R.prev && R.s.t > R.prev) once('past', `Last time you were gone by now, at ${mmss(R.prev)}. You are still here. You could reach the couch release. You could speak.`);
         if (R.s.reserve < 0.3) once('last2', 'Now the reserve is running out too.');
       }
@@ -184,41 +184,41 @@ const CH = {
     limit: o => `You were unconscious ${Math.round(o.t)} seconds after the burn began. I have cut the drive. Your heart was beating and your lungs were full. No blood was reaching your brain, and a brain stores almost no oxygen of its own.`,
     steps: () => [
       ['Your heart, your neck and your brain. Even with the Burn Heart there is a load at which blood no longer reaches the top.', 1],
-      [`At ${RUN.g} G that column of blood weighs ${RUN.g} times as much. The pressure at your eyes falls to nothing, and the flow to the brain stops with it.`, RUN.g],
+      [`At ${RUN.g} g that column of blood weighs ${RUN.g} times as much. The pressure at your eyes falls to nothing, and the flow to the brain stops with it.`, RUN.g],
       ['What happens next is a count. An unmodified brain has about five seconds of oxygen in it. Then it switches off, to protect itself. Drag the load and find where the count starts.', RUN.g]],
     hint: 'Drag to turn the body. The vessel colour shows blood pressure on the way up; the brain dims as its oxygen runs out.',
     cards: M => [['Nature already does it', 'MEASURED', `A Weddell seal stays under the ice for over an hour on one breath. Its muscles are almost black with myoglobin, a protein that stores oxygen, and its body shuts down what it does not need.`],
       [`${M.source}, about year ${M.year}`, 'FICTION', `The sixth Burnmod came out of the ${M.source} Wild Zone, from life that never sees the surface: Seed-grown oxygen stores in the brain and blood, and a low-power state the brain can drop into and come back from.`]],
     discover: 'Seals and whales solved this long ago. They do not breathe more. They store more, and they spend it slowly. We gave a human brain a store of its own.',
     fit: 'Watch the brain. It now holds its own oxygen, bound in the tissue, and it spends it slowly. The blood still stops. The lights stay on. Compare, then take the emergency again.',
-    trust: g => `Time awake at ${g} G, sitting upright, in the model. That the brain holds about five seconds of oxygen is measured in centrifuges; the pressure in the column is physics; Deep Blood is fiction.`,
-    close: (a, b) => `${Math.round(a.t)} seconds became ${mmss(b.t)}. You were blind for most of it, but awake: long enough to hit a release, call a name, finish one action. Deep Blood does not let you work at ${RUN.g} G. It buys the time that saves a ship. The last limit is the one behind your eyes.`,
+    trust: g => `Time awake at ${g} g, sitting upright, in the model. That the brain holds about five seconds of oxygen is measured in centrifuges; the pressure in the column is physics; Deep Blood is fiction.`,
+    close: (a, b) => `${Math.round(a.t)} seconds became ${mmss(b.t)}. You were blind for most of it, but awake: long enough to hit a release, call a name, finish one action. Deep Blood does not let you work at ${RUN.g} g. It buys the time that saves a ship. The last limit is the one behind your eyes.`,
     next: 'neural' },
   neural: { n: 7, mod: 'neural', base: ['breath', 'heart', 'vascular', 'web', 'bone', 'metabolic'], g: 10, posture: 'upright', anat: 'column', views: 'head', show: ['head', 'heart', 'mod'], linger: 7, title: 'ten G, sitting up, and you have to see',
     before: 'Natural eyes and brain', after: 'With the Neural Cradle', chipBefore: 'Blood', chipAfter: 'Cradle', stopBefore: 'sight closed to a keyhole', load: 'load: head to feet', lever: 'Load down the spine', leverMax: 14,
-    intro: 'Six Burnmods fitted. Sitting up at 10 G you will stay awake for a long time now. Try to fly the ship.',
-    start: 'Drive is lit. Keep your eyes on the panel.', again: 'Ten G, sitting up. Keep your eyes on the panel.',
+    intro: 'Six Burnmods fitted. Sitting up at 10 g you will stay awake for a long time now. Try to fly the ship.',
+    start: 'Drive is lit. Keep your eyes on the panel.', again: 'Ten g, sitting up. Keep your eyes on the panel.',
     tile: R => { const v = R && R.r ? R.r.vision : 1; return ['Field of view', Math.round(100 * v), '%', v < 0.5, v]; },
     lines(R, held, r) {
       if (!R.second) {
         if (r.vision < 0.85) once('grey', 'The edges are going grey again. Your retina needs more pressure than your brain does, so it goes first.');
         if (r.vision < 0.3) once('tunnel', 'You are awake, you are thinking, and you cannot read the panel. A pilot who cannot see is a passenger.');
       } else {
-        if (held > 2) once('ok2', `${RUN.g} G. Look around you. All of it.`);
+        if (held > 2) once('ok2', `${RUN.g} g. Look around you. All of it.`);
         if (R.prev && R.s.t > R.prev) once('past', `Last time the panel was gone by now, at ${mmss(R.prev)}.`);
       }
     },
     limit: o => `I'm holding the run. ${Math.round(o.t)} seconds, and your sight closed to a keyhole. Your brain was fine: Deep Blood saw to that. Your eyes were not. The eye is the hardest place in the body to keep supplied.`,
     steps: () => [
       ['Your eye is a ball of fluid at a pressure of its own, about 15 to 20 mmHg. Blood has to arrive with more pressure than that, or it cannot get in.', 1],
-      [`At ${RUN.g} G, sitting up, the pressure arriving at the eye drops below what the retina needs. The brain, a little lower and better protected, is still supplied. So you are awake and blind.`, RUN.g],
+      [`At ${RUN.g} g, sitting up, the pressure arriving at the eye drops below what the retina needs. The brain, a little lower and better protected, is still supplied. So you are awake and blind.`, RUN.g],
       ['Drag the load. Sight fades first at the edges, then closes to a tunnel, long before you pass out.', RUN.g]],
     hint: 'Drag to turn the body. The vessel colour shows blood pressure on the way up; the eyes dim as it falls below what the retina needs.',
-    cards: M => [['Nature already does it', 'MEASURED', `A woodpecker strikes a tree at around a thousand G and does not concuss itself: its brain sits tight in a skull that spreads the blow. Deep-diving mammals keep seeing while their heart rate drops to a few beats a minute.`],
+    cards: M => [['Nature already does it', 'MEASURED', `A woodpecker strikes a tree at around a thousand g and does not concuss itself: its brain sits tight in a skull that spreads the blow. Deep-diving mammals keep seeing while their heart rate drops to a few beats a minute.`],
       [`A composite, about year ${M.year}`, 'FICTION', `The seventh Burnmod is the newest and the least understood. It was assembled from several Wild Zone finds: a retina that works at a third of the normal pressure, and a brain held firm in its fluid. Where exactly it came from is still an open question.`]],
     discover: 'There was no single animal this time. A woodpecker for the cradle, a diving mammal for the eye, and work we do not fully understand between them.',
     fit: 'Watch the eyes and the brain. The retina now works on far less pressure, and the brain is held in a cradle so that it does not shift under load. The pressure is the same. You can see. Compare, then fly it again.',
-    trust: g => `Useful work at ${g} G, sitting upright, in the model. The pressure in the column is physics; the eye's need for pressure is measured; the Neural Cradle is fiction, and in the lore itself its source is open.`,
+    trust: g => `Useful work at ${g} g, sitting upright, in the model. The pressure in the column is physics; the eye's need for pressure is measured; the Neural Cradle is fiction, and in the lore itself its source is open.`,
     close: (a, b, capped) => `${Math.round(a.t)} seconds became ${capped ? 'over an hour' : mmss(b.t)}${capped ? '' : `, and what stops you now is ${stopped(b.why)}`}. That is all seven. None of them removed a limit. Each one moved it and showed the next. The body you have now can sit up through a burn that would kill the one you started with in under a minute, and it pays for that every day of its life. Open the engineering view to see the whole envelope, and what the ship can actually deliver.`,
     next: null },
 };
@@ -242,7 +242,7 @@ function setStage(s) {
   ui.stage = s; $('#burn').dataset.stage = s;
   const order = ['intro', 'burn1', 'limit', 'anatomy', 'discovery', 'fit', 'burn2', 'compare', 'stack'], step = { intro: 0, burn1: 0, limit: 1, anatomy: 1, discovery: 2, fit: 2, burn2: 3, compare: 4, stack: 4 }[s];
   $$('#b-steps li').forEach((li, i) => { li.dataset.on = i === step ? 'now' : i < step ? 'done' : ''; });
-  if (window.wos && window.wos.scenario) window.wos.scenario({ label: `${ui.mods.includes(C.mod) ? C.chipAfter : C.chipBefore} · ${RUN.g} G`, class: 'SIM' });
+  if (window.wos && window.wos.scenario) window.wos.scenario({ label: `${ui.mods.includes(C.mod) ? C.chipAfter : C.chipBefore} · ${RUN.g} g`, class: 'SIM' });
   return order.indexOf(s);
 }
 
@@ -259,37 +259,21 @@ function ball(rx, ry, rz, m, x, y, z, seg = 28) { const o = new THREE.Mesh(new T
 function buildStation() {
   const S = { scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(74, 1, 0.03, 40), t: 0 };
   const sc = S.scene; sc.background = new THREE.Color('#0A1018'); sc.fog = new THREE.Fog('#0A1018', 7, 18);
-  const suit = mat('#8E98A6', { roughness: 0.92 }), suitDark = mat('#59626F', { roughness: 0.9 }), trim = mat(css('--accent') || '#8C83C5', { roughness: 0.6 });
+  const trim = mat(css('--accent') || '#8C83C5', { roughness: 0.6 });
   const pad = mat('#1C2530', { roughness: 0.95 }), frame = mat('#3A4654', { roughness: 0.55, metalness: 0.5 }), hull = mat('#27313D', { roughness: 0.8, metalness: 0.2, side: THREE.BackSide });
-  const glove = mat('#2A2F37', { roughness: 0.85 }), strap = mat('#D8A24A', { roughness: 0.8 });
+  const strap = mat('#D8A24A', { roughness: 0.8 });
   sc.add(new THREE.HemisphereLight('#B9CCE2', '#1A222C', 1.5));
   S.key = new THREE.PointLight('#E6EEF8', 22, 12, 1.4); S.key.position.set(0.4, 2.2, 0.1); sc.add(S.key);
   S.warn = new THREE.PointLight('#FFB14A', 0, 7, 1.6); S.warn.position.set(-0.6, 1.4, 1.0); sc.add(S.warn);
   const fill = new THREE.PointLight('#8FA6C8', 8, 8, 1.6); fill.position.set(-1.2, 0.9, 0.9); const lap = new THREE.PointLight('#FFE9CF', 2.2, 2.5, 1.5); lap.position.set(0, 0.75, 0.25); sc.add(lap); sc.add(fill);
   // the body you are in
   const me = S.me = new THREE.Group(); sc.add(me);
-  S.chest = ball(0.215, 0.135, 0.25, suit, 0, 0.09, -0.13); me.add(S.chest);
-  me.add(ball(0.19, 0.115, 0.2, suit, 0, 0.07, 0.2));
-  // legs and hands: the production couch's burn pose (joints and side-stick grip of acceleration_couch.py) or the study's
-  const J = D.couch && D.couch.joints, G = D.couch && D.couch.grip;
-  const hip = J ? [J.hip[0], J.hip[1]] : [0.1, 0.36], knee = J ? J.knee : [0.5, 0.74], ankle = J ? J.ankle : [0.27, 1.2], toe = J ? J.toe : [0.31, 1.4];
-  const hand0 = G ? [G[0] - 0.015, G[1] - 0.035, G[2] - 0.02] : [0.31, 0.175, 0.41], elbow = G ? [0.35, 0.085, G[2] - 0.27] : [0.345, 0.085, 0.07];
-  for (const sx of [-1, 1]) {
-    me.add(limb([sx * 0.11, hip[0], hip[1]], [sx * 0.135, knee[0], knee[1]], 0.075, suit), limb([sx * 0.135, knee[0], knee[1]], [sx * 0.13, ankle[0], ankle[1]], 0.06, suit));
-    const foot = limb([sx * 0.13, ankle[0], ankle[1] + 0.02], [sx * 0.13, toe[0], toe[1]], 0.05, suitDark);
-    me.add(foot, ball(0.062, 0.062, 0.062, trim, sx * 0.135, knee[0], knee[1], 14));
-    me.add(limb([sx * 0.25, 0.1, -0.24], [sx * elbow[0], elbow[1], elbow[2]], 0.052, suit), limb([sx * elbow[0], elbow[1], elbow[2]], [sx * hand0[0], hand0[1] - 0.025, hand0[2] - 0.05], 0.044, suit));
-    const hand = new THREE.Group(); hand.position.set(sx * hand0[0], hand0[1], hand0[2]);
-    hand.add(box(0.085, 0.05, 0.1, glove, 0, 0, 0)); for (let f = 0; f < 4; f++) hand.add(limb([-0.032 + f * 0.021, 0.0, 0.05], [-0.032 + f * 0.021, -0.045, 0.075], 0.011, glove));
-    hand.add(limb([sx * -0.045, 0, 0.0], [sx * -0.05, -0.03, 0.06], 0.013, glove)); me.add(hand); (S.hands ||= []).push(hand);
-    if (!D.couch) {
-      const stick = new THREE.Group(); stick.position.set(sx * 0.31, 0.07, 0.44); stick.add(limb([0, 0, 0], [0, 0.12, 0], 0.017, frame), ball(0.026, 0.026, 0.026, trim, 0, 0.14, 0, 12)); sc.add(stick);
-      sc.add(box(0.17, 0.09, 0.66, pad, sx * 0.37, 0.01, 0.18), box(0.2, 0.05, 0.4, frame, sx * 0.39, -0.05, 0.3));
-    }
-    if (!J) me.add(limb([sx * 0.105, 0.2, -0.36], [sx * 0.02, 0.232, -0.04], 0.021, strap));      // shoulder straps to the buckle (the production couch draws its own harness)
+  S.crew = crewFigure(THREE); S.breathe = () => {}; S.hands = [];
+  S.crew.add(me, true, figure => { S.breathe = figure.breathe; S.hands = figure.hands; });
+  if (!D.couch) for (const sx of [-1, 1]) {
+    const stick = new THREE.Group(); stick.position.set(sx * 0.31, 0.07, 0.44); stick.add(limb([0, 0, 0], [0, 0.12, 0], 0.017, frame), ball(0.026, 0.026, 0.026, trim, 0, 0.14, 0, 12)); sc.add(stick);
+    sc.add(box(0.17, 0.09, 0.66, pad, sx * 0.37, 0.01, 0.18), box(0.2, 0.05, 0.4, frame, sx * 0.39, -0.05, 0.3));
   }
-  if (!J) me.add(limb([-0.2, 0.15, 0.17], [0.2, 0.15, 0.17], 0.021, strap));
-  if (!J) { const buckle = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.02, 20), frame); buckle.position.set(0, 0.235, -0.03); me.add(buckle); }
   // the couch: the acceleration couch of lab/studies/acceleration-couch, from the same part list the Blender variant draws (MODEL)
   if (D.couch) S.couch = couchParts(THREE, D.couch.parts, { shell: mat('#C9CED4', { roughness: 0.5 }), gel: mat('#29384A', { roughness: 0.9 }), pad, frame, accent: trim, strap,
     sensor: mat('#4FB8B2', { roughness: 0.6 }), screen: null });
@@ -327,8 +311,7 @@ function buildStation() {
   // the neighbours: five more couches round the deck, crew lying the same way (the generated room only)
   for (const a of [-1.15, -0.55, 0.55, 1.15, 2.2]) {
     const g = new THREE.Group(), r = 1.55; g.position.set(r * Math.sin(a), 0, 0.4 + r * Math.cos(a) - 0.4); g.rotation.y = a;
-    g.add(box(0.6, 0.08, 1.7, pad, 0, -0.07, 0.3), ball(0.2, 0.13, 0.25, suit, 0, 0.09, -0.13), ball(0.1, 0.1, 0.11, suitDark, 0, 0.1, -0.5, 16));
-    for (const sx of [-1, 1]) g.add(limb([sx * 0.11, 0.1, 0.36], [sx * 0.135, 0.5, 0.74], 0.075, suit), limb([sx * 0.135, 0.5, 0.74], [sx * 0.13, 0.27, 1.2], 0.06, suit));
+    g.add(box(0.6, 0.08, 1.7, pad, 0, -0.07, 0.3)); S.crew.add(g);
     room.add(g);
   }
   // the real room: the berth sector's burn couch, rendered from the built ship. Its panorama looks at the bow with the head end up;
@@ -347,10 +330,10 @@ function drawScreen(S, R) {
   c.strokeStyle = '#27405A'; c.lineWidth = 2; c.strokeRect(8, 8, w - 16, h - 16);
   c.fillStyle = '#7F93AA'; c.font = '600 26px system-ui, sans-serif'; c.textBaseline = 'top'; c.fillText('ACCELERATION', 36, 30); c.fillText(C.posture === 'upright' ? 'COUCH 4 · RAISED' : S.trim > 0.05 ? `COUCH 4 · TRIM ${S.trim.toFixed(0)}° HEAD-DOWN` : 'COUCH 4 · BURN DECK', 600, 30);
   c.fillStyle = g > 0.75 * RUN.g ? '#FFB14A' : '#DCE8F5'; c.font = '700 150px ui-monospace, monospace'; c.fillText(g.toFixed(1), 30, 70); const gw = c.measureText(g.toFixed(1)).width;
-  c.font = '600 54px system-ui, sans-serif'; c.fillText('G', 46 + gw, 150);
+  c.font = '600 54px system-ui, sans-serif'; c.fillText('g', 46 + gw, 150);
   // load bar with the canon ship's own ceiling marked
   const bx = 36, by = 250, bw = 500, bh = 26, top = 8; c.fillStyle = '#16222F'; c.fillRect(bx, by, bw, bh); c.fillStyle = g > 0.75 * RUN.g ? '#FFB14A' : '#6FB6E8'; c.fillRect(bx, by, bw * clamp(g / top), bh);
-  c.fillStyle = '#DCE8F5'; c.fillRect(bx + bw * 0.37 / top - 1, by - 8, 3, bh + 16); c.font = '500 20px system-ui, sans-serif'; c.fillStyle = '#7F93AA'; c.fillText("Wayfarer's own drive 0.37 G", bx + bw * 0.37 / top + 10, by + bh + 8);
+  c.fillStyle = '#DCE8F5'; c.fillRect(bx + bw * 0.37 / top - 1, by - 8, 3, bh + 16); c.font = '500 20px system-ui, sans-serif'; c.fillStyle = '#7F93AA'; c.fillText("Wayfarer's own drive 0.37 g", bx + bw * 0.37 / top + 10, by + bh + 8);
   // the load vector against the body
   const vx = 780, vy = 190, al = 26 + 60 * clamp(g / top), hot = g > 0.75 * RUN.g ? '#FFB14A' : '#6FB6E8'; c.strokeStyle = '#7F93AA'; c.lineWidth = 6; c.lineCap = 'round';
   if (C.posture === 'upright') {                                   // sitting up: the load runs from head to feet
@@ -363,7 +346,7 @@ function drawScreen(S, R) {
   }
   c.fillStyle = '#7F93AA'; c.font = '500 20px system-ui, sans-serif'; c.fillText(C.load, vx - 86, vy + 58);
   c.font = '600 30px system-ui, sans-serif'; c.fillStyle = '#DCE8F5';
-  c.fillText(R ? (R.over ? 'RUN HELD' : g < RUN.g - 0.05 ? 'DRIVE LIT · LOAD RISING' : `HOLDING ${RUN.g} G`) : 'DRIVE AT CRUISE', 36, 330);
+  c.fillText(R ? (R.over ? 'RUN HELD' : g < RUN.g - 0.05 ? 'DRIVE LIT · LOAD RISING' : `HOLDING ${RUN.g} g`) : 'DRIVE AT CRUISE', 36, 330);
   c.fillStyle = '#7F93AA'; c.font = '500 24px ui-monospace, monospace'; c.fillText(R ? `T+ ${mmss(R.s.t)}   clock ×${R.speed}` : 'T+ 00:00', 36, 378);
   if (r && r.capability < 0.62) { c.fillStyle = '#FF6B5E'; c.font = '700 30px system-ui, sans-serif'; c.fillText('CREW CAPABILITY LOW', 600, 330); }
   c.fillStyle = '#5B6E84'; c.font = '500 20px system-ui, sans-serif'; c.fillText('TRAINING SIMULATION · research load', 600, 378);
@@ -377,7 +360,7 @@ function drawScreen(S, R) {
 function updateStation(S, R, P, dt) {
   S.t += dt; const g = R ? R.gNow : RUN.base, thrust = clamp(g / RUN.g), ph = ui.phases;
   const depth = P ? P.breath.depth : 1, lift = Math.sin(2 * Math.PI * ph.breath - 0.6);
-  S.chest.scale.y = 0.135 * (1 + 0.075 * depth * lift - 0.05 * clamp((g - 1) / 9));        // your own chest: shallower and faster under load
+  S.breathe(clamp(0.5 + 0.5 * depth * lift - 0.35 * clamp((g - 1) / 9)));        // your own chest: shallower and faster under load
   const sink = ui.motion ? 0.022 * clamp((g - 1) / 8) : 0, shake = ui.motion ? 0.0012 * thrust : 0;   // the couch pad gives; the structure hums
   S.camera.position.set(S.eye.x + shake * Math.sin(S.t * 71), S.eye.y - sink + shake * Math.sin(S.t * 93), S.eye.z); S.camera.lookAt(S.look);
   S.me.position.y = -sink * 0.8;
@@ -411,7 +394,7 @@ function updateAnatomy(A, dt) {
     const hold4 = Number.isFinite(T) ? (T > 86400 ? `${(T / 86400).toFixed(1)} days` : T > 3600 ? `${(T / 3600).toFixed(1)} h` : mmss(T)) : 'no limit';
     if (C.anat === 'pool') { $('#a-v0').textContent = `${Math.round(15.5 * a.load)} mmHg`; $('#a-v1').textContent = hold4; $('#a-v2').textContent = `× ${p.gain.vascular.toFixed(1)}`; }
     if (C.anat === 'organs') { $('#a-v0').textContent = `${(1.5 * a.load).toFixed(1)} kg`; $('#a-v1').textContent = hold4; $('#a-v2').textContent = `${Math.round(30 * a.load)} mmHg`; }
-    if (C.anat === 'frame') { $('#a-v0').textContent = `${Math.round(45 * a.load)} kg`; $('#a-v1').textContent = hold4; $('#a-v2').textContent = `${p.body.motor_g0.toFixed(1)} G`; }
+    if (C.anat === 'frame') { $('#a-v0').textContent = `${Math.round(45 * a.load)} kg`; $('#a-v1').textContent = hold4; $('#a-v2').textContent = `${p.body.motor_g0.toFixed(1)} g`; }
   } else if (C.anat === 'lung') {
     const L0 = lungState(a.load, false), L1 = lungState(a.load, true), closed = mix(L0.closed, L1.closed);
     a.sat = mix(L0.sat, L1.sat); a.rr = L0.rr; a.closed = closed;
@@ -423,7 +406,7 @@ function updateAnatomy(A, dt) {
     $('#a-v0').textContent = `${Math.round(pH)} mmHg`; $('#a-v1').textContent = `${Math.round(Math.max(0, pE))} mmHg`; if (C.anat === 'brain') { const T = awakeFor(ui.mods, a.load, 0); $('#a-v0').textContent = `${Math.round(Math.max(0, pE))} mmHg`; $('#a-v1').textContent = `${Math.round(vis * 100)} %`; $('#a-v2').textContent = !Number.isFinite(T) ? 'no limit' : T > 3600 ? `${(T / 3600).toFixed(1)} h` : T > 120 ? mmss(T) : `${Math.round(T)} s`; }
     else $('#a-v2').textContent = `${Math.round(vis * 100)} %${(a.mod > 0.5 ? c1 : c0).awake ? '' : ' · unconscious'}`;
   }
-  $('#a-load-o').textContent = `${a.load.toFixed(1)} G`;
+  $('#a-load-o').textContent = `${a.load.toFixed(1)} g`;
 }
 
 // ---- living instruments: one strip of traces drawn from the same state the sound plays ----
@@ -535,7 +518,7 @@ function toDiscovery() {
     `<article><p class="eyebrow">What changes <span class="cls FICTION">FICTION</span></p><p>${M.how}</p><p class="meta">Price: ${M.cost}</p></article>`;
   say(C.discover, [[`Fit the ${M.name === 'Breath' ? 'Breath Mod' : M.name}`, fit]]);
 }
-// the journey's body: the Burnmods fitted here travel to the next steps (High-G flight reads them); per browser, never required
+// the journey's body: the Burnmods fitted here travel to the next steps (High-g flight reads them); per browser, never required
 function keepStack(mods) { try { const old = JSON.parse(localStorage.getItem('wf-burnstack') || '[]'); localStorage.setItem('wf-burnstack', JSON.stringify([...new Set([...old, ...mods])])); } catch { /* storage blocked */ } }
 function fit() {
   setStage('fit'); ui.mods = [...C.base, C.mod]; ui.anat.goal = RUN.g; keepStack(ui.mods);
@@ -543,10 +526,10 @@ function fit() {
 }
 function compare() {
   const a = ui.results.first, b = ui.results.second, M = D.mods[C.mod], capped = b.t >= 3599;
-  $('#b-compare').innerHTML = `<h3>The same ${RUN.g} G burn, twice</h3>
+  $('#b-compare').innerHTML = `<h3>The same ${RUN.g} g burn, twice</h3>
 <div class="cmp"><div><span>${C.before}</span><b>${mmss(a.t)}</b><i style="width:${Math.max(4, 100 * a.t / b.t)}%"></i><small>${C.stopBefore} · oxygen ${Math.round(a.sat)} %</small></div>
 <div><span>${C.after}</span><b>${capped ? 'over 60:00' : mmss(b.t)}</b><i class="mod" style="width:100%"></i><small>${capped ? 'no limit inside the hour' : C.stopAfter || `stopped by ${stopped(b.why)}`} · oxygen ${Math.round(b.sat)} %</small></div></div>
-<p class="meta">The ship: holding ${RUN.g} G on the departure mass takes ${Math.round(D.ship.mass_kg * G0 * RUN.g / 1e6).toLocaleString('en')} MN, and today's drive gives ${(2 * D.ship.jet_power_W / D.ship.ve / 1e6).toFixed(1)} MN at its full exhaust velocity. The second run would have burned ${Math.round(b.prop / 1e3).toLocaleString('en')} t of reaction mass. This is a research load, not a Wayfarer flight.</p>
+<p class="meta">The ship: holding ${RUN.g} g on the departure mass takes ${Math.round(D.ship.mass_kg * G0 * RUN.g / 1e6).toLocaleString('en')} MN, and today's drive gives ${(2 * D.ship.jet_power_W / D.ship.ve / 1e6).toFixed(1)} MN at its full exhaust velocity. The second run would have burned ${Math.round(b.prop / 1e3).toLocaleString('en')} t of reaction mass. This is a research load, not a Wayfarer flight.</p>
 <p class="meta">${C.trust(RUN.g)} Price of the Mod: ${M.cost.toLowerCase()}</p>
 <canvas id="b-env" aria-label="Chart: load against the time a person can keep working, before and after the Burnmod"></canvas>
 <p>${C.next ? `<button id="b-next">Next chapter: ${CH[C.next].title}</button> ` : '<button id="b-stack">See all seven on one body</button> '}<a class="button${C.next ? ' secondary' : ''}" href="${ENG}">Open the engineering view</a> <button class="secondary" id="b-again">Start this chapter over</button></p>`;
@@ -562,12 +545,12 @@ function stack() {
   $$('#a-layers input').forEach(i => { i.checked = anatomy.layers[i.value].visible; }); ui.anat.goal = 6;
   const rows = Object.values(CH).map(c => {
     const th = D.postures[c.posture].theta_deg, f = c.until === 'conscious' ? awakeFor : workFor, a = f([...c.base], c.g, th), b = f([...c.base, c.mod], c.g, th);
-    return `<tr><td>${c.n}</td><td><b>${D.mods[c.mod].name}</b></td><td>${c.g} G ${c.posture === 'upright' ? 'sitting up' : 'lying'}</td><td class="num">${fmtT(a)}</td><td class="num">${fmtT(b)}</td></tr>`; }).join('');
+    return `<tr><td>${c.n}</td><td><b>${D.mods[c.mod].name}</b></td><td>${c.g} g ${c.posture === 'upright' ? 'sitting up' : 'lying'}</td><td class="num">${fmtT(a)}</td><td class="num">${fmtT(b)}</td></tr>`; }).join('');
   const H = (mods, th, sec) => { let lo = 1.0, hi = 40; for (let i = 0; i < 18; i++) { const m = (lo + hi) / 2, T = hold(params(mods), +m.toFixed(2), th).operate; if (T == null || T >= sec) lo = m; else hi = m; } return lo.toFixed(1); };
   $('#b-compare').innerHTML = `<h3>The Burn Stack: all seven, on one body</h3>
-<p>Each Burnmod moved one limit and showed the next. Together they change what a body can fly: lying on a couch, useful work for a minute up to about ${H(all, 90, 60)} G instead of ${H([], 90, 60)} G, and for an hour about ${H(all, 90, 3600)} G instead of ${H([], 90, 3600)} G. Sitting up, a minute at about ${H(all, 0, 60)} G instead of ${H([], 0, 60)} G.</p>
+<p>Each Burnmod moved one limit and showed the next. Together they change what a body can fly: lying on a couch, useful work for a minute up to about ${H(all, 90, 60)} g instead of ${H([], 90, 60)} g, and for an hour about ${H(all, 90, 3600)} g instead of ${H([], 90, 3600)} g. Sitting up, a minute at about ${H(all, 0, 60)} g instead of ${H([], 0, 60)} g.</p>
 <div class="scroll" tabindex="0"><table><thead><tr><th>Ch.</th><th>Burnmod</th><th>The burn</th><th>Before it</th><th>With it</th></tr></thead><tbody>${rows}</tbody></table></div>
-<p class="meta">Times are the model's working time at each chapter's load and posture (Deep Blood: time awake), with the Burnmods of the earlier chapters fitted and the full load from the first second (the chapters ramp up to it, so their runs last longer). <span class="cls FICTION">FICTION</span> the Burn Stack does not exist; the loads are research loads, not what Wayfarer flies (its cruise burns stay under 0.4 G).</p>
+<p class="meta">Times are the model's working time at each chapter's load and posture (Deep Blood: time awake), with the Burnmods of the earlier chapters fitted and the full load from the first second (the chapters ramp up to it, so their runs last longer). <span class="cls FICTION">FICTION</span> the Burn Stack does not exist; the loads are research loads, not what Wayfarer flies (its cruise burns stay under 0.4 g).</p>
 <canvas id="b-env" aria-label="Chart: load against the time a person can keep working, natural human and full Burn Stack"></canvas>
 <p><a class="button" href="${ENG}">The whole envelope on Human limits</a> <button class="secondary" id="b-restart">Start again from chapter 1</button></p>`;
   $('#b-restart').onclick = () => chapter('breath');
@@ -580,7 +563,7 @@ function drawEnvelope(whole) {
   const L = 44, B = 26, X = t => L + (w - L - 10) * Math.log(clamp(t, 10, 86400) / 10) / Math.log(8640), Y = g => 8 + (h - B - 8) * (1 - Math.log(g / 1.5) / Math.log(20 / 1.5));
   c.font = `11px ${css('--font') || 'system-ui'}`; c.textBaseline = 'middle';
   for (const [t, l] of [[10, '10 s'], [60, '1 min'], [600, '10 min'], [3600, '1 h'], [86400, '1 day']]) { c.strokeStyle = css('--line') || '#223040'; c.beginPath(); c.moveTo(X(t), 8); c.lineTo(X(t), h - B); c.stroke(); c.fillStyle = css('--muted'); c.textAlign = 'center'; c.fillText(l, X(t), h - 12); }
-  for (const g of [2, 3, 6, 10, 20]) { c.strokeStyle = css('--line') || '#223040'; c.beginPath(); c.moveTo(L, Y(g)); c.lineTo(w - 10, Y(g)); c.stroke(); c.fillStyle = css('--muted'); c.textAlign = 'right'; c.fillText(g + ' G', L - 6, Y(g)); }
+  for (const g of [2, 3, 6, 10, 20]) { c.strokeStyle = css('--line') || '#223040'; c.beginPath(); c.moveTo(L, Y(g)); c.lineTo(w - 10, Y(g)); c.stroke(); c.fillStyle = css('--muted'); c.textAlign = 'right'; c.fillText(g + ' g', L - 6, Y(g)); }
   const curve = (mods, color, width) => { const e = envelope(mods, C.posture); c.strokeStyle = color; c.lineWidth = width; c.beginPath(); let on = false; for (const q of e) { if (q.g < 1.5 || q.g > 20) continue; const t = q.operate ?? 86400 * 60; if (t <= 0) continue; on ? c.lineTo(X(t), Y(q.g)) : c.moveTo(X(t), Y(q.g)); on = true; } c.stroke(); };
   if (whole === true) {
     const all = [...CH.neural.base, 'neural'], P = C.posture; C.posture = 'couch'; curve([], css('--muted') || '#8A9BB0', 2); curve(all, css('--accent') || '#8C83C5', 2.5); C.posture = P;

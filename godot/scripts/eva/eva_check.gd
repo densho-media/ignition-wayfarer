@@ -764,13 +764,13 @@ func _exterior_tour() -> void:
 		var gas: float = ops.backpack.tank.n2_kg
 		var from: float = tour.flown_m
 		ops.do_action("evaops.go")
-		await _steps(120)
-		ops.do_action("evaops.fast")
 		var began: float = ops.t_sim
-		while tour.travelling and ops.t_sim - began < 600.0:
+		var hurried := false
+		while tour.travelling and ops.t_sim - began < 900.0:
 			await _steps(10)
+			hurried = hurried or Engine.time_scale > 1.0
 		legs.append({"to": id, "m": snappedf(tour.flown_m - from, 0.1), "s": snappedf(ops.t_sim - began, 1.0), "kg": snappedf(gas - ops.backpack.tank.n2_kg, 0.001),
-			"expected_s": snappedf(expected["s"], 1.0), "expected_kg": snappedf(expected["kg"], 0.001), "touched_m_s": ops.suit.max_contact_speed})
+			"expected_s": snappedf(expected["s"], 1.0), "expected_kg": snappedf(expected["kg"], 0.001), "touched_m_s": ops.suit.max_contact_speed, "hurried": hurried, "arrived": tour.viewing >= 0})
 		if trace:
 			print("LEG ", JSON.stringify(legs[-1]))
 	_ok("tour_round_the_ship", tour.complete() and ops.backpack.tank.usable() > 0.0, {"legs": legs, "record": tour.record(), "gas_left_kg": ops.backpack.tank.usable()})

@@ -26,7 +26,8 @@ func _draw() -> void:
 	if w.is_empty():
 		return
 	var target: Vector3 = host.tour.waypoint_world(w)
-	var dist := camera.global_position.distance_to(target)
+	var body = host.get("actor")
+	var dist: float = (body.global_position if body != null else camera.global_position).distance_to(target)
 	var vp := get_viewport_rect().size
 	if vp.x < 4.0 * EDGE_PX or vp.y < 4.0 * EDGE_PX:
 		return
@@ -43,7 +44,9 @@ func _draw() -> void:
 	var text := "%s · %d m%s" % [w["label"], int(round(float(w.get("distance_m", dist)))), w.get("note", "")]
 	var font := ThemeDB.fallback_font
 	var fs := 15 if WfInput.compact() else 17
-	if not behind and inner.has_point(sp):
+	var obstacles: Array = host.pointer_obstacles() if host.has_method("pointer_obstacles") else []
+	var half_text := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x * 0.5
+	if not behind and inner.has_point(sp) and not _covered(sp, half_text, obstacles):
 		var d := 11.0
 		var pts := PackedVector2Array([sp + Vector2(0, -d), sp + Vector2(d, 0), sp + Vector2(0, d), sp + Vector2(-d, 0)])
 		draw_polyline(pts + PackedVector2Array([pts[0]]), COLOR, 3.0, true)
@@ -59,9 +62,49 @@ func _draw() -> void:
 	var half := inner.size * 0.5
 	var t := minf(half.x / maxf(absf(dir.x), 1e-6), half.y / maxf(absf(dir.y), 1e-6))
 	var at := ctr + dir * t
+	at = _beside_the_panels(at, half_text, obstacles, inner)
 	var side := Vector2(-dir.y, dir.x)
 	draw_colored_polygon(PackedVector2Array([at + dir * 14.0, at - dir * 8.0 + side * 11.0, at - dir * 8.0 - side * 11.0]), COLOR)
-	_text(font, at - dir * 30.0, text, fs)
+	var at_the_side := at.x < inner.position.x + 1.0 or at.x > inner.end.x - 1.0
+	_text(font, at + Vector2(0, -26.0) if at_the_side else at - dir * 30.0, text, fs)
+
+const MARK_ABOVE_PX := 34.0
+const MARK_BELOW_PX := 44.0
+const PANEL_GAP_PX := 6.0
+
+## The room an arrow or a diamond takes with its words.
+func _mark_box(at: Vector2, half_text: float) -> Rect2:
+	var x := clampf(at.x, half_text + PANEL_GAP_PX, maxf(get_viewport_rect().size.x - half_text - PANEL_GAP_PX, half_text + PANEL_GAP_PX))
+	return Rect2(x - half_text, at.y - MARK_ABOVE_PX, 2.0 * half_text, MARK_ABOVE_PX + MARK_BELOW_PX)
+
+func _covered(at: Vector2, half_text: float, obstacles: Array) -> bool:
+	var box := _mark_box(at, half_text)
+	return obstacles.any(func(r): return box.intersects(r))
+
+## Slides an edge mark along the screen's edge to the nearest place no panel covers.
+func _beside_the_panels(at: Vector2, half_text: float, obstacles: Array, inner: Rect2) -> Vector2:
+	if not _covered(at, half_text, obstacles):
+		return at
+	var best := at
+	var best_d := INF
+	var edge := 2.0 * (inner.size.x + inner.size.y)
+	for i in int(edge / 16.0):
+		var q := _on_edge(inner, i * 16.0)
+		if q.distance_to(at) < best_d and not _covered(q, half_text, obstacles):
+			best = q
+			best_d = q.distance_to(at)
+	return best
+
+func _on_edge(r: Rect2, along: float) -> Vector2:
+	if along < r.size.x:
+		return r.position + Vector2(along, 0)
+	along -= r.size.x
+	if along < r.size.y:
+		return Vector2(r.end.x, r.position.y + along)
+	along -= r.size.y
+	if along < r.size.x:
+		return r.end - Vector2(along, 0)
+	return Vector2(r.position.x, r.end.y - (along - r.size.x))
 
 func _marker_area(vp: Vector2) -> Rect2:
 	if WfInput.compact():
