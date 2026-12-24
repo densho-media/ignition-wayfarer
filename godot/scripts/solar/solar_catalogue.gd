@@ -82,6 +82,16 @@ func about_centre(id: String, jd: float) -> PackedFloat64Array:
 
 ## One drawn member of a statistical population. `inferred` is always true: never show it as a measured object.
 func population_sample(id: String, index: int, jd: float) -> Dictionary:
+	var member := population_member(id, index)
+	if member.has("position_m"):
+		return {"ok": true, "inferred": true, "position_m": member["position_m"]}
+	var valid: Array = populations[id]["valid_jd_tdb"]
+	if not (jd >= valid[0] and jd <= valid[1]):
+		return {"ok": false, "error": "%s: the catalogue covers %s to %s" % [id, populations[id]["valid"][0], populations[id]["valid"][1]]}
+	return {"ok": true, "inferred": true, "position_m": _ellipse(member["orbit"], (jd - JD_J2000) / DAYS_PER_CENTURY)}
+
+## What a member is before any date: {"orbit"} in the catalogue's ELLIPSE form, or {"position_m"} for a population drawn at rest.
+func population_member(id: String, index: int) -> Dictionary:
 	var population: Dictionary = populations[id]
 	var state := (int(population["seed"]) + 7919 * (index + 1)) % (LEHMER_MODULUS - 1) + 1
 	var draw := []
@@ -89,7 +99,6 @@ func population_sample(id: String, index: int, jd: float) -> Dictionary:
 		state = state * LEHMER_MULTIPLIER % LEHMER_MODULUS
 		if i >= 3:
 			draw.append(state / float(LEHMER_MODULUS))
-	var position: PackedFloat64Array
 	if population["form"] == "SHELL":
 		var n := 3.0 - float(population["density_exponent"])
 		var low := pow(population["distance_au"][0], n)
@@ -97,19 +106,32 @@ func population_sample(id: String, index: int, jd: float) -> Dictionary:
 		var distance := AU_M * pow(low + draw[0] * (high - low), 1.0 / n)
 		var z: float = 2.0 * draw[1] - 1.0
 		var ring := sqrt(1.0 - z * z)
-		position = PackedFloat64Array([distance * ring * cos(TAU * draw[2]), distance * ring * sin(TAU * draw[2]), distance * z])
-	else:
-		var valid: Array = population["valid_jd_tdb"]
-		if not (jd >= valid[0] and jd <= valid[1]):
-			return {"ok": false, "error": "%s: the catalogue covers %s to %s" % [id, population["valid"][0], population["valid"][1]]}
-		var a_m := AU_M * _quantile(population["a_au"], draw[0])
-		var still := [0.0, 0.0]
-		var turns_per_century := rad_to_deg(sqrt(float(population["gm_sun_m3_s2"]) / pow(a_m, 3.0))) * 86400.0 * DAYS_PER_CENTURY
-		position = _ellipse({"a_m": [a_m], "mean_longitude_deg": [360.0 * draw[5], turns_per_century],
-			"eccentricity": {"x": still, "y": still, "turning": _quantile(population["eccentricity"], draw[1]), "turn_deg": [360.0 * draw[4], 0.0]},
-			"tilt": {"x": still, "y": still, "turning": tan(deg_to_rad(_quantile(population["inclination_deg"], draw[2])) / 2.0),
-				"turn_deg": [360.0 * draw[3], 0.0]}}, (jd - JD_J2000) / DAYS_PER_CENTURY)
-	return {"ok": true, "inferred": true, "position_m": position}
+		return {"position_m": PackedFloat64Array([distance * ring * cos(TAU * draw[2]), distance * ring * sin(TAU * draw[2]), distance * z])}
+	var a_m := AU_M * _quantile(population["a_au"], draw[0])
+	var still := [0.0, 0.0]
+	var turns_per_century := rad_to_deg(sqrt(float(population["gm_sun_m3_s2"]) / pow(a_m, 3.0))) * 86400.0 * DAYS_PER_CENTURY
+	return {"orbit": {"a_m": [a_m], "mean_longitude_deg": [360.0 * draw[5], turns_per_century],
+		"eccentricity": {"x": still, "y": still, "turning": _quantile(population["eccentricity"], draw[1]), "turn_deg": [360.0 * draw[4], 0.0]},
+		"tilt": {"x": still, "y": still, "turning": tan(deg_to_rad(_quantile(population["inclination_deg"], draw[2])) / 2.0),
+			"turn_deg": [360.0 * draw[3], 0.0]}}}
+
+## The shape of an ellipse at a date, for drawing it whole or moving many members at once: {"a_m", "e", "along", "across" (unit vectors to
+## perihelion and a quarter turn on), "mean_anomaly_rad", "rate_rad_day"}.
+static func ellipse_shape(orbit: Dictionary, jd: float) -> Dictionary:
+	var t := (jd - JD_J2000) / DAYS_PER_CENTURY
+	var kh := _secular_vector(orbit["eccentricity"], t)
+	var qp := _secular_vector(orbit["tilt"], t)
+	var perihelion := atan2(kh[1], kh[0])
+	return {"a_m": _polynomial(orbit["a_m"], t), "e": sqrt(float(kh[0]) * float(kh[0]) + float(kh[1]) * float(kh[1])),
+		"along": _tilted(cos(perihelion), sin(perihelion), qp), "across": _tilted(-sin(perihelion), cos(perihelion), qp),
+		"mean_anomaly_rad": wrapf(deg_to_rad(fmod(_polynomial(orbit["mean_longitude_deg"], t), 360.0)) - perihelion, -PI, PI),
+		"rate_rad_day": deg_to_rad(float(orbit["mean_longitude_deg"][1])) / DAYS_PER_CENTURY}
+
+static func _tilted(x: float, y: float, qp: Array) -> PackedFloat64Array:
+	var q: float = qp[0]
+	var p: float = qp[1]
+	var s := 1.0 + p * p + q * q
+	return PackedFloat64Array([((1.0 - p * p + q * q) * x + 2.0 * p * q * y) / s, (2.0 * p * q * x + (1.0 + p * p - q * q) * y) / s, (2.0 * q * y - 2.0 * p * x) / s])
 
 static func _quantile(table: Array, u: float) -> float:
 	var place := u * (table.size() - 1)
@@ -150,8 +172,6 @@ static func _ellipse(orbit: Dictionary, t: float) -> PackedFloat64Array:
 	var a_m := _polynomial(orbit["a_m"], t)
 	var kh := _secular_vector(orbit["eccentricity"], t)
 	var qp := _secular_vector(orbit["tilt"], t)
-	var q: float = qp[0]
-	var p: float = qp[1]
 	var e := sqrt(float(kh[0]) * float(kh[0]) + float(kh[1]) * float(kh[1]))
 	var perihelion := atan2(kh[1], kh[0])
 	var anomaly := _eccentric_anomaly(deg_to_rad(fmod(_polynomial(orbit["mean_longitude_deg"], t), 360.0)) - perihelion, e)
@@ -159,8 +179,7 @@ static func _ellipse(orbit: Dictionary, t: float) -> PackedFloat64Array:
 	var across := a_m * sqrt(1.0 - e * e) * sin(anomaly)
 	var x := along * cos(perihelion) - across * sin(perihelion)
 	var y := along * sin(perihelion) + across * cos(perihelion)
-	var s := 1.0 + p * p + q * q
-	var r := PackedFloat64Array([((1.0 - p * p + q * q) * x + 2.0 * p * q * y) / s, (2.0 * p * q * x + (1.0 + p * p - q * q) * y) / s, (2.0 * q * y - 2.0 * p * x) / s])
+	var r := _tilted(x, y, qp)
 	if not orbit.has("plane_axes"):
 		return r
 	var axes: Array = orbit["plane_axes"]
