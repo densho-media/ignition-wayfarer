@@ -11,6 +11,11 @@ ochre caps; fasteners only where panels are serviced (lane deck, Crown panels an
 sized by production_detail.marking_height for their reading distance. Both stay static: the Crown's carriages, shutters, covers and heads move, the housing plate and the rim girder the
 detail sits on do not, and no element is parented to anything that moves.
 
+M8.3 (#187): the Brow panels are laid out from the forward shield's own panel handling fixtures (forward_shield.brow_panel_fixtures). M8.2
+put a panel over the post of every one of the 216; now each stands in a service port (plate, guard collar, worksite socket, tether loop)
+in a service row, with panels, seam clamps and captive bolts round it and handrails from the lane to reach it. The seven nodes keep their
+names; the access parts join `fasteners`, the family drawn only near a person.
+
 Owned with data/detail/m8_forward.toml (manifest, [params.brow] and [params.crown]) and the generated assets
 assets/wayfarer/detail/WF_DETAIL_M8_BROW_AFT.blend and WF_DETAIL_M8_CROWN_RIM.blend, which WF_FORWARD_SHIELD links. Scope M8 ([production.m8]:
 its own switch, L4_VISUAL_CANDIDATE until the owner's art review, the Crown bays in crown_sectors, the exterior materials and the Godot draw
@@ -96,49 +101,235 @@ def brow_axes(f, r, phi):
     return ((0.0, -math.sin(phi), math.cos(phi)), (-k/n, math.cos(phi)/n, math.sin(phi)/n), (-1/n, -k*math.cos(phi)/n, -k*math.sin(phi)/n))
 
 
+def brow_fixtures(s):
+    """The generator's panel handling fixtures: radius, azimuth (degrees) and grip centre (aft end of the target flange)."""
+    import forward_shield as fsh
+    out = []
+    for q in fsh.brow_panel_fixtures(s):
+        for k in range(0, len(q['vertices']), FIXTURE_VERTICES):
+            flange_end = q['vertices'][k+36:k+48]; grip = tuple(sum(p[i] for p in flange_end)/12 for i in range(3))
+            out.append(dict(r=math.hypot(*grip[1:]), azimuth_deg=math.degrees(math.atan2(grip[2], grip[1])), grip=grip))
+    return out
+
+
+FIXTURE_VERTICES = 48     # forward_shield.brow_panel_fixtures: post (2 x 12) then flange (2 x 12)
+
+
+def unwrap(deg, near_deg):
+    return near_deg+(deg-near_deg+180) % 360-180
+
+
+def split(a, b, largest, gap):
+    """[a, b] as the fewest equal pieces no longer than largest, gap apart."""
+    n = max(1, math.ceil((b-a)/largest-1e-9)); w = (b-a-gap*(n-1))/n
+    return [(a+i*(w+gap), a+i*(w+gap)+w) for i in range(n)]
+
+
+def brow_rows(q, b0, b1, port_r, label):
+    """Radial rows of one band: the service row centred on the handling fixture, or the row that carries the sector number whole, with
+    panels no longer than panel_max_m either side."""
+    seam, half, least = q['seam_m'], q['port']['plate_half_m'], q['port']['min_neighbour_m']
+    if port_r is not None:
+        s0, s1 = port_r-half, port_r+half
+    elif label:
+        s0, s1 = q['panel']['stencil_row_m']
+    else:
+        return split(b0, b1, q['panel_max_m'], seam)
+    s0 = s0 if s0-b0 >= least else b0; s1 = s1 if b1-s1 >= least else b1
+    return (split(b0, s0-seam, q['panel_max_m'], seam) if s0 > b0 else [])+[(s0, s1)]+(split(s1+seam, b1, q['panel_max_m'], seam) if s1 < b1 else [])
+
+
+def brow_layout(s, f, bay_deg, fixtures):
+    """Panels and service ports of one bay: dicts with kind (panel, port), zone, column, r (r0, r1), deg (d0, d1) and the port's fixture.
+    Seams follow the handling fixtures, so no panel lies over one."""
+    q = pd.params(s, PACK)['brow']; seam, port = q['seam_m'], q['port']; out = []
+    for column, (zone, lo, hi) in enumerate(brow_columns(s, f, bay_deg)):
+        for b0, b1 in brow_bands(s, f):
+            protected = b1 <= q['protected_r_m']+1e-6
+            mine = [x for x in fixtures if b0 < x['r'] < b1 and lo(b0) < unwrap(x['azimuth_deg'], bay_deg) < hi(b0)]
+            if len(mine) > 1:
+                raise ValueError(f'{len(mine)} handling fixtures in one Brow panel column (bay {bay_deg:g} deg, r {b0:.1f}-{b1:.1f})')
+            fixture = mine[0] if mine else None
+            for r0, r1 in brow_rows(q, b0, b1, fixture and fixture['r'], protected and zone == 'lane'):
+                d0, d1 = max(lo(r0), lo(r1)), min(hi(r0), hi(r1)); g = math.degrees(seam/r0)
+                item = dict(zone='protected' if protected else zone, column=column)
+                if protected and abs(r1-b1) < 1e-6:
+                    r1 -= q['boundary_line_m']+.02
+                    out.append(dict(item, kind='boundary', r=(r1+.02, b1), deg=(d0, d1)))
+                spans = [(d0, d1)]
+                if fixture and r0 < fixture['r'] < r1:
+                    c = unwrap(fixture['azimuth_deg'], bay_deg); e = math.degrees(port['plate_half_m']/fixture['r']); least = math.degrees(port['min_neighbour_m']/r0)
+                    e0 = c-e if c-e-g-d0 >= least else d0; e1 = c+e if d1-c-e-g >= least else d1
+                    out.append(dict(item, kind='port', r=(r0, r1), deg=(e0, e1), fixture=dict(fixture, azimuth_deg=c)))
+                    spans = [(d0, e0-g)]*(e0 > d0)+[(e1+g, d1)]*(e1 < d1)
+                elif zone == 'lane' and b1 == brow_bands(s, f)[-1][1]:
+                    e = math.degrees(q['panel']['label_panel_half_m']/r1); spans = [(d0, bay_deg-e-g), (bay_deg-e, bay_deg+e), (bay_deg+e+g, d1)]
+                for a, b in spans:
+                    out += [dict(item, kind='panel', r=(r0, r1), deg=x) for x in split(a, b, math.degrees(q['panel_max_width_m']/r1), g)]
+    return out
+
+
+def loft(rings, cap):
+    """A closed solid through equal-length rings of points; cap lists the faces that close its first and last ring."""
+    n = len(rings[0]); last = n*(len(rings)-1)
+    fs = [(n*i+k, n*i+(k+1) % n, n*(i+1)+(k+1) % n, n*(i+1)+k) for i in range(len(rings)-1) for k in range(n)]
+    return [p for ring in rings for p in ring], fs+[tuple(reversed(c)) for c in cap]+[tuple(last+i for i in c) for c in cap]
+
+
+def annulus(rings):
+    """A closed ring-shaped solid through its section's equal-length point rings."""
+    n, m = len(rings[0]), len(rings)
+    return [p for ring in rings for p in ring], [(n*i+k, n*i+(k+1) % n, n*((i+1) % m)+(k+1) % n, n*((i+1) % m)+k) for i in range(m) for k in range(n)]
+
+
+def panel_solid(f, q, r0, r1, d0, d1, rim):
+    """A panel on the cone: a slab with chamfered edges or, with a rim, a pressed field field_step_m proud of a flat clamping rim."""
+    w = q['panel']; base, top = q['standoff_m'], q['standoff_m']+q['thickness_m']; low = top-w['field_step_m']
+    k = max(1, math.ceil((d1-d0)/w['arc_step_deg']))
+
+    def ring(inset, off):
+        a0, a1 = r0+inset, r1-inset; i0, i1 = math.degrees(inset/a0), math.degrees(inset/a1)
+        inner = [(a0, d0+i0+(d1-d0-2*i0)*i/k) for i in range(k+1)]; outer = [(a1, d1-i1-(d1-d0-2*i1)*i/k) for i in range(k+1)]
+        return [brow_point(f, r, off, math.radians(d)) for r, d in inner+outer]
+    if rim:
+        rings = [ring(0, base), ring(0, low), ring(w['rim_m'], low), ring(w['rim_m']+w['field_step_m'], top)]
+    else:
+        rings = [ring(0, base), ring(0, top-w['edge_chamfer_m']), ring(w['edge_chamfer_m'], top)]
+    return loft(rings, [(i, i+1, 2*k-i, 2*k+1-i) for i in range(k)])
+
+
+def seat(f, r, deg, off, size):
+    """A box of size (tangential, radial, height) standing on the surface off metres aft of the skin."""
+    phi = math.radians(deg); axes = brow_axes(f, r, phi); c = brow_point(f, r, off, phi); h = size[2]
+    return pd.box(tuple(c[i]+axes[2][i]*(h/2-.002) for i in range(3)), axes, (size[0], size[1], h+.004))
+
+
+def brow_part(family, name, material, function, solid):
+    cls = 'ARTISTIC' if family in ('markings', 'boundary') else 'ENGINEERING_FLEXIBLE'
+    return m8_element('M8.BROW.AFT', family, name, material, cls, function, *solid)
+
+
+def port_elements(f, q, name, item):
+    """The service port round one handling fixture: a plate whose opening leaves the grip free, a guard collar, plate bolts, alignment ticks,
+    the tool drive on the fixture, a foot-restraint socket and a tether loop."""
+    p, top = q['port'], q['standoff_m']+q['thickness_m']; x = item['fixture']; r, deg = x['r'], x['azimuth_deg']; (r0, r1), (d0, d1) = item['r'], item['deg']
+    n = p['sides']; angles = [2*math.pi*(k+.5)/n for k in range(n)]; hole, wide = p['opening_radius_m'], p['opening_radius_m']+p['collar_width_m']
+    near = lambda u, v, off: brow_point(f, r+v, off, math.radians(deg)+u/(r+v))
+    circle = lambda rad, off: [near(rad*math.cos(a), rad*math.sin(a), off) for a in angles]
+
+    def edge(off):
+        pts = []
+        for a in angles:
+            m = max(abs(math.cos(a)), abs(math.sin(a))); u, v = math.cos(a)/m, math.sin(a)/m
+            pts.append(brow_point(f, r+v*(r1-r if v > 0 else r-r0), off, math.radians(deg+u*(d1-deg if u > 0 else deg-d0))))
+        return pts
+    beside = lambda u, v, size: seat(f, r+v, deg+math.degrees(u/(r+v)), top, size)
+    out = [brow_part('panels', name, 'xf_structure', 'service port plate round a panel handling fixture',
+                     annulus([edge(q['standoff_m']), edge(top), circle(hole, top), circle(hole, q['standoff_m'])])),
+           brow_part('fasteners', name+'_Collar', 'xf_shell', 'guard collar: keeps the grip clear and leads a tool in',
+                     annulus([circle(wide, top-.004), circle((hole+wide)/2, top+p['collar_proud_m']), circle(hole-.004, top-.004)]))]
+    phi = math.radians(deg); g = x['grip']; h = p['drive_proud_m']
+    out.append(brow_part('fasteners', name+'_Drive', 'xf_machinery', 'tool drive on the handling fixture (interface OPEN)',
+                         pd.box((g[0]-h/2+.002, g[1], g[2]), ((0, -math.sin(phi), math.cos(phi)), (0, math.cos(phi), math.sin(phi)), (-1, 0, 0)), (p['drive_m'], p['drive_m'], h+.004))))
+    b = p['bolt_inset_m']; side = q['retainer']['bolt_m']
+    for i, (rr, dd) in enumerate(((r0+b, d0), (r0+b, d1), (r1-b, d0), (r1-b, d1))):
+        dd += math.degrees(b/rr)*(1 if dd == d0 else -1)
+        out.append(brow_part('fasteners', f'{name}_Bolt{i}', 'xf_fastener', 'captive bolt of the service port plate', seat(f, rr, dd, top, side)))
+    L, W, H = p['tick_m']; mid = wide+.02+L/2
+    for i, (u, v, size) in enumerate(((0, mid, (W, L, H)), (mid, 0, (L, W, H)), (-mid, 0, (L, W, H)))):
+        out.append(brow_part('fasteners', f'{name}_Tick{i}', 'xf_mark_light', 'alignment tick for the panel handling tool', beside(u, v, size)))
+    a, h = p['socket_m'], p['socket_proud_m']; u, v = p['socket_at_m']
+    out.append(brow_part('fasteners', name+'_Socket', 'xf_fastener', 'worksite socket for a foot restraint or tool post (loads OPEN)', beside(u, v, (a, a, h))))
+    out.append(brow_part('fasteners', name+'_SocketHole', 'xf_joint', 'worksite socket opening', beside(u, v, (a/2, a/2, h+.002))))
+    u, v = p['tether_at_m']; w, t, rad = p['tether_span_m'], p['tether_proud_m'], p['tether_bar_m']
+    for i, sign in enumerate((-1, 1)):
+        out.append(brow_part('fasteners', f'{name}_TetherLeg{i}', 'xf_service', 'tether loop beside the fixture (rating OPEN)', beside(u+sign*w/2, v, (rad, rad, t))))
+    phi = math.radians(deg)+u/(r+v); axes = brow_axes(f, r+v, phi); c = near(u, v, top)
+    out.append(brow_part('fasteners', name+'_TetherBar', 'xf_service', 'tether loop beside the fixture (rating OPEN)',
+                         pd.box(tuple(c[i]+axes[2][i]*t for i in range(3)), axes, (w+rad, rad, rad))))
+    return out
+
+
+def handrail(f, q, name, a, b, off, function):
+    """A handrail between two (radius, azimuth in degrees) points, clear_m over the surface off metres aft of the skin, on posts."""
+    h = q['rail']; high = off+h['clear_m']+h['radius_m']; at = lambda r, d, o: brow_point(f, r, o, math.radians(d)); p0, p1 = at(*a, high), at(*b, high)
+    length = math.dist(p0, p1)
+    if length < h['min_length_m']:
+        return []
+    out = [brow_part('fasteners', name, 'xf_service', function, pd.rod(p0, p1, h['radius_m'], n=6))]; n = max(2, math.ceil(length/h['post_pitch_m'])+1)
+    for i in range(n):
+        t = .04+.92*i/(n-1); r, d = a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t; foot = at(r, d, off-.004); head = tuple(p0[k]+(p1[k]-p0[k])*t for k in range(3))
+        out.append(brow_part('fasteners', f'{name}_Post{i}', 'xf_structure', 'handrail post', pd.rod(foot, head, h['post_radius_m'], n=4)))
+    return out
+
+
+def retainers(f, q, name, item, items):
+    """What holds a panel down: seam clamps shared with the next panel outward, captive bolts through the rim at the joints, and on the lane
+    deck captive bolts inboard of the utility trays, where a tool reaches them."""
+    h = q['retainer']; seam = q['seam_m']; (r0, r1), (d0, d1) = item['r'], item['deg']; top = q['standoff_m']+q['thickness_m']; out = []
+    bolt = lambda tag, r, d, off, text: out.append(brow_part('fasteners', f'{name}_{tag}', 'xf_fastener', text, seat(f, r, d, off, h['bolt_m'])))
+    if item['zone'] == 'lane':
+        for i, r in enumerate((r0+h['lane_end_inset_m'], r1-h['lane_end_inset_m'])):
+            a, b = d0+math.degrees(item['inset_m'][0]/r), d1-math.degrees(item['inset_m'][1]/r)
+            for j, d in enumerate((a, b) if math.radians(b-a)*r > .3 else ()):
+                bolt(f'Deck{i}{j}', r, d, top, 'captive deck bolt')
+        return out
+    low = top-q['panel']['field_step_m']; rim = q['panel']['rim_m']; mates = [x for x in items if x['kind'] == 'panel' and x['column'] == item['column']]
+    outward = [x['deg'] for x in mates if abs(x['r'][0]-r1-seam) < 1e-6]; inward = [x['deg'] for x in mates if abs(r0-x['r'][1]-seam) < 1e-6]
+    over = lambda spans, d: any(a+.2 < d < b-.2 for a, b in spans); wide = math.radians(d1-d0)*r0 > h['pair_above_m']
+    for i, share in enumerate(h['pair_share'] if wide else (.5,)):
+        d = d0+(d1-d0)*share
+        if over(outward, d):
+            W, L, H = h['clamp_m']
+            out.append(brow_part('fasteners', f'{name}_Clamp{i}', 'xf_fastener', 'seam clamp: one captive bolt holds the rims of both panels', seat(f, r1+seam/2, d, low, (W, L, H))))
+            bolt(f'ClampBolt{i}', r1+seam/2, d, low+H, 'captive clamp bolt')
+        else:
+            bolt(f'RimOut{i}', r1-rim/2, d, low, 'captive rim bolt')
+        if not over(inward, d):
+            bolt(f'RimIn{i}', r0+rim/2, d, low, 'captive rim bolt')
+    return out
+
+
 def brow_aft_elements(s):
     import forward_shield as fsh
-    q = pd.params(s, PACK)['brow']; f = brow_frame(s); A = 'M8.BROW.AFT'; out = []
-    off0, off1 = q['standoff_m'], q['standoff_m']+q['thickness_m']; seam = q['seam_m']; prot = q['protected_r_m']
+    q = pd.params(s, PACK)['brow']; f = brow_frame(s); A = 'M8.BROW.AFT'; out = []; fixtures = brow_fixtures(s)
+    off0, off1 = q['standoff_m'], q['standoff_m']+q['thickness_m']; seam = q['seam_m']
     at = lambda r, off, phi: brow_point(f, r, off, phi)
-    fn = {'lane': 'service-lane panel module in line with the Crown bay and its carriage-service hatch (crawler side, 50!AG-A02)',
+    fn = {'lane': 'service-lane deck panel in line with the Crown bay and its carriage-service hatch (crawler side, 50!AG-A02)',
           'structure': 'structural cladding module over the truss bay (replaceable panel, 14 regenerative_brow)',
           'protected': 'protected-equipment cladding over the hub, the EYE mounts and the Lance root'}
     mats = {'lane': q['lane_material'], 'structure': 'xf_shell', 'protected': 'xf_machinery'}
-    bands = brow_bands(s, f)
+    bands = brow_bands(s, f); tray_centre = .05+q['lane_line_m']+.10+q['tray_width_m']/2; tray_top = off1+q['tray_bracket_m']+q['tray_height_m']
     for bay in fsh.crown(s)['bays']:
-        j = bay['index']; b = math.degrees(bay['azimuth'])
-        for col, (kind, lo, hi) in enumerate(brow_columns(s, f, b)):
+        j = bay['index']; b = math.degrees(bay['azimuth']); columns = brow_columns(s, f, b); items = brow_layout(s, f, b, fixtures); lane_lo, lane_hi = columns[0][1:]
+        for col, (kind, lo, hi) in enumerate(columns):
             for r0, r1 in bands:
-                n = max(1, math.ceil((r1-r0)/q['panel_max_m']))
-                for i in range(n):
-                    a0 = r0+(r1-r0)*i/n+(seam/2 if i else 0.0); a1 = r0+(r1-r0)*(i+1)/n-(seam/2 if i < n-1 else 0.0)
-                    zone = 'protected' if a1 <= prot+1e-6 else kind
-                    p0, p1 = max(lo(a0), lo(a1)), min(hi(a0), hi(a1))
-                    m = max(1, math.ceil(math.radians(p1-p0)*a1/q['panel_max_width_m']))
-                    for k in range(m):
-                        g = math.degrees(seam/2/a0)
-                        q0 = p0+(p1-p0)*k/m+(g if k else 0.0); q1 = p0+(p1-p0)*(k+1)/m-(g if k < m-1 else 0.0)
-                        name = f'Prod_BrowPanel_{j:02}_{col}_{a0:.1f}_{k}'
-                        lim = a1
-                        if zone == 'protected':
-                            lim = a1-q['boundary_line_m']-.02
-                            vs, fs = pd.bent(at, a1-q['boundary_line_m'], a1, off0, off1, q0, q1, step_deg=2.5)
-                            out.append(m8_element(A, 'boundary', name+'_Line', 'xf_joint', 'ARTISTIC',
-                                                  'closeout groove at the protected-equipment zone boundary (hub, EYE mounts, Lance root)', vs, fs, span=(a1-q['boundary_line_m'], a1, q0, q1)))
-                        vs, fs = pd.bent(at, a0, lim, off0, off1, q0, q1, step_deg=2.5)
-                        out.append(m8_element(A, 'panels', name, mats[zone], 'ENGINEERING_FLEXIBLE', fn[zone], vs, fs, q['bevel_m'],
-                                              span=(a0, lim, q0, q1)))
-                        # quarter-turn fasteners at the panel corners, only where panels are serviced (the lane deck); the cladding
-                        # fields stay calm (grammar: micro detail only at service interfaces)
-                        for rr, pp in ((a0, q0), (a0, q1), (lim, q0), (lim, q1)) if zone in q['fastener_zones'] else ():
-                            rr2 = rr+(q['fastener_inset_m'] if rr == a0 else -q['fastener_inset_m'])
-                            pp2 = math.radians(pp)+(q['fastener_inset_m']/rr2 if pp == q0 else -q['fastener_inset_m']/rr2)
-                            t_, s_, n_ = brow_axes(f, rr2, pp2); c0 = at(rr2, off1, pp2)
-                            c = tuple(c0[i]+n_[i]*q['fastener_proud_m']/2 for i in range(3))
-                            vs, fs = pd.box(c, (t_, s_, n_), (q['fastener_m'], q['fastener_m'], q['fastener_proud_m']))
-                            out.append(m8_element(A, 'fasteners', name+f'_F{len(out)}', 'xf_fastener', 'ENGINEERING_FLEXIBLE',
-                                                  'quarter-turn panel fastener (panel replacement interface)', vs, fs))
+                c0, c1 = q['panel']['carrier_off_m']
+                out.append(brow_part('panels', f'Prod_BrowCarrier_{j:02}_{col}_{r0:.1f}', 'xf_joint', 'panel carrier and seam gasket behind the panels: every seam reads dark',
+                                     pd.bent(at, r0, r1, c0, c1, max(lo(r0), lo(r1)), min(hi(r0), hi(r1)), step_deg=2.5, n=1)))
+        for i, item in enumerate(items):
+            (r0, r1), (d0, d1), zone = item['r'], item['deg'], item['zone']; name = f"Prod_Brow{item['kind'].title()}_{j:02}_{item['column']}_{r0:.1f}_{i}"
+            if item['kind'] == 'boundary':
+                out.append(brow_part('boundary', name, 'xf_joint', 'closeout groove at the protected-equipment zone boundary (hub, EYE mounts, Lance root)',
+                                     pd.bent(at, r0, r1, off0, off1, d0, d1, step_deg=2.5)))
+            elif item['kind'] == 'port':
+                out += port_elements(f, q, name, item)
+            else:
+                out.append(brow_part('panels', name, mats[zone], fn[zone], panel_solid(f, q, r0, r1, d0, d1, rim=zone != 'lane')))
+                clear_of_tray = q['retainer']['lane_side_inset_m']; plain = q['retainer']['lane_end_inset_m']
+                item['inset_m'] = (clear_of_tray if d0 < lane_lo(r0)+.3 else plain, clear_of_tray if d1 > lane_hi(r0)-.3 else plain)
+                out += retainers(f, q, name, item, items)
+            if item['kind'] == 'port' and zone != 'lane':     # from the lane edge to the port, over the panels between them
+                r = item['fixture']['r']+q['rail']['row_offset_m']; sign = 1 if item['fixture']['azimuth_deg'] > b else -1; g = math.degrees(q['rail']['end_gap_m']/r)
+                out += handrail(f, q, name.replace('Port', 'Rail'), (r, b+sign*(q['lane_half_deg']+2*g)), (r, (d0 if sign > 0 else d1)-sign*g), off1,
+                                'handrail from the service lane to the panel handling fixture (loads OPEN)')
+        for r0, r1 in bands[:-1]:
+            if r1 > q['protected_r_m']+1e-6:
+                a, c = r0+q['rail']['lane_end_m'], r1-q['rail']['lane_end_m']
+                for side, edge, sign in (('L', lane_lo, 1), ('R', lane_hi, -1)):
+                    line = lambda r: edge(r)+sign*math.degrees(tray_centre/r)
+                    out += handrail(f, q, f'Prod_BrowRail_{j:02}_{side}_{r0:.1f}', (a, line(a)), (c, line(c)), tray_top,
+                                    'handrail on the lane tray cover: crew travel along the service lane (loads OPEN)')
         # inspection caps at the forward-chord nodes of the spoke on this module's +15 deg side (one cap per node)
         sp = math.radians(b+15.0)
         for R in f['rings']:
@@ -156,7 +347,7 @@ def brow_aft_elements(s):
                                 (f'C{j:02} SERVICE LANE', bands[-1][1]-.25-hl, hl, 'xf_mark_light')):
             phi = math.radians(b); t_, s_, n_ = brow_axes(f, r, phi); c0 = at(r, off1+.002, phi)
             out.append(pd.lettering(A, 'markings', f'Prod_BrowStencil_{j:02}_{h:g}', mat,
-                                 'restrained stencil: sector number and service-lane identification (ASB Spacecraft 17)', text, c0, t_, s_, h))
+                                 'restrained stencil: sector number and service-lane identification (ASB Spacecraft 17)', text, c0, t_, s_, h, curve_steps=q['stencil_curve_steps']))
     return [q for q in out if clear_of_wells(f, q)]      # an outer Eye layout's wells and collars leave a gap in the cladding
 
 
@@ -215,7 +406,33 @@ def brow_aft_check(s, els):
             phi = math.atan2(z, y)
             if any(abs(r*math.sin(phi-a)) < f['keep'] and math.cos(phi-a) > 0 for a in f['spokes']):
                 fails.append(f"{q['name']}: inside a spoke chord's keep-out"); break
+    return fails+buried_fixtures(s, els)
+
+
+def buried_fixtures(s, els):
+    """Handling fixtures whose grip a panel, plate or collar comes closer to than the port opening."""
+    clear = pd.params(s, PACK)['brow']['port']['opening_radius_m']-.02; fails = []
+    parts = [(q['name'], [p[1:] for p in q['vs']], q['fs']) for q in els if q.get('family') in ('panels', 'fasteners') and 'Carrier' not in q['name'] and not q['name'].endswith('_Drive')]
+    boxes = [(name, vs, fs, min(p[0] for p in vs), max(p[0] for p in vs), min(p[1] for p in vs), max(p[1] for p in vs)) for name, vs, fs in parts]
+    for x in brow_fixtures(s):
+        y, z = x['grip'][1:]
+        for name, vs, fs, y0, y1, z0, z1 in boxes:
+            if y0-clear < y < y1+clear and z0-clear < z < z1+clear and any(face_distance((y, z), [vs[i] for i in face]) < clear for face in fs):
+                fails.append(f"{name}: within {clear:.2f} m of the handling fixture at r {x['r']:.1f}, {x['azimuth_deg']:.0f} deg"); break
     return fails
+
+
+def face_distance(p, face):
+    """Distance in the plane from p to a convex face, zero inside it."""
+    edges = list(zip(face, face[1:]+face[:1])); turn = [(b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0]) for a, b in edges]
+    if all(x > 1e-9 for x in turn) or all(x < -1e-9 for x in turn):
+        return 0.0
+    out = math.inf
+    for a, b in edges:
+        d = (b[0]-a[0], b[1]-a[1]); L2 = d[0]**2+d[1]**2
+        u = max(0.0, min(1.0, ((p[0]-a[0])*d[0]+(p[1]-a[1])*d[1])/L2)) if L2 else 0.0
+        out = min(out, math.dist(p, (a[0]+u*d[0], a[1]+u*d[1])))
+    return out
 
 
 def crown_frame(s):
@@ -283,14 +500,14 @@ def crown_rim_elements(s):
                                       'sector boundary half-stripe on the rim girder (identification only)', vs, fs, film=True))
         tan = (0.0, -sn, cs)
         out.append(pd.lettering(A, 'markings', f'Prod_CrownNumeral_{j:02}', 'xf_mark', 'Crown sector number on the rim girder (restrained stencil)',
-                             f'C{j:02}', film(sum(f['rim'])/2, R+.0005+fm, b), tan, (1.0, 0.0, 0.0), pd.marking_height(s, 'bay_numeral')))
+                             f'C{j:02}', film(sum(f['rim'])/2, R+.0005+fm, b), tan, (1.0, 0.0, 0.0), pd.marking_height(s, 'bay_numeral'), curve_steps=q['stencil_curve_steps']))
         out[-1]['wrap_r'] = R+.0005+fm          # wrapped onto the rim cylinder (a flat plane would stand proud at its ends)
         # the hatch stencil, off-white on the graphite housing plate, in the band between the doubler and the outer closeout: the service
         # stencil height, capped by that band (M8.1's 0.20 m was unreadable at the bay camera)
         band = f['r_out']-.05-q['closeout_m']-R1; hh = min(pd.marking_height(s, 'service_stencil'), band-.03)
         out.append(pd.lettering(A, 'markings', f'Prod_CrownHatchStencil_{j:02}', 'xf_mark_light',
                              'carriage-service hatch identification (restrained stencil)', f'C{j:02} CARRIAGE SERVICE',
-                             local(R1+band/2, 0.0, q['standoff_m']+.002), tan, (0.0, cs, sn), hh))
+                             local(R1+band/2, 0.0, q['standoff_m']+.002), tan, (0.0, cs, sn), hh, curve_steps=q['stencil_curve_steps']))
     return out
 
 
