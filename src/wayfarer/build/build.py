@@ -6,6 +6,8 @@ import shutil
 import sys
 ROOT=Path(__file__).resolve().parents[3]
 sys.path[:0]=[str(ROOT/'src/wayfarer'),str(ROOT/'src/wayfarer/build'),str(ROOT/'src/wayfarer/components')]
+import reuse
+SOURCES=reuse.Sources(ROOT)     # hashed before the imports below read the code
 from spec import load, buildable_configurations
 from common import begin, empty, save, link_instance, group, move
 from recipes import build_component, build_subsystem, entry_guides, human_reference, hero_cameras
@@ -16,6 +18,8 @@ import flight_timeline
 import modules
 import detail
 
+ENTRY=str(Path(__file__).resolve().relative_to(ROOT))
+RIG_ENTRY=str(Path(sim_rig.__file__).resolve().relative_to(ROOT))
 COMPONENTS=['VERTEX_ENGINE','FIJI_ENGINE','VERTEX_RESEARCH','NOZZLE','RADIATOR','RING_SECTOR','INTERIOR_HABITATION','INTERIOR_WORK','INTERIOR_GARDEN']
 SUBSYSTEMS=['STRUCTURE','HABITAT_A','HABITAT_B','HABITAT','STORAGE','SHIELDING','SERVICE','POWER_STORAGE','ROTOR_INTERFACE','CREW_TRANSFER','EYE','FORWARD_SHIELD','DEBUG_MAGNETICS','DEBUG_SEPARATRICES','DEBUG_OPTICS','PROPULSION','PROPULSION_CLUSTER','THERMAL','HULL','DRONES']
 HULL_FAMILY={'HULL'}
@@ -121,6 +125,15 @@ def retire(assets):
         print(f'WF_RETIRED {rel} -> {moved[0].relative_to(assets)}',flush=True)
 
 
+def load_generators():
+    """Import every generator module and detail pack up front, so what runs at import is the same for every asset."""
+    import importlib
+    import production_detail
+    for rel in sorted(SOURCES.level):
+        if not reuse.is_pack(rel):importlib.import_module(Path(rel).stem)
+    production_detail.load_packs()
+
+
 def build_characters(root,s,spec_text,source_text):
     """IND-001: the induction figures and their cameras in their own asset (assets/characters/), never linked into the vehicle."""
     from figures import characters
@@ -150,6 +163,14 @@ def build_detail(root,assets,s,assembly,spec_text,source_text,rebind=False):
     print('WF_DETAIL',name,len(c.objects)-len(imported),'generated',len(imported),'imported',len(authored),'adopted',flush=True)
 
 
+def build_one_component(assets,name,s,spec_text,source_text,root):
+    path=assets/f'components/WF_{name}.blend'
+    coll,c=begin(path,f'WF_{name}')
+    build_component(name,c,s)
+    detail.attach(c,s,assets,name,root)
+    save(path,coll,spec_text,source_text)
+
+
 def build_one_subsystem(assets,name,s,spec_text,source_text,root):
     path=assets/f'subsystems/WF_{name}.blend'
     coll,c=begin(path,f'WF_{name}')
@@ -158,7 +179,17 @@ def build_one_subsystem(assets,name,s,spec_text,source_text,root):
     save(path,coll,spec_text,source_text)
 
 
-def build(root=ROOT, target='all', rebind=False):
+def build(root=ROOT, target='all', rebind=False, reuse_current=False):
+    """Build `target`. With reuse_current an asset whose recorded inputs are unchanged is kept (reuse.py); --rebind always builds."""
+    import bpy
+    SOURCES.read_data(root,f'{bpy.app.version_string} {bpy.app.build_hash.decode()} python {sys.version}')
+    records=reuse.Build(root,SOURCES,reuse=reuse_current and not rebind)
+    with records.tracing(load_generators):
+        build_target(records,root,target,rebind)
+    print(f'WF_BUILT {len(records.built)} built, {len(records.reused)} reused',flush=True)
+
+
+def build_target(records,root,target,rebind):
     s,_,spec_text,source_text=load(root)
     assets=root/'assets/wayfarer'
     details=detail_targets(s)
@@ -168,13 +199,17 @@ def build(root=ROOT, target='all', rebind=False):
     names=target.split('+')
     if any(n not in valid for n in names) or (len(names)>1 and not (set(names)<=set(details) or set(names)<=set(COMPONENTS)|set(SUBSYSTEMS))):
         raise ValueError(f'target must be one of {valid}, or several DETAIL_* or several component/subsystem targets joined with +')
+    def characters():records.output(root/'assets/characters'/f"{s['characters']['asset']}.blend",lambda:build_characters(root,s,spec_text,source_text))
+    def station():records.output(root/'assets/station'/f"{s['station']['context']['asset']}.blend",lambda:build_station(root,s,spec_text,source_text))
+    def detail_asset(a):records.output(assets/modules.ASSET_DIR/f'{modules.asset_name(a)}.blend',lambda:build_detail(root,assets,s,a,spec_text,source_text,rebind))
+    def subsystem(name):records.output(assets/f'subsystems/WF_{name}.blend',lambda:build_one_subsystem(assets,name,s,spec_text,source_text,root))
     if target=='CHARACTERS':
-        build_characters(root,s,spec_text,source_text);return
+        characters();return
     if target=='STATION':
-        build_station(root,s,spec_text,source_text);return
+        station();return
     if set(names)<=set(details):
         # A detail-only change rewrites its own files: the host links them, and the vehicle sees them through that nested link.
-        for n in names:build_detail(root,assets,s,details[n],spec_text,source_text,rebind)
+        for n in names:detail_asset(details[n])
         modules.write(s,root);return
     if set(names)<=set(RING_FAMILY):
         # A ring target likewise rewrites its own ring asset and the detail on it: the habitat assembly links the ring, and the vehicle
@@ -182,8 +217,8 @@ def build(root=ROOT, target='all', rebind=False):
         rings=[x for x in RING_FAMILY if x in names]
         for a in details.values():
             if modules.anchor_host(modules.assemblies(s['detail_packs'])[a]['anchor']) in rings:
-                build_detail(root,assets,s,a,spec_text,source_text)
-        for name in rings:build_one_subsystem(assets,name,s,spec_text,source_text,root)
+                detail_asset(a)
+        for name in rings:subsystem(name)
         modules.write(s,root);return
     if set(s['interior']['components'].values())!={c for c in COMPONENTS if c.startswith('INTERIOR_')}:raise ValueError('interior.components must match the INTERIOR_ components')
     dependencies={'NOZZLE':['PROPULSION'],'VERTEX_ENGINE':['PROPULSION_CLUSTER'],'FIJI_ENGINE':['PROPULSION_CLUSTER'],'VERTEX_RESEARCH':[],'RADIATOR':['THERMAL'],'RING_SECTOR':RING_FAMILY}
@@ -203,14 +238,22 @@ def build(root=ROOT, target='all', rebind=False):
     hosts=set(parts)|set(systems)
     for a in details.values():
         if modules.anchor_host(modules.assemblies(s['detail_packs'])[a]['anchor']) in hosts:
-            build_detail(root,assets,s,a,spec_text,source_text)
-    for name in parts:
-        path=assets/f'components/WF_{name}.blend'
-        coll,c=begin(path,f'WF_{name}')
-        build_component(name,c,s)
-        detail.attach(c,s,assets,name,root)
-        save(path,coll,spec_text,source_text)
-    for name in systems:build_one_subsystem(assets,name,s,spec_text,source_text,root)
+            detail_asset(a)
+    for name in parts:records.output(assets/f'components/WF_{name}.blend',lambda:build_one_component(assets,name,s,spec_text,source_text,root))
+    for name in systems:subsystem(name)
+    records.output(assets/f"{s['vehicle']['asset']}.blend",lambda:build_vehicle(assets,s,spec_text,source_text),entries=[ENTRY])
+    if names==['all']:retire(assets)
+    # The greeting staging follows the entry stations (SERVICE).
+    if 'all' in names or 'SERVICE' in names:characters()
+    # The station's docking context follows Dock_Primary and the corridor (SERVICE, HULL, FORWARD_SHIELD, HABITAT).
+    if 'all' in names or set(names)&{'SERVICE','HULL','FORWARD_SHIELD','HABITAT'}:station()
+    # The rig contract travels with the vehicle so fixtures stay self-consistent.
+    records.computed(root/sim_rig.OUTPUT,RIG_ENTRY,lambda:print('WF_SIM_RIG',sim_rig.write(root),flush=True))
+    print('WF_MODULE_CONTRACTS',modules.write(s,root),flush=True)
+    print('WF_FLIGHT_TIMELINE',flight_timeline.write(root),flush=True)
+
+
+def build_vehicle(assets,s,spec_text,source_text):
     # One vehicle file: every non-debug subsystem is linked once; configurations are presets posed on its linked controls.
     asset_name=s['vehicle']['asset']
     path=assets/(asset_name+'.blend')
@@ -238,15 +281,6 @@ def build(root=ROOT, target='all', rebind=False):
     bpy.context.scene.frame_end=361
     bpy.context.scene.frame_set(1)
     save(path,coll,spec_text,source_text)
-    if names==['all']:retire(assets)
-    # The greeting staging follows the entry stations (SERVICE).
-    if 'all' in names or 'SERVICE' in names:build_characters(root,s,spec_text,source_text)
-    # The station's docking context follows Dock_Primary and the corridor (SERVICE, HULL, FORWARD_SHIELD, HABITAT).
-    if 'all' in names or set(names)&{'SERVICE','HULL','FORWARD_SHIELD','HABITAT'}:build_station(root,s,spec_text,source_text)
-    # The rig contract travels with the vehicle so fixtures stay self-consistent.
-    print('WF_SIM_RIG',sim_rig.write(root),flush=True)
-    print('WF_MODULE_CONTRACTS',modules.write(s,root),flush=True)
-    print('WF_FLIGHT_TIMELINE',flight_timeline.write(root),flush=True)
 
 
 if __name__=='__main__':
@@ -254,5 +288,6 @@ if __name__=='__main__':
     parser.add_argument('--root',type=Path,default=ROOT)
     parser.add_argument('--target',default='all')
     parser.add_argument('--rebind',action='store_true',help='DETAIL_* target only: accept hand-authored detail reviewed against a changed anchor')
+    parser.add_argument('--reuse',action='store_true',help='keep an asset whose recorded inputs (code, data, Blender) and saved file are unchanged')
     args=parser.parse_args(sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else [])
-    build(args.root.resolve(),args.target,args.rebind)
+    build(args.root.resolve(),args.target,args.rebind,args.reuse)
