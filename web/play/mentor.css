@@ -1,0 +1,30 @@
+/* The systems engineer's panel (mentor.js). Colours, type and buttons come from site.css. */
+.mentor { max-width: 560px; }
+.mentor .mentor-panel { position: relative; margin-top: 8px; max-height: min(82vh, 760px); overflow-y: auto; font-size: 16px; line-height: 1.5; }
+.mentor .mentor-panel[hidden] { display: none; }
+.mentor button { min-height: 44px; }
+.mentor .mentor-close { float: right; padding: 0 14px; margin: 0 0 8px 12px; }
+.mentor .mentor-count { margin: 0 0 4px; padding-top: 10px; font-size: 14px; color: var(--muted); }
+.mentor h2 { clear: right; margin: 4px 0 8px; font-size: 22px; line-height: 1.25; letter-spacing: normal; text-transform: none; color: var(--ink-strong); }
+.mentor h2:focus { outline: none; }
+.mentor p { margin: 0 0 12px; }
+.mentor .mentor-try { padding: 12px; margin: 0 0 12px; background: var(--surface-2); border: 1px solid var(--line-strong); border-radius: var(--r-1); }
+.mentor .mentor-goal { font-weight: 600; color: var(--ink-strong); }
+.mentor .mentor-try label { display: block; }
+.mentor .mentor-try label strong { color: var(--ink-strong); font-variant-numeric: tabular-nums; }
+.mentor .mentor-control { display: flex; align-items: center; gap: 10px; margin: 6px 0 12px; }
+.mentor .mentor-control input { flex: 1; min-width: 0; height: 44px; margin: 0; accent-color: var(--selected); }
+.mentor .mentor-nudge { flex: none; width: 44px; padding: 0; font-size: 20px; }
+.mentor .mentor-result { min-height: 3em; margin: 0; }
+.mentor .mentor-result.reached { color: var(--good); }
+.mentor .mentor-learned { margin: 8px 0 0; }
+.mentor .mentor-spoken { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.mentor .mentor-act { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 12px; }
+.mentor .mentor-ship a { display: inline-block; padding: 10px 0; }
+.mentor summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; }
+.mentor summary::before { content: "+"; width: 1.2em; color: var(--muted); }
+.mentor details[open] > summary::before { content: "−"; }
+.mentor .mentor-maths { color: var(--ink-strong); }
+.mentor ul { margin: 0 0 12px; padding-left: 20px; }
+.mentor li { margin-bottom: 6px; overflow-wrap: anywhere; }
+@media (max-width: 480px) { .mentor .mentor-act button { flex: 1 1 100%; } }
