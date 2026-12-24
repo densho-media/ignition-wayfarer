@@ -174,7 +174,7 @@ func yard_state(tt: float) -> PackedFloat64Array:
 func distance_felt(distance_m: float) -> String:
 	var light_s := distance_m / float(sc["constants"]["c"])
 	var share := float(guidance["cruise_share_of_c"])
-	return "Light takes %s; %.1f %% of its speed takes %s." % [span_text(light_s), share * 100.0, span_text(light_s / share)]
+	return "Light takes %s; at %.1f %% of light speed it is %s." % [span_text(light_s), share * 100.0, span_text(light_s / share)]
 
 static func span_text(seconds: float) -> String:
 	var hours := seconds / 3600.0

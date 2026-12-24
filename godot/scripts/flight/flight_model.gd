@@ -572,6 +572,8 @@ static func met_text(sec: float) -> String:
 static func dist_text(d: float) -> String:
 	if d >= 0.1 * 9460730472580800.0:
 		return "%.2f ly" % (d / 9460730472580800.0)
+	if d >= 1000.0 * 149597870700.0:
+		return "%s AU" % _num(roundf(d / 149597870700.0))
 	if d >= 0.05 * 149597870700.0:
 		return "%.2f AU" % (d / 149597870700.0)
 	if d >= 1e9:

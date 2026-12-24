@@ -28,7 +28,7 @@ var _next := 0
 
 func setup(model: WfVoyage) -> WfVoyageDesk:
 	voyage = model
-	add_theme_stylebox_override("panel", WfReviewGuide._box(Color(0.07, 0.08, 0.10, 0.94), Color("4a5663"), 12, 14))
+	add_theme_stylebox_override("panel", WfReviewGuide._box(Color(0.07, 0.08, 0.10, 1.0), Color("4a5663"), 12, 14))
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", 8)
 	add_child(column)
