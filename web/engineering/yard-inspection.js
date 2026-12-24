@@ -1,7 +1,8 @@
 // Luna Yard · inspection and repair station (#177, program #172). Simulated layout and timing for Technology 43 ISM-37: inspection robots
 // scan a part, record lot, tool and process, and quarantine what fails.
 //   inspectionAt(progress, scenario)    the pure state: phase, records, release, pose. No three.js, clock or memory of earlier seeks.
-//   installProgress(state, wanted)      the installation gate for the host: 0 until this lot has passed.
+//   state.inspection                    'pass' means released and nothing else does; 'fail' and 'unchecked' stay behind the gate.
+//   installProgress(state, wanted)      the installation gate for the host: 0 until this lot has passed and left the station.
 //   createYardInspection(THREE, opts)   the drawn station: { group, anchors, seek, dispose }. The host owns renderer, lights and clock.
 // Station frame: +x along the line toward installation, +y away from the bed, -z toward quarantine; metres.
 
@@ -14,21 +15,21 @@ export const SCENARIOS = {
 const FAULTY = new Set(['repair', 'hold']);
 
 const PHASES = {
-  receive: { weight: 10, tool: 'Pallet shuttle', process: 'Receipt', title: 'The part arrives', text: 'A shuttle brings the part in, clamped to its pallet so it cannot drift.' },
+  receive: { weight: 10, tool: 'Pallet shuttle', process: 'Receipt', title: 'The set arrives', text: 'A shuttle brings the set in. Every piece is clamped in its tray, so nothing drifts.' },
   lock: { weight: 5, tool: 'Pallet locks', process: 'Fixturing', title: 'Held for inspection', text: 'Four locks hold the pallet still while the scanner moves.' },
-  scan: { weight: 30, tool: 'Line scanner', process: 'Surface scan', title: 'Scanning the surface', text: 'The gantry draws a line of light across the part and records the surface it has seen.' },
-  assess: { weight: 8, tool: 'Inspection record', process: 'Assessment', title: 'Reading the record', text: 'The scan is checked for breaks in the surface. Until that is done, the part stays unreleased.' },
-  found: { weight: 6, tool: 'Inspection record', process: 'Marking', title: 'A flaw is found', text: 'The scan shows a break in the surface. The part fails and the place is marked.' },
-  quarantine: { weight: 10, tool: 'Pallet shuttle', process: 'Quarantine', title: 'Into quarantine', text: 'The failed part leaves the line. The gate to installation stays shut.' },
-  held: { weight: 12, tool: 'Quarantine bay', process: 'Hold', title: 'Held in quarantine', text: 'Without a repair and a new scan, this part goes no further.' },
-  remove: { weight: 12, tool: 'Cutter', process: 'Material removal', title: 'Cutting out the flaw', text: 'The arm cuts the flaw away under a hood that catches the chips.' },
-  refill: { weight: 12, tool: 'Deposition nozzle', process: 'Metal deposition', title: 'Filling the pocket', text: 'New metal is laid into the pocket, layer by layer.' },
-  dress: { weight: 9, tool: 'Dressing wheel', process: 'Surface dressing', title: 'Dressing the repair', text: 'The repair is worked level. It is still unproven, so the part stays failed.' },
-  return: { weight: 9, tool: 'Pallet shuttle', process: 'Return for rescan', title: 'Back to the scanner', text: 'A repair does not release a part. It has to be scanned again.' },
+  scan: { weight: 30, tool: 'Line scanner', process: 'Surface scan', title: 'Scanning the surface', text: 'The gantry draws a line of light across the set and records the surface it has seen.' },
+  assess: { weight: 8, tool: 'Inspection record', process: 'Assessment', title: 'Reading the record', text: 'The scan is checked for breaks in the surface. Until that is done, the set stays here.' },
+  found: { weight: 6, tool: 'Inspection record', process: 'Marking', title: 'A flaw is found', text: 'One piece has a crack where its post meets the flange. The whole set fails and the piece is marked.' },
+  quarantine: { weight: 10, tool: 'Pallet shuttle', process: 'Quarantine', title: 'Into quarantine', text: 'The failed set leaves the line. The gate to installation stays shut.' },
+  held: { weight: 12, tool: 'Quarantine bay', process: 'Hold', title: 'Held in quarantine', text: 'Without a repair and a new scan, this set goes no further.' },
+  remove: { weight: 12, tool: 'Cutter', process: 'Material removal', title: 'Cutting out the crack', text: 'The arm cuts the crack away under a hood that catches the chips.' },
+  refill: { weight: 12, tool: 'Deposition nozzle', process: 'Metal deposition', title: 'Filling the groove', text: 'New metal is laid along the groove, bead by bead.' },
+  dress: { weight: 9, tool: 'Dressing wheel', process: 'Surface dressing', title: 'Dressing the repair', text: 'The repair is worked level. It is still unproven, so the set stays failed.' },
+  return: { weight: 9, tool: 'Pallet shuttle', process: 'Return for rescan', title: 'Back to the scanner', text: 'A repair does not release the set. It has to be scanned again.' },
   rescan: { weight: 16, tool: 'Line scanner', process: 'Repair rescan', title: 'Scanning the repair', text: 'The scanner covers the repaired surface, which the first scan no longer describes.' },
-  release: { weight: 6, tool: 'Installation gate', process: 'Release', title: 'The gate opens', text: 'The record is complete and clear, so the gate opens for this part.' },
-  transfer: { weight: 14, tool: 'Pallet shuttle', process: 'Transfer', title: 'On to installation', text: 'The part leaves the station with its record.' },
-  refused: { weight: 14, tool: 'Installation gate', process: 'Release request', title: 'Stopped at the gate', text: 'This part was never scanned, so the gate does not open.' },
+  release: { weight: 6, tool: 'Installation gate', process: 'Release', title: 'The gate opens', text: 'The record is complete and clear, so the gate opens for this set.' },
+  transfer: { weight: 14, tool: 'Pallet shuttle', process: 'Transfer', title: 'On to installation', text: 'The set leaves the station with its record.' },
+  refused: { weight: 14, tool: 'Installation gate', process: 'Release request', title: 'Stopped at the gate', text: 'This set was never scanned, so the gate does not open.' },
 };
 
 const clamp01 = v => v > 0 ? Math.min(1, v) : 0;
@@ -72,7 +73,7 @@ export function inspectionAt(progress, scenario = 'pass', lot = 'Sample lot') {
   return {
     scenario, progress: p, phase: id, index, phases: route.length, phaseProgress: u, lot, tool: PHASES[id].tool, process: PHASES[id].process,
     title: PHASES[id].title, text: PHASES[id].text, status: 'SIMULATION', ref: 'ISM-37',
-    verdict: evidence.verdict, released, complete: released && id === 'transfer' && u === 1,
+    inspection: evidence.verdict, released, complete: released && id === 'transfer' && u === 1,
     records, pose: poseOf(route, index, u, evidence, released),
   };
 }
@@ -100,7 +101,7 @@ function poseOf(route, index, u, evidence, released) {
     inCell, away: Math.max(0, away), out, refused, locks, sweep,
     repairSweep, scanning: id === 'scan' && sweep > 0 && sweep < 1, rescanning: id === 'rescan' && repairSweep > 0 && repairSweep < 1,
     gate: released ? during('release', ease(span(u, 0, 0.7))) : 0,
-    turret: work >= 0 ? work - (work ? 1 - ease(span(u, 0, 0.08)) : 0) : id === 'return' ? 2 + ease(span(u, 0, 0.3)) : 0, reach, working: work >= 0 && effort > 0 && effort < 1,
+    turret: work >= 0 ? work - (work ? 1 - ease(span(u, 0, 0.08)) : 0) : id === 'return' ? 2 + ease(span(u, 0, 0.3)) : 0, reach, effort: work >= 0 ? effort : 0,
     marked: evidence.flaw && evidence.verdict === 'fail', cut: during('remove', effort), fill: during('refill', effort), dressed: during('dress', effort),
     altered: done('remove') || (id === 'remove' && effort > 0), focus: id === 'transfer' ? 'release' : id === 'refused' || id === 'release' ? 'gate' : away > 0.5 ? 'quarantine' : 'cell',
   };
@@ -125,10 +126,16 @@ export function stationLayout(size) {
   return { size, deck, park, inbound: -pitch, gate, stop: gate - sx / 2 - 0.45, release, quarantine: -(sz + 2.3), gauge: sz + 1.0, clear: deck + sy + 0.75, top: deck + sy + 1.6 };
 }
 
-export function createYardInspection(THREE, { size, payload = null, flawAt = null, lot = 'Sample lot' } = {}) {
-  const partSize = size || (payload ? new THREE.Box3().setFromObject(payload).getSize(new THREE.Vector3()).toArray() : [2.4, 0.5, 1.3]);
+// The stand-in: a tray of 18 grip fixtures the size of the Brow panel fixtures (forward_shield.brow_panel_fixtures), flange down, so the joint
+// between post and flange faces the scanner. The host may pass its own tray as `payload`, with `items` [{ x, z, radius }] for the record board
+// and `flawAt`, the centre of the cracked joint, both in the payload's own bounds: x and z from the centre, y from the underside.
+const SAMPLE = { size: [2.4, 0.255, 1.6], columns: 6, rows: 3, pitch: [0.385, 0.5], tray: 0.08, flange: { radius: 0.16, height: 0.025 }, post: { radius: 0.08, height: 0.15 }, cracked: 16 };
+const JOINT_ARC = 0.9, JOINT_BEADS = 17;
+
+export function createYardInspection(THREE, { size, payload = null, flawAt = null, items = null, lot = 'Sample lot' } = {}) {
+  const partSize = size || (payload ? new THREE.Box3().setFromObject(payload).getSize(new THREE.Vector3()).toArray() : SAMPLE.size);
   if (partSize.length !== 3 || !partSize.every(v => Number.isFinite(v) && v > 0)) throw new RangeError('the inspected part needs three positive dimensions');
-  const [sx, sy, sz] = partSize, L = stationLayout(partSize), k = Math.min(1.6, Math.max(0.7, Math.min(sx / 2.4, sz / 1.3)));
+  const [sx, sy, sz] = partSize, L = stationLayout(partSize), k = Math.min(1.6, Math.max(0.7, Math.min(sx / 2.4, sz / SAMPLE.size[2])));
   const V = (x, y, z) => new THREE.Vector3(x, y, z), group = new THREE.Group(), owned = new Set(), restore = [];
   group.name = 'YARD_INSPECTION';
   const own = x => { owned.add(x); return x; };
@@ -137,6 +144,7 @@ export function createYardInspection(THREE, { size, payload = null, flawAt = nul
   const M = { frame: metal(0x8d98a5, 0.55), rail: metal(0xc3ccd6, 0.32, 0.85), body: metal(0x2b323c, 0.6, 0.35), shell: metal(0xdfe4e8, 0.55, 0.1), mover: metal(0xd9932f, 0.5, 0.25),
     part: metal(0xaab2bb, 0.38, 0.8), dark: metal(0x090b0e, 0.95, 0.1), fresh: metal(0xe6ebf0, 0.25, 0.85), cyan: lamp(0x74d7e8, 1.6), good: lamp(0x4fc777, 0.9), warn: lamp(0xe9a52f, 0.9), bad: lamp(0xf2453a, 0.9) };
   M.hood = own(new THREE.MeshStandardMaterial({ color: 0x9fc6d6, roughness: 0.15, metalness: 0, transparent: true, opacity: 0.32, depthWrite: false, side: THREE.DoubleSide }));
+  M.tray = metal(0x4a5563, 0.6, 0.4);
   M.hot = lamp(0xffa64a, 3);
   const G = { box: own(new THREE.BoxGeometry(1, 1, 1)), rod: own(new THREE.CylinderGeometry(1, 1, 1, 18)), cup: own(new THREE.CylinderGeometry(1, 1.15, 1, 28, 1, true)), disc: own(new THREE.CircleGeometry(1, 32).rotateX(-Math.PI / 2)),
     ring: own(new THREE.TorusGeometry(1, 0.09, 8, 40).rotateX(Math.PI / 2)), cone: own(new THREE.CylinderGeometry(1, 0.35, 1, 18)) };
@@ -190,14 +198,14 @@ export function createYardInspection(THREE, { size, payload = null, flawAt = nul
   });
 
   // ---- the record board over the gate: one cell per patch of surface, and a sign whose shape gives the verdict without colour
-  const board = node(gate, 'RECORD_BOARD', 0, header + 0.2, 0), cols = 22, rows = 10, boardW = Math.max(1.7, sx * 0.85), cell = boardW / cols, boardH = cell * rows;
+  const board = node(gate, 'RECORD_BOARD', 0, header + 0.2, 0), cols = 36, rows = 18, boardW = Math.max(1.7, sx * 0.85), cell = boardW / cols, boardH = cell * rows;
   board.rotation.x = -0.18;
   mesh(board, G.box, M.body, [0, boardH / 2 + 0.05, 0], [boardW + 0.95 * k, boardH + 0.16, 0.09], 'RECORD_PANEL');
   const cells = new THREE.InstancedMesh(G.box, own(new THREE.MeshBasicMaterial({ color: 0xffffff })), cols * rows);
   cells.name = 'RECORD_CELLS'; own(cells); board.add(cells);
   const cellX = i => ((i % cols) + 0.5) / cols - 0.5, cellZ = i => (Math.floor(i / cols) + 0.5) / rows - 0.5;
   for (let i = 0, m = new THREE.Matrix4(); i < cols * rows; i++) cells.setMatrixAt(i, m.compose(V(cellX(i) * boardW - 0.4 * k, boardH * (0.5 - cellZ(i)) + 0.05, 0.055), new THREE.Quaternion(), V(cell * 0.82, cell * 0.82, 0.02)));
-  const C = Object.fromEntries(Object.entries({ blank: 0x26303d, seen: 0x4fa9bb, flaw: 0xff7f73, altered: 0xe9b85a }).map(([n, c]) => [n, new THREE.Color(c)]));
+  const C = Object.fromEntries(Object.entries({ blank: 0x1c2530, bed: 0x2b5663, seen: 0x4fa9bb, flaw: 0xff7f73, altered: 0xe9b85a }).map(([n, c]) => [n, new THREE.Color(c)]));
   for (let i = 0; i < cols * rows; i++) cells.setColorAt(i, C.blank);
   cells.computeBoundingSphere();
   const signs = node(board, 'VERDICT_SIGN', boardW / 2 + 0.05 * k, boardH / 2 + 0.05, 0.08), r = 0.22 * k;
@@ -217,29 +225,27 @@ export function createYardInspection(THREE, { size, payload = null, flawAt = nul
     const holder = node(part, 'PAYLOAD', -c.x, -box.min.y, -c.z);
     holder.add(payload);
     restore.push(() => { payload.position.copy(at); parent ? parent.add(payload) : payload.removeFromParent(); });
-  } else samplePart();
-  const flaw = flawAt || [sx * 0.21, sy, payload ? 0 : sz * 0.2];
+  }
+  const fx = sx / SAMPLE.size[0], fy = sy / SAMPLE.size[1], fz = sz / SAMPLE.size[2], fit = Math.min(fx, fz);
+  const pieces = items || (payload ? [] : Array.from({ length: SAMPLE.columns * SAMPLE.rows }, (_, i) => ({ x: (i % SAMPLE.columns - (SAMPLE.columns - 1) / 2) * SAMPLE.pitch[0] * fx,
+    z: (Math.floor(i / SAMPLE.columns) - (SAMPLE.rows - 1) / 2) * SAMPLE.pitch[1] * fz, radius: SAMPLE.flange.radius * fit })));
+  if (!payload) sampleSet();
+  const flaw = flawAt || (payload ? [sx * 0.21, sy, 0] : [pieces[SAMPLE.cracked].x, (SAMPLE.tray + SAMPLE.flange.height) * fy, pieces[SAMPLE.cracked].z]);
+  const joint = (payload ? SAMPLE.post.radius * k : SAMPLE.post.radius * fit), around = 0.2 * k;
 
-  function samplePart() {
-    const t = Math.min(sy * 0.3, 0.16), ribs = [];
-    for (const z of [-sz / 2 + t / 2, sz / 2 - t / 2]) {
-      ribs.push([[-sx / 2, t / 2, z], [sx / 2, t / 2, z], t, t]);
-      for (const f of [-0.48, -0.24, 0, 0.24, 0.48]) ribs.push([[f * sx - t * 0.4, sy / 2, z], [f * sx + t * 0.4, sy / 2, z], t * 0.7, sy - t * 1.5]);
+  function sampleSet() {
+    const { tray, flange, post } = SAMPLE, m = new THREE.Matrix4(), q = new THREE.Quaternion(), top = tray * fy, clip = flange.radius * fit;
+    mesh(part, G.box, M.tray, [0, top / 2, 0], [sx, top, sz], 'SAMPLE_TRAY');
+    for (const [name, radius, from, height] of [['SAMPLE_FLANGES', flange.radius, tray, flange.height], ['SAMPLE_POSTS', post.radius, tray + flange.height, post.height]]) {
+      const o = new THREE.InstancedMesh(G.rod, M.part, pieces.length);
+      pieces.forEach((c, i) => o.setMatrixAt(i, m.compose(V(c.x, (from + height / 2) * fy, c.z), q, V(radius * fit, height * fy, radius * fit))));
+      o.name = name; o.computeBoundingBox(); o.computeBoundingSphere(); part.add(o); own(o);
     }
-    for (const f of [-0.36, -0.12, 0.12, 0.36]) ribs.push([[f * sx, (sy - t) / 2, -sz / 2 + t], [f * sx, (sy - t) / 2, sz / 2 - t], t * 0.7, sy - t]);
-    const box = new THREE.Shape([[-sx / 2, -sz / 2], [sx / 2, -sz / 2], [sx / 2, sz / 2], [-sx / 2, sz / 2]].map(p => new THREE.Vector2(...p)));
-    for (const f of [-0.36, -0.12, 0.12, 0.36]) for (const g of [-0.32, 0.32]) {
-      if (f > 0 && g < 0) continue;
-      const hole = new THREE.Path(); hole.absarc(f * sx + (f < 0 ? 0.12 : -0.12) * sx * 0.5, g * sz, Math.min(sx, sz) * 0.045, 0, Math.PI * 2, true); box.holes.push(hole);
-    }
-    const plate = own(new THREE.ExtrudeGeometry(box, { depth: t, bevelEnabled: false, curveSegments: 14 }).rotateX(Math.PI / 2));
-    mesh(part, plate, M.part, [0, sy, 0], [1, 1, 1], 'SAMPLE_PLATE');
-    const solid = own(new THREE.BoxGeometry(1, 1, 1));
-    for (const [a, b, w, h] of ribs) { const long = Math.abs(b[0] - a[0]) || w, wide = Math.abs(b[2] - a[2]) || w; mesh(part, solid, M.part, [(a[0] + b[0]) / 2, a[1], (a[2] + b[2]) / 2], [long, h, wide], 'SAMPLE_RIB'); }
+    boxes(part, M.mover, pieces.flatMap(c => [-1, 1].map(a => [[c.x + a * clip * 0.86, top * 1.25, c.z - clip * 0.2], [c.x + a * clip * 0.86, top * 1.25, c.z + clip * 0.2], 0.05 * fit, top * 0.6])), 'SAMPLE_CLIPS');
   }
 
   // The scan exists only as light on the surface: a line where the head points and a tint where the record is complete.
-  const scan = { uHead: { value: new THREE.Vector4() }, uSeen: { value: new THREE.Vector4() }, uSite: { value: new THREE.Vector4(flaw[0], flaw[2], 0.3 * k, 0) } };
+  const scan = { uHead: { value: new THREE.Vector4() }, uSeen: { value: new THREE.Vector4() }, uSite: { value: new THREE.Vector4(flaw[0], flaw[2], around, 0) } };
   const surfaces = [];
   part.updateMatrixWorld(true); group.updateMatrixWorld(true);
   const partInverse = part.matrixWorld.clone().invert();
@@ -251,7 +257,7 @@ export function createYardInspection(THREE, { size, payload = null, flawAt = nul
       m.onBeforeCompile = shader => {
         Object.assign(shader.uniforms, scan, { uToPart: toPart });
         shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nuniform mat4 uToPart; varying vec3 vPart; varying vec3 vUp;')
-          .replace('#include <begin_vertex>', '#include <begin_vertex>\nvPart = (uToPart * vec4(transformed, 1.0)).xyz; vUp = mat3(uToPart) * normal;');
+          .replace('#include <begin_vertex>', '#include <begin_vertex>\nmat4 toPart = uToPart;\n#ifdef USE_INSTANCING\ntoPart = uToPart * instanceMatrix;\n#endif\nvPart = (toPart * vec4(transformed, 1.0)).xyz; vUp = mat3(toPart) * normal;');
         shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec4 uHead; uniform vec4 uSeen; uniform vec4 uSite; varying vec3 vPart; varying vec3 vUp;')
           .replace('#include <opaque_fragment>', `
             float facing = step(0.35, normalize(vUp).y);
@@ -275,12 +281,14 @@ export function createYardInspection(THREE, { size, payload = null, flawAt = nul
   });
 
   // ---- the flaw, its mark and the repair
-  const site = node(part, 'INSPECTION_SITE', flaw[0], flaw[1] + 0.004, flaw[2]), rs = 0.1 * k;
-  const crack = boxes(site, M.dark, [[[-rs, 0, -rs * 0.35], [-rs * 0.3, 0, rs * 0.15], 0.018 * k, 0.004], [[-rs * 0.32, 0, rs * 0.15], [rs * 0.25, 0, -rs * 0.2], 0.026 * k, 0.004], [[rs * 0.24, 0, -rs * 0.2], [rs, 0, rs * 0.3], 0.016 * k, 0.004]], 'SURFACE_BREAK');
-  const pocket = mesh(site, G.disc, M.dark, [0, 0.004, 0], [rs, 1, rs], 'REPAIR_POCKET');
-  const deposit = mesh(site, G.disc, M.hot, [0, 0.008, 0], [rs, 1, rs], 'REPAIR_DEPOSIT');
-  const patch = mesh(site, G.disc, M.fresh, [0, 0.012, 0], [rs * 1.15, 1, rs * 1.15], 'REPAIR_PATCH');
-  const mark = mesh(site, G.ring, M.bad, [0, 0.02, 0], [rs * 2.1, rs * 1.6, rs * 2.1], 'FLAW_MARK');
+  const site = node(part, 'INSPECTION_SITE', flaw[0], flaw[1], flaw[2]);
+  const beadAngle = i => mix(-JOINT_ARC, JOINT_ARC, i / (JOINT_BEADS - 1));
+  const seam = (name, mat, width, height, wander = 0) => boxes(site, mat, Array.from({ length: JOINT_BEADS }, (_, i) => {
+    const a = beadAngle(i), h = JOINT_ARC / JOINT_BEADS * 1.25, radius = joint * 1.1 + width / 2 + wander * Math.sin(i * 2.3);
+    return [[radius * Math.sin(a - h), height / 2, radius * Math.cos(a - h)], [radius * Math.sin(a + h), height / 2, radius * Math.cos(a + h)], width, height];
+  }), name);
+  const crack = seam('SURFACE_BREAK', M.dark, 0.012 * k, 0.004, 0.006 * k), groove = seam('REPAIR_GROOVE', M.dark, 0.034 * k, 0.006), deposit = seam('REPAIR_DEPOSIT', M.hot, 0.034 * k, 0.018), patch = seam('REPAIR_BEAD', M.fresh, 0.036 * k, 0.014);
+  const mark = mesh(site, G.ring, M.bad, [0, 0.012, 0], [around * 0.92, around * 0.9, around * 0.92], 'FLAW_MARK');
 
   // ---- the scanning gantry
   const gantry = node(group, 'SCAN_GANTRY'), span2 = half, beamY = L.clear + 0.5;
@@ -314,19 +322,20 @@ export function createYardInspection(THREE, { size, payload = null, flawAt = nul
   [M.rail, M.hot, M.dark].forEach((tip, i) => {
     const tool = node(turret, ['CUTTER', 'DEPOSITION_NOZZLE', 'DRESSING_WHEEL'][i]);
     tool.rotation.x = i * Math.PI * 2 / 3;
-    mesh(tool, G.rod, M.shell, [0, -toolLength * 0.42, 0], [0.05 * k, toolLength * 0.5, 0.05 * k]);
-    mesh(tool, [G.cone, G.cone, G.rod][i], tip, [0, -toolLength * 0.84, 0], [[0.035, 0.05, 0.075][i] * k, toolLength * 0.32, [0.035, 0.05, 0.075][i] * k]);
+    mesh(tool, G.rod, M.shell, [0, -toolLength * 0.42, 0], [0.045 * k, toolLength * 0.5, 0.045 * k]);
+    mesh(tool, [G.cone, G.cone, G.rod][i], tip, [0, -toolLength * 0.84, 0], [[0.022, 0.026, 0.026][i] * k, toolLength * 0.34, [0.022, 0.026, 0.026][i] * k]);
   });
-  const hood = mesh(group, G.cup, M.hood, [0, 0, 0], [rs * 2.4, 0.3 * k, rs * 2.4], 'CHIP_HOOD');
+  const hood = mesh(group, G.cup, M.hood, [0, 0, 0], [around * 0.92, 0.32 * k, around * 0.92], 'CHIP_HOOD');
 
-  function solveArm(y, z) {
-    const dz = z - armZ, dy = y - shoulderY, d = Math.min(Math.hypot(dz, dy), link * 1.999), bend = 2 * Math.acos(d / (2 * link));
-    const lift = Math.atan2(dy, dz) + bend / 2;
-    shoulder.rotation.x = -lift; elbow.rotation.x = bend; wrist.rotation.x = lift - bend;
+  shoulder.rotation.order = 'YXZ';
+  function solveArm(x, y, z) {
+    const out = Math.hypot(x - armX, z - armZ), dy = y - shoulderY, d = Math.min(Math.hypot(out, dy), link * 1.999), bend = 2 * Math.acos(d / (2 * link));
+    const lift = Math.atan2(dy, out) + bend / 2;
+    shoulder.rotation.set(-lift, Math.atan2(x - armX, z - armZ), 0); elbow.rotation.x = bend; wrist.rotation.x = lift - bend;
   }
 
   const anchors = {};
-  for (const [name, at] of Object.entries({ inbound: [L.inbound, deckY, 0], cell: [0, deckY + sy, 0], quarantine: [0, deckY + sy, L.quarantine], gate: [L.gate, deckY + sy, 0], release: [L.release, deckY, 0],
+  for (const [name, at] of Object.entries({ inbound: [L.inbound, deckY, 0], cell: [0, deckY + sy, 0], quarantine: [0, deckY + sy, L.quarantine], repair: target.toArray(), gate: [L.gate, deckY + sy, 0], release: [L.release, deckY, 0],
     observe: [L.release * 0.55, header + 1.4, half + Math.max(east - west, 8) * 0.75] })) { anchors[name] = node(group, `ANCHOR_${name.toUpperCase()}`, ...at); }
   let state = null;
 
@@ -338,7 +347,7 @@ export function createYardInspection(THREE, { size, payload = null, flawAt = nul
     carrier.visible = !(handedOver && state.complete);
     for (const { hinge, side } of blades) hinge.rotation.y = -side * p.gate * Math.PI * 0.47;
 
-    const full = scanHead(p.sweep, partSize), reach = sx / 2 + 0.5, near = rs * 3.2;
+    const full = scanHead(p.sweep, partSize), reach = sx / 2 + 0.5, near = around * 1.5;
     const x = state.phase === 'rescan' ? rescanX(state.phaseProgress, reach, near) : full.x;
     const over = ease(span(state.phaseProgress, 0, 0.12)) * (1 - ease(span(state.phaseProgress, 0.88, 1)));
     const z = state.phase === 'rescan' ? mix(full.z, flaw[2], over) : full.z;
@@ -346,7 +355,7 @@ export function createYardInspection(THREE, { size, payload = null, flawAt = nul
     gantry.position.x = parked ? -reach : x; head.position.z = z;
     const lit = p.scanning || p.rescanning;
     headLamp.material = lit ? M.cyan : M.body;
-    scan.uHead.value.set(gantry.position.x, z, p.rescanning ? rs * 3 : sz / 4, lit ? 1 : 0);
+    scan.uHead.value.set(gantry.position.x, z, p.rescanning ? around * 1.2 : sz / 4, lit ? 1 : 0);
     const begun = state.phase === 'scan' && p.sweep > 0;
     scan.uSeen.value.set(begun ? (full.lane ? 1e3 : full.x) : -1e3, begun && full.lane ? full.x : 1e3, p.sweep >= 1 ? 1 : 0, p.altered ? 1 : 0);
     scan.uSite.value.w = p.repairSweep >= 1 ? 1e3 : p.rescanning ? gantry.position.x : -1e3;
@@ -354,19 +363,19 @@ export function createYardInspection(THREE, { size, payload = null, flawAt = nul
     for (const o of locks) o.position.y = -0.42 * (1 - p.locks);
 
     crack.visible = FAULTY.has(scenario) && p.cut < 1;
-    pocket.visible = p.cut > 0 && p.fill < 1; pocket.scale.setScalar(Math.max(1e-3, rs * p.cut));
-    deposit.visible = p.fill > 0 && p.dressed === 0 && state.phase === 'refill'; deposit.scale.setScalar(Math.max(1e-3, rs * p.fill));
-    patch.visible = p.fill >= 1 && state.phase !== 'refill'; patch.scale.setScalar(rs * mix(1, 1.15, p.dressed)); patch.material = p.dressed >= 1 ? M.fresh : M.rail;
+    const beads = u => Math.round(u * JOINT_BEADS);
+    groove.count = beads(p.cut); groove.visible = groove.count > 0 && p.fill < 1;
+    deposit.count = beads(p.fill); deposit.visible = state.phase === 'refill' && deposit.count > 0;
+    patch.visible = p.fill >= 1 && state.phase !== 'refill'; patch.material = p.dressed >= 1 ? M.fresh : M.rail;
     mark.visible = p.marked || (p.altered && !open); mark.material = p.dressed >= 1 ? M.warn : M.bad;
 
-    const rest = V(0, target.y + 0.75 * k, target.z - 0.15), tipY = mix(rest.y, target.y + 0.02, p.reach), tipZ = mix(rest.z, target.z, Math.min(1, p.reach * 2));
-    const orbit = p.working ? rs * 0.35 : 0, turn = state.phaseProgress * Math.PI * 24;
-    solveArm(tipY + toolLength, tipZ + orbit * Math.sin(turn));
+    const a = beadAngle(p.effort * (JOINT_BEADS - 1)), radius = joint * 1.1 + 0.03 * k, lifted = 0.75 * k * (1 - p.reach);
+    solveArm(target.x + radius * Math.sin(a), target.y + 0.016 + lifted + toolLength, target.z + radius * Math.cos(a));
     turret.rotation.x = -p.turret * Math.PI * 2 / 3;
     hood.visible = ['remove', 'refill', 'dress'].includes(state.phase);
-    hood.position.set(target.x, mix(target.y + 0.75 * k, target.y + 0.16 * k, p.reach), target.z);
+    hood.position.set(target.x, mix(target.y + 0.75 * k, target.y + 0.14 * k, p.reach), target.z);
 
-    for (const [name, sign] of Object.entries(SIGN)) sign.visible = name === state.verdict;
+    for (const [name, sign] of Object.entries(SIGN)) sign.visible = name === state.inspection;
     bayLamp.material = p.away > 0.5 ? M.bad : M.body;
     paintBoard(p, scenario);
     group.updateMatrixWorld(true);
@@ -378,9 +387,9 @@ export function createYardInspection(THREE, { size, payload = null, flawAt = nul
   }
   function paintBoard(p, scenario) {
     for (let i = 0; i < cols * rows; i++) {
-      const x = cellX(i) * sx, z = cellZ(i) * sz, near = Math.hypot(x - flaw[0], z - flaw[2]) < rs * 2.2;
-      const passedAgain = p.repairSweep >= 1 || (p.rescanning && x <= gantry.position.x);
-      const c = !surfaceSeen(p.sweep, x, z, partSize) ? C.blank : near && p.altered ? (passedAgain ? C.seen : C.altered) : near && FAULTY.has(scenario) ? C.flaw : C.seen;
+      const x = cellX(i) * sx, z = cellZ(i) * sz, near = Math.hypot(x - flaw[0], z - flaw[2]) < around * 0.95;
+      const passedAgain = p.repairSweep >= 1 || (p.rescanning && x <= gantry.position.x), piece = !pieces.length || pieces.some(c => Math.hypot(x - c.x, z - c.z) < c.radius * 0.95);
+      const c = !surfaceSeen(p.sweep, x, z, partSize) ? C.blank : near && p.altered && !passedAgain ? C.altered : near && !p.altered && FAULTY.has(scenario) ? C.flaw : piece ? C.seen : C.bed;
       cells.setColorAt(i, c);
     }
     cells.instanceColor.needsUpdate = true;
