@@ -160,3 +160,70 @@ walk keeps its 1x crew clock; guidance, epoch and orbits stay CANDIDATE/PROTOTYP
     python3 lab/studies/flight-state/runtime_scenario.py        # writes data/simulations/wf_flight_v1.json
     python3 lab/studies/flight-state/guidance_proto.py          # the port and guidance in Python, about 1 min
     node lab/studies/flight-state/helm_bench.mjs --base <site>/ignition-wayfarer/ --out <dir> --minutes 10
+
+## 10. A faster integrator for the runtime (#185)
+
+The runtime flight costs a fifteenth of what it did, stays within 0.1 m of the earlier path over the whole 10.25 days, and a helm
+command acts within 1 s of mission time instead of up to 60 s. The session API (`tick`, `sample`, `command_helm`, `save`, `restore`)
+is unchanged, and flights saved before the change resume.
+
+**Methods compared** (`integrator_scan.py`; the plan flown on the runtime's planets, largest distance from the 60 s RK4 path):
+
+| Method, step | Force evaluations | To arrival | To the end of the Mars orbit day |
+| --- | --- | --- | --- |
+| RK4, 60 s (before) | 59,056 | reference | reference |
+| RK4, 600 s everywhere | 5,920 | 10 m | 305 m |
+| RK4, 600 s in weak fields | 12,004 | 0.55 m | 9.0 m |
+| Leapfrog, 60 s | 14,764 | 36 m | 854 m |
+| Yoshida order 4, 600 s | 4,440 | 22 m | 661 m |
+| Nyström order 4, 600 s everywhere | 4,440 | 1.7 m | 15 m |
+| Nyström order 4, 1,800 s in weak fields | 9,219 | 1.9 m | 21 m |
+| **Nyström order 4, 600 s in weak fields (chosen)** | **9,003** | **0.016 m** | **0.095 m** |
+
+Gravity and thrust depend on time and place but not on velocity, so the Nyström form needs three evaluations where RK4 needs four, and
+two of the three planet positions a step needs are new. "Weak field" means the local gravity turns the path by at most 0.002 rad in a
+stride (`sqrt(sum GM/d^3) x 600 s`): the lunar-distance parking orbit, both burns away from Mars, and the coast qualify; the
+20,000 km Mars orbit does not and keeps 60 s. Guidance keeps 60 s because it steers every step. The choice depends only on the flight's
+state, never on warp or device, which is what keeps replays bitwise equal.
+
+**Cost** (`integrator_bench.py`, before = main 7e61177, same process; SW: headless container CPU, relative only):
+
+| | Before | Now |
+| --- | --- | --- |
+| Whole flight: steps, time | 14,764, 438 ms | 3,001, 29 ms |
+| One step | 29.7 µs | 9.7 µs |
+| 60 Hz tick at 100,000x: burn, coast (median) | 845 µs, 826 µs | 30 µs, 29 µs |
+| 60 Hz tick at 100,000x: Mars orbit | 802 µs | 254 µs |
+| 60 Hz tick at 100,000x: guided and off the plan (two flights) | 1,821 µs | 320 µs |
+
+**Error of what is shown** (every 97 s, interpolation included):
+
+| Phase | Now against before | Before against a 15 s step | Now against a 15 s step |
+| --- | --- | --- | --- |
+| Parking orbit | 0.2 mm | 1.1 mm | 1.0 mm |
+| Burn 1 | 4.9 mm | 1.3 mm | 5.6 mm |
+| Coast and flip | 5.9 mm | 11 mm | 14 mm |
+| Braking burn | 49 mm | 14 mm | 37 mm |
+| Mars orbit | 99 mm | 237 mm | 264 mm |
+
+Velocity stays within 0.2 mm/s, mass within 2 mg and the ship clock within 50 ns; the thrust delta-v shown between knots is up to
+2.6 mm/s off in a burn (of 162.6 km/s) because it is interpolated linearly, and exact at the knots. A flight thrown off the plan and then
+guided arrives 4.3 cm and 2.1 mm/s from the target, as before.
+
+**Warp and commands** (24 random flights, 36,000 ticks, 738 warp changes, 278 commands across burns, coast and arrival):
+
+| Check | Result |
+| --- | --- |
+| Mission clock moves by tick x warp | within 1e-10 s, never backward |
+| Ship shown before and after a command | same place to 2.9 mm, same velocity to 0.03 mm/s |
+| Path shown at 1x and 10x against its own velocity | within 2 mm a tick |
+| Same commands replayed in one call | 24 of 24 bitwise equal |
+| Command takes effect, mission time (wall time at 1x) | at most 1 s, was at most 60 s |
+
+`check_flight.gd` now also fails when a command moves the ship shown by more than 1 cm or acts more than 1 s late.
+
+Limits: no phone or browser timing was taken, so the gain in the browser is expected in proportion but PENDING. Guided flight and the
+Mars orbit gain three to six times rather than twenty-eight. Section 9 records the integrator and command timing as #93 left them.
+
+    python3 lab/studies/flight-state/integrator_scan.py         # methods and steps, about 5 s
+    python3 lab/studies/flight-state/integrator_bench.py        # before and after in Godot, about 30 s

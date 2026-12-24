@@ -549,9 +549,10 @@ perspective, place, the place left from, switch times, loads); the `walk` part o
 
 **Flight and helm (WF-9, #93).** `WfSession.flight` (`scripts/flight/flight_model.gd`, `WfFlightModel`) is the ship's flight: it reads
 `generated/wf_flight_v1.json` (copied from `data/simulations/` by `runtime-export` and the web package; written by
-`python3 lab/studies/flight-state/runtime_scenario.py` from the #88 study), integrates on the scenario's fixed 60 s grid in float64
+`python3 lab/studies/flight-state/runtime_scenario.py` from the #88 study), integrates in float64 with a Runge-Kutta-Nyström step on the
+scenario's fixed 60 s grid, or on `STRIDE_S` (600 s) where the plan or a coast flies through slowly varying gravity (#185, lab REPORT section 10),
 and is advanced by `WfSession` every tick (`tick(dt)`: mission time += dt x warp, at most 48 steps a tick). Helm commands
-(`command_helm`) act from the next step not yet integrated and are logged at that grid time, so a flight depends only on its
+(`command_helm`) cut the step under way at the next whole second of mission time, act from there and are logged at that time, so a flight depends only on its
 commands, never on the warp or the perspective. `sample()` interpolates for presentation; `rel_body()` gives a body relative to the
 ship in float64 (the floating origin); `save()`/`restore()` keep it in the session store at full precision. `scenes/helm.tscn`
 (`scripts/flight/helm.gd`, input context `helm`) is the third perspective (`WfSession.switch("helm")`, `exc.helm`, `evaops.helm`);
