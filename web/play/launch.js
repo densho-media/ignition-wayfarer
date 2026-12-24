@@ -4,6 +4,7 @@
 //   wayfarerLaunch({ hash: '' | '#exterior', touch: true | false })
 const PLAY_DIR = '../play/';
 const RELEASE_TRUSTED_MS = 60000;
+const PAGES_CACHE_LIFETIME_MS = 600000;
 
 function wayfarerLaunch({ hash = '', touch }) {
   const start = document.getElementById('start'), size = document.getElementById('size'), cap = document.getElementById('cap');
@@ -31,7 +32,7 @@ function wayfarerLaunch({ hash = '', touch }) {
   for (const [button, startHash] of starts) {
     button.disabled = notes.blocked;
     if (notes.blocked) { button.dataset.blocked = '1'; continue; }
-    button.addEventListener('pointerdown', () => release.current().then(play => play.loads[experienceOf(startHash)].slice(0, 2).forEach(readyInCache), () => {}));
+    button.addEventListener('pointerdown', () => release.current().then(play => fetch(PLAY_DIR + play.entry)).catch(() => {}));
     button.addEventListener('click', () => open(startHash));
   }
   addEventListener('pageshow', e => { if (e.persisted) showSize(); });
@@ -56,30 +57,33 @@ function releaseLookup() {
 async function servedEntry(release, startHash) {
   for (const lookUp of [release.current, release.refresh]) {
     const play = await lookUp();
-    const [entry] = await Promise.all([fetch(PLAY_DIR + play.entry), ...play.loads[experienceOf(startHash)].map(readyInCache)]);
-    if (entry.ok) { await entry.arrayBuffer(); return play.entry; }
+    const files = play.loads[experienceOf(startHash)], lastStart = LAST_START.read();
+    const [entry] = await Promise.all([fetch(PLAY_DIR + play.entry), ...files.slice(1).map(file => bringNear(file, lastStart))]);
+    if (entry.ok) { await entry.arrayBuffer(); LAST_START.write(files); return play.entry; }
     if (entry.status !== 404) throw new Error(`${play.entry} ${entry.status}`);
   }
   throw new Error('a new release is being published');
 }
 
-async function readyInCache(file) {
-  const cached = await headersOnly(file, { cache: 'only-if-cached', mode: 'same-origin' });
-  if (!cached?.ok) prefetch(file);
-  else if (pastItsLifetime(cached)) await headersOnly(file, { cache: 'no-cache' });
+async function bringNear(file, lastStart) {
+  if (!lastStart.files.includes(file)) prefetch(file);
+  else if (Date.now() - lastStart.at > PAGES_CACHE_LIFETIME_MS) await revalidate(file);
 }
 
-async function headersOnly(file, options) {
-  const response = await fetch(PLAY_DIR + file, options).catch(() => null);
+async function revalidate(file) {
+  const response = await fetch(PLAY_DIR + file, { cache: 'no-cache' }).catch(() => null);
   response?.body?.cancel();
-  return response;
 }
 
-function pastItsLifetime(response) {
-  const lifetimeS = Number(/max-age=(\d+)/.exec(response.headers.get('Cache-Control'))?.[1] ?? 0);
-  const ageS = (Date.now() - Date.parse(response.headers.get('Date'))) / 1000 + Number(response.headers.get('Age') ?? 0);
-  return !(ageS < lifetimeS);
-}
+const LAST_START = {
+  key: 'wayfarerLastStart',
+  read() {
+    try { return JSON.parse(localStorage.getItem(this.key)) || { files: [] }; } catch (e) { return { files: [] }; }
+  },
+  write(files) {
+    try { localStorage.setItem(this.key, JSON.stringify({ files, at: Date.now() })); } catch (e) { }
+  },
+};
 
 function prefetch(file) {
   const href = PLAY_DIR + file;

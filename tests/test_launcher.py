@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / 'tools'), str(ROOT / 'tests')]
 import web_check  # noqa: E402
-from launcher_site import PhoneNetworkSite  # noqa: E402
+from launcher_site import PAGES_MAX_AGE_S, PhoneNetworkSite  # noqa: E402
 
 CHROME = next((b for b in (os.environ.get('WF_CHROME'), shutil.which('google-chrome'), shutil.which('chromium')) if b), None)
 ROUND_TRIP_S = 0.15
@@ -67,10 +67,11 @@ class LauncherTest(unittest.TestCase):
         shutil.rmtree(cls.profile, ignore_errors=True)
 
     def setUp(self):
-        self.site.offline = False
+        self.site.offline, self.site.max_age_s = False, PAGES_MAX_AGE_S
         self.loads = publish(self.root / 'play', 'a')
         self.page = web_check.Page(self.chrome)
         self.page.send('Network.clearBrowserCache')
+        self.page.send('Storage.clearDataForOrigin', {'origin': self.site.url.rstrip('/'), 'storageTypes': 'local_storage'})
         self.mark = len(self.site.requests)
 
     def open_launcher(self, until="document.getElementById('size').textContent.includes('MB')"):
@@ -116,6 +117,31 @@ class LauncherTest(unittest.TestCase):
         page_then_engine_script_s = 2 * ROUND_TRIP_S
         self.assertLess(asked['wasm'] - asked['html'], page_then_engine_script_s)
         self.assertLess(asked['pck'] - asked['html'], page_then_engine_script_s)
+
+    def start_and_return(self):
+        self.open_launcher()
+        self.press()
+        self.assert_game('walk-a.html', '#interior')
+        self.open_launcher()
+        self.mark = len(self.site.requests)
+
+    def test_a_return_within_the_cache_lifetime_asks_for_no_file_again(self):
+        self.start_and_return()
+        self.press()
+        self.assert_game('walk-a.html', '#interior')
+        self.assertEqual(self.play_requests(), [])
+
+    def test_a_later_return_revalidates_every_file_at_once_and_downloads_none(self):
+        self.site.max_age_s = 1
+        self.start_and_return()
+        self.site.max_age_s = PAGES_MAX_AGE_S
+        self.page.js("localStorage.setItem('wayfarerLastStart', JSON.stringify({ ...JSON.parse(localStorage.getItem('wayfarerLastStart')), at: 0 }))")
+        time.sleep(1.5)
+        self.press()
+        self.assert_game('walk-a.html', '#interior')
+        asked = self.play_requests()
+        self.assertEqual(Counter((r.name, r.status) for r in asked), Counter(('play/' + f, 304) for f in self.loads['interior']))
+        self.assertLess(max(r.at for r in asked) - min(r.at for r in asked), 2 * ROUND_TRIP_S)
 
     def test_a_press_ahead_of_the_release_record_is_kept(self):
         self.open_launcher(until="document.readyState === 'complete'")

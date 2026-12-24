@@ -35,6 +35,9 @@ RECORD_LAUNCH = """(() => {
   }
 })()"""
 
+AGE_LAST_START = """(() => { const last = JSON.parse(localStorage.getItem('wayfarerLastStart'));
+  if (last) localStorage.setItem('wayfarerLastStart', JSON.stringify({ ...last, at: last.at - %d })); })()"""
+
 
 def staged(site, launcher):
     root = Path(tempfile.mkdtemp(prefix='wf-launcher-site-'))
@@ -45,7 +48,7 @@ def staged(site, launcher):
     return root
 
 
-def visit(server, page, heavy, until):
+def visit(server, page, heavy, until, last_start_age_s=0):
     page.send('Page.navigate', {'url': 'about:blank'})
     page.wait("location.href === 'about:blank'", 10)
     opened = len(server.requests)
@@ -53,6 +56,7 @@ def visit(server, page, heavy, until):
     page.wait("document.readyState === 'complete' && window.startUsableMs", 60)
     usable_ms = page.js('window.startUsableMs')
     time.sleep(READ_THE_PAGE_S)
+    page.js(AGE_LAST_START % (1000 * last_start_age_s))
     before_start = server.requests[opened:]
     pressed = len(server.requests)
     x, y = page.centre_of('#start')
@@ -98,7 +102,7 @@ def run(site, binary, network, until):
                     server.max_age_s = 1
                     visit(server, page, heavy, 'downloads')
                     server.max_age_s = PAGES_MAX_AGE_S
-                out[name] = visit(server, page, heavy, until)
+                out[name] = visit(server, page, heavy, until, PAGES_MAX_AGE_S + 60 if name == 'expired' else 0)
             return out
         finally:
             chrome.close()

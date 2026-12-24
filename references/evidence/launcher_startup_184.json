@@ -2,15 +2,14 @@
  "issue": 184,
  "model_base": "7e61177",
  "class": "EMU (shaped loopback) + SW (software WebGL, headless Chrome); not a device time",
- "command": "python3 tests/launcher_bench.py --site <built site> --launcher web/play/launch.js --network far|wifi --runs 1, three runs per launcher, alternating before and after",
+ "command": "python3 tests/launcher_bench.py --site <built site> --launcher web/play/launch.js --network far --runs 1, three runs per launcher, alternating before and after",
  "networks": {
-  "far": "150 ms round trip, 60 Mbit/s",
-  "wifi": "30 ms round trip, 60 Mbit/s"
+  "far": "150 ms round trip, 60 Mbit/s"
  },
  "visits": {
   "cold": "empty cache",
   "warm": "return within the 600 s cache lifetime",
-  "expired": "return after it: every file is revalidated (304)"
+  "expired": "return 11 minutes later: every file is revalidated (304)"
  },
  "zero": "milliseconds after the press on Start, except start_usable_ms (after the launcher page opened)",
  "reading": "downloads and request times differ beyond their ranges on far; running_ms (engine compile and scene load in software) overlaps between before and after, so no change of total start time is claimed from it",
@@ -19,29 +18,29 @@
    "before": {
     "cold": {
      "start_usable_ms": {
-      "median": 592.6,
-      "min": 557.9,
-      "max": 604
+      "median": 583.4,
+      "min": 573.3,
+      "max": 607.3
      },
      "page_response_ms": {
-      "median": 156.9,
-      "min": 156.1,
-      "max": 157.5
+      "median": 158.0,
+      "min": 157.9,
+      "max": 158.2
      },
      "last_heavy_request_ms": {
-      "median": 386.2,
-      "min": 384.9,
-      "max": 392.1
+      "median": 397.5,
+      "min": 395.6,
+      "max": 397.6
      },
      "downloads_done_ms": {
-      "median": 6096.4,
-      "min": 6075.3,
-      "max": 6119.5
+      "median": 6149.5,
+      "min": 6118.6,
+      "max": 6162.6
      },
      "running_ms": {
-      "median": 12373.1,
-      "min": 12205.8,
-      "max": 12844.5
+      "median": 13338.7,
+      "min": 13062.5,
+      "max": 13500.8
      },
      "requests_before_start": {
       "median": 6,
@@ -66,24 +65,24 @@
     },
     "warm": {
      "start_usable_ms": {
-      "median": 429.1,
-      "min": 403.6,
-      "max": 464
+      "median": 509.9,
+      "min": 502,
+      "max": 560
      },
      "page_response_ms": {
-      "median": 7.0,
-      "min": 5.5,
-      "max": 7.6
+      "median": 7.5,
+      "min": 7.0,
+      "max": 7.8
      },
      "downloads_done_ms": {
-      "median": 269.5,
-      "min": 253.5,
-      "max": 309.4
+      "median": 329.8,
+      "min": 321.7,
+      "max": 368.5
      },
      "running_ms": {
-      "median": 4109.5,
-      "min": 3975.4,
-      "max": 4569.4
+      "median": 4878.5,
+      "min": 4812.0,
+      "max": 4913.7
      },
      "requests_before_start": {
       "median": 1,
@@ -108,43 +107,43 @@
     },
     "expired": {
      "start_usable_ms": {
-      "median": 538,
-      "min": 516,
-      "max": 542.2
+      "median": 528.2,
+      "min": 527.6,
+      "max": 548.6
      },
      "page_response_ms": {
-      "median": 157.8,
-      "min": 156.6,
-      "max": 158.6
+      "median": 159.3,
+      "min": 158.8,
+      "max": 159.6
      },
      "last_heavy_request_ms": {
-      "median": 342.4,
-      "min": 337.4,
-      "max": 346.6
+      "median": 348.6,
+      "min": 348.4,
+      "max": 352.0
      },
      "downloads_done_ms": {
-      "median": 746.9,
-      "min": 719.5,
-      "max": 761.1
+      "median": 786.5,
+      "min": 760.8,
+      "max": 786.6
      },
      "running_ms": {
-      "median": 4557.4,
-      "min": 4529.6,
-      "max": 4972.5
+      "median": 5364.9,
+      "min": 5129.8,
+      "max": 5496.7
      },
      "requests_before_start": {
       "median": 6,
       "min": 6,
-      "max": 8
+      "max": 6
      },
      "wire_bytes_before_start": {
       "median": 392,
       "min": 392,
-      "max": 3763
+      "max": 392
      },
      "requests_after_press": {
       "median": 8,
-      "min": 6,
+      "min": 8,
       "max": 8
      },
      "wire_bytes_after_press": {
@@ -157,426 +156,133 @@
    "after": {
     "cold": {
      "start_usable_ms": {
-      "median": 417.6,
-      "min": 411,
-      "max": 418.9
+      "median": 428.3,
+      "min": 426.1,
+      "max": 430.6
      },
      "answer_drawn_ms": {
-      "median": 5,
+      "median": 5.1,
+      "min": 4.7,
+      "max": 5.5
+     },
+     "page_response_ms": {
+      "median": 70.6,
+      "min": 68.3,
+      "max": 71.0
+     },
+     "last_heavy_request_ms": {
+      "median": 62.6,
+      "min": 62.2,
+      "max": 63.4
+     },
+     "downloads_done_ms": {
+      "median": 5780.9,
+      "min": 5769.5,
+      "max": 5794.2
+     },
+     "running_ms": {
+      "median": 13212.8,
+      "min": 13016.0,
+      "max": 13244.6
+     },
+     "requests_before_start": {
+      "median": 6,
+      "min": 6,
+      "max": 6
+     },
+     "wire_bytes_before_start": {
+      "median": 39132,
+      "min": 39132,
+      "max": 39132
+     },
+     "requests_after_press": {
+      "median": 8,
+      "min": 8,
+      "max": 8
+     },
+     "wire_bytes_after_press": {
+      "median": 39753877,
+      "min": 39753877,
+      "max": 39753877
+     }
+    },
+    "warm": {
+     "start_usable_ms": {
+      "median": 364.5,
+      "min": 340.3,
+      "max": 391.8
+     },
+     "answer_drawn_ms": {
+      "median": 4.9,
+      "min": 4.7,
+      "max": 5
+     },
+     "page_response_ms": {
+      "median": 14.5,
+      "min": 14.2,
+      "max": 18.2
+     },
+     "downloads_done_ms": {
+      "median": 317.1,
+      "min": 290.4,
+      "max": 318.8
+     },
+     "running_ms": {
+      "median": 5073.7,
+      "min": 5027.5,
+      "max": 5076.4
+     },
+     "requests_before_start": {
+      "median": 1,
+      "min": 1,
+      "max": 1
+     },
+     "wire_bytes_before_start": {
+      "median": 392,
+      "min": 392,
+      "max": 392
+     },
+     "requests_after_press": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "wire_bytes_after_press": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+     }
+    },
+    "expired": {
+     "start_usable_ms": {
+      "median": 429.1,
+      "min": 359.8,
+      "max": 467
+     },
+     "answer_drawn_ms": {
+      "median": 5.4,
       "min": 4.6,
       "max": 5.7
      },
      "page_response_ms": {
-      "median": 100.7,
-      "min": 100.6,
-      "max": 103.6
+      "median": 187.2,
+      "min": 180.3,
+      "max": 189.9
      },
      "last_heavy_request_ms": {
-      "median": 80.0,
-      "min": 79.9,
-      "max": 80.5
+      "median": 6.2,
+      "min": 4.6,
+      "max": 6.7
      },
      "downloads_done_ms": {
-      "median": 5747.3,
-      "min": 5726,
-      "max": 5758.3
+      "median": 516.6,
+      "min": 459.0,
+      "max": 532.1
      },
      "running_ms": {
-      "median": 12105.7,
-      "min": 12001.8,
-      "max": 12374.0
-     },
-     "requests_before_start": {
-      "median": 6,
-      "min": 6,
-      "max": 6
-     },
-     "wire_bytes_before_start": {
-      "median": 39127,
-      "min": 39127,
-      "max": 39127
-     },
-     "requests_after_press": {
-      "median": 8,
-      "min": 8,
-      "max": 8
-     },
-     "wire_bytes_after_press": {
-      "median": 39753877,
-      "min": 39753877,
-      "max": 39753877
-     }
-    },
-    "warm": {
-     "start_usable_ms": {
-      "median": 455.9,
-      "min": 436.9,
-      "max": 474.2
-     },
-     "answer_drawn_ms": {
-      "median": 5.3,
-      "min": 5.1,
-      "max": 5.5
-     },
-     "page_response_ms": {
-      "median": 18.2,
-      "min": 12.4,
-      "max": 29.1
-     },
-     "downloads_done_ms": {
-      "median": 291.6,
-      "min": 271.0,
-      "max": 293.4
-     },
-     "running_ms": {
-      "median": 4232.0,
-      "min": 3955.9,
-      "max": 4256.7
-     },
-     "requests_before_start": {
-      "median": 1,
-      "min": 1,
-      "max": 1
-     },
-     "wire_bytes_before_start": {
-      "median": 392,
-      "min": 392,
-      "max": 392
-     },
-     "requests_after_press": {
-      "median": 0,
-      "min": 0,
-      "max": 0
-     },
-     "wire_bytes_after_press": {
-      "median": 0,
-      "min": 0,
-      "max": 0
-     }
-    },
-    "expired": {
-     "start_usable_ms": {
-      "median": 377,
-      "min": 362.5,
-      "max": 378.1
-     },
-     "answer_drawn_ms": {
-      "median": 5.2,
-      "min": 3.9,
-      "max": 6
-     },
-     "page_response_ms": {
-      "median": 188.7,
-      "min": 187.1,
-      "max": 190.4
-     },
-     "last_heavy_request_ms": {
-      "median": 9.2,
-      "min": 8.9,
-      "max": 12.5
-     },
-     "downloads_done_ms": {
-      "median": 469.2,
-      "min": 457.1,
-      "max": 469.3
-     },
-     "running_ms": {
-      "median": 4422.1,
-      "min": 4347.2,
-      "max": 4829.7
-     },
-     "requests_before_start": {
-      "median": 6,
-      "min": 6,
-      "max": 6
-     },
-     "wire_bytes_before_start": {
-      "median": 392,
-      "min": 392,
-      "max": 392
-     },
-     "requests_after_press": {
-      "median": 8,
-      "min": 8,
-      "max": 8
-     },
-     "wire_bytes_after_press": {
-      "median": 0,
-      "min": 0,
-      "max": 0
-     }
-    }
-   }
-  },
-  "wifi": {
-   "before": {
-    "cold": {
-     "start_usable_ms": {
-      "median": 204.1,
-      "min": 201.8,
-      "max": 243.3
-     },
-     "page_response_ms": {
-      "median": 38.7,
-      "min": 38.5,
-      "max": 38.7
-     },
-     "last_heavy_request_ms": {
-      "median": 152.9,
-      "min": 148.9,
-      "max": 159.0
-     },
-     "downloads_done_ms": {
-      "median": 5737.8,
-      "min": 5716.1,
-      "max": 5756.3
-     },
-     "running_ms": {
-      "median": 12350.8,
-      "min": 12018.7,
-      "max": 12611.7
-     },
-     "requests_before_start": {
-      "median": 6,
-      "min": 6,
-      "max": 6
-     },
-     "wire_bytes_before_start": {
-      "median": 38291,
-      "min": 38291,
-      "max": 38291
-     },
-     "requests_after_press": {
-      "median": 8,
-      "min": 8,
-      "max": 8
-     },
-     "wire_bytes_after_press": {
-      "median": 39753877,
-      "min": 39753877,
-      "max": 39753877
-     }
-    },
-    "warm": {
-     "start_usable_ms": {
-      "median": 448.9,
-      "min": 410.7,
-      "max": 476.8
-     },
-     "page_response_ms": {
-      "median": 6.7,
-      "min": 5.2,
-      "max": 7.1
-     },
-     "downloads_done_ms": {
-      "median": 265.5,
-      "min": 265.2,
-      "max": 300.2
-     },
-     "running_ms": {
-      "median": 4265,
-      "min": 4099.4,
-      "max": 4363.4
-     },
-     "requests_before_start": {
-      "median": 1,
-      "min": 1,
-      "max": 1
-     },
-     "wire_bytes_before_start": {
-      "median": 392,
-      "min": 392,
-      "max": 392
-     },
-     "requests_after_press": {
-      "median": 0,
-      "min": 0,
-      "max": 0
-     },
-     "wire_bytes_after_press": {
-      "median": 0,
-      "min": 0,
-      "max": 0
-     }
-    },
-    "expired": {
-     "start_usable_ms": {
-      "median": 358.6,
-      "min": 314.7,
-      "max": 372.9
-     },
-     "page_response_ms": {
-      "median": 37.9,
-      "min": 37.5,
-      "max": 38.0
-     },
-     "last_heavy_request_ms": {
-      "median": 102.2,
-      "min": 98.0,
-      "max": 104.4
-     },
-     "downloads_done_ms": {
-      "median": 369.0,
-      "min": 351,
-      "max": 400.8
-     },
-     "running_ms": {
-      "median": 4428.5,
-      "min": 4083.6,
-      "max": 4474.7
-     },
-     "requests_before_start": {
-      "median": 6,
-      "min": 6,
-      "max": 8
-     },
-     "wire_bytes_before_start": {
-      "median": 392,
-      "min": 392,
-      "max": 3763
-     },
-     "requests_after_press": {
-      "median": 8,
-      "min": 6,
-      "max": 8
-     },
-     "wire_bytes_after_press": {
-      "median": 0,
-      "min": 0,
-      "max": 0
-     }
-    }
-   },
-   "after": {
-    "cold": {
-     "start_usable_ms": {
-      "median": 182.6,
-      "min": 169.2,
-      "max": 185.7
-     },
-     "answer_drawn_ms": {
-      "median": 5.2,
-      "min": 4.7,
-      "max": 5.8
-     },
-     "page_response_ms": {
-      "median": 15.6,
-      "min": 14.1,
-      "max": 15.7
-     },
-     "last_heavy_request_ms": {
-      "median": 10.9,
-      "min": 10.0,
-      "max": 11.7
-     },
-     "downloads_done_ms": {
-      "median": 5592.4,
-      "min": 5566.0,
-      "max": 5601.3
-     },
-     "running_ms": {
-      "median": 12192.3,
-      "min": 11793.5,
-      "max": 12405.7
-     },
-     "requests_before_start": {
-      "median": 6,
-      "min": 6,
-      "max": 6
-     },
-     "wire_bytes_before_start": {
-      "median": 39127,
-      "min": 39127,
-      "max": 39127
-     },
-     "requests_after_press": {
-      "median": 8,
-      "min": 8,
-      "max": 8
-     },
-     "wire_bytes_after_press": {
-      "median": 39753877,
-      "min": 39753877,
-      "max": 39753877
-     }
-    },
-    "warm": {
-     "start_usable_ms": {
-      "median": 333.8,
-      "min": 311.7,
-      "max": 448.8
-     },
-     "answer_drawn_ms": {
-      "median": 5,
-      "min": 4.5,
-      "max": 5.4
-     },
-     "page_response_ms": {
-      "median": 14.7,
-      "min": 14.4,
-      "max": 15.2
-     },
-     "downloads_done_ms": {
-      "median": 277.8,
-      "min": 277.1,
-      "max": 277.8
-     },
-     "running_ms": {
-      "median": 4470.2,
-      "min": 4245.4,
-      "max": 4489.7
-     },
-     "requests_before_start": {
-      "median": 1,
-      "min": 1,
-      "max": 1
-     },
-     "wire_bytes_before_start": {
-      "median": 392,
-      "min": 392,
-      "max": 392
-     },
-     "requests_after_press": {
-      "median": 0,
-      "min": 0,
-      "max": 0
-     },
-     "wire_bytes_after_press": {
-      "median": 0,
-      "min": 0,
-      "max": 0
-     }
-    },
-    "expired": {
-     "start_usable_ms": {
-      "median": 328.7,
-      "min": 308.7,
-      "max": 354.9
-     },
-     "answer_drawn_ms": {
-      "median": 5.7,
-      "min": 4.4,
-      "max": 6.6
-     },
-     "page_response_ms": {
-      "median": 84.0,
-      "min": 67.4,
-      "max": 84.1
-     },
-     "last_heavy_request_ms": {
-      "median": 26.4,
-      "min": 9.0,
-      "max": 26.4
-     },
-     "downloads_done_ms": {
-      "median": 342.7,
-      "min": 315.0,
-      "max": 387.8
-     },
-     "running_ms": {
-      "median": 4432,
-      "min": 4357.2,
-      "max": 4814.5
+      "median": 5223.8,
+      "min": 5204.6,
+      "max": 5421.4
      },
      "requests_before_start": {
       "median": 6,
