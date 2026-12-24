@@ -23,6 +23,7 @@ import sim_rig
 import reconciled
 import hull_geometry
 import ring_circulation
+import lookout
 import layout
 import habitat_interior
 import route_fitout
@@ -551,6 +552,13 @@ def crew_transfer_checks(s,objects,name):
             a,b=Vector(a),Vector(b);e=(b-a).normalized();n=e.cross(Vector((1,0,0))).normalized()
             for off in (Vector((0,0,0)),Vector((.8*r,0,0)),Vector((-.8*r,0,0)),n*.8*r,-n*.8*r):
                 assert tree.ray_cast(a+off,e,(b-a).length)[0] is None,f"{o.name}: crew tube opening blocked at {tuple(round(x,2) for x in a+off)}"
+    for j in (rot['index'] for rot in rotor_interface.rotors(s) if lookout.here(s,rot['index'])):
+        u0,u1,half=lookout.opening(s);hoop=ob[f'Ring_{j}_Hoop_Inner']
+        tree=BVHTree.FromPolygons([v.co for v in hoop.data.vertices],[tuple(q.vertices) for q in hoop.data.polygons])
+        for u in (u0+.05,(u0+u1)/2,u1-.05):
+            for v in (-half+.05,0,half-.05):
+                a,b=(Vector(lookout.point(s,u,h,v)) for h in (0,ring_circulation.floor_r(s)-s['habitat_ring']['frame_inner_radius_m']+1))
+                assert tree.ray_cast(a,(b-a).normalized(),(b-a).length)[0] is None,f'{hoop.name}: the skylight is blocked at u {u:.2f}, v {v:.2f}'
     # HUM-001 zones 3-4: the vestibule and crew-tube fixtures ride on their rotors.
     fixtures={rot['index']:human_entry.ring_fixtures(s,rot['index']) for rot in rotor_interface.rotors(s)}
     assert {o.name for o in objects if o.get('kind')=='entry_fixture'}=={q['name'] for v in fixtures.values() for q in v},'Vestibule fixtures'
@@ -559,7 +567,7 @@ def crew_transfer_checks(s,objects,name):
     return {'rotating_parts':len(parts),'sector_links':len([q for q in parts if q.get('sector')]),'ring_fixtures':sum(len(v) for v in fixtures.values())}
 
 
-CHECKED=SKIN|{'service_fitting','crew_refuge','power_storage','rotor_mechanism','ring_stop_lock','crew_trunk','crew_passage','crew_vestibule','transfer_closure','storeroom_shell','survival_envelope','exterior_hardware','comms_antenna','casing_detail'}
+CHECKED=SKIN|{'service_fitting','crew_refuge','power_storage','rotor_mechanism','ring_stop_lock','crew_trunk','crew_passage','crew_vestibule','transfer_closure','storeroom_shell','helm_shell','survival_envelope','exterior_hardware','comms_antenna','casing_detail'}
 # Designed contacts, symmetric: fluid-cartridge spokes land on their cartridge; crew passages open into the trunk, the
 # vestibule, the fittings, the refuge and the sector overhead walls (through the inner hoop, ending on the overhead panel that carries the
 # OPEN hatch); struts end on the vestibule; spoke brackets and ladders end on the crew tubes.
@@ -582,6 +590,7 @@ MATES={'rotor_mechanism':{'rotor_mount'},
        'transfer_closure':{'crew_passage','entry_fixture','crew_vestibule'},
        # HUM-002: the storeroom port opens into the SP-45 shell; racks, nets, rails, light, panel and the hatch leaf stand on its walls.
        'storeroom_shell':{'crew_passage','storeroom_fixture','storeroom_stowage','entry_fixture'},
+       'helm_shell':{'crew_passage','helm_fixture','entry_fixture','route_fitout'},
        # SP-46..54: masts stand in the hull skin, crawler docks on their rails, the text on its placard.
        'survival_envelope':{'hull_shell','survival_envelope'},
        # M4 slice 2: each casing boot's flange lies on the casing round its member's opening.
@@ -961,6 +970,7 @@ def inspect(root=ROOT, output=None, scope=None):
                     assert all(q['u0']-1e-5<=v.co.x<=q['u1']+1e-5 and q['r0']*math.cos(math.pi/n)-1e-4<=rho(v.co)<=q['r1']+1e-4 for v in o.data.vertices),o.name
                     assert all(abs(min(v.co[i] for v in o.data.vertices)-min(c[i] for c in vs))<1e-4 and abs(max(v.co[i] for v in o.data.vertices)-max(c[i] for c in vs))<1e-4 for i in range(3)),o.name
                     assert o['crew_openings']==len(crew_transfer.hoop_cuts(s,q['ring'])),o.name
+                    assert o.get('skylights',0)==lookout.here(s,q['ring']),o.name
                     continue
                 vs,_,cls=habitat_ring.frame_mesh(s,q)      # M4 slice 1: the part's construction, inside its band
                 assert len(o.data.vertices)==len(vs) and all((v.co-Vector(c)).length<1e-5 for v,c in zip(o.data.vertices,vs)),o.name
