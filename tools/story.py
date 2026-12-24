@@ -49,8 +49,10 @@ import tomllib
 
 import marks
 import plain_words
+import science_values
 import shield_terms
 import site_frame
+import story_certainty
 import story_engine
 import story_fold
 import story_how
@@ -829,7 +831,7 @@ def ignition_page(e, d, out_dir, revision, built):
     out_dir.mkdir(parents=True, exist_ok=True)
     d = {**d, **{part: without_study_refs(d[part]) for part in ('levers', 'scenarios')}}
     keep = ('study', 'evidence', 'canon', 'imports', 'provenance', 'sources', 'constants', 'coils', 'proto', 'levers', 'reference', 'scenarios',
-            'checks', 'parts', 'canon_absorbed_fraction', 'requirement', 'hybrid_with_driver', 'contract')
+            'checks', 'parts', 'today', 'canon_absorbed_fraction', 'requirement', 'hybrid_with_driver', 'contract')
     (out_dir / 'ignition.json').write_text(json.dumps({k: d[k] for k in keep if k in d}, separators=(',', ':')))
     K, r, rq = d['constants'], d['reference'], d['requirement']
     sci = lambda v: f'{v:,.2g}'
@@ -848,7 +850,7 @@ def ignition_page(e, d, out_dir, revision, built):
   <input type="range" id="lv-{l["id"]}" min="0" max="1000" step="1" aria-describedby="lw-{l["id"]}">
   <span class="meta" id="lw-{l["id"]}">{esc(l["what"])}</span></div>''' for l in d['levers'])
     ledger = ''.join(f'<tr><td>{a}</td><td class="num">{b}</td><td>{c}</td></tr>' for a, b, c in (
-        ('Fusion power per engine at the mission point', tw(K['Pf']), srcl('ledger')),
+        ('Fusion power per engine the engine was studied at', f'{tw(K["Pf"])} (today\'s ship asks for {tw(d["today"]["P_W"])})', srcl('ledger')),
         ('Photons and neutrons absorbed behind the drawn shadow shield', f'{tw(K["PN"])} ({tw(K["PN_unshielded"])} without it)', srcl('ledger')),
         ('Charged plasma reaching the hardware', f'{tw(K["L"])} ({100 * K["leak0"]:.1f} % of the stream)', srcl('leak')),
         ('Radiator share per engine (canon: 75 % of 14.4 GW, four engines)', tw(K['cap']), srcl('power')),
@@ -863,9 +865,15 @@ def ignition_page(e, d, out_dir, revision, built):
     checks = ''.join(f'<tr><td>{esc(c["label"])}</td><td class="num">{c["ratio"]:,.4g}×</td><td>{", ".join(c["fails"]) or "<b>holds</b>"}</td></tr>'
                      for c in d['checks'])
     proto = ''.join(f'<li><code>{esc(k)}</code> {esc(json.dumps(v))}</li>' for k, v in d['proto'].items())
+    certainty = story_certainty.section(
+        'Think of a kitchen pot on a volcano: whether the volcano is a little hotter or cooler does not matter. The heat is thousands of times too much, so even a large error in it leaves the answer the same.',
+        f'Open <a href="#stage" data-preset="drawn">Your design</a> and press "Today\'s power". The heat falls from {r["ratio"]:,.0f}× to {d["today"]["ratio"]:,.0f}×, and the same three checks still fail. '
+        'Then press "What holding takes" and look at how far each lever had to go.',
+        story_certainty.ignition_rows(d))
     body = f'''<header><p class="eyebrow">Simulation · open problem</p><h1>{SIM_NAME["ignition"]}</h1>
 <p class="lead">Switch on four compact fusion engines twice at once: on the left as the design hopes, on the right with the physics we know.
-The right side takes {r["burn_ratio"]:,.0f} times more heat than its radiators can carry.</p></header>
+The right side takes {r["burn_ratio"]:,.0f} times more heat than its radiators can carry.</p>
+<p class="meta">The engine was studied at {tw(K["Pf"])} of fusion power, for an earlier ship. Today's ship asks for {tw(d["today"]["P_W"])}: still {d["today"]["burn_ratio"]:,.0f} times too much heat.</p></header>
 <section class="ign">
   <div class="ign-modes" role="tablist" aria-label="Scenario">{modes}</div>
   {assumes}<p class="assumes" data-scn="design"><b>Everything together:</b> each failure is shown at its own time, as if the earlier ones had not
@@ -888,7 +896,7 @@ The right side takes {r["burn_ratio"]:,.0f} times more heat than its radiators c
   <ol class="events" id="events">{events}</ol>
   <div class="design" id="design">
     <div class="levers">{levers}
-      <p class="presets"><button data-preset="drawn">As drawn</button><button data-preset="best">Best the studies found</button>
+      <p class="presets"><button data-preset="drawn">As drawn</button><button data-preset="today">Today's power</button><button data-preset="best">Best the studies found</button>
         <button data-preset="breakthrough">What holding takes</button><button id="share">Copy a link to this design</button></p></div>
     <div class="readouts" id="readouts" aria-live="polite"></div>
   </div>
@@ -899,6 +907,7 @@ The right side takes {r["burn_ratio"]:,.0f} times more heat than its radiators c
   gentler burn against each other. Every lever helps somewhere, and none of them is enough. A working engine would need a burn about
   {rq["source_reduction"]:,.0f} times quieter in X-rays and neutrons and a nozzle that catches almost all of the plasma. If you find a design
   that holds, the link button keeps your levers in the address.</p></section>
+{certainty}
 {story_fold.subheads(runaway_section())}
 <section><h2>The numbers</h2>
 <div class="scroll" tabindex="0"><table><thead><tr><th>Quantity (per engine)</th><th>Value</th><th>Source</th></tr></thead><tbody>{ledger}</tbody></table></div>
@@ -915,7 +924,7 @@ The right side takes {r["burn_ratio"]:,.0f} times more heat than its radiators c
 <p class="note">Rendering: the four engines are one instanced mesh of the 264 inspection parts, and their temperatures, melting and fragments
   live in a small data texture. Each side of the split view takes a handful of draw calls, and nothing is drawn while the view is paused and
   still. The engine geometry is Explore Ship's inspection file, so this page adds no model download.</p></section>'''
-    body = story_fold.records(body, keep=('The question for you', 'What if the drive runs away?'), basis=('The numbers', 'How the simulation works'), rename=SOURCE_TITLE)
+    body = story_fold.records(body, keep=('The question for you', 'What if the drive runs away?', story_certainty.TITLE), basis=('The numbers', 'How the simulation works'), rename=SOURCE_TITLE)
     (out_dir / 'index.html').write_text(page(SIM_NAME['ignition'],
                                              'A training simulation of the open problem: the Vertex cluster at ignition, as budgeted and as measured.',
                                              body, 2, revision, built, IGNITION_HEAD, kind='sim', crumb=('Simulations', 'simulations/'),
@@ -978,9 +987,15 @@ def dust_page(e, d, out_dir, revision, built):
     case_btns = ''.join(f'<button data-case="{c}" aria-pressed="{str(c == "NOMINAL").lower()}" title="{esc(cl[c][1])}"'
                         f'{" class=stress" if c == "HIGH" else ""}>{esc(cl[c][0])}</button>' for c in d['cases'])
     case_rows = ''.join(f'<tr><td><b>{esc(cl[c][0])}</b></td><td>{esc(cl[c][1])}.</td></tr>' for c in d['cases'])
+    leg, test = science_values.leg_grains(), science_values.shield_test()
+    certainty = story_certainty.section(
+        'Double the speed and a grain hits with four times the energy. That part is certain. What the hit does to a shield at this speed is worked out from tests at a few km/s, and nobody has tested faster.',
+        'Move Impact speed from 7 km/s to cruise and watch Energy: that number is exact. Then open The trip and switch the dust from Low to Stress test. The same ship meets a few grains or hundreds of thousands. '
+        'That spread is how little is known about large grains far from the Sun.',
+        story_certainty.dust_rows(d['largest_stopped_cruise_range_kg'], lsk(vc)))
     body = f'''<header><p class="eyebrow">Simulation · open problem</p><h1>{SIM_NAME["dust"]}</h1>
-<p class="lead">At {sig(vc / 1e3, 4)} km/s a grain of fine sand hits with the energy of {sig(0.5e-9 * vc * vc / K["tnt"] * 1e3, 3)} g of TNT. The shield that stops grains of
-{kg(lsk(7e3))} in a laboratory test stops only {kg(lsk(vc))} at that speed.</p></header>
+<p class="lead">At {sig(vc / 1e3, 4)} km/s a grain of fine sand carries the energy of {sig(0.5e-9 * vc * vc / K["tnt"] * 1e3, 3)} g of TNT. In our model the same
+shield stops grains of about {kg(float(f'{lsk(7e3):.1g}'))} at the speed of shield tests, but only about {kg(float(f'{lsk(vc):.1g}'))} at cruise. {marks.mark("model")}</p></header>
 <ul class="keynums" aria-label="Dust in three numbers">
   <li><b>{cnt(h["brow_breaches"])}</b>grains through the front layer in one trip of an earlier flight plan</li>
   <li><b>{cnt(h["engine_breaches"])}</b>breaches of the engine fronts while braking</li>
@@ -993,7 +1008,8 @@ def dust_page(e, d, out_dir, revision, built):
   <p class="cases" role="group" aria-label="Dust environment">Dust: {case_btns}</p>
   <p class="assumes case-note" id="case-note"></p>
   <p class="assumes trip-note">This trip was calculated for an earlier flight plan with four burns of {nom["meta"]["burn_d"]:.0f} days. Today's ship burns for
-    {listed_burns}, so its own counts will differ.</p>
+    {listed_burns}, so its own count differs: about {cnt(leg["expected"])} grains through the front layer on each one-way leg.</p>
+  <p class="assumes trip-note">At 7 km/s our shield rule stops {test["stricter"]:.0f} times less mass than a shield NASA has tested, so the counts are probably too high.</p>
   <div class="stage" id="stage" data-view="grain">
     <canvas id="dust-view" aria-label="A dust grain striking the Bow Shield stack, or the ship flying through the dust"></canvas>
     <div class="side side-a" id="side-a">At 7 km/s, where shields are tested<small></small></div><div class="side side-b" id="side-b">At your speed<small></small></div>
@@ -1039,6 +1055,7 @@ def dust_page(e, d, out_dir, revision, built):
   milliseconds before the strike, and the exhaust vaporises only the finest smoke. What is left is mass, distance and aim: thicker layers,
   layers farther ahead, a ship that never turns its side or its engines into the dust, or a route through thinner dust. Each costs mass, length or
   time. Try the levers above; the link button keeps your design in the address.</p></section>
+{certainty}
 <section><h2>The numbers</h2>
 <h3>Speed changes everything</h3>
 <div class="scroll" tabindex="0"><table><thead><tr><th>Impact</th><th>Speed</th><th>Energy of a 1 µg grain</th><th>Per nucleon</th><th></th></tr></thead>
@@ -1060,7 +1077,7 @@ def dust_page(e, d, out_dir, revision, built):
   to {cnt(h["engine_breaches"])}; the Bow Shield's numbers are unchanged. Copied unchanged from <code>{esc(pv["branch"])}</code> at
   <code>{esc(pv["commit"])}</code>: {", ".join(f"<code>{esc(f)}</code>" for f in pv["files"])}.</p></section>
 <section><h2>How the simulation works</h2>
-<p>From the <a href="../{e["kind_dir"]}/{e["folder"].name}/">study behind this page</a>. The page does not run a physics code. One grain: the energy, size and energy per atom are exact; the outcome follows the order-of-magnitude
+<p>From the <a href="../{e["kind_dir"]}/{e["folder"].name}/">study behind this page</a>. The page does not run a physics code. One grain: the energy, size and energy per nucleon are exact; the outcome follows the order-of-magnitude
   rules of the Vertex studies. A layer at least a quarter of the grain's diameter thick turns it into a cloud that spreads in a cone over the
   stand-off, and the skin fails when the cloud lays more than its allowed energy per square metre. Without a layer, the crater volume grows with
   the energy. The page script mirrors the study's <code>model.py</code>, and the site check compares the two. Nothing has been tested above
@@ -1069,7 +1086,7 @@ def dust_page(e, d, out_dir, revision, built):
   Explore Ship proportions.</p>
 <details><summary>Display choices (PROTOTYPE)</summary><ul class="plain meta">{proto}</ul></details>
 {shield_terms.legend_html(esc)}</section>'''
-    body = story_fold.records(body, keep=('The question for you',), basis=('The numbers', 'How the simulation works'), rename=SOURCE_TITLE)
+    body = story_fold.records(body, keep=('The question for you', story_certainty.TITLE), basis=('The numbers', 'How the simulation works'), rename=SOURCE_TITLE)
     (out_dir / 'index.html').write_text(page(SIM_NAME['dust'],
                                              'A training simulation of the open problem: what dust does to Wayfarer at speeds up to 0.016 c.',
                                              body, 2, revision, built, DUST_HEAD, kind='sim', crumb=('Simulations', 'simulations/'),
@@ -1120,6 +1137,12 @@ def fusion_page(e, d, out_dir, revision, built):
         ('Less radiation on hardware', 'Keep coils and structure out of the burn\'s view, so X-rays escape to space instead of heating the ship.', 'ENGINEERING'),
         ('AI-assisted control', 'Fast control of the plasma\'s collective modes, injectors and fields. It steers populations of particles, never single nuclei.', 'ENGINEERING')))
     checks = len(d['checks'])
+    neutrons = lambda key: pc(dict(zip(d['fields'], d['grid'][key]))['neutron'])
+    certainty = story_certainty.section(
+        'Think of a fire that glows, sparks and pushes a piston at once. Which reactions happen is known from the laboratory. How the energy splits in a real engine is our calculation, and nobody has kept this fire burning.',
+        f'Open Energy budget and raise the temperature from 100 to 200 keV at 50 % deuterium. The neutron share climbs from {neutrons("none|thermal|100|0.50")} to {neutrons("none|thermal|200|0.50")}. '
+        f'Now lower the deuterium share to 20 %: it drops to {neutrons("none|thermal|200|0.20")}, but the X-rays grow. Every gain has a price.',
+        story_certainty.fusion_rows(d))
     body = f'''<header><p class="eyebrow">Simulations · concept explainer</p><h1>{SIM_NAME["fusion"]}</h1>
 <p class="lead">Making deuterium and helium-3 fuse is half the job. The other half is getting the energy into exhaust that a magnetic nozzle can aim,
 and not into neutrons, X-rays and heat inside the ship. Change the fuel and see where the energy goes.</p></header>
@@ -1173,6 +1196,7 @@ hides most of its parts and still takes {fiji_radiation_gap():,.0f}× what it is
     </div>
   </div>
 </section>
+{certainty}
 <section><h2>The reaction we want</h2>
 <div class="fcards">
   <div class="fcard good"><p class="eq">D + ³He → ⁴He + p</p><p>{E["dhe3"]} MeV, all of it in two charged particles: an alpha particle
@@ -1202,7 +1226,7 @@ hides most of its parts and still takes {fiji_radiation_gap():,.0f}× what it is
   <b>speculative</b>: physically motivated, unmeasured · <b>engineering</b>: depends on the design, not on new physics.</p></section>
 <section><h2>How the simulation works</h2>
 <p>The page does not run a plasma code. A small model (<code>model.py</code> of the <a href="../{e["kind_dir"]}/{e["folder"].name}/">study behind this page</a>) splits one watt of fusion power at each setting:
-  Bosch–Hale reaction rates for D–³He and both D–D branches, the relativistic bremsstrahlung formula and the standard electron–ion heat
+  Bosch–Hale reaction rates for D–³He and both D–D branches (measured cross sections above 100 keV; D–³He held at its 190 keV value), the relativistic bremsstrahlung formula and the standard electron–ion heat
   exchange, the same code as the Vertex engine studies. The page reads those splits from <code>fusion.json</code> and adds the linear part:
   how much radiation hits the ship, the canon nozzle efficiency of {K["directed_efficiency"]:g}, and the Wayfarer's operating point. The site
   check compares the page with the model at {checks} points.</p>
@@ -1223,7 +1247,7 @@ hides most of its parts and still takes {fiji_radiation_gap():,.0f}× what it is
 <p class="meta">Data classes: the ship numbers are specification (SPEC); everything the controls change is simulation state (SIM) and never
   changes the ship. Why not an accelerator engine instead? See the <a href="../studies/accelerator-fusion/">accelerator-fusion study</a>:
   a grounded negative result.</p></section>'''
-    body = story_fold.records(body, basis=('How the simulation works',), rename=SOURCE_TITLE)
+    body = story_fold.records(body, keep=(story_certainty.TITLE,), basis=('How the simulation works',), rename=SOURCE_TITLE)
     (out_dir / 'index.html').write_text(page(SIM_NAME['fusion'],
                                              'An interactive explainer of a D-3He fusion engine concept: which reactions help, which hurt, and where the energy goes.',
                                              body, 2, revision, built, FUSION_HEAD, kind='sim', crumb=('Simulations', 'simulations/'),

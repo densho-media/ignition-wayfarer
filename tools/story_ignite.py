@@ -171,7 +171,7 @@ def stage_texts(d):
       <p><b>Modeled behavior:</b> the drivers must put at least {lp["heat_in_J"] / 1e6:.0f} MJ into every target: {W(lp["driver_abs_W"])} per engine at the
       design rate, {W(lp["driver_elec_W"])} of electric power at {lg["wallplug"] * 100:.0f} % efficiency, while the budgeted pulse bank delivers
       {W(st["steps"][0]["value"]["bank_W"])}. The engine takes up {X(lp["heat_over"])} the radiator share (coupled ledger). The earlier ignition-failures
-      study, run at 71.6 TW, found the hardware 1000 K hotter after {T(md["melt_s"])} and the {md["coil"]} superconductor ended by neutrons in
+      study, run at 71.6 TW, found the hardware 1000 K hotter after {T(md["melt_s"])} with the drivers' heat counted ({T(md["burn_melt_s"])} from the burn alone) and the {md["coil"]} superconductor ended by neutrons in
       {T(md["coil_life_s"])} {chip("IMPORTED")}.</p>''', ['CALCULATED', 'OPEN'])
     out['nozzle'] = (f'''<p>The products leave at {nu["products"]["alpha"]["v_c"] * 100:.1f} % (⁴He) and {nu["products"]["p"]["v_c"] * 100:.1f} % (proton) of the speed of light. Each charged particle spirals round a field line (a 14.7 MeV proton on a
       {noz["larmor_burn_m"]:.2f} m circle at the burn point) and the opening field turns its motion aft; the plasma as a whole pushes the field
@@ -233,7 +233,8 @@ def chapter_texts(d):
       <b>neutron</b>; the tritium then burns with deuterium and gives a 14.1 MeV neutron. These are the reactions that make neutrons in a "neutron-free" fuel.</p>
       <p>At 100 keV and equal numbers of nuclei, D–D runs at {uw["dd_per_dhe3"][i100] * 100:.0f} % of the D–³He rate ({uw["dd_per_dhe3"][i70] * 100:.0f} % at 70 keV) {chip("CALCULATED")}.
       In a steady plasma that puts {stp["neutron"] * 100:.1f} % of the fusion energy into neutrons; in the target, which burns for picoseconds and has no time to
-      burn its tritium, {pu["neutron_share"] * 100:.1f} %. The two regimes are shown side by side and never added.</p>''', ['CALCULATED'])
+      burn its tritium, {pu["neutron_share"] * 100:.1f} %. That last figure is probably too low: the target grows hotter than 100 keV, and the drive model
+      keeps D–D at its 100 keV rate. With the measured cross sections it is {lg["design"]["dd_from_cross_sections"]["neutron_share"] * 100:.1f} %. The two regimes are shown side by side and never added.</p>''', ['CALCULATED'])
     v2, v3 = mx['sources']['V2'], mx['sources']['V3']
     out['mix'] = (f'''<p>The fuel mix is a dial. More helium-3 means fewer D–D reactions and fewer neutrons, but also fewer D–³He reactions per cubic metre
       and more electrons per nucleus to radiate. {esc(mx["lesson"])}</p>

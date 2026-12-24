@@ -126,12 +126,17 @@ E_CHARGE = 1.602176634e-19 * C_
 EPS0 = 8.8541878128e-12 * C_ ** 2 / (J_ * m_)
 M_P = 1.67262192369e-27 * kg_
 V_SHIP = 0.016 * c                               # CANON mission.target_speed (LOCKED)
-RHO_GRAIN = 2500.0 * kg_ / m_ ** 3              # T02 / dust-impacts silicate grain density (MODEL input)
+SILICATE_KG_M3 = 2500.0
+RHO_GRAIN = SILICATE_KG_M3 * kg_ / m_ ** 3              # T02 / dust-impacts silicate grain density (MODEL input)
 RHO_AL = 2700.0 * kg_ / m_ ** 3
 
 
 def sphere_mass(d, rho=RHO_GRAIN):
     return rho * (math.pi / 6) * d ** 3
+
+
+def sphere_diameter_m(mass_kg, density_kg_m3=SILICATE_KG_M3):
+    return (6.0 * mass_kg / (math.pi * density_kg_m3)) ** (1 / 3)
 
 
 def kinetic(m, v):
@@ -175,7 +180,7 @@ def speed_and_scale():
 
 
 GRAINS = [  # label, diameter (m), what it is
-    ('0.3 µm interstellar grain', 0.3e-6, 'typical of the grains Ulysses measured (mean mass ~3e-16 kg)'),
+    ('0.6 µm interstellar grain', sphere_diameter_m(3e-16), 'the average of the interstellar grains Ulysses caught inside the solar system (mean mass 3e-16 kg, radius 0.3 µm)'),
     ('1 µm grain', 1e-6, 'the "big" interstellar grains of Krüger & Strub 2015; New Horizons SDC lower limit is 1.26 µm'),
     ('10 µm grain', 10e-6, 'a typical zodiacal-cloud grain'),
     ('56 µm grain', 56e-6, 'the smallest grain that breaches a bare 5 mm face at cruise in the dust-impacts rules: an extrapolated '

@@ -54,7 +54,7 @@ used outside the range its data cover), SPECULATIVE. Values read from other Wayf
 
 | Grain (2,500 kg/m³ sphere) | Mass | Energy | Momentum | Same energy as |
 | --- | --- | --- | --- | --- |
-| 0.3 µm interstellar grain | 3.5e-17 kg | 0.41 mJ | 1.7e-10 N s | |
+| 0.6 µm interstellar grain | 3.0e-16 kg | 3.5 mJ | 1.4e-9 N s | |
 | 1 µm grain | 1.3e-15 kg | 15 mJ | 6.3e-9 N s | a 1 g mass dropped 1.5 m |
 | 10 µm zodiacal grain | 1.3e-12 kg | 15 J | 6.3e-6 N s | a 1 kg book dropped 1.5 m |
 | 56 µm, smallest grain that breaches 5 mm (model threshold) | 2.3e-10 kg | 2.6 kJ | 1.1e-3 N s | a 1 t car at 8 km/h |

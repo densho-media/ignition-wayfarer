@@ -27,6 +27,7 @@ ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / 'src' / 'wayfarer'))
 sys.path.insert(0, str(HERE))
 import vertex_radiation as vr  # noqa: E402
+import vertex_source as vs  # noqa: E402
 import ledger as LG  # noqa: E402
 
 C = 299792458.0
@@ -78,9 +79,9 @@ def matter(d):
                      'holds even the 14.7 MeV protons to circles well under a metre, which is why a magnetic nozzle can steer charged products at all.')
 
 
-def unwanted(d, fusion):
+def unwanted(d, fusion, s):
     Ts = [10, 20, 30, 50, 70, 100, 150, 190]
-    sv = {r: [vr.sigma_v(r, T) for T in Ts] for r in ('DHe3', 'DDn', 'DDp', 'DT')}
+    sv = {r: [vs.sv(s, r, T, 'corrected') for T in Ts] for r in ('DHe3', 'DDn', 'DDp', 'DT')}
     ratio = [0.5 * (sv['DDn'][i] + sv['DDp'][i]) / sv['DHe3'][i] for i in range(len(Ts))]     # 1:1 by nuclei: n_D = n_He3
     g = fusion['grid']; f = fusion['fields']
     pick = lambda T, ds, pol='none': dict(zip(f, g[f'{pol}|thermal|{T:g}|{ds:.2f}']))
@@ -504,7 +505,7 @@ def build(s, d):
     compact = json.loads(COMPACT.read_text())
     x = extraction(d)
     o = optimize(d); pu = pulse(d)
-    out = dict(matter=matter(d), unwanted=unwanted(d, fusion), mix=mix(d, fusion, src), accel=accel(), spin=spin(d, fusion), radiation=radiation(d),
+    out = dict(matter=matter(d), unwanted=unwanted(d, fusion, s), mix=mix(d, fusion, src), accel=accel(), spin=spin(d, fusion), radiation=radiation(d),
                optics=optics(d), shapes=shapes(d), extraction=x, integration=integration(d, compact), compare=compare(d, x, o), startup=startup(d), optimize=o, pulse=pu)
     problems(d, x, o, pu)
     out['extraction'].pop('rows', None)                 # 544 rows stay in the import; the page reads the geometries, frontier and findings

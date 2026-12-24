@@ -2,13 +2,14 @@
 
 A zero-dimensional power split of a D-3He burn, per watt of fusion power, over the explainer's controls: fuel mix (D share of the
 fuel ions), ion temperature, operating mode (thermal Te = Ti, or hot-ion Te = 0.7 Ti held by ion-heating injectors) and spin
-polarisation (none; D and 3He polarised; polarised with an ASSUMED D-D suppression). Reactivities are Bosch-Hale, bremsstrahlung is the
+polarisation (none; D and 3He polarised; polarised with an ASSUMED D-D suppression). Reactivities are Bosch-Hale (reactivity()), bremsstrahlung is the
 relativistic form, the e-i exchange is the NRL rate; all through src/wayfarer/vertex_radiation.py and vertex_source.py, the same code
 as the Vertex 1.5/1.6B studies. It is not a reactor solver: no synchrotron, no transport, no burn dynamics. The web page only looks
 values up in results/fusion.json and does the linear ledger (exposure, nozzle, Wayfarer scale) the same way as ledger() below.
 
     python3 lab/studies/selective-fusion/model.py        # writes results/fusion.json (under a second)
 """
+import functools
 import hashlib
 import json
 import math
@@ -19,6 +20,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT/'src'/'wayfarer'))
+import operating_point  # noqa: E402
+import spec as ship_spec  # noqa: E402
 import vertex_radiation as vr  # noqa: E402
 import vertex_source as vs  # noqa: E402
 
@@ -47,31 +50,43 @@ PHOTON_EXPOSURE_REF = 0.62           # Vertex 1.5: share of photons that hit the
 INJECTOR_EFF = 0.9*0.85              # ion-heating injector chain, electricity from direct conversion (advanced-technology assumption)
 
 
+@functools.cache
+def ship():
+    return ship_spec.load(ROOT)[0]
+
+
+def reactivity(reaction, Ti):
+    """m3/s: the published fit up to its limit, the cross-section integral above it; D-3He is held at 190 keV, where its fit ends."""
+    return vs.sv(ship(), reaction, Ti, 'corrected')
+
+
+@functools.cache
 def canon():
     s = tomllib.loads((ROOT/'data'/'wayfarer_3d.toml').read_text())
     op = s['physics']['operating_point']
+    flown = operating_point.burn(ship())
     return dict(directed_efficiency=op['directed_efficiency'], absorbed_fraction=op['absorbed_fraction'], hot_share=op['hot_share'],
-                exhaust_velocity_m_s=op['exhaust_velocity_m_s'], jet_W=209e12, fusion_W=261.2e12, hot_radiator_W=14.4e9,
+                exhaust_velocity_m_s=op['exhaust_velocity_m_s'], jet_W=flown['peak_jet_power_W'], fusion_W=flown['peak_fusion_power_W'], hot_radiator_W=14.4e9,
                 ship_body_m=s['ship']['length']['value'], engines=4,
                 sources=dict(directed_efficiency='physics.operating_point.directed_efficiency (WORKING)',
                              absorbed_fraction='physics.operating_point.absorbed_fraction (B01, WORKING requirement)',
-                             jet_W='docs/FUEL_SYSTEM.md 3: 209 TW jet at the operating point',
-                             fusion_W='docs/FUEL_SYSTEM.md 10.3: 4 x 65.3 TW',
+                             jet_W='src/wayfarer/operating_point.py burn(): jet power at today\'s thrust',
+                             fusion_W='src/wayfarer/operating_point.py burn(): four engines together',
                              hot_radiator_W='MODEL.md B01 note: 14.4 GW ideal hot rejection at 1800 K'))
 
 
-def point(d_share, Ti, mode, pol):
+def point(d_share, Ti, mode, pol, rate=reactivity, t_burn=T_BURN):
     """Power channels per watt of fusion power at one control setting, plus the relative fusion power at fixed plasma pressure."""
     p = POL[pol]; Te = Ti*MODES[mode]
     nD, nH = d_share, 1.0-d_share                    # per unit fuel-ion density
     ne = nD+2*nH; zeff = (nD+4*nH)/ne
     n0 = 1e21                                         # absolute density cancels in every share (all rates scale as n^2)
-    sDH = vr.sigma_v('DHe3', Ti)*p['dhe3']
-    sDDn, sDDp = vr.sigma_v('DDn', Ti)*p['dd'], vr.sigma_v('DDp', Ti)*p['dd']
+    sDH = rate('DHe3', Ti)*p['dhe3']
+    sDDn, sDDp = rate('DDn', Ti)*p['dd'], rate('DDp', Ti)*p['dd']
     r_dhe = nD*nH*sDH*n0*n0
     r_ddn = 0.5*nD*nD*sDDn*n0*n0
     r_ddp = 0.5*nD*nD*sDDp*n0*n0
-    r_dt = r_ddp*T_BURN
+    r_dt = r_ddp*t_burn
     P = dict(dhe3=r_dhe*E_DHE3, ddn=r_ddn*(E_DDN_N+E_DDN_HE3), ddp=r_ddp*E_DDP, dt=r_dt*(E_DT_N+E_DT_A))
     Pf = sum(P.values())
     neutron = (r_ddn*E_DDN_N+r_dt*E_DT_N)/Pf
@@ -107,10 +122,20 @@ def ledger(pt, exposure, k):
                 closure=thrust+spread+pt['photon']+pt['neutron']+loss if sustains else None)
 
 
+def tritium_band(k):
+    """The reference point if none, or all, of the tritium burns: the spread the assumed T_BURN hides."""
+    band = {}
+    for name, share in (('none_burns', 0.0), ('all_burns', 1.0)):
+        at = point(REF['d_share'], REF['Ti'], REF['mode'], REF['pol'], t_burn=share)
+        band[name] = dict(neutron=at['neutron'], radiator_multiple=ledger(at, PHOTON_EXPOSURE_REF, k)['radiator_multiple'])
+    return band
+
+
 def inputs_hash():
     h = hashlib.sha256()
     for p in (HERE/'model.py', ROOT/'src/wayfarer/vertex_radiation.py', ROOT/'src/wayfarer/vertex_source.py', ROOT/'data/wayfarer_3d.toml'):
         h.update(p.read_bytes())
+    h.update(json.dumps(canon(), sort_keys=True).encode())
     return h.hexdigest()[:16]
 
 
@@ -141,6 +166,8 @@ def main():
                fields=['charged', 'neutron', 'photon', 'ei', 'rel_power', 'share_dhe3', 'share_dd', 'share_dt'], grid=grid, reference=REF,
                reference_point=dict(charged=ref['charged'], neutron=ref['neutron'], photon=ref['photon']),
                reference_ledger=ledger(ref, PHOTON_EXPOSURE_REF, k),
+               tritium_band=tritium_band(k),
+               dhe3_held_above_keV=vr.BH_VALID_KEV['DHe3'],
                constants=dict(neutron_absorbed=NEUTRON_ABSORBED, photon_exposure_ref=PHOTON_EXPOSURE_REF, injector_eff=INJECTOR_EFF,
                               t_burn=T_BURN, te_over_ti_hot=MODES['hot-ion'],
                               energies_MeV=dict(dhe3=18.35, alpha=3.67, proton=14.68, ddn_n=2.45, ddn_he3=0.82, ddp_t=1.01, ddp_p=3.02,

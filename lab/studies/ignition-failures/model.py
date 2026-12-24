@@ -1,4 +1,4 @@
-"""Ignition failures: what breaks when the drawn Vertex cluster is switched on at the mission point (study, DIAGNOSTIC, not canon).
+"""Ignition failures: what breaks when the drawn Vertex cluster is switched on at its design power (study, DIAGNOSTIC, not canon).
 
   python3 lab/studies/ignition-failures/model.py          # writes results/ignition.json (about 15 s: the engine part meshes)
 
@@ -65,7 +65,7 @@ def levers():
              what='A cleaner burn: less X-ray and neutron energy per joule of fusion. It also slows the neutron damage to the coils.'),
         dict(id='G', label='Target gain', unit='fusion / driver energy', min=10, max=1e7, value=100, log=True,
              what='How much fusion energy each joule of driver energy buys. The driver power comes back as heat.'),
-        dict(id='tau', label='Power throttle', unit='of mission power', min=1e-6, max=1, value=1, log=True,
+        dict(id='tau', label='Power throttle', unit='of design power', min=1e-6, max=1, value=1, log=True,
              what='Run the drive gentler. The burn gets longer in proportion (power-limited).'),
     ]
 
@@ -119,14 +119,20 @@ def evaluate(K, v):
     return out
 
 
+def drawn_mass_kg(spec, part):
+    """The Vertex engine's drawn mass; vertex_inspect.part_mass answers only for the engine the ship carries now."""
+    import vertex_engine as ve
+    material = ve.config(spec)['materials']
+    key = part['material'] if part['material'] in material['density_kg_m3'] else 'sensor'
+    return round(ve._volume(part) * material['density_kg_m3'][key] * material['solid_fraction'][key], 1)
+
+
 def parts(spec, R):
     """Per part: the 1.5 radiation group, the drawn mass, the heat share inside its group (area over distance squared to the burn point,
     a display allocation of the group's recorded heat), the start and melt temperatures."""
     import vertex_engine as ve
-    import vertex_inspect as vi
     import vertex_radiation as vr
     burn = ve.stations(spec)['burn']
-    recs = {r['name']: r for r in vi.records(spec)}
     rows = []
     for p in ve.parts(spec):
         vs, fs = ve.mesh_of(p)[:2]
@@ -140,7 +146,7 @@ def parts(spec, R):
                 m = [(a[i] + b[i] + c[i]) / 3 for i in range(3)]
                 d2 = (m[0] - burn) ** 2 + m[1] ** 2 + m[2] ** 2
                 w += area / max(d2, 1.0)
-        rows.append(dict(name=p['name'], group=vr.group_of(p['name']), material=p['material'], mass_kg=recs[p['name']]['mass_kg'], w=w))
+        rows.append(dict(name=p['name'], group=vr.group_of(p['name']), material=p['material'], mass_kg=drawn_mass_kg(spec, p), w=w))
     groups = {}
     for r in rows:
         groups.setdefault(r['group'], 0.0)
@@ -171,8 +177,8 @@ def scenarios(K, base):
         dict(id='overload', title='Overload', subtitle='The energy has nowhere to go',
              assumes='Heat removed perfectly (infinite radiators), so only the energy problems are left.',
              clock=[0.0, q * 1.08], events=[
-                 dict(t=0.0, id='IGNITE', title='Ignition at the mission point',
-                      text=f'{K["Pf"] / 1e12:.1f} TW of fusion per engine. The budget expects 80 % to leave as exhaust and 4e-5 to be absorbed.'),
+                 dict(t=0.0, id='IGNITE', title='Ignition at the design power',
+                      text=f'{K["Pf"] / 1e12:.1f} TW of fusion per engine, the power this engine was studied at. The budget expects 80 % to leave as exhaust and 4e-5 to be absorbed.'),
                  dict(t=K['bank_J'] / energy_only['driver_W'], id='POWER', title='The pulse bank is empty',
                       text=f'The driver needs {energy_only["driver_W"] / 1e12:.2f} TW per engine ({energy_only["bank_ratio"]:,.0f}x the 50 MW bank). '
                            'Nothing in the ship budget feeds it after the bank (1.7, 1.8 F: driver power was never budgeted).'),
@@ -187,7 +193,7 @@ def scenarios(K, base):
         dict(id='meltdown', title='Meltdown', subtitle='The heat has nowhere to go',
              assumes='Driver powered from somewhere and coils that never wear out, so only the heat is left.',
              clock=[0.0, 3.5 * heat_only['melt_s']], events=[
-                 dict(t=0.0, id='IGNITE', title='Ignition at the mission point',
+                 dict(t=0.0, id='IGNITE', title='Ignition at the design power',
                       text=f'{heat_only["heat_W"] / 1e12:.1f} TW of heat reaches each engine; its radiators carry {K["cap"] / 1e9:.2f} GW.'),
                  dict(t=1e-4, id='COLD', title='The coils lose their cold',
                       text=f'The 20 K circuit can lift {K["cold_allowed_W"] / 1e6:.0f} MW per engine (1.6B); the windings receive thousands of times more.'),
@@ -200,6 +206,14 @@ def scenarios(K, base):
                       text='Under the thrust the softened structure slumps aft along the axis; the lithium hydride shield goes first (961 K).'),
              ]),
     ], ref
+
+
+def todays_ship(K, base, P):
+    """The same engine throttled to the power per engine that today's ship asks for; the engine study ran an earlier ship."""
+    tau = P / K['Pf']
+    o = evaluate(K, dict(base, tau=tau))
+    return dict(P_W=P, tau=tau, ratio=o['ratio'], burn_ratio=o['burn_ratio'], melt_s=o['melt_s'], driver_W=o['driver_W'], coil_life_s=o['coil_life_s'],
+                fails=[f['id'] for f in o['fails']])
 
 
 def build():
@@ -225,7 +239,7 @@ def build():
     doc = dict(study='ignition-failures', evidence='DIAGNOSTIC', canon=False, imports=name, inputs_hash=entry_site.inputs_hash(), provenance=I['provenance'],
                sources={k: I[k]['source'] for k in ('ledger', 'leak', 'neutrons', 'quench', 'startup', 'power', 'mission')},
                constants={k: v for k, v in K.items() if k != 'coils'}, coils=K['coils'], proto=PROTO, levers=levers(),
-               reference={k: v for k, v in ref.items()}, scenarios=sc, checks=checks, group_heat_share=gshare, parts=P,
+               reference={k: v for k, v in ref.items()}, today=todays_ship(K, base, entry_site.ship_power_W()), scenarios=sc, checks=checks, group_heat_share=gshare, parts=P,
                canon_absorbed_fraction=I['power']['canon_absorbed_fraction'],
                requirement=I['ledger']['requirement'], hybrid_with_driver=I['ledger']['driver']['hybrid_with_driver'])
     return doc

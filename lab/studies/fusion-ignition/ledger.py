@@ -27,6 +27,7 @@ ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / 'src/wayfarer'))
 import vertex_magnet as vm  # noqa: E402
 import vertex_radiation as vr  # noqa: E402
+import vertex_source as vs  # noqa: E402
 import vertex_engine as ve  # noqa: E402
 
 MEV, KEV, AMU = vr.MEV, vr.KEV, vr.AMU
@@ -40,7 +41,21 @@ MIX = [0.5, 1.0, 2.0]                                # D per 3He (by nuclei)
 
 # ---------- the burn, with the full ledger -------------------------------------------------------------------------------------------
 
-def burn(s, case, mass_kg=None, steps_max=200000, rows=72):
+def cross_section_reactivity(s, top_keV=1000.0, step=1.02):
+    """vertex_source.sv 'corrected' as a table: vertex_radiation.sigma_v holds D-D and D-T at 100 keV, and this burn runs hotter."""
+    limit = vr.BH_VALID_KEV['DDn']
+    count = math.ceil(math.log(top_keV / limit) / math.log(step)) + 1
+    table = {r: [vs.sv(s, r, limit * step ** i) for i in range(count + 1)] for r in ('DDn', 'DDp', 'DT')}
+
+    def at(reaction, T):
+        if reaction not in table or T <= limit:
+            return vr.sigma_v(reaction, T)
+        x = min(math.log(T / limit) / math.log(step), count - 1); i = int(x)
+        return table[reaction][i] + (x - i) * (table[reaction][i + 1] - table[reaction][i])
+    return at
+
+
+def burn(s, case, mass_kg=None, steps_max=200000, rows=72, reactivity=vr.sigma_v):
     """R2-B of one target with the energy and particle ledger. Same physics and time stepping as vertex_radiation.burn."""
     pz = vm.plasma(s)
     M = mass_kg or pz['mass_kg']; r_DHe = case['D_per_He3']
@@ -60,8 +75,8 @@ def burn(s, case, mass_kg=None, steps_max=200000, rows=72):
         n = {k: v / V for k, v in N.items()}
         ions = [(n[k], vr.Z_ION[k], vr.M_ION[k]) for k in n if n[k] > 0]
         ne = sum(a * b for a, b, _ in ions); ni = sum(a for a, _, _ in ions)
-        rate = dict(DHe3=n['D'] * n['He3'] * vr.sigma_v('DHe3', Ti), DDn=0.5 * n['D'] ** 2 * vr.sigma_v('DDn', Ti),
-                    DDp=0.5 * n['D'] ** 2 * vr.sigma_v('DDp', Ti), DT=n['D'] * n['T'] * vr.sigma_v('DT', Ti))
+        rate = dict(DHe3=n['D'] * n['He3'] * reactivity('DHe3', Ti), DDn=0.5 * n['D'] ** 2 * reactivity('DDn', Ti),
+                    DDp=0.5 * n['D'] ** 2 * reactivity('DDp', Ti), DT=n['D'] * n['T'] * reactivity('DT', Ti))
         Pf = {k: rate[k] * vr.Q[k] * MEV * V for k in rate}
         zeff = sum(a * b * b for a, b, _ in ions) / ne
         Pbr = vr.brems_W_m3(ne, Te, zeff) * V
@@ -301,7 +316,7 @@ def reconcile(s, nd, imp, L, st):
                          mission_departure_t=nd['departure_t']),
              why=f'The engine was sized (vertex_engine design_power_share 0.25) so that four engines equal one V4 research drive: '
                  f'{r["fusion_TW"]:.1f} TW and {r["thrust_MN"]:.2f} MN, converged for a {r["departure_t"]:,.0f} t research ship. The mission '
-                 f'requirement is the approved {nd["departure_t"]:,.0f} t ship at {nd["thrust_N"] / 1e6:.1f} MN (0.5 g). Neither number is wrong; the '
+                 f'requirement is the approved {nd["departure_t"]:,.0f} t ship at {nd["thrust_N"] / 1e6:.1f} MN ({nd["accel_g"][0]:.2f} g at departure). Neither number is wrong; the '
                  'drawn engine was never sized for the approved ship. The gap stays OPEN; no coefficient is changed to close it.',
              coupled=f'With the burn physics coupled (R3) the design point gives {cou_F * 4 / 1e6:.2f} MN for four engines, not {des["thrust_N"] * 4 / 1e6:.2f} MN. '
                      f'To give the mission thrust with this target each engine would fire {need_Hz:,.0f} times a second '
@@ -361,6 +376,7 @@ def reconcile(s, nd, imp, L, st):
 def build(s, nd, imp, geo_sky=None):
     b = base_case(s); rr = design_rhoR(s); p = vm.plasma(s)
     design = burn(s, dict(b, rhoR_g_cm2=rr))
+    hotter = burn(s, dict(b, rhoR_g_cm2=rr), rows=2, reactivity=cross_section_reactivity(s))
     G = grid(s)
     noz = nozzle_of(imp, 'C1', geo_sky=geo_sky)
     cell = G['cells'][G['design']]
@@ -396,7 +412,9 @@ def build(s, nd, imp, geo_sky=None):
     return dict(cls='CALCULATED', source='lab/studies/fusion-ignition/ledger.py', design=dict(
                     case=design['case'], mass_kg=design['mass_kg'], R0_m=design['R0_m'], duration_s=design['duration_s'], energy=design['energy'],
                     shares=design['shares'], particles={k: v for k, v in design['particles'].items()}, tei0_s=design['tei0_s'],
-                    history=design['history'], history_fields=HIST),
+                    history=design['history'], history_fields=HIST,
+                    dd_from_cross_sections=dict(neutron_share=hotter['energy']['neutron_J'] / hotter['energy']['fusion_J'],
+                                                xray_share=hotter['energy']['xray_J'] / hotter['energy']['fusion_J'], fusion_J=hotter['energy']['fusion_J'])),
                 grid=G, pulse=pl, design_cell=design_cell, pulse_design=pd, nozzle=noz_all, states=st, reconcile=rec, timeline=timeline, checks=checks,
                 need=dict(thrust_per_engine_N=nd['thrust_N'] / 4, exhaust_m_s=nd['exhaust_m_s'], fusion_per_engine_W=nd['fusion_W'] / 4),
                 wallplug=DRIVER_WALLPLUG, target_mass_kg=p['mass_kg'], design_Hz=p['pulse_Hz'],
@@ -405,7 +423,8 @@ def build(s, nd, imp, geo_sky=None):
                         'Nozzle shares are IMPORTED from test particles at birth energies and burn-debris speed in the vacuum field; the expanding '
                         'plasma\'s own response (detachment, collective effects) is not modelled.',
                         'Every fusion product deposits its energy inside the target (R2-B deposition 1.0); the reactivity is held at the '
-                        'Bosch-Hale fit limit (190 keV) where the ions run hotter.',
+                        'Bosch-Hale fit limit (100 keV for D-D, 190 keV for D-3He) where the ions run hotter, so the neutron share is low: see '
+                        'design.dd_from_cross_sections.',
                         'X-rays escape the target freely (R2-B: Compton depth 0.1-1 only downshifts them).',
                         'Hydrogen propellant coupling is not modelled; with hydrogen the ledger returns no thrust.',
                         'The steady-plasma levers (polarisation, hot-ion mode, 3He heating) belong to the steady regime and are not coupled to the '

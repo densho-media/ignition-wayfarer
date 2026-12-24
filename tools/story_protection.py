@@ -11,8 +11,10 @@ no new render, no model download, no 3D runtime. Nothing here is a production, c
 import json
 from html import escape as esc
 
+import science_values as values
 import shield_terms
 import spec
+import story_certainty
 import story_fold
 from wos import SIM_NAME
 
@@ -30,6 +32,9 @@ NO_LOOK_AHEAD = {'FLIP': 'during the 300 s turn, until two telescopes have locke
                  'BRAKING': 'straight ahead while braking, where the exhaust blocks the view'}
 STATE_TITLE = {'STOWED': 'At rest', 'ACCELERATION': 'Acceleration', 'COAST': 'Coast', 'SURVEY': 'Survey', 'FLIP': 'Flip',
                'BRAKING': 'Braking', 'ENGINE_OUT': 'Engine out', 'POWER_LOSS': 'Power loss'}
+
+
+CAR_KG = 1000.0
 
 
 def cl(key, text=None):
@@ -61,6 +66,10 @@ def build(e, d, out_dir, revision, built, page):
     ship_length_m = spec.load()[0]['ship']['length']['value']
     car = lambda k: scale[grains[k]['grain']]['1 t car at (km/h)']
     P = d.get('production')
+    ship, today, test = values.ship(), values.leg_grains(), values.shield_test()
+    heavy_kg = grains[180.0]['mass_kg']
+    momentum_ratio = float(f'{(CAR_KG / heavy_kg) ** 0.5:.1g}')
+    earlier_t = values.record('lab/studies/mission-replay/results/dpa4.json')['drive']['departure_t']
 
     # ---- 1. the hazard, in four steps (DUST-3 frames 1-5) ----
     ladder = ''.join(
@@ -68,12 +77,13 @@ def build(e, d, out_dir, revision, built, page):
         f'<td class="num">{g(scale[r["grain"]]["1 t car at (km/h)"])} km/h</td><td>{esc(shield_terms.viewer(r["what"]))}</td></tr>'
         for r in H['grains']['rows'] if r['grain'] in scale)
     steps = f'''<ol class="dp-steps" aria-label="Why dust is the hazard">
-<li><b>A grain of dust.</b> Most grains between the stars are about {grains[0.3]["diameter_um"]:g} µm across, too small to see. {cl("MEASURED")} The ones that
+<li><b>A grain of dust.</b> The average grain from between the stars caught inside the Solar System is about {H["grains"]["rows"][0]["diameter_um"]:.1f} µm across, too small to see. {cl("MEASURED")} The ones that
   breach a bare 5 mm wall at cruise start at {grains[56.0]["diameter_um"]:g} µm, finer than a grain of sand. {cl("EXTRAPOLATION")}</li>
-<li><b>At {n(sp["speed_km_s"])} km/s.</b> Wayfarer cruises at 0.016 c. It crosses its own {ship_length_m:.0f} m length in {ship_length_m / sp["speed_km_s"] * 1e3:.0f} µs,
+<li><b>At {n(sp["speed_km_s"])} km/s.</b> Wayfarer's target speed is {ship["target_c"]:g} c. There it crosses its own {ship_length_m:.0f} m length in {ship_length_m / sp["speed_km_s"] * 1e3:.0f} µs,
   and a grain seen 1,000 km ahead arrives {sp["warning_time"]["1,000 km ahead (s)"]:.2f} s later. {cl("THEORY")}</li>
-<li><b>Speed squared.</b> Every kilogram carries {sp["energy_per_kg_J"] / 1e12:.1f} TJ, {sp["tnt_equivalent_per_kg_of_grain"] / 1e6:.2f} t of TNT. A 0.18 mm grain hits like a
-  1 t car at {g(car(180.0))} km/h, on a spot microns wide in under a microsecond. {cl("THEORY")}</li>
+<li><b>Speed squared.</b> Every kilogram carries {sp["energy_per_kg_J"] / 1e12:.1f} TJ, as much as {values.tnt(sp["energy_per_kg_J"])} of TNT. A 0.18 mm grain carries the energy of a
+  1 t car at {g(car(180.0))} km/h, on a spot microns wide in under a microsecond. {cl("THEORY")} Its push is {momentum_ratio:,.0f} times smaller than the car's: it does
+  not shove the ship, it drills. How deep is a calculation, not a test. {cl("EXTRAPOLATION")}</li>
 <li><b>Beyond any test.</b> Shield tests reach about 10 km/s; cruise is {tg["speed_ratio_cruise_over_light_gas_gun_10_km_s"]:.0f} times faster. The smallest grain that
   breaches a bare 5 mm wall is 6,000 times lighter than a test sphere and carries {tg["energy_ratio"]:.0f} times its energy. {cl("EXTRAPOLATION")}</li>
 <li><b>Breaking it is not stopping it.</b> Vaporising a grain uses {mo["vaporise_share_of_KE"] * 1e6:.1f} parts per million of its energy and none of its momentum:
@@ -170,14 +180,16 @@ def build(e, d, out_dir, revision, built, page):
     rrow = lambda k, t: (f'<tr><th scope="row">{t}</th><td class="num">{g(rl[k])}</td><td class="num"><b>{g(rn[k])}</b></td><td class="num">{g(rh[k])}</td>'
                          f'<td class="num">{g(res["inbound_NOMINAL"][k])}</td></tr>')
     gap = ex['reference']['brow']
-    left = f'''<div class="scroll" tabindex="0"><table><caption>Expected grains that get through, per one-way leg {cl("ESTIMATE")}</caption>
+    left = f'''<div class="scroll" tabindex="0"><table><caption>Expected grains that get through on one leg of an earlier flight plan, with a {earlier_t:,.0f} t ship {cl("ESTIMATE")}</caption>
 <thead><tr><th scope="col">Engine first</th><th scope="col">Thin dust</th><th scope="col">Expected dust</th><th scope="col">Worst case</th><th scope="col">Braking inbound</th></tr></thead>
 <tbody>{rrow("disc", "Behind the Stern Shield")}{rrow("armoured", "Engine Armour")}{rrow("bores", "The four exhaust bores (cannot be covered)")}</tbody></table></div>
 <ul class="dp-gaps">
-<li>{cl("ESTIMATE")} <b>Bow first, about {n(gap)} grains per leg get past the Bow Shield</b> (from {g(ex["with_d5_band_reference"]["LOW"]["brow"])} in thin dust to
-  {n(ex["with_d5_band_reference"]["HIGH"]["brow"])} in the worst case). To stop them with distance alone, the front layer would have to fly {bs["reference"]["NOMINAL"]["standoff_m"]:.0f} m ahead; it flies 2 m ahead. This is the largest open gap,
+<li>{cl("ESTIMATE")} <b>Bow first, about {n(today["expected"])} grains get past the Bow Shield on one leg of today's ship</b> (from {g(today["low"])} in thin dust to
+  {n(today["high"])} in the worst case). The earlier flight plan drawn above gives {n(gap)}: a heavier ship on a slightly different path, the same dust. To stop them with distance alone, the front layer would have to fly {bs["reference"]["NOMINAL"]["standoff_m"]:.0f} m ahead; it flies 2 m ahead. This is the largest open gap,
   and no layer on this page closes it.</li>
-<li>{cl("ESTIMATE")} <b>The flip.</b> For 300 s the long side of the ship leads with no layer in front of it: {g(ex["reference"]["flip_side"])} grains per leg, {g(ex["flip_per_hour"]["reference"])} per hour if the turn hangs.</li>
+<li>{cl("EXTRAPOLATION")} <b>The counts are probably too high.</b> At 7 km/s our shield rule stops {test["stricter"]:.0f} times less mass than a double wall NASA has tested. We keep
+  the strict rule because nothing tests either one at cruise speed.</li>
+<li>{cl("ESTIMATE")} <b>The flip.</b> For 300 s the long side of the ship leads with no layer in front of it: {g(ex["reference"]["flip_side"])} grains per leg in that earlier plan, {g(ex["flip_per_hour"]["reference"])} per hour if the turn hangs.</li>
 <li>{cl("ESTIMATE")} <b>Where the ship brakes matters.</b> Braking inbound through the Kuiper belt multiplies every engine-first count; so the ship brakes beyond the thickest dust.</li>
 <li>{cl("OPEN")} <b>The rule.</b> The design aim is {d["rule"]:g} grains per mission for the whole ship. No layout of layers meets it yet: the bow in cruise and the four open
   exhaust bores each exceed it alone.</li>
@@ -196,9 +208,15 @@ that the ship survives a mission.</p>'''
     fd = ''.join(f'<li><code>{esc(f["id"])}</code> {esc(f["title"])}</li>' for f in d['fiction_deltas'])
     names = ''.join(f'<tr><th scope="row">{esc(a)}</th><td>{esc(b)}</td></tr>' for a, b in d['legacy_names'])
     mb = d['model_base']
+    stopped = values.record('lab/studies/dust-impacts/results/dust.json')
+    certainty = story_certainty.section(
+        'The energy of a grain is simple and certain. What it does to a shield at this speed is worked out from much slower tests, so the counts could be wrong by hundreds of times.',
+        'Step from Coast to Braking in the picture above and read "Not covered". Which face leads is geometry and will not change. The number beside it is the part that could move. '
+        'Then <a href="../dust/">hit one grain yourself</a> and compare the test speed with cruise.',
+        story_certainty.dust_rows(stopped['largest_stopped_cruise_range_kg'], min(stopped['largest_stopped_kg'].values())))
     pins = ', '.join(f'{k} <code>{esc(str(v))}</code>' for k, v in mb.items())
     body = f'''<header><p class="eyebrow">Simulation · dust protection</p><h1>{SIM_NAME["protection"]}</h1>
-<p class="lead">At 0.016 c a grain a fifth of a millimetre across carries the energy of a car at {g(car(180.0))} km/h. Wayfarer answers with passive walls, a net that feels every hit and strict rules
+<p class="lead">At 0.016 c, the speed Wayfarer is designed for, a grain a fifth of a millimetre across carries the energy of a car at {g(car(180.0))} km/h. Wayfarer answers with passive walls, a net that feels every hit and strict rules
 for when anything may move. Step through a leg and see which face leads, what protects it, and what still gets through.</p>
 </header>
 {stage}
@@ -209,6 +227,7 @@ for when anything may move. Step through a leg and see which face leads, what pr
 <section id="layers"><h2>What each layer does</h2><div class="dp-cards">{lc}</div>
 <p class="meta">{cl("CANDIDATE")} {esc(mass)} The ship's mass budget does not read these numbers.</p></section>
 <section id="left"><h2>What still gets through</h2>{left}</section>
+{certainty}
 <section id="standing"><h2>What this is, and what it is not</h2>
 <p><a href="{lab}">The study behind this page</a> · <a href="../mission/">the whole 0.016 c leg</a></p>
 <ul><li><b>A candidate on the real ship.</b> {standing}</li>
@@ -222,7 +241,7 @@ for when anything may move. Step through a leg and see which face leads, what pr
 <details><summary>Sources and pins</summary><p>Data: <a href="{REPO}lab/variants/whole-ship-dust-protection/results/dws.json" rel="noopener">dws.json</a> and
 <a href="{REPO}lab/variants/whole-ship-dust-protection/results/states.json" rel="noopener">states.json</a> (DUST-5, inputs {esc(d["inputs_hash"])}), the hazard examples of
 DUST-1 and the architecture of DUST-4 (<a href="{REPO}lab/studies/dust-protection-system/REPORT.md" rel="noopener">report</a>). Pins: {pins}.</p></details></section>'''
-    body = story_fold.records(body, keep=('What still gets through',), basis=('What this is, and what it is not',), rename={'What this is, and what it is not': 'Source and basis: what this is, and what it is not'})
+    body = story_fold.records(body, keep=('What still gets through', story_certainty.TITLE), basis=('What this is, and what it is not',), rename={'What this is, and what it is not': 'Source and basis: what this is, and what it is not'})
     (out_dir / 'index.html').write_text(page(SIM_NAME['protection'], 'How Wayfarer protects itself from dust at 0.016 c: the hazard, the layered '
                                              'passive protection on the ship through every flight state, and what still gets through.',
                                              body, 2, revision, built, HEAD, kind='sim', crumb=('Simulations', 'simulations/'),
