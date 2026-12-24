@@ -1764,13 +1764,17 @@ record (`references/modules/<pack>.json`); docs/MODULES.md. Every production ass
   (frames included; the XFR/SPK node IDs changed with the lineage) and pixel-identical stills.
 - `m8_forward` (M8.BROW.AFT, M8.CROWN.RIM on the FORWARD_SHIELD origin): M8.1, `L4_VISUAL_CANDIDATE`, scope M8, static with the Crown
   in every state; migrated with the same proofs and an unchanged `m8_readback`.
-- `rad_frame` (RAD.FRAME, WF-THERMAL, L4_VISUAL_CANDIDATE): band clamps on the blade's 11 transverse frames (both truss faces, five
-  across), gusset plates at the truss nodes on both edges and an aft edge guard, 155 elements in one detail asset linked once into the
-  blade component, so all three blades share it. Every footprint lies inside a 0.125 m non-emitting bay joint or beyond the blade's ends:
-  the cells, their planform (radiator area) and the health overlays are unchanged. Revised in Phase 4 S5 (owner: REVISE): the fittings
-  stay the close-up tier in the shared families (clamps graphite, gussets and edge guard structure); the ship-scale frame rhythm is
-  carried by value: the blade frames and edge chords have their own display material `BladeFrame` (same review colour as `Structure`)
-  and, with the joint beads (`ExpansionJoint`), take the light `xf_frame` family over the dark COAST sheet in the grammar look.
+- `rad_frame` (RAD.FRAME, WF-THERMAL, L4_VISUAL_CANDIDATE): how the sheet hangs in its truss and how heat reaches it, 703 elements in one
+  detail asset linked once into the blade component, so all three blades share it. Attachment: at each transverse frame, five band
+  clamps per truss face each carry a tapered flexure hanger down to a foot on the sheet's bay joint, with diagonal webs between them and
+  haunch plates at the truss nodes. Heat path: on the feed and return root trunks, a tee at each HOT fin manifold (left out where a bellows,
+  the feed end, an H6a branch or a section valve already sits) and one capped service union per bay; section isolation stays with the H6a
+  valves. The blade is fixed, so nothing deploys: paired dark bands on the root chords mark the stops of each axial slide, its only travel.
+  Every fitting ends at the aft-outer cut, whose edge carries the guard. Footprints lie inside a 0.125 m non-emitting bay joint, beyond
+  the blade's edges or in the plan shadow of a trunk or chord already there: the cells, their planform (radiator area) and the health
+  overlays are unchanged; the hangers' and webs' effect on view factors is not computed (OPEN). The ship-scale frame rhythm is carried
+  by value: the blade frames and edge chords have their own display material `BladeFrame` (same review colour as `Structure`) and, with the
+  joint beads (`ExpansionJoint`), take the light `xf_frame` family over the dark COAST sheet in the grammar look.
 - `ra2_equip` (RA2.EQP, WF-RING-A, L4_VISUAL_CANDIDATE): a transverse cable tray down the centre of each of the four fit-out frame bays of
   ring A sector 2 (WORK_MEDICAL_OPS), broken round every item within 2 cm of the overhead, the hatch opening and the landing well, with
   a junction box at each run's ends (45 elements), all in the overhead band (-2.90 to -2.85 m), on sector instance (1, 2) only.
