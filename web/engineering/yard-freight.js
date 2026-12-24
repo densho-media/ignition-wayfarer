@@ -251,6 +251,27 @@ function drawTether(pen, bottom, top) {
   for (const z of [-0.6, 0.6]) pen.box('tether', [0.08, top - bottom, 0.5], [0, (top + bottom) / 2, z]);
 }
 
+const LANDING_FIELD = { x: 24, z: -58, radius: 13 };
+function drawLandingField(pen) {
+  const { x, z, radius } = LANDING_FIELD;
+  pen.drum('regolith', [x, -1, z], [x, 0.5, z], radius);
+  for (const share of [0.55, 0.96]) pen.hoop('ochre', [x, 0.55, z], [0, 1, 0], radius * share);
+  for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4, at = [x + radius * Math.cos(a), 0, z + radius * Math.sin(a)]; pen.rod('truss', at, [at[0], 1.6, at[2]], 0.09); pen.ball('lamp', 0.3, [at[0], 1.7, at[2]]); }
+  for (let k = 0; k < 4; k++) {
+    const a = (k + 0.5) * Math.PI / 2, c = Math.cos(a), s = Math.sin(a);
+    pen.rod('truss', [x + 2.2 * c, 5.4, z + 2.2 * s], [x + 4.8 * c, 0.8, z + 4.8 * s], 0.2);
+    pen.rod('truss', [x + 2.2 * c, 3, z + 2.2 * s], [x + 4.8 * c, 0.8, z + 4.8 * s], 0.13);
+    pen.drum('dark', [x + 4.8 * c, 0.5, z + 4.8 * s], [x + 4.8 * c, 0.8, z + 4.8 * s], 0.8);
+    pen.ball('tank', 1.5, [x + 1.9 * c, 4.2, z + 1.9 * s]);
+  }
+  pen.bell([x, 3.4, z], [x, 1.6, z], 1.1);
+  pen.can('hull', [x, 5.8, z], [x, 10.6, z], 2.7);
+  pen.box('window', [3, 0.7, 0.2], [x, 9, z + 2.68]);
+  pen.box('window', [0.2, 0.7, 3], [x - 2.68, 9, z]);
+  pen.rod('truss', [x, 11, z], [x, 14, z], 0.1);
+  pen.ball('lamp', 0.3, [x, 14.1, z]);
+}
+
 function surfaceScene(THREE, kit) {
   const scene = kit.named('surface', pen => {
     pen.drum('regolith', [0, -1, 0], [0, 1.1, 0], 17);
@@ -285,6 +306,7 @@ function surfaceScene(THREE, kit) {
       pen.box('panel', [9, 5, 0.2], [-50 - row * 17, 4.5, -40 + k * 13]);
       pen.rod('truss', [-50 - row * 17, 0, -40 + k * 13], [-50 - row * 17, 2, -40 + k * 13], 0.2);
     }
+    drawLandingField(pen);
     for (const at of [[10, 1.1, 6.5], [11.4, 1.1, 7.4], [24, 0, 8], [46, 0, -7]]) pen.person(at);
     for (let k = 0; k < 90; k++) {
       const a = cell(k, 3) * 2 * Math.PI, d = 45 + 260 * cell(k, 7) ** 1.6, x = 35 + d * Math.cos(a), z = d * Math.sin(a);

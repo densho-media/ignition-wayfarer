@@ -135,6 +135,7 @@ function freightProgress(at) {
 
 const HANDLING = Object.fromEntries(YARD_HANDLING_PHASES.map(({ id, from, to }) => [id, { from, to }]));
 const CARRY = { reachBy: 0.62, installFrom: 0.3 };
+const FITTED_BY = 0.97;
 
 export function yardLayout({ bounds, brow, focus, frame }) {
   const { min, max } = bounds, { extents, anchors, clearance_m: clearance } = frame;
@@ -532,13 +533,15 @@ export function createYardScene(THREE, { ship, idOf, component = 'Brow_Panel_Fix
   const magazineSeat = k => new THREE.Vector3(0.1, (k % 3 - 1) * 0.35, (k < 3 ? -1 : 1) * 0.17);
   const SETTER_TIMES = { over: 0.06, load: 0.14, inside: 0.36, placed: 0.84 };
 
+  const setterTime = (progress, row) => { const delay = row * 0.03; return clamp01((progress - delay) / (1 - delay - (rowCount - 1 - row) * 0.02)); };
+
   function placeFixtures(progress) {
     const trayWorld = new THREE.Matrix4().makeTranslation(setDown[0], setDown[1] - trayHeight / 2, setDown[2]), toTray = trayWorld.clone().invert();
     const seated = new THREE.Vector3(), beside = new THREE.Vector3(), beforeSeat = new THREE.Vector3(0.9, -0.3, 0);
     const body = new THREE.Vector3(), from = new THREE.Vector3(), to = new THREE.Vector3(), turn = new THREE.Quaternion(), world = new THREE.Matrix4();
     let placed = 0;
     setters.forEach((setter, row) => {
-      const delay = row * 0.03, k = clamp01((progress - delay) / (1 - delay - (rowCount - 1 - row) * 0.02));
+      const k = setterTime(progress, row);
       const load = smooth(part(k, SETTER_TIMES.over, SETTER_TIMES.load)), inside = part(k, SETTER_TIMES.load, SETTER_TIMES.inside), work = part(k, SETTER_TIMES.inside, SETTER_TIMES.placed) * setter.stops.length;
       const at = Math.min(setter.stops.length - 1, Math.floor(work)), step = work - at, out = part(k, SETTER_TIMES.placed, 1);
       let reach = 0;
@@ -586,8 +589,8 @@ export function createYardScene(THREE, { ship, idOf, component = 'Brow_Panel_Fix
   const worksite = frame.anchors.observation.worksite;
   const cabin = time => { const [, height] = freightAt(inLeg('surface', mix(CLIMB_FROM, 1, fromVisitTime('lift', time)))).movers.climber; return height; };
   const visit = createYardVisit(THREE, {
-    surface: { trainee: [-22, 1.1, 20], liftBase: [0, 6, 0], floor: 0, climber: time => freightAt(inLeg('surface', CLIMB_FROM * fromVisitTime('surface', time))).movers.climber },
-    lift: { window: time => [7.6, cabin(time) + 2, 3], outlook: time => { const away_m = 45 * 16 ** time; return [away_m * 0.55, 0, away_m * 0.85]; } },
+    surface: { trainee: [-22, 1.1, 20], liftBase: [0, 2.5, 0], floor: 0, climber: time => freightAt(inLeg('surface', CLIMB_FROM * fromVisitTime('surface', time))).movers.climber },
+    lift: { window: time => [7.6, cabin(time) + 2, 3], outlook: time => { const away_m = 55 * 7 ** time; return [away_m, 0, away_m * 0.22]; } },
     harbor: { transfer: box(-19, 24, -7, 13, -33, 33), dock: { position: [-15, 3.6, 26], outward: [0, 1, 0] }, outward: [0.6, 0.8, 0], volumes: [{ id: 'cranes', ...box(-6, 34, -8, 14, -36, 36) }] },
     yard: { ship: bounds, envelope: frame.extents, berth: { position: frame.anchors.docking.visitor.position.toArray(), outward: [0, 0, 1] }, outward: [0, 0, 1],
       fabrication: cells.fabrication, handling: grown(cells.joining, 0.4), inspection: cells.inspection,
@@ -671,7 +674,7 @@ export function createYardScene(THREE, { ship, idOf, component = 'Brow_Panel_Fix
     return { eye, yaw, pitch, fov, near: 0.5, far: 60000, veil: reducedMotion ? 0 : clamp01(1 - Math.min(seconds, left) / VEIL_SECONDS), held: false, shuttle: null };
   }
   // The close view rides behind the last setter on that setter's own clear path, from the worksite to the last fixture; a cut brings the visitor back.
-  const RIDE = { behind_m: 4.6, ahead_m: { wide: 1.2, narrow: 0.6 }, fov: { wide: 56, narrow: 68 }, from: 0.41, inside: 0.61, last: 0.84, cut: 0.88 }, followedSetter = setters.at(-1);
+  const RIDE = { behind_m: 4.6, ahead_m: { wide: 1.2, narrow: 0.6 }, fov: { wide: 56, narrow: 68 }, from: 0.41, turned: 0.47, inside: 0.61, last: 0.84, cut: 0.88 }, followedSetter = setters.at(-1);
   const ridePath = [worksite.position, followedSetter.enter[1], ...followedSetter.enter.slice(2), ...followedSetter.corridor.slice(1)];
   const rideAt = new THREE.CatmullRomCurve3(ridePath, false, 'centripetal'), rideLength = rideAt.getLength();
   const shareNear = point => {
@@ -679,18 +682,26 @@ export function createYardScene(THREE, { ship, idOf, component = 'Brow_Panel_Fix
     for (let k = 0; k <= 200; k++) { const d = rideAt.getPointAt(k / 200).distanceToSquared(point); if (d < least) { least = d; nearest = k / 200; } }
     return nearest;
   };
+  // The setter's way in, as shares of the ride: the camera keeps its distance behind the machine instead of running a clock of its own.
+  const wayIn = lengthsOf(followedSetter.enter).reduce((all, l) => [...all, all.at(-1) + l], [0]), wayInShares = followedSetter.enter.map((point, i) => i ? shareNear(point) : 0);
+  function setterShare(hold) {
+    const inside = part(setterTime(part(hold, CARRY.installFrom, FITTED_BY), rowCount - 1), SETTER_TIMES.load, SETTER_TIMES.inside), gone = smooth(inside) * wayIn.at(-1);
+    const next = Math.max(1, wayIn.findIndex(l => l >= gone));
+    return mix(wayInShares[next - 1], wayInShares[next], part(gone, wayIn[next - 1], wayIn[next]));
+  }
   const rideStops = [shareNear(followedSetter.corridor[0]), shareNear(followedSetter.corridor.at(-1))];
   function rideWithSetter(pose, hold, { reducedMotion, aspect = 16 / 9 }) {
     const shape = aspect < 1 ? 'narrow' : 'wide';
-    const inside = part(hold, RIDE.from, RIDE.inside), along = part(hold, RIDE.inside, RIDE.last);
+    const along = part(hold, RIDE.inside, RIDE.last);
     const behind = RIDE.behind_m / rideLength, start = Math.max(0, rideStops[0] - behind), end = rideStops[1] - behind;
-    const share = along > 0 ? mix(start, end, along) : start * smooth(inside);
+    const share = along > 0 ? mix(start, end, along) : Math.min(start, Math.max(0, setterShare(hold) - behind));
     const still = reducedMotion ? (hold > RIDE.from ? mix(start, end, 0.4) : 0) : share;
     const veil = Math.max(pose.veil, reducedMotion ? 0 : clamp01(1 - Math.abs(hold - RIDE.cut) * chapterOf.installation.hold / VEIL_SECONDS));
-    if (still <= 0 || hold >= RIDE.cut) return { ...pose, veil };
-    const eye = rideAt.getPointAt(still), target = new THREE.Vector3(), away = smooth(clamp01(still / (start || 1)));
+    if (hold <= RIDE.from || hold >= RIDE.cut) return { ...pose, veil };
+    const eye = rideAt.getPointAt(still), target = new THREE.Vector3(), away = reducedMotion ? 1 : smooth(part(hold, RIDE.from, RIDE.turned));
     for (const share of [0.7, 1, 1.3]) target.addScaledVector(rideAt.getPointAt(Math.min(1, still + behind * share)), 1 / 3);
     target.x += RIDE.ahead_m[shape];
+    target.lerp(followedSetter.group.position, 1 - along);
     const look = target.sub(eye).normalize(), yaw = Math.atan2(-look.x, -look.z), pitch = Math.asin(look.y);
     const turned = Math.atan2(Math.sin(yaw - pose.yaw), Math.cos(yaw - pose.yaw));
     return { ...pose, veil, eye: eye.toArray(), yaw: pose.yaw + turned * away, pitch: mix(pose.pitch, pitch, away), fov: mix(pose.fov, RIDE.fov[shape], away) };
@@ -726,7 +737,7 @@ export function createYardScene(THREE, { ship, idOf, component = 'Brow_Panel_Fix
     if (wantsInstall && scan.complete) {
       feeding = smooth(part(approachK, 0, 0.25));
       carry = holdK > 0 ? mix(HANDLING.lift.to, 1, part(holdK, 0, CARRY.installFrom)) : mix(HANDLING.reach.from, HANDLING.lift.to, part(approachK, 0.25, 1));
-      fitting = part(holdK, CARRY.installFrom, 0.97);
+      fitting = part(holdK, CARRY.installFrom, FITTED_BY);
     }
     pallet.position.x += feeding * feed;
     const handled = handling.seek(carry, { inspection: scan.complete ? 'pass' : 'unchecked' });
