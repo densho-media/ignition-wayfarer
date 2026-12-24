@@ -386,6 +386,9 @@ def mechanism_frames(s, closures=False):
                 if not keys:
                     raise ValueError(f"{q['name']}: no placement")
                 bind(q['name'], keys, shut, function=q['kind'], clear_radius_m=q['clear'], basis='pose_transfer closed (Blender drivers)')
+        helm_keys = [k for k in rest if rest[k][1] == 'Helm_Hatch_Leaf' and k in shut]
+        if helm_keys:
+            bind('Helm_Hatch', helm_keys, shut, function='HELM_HATCH', basis='HELM_CTRL closed (Blender driver)')
         # The primary port's hinged leaves (DOCK_ENTRY_CTRL), one at a time.
         port = human_entry.ports(s)[0]['name']; control = bpy.data.objects['DOCK_ENTRY_CTRL']
         for which in ('outer', 'inner'):

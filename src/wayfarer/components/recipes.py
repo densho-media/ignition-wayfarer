@@ -131,9 +131,13 @@ def entry_guides(c,s):
     import storeroom
     for name,pts,r in storeroom.mannequin(s)['rods']:
         line(c,name,pts,r,mat,kind='scale_reference')['role']='HUM-002 storeroom review figure, non-canon scale guide (15!A86)'
+    import helm_room
+    if 'helm_room' in s:
+        for name,pts,r in helm_room.figure(s):
+            line(c,name,pts,r,mat,kind='scale_reference')['role']='HELM-001 seated review figure, non-canon scale guide (15!A86)'
     for name,pts,r in he.induction_figures(s):
         line(c,name,pts,r,mat,kind='scale_reference')['role']='IND-001 2.5 sector review figure, non-canon scale guide (15!A86)'
-    for cam in he.cameras(s,f)+storeroom.cameras(s):
+    for cam in he.cameras(s,f)+storeroom.cameras(s)+(helm_room.cameras(s) if 'helm_room' in s else []):
         data=bpy.data.cameras.new(cam['name']);data.lens=cam['lens'];data.clip_start=cam['clip_start'];data.clip_end=600
         obj=bpy.data.objects.new(cam['name'],data);c.objects.link(obj);tag(obj,cam['name'],'first_person_camera')
         z=-Vector(cam['look']).normalized();x=Vector(cam['up']).cross(z).normalized();y=z.cross(x)

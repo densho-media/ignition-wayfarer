@@ -5,6 +5,8 @@ import bpy
 import common
 from common import material, mesh, line
 import fitout
+import lookout
+import lookout_bay
 import ring_circulation as rc
 import route_fitout
 import rotor_interface as ri
@@ -22,8 +24,10 @@ def ring(c, s, parent, j):
     fit['rail'] = rail_mat
     light_mat = material('EntryLight', (1.0, .93, .80), 12.0)
     tag = 'AB'[j-1]
-    shared = {}; first = rc.fills(s, j)[0]
-    for f in rc.fills(s, j):
+    shared = {}; first = next(f for f in rc.fills(s, j) if not lookout.here(s, j, f['fill']))
+    if lookout.here(s, j):
+        lookout_bay.build(c, s, parent)
+    for f in sorted(rc.fills(s, j), key=lambda f: lookout.here(s, j, f['fill'])):
         vs, fs, cls = rc.liner(s, j, f['fill'])
         obj = mesh(c, f"Ring_{j}_Circ_Corridor_{f['fill']}", vs, fs, mats['floor'], kind='circulation_corridor')
         for k in order[1:]:
@@ -33,11 +37,11 @@ def ring(c, s, parent, j):
         obj['compartments'] = f"{tag}C{f['fill']}a, {tag}C{f['fill']}b"; obj['suited_access'] = False
         obj['gross_m3'] = rc.cavity_m3(s, f['t1']-f['t0'])
         sec = rc.section(s); h = s['ring_circulation']['handrail_height_m']
-        ts = rc.handrail_stations(s, f)
         # the interior design language (ring_circulation.fitout), one mesh per class
         for cls, solids in rc.fitout(s, j, f['fill']).items():
             name = f"Ring_{j}_Circ_Fit_{cls.title()}_{f['fill']}"
-            if cls in shared:
+            opened = cls == 'frame' and lookout.here(s, j, f['fill'])
+            if cls in shared and not opened:
                 o = common.tag(bpy.data.objects.new(name, shared[cls]), name, 'circulation_fitout'); c.objects.link(o)
                 o.rotation_euler.x = f['tn']-first['tn']
             else:
@@ -45,10 +49,10 @@ def ring(c, s, parent, j):
                 for q in solids:
                     v, fc = ri.solid(*q); fs += [tuple(len(vs)+i for i in face) for face in fc]; vs += v
                 o = mesh(c, name, vs, fs, fit[cls], kind='circulation_fitout')
-                if not cls.startswith('sector_'):
+                if not cls.startswith('sector_') and not opened:
                     shared[cls] = o.data
             o.parent = parent; o['layer'] = 'ARCHITECTURE'; o['geometry_basis'] = 'PROTOTYPE depiction (route_fitout scheme A grammar)'
-        for side, u in rc.handrail_u(s).items():
+        for side, u, ts in rc.handrail_runs(s, f):
             rail = line(c, f"Ring_{j}_Circ_Handrail{side}_{f['fill']}", [rc.radial(u, sec['floor_r']-h, t) for t in ts], rc.HANDRAIL_RADIUS_M, rail_mat, kind='circulation_fixture')
             rail.parent = parent; rail['function'] = 'corridor handrail (spin transients, LOW_THRUST tilt)'
         # light strips on the ceiling's centreline every light_pitch_m (the cabin light class of the route, look.lights)

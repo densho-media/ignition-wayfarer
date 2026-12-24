@@ -260,7 +260,7 @@ def check(s, f, scheme=None):
 # centre, three unit axes and a size along them (a placard's text lies on the face along its third axis, upright along its second);
 # 'ring' an (a, rho) profile revolved about the line from base to tip.
 BRANCH_TEXT = {'Crew_Connector_Airlock_EVA': 'EVA AIRLOCK', 'Crew_Connector_Dock_Primary': 'D1 DOCK PRIMARY', 'Crew_Connector_Dock_Service': 'D2 SERVICE DOCK',
-               'Crew_Refuge_Port': 'STORM REFUGE', 'Crew_Store_Port': 'SP-45 STORE', 'Crew_Port_1_1': 'RING A', 'Crew_Port_2_2': 'RING B'}
+               'Crew_Refuge_Port': 'STORM REFUGE', 'Crew_Store_Port': 'SP-45 STORE', 'Crew_Helm_Port': 'HELM', 'Crew_Port_1_1': 'RING A', 'Crew_Port_2_2': 'RING B'}
 SECTOR_TEXT = {'HABITATION': 'BERTHS', 'WORK_MEDICAL_OPS': 'WORKSHOP AND MEDICAL', 'LIFE_SUPPORT_GARDEN_COMMON': 'GARDEN AND MESS'}
 
 
@@ -278,7 +278,7 @@ def trunk_windows(s):
     out += [(d-deg(h['light_size_m'][1]/2/tr)-2.0, d+deg(h['light_size_m'][1]/2/tr)+2.0) for d in h['trunk_light_deg']]
     out += [(deg(L['th']-L['phi'])-5.0, deg(L['th']+L['phi'])+5.0)]
     local = []
-    for x, th, r in he.port_rail_stations(s):
+    for _, _, x, th, r in he.port_rail_stations(s):
         g = r+h['opening_margin_m']+h['refuge_port_rail_m']+.10; d = deg(th)
         local.append((x-g, x+g, d-deg(.05/tr)-2.0, d+deg(.05/tr)+2.0))
     return out, local
@@ -311,7 +311,7 @@ def trunk_elements(s, scheme=None):
         while any(abs(xc-q) < ph+.05 for q in placed):     # two branches at one station: the next placard one step away from them
             xc += math.copysign(ph+.05, xc-x)
         placed.append(xc)
-        tag = 'Store_Port' if n == 'Crew_Store_Port' else n.split("_", 2)[-1]       # the refuge port's placard keeps its name 'Port'
+        tag = {'Crew_Store_Port': 'Store_Port', 'Crew_Helm_Port': 'Helm_Port'}[n] if n in ('Crew_Store_Port', 'Crew_Helm_Port') else n.split("_", 2)[-1]       # the refuge port's placard keeps its name 'Port'
         out.append(element(f'Trunk_Fit_Placard_{tag}', 'GREAT_UNION', f'branch placard: {BRANCH_TEXT[n].lower()}', 'ARTISTIC', 'placard', 'wbox',
                            signage=True, centre=crew_transfer_radial(xc, tr-.006, S), axes=trunk_axes(S), size=(ph, pw, .012), text=BRANCH_TEXT[n]))
     ref = he.refuge_station(s)['x']; dphi = math.degrees(.05/tr); k = 0
@@ -526,6 +526,12 @@ def corridor_elements(s, j):
                 out.append(element(f'Ring_{j}_Circ_Door_Plate_{f["fill"]}{end}_{part}', 'GREAT_UNION', f'door plate: {sector_label(s, room).lower()}', 'ARTISTIC', paint,
                                    'wbox', signage=True, centre=rc.radial(u+.012, rf-high, a),
                                    axes=((0.0, -math.sin(a), math.cos(a)), (0.0, -math.cos(a), -math.sin(a)), (1.0, 0.0, 0.0)), size=size, text=text, text_paint=ink))
+        opened = rc.bay(s, j, f['fill'])
+        for end, t, inward in (('a', opened[0], -1.0), ('b', opened[1], 1.0)) if opened else ():
+            a = t+inward*(pw/2+.15)/rf
+            out.append(element(f'Ring_{j}_Circ_Lookout_Plate_{end}', 'GREAT_UNION', 'plate: the lookout', 'ARTISTIC', 'placard', 'wbox', signage=True,
+                               centre=rc.radial(sec['clear_u'][1]-.012, rf-high, a), axes=((0.0, math.sin(a), -math.cos(a)), (0.0, -math.cos(a), -math.sin(a)), (-1.0, 0.0, 0.0)),
+                               size=(pw, ph*.5, .012), text='Lookout', text_paint='text'))
     return out
 
 
