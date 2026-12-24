@@ -182,7 +182,7 @@ func enter(i: int) -> void:
 	for l in _labels:
 		l.visible = false
 	_out_of_the_picture(host.actor)
-	for sign in get_tree().get_nodes_in_group("door_signs"):
+	for sign in get_tree().get_nodes_in_group(WfExcursion.SIGN_GROUP):
 		_out_of_the_picture(sign)
 	if host.tour != null:
 		for cp in host.tour.checkpoints:
@@ -279,6 +279,8 @@ func _ready_hero_light() -> void:
 func _light_the_hull(outside: bool) -> void:
 	camera.environment = _hero_environment if outside else null
 	_inspection_light.visible = not outside
+	for l in host.sunlight:
+		l.visible = not outside
 	for l in _hero_lights:
 		l.visible = outside
 
@@ -420,6 +422,8 @@ func picture(kind: String, size := PICTURE) -> Image:
 		shot.environment = Environment.new()
 		shot.add_child(_depth_quad(sets[set_i]["cameras"][camera_i]["range_m"]))
 	_light_the_set()
+	if sets[set_i]["frame"] == "helm":
+		host.helm_visit.draw_pictures()
 	view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	for frame in 2:
 		await RenderingServer.frame_post_draw
