@@ -1,0 +1,67 @@
+<!doctype html><meta charset="utf-8"><title>Luna Yard scene check</title><style>body{margin:0;background:#05070b}canvas{display:block}</style><canvas></canvas>
+<script type="importmap">{"imports":{"three":"/site/viewer/vendor/three/three.module.min.js","three/addons/":"/site/viewer/vendor/three/addons/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { createYardScene, SCENARIOS } from '/web/engineering/yard-scene.js';
+import { examine } from './behaviour.js';
+
+const viewer = '/site/viewer/', load = async file => (await fetch(viewer + file)).json();
+const build = await load('build.json'), { nodes } = await load(build.nodes_file), effects = new Set(Object.values((await load(build.drive_file)).nodes).flat());
+const draco = new DRACOLoader().setDecoderPath(viewer + 'vendor/three/draco/');
+const ship = (await new GLTFLoader().setDRACOLoader(draco).loadAsync(viewer + build.glb_file)).scene;
+ship.traverse(o => { if (effects.has(o.name)) o.visible = false; });
+
+const renderer = new THREE.WebGLRenderer({ canvas: document.querySelector('canvas'), antialias: true, logarithmicDepthBuffer: true, preserveDrawingBuffer: true });
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera();
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+scene.add(ship);
+const idOf = object => nodes[object.name]?.[0];
+let yard;
+function open(options = {}) {
+  const before = performance.now();
+  yard = createYardScene(THREE, { ship, idOf, ...options });
+  scene.add(yard.group);
+  renderer.toneMappingExposure = yard.look.exposure;
+  renderer.setClearColor(yard.look.background);
+  scene.environmentIntensity = yard.look.environmentIntensity;
+  window.yard = yard;
+  return performance.now() - before;
+}
+function draw(progress, { width = 1280, height = 720, trim = true, ...options } = {}) {
+  renderer.setPixelRatio(1);
+  renderer.setSize(width, height);
+  camera.aspect = width / height;
+  const state = yard.seek(progress, { aspect: camera.aspect, ...options });
+  yard.apply(camera);
+  const parts = trim ? yard.trim(camera, height) : null;
+  renderer.render(scene, camera);
+  return { state, parts, calls: renderer.info.render.calls, triangles: renderer.info.render.triangles };
+}
+function examineAll() {
+  const inMemory = () => ({ geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures });
+  camera.position.set(400, 0, 0);
+  camera.far = 5000;
+  camera.updateProjectionMatrix();
+  camera.lookAt(0, 0, 0);
+  ship.traverse(o => { o.frustumCulled = false; });
+  renderer.render(scene, camera);
+  const before = inMemory(), followed = [], own = new Map();
+  ship.traverse(o => { if (o.isMesh) own.set(o, o.material); });
+  ship.traverse(o => { if (idOf(o) === 'Brow_Panel_Fixtures_02') o.traverse(m => { if (m.isMesh) followed.push(m); }); });
+  open();
+  const result = examine(THREE, yard, { ship, scenarios: Object.keys(SCENARIOS), materialsBefore: new Map(followed.map(m => [m, own.get(m)])) });
+  for (let i = 0; i <= 12; i++) draw(i / 12);
+  const { group } = yard;
+  yard.dispose();
+  renderer.render(scene, camera);
+  const after = inMemory();
+  const disposal = { shipVisible: ship.visible, materials: [...own].every(([o, m]) => o.material === m && o.layers.mask === 1), detached: !group.parent,
+    geometriesLeft: after.geometries - before.geometries, texturesLeft: after.textures - before.textures };
+  return { ...result, disposal };
+}
+Object.assign(window, { examineAll, THREE, scene, ship, idOf, camera, renderer, open, draw, ready: true });
+</script>
