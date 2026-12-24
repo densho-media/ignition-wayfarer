@@ -912,8 +912,10 @@ def run_touch_walk(url, play_release, binary, sandbox, out, record_check, metric
         page.frames(2)
         page.screenshot(out / 'touch_walk_1_station.png')
         page.send('Emulation.setDeviceMetricsOverride', {**LANDSCAPE, 'deviceScaleFactor': FRAME_BOUND_PHONE_RATIO})
-        record_check('touch walk: weightless line: 1-D stick, look, View and Map', s['move'] == '1d' and s['look']
-                     and button(s, 'exc.view') and button(s, 'exc.map'), buttons=[b[0] for b in s['buttons']])
+        ready = until(lambda s: s['move'] == '1d' and s['look'] and button(s, 'exc.view') and button(s, 'exc.map'), 30)
+        s = ready or state() or s
+        record_check('touch walk: weightless line: 1-D stick, look, View and Map', ready,
+                     move=s.get('move'), look=s.get('look'), buttons=[b[0] for b in s.get('buttons', [])])
         s0 = scene(s).get('s', 0.0)
         touch('touchStart', 1, (110, 300))
         page.frames(2)
