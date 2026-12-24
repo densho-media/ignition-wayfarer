@@ -18,6 +18,7 @@ const ASPECTS = { portrait: 390 / 844, narrow: 320 / 700, tablet: 3 / 4, landsca
 const INSETS = { portrait: { top: 0.1, right: 0.05, bottom: 0.3, left: 0.05 }, landscape: { top: 0.08, right: 0.05, bottom: 0.24, left: 0.05 } };
 const TALL_CAPTION = { top: 0.06, right: 0.05, bottom: 0.45, left: 0.05 };
 const insetsAt = aspect => aspect === ASPECTS.tallCaption ? TALL_CAPTION : aspect < 1 ? INSETS.portrait : INSETS.landscape;
+const TRACE_STAGES = ['surface', 'lift', 'freight', 'harbor', 'yard', 'qa', 'install', 'proving', 'service'];
 const ROUTE_STEPS = 4000, RETURN_STEPS = 1000, EPS = 1e-6;
 const corners = b => [0, 1, 2, 3, 4, 5, 6, 7].map(i => [i & 1 ? b.max[0] : b.min[0], i & 2 ? b.max[1] : b.min[1], i & 4 ? b.max[2] : b.min[2]]);
 const distance = (a, b) => Math.hypot(...a.map((v, i) => v - b[i]));
@@ -99,12 +100,14 @@ for (const [sample, places] of Object.entries(SAMPLES)) {
       assert.ok(distance(end.shuttle.position, places.harbor.dock.position) < 1e-6);
     }
   }
+  const order = visit.stops.map(s => TRACE_STAGES.indexOf(s.stage));
+  assert.ok(order.every((v, i) => v >= 0 && (!i || v >= order[i - 1])), `the trace stages step back along the route: ${visit.stops.map(s => s.stage)}`);
   let p = -1; const walked = [];
   for (const s of visit.stops) { p = visit.next(p); walked.push(visit.seek(p).stop); assert.equal(p, s.at); }
   assert.deepEqual(walked, visit.stops.map(s => s.id));
   for (const s of [...visit.stops].reverse().slice(1)) { p = visit.previous(p); assert.equal(p, s.at); }
   assert.equal(visit.previous(p), visit.stops[0].at);
-  for (const s of visit.stops) assert.ok(s.caption.text.length <= 230 && ['surface', 'lift', 'freight', 'harbor', 'yard', 'qa', 'install', 'service'].includes(s.stage) && s.caption.basis, `${s.id}: the caption is long or has no basis`);
+  for (const s of visit.stops) assert.ok(s.caption.text.length <= 230 && s.caption.basis, `${s.id}: the caption is long or has no basis`);
   visit.dispose();
   assert.equal(live.size, 0, 'the shuttle leaves GPU resources behind');
 }
