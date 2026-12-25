@@ -113,7 +113,7 @@ worked alone with the engineer on the headset. Use and Ops do everything; the ca
 | Lesson | What the visitor does | What it runs on |
 | --- | --- | --- |
 | weight (`weight_lesson.gd`) | has a ball dropped from 1.45 m: it lands 31 cm beside the mark; walks with and against the spin; climbs past the yellow rings at 21, 14 and 7 m | `WfSpinFall`, exact free flight without air drag; the measured support load of the visitor's own body |
-| air and heat (`life_lesson.gd`) | stops and restarts the CO₂ unit and the cabin cooling, then follows the heat to the ring's outside | a training copy of `WfRingServices` for six people, time-lapsed; the ring's real services keep running |
+| air and heat (`life_lesson.gd`) | stops and restarts the CO₂ unit and the cabin cooling, then follows the heat outside, where the surfaces that give it off are coloured by temperature (`heat_view.gd`: ring rims and bow faces, radiator sheets, long blades; no light an eye would see) | a training copy of `WfRingServices` for six people, time-lapsed; the ring's real services keep running |
 
 - **Places** come from `src/wayfarer/habitat_mentor.py` (`wf_habitat_mentor.json` in the package): the standing places and levers are placed
   against the fit-out's own records, PROTOTYPE.

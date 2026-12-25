@@ -33,8 +33,6 @@ static func start_variant() -> String:
 		return ""
 	var h = JavaScriptBridge.eval("location.hash", true)
 	var s := String(h).to_lower() if h != null else ""
-	if s.contains("training"):                   # #helm-training: the Mars training flight
-		return "training"
 	if s.contains("tour"):                       # #interior-tour: the Habitat Tour; #exterior-tour: the flight round the ship
 		return "tour"
 	if s.contains("shift"):                      # #interior-shift: a worker's shift from ring A into the trunk (WF-6)

@@ -1,6 +1,6 @@
 {
  "contract": "WF_WOS_THUMBS",
- "git_revision": "b878d8f",
+ "git_revision": "3864c67",
  "thumbs": {
   "ship-side": {
    "class": "MODEL",
@@ -12,7 +12,7 @@
    ],
    "files": {
     "ship-side-960.webp": {
-     "bytes": 24328,
+     "bytes": 24388,
      "quality": 60,
      "size": [
       960,
@@ -20,7 +20,7 @@
      ]
     },
     "ship-side-1920.webp": {
-     "bytes": 60096,
+     "bytes": 59988,
      "quality": 48,
      "size": [
       1920,
@@ -28,7 +28,7 @@
      ]
     }
    },
-   "revision": "c71c61a",
+   "revision": "3864c67",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -41,8 +41,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_ship_detail_2026_12_24",
-     "digest": "385a07d288e9"
+     "baseline": "baseline_open_corridors_2026_12_25",
+     "digest": "4e0d2f106ca6"
     }
    }
   },
@@ -64,7 +64,7 @@
      ]
     },
     "ship-3d-960.webp": {
-     "bytes": 27780,
+     "bytes": 27726,
      "quality": 60,
      "size": [
       960,
@@ -72,7 +72,7 @@
      ]
     }
    },
-   "revision": "c71c61a",
+   "revision": "3864c67",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -85,8 +85,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_ship_detail_2026_12_24",
-     "digest": "385a07d288e9"
+     "baseline": "baseline_open_corridors_2026_12_25",
+     "digest": "4e0d2f106ca6"
     }
    }
   },
@@ -100,7 +100,7 @@
    ],
    "files": {
     "interior-480.webp": {
-     "bytes": 12540,
+     "bytes": 12772,
      "quality": 78,
      "size": [
       480,
@@ -108,7 +108,7 @@
      ]
     },
     "interior-960.webp": {
-     "bytes": 33112,
+     "bytes": 33444,
      "quality": 78,
      "size": [
       960,
@@ -116,7 +116,7 @@
      ]
     }
    },
-   "revision": "c71c61a",
+   "revision": "3864c67",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -129,8 +129,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_ship_detail_2026_12_24",
-     "digest": "385a07d288e9"
+     "baseline": "baseline_open_corridors_2026_12_25",
+     "digest": "4e0d2f106ca6"
     }
    }
   },
@@ -144,7 +144,7 @@
    ],
    "files": {
     "exterior-480.webp": {
-     "bytes": 12758,
+     "bytes": 12766,
      "quality": 78,
      "size": [
       480,
@@ -152,7 +152,7 @@
      ]
     },
     "exterior-960.webp": {
-     "bytes": 37078,
+     "bytes": 37094,
      "quality": 78,
      "size": [
       960,
@@ -160,7 +160,7 @@
      ]
     }
    },
-   "revision": "c71c61a",
+   "revision": "3864c67",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -173,8 +173,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_ship_detail_2026_12_24",
-     "digest": "385a07d288e9"
+     "baseline": "baseline_open_corridors_2026_12_25",
+     "digest": "4e0d2f106ca6"
     }
    }
   },
@@ -244,7 +244,7 @@
    ],
    "files": {
     "sim-build-480.webp": {
-     "bytes": 9500,
+     "bytes": 9052,
      "quality": 78,
      "size": [
       480,
@@ -252,7 +252,7 @@
      ]
     },
     "sim-build-960.webp": {
-     "bytes": 20852,
+     "bytes": 19742,
      "quality": 78,
      "size": [
       960,
@@ -260,7 +260,7 @@
      ]
     }
    },
-   "revision": "c71c61a",
+   "revision": "3864c67",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -273,8 +273,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_ship_detail_2026_12_24",
-     "digest": "385a07d288e9"
+     "baseline": "baseline_open_corridors_2026_12_25",
+     "digest": "4e0d2f106ca6"
     }
    }
   },
@@ -284,11 +284,11 @@
    "method": "Chrome: engineering/compare/#P08, the stage",
    "source_size": [
     1078,
-    612
+    552
    ],
    "files": {
     "sim-compare-480.webp": {
-     "bytes": 6588,
+     "bytes": 7380,
      "quality": 78,
      "size": [
       480,
@@ -296,7 +296,7 @@
      ]
     },
     "sim-compare-960.webp": {
-     "bytes": 16772,
+     "bytes": 17432,
      "quality": 78,
      "size": [
       960,
@@ -304,7 +304,7 @@
      ]
     }
    },
-   "revision": "c71c61a",
+   "revision": "3864c67",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -317,8 +317,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_ship_detail_2026_12_24",
-     "digest": "385a07d288e9"
+     "baseline": "baseline_open_corridors_2026_12_25",
+     "digest": "4e0d2f106ca6"
     }
    }
   },
@@ -340,7 +340,7 @@
      ]
     },
     "sim-lab-960.webp": {
-     "bytes": 34898,
+     "bytes": 34916,
      "quality": 78,
      "size": [
       960,
@@ -348,7 +348,7 @@
      ]
     }
    },
-   "revision": "b878d8f",
+   "revision": "3864c67",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -361,8 +361,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_ship_detail_2026_12_24",
-     "digest": "385a07d288e9"
+     "baseline": "baseline_open_corridors_2026_12_25",
+     "digest": "4e0d2f106ca6"
     }
    }
   },
@@ -376,7 +376,7 @@
    ],
    "files": {
     "engineering-480.webp": {
-     "bytes": 6878,
+     "bytes": 6888,
      "quality": 78,
      "size": [
       480,
@@ -384,7 +384,7 @@
      ]
     },
     "engineering-960.webp": {
-     "bytes": 22572,
+     "bytes": 22648,
      "quality": 78,
      "size": [
       960,
@@ -392,7 +392,7 @@
      ]
     }
    },
-   "revision": "c71c61a",
+   "revision": "3864c67",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -405,8 +405,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_ship_detail_2026_12_24",
-     "digest": "385a07d288e9"
+     "baseline": "baseline_open_corridors_2026_12_25",
+     "digest": "4e0d2f106ca6"
     }
    }
   },
@@ -696,7 +696,7 @@
    ],
    "files": {
     "aboard-inside-360.webp": {
-     "bytes": 6046,
+     "bytes": 6148,
      "quality": 78,
      "size": [
       360,
@@ -704,7 +704,7 @@
      ]
     },
     "aboard-inside-600.webp": {
-     "bytes": 9558,
+     "bytes": 9544,
      "quality": 72,
      "size": [
       600,
@@ -712,7 +712,7 @@
      ]
     }
    },
-   "revision": "d2c0699",
+   "revision": "3864c67",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -725,8 +725,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_ship_detail_2026_12_24",
-     "digest": "385a07d288e9"
+     "baseline": "baseline_open_corridors_2026_12_25",
+     "digest": "4e0d2f106ca6"
     }
    },
    "figure": "e8f5ff75da42"
@@ -741,7 +741,7 @@
    ],
    "files": {
     "aboard-outside-360.webp": {
-     "bytes": 9146,
+     "bytes": 9166,
      "quality": 78,
      "size": [
       360,
@@ -749,7 +749,7 @@
      ]
     },
     "aboard-outside-600.webp": {
-     "bytes": 9984,
+     "bytes": 9994,
      "quality": 36,
      "size": [
       600,
@@ -757,7 +757,7 @@
      ]
     }
    },
-   "revision": "d2c0699",
+   "revision": "3864c67",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -770,8 +770,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_ship_detail_2026_12_24",
-     "digest": "385a07d288e9"
+     "baseline": "baseline_open_corridors_2026_12_25",
+     "digest": "4e0d2f106ca6"
     }
    },
    "figure": "e8f5ff75da42"
@@ -786,7 +786,7 @@
    ],
    "files": {
     "first-look-480.webp": {
-     "bytes": 9896,
+     "bytes": 9918,
      "quality": 78,
      "size": [
       480,
@@ -794,7 +794,7 @@
      ]
     },
     "first-look-960.webp": {
-     "bytes": 30232,
+     "bytes": 30244,
      "quality": 78,
      "size": [
       960,
@@ -802,7 +802,7 @@
      ]
     }
    },
-   "revision": "c71c61a",
+   "revision": "3864c67",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -815,8 +815,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_ship_detail_2026_12_24",
-     "digest": "385a07d288e9"
+     "baseline": "baseline_open_corridors_2026_12_25",
+     "digest": "4e0d2f106ca6"
     }
    }
   },
@@ -830,7 +830,7 @@
    ],
    "files": {
     "engines-480.webp": {
-     "bytes": 19656,
+     "bytes": 19632,
      "quality": 78,
      "size": [
       480,
@@ -838,7 +838,7 @@
      ]
     },
     "engines-960.webp": {
-     "bytes": 54216,
+     "bytes": 54156,
      "quality": 72,
      "size": [
       960,
@@ -846,7 +846,7 @@
      ]
     }
    },
-   "revision": "b878d8f",
+   "revision": "3864c67",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -859,8 +859,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_ship_detail_2026_12_24",
-     "digest": "385a07d288e9"
+     "baseline": "baseline_open_corridors_2026_12_25",
+     "digest": "4e0d2f106ca6"
     }
    }
   },
@@ -874,7 +874,7 @@
    ],
    "files": {
     "radiators-480.webp": {
-     "bytes": 23322,
+     "bytes": 23482,
      "quality": 78,
      "size": [
       480,
@@ -882,7 +882,7 @@
      ]
     },
     "radiators-960.webp": {
-     "bytes": 56356,
+     "bytes": 56274,
      "quality": 60,
      "size": [
       960,
@@ -890,7 +890,7 @@
      ]
     }
    },
-   "revision": "b878d8f",
+   "revision": "3864c67",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -903,8 +903,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_ship_detail_2026_12_24",
-     "digest": "385a07d288e9"
+     "baseline": "baseline_open_corridors_2026_12_25",
+     "digest": "4e0d2f106ca6"
     }
    }
   },
@@ -918,7 +918,7 @@
    ],
    "files": {
     "luna-yard-480.webp": {
-     "bytes": 9560,
+     "bytes": 9568,
      "quality": 42,
      "size": [
       480,
@@ -926,7 +926,7 @@
      ]
     },
     "luna-yard-960.webp": {
-     "bytes": 41796,
+     "bytes": 41862,
      "quality": 78,
      "size": [
       960,
@@ -934,7 +934,7 @@
      ]
     }
    },
-   "revision": "b878d8f",
+   "revision": "3864c67",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -947,8 +947,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_ship_detail_2026_12_24",
-     "digest": "385a07d288e9"
+     "baseline": "baseline_open_corridors_2026_12_25",
+     "digest": "4e0d2f106ca6"
     }
    }
   },
@@ -962,7 +962,7 @@
    ],
    "files": {
     "fly-ship-480.webp": {
-     "bytes": 9110,
+     "bytes": 8932,
      "quality": 72,
      "size": [
       480,
@@ -970,7 +970,7 @@
      ]
     },
     "fly-ship-960.webp": {
-     "bytes": 21572,
+     "bytes": 21304,
      "quality": 78,
      "size": [
       960,
@@ -978,7 +978,7 @@
      ]
     }
    },
-   "revision": "b878d8f",
+   "revision": "3864c67",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -991,8 +991,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_ship_detail_2026_12_24",
-     "digest": "385a07d288e9"
+     "baseline": "baseline_open_corridors_2026_12_25",
+     "digest": "4e0d2f106ca6"
     }
    }
   },
@@ -1022,7 +1022,7 @@
      ]
     }
    },
-   "revision": "b878d8f",
+   "revision": "3864c67",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -1035,8 +1035,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_ship_detail_2026_12_24",
-     "digest": "385a07d288e9"
+     "baseline": "baseline_open_corridors_2026_12_25",
+     "digest": "4e0d2f106ca6"
     }
    }
   }

@@ -27,6 +27,8 @@ const TAP_SLOP := 14.0         # a button press slid farther than this off the b
 const HELP := {"demo.autoplay": "Let the chapter's body actions run by themselves (a review aid).",
 	"ui.confirm": "The next chapter (Skip before its goal is reached).", "demo.pause": "Pause or resume the guided camera or chapter."}
 const MOUSE_AFTER_TOUCH_MS := 700   # a real mouse click this soon after a touch at the same place is the browser's echo of it
+const PAGE_FOOT_PX := 48.0     # the page's Exit link and the Controls button in the lower left corner, except on a touch-first device
+const SCENE_SETTLED_FRAMES := 3
 const PAGE_ROW := Vector2(232.0, 58.0)    # the web page's Exit and Full screen buttons over the canvas (shell.html, top left)
 const NARROW_PX := 640.0
 const DESKTOP_DESIGN_CSS_PX := Vector2(1280.0, 800.0)
@@ -43,6 +45,7 @@ var emulated := ""             # classification of the finger Godot emulates the
 var last_touch_ms := -100000
 var last_touch_at := Vector2.INF
 var state := {}                # the provider's answer this frame
+var scene_frames := 0          # since the scene first answered: its texts stand once it has settled
 var shown := false
 var mode := ""                 # "" | welcome | help (modal panels)
 var was_paused := false
@@ -183,7 +186,7 @@ func is_modal() -> bool:
 func visible_controls() -> bool:
 	if I.touch_controls == "off" or is_modal() or I.overlay.is_modal():
 		return false
-	return I.touch_controls == "on" or I.device == "touch"
+	return I.touch_controls == "on" or I.uses_touch_labels()
 
 # ---- input -------------------------------------------------------------------------------------------------------------------------
 
@@ -253,6 +256,7 @@ func _down(index: int, p: Vector2) -> void:
 		"button":
 			var b := _button_at(p)
 			c["button"] = b
+			c["reach"] = _rect(b).grow(TAP_SLOP)      # a changed label makes the row anew and frees this button under the finger
 			_press_look(b, true)
 			if b.role == "hold":
 				I.set_virtual(str(b.id), 1.0)         # held like its key until this finger lifts
@@ -298,7 +302,7 @@ func _drag(index: int, p: Vector2, rel: Vector2) -> void:
 			I.add_look(rel / maxf(ref, 1.0) * LOOK_RAD * I.touch_look)
 		"button":
 			var b: Dictionary = c.button
-			if not c.get("fired", false) and not _rect(b).grow(TAP_SLOP).has_point(p):
+			if not c.get("fired", false) and not (c.reach as Rect2).has_point(p):
 				_press_look(b, false)
 				c["kind"] = "none"                    # slid off a navigation button: cancelled
 
@@ -318,7 +322,7 @@ func _up(index: int, p: Vector2, canceled: bool) -> void:
 			_press_look(b, false)
 			if b.role == "hold":
 				I.set_virtual(str(b.id), 0.0)
-			if not canceled and not c.get("fired", false) and _rect(b).grow(TAP_SLOP).has_point(p):
+			if not canceled and not c.get("fired", false) and (c.reach as Rect2).has_point(p):
 				_fire(b)
 	log.append(["up", c.kind, canceled])
 
@@ -405,7 +409,7 @@ func _apply_stick() -> void:
 
 func _fixed_base() -> Vector2:
 	var vs := _size()
-	return Vector2(safe[0] + EDGE + STICK_R * 1.4, vs.y - safe[3] - EDGE - STICK_R * 1.4)
+	return Vector2(safe[0] + EDGE + STICK_R * 1.4, vs.y - safe[3] - EDGE - STICK_R * 1.4 - (0.0 if primary else PAGE_FOOT_PX))
 
 func _clamp_base(p: Vector2) -> Vector2:
 	var vs := _size()
@@ -466,10 +470,13 @@ func occupied() -> Array:
 		for b in buttons:
 			if (b.node as Control).is_visible_in_tree():
 				out.append(_rect(b))
-	for n in state.get("panels", []):
-		if n is Control and (n as Control).is_visible_in_tree():
-			out.append((n as Control).get_global_rect())
+	for panel in _scene_panels():
+		if panel.is_visible_in_tree():
+			out.append(panel.get_global_rect())
 	return out
+
+func _scene_panels() -> Array:
+	return state.get("panels", []).filter(func(p): return is_instance_valid(p) and p is Control)
 
 func _rect(b: Dictionary) -> Rect2:
 	return (b.node as Control).get_global_rect()
@@ -484,10 +491,9 @@ func _gui_at(p: Vector2) -> bool:
 
 func _controls_of_scene_panels() -> Array:
 	var out := []
-	for panel in state.get("panels", []):
-		if is_instance_valid(panel) and panel is Control:
-			out.append(panel)
-			out += _controls(panel)
+	for panel in _scene_panels():
+		out.append(panel)
+		out += _controls(panel)
 	return out
 
 func _controls(n: Node) -> Array:
@@ -527,6 +533,7 @@ func _process(dt: float) -> void:
 	_settle(dt)
 	var p = I.touch_provider
 	state = p.call() if p is Callable and p.is_valid() else {}
+	scene_frames = 0 if state.is_empty() else scene_frames + 1
 	if state.is_empty() and stick_touch >= 0:
 		_stick_release()
 	if str(state.get("move", "")) == "" and stick_touch >= 0:
@@ -537,7 +544,7 @@ func _process(dt: float) -> void:
 		_apply_rstick()
 	if mode != "":
 		_layout_panel()                              # flow rows settle a frame after the width; a rotation re-fits the panel
-	if welcome_due() and not state.is_empty():
+	if welcome_due() and scene_frames > SCENE_SETTLED_FRAMES:
 		open_welcome()                               # once the scene's controls exist, before the visitor needs them
 	_refresh(false)
 	if probe:
@@ -547,7 +554,7 @@ func _process(dt: float) -> void:
 			_publish()
 
 func _refresh(force: bool) -> void:
-	var want := visible_controls()
+	var want := visible_controls() and not state.is_empty() and not welcome_due()
 	var sig := "%s|%s|%s|%s|%s|%s|%s" % [want, state.get("actions", []), state.get("utility", []), _size(), safe, right_look,
 		state.has("menu")]
 	if sig == signature and not force:

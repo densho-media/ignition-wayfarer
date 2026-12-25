@@ -31,6 +31,17 @@ const COURSE_STEP_DEG := 5.0
 const OPENING_SEARCH_DAYS := 800
 const OPENING_STEP_DAYS := 2.0
 const DAY_S := 86400.0
+const SWEEP_SHOWN_DEG_S := 18.0           # nothing large turns faster than this on the screen: one orbit takes at least 20 s there
+const SWEEP_MATTERS_FROM_RAD := 0.03
+const IGNITION_WARP := 60.0
+const IGNITION_SHOWN_S := 5.0
+const APPROACH_SEEN_FROM_RAD := 0.002
+const APPROACH_SHARE_PER_S := 1.0 / 3.0
+const APPROACH_SLOWEST_WARP := 600.0
+const WAIT_SHOWN_S := 8.0
+const WAIT_SLOWEST_WARP := 1000.0
+const STANDING := ["MOORED", "PORT"]
+const SCENES := ["TURN", "BURN", "FLIP", "BRAKE"]
 const UNDER_WAY := ["CLEAR", "TURN", "BURN", "COAST", "FLIP", "BRAKE"]
 const STATE_FIELDS := ["t", "prev_t", "met", "throttle", "last_thrust", "cruise_m_s", "leg_s", "t_arrive", "turn_t0", "turn_t1", "clear_since", "tug_x", "tug_y", "tug_z"]
 const VECTOR_FIELDS := ["s", "prev_s", "last_dir", "dir_before", "turn_from", "turn_to", "arrive_at", "arrive_along", "arrival_s"]
@@ -63,6 +74,14 @@ var last_port := {}                      # save() of the last time in port, for 
 var why_waiting := ""
 var hit := ""
 var warp_ended := false
+var scene_hurried := false               # the visitor asked for more speed while the clock ran slower to show a turn, a burn or an arrival
+var wait_until_t := 0.0                  # the clock runs fast to this moment, when the way to a destination opens
+var _wait_warp := 1.0
+var _scene_entered := false
+var _neighbour := ""                     # the body that looks largest from the ship
+var _radii_m := {}
+var _sweep_limit := INF
+var _sweep_known_for := []
 var _sources: Array = []                 # [[id, gm], ...] beside the Sun
 var _active: Array = []
 var _starts := {}                        # source id -> its state at the start of the step
@@ -128,6 +147,7 @@ func reset() -> void:
 	arrival_s = PackedFloat64Array()
 	target = ""
 	paused = false
+	wait_until_t = 0.0
 	_moor()
 	last_port = {}
 
@@ -239,6 +259,8 @@ func target_speed_m_s() -> float:
 func _survey() -> void:
 	_starts.clear()
 	_active.clear()
+	_neighbour = ""
+	var largest := 0.0
 	var x := s[0]
 	var y := s[1]
 	var z := s[2]
@@ -253,6 +275,9 @@ func _survey() -> void:
 		var d := _length3(there[0] - x, there[1] - y, there[2] - z)
 		_starts[id] = there
 		_nearest_m = minf(_nearest_m, d)
+		if _radius_m(id) > largest * d:
+			largest = _radius_m(id) / d
+			_neighbour = id
 		if float(source[1]) / (d * d) > FAINTEST_PULL_M_S2:
 			_active.append(source)
 
@@ -370,8 +395,10 @@ func _look_for_impact() -> void:
 			return
 
 func _radius_m(id: String) -> float:
-	var shown := body_shown(id)
-	return WfCelestialLooks.radius(shown, tracks.catalogue.bodies[shown])["radius_m"]
+	if not _radii_m.has(id):
+		var shown := body_shown(id)
+		_radii_m[id] = float(WfCelestialLooks.radius(shown, tracks.catalogue.bodies[shown])["radius_m"])
+	return _radii_m[id]
 
 static func _closest_on_line(a: PackedFloat64Array, b: PackedFloat64Array) -> float:
 	var d := WfCelestialStates.between(a, b)
@@ -420,6 +447,8 @@ func _tow() -> void:
 func _enter(next: String) -> void:
 	phase = next
 	clear_since = t
+	scene_hurried = false
+	_scene_entered = next in SCENES
 	log.append([t, "phase", next])
 	log = log.slice(-200)
 
@@ -687,7 +716,8 @@ func estimate(id: String) -> Dictionary:
 	if t + float(leg["time_s"]) > end_t:
 		return {"ok": false, "why": "It would arrive after %s, where the catalogue ends." % sc["end"]["date"]}
 	if _sun_in_the_way(s, destination_place(id, minf(t + float(leg["time_s"]), end_t))):
-		return {"ok": false, "why": "The Sun is in the way. " + _opening(id, float(leg["time_s"]))}
+		var days := _opening_days(id, float(leg["time_s"]))
+		return {"ok": false, "opens_in_days": days, "why": "The Sun is in the way. " + ("The way opens in %d days." % days if days > 0 else "Choose another place first.")}
 	return out
 
 ## The fastest cruise that still leaves the propellant to come home, or on the way home, to stop.
@@ -711,17 +741,17 @@ func _sun_in_the_way(from: PackedFloat64Array, to: PackedFloat64Array) -> bool:
 	var ends := minf(_length3(from[0], from[1], from[2]), _length3(to[0], to[1], to[2]))
 	return _closest_on_line(from.slice(0, 3), to.slice(0, 3)) < minf(float(guidance["sun_clearance_au"]) * float(sc["constants"]["au_m"]), 0.99 * ends)
 
-func _opening(id: String, time_s: float) -> String:
+func _opening_days(id: String, time_s: float) -> int:
 	var here := destinations[port] as Dictionary if port != "" else {}
 	if here.is_empty() or here["kind"] == "POINT":
-		return "Choose another place first."
+		return 0
 	var days := OPENING_STEP_DAYS
 	while days < OPENING_SEARCH_DAYS:
 		var leaves := t + days * DAY_S
 		if leaves + time_s < end_t and not _sun_in_the_way(body_place(here["body"], leaves), destination_place(id, leaves + time_s)):
-			return "The way opens in %d days." % int(days)
+			return int(days)
 		days += OPENING_STEP_DAYS
-	return "Choose another place first."
+	return 0
 
 func _go(id: String) -> String:
 	if not destinations.has(id):
@@ -756,9 +786,12 @@ static func days_text(days: float) -> String:
 
 func command_helm(what: String, value = null) -> String:
 	var line := ""
+	wait_until_t = 0.0
 	match what:
 		"warp":
 			return _set_warp(int(value))
+		"wait":
+			return _wait_days(int(value))
 		"pause":
 			paused = not paused
 			return "Paused." if paused else "Time runs again."
@@ -779,6 +812,8 @@ func command_helm(what: String, value = null) -> String:
 func _take_the_controls(what: String, value: float) -> String:
 	if phase == "LOST":
 		return "The ship is lost."
+	if phase == "MOORED" and target == "":
+		return "Choose where to go first. Then the tugs take the ship out and the engine may light."
 	if phase in ["MOORED", "TOW"]:
 		return "The tugs have the ship. You can steer once it drifts clear of the Yard."
 	_cut_step_for_command()
@@ -844,10 +879,20 @@ func _cut_step_for_command() -> void:
 		prev_t = met
 		prev_s = yard_state(met) + PackedFloat64Array([s[6], s[7], tau_now])
 	else:
-		_starts.clear()
+		_survey_step_start()
 		_evaluate_gravity(prev_t, prev_s[0], prev_s[1], prev_s[2])
 		s = _integrate(prev_t, prev_s, t_command - prev_t, last_dir, last_thrust)
 	t = t_command
+
+func _survey_step_start() -> void:
+	var step_end_t := t
+	var step_end_s := s
+	t = prev_t
+	s = prev_s
+	_survey()
+	t = step_end_t
+	s = step_end_s
+	_starts.clear()
 
 func warps() -> Array:
 	return VOYAGE_WARPS
@@ -856,12 +901,22 @@ func tick(dt: float) -> void:
 	if not ok or paused:
 		return
 	var want := minf(met + dt * warp(), end_t)
+	if waiting():
+		want = minf(want, wait_until_t)
 	var steps := 0
 	var began := Time.get_ticks_usec()
 	warp_ended = false
 	while t < want and not warp_ended and Time.get_ticks_usec() - began < TICK_BUDGET_US:
+		_scene_entered = false
 		step()
 		steps += 1
+		if _scene_entered:
+			var before := met
+			met = minf(prev_t + 0.5 * COMMAND_GRID_S, t)
+			if shows_a_scene():
+				want = met
+			else:
+				met = before
 	if steps > 0:
 		var each := (Time.get_ticks_usec() - began) / float(steps)
 		step_us = lerpf(step_us, each, 0.1) if step_us > 0.0 else each
@@ -873,6 +928,85 @@ func tick(dt: float) -> void:
 		met = t
 	else:
 		met = want
+	if wait_until_t > 0.0 and met >= wait_until_t:
+		wait_until_t = 0.0
+		warp_i = 0
+
+func warp() -> float:
+	return _wait_warp if waiting() else minf(warps()[warp_i], pace_limit())
+
+func waiting() -> bool:
+	return wait_until_t > met
+
+func _wait_days(days: int) -> String:
+	if days <= 0 or not phase in STANDING:
+		return ""
+	paused = false
+	wait_until_t = met + days * DAY_S
+	_wait_warp = maxf(WAIT_SLOWEST_WARP, days * DAY_S / WAIT_SHOWN_S)
+	return "Waiting %d days for the way to open." % days
+
+func _set_warp(i: int) -> String:
+	if i > warp_i and shows_a_scene():
+		scene_hurried = true
+	var fastest := warps().size() - 1
+	while phase in STANDING and fastest > 0 and warps()[fastest - 1] >= _sweep_pace():
+		fastest -= 1
+	var line := super(mini(i, fastest))
+	return line if i <= fastest else line + ". One turn round %s takes %d s; time runs no faster here." % [_neighbour_name(), roundi(360.0 / SWEEP_SHOWN_DEG_S)]
+
+## Whether the clock runs slower than asked so that a turn, the start of a burn or the arrival can be seen.
+func shows_a_scene() -> bool:
+	return phase in SCENES and not scene_hurried and _scene_pace() < warps()[warp_i]
+
+## The most warp at which the picture can still be followed. It moves the clock only: the steps of the flight are the same at any pace.
+func pace_limit() -> float:
+	return _sweep_pace() if scene_hurried else minf(_sweep_pace(), _scene_pace())
+
+func _scene_pace() -> float:
+	if met >= turn_t0 and met < turn_t1:
+		return SWEEP_SHOWN_DEG_S / float(guidance["turn_rate_deg_s"])
+	if phase in ["BURN", "BRAKE"] and met - clear_since < IGNITION_WARP * IGNITION_SHOWN_S:
+		return IGNITION_WARP
+	if phase == "BRAKE" and target_seen_rad() > APPROACH_SEEN_FROM_RAD:
+		return maxf(APPROACH_SLOWEST_WARP, (t_arrive - met) * APPROACH_SHARE_PER_S)
+	return INF
+
+func target_seen_rad() -> float:
+	var d: Dictionary = destinations.get(target, {"kind": "POINT"})
+	if d["kind"] == "POINT":
+		return 0.0
+	var there := body_place(d["body"], t)
+	return _radius_m(d["body"]) / _length3(there[0] - s[0], there[1] - s[1], there[2] - s[2])
+
+func _neighbour_id() -> String:
+	return "MOON" if phase == "MOORED" else _neighbour if _neighbour != "" else str(destinations[port].get("body", "")) if port != "" else ""
+
+func _neighbour_name() -> String:
+	var id := body_shown(_neighbour_id())
+	return ("the %s" if id == "MOON" else "%s") % tracks.catalogue.bodies[id]["name"]
+
+func _sweep_pace() -> float:
+	var id := _neighbour_id()
+	if _sweep_known_for != [t, id]:
+		_sweep_known_for = [t, id]
+		_sweep_limit = _sweep_limit_beside(id) if id != "" else INF
+	return _sweep_limit
+
+func _sweep_limit_beside(id: String) -> float:
+	var there := body_place(id, t)
+	var away := PackedFloat64Array([s[0] - there[0], s[1] - there[1], s[2] - there[2]])
+	var past := PackedFloat64Array([s[3] - there[3], s[4] - there[4], s[5] - there[5]])
+	var across := WfCelestialStates._cross(away, past)
+	var far_sq := _dot(away, away)
+	var sweep_rad_s := _length3(across[0], across[1], across[2]) / far_sq
+	var matters := pow(minf(1.0, _radius_m(id) / sqrt(far_sq) / SWEEP_MATTERS_FROM_RAD), 2.0)
+	var limit := deg_to_rad(SWEEP_SHOWN_DEG_S) / maxf(sweep_rad_s * matters, 1e-12)
+	return maxf(1.0, one_digit(limit))
+
+static func one_digit(x: float) -> float:
+	var place := pow(10.0, floorf(log(x) / log(10.0) + 1e-9))
+	return floorf(x / place + 1e-9) * place
 
 # ---------------------------------------------------------------------------------------------------------------------------- presentation
 
@@ -977,4 +1111,7 @@ func restore(d: Dictionary) -> bool:
 	log = d.get("log", [])
 	last_port = d.get("last_port", {})
 	paused = false
+	wait_until_t = 0.0
+	scene_hurried = false
+	_neighbour = ""
 	return true

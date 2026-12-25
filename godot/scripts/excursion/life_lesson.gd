@@ -36,6 +36,7 @@ var limit_after_s := 0.0
 var steady_x := 0.0
 var steady_k := 0.0
 var leaves_w := {}
+var heat_view: WfHeatView = null
 var _lever_seen := ""
 var _lever_seen_left_s := 0.0
 var _was_at_lever := false
@@ -60,7 +61,7 @@ func pause() -> void:
 	_lever_seen_left_s = 0.0
 	engineer.figure.release("r")
 	if beat == "outside":
-		beat = "chain"
+		_back_inside()
 
 func _load() -> void:
 	if model != null:
@@ -112,9 +113,9 @@ func use() -> void:
 			_throw("cooling", true)
 			beat = "heat_back"
 		"heat_cool": beat = "chain"
-		"chain": beat = "outside"
+		"chain": _look_from_outside()
 		"outside":
-			beat = "chain"
+			_back_inside()
 			complete = true
 
 func ops() -> void:
@@ -125,6 +126,15 @@ func ops() -> void:
 			_warm_the_hand()
 		"heat", "heat_back", "chain":
 			complete = true
+
+func _look_from_outside() -> void:
+	beat = "outside"
+	if heat_view == null:
+		heat_view = WfHeatView.new(host, places["surfaces_at_most_K"])
+
+func _back_inside() -> void:
+	beat = "chain"
+	heat_view.end()
 
 func _throw(name: String, on: bool) -> void:
 	model.set_on(state, "A", {"air": "CO2", "cooling": "CHX"}[name], on)
@@ -183,8 +193,9 @@ func card() -> Dictionary:
 			return {"words": "A heat pump warms a second loop to %d °C. That loop runs through surfaces on the ring, and they glow it away as light you cannot see." % roundi(float(model.p["T_rad"]) - CELSIUS_K),
 				"bars": _heat_bars(), "use": "See it outside", "ops": "Enough for now"}
 		"outside":
-			return {"words": "This is our ring. In space heat leaves only as light. The three long blades do the same for the engine, much hotter.",
-				"use": "Back inside", "certainty": "Physics: heat radiation. Open: how large the ring's own surfaces must be."}
+			return {"words": "Everything coloured gives off heat as light. Red is the coolest: our own heat leaves the rims and fronts of the rings at %d °C. The paler, the hotter: the long blades cool the engine at up to %d °C." % [
+					roundi(float(model.p["T_rad"]) - CELSIUS_K), roundi((float(places["surfaces_at_most_K"]["Blade_Cell_"]) - CELSIUS_K) / 10.0) * 10],
+				"use": "Back inside", "certainty": "The colours show temperature, not what your eyes would see. Open: how large the rings' surfaces must be."}
 	return {}
 
 func _clock(since: String, unit_s: float, unit: String, rate: float) -> String:
@@ -230,6 +241,8 @@ func step(dt: float) -> void:
 			_run(dt * COOLING_RATE)
 			if warmth_k() <= steady_k + COOL_AGAIN_K:
 				beat = "heat_cool"
+		"outside":
+			heat_view.appear(dt)
 
 func _run(ship_s: float) -> void:
 	clock_s += ship_s

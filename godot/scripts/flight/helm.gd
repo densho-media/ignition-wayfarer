@@ -1,11 +1,10 @@
 extends Node3D
-## WF-9 (#93): the helm. The visitor flies G.U. WAYFARER 001 from the Earth parking orbit toward Mars: throttle, course and time warp
-## act on the session's one flight state (WfSession.flight, WfFlightModel), which keeps flying while the visitor walks the ship or goes
-## outside, and is the same when they come back. The view is the ship from outside, with the Sun, the Earth, Mars and Jupiter drawn
-## around it from the flight state (WfSolarView: ship-centred, float64 until relative), and a map of the inner solar system.
-## Presentation and input only: the flight's physics lives in WfFlightModel; the ship geometry is the session's one exported ship.
-## #202: the session's flight is a voyage from the Luna Yard to any destination (WfVoyage); WfVoyageHelm holds what only a voyage shows and
-## offers. The Mars training flight above stays its own choice (helm.kind).
+## The helm (#93, #202). The visitor flies G.U. WAYFARER 001 from the Luna Yard to any destination: throttle, course and time warp act on
+## the session's one flight state (WfSession.flight, a WfVoyage), which keeps flying while the visitor walks the ship or goes outside, and is
+## the same when they come back. The view is the ship from outside (WfHelmCamera) with the sky drawn around it from the flight state
+## (WfSolarView: ship-centred, float64 until relative) and a map. WfVoyageHelm holds what a voyage shows and offers.
+## Presentation and input only: the flight's physics lives in the flight model; the ship geometry is the session's one exported ship.
+## The earlier Earth to Mars flight (WfFlightModel alone, --training) is no visitor's choice; the check `flight` proves the integrator on it.
 
 const CAM_DIST := [520.0, 1000.0, 1900.0]
 
@@ -13,6 +12,7 @@ var model: WfFlightModel = null
 var voyage_helm: WfVoyageHelm = null
 var ship: Node3D = null
 var cam: Camera3D = null
+var view: WfHelmCamera = null
 var solar: WfSolarView = null
 var map: WfFlightMap = null
 var hud: Label = null
@@ -26,6 +26,8 @@ var engine_glow: WfEngineGlow = null
 var cam_i := 0
 var yaw := 2.4
 var pitch := -0.32
+var hand_distance_m: float = CAM_DIST[0]
+var _wanted_distance_m: float = CAM_DIST[0]
 var test: WfDistanceTest = null
 var test_i := -1
 var tests_done: Array = []
@@ -65,7 +67,9 @@ func _ready() -> void:
 	add_child(cam)
 	cam.current = true
 	var picture := get_viewport().get_visible_rect().size
-	cam_i = 1 if picture.y > picture.x else 0
+	view = WfHelmCamera.new(self)
+	_stand(1 if picture.y > picture.x else 0)
+	hand_distance_m = _wanted_distance_m
 	solar = WfSolarView.new()
 	solar.model = model
 	add_child(solar)
@@ -84,6 +88,7 @@ func _ready() -> void:
 	if model is WfVoyage:
 		voyage_helm = WfVoyageHelm.new().setup(self, model)
 		add_child(voyage_helm)
+		view.film()
 		_layout()
 	arrived = _in_mars_orbit()
 	solar.refresh()
@@ -94,7 +99,7 @@ func _ready() -> void:
 	WfWebPage.scene("helm")
 	WfSession.enter("helm", ship, func(): return null)
 	say(WfSession.arrival_line() if not WfSession.arrived_from.is_empty() else voyage_helm.welcome() if voyage_helm != null else
-		"You are at the helm, in orbit around Earth. The ship flies itself to Mars. Press %s to speed up time." % _key("helm.warp_up"))
+		"The flight check's path from Earth orbit to Mars.")
 	_process(0.0)
 	print("WF_HELM ready")
 	for a in OS.get_cmdline_user_args():
@@ -154,6 +159,8 @@ func _panel_label(color: Color) -> Label:
 	texts.add_child(l)
 	return l
 
+var _keys_shown := ""
+
 const EDGE_PX := 12.0
 const KEY_ICON_PX := 12
 const PAGE_BUTTONS_PX := 48.0              # the page's Exit link and the Controls button stand in the bottom left corner
@@ -170,7 +177,8 @@ func _layout() -> void:
 	map.size = Vector2(side, side)
 	map.position = Vector2(left, vs.y - side - (EDGE_PX if compact else PAGE_BUTTONS_PX))
 	keys.visible = not compact and not view_clear
-	keys.text = WfKeySymbols.rich(_keys_text(), KEY_ICON_PX)
+	_keys_shown = _keys_text()
+	keys.text = WfKeySymbols.rich(_keys_shown, KEY_ICON_PX)
 	keys.custom_minimum_size.x = minf(wide - side - EDGE_PX, 980.0)
 	keys.size = Vector2(keys.custom_minimum_size.x, 0)
 	_place_bottom_texts()
@@ -229,12 +237,13 @@ func _process(dt: float) -> void:
 		fps_frames = 0
 		fps_time = 0.0
 	var lk := WfInput.take_look()
+	if lk != Vector2.ZERO:
+		take_the_view()
 	yaw -= lk.x
 	pitch = clampf(pitch - lk.y, -1.45, 1.45)
-	var d: float = CAM_DIST[cam_i]
-	var focus := Vector3(-5, 0, 0) if test == null else Vector3(100, 0, 0)
-	cam.position = focus + Vector3(cos(pitch) * cos(yaw), sin(pitch), cos(pitch) * sin(yaw)) * d
-	cam.look_at(focus, Vector3.UP)
+	hand_distance_m = lerpf(_wanted_distance_m, hand_distance_m, exp(-dt / ZOOM_FOLLOWS_S))
+	view.place(dt, cam, {"focus": WfHelmCamera.MIDDLE if test == null else Vector3(100, 0, 0), "up": Vector3.UP, "distance_m": hand_distance_m,
+		"away": Vector3(cos(pitch) * cos(yaw), sin(pitch), cos(pitch) * sin(yaw))})
 	solar.position = cam.position          # the sky follows the eye: bodies keep their true angular size and direction
 	if test != null:
 		test.advance(dt)
@@ -255,6 +264,8 @@ func _process(dt: float) -> void:
 	hud.text = hud_text()
 	hud.size.y = 0.0
 	texts.visible = not (WfInput.compact() and voyage_helm != null and voyage_helm.desk.visible)
+	if keys.visible and _keys_text() != _keys_shown:
+		_layout()
 	_place_bottom_texts()
 	if not arrived and _in_mars_orbit():
 		_arrive()
@@ -266,7 +277,7 @@ func _in_mars_orbit() -> bool:
 func _arrive() -> void:
 	arrived = true
 	model.warp_i = 0
-	cam_i = 0
+	_stand(0)
 	solar.refresh()
 	aim_at_goal()
 	say("You have reached Mars. The flight took %d days and %.0f t of propellant. Press %s to look from outside." % [
@@ -318,7 +329,8 @@ func _unhandled_input(e: InputEvent) -> void:
 		WfInput.add_look((e as InputEventMouseMotion).relative * 0.005)
 		return
 	if e is InputEventMouseButton and e.pressed and (e as InputEventMouseButton).button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
-		cam_i = clampi(cam_i + (1 if (e as InputEventMouseButton).button_index == MOUSE_BUTTON_WHEEL_DOWN else -1), 0, CAM_DIST.size() - 1)
+		take_the_view()
+		_stand(clampi(cam_i + (1 if (e as InputEventMouseButton).button_index == MOUSE_BUTTON_WHEEL_DOWN else -1), 0, CAM_DIST.size() - 1))
 		return
 	if not WfInput.pressed(e):
 		return
@@ -336,10 +348,7 @@ func _unhandled_input(e: InputEvent) -> void:
 		"helm.warp_up": _cmd("warp", model.warp_i + 1)
 		"helm.warp_down": _cmd("warp", model.warp_i - 1)
 		"helm.guide": _cmd("plan" if model.mode == "GUIDE" else "guide")
-		"helm.camera":
-			cam_i = (cam_i + 1) % CAM_DIST.size()
-			aim_at_goal()                         # each Cam press looks past the ship toward where it goes
-		"helm.kind": _other_flight()
+		"helm.camera": next_camera()
 		"helm.map": map.visible = not map.visible
 		"helm.clear": clear_view(not view_clear)
 		"helm.test": next_test()
@@ -365,12 +374,36 @@ func clear_view(clear: bool) -> void:
 	_layout()
 
 const BODY_OFF_CENTRE_MAX := deg_to_rad(24.0)
+const ZOOM_FOLLOWS_S := 0.25
 
-## The other of the two flights begins: the voyage from the Yard, or the Mars training flight.
-func _other_flight() -> void:
-	WfSession.fly("training" if WfSession.flight_kind() == "voyage" else "voyage")
-	WfSession.arrived_from = {}
-	get_tree().reload_current_scene.call_deferred()
+func _stand(i: int) -> void:
+	cam_i = i
+	_wanted_distance_m = CAM_DIST[i]
+
+## The visitor's hand on the view: it goes on from where the film stands.
+func take_the_view() -> void:
+	if view.filming:
+		var from := view.away()
+		pitch = asin(clampf(from.y, -1.0, 1.0))
+		yaw = atan2(from.z, from.x)
+		hand_distance_m = view.distance_m()
+		_wanted_distance_m = hand_distance_m
+		cam_i = 0
+		while cam_i < CAM_DIST.size() - 1 and CAM_DIST[cam_i + 1] <= hand_distance_m:
+			cam_i += 1
+	view.give_to_visitor()
+
+## Each press looks past the ship toward where it goes, from farther off; on a voyage the film comes after the farthest.
+func next_camera() -> void:
+	if voyage_helm != null and not view.filming and cam_i == CAM_DIST.size() - 1:
+		view.film()
+		say("The camera follows the flight.")
+		return
+	var from_film := view.filming
+	view.keep_with_visitor()
+	view.ease_by_hand()
+	_stand(0 if from_film else (cam_i + 1) % CAM_DIST.size())
+	aim_at_goal()
 
 func aim_at_goal() -> void:
 	if voyage_helm != null:
@@ -379,8 +412,10 @@ func aim_at_goal() -> void:
 		aim_toward(solar.shown["MARS"]["dir"])
 
 func look_at_bow() -> void:
+	view.keep_with_visitor()
 	pitch = 0.0
 	yaw = PI
+	view.cut()
 
 func show_ship(there: bool) -> void:
 	if ship != null:
@@ -389,6 +424,11 @@ func show_ship(there: bool) -> void:
 
 ## Put the camera on the far side of the ship from a place in the sky, so it stands beyond the ship and to its right, clear of the readings.
 func aim_toward(d: Vector3) -> void:
+	var v := away_from(d)
+	pitch = asin(clampf(v.y, -1.0, 1.0))
+	yaw = atan2(v.z, v.x)
+
+func away_from(d: Vector3) -> Vector3:
 	var vs := get_viewport().get_visible_rect().size
 	var upright := vs.y > vs.x
 	var half_view := deg_to_rad(cam.fov * 0.5) if upright else atan(tan(deg_to_rad(cam.fov * 0.5)) * vs.x / vs.y)
@@ -397,9 +437,7 @@ func aim_toward(d: Vector3) -> void:
 	side = side.normalized() if side.length() > 0.1 else Vector3.FORWARD
 	var beside := (side * (0.25 if upright else 1.0) + Vector3.UP * (1.0 if upright else 0.1))
 	beside = (beside - d * beside.dot(d)).normalized()
-	var v: Vector3 = -d * cos(off_centre) + beside * sin(off_centre)
-	pitch = asin(clampf(v.y, -1.0, 1.0))
-	yaw = atan2(v.z, v.x)
+	return -d * cos(off_centre) + beside * sin(off_centre)
 
 func _cmd(what: String, value = null) -> void:
 	var line := model.command_helm(what, value)
@@ -432,7 +470,7 @@ func next_test() -> void:
 	var v := Vector3(-0.55, 0.3, 0.78).normalized()                  # from behind and above the stern: the marker beyond the bow
 	pitch = asin(v.y)
 	yaw = atan2(v.z, v.x)
-	cam_i = 1
+	_stand(1)
 	say("Distance test: %s. The ship is the origin; the yellow marker holds 400 m ahead." % test.label)
 
 func touch_state() -> Dictionary:
@@ -448,7 +486,7 @@ func touch_state() -> Dictionary:
 		["helm.guide", "Plan" if model.mode == "GUIDE" else "Guide", "game"]]
 	var util := [["helm.camera", "Cam"], ["helm.clear", "Clear"], ["helm.outside", "Outside"], ["helm.inside", "Inside"]]
 	var menu := [["helm.map", "Map"], ["helm.pitch_up", "Course up"], ["helm.pitch_down", "Course down"],
-		["helm.test", "Distance test" if test == null else "Next distance"], ["helm.reset", "New flight"], ["helm.kind", "Voyage from the Yard"]]
+		["helm.test", "Distance test" if test == null else "Next distance"], ["helm.reset", "New flight"]]
 	return {"move": "", "look": true, "actions": acts, "utility": util, "menu": menu, "probe": touch_probe, "panels": [hud, map, note]}
 
 func touch_probe() -> Dictionary:
@@ -464,7 +502,7 @@ func _shots(dir: String) -> void:
 			["4_braking", float(plan["t_arr"]) - 30000.0, 2], ["5_mars_orbit", float(plan["t_arr"]) + 7200.0, 0]]:
 		model.advance_to(st[1])
 		model.met = st[1]
-		cam_i = st[2]
+		_stand(st[2])
 		solar.refresh()
 		aim_at_goal()
 		for i in 20:

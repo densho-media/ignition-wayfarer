@@ -201,7 +201,7 @@ function habitatWords(seen) {
 }
 const flightWords = flown => (flown
   ? 'You took the ship out of Luna Yard. That is the end of the route: the ship flies on, and everything stays open.'
-  : 'Take the ship you inspected out of Luna Yard. Tugs pull it clear; then you choose where it goes. For practice first, open the Mars training flight below.');
+  : 'Take the ship you inspected out of Luna Yard. You choose where it goes; tugs pull it clear.');
 const experimentList = siteRoot => `<ul class="route-try">${SUGGESTED.map(slug =>
   `<li>${link(`${siteRoot}engineering/${slug}/`, EXPERIMENTS[slug][0], '')}<span>${EXPERIMENTS[slug][1]}.</span></li>`).join('')}</ul>`;
 const placeKept = left => `<p class="route-at" tabindex="-1"><b>The ship keeps your place:</b> ${left.where}.</p>`;
