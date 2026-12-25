@@ -13,6 +13,8 @@ Everything here is PROTOTYPE or SIMULATION_ONLY. FLIGHT_EVA stays HOLD. The engi
 - **Start.** `#interior` (and natively `godot --path godot`) starts on ring A's deck at the mouth of the landing well, Wayfarer
   undocked in COAST, both rings at 4 rpm, ring A's drum synchronized and open (the state the full excursion arrives in). The full
   station excursion is `#interior-excursion` (`-- --excursion`, and always for `--check-excursion`); its own check is unchanged.
+- **In a room** (`#interior-room-a1` to `a3`, `-- --room=A1`): the tour, starting in the middle of that room of ring A; Ship 3D's cut-away
+  links here from each room it shows.
 - **Habitat Tour** (the default start since 2026-12-23, owner; also `#interior-tour`, `-- --tour`; `tour.gd`, SIMULATION_ONLY): the whole
   pressurized, life-supported habitat on foot and by ladder, no suit. From ring A's deck: twelve checkpoints round ring A (its
   three sectors and a full lap), up ring A's crew tube, along the trunk, up into ring B (its deck, three sectors, a full lap) and back
