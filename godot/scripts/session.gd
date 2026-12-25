@@ -36,6 +36,7 @@ var spacewalk := {}                     # the stops seen on the flight round the
 var airlock := {}                       # suited in or beyond the EVA airlock: its pressure cycle and what is outside (WfAirlockPassage)
 var on_shift := false                   # the walk is the crew shift, not the free tour
 var held_inside := ""                   # why the page's spacewalk opened as the walk instead
+var practice := {}                      # the cooling exercise at the helm (WfCoolingExercise): how often it was done and, while it waits, its own flight
 var flight_waits := false               # the mission clock stands: the next burn would start with the visitor outside
 var inspection := {}                    # WF-7 (#91): the inspection task's target, steps (session clock) and result (WfInspection)
 ## WF-9 (#93): the ship's flight (WfFlightModel): one heliocentric state on its own mission clock, advanced here every tick in every
@@ -334,7 +335,7 @@ func publish() -> void:
 	WfWebPage.publish("wayfarerSession", rec)
 	if OS.has_feature("web") and Engine.has_singleton("JavaScriptBridge"):
 		var keep := JSON.stringify({"schema": SCHEMA, "clock_s": rec["clock_s"], "place": place, "perspective": perspective, "switches": switches.size(), "worker": worker, "inspection": inspection,
-			"walk": walk, "habitat": habitat, "spacewalk": spacewalk, "airlock": airlock, "on_shift": on_shift,
+			"walk": walk, "habitat": habitat, "spacewalk": spacewalk, "airlock": airlock, "on_shift": on_shift, "practice": practice,
 			"flight": flight.save() if flight != null and flight.ok else {}, "flight_kind": flight_kind(),
 			"flight_days": flight.met / 86400.0 if flight != null and flight.ok else 0.0}, "", true, true)   # full precision: the flight resumes bit for bit
 		JavaScriptBridge.eval("try { sessionStorage.setItem(%s, %s); } catch (e) {}" % [JSON.stringify(STORE), JSON.stringify(keep)], true)
@@ -346,7 +347,7 @@ func _restore() -> void:
 	var d = JSON.parse_string(str(raw)) if raw != null and str(raw) != "" else null
 	if d is Dictionary and int(d.get("schema", 0)) == SCHEMA:
 		clock_s = maxf(0.0, float(d.get("clock_s", 0.0)))
-		for part in ["worker", "inspection", "walk", "habitat", "spacewalk", "airlock"]:
+		for part in ["worker", "inspection", "walk", "habitat", "spacewalk", "airlock", "practice"]:
 			set(part, d.get(part, {}) if d.get(part, {}) is Dictionary else {})
 		if not WfWebPage.reloaded():
 			airlock = {}

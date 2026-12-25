@@ -38,6 +38,7 @@ var fps_time := 0.0
 var fps := 0.0
 var check: Node = null
 var view_clear := false
+var practice: WfCoolingExercise = null
 
 func _ready() -> void:
 	model = WfSession.flight
@@ -109,6 +110,10 @@ func _ready() -> void:
 		check = WfVoyageHelmCheck.new()
 		check.name = "WfVoyageHelmCheck"
 		get_tree().root.add_child.call_deferred(check)
+	if voyage_helm != null and "--check-cooling-practice" in OS.get_cmdline_user_args() and get_tree().root.get_node_or_null("WfCoolingPracticeCheck") == null:
+		check = WfCoolingPracticeCheck.new()
+		check.name = "WfCoolingPracticeCheck"
+		get_tree().root.add_child.call_deferred(check)
 	if "--check-flight" in OS.get_cmdline_user_args() and get_tree().root.get_node_or_null("WfFlightCheck") == null:
 		check = WfFlightCheck.new()                 # the check spans the walk and the spacewalk, so it lives on the tree root
 		check.name = "WfFlightCheck"
@@ -179,7 +184,7 @@ func _layout() -> void:
 	keys.visible = not compact and not view_clear
 	_keys_shown = _keys_text()
 	keys.text = WfKeySymbols.rich(_keys_shown, KEY_ICON_PX)
-	keys.custom_minimum_size.x = minf(wide - side - EDGE_PX, 980.0)
+	keys.custom_minimum_size.x = minf(wide - side - EDGE_PX - (WfMentorCard.WIDE_PX + 60.0 if practice != null else 0.0), 980.0)
 	keys.size = Vector2(keys.custom_minimum_size.x, 0)
 	_place_bottom_texts()
 	if voyage_helm != null:
@@ -237,12 +242,17 @@ func _process(dt: float) -> void:
 		fps_frames = 0
 		fps_time = 0.0
 	var lk := WfInput.take_look()
-	if lk != Vector2.ZERO:
+	var drone_looks := practice != null and practice.has_the_camera()
+	if lk != Vector2.ZERO and not drone_looks:
 		take_the_view()
 	yaw -= lk.x
 	pitch = clampf(pitch - lk.y, -1.45, 1.45)
 	hand_distance_m = lerpf(_wanted_distance_m, hand_distance_m, exp(-dt / ZOOM_FOLLOWS_S))
-	view.place(dt, cam, {"focus": WfHelmCamera.MIDDLE if test == null else Vector3(100, 0, 0), "up": Vector3.UP, "distance_m": hand_distance_m,
+	if drone_looks:
+		practice.place_camera(cam)
+		view.cut()
+	else:
+		view.place(dt, cam, {"focus": WfHelmCamera.MIDDLE if test == null else Vector3(100, 0, 0), "up": Vector3.UP, "distance_m": hand_distance_m,
 		"away": Vector3(cos(pitch) * cos(yaw), sin(pitch), cos(pitch) * sin(yaw))})
 	solar.position = cam.position          # the sky follows the eye: bodies keep their true angular size and direction
 	if test != null:
@@ -260,7 +270,9 @@ func _process(dt: float) -> void:
 	if not view_clear:
 		message_t -= dt
 	note.text = WfKeySymbols.rich(message, KEY_ICON_PX) if message_t > 0.0 else ""
-	engine_glow.power = model.last_thrust if model.thrusting() and test == null and not WfSession.flight_held else 0.0
+	engine_glow.power = _engine_power()
+	if practice != null:
+		practice.refresh()
 	hud.text = hud_text()
 	hud.size.y = 0.0
 	texts.visible = not (WfInput.compact() and voyage_helm != null and voyage_helm.desk.visible)
@@ -269,6 +281,48 @@ func _process(dt: float) -> void:
 	_place_bottom_texts()
 	if not arrived and _in_mars_orbit():
 		_arrive()
+
+func _engine_power() -> float:
+	if practice != null:
+		return practice.voyage.engine_share()
+	return model.last_thrust if model.thrusting() and test == null and not WfSession.flight_held else 0.0
+
+## The practice flight takes the helm; the ship's own flight stands still until it is given back.
+func begin_practice() -> void:
+	if practice != null:
+		end_practice()
+		return
+	if not WfCoolingExercise.available():
+		return
+	voyage_helm._end_preview()
+	WfSession.flight_held = true
+	practice = WfCoolingExercise.new().setup(self)
+	add_child(practice)
+	_show_flight(practice.voyage)
+
+func end_practice() -> void:
+	practice.close()
+	practice.queue_free()
+	practice = null
+	WfSession.flight_held = false
+	_show_flight(WfSession.flight)
+	say("Practice over. Your own flight is as you left it.")
+
+func practice_flight_changed() -> void:
+	_show_flight(practice.voyage)
+
+func _show_flight(shown: WfFlightModel) -> void:
+	model = shown
+	solar.model = shown
+	map.follow(shown)
+	map.visible = not view_clear and not (practice != null and WfInput.compact())
+	voyage_helm.fly(shown as WfVoyage)
+	message_t = 0.0
+	solar.refresh()
+	aim_at_goal()
+	view.film()
+	view.cut()
+	_layout()
 
 func _in_mars_orbit() -> bool:
 	return voyage_helm == null and model.mode == "ORBIT" and model.dist_to("MARS") < 1e9
@@ -290,6 +344,8 @@ func hud_text() -> String:
 			test.label, WfSolarView.dist_text(r["sun_m"]), str(r["cell"]), float(r["max_err_m"]) * 1000.0, float(r["max_jump_m"]) * 1000.0,
 			("%.1f m" % float(r["naive_err_m"])) if float(r["naive_err_m"]) >= 0.1 else ("%.1f mm" % (float(r["naive_err_m"]) * 1000.0))]
 	var warp_note := " (this device reaches %s×)" % WfFlightModel._num(_eff_warp()) if model.lag_ticks > 0 and _eff_warp() < model.warp() * 0.9 else ""
+	if practice != null:
+		return practice.readings()
 	if voyage_helm != null:
 		return voyage_helm.readings(warp_note)
 	var smp := model.sample()
@@ -335,6 +391,9 @@ func _unhandled_input(e: InputEvent) -> void:
 	if not WfInput.pressed(e):
 		return
 	var action: String = WfInput.action_of(e, ["helm"])
+	if practice != null and practice.act(action):
+		get_viewport().set_input_as_handled()
+		return
 	if voyage_helm != null and voyage_helm.act(action):
 		get_viewport().set_input_as_handled()
 		return
@@ -369,8 +428,8 @@ func held_upright() -> bool:
 
 func clear_view(clear: bool) -> void:
 	view_clear = clear
-	for panel in [hud, map]:
-		panel.visible = not clear
+	hud.visible = not clear
+	map.visible = not clear and not (practice != null and WfInput.compact())
 	_layout()
 
 const BODY_OFF_CENTRE_MAX := deg_to_rad(24.0)
@@ -478,6 +537,8 @@ func touch_state() -> Dictionary:
 		return {}
 	if view_clear:
 		return {"move": "", "look": true, "actions": [], "utility": [["helm.clear", "Show all"]], "probe": touch_probe, "panels": []}
+	if practice != null:
+		return practice.touch_state().merged({"probe": touch_probe})
 	if voyage_helm != null:
 		return voyage_helm.touch_state().merged({"probe": touch_probe})
 	var acts := [["helm.warp_up", "Warp +", "primary"], ["helm.warp_down", "Warp −", "nav"],
@@ -490,7 +551,7 @@ func touch_state() -> Dictionary:
 	return {"move": "", "look": true, "actions": acts, "utility": util, "menu": menu, "probe": touch_probe, "panels": [hud, map, note]}
 
 func touch_probe() -> Dictionary:
-	return {"scene": "helm", "met": model.met, "warp": model.warp(), "mode": model.mode, "test": test.name if test != null else "", "clear": view_clear,
+	return {"scene": "helm", "met": model.met, "warp": model.warp(), "mode": model.mode, "test": test.name if test != null else "", "clear": view_clear, "practice": practice.beat if practice != null else "",
 		"fps": snappedf(fps, 0.1)}
 
 ## Review stills (-- --shots=<dir>, needs a rendering display): the parking orbit, burn 1, the coast with the map, the Mars orbit and

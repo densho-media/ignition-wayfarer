@@ -9,6 +9,7 @@ const ARRIVAL_SHOWN_S := 20.0
 const TONNE_KG := 1000.0
 const SURE_WITHIN_S := 10.0
 const FIRST_BUTTON_PX := Vector2(320, 60)
+const PRACTICE_BUTTON_ON_A_PHONE_PX := 236.0
 
 var voyage: WfVoyage
 var desk: WfVoyageDesk
@@ -18,6 +19,7 @@ var _helm: Node3D
 var _phase := ""
 var _ship_box := AABB()
 var first := Button.new()               # moored or in port: the one thing to do next
+var practice := Button.new()
 var _asked := ""                        # the command that ends a voyage, waiting for its second press
 var _asked_left_s := 0.0
 var _waited_for := ""
@@ -35,6 +37,7 @@ func setup(helm: Node3D, model: WfVoyage) -> WfVoyageHelm:
 	desk.wait_wanted.connect(_wait_for_the_way)
 	helm.layer.add_child(desk)
 	_first_button()
+	_offer_practice()
 	var hull := _hull(helm.ship) if helm.ship != null else AABB(Vector3(-190, -45, -45), Vector3(380, 90, 90))
 	helm.solar.names.hull = hull
 	_ship_box = hull
@@ -58,12 +61,34 @@ func _first_button() -> void:
 	_helm.texts.add_child(first)
 
 func _place_first_button() -> void:
-	first.visible = voyage.phase in WfVoyage.STANDING and preview == null and not desk.visible and not voyage.waiting() and not _helm.view_clear
+	first.visible = voyage.phase in WfVoyage.STANDING and _helm.practice == null and preview == null and not desk.visible and not voyage.waiting() and not _helm.view_clear
 	var picture: Vector2 = _helm.get_viewport().get_visible_rect().size
 	first.size = FIRST_BUTTON_PX
 	var upright := picture.y > picture.x
 	var above: float = _helm.note.position.y if _helm.note.visible else _helm.keys.position.y if _helm.keys.visible else picture.y
-	first.position = Vector2((picture.x - first.size.x) * 0.5, minf(picture.y * (0.61 if upright else 0.7), above - first.size.y - 12.0))
+	first.position = Vector2((picture.x - first.size.x) * 0.5, minf(picture.y * (0.61 if upright else 0.7), above - first.size.y - practice.size.y - 20.0))
+	_place_practice_button()
+
+## The helm shows another flight from now on: the practice flight or the ship's own again.
+func fly(other: WfVoyage) -> void:
+	voyage = other
+	desk.voyage = other
+	_phase = other.phase
+
+func _offer_practice() -> void:
+	practice.custom_minimum_size = Vector2(FIRST_BUTTON_PX.x, WfVoyageDesk.ROW_PX)
+	practice.focus_mode = Control.FOCUS_NONE
+	practice.add_theme_font_size_override("font_size", 15)
+	WfVoyageDesk._dress(practice, WfVoyageDesk.PLAIN)
+	practice.pressed.connect(func(): _helm.begin_practice())
+	_helm.texts.add_child(practice)
+
+func _place_practice_button() -> void:
+	practice.visible = first.visible and WfCoolingExercise.available()
+	practice.text = "Go on with the cooling practice" if WfCoolingExercise.waits() else "Practice: a blade stops cooling"
+	practice.custom_minimum_size.x = PRACTICE_BUTTON_ON_A_PHONE_PX if WfInput.compact() else FIRST_BUTTON_PX.x
+	practice.size = practice.custom_minimum_size
+	practice.position = first.position + Vector2((first.size.x - practice.size.x) * 0.5, first.size.y + 8.0)
 
 static func _hull(node: Node) -> AABB:
 	var whole := AABB()
@@ -121,6 +146,8 @@ static func _runtime_axes(bow: PackedFloat64Array) -> Basis:
 
 func _phase_changed(before: String) -> void:
 	_helm.view.phase_changed()
+	if _helm.practice != null:
+		return
 	var text := ""
 	match voyage.phase:
 		"PORT":
@@ -200,6 +227,7 @@ func act(id: String) -> bool:
 			else:
 				look_ahead(voyage.target if voyage.target != "" else desk.chosen if desk.chosen != "" else "MARS")
 		"helm.pause": _command("pause")
+		"helm.practice": _helm.begin_practice()
 		"helm.guide": _command("guide")
 		"helm.berth": _command("berth")
 		"helm.back":
@@ -373,7 +401,7 @@ func _preview_text() -> String:
 func touch_state() -> Dictionary:
 	if desk.visible:
 		return {"move": "", "look": false, "actions": [], "utility": [["helm.go", "Close"]], "panels": [desk]}
-	var panels := [_helm.hud, _helm.map, _helm.note, first]
+	var panels := [_helm.hud, _helm.map, _helm.note, first, practice]
 	if preview != null:
 		return {"move": "", "look": true, "actions": [["helm.preview", "Back to ship", "primary"], ["helm.go", "Go to", "nav"], ["helm.camera", "Distance", "game"]],
 			"utility": [["helm.map", "Map"], ["helm.clear", "Clear"]], "panels": panels}
@@ -388,7 +416,7 @@ func touch_state() -> Dictionary:
 		actions += [["helm.throttle_up", "Thr +", "game"], ["helm.throttle_down", "Thr −", "game"], ["helm.yaw_right", "Right", "game"], ["helm.yaw_left", "Left", "game"]]
 	if voyage.phase == "HAND" and voyage.target != "":
 		actions.append(["helm.guide", "Guide", "game"])
-	var menu := [["helm.map", "Map"], ["helm.preview", "Look ahead"], ["helm.back", "Back to last stop"], ["helm.reset", "New voyage"]]
+	var menu := [["helm.map", "Map"], ["helm.preview", "Look ahead"], ["helm.back", "Back to last stop"], ["helm.practice", "Practice: a blade stops cooling"], ["helm.reset", "New voyage"]]
 	if voyage.phase in ["MOORED", "PORT"]:
 		menu.append(["helm.pause", "Run" if voyage.paused else "Pause"])
 	elif voyage.phase != "LOST":
@@ -407,8 +435,10 @@ func keys_text() -> String:
 	var parts := []
 	if preview != null:
 		return " · ".join([_does("helm.preview", "back to the ship"), _does("helm.camera", "nearer / farther"), _does("helm.go", "where to go")])
+	if _helm.practice != null:
+		return " · ".join([_does("helm.practice", "end the practice"), _does("helm.reset", "start again"), _does("helm.pause", "pause"), _does("helm.camera", "camera")])
 	match voyage.phase:
-		"MOORED": parts = [_does("helm.go", "where to go"), time, _does("helm.camera", "camera"), _does("helm.inside", "inside")]
+		"MOORED": parts = [_does("helm.go", "where to go"), time, _does("helm.practice", "practice"), _does("helm.camera", "camera"), _does("helm.inside", "inside")]
 		"PORT": parts = [_does("helm.berth", "to the berth") if voyage.port == "LUNA_YARD" else _does("helm.go", "where to go next"), time, _does("helm.camera", "camera"), _does("helm.outside", "outside"), _does("helm.inside", "inside")]
 		"TOW": parts = [time, _does("helm.camera", "camera"), _does("helm.pause", "pause"), _does("helm.inside", "inside")]
 		"HAND": parts = [steer, _does("helm.guide", "autopilot"), time]

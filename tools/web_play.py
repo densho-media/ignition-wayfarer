@@ -8,6 +8,7 @@ package the walk reads, all from the saved assets and tracked inputs:
   wf_eva_ops.json                                              data/simulations/ (EVA-OPS-001, src/wayfarer/eva_ops.py)
   wf_flight_v1.json                                            data/simulations/ (WF-9 #93: the #88 flight, imported for the helm)
   wf_voyage_v1.json                                            data/simulations/ (#202: src/wayfarer/voyage_scenario.py)
+  wf_cooling_exercise_v1.json                                  data/simulations/ (#249: src/wayfarer/cooling_exercise.py)
   characters/                                                  `workflow.py play-characters` (LOCO-001/002): the player and the Y155
                                                                suit and drone, copied from the directory `--characters` names
 Without that directory the experiences show their CHARACTER MISSING labels and the browser check fails (no silent proxy). In the workspace copy
@@ -64,6 +65,7 @@ JOURNEY_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--c
 AIRLOCK_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-airlock', '--tour']
 FLIGHT_CHECK = ['--fixed-fps', '60', 'res://scenes/helm.tscn', '--quit-after', '90000', '--', '--training', '--check-flight']   # WF-9 (#93): fly while exploring
 VOYAGE_HELM_CHECK = ['--fixed-fps', '60', 'res://scenes/helm.tscn', '--quit-after', '20000', '--', '--check-voyage-helm']   # #202: the voyage by the helm's buttons
+COOLING_PRACTICE_CHECK = ['--fixed-fps', '60', 'res://scenes/helm.tscn', '--quit-after', '40000', '--', '--check-cooling-practice']
 VOYAGE_CHECK = ['--script', 'res://scripts/flight/check_voyage.gd', '--']   # #202: encounter geometry and continuity of the flight itself
 FORWARD_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '120000', '--', '--check-forward', '--tour']
 HELM_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-helm']
@@ -344,6 +346,10 @@ def voyage_helm_result(log):
     return marked_result(log, 'WF_GODOT_VOYAGE_HELM')
 
 
+def cooling_practice_result(log):
+    return marked_result(log, 'WF_GODOT_COOLING_PRACTICE')
+
+
 def journey_result(log):
     return marked_result(log, 'WF_GODOT_JOURNEY')
 
@@ -442,6 +448,7 @@ NATIVE_CHECKS_LONGEST_FIRST = (
     *(NativeCheck(f'voyage_ends_{part}', [], [*VOYAGE_CHECK, '--only=ends', f'--share={part}/4'], voyage_result, False) for part in range(4)),
     NativeCheck('voyage', [], [*VOYAGE_CHECK, '--only=tracks,departure,tour,warp,hands,mishap,store'], voyage_result, False),
     NativeCheck('voyage_helm', [], VOYAGE_HELM_CHECK, voyage_helm_result, False),
+    NativeCheck('cooling_practice', [], COOLING_PRACTICE_CHECK, cooling_practice_result, False),
     NativeCheck('locomotion', [], LOCO_CHECK, loco_result, True),
 )
 NATIVE_LOGS = {'walk': 'walk', 'eva_ops': 'eva-ops'}
@@ -536,6 +543,7 @@ def build(root, run_dir, out, identity, native=False, native_check=True, charact
     shutil.copy2(root / 'data/simulations/wf_eva_ops.json', generated / 'wf_eva_ops.json')
     shutil.copy2(root / 'data/simulations/wf_flight_v1.json', generated / 'wf_flight_v1.json')
     shutil.copy2(root / 'data/simulations/wf_voyage_v1.json', generated / 'wf_voyage_v1.json')
+    shutil.copy2(root / 'data/simulations/wf_cooling_exercise_v1.json', generated / 'wf_cooling_exercise_v1.json')
     reduced = list(REDUCED_FIDELITY)
     if characters:
         src = Path(characters)

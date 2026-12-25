@@ -27,6 +27,12 @@ func setup(m: WfFlightModel) -> void:
 	for id in WfCelestialGuides.ORBITS:
 		orbits[id] = _orbit(id)
 
+func follow(other: WfFlightModel) -> void:
+	model = other
+	voyage = other as WfVoyage
+	trail.clear()
+	span_au = _span_wanted()
+
 func _orbit(id: String) -> PackedVector2Array:
 	var shape := WfSolarCatalogue.ellipse_shape(voyage.tracks.catalogue.bodies[id]["orbit"], voyage.tracks.jd(voyage.t))
 	var a_au: float = shape["a_m"] / AU

@@ -2354,6 +2354,17 @@ utility row.
   mission clock waits, and the HUD says so. PROTOTYPE: the Yard's orbit (8,000 km about the Moon), tugs, arrival orbits, guidance and the
   start date. Left out: moon and ring gravity except the Moon's, oblateness, finite light time. Check `voyage` (every arrival and return within
   0.1 m/s; 1 m/s at the Oort point) and `voyage-helm`; numbers in `references/evidence/helm_voyage_202.json`.
+- **Practice: a blade stops cooling (#249).** A training copy of the voyage; the visitor's own flight waits unchanged and comes back when the
+  practice ends, is interrupted by the walk or a reload, or is started again. Two pumps of one radiator blade stand still in the burn for Mars.
+  One temperature stands for the lithium that still flows: heat capacity times its change is the drive's heat minus what the fed blades radiate
+  (fourth power of the temperature, 1,800 K at the budget's limit). Drive heat 10.45 GW and limit 10.80 GW come from the heat budget; three
+  blades carry the full engine, two carry 69 % of it. The engine eases itself at 1,900 K. The engineer suggests a drone look, which needs the
+  engine off; the drone's heat camera shows the blade that has cooled for longer, and starting its pumps restores full thrust. Measured in the
+  native check: planned arrival 5.1 days, about 15 hours later on two blades, under 15 minutes later after the repair (the guidance does not
+  resolve less). Classes: the 4 in 100,000 share of the fusion power that reaches the ship is a TARGET that research has not shown; the blades'
+  limit is MODEL; 565 t of lithium in the loops and the 100 K margin are ESTIMATE, the allowed heat storage stays OPEN (OD-010); the melting
+  point is MEASURED; the fault and the readings that disagree are FICTION. Left out: temperature differences inside a blade, pump run-down,
+  thermal stress, sunlight. Source `src/wayfarer/cooling_exercise.py`, file `data/simulations/wf_cooling_exercise_v1.json`, check `cooling-practice`.
 - **The flight as the visitor sees it (review note 73).** One flight is offered, the voyage. At the Yard and in orbit one button,
   **Choose where to go**, comes first; the key line names only what works in the phase at hand. Each phase has its own camera
   (`helm_camera.gd`): the tugs from close by, the turns from beside among still stars, the engines from behind as they light, the arrival
