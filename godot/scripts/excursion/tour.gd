@@ -75,30 +75,17 @@ func _circuit(k: int) -> Dictionary:
 func _ring_checkpoints(k: int) -> void:
 	var c := _circuit(k)
 	var zone := "RING_" + "AB"[k]
-	var centres := {}
-	for q in c["boxes"]:
-		if q.get("sector") == null:
-			continue
-		var sec := int(q["sector"])
-		var acc: Array = centres.get(sec, [Vector3.ZERO, 0])
-		centres[sec] = [acc[0] + WfLine.g(q["centre_m"]), acc[1] + 1]
-	var circuit: Array = c["circuit_m"]
 	var landing := int(c["landing_sector"])
 	var order := []
 	for i in 3:
 		order.append((landing - 1 + i) % 3 + 1)
 	for sec in order:
-		if not centres.has(sec):
+		var middle := WfDeckWay.room_middle(host, k, sec)
+		if middle == Vector3.INF:
 			continue
-		var mid: Vector3 = centres[sec][0] / float(centres[sec][1])
-		var best := WfLine.g(circuit[0])
-		for q in circuit:
-			var pt := WfLine.g(q)
-			if pt.distance_squared_to(mid) < best.distance_squared_to(mid):
-				best = pt
 		var sid := "%s%d" % ["AB"[k], sec]
 		checkpoints.append({"id": "SECTOR_" + sid, "title": WfRooms.with_ring(WfRooms.name_of(c, sid), k), "short": WfRooms.short_name_of(c, sid),
-			"caption": WfRooms.purpose_of(c, sid), "kind": "point", "zone": zone, "ring": k, "p": best})
+			"caption": WfRooms.purpose_of(c, sid), "kind": "point", "zone": zone, "ring": k, "p": middle})
 	checkpoints.append({"id": "LAP_" + "AB"[k], "title": "Once round ring %s" % "AB"[k], "caption": "through every room and corridor",
 		"kind": "lap", "zone": zone, "ring": k, "p": _landing(k)})
 

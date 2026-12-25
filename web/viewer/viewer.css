@@ -148,6 +148,7 @@ button:disabled { opacity: 0.4; cursor: default; border-color: var(--line); }
 
 .captions { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 .caption { position: absolute; left: 0; top: 0; padding: 2px 8px; font-size: 14px; color: var(--ink-strong); background: var(--panel); border-radius: 4px; white-space: nowrap; }
+.caption-leader { position: absolute; left: 0; top: 0; width: 46px; height: 1px; background: var(--ink-strong); transform-origin: 0 0; }
 .viewer-work button.caption { pointer-events: auto; min-height: 44px; padding: 8px 12px; border-color: var(--line-strong); }
 .size-bar { position: absolute; left: 16px; bottom: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; max-width: min(420px, calc(100% - 32px));
   padding: 8px; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; }

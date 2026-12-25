@@ -1,14 +1,16 @@
 // WEB-002 click-to-load launcher, shared by interior/, exterior/ and sets/ (play/ itself redirects to ../explore/).
 // Before a press the page fetches only play.json; both experiences live in one content-named package, and the hash picks the start
 // (shell.html, godot/scripts/web_page.gd).
-//   wayfarerLaunch({ hash: '' | '#exterior', touch: true | false })
+//   wayfarerLaunch({ hash: '' | '#exterior', touch: true | false }); the page's own address #interior-room-a1 starts the walk in that room
 const PLAY_DIR = '../play/';
 const RELEASE_TRUSTED_MS = 60000;
 const PAGES_CACHE_LIFETIME_MS = 600000;
 
 function wayfarerLaunch({ hash = '', touch }) {
   const start = document.getElementById('start'), size = document.getElementById('size'), cap = document.getElementById('cap');
-  const starts = new Map([[start, hash], ...[...document.querySelectorAll('[data-start-hash]')].map(b => [b, b.dataset.startHash])]);
+  const room = location.hash.startsWith(`${hash}-room-`) ? location.hash : null;
+  if (room) start.textContent = 'Start in this room';
+  const starts = new Map([[start, room || hash], ...[...document.querySelectorAll('[data-start-hash]')].map(b => [b, b.dataset.startHash])]);
   const release = releaseLookup();
   let opening = false;
   size.setAttribute('role', 'status');

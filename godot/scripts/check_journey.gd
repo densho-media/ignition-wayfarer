@@ -47,8 +47,14 @@ func _stand_in_ring(walk, k: int, share_of_the_lap: float):
 		notes[place["on"]] = {"off_m": snappedf(off_m, 0.01)}
 		_expect(walk.move == "WALK" and walk.walk_zone == place["on"] and off_m < SAME_PLACE_M, "the visitor stands again where they left %s (%s, %.2f m off)" % [place["on"], walk.walk_zone, off_m])
 		_expect(walk.actor.standing, "the feet are on the deck of %s" % place["on"])
+		_keeps_a_place_in_every_room(walk, WfFrames.ring_index(place["on"]))
 		_keeps_the_place_while_it_leaves(walk)
 	return walk
+
+func _keeps_a_place_in_every_room(walk, k: int) -> void:
+	for sector in range(1, WfRooms.SECTORS + 1):
+		var middle := WfDeckWay.room_middle(walk, k, sector)
+		_expect(WfWalkPlace.free_spot(walk, k, middle) == middle, "a visitor who left in the middle of room %s%d stands in that room again" % ["AB"[k], sector])
 
 ## The ship session can write its record in the frame in which a scene has left the tree and the next one has not come yet.
 func _keeps_the_place_while_it_leaves(walk) -> void:

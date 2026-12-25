@@ -42,4 +42,6 @@ static func free_spot(host: WfExcursion, k: int, at: Vector3) -> Vector3:
 
 static func _across_the_deck_m(a: Vector3, b: Vector3) -> float:
 	var outward := Vector3(0.0, a.y, a.z).normalized()
+	if b.dot(outward) < 0.0:
+		return INF
 	return (b - a).slide(outward).length()

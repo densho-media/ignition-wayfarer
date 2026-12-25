@@ -60,10 +60,10 @@ export function createViewControls({
   controls.addEventListener('change', keepTargetInside);
 
   function turn(azimuthRad, polarRad) {
-    const around = new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target));
+    const around = new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target).applyQuaternion(controls._quat));
     around.theta += azimuthRad;
     around.phi = THREE.MathUtils.clamp(around.phi + polarRad, 0.01, Math.PI - 0.01);
-    camera.position.setFromSpherical(around).add(controls.target);
+    camera.position.setFromSpherical(around).applyQuaternion(controls._quatInverse).add(controls.target);
     applyNow();
   }
 
