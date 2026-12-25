@@ -10,6 +10,7 @@ extends Control
 ## compartment IDs where they fit.
 
 const CREW_INSIDE_PX := 19.0
+const CREW_LEAST_RADIUS_SHARE := 0.68
 
 var host: WfExcursion
 
@@ -222,7 +223,7 @@ func _people(zone: String, c: Dictionary, ctr: Vector2, R: float) -> void:
 			continue
 		var p: Vector3 = m.body.here() - Vector3(c["centre_x_m"], 0, 0)
 		var a := atan2(p.y, -p.z)
-		var at := ctr + Vector2(-cos(a), -sin(a)) * (R - CREW_INSIDE_PX)
+		var at := ctr + Vector2(-cos(a), -sin(a)) * maxf(R - CREW_INSIDE_PX, R * CREW_LEAST_RADIUS_SHARE)
 		draw_circle(at, 4.0, WfRingCrew.map_colour(m.id))
 		if m == host.mentor.crew.with:
 			draw_arc(at, 6.5, 0.0, TAU, 16, Color.WHITE, 1.5)
