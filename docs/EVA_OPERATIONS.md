@@ -141,14 +141,25 @@ At 0.5 m/s the assisted round trip is about 1,060 m, 38 minutes of simulated tim
 
 The hardened bracing frame crosses about 1 m above the EVA hatch, too low to stand there. Every start and return therefore uses the rail
 anchor 3.25 m forward of the hatch (`[exit]`, ANC_AFT_03), and the magnetic walkway lies aft of the frame. The tanks also stand between
-the hatch and the Bow Shield, so First Flight and the suit-and-drone inspection work at a training site of eight fixtures on propellant tank
-`Fuel_Tank_I1_D2` beside the hatch (`[work_site]`, PROTOTYPE, drawn by the runtime only).
+the hatch and the Bow Shield, so First Flight works at a training site of eight fixtures on propellant tank `Fuel_Tank_I1_D2` beside the
+hatch (`[work_site]`, PROTOTYPE, drawn by the runtime only).
+
+The suit-and-drone inspection looks at the ship's real panel fixture 25 (`Brow_Panel_Fixtures_02`). `eva_ops.py` finds a way for the
+drone round the tanks and behind the shield (`[brow_inspection]`, package `brow_inspection`): six points, 74 m, checked against every
+solid. `eva_drone_way.gd` joins it, flies its long stretches at 1.0 m/s and its corners at 0.35 m/s, and leaves it near the goal; the same
+way serves the return. The package also carries the hand-over-hand pace (`[rules] rail_pace_m_s`). The package depends on the suit's and
+drone's thruster layout, so rerun `eva_ops.py` after either changes.
+
+**Hand over hand** (`eva_rail_grip.gd`). Held on the rail, the stick or Along the rail swings the body prone and moves it along the rail.
+The physics body takes that pose, so the docked drone and its docking approach follow. Letting go swings it upright first. A strut of the
+forward frame crosses the rail near x 108 m and stops the hands there.
 
 ## Experience
 
 - **Names on the ship.** The rail anchors carry the numbers 1 to 44 from the stern ("yellow anchor 4") and every tank its number and what is
   in it (the package's `tank_names`), drawn by the runtime.
-- **Cameras.** Astronaut: over the shoulder or helmet. Drone: chase, sensor (nose) or stabilized inspection. C cycles them. Right mouse
+- **Cameras.** Astronaut: over the shoulder or helmet. Drone: chase, its own camera (inspection camera, wrist camera with the arms
+  out, dock camera on the last metres) or stabilized inspection. C cycles them. Right mouse
   looks around.
 - **Hazards.** Each hazard warns at 2 m and again inside it, by name:
   - radiator keep-outs and the ring sweep annulus;

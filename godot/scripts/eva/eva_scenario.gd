@@ -16,7 +16,7 @@ var first_goal := ""
 
 const STAGES := [
 	{"title": "1 PREPARATION", "goal": "You are just outside the EVA hatch, holding the rail. The small unit on your back is your companion drone: while it is docked you fly on its nitrogen. Look at both nitrogen readings, then press %s."},
-	{"title": "2 SURFACE", "goal": "Clip your tether (%s) and move hand over hand along the rail: let go (%s), drift a little and take hold again. Reach %s."},
+	{"title": "2 SURFACE", "goal": "Clip your tether (%s) and move hand over hand along the rail (%s). Reach %s."},
 	{"title": "3 FREE FLIGHT", "goal": "Push off or thrust to the work site, the yellow fixtures on the tank beside the hatch, brake (%s, assisted) and grip one. Whatever speed you build you must take off again with gas."},
 	{"title": "4 DRONE DEPLOYMENT", "goal": "Release the drone (%s): its tongue spring pushes it off your back. Now you fly on the suit's own small reserve."},
 	{"title": "5 DRONE FLIGHT", "goal": "Take the drone (%s), fly to another fixture on the tank and inspect it: sensor nose on it within 2.5 m, then %s."},
@@ -59,7 +59,7 @@ func card() -> String:
 	var g: String = s["goal"]
 	match stage:
 		0: g = g % k.call("evaops.interact")
-		1: g = g % [k.call("evaops.tether"), k.call("evaops.grab"), _surface_goal()]
+		1: g = g % [k.call("evaops.tether"), k.call("evaops.fwd"), _surface_goal()]
 		2: g = g % k.call("evaops.brake")
 		3: g = g % k.call("evaops.dock")
 		4: g = g % [k.call("evaops.drone"), k.call("evaops.interact")]

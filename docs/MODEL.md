@@ -2306,11 +2306,12 @@ utility row.
   trunk handhold (rig `stages.trunk.handholds`), recovers onto the rail and checks in at the storeroom-port work station (PROTOTYPE
   placement), held on; the trunk's hatch frames are colliders from `stages.trunk.hatch_frames`. Steps and profile persist in the
   session ([LOCOMOTION.md](LOCOMOTION.md)); check `worker`.
-- **Inspection by suit and drone (WF-7, #91).** After check-in the work station offers one inspection: the training work fixture on propellant
-  tank `Fuel_Tank_I1_D2` nearest the EVA hatch hold. Suit up at the trunk's EVA airlock connector, go outside (EVA Operations at the hatch hold), hand
-  control to the drone, observe the fixture from aft, take control back, recover the drone, re-enter at the airlock; steps on the
-  session clock, the result (fixture, manifest component ID, range, finding) kept in the session and shown at the work station
-  ([LOCOMOTION.md](LOCOMOTION.md)); check `inspection`. PROTOTYPE task and suit-up point, SIMULATION_ONLY.
+- **Inspection by suit and drone (WF-7, #91).** After check-in the work station offers one inspection: panel fixture 25 of the Bow Shield
+  (`Brow_Panel_Fixtures_02`), seen from behind. Suit up at the trunk's EVA airlock connector, go outside (EVA Operations at the hatch
+  hold), go hand over hand along the rail to the next anchor, hand control to the drone, which flies 74 m behind the shield, observe the
+  fixture from aft, take control back, recover the drone, re-enter at the airlock; steps on the session clock, the result (fixture,
+  manifest component ID, range, finding) kept in the session and shown at the work station ([LOCOMOTION.md](LOCOMOTION.md)); check
+  `inspection`. PROTOTYPE task and suit-up point, SIMULATION_ONLY.
 - **From freight to service (WF-8, #92).** The build page (`engineering/build/`) places the assembly sequence at Luna Yard and marks
   each step's origin (yard-made from lunar stock, imported finished module, mixed, open), an INFERRED reading of Technology 43
   ISM-30 to ISM-36. It follows one Brow fixture set (`Brow_Panel_Fixtures_02`) from the lunar surface up the

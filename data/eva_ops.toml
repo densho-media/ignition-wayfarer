@@ -55,6 +55,7 @@ rescue_margin = 1.5                # the drone accepts a rescue only with this m
 rescue_max_target_speed_m_s = 0.8  # above this astronaut speed (ship frame) the drone refuses an approach: brake or tether first
 grab_speed_max_m_s = 0.5          # a hand can hold a hold up to this relative speed (training value; the suit glove load is OPEN)
 reach_m = 0.9                      # hand reach from the suit's mass centre to a hold (posed arm, eva_system.json hand controller ~0.4 m + shoulder offset)
+rail_pace_m_s = 0.30               # hand over hand along the handrail (training value; the eva_translate clip is authored at 0.20 m/s and played faster)
 push_dv_m_s = 0.30                 # a hand push-off from a hold: the impulse the arm gives (training value; eva_suit.toml mobility is OPEN)
 tether_length_m = 15.0             # PROTOTYPE tether (eva_route.py tether_reach_m is gameplay; tether_length_m OPEN, SIM-03)
 walk_speed_m_s = 0.6               # foot-restraint-free walking on the Brow under thrust (training)
@@ -136,6 +137,18 @@ lane_r_m = [14.0, 17.0]
 approach_from_hatch_m = 4.25
 approach_r_m = 9.0
 clearance_m = 0.75                 # straight from the approach point to every fixture (the docked pair)
+
+# The suit-and-drone inspection: one real handling fixture behind the Bow Shield's panels, the set the Luna Yard visit follows. The astronaut
+# waits at the handrail ([first_flight] surface goal) and the drone flies there and back between the tanks, the frames and the shield's truss.
+[brow_inspection]
+assembly = "Brow_Panel_Fixtures_02"
+fixture = 7                        # in that set: on the hatch's azimuth, 17.8 m from the ship axis
+standoff_m = 1.6                   # straight aft of the fixture, inside the sensor's 2.5 m
+way_clearance_m = 1.2              # from the drone's path to every solid part ...
+standoff_clearance_m = 0.8         # ... and between the truss members beside the fixture
+way_half_width_m = 5.0             # searched to each side of the hatch's azimuth
+cruise_m_s = 1.0                   # the drone's cruise on this way
+corner_m_s = 0.35                  # and at its bends
 
 # The flight round the ship (Explore Exterior tour, PROTOTYPE). Speeds are the MMU's flown range (0.3-0.6 m/s) and a faster training step.
 [tour]

@@ -397,13 +397,11 @@ func toggle_fast() -> void:
 		else "Time runs normally all the way.")
 
 ## Time runs fast on the long stretches by itself and drops back near a stop, at a contact and inside a keep-out zone.
-func _pace(dt: float) -> void:
-	var body: WfEvaBody = host.suit
-	if body.contacts > 0 or bool(host.hazard_now["suit"].get("inside", false)):
+func pace(dt: float, body: WfEvaBody, long_stretch: bool) -> void:
+	if body.contacts > 0 or bool(host.hazard_now[body.kind].get("inside", false)):
 		_fast_again_s = FAST_AGAIN_AFTER_S
 	_fast_again_s = maxf(0.0, _fast_again_s - dt)
-	var long_stretch := _turning_to_start or remaining_m() > FAST_STOP_SHORT_M
-	var wanted := travelling and time_runs_fast and long_stretch and _fast_again_s <= 0.0
+	var wanted := time_runs_fast and long_stretch and _fast_again_s <= 0.0
 	if wanted != fast:
 		fast = wanted
 		_apply_time()
@@ -459,7 +457,7 @@ func fly(dt: float) -> void:
 		correction = Vector3.ZERO
 	body.cmd_f = ctl.velocity_force(along * speed + correction)
 	body.cmd_t = ctl.attitude_torque(facing, TURN_RATE_RAD_S)
-	_pace(dt)
+	pace(dt, body, _turning_to_start or remaining_m() > FAST_STOP_SHORT_M)
 
 func _facing(forward: Vector3) -> Basis:
 	var out := Vector3(0, host.suit.global_position.y, host.suit.global_position.z)
@@ -533,7 +531,9 @@ func step(dt: float) -> void:
 # ---- pointer and words -----------------------------------------------------------------------------------------------------------------------
 
 func waypoint() -> Dictionary:
-	if not touring or resting() or viewing >= 0 or way.size() < 2:
+	if not touring:
+		return WfInspection.waypoint(host)
+	if resting() or viewing >= 0 or way.size() < 2:
 		return {}
 	var c := cost()
 	return {"p": way[leg], "label": str(checkpoints[suggested]["title"]), "distance_m": remaining_m(),

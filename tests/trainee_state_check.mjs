@@ -197,6 +197,12 @@ test('looking back at Luna later does not move the route, and a visitor who has 
   assert.equal(stageToResume(visitor), null);
 });
 
+test('an inspection saved before the handrail step keeps its place and its end', () => {
+  const steps = Object.keys(INSPECTION_LABELS), before = steps.filter(step => step !== 'handrail');
+  assert.deepEqual(inspectionStepsDone(sessionWith('select', 'suit', 'exit', 'handoff')), ['select', 'suit', 'exit', 'handrail', 'handoff']);
+  assert.deepEqual(inspectionStepsDone(sessionWith(...before)), steps);
+});
+
 test('the inspection of the ship session moves the route on, and a finished one completes it', () => {
   const t = trainee();
   t.visit('inspection');

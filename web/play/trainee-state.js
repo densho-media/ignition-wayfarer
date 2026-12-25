@@ -18,7 +18,7 @@ export const CHECKPOINTS = freeze([
   { id: 'lift', stops: ['lift'], open: buildStage },
   { id: 'harbor', stops: ['freight', 'harbor'], open: buildStage },
   { id: 'yard', stops: ['yard', 'qa', 'install'], open: buildStage },
-  { id: 'inspection', stops: ['select', 'suit', 'exit', 'handoff', 'observe', 'return', 'recover', 'reenter'],
+  { id: 'inspection', stops: ['select', 'suit', 'exit', 'handrail', 'handoff', 'observe', 'return', 'recover', 'reenter'],
     open: launcher('interior/', '#interior-shift') },
   { id: 'habitats', stops: ['SECTOR_A1', 'SECTOR_A2', 'SECTOR_A3', 'LAP_A', 'TUBE_A', 'TRUNK', 'DECK_B', 'SECTOR_B1', 'SECTOR_B2',
     'SECTOR_B3', 'LAP_B', 'BACK_A'], open: launcher('interior/', '') },

@@ -75,7 +75,7 @@
   },
   "droneBrakingForce_N": {
    "label": "Drone, full backward push",
-   "value": 18.576,
+   "value": 18.5839,
    "unit": "N",
    "mark": "model",
    "source": "data/simulations/wf_eva_ops.json"
@@ -92,7 +92,7 @@
    "value": 1.6,
    "unit": "m",
    "mark": "target",
-   "source": "godot/scripts/inspection.gd"
+   "source": "data/eva_ops.toml"
   },
   "radiatorArea_m2": {
    "label": "Effective hot radiator area",

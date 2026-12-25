@@ -132,26 +132,31 @@ func min_force() -> float:
 func step_goto(p_goal: Vector3, v_goal: Vector3, face: Vector3, v_max: float, up_hint := Vector3.UP) -> float:
 	var e := p_goal - body.global_position
 	var d := e.length()
-	var a_brk := float(g["autopilot_brake_fraction"]) * min_force() / body.total_mass()
-	var sp := minf(v_max, sqrt(2.0 * a_brk * d))
+	var sp := minf(v_max, sqrt(2.0 * braking_m_s2() * d))
 	var v_des := v_goal + (e / d * sp if d > 1e-4 else Vector3.ZERO)
+	track(v_des, face if face.length() > 0.01 else (e if d > 0.5 else Vector3.ZERO), up_hint)
+	return d
+
+func braking_m_s2() -> float:
+	return float(g["autopilot_brake_fraction"]) * min_force() / body.total_mass()
+
+## Thrust toward a velocity (world) with the nose (-Z) along `fwd`; zero keeps the present attitude.
+func track(v_des: Vector3, fwd: Vector3, up_hint: Vector3) -> void:
 	var dv := v_des - body.linear_velocity
 	var f_w := Vector3.ZERO
 	if dv.length() > float(g["deadband_m_s"]) * 0.5:
 		f_w = dv * body.total_mass() / maxf(0.6, float(g["brake_s"]) * 0.5)
 	body.cmd_f = clamp_f(body.global_transform.basis.orthonormalized().transposed() * f_w)
-	var fwd := face if face.length() > 0.01 else (e if d > 0.5 else Vector3.ZERO)
 	if fwd.length() > 0.01:
 		var z := -fwd.normalized()
 		var up := up_hint
 		if absf(z.dot(up)) > 0.95:
-			up = Vector3.RIGHT
+			up = Vector3.RIGHT if absf(z.x) < 0.9 else Vector3.UP
 		var x := up.cross(z).normalized()
 		var y := z.cross(x)
 		body.cmd_t = attitude_torque(Basis(x, y, z))
 	else:
 		body.cmd_t = rate_torque(Vector3.ZERO)
-	return d
 
 ## Assisted: turn to this attitude and hold it until the stick asks for something else.
 func face(target: Basis, turn_rate := INF) -> void:

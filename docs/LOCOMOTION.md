@@ -171,31 +171,37 @@ resuming them, the rings' phase on the session clock, and no step moving the bod
 ## Inspection by suit and drone (WF-7, #91)
 
 After the shift check-in, the work station offers one inspection task outside (`scripts/inspection.gd`, `WfInspection`), carried by
-the ship session (`WfSession.inspection`, kept in the page's session store) across the walk and EVA Operations. Eight steps, each
-stamped with the one session clock: select, suit up, go outside, hand control to the drone, observe, take control back, recover the
-drone, re-enter. SIMULATION_ONLY (FLIGHT_EVA is HOLD, 45 O-07); the task, the suit-up point and the finding are PROTOTYPE.
+the ship session (`WfSession.inspection`, kept in the page's session store) across the walk and EVA Operations. Nine steps, each
+stamped with the one session clock: select, suit up, go outside, reach the handrail anchor, hand control to the drone, observe, take
+control back, recover the drone, re-enter. SIMULATION_ONLY (FLIGHT_EVA is HOLD, 45 O-07); the task, the suit-up point and the finding
+are PROTOTYPE. A shift saved before the handrail step existed keeps its place: a later step on record counts the earlier ones as done.
 
-- **Target.** The training work fixture (EVA package `work_site`, on propellant tank `Fuel_Tank_I1_D2`) nearest the hatch hold, flown to
-  through the site's approach point and observed from 1.6 m off the tank. Tanks stand between the hatch and the Bow Shield, so no straight
-  drone leg reaches a shield fixture. Pure geometry from the package, so both perspectives name the same fixture.
+- **Target.** Panel fixture 25 of the Bow Shield, seen from behind, on the export node `Brow_Panel_Fixtures_02`. `eva_ops.py` picks the
+  fixture and a clear way of 74 m to it behind the shield (package `brow_inspection`, `data/eva_ops.toml`); the drone holds 1.6 m aft of
+  it. The shield's rim and truss hide about a third of the set from outside, which is why the look is from behind.
 - **Walk.** Use at the work station after check-in selects it ("Use · select inspection"). The suit rack is the trunk's EVA airlock
   connector (`Crew_Connector_Airlock_EVA`, yellow tag), worked held on the rail at the trunk's forward node, within 3.5 m of it along
   the trunk (PROTOTYPE): Use suits up, Use again goes outside.
-- **Outside.** EVA Operations opens at the hatch hold (rail anchor ANC_AFT_03) with the drone docked on the suit; the card names the next step and the
-  target's range. Drone (touch "Drone") hands the stick over, Undock releases it, the visitor flies it to the yellow-tagged fixture and
-  Use observes it with the sensor nose (within 2.5 m and 20°). Only the selected fixture counts; the result
-  names it and the tank it sits on by manifest component ID, the range, the angle off the nose, the ship
-  time and a visual finding. Astronaut takes control back, Dock sends the drone home on its docking autopilot (the touch recovery), and
-  Inside re-enters; re-entry counts with the drone docked and the astronaut holding the hatch. The drone gas used is counted.
+- **Outside.** EVA Operations opens at the hatch hold (rail anchor ANC_AFT_03) with the drone docked on the suit; the card names the next
+  step, the controls that do it and the target's range. The rail comes first: Along the rail (or the stick) takes the suit hand over hand
+  to anchor 8 (ANC_AFT_04), prone with the chest to the hull, where the docking approach on the back is clear. Drone hands the stick over,
+  Undock releases it, Fly there sends it along the clear way, and any stick input takes over. On arrival the view changes to the drone's
+  own camera. Use observes within 2.5 m and 20°. Only the selected fixture counts; the result names it by manifest component ID, the
+  range, the angle off the nose, the ship time and a visual finding. Astronaut takes control back, Dock sends the drone home on its
+  docking autopilot, and Inside re-enters; re-entry counts with the drone docked by its flight and the astronaut holding the hatch. The
+  drone gas used is counted.
+- **Interrupted.** Going inside or reloading keeps where suit and drone are, the hold and the gas; the recovery goes on from there. A
+  training reset puts the drone back on the suit, which does not count as a recovery.
 - **Back in.** The walk opens at the trunk's forward node by the EVA airlock (COAST, rings phased by the session clock), the suit comes
   off, and the work station's Use shows the inspection log with the clock times out and in. A reload keeps all of it.
 - **Limits.** The passage from the trunk's EVA connector to the hatch hold outside is not modelled. One inspection per session; no fleet, no adopted drone counts.
 
 **Check** `-- --check-inspection` (`check_inspection.gd`, WF_GODOT_INSPECTION, runtime-export check `inspection`, and natively on the
 web package in `web_play.build`): starts at the work station (the route itself is the worker check's), presses each step's touch button
-after finding it in the scene's touch controls (one step by the desktop key), flies the drone to the stand-off through its own thrusters
-and gas (the EVA check's goto), and asserts the selected fixture is the one observed and named by its tank, the eight steps are in order
-on a clock that never runs back, the drone used gas and docked again, the astronaut kept hold of the rail, the result survives the
+after finding it in the scene's touch controls (some steps by the desktop key), takes the rail by touch
+and by key, sends the drone to the fixture through its own thrusters and gas, takes over by the stick on the way, goes inside and back out
+during the recovery, and asserts the selected fixture is the one observed and named by its component ID, the nine steps are in order
+on a clock that never runs back, the drone touched nothing, used gas and docked again, the astronaut kept hold of the rail, the result survives the
 session store's JSON round trip, and the work station shows it after re-entry.
 
 ## Explore Exterior: magnetic boots in drift

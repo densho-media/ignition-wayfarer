@@ -6,17 +6,18 @@ extends RefCounted
 ##
 ## Modes: MANUAL (the player flies, or nothing fires), HOLD (keep station), FOLLOW (a station beside the astronaut), RETURN_ASTRONAUT
 ## (to the approach gate behind the suit, then the docking approach), RETURN_SHIP (to the station's service socket), RESCUE (the
-## state machine below).
+## state machine below), TO_SITE (to the stand-off behind the Bow Shield fixture, then HOLD). Long stretches follow WfDroneWay.
 ##
 ## Rescue: REQUEST -> CHECK (gas, cartridges, astronaut speed) -> either FETCH (to the station -> ACQUIRE a cartridge with arm B ->
 ## CARRY to the astronaut -> PRESENT: arm B seats it in the empty dock channel) or SHARE (approach and dock: the pair then flies on the
 ## drone's gas). Success only when the suit's available delta-v has actually risen. Every refusal names its reason.
 
-enum Mode { MANUAL, HOLD, FOLLOW, RETURN_ASTRONAUT, RETURN_SHIP, RESCUE }
-const MODE_NAMES := ["MANUAL", "HOLD", "FOLLOW", "RETURN TO ASTRONAUT", "RETURN TO SHIP", "RESCUE"]
+enum Mode { MANUAL, HOLD, FOLLOW, RETURN_ASTRONAUT, RETURN_SHIP, RESCUE, TO_SITE }
+const MODE_NAMES := ["MANUAL", "HOLD", "FOLLOW", "RETURN TO ASTRONAUT", "RETURN TO SHIP", "RESCUE", "FLYING TO THE SHIELD FIXTURE"]
 
 var ops                               # the WfEvaOps scene (bodies, world, docking)
 var ctl: WfEvaControl
+var way: WfDroneWay
 var mode := Mode.MANUAL
 var phase := ""                       # docking / rescue sub-state
 var hold_at := Vector3.ZERO
@@ -37,12 +38,16 @@ var avoid_wp = null                   # obstacle waypoint (Vector3) or null
 func _init(o, c: WfEvaControl) -> void:
 	ops = o
 	ctl = c
+	way = WfDroneWay.new(o, c)
 
 func set_mode(m: int) -> void:
 	mode = m
 	phase = ""
 	avoid_wp = null
 	hold_at = ops.drone.global_position
+	way.clear()
+	ctl.hold_pos = false
+	ctl.face(ops.drone.global_transform.basis)
 	stuck_t = 0.0
 	_last_d = INF
 
@@ -150,9 +155,39 @@ func step(dt: float) -> void:
 				say("Drone: holding at the station socket.")
 		Mode.RESCUE:
 			_rescue(dt)
+		Mode.TO_SITE:
+			_to_site(dt)
 
-func _goto(goal: Vector3, v_goal: Vector3, face: Vector3, dt: float, vmax := -1.0) -> float:
+func flies_by_itself() -> bool:
+	return mode not in [Mode.MANUAL, Mode.HOLD]
+
+func toggle_site_flight() -> void:
+	if mode == Mode.TO_SITE:
+		set_mode(Mode.HOLD)
+		say("Drone: stopping and holding here.")
+	elif not ops.pkg.has("brow_inspection"):
+		say("This build has no way to the Bow Shield fixture.", false)
+	else:
+		set_mode(Mode.TO_SITE)
+		say("Drone: flying behind the Bow Shield to its fixture. Your stick takes over at any time.")
+
+const SITE_FACING_DEG := 3.0
+
+func _to_site(dt: float) -> void:
 	var d: WfEvaBody = ops.drone
+	var site: Dictionary = ops.pkg["brow_inspection"]
+	var face := WfEvaPkg.v(site["p"]) - WfEvaPkg.v(site["standoff"])
+	var dist := _goto(WfEvaPkg.v(site["standoff"]), Vector3.ZERO, face, dt)
+	if dist < 0.08 and d.linear_velocity.length() < 0.03 and rad_to_deg((-d.global_transform.basis.z).angle_to(face)) < SITE_FACING_DEG:
+		set_mode(Mode.HOLD)
+		hold_at = WfEvaPkg.v(site["standoff"])
+		ops.look_through_the_drone()
+		say("Drone: holding %.1f m behind the fixture. You see through its camera (%s changes the view)." % [face.length(), ops.key("evaops.camera")])
+
+func _goto(goal: Vector3, v_goal: Vector3, face: Vector3, dt: float, vmax := -1.0, up := Vector3.ZERO) -> float:
+	var d: WfEvaBody = ops.drone
+	if avoid_wp == null and way.step(goal, dt, minf(vmax if vmax > 0.0 else INF, _gas_speed_limit_m_s())):
+		return d.global_position.distance_to(goal)
 	var target := goal
 	# obstacle avoidance: look ahead along the planned path; on a hit, detour to a point off the surface
 	var path := goal - d.global_position
@@ -171,8 +206,11 @@ func _goto(goal: Vector3, v_goal: Vector3, face: Vector3, dt: float, vmax := -1.
 			target = avoid_wp
 	var vm := vmax if vmax > 0.0 else float(ctl.g["transit_speed_m_s"])
 	# never build up more speed than the gas left can take off again, twice over (canted-nozzle losses included)
-	vm = minf(vm, maxf(0.02, 0.25 * d.dv_left() * d.alloc.gas_efficiency()))
-	return ctl.step_goto(target, v_goal if target == goal else Vector3.ZERO, face, vm, ops.suit.global_transform.basis.y)
+	vm = minf(vm, _gas_speed_limit_m_s())
+	return ctl.step_goto(target, v_goal if target == goal else Vector3.ZERO, face, vm, up if up != Vector3.ZERO else ops.world.rail_up)
+
+func _gas_speed_limit_m_s() -> float:
+	return maxf(0.02, 0.25 * ops.drone.dv_left() * ops.drone.alloc.gas_efficiency())
 
 # --------------------------------------------------------------------------------------------------------------------------- docking
 ## Docked pose and approach gate of the drone (world), from the package dock transform and the suit's present pose.
@@ -197,7 +235,7 @@ func _dock_approach(dt: float) -> void:
 	if phase == "" or phase == "TO GATE":
 		phase = "TO GATE"
 		var gp := T.origin + back * gate
-		var dist := _goto(gp, s.linear_velocity, face, dt)
+		var dist := _goto(gp, s.linear_velocity, face, dt, -1.0, T.basis.y)
 		if dist < 0.06 and (d.linear_velocity - s.linear_velocity).length() < 0.04:
 			phase = "FINAL"
 	elif phase == "FINAL":
@@ -214,6 +252,7 @@ func _dock_approach(dt: float) -> void:
 		var rel := (d.linear_velocity - s.linear_velocity).length()
 		if e.length() <= float(ns["capture_m"]) and rel <= float(ops.pkg["drone"]["approach_speed_max_m_s"]) and ang <= float(ns["align_tol_deg"]):
 			ops.capture()
+			ops.docked_by_flight = true
 			say("Drone: captured and latched (%.0f mm, %.3f m/s, %.1f deg)." % [e.length() * 1000.0, rel, ang])
 			if mode == Mode.RESCUE:
 				_rescue_done()
@@ -347,7 +386,7 @@ func _rescue(dt: float) -> void:
 				return
 			# hold station behind the suit with arm B's shoulder within reach of the channel
 			var goal := T.origin + back * 0.32
-			var dist := _goto(goal, s.linear_velocity, -back, dt, rescue_speed)
+			var dist := _goto(goal, s.linear_velocity, -back, dt, rescue_speed, s.global_transform.basis.y)
 			_stuck(dist, dt, "approach to the astronaut obstructed")
 			if dist < 0.1 and (d.linear_velocity - s.linear_velocity).length() < 0.03:
 				phase = "PRESENT"

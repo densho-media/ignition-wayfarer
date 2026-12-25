@@ -410,6 +410,13 @@ def brow_panel_fixtures(s):
     return out
 
 
+def brow_panel_fixture_grips(s):
+    """Where each fixture of brow_panel_fixtures is held, by assembly: the middle of its flange's free end."""
+    post_and_flange, end = 48, 12
+    return {f['name']: [tuple(sum(q[i] for q in f['vertices'][k-end:k])/end for i in range(3)) for k in range(post_and_flange, len(f['vertices'])+1, post_and_flange)]
+            for f in brow_panel_fixtures(s)}
+
+
 def rear_construction_screen(s):
     """Every part between the truss aft envelope and the skin's aft face at its own radius (sampled at the vertices)."""
     fails = []
