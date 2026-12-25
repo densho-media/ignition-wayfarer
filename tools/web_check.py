@@ -1155,6 +1155,57 @@ SITE_SHARDS = MAIN_SHARDS | {'main-viewer': ('viewer',), 'equivalence-eva': ('pa
 FAILED_INPUT_WAIT_S = 5
 
 
+def check_fixture_in_service(page, out, record_check, url):
+    """Ship 3D finds the fixture the Yard released, with its record, and names nothing it cannot match (#246)."""
+    ready = '!!(window.wayfarer && window.wayfarer.fixture() && document.querySelector("#fixture .fixture-body").children.length > 1)'
+    moment = "(() => { const v = window.buildSeq?.visit(); return v && {stop: v.stop, scenario: v.scenario, installed: v.installed}; })()"
+
+    def state():
+        return page.js("(() => { const f = window.wayfarer?.fixture()?.state(); return f && {...f, text: document.querySelector('.fixture-body').textContent, "
+                       "overflow: document.documentElement.scrollWidth > innerWidth}; })()")
+
+    def click(text):
+        page.js(f"[...document.querySelectorAll('.fixture-body :is(button, a)')].find(b => b.textContent === '{text}').click()")
+
+    def press(text):
+        click(text)
+        page.frames()
+        time.sleep(1)
+
+    def opened(address):
+        page.send('Page.navigate', {'url': 'about:blank'})
+        page.send('Page.navigate', {'url': url + 'viewer/' + address})
+        page.wait(ready, 300)
+        page.frames()
+        return state()
+
+    left_at = page.js(moment)
+    page.js("document.querySelector('#vscan a[href*=fixture]').click()")
+    page.wait(ready, 300)
+    repaired = state()
+    press('Close up')
+    page.screenshot(out / 'phone_fixture_in_service.png')
+    press('Single out its set')
+    alone = state()['single']
+    press('Single out its set')
+    page.send('Page.reload')
+    time.sleep(1)
+    page.wait(ready, 300)
+    reloaded = state()
+    click('Back to the Yard')
+    time.sleep(1)
+    page.wait('!!(window.buildSeq && window.buildSeq.visit() && window.buildSeq.visit().live)', 300)
+    back_at = page.js(moment)
+    clean, free, missing = opened('#fixture=25&yard=pass'), opened('#fixture=25'), opened('#fixture=99&yard=repair')
+    record_check('viewer: the fixture the Yard released is found in service with its record, survives a reload and leads back to the same moment', bool(left_at and repaired and reloaded)
+                 and (repaired['number'], repaired['scenario'], repaired['marked']) == (25, left_at['scenario'], 2) and alone == 'set'
+                 and (reloaded['number'], reloaded['scenario']) == (25, 'repair') and back_at == left_at and not repaired['overflow'],
+                 repaired=repaired, alone=alone, reloaded=reloaded, left_at=left_at, back_at=back_at)
+    record_check('viewer: a clean fixture shows its clean record, a free visit claims none and an unknown number names nothing', bool(clean and free and missing)
+                 and (clean['scenario'], clean['marked']) == ('pass', 1) and (free['number'], free['scenario']) == (25, None) and 'without a Yard record' in free['text']
+                 and (missing['problem'], missing['scenario'], missing['marked']) == ('missing', None, 0), clean=clean, free=free, missing=missing)
+
+
 def run_main(url, release, build, binary, sandbox, out, record_check, metrics, sections=MAIN_SECTIONS):
     """The visitor's walk in one browser: start page, Explore Ship, Explore Interior and Explore Exterior, switching and memory, phone, review.
     sections: 'viewer' (Explore Ship's interaction checks), 'play' (the experiences and the switching chain), 'phone' (the start page
@@ -1939,7 +1990,7 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                             phase = lambda at: (scrub_to(at), page.js("window.buildSeq.visit().inspection.phase"))[1]
                             there, back = [phase(at) for at in (690, 705, 720, 745)], [phase(at) for at in (745, 720, 705, 690)]
                             record_check('build: seeking in a repair gives the same moment both ways, and the end leads to the ship in service', there == back[::-1]
-                                         and len(set(there)) == 4 and links == ['../../interior/', '#trace-service'], there=there, back=back, links=links)
+                                         and len(set(there)) == 4 and links == ['../../interior/', '../../viewer/#fixture=25&yard=repair'], there=there, back=back, links=links)
                             page.js("document.querySelector('#stage').scrollIntoView({block: 'center'})")
                             x, y = page.centre_of('#build-view')
                             page.touch('touchStart', [(x, y)])
@@ -1989,6 +2040,11 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                             record_check('build: a trainee joins at Luna Yard, keeps the place and is led aboard to the crew shift, no game file yet', unasked is None and bool(joined) and joined['at'] == 'yard'
                                          and aboard['at'] == 'inspection' and bool(start) and start == {'forward': '#interior-shift', 'overflow': False, 'game': 0},
                                          unasked=unasked, joined=joined, aboard=aboard, start=start)
+                            page.js('history.back()')
+                            if page.wait('!!(window.buildSeq && window.buildSeq.visit() && window.buildSeq.visit().live)', 300):
+                                check_fixture_in_service(page, out, record_check, url)
+                            else:
+                                record_check('build: going back from the walk returns to the visit', False)
                         else:
                             record_check('build: the visit to Luna Yard opens on the loaded ship', False)
                     else:

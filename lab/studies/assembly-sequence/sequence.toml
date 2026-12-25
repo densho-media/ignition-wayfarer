@@ -587,6 +587,21 @@ name = "a Brow panel fixture set"
 step = "shield"
 why = "It is a small part of the ship that starts as lunar metal and ends in service, so its whole life can be followed on this site."
 
+[[trace.connects]]
+name = "Shield skin"
+line = "The fixture stands on the back of a replaceable panel in this skin."
+parts = ["Shield_Skin"]
+
+[[trace.connects]]
+name = "Panel joints"
+line = "The joints divide the skin into panels that can be lifted out one at a time."
+parts = ["Brow_Joint_*"]
+
+[[trace.connects]]
+name = "Shield truss"
+line = "The frame behind the skin carries the panels."
+parts = ["Truss_*"]
+
 [[trace.stage]]
 id = "surface"
 name = "Lunar surface"
@@ -678,6 +693,6 @@ ref = "WF-7"
 status = "SIMULATION"
 origin = "local"
 chain = "Crew and drones inspect installed parts in operation."
-part = "On an Explore Interior shift a suited worker inspects a part in service the same way: a drone observes a training fixture on a propellant tank."
+part = "Fixture 25 of this set is in service behind the Bow Shield. On an Explore Interior shift a drone observes it from behind, and the visit to Luna Yard ends with a close look at it in Ship 3D."
 link = ["../../interior/", "Go aboard and inspect a part"]
 view = "ship"
