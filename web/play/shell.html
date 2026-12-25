@@ -84,6 +84,7 @@ $GODOT_HEAD_INCLUDE
 const GODOT_CONFIG = $GODOT_CONFIG;
 const GODOT_THREADS_ENABLED = $GODOT_THREADS_ENABLED;
 const WAYFARER_PACKS = {"files": {}, "needs": {}};
+const WAYFARER_SOUND = "sound.js";
 (function () {
   const status = document.getElementById('status');
   const detail = document.getElementById('detail');
@@ -116,6 +117,14 @@ const WAYFARER_PACKS = {"files": {}, "needs": {}};
   }
   showExperience(experience);
   window.wayfarerScene = showExperience;          // called by the engine when a scene change switches the experience
+  window.wayfarerLoadSound = () => {
+    if (document.getElementById('sound-maker')) return;
+    const script = document.createElement('script');
+    script.id = 'sound-maker';
+    script.src = WAYFARER_SOUND;
+    script.onerror = () => setTimeout(() => script.remove(), 5000);
+    document.head.append(script);
+  };
   const ALLOWED = ['--disable-render-loop', '--fixed-fps', '30', '60', '--', '--touch', '--no-touch', '--touch-probe', '--check-excursion',
                    '--eva', '--check-eva-ops', '--check-locomotion', '--excursion', '--hatch', '--first-flight',
                    '--systems', '--check-systems', '--deadship', '--check-deadship', '--airflow', '--check-airflow', '--shared-air', '--check-shared-air',
@@ -124,9 +133,8 @@ const WAYFARER_PACKS = {"files": {}, "needs": {}};
                    '--strategy=shed_dark_b', '--strategy=shed_economy', '--strategy=keep_garden', '--strategy=short_reserve',
                    '--await-player', '--tour', '--shift', '--walkway', '--helm', '--training', '--check-flight', '--check-voyage-helm', '--check-worker', '--check-inspection', '--check-journey', '--check-airlock',
                    '--graphics=auto', '--graphics=high', '--graphics=medium', '--graphics=low', '--benchmark'];   // SYS-001 / DS-1 / SYS-002, WF-6 / WF-7 browser checks
-  // The game has no sound, yet Godot's sound output, once started, wakes a hidden tab about 930 times a second (#291). When the ship gets
-  // sound (#245), remove this and suspend the sound while the page is hidden instead.
-  const NO_SOUND_YET = ['--audio-driver', 'Dummy'];
+  // Godot's sound output, once started, wakes a hidden tab about 930 times a second (#291).
+  const SOUND_COMES_FROM_THE_PAGE = ['--audio-driver', 'Dummy'];
   const asked = new URLSearchParams(location.search).getAll('arg');
   const args = asked.filter(a => ALLOWED.includes(a));
   function stopWith(text, label, action) {
@@ -480,7 +488,7 @@ const WAYFARER_PACKS = {"files": {}, "needs": {}};
       packState[name] = 'ready with the engine';
       return startPack(fileOf(name), packPath(name));
     }),
-  ]).finally(() => clearInterval(startWatch)).then(() => engine.start({ args: ['--main-pack', GODOT_CONFIG.mainPack, ...NO_SOUND_YET, ...args] })).then(() => {
+  ]).finally(() => clearInterval(startWatch)).then(() => engine.start({ args: ['--main-pack', GODOT_CONFIG.mainPack, ...SOUND_COMES_FROM_THE_PAGE, ...args] })).then(() => {
     status.hidden = true;
     window.wayfarerPlay = { state: 'running', args, experience, start_ms: Math.round(performance.now() - started) };
     setTimeout(endFullOffer, FULL_SCREEN_OFFER_MS);

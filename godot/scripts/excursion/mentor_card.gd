@@ -24,6 +24,7 @@ const LIMIT := Color(1.0, 0.42, 0.30)
 var text := RichTextLabel.new()
 var chart := Control.new()
 var rows: Array = []              # [name, share 0..1, value text, limit share or -1]
+var words := ""
 var _shown := ""
 var _placed_for: Array = []
 var _placed_size := Vector2.ZERO
@@ -53,8 +54,9 @@ func _init() -> void:
 	add_child(box)
 	visible = false
 
-func show_words(speaker: String, words: String, actions: String, certainty: String, bars: Array) -> void:
-	var out := "[color=#%s][b]%s[/b][/color]\n%s" % [EDGE.to_html(false), speaker, words]
+func show_words(speaker: String, said: String, actions: String, certainty: String, bars: Array) -> void:
+	words = said
+	var out := "[color=#%s][b]%s[/b][/color]\n%s" % [EDGE.to_html(false), speaker, said]
 	if certainty != "":
 		out += "\n[color=#%s]%s[/color]" % [QUIET.to_html(false), certainty]
 	if actions != "":

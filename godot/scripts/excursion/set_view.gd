@@ -253,7 +253,7 @@ func leave() -> void:
 		return
 	active = false
 	bar.visible = false
-	WfInput.overlay.controls_button.modulate.a = 1.0
+	WfInput.overlay.corner.modulate.a = 1.0
 	host.camera.current = true
 	host.layer.visible = true
 	host.walk_override = Vector3.INF
@@ -417,9 +417,9 @@ func _under_a_card(rect: Rect2) -> bool:
 
 ## Along the lower edge, right of the page's Exit link and the Controls button where those stand there.
 func _place_bar(view: Vector2) -> void:
-	var controls := WfInput.overlay.controls_button as Button
+	var controls := WfInput.overlay.corner as Control
 	controls.modulate.a = 1.0 if bar.visible else 0.0
-	var left := controls.get_global_rect().end.x + BAR_MARGIN_PX if controls.is_visible_in_tree() else BAR_MARGIN_PX
+	var left := controls.get_global_rect().end.x + BAR_MARGIN_PX if WfInput.overlay.controls_button.is_visible_in_tree() else BAR_MARGIN_PX
 	bar.size = Vector2(minf(BAR_WIDEST_PX, view.x - left - BAR_MARGIN_PX), 0.0)
 	bar.position = Vector2(maxf(left, (view.x - bar.size.x) * 0.5), view.y - bar.size.y - BAR_MARGIN_PX)
 

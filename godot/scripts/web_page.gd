@@ -99,3 +99,18 @@ static func answer_painted(tree: SceneTree) -> void:
 static func publish(name: String, state: Dictionary) -> void:
 	if _web():
 		JavaScriptBridge.eval("window.%s = %s;" % [name, JSON.stringify(state)], true)
+
+## Runs a line of page script and returns its answer, or null without a page.
+static func ask(script: String):
+	return JavaScriptBridge.eval(script, true) if _web() else null
+
+## A visitor's setting: in the browser's own storage where there is one, and in a file.
+static func keep(browser_key: String, path: String, text: String) -> void:
+	ask("try{localStorage.setItem(%s,%s)}catch(e){}" % [JSON.stringify(browser_key), JSON.stringify(text)])
+	var file := FileAccess.open(path, FileAccess.WRITE)
+	if file != null:
+		file.store_string(text)
+
+static func kept(browser_key: String, path: String) -> String:
+	var text = ask("(function(){try{return localStorage.getItem(%s)||''}catch(e){return ''}})()" % JSON.stringify(browser_key))
+	return str(text) if text else FileAccess.get_file_as_string(path) if FileAccess.file_exists(path) else "null"

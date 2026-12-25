@@ -8,7 +8,7 @@ extends CanvasLayer
 ## press to confirm.
 
 var I: Node                                  # the WfInput autoload (parent)
-var state := ""                              # "" | listen | conflict | validate | codex
+var state := ""                              # "" | listen | conflict | validate | codex | sound
 var mode := ""                               # setup | discover | rebind | add
 var queue: Array = []                        # action ids still to capture
 var current := ""                            # the action being captured
@@ -49,7 +49,13 @@ var toast_box := PanelContainer.new()
 var toast_t := 0.0
 var card_done_t := 0.0
 var stack := VBoxContainer.new()
+var corner := HBoxContainer.new()            # beside the page's Exit link (web/play/shell.html, bottom left)
 var controls_button := Button.new()          # CTRL-001: the pointer route to the Control Codex in every experience
+var sound_button := Button.new()
+var sound_pick := 0
+var sound_returns_to := ""
+var caption_label := Label.new()
+var caption_box := PanelContainer.new()
 
 func _ready() -> void:
 	I = get_parent()
@@ -123,20 +129,37 @@ func _ready() -> void:
 	toast_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	toast_box.add_child(toast_label)
 	stack.add_child(toast_box)
-	controls_button.focus_mode = Control.FOCUS_NONE
-	controls_button.add_theme_font_size_override("font_size", 15)
-	for st in ["normal", "hover", "pressed"]:
-		controls_button.add_theme_stylebox_override(st, WfReviewGuide._box(Color(0.05, 0.06, 0.08, 0.86) if st == "normal" else Color("2C2D31"),
-			WfReviewGuide.C_NEXT if st != "normal" else Color("3a4652"), 4, 6))
-	controls_button.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
-	controls_button.offset_left = 84                 # beside the page's Exit link (web/play/shell.html, bottom left)
-	controls_button.offset_bottom = -8
-	controls_button.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	controls_button.tooltip_text = "Show and change your controls"
-	controls_button.pressed.connect(open_codex)
-	add_child(controls_button)
+	_style(caption_label, 16, WfReviewGuide.C_TITLE)
+	caption_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	caption_label.custom_minimum_size = Vector2(300, 0)
+	caption_box.add_theme_stylebox_override("panel", WfReviewGuide._box(Color(0.05, 0.05, 0.06, 0.92), Color("5F5E5A"), 8, 8))
+	caption_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	caption_box.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	caption_box.visible = false
+	caption_box.add_child(caption_label)
+	stack.add_child(caption_box)
+	corner.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
+	corner.offset_left = 84
+	corner.offset_bottom = -8
+	corner.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	corner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	corner.add_theme_constant_override("separation", 8)
+	add_child(corner)
+	_corner_button(controls_button, "Show and change your controls", open_codex)
+	_corner_button(sound_button, "Sound, spoken guidance and captions", open_sound)
+	WfSound.changed.connect(_refresh)
 	I.bindings_changed.connect(_refresh)
 	_show()
+
+func _corner_button(b: Button, tip: String, press: Callable) -> void:
+	b.focus_mode = Control.FOCUS_NONE
+	b.add_theme_font_size_override("font_size", 15)
+	for st in ["normal", "hover", "pressed"]:
+		b.add_theme_stylebox_override(st, WfReviewGuide._box(Color(0.05, 0.06, 0.08, 0.86) if st == "normal" else Color("2C2D31"),
+			WfReviewGuide.C_NEXT if st != "normal" else Color("3a4652"), 4, 6))
+	b.tooltip_text = tip
+	b.pressed.connect(press)
+	corner.add_child(b)
 
 func _style(l: Label, size: int, c: Color) -> void:
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -208,6 +231,22 @@ func lesson_done(l: Dictionary) -> void:
 		card_done_t = 3.0
 	_show()
 
+func open_sound() -> void:
+	if state in ["listen", "conflict", "validate"]:
+		return
+	sound_returns_to = state
+	_enter_modal()
+	state = "sound"
+	message = ""
+	_show()
+
+func _close_sound() -> void:
+	if sound_returns_to == "codex":
+		state = "codex"
+		_show()
+	else:
+		_leave_modal()
+
 func toast(text: String) -> void:
 	toast_label.text = text
 	toast_t = 5.0
@@ -259,6 +298,7 @@ func _compact_layout() -> void:
 	card.custom_minimum_size.x = w
 	card_body.custom_minimum_size.x = w - 30.0
 	toast_label.custom_minimum_size.x = w - 20.0
+	caption_label.custom_minimum_size.x = minf(300.0, w - 20.0)
 	# the first free place: the right column, then the centre, then the left; never over a panel or a touch control. With no
 	# room (a phone held sideways with the systems card and the map open) the card waits, hidden, until a panel closes.
 	stack.set_anchors_preset(Control.PRESET_TOP_LEFT)
@@ -295,6 +335,7 @@ func card_shown() -> bool:
 	return card.visible and stack.modulate.a > 0.0
 
 func _process(dt: float) -> void:
+	_show_captions()
 	if I.compact():
 		_compact_layout()
 	if state in ["listen", "validate"] and not armed and not Input.is_anything_pressed():
@@ -324,6 +365,7 @@ func handle(e: InputEvent) -> void:
 		"conflict": _on_conflict(e)
 		"validate": _on_validate(e)
 		"codex": _on_codex(e)
+		"sound": _on_sound(e)
 
 func _key(e: InputEvent) -> int:
 	return e.keycode if e is InputEventKey and e.pressed and not e.echo else KEY_NONE
@@ -593,8 +635,30 @@ func _on_codex(e: InputEvent) -> void:
 		_cycle_deadzone()
 	elif k == KEY_S:
 		_cycle_sensitivity()
+	elif k == KEY_A:
+		open_sound()
 	elif e.is_action_pressed("ui.confirm") and not e.is_echo():
 		_rebind(I.ACTIONS[codex_pick].id)
+
+func _on_sound(e: InputEvent) -> void:
+	var k := _key(e)
+	var jb: int = e.button_index if e is InputEventJoypadButton and e.pressed else -1
+	if k == KEY_ESCAPE or (e.is_action_pressed("ui.cancel") and not e.is_echo()):
+		_close_sound()
+	elif k == KEY_UP or jb == JOY_BUTTON_DPAD_UP:
+		_pick_sound_row(sound_pick - 1)
+	elif k == KEY_DOWN or jb == JOY_BUTTON_DPAD_DOWN:
+		_pick_sound_row(sound_pick + 1)
+	elif e.is_action_pressed("ui.confirm") and not e.is_echo():
+		_press_sound_row(sound_pick)
+
+func _pick_sound_row(i: int) -> void:
+	sound_pick = posmod(i, WfSound.ROWS.size())
+	_show()
+
+func _press_sound_row(i: int) -> void:
+	sound_pick = i
+	WfSound.press(WfSound.ROWS[i][0])
 
 func _toggle_all() -> void:
 	codex_all = not codex_all
@@ -721,6 +785,8 @@ func _show() -> void:
 	panel.visible = modal
 	controls_button.visible = not modal and I.experience != "" and not I.compact()
 	controls_button.text = "Controls  %s" % I.label("ui.codex")
+	sound_button.visible = controls_button.visible
+	sound_button.text = "Sound: %s" % WfSound.value_text("on")
 	for c in buttons.get_children() + hints.get_children() + hints2.get_children():
 		c.queue_free()
 	body2.visible = false
@@ -779,6 +845,8 @@ func _show() -> void:
 			_button("Choose again", _choose_again)
 		"codex":
 			_show_codex()
+		"sound":
+			_show_sound()
 
 ## CTRL-001 setup panel: one question per essential action, Move forward first.
 func _show_setup(a: Dictionary) -> void:
@@ -801,6 +869,16 @@ func _show_setup(a: Dictionary) -> void:
 	if not Input.get_connected_joypads().is_empty() and I.setup_ids(setup_exp).all(func(i): return I.events_of(i).any(func(x): return I._kind(x) == "joypad")):
 		_button("Play with the controller", controller_only)
 
+func _show_sound() -> void:
+	title.text = "SOUND"
+	body.text = WfSound.ABOUT
+	_hint("Up / Down arrow", "choose")
+	_hint(I.label("ui.confirm"), "switch", "next")
+	_hint("Esc", "back" if sound_returns_to == "codex" else "close", "exit")
+	for i in WfSound.ROWS.size():
+		_button(WfSound.row_text(WfSound.ROWS[i]), _press_sound_row.bind(i), i == sound_pick)
+	_button("Close (Esc)", _close_sound)
+
 func _show_codex() -> void:
 	title.text = "CONTROLS"
 	# the list takes what the window leaves (the visible rect is in UI units, so a larger text size gives it fewer rows)
@@ -814,6 +892,7 @@ func _show_codex() -> void:
 	_hint("Backspace", "suggested")
 	_hint("Tab", "this experience" if codex_all else "all contexts")
 	_hint("H", "hold / toggle")
+	_hint("A", "sound")
 	_hint("Esc", "close", "exit")
 	for g in _codex_groups():
 		var hl := Label.new()
@@ -853,6 +932,7 @@ func _show_codex() -> void:
 	_button("Dead zone %.2f" % I.stick_deadzone, _cycle_deadzone)
 	_button("Sensitivity ×%.2f" % I.stick_sensitivity, _cycle_sensitivity)
 	_button("Graphics: %s" % I.quality.setting_label(), _cycle_graphics)
+	_button("Sound and captions (A)", open_sound)
 	_button("Replay lessons", _replay)
 	_button("Close (Esc)", _leave_modal)
 
@@ -935,6 +1015,10 @@ func _scroll_to(r: Control) -> void:
 func _pick(i: int) -> void:
 	codex_pick = i
 	_show()
+
+func _show_captions() -> void:
+	caption_label.text = WfSound.caption_text()
+	caption_box.visible = caption_label.text != "" and state == ""
 
 func _show_card() -> void:
 	toast_box.visible = toast_label.text != "" and state == ""
