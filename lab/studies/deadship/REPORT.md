@@ -2861,7 +2861,8 @@ as entities and a second ring. That needed a new reusable model, SYS-003 (§40).
 > the same equations to 10⁻¹⁰ K. All 20 reference cases of DS-2C and DS-3 keep their verdict, and every reported peak temperature stays
 > within 0.01 K; reported peak humidity moves by at most 0.0013. One end state differs: in DS-3 `nothing`, ring A returns to 24.0 °C
 > after the plant restarts, where the earlier coil left it running away to 91.5 °C, so the time above the heat limit falls from 950.5 to
-> 681.0 person-hours. The numbers below are kept as first computed.
+> 681.0 person-hours. Of the 385 sensitivity runs one verdict changes, `nothing` with a 300 W/K hull path: HUMIDITY_LIMIT instead of
+> HEAT_LIMIT, because that false runaway no longer happens. The numbers below are kept as first computed.
 
 `src/wayfarer/ring_services.py` (pure, standard library), its package `wf_ring_services.json` and the Godot mirror
 `godot/scripts/systems/ring_services.gd` (`WfRingServices`).
