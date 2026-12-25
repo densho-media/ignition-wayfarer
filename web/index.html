@@ -72,7 +72,7 @@
 
   <div class="dv-ride" id="ride">
     <h2>Ride through the ship in 60 seconds</h2>
-    <figure><video id="ride-film" muted playsinline controls preload="none" poster="ride/ride.webp" width="1280" height="720" aria-label="A 60-second ride: round the outside, in through the docking port, along the trunk, down the crew tube, through the garden and out to the engines">
+    <figure><video id="ride-film" muted playsinline controls preload="none" data-poster="ride/ride.webp" width="1280" height="720" aria-label="A 60-second ride: round the outside, in through the docking port, along the trunk, down the crew tube, through the garden and out to the engines">
       <source src="ride/ride-small.mp4" type="video/mp4" media="(max-width: 699px)"><source src="ride/ride.mp4" type="video/mp4">
       <track kind="captions" src="ride/ride.vtt" srclang="en" label="English"></video><span class="dv-tc">Model</span></figure>
   </div>
@@ -166,6 +166,10 @@ fetch('release.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).t
 }).catch(() => {});
 const ride = document.getElementById('ride-film');
 ride.addEventListener('play', () => { ride.textTracks[0].mode = 'showing'; }, { once: true });
+new IntersectionObserver((entries, near) => {
+  if (!entries.at(-1).isIntersecting) return;
+  ride.poster = ride.dataset.poster; near.disconnect();
+}, { rootMargin: '600px' }).observe(ride);
 const savesData = matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData;
 if (!savesData && 'IntersectionObserver' in window) {
   let pausedByVisitor = false, scrolledAway = false;
