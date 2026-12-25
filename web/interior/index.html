@@ -22,6 +22,7 @@
       <p><b>Try this:</b> Press Start, click the view to look around, and walk with your chosen keys or the left thumb.</p>
       <button type="button" class="secondary" data-wos-dismiss>Hide</button>
     </aside>
+  <div id="route" hidden></div>
   <section class="panel">
     <p id="size">The engine and the ship package download when you press Start.</p>
     <div class="wos-starts">
@@ -32,6 +33,7 @@
     <p id="cap" class="note"></p>
     <p class="wos-alt">Prefer something else? <a href="../exterior/">Go outside instead</a> · <a href="../viewer/">The ship in 3D</a> · <a href="../simulations/">Simulations</a></p>
   </section>
+  <div id="engineer" hidden></div>
   </div>
   </div>
   <section class="grid2">
@@ -82,6 +84,10 @@ function wosNoPlay(why) {
 </script>
 <script src="../play/launch.js"></script>
 <script>if (window.wayfarerLaunch) wayfarerLaunch({ hash: '#interior', touch: true }); else wosNoPlay('the interactive build is not part of this release');</script>
+<script type="module">
+import { showRouteOnStartPage } from '../play/trainee-route.js';
+showRouteOnStartPage({ root: document.getElementById('route'), engineerRoot: document.getElementById('engineer'), page: 'interior/' });
+</script>
 <script src="../wos.js" defer></script>
 </body>
 </html>

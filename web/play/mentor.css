@@ -28,3 +28,15 @@
 .mentor ul { margin: 0 0 12px; padding-left: 20px; }
 .mentor li { margin-bottom: 6px; overflow-wrap: anywhere; }
 @media (max-width: 480px) { .mentor .mentor-act button { flex: 1 1 100%; } }
+/* Where the trainee is on the route (trainee-route.js). */
+.route { max-width: 760px; margin: 0; padding: 12px 14px; background: var(--surface-1); border: 1px solid var(--line-strong); border-radius: var(--r-2); }
+.route[hidden] { display: none; }
+.route p { margin: 0 0 8px; }
+.route .route-at:focus { outline: none; }
+.route .route-act { display: flex; flex-wrap: wrap; gap: 0 8px; }
+.route .route-act > * { min-height: 44px; display: inline-flex; align-items: center; }
+.route .route-quiet { padding: 0 10px 0 0; border: 0; background: none; font: 14px var(--font); letter-spacing: normal; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.route summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; }
+.route summary::before { content: "+"; width: 1.2em; color: var(--muted); }
+.route details[open] > summary::before { content: "−"; }
+.route ol { margin: 0 0 8px; padding-left: 24px; }

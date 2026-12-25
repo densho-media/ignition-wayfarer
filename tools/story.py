@@ -652,13 +652,15 @@ BUILD_ORIGINS = {'local': 'made at Luna Yard from lunar stock delivered through 
                  'both': 'lunar freight and imported modules both pass here'}
 
 
-# The visit's controls (#180); web/engineering/build-yard.js fills the captions, the scan and the stops, with or without the 3D view.
+# The visit's controls (#180); web/engineering/build-yard.js fills the captions, the scan, the stops and the trainee's route, with or without the 3D view.
 BUILD_VISIT = '''<div class="visit" id="visit" hidden>
     <div class="vtools" role="toolbar" aria-label="The visit"><button type="button" id="vprev" aria-label="Previous stop">◀</button>
       <button type="button" id="vplay" aria-pressed="false">▶ Play</button><button type="button" id="vnext" aria-label="Next stop">▶</button>
       <input type="range" id="vscrub" min="0" max="1000" value="0" aria-label="Place in the visit"></div>
+    <div id="vroute" hidden></div>
     <div class="vscan" id="vscan" hidden></div>
     <article class="caption" id="vcaption" aria-live="polite">Loading the visit…</article>
+    <div id="vengineer"></div>
     <div class="vtools"><button type="button" id="vfollow" aria-pressed="false">Follow the part</button>
       <button type="button" id="vreset">Start over</button><button type="button" id="vleave">Leave the visit</button></div>
     <p class="note vhint">Drag or pinch the picture to look around on your own at any stop.</p>

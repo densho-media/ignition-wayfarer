@@ -28,6 +28,8 @@ class TraineeState(unittest.TestCase):
         cls.addClassCleanup(folder.cleanup)
         cls.module = Path(folder.name) / 'trainee-state.mjs'
         shutil.copy2(ROOT / 'web/play/trainee-state.js', cls.module)
+        route = (ROOT / 'web/play/trainee-route.js').read_text()
+        (Path(folder.name) / 'trainee-route.mjs').write_text(route.replace("'./trainee-state.js'", "'./trainee-state.mjs'"))
         listed = subprocess.run([NODE, '--input-type=module', '-e', LIST_CHECKPOINTS, cls.module.as_uri()], check=True, capture_output=True, text=True)
         cls.checkpoints = {c['id']: c for c in json.loads(listed.stdout)}
 
@@ -48,6 +50,12 @@ class TraineeState(unittest.TestCase):
     def test_inspection_stops_are_the_games_steps(self):
         steps = re.search(r'const STEPS := (\[.*?\])', (ROOT / 'godot/scripts/inspection.gd').read_text()).group(1)
         self.assertEqual(self.stops('inspection'), json.loads(steps))
+
+    def test_inspection_steps_are_worded_as_in_the_game(self):
+        labels = r'"?(\w+)"?: ["\']([^"\']+)["\']'
+        game = re.search(r'const LABELS := \{(.*?)\}', (ROOT / 'godot/scripts/inspection.gd').read_text(), re.S).group(1)
+        page = re.search(r'INSPECTION_LABELS = \{(.*?)\}', (ROOT / 'web/play/trainee-route.js').read_text(), re.S).group(1)
+        self.assertEqual(re.findall(labels, page), re.findall(labels, game))
 
     def test_habitat_stops_are_the_tours_checkpoints(self):
         tour = (ROOT / 'godot/scripts/excursion/tour.gd').read_text()

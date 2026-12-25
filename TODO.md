@@ -929,6 +929,8 @@ candidates of all nine classes are separate accessory assets (docs/ACCESSORIES.m
     WF-8 (#92) added the step origins and the followed part from Luna Harbor to service; open there: the origin split is INFERRED
     (no owner row says which modules are imported), canon gives the yard and the freight chain no geometry or positions (ISM-30
     numerics OPEN; the page's visit to Luna Yard, #180, is staged) and its frame rate is not measured on a real phone; a later step could show the transfer to the ISM-31 proving ground once canon places it.
+    The trainee's route (#201) runs from the Moon to the walk's start page; the habitats, experiments and flight parts only link to their pages (#200, #203),
+    the shift's inspection looks at a training fixture on a tank, not at the Brow set followed here, and the route has no entry on Discover yet.
   - Visual identity (WEB-005, docs/WEB_IDENTITY.md): owner answer on a radiation-shielding function of its own (the site files WL-008 and P05 under
     SHIELD). Real-GPU check that the fixed scene layer costs nothing while scrolling.
 - [ ] **P03 — Optional compliant-tether stress study. PARKED, owner-led.** Do only when OD-038/required interaction needs it; do not
