@@ -96,6 +96,9 @@ package's native reference), measured on 2026-11-08:
 sides, with the visible figure. It fails when a limb is more than 4 cm (a stepping foot 10 cm) inside a drawn object or behind a collision
 surface, when the body gets stuck, or when the camera comes closer to a surface than its own ball.
 
+**Check** `-- --check-return` (`check_return.gd`, WF_GODOT_RETURN): the walk starts at kept places every 2 m round both rings; it fails
+where the visitor does not end up standing there. A body more than 0.3 m beyond the deck is put back to where it last stood.
+
 **Check** `-- --check-forward --tour` (`check_forward.gd`, WF_GODOT_FORWARD): the whole tour with the Forward key alone on the rails, never
 turning the view there and pressing Use where the body rests, then both drums and tube bends in both directions from four starting views.
 

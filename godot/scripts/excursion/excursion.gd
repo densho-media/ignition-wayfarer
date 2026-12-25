@@ -144,6 +144,7 @@ var ship_ops: WfShipOps = null   # Deadship DS-2C "Borrowed Air" / DS-3 "Dark Bu
 var ship_ops_check: WfShipOpsCheck = null
 var worker_check: WfWorkerCheck = null
 var lap_check: WfLapCheck = null
+var return_check: WfReturnCheck = null
 var helm_check: WfHelmLookoutCheck = null
 var forward_check: WfForwardCheck = null
 # LOCO-001 (docs/LOCOMOTION.md): the start (RING: on ring A's deck with the rings turning, the default; STATION: the full excursion from the
@@ -431,6 +432,9 @@ func _ready() -> void:
 	elif "--check-lap" in OS.get_cmdline_user_args():
 		lap_check = WfLapCheck.new()
 		lap_check.run(self)
+	elif "--check-return" in OS.get_cmdline_user_args():
+		return_check = WfReturnCheck.new()
+		return_check.run(self)
 	elif "--check-forward" in OS.get_cmdline_user_args():
 		forward_check = WfForwardCheck.new()
 		forward_check.run(self)
@@ -865,9 +869,7 @@ func _ring_start(k0 := 0, place := {}) -> void:
 		var on_the_circuit := _feet_on(WfWalkPlace.free_spot(self, k0, left_at))
 		if left_at.distance_to(on_the_circuit) < left_at.distance_to(stand):
 			stand = on_the_circuit
-	actor.global_position = stand
-	PhysicsServer3D.body_set_state(actor.get_rid(), PhysicsServer3D.BODY_STATE_TRANSFORM, actor.global_transform)
-	actor.linear_velocity = Vector3.ZERO
+	_stand_at(stand)
 	view_out = true
 	var nxt := WfLine.g(c["circuit_m"][1]) - actor.global_position if left_at == Vector3.INF else WfWalkPlace.vector(place, "heading")
 	nxt -= loco.deck_up() * nxt.dot(loco.deck_up())
@@ -879,6 +881,37 @@ func _ring_start(k0 := 0, place := {}) -> void:
 	_closure_colliders()
 	_apply_mechanisms()
 	_log("ring_start", {"pos": _vec(actor.global_position)})
+
+## Upright on the deck there: a capsule left lying in another part of the ring's attitude reaches through the walls beside it.
+func _stand_at(place: Vector3) -> void:
+	var up := -Vector3(0, place.y, place.z).normalized()
+	actor.global_transform = Transform3D(Basis(Vector3.RIGHT, up, Vector3.RIGHT.cross(up)), place)
+	actor.linear_velocity = Vector3.ZERO
+	actor.angular_velocity = Vector3.ZERO
+	PhysicsServer3D.body_set_state(actor.get_rid(), PhysicsServer3D.BODY_STATE_TRANSFORM, actor.global_transform)
+	PhysicsServer3D.body_set_state(actor.get_rid(), PhysicsServer3D.BODY_STATE_LINEAR_VELOCITY, Vector3.ZERO)
+	PhysicsServer3D.body_set_state(actor.get_rid(), PhysicsServer3D.BODY_STATE_ANGULAR_VELOCITY, Vector3.ZERO)
+	_last_stand = place
+
+const THROUGH_THE_DECK_M := 0.3
+var _last_stand := Vector3.INF
+var put_back := 0
+
+func through_the_deck() -> bool:
+	if move != "WALK":
+		return false
+	var outward := Vector2(actor.global_position.y, actor.global_position.z).length()
+	return outward > float(stages["circuit"][walk_zone]["floor_radius_m"]) + THROUGH_THE_DECK_M
+
+## No crew member can pass the deck, so a body beyond it goes back to where it last stood.
+func _keep_inside_the_ring() -> void:
+	if through_the_deck():
+		put_back += 1
+		_log("through_the_deck", {"pos": _vec(actor.global_position), "back_to": _vec(_last_stand)})
+		_stand_at(_last_stand if _last_stand != Vector3.INF else _landing_stand(WfFrames.ring_index(walk_zone)))
+		_last_pos = Vector3.ZERO
+	elif actor.standing:
+		_last_stand = actor.global_position
 
 func _landing_stand(k: int) -> Vector3:
 	var c: Dictionary = stages["circuit"]["RING_" + "AB"[k]]
@@ -1069,6 +1102,7 @@ func tucked() -> bool:
 
 func enter_walk(zone: String) -> void:
 	move = "WALK"
+	_last_stand = Vector3.INF
 	_clear_of_ladder = false
 	walk_zone = zone
 	actor.off_ladder()
@@ -1658,7 +1692,32 @@ func _line_transitions(cmd: float) -> void:
 		if ls >= line.length() - 1e-6 and (cmd > 0.0 or _lv_before > 0.0):
 			enter_walk(line.zone)
 
+const SIDESTEPS_M := [0.2, 0.4, 0.6]
+const FREE_AHEAD_M := 0.7
+const HELD_UP_BELOW_M_S := 0.3
+const FEET_CLEAR_M := 0.05
+
+## A ladder or a post held square on stops the capsule dead; where the way on is free within a short sidestep, the walk goes round it.
+## A wall or a shut door has no such way and still stops the body.
+func _round_a_narrow_obstacle(wish: Vector3) -> Vector3:
+	if wish.length() < 0.1 or not actor.standing or actor.linear_velocity.dot(wish.normalized()) > HELD_UP_BELOW_M_S:
+		return wish
+	var up := loco.deck_up()
+	var ahead := (wish - up * wish.dot(up)).normalized()
+	var stance := actor.global_transform.translated(up * FEET_CLEAR_M)
+	var met := KinematicCollision3D.new()
+	if not actor.test_move(stance, ahead * FREE_AHEAD_M, met) or not (met.get_collider() as CollisionObject3D).collision_layer & OBSTACLE_LAYER:
+		return wish
+	var across := up.cross(ahead)
+	for step_m: float in SIDESTEPS_M:
+		for way: float in [1.0, -1.0]:
+			var aside := across * way * step_m
+			if not actor.test_move(stance, aside) and not actor.test_move(stance.translated(aside), ahead * FREE_AHEAD_M):
+				return (across * way + ahead * 0.2).normalized() * wish.length()
+	return wish
+
 func _step_walk(dt: float) -> void:
+	_keep_inside_the_ring()
 	if not _clear_of_ladder:
 		_step_clear_of_ladder()
 	var b := ref_basis() * Basis.from_euler(Vector3(0, yaw, 0))
@@ -1678,7 +1737,7 @@ func _step_walk(dt: float) -> void:
 		# Shift, so the walk was all a phone player ever got)
 		var push := Vector2(r, f).length()
 		run = not back_only and push > 0.1 and (WfInput.held("exc.run") or (WfInput.device == "touch" and push >= TOUCH_RUN_PUSH))
-	loco.step(dt, d, run, back_only, jump_queued)
+	loco.step(dt, _round_a_narrow_obstacle(d), run, back_only, jump_queued)
 	jump_queued = false
 	# the circuit record: the ring angle the body has covered
 	var k := WfFrames.ring_index(walk_zone)
@@ -2171,13 +2230,27 @@ func _fit_field_of_view() -> void:
 	field_of_view_now = clampf(up_down, field_of_view_deg, 95.0) if _upright() else field_of_view_deg
 	camera.fov = field_of_view_now
 
-## Which way the body on a line faces: the rungs in a crew tube, else along its travel.
+const TURNING_ROUND_FROM_M_S := 0.05
+const BODY_TURN_DEG_S := 150.0
+var _way_on_line := 1.0
+var _facing_shown := Vector3.ZERO
+
+## Which way the body on a line faces: the rungs in a crew tube, else the way it travels, turning round without a jump.
 func _facing_on_line(up: Vector3) -> Vector3:
-	var fwd := line.tangent(ls)
+	if absf(lv) > TURNING_ROUND_FROM_M_S:
+		_way_on_line = signf(lv)
+	var fwd := line.tangent(ls) * _way_on_line
 	if line.zone != "SHIP" and ls > float(line.marks["hold"]):
 		fwd = _toward_ladder()
 	fwd -= up * fwd.dot(up)
-	return fwd.normalized() if fwd.length() > 0.1 else WfLocomotion._any_perp(up)
+	fwd = fwd.normalized() if fwd.length() > 0.1 else WfLocomotion._any_perp(up)
+	var was := _facing_shown - up * _facing_shown.dot(up)
+	if was.length() < 0.1:
+		_facing_shown = fwd
+		return fwd
+	var most := deg_to_rad(BODY_TURN_DEG_S) * get_process_delta_time()
+	_facing_shown = was.normalized().rotated(up, clampf(was.signed_angle_to(fwd, up), -most, most))
+	return _facing_shown
 
 func _toward_ladder() -> Vector3:
 	return WfLine.g(stages["tube" if line.zone == "RING_A" else "tube_b"]["toward_ladder"])
@@ -3089,7 +3162,7 @@ func _place_desktop_hud() -> void:
 
 ## Where the tour's marker may not stand: the HUD's boxes and the ring map.
 func pointer_obstacles() -> Array:
-	return [hud_goal, hud_prompt, hud_check, hud_status, ring_map, _page(), set_view.open_button if set_view != null else null].filter(func(c): return c != null and c.is_visible_in_tree()) \
+	return [hud_goal, hud_prompt, hud_check, hud_status, ring_map, gravity_dial, _page(), set_view.open_button if set_view != null else null].filter(func(c): return c != null and c.is_visible_in_tree()) \
 		.map(func(c): return (c as Control).get_global_rect())
 
 func _step_list() -> Array:

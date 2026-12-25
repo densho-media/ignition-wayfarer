@@ -7,6 +7,7 @@ extends RefCounted
 ## number shown is measured on the body. Presentation and progress only: the motion is the walk's. SIMULATION_ONLY.
 
 const REACH_M := 3.0
+const MARKER_AHEAD_M := 6.0
 const BEACON_HEIGHT_M := 2.2
 const LABEL_BELOW_THE_TOP_M := 0.15
 const BEACON_RADIUS_M := 0.22
@@ -321,12 +322,12 @@ func waypoint() -> Dictionary:
 	if cp["kind"] == "drum":
 		goal = "ACCESS_A"
 	if here == goal and cp["kind"] in ["point", "back", "deck"]:
-		return {"p": cp["p"], "frame": _frame(cp), "label": str(cp["title"])}
+		return _along_the_deck(int(cp["ring"]), cp["p"], str(cp["title"]))
 	if here == goal and cp["kind"] == "lap":
 		return {}
 	if here.begins_with("RING_"):
 		var k := 0 if here == "RING_A" else 1
-		return {"p": _landing(k), "frame": host.frames[host.ring_ids[k]], "label": "Ladder to the trunk"}
+		return _along_the_deck(k, _landing(k), "Ladder to the trunk")
 	if here.begins_with("ACCESS_"):
 		var k := 0 if here == "ACCESS_A" else 1
 		var L: WfLine = host.lines[here]
@@ -337,6 +338,22 @@ func waypoint() -> Dictionary:
 	if cp["kind"] == "trunk":
 		return {"p": cp["p"], "frame": host.frames["STATIONARY"], "label": str(cp["title"])}
 	return {"p": host.opening_point(dest), "frame": host.frames["STATIONARY"], "label": "Ring %s's opening" % "AB"[dest]}
+
+## On a deck the marker keeps a few steps ahead on the walking circuit, since the straight line to the other side crosses the ring's middle.
+func _along_the_deck(k: int, goal: Vector3, label: String) -> Dictionary:
+	var way := _along_ring(k, _here_point(), goal)
+	return {"p": _point_along(way, MARKER_AHEAD_M), "frame": host.frames[host.ring_ids[k]], "label": label, "distance_m": path_length(way)}
+
+static func _point_along(way: Array, along_m: float) -> Vector3:
+	var left := along_m
+	for i in range(1, way.size()):
+		var a: Vector3 = way[i - 1]
+		var b: Vector3 = way[i]
+		var step_m := a.distance_to(b)
+		if step_m > left:
+			return a.lerp(b, left / step_m)
+		left -= step_m
+	return way[-1]
 
 func waypoint_world(w: Dictionary) -> Vector3:
 	var f: Dictionary = w["frame"]

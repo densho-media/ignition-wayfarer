@@ -47,6 +47,8 @@ CHECKS = [
          scene='scenes/excursion.tscn', marker='"result":"PASS"'),
     dict(name='lap-b', args=['--fixed-fps', '60', 'res://scenes/excursion.tscn', '--quit-after', '60000', '--', '--check-lap', '--ring=B'],
          scene='scenes/excursion.tscn', marker='"result":"PASS"'),
+    dict(name='return', args=['--fixed-fps', '60', 'res://scenes/excursion.tscn', '--quit-after', '60000', '--', '--check-return'],
+         scene='scenes/excursion.tscn', marker='"result":"PASS"'),
     # WF-6 (#90): the worker's route from ring A's deck up the crew tube, through the drum into the trunk, free float, a handhold catch,
     # recovery and the work station, by touch actions and desktop keys; WF_GODOT_WORKER.
     dict(name='worker', args=['--fixed-fps', '60', 'res://scenes/excursion.tscn', '--quit-after', '60000', '--', '--check-worker'],
