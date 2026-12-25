@@ -547,6 +547,12 @@ once by the first perspective (`WfSession.ship_scene()`, `manifest()`) and reuse
 (the walk's Outside touch button or `exc.eva`, EVA's Inside or `evaops.exit`). It publishes `window.wayfarerSession` every 2 s (clock,
 perspective, place, the place left from, switch times, loads); the `walk` part of `web_check.py` checks the round trip on a phone.
 
+**Continuity (#203).** A scene writes its part into the session on `WfSession.keeping` (before the record is written and before a change of
+perspective): `walk` (`WfWalkPlace`), `habitat` (tour and engineer), `spacewalk`, `on_shift`, beside `inspection`, `worker` and `flight`. The page
+reads that record and never writes progress into it: `web/play/trainee-route.js` moves the visitor's own route (`wayfarer-trainee`) on from it, puts the
+button forward that goes on where they left, and shows the way back aboard on a simulation (`wos.trainee_strip`). Check:
+`scenes/excursion.tscn -- --check-journey --tour` (`check_journey.gd`), and `tests/verify_trainee_route_browser.cjs` for the pages.
+
 **Flight and helm (WF-9, #93).** `WfSession.flight` (`scripts/flight/flight_model.gd`, `WfFlightModel`) is the ship's flight: it reads
 `generated/wf_flight_v1.json` (copied from `data/simulations/` by `runtime-export` and the web package; written by
 `python3 lab/studies/flight-state/runtime_scenario.py` from the #88 study), integrates in float64 with a Runge-Kutta-Nyström step on the

@@ -34,6 +34,7 @@ var fps_frames := 0
 var fps_time := 0.0
 var fps := 0.0
 var check: Node = null
+var view_clear := false
 
 func _ready() -> void:
 	model = WfSession.flight
@@ -164,7 +165,7 @@ func _layout() -> void:
 	var side := clampf(minf(vs.x, vs.y) * 0.34, 120.0, 300.0) if vs.y >= 500.0 else 120.0
 	map.size = Vector2(side, side)
 	map.position = Vector2(left, vs.y - side - (EDGE_PX if compact else PAGE_BUTTONS_PX))
-	keys.visible = not compact
+	keys.visible = not compact and not view_clear
 	keys.text = WfKeySymbols.rich(_keys_text(), KEY_ICON_PX)
 	keys.custom_minimum_size.x = minf(wide - side - EDGE_PX, 980.0)
 	keys.size = Vector2(keys.custom_minimum_size.x, 0)
@@ -334,6 +335,7 @@ func _unhandled_input(e: InputEvent) -> void:
 			aim_at_goal()                         # each Cam press looks past the ship toward where it goes
 		"helm.kind": _other_flight()
 		"helm.map": map.visible = not map.visible
+		"helm.clear": clear_view(not view_clear)
 		"helm.test": next_test()
 		"helm.reset":
 			model.reset()
@@ -344,6 +346,17 @@ func _unhandled_input(e: InputEvent) -> void:
 		"helm.inside": go("interior")
 		_: return
 	get_viewport().set_input_as_handled()
+
+## An upright phone's top row has no room for every button, so the one that clears the view joins the thumb's.
+func held_upright() -> bool:
+	var screen := get_viewport().get_visible_rect().size
+	return screen.y > screen.x
+
+func clear_view(clear: bool) -> void:
+	view_clear = clear
+	for panel in [hud, map]:
+		panel.visible = not clear
+	_layout()
 
 const BODY_OFF_CENTRE_MAX := deg_to_rad(24.0)
 
@@ -419,19 +432,21 @@ func next_test() -> void:
 func touch_state() -> Dictionary:
 	if model == null or not model.ok:
 		return {}
+	if view_clear:
+		return {"move": "", "look": true, "actions": [], "utility": [["helm.clear", "Show all"]], "probe": touch_probe, "panels": [note]}
 	if voyage_helm != null:
 		return voyage_helm.touch_state().merged({"probe": touch_probe})
 	var acts := [["helm.warp_up", "Warp +", "primary"], ["helm.warp_down", "Warp −", "nav"],
 		["helm.throttle_up", "Thr +", "game"], ["helm.throttle_down", "Thr −", "game"],
 		["helm.yaw_right", "Right", "game"], ["helm.yaw_left", "Left", "game"],
 		["helm.guide", "Plan" if model.mode == "GUIDE" else "Guide", "game"]]
-	var util := [["helm.camera", "Cam"], ["helm.map", "Map"], ["helm.outside", "Outside"], ["helm.inside", "Inside"]]
-	var menu := [["helm.pitch_up", "Course up"], ["helm.pitch_down", "Course down"],
+	var util := [["helm.camera", "Cam"], ["helm.clear", "Clear"], ["helm.outside", "Outside"], ["helm.inside", "Inside"]]
+	var menu := [["helm.map", "Map"], ["helm.pitch_up", "Course up"], ["helm.pitch_down", "Course down"],
 		["helm.test", "Distance test" if test == null else "Next distance"], ["helm.reset", "New flight"], ["helm.kind", "Voyage from the Yard"]]
 	return {"move": "", "look": true, "actions": acts, "utility": util, "menu": menu, "probe": touch_probe, "panels": [hud, map, note]}
 
 func touch_probe() -> Dictionary:
-	return {"scene": "helm", "met": model.met, "warp": model.warp(), "mode": model.mode, "test": test.name if test != null else "",
+	return {"scene": "helm", "met": model.met, "warp": model.warp(), "mode": model.mode, "test": test.name if test != null else "", "clear": view_clear,
 		"fps": snappedf(fps, 0.1)}
 
 ## Review stills (-- --shots=<dir>, needs a rendering display): the parking orbit, burn 1, the coast with the map, the Mars orbit and

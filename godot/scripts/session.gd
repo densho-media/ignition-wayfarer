@@ -13,6 +13,7 @@ const SHIP := "res://generated/wayfarer_docked.glb"
 const MANIFEST := "res://generated/manifest_docked.json"
 const SCENES := {"interior": "res://scenes/excursion.tscn", "exterior": "res://scenes/eva_ops.tscn", "helm": "res://scenes/helm.tscn"}
 const STORE := "wayfarerSession"        # sessionStorage key (web): the clock, place and switches survive a page reload
+const EVA_CLEAR_OF_BURNS_S := 600.0
 const PUBLISH_S := 2.0                  # window.wayfarerSession and the place lookup, every two seconds (a ~6k-part scan)
 const SCHEMA := 1
 const NOT_A_PLACE := ["character", "drone_proxy"]   # the visitor's own body and the drones move with them: never "where" they are
@@ -25,6 +26,15 @@ var place := {}                         # {id, label, perspective, clock_s}: the
 var arrived_from := {}                  # the place the last perspective was left from (the new perspective names it on arrival)
 var restored := false                   # the clock came back from the page's session store (a reload)
 var worker := {}                        # WF-6 (#90): the worker's shift steps and measured gravity profile (WfWorker), kept across perspectives
+## #203: what the perspectives leave here, so that a trip to another one, to another page or a reload loses nothing
+signal engine_waits
+signal keeping                          # before the record is written or the perspective changes: a scene writes its part now
+var walk := {}                          # where the visitor stood in the walk (WfWalkPlace)
+var habitat := {}                       # {tour, engineer}: the habitat's places seen and what the engineer has shown
+var spacewalk := {}                     # the stops seen on the flight round the ship (WfExteriorTour)
+var on_shift := false                   # the walk is the crew shift, not the free tour
+var held_inside := ""                   # why the page's spacewalk opened as the walk instead
+var flight_waits := false               # the mission clock stands: the next burn would start with the visitor outside
 var inspection := {}                    # WF-7 (#91): the inspection task's target, steps (session clock) and result (WfInspection)
 ## WF-9 (#93): the ship's flight (WfFlightModel): one heliocentric state on its own mission clock, advanced here every tick in every
 ## perspective (the helm sets throttle, course and time warp; walking away leaves it flying at 1x). clock_s stays the crew's own time
@@ -50,7 +60,11 @@ func _ready() -> void:
 
 func _physics_process(dt: float) -> void:
 	clock_s += dt
-	if flight != null and not flight_held:
+	var burn_would_start := perspective == "exterior" and flight != null and flight.ok and flight.starts_a_burn_within(dt)
+	if burn_would_start and not flight_waits:
+		engine_waits.emit()
+	flight_waits = burn_would_start
+	if flight != null and not flight_held and not flight_waits:
 		flight.tick(dt)
 
 ## Begins a new flight: "voyage" (moored at the Luna Yard) or "training" (the Mars training flight from the Earth parking orbit).
@@ -67,7 +81,9 @@ func eva_hold() -> String:
 	if flight is WfVoyage and (flight as WfVoyage).under_tow():
 		return "EVA held: tugs are pulling the ship out of the Yard. Go outside once it drifts clear."
 	if flight != null and flight.thrusting():
-		return "EVA held: the main engine is thrusting (%s). Go outside in a coast." % flight.phase_name()
+		return "EVA held: the main engine is thrusting (%s) and would leave you behind. Go outside in a coast." % flight.phase_name()
+	if flight != null and flight.ok and flight.starts_a_burn_within(EVA_CLEAR_OF_BURNS_S):
+		return "EVA held: the ship is about to fire its main engine. Go outside after the burn."
 	return ""
 
 ## WF-9: one line on the flight for the walk and the spacewalk (mission time, phase, distance to where it goes).
@@ -77,6 +93,8 @@ func flight_line() -> String:
 	var line := "Flight T+%s · %s" % [WfFlightModel.met_text(flight.met), flight.phase_name()]
 	if flight is WfVoyage and (flight as WfVoyage).phase in ["MOORED", "PORT"]:
 		return line
+	if flight_waits:
+		return line + " · waits with its engine until you are inside"
 	return line + " · %s %s" % [flight.target_name(), WfFlightModel.dist_text(flight.target_distance_m())]
 
 func _process(dt: float) -> void:
@@ -148,6 +166,7 @@ func switch(to: String) -> void:
 	if not SCENES.has(to) or to == perspective:
 		return
 	_locate()
+	keeping.emit()
 	_switch_from = perspective
 	_run_at_ship_time()
 	_switch_t0 = Time.get_ticks_usec()
@@ -157,6 +176,11 @@ func switch(to: String) -> void:
 	# deferred: a switch arrives inside the old scene's input handler, which still marks the event handled after this returns;
 	# in the split Web package the scene opens once its resource packs are mounted (WfPacks)
 	WfPacks.switch_to(SCENES[to], to)
+
+## The page asked for the spacewalk while eva_hold() forbids it: the walk opens and says why.
+func open_inside_instead() -> void:
+	held_inside = eva_hold()
+	switch("interior")
 
 ## Time warp belongs to the helm: a person walking or outside lives at 1x, whether they left the helm or opened another start.
 func _run_at_ship_time() -> void:
@@ -253,12 +277,15 @@ func part_at(p: Vector3, prefix := "") -> Dictionary:
 
 ## window.wayfarerSession for the page and the checks, and the page's session store (the clock and place outlive a reload).
 func publish() -> void:
+	keeping.emit()
 	var rec := {"schema": SCHEMA, "clock_s": snappedf(clock_s, 0.01), "perspective": perspective, "place": place,
 		"arrived_from": arrived_from, "switches": switches, "loads": loads, "restored": restored, "parts": _index.size(), "locate_ms": snappedf(locate_ms, 0.1),
-		"worker_steps": (worker.get("done", {}) as Dictionary).keys(), "inspection": inspection, "flight": flight_record()}
+		"worker_steps": (worker.get("done", {}) as Dictionary).keys(), "inspection": inspection, "flight": flight_record(),
+		"walk": walk, "habitat": habitat, "spacewalk": spacewalk, "on_shift": on_shift, "flight_waits": flight_waits}
 	WfWebPage.publish("wayfarerSession", rec)
 	if OS.has_feature("web") and Engine.has_singleton("JavaScriptBridge"):
-		var keep := JSON.stringify({"schema": SCHEMA, "clock_s": rec["clock_s"], "place": place, "switches": switches.size(), "worker": worker, "inspection": inspection,
+		var keep := JSON.stringify({"schema": SCHEMA, "clock_s": rec["clock_s"], "place": place, "perspective": perspective, "switches": switches.size(), "worker": worker, "inspection": inspection,
+			"walk": walk, "habitat": habitat, "spacewalk": spacewalk, "on_shift": on_shift,
 			"flight": flight.save() if flight != null and flight.ok else {}, "flight_kind": flight_kind(),
 			"flight_days": flight.met / 86400.0 if flight != null and flight.ok else 0.0}, "", true, true)   # full precision: the flight resumes bit for bit
 		JavaScriptBridge.eval("try { sessionStorage.setItem(%s, %s); } catch (e) {}" % [JSON.stringify(STORE), JSON.stringify(keep)], true)
@@ -270,8 +297,9 @@ func _restore() -> void:
 	var d = JSON.parse_string(str(raw)) if raw != null and str(raw) != "" else null
 	if d is Dictionary and int(d.get("schema", 0)) == SCHEMA:
 		clock_s = maxf(0.0, float(d.get("clock_s", 0.0)))
-		worker = d.get("worker", {}) if d.get("worker", {}) is Dictionary else {}
-		inspection = d.get("inspection", {}) if d.get("inspection", {}) is Dictionary else {}
+		for part in ["worker", "inspection", "walk", "habitat", "spacewalk"]:
+			set(part, d.get(part, {}) if d.get(part, {}) is Dictionary else {})
+		on_shift = bool(d.get("on_shift", false))
 		if d.get("flight", {}) is Dictionary and not (d.get("flight", {}) as Dictionary).is_empty() and flight != null:
 			_restore_flight(d["flight"], str(d.get("flight_kind", "training")))
 		restored = true

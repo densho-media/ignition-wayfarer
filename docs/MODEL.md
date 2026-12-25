@@ -2324,6 +2324,11 @@ utility row.
   visit in `web/engineering/build-yard.js` and `yard-*.js`. A visitor may take the visit as a trainee (#201, `web/play/trainee-route.js`): the
   browser keeps the place, the systems engineer's lessons stand beside each stop, and the route goes on at Walk inside, where the start page
   puts the crew shift forward and shows how far the inspection above has come. Nothing is locked, and a visitor who does not join stores nothing.
+- **One visit through every part (#203).** The route goes on from the inspection to the habitat tour, three suggested simulations (dust,
+  energy budget, Fiji Drive) and the helm, where the ship they followed stands moored at the Yard; its departure ends the route. The
+  walk, the spacewalk and the helm keep the visitor's place, tour, lessons and flight in the ship session of the browser tab, so
+  another part, a simulation page or a reload leads back to them. Physical limits stay: nobody goes outside under tow, under thrust or in
+  the ten minutes before a planned burn (PROTOTYPE margin), and a flight whose engine would light while somebody is outside waits for them.
 - **Voyage from the Yard (#202).** The helm starts moored at the Luna Yard and flies to Mercury, Venus, Mars, Ceres, Jupiter, Saturn,
   Uranus, Neptune, Pluto, Arrokoth, an empty point at the inner edge of the inferred Oort region (3,000 AU) and home
   (`data/simulations/wf_voyage_v1.json`, written by `src/wayfarer/voyage_scenario.py`). The ship is the released operating point: 16,356 t at

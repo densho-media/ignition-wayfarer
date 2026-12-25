@@ -521,6 +521,17 @@ def journey(prefix, rel):
             '<button type="button" class="secondary" data-wos-dismiss>Hide</button></aside>')
 
 
+def trainee_strip(prefix, rel):
+    """On a simulation: the trainee's route, or the way back to the place left aboard (web/play/trainee-route.js); hidden for anyone else."""
+    slug = rel.removeprefix('engineering/').removesuffix('/index.html')
+    if slug not in SIM_NAME or slug == 'build':
+        return ''
+    return ('<div id="trainee-route" hidden></div><div id="trainee-engineer" hidden></div><script type="module">'
+            f"import {{ showRouteOnSimulation }} from '{prefix}play/trainee-route.js';"
+            "showRouteOnSimulation({ root: document.getElementById('trainee-route'), engineerRoot: document.getElementById('trainee-engineer'), "
+            f"slug: '{slug}', siteRoot: '{prefix}' }});</script>")
+
+
 def _tab(prefix, t, current, cls=''):
     cur = ' aria-current="page"' if current else ''
     ic = icon(t['icon']) if t.get('icon') else ''
@@ -600,7 +611,7 @@ def bar(prefix, rel, page_title='', app=False):
             f'<span class="wos-scn" role="status" hidden></span>{sections_sheet(prefix, where, rel)}{immersive}'
             f'<details class="wos-util"><summary aria-label="Help" title="Help">{icon("help")}</summary>{help_sheet}</details>'
             f'</header>{exit_button}'
-            f'{section_row(prefix, where, rel)}{journey(prefix, rel)}')
+            f'{section_row(prefix, where, rel)}{trainee_strip(prefix, rel)}{journey(prefix, rel)}')
 
 
 def bake(site, st, skip=('play/',)):

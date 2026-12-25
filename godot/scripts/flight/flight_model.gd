@@ -545,6 +545,10 @@ func phase_name() -> String:
 func thrusting() -> bool:
 	return ok and mode != "ORBIT" and last_thrust > 0.0
 
+## Whether the engine, off now, lights within `span_s` of mission time as the flight is commanded.
+func starts_a_burn_within(span_s: float) -> bool:
+	return mode != "ORBIT" and not thrusting() and met + span_s >= t and float(command(t, h, s)[1]) > 0.0
+
 func dist_to(name: String) -> float:
 	var d := rel_body(name, sample())
 	return sqrt(d[0] * d[0] + d[1] * d[1] + d[2] * d[2])

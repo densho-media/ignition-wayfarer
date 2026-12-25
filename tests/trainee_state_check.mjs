@@ -166,9 +166,9 @@ test('actions leave the state they were given unchanged', () => {
   for (const [name, act] of Object.entries(T.actions)) assert.doesNotThrow(() => act(state, ...(args[name] ?? [])), name);
 });
 
-const { arriveAtStage, INSPECTION_LABELS, inspectionStepsDone, stageToResume, takeOverInspection } = await import(new URL('./trainee-route.mjs', pathToFileURL(process.env.TRAINEE_STATE_MODULE)));
+const { arriveAtStage, INSPECTION_LABELS, experimentAfter, habitatPlacesSeen, inspectionStepsDone, placeAboard, shipSession, stageToResume, takeOverSession } = await import(new URL('./trainee-route.mjs', pathToFileURL(process.env.TRAINEE_STATE_MODULE)));
 const trainee = () => { const t = visitBy(memoryStorage()); t.followRoute(); return t; };
-const sessionWith = (...steps) => () => memoryStorageOf('wayfarerSession', JSON.stringify({ inspection: { steps: Object.fromEntries(steps.map(s => [s, 1])) } }));
+const sessionWith = (...steps) => ({ inspection: { steps: Object.fromEntries(steps.map(s => [s, 1])) } });
 const memoryStorageOf = (key, text) => ({ getItem: k => (k === key ? text : null) });
 
 test('riding from the Moon to the airlock leaves the lunar parts done and the inspection next', () => {
@@ -206,12 +206,53 @@ test('an inspection saved before the handrail step keeps its place and its end',
 test('the inspection of the ship session moves the route on, and a finished one completes it', () => {
   const t = trainee();
   t.visit('inspection');
-  takeOverInspection(t, inspectionStepsDone(sessionWith('select', 'suit', 'exit')));
+  takeOverSession(t, sessionWith('select', 'suit', 'exit'));
   assert.equal(t.state.at, 'inspection');
   assert.equal(t.state.stops.inspection, 'exit');
-  takeOverInspection(t, inspectionStepsDone(sessionWith(...Object.keys(INSPECTION_LABELS))));
+  takeOverSession(t, sessionWith(...Object.keys(INSPECTION_LABELS)));
   assert.equal(t.state.at, 'habitats');
   assert.equal(t.state.outcomes.inspection, 'done');
-  assert.deepEqual(inspectionStepsDone(() => { throw new Error('refused'); }), []);
-  assert.deepEqual(inspectionStepsDone(() => memoryStorageOf('wayfarerSession', '{broken')), []);
+});
+
+test('an unreadable or missing ship session reads as an empty one', () => {
+  for (const open of [() => { throw new Error('refused'); }, () => memoryStorageOf('wayfarerSession', '{broken'), () => memoryStorageOf('wayfarerSession', '7'), () => memoryStorage()]) {
+    const session = shipSession(open);
+    assert.deepEqual([inspectionStepsDone(session), habitatPlacesSeen(session), placeAboard(session)], [[], [], null]);
+  }
+});
+
+test('the habitat tour and the ship leaving the Yard move the route on; a moored ship and the training flight do not', () => {
+  const t = trainee(), places = T.CHECKPOINTS.find(c => c.id === 'habitats').stops;
+  const seen = stops => ({ habitat: { tour: { done: Object.fromEntries(stops.map(s => [s, 1])) } } });
+  t.visit('habitats');
+  takeOverSession(t, seen(places.slice(1)));
+  assert.equal(t.state.at, 'habitats');
+  takeOverSession(t, seen(places));
+  assert.deepEqual([t.state.at, t.state.outcomes.habitats], ['experiments', 'done']);
+  t.visit('flight');
+  const flight = (flight_kind, phase) => ({ flight_kind, flight: { texts: { phase } } });
+  takeOverSession(t, flight('voyage', 'MOORED'));
+  takeOverSession(t, { flight_kind: 'training', flight: { mode: 'COAST' } });
+  assert.equal(t.state.outcomes.flight, undefined);
+  takeOverSession(t, flight('voyage', 'TOW'));
+  assert.equal(t.state.outcomes.flight, 'done');
+});
+
+test('the place left aboard is found again, and the ship session does nothing for a visitor who has not joined', () => {
+  assert.deepEqual(placeAboard({ perspective: 'interior', walk: { on: 'RING_B' }, on_shift: false }), { href: 'interior/', start: '', where: 'in habitat ring B' });
+  assert.equal(placeAboard({ perspective: 'interior', on_shift: true }).start, '#interior-shift');
+  assert.equal(placeAboard({ perspective: 'helm' }).start, '#helm');
+  assert.equal(placeAboard({ perspective: 'constructor' }), null);
+  const storage = memoryStorage();
+  takeOverSession(visitBy(storage), sessionWith(...Object.keys(INSPECTION_LABELS)));
+  assert.equal(storage.kept.size, 0);
+});
+
+test('the suggested experiments follow one another and lead on to the flight', () => {
+  const { stops, suggests } = T.CHECKPOINTS.find(c => c.id === 'experiments');
+  assert.ok(suggests.every(slug => stops.includes(slug)));
+  assert.deepEqual([...suggests.map(experimentAfter), experimentAfter('burn')], [...suggests.slice(1), null, suggests[0]]);
+  const t = trainee();
+  t.visit('experiments');
+  assert.equal(T.destination(t.state).href, `engineering/${suggests[0]}/`);
 });

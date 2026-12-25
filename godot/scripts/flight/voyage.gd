@@ -918,6 +918,9 @@ func phase_name() -> String:
 func thrusting() -> bool:
 	return ok and last_thrust > 0.0
 
+func starts_a_burn_within(_span_s: float) -> bool:
+	return phase in ["TURN", "FLIP"]
+
 func under_tow() -> bool:
 	return phase == "TOW"
 

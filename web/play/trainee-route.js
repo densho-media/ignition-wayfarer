@@ -1,9 +1,10 @@
 // The bridge between the visitor's optional route (trainee-state.js) and the pages it runs through: the visit to Luna Yard on the Build
-// page and the start pages of the walk and the spacewalk. It shows where the trainee is, what comes next and how to skip or leave, and
-// brings the systems engineer (mentor.js) when a page needs them. A visitor who never joins sees one question and nothing is stored.
+// page, the start pages of the walk and the spacewalk, and the simulations. It shows where the trainee is, what comes next and how to
+// skip or leave, reads from the ship session what was done aboard, leads back to the place left there, and brings the systems engineer
+// (mentor.js) when a page needs them. A visitor who never joins sees one question on the Moon, and nothing is stored.
 import { CHECKPOINTS, destination, openTrainee } from './trainee-state.js';
 
-const SHIP_SESSION_KEY = 'wayfarerSession';                  // godot/scripts/session.gd keeps the inspection there, for this browser tab
+const SHIP_SESSION_KEY = 'wayfarerSession';                  // godot/scripts/session.gd writes it for this browser tab; nothing here does
 const FIRST_ABOARD = 'inspection';
 const NAMES = { luna: 'On the Moon', lift: 'Up Luna Lift', harbor: 'Through Luna Harbor', yard: 'At Luna Yard', inspection: 'Your first inspection',
   habitats: 'The habitats', experiments: 'The experiments', flight: 'Flying the ship' };
@@ -11,8 +12,19 @@ export const INSPECTION_LABELS = { select: 'select the inspection at the work st
   handrail: 'reach the handrail anchor', handoff: 'hand control to the drone', observe: 'observe the component with the drone',
   return: 'take control back', recover: 'recover the drone onto the suit', reenter: 're-enter at the airlock' };
 const INSPECTION_STEPS = Object.keys(INSPECTION_LABELS);
-const LAUNCHER_WORDS = { habitats: 'Walk both rings and see where the crew lives and works. The habitat tour below shows the way.',
-  flight: 'Take the helm on the training flight to Mars.' };
+const EXPERIMENTS = {
+  dust: ['Dust impacts', 'What hits the Bow Shield, in front of the fixtures you can inspect'],
+  fusion: ['Energy budget', 'Where the energy goes when the engine burns'],
+  'fiji-drive': ['Fiji Drive', 'The four engines you are about to fly with'],
+};
+const { suggests: SUGGESTED } = CHECKPOINTS.find(c => c.id === 'experiments');
+const HABITAT_STOPS = CHECKPOINTS.find(c => c.id === 'habitats').stops;
+const ABOARD = {
+  interior: { href: 'interior/', start: '', where: 'inside the ship' },
+  exterior: { href: 'exterior/', start: '', where: 'outside, beside the ship' },
+  helm: { href: 'exterior/', start: '#helm', where: 'at the helm' },
+};
+const WALK_PLACES = { RING_A: 'in habitat ring A', RING_B: 'in habitat ring B', RAIL: 'in the trunk', HELM: 'in the helm room' };
 
 const order = id => CHECKPOINTS.findIndex(c => c.id === id);
 const isLunar = id => order(id) >= 0 && order(id) < order(FIRST_ABOARD);
@@ -32,17 +44,52 @@ export function stageToResume(trainee) {
   return isTrainee(trainee) && isLunar(at) ? stops[at] ?? CHECKPOINTS[order(at)].stops[0] : null;
 }
 
-export function inspectionStepsDone(openStorage = () => globalThis.sessionStorage) {
-  let steps = null;
-  try { steps = JSON.parse(openStorage().getItem(SHIP_SESSION_KEY))?.inspection?.steps; } catch { steps = null; }
-  const lastDone = INSPECTION_STEPS.findLastIndex(step => Object.hasOwn(steps ?? {}, step));
+const record = value => (value && typeof value === 'object' ? value : {});
+
+export function shipSession(openStorage = () => globalThis.sessionStorage) {
+  try { return record(JSON.parse(openStorage().getItem(SHIP_SESSION_KEY))); } catch { return {}; }
+}
+
+export function inspectionStepsDone(session) {
+  const steps = record(record(session.inspection).steps);
+  const lastDone = INSPECTION_STEPS.findLastIndex(step => Object.hasOwn(steps, step));
   return INSPECTION_STEPS.slice(0, lastDone + 1);
+}
+
+export function habitatPlacesSeen(session) {
+  const seen = record(record(record(session.habitat).tour).done);
+  return HABITAT_STOPS.filter(stop => Object.hasOwn(seen, stop));
+}
+
+export function hasLeftTheYard(session) {
+  const phase = record(record(session.flight).texts).phase;
+  return session.flight_kind === 'voyage' && !!phase && phase !== 'MOORED';
+}
+
+// Where the visitor left the ship in this tab: the start page, the button that goes on from there, and the place in words.
+export function placeAboard(session) {
+  const left = Object.hasOwn(ABOARD, session.perspective) ? ABOARD[session.perspective] : null;
+  if (!left || session.perspective !== 'interior') return left;
+  return { ...left, start: session.on_shift ? '#interior-shift' : '', where: WALK_PLACES[record(session.walk).on] ?? left.where };
 }
 
 export function takeOverInspection(trainee, stepsDone) {
   if (!isTrainee(trainee) || trainee.state.at !== FIRST_ABOARD || !stepsDone.length) return;
   if (stepsDone.length === INSPECTION_STEPS.length) trainee.complete();
   else if (trainee.state.stops[FIRST_ABOARD] !== stepsDone.at(-1)) trainee.reachStop(stepsDone.at(-1));
+}
+
+// What was done aboard moves the route on. The ship session stays the only record of it.
+export function takeOverSession(trainee, session) {
+  takeOverInspection(trainee, inspectionStepsDone(session));
+  if (!isTrainee(trainee)) return;
+  if (trainee.state.at === 'habitats' && habitatPlacesSeen(session).length === HABITAT_STOPS.length) trainee.complete();
+  if (trainee.state.at === 'flight' && hasLeftTheYard(session) && trainee.state.outcomes.flight !== 'done') trainee.complete();
+}
+
+export function experimentAfter(slug) {
+  const i = SUGGESTED.indexOf(slug);
+  return i < 0 ? SUGGESTED[0] : SUGGESTED[i + 1] ?? null;
 }
 
 // ---- the panel --------------------------------------------------------------------------------------------------------------------------
@@ -148,33 +195,89 @@ function putForward(startHash) {
   }
 }
 
-export function showRouteOnStartPage({ root, engineerRoot, page, siteRoot = '../', trainee = openTrainee() }) {
-  if (!isTrainee(trainee)) return;
-  let stepsDone = [], engineer = null;
+function habitatWords(seen) {
+  const start = 'Walk both rings and see where the crew lives and works.';
+  return seen.length ? `You have seen ${seen.length} of ${HABITAT_STOPS.length} places in the rings. The tour goes on from there.` : `${start} The habitat tour below shows the way.`;
+}
+const flightWords = flown => (flown
+  ? 'You took the ship out of Luna Yard. That is the end of the route: the ship flies on, and everything stays open.'
+  : 'Take the ship you inspected out of Luna Yard. Tugs pull it clear; then you choose where it goes. For practice first, open the Mars training flight below.');
+const experimentList = siteRoot => `<ul class="route-try">${SUGGESTED.map(slug =>
+  `<li>${link(`${siteRoot}engineering/${slug}/`, EXPERIMENTS[slug][0], '')}<span>${EXPERIMENTS[slug][1]}.</span></li>`).join('')}</ul>`;
+const placeKept = left => `<p class="route-at" tabindex="-1"><b>The ship keeps your place:</b> ${left.where}.</p>`;
 
+export function showRouteOnStartPage({ root, engineerRoot, page, siteRoot = '../', trainee = openTrainee() }) {
+  let session = {}, engineer = null, justLeft = false;
+
+  // An inspection under way goes on where the astronaut is, not at the start of the shift.
+  function next() {
+    const there = destination(trainee.state), left = placeAboard(session);
+    return trainee.state.at === FIRST_ABOARD && inspectionStepsDone(session).length && left?.href === 'exterior/' && !left.start ? left : there;
+  }
+  function drawFree() {
+    const left = placeAboard(session);
+    putForward(left?.href === page ? left.start : '');
+    engineerRoot.hidden = true;
+    return left ? placeKept(left) + (left.href === page ? '<p>The first button goes on from there.</p>' : actions(link(siteRoot + left.href, 'Back to it'))) : '';
+  }
   function draw() {
-    const { at, stops } = trainee.state, there = destination(trainee.state), isHere = there.href === page;
-    putForward(isTrainee(trainee) && isHere ? there.start : '');
-    engineerRoot.hidden = !isTrainee(trainee) || !isHere;
-    if (!isTrainee(trainee)) return `<p class="route-at" tabindex="-1">You left the route. It keeps your place.</p>${actions(button('join', 'Take it up again'))}`;
-    const words = at === FIRST_ABOARD ? inspectionWords(stepsDone, stops[at]) : isHere ? LAUNCHER_WORDS[at] : '';
-    return `${place(at)}<p>${words}</p>${at === FIRST_ABOARD ? inspectionList(stepsDone) : ''}${unsaved(trainee)}${actions(
-      isHere ? '' : link(siteRoot + there.href, 'Go there'), order(at) < CHECKPOINTS.length - 1 ? button('skip', 'Skip this part') : '',
+    if (trainee.state.mode === 'free' && justLeft) return `<p class="route-at" tabindex="-1">You left the route. It keeps your place.</p>${actions(button('join', 'Take it up again'))}`;
+    if (!isTrainee(trainee)) return drawFree();
+    const { at, stops, outcomes } = trainee.state, there = next(), isHere = there.href === page;
+    const stepsDone = inspectionStepsDone(session);
+    putForward(isHere ? there.start : '');
+    engineerRoot.hidden = !isHere;
+    const words = { inspection: inspectionWords(stepsDone, stops[at]), habitats: habitatWords(habitatPlacesSeen(session)),
+      experiments: 'Three to try before you fly. Each one leads back here.', flight: flightWords(outcomes.flight === 'done') }[at] ?? '';
+    const more = { inspection: inspectionList(stepsDone), experiments: experimentList(siteRoot) }[at] ?? '';
+    return `${place(at)}<p>${words}</p>${more}${unsaved(trainee)}${actions(
+      isHere || at === 'experiments' ? '' : link(siteRoot + there.href, 'Go there'), order(at) < CHECKPOINTS.length - 1 ? button('skip', 'Skip this part') : '',
       at === FIRST_ABOARD ? link(siteRoot + destination(trainee.state, 'yard').href, 'Back to Luna Yard', 'route-quiet') : '', button('leave', 'Leave the route'))}`;
   }
-  const showEngineer = () => engineer?.show(trainee.state.at, stepsDone.at(-1) ?? null);
+  const showEngineer = () => engineer?.show(trainee.state.at, inspectionStepsDone(session).at(-1) ?? null);
+  async function callEngineer() {
+    if (!isTrainee(trainee)) return;
+    engineer ??= await bringEngineer(engineerRoot, { siteRoot, checkpoint: trainee.state.at });
+    showEngineer();
+  }
   const refresh = panel(root, draw, {
-    join: () => trainee.followRoute(),
-    leave: () => trainee.exploreFreely(),
+    join() { justLeft = false; trainee.followRoute(); callEngineer(); },
+    leave() { justLeft = true; trainee.exploreFreely(); },
     skip() { trainee.skip(); showEngineer(); },
   });
   function lookAgain() {
-    stepsDone = inspectionStepsDone();
-    takeOverInspection(trainee, stepsDone);
+    session = shipSession();
+    takeOverSession(trainee, session);
     refresh();
     showEngineer();
   }
   addEventListener('pageshow', event => { if (event.persisted) lookAgain(); });
   lookAgain();
-  bringEngineer(engineerRoot, { siteRoot, checkpoint: trainee.state.at }).then(arrived => { engineer = arrived; showEngineer(); });
+  callEngineer();
+}
+
+// ---- on a simulation's page -------------------------------------------------------------------------------------------------------------
+export function showRouteOnSimulation({ root, engineerRoot, slug, siteRoot, trainee = openTrainee() }) {
+  const atExperiments = () => isTrainee(trainee) && trainee.state.at === 'experiments';
+  const left = placeAboard(shipSession());
+  if (!atExperiments() && !left) return;
+  const backAboard = link(siteRoot + (left ?? ABOARD.interior).href, 'Back aboard', 'route-quiet');
+
+  function draw() {
+    engineerRoot.hidden = !atExperiments();
+    if (!atExperiments()) return left ? placeKept(left) + actions(backAboard) : '';
+    const next = experimentAfter(slug), step = SUGGESTED.indexOf(slug) + 1;
+    return `<p class="route-at" tabindex="-1"><b>Trainee route, part ${order('experiments') + 1} of ${CHECKPOINTS.length}:</b> ${
+      step ? `experiment ${step} of ${SUGGESTED.length}. ${EXPERIMENTS[slug][1]}.` : NAMES.experiments}</p>${actions(
+      next ? link(`${siteRoot}engineering/${next}/`, `Next: ${EXPERIMENTS[next][0]}`) : button('fly', 'Next: fly the ship', 'secondary'),
+      backAboard, next ? button('fly', 'Skip to the flight') : '', button('leave', 'Leave the route'))}`;
+  }
+  const goOn = move => { move(); location.assign(siteRoot + destination(trainee.state).href); };
+  const refresh = panel(root, draw, {
+    fly: () => goOn(experimentAfter(slug) ? trainee.skip : trainee.complete),
+    leave: () => trainee.exploreFreely(),
+  });
+  if (atExperiments() && trainee.state.stops.experiments !== slug) trainee.reachStop(slug);
+  refresh();
+  if (atExperiments()) bringEngineer(engineerRoot, { siteRoot, checkpoint: 'experiments', stop: slug });
 }
