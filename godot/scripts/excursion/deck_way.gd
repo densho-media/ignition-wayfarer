@@ -7,6 +7,14 @@ const MARKER_AHEAD_M := 6.0
 static func circuit_points(host, k: int) -> Array:
 	return (host.stages["circuit"]["RING_" + "AB"[k]]["circuit_m"] as Array).map(func(q): return WfLine.g(q))
 
+## The spot of ring k's walking circuit nearest the middle of a room's deck; Vector3.INF for a sector the ring does not have.
+static func room_middle(host, k: int, sector: int) -> Vector3:
+	var boxes: Array = (host.stages["circuit"]["RING_" + "AB"[k]]["boxes"] as Array).filter(func(q): return q.get("sector") != null and int(q["sector"]) == sector)
+	if boxes.is_empty():
+		return Vector3.INF
+	var middle: Vector3 = boxes.reduce(func(sum: Vector3, q): return sum + WfLine.g(q["centre_m"]), Vector3.ZERO) / boxes.size()
+	return circuit_points(host, k).reduce(func(best: Vector3, q: Vector3): return q if q.distance_squared_to(middle) < best.distance_squared_to(middle) else best, Vector3.INF)
+
 ## Where the landing well of ring k's ladder opens onto the passage.
 static func ladder_foot(host, k: int) -> Vector3:
 	return _landing_points(host, k)[-1]
