@@ -110,7 +110,7 @@ const VERTEX = `
 #include <batching_pars_vertex>
 #include <logdepthbuf_pars_vertex>
 uniform vec3 tint; uniform float energy;
-varying vec3 vWorld; varying vec3 vNormal; varying vec3 vView; flat varying vec3 vTint;
+varying vec3 vWorld; varying vec3 vNormal; varying vec3 vView; varying vec3 vTint;
 void main() {
   vTint = tint * energy;
 #ifdef USE_BATCHING_COLOR
@@ -126,7 +126,7 @@ void main() {
 const HOLO_FRAGMENT = `
 #include <logdepthbuf_pars_fragment>
 uniform float engine;
-varying vec3 vWorld; varying vec3 vNormal; varying vec3 vView; flat varying vec3 vTint;
+varying vec3 vWorld; varying vec3 vNormal; varying vec3 vView; varying vec3 vTint;
 void main() {
   #include <logdepthbuf_fragment>
   float facing = 1.0 - abs(dot(normalize(vNormal), normalize(vView)));
