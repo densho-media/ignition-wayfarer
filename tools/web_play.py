@@ -65,6 +65,7 @@ VOYAGE_HELM_CHECK = ['--fixed-fps', '60', 'res://scenes/helm.tscn', '--quit-afte
 VOYAGE_CHECK = ['--script', 'res://scripts/flight/check_voyage.gd', '--']   # #202: encounter geometry and continuity of the flight itself
 FORWARD_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '120000', '--', '--check-forward', '--tour']
 HELM_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-helm']
+MENTOR_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '90000', '--', '--check-mentor']
 LAP_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-lap']
 SPLIT_PACKS = True                # #122: the Web package as a core pack and resource packs named by their inputs; False builds one pack
 # The resource packs and the experiences that need them (godot/scripts/packs.gd mounts them; the shell downloads them).
@@ -151,13 +152,15 @@ def export_presets(tools, shell, packs=None):
 
 
 def pack_resources(project):
-    """{pack: [res:// files]}: the imported ship, the walk's character and the spacewalk's suit and drone (glTF and textures)."""
+    """{pack: [res:// files]}: the imported ship, the walk's character, the spacewalk's suit and drone, and the engineer the walk
+    fetches after it has opened (glTF and textures)."""
     characters = project / 'generated/characters'
     found = sorted(p for p in characters.iterdir() if p.suffix in ('.glb', '.png', '.jpg')) if characters.exists() else []
     res = lambda p: 'res://' + p.relative_to(project).as_posix()
     return {'ship': ['res://generated/wayfarer_docked.glb'],
             'interior': [res(p) for p in found if p.name.startswith(INTERIOR_CHARACTERS)],
-            'eva': [res(p) for p in found if p.name.startswith(EVA_CHARACTERS)]}
+            'eva': [res(p) for p in found if p.name.startswith(EVA_CHARACTERS)],
+            'engineer': [res(p) for p in found if p.name.startswith(Path(play_characters.ENGINEER_FILE).stem)]}
 
 
 def resource_uids(project, resources):
@@ -302,6 +305,10 @@ def lap_result(log):
     return marked_result(log, 'WF_GODOT_LAP')
 
 
+def mentor_result(log):
+    return marked_result(log, 'WF_GODOT_MENTOR')
+
+
 def marked_result(log, marker):
     text = Path(log).read_text(errors='replace')
     line = next((l for l in text.splitlines() if l.startswith(marker + ' ')), None)
@@ -395,6 +402,8 @@ NATIVE_CHECKS_LONGEST_FIRST = (
     NativeCheck('helm_lookout', [], HELM_CHECK, helm_result, True),
     NativeCheck('lap_a', [], [*LAP_CHECK, '--ring=A'], lap_result, True),
     NativeCheck('lap_b', [], [*LAP_CHECK, '--ring=B'], lap_result, True),
+    NativeCheck('mentor_weight', [], [*MENTOR_CHECK, '--only=weight'], mentor_result, True),
+    NativeCheck('mentor_life', [], [*MENTOR_CHECK, '--only=life'], mentor_result, True),
     NativeCheck('eva_ops', ['--fixed-fps', '60'], EVA_CHECK, eva_result, False),
     NativeCheck('inspection', [], INSPECTION_CHECK, inspection_result, False),
     NativeCheck('worker', [], WORKER_CHECK, worker_result, False),

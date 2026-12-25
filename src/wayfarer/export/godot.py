@@ -638,6 +638,9 @@ def export(root, preset='COAST', out=None, identity=None, draco=False):
     import ring_services
     ring_services.write(root, out / ring_services.FILE)
     packaged.append(ring_services.FILE)
+    import habitat_mentor
+    habitat_mentor.write(root, out / habitat_mentor.FILE)
+    packaged.append(habitat_mentor.FILE)
     import ship_ops
     for name in ship_ops.SCENARIOS:
         ship_ops.write(root, out / ship_ops.FILES[name], name)
