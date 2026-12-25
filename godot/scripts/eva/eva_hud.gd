@@ -11,6 +11,8 @@ var mid: RichTextLabel                     # rich text: the keys show as coloure
 var keys: RichTextLabel
 var card: RichTextLabel
 var shows_details := false
+var shown := true                          # still pictures switch the readings off
+var begun := false                         # until the first input only the opening card stands on the screen
 var font_size := 15
 
 const EDGE_PX := 16.0
@@ -83,7 +85,18 @@ func _panel(c: Color) -> Label:
 	add_child(l)
 	return l
 
+func begin() -> void:
+	if not begun:
+		begun = true
+		ops.greet()
+
+func _opens() -> bool:
+	return not begun and not ops.airlock.inside() and not ops.scenario.running and not WfInspection.active()
+
 func refresh() -> void:
+	visible = shown and not ops.map_is_open()
+	if not visible:
+		return
 	if WfInput.compact():
 		_refresh_compact()
 		return
@@ -91,7 +104,9 @@ func refresh() -> void:
 	mid.text = WfKeyText.rich("\n".join(_warnings() + _recent_messages(3 if shows_details else 2)))
 	keys.text = WfKeyText.rich(_keys() if shows_details else _main_keys())
 	top.visible = shows_details
-	right.visible = shows_details or not ops.drone_parked
+	left.visible = not _opens()
+	keys.visible = not _opens()
+	right.visible = shows_details or not ops.drone_parked and _shows_the_drone()
 	if shows_details:
 		_refresh_details()
 	else:
@@ -111,7 +126,7 @@ func _place_desktop() -> void:
 	keys.custom_minimum_size.x = sz.x - 2.0 * EDGE_PX if shows_details else minf(sz.x - 2.0 * EDGE_PX, 1060.0)
 	keys.size = Vector2(keys.custom_minimum_size.x, 0)
 	keys.position = Vector2(EDGE_PX, sz.y - PAGE_BUTTONS_PX - keys.get_combined_minimum_size().y)
-	mid.visible = mid.text != ""
+	mid.visible = mid.text != "" and not _opens()
 	mid.custom_minimum_size.x = minf(sz.x - 2.0 * EDGE_PX, 820.0)
 	mid.size = Vector2(mid.custom_minimum_size.x, 0)
 	mid.position = Vector2((sz.x - mid.size.x) * 0.5, keys.position.y - 8.0 - mid.get_combined_minimum_size().y)
@@ -148,6 +163,8 @@ func _brief_suit() -> Array:
 	var gas := _gas()
 	var out := ["ASTRONAUT" + (" · you steer" if ops.active == "suit" and not ops.drone_parked else ""), "Speed %.2f m/s" % _speed_m_s(),
 		"Nitrogen %.2f kg (%.0f %%)" % [gas[0], gas[1] * 100.0], _sentence(_contact())]
+	if ops.active == "suit":
+		out.append("Flying: %s (%s changes it)" % [ops.way_to_fly(), ops.key("evaops.assist").trim_prefix("[").trim_suffix("]")])
 	if _next_stop() != "":
 		out.append(_next_stop())
 	return out
@@ -238,7 +255,26 @@ func _refresh_details() -> void:
 	dl.append("Station rack: %d RC-1 cartridges" % int(ops.world.station["cartridges"]))
 	right.text = "\n".join(dl)
 
+## The drone's box waits until there is something to say about it: undocked, steered, or asked for by the training.
+func _shows_the_drone() -> bool:
+	return not _opens() and (not ops.docked or ops.active == "drone" or ops.scenario.running)
+
+## What the visitor reads first: where they are, how to go, how to fly, how to stop.
+func _opening_card() -> String:
+	var k = func(id): return ops.key(id)
+	if ops.start_kind == "WALKWAY":
+		return "ON THE HULL\nMagnets in your boots hold you. %s%s walk · %s%s turn · %s push off · %s all keys" % [k.call("evaops.fwd"),
+			k.call("evaops.back"), k.call("evaops.yaw_left"), k.call("evaops.yaw_right"), k.call("evaops.push"), k.call("evaops.details")]
+	if ops.tour.touring:
+		return "%s\n%s flies you there · or fly yourself: %s%s%s%s move · %s%s turn · %s hold on\n%s%s shows all keys." % [
+			ops.tour.header(), k.call("evaops.go"), k.call("evaops.fwd"), k.call("evaops.left"), k.call("evaops.back"), k.call("evaops.right"),
+			k.call("evaops.yaw_left"), k.call("evaops.yaw_right"), k.call("evaops.grab"),
+			"Let go of the keys and you stop. " if ops.easy.flies(ops.suit_ctl) else "", k.call("evaops.details")]
+	return ops.scenario.card()
+
 func _card() -> String:
+	if _opens() and not WfInput.compact():
+		return _opening_card()
 	if ops.scenario.running:
 		return ops.scenario.card()
 	if ops.airlock.has_a_card():
@@ -261,7 +297,8 @@ func _refresh_compact() -> void:
 	left.size.y = 0.0
 	left.position = Vector2(card.position.x, card.position.y + card.get_combined_minimum_size().y + 4.0)
 	mid.text = WfKeyText.rich("\n".join(_warnings() + _recent_messages(1)))
-	mid.visible = mid.text != ""
+	mid.visible = mid.text != "" and not _opens()
+	left.visible = not _opens()
 	var t = WfInput.touch
 	var sz := get_viewport().get_visible_rect().size
 	if t.narrow():
@@ -282,16 +319,22 @@ func _main_keys() -> String:
 	if ops.airlock.inside():
 		return "%s%s along the rail · %s %s · %s camera · %s all readings and keys" % [k.call("evaops.fwd"), k.call("evaops.back"),
 			k.call("evaops.interact"), ops.airlock.use_label().to_lower() if ops.airlock.use_label() != "" else "use", k.call("evaops.camera"), k.call("evaops.details")]
-	var out := "%s%s%s%s move · %s%s turn · %s brake · %s %s · %s camera" % [k.call("evaops.fwd"), k.call("evaops.left"), k.call("evaops.back"),
-		k.call("evaops.right"), k.call("evaops.yaw_left"), k.call("evaops.yaw_right"), k.call("evaops.brake"), k.call("evaops.grab"),
-		"let go of the rail" if ops.suit.held else "hold on", k.call("evaops.camera")]
-	if not ops.backpack.worn:
-		out += " · %s boots · %s push off" % [k.call("evaops.boots"), k.call("evaops.push")]
-	return out + " · %s inside · %s all readings and keys" % [k.call("evaops.exit"), k.call("evaops.details")]
+	var walks: bool = ops.active == "suit" and ops.suit.standing and not ops.suit.held
+	var out := "%s%s%s%s %s · %s%s turn" % [k.call("evaops.fwd"), k.call("evaops.left"), k.call("evaops.back"), k.call("evaops.right"),
+		"walk" if walks else "move", k.call("evaops.yaw_left"), k.call("evaops.yaw_right")]
+	if not walks and not (ops.active == "suit" and ops.suit.held):
+		out += " · %s%s up, down · %s brake" % [k.call("evaops.up"), k.call("evaops.down"), k.call("evaops.brake")]
+	if ops.active == "suit" and not walks:
+		out += " · %s %s" % [k.call("evaops.grab"), "let go of the rail" if ops.suit.held else "hold on"]
+	if walks or not ops.scenario.running and not ops.backpack.worn:
+		out += " · %s boots %s · %s push off" % [k.call("evaops.boots"), "off" if ops.suit.boots.armed else "on", k.call("evaops.push")]
+	if not ops.scenario.running:
+		out += " · %s inside" % k.call("evaops.exit")
+	return out + " · %s all keys" % k.call("evaops.details")
 
 func _keys() -> String:
 	var k = func(id): return ops.key(id)
-	var t := "%s%s%s%s%s%s move · %s%s%s%s%s%s rotate · %s fine · %s brake · %s assist · %s astronaut · %s drone · %s camera\n" % [
+	var t := "%s%s%s%s%s%s move · %s%s%s%s%s%s rotate · %s fine · %s brake · %s easy or real flight · %s astronaut · %s drone · %s camera\n" % [
 		k.call("evaops.fwd"), k.call("evaops.back"), k.call("evaops.left"), k.call("evaops.right"), k.call("evaops.up"), k.call("evaops.down"),
 		k.call("evaops.pitch_up"), k.call("evaops.pitch_down"), k.call("evaops.yaw_left"), k.call("evaops.yaw_right"), k.call("evaops.roll_left"),
 		k.call("evaops.roll_right"), k.call("evaops.fine"), k.call("evaops.brake"), k.call("evaops.assist"), k.call("evaops.astronaut"),
@@ -303,13 +346,13 @@ func _keys() -> String:
 	else:
 		t += "%s drone mode · %s arms · %s gripper · %s seat/inspect · %s dock/undock · %s position hold" % [k.call("evaops.autopilot"),
 			k.call("evaops.arms"), k.call("evaops.gripper"), k.call("evaops.interact"), k.call("evaops.dock"), k.call("evaops.pos_hold")]
-	t += "\n%s drift/burn · %s strict/training rules · %s First Flight / free · %s refill and start again · %s checkpoint · %s valve fault · %s back to the walk · right mouse: look" % [
+	t += "\n%s drift/burn · %s strict/training rules · %s First Flight / free · %s restart · %s checkpoint · %s valve fault · %s back to the walk · right mouse: look" % [
 		k.call("evaops.frame"), k.call("evaops.training"), k.call("evaops.scenario"), k.call("evaops.reset"), k.call("evaops.checkpoint"),
 		k.call("evaops.fault"), k.call("evaops.exit")]
 	if ops.backpack.worn:
 		return t.split("\n")[0] + "\n%s fly to the next stop · %s next stop · %s map · %s speed · %s fast/normal time · %s pointer · %s put the backpack back (station)" % [
 			k.call("evaops.go"), k.call("evaops.next"), k.call("evaops.map"), k.call("evaops.speed"), k.call("evaops.fast"), k.call("evaops.guide"),
-			k.call("evaops.backpack")] + "\n%s grab · %s attitude hold · %s position hold · %s refill and start again · %s back to the walk · right mouse: look" % [
+			k.call("evaops.backpack")] + "\n%s grab · %s attitude hold · %s position hold · %s restart · %s back to the walk · right mouse: look" % [
 			k.call("evaops.grab"), k.call("evaops.att_hold"), k.call("evaops.pos_hold"), k.call("evaops.reset"), k.call("evaops.exit")] \
 			+ " · %s fewer readings" % k.call("evaops.details")
 	return t + " · %s ship map · %s flight backpack · %s fewer readings" % [k.call("evaops.map"), k.call("evaops.backpack"), k.call("evaops.details")]

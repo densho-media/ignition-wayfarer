@@ -57,3 +57,34 @@ func names_all() -> bool:
 func _process(dt: float) -> void:
 	focus = you_are() * clampf(inverse_lerp(300.0, 80.0, dist), 0.0, 1.0)
 	super._process(dt)
+	if visible:
+		_part_the_labels()
+
+var label_boxes: Array[Rect2] = []       # where the names stand on the screen
+
+const LABEL_GAP_PX := 6.0
+const LABEL_STEPS := [0, -1, 1, -2, 2, -3, 3, -4, 4, -5, 5, -6, 6, -7, 7, -8, 8]       # lines up (negative) or down from the label's own place, nearest first
+
+## Labels that would lie on each other move up or down; you and the chosen stop keep their place.
+func _part_the_labels() -> void:
+	var chosen: int = selected if selected >= 0 else host.tour.suggested
+	var first := pins.filter(func(pin): return pin["i"] == chosen)
+	var others := pins.filter(func(pin): return pin["i"] != chosen)
+	label_boxes.clear()
+	for label: Label3D in [you_label] + (first + others).map(func(pin): return pin["label"]):
+		if not label.visible or cam.is_position_behind(label.global_position):
+			continue
+		var px_per_unit := _screen_px_per_m(label.global_position) * label.pixel_size
+		var size_px := ThemeDB.fallback_font.get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, label.font_size) * px_per_unit
+		var own := Rect2(cam.unproject_position(label.global_position) - size_px * 0.5, size_px).grow(LABEL_GAP_PX)
+		var place := own
+		for step in LABEL_STEPS:
+			place = Rect2(own.position + Vector2(0, step * own.size.y), own.size)
+			if not label_boxes.any(func(box): return box.intersects(place)):
+				break
+		label_boxes.append(place)
+		label.offset = Vector2(0, own.position.y - place.position.y) / px_per_unit
+
+func _screen_px_per_m(at: Vector3) -> float:
+	var depth := -(cam.global_transform.affine_inverse() * at).z
+	return sub.size.y / (2.0 * maxf(depth, 0.1) * tan(deg_to_rad(cam.fov) * 0.5))

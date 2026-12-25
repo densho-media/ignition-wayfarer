@@ -30,41 +30,61 @@ func _init(b: WfEvaBody, assist: Dictionary, rate := 0.25) -> void:
 
 ## Player step: t_in and r_in are stick values in [-1, 1] per body axis (translation x y z, rotation about x y z).
 func step_player(t_in: Vector3, r_in: Vector3) -> void:
-	var a := body.alloc
-	if a == null:
+	if body.alloc == null:
 		return
-	var f := Vector3.ZERO
-	var t := Vector3.ZERO
-	var tl := a.force_limit(t_in)
-	f = Vector3(t_in.x * tl.x, t_in.y * tl.y, t_in.z * tl.z) * throttle
+	body.cmd_f = _stick_force(t_in)
+	body.cmd_t = _stick_torque(r_in)
+
+## Thrust toward a velocity (world) with no more than this acceleration; the turn stick acts as assisted.
+func step_velocity(v_wished: Vector3, accel_max_m_s2: float, settle_s: float, r_in: Vector3) -> void:
+	if body.alloc == null:
+		return
+	var dv := v_wished - body.linear_velocity
+	if dv.length() < float(g["deadband_m_s"]):
+		dv = Vector3.ZERO
+	var force := (dv / settle_s).limit_length(accel_max_m_s2) * body.total_mass()
+	body.cmd_f = body.global_transform.basis.orthonormalized().transposed() * force
+	body.cmd_t = _stick_torque(r_in)
+
+## The stick values that push the body exactly along `push` (world, length up to 1) with the thrust its axes have.
+func stick_along(push: Vector3) -> Vector3:
+	var along := body.global_transform.basis.orthonormalized().transposed() * push
+	if body.alloc == null or along.length() < 0.01:
+		return Vector3.ZERO
+	var limit := body.alloc.force_limit(along)
+	var most := INF                       # N per unit of `along`
+	for i in 3:
+		if absf(along[i]) > 1e-3:
+			most = minf(most, limit[i] / absf(along[i]))
+	var force := along * most * minf(1.0, along.length())
+	return Vector3(force.x / maxf(limit.x, 1e-6), force.y / maxf(limit.y, 1e-6), force.z / maxf(limit.z, 1e-6))
+
+func _stick_force(t_in: Vector3) -> Vector3:
+	var limit := body.alloc.force_limit(t_in)
+	if mode == Mode.ASSIST and t_in.length() < 0.01:
+		if hold_pos:
+			return position_force(hold_point, ref_vel)
+		if brake:
+			return velocity_force(ref_vel)
+	return t_in * limit * throttle
+
+func _stick_torque(r_in: Vector3) -> Vector3:
 	if mode == Mode.MANUAL:
-		var rl := a.torque_limit(r_in)
-		t = Vector3(r_in.x * rl.x, r_in.y * rl.y, r_in.z * rl.z) * throttle
 		_had_rot = true
-	else:
-		var rot_cmd := r_in.length() > 0.01
-		if rot_cmd:
-			t = rate_torque(r_in * rate_max * throttle)
-			_had_rot = true
-			_hold_rate = INF
-		elif attitude_hold:
-			if _had_rot:
-				# hold the attitude reached once the rates have been damped
-				if body.angular_velocity.length() < float(g["deadband_rad_s"]) * 3.0:
-					_hold_basis = body.global_transform.basis.orthonormalized()
-					_had_rot = false
-				t = rate_torque(Vector3.ZERO)
-			else:
-				t = attitude_torque(_hold_basis, _hold_rate)
-		else:
-			t = rate_torque(Vector3.ZERO)
-		if t_in.length() < 0.01:
-			if hold_pos:
-				f = position_force(hold_point, ref_vel)
-			elif brake:
-				f = velocity_force(ref_vel)
-	body.cmd_f = f
-	body.cmd_t = t
+		return r_in * body.alloc.torque_limit(r_in) * throttle
+	if r_in.length() > 0.01:
+		_had_rot = true
+		_hold_rate = INF
+		return rate_torque(r_in * rate_max * throttle)
+	if not attitude_hold:
+		return rate_torque(Vector3.ZERO)
+	if not _had_rot:
+		return attitude_torque(_hold_basis, _hold_rate)
+	# hold the attitude reached once the rates have been damped
+	if body.angular_velocity.length() < float(g["deadband_rad_s"]) * 3.0:
+		_hold_basis = body.global_transform.basis.orthonormalized()
+		_had_rot = false
+	return rate_torque(Vector3.ZERO)
 
 func idle() -> void:
 	body.cmd_f = Vector3.ZERO

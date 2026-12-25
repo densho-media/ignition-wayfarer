@@ -251,7 +251,7 @@ session store's JSON round trip, and the work station shows it after re-entry.
 - **Start.** `#exterior-walkway` (`-- --walkway`) starts on the **magnetic walkway** (below) in DRIFT (no field at all): standing, both boots attached, the
   drone docked, the tether clipped to rail anchor ANC_AFT_00. The default `#exterior` is the flight round the ship
   ([EVA_OPERATIONS.md](EVA_OPERATIONS.md), owner 2026-12-23). `#exterior-hatch` (`-- --hatch`, the EVA check) is the old start at the
-  airlock hold; `#exterior-first-flight` starts the guided First Flight. F5 resets to the start you came from.
+  airlock hold; `#exterior-first-flight` starts the guided First Flight. Backspace resets to the start you came from.
 - **Boots** (`scripts/eva/mag_boots.gd`, `WfMagBoots`; `data/eva_ops.toml [mag_boots]`). Each boot has its own state: OFF, SEEK (pad
   on, attaches when its sole is within 20 mm of the plate, closing below 0.30 m/s and within 25° of it), ATTACHED, SWING (lifted by the
   gait). The pad pull is a **bounded force**, 200 N per attached boot, added to the body like a field (`WfEvaBody`), never a joint. The
@@ -301,7 +301,7 @@ them; the Controls menu changes any key or runs the step-by-step setup again.
 | evaops | J / L | turn on the walkway, yaw when flying (*setup*) | `evaops.yaw_left/right` |
 | evaops | V | magnetic boots on / off (*setup*) | `evaops.boots`, new; V was free |
 | evaops | Space | push off a hold, or off the walkway | `evaops.push`, one key for both |
-| evaops | F5 | training reset | R is "thrust up" in EVA, so the reset stays on F5 |
+| evaops | Backspace | training reset, or the First Flight stage again | R is "thrust up" in EVA, and F5 reloads a browser page |
 
 Controls (the bottom-left button or F10) changes every row. E stays Use in both scenes.
 

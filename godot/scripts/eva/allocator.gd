@@ -16,6 +16,7 @@ var cols := {}               # "+Fx" -> PackedFloat64Array duty per unit
 var maxv := {}               # "+Fx" -> largest pure value (N or N m)
 var failed := {}             # nozzle index -> true: valve failed closed (duty forced to 0)
 var duties := PackedFloat64Array()
+var strength := 1.0          # how many times the rated thrust a valve may give (easy flight, WfEasyFlight)
 
 func _init(k: String, table: Dictionary, layout: Array, from_com := Vector3.ZERO) -> void:
 	key = k
@@ -79,8 +80,8 @@ func mix(f: Vector3, t: Vector3) -> float:
 			duties[i] = 0.0
 		peak = maxf(peak, duties[i])
 	var s := 1.0
-	if peak > 1.0:
-		s = 1.0 / peak
+	if peak > strength:
+		s = strength / peak
 		for i in duties.size():
 			duties[i] *= s
 	return s
