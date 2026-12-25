@@ -551,7 +551,7 @@ func _process(dt: float) -> void:
 			_publish()
 
 func _refresh(force: bool) -> void:
-	var want := visible_controls() and not state.is_empty()
+	var want := visible_controls() and not state.is_empty() and not welcome_due()
 	var sig := "%s|%s|%s|%s|%s|%s|%s" % [want, state.get("actions", []), state.get("utility", []), _size(), safe, right_look,
 		state.has("menu")]
 	if sig == signature and not force:
