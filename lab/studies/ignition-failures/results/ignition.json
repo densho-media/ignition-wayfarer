@@ -3,7 +3,7 @@
  "evidence": "DIAGNOSTIC",
  "canon": false,
  "imports": "vertex_b87a9c1.json",
- "inputs_hash": "2fb683169999abe8",
+ "inputs_hash": "4caa394d845ce3d7",
  "provenance": {
   "branch": "claude/project-thread-6qwiwi",
   "commit": "b87a9c1",
@@ -174,7 +174,7 @@
   {
    "id": "tau",
    "label": "Power throttle",
-   "unit": "of mission power",
+   "unit": "of design power",
    "min": 1e-06,
    "max": 1,
    "value": 1,
@@ -219,6 +219,20 @@
    }
   ]
  },
+ "today": {
+  "P_W": 65316276045228.1,
+  "tau": 0.9125481978552512,
+  "ratio": 7121.555226434073,
+  "burn_ratio": 6132.340651697371,
+  "melt_s": 0.03228984270069076,
+  "driver_W": 1306325520904.562,
+  "coil_life_s": 1.8789212994173146,
+  "fails": [
+   "POWER",
+   "MELT",
+   "QUENCH"
+  ]
+ },
  "scenarios": [
   {
    "id": "overload",
@@ -233,8 +247,8 @@
     {
      "t": 0.0,
      "id": "IGNITE",
-     "title": "Ignition at the mission point",
-     "text": "71.6 TW of fusion per engine. The budget expects 80 % to leave as exhaust and 4e-5 to be absorbed."
+     "title": "Ignition at the design power",
+     "text": "71.6 TW of fusion per engine, the power this engine was studied at. The budget expects 80 % to leave as exhaust and 4e-5 to be absorbed."
     },
     {
      "t": 0.000502963994763586,
@@ -275,7 +289,7 @@
     {
      "t": 0.0,
      "id": "IGNITE",
-     "title": "Ignition at the mission point",
+     "title": "Ignition at the design power",
      "text": "18.1 TW of heat reaches each engine; its radiators carry 2.70 GW."
     },
     {

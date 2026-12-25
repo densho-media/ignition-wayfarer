@@ -559,11 +559,19 @@ ship in float64 (the floating origin); `save()`/`restore()` keep it in the sessi
 `WfSession.eva_hold()` refuses the spacewalk while the engine thrusts. `solar_view.gd` draws the bodies (Earth and Mars from `godot/textures/planets/`,
 `tools/planet_textures.py`, with `planet.gdshader` and `planet_air.gdshader`), `engine_glow.gd` the four plumes and the hot engine armour with the
 model's thrust (`plume.gdshader`; places from `wf_eva_ops.json` `engines`), `key_symbols.gd` the key signs, `flight_map.gd` the map,
-`distance_test.gd` the far-coordinate test. Check `flight` (`scripts/flight/check_flight.gd`, `res://scenes/helm.tscn -- --check-flight`,
+`distance_test.gd` the far-coordinate test. Check `flight` (`scripts/flight/check_flight.gd`, `res://scenes/helm.tscn -- --training --check-flight`,
 WF_GODOT_FLIGHT) in `runtime-export` and the web package; the `walk` part of `web_check.py` flies the helm leg on a phone.
 
-**Solar System renderer (#197).** `scripts/celestial/` draws the #192 catalogue at true directions and sizes around an eye given in float64;
-no ship scene uses it yet (#202 connects it). `celestial_states.gd` turns the catalogue into places, axes and sunlight relative to the eye;
+**Voyage (#202).** `WfSession.fly("voyage"|"training")` chooses the flight; `WfVoyage` (`scripts/flight/voyage.gd`) extends `WfFlightModel` with the
+phases MOORED, TOW, CLEAR, TURN, BURN, COAST, FLIP, BRAKE, PORT and LOST and reads `generated/wf_voyage_v1.json` (copied like the training
+flight's file; written by `python3 src/wayfarer/voyage_scenario.py`). `orbit_tracks.gd` turns the solar catalogue into smooth tracks for the
+integration, `solar_view.gd` draws the voyage with `WfCelestialView`, `voyage_helm.gd` holds the voyage's part of the helm (desk, look ahead,
+yard, readings), `voyage_desk.gd` the destinations, `voyage_preview.gd` the look ahead, `helm_yard.gd` the staged yard and tugs, `sky_names.gd` the names
+and `voyage_map.gd` the map. A stored flight keeps its kind. Checks: `check_voyage.gd` (`--script`; `--only=<parts>` and `--share=i/n` split it for
+parallel runs; the `matrix` part, five start dates by seven destinations, runs on demand) and `check_voyage_helm.gd` (`scenes/helm.tscn -- --check-voyage-helm`).
+
+**Solar System renderer (#197).** `scripts/celestial/` draws the #192 catalogue at true directions and sizes around an eye given in float64
+(the helm and the spacewalk use it on the voyage). `celestial_states.gd` turns the catalogue into places, axes and sunlight relative to the eye;
 `celestial_view.gd` picks at most 20 bodies and draws each as a dot, an exact ellipsoid solved per pixel (`celestial_body.gdshader`) or, for a
 small irregular body, a displaced sphere; `celestial_populations.gd` draws belt samples whose orbits run in the vertex shader;
 `celestial_guides.gd` draws orbits and comet tails. API, evidence and limits: `godot/solar/README.md`, "Drawing it". Checks:

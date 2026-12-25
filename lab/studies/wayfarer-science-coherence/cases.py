@@ -7,7 +7,6 @@ import tomllib
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable
-from unittest import mock
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -166,11 +165,13 @@ def reactivity_from_cross_section(reaction, temperature_keV):
     return vertex_source.sv(spec(), reaction, temperature_keV, 'corrected')
 
 
-def neutron_share(deuterium_share, temperature_keV, rate=vertex_radiation.sigma_v):
-    page = lab_module('selective-fusion')
-    rates = {reaction: rate(reaction, temperature_keV) for reaction in vertex_radiation.BOSCH_HALE}
-    with mock.patch.object(vertex_radiation, 'sigma_v', lambda reaction, _: rates[reaction]):
-        return page.point(deuterium_share, temperature_keV, 'thermal', 'none')['neutron']
+def neutron_share(deuterium_share, temperature_keV):
+    return lab_module('selective-fusion').point(deuterium_share, temperature_keV, 'thermal', 'none', rate=reactivity_from_cross_section)['neutron']
+
+
+def neutron_share_on_page(deuterium_share, temperature_keV):
+    page = record('lab/studies/selective-fusion/results/fusion.json')
+    return dict(zip(page['fields'], page['grid'][f'none|thermal|{temperature_keV:g}|{deuterium_share:.2f}']))['neutron']
 
 
 def apparent_g(radius_m, along_spin_m_s=0.0):
@@ -276,19 +277,22 @@ CASES = (
     Case('FUS-5', 'fusion', 'D-T reactivity at 100 keV', 'cm³/s', lambda: published_reactivity('DT', 100.0), lambda: ship_reactivity('DT', 100.0), 0.05,
          'the two published fits differ by 1 %', 'FITTED', 'nrl', 'src/wayfarer/vertex_radiation.py sigma_v()'),
     Case('FUS-6', 'fusion', 'Neutron share of the Energy budget page at 1:1 fuel and 200 keV, against rates from the cross sections', 'fraction',
-         lambda: neutron_share(0.5, 200.0, reactivity_from_cross_section), lambda: neutron_share(0.5, 200.0), 0.05,
+         lambda: neutron_share(0.5, 200.0), lambda: neutron_share_on_page(0.5, 200.0), 0.05,
          'cross sections about 5 %; D-³He is held at 190 keV in both', 'FITTED', 'bosch_hale', 'lab/studies/selective-fusion/model.py point()'),
     Case('FUS-7', 'fusion', 'The same share at the page\'s reference point, 100 keV', 'fraction',
-         lambda: neutron_share(0.5, 100.0, reactivity_from_cross_section), lambda: neutron_share(0.5, 100.0), 0.05, 'inside the range of the fit',
+         lambda: neutron_share(0.5, 100.0), lambda: neutron_share_on_page(0.5, 100.0), 0.05, 'inside the range of the fit',
          'FITTED', 'bosch_hale', 'lab/studies/selective-fusion/model.py point()'),
     Case('IGN-1', 'ignition', 'Length of the 0 to 1.5 g First Ignition ramp to 0.016 c', 'd', lambda: 2 * CRUISE_M_S / (1.5 * G0_M_S2) / K['day_s'],
          lambda: first_ignition.result(spec())['time_s'] / K['day_s'], 1e-6, 'exact for a linear ramp', 'THEORY', 'mechanics', 'src/wayfarer/first_ignition.py'),
     Case('IGN-2', 'ignition', 'Last day the runaway ship can still stop', 'd', last_day_to_stop,
          lambda: record('lab/studies/first-ignition-d/results/ship.json')['latest_stop']['day'], 1e-3,
          'exact for the assumed 1.67 times power, which is fiction', 'SPECULATIVE', 'mechanics', 'lab/studies/first-ignition-d/ship.py'),
-    Case('IGN-3', 'ignition', 'Fusion power per engine at the ship\'s operating point, against the start-up page', 'TW',
-         lambda: flown()['peak_fusion_power_W'] / 4 / 1e12, lambda: record('lab/studies/ignition-failures/results/ignition.json')['constants']['Pf'] / 1e12,
-         0.01, 'both are design values; the difference is two ships', 'CANON', 'mechanics', 'lab/studies/ignition-failures/model.py'),
+    Case('IGN-3', 'ignition', 'Fusion power per engine at the ship\'s operating point, against the start-up page\'s "Today\'s power"', 'TW',
+         lambda: flown()['peak_fusion_power_W'] / 4 / 1e12, lambda: record('lab/studies/ignition-failures/results/ignition.json')['today']['P_W'] / 1e12,
+         1e-3, 'a design value; the page also names the 71.6 TW the engine was studied at', 'CANON', 'mechanics', 'lab/studies/ignition-failures/model.py'),
+    Case('FUS-8', 'fusion', 'Neutron share of the Fusion drive\'s target burn, D-D rates from the cross sections against rates held at 100 keV', 'fraction',
+         lambda: target_burn()['dd_from_cross_sections']['neutron_share'], lambda: target_burn()['energy']['neutron_J'] / target_burn()['energy']['fusion_J'], 0.05,
+         'the target peaks near 150 keV; the page gives both values', 'FITTED', 'bosch_hale', 'lab/studies/fusion-ignition/ledger.py burn()'),
     Case('GRV-1', 'gravity', 'Spin gravity at the floor, 28 m from the axis at 4 turns a minute', 'g', lambda: spin_gravity_g(28.0),
          lambda: apparent_g(habitat_ring.floor(spec())), 1e-6, 'exact for a rigid ring', 'THEORY', 'mechanics', 'src/wayfarer/crew_dynamics.py field()'),
     Case('GRV-2', 'gravity', 'Spin gravity at a standing person\'s head, 26.2 m from the axis', 'g', lambda: spin_gravity_g(26.2), lambda: apparent_g(26.2), 1e-6,
@@ -321,6 +325,10 @@ CASES = (
          lambda: flight_ship()['ve_m_s'] * math.log(flight_ship()['m0_kg'] / (flight_ship()['m0_kg'] - 1e3 * flight_summary()['propellant_t'])) / 1e3,
          lambda: flight_summary()['dv_thrust_km_s'], 1e-6, 'integration error of the flight below 1e-6', 'THEORY', 'mechanics', 'lab/studies/flight-state'),
 )
+
+
+def target_burn():
+    return record('lab/studies/fusion-ignition/results/fusion_ignition.json')['ledger']['design']
 
 
 def flight_summary():

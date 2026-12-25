@@ -7,6 +7,7 @@ package the walk reads, all from the saved assets and tracked inputs:
   wf_route_v1.json                                             data/simulations/ (NAV-001 import, unchanged)
   wf_eva_ops.json                                              data/simulations/ (EVA-OPS-001, src/wayfarer/eva_ops.py)
   wf_flight_v1.json                                            data/simulations/ (WF-9 #93: the #88 flight, imported for the helm)
+  wf_voyage_v1.json                                            data/simulations/ (#202: src/wayfarer/voyage_scenario.py)
   characters/                                                  `workflow.py play-characters` (LOCO-001/002): the player and the Y155
                                                                suit and drone, copied from the directory `--characters` names
 Without that directory the experiences show their CHARACTER MISSING labels and the browser check fails (no silent proxy). In the workspace copy
@@ -59,7 +60,9 @@ EVA_CHECK = ['res://scenes/eva_ops.tscn', '--', '--check-eva-ops']
 LOCO_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-locomotion']
 WORKER_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-worker']   # WF-6 (#90): habitat to microgravity
 INSPECTION_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '90000', '--', '--check-inspection']   # WF-7 (#91): suit and drone
-FLIGHT_CHECK = ['--fixed-fps', '60', 'res://scenes/helm.tscn', '--quit-after', '90000', '--', '--check-flight']   # WF-9 (#93): fly while exploring
+FLIGHT_CHECK = ['--fixed-fps', '60', 'res://scenes/helm.tscn', '--quit-after', '90000', '--', '--training', '--check-flight']   # WF-9 (#93): fly while exploring
+VOYAGE_HELM_CHECK = ['--fixed-fps', '60', 'res://scenes/helm.tscn', '--quit-after', '20000', '--', '--check-voyage-helm']   # #202: the voyage by the helm's buttons
+VOYAGE_CHECK = ['--script', 'res://scripts/flight/check_voyage.gd', '--']   # #202: encounter geometry and continuity of the flight itself
 FORWARD_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '120000', '--', '--check-forward', '--tour']
 HELM_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-helm']
 LAP_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-lap']
@@ -104,7 +107,7 @@ html/experimental_virtual_keyboard=false
 progressive_web_app/enabled=false
 
 '''
-DATA_FILES = 'generated/*.json, generated/characters/*.json'
+DATA_FILES = 'generated/*.json, generated/characters/*.json, solar/*.json'
 LINUX_PRESET = '''[preset.{index}]
 
 name="Linux"
@@ -308,6 +311,14 @@ def marked_result(log, marker):
     return {'result': data.get('result') if 'ERROR:' not in text else 'FAIL', 'fails': data.get('fails', []), 'notes': data.get('notes', {})}
 
 
+def voyage_result(log):
+    return marked_result(log, 'WF_GODOT_VOYAGE')
+
+
+def voyage_helm_result(log):
+    return marked_result(log, 'WF_GODOT_VOYAGE_HELM')
+
+
 def flight_result(log):
     """The flight check (flight/check_flight.gd, WF-9) from its log: result, failures and its measured notes."""
     text = Path(log).read_text(errors='replace')
@@ -388,6 +399,9 @@ NATIVE_CHECKS_LONGEST_FIRST = (
     NativeCheck('inspection', [], INSPECTION_CHECK, inspection_result, False),
     NativeCheck('worker', [], WORKER_CHECK, worker_result, False),
     NativeCheck('flight', [], FLIGHT_CHECK, flight_result, False),
+    *(NativeCheck(f'voyage_ends_{part}', [], [*VOYAGE_CHECK, '--only=ends', f'--share={part}/4'], voyage_result, False) for part in range(4)),
+    NativeCheck('voyage', [], [*VOYAGE_CHECK, '--only=tracks,departure,tour,warp,hands,mishap,store'], voyage_result, False),
+    NativeCheck('voyage_helm', [], VOYAGE_HELM_CHECK, voyage_helm_result, False),
     NativeCheck('locomotion', [], LOCO_CHECK, loco_result, True),
 )
 NATIVE_LOGS = {'walk': 'walk', 'eva_ops': 'eva-ops'}
@@ -481,6 +495,7 @@ def build(root, run_dir, out, identity, native=False, native_check=True, charact
     shutil.copy2(root / 'data/simulations/wf_route_v1.json', generated / 'wf_route_v1.json')
     shutil.copy2(root / 'data/simulations/wf_eva_ops.json', generated / 'wf_eva_ops.json')
     shutil.copy2(root / 'data/simulations/wf_flight_v1.json', generated / 'wf_flight_v1.json')
+    shutil.copy2(root / 'data/simulations/wf_voyage_v1.json', generated / 'wf_voyage_v1.json')
     reduced = list(REDUCED_FIDELITY)
     if characters:
         src = Path(characters)

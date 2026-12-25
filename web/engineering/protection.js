@@ -44,9 +44,9 @@ function paintText() {
   const s = S(), m = s.mechanisms, v = s.row.v_m_s;
   const lit = m.plumes.map((p, k) => `N${k + 1} ${p.toLowerCase()}`).join(' · ');
   const eyes = m.turrets.map((t, k) => `F${k + 1} ${EYE_WORD[t.state] || t.state.toLowerCase()}${t.lid === 'OPEN' ? ', lid open' : ''}`);
-  const unc = s.uncovered.map(u => hrow(esc(u.where.split(' (')[0]), cnt(u.events_leg), `grains per leg · ${esc(u.note)}`, u.events_leg > D.rule ? 'bad' : ''));
+  const unc = s.uncovered.map(u => hrow(esc(u.where.split(' (')[0]), cnt(u.events_leg), `grains per leg, earlier flight plan · ${esc(u.note)}`, u.events_leg > D.rule ? 'bad' : ''));
   hud.innerHTML = [
-    hrow('State', esc(TITLE[s.id]), `flight phase: ${esc(s.dpa4_phase.toLowerCase())} · ${esc(s.scenario === 'ref' ? 'reference leg' : s.scenario.replace('_', ' ') + ' scenario')}`),
+    hrow('State', esc(TITLE[s.id]), `flight phase: ${esc(s.dpa4_phase.toLowerCase())} · ${esc(s.scenario === 'ref' ? 'earlier flight plan' : s.scenario.replace('_', ' ') + ' scenario')}`),
     hrow('Attitude', s.id === 'FLIP' ? 'turning' : esc(s.attitude.replace('_', ' ').toLowerCase())),
     hrow('Leads', '', esc(s.leads)),
     hrow('Speed', v > 0 ? `${fmt(v / 1000)} km/s` : 'docked', v > 0 ? `${(v / C).toFixed(4)} c` : ''),
@@ -70,7 +70,7 @@ function layerNote() {
   const s = S(), off = Object.keys(COMP).filter(k => !ui.on.has(k)), ef = s.attitude === 'ENGINE_FIRST' && s.id !== 'STOWED', bf = s.attitude === 'BOW_FIRST' && s.id !== 'STOWED';
   const x = D.exposure.reference, out = [];
   for (const k of off) {
-    if ((k === 'stern' || k === 'armour') && ef) out.push(`Without the Stern Shield and Engine Armour the reference leg puts about ${cnt(x.engine_fronts)} grains through the engine fronts and ${cnt(x.stern_disc)} through the rest of the stern, against a budget of ${D.rule} (DUST-4).`);
+    if ((k === 'stern' || k === 'armour') && ef) out.push(`Without the Stern Shield and Engine Armour one leg of the earlier flight plan puts about ${cnt(x.engine_fronts)} grains through the engine fronts and ${cnt(x.stern_disc)} through the rest of the stern, against a budget of ${D.rule} (DUST-4).`);
     else if (k === 'bow' && bf) out.push('Without the Bow Shield every grain meets the tanks, rings and radiators head on. The model has no bare-bow count: it was never a design.');
     else if (k === 'skirt' && ef) out.push('Without the Shield Skirt the back of the Bow Shield and the stowed turrets, r 37 to 45 m, stand in the open engine first.');
     else if (k === 'net') out.push('Without the Strike Net no hit is recorded: repair and the emergency rules lose their trigger.');

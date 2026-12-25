@@ -13,6 +13,7 @@ from html import escape as esc
 from pathlib import Path
 from wos import SIM_NAME
 
+import science_values as values
 import story_fold
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -171,7 +172,7 @@ def build(spec, out_dir, revision, built, page):
     S, L, Rd, E = d['ship'], d['ledger'], d['radiation'], d['energy']
     ref, lw = d['reference']['ENGINEERING_REFERENCE'], d['reference']['LIGHTWEIGHT_DEVELOPMENT']
     per = S['fusion_TW'] / 4
-    today_MN = json.loads((ROOT / 'lab/studies/first-ignition-d/results/ship.json').read_text())['plant']['thrust_N'] / 1e6
+    today = values.ship(); today_MN = today['thrust_MN']
     t = lambda v: f'{v:,.0f} t'
     modes = [m for m in d['modes'] if 'departure' in m]
     mode_btns = ''.join(f'<button type="button" data-mode="{m["id"]}" aria-pressed="{str(m["id"] == "economy").lower()}">{esc(m["id"].capitalize())} '
@@ -236,7 +237,8 @@ harder push costs.</p></header>
 <p><b>The physics.</b> {st("PHYSICS")} A rocket pushes by throwing mass backwards. With jet power P and exhaust velocity v, the thrust is F = 2P / v: the same power
 pushes harder when it throws more mass more slowly, and the rocket equation then charges that mass to the tanks. A D-³He burn makes charged particles that a magnetic
 field can steer, and also X-rays and neutrons that no field can hold: they stop only in matter. At the rating, the four engines release {S["fusion_TW"]:,.0f} TW of fusion
-power and {S["jet_TW"]:,.0f} TW leaves as jet ({100 * d["eta"]:.0f} %, a chosen value). That is the drive's rating, {S["thrust_MN"]:,.1f} MN; today's ship uses {today_MN:,.1f} MN of it, at {d["ve_m_s"] / 1e6:.2f} Mm/s.</p>
+power and {S["jet_TW"]:,.0f} TW leaves as jet ({100 * d["eta"]:.0f} %, a chosen value). That is the drive's rating, {S["thrust_MN"]:,.1f} MN; today's ship uses {today_MN:,.1f} MN of it. The drive was designed with an exhaust of {d["ve_m_s"] / 1e6:.2f} Mm/s on a heavier ship ({S["departure_t"]:,.0f} t); today's {today["departure_t"]:,.0f} t ship
+counts on {today["exhaust_Mm_s"]:.2f} Mm/s ({today["exhaust_Mm_s"] * 1e3:,.0f} km/s). Both are assumed, not shown.</p>
 <p><b>The Fiji engine.</b> {st("PROPOSED")} Each engine holds a steady fusion column {d["geometry"]["plasma_radius_m"]:g} m in radius at β {d["geometry"]["beta"]:g} and
 {d["geometry"]["B_T"]:,.0f} T inside its own Fiji lattice; two seed rings start and close the field. A curtain of hydrogen round the column is meant to catch the radiation
 ({Rd["intercepted_TW"]:,.1f} TW) and leave as part of the exhaust ({100 * Rd["curtain_share_of_exhaust_flow"]:.0f} % of the flow). Aft, a local shadow crown puts the

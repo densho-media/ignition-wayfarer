@@ -38,13 +38,13 @@
   "class": "THEORY (E = (gamma-1) m c^2, p = gamma m v); grain density 2,500 kg/m3 (MODEL input)",
   "rows": [
    {
-    "grain": "0.3 µm interstellar grain",
-    "diameter_um": 0.3,
-    "mass_kg": 3.534e-17,
-    "energy_J": 0.0004067,
-    "tnt_g": 9.72e-08,
-    "momentum_N_s": 1.695e-10,
-    "what": "typical of the grains Ulysses measured (mean mass ~3e-16 kg)"
+    "grain": "0.6 µm interstellar grain",
+    "diameter_um": 0.612,
+    "mass_kg": 3e-16,
+    "energy_J": 0.003452,
+    "tnt_g": 8.25e-07,
+    "momentum_N_s": 1.439e-09,
+    "what": "the average of the interstellar grains Ulysses caught inside the solar system (mean mass 3e-16 kg, radius 0.3 µm)"
    },
    {
     "grain": "1 µm grain",

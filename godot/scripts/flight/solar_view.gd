@@ -9,6 +9,9 @@ extends Node3D
 ## Axes: the flight is heliocentric ecliptic J2000; the ship body is +X bow, +Z dorsal (data/wayfarer_3d.toml [coordinates]); the
 ## glTF import maps the body (x, y, z) to Godot (x, z, -y). The bow follows the flight's attitude (WfFlightModel.bow); dorsal is the
 ## ecliptic pole made perpendicular to the bow (PROTOTYPE roll: the attitude law sets only the bow).
+##
+## A voyage (WfVoyage, #202) flies through the whole catalogue: there the sky is a WfCelestialView placed from the same flight state, its
+## names are WfSkyNames, and the ship's sunlight fades with the distance from the Sun.
 
 const COLORS := {"SUN": Color(1.0, 0.93, 0.78), "EARTH": Color(0.32, 0.5, 0.85), "MARS": Color(0.78, 0.42, 0.26), "JUPITER": Color(0.82, 0.72, 0.58)}
 const NAMES := {"SUN": "Sun", "EARTH": "Earth", "MARS": "Mars", "JUPITER": "Jupiter"}
@@ -32,9 +35,34 @@ var meshes := {}
 var labels := {}
 var sun_light: DirectionalLight3D = null
 var basis_body := Basis.IDENTITY        # HCI -> ship body (rows: bow, port, dorsal), float32 only for directions
+var sky: WfCelestialView = null
+var names: WfSkyNames = null
+var _sky_key := []
+var _full_sunlight := 1.0
 var shown := {}                         # name -> {dir: Vector3 (Godot, ship frame), dist_m, ang_rad} for the HUD and the checks
 
+const SKY_REFRESH_S := 0.1             # mission time a still sky may be old: a planet beside the ship moves less than a pixel
+const FAINTEST_SUNLIGHT := 0.2
+
 func _ready() -> void:
+	if model is WfVoyage:
+		_build_sky()
+	else:
+		_build_impostors()
+	if with_light:
+		sun_light = WfHeroLook.key_light(WfHeroLook.record())
+		sun_light.shadow_enabled = false
+		_full_sunlight = sun_light.light_energy
+		add_child(sun_light)
+
+func _build_sky() -> void:
+	sky = WfCelestialView.new().setup((model as WfVoyage).tracks.catalogue, range_m)
+	add_child(sky)
+	if with_labels:
+		names = WfSkyNames.new().setup(sky)
+		add_child(names)
+
+func _build_impostors() -> void:
 	for n in ["SUN", "EARTH", "MARS", "JUPITER"]:
 		var mi := MeshInstance3D.new()
 		var sm := SphereMesh.new()
@@ -62,10 +90,6 @@ func _ready() -> void:
 			l.font_size = 22
 			add_child(l)
 			labels[n] = l
-	if with_light:
-		sun_light = WfHeroLook.key_light(WfHeroLook.record())
-		sun_light.shadow_enabled = false
-		add_child(sun_light)
 
 func _sun_surface() -> StandardMaterial3D:
 	var mat := StandardMaterial3D.new()
@@ -122,6 +146,9 @@ func refresh() -> void:
 	var smp := override_sample if not override_sample.is_empty() else model.sample()
 	var bow := model.bow(float(smp["t"])) if override_sample.is_empty() else PackedFloat64Array(override_sample.get("bow", [1, 0, 0]))
 	basis_body = hci_to_body(bow)
+	if sky != null:
+		_place_sky(smp, bow)
+		return
 	var sun_rel := _relative("SUN", smp)
 	for n in meshes:
 		var rel := _relative(n, smp)
@@ -144,6 +171,32 @@ func refresh() -> void:
 			l.text = "%s  %s" % [NAMES[n], dist_text(d)]
 		if n == "SUN" and sun_light != null:
 			WfHeroLook.aim_sun(get_world_3d().environment, sun_light, g)
+
+func _place_sky(smp: Dictionary, bow: PackedFloat64Array) -> void:
+	var camera := get_viewport().get_camera_3d()
+	if camera == null:
+		return
+	var picture := get_viewport().get_visible_rect().size
+	var side := picture.x if camera.keep_aspect == Camera3D.KEEP_WIDTH else picture.y
+	var pixel_rad := 2.0 * tan(deg_to_rad(camera.fov) / 2.0) / maxf(side, 1.0)
+	var key := [floorf(float(smp["t"]) / SKY_REFRESH_S), bow, pixel_rad, smp["r"] if not override_sample.is_empty() else []]
+	var settled := override_sample.is_empty() and not sky.populations.reading()
+	if key == _sky_key and settled:
+		return
+	_sky_key = key
+	var eye := PackedFloat64Array(smp["r"])
+	sky.place(eye, (model as WfVoyage).tracks.jd(float(smp["t"])), ecliptic_to_godot(), pixel_rad)
+	shown = {}
+	for id in sky.shown:
+		var body: Dictionary = sky.shown[id]
+		shown[id] = {"dir": body["direction"], "dist_m": body["distance_m"], "ang_rad": body["angular_radius_rad"]}
+	if sun_light != null:
+		var from_sun_au := maxf(WfCelestialStates.length(eye) / WfSolarCatalogue.AU_M, 1e-3)
+		sun_light.light_energy = _full_sunlight * clampf(pow(from_sun_au, -0.25), FAINTEST_SUNLIGHT, 1.0)
+		WfHeroLook.aim_sun(get_world_3d().environment, sun_light, _hci_to_godot(Vector3(-eye[0], -eye[1], -eye[2]).normalized()))
+
+func ecliptic_to_godot() -> Basis:
+	return Basis(_hci_to_godot(Vector3(1, 0, 0)), _hci_to_godot(Vector3(0, 1, 0)), _hci_to_godot(Vector3(0, 0, 1)))
 
 func _relative(n: String, smp: Dictionary) -> Array:
 	return override_sample["rel"][n] if override_sample.has("rel") else model.rel_body(n, smp)
@@ -176,12 +229,4 @@ static func hci_to_body(bow: PackedFloat64Array) -> Basis:
 	return Basis(Vector3(x.x, y.x, z.x), Vector3(x.y, y.y, z.y), Vector3(x.z, y.z, z.z))   # columns -> rows give HCI -> body
 
 static func dist_text(d: float) -> String:
-	if d >= 0.1 * 9460730472580800.0:
-		return "%.2f ly" % (d / 9460730472580800.0)
-	if d >= 0.05 * 149597870700.0:
-		return "%.2f AU" % (d / 149597870700.0)
-	if d >= 1e9:
-		return "%.2f million km" % (d / 1e9)
-	if d >= 1e6:
-		return "%s km" % WfFlightModel._num(roundf(d / 1e3))
-	return "%.0f km" % (d / 1e3)
+	return WfFlightModel.dist_text(d)

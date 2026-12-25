@@ -1,5 +1,5 @@
 // Engineering · Ignition: what breaks (tools/story.py writes engineering/ignition/ and its ignition.json from the ignition-failures study).
-// Today's four Vertex engines at the mission point, twice, with one camera: left as the ship's budget assumes, right with the measured
+// The four Vertex engines at the power they were studied at, twice, with one camera: left as the ship's budget assumes, right with the measured
 // physics (Overload, Meltdown, or the visitor's levers). The page plays the recorded ledger; it computes no new spacecraft facts. The lever
 // model below mirrors lab/studies/ignition-failures/model.py evaluate() line by line, and the site check compares the two (window.__ign).
 // Geometry: Explore Ship's engine inspection parts (build.engine_file: 264 parts, int16 positions), never the ship GLB. The four engines
@@ -580,7 +580,7 @@ function syncPlay() { const b = $('play'); b.textContent = playing ? '❚❚' : 
 const toPos = (l, v) => l.log ? Math.round(1000 * Math.log(v / l.min) / Math.log(l.max / l.min)) : Math.round(1000 * (v - l.min) / (l.max - l.min));
 const fromPos = (l, p) => { const k = p / 1000; const v = l.log ? l.min * Math.pow(l.max / l.min, k) : l.min + (l.max - l.min) * k; return l.log ? +v.toPrecision(3) : +v.toFixed(4); };
 const fmtLever = (l, v) => l.pct ? `${(100 * v).toFixed(1)} %` : l.id === 'tau' ? `${N(v)}` : `${N(v)}×`;
-const PRESETS = { drawn: {}, best: { att: 1e5, src: 0.67 }, breakthrough: { src: 1e-7, leak: 0, G: 3e6 } };
+const PRESETS = { drawn: {}, get today() { return { tau: +D.today.tau.toPrecision(4) }; }, best: { att: 1e5, src: 0.67 }, breakthrough: { src: 1e-7, leak: 0, G: 3e6 } };
 
 function paintLevers() {
   for (const l of D.levers) {

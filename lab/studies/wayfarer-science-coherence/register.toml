@@ -1,40 +1,4 @@
 [[entry]]
-id = "SC-01"
-kind = "WRONG NUMBER"
-topic = "shielding"
-file = "tools/story_protection.py"
-text = '''{sp["tnt_equivalent_per_kg_of_grain"] / 1e6:.2f} t of TNT'''
-shown = "Every kilogram carries 11.5 TJ, 2.75 t of TNT (Dust protection)"
-finding = "1,000 times too small. 11.5 TJ is 2,750 t of TNT; the study behind the page has it right, the page divides kilograms by a million and prints tonnes."
-fix = "Divide by 1e3 and print 2,750 t (or 2.75 kt)."
-case = "DMG-1"
-next = "#198"
-
-[[entry]]
-id = "SC-02"
-kind = "WRONG NUMBER"
-topic = "propulsion"
-file = "lab/studies/fusion-ignition/ledger.py"
-text = '''ship at {nd["thrust_N"] / 1e6:.1f} MN (0.5 g)'''
-shown = "the approved 16,356 t ship at 21.8 MN (0.5 g) (Fusion drive)"
-finding = "21.8 MN on 16,356 t is 0.14 g. 0.5 g belongs to an earlier, lighter ship and is typed into the sentence."
-fix = "Take the acceleration from operating_point.burn() and write the study's result file again."
-case = "PRP-5"
-next = "#198"
-
-[[entry]]
-id = "SC-03"
-kind = "WRONG NUMBER"
-topic = "fusion"
-file = "lab/studies/selective-fusion/model.py"
-text = '''sDDn, sDDp = vr.sigma_v('DDn', Ti)*p['dd'], vr.sigma_v('DDp', Ti)*p['dd']'''
-shown = "Neutron share 2.2 % at 1:1 fuel and 200 keV (Energy budget)"
-finding = "Above 100 keV the D-D rate is held at the end of its published fit, so the neutron share falls as the fuel gets hotter. From the cross sections it is 4.1 % at 200 keV and 3.5 % at 130 keV (shown 2.7 %). The reference point at 100 keV is right. The engine studies corrected this earlier; this page did not follow."
-fix = "Use the existing vertex_source.sv(..., 'corrected') for the 130, 160 and 200 keV columns, write fusion.json again, and say on the page that D-He3 is held at 190 keV."
-case = "FUS-6"
-next = "#198"
-
-[[entry]]
 id = "SC-04"
 kind = "WRONG NUMBER"
 topic = "gravity"
@@ -43,32 +7,8 @@ text = '''(about 0.49 g at the feet)'''
 shown = "about 0.49 g at the feet (Walk inside)"
 finding = "The feet stand at 28 m and carry 0.50 g. 0.49 g is the value at the body's centre, as docs/LOCOMOTION.md says."
 fix = "Write 0.50 g at the feet, 0.47 g at the head. This also shows that spin gravity falls with radius."
-case = "GRV-1"
+cases = ["GRV-1"]
 next = "owner of the walk page"
-
-[[entry]]
-id = "SC-05"
-kind = "WRONG NUMBER"
-topic = "shielding"
-file = "tools/story_protection.py"
-text = '''Most grains between the stars are about'''
-shown = "Most grains between the stars are about 0.3 µm across, marked as measured (Dust protection)"
-finding = "0.3 µm is the radius of the mean grain Ulysses caught, 3e-16 kg. Across it is 0.6 µm, and about 8 times heavier than the 3.5e-17 kg the page's table gives. The Dust impacts page uses the right mass. Smaller grains are more common but are kept out of the inner Solar System."
-fix = "Say that the average interstellar grain caught inside the Solar System is about 0.6 µm across, and use 3e-16 kg in the grain table of the physics record."
-case = "SHD-4"
-next = "#198"
-
-[[entry]]
-id = "SC-06"
-kind = "TWO SHIPS"
-topic = "propulsion"
-file = "tools/story_fiji.py"
-text = '''today's ship uses {today_MN:,.1f} MN of it, at {d["ve_m_s"] / 1e6:.2f} Mm/s'''
-shown = "today's ship uses 21.8 MN of it, at 23.62 Mm/s (Fiji Drive)"
-finding = "Today's ship is 16,356 t with a 19.20 Mm/s exhaust. 23.62 Mm/s belongs to the 18,811 t Fiji design. At the same thrust the jet power differs by 23 %: 209 against 257 TW."
-fix = "Name both ships in the sentence and give each its own exhaust speed."
-case = "FLT-1"
-next = "#198"
 
 [[entry]]
 id = "SC-07"
@@ -79,114 +19,8 @@ text = '''"m0_kg": 18810819.149581503'''
 shown = "The flight to Mars flies 18,811 t at 23.62 Mm/s and starts at 0.118 g"
 finding = "The published ship starts at 0.136 g, 15 % more. The flight is right for its own ship: its speed change, frames and Sun gravity check out."
 fix = "Either write the scenario again from today's ship through lab/studies/flight-state, or label it as the Fiji design wherever it is flown. Do not edit the numbers by hand."
-case = "FLT-2"
-next = "owner of the flight scenario, with #198"
-
-[[entry]]
-id = "SC-08"
-kind = "TWO SHIPS"
-topic = "ignition"
-file = "lab/studies/ignition-failures/model.py"
-text = '''title='Ignition at the mission point','''
-shown = "Ignition at the mission point, 71.6 TW of fusion per engine (What breaks at start-up)"
-finding = "Today's operating point is 65.3 TW per engine. 71.6 TW is the engine study's earlier ship, 10 % more. The conclusion (thousands of times too much heat) is unchanged."
-fix = "Call it the engine study's design point, or run the study again at 65.3 TW. The Fusion drive page already says that the study ran at 71.6 TW."
-case = "IGN-3"
-next = "#198"
-
-[[entry]]
-id = "SC-09"
-kind = "TWO SHIPS"
-topic = "shielding"
-file = "tools/story_protection.py"
-text = '''Bow first, about {n(gap)} grains per leg get past the Bow Shield'''
-shown = "about 6,714 grains per leg (Dust protection), 7,203 on The 0.016 c leg, and a third count on Dust impacts"
-finding = "The same dust model on three flights: the 18,811 t ship, today's 16,356 t ship, and an earlier plan with four burns of 117 days. The spread between them is far below the model's own band of 8 to 1,027,200, but the reader cannot see why they differ."
-fix = "Use today's leg (results/leg_today.json) in all three, or name the flight beside each count, as Dust impacts already does."
-next = "#198"
-
-[[entry]]
-id = "SC-10"
-kind = "WORDING"
-topic = "energy and damage"
-file = "tools/story.py"
-text = '''in a laboratory test stops only'''
-shown = "The shield that stops grains of 3.42 g in a laboratory test stops only 7.28 µg at that speed (Dust impacts)"
-finding = "No such test was made. Both numbers are model output, and the model's own band at 7 km/s is 0.16 to 31 g. The fall by 470,000 follows from assuming that the stopped energy stays the same up to a speed 480 times beyond shield tests."
-fix = "Say 'our model stops about 3 g at the speed of shield tests, and about 7 µg at cruise', marked as extrapolation."
-case = "SHD-2"
-next = "#198"
-
-[[entry]]
-id = "SC-11"
-kind = "WORDING"
-topic = "energy and damage"
-file = "tools/story_protection.py"
-text = '''A 0.18 mm grain hits like a'''
-shown = "A 0.18 mm grain hits like a 1 t car at 48 km/h (Dust protection)"
-finding = "Only the energy is equal. The car has about 360,000 times the momentum, so the grain does not push the ship; it makes a small deep hole. How deep is extrapolated: the smallest grain through a bare 5 mm wall is 37 to 80 µm wide, depending on the crater rule."
-fix = "Say 'carries the energy of', add that it pushes hundreds of thousands of times less, and keep energy (known) apart from damage (extrapolated)."
-case = "DMG-3"
-next = "#198"
-
-[[entry]]
-id = "SC-12"
-kind = "WORDING"
-topic = "target 0.016 c"
-file = "tools/story_protection.py"
-text = '''Wayfarer cruises at 0.016 c.'''
-shown = "Wayfarer cruises at 0.016 c (Dust protection)"
-finding = "0.016 c is the target. Today's ship reaches it only with an assumed exhaust speed, and the four-engine drive study closes a full return at 0.0157 c. The hazard hardly changes: 0.0157 c carries 3.7 % less energy per grain."
-fix = "Say 'Wayfarer's target speed is 0.016 c' once per page, before the first number that uses it."
-case = "TGT-2"
-next = "#198"
-
-[[entry]]
-id = "SC-13"
-kind = "WORDING"
-topic = "gravity"
-file = "tools/story_how.py"
-text = "from hub to floor"
-shown = "28 m from hub to floor (Science)"
-finding = "28 m is measured from the axis the ring turns about, which is what sets the gravity. The hub's wall is not at the axis."
-fix = "Write 'from the axis to the floor'."
-case = "GRV-1"
-next = "#198"
-
-[[entry]]
-id = "SC-14"
-kind = "WORDING"
-topic = "propulsion"
-file = "tools/story_fortress.py"
-text = '''Holding 3 g for days would need {Fs["power_factor"]:.1f} times the drive power'''
-shown = "3 g for days needs 6.9 times the drive power (Three ships); Human limits says 22 times"
-finding = "Both are right. 6.9 counts from a 0.5 g research ship, 22 from today's 0.14 g ship. Three ships does not say which."
-fix = "Name the ship the factor starts from, and give 22 for today's ship."
-case = "PRP-5"
-next = "#198"
-
-[[entry]]
-id = "SC-15"
-kind = "WORDING"
-topic = "propulsion"
-file = "tools/story_fortress.py"
-text = '''structure is sized for its own drive: {W["structure_g"]:.2f} g full'''
-shown = "sized for its own drive: 0.19 g full (Three ships); 0.14 g elsewhere"
-finding = "0.19 g is what the full ship's structure allows (30.1 MN). The drive gives 0.14 g (21.8 MN)."
-fix = "Write 'its drive gives 0.14 g; its structure allows 0.19 g when full'."
-case = "PRP-5"
-next = "#198"
-
-[[entry]]
-id = "SC-16"
-kind = "WORDING"
-topic = "ignition"
-file = "tools/story_ignite.py"
-text = '''found the hardware 1000 K hotter after {T(md["melt_s"])}'''
-shown = "1000 K hotter after 29.5 ms (Fusion drive); 34 ms on What breaks at start-up"
-finding = "One study, two heat loads: 34 ms counts the burn's heat, 29.5 ms adds the heat of the driver that fires the fuel."
-fix = "Use one of them on both pages, or name what is counted."
-next = "#198"
+cases = ["FLT-1", "FLT-2"]
+next = "owner of the flight scenario"
 
 [[entry]]
 id = "SC-17"
@@ -196,6 +30,18 @@ file = "lab/studies/dust-impacts/imports/vertex_2_6_874dca7/protect.py"
 text = "'NOMINAL': dict(g=0.5, alpha_deg=30.0, F_allow=1e4)"
 shown = "The shield rule behind every dust count (Dust impacts, Dust protection, The 0.016 c leg)"
 finding = "Checked against a double wall NASA has tested at 7 km/s, the rule stops 39 times less mass (0.0098 g against 0.38 g, or 3.4 times in width). Even its most generous case stops 4 times less. If NASA's fit is stretched to the ship's 2 m spacing the gap is 23 times. A more tolerant rule would lower the dust counts; by how much was not calculated. Nothing tests either rule at cruise speed."
-fix = "Keep the rule, because it errs on the safe side, but say so beside the counts. Do not tune it to one test. A better rule is a study of its own."
-case = "SHD-1"
-next = "#198 for the wording; a separate study for the rule"
+fix = "The pages now say beside the counts that the rule is stricter than the test. Do not tune it to one test. A better rule is a study of its own."
+cases = ["SHD-1"]
+next = "a separate study for the rule"
+
+[[entry]]
+id = "SC-18"
+kind = "MODEL LIMIT"
+topic = "fusion"
+file = "lab/studies/fusion-ignition/ledger.py"
+text = "reactivity=vr.sigma_v"
+shown = "2.9 % of the target burn's energy in neutrons (Fusion drive)"
+finding = "The target burn runs up to about 150 keV, but its D-D rate is held at the 100 keV end of the published fit. With rates from the cross sections the neutron share is 5.5 %, the X-ray share 84 % instead of 85 % and the yield 7 % lower. The page now gives both neutron shares. The heat, nozzle and pulse results downstream still rest on the lower one; the conclusion (far too much heat) only gets firmer."
+fix = "Run the drive ledger and the engine studies that read it again with vertex_source.sv(..., 'corrected'). That recalibrates the target, so it is a study of its own."
+cases = ["FUS-8"]
+next = "a separate study for the engine ledger"

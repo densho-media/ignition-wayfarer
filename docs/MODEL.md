@@ -1764,16 +1764,28 @@ record (`references/modules/<pack>.json`); docs/MODULES.md. Every production ass
   (frames included; the XFR/SPK node IDs changed with the lineage) and pixel-identical stills.
 - `m8_forward` (M8.BROW.AFT, M8.CROWN.RIM on the FORWARD_SHIELD origin): M8.1, `L4_VISUAL_CANDIDATE`, scope M8, static with the Crown
   in every state; migrated with the same proofs and an unchanged `m8_readback`.
-- `rad_frame` (RAD.FRAME, WF-THERMAL, L4_VISUAL_CANDIDATE): band clamps on the blade's 11 transverse frames (both truss faces, five
-  across), gusset plates at the truss nodes on both edges and an aft edge guard, 155 elements in one detail asset linked once into the
-  blade component, so all three blades share it. Every footprint lies inside a 0.125 m non-emitting bay joint or beyond the blade's ends:
-  the cells, their planform (radiator area) and the health overlays are unchanged. Revised in Phase 4 S5 (owner: REVISE): the fittings
-  stay the close-up tier in the shared families (clamps graphite, gussets and edge guard structure); the ship-scale frame rhythm is
-  carried by value: the blade frames and edge chords have their own display material `BladeFrame` (same review colour as `Structure`)
-  and, with the joint beads (`ExpansionJoint`), take the light `xf_frame` family over the dark COAST sheet in the grammar look.
+- `rad_frame` (RAD.FRAME, WF-THERMAL, L4_VISUAL_CANDIDATE): how the sheet hangs in its truss and how heat reaches it, 703 elements in one
+  detail asset linked once into the blade component, so all three blades share it. Attachment: at each transverse frame, five band
+  clamps per truss face each carry a tapered flexure hanger down to a foot on the sheet's bay joint, with diagonal webs between them and
+  haunch plates at the truss nodes. Heat path: on the feed and return root trunks, a tee at each HOT fin manifold (left out where a bellows,
+  the feed end, an H6a branch or a section valve already sits) and one capped service union per bay; section isolation stays with the H6a
+  valves. The blade is fixed, so nothing deploys: paired dark bands on the root chords mark the stops of each axial slide, its only travel.
+  Every fitting ends at the aft-outer cut, whose edge carries the guard. Footprints lie inside a 0.125 m non-emitting bay joint, beyond
+  the blade's edges or in the plan shadow of a trunk or chord already there: the cells, their planform (radiator area) and the health
+  overlays are unchanged; the hangers' and webs' effect on view factors is not computed (OPEN). The ship-scale frame rhythm is carried
+  by value: the blade frames and edge chords have their own display material `BladeFrame` (same review colour as `Structure`) and, with the
+  joint beads (`ExpansionJoint`), take the light `xf_frame` family over the dark COAST sheet in the grammar look.
 - `ra2_equip` (RA2.EQP, WF-RING-A, L4_VISUAL_CANDIDATE): a transverse cable tray down the centre of each of the four fit-out frame bays of
   ring A sector 2 (WORK_MEDICAL_OPS), broken round every item within 2 cm of the overhead, the hatch opening and the landing well, with
   a junction box at each run's ends (45 elements), all in the overhead band (-2.90 to -2.85 m), on sector instance (1, 2) only.
+  Below the trays (issue 186) three more assemblies on the same sector instance, all against existing furniture and bulkhead faces: RA2.STO, twelve labelled
+  locker doors with flush cups on the through-passage, three soft bags lashed behind a fence rail and a strap-in card beside each burn
+  couch; RA2.SVC, drawers with lock bars and a foot rail on the laboratory bench, a supply unit and a medic pack under the couch, removable
+  units and a foot rail under the consoles, lap belts, the waste door's seal, latch and filter cap, and four flush deck panels in the aisle, beside the line where the suited body touches the deck;
+  RA2.FWB, on the forward bulkhead between two grab rails a socket plate (power, data, air, vacuum), an access cover and the duty board,
+  at the couch's head a monitor (illustrative trace) and outlets, and between the benches wall pockets and a hand vacuum. The screen keeps
+  every part out of the aisle, strips, passage and well (flush fronts stand at most 2.1 mm into them) and out of the furniture and fit-out.
+  Labels name stowage places, not a stock list; no load, power, pressure, stock or mass claim.
 - `ra3_garden` (RA3.GDN, WF-RING-A, L4_VISUAL_CANDIDATE): the first cultural pass (S8b Z1) of ring A sector 3
   (LIFE_SUPPORT_GARDEN_COMMON), on sector instance (1, 3) only. Garden (issue 46): every tray is planted in rows by `trays` (chard, two lettuce
   mixes, tomato; `crop_rows`, crop choice and spacing PROTOTYPE) over a dark substrate bed (`garden_bed_m`), under pink-white grow-light bars. Mess: a
@@ -1814,12 +1826,12 @@ Both candidates were built in parallel on separate branches that touched only th
 Approved hand-authored meshes can be committed as glTF data under their pack (`data/detail/<pack>/*.glb`) and are then rebuilt from a
 clean checkout; none is committed yet.
 
-## Exterior production layer (M8.2)
+## Exterior production layer (M8.3)
 
 M8 applies the accepted M7 production system to the exterior, starting with the Bow Shield's aft face and the Aegis Crown rim
 (`[production.m8]`, same pure module and generator as M7, user brief 2026-10-20). Owner evidence and its limits are in source
 `m8_exterior_identity`. M8.2 (Phase 4 S3, 2026-10-24) is the owner-requested revision of M8.1 in the selected exterior grammar
-(`[production.exterior]`), keeping its bay/module construction. Every M8 object is `L4_VISUAL_CANDIDATE` until the owner's art review; nothing is engineering GO, and the shield's
+(`[production.exterior]`), keeping its bay/module construction. M8.3 (#187) lays the Bow Shield panels out round the handling fixtures. Every M8 object is `L4_VISUAL_CANDIDATE` until the owner's art review; nothing is engineering GO, and the shield's
 thickness, protection performance and structural mass stay unqualified (S&E 36, Eye 40).
 
 - **Switch:** `[production.m8].enabled` is independent of `[production].enabled`. Off rebuilds the assets with an empty geometry diff
@@ -1835,9 +1847,13 @@ thickness, protection performance and structural mass stay unqualified (S&E 36, 
   graphite protected-equipment band over the hub, EYE mounts and Lance root inside r 11.2 m with a dark closeout groove at its edge.
   The lane is a mid-value deck with a GU deep-blue boundary line along each edge (functional wayfinding) and an exposed graphite utility
   tray (0.30 × 0.14 m, power and data to the Crown bay, routing PROTOTYPE) on brackets inside each line, broken at the ring-chord
-  keep-outs. Ochre inspection caps at the forward-chord nodes; quarter-turn fasteners only on the lane deck (the cladding fields stay
-  calm); stencils `S01..S12` (1.06 m, off-white on the graphite band) and `Cnn SERVICE LANE` (0.48 m, off-white on the deck).
+  keep-outs. Ochre inspection caps at the forward-chord nodes; stencils `S01..S12` (1.06 m, off-white on the graphite band) and `Cnn SERVICE LANE` (0.48 m, off-white on the deck).
   The panels depict the existing aft-face panelization; they add no plate, mass or access commitment.
+- **Panel joints and fixture access (M8.3):** each of the 216 handling fixtures (`forward_shield.brow_panel_fixtures`) stands in a service
+  port of 0.27 m opening radius: a plate with a guard collar, alignment ticks, a worksite socket and a tether loop, in a 0.9 m service row
+  whose seams follow the fixture. Cladding panels are pressed fields on a clamping rim, held by seam clamps and captive rim bolts over a
+  dark carrier; the lane deck is bolted inboard of its trays. Handrails run along the tray covers and from the lane to each fixture beside
+  it. The pack's screen fails when any part comes within 0.25 m of a fixture's axis. Interfaces, fit and loads are OPEN.
 - **Crown rim:** a sector module per bay on the housing's aft plate and the rim girder. A graphite doubler frame round the existing ochre
   carriage-service hatch, three replaceable access panels on each side in light shell value against the graphite housing, off the
   partition ribs, with fasteners; thermal-break closeouts at the plate's joints with the inner wall and the rim girder; and markings: a
@@ -2303,11 +2319,23 @@ utility row.
   around the ship as SIMULATION staging in the browser only: the ship model holds no yard, freighter or position, and canon leaves them
   OPEN. A set that has not passed the visit's scan is never installed. `[trace]` in `lab/studies/assembly-sequence/sequence.toml`; the
   visit in `web/engineering/build-yard.js` and `yard-*.js`.
-- **Fly while exploring (WF-9, #93).** The session holds the ship's flight (`godot/scripts/flight/flight_model.gd`), the #88 flight
+- **Voyage from the Yard (#202).** The helm starts moored at the Luna Yard and flies to Mercury, Venus, Mars, Ceres, Jupiter, Saturn,
+  Uranus, Neptune, Pluto, Arrokoth, an empty point at the inner edge of the inferred Oort region (3,000 AU) and home
+  (`data/simulations/wf_voyage_v1.json`, written by `src/wayfarer/voyage_scenario.py`). The ship is the released operating point: 16,356 t at
+  departure, 6,022 t dry, 21.8 MN at 19,201 km/s exhaust speed. No engine today demonstrates that exhaust speed (FICTIONAL); masses of the
+  bodies are JPL's, their places are those of the solar catalogue. Tugs pull the ship clear (SIMULATION staging) and the main engine stays
+  locked until the Yard is 1,000 km away and outside the plume's cone, where the jet spread over that cone is about 550 W/m2, below
+  sunlight at the Earth (an upper bound; plume heating and erosion themselves are not modelled). A closed-loop guidance then burns, turns
+  the ship and brakes with the same engine into an orbit clear of the catalogue's moons; the visitor can steer, pause, warp up to 1,000,000x,
+  turn for home under way or go back to the last stop. **Look ahead** moves only the camera to the destination on arrival day while the
+  mission clock waits, and the HUD says so. PROTOTYPE: the Yard's orbit (8,000 km about the Moon), tugs, arrival orbits, guidance and the
+  start date. Left out: moon and ring gravity except the Moon's, oblateness, finite light time. Check `voyage` (every arrival and return within
+  0.1 m/s; 1 m/s at the Oort point) and `voyage-helm`; numbers in `references/evidence/helm_voyage_202.json`.
+- **Mars training flight (WF-9, #93; `#helm-training`, or the helm's More menu).** It keeps the #88 study's earlier ship mass. The session holds the ship's flight (`godot/scripts/flight/flight_model.gd`), the #88 flight
   state ported to the runtime and fed by `data/simulations/wf_flight_v1.json` (exported from `lab/studies/flight-state`): one
   heliocentric float64 state on a fixed grid (60 s; 600 s where the plan or a coast flies through slowly varying gravity, #185), planets on the scenario's Kepler orbits, the released ship mass, thrust and
   exhaust speed. It advances every tick in every perspective: at the helm's time warp (1x to 100,000x) while someone is at the helm, at 1x
-  otherwise and from the arrival at Mars, which the helm announces; the crew clock stays 1x. The helm (`scenes/helm.tscn`, Helm on the walk's and EVA's top row, `#helm`) sets throttle (0-100 % at constant exhaust speed), course
+  otherwise and from the arrival at Mars, which the helm announces; the crew clock stays 1x. The helm (`scenes/helm.tscn`, Helm on the walk's and EVA's top row) sets throttle (0-100 % at constant exhaust speed), course
   (yaw and pitch offsets of the burn) and warp, and hands the burns to a guidance law (zero-effort miss to the #88 arrival point at
   the arrival time). It shows the ship with the Sun, Earth, Mars and Jupiter drawn ship-centred at their true angular size
   (`solar_view.gd`, also outside in EVA) and a map of the inner solar system. A spacewalk is held while the engine thrusts. The

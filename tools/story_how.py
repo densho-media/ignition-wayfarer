@@ -94,7 +94,7 @@ def strip(engine, ring, walk):
         ('mission/', 'The trip', 'Speed up, coast, turn round and brake engines first. Then the same way home.', 'SCHEMATIC',
          captions((('Speed up', days(accelerate)), ('Coast', days(leg['trip_days'] - accelerate - brake)), ('Turn round', 'engines first'), ('Brake', days(brake)))) + trip_view()),
         (walk, 'Living aboard', 'The rings turn, so the floor pushes you up with about half of Earth\'s gravity.', 'SCHEMATIC',
-         ring_view(ring) + captions(((f'{ring["rpm"]:.0f} turns', 'a minute'), (f'{ring["floor_m"]:.0f} m', 'from hub to floor'), (f'{ring["g"]:.1f} g', 'under your feet')))),
+         ring_view(ring) + captions(((f'{ring["rpm"]:.0f} turns', 'a minute'), (f'{ring["floor_m"]:.0f} m', 'from the axis to the floor'), (f'{ring["g"]:.1f} g', 'under your feet')))),
     )
     return ('<ol class="how" id="how" aria-label="How the ship works, in five pictures">' + ''.join(
         f'<li><a class="how-card" href="{href}">{view}<span class="how-text"><strong>{esc(title)}</strong><span>{esc(line)}</span></span>'

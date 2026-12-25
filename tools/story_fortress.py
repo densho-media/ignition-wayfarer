@@ -10,6 +10,7 @@ from html import escape as esc
 from pathlib import Path
 from wos import SIM_NAME
 
+import science_values as values
 import story_fold
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -95,14 +96,15 @@ as they reach their limits.</p></header>
     <li><i class="k-new"></i>added for the load (braced ship)</li><li><i class="k-req"></i>what holding 3 g would need (3 g ship)</li></ul>
 </section>
 <section><h2>Why a bigger engine alone is not enough</h2>
-<p><b>The structure.</b> WSI-1.1's structure is sized for its own drive: {W["structure_g"]:.2f} g full. A drive ten times stronger pushes the farm, 80 % of the ship's mass and 245 m
+<p><b>The structure.</b> On today's full ship the drive gives {values.ship()["start_g"]:.2f} g, and the structure allows {W["structure_g"]:.2f} g. A drive ten times stronger pushes the farm, 80 % of the ship's mass and 245 m
 forward, through a frame that was never meant to carry it. Fortress-F answers with a braced core of {C["struts"]} carbon struts, held every {C["bay_m"]:.1f} m by battens and stays ({C["bays"]} bays,
 {C["nodes"]} nodes), four compartments in every tank, burn stays on the locked rings and a cone of struts under the farm that takes its 1.1 GN at 10 g: {Fo["added_t"]:,.0f} t added,
 qualified item by item against operational, proof and ultimate loads (<a href="#qualified">below</a>). It carries a 10 g minute in strength and 1.5 g for days.</p>
 <p><b>The heat.</b> At a fixed exhaust velocity, power grows with thrust and so does the heat the drive deposits in the ship. Fortress-F keeps its 0.5 g design power and gets higher loads by
 trading exhaust velocity for thrust: the heat stays the same and the price is reaction mass, {Fo["surge"]["emergency_t_per_min"]:.0f} t for a 10 g minute, which is the whole {Fo["surge"]["reserve_t"]:.0f} t
 reserve of that design; an hour at 3 g ({Fo["surge"]["surge_3g_t_per_h"]:.0f} t) has to come out of the mission's own propellant.</p>
-<p><b>Sustained thrust is power.</b> Holding 3 g for days would need {Fs["power_factor"]:.1f} times the drive power and {Fs["blade_area_factor"]:.1f} times the radiating area at 3,000 K. No exhaust
+<p><b>Sustained thrust is power.</b> Holding 3 g for days would need {values.power_factor(3):.0f} times the power of today's drive. Counted from a research ship that already pushes 0.5 g, it is {Fs["power_factor"]:.1f} times the power
+and {Fs["blade_area_factor"]:.1f} times the radiating area at 3,000 K. No exhaust
 velocity, structure or mission timing closes it, and it would save under one percent of the trip. Fortress-S stays a requirement, not a ship.</p>
 <p><b>The crew.</b> For a week of working under thrust, a natural crew stays sustainable to {L["natural"]["sustainable"]:.2f} g and a full Burn Stack crew to {L["stack"]["sustainable"]:.2f} g
 (<a href="../human-g/#week">the working week</a>). The 10 g minute is flown lying down and needs the stack to keep deciding (<a href="../flight/">High-g flight</a>).</p>

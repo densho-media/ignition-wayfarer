@@ -1,0 +1,188 @@
+{
+ "schema": "WF_VOYAGE",
+ "version": 1,
+ "status": "PROTOTYPE: a playable voyage on released ship numbers; no IGNITION date, route, destination or Yard orbit is released",
+ "classes": {
+  "ship": "MODEL (operating_point.mission: departure and end mass of the four-burn return; no drive demonstrates this exhaust speed)",
+  "gm": "REFERENCE (JPL DE440)",
+  "bodies": "REFERENCE (godot/solar/solar_catalogue_v1.json)",
+  "yard": "PROTOTYPE (place, tugs and distances are chosen)",
+  "guidance": "PROTOTYPE",
+  "destinations": "PROTOTYPE (arrival orbits are chosen)"
+ },
+ "epoch": {
+  "date": "2035-09-01",
+  "jd_tdb": 2464571.5
+ },
+ "end": {
+  "date": "2060-01-01",
+  "jd_tdb": 2473459.5
+ },
+ "constants": {
+  "c": 299792458.0,
+  "au_m": 149597870700.0
+ },
+ "ship": {
+  "m0_kg": 16355927.77921767,
+  "dry_kg": 6021540.920842221,
+  "ve_m_s": 19201172.08,
+  "thrust_n": 21770763.000706356,
+  "mdot_kg_s": 1.1338246910136727,
+  "source": "architecture WSI-1.1 ledger"
+ },
+ "gm_m3_s2": {
+  "SUN": 1.3271244004127942e+20,
+  "MERCURY": 22031868551000.0,
+  "VENUS": 324858592000000.0,
+  "EARTH": 398600435507000.0,
+  "MOON": 4902800118000.0,
+  "MARS": 42828375816000.0,
+  "JUPITER": 1.267127641e+17,
+  "SATURN": 3.79405848418e+16,
+  "URANUS": 5794556400000000.0,
+  "NEPTUNE": 6836527100580000.0,
+  "PLUTO_BARYCENTRE": 975500000000.0,
+  "CERES": 62628888640.0
+ },
+ "yard": {
+  "id": "LUNA_YARD",
+  "name": "Luna Yard",
+  "body": "MOON",
+  "orbit_radius_m": 8000000.0,
+  "phase_deg": 200.0,
+  "tug_force_n": 200000.0,
+  "tow_speed_m_s": 50.0,
+  "standoff_m": 1000000.0,
+  "berthing_s": 172800.0
+ },
+ "guidance": {
+  "cruise_share_of_c": 0.016,
+  "plume_half_angle_deg": 20.0,
+  "turn_rate_deg_s": 0.6,
+  "settle_s": 60.0,
+  "brake_share": 0.92,
+  "arrival_off_axis_deg": 60.0,
+  "sun_clearance_au": 0.25,
+  "outbound_propellant_share": 0.49,
+  "homebound_propellant_share": 0.98,
+  "arrival_tolerance_m": 10000.0,
+  "arrival_tolerance_m_s": 10.0
+ },
+ "destinations": [
+  {
+   "id": "MERCURY",
+   "name": "Mercury",
+   "region": "Inner planets",
+   "body": "MERCURY",
+   "kind": "ORBIT",
+   "radius_m": 12000000.0,
+   "why": "five radii out: lower, its pull is too strong for this drive to arrive gently"
+  },
+  {
+   "id": "VENUS",
+   "name": "Venus",
+   "region": "Inner planets",
+   "body": "VENUS",
+   "kind": "ORBIT",
+   "radius_m": 45000000.0,
+   "why": "seven radii out: lower, its pull is too strong for this drive to arrive gently"
+  },
+  {
+   "id": "MARS",
+   "name": "Mars",
+   "region": "Inner planets",
+   "body": "MARS",
+   "kind": "ORBIT",
+   "radius_m": 20000000.0,
+   "why": "the arrival orbit of the training flight, inside Deimos"
+  },
+  {
+   "id": "CERES",
+   "name": "Ceres",
+   "region": "Asteroid belt",
+   "body": "CERES",
+   "kind": "ORBIT",
+   "radius_m": 3000000.0,
+   "why": "six radii out"
+  },
+  {
+   "id": "JUPITER",
+   "name": "Jupiter",
+   "region": "Giant planets",
+   "body": "JUPITER",
+   "kind": "ORBIT",
+   "radius_m": 2144760000.0,
+   "why": "outside Callisto and the strong radiation belts"
+  },
+  {
+   "id": "SATURN",
+   "name": "Saturn",
+   "region": "Giant planets",
+   "body": "SATURN",
+   "kind": "ORBIT",
+   "radius_m": 723216000.0,
+   "why": "between Rhea and Titan, clear of the rings"
+  },
+  {
+   "id": "URANUS",
+   "name": "Uranus",
+   "region": "Giant planets",
+   "body": "URANUS",
+   "kind": "ORBIT",
+   "radius_m": 230031000.0,
+   "why": "between Ariel and Umbriel"
+  },
+  {
+   "id": "NEPTUNE",
+   "name": "Neptune",
+   "region": "Giant planets",
+   "body": "NEPTUNE",
+   "kind": "ORBIT",
+   "radius_m": 198112000.0,
+   "why": "between Proteus and Triton"
+  },
+  {
+   "id": "PLUTO",
+   "name": "Pluto",
+   "region": "Kuiper Belt",
+   "body": "PLUTO_BARYCENTRE",
+   "kind": "ORBIT",
+   "radius_m": 100000000.0,
+   "why": "outside all five moons, which are one mass here",
+   "region_note": "The Kuiper Belt is a wide ring of icy worlds beyond Neptune, left over from the birth of the planets. Thousands are known."
+  },
+  {
+   "id": "ARROKOTH",
+   "name": "Arrokoth",
+   "region": "Kuiper Belt",
+   "body": "ARROKOTH",
+   "kind": "HOLD",
+   "radius_m": 1000000.0,
+   "why": "holds beside it: its mass is not measured",
+   "region_note": "Arrokoth is a small world of the Kuiper Belt, hardly changed since the planets formed. New Horizons flew past it in 2019."
+  },
+  {
+   "id": "OORT",
+   "name": "Oort region",
+   "region": "Oort Cloud",
+   "body": null,
+   "kind": "POINT",
+   "radius_m": 0.0,
+   "why": "an empty point at the inner edge; the region itself is inferred, never seen",
+   "evidence": "INFERRED",
+   "region_note": "Comets that fall in from every side tell of a huge shell of icy bodies round the Sun: the Oort Cloud. Nobody has seen it.",
+   "distance_au": 3000.0,
+   "longitude_deg": 75.0,
+   "latitude_deg": 20.0
+  },
+  {
+   "id": "LUNA_YARD",
+   "name": "Luna Yard",
+   "region": "Home",
+   "body": "MOON",
+   "kind": "ORBIT",
+   "radius_m": 20000000.0,
+   "why": "holding orbit; tugs bring the ship to its berth"
+  }
+ ]
+}

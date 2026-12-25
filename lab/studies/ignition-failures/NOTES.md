@@ -3,7 +3,7 @@
 | --- | --- |
 | Kind | Study |
 | Status | ACTIVE |
-| Question | What breaks first when the drawn Vertex cluster ignites at the mission point, and what would a visitor have to change? |
+| Question | What breaks first when the drawn Vertex cluster ignites at its design power, and what would a visitor have to change? |
 | Model base | main bbe1d7e; Vertex research records imported from claude/project-thread-6qwiwi @ b87a9c1 |
 | Open owner questions | Is the training page right? Squash order with the engine studies (the import makes either order work). |
 | Review | the preview artifact "Ignition: what breaks" (thread "Simulate engine ignition failures on Pages"); Pages after the squash |
@@ -22,7 +22,8 @@ neutron rows (`vertex_source.json`), the 1.7 failure energies, the 1.8 Phase F s
 paths because the engine branch is not squashed yet. `references/evidence/vertex_radiation.json` (1.5, on main): the 3D exposure by
 part group and the engine heat capacity.
 
-**Result (reference, the drawn design at the mission point, per engine).** Heat from the burn 18.1 TW against a 2.70 GW radiator share:
+**Result (reference, the drawn design at the design power of an earlier ship, 71.58 TW of fusion per engine; at the 65.32 TW
+of today's ship every load is 8.7 % lower and the same three checks fail).** Heat from the burn 18.1 TW against a 2.70 GW radiator share:
 6,720x; with the target driver (gain 100, 50 %) 7,804x (the 1.7 hybrid 7,688x). The driver needs 1.43 TW, 28,630x the 50 MW pulse bank,
 which it empties in 0.5 ms. The whole engine is +1000 K after 30 ms. Neutrons end the nearest superconductor (C2) after 1.7 s
 unshielded, and the quench releases 9.7 GJ. Shielding for four burns needs about 2e6 attenuation and tens of kt. No lever setting on

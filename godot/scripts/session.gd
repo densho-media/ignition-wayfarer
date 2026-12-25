@@ -29,7 +29,9 @@ var inspection := {}                    # WF-7 (#91): the inspection task's targ
 ## WF-9 (#93): the ship's flight (WfFlightModel): one heliocentric state on its own mission clock, advanced here every tick in every
 ## perspective (the helm sets throttle, course and time warp; walking away leaves it flying at 1x). clock_s stays the crew's own time
 ## aboard (1x: the rings and the walk run on it); the flight's mission time runs at the helm's warp while someone is at the helm.
+## #202: the ship starts at the Luna Yard and flies anywhere (WfVoyage); the Mars training flight stays its own choice.
 var flight: WfFlightModel = null
+var flight_held := false                # the helm looks ahead: the mission clock waits, the ship stays where it is
 
 var _ship: PackedScene
 var _manifest := {}
@@ -43,26 +45,39 @@ var _since_publish := 0.0
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	flight = WfFlightModel.new().setup(WfFlightModel.load_scenario())
+	fly("training" if WfWebPage.start_variant() == "training" or "--training" in OS.get_cmdline_user_args() else "voyage")
 	_restore()
 
 func _physics_process(dt: float) -> void:
 	clock_s += dt
-	if flight != null:
+	if flight != null and not flight_held:
 		flight.tick(dt)
 
+## Begins a new flight: "voyage" (moored at the Luna Yard) or "training" (the Mars training flight from the Earth parking orbit).
+func fly(kind: String) -> void:
+	flight = WfFlightModel.new().setup(WfFlightModel.load_scenario()) if kind == "training" else WfVoyage.new().setup(WfVoyage.load_voyage())
+	flight_held = false
+
+func flight_kind() -> String:
+	return "voyage" if flight is WfVoyage else "training"
+
 ## WF-9: why the crew may not go outside now ("" when they may): not while the main engine thrusts (0.1 g along the spine would carry
-## a suited worker off the hull). The walk and the helm ask before switching to the spacewalk.
+## a suited worker off the hull) or tugs pull. The walk and the helm ask before switching to the spacewalk.
 func eva_hold() -> String:
+	if flight is WfVoyage and (flight as WfVoyage).under_tow():
+		return "EVA held: tugs are pulling the ship out of the Yard. Go outside once it drifts clear."
 	if flight != null and flight.thrusting():
 		return "EVA held: the main engine is thrusting (%s). Go outside in a coast." % flight.phase_name()
 	return ""
 
-## WF-9: one line on the flight for the walk and the spacewalk (mission time, phase, Mars distance).
+## WF-9: one line on the flight for the walk and the spacewalk (mission time, phase, distance to where it goes).
 func flight_line() -> String:
 	if flight == null or not flight.ok:
 		return ""
-	return "Flight T+%s · %s · Mars %s" % [WfFlightModel.met_text(flight.met), flight.phase_name(), WfSolarView.dist_text(flight.dist_to("MARS"))]
+	var line := "Flight T+%s · %s" % [WfFlightModel.met_text(flight.met), flight.phase_name()]
+	if flight is WfVoyage and (flight as WfVoyage).phase in ["MOORED", "PORT"]:
+		return line
+	return line + " · %s %s" % [flight.target_name(), WfFlightModel.dist_text(flight.target_distance_m())]
 
 func _process(dt: float) -> void:
 	_since_publish += dt
@@ -145,8 +160,11 @@ func switch(to: String) -> void:
 
 ## Time warp belongs to the helm: a person walking or outside lives at 1x, whether they left the helm or opened another start.
 func _run_at_ship_time() -> void:
+	flight_held = false
 	if flight != null:
 		flight.warp_i = 0
+		if flight is WfVoyage:
+			(flight as WfVoyage).paused = false
 
 ## The line a perspective shows on arrival: the shared clock and where the visitor came from.
 func arrival_line() -> String:
@@ -241,7 +259,7 @@ func publish() -> void:
 	WfWebPage.publish("wayfarerSession", rec)
 	if OS.has_feature("web") and Engine.has_singleton("JavaScriptBridge"):
 		var keep := JSON.stringify({"schema": SCHEMA, "clock_s": rec["clock_s"], "place": place, "switches": switches.size(), "worker": worker, "inspection": inspection,
-			"flight": flight.save() if flight != null and flight.ok else {},
+			"flight": flight.save() if flight != null and flight.ok else {}, "flight_kind": flight_kind(),
 			"flight_days": flight.met / 86400.0 if flight != null and flight.ok else 0.0}, "", true, true)   # full precision: the flight resumes bit for bit
 		JavaScriptBridge.eval("try { sessionStorage.setItem(%s, %s); } catch (e) {}" % [JSON.stringify(STORE), JSON.stringify(keep)], true)
 
@@ -255,8 +273,17 @@ func _restore() -> void:
 		worker = d.get("worker", {}) if d.get("worker", {}) is Dictionary else {}
 		inspection = d.get("inspection", {}) if d.get("inspection", {}) is Dictionary else {}
 		if d.get("flight", {}) is Dictionary and not (d.get("flight", {}) as Dictionary).is_empty() and flight != null:
-			flight.restore(d["flight"])
+			_restore_flight(d["flight"], str(d.get("flight_kind", "training")))
 		restored = true
+
+## The stored flight goes on, unless the page was opened for the training flight and another one is stored.
+func _restore_flight(stored: Dictionary, kind: String) -> void:
+	if kind != flight_kind():
+		if WfWebPage.start_variant() == "training":
+			return
+		fly(kind)
+	if not flight.restore(stored):
+		fly(kind)
 
 ## WF-9: the flight as the page and the checks read it (window.wayfarerSession.flight).
 func flight_record() -> Dictionary:
@@ -264,7 +291,8 @@ func flight_record() -> Dictionary:
 		return {}
 	var smp := flight.sample()
 	var on := flight.off_nominal()
-	return {"met_s": snappedf(flight.met, 0.001), "t_s": flight.t, "phase": flight.phase_name(), "mode": flight.mode, "warp": flight.warp(),
+	return {"kind": flight_kind(), "target": flight.target_name(), "target_m": flight.target_distance_m(), "held": flight_held,
+		"met_s": snappedf(flight.met, 0.001), "t_s": flight.t, "phase": flight.phase_name(), "mode": flight.mode, "warp": flight.warp(),
 		"throttle": flight.throttle, "yaw_deg": flight.yaw_deg, "pitch_deg": flight.pitch_deg, "thrusting": flight.thrusting(),
 		"r_m": smp["r"], "v_m_s": smp["v"], "mass_kg": smp["m"], "mars_m": flight.dist_to("MARS"), "off_nominal_m": on[0],
 		"off_nominal_m_s": on[1], "propellant_kg": flight.propellant_kg(), "hash": flight.state_hash(), "steps": flight.steps_total,

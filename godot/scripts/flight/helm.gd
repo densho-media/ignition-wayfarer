@@ -4,10 +4,13 @@ extends Node3D
 ## outside, and is the same when they come back. The view is the ship from outside, with the Sun, the Earth, Mars and Jupiter drawn
 ## around it from the flight state (WfSolarView: ship-centred, float64 until relative), and a map of the inner solar system.
 ## Presentation and input only: the flight's physics lives in WfFlightModel; the ship geometry is the session's one exported ship.
+## #202: the session's flight is a voyage from the Luna Yard to any destination (WfVoyage); WfVoyageHelm holds what only a voyage shows and
+## offers. The Mars training flight above stays its own choice (helm.kind).
 
 const CAM_DIST := [520.0, 1000.0, 1900.0]
 
 var model: WfFlightModel = null
+var voyage_helm: WfVoyageHelm = null
 var ship: Node3D = null
 var cam: Camera3D = null
 var solar: WfSolarView = null
@@ -39,7 +42,7 @@ func _ready() -> void:
 	add_child(layer)
 	if model == null or not model.ok:
 		var l := Label.new()
-		l.text = "Helm: no flight scenario in the package (data/simulations/wf_flight_v1.json). Run runtime-export."
+		l.text = "Helm: no flight scenario in the package (data/simulations/wf_flight_v1.json, wf_voyage_v1.json). Run runtime-export."
 		layer.add_child(l)
 		return
 	var ps := WfSession.ship_scene()
@@ -59,6 +62,8 @@ func _ready() -> void:
 	cam.fov = 55.0
 	add_child(cam)
 	cam.current = true
+	var picture := get_viewport().get_visible_rect().size
+	cam_i = 1 if picture.y > picture.x else 0
 	solar = WfSolarView.new()
 	solar.model = model
 	add_child(solar)
@@ -74,20 +79,28 @@ func _ready() -> void:
 	marker.visible = false
 	add_child(marker)
 	_hud()
+	if model is WfVoyage:
+		voyage_helm = WfVoyageHelm.new().setup(self, model)
+		add_child(voyage_helm)
+		_layout()
 	arrived = _in_mars_orbit()
 	solar.refresh()
-	aim("MARS")
+	aim_at_goal()
 	WfInput.context = "helm"
 	WfInput.touch_provider = touch_state
 	tree_exiting.connect(func(): WfInput.touch_provider = Callable(); WfInput.release_touch())
 	WfWebPage.scene("helm")
 	WfSession.enter("helm", ship, func(): return null)
-	say(WfSession.arrival_line() if not WfSession.arrived_from.is_empty() else
+	say(WfSession.arrival_line() if not WfSession.arrived_from.is_empty() else voyage_helm.welcome() if voyage_helm != null else
 		"You are at the helm, in orbit around Earth. The ship flies itself to Mars. Press %s to speed up time." % _key("helm.warp_up"))
 	print("WF_HELM ready")
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--shots="):
 			_shots(a.substr(8))
+	if voyage_helm != null and "--check-voyage-helm" in OS.get_cmdline_user_args() and get_tree().root.get_node_or_null("WfVoyageHelmCheck") == null:
+		check = WfVoyageHelmCheck.new()
+		check.name = "WfVoyageHelmCheck"
+		get_tree().root.add_child.call_deferred(check)
 	if "--check-flight" in OS.get_cmdline_user_args() and get_tree().root.get_node_or_null("WfFlightCheck") == null:
 		check = WfFlightCheck.new()                 # the check spans the walk and the spacewalk, so it lives on the tree root
 		check.name = "WfFlightCheck"
@@ -113,7 +126,7 @@ func _hud() -> void:
 	hud = _panel_label(Color(0.86, 0.93, 1.0))
 	note = _key_panel(14 if WfInput.compact() else 16, Color(1.0, 0.92, 0.7))
 	keys = _key_panel(15, Color(0.85, 0.9, 0.95))
-	map = WfFlightMap.new()
+	map = WfVoyageMap.new() if model is WfVoyage else WfFlightMap.new()
 	map.setup(model)
 	layer.add_child(map)
 	_layout()
@@ -153,9 +166,11 @@ func _layout() -> void:
 	map.position = Vector2(left, vs.y - side - (EDGE_PX if compact else PAGE_BUTTONS_PX))
 	keys.visible = not compact
 	keys.text = WfKeySymbols.rich(_keys_text(), KEY_ICON_PX)
-	keys.custom_minimum_size.x = minf(wide - side - EDGE_PX, 760.0)
+	keys.custom_minimum_size.x = minf(wide - side - EDGE_PX, 980.0)
 	keys.size = Vector2(keys.custom_minimum_size.x, 0)
 	_place_bottom_texts()
+	if voyage_helm != null:
+		voyage_helm.desk.layout()
 
 func _place_bottom_texts() -> void:
 	var vs := get_viewport().get_visible_rect().size
@@ -182,6 +197,11 @@ func _key(id: String) -> String:
 	return "[" + WfInput.label(id) + "]"
 
 func _keys_text() -> String:
+	if voyage_helm != null:
+		return voyage_helm.keys_text()
+	return _training_keys_text()
+
+func _training_keys_text() -> String:
 	return "%s %s faster / slower time · %s camera · %s map · %s inside · %s outside\n%s %s throttle · %s %s course · %s guidance · %s all keys" % [
 		_key("helm.warp_up"), _key("helm.warp_down"), _key("helm.camera"), _key("helm.map"), _key("helm.inside"), _key("helm.outside"),
 		_key("helm.throttle_up"), _key("helm.throttle_down"), _key("helm.yaw_left"), _key("helm.yaw_right"), _key("helm.guide"), _key("ui.codex")]
@@ -221,9 +241,11 @@ func _process(dt: float) -> void:
 	else:
 		solar.override_sample = {}
 		marker.visible = false
+	if voyage_helm != null:
+		voyage_helm.refresh(dt, cam.position)
 	message_t -= dt
 	note.text = WfKeySymbols.rich(message, KEY_ICON_PX) if message_t > 0.0 else ""
-	engine_glow.power = model.last_thrust if model.thrusting() and test == null else 0.0
+	engine_glow.power = model.last_thrust if model.thrusting() and test == null and not WfSession.flight_held else 0.0
 	hud.text = hud_text()
 	hud.size.y = 0.0
 	_place_bottom_texts()
@@ -231,7 +253,7 @@ func _process(dt: float) -> void:
 		_arrive()
 
 func _in_mars_orbit() -> bool:
-	return model.mode == "ORBIT" and model.dist_to("MARS") < 1e9
+	return voyage_helm == null and model.mode == "ORBIT" and model.dist_to("MARS") < 1e9
 
 ## The arrival is a moment to see: time runs normally again and the view turns to the planet.
 func _arrive() -> void:
@@ -239,7 +261,7 @@ func _arrive() -> void:
 	model.warp_i = 0
 	cam_i = 0
 	solar.refresh()
-	aim("MARS")
+	aim_at_goal()
 	say("You have reached Mars. The flight took %d days and %.0f t of propellant. Press %s to look from outside." % [
 		roundi(model.met / 86400.0), model.propellant_kg() / 1000.0, _key("helm.outside")], ARRIVAL_SHOWN_S)
 
@@ -249,13 +271,16 @@ func hud_text() -> String:
 		return "DISTANCE TEST · %s\nSun %s · sector cell %s\nTest marker 400 m ahead: error %.3f mm, frame jump %.3f mm\nNaive float32 frame would be off by %s\nF6 / More > Distance test: next place" % [
 			test.label, WfSolarView.dist_text(r["sun_m"]), str(r["cell"]), float(r["max_err_m"]) * 1000.0, float(r["max_jump_m"]) * 1000.0,
 			("%.1f m" % float(r["naive_err_m"])) if float(r["naive_err_m"]) >= 0.1 else ("%.1f mm" % (float(r["naive_err_m"]) * 1000.0))]
+	var warp_note := " (this device reaches %s×)" % WfFlightModel._num(_eff_warp()) if model.lag_ticks > 0 and _eff_warp() < model.warp() * 0.9 else ""
+	if voyage_helm != null:
+		return voyage_helm.readings(warp_note)
 	var smp := model.sample()
 	var v: Array = smp["v"]
 	var sp := sqrt(float(v[0]) * float(v[0]) + float(v[1]) * float(v[1]) + float(v[2]) * float(v[2]))
 	var on := model.off_nominal()
 	var lines := [
 		"%s · T+%s" % [model.phase_name(), WfFlightModel.met_text(model.met)],
-		"Time warp %s×%s · %s" % [WfFlightModel._num(model.warp()), " (this device reaches %.0f×)" % _eff_warp() if model.lag_ticks > 0 and _eff_warp() < model.warp() * 0.9 else "",
+		"Time warp %s×%s · %s" % [WfFlightModel._num(model.warp()), warp_note,
 			"following the flight plan" if model.mode == "PLAN" else ("guidance steers to Mars" if model.mode == "GUIDE" else "engines off")],
 		"Throttle %d %% · course %+.0f° / %+.0f° · engine %s" % [roundi(model.throttle * 100.0), model.yaw_deg, model.pitch_deg,
 			"%d %%" % roundi(model.last_thrust * 100.0) if model.thrusting() else "off"],
@@ -290,7 +315,11 @@ func _unhandled_input(e: InputEvent) -> void:
 		return
 	if not WfInput.pressed(e):
 		return
-	match WfInput.action_of(e, ["helm"]):
+	var action: String = WfInput.action_of(e, ["helm"])
+	if voyage_helm != null and voyage_helm.act(action):
+		get_viewport().set_input_as_handled()
+		return
+	match action:
 		"helm.throttle_up": _cmd("throttle", model.throttle + 0.1)
 		"helm.throttle_down": _cmd("throttle", model.throttle - 0.1)
 		"helm.yaw_left": _cmd("yaw", 1.0)
@@ -302,7 +331,8 @@ func _unhandled_input(e: InputEvent) -> void:
 		"helm.guide": _cmd("plan" if model.mode == "GUIDE" else "guide")
 		"helm.camera":
 			cam_i = (cam_i + 1) % CAM_DIST.size()
-			aim("MARS")                           # each Cam press looks past the ship toward Mars
+			aim_at_goal()                         # each Cam press looks past the ship toward where it goes
+		"helm.kind": _other_flight()
 		"helm.map": map.visible = not map.visible
 		"helm.test": next_test()
 		"helm.reset":
@@ -317,11 +347,29 @@ func _unhandled_input(e: InputEvent) -> void:
 
 const BODY_OFF_CENTRE_MAX := deg_to_rad(24.0)
 
-## Put the camera on the far side of the ship from a body, so the body stands beyond the ship and to its right, clear of the readings.
-func aim(body: String) -> void:
-	if solar == null or not solar.shown.has(body):
-		return
-	var d: Vector3 = solar.shown[body]["dir"]
+## The other of the two flights begins: the voyage from the Yard, or the Mars training flight.
+func _other_flight() -> void:
+	WfSession.fly("training" if WfSession.flight_kind() == "voyage" else "voyage")
+	WfSession.arrived_from = {}
+	get_tree().reload_current_scene.call_deferred()
+
+func aim_at_goal() -> void:
+	if voyage_helm != null:
+		aim_toward(voyage_helm.goal_direction())
+	elif solar.shown.has("MARS"):
+		aim_toward(solar.shown["MARS"]["dir"])
+
+func look_at_bow() -> void:
+	pitch = 0.0
+	yaw = PI
+
+func show_ship(there: bool) -> void:
+	if ship != null:
+		ship.visible = there
+	engine_glow.visible = there
+
+## Put the camera on the far side of the ship from a place in the sky, so it stands beyond the ship and to its right, clear of the readings.
+func aim_toward(d: Vector3) -> void:
 	var vs := get_viewport().get_visible_rect().size
 	var upright := vs.y > vs.x
 	var half_view := deg_to_rad(cam.fov * 0.5) if upright else atan(tan(deg_to_rad(cam.fov * 0.5)) * vs.x / vs.y)
@@ -371,13 +419,15 @@ func next_test() -> void:
 func touch_state() -> Dictionary:
 	if model == null or not model.ok:
 		return {}
+	if voyage_helm != null:
+		return voyage_helm.touch_state().merged({"probe": touch_probe})
 	var acts := [["helm.warp_up", "Warp +", "primary"], ["helm.warp_down", "Warp −", "nav"],
 		["helm.throttle_up", "Thr +", "game"], ["helm.throttle_down", "Thr −", "game"],
 		["helm.yaw_right", "Right", "game"], ["helm.yaw_left", "Left", "game"],
 		["helm.guide", "Plan" if model.mode == "GUIDE" else "Guide", "game"]]
 	var util := [["helm.camera", "Cam"], ["helm.map", "Map"], ["helm.outside", "Outside"], ["helm.inside", "Inside"]]
 	var menu := [["helm.pitch_up", "Course up"], ["helm.pitch_down", "Course down"],
-		["helm.test", "Distance test" if test == null else "Next distance"], ["helm.reset", "New flight"]]
+		["helm.test", "Distance test" if test == null else "Next distance"], ["helm.reset", "New flight"], ["helm.kind", "Voyage from the Yard"]]
 	return {"move": "", "look": true, "actions": acts, "utility": util, "menu": menu, "probe": touch_probe, "panels": [hud, map, note]}
 
 func touch_probe() -> Dictionary:
@@ -395,7 +445,7 @@ func _shots(dir: String) -> void:
 		model.met = st[1]
 		cam_i = st[2]
 		solar.refresh()
-		aim("MARS")
+		aim_at_goal()
 		for i in 20:
 			await get_tree().process_frame
 		await RenderingServer.frame_post_draw

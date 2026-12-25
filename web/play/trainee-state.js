@@ -25,7 +25,7 @@ export const CHECKPOINTS = freeze([
   { id: 'experiments', stops: ['fusion-ignition', 'fusion', 'fiji-drive', 'ignition', 'dust', 'protection', 'mission', 'burn',
     'human-g', 'flight', 'fortress', 'first-ignition', 'compare', 'breakthrough-lab'],
     open: stop => ({ href: `engineering/${stop}/`, start: null }) },
-  { id: 'flight', stops: [], open: launcher('exterior/', '#helm') },
+  { id: 'flight', stops: [], open: launcher('exterior/', '#helm-training') },
 ]);
 
 const checkpoint = id => CHECKPOINTS.find(c => c.id === id) || null;

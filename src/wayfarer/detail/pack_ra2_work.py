@@ -21,6 +21,7 @@ PACK = 'ra2_work'
 ASM = 'RA2.WRK'
 FUNCTION = 'WORK_MEDICAL_OPS'
 X, DOWN, Z = (1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0)
+FACING_AISLE = (-1.0, 0.0, 0.0)
 
 
 def parts(s):
@@ -173,8 +174,8 @@ def work_elements(s):
     out.append(slab('RA2_Fab_Filter_Band', 'Fab', 'service_ochre', F, 'filter cartridge access cover', (f0+.03, yb-fh+.04, z1-.05), (f1-.03, yb-.04, z1-.05+d)))
     duct_y = yb-h*.6
     out.append(pd.element(ASM, 'Fab', 'RA2_Fab_Duct', 'ra2_fab_glove', F, 'cell to filter duct', *pd.rod((x0, duct_y, (z0+z1)/2), (f1, duct_y, (z0+z1)/2), wt, 12)))
-    out.append(lettering(ASM, 'Fab', 'RA2_Fab_Label', 'xf_mark', 'cell label', 'FAB CELL - CONTAINED', ((x0+x1)/2, yb-h+.025, z1+d), X, (0.0, -1.0, 0.0), q['label_h_m']*.8))
-    out.append(lettering(ASM, 'Fab', 'RA2_Fab_Filter_Label', 'xf_mark', 'filter label', 'HEPA / C', ((f0+f1)/2, yb-fh+.02, z1-.05+d), X, (0.0, -1.0, 0.0), q['label_h_m']*.7))
+    out.append(lettering(ASM, 'Fab', 'RA2_Fab_Label', 'xf_mark', 'cell label', 'FAB CELL - CONTAINED', ((x0+x1)/2, yb-h+.025, z1+d), FACING_AISLE, (0.0, -1.0, 0.0), q['label_h_m']*.8))
+    out.append(lettering(ASM, 'Fab', 'RA2_Fab_Filter_Label', 'xf_mark', 'filter label', 'HEPA / C', ((f0+f1)/2, yb-fh+.02, z1-.05+d), FACING_AISLE, (0.0, -1.0, 0.0), q['label_h_m']*.7))
     return out
 
 
