@@ -36,6 +36,15 @@ class RingCirculationTests(unittest.TestCase):
         self.assertAlmostEqual(sec['floor_r'], 28.0/math.cos(math.radians(11.927/2)), delta=2e-3)
         self.assertGreaterEqual(sec['floor_r']-sec['ceiling_r'], self.s['interior']['min_headroom_m']-1e-9)
 
+    def test_no_ring_frame_part_crosses_the_corridor(self):
+        sec = rc.section(self.s); u0, u1 = sec['clear_u']; top, floor = sec['ceiling_r'], sec['floor_r']
+        for part in (q for q in hr.frame_parts(self.s) if q['kind'] == 'ring_fill'):
+            vertices, faces, kinds = hr.frame_mesh(self.s, part)
+            for face, kind in zip(faces, kinds):
+                us = [vertices[i][0] for i in face]; rs = [math.hypot(*vertices[i][1:]) for i in face]
+                crosses = min(us) < u1 and max(us) > u0 and min(rs) < floor and max(rs) > top
+                self.assertFalse(crosses, f"{part['name']}: {kind} at r {min(rs):.2f}-{max(rs):.2f} m")
+
     def test_circuit_and_station_fit(self):
         self.assertEqual(rc.check(self.s), [])
         self.assertEqual(station.check(self.s), [])

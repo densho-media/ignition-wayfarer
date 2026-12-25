@@ -331,7 +331,10 @@ def frame_mesh(s, q):
             if kind in ('frame', 'service') and u0 < hole[0] and hole[1] < u1:
                 # CIRC-C7: the cut frame becomes a portal; a collar lines the opening (ring_circulation.portal, PROTOTYPE hand check)
                 pc = s['ring_circulation']['portal']; d = pc['node_collar_depth_m' if kind == 'service' else 'collar_depth_m']
-                for a in ((tu0, tu0+d, tr0, tr1), (tu1-d, tu1, tr0, tr1), (tu0+d, tu1-d, tr0, tr0+d), (tu0+d, tu1-d, tr1-d, tr1)):
+                legs = [(tu0, tu0+d, tr0, tr1), (tu1-d, tu1, tr0, tr1)]
+                overhead = [(tu0+d, tu1-d, tr0, tr0+d)] if r0 < hole[2] else []
+                sill = [(tu0+d, tu1-d, tr1-d, tr1)] if hole[3] < r1 else []
+                for a in legs+overhead+sill:
                     add_piece('portal', *a, t0, t1, k)
             return
         add_piece(kind, u0, u1, r0, r1, t0, t1, k)
