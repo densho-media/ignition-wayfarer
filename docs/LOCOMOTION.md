@@ -50,6 +50,15 @@ Everything here is PROTOTYPE or SIMULATION_ONLY. FLIGHT_EVA stays HOLD. The engi
   from the body to the camera's place, so it stops 20 cm in front of every surface. Where the place behind the view is blocked it slides round
   the body to the nearest bearing with room, instead of falling back to the eyes. A room opens with a wider view for 2 s.
   `see_through.gd` fades pipes, rails and shelves that stand between camera and figure, and the figure itself within 0.7 m of the camera.
+- **Between the rings** (`way_cameras.gd`). In third person the gate, the transfer drum and the tube's bends are shown by chosen cameras
+  instead of the free one, in both directions. Gate and bends: from the side, in the plane of the bends, cut open 0.5 m in front of the
+  body, so the camera never turns on the way. Drum: along the ship's axis, cut open at the drum's middle, so the drum is seen gaining or
+  losing speed against the ring's tubes; the picture then turns along with the ring. Looking round leans the view up to 34° and it returns.
+  First person is unchanged.
+- **Undocking and docking** (`way_cameras.gd`). From the request until the change is over, the view is outside: the station leaves or
+  returns and both rings start or stop. A step brings the visitor back inside.
+- **On a phone** the goal and the prompt fade 5 s after they last said something new; Map brings them back. The ring map there is 112 px and
+  shows ring and share walked in its middle. The trainings keep their texts and their larger map. The ring map first appears in a ring.
 - **Training reset (R).** Back to the landing, standing still; labelled and counted. Only on ring A's deck.
 - **Run** (LOCO-003). Run held runs in any direction but straight back. On a touch screen the stick pushed to its rim (90 % of its
   radius) runs, and a Jump button shows while walking: the phone had neither, so a phone player could only walk.
