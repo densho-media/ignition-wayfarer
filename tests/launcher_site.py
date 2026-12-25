@@ -34,6 +34,7 @@ class PhoneNetworkSite:
     def __init__(self, root, round_trip_s=0.0, downlink_bytes_s=None, max_age_s=PAGES_MAX_AGE_S):
         self.root, self.round_trip_s, self.downlink_bytes_s, self.max_age_s = Path(root), round_trip_s, downlink_bytes_s, max_age_s
         self.offline, self.requests = False, []
+        self.breaks_half_way, self.stops_half_way = (), ()
         self.link, self.link_free_at = threading.Lock(), 0.0
         self.server = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Handler, self))
         self.url = f'http://127.0.0.1:{self.server.server_port}/'
@@ -95,10 +96,17 @@ class Handler(http.server.BaseHTTPRequestHandler):
         if status != 304:
             self.send_header('Content-Length', str(len(body)))
         self.end_headers()
+        whole = len(body)
+        if status == 200 and name.endswith((*self.site.breaks_half_way, *self.site.stops_half_way)):
+            body = body[:whole // 2]
         try:
             for start in range(0, len(body), CHUNK_BYTES):
                 chunk = body[start:start + CHUNK_BYTES]
                 self.site.wait_for_link(len(chunk))
                 self.wfile.write(chunk)
+            if len(body) < whole:
+                self.close_connection = True
+                while name.endswith(self.site.stops_half_way) and self.site.stops_half_way:
+                    time.sleep(0.05)
         except (BrokenPipeError, ConnectionResetError):
             self.close_connection = True

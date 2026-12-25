@@ -1,5 +1,6 @@
 """The play page's shell (web/play/shell.html) alone in a browser, with a stand-in for the Godot engine: what a change of perspective
-downloads and when, a visitor who stays, a lost connection, a release replaced during the visit, and the packs fetched ahead."""
+downloads and when, a visitor who stays, a lost connection at the start and during the visit, a release replaced meanwhile, the packs
+fetched ahead, and the keys held when the page loses focus."""
 import json
 import os
 import shutil
@@ -23,11 +24,32 @@ SOON_MS, NEVER_MS = 300, 3_600_000
 SLOW_LINK_BYTES_S = 300_000
 ENGINE = """window.Engine = class {
   static getMissingFeatures() { return []; }
-  preloadFile(url, path) { return fetch(url).then(r => r.arrayBuffer()).then(b => this.copyToFS(path, b)); }
+  init(base) {
+    return fetch(base + '.wasm').then(r => new Promise(done => {
+      WebAssembly.instantiateStreaming(Promise.resolve(new Response(r.body)), {}).then(result => { window.instance = result.instance; done(); });
+    }));
+  }
+  preloadFile(buffer, path) { this.copyToFS(path, buffer); }
   copyToFS(path, buffer) { (window.files ??= {})[path] = buffer.byteLength; }
-  start() { return Promise.resolve(); }
-  startGame() { return this.start(); }
+  start({ args }) { window.startArgs = args; return Promise.resolve(); }
 };"""
+CORE_BYTES = 100_000
+WASM_PADDING = 150_000
+
+
+def leb128(n):
+    return bytes([n & 0x7f | 0x80]) + leb128(n >> 7) if n > 0x7f else bytes([n])
+
+
+def empty_wasm_module():
+    section = b'\x01x' + os.urandom(WASM_PADDING)
+    return b'\0asm\x01\0\0\0' + b'\0' + leb128(len(section)) + section
+
+
+WASM = empty_wasm_module()
+RETRY_AFTER = 'RETRY_AFTER_MS = [1000, 2000, 4000, 8000, 15000]'
+STALLED_AFTER = 'STALLED_AFTER_MS = 30000'
+RUNNING = "window.wayfarerPlay?.state === 'running'"
 AHEAD_ASKED = "performance.getEntriesByName(new URL('eva-1.pck', location.href).href).length > 0"
 METERED = "Object.defineProperty(navigator, 'connection', { value: { saveData: true } });"
 GOING = "!document.getElementById('going').hidden"
@@ -35,12 +57,14 @@ LOSE_GRAPHICS = "document.getElementById('canvas').dispatchEvent(new Event('webg
 FAILED = "document.getElementById('status').classList.contains('error')"
 
 
-def play_page(ahead_after_ms):
+def play_page(ahead_after_ms, retry_after_ms=(100, 100, 100, 100, 100)):
     shell = (ROOT / 'web/play/shell.html').read_text()
-    config = {'fileSizes': {FILES[name]: size for name, size in PACK_BYTES.items()}}
+    config = {'executable': 'engine', 'mainPack': 'core.pck',
+              'fileSizes': {'engine.wasm': len(WASM), 'core.pck': CORE_BYTES, **{FILES[name]: size for name, size in PACK_BYTES.items()}}}
     for old, new in ((SHELL_PACKS, 'const WAYFARER_PACKS = ' + json.dumps({'files': FILES, 'needs': PACK_NEEDS}) + ';'),
                      ('$GODOT_CONFIG', json.dumps(config)), ('$GODOT_THREADS_ENABLED', 'false'), ('$GODOT_URL', 'engine.js'),
-                     ('$GODOT_HEAD_INCLUDE', ''), (AHEAD_AFTER, f'AHEAD_AFTER_MS = {ahead_after_ms}')):
+                     ('$GODOT_HEAD_INCLUDE', ''), (AHEAD_AFTER, f'AHEAD_AFTER_MS = {ahead_after_ms}'),
+                     (RETRY_AFTER, f'RETRY_AFTER_MS = {list(retry_after_ms)}'), (STALLED_AFTER, 'STALLED_AFTER_MS = 700')):
         assert shell.count(old) == 1, old
         shell = shell.replace(old, new)
     return shell
@@ -55,6 +79,8 @@ class PlayShellTest(unittest.TestCase):
             (cls.root / folder).mkdir()
             (cls.root / folder / 'index.html').write_text(f'<!doctype html><title>{folder}</title>')
         (cls.root / 'play/engine.js').write_text(ENGINE)
+        (cls.root / 'play/engine.wasm').write_bytes(WASM)
+        (cls.root / 'play/core.pck').write_bytes(os.urandom(CORE_BYTES))
         cls.site = PhoneNetworkSite(cls.root, round_trip_s=0.05)
         cls.log = open(os.devnull, 'w')
         cls.chrome = web_check.Chrome(CHROME, cls.profile, cls.log, sandbox=False)
@@ -69,16 +95,34 @@ class PlayShellTest(unittest.TestCase):
 
     def setUp(self):
         self.site.offline, self.site.downlink_bytes_s = False, None
+        self.site.breaks_half_way = self.site.stops_half_way = ()
         for name, size in PACK_BYTES.items():
             (self.root / 'play' / FILES[name]).write_bytes(os.urandom(size))
         self.page = web_check.Page(self.chrome)
         self.page.send('Network.clearBrowserCache')
 
-    def open_walk(self, ahead_after_ms=NEVER_MS):
-        (self.root / 'play/walk.html').write_text(play_page(ahead_after_ms))
+    def press_start(self, ahead_after_ms=NEVER_MS, **waits):
+        (self.root / 'play/walk.html').write_text(play_page(ahead_after_ms, **waits))
         self.mark = len(self.site.requests)
         self.page.send('Page.navigate', {'url': self.site.url + 'play/walk.html#interior'})
-        self.assertTrue(self.page.wait("window.wayfarerPlay?.state === 'running'", 20))
+
+    def open_walk(self, ahead_after_ms=NEVER_MS):
+        self.press_start(ahead_after_ms)
+        self.assert_walk_started()
+
+    def assert_walk_started(self):
+        self.assertTrue(self.page.wait(RUNNING, 20), self.page.js("document.getElementById('detail').textContent"))
+        self.assertTrue(self.page.js('window.instance instanceof WebAssembly.Instance'))
+        for path, size in (('core.pck', CORE_BYTES), (f"/tmp/wf_packs/{FILES['ship']}", PACK_BYTES['ship'])):
+            self.assertEqual(self.page.js(f"window.files['{path}']"), size)
+        self.assertFalse(self.page.js(FAILED))
+
+    def wait_until_asked_twice(self, file):
+        for _ in range(100):
+            if self.site.names_since(self.mark).count('play/' + file) >= 2:
+                return
+            time.sleep(0.05)
+        self.fail(f'{file} was not asked for again')
 
     def go_outside(self):
         return self.page.js(f"window.wayfarerLeavingFor('exterior'); window.wayfarerPacks.get('eva'); {GOING}")
@@ -99,6 +143,51 @@ class PlayShellTest(unittest.TestCase):
                 return
             time.sleep(0.05)
         self.fail('nothing was fetched ahead')
+
+    def test_a_start_download_that_breaks_part_way_is_repeated(self):
+        for file in ('engine.wasm', 'core.pck', FILES['ship']):
+            with self.subTest(file):
+                self.page.send('Page.navigate', {'url': 'about:blank'})
+                self.page.send('Network.clearBrowserCache')
+                self.site.breaks_half_way = (file,)
+                self.press_start()
+                self.wait_until_asked_twice(file)
+                self.site.breaks_half_way = ()
+                self.assert_walk_started()
+
+    def test_a_start_download_that_stops_arriving_is_repeated(self):
+        self.site.stops_half_way = (FILES['ship'],)
+        self.press_start()
+        self.wait_until_asked_twice(FILES['ship'])
+        self.site.stops_half_way = ()
+        self.assert_walk_started()
+
+    def test_a_lasting_failure_at_the_start_ends_in_a_message_and_retry_goes_on(self):
+        self.site.breaks_half_way = ('engine.wasm', FILES['ship'])
+        self.press_start()
+        self.assertTrue(self.page.wait(FAILED, 20))
+        self.assertIn('did not download', self.page.js("document.getElementById('detail').textContent"))
+        self.site.breaks_half_way = ()
+        self.page.click(*self.page.centre_of('#retry'))
+        self.assert_walk_started()
+
+    def test_a_release_replaced_before_the_start_leads_to_the_new_one(self):
+        (self.root / 'play' / FILES['ship']).unlink()
+        self.press_start()
+        self.assertTrue(self.page.wait(FAILED, 20))
+        self.assertIn('newer version', self.page.js("document.getElementById('detail').textContent"))
+        self.page.click(*self.page.centre_of('#retry'))
+        self.assertTrue(self.page.wait("document.title === 'interior'", 10))
+
+    def test_held_keys_are_let_go_when_the_page_loses_focus_or_is_hidden(self):
+        self.open_walk()
+        self.page.js("window.up = []; document.getElementById('canvas').addEventListener('keyup', e => window.up.push(e.code + ' ' + e.key))")
+        press = "document.getElementById('canvas').dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyW', key: 'w', bubbles: true }));"
+        leave = "dispatchEvent(new Event('blur'));"
+        hide = "Object.defineProperty(document, 'hidden', { value: true, configurable: true }); document.dispatchEvent(new Event('visibilitychange'));"
+        for go in (leave, hide):
+            with self.subTest(go):
+                self.assertEqual(self.page.js(f'window.up.length = 0; {press} {go} {go} window.up'), ['KeyW w'])
 
     def test_lost_graphics_offer_a_way_on_instead_of_the_engines_alert(self):
         self.open_walk()

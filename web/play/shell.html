@@ -124,33 +124,34 @@ const WAYFARER_PACKS = {"files": {}, "needs": {}};
                    '--strategy=shed_dark_b', '--strategy=shed_economy', '--strategy=keep_garden', '--strategy=short_reserve',
                    '--await-player', '--tour', '--shift', '--walkway', '--helm', '--training', '--check-flight', '--check-voyage-helm', '--check-worker', '--check-inspection', '--check-journey', '--check-airlock',
                    '--graphics=auto', '--graphics=high', '--graphics=medium', '--graphics=low', '--benchmark'];   // SYS-001 / DS-1 / SYS-002, WF-6 / WF-7 browser checks
+  // The game has no sound, yet Godot's sound output, once started, wakes a hidden tab about 930 times a second (#291). When the ship gets
+  // sound (#245), remove this and suspend the sound while the page is hidden instead.
+  const NO_SOUND_YET = ['--audio-driver', 'Dummy'];
   const asked = new URLSearchParams(location.search).getAll('arg');
   const args = asked.filter(a => ALLOWED.includes(a));
-  function fail(err) {
-    console.error(err);
+  function stopWith(text, label, action) {
+    const button = document.getElementById('retry');
     status.classList.add('error');
     status.hidden = false;
-    detail.textContent = (err && err.message ? err.message : String(err)) +
-      '\n\nReload to try again, or go back and open Ship 3D, which needs only WebGL.';
-    offerReload('Reload');
-    window.wayfarerPlay = { state: 'failed', error: String(err && err.message || err) };
-  }
-  function offerReload(label) {
-    const button = document.getElementById('retry');
+    detail.textContent = text;
     button.textContent = label;
-    button.onclick = () => location.reload();
+    button.onclick = action;
     button.hidden = false;
+  }
+  function fail(err) {
+    console.error(err);
+    const reason = String(err && err.message || err);
+    if (err && err.replaced) stopWith('A newer version of the ship has been published.', 'Open the new version', () => { location.href = EXPERIENCES[experience].back; });
+    else stopWith(reason + '\n\nReload to try again, or go back and open Ship 3D, which needs only WebGL.', 'Reload', () => location.reload());
+    window.wayfarerPlay = { state: 'failed', error: reason };
   }
   let leaving = false;
   document.getElementById('canvas').addEventListener('webglcontextlost', event => {
     event.stopImmediatePropagation();
     event.preventDefault();
     if (leaving) return;
-    status.classList.add('error');
-    status.hidden = false;
     document.getElementById('going').hidden = true;
-    detail.textContent = 'The device took the graphics away, so the picture stopped. Your place in the ship is kept.';
-    offerReload('Go on from here');
+    stopWith('The device took the graphics away, so the picture stopped. Your place in the ship is kept.', 'Go on from here', () => location.reload());
     window.wayfarerPlay = { ...window.wayfarerPlay, state: 'graphics lost' };
   }, { capture: true });
   const missing = Engine.getMissingFeatures({ threads: GODOT_THREADS_ENABLED });
@@ -160,7 +161,7 @@ const WAYFARER_PACKS = {"files": {}, "needs": {}};
   }
   // MOB-001 browser concerns stay in the page (Godot owns the game input): the safe-area insets for the touch layer
   // (window.wayfarerSafe, CSS px), a user-started full screen with an optional landscape lock that may be refused
-  // (window.wayfarerFull, also offered in the game's ? panel), and a blur of the canvas when the page is hidden, so Godot releases every held input (Web sends it no other signal).
+  // (window.wayfarerFull, also offered in the game's ? panel), and letting go of the held keys when the page is hidden or loses focus: their key-ups go elsewhere, and Godot would hold them.
   const canvas = document.getElementById('canvas');
   const safeBox = document.getElementById('safe');
   function readSafe() {
@@ -190,7 +191,19 @@ const WAYFARER_PACKS = {"files": {}, "needs": {}};
   document.addEventListener('fullscreenchange', showFull);
   addEventListener('resize', readSafe);
   screen.orientation?.addEventListener?.('change', readSafe);
-  document.addEventListener('visibilitychange', () => { if (document.hidden) canvas.blur(); else canvas.focus(); });
+  const heldKeys = new Map();
+  addEventListener('keydown', e => heldKeys.set(e.code, { code: e.code, key: e.key, location: e.location }), true);
+  addEventListener('keyup', e => heldKeys.delete(e.code), true);
+  function releaseHeldKeys() {
+    for (const held of [...heldKeys.values()]) canvas.dispatchEvent(new KeyboardEvent('keyup', { ...held, bubbles: true }));
+  }
+  addEventListener('blur', releaseHeldKeys);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      releaseHeldKeys();
+      canvas.blur();
+    } else canvas.focus();
+  });
   const engine = new Engine(GODOT_CONFIG);
   // #122 split package: the start experience's resource packs download with the engine; a later experience's packs download when
   // the engine asks (WfPacks, godot/scripts/packs.gd) and are copied into its file system outside its frame loop. A failed download
@@ -209,23 +222,31 @@ const WAYFARER_PACKS = {"files": {}, "needs": {}};
   const downloadText = going.querySelector('small');
   const megabytes = bytes => (bytes / 1e6).toFixed(1);
 
-  function downloadPack(name, { keepBytes, priority }) {
+  function download(file, read, priority = 'auto') {
     const aborter = new AbortController();
-    const flight = { received: 0, stop: () => aborter.abort() };
+    const flight = { size: GODOT_CONFIG.fileSizes[file], received: 0, stop: () => aborter.abort() };
     flight.done = (async () => {
-      const response = await fetch(fileOf(name), { signal: aborter.signal, priority });
+      const response = await fetch(file, { signal: aborter.signal, priority });
       if (!response.ok) throw Object.assign(new Error(`HTTP ${response.status}`), { replaced: response.status === 404 });
-      const bytes = keepBytes ? new Uint8Array(sizeOf(name)) : null;
-      const reader = response.body.getReader();
-      for (let part = await reader.read(); !part.done; part = await reader.read()) {
-        if (flight.received + part.value.length > sizeOf(name)) throw new Error('more data than the package holds');
-        bytes?.set(part.value, flight.received);
-        flight.received += part.value.length;
-      }
-      if (flight.received !== sizeOf(name)) throw new Error('the download ended early');
-      return bytes?.buffer;
+      return read(response, flight);
     })();
     return flight;
+  }
+
+  async function countBytes(response, flight, keep = () => {}) {
+    const reader = response.body.getReader();
+    for (let part = await reader.read(); !part.done; part = await reader.read()) {
+      if (flight.received + part.value.length > flight.size) throw new Error('more data than the package holds');
+      keep(part.value, flight.received);
+      flight.received += part.value.length;
+    }
+    if (flight.received !== flight.size) throw new Error('the download ended early');
+  }
+
+  async function wholeFile(response, flight) {
+    const bytes = new Uint8Array(flight.size);
+    await countBytes(response, flight, (part, at) => bytes.set(part, at));
+    return bytes.buffer;
   }
 
   async function fetchWanted(name, want) {
@@ -235,7 +256,7 @@ const WAYFARER_PACKS = {"files": {}, "needs": {}};
       if (wanted[name] !== want) return;
     }
     const asked = performance.now();
-    want.flight = downloadPack(name, { keepBytes: true, priority: 'high' });
+    want.flight = download(fileOf(name), wholeFile, 'high');
     const buffer = await want.flight.done;
     if (wanted[name] !== want) return;
     engine.copyToFS(packPath(name), buffer);
@@ -342,7 +363,7 @@ const WAYFARER_PACKS = {"files": {}, "needs": {}};
     for (const name of packsAhead()) {
       if (!linkIsFree() || name in packState || (aheadTries[name] || 0) >= AHEAD_TRIES) continue;
       aheadTries[name] = (aheadTries[name] || 0) + 1;
-      ahead[name] = downloadPack(name, { keepBytes: false, priority: 'low' });
+      ahead[name] = download(fileOf(name), (response, flight) => countBytes(response, flight), 'low');
       await ahead[name].done.then(() => { aheadTries[name] = AHEAD_TRIES; }, () => {});
       delete ahead[name];
     }
@@ -355,13 +376,94 @@ const WAYFARER_PACKS = {"files": {}, "needs": {}};
       else fetchAhead();
     });
   }
-  // startGame waits only for its own main pack: the engine starts once these packs are in its file system too.
-  const startPacks = (WAYFARER_PACKS.needs[experience] || []).map(name => {
-    packState[name] = 'ready with the engine';
-    return engine.preloadFile(WAYFARER_PACKS.files[name], packPath(name));
-  });
-  const startEngine = engine.start.bind(engine);
-  engine.start = override => Promise.all(startPacks).then(() => startEngine(override));
+
+  const RETRY_AFTER_MS = [1000, 2000, 4000, 8000, 15000];
+  const STALLED_AFTER_MS = 30000;
+  const START_SHOWN_EVERY_MS = 200;
+  const engineFile = GODOT_CONFIG.executable + '.wasm';
+  const startPacks = WAYFARER_PACKS.needs[experience] || [];
+  const startSize = [engineFile, GODOT_CONFIG.mainPack, ...startPacks.map(fileOf)].reduce((sum, file) => sum + GODOT_CONFIG.fileSizes[file], 0);
+  const startFlights = {};
+  let startReceived = 0, startMovedAt = performance.now(), askedToRetry = null;
+
+  function watchStart() {
+    const flights = Object.values(startFlights);
+    const received = flights.reduce((sum, flight) => sum + flight.received, 0);
+    if (received !== startReceived) startMovedAt = performance.now();
+    startReceived = received;
+    if (performance.now() - startMovedAt > STALLED_AFTER_MS) {
+      startMovedAt = performance.now();
+      flights.filter(flight => flight.received < flight.size).forEach(flight => flight.stop());
+    }
+    if (askedToRetry) return;
+    const percent = Math.round(100 * received / startSize);
+    bar.style.width = percent + '%';
+    detail.textContent = `${flights.some(flight => flight.broken) ? 'The connection was lost. Trying again…' : 'Loading the engine and the Wayfarer package…'} ${percent} % of ${(startSize / 1e6).toFixed(0)} MB`;
+  }
+
+  const waitOrOnline = ms => new Promise(go => { setTimeout(go, ms); addEventListener('online', go, { once: true }); });
+
+  function visitorRetries(err) {
+    askedToRetry ||= new Promise(go => {
+      const resume = () => {
+        removeEventListener('online', resume);
+        askedToRetry = null;
+        status.classList.remove('error');
+        retry.hidden = true;
+        window.wayfarerPlay = { state: 'loading', args, experience };
+        go();
+      };
+      stopWith(`The ship did not download (${err.message || err}). Check your connection, then press Retry.`, 'Retry', resume);
+      addEventListener('online', resume);
+      window.wayfarerPlay = { state: 'failed', error: String(err.message || err) };
+    });
+    return askedToRetry;
+  }
+
+  async function startFile(file, read) {
+    for (let tries = 0; ; tries++) {
+      const flight = startFlights[file] = download(file, read);
+      try {
+        return await flight.done;
+      } catch (e) {
+        if (e.replaced) throw e;
+        flight.stop();
+        Object.assign(flight, { received: 0, broken: true });
+        if (tries < RETRY_AFTER_MS.length) await waitOrOnline(RETRY_AFTER_MS[tries]);
+        else {
+          await visitorRetries(e);
+          tries = -1;
+        }
+        startMovedAt = performance.now();
+      }
+    }
+  }
+
+  // Godot wraps the engine's answer in a new Response, for which no browser keeps compiled code, and leaves an error in it unanswered.
+  // The page compiles the answer of its own download and hands Godot the module.
+  function initEngineFromItsDownload() {
+    const compiled = startFile(engineFile, async (response, flight) => {
+      const counted = countBytes(response.clone(), flight);
+      const [module] = await Promise.all([WebAssembly.compileStreaming(response), counted]);
+      return module;
+    });
+    const { fetch } = window, { instantiateStreaming } = WebAssembly;
+    const instantiated = new Promise((resolve, reject) => {
+      compiled.catch(reject);
+      WebAssembly.instantiateStreaming = (wrapped, imports) => {
+        WebAssembly.instantiateStreaming = instantiateStreaming;
+        const answer = compiled.then(module => WebAssembly.instantiate(module, imports).then(instance => ({ module, instance })));
+        answer.then(resolve, reject);
+        return answer;
+      };
+    });
+    window.fetch = async () => new Response(new Uint8Array(1));
+    const ready = engine.init(GODOT_CONFIG.executable);
+    window.fetch = fetch;
+    return Promise.all([instantiated, ready]);
+  }
+
+  const startPack = (file, path) => startFile(file, wholeFile).then(buffer => engine.preloadFile(buffer, path));
   window.addEventListener('pagehide', () => {
     leaving = true;
     const gl = document.getElementById('canvas').getContext('webgl2');
@@ -370,18 +472,15 @@ const WAYFARER_PACKS = {"files": {}, "needs": {}};
   window.addEventListener('pageshow', e => { if (e.persisted && ['running', 'graphics lost'].includes(window.wayfarerPlay?.state)) location.reload(); });
   const started = performance.now();
   window.wayfarerPlay = { state: 'loading', args, experience };
-  engine.startGame({
-    args,
-    onProgress(current, total) {
-      if (total > 0) {
-        const pct = Math.min(100, Math.round(100 * current / total));
-        bar.style.width = pct + '%';
-        detail.textContent = `Loading the engine and the Wayfarer package… ${pct} % of ${(total / 1e6).toFixed(0)} MB`;
-      } else {
-        detail.textContent = `Loading… ${(current / 1e6).toFixed(1)} MB`;
-      }
-    },
-  }).then(() => {
+  const startWatch = setInterval(watchStart, START_SHOWN_EVERY_MS);
+  Promise.all([
+    initEngineFromItsDownload(),
+    startPack(GODOT_CONFIG.mainPack, GODOT_CONFIG.mainPack),
+    ...startPacks.map(name => {
+      packState[name] = 'ready with the engine';
+      return startPack(fileOf(name), packPath(name));
+    }),
+  ]).finally(() => clearInterval(startWatch)).then(() => engine.start({ args: ['--main-pack', GODOT_CONFIG.mainPack, ...NO_SOUND_YET, ...args] })).then(() => {
     status.hidden = true;
     window.wayfarerPlay = { state: 'running', args, experience, start_ms: Math.round(performance.now() - started) };
     setTimeout(endFullOffer, FULL_SCREEN_OFFER_MS);
