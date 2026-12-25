@@ -77,7 +77,7 @@ test('a reload resumes the same checkpoint and stop', () => {
   const after = visitBy(storage);
   assert.deepEqual(after.state, before.state);
   assert.deepEqual([after.problem, after.saved], [null, true]);
-  assert.equal(T.destination(after.state).href, 'engineering/build/#trace-qa');
+  assert.equal(T.destination(after.state).href, 'engineering/build/#visit-qa');
 });
 
 test('reset forgets everything, also after a reload', () => {
@@ -164,4 +164,48 @@ test('actions leave the state they were given unchanged', () => {
   const state = frozen({ ...T.newState(), mode: 'apprentice', at: 'yard', route: 'yard', trail: ['luna'] });
   const args = { visit: ['flight'], exploreFreely: ['flight'], reachStop: ['qa'] };
   for (const [name, act] of Object.entries(T.actions)) assert.doesNotThrow(() => act(state, ...(args[name] ?? [])), name);
+});
+
+const { arriveAtStage, INSPECTION_LABELS, inspectionStepsDone, stageToResume, takeOverInspection } = await import(new URL('./trainee-route.mjs', pathToFileURL(process.env.TRAINEE_STATE_MODULE)));
+const trainee = () => { const t = visitBy(memoryStorage()); t.followRoute(); return t; };
+const sessionWith = (...steps) => () => memoryStorageOf('wayfarerSession', JSON.stringify({ inspection: { steps: Object.fromEntries(steps.map(s => [s, 1])) } }));
+const memoryStorageOf = (key, text) => ({ getItem: k => (k === key ? text : null) });
+
+test('riding from the Moon to the airlock leaves the lunar parts done and the inspection next', () => {
+  const t = trainee();
+  for (const stage of ['surface', 'lift', 'freight', 'harbor', 'yard', 'qa', 'install', 'service']) arriveAtStage(t, stage);
+  assert.equal(t.state.at, 'inspection');
+  assert.deepEqual(t.state.outcomes, { luna: 'done', lift: 'done', harbor: 'done', yard: 'done' });
+  assert.equal(stageToResume(t), null);
+});
+
+test('a visit picks up at the stage the trainee left, and jumping ahead marks nothing done', () => {
+  const t = trainee();
+  arriveAtStage(t, 'qa');
+  assert.equal(stageToResume(t), 'qa');
+  assert.deepEqual(t.state.outcomes, {});
+});
+
+test('looking back at Luna later does not move the route, and a visitor who has not joined stores nothing', () => {
+  const t = trainee();
+  t.visit('experiments');
+  arriveAtStage(t, 'surface');
+  assert.equal(t.state.at, 'experiments');
+  const storage = memoryStorage(), visitor = visitBy(storage);
+  arriveAtStage(visitor, 'yard');
+  assert.equal(storage.kept.size, 0);
+  assert.equal(stageToResume(visitor), null);
+});
+
+test('the inspection of the ship session moves the route on, and a finished one completes it', () => {
+  const t = trainee();
+  t.visit('inspection');
+  takeOverInspection(t, inspectionStepsDone(sessionWith('select', 'suit', 'exit')));
+  assert.equal(t.state.at, 'inspection');
+  assert.equal(t.state.stops.inspection, 'exit');
+  takeOverInspection(t, inspectionStepsDone(sessionWith(...Object.keys(INSPECTION_LABELS))));
+  assert.equal(t.state.at, 'habitats');
+  assert.equal(t.state.outcomes.inspection, 'done');
+  assert.deepEqual(inspectionStepsDone(() => { throw new Error('refused'); }), []);
+  assert.deepEqual(inspectionStepsDone(() => memoryStorageOf('wayfarerSession', '{broken')), []);
 });

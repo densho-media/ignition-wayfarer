@@ -4,6 +4,7 @@
 import * as THREE from 'three';
 import { createYardScene } from './yard-scene.js';
 import { createBatches } from '../viewer/batch.js';
+import { createVisitRoute } from '../play/trainee-route.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -52,6 +53,7 @@ export function createVisit({ trace, onStage, onChange }) {
 
   // ---- the clock ------------------------------------------------------------------------------------------------------------------------
   const stopOf = id => stops.findIndex(s => s.id === id);
+  const stopAt = id => stopOf(id) >= 0 ? stopOf(id) : stops.findIndex(s => s.stage === id);     // a stop's own ID or a trace stage's
   const entry = i => reducedMotion.matches ? stops[i].end - 1e-6 : i ? yard.advance(stops[i].start, CUT_SECONDS, scenario) : 0;
   const inspection = stops[stopOf('inspection')];
   const passes = () => scenario === 'pass' || scenario === 'repair';
@@ -156,6 +158,7 @@ export function createVisit({ trace, onStage, onChange }) {
     $('step-label').innerHTML = `<b>${state.index + 1}</b> ${esc(state.caption.title)}`;
     $('vstops').querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-current', i === state.index ? 'step' : 'false'));
     onStage(state.stage);
+    route.arrive(state.stage);
     onChange();
   }
 
@@ -280,6 +283,7 @@ export function createVisit({ trace, onStage, onChange }) {
     view = null;
   }
   function close() {
+    route.close();
     playing = following = looking = false;
     if (view) takeBack(); else yard.dispose();
     $('veil').style.opacity = 0;
@@ -289,6 +293,8 @@ export function createVisit({ trace, onStage, onChange }) {
   }
 
   $('vstops').innerHTML = stops.map((s, i) => `<li><button type="button"><b>${i + 1}</b> ${esc(s.caption.title)}<span>${esc(PLACES[s.place])}</span></button></li>`).join('');
+  const route = createVisitRoute({ root: $('vroute'), engineerRoot: $('vengineer'), siteRoot: '../../', pause: () => { if (playing) play(false); },
+    goToStage: stage => { playing = false; if (!passes()) scenario = 'pass'; go(entry(stopAt(stage))); } });
   const handlers = [
     ['vprev', 'click', () => step(-1)], ['vnext', 'click', () => step(1)], ['vplay', 'click', () => play(!playing)],
     ['vscrub', 'input', e => { playing = false; go(+e.target.value / SCRUB_STEPS); }],
@@ -301,14 +307,15 @@ export function createVisit({ trace, onStage, onChange }) {
   return {
     open(at = {}) {
       if (['pass', 'repair', 'hold', 'unchecked'].includes(at.scenario)) scenario = at.scenario;
-      const i = stopOf(at.stop);
+      const i = stopAt(at.stop ?? route.resumeAt);
       for (const [id, event, run, capture] of handlers) $(id).addEventListener(event, run, { capture: !!capture, passive: true });
       seek(Number.isFinite(at.progress) ? at.progress : entry(Math.max(0, i)));
+      route.callEngineer();
     },
     close() { for (const [id, event, run, capture] of handlers) $(id).removeEventListener(event, run, { capture: !!capture }); close(); },
     lend, frame, step, play, look,
     refresh: () => seek(progress),
-    to: id => { const i = stopOf(id); if (i >= 0) { playing = false; go(entry(i)); } },
+    to: id => { const i = stopAt(id); if (i >= 0) { playing = false; go(entry(i)); } },
     playing: () => playing, lively: () => playing || looking,
     where: () => ({ stop: state.stop, progress, scenario }),
     report: () => ({ ...state, playing, following, looking, live: !!view, together: view?.batch.together ?? 0 }),

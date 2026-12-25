@@ -22,6 +22,7 @@
       <p><b>Try this:</b> Fly round the ship: a marker leads you past ten stops, and you can fly anywhere.</p>
       <button type="button" class="secondary" data-wos-dismiss>Hide</button>
     </aside>
+  <div id="route" hidden></div>
   <section class="panel">
     <p id="size">The engine and the ship package download when you press Start.</p>
     <div class="wos-starts">
@@ -36,6 +37,7 @@
     <p id="cap" class="note"></p>
     <p class="wos-alt">Prefer something else? <a href="../interior/">Walk inside instead</a> · <a href="../viewer/">The ship in 3D</a> · <a href="../simulations/">Simulations</a></p>
   </section>
+  <div id="engineer" hidden></div>
   </div>
   </div>
   <section aria-labelledby="stops-title"><h2 id="stops-title">Ten stops round the ship</h2>
@@ -110,6 +112,10 @@ function wosNoPlay(why) {
 </script>
 <script src="../play/launch.js"></script>
 <script>if (window.wayfarerLaunch) wayfarerLaunch({ hash: '#exterior', touch: true }); else wosNoPlay('the interactive build is not part of this release');</script>
+<script type="module">
+import { showRouteOnStartPage } from '../play/trainee-route.js';
+showRouteOnStartPage({ root: document.getElementById('route'), engineerRoot: document.getElementById('engineer'), page: 'exterior/' });
+</script>
 <script src="../wos.js" defer></script>
 </body>
 </html>

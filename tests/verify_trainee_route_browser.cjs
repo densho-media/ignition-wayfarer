@@ -1,0 +1,143 @@
+// On demand (needs Playwright): node tests/verify_trainee_route_browser.cjs <built site or wos.py preview with three.js> [picture folder] [axe.min.js]
+// The trainee's way from the Moon to the start page of the walk, on an emulated phone, read from the captions alone (no 3D is loaded):
+// join, ride, skip, reload, browser Back, hand over to the ship, an inspection under way in the ship session, leave, and a visitor who never joins.
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const http = require('node:http');
+const path = require('node:path');
+const { chromium } = require('playwright');
+
+const [site, pictures, axeFile] = process.argv.slice(2);
+const PREFIX = '/ignition-wayfarer/';
+const PHONE = { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 };
+const KIND = { '.js': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.html': 'text/html', '.svg': 'image/svg+xml', '.wasm': 'application/wasm' };
+const HEAVY = /\.(glb|wasm|pck)$/;
+const PLAY = { entry: 'index.html', bytes: { engine: 40e6 }, loads: { interior: ['a.wasm'], exterior: ['a.wasm'], helm: ['a.wasm'] } };
+
+const server = http.createServer((request, response) => {
+  const name = decodeURIComponent(request.url.split('?')[0]).slice(PREFIX.length);
+  const file = path.join(site, name.endsWith('/') || !name ? `${name}index.html` : name);
+  if (name === 'play/play.json' && !fs.existsSync(file)) { response.writeHead(200, { 'Content-Type': KIND['.json'] }); response.end(JSON.stringify(PLAY)); return; }
+  if (!fs.existsSync(file) || !fs.statSync(file).isFile()) { response.writeHead(404); response.end(); return; }
+  response.writeHead(200, { 'Content-Type': KIND[path.extname(file)] ?? 'application/octet-stream' });
+  response.end(fs.readFileSync(file));
+});
+
+server.listen(0, '127.0.0.1', async () => {
+  const base = `http://127.0.0.1:${server.address().port}${PREFIX}`;
+  const open = async options => {
+    const browser = await chromium.launch(options), context = await browser.newContext(PHONE), page = await context.newPage(), heavy = [], errors = [];
+    page.on('request', r => HEAVY.test(new URL(r.url()).pathname) && heavy.push(r.url()));
+    page.on('pageerror', e => errors.push(String(e)));
+    return { browser, context, page, heavy, errors };
+  };
+  const stored = page => page.evaluate(() => JSON.parse(localStorage.getItem('wayfarer-trainee')));
+  const stop = page => page.evaluate(() => window.buildSeq.visit()?.stop);
+  const visitReady = page => page.waitForFunction(() => window.buildSeq?.visit() && document.querySelector('.mentor-ask'));
+  const press = (page, name) => page.getByRole('button', { name, exact: true }).first().tap();
+  async function look(page, name) {
+    const [wide, screen] = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
+    assert.ok(wide <= screen, `${name}: wider than the screen`);
+    assert.deepEqual(await page.$$eval('.route button, .route a, .route summary', all => all.filter(e => e.offsetParent && e.getBoundingClientRect().height < 43.5).map(e => e.textContent)), [], `${name}: small targets`);
+    if (axeFile) {
+      await page.addScriptTag({ path: axeFile });
+      const found = await page.evaluate(async () => (await axe.run('.route', { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] })).violations.map(v => `${v.id}: ${v.nodes[0].html}`));
+      assert.deepEqual(found, [], name);
+    }
+    if (pictures) { await page.locator('.route').first().scrollIntoViewIfNeeded(); await page.screenshot({ path: path.join(pictures, `${name}.png`) }); }
+  }
+
+  const { browser, context, page, heavy, errors } = await open();
+  try {
+    await page.goto(`${base}engineering/build/`);
+    await page.waitForFunction(() => window.buildSeq);
+    await press(page, 'Visit Luna Yard'); await visitReady(page);
+    assert.equal(await stop(page), 'surface');
+    assert.equal(await stored(page), null);
+    await look(page, '1_welcome');
+    await press(page, 'Join as a trainee');
+    assert.equal((await stored(page)).at, 'luna');
+    await look(page, '2_joined');
+    console.log('PASS the welcome stores nothing until the visitor joins');
+
+    await press(page, 'Next stop');
+    assert.deepEqual([await stop(page), (await stored(page)).at, (await stored(page)).outcomes], ['lift', 'lift', { luna: 'done' }]);
+    await press(page, 'Skip this part');
+    assert.deepEqual([await stop(page), (await stored(page)).at, (await stored(page)).outcomes.lift], ['terminal', 'harbor', 'skipped']);
+    await press(page, 'Leave the visit'); await page.waitForFunction(() => !window.buildSeq.visit());
+    await press(page, 'Visit Luna Yard'); await visitReady(page);
+    await press(page, 'Skip this part');
+    assert.deepEqual([(await stored(page)).at, await page.locator('.mentor-ask').count()], ['yard', 1]);
+    await page.locator('#vstops button').nth(3).evaluate(b => b.click());
+    await press(page, '▶ Play');
+    await press(page, 'Ask the engineer');
+    assert.equal(await page.evaluate(() => window.buildSeq.visit().playing), false);
+    assert.equal(await page.locator('.mentor h2').textContent(), 'Weightless, but still heavy to stop');
+    if (pictures) await page.screenshot({ path: path.join(pictures, '3_engineer.png') });
+    console.log('PASS riding, skipping and the engineer follow the visit, and a question pauses it');
+
+    await page.locator('#vstops button').nth(10).evaluate(b => b.click());
+    assert.equal(await stop(page), 'inspection');
+    await page.reload(); await visitReady(page);
+    assert.equal(await stop(page), 'inspection');
+    const second = await context.newPage();
+    await second.goto(`${base}engineering/build/`); await second.waitForFunction(() => window.buildSeq);
+    await press(second, 'Visit Luna Yard'); await visitReady(second);
+    assert.equal(await stop(second), 'inspection');
+    await second.close();
+    console.log('PASS a reload and a new visit go on where the trainee left');
+
+    await page.locator('#vstops button').last().evaluate(b => b.click());
+    assert.deepEqual([await stop(page), (await stored(page)).at, (await stored(page)).outcomes.yard], ['airlock', 'inspection', 'done']);
+    await look(page, '4_airlock');
+    await page.locator('#vscan a.button').tap();
+    await page.waitForURL(`${base}interior/`); await page.waitForSelector('#route .route-at');
+    const forward = () => page.$eval('.wos-starts button:not(.secondary)', b => b.dataset.startHash ?? '');
+    assert.equal(await forward(), '#interior-shift');
+    assert.deepEqual(heavy, []);
+    await look(page, '5_aboard');
+    await page.goBack(); await visitReady(page);
+    assert.equal(await stop(page), 'airlock');
+    await page.goForward(); await page.waitForSelector('#route .route-at');
+    console.log('PASS the airlock leads to the crew shift, Back returns to it, and nothing heavy was loaded');
+
+    const inspect = done => page.evaluate(done => sessionStorage.setItem('wayfarerSession', JSON.stringify({ inspection: { steps: Object.fromEntries(done.map(s => [s, 1])) } })), done);
+    await inspect(['select', 'suit', 'exit', 'handoff']);
+    await page.reload(); await page.waitForSelector('#route .route-at');
+    assert.match(await page.locator('#route').textContent(), /4 of 8 steps are done\. Next: observe the component/);
+    assert.equal((await stored(page)).stops.inspection, 'handoff');
+    await look(page, '6_resumed');
+    await page.evaluate(() => sessionStorage.clear());
+    await page.reload(); await page.waitForSelector('#route .route-at');
+    assert.match(await page.locator('#route').textContent(), /another browser tab/);
+    await inspect(['select', 'suit', 'exit', 'handoff', 'observe', 'return', 'recover', 'reenter']);
+    await page.reload(); await page.waitForSelector('#route .route-at');
+    assert.deepEqual([(await stored(page)).at, (await stored(page)).outcomes.inspection, await forward()], ['habitats', 'done', '']);
+    await page.goto(`${base}exterior/`); await page.waitForSelector('#route .route-at');
+    assert.equal(await page.locator('#route a').first().getAttribute('href'), '../interior/');
+    await press(page, 'Leave the route');
+    await page.reload(); await page.waitForLoadState('networkidle');
+    assert.equal(await page.locator('#route').isVisible(), false);
+    console.log('PASS an open inspection is taken up again, a finished one moves the route on, and leaving clears the start pages');
+    assert.deepEqual(errors, []);
+  } finally { await browser.close(); }
+
+  const blind = await open({ args: ['--disable-gpu', '--disable-3d-apis'] });
+  try {
+    await blind.page.goto(`${base}engineering/build/#visit-surface`); await visitReady(blind.page);
+    await press(blind.page, 'Visit Luna Yard in 3D');
+    await blind.page.waitForFunction(() => document.querySelector('#cstatus').textContent.includes('WebGL'));
+    await press(blind.page, 'Join as a trainee');
+    for (let i = 0; i < 40 && await stop(blind.page) !== 'airlock'; i++) await press(blind.page, 'Next stop');
+    assert.equal((await stored(blind.page)).at, 'inspection');
+    await blind.page.locator('#vscan a.button').tap(); await blind.page.waitForSelector('#route .route-at');
+    assert.equal(await blind.page.locator('#route li').count(), 8);
+    assert.equal(await blind.page.locator('#start').isDisabled(), true);
+    await look(blind.page, '7_no_webgl');
+    await press(blind.page, 'Skip this part'); await press(blind.page, 'Skip this part');
+    await blind.page.getByRole('link', { name: 'Go there' }).tap();
+    await blind.page.waitForURL('**/engineering/fusion-ignition/');
+    assert.deepEqual(blind.errors, []);
+    console.log('PASS without WebGL the captions carry the whole way, and the route can go past the walk');
+  } finally { await blind.browser.close(); server.close(); }
+});

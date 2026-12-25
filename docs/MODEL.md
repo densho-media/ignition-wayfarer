@@ -2313,12 +2313,14 @@ utility row.
   ([LOCOMOTION.md](LOCOMOTION.md)); check `inspection`. PROTOTYPE task and suit-up point, SIMULATION_ONLY.
 - **From freight to service (WF-8, #92).** The build page (`engineering/build/`) places the assembly sequence at Luna Yard and marks
   each step's origin (yard-made from lunar stock, imported finished module, mixed, open), an INFERRED reading of Technology 43
-  ISM-30 to ISM-36. It follows the fixture set the inspection above observes (`Brow_Panel_Fixtures_02`) from the lunar surface up the
+  ISM-30 to ISM-36. It follows one Brow fixture set (`Brow_Panel_Fixtures_02`) from the lunar surface up the
   Luna Lift, by tug through Luna Harbor to Luna Yard, through yard inspection and installation (the shield step) to the proving ground
   and service, on the same exported geometry. The visit to Luna Yard on that page (#180, program #172) draws the lift, harbor and yard
   around the ship as SIMULATION staging in the browser only: the ship model holds no yard, freighter or position, and canon leaves them
   OPEN. A set that has not passed the visit's scan is never installed. `[trace]` in `lab/studies/assembly-sequence/sequence.toml`; the
-  visit in `web/engineering/build-yard.js` and `yard-*.js`.
+  visit in `web/engineering/build-yard.js` and `yard-*.js`. A visitor may take the visit as a trainee (#201, `web/play/trainee-route.js`): the
+  browser keeps the place, the systems engineer's lessons stand beside each stop, and the route goes on at Walk inside, where the start page
+  puts the crew shift forward and shows how far the inspection above has come. Nothing is locked, and a visitor who does not join stores nothing.
 - **Voyage from the Yard (#202).** The helm starts moored at the Luna Yard and flies to Mercury, Venus, Mars, Ceres, Jupiter, Saturn,
   Uranus, Neptune, Pluto, Arrokoth, an empty point at the inner edge of the inferred Oort region (3,000 AU) and home
   (`data/simulations/wf_voyage_v1.json`, written by `src/wayfarer/voyage_scenario.py`). The ship is the released operating point: 16,356 t at
