@@ -67,7 +67,7 @@ CHECKS = [
     dict(name='flight', args=['--fixed-fps', '60', 'res://scenes/helm.tscn', '--quit-after', '90000', '--', '--training', '--check-flight'],
          scene='scenes/helm.tscn', marker='"result":"PASS"'),
     # #202: the voyage from the Luna Yard: every arrival and return, departure, warp, steering, mishap and store; then the same by the
-    # helm's buttons with the look ahead, the walk and the training flight; WF_GODOT_VOYAGE, WF_GODOT_VOYAGE_HELM.
+    # helm's buttons with the look ahead, the walk and a new voyage; WF_GODOT_VOYAGE, WF_GODOT_VOYAGE_HELM.
     dict(name='voyage', args=['--script', 'res://scripts/flight/check_voyage.gd'], script='scripts/flight/check_voyage.gd', marker='"result":"PASS"'),
     dict(name='voyage-helm', args=['--fixed-fps', '60', 'res://scenes/helm.tscn', '--quit-after', '20000', '--', '--check-voyage-helm'],
          scene='scenes/helm.tscn', marker='"result":"PASS"'),

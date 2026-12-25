@@ -588,12 +588,14 @@ model's thrust (`plume.gdshader`; places from `wf_eva_ops.json` `engines`), `key
 `distance_test.gd` the far-coordinate test. Check `flight` (`scripts/flight/check_flight.gd`, `res://scenes/helm.tscn -- --training --check-flight`,
 WF_GODOT_FLIGHT) in `runtime-export` and the web package; the `walk` part of `web_check.py` flies the helm leg on a phone.
 
-**Voyage (#202).** `WfSession.fly("voyage"|"training")` chooses the flight; `WfVoyage` (`scripts/flight/voyage.gd`) extends `WfFlightModel` with the
+**Voyage (#202).** `WfSession.fly("voyage")` starts the flight (`"training"`, the #88 scenario, only with `--training` for check `flight`); `WfVoyage` (`scripts/flight/voyage.gd`) extends `WfFlightModel` with the
 phases MOORED, TOW, CLEAR, TURN, BURN, COAST, FLIP, BRAKE, PORT and LOST and reads `generated/wf_voyage_v1.json` (copied like the training
-flight's file; written by `python3 src/wayfarer/voyage_scenario.py`). `orbit_tracks.gd` turns the solar catalogue into smooth tracks for the
+scenario's file; written by `python3 src/wayfarer/voyage_scenario.py`). `orbit_tracks.gd` turns the solar catalogue into smooth tracks for the
 integration, `solar_view.gd` draws the voyage with `WfCelestialView`, `voyage_helm.gd` holds the voyage's part of the helm (desk, look ahead,
-yard, readings), `voyage_desk.gd` the destinations, `voyage_preview.gd` the look ahead, `helm_yard.gd` the staged yard and tugs, `sky_names.gd` the names
-and `voyage_map.gd` the map. A stored flight keeps its kind. Checks: `check_voyage.gd` (`--script`; `--only=<parts>` and `--share=i/n` split it for
+yard, readings), `helm_camera.gd` the shot of each phase and the handover to the visitor, `voyage_desk.gd` the destinations, `voyage_preview.gd` the look ahead, `helm_yard.gd` the staged yard and tugs, `sky_names.gd` the names
+and `voyage_map.gd` the map. `warp()` is the chosen warp held down by `pace_limit()` while a scene is
+shown or a near body sweeps the sky; the pacing sets only the tick's mission time, so the flight stays bit for bit the same. The saved state holds no list of
+pulling bodies: `_cut_step_for_command()` surveys them at the start of the step it cuts (part `reload`). Checks: `check_voyage.gd` (`--script`; `--only=<parts>` and `--share=i/n` split it for
 parallel runs; the `matrix` part, five start dates by seven destinations, runs on demand) and `check_voyage_helm.gd` (`scenes/helm.tscn -- --check-voyage-helm`).
 
 **Solar System renderer (#197).** `scripts/celestial/` draws the #192 catalogue at true directions and sizes around an eye given in float64

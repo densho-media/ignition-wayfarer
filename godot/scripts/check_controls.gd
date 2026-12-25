@@ -239,11 +239,38 @@ func _run() -> void:
 	ok("joypad_labels_kept", I.label("player.move_forward") == "left stick up", I.label("player.move_forward"))
 	I.force_prompts = false
 	ok("checks_never_gated", not I.prompts_enabled() and not I.setup_needed())
+	await _finger_on_a_relabelled_button(I)
 	await drop(I)
 
 	var result := "PASS" if fails.is_empty() else "FAIL"
 	print("WF_GODOT_CONTROLS ", JSON.stringify({"result": result, "tests": tests, "fails": fails, "notes": notes}))
 	quit(0 if fails.is_empty() else 1)
+
+## A label change makes the row of buttons anew while a finger still rests on one of them.
+func _finger_on_a_relabelled_button(I: Node) -> void:
+	var touch: CanvasLayer = I.touch
+	var pressed := [0]
+	root.size = Vector2i(1280, 720)
+	var row := {"actions": [], "utility": [["check.map", "Map"]], "local": {"check.map": func(): pressed[0] += 1}}
+	I.device = "touch"
+	I.touch_intro_done = true
+	I.touch_provider = func(): return row
+	for moved_away in [false, true]:
+		row["utility"] = [["check.map", "Map"]]
+		await process_frame
+		await process_frame
+		var at: Vector2 = touch._rect(touch.buttons.filter(func(b): return b.id == "check.map")[0]).get_center()
+		touch._down(1, at)
+		row["utility"] = [["check.map", "Close map"]]
+		await process_frame
+		await process_frame
+		var lifted_at := at + (Vector2(0.0, 200.0) if moved_away else Vector2(2.0, 0.0))
+		touch._drag(1, lifted_at, Vector2.ZERO)
+		ok("finger_on_relabelled_button_" + ("slides_off" if moved_away else "stays"), touch.claims[1]["kind"] == ("none" if moved_away else "button"))
+		touch._up(1, lifted_at, false)
+		touch.claims.erase(1)
+	ok("relabelled_button_acts_once", pressed[0] == 1, pressed)
+	I.touch_provider = Callable()
 
 func _index(I: Node, id: String) -> int:
 	for i in I.ACTIONS.size():

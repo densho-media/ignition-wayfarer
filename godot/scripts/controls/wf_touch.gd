@@ -256,6 +256,7 @@ func _down(index: int, p: Vector2) -> void:
 		"button":
 			var b := _button_at(p)
 			c["button"] = b
+			c["reach"] = _rect(b).grow(TAP_SLOP)      # a changed label makes the row anew and frees this button under the finger
 			_press_look(b, true)
 			if b.role == "hold":
 				I.set_virtual(str(b.id), 1.0)         # held like its key until this finger lifts
@@ -301,7 +302,7 @@ func _drag(index: int, p: Vector2, rel: Vector2) -> void:
 			I.add_look(rel / maxf(ref, 1.0) * LOOK_RAD * I.touch_look)
 		"button":
 			var b: Dictionary = c.button
-			if not c.get("fired", false) and not _rect(b).grow(TAP_SLOP).has_point(p):
+			if not c.get("fired", false) and not (c.reach as Rect2).has_point(p):
 				_press_look(b, false)
 				c["kind"] = "none"                    # slid off a navigation button: cancelled
 
@@ -321,7 +322,7 @@ func _up(index: int, p: Vector2, canceled: bool) -> void:
 			_press_look(b, false)
 			if b.role == "hold":
 				I.set_virtual(str(b.id), 0.0)
-			if not canceled and not c.get("fired", false) and _rect(b).grow(TAP_SLOP).has_point(p):
+			if not canceled and not c.get("fired", false) and (c.reach as Rect2).has_point(p):
 				_fire(b)
 	log.append(["up", c.kind, canceled])
 

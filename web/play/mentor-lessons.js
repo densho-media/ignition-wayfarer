@@ -243,12 +243,12 @@ export const LESSONS = freeze([
     answer: f => f.flightTime_s / DAY_S,
     result: m => (m.miss_m < AIM_TOLERANCE_M ? 'You meet Mars.' : `You pass ${number(m.miss_m / MILLION_KM_M, 1)} million km ${m.ahead ? 'ahead of' : 'behind'} it.`),
     learned: f => `The flight takes ${number(f.flightTime_s / DAY_S)} days, and in that time Mars moves ${number(f.flightTime_s * f.marsSpeed_m_s / MILLION_KM_M)} million km. Aim at the place, not at the light you see.`,
-    onShip: 'Take the helm. The marked path ends where Mars will be on arrival day.',
+    onShip: 'Take the helm and choose Mars. The ring on the map marks where Mars will be on arrival day.',
     why: 'Both the ship and the planet keep moving. Navigation means choosing a time and a place at once.',
     maths: 'Miss = speed of Mars × (flight time − lead).',
     claims: [['phys', 'The planets’ orbits are known far better than this needs.'],
       ['model', 'The path of Mars is drawn straight here. The helm uses its real curve, and the pull of the Sun.'],
-      ['model', 'The training flight still uses an earlier, heavier design of the ship.']],
+      ['model', 'These numbers come from an earlier flight study with a heavier design of the ship.']],
     facts: ['flightTime_s', 'marsSpeed_m_s'],
   },
   {
@@ -269,7 +269,7 @@ export const LESSONS = freeze([
     why: 'Losing speed takes the same time and push as gaining it. In space you plan the stop before you start.',
     maths: 'Stopping distance = speed² / (2 × braking).',
     claims: [['phys', 'Newton’s laws.'], ['model', 'Braking is taken as steady and the pull of Mars and the Sun is left out. The helm includes both.'],
-      ['fic', 'The drive that makes this flight possible is assumed. The training flight still uses an earlier, heavier design of the ship.']],
+      ['fic', 'The drive that makes this flight possible is assumed. These numbers come from an earlier flight study with a heavier design of the ship.']],
     facts: ['brakingSpeed_m_s', 'brakingRate_m_s2'],
   },
 ]);
