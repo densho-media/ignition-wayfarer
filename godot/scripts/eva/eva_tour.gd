@@ -372,7 +372,7 @@ func toggle_travel() -> bool:
 	if travelling:
 		stop_travel()
 		host.say("Travel assist off: braking. You have the controls.")
-		host.suit_ctl.hold_pos = true
+		host.suit_ctl.hold_pos = not host.easy.flies(host.suit_ctl)
 		host.suit_ctl.hold_point = host.suit.global_position
 		return true
 	if not host.backpack.worn:
@@ -387,6 +387,9 @@ func toggle_travel() -> bool:
 	if cost()["kg"] > host.backpack.tank.usable():
 		host.say("Not enough nitrogen for this way at %.1f m/s: choose a slower speed (%s)." % [speed_m_s(), host.key("evaops.speed")], false)
 		return false
+	if host.suit.held:
+		host.cam_yaw = host.VIEW_BEHIND["yaw"]
+		host.cam_pitch = host.VIEW_BEHIND["pitch"]
 	host.let_go_for_flight()
 	viewing = -1
 	travelling = true
@@ -553,7 +556,7 @@ func step(dt: float) -> void:
 
 func waypoint() -> Dictionary:
 	if not touring:
-		return WfInspection.waypoint(host)
+		return WfInspection.waypoint(host) if WfInspection.active() else host.scenario.waypoint()
 	if resting() or viewing >= 0 or way.size() < 2:
 		return {}
 	var c := cost()

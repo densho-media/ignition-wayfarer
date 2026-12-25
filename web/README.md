@@ -98,7 +98,7 @@ measurements and the open items are in [docs/wayfarer-web-experience-plan.md](..
   EVA's **Inside** touch buttons (F9, F8) change perspective without leaving the page, the ship clock keeps running (a reload keeps
   it through `sessionStorage`), each side names the part the visitor left by its component ID, and the ship is loaded once;
   `window.wayfarerSession` publishes that state. WF-9 (#93): `#helm` (Explore Exterior's "Fly the ship", or **Helm** inside and
-  outside) opens the helm at the Luna Yard (#202; `#helm-training` opens the Mars training flight the lessons use), the third perspective of the same session; the flight it sets keeps flying at 1x while the visitor walks
+  outside) opens the helm at the Luna Yard (#202), the third perspective of the same session; the flight it sets keeps flying at 1x while the visitor walks
   or goes outside (`window.wayfarerSession.flight`); time warp belongs to the helm. `window.wayfarerFull()` is the page's full screen,
   offered by its button for the first 20 s and by the game's `?` panel after that.
 - `status/`: the status page. `labels/`: what the evidence labels mean. `news/`: news and `news.json`, the feed's source. `404.html`: the

@@ -8,7 +8,7 @@ extends Node
 ## hold actions through set_virtual() (read by strength()), press actions through trigger() (an InputEventAction that reaches the same
 ## scene handlers as the key) and looking through add_look() / take_look(); it never calls physics or bypasses a scene's own checks.
 
-const SCHEMA := 5                       # 2: ACI-10 scene actions and the [access] settings; 3: MOB-001 [touch] settings;
+const SCHEMA := 6                       # 2: ACI-10 scene actions and the [access] settings; 3: MOB-001 [touch] settings;
 										# 4: CTRL-001 [setup] confirmed (the essential actions the player chose) and shared bindings; 5: moved keys (MOVED_KEYS)
 const PROFILE := "user://wayfarer_controls.cfg"
 const BENCHMARK_PROFILE := "user://wayfarer_benchmark_controls.cfg"
@@ -173,23 +173,22 @@ const SCENE_ACTIONS := [
 	[["helm"], [["helm.go", "Where to go", [KEY_N], "Helm: the destinations, with the time and propellant each takes from here."],
 		["helm.preview", "Look ahead", [KEY_V], "Helm: only the camera travels to the destination on arrival day; the ship and its clock wait."],
 		["helm.pause", "Pause", [KEY_P], "Helm: stop the mission clock, or let it run again."],
-		["helm.back", "Back to last stop", [KEY_F7], "Helm: back to the last place the ship stopped, as it was then."],
+		["helm.back", "Back to last stop", [KEY_F7], "Helm: back to the last place the ship stopped, as it was then (asks first)."],
 		["helm.berth", "To the berth", [KEY_B], "Helm: from the holding orbit at the Moon, tugs bring the ship to its berth and fill the tanks (two days)."],
-		["helm.kind", "Voyage / training flight", [KEY_T], "Helm: change between the voyage from the Luna Yard and the Mars training flight. The new flight begins at its start."],
 		["helm.throttle_up", "Throttle up", [KEY_UP], "Helm: throttle up 10 % (the burn acts from the next physics step, at most 60 s of mission time later)."],
 		["helm.throttle_down", "Throttle down", [KEY_DOWN], "Helm: throttle down 10 %."],
-		["helm.yaw_left", "Course left", [KEY_LEFT], "Helm: turn left about the ecliptic pole (5 degrees on a voyage, where it gives you the controls; 1 degree in the training flight)."],
-		["helm.yaw_right", "Course right", [KEY_RIGHT], "Helm: turn right (5 degrees on a voyage, 1 degree in the training flight)."],
-		["helm.pitch_up", "Course up", [KEY_PAGEUP], "Helm: tilt north out of the ecliptic (5 degrees on a voyage, 1 degree in the training flight)."],
-		["helm.pitch_down", "Course down", [KEY_PAGEDOWN], "Helm: tilt south (5 degrees on a voyage, 1 degree in the training flight)."],
-		["helm.warp_up", "Time warp up", [KEY_PERIOD], "Helm: run the mission clock 10 times faster (up to 1,000,000x on a voyage); the physics steps stay the same."],
+		["helm.yaw_left", "Course left", [KEY_LEFT], "Helm: turn left about the ecliptic pole by 5 degrees; this gives you the controls."],
+		["helm.yaw_right", "Course right", [KEY_RIGHT], "Helm: turn right by 5 degrees."],
+		["helm.pitch_up", "Course up", [KEY_PAGEUP], "Helm: tilt north out of the ecliptic by 5 degrees."],
+		["helm.pitch_down", "Course down", [KEY_PAGEDOWN], "Helm: tilt south by 5 degrees."],
+		["helm.warp_up", "Time warp up", [KEY_PERIOD], "Helm: run the mission clock 10 times faster (up to 1,000,000x on a voyage); the flight stays the same. In an orbit one turn takes at least 20 seconds."],
 		["helm.warp_down", "Time warp down", [KEY_COMMA], "Helm: run the mission clock 10 times slower (down to 1x)."],
-		["helm.guide", "Guidance / plan", [KEY_G], "Helm: guidance flies the ship to its destination again; in the training flight it also hands back to the plan's burns."],
-		["helm.camera", "Camera", [KEY_C], "Helm: next camera distance around the ship."],
+		["helm.guide", "Guidance / plan", [KEY_G], "Helm: guidance flies the ship to its destination again."],
+		["helm.camera", "Camera", [KEY_C], "Helm: three distances around the ship, then the camera that follows the flight."],
 		["helm.map", "Map", [KEY_M], "Helm: show or hide the solar system map."],
 		["helm.clear", "Clear view", [KEY_X], "Helm: put the readings, the map and the buttons away and see only the ship and the sky, or bring them back."],
 		["helm.test", "Distance test", [KEY_F6], "Helm: the floating-origin test at Jupiter, 40 AU, 324 AU and 4.24 light-years (then back to the flight)."],
-		["helm.reset", "New flight", [KEY_F5], "Helm: start the flight again: at the Luna Yard, or in the Earth parking orbit for the training flight."],
+		["helm.reset", "New voyage", [KEY_F5], "Helm: end this voyage and start again at the Luna Yard (asks first)."],
 		["helm.outside", "EVA Operations", [KEY_F9], "Helm: go outside (only in a coast)."],
 		["helm.inside", "Back to the walk", [KEY_F8], "Helm: leave the controls for the walk; the ship keeps flying."]]],
 	[["demo"], [["demo.pause", "Pause chapter", [KEY_P], "Pause or resume the demonstrator chapter."],
@@ -290,7 +289,7 @@ const SCENE_ACTIONS := [
 		["evaops.astronaut", "Control astronaut", [KEY_1], "EVA Operations: take control of the astronaut (the drone keeps flying).", [], "press"],
 		["evaops.drone", "Control drone", [KEY_2], "EVA Operations: take control of the drone (the astronaut keeps drifting).", [], "press"],
 		["evaops.camera", "Camera", [KEY_C], "EVA Operations: next camera of the controlled body.", [], "press"],
-		["evaops.assist", "Manual / assisted", [KEY_M], "EVA Operations: switch between manual and assisted flight control.", [], "press"],
+		["evaops.assist", "Easy / real flight", [KEY_M], "EVA Operations: easy flight (you brake by yourself), real flight (true thrust), or by hand (you open the valves).", [], "press"],
 		["evaops.att_hold", "Attitude hold", [KEY_H], "EVA Operations (assisted): attitude hold on or off.", [], "press"],
 		["evaops.pos_hold", "Position hold", [KEY_P], "EVA Operations (assisted): keep station here (uses gas).", [], "press"],
 		["evaops.grab", "Grab / release hold", [KEY_G], "EVA Operations: grip the hold in reach or let go (rail anchor, Bow Shield fixture, station).", [], "press"],
@@ -315,7 +314,7 @@ const SCENE_ACTIONS := [
 		["evaops.frame", "Drift / burn", [KEY_F2], "EVA Operations: next ship condition (drift, burn training presets).", [], "press"],
 		["evaops.training", "Operational / training", [KEY_F3], "EVA Operations: operational EVA rules or training simulation.", [], "press"],
 		["evaops.scenario", "First Flight / free", [KEY_F4], "EVA Operations: start First Flight or free exploration.", [], "press"],
-		["evaops.reset", "Training reset", [KEY_F5], "EVA Operations: TRAINING RESET, refill every vessel (not an in-world resupply).", [], "press"],
+		["evaops.reset", "Restart", [KEY_BACKSPACE], "EVA Operations (training): in First Flight, begin the current step again; otherwise refill the tanks and start again.", [], "press"],
 		["evaops.checkpoint", "Return to checkpoint", [KEY_F6], "EVA Operations: back to the last checkpoint (training).", [], "press"],
 		["evaops.fault", "Inject valve fault", [KEY_F7], "EVA Operations (training): fail one drone valve closed.", [], "press"],
 		["evaops.exit", "Back to the walk", [KEY_F8], "EVA Operations: leave and open the station-to-ring walk.", [], "press"],
@@ -365,7 +364,7 @@ const LESSONS := [
 
 # Suggested keys that moved to another key, with the schema that moved them: a saved key still on the old suggestion follows, a key the
 # player chose stays.
-const MOVED_KEYS := {5: {"exc.next": KEY_TAB, "evaops.next": KEY_TAB, "evaops.gripper": KEY_N}}
+const MOVED_KEYS := {5: {"exc.next": KEY_TAB, "evaops.next": KEY_TAB, "evaops.gripper": KEY_N}, 6: {"evaops.reset": KEY_F5}}
 
 # Raw keys still read directly by a scene of a context, which a binding may not take. Since ACI-10 every player-facing key is a
 # registry action, so the table is empty; a scene that adds a raw key again lists it here until it becomes an action.
@@ -534,21 +533,21 @@ func configured(id: String) -> bool:
 func setup_missing(exp: String) -> Array:
 	return setup_ids(exp).filter(func(i): return not configured(i))
 
-## CTRL-001: a playable experience starts. Its scene calls this in _ready: the essential actions the profile has not configured take
+## CTRL-001: a playable experience starts (the spacewalk names its keys on its own first card). Its scene calls this in _ready: the essential actions the profile has not configured take
 ## their suggested keys at once (owner 2026-12-22), and a notice names them and the Controls menu that changes them; the step-by-step
 ## setup stays behind the Controls menu (Set up again, Clear all). Checks, autoplay and touch-first devices start without the notice.
 func begin(exp: String) -> void:
 	experience = exp
 	if setup_needed():
 		suggest_missing(exp)
-		overlay.call_deferred("toast", suggested_keys_text(exp))
+		if SUGGESTED_KEYS_TEXT.has(exp):
+			overlay.call_deferred("toast", suggested_keys_text(exp))
 	elif not storage_ok or not persistent():
 		overlay.call_deferred("toast", storage_text())
 	publish_state()
 
 const SUGGESTED_KEYS_TEXT := {
 	"interior": "{player.move_forward} {player.move_left} {player.move_back} {player.move_right} walk · {exc.run} runs · {exc.jump} jumps · {exc.view} changes the view",
-	"exterior": "{evaops.yaw_left} {evaops.yaw_right} turn · {evaops.go} flies you to the next stop · {evaops.map} map",
 }
 
 func suggested_keys_text(exp: String) -> String:
@@ -891,16 +890,16 @@ const TOUCH_LABELS := {"ui.confirm": "Next", "ui.codex": "Help", "player.move_fo
 	"evaops.up": "Up", "evaops.down": "Down", "evaops.pitch_up": "turn stick up", "evaops.pitch_down": "turn stick down",
 	"evaops.yaw_left": "turn stick left", "evaops.yaw_right": "turn stick right", "evaops.roll_left": "More > Roll", "evaops.roll_right": "More > Roll",
 	"evaops.fine": "More > Fine", "evaops.brake": "Brake", "evaops.astronaut": "Astronaut", "evaops.drone": "Drone", "evaops.details": "More > All readings", "evaops.camera": "More > Camera",
-	"evaops.assist": "More > Assist", "evaops.att_hold": "More > Att hold", "evaops.pos_hold": "More > Pos hold", "evaops.grab": "Grab",
+	"evaops.assist": "More > Flying", "evaops.att_hold": "More > Att hold", "evaops.pos_hold": "More > Pos hold", "evaops.grab": "Grab",
 	"evaops.tether": "Tether", "evaops.push": "Push off", "evaops.boots": "Boots", "evaops.dock": "Dock", "evaops.autopilot": "Drone mode",
 	"evaops.arms": "Arms", "evaops.gripper": "Gripper", "evaops.interact": "Use", "evaops.help": "Call drone", "evaops.frame": "More > Drift / burn",
 	"evaops.map": "Map", "evaops.go": "Fly there", "evaops.speed": "More > Travel speed", "evaops.fast": "Time", "evaops.guide": "More > Pointer",
-	"evaops.backpack": "More > Backpack", "evaops.next": "Next stop", "evaops.training": "More > Training", "evaops.scenario": "More > First Flight", "evaops.reset": "More > Reset", "evaops.checkpoint": "More > Checkpoint",
+	"evaops.backpack": "More > Backpack", "evaops.next": "Next stop", "evaops.training": "More > Training", "evaops.scenario": "More > First Flight", "evaops.reset": "More > Restart", "evaops.checkpoint": "More > Checkpoint",
 	"evaops.fault": "More > Valve fault", "evaops.exit": "Inside", "evaops.helm": "More > Helm", "exc.helm": "Helm",
 	"helm.throttle_up": "Thr +", "helm.throttle_down": "Thr −", "helm.yaw_left": "Left", "helm.yaw_right": "Right", "helm.pitch_up": "More > Course up",
 	"helm.pitch_down": "More > Course down", "helm.warp_up": "Warp +", "helm.warp_down": "Warp −", "helm.guide": "Guide", "helm.go": "Go to", "helm.preview": "More > Look ahead",
-	"helm.pause": "Pause", "helm.back": "More > Back to last stop", "helm.berth": "To berth", "helm.kind": "More > Mars training flight", "helm.camera": "Cam",
-	"helm.map": "Map", "helm.clear": "Clear view", "helm.test": "More > Distance test", "helm.reset": "More > New flight", "helm.outside": "Outside", "helm.inside": "Inside"}
+	"helm.pause": "Pause", "helm.back": "More > Back to last stop", "helm.berth": "To berth", "helm.camera": "Cam",
+	"helm.map": "Map", "helm.clear": "Clear view", "helm.test": "More > Distance test", "helm.reset": "More > New voyage", "helm.outside": "Outside", "helm.inside": "Inside"}
 
 static func describe(d: Dictionary) -> String:
 	match str(d.t):

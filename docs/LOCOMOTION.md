@@ -113,7 +113,7 @@ worked alone with the engineer on the headset. Use and Ops do everything; the ca
 | Lesson | What the visitor does | What it runs on |
 | --- | --- | --- |
 | weight (`weight_lesson.gd`) | has a ball dropped from 1.45 m: it lands 31 cm beside the mark; walks with and against the spin; climbs past the yellow rings at 21, 14 and 7 m | `WfSpinFall`, exact free flight without air drag; the measured support load of the visitor's own body |
-| air and heat (`life_lesson.gd`) | stops and restarts the CO₂ unit and the cabin cooling, then follows the heat to the ring's outside | a training copy of `WfRingServices` for six people, time-lapsed; the ring's real services keep running |
+| air and heat (`life_lesson.gd`) | stops and restarts the CO₂ unit and the cabin cooling, then follows the heat outside, where the surfaces that give it off are coloured by temperature (`heat_view.gd`: ring rims and bow faces, radiator sheets, long blades; no light an eye would see) | a training copy of `WfRingServices` for six people, time-lapsed; the ring's real services keep running |
 
 - **Places** come from `src/wayfarer/habitat_mentor.py` (`wf_habitat_mentor.json` in the package): the standing places and levers are placed
   against the fit-out's own records, PROTOTYPE.
@@ -289,7 +289,7 @@ session store's JSON round trip, and the work station shows it after re-entry.
 - **Start.** `#exterior-walkway` (`-- --walkway`) starts on the **magnetic walkway** (below) in DRIFT (no field at all): standing, both boots attached, the
   drone docked, the tether clipped to rail anchor ANC_AFT_00. The default `#exterior` is the flight round the ship
   ([EVA_OPERATIONS.md](EVA_OPERATIONS.md), owner 2026-12-23). `#exterior-hatch` (`-- --hatch`, the EVA check) is the old start at the
-  airlock hold; `#exterior-first-flight` starts the guided First Flight. F5 resets to the start you came from.
+  airlock hold; `#exterior-first-flight` starts the guided First Flight. Backspace resets to the start you came from.
 - **Boots** (`scripts/eva/mag_boots.gd`, `WfMagBoots`; `data/eva_ops.toml [mag_boots]`). Each boot has its own state: OFF, SEEK (pad
   on, attaches when its sole is within 20 mm of the plate, closing below 0.30 m/s and within 25° of it), ATTACHED, SWING (lifted by the
   gait). The pad pull is a **bounded force**, 200 N per attached boot, added to the body like a field (`WfEvaBody`), never a joint. The
@@ -339,7 +339,7 @@ them; the Controls menu changes any key or runs the step-by-step setup again.
 | evaops | J / L | turn on the walkway, yaw when flying (*setup*) | `evaops.yaw_left/right` |
 | evaops | V | magnetic boots on / off (*setup*) | `evaops.boots`, new; V was free |
 | evaops | Space | push off a hold, or off the walkway | `evaops.push`, one key for both |
-| evaops | F5 | training reset | R is "thrust up" in EVA, so the reset stays on F5 |
+| evaops | Backspace | training reset, or the First Flight stage again | R is "thrust up" in EVA, and F5 reloads a browser page |
 
 Controls (the bottom-left button or F10) changes every row. E stays Use in both scenes.
 

@@ -94,7 +94,7 @@
    "body": "MARS",
    "kind": "ORBIT",
    "radius_m": 20000000.0,
-   "why": "the arrival orbit of the training flight, inside Deimos"
+   "why": "a high orbit inside that of its moon Deimos"
   },
   {
    "id": "CERES",
