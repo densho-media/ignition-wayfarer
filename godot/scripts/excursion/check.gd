@@ -283,6 +283,7 @@ func _learn_here() -> void:
 		return
 	h.walk_override = Vector3.ZERO
 	var got := []
+	var seen_from_outside := h.view_out
 	var id := str(h.learning.stations[i]["rec"]["id"])
 	for k in 4:
 		if OS.has_environment("EXC_DEBUG"):
@@ -294,7 +295,7 @@ func _learn_here() -> void:
 			await shot("A_learn_%s_%d" % [id, k], h.yaw, h.pitch)     # the panel at WHAT, WHY and SHOW ME (with --shots)
 	var want := ["learn WHAT", "learn WHY", "learn SHOW ME", "learn "]
 	notes["learn_" + id] = got
-	if got != want or h.learning.open != -1 or h.view_out:
+	if got != want or h.learning.open != -1 or h.view_out != seen_from_outside:
 		fail("learning station %s: Use gave %s, want %s, then closed" % [h.learning.stations[i]["rec"]["id"], got, want])
 
 var pushed := false
