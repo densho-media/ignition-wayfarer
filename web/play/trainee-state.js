@@ -8,10 +8,10 @@ export const FIXTURE_ID = 'Brow_Panel_Fixtures_02';
 const TRAIL_LIMIT = 16;
 
 const freeze = o => { Object.values(o).forEach(v => v && typeof v === 'object' && freeze(v)); return Object.freeze(o); };
-const buildStage = stop => ({ href: `engineering/build/#trace-${stop}`, start: null });
+const buildStage = stop => ({ href: `engineering/build/#visit-${stop}`, start: null });
 const launcher = (href, start) => () => ({ href, start });
 
-// Stops reuse the IDs of what they point at: the build page's trace stages, the inspection's steps, the habitat tour's checkpoints
+// Stops reuse the IDs of what they point at: the build page's trace stages (its visit to Luna Yard opens at them), the inspection's steps, the habitat tour's checkpoints
 // and the simulations' addresses. `start` is the launcher button to press ('' is a launcher's main Start).
 export const CHECKPOINTS = freeze([
   { id: 'luna', stops: ['surface'], open: buildStage },

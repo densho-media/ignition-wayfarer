@@ -585,7 +585,7 @@ commission = ["open", "no new hardware; the propellant source is not decided"]
 component = "Brow_Panel_Fixtures_02"
 name = "a Brow panel fixture set"
 step = "shield"
-why = "It is the part the Explore Interior shift inspects by suit and drone (WF-7), so its whole life can be followed on this site."
+why = "It is a small part of the ship that starts as lunar metal and ends in service, so its whole life can be followed on this site."
 
 [[trace.stage]]
 id = "surface"
@@ -678,6 +678,6 @@ ref = "WF-7"
 status = "SIMULATION"
 origin = "local"
 chain = "Crew and drones inspect installed parts in operation."
-part = "On an Explore Interior shift a suited worker hands control to a drone, which observes this fixture set from its aft stand-off."
-link = ["../../interior/", "Do the inspection in Explore Interior"]
+part = "On an Explore Interior shift a suited worker inspects a part in service the same way: a drone observes a training fixture on a propellant tank."
+link = ["../../interior/", "Go aboard and inspect a part"]
 view = "ship"
