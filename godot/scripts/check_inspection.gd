@@ -2,7 +2,7 @@ class_name WfInspectionCheck
 extends Node
 ## WF-7 (#91) headless check (-- --check-inspection): one inspection across both perspectives of the ship session, driven through the
 ## touch buttons the visitor has (each press first finds its button in the scene's touch_state, then sends the button's action) and a
-## desktop key for some steps. Walk: at the trunk work station select the inspection, float to the EVA airlock, suit up, go outside.
+## desktop key for some steps. Walk: at the trunk work station select the inspection, float into the EVA airlock, suit up. Out through the pressure cycle to the station, take the drone.
 ## Exterior: hand over hand to the rail anchor, hand control to the drone and release it, let it fly itself to the selected fixture (a
 ## stick takes over on the way), observe it, take control back, recover the drone by its docking autopilot with a trip inside on the way,
 ## go inside holding the hatch. Walk again: re-entered at the airlock, the result logged at the work station. It asserts that the
@@ -59,22 +59,38 @@ func _run() -> void:
 		return _end()
 	var ex := WfExcursionCheck.new()
 	ex.h = h
-	await ex.line_to(h.lines["BOARD"].nearest_s(Vector3(h.airlock_x - WfInspection.AIRLOCK_REACH_X_M + 0.5, 0, 0)))
-	notes["airlock_reach_m"] = snappedf(absf(h.actor.global_position.x - h.airlock_x), 0.01)
-	if not await press_walk(h, "Use · suit up"):
+	await ex.line_to(float(h.lines["BOARD"].marks[WfAirlockVisit.LINE_ID]))
+	if not await press_walk(h, "Use · into the airlock"):
 		return _end()
-	if h.use_label() != "Use · go outside":
-		fail("suited at the airlock, Use offers '%s', not go outside" % h.use_label())
+	h.cmd_override = INF                                  # from here the check floats by the visitor's own key
+	Input.action_press("player.move_forward")
+	await _until(func(): return h.airlock_visit.at_the_suit(), 60.0)
+	Input.action_release("player.move_forward")
+	await _ticks(5)
+	if h.use_label() != "Use · suit up":
+		fail("in the airlock, Use offers '%s', not suit up (line %s at %.2f)" % [h.use_label(), h.line.id, h.ls])
 		return _end()
 	var c_out := WfSession.clock_s
-	await key("exc.use")                                  # the desktop key for this one: E goes outside
+	await key("exc.use")                                  # the desktop key for this one: E suits up
 	# ---- the exterior
 	var ops = await _scene("exterior")
 	if ops == null:
 		return _end()
 	await _ticks(30)
 	notes["exterior_start"] = ops.start_kind
-	if ops.start_kind != "HATCH" or not ops.suit.held or ops.hold_id != ops.world.exit_hold["id"] or not ops.docked:
+	await _until(func(): return ops.airlock.cycle.state() == "CABIN", 20.0)
+	await press_eva(ops, "evaops.interact")
+	await _until(func(): return ops.airlock.cycle.state() == "VACUUM", 30.0)
+	await press_eva(ops, "evaops.interact")
+	await _until(func(): return ops.airlock.cycle.state() == "OUTER_OPEN", 20.0)
+	if WfInspection.done("exit"):
+		fail("still in the airlock, but going outside was counted")
+	await press_eva(ops, "evaops.go")
+	await _until(func(): return ops.hold_id == ops.world.exit_hold["id"] and ops.rail.moving == 0 and ops.rail.goal_x == null, 60.0)
+	await _ticks(5)
+	await press_eva(ops, "evaops.dock")
+	await _until(func(): return ops.docked, 60.0)
+	if ops.start_kind != WfAirlockPassage.START or not ops.suit.held or ops.hold_id != ops.world.exit_hold["id"] or not ops.docked:
 		fail("outside, the astronaut is not at the EVA hatch with the drone docked (%s, held %s, %s, docked %s)" % [ops.start_kind, ops.suit.held, ops.hold_id, ops.docked])
 	if not WfInspection.done("exit"):
 		fail("going outside was not counted")
@@ -210,7 +226,10 @@ func _run() -> void:
 	notes["switches"] = WfSession.switches.duplicate()
 	if clock_back > 0.0:
 		fail("the ship clock ran back by %.3f s" % clock_back)
-	# the work station keeps the record
+	# out of the airlock by the visitor's own key, then the work station keeps the record
+	Input.action_press("player.move_back")
+	await _until(func(): return h.line.id == "BOARD", 60.0)
+	Input.action_release("player.move_back")
 	ex = WfExcursionCheck.new()
 	ex.h = h
 	await ex.line_to(h.lines["BOARD"].nearest_s(Vector3(h.worker.station_x, 0, 0)))

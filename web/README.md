@@ -224,7 +224,11 @@ configured.
 
 ## Viewer use
 
-- **Mouse:** left-drag (or one finger) orbits, the wheel (or a pinch) zooms, right-drag (or two fingers) pans.
+- **Mouse:** left-drag (or one finger) turns, the wheel (or a pinch) zooms, right-drag (or two fingers) moves; a double click goes to a
+  spot. The Turn and Move buttons swap what a plain drag does. Arrow keys turn, Shift with an arrow key moves, + and - zoom.
+- **Turning point:** a selected part becomes the turning point at the same distance, in the middle of the area the open box leaves free. A
+  click on empty space or Esc lets go of it and shows the whole ship. Zoom ends at three times the whole-ship distance and just outside
+  the surface under the pointer; "Back to the ship" appears when no part is in the picture.
 - **Picking:** click a part to see its component, kind and canon or geometry status. Esc clears the selection.
 - **Presets:** 1 side, 2 top, 3 three-quarter, 4 bow, 5 aft; Home or Reset returns to the whole ship. The Assemblies panel
   hides and shows each assembly.
