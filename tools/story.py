@@ -2957,6 +2957,7 @@ def main_page(site, spec, engine, entries, dropped, problem, revision, built, pl
                                                       guide=('engineering', 'What the ship must do, what exists and where the design still fails.', 'Look at the five pictures, then at what still fails.', ('Open problems', 'problems/'))))
 
 
+BLADE_VIEWS = {'P06': ('blade=3.alone.heat', 'See the heat path in a radiator blade'), 'P07': ('blade=3.S3.heat.shut3', 'Shut off a radiator section and see')}
 PROBLEMS = {       # register id: (the problem as a visitor would ask it, one sentence)
     'P01': ('Will the fuel light?', 'Every fuel pellet must give back a thousand times the energy that lights it. Nobody has lit this fuel yet.'),
     'P02': ('Can the igniter keep going?', 'Beams would have to light hundreds of pellets a second, for years, without a miss.'),
@@ -2984,8 +2985,10 @@ def problems_page(entry, data, spec, out_dir, revision, built):
         numbers = (f'<p>{esc(r["description"])}</p><dl><dt>Now</dt><dd><ul class="plain">{"".join(f"<li>{esc(c)}</li>" for c in r["current"])}</ul></dd>'
                    f'<dt>Needed</dt><dd>{esc(r["target"])}</dd><dt>Gap</dt><dd>{esc(r["gap"])}</dd></dl>')
         three = f' · <a href="{compare}#{r["id"]}">See it in 3D</a>' if compare else ''
+        blade = BLADE_VIEWS.get(r['id'])
+        blade = f'<p><a href="../../viewer/#{blade[0]}">{blade[1]}</a></p>' if blade else ''
         return (f'<article class="problem topic {(web_identity.topic(r["id"]) or ("",))[0]}" id="{r["id"]}"><h3>{esc(question)} {web_identity.topic_chip(r["id"])}</h3>'
-                f'<p>{esc(line)}</p>{story_fold.fold("The numbers", numbers + f"""<p><a href="{link}#{r["id"]}">The full record</a>{three}</p>""", basis=True)}</article>')
+                f'<p>{esc(line)}</p>{blade}{story_fold.fold("The numbers", numbers + f"""<p><a href="{link}#{r["id"]}">The full record</a>{three}</p>""", basis=True)}</article>')
 
     body = f'''<header><p class="eyebrow">Engineering</p><h1>{len(data["register"])} open problems</h1>
 <p class="lead">Where the fusion drive fails, or where nobody knows yet. They were mapped on an earlier drive with one large nozzle. The

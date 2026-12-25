@@ -11,6 +11,8 @@ extends Control
 
 const CREW_INSIDE_PX := 19.0
 const CREW_LEAST_RADIUS_SHARE := 0.68
+const PHONE_SIDE_PX := 112.0
+const NAMES_FIT_FROM_PX := 140.0
 
 var host: WfExcursion
 
@@ -46,7 +48,8 @@ func _draw() -> void:
 		var a: Vector2 = to_xy.call(t - half, R - 9.0)
 		var b: Vector2 = to_xy.call(t + half, R - 9.0)
 		draw_line(a, b, Color(0.95, 0.75, 0.45), 9.0)
-		_room_name(to_xy.call(t, R - (24.0 if size.x < 200.0 else 34.0)), "%s%d" % ["AB"[k], s + 1], c, ctr)
+		if size.x >= NAMES_FIT_FROM_PX:
+			_room_name(to_xy.call(t, R - (24.0 if size.x < 200.0 else 34.0)), "%s%d" % ["AB"[k], s + 1], c, ctr)
 	var air_layer: bool = k == 0 and host.equipment is WfAirflow and (host.equipment as WfAirflow).ready()
 	for d in c["doors"]:
 		if air_layer:
@@ -79,8 +82,15 @@ func _draw() -> void:
 	if air_layer:
 		return                                                      # the air layer wrote its own caption
 	var pct := int(100.0 * bins.count(1) / bins.size())
+	if size.x < NAMES_FIT_FROM_PX:
+		_in_the_middle("Ring %s" % "AB"[k], ctr.y - 1.0, 13)
+		_in_the_middle("%d %%" % pct, ctr.y + 13.0, 12)
+		return
 	var cap := "Ring %s · %d %% walked" % ["AB"[k], pct]
 	draw_string(ThemeDB.fallback_font, Vector2(8, size.y - 8), cap, HORIZONTAL_ALIGNMENT_LEFT, -1, 12)
+
+func _in_the_middle(text: String, baseline_y: float, font_px: int) -> void:
+	draw_string(ThemeDB.fallback_font, Vector2(0, baseline_y), text, HORIZONTAL_ALIGNMENT_CENTER, size.x, font_px)
 
 ## The air model's layer (WfRingAir readout): each compartment's arc between its two bulkheads in its CO2 colour, its value, and per
 ## bulkhead the connection the model counts as open.
@@ -239,5 +249,7 @@ func _tour(zone: String, c: Dictionary, ctr: Vector2, R: float) -> void:
 		var at := ctr + Vector2(-cos(a), -sin(a)) * (R + 1.0)
 		var col := WfHabitatTour.COLOR_DONE if t.is_done(cp) else (WfHabitatTour.COLOR_NEXT if i == t.suggested else WfHabitatTour.COLOR_OPEN)
 		draw_colored_polygon(PackedVector2Array([at + Vector2(0, -7), at + Vector2(6, 0), at + Vector2(0, 7), at + Vector2(-6, 0)]), col)
+	if size.x < NAMES_FIT_FROM_PX:
+		return
 	draw_string(ThemeDB.fallback_font, Vector2(8, 16), "%d of %d" % [t.done_count(), t.checkpoints.size()], HORIZONTAL_ALIGNMENT_LEFT, -1, 12,
 		WfHabitatTour.COLOR_NEXT)

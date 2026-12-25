@@ -2330,6 +2330,13 @@ utility row.
   visit in `web/engineering/build-yard.js` and `yard-*.js`. A visitor may take the visit as a trainee (#201, `web/play/trainee-route.js`): the
   browser keeps the place, the systems engineer's lessons stand beside each stop, and the route goes on at Walk inside, where the start page
   puts the crew shift forward and shows how far the inspection above has come. Nothing is locked, and a visitor who does not join stores nothing.
+- **A working radiator blade (#247).** Ship 3D (`viewer/#blade=3…`, `web/viewer/blade.js`) shows one of the three HOT blades in place, alone or cut
+  across a section, with the drawn lithium route, the service places and one section that can be shut off and opened again. Its data
+  (`build.blade_file`, `src/wayfarer/blade_inspection.py`) come from the generators' inputs: section S0 and the six equal H6a sections, the area
+  of the emitting cells in each, the trunk and branch lines, the part names. Shutting a section scales the drive's part of the HOT rejection with the
+  fed area and gives the drive share or the sheet temperature (fourth power) that closes the heat: CALCULATED, uniform temperature, view-factor
+  changes ignored. OPEN: flow rates, loop temperatures and the degraded-mode matrix (OD-010); the return branches from the sheet to the
+  return trunks are not modelled. Display only: no part, area or parameter changes. The cut copies materials with a clipping plane.
 - **One visit through every part (#203).** The route goes on from the inspection to the habitat tour, three suggested simulations (dust,
   energy budget, Fiji Drive) and the helm, where the ship they followed stands moored at the Yard; its departure ends the route. The
   walk, the spacewalk and the helm keep the visitor's place, tour, lessons and flight in the ship session of the browser tab, so
