@@ -29,5 +29,12 @@
   ],
   "page_errors": 0
  },
- "not_measured": "real phones and GPUs (#144, #145)"
+ "not_measured": "real phones and GPUs (#144, #145)",
+ "download_budget": {
+  "play_budget_bytes": 90000000,
+  "with_engineer_before_bytes": 90821470,
+  "saved_by": "Earth and Mars maps imported as lossy WebP at 0.9 like the other planet maps, not as a lossless copy of a JPEG",
+  "saved_bytes": 2366624,
+  "mars_peak_snr_db": 44.9
+ }
 }
