@@ -68,6 +68,65 @@ class RingServicesTests(unittest.TestCase):
         self.assertEqual(dry['cond'], 0.0)
         self.assertEqual(rs.coil(self.p, a['T'], a['m_w'], False, 2, True)['Q_s'], 0.0)
 
+    def coil_by_bisection(self, T, m_w, pumps, setpoint):
+        """The coil's own equations without its solver: the surface temperature by bisection inside a bisection for the supply
+        temperature at which the heat pump takes no more than its capacity."""
+        p = self.p
+        air = min(max(0.5 + (T - p['T_set'])/p['band'], p['f_min']), 1.0)*p['Q_air']
+        c_air = rs.rho_air(p, T)*rs.CP_AIR*air
+        c_coolant = pumps*p['pump']*rs.CP_W
+        c_min = min(c_air, c_coolant); c_max = max(c_air, c_coolant)
+        eps = rs.eps_counterflow(p['UA']/c_min, c_min/c_max)
+
+        def halve(low, high, root_is_above):
+            for _ in range(48):
+                middle = 0.5*(low + high)
+                if root_is_above(middle):
+                    low = middle
+                else:
+                    high = middle
+            return 0.5*(low + high)
+
+        def loads(supply):
+            sensible = eps*c_min*max(T - supply, 0.0)
+            latent = lambda surface: rs.H_FG*air*eps*max(m_w/p['V_m3'] - rs.rho_sat(surface), 0.0)
+            surface = halve(supply, supply + (sensible + rs.H_FG*air*eps*m_w/p['V_m3'])/(2.0*c_coolant),
+                            lambda x: supply + (sensible + latent(x))/(2.0*c_coolant) > x)
+            return sensible, latent(surface)
+
+        if sum(loads(setpoint)) <= p['hp_max']:
+            return loads(setpoint)
+        return loads(halve(setpoint, max(T, setpoint), lambda supply: sum(loads(supply)) > p['hp_max']))
+
+    def test_coil_solves_its_equations_over_the_reachable_range(self):
+        at_capacity = 0
+        for setpoint in (self.p['T_s'], self.p['T_s_economy']):
+            for pumps in (1, 2):
+                for T_C in range(6, 51, 4):
+                    for humidity in (0.02, 0.2, 0.4, 0.55, 0.7, 0.85, 1.0):
+                        T = T_C + 273.15; m_w = rs.m_w_at(self.p, T, humidity)
+                        c = rs.coil(self.p, T, m_w, True, pumps, True, setpoint)
+                        sensible, latent = self.coil_by_bisection(T, m_w, pumps, setpoint)
+                        state = (setpoint, pumps, T_C, humidity)
+                        self.assertAlmostEqual(c['Q_s'], sensible, delta=1e-3, msg=state)
+                        self.assertAlmostEqual(rs.H_FG*c['cond'], latent, delta=1e-3, msg=state)
+                        at_capacity += c['Q_hp'] > self.p['hp_max'] - 1e-3
+        self.assertGreater(at_capacity, 50)
+
+    def test_a_repaired_fan_brings_the_ring_back(self):
+        st = run(rs.start(self.p), self.p, 2)
+        rs.fail_part(st, 'A.CHX.FAN')
+        run(st, self.p, 0.5)
+        st['parts']['A.CHX.FAN']['ok'] = True
+        run(st, self.p, 24)
+        self.assertLess(abs(st['ring']['A']['T'] - self.p['T_set']), 1.5)
+        self.close(st)
+
+    def test_a_humid_start_with_every_machine_whole_settles(self):
+        st = run(rs.start(dict(self.p, T0=298.0, rh0=0.55)), self.p, 48)
+        self.assertLess(abs(st['ring']['A']['T'] - self.p['T_set']), 1.5)
+        self.close(st)
+
     def test_parts_one_place_and_compatible(self):
         st = rs.start(self.p)
         self.assertIn('does not fit', rs.move_part(st, 'A.P1.PUMP', 'A.CO2.FAN'))
