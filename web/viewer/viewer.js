@@ -418,7 +418,7 @@ const STYLE_NOTES = {
   hybrid: 'Click a part: it stays solid, the rest turns transparent.',
 };
 
-const CUT_NOTE = 'Ring A opened, everything in front of it faint. Press a room to look inside.';
+const CUT_NOTE = 'Ring A, opened. Press a room to look inside.';
 
 function lightStyle(name) {
   for (const b of document.querySelectorAll('[data-style]')) b.setAttribute('aria-pressed', String(b.dataset.style === name && !cut));
