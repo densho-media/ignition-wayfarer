@@ -1206,6 +1206,63 @@ def check_fixture_in_service(page, out, record_check, url):
                  and (missing['problem'], missing['scenario'], missing['marked']) == ('missing', None, 0), clean=clean, free=free, missing=missing)
 
 
+def check_working_blade(page, out, record_check, url):
+    """Ship 3D shows one radiator blade alone, cut and shut off by touch, and gives everything back (#247)."""
+    ready = '!!(window.wayfarer && window.wayfarer.blade() && window.wayfarer.blade().state().active)'
+
+    def state():
+        page.frames()
+        return page.js("(() => { const w = window.wayfarer, b = w.blade().state(), solid = w.records.filter(r => r.res.state === 'SOLID').length; "
+                       "return {blade: b.blade, view: b.view, section: b.section, show: b.show, shut: b.shut, active: b.active, parts: b.parts, dots: b.dots, marked: b.marked, "
+                       "outcome: b.outcome, solid, hidden: w.records.filter(r => r.res.state === 'HIDDEN').length, hash: location.hash, "
+                       "text: document.querySelector('.blade-body').textContent, overflow: document.documentElement.scrollWidth > innerWidth}; })()")
+
+    def tap(x, y):
+        page.touch('touchStart', [(x, y)])
+        page.touch('touchEnd', [])
+
+    def press(name):
+        page.js(f"document.querySelector('[data-blade={name}]').scrollIntoView({{block: 'center'}})")
+        tap(*page.centre_of(f'[data-blade={name}]'))
+        time.sleep(1.5)
+        return state()
+
+    page.send('Page.navigate', {'url': 'about:blank'})
+    page.send('Page.navigate', {'url': url + 'viewer/#blade=3'})
+    if not page.wait(ready, 300):
+        record_check('viewer: a radiator blade opens from its link', False)
+        return
+    time.sleep(1.5)
+    placed, alone = state(), press('alone')
+    on_s5 = page.js("(() => { const w = window.wayfarer, r = document.getElementById('view').getBoundingClientRect(), p = new w.THREE.Vector3(-32, -16, 0).project(w.camera); "
+                    "return [r.left + (p.x + 1) / 2 * r.width, r.top + (1 - p.y) / 2 * r.height]; })()")
+    tap(*on_s5)
+    time.sleep(1.5)
+    touched = state()
+    shut = press('valve')
+    page.screenshot(out / 'phone_blade_shut.png')
+    opened, cut = press('valve'), press('cut')
+    page.screenshot(out / 'phone_blade_cut.png')
+    service = press('service')
+    page.send('Page.reload')
+    time.sleep(1)
+    page.wait(ready, 300)
+    reloaded, reset = state(), press('reset')
+    page.js("document.getElementById('blade-close').click()")
+    time.sleep(1.5)
+    closed = state()
+    record_check('viewer: a radiator blade shows in place, alone and cut open, and a tap on the sheet chooses its section',
+                 placed['parts'] > 100 and placed['hidden'] == 0 and alone['solid'] == alone['parts'] and alone['hidden'] > 1000 and (touched['blade'], touched['section']) == (3, 5)
+                 and cut['view'] == 'cut' and not any(s['overflow'] for s in (placed, alone, shut, cut)), placed=placed, alone=alone, touched=touched, cut=cut, tapped=on_s5)
+    record_check('viewer: a shut radiator section is explained and opens again, service places survive a reload, and reset and close give the ship back',
+                 shut['shut'] == 5 and shut['outcome']['drive_percent'] < 100 and 'is cold' in shut['text'] and 'Open S5 again' in shut['text']
+                 and opened['shut'] is None and 'is cold' not in opened['text'] and opened['dots'] > shut['dots'] > 0
+                 and service['marked'] > 0 and (reloaded['show'], reloaded['section']) == ('service', 5)
+                 and (reset['view'], reset['section'], reset['show'], reset['shut']) == ('ship', 3, None, None)
+                 and not closed['active'] and closed['hidden'] == 0 and 'blade=' not in closed['hash'],
+                 shut=shut, opened=opened, service=service, reloaded=reloaded, reset=reset, closed=closed)
+
+
 def run_main(url, release, build, binary, sandbox, out, record_check, metrics, sections=MAIN_SECTIONS):
     """The visitor's walk in one browser: start page, Explore Ship, Explore Interior and Explore Exterior, switching and memory, phone, review.
     sections: 'viewer' (Explore Ship's interaction checks), 'play' (the experiences and the switching chain), 'phone' (the start page
@@ -1757,6 +1814,8 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                     record_check('phone: the Engine drawer fits the screen', fit['left'] >= 0 and fit['right'] <= fit['w'] and fit['bottom'] <= fit['h']
                                  and not fit['overflow'], **fit)
                     page.screenshot(out / 'phone_engine_inspect.png')
+                if build.get('blade_file'):
+                    check_working_blade(page, out, record_check, url)
             else:
                 record_check('phone: model loaded', False)
         if 'pages' in sections:

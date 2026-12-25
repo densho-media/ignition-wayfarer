@@ -42,6 +42,7 @@ import web_identity
 import web_play
 import wos
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src/wayfarer'))
+import blade_inspection
 import representation
 import fuel_system
 import vertex_cluster
@@ -370,6 +371,13 @@ def _assemble(root, run_dir, work, site, built, revision, dirty, draco, with_pla
         fuel_text = json.dumps(fuel, separators=(',', ':'))
         fuel_file = f'model/fuel-{hashlib.sha256(fuel_text.encode()).hexdigest()[:12]}.json'
         (viewer / fuel_file).write_text(fuel_text)
+    blade = blade_inspection.web(spec)
+    lost = sorted(blade_inspection.named_parts(blade) - {r['component_id'] for r in manifest['nodes']})
+    if lost:
+        return {'result': 'FAIL', 'step': 'blade-inspection', 'reason': f'blade hardware missing from the GLB: {lost[:6]}', 'run_dir': str(run_dir)}
+    blade_text = json.dumps(blade, separators=(',', ':'))
+    blade_file = f'model/blade-{hashlib.sha256(blade_text.encode()).hexdigest()[:12]}.json'
+    (viewer / blade_file).write_text(blade_text)
     build = {'contract': 'WF_WEB_EXPLORER', 'version': 2, 'vessel': 'G.U. WAYFARER 001', 'project': 'IGNITION',
              'git_revision': revision, 'git_dirty': dirty, 'built_utc': pipeline.utc_now(),
              'representation': manifest['representation'], 'preset': manifest['preset'], 'blender': manifest['blender'],
@@ -377,7 +385,7 @@ def _assemble(root, run_dir, work, site, built, revision, dirty, draco, with_pla
              'coordinates': manifest['coordinates'], 'bounds_runtime_m': manifest['bounds_runtime_m'], 'triangles': manifest['triangles'],
              'glb': {**{k: glb[k] for k in ('bytes', 'nodes', 'mesh_nodes', 'meshes', 'materials', 'extensions_required')}, 'json_chunk_bytes': {'export': slim[0], 'browser': slim[1]}},
              'glb_sha256': glb_sha, 'glb_file': glb_file, 'nodes_file': nodes_file, 'holo_file': holo_file, 'shield_file': shield_file, 'hero': hero, 'drive_file': drive_file,
-             'engine_file': engine_file, 'engine_parts_file': geometry_file, 'fuel_file': fuel_file,
+             'engine_file': engine_file, 'engine_parts_file': geometry_file, 'fuel_file': fuel_file, 'blade_file': blade_file,
              'shield': shield, 'pipeline': built, 'model_identity': site_identity(root, built, release_build)}
     (viewer / 'build.json').write_text(json.dumps(build, indent=2) + '\n')
     play = None

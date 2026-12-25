@@ -213,8 +213,17 @@ button:disabled { opacity: 0.4; cursor: default; border-color: var(--line); }
 .fixture :is(ol, ul) { padding-left: 20px; }
 .fixture ul { list-style: none; padding-left: 0; }
 .fixture code { overflow-wrap: anywhere; }
-@media (max-width: 640px) { .fixture { width: auto; } .fixture .chips a { min-height: 44px; } #fixture:not([hidden]) ~ .pick { display: none; } }
-.viewer-work:has(#fixture:not([hidden])) .focusbar { display: none; }
+@media (max-width: 640px) { .fixture { width: auto; } .fixture .chips a { min-height: 44px; } :is(#fixture, #blade):not([hidden]) ~ .pick { display: none; } }
+.blade .blade-primary { border-color: var(--accent); color: var(--ink-strong); font-weight: 600; }
+.blade .blade-result { border-left: 3px solid var(--warn); padding-left: 8px; }
+.blade .blade-steps { padding-left: 20px; margin: 6px 0; }
+.blade .chips { display: flex; align-items: center; }
+.blade .chips button { min-width: 36px; }
+.blade .blade-sections .chip-label { display: none; }
+.blade .blade-services { display: grid; gap: 6px; }
+.blade .blade-services p { margin: 2px 0; }
+@media (max-width: 640px) { .blade .chips button { min-height: 44px; } .blade .chips { gap: 4px; } }
+.viewer-work:has(:is(#fixture, #blade):not([hidden])) .focusbar { display: none; }
 /* Fuel & Propellant System drawer (fuel.js) */
 .fuel { width: 340px; }
 .fuel .fuel-states { flex-wrap: wrap; gap: 4px; }
