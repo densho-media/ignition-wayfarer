@@ -1,13 +1,15 @@
-# Detail pack ra2_equip (docs/MODULES.md): overhead services equipment of ring A sector 2 (WORK_MEDICAL_OPS), module WF-RING-A.
+# Detail pack ra2_equip (docs/MODULES.md): the equipment, stowage, restraints and service points of ring A sector 2 (WORK_MEDICAL_OPS),
+# module WF-RING-A: the overhead trays (RA2.EQP), the locker fronts and lashed bags (RA2.STO), the deck-level equipment (RA2.SVC) and the
+# forward bulkhead (RA2.FWB).
 # Owned by a WF-RING-A detail session: this manifest, src/wayfarer/detail/pack_ra2_equip.py and the generated
-# assets/wayfarer/detail/WF_DETAIL_RA2_EQP.blend, linked by WF_HABITAT at the sector instance (1, 2) only (the interior components are
+# assets/wayfarer/detail/WF_DETAIL_RA2_{EQP,STO,SVC,FWB}.blend, linked by WF_HABITAT at the sector instance (1, 2) only (the interior components are
 # shared with ring B). Modular pilot 2b (2026-10-22). Every value is a PROTOTYPE depiction choice: a transverse cable tray down the centre
-# of each fit-out frame bay, broken round every item that reaches the overhead, with a junction box at each run's ends. Nothing comes
-# below the overhead band (-2.85 m), so the aisle, the work stations, the medical couch and every route body keep their clearances; no
-# load, power, pressure or mass claim.
+# of each fit-out frame bay, broken round every item that reaches the overhead, with a junction box at each run's ends, all in the
+# overhead band. Below it (issue 186) the other assemblies keep to the faces of the whitebox furniture and the bulkhead, outside ra2_work's
+# envelope and every clear volume; fronts on the through-passage are flush decals. No load, power, pressure, stock or mass claim.
 [pack]
 module = "WF-RING-A"
-version = 1
+version = 2
 scope = "pack"
 enabled = true
 maturity = "L4_VISUAL_CANDIDATE"
@@ -16,7 +18,7 @@ evidence_ref = "l4_production_gate"
 detail_class = "PRODUCTION"
 inspect = ["rotation", "route"]
 views = ["overhead", "cutaway"]   # presentation/interior_preview.py views (the sector with its detail)
-summary = "Transverse overhead cable trays and junction boxes in the four fit-out bays of ring A sector 2."
+summary = "Overhead cable trays, labelled lockers and drawers, lashed soft stowage, foot rails and lap belts, and the service and duty points of ring A sector 2."
 
 [assembly."RA2.EQP"]
 anchor = "WF-RING-A.SECTOR.1.2"
@@ -26,6 +28,30 @@ classes = ["ENGINEERING_FLEXIBLE"]
 # Claimed space in the sector frame (m): the sector's axial length, the overhead band (-2.90 to -2.85) and the panel span.
 envelope_min = [-1.75, -2.90, -2.45]
 envelope_max = [1.75, -2.85, 2.45]
+
+[assembly."RA2.STO"]
+anchor = "WF-RING-A.SECTOR.1.2"
+function = "WORK_MEDICAL_OPS"
+zone = "ring-A sector 2 WORK_MEDICAL_OPS aft lockers beside the through-passage and the stowage on top of them"
+classes = ["ENGINEERING_FLEXIBLE", "ARTISTIC"]
+envelope_min = [-1.70, -2.84, -2.62]
+envelope_max = [-1.14, 0.0, 2.62]
+
+[assembly."RA2.SVC"]
+anchor = "WF-RING-A.SECTOR.1.2"
+function = "WORK_MEDICAL_OPS"
+zone = "ring-A sector 2 WORK_MEDICAL_OPS below desk height: cabinet fronts, under the couch and the consoles, the deck"
+classes = ["ENGINEERING_FLEXIBLE", "ARTISTIC"]
+envelope_min = [-1.14, -0.70, -1.75]
+envelope_max = [1.60, 0.0, 2.40]
+
+[assembly."RA2.FWB"]
+anchor = "WF-RING-A.SECTOR.1.2"
+function = "WORK_MEDICAL_OPS"
+zone = "ring-A sector 2 WORK_MEDICAL_OPS forward bulkhead, inside the end allowance"
+classes = ["ENGINEERING_FLEXIBLE", "ARTISTIC"]
+envelope_min = [1.60, -2.40, -1.65]
+envelope_max = [1.70, 0.0, 1.20]
 
 [params]
 overhead_y_m = -2.90      # the overhead panel's face (habitat_interior Interior_Overhead)
@@ -42,7 +68,70 @@ hatch_margin_m = 0.10
 item_floor_y_m = -2.55    # items whose top is above this reach the overhead zone
 bevel_m = 0.003
 
+# Fronts, pulls and rails (all assemblies). Heights are above the deck.
+decal_m = 0.0015            # flush fronts and lines on the passage and the deck
+front_m = 0.014             # a drawer or door front stands this proud of its cabinet
+gap_m = 0.006               # joint between fronts
+pull_m = [0.13, 0.030, 0.0055]   # bar pull: length, stand-off, radius
+lock_bar_w_m = 0.014        # the bar that holds a drawer column shut
+label_h_m = 0.024           # cap height of a front's label
+label_card_h_m = 0.040
+rail_r_m = 0.012            # foot rails and grab rails
+foot_rail_h_m = 0.13
+
+# RA2.STO: locker doors per side, bottom row first: [label, colour of its strip].
+locker_rows_h_m = [0.08, 0.72, 1.40, 2.04]
+lockers_1 = [["CLOTHING", "ra2_code_blue"], ["BEDDING", "ra2_code_blue"], ["GLOVES", "ra2_code_ochre"], ["WIPES", "ra2_code_ochre"], ["FILTERS", "ra2_code_green"], ["LAMPS", "ra2_code_green"]]
+lockers_2 = [["CABLES", "ra2_code_green"], ["HOSES", "ra2_code_green"], ["FASTENERS", "ra2_code_ochre"], ["SEALS", "ra2_code_ochre"], ["CLOTHING", "ra2_code_blue"], ["TOWELS", "ra2_code_blue"]]
+bags = [["ra2_pocket_bag", 0.36, 0.33], ["ra2_pocket_blue", 0.30, 0.27], ["ra2_pocket_bag", 0.36, 0.36]]   # soft bags on lockers 1: material, width, height
+bag_strap_w_m = 0.035
+locker_label_scale = 1.7    # read from the aisle
+burn_card_x_m = -1.32       # clear of the couch's side bolsters
+burn_card_h_m = [1.36, 1.70]
+burn_card_steps = ["STOW TOOLS", "LOCK DRAWERS", "STRAP BAGS", "FEET ON PLATE", "FIVE BUCKLES", "CALL READY"]
+
+# RA2.SVC: drawer columns of the laboratory bench, bottom drawer first, and the units under the couch and the consoles.
+bench_top_h_m = 0.69
+bench_columns = [["SAMPLES", "SLIDES", "OPTICS", "PIPETTES"], ["REAGENTS", "GLASSWARE", "GLOVES"], ["COLD BOX"]]
+couch_unit_x_m = [1.12, 1.55]
+couch_unit_z_m = [0.52, 1.08]
+couch_drawers = ["SPLINTS", "DRESSINGS", "AIRWAY"]
+medic_pack = [-0.32, 0.10, 0.52, 0.86, 0.36]    # x0, x1, z0, z1, height
+ops_units = ["DISPLAY", "NETWORK", "RECORDER", "POWER"]
+belt_w_m = 0.045
+deck_panels_x_m = [-0.72, 0.95]                 # subfloor access panels in the aisle: centres
+deck_panel_m = [0.62, 0.36]
+deck_panel_z_m = 0.24                          # one each side: the suited route body touches the deck along z 0
+
+# RA2.FWB: the forward bulkhead's fittings: [z0, z1, h0, h1].
+wall_x_m = 1.70
+interface_m = [-0.30, 0.30, 1.06, 1.46]
+access_cover_m = [-0.30, 0.30, 0.30, 0.94]
+duty_board_m = [-0.34, 0.34, 1.56, 2.02]
+grab_rail_z_m = [-0.41, 0.41]
+grab_rail_h_m = [0.80, 1.90]
+vitals_m = [0.62, 0.98, 1.30, 1.56]
+outlets_m = [0.56, 1.04, 1.02, 1.16]
+pockets_m = [-1.58, -1.12, 1.05, 1.75]
+vacuum_z_m = -1.35
+vacuum_h_m = [0.42, 0.90]
+
 [materials]
 # [r, g, b, roughness, metallic] (Blender linear), M7.1 value hierarchy: trays as machinery (~0.26), junction covers as service panels (~0.45).
 ra2_tray = [0.25, 0.26, 0.28, 0.55, 0.50]
 ra2_box = [0.44, 0.45, 0.47, 0.50, 0.15]
+# Fronts and equipment (issue 186). A name with panel_, pocket or strap takes the walk's painted or woven surface (interior_look.gd).
+ra2_panel_front = [0.66, 0.67, 0.66, 0.50, 0.05]
+ra2_panel_medical = [0.80, 0.81, 0.79, 0.45, 0.0]
+ra2_panel_unit = [0.20, 0.24, 0.29, 0.50, 0.20]
+ra2_seam = [0.045, 0.048, 0.052, 0.80, 0.0]
+ra2_pull = [0.58, 0.59, 0.60, 0.32, 0.85]
+ra2_rail = [0.72, 0.52, 0.12, 0.45, 0.10]
+ra2_card = [0.86, 0.85, 0.80, 0.70, 0.0]
+ra2_code_blue = [0.08, 0.22, 0.46, 0.60, 0.0]
+ra2_code_ochre = [0.72, 0.50, 0.13, 0.60, 0.0]
+ra2_code_green = [0.16, 0.38, 0.22, 0.60, 0.0]
+ra2_pocket_bag = [0.70, 0.67, 0.58, 0.92, 0.0]
+ra2_pocket_blue = [0.13, 0.20, 0.30, 0.92, 0.0]
+ra2_pocket_red = [0.52, 0.07, 0.05, 0.85, 0.0]
+ra2_strap_lashing = [0.62, 0.28, 0.07, 0.80, 0.0]
