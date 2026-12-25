@@ -61,6 +61,7 @@ LOCO_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--chec
 WORKER_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-worker']   # WF-6 (#90): habitat to microgravity
 INSPECTION_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '90000', '--', '--check-inspection']   # WF-7 (#91): suit and drone
 JOURNEY_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-journey', '--tour']   # #203: one place, tour and flight through walk, helm and spacewalk
+AIRLOCK_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-airlock', '--tour']
 FLIGHT_CHECK = ['--fixed-fps', '60', 'res://scenes/helm.tscn', '--quit-after', '90000', '--', '--training', '--check-flight']   # WF-9 (#93): fly while exploring
 VOYAGE_HELM_CHECK = ['--fixed-fps', '60', 'res://scenes/helm.tscn', '--quit-after', '20000', '--', '--check-voyage-helm']   # #202: the voyage by the helm's buttons
 VOYAGE_CHECK = ['--script', 'res://scripts/flight/check_voyage.gd', '--']   # #202: encounter geometry and continuity of the flight itself
@@ -336,6 +337,10 @@ def journey_result(log):
     return marked_result(log, 'WF_GODOT_JOURNEY')
 
 
+def airlock_result(log):
+    return marked_result(log, 'WF_GODOT_AIRLOCK')
+
+
 def flight_result(log):
     """The flight check (flight/check_flight.gd, WF-9) from its log: result, failures and its measured notes."""
     text = Path(log).read_text(errors='replace')
@@ -417,6 +422,7 @@ NATIVE_CHECKS_LONGEST_FIRST = (
     NativeCheck('mentor_life', [], [*MENTOR_CHECK, '--only=life'], mentor_result, True),
     NativeCheck('eva_ops', ['--fixed-fps', '60'], EVA_CHECK, eva_result, False),
     NativeCheck('inspection', [], INSPECTION_CHECK, inspection_result, False),
+    NativeCheck('airlock', [], AIRLOCK_CHECK, airlock_result, False),
     NativeCheck('journey', [], JOURNEY_CHECK, journey_result, False),
     NativeCheck('worker', [], WORKER_CHECK, worker_result, False),
     NativeCheck('flight', [], FLIGHT_CHECK, flight_result, False),

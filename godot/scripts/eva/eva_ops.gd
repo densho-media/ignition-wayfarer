@@ -76,6 +76,9 @@ var tour: WfExteriorTour
 var engine_glow: WfEngineGlow
 var pointer: WfFlightPointer
 var rail: WfRailGrip
+var airlock: WfAirlockPassage
+var drone_station: WfDroneStation
+var hand_reach: WfHandReach = null
 var drone_sockets := {}
 var ship_map: WfExteriorMap
 var solar: WfSolarView = null                  # WF-9 (#93): the solar system around the ship from the session's flight
@@ -112,6 +115,8 @@ func _ready() -> void:
 	_bodies()
 	backpack = WfEvaBackpack.new(self)
 	rail = WfRailGrip.new(self)
+	airlock = WfAirlockPassage.new(self)
+	drone_station = WfDroneStation.new(self)
 	cam = Camera3D.new()
 	cam.near = 0.05
 	cam.far = 4000.0
@@ -132,13 +137,15 @@ func _ready() -> void:
 		start_walkway(false)
 	elif start_kind == "TOUR":
 		start_tour()
+	elif start_kind == WfAirlockPassage.START:
+		airlock.start(WfSession.airlock.get("outside", {}))
 	else:
 		_view_from_outside_the_hatch()
 		scenario.offer_first_goal()
 	WfWebPage.scene("exterior")
 	WfSession.keeping.connect(_keep_in_session)
 	WfSession.engine_waits.connect(func(): say("The ship would fire its main engine now. It waits until you are back inside: a burn would leave you behind."))
-	WfSession.enter("exterior", ship, func(): return (suit.global_position if active == "suit" else drone.global_position) if is_instance_valid(suit) else null)
+	WfSession.enter("exterior", ship, func(): return (suit.global_position if active == "suit" else drone.global_position) if is_instance_valid(suit) and suit.is_inside_tree() else null)
 	if not WfSession.arrived_from.is_empty():
 		say(WfSession.arrival_line())
 	WfInspection.on_exterior(self)                   # WF-7 (#91): the inspection task carried out of the walk
@@ -465,6 +472,8 @@ func _animate_suit() -> void:
 	if rail.on():
 		_animate_hands_on_the_rail()
 		return
+	if hand_reach != null:
+		hand_reach.share = 0.0
 	var loose := not suit.held and not suit.standing and (suit.boots == null or suit.boots.count() == 0)
 	suit_rig.trail_behind(suit.linear_velocity if loose else Vector3.ZERO, suit.angular_velocity if loose else Vector3.ZERO, get_process_delta_time())
 	var b := suit.boots
@@ -505,6 +514,12 @@ func _animate_hands_on_the_rail() -> void:
 	var authored := float(suit_rig.meta["actions"][WfRailGrip.CLIP]["travel_speed_m_s"])
 	var rate := float(pkg["rules"]["rail_pace_m_s"]) / authored
 	var back := rail.moving < 0 or (rail.moving == 0 and suit_rig.reversed)
+	if hand_reach == null and rail.bends_here():
+		hand_reach = WfHandReach.new()
+		hand_reach.bend = rail.bend
+		suit_rig.model.find_children("*", "Skeleton3D", true, false)[0].add_child(hand_reach)
+	if hand_reach != null:
+		hand_reach.share = smoothstep(0.0, 1.0, rail.swing) if rail.bends_here() else 0.0
 	suit_rig.play(WfRailGrip.CLIP, -rate if back else rate, WfRailGrip.SWING_S)
 	if rail.moving == 0:
 		suit_rig.anim.speed_scale = 0.0 if rail.settled() else 0.05
@@ -828,6 +843,8 @@ func _physics_process(dt: float) -> void:
 	var fine := WfInput.held("evaops.fine")
 	var k := 0.25 if fine else 1.0
 	var braking := WfInput.held("evaops.brake")
+	airlock.step(dt)
+	drone_station.step(dt)
 	_let_go_to_fly(t_in, dt)
 	rail.step(t_in.z if active == "suit" else 0.0, dt)
 	if active == "drone" and not docked and dops.mode != WfDroneOps.Mode.MANUAL and tour.takes_stick(t_in, r_in):
@@ -984,6 +1001,7 @@ func _process(dt: float) -> void:
 	if solar != null and is_instance_valid(cam):
 		solar.position = cam.global_position           # WF-9: the sky follows the eye (true angular sizes)
 	_animate_suit()
+	airlock.draw_the_strap()
 	_show_the_drone()
 	_turn_rings()
 	hud.refresh()
@@ -1003,6 +1021,10 @@ const EYE_IN_THE_SUIT := Vector3(0, 1.64, 0.12)
 const CAMS := {"suit": ["THIRD PERSON", "HELMET"], "drone": ["CHASE", "SENSOR", "STABILIZED INSPECTION"]}
 
 func _camera() -> void:
+	_place_the_camera()
+	airlock.ease_the_view(cam, get_process_delta_time())
+
+func _place_the_camera() -> void:
 	var lk := WfInput.take_look()
 	if lk != Vector2.ZERO:
 		framing = false
@@ -1015,6 +1037,8 @@ func _camera() -> void:
 		var b := rail.basis() if rail.on() else f.basis.orthonormalized()
 		if mode == "HELMET":
 			cam.global_transform = Transform3D(b.rotated(b.y, PI) * Basis(Vector3.UP, cam_yaw * 0.5) * Basis(Vector3.RIGHT, cam_pitch * 0.5), rail.eye_point(f * EYE_IN_THE_SUIT))
+		elif airlock.inside():
+			airlock.look(cam, f * Vector3(0, 1.1, 0), b, cam_yaw, cam_pitch, cam_dist)
 		else:
 			_orbit(f * Vector3(0, 1.1, 0), _view_axes(b), cam_dist, OVER_THE_SHOULDER)
 	else:
@@ -1146,6 +1170,13 @@ const ENDS_TRAVEL := ["evaops.assist", "evaops.att_hold", "evaops.pos_hold", "ev
 
 ## Every player action, by registry id (the headless check uses the same entry point).
 func do_action(id: String) -> void:
+	if airlock.takes(id):
+		return
+	if id == "evaops.dock" and drone_station.use():
+		return
+	if drone_station.waits_for_the_astronaut() and id in NEEDS_DRONE:
+		say("The drone waits at the station beside the hatch: take it there first (%s)." % key("evaops.dock"), false)
+		return
 	if drone_parked and id in NEEDS_DRONE:
 		say("The drone waits at the station while you wear the backpack. Put the backpack back there first (%s)." % key("evaops.backpack"), false)
 		return
@@ -1258,9 +1289,11 @@ func do_action(id: String) -> void:
 			say("TRAINING FAULT: drone valve %s failed closed (%d failed). Its share of every manoeuvre is lost." % [a.names[n % a.count()], faults], false)
 		"evaops.exit":
 			WfInspection.on_exterior_exit(self)     # WF-7: back in from the inspection at the hatch, the drone recovered
+			airlock.leave_the_record_behind()
 			WfSession.switch("interior")           # WF-5: one session; the page follows (title, Exit, hash), so a reload keeps the walk
 		"evaops.helm":
 			WfInspection.on_exterior_exit(self)
+			airlock.leave_the_record_behind()
 			WfSession.switch("helm")               # WF-9: back in to the helm; the flight has been flying all along
 
 # --------------------------------------------------------------------------------------------------------------------------- touch
@@ -1272,6 +1305,8 @@ func touch_state() -> Dictionary:
 		return {}
 	if ship_map != null and ship_map.visible:
 		return {"move": "", "look": false, "actions": [], "utility": [["evaops.map", "Close map"]], "probe": touch_probe}
+	if airlock.inside():
+		return airlock.touch_state()
 	var acts := []
 	var menu := []
 	var c := _ctl()
@@ -1311,7 +1346,9 @@ func touch_state() -> Dictionary:
 			acts.append(["evaops.arms", "Arms", "game"])
 			acts.append(["evaops.gripper", "Gripper", "game"])
 			acts.append(["evaops.autopilot", "Drone mode", "game"])
-	if not drone_parked and (active == "drone" or scenario.running or not docked or WfInspection.drone_was_put_back(self)):
+	if drone_station.use_label() != "" and drone_station.in_reach():
+		acts.append(["evaops.dock", drone_station.use_label(), "game"])
+	elif not drone_parked and (active == "drone" or scenario.running or not docked or WfInspection.drone_was_put_back(self)):
 		acts.append(["evaops.dock", _dock_label(), "game"])
 	var free_to_thrust := not (active == "suit" and (surface or suit.held))
 	if free_to_thrust and assisted:
@@ -1363,12 +1400,16 @@ func _ctl() -> WfEvaControl:
 
 func key(id: String) -> String:
 	var on_screen := {"evaops.go": _go_label(), "evaops.dock": _dock_label()}
+	if airlock.use_label() != "":
+		on_screen["evaops.interact"] = airlock.use_label()
 	var name: String = on_screen[id] if WfInput.uses_touch_labels() and on_screen.has(id) else WfInput.label(id)
 	return "[" + name.replace(" ", NO_BREAK_SPACE) + "]"
 
 const NO_BREAK_SPACE := "\u00a0"
 
 func _go_label() -> String:
+	if active == "suit" and airlock.go_label() != "":
+		return airlock.go_label()
 	if active == "drone":
 		return "Stop" if dops.mode == WfDroneOps.Mode.TO_SITE else "Fly there"
 	if suit.held and not (tour.touring and backpack.worn) and not _rail_goal().is_empty():
@@ -1376,6 +1417,8 @@ func _go_label() -> String:
 	return "Stop" if tour.travelling else "Fly there"
 
 func _dock_label() -> String:
+	if drone_station.use_label() != "":
+		return drone_station.use_label()
 	return "Undock" if docked else "Dock"
 
 var _digits := RegEx.create_from_string("[0-9.]+")
@@ -1440,7 +1483,9 @@ func took_hold(h: Dictionary) -> void:
 
 ## Where the hands go along the rail by themselves: the open task's anchor.
 func _rail_goal() -> Dictionary:
-	var id := WfInspection.rail_goal(self) if WfInspection.active() else ""
+	var id := airlock.rail_goal()
+	if id == "" and not airlock.inside() and WfInspection.active():
+		id = WfInspection.rail_goal(self)
 	if id == "" or id == hold_id and rail.goal_x == null or not rail.can_take():
 		return {}
 	return world.hold_by_id(id)
@@ -1457,7 +1502,7 @@ func _fly_there() -> void:
 	if goal.is_empty() or backpack.worn:
 		tour.toggle_travel()
 		return
-	rail.go_to(goal["p"].x)
+	rail.go_to(WfRailGrip.place_of(goal))
 	say("Hand over hand to %s. Your %s take over at any time." % [goal["label"], WfInput.movers()])
 
 func grab() -> bool:
@@ -1647,13 +1692,16 @@ func set_frame(m: String) -> void:
 	scenario_event("frame:" + m)
 
 func _redock_training() -> void:
+	drone_parked = false
+	drone_station.forget()
 	drone.linear_velocity = suit.linear_velocity
 	capture()
 	docked_by_flight = false
 
 # ---------------------------------------------------------------------------------------------------------------- resets / checkpoint
 func _checkpoint() -> void:
-	checkpoint = {"suit": rail.upright_frame() if rail.on() else suit_frame(), "hold": hold_id, "vs": Vector3.ZERO, "docked": docked, "backpack": backpack.worn, "drone": drone_frame(), "frame": frame_mode}
+	checkpoint = {"suit": rail.upright_frame() if rail.on() else suit_frame(), "hold": hold_id, "vs": Vector3.ZERO, "docked": docked, "backpack": backpack.worn, "drone": drone_frame(), "frame": frame_mode,
+		"parked": drone_station.waits_for_the_astronaut(), "airlock": airlock.record() if airlock.inside() else {}}
 
 func to_checkpoint() -> void:
 	if not training:
@@ -1671,11 +1719,18 @@ func to_checkpoint() -> void:
 		backpack.take_off()
 	if checkpoint["docked"] and not docked:
 		_redock_training()
+	if checkpoint["parked"] and not drone_station.waits_for_the_astronaut():
+		drone_station.leave_at_the_station()
+	elif drone_station.waits_for_the_astronaut() and not checkpoint["parked"]:
+		drone_station.release_from_the_socket()
 	rail.drop()
+	if airlock.built() and checkpoint["airlock"].is_empty():
+		airlock.leave_open()
 	place_suit(checkpoint["suit"])
 	hold_id = checkpoint["hold"]
 	suit.held = true
 	suit.hold_anchor = suit.global_position
+	airlock.back_to(checkpoint["airlock"])
 	if not docked and not drone_parked:
 		_set_body(drone, checkpoint["drone"] * Transform3D(Basis.IDENTITY, drone_com), Vector3.ZERO, Vector3.ZERO)
 	say("Back at the last checkpoint. The tanks are not refilled.", false)
@@ -1694,6 +1749,8 @@ func training_reset() -> void:
 		start_walkway(false)
 	elif start_kind == "TOUR":
 		start_tour()
+	elif start_kind == WfAirlockPassage.START:
+		airlock.start({})
 	else:
 		scenario.offer_first_goal()
 	say("Tanks refilled for training.")
@@ -1724,6 +1781,7 @@ func start_free(announce: bool) -> void:
 	if not docked:
 		_redock_training()
 	rail.drop()
+	airlock.leave_open()
 	var h := world.exit_hold
 	var up := world.rail_up
 	var fwd := Vector3.RIGHT
@@ -1749,6 +1807,8 @@ static func requested_start() -> String:
 	var args := OS.get_cmdline_user_args()
 	if "--check-eva-ops" in args or "--hatch" in args or "--first-flight" in args or WfWebPage.start_variant() in ["hatch", "first_flight"]:
 		return "HATCH"
+	if WfAirlockPassage.arriving() and not "--walkway" in args and WfWebPage.start_variant() != "walkway":
+		return WfAirlockPassage.START
 	if WfInspection.wants_hatch():                   # WF-7 (#91): out through the EVA airlock for the inspection
 		return "HATCH"
 	return "WALKWAY" if "--walkway" in args or WfWebPage.start_variant() == "walkway" else "TOUR"
@@ -1796,6 +1856,9 @@ func start_walkway(announce: bool) -> void:
 		scenario_event("start:walkway")
 
 func _keep_in_session() -> void:
+	if start_kind == WfAirlockPassage.START and suit != null and suit.is_inside_tree():
+		var kept := airlock.record()
+		WfSession.airlock = {} if kept.is_empty() else {"outside": kept}
 	if tour != null and tour.touring:
 		WfSession.spacewalk = tour.kept()
 

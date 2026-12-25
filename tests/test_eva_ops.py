@@ -1,6 +1,7 @@
 """EVA-OPS-001 physical invariants of the runtime package (data/simulations/wf_eva_ops.json, src/wayfarer/eva_ops.py): the masses and
 tanks the Godot runtime integrates reproduce the canonical EVA delta-v budget, every flight configuration flies on the canonical
 nozzle set, the allocation tables never ask a valve for more than it has, and resupply is finite."""
+import itertools
 import json
 import sys
 import unittest
@@ -26,6 +27,15 @@ class Package(unittest.TestCase):
         self.assertEqual(set(a['docked']['nozzles']), set(a['drone_near_suit']['nozzles']))
         self.assertEqual(a['suit_reserve']['thrust_n'], 8.0)
         self.assertEqual(a['drone_free']['thrust_n'], 4.0)
+
+    def test_the_airlock_rail_stays_inside_its_openings_and_joins_the_outside_rail(self):
+        way = PKG['passage']; rows = [[float(v) for v in row.split()] for row in way['rail']]
+        for _, radius_m, forward_m, _ in itertools.takewhile(lambda row: row[1] < way['shell_r_m'][1], rows):
+            self.assertLess(forward_m, way['clear_radius_m'] if radius_m < way['outer_bulkhead_r_m'] else way['outer_opening_radius_m'])
+        for (u0, r0, f0, _), (u1, r1, f1, _) in zip(rows, rows[1:]):
+            self.assertAlmostEqual(u1 - u0, ((r1 - r0)**2 + (f1 - f0)**2)**0.5, delta=0.002)
+        self.assertAlmostEqual(rows[-1][0], way['joins_u'], places=3)
+        self.assertAlmostEqual(way['x'] + rows[-1][2], way['joins_u'], places=3)
 
     def test_allocation_is_physical(self):
         for key, t in PKG['allocation'].items():

@@ -28,6 +28,8 @@ var _mat_rail: StandardMaterial3D
 var _mat_hold: StandardMaterial3D
 var show_surfaces := false          # no ship GLB in the package: draw the colliders themselves (grey proxies) so there is something to see
 var _mat_proxy: StandardMaterial3D
+var _rails: Array[MeshInstance3D] = []
+var _marks: Array[Node3D] = []        # what is drawn at the holds
 var revolved := {}                 # the hull and Bow Shield surfaces built here, name -> triangles (the exterior map draws them)
 
 func build(p: Dictionary) -> void:
@@ -326,6 +328,22 @@ func hazard_at(p: Vector3, margin: float, operational: bool) -> Dictionary:
 			best = {"id": h["id"], "label": h["label"], "inside": d <= 0.0, "distance": d}
 	return best
 
+const MARKED_WITHIN_M := 0.3
+
+## The way out of the hatch: the solid fitting goes, and the rail begins where the airlock's own rail joins it.
+func open_the_hatch_way(from_x: float) -> void:
+	get_node("AIRLOCK_EVA_FITTING").free()
+	var goes := holds.filter(func(h): return h["kind"] == "rail" and (h["p"] as Vector3).x < from_x)
+	holds = holds.filter(func(h): return h not in goes)
+	for mark in _marks:
+		if goes.any(func(h): return mark.position.distance_to(h["p"]) < MARKED_WITHIN_M):
+			mark.visible = false
+	var ends: Array = pkg["ship"]["route"]["runs"].values().map(func(run): return float(run[1]))
+	for rail in _rails:
+		rail.visible = false
+	var rail_r := rail_up * float(pkg["ship"]["route"]["rail_radius_m"])
+	_rail(Vector3.RIGHT * from_x + rail_r, Vector3.RIGHT * float(ends.max()) + rail_r)
+
 func _hz_dist(h: Dictionary, p: Vector3, operational: bool) -> float:
 	match h["kind"]:
 		"box":
@@ -454,6 +472,7 @@ func _rail(a: Vector3, b: Vector3) -> void:
 	var x := y.cross(Vector3.UP if absf(y.y) < 0.9 else Vector3.RIGHT).normalized()
 	mi.transform = Transform3D(Basis(x, y, x.cross(y)), (a + b) * 0.5)
 	add_child(mi)
+	_rails.append(mi)
 
 func _anchor_number(p: Vector3, number: int) -> void:
 	var tag := Label3D.new()
@@ -467,6 +486,7 @@ func _anchor_number(p: Vector3, number: int) -> void:
 	tag.visibility_range_end = NUMBERS_SEEN_FROM_M
 	tag.position = p + rail_up * 0.24
 	add_child(tag)
+	_marks.append(tag)
 
 func _marker(p: Vector3, r: float) -> void:
 	var mi := MeshInstance3D.new()
@@ -479,6 +499,7 @@ func _marker(p: Vector3, r: float) -> void:
 	mi.material_override = _mat_hold
 	mi.position = p
 	add_child(mi)
+	_marks.append(mi)
 
 func _mat(c: Color) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()
