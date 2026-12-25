@@ -365,7 +365,7 @@ func _tour() -> void:
 		fail("tour: %.0f m counted, less than the two ring circuits" % t.walked_m)
 	var back: Dictionary = t.checkpoints[t.suggested]
 	var way := t.path_to(back)
-	var way_m := WfHabitatTour.path_length(way)
+	var way_m := WfDeckWay.length_m(way)
 	notes["tour_way_back_m"] = snappedf(way_m, 0.1)
 	if way.size() < 2 or (way[0] as Vector3).distance_to(h.actor.global_position) > 0.5 or (way[-1] as Vector3).distance_to(back["p"]) > 0.5:
 		fail("tour: the way back to ring A does not run from the body to the landing well")

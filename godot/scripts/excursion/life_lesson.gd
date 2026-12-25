@@ -18,6 +18,9 @@ const LEVER_THROW_DEG := 55.0
 const AIR_CLEAR_SHARE := 1.25           # shown as recovered this near to where the unit holds it
 const COOL_AGAIN_K := 1.0
 const CELSIUS_K := 273.15
+const LOOKS_ABOVE_THE_BODY_M := 0.45                      # level with the chest: a steep look down would press the camera against the ceiling
+const LEVER_SEEN_FOR_S := 2.4
+const LEVER_SEEN_FROM_M := Vector3(0.62, 0.22, 0.80)      # beside, above and in front of the lever
 const LEVER_COLOR := Color(1.0, 0.72, 0.16)
 
 var host: WfExcursion
@@ -33,6 +36,9 @@ var limit_after_s := 0.0
 var steady_x := 0.0
 var steady_k := 0.0
 var leaves_w := {}
+var _lever_seen := ""
+var _lever_seen_left_s := 0.0
+var _was_at_lever := false
 
 func _init(of: WfExcursion, by: WfDeckEngineer, doc: Dictionary) -> void:
 	host = of
@@ -51,6 +57,7 @@ func resume() -> void:
 		beat = "air"
 
 func pause() -> void:
+	_lever_seen_left_s = 0.0
 	engineer.figure.release("r")
 	if beat == "outside":
 		beat = "chain"
@@ -123,9 +130,27 @@ func _throw(name: String, on: bool) -> void:
 	model.set_on(state, "A", {"air": "CO2", "cooling": "CHX"}[name], on)
 	clock_s = 0.0
 	_pose_lever(name, on)
+	_lever_seen = name
+	_lever_seen_left_s = LEVER_SEEN_FOR_S if at_lever() else 0.0
 
+## The ring from outside, or the lever close by while it moves.
 func remote_camera() -> Dictionary:
-	return places["outside_view"] if beat == "outside" else {}
+	if beat == "outside":
+		return places["outside_view"]
+	return _lever_view() if _lever_seen_left_s > 0.0 else {}
+
+func _lever_view() -> Dictionary:
+	var lever: Dictionary = levers[_lever_seen]
+	var stands: Basis = (lever["node"] as Node3D).transform.basis
+	return {"eye": WfLine.vehicle(lever["at"] + stands * LEVER_SEEN_FROM_M), "target": WfLine.vehicle(lever["at"]), "up": stands.y, "frame": host.ring_ids[0]}
+
+func _look_at_the_lever_on_arriving() -> void:
+	var there := at_lever()
+	if there and not _was_at_lever:
+		var at: Vector3 = levers[lever_wanted()]["at"]
+		var up := engineer.up_at(at)
+		host.draw_the_eye_to(at + up * (up.dot(host.actor.global_position - at) + LOOKS_ABOVE_THE_BODY_M))
+	_was_at_lever = there
 
 func card() -> Dictionary:
 	match beat:
@@ -184,6 +209,8 @@ func _heat_bars() -> Array:
 # The training copy runs -------------------------------------------------------------------------------------------------------------------
 
 func step(dt: float) -> void:
+	_look_at_the_lever_on_arriving()
+	_lever_seen_left_s = 0.0 if host.move != "WALK" else maxf(_lever_seen_left_s - dt, 0.0)
 	match beat:
 		"air_off":
 			_run(dt * AIR_RATE)
