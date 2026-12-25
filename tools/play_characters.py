@@ -6,7 +6,8 @@ character loop without the in-vehicle fit (build/human.py -> rig review -> human
 what the play package copies into generated/characters: the player (data/characters.toml [locomotion] player, its textures and
 characters.json), the systems engineer who works on ring A (crew_engineer_mobile.glb), the Y155 instructor suit and the drone
 (eva_instructor.glb, eva_drone.glb, its distance version eva_drone_far.glb, eva_characters.json) and the same person lying
-on the acceleration couch for the web pages (export/couch_crew.py, crew_couch.glb). Nothing here
+on the acceleration couch for the web pages (export/couch_crew.py, crew_couch.glb) and the suited workers of the Luna Yard visit
+(export/yard_worker.py, yard_worker.glb). Nothing here
 checks pressure coverage or the in-vehicle fit: that is `workflow.py eva` and `characters` with the fit, which this does not replace.
 """
 import json
@@ -22,6 +23,8 @@ import pipeline
 
 EVA_FILES = ('eva_instructor.glb', 'eva_drone.glb', 'eva_drone_far.glb', 'eva_characters.json')
 COUCH_FILE = 'crew_couch.glb'
+YARD_WORKER_FILE = 'yard_worker.glb'
+WEB_PAGE_FILES = (COUCH_FILE, YARD_WORKER_FILE)
 ENGINEER_FILE = 'crew_engineer_mobile.glb'
 
 
@@ -46,6 +49,7 @@ def run(root, out):
                        ('eva-drone', pipeline.blender(root / 'src/wayfarer/build/eva_drone.py')),
                        ('eva-system', pipeline.blender(root / 'src/wayfarer/build/eva_scene.py')),
                        ('couch-crew', pipeline.blender(root / 'src/wayfarer/export/couch_crew.py', '--out', eva / COUCH_FILE)),
+                       ('yard-worker', pipeline.blender(root / 'src/wayfarer/export/yard_worker.py', '--out', eva / YARD_WORKER_FILE)),
                        ('eva-export', pipeline.blender(root / 'src/wayfarer/export/eva_gltf.py', '--out', eva)),
                        ('eva-drone-far', pipeline.blender(root / 'src/wayfarer/export/eva_drone_far.py', '--out', eva))]:
         log = rd / f'{name}.log'
@@ -55,7 +59,7 @@ def run(root, out):
         seconds[name] = round(time.monotonic() - s, 1)
         if code:
             return dict(result='FAIL', step=name, log=str(log.relative_to(root)), tail=pipeline.failure_tail(log))
-    for name in (*EVA_FILES, COUCH_FILE):
+    for name in (*EVA_FILES, *WEB_PAGE_FILES):
         shutil.copy2(eva / name, out / name)
     files = {p.name: p.stat().st_size for p in sorted(out.iterdir())}
     return dict(result='PASS', run_dir=chars['run_dir'], player=player, out=str(out), files=files, mb=round(sum(files.values()) / 1e6, 1),

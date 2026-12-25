@@ -2321,7 +2321,8 @@ utility row.
   Luna Lift, by tug through Luna Harbor to Luna Yard, through yard inspection and installation (the shield step) to the proving ground
   and service, on the same exported geometry. The visit to Luna Yard on that page (#180, program #172) draws the lift, harbor and yard
   around the ship as SIMULATION staging in the browser only: the ship model holds no yard, freighter or position, and canon leaves them
-  OPEN. A set that has not passed the visit's scan is never installed. The piece followed closely is fixture 25, the one the spacewalk inspects:
+  OPEN. Its workers on the Moon, in the harbor and at the Yard wear the ship's own EVA suit (`web/engineering/yard-worker.js`); simple
+  figures stand in while that model loads or where it is missing. A set that has not passed the visit's scan is never installed. The piece followed closely is fixture 25, the one the spacewalk inspects:
   the page data carry the set's ship-wide numbers and places, and a piece of the loaded model takes a number only where it stands at that
   number's place (`web/engineering/fixture-identity.js`, #246). The visit's last stop leads to it in Ship 3D (`viewer/#fixture=25&yard=…`,
   `web/viewer/fixture.js`) with the visit's SIMULATION record; without a match no piece is named. `[trace]` in `lab/studies/assembly-sequence/sequence.toml`; the
