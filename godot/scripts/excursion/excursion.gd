@@ -465,6 +465,10 @@ func _ready() -> void:
 		var passage_check := WfAirlockCheck.new()
 		passage_check.name = "WfAirlockCheck"
 		get_tree().root.add_child.call_deferred(passage_check)
+	if "--check-sound" in OS.get_cmdline_user_args() and get_tree().root.get_node_or_null("WfSoundCheck") == null:
+		var sound_check := WfSoundCheck.new()
+		sound_check.name = "WfSoundCheck"
+		get_tree().root.add_child.call_deferred(sound_check)
 
 ## The model's own name of a drawn mesh of the package.
 func source_name(mesh: Node) -> String:

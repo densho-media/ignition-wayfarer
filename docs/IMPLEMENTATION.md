@@ -557,9 +557,9 @@ no longer has (a newer release) the way to the new version. The ship pack's file
 **Start, idle and memory (#339).** The page downloads the start files itself. One that breaks part way, or brings nothing for 30 s, is asked for
 again five times over 30 s and at once when the device is back online; then a message offers Retry, which goes on with the files that are missing.
 The engine is compiled from its own download, because no browser keeps compiled code for the rewrapped answer Godot passes on. Held keys are let
-go when the page is hidden or loses focus. The engine starts with `--audio-driver Dummy` (`NO_SOUND_YET` in the shell), because the game has no
-sound and Godot's sound output keeps a hidden tab awake: **when the ship gets sound (#245), remove it and suspend the sound while the page is
-hidden.** `web_play.reuse_deleted_graphics_names` changes the exported engine JavaScript so that a deleted graphics object's number is used
+go when the page is hidden or loses focus. The engine starts with `--audio-driver Dummy`
+(`SOUND_COMES_FROM_THE_PAGE` in the shell), because Godot's sound output keeps a hidden tab awake; the ship's sound comes from the page, which
+suspends it while hidden (Sound, below). `web_play.reuse_deleted_graphics_names` changes the exported engine JavaScript so that a deleted graphics object's number is used
 again, without which the page's memory grows with every frame; it stops the build when Godot's text differs, and taking out its one call takes
 out the repair. Checks: `tests/test_play_shell.py`, `tests/test_play_engine_js.py`.
 
@@ -597,6 +597,22 @@ and `voyage_map.gd` the map. `warp()` is the chosen warp held down by `pace_limi
 shown or a near body sweeps the sky; the pacing sets only the tick's mission time, so the flight stays bit for bit the same. The saved state holds no list of
 pulling bodies: `_cut_step_for_command()` surveys them at the start of the step it cuts (part `reload`). Checks: `check_voyage.gd` (`--script`; `--only=<parts>` and `--share=i/n` split it for
 parallel runs; the `matrix` part, five start dates by seven destinations, runs on demand) and `check_voyage_helm.gd` (`scenes/helm.tscn -- --check-voyage-helm`).
+
+**Sound (#245).** The ship is silent, and nothing for sound is downloaded, until the visitor asks: *Start with sound* on a phone's first panel,
+the Sound button beside Controls, or Controls › Sound and captions (A). The switches are independent and kept on the device: all sound, volume,
+ship and machines, suit and radio, departure music, spoken guidance, sound captions (these also work with sound off). `WfSound`
+(`scripts/sound/wf_sound.gd`, autoload) holds them and, while one is on, watches the running perspective through one listener:
+`WfWalkSounds`, `WfSpacewalkSounds` or `WfHelmSounds`. The scenes themselves know nothing of sound. A listener names every sound with what carries it.
+Air brings a sound from its place, fainter and duller as the airlock's pressure falls, and nothing in vacuum; the structure that a hand, a boot or
+the seat touches brings only its low part, from no direction. So a drone that flies free is silent, and outside there is breath, suit fan, radio
+and contact. A change is an event only when it is seen to happen: a perspective that opens replays nothing. About sixteen times a second
+the names go to `web/play/sound.js`, which the shell loads once (`wayfarerLoadSound`, named by its content) and which computes every sound with Web
+Audio; there is no recording, sample or music file, and the departure music is written as chords in that file. A voice left out of a frame
+fades, so none can play twice or go on by itself; the page's one audio context is suspended while muted, paused or hidden. Loudness and pitch are chosen
+for recognition (PROTOTYPE, a depiction), not computed acoustics of the ship. Spoken guidance reads the text already on screen with an English
+voice stored on the device, never one from the network; without such a voice the switch says so. The native game has captions and no sound. Checks: `--check-sound` (what is
+named, `check_sound.gd`), `tests/test_sound_maker.py` (measured output, mute, pause, hidden, duplicates), `web_check` main-play (the whole
+path in the browser).
 
 **Solar System renderer (#197).** `scripts/celestial/` draws the #192 catalogue at true directions and sizes around an eye given in float64
 (the helm and the spacewalk use it on the voyage). `celestial_states.gd` turns the catalogue into places, axes and sunlight relative to the eye;
