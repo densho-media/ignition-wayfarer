@@ -7,12 +7,15 @@
 // dashed and named so. CONCEPTUAL display: dot speed and spacing are display values, not line velocities, nothing here is a fluid
 // simulation. Loaded on first use only. Cost: one instanced draw call for every dot, one for the open-end markers, one dashed line per
 // conceptual leg; one fetch of about 70 kB; no change to the imported meshes.
-const fmt = (v, d = 2) => v === null || v === undefined ? '–' : Number(v).toLocaleString('en', { maximumFractionDigits: d, minimumFractionDigits: d });
-const SPECIES_LABEL = { deuterium: 'Deuterium (fusion fuel)', 'helium-3': 'Helium-3 (fusion fuel, D–³He baseline)', target: 'Filled targets (D–³He)',
-                        hydrogen: 'Hydrogen (reaction mass)', helium: 'Helium (purge)' };
-const GROUP_LABEL = { farm: 'Farm', transfer: 'Transfer trunks', aft: 'Aft feed train', cluster: 'Cluster bay, frame and lines', engine: 'Engines' };
+import { FUEL_STATE_OF, FUEL_WORDS, VIEW_WORDS, openEndWords } from './engine-words.js';
+import { partName } from './part-names.js';
 
-export function createFuel({ THREE, scene, byId, records, panel, update, changed, frameIds, pick, drive }) {
+const fmt = (v, d = 2) => v === null || v === undefined ? '–' : Number(v).toLocaleString('en', { maximumFractionDigits: d, minimumFractionDigits: d });
+const SPECIES_LABEL = { deuterium: 'Deuterium (fusion fuel)', 'helium-3': 'Helium-3 (fusion fuel)', target: 'Fuel pellets (deuterium and helium-3)',
+                        hydrogen: 'Hydrogen (reaction mass)', helium: 'Helium (purge)' };
+const GROUP_LABEL = { farm: 'Tanks', transfer: 'Transfer trunks', aft: 'Feed lines to the engines', cluster: 'Engine bay, frame and lines', engine: 'Engines' };
+
+export function createFuel({ THREE, scene, byId, records, panel, update, changed, frameIds, pick, drive, engines }) {
   let data = null, dots = null, ends = null, state = 'STANDBY', h2 = null, view = 'ship';
   const lines = [];                     // { name, path, species, group, modeled, seg: [[a, b, len, at]], length, n, offset }
   const dashed = [];
@@ -54,6 +57,7 @@ export function createFuel({ THREE, scene, byId, records, panel, update, changed
       oe.forEach((e, i) => { tmp.position.set(...e.at); tmp.scale.setScalar(1); tmp.updateMatrix(); ends.setMatrixAt(i, tmp.matrix); });
       ends.visible = false; scene.add(ends);
     }
+    takeEngineState(engines());
     render();
     return true;
   }
@@ -129,14 +133,25 @@ export function createFuel({ THREE, scene, byId, records, panel, update, changed
     return moving;
   }
 
+  // The engines and this panel share one state: whichever changes, the other follows.
+  const driveOf = id => data.states.find(x => x.id === id)?.drive;
+  let lead = null;
+  function takeEngineState(leading) {
+    lead = leading;
+    if (driveOf(state) !== leading.name) { state = FUEL_STATE_OF[leading.name]; h2 = null; }
+  }
   function linkDrive() {
-    const v = V(), st = data.states.find(x => x.id === state);
-    if (v?.drive && drive && st?.drive) drive(st.drive);
+    if (driveOf(state) !== engines().name) drive(driveOf(state));
+  }
+  function follow(leading) {
+    if (!data) return;
+    takeEngineState(leading);
+    render();
   }
   function setState(name, factor = null) {
     if (!data?.states.some(s => s.id === name)) return;
     state = name; h2 = name === 'THROTTLE' ? (factor ?? h2 ?? data.states.find(s => s.id === name).flow.h2) : null;
-    linkDrive(); render(); changed();
+    drive(driveOf(state)); render(); changed();
   }
   function setView(id) {
     view = data.views.some(v => v.id === id) ? id : 'ship';
@@ -145,7 +160,7 @@ export function createFuel({ THREE, scene, byId, records, panel, update, changed
     for (const d of dashed) d.line.visible = on && inView(d.species, d.group);
     if (ends) ends.visible = on;
     update(s => { s.focus = on ? { kind: 'set', id: 'Fuel & Propellant System', ids: idsOf(names()) } : (s.focus?.kind === 'set' ? null : s.focus); })
-      .then(() => { if (on) frameIds(idsOf(names())); linkDrive(); render(); changed(); });
+      .then(() => { if (on) frameIds(idsOf(names())); render(); changed(); });
   }
   // V0 compatibility: isolate(true) is the aft-train view framed as before
   function isolate(on) { setView(on ? 'whole' : 'ship'); if (on) setTimeout(() => frameIds(aft()), 0); }
@@ -163,14 +178,14 @@ export function createFuel({ THREE, scene, byId, records, panel, update, changed
     const row = (label, el) => { const d = document.createElement('div'); d.className = 'row'; const s = document.createElement('span'); s.textContent = label; d.append(s, el); body.append(d); return d; };
     const views = document.createElement('div'); views.className = 'row buttons fuel-states'; views.setAttribute('role', 'group'); views.setAttribute('aria-label', 'View');
     for (const v of [{ id: 'ship', label: 'Ship', text: 'The ship as built, with the flows on the aft feed train and the engines' }, ...data.views]) {
-      const b = document.createElement('button'); b.textContent = v.label; b.dataset.fuelView = v.id; b.title = v.text;
+      const b = document.createElement('button'); b.textContent = VIEW_WORDS[v.id] || v.label; b.dataset.fuelView = v.id;
       b.setAttribute('aria-pressed', String(v.id === view)); b.addEventListener('click', () => setView(v.id)); views.append(b);
     }
     row('View', views);
     const states = document.createElement('div'); states.className = 'row buttons fuel-states'; states.setAttribute('role', 'group');
     states.setAttribute('aria-label', 'Operating state');
     for (const s of data.states) {
-      const b = document.createElement('button'); b.textContent = s.label; b.dataset.fuel = s.id; b.title = s.text;
+      const b = document.createElement('button'); b.textContent = FUEL_WORDS[s.id].name; b.dataset.fuel = s.id; b.title = FUEL_WORDS[s.id].text;
       b.setAttribute('aria-pressed', String(s.id === state)); b.addEventListener('click', () => setState(s.id));
       states.append(b);
     }
@@ -179,13 +194,13 @@ export function createFuel({ THREE, scene, byId, records, panel, update, changed
       const t = document.createElement('span'); t.className = 'chips';
       for (const r of data.throttle) {
         const b = document.createElement('button'); b.textContent = `×${r.flow.h2}`; b.dataset.h2 = r.flow.h2;
-        b.title = `Hydrogen at ${r.flow.h2} × the operating-point flow: ${fmt(r.thrust_MN)} MN at ${fmt(r.ve_km_s, 0)} km/s`;
+        b.title = `Hydrogen at ${r.flow.h2} × its full flow: ${fmt(r.thrust_MN)} MN at ${fmt(r.ve_km_s, 0)} km/s`;
         b.setAttribute('aria-pressed', String(r.flow.h2 === st.flow.h2)); b.addEventListener('click', () => setState('THROTTLE', r.flow.h2));
         t.append(b);
       }
       row('Hydrogen', t);
     }
-    const p = document.createElement('p'); p.className = 'note fuel-text'; p.textContent = (V()?.text ? V().text + ' ' : '') + st.text; body.append(p);
+    const p = document.createElement('p'); p.className = 'note fuel-text'; p.textContent = FUEL_WORDS[state].text + (lead.name !== 'OFF' && lead.count < lead.of ? ` ${lead.count} of ${lead.of} engines are in this state; the numbers are for all ${lead.of}.` : ''); body.append(p);
     const dl = document.createElement('dl'); dl.className = 'fuel-readout';
     const item = (k, v) => { const a = document.createElement('dt'); a.textContent = k; const b = document.createElement('dd'); b.textContent = v; dl.append(a, b); };
     item('Deuterium', `${fmt(st.deuterium_kg_s, 3)} kg/s`); item('Helium-3', `${fmt(st.he3_kg_s, 3)} kg/s`); item('Hydrogen', `${fmt(st.h2_kg_s, 3)} kg/s`);
@@ -194,22 +209,16 @@ export function createFuel({ THREE, scene, byId, records, panel, update, changed
     const e = data.energy;
     if (e && V()?.drive) {             // the combined view: where the fusion power goes (shares of it at the operating point)
       item('Fusion power', `${fmt(e.fusion_TW * (st.flow.fuel || 0), 0)} TW`);
-      item(`Photons (${e.regime.toLowerCase()})`, `${fmt(100 * e.shares.photon, 1)} %`); item('Neutrons', `${fmt(100 * e.shares.neutron, 1)} %`);
-      item('Charged debris', `${fmt(100 * e.shares.charged, 1)} % (current result)`);
-      if (!e.reconciliation) item('Canon jet share', `${fmt(100 * e.jet_canon, 0)} %`); else item('B01 jet share', `${fmt(100 * e.jet_canon, 0)} % (not claimed)`);
+      item('Light and X-rays', `${fmt(100 * e.shares.photon, 1)} %`); item('Neutrons', `${fmt(100 * e.shares.neutron, 1)} %`);
+      item('Charged debris', `${fmt(100 * e.shares.charged, 1)} %`);
+      item('Planned share in the jet', `${fmt(100 * e.jet_canon, 0)} %${e.closes ? '' : ' (not reached)'}`);
     }
     body.append(dl);
     if (e && V()?.drive) {
       const n = document.createElement('p'); n.className = 'note' + (e.closes ? '' : ' warn');
-      const r = e.reconciliation;
-      n.textContent = r
-        ? `${r.note} Engine point versus ship: one gap, ×${fmt(r.power_gap, 2)} in fusion power (yield × rate; ${fmt(r.closing_rate_kHz, 1)} kHz at today's yield would close it). `
-          + `The V1 ×${fmt(r.v1_quoted, 1)} fuel gap set reacted fuel against the pulse's exhaust mass (${fmt(r.pulse_exhaust_mg, 2)} mg, of which ${fmt(r.pulse_reacted_mg, 2)} mg reacts): like for like it is the same ×${fmt(r.power_gap, 2)}. `
-          + `OPEN with the engine workstream; hydrogen heating by the debris is SPECULATIVE.`
-        : `Energy ${e.closes ? 'closes' : 'does not close'} at the ${e.regime.toLowerCase()} burn: charged debris ${fmt(100 * e.shares.charged, 1)} % against the `
-        + `${fmt(100 * e.jet_canon, 0)} % jet share. The engines' own pulse point (${fmt(e.engine_pulse_mg, 2)} mg at ${fmt(e.engine_pulse_Hz, 0)} Hz, ${fmt(e.engine_kg_s * 1e3, 0)} g/s each) `
-        + `carries 1/${fmt(e.ratio, 1)} of the ship operating point (${fmt(e.ship_fuel_per_engine_kg_s * 1e3, 0)} g/s of fuel each): OPEN with the engine workstream. `
-        + `Hydrogen heating by the debris is SPECULATIVE.`;
+      const gap = e.reconciliation?.power_gap ?? e.ratio;
+      n.textContent = `Only the charged debris can be steered into a jet, and ${fmt(100 * e.shares.charged, 1)} % ${e.closes ? 'covers' : 'falls short of'} the planned ${fmt(100 * e.jet_canon, 0)} %. `
+        + `The engines as worked out so far give 1/${fmt(gap, 1)} of the fusion power this thrust needs. How to close that gap is still open.`;
       body.append(n);
     }
     const ul = document.createElement('ul'); ul.className = 'fuel-legend';
@@ -233,7 +242,7 @@ export function createFuel({ THREE, scene, byId, records, panel, update, changed
         if (!byGroup[g]) continue;
         const og = document.createElement('optgroup'); og.label = GROUP_LABEL[g];
         for (const n of byGroup[g].sort()) {
-          const o = document.createElement('option'); o.value = n; o.textContent = n + (data.objects[n]?.owner ? ` · ${data.objects[n].owner}` : ''); og.append(o);
+          const o = document.createElement('option'); o.value = n; o.textContent = partName(n) || n; og.append(o);
         }
         sel.append(og);
       }
@@ -242,17 +251,16 @@ export function createFuel({ THREE, scene, byId, records, panel, update, changed
       const oe = data.open_ends || [];
       if (oe.length) {
         const d = document.createElement('details'); const sm = document.createElement('summary');
-        sm.textContent = `${oe.length} flows end at unresolved interfaces (amber markers)`; d.append(sm);
+        sm.textContent = `${oe.length} flows end where the design is still open (amber markers)`; d.append(sm);
         const list = document.createElement('ul'); list.className = 'fuel-ends';
-        for (const x of oe) { const li = document.createElement('li'); li.textContent = `${x.name}: ${x.note}`; list.append(li); }
+        for (const words of new Set(oe.map(x => openEndWords(x.name)))) { const li = document.createElement('li'); li.textContent = words; list.append(li); }
         d.append(list); body.append(d);
       }
     }
     const n = document.createElement('p'); n.className = 'note';
-    n.textContent = `${data.status} display of FPS ${data.version} (${data.engineering_status}): flows are fractions of the B01 operating point `
-      + `(${fmt(data.numbers.thrust_MN)} MN, ${fmt(data.numbers.ve_km_s, 0)} km/s); dot speed is a display value, not a line velocity. `
-      + (dashed.length ? `Dots run only on modeled pipes; the dashed leg through the cluster bay is target fabrication, not modeled. ` : `Dots run only on modeled pipes; target fabrication in the bay core is a V1.1 blockout (its process SPECULATIVE). `)
-      + `The engine-side feeds and injection are candidates for the engine workstream.`;
+    n.textContent = `A fictional system. The flows are worked out for the planned full thrust of ${fmt(data.numbers.thrust_MN)} MN at ${fmt(data.numbers.ve_km_s, 0)} km/s. `
+      + 'The dots show which way a flow goes, not its real speed.'
+      + (dashed.length ? ' The dashed line through the engine bay marks where fuel pellets are made; that machinery is not drawn.' : '');
     body.append(n);
   }
 
@@ -264,10 +272,11 @@ export function createFuel({ THREE, scene, byId, records, panel, update, changed
     state = data.states.some(s => s.id === m[1]) ? m[1] : 'STANDBY';
     h2 = state === 'THROTTLE' && m[2] ? Number(m[2]) : null;
     const v = m[3] === 'iso' ? 'whole' : m[3];
+    linkDrive();
     if (v && v !== 'ship') setView(v); else render();
     return true;
   }
   const feeds = id => !!data && aft().has(id);
-  return { load, tick, feeds, setState, setView, isolate, show, hash, openFrom,
+  return { load, tick, feeds, follow, setState, setView, isolate, show, hash, openFrom,
            state: () => ({ state, h2, view, isolated: view !== 'ship', dots: dots?.count ?? 0, ends: ends?.count ?? 0, conceptual: dashed.length, data }) };
 }

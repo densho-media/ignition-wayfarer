@@ -18,7 +18,7 @@ export const STYLES = ['standard', 'subsystem', 'engine', 'hybrid'];
 export const STATES = ['SOLID', 'HOLOGRAM', 'GHOST', 'HIDDEN'];
 export const LOOKS = ['solid', 'subsystem', 'cyan'];
 export const CONTEXTS = ['ghost', 'hologram'];
-export const GHOST_DEFAULT = 0.06;          // starting point for review, not a canonical value (owner brief: 3-8 % visual prominence)
+export const GHOST_DEFAULT = 0.09;          // strong enough to show where a singled-out part sits (review note 65)
 export const GHOST_MAX = 0.2;
 
 export function initialState() {

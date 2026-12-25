@@ -192,6 +192,7 @@ def stage(engine, mode, up):
 
 HEAD = '''
 <link rel="stylesheet" href="../../engine.css">
+<link rel="stylesheet" href="../../view-bar.css">
 <script type="importmap">
 { "imports": { "three": "../../../viewer/vendor/three/three.module.min.js", "three/addons/": "../../../viewer/vendor/three/addons/" } }
 </script>

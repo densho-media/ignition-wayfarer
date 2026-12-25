@@ -16,8 +16,10 @@ import * as THREE from 'three';
 const PUSH = 0.03;              // the highlight surface sits 3 cm toward the camera (above the Draco render mesh, no z-fighting)
 const SELECTED = 0xd99ac9;      // First Ignition plasma pink (--selected)
 
+const EVIDENCE_WORDS = { ENGINEERING_PROTOTYPE: 'Our own design choice, not tested' };
+
 export function createInspector(ctx) {
-  const { scene, byId, records, labels, panel, toggle, fitBox, camera, controls, changed, focusNode, isHidden, isGhost, clearPick } = ctx;
+  const { scene, byId, records, labels, panel, toggle, fitBox, camera, controls, glide, changed, focusNode, isHidden, isGhost, clearPick } = ctx;
   let data = null, loading = null;
   const geos = new Map();       // part name -> BufferGeometry, shared by the four engines
   const roots = new Map();      // engine name -> Group at the engine placement (pick proxies, never drawn)
@@ -312,15 +314,15 @@ export function createInspector(ctx) {
       items[Math.max(0, Math.min(items.length - 1, i + (e.key === 'ArrowDown' ? 1 : -1)))].focus();
     });
     const actions = el('div', { className: 'chips actions' },
-      el('button', { textContent: 'Frame engine', data: { act: 'frame-engine' }, on: () => frameEngine() }),
-      el('button', { textContent: 'Back', title: 'The camera before framing, no isolation', data: { act: 'back' }, on: goBack }));
+      el('button', { textContent: 'Frame engine', data: { act: 'frame-engine' }, on: () => glide(frameEngine) }),
+      el('button', { textContent: 'Back', title: 'The camera before framing, no isolation', data: { act: 'back' }, on: () => glide(goBack) }));
     const E = data.engineering, count = id => data.parts.filter(p => p.eng[0] === id).length;
     engRow = el('div', { className: 'chips actions' },
-      el('button', { textContent: 'Engineering overlay', title: E.disclaimer, data: { act: 'eng-overlay' },
+      el('button', { textContent: 'Colour by strength check', title: E.disclaimer, data: { act: 'eng-overlay' },
                      on: () => setEngineeringMode(!sel.overlay) }));
     legend = el('div', { className: 'chips cats status-legend', role: 'group', 'aria-label': 'Sizing status (engineering overlay)' });
     for (const s of E.statuses) {
-      legend.append(el('button', { title: `${s.id}: ${count(s.id)} parts. Show only these.`, data: { status: s.id },
+      legend.append(el('button', { title: `Show only these ${count(s.id)} parts`, data: { status: s.id },
                                    on: () => setEngineeringMode(true, sel.status === s.id ? '' : s.id) },
                        el('i', { className: 'sw', 'aria-hidden': 'true', style: `background:${rgb(s.color)}` }), `${s.label} ${count(s.id)}`));
     }
@@ -330,16 +332,16 @@ export function createInspector(ctx) {
                                                                     data: { field: id }, on: () => setField(sel.field === id ? '' : id) }))) : null;
     const verdicts = M ? Object.entries(M.configs).map(([id, c]) => `${id} (${c.name}${id === M.active ? ', active' : ''}): `
       + (c.passed ? 'meets every hard requirement.' : `fails ${c.failed.join('; ')}.`)).join(' ') : '';
-    panel.querySelector('.inspect-body').append(
+    panel.querySelector('.inspect-body').append(...[
       el('div', { className: 'row' }, el('span', { textContent: 'Engine' }), engineRow), actions, details,
       M ? el('div', { className: 'row' }, el('span', { textContent: 'Magnet' })) : null, fieldRow,
       M ? el('p', { className: 'note field-note' }, `${M.disclaimer} ${verdicts} `,
              el('a', { href: '../engineering/vertex/#magnet', textContent: 'Magnetic design' })) : null,
       el('div', { className: 'row' }, el('span', { textContent: 'Structure' })), engRow, legend,
-      el('p', { className: 'note eng-note', textContent: `${E.disclaimer} Design case ${E.design_case}; utilisation 1 is the allowable.` }),
+      el('p', { className: 'note eng-note', textContent: E.cases.length ? `${E.disclaimer} Design case ${E.design_case}; utilisation 1 is the allowable.` : E.disclaimer }),
       el('div', { className: 'row' }, el('span', { textContent: 'Group' })), catRow, search, countLine, list,
-      el('p', { className: 'note', textContent: `${data.picking} Swatches are functional review colours, never material colours; `
-        + `every group is named in text. ${data.parts.some(p => p.mass_kg == null) ? data.mass_basis + '.' : 'Masses are ENGINEERING_PROTOTYPE estimates.'}` }));
+      el('p', { className: 'note', textContent: `${data.picking} The colours mark the groups, not the real materials. `
+        + `${data.parts.some(p => p.mass_kg == null) ? data.mass_basis + '.' : 'Masses are estimates.'}` })].filter(Boolean));
     render();
   }
 
@@ -350,7 +352,7 @@ export function createInspector(ctx) {
     list.innerHTML = '';
     for (const p of shown) {
       const c = cats.get(p.category);
-      const b = el('button', { data: { part: p.name }, 'aria-pressed': String(p.name === sel.part), on: () => selectPart(sel.engine, p.name, { frame: true }) },
+      const b = el('button', { data: { part: p.name }, 'aria-pressed': String(p.name === sel.part), on: () => glide(() => selectPart(sel.engine, p.name, { frame: true })) },
                    el('i', { className: 'sw', 'aria-hidden': 'true', style: `background:${rgb(c.color)}` }), el('span', { textContent: p.label }),
                    el('span', { className: 'count', textContent: c.title.split(' ')[0] }));
       list.append(el('li', {}, b));
@@ -365,21 +367,22 @@ export function createInspector(ctx) {
       return;
     }
     const p = parts.get(sel.part), c = cats.get(p.category), mat = data.materials[p.material];
-    const iface = c.interfaces.map(n => data.interfaces[n] ? `${n} (${data.interfaces[n].kind})` : n);
+    const kinds = c.interfaces.map(n => data.interfaces[n]?.kind || n);
+    const iface = [...new Set(kinds)].map(kind => { const n = kinds.filter(k => k === kind).length; return n > 1 ? `${kind} (${n})` : kind; });
     const research = [...c.weakest_links.map(w => el('a', { href: `../engineering/weakest-links/#${w}`, textContent: w })),
                       ...c.breakthroughs.map(b => el('a', { href: `../engineering/breakthrough-lab/#${b}`, textContent: b }))];
     const related = el('span', { className: 'chips' });
     for (const n of p.related) {
       const target = parts.has(n) ? n : data.parts.find(x => x.stem === n)?.name;
       if (target) related.append(el('button', { textContent: parts.get(target).label + (parts.has(n) ? '' : ' …'), data: { related: target },
-                                                on: () => selectPart(sel.engine, target, { frame: true }) }));
+                                                on: () => glide(() => selectPart(sel.engine, target, { frame: true })) }));
     }
     const row = (k, ...v) => el('div', { className: 'kv' }, el('span', { className: 'k', textContent: k }), el('span', {}, ...v));
     const join = items => items.flatMap((x, i) => i ? [', ', x] : [x]);
     const E = data.engineering, [status, noteKey, uN, uC, grp] = p.eng, st = E.statuses.find(s => s.id === status), g = grp && E.groups[grp];
     const fmt = u => u === null || u === undefined ? '—' : u.toFixed(2);
     const eng = [
-      row('Sizing', el('i', { className: 'sw', 'aria-hidden': 'true', style: `background:${rgb(st.color)}` }), `${st.label} `, el('code', { textContent: status })),
+      row('Sizing', el('i', { className: 'sw', 'aria-hidden': 'true', style: `background:${rgb(st.color)}` }), st.label),
       g ? row('Member', `${g.title}: ${g.material}${g.radius_m ? `, outer radius ${g.radius_m} m` : ''}, governed by ${g.governs}`) : null,
       uN !== null ? row('Utilisation', `${fmt(uN)} ${E.design_case}${uC !== null ? ` · ${fmt(uC)} CONSERVATIVE` : ''} (1 = allowable)`) : null,
       row('Engineering', E.notes[noteKey], ' ', el('a', { href: '../engineering/vertex/#structure', textContent: 'Structure' }))].filter(Boolean);
@@ -391,7 +394,7 @@ export function createInspector(ctx) {
                      + `case ${u.toFixed(2)} (1 = allowable)${id === M.active ? ' · active' : ''}`));
       }
     }
-    details.append(
+    details.append(...[
       el('h3', { textContent: p.label }),
       el('p', { className: 'meta' }, el('code', { textContent: p.id }), ` · engine ${sel.engine}`,
          p.units > 1 ? ` · one of ${p.units} identical units` : ''),
@@ -400,17 +403,17 @@ export function createInspector(ctx) {
       row('Function', `${c.purpose} ${p.note}`),
       row('Material', el('i', { className: 'sw', 'aria-hidden': 'true', style: `background:${rgb(mat?.color || [0.5, 0.5, 0.5])}` }),
           mat?.name || p.material),
-      row('Evidence', el('b', { textContent: p.evidence })), ...eng,
+      row('Evidence', EVIDENCE_WORDS[p.evidence] || p.evidence), ...eng,
       row('Mass', p.mass_kg == null ? data.mass_basis
           : `≈ ${p.mass_kg >= 1000 ? (p.mass_kg / 1000).toFixed(1) + ' t' : Math.round(p.mass_kg) + ' kg'} (estimate: drawn volume × assumed density)`),
       row('Interfaces', iface.join(', ') || 'none'),
-      row('Research', ...(research.length ? join(research) : ['none declared'])),
+      research.length ? row('Research', ...join(research)) : null,
       related.childElementCount ? row('Related', related) : null,
       el('div', { className: 'chips actions' },
-        el('button', { textContent: 'Frame part', data: { act: 'frame-part' }, on: framePart }),
+        el('button', { textContent: 'Frame part', data: { act: 'frame-part' }, on: () => glide(framePart) }),
         el('button', { textContent: focused() ? 'Show all' : 'Isolate', 'aria-pressed': String(focused()),
                        title: 'Focus this part’s render object, the rest as a ghost', data: { act: 'isolate' }, on: isolate }),
-        el('button', { textContent: 'Clear', data: { act: 'clear-part' }, on: () => selectPart(sel.engine, null) })));
+        el('button', { textContent: 'Clear', data: { act: 'clear-part' }, on: () => selectPart(sel.engine, null) }))].filter(Boolean));
   }
 
   function render() {
@@ -453,7 +456,7 @@ export function createInspector(ctx) {
   }
 
   return {
-    load, pick, selectPart, frameEngine, framePart, goBack, isolate, hash, openFrom, render, setEngineeringMode, setField,
+    load, pick, selectPart, partBox, frameEngine, framePart, goBack, isolate, hash, openFrom, render, setEngineeringMode, setField,
     engineering: () => engOverlay,
     field: () => fieldOverlay,
     active: () => !!data && !panel.hidden,
