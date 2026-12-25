@@ -559,7 +559,9 @@ again five times over 30 s and at once when the device is back online; then a me
 The engine is compiled from its own download, because no browser keeps compiled code for the rewrapped answer Godot passes on. Held keys are let
 go when the page is hidden or loses focus. The engine starts with `--audio-driver Dummy` (`NO_SOUND_YET` in the shell), because the game has no
 sound and Godot's sound output keeps a hidden tab awake: **when the ship gets sound (#245), remove it and suspend the sound while the page is
-hidden.** Check: `tests/test_play_shell.py`.
+hidden.** `web_play.reuse_deleted_graphics_names` changes the exported engine JavaScript so that a deleted graphics object's number is used
+again, without which the page's memory grows with every frame; it stops the build when Godot's text differs, and taking out its one call takes
+out the repair. Checks: `tests/test_play_shell.py`, `tests/test_play_engine_js.py`.
 
 **Continuity (#203).** A scene writes its part into the session on `WfSession.keeping` (before the record is written and before a change of
 perspective): `walk` (`WfWalkPlace`), `habitat` (tour and engineer), `spacewalk`, `on_shift`, beside `inspection`, `worker` and `flight`. The page

@@ -75,6 +75,11 @@ SPLIT_PACKS = True                # #122: the Web package as a core pack and res
 PACK_NEEDS = {'interior': ['ship', 'interior'], 'exterior': ['ship', 'eva'], 'helm': ['ship']}
 PACK_INDEX = 'generated/packs.json'
 SHELL_PACKS = 'const WAYFARER_PACKS = {"files": {}, "needs": {}};'
+ENGINE_NEW_NAME = 'getNewId:table=>{var ret=GL.counter++;'
+ENGINE_REUSED_NAME = ('freeName:(table,id)=>{if(!table[id])return;table[id]=null;(table.freed||=[]).push(id)},'
+                      'getNewId:table=>{if(table.freed?.length)return table.freed.pop();var ret=GL.counter++;')
+# Programs and shaders are left out: OpenGL keeps their names while they are bound or attached, and the game makes few of them.
+ENGINE_REUSED_TABLES = ('buffers', 'vaos', 'textures', 'framebuffers', 'renderbuffers', 'queries', 'syncs')
 INTERIOR_CHARACTERS = ('newcomer',)
 EVA_CHARACTERS = ('eva_',)
 WEB_PRESET = '''[preset.{index}]
@@ -559,6 +564,7 @@ def build(root, run_dir, out, identity, native=False, native_check=True, charact
     export = work / 'web'
     export.mkdir()
     step('export-web', [godot, '--headless', '--path', str(project), '--export-release', 'Web', str(export / 'wayfarer.html')])
+    reuse_deleted_graphics_names(export / 'wayfarer.js')
     files = content_named(export, out, {name: work / 'packs' / file for name, file in packs.items()})
     for name in LICENSES:
         shutil.copy2(CACHE / name, out / f'GODOT_{name}')
@@ -590,6 +596,21 @@ def build(root, run_dir, out, identity, native=False, native_check=True, charact
 
 VARIANT = 'web_nothreads_release (single-threaded, no GDExtension, WebGL 2 / Compatibility)'
 REDUCED_FIDELITY = []
+
+
+def reuse_deleted_graphics_names(engine_js):
+    """Let the exported engine JavaScript give a deleted graphics object's number to the next one. Emscripten counts up for ever, so
+    its tables, and the page's memory, grow with every frame that makes and deletes objects (#291). Raises when the text it replaces
+    is not exactly the pinned Godot's."""
+    text = engine_js.read_text()
+    replacements = {ENGINE_NEW_NAME: ENGINE_REUSED_NAME,
+                    **{f'GL.{table}[id]=null': f'GL.freeName(GL.{table},id)' for table in ENGINE_REUSED_TABLES}}
+    for old, new in replacements.items():
+        if text.count(old) != 1:
+            raise ValueError(f'{engine_js.name}: {old!r} found {text.count(old)} times, expected once. Godot changed its generated JavaScript: '
+                             'review reuse_deleted_graphics_names, or remove its call to ship without the memory repair')
+        text = text.replace(old, new)
+    engine_js.write_text(text)
 
 
 def content_named(export, out, packs=None):
