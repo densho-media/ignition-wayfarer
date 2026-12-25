@@ -2,12 +2,14 @@ class_name WfHabitatMentor
 extends RefCounted
 ## The engineer in the walk (issue #200): comes to meet the visitor on ring A, offers two things to try (weight, then air and heat), leads
 ## the way when asked and is left standing without a word when the visitor wanders off. Nothing in the walk waits for the engineer; the
-## levers can also be worked alone, with the engineer on the headset. Every act is the walk's own Use and Ops. SIMULATION_ONLY.
+## levers can also be worked alone, with the engineer on the headset. Between lessons the engineer goes round the ring's
+## duties like the rest of the crew (WfRingCrew). Every act is the walk's own Use and Ops. SIMULATION_ONLY.
 
 const PLACES := "res://generated/wf_habitat_mentor.json"
 const RECORDS := "res://generated/characters/characters.json"
 const FIGURES := "res://generated/characters"
 const PACK := "engineer"
+const CREW_PACK := "crew"
 const TOPICS := ["weight", "life"]
 const COMES_FROM_M := 5.6                # round the ring, behind the corridor door
 const GREETS_WITHIN_M := 3.2
@@ -17,16 +19,20 @@ const VOICE_WITHIN_M := 6.0
 const GREETING_FACE_M := 1.35
 const LEVER_FOUND_M := 1.0
 const ALREADY_THERE_M := 1.0
+const WAITS_FOR_THE_VISITOR_S := 45.0
 
 var host: WfExcursion
 var kept: Dictionary = WfSession.habitat.get_or_add("engineer", {"done": {}, "met": false})
 var card := WfMentorCard.new()
-var engineer: WfDeckEngineer = null
+var engineer: WfDeckPerson = null
+var crew: WfRingCrew = null
 var places := {}
 var lessons := {}
 var topic := ""                          # the lesson being tried now
 var heading_for := ""                    # the topic the engineer leads the visitor to
 var talk := ""                           # "greeting", "menu" or "" (nothing offered)
+var _idle_s := 0.0
+var _going_back := false
 
 func _init(of: WfExcursion) -> void:
 	host = of
@@ -42,19 +48,27 @@ func _join() -> void:
 		return
 	if not ResourceLoader.exists(FIGURES.path_join(WfCrewFigure.VARIANTS["mobile"] % "engineer")):
 		return
-	var records: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(RECORDS))
-	var body := WfDeckEngineer.new()
-	if not body.setup(host, records["characters"], FIGURES):
+	var records: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(RECORDS))["characters"]
+	crew = WfRingCrew.new(host, records, FIGURES)
+	var body := crew.member("engineer").body
+	if not body.embody(WfRingCrew.LOOKS["engineer"], records, FIGURES):
 		return
 	engineer = body
 	lessons = {"weight": WfWeightLesson.new(host, engineer, places), "life": WfLifeLesson.new(host, engineer, places)}
+	if not kept["met"]:
+		_come_to_meet_the_visitor()
+	WfPacks.fetch_optional(CREW_PACK)
+
+func _come_to_meet_the_visitor() -> void:
+	crew.call_away("engineer")
+	engineer.leaves_by.clear()
 	var stand := _stand_of("weight")
 	var from := engineer.on_deck(stand["at"]) + Vector2(0.0, COMES_FROM_M)
 	engineer.stand_at(engineer.place_of(Vector2(engineer.lane_x, from.y)), -engineer.spinward_at(engineer.place_of(from)))
 	engineer.walk_to(stand["at"], stand["faces"], false)
 
 func _stand_of(which: String) -> Dictionary:
-	return WfDeckEngineer.stand_in(places, which)
+	return WfDeckPerson.stand_in(places, which)
 
 func lesson() -> RefCounted:
 	return lessons.get(topic)
@@ -70,19 +84,38 @@ func _next_topic() -> String:
 func step(dt: float) -> void:
 	if engineer == null:
 		return
-	engineer.step(dt)
+	if not crew.member("engineer").on_shift:
+		engineer.step(dt)
+	crew.step(dt)
+	_back_to_work_when_idle(dt)
 	if heading_for != "":
 		_lead()
 	elif topic != "":
 		_teach(dt)
 	elif talk == "":
-		if not kept["met"] and engineer.arrived() and _visitor_within(GREETS_WITHIN_M):
+		if not kept["met"] and not crew.member("engineer").on_shift and engineer.arrived() and _visitor_within(GREETS_WITHIN_M):
 			talk = "greeting"
 			if host.actor.linear_velocity.length() < WfExcursion.STANDING_M_S:
 				_look_at_the_engineer()
 	elif not _visitor_within(GREETS_WITHIN_M + 1.0):
 		talk = ""
 		kept["met"] = true
+
+## Nobody waits by the ladder for a visitor who has other plans: the engineer's round goes on, and Use beside them starts the talk again.
+func _back_to_work_when_idle(dt: float) -> void:
+	if topic != "" or heading_for != "" or talk != "" or crew.member("engineer").on_shift:
+		_idle_s = 0.0
+		return
+	_idle_s += dt
+	if _going_back:
+		crew.on_the_way_back("engineer")
+	elif engineer.arrived() and (kept["met"] or _idle_s > WAITS_FOR_THE_VISITOR_S):
+		_going_back = true
+		crew.send_back("engineer")
+
+func _call_the_engineer() -> void:
+	_going_back = false
+	crew.call_away("engineer")
 
 func _look_at_the_engineer() -> void:
 	host.draw_the_eye_to(engineer.here() + engineer.up_at(engineer.here()) * GREETING_FACE_M)
@@ -148,10 +181,12 @@ func offer() -> Dictionary:
 		return {"use": now.get("use", ""), "ops": now.get("ops", ""), "at": lesson().levers[name]["at"] if name != "" else at}
 	if talk != "":
 		return {"use": _words_now()["use"], "ops": _words_now()["ops"], "at": at}
-	var lever := _lever_at_hand()
+	var lever := _lever_at_hand() if not crew.talks() else ""
 	if lever != "":
 		return {"use": "Try the %s lever" % {"air": "CO₂", "cooling": "cooling"}[lever], "ops": "", "at": lessons["life"].levers[lever]["at"]}
-	return {"use": "Talk to the engineer" if engineer.arrived() and _visitor_within(TALKS_WITHIN_M) else "", "ops": "", "at": at}
+	if not crew.talks() and not crew.member("engineer").on_shift and engineer.arrived() and _visitor_within(TALKS_WITHIN_M):
+		return {"use": "Talk to the engineer", "ops": "", "at": at}
+	return crew.offer()
 
 func use_label() -> String:
 	return offer()["use"]
@@ -166,20 +201,47 @@ func has_the_word() -> bool:
 	return engineer != null and host.ending.showing == "" and (talk != "" or teaches_or_leads())
 
 func teaches_or_leads() -> bool:
-	return topic != "" or heading_for != ""
+	return topic != "" or heading_for != "" or crew != null and crew.talks()
+
+## Use belongs to the talk, also while it asks for nothing: no door or ladder answers it in the middle of a sentence. When a lesson sends the
+## visitor somewhere, the way there stays theirs.
+func keeps_use() -> bool:
+	if not has_the_word() or host.learning != null and host.learning.open >= 0 or crew.beat == "along" or heading_for != "":
+		return false
+	return use_label() != "" or topic == "" or not lesson().sends_the_visitor()
+
+## Everybody the crew's rounds move, the engineer included: hide these nodes to hide the people.
+func people() -> Array:
+	return crew.members.map(func(m): return m.body) if crew != null else []
 
 func use() -> void:
+	if use_label() == "":
+		return
 	if topic != "":
 		lesson().use()
 	elif talk == "greeting" or talk == "menu":
 		_go_to(_next_topic() if _next_topic() != "" else "weight")
+	elif crew.talks():
+		_talk_with_the_crew()
 	elif _lever_at_hand() != "":
 		_start_at_the_lever(_lever_at_hand())
+	elif crew.member("engineer").on_shift:
+		crew.use()
 	else:
+		_call_the_engineer()
 		talk = "menu" if kept["met"] else "greeting"
 
+func _talk_with_the_crew() -> void:
+	if crew.with.id != "engineer" or crew.beat != "why":
+		crew.use()
+		return
+	_call_the_engineer()
+	talk = "menu" if kept["met"] else "greeting"
+
 func ops() -> void:
-	if heading_for != "":
+	if crew.talks():
+		crew.ops()
+	elif heading_for != "":
 		heading_for = ""
 		engineer.walk_to(engineer.here(), engineer.heading, false)
 	elif topic != "":
@@ -191,6 +253,7 @@ func ops() -> void:
 		kept["met"] = true
 
 func _go_to(which: String) -> void:
+	_call_the_engineer()
 	talk = ""
 	var stand := _stand_of(which)
 	if engineer.apart_m(stand["at"]) < ALREADY_THERE_M:
@@ -201,6 +264,7 @@ func _go_to(which: String) -> void:
 	_look_at_the_engineer()
 
 func _start_at_the_lever(name: String) -> void:
+	_call_the_engineer()
 	var stand := _stand_of("life")
 	if engineer.apart_m(stand["at"]) > 1.0:
 		engineer.walk_to(stand["at"], stand["faces"], false)
@@ -230,6 +294,11 @@ func update_card(screen: Vector2) -> void:
 	if not has_the_word() or host.learning != null and host.learning.open >= 0 or host.ship_map != null and host.ship_map.visible:
 		card.visible = false
 		return
+	if crew.talks():
+		var said := crew.offer()
+		card.show_words(crew.with.role, said["words"], "" if WfInput.compact() else _keys(said), said["certainty"], [])
+		card.place(screen)
+		return
 	var now: Dictionary = lesson().card() if topic != "" else _words_now()
 	var near := _visitor_within(VOICE_WITHIN_M)
 	card.show_words("Engineer" if near else "Engineer, on the headset", now["words"], "" if WfInput.compact() else _keys(now), now.get("certainty", ""), now.get("bars", []))
@@ -243,10 +312,14 @@ func _keys(now: Dictionary) -> String:
 	return "   ".join(acts)
 
 func remote_camera() -> Dictionary:
+	if crew != null and crew.talks():
+		return card.beside_the_card(crew.remote_camera(), host._upright())
 	return card.beside_the_card(lesson().remote_camera(), host._upright()) if topic == "life" else {}
 
 ## The engineer on the way or the lever to go to, for the walk's pointer: {} when neither is wanted.
 func pointer() -> Dictionary:
+	if crew.talks():
+		return crew.pointer()
 	if heading_for != "":
 		var face := engineer.here() + engineer.up_at(engineer.here()) * GREETING_FACE_M
 		return {"p": face, "distance_m": engineer.apart_m(host.actor.global_position), "frame": host.frames[host.ring_ids[0]], "label": "Engineer"}
@@ -258,4 +331,4 @@ func pointer() -> Dictionary:
 
 func record() -> Dictionary:
 	return {"here": engineer != null, "topic": topic, "beat": lesson().beat if topic != "" else talk, "leads_to": heading_for, "done": kept["done"].keys(),
-		"apart_m": snappedf(engineer.apart_m(host.actor.global_position), 0.01) if engineer != null else -1.0}
+		"crew": crew.record() if crew != null else [], "apart_m": snappedf(engineer.apart_m(host.actor.global_position), 0.01) if engineer != null else -1.0}

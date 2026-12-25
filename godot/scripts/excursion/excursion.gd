@@ -177,6 +177,7 @@ var tour_pointer: WfTourPointer = null
 var mentor: WfHabitatMentor = null
 var ending: WfEnding = null
 var mentor_check: WfMentorCheck = null
+var crew_routines_check: WfCrewRoutinesCheck = null
 var ship_map: WfShipMap = null       # the 3D ship map (Map): the way to any checkpoint
 var _map_holds_body := false
 var set_view: WfSetView = null
@@ -433,6 +434,9 @@ func _ready() -> void:
 	elif "--check-mentor" in OS.get_cmdline_user_args():
 		mentor_check = WfMentorCheck.new()
 		mentor_check.run(self)
+	elif "--check-crew-routines" in OS.get_cmdline_user_args():
+		crew_routines_check = WfCrewRoutinesCheck.new()
+		crew_routines_check.run(self)
 	elif "--check-lap" in OS.get_cmdline_user_args():
 		lap_check = WfLapCheck.new()
 		lap_check.run(self)
@@ -1992,7 +1996,7 @@ func _walk_target() -> String:
 	var mentor_acts := mentor != null and mentor.use_label() != ""
 	if mentor_acts and actor.global_position.distance_to(mentor.use_place()) < MENTOR_REACH_M:
 		cand["mentor"] = mentor.use_place()
-	if mentor_acts and mentor.has_the_word() and cand.has("mentor"):
+	if mentor != null and mentor.keeps_use() or mentor_acts and mentor.has_the_word() and cand.has("mentor"):
 		return "mentor"
 	for id in cand:
 		var to: Vector3 = (cand[id] as Vector3) - actor.global_position
@@ -3050,9 +3054,9 @@ func _step_text() -> String:
 	if ctl.busy():
 		return "Hold still on the rail until the rings are ready."
 	if move == "WALK":
-		if _training():
+		if _training() or mentor != null and (mentor.has_the_word() or _walk_target() == "mentor"):
 			return ""
-		if _at_a_shut_ladder() and not (mentor != null and mentor.has_the_word()):
+		if _at_a_shut_ladder():
 			return "The hatch above this ladder is shut. The way up is in %s." % WfDeckWay.ladder_room(self, WfFrames.ring_index(walk_zone))
 		if tour != null:
 			return tour.deck_step()
@@ -3171,7 +3175,7 @@ func use_label() -> String:
 	if ls_i >= 0 and (learning.open == ls_i or w == ""):
 		return "Use · %s" % (learning.next_label() if learning.open == ls_i else "learn")
 	if w == "mentor":
-		return "Use · " + mentor.use_label()
+		return "Use · " + mentor.use_label() if mentor.use_label() != "" else ""
 	if w == "ladder":
 		return "Use · climb ladder"
 	if w != "":
@@ -3258,7 +3262,7 @@ func _action_lines() -> Array:
 	elif ls_i >= 0 and (learning.open == ls_i or target == ""):
 		out.append("%s %s" % [key("exc.use"), learning.next_label() if learning.open == ls_i else "learning point: " + learning.title(ls_i)])
 	elif target == "mentor":
-		if not mentor.card.visible:
+		if use_now != "" and not mentor.card.visible:
 			out.append("%s %s" % [key("exc.use"), use_now])
 	elif target == "ladder":
 		out.append("%s climb the ladder" % key("exc.use"))
@@ -3281,7 +3285,7 @@ func _action_lines() -> Array:
 
 ## The learning station in reach while walking a ring, -1 none.
 func _learning_in_reach() -> int:
-	if learning == null or move != "WALK" or mentor != null and mentor.topic != "":
+	if learning == null or move != "WALK" or mentor != null and mentor.has_the_word() and learning.open < 0:
 		return -1
 	return learning.in_reach(actor.global_position, walk_zone)
 

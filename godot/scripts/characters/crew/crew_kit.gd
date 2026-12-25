@@ -8,6 +8,7 @@ const TRIM := Color(0.80, 0.80, 0.77)
 const ACCENT := Color(0.92, 0.36, 0.06)
 const POUCH_PLACE := Transform3D(Basis(Vector3(0.766, 0.0, -0.643), Vector3.UP, Vector3(0.643, 0.0, 0.766)), Vector3(0.050, 0.0, -0.028))   # behind the hip, clear of the arms
 const HEADSET_BOOM := Vector3(0.088, -0.048, -0.012)          # from the ear cup to the corner of the mouth
+const DRESS := preload("res://shaders/crew_dress.gdshader")
 const SCREEN := Color(0.10, 0.32, 0.42)
 
 static func wear(figure: WfCrewFigure, part: String) -> void:
@@ -34,6 +35,28 @@ static func wear(figure: WfCrewFigure, part: String) -> void:
 			_rod(ear, 0.018, 0.008, Vector3(0.0, 0.0, 0.012), ACCENT, Vector3.BACK)
 			_rod(ear, 0.003, HEADSET_BOOM.length(), Vector3(0.0, -0.012, 0.004) + HEADSET_BOOM * 0.5, DARK, HEADSET_BOOM.normalized())
 			_box(ear, Vector3(0.018, 0.011, 0.011), Vector3(0.0, -0.012, 0.004) + HEADSET_BOOM, TRIM)
+
+## The outfit's blue cloth in another colour, for a role that shares a model with somebody else.
+static func recolour(figure: WfCrewFigure, colour: Color) -> void:
+	for mesh: MeshInstance3D in figure.skeleton.find_children("*", "MeshInstance3D", true, false):
+		var worn := mesh.get_active_material(0) as BaseMaterial3D if mesh.mesh is ArrayMesh else null
+		if worn == null or worn.albedo_texture == null:
+			continue
+		var dress := ShaderMaterial.new()
+		dress.shader = DRESS
+		dress.set_shader_parameter("outfit", worn.albedo_texture)
+		dress.set_shader_parameter("surface", worn.roughness_texture)
+		dress.set_shader_parameter("role_colour", colour)
+		dress.set_shader_parameter("gone_m", WfSeeThrough.FIGURE_GONE_M)
+		dress.set_shader_parameter("whole_m", WfSeeThrough.FIGURE_WHOLE_M)
+		mesh.set_surface_override_material(0, dress)
+
+## A wrench on a fastener at the origin: the handle along +Y, the panel behind it at +Z.
+static func wrench(length_m: float, proud_m: float, colour: Color) -> Node3D:
+	var tool := Node3D.new()
+	_rod(tool, 0.012, length_m + 0.09, Vector3(0.0, length_m * 0.5 + 0.045, -proud_m), colour)
+	_rod(tool, 0.016, proud_m, Vector3(0.0, 0.0, -proud_m * 0.5), colour, Vector3.BACK)
+	return tool
 
 static func _box(at: Node3D, size: Vector3, offset: Vector3, colour: Color, glow := 0.0) -> void:
 	var mesh := BoxMesh.new()

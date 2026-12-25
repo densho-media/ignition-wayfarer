@@ -9,6 +9,8 @@ extends Control
 ## state at hygiene A; each pair as a lettered icon in its compartment (hollow and with an arrow while walking to its destination); the
 ## compartment IDs where they fit.
 
+const CREW_INSIDE_PX := 19.0
+const CREW_LEAST_RADIUS_SHARE := 0.68
 const PHONE_SIDE_PX := 112.0
 const NAMES_FIT_FROM_PX := 140.0
 
@@ -72,6 +74,7 @@ func _draw() -> void:
 		_learning_points(zone, c, ctr, R)
 	if host.tour != null:
 		_tour(zone, c, ctr, R)
+	_people(zone, c, ctr, R)
 	if host.move == "WALK":
 		var pa := host.actor.global_position - Vector3(c["centre_x_m"], 0, 0)
 		var ang := atan2(pa.y, -pa.z)
@@ -220,6 +223,20 @@ func _learning_points(zone: String, c: Dictionary, ctr: Vector2, R: float) -> vo
 		var p := host.learning.centre(i) - Vector3(c["centre_x_m"], 0, 0)
 		var a := atan2(p.y, -p.z)
 		draw_circle(ctr + Vector2(-cos(a), -sin(a)) * (R + 9.0), 3.0, WfLearning.POINT_COLOR if not host.learning.done.has(rec["id"]) else WfHabitatTour.COLOR_DONE)
+
+## The ring's crew, each in the colour of their outfit; whoever the visitor talks to or walks with is circled.
+func _people(zone: String, c: Dictionary, ctr: Vector2, R: float) -> void:
+	if host.mentor == null or host.mentor.crew == null:
+		return
+	for m in host.mentor.crew.members:
+		if m.body.zone() != zone:
+			continue
+		var p: Vector3 = m.body.here() - Vector3(c["centre_x_m"], 0, 0)
+		var a := atan2(p.y, -p.z)
+		var at := ctr + Vector2(-cos(a), -sin(a)) * maxf(R - CREW_INSIDE_PX, R * CREW_LEAST_RADIUS_SHARE)
+		draw_circle(at, 4.0, WfRingCrew.map_colour(m.id))
+		if m == host.mentor.crew.with:
+			draw_arc(at, 6.5, 0.0, TAU, 16, Color.WHITE, 1.5)
 
 func _tour(zone: String, c: Dictionary, ctr: Vector2, R: float) -> void:
 	var t: WfHabitatTour = host.tour

@@ -217,7 +217,7 @@ bones; `stage` stays S004A) and `locomotion` (`data/characters.toml [locomotion]
 
 Two unnamed roles for scenes in which people work: a trainee and a systems engineer. `WfCrewFigure` (`godot/scripts/characters/crew/`) builds
 both at run time from the crew models above; it adds no model, clip or bone of its own. The
-engineer works on ring A in the walk ([LOCOMOTION.md](LOCOMOTION.md) "The engineer on ring A"); no scene uses the trainee yet. All depiction and motion is
+engineer works on ring A in the walk ([LOCOMOTION.md](LOCOMOTION.md) "The engineer on ring A"); the trainee's figure, in role colours, is the grower and the medic of the crew's rounds there. All depiction and motion is
 PROTOTYPE.
 
 | Role | Model | Told apart by |
@@ -258,7 +258,7 @@ interval. ESTIMATE: the forearm's turn (±90°), the neck's range, the shoulder'
 timing, gaze timing, sway and kit. The motion is authored, not recorded.
 
 **Mobile variant.** `WfCrewMobile` writes `crew_<role>_mobile.glb` in the check below: a quarter of the triangles (6,688 of 26,756), a 1,024 px
-texture, the same bones, correctives and clips without the stage poses, 1.7 MB instead of 6 MB. It behaves the same because the same code
+texture, the same bones and correctives and only the clips the crew at work need (idle, walk, sit, drift), 1.2 MB instead of 6 MB. It behaves the same because the same code
 measures its hands.
 
 **Check.** The character loop runs `check_crew.gd` when both models are in the run (alone, on an exported folder and an imported project:

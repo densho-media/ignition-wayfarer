@@ -15,7 +15,7 @@ const MARK_COLOR := Color(1.0, 0.72, 0.16)
 const TRAIL_COLOR := Color(0.45, 0.80, 1.0)
 
 var host: WfExcursion
-var engineer: WfDeckEngineer
+var engineer: WfDeckPerson
 var props := Node3D.new()
 var ball := MeshInstance3D.new()
 var plumb := Node3D.new()
@@ -40,7 +40,7 @@ var _steady_s := {"with": 0.0, "against": 0.0}
 var _radius_before := INF
 var _seen_from_outside := false
 
-func _init(of: WfExcursion, by: WfDeckEngineer, places: Dictionary) -> void:
+func _init(of: WfExcursion, by: WfDeckPerson, places: Dictionary) -> void:
 	host = of
 	engineer = by
 	var ring: Dictionary = host.dyn["rings"][0]
@@ -88,6 +88,9 @@ func _put_the_ball_away() -> void:
 	if _seen_from_outside:
 		_seen_from_outside = false
 		host.view_out = true
+
+func sends_the_visitor() -> bool:
+	return beat == "climb"
 
 func use() -> void:
 	match beat:
