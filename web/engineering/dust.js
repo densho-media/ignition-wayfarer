@@ -8,6 +8,7 @@
 // streak cloud, one particle cloud per effect, rendered on demand.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { createViewControls, paneUnder } from '../viewer/view-controls.js';
 
 const INLINE = window.DUST_INLINE || null;          // the self-contained preview passes its data here instead of fetching it
 const DATA = 'dust.json';                           // written by tools/story.py next to the page (engineering/dust/)
@@ -74,7 +75,7 @@ function largestStopped(v, c) {
 }
 
 // ---- shared rendering ---------------------------------------------------------------------------------------------------------------
-let renderer, camera, controls, scene, grainScene, tripScene;
+let renderer, camera, controls, view, scene, grainScene, tripScene;
 let u = 0, playing = !reduced, split = 'split', dirty = true, last = 0, frames = [], dpr = 1;
 const rng = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 
@@ -578,10 +579,10 @@ function setMode(m) {
 function placeCamera() {
   if (mode === 'grain') {
     camera.near = 0.02; camera.far = 2000; camera.fov = 38;
-    camera.position.set(4.6, 1.5, touch ? 6.4 : 5.2); controls.target.set(0.95, 0.05, -0.2); controls.minDistance = 2; controls.maxDistance = 30;
+    camera.position.set(4.6, 1.5, touch ? 6.4 : 5.2); controls.target.set(0.95, 0.05, -0.2); view.setNearest(2); controls.maxDistance = 30;
   } else {
     camera.near = 1; camera.far = 12000; camera.fov = 36;
-    camera.position.set(190, 135, touch ? 520 : 375); controls.target.set(0, -8, 0); controls.minDistance = 120; controls.maxDistance = 2500;
+    camera.position.set(190, 135, touch ? 520 : 375); controls.target.set(0, -8, 0); view.setNearest(120); controls.maxDistance = 2500;
   }
   camera.updateProjectionMatrix(); controls.update();
 }
@@ -598,6 +599,11 @@ async function load() {
     controls = new OrbitControls(camera, canvas); controls.enableDamping = true; controls.dampingFactor = 0.08;
     controls.addEventListener('change', () => { dirty = true; });
     grainScene = buildGrain(); tripScene = buildTrip();
+    const shieldBounds = new THREE.Box3().setFromObject(G.wall).expandByObject(G.bump), shipBounds = new THREE.Box3().setFromObject(TR.ship);
+    view = createViewControls({ THREE, camera, controls, canvas, bounds: () => mode === 'grain' ? shieldBounds : shipBounds, whole: placeCamera,
+      meshes: () => mode === 'grain' ? [G.wall, G.bump] : [TR.ship], paneAt: (x, y) => paneUnder(canvas, mode === 'grain' && split === 'split', x, y),
+      changed: () => { dirty = true; } });
+    document.querySelector('.itools').append(view.controlRow());
     placeCamera();
     new ResizeObserver(() => { dirty = true; }).observe(stage);
     gate.hidden = true; stage.classList.add('live'); hud.hidden = false;
