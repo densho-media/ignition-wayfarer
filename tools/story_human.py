@@ -302,6 +302,7 @@ anything measured: the longest human exposure is one day at 2 g.</p>
 is why a relaxed, seated person loses vision near 4 g but a person on their back keeps it past 10 g, and why every high burn is flown lying down.</p>
 <p><b>The stack only works as a stack.</b> Fit the Burnmods one at a time and the one-minute limit climbs, but the week-long limit hardly moves until the seventh is in:
 whichever system is still natural ends the burn.</p>
+<details class="fold"><summary><h3>The limits in tables</h3></summary><div class="fold-body">
 <div class="scroll" tabindex="0"><table><thead><tr><th>Fitted, in order</th><th>1 min lying, g</th><th>{T["sustained_days"]} d lying, g</th><th>1 h upright, g</th><th>{T["sustained_days"]} d upright, g</th>
 <th>First limit at 3 g lying</th></tr></thead><tbody>{ladder}</tbody></table></div>
 <p><b>Living at 3 g means lying down half the day.</b> Highest steady load lived through for {T["sustained_days"]} days, by hours spent upright each day:</p>
@@ -309,7 +310,7 @@ whichever system is still natural ends the burn.</p>
 <p class="meta">What these tables evaluate: whether any of the model's body systems reaches its endpoint. They do not evaluate sleep, the quality of work, nutrition or slow injury,
 so "lived through" is a necessary condition for living and working under load, not a demonstration of it. Envelope proposed for the ship's design: cruise up to 1.5 g for days,
 surges of 3 g for up to an hour, {T["emergency_g"]:.0f} g emergencies for one minute, all high loads on couches. In the model a Burn Stack crew on couches can still work at {g(sc["op_60s"])} g for a minute
-and {g(sc["op_1h"])} g for an hour; both numbers rest on the estimated endurance clocks described below.</p></section>
+and {g(sc["op_1h"])} g for an hour; both numbers rest on the estimated endurance clocks described below.</p></div></details></section>
 {living}
 <section id="ship"><h2>The ship against the same limits</h2>
 <p><b>Today the ship limits long before the crew does.</b> Today's Wayfarer leaves at {S["mass_kg"] / 1e6:,.1f} kt. Its drive pushes

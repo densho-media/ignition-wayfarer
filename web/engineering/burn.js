@@ -353,7 +353,7 @@ function drawScreen(S, R) {
   const SH = D.ship, mn = v => (v / 1e6).toFixed(v < 1e8 ? 1 : 0), need = SH.mass_kg * G0 * g, t = R ? (R.prop || 0) / 1e3 : 0;
   c.fillStyle = need > 2 * SH.jet_power_W / SH.ve * 1.02 ? '#FFB14A' : '#7F93AA'; c.font = '600 27px ui-monospace, monospace';
   c.fillText(`SHIP needs ${mn(need)} MN · has ${mn(2 * SH.jet_power_W / SH.ve)} MN · burned ${t < 100 ? t.toFixed(1) : Math.round(t).toLocaleString('en')} t`, 36, 408);
-  const tag = `TRAINING SIMULATION · research load · the ship would need ${mn(need)} MN and has ${mn(2 * SH.jet_power_W / SH.ve)} MN`, el = $('.b-tag');
+  const tag = `Training simulation · needs ${mn(need)} MN, the ship has ${mn(2 * SH.jet_power_W / SH.ve)}`, el = $('.b-tag');
   if (el && el.textContent !== tag) el.textContent = tag;                  // the same statement where it can be read at any size
   S.tex.needsUpdate = true;
 }

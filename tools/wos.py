@@ -31,43 +31,47 @@ import visitor_words  # noqa: E402
 # The simulations in the order every list shows them. `title` is the one name of a simulation: cards, sections, the guided tour, page
 # titles and headlines all read it from here (thumbnail names in web/thumbs/, tools/thumbs.py).
 SIMS = [
-    {'href': 'engineering/fusion-ignition/', 'thumb': 'sim-fusion-ignition', 'title': 'Fusion drive', 'icon': 'atom', 'flagship': True,
+    {'group': 'drive', 'href': 'engineering/fusion-ignition/', 'thumb': 'sim-fusion-ignition', 'title': 'Fusion drive', 'icon': 'atom', 'flagship': True,
      'line': 'Six chapters from one nuclear reaction to the running engine, and where the drive still fails.', 'meta': '2-D stages at once · 3D engine on request, about 1.2 MB'},
-    {'href': 'engineering/fusion/', 'thumb': 'sim-fusion', 'title': 'Energy budget', 'icon': 'power',
-     'line': 'Where the energy of a fusion burn goes: thrust, neutrons, X-rays or heat.', 'meta': 'Drawn live · no model download'},
-    {'href': 'engineering/fiji-drive/', 'thumb': 'sim-fiji', 'title': 'Fiji Drive', 'icon': 'propulsion',
+    {'group': 'drive', 'href': 'engineering/fiji-drive/', 'thumb': 'sim-fiji', 'title': 'Fiji Drive', 'icon': 'propulsion',
      'line': 'Open a Fiji engine, light the four-engine crown and trip one, and see what a harder push costs.', 'meta': 'Drawn live · no model download'},
-    {'href': 'engineering/ignition/', 'thumb': 'sim-ignition', 'title': 'What breaks at start-up', 'icon': 'alert',
+    {'group': 'drive', 'href': 'engineering/fusion/', 'thumb': 'sim-fusion', 'title': 'Energy budget', 'icon': 'power',
+     'line': 'Where the energy of a fusion burn goes: thrust, neutrons, X-rays or heat.', 'meta': 'Drawn live · no model download'},
+    {'group': 'drive', 'href': 'engineering/ignition/', 'thumb': 'sim-ignition', 'title': 'What breaks at start-up', 'icon': 'alert',
      'line': 'Switch the drive on and see what breaks first.', 'meta': 'Engine parts in 3D · about 0.4 MB'},
-    {'href': 'engineering/dust/', 'thumb': 'sim-dust', 'title': 'Dust impacts', 'icon': 'shield',
-     'line': 'One grain of dust at 0.016 c, and the shield that has to stop it.', 'meta': 'Drawn live · no model download'},
-    {'href': 'engineering/protection/', 'thumb': 'sim-protection', 'title': 'Dust protection', 'icon': 'shield',
-     'line': 'Step through a leg and see which face meets the dust, what protects it and what still gets through.', 'meta': 'Drawn live · candidate · about 0.1 MB of data'},
-    {'href': 'engineering/mission/', 'thumb': 'sim-mission', 'title': 'The 0.016 c leg', 'icon': 'mission',
-     'line': 'Speed up bow first, flip, brake engine first, and see what leads into the dust.', 'meta': 'Drawn live · candidate · about 0.3 MB of data'},
-    {'href': 'engineering/burn/', 'thumb': 'sim-burn', 'title': 'The Burn', 'icon': 'body',
-     'line': 'Take a hard burn on a Wayfarer couch, look inside your chest, and fly it again with the first Burnmod.', 'meta': 'First person · 3D · sound optional'},
-    {'href': 'engineering/human-g/', 'thumb': 'sim-human-g', 'title': 'Human limits', 'icon': 'body',
-     'line': 'How much acceleration a body can take, and what the seven Burnmods change.', 'meta': 'Drawn live · no model download'},
-    {'href': 'engineering/flight/', 'thumb': 'sim-flight', 'title': 'High-g flight', 'icon': 'flight',
-     'line': 'Fly the ship out of a debris cloud from the couch, and find out whether your body can still decide.', 'meta': 'First person · 3D · sound optional'},
-    {'href': 'engineering/fortress/', 'thumb': 'sim-fortress', 'title': 'Three ships', 'icon': 'ship',
-     'line': 'Push the released ship, the Fortress variant and the 3 g requirement, and see what gives way first.', 'meta': 'Drawn in 3D from the study numbers'},
-    {'href': 'engineering/first-ignition/', 'thumb': 'sim-first-ignition', 'title': 'First Ignition', 'icon': 'flame',
+    {'group': 'drive', 'href': 'engineering/first-ignition/', 'thumb': 'sim-first-ignition', 'title': 'First Ignition', 'icon': 'flame',
      'line': 'Light the drive from a couch, and try to stop it when it will not shut down.', 'meta': 'First person · 3D · candidate scenario'},
-    {'href': 'engineering/build/', 'thumb': 'sim-build', 'title': 'Build sequence', 'icon': 'build',
-     'line': 'How the ship would be assembled in orbit, step by step.', 'meta': 'Ship model in 3D'},
-    {'href': 'engineering/compare/', 'thumb': 'sim-compare', 'title': 'Compare', 'icon': 'compare',
+    {'group': 'crew', 'href': 'engineering/human-g/', 'thumb': 'sim-human-g', 'title': 'Human limits', 'icon': 'body',
+     'line': 'How much acceleration a body can take, and what the seven Burnmods change.', 'meta': 'Drawn live · no model download'},
+    {'group': 'crew', 'href': 'engineering/burn/', 'thumb': 'sim-burn', 'title': 'The Burn', 'icon': 'body',
+     'line': 'Take a hard burn on a Wayfarer couch, look inside your chest, and fly it again with the first Burnmod.', 'meta': 'First person · 3D · sound optional'},
+    {'group': 'crew', 'href': 'engineering/flight/', 'thumb': 'sim-flight', 'title': 'High-g flight', 'icon': 'flight',
+     'line': 'Fly the ship out of a debris cloud from the couch, and find out whether your body can still decide.', 'meta': 'First person · 3D · sound optional'},
+    {'group': 'crew', 'href': 'engineering/fortress/', 'thumb': 'sim-fortress', 'title': 'Three ships', 'icon': 'ship',
+     'line': 'Push the released ship, the Fortress variant and the 3 g requirement, and see what gives way first.', 'meta': 'Drawn in 3D from the study numbers'},
+    {'group': 'dust', 'href': 'engineering/dust/', 'thumb': 'sim-dust', 'title': 'Dust impacts', 'icon': 'shield',
+     'line': 'One grain of dust at 0.016 c, and the shield that has to stop it.', 'meta': 'Drawn live · no model download'},
+    {'group': 'dust', 'href': 'engineering/protection/', 'thumb': 'sim-protection', 'title': 'Dust protection', 'icon': 'shield',
+     'line': 'Step through a leg and see which face meets the dust, what protects it and what still gets through.', 'meta': 'Drawn live · candidate · about 0.1 MB of data'},
+    {'group': 'dust', 'href': 'engineering/mission/', 'thumb': 'sim-mission', 'title': 'The 0.016 c leg', 'icon': 'mission',
+     'line': 'Speed up bow first, flip, brake engine first, and see what leads into the dust.', 'meta': 'Drawn live · candidate · about 0.3 MB of data'},
+    {'group': 'design', 'href': 'engineering/build/', 'thumb': 'luna-yard', 'title': 'Visit Luna Yard', 'icon': 'build',
+     'line': 'Ride the Moon lift, cross the harbour and put the ship together, step by step.', 'meta': 'Ship model in 3D'},
+    {'group': 'design', 'href': 'engineering/compare/', 'thumb': 'sim-compare', 'title': 'Compare', 'icon': 'compare',
      'line': 'What the design has, next to what each problem needs.', 'meta': 'Ship model in 3D'},
-    {'href': 'engineering/breakthrough-lab/', 'thumb': 'sim-lab', 'title': 'Breakthrough Lab', 'icon': 'lab',
+    {'group': 'design', 'href': 'engineering/breakthrough-lab/', 'thumb': 'sim-lab', 'title': 'Breakthrough Lab', 'icon': 'lab',
      'line': 'Switch on assumed breakthroughs and see whether the design closes.', 'meta': 'Illustrative scenarios'},
 ]
+SIM_GROUPS = [{'id': 'drive', 'label': 'The drive'}, {'id': 'crew', 'label': 'Crew and acceleration'},
+              {'id': 'dust', 'label': 'Dust and shields'}, {'id': 'design', 'label': 'Building the ship'}]
+SIM_BY_TITLE = {sim['title']: sim for sim in SIMS}
 SIM_NAME = {sim['href'].split('/')[1]: sim['title'] for sim in SIMS}
 SCIENCE_AREAS = [
     {'id': 'sims', 'label': 'Simulations', 'icon': 'sim', 'key': 'm', 'href': 'simulations/', 'station': 'Simulation Workstation',
      'paths': ['simulations/'] + [sim['href'] for sim in SIMS] + ['labels/'],
+     'groups': SIM_GROUPS,
      'sub': [{'label': 'All simulations', 'href': 'simulations/', 'paths': ['simulations/']}]
-            + [{'label': sim['title'], 'href': sim['href'], 'paths': [sim['href']]} for sim in SIMS]},
+            + [{'label': sim['title'], 'href': sim['href'], 'paths': [sim['href']], 'group': sim['group']} for sim in SIMS]},
     {'id': 'engineering', 'label': 'Engineering', 'icon': 'records', 'key': 'n', 'alias': 'r', 'href': 'engineering/',
      'station': 'Engineering Workstation', 'paths': ['engineering/'],
      'sub': [{'label': 'Summary', 'href': 'engineering/', 'paths': ['engineering/index.html']},
@@ -140,7 +144,7 @@ ICONS = {
     'sections': '<path d="M8 6.5h12M8 12h12M8 17.5h12"/><circle cx="4.5" cy="6.5" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="17.5" r="1"/>',
     'expand': '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
 }
-MARK = re.compile(r'<!--wos:(bar|state|advisories|facts|sims-count|sims|sim|thumb|value|labels|news|key|sets|stops)(?: ([a-z0-9_ -]+))?-->')
+MARK = re.compile(r'<!--wos:(bar|state|advisories|facts|sims-count|sims|sim|thumb|value|labels|news|key|sets|stops|journey)(?: ([a-z0-9_ -]+))?-->')
 CLASS_NAMES = {'SPEC': 'Specification', 'NOM': 'Nominal operating condition', 'SIM': 'Simulation state', 'SCENARIO': 'Scenario state',
                'EXAMPLE': 'Illustrative value'}
 CLASS_WORDS = {'SPEC': 'specification', 'NOM': 'operating value', 'SIM': 'simulation', 'SCENARIO': 'scenario', 'EXAMPLE': 'example'}
@@ -211,7 +215,7 @@ def place(rel, page_title=''):
         title, parent = area['label'], module
     else:
         title = sub['label'] if sub and _is_page(sub['href'], rel) else (page_title.split(' · ')[0].split(' — ')[0].strip() or area['label'])
-        parent = area if area is not module else module
+        parent = area if area['href'] != module['href'] else module
     return {'module': module, 'area': area, 'sub': sub, 'title': title, 'parent': parent}
 
 
@@ -365,9 +369,14 @@ THUMBS = {
                       'suit with a blue upper body, both hooded and gloved, standing in the habitation aisle'),
     'aboard-outside': ('MODEL', 'Outside on the hull: the instructor in the white Y155 EVA suit standing on a fuel tank in mag boots, the '
                        'companion drone hovering beside the shoulder'),
+    'engines': ('MODEL', 'The four fusion engines from behind, set round the Stern Shield, with the radiators running forward along the spine'),
+    'radiators': ('MODEL', 'The radiators along the spine: rows of dark panels on both sides of the white walkway with the name G.U. WAYFARER 001'),
+    'fly-ship': ('MODEL', 'The pilot\'s place in the helm room: the console, the wide window with the stars, the ship and the Moon at the sides'),
+    'film-sets': ('MODEL', 'The workshop and care bay as a film set: the treatment table with its patient lights, tool wall and instruments'),
+    'luna-yard': ('MODEL', 'Luna Yard on the Moon: a cargo pod at the foot of the lift, inside a ring of lattice towers under a black sky'),
     'exterior': ('MODEL', 'The two habitat rings from outside, with the tank farm in front of them and the bulkhead and radiators behind'),
-    'sim-fusion-ignition': ('SIM', 'The Fusion Ignition simulation: the Vertex engine cluster with its field lines and particle paths'),
-    'sim-fusion': ('SIM', 'The Fusion engine explainer: the energy budget of a D-3He burn, from fusion power to thrust and heat'),
+    'sim-fusion-ignition': ('SIM', 'The Fusion Ignition simulation: the four engines with their field lines and particle paths'),
+    'sim-fusion': ('SIM', 'The Energy budget simulation: fuel enters the burn, charged particles leave as exhaust, X-rays and neutrons strike the shield'),
     'sim-fiji': ('SCHEMATIC', 'The Fiji Drive: a schematic cutaway of one Fiji engine with its fusion region, lattice, shield and magnetic nozzle'),
     'sim-ignition': ('SIM', 'The Ignition simulation: the engine cluster at the moment of overload'),
     'sim-mission': ('SIM', 'The 0.016 c leg: Wayfarer braking engine first, the wide cyan plumes leading, turrets out and the stern Lance deployed'),
@@ -376,11 +385,11 @@ THUMBS = {
     'sim-burn': ('ILLUSTRATIVE', 'The Burn: a chest lying on a burn couch at 6 g in 3D, ribs, lungs with air and blood, heart and vessels'),
     'sim-fortress': ('SIM', 'Three ships: the Fortress-F braced core inside the released ship, coloured by load at 1.5 g'),
     'sim-first-ignition': ('SIM', 'First Ignition from couch 4: the drive display over the chest while the four lattices run away (candidate scenario)'),
-    'sim-flight': ('SIM', "The High-g flight couch view: the pilot's tactical display with the debris cloud and the ship's path"),
+    'sim-flight': ('SIM', "High-g flight from outside: the ship turning in front of the red debris cloud"),
     'sim-human-g': ('SIM', 'The Human limits chart: tolerable acceleration against duration for a natural human and the full Burn Stack'),
-    'sim-build': ('MODEL', 'The Build sequence: the ship partly assembled'),
+    'sim-build': ('MODEL', 'The ship partly assembled at Luna Yard'),
     'sim-compare': ('MODEL', 'The Compare view: the ship next to what one problem needs, at one scale'),
-    'sim-lab': ('ILLUSTRATIVE', 'The Breakthrough Lab: assumed breakthroughs switched on against the design gaps'),
+    'sim-lab': ('MODEL', 'The four engines from astern, the part of the ship that the breakthroughs would change most'),
     'engineering': ('MODEL', 'The whole ship with each subsystem in its own colour: structure, drive, thermal, habitat, forward and service'),
 }
 DISPLAY_UNIT = {'persons': '', 'yr': 'years'}
@@ -484,10 +493,11 @@ def value(st, key):
 
 def sims_cards(prefix):
     """The simulations as pictured cards (Simulations module home)."""
-    cards = ''.join(f'<li><a class="wos-card" href="{prefix}{x["href"]}">{thumb(prefix, x["thumb"])}<span class="wos-card-b">'
+    card = lambda x: (f'<li><a class="wos-card" href="{prefix}{x["href"]}">{thumb(prefix, x["thumb"])}<span class="wos-card-b">'
                     f'<strong>{icon(x["icon"])}{esc(x["title"])}</strong><span class="l">{esc(x["line"])}</span>'
-                    f'<span class="act">Open {icon("arrow")}</span><span class="meta">{esc(x["meta"])}</span></span></a></li>' for x in SIMS)
-    return f'<ul class="wos-cards">{cards}</ul>'
+                    f'<span class="act">Open {icon("arrow")}</span><span class="meta">{esc(x["meta"])}</span></span></a></li>')
+    return ''.join(f'<h3 id="{g["id"]}-simulations">{esc(g["label"])}</h3><ul class="wos-cards">'
+                   f'{"".join(card(x) for x in SIMS if x["group"] == g["id"])}</ul>' for g in SIM_GROUPS)
 
 
 # The journey (TODO FX-E1): one guided path through existing pages, from the fusion burn to first ignition. It is a guidance strip
@@ -521,14 +531,26 @@ def journey(prefix, rel):
             '<button type="button" class="secondary" data-wos-dismiss>Hide</button></aside>')
 
 
-def trainee_strip(prefix, rel):
-    """On a simulation: the trainee's route, or the way back to the place left aboard (web/play/trainee-route.js); hidden for anyone else."""
+def _simulation_slug(rel):
     slug = rel.removeprefix('engineering/').removesuffix('/index.html')
-    if slug not in SIM_NAME or slug == 'build':
+    return slug if slug in SIM_NAME and slug != 'build' else None
+
+
+def place_link(prefix, rel):
+    """The way back to the place left aboard, in the ship line of a simulation; web/play/trainee-route.js shows it to a visitor who left one."""
+    if not _simulation_slug(rel):
+        return ''
+    return f'<a class="wos-place" id="ship-place" href="{prefix}interior/" hidden>{icon("interior")}<span>Back aboard</span></a>'
+
+
+def trainee_strip(prefix, rel):
+    """On a simulation: the trainee's route (web/play/trainee-route.js); hidden for anyone else."""
+    slug = _simulation_slug(rel)
+    if not slug:
         return ''
     return ('<div id="trainee-route" hidden></div><div id="trainee-engineer" hidden></div><script type="module">'
             f"import {{ showRouteOnSimulation }} from '{prefix}play/trainee-route.js';"
-            "showRouteOnSimulation({ root: document.getElementById('trainee-route'), engineerRoot: document.getElementById('trainee-engineer'), "
+            "showRouteOnSimulation({ root: document.getElementById('trainee-route'), engineerRoot: document.getElementById('trainee-engineer'), placeLink: document.getElementById('ship-place'), "
             f"slug: '{slug}', siteRoot: '{prefix}' }});</script>")
 
 
@@ -536,6 +558,16 @@ def _tab(prefix, t, current, cls=''):
     cur = ' aria-current="page"' if current else ''
     ic = icon(t['icon']) if t.get('icon') else ''
     return f'<a href="{prefix}{t["href"]}"{cls}{cur}>{ic}<span>{esc(t["label"])}</span></a>'
+
+
+def sections_beside(area, current):
+    """The sections a wide row lists: an area sorted in groups lists the groups on its own page, and one group beside a page of that group."""
+    area = area or {}
+    if not area.get('groups'):
+        return area.get('sub', [])
+    group = (current or {}).get('group')
+    return ([t for t in area['sub'] if t.get('group') == group] if group
+            else [{'label': g['label'], 'href': f'{area["href"]}#{g["id"]}-simulations'} for g in area['groups']])
 
 
 def section_row(prefix, where, rel):
@@ -547,7 +579,7 @@ def section_row(prefix, where, rel):
     if module.get('areas'):
         tabs += [_tab(prefix, a, _is_page(a['href'], rel), ' class="area" data-on' if a is area else ' class="area"') for a in module['areas']]
         tabs.append('<span class="wos-sep" aria-hidden="true"></span>')
-    for t in (area or {}).get('sub', []):
+    for t in sections_beside(area, where['sub']):
         if not (module.get('areas') and _root(t['href']) == area['href'] and '#' not in t['href']):
             tabs.append(_tab(prefix, t, t is where['sub'] and not (module.get('areas') and _is_page(area['href'], rel))))
     more = lambda side: (f'<button type="button" class="wos-sub-more" data-side="{side}" hidden tabindex="-1" '
@@ -563,7 +595,10 @@ def sections_sheet(prefix, where, rel):
         return ''
     groups = []
     for a in areas(module):
-        links = ''.join(f'<li>{_tab(prefix, t, _is_page(t["href"], rel))}</li>' for t in a['sub'])
+        entry = lambda t: f'<li>{_tab(prefix, t, _is_page(t["href"], rel))}</li>'
+        links = ''.join(entry(t) for t in a['sub'] if not t.get('group'))
+        for g in a.get('groups', []):
+            links += f'<li class="wos-secg">{esc(g["label"])}</li>' + ''.join(entry(t) for t in a['sub'] if t.get('group') == g['id'])
         head = (f'<p class="wos-sheet-h"><a href="{prefix}{a["href"]}"{" aria-current=page" if _is_page(a["href"], rel) else ""}>{esc(a["label"])}</a></p>'
                 if module.get('areas') else '')
         groups.append(f'{head}<ul class="wos-secl">{links}</ul>')
@@ -586,7 +621,7 @@ def bar(prefix, rel, page_title='', app=False):
     for m in MODULES:
         cur = ' aria-current="page"' if module and m['id'] == module['id'] else ''
         nav.append(f'<a href="{prefix}{m["href"]}"{cur}>{icon(m["icon"])}<span>{esc(m["label"])}</span></a>')
-    shortcuts = [(m, m['label']) for m in MODULES if m.get('key')] + [(a, a['label']) for a in SCIENCE_AREAS]
+    shortcuts = [(m, m['label']) for m in MODULES if m.get('key')] + [(a, 'Science & engineering' if a['href'] == MODULES[-1]['href'] else a['label']) for a in SCIENCE_AREAS]
     keys = ' · '.join(_shortcut(prefix, m, label) for m, label in shortcuts)
     help_sheet = (f'<div class="wos-sheet wos-help" role="group" aria-label="Help">'
                   f'<p><b>G.U. WAYFARER 001</b> is a fictional spacecraft of the IGNITION universe, designed with real physics. Everything here is '
@@ -608,10 +643,10 @@ def bar(prefix, rel, page_title='', app=False):
             f'<a class="mark" href="{prefix}" title="G.U. WAYFARER 001 · Discover"><span class="wos-logo" aria-hidden="true"></span>'
             f'<span class="wos-vessel">G.U. WAYFARER 001</span></a>{title}'
             f'<nav class="wos-nav" aria-label="Destinations">{"".join(nav)}</nav>'
-            f'<span class="wos-scn" role="status" hidden></span>{sections_sheet(prefix, where, rel)}{immersive}'
+            f'<span class="wos-scn" role="status" hidden></span>{place_link(prefix, rel)}{sections_sheet(prefix, where, rel)}{immersive}'
             f'<details class="wos-util"><summary aria-label="Help" title="Help">{icon("help")}</summary>{help_sheet}</details>'
             f'</header>{exit_button}'
-            f'{section_row(prefix, where, rel)}{trainee_strip(prefix, rel)}{journey(prefix, rel)}')
+            f'{section_row(prefix, where, rel)}{trainee_strip(prefix, rel)}')
 
 
 def bake(site, st, skip=('play/',)):
@@ -634,7 +669,7 @@ def bake(site, st, skip=('play/',)):
         app = 'data-kind="app"' in text
         out = MARK.sub(lambda m: {'bar': lambda: bar(prefix, rel, page_title, app), 'state': lambda: state_table(st),
                                   'advisories': lambda: advisories_list(st, prefix), 'facts': lambda: facts(st, prefix),
-                                  'sims': lambda: sims_cards(prefix), 'sims-count': lambda: str(len(SIMS)), 'thumb': lambda: _thumb_mark(prefix, m.group(2)),
+                                  'sims': lambda: sims_cards(prefix), 'journey': lambda: journey(prefix, rel), 'sims-count': lambda: str(len(SIMS)), 'thumb': lambda: _thumb_mark(prefix, m.group(2)),
                                   'value': lambda: value(st, m.group(2).strip()), 'sim': lambda: SIM_NAME[m.group(2).strip()],
                                   'labels': site_frame.labels, 'news': lambda: site_frame.news_list(prefix), 'key': lambda: marks.key_line(prefix),
                                   'sets': set_cards.cards, 'stops': stop_cards.cards}[m.group(1)](), text)

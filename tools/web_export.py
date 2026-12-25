@@ -66,7 +66,7 @@ SITE_LIMIT = 900_000_000        # GitHub Pages: a published site may be at most 
 # viewer 7.35 MB, play 62.9 MB (engine 39.5 MB, pack 23.1 MB). A larger build fails here instead of silently slowing the site.
 START_BUDGET = 96_000            # index.html + site.css + wos.js raw (WOS shell, Overview cards and fact tiles, owner briefs 2026-11-21; 88.8 kB = 21.4 kB gzip)
 # The Overview's pictures (committed WebP thumbnails, tools/thumbs.py), counted apart from the code at the largest size each
-# srcset can pick (band 1920 + four 960 cards = 122 kB on 2026-11-21); lazy cards below the fold load only when scrolled to.
+# srcset can pick, one source of the hero's <picture> per device (153 kB with the doors' pictures on 2026-12-25); lazy cards below the fold load only when scrolled to.
 START_IMAGE_BUDGET = 160_000
 VIEWER_BUDGET = 12_000_000
 PLAY_BUDGET = 90_000_000
@@ -496,14 +496,19 @@ def release_record(root, site, build, play, revision, dirty, built, engineering=
     return release
 
 
+PICTURE = re.compile(r'<picture>.*?</picture>', re.S)
 THUMB_REF = re.compile(r'thumbs/([a-z0-9-]+?)-(\d+)\.webp')
 
 def start_images(site):
-    """The thumbnails the Overview can load: for each picture, the largest width its srcset offers."""
-    widest = {}
-    for name, width in THUMB_REF.findall((site / 'index.html').read_text()):
-        widest[name] = max(widest.get(name, 0), int(width))
-    return [f'thumbs/{n}-{w}.webp' for n, w in sorted(widest.items())]
+    """The most one device can load on the Overview: the largest width each srcset offers, and one source of each <picture>."""
+    def widest(html):
+        width_of = {}
+        for name, width in THUMB_REF.findall(html):
+            width_of[name] = max(width_of.get(name, 0), int(width))
+        return [f'thumbs/{n}-{w}.webp' for n, w in sorted(width_of.items())]
+    html = re.search(r'<body.*', (site / 'index.html').read_text(), re.S)[0]
+    alternatives = [max(widest(picture), key=lambda file: (site / file).stat().st_size) for picture in PICTURE.findall(html)]
+    return sorted({*alternatives, *widest(PICTURE.sub('', html))})
 
 
 # Local references in the site's pages, scripts and styles: attributes, module imports, import-map targets, fetches and url().

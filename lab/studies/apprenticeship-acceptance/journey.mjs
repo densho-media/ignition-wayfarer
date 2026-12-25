@@ -16,9 +16,9 @@ const PICTURED_STOPS = { surface: '03_hand_moon_joined', reveal: '04_yard_first_
 const parts = {
   async web() {
     await page.goto(base);
-    await page.getByText('I want to come aboard').first().scrollIntoViewIfNeeded();
+    await page.getByText('Visit Luna Yard').first().scrollIntoViewIfNeeded();
     await picture('01_discover');
-    await page.getByText('I want to come aboard').first().tap();
+    await page.getByText('Visit Luna Yard').first().tap();
     await until('the visit', stop, 60);
     await wait(1500);
     await picture('02_yard_arrival');
