@@ -11,9 +11,10 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { createBatches } from '../viewer/batch.js';
 
 const VIEWER = '../../viewer/';
-const RADIATOR_GLOW = 'WF.THERMAL.GLOW.';   // the ship in the yard is cold, so its radiators do not glow there
+const RADIATOR_GLOW = 'WF.THERMAL.GLOW.';   // the ship being built is cold, so its radiators do not glow
 const DATA = 'sequence.json';        // written by tools/story.py next to the page (engineering/build/), not beside this script
 const $ = id => document.getElementById(id);
 const stage = $('stage'), canvas = $('build-view'), gate = $('gate'), cstatus = $('cstatus');
@@ -170,7 +171,8 @@ async function openVisit(at, push) {
 }
 function lendShip() {
   tween = null;
-  for (const m of meshes) { m.o.material = m.material; m.o.visible = m.visible && !m.radiating; m.o.renderOrder = 0; }
+  drawApart();
+  for (const m of meshes) { m.o.material = m.material; m.o.visible = m.visible; m.o.renderOrder = 0; }
   try {
     visit.lend({ scene, ship, renderer, camera, controls, canvas, lights, idOf: o => componentOf.get(o.name), component: seq.trace.component,
       meshes: meshes.map(m => m.o), followed: traceMeshes.map(m => m.o) });
@@ -243,14 +245,36 @@ async function loadShip() {
     let i = n ? stepOf.get(n.name) : -1;
     if (i < 0) { unplaced++; i = seq.steps.length - 1; }      // never silently dropped: shown with the finished ship
     for (const m of [].concat(o.material)) m.side = THREE.DoubleSide;
-    const rec = { o, step: i, material: o.material, visible: o.visible, radiating: !!n && componentOf.get(n.name).startsWith(RADIATOR_GLOW), part: !!(n && seq.trace && nodes[n.name][0] === seq.trace.component) };
+    const rec = { o, step: i, material: o.material, visible: o.visible && !(n && componentOf.get(n.name).startsWith(RADIATOR_GLOW)), part: !!(n && seq.trace && nodes[n.name][0] === seq.trace.component) };
     meshes.push(rec);
     if (rec.part) traceMeshes.push(rec);
   });
   return unplaced;
 }
 
+let batches = null, alone = [];
+function gatherParts() {
+  if (batches) return;
+  ship.updateMatrixWorld(true);
+  batches = createBatches({ scene, meshes: meshes.filter(m => m.visible && !m.part).map(m => m.o), moves: () => false });
+}
+function drawTogether() {
+  const together = batches.assign(({ material, renderOrder }) => material === ghost || !material.transparent ? { material, renderOrder } : null);
+  alone = meshes.map(m => m.o).filter(o => o.visible && !together.has(o));
+}
+function drawApart() {
+  batches?.dispose();
+  batches = null;
+}
+function draw() {
+  if (!batches) { renderer.render(scene, camera); return; }
+  const everything = scene.children;
+  scene.children = [...everything.filter(o => o !== ship), ...alone];
+  try { renderer.render(scene, camera); } finally { scene.children = everything; }
+}
+
 function show(animate) {
+  gatherParts();
   if (tracing >= 0) return showTrace(animate);
   const ghosted = $('ghost').checked;
   const box = new THREE.Box3(), built = new THREE.Box3();
@@ -261,6 +285,7 @@ function show(animate) {
     else if (m.step === cur) { o.material = hot; o.visible = true; o.renderOrder = 0; box.expandByObject(o); }
     else { o.material = ghost; o.visible = ghosted; o.renderOrder = 1; }
   }
+  drawTogether();
   // Frame the step's parts with enough of the ship around them to see where they sit; the last step (no new parts) frames everything.
   const whole = new THREE.Box3().setFromObject(ship);
   let focus = box.isEmpty() ? (built.isEmpty() ? whole : built) : box;
@@ -282,6 +307,7 @@ function showTrace(animate) {
     else if (m.step === cur) { o.material = hot; o.visible = true; o.renderOrder = 0; }
     else { o.material = ghost; o.visible = ghosted; o.renderOrder = 1; }
   }
+  drawTogether();
   if (box.isEmpty()) box.setFromObject(ship);
   const r = box.getSize(new THREE.Vector3()).length() / 2;
   frame(box.getCenter(new THREE.Vector3()), Math.max(r * (sg.view === 'part' ? 0.9 : 1.15), 2), animate, 'aft');
@@ -321,7 +347,7 @@ function render(now) {
     const changed = visit.frame(seconds);
     if (!loaded || !(changed || dirty)) return;
     dirty = false;
-    renderer.render(scene, camera);
+    draw();
     return;
   }
   if (tween) {
@@ -334,7 +360,7 @@ function render(now) {
   if (controls.update()) dirty = true;
   if (!dirty) return;
   dirty = false;
-  renderer.render(scene, camera);
+  draw();
 }
 function layout() {
   renderer.setSize(stage.clientWidth, stage.clientHeight, false);
