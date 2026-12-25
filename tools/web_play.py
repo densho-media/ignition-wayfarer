@@ -532,7 +532,7 @@ def build(root, run_dir, out, identity, native=False, native_check=True, charact
             raise ValueError(f'--characters {src}: missing {missing} (python3 tools/workflow.py play-characters --out {src})')
         (generated / 'characters').mkdir()
         for p in sorted(src.iterdir()):
-            if p.is_file() and p.suffix in ('.glb', '.json', '.png', '.jpg') and p.name != play_characters.COUCH_FILE:
+            if p.is_file() and p.suffix in ('.glb', '.json', '.png', '.jpg') and p.name not in play_characters.WEB_PAGE_FILES:
                 shutil.copy2(p, generated / 'characters' / p.name)
     else:
         reduced.append('characters not packaged: the experiences show CHARACTER MISSING (python3 tools/workflow.py play-characters)')

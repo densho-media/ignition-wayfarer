@@ -96,7 +96,8 @@ the instructor's vest and wrist unit, and the newcomer's arm band, in trim white
 as the hidden `CHAR_<ID>_Anatomy`, which the EVA suit is fitted to. The rig, the weights and the actions do not depend on the outfit.
 
 The same person appears everywhere: `human_gltf.py` exports the walk's figure, `export/couch_crew.py` the one lying in the acceleration
-couch of the web pages (`crew_couch.glb`, posed by `acceleration_couch.body`), and the site's pictures are rendered or captured from those.
+couch of the web pages (`crew_couch.glb`, posed by `acceleration_couch.body`), `export/yard_worker.py` the suited workers of the Luna Yard
+visit (`yard_worker.glb`: the EVA suit without textures, one figure for close views and a lighter one repeated for the crews), and the site's pictures are rendered or captured from those.
 `tools/model_identity.py` keeps a `figure` digest of the recipes, outfits, colours and dressing code; a picture of a person made with another
 figure fails a release build until `tools/thumbs.py` makes it again.
 
