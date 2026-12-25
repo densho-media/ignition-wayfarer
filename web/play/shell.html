@@ -34,13 +34,10 @@ body { color: #d9e0e6; background: #07090c; overflow: hidden; touch-action: none
 #exit:hover, #exit:focus-visible, #full:hover, #full:focus-visible { border-color: #e0a040; outline: none; }
 #full { display: none; }
 /* MOB-001 touch-first devices: Exit and full screen at the top left inside the safe area, 44 px targets (the lower corners are the thumbs'). */
-@media (pointer: coarse) and (not (any-pointer: fine)) {
-  #exit, #full { top: calc(env(safe-area-inset-top) + 8px); bottom: auto; min-width: 44px; min-height: 44px; box-sizing: border-box;
-    align-items: center; justify-content: center; font-size: 14px; padding: 0 12px; }
-  #exit { display: inline-flex; }
-  #exit { left: calc(env(safe-area-inset-left) + 8px); }
-  #full { left: calc(env(safe-area-inset-left) + 100px); }
-}
+.touch-first #exit, .touch-first #full { top: calc(env(safe-area-inset-top) + 8px); bottom: auto; min-width: 44px; min-height: 44px; box-sizing: border-box;
+  align-items: center; justify-content: center; font-size: 14px; padding: 0 12px; }
+.touch-first #exit { display: inline-flex; left: calc(env(safe-area-inset-left) + 8px); }
+.touch-first #full { left: calc(env(safe-area-inset-left) + 100px); }
 #full { position: fixed; z-index: 2; color: #d9e0e6; background: rgba(12, 16, 21, 0.86); border: 1px solid #26303a; border-radius: 4px; font: inherit; }
 #going[hidden], #stay[hidden] { display: none; }
 #going { position: fixed; z-index: 3; left: 50%; top: 50%; transform: translate(-50%, -50%); box-sizing: border-box; width: min(320px, calc(100% - 32px)); padding: 14px 16px;
@@ -103,6 +100,7 @@ const WAYFARER_PACKS = {"files": {}, "needs": {}};
             touch: 'Go to chooses a destination and the ship flies there by itself; Warp + speeds up time. Drag to look around.' },
   };
   const touchFirst = matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches;
+  document.documentElement.classList.toggle('touch-first', touchFirst);   // one answer for the page and the game, also after the phone turns
   const experienceOf = h => /helm/i.test(h || '') ? 'helm' : (/eva|exterior/i.test(h || '') ? 'exterior' : 'interior');
   let experience = experienceOf(location.hash);
   function showExperience(name, variant) {
