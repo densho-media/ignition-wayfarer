@@ -31,6 +31,7 @@
   <button id="drive-toggle" aria-expanded="false" aria-controls="drive" title="Start and stop the drive on the model (D)" hidden>Drive on/off</button>
   <button id="engine-toggle" aria-expanded="false" aria-controls="engine" title="Inspect the engines part by part (I)" hidden>Engine parts</button>
   <button id="fuel-toggle" aria-expanded="false" aria-controls="fuel" title="Fuel and propellant feed: species, flows and operating states (P)" hidden>Fuel flow</button>
+  <button id="blade-toggle" aria-expanded="false" aria-controls="blade" title="See how one radiator blade works: alone, cut open, its heat path and valves" hidden>Radiator</button>
   <button id="panel-toggle" aria-expanded="false" aria-controls="panel" title="Show, fade or hide each assembly">Assemblies</button>
   <button id="appearance-toggle" aria-expanded="false" aria-controls="appearance" title="How strongly the rest of the ship fades, and a reset">Fading</button></div>
 </div>
@@ -102,6 +103,11 @@
 <aside id="fixture" class="panel appearance fixture" aria-labelledby="fixture-name" hidden>
   <div class="panel-head"><h2 id="fixture-name" class="fixture-name">Shield fixture</h2><button id="fixture-close">Close</button></div>
   <div class="fixture-body" aria-live="polite"><p class="note">Looking for the fixture…</p></div>
+</aside>
+<aside id="blade" class="panel appearance fixture blade" aria-labelledby="blade-name" hidden>
+  <div class="panel-head"><h2 id="blade-name" class="blade-name">Radiator blade</h2><button id="blade-close">Close</button></div>
+  <p class="blade-said sr-only" role="status"></p>
+  <div class="blade-body"><p class="note">Loading the blade…</p></div>
 </aside>
 <div id="captions" class="captions"></div>
 <div id="size" hidden>

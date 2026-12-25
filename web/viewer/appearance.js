@@ -9,7 +9,7 @@
 // Precedence, first match wins (deterministic for every node):
 //   1. HIDDEN by any override that covers the node (hidden always stays hidden: focus never reveals it)
 //   2. the node's own override, then its group's, assembly's and subsystem's (the visitor's explicit choice beats focus and style)
-//   3. focus: a node inside the subject takes focusLook (solid | subsystem | cyan); every other node takes contextLook (ghost | hologram)
+//   3. focus: a node inside the subject takes focusLook (solid | subsystem | cyan); every other node takes contextLook (ghost | hologram, or hidden for a tool's subject on its own)
 //   4. the style default: standard and hybrid SOLID, subsystem HOLOGRAM in its subsystem colour (the unclassified casing CTX as GHOST,
 //      as the M5 scene draws it), engine HOLOGRAM in the engine colour
 // A HOLOGRAM state set by an override takes the style's tint: the engine colour in the engine style, the subsystem colour otherwise.
@@ -49,6 +49,7 @@ export function resolve(s, info, inFocus) {
       return look === 'solid' ? { state: 'SOLID', tint: null, why: 'focus' }
         : { state: 'HOLOGRAM', tint: look === 'cyan' ? 'engine' : 'subsystem', why: 'focus' };
     }
+    if (s.contextLook === 'hidden') return { state: 'HIDDEN', tint: null, why: 'context' };
     return s.contextLook === 'hologram' ? { state: 'HOLOGRAM', tint: tintOf(s, 'HOLOGRAM'), why: 'context' }
       : { state: 'GHOST', tint: 'ghost', why: 'context' };
   }
@@ -87,7 +88,7 @@ export function encode(s) {
   if (s.style !== 'standard') parts.push(`style=${s.style}`);
   if (s.focus && KIND[s.focus.kind]) parts.push(`focus=${KIND[s.focus.kind]}:${enc(s.focus.id)}`);
   if (s.focusLook) parts.push(`look=${s.focusLook}`);
-  if (s.contextLook !== 'ghost') parts.push(`ctx=${s.contextLook}`);
+  if (!['ghost', 'hidden'].includes(s.contextLook)) parts.push(`ctx=${s.contextLook}`);
   if (Math.abs(s.ghost - GHOST_DEFAULT) > 1e-6) parts.push(`ghost=${Math.round(s.ghost * 100)}`);
   if (!s.outlines) parts.push('outl=0');
   if (s.overrides.size) parts.push('ov=' + [...s.overrides].map(([k, v]) => `${enc(k)}.${LETTER[v]}`).join(','));

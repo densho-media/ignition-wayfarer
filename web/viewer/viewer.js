@@ -38,6 +38,8 @@ const engineToggle = document.getElementById('engine-toggle');
 const fuelPanel = document.getElementById('fuel');
 const fuelToggle = document.getElementById('fuel-toggle');
 const fixturePanel = document.getElementById('fixture');
+const bladePanel = document.getElementById('blade');
+const bladeToggle = document.getElementById('blade-toggle');
 const legend = document.getElementById('legend');
 const focusBar = document.getElementById('focusbar');
 const sizeToggle = document.getElementById('size-toggle');
@@ -255,7 +257,7 @@ function classOf(node) {
 // The material of one mesh for its node's resolved state.
 function materialFor(r, res, mesh) {
   const picked = selected === r && !state.focus;      // a plain selection (no focus): the WEB-001/003 highlight
-  if (res.state === 'SOLID') return picked && state.style !== 'hybrid' ? highlight : cut ? cut.material(r, mesh.userData.material) : mesh.userData.material;
+  if (res.state === 'SOLID') return picked && state.style !== 'hybrid' ? highlight : cut ? cut.material(r, mesh.userData.material) : blade ? blade.material(r, mesh.userData.material) : mesh.userData.material;
   if (res.state === 'GHOST') return ghostMaterial(state.style === 'engine' ? holo.engine_color : GHOST_TINT);
   const role = picked ? 'picked' : state.focus || res.why.endsWith('override') ? 'subject' : 'overview';
   if (res.tint === 'engine') return holoMaterial(picked ? [0.85, 0.95, 1.0] : holo.engine_color, true, role);
@@ -500,6 +502,7 @@ function showPick() {
   toolsName.textContent = 'Single it out or change its look';
   tools.append(toolsName, scopes, actions, looks);
   if (kind === FIXTURE_KIND) actions.append(button('Its history', () => openFixture({ component }), { data: { act: 'history' } }));
+  if (BLADE_PART.test(component) && buildInfo?.blade_file) actions.append(button('How it works', () => openBlade(selected), { data: { act: 'blade' } }));
   pickBox.append(title, line, tools, record);
   pickBox.hidden = false;
   makeRoom({ refit: false });
@@ -605,7 +608,7 @@ const VIEWS = {
   aft:          { dir: [-1, 0, 0],         up: [0, 1, 0] },
 };
 
-const openDrawerPanel = () => [panel, appearancePanel, drivePanel, enginePanel, fuelPanel, fixturePanel].find(p => !p.hidden) || null;
+const openDrawerPanel = () => [panel, appearancePanel, drivePanel, enginePanel, fuelPanel, fixturePanel, bladePanel].find(p => !p.hidden) || null;
 
 // The part of the canvas no panel covers: a side panel takes a strip on its side, a phone's sheet takes the bottom.
 let covered = { left: 0, right: 0, top: 0, bottom: 0 };
@@ -819,12 +822,14 @@ function wholeShip() {
 function goToSpot(ray) {
   const hit = hitAlong(ray);
   if (!hit) return;
+  if (blade?.active()) { turnAround(new THREE.Box3().setFromCenterAndSize(hit.point, BLADE_SPOT), hit.point, camera.position.distanceTo(hit.point) / 2); return; }
   if (hit.record !== selected) select(hit.record, { move: false });
   const part = boxOfTarget(scopeTarget());
   const size = part.getSize(new THREE.Vector3()).length() / 2;
   turnAround(part, hit.point, Math.min(camera.position.distanceTo(hit.point), 1.2 * size / Math.sin(THREE.MathUtils.degToRad(camera.fov) / 2)));
 }
 const NEAREST_M = controls.minDistance;
+const BLADE_SPOT = new THREE.Vector3(1, 1, 1);
 const shipBounds = () => size ? size.comparison.boxes[size.view].clone().union(box) : box;
 const view = createViewControls({
   THREE, camera, controls, canvas, keysOn: window, bounds: shipBounds, whole: () => chooseView('threequarter'), letGo, goTo: goToSpot,
@@ -844,7 +849,7 @@ backToShip.addEventListener('click', () => chooseView('threequarter'));
 
 // The bookmark: the camera part first (view= or cam=, as WEB-002/003 links have it), then the appearance state without defaults.
 function writeHash() {
-  const rest = [A.encode(state), cut && 'cut=1', size && `size=${size.view}`, driveHash(), inspector?.hash(), fuel?.hash(), fixture?.hash()].filter(Boolean).join('&');
+  const rest = [A.encode(state), cut && 'cut=1', size && `size=${size.view}`, driveHash(), inspector?.hash(), fuel?.hash(), fixture?.hash(), blade?.hash()].filter(Boolean).join('&');
   history.replaceState(null, '', `#${cameraHash}${rest ? '&' + rest : ''}`);
 }
 
@@ -916,7 +921,8 @@ function hitAlong(ray) {
   raycaster.ray.copy(ray);
   const hits = raycaster.intersectObject(model, true).filter(h => h.object.isMesh && visibleChain(h.object));
   const recordOf = h => byId.get(nodeOf(h.object)?.name);
-  const drawn = cut ? hits.filter(h => !cut.cutsAway(recordOf(h), h.point)) : hits;
+  const opened = cut || blade;
+  const drawn = opened ? hits.filter(h => !opened.cutsAway(recordOf(h), h.point)) : hits;
   const hit = drawn.find(h => recordOf(h)?.res?.state !== 'GHOST') || drawn[0];
   return hit ? { record: recordOf(hit), distance: hit.distance, point: hit.point } : null;
 }
@@ -954,7 +960,8 @@ function clearSelection() {
   select(null, { move: false });
 }
 function letGo() {
-  if (inspector?.hasPart()) { inspector.selectPart(inspector.state().engine, null); turnAroundShip(); }
+  if (blade?.active()) openDrawer(null);
+  else if (inspector?.hasPart()) { inspector.selectPart(inspector.state().engine, null); turnAroundShip(); }
   else if (selected) select(null);
   else if (state.focus) update(s => { s.focus = null; });
 }
@@ -968,6 +975,7 @@ canvas.addEventListener('pointerup', e => {
   const quick = e.timeStamp - down.t < 500;
   down = null;
   if (moved > 6 || !quick || view.wasDoubleTap()) return;
+  if (blade?.active()) { const hit = pickHit(e.clientX, e.clientY); blade.pick(hit?.record, hit?.point); return; }
   const part = pickPart(e.clientX, e.clientY);
   if (part) { inspector.selectPart(part.engine, part.name); turnAround(inspector.partBox(part.name)); return; }
   if (inspector?.active() && inspector.hasPart()) inspector.selectPart(inspector.state().engine, null);
@@ -988,13 +996,14 @@ const painted = () => document.hidden ? Promise.resolve() : new Promise(done => 
 // ---- page controls -----------------------------------------------------------------------------------------------------------------
 // One drawer at a time, so a phone keeps the ship in view.
 function openDrawer(which) {
-  for (const [p, t] of [[panel, panelToggle], [appearancePanel, appearanceToggle], [drivePanel, driveToggle], [enginePanel, engineToggle], [fuelPanel, fuelToggle], [fixturePanel, null]]) {
+  for (const [p, t] of [[panel, panelToggle], [appearancePanel, appearanceToggle], [drivePanel, driveToggle], [enginePanel, engineToggle], [fuelPanel, fuelToggle], [fixturePanel, null], [bladePanel, bladeToggle]]) {
     const open = p === which && p.hidden;
     p.hidden = !open;
     t?.setAttribute('aria-expanded', String(open));
   }
   if (which && !which.hidden && phoneLayout.matches) legend.classList.add('collapsed');
   if (fixturePanel.hidden) fixture?.close();
+  if (bladePanel.hidden) blade?.close();
   if (!openDrawerPanel()) returnView();
   syncRunning();
   buildLegend();
@@ -1370,6 +1379,30 @@ async function openFixture(which) {
 }
 document.getElementById('fixture-close').addEventListener('click', () => { if (!fixturePanel.hidden) openDrawer(null); writeHash(); });
 
+// ---- one radiator blade as a working part (blade.js, #247) -----------------------------------------------------------------------------
+const BLADE_PART = /^(Blade_|Arch_H6a_|Arch_H6A_|Arch_Hot_Fin_|RAD\.FRAME|Coolant_(Trunk|Return|Feed))/;
+let blade = null, bladeLoading = null;
+function ensureBlade() {
+  bladeLoading ??= import('./blade.js').then(async m => {
+    if (!(await ensureHolo())) throw new Error('no system colours');
+    const made = m.createBlade({ renderer, scene, records, labels, panel: bladePanel, holder: captionHolder, visit, wake, reducedMotion, changed: () => { makeRoom(); writeHash(); },
+      setFocus: subject => update(s => { s.focus = subject && { kind: 'set', id: subject.name, ids: subject.ids }; s.contextLook = subject?.alone ? 'hidden' : 'ghost'; }) });
+    await made.load(buildInfo.blade_file);
+    return blade = made;
+  }).catch(err => { console.error(err); bladeLoading = null; return null; });
+  return bladeLoading;
+}
+async function openBlade(which = {}) {
+  if (!buildInfo?.blade_file || !(await ensureBlade())) return;
+  if (cut) await setCut(false);
+  hideSize();
+  clearSelection();
+  if (bladePanel.hidden) openDrawer(bladePanel);
+  await (typeof which === 'string' ? blade.openFrom(which) : which.meshes ? blade.openPart(which) : blade.open(which));
+}
+bladeToggle.addEventListener('click', () => bladePanel.hidden ? openBlade() : openDrawer(null));
+document.getElementById('blade-close').addEventListener('click', () => { if (!bladePanel.hidden) openDrawer(null); writeHash(); });
+
 // Only the drive's effects move: every other transform is computed once instead of every frame, and those parts can share draws.
 function keepStill() {
   const moves = new Set();
@@ -1435,6 +1468,7 @@ async function load() {
   keepStill();
   engineToggle.hidden = !build?.engine_file;
   fuelToggle.hidden = !build?.fuel_file;
+  bladeToggle.hidden = !build?.blade_file;
   const asked = openBookmark(openedHash);
   status.hidden = true;
   document.getElementById('still').remove();
@@ -1446,6 +1480,7 @@ async function load() {
   if (/(?:^|[#&])(?:eng|part)=/.test(openedHash) && await ensureInspector()) await inspector.openFrom(openedHash, build);
   if (/(?:^|[#&])fuel=/.test(openedHash) && await ensureFuel() && await fuel.openFrom(openedHash, build)) openDrawer(fuelPanel);
   if (/(?:^|[#&])fixture=/.test(openedHash)) await openFixture(openedHash);
+  if (/(?:^|[#&])blade=/.test(openedHash)) await openBlade(openedHash);
   stats.ready_ms = Math.round(performance.now());
   window.wayfarer = { model, groups, camera, controls, frame, showSize, setCut, build, box, renderer, stats, records, byId, state,   // for inspection and the checks
                       style: () => appliedStyle, select: node => select(node ? byId.get(node.name || node) : null, { move: false }), update, pickAt,
@@ -1455,7 +1490,7 @@ async function load() {
                       drive: () => ({ engines: { ...driveState.engines }, chosen: [...driveState.chosen], schedule: schedule.length,
                                       hot: Object.fromEntries(hotLevel), clock: driveClock }),
                       chooseEngines: list => { driveState.chosen = new Set(list); syncDrive(); },
-                      inspect: () => inspector, openEngine, openFuel, fuel: () => fuel, openFixture, fixture: () => fixture, moving: () => !!flight || !slide.equals(slideTo), shipInView, draw, wake, budget: RENDER_BUDGET };
+                      inspect: () => inspector, openEngine, openFuel, fuel: () => fuel, openFixture, fixture: () => fixture, openBlade, blade: () => blade, moving: () => !!flight || !slide.equals(slideTo), shipInView, draw, wake, budget: RENDER_BUDGET };
   // Any call into the page from outside (the checks, the console) is a change: draw now, and again when an asynchronous call settles.
   for (const [k, f] of Object.entries(window.wayfarer)) {
     if (typeof f !== 'function' || k === 'wake' || k === 'draw' || k === 'moving') continue;
@@ -1499,11 +1534,13 @@ renderer.setAnimationLoop(() => {
   const now = performance.now(), dt = Math.min(0.25, (now - lastFrame) / 1000); lastFrame = now;
   if (drive && !window.wayfarer?.frozenDrive && driveTick(dt)) { wake(); if (now - readoutAt > 200) { readoutAt = now; syncDrive(); } }
   if (fuel && !window.wayfarer?.frozenFuel && fuel.tick(dt)) wake();
+  if (blade?.tick(dt)) wake();
   if (flyOn(now)) wake();
   if (slideOn(dt)) wake();
   if (controls.update()) wake();
   (size?.comparison || cut)?.captions.place(camera, canvas.clientWidth, canvas.clientHeight);
   fixture?.place(camera, canvas.clientWidth, canvas.clientHeight);
+  blade?.place(camera, canvas.clientWidth, canvas.clientHeight);
   if (!continuous && now >= activeUntil && now - drawnAt < RENDER_BUDGET.idle_ms) { paused = true; stats.skipped++; return; }   // still: nothing to draw
   if (model) backToShip.hidden = shipInView();
   stats.renders++;

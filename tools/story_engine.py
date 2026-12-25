@@ -221,5 +221,6 @@ def anatomy_page(engine):
 <section id="push"><h2>{TITLES["push"]}</h2>{stage(engine, "push", "../../")}{steps(engine, "push")}
 <p class="meta">The moving lines are drawn, not simulated. The ship has {len(engine["manifest"]["engines"])} engines like this one.</p></section>
 <section id="heat"><h2>{TITLES["heat"]}</h2>{stage(engine, "heat", "../../")}{steps(engine, "heat")}
+<p><a class="go" href="../../../viewer/#blade=3.heat">Follow the heat into a radiator blade</a></p>
 <p class="meta">The radiators are on the ship, not on the engine. With today's physics the engine takes far more heat than they can lose:
 <a href="../../fusion/">see where the energy goes</a>.</p></section>'''
