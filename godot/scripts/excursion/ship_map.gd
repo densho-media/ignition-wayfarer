@@ -34,6 +34,7 @@ var cam := Camera3D.new()
 var root := Node3D.new()
 var pins: Array = []                      # {i, node, sphere}
 var you := MeshInstance3D.new()
+var you_label: Label3D
 var path_node := MeshInstance3D.new()
 var title := Label.new()
 var caption := Label.new()
@@ -95,7 +96,7 @@ func _init(h) -> void:
 	you.mesh = _sphere(PIN_M * 0.75 * mark_scale())
 	you.material_override = _flat(YOU_COLOR)
 	root.add_child(you)
-	var you_label := _label("You", YOU_COLOR)
+	you_label = _label("You", YOU_COLOR)
 	you_label.position = Vector3(0, 3.0 * mark_scale(), 0)
 	you.add_child(you_label)
 	root.add_child(path_node)

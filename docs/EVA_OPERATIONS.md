@@ -41,13 +41,27 @@ physics while the other is controlled, and switching control resets nothing. It 
 - **Gas.** Each step draws ṁ = Σ Fᵢ / ve (ve = Isp·g₀ = 637 m/s) from the body's feeds. A body short of gas gets the scaled-down
   wrench, never a refill. Canted nozzles waste part of every pulse. The drone's free-flight set turns about 0.67 of its valve thrust
   into net force, and delta-v planning uses that figure.
-- **Modes.** In **MANUAL**, the keys are direct body-axis thrust and torque. **ASSISTED** adds the flight software: rate damping,
-  attitude hold, brake and position hold. All four fire the same valves and use gas. Nothing is damped unless gas is spent to damp it.
+- **Easy and real flight** (`eva_easy_flight.gd`, `data/eva_ops.toml [easy_flight]`, PROTOTYPE). M goes round three ways to fly. Forward is
+  the middle of the picture in all of them, for the astronaut and for the drone in each of its cameras.
+  - **Easy**, on at the start: the stick asks for a speed, up to 3 m/s for the astronaut and 1 m/s for the drone. Without the stick the
+    thrusters brake; from 2.2 m/s that takes about 4 s. After a push-off you coast until you steer. The top speed is at most 13 % of the
+    speed change left in the tanks, so it falls as they empty. Near a surface the
+    astronaut slows down in time and glides along it (`nearing_m_s2`, `nearing_s`); at 0.1 m/s rails and surfaces stay in reach.
+  - **Real** (ASSISTED): the thrusters as published. Nothing brakes by itself; held, B stops 2.2 m/s in about 25 s. The flight software adds
+    rate damping, attitude hold, brake and position hold.
+  - **By hand** (MANUAL): the keys are direct thrust and torque.
+
+  Science Baseline: the backpack's thrusters give this suit about 0.09 m/s². Assumed for easy flight only: thrusters up to eight times as
+  strong (`thruster_strength`). The gas for a given speed change is the same, so easy flight is not cheaper. All ways fire the same valves;
+  nothing is damped unless gas is spent to damp it.
 - **Contact.** The colliders come from the package, never from the visual mesh:
   - the whole hull body, the Bow Shield's front, aft face and rim, its 412 truss members (as capsules) and the Dust Lance;
   - every tank, radiator blade, ring, engine, shield and main structural member as a capsule, disc, torus or box from the shared
     formulas (`eva_ship.py`, package `ship.solids`, drawn into contact by `eva_solids.gd`); the ring solids turn with the session clock;
   - the airlock fitting, the rail, the station rack and the work site's fixtures.
+
+  `eva_contact_feel.gd` tells what the astronaut touched and how fast, pushes the camera a little (not with reduced motion) and lets arms and
+  legs swing on. It changes nothing in the contact.
 
   Standing exists only when the apparent acceleration presses the body into a surface. Walking is a friction-limited foot force, not
   a set speed. A hand grip holds the body to the ship. The tether is an inextensible line that removes the outward velocity at full
@@ -119,7 +133,8 @@ within 9 m, and the player may fly anywhere.
   still pictures: `res://scenes/eva_ops.tscn -- --stop-stills=<dir>` (a display that renders).
 - **Light.** The backpack carries two work lights on its front corners. The engine armour still glows from the last burn, dimmed
   (`engine_glow.gd`, places and colours from the package's `engines`). The sun casts shadows within 45 m of the camera.
-
+  The outside is lit from starboard, the hatch's side (`_light_on_the_hatch_side`, the hero look mirrored, with a stronger fill for the
+  rings and radiators), so a spacewalk begins in sunlight. This light is chosen for the picture and does not follow the drawn Sun.
 - **Flight backpack** (`data/eva_ops.toml [backpack]`, `eva_backpack.gd`). An MMU-class unit worn instead of the docked drone, put on and
   back at the station rack. Science Baseline: NASA's Manned Maneuvering Unit of 1984, 148 kg loaded, 11.8 kg of nitrogen, 24 thrusters of
   7.5 N. With this suit it gives 23.2 m/s (`dv_m_s`); the test compares the same formula with NASA's published figure for a 340 kg
@@ -133,7 +148,8 @@ within 9 m, and the player may fly anywhere.
   "Turning toward the next stop…" with a ring that fills. Time ×8 is on by itself on long stretches and speeds up a steady coast only; the flight is the same physics at 1/30 s steps and returns to ×1 before the stop.
 - **Pointer and map.** A marker at the next waypoint shows name, distance, time and nitrogen, and a second marker shows where you drift.
   The map (`eva_ship_map.gd`, the same map class as the Habitat Tour) draws the ship from the package's solids with you, the stops and the
-  way to a picked stop; it opens and closes with one key or button and the simulation runs on.
+  way to a picked stop; it opens and closes with one key or button and the simulation runs on. Names that would lie on each other move
+  apart, and the readings and pointers are hidden while it is open.
 
 At 0.5 m/s the assisted round trip is about 1,060 m, 38 minutes of simulated time and 9.4 kg of the 10.6 kg of usable nitrogen.
 
@@ -174,14 +190,17 @@ the hatch is too narrow with it on the back. Back inside, Shut hatch also lets t
 
 - **Names on the ship.** The rail anchors carry the numbers 1 to 44 from the stern ("yellow anchor 4") and every tank its number and what is
   in it (the package's `tank_names`), drawn by the runtime.
-- **Cameras.** Astronaut: over the shoulder or helmet. Drone: chase, its own camera (inspection camera, wrist camera with the arms
+- **The start** shows one card with the keys to begin with; the readings and the key bar appear with the first key, stick or look.
+- **Cameras.** Astronaut: over the shoulder, with the astronaut in the left third, or helmet. At a stop the first move swings the view back
+  behind the astronaut (0.7 s) before the stick flies. Drone: chase, its own camera (inspection camera, wrist camera with the arms
   out, dock camera on the last metres) or stabilized inspection. C cycles them. Right mouse
   looks around.
 - **Hazards.** Each hazard warns at 2 m and again inside it, by name:
   - radiator keep-outs and the ring sweep annulus;
   - the EYE facets and the Dust Lance;
   - the ram face (operational rules only) and the drive plume.
-- **EVA — First Flight (F4).** Eight stages that advance on the scene's real state, never on a timer:
+- **EVA — First Flight (F4).** Eight stages that advance on the scene's real state, never on a timer. The yellow pointer shows the way and
+  the distance at each, and Backspace starts the present stage again with full tanks:
   1. Preparation.
   2. Surface: tether, then hand over hand along the rail to the next marked anchor.
   3. Free flight to a work fixture on the tank beside the hatch.
@@ -200,12 +219,12 @@ the hatch is too narrow with it on the back. Back inside, Shut hatch also lets t
   | I/K/J/L/U/O | rotate |
   | Shift | fine control |
   | B | brake |
-  | M | assisted or manual |
+  | M | easy flight, real flight, by hand |
   | H / P | attitude hold / position hold |
   | 1 / 2 | control the astronaut / the drone |
   | G | grab |
   | Space | push off (a hold, or the walkway on the boots) |
-  | V | magnetic boots on or off |
+  | V | magnetic boots on or off; within 1.5 m of the walkway the thrusters bring you down onto it (easy flight) |
   | T | tether |
   | X | dock or undock |
   | Y | drone mode |
@@ -215,7 +234,7 @@ the hatch is too narrow with it on the back. Back inside, Shut hatch also lets t
   | Q | ask the drone for nitrogen |
   | F2 | drift or burn |
   | F3 | operational or training rules |
-  | F5 | training reset |
+  | Backspace | First Flight: the present stage again; else full tanks and back to the start |
   | F7 | valve fault |
   | 8 | flight backpack on or off (at the station) |
   | 3 | ship map |
@@ -233,7 +252,7 @@ the hatch is too narrow with it on the back. Back inside, Shut hatch also lets t
   - finite resupply and the regulator order;
   - burn presets that cold gas cannot fly off.
 - `godot --headless --fixed-fps 60 --path godot res://scenes/eva_ops.tscn -- --check-eva-ops` (`eva_check.gd`; runtime-export check
-  `eva-ops`; the web build's native reference and the browser equivalence session) runs 54 checks in the real scene (10 of them
+  `eva-ops`; the web build's native reference and the browser equivalence session) runs 66 checks in the real scene (10 of them
   for the magnetic boots: [LOCOMOTION.md](LOCOMOTION.md)). It prints one
   `WF_GODOT_EVA_OPS` line:
   - **Physics:** momentum and angular momentum conserved, F = m a with the rocket equation at the allocation efficiency, Euler
@@ -247,6 +266,9 @@ the hatch is too narrow with it on the back. Back inside, Shut hatch also lets t
     wall).
   - **Backpack and flight round the ship:** worn mass and Δv, thrust and gas, drone actions refused, taken off again; then every leg of the
     tour flown by travel assist at time ×8 on one filling, touching nothing, and the map and stick takeover.
+  - **A visitor's flying** (`eva_easy_check.gd`, `EVA_ONLY=easy_flight`): easy and real stops with their gas, forward along the view for
+    astronaut and drone, the boots' way down, the line at a contact, the view at a stop, a half-degree turn on the rail, the first goal by
+    hand, one stage again and the map's names apart. The checks above fly the real thrusters.
 - `-- --shots=<dir>` (needs a display): stills of the five camera modes.
 
 ## Limits and status

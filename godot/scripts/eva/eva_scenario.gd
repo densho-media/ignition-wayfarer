@@ -31,6 +31,7 @@ func _init(o) -> void:
 func start() -> void:
 	if not ops.training:
 		ops.training = true
+	running = false
 	ops.training_reset()
 	ops.start_free(false)
 	running = true
@@ -39,11 +40,14 @@ func start() -> void:
 	stage = 0
 	done_flags = {}
 	t_stage = 0.0
-	ops.say("First Flight: a guided spacewalk in eight steps. %s refills the tanks and starts again." % ops.key("evaops.reset"))
+	_remember_the_start()
+	ops.tour.guide_on = true
+	ops.say("First Flight: a guided spacewalk in eight steps. %s restarts the step you are in, with full tanks." % ops.key("evaops.reset"))
 
 ## The hatch start's one simple goal, open until the visitor holds that anchor or starts something else.
 func offer_first_goal() -> void:
 	first_goal = ops.pkg["exit"]["first_goal"]
+	ops.tour.guide_on = true
 
 func _first_goal_card() -> String:
 	return "YOUR FIRST GOAL · %s\nLet go of the rail (%s), fly along it (%s) and take hold again (%s) at the number." % [
@@ -93,11 +97,90 @@ func _next() -> void:
 		ops.say("FIRST FLIGHT COMPLETE: astronaut and drone back at the hatch, docked. Gas used: reserve %.3f kg, drone %.3f kg, cartridges %d."
 			% [ops.reserve.used_kg, ops.drone_gas.used_kg, ops.cartridges.size()])
 		return
+	_remember_the_start()
+	_let_the_reserve_out()
+	ops.say("Stage " + STAGES[stage]["title"])
+
+func _let_the_reserve_out() -> void:
 	if stage == 6:
 		var floor_kg: float = ops.reserve.usable_full() * float(ops.pkg["rules"]["emergency_floor_fraction"])
 		ops.training_vent_reserve(floor_kg * 0.6)
 		ops.say("For this exercise the suit's nitrogen is let out down to %.3f kg." % ops.reserve.usable(), false)
-	ops.say("Stage " + STAGES[stage]["title"])
+
+# ---- one step again ---------------------------------------------------------------------------------------------------------------------------
+
+var _start := {}                     # how the step began: who held what where
+
+func _remember_the_start() -> void:
+	_start = {"suit": ops.rail.upright_frame() if ops.rail.on() else ops.suit_frame(), "held": ops.suit.held, "hold": ops.hold_id,
+		"tether": ops.suit.tether_on, "clip": ops.suit.tether_anchor, "docked": ops.docked, "drone": ops.drone.global_transform,
+		"cartridge": ops.cartridge_seated != null, "active": ops.active}
+
+## The step from its beginning, everybody back in place and at rest, with full tanks.
+func restart_stage() -> void:
+	var step_again := stage
+	running = false
+	ops.refill()
+	ops.start_free(false)
+	if not _start["docked"]:
+		ops.undock()
+	ops.place_suit(_start["suit"])
+	ops.suit.held = _start["held"]
+	ops.hold_id = _start["hold"]
+	ops.suit.hold_anchor = ops.world.hold_by_id(ops.hold_id)["p"] if ops.suit.held else ops.suit.global_position
+	ops.suit.tether_on = _start["tether"]
+	ops.suit.tether_anchor = _start["clip"]
+	if not ops.docked:
+		ops.place_drone(_start["drone"])
+	if _start["cartridge"]:
+		ops.seat_a_fresh_cartridge()
+	ops.active = _start["active"]
+	ops._checkpoint()
+	stage = step_again
+	running = true
+	ops.tour.guide_on = true
+	done_flags = {}
+	t_stage = 0.0
+	gas0 = ops.drone_gas.n2_kg
+	rescues_before = ops.rescues
+	_let_the_reserve_out()
+	ops.say("Step %d again from its beginning, with full tanks." % (stage + 1))
+
+# ---- where the step leads ---------------------------------------------------------------------------------------------------------------------
+
+func waypoint() -> Dictionary:
+	if not running:
+		return _to_hold(ops.world.hold_by_id(first_goal)) if first_goal != "" else {}
+	match stage:
+		0, 1:
+			return _to_hold(ops.world.hold_by_id(ops.pkg["first_flight"]["surface_goal"]))
+		2:
+			return _to_hold(_nearest_fixture(ops.suit.global_position, ""))
+		3, 4:
+			return _to_hold(_nearest_fixture(ops.drone.global_position, ops.hold_id))
+		5:
+			return _to(ops.suit.global_position, "Astronaut", ops.drone.global_position)
+		6:
+			if ops.dops.holding != null:
+				return _to(ops.suit.global_position, "Astronaut", ops.drone.global_position)
+			return _to(ops.world.station["rack"], "Nitrogen cartridges", ops.drone.global_position)
+	if ops.cartridge_seated != null:
+		return _to(ops.world.station["rack"], "Cartridge rack", ops.suit.global_position)
+	return _to_hold(ops.world.exit_hold)
+
+func _nearest_fixture(from: Vector3, but_not: String) -> Dictionary:
+	var best := {}
+	for hold in ops.world.holds:
+		if hold["kind"] == "work_fixture" and hold["id"] != but_not and (best.is_empty() or from.distance_to(hold["p"]) < from.distance_to(best["p"])):
+			best = hold
+	return best
+
+func _to_hold(hold: Dictionary) -> Dictionary:
+	var label := WfEvaHud._sentence(hold["label"]).replace(" on the tank beside the hatch", "")
+	return _to(hold["p"], label, (ops.drone if ops.active == "drone" and not ops.docked else ops.suit).global_position)
+
+func _to(p: Vector3, label: String, from: Vector3) -> Dictionary:
+	return {"p": p, "label": label, "distance_m": from.distance_to(p)}
 
 func step(dt: float) -> void:
 	if not running:
@@ -127,7 +210,7 @@ func step(dt: float) -> void:
 					_next()
 				elif t_stage > 1.0 and not done_flags.has("over"):
 					done_flags["over"] = true
-					ops.say("Stage 6 used %.3f kg of drone gas (limit 0.20): fly it again slower (F6 checkpoint), or carry on in free mode." % (gas0 - ops.drone_gas.n2_kg), false)
+					ops.say("This step used %.3f kg of drone gas (limit 0.20). %s starts the step again: fly it slower." % [gas0 - ops.drone_gas.n2_kg, ops.key("evaops.reset")], false)
 		6:
 			if ops.rescues > rescues_before or (done_flags.has("seated") and ops.suit_dv_available() > 0.5):
 				_next()

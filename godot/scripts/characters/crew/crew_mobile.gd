@@ -1,7 +1,10 @@
 class_name WfCrewMobile
 extends RefCounted
-## Writes a role's reduced model for phones: fewer triangles, a smaller texture, the same skeleton, corrective shapes and clips, so every pose,
-## reach and attachment point works on it unchanged.
+## Writes a role's reduced model for phones: fewer triangles, a smaller texture, the clips the crew at work need. Skeleton and corrective
+## shapes stay the same, so every reach and attachment point works on it unchanged. The textures are flat colours: written without loss they
+## pack smaller than with JPEG's noise in them.
+
+const CLIPS := ["idle", "walk", "sit", "drift"]
 
 static func bake(role: String, dir: String, triangle_share: float, texture_px: int) -> Dictionary:
 	var source: String = dir.path_join(WfCrewFigure.ROLES[role]["model"] + ".glb")
@@ -23,11 +26,10 @@ static func bake(role: String, dir: String, triangle_share: float, texture_px: i
 	for name in player.get_animation_library_list():
 		var library := player.get_animation_library(name)
 		for clip in library.get_animation_list():
-			if clip.begins_with("stage_"):
+			if not clip in CLIPS:
 				library.remove_animation(clip)
 	var doc := GLTFDocument.new()
-	doc.image_format = "JPEG"
-	doc.lossy_quality = 0.85
+	doc.image_format = "PNG"
 	var state := GLTFState.new()
 	var err := doc.append_from_scene(model, state)
 	if err == OK:

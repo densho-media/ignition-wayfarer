@@ -231,6 +231,11 @@ func trail_behind(linear_velocity: Vector3, angular_velocity: Vector3, dt: float
 	_linear_was = linear_velocity
 	_angular_was = angular_velocity
 
+## After a knock the loose limbs swing on for a moment.
+func swing_limbs() -> void:
+	if motion != null:
+		motion.swing = 1.0
+
 ## The weightless body for one rendered frame: `state` is tuck, climb, pull, glide or drift; starting to glide pushes off first, ending it
 ## catches the hold first. `travel` (m, along the head) is where the hands are on their rail: for climb the height of the soles above a rung.
 func weightless(state: String, travel: float, dt: float) -> void:

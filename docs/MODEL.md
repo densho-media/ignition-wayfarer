@@ -2330,6 +2330,13 @@ utility row.
   visit in `web/engineering/build-yard.js` and `yard-*.js`. A visitor may take the visit as a trainee (#201, `web/play/trainee-route.js`): the
   browser keeps the place, the systems engineer's lessons stand beside each stop, and the route goes on at Walk inside, where the start page
   puts the crew shift forward and shows how far the inspection above has come. Nothing is locked, and a visitor who does not join stores nothing.
+- **A working radiator blade (#247).** Ship 3D (`viewer/#blade=3…`, `web/viewer/blade.js`) shows one of the three HOT blades in place, alone or cut
+  across a section, with the drawn lithium route, the service places and one section that can be shut off and opened again. Its data
+  (`build.blade_file`, `src/wayfarer/blade_inspection.py`) come from the generators' inputs: section S0 and the six equal H6a sections, the area
+  of the emitting cells in each, the trunk and branch lines, the part names. Shutting a section scales the drive's part of the HOT rejection with the
+  fed area and gives the drive share or the sheet temperature (fourth power) that closes the heat: CALCULATED, uniform temperature, view-factor
+  changes ignored. OPEN: flow rates, loop temperatures and the degraded-mode matrix (OD-010); the return branches from the sheet to the
+  return trunks are not modelled. Display only: no part, area or parameter changes. The cut copies materials with a clipping plane.
 - **One visit through every part (#203).** The route goes on from the inspection to the habitat tour, three suggested simulations (dust,
   energy budget, Fiji Drive) and the helm, where the ship they followed stands moored at the Yard; its departure ends the route. The
   walk, the spacewalk and the helm keep the visitor's place, tour, lessons and flight in the ship session of the browser tab, so
@@ -2456,13 +2463,14 @@ model's tolerance and plays five strategies through Use and Ops. Tests: `tests/t
 **Ring services (SYS-003).** `src/wayfarer/ring_services.py` keeps both habitat rings as one well-mixed volume each (466.4 m³, SYS-001's
 resolution): cabin temperature, water vapour and CO₂. It also models the cooling chain that holds them (a CHX fan over an ε-NTU coil,
 a proportional temperature control valve, two coolant pumps, a heat pump at 0.5 of Carnot into the 320 K cold loop, with normal and
-economy setpoints), the electrical side (G1/G2 on buses A/B while the plant runs; the 2 MWh main battery through converters BC-A/BC-B;
+economy setpoints; the coil's surface temperature is the root of its heat and condensation equations, found to 10⁻¹⁰ K with the heat
+pump's capacity limit), the electrical side (G1/G2 on buses A/B while the plant runs; the 2 MWh main battery through converters BC-A/BC-B;
 a tie breaker; trips on overload; each ring's survival packs for its survival loads only; the pulse bank's 200 kWh charge for a
 restart) and the line-replaceable parts (ECLSS fan, coolant pump, converter families). Crew loads come from BVAD 2022 and the owner's
 1.0 kg/d CO₂. Every watt drawn in a ring heats it. Water, CO₂, heat, coolant, energy and parts ledgers close. The architecture, the
 capacities and the loads are PROTOTYPE (the whole-ship load `power.rating` and the survival reserve's capacity are OPEN). The
 package `wf_ring_services.json` carries a model proof; `godot/scripts/systems/ring_services.gd` (`WfRingServices`) must reproduce it
-at relative 10⁻⁹ before a scenario starts. Tests: `tests/test_ring_services.py` (8).
+at relative 10⁻⁹ before a scenario starts. Tests: `tests/test_ring_services.py` (11).
 
 **Deadship DS-2C "Borrowed Air" and DS-3 "Dark Bus" (training challenges, unscored).** Both run on SYS-003 through one scenario machine,
 `src/wayfarer/ship_ops.py` (`Run`), mirrored by `godot/scripts/deadship/ship_ops.gd` (`WfShipOps`). The scenarios

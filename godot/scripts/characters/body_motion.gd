@@ -24,6 +24,8 @@ const TRAIL_MAX_DEG := 15.0
 const TRAIL_FULL_M_S2 := 0.35
 const TRAIL_STIFFNESS := 26.0
 const TRAIL_DAMPING := 6.0
+const SWING_WIDER := 2.6
+const SWING_SETTLES_S := 0.9
 
 enum Foot { FREE, HELD, STEPPING }
 
@@ -32,6 +34,7 @@ var ground: Node3D = null
 var hold_feet := false
 var linear_acceleration := Vector3.ZERO
 var angular_acceleration := Vector3.ZERO
+var swing := 0.0                     # 1 right after a knock: the limbs swing wider for a moment
 
 var _yaw := 0.0
 var _pitch := 0.0
@@ -185,6 +188,8 @@ func _trail_limbs(skeleton: Skeleton3D, dt: float) -> void:
 		return
 	var centre := skeleton.get_bone_global_pose(skeleton.find_bone("pelvis")).origin
 	var still := true
+	swing = move_toward(swing, 0.0, dt / SWING_SETTLES_S)
+	var reach := deg_to_rad(TRAIL_MAX_DEG) * lerpf(1.0, SWING_WIDER, swing)
 	for limb in TRAIL:
 		for side in ["l", "r"]:
 			var bone := "%s_%s" % [limb, side]
@@ -194,7 +199,7 @@ func _trail_limbs(skeleton: Skeleton3D, dt: float) -> void:
 			var pose := skeleton.get_bone_global_pose(i)
 			var along := pose.basis.y.normalized()
 			var lag := -(push + spin.cross(pose.origin + along * 0.3 - centre))
-			var strength := tanh(lag.length() / TRAIL_FULL_M_S2) * deg_to_rad(TRAIL_MAX_DEG) * float(TRAIL[limb])
+			var strength := tanh(lag.length() / TRAIL_FULL_M_S2) * reach * float(TRAIL[limb])
 			var want := along.cross(lag.normalized()) * strength if lag.length() > 1e-4 else Vector3.ZERO
 			var x: Vector3 = _trail.get(bone, Vector3.ZERO)
 			var v: Vector3 = _trail_speed.get(bone, Vector3.ZERO)

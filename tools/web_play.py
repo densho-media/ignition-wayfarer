@@ -68,6 +68,7 @@ VOYAGE_CHECK = ['--script', 'res://scripts/flight/check_voyage.gd', '--']   # #2
 FORWARD_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '120000', '--', '--check-forward', '--tour']
 HELM_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-helm']
 MENTOR_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '90000', '--', '--check-mentor']
+CREW_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '90000', '--', '--check-crew-routines']
 LAP_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-lap']
 RETURN_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-return']
 SPLIT_PACKS = True                # #122: the Web package as a core pack and resource packs named by their inputs; False builds one pack
@@ -160,15 +161,16 @@ def export_presets(tools, shell, packs=None):
 
 
 def pack_resources(project):
-    """{pack: [res:// files]}: the imported ship, the walk's character, the spacewalk's suit and drone, and the engineer the walk
-    fetches after it has opened (glTF and textures)."""
+    """{pack: [res:// files]}: the imported ship, the walk's character, the spacewalk's suit and drone, and the engineer and
+    the rest of the crew the walk fetches after it has opened (glTF and textures)."""
     characters = project / 'generated/characters'
     found = sorted(p for p in characters.iterdir() if p.suffix in ('.glb', '.png', '.jpg')) if characters.exists() else []
     res = lambda p: 'res://' + p.relative_to(project).as_posix()
     return {'ship': ['res://generated/wayfarer_docked.glb'],
             'interior': [res(p) for p in found if p.name.startswith(INTERIOR_CHARACTERS)],
             'eva': [res(p) for p in found if p.name.startswith(EVA_CHARACTERS)],
-            'engineer': [res(p) for p in found if p.name.startswith(Path(play_characters.ENGINEER_FILE).stem)]}
+            'engineer': [res(p) for p in found if p.name.startswith(Path(play_characters.ENGINEER_FILE).stem)],
+            'crew': [res(p) for p in found if p.name.startswith(Path(play_characters.CREW_FILE).stem)]}
 
 
 def resource_uids(project, resources):
@@ -321,6 +323,10 @@ def mentor_result(log):
     return marked_result(log, 'WF_GODOT_MENTOR')
 
 
+def crew_result(log):
+    return marked_result(log, 'WF_GODOT_CREW_ROUNDS')
+
+
 def marked_result(log, marker):
     text = Path(log).read_text(errors='replace')
     line = next((l for l in text.splitlines() if l.startswith(marker + ' ')), None)
@@ -425,6 +431,8 @@ NATIVE_CHECKS_LONGEST_FIRST = (
     NativeCheck('return', [], RETURN_CHECK, return_result, False),
     NativeCheck('mentor_weight', [], [*MENTOR_CHECK, '--only=weight'], mentor_result, True),
     NativeCheck('mentor_life', [], [*MENTOR_CHECK, '--only=life'], mentor_result, True),
+    NativeCheck('crew_a', [], [*CREW_CHECK, '--ring=A'], crew_result, True),
+    NativeCheck('crew_b', [], [*CREW_CHECK, '--ring=B'], crew_result, True),
     NativeCheck('eva_ops', ['--fixed-fps', '60'], EVA_CHECK, eva_result, False),
     NativeCheck('inspection', [], INSPECTION_CHECK, inspection_result, False),
     NativeCheck('airlock', [], AIRLOCK_CHECK, airlock_result, False),

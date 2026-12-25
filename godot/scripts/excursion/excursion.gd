@@ -35,6 +35,7 @@ const LEAN_RETURN_RAD_S := 1.0
 const ARM_PROBE_HEIGHTS_M := [1.12, 0.95, 0.78]
 const ARM_PROBE_ACROSS_M := [-0.25, -0.12, 0.0, 0.12, 0.25]
 const WALK_RADIUS_M := 0.30      # PROTOTYPE: shoulders and arms on a deck; the lines keep the rig profile's radius their clearances are derived for
+const NEAR_M := 0.03
 const LOOK_REST_S := 1.2         # the view turns along the path again this long after the visitor last turned it
 const EYE_DRAWN_RATE_S := 3.0
 const PAGE_BELOW_THE_VIEW_RAD := 0.22
@@ -130,6 +131,7 @@ var hud_prompt := WfKeyText.label(17)
 var hud_status := Label.new()
 var hud_check := WfKeyText.label(15)
 var hud_width := {}               # HUD label -> the widest it may get before its text wraps
+var _ring_seen := false
 var steps_open := false           # the shift's and the excursion's step list, folded into Map
 var ring_map: Control = null
 var learning: WfLearning = null   # UJ-013 learning stations (WHAT / WHY / SHOW ME), from the package
@@ -155,6 +157,7 @@ var loco_params := {}
 var jump_queued := false
 var spawn_at := Vector3.ZERO
 var follow_cam := WfFollowCamera.new()
+var way_cam := WfWayCameras.new(self)
 var fittings: WfNearbyFittings = null
 var see_through: WfSeeThrough = null
 var arm_clearance: WfArmClearance = null
@@ -174,6 +177,7 @@ var tour_pointer: WfTourPointer = null
 var mentor: WfHabitatMentor = null
 var ending: WfEnding = null
 var mentor_check: WfMentorCheck = null
+var crew_routines_check: WfCrewRoutinesCheck = null
 var ship_map: WfShipMap = null       # the 3D ship map (Map): the way to any checkpoint
 var _map_holds_body := false
 var set_view: WfSetView = null
@@ -430,6 +434,9 @@ func _ready() -> void:
 	elif "--check-mentor" in OS.get_cmdline_user_args():
 		mentor_check = WfMentorCheck.new()
 		mentor_check.run(self)
+	elif "--check-crew-routines" in OS.get_cmdline_user_args():
+		crew_routines_check = WfCrewRoutinesCheck.new()
+		crew_routines_check.run(self)
 	elif "--check-lap" in OS.get_cmdline_user_args():
 		lap_check = WfLapCheck.new()
 		lap_check.run(self)
@@ -812,7 +819,7 @@ func _spawn() -> void:
 			ch.visible = false
 	add_child(view_root)
 	view_root.add_child(camera)
-	camera.near = 0.03
+	camera.near = NEAR_M
 	camera.far = 2000.0
 	camera.current = true
 	lamp.omni_range = 9.0
@@ -1179,9 +1186,7 @@ func _unhandled_input(e: InputEvent) -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		return
 	if e is InputEventMouseMotion and (Input.mouse_mode == Input.MOUSE_MODE_CAPTURED or e.button_mask & MOUSE_BUTTON_MASK_RIGHT):
-		yaw -= e.relative.x * LOOK_SENS
-		pitch = clampf(pitch - e.relative.y * LOOK_SENS, -1.45, 1.45)
-		_look_rest_s = 0.0
+		_turn_view(e.relative * LOOK_SENS)
 		return
 	if e.is_action_pressed("ui.cancel") and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -1226,6 +1231,7 @@ func _unhandled_input(e: InputEvent) -> void:
 	get_viewport().set_input_as_handled()
 
 func _toggle_ship_map() -> void:
+	_texts_read_again()
 	if ship_map.visible:
 		ship_map.close_map()
 	else:
@@ -1234,6 +1240,10 @@ func _toggle_ship_map() -> void:
 
 ## Map on the shift and the excursion: the ring map, then the step list with it, then neither. A phone and the trainings have no folded list.
 func _cycle_map() -> void:
+	_texts_read_again()
+	if not _ring_seen:
+		steps_open = not steps_open
+		return
 	if ring_map.visible and not steps_open and not _training() and not WfInput.compact():
 		steps_open = true
 		return
@@ -1263,6 +1273,16 @@ func ref_basis() -> Basis:
 	if fwd.length() < 0.2:
 		fwd = Vector3.BACK - up * Vector3.BACK.dot(up)
 	return Basis.looking_at(fwd.normalized(), up)
+
+func _turn_view(by: Vector2) -> void:
+	if by.length() <= 1e-6:
+		return
+	if way_cam.on_the_way:
+		way_cam.turn(by)
+		return
+	yaw -= by.x
+	pitch = clampf(pitch - by.y, -1.45, 1.45)
+	_look_rest_s = 0.0
 
 func look_basis() -> Basis:
 	return ref_basis() * Basis.from_euler(Vector3(pitch, yaw, 0))
@@ -1976,7 +1996,7 @@ func _walk_target() -> String:
 	var mentor_acts := mentor != null and mentor.use_label() != ""
 	if mentor_acts and actor.global_position.distance_to(mentor.use_place()) < MENTOR_REACH_M:
 		cand["mentor"] = mentor.use_place()
-	if mentor_acts and mentor.has_the_word() and cand.has("mentor"):
+	if mentor != null and mentor.keeps_use() or mentor_acts and mentor.has_the_word() and cand.has("mentor"):
 		return "mentor"
 	for id in cand:
 		var to: Vector3 = (cand[id] as Vector3) - actor.global_position
@@ -2209,14 +2229,15 @@ func _process(dt: float) -> void:
 		rc = mentor.remote_camera()
 	if rc.is_empty():
 		rc = ending.remote_camera()
+	way_cam.step_outside_view(dt)
+	if rc.is_empty():
+		rc = way_cam.remote_camera()
 	var f: Dictionary = _frame_pivot() if rc.is_empty() else frames[rc.get("frame", "STATIONARY")]     # a station's remote camera rides the stationary ship
 	if view_root.get_parent() != f["node"]:
 		view_root.reparent(f["node"], false)
 	view_root.transform = Transform3D(Basis.IDENTITY, -f["rest"])
-	var lk := WfInput.take_look()
-	yaw -= lk.x
-	pitch = clampf(pitch - lk.y, -1.45, 1.45)
-	_look_rest_s = 0.0 if lk.length() > 1e-6 else _look_rest_s + dt
+	_look_rest_s += dt
+	_turn_view(WfInput.take_look())
 	_keep_view_through_a_turn_of_the_body()
 	_turn_view_along_the_path(dt)
 	_follow_the_eye(dt)
@@ -2227,12 +2248,18 @@ func _process(dt: float) -> void:
 	var eye := actor.global_position + up * (EYE_UP if not tucked() else 0.2)
 	var local := Transform3D(look, eye)
 	var seen_from_outside := view_out and _side_visit() == null
-	if seen_from_outside:
+	way_cam.step(dt)
+	var way_view := way_cam.view(f) if way_cam.on_the_way and rc.is_empty() else {}
+	if not way_view.is_empty():
+		local = way_view["place"]
+		follow_cam.restart()
+	elif seen_from_outside:
 		local = _follow_camera(look, up, dt)
 	else:
 		follow_cam.restart()
 	body_vis.visible = seen_from_outside
-	_see_the_figure(local, up, dt)
+	camera.near = way_view.get("near_m", NEAR_M)
+	_see_the_figure(local.translated_local(Vector3.FORWARD * camera.near), up, dt)
 	if not rc.is_empty():
 		var ce := Vector3(rc["eye"][0], rc["eye"][2], -rc["eye"][1])
 		var ct := Vector3(rc["target"][0], rc["target"][2], -rc["target"][1])
@@ -2240,6 +2267,10 @@ func _process(dt: float) -> void:
 		body_vis.visible = false
 	camera.transform = local
 	camera.fov = field_of_view_now + (WfFollowCamera.ROOM_VIEW_WIDER_DEG * follow_cam.wide if seen_from_outside else 0.0)
+	if way_view.has("fov_deg"):
+		camera.fov = way_view["fov_deg"]
+	elif rc.has("fov_deg") and not _upright():
+		camera.fov = rc["fov_deg"]
 	_show_gravity_dial()
 	refusal_t = maxf(refusal_t - dt, 0.0)
 	_update_lamps()
@@ -2457,6 +2488,9 @@ func _room_here() -> String:
 				return q["id"]
 	return ""
 
+const DIAL_PX := Vector2(150, 160)
+const UPRIGHT_PHONE_DIAL_PX := Vector2(130, 140)
+
 func _show_gravity_dial() -> void:
 	if gravity_dial == null:
 		gravity_dial = WfGravityDial.new()
@@ -2465,9 +2499,9 @@ func _show_gravity_dial() -> void:
 	gravity_dial.visible = move == "LINE" and line.zone != "SHIP" and ls >= float(line.marks["port"]) and (_page() == null or mentor != null and _page() == mentor.card)
 	if not gravity_dial.visible:
 		return
-	gravity_dial.size = Vector2(150, 160)
+	gravity_dial.size = UPRIGHT_PHONE_DIAL_PX if WfInput.compact() and _upright() else DIAL_PX
 	var under_the_buttons := ring_map.position + Vector2(ring_map.size.x - gravity_dial.size.x, ring_map.size.y + SET_VIEW_BUTTON_ROW_PX)
-	var fits_below := under_the_buttons.y + gravity_dial.size.y < get_viewport().get_visible_rect().size.y * 0.6
+	var fits_below := WfInput.compact() and _upright() or under_the_buttons.y + gravity_dial.size.y < get_viewport().get_visible_rect().size.y * 0.6
 	gravity_dial.position = under_the_buttons if fits_below else ring_map.position + Vector2(-gravity_dial.size.x - 10.0, GOAL_LINE_ROW_PX)
 	gravity_dial.show_field(actor.field_now.length() / 9.80665, _deck_load() / 9.80665,
 		"%s skip the climb" % key("exc.jump") if can_skip_climb() else "")
@@ -2785,7 +2819,7 @@ func _update_lamps() -> void:
 	if _lamp_t < 0.25:
 		return
 	_lamp_t = 0.0
-	var eye := camera.global_position
+	var eye := camera.global_position - camera.global_basis.z * camera.near
 	var near: Array = []
 	for l in lamps:
 		l.visible = false
@@ -2823,6 +2857,7 @@ func _hud() -> void:
 	ring_map.host = self
 	ring_map.position = Vector2(1280 - 250, 12)
 	ring_map.size = Vector2(238, 238)
+	ring_map.visible = false
 	layer.add_child(ring_map)
 	get_viewport().size_changed.connect(_layout)
 	_layout()
@@ -2845,11 +2880,12 @@ func _layout() -> void:
 		hud_prompt.position.x = 12.0
 		hud_check.visible = false
 		hud_status.visible = false
-		ring_map.size = Vector2(150, 150)
+		var map_side := 150.0 if _training() else WfExcursionMap.PHONE_SIDE_PX
+		ring_map.size = Vector2(map_side, map_side)
 		var map_y := 74.0
 		if WfInput.touch != null:                 # under the touch utility row (an upright phone drops it below the page's Exit row)
 			map_y = maxf(map_y, WfInput.touch.util_top(sz) + WfInput.touch.TARGET + 10.0)
-		ring_map.position = Vector2(sz.x - 162, map_y)
+		ring_map.position = Vector2(sz.x - 12.0 - map_side, map_y)
 		return
 	hud_width = {hud_goal: minf(760.0, sz.x - 290.0), hud_prompt: minf(900.0, sz.x - 36.0 - (WfMentorCard.WIDE_PX + 48.0 if mentor != null and mentor.card.visible else 0.0)), hud_check: 420.0}
 	ring_map.position = Vector2(sz.x - 250, 12)
@@ -2868,6 +2904,32 @@ func _show_text(box: RichTextLabel, plain: String) -> void:
 		box.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		box.custom_minimum_size.x = widest
 	box.size = Vector2(box.custom_minimum_size.x, 0.0)
+
+const TEXT_READ_IN_S := 5.0
+const TEXT_FADES_IN_S := 0.6
+
+## On a phone the goal and the prompt give the picture back once they have been read, and return when they say something new; a changed
+## number alone is nothing new. The trainings keep theirs, which show readings.
+func _let_read_texts_fade(dt: float) -> void:
+	for box in [hud_goal, hud_prompt]:
+		var says := _without_numbers(str(box.get_meta("shown", "")))
+		if says != box.get_meta("says", "") or not box.visible:
+			box.set_meta("says", says)
+			box.set_meta("read_for_s", 0.0)
+		box.set_meta("read_for_s", float(box.get_meta("read_for_s", 0.0)) + dt)
+		var left := 1.0 - (float(box.get_meta("read_for_s")) - TEXT_READ_IN_S) / TEXT_FADES_IN_S
+		box.modulate.a = clampf(left, 0.0, 1.0) if WfInput.compact() and not _training() else 1.0
+
+func _texts_read_again() -> void:
+	for box in [hud_goal, hud_prompt]:
+		box.set_meta("read_for_s", 0.0)
+
+static func _without_numbers(text: String) -> String:
+	var out := ""
+	for c in text:
+		if not c in "0123456789.":
+			out += c
+	return out
 
 ## The open training page (a learning station or Deadship), or null.
 func _page() -> Control:
@@ -2889,6 +2951,9 @@ func _page() -> Control:
 ## it is open (the page names the step and the next action, the touch buttons the actions) and come back when it closes. The player's
 ## own Map choice is kept.
 func _page_hud() -> void:
+	if not _ring_seen and ring_index() >= 0:
+		_ring_seen = true
+		ring_map.visible = true
 	var hide := WfInput.compact() and _page() != null or ending.showing != ""
 	hud_goal.visible = not hide
 	hud_prompt.visible = not hide
@@ -2989,9 +3054,9 @@ func _step_text() -> String:
 	if ctl.busy():
 		return "Hold still on the rail until the rings are ready."
 	if move == "WALK":
-		if _training():
+		if _training() or mentor != null and (mentor.has_the_word() or _walk_target() == "mentor"):
 			return ""
-		if _at_a_shut_ladder() and not (mentor != null and mentor.has_the_word()):
+		if _at_a_shut_ladder():
 			return "The hatch above this ladder is shut. The way up is in %s." % WfDeckWay.ladder_room(self, WfFrames.ring_index(walk_zone))
 		if tour != null:
 			return tour.deck_step()
@@ -3110,7 +3175,7 @@ func use_label() -> String:
 	if ls_i >= 0 and (learning.open == ls_i or w == ""):
 		return "Use · %s" % (learning.next_label() if learning.open == ls_i else "learn")
 	if w == "mentor":
-		return "Use · " + mentor.use_label()
+		return "Use · " + mentor.use_label() if mentor.use_label() != "" else ""
 	if w == "ladder":
 		return "Use · climb ladder"
 	if w != "":
@@ -3197,7 +3262,7 @@ func _action_lines() -> Array:
 	elif ls_i >= 0 and (learning.open == ls_i or target == ""):
 		out.append("%s %s" % [key("exc.use"), learning.next_label() if learning.open == ls_i else "learning point: " + learning.title(ls_i)])
 	elif target == "mentor":
-		if not mentor.card.visible:
+		if use_now != "" and not mentor.card.visible:
 			out.append("%s %s" % [key("exc.use"), use_now])
 	elif target == "ladder":
 		out.append("%s climb the ladder" % key("exc.use"))
@@ -3220,7 +3285,7 @@ func _action_lines() -> Array:
 
 ## The learning station in reach while walking a ring, -1 none.
 func _learning_in_reach() -> int:
-	if learning == null or move != "WALK" or mentor != null and mentor.topic != "":
+	if learning == null or move != "WALK" or mentor != null and mentor.has_the_word() and learning.open < 0:
 		return -1
 	return learning.in_reach(actor.global_position, walk_zone)
 
@@ -3235,7 +3300,7 @@ func _place_desktop_hud() -> void:
 
 ## Where the tour's marker may not stand: the HUD's boxes and the ring map.
 func pointer_obstacles() -> Array:
-	return [hud_goal, hud_prompt, hud_check, hud_status, ring_map, gravity_dial, _page(), set_view.open_button if set_view != null else null].filter(func(c): return c != null and c.is_visible_in_tree()) \
+	return [hud_goal, hud_prompt, hud_check, hud_status, ring_map, gravity_dial, _page(), set_view.open_button if set_view != null else null].filter(func(c): return c != null and c.is_visible_in_tree() and c.modulate.a > 0.0) \
 		.map(func(c): return (c as Control).get_global_rect())
 
 func _step_list() -> Array:
@@ -3326,6 +3391,7 @@ func _update_hud() -> void:
 		hud_prompt.position.y = hud_goal.position.y + hud_goal.size.y + 6.0     # the goal's height follows its text
 	else:
 		_place_desktop_hud()
+	_let_read_texts_fade(get_process_delta_time())
 	var g := actor.field_now.length() / 9.80665
 	_tell_about_the_spin(g)
 	_quiet_g = lerpf(_quiet_g, g, minf(1.0, get_process_delta_time() * 1.5))

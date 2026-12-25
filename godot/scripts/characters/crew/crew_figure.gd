@@ -61,7 +61,7 @@ var _time := 0.0
 var _drift := Vector3.ZERO                                  # turn (rotation vector) away from the anchored attitude
 var _drift_speed := Vector3.ZERO
 
-func setup(as_role: String, records: Dictionary, dir := "res://generated/characters", as_variant := "full") -> bool:
+func setup(as_role: String, records: Dictionary, dir := "res://generated/characters", as_variant := "full", kit: Variant = null) -> bool:
 	role = as_role
 	variant = as_variant
 	_profile = ROLES[role]
@@ -85,7 +85,7 @@ func setup(as_role: String, records: Dictionary, dir := "res://generated/charact
 	anatomy = hands.anatomy
 	posture.anatomy = anatomy
 	_free_the_eyes()
-	for part in _profile["kit"]:
+	for part in _profile["kit"] if kit == null else kit:
 		WfCrewKit.wear(self, part)
 	rig.play("idle")
 	ok = true

@@ -52,6 +52,15 @@ Everything here is PROTOTYPE or SIMULATION_ONLY. FLIGHT_EVA stays HOLD. The engi
   from the body to the camera's place, so it stops 20 cm in front of every surface. Where the place behind the view is blocked it slides round
   the body to the nearest bearing with room, instead of falling back to the eyes. A room opens with a wider view for 2 s.
   `see_through.gd` fades pipes, rails and shelves that stand between camera and figure, and the figure itself within 0.7 m of the camera.
+- **Between the rings** (`way_cameras.gd`). In third person the gate, the transfer drum and the tube's bends are shown by chosen cameras
+  instead of the free one, in both directions. Gate and bends: from the side, in the plane of the bends, cut open 0.5 m in front of the
+  body, so the camera never turns on the way. Drum: along the ship's axis, cut open at the drum's middle, so the drum is seen gaining or
+  losing speed against the ring's tubes; the picture then turns along with the ring. Looking round leans the view up to 34° and it returns.
+  First person is unchanged.
+- **Undocking and docking** (`way_cameras.gd`). From the request until the change is over, the view is outside: the station leaves or
+  returns and both rings start or stop. A step brings the visitor back inside.
+- **On a phone** the goal and the prompt fade 5 s after they last said something new; Map brings them back. The ring map there is 112 px and
+  shows ring and share walked in its middle. The trainings keep their texts and their larger map. The ring map first appears in a ring.
 - **Training reset (R).** Back to the landing, standing still; labelled and counted. Only on ring A's deck.
 - **Run** (LOCO-003). Run held runs in any direction but straight back. On a touch screen the stick pushed to its rim (90 % of its
   radius) runs, and a Jump button shows while walking: the phone had neither, so a phone player could only walk.
@@ -117,13 +126,13 @@ worked alone with the engineer on the headset. Use and Ops do everything; the ca
 
 - **Places** come from `src/wayfarer/habitat_mentor.py` (`wf_habitat_mentor.json` in the package): the standing places and levers are placed
   against the fit-out's own records, PROTOTYPE.
-- **The figure** (`deck_engineer.gd`) hangs on ring A's pivot and walks the corridor lane, opens doors ahead, and waits when the visitor falls
+- **The figure** (`deck_person.gd`) hangs on ring A's pivot and walks the corridor lane, opens doors ahead, and waits when the visitor falls
   behind. The decks are flat, so their radius runs from 28.0 to 28.152 m; the feet follow the circuit's line, not one radius.
 - **Seeing it.** The view turns to the engineer when they set off and the walk's marker stays on them; it turns to a lever the visitor
   steps up to, and shows the lever close by for 2.4 s while it moves. During a lesson Use belongs to the engineer: no learning point or
   ladder is offered beside it.
 - **Certainty.** The card marks physics, ship design and what is open (the area the ring's own heat-rejecting surfaces need).
-- **Limits.** Ring A only. Without the engineer's pack the walk is unchanged. The visitor's own hand doesn't visibly take the lever.
+- **Limits.** The lessons are on ring A only. Without the engineer's pack the walk is unchanged. The visitor's own hand doesn't visibly take the lever.
 
 **Check** `-- --check-mentor [--only=weight|life] [--shots=DIR]` (`check_mentor.gd`, WF_GODOT_MENTOR, in the web package's native checks):
 
@@ -135,6 +144,44 @@ worked alone with the engineer on the headset. Use and Ops do everything; the ca
 | CO₂ limit after the stop; heat limit after the stop | 9.6 h; 17 min |
 | the engineer's hand on the ball and under the lamp | 0.0 m off |
 | leading: widest gap, distance on arrival | 6.0 m, 4.0 m |
+
+### The crew's rounds in both rings
+
+Four crew roles work, maintain and rest in the rings (#244, SIMULATION_ONLY, PROTOTYPE): the engineer and a grower in ring A, a fabricator
+and a medic in ring B. They are roles, never named persons. Each goes round three duties in about 190 s and starts again.
+
+| Role | Duties | Hands on |
+| --- | --- | --- |
+| engineer | air unit, water unit, workshop filter | handle and wrench, handle, filter frame |
+| grower | upper trays, table, berths | seedlings, seated rest, blanket |
+| fabricator | glove box, parts bins, wash-room door | glove ports, bin labels, door pull |
+| medic | treatment couch, resource board, table | straps, air and water columns, seated rest |
+
+- **One document.** `src/wayfarer/crew_routines.py` writes `wf_crew_routines.json`: standing places, ways and hand contacts read off the
+  fit-out's own elements. Run alone, it prints what stands in the way of a round; `tests/test_crew_routines.py` holds that empty.
+- **Worked out, not simulated.** `crew_shift.gd` gives place, duty and way for any moment from the person's own time: the ship's clock less
+  the time they stood still for the visitor (kept in `WfSession.habitat`). Nobody is stepped while out of sight, and an interruption only
+  stops that time, so the round goes on from the same place (rule from #283).
+- **Figures only for whom one can see.** `ring_crew.gd` draws a figure within 24 m in the visitor's own ring; beyond that the ring's ceiling
+  hides the deck. The two crew models (1.1 MB each) load after the walk has opened. The role's colour replaces the blue of the shared
+  outfit in the shader (`crew_dress.gdshader`), without another model.
+- **Beside somebody.** Use talks (what they do, why), shows the hands at work close by for 6.5 s, then walks along to the next duty; Ops
+  lets them carry on. They hold doors open, wait for a visitor who falls behind and stop before one who stands in the way. While
+  somebody talks, Use belongs to the talk and no other hint is shown. The ring map has a dot in each person's colour.
+- **The engineer's lessons** interrupt the same round. A visitor who doesn't answer the greeting within 45 s isn't waited for; beside the
+  engineer at work, "What can I try?" offers the lessons.
+- **Limits.** The figures aren't solid. The glove box, filter, blanket and seedlings don't move under the hands; the wrench does. Crew
+  don't react to the trainings' failures, change rings or meet each other.
+
+**Check** `-- --check-crew-routines [--ring=A|B] [--shots=DIR]` (`check_crew_routines.gd`, WF_GODOT_CREW_ROUNDS, in the web package's native checks):
+
+| check | result (2026-12-25, native in the cloud) |
+| --- | --- |
+| the same moment 40 rounds later | within 0.01 mm |
+| a body swept along every way against the walk's own surfaces, doors apart | touches nothing |
+| settled hands against what they should touch, every duty | within 12 mm |
+| talk, watch the hands, walk along, let go | the round goes on from where it stood still |
+| all four rounds with nobody in sight | about 0.03 ms a frame, no figure processed |
 
 ## Movement design (LOCO-003): why the first walk read as a robot
 
@@ -251,7 +298,7 @@ session store's JSON round trip, and the work station shows it after re-entry.
 - **Start.** `#exterior-walkway` (`-- --walkway`) starts on the **magnetic walkway** (below) in DRIFT (no field at all): standing, both boots attached, the
   drone docked, the tether clipped to rail anchor ANC_AFT_00. The default `#exterior` is the flight round the ship
   ([EVA_OPERATIONS.md](EVA_OPERATIONS.md), owner 2026-12-23). `#exterior-hatch` (`-- --hatch`, the EVA check) is the old start at the
-  airlock hold; `#exterior-first-flight` starts the guided First Flight. F5 resets to the start you came from.
+  airlock hold; `#exterior-first-flight` starts the guided First Flight. Backspace resets to the start you came from.
 - **Boots** (`scripts/eva/mag_boots.gd`, `WfMagBoots`; `data/eva_ops.toml [mag_boots]`). Each boot has its own state: OFF, SEEK (pad
   on, attaches when its sole is within 20 mm of the plate, closing below 0.30 m/s and within 25° of it), ATTACHED, SWING (lifted by the
   gait). The pad pull is a **bounded force**, 200 N per attached boot, added to the body like a field (`WfEvaBody`), never a joint. The
@@ -301,7 +348,7 @@ them; the Controls menu changes any key or runs the step-by-step setup again.
 | evaops | J / L | turn on the walkway, yaw when flying (*setup*) | `evaops.yaw_left/right` |
 | evaops | V | magnetic boots on / off (*setup*) | `evaops.boots`, new; V was free |
 | evaops | Space | push off a hold, or off the walkway | `evaops.push`, one key for both |
-| evaops | F5 | training reset | R is "thrust up" in EVA, so the reset stays on F5 |
+| evaops | Backspace | training reset, or the First Flight stage again | R is "thrust up" in EVA, and F5 reloads a browser page |
 
 Controls (the bottom-left button or F10) changes every row. E stays Use in both scenes.
 

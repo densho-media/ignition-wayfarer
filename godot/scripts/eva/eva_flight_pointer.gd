@@ -5,7 +5,7 @@ extends WfTourPointer
 
 const DRIFT_COLOR := Color(0.55, 0.95, 0.75)
 const SHOWN_FROM_M_S := 0.03
-const BELOW_THE_CARD_PX := 96.0
+const BELOW_THE_CARD_PX := 116.0
 
 func _init() -> void:
 	desktop_top_clear_px = BELOW_THE_CARD_PX
@@ -17,6 +17,8 @@ const TURNING_WORDS := "Turning toward the next stop…"
 
 func _draw() -> void:
 	text_box = Rect2()
+	if host != null and host.map_is_open():
+		return
 	super._draw()
 	if host != null and host.tour != null and host.tour.turning():
 		_draw_turn(host.tour.turned_fraction())
