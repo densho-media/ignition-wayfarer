@@ -124,6 +124,31 @@ centre_suit_m = [0.0, 1.16, -0.36] # in the suit frame (origin between the feet,
 hold_from_hatch_m = 3.25
 first_goal_from_hatch_m = 9.25     # the hatch start's first goal: the anchor this far forward along the same rail
 
+# The way out through the EVA airlock: trunk, chamber, outer hatch, and one unbroken handrail to the equipment station. The runtime draws it
+# inside the engineering model's solid airlock fitting (its outside size is kept). Lock size, doors, interior and cycle time are OPEN in the
+# sources (SP-11), so everything here is a PROTOTYPE training layout; the cabin pressure is the suit system's own (data/eva_suit.toml).
+[passage]
+clear_radius_m = 1.02              # free radius of the chamber inside the 1.1 m fitting
+inner_bulkhead_r_m = 1.35          # radius from the ship axis of the chamber's trunk end ...
+outer_bulkhead_r_m = 6.62          # ... and of the outer hatch frame's inner face
+trunk_opening_radius_m = 0.45      # the trunk's own opening (rig Crew_Connector_Airlock_EVA)
+inner_leaf_radius_m = 0.50
+outer_opening_radius_m = 0.66
+outer_leaf_radius_m = 0.70
+hatch_moves_s = 4.0                # a leaf's swing (training pace)
+cycle_s = 12.0                     # cabin pressure to vacuum or back, much faster than a real lock (training pace)
+vacuum_kpa = 0.5                   # the outer hatch is released below this ...
+equal_kpa = 0.5                    # ... and the inner one within this of the cabin
+suit_up_r_m = 3.3                  # where the hands hold while the hatches move: clear of both leaves
+handholds_r_m = [3.3, 4.7, 6.1]    # numbered holds on the chamber rail
+tether_anchor_r_m = 6.2
+hands_wait_within_m = 0.6           # along the rail from there, while the outer hatch is not open
+drone_socket_speed_m_s = 0.1       # the station draws the drone into its socket at this pace
+# The handrail as the hands follow it: [radius from the ship axis, metres forward of the hatch centre, lean of the body from straight out
+# (0) to flat along the hull (90), degrees]. It leaves the chamber along the forward wall, bends over the hatch rim and runs into the rail outside.
+rail = [[2.3, 0.90, 0], [3.3, 0.90, 0], [4.3, 0.90, 0], [5.2, 0.86, 0], [5.9, 0.72, 12], [6.45, 0.60, 32], [6.85, 0.62, 44],
+        [7.02, 0.86, 58], [6.96, 1.22, 72], [6.76, 1.62, 84], [6.65, 2.1, 90], [6.65, 2.6, 90]]
+
 # First Flight stage 2: how far forward of the hatch the hand-over-hand run along the rail ends.
 [first_flight]
 surface_goal_from_hatch_m = 4.75
