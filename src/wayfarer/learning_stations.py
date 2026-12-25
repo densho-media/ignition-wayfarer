@@ -68,7 +68,7 @@ def stations(s, root=ROOT):
                   f"The deck moves at {sp['rim_speed_m_s']:.1f} m/s. Anything that moves inside the ring is pushed sideways (Coriolis): "
                   f"{sp['coriolis_walk_g']:.3f} g when you walk at 1 m/s, {sp['coriolis_lift_g']:.3f} g on a mug lifted at 0.5 m/s.",
                   'So liquids slosh sideways and loose things drift: spill lips, rails and closed trays everywhere.'],
-             show_me=dict(kind='remote', text='Remote camera on the rings: they turn in opposite directions, so the ship does not. Press Use again to come back.', camera=dict(eye=[55.0, 75.0, 35.0], target=[88.0, 0.0, 0.0])),
+             show_me=dict(kind='remote', text='Remote camera on the rings: they turn in opposite directions, so the ship does not.', camera=dict(eye=[55.0, 75.0, 35.0], target=[88.0, 0.0, 0.0])),
              sources=sp['sources']+['Coriolis: 2 x omega x v, derived', 'mess fit-out: ra3_garden (PROTOTYPE, L4_VISUAL_CANDIDATE)'],
              status='rates WORKING/BASELINE; derived values; fit-out PROTOTYPE'),
         dict(id='LS-UJ004-LIFE', journey='UJ-004', title='Life support and the Garden', ring='RING_A', node='Prod_RA3_GDN_ECLSS', reach_m=2.8,
@@ -105,7 +105,7 @@ def ops_stations(s):
                     f"about {0.5e-6*(m['target_speed']['value']*299792458)**2/4.184e6:.1f} kg of TNT. A hazard the ship has not seen cannot be avoided, steered round or met.",
                     'Four facets far apart give a long baseline: range and direction from parallax, and the ship keeps seeing if one facet is shuttered or lost.',
                     f"The saved model sets the Eyes at r30, two thirds of the shield radius ({fd['eye_layout']['status']}: the owner rows keep r4 as a study alternative)."],
-               show_me=dict(kind='remote', text='Remote camera ahead of the Bow Shield: find the four Eye wells and the Dust Lance between them. Press Use again to come back.', camera=dict(eye=[195.0, 25.0, 30.0], target=[112.0, 0.0, 0.0])),
+               show_me=dict(kind='remote', text='Remote camera ahead of the Bow Shield: find the four Eye wells and the Dust Lance between them.', camera=dict(eye=[195.0, 25.0, 30.0], target=[112.0, 0.0, 0.0])),
                sources=[f"facets: eye.facet_count ({e['canon_status']}, {e['source_ref']})", f"aperture: eye.aperture ({e['aperture']['canon_status']}, {e['aperture']['source_ref']})",
                         f"target speed: mission.target_speed ({m['target_speed']['canon_status']})", 'grain energy: 1/2 m v^2, derived', 'layout r30: user 2026-10-29 (STUDY vs owner r4)', 'Tale 30 UJ-006'],
                status='facets LOCKED; layout STUDY; station placement PROTOTYPE')
@@ -118,7 +118,7 @@ def ops_stations(s):
                       'Centimetre-class: seen early enough by the Eyes, met by the Crown inside the Bow Shield silhouette, or simply avoided.',
                       'Metre-scale: no defense stops it. The only answer is to see it very early and change course first.',
                       'The Crown is active mitigation, not armour and not a substitute for avoidance.'],
-                 show_me=dict(kind='remote', text='Remote camera at the shield rim: the Crown bays round the edge, the Lance on the axis. Press Use again to come back.', camera=dict(eye=[150.0, 62.0, 42.0], target=[108.0, 25.0, 15.0])),
+                 show_me=dict(kind='remote', text='Remote camera at the shield rim: the Crown bays round the edge, the Lance on the axis.', camera=dict(eye=[150.0, 62.0, 42.0], target=[108.0, 25.0, 15.0])),
                  sources=[f"Crown: forward_defense.crown ({fd['crown']['canon_status']}, {fd['crown']['source_ref']})",
                           f"Dust Lance: forward_defense.dust_lance ({fd['dust_lance']['canon_status']}, {fd['dust_lance']['source_ref']})", 'Tale 28 AVA-003..014; Tale 30 UJ-007'],
                  status='WORKING architecture; training framing PROTOTYPE')
@@ -132,7 +132,7 @@ def ops_stations(s):
                     'Radiated power grows with the fourth power of temperature: hot radiators are small radiators.',
                     'The drive\'s waste heat and the heat-debt budget are still OPEN: no rejection margin is claimed here.',
                     f"An {_v(r['temperature'])} surface glows orange-white: radiators are seen by remote camera, never approached."],
-               show_me=dict(kind='remote', text='Remote camera beside the ship: the three blades, edge-on to each other at 120 degrees. Press Use again to come back.', camera=dict(eye=[-5.0, 150.0, 95.0], target=[-20.0, 0.0, 0.0])),
+               show_me=dict(kind='remote', text='Remote camera beside the ship: the three blades, edge-on to each other at 120 degrees.', camera=dict(eye=[-5.0, 150.0, 95.0], target=[-20.0, 0.0, 0.0])),
                sources=[f"radiators: count, temperature, emissivity ({r['canon_status']}/{r['temperature']['canon_status']}, {r['source_ref']}, {r['temperature']['source_ref']})",
                         f"effective area ({r['effective_area']['source_ref']})", 'drive waste heat: OPEN (thermal_open)', 'Tale 30 UJ-008'],
                status='BASELINE count; WORKING temperature; heat budget OPEN')
@@ -144,7 +144,7 @@ def ops_stations(s):
                  why=[f"The structure is sized for {_v(p['design_thrust'])} (a proof load at 1.5 g, {p['design_thrust']['canon_status']}), not normal flight thrust.",
                       'Field strengths, exhaust speed and waste heat are not released: no number is shown for them.',
                       'No one enters the core or a nozzle while it can be live. This bench is where the parts are explained, not touched.'],
-                 show_me=dict(kind='remote', text='Remote camera behind the ship: the thrust ring and the four nozzles. Press Use again to come back.', camera=dict(eye=[-175.0, 35.0, 28.0], target=[-105.0, 0.0, 0.0])),
+                 show_me=dict(kind='remote', text='Remote camera behind the ship: the thrust ring and the four nozzles.', camera=dict(eye=[-175.0, 35.0, 28.0], target=[-105.0, 0.0, 0.0])),
                  sources=[f"counts: propulsion ({p['canon_status']}, {p['source_ref']})", f"design thrust: propulsion.design_thrust ({p['design_thrust']['source_ref']})",
                           'fuel split: fuel_storage (WORKING, fuel_split)', 'Tale 30 UJ-009'],
                  status='counts LOCKED; loads DERIVED; plasma values OPEN')
@@ -167,7 +167,7 @@ def ops_stations(s):
                    what=['The medical bay: every crossing of the ship ends with a check-out here.'],
                    why=['You have seen the spin, the air and water, the Eyes and the Crown, the radiators, the drive and the plan.',
                         'Visitors and the instructor leave before First Ignition: nobody becomes a seventh crew member.'],
-                   show_me=dict(kind='remote', text='Look back at the whole ship before you leave. Press Use again to come back.', camera=dict(eye=[140.0, 170.0, 75.0], target=[0.0, 0.0, 0.0])),
+                   show_me=dict(kind='remote', text='Look back at the whole ship before you leave.', camera=dict(eye=[140.0, 170.0, 75.0], target=[0.0, 0.0, 0.0])),
                    sources=['Tale 30 UJ-011; Tale S004A-D', 'medical bay: ra2_work (PROTOTYPE)'],
                    status='narrative WORKING; placement PROTOTYPE')
     import drone_fleet as df
@@ -183,7 +183,7 @@ def ops_stations(s):
                   why=['Hot radiators, the Bow Shield face and the drive are places a person should never be; a crawler on a rail can be.',
                        'Every crawl is still HOLD: the raceways, payloads and power are not designed yet, so no drone task is promised.',
                        'Drones never become the only way to fix something the crew depends on to stay alive.'],
-                  show_me=dict(kind='remote', text='Remote camera on a radiator blade: the crawler track runs along its casing. Press Use again to come back.', camera=dict(eye=[5.0, 42.0, 44.0], target=[-20.0, 17.3, 10.0])),
+                  show_me=dict(kind='remote', text='Remote camera on a radiator blade: the crawler track runs along its casing.', camera=dict(eye=[5.0, 42.0, 44.0], target=[-20.0, 17.3, 10.0])),
                   sources=['drone classes: drone_fleet (S&E 51/52, PROPOSED / NOT SIZED)', 'routes: drone_routes (HOLD)', 'Tale 30 UJ-014'],
                   status='classes PROPOSED; routes HOLD; station placement PROTOTYPE')
     return [eye, aegis, rad, drive, preview, debrief, drones]
