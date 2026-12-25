@@ -66,6 +66,22 @@ static func scene(experience: String, variant := "") -> void:
 	if _web():
 		JavaScriptBridge.eval("window.wayfarerScene && window.wayfarerScene(%s, %s);" % [JSON.stringify(experience), JSON.stringify(variant)], true)
 
+## The page answers a press for another perspective at once, before the scene change holds the browser still;
+## answer_painted() returns in the next frame, once the browser had its chance to draw it.
+static func leaving_for(experience: String) -> void:
+	if _web():
+		JavaScriptBridge.eval("window.wayfarerLeavingFor && window.wayfarerLeavingFor(%s);" % JSON.stringify(experience), true)
+
+static func arrived() -> void:
+	if _web():
+		JavaScriptBridge.eval("window.wayfarerArrived && window.wayfarerArrived();", true)
+
+static func answer_painted(tree: SceneTree) -> void:
+	if _web():
+		var asked_in := Engine.get_process_frames()
+		while Engine.get_process_frames() == asked_in:
+			await tree.process_frame
+
 ## Publish a small state record to the page (the browser check reads it; nothing in the page acts on it).
 static func publish(name: String, state: Dictionary) -> void:
 	if _web():

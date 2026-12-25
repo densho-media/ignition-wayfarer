@@ -10,6 +10,7 @@ const STATUS_ROW_PX := 44.0
 const DESKTOP_FONT := 17
 const COMPACT_FONTS := [16, 15, 14, 13]
 const ROW_PX := 24.0
+const PLACINGS_UNTIL_THE_TEXT_HAS_ITS_SIZE := 3
 const BACK := Color(0.02, 0.04, 0.08, 0.90)
 const EDGE := Color(0.95, 0.62, 0.16)
 const INK := Color(0.96, 0.97, 0.98)
@@ -22,6 +23,9 @@ var text := RichTextLabel.new()
 var chart := Control.new()
 var rows: Array = []              # [name, share 0..1, value text, limit share or -1]
 var _shown := ""
+var _placed_for: Array = []
+var _placed_size := Vector2.ZERO
+var _placings := 0
 
 func _init() -> void:
 	var back := StyleBoxFlat.new()
@@ -63,8 +67,21 @@ func show_words(speaker: String, words: String, actions: String, certainty: Stri
 	visible = true
 
 func place(screen: Vector2) -> void:
-	if not visible:
+	if not visible or _stands_right(screen):
 		return
+	_set_in_place(screen)
+	_placed_size = size
+
+## The same words in the same room keep their place: fitting them anew lays the text out in every font size of the list.
+func _stands_right(screen: Vector2) -> bool:
+	var wanted := [screen, WfInput.compact(), WfPagePanel.free_band(screen, self) if WfInput.compact() else Rect2(), _shown, rows.size()]
+	if wanted != _placed_for:
+		_placed_for = wanted
+		_placings = 0
+	_placings += 1
+	return _placings > PLACINGS_UNTIL_THE_TEXT_HAS_ITS_SIZE and size == _placed_size
+
+func _set_in_place(screen: Vector2) -> void:
 	if not WfInput.compact():
 		_fit(DESKTOP_FONT, WIDE_PX)
 		position = Vector2(screen.x - size.x - EDGE_PX, screen.y - size.y - STATUS_ROW_PX)

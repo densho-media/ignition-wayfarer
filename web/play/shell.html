@@ -42,6 +42,17 @@ body { color: #d9e0e6; background: #07090c; overflow: hidden; touch-action: none
   #full { left: calc(env(safe-area-inset-left) + 100px); }
 }
 #full { position: fixed; z-index: 2; color: #d9e0e6; background: rgba(12, 16, 21, 0.86); border: 1px solid #26303a; border-radius: 4px; font: inherit; }
+#going[hidden], #stay[hidden] { display: none; }
+#going { position: fixed; z-index: 3; left: 50%; top: 50%; transform: translate(-50%, -50%); box-sizing: border-box; width: min(320px, calc(100% - 32px)); padding: 14px 16px;
+  text-align: center; background: rgba(12, 16, 21, 0.92); border: 1px solid #26303a; border-radius: 6px; pointer-events: none; }
+#going p { margin: 0 0 10px; font-size: 15px; }
+#going div { height: 4px; background: #26303a; border-radius: 2px; overflow: hidden; }
+#going small { display: block; margin-top: 8px; color: #7d8a96; font-size: 13px; }
+#going small:empty { display: none; }
+#going span { display: block; height: 100%; width: 30%; background: #e0a040; animation: going 1.1s ease-in-out infinite alternate; }
+@keyframes going { to { transform: translateX(234%); } }
+@media (prefers-reduced-motion: reduce) { #going span { animation: none; width: 100%; } }
+#stay { min-height: 44px; margin-top: 12px; padding: 0 18px; font: inherit; color: #d9e0e6; background: none; border: 1px solid #7d8a96; border-radius: 6px; pointer-events: auto; }
 a { color: #e0a040; }
 </style>
 $GODOT_HEAD_INCLUDE
@@ -58,6 +69,12 @@ $GODOT_HEAD_INCLUDE
   <p id="hint"></p>
   <div id="bar"><span></span></div>
   <button id="retry" type="button" hidden>Retry</button>
+</div>
+<div id="going" role="status" hidden>
+  <p></p>
+  <div><span></span></div>
+  <small aria-hidden="true"></small>
+  <button id="stay" type="button">Stay here</button>
 </div>
 <script src="$GODOT_URL"></script>
 <script>
@@ -161,34 +178,166 @@ const WAYFARER_PACKS = {"files": {}, "needs": {}};
   // #122 split package: the start experience's resource packs download with the engine; a later experience's packs download when
   // the engine asks (WfPacks, godot/scripts/packs.gd) and are copied into its file system outside its frame loop. A failed download
   // keeps the current scene and offers Retry. With one pack (WAYFARER_PACKS empty) nothing here runs.
-  const packState = {};
-  const packPath = name => '/tmp/wf_packs/' + WAYFARER_PACKS.files[name];
+  const GOING = { interior: 'Going inside…', exterior: 'Going outside…', helm: 'Going to the helm…' };
+  const DOWNLOAD_SHOWN_EVERY_MS = 200;
+  const AHEAD_AFTER_MS = 10000, AHEAD_TRIES = 2, AHEAD_LIMIT_BYTES = 16e6;
+  const packState = {}, wanted = {}, ahead = {}, aheadTries = {};
+  const fileOf = name => WAYFARER_PACKS.files[name];
+  const sizeOf = name => GODOT_CONFIG.fileSizes[fileOf(name)];
+  const packPath = name => '/tmp/wf_packs/' + fileOf(name);
   const retry = document.getElementById('retry');
+  const stay = document.getElementById('stay');
+  const going = document.getElementById('going');
+  const goingText = going.querySelector('p');
+  const downloadText = going.querySelector('small');
+  const megabytes = bytes => (bytes / 1e6).toFixed(1);
+
+  function downloadPack(name, { keepBytes, priority }) {
+    const aborter = new AbortController();
+    const flight = { received: 0, stop: () => aborter.abort() };
+    flight.done = (async () => {
+      const response = await fetch(fileOf(name), { signal: aborter.signal, priority });
+      if (!response.ok) throw Object.assign(new Error(`HTTP ${response.status}`), { replaced: response.status === 404 });
+      const bytes = keepBytes ? new Uint8Array(sizeOf(name)) : null;
+      const reader = response.body.getReader();
+      for (let part = await reader.read(); !part.done; part = await reader.read()) {
+        if (flight.received + part.value.length > sizeOf(name)) throw new Error('more data than the package holds');
+        bytes?.set(part.value, flight.received);
+        flight.received += part.value.length;
+      }
+      if (flight.received !== sizeOf(name)) throw new Error('the download ended early');
+      return bytes?.buffer;
+    })();
+    return flight;
+  }
+
+  async function fetchWanted(name, want) {
+    if (ahead[name]) {
+      want.flight = ahead[name];
+      await ahead[name].done.catch(() => {});
+      if (wanted[name] !== want) return;
+    }
+    const asked = performance.now();
+    want.flight = downloadPack(name, { keepBytes: true, priority: 'high' });
+    const buffer = await want.flight.done;
+    if (wanted[name] !== want) return;
+    engine.copyToFS(packPath(name), buffer);
+    delete wanted[name];
+    packState[name] = 'ready ' + Math.round(performance.now() - asked);
+  }
+
+  const awaited = () => Object.keys(wanted).filter(name => !wanted[name].optional);
+  let goingTo = '', downloadShown = 0;
+  function showDownload() {
+    const names = awaited();
+    stay.hidden = names.length === 0;
+    if (names.length === 0) {
+      clearInterval(downloadShown);
+      downloadShown = 0;
+      downloadText.textContent = '';
+      return;
+    }
+    const received = names.reduce((sum, name) => sum + (wanted[name].flight?.received || 0), 0);
+    const whole = names.reduce((sum, name) => sum + sizeOf(name), 0);
+    downloadText.textContent = `${megabytes(received)} of ${megabytes(whole)} MB`;
+  }
+  window.wayfarerLeavingFor = name => {
+    goingTo = name;
+    goingText.textContent = GOING[name] || '';
+    showDownload();
+    going.hidden = false;
+  };
+  window.wayfarerArrived = () => requestAnimationFrame(() => requestAnimationFrame(() => { going.hidden = true; }));
+
+  function stayHere() {
+    for (const name of Object.keys(packState).filter(name => packState[name] === 'failed').concat(awaited())) {
+      if (wanted[name] && wanted[name].flight !== ahead[name]) wanted[name].flight?.stop();
+      delete wanted[name];
+      packState[name] = 'cancelled';
+    }
+    going.hidden = true;
+    closeFailure();
+  }
+  stay.addEventListener('click', stayHere);
+  function closeFailure() {
+    retry.hidden = true;
+    status.classList.remove('error');
+    status.hidden = true;
+    status.append(retry);
+    going.append(stay);
+    canvas.focus();
+  }
+
   window.wayfarerPacks = {
     state: packState,
     get(name, optional = false) {
       if (packState[name] === 'loading' || String(packState[name]).startsWith('ready')) return;
       packState[name] = 'loading';
-      const t0 = performance.now();
-      fetch(WAYFARER_PACKS.files[name]).then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.arrayBuffer(); })
-        .then(b => { engine.copyToFS(packPath(name), b); packState[name] = 'ready ' + Math.round(performance.now() - t0); })
-        .catch(e => optional ? void (packState[name] = 'missing') : window.wayfarerPacks.fail(name, `the ${name} package did not download (${e.message || e})`));
+      const want = wanted[name] = { optional };
+      if (!optional && !downloadShown) downloadShown = setInterval(showDownload, DOWNLOAD_SHOWN_EVERY_MS);
+      showDownload();
+      fetchWanted(name, want).catch(e => {
+        if (wanted[name] !== want) return;
+        delete wanted[name];
+        if (optional) packState[name] = 'missing';
+        else if (e.replaced) window.wayfarerPacks.fail(name, 'a newer version of the ship has been published. Your visit is kept', true);
+        else window.wayfarerPacks.fail(name, `the ${name} package did not download (${e.message || e})`);
+      });
     },
-    fail(name, reason) {
+    fail(name, reason, replaced = false) {
       packState[name] = 'failed';
+      showDownload();
+      going.hidden = true;
       status.classList.add('error');
       status.hidden = false;
       detail.textContent = `The next view needs more of the ship: ${reason}.`;
       retry.hidden = false;
+      retry.textContent = replaced ? 'Open the new version' : 'Retry';
+      stay.hidden = false;
+      status.append(stay);
       retry.onclick = () => {
-        retry.hidden = true;
-        status.classList.remove('error');
-        status.hidden = true;
+        if (replaced) {
+          location.href = (EXPERIENCES[goingTo] || EXPERIENCES[experience]).back;
+          return;
+        }
+        closeFailure();
+        going.hidden = false;
         window.wayfarerPacks.get(name);
-        canvas.focus();
       };
     },
   };
+
+  // The packs of the other experiences go into the browser's cache while the visitor looks around: one at a time, never on a
+  // metered or slow link, never while the page is hidden. The game mounts nothing until the visitor goes there.
+  function linkIsFree() {
+    const link = navigator.connection;
+    return navigator.onLine && !document.hidden && !link?.saveData && link?.type !== 'cellular' && !/2g|3g/.test(link?.effectiveType || '');
+  }
+  function packsAhead() {
+    const others = [...new Set(Object.values(WAYFARER_PACKS.needs).flat())].filter(name => !(name in packState));
+    let whole = 0;
+    return others.filter(name => (whole += sizeOf(name)) <= AHEAD_LIMIT_BYTES);
+  }
+  let fetchingAhead = false;
+  async function fetchAhead() {
+    if (fetchingAhead) return;
+    fetchingAhead = true;
+    for (const name of packsAhead()) {
+      if (!linkIsFree() || name in packState || (aheadTries[name] || 0) >= AHEAD_TRIES) continue;
+      aheadTries[name] = (aheadTries[name] || 0) + 1;
+      ahead[name] = downloadPack(name, { keepBytes: false, priority: 'low' });
+      await ahead[name].done.then(() => { aheadTries[name] = AHEAD_TRIES; }, () => {});
+      delete ahead[name];
+    }
+    fetchingAhead = false;
+  }
+  function startFetchingAhead() {
+    fetchAhead();
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) Object.values(ahead).forEach(flight => flight.stop());
+      else fetchAhead();
+    });
+  }
   // startGame waits only for its own main pack: the engine starts once these packs are in its file system too.
   const startPacks = (WAYFARER_PACKS.needs[experience] || []).map(name => {
     packState[name] = 'ready with the engine';
@@ -218,6 +367,7 @@ const WAYFARER_PACKS = {"files": {}, "needs": {}};
     status.hidden = true;
     window.wayfarerPlay = { state: 'running', args, experience, start_ms: Math.round(performance.now() - started) };
     setTimeout(endFullOffer, FULL_SCREEN_OFFER_MS);
+    setTimeout(startFetchingAhead, AHEAD_AFTER_MS);
   }, fail);
 }());
 </script>

@@ -639,6 +639,9 @@ func _apply_mechanisms() -> void:
 			frames[id]["node"].basis = Basis(frames[id]["axis"], frames[id]["angle"])
 	for name in closures:
 		var c: Dictionary = closures[name]
+		if c.get("shown_value") == c["value"]:
+			continue
+		c["shown_value"] = c["value"]
 		var b: Dictionary = c["binding"]
 		if b["kind"] == "slide":
 			var d: Array = b["closed_offset_runtime_m"]
@@ -647,7 +650,8 @@ func _apply_mechanisms() -> void:
 			c["node"].basis = Basis(c["axis"], float(b["closed_angle_rad"]) * (1.0 - c["value"]))
 	for id in circ_doors:
 		var d: Dictionary = circ_doors[id]
-		if d["node"] != null:
+		if d["node"] != null and d.get("shown_value") != d["value"]:
+			d["shown_value"] = d["value"]
 			d["node"].position = d["rest"] + Vector3(-d["travel"] * d["value"], 0, 0)
 
 # ---- colliders ------------------------------------------------------------------------------------------------------------------------------

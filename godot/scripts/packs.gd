@@ -32,16 +32,22 @@ func _init() -> void:
 func ready_for(perspective: String) -> bool:
 	return not _active or _needs(perspective).all(func(p): return mounted.has(p))
 
-## Returns once every pack the perspective needs is mounted; a failed download waits for the page's Retry.
-func ensure(perspective: String) -> void:
+## True once every pack the perspective needs is mounted; a failed download waits for the page's Retry. False: the visitor chose to stay.
+func ensure(perspective: String) -> bool:
 	if not _active:
-		return
+		return true
 	for pack in _needs(perspective):
 		if not mounted.has(pack) and not _pending.has(pack):
 			_pending[pack] = true
 			_download(pack)
 	while _needs(perspective).any(func(p): return _pending.has(p)):
 		await get_tree().process_frame
+	return ready_for(perspective)
+
+## The page's copy of a pack goes once everything in it is loaded and held for the session: memory only, the pack stays mounted.
+func release_file(pack: String) -> void:
+	if _active and OS.has_feature("web") and mounted.has(pack):
+		DirAccess.remove_absolute(PAGE_DIR + _file(pack))
 
 ## Fetches a pack the scene can do without: false, and nothing said to the visitor, when it does not arrive.
 func fetch_optional(pack: String) -> bool:
@@ -58,10 +64,6 @@ func fetch_optional(pack: String) -> bool:
 	_mount(pack, PAGE_DIR + _file(pack), "in the background", (Time.get_ticks_usec() - t0) / 1000.0)
 	return mounted.has(pack)
 
-func switch_to(scene: String, perspective: String) -> void:
-	await ensure(perspective)
-	get_tree().change_scene_to_file.call_deferred(scene)
-
 func _needs(perspective: String) -> Array:
 	return index.get("needs", {}).get(perspective, [])
 
@@ -74,9 +76,10 @@ func _page_state(pack: String) -> String:
 func _download(pack: String) -> void:
 	var t0 := Time.get_ticks_usec()
 	JavaScriptBridge.eval("window.wayfarerPacks.get(%s)" % JSON.stringify(pack), true)
-	while not _page_state(pack).begins_with("ready"):
+	while not mounted.has(pack) and _page_state(pack) != "cancelled":
 		await get_tree().process_frame
-	_mount(pack, PAGE_DIR + _file(pack), "on request", (Time.get_ticks_usec() - t0) / 1000.0)
+		if _page_state(pack).begins_with("ready"):
+			_mount(pack, PAGE_DIR + _file(pack), "on request", (Time.get_ticks_usec() - t0) / 1000.0)
 	_pending.erase(pack)
 
 func _mount(pack: String, path: String, how: String, wait_ms: float) -> void:
