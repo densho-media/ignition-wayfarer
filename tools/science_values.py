@@ -93,3 +93,13 @@ def energy(joule):
 
 def count(value):
     return f'{value:,.0f}' if value >= 10 else f'{value:.2g}'
+
+
+def fiji_radiation_gap():
+    crown = json.loads((ROOT / 'data/architecture/fiji_crown.json').read_text())
+    return crown['radiation']['gap']['photons_and_neutrons']
+
+
+def heat_on_todays_ship():
+    """The one heat figure the pages lead with; a simulation of an earlier engine keeps its own figure in its details."""
+    return f'<b>{fiji_radiation_gap():,.0f}×</b>more heat than today\'s ship can take, with today\'s physics'

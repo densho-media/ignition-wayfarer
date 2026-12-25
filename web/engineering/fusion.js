@@ -119,7 +119,7 @@ function readouts() {
   $('r-scale').innerHTML = r.sustains
     ? `At the Wayfarer's operating point (${Math.round(K.jet_W / 1e12)} TW of jet) the burn needs ${Math.round(r.fusion_needed_W / 1e12)} TW of fusion,
        and about ${big(r.heat_W / 1e9)} GW lands in the ship, against ${(budget / 1e9).toFixed(1)} GW of radiator for the drive:
-       <b class="bad">${big(r.radiator_multiple)}× too much</b>.`
+       <b class="bad">far too much</b>.`
     : 'No thrust at this setting, so there is no Wayfarer operating point.';
 }
 function wire() {

@@ -557,7 +557,7 @@ no longer has (a newer release) the way to the new version. The ship pack's file
 **Continuity (#203).** A scene writes its part into the session on `WfSession.keeping` (before the record is written and before a change of
 perspective): `walk` (`WfWalkPlace`), `habitat` (tour and engineer), `spacewalk`, `on_shift`, beside `inspection`, `worker` and `flight`. The page
 reads that record and never writes progress into it: `web/play/trainee-route.js` moves the visitor's own route (`wayfarer-trainee`) on from it, puts the
-button forward that goes on where they left, and shows the way back aboard on a simulation (`wos.trainee_strip`). Check:
+button forward that goes on where they left, and shows the way back aboard on a simulation (the button `wos.place_link` in the ship line). Check:
 `scenes/excursion.tscn -- --check-journey --tour` (`check_journey.gd`), and `tests/verify_trainee_route_browser.cjs` for the pages.
 After a change of perspective the touch buttons answer once the new scene has drawn a few frames and half a second has passed
 (`wf_touch.gd arrive()`), so a second tap cannot press what then lies under the finger. A lost WebGL context shows the shell's own

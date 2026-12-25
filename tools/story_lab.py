@@ -189,7 +189,7 @@ def baseline_page(d, ship, page, revision, built, out):
     in the <a href="../breakthrough-lab/">Breakthrough Lab</a> never makes it part of the official design.</p></div>
 </div></section>
 <section id="configs"><h2>Configurations</h2>
-<p>The approved ship, the historical and research generations of the Vertex drive, the coupled results of feasibility gates 1 and 2
+<p>The approved ship, the earlier versions of our own engine, the coupled results of feasibility gates 1 and 2
   (Gate 2: the reference G0, G0 without A1, and two of the nine variants that hold A1's 7.5 deg cone, all of which diverge) and the
   today's-science reference, side by side. Status labels are the records' own. Masses are departure masses for the four-burn 0.016 c mission.</p>
 <div class="scroll" tabindex="0"><table class="configs"><thead><tr><th>Configuration</th><th>Status</th><th>What it is</th><th>Departure (t)</th>
