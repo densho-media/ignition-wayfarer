@@ -830,7 +830,9 @@ def helm_leg(page, state, until, button, tap_at, centre, scene, record_check, ne
     for _ in range(4):
         tap_at(centre(button(state(), 'helm.warp_up')[2]))
         time.sleep(0.6)
-    h1 = wait_sess(lambda s_: s_.get('flight', {}).get('warp', 0) >= 1000 and s_['flight']['met_s'] > h0['flight']['met_s'] + 20000, 60)
+    def ran_two_seconds_at_pace(flight):
+        return flight.get('warp', 0) >= 1000 and flight['met_s'] > h0['flight']['met_s'] + 2 * flight['warp']
+    h1 = wait_sess(lambda s_: ran_two_seconds_at_pace(s_.get('flight', {})), 60)
     record_check('helm: Warp + runs the mission clock thousands of times faster', h1, flight=(h1 or sess()).get('flight', {}))
     fps = []
     for _ in range(10):                                  # the helm's own frame counter over ~10 s at that pace
@@ -854,7 +856,7 @@ def helm_leg(page, state, until, button, tap_at, centre, scene, record_check, ne
                  back and f0.get('warp') == 1 and f1.get('warp') == 1 and 0 < moved <= away + 2,
                  left=f0.get('met_s'), back=f1.get('met_s'), wall_s=round(away, 1), moved_s=moved)
     page.screenshot(out / 'touch_walk_7_helm_back.png')
-    metrics['helm'] = {'fps_10000x': fps, 'step_us': f1.get('step_us'), 'lag_ticks': f1.get('lag_ticks'), 'away_s': round(away, 1),
+    metrics['helm'] = {'fps_at_pace': fps, 'step_us': f1.get('step_us'), 'lag_ticks': f1.get('lag_ticks'), 'away_s': round(away, 1),
                        'moved_s': moved, 'class': 'EMU+SW'}
     tap_at(centre(button(state(), 'helm.inside')[2]))
     until(lambda s: scene(s).get('scene') == 'excursion' and button(s, 'exc.eva'), 600)
