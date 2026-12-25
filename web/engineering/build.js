@@ -185,6 +185,7 @@ function leaveVisit() {
   if (!visitWanted) return;
   visitWanted = false;
   visit?.close();
+  freePartBuffers();
   visit = null;
   showMode();
   traceMarks();
@@ -261,6 +262,9 @@ function gatherParts() {
 function drawTogether() {
   const together = batches.assign(({ material, renderOrder }) => material === ghost || !material.transparent ? { material, renderOrder } : null);
   alone = meshes.map(m => m.o).filter(o => o.visible && !together.has(o));
+}
+function freePartBuffers() {
+  for (const { o } of meshes) o.geometry.dispose();
 }
 function drawApart() {
   batches?.dispose();
@@ -415,7 +419,7 @@ function prepareRenderer() {
     stage.classList.remove('live');
     failed('The browser stopped the 3D view.', true);
   });
-  new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; wake(); }).observe(stage);
+  new IntersectionObserver(seen => { inView = seen.at(-1).isIntersecting; wake(); }).observe(stage);
 }
 
 async function start() {
