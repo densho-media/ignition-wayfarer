@@ -950,9 +950,21 @@ func _feet_on(deck: Vector3) -> Vector3:
 func _feet_below_centre_m() -> float:
 	return float(actor.profile["height_m"]) * 0.5 + 0.01
 
+## The room a new visit asks for with its address or --room=A1, else the place `kept`.
+func room_requested(kept: Dictionary) -> Dictionary:
+	var room := WfWebPage.start_room() if WfSession.perspective == "" else ""
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--room="):
+			room = a.trim_prefix("--room=")
+	var middle := WfDeckWay.room_middle(self, 0, int(room.right(1))) if room != "" else Vector3.INF
+	if middle == Vector3.INF:
+		return kept
+	var spot := WfWalkPlace.free_spot(self, 0, middle)
+	return {"on": "RING_A", "at": [spot.x, spot.y, spot.z], "heading": [0.0, spot.z, -spot.y]}
+
 ## Where the session last had the visitor in the walk; without such a place, or on a shift that has not come that far, ring A's landing.
 func _start_where_left() -> void:
-	var place: Dictionary = {} if training_requested() else WfSession.walk
+	var place: Dictionary = {} if training_requested() else room_requested(WfSession.walk)
 	var at := str(place.get("on", "RING_A"))
 	var shift_in_the_trunk: bool = (WfSession.worker.get("done", {}) as Dictionary).has("trunk")
 	if shift_requested() and not WfInspection.complete() and at != "RING_A" and not (shift_in_the_trunk and at in ["RAIL", "HELM", WfAirlockVisit.LINE_ID]):

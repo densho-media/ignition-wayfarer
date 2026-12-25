@@ -1,16 +1,28 @@
 class_name WfSetView
 extends CanvasLayer
-## Set view (issue 60): the ship as a film set. Text and figure go away, the saved cameras of each set (manifest look.film_sets,
-## film_sets.py) are one key apart, the light changes mood and a picture can be saved at 4K: as seen, without background, or as depth.
+## Set view (issue 60): the ship as a film set. Text and people go away, the saved cameras of each set (manifest look.film_sets,
+## film_sets.py) are one key apart, the light changes mood, the camera can drift in a seamless loop and a picture can be saved at 4K: as
+## seen, without background, or as depth.
 ## Presentation only: the body waits where it stands and every light returns to its own value on leaving.
 
 const PICTURE := Vector2i(3840, 2160)
 const LAMPS_ON := 8
 const STATION_LAMP_ENERGY := 3.0
 const BAR_SHOWN_S := 3.5
+const BAR_WIDEST_PX := 1180.0
+const BAR_MARGIN_PX := 12.0
+const BAR_FONT_PX := 14
+const BAR_FONT_PHONE_PX := 13
+const OUTSIDE_SUN_SHARE := 0.5
+const DRIFT_LOOP_S := 10.0
+const DRIFT_PUSH_SHARE := 0.12
+const DRIFT_SIDE_SHARE := 0.04
+const DRIFT_PUSH_INSIDE_M := 0.45
+const DRIFT_SIDE_INSIDE_M := 0.10
 const DEPTH_LAYER := 1 << 19
 const GUIDE_LAYER := 1 << 18
 const SET_REACH_M := 4.6
+const FIGURE_KIND := "character"
 const KIND_NAME := {"plain": "picture", "transparent": "no background", "depth": "depth"}
 const DEPTH_SHADER := "shader_type spatial;
 render_mode unshaded, depth_test_disabled, depth_draw_never, cull_disabled, shadows_disabled;
@@ -34,8 +46,16 @@ var camera := Camera3D.new()
 var open_button := Button.new()
 var bar := PanelContainer.new()
 var title := Label.new()
-var camera_row := HBoxContainer.new()
-var mood_row := HBoxContainer.new()
+var camera_button: Button
+var mood_button: Button
+var people_button: Button
+var drift_button: Button
+var people_shown := false
+var drifting := false
+var _drift_t := 0.0
+var _rest_pose := Transform3D()
+var _posed_figures: Array = []
+var _hidden_people: Array = []
 var _bar_t := 0.0
 var _clock_s := 0.0
 var _lamps: Array = []
@@ -76,6 +96,7 @@ func _init(p_host: WfExcursion, by_name: Dictionary) -> void:
 		if _records[node_name].has("light") and by_name.get(node_name) is MeshInstance3D:
 			_collect_emitters(by_name[node_name], str(_records[node_name]["light"]["class"]))
 
+	_posed_figures = _records.keys().filter(func(n): return _records[n]["kind"] == FIGURE_KIND).map(func(n): return by_name.get(n))
 	for l in host.station_root.find_children("*", "OmniLight3D", true, false):
 		_station_lamps.append({"light": l, "class": "cabin", "energy": l.light_energy, "color": l.light_color})
 	for m in host.station_root.find_children("*", "MeshInstance3D", true, false):
@@ -129,34 +150,28 @@ func _build_bar() -> void:
 	bar.add_theme_stylebox_override("panel", WfKeyText.dark_panel())
 	bar.visible = false
 	add_child(bar)
-	var rows := VBoxContainer.new()
-	bar.add_child(rows)
-	var top := HBoxContainer.new()
-	rows.add_child(top)
-	top.add_child(_button("<", "Previous set (up arrow)", func(): show_camera(set_i - 1, 0)))
+	var row := HFlowContainer.new()
+	row.add_theme_constant_override("h_separation", 0)
+	var words := Theme.new()
+	words.default_font_size = BAR_FONT_PHONE_PX if WfInput.compact() else BAR_FONT_PX
+	row.theme = words
+	bar.add_child(row)
+	row.add_child(_button("<", "Previous set (up arrow)", func(): show_camera(set_i - 1, 0)))
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	title.custom_minimum_size.x = 210
-	top.add_child(title)
-	top.add_child(_button(">", "Next set (down arrow)", func(): show_camera(set_i + 1, 0)))
-	top.add_child(_button("Leave", "Back to the walk (Esc)", leave))
-	rows.add_child(_scrolling(camera_row))
-	var moods := HBoxContainer.new()
-	rows.add_child(_scrolling(moods))
-	moods.add_child(mood_row)
-	moods.add_child(VSeparator.new())
-	moods.add_child(_button("Save picture", "4K picture (P)", func(): save("plain")))
-	moods.add_child(_button("No background", "4K picture of the set without its walls (T)", func(): save("transparent")))
-	moods.add_child(_button("Depth", "4K depth picture: white is near (D)", func(): save("depth")))
-	for i in film.get("moods", []).size():
-		mood_row.add_child(_button(film["moods"][i]["name"], "Light: %s (%d)" % [film["moods"][i]["name"], i + 1], func(): set_mood(i)))
-
-func _scrolling(row: Control) -> ScrollContainer:
-	var s := ScrollContainer.new()
-	s.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	s.custom_minimum_size.y = 48
-	s.add_child(row)
-	return s
+	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	title.custom_minimum_size = Vector2(150, 44)
+	row.add_child(title)
+	row.add_child(_button(">", "Next set (down arrow)", func(): show_camera(set_i + 1, 0)))
+	camera_button = _button("", "Next camera of this set (left and right arrows)", func(): show_camera(set_i, camera_i + 1))
+	mood_button = _button("", "Next light (1 to %d)" % film.get("moods", []).size(), func(): set_mood(mood_i + 1))
+	people_button = _button("", "Show or hide the people (H)", func(): show_people(not people_shown))
+	drift_button = _button("", "Let the camera drift in a %d second loop (M)" % int(DRIFT_LOOP_S), func(): drift(not drifting))
+	for b in [camera_button, mood_button, people_button, drift_button]:
+		row.add_child(b)
+	row.add_child(_button("Save", "4K picture (P)", func(): save("plain")))
+	row.add_child(_button("No background", "4K picture of the set without its walls (T)", func(): save("transparent")))
+	row.add_child(_button("Depth", "4K depth picture: white is near (D)", func(): save("depth")))
+	row.add_child(_button("Leave", "Back to the walk (Esc)", leave))
 
 func _nearest_set() -> int:
 	var best := 0
@@ -183,7 +198,6 @@ func enter(i: int) -> void:
 	_labels = host.ship.find_children("*", "Label3D", true, false).filter(func(l): return l.visible and not l.has_meta("painted"))
 	for l in _labels:
 		l.visible = false
-	_out_of_the_picture(host.actor)
 	for sign in get_tree().get_nodes_in_group(WfExcursion.SIGN_GROUP):
 		_out_of_the_picture(sign)
 	if host.tour != null:
@@ -193,12 +207,39 @@ func enter(i: int) -> void:
 	_ready_camera()
 	show_camera(i, 0)
 	set_mood(0)
+	show_people(false)
+	drift(false)
 
 func _out_of_the_picture(root: Node) -> void:
 	if root != null:
 		for n in root.find_children("*", "VisualInstance3D", true, false):
 			if not n is Light3D:
 				n.layers = GUIDE_LAYER
+
+## The visitor, the ship's posed figures and the engineer, who may still be loading when the set opens.
+func _people() -> Array:
+	return ([host.body_vis, host.mentor.engineer if host.mentor != null else null] + _posed_figures).filter(func(p): return p != null)
+
+func show_people(shown: bool) -> void:
+	people_shown = shown
+	people_button.text = "People: on" if shown else "People: off"
+	_place_people()
+	_bar_t = BAR_SHOWN_S
+
+func _place_people() -> void:
+	for p in _people():
+		if not people_shown and p.visible:
+			p.visible = false
+			if not _hidden_people.has(p):
+				_hidden_people.append(p)
+	if people_shown:
+		_bring_people_back()
+
+func _bring_people_back() -> void:
+	for p in _hidden_people:
+		if is_instance_valid(p):
+			p.visible = true
+	_hidden_people.clear()
 
 func _ready_camera() -> void:
 	if camera.get_parent() == null:
@@ -211,6 +252,7 @@ func leave() -> void:
 		return
 	active = false
 	bar.visible = false
+	WfInput.overlay.controls_button.modulate.a = 1.0
 	host.camera.current = true
 	host.layer.visible = true
 	host.walk_override = Vector3.INF
@@ -219,6 +261,7 @@ func leave() -> void:
 	for l in _labels:
 		if is_instance_valid(l):
 			l.visible = true
+	_bring_people_back()
 	for q in _lamps + _station_lamps:
 		q["light"].light_energy = q["energy"]
 		q["light"].light_color = q["color"]
@@ -254,25 +297,44 @@ func show_camera(p_set: int, p_camera: int) -> void:
 	camera.reparent(_pivot(q), false)
 	var at := _local(q, c["at"])
 	camera.transform = Transform3D(Basis.looking_at(_local(q, c["look"]) - at, Vector3(c["up"][0], c["up"][1], c["up"][2])), at)
+	_rest_pose = camera.transform
+	_drift_t = 0.0
 	camera.keep_aspect = Camera3D.KEEP_HEIGHT
 	camera.fov = float(c["fov_deg"])
 	camera.near = float(c["cut_m"])
 	camera.far = 4000.0
 	_light_the_hull(q["frame"] == "ship")
-	title.text = "%s: %s" % [q["name"], c["name"]]
-	for child in camera_row.get_children():
-		child.queue_free()
-	for i in q["cameras"].size():
-		var b := _button(q["cameras"][i]["name"], "Camera %d of %d (left and right arrows)" % [i + 1, q["cameras"].size()], func(): show_camera(set_i, i))
-		b.disabled = i == camera_i
-		camera_row.add_child(b)
+	title.text = q["name"]
+	camera_button.text = "%s  %d/%d" % [c["name"], camera_i + 1, q["cameras"].size()]
 	_bar_t = BAR_SHOWN_S
+
+func drift(on: bool) -> void:
+	drifting = on
+	_drift_t = 0.0
+	drift_button.text = "Drift: on" if on else "Drift: off"
+	_bar_t = BAR_SHOWN_S
+
+## One closed loop from the saved camera: a slow push toward what it looks at and a small sway, always looking at the same point. What a
+## camera leaves out in front of it (cut_m) stays left out.
+func _drift_camera(dt: float) -> void:
+	_drift_t = fposmod(_drift_t + dt, DRIFT_LOOP_S) if drifting else 0.0
+	var q: Dictionary = sets[set_i]
+	var c: Dictionary = q["cameras"][camera_i]
+	var look := _local(q, c["look"])
+	var reach_m := look.distance_to(_rest_pose.origin)
+	var inside: bool = q["frame"] != "ship"
+	var push_m := minf(reach_m * DRIFT_PUSH_SHARE, DRIFT_PUSH_INSIDE_M if inside else INF) * (0.5 - 0.5 * cos(TAU * _drift_t / DRIFT_LOOP_S))
+	var side_m := minf(reach_m * DRIFT_SIDE_SHARE, DRIFT_SIDE_INSIDE_M if inside else INF) * sin(TAU * _drift_t / DRIFT_LOOP_S)
+	var at := _rest_pose.origin - _rest_pose.basis.z * push_m + _rest_pose.basis.x * side_m
+	camera.transform = Transform3D(Basis.looking_at(look - at, Vector3(c["up"][0], c["up"][1], c["up"][2])), at)
+	camera.near = maxf(float(c["cut_m"]) - push_m, 0.05)
 
 func _ready_hero_light() -> void:
 	var hero := WfHeroLook.record()
 	_inspection_light = host.find_children("*", "DirectionalLight3D", true, false).pop_front()
 	_hero_environment = WfHeroLook.environment(hero)
 	_hero_lights = [WfHeroLook.key_light(hero), WfHeroLook.fill_light(hero)]
+	_hero_lights[0].light_energy *= OUTSIDE_SUN_SHARE
 	for l in _hero_lights:
 		l.light_cull_mask = WfExcursion.EXTERIOR_LAYER
 		l.visible = false
@@ -287,10 +349,9 @@ func _light_the_hull(outside: bool) -> void:
 		l.visible = outside
 
 func set_mood(i: int) -> void:
-	mood_i = i
+	mood_i = posmod(i, film["moods"].size())
 	_clock_s = 0.0
-	for k in mood_row.get_child_count():
-		(mood_row.get_child(k) as Button).disabled = k == i
+	mood_button.text = "Light: %s" % film["moods"][mood_i]["name"]
 	_apply_mood()
 	_bar_t = BAR_SHOWN_S
 
@@ -319,8 +380,8 @@ func _tint(rule: Dictionary, own: Color) -> Color:
 
 func _light_the_set() -> void:
 	var c: Dictionary = sets[set_i]["cameras"][camera_i]
-	var reach := minf(float(c["cut_m"]) + 1.6, camera.global_position.distance_to(_pivot(sets[set_i]).to_global(_local(sets[set_i], c["look"]))))
-	var centre := camera.global_position - camera.global_basis.z * reach
+	var reach := minf(float(c["cut_m"]) + 1.6, _rest_pose.origin.distance_to(_local(sets[set_i], c["look"])))
+	var centre := _pivot(sets[set_i]).to_global(_rest_pose.origin - _rest_pose.basis.z * reach)
 	var near := []
 	for q in _lamps:
 		q["light"].visible = false
@@ -336,15 +397,30 @@ func _process(dt: float) -> void:
 	var view := get_viewport().get_visible_rect().size
 	open_button.text = "Set view" if WfInput.uses_touch_labels() else "Set view  F8"
 	open_button.position = Vector2(view.x - open_button.size.x - 12.0, (host.ring_map.position.y + host.ring_map.size.y + 10.0) if host.ring_map != null else 74.0)
+	if open_button.visible and _under_a_card(open_button.get_global_rect()):
+		open_button.visible = false
 	if not active or _busy:
 		return
 	_clock_s += dt
 	_apply_mood()
+	_drift_camera(dt)
 	_light_the_set()
+	_place_people()
 	_bar_t -= dt
 	bar.visible = _bar_t > 0.0
-	bar.size = Vector2(minf(760.0, view.x - 24.0), 0.0)
-	bar.position = Vector2((view.x - bar.size.x) * 0.5, view.y - bar.size.y - 12.0)
+	_place_bar(view)
+
+func _under_a_card(rect: Rect2) -> bool:
+	var card := host._page()
+	return card != null and card.get_global_rect().intersects(rect)
+
+## Along the lower edge, right of the page's Exit link and the Controls button where those stand there.
+func _place_bar(view: Vector2) -> void:
+	var controls := WfInput.overlay.controls_button as Button
+	controls.modulate.a = 1.0 if bar.visible else 0.0
+	var left := controls.get_global_rect().end.x + BAR_MARGIN_PX if controls.is_visible_in_tree() else BAR_MARGIN_PX
+	bar.size = Vector2(minf(BAR_WIDEST_PX, view.x - left - BAR_MARGIN_PX), 0.0)
+	bar.position = Vector2(maxf(left, (view.x - bar.size.x) * 0.5), view.y - bar.size.y - BAR_MARGIN_PX)
 
 func _input(e: InputEvent) -> void:
 	var key := e as InputEventKey
@@ -364,6 +440,8 @@ func _input(e: InputEvent) -> void:
 		KEY_LEFT: show_camera(set_i, camera_i - 1)
 		KEY_DOWN: show_camera(set_i + 1, 0)
 		KEY_UP: show_camera(set_i - 1, 0)
+		KEY_H: show_people(not people_shown)
+		KEY_M: drift(not drifting)
 		KEY_P: save("plain")
 		KEY_T: save("transparent")
 		KEY_D: save("depth")
