@@ -6,6 +6,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { createYardScene, SCENARIOS } from '/web/engineering/yard-scene.js';
+import { loadYardWorker } from '/web/engineering/yard-worker.js';
 import { examine } from './behaviour.js';
 
 const viewer = '/site/viewer/', load = async file => (await fetch(viewer + file)).json();
@@ -20,10 +21,11 @@ const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera();
 scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
 scene.add(ship);
 const idOf = object => nodes[object.name]?.[0];
+const createFigure = await loadYardWorker({ url: '/site/engineering/yard_worker.glb', decoder: viewer + 'vendor/three/draco/' });
 let yard;
 function open(options = {}) {
   const before = performance.now();
-  yard = createYardScene(THREE, { ship, idOf, ...options });
+  yard = createYardScene(THREE, { ship, idOf, createFigure, ...options });
   scene.add(yard.group);
   renderer.toneMappingExposure = yard.look.exposure;
   renderer.setClearColor(yard.look.background);
@@ -63,5 +65,5 @@ function examineAll() {
     geometriesLeft: after.geometries - before.geometries, texturesLeft: after.textures - before.textures };
   return { ...result, disposal };
 }
-Object.assign(window, { examineAll, THREE, scene, ship, idOf, camera, renderer, open, draw, ready: true });
+Object.assign(window, { createFigure, examineAll, THREE, scene, ship, idOf, camera, renderer, open, draw, ready: true });
 </script>

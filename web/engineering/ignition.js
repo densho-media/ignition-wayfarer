@@ -7,6 +7,7 @@
 // sides), read by the vertex and fragment shaders. Effects are additive and few: plume cones, burn glows, one particle cloud, shock shells.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { createViewControls, paneUnder } from '../viewer/view-controls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { mergeGeometries, toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 
@@ -333,9 +334,18 @@ function init(M, bin) {
   const mid = engineMats.map(m => new THREE.Vector3(-12, 0, 0).applyMatrix4(m)).reduce((a, b) => a.add(b), new THREE.Vector3()).multiplyScalar(1 / ENG);
   const span = Math.max(...burnW.map(b => b.distanceTo(center))) + 16;
   camera = new THREE.PerspectiveCamera(36, 1, 0.5, 6000);
-  camera.position.copy(mid).add(new THREE.Vector3(0.55, 0.75, 2.3).multiplyScalar(span * (touch ? 1.85 : 1.7)));
-  controls = new OrbitControls(camera, canvas); controls.target.copy(mid).add(new THREE.Vector3(-6, 0, 0)); controls.enableDamping = true; controls.dampingFactor = 0.08;
-  controls.minDistance = span * 0.6; controls.maxDistance = span * 8; controls.update();
+  controls = new OrbitControls(camera, canvas); controls.enableDamping = true; controls.dampingFactor = 0.08;
+  controls.minDistance = span * 0.6; controls.maxDistance = span * 8;
+  const wholeCluster = () => {
+    controls.target.copy(mid).add(new THREE.Vector3(-6, 0, 0));
+    camera.position.copy(mid).add(new THREE.Vector3(0.55, 0.75, 2.3).multiplyScalar(span * (touch ? 1.85 : 1.7)));
+    controls.update();
+  };
+  wholeCluster();
+  const clusterBounds = new THREE.Box3().setFromCenterAndSize(mid, new THREE.Vector3(2 * span, 2 * span, 2 * span));
+  const view = createViewControls({ THREE, camera, controls, canvas, bounds: () => clusterBounds, whole: wholeCluster, meshes: () => [engines],
+    paneAt: (x, y) => paneUnder(canvas, split === 'split', x, y), changed: () => { dirty = true; } });
+  document.querySelector('.itools').append(view.controlRow());
   controls.addEventListener('change', () => { dirty = true; });
   window.__ign.center = center.toArray(); window.__ign.span = span;
 

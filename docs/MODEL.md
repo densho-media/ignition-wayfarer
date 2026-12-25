@@ -2309,8 +2309,8 @@ utility row.
   placement), held on; the trunk's hatch frames are colliders from `stages.trunk.hatch_frames`. Steps and profile persist in the
   session ([LOCOMOTION.md](LOCOMOTION.md)); check `worker`.
 - **Inspection by suit and drone (WF-7, #91).** After check-in the work station offers one inspection: panel fixture 25 of the Bow Shield
-  (`Brow_Panel_Fixtures_02`), seen from behind. Suit up at the trunk's EVA airlock connector, go outside (EVA Operations at the hatch
-  hold), go hand over hand along the rail to the next anchor, hand control to the drone, which flies 74 m behind the shield, observe the
+  (`Brow_Panel_Fixtures_02`), seen from behind. Suit up in the EVA airlock off the trunk, go out through its pressure cycle (docs/EVA_OPERATIONS.md, "Through the
+  airlock"), take the drone at the station, go hand over hand along the rail to the next anchor, hand control to the drone, which flies 74 m behind the shield, observe the
   fixture from aft, take control back, recover the drone, re-enter at the airlock; steps on the session clock, the result (fixture,
   manifest component ID, range, finding) kept in the session and shown at the work station ([LOCOMOTION.md](LOCOMOTION.md)); check
   `inspection`. PROTOTYPE task and suit-up point, SIMULATION_ONLY.
@@ -2320,7 +2320,8 @@ utility row.
   Luna Lift, by tug through Luna Harbor to Luna Yard, through yard inspection and installation (the shield step) to the proving ground
   and service, on the same exported geometry. The visit to Luna Yard on that page (#180, program #172) draws the lift, harbor and yard
   around the ship as SIMULATION staging in the browser only: the ship model holds no yard, freighter or position, and canon leaves them
-  OPEN. A set that has not passed the visit's scan is never installed. The piece followed closely is fixture 25, the one the spacewalk inspects:
+  OPEN. Its workers on the Moon, in the harbor and at the Yard wear the ship's own EVA suit (`web/engineering/yard-worker.js`); simple
+  figures stand in while that model loads or where it is missing. A set that has not passed the visit's scan is never installed. The piece followed closely is fixture 25, the one the spacewalk inspects:
   the page data carry the set's ship-wide numbers and places, and a piece of the loaded model takes a number only where it stands at that
   number's place (`web/engineering/fixture-identity.js`, #246). The visit's last stop leads to it in Ship 3D (`viewer/#fixture=25&yard=…`,
   `web/viewer/fixture.js`) with the visit's SIMULATION record; without a match no piece is named. `[trace]` in `lab/studies/assembly-sequence/sequence.toml`; the
@@ -2700,8 +2701,9 @@ Three assets, one source each (`src/wayfarer/vertex_engine.py`, `vertex_cluster.
   ready lamps) is placed four times as `N<j>_FX_*`. The drivers read the dm control props on `DRIVE_MANIFOLD_CTRL`, and each engine
   reads only its own share `s<j>`. The states are OFF, PRE_IGNITION, IGNITION_PULSE, SUSTAINED and SHUTDOWN
   (`vertex_cluster.STATES`). Explore Ship replays them from `model/drive-<hash>.json` (the Drive panel, key D). Each engine holds its
-  own state: the state buttons command the chosen engines, Sequential start runs N1..N4 on one fixed timeline (3 s apart:
-  pre-ignition, ignition at +2 s, sustained at +3 s), Shut down sends the chosen engines to SHUTDOWN. Hot hardware follows a
+  own state (shown as Off, Prepare, Ignition, Running, Shut down; `web/viewer/engine-words.js`, shared with the fuel panel, which follows
+  the engines and sets them): the state buttons command the chosen engines, Start one by one runs N1..N4 on one fixed timeline (3 s apart:
+  pre-ignition, ignition at +2 s, sustained at +3 s). Hot hardware follows a
   first-order display temperature (about 4 s to heat, 12 s to cool, PROTOTYPE) and warms from dull red to its display colour; the
   bookmark is `#drive=SUSTAINED` or `#drive=N1.SUSTAINED,N2.OFF,...`. Fields stay invisible; no field lines are drawn.
 - **Part inspection** (Vertex Engine 1.1). `vertex_inspect.py` derives from the same part list one record per logical part (stable id

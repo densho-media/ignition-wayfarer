@@ -132,12 +132,11 @@ def build(e, d, out_dir, revision, built, page):
 <p class="meta">The replay flies today's ship: {num(dr["departure_t"])} t at departure. Its dust counts do not yet include the Stern Shield.</p></header>
 <section class="ign mr" id="mr" aria-label="Mission replay">
   <p class="presets mr-scn" role="group" aria-label="Scenario">{buttons}</p>
-  <p class="meta mr-line" id="mr-line"></p>
   <div class="stage mr-stage" id="stage">
     <canvas id="mr-view" role="img" aria-label="Side view of Wayfarer flying the leg: body axis, thrust and velocity arrows, plumes, EYE turrets, stern Lance and illustrative dust"></canvas>
     <ul class="mr-key" aria-label="Arrows"><li><i class="k-body"></i>body axis (bow)</li><li><i class="k-thrust"></i>thrust on the ship</li>
       <li><i class="k-vel"></i>velocity</li><li><i class="k-dust"></i>incoming dust</li></ul>
-    <div class="hud" id="hud" aria-label="Telemetry"></div>
+    <div class="hud" id="hud" role="region" tabindex="0" aria-label="Telemetry"></div>
     <div class="evcap mr-cap" id="cap" aria-live="polite"></div>
     <p class="mr-tag" id="mr-tag">Time compressed · dust particles illustrative, counts from the model</p>
   </div>
@@ -146,6 +145,7 @@ def build(e, d, out_dir, revision, built, page):
     <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Replay position">
     <span class="clock" id="clock"></span>
   </div>
+  <p class="meta mr-line" id="mr-line"></p>
   <ol class="mr-phases" id="phases" aria-label="Phases"></ol>
   <p class="presets mr-opts" role="group" aria-label="Display"><label><input type="checkbox" id="fd"> Draw a fictional idea: the wide plume turns charged
     dust aside (never counted in the numbers)</label></p>

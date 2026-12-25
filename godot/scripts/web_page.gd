@@ -61,6 +61,13 @@ static func start_variant() -> String:
 		return "hatch"
 	return ""
 
+static func reduced_motion() -> bool:
+	return _web() and bool(JavaScriptBridge.eval("window.matchMedia('(prefers-reduced-motion: reduce)').matches", true))
+
+## The page was opened again by a reload, not from a link: a visitor goes on in the airlock only then.
+static func reloaded() -> bool:
+	return _web() and bool(JavaScriptBridge.eval("(performance.getEntriesByType('navigation')[0] || {}).type === 'reload'", true))
+
 ## Tell the page which experience and start variant now run (it updates its title, Exit link and the address hash, which a reload opens).
 static func scene(experience: String, variant := "") -> void:
 	if _web():

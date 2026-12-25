@@ -75,14 +75,20 @@ RECORDS = {
     'flight-state': ('The flight computer behind the simulations', 'One flight from Earth to Mars, calculated without pictures to prove that the site\'s flight model is exact.'),
     'connected-experience': ('One path through the site', 'Overview, construction, walk, spacewalk and flight checked as one visit.'),
     'route-lighting': ('Lamps along the walk', 'The way from the habitat ring to the work station, lit by its own lamps.'),
+    'apprenticeship-acceptance': ('The trainee route on a phone', 'From the Moon through Luna Yard and the ship to the helm, with a lost network and an impatient thumb.'),
+    'viewer-performance': ('A faster Ship 3D', 'Where the 3D ship spends its time, and what takes that work away without changing the picture.'),
+    'journey-streaming': ('Shorter waits between the experiences', 'Where a visit waits on the way from the walk to the spacewalk and the helm.'),
+    'wayfarer-science-coherence': ('Do the science pages agree?', 'Every number on the site checked against the ship\'s formulas and public sources.'),
+    'neutron-energy': ('How much energy leaves as neutrons?', 'Why two shares were shown for one drive, and which one counts for the heat.'),
+    'dust-shield-validity': ('How far tests support the dust shield', 'Shields are tested at speeds hundreds of times lower than the cruise, so the counts at cruise speed are open.'),
 }
 PICTURES = {       # record: the project picture that shows its subject (web/thumbs/)
     'fiji-drive-architecture': 'sim-fiji', 'fdp1': 'sim-compare', 'fortress': 'sim-fortress', 'acceleration-couch': 'sim-burn',
     'fiji-exhaust-modes': 'sim-fiji', 'eye-lance-modes': 'sim-protection', 'mission-replay': 'sim-mission', 'brow-eye-closure': 'exterior',
-    'habitat-crown-bracing': 'ship-side', 'dpa-integration': 'sim-protection', 'dust-protection-system': 'sim-protection',
-    'whole-ship-dust-protection': 'ship-3d', 'dust-protection-engine-thermal': 'sim-protection', 'crown-structural-reverification': 'sim-fiji',
+    'habitat-crown-bracing': 'engines', 'dpa-integration': 'sim-protection', 'dust-protection-system': 'sim-protection',
+    'whole-ship-dust-protection': 'ship-3d', 'dust-protection-engine-thermal': 'sim-protection', 'crown-structural-reverification': 'engines',
     'reconciled-wayfarer': 'ship-3d', 'fiji-drive': 'sim-fiji', 'redesign-layout': 'ship-side', 'four-burn-mission': 'sim-mission',
-    'graded-thermal-blade': 'ship-side', 'fdp1-requirements': 'sim-compare', 'breakthrough-lab': 'sim-lab', 'assembly-sequence': 'sim-build',
+    'graded-thermal-blade': 'radiators', 'fdp1-requirements': 'sim-compare', 'breakthrough-lab': 'sim-lab', 'assembly-sequence': 'sim-build',
     'deadship': 'aboard-inside', 'ignition-failures': 'sim-ignition', 'dust-impacts': 'sim-dust', 'fuel-propellant': 'ship-3d',
     'external-pulse': 'ship-side', 'halo-vertex': 'ship-side', 'vertex-closure': 'sim-ignition', 'accelerator-fusion': 'sim-fusion',
     'selective-fusion': 'sim-fusion', 'fusion-ignition': 'sim-fusion-ignition', 'vertex-compact-engine': 'sim-ignition',
@@ -94,9 +100,10 @@ PICTURES = {       # record: the project picture that shows its subject (web/thu
     'first-ignition-d': 'sim-first-ignition', 'fortress-s': 'sim-fortress', 'human-sensitivity': 'sim-human-g', 'mat2-evidence': 'sim-build',
     'hardening-reconcile': 'sim-build', 'mat2-integration': 'sim-build', 'directional-protection': 'sim-protection',
     'production-integration': 'ship-3d', 'mobile-runtime': 'aboard-inside', 'flight-state': 'sim-mission', 'connected-experience': 'aboard-inside',
-    'route-lighting': 'aboard-inside',
+    'route-lighting': 'aboard-inside', 'apprenticeship-acceptance': 'luna-yard', 'neutron-energy': 'sim-fusion', 'dust-shield-validity': 'first-look',
 }
-SITE = {'production-integration', 'mobile-runtime', 'flight-state', 'connected-experience', 'route-lighting'}
+SITE = {'production-integration', 'mobile-runtime', 'flight-state', 'connected-experience', 'route-lighting', 'apprenticeship-acceptance',
+        'viewer-performance', 'journey-streaming'}
 STATUS = {'ACTIVE': 'open', 'PARKED': 'parked', 'SUPERSEDED': 'replaced', 'PROMOTED': 'in the ship'}
 
 

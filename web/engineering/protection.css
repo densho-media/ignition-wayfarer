@@ -2,7 +2,6 @@
    ignition.css; two 2-D canvases (side view, view from behind). Colours follow the DUST-3 visual language: passive interception gold,
    sensing cyan, charged matter violet, fiction pink and always dashed; velocity yellow, thrust green, the leading face red. */
 .dp { gap: 10px; }
-.dp-h { margin: 0; }
 .dp-states { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; }
 .dp-states button { width: 100%; font: 13px var(--mono); color: var(--ink); background: var(--surface-1); border: 1px solid var(--line-strong);
   border-radius: 4px; padding: 5px 6px; min-height: 44px; cursor: pointer; text-align: left; }

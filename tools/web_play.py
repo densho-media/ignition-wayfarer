@@ -61,6 +61,7 @@ LOCO_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--chec
 WORKER_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-worker']   # WF-6 (#90): habitat to microgravity
 INSPECTION_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '90000', '--', '--check-inspection']   # WF-7 (#91): suit and drone
 JOURNEY_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-journey', '--tour']   # #203: one place, tour and flight through walk, helm and spacewalk
+AIRLOCK_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-airlock', '--tour']
 FLIGHT_CHECK = ['--fixed-fps', '60', 'res://scenes/helm.tscn', '--quit-after', '90000', '--', '--training', '--check-flight']   # WF-9 (#93): fly while exploring
 VOYAGE_HELM_CHECK = ['--fixed-fps', '60', 'res://scenes/helm.tscn', '--quit-after', '20000', '--', '--check-voyage-helm']   # #202: the voyage by the helm's buttons
 VOYAGE_CHECK = ['--script', 'res://scripts/flight/check_voyage.gd', '--']   # #202: encounter geometry and continuity of the flight itself
@@ -68,6 +69,7 @@ FORWARD_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '120000', '--', '--
 HELM_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-helm']
 MENTOR_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '90000', '--', '--check-mentor']
 LAP_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-lap']
+RETURN_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-return']
 SPLIT_PACKS = True                # #122: the Web package as a core pack and resource packs named by their inputs; False builds one pack
 # The resource packs and the experiences that need them (godot/scripts/packs.gd mounts them; the shell downloads them).
 PACK_NEEDS = {'interior': ['ship', 'interior'], 'exterior': ['ship', 'eva'], 'helm': ['ship']}
@@ -306,6 +308,10 @@ def lap_result(log):
     return marked_result(log, 'WF_GODOT_LAP')
 
 
+def return_result(log):
+    return marked_result(log, 'WF_GODOT_RETURN')
+
+
 def mentor_result(log):
     return marked_result(log, 'WF_GODOT_MENTOR')
 
@@ -329,6 +335,10 @@ def voyage_helm_result(log):
 
 def journey_result(log):
     return marked_result(log, 'WF_GODOT_JOURNEY')
+
+
+def airlock_result(log):
+    return marked_result(log, 'WF_GODOT_AIRLOCK')
 
 
 def flight_result(log):
@@ -407,10 +417,12 @@ NATIVE_CHECKS_LONGEST_FIRST = (
     NativeCheck('helm_lookout', [], HELM_CHECK, helm_result, True),
     NativeCheck('lap_a', [], [*LAP_CHECK, '--ring=A'], lap_result, True),
     NativeCheck('lap_b', [], [*LAP_CHECK, '--ring=B'], lap_result, True),
+    NativeCheck('return', [], RETURN_CHECK, return_result, False),
     NativeCheck('mentor_weight', [], [*MENTOR_CHECK, '--only=weight'], mentor_result, True),
     NativeCheck('mentor_life', [], [*MENTOR_CHECK, '--only=life'], mentor_result, True),
     NativeCheck('eva_ops', ['--fixed-fps', '60'], EVA_CHECK, eva_result, False),
     NativeCheck('inspection', [], INSPECTION_CHECK, inspection_result, False),
+    NativeCheck('airlock', [], AIRLOCK_CHECK, airlock_result, False),
     NativeCheck('journey', [], JOURNEY_CHECK, journey_result, False),
     NativeCheck('worker', [], WORKER_CHECK, worker_result, False),
     NativeCheck('flight', [], FLIGHT_CHECK, flight_result, False),
@@ -520,7 +532,7 @@ def build(root, run_dir, out, identity, native=False, native_check=True, charact
             raise ValueError(f'--characters {src}: missing {missing} (python3 tools/workflow.py play-characters --out {src})')
         (generated / 'characters').mkdir()
         for p in sorted(src.iterdir()):
-            if p.is_file() and p.suffix in ('.glb', '.json', '.png', '.jpg') and p.name != play_characters.COUCH_FILE:
+            if p.is_file() and p.suffix in ('.glb', '.json', '.png', '.jpg') and p.name not in play_characters.WEB_PAGE_FILES:
                 shutil.copy2(p, generated / 'characters' / p.name)
     else:
         reduced.append('characters not packaged: the experiences show CHARACTER MISSING (python3 tools/workflow.py play-characters)')

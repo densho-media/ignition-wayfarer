@@ -61,18 +61,21 @@ THREE_FILES = [('build/three.module.min.js', 'three.module.min.js'), ('LICENSE',
                *[(f'examples/jsm/libs/draco/gltf/{p}', f'draco/{p}') for p in ('draco_decoder.wasm', 'draco_wasm_wrapper.js')]]
 CACHE = Path.home() / '.cache/wayfarer/web'
 COUCH_FIGURE = f'engineering/{play_characters.COUCH_FILE}'
+YARD_WORKER = f'engineering/{play_characters.YARD_WORKER_FILE}'
 GLB_LIMIT = 95_000_000          # GitHub Pages refuses files over 100 MB
 SITE_LIMIT = 900_000_000        # GitHub Pages: a published site may be at most 1 GB
 # Download budgets per experience (bytes before compression), set from the 2026-10-22 measurement with headroom: start page 6.6 kB,
 # viewer 7.35 MB, play 62.9 MB (engine 39.5 MB, pack 23.1 MB). A larger build fails here instead of silently slowing the site.
 START_BUDGET = 96_000            # index.html + site.css + wos.js raw (WOS shell, Overview cards and fact tiles, owner briefs 2026-11-21; 88.8 kB = 21.4 kB gzip)
 # The Overview's pictures (committed WebP thumbnails, tools/thumbs.py), counted apart from the code at the largest size each
-# srcset can pick (band 1920 + four 960 cards = 122 kB on 2026-11-21); lazy cards below the fold load only when scrolled to.
+# srcset can pick, one source of the hero's <picture> per device (153 kB with the doors' pictures on 2026-12-25); lazy cards below the fold load only when scrolled to.
 START_IMAGE_BUDGET = 160_000
 VIEWER_BUDGET = 12_000_000
 PLAY_BUDGET = 90_000_000
 # Explore Ship's engine part inspection (Vertex Engine 1.1), fetched only when someone opens it: the part records and their meshes.
 INSPECT_BUDGET = 600_000
+# The suited workers of the Luna Yard visit (164 kB on 2026-12-25), fetched only when someone opens the visit.
+YARD_WORKER_BUDGET = 200_000
 LIMITATIONS = [
     'REP_PROXY geometry throughout: a display model generated from the parameters, not a measurement source (Draco quantizes '
     'viewer positions to about 1.5 cm).',
@@ -277,6 +280,7 @@ def _assemble(root, run_dir, work, site, built, revision, dirty, draco, with_pla
         return {'result': 'FAIL', 'step': 'engineering', 'reason': str(error)[-2000:], 'run_dir': str(run_dir)}
     if characters:
         shutil.copy2(Path(characters) / play_characters.COUCH_FILE, site / COUCH_FIGURE)
+        shutil.copy2(Path(characters) / play_characters.YARD_WORKER_FILE, site / YARD_WORKER)
     # The Wayfarer Operating System: wos.json and the ship line baked into every page (tools/wos.py, docs/WOS.md).
     shell = wos.build(site, engineering.pop('register', None))
     if shell['problems']:
@@ -447,7 +451,7 @@ def release_record(root, site, build, play, revision, dirty, built, engineering=
     files = {p.relative_to(site).as_posix(): {'bytes': p.stat().st_size, 'sha256': pipeline.sha256(p)}
              for p in sorted(site.rglob('*')) if p.is_file()}
     size = lambda names: sum(files[n]['bytes'] for n in names)
-    viewer_files = ['site.css', 'wos.js', 'viewer/index.html', 'viewer/viewer.css', 'viewer/viewer.js', 'viewer/appearance.js', 'viewer/shield.js', 'viewer/hero-look.js', 'viewer/build.json',
+    viewer_files = ['site.css', 'wos.js', 'viewer/index.html', 'viewer/viewer.css', 'viewer/viewer.js', 'viewer/view-controls.js', 'viewer/engine-words.js', 'viewer/part-names.js', 'viewer/appearance.js', 'viewer/shield.js', 'viewer/hero-look.js', 'viewer/build.json',
                     f"viewer/{build['nodes_file']}", f"viewer/{build['shield_file']}",
                     f"viewer/{build['glb_file']}", *[n for n in files if n.startswith('viewer/vendor/') and n.endswith(('.js', '.wasm'))]]
     inspect_files = [f"viewer/{build['engine_file']}", f"viewer/{build['engine_parts_file']}", 'viewer/inspect.js'] if build.get('engine_file') else []
@@ -504,14 +508,19 @@ def release_record(root, site, build, play, revision, dirty, built, engineering=
     return release
 
 
+PICTURE = re.compile(r'<picture>.*?</picture>', re.S)
 THUMB_REF = re.compile(r'thumbs/([a-z0-9-]+?)-(\d+)\.webp')
 
 def start_images(site):
-    """The thumbnails the Overview can load: for each picture, the largest width its srcset offers."""
-    widest = {}
-    for name, width in THUMB_REF.findall((site / 'index.html').read_text()):
-        widest[name] = max(widest.get(name, 0), int(width))
-    return [f'thumbs/{n}-{w}.webp' for n, w in sorted(widest.items())]
+    """The most one device can load on the Overview: the largest width each srcset offers, and one source of each <picture>."""
+    def widest(html):
+        width_of = {}
+        for name, width in THUMB_REF.findall(html):
+            width_of[name] = max(width_of.get(name, 0), int(width))
+        return [f'thumbs/{n}-{w}.webp' for n, w in sorted(width_of.items())]
+    html = re.search(r'<body.*', (site / 'index.html').read_text(), re.S)[0]
+    alternatives = [max(widest(picture), key=lambda file: (site / file).stat().st_size) for picture in PICTURE.findall(html)]
+    return sorted({*alternatives, *widest(PICTURE.sub('', html))})
 
 
 # Local references in the site's pages, scripts and styles: attributes, module imports, import-map targets, fetches and url().
@@ -536,6 +545,8 @@ def verify_site(site, release, release_build=False):
         problems += model_identity.problems(release['model']['pictures'])
         if COUCH_FIGURE not in release['files']:
             problems.append(f'{COUCH_FIGURE} is missing: the couch pages would show an empty couch (a release build needs --characters)')
+        if YARD_WORKER not in release['files']:
+            problems.append(f'{YARD_WORKER} is missing: the Luna Yard visit would show its simple workers (a release build needs --characters)')
     play_pages = set(release['experiences'].get('play', {}).get('files', {}).values())
     for page in sorted(p for p in site.rglob('*') if p.suffix in ('.html', '.js', '.css') and 'vendor' not in p.parts):
         if page.parent.name == 'play' and page.name in play_pages - {release['experiences']['play']['files']['html']}:
@@ -565,6 +576,9 @@ def verify_site(site, release, release_build=False):
             if not (site / f'thumbs/{name}-{width}.webp').exists():
                 problems.append(f'{page.relative_to(site)}: thumbs/{name}-{width}.webp is missing')
     inspection = ex.get('viewer', {}).get('inspection')
+    worker = release['files'].get(YARD_WORKER)
+    if worker and worker['bytes'] > YARD_WORKER_BUDGET:
+        problems.append(f'{YARD_WORKER}: {worker["bytes"]} bytes, over its {YARD_WORKER_BUDGET} budget')
     if inspection and inspection['download_bytes'] > INSPECT_BUDGET:
         problems.append(f'engine inspection downloads {inspection["download_bytes"]} bytes, over its {INSPECT_BUDGET} budget')
     start = (site / 'index.html').read_text().replace('three.js', '').replace('<script src="wos.js" defer>', '')

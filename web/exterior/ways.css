@@ -1,0 +1,22 @@
+/* Go outside: two ways out side by side, the spacewalk and the helm. */
+.wos-launch.ways { grid-template-columns: minmax(0, 1fr); gap: 14px 24px; }
+.ways > h1, .ways > .lead { margin: 0; }
+.way { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.way h2, .way p, .way .wos-starts { margin: 0; }
+.way .wos-starts button { min-height: 44px; }
+.way .helm-start { grid-column: 1 / -1; min-height: 48px; border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.way .helm-start:not(.secondary) { color: var(--on-accent, #1B1205); }
+.way-notes p { margin: 0 0 4px; }
+@media (min-width: 700px), (max-height: 499px) {
+  .wos-launch.ways { grid-template-columns: 1fr 1fr; }
+  .ways > h1, .ways > .lead, .ways > #route, .ways > #engineer, .way-notes { grid-column: 1 / -1; }
+  .ways .wos-thumb { aspect-ratio: 5 / 2; }
+  .ways .wos-thumb img { height: 100%; object-fit: cover; }
+}
+@media (max-width: 699px) and (min-height: 500px) { .ways .wos-thumb { aspect-ratio: 2 / 1; } .ways .wos-thumb img { height: 100%; object-fit: cover; } }
+@media (max-width: 699px) and (min-height: 500px) {
+  .ways .wos-thumb { aspect-ratio: 5 / 2; }
+  .way .wos-starts { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .way .wos-starts button { padding: 4px 8px; font-size: 14px; }
+  .way .wos-starts button:last-child:nth-child(even) { grid-column: 1 / -1; }
+}

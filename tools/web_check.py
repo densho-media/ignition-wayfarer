@@ -232,6 +232,11 @@ class Page:
         (viewer.js RENDER_BUDGET), so it is told first that something changed."""
         self.js(f'window.wayfarer?.wake?.(); new Promise(r => {{ let k = {n}; const f = () => --k ? requestAnimationFrame(f) : r(1); requestAnimationFrame(f); }})', timeout=180)
 
+    def at_rest(self):
+        """The viewer glides to a view or a part: wait until it has arrived and is drawn."""
+        self.wait('!window.wayfarer?.moving?.()', 120)
+        self.frames()
+
     def mouse(self, kind, x, y, button='none', buttons=0, **extra):
         self.send('Input.dispatchMouseEvent', {'type': kind, 'x': x, 'y': y, 'button': button, 'buttons': buttons, **extra})
 
@@ -304,8 +309,11 @@ KEEPS_OVERRIDES = ('(async () => { const w = window.wayfarer, other = [...w.grou
                    'await new Promise(res => setTimeout(res, 300)); '
                    'const ok = w.state.overrides.get("a:" + other) === "HOLOGRAM" && w.records.filter(r => r.assembly === other).every(r => r.res.state === "HOLOGRAM"); '
                    'await w.update(s => { s.overrides.delete("a:" + other); }); return {assembly: other, ok}; })()')
-HIDDEN_PICK = ('(async () => { const w = window.wayfarer; await w.update(s => { s.focus = null; }); const before = w.pickAt({x}, {y}); if (!before) return {ok: false}; '
-               'await w.update(s => { s.overrides.set("a:" + before.assembly, "HIDDEN"); }); const after = w.pickAt({x}, {y}); '
+HIDDEN_PICK = ('(async () => { const w = window.wayfarer; await w.update(s => { s.focus = null; }); '
+               'const r = w.renderer.domElement.getBoundingClientRect(), spots = []; '
+               'for (let i = 2; i < 9; i++) for (let j = 2; j < 9; j++) spots.push([r.left + r.width * i / 10, r.top + r.height * j / 10]); '
+               'const spot = spots.find(p => w.pickAt(...p)); if (!spot) return {ok: false}; const before = w.pickAt(...spot); '
+               'await w.update(s => { s.overrides.set("a:" + before.assembly, "HIDDEN"); }); const after = w.pickAt(...spot); '
                'await w.update(s => { s.overrides.delete("a:" + before.assembly); }); '
                'return {hidden_assembly: before.assembly, picked_after: after && after.id, ok: !after || after.assembly !== before.assembly}; })()')
 # the propulsion assembly the vehicle links: the Vertex cluster or the historical Fiji drive (propulsion_representation)
@@ -502,14 +510,15 @@ INSPECT = r'''(async () => {
   out.hash = location.hash;
   out.hash_ok = location.hash.includes(`part=N2.${out.selected.part}`);
   out.details = panel.querySelector('.part-details').innerText.slice(0, 1200);
-  out.details_ok = /Material/.test(out.details) && /Evidence/.test(out.details) && /Research|Interfaces/.test(out.details);
+  out.no_empty_rows = !/null|undefined/.test(panel.innerText);
+  out.details_ok = out.no_empty_rows && /Material/.test(out.details) && /Evidence/.test(out.details) && /Research|Interfaces/.test(out.details);
   // Engine 1.2 engineering fields and overlay: the details name the sizing status and the manifest's utilisation, the overlay colours one
   // engine's parts by status (no picks), a legend status filters the overlay and the list, and the bookmark carries it.
   const E = data.engineering, member = data.parts.find(p => p.name === 'VTX_Cage_Longeron_1' && p.eng && p.eng[2] != null) || data.parts.find(p => p.eng && p.eng[2] != null)
     || data.parts.find(p => p.name === 'VTX_Cage_Longeron_1');   // the Fiji engine carries sizing statuses without Vertex utilisations
   ins.selectPart('N2', member.name);
   const det = panel.querySelector('.part-details').innerText;
-  out.eng_details_ok = det.includes(member.eng[0]) && (member.eng[2] == null || det.includes(member.eng[2].toFixed(2))) && det.includes(E.notes[member.eng[1]].slice(0, 30));
+  out.eng_details_ok = det.includes(E.statuses.find(s => s.id === member.eng[0]).label) && (member.eng[2] == null || det.includes(member.eng[2].toFixed(2))) && det.includes(E.notes[member.eng[1]].slice(0, 30));
   panel.querySelector('[data-act="eng-overlay"]').click();
   const ov = ins.engineering();
   const covered = o => o ? o.children.reduce((a, c) => a + c.userData.parts.length, 0) : 0;
@@ -574,9 +583,19 @@ DRIVE = r'''(async () => {
   w.chooseEngines(['N3']); w.setDrive('SHUTDOWN');
   const s = w.drive().engines;
   out.shutdown_ok = s.N3 === 'SHUTDOWN' && s.N1 === 'SUSTAINED' && s.N4 === 'SUSTAINED';
+  // one engine state: the fuel panel follows the engines, and a fuel state sets the engines
+  await w.openFuel(); w.frozenFuel = true;
+  const fuelNow = () => w.fuel().state().state;
+  out.fuel_with_engines_running = fuelNow();
+  w.fuel().setState('IGNITION');
+  out.engines_from_fuel = Object.values(w.drive().engines);
+  w.setDrive('OFF');
+  out.fuel_with_engines_off = fuelNow();
+  out.fuel_ok = out.fuel_with_engines_running === 'ACTIVE' && out.engines_from_fuel.every(e => e === 'IGNITION_PULSE') && out.fuel_with_engines_off === 'STANDBY';
+  w.frozenFuel = false;
   w.chooseEngines(['N1', 'N2', 'N3', 'N4']); w.setDrive('OFF'); w.settleDrive();
   w.frozenDrive = false;
-  out.ok = out.single_ok && out.ramp_ok && out.hash_ok && out.sequence_ok && out.shutdown_ok;
+  out.ok = out.single_ok && out.ramp_ok && out.hash_ok && out.sequence_ok && out.shutdown_ok && out.fuel_ok;
   return out;
 })()'''
 HEAVY = ('.glb', '.wasm', '.pck', '/vendor/', 'engine-', 'walk-', 'viewer.js', 'draco')
@@ -1206,6 +1225,63 @@ def check_fixture_in_service(page, out, record_check, url):
                  and (missing['problem'], missing['scenario'], missing['marked']) == ('missing', None, 0), clean=clean, free=free, missing=missing)
 
 
+PART_ON_SCREEN = ('(() => { const w = window.wayfarer, b = new w.THREE.Box3(); for (const m of w.selected().meshes) b.expandByObject(m); '
+                  'const r = w.renderer.domElement.getBoundingClientRect(), v = b.getCenter(new w.THREE.Vector3()).project(w.camera); '
+                  'return [r.left + (v.x + 1) / 2 * r.width, r.top + (1 - v.y) / 2 * r.height]; })()')
+LOOKING_PAST_THE_BOW = ('(() => { const w = window.wayfarer, t = w.controls.target.set(w.box.max.x, w.box.max.y, w.box.max.z); '
+                        'w.camera.position.copy(t).add(new w.THREE.Vector3(-5, -5, -5)); w.controls.update(); })()')
+QUARTER_TURN = "for (let i = 0; i < 15; i++) document.getElementById('view').dispatchEvent(new KeyboardEvent('keydown', {key: 'ArrowRight', bubbles: true}))"
+
+
+def check_view_controls(page, home, record_check):
+    """One turning point on the selected part, limits on both ends of the zoom, and a way back to the ship."""
+    page.click(640, 400)
+    page.at_rest()
+    seen = []
+    for _ in range(4):
+        seen.append(page.js(PART_ON_SCREEN))
+        page.js(QUARTER_TURN)
+        page.at_rest()
+    box = page.js("(() => { const r = document.getElementById('pick').getBoundingClientRect(); return [r.right, r.top]; })()")
+    drift = max(math.dist(seen[0], p) for p in seen)
+    record_check('viewer: the selected part keeps its place in the free area over a full turn', drift < 3 and all(x > box[0] or y < box[1] for x, y in seen),
+                 on_screen=[[round(v) for v in p] for p in seen], drift_px=round(drift, 1))
+    press_key(page, 'Escape', 27)
+    page.at_rest()
+    for _ in range(25):
+        page.mouse('mouseWheel', 640, 400, deltaX=0, deltaY=600)
+    page.frames()
+    far = page.js(CAMERA)
+    limit = page.js('window.wayfarer.controls.maxDistance')
+    record_check('viewer: zooming out stops with the ship still in the picture', far['d'] <= limit * 1.001 and page.js('window.wayfarer.shipInView()')
+                 and max(page.js(FRAMING)) > 0.1, distance_m=round(far['d']), limit_m=round(limit))
+    press_key(page, 'Home', 36)
+    page.at_rest()
+    whole = page.js(CAMERA)
+    record_check('viewer: Home shows the whole ship again', moved(home, whole, 'p') < 0.05 and moved(home, whole, 't') < 0.05)
+    for _ in range(40):
+        page.mouse('mouseWheel', 640, 400, deltaX=0, deltaY=-600)
+    page.frames()
+    near = page.js("(() => { const w = window.wayfarer, r = w.renderer.domElement.getBoundingClientRect(), c = new w.THREE.Raycaster(); "
+                   "c.setFromCamera(new w.THREE.Vector2((640 - r.left) / r.width * 2 - 1, 1 - (400 - r.top) / r.height * 2), w.camera); "
+                   "const hit = c.intersectObject(w.model, true).find(h => h.object.isMesh && h.object.visible); "
+                   "return {surface_m: hit ? hit.distance : null, turning_point_inside: w.box.clone().expandByScalar(0.01).containsPoint(w.controls.target)}; })()")
+    record_check('viewer: zooming in stops outside the surface under the pointer', near['surface_m'] is not None and 0.2 < near['surface_m'] < 30
+                 and near['turning_point_inside'], **near)
+    page.js(LOOKING_PAST_THE_BOW)
+    shown = page.wait("!document.getElementById('back-to-ship').hidden", 60)
+    if shown:
+        page.click(*page.centre_of('#back-to-ship'))
+    page.at_rest()
+    back = page.js(CAMERA)
+    record_check('viewer: "Back to the ship" appears when no part is in the picture, and brings the ship back', shown and moved(home, back, 'p') < 0.05)
+
+
+def press_key(page, key, code):
+    for kind in ('keyDown', 'keyUp'):
+        page.send('Input.dispatchKeyEvent', {'type': kind, 'key': key, 'code': key, 'windowsVirtualKeyCode': code})
+
+
 def check_working_blade(page, out, record_check, url):
     """Ship 3D shows one radiator blade alone, cut and shut off by touch, and gives everything back (#247)."""
     ready = '!!(window.wayfarer && window.wayfarer.blade() && window.wayfarer.blade().state().active)'
@@ -1385,21 +1461,21 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
             record_check('viewer: right drag pans', moved(zoom, pan, 't') > 0.5, target_moved_m=round(moved(zoom, pan, 't'), 2))
             bookmark = page.js('location.hash')
             page.click(*page.centre_of('[data-view=reset]'))
-            page.frames()
+            page.at_rest()
             reset = page.js(CAMERA)
             record_check('viewer: Reset restores the whole-ship view', moved(home, reset, 'p') < 0.05 and moved(home, reset, 't') < 0.05)
             for view in ('side', 'top', 'front'):
                 page.click(*page.centre_of(f'[data-view={view}]'))
-                page.frames()
+                page.at_rest()
                 x, y = page.js(FRAMING)
                 record_check(f'viewer: {view} preset frames the ship', max(x, y) <= 1.0 and max(x, y) >= 0.6, ndc_extent=[round(x, 3), round(y, 3)])
                 page.screenshot(out / f'desktop_{view}.png')
             page.click(*page.centre_of('[data-view=reset]'))
-            page.frames()
+            page.at_rest()
             picked = None
             for px, py in ((640, 400), (600, 400), (700, 410), (560, 380), (740, 380)):
                 page.click(px, py)
-                page.frames()
+                page.at_rest()
                 if page.js("!document.getElementById('pick').hidden"):
                     picked = page.js("document.getElementById('pick').innerText")
                     break
@@ -1407,6 +1483,8 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
             page.screenshot(out / 'desktop_pick.png')
             page.send('Input.dispatchKeyEvent', {'type': 'keyDown', 'key': 'Escape', 'code': 'Escape', 'windowsVirtualKeyCode': 27})
             page.send('Input.dispatchKeyEvent', {'type': 'keyUp', 'key': 'Escape', 'code': 'Escape', 'windowsVirtualKeyCode': 27})
+            page.at_rest()
+            check_view_controls(page, home, record_check)
             # WEB-004 appearance: styles, per-assembly states, Hybrid focus, picking policy, colours from the export, reset (web/README.md).
             snap0 = page.js(SNAPSHOT)
             for name in ('subsystem', 'engine', 'hybrid', 'standard'):
@@ -1440,16 +1518,15 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
             hybrid = None
             for px, py in ((640, 400), (600, 400), (700, 410), (560, 380), (740, 380)):
                 page.click(px, py)
-                page.frames()
+                page.at_rest()
                 hybrid = page.js(HYBRID_FOCUS)
                 if hybrid['selected']:
-                    hit = (px, py)
                     break
             record_check('viewer: Hybrid click focuses the picked part solid, the rest ghost', hybrid['ok'], **details(hybrid))
             page.screenshot(out / 'desktop_hybrid_focus.png')
             kept = page.js(KEEPS_OVERRIDES)
             record_check('viewer: changing the selection keeps unrelated assembly states', kept['ok'], **details(kept))
-            hidden_pick = page.js(HIDDEN_PICK.replace('{x}', str(hit[0])).replace('{y}', str(hit[1]))) if hybrid['selected'] else {'ok': False}
+            hidden_pick = page.js(HIDDEN_PICK)
             record_check('viewer: hidden parts never take a pick', hidden_pick['ok'], **details(hidden_pick))
             ghost_pick = page.js(GHOST_PICK, timeout=180)
             record_check('viewer: ghosts never take a pick from a visible subject behind them', ghost_pick['ok'], **details(ghost_pick))
@@ -2035,6 +2112,10 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                             scrub_to = lambda at: page.js(f"(() => {{ const r = document.querySelector('#vscrub'); r.value = '{at}'; r.dispatchEvent(new Event('input')); }})()")
                             tap('#vnext'); second = visit()['stop']
                             page.frames(); page.screenshot(out / 'phone_build_visit.png')
+                            suited = page.wait('window.buildSeq.visit().suited', 60)
+                            page.js("document.querySelectorAll('#vstops button')[11].click()")
+                            page.frames(); page.screenshot(out / 'phone_build_visit_worker.png')
+                            record_check("build: the workers of the visit wear the ship's own suit", bool(suited))
                             page.js("document.querySelectorAll('#vstops button')[10].click()")
                             page.js("document.querySelector('[data-scan=hold]').click()")
                             scrub_to(1000); refused = visit()

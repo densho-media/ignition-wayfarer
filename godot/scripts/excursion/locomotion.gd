@@ -84,18 +84,19 @@ func step(dt: float, wish: Vector3, run: bool, back_only: bool, jump_pressed: bo
 	if state == S.TAKEOFF:
 		d = Vector3.ZERO                # the legs are pushing down, not along
 	if back_only:
-		d = -heading * minf(1.0, d.length())
 		speed = num("backpedal_speed_m_s", 0.6)
-	actor.walk_speed = speed
-	actor.walk_dir = d if state != S.AIR else Vector3.ZERO
-	# heading: toward the requested direction (not while backpedalling or in the air), at most turn_rate
+	# heading: toward the requested direction, away from it while backpedalling, held in the air, at most turn_rate
 	var h0 := heading
-	if not back_only and d.length() > 0.05 and state != S.AIR:
-		var target := d.normalized()
+	if d.length() > 0.05 and state != S.AIR:
+		var target := -d.normalized() if back_only else d.normalized()
 		var ang := heading.signed_angle_to(target, up)
 		var lim := deg_to_rad(num("turn_rate_deg_s", 360.0)) * dt
 		heading = heading.rotated(up, clampf(ang, -lim, lim)).normalized()
 	turn_now = h0.signed_angle_to(heading, up) / maxf(dt, 1e-6)
+	if back_only:
+		d *= maxf(0.0, heading.dot(-d.normalized()))
+	actor.walk_speed = speed
+	actor.walk_dir = d if state != S.AIR else Vector3.ZERO
 
 func _enter(s: S) -> void:
 	state = s

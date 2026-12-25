@@ -49,14 +49,13 @@ def build(d, out_dir, revision, built, page):
     layers = ''.join(f'<label><input type="checkbox" value="{k}" checked> {l}</label>' for k, l in
                      (('skin', 'Body'), ('bone', 'Ribs and spine'), ('lung', 'Lungs'), ('heart', 'Heart'), ('head', 'Head and neck'), ('organs', 'Organs'), ('pool', 'Blood'), ('flow', 'Air and blood'), ('mod', 'Burnmod')))
     body = f'''<header><p class="eyebrow">Experience · seven chapters</p><h1>{SIM_NAME["burn"]}</h1>
-<p class="lead">Lie on a Wayfarer burn couch, take a hard burn in the body you have, find the limit, look inside yourself, and fly it again with a Burnmod. Seven chapters, each fitted on top of the last: breathing, the heart, the vessels, the organs, the skeleton, the oxygen in the brain, and the eyes.</p></header>
+<p class="lead">Lie on a Wayfarer burn couch, take a hard burn in the body you have, find the limit, look inside yourself, and fly it again with a Burnmod. Seven chapters, each fitted on top of the last: breathing, the heart, the vessels, the organs, the skeleton, the oxygen in the brain, and the eyes. It is a what-if, not part of the official design.</p></header>
 <section class="burn" id="burn" data-stage="intro" data-view="station">
   <p id="b-chap" aria-label="Chapters"><span id="b-chapter" class="meta"></span></p>
-  <ol id="b-steps" aria-label="Chapter steps"><li>Experience</li><li>Understand</li><li>Engineer</li><li>Repeat</li><li>Improve</li></ol>
   <div class="b-main">
     <div class="b-stage" id="b-stage"><canvas id="b-gl" aria-label="First-person view from a burn couch, or the chest in 3D"></canvas><div id="b-veil" aria-hidden="true"></div>
-      <p class="b-tag">TRAINING SIMULATION · research load · the room is a MODEL render of the berth sector · Wayfarer's own drive gives 0.14 to 0.37 g</p>
-      <p class="b-tag b-tag2">ILLUSTRATIVE anatomy · the numbers beside it are the model's</p></div>
+      <p class="b-tag">Training simulation</p>
+      <p class="b-tag b-tag2">Illustrative anatomy</p></div>
     <div class="b-side">
       <div class="b-guide"><div class="b-who" aria-hidden="true">✚</div><div><p class="eyebrow">Ship's physician</p><p id="b-line" aria-live="polite">Loading the burn deck.</p><p id="b-actions"></p></div></div>
       <ul id="b-fx" aria-label="What you are feeling, and why"></ul>
@@ -69,6 +68,7 @@ def build(d, out_dir, revision, built, page):
         <p class="meta" id="a-hint"></p></div>
     </div>
   </div>
+  <ol id="b-steps" aria-label="Chapter steps"><li>Experience</li><li>Understand</li><li>Engineer</li><li>Repeat</li><li>Improve</li></ol>
   <div id="b-cards"></div>
   <div id="b-compare"></div>
   <div class="b-med"><canvas id="b-inst" aria-label="Medical instruments: heart rate, breathing, blood oxygen, pressure at the eye, breathing-muscle reserve, ability to work"></canvas></div>

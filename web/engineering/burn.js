@@ -3,6 +3,7 @@
 // The body is human-model.js (mirror of lab/studies/human-acceleration/model.py, parameters from ../human-g/human_g.json);
 // what is seen and heard comes from senses.js. three.js loads when the page starts the scene; the page text reads without it.
 // The 3D station and the anatomy are generated here (no model file): ILLUSTRATIVE geometry, SIM numbers.
+import { createViewControls } from '../viewer/view-controls.js';
 import { init, params, newState, step, hold, envelope, column } from './human-model.js';
 import { couchParts, panoTurn, couchEye, archGroup, stationFov, trimRoom, crewFigure } from './couch-scene.js';
 import { perceive, applyVision, Sound, Voice } from './senses.js';
@@ -41,7 +42,7 @@ const CH = {
       ['This is your chest, lying on the couch, at rest. Blue is air, red is blood. They meet across the whole lung, and the blood leaves bright.', 1],
       [`Now the burn. The load pushes everything toward your back. Blood sinks to the back of the lung, and the back of the lung is squeezed shut. The blood goes where the air isn't, and leaves dark.`, RUN.g],
       [`And the muscles that breathe for you are lifting a chest wall that weighs ${RUN.g} times as much, twice as often. That is what gave out. Drag the load yourself, then tell me what you would change.`, RUN.g]],
-    hint: 'Drag to turn the body. Blue: air. Bright red: blood that met air. Dark: blood that passed closed lung.',
+    hint: 'Blue: air. Bright red: blood that met air. Dark: blood that passed closed lung.',
     cards: M => [['Nature already does half of it', 'MEASURED', `A bird's lung does not inflate. It is a rigid block of fine tubes; air sacs around it do the pumping, and air flows through in one direction. Bar-headed geese cross the Himalaya on it. A racehorse's lung capillaries take pressures that would burst ours.`],
       [`${M.source}, about year ${M.year}`, 'FICTION', `The first Burnmod came out of the ${M.source} Wild Zone: Seed-grown tissue that builds partitions inside a living lung and keeps them alive. It is grown, not implanted. There is no metal in it.`]],
     discover: 'Birds solved half of this long ago: a lung that stays open because it is stiff, with the pumping done elsewhere. We learned to grow that into a person.',
@@ -70,7 +71,7 @@ const CH = {
       ['This is you, sitting up, at rest. Your heart pushes blood out at about 120. By the time it has climbed to your eyes, about 100 is left. Plenty.', 1],
       [`Now ${RUN.g} g. The same column of blood weighs ${RUN.g} times as much. Follow the colour up your neck: the pressure runs out before it reaches your eyes. The retina goes first, because the eye pushes back with a pressure of its own.`, RUN.g],
       ['Your brain sits beside your eyes and is a little luckier: the veins on the way down pull on it like a siphon. That is why you stayed awake. Push the load higher yourself and find where it takes your mind too.', RUN.g]],
-    hint: 'Drag to turn the body. The colour in the neck is the pressure left at that height: red is enough, dark is none.',
+    hint: 'The colour in the neck is the pressure left at that height: red is enough, dark is none.',
     cards: M => [['Nature already does it', 'MEASURED', `A giraffe's head is two metres above its heart. Its heart has a thick wall and runs at about twice our blood pressure for life, and the animal does not faint when it lifts its head from drinking.`],
       [`${M.source}, about year ${M.year}`, 'FICTION', `The second Burnmod came out of the ${M.source} Wild Zone: Seed-grown heart muscle with its own dense blood supply, and pressure sensors in the neck that answer in under a second. It is grown, not implanted.`]],
     discover: 'A giraffe does this every time it lifts its head. Its heart is built for the column. We grew one for a person.',
@@ -99,7 +100,7 @@ const CH = {
       ['This is the blood in your body, at rest, spread evenly. Every dot is inside a vessel with a soft wall.', 1],
       [`At ${RUN.g} g everything liquid in you weighs ${RUN.g} times as much. It settles on your back and stays there, and your new heart is pushing it at twice the old pressure. The soft walls stretch. The smallest ones burst.`, RUN.g],
       ['Bright dots are leaks. In the skin they are bruises. In the lung they are fluid where air should be. Drag the load and watch where it starts.', RUN.g]],
-    hint: 'Drag to turn the body. Each dot is blood. Dark dots have settled on the low side; bright dots have left their vessel.',
+    hint: 'Each dot is blood. Dark dots have settled on the low side; bright dots have left their vessel.',
     cards: M => [['Nature already does it', 'MEASURED', `A giraffe's legs carry a column of blood two metres tall and do not swell. The skin is as tight as a pressure suit and the artery walls are thick. Under its brain a net of fine vessels evens out the pressure when it lowers its head.`],
       [`${M.source}, about year ${M.year}`, 'FICTION', `The third Burnmod came out of the ${M.source} Wild Zone: Seed-grown muscle in the vein walls that squeezes in waves, and a tight living sleeve round the smallest vessels. It is grown, not implanted.`]],
     discover: 'The giraffe again, but this time its legs: vessels that keep their shape under a tall column of blood, in skin as tight as a suit. We grew that through a whole body.',
@@ -127,7 +128,7 @@ const CH = {
       ['Your organs at rest: liver, stomach, kidneys, gut. None of them is bolted down. They hang from sheets of soft tissue and rest on each other.', 1],
       [`At ${RUN.g} g each of them weighs ${RUN.g} times as much. They sink toward your back, flatten, and drag on what holds them. The red under you is your own skin, squeezed between your skeleton and the couch until no blood gets in.`, RUN.g],
       ['At ordinary weight, skin dies after about two hours without blood. Under load it is much sooner. Drag the load and watch both.', RUN.g]],
-    hint: 'Drag to turn the body. The organs sink toward the couch with the load; the red patch is skin without a blood supply.',
+    hint: 'The organs sink toward the couch with the load; the red patch is skin without a blood supply.',
     cards: M => [['Nature already makes the material', 'MEASURED', `Spider silk is tougher than steel for its weight. A kangaroo's tendon gives back most of the energy of every hop, so the animal goes faster without spending more.`],
       [`${M.source}, about year ${M.year}`, 'FICTION', `The fourth Burnmod came out of the ${M.source} Wild Zone: a second net of connective tissue with silk-like fibres, grown through the whole body. It is grown, not implanted.`]],
     discover: 'Two animals had the parts. A spider makes the fibre. A kangaroo shows how to hang weight on it and get the energy back. We wove both through a person.',
@@ -156,7 +157,7 @@ const CH = {
       ['Your spine at rest: twenty-four bones with a soft disc between each pair. Sitting up, everything above a disc rests on it.', 1],
       [`At ${RUN.g} g the lowest disc carries about ${Math.round(45 * RUN.g / 10) * 10} kilograms. The discs flatten, and the muscles along the spine work without pause to keep the column from buckling.`, RUN.g],
       ['Red discs are overloaded. Drag the load: sitting up, an unmodified spine is in trouble long before the rest of you.', RUN.g]],
-    hint: 'Drag to turn the body. The discs between the vertebrae flatten and turn red as the load on them grows.',
+    hint: 'The discs between the vertebrae flatten and turn red as the load on them grows.',
     cards: M => [['Your own bones already do it', 'MEASURED', `Bone grows where it is loaded. The serving arm of a tennis player has visibly thicker bone than the other arm, and astronauts lose bone within months without load.`],
       [`${M.source}, about year ${M.year}`, 'FICTION', `The fifth Burnmod came out of the ${M.source} Wild Zone: Seed-grown bone that lays itself down denser and winds its own outer layer in fibre, with thicker discs and joints that stay wet under pressure. There is no metal in it.`]],
     discover: 'Bone already answers load. Every athlete proves it. We let it go much further, and wound it in fibre the way a pressure tank is wound.',
@@ -186,7 +187,7 @@ const CH = {
       ['Your heart, your neck and your brain. Even with the Burn Heart there is a load at which blood no longer reaches the top.', 1],
       [`At ${RUN.g} g that column of blood weighs ${RUN.g} times as much. The pressure at your eyes falls to nothing, and the flow to the brain stops with it.`, RUN.g],
       ['What happens next is a count. An unmodified brain has about five seconds of oxygen in it. Then it switches off, to protect itself. Drag the load and find where the count starts.', RUN.g]],
-    hint: 'Drag to turn the body. The vessel colour shows blood pressure on the way up; the brain dims as its oxygen runs out.',
+    hint: 'The vessel colour shows blood pressure on the way up; the brain dims as its oxygen runs out.',
     cards: M => [['Nature already does it', 'MEASURED', `A Weddell seal stays under the ice for over an hour on one breath. Its muscles are almost black with myoglobin, a protein that stores oxygen, and its body shuts down what it does not need.`],
       [`${M.source}, about year ${M.year}`, 'FICTION', `The sixth Burnmod came out of the ${M.source} Wild Zone, from life that never sees the surface: Seed-grown oxygen stores in the brain and blood, and a low-power state the brain can drop into and come back from.`]],
     discover: 'Seals and whales solved this long ago. They do not breathe more. They store more, and they spend it slowly. We gave a human brain a store of its own.',
@@ -213,7 +214,7 @@ const CH = {
       ['Your eye is a ball of fluid at a pressure of its own, about 15 to 20 mmHg. Blood has to arrive with more pressure than that, or it cannot get in.', 1],
       [`At ${RUN.g} g, sitting up, the pressure arriving at the eye drops below what the retina needs. The brain, a little lower and better protected, is still supplied. So you are awake and blind.`, RUN.g],
       ['Drag the load. Sight fades first at the edges, then closes to a tunnel, long before you pass out.', RUN.g]],
-    hint: 'Drag to turn the body. The vessel colour shows blood pressure on the way up; the eyes dim as it falls below what the retina needs.',
+    hint: 'The vessel colour shows blood pressure on the way up; the eyes dim as it falls below what the retina needs.',
     cards: M => [['Nature already does it', 'MEASURED', `A woodpecker strikes a tree at around a thousand g and does not concuss itself: its brain sits tight in a skull that spreads the blow. Deep-diving mammals keep seeing while their heart rate drops to a few beats a minute.`],
       [`A composite, about year ${M.year}`, 'FICTION', `The seventh Burnmod is the newest and the least understood. It was assembled from several Wild Zone finds: a retina that works at a third of the normal pressure, and a brain held firm in its fluid. Where exactly it came from is still an open question.`]],
     discover: 'There was no single animal this time. A woodpecker for the cradle, a diving mammal for the eye, and work we do not fully understand between them.',
@@ -353,7 +354,7 @@ function drawScreen(S, R) {
   const SH = D.ship, mn = v => (v / 1e6).toFixed(v < 1e8 ? 1 : 0), need = SH.mass_kg * G0 * g, t = R ? (R.prop || 0) / 1e3 : 0;
   c.fillStyle = need > 2 * SH.jet_power_W / SH.ve * 1.02 ? '#FFB14A' : '#7F93AA'; c.font = '600 27px ui-monospace, monospace';
   c.fillText(`SHIP needs ${mn(need)} MN · has ${mn(2 * SH.jet_power_W / SH.ve)} MN · burned ${t < 100 ? t.toFixed(1) : Math.round(t).toLocaleString('en')} t`, 36, 408);
-  const tag = `TRAINING SIMULATION · research load · the ship would need ${mn(need)} MN and has ${mn(2 * SH.jet_power_W / SH.ve)} MN`, el = $('.b-tag');
+  const tag = `Training simulation · needs ${mn(need)} MN, the ship has ${mn(2 * SH.jet_power_W / SH.ve)}`, el = $('.b-tag');
   if (el && el.textContent !== tag) el.textContent = tag;                  // the same statement where it can be read at any size
   S.tex.needsUpdate = true;
 }
@@ -619,7 +620,11 @@ async function boot() {
   } catch (e) { $('#burn').dataset.view = 'none'; $('#b-line').innerHTML = `This device could not start the 3D view. The same model, without the scene, is on the <a href="${ENG}">engineering page</a>.`; window.__burn = { ready: true, failed: String(e) }; return; }
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15;
   station = buildStation(); anatomy = buildAnatomy(THREE, css('--accent') || '#8C83C5'); renderer.localClippingEnabled = true;
-  controls = new OrbitControls(anatomy.camera, $('#b-gl')); controls.target.copy(anatomy.target); controls.enablePan = false; controls.minDistance = 0.35; controls.maxDistance = 2.2; controls.enableDamping = true; controls.enabled = false;
+  controls = new OrbitControls(anatomy.camera, $('#b-gl')); controls.target.copy(anatomy.target); controls.minDistance = 0.35; controls.maxDistance = 2.2; controls.enableDamping = true; controls.enabled = false;
+  const bodyBounds = new THREE.Box3();
+  const view = createViewControls({ THREE, camera: anatomy.camera, controls, canvas: $('#b-gl'), bounds: () => bodyBounds.setFromObject(anatomy.root),
+    whole: () => anatomy.view(C.views, controls), meshes: () => [anatomy.root] });
+  $('#a-views').before(view.controlRow());
   const tog = (id, key, fn) => { const b = $(id); b.setAttribute('aria-pressed', String(ui[key])); b.onclick = () => { ui[key] = !ui[key]; if (fn) ui[key] = fn(ui[key]); b.setAttribute('aria-pressed', String(ui[key])); }; };
   tog('#t-sound', 'sound', on => sound.enable(on)); tog('#t-voice', 'voice', on => voice.enable(on)); tog('#t-vision', 'vision'); tog('#t-motion', 'motion'); tog('#t-trim', 'trim');
   $('#a-load').oninput = e => { ui.anat.load = +e.target.value; ui.anat.goal = undefined; };

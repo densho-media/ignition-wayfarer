@@ -371,6 +371,8 @@ owner's go.
   current guide strip; result-to-record links where a result names an open problem; Explore Ship part panel linking the part's
   Engineering record. Thumbnails: rerun `tools/thumbs.py` when a simulation changes visibly (model pictures are held to the
   model identity, EC-4 #108).
+- [ ] **One set of 3D controls, remaining pages.** Build, Compare, Fortress and Fusion Engineering still set up their own camera controls; move
+  them to `web/viewer/view-controls.js` (`docs/WOS.md`, "One set of 3D controls") when one of them is next changed.
 - [ ] **WOS-2 — Checks.** Make the viewport matrix (7 viewports, overflow, ship line, modules reachable, control parity, 44 px shell
   targets) and the axe-core WCAG 2.1 A/AA pass a `web_check.py` part (axe injected, never shipped).
 - [ ] **WOS-3 — Workspaces.** Ship (docked panels, Engine drawer as a side panel on a workstation), Build, Compare and Breakthrough
@@ -902,8 +904,8 @@ candidates of all nine classes are separate accessory assets (docs/ACCESSORIES.m
   - Real-hardware frame rates and Firefox/Safari coverage: tracked in section W (GFX-1D, GFX-8).
   - Ship session (WF-5, #89; lab/studies/mobile-runtime REPORT section 10): the walk's ring phase follows the session clock since
     WF-6 (#90); EVA's rings are still static; the walk restarts at the ring A landing after a switch (the worker's steps persist; since WF-7, #91,
-    a visitor back in from the inspection starts at the trunk's EVA airlock); the trunk-to-EVA-hatch passage is not modelled (the
-    inspection goes outside at the EVA hatch handhold); the 2 s place lookup scans every
+    a visitor back in from the inspection starts at the trunk's EVA airlock); the airlock passage (#243) is drawn by the
+    runtime only, its fitting and SP-11 lock stay a solid PROTOTYPE rod in the vehicle; the 2 s place lookup scans every
     part (6-7 ms SW), to be indexed if a real phone shows the hitch; real-phone switch times and long-session memory are PENDING (HW).
   - Flight and helm (WF-9, #93; lab/studies/flight-state REPORT section 9): the crew perspectives do not feel thrust (the walk and
     EVA keep their gravity while the drive burns; EVA is held instead); E-guidance thrusts until arrival, so guided flights hold EVA

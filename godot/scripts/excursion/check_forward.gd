@@ -48,6 +48,10 @@ func _tour() -> void:
 	notes["tour"] = {"done": h.tour.done_count(), "of": h.tour.checkpoints.size(), "game_s": snappedf(clock, 0.1)}
 	if not h.tour.complete() and fails.is_empty():
 		fails.append("the tour is not complete after %.0f s" % limit_s)
+	_hold(false)
+	await _ticks(240)
+	if fails.is_empty() and h.ending.showing != "tour":
+		fails.append("the finished tour does not show the ship from outside (%s)" % h.where())
 
 func _next() -> Dictionary:
 	return h.tour.checkpoints[h.tour.suggested]
@@ -56,8 +60,12 @@ func _next() -> Dictionary:
 func _visit_on_deck() -> float:
 	var next := _next()
 	var goal: String = h.tour._goal_zone(next)
+	if h.mentor != null and h.mentor.has_the_word():
+		h.ops()
+		await _ticks(10)
+		return 0.2
 	var target := h._walk_target()
-	if target != "" and (target != "ladder" and h.circ_doors[target]["target"] < 1.0 or target == "ladder" and goal != h.walk_zone):
+	if not target in ["", "mentor"] and (target != "ladder" and h.circ_doors[target]["target"] < 1.0 or target == "ladder" and goal != h.walk_zone):
 		_hold(false)
 		await _ticks(10)
 		h.use()

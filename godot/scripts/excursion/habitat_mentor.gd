@@ -15,8 +15,8 @@ const TALKS_WITHIN_M := 2.4
 const LEFT_BEHIND_M := 11.0
 const VOICE_WITHIN_M := 6.0
 const GREETING_FACE_M := 1.35
-const BESIDE_THE_CARD_SHARE := 0.24
 const LEVER_FOUND_M := 1.0
+const ALREADY_THERE_M := 1.0
 
 var host: WfExcursion
 var kept: Dictionary = WfSession.habitat.get_or_add("engineer", {"done": {}, "met": false})
@@ -79,10 +79,13 @@ func step(dt: float) -> void:
 		if not kept["met"] and engineer.arrived() and _visitor_within(GREETS_WITHIN_M):
 			talk = "greeting"
 			if host.actor.linear_velocity.length() < WfExcursion.STANDING_M_S:
-				host.draw_the_eye_to(engineer.here() + engineer.up_at(engineer.here()) * GREETING_FACE_M)
+				_look_at_the_engineer()
 	elif not _visitor_within(GREETS_WITHIN_M + 1.0):
 		talk = ""
 		kept["met"] = true
+
+func _look_at_the_engineer() -> void:
+	host.draw_the_eye_to(engineer.here() + engineer.up_at(engineer.here()) * GREETING_FACE_M)
 
 func _visitor_within(reach_m: float) -> bool:
 	return host.move == "WALK" and host.walk_zone == "RING_A" and engineer.apart_m(host.actor.global_position) < reach_m
@@ -160,7 +163,10 @@ func use_place() -> Vector3:
 	return offer()["at"]
 
 func has_the_word() -> bool:
-	return engineer != null and (topic != "" or talk != "" or heading_for != "")
+	return engineer != null and host.ending.showing == "" and (talk != "" or teaches_or_leads())
+
+func teaches_or_leads() -> bool:
+	return topic != "" or heading_for != ""
 
 func use() -> void:
 	if topic != "":
@@ -187,11 +193,12 @@ func ops() -> void:
 func _go_to(which: String) -> void:
 	talk = ""
 	var stand := _stand_of(which)
-	if engineer.apart_m(stand["at"]) < 1.0:
+	if engineer.apart_m(stand["at"]) < ALREADY_THERE_M:
 		_begin(which)
 		return
 	heading_for = which
 	engineer.walk_to(stand["at"], stand["faces"], true)
+	_look_at_the_engineer()
 
 func _start_at_the_lever(name: String) -> void:
 	var stand := _stand_of("life")
@@ -212,9 +219,12 @@ func _words_now() -> Dictionary:
 	if talk == "greeting":
 		return {"words": "Hello. I look after the systems on this ring. Want to find out why you can stand here? Or look round alone, that is fine too.", "use": "Show me", "ops": "Look round alone"}
 	match _next_topic():
-		"life": return {"words": "Next I can show you what keeps us breathing and cool. It is in the next room but one, against the spin.", "use": "Lead the way", "ops": "Not now"}
-		"weight": return {"words": "I can also show you why you can stand here at all. That is best tried by the ladder.", "use": "Lead the way", "ops": "Not now"}
+		"life": return {"words": "Next I can show you what keeps us breathing and cool. It is in the next room but one, against the spin.", "use": _show_or_lead("life"), "ops": "Not now"}
+		"weight": return {"words": "I can also show you why you can stand here at all. That is best tried by the ladder.", "use": _show_or_lead("weight"), "ops": "Not now"}
 	return {"words": "Spin for weight, a machine for the air, light for the heat. That is this ring. Ask me again any time.", "use": "Weight again", "ops": "Air and heat again"}
+
+func _show_or_lead(which: String) -> String:
+	return "Show me" if engineer.apart_m(_stand_of(which)["at"]) < ALREADY_THERE_M else "Lead the way"
 
 func update_card(screen: Vector2) -> void:
 	if not has_the_word() or host.learning != null and host.learning.open >= 0 or host.ship_map != null and host.ship_map.visible:
@@ -232,19 +242,14 @@ func _keys(now: Dictionary) -> String:
 			acts.append("%s %s" % [host.key(act[1]), now[act[0]]])
 	return "   ".join(acts)
 
-## The outside view; on a phone held sideways it turns aside, so the ring stands beside the card and not behind it.
 func remote_camera() -> Dictionary:
-	var view: Dictionary = lesson().remote_camera() if topic == "life" else {}
-	if view.is_empty() or not WfInput.compact() or host._upright():
-		return view
-	var eye := WfLine.g(view["eye"])
-	var target := WfLine.g(view["target"])
-	var over := (target - eye).cross(Vector3.DOWN).normalized() * eye.distance_to(target) * BESIDE_THE_CARD_SHARE * 2.0
-	var back := func(p: Vector3) -> Array: return [p.x, -p.z, p.y]
-	return {"eye": view["eye"], "target": back.call(target + over)}
+	return card.beside_the_card(lesson().remote_camera(), host._upright()) if topic == "life" else {}
 
-## The lever to go to, for the walk's pointer: {} when none is wanted.
+## The engineer on the way or the lever to go to, for the walk's pointer: {} when neither is wanted.
 func pointer() -> Dictionary:
+	if heading_for != "":
+		var face := engineer.here() + engineer.up_at(engineer.here()) * GREETING_FACE_M
+		return {"p": face, "distance_m": engineer.apart_m(host.actor.global_position), "frame": host.frames[host.ring_ids[0]], "label": "Engineer"}
 	var name: String = lesson().lever_wanted() if topic == "life" else ""
 	if name == "" or lesson().at_lever() or not lesson().levers.has(name):
 		return {}

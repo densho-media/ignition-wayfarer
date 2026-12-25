@@ -90,7 +90,7 @@ def build(e, d, out_dir, revision, built, page):
   the vapour keeps coming. Only a wall that is itself hit, or a field acting on charged matter, changes its path. {cl("THEORY")}</li></ol>'''
 
     # ---- 2. the stage ----
-    sbtn = ''.join(f'<li><button type="button" role="tab" data-state="{s["id"]}" aria-selected="{str(i == 1).lower()}" '
+    sbtn = ''.join(f'<li role="presentation"><button type="button" role="tab" data-state="{s["id"]}" aria-selected="{str(i == 1).lower()}" '
                    f'aria-controls="stage"{" tabindex=-1" if i != 1 else ""}>{esc(STATE_TITLE[s["id"]])}'
                    f'<small>{esc(s["attitude"].replace("_", " ").lower() if s["id"] != "STOWED" else "docked")}</small></button></li>'
                    for i, s in enumerate(d['states']))
@@ -98,7 +98,6 @@ def build(e, d, out_dir, revision, built, page):
              ('eye', 'EYE turrets'), ('lance', 'Lances')]
     toggles = ''.join(f'<label data-comp="{k}"><input type="checkbox" data-layer="{k}" checked> <i class="sw sw-{k}"></i>{esc(t)}</label>' for k, t in comps)
     stage = f'''<section class="ign dp" id="dp" aria-label="Dust Protection System, state by state">
-  <h2 class="dp-h">The ship's answer, state by state</h2>
   <ol class="dp-states" id="states" role="tablist" aria-label="Flight state">{sbtn}</ol>
   <div class="dp-bar">
     <span class="nav" role="toolbar" aria-label="Sequence"><button type="button" id="play" aria-label="Play the sequence">▶ Play</button>
@@ -115,7 +114,7 @@ def build(e, d, out_dir, revision, built, page):
     <ul class="dp-key" aria-label="Key"><li><i class="k-vel"></i>velocity</li><li><i class="k-thrust"></i>thrust</li><li><i class="k-dust"></i>incoming grains</li>
       <li><i class="k-lead"></i>leading face</li><li class="fo"><i class="k-fd"></i>fiction, zero credit</li></ul>
     <p class="dp-banner" id="banner"></p>
-    <div class="dp-side"><div class="hud" id="hud" aria-label="State"></div>
+    <div class="dp-side"><div class="hud" id="hud" role="region" tabindex="0" aria-label="State"></div>
       <div class="dp-aft"><canvas id="dp-aft" role="img" aria-label="View from behind the ship: the Stern Shield, the Shield Skirt, the four engines with their Engine Armour and plume state"></canvas>
       <span>From behind, looking forward</span></div></div>
     <div class="evcap dp-cap" id="cap" aria-live="polite"></div>
