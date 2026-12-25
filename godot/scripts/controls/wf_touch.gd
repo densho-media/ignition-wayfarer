@@ -469,10 +469,13 @@ func occupied() -> Array:
 		for b in buttons:
 			if (b.node as Control).is_visible_in_tree():
 				out.append(_rect(b))
-	for n in state.get("panels", []):
-		if n is Control and (n as Control).is_visible_in_tree():
-			out.append((n as Control).get_global_rect())
+	for panel in _scene_panels():
+		if panel.is_visible_in_tree():
+			out.append(panel.get_global_rect())
 	return out
+
+func _scene_panels() -> Array:
+	return state.get("panels", []).filter(func(p): return is_instance_valid(p) and p is Control)
 
 func _rect(b: Dictionary) -> Rect2:
 	return (b.node as Control).get_global_rect()
@@ -487,10 +490,9 @@ func _gui_at(p: Vector2) -> bool:
 
 func _controls_of_scene_panels() -> Array:
 	var out := []
-	for panel in state.get("panels", []):
-		if is_instance_valid(panel) and panel is Control:
-			out.append(panel)
-			out += _controls(panel)
+	for panel in _scene_panels():
+		out.append(panel)
+		out += _controls(panel)
 	return out
 
 func _controls(n: Node) -> Array:
