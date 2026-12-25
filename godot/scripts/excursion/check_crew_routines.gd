@@ -2,7 +2,7 @@ class_name WfCrewRoutinesCheck
 extends RefCounted
 ## The crew's rounds in both rings (-- --check-crew-routines [--ring=A|B] [--shots=DIR]): every round repeats exactly and stays clear of the
 ## ship's surfaces, every hand reaches what it should touch, and the visitor's own Use and Ops talk to somebody, watch the hands, walk along
-## and let go, after which the round goes on from the same place. Crew out of sight cost no figure. Prints one WF_GODOT_CREW line and quits.
+## and let go, after which the round goes on from the same place. Crew out of sight cost no figure. Prints one WF_GODOT_CREW_ROUNDS line and quits.
 
 const HAND_ON_TARGET_M := 0.06
 const BODY_RADIUS_M := 0.17
@@ -54,7 +54,7 @@ func run(host: WfExcursion) -> void:
 			await _use_stays_with_the_talk(ring)
 		await _out_of_sight()
 	fails.append_array(walker.fails)
-	print("WF_GODOT_CREW " + JSON.stringify({"result": "PASS" if fails.is_empty() else "FAIL", "fails": fails, "notes": notes,
+	print("WF_GODOT_CREW_ROUNDS " + JSON.stringify({"result": "PASS" if fails.is_empty() else "FAIL", "fails": fails, "notes": notes,
 		"wall_s": snappedf((Time.get_ticks_msec() - started) / 1000.0, 0.1), "physics_frames": Engine.get_physics_frames()}))
 	h.get_tree().quit(0 if fails.is_empty() else 1)
 

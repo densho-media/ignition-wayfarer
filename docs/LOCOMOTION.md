@@ -154,7 +154,7 @@ and a medic in ring B. They are roles, never named persons. Each goes round thre
   the time they stood still for the visitor (kept in `WfSession.habitat`). Nobody is stepped while out of sight, and an interruption only
   stops that time, so the round goes on from the same place (rule from #283).
 - **Figures only for whom one can see.** `ring_crew.gd` draws a figure within 24 m in the visitor's own ring; beyond that the ring's ceiling
-  hides the deck. The two crew models (1.7 MB each) load after the walk has opened. The role's colour replaces the blue of the shared
+  hides the deck. The two crew models (1.1 MB each) load after the walk has opened. The role's colour replaces the blue of the shared
   outfit in the shader (`crew_dress.gdshader`), without another model.
 - **Beside somebody.** Use talks (what they do, why), shows the hands at work close by for 6.5 s, then walks along to the next duty; Ops
   lets them carry on. They hold doors open, wait for a visitor who falls behind and stop before one who stands in the way. While
@@ -164,7 +164,7 @@ and a medic in ring B. They are roles, never named persons. Each goes round thre
 - **Limits.** The figures aren't solid. The glove box, filter, blanket and seedlings don't move under the hands; the wrench does. Crew
   don't react to the trainings' failures, change rings or meet each other.
 
-**Check** `-- --check-crew-routines [--ring=A|B] [--shots=DIR]` (`check_crew_routines.gd`, WF_GODOT_CREW, in the web package's native checks):
+**Check** `-- --check-crew-routines [--ring=A|B] [--shots=DIR]` (`check_crew_routines.gd`, WF_GODOT_CREW_ROUNDS, in the web package's native checks):
 
 | check | result (2026-12-25, native in the cloud) |
 | --- | --- |

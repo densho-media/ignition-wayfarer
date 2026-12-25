@@ -319,7 +319,7 @@ def mentor_result(log):
 
 
 def crew_result(log):
-    return marked_result(log, 'WF_GODOT_CREW')
+    return marked_result(log, 'WF_GODOT_CREW_ROUNDS')
 
 
 def marked_result(log, marker):
