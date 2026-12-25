@@ -16,6 +16,7 @@ ENGINE = {'id': 'engine', 'kind': 'engine', 'channel': 'ship', 'by': 'structure'
 CLAMPS = {'kind': 'clamps', 'channel': 'ship', 'by': 'structure', 'gain': 1, 'tone': 1}
 DEPARTURE = {'kind': 'departure', 'channel': 'cue', 'by': 'air', 'gain': 0.8, 'tone': 1}
 HEARD = 0.001
+KEEP_THE_CONTEXT = """window.AudioContext = class extends AudioContext { constructor(...options) { super(...options); window.soundOutput = this; } };"""
 HIDE = "Object.defineProperty(document, 'hidden', { configurable: true, value: %s }); document.dispatchEvent(new Event('visibilitychange'))"
 
 
@@ -25,7 +26,7 @@ class SoundMakerTest(unittest.TestCase):
     def setUpClass(cls):
         cls.root, cls.profile = Path(tempfile.mkdtemp(prefix='wf-sound-')), tempfile.mkdtemp(prefix='wf-sound-profile-')
         shutil.copy2(ROOT / 'web/play/sound.js', cls.root / 'sound.js')
-        (cls.root / 'index.html').write_text('<!doctype html><title>sound</title><script src="sound.js"></script><script src="sound.js?again"></script>')
+        (cls.root / 'index.html').write_text('<!doctype html><title>sound</title><script>' + KEEP_THE_CONTEXT + '</script><script src="sound.js"></script><script src="sound.js?again"></script>')
         cls.site = PhoneNetworkSite(cls.root, round_trip_s=0)
         cls.log = open(os.devnull, 'w')
         cls.chrome = web_check.Chrome(CHROME, cls.profile, cls.log, sandbox=False)
@@ -87,6 +88,13 @@ class SoundMakerTest(unittest.TestCase):
         self.keep_telling(voices=[VENTILATION])
         state = self.page.js(STATE)
         self.assertEqual((state['played'], state['contextsMade']), ({}, 1))
+
+    def test_sound_taken_by_a_call_or_another_app_comes_back_by_itself(self):
+        self.keep_telling(voices=[VENTILATION])
+        self.page.js('window.soundOutput.suspend()')
+        self.assert_context('suspended')
+        self.keep_telling(voices=[VENTILATION])
+        self.assertEqual(self.page.js(STATE)['contextsMade'], 1)
 
     def test_a_channel_switched_off_is_silent_alone(self):
         self.keep_telling(voices=[ENGINE])
