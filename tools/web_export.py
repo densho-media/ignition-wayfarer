@@ -60,6 +60,7 @@ THREE_FILES = [('build/three.module.min.js', 'three.module.min.js'), ('LICENSE',
                *[(f'examples/jsm/libs/draco/gltf/{p}', f'draco/{p}') for p in ('draco_decoder.wasm', 'draco_wasm_wrapper.js')]]
 CACHE = Path.home() / '.cache/wayfarer/web'
 COUCH_FIGURE = f'engineering/{play_characters.COUCH_FILE}'
+YARD_WORKER = f'engineering/{play_characters.YARD_WORKER_FILE}'
 GLB_LIMIT = 95_000_000          # GitHub Pages refuses files over 100 MB
 SITE_LIMIT = 900_000_000        # GitHub Pages: a published site may be at most 1 GB
 # Download budgets per experience (bytes before compression), set from the 2026-10-22 measurement with headroom: start page 6.6 kB,
@@ -72,6 +73,8 @@ VIEWER_BUDGET = 12_000_000
 PLAY_BUDGET = 90_000_000
 # Explore Ship's engine part inspection (Vertex Engine 1.1), fetched only when someone opens it: the part records and their meshes.
 INSPECT_BUDGET = 600_000
+# The suited workers of the Luna Yard visit (164 kB on 2026-12-25), fetched only when someone opens the visit.
+YARD_WORKER_BUDGET = 200_000
 LIMITATIONS = [
     'REP_PROXY geometry throughout: a display model generated from the parameters, not a measurement source (Draco quantizes '
     'viewer positions to about 1.5 cm).',
@@ -276,6 +279,7 @@ def _assemble(root, run_dir, work, site, built, revision, dirty, draco, with_pla
         return {'result': 'FAIL', 'step': 'engineering', 'reason': str(error)[-2000:], 'run_dir': str(run_dir)}
     if characters:
         shutil.copy2(Path(characters) / play_characters.COUCH_FILE, site / COUCH_FIGURE)
+        shutil.copy2(Path(characters) / play_characters.YARD_WORKER_FILE, site / YARD_WORKER)
     # The Wayfarer Operating System: wos.json and the ship line baked into every page (tools/wos.py, docs/WOS.md).
     shell = wos.build(site, engineering.pop('register', None))
     if shell['problems']:
@@ -533,6 +537,8 @@ def verify_site(site, release, release_build=False):
         problems += model_identity.problems(release['model']['pictures'])
         if COUCH_FIGURE not in release['files']:
             problems.append(f'{COUCH_FIGURE} is missing: the couch pages would show an empty couch (a release build needs --characters)')
+        if YARD_WORKER not in release['files']:
+            problems.append(f'{YARD_WORKER} is missing: the Luna Yard visit would show its simple workers (a release build needs --characters)')
     play_pages = set(release['experiences'].get('play', {}).get('files', {}).values())
     for page in sorted(p for p in site.rglob('*') if p.suffix in ('.html', '.js', '.css') and 'vendor' not in p.parts):
         if page.parent.name == 'play' and page.name in play_pages - {release['experiences']['play']['files']['html']}:
@@ -562,6 +568,9 @@ def verify_site(site, release, release_build=False):
             if not (site / f'thumbs/{name}-{width}.webp').exists():
                 problems.append(f'{page.relative_to(site)}: thumbs/{name}-{width}.webp is missing')
     inspection = ex.get('viewer', {}).get('inspection')
+    worker = release['files'].get(YARD_WORKER)
+    if worker and worker['bytes'] > YARD_WORKER_BUDGET:
+        problems.append(f'{YARD_WORKER}: {worker["bytes"]} bytes, over its {YARD_WORKER_BUDGET} budget')
     if inspection and inspection['download_bytes'] > INSPECT_BUDGET:
         problems.append(f'engine inspection downloads {inspection["download_bytes"]} bytes, over its {INSPECT_BUDGET} budget')
     start = (site / 'index.html').read_text().replace('three.js', '').replace('<script src="wos.js" defer>', '')

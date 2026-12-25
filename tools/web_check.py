@@ -1976,6 +1976,10 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                             scrub_to = lambda at: page.js(f"(() => {{ const r = document.querySelector('#vscrub'); r.value = '{at}'; r.dispatchEvent(new Event('input')); }})()")
                             tap('#vnext'); second = visit()['stop']
                             page.frames(); page.screenshot(out / 'phone_build_visit.png')
+                            suited = page.wait('window.buildSeq.visit().suited', 60)
+                            page.js("document.querySelectorAll('#vstops button')[11].click()")
+                            page.frames(); page.screenshot(out / 'phone_build_visit_worker.png')
+                            record_check("build: the workers of the visit wear the ship's own suit", bool(suited))
                             page.js("document.querySelectorAll('#vstops button')[10].click()")
                             page.js("document.querySelector('[data-scan=hold]').click()")
                             scrub_to(1000); refused = visit()

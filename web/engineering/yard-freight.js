@@ -139,7 +139,7 @@ function createKit(THREE) {
     vault: new THREE.CylinderGeometry(1, 1, 1, 28, 1, true, 0, Math.PI),
   };
   materials.bell = standard(0x4a4d52, 0.4, 0.7, { side: THREE.DoubleSide });
-  const instanced = [];
+  const instanced = [], people = [];
   const UP = new THREE.Vector3(0, 1, 0), v = a => new THREE.Vector3(...a);
   const assemble = (parent, draw) => {
     const batches = new Map();
@@ -148,7 +148,7 @@ function createKit(THREE) {
       if (!batches.has(key)) batches.set(key, { geometry, material, matrices: [] });
       batches.get(key).matrices.push(new THREE.Matrix4().compose(position, quaternion, scale));
     };
-    const still = new THREE.Quaternion();
+    const still = new THREE.Quaternion(), standing = [];
     const pen = {
       box: (material, size, at) => put('box', material, v(at), still, v(size)),
       ball: (material, radius, at, geometry = 'ball') => put(geometry, material, v(at), still, v([radius, radius, radius])),
@@ -183,7 +183,8 @@ function createKit(THREE) {
           }
         }
       },
-      person: ([x, y, z]) => {
+      person: ([x, y, z], [towardX, towardZ]) => standing.push({ position: [x, y, z], up: [0, 1, 0], facing: [towardX - x, 0, towardZ - z] }),
+      standIn: ({ position: [x, y, z] }) => {
         pen.rod('suit', [x, y, z], [x, y + 1.35, z], 0.27, 'drum');
         pen.ball('suit', 0.26, [x, y + 1.55, z]);
         pen.box('dark', [0.5, 0.7, 0.3], [x, y + 1.05, z + 0.3]);
@@ -198,10 +199,17 @@ function createKit(THREE) {
       instanced.push(mesh);
       parent.add(mesh);
     }
+    if (standing.length) {
+      const place = new THREE.Group();
+      place.name = 'people';
+      parent.add(place);
+      people.push({ group: place, slots: standing });
+      assemble(place, crowd => standing.forEach(crowd.standIn));
+    }
     return parent;
   };
   return {
-    materials, geometries, assemble,
+    materials, geometries, assemble, people,
     named: (name, draw) => { const g = new THREE.Group(); g.name = name; return draw ? assemble(g, draw) : g; },
     keep: (name, geometry) => { geometries[name] = geometry; return geometry; },
     dispose: () => {
@@ -307,7 +315,8 @@ function surfaceScene(THREE, kit) {
       pen.rod('truss', [-50 - row * 17, 0, -40 + k * 13], [-50 - row * 17, 2, -40 + k * 13], 0.2);
     }
     drawLandingField(pen);
-    for (const at of [[10, 1.1, 6.5], [11.4, 1.1, 7.4], [24, 0, 8], [46, 0, -7]]) pen.person(at);
+    for (const at of [[10, 1.1, 6.5], [11.4, 1.1, 7.4]]) pen.person(at, [0, 0]);
+    for (const [x, z] of [[24, 8], [46, -7]]) pen.person([x, 0, z], [x, 0]);
     for (let k = 0; k < 90; k++) {
       const a = cell(k, 3) * 2 * Math.PI, d = 45 + 260 * cell(k, 7) ** 1.6, x = 35 + d * Math.cos(a), z = d * Math.sin(a);
       if (Math.abs(z) > 45 || x < -20) pen.ball('regolith', 0.4 + 1.8 * cell(k, 11) ** 3, [x, groundHeight(x, z), z], 'rock');
@@ -350,7 +359,7 @@ function terminalScene(kit) {
     pen.box('window', [6, 0.7, 0.4], [-21.5, 9.6, 3.05]);
     pen.box('window', [6, 0.7, 0.4], [-21.5, 9.6, -3.05]);
     for (const x of [19, 27, 35, 43]) pen.ball('lamp', 0.28, [x, 8.4, 0]);
-    for (const at of [[22, 12.4, 1], [28, 12.4, -1]]) pen.person(at);
+    for (const at of [[22, 12.4, 1], [28, 12.4, -1]]) pen.person(at, [0, 0]);
   });
   const moon = kit.named('distant_moon', pen => pen.ball('regolith', 270, [0, -9000, 0]));
   moon.userData.backdrop = true;
@@ -387,7 +396,7 @@ function harborScene(kit) {
     pen.ball('tank', 5, [-40, 11, 0]);
     pen.ball('tank', 5, [-40, -11, 0]);
     drawCraneRail(pen, 0, -39, 39, [-12.4, 1.5]);
-    for (const at of [[-9, -1.9, 1], [-7, -1.9, -25.4], [-8, -1.9, 26.8]]) pen.person(at);
+    for (const [x, z] of [[-9, 1], [-7, -25.4], [-8, 26.8]]) pen.person([x, -1.9, z], [0, z]);
   });
 }
 
@@ -407,7 +416,7 @@ function yardScene(kit, receive) {
       for (const side of [-1.8, 1.8]) pen.ball('lamp', 0.24, [x + 2.35, floor, z + side]);
     }
     for (const side of [-1.9, 1.9]) { pen.rod('truss', [-1.8, -2.2, side / 2], [-0.8, -1.3, side], 0.07); pen.ball('lamp', 0.24, [-0.8, -1.2, side]); }
-    for (const at of [[-6, -1.9, 0.4], [-13, -3, 6]]) pen.person(at);
+    for (const at of [[-6, -1.9, 0.4], [-13, -3, 6]]) pen.person(at, [0, 0]);
   });
 }
 
@@ -622,7 +631,7 @@ export function createFreight(THREE, { yard = {} } = {}) {
   const anchorOffsets = { cabin: [-4.6, 1.75, 0], surface: [0, 9, 0], yard: [NOSE_TO_LOT, 0, 0] };
   seek(0);
   return {
-    group, seek, legs: plan.legs.map(({ id, name, ref, status, say, from, to }) => ({ id, name, ref, status, say, from, to })),
+    group, people: kit.people, seek, legs: plan.legs.map(({ id, name, ref, status, say, from, to }) => ({ id, name, ref, status, say, from, to })),
     handoffs: plan.handoffs,
     pose: () => shown,
     anchor(name) {

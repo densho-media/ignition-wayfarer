@@ -3,6 +3,7 @@
 // Without 3D the same scene runs around an unseen stand-in ship, so captions, stops, the scan and its gate work the same.
 import * as THREE from 'three';
 import { createYardScene } from './yard-scene.js';
+import { loadYardWorker } from './yard-worker.js';
 import { createBatches } from '../viewer/batch.js';
 import { createVisitRoute } from '../play/trainee-route.js';
 import { inServiceLink } from './fixture-identity.js';
@@ -198,6 +199,12 @@ export function createVisit({ trace, onStage, onChange }) {
     scene.environmentIntensity = yard.look.environmentIntensity;
     view = { ...lent, was, batch: drawTogether(lent), set: yard.group.getObjectByName('TRACKED_FIXTURES'), stock: yard.group.getObjectByName('tracked_lot'), window: yard.group.getObjectByName('LIFT_WINDOW') };
     controls.addEventListener('change', look);
+    loadYardWorker().then(createFigure => {
+      if (!createFigure || !view || yard !== real) return;
+      real.staff(createFigure);
+      view.suited = true;
+      onChange();
+    });
     seek(progress);
     if (comeBackTo) {
       camera.position.fromArray(comeBackTo.eye);
@@ -339,6 +346,6 @@ export function createVisit({ trace, onStage, onChange }) {
     playing: () => playing, lively: () => playing || looking,
     where: () => ({ stop: state.stop, progress, scenario, following,
       look: comeBackTo ?? (looking && view ? { eye: view.camera.position.toArray(), target: view.controls.target.toArray(), fov: view.camera.fov } : null) }),
-    report: () => ({ ...state, playing, following, looking, live: !!view, together: view?.batch.together ?? 0 }),
+    report: () => ({ ...state, playing, following, looking, live: !!view, suited: !!view?.suited, together: view?.batch.together ?? 0 }),
   };
 }
