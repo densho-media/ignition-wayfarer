@@ -1,6 +1,6 @@
 class_name WfFlightCheck
 extends Node
-## WF-9 (#93) headless check (res://scenes/helm.tscn -- --check-flight): fly while exploring. Lives on the tree root (the scene changes
+## WF-9 (#93) headless check (res://scenes/helm.tscn -- --training --check-flight): fly while exploring. Lives on the tree root (the scene changes
 ## under it); prints one WF_GODOT_FLIGHT line and quits.
 ##  A. The runtime flight replays the #88 headless flight: every scenario checkpoint (daily, arrival, end) within 1 m.
 ##  B. Warp leaves the physics unchanged: the same commands at warps 1x..100,000x in 60 Hz ticks give the bitwise state of one call.

@@ -28,10 +28,11 @@
       <button id="start" type="button" disabled>Fly round the ship</button>
       <button class="secondary" type="button" data-start-hash="#exterior-walkway" disabled>Magnetic boots on the hull</button>
       <button class="secondary" type="button" data-start-hash="#helm" disabled>Fly the ship</button>
+      <button class="secondary" type="button" data-start-hash="#helm-training" disabled>Mars training flight</button>
       <button class="secondary" type="button" data-start-hash="#exterior-first-flight" disabled>Guided first flight</button>
       <button class="secondary" type="button" data-start-hash="#exterior-hatch" disabled>At the airlock hatch</button>
     </div>
-    <p><button id="new-flight" class="secondary" type="button" hidden>Set the flight to Mars back to Earth orbit</button></p>
+    <p><button id="new-flight" class="secondary" type="button" hidden>Bring the ship back to the Yard</button></p>
     <p id="cap" class="note"></p>
     <p class="wos-alt">Prefer something else? <a href="../interior/">Walk inside instead</a> · <a href="../viewer/">The ship in 3D</a> · <a href="../simulations/">Simulations</a></p>
   </section>
@@ -57,10 +58,14 @@
         <li><b>Controls</b> (bottom left, or F10) shows every action with your key and changes any of them at once.</li>
         <li><b>Inside and out, one session:</b> <b>Inside</b> (touch, top row) or your back-to-the-walk key opens the walk in ring A;
           its <b>Outside</b> brings you back here. The ship clock keeps running and each side names the part you left by its ship ID.</li>
-        <li><b>Fly the ship:</b> the helm (<b>Fly the ship</b> above, or <b>Helm</b> on the top row inside and outside) flies Wayfarer from the Earth
-          parking orbit toward Mars: <b>Warp +</b> runs the mission clock up to 100,000 times faster, <b>Thr</b> and the arrows change
-          the burn, <b>Guide</b> hands the burns to the guidance law. Leave for the walk or the hull and the ship flies on at normal
-          time; come back to the same path. Outside is held while the engine thrusts. A demonstration flight, not a planned route.</li>
+        <li><b>Fly the ship:</b> the helm (<b>Fly the ship</b> above, or <b>Helm</b> on the top row inside and outside) starts at the Luna Yard. <b>Go to</b>
+          lists the planets, the Kuiper Belt and the way home with the days and propellant each takes. Tugs pull the ship out; the main engine
+          lights only far from the Yard. <b>Warp +</b> runs the same flight up to a million times faster, <b>Pause</b> stops it,
+          <b>Thr</b> and the arrows give you the controls and <b>Guide</b> gives them back. <b>Look ahead</b> moves only the camera to the destination.
+          Leave for the walk or the hull and the ship flies on at normal time. Outside is held while the engine thrusts or tugs pull. The
+          drive is assumed: no engine today can fly like this.</li>
+        <li><b>Mars training flight:</b> one marked path from Earth orbit to Mars, flown by plan or by hand. The lessons use it. It keeps an
+          earlier, heavier design of the ship.</li>
         <li><b>Back and exit:</b> fly back to the hatch and grip its hold to end where you began. <b>← Exit</b> (bottom left) leaves
           and unloads the engine; your browser's Back button does the same. The “Back to the walk” key goes inside to the walk, in the same session.</li>
       </ul>
@@ -84,6 +89,14 @@
         <li>Built with the Godot Engine, MIT licence: <a href="../play/GODOT_LICENSE.txt">licence</a>,
           <a href="../play/GODOT_COPYRIGHT.txt">third-party notices</a>.</li>
       </ul>
+    </details>
+    <details class="panel" id="map-credits">
+      <summary>Credits for the planet maps</summary>
+      <p>The helm and the spacewalk draw the worlds with maps from the free planetarium Stellarium 23.4, made smaller. Mercury, Venus, Io, Europa,
+        Ganymede, Saturn, Tethys and Neptune: Oleg Pluton. Umbriel, Titania, Pluto and Charon: Kexitt; Miranda, Ariel and Oberon: Snowfall;
+        Rhea: FarGetaNik; Ceres and Vesta: USGS and RVS, all processed by Oleg Pluton
+        (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Jupiter: James Hastings-Trew, from Cassini data. The Moon: USGS.
+        Enceladus and Dione: NASA, CICLOPS and RVS. Triton: David Seal, NASA/JPL-Caltech.</p>
     </details>
   </section>
 </main>

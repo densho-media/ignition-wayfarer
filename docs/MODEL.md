@@ -2303,11 +2303,23 @@ utility row.
   around the ship as SIMULATION staging in the browser only: the ship model holds no yard, freighter or position, and canon leaves them
   OPEN. A set that has not passed the visit's scan is never installed. `[trace]` in `lab/studies/assembly-sequence/sequence.toml`; the
   visit in `web/engineering/build-yard.js` and `yard-*.js`.
-- **Fly while exploring (WF-9, #93).** The session holds the ship's flight (`godot/scripts/flight/flight_model.gd`), the #88 flight
+- **Voyage from the Yard (#202).** The helm starts moored at the Luna Yard and flies to Mercury, Venus, Mars, Ceres, Jupiter, Saturn,
+  Uranus, Neptune, Pluto, Arrokoth, an empty point at the inner edge of the inferred Oort region (3,000 AU) and home
+  (`data/simulations/wf_voyage_v1.json`, written by `src/wayfarer/voyage_scenario.py`). The ship is the released operating point: 16,356 t at
+  departure, 6,022 t dry, 21.8 MN at 19,201 km/s exhaust speed. No engine today demonstrates that exhaust speed (FICTIONAL); masses of the
+  bodies are JPL's, their places are those of the solar catalogue. Tugs pull the ship clear (SIMULATION staging) and the main engine stays
+  locked until the Yard is 1,000 km away and outside the plume's cone, where the jet spread over that cone is about 550 W/m2, below
+  sunlight at the Earth (an upper bound; plume heating and erosion themselves are not modelled). A closed-loop guidance then burns, turns
+  the ship and brakes with the same engine into an orbit clear of the catalogue's moons; the visitor can steer, pause, warp up to 1,000,000x,
+  turn for home under way or go back to the last stop. **Look ahead** moves only the camera to the destination on arrival day while the
+  mission clock waits, and the HUD says so. PROTOTYPE: the Yard's orbit (8,000 km about the Moon), tugs, arrival orbits, guidance and the
+  start date. Left out: moon and ring gravity except the Moon's, oblateness, finite light time. Check `voyage` (every arrival and return within
+  0.1 m/s; 1 m/s at the Oort point) and `voyage-helm`; numbers in `references/evidence/helm_voyage_202.json`.
+- **Mars training flight (WF-9, #93; `#helm-training`, or the helm's More menu).** It keeps the #88 study's earlier ship mass. The session holds the ship's flight (`godot/scripts/flight/flight_model.gd`), the #88 flight
   state ported to the runtime and fed by `data/simulations/wf_flight_v1.json` (exported from `lab/studies/flight-state`): one
   heliocentric float64 state on a fixed grid (60 s; 600 s where the plan or a coast flies through slowly varying gravity, #185), planets on the scenario's Kepler orbits, the released ship mass, thrust and
   exhaust speed. It advances every tick in every perspective: at the helm's time warp (1x to 100,000x) while someone is at the helm, at 1x
-  otherwise and from the arrival at Mars, which the helm announces; the crew clock stays 1x. The helm (`scenes/helm.tscn`, Helm on the walk's and EVA's top row, `#helm`) sets throttle (0-100 % at constant exhaust speed), course
+  otherwise and from the arrival at Mars, which the helm announces; the crew clock stays 1x. The helm (`scenes/helm.tscn`, Helm on the walk's and EVA's top row) sets throttle (0-100 % at constant exhaust speed), course
   (yaw and pitch offsets of the burn) and warp, and hands the burns to a guidance law (zero-effort miss to the #88 arrival point at
   the arrival time). It shows the ship with the Sun, Earth, Mars and Jupiter drawn ship-centred at their true angular size
   (`solar_view.gd`, also outside in EVA) and a map of the inner solar system. A spacewalk is held while the engine thrusts. The

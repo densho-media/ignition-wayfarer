@@ -1,0 +1,229 @@
+{
+ "task": "#202 voyage from the Luna Yard",
+ "experience": [
+  "helm",
+  "exterior EVA (same sky)"
+ ],
+ "date": "2026-12-24",
+ "status": "PROTOTYPE flight on released ship numbers; the exhaust speed is FICTIONAL (no engine demonstrates it)",
+ "flights_from_the_first_day": {
+  "check": "check_voyage.gd --only=ends",
+  "note": "out from the berth and home from the arrival; speed error against the arrival orbit",
+  "results": {
+   "JUPITER": {
+    "days": 16.6,
+    "propellant_t": 1521,
+    "peak_km_s": 955,
+    "least_sun_distance_au": 1.01,
+    "speed_error_m_s": 0.0001
+   },
+   "JUPITER home": {
+    "days": 15.3,
+    "propellant_t": 1424,
+    "peak_km_s": 954,
+    "least_sun_distance_au": 1.0,
+    "speed_error_m_s": 0.0
+   },
+   "MERCURY": {
+    "days": 7.5,
+    "propellant_t": 680,
+    "peak_km_s": 382,
+    "least_sun_distance_au": 0.44,
+    "speed_error_m_s": 0.0001
+   },
+   "MERCURY home": {
+    "days": 6.7,
+    "propellant_t": 625,
+    "peak_km_s": 414,
+    "least_sun_distance_au": 0.44,
+    "speed_error_m_s": 0.0
+   },
+   "PLUTO": {
+    "days": 46.2,
+    "propellant_t": 4185,
+    "peak_km_s": 2831,
+    "least_sun_distance_au": 1.01,
+    "speed_error_m_s": 0.0001
+   },
+   "PLUTO home": {
+    "days": 39.7,
+    "propellant_t": 3591,
+    "peak_km_s": 3369,
+    "least_sun_distance_au": 0.96,
+    "speed_error_m_s": 0.0
+   },
+   "ARROKOTH": {
+    "days": 49.2,
+    "propellant_t": 4426,
+    "peak_km_s": 3020,
+    "least_sun_distance_au": 1.01,
+    "speed_error_m_s": 0.0009
+   },
+   "ARROKOTH home": {
+    "days": 41.5,
+    "propellant_t": 3756,
+    "peak_km_s": 3642,
+    "least_sun_distance_au": 0.87,
+    "speed_error_m_s": 0.0
+   },
+   "SATURN": {
+    "days": 24.6,
+    "propellant_t": 2248,
+    "peak_km_s": 1429,
+    "least_sun_distance_au": 0.49,
+    "speed_error_m_s": 0.0
+   },
+   "SATURN home": {
+    "days": 22.2,
+    "propellant_t": 2065,
+    "peak_km_s": 1500,
+    "least_sun_distance_au": 0.9,
+    "speed_error_m_s": 0.0
+   },
+   "VENUS": {
+    "days": 10.4,
+    "propellant_t": 949,
+    "peak_km_s": 569,
+    "least_sun_distance_au": 0.2,
+    "speed_error_m_s": 0.0
+   },
+   "VENUS home": {
+    "days": 9.7,
+    "propellant_t": 889,
+    "peak_km_s": 585,
+    "least_sun_distance_au": 0.3,
+    "speed_error_m_s": 0.0
+   },
+   "MARS": {
+    "days": 5.1,
+    "propellant_t": 458,
+    "peak_km_s": 281,
+    "least_sun_distance_au": 1.01,
+    "speed_error_m_s": 0.0001
+   },
+   "MARS home": {
+    "days": 4.8,
+    "propellant_t": 452,
+    "peak_km_s": 273,
+    "least_sun_distance_au": 1.01,
+    "speed_error_m_s": 0.0
+   },
+   "OORT": {
+    "days": 1199.2,
+    "propellant_t": 6065,
+    "peak_km_s": 4461,
+    "least_sun_distance_au": 1.0,
+    "speed_error_m_s": 0.3363
+   },
+   "OORT home": {
+    "days": 1104.1,
+    "propellant_t": 4050,
+    "peak_km_s": 4804,
+    "least_sun_distance_au": 0.98,
+    "speed_error_m_s": 0.0
+   },
+   "URANUS": {
+    "days": 33.8,
+    "propellant_t": 3070,
+    "peak_km_s": 2009,
+    "least_sun_distance_au": 0.85,
+    "speed_error_m_s": 0.0
+   },
+   "URANUS home": {
+    "days": 29.6,
+    "propellant_t": 2723,
+    "peak_km_s": 2185,
+    "least_sun_distance_au": 0.99,
+    "speed_error_m_s": 0.0
+   },
+   "CERES": {
+    "days": 13.2,
+    "propellant_t": 1204,
+    "peak_km_s": 750,
+    "least_sun_distance_au": 0.98,
+    "speed_error_m_s": 0.0
+   },
+   "CERES home": {
+    "days": 12.0,
+    "propellant_t": 1120,
+    "peak_km_s": 720,
+    "least_sun_distance_au": 1.0,
+    "speed_error_m_s": 0.0
+   },
+   "NEPTUNE": {
+    "days": 40.9,
+    "propellant_t": 3725,
+    "peak_km_s": 2492,
+    "least_sun_distance_au": 1.01,
+    "speed_error_m_s": 0.0001
+   },
+   "NEPTUNE home": {
+    "days": 35.6,
+    "propellant_t": 3240,
+    "peak_km_s": 2850,
+    "least_sun_distance_au": 0.99,
+    "speed_error_m_s": 0.0
+   }
+  }
+ },
+ "start_dates": {
+  "check": "check_voyage.gd --only=matrix",
+  "cases": 35,
+  "days_after_start": [
+   97,
+   411,
+   1203,
+   3650,
+   7700
+  ],
+  "result": "PASS (each arrives, or the desk refuses it and gives a reason)"
+ },
+ "yard": {
+  "main_engine_locked_within_km": 1000,
+  "jet_flux_at_that_distance_w_m2": 552,
+  "method": "jet power spread evenly over a 20 degree half-angle cone; an upper bound for an even jet; heating, erosion and charging are not modelled"
+ },
+ "performance": {
+  "evidence": "SW",
+  "conditions": "cloud container, software rendering, 1280x720, two runs side by side, one frame view per place; relative only, not device performance",
+  "helm_frame_ms": {
+   "training_sky_before": 1166.0,
+   "yard": 1098.2,
+   "saturn": 1158.3,
+   "neptune": 1116.2
+  },
+  "draw_calls": {
+   "training_sky_before": 6239,
+   "yard": 6278,
+   "saturn": 6290,
+   "neptune": 6262
+  },
+  "video_memory_mb": {
+   "training_sky_before": 93.1,
+   "yard": 91.9,
+   "saturn": 82.6,
+   "neptune": 82.6
+  },
+  "sky_refresh_us_headless_alone": {
+   "yard": 1523,
+   "saturn": 1646,
+   "neptune": 1038,
+   "arrokoth": 979
+  },
+  "sky_refresh_how_often": "ten times a second of mission time at 1x, every frame under time warp and while looking ahead",
+  "data_added_kb_uncompressed": {
+   "surface maps and catalogue": 776
+  }
+ },
+ "visual_quality": "worlds, moons, rings, Kuiper Belt and Oort Cloud samples at true direction and size instead of three planets; reviewed at 1280x720, 390x844 and 844x390",
+ "pending": [
+  "real phone frame rate and heat at the helm (HW)"
+ ],
+ "left_out": [
+  "pull of moons other than the Moon",
+  "oblateness",
+  "light delay in what the eye sees",
+  "plume heating and erosion",
+  "any released Yard orbit"
+ ]
+}
