@@ -10,16 +10,16 @@
    },
    "EVA_SUITED": {
     "measured_m": 0.746,
-    "length_m": 1.845,
+    "length_m": 1.854,
     "projected_area": {
      "status": "GEOMETRY READBACK for 45 H-06 (convex silhouette, upper bound); not released",
-     "min_m2": 0.319,
+     "min_m2": 0.314,
      "min_dir_body": [
       0.0,
       0.0,
       -1.0
      ],
-     "max_m2": 1.056,
+     "max_m2": 1.047,
      "max_dir_body": [
       0.5,
       -0.866,
@@ -29,20 +29,20 @@
     "use": "SP-12 -> SP-11 -> exterior only (EVA-040)"
    },
    "EVA_OPERATIONAL": {
-    "measured_m": 0.971,
-    "length_m": 1.895,
-    "operate_m": 1.134,
+    "measured_m": 0.986,
+    "length_m": 1.91,
+    "operate_m": 1.154,
     "use": "hatch passage with the hands ahead; panel and handle work"
    },
    "RESCUE": {
     "casualty": {
-     "diameter_m": 1.214,
+     "diameter_m": 1.22,
      "tilt_deg": [
       0.0,
       10.0
      ]
     },
-    "rescuer_m": 1.033,
+    "rescuer_m": 1.05,
     "use": "an unresponsive suited crew member moved by a rescuer (EVA-054)"
    }
   },
@@ -53,17 +53,17 @@
     "use": "interior induction (shirt-sleeve); the 0.70 m key keeps its legacy name (EVA-041)"
    },
    "EVA_SUITED": {
-    "measured_m": 0.777,
-    "length_m": 1.764,
+    "measured_m": 0.764,
+    "length_m": 1.773,
     "projected_area": {
      "status": "GEOMETRY READBACK for 45 H-06 (convex silhouette, upper bound); not released",
-     "min_m2": 0.32,
+     "min_m2": 0.306,
      "min_dir_body": [
       0.0,
       0.0,
       -1.0
      ],
-     "max_m2": 0.99,
+     "max_m2": 0.976,
      "max_dir_body": [
       0.5,
       -0.866,
@@ -73,20 +73,20 @@
     "use": "SP-12 -> SP-11 -> exterior only (EVA-040)"
    },
    "EVA_OPERATIONAL": {
-    "measured_m": 0.993,
-    "length_m": 1.807,
-    "operate_m": 1.178,
+    "measured_m": 0.997,
+    "length_m": 1.823,
+    "operate_m": 1.176,
     "use": "hatch passage with the hands ahead; panel and handle work"
    },
    "RESCUE": {
     "casualty": {
-     "diameter_m": 1.192,
+     "diameter_m": 1.188,
      "tilt_deg": [
-      0.0,
-      10.0
+      20.0,
+      0.0
      ]
     },
-    "rescuer_m": 1.066,
+    "rescuer_m": 1.07,
     "use": "an unresponsive suited crew member moved by a rescuer (EVA-054)"
    }
   }
@@ -99,32 +99,32 @@
    "UNSUITED": "CLEAR",
    "EVA_SUITED.instructor": {
     "geometry": "CLEAR",
-    "margin_m": 0.956,
+    "margin_m": 0.945,
     "permitted": "NOT A SUITED ROUTE (EVA-040)"
    },
    "EVA_OPERATIONAL.instructor": {
     "geometry": "CLEAR",
-    "margin_m": 0.629,
+    "margin_m": 0.614,
     "permitted": "NOT A SUITED ROUTE (EVA-040)"
    },
    "RESCUE.instructor": {
     "geometry": "CLEAR",
-    "margin_m": 0.386,
+    "margin_m": 0.38,
     "permitted": "NOT A SUITED ROUTE (EVA-040)"
    },
    "EVA_SUITED.newcomer": {
     "geometry": "CLEAR",
-    "margin_m": 0.964,
+    "margin_m": 0.97,
     "permitted": "NOT A SUITED ROUTE (EVA-040)"
    },
    "EVA_OPERATIONAL.newcomer": {
     "geometry": "CLEAR",
-    "margin_m": 0.607,
+    "margin_m": 0.603,
     "permitted": "NOT A SUITED ROUTE (EVA-040)"
    },
    "RESCUE.newcomer": {
     "geometry": "CLEAR",
-    "margin_m": 0.408,
+    "margin_m": 0.412,
     "permitted": "NOT A SUITED ROUTE (EVA-040)"
    }
   },
@@ -135,32 +135,32 @@
    "UNSUITED": "CLEAR",
    "EVA_SUITED.instructor": {
     "geometry": "CLEAR",
-    "margin_m": 0.256,
+    "margin_m": 0.245,
     "permitted": "NOT A SUITED ROUTE (EVA-040)"
    },
    "EVA_OPERATIONAL.instructor": {
     "geometry": "BLOCKED",
-    "margin_m": -0.071,
+    "margin_m": -0.086,
     "permitted": "NOT A SUITED ROUTE (EVA-040)"
    },
    "RESCUE.instructor": {
     "geometry": "BLOCKED",
-    "margin_m": -0.314,
+    "margin_m": -0.32,
     "permitted": "NOT A SUITED ROUTE (EVA-040)"
    },
    "EVA_SUITED.newcomer": {
     "geometry": "CLEAR",
-    "margin_m": 0.264,
+    "margin_m": 0.27,
     "permitted": "NOT A SUITED ROUTE (EVA-040)"
    },
    "EVA_OPERATIONAL.newcomer": {
     "geometry": "BLOCKED",
-    "margin_m": -0.093,
+    "margin_m": -0.097,
     "permitted": "NOT A SUITED ROUTE (EVA-040)"
    },
    "RESCUE.newcomer": {
     "geometry": "BLOCKED",
-    "margin_m": -0.292,
+    "margin_m": -0.288,
     "permitted": "NOT A SUITED ROUTE (EVA-040)"
    }
   },
@@ -171,32 +171,32 @@
    "UNSUITED": "CLEAR",
    "EVA_SUITED.instructor": {
     "geometry": "CLEAR",
-    "margin_m": 0.456,
+    "margin_m": 0.445,
     "permitted": "NOT A SUITED ROUTE (EVA-040)"
    },
    "EVA_OPERATIONAL.instructor": {
     "geometry": "CLEAR",
-    "margin_m": 0.129,
+    "margin_m": 0.114,
     "permitted": "NOT A SUITED ROUTE (EVA-040)"
    },
    "RESCUE.instructor": {
     "geometry": "BLOCKED",
-    "margin_m": -0.114,
+    "margin_m": -0.12,
     "permitted": "NOT A SUITED ROUTE (EVA-040)"
    },
    "EVA_SUITED.newcomer": {
     "geometry": "CLEAR",
-    "margin_m": 0.464,
+    "margin_m": 0.47,
     "permitted": "NOT A SUITED ROUTE (EVA-040)"
    },
    "EVA_OPERATIONAL.newcomer": {
     "geometry": "CLEAR",
-    "margin_m": 0.107,
+    "margin_m": 0.103,
     "permitted": "NOT A SUITED ROUTE (EVA-040)"
    },
    "RESCUE.newcomer": {
     "geometry": "BLOCKED",
-    "margin_m": -0.092,
+    "margin_m": -0.088,
     "permitted": "NOT A SUITED ROUTE (EVA-040)"
    }
   },
@@ -207,32 +207,32 @@
    "UNSUITED": "CLEAR",
    "EVA_SUITED.instructor": {
     "geometry": "CLEAR",
-    "margin_m": 0.056,
+    "margin_m": 0.045,
     "permitted": "NOT A SUITED ROUTE (EVA-040)"
    },
    "EVA_OPERATIONAL.instructor": {
     "geometry": "BLOCKED",
-    "margin_m": -0.271,
+    "margin_m": -0.286,
     "permitted": "NOT A SUITED ROUTE (EVA-040)"
    },
    "RESCUE.instructor": {
     "geometry": "BLOCKED",
-    "margin_m": -0.514,
+    "margin_m": -0.52,
     "permitted": "NOT A SUITED ROUTE (EVA-040)"
    },
    "EVA_SUITED.newcomer": {
     "geometry": "CLEAR",
-    "margin_m": 0.064,
+    "margin_m": 0.07,
     "permitted": "NOT A SUITED ROUTE (EVA-040)"
    },
    "EVA_OPERATIONAL.newcomer": {
     "geometry": "BLOCKED",
-    "margin_m": -0.293,
+    "margin_m": -0.297,
     "permitted": "NOT A SUITED ROUTE (EVA-040)"
    },
    "RESCUE.newcomer": {
     "geometry": "BLOCKED",
-    "margin_m": -0.492,
+    "margin_m": -0.488,
     "permitted": "NOT A SUITED ROUTE (EVA-040)"
    }
   },
@@ -243,32 +243,32 @@
    "UNSUITED": "BLOCKED",
    "EVA_SUITED.instructor": {
     "geometry": "BLOCKED",
-    "margin_m": -0.044,
+    "margin_m": -0.055,
     "permitted": "NOT A SUITED ROUTE (EVA-040)"
    },
    "EVA_OPERATIONAL.instructor": {
     "geometry": "BLOCKED",
-    "margin_m": -0.371,
+    "margin_m": -0.386,
     "permitted": "NOT A SUITED ROUTE (EVA-040)"
    },
    "RESCUE.instructor": {
     "geometry": "BLOCKED",
-    "margin_m": -0.614,
+    "margin_m": -0.62,
     "permitted": "NOT A SUITED ROUTE (EVA-040)"
    },
    "EVA_SUITED.newcomer": {
     "geometry": "BLOCKED",
-    "margin_m": -0.036,
+    "margin_m": -0.03,
     "permitted": "NOT A SUITED ROUTE (EVA-040)"
    },
    "EVA_OPERATIONAL.newcomer": {
     "geometry": "BLOCKED",
-    "margin_m": -0.393,
+    "margin_m": -0.397,
     "permitted": "NOT A SUITED ROUTE (EVA-040)"
    },
    "RESCUE.newcomer": {
     "geometry": "BLOCKED",
-    "margin_m": -0.592,
+    "margin_m": -0.588,
     "permitted": "NOT A SUITED ROUTE (EVA-040)"
    }
   }
@@ -306,8 +306,8 @@
    },
    "door_passage": {
     "instructor.hatch_pass": {
-     "need_m": 0.971,
-     "margin_m": 0.029,
+     "need_m": 0.986,
+     "margin_m": 0.014,
      "tilt_deg": [
       0.0,
       0.0
@@ -336,8 +336,8 @@
      "status": "PASS"
     },
     "instructor.casualty_free": {
-     "need_m": 1.214,
-     "margin_m": -0.214,
+     "need_m": 1.22,
+     "margin_m": -0.22,
      "tilt_deg": [
       0.0,
       10.0
@@ -346,8 +346,8 @@
      "status": "FAIL"
     },
     "newcomer.hatch_pass": {
-     "need_m": 0.993,
-     "margin_m": 0.007,
+     "need_m": 0.997,
+     "margin_m": 0.003,
      "tilt_deg": [
       0.0,
       0.0
@@ -356,8 +356,8 @@
      "status": "MARGINAL"
     },
     "newcomer.suited": {
-     "need_m": 0.777,
-     "margin_m": 0.223,
+     "need_m": 0.764,
+     "margin_m": 0.236,
      "tilt_deg": [
       0.0,
       0.0
@@ -366,8 +366,8 @@
      "status": "PASS"
     },
     "newcomer.casualty_restrained": {
-     "need_m": 0.777,
-     "margin_m": 0.223,
+     "need_m": 0.764,
+     "margin_m": 0.236,
      "tilt_deg": [
       0.0,
       0.0
@@ -376,11 +376,11 @@
      "status": "PASS"
     },
     "newcomer.casualty_free": {
-     "need_m": 1.192,
-     "margin_m": -0.192,
+     "need_m": 1.188,
+     "margin_m": -0.188,
      "tilt_deg": [
-      0.0,
-      10.0
+      20.0,
+      0.0
      ],
      "required": false,
      "status": "FAIL"
@@ -390,21 +390,21 @@
    "chamber": {
     "clear_radius_m": 1.0,
     "clear_diameter_m": 2.0,
-    "body_radius_m": 0.916,
-    "clear_length_m": 3.2,
+    "body_radius_m": 0.912,
+    "clear_length_m": 3.05,
     "outer_bulkhead_a_m": 6.15,
-    "inner_bulkhead_a_m": 2.85,
-    "inner_leaf_floor_a_m": 1.51,
+    "inner_bulkhead_a_m": 3.0,
+    "inner_leaf_floor_a_m": 1.66,
     "leaf_face_a_m": 5.96,
-    "body_top_a_m": 4.96,
+    "body_top_a_m": 5.085,
     "sp12_floor_r_m": 1.25,
-    "radial_budget_m": 0.26,
+    "radial_budget_m": 0.41,
     "fits_radially": true,
     "outer_leaf": {
-     "gap": 1.0,
-     "hinge_deg": 90.0
+     "gap": 0.875,
+     "hinge_deg": 270.0
     },
-    "volume_m3": 10.05,
+    "volume_m3": 9.58,
     "hull_skin_m": 6.4,
     "fitting_outside_m": 2.1,
     "existing_fitting_outside_m": 2.2
@@ -412,7 +412,7 @@
    "operator_reach": {
     "instructor": {
      "side": "r",
-     "handle_rho_m": 0.42,
+     "handle_rho_m": 0.427,
      "distance_m": 0.547,
      "reach_m": 0.617,
      "elevation_deg": 180.0,
@@ -421,8 +421,8 @@
     },
     "newcomer": {
      "side": "r",
-     "handle_rho_m": 0.42,
-     "distance_m": 0.494,
+     "handle_rho_m": 0.426,
+     "distance_m": 0.491,
      "reach_m": 0.577,
      "elevation_deg": 180.0,
      "ok": true,
@@ -443,46 +443,46 @@
        "pose": "rescue",
        "theta_deg": 180.0,
        "shift_m": [
-        0.5671,
-        -0.0727
+        0.5652,
+        -0.0731
        ],
-       "a_top_m": 4.96,
-       "zmax_m": 1.919
+       "a_top_m": 5.085,
+       "zmax_m": 1.916
       },
       {
        "variant": "newcomer",
        "pose": "casualty",
        "theta_deg": 360.0,
        "shift_m": [
-        -0.3209,
-        0.1588
+        -0.3138,
+        0.1464
        ],
-       "a_top_m": 4.96,
-       "zmax_m": 0.86
+       "a_top_m": 5.085,
+       "zmax_m": 0.856
       }
      ],
      [
       {
        "variant": "newcomer",
        "pose": "rescue",
-       "theta_deg": 0.0,
+       "theta_deg": 180.0,
        "shift_m": [
-        0.5508,
-        -0.0911
+        0.6141,
+        -0.0339
        ],
-       "a_top_m": 4.96,
-       "zmax_m": 1.838
+       "a_top_m": 5.085,
+       "zmax_m": 1.835
       },
       {
        "variant": "instructor",
        "pose": "casualty",
-       "theta_deg": 180.0,
+       "theta_deg": 360.0,
        "shift_m": [
-        -0.3412,
-        -0.3101
+        -0.2979,
+        0.1771
        ],
-       "a_top_m": 4.96,
-       "zmax_m": 0.884
+       "a_top_m": 5.085,
+       "zmax_m": 0.881
       }
      ]
     ]
@@ -494,26 +494,26 @@
      "pose": "chamber",
      "theta_deg": 90.0,
      "shift_m": [
-      0.3484,
-      -0.0
+      0.3572,
+      0.001
      ],
-     "a_top_m": 4.96,
-     "zmax_m": 1.828
+     "a_top_m": 5.085,
+     "zmax_m": 1.825
     },
     {
      "variant": "newcomer",
      "pose": "chamber",
      "theta_deg": 270.0,
      "shift_m": [
-      -0.3656,
-      0.0045
+      -0.3738,
+      0.001
      ],
-     "a_top_m": 4.96,
-     "zmax_m": 1.746
+     "a_top_m": 5.085,
+     "zmax_m": 1.743
     }
    ],
    "fitting": {
-    "x": 134.1,
+    "x": 100.8562,
     "theta_deg": 50.0,
     "port_face_a_m": 6.8,
     "wall_m": 0.05
@@ -523,8 +523,8 @@
     "newcomer: unlatching needs the body pitched 50.0 deg toward the hatch (or an extension handle, OPEN)"
    ],
    "geometry_fail": [
-    "door: instructor.hatch_pass MARGINAL (margin 0.029 m)",
-    "door: newcomer.hatch_pass MARGINAL (margin 0.007 m)"
+    "door: instructor.hatch_pass MARGINAL (margin 0.014 m)",
+    "door: newcomer.hatch_pass MARGINAL (margin 0.003 m)"
    ],
    "status": "STUDY FAIL"
   },
@@ -548,8 +548,8 @@
    },
    "door_passage": {
     "instructor.hatch_pass": {
-     "need_m": 0.971,
-     "margin_m": 0.029,
+     "need_m": 0.986,
+     "margin_m": 0.014,
      "tilt_deg": [
       0.0,
       0.0
@@ -578,8 +578,8 @@
      "status": "PASS"
     },
     "instructor.casualty_free": {
-     "need_m": 1.214,
-     "margin_m": -0.214,
+     "need_m": 1.22,
+     "margin_m": -0.22,
      "tilt_deg": [
       0.0,
       10.0
@@ -588,8 +588,8 @@
      "status": "FAIL"
     },
     "newcomer.hatch_pass": {
-     "need_m": 0.993,
-     "margin_m": 0.007,
+     "need_m": 0.997,
+     "margin_m": 0.003,
      "tilt_deg": [
       0.0,
       0.0
@@ -598,8 +598,8 @@
      "status": "MARGINAL"
     },
     "newcomer.suited": {
-     "need_m": 0.777,
-     "margin_m": 0.223,
+     "need_m": 0.764,
+     "margin_m": 0.236,
      "tilt_deg": [
       0.0,
       0.0
@@ -608,8 +608,8 @@
      "status": "PASS"
     },
     "newcomer.casualty_restrained": {
-     "need_m": 0.777,
-     "margin_m": 0.223,
+     "need_m": 0.764,
+     "margin_m": 0.236,
      "tilt_deg": [
       0.0,
       0.0
@@ -618,11 +618,11 @@
      "status": "PASS"
     },
     "newcomer.casualty_free": {
-     "need_m": 1.192,
-     "margin_m": -0.192,
+     "need_m": 1.188,
+     "margin_m": -0.188,
      "tilt_deg": [
-      0.0,
-      10.0
+      20.0,
+      0.0
      ],
      "required": false,
      "status": "FAIL"
@@ -632,21 +632,21 @@
    "chamber": {
     "clear_radius_m": 0.9500000000000001,
     "clear_diameter_m": 1.9,
-    "body_radius_m": 0.389,
-    "clear_length_m": 3.0,
+    "body_radius_m": 0.382,
+    "clear_length_m": 2.95,
     "outer_bulkhead_a_m": 6.15,
-    "inner_bulkhead_a_m": 3.05,
-    "inner_leaf_floor_a_m": 1.71,
+    "inner_bulkhead_a_m": 3.1,
+    "inner_leaf_floor_a_m": 1.76,
     "leaf_face_a_m": 5.96,
-    "body_top_a_m": 5.035,
+    "body_top_a_m": 5.06,
     "sp12_floor_r_m": 1.25,
-    "radial_budget_m": 0.46,
+    "radial_budget_m": 0.51,
     "fits_radially": true,
     "outer_leaf": {
-     "gap": 0.925,
-     "hinge_deg": 45.0
+     "gap": 0.9,
+     "hinge_deg": 90.0
     },
-    "volume_m3": 8.51,
+    "volume_m3": 8.36,
     "hull_skin_m": 6.4,
     "fitting_outside_m": 2.0,
     "existing_fitting_outside_m": 2.2
@@ -654,7 +654,7 @@
    "operator_reach": {
     "instructor": {
      "side": "r",
-     "handle_rho_m": 0.252,
+     "handle_rho_m": 0.243,
      "distance_m": 0.547,
      "reach_m": 0.617,
      "elevation_deg": 180.0,
@@ -673,15 +673,15 @@
      "pose": "chamber",
      "theta_deg": 0.0,
      "shift_m": [
-      -0.019,
-      -0.1143
+      0.0,
+      -0.1261
      ],
-     "a_top_m": 5.035,
-     "zmax_m": 1.746
+     "a_top_m": 5.06,
+     "zmax_m": 1.743
     }
    ],
    "fitting": {
-    "x": 134.1,
+    "x": 100.8562,
     "theta_deg": 50.0,
     "port_face_a_m": 6.8,
     "wall_m": 0.05
@@ -690,8 +690,8 @@
     "instructor: unlatching needs the body pitched 50.0 deg toward the hatch (or an extension handle, OPEN)"
    ],
    "geometry_fail": [
-    "door: instructor.hatch_pass MARGINAL (margin 0.029 m)",
-    "door: newcomer.hatch_pass MARGINAL (margin 0.007 m)",
+    "door: instructor.hatch_pass MARGINAL (margin 0.014 m)",
+    "door: newcomer.hatch_pass MARGINAL (margin 0.003 m)",
     "rescue: an incapacitated crew member cannot be cycled"
    ],
    "status": "STUDY FAIL"
@@ -716,8 +716,8 @@
    },
    "door_passage": {
     "instructor.hatch_pass": {
-     "need_m": 0.971,
-     "margin_m": 0.129,
+     "need_m": 0.986,
+     "margin_m": 0.114,
      "tilt_deg": [
       0.0,
       0.0
@@ -746,8 +746,8 @@
      "status": "PASS"
     },
     "instructor.casualty_free": {
-     "need_m": 1.214,
-     "margin_m": -0.114,
+     "need_m": 1.22,
+     "margin_m": -0.12,
      "tilt_deg": [
       0.0,
       10.0
@@ -756,8 +756,8 @@
      "status": "FAIL"
     },
     "newcomer.hatch_pass": {
-     "need_m": 0.993,
-     "margin_m": 0.107,
+     "need_m": 0.997,
+     "margin_m": 0.103,
      "tilt_deg": [
       0.0,
       0.0
@@ -766,8 +766,8 @@
      "status": "PASS"
     },
     "newcomer.suited": {
-     "need_m": 0.777,
-     "margin_m": 0.323,
+     "need_m": 0.764,
+     "margin_m": 0.336,
      "tilt_deg": [
       0.0,
       0.0
@@ -776,8 +776,8 @@
      "status": "PASS"
     },
     "newcomer.casualty_restrained": {
-     "need_m": 0.777,
-     "margin_m": 0.323,
+     "need_m": 0.764,
+     "margin_m": 0.336,
      "tilt_deg": [
       0.0,
       0.0
@@ -786,11 +786,11 @@
      "status": "PASS"
     },
     "newcomer.casualty_free": {
-     "need_m": 1.192,
-     "margin_m": -0.092,
+     "need_m": 1.188,
+     "margin_m": -0.088,
      "tilt_deg": [
-      0.0,
-      10.0
+      20.0,
+      0.0
      ],
      "required": false,
      "status": "FAIL"
@@ -800,21 +800,21 @@
    "chamber": {
     "clear_radius_m": 1.0,
     "clear_diameter_m": 2.0,
-    "body_radius_m": 0.916,
-    "clear_length_m": 3.25,
+    "body_radius_m": 0.912,
+    "clear_length_m": 3.15,
     "outer_bulkhead_a_m": 6.15,
-    "inner_bulkhead_a_m": 2.8,
-    "inner_leaf_floor_a_m": 1.36,
+    "inner_bulkhead_a_m": 2.9,
+    "inner_leaf_floor_a_m": 1.46,
     "leaf_face_a_m": 5.96,
-    "body_top_a_m": 4.885,
+    "body_top_a_m": 4.985,
     "sp12_floor_r_m": 1.25,
-    "radial_budget_m": 0.11,
+    "radial_budget_m": 0.21,
     "fits_radially": true,
     "outer_leaf": {
-     "gap": 1.075,
-     "hinge_deg": 90.0
+     "gap": 0.975,
+     "hinge_deg": 270.0
     },
-    "volume_m3": 10.21,
+    "volume_m3": 9.9,
     "hull_skin_m": 6.4,
     "fitting_outside_m": 2.1,
     "existing_fitting_outside_m": 2.2
@@ -822,7 +822,7 @@
    "operator_reach": {
     "instructor": {
      "side": "r",
-     "handle_rho_m": 0.42,
+     "handle_rho_m": 0.427,
      "distance_m": 0.547,
      "reach_m": 0.617,
      "elevation_deg": 180.0,
@@ -831,8 +831,8 @@
     },
     "newcomer": {
      "side": "r",
-     "handle_rho_m": 0.42,
-     "distance_m": 0.494,
+     "handle_rho_m": 0.426,
+     "distance_m": 0.491,
      "reach_m": 0.577,
      "elevation_deg": 180.0,
      "ok": true,
@@ -853,46 +853,46 @@
        "pose": "rescue",
        "theta_deg": 180.0,
        "shift_m": [
-        0.5671,
-        -0.0727
+        0.5652,
+        -0.0731
        ],
-       "a_top_m": 4.885,
-       "zmax_m": 1.919
+       "a_top_m": 4.985,
+       "zmax_m": 1.916
       },
       {
        "variant": "newcomer",
        "pose": "casualty",
        "theta_deg": 360.0,
        "shift_m": [
-        -0.3209,
-        0.1588
+        -0.3138,
+        0.1464
        ],
-       "a_top_m": 4.885,
-       "zmax_m": 0.86
+       "a_top_m": 4.985,
+       "zmax_m": 0.856
       }
      ],
      [
       {
        "variant": "newcomer",
        "pose": "rescue",
-       "theta_deg": 0.0,
+       "theta_deg": 180.0,
        "shift_m": [
-        0.5508,
-        -0.0911
+        0.6141,
+        -0.0339
        ],
-       "a_top_m": 4.885,
-       "zmax_m": 1.838
+       "a_top_m": 4.985,
+       "zmax_m": 1.835
       },
       {
        "variant": "instructor",
        "pose": "casualty",
-       "theta_deg": 180.0,
+       "theta_deg": 360.0,
        "shift_m": [
-        -0.3412,
-        -0.3101
+        -0.2979,
+        0.1771
        ],
-       "a_top_m": 4.885,
-       "zmax_m": 0.884
+       "a_top_m": 4.985,
+       "zmax_m": 0.881
       }
      ]
     ]
@@ -904,26 +904,26 @@
      "pose": "chamber",
      "theta_deg": 90.0,
      "shift_m": [
-      0.3484,
-      -0.0
+      0.3572,
+      0.001
      ],
-     "a_top_m": 4.885,
-     "zmax_m": 1.828
+     "a_top_m": 4.985,
+     "zmax_m": 1.825
     },
     {
      "variant": "newcomer",
      "pose": "chamber",
      "theta_deg": 270.0,
      "shift_m": [
-      -0.3656,
-      0.0045
+      -0.3738,
+      0.001
      ],
-     "a_top_m": 4.885,
-     "zmax_m": 1.746
+     "a_top_m": 4.985,
+     "zmax_m": 1.743
     }
    ],
    "fitting": {
-    "x": 134.1,
+    "x": 100.8562,
     "theta_deg": 50.0,
     "port_face_a_m": 6.8,
     "wall_m": 0.05
@@ -955,8 +955,8 @@
    },
    "door_passage": {
     "instructor.hatch_pass": {
-     "need_m": 0.971,
-     "margin_m": 0.129,
+     "need_m": 0.986,
+     "margin_m": 0.114,
      "tilt_deg": [
       0.0,
       0.0
@@ -985,8 +985,8 @@
      "status": "PASS"
     },
     "instructor.casualty_free": {
-     "need_m": 1.214,
-     "margin_m": -0.114,
+     "need_m": 1.22,
+     "margin_m": -0.12,
      "tilt_deg": [
       0.0,
       10.0
@@ -995,8 +995,8 @@
      "status": "FAIL"
     },
     "newcomer.hatch_pass": {
-     "need_m": 0.993,
-     "margin_m": 0.107,
+     "need_m": 0.997,
+     "margin_m": 0.103,
      "tilt_deg": [
       0.0,
       0.0
@@ -1005,8 +1005,8 @@
      "status": "PASS"
     },
     "newcomer.suited": {
-     "need_m": 0.777,
-     "margin_m": 0.323,
+     "need_m": 0.764,
+     "margin_m": 0.336,
      "tilt_deg": [
       0.0,
       0.0
@@ -1015,8 +1015,8 @@
      "status": "PASS"
     },
     "newcomer.casualty_restrained": {
-     "need_m": 0.777,
-     "margin_m": 0.323,
+     "need_m": 0.764,
+     "margin_m": 0.336,
      "tilt_deg": [
       0.0,
       0.0
@@ -1025,11 +1025,11 @@
      "status": "PASS"
     },
     "newcomer.casualty_free": {
-     "need_m": 1.192,
-     "margin_m": -0.092,
+     "need_m": 1.188,
+     "margin_m": -0.088,
      "tilt_deg": [
-      0.0,
-      10.0
+      20.0,
+      0.0
      ],
      "required": false,
      "status": "FAIL"
@@ -1039,7 +1039,7 @@
    "chamber": {
     "clear_radius_m": 1.0,
     "clear_diameter_m": 2.0,
-    "body_radius_m": 0.389,
+    "body_radius_m": 0.382,
     "clear_length_m": 3.05,
     "outer_bulkhead_a_m": 6.15,
     "inner_bulkhead_a_m": 3.0,
@@ -1061,7 +1061,7 @@
    "operator_reach": {
     "instructor": {
      "side": "r",
-     "handle_rho_m": 0.252,
+     "handle_rho_m": 0.243,
      "distance_m": 0.547,
      "reach_m": 0.617,
      "elevation_deg": 180.0,
@@ -1080,15 +1080,15 @@
      "pose": "chamber",
      "theta_deg": 0.0,
      "shift_m": [
-      -0.019,
-      -0.1143
+      0.0,
+      -0.1261
      ],
      "a_top_m": 4.96,
-     "zmax_m": 1.746
+     "zmax_m": 1.743
     }
    ],
    "fitting": {
-    "x": 134.1,
+    "x": 100.8562,
     "theta_deg": 50.0,
     "port_face_a_m": 6.8,
     "wall_m": 0.05
@@ -1121,8 +1121,8 @@
    },
    "door_passage": {
     "instructor.hatch_pass": {
-     "need_m": 0.971,
-     "margin_m": 0.229,
+     "need_m": 0.986,
+     "margin_m": 0.214,
      "tilt_deg": [
       0.0,
       0.0
@@ -1151,8 +1151,8 @@
      "status": "PASS"
     },
     "instructor.casualty_free": {
-     "need_m": 1.214,
-     "margin_m": -0.014,
+     "need_m": 1.22,
+     "margin_m": -0.02,
      "tilt_deg": [
       0.0,
       10.0
@@ -1161,8 +1161,8 @@
      "status": "FAIL"
     },
     "newcomer.hatch_pass": {
-     "need_m": 0.993,
-     "margin_m": 0.207,
+     "need_m": 0.997,
+     "margin_m": 0.203,
      "tilt_deg": [
       0.0,
       0.0
@@ -1171,8 +1171,8 @@
      "status": "PASS"
     },
     "newcomer.suited": {
-     "need_m": 0.777,
-     "margin_m": 0.423,
+     "need_m": 0.764,
+     "margin_m": 0.436,
      "tilt_deg": [
       0.0,
       0.0
@@ -1181,8 +1181,8 @@
      "status": "PASS"
     },
     "newcomer.casualty_restrained": {
-     "need_m": 0.777,
-     "margin_m": 0.423,
+     "need_m": 0.764,
+     "margin_m": 0.436,
      "tilt_deg": [
       0.0,
       0.0
@@ -1191,11 +1191,11 @@
      "status": "PASS"
     },
     "newcomer.casualty_free": {
-     "need_m": 1.192,
-     "margin_m": 0.008,
+     "need_m": 1.188,
+     "margin_m": 0.012,
      "tilt_deg": [
-      0.0,
-      10.0
+      20.0,
+      0.0
      ],
      "required": false,
      "status": "MARGINAL"
@@ -1205,21 +1205,21 @@
    "chamber": {
     "clear_radius_m": 1.05,
     "clear_diameter_m": 2.1,
-    "body_radius_m": 0.916,
-    "clear_length_m": 3.35,
+    "body_radius_m": 0.912,
+    "clear_length_m": 3.25,
     "outer_bulkhead_a_m": 6.15,
-    "inner_bulkhead_a_m": 2.7,
-    "inner_leaf_floor_a_m": 1.16,
+    "inner_bulkhead_a_m": 2.8,
+    "inner_leaf_floor_a_m": 1.26,
     "leaf_face_a_m": 5.96,
-    "body_top_a_m": 4.81,
+    "body_top_a_m": 4.885,
     "sp12_floor_r_m": 1.25,
-    "radial_budget_m": -0.09,
-    "fits_radially": false,
+    "radial_budget_m": 0.01,
+    "fits_radially": true,
     "outer_leaf": {
-     "gap": 1.15,
-     "hinge_deg": 90.0
+     "gap": 1.075,
+     "hinge_deg": 270.0
     },
-    "volume_m3": 11.6,
+    "volume_m3": 11.26,
     "hull_skin_m": 6.4,
     "fitting_outside_m": 2.2,
     "existing_fitting_outside_m": 2.2
@@ -1227,7 +1227,7 @@
    "operator_reach": {
     "instructor": {
      "side": "r",
-     "handle_rho_m": 0.42,
+     "handle_rho_m": 0.427,
      "distance_m": 0.547,
      "reach_m": 0.617,
      "elevation_deg": 180.0,
@@ -1236,8 +1236,8 @@
     },
     "newcomer": {
      "side": "r",
-     "handle_rho_m": 0.42,
-     "distance_m": 0.494,
+     "handle_rho_m": 0.426,
+     "distance_m": 0.491,
      "reach_m": 0.577,
      "elevation_deg": 180.0,
      "ok": true,
@@ -1258,46 +1258,46 @@
        "pose": "rescue",
        "theta_deg": 180.0,
        "shift_m": [
-        0.5671,
-        -0.0727
+        0.5652,
+        -0.0731
        ],
-       "a_top_m": 4.81,
-       "zmax_m": 1.919
+       "a_top_m": 4.885,
+       "zmax_m": 1.916
       },
       {
        "variant": "newcomer",
        "pose": "casualty",
        "theta_deg": 360.0,
        "shift_m": [
-        -0.3209,
-        0.1588
+        -0.3138,
+        0.1464
        ],
-       "a_top_m": 4.81,
-       "zmax_m": 0.86
+       "a_top_m": 4.885,
+       "zmax_m": 0.856
       }
      ],
      [
       {
        "variant": "newcomer",
        "pose": "rescue",
-       "theta_deg": 0.0,
+       "theta_deg": 180.0,
        "shift_m": [
-        0.5508,
-        -0.0911
+        0.6141,
+        -0.0339
        ],
-       "a_top_m": 4.81,
-       "zmax_m": 1.838
+       "a_top_m": 4.885,
+       "zmax_m": 1.835
       },
       {
        "variant": "instructor",
        "pose": "casualty",
-       "theta_deg": 180.0,
+       "theta_deg": 360.0,
        "shift_m": [
-        -0.3412,
-        -0.3101
+        -0.2979,
+        0.1771
        ],
-       "a_top_m": 4.81,
-       "zmax_m": 0.884
+       "a_top_m": 4.885,
+       "zmax_m": 0.881
       }
      ]
     ]
@@ -1309,26 +1309,26 @@
      "pose": "chamber",
      "theta_deg": 90.0,
      "shift_m": [
-      0.3484,
-      -0.0
+      0.3572,
+      0.001
      ],
-     "a_top_m": 4.81,
-     "zmax_m": 1.828
+     "a_top_m": 4.885,
+     "zmax_m": 1.825
     },
     {
      "variant": "newcomer",
      "pose": "chamber",
      "theta_deg": 270.0,
      "shift_m": [
-      -0.3656,
-      0.0045
+      -0.3738,
+      0.001
      ],
-     "a_top_m": 4.81,
-     "zmax_m": 1.746
+     "a_top_m": 4.885,
+     "zmax_m": 1.743
     }
    ],
    "fitting": {
-    "x": 134.1,
+    "x": 100.8562,
     "theta_deg": 50.0,
     "port_face_a_m": 6.8,
     "wall_m": 0.05
@@ -1337,10 +1337,8 @@
     "instructor: unlatching needs the body pitched 50.0 deg toward the hatch (or an extension handle, OPEN)",
     "newcomer: unlatching needs the body pitched 50.0 deg toward the hatch (or an extension handle, OPEN)"
    ],
-   "geometry_fail": [
-    "radial budget -0.09 m: the inner leaf's swing (with its 0.05 m clearance) reaches below the SP-12 floor"
-   ],
-   "status": "STUDY FAIL"
+   "geometry_fail": [],
+   "status": "STUDY PASS"
   },
   {
    "id": "SP11_SEQUENTIAL_120",
@@ -1362,8 +1360,8 @@
    },
    "door_passage": {
     "instructor.hatch_pass": {
-     "need_m": 0.971,
-     "margin_m": 0.229,
+     "need_m": 0.986,
+     "margin_m": 0.214,
      "tilt_deg": [
       0.0,
       0.0
@@ -1392,8 +1390,8 @@
      "status": "PASS"
     },
     "instructor.casualty_free": {
-     "need_m": 1.214,
-     "margin_m": -0.014,
+     "need_m": 1.22,
+     "margin_m": -0.02,
      "tilt_deg": [
       0.0,
       10.0
@@ -1402,8 +1400,8 @@
      "status": "FAIL"
     },
     "newcomer.hatch_pass": {
-     "need_m": 0.993,
-     "margin_m": 0.207,
+     "need_m": 0.997,
+     "margin_m": 0.203,
      "tilt_deg": [
       0.0,
       0.0
@@ -1412,8 +1410,8 @@
      "status": "PASS"
     },
     "newcomer.suited": {
-     "need_m": 0.777,
-     "margin_m": 0.423,
+     "need_m": 0.764,
+     "margin_m": 0.436,
      "tilt_deg": [
       0.0,
       0.0
@@ -1422,8 +1420,8 @@
      "status": "PASS"
     },
     "newcomer.casualty_restrained": {
-     "need_m": 0.777,
-     "margin_m": 0.423,
+     "need_m": 0.764,
+     "margin_m": 0.436,
      "tilt_deg": [
       0.0,
       0.0
@@ -1432,11 +1430,11 @@
      "status": "PASS"
     },
     "newcomer.casualty_free": {
-     "need_m": 1.192,
-     "margin_m": 0.008,
+     "need_m": 1.188,
+     "margin_m": 0.012,
      "tilt_deg": [
-      0.0,
-      10.0
+      20.0,
+      0.0
      ],
      "required": false,
      "status": "MARGINAL"
@@ -1446,19 +1444,19 @@
    "chamber": {
     "clear_radius_m": 1.05,
     "clear_diameter_m": 2.1,
-    "body_radius_m": 0.389,
+    "body_radius_m": 0.382,
     "clear_length_m": 3.15,
     "outer_bulkhead_a_m": 6.15,
     "inner_bulkhead_a_m": 2.9,
     "inner_leaf_floor_a_m": 1.36,
     "leaf_face_a_m": 5.96,
-    "body_top_a_m": 4.86,
+    "body_top_a_m": 4.885,
     "sp12_floor_r_m": 1.25,
     "radial_budget_m": 0.11,
     "fits_radially": true,
     "outer_leaf": {
-     "gap": 1.1,
-     "hinge_deg": 45.0
+     "gap": 1.075,
+     "hinge_deg": 90.0
     },
     "volume_m3": 10.91,
     "hull_skin_m": 6.4,
@@ -1468,7 +1466,7 @@
    "operator_reach": {
     "instructor": {
      "side": "r",
-     "handle_rho_m": 0.252,
+     "handle_rho_m": 0.243,
      "distance_m": 0.547,
      "reach_m": 0.617,
      "elevation_deg": 180.0,
@@ -1487,15 +1485,15 @@
      "pose": "chamber",
      "theta_deg": 0.0,
      "shift_m": [
-      -0.019,
-      -0.1143
+      0.0,
+      -0.1261
      ],
-     "a_top_m": 4.86,
-     "zmax_m": 1.746
+     "a_top_m": 4.885,
+     "zmax_m": 1.743
     }
    ],
    "fitting": {
-    "x": 134.1,
+    "x": 100.8562,
     "theta_deg": 50.0,
     "port_face_a_m": 6.8,
     "wall_m": 0.05
@@ -1528,8 +1526,8 @@
    },
    "door_passage": {
     "instructor.hatch_pass": {
-     "need_m": 0.971,
-     "margin_m": 0.379,
+     "need_m": 0.986,
+     "margin_m": 0.364,
      "tilt_deg": [
       0.0,
       0.0
@@ -1558,8 +1556,8 @@
      "status": "PASS"
     },
     "instructor.casualty_free": {
-     "need_m": 1.214,
-     "margin_m": 0.136,
+     "need_m": 1.22,
+     "margin_m": 0.13,
      "tilt_deg": [
       0.0,
       10.0
@@ -1568,8 +1566,8 @@
      "status": "PASS"
     },
     "newcomer.hatch_pass": {
-     "need_m": 0.993,
-     "margin_m": 0.357,
+     "need_m": 0.997,
+     "margin_m": 0.353,
      "tilt_deg": [
       0.0,
       0.0
@@ -1578,8 +1576,8 @@
      "status": "PASS"
     },
     "newcomer.suited": {
-     "need_m": 0.777,
-     "margin_m": 0.573,
+     "need_m": 0.764,
+     "margin_m": 0.586,
      "tilt_deg": [
       0.0,
       0.0
@@ -1588,8 +1586,8 @@
      "status": "PASS"
     },
     "newcomer.casualty_restrained": {
-     "need_m": 0.777,
-     "margin_m": 0.573,
+     "need_m": 0.764,
+     "margin_m": 0.586,
      "tilt_deg": [
       0.0,
       0.0
@@ -1598,11 +1596,11 @@
      "status": "PASS"
     },
     "newcomer.casualty_free": {
-     "need_m": 1.192,
-     "margin_m": 0.158,
+     "need_m": 1.188,
+     "margin_m": 0.162,
      "tilt_deg": [
-      0.0,
-      10.0
+      20.0,
+      0.0
      ],
      "required": false,
      "status": "PASS"
@@ -1612,21 +1610,21 @@
    "chamber": {
     "clear_radius_m": 1.2000000000000002,
     "clear_diameter_m": 2.4,
-    "body_radius_m": 0.916,
-    "clear_length_m": 3.45,
+    "body_radius_m": 0.912,
+    "clear_length_m": 3.4,
     "outer_bulkhead_a_m": 6.1,
-    "inner_bulkhead_a_m": 2.55,
-    "inner_leaf_floor_a_m": 0.86,
+    "inner_bulkhead_a_m": 2.6,
+    "inner_leaf_floor_a_m": 0.91,
     "leaf_face_a_m": 5.91,
-    "body_top_a_m": 4.635,
+    "body_top_a_m": 4.71,
     "sp12_floor_r_m": 1.25,
-    "radial_budget_m": -0.39,
+    "radial_budget_m": -0.34,
     "fits_radially": false,
     "outer_leaf": {
-     "gap": 1.275,
-     "hinge_deg": 90.0
+     "gap": 1.2,
+     "hinge_deg": 270.0
     },
-    "volume_m3": 15.61,
+    "volume_m3": 15.38,
     "hull_skin_m": 6.4,
     "fitting_outside_m": 2.5,
     "existing_fitting_outside_m": 2.2
@@ -1634,7 +1632,7 @@
    "operator_reach": {
     "instructor": {
      "side": "r",
-     "handle_rho_m": 0.42,
+     "handle_rho_m": 0.427,
      "distance_m": 0.547,
      "reach_m": 0.617,
      "elevation_deg": 180.0,
@@ -1643,8 +1641,8 @@
     },
     "newcomer": {
      "side": "r",
-     "handle_rho_m": 0.42,
-     "distance_m": 0.494,
+     "handle_rho_m": 0.426,
+     "distance_m": 0.491,
      "reach_m": 0.577,
      "elevation_deg": 180.0,
      "ok": true,
@@ -1665,46 +1663,46 @@
        "pose": "rescue",
        "theta_deg": 180.0,
        "shift_m": [
-        0.5671,
-        -0.0727
+        0.5652,
+        -0.0731
        ],
-       "a_top_m": 4.635,
-       "zmax_m": 1.919
+       "a_top_m": 4.71,
+       "zmax_m": 1.916
       },
       {
        "variant": "newcomer",
        "pose": "casualty",
        "theta_deg": 360.0,
        "shift_m": [
-        -0.3209,
-        0.1588
+        -0.3138,
+        0.1464
        ],
-       "a_top_m": 4.635,
-       "zmax_m": 0.86
+       "a_top_m": 4.71,
+       "zmax_m": 0.856
       }
      ],
      [
       {
        "variant": "newcomer",
        "pose": "rescue",
-       "theta_deg": 0.0,
+       "theta_deg": 180.0,
        "shift_m": [
-        0.5508,
-        -0.0911
+        0.6141,
+        -0.0339
        ],
-       "a_top_m": 4.635,
-       "zmax_m": 1.838
+       "a_top_m": 4.71,
+       "zmax_m": 1.835
       },
       {
        "variant": "instructor",
        "pose": "casualty",
-       "theta_deg": 180.0,
+       "theta_deg": 360.0,
        "shift_m": [
-        -0.3412,
-        -0.3101
+        -0.2979,
+        0.1771
        ],
-       "a_top_m": 4.635,
-       "zmax_m": 0.884
+       "a_top_m": 4.71,
+       "zmax_m": 0.881
       }
      ]
     ]
@@ -1716,26 +1714,26 @@
      "pose": "chamber",
      "theta_deg": 90.0,
      "shift_m": [
-      0.3484,
-      -0.0
+      0.3572,
+      0.001
      ],
-     "a_top_m": 4.635,
-     "zmax_m": 1.828
+     "a_top_m": 4.71,
+     "zmax_m": 1.825
     },
     {
      "variant": "newcomer",
      "pose": "chamber",
      "theta_deg": 270.0,
      "shift_m": [
-      -0.3656,
-      0.0045
+      -0.3738,
+      0.001
      ],
-     "a_top_m": 4.635,
-     "zmax_m": 1.746
+     "a_top_m": 4.71,
+     "zmax_m": 1.743
     }
    ],
    "fitting": {
-    "x": 134.1,
+    "x": 100.8562,
     "theta_deg": 50.0,
     "port_face_a_m": 6.8,
     "wall_m": 0.05
@@ -1745,7 +1743,7 @@
     "newcomer: unlatching needs the body pitched 50.0 deg toward the hatch (or an extension handle, OPEN)"
    ],
    "geometry_fail": [
-    "radial budget -0.39 m: the inner leaf's swing (with its 0.05 m clearance) reaches below the SP-12 floor"
+    "radial budget -0.34 m: the inner leaf's swing (with its 0.05 m clearance) reaches below the SP-12 floor"
    ],
    "status": "STUDY FAIL"
   },
@@ -1769,8 +1767,8 @@
    },
    "door_passage": {
     "instructor.hatch_pass": {
-     "need_m": 0.971,
-     "margin_m": 0.379,
+     "need_m": 0.986,
+     "margin_m": 0.364,
      "tilt_deg": [
       0.0,
       0.0
@@ -1799,8 +1797,8 @@
      "status": "PASS"
     },
     "instructor.casualty_free": {
-     "need_m": 1.214,
-     "margin_m": 0.136,
+     "need_m": 1.22,
+     "margin_m": 0.13,
      "tilt_deg": [
       0.0,
       10.0
@@ -1809,8 +1807,8 @@
      "status": "PASS"
     },
     "newcomer.hatch_pass": {
-     "need_m": 0.993,
-     "margin_m": 0.357,
+     "need_m": 0.997,
+     "margin_m": 0.353,
      "tilt_deg": [
       0.0,
       0.0
@@ -1819,8 +1817,8 @@
      "status": "PASS"
     },
     "newcomer.suited": {
-     "need_m": 0.777,
-     "margin_m": 0.573,
+     "need_m": 0.764,
+     "margin_m": 0.586,
      "tilt_deg": [
       0.0,
       0.0
@@ -1829,8 +1827,8 @@
      "status": "PASS"
     },
     "newcomer.casualty_restrained": {
-     "need_m": 0.777,
-     "margin_m": 0.573,
+     "need_m": 0.764,
+     "margin_m": 0.586,
      "tilt_deg": [
       0.0,
       0.0
@@ -1839,11 +1837,11 @@
      "status": "PASS"
     },
     "newcomer.casualty_free": {
-     "need_m": 1.192,
-     "margin_m": 0.158,
+     "need_m": 1.188,
+     "margin_m": 0.162,
      "tilt_deg": [
-      0.0,
-      10.0
+      20.0,
+      0.0
      ],
      "required": false,
      "status": "PASS"
@@ -1853,21 +1851,21 @@
    "chamber": {
     "clear_radius_m": 1.2000000000000002,
     "clear_diameter_m": 2.4,
-    "body_radius_m": 0.389,
-    "clear_length_m": 3.3,
+    "body_radius_m": 0.382,
+    "clear_length_m": 3.25,
     "outer_bulkhead_a_m": 6.1,
-    "inner_bulkhead_a_m": 2.7,
-    "inner_leaf_floor_a_m": 1.01,
+    "inner_bulkhead_a_m": 2.75,
+    "inner_leaf_floor_a_m": 1.06,
     "leaf_face_a_m": 5.91,
-    "body_top_a_m": 4.685,
+    "body_top_a_m": 4.71,
     "sp12_floor_r_m": 1.25,
-    "radial_budget_m": -0.24,
+    "radial_budget_m": -0.19,
     "fits_radially": false,
     "outer_leaf": {
-     "gap": 1.225,
-     "hinge_deg": 45.0
+     "gap": 1.2,
+     "hinge_deg": 90.0
     },
-    "volume_m3": 14.93,
+    "volume_m3": 14.7,
     "hull_skin_m": 6.4,
     "fitting_outside_m": 2.5,
     "existing_fitting_outside_m": 2.2
@@ -1875,7 +1873,7 @@
    "operator_reach": {
     "instructor": {
      "side": "r",
-     "handle_rho_m": 0.252,
+     "handle_rho_m": 0.243,
      "distance_m": 0.547,
      "reach_m": 0.617,
      "elevation_deg": 180.0,
@@ -1894,15 +1892,15 @@
      "pose": "chamber",
      "theta_deg": 0.0,
      "shift_m": [
-      -0.019,
-      -0.1143
+      0.0,
+      -0.1261
      ],
-     "a_top_m": 4.685,
-     "zmax_m": 1.746
+     "a_top_m": 4.71,
+     "zmax_m": 1.743
     }
    ],
    "fitting": {
-    "x": 134.1,
+    "x": 100.8562,
     "theta_deg": 50.0,
     "port_face_a_m": 6.8,
     "wall_m": 0.05
@@ -1911,7 +1909,7 @@
     "instructor: unlatching needs the body pitched 50.0 deg toward the hatch (or an extension handle, OPEN)"
    ],
    "geometry_fail": [
-    "radial budget -0.24 m: the inner leaf's swing (with its 0.05 m clearance) reaches below the SP-12 floor",
+    "radial budget -0.19 m: the inner leaf's swing (with its 0.05 m clearance) reaches below the SP-12 floor",
     "rescue: an incapacitated crew member cannot be cycled"
    ],
    "status": "STUDY FAIL"
@@ -1932,22 +1930,20 @@
     "fails": []
    },
    {
+    "id": "SP11_TWO_PERSON_120",
+    "fails": []
+   },
+   {
     "id": "SP11_TWO_PERSON_100",
     "fails": [
-     "door: instructor.hatch_pass MARGINAL (margin 0.029 m)",
-     "door: newcomer.hatch_pass MARGINAL (margin 0.007 m)"
+     "door: instructor.hatch_pass MARGINAL (margin 0.014 m)",
+     "door: newcomer.hatch_pass MARGINAL (margin 0.003 m)"
     ]
    },
    {
     "id": "SP11_SEQUENTIAL_110",
     "fails": [
      "rescue: an incapacitated crew member cannot be cycled"
-    ]
-   },
-   {
-    "id": "SP11_TWO_PERSON_120",
-    "fails": [
-     "radial budget -0.09 m: the inner leaf's swing (with its 0.05 m clearance) reaches below the SP-12 floor"
     ]
    },
    {
@@ -1959,21 +1955,21 @@
    {
     "id": "SP11_TWO_PERSON_135",
     "fails": [
-     "radial budget -0.39 m: the inner leaf's swing (with its 0.05 m clearance) reaches below the SP-12 floor"
+     "radial budget -0.34 m: the inner leaf's swing (with its 0.05 m clearance) reaches below the SP-12 floor"
     ]
    },
    {
     "id": "SP11_SEQUENTIAL_100",
     "fails": [
-     "door: instructor.hatch_pass MARGINAL (margin 0.029 m)",
-     "door: newcomer.hatch_pass MARGINAL (margin 0.007 m)",
+     "door: instructor.hatch_pass MARGINAL (margin 0.014 m)",
+     "door: newcomer.hatch_pass MARGINAL (margin 0.003 m)",
      "rescue: an incapacitated crew member cannot be cycled"
     ]
    },
    {
     "id": "SP11_SEQUENTIAL_135",
     "fails": [
-     "radial budget -0.24 m: the inner leaf's swing (with its 0.05 m clearance) reaches below the SP-12 floor",
+     "radial budget -0.19 m: the inner leaf's swing (with its 0.05 m clearance) reaches below the SP-12 floor",
      "rescue: an incapacitated crew member cannot be cycled"
     ]
    }

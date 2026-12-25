@@ -1,0 +1,191 @@
+{
+ "task": "WF: sleek, functional EVA suit (#195)",
+ "evidence_class": "Blender geometry checks and offline renders in a cloud container; no frame-rate or hardware claim; nothing here is certification",
+ "compared": {
+  "before": "main 0d41338",
+  "after": "the suit of this change"
+ },
+ "pictures": [
+  "eva_suit_195/player_distance.jpg",
+  "eva_suit_195/close.jpg"
+ ],
+ "view_out_deg": {
+  "method": "rays from the eye point of the unmoved head to the first opaque suit surface; visor and soft layers ignored",
+  "before": {
+   "instructor": {
+    "side": 132,
+    "up": 56,
+    "down": 62,
+    "clear_sr": 6.34
+   },
+   "newcomer": {
+    "side": 131,
+    "up": 56,
+    "down": 60,
+    "clear_sr": 6.21
+   }
+  },
+  "after": {
+   "instructor": {
+    "side": 132,
+    "up": 56,
+    "down": 62,
+    "clear_sr": 6.27
+   },
+   "newcomer": {
+    "side": 131,
+    "up": 55,
+    "down": 60,
+    "clear_sr": 6.15
+   }
+  }
+ },
+ "pressure_coverage": {
+  "frames": "every frame, every body vertex",
+  "eva_actions_pass": true,
+  "failures_in_unsuited_motion": [
+   "instructor:crawl",
+   "newcomer:crawl",
+   "newcomer:run"
+  ],
+  "negative_control": "all three planted holes found in both suits"
+ },
+ "system_checks": {
+  "PASS": 28,
+  "PROVISIONAL": 2,
+  "UNVERIFIED": 4,
+  "FAIL": 0,
+  "failed": []
+ },
+ "envelope_m": {
+  "before": {
+   "instructor": {
+    "torso_width": 0.536,
+    "torso_depth": 0.525,
+    "circle": 0.644
+   },
+   "newcomer": {
+    "torso_width": 0.501,
+    "torso_depth": 0.512,
+    "circle": 0.636
+   }
+  },
+  "after": {
+   "instructor": {
+    "torso_width": 0.53,
+    "torso_depth": 0.541,
+    "circle": 0.655
+   },
+   "newcomer": {
+    "torso_width": 0.491,
+    "torso_depth": 0.51,
+    "circle": 0.63
+   }
+  }
+ },
+ "hatch_margin_m": {
+  "before": {
+   "1.00 m": [
+    0.029,
+    0.007
+   ],
+   "1.10 m": [
+    0.129,
+    0.107
+   ]
+  },
+  "after": {
+   "1.00 m": [
+    0.014,
+    0.003
+   ],
+   "1.10 m": [
+    0.114,
+    0.103
+   ]
+  },
+  "order": [
+   "instructor",
+   "newcomer"
+  ],
+  "note": "1.00 m stays MARGINAL, 1.10 m and wider pass, as before"
+ },
+ "handrail_and_restraint_holds": {
+  "translate_mid": {
+   "status": "CONTACT",
+   "least_clearance_m": 0.0,
+   "touches": {
+    "PROTECTION": [
+     "Ext_EVA_Rail_Aft",
+     "Ext_EVA_Rail_Forward"
+    ]
+   }
+  },
+  "aft_guide": {
+   "status": "CONTACT",
+   "least_clearance_m": 0.001,
+   "touches": {
+    "JOINTS": [
+     "Ext_EVA_Foot_Restraint_Aft"
+    ]
+   }
+  },
+  "aft_tether": {
+   "status": "CLEAR",
+   "least_clearance_m": 0.023,
+   "touches": {}
+  },
+  "forward_tool": {
+   "status": "CONTACT",
+   "least_clearance_m": 0.0,
+   "touches": {
+    "JOINTS": [
+     "Ext_EVA_Foot_Restraint_Forward"
+    ]
+   }
+  },
+  "forward_rotate": {
+   "status": "CLEAR",
+   "least_clearance_m": 0.024,
+   "touches": {}
+  }
+ },
+ "hand_controller_mm": {
+  "flight": {
+   "palm_to_grip": 56.0,
+   "glove_gap": 9.2
+  },
+  "detached": {
+   "palm_to_grip": 54.7,
+   "glove_gap": 8.1
+  },
+  "arms": {
+   "palm_to_grip": 54.7,
+   "glove_gap": 8.1
+  },
+  "maintenance": {
+   "palm_to_grip": 54.7,
+   "glove_gap": 8.1
+  },
+  "chase": {
+   "palm_to_grip": 55.8,
+   "glove_gap": 9.0
+  }
+ },
+ "export_bytes": {
+  "before": {
+   "instructor": 18344988,
+   "newcomer": 18494604
+  },
+  "after": {
+   "instructor": 20349740,
+   "newcomer": 20476984
+  }
+ },
+ "limits": [
+  "joint torque, debris and thermal protection of the layer stack are not calculated",
+  "arms are turned further from the torso than before in most poses (instructor flight 206 mm at the left hand)",
+  "miniaturisation is extrapolation, see docs/WAYFARER_EVA_SYSTEM.md",
+  "airlock and SP-11 vehicle reports still describe the earlier fitting position (TODO EVA-SYS)"
+ ]
+}

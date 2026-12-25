@@ -206,7 +206,7 @@
      "use": "EVA"
     },
     "idle": {
-     "frames": 120,
+     "frames": 180,
      "exposed": 0,
      "max_out_mm": 0.0,
      "head_out": 0,
@@ -216,7 +216,7 @@
      "use": "NOT_SUITED_EVA"
     },
     "walk": {
-     "frames": 33,
+     "frames": 38,
      "exposed": 0,
      "max_out_mm": 0.0,
      "head_out": 0,
@@ -237,10 +237,12 @@
     },
     "crawl": {
      "frames": 48,
-     "exposed": 0,
-     "max_out_mm": 0.0,
+     "exposed": 8,
+     "max_out_mm": 120.0,
      "head_out": 1680,
-     "bones": {},
+     "bones": {
+      "pelvis": 8
+     },
      "at": [
       {
        "frame": 0,
@@ -317,7 +319,7 @@
      "use": "NOT_SUITED_EVA"
     },
     "run": {
-     "frames": 24,
+     "frames": 28,
      "exposed": 0,
      "max_out_mm": 0.0,
      "head_out": 0,
@@ -327,7 +329,7 @@
      "use": "NOT_SUITED_EVA"
     },
     "jump": {
-     "frames": 8,
+     "frames": 10,
      "exposed": 0,
      "max_out_mm": 0.0,
      "head_out": 0,
@@ -347,7 +349,7 @@
      "use": "NOT_SUITED_EVA"
     },
     "land": {
-     "frames": 15,
+     "frames": 18,
      "exposed": 0,
      "max_out_mm": 0.0,
      "head_out": 0,
@@ -357,7 +359,7 @@
      "use": "NOT_SUITED_EVA"
     },
     "step": {
-     "frames": 33,
+     "frames": 38,
      "exposed": 0,
      "max_out_mm": 0.0,
      "head_out": 0,
@@ -609,13 +611,13 @@
    },
    "envelope": {
     "width_m": 1.174,
-    "depth_m": 0.698,
-    "height_m": 1.849,
-    "torso_width_m": 0.536,
-    "torso_depth_with_plss_m": 0.525,
-    "torso_circle_diameter_m": 0.644,
-    "plss_depth_m": 0.34,
-    "torso_depth_without_plss_m": 0.185,
+    "depth_m": 0.708,
+    "height_m": 1.854,
+    "torso_width_m": 0.53,
+    "torso_depth_with_plss_m": 0.541,
+    "torso_circle_diameter_m": 0.655,
+    "plss_depth_m": 0.35,
+    "torso_depth_without_plss_m": 0.19,
     "action_sweep_radius_m": 1.096
    },
    "bottlenecks": [
@@ -623,46 +625,46 @@
      "bottleneck": "Q33 docking passage / trunk / ring-A tubes (1.6 m)",
      "clear_diameter_m": 1.6,
      "kind": "interior route (shirt-sleeve, EVA-040)",
-     "suit_circle_m": 0.644,
-     "margin_m": 0.956,
+     "suit_circle_m": 0.655,
+     "margin_m": 0.945,
      "status": "CLEAR",
-     "largest_plss_depth_m": 1.323
+     "largest_plss_depth_m": 1.32
     },
     {
      "bottleneck": "ring B spine port, necks and refuge port (0.90 m)",
      "clear_diameter_m": 0.9,
      "kind": "interior route (shirt-sleeve, EVA-040)",
-     "suit_circle_m": 0.644,
-     "margin_m": 0.256,
+     "suit_circle_m": 0.655,
+     "margin_m": 0.245,
      "status": "CLEAR",
-     "largest_plss_depth_m": 0.538
+     "largest_plss_depth_m": 0.537
     },
     {
      "bottleneck": "ring B drum chamber length (1.10 m crawl, 15!A113)",
      "clear_diameter_m": 1.1,
      "kind": "crawl with aft down",
-     "suit_circle_m": 0.644,
-     "margin_m": 0.456,
+     "suit_circle_m": 0.655,
+     "margin_m": 0.445,
      "status": "CLEAR",
-     "largest_plss_depth_m": 0.776
+     "largest_plss_depth_m": 0.774
     },
     {
      "bottleneck": "route sweep assumption: suited_envelope_diameter_m",
      "clear_diameter_m": 0.7,
      "kind": "legacy UNSUITED route-control envelope (EVA-041), not a passage",
-     "suit_circle_m": 0.644,
-     "margin_m": 0.056,
+     "suit_circle_m": 0.655,
+     "margin_m": 0.045,
      "status": "CLEAR",
-     "largest_plss_depth_m": 0.265
+     "largest_plss_depth_m": 0.267
     },
     {
      "bottleneck": "sector maintenance strip (0.60 m, SERV-STRIPS 15!A119)",
      "clear_diameter_m": 0.6,
      "kind": "shirt-sleeve only",
-     "suit_circle_m": 0.644,
-     "margin_m": -0.044,
+     "suit_circle_m": 0.655,
+     "margin_m": -0.055,
      "status": "BLOCKED",
-     "largest_plss_depth_m": 0.085
+     "largest_plss_depth_m": 0.091
     }
    ],
    "sp11_pair": {
@@ -672,13 +674,13 @@
     "tube_length_m": 5.5,
     "side_by_side": {
      "status": "FITS",
-     "margin_m": 0.812
+     "margin_m": 0.79
     },
     "head_to_feet": {
      "status": "FITS",
-     "margin_m": 1.802
+     "margin_m": 1.792
     },
-    "hatch_clear_diameter_needed_m": 0.744,
+    "hatch_clear_diameter_needed_m": 0.755,
     "hatch_basis": "suit circle + 0.10 m PROTOTYPE margin; hatch size OPEN (EVA-007, EVA-037)",
     "status": "SIMULATION: interior, doors and door sweep OPEN; a doorway is not two-person capacity (EVA-037)"
    }
@@ -886,7 +888,7 @@
      "use": "EVA"
     },
     "idle": {
-     "frames": 120,
+     "frames": 180,
      "exposed": 0,
      "max_out_mm": 0.0,
      "head_out": 0,
@@ -896,7 +898,7 @@
      "use": "NOT_SUITED_EVA"
     },
     "walk": {
-     "frames": 33,
+     "frames": 38,
      "exposed": 0,
      "max_out_mm": 0.0,
      "head_out": 0,
@@ -917,12 +919,10 @@
     },
     "crawl": {
      "frames": 48,
-     "exposed": 7,
-     "max_out_mm": 120.0,
+     "exposed": 0,
+     "max_out_mm": 0.0,
      "head_out": 1872,
-     "bones": {
-      "pelvis": 7
-     },
+     "bones": {},
      "at": [
       {
        "frame": 0,
@@ -999,17 +999,42 @@
      "use": "NOT_SUITED_EVA"
     },
     "run": {
-     "frames": 24,
-     "exposed": 0,
-     "max_out_mm": 0.0,
+     "frames": 28,
+     "exposed": 2,
+     "max_out_mm": 2.3,
      "head_out": 0,
-     "bones": {},
-     "at": [],
-     "status": "PASS",
+     "bones": {
+      "thigh_r": 2
+     },
+     "at": [
+      {
+       "frame": 7,
+       "vertex": 4421,
+       "bone": "thigh_r",
+       "out_mm": 2.3,
+       "p": [
+        -0.015,
+        -0.574,
+        0.728
+       ]
+      },
+      {
+       "frame": 9,
+       "vertex": 6393,
+       "bone": "thigh_r",
+       "out_mm": 0.9,
+       "p": [
+        -0.016,
+        -0.745,
+        0.757
+       ]
+      }
+     ],
+     "status": "FAIL",
      "use": "NOT_SUITED_EVA"
     },
     "jump": {
-     "frames": 8,
+     "frames": 10,
      "exposed": 0,
      "max_out_mm": 0.0,
      "head_out": 0,
@@ -1029,7 +1054,7 @@
      "use": "NOT_SUITED_EVA"
     },
     "land": {
-     "frames": 15,
+     "frames": 18,
      "exposed": 0,
      "max_out_mm": 0.0,
      "head_out": 0,
@@ -1039,7 +1064,7 @@
      "use": "NOT_SUITED_EVA"
     },
     "step": {
-     "frames": 33,
+     "frames": 38,
      "exposed": 0,
      "max_out_mm": 0.0,
      "head_out": 0,
@@ -1291,60 +1316,60 @@
    },
    "envelope": {
     "width_m": 1.09,
-    "depth_m": 0.714,
-    "height_m": 1.767,
-    "torso_width_m": 0.501,
-    "torso_depth_with_plss_m": 0.512,
-    "torso_circle_diameter_m": 0.636,
-    "plss_depth_m": 0.342,
-    "torso_depth_without_plss_m": 0.169,
-    "action_sweep_radius_m": 1.036
+    "depth_m": 0.718,
+    "height_m": 1.772,
+    "torso_width_m": 0.491,
+    "torso_depth_with_plss_m": 0.51,
+    "torso_circle_diameter_m": 0.63,
+    "plss_depth_m": 0.344,
+    "torso_depth_without_plss_m": 0.165,
+    "action_sweep_radius_m": 1.037
    },
    "bottlenecks": [
     {
      "bottleneck": "Q33 docking passage / trunk / ring-A tubes (1.6 m)",
      "clear_diameter_m": 1.6,
      "kind": "interior route (shirt-sleeve, EVA-040)",
-     "suit_circle_m": 0.636,
-     "margin_m": 0.964,
+     "suit_circle_m": 0.63,
+     "margin_m": 0.97,
      "status": "CLEAR",
-     "largest_plss_depth_m": 1.351
+     "largest_plss_depth_m": 1.358
     },
     {
      "bottleneck": "ring B spine port, necks and refuge port (0.90 m)",
      "clear_diameter_m": 0.9,
      "kind": "interior route (shirt-sleeve, EVA-040)",
-     "suit_circle_m": 0.636,
-     "margin_m": 0.264,
+     "suit_circle_m": 0.63,
+     "margin_m": 0.27,
      "status": "CLEAR",
-     "largest_plss_depth_m": 0.579
+     "largest_plss_depth_m": 0.589
     },
     {
      "bottleneck": "ring B drum chamber length (1.10 m crawl, 15!A113)",
      "clear_diameter_m": 1.1,
      "kind": "crawl with aft down",
-     "suit_circle_m": 0.636,
-     "margin_m": 0.464,
+     "suit_circle_m": 0.63,
+     "margin_m": 0.47,
      "status": "CLEAR",
-     "largest_plss_depth_m": 0.81
+     "largest_plss_depth_m": 0.819
     },
     {
      "bottleneck": "route sweep assumption: suited_envelope_diameter_m",
      "clear_diameter_m": 0.7,
      "kind": "legacy UNSUITED route-control envelope (EVA-041), not a passage",
-     "suit_circle_m": 0.636,
-     "margin_m": 0.064,
+     "suit_circle_m": 0.63,
+     "margin_m": 0.07,
      "status": "CLEAR",
-     "largest_plss_depth_m": 0.32
+     "largest_plss_depth_m": 0.334
     },
     {
      "bottleneck": "sector maintenance strip (0.60 m, SERV-STRIPS 15!A119)",
      "clear_diameter_m": 0.6,
      "kind": "shirt-sleeve only",
-     "suit_circle_m": 0.636,
-     "margin_m": -0.036,
+     "suit_circle_m": 0.63,
+     "margin_m": -0.03,
      "status": "BLOCKED",
-     "largest_plss_depth_m": 0.161
+     "largest_plss_depth_m": 0.18
     }
    ],
    "sp11_pair": {
@@ -1354,19 +1379,26 @@
     "tube_length_m": 5.5,
     "side_by_side": {
      "status": "FITS",
-     "margin_m": 0.828
+     "margin_m": 0.84
     },
     "head_to_feet": {
      "status": "FITS",
-     "margin_m": 1.966
+     "margin_m": 1.956
     },
-    "hatch_clear_diameter_needed_m": 0.736,
+    "hatch_clear_diameter_needed_m": 0.73,
     "hatch_basis": "suit circle + 0.10 m PROTOTYPE margin; hatch size OPEN (EVA-007, EVA-037)",
     "status": "SIMULATION: interior, doors and door sweep OPEN; a doorway is not two-person capacity (EVA-037)"
    }
   }
  },
  "sweep_radius_m": 1.096,
+ "coverage_pass": false,
+ "eva_coverage_pass": true,
+ "not_suited_eva_failures": [
+  "instructor:crawl",
+  "newcomer:crawl",
+  "newcomer:run"
+ ],
  "route": [
   {
    "case": "translate_mid",
@@ -1374,12 +1406,13 @@
    "action": "eva_translate",
    "frame": 40,
    "hold": "rail_mid",
-   "x": 130.35,
+   "x": 113.728,
    "status": "CONTACT",
    "least_clearance_m": 0.0,
    "intersections": {
     "PROTECTION": [
-     "Ext_EVA_Rail_Aft"
+     "Ext_EVA_Rail_Aft",
+     "Ext_EVA_Rail_Forward"
     ]
    },
    "route_status": "SIMULATION_ONLY"
@@ -1392,11 +1425,8 @@
    "hold": "aft_hold",
    "x": 127.85,
    "status": "CONTACT",
-   "least_clearance_m": 0.0,
+   "least_clearance_m": 0.001,
    "intersections": {
-    "PROTECTION": [
-     "Ext_EVA_Foot_Restraint_Aft"
-    ],
     "JOINTS": [
      "Ext_EVA_Foot_Restraint_Aft"
     ]
@@ -1411,7 +1441,7 @@
    "hold": "aft_hold",
    "x": 129.15,
    "status": "CLEAR",
-   "least_clearance_m": 0.043,
+   "least_clearance_m": 0.023,
    "intersections": {},
    "route_status": "SIMULATION_ONLY"
   },
@@ -1425,9 +1455,6 @@
    "status": "CONTACT",
    "least_clearance_m": 0.0,
    "intersections": {
-    "PROTECTION": [
-     "Ext_EVA_Foot_Restraint_Forward"
-    ],
     "JOINTS": [
      "Ext_EVA_Foot_Restraint_Forward"
     ]
@@ -1442,7 +1469,7 @@
    "hold": "forward_hold",
    "x": 136.95,
    "status": "CLEAR",
-   "least_clearance_m": 0.043,
+   "least_clearance_m": 0.024,
    "intersections": {},
    "route_status": "SIMULATION_ONLY"
   }
@@ -1452,11 +1479,5 @@
   "rail_mid": "SIMULATION_ONLY",
   "aft_hold": "SIMULATION_ONLY",
   "forward_hold": "SIMULATION_ONLY"
- },
- "coverage_pass": false,
- "eva_coverage_pass": true,
- "not_suited_eva_failures": [
-  "instructor:crawl",
-  "newcomer:crawl"
- ]
+ }
 }
