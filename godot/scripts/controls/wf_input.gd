@@ -187,6 +187,7 @@ const SCENE_ACTIONS := [
 		["helm.guide", "Guidance / plan", [KEY_G], "Helm: guidance flies the ship to its destination again; in the training flight it also hands back to the plan's burns."],
 		["helm.camera", "Camera", [KEY_C], "Helm: next camera distance around the ship."],
 		["helm.map", "Map", [KEY_M], "Helm: show or hide the solar system map."],
+		["helm.clear", "Clear view", [KEY_X], "Helm: put the readings, the map and the buttons away and see only the ship and the sky, or bring them back."],
 		["helm.test", "Distance test", [KEY_F6], "Helm: the floating-origin test at Jupiter, 40 AU, 324 AU and 4.24 light-years (then back to the flight)."],
 		["helm.reset", "New flight", [KEY_F5], "Helm: start the flight again: at the Luna Yard, or in the Earth parking orbit for the training flight."],
 		["helm.outside", "EVA Operations", [KEY_F9], "Helm: go outside (only in a coast)."],
@@ -891,7 +892,7 @@ const TOUCH_LABELS := {"ui.confirm": "Next", "ui.codex": "Help", "player.move_fo
 	"helm.throttle_up": "Thr +", "helm.throttle_down": "Thr −", "helm.yaw_left": "Left", "helm.yaw_right": "Right", "helm.pitch_up": "More > Course up",
 	"helm.pitch_down": "More > Course down", "helm.warp_up": "Warp +", "helm.warp_down": "Warp −", "helm.guide": "Guide", "helm.go": "Go to", "helm.preview": "More > Look ahead",
 	"helm.pause": "Pause", "helm.back": "More > Back to last stop", "helm.berth": "To berth", "helm.kind": "More > Mars training flight", "helm.camera": "Cam",
-	"helm.map": "Map", "helm.test": "More > Distance test", "helm.reset": "More > New flight", "helm.outside": "Outside", "helm.inside": "Inside"}
+	"helm.map": "Map", "helm.clear": "Clear view", "helm.test": "More > Distance test", "helm.reset": "More > New flight", "helm.outside": "Outside", "helm.inside": "Inside"}
 
 static func describe(d: Dictionary) -> String:
 	match str(d.t):

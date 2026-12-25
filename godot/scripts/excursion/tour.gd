@@ -33,6 +33,39 @@ func _init(h) -> void:
 		cp["marker"] = _beacon(cp)
 	_refresh()
 
+# ---- the session's record ---------------------------------------------------------------------------------------------------------------------
+
+func kept() -> Dictionary:
+	var seen := {}
+	for cp in checkpoints:
+		if is_done(cp):
+			seen[cp["id"]] = cp["done_s"]
+	var walked := {}
+	for ring in host.progress:
+		walked[ring] = Array(host.progress[ring]["bins"])
+	return {"done": seen, "walked": walked, "walked_m": walked_m, "started_s": started_s, "suggested": checkpoints[suggested]["id"]}
+
+## Goes on with a tour the session kept; one that was complete begins anew.
+func take_up(was: Dictionary) -> void:
+	var seen: Dictionary = was.get("done", {})
+	if seen.is_empty() or seen.size() >= checkpoints.size() and WfSession.perspective == "":
+		return
+	for i in checkpoints.size():
+		var cp: Dictionary = checkpoints[i]
+		if seen.has(cp["id"]):
+			cp["done_s"] = float(seen[cp["id"]])
+		if cp["id"] == was["suggested"]:
+			suggested = i
+	for ring in was["walked"]:
+		var bins := PackedByteArray(was["walked"][ring])
+		host.progress[ring]["bins"] = bins
+		host.progress[ring]["circuit"] = bins.count(1) == bins.size()
+	walked_m = float(was["walked_m"])
+	started_s = float(was["started_s"])
+	if complete():
+		finished_s = WfSession.clock_s
+	_refresh()
+
 # ---- places --------------------------------------------------------------------------------------------------------------------------------
 
 func _circuit(k: int) -> Dictionary:

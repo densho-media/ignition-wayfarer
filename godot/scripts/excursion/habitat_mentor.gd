@@ -18,9 +18,8 @@ const GREETING_FACE_M := 1.35
 const BESIDE_THE_CARD_SHARE := 0.24
 const LEVER_FOUND_M := 1.0
 
-static var kept := {"done": {}, "met": false}
-
 var host: WfExcursion
+var kept: Dictionary = WfSession.habitat.get_or_add("engineer", {"done": {}, "met": false})
 var card := WfMentorCard.new()
 var engineer: WfDeckEngineer = null
 var places := {}

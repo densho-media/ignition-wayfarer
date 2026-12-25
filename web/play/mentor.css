@@ -40,3 +40,11 @@
 .route summary::before { content: "+"; width: 1.2em; color: var(--muted); }
 .route details[open] > summary::before { content: "−"; }
 .route ol { margin: 0 0 8px; padding-left: 24px; }
+.route .route-try { list-style: none; margin: 0 0 8px; padding: 0; }
+.route .route-try li { display: grid; justify-items: start; margin-bottom: 4px; }
+.route .route-try a { display: inline-flex; min-height: 44px; align-items: center; }
+/* On a simulation's page the route takes the place of the guided tour's strip. */
+#trainee-route { max-width: none; padding: 4px 14px; border-width: 0 0 1px 3px; border-left-color: var(--accent); border-radius: 0; }
+#trainee-route .route-act { align-items: center; }
+#trainee-route:not([hidden]) ~ .wos-journey { display: none; }
+#trainee-engineer { padding: 8px 14px; }

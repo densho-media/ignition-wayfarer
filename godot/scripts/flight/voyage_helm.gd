@@ -278,7 +278,7 @@ func touch_state() -> Dictionary:
 	var panels := [_helm.hud, _helm.map, _helm.note]
 	if preview != null:
 		return {"move": "", "look": true, "actions": [["helm.preview", "Back to ship", "primary"], ["helm.go", "Go to", "nav"], ["helm.camera", "Distance", "game"]],
-			"utility": [["helm.map", "Map"]], "panels": panels}
+			"utility": [["helm.map", "Map"], ["helm.clear", "Clear"]], "panels": panels}
 	var actions := []
 	match voyage.phase:
 		"LOST": actions = [["helm.back", "Go back", "primary"]]
@@ -290,15 +290,19 @@ func touch_state() -> Dictionary:
 		actions += [["helm.throttle_up", "Thr +", "game"], ["helm.throttle_down", "Thr −", "game"], ["helm.yaw_right", "Right", "game"], ["helm.yaw_left", "Left", "game"]]
 	if voyage.phase == "HAND" and voyage.target != "":
 		actions.append(["helm.guide", "Guide", "game"])
-	var menu := [["helm.preview", "Look ahead"], ["helm.back", "Back to last stop"], ["helm.reset", "New voyage"], ["helm.kind", "Mars training flight"]]
+	var menu := [["helm.map", "Map"], ["helm.preview", "Look ahead"], ["helm.back", "Back to last stop"], ["helm.reset", "New voyage"], ["helm.kind", "Mars training flight"]]
 	if voyage.phase in ["MOORED", "PORT"]:
 		menu.append(["helm.pause", "Run" if voyage.paused else "Pause"])
 	elif voyage.phase != "LOST":
 		menu = [["helm.pitch_up", "Course up"], ["helm.pitch_down", "Course down"]] + menu
-	return {"move": "", "look": true, "actions": actions, "utility": [["helm.camera", "Cam"], ["helm.map", "Map"], ["helm.outside", "Outside"], ["helm.inside", "Inside"]],
-		"menu": menu, "panels": panels}
+	var utility := [["helm.camera", "Cam"], ["helm.outside", "Outside"], ["helm.inside", "Inside"]]
+	if _helm.held_upright():
+		actions.append(["helm.clear", "Clear", "nav"])
+	else:
+		utility.insert(1, ["helm.clear", "Clear"])
+	return {"move": "", "look": true, "actions": actions, "utility": utility, "menu": menu, "panels": panels}
 
 func keys_text() -> String:
-	return "%s where to go · %s look ahead · %s %s faster / slower time · %s pause · %s camera · %s map · %s inside · %s outside\n%s %s throttle · %s %s %s %s steer · %s guidance · %s back to last stop · %s all keys" % [
-		"helm.go", "helm.preview", "helm.warp_up", "helm.warp_down", "helm.pause", "helm.camera", "helm.map", "helm.inside", "helm.outside",
+	return "%s where to go · %s look ahead · %s %s faster / slower time · %s pause · %s camera · %s map · %s clear view · %s inside · %s outside\n%s %s throttle · %s %s %s %s steer · %s guidance · %s back to last stop · %s all keys" % [
+		"helm.go", "helm.preview", "helm.warp_up", "helm.warp_down", "helm.pause", "helm.camera", "helm.map", "helm.clear", "helm.inside", "helm.outside",
 		"helm.throttle_up", "helm.throttle_down", "helm.yaw_left", "helm.yaw_right", "helm.pitch_up", "helm.pitch_down", "helm.guide", "helm.back", "ui.codex"].map(_key)

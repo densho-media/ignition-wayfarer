@@ -88,7 +88,7 @@ const WAYFARER_PACKS = {"files": {}, "needs": {}};
   const touchFirst = matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches;
   const experienceOf = h => /helm/i.test(h || '') ? 'helm' : (/eva|exterior/i.test(h || '') ? 'exterior' : 'interior');
   let experience = experienceOf(location.hash);
-  function showExperience(name) {
+  function showExperience(name, variant) {
     const x = EXPERIENCES[name] || EXPERIENCES.interior;
     experience = name in EXPERIENCES ? name : 'interior';
     document.getElementById('title').textContent = x.title;
@@ -96,7 +96,7 @@ const WAYFARER_PACKS = {"files": {}, "needs": {}};
     document.title = x.title.replace(/\w\S*/g, w => w[0] + w.slice(1).toLowerCase()) + ' · G.U. Wayfarer 001';
     document.getElementById('exit').href = x.back;
     // a start variant (#interior-excursion, #exterior-walkway, #exterior-hatch, #exterior-first-flight) is kept while it names this experience
-    if (experienceOf(location.hash) !== experience || !location.hash) history.replaceState(null, '', location.pathname + location.search + x.hash);
+    if (experienceOf(location.hash) !== experience || !location.hash || variant) history.replaceState(null, '', location.pathname + location.search + x.hash + (variant ? `-${variant}` : ''));
     if (window.wayfarerPlay) window.wayfarerPlay.experience = experience;
   }
   showExperience(experience);
@@ -107,7 +107,7 @@ const WAYFARER_PACKS = {"files": {}, "needs": {}};
                    '--strategy=purge', '--strategy=separate', '--strategy=separate_late', '--strategy=nocontain',
                    '--borrowed-air', '--dark-bus', '--check-ship-ops', '--strategy=borrow_fan_pump', '--strategy=relocate', '--strategy=cannibalize',
                    '--strategy=shed_dark_b', '--strategy=shed_economy', '--strategy=keep_garden', '--strategy=short_reserve',
-                   '--await-player', '--tour', '--shift', '--walkway', '--helm', '--training', '--check-flight', '--check-voyage-helm', '--check-worker', '--check-inspection',
+                   '--await-player', '--tour', '--shift', '--walkway', '--helm', '--training', '--check-flight', '--check-voyage-helm', '--check-worker', '--check-inspection', '--check-journey',
                    '--graphics=auto', '--graphics=high', '--graphics=medium', '--graphics=low', '--benchmark'];   // SYS-001 / DS-1 / SYS-002, WF-6 / WF-7 browser checks
   const asked = new URLSearchParams(location.search).getAll('arg');
   const args = asked.filter(a => ALLOWED.includes(a));

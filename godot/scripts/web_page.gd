@@ -61,10 +61,10 @@ static func start_variant() -> String:
 		return "hatch"
 	return ""
 
-## Tell the page which experience is now running (it updates its title, Exit link and the address hash).
-static func scene(experience: String) -> void:
+## Tell the page which experience and start variant now run (it updates its title, Exit link and the address hash, which a reload opens).
+static func scene(experience: String, variant := "") -> void:
 	if _web():
-		JavaScriptBridge.eval("window.wayfarerScene && window.wayfarerScene(%s);" % JSON.stringify(experience), true)
+		JavaScriptBridge.eval("window.wayfarerScene && window.wayfarerScene(%s, %s);" % [JSON.stringify(experience), JSON.stringify(variant)], true)
 
 ## Publish a small state record to the page (the browser check reads it; nothing in the page acts on it).
 static func publish(name: String, state: Dictionary) -> void:

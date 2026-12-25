@@ -136,6 +136,8 @@ func _ready() -> void:
 		_view_from_outside_the_hatch()
 		scenario.offer_first_goal()
 	WfWebPage.scene("exterior")
+	WfSession.keeping.connect(_keep_in_session)
+	WfSession.engine_waits.connect(func(): say("The ship would fire its main engine now. It waits until you are back inside: a burn would leave you behind."))
 	WfSession.enter("exterior", ship, func(): return (suit.global_position if active == "suit" else drone.global_position) if is_instance_valid(suit) else null)
 	if not WfSession.arrived_from.is_empty():
 		say(WfSession.arrival_line())
@@ -1755,10 +1757,12 @@ static func requested_start() -> String:
 func start_tour() -> void:
 	backpack.put_on()
 	tour.start()
+	tour.take_up(WfSession.spacewalk)
 	_view_from_outside_the_hatch()
 	_checkpoint()
-	say("You wear a flight backpack with %.1f kg of nitrogen. %s flies you to the next stop, your %s fly you anywhere, %s opens the map." % [
-		backpack.tank.usable(), key("evaops.go"), WfInput.movers(), key("evaops.map")])
+	var seen := "" if tour.done_count() == 0 else "%d of %d stops seen. " % [tour.done_count(), tour.checkpoints.size()]
+	say("%sYou wear a flight backpack with %.1f kg of nitrogen. %s flies you to the next stop, your %s fly you anywhere, %s opens the map." % [
+		seen, backpack.tank.usable(), key("evaops.go"), WfInput.movers(), key("evaops.map")])
 
 func _view_from_outside_the_hatch() -> void:
 	cam_yaw = -0.6
@@ -1790,6 +1794,10 @@ func start_walkway(announce: bool) -> void:
 		key("evaops.fwd"), key("evaops.back"), key("evaops.yaw_left"), key("evaops.yaw_right"), key("evaops.push")])
 	if announce:
 		scenario_event("start:walkway")
+
+func _keep_in_session() -> void:
+	if tour != null and tour.touring:
+		WfSession.spacewalk = tour.kept()
 
 const PAST_THE_SHIP_M := 500.0
 

@@ -12,7 +12,7 @@ const buildStage = stop => ({ href: `engineering/build/#visit-${stop}`, start: n
 const launcher = (href, start) => () => ({ href, start });
 
 // Stops reuse the IDs of what they point at: the build page's trace stages (its visit to Luna Yard opens at them), the inspection's steps, the habitat tour's checkpoints
-// and the simulations' addresses. `start` is the launcher button to press ('' is a launcher's main Start).
+// and the simulations' addresses. `start` is the launcher button to press ('' is a launcher's main Start). `suggests` are the few stops the route proposes.
 export const CHECKPOINTS = freeze([
   { id: 'luna', stops: ['surface'], open: buildStage },
   { id: 'lift', stops: ['lift'], open: buildStage },
@@ -24,8 +24,9 @@ export const CHECKPOINTS = freeze([
     'SECTOR_B3', 'LAP_B', 'BACK_A'], open: launcher('interior/', '') },
   { id: 'experiments', stops: ['fusion-ignition', 'fusion', 'fiji-drive', 'ignition', 'dust', 'protection', 'mission', 'burn',
     'human-g', 'flight', 'fortress', 'first-ignition', 'compare', 'breakthrough-lab'],
+    suggests: ['dust', 'fusion', 'fiji-drive'],
     open: stop => ({ href: `engineering/${stop}/`, start: null }) },
-  { id: 'flight', stops: [], open: launcher('exterior/', '#helm-training') },
+  { id: 'flight', stops: [], open: launcher('exterior/', '#helm') },
 ]);
 
 const checkpoint = id => CHECKPOINTS.find(c => c.id === id) || null;
@@ -62,7 +63,7 @@ export const nextUnvisited = state => CHECKPOINTS.find(c => !state.outcomes[c.id
 
 export function destination(state, id = state.at) {
   const c = checkpoint(id);
-  return c && c.open(state.stops[id] ?? c.stops[0]);
+  return c && c.open(state.stops[id] ?? c.suggests?.[0] ?? c.stops[0]);
 }
 
 const known = (record, accepts) => Object.fromEntries(CHECKPOINTS.map(c => [c.id, isRecord(record) && Object.hasOwn(record, c.id) ? record[c.id] : null])

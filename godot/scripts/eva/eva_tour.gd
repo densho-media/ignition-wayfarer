@@ -92,6 +92,27 @@ func start() -> void:
 	_refresh()
 	_plan()
 
+func kept() -> Dictionary:
+	var seen := {}
+	for cp in checkpoints:
+		if is_done(cp):
+			seen[cp["id"]] = cp["done_s"]
+	return {"done": seen, "flown_m": flown_m, "started_s": started_s}
+
+## Goes on with a round the session kept, from the hatch the visitor comes out of; one that was complete begins anew.
+func take_up(was: Dictionary) -> void:
+	var seen: Dictionary = was.get("done", {})
+	if seen.is_empty() or seen.size() >= checkpoints.size():
+		return
+	for cp in checkpoints:
+		if seen.has(cp["id"]):
+			cp["done_s"] = float(seen[cp["id"]])
+	flown_m = float(was["flown_m"])
+	started_s = float(was["started_s"])
+	suggested = _first_open_from(0)
+	_refresh()
+	_plan()
+
 func stop_touring() -> void:
 	stop_travel()
 	touring = false

@@ -216,20 +216,27 @@ static func training_requested() -> bool:
 
 func _start_tour() -> void:
 	tour = WfHabitatTour.new(self)
+	tour.take_up(WfSession.habitat.get("tour", {}))
 	tour_pointer = WfTourPointer.new()
 	tour_pointer.host = self
 	tour_pointer.camera = camera
 	layer.add_child(tour_pointer)
 	ship_map = WfShipMap.new(self)
 	layer.add_child(ship_map)
-	say("Welcome aboard. The yellow marker leads you round both rings; go anywhere you like.")
+	say("Welcome aboard. The yellow marker leads you round both rings; go anywhere you like." if tour.done_count() == 0 else
+		"Welcome back: %d of %d places visited. The yellow marker leads to the next one." % [tour.done_count(), tour.checkpoints.size()])
+
+func _start_exploring() -> void:
+	_start_tour()
+	if WfHabitatMentor.available():
+		mentor = WfHabitatMentor.new(self)
 
 static func tour_requested() -> bool:
 	return "--tour" in OS.get_cmdline_user_args() or WfWebPage.start_variant() == "tour"
 
 static func shift_requested() -> bool:
 	var args := OS.get_cmdline_user_args()
-	return WfWebPage.start_variant() == "shift" or ["--shift", "--check-worker", "--check-inspection", "--check-locomotion"].any(func(a): return a in args)
+	return WfWebPage.start_variant() == "shift" or WfSession.perspective != "" and WfSession.on_shift or ["--shift", "--check-worker", "--check-inspection", "--check-locomotion"].any(func(a): return a in args)
 
 static func requested_start() -> String:
 	var args := OS.get_cmdline_user_args()
@@ -257,7 +264,12 @@ func _ready() -> void:
 		_free_unused()
 		get_tree().change_scene_to_file.call_deferred("res://scenes/helm.tscn")   # WF-9 (#93): #helm opens at the helm
 		return
-	if eva_requested() and not "--check-excursion" in OS.get_cmdline_user_args():
+	var opens_outside := eva_requested() and WfSession.perspective == "" and WfSession.held_inside == ""
+	if opens_outside and WfSession.eva_hold() != "":
+		_free_unused()
+		WfSession.open_inside_instead()
+		return
+	if opens_outside and not "--check-excursion" in OS.get_cmdline_user_args():
 		get_tree().change_scene_to_file.call_deferred("res://scenes/eva_ops.tscn")
 		_free_unused()
 		return
@@ -311,7 +323,7 @@ func _ready() -> void:
 		if str(o["name"]) == WfInspection.AIRLOCK_OPENING:
 			airlock_x = float(o["x_m"])
 	if start_mode == "RING":
-		_ring_start()
+		_start_where_left()
 	elif start_mode in ["EVA_AIRLOCK", "TRUNK_STATION"]:
 		_trunk_start(start_mode)
 	_hud()
@@ -357,24 +369,30 @@ func _ready() -> void:
 			for st in WfWorker.STEPS:
 				dn[st] = 0.0
 			WfSession.worker = {"done": dn, "profile": {}, "catch": {}, "log": {}}
-		if start_mode == "RING" and (tour_requested() or not shift_requested()):
-			_start_tour()
-			if WfHabitatMentor.available():
-				mentor = WfHabitatMentor.new(self)
-		else:
+		if start_mode == "EVA_AIRLOCK":
+			WfInspection.on_interior()
+		var exploring := start_mode == "RING" and (tour_requested() or not shift_requested())
+		if not exploring:
 			worker = WfWorker.new(self)
+		if exploring or WfInspection.complete():
+			_start_exploring()
+		WfSession.on_shift = worker != null and tour == null
 		_airlock_marker()
 	elif start_mode == "STATION" and tour_requested():
 		_start_tour()
 	WfInput.context = "excursion"
 	WfInput.touch_provider = touch_state            # MOB-001: the stick, the look drag and the contextual buttons on a touch device
 	tree_exiting.connect(func(): WfInput.touch_provider = Callable(); WfInput.release_touch())
-	WfWebPage.scene("interior")
+	WfWebPage.scene("interior", "shift" if WfSession.on_shift else "")
+	WfSession.keeping.connect(_keep_in_session)
 	WfSession.enter("interior", ship, func(): return actor.global_position if is_instance_valid(actor) else null)
-	if not WfSession.arrived_from.is_empty():
-		say(WfSession.arrival_line())
 	if start_mode == "EVA_AIRLOCK":
-		WfInspection.on_interior(self)
+		say(WfInspection.back_inside_line())
+	elif WfSession.held_inside != "":
+		say(WfSession.held_inside)
+		WfSession.held_inside = ""
+	elif not WfSession.arrived_from.is_empty():
+		say(WfSession.arrival_line())
 	set_view = WfSetView.new(self, by_name)
 	add_child(set_view)
 	if not set_view.active:
@@ -420,6 +438,10 @@ func _ready() -> void:
 		inspection_check = WfInspectionCheck.new()
 		inspection_check.name = "WfInspectionCheck"
 		get_tree().root.add_child.call_deferred(inspection_check)
+	if "--check-journey" in OS.get_cmdline_user_args() and get_tree().root.get_node_or_null("WfJourneyCheck") == null:
+		var journey_check := WfJourneyCheck.new()
+		journey_check.name = "WfJourneyCheck"
+		get_tree().root.add_child.call_deferred(journey_check)
 
 ## The model's own name of a drawn mesh of the package.
 func source_name(mesh: Node) -> String:
@@ -800,37 +822,41 @@ func _character() -> void:
 ## Wayfarer undocked in COAST with both rings at 4 rpm, ring A's transfer drum synchronized and open to its tube, as the full excursion
 ## leaves them on arrival. The field is the ring frame's (WfFrameField RING_A, COAST): about 0.50 g at the deck from the rotation, with
 ## Coriolis; no other gravity exists. The ladder (E) leads back up into the full excursion.
-func _ring_start() -> void:
+func _ring_start(k0 := 0, place := {}) -> void:
+	var ring := "RING_" + "AB"[k0]
 	ctl = WfModeController.new(dyn, WfFrameField.new(dyn, "SHIP", "DOCKED"), "COAST")
 	# WF-6: the rings' phase follows the session clock, so the spin the worker sees outside continues across a perspective switch
 	for k in 2:
 		frames[ring_ids[k]]["angle"] = fposmod(float(frames[ring_ids[k]]["rate"]) * WfSession.clock_s, TAU)
 	station_offset = 1.0
 	station_target = 1.0
-	var w: float = ctl.omega_full(0)
-	vest[0].drum_w = w
-	vest[0].closures = {"STATIONARY": true, "RING": false}
-	drum[0] = {"mode": "SYNCED", "to": "RING", "t": 0.0, "from": 0.0}
-	for n in [_drum_door(0), _tube_hatch(0), _sector_leaf(0)]:
+	var w: float = ctl.omega_full(k0)
+	vest[k0].drum_w = w
+	vest[k0].closures = {"STATIONARY": true, "RING": false}
+	drum[k0] = {"mode": "SYNCED", "to": "RING", "t": 0.0, "from": 0.0}
+	for n in [_drum_door(k0), _tube_hatch(k0), _sector_leaf(k0)]:
 		if closures.has(n):
 			closures[n]["value"] = 1.0
 			closures[n]["target"] = 1.0
-	progress["RING_A"]["boarded"] = true
-	var L: WfLine = lines["ACCESS_A"]
-	enter_line("ACCESS_A", L.length())
-	enter_walk("RING_A")
+	progress[ring]["boarded"] = true
+	var L: WfLine = lines["ACCESS_" + "AB"[k0]]
+	enter_line(L.id, L.length())
+	enter_walk(ring)
+	spawn_at = _landing_stand(0)
 	# out of the landing well (its chase leaves little headroom) onto the passage at the well's mouth, feet on the deck, facing along the
 	# circuit: the same point the excursion's walk leaves the well by
-	var c: Dictionary = stages["circuit"]["RING_A"]
-	var mouth := WfLine.g(c["landing_m"][1])
-	var axis_pt := Vector3(mouth.x, 0, 0)
-	var r_body := float(c["floor_radius_m"]) - float(actor.profile["height_m"]) * 0.5 - 0.01
-	spawn_at = axis_pt + (mouth - axis_pt).normalized() * r_body
-	actor.global_position = spawn_at
+	var c: Dictionary = stages["circuit"][ring]
+	var left_at := WfWalkPlace.vector(place, "at")
+	var stand := _landing_stand(k0)
+	if left_at != Vector3.INF:
+		var on_the_circuit := _feet_on(WfWalkPlace.free_spot(self, k0, left_at))
+		if left_at.distance_to(on_the_circuit) < left_at.distance_to(stand):
+			stand = on_the_circuit
+	actor.global_position = stand
 	PhysicsServer3D.body_set_state(actor.get_rid(), PhysicsServer3D.BODY_STATE_TRANSFORM, actor.global_transform)
 	actor.linear_velocity = Vector3.ZERO
 	view_out = true
-	var nxt := WfLine.g(c["circuit_m"][1]) - spawn_at
+	var nxt := WfLine.g(c["circuit_m"][1]) - actor.global_position if left_at == Vector3.INF else WfWalkPlace.vector(place, "heading")
 	nxt -= loco.deck_up() * nxt.dot(loco.deck_up())
 	loco.heading = nxt.normalized() if nxt.length() > 0.1 else loco.deck_up().cross(Vector3.RIGHT).normalized()
 	var dv := ref_basis().inverse() * loco.heading
@@ -841,29 +867,68 @@ func _ring_start() -> void:
 	_apply_mechanisms()
 	_log("ring_start", {"pos": _vec(actor.global_position)})
 
+func _landing_stand(k: int) -> Vector3:
+	var c: Dictionary = stages["circuit"]["RING_" + "AB"[k]]
+	var mouth := WfLine.g(c["landing_m"][1])
+	var axis_pt := Vector3(mouth.x, 0, 0)
+	return axis_pt + (mouth - axis_pt).normalized() * (float(c["floor_radius_m"]) - _feet_below_centre_m())
+
+func _feet_on(deck: Vector3) -> Vector3:
+	return deck - Vector3(0, deck.y, deck.z).normalized() * _feet_below_centre_m()
+
+func _feet_below_centre_m() -> float:
+	return float(actor.profile["height_m"]) * 0.5 + 0.01
+
+## Where the session last had the visitor in the walk; without such a place, or on a shift that has not come that far, ring A's landing.
+func _start_where_left() -> void:
+	var place: Dictionary = {} if training_requested() else WfSession.walk
+	var at := str(place.get("on", "RING_A"))
+	var shift_in_the_trunk: bool = (WfSession.worker.get("done", {}) as Dictionary).has("trunk")
+	if shift_requested() and not WfInspection.complete() and at != "RING_A" and not (shift_in_the_trunk and at in ["RAIL", "HELM"]):
+		_ring_start()
+	elif at.begins_with("RING_"):
+		_ring_start(WfFrames.ring_index(at), place)
+	elif at == "HELM":
+		_trunk_at("HELM", lines[WfHelmVisit.LINE_ID].length())
+	else:
+		_trunk_at("BOARD", float(place["s"]))
+
+func _keep_in_session() -> void:
+	if actor == null or _training():
+		return
+	WfSession.walk = WfWalkPlace.of(self)
+	if tour != null:
+		WfSession.habitat["tour"] = tour.kept()
+
 ## WF-7 (#91): in the stationary trunk with Wayfarer in COAST, held on the rail: at the EVA airlock's node (back in from the inspection)
 ## or at the work station (the inspection check). The rings' phase follows the session clock, as on the ring start.
 func _trunk_start(kind: String) -> void:
+	var x := airlock_x - WfInspection.AIRLOCK_REACH_X_M + 0.5
+	if kind == "TRUNK_STATION":
+		for o in stages["trunk"]["openings"]:
+			if str(o["name"]) == WfWorker.STATION_PORT:
+				x = float(o["x_m"])
+	_trunk_at("BOARD", lines["BOARD"].nearest_s(Vector3(x, 0, 0)))
+
+func _trunk_at(line_id: String, s0: float) -> void:
 	ctl = WfModeController.new(dyn, WfFrameField.new(dyn, "SHIP", "DOCKED"), "COAST")
 	for k in 2:
 		frames[ring_ids[k]]["angle"] = fposmod(float(frames[ring_ids[k]]["rate"]) * WfSession.clock_s, TAU)
 	station_offset = 1.0
 	station_target = 1.0
 	progress["RING_A"]["boarded"] = true
-	var B: WfLine = lines["BOARD"]
-	var x := airlock_x - WfInspection.AIRLOCK_REACH_X_M + 0.5
-	if kind == "TRUNK_STATION":
-		for o in stages["trunk"]["openings"]:
-			if str(o["name"]) == WfWorker.STATION_PORT:
-				x = float(o["x_m"])
-	enter_line("BOARD", B.nearest_s(Vector3(x, 0, 0)))
-	var d := ref_basis().inverse() * B.tangent(ls)
+	if line_id == WfHelmVisit.LINE_ID:
+		var hatch_to_the_helm: Dictionary = closures[stages["helm"]["closure"]]
+		hatch_to_the_helm["value"] = 1.0
+		hatch_to_the_helm["target"] = 1.0
+	enter_line(line_id, s0)
+	var d := ref_basis().inverse() * line.tangent(ls)
 	yaw = atan2(-d.x, -d.z)
 	pitch = 0.0
 	_last_pos = Vector3.ZERO
 	_closure_colliders()
 	_apply_mechanisms()
-	_log("trunk_start", {"kind": kind, "s": snappedf(ls, 0.001), "pos": _vec(actor.global_position)})
+	_log("trunk_start", {"line": line_id, "s": snappedf(ls, 0.001), "pos": _vec(actor.global_position)})
 
 ## WF-7: the suit rack's tag at the trunk's EVA airlock connector (PROTOTYPE placement, as the work station's).
 func _airlock_marker() -> void:
@@ -913,6 +978,9 @@ func _inspection_use() -> String:
 			say("SUITED UP at the EVA airlock (ship time %s): suit sealed and checked, the drone docked on your back. %s goes outside." % [WfSession.clock_text(), key("exc.use")])
 			return "suit up"
 		"Use · go outside":
+			if WfSession.eva_hold() != "":
+				say(WfSession.eva_hold())
+				return "held inside"
 			WfInspection.set_flag("egress", true)
 			WfSession.switch("exterior")
 			return "go outside"
@@ -1998,7 +2066,9 @@ func _process(dt: float) -> void:
 			rec["mentor"] = mentor.record()
 		if worker != null:
 			rec["worker"] = worker.record()
+		if WfInspection.selected():
 			rec["inspection"] = WfInspection.record()
+		rec["place"] = WfWalkPlace.of(self)
 		WfWebPage.publish("wayfarerWalk", rec)
 	var rc: Dictionary = learning.remote_camera() if learning != null else {}
 	if rc.is_empty() and mentor != null:

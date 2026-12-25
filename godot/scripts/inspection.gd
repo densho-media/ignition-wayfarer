@@ -292,16 +292,16 @@ static func wants_airlock() -> bool:
 	return selected() and state().get("egress", false) and (state().get("reentering", false) or active())
 
 ## The walk opened at the airlock after the exterior: the re-entry counts if it was ready, then the suit comes off.
-static func on_interior(host) -> void:
-	if not selected() or not state().get("egress", false):
-		return
-	if state().get("reentering", false) and mark("reenter"):
+static func on_interior() -> void:
+	if state().get("egress", false) and state().get("reentering", false) and mark("reenter"):
 		set_flag("egress", false)
+
+static func back_inside_line() -> String:
+	if complete():
 		var r := result()
-		host.say("BACK INSIDE at ship time %s, suit off. Inspection logged: %s %s, %s. The work station keeps the record." % [WfSession.clock_text(),
-			r.get("label", ""), r.get("component_id", ""), r.get("finding", "")])
-	elif active():
-		host.say("Inside, still suited: the inspection is open (%s). Outside continues it." % LABELS[next_step()])
+		return "BACK INSIDE at ship time %s, suit off. Logged: %s, %s. The yellow marker leads down to ring A, where the systems engineer works." % [
+			WfSession.clock_text(), r.get("label", ""), r.get("finding", "")]
+	return "Inside, still suited: the inspection is open (%s). Outside continues it." % LABELS[next_step()]
 
 ## The work station's line for a logged inspection.
 static func station_text() -> String:

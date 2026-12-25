@@ -1,6 +1,7 @@
 // On demand (needs Playwright): node tests/verify_trainee_route_browser.cjs <built site or wos.py preview with three.js> [picture folder] [axe.min.js]
 // The trainee's way from the Moon to the start page of the walk, on an emulated phone, read from the captions alone (no 3D is loaded):
-// join, ride, skip, reload, browser Back, hand over to the ship, an inspection under way in the ship session, leave, and a visitor who never joins.
+// join, ride, skip, reload, browser Back, hand over to the ship, an inspection under way in the ship session, the three experiments and back aboard, the ship
+// leaving the Yard, leave, and a visitor who never joins.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const http = require('node:http');
@@ -101,23 +102,68 @@ server.listen(0, '127.0.0.1', async () => {
     await page.goForward(); await page.waitForSelector('#route .route-at');
     console.log('PASS the airlock leads to the crew shift, Back returns to it, and nothing heavy was loaded');
 
-    const inspect = done => page.evaluate(done => sessionStorage.setItem('wayfarerSession', JSON.stringify({ inspection: { steps: Object.fromEntries(done.map(s => [s, 1])) } })), done);
-    await inspect(['select', 'suit', 'exit', 'handoff']);
+    const aboard = session => page.evaluate(session => sessionStorage.setItem('wayfarerSession', JSON.stringify(session)), session);
+    const steps = done => ({ inspection: { steps: Object.fromEntries(done.map(s => [s, 1])) } }), inspect = done => aboard(steps(done));
+    await inspect(['select', 'suit', 'exit', 'handrail', 'handoff']);
     await page.reload(); await page.waitForSelector('#route .route-at');
-    assert.match(await page.locator('#route').textContent(), /4 of 8 steps are done\. Next: observe the component/);
+    assert.match(await page.locator('#route').textContent(), /5 of 9 steps are done\. Next: observe the component/);
     assert.equal((await stored(page)).stops.inspection, 'handoff');
     await look(page, '6_resumed');
+    await aboard({ ...steps(['select', 'suit', 'exit']), perspective: 'exterior' });
+    await page.reload(); await page.waitForSelector('#route .route-at');
+    assert.equal(await page.getByRole('link', { name: 'Go there' }).getAttribute('href'), '../exterior/');
     await page.evaluate(() => sessionStorage.clear());
     await page.reload(); await page.waitForSelector('#route .route-at');
     assert.match(await page.locator('#route').textContent(), /another browser tab/);
-    await inspect(['select', 'suit', 'exit', 'handoff', 'observe', 'return', 'recover', 'reenter']);
+    await inspect(['select', 'suit', 'exit', 'handrail', 'handoff', 'observe', 'return', 'recover', 'reenter']);
     await page.reload(); await page.waitForSelector('#route .route-at');
     assert.deepEqual([(await stored(page)).at, (await stored(page)).outcomes.inspection, await forward()], ['habitats', 'done', '']);
     await page.goto(`${base}exterior/`); await page.waitForSelector('#route .route-at');
     assert.equal(await page.locator('#route a').first().getAttribute('href'), '../interior/');
+    await page.evaluate(() => sessionStorage.clear());
+
+    const places = await page.evaluate(async () => (await import('../play/trainee-state.js')).CHECKPOINTS.find(c => c.id === 'habitats').stops);
+    const toured = stops => ({ perspective: 'interior', walk: { on: 'RING_B' }, habitat: { tour: { done: Object.fromEntries(stops.map(s => [s, 1])) } } });
+    await page.goto(`${base}interior/`); await aboard(toured(places.slice(0, 3)));
+    await page.reload(); await page.waitForSelector('#route .route-at');
+    assert.match(await page.locator('#route').textContent(), /3 of 12 places/);
+    await look(page, '7_habitats');
+    await aboard(toured(places));
+    await page.reload(); await page.waitForSelector('#route .route-at');
+    assert.deepEqual([(await stored(page)).at, await page.locator('.route-try a').count()], ['experiments', 3]);
+    await look(page, '8_experiments');
+    await page.getByRole('link', { name: 'Dust impacts' }).tap();
+    for (const [slug, next] of [['dust', 'Energy budget'], ['fusion', 'Fiji Drive'], ['fiji-drive', null]]) {
+      await page.waitForURL(`**/engineering/${slug}/`); await page.waitForSelector('#trainee-route .route-at'); await page.waitForSelector('.mentor-ask');
+      assert.equal((await stored(page)).stops.experiments, slug);
+      assert.equal(await page.getByRole('link', { name: 'Back aboard' }).getAttribute('href'), '../../interior/');
+      assert.equal(await page.locator('.wos-journey').isVisible(), false);
+      await look(page, `9_${slug}`);
+      if (next) await page.getByRole('link', { name: `Next: ${next}` }).tap();
+    }
+    await press(page, 'Next: fly the ship');
+    await page.waitForURL(`${base}exterior/`); await page.waitForSelector('#route .route-at');
+    assert.deepEqual([(await stored(page)).at, (await stored(page)).outcomes.experiments, await forward()], ['flight', 'done', '#helm']);
+    await look(page, '10_flight');
+    await aboard({ perspective: 'helm', flight_kind: 'voyage', flight: { texts: { phase: 'TOW' } } });
+    await page.reload(); await page.waitForSelector('#route .route-at');
+    assert.equal((await stored(page)).outcomes.flight, 'done');
+    assert.match(await page.locator('#route').textContent(), /end of the route/);
+    await look(page, '11_end');
+    assert.deepEqual(heavy, []);
+    console.log('PASS the habitats lead to three experiments, each knows the way back aboard, and the ship leaving the Yard ends the route');
+
     await press(page, 'Leave the route');
-    await page.reload(); await page.waitForLoadState('networkidle');
+    await page.reload(); await page.waitForSelector('#route .route-at');
+    assert.match(await page.locator('#route').textContent(), /keeps your place: at the helm/);
+    await page.goto(`${base}engineering/burn/`); await page.waitForSelector('#trainee-route .route-at');
+    assert.equal(await page.getByRole('link', { name: 'Back aboard' }).getAttribute('href'), '../../exterior/');
+    await page.evaluate(() => sessionStorage.clear());
+    await page.goto(`${base}exterior/`); await page.waitForLoadState('networkidle');
     assert.equal(await page.locator('#route').isVisible(), false);
+    await page.goto(`${base}engineering/fusion/`); await page.waitForLoadState('networkidle');
+    assert.deepEqual([await page.locator('#trainee-route').isVisible(), await page.locator('.wos-journey').isVisible()], [false, true]);
+    console.log('PASS a visitor without the route is led back to the ship they left, and sees nothing when there is none');
     console.log('PASS an open inspection is taken up again, a finished one moves the route on, and leaving clears the start pages');
     assert.deepEqual(errors, []);
   } finally { await browser.close(); }
@@ -131,12 +177,12 @@ server.listen(0, '127.0.0.1', async () => {
     for (let i = 0; i < 40 && await stop(blind.page) !== 'airlock'; i++) await press(blind.page, 'Next stop');
     assert.equal((await stored(blind.page)).at, 'inspection');
     await blind.page.locator('#vscan a.button').tap(); await blind.page.waitForSelector('#route .route-at');
-    assert.equal(await blind.page.locator('#route li').count(), 8);
+    assert.equal(await blind.page.locator('#route li').count(), 9);
     assert.equal(await blind.page.locator('#start').isDisabled(), true);
-    await look(blind.page, '7_no_webgl');
+    await look(blind.page, '12_no_webgl');
     await press(blind.page, 'Skip this part'); await press(blind.page, 'Skip this part');
-    await blind.page.getByRole('link', { name: 'Go there' }).tap();
-    await blind.page.waitForURL('**/engineering/fusion-ignition/');
+    await blind.page.getByRole('link', { name: 'Dust impacts' }).tap();
+    await blind.page.waitForURL('**/engineering/dust/');
     assert.deepEqual(blind.errors, []);
     console.log('PASS without WebGL the captions carry the whole way, and the route can go past the walk');
   } finally { await blind.browser.close(); server.close(); }
