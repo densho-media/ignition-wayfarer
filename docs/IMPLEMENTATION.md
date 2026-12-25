@@ -556,6 +556,8 @@ no longer has (a newer release) the way to the new version. The ship pack's file
 
 **Start, idle and memory (#339).** The page downloads the start files itself. One that breaks part way, or brings nothing for 30 s, is asked for
 again five times over 30 s and at once when the device is back online; then a message offers Retry, which goes on with the files that are missing.
+A pack is named by its inputs, and two builds of the same inputs can differ by a few bytes, so a copy the browser kept from the release before can
+have another size than the page expects; the page then fetches it once more past the browser's cache by itself.
 The engine is compiled from its own download, because no browser keeps compiled code for the rewrapped answer Godot passes on. Held keys are let
 go when the page is hidden or loses focus. The engine starts with `--audio-driver Dummy`
 (`SOUND_COMES_FROM_THE_PAGE` in the shell), because Godot's sound output keeps a hidden tab awake; the ship's sound comes from the page, which
