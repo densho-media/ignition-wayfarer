@@ -150,10 +150,10 @@ export function createBlade({ renderer, scene, records, labels, panel, holder, v
       ...data.route.flatMap(({ pair, supply, back }) => [{ text: `Loop ${pair} out`, at: at(cutX(), ...supply) }, { text: `Loop ${pair} back`, at: at(cutX(), ...back) }]),
       { text: 'Glowing sheet', at: at(cutX(), data.root_r + 6, 0) }];
     if (now.show === 'heat') {
-      const [aft] = pipeEnds(), [{ supply }, { back }] = data.route, { branch_x } = section();
-      return [...(now.section === 0 ? [] : [{ text: `2 Into ${section().id}`, at: at(branch_x, data.root_r - 6, 0) }]), { text: '1 In from the drive', at: at(aft, ...supply) },
-        { text: now.shut === now.section ? 'Shut off' : '3 Glows into space', at: onSheet(0.6) },
-        { text: '4 Back to the pumps', at: at(data.hot_x[1] - 45, ...back), below: true }];
+      const [aft] = pipeEnds(), [{ supply }] = data.route, { branch_x } = section();
+      return [...(now.section === 0 ? [] : [{ text: `2 Into ${section().id}`, at: at(branch_x, data.root_r - 6, 0) }]), { text: '1 Hot in', at: at(aft, ...supply) },
+        { text: now.shut === now.section ? 'Shut off' : '3 Glows', at: onSheet(0.6) },
+        { text: '4 Back', at: at(now.section < 5 ? data.hot_x[1] - 20 : data.hot_x[0] + 80, data.root_r - 6, 0) }];
     }
     if (now.show === 'service') return ['port', 'cross_feed', 'valves'].map(what => ({ text: SERVICES[what][0],
       at: boxOf(partsOf(what)[0]).getCenter(new THREE.Vector3()) }));
@@ -233,7 +233,7 @@ export function createBlade({ renderer, scene, records, labels, panel, holder, v
   };
   const row = (name, ...children) => { const div = element('div', '', { className: 'chips' }); div.setAttribute('role', 'group'); div.setAttribute('aria-label', name); div.append(element('span', name, { className: 'chip-label' }), ...children); if (name === 'Section') div.classList.add('blade-sections'); return div; };
   const link = (text, href, onclick) => element('a', text, { href, onclick });
-  const evidence = (word, text) => { const li = element('li'); li.append(element('span', word, { className: `st st-${word.toLowerCase()}` }), ` ${text}`); return li; };
+  const evidence = (word, text) => { const li = element('li'); li.append(element('span', word, { className: `st st-${word}` }), ` ${text}`); return li; };
 
   // Back to the page the visitor came from when it is one step back in this tab.
   const cameFrom = document.referrer && new URL(document.referrer).origin === location.origin && !/\/viewer\/$/.test(new URL(document.referrer).pathname) && history.length > 1;

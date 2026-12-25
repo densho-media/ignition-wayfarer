@@ -220,6 +220,7 @@ button:disabled { opacity: 0.4; cursor: default; border-color: var(--line); }
 .blade .chips { display: flex; align-items: center; }
 .blade .chips button { min-width: 36px; }
 .blade .blade-sections .chip-label { display: none; }
+.blade details li { margin: 6px 0; }
 .blade .blade-services { display: grid; gap: 6px; }
 .blade .blade-services p { margin: 2px 0; }
 @media (max-width: 640px) { .blade .chips button { min-height: 44px; } .blade .chips { gap: 4px; } }
