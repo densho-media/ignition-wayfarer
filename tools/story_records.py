@@ -72,7 +72,7 @@ RECORDS = {
     'directional-protection': ('Dust from the wrong side', 'How the ship should protect itself when it flies engine first to brake.'),
     'production-integration': ('Drawing the combined ship', 'How the candidate changes were built into the 3D model behind this site.'),
     'mobile-runtime': ('The walk on a phone', 'Two ways of running the walk through the ship in a mobile browser, compared.'),
-    'flight-state': ('The flight computer behind the simulations', 'One flight from Earth to Mars, calculated without pictures to prove that the site\'s flight model is exact.'),
+    'flight-state': ('The flight computer behind the simulations', 'One flight from Earth to Mars, with an earlier and heavier design of the ship, calculated without pictures to prove that the site\'s flight model is exact.'),
     'connected-experience': ('One path through the site', 'Overview, construction, walk, spacewalk and flight checked as one visit.'),
     'route-lighting': ('Lamps along the walk', 'The way from the habitat ring to the work station, lit by its own lamps.'),
     'apprenticeship-acceptance': ('The trainee route on a phone', 'From the Moon through Luna Yard and the ship to the helm, with a lost network and an impatient thumb.'),

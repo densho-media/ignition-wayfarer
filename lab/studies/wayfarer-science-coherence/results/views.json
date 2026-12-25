@@ -83,6 +83,78 @@
    "value": 11.506
   },
   {
+   "quantity": "Spin gravity at the ring floor",
+   "unit": "g",
+   "owner": 0.5009732932571301,
+   "page": "start",
+   "shown": "0.50",
+   "agrees": true,
+   "value": 0.5
+  },
+  {
+   "quantity": "Spin gravity at the ring floor",
+   "unit": "g",
+   "owner": 0.5009732932571301,
+   "page": "ship-state",
+   "shown": "0.50",
+   "agrees": true,
+   "value": 0.5
+  },
+  {
+   "quantity": "Spin gravity at the ring floor",
+   "unit": "g",
+   "owner": 0.5009732932571301,
+   "page": "walk-inside",
+   "shown": "0.50",
+   "agrees": true,
+   "value": 0.5
+  },
+  {
+   "quantity": "Spin gravity at the ring floor",
+   "unit": "g",
+   "owner": 0.5009732932571301,
+   "page": "engineering",
+   "shown": "0.50",
+   "agrees": true,
+   "value": 0.5
+  },
+  {
+   "quantity": "From the axis to the ring floor",
+   "unit": "m",
+   "owner": 28.0,
+   "page": "start",
+   "shown": "28",
+   "agrees": true,
+   "value": 28.0
+  },
+  {
+   "quantity": "From the axis to the ring floor",
+   "unit": "m",
+   "owner": 28.0,
+   "page": "start",
+   "shown": "28",
+   "agrees": true,
+   "value": 28.0
+  },
+  {
+   "quantity": "From the axis to the ring floor",
+   "unit": "m",
+   "owner": 28.0,
+   "page": "ship-state",
+   "shown": "28",
+   "agrees": true,
+   "value": 28.0
+  },
+  {
+   "quantity": "From the axis to the ring floor",
+   "unit": "m",
+   "owner": 28.0,
+   "page": "walk-inside",
+   "shown": "28",
+   "agrees": true,
+   "value": 28.0
+  },
+  {
    "quantity": "Departure mass of today's ship",
    "unit": "t",
    "owner": 16355.92777921767,

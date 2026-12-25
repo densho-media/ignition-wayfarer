@@ -43,10 +43,11 @@ def main():
     radii = {b: fs.RADII[b] for b in ('SUN', 'EARTH', 'MARS', 'JUPITER')}
     out = dict(
         schema='WF_FLIGHT', version=1, issue='#93 (runtime), from #88 (lab/studies/flight-state)',
-        status='CANDIDATE: a demonstration flight on released ship numbers; no IGNITION epoch, route or destination is released',
+        status='HISTORICAL: the #88 demonstration flight with the ship of that study, kept as the reference of check `flight`; today\'s ship flies wf_voyage_v1.json. '
+               'CANDIDATE plan: no IGNITION epoch, route or destination is released',
         source=dict(study='lab/studies/flight-state', state_hash=res['summary']['state_hash'], fiji_inputs_hash=res['ship']['fiji_inputs_hash'],
                     exporter='lab/studies/flight-state/runtime_scenario.py'),
-        classes=dict(ship='SOURCE (data/architecture/fiji_crown.json selected configuration; thrust: #22 verified rating)',
+        classes=dict(ship='SOURCE of #88, not today\'s ship (data/architecture/fiji_crown.json selected configuration at source.fiji_inputs_hash; thrust: #22 verified rating)',
                      ephemeris='REFERENCE (JPL approximate elements, Standish Table 1, osculating at the epoch; GM JPL)',
                      plan='CANDIDATE (#88 solution: epoch, orbits, timing, burn directions and durations)',
                      checkpoints='MODEL (#88 headless flight, heliocentric ecliptic J2000)',

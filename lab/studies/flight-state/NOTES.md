@@ -11,6 +11,10 @@
 
 # Headless flight from Earth to Mars (#88, WF-4)
 
+**Which ship.** This flight belongs to the ship of its model base: 18,811 t at departure, `fiji_crown.json` FICTIONAL_PRODUCTION, inputs 3940e6e3.
+Its results are historical and stay as they are. Today's ship (WSI-1.1 ledger, 16,356 t) flies to Mars at the helm from
+`data/simulations/wf_voyage_v1.json` (#202); do not compare the two flights as if they were one ship (#248).
+
 Result: [REPORT.md](REPORT.md). Data: `results/flight.json` (inputs and their classes, the solved plan, phase table, hourly state rows
 in the heliocentric frame, every check with its value and limit, the distant-coordinate table). Code: `flight_state.py` (standard
 library only, about 10 s), lab tests in `tests/` (outside CI). Lab code: the build, CI and the site never read it.

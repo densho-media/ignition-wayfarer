@@ -2364,8 +2364,8 @@ utility row.
 - **Flight state (WF-9, #93).** The session holds the ship's flight (`godot/scripts/flight/flight_model.gd`), the #88 flight state ported to
   the runtime. It advances every tick in every perspective: at the helm's time warp while someone is at the helm, at 1x otherwise; the crew
   clock stays 1x. A spacewalk is held while the engine thrusts. The distance test places the ship at Jupiter, 40 AU, 324 AU and 4.24 ly in
-  sector coordinates with a marker 120 m ahead. The #88 Mars scenario (`data/simulations/wf_flight_v1.json`, with the study's earlier ship
-  mass) is no longer offered to visitors and stays as the reference of check `flight`. CANDIDATE flight; helm controls and guidance PROTOTYPE.
+  sector coordinates with a marker 120 m ahead. The #88 Mars scenario (`data/simulations/wf_flight_v1.json`, with the study's earlier 18,811 t
+  ship, `fiji_crown.json` inputs 3940e6e3) is no longer offered to visitors and stays as the reference of check `flight`. CANDIDATE flight; helm controls and guidance PROTOTYPE.
 - **Check** (`-- --check-excursion`, WF_GODOT_EXCURSION, in `runtime-export`): both excursions driven through the player's own actions:
   the shut outer hatch and spine-port gate stop the body, the inner hatch refuses while the outer is open, a shut corridor door blocks a
   body walking into it, both circuits are walked completely (72 of 72 bins, out of the landing well onto the passage and back), the

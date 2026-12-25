@@ -47,7 +47,7 @@ for (const l of L.LESSONS) {
   test(`${l.id}: every number it calculates with is listed for the visitor`, () => {
     const read = new Set();
     const watched = new Proxy(facts, { get: (target, key) => { read.add(key); return target[key]; } });
-    L.attempt(l, l.control.start, watched); l.answer(watched); l.learned(watched); L.goalText(l, watched);
+    L.attempt(l, l.control.start, watched); l.answer(watched); l.learned(watched); L.goalText(l, watched); l.claims.forEach(c => L.claimText(c, watched));
     assert.deepEqual([...read].filter(key => !l.facts.includes(key)), []);
   });
 }

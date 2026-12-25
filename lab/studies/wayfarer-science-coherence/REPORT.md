@@ -3,14 +3,21 @@
 ## Result
 
 The physics on the pages is sound. The arithmetic for speed, energy, rocket flight, spin gravity and fusion energy matches closed forms and
-published values. The study found 17 corrections (#190). Fourteen are applied to the pages and the studies behind them (#198), and every
-page now shows the same value, unit and status for the same quantity: see "Same value on every page". Four entries are open.
+published values. The study found 17 corrections (#190). Fifteen are settled in the pages and the studies behind them (#198, #248), and every page now shows the same value, unit and status for the same quantity: see "Same value on every page". Two entries are open.
 
-- **One wrong number** on the walk page: 0.49 g at the feet instead of 0.50 g.
-- **Two ships in the flight to Mars.** Its scenario still flies an earlier 18,811 t ship. Today's ship leaves at 16,356 t.
-- **Two model limits.** The shield rule behind the dust counts is stricter than NASA's tests at 7 km/s: it stops 39 times less mass, so
+- **Two model limits are open.** The shield rule behind the dust counts is stricter than NASA's tests at 7 km/s: it stops 39 times less mass, so
   the counts are probably too high, but nothing tests them at cruise speed. The engine ledger holds its D-D rate above 100 keV and so gives
   2.9 % of the energy to neutrons, where the cross sections give 5.5 %. The pages say both; correcting either is a study of its own.
+
+## Settled in #248
+
+- **Gravity in the ring.** Every page and the game now work out ω²r/g₀ from the ship's ring rate and floor radius: 0.501 g at the floor, 28 m from
+  the axis, shown as 0.50 g. A weight read on the visitor's body is a different place and says so: their middle is about 27.2 m out and carries
+  0.49 g. Both are right.
+- **Two ships in the flight to Mars.** The flight study (#88, `data/simulations/wf_flight_v1.json`) flew the Fiji drive ledger `FICTIONAL_PRODUCTION`, inputs `3940e6e3`:
+  18,811 t at departure, 9 days, 81 km/s at most. The visitor's flight at the helm (#202, `wf_voyage_v1.json`) flies today's ship, the WSI-1.1 ledger: 16,356 t,
+  about 5 days, 281 km/s at most. The study's numbers are unchanged and labelled historical; two lessons use them and name both ships. FLT-1 to
+  FLT-3 check the study against its own ship, FLT-4 and FLT-5 the helm against today's.
 
 ## What to say where
 
@@ -30,8 +37,6 @@ page now shows the same value, unit and status for the same quantity: see "Same 
 <!-- register -->
 | Id | Kind | Shown now | Finding | Fix | Where | Next |
 | --- | --- | --- | --- | --- | --- | --- |
-| SC-04 | WRONG NUMBER | about 0.49 g at the feet (Walk inside) | The feet stand at 28 m and carry 0.50 g. 0.49 g is the value at the body's centre, as docs/LOCOMOTION.md says. | Write 0.50 g at the feet, 0.47 g at the head. This also shows that spin gravity falls with radius. | `web/interior/index.html` | owner of the walk page |
-| SC-07 | TWO SHIPS | The flight to Mars flies 18,811 t at 23.62 Mm/s and starts at 0.118 g | The published ship starts at 0.136 g, 15 % more. The flight is right for its own ship: its speed change, frames and Sun gravity check out. | Either write the scenario again from today's ship through lab/studies/flight-state, or label it as the Fiji design wherever it is flown. Do not edit the numbers by hand. | `data/simulations/wf_flight_v1.json` | owner of the flight scenario |
 | SC-17 | MODEL LIMIT | The shield rule behind every dust count (Dust impacts, Dust protection, The 0.016 c leg) | Checked against a double wall NASA has tested at 7 km/s, the rule stops 39 times less mass (0.0098 g against 0.38 g, or 3.4 times in width). Even its most generous case stops 4 times less. If NASA's fit is stretched to the ship's 2 m spacing the gap is 23 times. A more tolerant rule would lower the dust counts; by how much was not calculated. Nothing tests either rule at cruise speed. | The pages now say beside the counts that the rule is stricter than the test. Do not tune it to one test. A better rule is a study of its own. | `lab/studies/dust-impacts/imports/vertex_2_6_874dca7/protect.py` | a separate study for the rule |
 | SC-18 | MODEL LIMIT | 2.9 % of the target burn's energy in neutrons (Fusion drive) | The target burn runs up to about 150 keV, but its D-D rate is held at the 100 keV end of the published fit. With rates from the cross sections the neutron share is 5.5 %, the X-ray share 84 % instead of 85 % and the yield 7 % lower. The page now gives both neutron shares. The heat, nozzle and pulse results downstream still rest on the lower one; the conclusion (far too much heat) only gets firmer. | Run the drive ledger and the engine studies that read it again with vertex_source.sv(..., 'corrected'). That recalibrates the target, so it is a study of its own. | `lab/studies/fusion-ignition/ledger.py` | a separate study for the engine ledger |
 <!-- end register -->
@@ -46,6 +51,8 @@ shown. It also checks that a row shared by several "How sure is this?" tables ha
 | --- | --- | --- | --- |
 | Target speed | 4797 | km/s | dust 4,797, protection 4,797, protection 0.016, fusion-ignition 0.016 |
 | Energy of 1 kg of dust at the target speed | 11.5 | TJ | protection 11.5, protection 2,750, protection 11.5, dust 11.5, dust 2.75 |
+| Spin gravity at the ring floor | 0.501 | g | start 0.50, ship-state 0.50, walk-inside 0.50, engineering 0.50 |
+| From the axis to the ring floor | 28 | m | start 28, start 28, ship-state 28, walk-inside 28 |
 | Departure mass of today's ship | 16,356 | t | fiji-drive 16,356, mission 16,356, fusion-ignition 16,356 |
 | Exhaust speed of today's ship | 19,201 | km/s | fiji-drive 19.20, fiji-drive 19,201, fusion-ignition 19,201 |
 | Thrust of today's ship | 21.77 | MN | fiji-drive 21.8, fusion-ignition 21.8, first-ignition 21.8, human-g 21.8 |
@@ -106,9 +113,11 @@ SPD-5 both columns belong to this study: a closed form and a numerical check of 
 | PRP-4 | Jet power at today's thrust | 209 | 209 | TW | none | exact; P = F v / 2 | THEORY | mechanics |
 | PRP-5 | Acceleration of today's ship at departure | 0.1357 | 0.1357 | g | none | exact; 0.17 g at the end of the burn | THEORY | mechanics |
 | PRP-6 | Pressure of a 132 T field | 6.933 | 6.901 | GPa | -0.45 % | exact; the drive study rounds the field to 131.7 T | THEORY | si |
-| FLT-1 | Exhaust speed of the flight, against today's ship | 19.2 | 23.62 | Mm/s | +23 % (does not agree) | both are assumed design values; the difference is two ships | CANON | mechanics |
-| FLT-2 | Acceleration of the flight at ignition, against today's ship | 0.1357 | 0.118 | g | -13 % (does not agree) | both exact for their masses; the difference is two ships | CANON | mechanics |
+| FLT-1 | Exhaust speed of the earlier Mars flight study, against the ledger of its own ship | 23.62 | 23.62 | Mm/s | none | an assumed design value of an earlier ship, not of today's | CANON | mechanics |
+| FLT-2 | Acceleration of that flight at ignition, against the ledger of its own 18,811 t ship | 0.118 | 0.118 | g | none | exact for that ship; today's starts at 0.136 g | CANON | mechanics |
 | FLT-3 | Speed change bought by the Earth to Mars flight's propellant | 162.6 | 162.6 | km/s | none | integration error of the flight below 1e-6 | THEORY | mechanics |
+| FLT-4 | Departure mass of the ship at the helm, against today's ship | 16,356 | 16,356 | t | none | one ledger (WSI-1.1) | CANON | mechanics |
+| FLT-5 | Acceleration at the helm at departure, against today's ship | 0.1357 | 0.1357 | g | none | exact for the assumed thrust | CANON | mechanics |
 <!-- end cases -->
 
 ## Sources
