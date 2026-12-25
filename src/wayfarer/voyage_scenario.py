@@ -44,7 +44,7 @@ def destinations(radius_m):
     return [
         destination('MERCURY', 'Mercury', 'Inner planets', 'MERCURY', 12000*KM, 'five radii out: lower, its pull is too strong for this drive to arrive gently'),
         destination('VENUS', 'Venus', 'Inner planets', 'VENUS', 45000*KM, 'seven radii out: lower, its pull is too strong for this drive to arrive gently'),
-        destination('MARS', 'Mars', 'Inner planets', 'MARS', 20000*KM, 'the arrival orbit of the training flight, inside Deimos'),
+        destination('MARS', 'Mars', 'Inner planets', 'MARS', 20000*KM, 'a high orbit inside that of its moon Deimos'),
         destination('CERES', 'Ceres', 'Asteroid belt', 'CERES', 3000*KM, 'six radii out'),
         destination('JUPITER', 'Jupiter', 'Giant planets', 'JUPITER', radii('JUPITER', 30), 'outside Callisto and the strong radiation belts'),
         destination('SATURN', 'Saturn', 'Giant planets', 'SATURN', radii('SATURN', 12), 'between Rhea and Titan, clear of the rings'),
