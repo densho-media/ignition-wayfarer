@@ -25,6 +25,7 @@ var _go := Button.new()
 var _look := Button.new()
 var _scroll := ScrollContainer.new()
 var _next := 0
+var _laid_out_for := Vector2.ZERO
 
 func setup(model: WfVoyage) -> WfVoyageDesk:
 	voyage = model
@@ -108,6 +109,9 @@ func open() -> void:
 	(_rows[chosen]["button"] as Button).grab_focus()
 	await get_tree().process_frame
 	layout()
+	_show_chosen()
+
+func _show_chosen() -> void:
 	_scroll.ensure_control_visible(_rows[chosen]["button"])
 
 func close() -> void:
@@ -168,3 +172,6 @@ func layout() -> void:
 	_scroll.custom_minimum_size.y = clampf(picture.y - top - EDGE_PX - other - 24.0, 2.0 * ROW_PX, rows)
 	size = Vector2(wide, get_combined_minimum_size().y)
 	position = Vector2((picture.x - wide) / 2.0, maxf(top, (picture.y - size.y) / 2.0))
+	if visible and picture != _laid_out_for:
+		_laid_out_for = picture
+		get_tree().process_frame.connect(_show_chosen, CONNECT_ONE_SHOT | CONNECT_DEFERRED)

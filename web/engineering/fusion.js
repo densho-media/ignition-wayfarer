@@ -151,7 +151,7 @@ function wire() {
     if (playing) loop(); else draw(0);
   });
   new ResizeObserver(() => { size(); if (!playing) draw(0); }).observe(stage);
-  new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible && playing) loop(); }).observe(stage);
+  new IntersectionObserver(entries => { visible = entries.at(-1).isIntersecting; if (visible && playing) loop(); }).observe(stage);
   document.addEventListener('visibilitychange', () => { if (!document.hidden && playing) loop(); });
 }
 

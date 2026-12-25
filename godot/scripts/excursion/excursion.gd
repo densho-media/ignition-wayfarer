@@ -898,7 +898,7 @@ func _start_where_left() -> void:
 		_trunk_at("BOARD", float(place["s"]))
 
 func _keep_in_session() -> void:
-	if actor == null or _training():
+	if actor == null or not actor.is_inside_tree() or _training():
 		return
 	WfSession.walk = WfWalkPlace.of(self)
 	if tour != null:
@@ -2665,6 +2665,8 @@ func _hud() -> void:
 	_label(hud_check, 15, Vector2(18, 150))
 	_label(hud_prompt, 17, Vector2(18, 640))
 	_label(hud_status, 13, Vector2(18, 720))
+	for box in [hud_goal, hud_prompt]:
+		box.visible = false
 	hud_status.autowrap_mode = TextServer.AUTOWRAP_OFF
 	hud_status.modulate = Color(1, 1, 1, 0.75)
 	ring_map = WfExcursionMap.new()
@@ -3070,7 +3072,7 @@ func _place_desktop_hud() -> void:
 
 ## Where the tour's marker may not stand: the HUD's boxes and the ring map.
 func pointer_obstacles() -> Array:
-	return [hud_goal, hud_prompt, hud_check, hud_status, ring_map, _page()].filter(func(c): return c != null and c.visible) \
+	return [hud_goal, hud_prompt, hud_check, hud_status, ring_map, _page(), set_view.open_button if set_view != null else null].filter(func(c): return c != null and c.is_visible_in_tree()) \
 		.map(func(c): return (c as Control).get_global_rect())
 
 func _step_list() -> Array:

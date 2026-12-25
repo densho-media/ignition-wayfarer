@@ -57,6 +57,10 @@ var rstick_rest := Vector2.ZERO
 var turn_ids: Array = []       # the hold ids the turn stick drives now (released when the scene changes them)
 var right_look := false        # the right thumb looks instead of turning (chosen under More)
 var turned := false
+const ARRIVAL_FRAMES := 3
+const ARRIVAL_DEAF_S := 0.5
+var arrival_frames := 0
+var arrival_deaf_s := 0.0
 var probe := false             # -- --touch-probe: publish the touch state to the page (window.wayfarerTouch) for the browser check
 var probe_t := 0.0
 var log: Array = []            # [kind, detail] for the checks
@@ -155,6 +159,23 @@ func _on_resize() -> void:
 			I.quality.restart()
 	_read_safe()
 	signature = ""
+
+func forget_scene() -> void:
+	state = {}
+
+## A tap meant for the view the visitor just left must not press the button that now lies under the finger.
+func arrive() -> void:
+	arrival_frames = ARRIVAL_FRAMES
+	arrival_deaf_s = ARRIVAL_DEAF_S
+
+func arriving() -> bool:
+	return arrival_deaf_s > 0.0
+
+func _settle(dt: float) -> void:
+	if arrival_frames > 0:
+		arrival_frames -= 1
+	else:
+		arrival_deaf_s = maxf(0.0, arrival_deaf_s - dt)
 
 func is_modal() -> bool:
 	return mode != ""
@@ -394,7 +415,7 @@ func _size() -> Vector2:
 	return get_viewport().get_visible_rect().size
 
 func _button_at(p: Vector2) -> Dictionary:
-	if not shown:
+	if not shown or arriving():
 		return {}
 	for b in buttons:
 		if (b.node as Control).is_visible_in_tree() and _rect(b).has_point(p):
@@ -503,6 +524,7 @@ func _press_look(b: Dictionary, down: bool) -> void:
 # ---- layout ------------------------------------------------------------------------------------------------------------------------
 
 func _process(dt: float) -> void:
+	_settle(dt)
 	var p = I.touch_provider
 	state = p.call() if p is Callable and p.is_valid() else {}
 	if state.is_empty() and stick_touch >= 0:
@@ -674,8 +696,22 @@ func _draw_pad() -> void:
 				Color(1, 1, 1, 0.55))
 		return
 	if I.look_wanted() and bool(state.get("look", true)) and not looked:
-		pad.draw_string(ThemeDB.fallback_font, Vector2(vs.x * 0.62, vs.y * 0.55), "drag to look",
-			HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(1, 1, 1, 0.45))
+		_draw_look_hint(vs)
+
+const LOOK_HINT := "drag to look"
+const LOOK_HINT_FONT_PX := 14
+
+## Above the action buttons, where the right thumb rests; a cleared view has none and stays clear.
+func _draw_look_hint(vs: Vector2) -> void:
+	var over_buttons := vs.y
+	for b in buttons:
+		if b.role != "util":
+			over_buttons = minf(over_buttons, _rect(b).position.y)
+	if over_buttons == vs.y:
+		return
+	var width := ThemeDB.fallback_font.get_string_size(LOOK_HINT, HORIZONTAL_ALIGNMENT_LEFT, -1, LOOK_HINT_FONT_PX).x
+	pad.draw_string(ThemeDB.fallback_font, Vector2(vs.x - safe[2] - EDGE - width, over_buttons - GAP), LOOK_HINT,
+		HORIZONTAL_ALIGNMENT_LEFT, -1, LOOK_HINT_FONT_PX, Color(1, 1, 1, 0.6))
 
 # ---- modal panels: touch welcome and help ------------------------------------------------------------------------------------------
 
@@ -766,6 +802,14 @@ func finish_welcome(pref: String) -> void:
 	I.save_profile()
 	close_panel()
 
+func _welcome_words() -> String:
+	if I.context == "helm":
+		return "Drag: look around the ship.\nGo to: choose a destination. The ship flies there by itself.\nWarp +: speeds up time.\nMore: everything else."
+	if I.experience == "exterior":
+		return ("Left thumb: fly forward, back and sideways. On magnetic boots it walks.\nRight thumb: turn.\n"
+			+ "Fly there: takes you to the next stop by itself.\nMore: everything else.")
+	return "Left thumb: walk or climb.\nRight thumb: look around.\nButtons appear when you can use them."
+
 func _show_panel() -> void:
 	for c in panel_buttons.get_children():
 		c.queue_free()
@@ -774,10 +818,7 @@ func _show_panel() -> void:
 	match mode:
 		"welcome":
 			panel_title.text = "TOUCH CONTROLS"
-			var thumbs := ("Left thumb: fly forward, back and sideways. On magnetic boots it walks.\nRight thumb: turn.\n"
-				+ "Fly there: takes you to the next stop by itself.\nMore: everything else.") if I.experience == "exterior" \
-				else "Left thumb: walk or climb.\nRight thumb: look around.\nButtons appear when you can use them."
-			panel_body.text = thumbs + "\n?: this help and your settings." + ("\n\nHold the phone sideways for the widest view." if narrow() else "")
+			panel_body.text = _welcome_words() + "\n?: this help and your settings." + ("\n\nHold the phone sideways for the widest view." if narrow() else "")
 			_panel_button("Start", finish_welcome.bind("SUGGESTED"), true)
 		"help":
 			panel_title.text = "CONTROLS"
@@ -863,7 +904,7 @@ func snapshot() -> Dictionary:
 		"look": I.look_wanted(), "stick": [snappedf(stick.x, 0.01), snappedf(stick.y, 0.01)], "claims": claims.size(),
 		"turn": [snappedf(rstick.x, 0.01), snappedf(rstick.y, 0.01)], "right_look": right_look,
 		"virtual": I.virtual, "fps": Engine.get_frames_per_second(), "triggered": I.triggered.slice(-12),
-		"buttons": buttons.map(func(b): var r := _rect(b); return [b.id, b.label, [r.position.x, r.position.y, r.size.x, r.size.y]]),
+		"buttons": [] if arriving() else buttons.map(func(b): var r := _rect(b); return [b.id, b.label, [r.position.x, r.position.y, r.size.x, r.size.y]]),
 		"preference": I.preference, "intro_done": I.touch_intro_done, "paused": get_tree().paused,
 		"panel": panel_buttons.get_children().filter(func(b): return b is Button and not b.is_queued_for_deletion() and b.is_visible_in_tree()).map(
 			func(b): var r: Rect2 = b.get_global_rect(); return [b.text, [r.position.x, r.position.y, r.size.x, r.size.y]]),

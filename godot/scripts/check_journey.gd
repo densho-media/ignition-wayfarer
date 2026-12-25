@@ -47,7 +47,18 @@ func _stand_in_ring(walk, k: int, share_of_the_lap: float):
 		notes[place["on"]] = {"off_m": snappedf(off_m, 0.01)}
 		_expect(walk.move == "WALK" and walk.walk_zone == place["on"] and off_m < SAME_PLACE_M, "the visitor stands again where they left %s (%s, %.2f m off)" % [place["on"], walk.walk_zone, off_m])
 		_expect(walk.actor.standing, "the feet are on the deck of %s" % place["on"])
+		_keeps_the_place_while_it_leaves(walk)
 	return walk
+
+## The ship session can write its record in the frame in which a scene has left the tree and the next one has not come yet.
+func _keeps_the_place_while_it_leaves(walk) -> void:
+	WfSession.publish()
+	var kept := WfSession.walk.duplicate(true)
+	get_tree().root.remove_child(walk)
+	WfSession.publish()
+	_expect(WfSession.walk == kept, "a scene that has left writes no place (%s, %s)" % [kept, WfSession.walk])
+	get_tree().root.add_child(walk)
+	get_tree().current_scene = walk
 
 func _stand_on_line(walk, place: Dictionary):
 	if walk == null:

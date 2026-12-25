@@ -420,7 +420,11 @@ var virtual := {}                    # hold action id -> 0..1 from the touch sti
 var look_acc := Vector2.ZERO         # touch look not yet taken, radians (x yaw, y pitch; the sign of a mouse drag)
 var look_frame := -100               # the process frame a scene last took the look (a look owner exists while it keeps taking it)
 var triggered: Array = []            # action ids sent by trigger() (headless checks)
-var touch_provider := Callable()     # the scene's touch controls now: {} or {move, actions, utility, look} (wf_touch.gd)
+var touch_provider := Callable():    # the scene's touch controls now: {} or {move, actions, utility, look} (wf_touch.gd)
+	set(provider):
+		touch_provider = provider
+		if touch != null:
+			touch.forget_scene()
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS

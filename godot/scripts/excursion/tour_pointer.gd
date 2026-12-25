@@ -10,6 +10,7 @@ const COLOR := Color(1.0, 0.78, 0.25)
 
 var host                                  # the scene with a `tour` (WfExcursion, WfEvaOps)
 var camera: Camera3D
+var text_box := Rect2()                   # where the last words stand
 var desktop_top_clear_px := EDGE_PX
 
 func _ready() -> void:
@@ -45,13 +46,13 @@ func _draw() -> void:
 	var text := "%s · %d m%s" % [w["label"], int(round(float(w.get("distance_m", dist)))), w.get("note", "")]
 	var font := ThemeDB.fallback_font
 	var fs := 15 if WfInput.compact() else 17
-	var obstacles: Array = host.pointer_obstacles() if host.has_method("pointer_obstacles") else []
+	var obstacles := _obstacles()
 	var half_text := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x * 0.5
 	if not behind and inner.has_point(sp) and not _covered(sp, half_text, obstacles):
 		var d := 11.0
 		var pts := PackedVector2Array([sp + Vector2(0, -d), sp + Vector2(d, 0), sp + Vector2(0, d), sp + Vector2(-d, 0)])
 		draw_polyline(pts + PackedVector2Array([pts[0]]), COLOR, 3.0, true)
-		_text(font, sp + Vector2(0, d + 18), text, fs)
+		_text(font, sp + Vector2(0, d + 18), text, fs, COLOR, obstacles)
 		return
 	var ctr := inner.get_center()
 	var dir := sp - ctr
@@ -67,7 +68,7 @@ func _draw() -> void:
 	var side := Vector2(-dir.y, dir.x)
 	draw_colored_polygon(PackedVector2Array([at + dir * 14.0, at - dir * 8.0 + side * 11.0, at - dir * 8.0 - side * 11.0]), COLOR)
 	var at_the_side := at.x < inner.position.x + 1.0 or at.x > inner.end.x - 1.0
-	_text(font, at + Vector2(0, -26.0) if at_the_side else at - dir * 30.0, text, fs)
+	_text(font, at + Vector2(0, -26.0) if at_the_side else at - dir * 30.0, text, fs, COLOR, obstacles)
 
 const MARK_ABOVE_PX := 34.0
 const MARK_BELOW_PX := 44.0
@@ -113,9 +114,36 @@ func _marker_area(vp: Vector2) -> Rect2:
 		return Rect2(free.position + Vector2(EDGE_PX * 0.5, 20.0), free.size - Vector2(EDGE_PX, 56.0))
 	return Rect2(Vector2(EDGE_PX, desktop_top_clear_px), Vector2(vp.x - 2.0 * EDGE_PX, vp.y - EDGE_PX - desktop_top_clear_px))
 
-func _text(font: Font, centre: Vector2, text: String, fs: int, color := COLOR) -> void:
+func _obstacles() -> Array:
+	if host.has_method("pointer_obstacles"):
+		return host.pointer_obstacles()
+	return WfInput.touch.occupied() if WfInput.compact() else []
+
+const TEXT_MARGIN_PX := Vector2(5.0, 3.0)
+
+## The nearest place beside or under the panels for words that would lie over one.
+func _clear_of(box: Rect2, obstacles: Array) -> Vector2:
+	var screen := Rect2(Vector2.ZERO, get_viewport_rect().size)
+	var best := box.position
+	var nearest := INF
+	var hit := obstacles.filter(func(r): return box.intersects(r))
+	for r: Rect2 in hit:
+		for place: Vector2 in [Vector2(r.end.x + PANEL_GAP_PX, box.position.y), Vector2(box.position.x, r.end.y + PANEL_GAP_PX),
+				Vector2(r.position.x - box.size.x - PANEL_GAP_PX, box.position.y)]:
+			var moved := Rect2(place, box.size)
+			var away := place.distance_to(box.position)
+			if away < nearest and screen.encloses(moved) and not obstacles.any(func(o): return moved.intersects(o)):
+				nearest = away
+				best = place
+	return best
+
+func _text(font: Font, centre: Vector2, text: String, fs: int, color := COLOR, obstacles := []) -> void:
 	var size := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs)
 	var at := centre - Vector2(size.x * 0.5, -size.y * 0.25)
 	at.x = clampf(at.x, 6.0, get_viewport_rect().size.x - size.x - 6.0)
-	draw_rect(Rect2(at - Vector2(5, size.y * 0.85), size + Vector2(10, 6)), Color(0, 0, 0, 0.55))
+	var to_box := Vector2(TEXT_MARGIN_PX.x, size.y * 0.85)
+	text_box = Rect2(at - to_box, size + 2.0 * TEXT_MARGIN_PX)
+	text_box.position = _clear_of(text_box, obstacles)
+	at = text_box.position + to_box
+	draw_rect(text_box, Color(0, 0, 0, 0.55))
 	draw_string(font, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, color)

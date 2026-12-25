@@ -559,6 +559,10 @@ perspective): `walk` (`WfWalkPlace`), `habitat` (tour and engineer), `spacewalk`
 reads that record and never writes progress into it: `web/play/trainee-route.js` moves the visitor's own route (`wayfarer-trainee`) on from it, puts the
 button forward that goes on where they left, and shows the way back aboard on a simulation (`wos.trainee_strip`). Check:
 `scenes/excursion.tscn -- --check-journey --tour` (`check_journey.gd`), and `tests/verify_trainee_route_browser.cjs` for the pages.
+After a change of perspective the touch buttons answer once the new scene has drawn a few frames and half a second has passed
+(`wf_touch.gd arrive()`), so a second tap cannot press what then lies under the finger. A lost WebGL context shows the shell's own
+message with a way back to the kept place. The whole route on an emulated phone, with pictures, and the faults a visitor can meet:
+`lab/studies/apprenticeship-acceptance` (#205).
 
 **Flight and helm (WF-9, #93).** `WfSession.flight` (`scripts/flight/flight_model.gd`, `WfFlightModel`) is the ship's flight: it reads
 `generated/wf_flight_v1.json` (copied from `data/simulations/` by `runtime-export` and the web package; written by

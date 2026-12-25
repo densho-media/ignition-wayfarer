@@ -175,6 +175,7 @@ func enter(name: String, ship: Node, locator: Callable) -> void:
 			"ms": roundi((Time.get_ticks_usec() - _switch_t0) / 1000.0)})
 		switches = switches.slice(-20)
 		_switch_t0 = -1
+		WfInput.touch.arrive()
 	_locate()
 	if name == "helm":                      # WF-9: the helm is a station, not a part the visitor stands beside
 		place = {"node": "", "id": "the helm", "zone": "FLIGHT", "assembly": "helm", "distance_m": 0.0, "perspective": name,
