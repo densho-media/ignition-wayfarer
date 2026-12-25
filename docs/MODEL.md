@@ -35,8 +35,9 @@ Two experiences consume the generated package; neither computes spacecraft geome
   styles (`representation.py holo-style`, `shots/m5_subsystems.toml`). A picked part shows its source name, geometry status, source
   status and source reference; a PROTOTYPE geometry label is never promoted by a sourced reference. Its buttons form two groups, Views
   and Look inside. A tool (drive, engine parts, fuel flow) moves the camera to its part and keeps it in the area no panel covers; closing
-  the tool returns the view. **Cut-away** opens both habitat rings at their mid-plane and turns everything ahead of them faint
-  (`cutaway.js`); **Size comparison** sets the ship beside a 71 m airliner and a 1.75 m person at the same scale, both illustrative
+  the tool returns the view. **Cut-away** opens habitat ring A from the stern at its mid-plane and turns everything aft of it faint;
+  its three rooms are the furnished files of the Sets page (`tools/room_files.py`), each with a person, an arrow for "down" and, close by, a
+  link that starts the walk in that room (`cutaway.js`); **Size comparison** sets the ship beside a 71 m airliner and a 1.75 m person at the same scale, both illustrative
   (`scale.js`). Both change only what is drawn. The public name of the drive is Fiji Drive; "Vertex" stays with the engine history.
 - **Explore Interior** (`godot/scenes/excursion.tscn`, "Station-to-ring excursion" below): the Godot project's main scene, on the
   DOCKED package and the rig. Start puts the newcomer on ring A's deck in spin gravity (walk, run, jump, LOCO-001; working doors, the ladder and the
