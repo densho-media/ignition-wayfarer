@@ -185,10 +185,12 @@ def resource_uids(project, resources):
 
 
 def pack_input_key(project, resources, tools):
-    """SHA-256 over what decides a resource pack: each resource's source bytes and import settings, and the pinned Godot. A pack is
+    """SHA-256 over what decides a resource pack: each resource's source bytes and import settings, the pinned Godot and the way
+    `godot_pck` packs (a browser that kept the same name packed another way would hold a file of the wrong size). A pack is
     named by this key, not by its bytes, because Godot's import writes random node IDs into imported scenes: the same inputs give
     interchangeable packs whose bytes differ, and a returning visitor keeps the cached one."""
     h = hashlib.sha256(tools['version'].encode())
+    h.update(godot_pck.PACKING.encode())
     for r in sorted(resources):
         rel = r[len('res://'):]
         h.update(f'{rel}\0{sha(project / rel)}\0{hashlib.sha256((project / (rel + ".import")).read_bytes()).hexdigest()}\n'.encode())
