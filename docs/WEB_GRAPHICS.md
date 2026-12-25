@@ -56,7 +56,7 @@ Explore · First look (`web/explore/explore.js`, #133 from the #128 study): the 
 pinned gltf-transform 4.2.1 `meshopt` (reorder, quantize, `EXT_meshopt_compression`; `tools/meshopt/`, installed by `npm ci` from its
 lockfile) into a file with the same nodes, meshes, materials and triangles (the build compares them), decoded by three.js's 6 kB meshopt
 module (no wasm fetch). Same lights, tone mapping, field of view, framing and `#cam=` bookmarks as the viewer; drive effect nodes hidden as
-with the drive off; panning off; arrow keys, + and − and Home as well as touch and mouse; render on
+with the drive off; the shared 3D controls of every page (`web/viewer/view-controls.js`, docs/WOS.md); render on
 demand (1.5 s after a change, nothing while still); the viewer's thumbnail underneath until the first frame and as the no-WebGL fallback.
 After load the opaque meshes are merged in the browser per tappable part, material and 40 m ship-axis cell (`web/explore/batch.js`, #146,
 #161): 606 draw calls (578 before the part split, +4.8 %, SW) instead of 5,731 at the whole-ship view, the same triangles, each batch keeping its placements' node names and triangle ranges; the merged

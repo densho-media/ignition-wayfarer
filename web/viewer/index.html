@@ -16,7 +16,7 @@
 <body class="wos" data-kind="app">
 <!--wos:bar-->
 <main class="wos-work viewer-work" id="wos-work" aria-label="Ship 3D · Engineering Workstation">
-<canvas id="view" aria-label="3D view of the Wayfarer spacecraft"></canvas>
+<canvas id="view" tabindex="0" role="img" aria-label="The ship in 3D. Drag or use the arrow keys to turn it, Shift with an arrow key to move it, plus and minus to zoom; Escape lets go of a part and Home shows the whole ship." aria-describedby="hint"></canvas>
 <h1 class="sr-only">Ship 3D: G.U. WAYFARER 001, rendered from the design model</h1>
 <div class="viewer-still" id="still"><!--wos:thumb ship-3d small--></div>
 <div class="tools styles" role="toolbar" aria-labelledby="look-inside">
@@ -72,7 +72,7 @@
   <div class="row"><span>Context</span><span class="chips">
     <button data-ctx="ghost" title="Everything outside the focus as a faint ghost">Ghost</button>
     <button data-ctx="hologram" title="Everything outside the focus as a hologram">Hologram</button></span></div>
-  <label class="row"><span>Ghost strength</span><input id="ghost" type="range" min="0" max="20" step="1" value="6"><span id="ghost-value" class="count">6 %</span></label>
+  <label class="row"><span>Ghost strength</span><input id="ghost" type="range" min="0" max="20" step="1" value="9"><span id="ghost-value" class="count">9 %</span></label>
   <label class="row"><span>Ghost outlines</span><input id="outlines" type="checkbox" checked></label>
   <div class="row buttons"><button id="show-all-2" title="Lift every Hidden state">Show all</button>
     <button id="reset-appearance" title="Standard style, no focus, no assembly or part states, default ghost">Reset appearance</button></div>
@@ -84,14 +84,12 @@
   <div class="row"><span>State</span></div>
   <div class="row buttons drive-states" role="group" aria-label="Drive state of the chosen engines"></div>
   <div class="row buttons drive-sequence">
-    <button data-sequence="start" title="Start N1, N2, N3, N4 one after another on a fixed timeline">Sequential start</button>
-    <button data-sequence="cluster" title="Every engine to Sustained at once">Full cluster</button>
-    <button data-sequence="shutdown" title="Shut down the chosen engines">Shut down</button>
+    <button data-sequence="start" title="Start N1, N2, N3, N4 one after another">Start one by one</button>
+    <button data-sequence="cluster" title="Every engine to Running at once">Start all</button>
   </div>
   <p class="drive-readout note" aria-live="polite"></p>
-  <p class="note">SPECULATIVE working representation: the four engines of the Fiji Drive. Plasma, hot hardware and indicators are a display, not a plasma
-    simulation; magnetic fields stay invisible (no field lines are drawn); colours are not a spectrum. Hot hardware follows a first-order display
-    temperature (heats in about 4 s, cools in about 12 s): PROTOTYPE timing. <a href="../engineering/vertex/">Engine history</a></p>
+  <p class="note">The four engines of the Fiji Drive, a fictional design. The glow shows what each engine does; it is not a plasma simulation.
+    Hot parts warm up in about 4 seconds and cool in about 12, an invented pace. <a href="../engineering/vertex/">Engine history</a></p>
 </aside>
 <aside id="engine" class="panel appearance inspect" hidden>
   <div class="panel-head"><span>Fiji engine parts</span><a href="../engineering/vertex/#anatomy">Engine history</a></div>
@@ -117,7 +115,8 @@
 <button id="running" class="running" hidden><i aria-hidden="true"></i>Engines running · <b>Stop</b></button>
 <div id="pick" class="pick" hidden></div>
 <div id="status" class="status" role="status">Loading Ship 3D…</div>
-<p id="hint" class="hint" aria-live="off"><span class="fine">Drag to orbit · scroll to zoom · click a part</span><span class="coarse">Drag to orbit · pinch to zoom · tap a part</span></p>
+<p id="hint" class="hint" aria-live="off"></p>
+<button id="back-to-ship" class="back-to-ship" hidden>Back to the ship</button>
 <script>(() => { const h = document.getElementById('hint'), off = () => { h.hidden = true; removeEventListener('pointerdown', off, true); }; addEventListener('pointerdown', off, true); addEventListener('wheel', off, {capture: true, passive: true}); })();</script>
 <pre id="diag" class="diag" hidden></pre>
 </main>
