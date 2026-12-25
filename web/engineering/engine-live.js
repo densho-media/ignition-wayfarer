@@ -1,4 +1,6 @@
 // The engine picture turned in 3D on request: the part geometry and the flows tools/story_engine.py wrote (engine-live.json, engine-geometry.bin).
+import { createViewControls } from '../viewer/view-controls.js';
+
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const DOTS_PER_FLOW = 7;
 const LOOP_SECONDS = { fuel: 3, jet: 0.9, rays: 1.1, lithium: 4 };
@@ -71,17 +73,17 @@ async function turn(figure) {
   const canvas = document.createElement('canvas');
   canvas.tabIndex = 0;
   canvas.setAttribute('role', 'img');
-  canvas.setAttribute('aria-label', 'The engine in 3D. Drag it or use the arrow keys to turn it.');
+  canvas.setAttribute('aria-label', 'The engine in 3D. Drag it or use the arrow keys to turn it, Shift with an arrow key to move it, plus and minus to zoom, Home to show it whole.');
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
   renderer.localClippingEnabled = true;
   renderer.setClearColor(0x090c11);
   const scene = new THREE.Scene();
-  scene.add(engineMeshes(kit, mode), new THREE.HemisphereLight(0xffffff, 0x30343c, 1.5));
+  const engine = engineMeshes(kit, mode);
+  scene.add(engine, new THREE.HemisphereLight(0xffffff, 0x30343c, 1.5));
   const { centre, span, yaw, pitch, aspect } = data.camera;
   const camera = new THREE.OrthographicCamera(-span / 2, span / 2, span / 2 / aspect, -span / 2 / aspect, 1, 400);
   const target = new THREE.Vector3(...centre);
   const radians = THREE.MathUtils.degToRad;
-  camera.position.setFromSphericalCoords(150, Math.PI / 2 - radians(pitch), radians(yaw)).add(target);
   const lamp = new THREE.DirectionalLight(0xffffff, 2.2);
   scene.add(lamp, lamp.target);
   lamp.target.position.copy(target);
@@ -89,12 +91,19 @@ async function turn(figure) {
   if (flowing) scene.add(flowing.group);
   view.prepend(canvas);
   figure.classList.add('eng-live');
-  button.textContent = 'Drag to turn';
+  button.hidden = true;
 
   const controls = new OrbitControls(camera, canvas);
-  controls.target.copy(target);
-  controls.enableZoom = controls.enablePan = false;
-  controls.update();
+  controls.minZoom = 1;
+  controls.maxZoom = 8;
+  const wholeEngine = () => {
+    controls.target.copy(target);
+    camera.position.setFromSphericalCoords(150, Math.PI / 2 - radians(pitch), radians(yaw)).add(target);
+    camera.zoom = 1;
+    camera.updateProjectionMatrix();
+    controls.update();
+  };
+  wholeEngine();
   canvas.style.touchAction = 'pan-y';
 
   const pinned = mode === 'parts'
@@ -131,16 +140,10 @@ async function turn(figure) {
   }).observe(canvas);
   new IntersectionObserver(entries => { visible = entries.at(-1).isIntersecting; if (visible) request(); }).observe(canvas);
   controls.addEventListener('change', request);
-  canvas.addEventListener('keydown', event => {
-    const step = { ArrowLeft: [0, -0.12], ArrowRight: [0, 0.12], ArrowUp: [-0.12, 0], ArrowDown: [0.12, 0] }[event.key];
-    if (!step) return;
-    event.preventDefault();
-    const around = new THREE.Spherical().setFromVector3(camera.position.clone().sub(target));
-    around.phi = THREE.MathUtils.clamp(around.phi + step[0], 0.1, Math.PI - 0.1);
-    around.theta += step[1];
-    camera.position.setFromSpherical(around).add(target);
-    controls.update();
-  });
+  const engineBounds = new THREE.Box3().setFromObject(engine);
+  const controlsOfView = createViewControls({ THREE, camera, controls, canvas, bounds: () => engineBounds, whole: wholeEngine, meshes: () => [engine],
+    wheelNeedsFocus: true, changed: request });
+  button.after(controlsOfView.controlRow());
   canvas.focus({ preventScroll: true });
 }
 

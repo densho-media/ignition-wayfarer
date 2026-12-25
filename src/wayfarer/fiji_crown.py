@@ -241,12 +241,12 @@ def interfaces(s):
 
 def inspection(s):
     """Engineering block and per-part records for the Explore Ship drawer: the Fiji engine is not sized (PROTOTYPE Track F); every record says
-    so, and the block names the mass owner instead of a drawn-volume estimate."""
+    so in plain words, and the block names the mass owner instead of a drawn-volume estimate."""
     sm = summary(s)
     eng = dict(version=config(s)['version'], design_case='not analysed', cases=[],
-               disclaimer='Distributed Fiji Crown (candidate, Track F): geometry PROTOTYPE, members not sized. Installed masses come from the '
-                          f"{sm['selected'].replace('_', ' ').lower()} configuration ledger ({sm['district_t']:,.0f} t district, {sm['engine_t']:,.1f} t per engine), never from the drawn volume.",
-               statuses=[dict(id='PROTOTYPE', label='Prototype, not sized', color=[0.62, 0.55, 0.85])], notes={'dfc': 'Track F prototype part; sizing is a Track R item (no stress drawn).'},
+               disclaimer='The Fiji engine is a fictional design: its parts are drawn, not checked for strength. '
+                          f"The weights come from the ship's mass list ({sm['district_t']:,.0f} t for the whole drive section, {sm['engine_t']:,.1f} t per engine), never from the drawn shapes.",
+               statuses=[dict(id='PROTOTYPE', label='Strength not checked', color=[0.62, 0.55, 0.85])], notes={'dfc': 'Part of a fictional design; nobody has calculated its strength yet.'},
                groups={}, load_cases=[], mass=dict(configuration=sm['selected'], engine_t=round(sm['engine_t'], 1), district_t=round(sm['district_t'], 1)),
                record='[status, note key, utilisation NOMINAL, utilisation CONSERVATIVE, member group]')
     return eng, [['PROTOTYPE', 'dfc', None, None, None] for _ in parts(s)]

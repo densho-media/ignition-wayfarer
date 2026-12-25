@@ -389,7 +389,7 @@ def page(title, description, body, depth, revision, built, head='', kind='record
     body = body.replace('</header>', marks.key_line(up) + '\n</header>', 1)
     if simulation:
         breadcrumb = ''
-        head += f'\n<link rel="stylesheet" href="{up}engineering/sim.css">'
+        head += f'\n<link rel="stylesheet" href="{up}engineering/sim.css">\n<link rel="stylesheet" href="{up}engineering/view-bar.css">'
         body = story_sim.arrange(body, esc(simulation['line']), guide_strip(*guide) if guide else '')
     elif guide:
         body = body.replace('</header>', '</header>\n' + guide_strip(*guide), 1) if '</header>' in body else guide_strip(*guide) + body

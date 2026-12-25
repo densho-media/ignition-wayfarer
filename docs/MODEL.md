@@ -2695,8 +2695,9 @@ Three assets, one source each (`src/wayfarer/vertex_engine.py`, `vertex_cluster.
   ready lamps) is placed four times as `N<j>_FX_*`. The drivers read the dm control props on `DRIVE_MANIFOLD_CTRL`, and each engine
   reads only its own share `s<j>`. The states are OFF, PRE_IGNITION, IGNITION_PULSE, SUSTAINED and SHUTDOWN
   (`vertex_cluster.STATES`). Explore Ship replays them from `model/drive-<hash>.json` (the Drive panel, key D). Each engine holds its
-  own state: the state buttons command the chosen engines, Sequential start runs N1..N4 on one fixed timeline (3 s apart:
-  pre-ignition, ignition at +2 s, sustained at +3 s), Shut down sends the chosen engines to SHUTDOWN. Hot hardware follows a
+  own state (shown as Off, Prepare, Ignition, Running, Shut down; `web/viewer/engine-words.js`, shared with the fuel panel, which follows
+  the engines and sets them): the state buttons command the chosen engines, Start one by one runs N1..N4 on one fixed timeline (3 s apart:
+  pre-ignition, ignition at +2 s, sustained at +3 s). Hot hardware follows a
   first-order display temperature (about 4 s to heat, 12 s to cool, PROTOTYPE) and warms from dull red to its display colour; the
   bookmark is `#drive=SUSTAINED` or `#drive=N1.SUSTAINED,N2.OFF,...`. Fields stay invisible; no field lines are drawn.
 - **Part inspection** (Vertex Engine 1.1). `vertex_inspect.py` derives from the same part list one record per logical part (stable id
