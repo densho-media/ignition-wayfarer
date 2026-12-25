@@ -22,7 +22,7 @@ var drone_face := Vector3.ZERO
 var drone_vmax := 0.5
 var drone_up := Vector3.UP
 var results := {}
-const CHECKS := 65                    # 34 EVA Operations checks, 10 magnetic-boot checks (LOCO-002), 10 for the backpack and the flight round the ship, 11 for the visitor's flying
+const CHECKS := 66                    # 34 EVA Operations checks, 10 magnetic-boot checks (LOCO-002), 10 for the backpack and the flight round the ship, 12 for the visitor's flying
 var fails: Array = []
 var t0 := 0
 

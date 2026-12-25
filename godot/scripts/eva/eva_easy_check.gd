@@ -25,6 +25,7 @@ func run() -> void:
 	await _flies_to_the_middle_of_the_picture()
 	await _drone_flies_along_its_camera()
 	await _boots_bring_down()
+	await _glides_from_the_hatch()
 	await _touch_is_told()
 	await _view_swings_back()
 	await _small_turn_settles()
@@ -118,6 +119,26 @@ func _boots_bring_down() -> void:
 	check._ok("boots_bring_the_astronaut_down", took > 0.0 and ops.total_gas() < gas, {"s": took, "gas_kg": gas - ops.total_gas(), "boots": ops.suit.boots.record()})
 	ops.toggle_boots()
 
+const GENTLE_TOUCH_M_S := 0.3
+const GLIDE_TURN_MAX_DEG := 15.0
+
+func _glides_from_the_hatch() -> void:
+	await check._at_hatch_with_backpack()
+	ops.start_tour()
+	await check._steps(5)
+	ops.feel.last_part = ""
+	ops.feel.last_m_s = 0.0
+	var from: Vector3 = ops.suit.global_position
+	check.t_in = Vector3(0, 0, 1)
+	ops.let_go_for_flight()
+	var hardest := 0.0
+	for i in 480:
+		await check._steps(1)
+		hardest = maxf(hardest, ops.feel.last_m_s)
+	check.t_in = Vector3.ZERO
+	var way_m: float = ops.suit.global_position.distance_to(from)
+	check._ok("glides_from_the_hatch", hardest < GENTLE_TOUCH_M_S and way_m > 2.0, {"hardest_touch_m_s": hardest, "way_m": way_m})
+
 func _touch_is_told() -> void:
 	await _in_the_open()
 	var tank: Dictionary = ops.pkg["tank_names"][2]
@@ -143,7 +164,7 @@ func _view_swings_back() -> void:
 	await check._steps(100)
 	var off_deg := rad_to_deg((ops.suit.linear_velocity as Vector3).angle_to(-ops.cam.global_transform.basis.z))
 	check.t_in = Vector3.ZERO
-	check._ok("view_swings_back_before_flying", while_it_swings < 0.01 and ops.framed == 0.0 and absf(ops.cam_yaw) < 0.01 and off_deg < 3.0,
+	check._ok("view_swings_back_before_flying", while_it_swings < 0.01 and ops.framed == 0.0 and absf(ops.cam_yaw) < 0.01 and off_deg < GLIDE_TURN_MAX_DEG,
 		{"moving_while_it_swings_m_s": while_it_swings, "framed": ops.framed, "yaw": ops.cam_yaw, "off_deg": off_deg})
 
 func _small_turn_settles() -> void:

@@ -45,7 +45,8 @@ physics while the other is controlled, and switching control resets nothing. It 
   the middle of the picture in all of them, for the astronaut and for the drone in each of its cameras.
   - **Easy**, on at the start: the stick asks for a speed, up to 3 m/s for the astronaut and 1 m/s for the drone. Without the stick the
     thrusters brake; from 2.2 m/s that takes about 4 s. After a push-off you coast until you steer. The top speed is at most 13 % of the
-    speed change left in the tanks, so it falls as they empty.
+    speed change left in the tanks, so it falls as they empty. Near a surface the
+    astronaut slows down in time and glides along it (`nearing_m_s2`, `nearing_s`); at 0.1 m/s rails and surfaces stay in reach.
   - **Real** (ASSISTED): the thrusters as published. Nothing brakes by itself; held, B stops 2.2 m/s in about 25 s. The flight software adds
     rate damping, attitude hold, brake and position hold.
   - **By hand** (MANUAL): the keys are direct thrust and torque.
@@ -251,7 +252,7 @@ the hatch is too narrow with it on the back. Back inside, Shut hatch also lets t
   - finite resupply and the regulator order;
   - burn presets that cold gas cannot fly off.
 - `godot --headless --fixed-fps 60 --path godot res://scenes/eva_ops.tscn -- --check-eva-ops` (`eva_check.gd`; runtime-export check
-  `eva-ops`; the web build's native reference and the browser equivalence session) runs 65 checks in the real scene (10 of them
+  `eva-ops`; the web build's native reference and the browser equivalence session) runs 66 checks in the real scene (10 of them
   for the magnetic boots: [LOCOMOTION.md](LOCOMOTION.md)). It prints one
   `WF_GODOT_EVA_OPS` line:
   - **Physics:** momentum and angular momentum conserved, F = m a with the rocket equation at the allocation efficiency, Euler

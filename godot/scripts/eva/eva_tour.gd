@@ -387,6 +387,9 @@ func toggle_travel() -> bool:
 	if cost()["kg"] > host.backpack.tank.usable():
 		host.say("Not enough nitrogen for this way at %.1f m/s: choose a slower speed (%s)." % [speed_m_s(), host.key("evaops.speed")], false)
 		return false
+	if host.suit.held:
+		host.cam_yaw = host.VIEW_BEHIND["yaw"]
+		host.cam_pitch = host.VIEW_BEHIND["pitch"]
 	host.let_go_for_flight()
 	viewing = -1
 	travelling = true

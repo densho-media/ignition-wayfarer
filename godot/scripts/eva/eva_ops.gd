@@ -79,6 +79,7 @@ var rail: WfRailGrip
 var airlock: WfAirlockPassage
 var drone_station: WfDroneStation
 var easy: WfEasyFlight
+var suit_solid: CollisionShape3D
 var feel: WfContactFeel
 var hand_reach: WfHandReach = null
 var drone_sockets := {}
@@ -360,6 +361,7 @@ func _bodies() -> void:
 	cs.shape = cap
 	cs.position = Vector3(0, 0.92, 0.06) - com_suit
 	suit.add_child(cs)
+	suit_solid = cs
 	var sv := Node3D.new()
 	sv.name = "SuitVisual"
 	sv.position = -com_suit
@@ -1570,8 +1572,6 @@ func let_go_for_flight() -> void:
 	if suit.boots != null and suit.boots.armed:
 		suit.boots.arm(false)
 	if suit.held:
-		cam_yaw = 0.0
-		cam_pitch = -0.2
 		cam_dist = 5.5
 	suit.held = false
 	hold_id = ""

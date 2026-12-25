@@ -88,6 +88,9 @@ top_speed_share_of_dv = 0.13       # never faster than this share of the speed c
 thruster_strength = 8.0            # times the rated thrust, astronaut only
 drone_top_speed_m_s = 1.0
 settle_s = 0.4                     # time constant of the last part of a stop
+nearing_m_s2 = 0.25                # towards a surface ahead: never faster than this deceleration stops before it ...
+nearing_s = 2.5                    # ... nor than its distance over this time ...
+touch_speed_m_s = 0.1              # ... and never slower than this, so rails and surfaces stay in reach
 landing_from_m = 1.5               # boots on, soles this near the walkway: the suit comes down by itself ...
 landing_speed_m_s = 0.2            # ... at this speed
 

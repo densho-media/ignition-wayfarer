@@ -2589,6 +2589,9 @@
   "thruster_strength": 8.0,
   "drone_top_speed_m_s": 1.0,
   "settle_s": 0.4,
+  "nearing_m_s2": 0.25,
+  "nearing_s": 2.5,
+  "touch_speed_m_s": 0.1,
   "landing_from_m": 1.5,
   "landing_speed_m_s": 0.2
  },
