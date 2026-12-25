@@ -1,0 +1,61 @@
+/* The layout every simulation page shares (tools/story_sim.py): the title line, the simulation on the first screen, the text below it. */
+.wrap.story:has(> .sim-title) { padding-top: 8px; gap: 10px; }
+.sim-title { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 14px; margin: 0; padding: 0; }
+.sim-title h1 { margin: 0; font-size: 20px; line-height: 1.3; letter-spacing: 0.02em; }
+.sim-title p { margin: 0; font-size: 14px; color: var(--muted); }
+.sim-about { display: grid; gap: 12px; }
+.sim-about > * { margin: 0; }
+@media (max-width: 699px), (max-height: 499px) {
+  .sim-title h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .sim-title p { line-height: 1.35; }
+}
+
+/* Text that changes while a simulation runs has a fixed place, so it never moves the picture or the controls. */
+.burn #b-line { height: 10.2em; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.flight #b-line { height: 9em; }
+.burn .b-guide .eyebrow { white-space: nowrap; letter-spacing: 0.08em; }
+.burn #b-actions, .burn #b-actions:empty { display: flex; min-height: 48px; align-content: start; }
+.burn #b-fx, .burn #b-fx:empty { display: grid; height: 6.6em; align-content: start; overflow-y: auto; overscroll-behavior: contain; }
+.ig .ig-log { height: 200px; max-height: none; align-content: start; }
+.ig .ig-actions, .ig .ig-actions:empty { display: flex; min-height: 48px; align-content: start; }
+.ign .stage-data { height: 92px; overflow-y: auto; overscroll-behavior: contain; }
+.ign .evcap:empty { display: flex; visibility: hidden; }
+
+.story section.ign.fx { grid-template-columns: minmax(0, 1fr); }
+.fx .fx-view-col { display: grid; gap: 10px; align-content: start; min-width: 0; }
+.fx .fx-big[hidden] { display: flex; visibility: hidden; }
+
+/* What the shell announces about a running scenario takes the place of the title line on a phone instead of pushing the picture down. */
+.wos-scn.below:not([hidden]) { position: absolute; z-index: 6; margin-top: 12px; }
+body:has(.wos-scn.below:not([hidden])) .sim-title p { visibility: hidden; }
+
+.flight .f-setup { display: grid; grid-template-columns: 1fr 1fr; }
+.flight .f-setup select { width: 100%; }
+
+/* Rows of choices above the picture stay one line high on a phone and scroll sideways. */
+.burn #b-chap { margin: 0; }
+@media (min-width: 1100px) {
+  .ign-modes button { min-height: 44px; padding: 4px 12px; }
+  .ign .stage { height: max(360px, calc(100dvh - var(--bar-h) - 320px)); }
+  .compare .stage { height: max(360px, calc(100dvh - var(--bar-h) - 300px)); }
+  .mr .mr-stage, .dp .dp-stage { height: max(400px, calc(100dvh - var(--bar-h) - 250px)); }
+}
+@media (max-width: 699px) {
+  .ign-modes button { min-height: 44px; justify-content: center; }
+  .ign-modes button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .ign .cases, .mr .mr-scn, .dp .dp-states, .dp .dp-bar, .dp .dp-bar > span, .burn #b-chap, .compare .pairs, .fx .fx-ships {
+    display: flex; flex-wrap: nowrap; }
+  .ign .cases, .mr .mr-scn, .dp .dp-states, .dp .dp-bar, .burn #b-chap, .compare .pairs, .fx .fx-ships { overflow-x: auto; scrollbar-width: none; }
+  .ign .cases > *, .mr .mr-scn > *, .dp .dp-states > *, .dp .dp-bar > *, .dp .dp-bar button, .burn #b-chap > *, .compare .pairs > *, .fx .fx-ships > * {
+    flex: none; white-space: nowrap; }
+  .mr .itools { order: -1; }
+  .mr .mr-scn { order: -2; }
+}
+
+.flight .f-views { position: absolute; z-index: 3; left: 10px; bottom: 10px; display: flex; gap: 6px; margin: 0; }
+.flight .f-views button { min-height: 44px; padding: 4px 12px; font-size: 14px; background: rgba(5, 7, 11, 0.72); color: #E8EEF4; }
+.flight .f-views button[aria-pressed="true"] { border-color: currentColor; }
+.flight .f-scale { position: absolute; z-index: 3; right: 10px; bottom: 60px; margin: 0; font-size: 12px; color: #C3CFDB; }
+.flight:not([data-camera="outside"]) .f-scale { visibility: hidden; }
+.flight .b-tag { top: 10px; bottom: auto; padding: 2px 6px; background: rgba(5, 7, 11, 0.72); }
+@media (max-width: 699px) { .flight #b-line { height: 10.2em; } }

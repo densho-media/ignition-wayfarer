@@ -103,8 +103,7 @@ func _ring_checkpoints(k: int) -> void:
 		"kind": "lap", "zone": zone, "ring": k, "p": _landing(k)})
 
 func _landing(k: int) -> Vector3:
-	var l: Array = _circuit(k)["landing_m"]
-	return WfLine.g(l[l.size() - 1])
+	return WfDeckWay.ladder_foot(host, k)
 
 func _junction(k: int) -> Vector3:
 	var b: WfLine = host.lines["BOARD"]
@@ -288,8 +287,11 @@ func _done_line(cp: Dictionary) -> String:
 	return "%s: %s" % [cp["title"], cp["caption"]] if cp["kind"] in ["point", "trunk"] else str(cp["title"])
 
 func summary() -> String:
+	return "Tour complete. %s" % how_far()
+
+func how_far() -> String:
 	var t := maxf(finished_s - started_s, 0.0)
-	return "Tour complete: both rings, %.0f m on foot and hand over hand in %d min %02d s." % [walked_m, int(t / 60.0), int(fmod(t, 60.0))]
+	return "Both rings, %.0f m on foot and hand over hand in %d min %02d s." % [walked_m, int(t / 60.0), int(fmod(t, 60.0))]
 
 func next_suggestion() -> void:
 	suggested = _first_open_from(suggested + 1)
@@ -321,12 +323,12 @@ func waypoint() -> Dictionary:
 	if cp["kind"] == "drum":
 		goal = "ACCESS_A"
 	if here == goal and cp["kind"] in ["point", "back", "deck"]:
-		return {"p": cp["p"], "frame": _frame(cp), "label": str(cp["title"])}
+		return WfDeckWay.waypoint(host, int(cp["ring"]), cp["p"], str(cp["title"]))
 	if here == goal and cp["kind"] == "lap":
 		return {}
 	if here.begins_with("RING_"):
 		var k := 0 if here == "RING_A" else 1
-		return {"p": _landing(k), "frame": host.frames[host.ring_ids[k]], "label": "Ladder to the trunk"}
+		return WfDeckWay.waypoint(host, k, _landing(k), "Ladder to the trunk")
 	if here.begins_with("ACCESS_"):
 		var k := 0 if here == "ACCESS_A" else 1
 		var L: WfLine = host.lines[here]
@@ -339,8 +341,7 @@ func waypoint() -> Dictionary:
 	return {"p": host.opening_point(dest), "frame": host.frames["STATIONARY"], "label": "Ring %s's opening" % "AB"[dest]}
 
 func waypoint_world(w: Dictionary) -> Vector3:
-	var f: Dictionary = w["frame"]
-	return (f["node"] as Node3D).global_transform * ((w["p"] as Vector3) - (f["rest"] as Vector3))
+	return WfDeckWay.world_place(w)
 
 # ---- words -----------------------------------------------------------------------------------------------------------------------------------
 
@@ -387,32 +388,6 @@ func _goal_zone(cp: Dictionary) -> String:
 func _here_point() -> Vector3:
 	return host.actor.global_position
 
-func _nearest_index(pts: Array, at: Vector3) -> int:
-	var best := 0
-	for i in pts.size():
-		if (pts[i] as Vector3).distance_squared_to(at) < (pts[best] as Vector3).distance_squared_to(at):
-			best = i
-	return best
-
-func _circuit_points(k: int) -> Array:
-	return (_circuit(k)["circuit_m"] as Array).map(func(q): return WfLine.g(q))
-
-## The shorter way round ring k's walking circuit from a to b.
-func _along_ring(k: int, a: Vector3, b: Vector3) -> Array:
-	var pts := _circuit_points(k)
-	var n := pts.size()
-	var i0 := _nearest_index(pts, a)
-	var i1 := _nearest_index(pts, b)
-	var fwd := (i1 - i0 + n) % n
-	var step := 1 if fwd <= n - fwd else -1
-	var out := [a]
-	var i := i0
-	while i != i1:
-		i = (i + step + n) % n
-		out.append(pts[i])
-	out.append(b)
-	return out
-
 func _along_line(L: WfLine, s0: float, s1: float) -> Array:
 	var out := [L.at(s0)[0]]
 	var lo := minf(s0, s1)
@@ -452,7 +427,7 @@ func path_to(cp: Dictionary) -> Array:
 		if zone.begins_with("RING_"):
 			var k := _ring_of(zone)
 			var end: Vector3 = cp["p"] if last else _landing(k)
-			out.append_array(_along_ring(k, at, end))
+			out.append_array(WfDeckWay.round_the_ring(host, k, at, end))
 			at = end
 		elif zone.begins_with("ACCESS_"):
 			var L: WfLine = host.lines[zone]
@@ -474,12 +449,6 @@ func path_to(cp: Dictionary) -> Array:
 			break
 		z += dir
 	return out
-
-static func path_length(pts: Array) -> float:
-	var d := 0.0
-	for i in range(1, pts.size()):
-		d += (pts[i] as Vector3).distance_to(pts[i - 1])
-	return d
 
 func choose(i: int) -> void:
 	if i >= 0 and i < checkpoints.size() and _available(checkpoints[i]) and not is_done(checkpoints[i]):

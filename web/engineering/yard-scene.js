@@ -5,11 +5,12 @@
 //   idOf(object)  component id of an object of the ship; component = the id of the part the visitor follows
 //   port          component id of the ship's own docking port, the last stop
 //   numbered      optional { first, followed, at } from the page's data: the numbers and places of the set's fixtures (fixture-identity.js)
-//   createFigure  optional (slot) => Object3D standing at its origin, +Y up, facing -Z; replaces the simple stand-in workers
+//   createFigure  optional ({ role: 'fitter' | 'crew' }) => Object3D standing at its origin, +Y up, facing -Z; replaces the simple stand-in workers
 //   parts         optional { bounds, brow, followed, port: { position, outward } } for a host without component ids
 // scene.seek(progress, { scenario, aspect, reducedMotion, insets }) -> state      a pure function of its arguments: play, pause, rewind
 // scene.advance(progress, seconds, scenario) -> progress                          the host's clock, at the pace of each chapter
 // scene.changeScenario(progress, from, to) -> progress                            the same moment on another inspection path
+// scene.staff(createFigure)                                                       the same exchange later, once the figures have loaded
 // scene.stops, scene.durationOf(scenario), scene.apply(camera), scene.trim(camera, viewportHeight), scene.light, scene.dispose()
 // The host owns renderer, camera, clock and captions; `state.caption` is what to show and `state.veil` how dark a cut is.
 //
@@ -333,24 +334,29 @@ const facingQuaternion = (THREE, up, facing) => {
   return new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3().crossVectors(y, back), y, back));
 };
 
-// The visitor route's suited worker, repeated at every place where the frame stands a simple figure.
+function joined(THREE, pieces) {
+  const merged = new THREE.BufferGeometry(), index = [];
+  let offset = 0;
+  for (const piece of pieces) { for (const i of piece.index.array) index.push(i + offset); offset += piece.attributes.position.count; }
+  for (const name of ['position', 'normal']) merged.setAttribute(name, new THREE.Float32BufferAttribute(pieces.flatMap(p => [...p.attributes[name].array]), 3));
+  merged.setIndex(index);
+  pieces.forEach(p => p.dispose());
+  return merged;
+}
+
+// One suited figure repeated at many places: a mesh per material, drawn once for all of them.
 function repeatFigure(THREE, own, figure, slots) {
-  const group = new THREE.Group(), byMaterial = new Map(), matrix = new THREE.Matrix4();
-  figure.updateMatrix();
-  figure.children.forEach(mesh => {
-    mesh.updateMatrix();
-    const geometry = mesh.geometry.clone().applyMatrix4(mesh.matrix);
+  const group = new THREE.Group(), byMaterial = new Map(), matrix = new THREE.Matrix4(), toFigure = new THREE.Matrix4();
+  figure.updateWorldMatrix(true, true);
+  toFigure.copy(figure.matrixWorld).invert();
+  figure.traverse(mesh => {
+    if (!mesh.isMesh) return;
+    const geometry = mesh.geometry.clone().applyMatrix4(matrix.multiplyMatrices(toFigure, mesh.matrixWorld));
     if (!byMaterial.has(mesh.material)) byMaterial.set(mesh.material, []);
     byMaterial.get(mesh.material).push(geometry);
   });
   for (const [material, pieces] of byMaterial) {
-    const merged = own(new THREE.BufferGeometry()), index = [];
-    let offset = 0;
-    for (const piece of pieces) { for (const i of piece.index.array) index.push(i + offset); offset += piece.attributes.position.count; }
-    for (const name of ['position', 'normal']) merged.setAttribute(name, new THREE.Float32BufferAttribute(pieces.flatMap(p => [...p.attributes[name].array]), 3));
-    merged.setIndex(index);
-    pieces.forEach(p => p.dispose());
-    const mesh = own(new THREE.InstancedMesh(merged, material, slots.length));
+    const merged = own(pieces.length > 1 ? joined(THREE, pieces) : pieces[0]), mesh = own(new THREE.InstancedMesh(merged, material, slots.length));
     slots.forEach((slot, i) => mesh.setMatrixAt(i, matrix.compose(new THREE.Vector3(...slot.position), facingQuaternion(THREE, slot.up, slot.facing), new THREE.Vector3(1, 1, 1))));
     mesh.computeBoundingSphere();
     group.add(mesh);
@@ -580,15 +586,24 @@ export function createYardScene(THREE, { ship, idOf, component = 'Brow_Panel_Fix
   });
   for (const x of [layout.fabrication.min[0] + 6, layout.fabrication.max[0] - 3, layout.joining[0] - 3]) slots.push({ position: [x, layout.deck.y - 0.09, layout.deck.z - 6.4], up: [0, 1, 0], facing: [0.2, 0, 1] });
   framePeople.forEach(mesh => { mesh.visible = false; });
-  const crew = createFigure ? new THREE.Group() : repeatFigure(THREE, own, visitorWorker, slots);
-  if (createFigure) {
-    slots.forEach(slot => { const figure = createFigure(slot); figure.position.set(...slot.position); figure.quaternion.copy(facingQuaternion(THREE, slot.up, slot.facing)); crew.add(figure); });
-    const figure = createFigure({ role: 'fitter' });
-    visitorWorker.children.forEach(part => { part.visible = false; });
-    visitorWorker.add(figure);
-  }
+  const crew = repeatFigure(THREE, own, visitorWorker, slots);
   crew.name = 'YARD_CREW';
   yard.add(crew);
+  function staff(create) {
+    const ownFigure = role => {
+      const figure = create({ role });
+      figure.traverse(o => { if (o.isMesh) { own(o.geometry); own(o.material); } });
+      return figure;
+    };
+    visitorWorker.children.forEach(part => { part.visible = part.name === 'Visit_Worker_Foot_Restraint'; });
+    visitorWorker.add(ownFigure('fitter'));
+    const crewFigure = ownFigure('crew');
+    for (const { group: place, slots: standing } of [{ group: crew, slots }, ...freight.people]) {
+      place.children.forEach(standIn => { standIn.visible = false; });
+      place.add(repeatFigure(THREE, own, crewFigure, standing));
+    }
+  }
+  if (createFigure) staff(createFigure);
 
   const { sky, moon } = createSky(THREE, own);
   group.add(sky);
@@ -795,7 +810,7 @@ export function createYardScene(THREE, { ship, idOf, component = 'Brow_Panel_Fix
 
   seek(0);
   return {
-    group, seek, apply, trim, dispose, advance, changeScenario, durationOf, state: () => state, slots,
+    group, seek, apply, trim, dispose, advance, staff, changeScenario, durationOf, state: () => state, slots,
     stops: chapters.map((c, i) => ({ id: c.stop, place: stopInfo[i].place, stage: stopInfo[i].stage, start: c.start, end: c.to, at: c.stop === 'inspection' ? c.start : c.to - 1e-6, caption: captionFor(i) })),
     look: { exposure: 1, environmentIntensity: 0.16, background: 0x05070b },
   };

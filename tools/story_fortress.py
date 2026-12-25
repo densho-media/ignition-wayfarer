@@ -84,12 +84,14 @@ as they reach their limits.</p></header>
       <button role="tab" data-ship="wsi" aria-selected="true">Today's ship {cls("MODEL")}</button>
       <button role="tab" data-ship="fortress_f" aria-selected="false">Braced ship {cls("RESEARCH")}</button>
       <button role="tab" data-ship="fortress_s" aria-selected="false">3 g ship {cls("REQUIREMENT")}</button></div>
-    <label class="fx-g">Acceleration <input type="range" id="fx-g" min="0" max="100" step="0.5" value="30"><output id="fx-g-out">0.5 g</output></label>
-    <label class="fx-big"><input type="checkbox" id="fx-engine"> Give today's ship a bigger engine</label>
   </div>
   <div class="fx-main">
-    <div class="fx-stage" id="fx-stage"><canvas id="fx-view" aria-label="The ship in 3D, coloured by how close each system is to its limit"></canvas>
+    <div class="fx-view-col"><div class="fx-stage" id="fx-stage"><canvas id="fx-view" aria-label="The ship in 3D, coloured by how close each system is to its limit"></canvas>
       <p class="fx-tag" id="fx-tag">Drawn from the study's numbers, not the ship's 3D model</p></div>
+    <div class="fx-controls">
+      <label class="fx-g">Acceleration <input type="range" id="fx-g" min="0" max="100" step="0.5" value="30"><output id="fx-g-out">0.5 g</output></label>
+      <label class="fx-big"><input type="checkbox" id="fx-engine"> Give today's ship a bigger engine</label>
+    </div></div>
     <div class="fx-side" id="fx-side" aria-live="polite"></div>
   </div>
   <ul class="fx-key" aria-label="Colour key"><li><i class="k-ok"></i>within its design</li><li><i class="k-near"></i>near its limit</li><li><i class="k-over"></i>past its limit</li>

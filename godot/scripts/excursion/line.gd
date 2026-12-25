@@ -20,6 +20,10 @@ var accel := 0.5
 static func g(v: Array) -> Vector3:
 	return Vector3(v[0], v[2], -v[1])
 
+## The way back: a scene point in the vehicle's axes.
+static func vehicle(p: Vector3) -> Array:
+	return [p.x, -p.z, p.y]
+
 func add(pt: Vector3, head: Vector3, ph: String, sv := -1.0) -> void:
 	if sv < 0.0:
 		sv = 0.0 if s.is_empty() else float(s[-1]) + maxf((pt - (p[-1] as Vector3)).length(), 0.0)

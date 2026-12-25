@@ -51,22 +51,27 @@ PACK = {
                       'newcomer and instructor in their outfits, S004 look)'),
     'aboard-outside': ('discover/eva_outside.png', None, PAIR, 'Blender: discover_preview.py eva_outside (the Y155 EVA suit on the tank-farm '
                        'hull with the companion drone, hero look)'),
+    'engines': ('capture/engines.png', (0, 56, 1500, 900), CARD, 'Chrome: viewer/, the four engines from behind and beside, Standard style, interface hidden'),
+    'radiators': ('capture/radiators.png', (0, 56, 1500, 900), CARD, 'Chrome: viewer/, the radiators along the spine, Standard style, interface hidden'),
+    'fly-ship': ('../../web/sets/helm-seat.webp', None, CARD, 'Godot: the walk\'s Set view, helm room, from the seat, daylight (web/sets/)'),
+    'film-sets': ('../../web/sets/workshop-wide.webp', None, CARD, 'Godot: the walk\'s Set view, workshop and care bay, whole room, daylight (web/sets/)'),
+    'luna-yard': ('capture/luna-yard.png', None, CARD, 'Chrome: engineering/build/, Visit Luna Yard, the first stop on the Moon, the stage'),
     'exterior': ('capture/exterior.png', (0, 56, 1500, 900), CARD, 'Chrome: viewer/, the habitat rings from outside, Standard style, interface hidden'),
     'sim-fusion-ignition': ('capture/sim-fusion-ignition.png', None, CARD, 'Chrome: engineering/fusion-ignition/?autostart, Thrust stage, stage'),
     'sim-dust': ('capture/sim-dust.png', None, CARD, 'Chrome: engineering/dust/#autostart, stage'),
     'sim-human-g': ('capture/sim-human-g.png', None, CARD, 'Chrome: engineering/human-g/#stack, the envelope chart'),
     'sim-burn': ('capture/sim-burn.png', None, CARD, 'Chrome: engineering/burn/, the chest at 6 G, side view'),
-    'sim-flight': ('capture/sim-flight.png', None, CARD, 'Chrome: engineering/flight/, Fortress-F with the Burn Stack at 95 s, the couch view'),
+    'sim-flight': ('capture/sim-flight.png', None, CARD, 'Chrome: engineering/flight/, the ship turning in front of the debris cloud, the outside view'),
     'sim-first-ignition': ('capture/sim-first-ignition.png', None, CARD, 'Chrome: engineering/first-ignition/, day 3 of the candidate runaway after the failed shutdown, the couch view'),
     'sim-fortress': ('capture/sim-fortress.png', None, CARD, 'Chrome: engineering/fortress/, Fortress-F at 1.5 G, the 3D view'),
-    'sim-fusion': ('capture/sim-fusion.png', None, CARD, 'Chrome: engineering/fusion/#budget, stage'),
+    'sim-fusion': ('capture/sim-fusion.png', (170, 40, 1000, 507), CARD, 'Chrome: engineering/fusion/#engine, stage'),
     'sim-fiji': ('capture/sim-fiji.png', None, CARD, 'Chrome: engineering/fiji-drive/, the engine cutaway with the energy flow, stage'),
     'sim-protection': ('capture/sim-protection.png', None, CARD, 'Chrome: engineering/protection/, Braking engine first, Stern close, the stage without the panels'),
     'sim-mission': ('capture/sim-mission.png', None, CARD, 'Chrome: engineering/mission/, the reference leg braking engine first, stage without the HUD'),
     'sim-ignition': ('capture/sim-ignition.png', None, CARD, 'Chrome: engineering/ignition/#autostart, overload, stage'),
     'sim-build': ('capture/sim-build.png', (0, 40, 443, 290), CARD, 'Chrome: engineering/build/#radiator_blades (step 11, hot radiator blades), the stage; left half'),
     'sim-compare': ('capture/sim-compare.png', None, CARD, 'Chrome: engineering/compare/#P08, the stage'),
-    'sim-lab': ('capture/sim-lab.png', None, CARD, 'Chrome: engineering/breakthrough-lab/, the builder'),
+    'sim-lab': ('capture/sim-lab.png', (0, 56, 1500, 900), CARD, 'Chrome: viewer/, the four engines from astern, Standard style, interface hidden'),
     'engineering': ('capture/eng-subsystems.png', (380, 205, 1480, 824), CARD, 'Chrome: viewer/, three-quarter view, Subsystems style (each '
                     'functional subsystem in its overlay colour), interface hidden'),
 }
@@ -78,7 +83,7 @@ PAGE_STILLS = {'sim-build': (ROOT / 'web/engineering/build_preview.jpg', (8, 88,
 # The preview picture of a shared link (wos.SHARE_PICTURE): the whole ship from the side with its name, from the capture of that card.
 SHARE = {'ship-side': (ROOT / 'web/share.jpg', (270, 95, 1872, 545), (1200, 630))}
 LIMIT = {360: 16_000, 480: 24_000, 600: 10_000, 960: 60_000, 1920: 120_000}       # bytes per width (band 960 shares the 960 limit)
-START_PAGE_LIMIT = {'ship-side-1920': 62_000, 'ship-side-960': 26_000, 'ship-3d-960': 29_000}      # the star field costs bytes; web_export.START_IMAGE_BUDGET holds them all
+START_PAGE_LIMIT = {'ship-side-1920': 62_000, 'ship-side-960': 26_000, 'ship-3d-960': 29_000, 'luna-yard-480': 10_000, 'fly-ship-480': 10_000, 'film-sets-480': 10_000}      # the star field costs bytes; web_export.START_IMAGE_BUDGET holds them all
 
 HIDE_INTERFACE = ("const s = document.createElement('style'); s.textContent = '.wos-bar, .wos-sub, .wos-skip, .wos-guide, "
                   ".viewer-work > :not(canvas) { display: none !important }'; document.head.append(s);")
@@ -151,31 +156,33 @@ def capture(site, chrome_bin, only=()):
             captured[f'capture/{name}.png'] = identity
             print(name, flush=True)
 
+        hide = lambda selectors: f"document.querySelectorAll('{selectors}').forEach(e => e.style.display = 'none');"
         viewer = '!!(window.wayfarer && window.wayfarer.model)'
         shot('ship-side', 'viewer/', 1920, 640, viewer, "dispatchEvent(new Event('resize')); window.wayfarer.frame('side');")
         shot('ship-3d', 'viewer/', 1600, 900, viewer, "dispatchEvent(new Event('resize')); window.wayfarer.frame('threequarter');")
-        for name, position, target in (('first-look', (330, 62, 172), (18, 0, 0)), ('exterior', (84, 40, 128), (52, 0, 0))):
+        for name, position, target in (('first-look', (330, 62, 172), (18, 0, 0)), ('exterior', (84, 40, 128), (52, 0, 0)),
+                                       ('engines', (-262, 34, 78), (-172, 0, 0)), ('radiators', (-30, 58, 104), (-66, 0, 0)), ('sim-lab', (-290, 14, -34), (-150, 0, 0))):
             shot(name, 'viewer/', 1600, 900, viewer, f"dispatchEvent(new Event('resize')); (() => {{ const w = window.wayfarer; "
                  f"w.camera.position.set(...{list(position)}); w.controls.target.set(...{list(target)}); w.controls.update(); w.wake(); }})()")
         shot('eng-subsystems', 'viewer/', 1600, 900, viewer, "dispatchEvent(new Event('resize')); window.wayfarer.setStyle('subsystem'); "
              "window.wayfarer.frame('threequarter');", settle=12)
         shot('sim-fusion-ignition', 'engineering/fusion-ignition/?autostart', 1600, 900, '!!(window.__fi && window.__fi.ready)',
              "document.getElementById('t-nozzle').click(); document.querySelectorAll('.fi-scale, .fi .hud').forEach(e => e.style.display = 'none')", '#fi .stage', 12)
-        shot('sim-dust', 'engineering/dust/#autostart', 1600, 900, '!!(window.__dust && window.__dust.ready)', '', '#stage', 8)
+        shot('sim-dust', 'engineering/dust/#autostart', 1600, 900, '!!(window.__dust && window.__dust.ready)', hide('#stage .side, #stage .cstatus'), '#stage', 8)
         shot('sim-human-g', 'engineering/human-g/#stack', 1600, 900, '!!(window.__humang && window.__humang.ready)', '', '#stage', 2)
         shot('sim-burn', 'engineering/burn/', 1600, 900, '!!(window.__burn && window.__burn.ready)',
              "window.__burn.toAnatomy(); window.__burn.ui.anat.load = 6; window.__burn.ui.anat.goal = undefined; document.querySelectorAll('.b-tag').forEach(e => e.style.display = 'none')", '#b-stage', 40)
         shot('sim-flight', 'engineering/flight/', 1600, 900, '!!(window.__flight && window.__flight.ready)',
              "window.__flight.ui.vision = false; document.querySelector('#f-body').value = 'stack'; document.querySelector('#f-go').click(); window.__flight.decide('emergency'); "
-             "while (window.__flight.ui.run.sh.t < 95) window.__flight.advance(0.1); document.querySelectorAll('.b-tag').forEach(e => e.style.display = 'none')", '#b-stage', 6)
+             "while (window.__flight.ui.run.sh.t < 32) window.__flight.advance(0.1); " + hide('.b-tag, .f-views, .f-scale'), '#b-stage', 6)
         shot('sim-first-ignition', 'engineering/first-ignition/', 1600, 900, '!!(window.__ignite && window.__ignite.ready)',
              "const I = window.__ignite, Z = I.ui.sim; I.press('light'); while (Z.t < 3 * 86400) I.step(Z, 20); I.press('shutdown'); I.setWarp(1); "
              "document.querySelectorAll('.b-tag').forEach(e => e.style.display = 'none')", '#ig-stage', 8)
         shot('sim-fortress', 'engineering/fortress/', 1600, 900, '!!(window.__fortress && window.__fortress.ready)',
              "window.__fortress.set('fortress_f', 1.5); document.querySelectorAll('.fx-tag').forEach(e => e.style.display = 'none')", '#fx-stage', 4)
-        shot('sim-fusion', 'engineering/fusion/#budget', 1600, 900, '!!(window.__fusion && window.__fusion.ready)', '', '#stage', 4)
+        shot('sim-fusion', 'engineering/fusion/#engine', 1600, 900, '!!(window.__fusion && window.__fusion.ready)', '', '#stage', 4)
         shot('sim-ignition', 'engineering/ignition/#autostart', 1600, 900, '!!(window.__ign && window.__ign.ready)',
-             'window.__ign.mode("overload"); window.__ign.seek(window.__ign.run.V + 3)', '#stage', 8)
+             hide('#stage .side, #stage .cstatus') + 'window.__ign.mode("overload"); window.__ign.seek(window.__ign.run.V + 3)', '#stage', 8)
         shot('sim-fiji', 'engineering/fiji-drive/', 1600, 900, '!!(window.__fiji && window.__fiji.ready)',
              "window.__fiji.flow('energy'); document.querySelectorAll('.fj-tag').forEach(e => e.style.display = 'none')", '#p-engine .fj-stage', 4)
         shot('sim-mission', 'engineering/mission/', 1600, 900, '!!(window.__mission && window.__mission.ready)',
@@ -184,9 +191,10 @@ def capture(site, chrome_bin, only=()):
         shot('sim-protection', 'engineering/protection/', 1600, 900, '!!(window.__protection && window.__protection.ready)',
              "window.__protection.select('BRAKING'); window.__protection.frame('stern'); window.__protection.settle(); "
              "document.querySelectorAll('.dp-side, .dp-key, .dp-cap, .dp-tag, .dp-banner').forEach(e => e.style.display = 'none'); dispatchEvent(new Event('resize'))", '#stage', 3)
-        shot('sim-lab', 'engineering/breakthrough-lab/', 1280, 720, 'document.readyState === "complete"', top='#builder')
         shot('sim-build', 'engineering/build/#radiator_blades', 1600, 900, '!!window.buildSeq', 'window.buildSeq.start()', '#build-view', 8,
              then='!!window.buildSeq.ready', finish="window.buildSeq.select('radiator_blades')")
+        shot('luna-yard', 'engineering/build/#visit-ship', 1600, 900, '!!window.buildSeq', hide('.step-label') + "document.getElementById('vload').click()", '#build-view', 8,
+             then='!!(window.buildSeq.visit() && window.buildSeq.visit().live)', finish=hide('.step-label'))
         shot('sim-compare', 'engineering/compare/#P08', 1600, 900, '!!window.compare', 'window.compare.start()', '#stage', 8,
              then='!!window.compare.ready', finish="window.compare.select('P08')")
         chrome.close()

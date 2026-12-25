@@ -46,9 +46,18 @@ async function aroundStandIn() {
   assert.ok(ship.visible && followed.visible && followed.material === material && !yard.group.parent, 'the ship is not handed back as it was');
   assert.throws(() => Y.createYardScene(THREE, { ship, idOf: () => null }), RangeError);
 
-  const figures = [], withFigures = Y.createYardScene(THREE, { ship, idOf: o => o.name, createFigure: slot => { figures.push(slot); return new THREE.Group(); } });
-  assert.equal(figures.length, withFigures.slots.length + 1, 'a supplied figure stands at every place');
-  withFigures.dispose();
+  const suit = new THREE.MeshStandardMaterial(), roles = [], createFigure = ({ role }) => { roles.push(role); return new THREE.Mesh(new THREE.BoxGeometry(0.6, 1.9, 0.4).translate(0, 0.95, 0), suit); };
+  const staffed = Y.createYardScene(THREE, { ship, idOf: o => o.name }), places = name => { const found = []; staffed.group.traverse(o => { if (o.name === name) found.push(o); }); return found; };
+  staffed.staff(createFigure);
+  assert.deepEqual(roles.sort(), ['crew', 'fitter']);
+  const crowds = [...places('YARD_CREW'), ...places('people')], shown = crowds.map(place => place.children.filter(o => o.visible).flatMap(o => o.children.length ? o.children : [o]));
+  assert.ok(crowds.length >= 4 && shown.every(([figures, ...others]) => figures.material === suit && !others.length), 'a simple worker is left beside the supplied figures');
+  assert.equal(shown[0][0].count, staffed.slots.length, 'a supplied figure stands at every place in the yard');
+  assert.deepEqual(places('Visit_Worker')[0].children.filter(o => o.visible).map(o => o.name || o.material === suit), ['Visit_Worker_Foot_Restraint', true]);
+  let freed = 0;
+  suit.addEventListener('dispose', () => { freed++; });
+  staffed.dispose();
+  assert.ok(freed > 0, 'the supplied figures stay in memory');
   console.log('ok: stand-in ship', JSON.stringify(note));
 }
 

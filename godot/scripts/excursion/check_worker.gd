@@ -165,6 +165,13 @@ func run(host: WfExcursion) -> void:
 	notes["log"] = W.log_rec.duplicate()
 	if not W.complete():
 		fail("the shift is incomplete: next %s, done %s" % [W.next_step(), W.done.keys()])
+	# 8. the ending: the whole ship from outside, then back inside
+	await _ticks(180)
+	if h.ending.showing != "shift" or h.ending.remote_camera().is_empty():
+		fail("the finished shift does not show the ship from outside")
+	await press("exc.ops", true)
+	if h.ending.showing != "" or h.use_label() != "Use · select inspection":
+		fail("the ending does not lead back inside (%s)" % h.use_label())
 	# state continuity: the session holds every step and the profile
 	var sw: Dictionary = WfSession.worker
 	if (sw.get("done", {}) as Dictionary).size() != WfWorker.STEPS.size() or (sw.get("profile", {}) as Dictionary).size() != W.profile.size():
