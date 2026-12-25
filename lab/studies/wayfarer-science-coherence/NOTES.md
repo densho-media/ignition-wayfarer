@@ -10,7 +10,7 @@
 
 # wayfarer-science-coherence: notes
 
-A study: it reads the pages, the formulas behind them and public sources, and changes none of them. It adds no model of its own. Each
+A study: it reads the pages, the formulas behind them and public sources. Its scripts change none of them; #198 applied its corrections. It adds no model of its own. Each
 reference case puts a closed form or a published value beside the number that the existing owner (`src/wayfarer/`, `data/` or another
 study) gives. `REPORT.md` holds the result.
 
@@ -18,11 +18,15 @@ study) gives. `REPORT.md` holds the result.
 
 - `python3 lab/studies/wayfarer-science-coherence/check.py --list` prints all cases and entries.
 - `python3 lab/studies/wayfarer-science-coherence/check.py` also writes `results/coherence.json` and the report's tables.
+- `python3 lab/studies/wayfarer-science-coherence/views.py <built site>` compares the numbers shown on the pages with their owners and with
+  each other, and exits 1 on a disagreement. `--write` also writes `results/views.json` and the report's table.
 - `python3 -m unittest discover -s lab/studies/wayfarer-science-coherence/tests` runs the study's tests.
 
 What each file holds:
 
 - `cases.py`: the reference cases. A case agrees when the two values are within its stated tolerance.
+- `views.py`: the shown numbers, each with its owner and the sentence it stands in. A reworded sentence reads as a disagreement: change
+  the pattern with the page.
 - `references.toml`: public constants and values, with source, evidence class and how each was checked.
 - `register.toml`: the corrections. Each entry quotes the text it is about; `check.py` reports OPEN while that text is still in the
   file and TEXT CHANGED once somebody has edited it.

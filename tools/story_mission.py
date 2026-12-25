@@ -11,8 +11,10 @@ import shutil
 from pathlib import Path
 from html import escape as esc
 
+import science_values
 import shield_terms
 import story_fold
+from marks import mark
 from wos import SIM_NAME
 
 HEAD = '''
@@ -167,15 +169,17 @@ above the dry mass. The same trip home needs {num(return_t)} t of that with the 
 <p class="meta">An earlier flight of this leg with a heavier ship ({num(earlier["drive"]["departure_t"])} t) took {num(earlier["headline"]["trip_days"], 1)} days.</p>
 </section>
 <section id="dust"><h2>Dust met on the way</h2>
-<p>{st("PHYSICS")} Expected numbers of grains that would breach each face, from the dust-impacts environment through the DPA-1 faces: bare 5 mm faces, the Bow Shield behind
+<p>{mark("model")} Expected numbers of grains that would breach each face, from the dust-impacts environment through the DPA-1 faces: bare 5 mm faces, the Bow Shield behind
 its 2 m stand-off, and no credit for any field or plume. The design rule is {d["target_events"]:g} per mission. The small figures give the LOW to HIGH dust bracket.</p>
 <div class="scroll" tabindex="0"><table class="mr-dust"><thead><tr><th scope="col">Scenario (NOMINAL dust)</th>{dust_head}</tr></thead><tbody>{dust_rows}</tbody></table></div>
-<ul><li>{st("PHYSICS")} Braking engine first, the engine fronts and the stern disc lead into the dust:
+<ul><li>{mark("model")} Braking engine first, the engine fronts and the stern disc lead into the dust:
 {cnt(ref["exposure"]["engine_fronts"])} and {cnt(ref["exposure"]["stern_disc"])} on the reference leg, braking far out at {num(brake_start_au)}–{num(ref['r_end_AU'])} AU.
 Braking inbound through the Kuiper belt raises that to {cnt(sc["inbound"]["summary"]["exposure"]["engine_fronts"])} and {cnt(sc["inbound"]["summary"]["exposure"]["stern_disc"])}.
 The shortest leg stops inside the belt: {cnt(sc["short"]["summary"]["exposure"]["engine_fronts"])} and {cnt(sc["short"]["summary"]["exposure"]["stern_disc"])}.</li>
 <li>{st("OPEN")} The bow-first Bow Shield count ({cnt(ref["exposure"]["brow"])}) is the existing gap of the dust-impacts study: grains above about 7 µg defeat the 2 m stand-off. It stays open; this replay does not change it
 and does not show that the Bow Shield stops these grains.</li>
+<li>{mark("model")} These counts are probably too high: at 7 km/s our shield rule stops {science_values.shield_test()["stricter"]:.0f} times less mass than a double wall NASA has tested. Nothing
+tests either rule at cruise speed. <a href="../dust/#certainty">How sure is this?</a></li>
 <li>{st("CANDIDATE")} Engine out keeps the thrust: at the verified rating one diagonal pair at {100 * 2 * dr["cap_power_share"]:.0f} % power carries the whole flow, so the
 braking time and the dust count stay the same. Only the plume cover halves, and that cover is credited zero anyway.</li>
 <li>{st("CANDIDATE")} In the power loss ship-wide power is out for {A["power_loss_h"]["value"]:g} h. The first pair then recharges its seed fields, so the ship falls engine

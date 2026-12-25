@@ -3,17 +3,14 @@
 ## Result
 
 The physics on the pages is sound. The arithmetic for speed, energy, rocket flight, spin gravity and fusion energy matches closed forms and
-published values. What needs correcting is smaller and falls into four groups.
+published values. The study found 17 corrections (#190). Fourteen are applied to the pages and the studies behind them (#198), and every
+page now shows the same value, unit and status for the same quantity: see "Same value on every page". Four entries are open.
 
-- **Five wrong numbers.** The largest is on Dust protection, where the TNT comparison is 1,000 times too small. One of them is in a model:
-  the Energy budget page shows about half the real neutron share for the hottest fuel.
-- **Four places where two ships are mixed.** Today's ship leaves at 16,356 t with a 19.20 Mm/s exhaust. Fiji Drive, the flight to Mars,
-  the start-up page and one of the dust counts still use an earlier ship.
-- **Seven sentences that say more than is known**, mostly by treating the energy of a grain as if it were the damage.
-- **One model limit.** The shield rule behind the dust counts is stricter than NASA's tests at 7 km/s: it stops 39 times less mass. The counts
-  are therefore probably pessimistic, but nothing tests them at cruise speed.
-
-Nothing was changed on the pages. Each entry names the file, the correction and who should make it.
+- **One wrong number** on the walk page: 0.49 g at the feet instead of 0.50 g.
+- **Two ships in the flight to Mars.** Its scenario still flies an earlier 18,811 t ship. Today's ship leaves at 16,356 t.
+- **Two model limits.** The shield rule behind the dust counts is stricter than NASA's tests at 7 km/s: it stops 39 times less mass, so
+  the counts are probably too high, but nothing tests them at cruise speed. The engine ledger holds its D-D rate above 100 keV and so gives
+  2.9 % of the energy to neutrons, where the cross sections give 5.5 %. The pages say both; correcting either is a study of its own.
 
 ## What to say where
 
@@ -33,24 +30,37 @@ Nothing was changed on the pages. Each entry names the file, the correction and 
 <!-- register -->
 | Id | Kind | Shown now | Finding | Fix | Where | Next |
 | --- | --- | --- | --- | --- | --- | --- |
-| SC-01 | WRONG NUMBER | Every kilogram carries 11.5 TJ, 2.75 t of TNT (Dust protection) | 1,000 times too small. 11.5 TJ is 2,750 t of TNT; the study behind the page has it right, the page divides kilograms by a million and prints tonnes. | Divide by 1e3 and print 2,750 t (or 2.75 kt). | `tools/story_protection.py` | #198 |
-| SC-02 | WRONG NUMBER | the approved 16,356 t ship at 21.8 MN (0.5 g) (Fusion drive) | 21.8 MN on 16,356 t is 0.14 g. 0.5 g belongs to an earlier, lighter ship and is typed into the sentence. | Take the acceleration from operating_point.burn() and write the study's result file again. | `lab/studies/fusion-ignition/ledger.py` | #198 |
-| SC-03 | WRONG NUMBER | Neutron share 2.2 % at 1:1 fuel and 200 keV (Energy budget) | Above 100 keV the D-D rate is held at the end of its published fit, so the neutron share falls as the fuel gets hotter. From the cross sections it is 4.1 % at 200 keV and 3.5 % at 130 keV (shown 2.7 %). The reference point at 100 keV is right. The engine studies corrected this earlier; this page did not follow. | Use the existing vertex_source.sv(..., 'corrected') for the 130, 160 and 200 keV columns, write fusion.json again, and say on the page that D-He3 is held at 190 keV. | `lab/studies/selective-fusion/model.py` | #198 |
 | SC-04 | WRONG NUMBER | about 0.49 g at the feet (Walk inside) | The feet stand at 28 m and carry 0.50 g. 0.49 g is the value at the body's centre, as docs/LOCOMOTION.md says. | Write 0.50 g at the feet, 0.47 g at the head. This also shows that spin gravity falls with radius. | `web/interior/index.html` | owner of the walk page |
-| SC-05 | WRONG NUMBER | Most grains between the stars are about 0.3 µm across, marked as measured (Dust protection) | 0.3 µm is the radius of the mean grain Ulysses caught, 3e-16 kg. Across it is 0.6 µm, and about 8 times heavier than the 3.5e-17 kg the page's table gives. The Dust impacts page uses the right mass. Smaller grains are more common but are kept out of the inner Solar System. | Say that the average interstellar grain caught inside the Solar System is about 0.6 µm across, and use 3e-16 kg in the grain table of the physics record. | `tools/story_protection.py` | #198 |
-| SC-06 | TWO SHIPS | today's ship uses 21.8 MN of it, at 23.62 Mm/s (Fiji Drive) | Today's ship is 16,356 t with a 19.20 Mm/s exhaust. 23.62 Mm/s belongs to the 18,811 t Fiji design. At the same thrust the jet power differs by 23 %: 209 against 257 TW. | Name both ships in the sentence and give each its own exhaust speed. | `tools/story_fiji.py` | #198 |
-| SC-07 | TWO SHIPS | The flight to Mars flies 18,811 t at 23.62 Mm/s and starts at 0.118 g | The published ship starts at 0.136 g, 15 % more. The flight is right for its own ship: its speed change, frames and Sun gravity check out. | Either write the scenario again from today's ship through lab/studies/flight-state, or label it as the Fiji design wherever it is flown. Do not edit the numbers by hand. | `data/simulations/wf_flight_v1.json` | owner of the flight scenario, with #198 |
-| SC-08 | TWO SHIPS | Ignition at the mission point, 71.6 TW of fusion per engine (What breaks at start-up) | Today's operating point is 65.3 TW per engine. 71.6 TW is the engine study's earlier ship, 10 % more. The conclusion (thousands of times too much heat) is unchanged. | Call it the engine study's design point, or run the study again at 65.3 TW. The Fusion drive page already says that the study ran at 71.6 TW. | `lab/studies/ignition-failures/model.py` | #198 |
-| SC-09 | TWO SHIPS | about 6,714 grains per leg (Dust protection), 7,203 on The 0.016 c leg, and a third count on Dust impacts | The same dust model on three flights: the 18,811 t ship, today's 16,356 t ship, and an earlier plan with four burns of 117 days. The spread between them is far below the model's own band of 8 to 1,027,200, but the reader cannot see why they differ. | Use today's leg (results/leg_today.json) in all three, or name the flight beside each count, as Dust impacts already does. | `tools/story_protection.py` | #198 |
-| SC-10 | WORDING | The shield that stops grains of 3.42 g in a laboratory test stops only 7.28 µg at that speed (Dust impacts) | No such test was made. Both numbers are model output, and the model's own band at 7 km/s is 0.16 to 31 g. The fall by 470,000 follows from assuming that the stopped energy stays the same up to a speed 480 times beyond shield tests. | Say 'our model stops about 3 g at the speed of shield tests, and about 7 µg at cruise', marked as extrapolation. | `tools/story.py` | #198 |
-| SC-11 | WORDING | A 0.18 mm grain hits like a 1 t car at 48 km/h (Dust protection) | Only the energy is equal. The car has about 360,000 times the momentum, so the grain does not push the ship; it makes a small deep hole. How deep is extrapolated: the smallest grain through a bare 5 mm wall is 37 to 80 µm wide, depending on the crater rule. | Say 'carries the energy of', add that it pushes hundreds of thousands of times less, and keep energy (known) apart from damage (extrapolated). | `tools/story_protection.py` | #198 |
-| SC-12 | WORDING | Wayfarer cruises at 0.016 c (Dust protection) | 0.016 c is the target. Today's ship reaches it only with an assumed exhaust speed, and the four-engine drive study closes a full return at 0.0157 c. The hazard hardly changes: 0.0157 c carries 3.7 % less energy per grain. | Say 'Wayfarer's target speed is 0.016 c' once per page, before the first number that uses it. | `tools/story_protection.py` | #198 |
-| SC-13 | WORDING | 28 m from hub to floor (Science) | 28 m is measured from the axis the ring turns about, which is what sets the gravity. The hub's wall is not at the axis. | Write 'from the axis to the floor'. | `tools/story_how.py` | #198 |
-| SC-14 | WORDING | 3 g for days needs 6.9 times the drive power (Three ships); Human limits says 22 times | Both are right. 6.9 counts from a 0.5 g research ship, 22 from today's 0.14 g ship. Three ships does not say which. | Name the ship the factor starts from, and give 22 for today's ship. | `tools/story_fortress.py` | #198 |
-| SC-15 | WORDING | sized for its own drive: 0.19 g full (Three ships); 0.14 g elsewhere | 0.19 g is what the full ship's structure allows (30.1 MN). The drive gives 0.14 g (21.8 MN). | Write 'its drive gives 0.14 g; its structure allows 0.19 g when full'. | `tools/story_fortress.py` | #198 |
-| SC-16 | WORDING | 1000 K hotter after 29.5 ms (Fusion drive); 34 ms on What breaks at start-up | One study, two heat loads: 34 ms counts the burn's heat, 29.5 ms adds the heat of the driver that fires the fuel. | Use one of them on both pages, or name what is counted. | `tools/story_ignite.py` | #198 |
-| SC-17 | MODEL LIMIT | The shield rule behind every dust count (Dust impacts, Dust protection, The 0.016 c leg) | Checked against a double wall NASA has tested at 7 km/s, the rule stops 39 times less mass (0.0098 g against 0.38 g, or 3.4 times in width). Even its most generous case stops 4 times less. If NASA's fit is stretched to the ship's 2 m spacing the gap is 23 times. A more tolerant rule would lower the dust counts; by how much was not calculated. Nothing tests either rule at cruise speed. | Keep the rule, because it errs on the safe side, but say so beside the counts. Do not tune it to one test. A better rule is a study of its own. | `lab/studies/dust-impacts/imports/vertex_2_6_874dca7/protect.py` | #198 for the wording; a separate study for the rule |
+| SC-07 | TWO SHIPS | The flight to Mars flies 18,811 t at 23.62 Mm/s and starts at 0.118 g | The published ship starts at 0.136 g, 15 % more. The flight is right for its own ship: its speed change, frames and Sun gravity check out. | Either write the scenario again from today's ship through lab/studies/flight-state, or label it as the Fiji design wherever it is flown. Do not edit the numbers by hand. | `data/simulations/wf_flight_v1.json` | owner of the flight scenario |
+| SC-17 | MODEL LIMIT | The shield rule behind every dust count (Dust impacts, Dust protection, The 0.016 c leg) | Checked against a double wall NASA has tested at 7 km/s, the rule stops 39 times less mass (0.0098 g against 0.38 g, or 3.4 times in width). Even its most generous case stops 4 times less. If NASA's fit is stretched to the ship's 2 m spacing the gap is 23 times. A more tolerant rule would lower the dust counts; by how much was not calculated. Nothing tests either rule at cruise speed. | The pages now say beside the counts that the rule is stricter than the test. Do not tune it to one test. A better rule is a study of its own. | `lab/studies/dust-impacts/imports/vertex_2_6_874dca7/protect.py` | a separate study for the rule |
+| SC-18 | MODEL LIMIT | 2.9 % of the target burn's energy in neutrons (Fusion drive) | The target burn runs up to about 150 keV, but its D-D rate is held at the 100 keV end of the published fit. With rates from the cross sections the neutron share is 5.5 %, the X-ray share 84 % instead of 85 % and the yield 7 % lower. The page now gives both neutron shares. The heat, nozzle and pulse results downstream still rest on the lower one; the conclusion (far too much heat) only gets firmer. | Run the drive ledger and the engine studies that read it again with vertex_source.sv(..., 'corrected'). That recalibrates the target, so it is a study of its own. | `lab/studies/fusion-ignition/ledger.py` | a separate study for the engine ledger |
 <!-- end register -->
+
+## Same value on every page
+
+`views.py` reads the built site. It takes each number out of the sentence that shows it and compares it with its owner, to the digits
+shown. It also checks that a row shared by several "How sure is this?" tables has the same value, range and status in each.
+
+<!-- views -->
+| Quantity | Owner | Unit | Shown on |
+| --- | --- | --- | --- |
+| Target speed | 4797 | km/s | dust 4,797, protection 4,797, protection 0.016, fusion-ignition 0.016 |
+| Energy of 1 kg of dust at the target speed | 11.5 | TJ | protection 11.5, protection 2,750, protection 11.5, dust 11.5, dust 2.75 |
+| Departure mass of today's ship | 16,356 | t | fiji-drive 16,356, mission 16,356, fusion-ignition 16,356 |
+| Exhaust speed of today's ship | 19,201 | km/s | fiji-drive 19.20, fiji-drive 19,201, fusion-ignition 19,201 |
+| Thrust of today's ship | 21.77 | MN | fiji-drive 21.8, fusion-ignition 21.8, first-ignition 21.8, human-g 21.8 |
+| Acceleration of today's ship at departure | 0.1357 | g | fusion-ignition 0.14, fortress 0.14, human-g 0.14, mission 0.136, ignition 0.14, first-ignition 0.14 |
+| Drive power for 3 g, over today's | 22.1 | times | fortress 22, human-g 22 |
+| Jet power of today's ship | 209 | TW | fusion 209, fusion 209, fusion-ignition 209.0 |
+| Fusion power per engine of today's ship | 65.32 | TW | ignition 65.32, ignition 65.3, fusion-ignition 65.3 |
+| Heat over radiators at start-up, from the burn | 6720 | times | ignition 6,720, ignition 6,720 |
+| The same at today's power | 6132 | times | ignition 6,132, ignition 6,132 |
+| Start-up with the driver's heat: time to 1000 K hotter | 29.47 | ms | ignition 29, fusion-ignition 29.5 |
+| Neutron share, steady burn at 100 keV and 1:1 fuel | 3.345 | % | fusion 3.3, fusion 3.3, fusion-ignition 3.3 |
+| Neutron share, steady burn at 200 keV and 1:1 fuel | 4.108 | % | fusion 4.1 |
+| Grains past the Bow Shield, one leg of today's ship | 7203 | grains | dust 7,203, protection 7,203, mission 7,203 |
+| Shield rule: mass stopped, NASA's test over ours | 39.15 | times | dust 39, protection 39, mission 39 |
+<!-- end views -->
 
 ## Reference cases
 
@@ -80,11 +90,12 @@ SPD-5 both columns belong to this study: a closed form and a numerical check of 
 | FUS-3 | D-³He reactivity at 100 keV | 1.6e-16 | 1.72e-16 | cm³/s | +7.4 % | the two published fits differ by 7 % | FITTED | nrl |
 | FUS-4 | D-D reactivity at 100 keV, both branches | 4.5e-17 | 4.93e-17 | cm³/s | +9.5 % | the two published fits differ by 9 % | FITTED | nrl |
 | FUS-5 | D-T reactivity at 100 keV | 8.5e-16 | 8.45e-16 | cm³/s | -0.62 % | the two published fits differ by 1 % | FITTED | nrl |
-| FUS-6 | Neutron share of the Energy budget page at 1:1 fuel and 200 keV, against rates from the cross sections | 0.04108 | 0.02187 | fraction | -47 % (does not agree) | cross sections about 5 %; D-³He is held at 190 keV in both | FITTED | bosch_hale |
+| FUS-6 | Neutron share of the Energy budget page at 1:1 fuel and 200 keV, against rates from the cross sections | 0.04108 | 0.04108 | fraction | none | cross sections about 5 %; D-³He is held at 190 keV in both | FITTED | bosch_hale |
 | FUS-7 | The same share at the page's reference point, 100 keV | 0.03345 | 0.03345 | fraction | none | inside the range of the fit | FITTED | bosch_hale |
 | IGN-1 | Length of the 0 to 1.5 g First Ignition ramp to 0.016 c | 7.548 | 7.548 | d | none | exact for a linear ramp | THEORY | mechanics |
 | IGN-2 | Last day the runaway ship can still stop | 39.37 | 39.37 | d | none | exact for the assumed 1.67 times power, which is fiction | SPECULATIVE | mechanics |
-| IGN-3 | Fusion power per engine at the ship's operating point, against the start-up page | 65.32 | 71.58 | TW | +9.6 % (does not agree) | both are design values; the difference is two ships | CANON | mechanics |
+| IGN-3 | Fusion power per engine at the ship's operating point, against the start-up page's "Today's power" | 65.32 | 65.32 | TW | none | a design value; the page also names the 71.6 TW the engine was studied at | CANON | mechanics |
+| FUS-8 | Neutron share of the Fusion drive's target burn, D-D rates from the cross sections against rates held at 100 keV | 0.05547 | 0.02869 | fraction | -48 % (does not agree) | the target peaks near 150 keV; the page gives both values | FITTED | bosch_hale |
 | GRV-1 | Spin gravity at the floor, 28 m from the axis at 4 turns a minute | 0.501 | 0.501 | g | none | exact for a rigid ring | THEORY | mechanics |
 | GRV-2 | Spin gravity at a standing person's head, 26.2 m from the axis | 0.4688 | 0.4688 | g | none | proportional to radius: 6.4 % less than at the feet | THEORY | mechanics |
 | GRV-3 | Spin gravity half way up a spoke, 14 m from the axis | 0.2505 | 0.2505 | g | none | half the floor value; zero at the axis | THEORY | mechanics |
@@ -92,7 +103,7 @@ SPD-5 both columns belong to this study: a closed form and a numerical check of 
 | PRP-1 | Mass ratio of one burn to 0.016 c | 1.284 | 1.284 | ratio | none | exact for the assumed exhaust speed | THEORY | mechanics |
 | PRP-2 | Length of the first burn at constant thrust | 36.91 | 36.91 | d | none | exact for the assumed thrust and exhaust speed | THEORY | mechanics |
 | PRP-3 | Distance flown in the first burn | 49 | 49 | AU | none | solar gravity ignored, under 1 % | THEORY | mechanics |
-| PRP-4 | Jet power at today's thrust | 209 | 209 | TW | -0.0058 % | exact; P = F v / 2 | THEORY | mechanics |
+| PRP-4 | Jet power at today's thrust | 209 | 209 | TW | none | exact; P = F v / 2 | THEORY | mechanics |
 | PRP-5 | Acceleration of today's ship at departure | 0.1357 | 0.1357 | g | none | exact; 0.17 g at the end of the burn | THEORY | mechanics |
 | PRP-6 | Pressure of a 132 T field | 6.933 | 6.901 | GPa | -0.45 % | exact; the drive study rounds the field to 131.7 T | THEORY | si |
 | FLT-1 | Exhaust speed of the flight, against today's ship | 19.2 | 23.62 | Mm/s | +23 % (does not agree) | both are assumed design values; the difference is two ships | CANON | mechanics |

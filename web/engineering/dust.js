@@ -496,7 +496,7 @@ function paintHud(info) {
   if (mode === 'grain') {
     const r = gRes;
     hud.innerHTML = row('Speed', KMS(gv), `${sig(100 * gv / K.c, 2)} % of light`) + row('Energy', J(r.E_J), TNTF(r.tnt_kg))
-      + row('Per atom', EV(r.keV_per_u), 'kinetic energy per nucleon') + row('The grain', r.regime, `${M_(r.d_m)} across, ${KG(gm)}`)
+      + row('Per nucleon', EV(r.keV_per_u), 'a nucleon is one proton or neutron') + row('The grain', r.regime, `${M_(r.d_m)} across, ${KG(gm)}`)
       + row('Outcome', OUT[r.outcome], r.cloud_J_m2 != null ? `cloud ${N(r.cloud_J_m2)} J/m² on the skin, ${N(r.allow_J_m2)} allowed` : '', r.breach ? 'bad' : 'ok');
     $('clock').textContent = u < GT.approach ? `${sig(D.stack.standoff_m / gv * 1e6, 2)} µs from layer to skin` : u < GT.approach + GT.cross ? 'impact: slowed about 10⁶×' : 'after the impact';
     $('side-a').querySelector('small').textContent = `${OUT[gRef.outcome]}, ${J(gRef.E_J)}`;
@@ -530,7 +530,7 @@ function paintGrainPanel() {
   const tr = (l, a, b) => `<tr><td>${l}</td><td class="num">${a}</td><td class="num">${b}</td></tr>`;
   $('g-read').innerHTML = `<table><thead><tr><th></th><th>At 7 km/s</th><th>At ${esc(KMS(gv))}</th></tr></thead><tbody>
     ${tr('Energy', J(gRef.E_J), J(gRes.E_J))}${tr('As TNT', TNTF(gRef.tnt_kg), TNTF(gRes.tnt_kg))}
-    ${tr('Per atom', EV(gRef.keV_per_u), EV(gRes.keV_per_u))}${tr('The grain', esc(gRef.regime), esc(gRes.regime))}
+    ${tr('Per nucleon', EV(gRef.keV_per_u), EV(gRes.keV_per_u))}${tr('The grain', esc(gRef.regime), esc(gRes.regime))}
     ${tr('Crater it would dig in a thick plate', M_(gRef.crater_m), M_(gRes.crater_m))}
     ${tr('Outcome on the Bow Shield stack', `<b class="${gRef.breach ? 'bad' : 'ok'}">${OUT[gRef.outcome]}</b>`, `<b class="${gRes.breach ? 'bad' : 'ok'}">${OUT[gRes.outcome]}</b>`)}
     ${tr('Largest grain the stack stops', KG(lr), KG(ls))}</tbody></table>`;

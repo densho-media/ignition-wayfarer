@@ -1,0 +1,644 @@
+{
+ "study": "wayfarer-science-coherence",
+ "views": [
+  {
+   "quantity": "Target speed",
+   "unit": "km/s",
+   "owner": 4796.679328,
+   "page": "dust",
+   "shown": "4,797",
+   "agrees": true,
+   "value": 4797.0
+  },
+  {
+   "quantity": "Target speed",
+   "unit": "km/s",
+   "owner": 4796.679328,
+   "page": "protection",
+   "shown": "4,797",
+   "agrees": true,
+   "value": 4797.0
+  },
+  {
+   "quantity": "Target speed",
+   "unit": "km/s",
+   "owner": 4796.679328,
+   "page": "protection",
+   "shown": "0.016",
+   "agrees": true,
+   "value": 4796.679328
+  },
+  {
+   "quantity": "Target speed",
+   "unit": "km/s",
+   "owner": 4796.679328,
+   "page": "fusion-ignition",
+   "shown": "0.016",
+   "agrees": true,
+   "value": 4796.679328
+  },
+  {
+   "quantity": "Energy of 1 kg of dust at the target speed",
+   "unit": "TJ",
+   "owner": 11.504066287831265,
+   "page": "protection",
+   "shown": "11.5",
+   "agrees": true,
+   "value": 11.5
+  },
+  {
+   "quantity": "Energy of 1 kg of dust at the target speed",
+   "unit": "TJ",
+   "owner": 11.504066287831265,
+   "page": "protection",
+   "shown": "2,750",
+   "agrees": true,
+   "value": 11.506
+  },
+  {
+   "quantity": "Energy of 1 kg of dust at the target speed",
+   "unit": "TJ",
+   "owner": 11.504066287831265,
+   "page": "protection",
+   "shown": "11.5",
+   "agrees": true,
+   "value": 11.5
+  },
+  {
+   "quantity": "Energy of 1 kg of dust at the target speed",
+   "unit": "TJ",
+   "owner": 11.504066287831265,
+   "page": "dust",
+   "shown": "11.5",
+   "agrees": true,
+   "value": 11.5
+  },
+  {
+   "quantity": "Energy of 1 kg of dust at the target speed",
+   "unit": "TJ",
+   "owner": 11.504066287831265,
+   "page": "dust",
+   "shown": "2.75",
+   "agrees": true,
+   "value": 11.506
+  },
+  {
+   "quantity": "Departure mass of today's ship",
+   "unit": "t",
+   "owner": 16355.92777921767,
+   "page": "fiji-drive",
+   "shown": "16,356",
+   "agrees": true,
+   "value": 16356.0
+  },
+  {
+   "quantity": "Departure mass of today's ship",
+   "unit": "t",
+   "owner": 16355.92777921767,
+   "page": "mission",
+   "shown": "16,356",
+   "agrees": true,
+   "value": 16356.0
+  },
+  {
+   "quantity": "Departure mass of today's ship",
+   "unit": "t",
+   "owner": 16355.92777921767,
+   "page": "fusion-ignition",
+   "shown": "16,356",
+   "agrees": true,
+   "value": 16356.0
+  },
+  {
+   "quantity": "Exhaust speed of today's ship",
+   "unit": "km/s",
+   "owner": 19201.17208,
+   "page": "fiji-drive",
+   "shown": "19.20",
+   "agrees": true,
+   "value": 19200.0
+  },
+  {
+   "quantity": "Exhaust speed of today's ship",
+   "unit": "km/s",
+   "owner": 19201.17208,
+   "page": "fiji-drive",
+   "shown": "19,201",
+   "agrees": true,
+   "value": 19201.0
+  },
+  {
+   "quantity": "Exhaust speed of today's ship",
+   "unit": "km/s",
+   "owner": 19201.17208,
+   "page": "fusion-ignition",
+   "shown": "19,201",
+   "agrees": true,
+   "value": 19201.0
+  },
+  {
+   "quantity": "Thrust of today's ship",
+   "unit": "MN",
+   "owner": 21.770763000706356,
+   "page": "fiji-drive",
+   "shown": "21.8",
+   "agrees": true,
+   "value": 21.8
+  },
+  {
+   "quantity": "Thrust of today's ship",
+   "unit": "MN",
+   "owner": 21.770763000706356,
+   "page": "fusion-ignition",
+   "shown": "21.8",
+   "agrees": true,
+   "value": 21.8
+  },
+  {
+   "quantity": "Thrust of today's ship",
+   "unit": "MN",
+   "owner": 21.770763000706356,
+   "page": "first-ignition",
+   "shown": "21.8",
+   "agrees": true,
+   "value": 21.8
+  },
+  {
+   "quantity": "Thrust of today's ship",
+   "unit": "MN",
+   "owner": 21.770763000706356,
+   "page": "human-g",
+   "shown": "21.8",
+   "agrees": true,
+   "value": 21.8
+  },
+  {
+   "quantity": "Acceleration of today's ship at departure",
+   "unit": "g",
+   "owner": 0.13573060666682735,
+   "page": "fusion-ignition",
+   "shown": "0.14",
+   "agrees": true,
+   "value": 0.14
+  },
+  {
+   "quantity": "Acceleration of today's ship at departure",
+   "unit": "g",
+   "owner": 0.13573060666682735,
+   "page": "fortress",
+   "shown": "0.14",
+   "agrees": true,
+   "value": 0.14
+  },
+  {
+   "quantity": "Acceleration of today's ship at departure",
+   "unit": "g",
+   "owner": 0.13573060666682735,
+   "page": "human-g",
+   "shown": "0.14",
+   "agrees": true,
+   "value": 0.14
+  },
+  {
+   "quantity": "Acceleration of today's ship at departure",
+   "unit": "g",
+   "owner": 0.13573060666682735,
+   "page": "mission",
+   "shown": "0.136",
+   "agrees": true,
+   "value": 0.136
+  },
+  {
+   "quantity": "Acceleration of today's ship at departure",
+   "unit": "g",
+   "owner": 0.13573060666682735,
+   "page": "ignition",
+   "shown": "0.14",
+   "agrees": true,
+   "value": 0.14
+  },
+  {
+   "quantity": "Acceleration of today's ship at departure",
+   "unit": "g",
+   "owner": 0.13573060666682735,
+   "page": "first-ignition",
+   "shown": "0.14",
+   "agrees": true,
+   "value": 0.14
+  },
+  {
+   "quantity": "Drive power for 3 g, over today's",
+   "unit": "times",
+   "owner": 22.10260510633378,
+   "page": "fortress",
+   "shown": "22",
+   "agrees": true,
+   "value": 22.0
+  },
+  {
+   "quantity": "Drive power for 3 g, over today's",
+   "unit": "times",
+   "owner": 22.10260510633378,
+   "page": "human-g",
+   "shown": "22",
+   "agrees": true,
+   "value": 22.0
+  },
+  {
+   "quantity": "Jet power of today's ship",
+   "unit": "TW",
+   "owner": 209.01208334472994,
+   "page": "fusion",
+   "shown": "209",
+   "agrees": true,
+   "value": 209.0
+  },
+  {
+   "quantity": "Jet power of today's ship",
+   "unit": "TW",
+   "owner": 209.01208334472994,
+   "page": "fusion",
+   "shown": "209",
+   "agrees": true,
+   "value": 209.0
+  },
+  {
+   "quantity": "Jet power of today's ship",
+   "unit": "TW",
+   "owner": 209.01208334472994,
+   "page": "fusion-ignition",
+   "shown": "209.0",
+   "agrees": true,
+   "value": 209.0
+  },
+  {
+   "quantity": "Fusion power per engine of today's ship",
+   "unit": "TW",
+   "owner": 65.3162760452281,
+   "page": "ignition",
+   "shown": "65.32",
+   "agrees": true,
+   "value": 65.32
+  },
+  {
+   "quantity": "Fusion power per engine of today's ship",
+   "unit": "TW",
+   "owner": 65.3162760452281,
+   "page": "ignition",
+   "shown": "65.3",
+   "agrees": true,
+   "value": 65.3
+  },
+  {
+   "quantity": "Fusion power per engine of today's ship",
+   "unit": "TW",
+   "owner": 65.3162760452281,
+   "page": "fusion-ignition",
+   "shown": "65.3",
+   "agrees": true,
+   "value": 65.3
+  },
+  {
+   "quantity": "Heat over radiators at start-up, from the burn",
+   "unit": "times",
+   "owner": 6720.018368465492,
+   "page": "ignition",
+   "shown": "6,720",
+   "agrees": true,
+   "value": 6720.0
+  },
+  {
+   "quantity": "Heat over radiators at start-up, from the burn",
+   "unit": "times",
+   "owner": 6720.018368465492,
+   "page": "ignition",
+   "shown": "6,720",
+   "agrees": true,
+   "value": 6720.0
+  },
+  {
+   "quantity": "The same at today's power",
+   "unit": "times",
+   "owner": 6132.340651697371,
+   "page": "ignition",
+   "shown": "6,132",
+   "agrees": true,
+   "value": 6132.0
+  },
+  {
+   "quantity": "The same at today's power",
+   "unit": "times",
+   "owner": 6132.340651697371,
+   "page": "ignition",
+   "shown": "6,132",
+   "agrees": true,
+   "value": 6132.0
+  },
+  {
+   "quantity": "Start-up with the driver's heat: time to 1000 K hotter",
+   "unit": "ms",
+   "owner": 29.46567587993694,
+   "page": "ignition",
+   "shown": "29",
+   "agrees": true,
+   "value": 29.0
+  },
+  {
+   "quantity": "Start-up with the driver's heat: time to 1000 K hotter",
+   "unit": "ms",
+   "owner": 29.46567587993694,
+   "page": "fusion-ignition",
+   "shown": "29.5",
+   "agrees": true,
+   "value": 29.5
+  },
+  {
+   "quantity": "Neutron share, steady burn at 100 keV and 1:1 fuel",
+   "unit": "%",
+   "owner": 3.3450654885064925,
+   "page": "fusion",
+   "shown": "3.3",
+   "agrees": true,
+   "value": 3.3
+  },
+  {
+   "quantity": "Neutron share, steady burn at 100 keV and 1:1 fuel",
+   "unit": "%",
+   "owner": 3.3450654885064925,
+   "page": "fusion",
+   "shown": "3.3",
+   "agrees": true,
+   "value": 3.3
+  },
+  {
+   "quantity": "Neutron share, steady burn at 100 keV and 1:1 fuel",
+   "unit": "%",
+   "owner": 3.3450654885064925,
+   "page": "fusion-ignition",
+   "shown": "3.3",
+   "agrees": true,
+   "value": 3.3
+  },
+  {
+   "quantity": "Neutron share, steady burn at 200 keV and 1:1 fuel",
+   "unit": "%",
+   "owner": 4.107850743966904,
+   "page": "fusion",
+   "shown": "4.1",
+   "agrees": true,
+   "value": 4.1
+  },
+  {
+   "quantity": "Grains past the Bow Shield, one leg of today's ship",
+   "unit": "grains",
+   "owner": 7203.4,
+   "page": "dust",
+   "shown": "7,203",
+   "agrees": true,
+   "value": 7203.0
+  },
+  {
+   "quantity": "Grains past the Bow Shield, one leg of today's ship",
+   "unit": "grains",
+   "owner": 7203.4,
+   "page": "protection",
+   "shown": "7,203",
+   "agrees": true,
+   "value": 7203.0
+  },
+  {
+   "quantity": "Grains past the Bow Shield, one leg of today's ship",
+   "unit": "grains",
+   "owner": 7203.4,
+   "page": "mission",
+   "shown": "7,203",
+   "agrees": true,
+   "value": 7203.0
+  },
+  {
+   "quantity": "Shield rule: mass stopped, NASA's test over ours",
+   "unit": "times",
+   "owner": 39.147231418758004,
+   "page": "dust",
+   "shown": "39",
+   "agrees": true,
+   "value": 39.0
+  },
+  {
+   "quantity": "Shield rule: mass stopped, NASA's test over ours",
+   "unit": "times",
+   "owner": 39.147231418758004,
+   "page": "protection",
+   "shown": "39",
+   "agrees": true,
+   "value": 39.0
+  },
+  {
+   "quantity": "Shield rule: mass stopped, NASA's test over ours",
+   "unit": "times",
+   "owner": 39.147231418758004,
+   "page": "mission",
+   "shown": "39",
+   "agrees": true,
+   "value": 39.0
+  }
+ ],
+ "certainty": [
+  {
+   "quantity": "Speed",
+   "status": [
+    "target"
+   ],
+   "pages": [
+    "dust",
+    "protection"
+   ],
+   "agrees": true
+  },
+  {
+   "quantity": "Energy of a 1 µg grain",
+   "status": [
+    "phys"
+   ],
+   "pages": [
+    "dust",
+    "protection"
+   ],
+   "agrees": true
+  },
+  {
+   "quantity": "Smallest grain through a bare 5 mm wall",
+   "status": [
+    "model"
+   ],
+   "pages": [
+    "dust",
+    "protection"
+   ],
+   "agrees": true
+  },
+  {
+   "quantity": "Heaviest grain the Bow Shield stops",
+   "status": [
+    "model"
+   ],
+   "pages": [
+    "dust",
+    "protection"
+   ],
+   "agrees": true
+  },
+  {
+   "quantity": "Our shield rule against a tested shield",
+   "status": [
+    "model"
+   ],
+   "pages": [
+    "dust",
+    "protection"
+   ],
+   "agrees": true
+  },
+  {
+   "quantity": "Grains past the Bow Shield, one leg of today's ship",
+   "status": [
+    "model"
+   ],
+   "pages": [
+    "dust",
+    "protection"
+   ],
+   "agrees": true
+  },
+  {
+   "quantity": "Energy of one D–³He reaction",
+   "status": [
+    "phys"
+   ],
+   "pages": [
+    "fusion"
+   ],
+   "agrees": true
+  },
+  {
+   "quantity": "How often nuclei fuse at 100 keV",
+   "status": [
+    "phys"
+   ],
+   "pages": [
+    "fusion"
+   ],
+   "agrees": true
+  },
+  {
+   "quantity": "D–³He above 190 keV",
+   "status": [
+    "open"
+   ],
+   "pages": [
+    "fusion"
+   ],
+   "agrees": true
+  },
+  {
+   "quantity": "Neutron share at 100 keV, 1:1 fuel",
+   "status": [
+    "model"
+   ],
+   "pages": [
+    "fusion"
+   ],
+   "agrees": true
+  },
+  {
+   "quantity": "Heat over radiators",
+   "status": [
+    "model"
+   ],
+   "pages": [
+    "fusion"
+   ],
+   "agrees": true
+  },
+  {
+   "quantity": "Jet power the ship asks for",
+   "status": [
+    "target"
+   ],
+   "pages": [
+    "fusion"
+   ],
+   "agrees": true
+  },
+  {
+   "quantity": "Keeping such a burn alight",
+   "status": [
+    "open"
+   ],
+   "pages": [
+    "fusion"
+   ],
+   "agrees": true
+  },
+  {
+   "quantity": "Fusion power per engine",
+   "status": [
+    "target"
+   ],
+   "pages": [
+    "ignition"
+   ],
+   "agrees": true
+  },
+  {
+   "quantity": "Heat over radiators, from the burn",
+   "status": [
+    "model"
+   ],
+   "pages": [
+    "ignition"
+   ],
+   "agrees": true
+  },
+  {
+   "quantity": "The same with the heat of the driver",
+   "status": [
+    "model"
+   ],
+   "pages": [
+    "ignition"
+   ],
+   "agrees": true
+  },
+  {
+   "quantity": "Time until the engine is 1000 K hotter",
+   "status": [
+    "model"
+   ],
+   "pages": [
+    "ignition"
+   ],
+   "agrees": true
+  },
+  {
+   "quantity": "Life of the nearest magnet",
+   "status": [
+    "model"
+   ],
+   "pages": [
+    "ignition"
+   ],
+   "agrees": true
+  },
+  {
+   "quantity": "A burn quiet enough to hold",
+   "status": [
+    "open"
+   ],
+   "pages": [
+    "ignition"
+   ],
+   "agrees": true
+  }
+ ]
+}

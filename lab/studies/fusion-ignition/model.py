@@ -36,6 +36,7 @@ import study_inputs  # noqa: E402
 import vertex_engine as ve  # noqa: E402
 import vertex_magnet as vm  # noqa: E402
 import vertex_radiation as vr  # noqa: E402
+import vertex_source as vs  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ledger as LG  # noqa: E402
 import chapters as CH  # noqa: E402
@@ -246,13 +247,13 @@ def lawson(Te_over_Ti=1.0):
     return out
 
 
-def reactivities():
+def reactivities(s):
     out = []
     for k in range(50):
         T = 10 ** (0.7 + 1.9 * k / 49)
         row = [r3(T)]
         for rx in ('DHe3', 'DDn', 'DDp', 'DT'):
-            row.append(r3(vr.sigma_v(rx, min(T, vr.BH_VALID_KEV[rx] * 2.5))))
+            row.append(r3(vs.sv(s, rx, T, 'corrected')))
         out.append(row)
     return out
 
@@ -280,8 +281,8 @@ def burns(s):
 
 
 def plasma(s):
-    return dict(cls='CALCULATED', source='vertex_radiation.sigma_v (Bosch-Hale), brems_W_m3 (relativistic)',
-                reactivity_fields=['T_keV', 'DHe3', 'DDn', 'DDp', 'DT'], reactivity=reactivities(),
+    return dict(cls='CALCULATED', source='vertex_source.sv (Bosch-Hale fits to their limit, cross sections above it; D-3He held at 190 keV), brems_W_m3 (relativistic)',
+                reactivity_fields=['T_keV', 'DHe3', 'DDn', 'DDp', 'DT'], reactivity=reactivities(s),
                 lawson_fields=['T_keV', 'n_tau_m3_s', 'brems_over_fusion'], lawson=dict(thermal=lawson(1.0), hot_ion=lawson(0.5)),
                 dt_ref=dict(n_tau_min=1.5e20, note='D-T, for scale: about 1.5e20 m^-3 s near 25 keV (textbook ignition)'),
                 burn=burns(s))
@@ -446,7 +447,7 @@ def problems(imp, th=None):
 
 def inputs_hash():
     h = hashlib.sha256()
-    for p in [HERE / 'model.py', HERE / 'ledger.py', HERE / 'chapters.py', *CH.EXTRACT, *([CH.OPTIM] if CH.OPTIM.exists() else []), *([CH.PULSE] if CH.PULSE.exists() else []), CH.ASF, ROOT / 'references/evidence/vertex_source.json', IMPORT, THERMAL, SOURCE, IGNITION, FUSION, ROOT / 'data/wayfarer_3d.toml', ROOT / 'src/wayfarer/vertex_radiation.py',
+    for p in [HERE / 'model.py', HERE / 'ledger.py', HERE / 'chapters.py', *CH.EXTRACT, *([CH.OPTIM] if CH.OPTIM.exists() else []), *([CH.PULSE] if CH.PULSE.exists() else []), CH.ASF, ROOT / 'references/evidence/vertex_source.json', IMPORT, THERMAL, SOURCE, IGNITION, FUSION, ROOT / 'data/wayfarer_3d.toml', ROOT / 'src/wayfarer/vertex_radiation.py', ROOT / 'src/wayfarer/vertex_source.py',
               ROOT / 'src/wayfarer/vertex_magnet.py', ROOT / 'src/wayfarer/vertex_engine.py', *study_inputs.input_paths()]:
         h.update(p.read_bytes())
     return h.hexdigest()[:16]
@@ -462,6 +463,7 @@ def build():
              accounting=accounting(s, nd, eng, pl, ch, nu), ledger=LG.build(s, nd, imp, geo_sky=th['reconcile']['geometry_sky']),
              modeled=dict(cls='IMPORTED', source='lab/studies/ignition-failures results reference (Vertex 1.5-1.8 ledger)',
                           heat_over=ign['reference']['ratio'], burn_heat_over=ign['reference']['burn_ratio'], melt_s=ign['reference']['melt_s'],
+                          burn_melt_s=next(c['melt_s'] for c in ign['checks'] if c['label'] == 'no driver'),
                           coil=ign['reference']['coil'], coil_life_s=ign['reference']['coil_life_s'], driver_W=ign['reference']['driver_W'],
                           bank_empty_s=ign['constants']['bank_J'] / ign['reference']['driver_W']),
              classes=dict(SPEC='ship parameter', CALCULATED='computed by a model', SAMPLED='test particles or a grid of model runs',

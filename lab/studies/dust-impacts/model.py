@@ -334,7 +334,7 @@ def build():
                       'target_events': P.TARGET, 'amu': AMU, 'ev': EV, 'tnt': TNT, 'brow_area': BROW_AREA, 'eng_area': ENG_AREA},
         'stack': STACK, 'regimes': [list(r) for r in REGIMES], 'regime_sources': REGIME_SOURCES,
         'speeds': [list(s) for s in SPEEDS], 'masses': [list(m) for m in MASSES],
-        'largest_stopped_kg': largest,
+        'largest_stopped_kg': largest, 'largest_stopped_cruise_range_kg': [f(largest_stopped(V_CRUISE, c) for c in CASES) for f in (min, max)],
         'trip': {c: {'meta': t['meta'], 'phases': t['phases'], 'brow_defeat_E_J': t['brow_defeat_E_J'],
                      'cols': list(t['rows'][0].keys()), 'rows': [list(r.values()) for r in t['rows']]} for c, t in trips.items()},
         'trip_items': {k: v[1] for k, v in TRIP_ITEMS.items()},
