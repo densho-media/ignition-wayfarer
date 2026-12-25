@@ -18,6 +18,7 @@ import { applyHeroLook, HERO_SKY } from './hero-look.js';
 import * as A from './appearance.js';
 import { patchShield } from './shield.js';
 import { createBatches, createEdges } from './batch.js';
+import { createDepth } from './depth.js';
 import { volumePlume } from './plume.js';
 import { createViewControls, showHelp } from './view-controls.js';
 import { ENGINE_WORDS, leadingState } from './engine-words.js';
@@ -202,12 +203,20 @@ function batchedHoloMaterial(engine) {
   return batchedHolo.get(engine);
 }
 let together = new Set(), alone = [];    // the ship's meshes the batches draw, and those the renderer still visits one by one
+// The fitted depth is for the ship by itself: a tool that cuts it open, adds to it or runs its engines keeps the logarithmic one.
+let depth = null;
+const stillParts = [];
+const IN_THE_SHIP = new Set(['parts_batch', 'holo_edges', HERO_SKY]);
+const shipAlone = () => !cut && !inspector?.active() && ![...moving].some(m => m.visible)
+  && scene.children.every(o => !o.visible || o === model || o.isLight || IN_THE_SHIP.has(o.name));
 function draw() {
   if (!batches) { renderer.render(scene, camera); return; }
   const everything = scene.children;
+  const drawnParts = shipAlone() ? stillParts : null;
   const outlines = outlineLines.filter(l => together.has(l.parent));       // an outline belongs to its mesh, which is not visited here
   scene.children = [...everything.filter(o => o !== model), ...alone, ...outlines];    // the thousands of batched parts are not walked in every frame
-  try { renderer.render(scene, camera); } finally { scene.children = everything; }
+  depth ??= createDepth({ renderer, scene, camera, sky: scene.getObjectByName(HERO_SKY) });
+  try { depth.render(drawnParts); } finally { scene.children = everything; }
 }
 function drawTogether() {
   if (!batches) return;
@@ -1416,7 +1425,9 @@ function keepStill() {
   };
   for (const r of records) for (const mesh of r.meshes) {
     mesh.geometry.boundingBox ?? mesh.geometry.computeBoundingBox();
-    partBounds.push({ box: mesh.geometry.boundingBox.clone().applyMatrix4(mesh.matrixWorld), sphere: tightSphere(mesh.geometry).clone().applyMatrix4(mesh.matrixWorld) });
+    const part = { box: mesh.geometry.boundingBox.clone().applyMatrix4(mesh.matrixWorld), sphere: tightSphere(mesh.geometry).clone().applyMatrix4(mesh.matrixWorld) };
+    partBounds.push(part);
+    if (!moving.has(mesh)) stillParts.push(part);
   }
   batches = createBatches({ scene, meshes: records.flatMap(r => r.meshes), moves: mesh => moving.has(mesh) });
 }
@@ -1490,7 +1501,7 @@ async function load() {
                       drive: () => ({ engines: { ...driveState.engines }, chosen: [...driveState.chosen], schedule: schedule.length,
                                       hot: Object.fromEntries(hotLevel), clock: driveClock }),
                       chooseEngines: list => { driveState.chosen = new Set(list); syncDrive(); },
-                      inspect: () => inspector, openEngine, openFuel, fuel: () => fuel, openFixture, fixture: () => fixture, openBlade, blade: () => blade, moving: () => !!flight || !slide.equals(slideTo), shipInView, draw, wake, budget: RENDER_BUDGET };
+                      inspect: () => inspector, openEngine, openFuel, fuel: () => fuel, openFixture, fixture: () => fixture, openBlade, blade: () => blade, moving: () => !!flight || !slide.equals(slideTo), shipInView, draw, depth: () => depth, wake, budget: RENDER_BUDGET };
   // Any call into the page from outside (the checks, the console) is a change: draw now, and again when an asynchronous call settles.
   for (const [k, f] of Object.entries(window.wayfarer)) {
     if (typeof f !== 'function' || k === 'wake' || k === 'draw' || k === 'moving') continue;
