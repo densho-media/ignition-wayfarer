@@ -14,7 +14,8 @@ const MANIFEST := "res://generated/manifest_docked.json"
 const SCENES := {"interior": "res://scenes/excursion.tscn", "exterior": "res://scenes/eva_ops.tscn", "helm": "res://scenes/helm.tscn"}
 const STORE := "wayfarerSession"        # sessionStorage key (web): the clock, place and switches survive a page reload
 const EVA_CLEAR_OF_BURNS_S := 600.0
-const PUBLISH_S := 2.0                  # window.wayfarerSession and the place lookup, every two seconds (a ~6k-part scan)
+const PUBLISH_S := 2.0                  # window.wayfarerSession and the place lookup, every two seconds
+const PLACE_SCAN_S := 0.5               # the lookup reads ~6k parts: spread over this time, so that no single frame pays for it
 const SCHEMA := 1
 const NOT_A_PLACE := ["character", "drone_proxy"]   # the visitor's own body and the drones move with them: never "where" they are
 
@@ -51,6 +52,8 @@ var locate_ms := 0.0                    # the last place lookup's cost
 var _locator := Callable()              # the current perspective: returns the visitor's world position
 var _switch_t0 := -1
 var _switch_from := ""
+var _leaving_for := ""
+var _scan := {}                         # the place lookup under way: {next, node, distance2}
 var _since_publish := 0.0
 
 func _ready() -> void:
@@ -99,10 +102,24 @@ func flight_line() -> String:
 
 func _process(dt: float) -> void:
 	_since_publish += dt
-	if _since_publish >= PUBLISH_S:
+	if not _scan.is_empty():
+		_scan_on(dt)
+	elif _since_publish >= PUBLISH_S:
 		_since_publish = 0.0
-		_locate()
+		if _locator.is_valid() and not _index.is_empty():
+			_scan = _new_scan()
+		else:
+			publish()
+
+func _scan_on(dt: float) -> void:
+	var p = _locator.call() if _locator.is_valid() else null
+	if not p is Vector3 or _scan["next"] >= _index.size():
+		if p is Vector3:
+			_stand_near(_part_found(_scan))
+		_scan = {}
 		publish()
+		return
+	_scan_parts(_scan, p, ceili(_index.size() * dt / PLACE_SCAN_S))
 
 ## The ship scene of the package, loaded on first use and kept for the session (the other perspective reuses it).
 func ship_scene() -> PackedScene:
@@ -113,6 +130,7 @@ func ship_scene() -> PackedScene:
 		return null
 	var t0 := Time.get_ticks_usec()
 	_ship = load(SHIP)
+	WfPacks.release_file("ship")
 	_note({"what": "ship", "ms": roundi((Time.get_ticks_usec() - t0) / 1000.0), "reused": false})
 	return _ship
 
@@ -144,10 +162,12 @@ func enter(name: String, ship: Node, locator: Callable) -> void:
 	if perspective != "" and perspective != name and not place.is_empty():
 		arrived_from = place.duplicate()
 	perspective = name
+	_leaving_for = ""
 	if name != "helm":
 		_run_at_ship_time()
 	_locator = locator
 	_index.clear()
+	_scan = {}
 	if ship != null:
 		_collect(ship)
 	if _switch_t0 >= 0:
@@ -160,22 +180,31 @@ func enter(name: String, ship: Node, locator: Callable) -> void:
 		place = {"node": "", "id": "the helm", "zone": "FLIGHT", "assembly": "helm", "distance_m": 0.0, "perspective": name,
 			"clock_s": snappedf(clock_s, 0.01)}
 	publish()
+	WfWebPage.arrived()
 
 ## Change perspective (the walk's Outside, EVA's Inside): the session, its clock and the loaded ship stay; the scene changes.
+## In the split Web package the present scene goes on until the other one's resource packs are mounted (WfPacks) or the visitor stays.
 func switch(to: String) -> void:
-	if not SCENES.has(to) or to == perspective:
+	if not SCENES.has(to) or to == perspective or _leaving_for != "":
 		return
+	_leaving_for = to
+	_switch_t0 = Time.get_ticks_usec()
+	WfWebPage.leaving_for(to)
+	if not await WfPacks.ensure(to):
+		_leaving_for = ""
+		_switch_t0 = -1
+		return
+	await WfWebPage.answer_painted(get_tree())
 	_locate()
 	keeping.emit()
 	_switch_from = perspective
 	_run_at_ship_time()
-	_switch_t0 = Time.get_ticks_usec()
 	_locator = Callable()
 	_index.clear()
+	_scan = {}
 	WfWebPage.scene(to)
-	# deferred: a switch arrives inside the old scene's input handler, which still marks the event handled after this returns;
-	# in the split Web package the scene opens once its resource packs are mounted (WfPacks)
-	WfPacks.switch_to(SCENES[to], to)
+	# deferred: a switch arrives inside the old scene's input handler, which still marks the event handled after this returns
+	get_tree().change_scene_to_file.call_deferred(SCENES[to])
 
 ## The page asked for the spacewalk while eva_hold() forbids it: the walk opens and says why.
 func open_inside_instead() -> void:
@@ -223,31 +252,49 @@ func _locate() -> void:
 	if not p is Vector3:
 		return
 	var t0 := Time.get_ticks_usec()
-	var near := part_near(p)
-	if not near.is_empty():
-		place = near
-		place["perspective"] = perspective
-		place["clock_s"] = snappedf(clock_s, 0.01)
+	_stand_near(part_near(p))
 	locate_ms = (Time.get_ticks_usec() - t0) / 1000.0
+
+func _stand_near(near: Dictionary) -> void:
+	if near.is_empty():
+		return
+	place = near
+	place["perspective"] = perspective
+	place["clock_s"] = snappedf(clock_s, 0.01)
 
 ## The exported part of the current perspective's ship nearest a world point, by its manifest component ID ({} without a ship index).
 ## WF-7: the inspection names the component the drone observed with this.
 func part_near(p: Vector3) -> Dictionary:
-	var best: Node3D = null
-	var bd := INF
-	for e in _index:
-		var n = e[0]
+	var scan := _new_scan()
+	_scan_parts(scan, p, _index.size())
+	return _part_found(scan)
+
+func _new_scan() -> Dictionary:
+	return {"next": 0, "node": null, "distance2": INF}
+
+func _scan_parts(scan: Dictionary, p: Vector3, count: int) -> void:
+	var nearest = scan["node"]
+	var nearest2: float = scan["distance2"]
+	var first: int = scan["next"]
+	var after := mini(first + count, _index.size())
+	for i in range(first, after):
+		var n = _index[i][0]
 		if not is_instance_valid(n) or not (n as Node3D).is_inside_tree():
 			continue
-		var d := ((n as Node3D).global_transform * (e[1] as Vector3)).distance_squared_to(p)
-		if d < bd:
-			bd = d
-			best = n
-	if best == null:
+		var d2 := ((n as Node3D).global_transform * (_index[i][1] as Vector3)).distance_squared_to(p)
+		if d2 < nearest2:
+			nearest2 = d2
+			nearest = n
+	scan["node"] = nearest
+	scan["distance2"] = nearest2
+	scan["next"] = after
+
+func _part_found(scan: Dictionary) -> Dictionary:
+	if not is_instance_valid(scan["node"]):
 		return {}
-	var node := String(best.name)
+	var node := String(scan["node"].name)
 	var c := component(node)
-	return {"node": node, "id": c[0], "zone": c[1], "assembly": c[2], "distance_m": snappedf(sqrt(bd), 0.01)}
+	return {"node": node, "id": c[0], "zone": c[1], "assembly": c[2], "distance_m": snappedf(sqrt(float(scan["distance2"])), 0.01)}
 
 ## WF-7: the exported part a world point lies on: the part whose bounds are nearest the point (0 inside), the smallest of those within
 ## 5 cm. A point on a panel names the panel, not the nearest small part's centre. `prefix` limits it to component IDs that begin so.

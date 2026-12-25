@@ -367,5 +367,5 @@ func circuit(c: Dictionary) -> Dictionary:
 
 static func set_enabled(b: StaticBody3D, on: bool) -> void:
 	for ch in b.get_children():
-		if ch is CollisionShape3D:
+		if ch is CollisionShape3D and ch.disabled == on:
 			ch.set_deferred("disabled", not on)

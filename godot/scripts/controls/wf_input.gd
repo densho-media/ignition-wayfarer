@@ -336,6 +336,7 @@ static func _expand(table: Array) -> Array:
 	return out
 
 var ACTIONS: Array = BASE_ACTIONS + _expand(SCENE_ACTIONS)
+var _action_by_id := _by_id(ACTIONS)
 
 # Lessons in the induction order of Tale 26 TOUR-02 then Tale 27 STG-001 / STG-012 (move with handrails, then grab, push, release).
 # proof: the actions that must succeed (performed() by the scene) before the lesson counts as learned.
@@ -443,10 +444,13 @@ func _ready() -> void:
 # ---- registry -----------------------------------------------------------------------------------------------------------------------
 
 func action(id: String) -> Dictionary:
-	for a in ACTIONS:
-		if a.id == id:
-			return a
-	return {}
+	return _action_by_id.get(id, {})
+
+static func _by_id(actions: Array) -> Dictionary:
+	var out := {}
+	for a in actions:
+		out.get_or_add(a.id, a)
+	return out
 
 func lesson(id: String) -> Dictionary:
 	for l in LESSONS:
