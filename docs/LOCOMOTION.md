@@ -62,7 +62,7 @@ Everything here is PROTOTYPE or SIMULATION_ONLY. FLIGHT_EVA stays HOLD. The engi
   drum cannot turn the body round. While the body moves, the view turns along the path unless the visitor has just turned it. Without a
   tour the view decides, as before, once per key press.
 - **Ladder.** Use at the landing-well foot takes the crew-tube ladder. The camera looks along the tube with the ladder in view; the gravity
-  dial (`gravity_dial.gd`) shows the measured field from the deck's 0.49 g towards 0 g at the axis; toward the top the hands move faster
+  dial (`gravity_dial.gd`) shows the measured field at the body from the deck's 0.49 g towards 0 g at the axis; toward the top the hands move faster
   and the body swings more loosely. After one whole climb the dial offers to skip the rest of any later one (Jump key, or a tap). The
   climb clip's speed is its vertical travel (0.36 m/s). The ring has one deck: there are no stairs (owner, 2026-11-12: ladder only).
 
@@ -98,6 +98,35 @@ surface, when the body gets stuck, or when the camera comes closer to a surface 
 
 **Check** `-- --check-forward --tour` (`check_forward.gd`, WF_GODOT_FORWARD): the whole tour with the Forward key alone on the rails, never
 turning the view there and pressing Use where the body rests, then both drums and tube bends in both directions from four starting views.
+
+### The engineer on ring A
+
+The systems engineer comes round the ring to the landing well on the default start (`habitat_mentor.gd`, #200, SIMULATION_ONLY) and offers two
+things to try. Nothing waits for the engineer: the greeting can be declined, a lesson left by walking off and taken up again, and the levers
+worked alone with the engineer on the headset. Use and Ops do everything; the card (`mentor_card.gd`) is the only text.
+
+| Lesson | What the visitor does | What it runs on |
+| --- | --- | --- |
+| weight (`weight_lesson.gd`) | has a ball dropped from 1.45 m: it lands 31 cm beside the mark; walks with and against the spin; climbs past the yellow rings at 21, 14 and 7 m | `WfSpinFall`, exact free flight without air drag; the measured support load of the visitor's own body |
+| air and heat (`life_lesson.gd`) | stops and restarts the CO₂ unit and the cabin cooling, then follows the heat to the ring's outside | a training copy of `WfRingServices` for six people, time-lapsed; the ring's real services keep running |
+
+- **Places** come from `src/wayfarer/habitat_mentor.py` (`wf_habitat_mentor.json` in the package): the standing places and levers are placed
+  against the fit-out's own records, PROTOTYPE.
+- **The figure** (`deck_engineer.gd`) hangs on ring A's pivot and walks the corridor lane, opens doors ahead, and waits when the visitor falls
+  behind. The decks are flat, so their radius runs from 28.0 to 28.152 m; the feet follow the circuit's line, not one radius.
+- **Certainty.** The card marks physics, ship design and what is open (the area the ring's own heat-rejecting surfaces need).
+- **Limits.** Ring A only. Without the engineer's pack the walk is unchanged. The visitor's own hand doesn't visibly take the lever.
+
+**Check** `-- --check-mentor [--only=weight|life] [--shots=DIR]` (`check_mentor.gd`, WF_GODOT_MENTOR, in the web package's native checks):
+
+| check | result (2026-12-25) |
+| --- | --- |
+| ball against a separate step-by-step free flight | within 1.4 mm; falls 0.79 s, lands 0.31 m beside the mark |
+| weight at the body's centre: standing, with, against the spin | 0.486, 0.570, 0.410 g (0.501 g at the floor) |
+| weight in the tube at 21, 14, 7 m | 0.376, 0.250, 0.125 g |
+| CO₂ limit after the stop; heat limit after the stop | 9.6 h; 17 min |
+| the engineer's hand on the ball and under the lamp | 0.0 m off |
+| leading: widest gap, distance on arrival | 6.0 m, 4.0 m |
 
 ## Movement design (LOCO-003): why the first walk read as a robot
 

@@ -43,6 +43,21 @@ func ensure(perspective: String) -> void:
 	while _needs(perspective).any(func(p): return _pending.has(p)):
 		await get_tree().process_frame
 
+## Fetches a pack the scene can do without: false, and nothing said to the visitor, when it does not arrive.
+func fetch_optional(pack: String) -> bool:
+	if not _active or mounted.has(pack):
+		return true
+	if not index["packs"].has(pack) or not OS.has_feature("web"):
+		return false
+	JavaScriptBridge.eval("window.wayfarerPacks.get(%s, true)" % JSON.stringify(pack), true)
+	var t0 := Time.get_ticks_usec()
+	while _page_state(pack) == "loading":
+		await get_tree().process_frame
+	if not _page_state(pack).begins_with("ready"):
+		return false
+	_mount(pack, PAGE_DIR + _file(pack), "in the background", (Time.get_ticks_usec() - t0) / 1000.0)
+	return mounted.has(pack)
+
 func switch_to(scene: String, perspective: String) -> void:
 	await ensure(perspective)
 	get_tree().change_scene_to_file.call_deferred(scene)

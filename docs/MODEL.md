@@ -2301,6 +2301,8 @@ utility row.
   is a remote camera: a fixed ship-frame eye and target per station (`show_me.camera`), shown from the stationary ship while the step
   is open; the walk resumes where the trainee stood. The open station stays in reach until 1.5 reaches; stations not yet learned are
   offered first.
+- **The engineer on ring A (#200).** Teaches spin weight, air and heat by things to do, if the visitor wants ([LOCOMOTION.md](LOCOMOTION.md)
+  "The engineer on ring A").
 - **Worker shift (WF-6, #90).** On the default ring A start a generic worker climbs the crew tube (the goal panel shows apparent
   gravity ω²r and the Coriolis push), crosses the drum into the trunk, lets go into free float (a 0.4 m/s push, PROTOTYPE), catches a
   trunk handhold (rig `stages.trunk.handholds`), recovers onto the rail and checks in at the storeroom-port work station (PROTOTYPE

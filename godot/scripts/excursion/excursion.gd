@@ -23,6 +23,8 @@ const CLOSURE_S := 1.5           # PROTOTYPE display: a hatch, gate or door from
 const USE_REACH_S := 2.6         # PROTOTYPE: a hatch on the line is worked from its panel at the nearest rail stop, this far along the line
 const BRANCH_REACH_S := 2.0       # the ring B branch is taken from this far along the trunk (the hands carry the body to it)
 const OPENING_PACE_M_S := 0.25     # PROTOTYPE: the hands slow to this within BRANCH_REACH_S of ring B's opening when the guide leads into it
+const MENTOR_REACH_M := 3.2
+const MENTOR_TALKING_FIRST_M := 1.2
 const USE_REACH_M := 1.4         # a corridor door or the ladder foot from this far
 const TOUCH_RUN_PUSH := 0.9     # LOCO-003: the touch stick this far out (of its radius) runs
 const LADDER_LOOK_DOWN := 0.5    # LOCO-003: without a route, forward descends the ladder only with the view this far down the tube (cos 60 deg)
@@ -35,6 +37,9 @@ const ARM_PROBE_HEIGHTS_M := [1.12, 0.95, 0.78]
 const ARM_PROBE_ACROSS_M := [-0.25, -0.12, 0.0, 0.12, 0.25]
 const WALK_RADIUS_M := 0.30      # PROTOTYPE: shoulders and arms on a deck; the lines keep the rig profile's radius their clearances are derived for
 const LOOK_REST_S := 1.2         # the view turns along the path again this long after the visitor last turned it
+const EYE_DRAWN_RATE_S := 3.0
+const PAGE_BELOW_THE_VIEW_RAD := 0.22
+const PAGE_BESIDE_THE_VIEW_RAD := 0.45
 const PATH_VIEW_AHEAD_M := 0.5
 const LADDER_VIEW_PITCH := 0.95
 const CLIMB_HASTE := 0.8         # PROTOTYPE: a weightless climber pulls this much faster than one at the deck's full load
@@ -156,6 +161,7 @@ var arm_clearance: WfArmClearance = null
 var _lean_allowed := LEAN_FREE
 var gravity_dial: WfGravityDial = null
 var _look_rest_s := INF
+var _eye_drawn_to := Vector3.INF
 var _view_basis := Basis.IDENTITY
 var _view_kept := false
 var _room := ""
@@ -165,6 +171,8 @@ var resets := 0
 var worker: WfWorker = null        # WF-6 (#90): the generic worker's shift route on the default ring start
 var tour: WfHabitatTour = null     # the Habitat Tour (`--tour`, #interior-tour): checkpoints round both rings and back
 var tour_pointer: WfTourPointer = null
+var mentor: WfHabitatMentor = null
+var mentor_check: WfMentorCheck = null
 var ship_map: WfShipMap = null       # the 3D ship map (Map): the way to any checkpoint
 var _map_holds_body := false
 var set_view: WfSetView = null
@@ -351,6 +359,8 @@ func _ready() -> void:
 			WfSession.worker = {"done": dn, "profile": {}, "catch": {}, "log": {}}
 		if start_mode == "RING" and (tour_requested() or not shift_requested()):
 			_start_tour()
+			if WfHabitatMentor.available():
+				mentor = WfHabitatMentor.new(self)
 		else:
 			worker = WfWorker.new(self)
 		_airlock_marker()
@@ -394,6 +404,9 @@ func _ready() -> void:
 	elif "--check-helm" in OS.get_cmdline_user_args():
 		helm_check = WfHelmLookoutCheck.new()
 		helm_check.run(self)
+	elif "--check-mentor" in OS.get_cmdline_user_args():
+		mentor_check = WfMentorCheck.new()
+		mentor_check.run(self)
 	elif "--check-lap" in OS.get_cmdline_user_args():
 		lap_check = WfLapCheck.new()
 		lap_check.run(self)
@@ -1138,6 +1151,8 @@ func _physics_process(dt: float) -> void:
 		worker.step()
 	if tour != null:
 		tour.step()
+	if mentor != null:
+		mentor.step(dt)
 	_record()
 
 func _step_modes(dt: float) -> void:
@@ -1629,6 +1644,9 @@ func use() -> String:
 			var k := WfFrames.ring_index(line.zone)
 			if float(line.marks["port"]) - ls < USE_REACH_S:
 				return _open_port_gate(k)
+		if mentor != null and mentor.use_label() != "":
+			mentor.use()
+			return "mentor"
 		say(_nothing_here())
 		return ""
 	if deadship != null:
@@ -1647,6 +1665,9 @@ func use() -> String:
 	var ls_i := _learning_in_reach()
 	if ls_i >= 0 and (learning.open == ls_i or w == ""):
 		return "learn " + learning.advance(ls_i)
+	if w == "mentor":
+		mentor.use()
+		return "mentor"
 	if w == "ladder":
 		var L: WfLine = lines["ACCESS_" + "AB"[WfFrames.ring_index(walk_zone)]]
 		enter_line(L.id, L.length(), false)
@@ -1753,13 +1774,18 @@ func _walk_target() -> String:
 	var L: WfLine = lines["ACCESS_" + "AB"[WfFrames.ring_index(walk_zone)]]
 	if actor.global_position.distance_to(L.p[-1]) < USE_REACH_M:
 		cand["ladder"] = L.p[-1]
+	var mentor_acts := mentor != null and mentor.use_label() != ""
+	if mentor_acts and actor.global_position.distance_to(mentor.use_place()) < MENTOR_REACH_M:
+		cand["mentor"] = mentor.use_place()
 	for id in cand:
 		var to: Vector3 = (cand[id] as Vector3) - actor.global_position
 		var score := to.length() + (0.0 if to.dot(fwd) > 0.0 or to.length() < 0.6 else 0.8)     # within 0.6 m: at hand whichever way
+		if id == "mentor" and mentor.has_the_word():
+			score -= MENTOR_TALKING_FIRST_M
 		if score < bd:
 			bd = score
 			best = id
-	return best
+	return "mentor" if best == "" and mentor_acts and _learning_in_reach() < 0 else best
 
 func _door_in_reach() -> String:
 	var best := ""
@@ -1800,6 +1826,9 @@ func _toggle_door(id: String) -> String:
 
 ## O: the ship's operating change, asked at a trunk panel (the trainee holding still on a rail inside Wayfarer, in the SHIP frame).
 func ops() -> String:
+	if mentor != null and mentor.ops_label() != "":
+		mentor.ops()
+		return "mentor"
 	if ship_ops != null:
 		var so := ship_ops.ops()
 		if so != "":
@@ -1965,11 +1994,15 @@ func _process(dt: float) -> void:
 			rec["shipOps"] = ship_ops.record()
 		if tour != null:
 			rec["tour"] = tour.record()
+		if mentor != null:
+			rec["mentor"] = mentor.record()
 		if worker != null:
 			rec["worker"] = worker.record()
 			rec["inspection"] = WfInspection.record()
 		WfWebPage.publish("wayfarerWalk", rec)
 	var rc: Dictionary = learning.remote_camera() if learning != null else {}
+	if rc.is_empty() and mentor != null:
+		rc = mentor.remote_camera()
 	var f: Dictionary = _frame_pivot() if rc.is_empty() else frames["STATIONARY"]     # a station's remote camera rides the stationary ship
 	if view_root.get_parent() != f["node"]:
 		view_root.reparent(f["node"], false)
@@ -1980,6 +2013,7 @@ func _process(dt: float) -> void:
 	_look_rest_s = 0.0 if lk.length() > 1e-6 else _look_rest_s + dt
 	_keep_view_through_a_turn_of_the_body()
 	_turn_view_along_the_path(dt)
+	_follow_the_eye(dt)
 	var look := look_basis()
 	var up: Vector3 = loco.deck_up() if move == "WALK" else (line.at(ls)[1] as Vector3)
 	_body_visual(up)
@@ -2065,6 +2099,27 @@ func _toward_ladder() -> Vector3:
 func _look_along(direction: Vector3) -> Vector2:
 	var d := (ref_basis().inverse() * direction).normalized()
 	return Vector2(atan2(-d.x, -d.z), asin(clampf(d.y, -1.0, 1.0)))
+
+## Turns the view gently to a place (index pose) worth seeing now, beside the page on a phone; the visitor's own look ends it at once.
+func draw_the_eye_to(place: Vector3) -> void:
+	_eye_drawn_to = place
+	_look_rest_s = INF
+
+func _follow_the_eye(dt: float) -> void:
+	if _eye_drawn_to == Vector3.INF:
+		return
+	if _look_rest_s < LOOK_REST_S or move != "WALK":
+		_eye_drawn_to = Vector3.INF
+		return
+	var want := _look_along(_eye_drawn_to - actor.global_position - loco.deck_up() * EYE_UP)
+	if WfInput.compact():
+		want += Vector2(0.0, -PAGE_BELOW_THE_VIEW_RAD) if _upright() else Vector2(PAGE_BESIDE_THE_VIEW_RAD, 0.0)
+	var share := 1.0 - exp(-dt * EYE_DRAWN_RATE_S)
+	var turn := Vector2(angle_difference(yaw, want.x), want.y - pitch)
+	yaw += turn.x * share
+	pitch += turn.y * share
+	if turn.length() < 0.01:
+		_eye_drawn_to = Vector3.INF
 
 ## The view keeps its direction in space where the body's own up swings through the reference axis (the drum, the tube's elbows).
 func _keep_view_through_a_turn_of_the_body() -> void:
@@ -2185,7 +2240,7 @@ func _show_gravity_dial() -> void:
 		gravity_dial = WfGravityDial.new()
 		gravity_dial.skip_pressed.connect(skip_climb)
 		layer.add_child(gravity_dial)
-	gravity_dial.visible = move == "LINE" and line.zone != "SHIP" and ls >= float(line.marks["port"]) and _page() == null
+	gravity_dial.visible = move == "LINE" and line.zone != "SHIP" and ls >= float(line.marks["port"]) and (_page() == null or mentor != null and _page() == mentor.card)
 	if not gravity_dial.visible:
 		return
 	gravity_dial.size = Vector2(150, 160)
@@ -2570,7 +2625,7 @@ func _layout() -> void:
 			map_y = maxf(map_y, WfInput.touch.util_top(sz) + WfInput.touch.TARGET + 10.0)
 		ring_map.position = Vector2(sz.x - 162, map_y)
 		return
-	hud_width = {hud_goal: minf(760.0, sz.x - 290.0), hud_prompt: minf(900.0, sz.x - 36.0), hud_check: 420.0}
+	hud_width = {hud_goal: minf(760.0, sz.x - 290.0), hud_prompt: minf(900.0, sz.x - 36.0 - (WfMentorCard.WIDE_PX + 48.0 if mentor != null and mentor.card.visible else 0.0)), hud_check: 420.0}
 	ring_map.position = Vector2(sz.x - 250, 12)
 
 ## Text into a HUD box no wider than its words; it wraps at the box's widest (hud_width).
@@ -2598,6 +2653,8 @@ func _page() -> Control:
 		return ship_ops.panel
 	if learning != null and learning.panel.visible:
 		return learning.panel
+	if mentor != null and mentor.card.visible:
+		return mentor.card
 	return null
 
 ## On a phone a page takes the band between the top row and the touch buttons (WfPagePanel): the goal, prompt and map step aside while
@@ -2803,6 +2860,8 @@ func use_label() -> String:
 		if line.zone != "SHIP" and ls < float(line.marks["port"]) + 1e-6 and float(line.marks["port"]) - ls < USE_REACH_S \
 				and closures[_port_gate(WfFrames.ring_index(line.zone))]["value"] < 0.999:
 			return "Use · open gate"
+		if mentor != null and mentor.use_label() != "":
+			return "Use · " + mentor.use_label()
 		return ""
 	if deadship != null and deadship.use_label() != "":
 		return deadship.use_label()
@@ -2814,6 +2873,8 @@ func use_label() -> String:
 	var ls_i := _learning_in_reach()
 	if ls_i >= 0 and (learning.open == ls_i or w == ""):
 		return "Use · %s" % (learning.next_label() if learning.open == ls_i else "learn")
+	if w == "mentor":
+		return "Use · " + mentor.use_label()
 	if w == "ladder":
 		return "Use · climb ladder"
 	if w != "":
@@ -2846,11 +2907,14 @@ func touch_state() -> Dictionary:
 			acts.append(["exc.ops", deadship.ops_label(), "game"])
 	elif equipment != null and move == "WALK" and equipment.in_reach(actor.global_position, walk_zone):
 		acts.append(["exc.ops", "Ops · " + equipment.op_label(), "game"])
-	if move == "LINE" and line.id == "BOARD" and ls > float(hatch["OUTER_HATCH"]["gate"][1]) and not ctl.busy():
+	if mentor != null and mentor.ops_label() != "":
+		acts.append(["exc.ops", mentor.ops_label(), "game"])
+	elif move == "LINE" and line.id == "BOARD" and ls > float(hatch["OUTER_HATCH"]["gate"][1]) and not ctl.busy():
 		acts.append(["exc.ops", "Ops · undock" if ctl.mode == "DOCKED" else "Ops · dock", "game"])
-	acts.append(["exc.view", "View", "nav"])
+	if mentor == null or mentor.ops_label() == "":
+		acts.append(["exc.view", "View", "nav"])
 	var util := [["exc.map", "Map"], ["exc.eva", "Outside"], ["exc.helm", "Helm"]]
-	if tour != null:
+	if tour != null and not (mentor != null and mentor.has_the_word()):
 		acts.append(["exc.next", "Next", "nav"])
 	return {"move": "1d" if move == "LINE" else ("" if move == "FLOAT" else "2d"), "look": true, "actions": acts, "utility": util,
 		"stick_hint": ("climb / down" if on_ladder() else "up / down") if move == "LINE" else "move · rim runs",
@@ -2875,7 +2939,8 @@ func _action_lines() -> Array:
 	var out: Array = []
 	var use_now := use_label().trim_prefix("Use · ")
 	if move == "LINE":
-		if use_now != "" and use_now != "cycle drum":          # the step names what the drum does next
+		var said_on_the_card := mentor != null and mentor.card.visible and use_now == mentor.use_label()
+		if use_now != "" and use_now != "cycle drum" and not said_on_the_card:          # the step names what the drum does next
 			out.append("%s %s" % [key("exc.use"), use_now])
 		if float_push_label() != "" and worker != null:
 			out.append("%s let go" % key("exc.jump"))
@@ -2892,6 +2957,9 @@ func _action_lines() -> Array:
 		out.append("%s %s" % [key("exc.use"), use_now])
 	elif ls_i >= 0 and (learning.open == ls_i or target == ""):
 		out.append("%s %s" % [key("exc.use"), learning.next_label() if learning.open == ls_i else "learning point: " + learning.title(ls_i)])
+	elif target == "mentor":
+		if not mentor.card.visible:
+			out.append("%s %s" % [key("exc.use"), use_now])
 	elif target == "ladder":
 		out.append("%s climb the ladder" % key("exc.use"))
 	elif target != "":
@@ -3000,6 +3068,11 @@ func _update_hud() -> void:
 		ship_ops.update_panel(get_viewport().get_visible_rect().size)
 	if steps_open:
 		lines_out = _step_list()
+	if mentor != null:
+		var talked := mentor.card.visible
+		mentor.update_card(get_viewport().get_visible_rect().size)
+		if mentor.card.visible != talked:
+			_layout()
 	_page_hud()
 	hud_check.visible = not lines_out.is_empty() and not WfInput.compact()
 	_show_text(hud_check, "\n".join(lines_out))
