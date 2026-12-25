@@ -1,0 +1,132 @@
+class_name WfVoyageHelmCheck
+extends Node
+## #202 headless check of the voyage at the helm (res://scenes/helm.tscn -- --check-voyage-helm): the visitor's own buttons fly it. Moored
+## start, outside held under tow, the look ahead that leaves the flight bit for bit as it was, course to Mars, time warp and pause, taking
+## the controls and giving them back, the walk and back on the way, arrival, the recovery stop, the page store and the training flight.
+## Lives on the tree root; prints one WF_GODOT_VOYAGE_HELM line and quits.
+
+const TRAVEL_FRAMES := 420
+
+var fails := []
+var notes := {}
+var voyage: WfVoyage
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	_run()
+
+func expect(held: bool, what: String) -> void:
+	if not held:
+		fails.append(what)
+
+func _run() -> void:
+	WfSession.fly("voyage")
+	get_tree().reload_current_scene()
+	var helm = await _scene("helm")
+	voyage = WfSession.flight
+	expect(voyage.phase == "MOORED" and helm.voyage_helm.yard.visible, "the voyage starts moored in the drawn Yard")
+	expect(helm.solar.shown.has("MOON") and helm.solar.shown["MOON"]["ang_rad"] > deg_to_rad(10.0), "the Moon stands large beside the Yard")
+	await _look_ahead(helm)
+	await _choose(helm, "MARS")
+	expect(voyage.phase == "TOW" and voyage.target == "MARS", "choosing Mars calls the tugs (%s)" % voyage.phase)
+	await _press(helm, "helm.outside")
+	expect(WfSession.perspective == "helm" and helm.message.contains("held"), "nobody goes outside under tow")
+	await _press(helm, "helm.throttle_up", false)
+	expect(voyage.phase == "TOW" and not voyage.thrusting(), "the main engine stays locked at the Yard")
+	for k in 4:
+		await _press(helm, "helm.warp_up")
+	await _until(func(): return voyage.phase == "BURN", 30.0)
+	expect(voyage.phase == "BURN", "the engine lights once the ship is clear (%s)" % voyage.phase)
+	await _press(helm, "helm.pause")
+	var held_at := voyage.met
+	await _ticks(20)
+	expect(voyage.met == held_at, "pause stops the mission clock")
+	await _press(helm, "helm.pause")
+	await _press(helm, "helm.yaw_left")
+	await _press(helm, "helm.throttle_down")
+	expect(voyage.phase == "HAND" and voyage.warp() == 1.0, "steering gives the visitor the controls at normal time")
+	await _press(helm, "helm.guide")
+	expect(voyage.phase in ["CLEAR", "TURN", "BURN"] and voyage.target == "MARS", "guidance takes over again (%s)" % voyage.phase)
+	var hash_store := voyage.save()
+	var again := voyage.copy()
+	again.restore(JSON.parse_string(JSON.stringify(hash_store, "", true, true)))
+	expect(again.state_hash() == voyage.state_hash(), "the page store keeps the voyage bit for bit")
+	await _press(helm, "helm.inside")
+	var walk = await _scene("interior")
+	await _ticks(60)
+	notes["walk_line"] = WfSession.flight_line()
+	expect(walk.hud_status.text.contains("Flight T+") and WfSession.flight_line().contains("Mars"), "the walk names the voyage (%s)" % WfSession.flight_line())
+	WfInput.trigger("exc.helm")
+	helm = await _scene("helm")
+	expect(WfSession.flight == voyage and voyage.target == "MARS", "the same voyage goes on after the walk")
+	for k in 5:
+		await _press(helm, "helm.warp_up")
+	await _until(func(): return voyage.phase == "PORT", 90.0)
+	expect(voyage.phase == "PORT" and voyage.port == "MARS" and voyage.warp() == 1.0, "the ship reaches Mars and time runs normally (%s)" % voyage.phase)
+	await _ticks(10)
+	expect(helm.message.contains("Mars"), "the arrival is announced")
+	expect(helm.solar.shown.has("MARS") and helm.solar.shown["MARS"]["ang_rad"] > deg_to_rad(5.0), "Mars is a large disc from its orbit")
+	expect(not helm.voyage_helm.yard.visible, "the Yard stayed behind")
+	notes["arrival"] = {"date": voyage.date_text(), "days": voyage.met / 86400.0, "propellant_left_t": voyage.propellant_left_kg() / 1000.0}
+	await _choose(helm, "JUPITER")
+	for k in 5:
+		await _press(helm, "helm.warp_up")
+	await _until(func(): return voyage.phase == "BURN", 30.0)
+	await _press(helm, "helm.back")
+	expect(voyage.port == "MARS" and voyage.phase == "PORT", "back to the last stop (%s)" % voyage.phase)
+	await _press(helm, "helm.kind")
+	helm = await _scene("helm")
+	expect(not WfSession.flight is WfVoyage and helm.solar.get_node_or_null("Body_MARS") != null, "the training flight opens on request")
+	print("WF_GODOT_VOYAGE_HELM ", JSON.stringify({"result": "PASS" if fails.is_empty() else "FAIL", "fails": fails, "notes": notes}))
+	get_tree().quit(0 if fails.is_empty() else 1)
+
+func _look_ahead(helm) -> void:
+	await _press(helm, "helm.go")
+	helm.voyage_helm.desk.choose("NEPTUNE")
+	var before := voyage.state_hash()
+	var met := voyage.met
+	helm.voyage_helm.desk.look_wanted.emit("NEPTUNE")
+	await _ticks(TRAVEL_FRAMES)
+	var neptune: Dictionary = helm.solar.shown.get("NEPTUNE", {"ang_rad": 0.0})
+	expect(neptune["ang_rad"] > deg_to_rad(4.0), "the look ahead reaches Neptune (%.2f deg)" % rad_to_deg(neptune["ang_rad"]))
+	expect(not helm.ship.visible and helm.hud.text.contains("has not moved"), "the look ahead says it is one and hides the ship")
+	expect(voyage.state_hash() == before and voyage.met == met, "the look ahead leaves the flight as it was")
+	await _press(helm, "helm.preview")
+	expect(helm.ship.visible and not WfSession.flight_held, "the ship is back after the look ahead")
+
+func _choose(helm, id: String) -> void:
+	await _press(helm, "helm.go")
+	expect(helm.voyage_helm.desk.visible, "the list of destinations opens")
+	helm.voyage_helm.desk.choose(id)
+	(helm.voyage_helm.desk._go as Button).pressed.emit()
+	await _ticks(3)
+	expect(voyage.target == id, "%s is the course (%s)" % [id, helm.message])
+
+func _press(helm, id: String, must_have_button := true) -> void:
+	if must_have_button:
+		var state: Dictionary = helm.touch_state()
+		var offered: Array = (state.get("actions", []) + state.get("utility", []) + state.get("menu", [])).map(func(entry): return entry[0])
+		expect(id in offered, "a touch button offers %s (%s)" % [id, voyage.phase if voyage != null else ""])
+	WfInput.trigger(id)
+	await _ticks(3)
+
+func _scene(perspective: String) -> Node:
+	for i in 60 * 60:
+		await get_tree().physics_frame
+		var scene := get_tree().current_scene
+		if scene != null and scene.is_node_ready() and WfSession.perspective == perspective and scene.scene_file_path == WfSession.SCENES[perspective] and not scene.is_queued_for_deletion():
+			await _ticks(5)
+			if get_tree().current_scene == scene:
+				return scene
+	fails.append("the %s perspective did not open" % perspective)
+	return null
+
+func _until(done: Callable, wall_s: float) -> void:
+	for i in int(wall_s * 60.0):
+		if done.call():
+			return
+		await get_tree().physics_frame
+
+func _ticks(n: int) -> void:
+	for i in n:
+		await get_tree().physics_frame
