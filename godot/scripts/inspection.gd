@@ -98,10 +98,10 @@ static func walk_goal(host) -> String:
 	var mv := "%s/%s" % [host.key("player.move_forward"), host.key("player.move_back")]
 	match next_step():
 		"suit":
-			return "INSPECTION %s. Float forward along the trunk (%s) to the EVA airlock at its forward end (yellow tag), stop holding the rail and press %s to suit up." % [
+			return "INSPECTION %s. Float forward along the trunk (%s) to the EVA airlock at its forward end (yellow tag) and press %s: suit up inside it." % [
 				t.get("label", ""), mv, host.key("exc.use")]
 		"exit":
-			return "SUITED. At the EVA airlock press %s to go outside (the drone rides docked on your back)." % host.key("exc.use")
+			return "SUITED for the inspection. In the EVA airlock press %s to go on (the drone waits outside at the station)." % host.key("exc.use")
 		"reenter", "handoff", "observe", "return", "recover":
 			return "INSPECTION still outside: %s. Outside continues it." % LABELS[next_step()]
 	return ""
@@ -115,6 +115,8 @@ static func walk_lines() -> Array:
 	return out
 
 static func rail_goal(ops) -> String:
+	if done("exit") and ops.drone_station.waits_for_the_astronaut() and next_step() != "reenter":
+		return ops.pkg["exit"]["hold"]
 	match next_step():
 		"handrail":
 			return ops.pkg["first_flight"]["surface_goal"]
@@ -129,7 +131,7 @@ static func waypoint(ops) -> Dictionary:
 	var goal := rail_goal(ops)
 	if goal != "":
 		var h: Dictionary = ops.world.hold_by_id(goal)
-		return {"p": h["p"], "label": "Handrail" if next_step() == "handrail" else "Hatch", "distance_m": absf(h["p"].x - ops.suit.hold_anchor.x)
+		return {"p": h["p"], "label": "Handrail" if next_step() == "handrail" and not ops.drone_parked else "Hatch", "distance_m": absf(WfRailGrip.place_of(h) - ops.rail.place()) if ops.rail.on() else absf(h["p"].x - ops.suit.hold_anchor.x)
 			if ops.suit.held else ops.suit.global_position.distance_to(h["p"])}
 	if next_step() == "observe" and not ops.docked:
 		var p := WfEvaPkg.v(target()["p"])
@@ -142,7 +144,12 @@ static func waypoint(ops) -> Dictionary:
 static func card(ops) -> String:
 	var t := target()
 	var head := "INSPECTION %d/%d · %s\n" % [done_count(), STEPS.size(), t.get("label", "")]
+	if ops.drone_station.waits_for_the_astronaut() and next_step() != "reenter":
+		return head + ("Take the drone from its socket: %s." % ops.key("evaops.dock") if ops.drone_station.in_reach() and ops.suit.held
+			else "The drone waits at the station beside the hatch. Go back there along the rail (%s)." % ops.key("evaops.go"))
 	match next_step():
+		"exit":
+			return head + "Go out along the rail to the station: %s." % ops.key("evaops.go")
 		"handrail":
 			var there: String = ops.world.hold_by_id(rail_goal(ops))["label"]
 			if not ops.suit.held:
@@ -169,6 +176,10 @@ static func card(ops) -> String:
 				return head + "The drone comes back and docks on your suit%s. Keep hold of the rail." % time_note(ops)
 			return head + "Recover the drone: %s sends it back to dock on your suit." % ops.key("evaops.dock")
 		"reenter":
+			if ops.suit.held and ops.hold_id == ops.world.exit_hold["id"] and ops.airlock.open_behind():
+				if ops.docked:
+					return head + "At the station. Stow the drone in its socket: %s." % ops.key("evaops.dock")
+				return head + ("Drone stowed. Back into the airlock along the rail: %s." % ops.key("evaops.go") if ops.drone_parked else "The drone flies to its socket.")
 			if ops.suit.held and ops.hold_id == ops.world.exit_hold["id"]:
 				return head + "At the hatch with the drone on your back. Go inside: %s." % ops.key("evaops.exit")
 			return head + "Drone recovered. Go back along the rail to the hatch: %s." % ops.key("evaops.go")
@@ -184,7 +195,7 @@ static func time_note(ops) -> String:
 static func on_exterior(ops) -> void:
 	if not active():
 		return
-	if state().get("egress", false):
+	if state().get("egress", false) and not ops.airlock.inside():
 		mark("exit")
 	var planned := pick_target(ops.pkg)
 	if not done("observe") and not planned.is_empty() and planned["id"] != target().get("id", ""):
@@ -194,7 +205,8 @@ static func on_exterior(ops) -> void:
 		return
 	ops.scenario.first_goal = ""
 	ops.tour.guide_on = true
-	_restore(ops)
+	if not ops.airlock.built():
+		_restore(ops)
 	var tag := Label3D.new()
 	tag.text = "INSPECT\n" + str(t["label"])
 	tag.font_size = 40
@@ -209,37 +221,32 @@ static func on_exterior(ops) -> void:
 
 ## Where suit and drone are and how much gas they have left, kept so that going inside or a reload does not dock the drone or refill it.
 static func _remember(ops) -> void:
-	var f: Transform3D = ops.drone.global_transform.orthonormalized()
-	var q := f.basis.get_rotation_quaternion()
-	set_flag("outside", {"docked": ops.docked, "hold": ops.hold_id if ops.suit.held else "", "drone_p": [f.origin.x, f.origin.y, f.origin.z],
-		"drone_q": [q.x, q.y, q.z, q.w], "drone_kg": ops.drone_gas.usable(), "reserve_kg": ops.reserve.usable()})
+	var left := WfDroneStation.kept(ops)
+	left["hold"] = ops.hold_id if ops.suit.held else ""
+	set_flag("outside", left)
 
 static func _restore(ops) -> void:
 	var was: Dictionary = state().get("outside", {})
 	if was.is_empty():
 		ops.rail.settle_at_the_anchor()
 		return
-	ops.drone_gas.draw(ops.drone_gas.usable() - float(was["drone_kg"]))
-	ops.reserve.draw(ops.reserve.usable() - float(was["reserve_kg"]))
+	WfDroneStation.give_back(ops, was)
 	if str(was["hold"]).begins_with("ANC_"):
 		ops.hold_id = str(was["hold"])
 	ops.rail.settle_at_the_anchor()
-	if was["docked"]:
-		return
-	ops.undock()
-	var q: Array = was["drone_q"]
-	ops.place_drone(Transform3D(Basis(Quaternion(q[0], q[1], q[2], q[3]).normalized()), WfEvaPkg.v(was["drone_p"])))
-	ops.dops.set_mode(WfDroneOps.Mode.HOLD)
+	WfDroneStation.place_as_left(ops, was)
 
 ## Every physics step outside: the control changes and the docking are counted when they happen.
 static func step_exterior(ops) -> void:
+	if active() and next_step() == "exit" and ops.airlock.open_behind() and ops.suit.held and ops.hold_id == ops.world.exit_hold["id"] and ops.rail.moving == 0:
+		mark("exit")
 	if not active() or not done("exit"):
 		return
 	if fposmod(ops.t_sim, REMEMBER_EVERY_S) < ops.get_physics_process_delta_time():
 		_remember(ops)
 	match next_step():
 		"handrail":
-			if ops.suit.held and ops.hold_id == rail_goal(ops) and ops.rail.moving == 0:
+			if ops.suit.held and ops.hold_id == rail_goal(ops) and ops.rail.moving == 0 and not ops.drone_parked:
 				mark("handrail")
 				ops.say("You hold the rail at %s. Hand control to the drone (%s)." % [ops.world.hold_by_id(ops.hold_id)["label"], ops.key("evaops.drone")])
 		"handoff":
@@ -280,7 +287,8 @@ static func drone_observe(ops, h: Dictionary) -> bool:
 static func on_exterior_exit(ops) -> void:
 	if not active() or not done("exit"):
 		return
-	var ready: bool = next_step() == "reenter" and ops.docked and ops.suit.held and ops.hold_id == ops.world.exit_hold["id"]
+	var at_the_hatch: bool = ops.docked and ops.suit.held and ops.hold_id == ops.world.exit_hold["id"]
+	var ready: bool = next_step() == "reenter" and (at_the_hatch or ops.airlock.inside() and ops.drone_parked)
 	_remember(ops)
 	set_flag("reentering", ready)
 

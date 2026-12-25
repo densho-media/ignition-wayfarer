@@ -60,6 +60,8 @@ CHECKS = [
     # #203: the visitor's place, the habitat tour, the engineer's lessons and the flight through walk, helm and spacewalk; WF_GODOT_JOURNEY.
     dict(name='journey', args=['--fixed-fps', '60', 'res://scenes/excursion.tscn', '--quit-after', '60000', '--', '--check-journey', '--tour'],
          scene='scenes/excursion.tscn', marker='"result":"PASS"'),
+    dict(name='airlock', args=['--fixed-fps', '60', 'res://scenes/excursion.tscn', '--quit-after', '60000', '--', '--check-airlock', '--tour'],
+         scene='scenes/excursion.tscn', marker='"result":"PASS"'),
     # WF-9 (#93): fly while exploring: the runtime flight replays #88, warp leaves it unchanged, the helm's touch buttons fly it, the
     # visitor walks away and goes outside and comes back to the same time and trajectory, reload, the distance test; WF_GODOT_FLIGHT.
     dict(name='flight', args=['--fixed-fps', '60', 'res://scenes/helm.tscn', '--quit-after', '90000', '--', '--training', '--check-flight'],
