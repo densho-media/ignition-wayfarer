@@ -1,0 +1,206 @@
+{
+ "cruise_km_s": 4796.7,
+ "fastest_km_s": {
+  "double wall, aluminium spheres, tests scored here": 8.06,
+  "double wall, aluminium spheres, three-stage gun (NASA/UDRI abstract)": 9.28,
+  "double wall, aluminium spheres, three-stage gun (journal version, read as an abstract only)": 9.89,
+  "shields, thin discs and hollow cylinders instead of grains": 15.0,
+  "micron grains on single surfaces, dust accelerator": 115.0
+ },
+ "validation_ends_km_s": 10.0,
+ "scores": {
+  "grain broken up": {
+   "NASA equations": {
+    "walls_that_held": 22,
+    "called_failed_but_held": 13,
+    "walls_that_failed": 11,
+    "called_safe_but_failed": 0
+   },
+   "ship rule, LOW": {
+    "walls_that_held": 22,
+    "called_failed_but_held": 8,
+    "walls_that_failed": 11,
+    "called_safe_but_failed": 5
+   },
+   "ship rule, NOMINAL": {
+    "walls_that_held": 22,
+    "called_failed_but_held": 15,
+    "walls_that_failed": 11,
+    "called_safe_but_failed": 1
+   },
+   "ship rule, HIGH": {
+    "walls_that_held": 22,
+    "called_failed_but_held": 21,
+    "walls_that_failed": 11,
+    "called_safe_but_failed": 0
+   }
+  },
+  "bumper too thin for that": {
+   "NASA equations": {
+    "walls_that_held": 44,
+    "called_failed_but_held": 19,
+    "walls_that_failed": 66,
+    "called_safe_but_failed": 9
+   },
+   "ship rule, LOW": {
+    "walls_that_held": 44,
+    "called_failed_but_held": 25,
+    "walls_that_failed": 66,
+    "called_safe_but_failed": 28
+   },
+   "ship rule, NOMINAL": {
+    "walls_that_held": 44,
+    "called_failed_but_held": 33,
+    "walls_that_failed": 66,
+    "called_safe_but_failed": 6
+   },
+   "ship rule, HIGH": {
+    "walls_that_held": 44,
+    "called_failed_but_held": 38,
+    "walls_that_failed": 66,
+    "called_safe_but_failed": 2
+   }
+  }
+ },
+ "wall_loads_J_m2": {
+  "allowance": 10000.0,
+  "tests": 33,
+  "walls_2_mm_or_thicker_from_5_km_s": {
+   "tests": 9,
+   "highest_held": 545970.0,
+   "lowest_failed": 133370.0
+  },
+  "any_wall": {
+   "lowest_failed": 1072.0
+  }
+ },
+ "domain": {
+  "tests": 143,
+  "tested": {
+   "speed_km_s": [
+    3.0,
+    8.06
+   ],
+   "energy_per_kg_J": [
+    4500000.0,
+    32482000.0
+   ],
+   "grain_mm": [
+    0.18,
+    19.08
+   ],
+   "grain_mass_g": [
+    2.5192e-05,
+    10.111
+   ],
+   "energy_J": [
+    0.67125,
+    267190.0
+   ],
+   "spacing_m": [
+    0.0111,
+    0.762
+   ],
+   "spacing_over_grain": [
+    3.4842,
+    141.11
+   ],
+   "bumper_over_grain": [
+    0.039591,
+    3.5556
+   ]
+  },
+  "ship_at_7_km_s": {
+   "speed_km_s": 7.0,
+   "energy_per_kg_J": 24500000.0,
+   "grain_mm": 13.772,
+   "grain_mass_g": 3.4194,
+   "energy_J": 83776.0,
+   "spacing_m": 2.0,
+   "spacing_over_grain": 145.22,
+   "bumper_over_grain": 0.36305
+  },
+  "ship_at_cruise": {
+   "speed_km_s": 4796.7,
+   "energy_per_kg_J": 11504000000000.0,
+   "grain_mm": 0.17719,
+   "grain_mass_g": 7.2823e-06,
+   "energy_J": 83776.0,
+   "spacing_m": 2.0,
+   "spacing_over_grain": 11287.0,
+   "bumper_over_grain": 28.218
+  }
+ },
+ "bumper": {
+  "bumper_mass_over_grain_mass": 30.476,
+  "shared_speed_km_s": 152.39,
+  "energy_left_in_forward_motion": 0.031771
+ },
+ "limits": {
+  "rule, HIGH damage": {
+   "stopped_mg_at_7_km_s": 220.95,
+   "stopped_ug_at_cruise": 0.47056,
+   "grains_per_leg": {
+    "LOW": 4867.5,
+    "NOMINAL": 73420.0,
+    "HIGH": 1028300.0
+   }
+  },
+  "rule, as published": {
+   "stopped_mg_at_7_km_s": 3419.4,
+   "stopped_ug_at_cruise": 7.2823,
+   "grains_per_leg": {
+    "LOW": 153.05,
+    "NOMINAL": 7203.4,
+    "HIGH": 149580.0
+   }
+  },
+  "rule, LOW damage": {
+   "stopped_mg_at_7_km_s": 30775.0,
+   "stopped_ug_at_cruise": 65.54,
+   "grains_per_leg": {
+    "LOW": 8.2212,
+    "NOMINAL": 1028.1,
+    "HIGH": 31987.0
+   }
+  },
+  "NASA fit stretched to this shield, same energy": {
+   "stopped_mg_at_7_km_s": 79251.0,
+   "stopped_ug_at_cruise": 168.78,
+   "grains_per_leg": {
+    "LOW": 2.5264,
+    "NOMINAL": 392.86,
+    "HIGH": 16464.0
+   }
+  },
+  "rule at 7 km/s, then same momentum": {
+   "stopped_mg_at_7_km_s": 3419.4,
+   "stopped_ug_at_cruise": 4990.1,
+   "grains_per_leg": {
+    "LOW": 0.094418,
+    "NOMINAL": 0.19606,
+    "HIGH": 1575.7
+   }
+  },
+  "NASA fit stretched to this shield, same momentum": {
+   "stopped_mg_at_7_km_s": 79251.0,
+   "stopped_ug_at_cruise": 115650.0,
+   "grains_per_leg": {
+    "LOW": 0.0014976,
+    "NOMINAL": 0.0029952,
+    "HIGH": 137.19
+   }
+  }
+ },
+ "leg": {
+  "published_count": 7203.4,
+  "recomputed_count": 7203.4,
+  "hours_to_validation_end": 2.0864,
+  "count_below_validation_end": 0.0,
+  "dust_own_speed_km_s": {
+   "IPD": 20.0,
+   "KB": 5.0,
+   "ISD": 26.0
+  }
+ }
+}
