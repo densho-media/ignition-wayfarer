@@ -2,7 +2,7 @@ class_name WfVoyageHelmCheck
 extends Node
 ## #202 headless check of the voyage at the helm (res://scenes/helm.tscn -- --check-voyage-helm): the visitor's own buttons fly it. Moored
 ## start, outside held under tow, the look ahead that leaves the flight bit for bit as it was, course to Mars, time warp and pause, taking
-## the controls and giving them back, the walk and back on the way, arrival, the recovery stop, the page store and the training flight.
+## the controls and giving them back, the walk and back on the way, arrival, the recovery stop, waiting for a way to open, the question before a voyage ends and the page store.
 ## Lives on the tree root; prints one WF_GODOT_VOYAGE_HELM line and quits.
 
 const TRAVEL_FRAMES := 420
@@ -26,8 +26,13 @@ func _run() -> void:
 	voyage = WfSession.flight
 	expect(voyage.phase == "MOORED" and helm.voyage_helm.yard.visible, "the voyage starts moored in the drawn Yard")
 	expect(helm.solar.shown.has("MOON") and helm.solar.shown["MOON"]["ang_rad"] > deg_to_rad(10.0), "the Moon stands large beside the Yard")
+	expect(helm.voyage_helm.first.is_visible_in_tree() and helm.voyage_helm.first in helm.touch_state()["panels"], "one big button asks where to go")
+	await _press(helm, "helm.throttle_up", false)
+	expect(helm.message.contains("Choose where to go first"), "throttle before leaving says what comes first (%s)" % helm.message)
 	await _look_ahead(helm)
+	await _wait_for_an_opening(helm)
 	await _choose(helm, "MARS")
+	expect(not helm.voyage_helm.first.visible and helm.view.filming, "under way the button is gone and the camera follows the flight")
 	expect(voyage.phase == "TOW" and voyage.target == "MARS", "choosing Mars calls the tugs (%s)" % voyage.phase)
 	await _press(helm, "helm.outside")
 	expect(WfSession.perspective == "helm" and helm.message.contains("held"), "nobody goes outside under tow")
@@ -35,7 +40,7 @@ func _run() -> void:
 	expect(voyage.phase == "TOW" and not voyage.thrusting(), "the main engine stays locked at the Yard")
 	for k in 4:
 		await _press(helm, "helm.warp_up")
-	await _until(func(): return voyage.phase == "BURN", 30.0)
+	await _until(func(): return voyage.phase == "BURN", 60.0)
 	expect(voyage.phase == "BURN", "the engine lights once the ship is clear (%s)" % voyage.phase)
 	await _press(helm, "helm.pause")
 	var held_at := voyage.met
@@ -71,12 +76,15 @@ func _run() -> void:
 	await _choose(helm, "JUPITER")
 	for k in 5:
 		await _press(helm, "helm.warp_up")
-	await _until(func(): return voyage.phase == "BURN", 30.0)
+	await _until(func(): return voyage.phase == "BURN", 90.0)
+	await _press(helm, "helm.back")
+	expect(voyage.phase == "BURN" and helm.message.begins_with("Are you sure"), "going back to the last stop asks first (%s)" % helm.message)
 	await _press(helm, "helm.back")
 	expect(voyage.port == "MARS" and voyage.phase == "PORT", "back to the last stop (%s)" % voyage.phase)
-	await _press(helm, "helm.kind")
-	helm = await _scene("helm")
-	expect(not WfSession.flight is WfVoyage and helm.solar.get_node_or_null("Body_MARS") != null, "the training flight opens on request")
+	await _press(helm, "helm.reset")
+	expect(voyage.phase == "PORT" and helm.message.begins_with("Are you sure"), "a new voyage asks first (%s)" % helm.message)
+	await _press(helm, "helm.reset")
+	expect(voyage.phase == "MOORED" and voyage.met < 1.0, "the second press begins the new voyage")
 	print("WF_GODOT_VOYAGE_HELM ", JSON.stringify({"result": "PASS" if fails.is_empty() else "FAIL", "fails": fails, "notes": notes}))
 	get_tree().quit(0 if fails.is_empty() else 1)
 
@@ -93,6 +101,23 @@ func _look_ahead(helm) -> void:
 	expect(voyage.state_hash() == before and voyage.met == met, "the look ahead leaves the flight as it was")
 	await _press(helm, "helm.preview")
 	expect(helm.ship.visible and not WfSession.flight_held, "the ship is back after the look ahead")
+
+func _wait_for_an_opening(helm) -> void:
+	await _press(helm, "helm.go")
+	var desk: WfVoyageDesk = helm.voyage_helm.desk
+	var shut: Array = desk.plans.keys().filter(func(id): return desk.plans[id].get("opens_in_days", 0) > 0)
+	expect(not shut.is_empty(), "the Sun stands before one of the destinations on the first day")
+	if shut.is_empty():
+		desk.close()
+		return
+	desk.choose(shut[0])
+	var opens: float = voyage.met + desk.plans[shut[0]]["opens_in_days"] * WfVoyage.DAY_S
+	desk._go.pressed.emit()
+	await _until(func(): return desk.visible, 120.0)
+	await _ticks(5)
+	expect(voyage.met >= opens - 1.0 and voyage.warp() == 1.0 and voyage.phase == "MOORED", "time runs to the day the way opens and stops there")
+	expect(desk.visible and voyage.estimate(shut[0])["ok"], "then the way to %s is open" % shut[0])
+	desk.close()
 
 func _choose(helm, id: String) -> void:
 	await _press(helm, "helm.go")

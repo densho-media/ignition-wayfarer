@@ -2354,16 +2354,18 @@ utility row.
   mission clock waits, and the HUD says so. PROTOTYPE: the Yard's orbit (8,000 km about the Moon), tugs, arrival orbits, guidance and the
   start date. Left out: moon and ring gravity except the Moon's, oblateness, finite light time. Check `voyage` (every arrival and return within
   0.1 m/s; 1 m/s at the Oort point) and `voyage-helm`; numbers in `references/evidence/helm_voyage_202.json`.
-- **Mars training flight (WF-9, #93; `#helm-training`, or the helm's More menu).** It keeps the #88 study's earlier ship mass. The session holds the ship's flight (`godot/scripts/flight/flight_model.gd`), the #88 flight
-  state ported to the runtime and fed by `data/simulations/wf_flight_v1.json` (exported from `lab/studies/flight-state`): one
-  heliocentric float64 state on a fixed grid (60 s; 600 s where the plan or a coast flies through slowly varying gravity, #185), planets on the scenario's Kepler orbits, the released ship mass, thrust and
-  exhaust speed. It advances every tick in every perspective: at the helm's time warp (1x to 100,000x) while someone is at the helm, at 1x
-  otherwise and from the arrival at Mars, which the helm announces; the crew clock stays 1x. The helm (`scenes/helm.tscn`, Helm on the walk's and EVA's top row) sets throttle (0-100 % at constant exhaust speed), course
-  (yaw and pitch offsets of the burn) and warp, and hands the burns to a guidance law (zero-effort miss to the #88 arrival point at
-  the arrival time). It shows the ship with the Sun, Earth, Mars and Jupiter drawn ship-centred at their true angular size
-  (`solar_view.gd`, also outside in EVA) and a map of the inner solar system. A spacewalk is held while the engine thrusts. The
-  distance test places the ship at Jupiter, 40 AU, 324 AU and 4.24 ly in sector coordinates with a marker 120 m ahead. CANDIDATE
-  flight; helm controls and guidance PROTOTYPE; check `flight`.
+- **The flight as the visitor sees it (review note 73).** One flight is offered, the voyage. At the Yard and in orbit one button,
+  **Choose where to go**, comes first; the key line names only what works in the phase at hand. Each phase has its own camera
+  (`helm_camera.gd`): the tugs from close by, the turns from beside among still stars, the engines from behind as they light, the arrival
+  with the ship on the left and the planet growing on the right; in orbit the view goes round with the planet. A drag, the wheel or Camera
+  takes the view over until a later phase. The clock slows by itself while the ship turns, lights its engines and arrives, and one turn round a
+  planet takes at least 20 s on screen; the readings say so, and only the display is paced, never the integration. A destination whose way is still
+  shut can be waited for at the Yard or in orbit. Ending a voyage by the buttons asks once more. PROTOTYPE presentation.
+- **Flight state (WF-9, #93).** The session holds the ship's flight (`godot/scripts/flight/flight_model.gd`), the #88 flight state ported to
+  the runtime. It advances every tick in every perspective: at the helm's time warp while someone is at the helm, at 1x otherwise; the crew
+  clock stays 1x. A spacewalk is held while the engine thrusts. The distance test places the ship at Jupiter, 40 AU, 324 AU and 4.24 ly in
+  sector coordinates with a marker 120 m ahead. The #88 Mars scenario (`data/simulations/wf_flight_v1.json`, with the study's earlier ship
+  mass) is no longer offered to visitors and stays as the reference of check `flight`. CANDIDATE flight; helm controls and guidance PROTOTYPE.
 - **Check** (`-- --check-excursion`, WF_GODOT_EXCURSION, in `runtime-export`): both excursions driven through the player's own actions:
   the shut outer hatch and spine-port gate stop the body, the inner hatch refuses while the outer is open, a shut corridor door blocks a
   body walking into it, both circuits are walked completely (72 of 72 bins, out of the landing well onto the passage and back), the
