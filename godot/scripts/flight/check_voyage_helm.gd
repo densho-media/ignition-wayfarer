@@ -98,6 +98,9 @@ func _choose(helm, id: String) -> void:
 	await _press(helm, "helm.go")
 	expect(helm.voyage_helm.desk.visible, "the list of destinations opens")
 	helm.voyage_helm.desk.choose(id)
+	WfInput.touch.state = helm.touch_state()
+	for button in [helm.voyage_helm.desk._go, helm.voyage_helm.desk._rows[id]["button"]]:
+		expect(WfInput.touch._gui_at((button as Button).get_global_rect().get_center()), "a finger on \"%s\" reaches it" % (button as Button).text)
 	(helm.voyage_helm.desk._go as Button).pressed.emit()
 	await _ticks(3)
 	expect(voyage.target == id, "%s is the course (%s)" % [id, helm.message])

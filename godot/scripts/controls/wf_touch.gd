@@ -455,11 +455,19 @@ func _rect(b: Dictionary) -> Rect2:
 
 ## An interactive control of a scene (a button, list, slider, scroll area or map view) under p: that finger stays the scene's.
 func _gui_at(p: Vector2) -> bool:
-	for c in _controls(get_tree().root):
+	for c in _controls(get_tree().root) + _controls_of_scene_panels():
 		if c.mouse_filter != Control.MOUSE_FILTER_IGNORE and c.is_visible_in_tree() and c.get_global_rect().has_point(p) \
 				and (c is BaseButton or c is ItemList or c is Range or c is ScrollContainer or c is SubViewportContainer or c is LineEdit):
 			return true
 	return false
+
+func _controls_of_scene_panels() -> Array:
+	var out := []
+	for panel in state.get("panels", []):
+		if is_instance_valid(panel) and panel is Control:
+			out.append(panel)
+			out += _controls(panel)
+	return out
 
 func _controls(n: Node) -> Array:
 	var out := []
