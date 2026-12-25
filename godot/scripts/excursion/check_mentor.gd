@@ -79,7 +79,8 @@ func _weight() -> void:
 		await _ticks(110)
 	h.walk_override = Vector3.ZERO
 	await _ticks(30)
-	notes["weight"] = {"standing": lesson.standing_g, "walked": lesson.walked_g.duplicate(), "feet": lesson.felt_g(lesson.floor_radius_m)}
+	notes["weight"] = {"standing": snappedf(lesson.standing_g, 0.001), "with": snappedf(lesson.walked_g["with"], 0.001), "against": snappedf(lesson.walked_g["against"], 0.001),
+		"feet": snappedf(lesson.felt_g(lesson.floor_radius_m), 0.001)}
 	_expect(lesson.walked_g["with"] > lesson.standing_g + 0.03 and lesson.walked_g["against"] < lesson.standing_g - 0.03 and lesson.walked_g["against"] > 0.0,
 		"the walk was not read: %s" % str(lesson.walked_g))
 	await _shot("walked")
@@ -197,7 +198,6 @@ func _wander() -> void:
 	await _press("exc.use")
 	_expect(m.topic == "life", "the lever alone does not start the lesson")
 	await _ticks(5)
-	notes["alone"] = m.card.text.get_parsed_text().left(40)
 	await _shot("alone_at_the_lever")
 
 # Moving -----------------------------------------------------------------------------------------------------------------------------------
@@ -258,7 +258,6 @@ func _simulated_landing() -> Vector3:
 func _hand_at(side: String, place: Vector3, gap_m: float, what: String) -> void:
 	var off := absf(h.mentor.engineer.figure.socket("palm_" + side).global_position.distance_to(place) - gap_m)
 	notes["hand_" + what] = snappedf(off, 0.001)
-	notes["hand_" + what + "_miss"] = snappedf(h.mentor.engineer.figure.hands.miss_m(side), 0.001)
 	_expect(off < HAND_ON_TARGET_M, "the engineer's hand %s is %.3f m off" % [what, off])
 
 func _expect(yes: bool, otherwise: String) -> void:
