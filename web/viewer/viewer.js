@@ -19,6 +19,9 @@ import * as A from './appearance.js';
 import { patchShield } from './shield.js';
 import { createBatches, createEdges } from './batch.js';
 import { volumePlume } from './plume.js';
+import { createViewControls, showHelp } from './view-controls.js';
+import { ENGINE_WORDS, leadingState } from './engine-words.js';
+import { partName } from './part-names.js';
 
 const canvas = document.getElementById('view');
 const status = document.getElementById('status');
@@ -42,6 +45,7 @@ const sizeBox = document.getElementById('size');
 const cutToggle = document.getElementById('cut-toggle');
 const runningChip = document.getElementById('running');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const backToShip = document.getElementById('back-to-ship');
 const captionHolder = document.getElementById('captions');
 const phoneLayout = matchMedia('(max-width: 640px)');
 
@@ -67,8 +71,9 @@ const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 10000);
 const controls = new OrbitControls(camera, canvas);
 controls.enableDamping = true;
 controls.dampingFactor = 0.12;
-controls.screenSpacePanning = true;
 controls.zoomToCursor = true;
+controls.minDistance = 0.5;
+showHelp(document.getElementById('hint'), { pick: true });
 
 // Resource contract (Cost-Efficient Design, docs/WEB_GRAPHICS.md §7 "Idle cost"): the ship is drawn while something changes and for
 // active_ms after the last change; a still page draws one frame idle_ms after the end of the last draw, so a change nothing signalled
@@ -160,6 +165,7 @@ const ghostMaterials = new Map();        // "r,g,b" -> ShaderMaterial (strength 
 const edgeGeometry = new Map();          // mesh geometry -> its EdgesGeometry (engine wire edges and the selection outline; made once)
 let edgeMaterial = null;
 const outlineMaterial = new THREE.LineBasicMaterial({ color: 0xffc060, transparent: true, opacity: 0.9, depthWrite: false, toneMapped: false });
+const outlineBehindMaterial = new THREE.LineBasicMaterial({ color: 0xffc060, transparent: true, opacity: 0.35, depthTest: false, depthWrite: false, toneMapped: false });
 let outlineLines = [];
 
 const srgb = rgb => new THREE.Color().setRGB(...rgb, THREE.SRGBColorSpace);
@@ -288,8 +294,8 @@ function setOutline() {
   for (const l of outlineLines) l.removeFromParent();
   outlineLines = [];
   if (!selected) return;
-  for (const mesh of selected.meshes) {
-    const line = new THREE.LineSegments(edgesOf(mesh), outlineMaterial);
+  for (const mesh of selected.meshes) for (const material of [outlineBehindMaterial, outlineMaterial]) {
+    const line = new THREE.LineSegments(edgesOf(mesh), material);
     line.name = 'selection_outline';
     line.renderOrder = 3;
     line.raycast = () => {};
@@ -387,8 +393,9 @@ function targetName(kind, id) {
     return /^\d+$/.test(tail) && parts.length ? `${pretty(parts.pop())} ${tail}` : pretty(tail);
   }
   if (kind === 'subsystem') { const s = holo?.subsystems.find(x => x.id === id); return s ? s.plain || s.name : id; }
-  return labels[id]?.[0] || id;
+  return plainName(byId.get(id)) || shieldName(labels[id]?.[0] || id);
 }
+const plainName = r => r && (partName(labels[r.id]?.[0]) || (holo && classOf(r.id).sub?.plain) || pretty(r.assembly));
 
 // The target the pick box's actions apply to: the selected part, its assembly or its subsystem.
 function scopeTarget() {
@@ -433,13 +440,13 @@ function syncControls() {
 let recordOpen = false;
 let toolsOpen = matchMedia('(min-width: 641px)').matches;
 function showPick() {
-  if (!selected) { pickBox.hidden = true; return; }
+  if (!selected) { pickBox.hidden = true; makeRoom({ refit: false }); return; }
   const r = selected;
   const [component, kind, canon, geometry] = labels[r.id] || [r.id, '', '', ''];
   pickBox.innerHTML = '';
   const sub = holo ? classOf(r.id).sub : null;
   const title = document.createElement('b');
-  title.textContent = sub?.plain || pretty(r.assembly) || shieldName(component);
+  title.textContent = plainName(r) || shieldName(component);
   const line = document.createElement('p');
   line.className = 'pick-line';
   line.textContent = sub?.line || '';
@@ -474,7 +481,7 @@ function showPick() {
   const focused = state.focus && state.focus.kind === t.kind && state.focus.id === t.id;
   actions.append(
     button(focused ? 'Show all again' : 'Single out', () => update(s => { s.focus = focused ? null : { kind: t.kind, id: t.id }; }), { data: { act: 'focus' } }),
-    button('Zoom to it', frameSelection, { data: { act: 'frame' }, title: 'Zoom to the selection (F)' }));
+    button('Zoom to it', () => glide(frameSelection), { data: { act: 'frame' }, title: 'Zoom to the selection (F)' }));
   looks.append(chipLabel('Show as'),
     ...['SOLID', 'HOLOGRAM', 'GHOST', 'HIDDEN'].map(st => button({ SOLID: 'Solid', HOLOGRAM: 'Hologram', GHOST: 'Faint', HIDDEN: 'Hidden' }[st],
       () => update(s => { s.overrides.set(t.key, st); if (st === 'HIDDEN' && t.kind === 'node') selected = null; }),
@@ -490,6 +497,7 @@ function showPick() {
   if (kind === FIXTURE_KIND) actions.append(button('Its history', () => openFixture({ component }), { data: { act: 'history' } }));
   pickBox.append(title, line, tools, record);
   pickBox.hidden = false;
+  makeRoom({ refit: false });
 }
 
 function chipLabel(text) {
@@ -600,10 +608,11 @@ const handheld = matchMedia('(max-width: 640px), (max-height: 480px)');
 function measureCovered() {
   const c = canvas.getBoundingClientRect(), found = { left: 0, right: 0, top: 0, bottom: 0 };
   const bars = handheld.matches ? document.querySelectorAll('.tools') : [];
-  for (const p of [legend.classList.contains('collapsed') ? null : legend, openDrawerPanel(), ...bars]) {
+  for (const p of [legend.classList.contains('collapsed') ? null : legend, openDrawerPanel(), pickBox, ...bars]) {
     const r = p && !p.hidden && p.getBoundingClientRect();
     if (!r || !r.width) continue;
-    if (r.width > 0.6 * c.width || r.width > 3 * r.height) {
+    if (p === pickBox && !handheld.matches) found.left = Math.max(found.left, r.right - c.left);
+    else if (r.width > 0.6 * c.width || r.width > 3 * r.height) {
       if (r.top + r.bottom < c.top + c.bottom) found.top = Math.max(found.top, r.bottom - c.top);
       else found.bottom = Math.max(found.bottom, c.bottom - r.top);
     }
@@ -617,13 +626,29 @@ function measureCovered() {
 const freeArea = () => ({ width: 1 - (covered.left + covered.right) / Math.max(1, canvas.clientWidth),
                           height: 1 - (covered.top + covered.bottom) / Math.max(1, canvas.clientHeight) });
 
+// How far the image is shifted, in pixels, and where that shift is going.
+const slide = new THREE.Vector2(), slideTo = new THREE.Vector2();
+const SLIDE_S = 0.12;
+function applySlide() {
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  if (slide.x || slide.y) camera.setViewOffset(w, h, slide.x, slide.y, w, h); else if (camera.view) camera.clearViewOffset();
+}
+function slideOn(dt) {
+  if (slide.equals(slideTo)) return false;
+  slide.lerp(slideTo, 1 - Math.exp(-dt / SLIDE_S));
+  if (slide.distanceTo(slideTo) < 0.5) slide.copy(slideTo);
+  applySlide();
+  return true;
+}
+
 // The image shifts so that its centre is the centre of the free area; a preset view is fitted again into that area.
 function makeRoom({ refit = true } = {}) {
   const next = measureCovered();
   const changed = Object.keys(next).some(k => Math.abs(next[k] - covered[k]) > 1);
   covered = next;
-  const w = canvas.clientWidth, h = canvas.clientHeight, x = (next.right - next.left) / 2, y = (next.bottom - next.top) / 2;
-  if (x || y) camera.setViewOffset(w, h, x, y, w, h); else if (camera.view) camera.clearViewOffset();
+  slideTo.set((next.right - next.left) / 2, (next.bottom - next.top) / 2);
+  if (!model || reducedMotion.matches) slide.copy(slideTo);
+  applySlide();
   if (changed && refit && !flight && cameraHash.startsWith('view=')) glide(() => frame(cameraHash.slice(5)));
   wake();
 }
@@ -681,13 +706,33 @@ const boxOf = chosen => {
   return b;
 };
 
-// Fit a box along a view direction: its projection on the camera's right and up axes fills the view.
-function fitBox(target, dir, up) {
-  flight = null;
-  // Drop the damping's leftover motion so the view lands exactly.
+// Drops the damping's leftover motion, so that a view lands exactly.
+function stopDrifting() {
   const damping = controls.enableDamping;
   controls.enableDamping = false;
   controls.update();
+  controls.enableDamping = damping;
+}
+
+// How far away the whole ship fits the view from any side; the farthest view is three times that.
+const FARTHEST_WHOLE_SHIPS = 3;
+function farthest() {
+  const halfVertical = THREE.MathUtils.degToRad(camera.fov) / 2;
+  const halfHorizontal = Math.atan(Math.tan(halfVertical) * camera.aspect);
+  return FARTHEST_WHOLE_SHIPS * 1.08 * radius / Math.sin(Math.min(halfVertical, halfHorizontal));
+}
+function reach(distance = 0) {
+  controls.maxDistance = Math.max(farthest(), distance);
+  camera.far = controls.maxDistance + radius * 4;
+  camera.updateProjectionMatrix();
+}
+
+// Fit a box along a view direction: its projection on the camera's right and up axes fills the view.
+function fitBox(target, dir, up) {
+  flight = null;
+  const damping = controls.enableDamping;
+  stopDrifting();
+  controls.enableDamping = false;
   const centre = target.getCenter(new THREE.Vector3());
   const right = new THREE.Vector3().crossVectors(up, dir).normalize();
   const trueUp = new THREE.Vector3().crossVectors(dir, right).normalize();
@@ -704,8 +749,7 @@ function fitBox(target, dir, up) {
   camera.position.copy(centre).addScaledVector(dir, dist);
   controls.target.copy(centre);
   camera.near = Math.max(0.05, Math.min(radius / 2000, dist / 200));
-  camera.far = dist + radius * 4;
-  camera.updateProjectionMatrix();
+  reach(dist);
   controls.update();
   controls.enableDamping = damping;
 }
@@ -719,19 +763,70 @@ function frame(viewName = 'threequarter') {
   writeHash();
 }
 
-// Frame selection: the focus subject, else the selected part (or its scope), from the current viewing direction. Never automatic.
+// Frame selection: the focus subject, else the selected part (or its scope), from the current viewing direction.
+const boxOfTarget = t => boxOf(r => A.inFocus({ focus: t }, r) && r.res?.state !== 'HIDDEN');
+const viewDirection = () => camera.position.clone().sub(controls.target).normalize();
 function frameSelection() {
   const t = state.focus || scopeTarget();
-  if (!t) return;
-  const target = new THREE.Box3();
-  for (const r of records) {
-    if (!A.inFocus({ focus: t }, r) || r.res?.state === 'HIDDEN') continue;
-    for (const mesh of r.meshes) target.expandByObject(mesh);
-  }
-  if (target.isEmpty()) return;
-  fitBox(target, camera.position.clone().sub(controls.target).normalize(), camera.up.clone());
+  const target = t && boxOfTarget(t);
+  if (!target || target.isEmpty()) return;
+  fitBox(target, viewDirection(), camera.up.clone());
   bookmark();
 }
+
+// The view turns around a part from now on: it slides over at the same distance and from the same side, outside the part itself.
+function turnAround(part, spot = part.getCenter(new THREE.Vector3()), distance = camera.position.distanceTo(controls.target)) {
+  if (part.isEmpty()) return;
+  const size = part.getSize(new THREE.Vector3()).length() / 2;
+  glide(() => {
+    stopDrifting();
+    const direction = viewDirection();
+    controls.target.copy(spot);
+    camera.position.copy(spot).addScaledVector(direction, Math.max(distance, 1.2 * size, controls.minDistance));
+    controls.update();
+    bookmark();
+  });
+  view.setNearest(Math.max(NEAREST_M, Math.min(size, distance)));
+  controls.zoomToCursor = false;
+}
+function turnAroundShip() {
+  view.setNearest(NEAREST_M);
+  controls.zoomToCursor = true;
+}
+function wholeShip() {
+  const direction = viewDirection();
+  const preset = Object.keys(VIEWS).find(name => new THREE.Vector3(...VIEWS[name].dir).normalize().dot(direction) > 0.99999);
+  glide(() => {
+    if (preset) { frame(preset); return; }
+    fitBox(box, direction, new THREE.Vector3(0, 1, 0));
+    bookmark();
+  });
+}
+function goToSpot(ray) {
+  const hit = hitAlong(ray);
+  if (!hit) return;
+  if (hit.record !== selected) select(hit.record, { move: false });
+  const part = boxOfTarget(scopeTarget());
+  const size = part.getSize(new THREE.Vector3()).length() / 2;
+  turnAround(part, hit.point, Math.min(camera.position.distanceTo(hit.point), 1.2 * size / Math.sin(THREE.MathUtils.degToRad(camera.fov) / 2)));
+}
+const NEAREST_M = controls.minDistance;
+const shipBounds = () => size ? size.comparison.boxes[size.view].clone().union(box) : box;
+const view = createViewControls({
+  THREE, camera, controls, canvas, keysOn: window, bounds: shipBounds, whole: () => chooseView('threequarter'), letGo, goTo: goToSpot,
+  surfaceAt: (x, y) => pickHit(x, y)?.point ?? null, changed: () => wake(),
+});
+document.querySelector('.views .tools-name').after(view.modeButtons());
+
+// The ship can still leave the picture between its parts: then one button brings it back.
+const partBounds = [];
+const sightline = new THREE.Frustum();
+function shipInView() {
+  camera.updateMatrixWorld();
+  sightline.setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
+  return partBounds.some(part => sightline.intersectsBox(part.box) && sightline.intersectsSphere(part.sphere));
+}
+backToShip.addEventListener('click', () => chooseView('threequarter'));
 
 // The bookmark: the camera part first (view= or cam=, as WEB-002/003 links have it), then the appearance state without defaults.
 function writeHash() {
@@ -766,15 +861,17 @@ function openBookmark(hash = location.hash) {
   }
   return asked;
 }
-controls.addEventListener('start', () => { flight = null; });
-controls.addEventListener('end', bookmark);
+let poseAtStart = null;
+const poseText = () => [camera.position, controls.target].flatMap(v => v.toArray()).map(x => x.toFixed(3)).join();
+controls.addEventListener('start', () => { poseAtStart = flight ? '' : poseText(); flight = null; });
+controls.addEventListener('end', () => { if (poseText() !== poseAtStart) bookmark(); });
 
 // WOS: the canvas fills its workspace cell under the ship line, so sizes and picks come from the canvas, not the window.
 function resize() {
   const r = canvas.getBoundingClientRect(), w = Math.max(1, Math.round(r.width)), h = Math.max(1, Math.round(r.height));
   renderer.setSize(w, h, false);
   camera.aspect = w / h;
-  camera.updateProjectionMatrix();
+  reach();
   makeRoom();
   wake();
 }
@@ -798,11 +895,16 @@ function pickHit(x, y) {
   const r = canvas.getBoundingClientRect();
   const ndc = new THREE.Vector2(((x - r.left) / r.width) * 2 - 1, -((y - r.top) / r.height) * 2 + 1);
   raycaster.setFromCamera(ndc, camera);
+  return hitAlong(raycaster.ray);
+}
+function hitAlong(ray) {
+  if (!model) return null;
+  raycaster.ray.copy(ray);
   const hits = raycaster.intersectObject(model, true).filter(h => h.object.isMesh && visibleChain(h.object));
   const recordOf = h => byId.get(nodeOf(h.object)?.name);
   const drawn = cut ? hits.filter(h => !cut.cutsAway(recordOf(h), h.point)) : hits;
   const hit = drawn.find(h => recordOf(h)?.res?.state !== 'GHOST') || drawn[0];
-  return hit ? { record: recordOf(hit), distance: hit.distance } : null;
+  return hit ? { record: recordOf(hit), distance: hit.distance, point: hit.point } : null;
 }
 function pickAt(x, y) { return pickHit(x, y)?.record ?? null; }
 // With the Engine drawer open, an engine part wins when its proxy is no more than 25 cm behind the nearest drawn surface (the render mesh
@@ -813,9 +915,15 @@ function pickPart(x, y) {
   const part = inspector.pick(raycaster);
   return part && (!hit || part.distance <= hit.distance + 0.25) ? part : null;
 }
-function select(r) {
+function select(r, { move = true } = {}) {
+  const before = selected;
   selected = r || null;
-  if (!selected) { applyAppearance(); return; }     // the highlight and outline go with the selection
+  if (!selected) {                                  // the highlight and outline go with the selection
+    applyAppearance();
+    turnAroundShip();
+    if (before && move) wholeShip();
+    return;
+  }
   if (state.style === 'hybrid') {
     const t = scopeTarget();
     update(s => { s.focus = { kind: t.kind, id: t.id }; });
@@ -823,6 +931,18 @@ function select(r) {
     applyAppearance();
     if (!holo) ensureHolo({ quiet: true }).then(loaded => { if (loaded) { showPick(); wake(); } });
   }
+  if (move) turnAround(boxOfTarget(scopeTarget()));
+}
+// A tool starts with nothing selected, so an earlier part's box does not cover what the tool shows.
+function clearSelection() {
+  if (!selected) return;
+  if (state.style === 'hybrid') state.focus = null;
+  select(null, { move: false });
+}
+function letGo() {
+  if (inspector?.hasPart()) { inspector.selectPart(inspector.state().engine, null); turnAroundShip(); }
+  else if (selected) select(null);
+  else if (state.focus) update(s => { s.focus = null; });
 }
 let down = null;
 // A click is a press and release less than 6 px and 500 ms apart, timed by the events' own timestamps (when the input happened),
@@ -833,9 +953,9 @@ canvas.addEventListener('pointerup', e => {
   const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y);
   const quick = e.timeStamp - down.t < 500;
   down = null;
-  if (moved > 6 || !quick) return;
+  if (moved > 6 || !quick || view.wasDoubleTap()) return;
   const part = pickPart(e.clientX, e.clientY);
-  if (part) { inspector.selectPart(part.engine, part.name); return; }
+  if (part) { inspector.selectPart(part.engine, part.name); turnAround(inspector.partBox(part.name)); return; }
   if (inspector?.active() && inspector.hasPart()) inspector.selectPart(inspector.state().engine, null);
   select(pickAt(e.clientX, e.clientY));
 });
@@ -866,6 +986,7 @@ function openDrawer(which) {
   buildLegend();
 }
 async function openTool(open, target, direction) {
+  clearSelection();
   await open();
   if (openDrawerPanel()) visit(target(), direction);
 }
@@ -887,7 +1008,7 @@ document.getElementById('show-all').addEventListener('click', showAll);
 document.getElementById('show-all-2').addEventListener('click', showAll);
 document.getElementById('reset-appearance').addEventListener('click', resetAppearance);
 document.getElementById('whole-ship').addEventListener('click', () => update(s => { s.focus = null; }));
-document.getElementById('focus-frame').addEventListener('click', frameSelection);
+document.getElementById('focus-frame').addEventListener('click', () => glide(frameSelection));
 for (const b of document.querySelectorAll('[data-style]')) b.addEventListener('click', () => setStyleLegend(b.dataset.style));
 for (const b of document.querySelectorAll('[data-look]')) b.addEventListener('click', () => update(s => { s.focusLook = b.dataset.look; }));
 for (const b of document.querySelectorAll('[data-ctx]')) b.addEventListener('click', () => update(s => { s.contextLook = b.dataset.ctx; }));
@@ -906,16 +1027,12 @@ for (const b of document.querySelectorAll('[data-view]')) {
 }
 window.addEventListener('keydown', e => {
   if (e.target.closest('input, select') || e.ctrlKey || e.metaKey || e.altKey) return;
-  const keys = { '1': 'side', '2': 'top', '3': 'threequarter', '4': 'front', '5': 'aft', Home: 'threequarter' };
+  const keys = { '1': 'side', '2': 'top', '3': 'threequarter', '4': 'front', '5': 'aft' };
   if (keys[e.key]) chooseView(keys[e.key]);
-  if (e.key === 'Escape') {
-    if (inspector?.hasPart()) inspector.selectPart(inspector.state().engine, null);
-    else if (selected) select(null); else if (state.focus) update(s => { s.focus = null; });
-  }
   const styles = { s: 'standard', h: 'subsystem', e: 'engine', x: 'hybrid' };
   const k = e.key.toLowerCase();
   if (styles[k]) setStyleLegend(styles[k]);
-  if (k === 'f') frameSelection();
+  if (k === 'f') glide(frameSelection);
   if (k === 'd' && drive) openDriveTool();
   if (k === 'i' && buildInfo?.engine_file) openEngineTool();
   if (k === 'p' && buildInfo?.fuel_file) openFuelTool();
@@ -928,7 +1045,8 @@ window.addEventListener('resize', () => { resize(); });
 function chooseView(name) {
   viewBeforeTool = null;
   hideSize();
-  frame(name);
+  if (!selected) turnAroundShip();
+  glide(() => frame(name));
 }
 async function showSize(view) {
   const bodyLength = () => fetch('../wos.json').then(r => r.json()).then(ship => ship.items.length).catch(() => null);
@@ -991,7 +1109,6 @@ if (window.ResizeObserver) new ResizeObserver(() => resize()).observe(canvas);
 let drive = null;
 const ENGINES = ['N1', 'N2', 'N3', 'N4'];
 const driveState = { engines: Object.fromEntries(ENGINES.map(e => [e, 'OFF'])), chosen: new Set(ENGINES) };
-const DRIVE_LABELS = { OFF: 'Off', PRE_IGNITION: 'Pre-ignition', IGNITION_PULSE: 'Ignition', SUSTAINED: 'Sustained', SHUTDOWN: 'Shutdown' };
 const TAU_HEAT = 4, TAU_COOL = 12;                   // s, PROTOTYPE display time constants (not a thermal simulation)
 const SEQUENCE = { stagger: 3, steps: [['PRE_IGNITION', 0], ['IGNITION_PULSE', 2], ['SUSTAINED', 3]] };   // s after each engine's slot
 const COLD = [0.55, 0.06, 0.02];                     // the dull red of barely glowing hardware
@@ -1032,7 +1149,7 @@ async function loadDrive(build) {
   }
   const row = drivePanel.querySelector('.drive-states');
   for (const name of Object.keys(drive.states)) {
-    const b = document.createElement('button'); b.textContent = DRIVE_LABELS[name] || name; b.dataset.drive = name;
+    const b = document.createElement('button'); b.textContent = ENGINE_WORDS[name] || name; b.dataset.drive = name;
     b.title = `${drive.states[name].description} (the chosen engines)`; b.addEventListener('click', () => setDrive(name)); row.append(b);
   }
   const eng = drivePanel.querySelector('.drive-engines');
@@ -1140,13 +1257,13 @@ function syncDrive() {
     const e = b.dataset.engine;
     b.setAttribute('aria-pressed', String(driveState.chosen.has(e)));
     b.innerHTML = '';
-    const st = document.createElement('span'); st.className = 'st'; st.textContent = DRIVE_LABELS[driveState.engines[e]] || driveState.engines[e];
+    const st = document.createElement('span'); st.className = 'st'; st.textContent = ENGINE_WORDS[driveState.engines[e]] || driveState.engines[e];
     b.append(e, st);
   }
   const next = schedule[0];
   drivePanel.querySelector('.drive-readout').textContent = next
-    ? `Sequential start: ${next.engine} to ${DRIVE_LABELS[next.state]} in ${Math.max(0, next.t - driveClock).toFixed(1)} s`
-    : Object.entries(driveState.engines).map(([e, s]) => `${e} ${DRIVE_LABELS[s] || s}`).join(' · ');
+    ? `Starting one by one: ${next.engine} to ${ENGINE_WORDS[next.state]} in ${Math.max(0, next.t - driveClock).toFixed(1)} s`
+    : Object.entries(driveState.engines).map(([e, s]) => `${e} ${ENGINE_WORDS[s] || s}`).join(' · ');
 }
 const running = () => schedule.length > 0 || Object.values(driveState.engines).some(s => ['PRE_IGNITION', 'IGNITION_PULSE', 'SUSTAINED'].includes(s));
 function syncRunning() { runningChip.hidden = !drivePanel.hidden || !running(); }
@@ -1155,6 +1272,7 @@ function applyDrive() {
   syncRunning();
   paintDrive();
   syncDrive();
+  fuel?.follow(leadingState(driveState.engines));
   update(() => {});
 }
 
@@ -1177,7 +1295,7 @@ async function openEngine() {
 }
 function makeInspector(createInspector) {
   inspector = createInspector({
-    scene, byId, records, labels, panel: enginePanel, camera, controls, fitBox,
+    scene, byId, records, labels, panel: enginePanel, camera, controls, fitBox, glide,
     changed: writeHash, bookmark,
     isHidden: r => r.res?.state === 'HIDDEN' || !r.meshes.some(m => visibleChain(m)),
     isGhost: r => r.res?.state === 'GHOST',
@@ -1196,12 +1314,13 @@ function ensureFuel() {
   if (!buildInfo?.fuel_file) return Promise.resolve(null);
   fuelLoading ??= import('./fuel.js').then(m => {
     fuel = m.createFuel({ THREE, scene, byId, records, panel: fuelPanel, update, changed: writeHash,
-                          pick: id => { const r = byId.get(id); if (r) select(r); },
+                          engines: () => leadingState(driveState.engines),
+                          pick: id => { const r = byId.get(id); if (r) select(r, { move: false }); },
                           drive: name => { if (drive?.states[name]) { driveState.chosen = new Set(Object.keys(drive.engines)); setDrive(name, Object.keys(drive.engines)); } },
                           frameIds: ids => {
                             const b = new THREE.Box3();
                             for (const r of records) if (ids.has(r.id)) for (const mesh of r.meshes) b.expandByObject(mesh);
-                            if (!b.isEmpty()) { fitBox(b, camera.position.clone().sub(controls.target).normalize(), camera.up.clone()); bookmark(); }
+                            if (!b.isEmpty()) glide(() => { fitBox(b, viewDirection(), camera.up.clone()); bookmark(); });
                           } });
     return fuel;
   }).catch(err => { console.error(err); return null; });
@@ -1243,6 +1362,15 @@ function keepStill() {
   for (const ids of Object.values(drive?.nodes || {})) for (const id of ids) byId.get(id)?.node?.traverse(o => moves.add(o));
   model.updateMatrixWorld(true);
   model.traverse(o => { o.matrixAutoUpdate = moves.has(o); if (moves.has(o) && o.isMesh) moving.add(o); });
+  const tightSpheres = new Map();   // the loader's own spheres enclose the box, so a disc's sphere reaches far past its rim
+  const tightSphere = geometry => {
+    if (!tightSpheres.has(geometry)) { geometry.computeBoundingSphere(); tightSpheres.set(geometry, geometry.boundingSphere); }
+    return tightSpheres.get(geometry);
+  };
+  for (const r of records) for (const mesh of r.meshes) {
+    mesh.geometry.boundingBox ?? mesh.geometry.computeBoundingBox();
+    partBounds.push({ box: mesh.geometry.boundingBox.clone().applyMatrix4(mesh.matrixWorld), sphere: tightSphere(mesh.geometry).clone().applyMatrix4(mesh.matrixWorld) });
+  }
   batches = createBatches({ scene, meshes: records.flatMap(r => r.meshes), moves: mesh => moving.has(mesh) });
 }
 
@@ -1306,17 +1434,17 @@ async function load() {
   if (/(?:^|[#&])fixture=/.test(openedHash)) await openFixture(openedHash);
   stats.ready_ms = Math.round(performance.now());
   window.wayfarer = { model, groups, camera, controls, frame, showSize, setCut, build, box, renderer, stats, records, byId, state,   // for inspection and the checks
-                      style: () => appliedStyle, select: node => select(node ? byId.get(node.name || node) : null), update, pickAt,
+                      style: () => appliedStyle, select: node => select(node ? byId.get(node.name || node) : null, { move: false }), update, pickAt,
                       setStyle: setStyleLegend, resetAppearance, showAll, frameSelection,
                       setScope: k => { scope = k; showPick(); }, holo: () => holo, selected: () => selected,
                       recordOf: o => byId.get(nodeOf(o)?.name), srgb, THREE, setDrive, sequence, driveTick, settleDrive, pickPart,
                       drive: () => ({ engines: { ...driveState.engines }, chosen: [...driveState.chosen], schedule: schedule.length,
                                       hot: Object.fromEntries(hotLevel), clock: driveClock }),
                       chooseEngines: list => { driveState.chosen = new Set(list); syncDrive(); },
-                      inspect: () => inspector, openEngine, openFuel, fuel: () => fuel, openFixture, fixture: () => fixture, draw, wake, budget: RENDER_BUDGET };
+                      inspect: () => inspector, openEngine, openFuel, fuel: () => fuel, openFixture, fixture: () => fixture, moving: () => !!flight || !slide.equals(slideTo), shipInView, draw, wake, budget: RENDER_BUDGET };
   // Any call into the page from outside (the checks, the console) is a change: draw now, and again when an asynchronous call settles.
   for (const [k, f] of Object.entries(window.wayfarer)) {
-    if (typeof f !== 'function' || k === 'wake' || k === 'draw') continue;
+    if (typeof f !== 'function' || k === 'wake' || k === 'draw' || k === 'moving') continue;
     window.wayfarer[k] = (...a) => { wake(); const r = f(...a); if (r && typeof r.then === 'function') r.then(() => wake(), () => wake()); return r; };
   }
   wake();
@@ -1358,10 +1486,12 @@ renderer.setAnimationLoop(() => {
   if (drive && !window.wayfarer?.frozenDrive && driveTick(dt)) { wake(); if (now - readoutAt > 200) { readoutAt = now; syncDrive(); } }
   if (fuel && !window.wayfarer?.frozenFuel && fuel.tick(dt)) wake();
   if (flyOn(now)) wake();
+  if (slideOn(dt)) wake();
   if (controls.update()) wake();
   (size?.comparison || cut)?.captions.place(camera, canvas.clientWidth, canvas.clientHeight);
   fixture?.place(camera, canvas.clientWidth, canvas.clientHeight);
   if (!continuous && now >= activeUntil && now - drawnAt < RENDER_BUDGET.idle_ms) { paused = true; stats.skipped++; return; }   // still: nothing to draw
+  if (model) backToShip.hidden = shipInView();
   stats.renders++;
   draw(); measure(paused); paused = false;
   drawnAt = performance.now();                     // the idle pause counts from the end of a draw (a software frame can take a second)

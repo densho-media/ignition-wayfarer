@@ -371,6 +371,8 @@ owner's go.
   current guide strip; result-to-record links where a result names an open problem; Explore Ship part panel linking the part's
   Engineering record. Thumbnails: rerun `tools/thumbs.py` when a simulation changes visibly (model pictures are held to the
   model identity, EC-4 #108).
+- [ ] **One set of 3D controls, remaining pages.** The Burn, the engine view, Dust impacts, What breaks at start-up, Build, Compare,
+  Fortress and Fusion Engineering still set up their own camera controls; move them to `web/viewer/view-controls.js` (`docs/WOS.md`, "One set of 3D controls") (the first four next, the others when one is next changed).
 - [ ] **WOS-2 — Checks.** Make the viewport matrix (7 viewports, overflow, ship line, modules reachable, control parity, 44 px shell
   targets) and the axe-core WCAG 2.1 A/AA pass a `web_check.py` part (axe injected, never shipped).
 - [ ] **WOS-3 — Workspaces.** Ship (docked panels, Engine drawer as a side panel on a workstation), Build, Compare and Breakthrough

@@ -169,9 +169,9 @@ def manifest(s):
     parts_ = [dict(r, geo=ranges[r['name']], eng=x) for r, x in zip(records(s), recs)]
     return dict(contract=CONTRACT, version=VERSION, asset=e['id'], asset_version=e['version'], name=e['name'], status=e['status'],
                 axes='runtime: metres, bow +X, dorsal +Y (Blender (x, y, z) -> (x, z, -y)); part geometry in the engine frame',
-                picking='Rays meet the source part meshes (the geometry buffer), not the Draco render mesh: a pick can be about 1.5 cm off the drawn surface.',
+                picking='A click can land up to about 1.5 cm beside the drawn surface.',
                 interfaces={i['name']: dict(at=[round(v, 3) for v in runtime(i['at'])], kind=i['kind'], note=i['note']) for i in (fiji_ifaces(s) if dfc(s) else ve.interfaces(s))},
-                mass_basis=('Not from geometry: the configuration ledger (data/architecture/fiji_crown.json) owns every installed mass' if dfc(s) else
+                mass_basis=(f"Not worked out for single parts; a whole engine weighs {eng['mass']['engine_t']:,.1f} t in the ship's mass list" if dfc(s) else
                             'ENGINEERING_PROTOTYPE estimate per part: drawn volume x assumed density x solid fraction (vertex_engine.materials)'),
                 materials={k: dict(name=v, color=[round(c, 3) for c in ve.MATERIALS[k][0]]) for k, v in {**e['material_names'], **(MAT_NAMES_DFC if dfc(s) else {})}.items()},
                 engines=engines(s), categories=categories(s), parts=parts_, speculative=e['speculative']['items'], engineering=eng, magnet=None if dfc(s) else vm.inspection(s),

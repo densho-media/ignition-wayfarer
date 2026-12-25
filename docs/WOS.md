@@ -177,13 +177,18 @@ technical user; nothing is gated by experience level.
   simulation, the diagram) and engineering (parameters, constraints, open problems, sources). Level 3 is always one click away: the
   Engineering module, "Status and sources", a record link from a result.
 - **Guidance** is contextual and optional: one-line `.wos-guide` strips ("New here?", "Try this", what a simulation shows) that close
-  with "Got it" and come back from the `?` sheet; the 3D viewer shows its controls ("Drag to orbit · scroll to zoom · click a part", or
+  with "Got it" and come back from the `?` sheet; the 3D viewer shows its controls ("Drag to turn · right-drag to move · scroll to zoom · click a part", or
   the touch form) until the first touch. No wizard, modal tour or mandatory tutorial. An experience missing from a build says so on its
   card and its launch page.
 - **The journey** is the one guided path (`JOURNEY` in `tools/wos.py`): a one-line strip under the section row on each of its pages
   with the step, the step before and after and the visited steps, closed with "Hide" like any guidance and never a second
   navigation. A new step is an existing module page added to that list; the visited marks are kept by page (`data-j`), so a new step
   never shifts them. The Science entry carries no journey strip: its first question leads into the journey's first step.
+- **One set of 3D controls** (`web/viewer/view-controls.js`): First look and Ship 3D answer the same input
+  (the simulation pages follow, TODO O). A drag turns, a right drag or two fingers move, the wheel or a pinch zooms within limits,
+  a double click goes to that spot; arrow keys turn, Shift with an arrow key moves, + and − zoom, Esc lets go of a part, Home shows the
+  whole. The Turn and Move buttons choose what a drag does, Reset stands beside them, and `showHelp` writes the help line. A page supplies
+  its subject (`bounds`, `whole`, `letGo`) and never handles these keys itself. The turning point stays inside the subject's outline.
 - **Section row** (wide screens): when tabs do not fit, the hidden side fades out and an arrow button scrolls the row (mouse users
   have no sideways wheel); the current tab is centred. Anchor jumps land below the sticky ship line and row (`scroll-padding`), and
   nothing in the workspace sits under the bottom bar or side rail on a terminal. On a terminal the row is the sections sheet.
