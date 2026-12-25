@@ -167,8 +167,8 @@ const savesData = matchMedia('(prefers-reduced-motion: reduce)').matches || navi
 if (!savesData && 'IntersectionObserver' in window) {
   let pausedByVisitor = false, scrolledAway = false;
   ride.addEventListener('pause', () => { pausedByVisitor = !scrolledAway && !ride.ended; });
-  new IntersectionObserver(([seen]) => {
-    scrolledAway = !seen.isIntersecting;
+  new IntersectionObserver(entries => {
+    scrolledAway = !entries.at(-1).isIntersecting;
     if (scrolledAway) ride.pause();
     else if (!pausedByVisitor && !ride.ended) ride.play().catch(() => {});
   }, { threshold: 0.6 }).observe(ride);

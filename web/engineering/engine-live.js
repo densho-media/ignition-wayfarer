@@ -129,7 +129,7 @@ async function turn(figure) {
     renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
     request();
   }).observe(canvas);
-  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (visible) request(); }).observe(canvas);
+  new IntersectionObserver(entries => { visible = entries.at(-1).isIntersecting; if (visible) request(); }).observe(canvas);
   controls.addEventListener('change', request);
   canvas.addEventListener('keydown', event => {
     const step = { ArrowLeft: [0, -0.12], ArrowRight: [0, 0.12], ArrowUp: [-0.12, 0], ArrowDown: [0.12, 0] }[event.key];

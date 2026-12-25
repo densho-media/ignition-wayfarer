@@ -24,6 +24,8 @@ const BASIS = {
 const SCANS = [['pass', 'A sound set'], ['hold', 'A set with a crack'], ['unchecked', 'No scan at all']];
 const HOLDERS = { courier: 'on the tray courier, on the way to the scanner', pallet: 'in the inspection station', setters: 'with the setting machines', ship: 'on the ship' };
 
+const cameByLink = () => scrollY === 0 && !history.state?.entered && location.hash.startsWith('#visit-')
+  && performance.getEntriesByType('navigation')[0]?.type === 'navigate';
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 function standInShip() {
@@ -310,6 +312,7 @@ export function createVisit({ trace, onStage, onChange }) {
       const i = stopAt(at.stop ?? route.resumeAt);
       for (const [id, event, run, capture] of handlers) $(id).addEventListener(event, run, { capture: !!capture, passive: true });
       seek(Number.isFinite(at.progress) ? at.progress : entry(Math.max(0, i)));
+      if (cameByLink()) $('stage').scrollIntoView({ block: 'start' });
       route.callEngineer();
     },
     close() { for (const [id, event, run, capture] of handlers) $(id).removeEventListener(event, run, { capture: !!capture }); close(); },

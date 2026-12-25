@@ -107,7 +107,8 @@ func _ready() -> void:
 			_stills.call_deferred(a.trim_prefix("--set-stills="))
 
 func _build_open_button() -> void:
-	open_button.tooltip_text = "See the rooms as film sets: saved cameras, light moods, pictures"
+	if not WfInput.compact():
+		open_button.tooltip_text = "See the rooms as film sets: saved cameras, light moods, pictures"
 	open_button.focus_mode = Control.FOCUS_NONE
 	open_button.custom_minimum_size = Vector2(118, 44)
 	open_button.add_theme_stylebox_override("normal", WfKeyText.dark_panel())
@@ -117,7 +118,8 @@ func _build_open_button() -> void:
 func _button(text: String, tip: String, action: Callable) -> Button:
 	var b := Button.new()
 	b.text = text
-	b.tooltip_text = tip
+	if not WfInput.compact():
+		b.tooltip_text = tip
 	b.focus_mode = Control.FOCUS_NONE
 	b.custom_minimum_size = Vector2(44, 44)
 	b.pressed.connect(action)

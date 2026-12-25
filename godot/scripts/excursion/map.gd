@@ -186,6 +186,8 @@ static func _co2_colour(x: float, target: float, limit: float) -> Color:
 		return Color(0.98, 0.88, 0.30).lerp(Color(0.98, 0.50, 0.20), (x - target) / (limit - target))
 	return Color(1.0, 0.25, 0.20)
 
+const SMALL_MAP_ROW_PX := 7.0
+
 ## The rooms by name; the trainings speak of the compartments by their code.
 func _room_name(at: Vector2, sector_id: String, c: Dictionary, ctr: Vector2) -> void:
 	var font := ThemeDB.fallback_font
@@ -194,7 +196,8 @@ func _room_name(at: Vector2, sector_id: String, c: Dictionary, ctr: Vector2) -> 
 	var px := 10 if small else 12
 	var width := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
 	var inward := clampf((ctr.x - at.x) / maxf(size.x * 0.25, 1.0), -1.0, 1.0)
-	draw_string(font, at + Vector2(width * (inward * (0.1 if small else 0.35) - 0.5), 5), text, HORIZONTAL_ALIGNMENT_LEFT, -1, px)
+	var own_row := -SMALL_MAP_ROW_PX * inward if small else 0.0
+	draw_string(font, at + Vector2(width * (inward * (0.45 if small else 0.35) - 0.5), 5 + own_row), text, HORIZONTAL_ALIGNMENT_LEFT, -1, px)
 
 func _learning_points(zone: String, c: Dictionary, ctr: Vector2, R: float) -> void:
 	if host.learning == null:

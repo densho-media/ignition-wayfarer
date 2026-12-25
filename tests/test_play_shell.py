@@ -31,6 +31,7 @@ ENGINE = """window.Engine = class {
 AHEAD_ASKED = "performance.getEntriesByName(new URL('eva-1.pck', location.href).href).length > 0"
 METERED = "Object.defineProperty(navigator, 'connection', { value: { saveData: true } });"
 GOING = "!document.getElementById('going').hidden"
+LOSE_GRAPHICS = "document.getElementById('canvas').dispatchEvent(new Event('webglcontextlost', { cancelable: true }))"
 FAILED = "document.getElementById('status').classList.contains('error')"
 
 
@@ -98,6 +99,20 @@ class PlayShellTest(unittest.TestCase):
                 return
             time.sleep(0.05)
         self.fail('nothing was fetched ahead')
+
+    def test_lost_graphics_offer_a_way_on_instead_of_the_engines_alert(self):
+        self.open_walk()
+        self.page.js(f"document.getElementById('canvas').addEventListener('webglcontextlost', () => window.engineAlerted = true); {LOSE_GRAPHICS}")
+        self.assertTrue(self.page.js(FAILED))
+        self.assertFalse(self.page.js('!!window.engineAlerted'))
+        self.page.js("window.beforeReload = true; document.getElementById('retry').click()")
+        self.assertTrue(self.page.wait("!window.beforeReload && window.wayfarerPlay?.state === 'running'", 20))
+        self.assertFalse(self.page.js(FAILED))
+
+    def test_a_visitor_who_leaves_sees_no_message_about_lost_graphics(self):
+        self.open_walk()
+        self.page.js(f"dispatchEvent(new PageTransitionEvent('pagehide')); {LOSE_GRAPHICS}")
+        self.assertFalse(self.page.js(FAILED))
 
     def test_the_press_is_answered_at_once_and_the_answer_goes_when_the_scene_is_there(self):
         self.open_walk()

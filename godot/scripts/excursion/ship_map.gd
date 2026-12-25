@@ -19,6 +19,7 @@ const WHOLE_SHIP_M := 400.0
 const UPRIGHT_FARTHER := 1.18
 const NAMES_SIZED_FOR_PX := 640.0
 const BESIDE_THE_LIST := 0.13
+const OVER_THE_CAPTION := 0.09
 const NAMES_BESIDE_RING_M := 7.0
 const RINGS_M := 105.0
 const ROOMS_NAMED_WITHIN_M := 170.0
@@ -303,6 +304,7 @@ func _size_marks() -> void:
 		(pin["node"] as Node3D).visible = named or t.checkpoints[pin["i"]]["id"] == shown["id"]
 		if t.checkpoints[pin["i"]].has("short"):
 			(pin["label"] as Label3D).visible = not named and t.checkpoints[pin["i"]]["id"] == shown["id"]
+	cam.v_offset = -OVER_THE_CAPTION * dist if WfInput.compact() and size.x > size.y else 0.0
 	cam.h_offset = -BESIDE_THE_LIST * dist if stops.visible and not WfInput.compact() else 0.0
 
 func _build_pins() -> void:

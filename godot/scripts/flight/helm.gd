@@ -20,6 +20,7 @@ var note: RichTextLabel = null
 var keys: RichTextLabel = null
 var arrived := false
 var layer: CanvasLayer = null
+var texts := Control.new()
 var marker: MeshInstance3D = null
 var engine_glow: WfEngineGlow = null
 var cam_i := 0
@@ -94,6 +95,7 @@ func _ready() -> void:
 	WfSession.enter("helm", ship, func(): return null)
 	say(WfSession.arrival_line() if not WfSession.arrived_from.is_empty() else voyage_helm.welcome() if voyage_helm != null else
 		"You are at the helm, in orbit around Earth. The ship flies itself to Mars. Press %s to speed up time." % _key("helm.warp_up"))
+	_process(0.0)
 	print("WF_HELM ready")
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--shots="):
@@ -124,19 +126,21 @@ func _hide_station(n: Node) -> void:
 		_hide_station(c)
 
 func _hud() -> void:
+	texts.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(texts)
 	hud = _panel_label(Color(0.86, 0.93, 1.0))
 	note = _key_panel(14 if WfInput.compact() else 16, Color(1.0, 0.92, 0.7))
 	keys = _key_panel(15, Color(0.85, 0.9, 0.95))
 	map = WfVoyageMap.new() if model is WfVoyage else WfFlightMap.new()
 	map.setup(model)
-	layer.add_child(map)
+	texts.add_child(map)
 	_layout()
 	get_viewport().size_changed.connect(_layout)
 
 func _key_panel(font_size: int, color: Color) -> RichTextLabel:
 	var l := WfKeyText.label(font_size, color)
 	l.add_theme_stylebox_override("normal", WfKeyText.dark_panel())
-	layer.add_child(l)
+	texts.add_child(l)
 	return l
 
 func _panel_label(color: Color) -> Label:
@@ -147,7 +151,7 @@ func _panel_label(color: Color) -> Label:
 	l.add_theme_constant_override("outline_size", 4)
 	l.add_theme_stylebox_override("normal", WfKeyText.dark_panel())
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	layer.add_child(l)
+	texts.add_child(l)
 	return l
 
 const EDGE_PX := 12.0
@@ -177,7 +181,7 @@ func _place_bottom_texts() -> void:
 	var vs := get_viewport().get_visible_rect().size
 	keys.size.y = 0.0
 	keys.position = Vector2(map.position.x + map.size.x + EDGE_PX, vs.y - PAGE_BUTTONS_PX - keys.get_combined_minimum_size().y)
-	note.visible = note.text != ""
+	note.visible = note.text != "" and not view_clear
 	var beside_map: bool = not WfInput.compact() or not WfInput.touch.narrow()
 	note.position.x = map.position.x + (map.size.x + EDGE_PX if beside_map else 0.0)
 	note.custom_minimum_size.x = clampf(_free_right_edge(vs) - note.position.x, 160.0, 620.0)
@@ -244,11 +248,13 @@ func _process(dt: float) -> void:
 		marker.visible = false
 	if voyage_helm != null:
 		voyage_helm.refresh(dt, cam.position)
-	message_t -= dt
+	if not view_clear:
+		message_t -= dt
 	note.text = WfKeySymbols.rich(message, KEY_ICON_PX) if message_t > 0.0 else ""
 	engine_glow.power = model.last_thrust if model.thrusting() and test == null and not WfSession.flight_held else 0.0
 	hud.text = hud_text()
 	hud.size.y = 0.0
+	texts.visible = not (WfInput.compact() and voyage_helm != null and voyage_helm.desk.visible)
 	_place_bottom_texts()
 	if not arrived and _in_mars_orbit():
 		_arrive()
@@ -433,7 +439,7 @@ func touch_state() -> Dictionary:
 	if model == null or not model.ok:
 		return {}
 	if view_clear:
-		return {"move": "", "look": true, "actions": [], "utility": [["helm.clear", "Show all"]], "probe": touch_probe, "panels": [note]}
+		return {"move": "", "look": true, "actions": [], "utility": [["helm.clear", "Show all"]], "probe": touch_probe, "panels": []}
 	if voyage_helm != null:
 		return voyage_helm.touch_state().merged({"probe": touch_probe})
 	var acts := [["helm.warp_up", "Warp +", "primary"], ["helm.warp_down", "Warp −", "nav"],

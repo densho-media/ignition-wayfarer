@@ -134,8 +134,27 @@ const WAYFARER_PACKS = {"files": {}, "needs": {}};
     status.hidden = false;
     detail.textContent = (err && err.message ? err.message : String(err)) +
       '\n\nReload to try again, or go back and open Ship 3D, which needs only WebGL.';
+    offerReload('Reload');
     window.wayfarerPlay = { state: 'failed', error: String(err && err.message || err) };
   }
+  function offerReload(label) {
+    const button = document.getElementById('retry');
+    button.textContent = label;
+    button.onclick = () => location.reload();
+    button.hidden = false;
+  }
+  let leaving = false;
+  document.getElementById('canvas').addEventListener('webglcontextlost', event => {
+    event.stopImmediatePropagation();
+    event.preventDefault();
+    if (leaving) return;
+    status.classList.add('error');
+    status.hidden = false;
+    document.getElementById('going').hidden = true;
+    detail.textContent = 'The device took the graphics away, so the picture stopped. Your place in the ship is kept.';
+    offerReload('Go on from here');
+    window.wayfarerPlay = { ...window.wayfarerPlay, state: 'graphics lost' };
+  }, { capture: true });
   const missing = Engine.getMissingFeatures({ threads: GODOT_THREADS_ENABLED });
   if (missing.length) {
     fail(new Error('This browser lacks features the Godot engine needs:\n' + missing.join('\n')));
@@ -346,10 +365,11 @@ const WAYFARER_PACKS = {"files": {}, "needs": {}};
   const startEngine = engine.start.bind(engine);
   engine.start = override => Promise.all(startPacks).then(() => startEngine(override));
   window.addEventListener('pagehide', () => {
+    leaving = true;
     const gl = document.getElementById('canvas').getContext('webgl2');
     if (gl) gl.getExtension('WEBGL_lose_context')?.loseContext();
   });
-  window.addEventListener('pageshow', e => { if (e.persisted && window.wayfarerPlay?.state === 'running') location.reload(); });
+  window.addEventListener('pageshow', e => { if (e.persisted && ['running', 'graphics lost'].includes(window.wayfarerPlay?.state)) location.reload(); });
   const started = performance.now();
   window.wayfarerPlay = { state: 'loading', args, experience };
   engine.startGame({
