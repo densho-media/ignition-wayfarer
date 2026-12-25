@@ -34,6 +34,7 @@ const enginePanel = document.getElementById('engine');
 const engineToggle = document.getElementById('engine-toggle');
 const fuelPanel = document.getElementById('fuel');
 const fuelToggle = document.getElementById('fuel-toggle');
+const fixturePanel = document.getElementById('fixture');
 const legend = document.getElementById('legend');
 const focusBar = document.getElementById('focusbar');
 const sizeToggle = document.getElementById('size-toggle');
@@ -109,7 +110,7 @@ const VERTEX = `
 #include <batching_pars_vertex>
 #include <logdepthbuf_pars_vertex>
 uniform vec3 tint; uniform float energy;
-varying vec3 vWorld; varying vec3 vNormal; varying vec3 vView; flat varying vec3 vTint;
+varying vec3 vWorld; varying vec3 vNormal; varying vec3 vView; varying vec3 vTint;
 void main() {
   vTint = tint * energy;
 #ifdef USE_BATCHING_COLOR
@@ -125,7 +126,7 @@ void main() {
 const HOLO_FRAGMENT = `
 #include <logdepthbuf_pars_fragment>
 uniform float engine;
-varying vec3 vWorld; varying vec3 vNormal; varying vec3 vView; flat varying vec3 vTint;
+varying vec3 vWorld; varying vec3 vNormal; varying vec3 vView; varying vec3 vTint;
 void main() {
   #include <logdepthbuf_fragment>
   float facing = 1.0 - abs(dot(normalize(vNormal), normalize(vView)));
@@ -486,6 +487,7 @@ function showPick() {
   const toolsName = document.createElement('summary');
   toolsName.textContent = 'Single it out or change its look';
   tools.append(toolsName, scopes, actions, looks);
+  if (kind === FIXTURE_KIND) actions.append(button('Its history', () => openFixture({ component }), { data: { act: 'history' } }));
   pickBox.append(title, line, tools, record);
   pickBox.hidden = false;
 }
@@ -590,7 +592,7 @@ const VIEWS = {
   aft:          { dir: [-1, 0, 0],         up: [0, 1, 0] },
 };
 
-const openDrawerPanel = () => [panel, appearancePanel, drivePanel, enginePanel, fuelPanel].find(p => !p.hidden) || null;
+const openDrawerPanel = () => [panel, appearancePanel, drivePanel, enginePanel, fuelPanel, fixturePanel].find(p => !p.hidden) || null;
 
 // The part of the canvas no panel covers: a side panel takes a strip on its side, a phone's sheet takes the bottom.
 let covered = { left: 0, right: 0, top: 0, bottom: 0 };
@@ -733,7 +735,7 @@ function frameSelection() {
 
 // The bookmark: the camera part first (view= or cam=, as WEB-002/003 links have it), then the appearance state without defaults.
 function writeHash() {
-  const rest = [A.encode(state), cut && 'cut=1', size && `size=${size.view}`, driveHash(), inspector?.hash(), fuel?.hash()].filter(Boolean).join('&');
+  const rest = [A.encode(state), cut && 'cut=1', size && `size=${size.view}`, driveHash(), inspector?.hash(), fuel?.hash(), fixture?.hash()].filter(Boolean).join('&');
   history.replaceState(null, '', `#${cameraHash}${rest ? '&' + rest : ''}`);
 }
 
@@ -852,12 +854,13 @@ const painted = () => document.hidden ? Promise.resolve() : new Promise(done => 
 // ---- page controls -----------------------------------------------------------------------------------------------------------------
 // One drawer at a time, so a phone keeps the ship in view.
 function openDrawer(which) {
-  for (const [p, t] of [[panel, panelToggle], [appearancePanel, appearanceToggle], [drivePanel, driveToggle], [enginePanel, engineToggle], [fuelPanel, fuelToggle]]) {
+  for (const [p, t] of [[panel, panelToggle], [appearancePanel, appearanceToggle], [drivePanel, driveToggle], [enginePanel, engineToggle], [fuelPanel, fuelToggle], [fixturePanel, null]]) {
     const open = p === which && p.hidden;
     p.hidden = !open;
-    t.setAttribute('aria-expanded', String(open));
+    t?.setAttribute('aria-expanded', String(open));
   }
   if (which && !which.hidden && phoneLayout.matches) legend.classList.add('collapsed');
+  if (fixturePanel.hidden) fixture?.close();
   if (!openDrawerPanel()) returnView();
   syncRunning();
   buildLegend();
@@ -1211,6 +1214,29 @@ async function openFuel() {
   writeHash();
 }
 
+// ---- one shield fixture in service (fixture.js, #246) ----------------------------------------------------------------------------------
+// Loaded only when a link names a fixture or a visitor asks for the history of a picked one.
+const FIXTURE_KIND = 'brow_panel_fixture';
+let fixture = null, fixtureLoading = null;
+function ensureFixture() {
+  fixtureLoading ??= import('./fixture.js').then(m => {
+    fixture = m.createFixture({ scene, records, labels, panel: fixturePanel, holder: captionHolder, visit, wake, changed: () => { makeRoom(); writeHash(); },
+                                showOnly: subject => update(s => { s.focus = subject && { kind: 'set', id: subject.name, ids: subject.ids }; }) });
+    return fixture;
+  }).catch(err => { console.error(err); fixtureLoading = null; return null; });
+  return fixtureLoading;
+}
+async function openFixture(which) {
+  if (!(await ensureFixture())) return;
+  if (cut) await setCut(false);
+  hideSize();
+  selected = null;
+  applyAppearance();
+  if (fixturePanel.hidden) openDrawer(fixturePanel);
+  await (typeof which === 'string' ? fixture.openFrom(which) : fixture.open(which));
+}
+document.getElementById('fixture-close').addEventListener('click', () => { if (!fixturePanel.hidden) openDrawer(null); writeHash(); });
+
 // Only the drive's effects move: every other transform is computed once instead of every frame, and those parts can share draws.
 function keepStill() {
   const moves = new Set();
@@ -1277,6 +1303,7 @@ async function load() {
   if (sized) await showSize(sized[1]);
   if (/(?:^|[#&])(?:eng|part)=/.test(openedHash) && await ensureInspector()) await inspector.openFrom(openedHash, build);
   if (/(?:^|[#&])fuel=/.test(openedHash) && await ensureFuel() && await fuel.openFrom(openedHash, build)) openDrawer(fuelPanel);
+  if (/(?:^|[#&])fixture=/.test(openedHash)) await openFixture(openedHash);
   stats.ready_ms = Math.round(performance.now());
   window.wayfarer = { model, groups, camera, controls, frame, showSize, setCut, build, box, renderer, stats, records, byId, state,   // for inspection and the checks
                       style: () => appliedStyle, select: node => select(node ? byId.get(node.name || node) : null), update, pickAt,
@@ -1286,7 +1313,7 @@ async function load() {
                       drive: () => ({ engines: { ...driveState.engines }, chosen: [...driveState.chosen], schedule: schedule.length,
                                       hot: Object.fromEntries(hotLevel), clock: driveClock }),
                       chooseEngines: list => { driveState.chosen = new Set(list); syncDrive(); },
-                      inspect: () => inspector, openEngine, openFuel, fuel: () => fuel, draw, wake, budget: RENDER_BUDGET };
+                      inspect: () => inspector, openEngine, openFuel, fuel: () => fuel, openFixture, fixture: () => fixture, draw, wake, budget: RENDER_BUDGET };
   // Any call into the page from outside (the checks, the console) is a change: draw now, and again when an asynchronous call settles.
   for (const [k, f] of Object.entries(window.wayfarer)) {
     if (typeof f !== 'function' || k === 'wake' || k === 'draw') continue;
@@ -1333,6 +1360,7 @@ renderer.setAnimationLoop(() => {
   if (flyOn(now)) wake();
   if (controls.update()) wake();
   (size?.comparison || cut)?.captions.place(camera, canvas.clientWidth, canvas.clientHeight);
+  fixture?.place(camera, canvas.clientWidth, canvas.clientHeight);
   if (!continuous && now >= activeUntil && now - drawnAt < RENDER_BUDGET.idle_ms) { paused = true; stats.skipped++; return; }   // still: nothing to draw
   stats.renders++;
   draw(); measure(paused); paused = false;

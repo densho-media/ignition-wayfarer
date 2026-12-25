@@ -2320,7 +2320,10 @@ utility row.
   Luna Lift, by tug through Luna Harbor to Luna Yard, through yard inspection and installation (the shield step) to the proving ground
   and service, on the same exported geometry. The visit to Luna Yard on that page (#180, program #172) draws the lift, harbor and yard
   around the ship as SIMULATION staging in the browser only: the ship model holds no yard, freighter or position, and canon leaves them
-  OPEN. A set that has not passed the visit's scan is never installed. `[trace]` in `lab/studies/assembly-sequence/sequence.toml`; the
+  OPEN. A set that has not passed the visit's scan is never installed. The piece followed closely is fixture 25, the one the spacewalk inspects:
+  the page data carry the set's ship-wide numbers and places, and a piece of the loaded model takes a number only where it stands at that
+  number's place (`web/engineering/fixture-identity.js`, #246). The visit's last stop leads to it in Ship 3D (`viewer/#fixture=25&yard=…`,
+  `web/viewer/fixture.js`) with the visit's SIMULATION record; without a match no piece is named. `[trace]` in `lab/studies/assembly-sequence/sequence.toml`; the
   visit in `web/engineering/build-yard.js` and `yard-*.js`. A visitor may take the visit as a trainee (#201, `web/play/trainee-route.js`): the
   browser keeps the place, the systems engineer's lessons stand beside each stop, and the route goes on at Walk inside, where the start page
   puts the crew shift forward and shows how far the inspection above has come. Nothing is locked, and a visitor who does not join stores nothing.
