@@ -1,0 +1,486 @@
+{
+ "contract": "WF_NEUTRON_ENERGY",
+ "cls": "RESEARCH",
+ "published": {
+  "held": 0.0286938,
+  "cross_sections": 0.0554738
+ },
+ "runs": {
+  "held": {
+   "fusion_MJ": 1567.48,
+   "neutron_MJ": 44.9769,
+   "xray_MJ": 1328.55,
+   "plasma_MJ": 256.689,
+   "neutron_share": 0.0286938,
+   "xray_share": 0.847572,
+   "plasma_share": 0.163759,
+   "neutron_share_with_driver_heat": 0.0275212,
+   "neutrons": 3.89419e+19,
+   "tritium_burned": 0.828022,
+   "lines": {
+    "dd_2_45_MeV": 0.00575821,
+    "dt_14_1_MeV": 0.0229356
+   },
+   "temperature": {
+    "peak_keV": 630.2,
+    "fusion_weighted_keV": 411.591,
+    "fusion_above_100_keV": 0.949623,
+    "fusion_above_190_keV": 0.8485
+   },
+   "residual_share": 0.000151683,
+   "areal_density_g_cm2": 96.7,
+   "target_mg": 6.63239
+  },
+  "cross_sections": {
+   "fusion_MJ": 1452.77,
+   "neutron_MJ": 80.5906,
+   "xray_MJ": 1214.42,
+   "plasma_MJ": 216.377,
+   "neutron_share": 0.0554738,
+   "xray_share": 0.835937,
+   "plasma_share": 0.148941,
+   "neutron_share_with_driver_heat": 0.0530355,
+   "neutrons": 7.94209e+19,
+   "tritium_burned": 0.598929,
+   "lines": {
+    "dd_2_45_MeV": 0.0142875,
+    "dt_14_1_MeV": 0.0411863
+   },
+   "temperature": {
+    "peak_keV": 621.2,
+    "fusion_weighted_keV": 401.383,
+    "fusion_above_100_keV": 0.94223,
+    "fusion_above_190_keV": 0.837509
+   },
+   "residual_share": 0.000147815,
+   "areal_density_g_cm2": 96.7,
+   "target_mg": 6.63239
+  },
+  "all_cross_sections": {
+   "fusion_MJ": 1444.45,
+   "neutron_MJ": 83.8047,
+   "xray_MJ": 1209.07,
+   "plasma_MJ": 210.163,
+   "neutron_share": 0.0580183,
+   "xray_share": 0.837046,
+   "plasma_share": 0.145497,
+   "neutron_share_with_driver_heat": 0.0554542,
+   "neutrons": 8.13872e+19,
+   "tritium_burned": 0.621566,
+   "lines": {
+    "dd_2_45_MeV": 0.0145477,
+    "dt_14_1_MeV": 0.0434707
+   },
+   "temperature": {
+    "peak_keV": 594.0,
+    "fusion_weighted_keV": 386.04,
+    "fusion_above_100_keV": 0.942562,
+    "fusion_above_190_keV": 0.837188
+   },
+   "residual_share": 0.000147206,
+   "areal_density_g_cm2": 96.7,
+   "target_mg": 6.63239
+  }
+ },
+ "one_reaction_changed": {
+  "DDn": 0.0352754,
+  "DDp": 0.0652153,
+  "DT": 0.025442,
+  "DDn+DDp": 0.0659309
+ },
+ "yield_MJ_by_areal_density": {
+  "96.7 g/cm2": {
+   "held": 1567.48,
+   "cross_sections": 1452.77,
+   "all_cross_sections": 1444.45
+  },
+  "200 g/cm2": {
+   "held": 1621.92,
+   "cross_sections": 1483.56,
+   "all_cross_sections": 1470.74
+  },
+  "800 g/cm2": {
+   "held": 1647.99,
+   "cross_sections": 1497.13,
+   "all_cross_sections": 1480.43
+  }
+ },
+ "same_yield": {
+  "cross_sections": {
+   "fusion_MJ": 1567.48,
+   "neutron_MJ": 86.9539,
+   "xray_MJ": 1310.31,
+   "plasma_MJ": 233.462,
+   "neutron_share": 0.0554738,
+   "xray_share": 0.835937,
+   "plasma_share": 0.148941,
+   "neutron_share_with_driver_heat": 0.0530355,
+   "neutrons": 8.56919e+19,
+   "tritium_burned": 0.598929,
+   "lines": {
+    "dd_2_45_MeV": 0.0142875,
+    "dt_14_1_MeV": 0.0411863
+   },
+   "temperature": {
+    "peak_keV": 621.2,
+    "fusion_weighted_keV": 401.561,
+    "fusion_above_100_keV": 0.942489,
+    "fusion_above_190_keV": 0.837396
+   },
+   "residual_share": 0.000147815,
+   "areal_density_g_cm2": 96.7,
+   "target_mg": 7.15607
+  },
+  "all_cross_sections": {
+   "fusion_MJ": 1567.48,
+   "neutron_MJ": 90.9424,
+   "xray_MJ": 1312.05,
+   "plasma_MJ": 228.062,
+   "neutron_share": 0.0580183,
+   "xray_share": 0.837046,
+   "plasma_share": 0.145497,
+   "neutron_share_with_driver_heat": 0.0554542,
+   "neutrons": 8.83191e+19,
+   "tritium_burned": 0.621566,
+   "lines": {
+    "dd_2_45_MeV": 0.0145477,
+    "dt_14_1_MeV": 0.0434707
+   },
+   "temperature": {
+    "peak_keV": 594.0,
+    "fusion_weighted_keV": 386.108,
+    "fusion_above_100_keV": 0.942916,
+    "fusion_above_190_keV": 0.837524
+   },
+   "residual_share": 0.000147206,
+   "areal_density_g_cm2": 96.7,
+   "target_mg": 7.19728
+  }
+ },
+ "heat_per_engine": {
+  "held": {
+   "same target and pulse rate": {
+    "rate_Hz": 5697.06,
+    "fusion_GW": 8930.02,
+    "thrust_kN": 103.308,
+    "neutron_made_GW": 256.237,
+    "neutron_heat_GW": 161.579,
+    "neutron_heat_at_87_percent_GW": 222.926,
+    "xray_heat_GW": 4772.79,
+    "plasma_heat_GW": 1005.38,
+    "total_heat_GW": 5939.75,
+    "neutron_heat_over_budget": 59.8378,
+    "total_over_budget": 2199.68,
+    "budget_GW": 2.70028
+   },
+   "same fusion power": {
+    "rate_Hz": 5697.06,
+    "fusion_GW": 8930.02,
+    "thrust_kN": 103.308,
+    "neutron_made_GW": 256.237,
+    "neutron_heat_GW": 161.579,
+    "neutron_heat_at_87_percent_GW": 222.926,
+    "xray_heat_GW": 4772.79,
+    "plasma_heat_GW": 1005.38,
+    "total_heat_GW": 5939.75,
+    "neutron_heat_over_budget": 59.8378,
+    "total_over_budget": 2199.68,
+    "budget_GW": 2.70028
+   },
+   "same thrust": {
+    "rate_Hz": 5697.06,
+    "fusion_GW": 8930.02,
+    "thrust_kN": 103.308,
+    "neutron_made_GW": 256.237,
+    "neutron_heat_GW": 161.579,
+    "neutron_heat_at_87_percent_GW": 222.926,
+    "xray_heat_GW": 4772.79,
+    "plasma_heat_GW": 1005.38,
+    "total_heat_GW": 5939.75,
+    "neutron_heat_over_budget": 59.8378,
+    "total_over_budget": 2199.68,
+    "budget_GW": 2.70028
+   }
+  },
+  "cross_sections": {
+   "same target and pulse rate": {
+    "rate_Hz": 5697.06,
+    "fusion_GW": 8276.52,
+    "thrust_kN": 94.8586,
+    "neutron_made_GW": 459.13,
+    "neutron_heat_GW": 289.52,
+    "neutron_heat_at_87_percent_GW": 399.443,
+    "xray_heat_GW": 4362.79,
+    "plasma_heat_GW": 847.492,
+    "total_heat_GW": 5499.81,
+    "neutron_heat_over_budget": 107.219,
+    "total_over_budget": 2036.75,
+    "budget_GW": 2.70028
+   },
+   "same fusion power": {
+    "rate_Hz": 6146.9,
+    "fusion_GW": 8930.02,
+    "thrust_kN": 102.348,
+    "neutron_made_GW": 495.382,
+    "neutron_heat_GW": 312.38,
+    "neutron_heat_at_87_percent_GW": 430.982,
+    "xray_heat_GW": 4707.27,
+    "plasma_heat_GW": 914.409,
+    "total_heat_GW": 5934.06,
+    "neutron_heat_over_budget": 115.684,
+    "total_over_budget": 2197.57,
+    "budget_GW": 2.70028
+   },
+   "same thrust": {
+    "rate_Hz": 6204.5,
+    "fusion_GW": 9013.71,
+    "thrust_kN": 103.308,
+    "neutron_made_GW": 500.025,
+    "neutron_heat_GW": 315.308,
+    "neutron_heat_at_87_percent_GW": 435.022,
+    "xray_heat_GW": 4751.39,
+    "plasma_heat_GW": 922.979,
+    "total_heat_GW": 5989.68,
+    "neutron_heat_over_budget": 116.769,
+    "total_over_budget": 2218.17,
+    "budget_GW": 2.70028
+   }
+  },
+  "all_cross_sections": {
+   "same target and pulse rate": {
+    "rate_Hz": 5697.06,
+    "fusion_GW": 8229.13,
+    "thrust_kN": 93.487,
+    "neutron_made_GW": 477.441,
+    "neutron_heat_GW": 301.067,
+    "neutron_heat_at_87_percent_GW": 415.373,
+    "xray_heat_GW": 4343.57,
+    "plasma_heat_GW": 823.151,
+    "total_heat_GW": 5467.78,
+    "neutron_heat_over_budget": 111.495,
+    "total_over_budget": 2024.89,
+    "budget_GW": 2.70028
+   },
+   "same fusion power": {
+    "rate_Hz": 6182.29,
+    "fusion_GW": 8930.02,
+    "thrust_kN": 101.449,
+    "neutron_made_GW": 518.105,
+    "neutron_heat_GW": 326.709,
+    "neutron_heat_at_87_percent_GW": 450.751,
+    "xray_heat_GW": 4713.51,
+    "plasma_heat_GW": 893.259,
+    "total_heat_GW": 5933.48,
+    "neutron_heat_over_budget": 120.991,
+    "total_over_budget": 2197.36,
+    "budget_GW": 2.70028
+   },
+   "same thrust": {
+    "rate_Hz": 6295.53,
+    "fusion_GW": 9093.59,
+    "thrust_kN": 103.308,
+    "neutron_made_GW": 527.595,
+    "neutron_heat_GW": 332.693,
+    "neutron_heat_at_87_percent_GW": 459.007,
+    "xray_heat_GW": 4799.85,
+    "plasma_heat_GW": 909.621,
+    "total_heat_GW": 6042.16,
+    "neutron_heat_over_budget": 123.207,
+    "total_over_budget": 2237.61,
+    "budget_GW": 2.70028
+   }
+  }
+ },
+ "heat_at_same_yield": {
+  "cross_sections": {
+   "rate_Hz": 5697.06,
+   "fusion_GW": 8930.02,
+   "thrust_kN": 102.348,
+   "neutron_made_GW": 495.382,
+   "neutron_heat_GW": 312.38,
+   "neutron_heat_at_87_percent_GW": 430.982,
+   "xray_heat_GW": 4707.27,
+   "plasma_heat_GW": 914.409,
+   "total_heat_GW": 5934.06,
+   "neutron_heat_over_budget": 115.684,
+   "total_over_budget": 2197.57,
+   "budget_GW": 2.70028
+  },
+  "all_cross_sections": {
+   "rate_Hz": 5697.06,
+   "fusion_GW": 8930.02,
+   "thrust_kN": 101.449,
+   "neutron_made_GW": 518.105,
+   "neutron_heat_GW": 326.709,
+   "neutron_heat_at_87_percent_GW": 450.751,
+   "xray_heat_GW": 4713.52,
+   "plasma_heat_GW": 893.259,
+   "total_heat_GW": 5933.48,
+   "neutron_heat_over_budget": 120.991,
+   "total_over_budget": 2197.36,
+   "budget_GW": 2.70028
+  }
+ },
+ "neutron_escape": {
+  "held": {
+   "mean_free_paths_at_start": {
+    "DDn": 63.1507,
+    "DT": 22.7751
+   },
+   "uncollided": {
+    "DDn": 0.0182952,
+    "DT": 0.0549254
+   },
+   "uncollided_energy": 0.0475746
+  },
+  "cross_sections": {
+   "mean_free_paths_at_start": {
+    "DDn": 63.1507,
+    "DT": 22.7751
+   },
+   "uncollided": {
+    "DDn": 0.019098,
+    "DT": 0.0573102
+   },
+   "uncollided_energy": 0.0474685
+  },
+  "all_cross_sections": {
+   "mean_free_paths_at_start": {
+    "DDn": 63.1507,
+    "DT": 22.7751
+   },
+   "uncollided": {
+    "DDn": 0.0188869,
+    "DT": 0.0565676
+   },
+   "uncollided_energy": 0.0471194
+  }
+ },
+ "lookalikes": {
+  "steady_100_keV_half_the_tritium_burns": 0.0334507,
+  "steady_100_keV_all_tritium_burns": 0.0554338,
+  "steady_100_keV_no_tritium_burns": 0.0101297,
+  "engine_design_assumption": 0.01
+ },
+ "checks": {
+  "finer_time_step": {
+   "held": {
+    "0.005": 0.0286878,
+    "0.0025": 0.0286848
+   },
+   "cross_sections": {
+    "0.005": 0.0554887,
+    "0.0025": 0.0554961
+   },
+   "all_cross_sections": {
+    "0.005": 0.0580261,
+    "0.0025": 0.05803
+   }
+  },
+  "reactivity_integral_vs_fit": {
+   "DHe3": {
+    "50 keV": -0.0114032,
+    "100 keV": 0.00272419,
+    "190 keV": -0.017596
+   },
+   "DDn": {
+    "50 keV": 0.0039618,
+    "100 keV": -0.00628764
+   },
+   "DDp": {
+    "50 keV": 0.0132039,
+    "100 keV": -0.00204279
+   },
+   "DT": {
+    "50 keV": 0.00276512,
+    "100 keV": 0.000616709
+   }
+  },
+  "cross_section_joins": {
+   "DHe3 at 900 keV": 0.0339899,
+   "DT at 550 keV": 0.00762187
+  },
+  "rates_m3_s": {
+   "100 keV": {
+    "held": {
+     "DHe3": 1.71848e-22,
+     "DDn": 2.68167e-23,
+     "DDp": 2.24393e-23,
+     "DT": 8.44766e-22
+    },
+    "cross_sections": {
+     "DHe3": 1.71848e-22,
+     "DDn": 2.68167e-23,
+     "DDp": 2.24393e-23,
+     "DT": 8.44766e-22
+    },
+    "all_cross_sections": {
+     "DHe3": 1.71848e-22,
+     "DDn": 2.68167e-23,
+     "DDp": 2.24393e-23,
+     "DT": 8.44766e-22
+    }
+   },
+   "200 keV": {
+    "held": {
+     "DHe3": 2.68204e-22,
+     "DDn": 2.68167e-23,
+     "DDp": 2.24393e-23,
+     "DT": 8.44766e-22
+    },
+    "cross_sections": {
+     "DHe3": 2.68204e-22,
+     "DDn": 5.2768e-23,
+     "DDp": 4.33627e-23,
+     "DT": 6.32648e-22
+    },
+    "all_cross_sections": {
+     "DHe3": 2.67198e-22,
+     "DDn": 5.2768e-23,
+     "DDp": 4.33627e-23,
+     "DT": 6.35487e-22
+    }
+   },
+   "500 keV": {
+    "held": {
+     "DHe3": 2.68204e-22,
+     "DDn": 2.68167e-23,
+     "DDp": 2.24393e-23,
+     "DT": 8.44766e-22
+    },
+    "cross_sections": {
+     "DHe3": 2.68204e-22,
+     "DDn": 1.03763e-22,
+     "DDp": 8.70837e-23,
+     "DT": 3.45903e-22
+    },
+    "all_cross_sections": {
+     "DHe3": 2.52031e-22,
+     "DDn": 1.03763e-22,
+     "DDp": 8.70837e-23,
+     "DT": 3.69498e-22
+    }
+   },
+   "600 keV": {
+    "held": {
+     "DHe3": 2.68204e-22,
+     "DDn": 2.68167e-23,
+     "DDp": 2.24393e-23,
+     "DT": 8.44766e-22
+    },
+    "cross_sections": {
+     "DHe3": 2.68204e-22,
+     "DDn": 1.15362e-22,
+     "DDp": 9.77846e-23,
+     "DT": 3.00812e-22
+    },
+    "all_cross_sections": {
+     "DHe3": 2.3897e-22,
+     "DDn": 1.15362e-22,
+     "DDp": 9.77846e-23,
+     "DT": 3.32172e-22
+    }
+   }
+  }
+ }
+}
