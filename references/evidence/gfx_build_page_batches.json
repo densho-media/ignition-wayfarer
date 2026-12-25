@@ -1,0 +1,107 @@
+{
+ "task": "Build page step by step: parts of one look drawn in one submission (program #182, follows #181 and #193)",
+ "evidence_class": "EMU+SW; emulated phone, software rendering; relative numbers only, never device performance. HW PENDING (#144)",
+ "method": "node tests/yard_journey/measure.mjs before=<site> after=<site>, two rounds each; every pair is [before, after], every inner pair the two rounds; submit = the draw call returns",
+ "steps": {
+  "spine": {
+   "calls": [
+    13071,
+    5
+   ],
+   "triangles": [
+    3839303,
+    3839207
+   ],
+   "submit_ms": [
+    [
+     209.9,
+     218.6
+    ],
+    [
+     0.7,
+     0.8
+    ]
+   ],
+   "frame_ms": [
+    [
+     550,
+     658
+    ],
+    [
+     321,
+     355
+    ]
+   ]
+  },
+  "shield": {
+   "calls": [
+    8868,
+    96
+   ],
+   "triangles": [
+    2502926,
+    2502842
+   ],
+   "submit_ms": [
+    [
+     99.2,
+     94.9
+    ],
+    [
+     4,
+     3.3
+    ]
+   ],
+   "frame_ms": [
+    [
+     686,
+     839
+    ],
+    [
+     738,
+     580
+    ]
+   ]
+  },
+  "last": {
+   "calls": [
+    6634,
+    248
+   ],
+   "triangles": [
+    2036604,
+    2036520
+   ],
+   "submit_ms": [
+    [
+     50.1,
+     51
+    ],
+    [
+     6.6,
+     6.7
+    ]
+   ],
+   "frame_ms": [
+    [
+     416,
+     363
+    ],
+    [
+     432,
+     324
+    ]
+   ]
+  }
+ },
+ "geometries": [
+  4304,
+  54
+ ],
+ "page_kB": [
+  1087,
+  1099
+ ],
+ "pictures": "29 steps, 9 trace stages, the view without ghosts and the return from the visit compared at 1280x800. Intended difference: the hot-radiator overlay WF.THERMAL.GLOW.* is hidden, as the Yard visit already does; it lay in the plane of the blades and broke up into patches",
+ "unchanged": "the visit's draw calls; triangles differ only by the hidden overlay"
+}

@@ -134,7 +134,7 @@ for mobile (ETC2/ASTC off), which matters once the pack carries image textures (
 
 - Available and already used: PBR `MeshStandardMaterial` from glTF, PMREM environment, AgX tone mapping, stencil, logarithmic depth,
   Draco, `renderer.info`.
-- Used by the viewer: `BatchedMesh` with vertices already in place (`batch.js`, #193; it relies on fields of this exact version).
+- Used by the viewer and the Build page: `BatchedMesh` with vertices already in place (`batch.js`, #193; it relies on fields of this exact version).
 - Available, not used yet: `InstancedMesh`, `reverseDepthBuffer`
   (r170: only when the browser exposes `EXT_clip_control`; otherwise it silently stays off), shadow maps, `KHR_mesh_quantization` / meshopt decoding.
 - Cost to know: logarithmic depth writes `gl_FragDepth` in every fragment shader, which disables early depth rejection, so overdraw costs
@@ -215,6 +215,8 @@ untouched; a generated rendering LOD beside it is allowed when a measurement jus
 The viewer draws the whole ship in 229 submissions since #193 (6,419 before, one per mesh node); the processor's share of a frame fell
 from 30 to 6 ms in the cloud container (SW, `references/evidence/gfx_viewer_193.json`, `lab/studies/viewer-performance`). The cost is 21 MB
 of GPU buffers, because each placement has its own vertices. What a real GPU gains is a hypothesis until GFX-1 measures it.
+The Build page's step-by-step view uses the same batches: its heaviest step went from 13,071 submissions to 5 (EMU+SW,
+`references/evidence/gfx_build_page_batches.json`).
 Godot already shares meshes (RT-005), but each placement is still its own instance.
 
 ### 6.3 Textures
