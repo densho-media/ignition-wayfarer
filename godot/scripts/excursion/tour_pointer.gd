@@ -29,7 +29,7 @@ func _draw() -> void:
 		return
 	var target: Vector3 = host.tour.waypoint_world(w)
 	var body = host.get("actor")
-	var dist: float = (body.global_position if body != null else camera.global_position).distance_to(target)
+	var dist: float = body.global_position.distance_to(w["p"]) if body != null else camera.global_position.distance_to(target)
 	var vp := get_viewport_rect().size
 	if vp.x < 4.0 * EDGE_PX or vp.y < 4.0 * EDGE_PX:
 		return
